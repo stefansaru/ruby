@@ -129,11 +129,14 @@ void main() {
         }
       }
     }
-    // The rejected trail of paws (docs/Art.md 12.19) is named nowhere.
-    expect(
-      ModeLook.cat.slots.expand((OrnamentSlot s) => s.names),
-      isNot(contains('paw_trail')),
-    );
+    // The trail of paws, cut again (docs/Art.md 12.21), walks along the
+    // top left of the solved card, towards the prints on its top right.
+    expect(ModeLook.cat.namesAt(OrnamentSpot.solvedLeft), <String>[
+      'paw_trail',
+    ]);
+    expect(ModeLook.cat.namesAt(OrnamentSpot.solvedRight), <String>[
+      'paws_corner',
+    ]);
   });
 
   test('APP-UX-015 the list of ornaments of a mode is read, and a broken one '
@@ -433,20 +436,24 @@ void main() {
         );
       }
     }
-    // Every mode's paper is drawn, and so are the ornaments it names
-    // today; the peeking cats wait for their drawings.
+    // Every mode's paper is drawn, and so is every place its ornaments
+    // name: since the peeking cats and the trail were cut (2026-12-02) no
+    // place of the cats is empty, and the first choice fills each one.
     for (final look in <ModeLook>[ModeLook.cat, ModeLook.christmas]) {
       expect(art.ornament(look.name, 'paper')?.$2.tile, isTrue);
+      for (final spot in OrnamentSpot.values) {
+        final names = look.namesAt(spot);
+        if (names.isEmpty) continue;
+        expect(
+          ornamentAt(art, look, spot)?.$1,
+          art.ornament(look.name, names.first)?.$1,
+          reason: '${look.name} $spot',
+        );
+        expect(ornamentAt(art, look, spot), isNotNull);
+      }
     }
-    for (final spot in OrnamentSpot.values) {
-      final names = ModeLook.christmas.namesAt(spot);
-      if (names.isEmpty) continue;
-      expect(
-        ornamentAt(art, ModeLook.christmas, spot),
-        isNotNull,
-        reason: '$spot',
-      );
-    }
-    expect(art.ornament('cat', 'paw_trail'), isNull);
+    // A strip's ends are read: the trail keeps its first and last prints.
+    expect(art.ornament('cat', 'paw_trail')!.$2.ends!.left, 96);
+    expect(lookFor(Mode.cat, art).band, ModeLook.bandHeight);
   });
 }

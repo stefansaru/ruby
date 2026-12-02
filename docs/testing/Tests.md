@@ -421,3 +421,29 @@ real phone (MT-30), the feel of the long press (MT-32).
 |---|---|
 | `test/widgets/mode_look_test.dart` | The app's theme follows the mode; each mode has its look and Detective's theme is the one of before; no ornament is named after a find, the rejected paw trail nowhere; `ornaments.json` is read and a broken one gives none; a missing or unlisted ornament leaves its place empty and adds no room; a peeking cat takes its place by itself; the bar's band lies above the title and takes no touch; a mode's own paper, panel or icon (`<name>_<mode>`) is taken before the kit's; ink and text keep 4.5:1 on the paper, a card, the accent and the ground of every mode (the real art). |
 | `test/screens/mode_look_screens_test.dart` | In every mode at 360x780 and 411x914: the case list, a case, the hint note and the solved card; no ornament covers the grid, text or a button (the parts on show, inside their scrolling lists), leaves the screen or takes a touch; Detective shows none. With RUBY_SHOTS it writes the pictures of `output/shots/themes/`. |
+
+### 2026-12-02: the hint order round (GEN-052)
+
+| File | What it checks | Requirement |
+|---|---|---|
+| `test/support/walk_honesty.dart` (new) | Re-derives every step of a walk from the board and what the walk showed before it, apart from the walk's code: statements, pairs, crossings, "must hold someone", placements, groups, counts (a full placement found or not), dead ends (the solver asked again on what was shown); the marks shown for others leave nothing out. From the campaign sweep's leap check, strict. | GEN-052 |
+| `test/engine/hint_honest_test.dart` (new) | A sample in the normal suite (about 25 s): every case and lesson from one board along its solver's order, a wrong placement in one case of three; the sweep's three kinds of leap (a statement about company resting on another person, a line only one person can still be in, a count), each found by what the walk does, not by case id, so a remade pack keeps them. `RUBY_HONEST_ALL=1`: every board along the solver's order (about 2 min). Fails on any leap. | GEN-052 |
+| `test/engine/hint_support_test.dart` (new) | The edges of `Supports` and `deadEnd`: a square nobody can be on, a pair never ruled out, the board's own squares, a step whose reason cannot be told apart resting on everything before it. | GEN-052 |
+| `test/lang/hint_order_words_test.dart` (new) | Every language, every story: a dead end of each kind, a group with rows, columns or both, the victim's rule, a broken statement about others on the card; whole sentences with the people named. | GEN-052, APP-GAM-015 |
+| `test/engine/hint_reach_test.dart` (changed) | The Parasol's victim marks as shown; the Birdsong's walk is now two steps with no leap. | APP-GAM-006, GEN-052 |
+| `test/engine/hint_walk_test.dart` (changed) | A solver step may be told for the struck marks of others alone. | APP-GAM-006 |
+| `test/engine/wrong_square_test.dart` (changed) | "Wrong square: that breaks her statement (about Anna)." | APP-GAM-015 |
+| `test/lessons/lesson_screen_test.dart` (changed) | No card of lesson 2 scrolls at 360 x 780. | APP-GAM-008 |
+| `test/screens/hint_order_shots_test.dart` (new) | Pictures only, with `RUBY_SHOTS`: three walks step by step. | - |
+| `test/explore/campaign/sweep.dart` (changed) | The group check counts somebody not placed with one square left (a victim waiting); a group step or dead end is flagged only with the old general sentence. | - |
+
+### 2026-12-02 evening: the map viewers' round (GEN-053 to GEN-058)
+
+| File | What it checks | Requirement |
+|---|---|---|
+| `test/gen/mapsense_test.dart` (new) | A footbridge crosses water from land to land (refused at the outline, into water, against a wall, on dry ground); an outdoor room shut in is refused, one reaching the outline through another is not; a room of water has four squares (the floor of the place decides: the Camp's Field is grass); a third of a kind in a room and two long ones of a kind touching are refused; the grids' rooms; scenes drawn in every place on one grid and two keep all of it. | GEN-053, GEN-054, GEN-055, GEN-056, GEN-057 |
+| `test/widgets/variants_test.dart` (new) | Indoors a long bench is always its first drawing, outdoors the two alternate; a row of three chairs alternates; in every shipped case no two touching one-square objects of a kind share a drawing. | APP-UX-013 |
+| `test/data/mapping_test.dart` (changed) | Only what belongs on ice stands on an ice floor; the new kinds of input/new14, their shapes and rooms; the kinds shown in their first drawing only; the rooms below the minimums; the hotel's desk, the benches on the ice and the Paths' footbridges gone. | GEN-058, GEN-029, GEN-046, APP-UX-013 |
+| `test/gen/pier_test.dart` (changed) | A Pier beside water at one square only is refused; at two it is taken. | GEN-051 |
+| `test/gen/gen_test.dart` (changed) | 66 rooms ask for something (the Bank its service counter); the thin rooms; the Pool's lane rope. | GEN-048, GEN-046 |
+| `test/data/packs_test.dart` (changed) | The honest check of every case cites GEN-053 to GEN-057. | GEN-053 to GEN-057 |

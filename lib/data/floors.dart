@@ -66,3 +66,14 @@ const Map<String, String> floorOfArea = <String, String>{
   'Dino Room': 'stone',
   'Gift Shop': 'tile',
 };
+
+/// The floor of an area in one place where it differs from the area's
+/// name elsewhere ([floorOfArea]), by the place's id. The Camp's Field is
+/// grass: it holds tables, picnics and a volleyball net, and the Farm's
+/// ploughed soil said crops (owner, 2026-12-02, on the map viewers'
+/// report: "Fix all"; until then Settings.md called the shared soil
+/// intended).
+const Map<String, Map<String, String>> placeFloorOfArea =
+    <String, Map<String, String>>{
+      'camp': <String, String>{'Field': 'grass'},
+    };

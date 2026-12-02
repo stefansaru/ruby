@@ -15,5 +15,25 @@
   "width": 128,
   "height": 128,
   "tile": true
+ },
+ "peek_left": {
+  "width": 107,
+  "height": 128
+ },
+ "peek_right": {
+  "width": 119,
+  "height": 128
+ },
+ "peek_bar": {
+  "width": 128,
+  "height": 62
+ },
+ "paw_trail": {
+  "width": 384,
+  "height": 105,
+  "left": 96,
+  "right": 96,
+  "top": 0,
+  "bottom": 0
  }
 }

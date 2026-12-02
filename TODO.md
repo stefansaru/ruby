@@ -48,7 +48,8 @@ a phone. Next, in this order:
 4. [ ] "Someone who..." clues ("she was in a row above someone on a chair").
 5. [ ] Use the clue types the engine has but the generator never draws: everyone
    except, two-axis exact offsets, "on exactly 1 or 3 sides", negated front/corner.
-7. [ ] Two-grid cases: split areas by floor or side sensibly (no Garden upstairs).
+7. [x] Two-grid cases: split areas by floor or side sensibly (no Garden upstairs). Done
+   2026-12-02 (GEN-057: rooms pinned to grids, a grid named after a room holds it).
 8. [ ] Irregular grids: decide whether "corner of the grid" should count the squares
    around a cut corner. Today it does. **(owner)**
 9. [ ] Case intro line per case (one sentence of story) and a closing line naming
@@ -691,12 +692,17 @@ DoneLog. docs/strategy/Monetisation.md has the model and the evidence.
       has a tick. It is not in row 3, so that one has a red cross." (US: "check mark",
       "red X"); "The marks": "Every mark is a square where {C} can still be. The bar
       under the grid gives the reason. Tap the lamp again for the next reason.";
-      "Place {C}": "One mark is left, and it is green. Tap it." In lesson 4: "{B} and
+      "Place {C}": "One mark is left, and it is green. Tap it." (both shortened on
+      2026-12-02, item 175). In lesson 4: "{B} and
       {A} now share row 3. That cannot be: {B} turns red, the wrong square." In lesson
       1: "Columns and rows have numbers: columns from the left, rows from the top. {A}
       is on **{sq:B2}**."
-129. [ ] **Long hints on very hard cases**: a walk of up to 32 steps was counted
-    (average 4.3; `test/engine/hint_walk_test.dart` prints it). Decide whether to
+129. [x] **Long hints on very hard cases**: closed by the owner, 2026-12-02: "Leave them
+    long, as long as they explain clearly step by step, what is going on" (GEN-052 keeps
+    every step explained). As it was: a walk of up to 32 steps was counted
+    (average 4.3; `test/engine/hint_walk_test.dart` prints it). Since 2026-12-02
+    (GEN-052) every step of a walk is needed by a later one: 30 at most, 700 of 13,891
+    walks over 12 (`docs/features/Hints.md`), so shortening needs a ruling. Decide whether to
     shorten: leave out the steps about other people, fold several statements of one
     person into a step, or stop after some steps with "and so on". **(owner)**, then
     the engine.
@@ -973,9 +979,9 @@ Items added after the sections above were full; numbered on from 133.
     tick gone, a right piece is told by green alone and a wrong one by red and its
     cross. The agent kept the cross (APP-ACC-001). Alternative: no badge at all, the
     red edge dashed. Confirm. **(owner)**
-168. [ ] **Hint copy** (hint agent, 2026-12-01; APP-GAM-006): approve the crossing-step
-    sentences and "Previous" in all languages; native readers of the five drafts.
-    **(owner)**
+168. [ ] **Hint copy** (hint agent, 2026-12-01; APP-GAM-006): the crossing-step
+    sentences and "Previous" **approved as written in English** (owner, 2026-12-02);
+    left: native readers of the five drafts (item 142). **(owner)**
 169. [ ] **Judge the hint round on a phone** (problems 24 to 29): one step per statement
     with struck letters, highlighted squares and areas, Previous, the bar's layout.
     **(owner)** **(device)**
@@ -1011,49 +1017,63 @@ Items added after the sections above were full; numbered on from 133.
 173. [ ] **Judge the lessons round on a phone** (2026-12-02, APP-GAM-008; MT-34): one
     card at the end with the tips above "Next lesson", the card never over a lit place,
     Back asks, a missed tap glows and shakes. **(owner)** **(device)**
-174. [ ] **Copy to approve, lessons round** (2026-12-02): lesson 10's last line became
+174. [x] **Copy to approve, lessons round** (2026-12-02; the English tip **approved as
+    written** by the owner the same day, and the list count of those who make a
+    statement, "3 people / 3 cats / 3 friends"; the drafts wait on item 142): lesson 10's last line became
     a tip, retold by the agent: "Another area" / "The Yard has two areas. {D} was in the
     Shed, so only {E} was with {V} in the Garden." (before, a "Solved" step: "{TheV} was
     in the Garden with {E}. {D} was in the Shed, another area. {E} is {culprit}."). The
     six translations of it, of lesson 9's two approved lines and of "Leave the lesson?"
     / Leave / Stay are agent drafts (TODO 142). **(owner)**
 175. [ ] **Lesson 2's hint steps on a small phone** (2026-12-02): at 360 x 780, "The
-    marks" (three lines) and "Place {C}" (a few pixels) have a card whose text scrolls,
-    with a bar, because the lamp, the grid and the hint's bar are lit together and the
-    card may cover none of them. Shorter copy for those two steps would remove it;
-    keep the scroll or shorten? **(owner)**
+    marks" (three lines) and "Place {C}" (a few pixels) had a card whose text scrolls.
+    Owner, the same day: "shorten lesson 2's two steps so nothing scrolls". Done by the
+    hint-order agent: "The marks": "A mark is a square left for {C}. The bar says why;
+    the lamp goes on." (was "Every mark is a square where {C} can still be. The bar
+    under the grid gives the reason. Tap the lamp again for the next reason."); "Place
+    {C}": "One green mark is left. Tap it." (was "One mark is left, and it is green. Tap
+    it."); the lesson card 4 px tighter at top and bottom (`lib/widgets/walkthrough.dart`).
+    `test/lessons/lesson_screen_test.dart` now fails if a lesson-2 card scrolls at
+    360 x 780 (0 steps scroll, every story). Left: the owner approves the two shorter
+    lines (proposed copy); the five drafts wait on item 142. **(owner)**
 176. [x] **Owner to judge the borderline rooms of 2026-12-02**: ruled the same day,
     "Please remove all the misfits"; all removed (GEN-029, `docs/Settings.md`).
 177. [x] **Waiting places: the same misfits**: removed on 2026-12-02 (park bench and
     street bin indoors, jar shelf outside food rooms, gym mat outside, leafy tree in the
     snow now the pine tree, workbench in the Boat House, crate in the Server Room).
-181. [ ] **Rooms below the minimums, waiting for a drawing that fits** (2026-12-02):
-    Garage, Dunes, Rocks, Cave, Engine, Hold, Pool, Toy Bench, Paint Room, Hay Loft (fewer
-    than three long kinds) and the Gym (one one-square kind). For each, a new drawing or a
-    relaxed minimum; the drawing each needs is proposed in
-    `output/progress/gen_misfits_2026-12-02.md` ("Not filled"). **(owner)**
-182. [ ] **The service counter lying** (2026-12-02): drawn only standing (v1, v2), the
-    lying h1/h2 re-prompted. When cut: put it in the Bank (as its must), the Shop, the
-    Gift Shop, the Mail Room and the Post Office, and make the packs again (the Bank, Mail
-    Room and Post Office are below three long kinds until then). **(art)** then **(agent)**
+181. [ ] **Rooms below the minimums, waiting for a drawing that fits** (2026-12-02; fewer
+    that evening, when the drawings of input/new14 filled the Dunes, Rocks, Hold, Pool,
+    Toy Bench, Paint Room and Gym): the Garage (tool bench), the Cave (stalagmites), the
+    Engine (coal heap), each drawn standing only and waiting for its lying drawing
+    (`objects_long_51`); the Hay Loft (two long kinds); the Frozen Pond (two) and the Ice
+    Rink (none) since the ice rule (GEN-058), waiting for something that belongs on ice.
+    A drawing or a relaxed minimum each. **(owner)** **(art)**
+182. [x] **The service counter lying**: drawn (input/new14) and put in the Bank (its
+    must), the Shop, the Gift Shop, the Mail Room, the Post Office and the hotel Lobby;
+    packs made again on the evening of 2026-12-02.
 183. [ ] **Native review of the names of the new kinds** (bookshelf, kitchen worktop,
-    service counter; agent drafts in all seven, 2026-12-02); goes with item 142.
-    **(owner)**
-178. [ ] **Copy to approve: the "Wrong square:" sentences** per reason kind, English and
-    seven drafts (APP-GAM-015; play-screen agent, 2026-12-02). **(owner)**
+    service counter; and since the evening of 2026-12-02 cargo pallet, cargo net,
+    haystack, work table, rock pool, beach grass, lane rope, ball basket; agent drafts in
+    all seven); goes with item 142. **(owner)**
+178. [x] **Copy to approve: the "Wrong square:" sentences** per reason kind (APP-GAM-015;
+    play-screen agent, 2026-12-02): English **approved as written** by the owner the
+    same day; the seven drafts wait on item 142. The new line for a broken statement
+    about others (item 186) is proposed apart.
 179. [ ] **Judge on a phone: the tabs** (APP-UX-008; 2026-12-02): 12x12 tab names at the
     numbers' size, see-through tabs over objects. **(owner)** **(device)**
 180. [ ] **Judge on a phone: cases made ahead** (APP-GAM-018; 2026-12-02): "Generate"
     instant after a minute of play; the phone not warm. **(owner)** **(device)**
 
-184. [ ] **Hint order: a step rests on a fact never shown** (campaign sweep 2026-12-02,
+184. [x] **Hint order: a step rests on a fact never shown**: done on 2026-12-02
+    (GEN-052, `docs/process/DoneLog.md`); the sweep finds 0. As it was: (campaign sweep 2026-12-02,
     `output/campaign_2026-12-02/sweep_report.md` S1: 1296 walks, 330 cases, 66 on the
     first hint). "Alone", "alone with", "no other", "only one" and counting steps use
     people whose squares were never told (e.g. normal-082, Eva's "alone" step resting on
     her untold "beside a potted plant"); subset steps show a group's marks for the first
     time in the same step. Owner, 2026-12-02: specify in the requirements, fix, test.
     **(agent)**
-185. [ ] **Hint order: a step rests on another person's marks never explained** (sweep
+185. [x] **Hint order: a step rests on another person's marks never explained**: done
+    on 2026-12-02 with item 184; the sweep finds 0. As it was: (sweep
     S2: 1569 walks, 455 cases; mostly "Column 3 must hold someone, and only Eli can still
     be there" with no step saying why Dana left column 3; the class of problem 29).
     **(agent)**
@@ -1066,13 +1086,54 @@ Items added after the sections above were full; numbered on from 133.
     only the walk rules the square out (677); extras that add nothing (900); two people
     with the same statement (186); an extra that alone gives the square away (97);
     statements the case does not need (70). **(agent)**
+    Checked on 2026-12-02 (hint agent; decisions with reasons in
+    `output/progress/hint_order_2026-12-02.md`). Fixed: dead ends name their
+    contradiction; groups name people and lines; "its area"; areas of "more" and of the
+    lie lit; a statement told again merged where nothing in between needs it; "Wrong
+    square: that breaks her statement (about X)"; wrong-square walks only what the
+    square rests on (over 12 steps: 137 to 62). Not a fault: a statement that comes back
+    because a step in between rests on it; "Wrong square." when only a walk can say why
+    (one line cannot hold a chain; the hint does). Owner, the same evening: the dead-end
+    sentence and "Wrong square: that breaks her statement about **Bea**." approved; the
+    group sentence in his simpler form ("**Ben**, **Cora** and the **wallet** fill **rows
+    4, 5 and 6**, so nobody else can be there."), done in all eight languages; "dead
+    end" never said to a player; long walks stay (item 129). Final sweep on the remade
+    packs (`output/hint_order_2026-12-02/sweep_final/`): no leap, no unnamed group or
+    dead end, no "that area", no unlit area, no bare "Wrong square." for a broken
+    statement. Left: **(owner)** "its
+    area" / "the victim's area"; native readers of the drafts (item 142); the generator's four (extras that add nothing,
+    two people with one statement, an extra that alone gives the square away; the
+    "statements not needed" are not: 54 are a speaker's only statement, GEN-019's
+    exception, 13 are used inside a dead end, 4 are in hand-written lessons) go to the
+    generator agent as a proposal.
 187. [ ] **Campaign phases 2 and 3**: the three map viewers' findings
-    (`output/campaign_2026-12-02/viewer_*.md`), then about 60 cases played on emulators
-    as a player (10 per level, every mode, Christmas included). **(agent)**
+    (`output/campaign_2026-12-02/viewer_*.md`) are done for what the owner ruled on the
+    evening of 2026-12-02 (GEN-053 to GEN-058, GEN-051 at two squares, second drawings,
+    Camp Field grass, hotel desk; `output/progress/gen_mapsense_2026-12-02.md`); left:
+    the long bench and the standing fence redrawn (art, `docs/Art.md` 12.22), the area
+    tabs (viewer 1 section 8), then about 60 cases played on emulators as a player (10
+    per level, every mode, Christmas included). **(agent)**
+189. [ ] **The hotel's reception desk** (2026-12-02): until `reception_desk` is drawn
+    (`objects_long_53`) the Lobby uses the service counter; when cut, make it a kind of the
+    Lobby in place of the service counter and make the packs again. **(art)** then
+    **(agent)**
+190. [ ] **The lessons break two map rules** (2026-12-02): hand-written, not held to the
+    generator's rules, they have a room with three of one kind (GEN-056) and a room on a
+    grid its name contradicts (GEN-057); `dart run output/mapsense_measure.dart` names
+    them. Fix in `tool/lessons.txt` if the owner wants the lessons held to them.
+    **(owner)**
 188. [ ] **Judge the mode looks on a phone** (APP-UX-015, MT-36, 2026-12-02): is the
     Christmas bar (32 px taller) too busy or too tall; the snow corners float a little
     above the solved card; the cats' paw prints are small; the cat bar is empty until the
     peeking cats are drawn. **(owner)** **(device)**
+191. [ ] **The solver stops on a correct board of hard-006** (hint agent, 2026-12-02, the
+    final sweep of the remade packs): with only Finn placed (on his square), `solveLogic`
+    does not finish ("The Wrong Chalk", 10 steps, hardest pair; from the empty board it
+    does), so the hint for Anna has no steps and ends on "Only this square is left" with
+    no reason. GEN-026 says the solver finishes from any correct partial board; until now
+    only liar cases fell short (TODO 133). One board in 47,233. Either a check in
+    `checkShipped` that every one-person board solves (the generator agent), or a solver
+    that is stronger after a placement. **(agent)**
 
 ## Parked (do not start without an owner ruling)
 

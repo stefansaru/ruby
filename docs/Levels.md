@@ -547,3 +547,39 @@ things are drawn (`drawnLostThings` is 10 in `lib/engine/model.dart`).
   Both Very hard seed tables were searched in full (28 everyday slots moved on, 460 s; 13
   Christmas, 249 s). No case is the one it was, so ticks saved on a phone point at other
   cases.
+
+## Additions of 2026-12-02, evening (the map viewers' report)
+
+- **The owner's rulings on the three map viewers** (`output/campaign_2026-12-02/viewer_1.md`
+  to `viewer_3.md`: "Fix all"; `docs/Settings.md`, progress note
+  `output/progress/gen_mapsense_2026-12-02.md`): a footbridge crosses water from land to
+  land (GEN-053); an outdoor room reaches the grid's outline (GEN-054); a room of water
+  has four squares (GEN-055); two of a kind in a room at most, two long ones of a kind
+  never side by side (GEN-056); the rooms of a case of two grids stand where the grids'
+  names allow (GEN-057); nothing but what belongs on ice on an ice floor (GEN-058); a
+  Pier beside water at two squares (GEN-051). The scene draw keeps every rule without a
+  new random call; `checkShipped` refuses a case that breaks one.
+- **New kinds** (input/new14): the service counter lying (Bank, Shop, Gift Shop, Mail
+  Room, Post Office, hotel Lobby), the cargo pallet and cargo net, the haystack, the work
+  table, the rock pool, the beach grass, the lane rope, the ball basket. The Hotel lost
+  its school desk; the Camp's Field is drawn as grass (a view change only).
+- **Measured** (`dart run output/mapsense_measure.dart`; `output/mapsense_2026-12-02/before.txt`
+  and `after.txt`), over the 1200 cases, before and after: footbridges not reaching land
+  at both ends 48 (12 on a dry Path) and 0 (3 footbridges, all from bank to bank); outdoor
+  rooms shut in 39 and 0; rooms of water under four squares 53 and 0; rooms with three or
+  more of a kind 798 (517 cases) and 0; pairs of long objects of a kind touching 176 (139
+  cases) and 0; cases of two grids against their names 18 of 34 and 0; objects on the ice
+  that do not belong there 55 and 0; Piers beside water at one square 11 and 0; hotel
+  desks 42 and 0. The lessons, hand-written, keep one room with three of a kind and one
+  room on the wrong grid (TODO 190).
+- **All seven packs were made again** (`output/progress/mapsense_build_<pack>.txt`): Very
+  easy 4938 draws, Easy 5445, Normal 6024 in 9 seconds, Hard 1204 in 7 seconds, Expert 810
+  in 26 seconds, Very hard 397 draws in 291 seconds, Christmas 15 197 draws in 266
+  seconds. Both Very hard seed tables were searched in full, six at once, 40 seconds a
+  seed (`huge_reseed_mapsense_2026-12-02.txt`, 710 s, 33 slots moved on;
+  `christmas_reseed_mapsense_2026-12-02.txt`, 478 s, 34). No case is the one it was.
+- **Extras never make a case harder** (GEN-035): hard-068 of this build needed a what-if
+  with all its extras counted as statements and counting without (GEN-039 S3). The
+  generator now lets the last extras go until they do not; it makes no random call and
+  decides no draw, so the packs were built once more with the same cases (the same draws)
+  and only some extras fewer (`mapsense_build2_<pack>.txt`).

@@ -207,7 +207,10 @@ class WalkthroughOverlayState extends State<WalkthroughOverlay>
       fallback: (context, child) =>
           Card(elevation: 6, margin: EdgeInsets.zero, child: child),
       child: Padding(
-        padding: const EdgeInsets.fromLTRB(14, 12, 8, 6),
+        // Tight at top and bottom: on a 360 x 780 screen the two steps of
+        // lesson 2 that light the lamp, the grid and the hint's bar leave
+        // little room (2026-12-02, TODO 175).
+        padding: const EdgeInsets.fromLTRB(14, 8, 8, 2),
         child: Column(
           mainAxisSize: MainAxisSize.min,
           crossAxisAlignment: CrossAxisAlignment.start,

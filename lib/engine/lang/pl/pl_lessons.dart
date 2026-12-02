@@ -120,10 +120,10 @@ const Map<String, String> plLessons = <String, String>{
       'Dotknij żarówki, żeby dostać podpowiedź.',
   'The marks':
       'Znaczki',
-  'Every mark is a square where {C} can still be. The bar under the grid gives the reason. Tap the lamp again for the next reason.':
-      'Każdy znaczek to pole, na którym {C} może jeszcze być. Pasek pod planszą podaje powód. Dotknij żarówki jeszcze raz, żeby zobaczyć następny powód.',
-  'One mark is left, and it is green. Tap it.':
-      'Został jeden znaczek i jest zielony. Dotknij go.',
+  'A mark is a square left for {C}. The bar says why; the lamp goes on.':
+      'Znaczek to pole, gdzie {C} może być. Pasek mówi, dlaczego; żarówka – dalej.',
+  'One green mark is left. Tap it.':
+      'Został jeden zielony znaczek. Dotknij go.',
   'One more statement':
       'Jeszcze jedno zeznanie',
   'The **+** on a card gives another true statement. No case needs them; they are there when you want a nudge. Tap it.':

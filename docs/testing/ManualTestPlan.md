@@ -526,3 +526,15 @@ Not run. APP-UX-015; pictures in `output/shots/themes/`.
 | MT-36.3 | Detective | The same in Detective mode. | As before the looks: no ornament, the paper and the ink of before. |
 | MT-36.4 | Switching | Switch the mode on the menu of the list, both ways. | The look changes at once, no flash of the other mode. |
 | MT-36.5 | Reading | Read the list rows and the cards in each mode, in daylight. | Every line reads easily on its paper. |
+
+### MT-37: Hint walks that show what they use (2026-12-02)
+
+Not run. APP-GAM-006, GEN-052; pictures in `output/shots/hint_order/`.
+
+| Id | What | Steps | Expected |
+|---|---|---|---|
+| MT-37.1 | Nothing unseen | Hint on "The Secret Suite" (normal-082) from the empty board, and on a hard and a very hard case after a few placements; read every step. | Each step can be checked from the marks on the grid and what the bar said before; nobody's marks change without a step. |
+| MT-37.2 | Dead end | A very hard case until a step begins "If ... were on ...". | It names the square and what goes wrong; the person's or line's marks are shown. |
+| MT-37.3 | Group | A hard case until a step names a few people and their rows or columns. | The lines named are lit. |
+| MT-37.4 | Wrong square | Put someone on a square that fits their statements but is wrong; read the card and the hint. | The hint tells only steps that lead to that square; a broken statement about others gives "that breaks her statement". |
+| MT-37.5 | Lesson 2 | Lesson 2 on a small phone. | "The marks" and "Place {C}" do not scroll. |

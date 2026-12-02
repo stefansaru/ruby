@@ -70,7 +70,7 @@ that nothing happens to the mouse.
 | Silent piece's card | The victim. She was alone with the murderer. | The hidden mouse. Exactly one cat is in its area. |
 | Solved | Ben was alone with Vera in the Hall. Ben is the murderer. | Ben was the only cat with Vera in the Hall. Ben found the mouse. |
 | How to play, step 3 (books only since 2026-12-01) | Nothing is said about the victim... The one person in the same area as the victim is the murderer. | Nothing is said about the mouse... The one cat in the same area as the mouse found it. |
-| Hint, counting step | The victim was alone with the murderer, so that area holds exactly two people. | One cat found the mouse, so that area holds exactly two. |
+| Hint, counting step | The victim was alone with the murderer, so the victim's area holds exactly two people. | One cat found the mouse, so its area holds exactly two. |
 
 Statements about one person's own square read the same in every mode ("She was in the
 Kitchen."). Who a statement COUNTS is said in the words of the story (next section).
@@ -260,7 +260,7 @@ what is lost changes from case to case; always in the menu, not only in December
 | Lost thing's card | The lost star. Exactly one of them is in its area. |
 | Solved | Santa was the only one with the star in the Stable. Santa found the star. |
 | How to play (books only since 2026-12-01) | Every friend says where they were... Nothing is said about what is lost: it is on the square that is left. The one friend in the same area found it. |
-| Hint, counting step | Only one of them found the star, so that area holds exactly two. |
+| Hint, counting step | Only one friend found the star, so its area holds the star and exactly one friend. |
 
 **Open for the owner.**
 
@@ -386,9 +386,9 @@ night; 2026-12-02: "Start now", Christmas complete and the cats with what is dra
 | Paper | the cream paper | cream with faint paw prints | snowy pale blue |
 | Ink of text | as before | warm brown `#3A2214` | winter blue `#1C2838` |
 | Accent (number discs) | tan | ginger `#EDAE6E` | ice `#C6DAEA` |
-| Top bar | as before | the peeking cat on a band, when drawn | a band: snow, fairy lights, a holly sprig |
-| Hint note, top corners | none | a ginger tail (left); peeking cats when drawn | holly, left and right |
-| Solved card, top corners | none | paw prints (right) | snow with icicles |
+| Top bar | as before | a band: a peeking cat in its middle | a band: snow, fairy lights, a holly sprig |
+| Hint note, top corners | none | a peeking cat on each (the tail stands in on the left if missing) | holly, left and right |
+| Solved card, top corners | none | a trail of paws (left) walking to paw prints (right) | snow with icicles |
 
 - **Unchanged in every mode**: the grid's border and crosses (`boardInk`; owner, Q9:
   they stay dark for reading), the fonts, the words, the buttons and the wood.
@@ -400,9 +400,14 @@ night; 2026-12-02: "Start now", Christmas complete and the cats with what is dra
   theme follows `Progress.mode` and the art; a case told in another mode than the menu's
   (a Christmas case is always one) wraps itself in its own look. Each place lists the
   drawings that may fill it in order, and the first one drawn AND listed in its mode's
-  `assets/art/ui/ornaments/<mode>/ornaments.json` is laid: so the three peeking cats,
-  asked again (docs/Art.md 12.19), show by themselves when cut, and a drawing in the
-  folder but not in the list (the rejected `paw_trail.png`) never shows.
+  `assets/art/ui/ornaments/<mode>/ornaments.json` is laid: so the three peeking cats
+  showed by themselves once cut (2026-12-02, docs/Art.md 12.21), and a drawing in the
+  folder but not in the list (a rejected one) never shows. The trail of paws, cut again
+  the same day, lies on the solved card's top-left corner, walking towards the prints
+  on its top-right one: chosen by looking at pictures (2026-12-02), because along the
+  top it reads as one walk and stays in the top corners the owner ruled; under the
+  card it would need room of its own. It is drawn whole at the corners' size, not
+  stretched as a strip.
 - **A second kit later, piece by piece**: a drawing `<name>_<mode>` of the kit
   (`panel_bar_christmas`, `paper_cat`) is taken in that mode instead of `<name>`, with
   no code (a panel also needs its insets in `panels.json`).

@@ -10,7 +10,8 @@ Where an object has two drawings, the grid uses both, chosen from the case alone
 
 - **Drawn alike** means the same kind and, for a long or cornered object, lying the same way (across, down, or round the same corner): a bed across and a bed down are already different drawings.
 - **In one area**, objects drawn alike take the first and second drawing in turn, in the reading order of their first squares: 1, 2, 1, 2...
-- **Touching** objects drawn alike (a side shared, in any area, across a wall too) never show the same drawing. Where the order of the room would give a neighbour's drawing, the other is taken. Only an object touched by earlier ones of both drawings (three in a ring) can share one.
+- **Touching** objects drawn alike (a side shared, in any area, across a wall too) never show the same drawing. Where the order of the room would give a neighbour's drawing, the other is taken. One-square objects of a kind that touch, in a cluster of any shape, follow its first like the squares of a chessboard, so they always differ (since 2026-12-02; until then one between two earlier ones of both drawings repeated one). Two long objects of a kind never touch (GEN-056).
+- **A second drawing that contradicts the room is not shown there** (owner, 2026-12-02: "indoor rooms use ONLY the long bench's first drawing"; `firstDrawingOnly` and `onlyFirstDrawing` in `lib/data/settings.dart`): the long bench's second drawing (the green iron park bench) never indoors, the corner bench's (a teal cafe booth) never outdoors, the hedge's (in white flower) never at Christmas. Each is long, so the one drawing is never seen twice side by side.
 - **Long and cornered objects** have two drawings for each way (`wide/<name>_h1`, `_h2`, `_v1`, `_v2`, `_ne1` ... `_sw2`; docs/Art.md section 12). **One-square objects** have `objects/<name>.png` and, once drawn, `objects/<name>_2.png`; until a second drawing exists the one drawing is shown for both.
 - **One answer everywhere**: the same case shows the same drawings on every phone, every visit and in the printed books, which draw their maps with the game's grid (`CaseGrid`). A hint is told on the game's own grid and so shows the same drawings as the board.
 - **The glossary** and the books' lists of objects show the first drawing.
@@ -25,6 +26,7 @@ Drawing is the view's business (the engine only knows which squares are one obje
 ## Acceptance Criteria
 - [x] In one area objects drawn alike alternate; a touching neighbour across a wall flips the order (`test/widgets/art_test.dart`)
 - [x] No two touching objects drawn alike share a variant in the test room
+- [x] Indoors a long bench is always its first drawing; a cluster of chairs alternates; no two touching one-square objects of a kind share a drawing in any shipped case (`test/widgets/variants_test.dart`, 2026-12-02)
 - [x] A one-square object shows `<name>_2` for variant 1 when it exists, and its one drawing otherwise
 - [x] Seen in pictures (`output/shots/look/`)
 - [ ] Second drawings of the one-square objects cut (`assets/art/objects/<name>_2.png`, the art agent's prompts of 2026-12-01)
@@ -34,7 +36,7 @@ Drawing is the view's business (the engine only knows which squares are one obje
 `variantsOf`, `Art.long`, `Art.object` in `lib/widgets/art.dart`; `_GridPainter._object` in `lib/widgets/case_grid.dart`.
 
 ## Related Tests
-`test/widgets/art_test.dart` (APP-UX-013 tests); the pictures of `test/screens/look_shots_test.dart`.
+`test/widgets/art_test.dart` and `test/widgets/variants_test.dart` (APP-UX-013 tests), `test/data/mapping_test.dart` (the kinds shown in their first drawing only); the pictures of `test/screens/look_shots_test.dart`.
 
 ## Related Requirements
 - [APP-UX-012](APP-UX-012.md) — The Screens Drawn in the Game's Own Pixel Art

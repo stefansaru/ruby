@@ -2263,10 +2263,14 @@ cut as `ui/paper.png` is: inside its edge, 128 x 128, opaque. Corners are
 drawn for the left and the right separately and never mirrored. Reason: the
 light comes from the top left.
 
-**The code waits for the drawings** (owner). What it will need is in the
-investigation, section 3: a `ModeLook` ThemeExtension keyed by
-`Progress.mode`, the paper and ink by mode, and an ornament layer that takes
-no touches.
+**The mode looks are built** (APP-UX-015, `lib/theme/mode_look.dart`): a
+`ModeLook` per mode (paper, ink, accent) and an ornament layer that takes no
+touches, which shows a piece once its file and its line in `ornaments.json`
+exist. Since the peeking cats of 12.21 were cut (2026-12-02), cat mode shows
+`peek_bar` on the bar and `peek_left` and `peek_right` on the hint note; the
+trail of paws is cut but no slot of `mode_look.dart` names it yet. (Until
+2026-12-02 this paragraph said the code waited for the drawings; the code was
+built on 2026-12-01 once the Christmas sheet was cut.)
 
 ### 12.17 Which end is fixed: connection points of the long objects (2026-12-01)
 
@@ -2380,7 +2384,8 @@ second tries of another grid (`GRID`) and an `ornaments.json` that is merged.
 
 **Still outstanding** after this batch: `ui_ornaments_cats_2`,
 `objects_long_41` (steps, third try), `objects_long_43` (service counter
-lying), `objects_long_44` (tram lying); then the sheets of 12.20.
+lying), `objects_long_44` (tram lying); then the sheets of 12.20. (All but
+the tram arrived in input/new14 and are cut: 12.21.)
 
 ### 12.20 New objects for the rooms left thin (2026-12-02)
 
@@ -2431,3 +2436,75 @@ the log pile of the Hold, the ladder of the Paint Room).
 the rooms that need them most (the Hold and the Hay Loft have one kind).
 Run on 2026-12-02 with none delivered: both scripts exit 0 and no file of
 `assets/`, `sprites/` or the launcher icons changed.
+
+### 12.21 The batch of 2026-12-02 evening (input/new14)
+
+**What came**: eleven images, every prompt of `all_prompts.txt` of that
+afternoon, under tool names; each was matched to its sheet by looking, every
+cell looked at on a light checker and measured by the cutter (a dry run into
+a scratch folder first). Accepted sheets were copied to `sprites/<sheet>.png`
+(written to a temporary name and renamed) and cut; contact sheets are in
+`output/shots/art_round5/` (`new14_long_accepted.png`, `new14_long_partial.png`,
+`new14_ball_basket.png`, `new14_ornaments_cat.png`, `_pieces.png`; the script
+that makes them is beside them). Ratios are the cutter's, long side over short.
+
+| Sheet | Verdict |
+|---|---|
+| `ui_ornaments_cats_2` | Accepted, all four. The cats carry no line of their own now; on a mock card the corner cats sit with a paw on each edge. The left cat's face is a little crowded. The trail's six prints are whole (no dark outline, as paw marks). Cut to `peek_left`, `peek_right`, `peek_bar` (128 x 62), `paw_trail` (a strip, 384 wide) in `ui/ornaments/cat/`, merged into `ornaments.json`; the trail refused in 12.19 is replaced (old copy `output/old/paw_trail_before.png`). |
+| `objects_long_41` steps (third try) | Accepted, all four: lying 2.9 and 2.5, standing 2.4 and 2.4 (three asked; the cutter's floor is 2.25). The lying flight has stepped side walls and no posts; at 40 pixels it reads as steps, a little like a long seat. Cut with an even split (`even`): the side walls of the standing flights ran down the whole sheet and passed for grid lines. |
+| `objects_long_43` service counter lying | Accepted, both: square to the camera, 2.2 and 2.1. The image tool drew each counter TWICE in its cell, one above the other; the lower ones were cleared in the `sprites/` copy only (`even` split). The service counter is now drawn in all four ways, with `wide/service_counter.png`. |
+| `objects_long_44` tram lying (second try) | **Rejected**: each tram at a slant, running up to the right, pantograph up, two poles and overhead wires running into the grid lines, rails under it; 1.5 times as long as tall, not 3. Not in `sprites/`; asked a third time (the tram's look no longer asks for a pole on its roof). The refused `wide/tram_h1.png`, `tram_h2.png`, `tram.png` of 12.19 are still on disk. |
+| `objects_long_45` cargo pallet, cargo net | Accepted, all eight (pallet 1.8 / 2.1, net 2.8 / 2.6). |
+| `objects_long_46` haystack, tool bench | Haystack accepted, all four (1.7 lying, 1.5 standing: short but soft at the ends; low, light, flat-topped, a person reads as standing on it). Tool bench standing accepted (1.9); **lying not cut**: a front view of the bench with legs and pegboard, 1.1. |
+| `objects_long_47` work table, drying rack | Work table accepted, all four (1.6 / 2.0; tools and toys, no food). Drying rack standing accepted (1.9); **lying not cut**: a front view of a tall rack, 1.2, a bookcase of toys. Its variant 1 has small red paint drips; the second try asks for no red. |
+| `objects_long_48` coal heap, stalagmites | Standing accepted (coal 1.65 / 1.6, stalagmites 1.6 / 1.7). **Lying not cut**: front views of tall things, 1.2 to 1.4. |
+| `objects_long_49` rock pool, beach grass | Accepted, all eight (pool 1.6 / 1.8, grass 1.9 / 2.1). The grass's sand has no dark outline; the grass is the shape and has one. |
+| `objects_long_50` lane rope | Accepted, all four: 5.3 long, about half a square thick once fitted (the prompt asked a third); seven floats lying, nine (v1) and seven (v2) standing. |
+| `objects_ball_basket` | Accepted, both: a wheeled wire basket seen from a corner, like the crate and the washer; cut with an even split (`cut_objects(even=True)`: the wire passed for grid lines). |
+
+**Cutter changes**: the sheets of 12.20 take their lines at `share` 0.8 (the
+outlines of a pallet base, a table top and a bunker rim lined up across a row
+at the usual half); `objects_long_41` and `_43` are cut on an even split; a
+lying drawing refused here is in `sprite_prompts_rooms.NOT_CUT`, merged into
+the list the cutter reads. Both scripts exit 0; no tracked file of `assets/`
+changed but `ui/ornaments/cat/paw_trail.png` and `ornaments.json`.
+
+**Now fully drawn** (all of h1, v1, h2, v2 and the base file, or both
+one-square variants): service counter, steps, cargo pallet, cargo net,
+haystack, work table, rock pool, beach grass, lane rope, ball basket.
+**Standing only**: tool bench, drying rack, coal heap, stalagmites (asked
+again lying on `objects_long_51`), tram (`objects_long_44`, third try).
+
+### 12.22 The long bench, a reception desk and the standing fence (2026-12-02)
+
+**Asked** (owner, 2026-12-02, through the coordinator): "Redraw" the LONG
+BENCH: people can stand on it, but its upright drawing reads as a long table
+(which blocks) and its second drawing is the green iron park bench (wrong
+indoors). A new indoor wooden bench, lying and standing, two variants, both
+fit for indoors, cut over `wide/long_bench_*` with the old files kept. A HOTEL
+RECEPTION DESK (the hotel uses the school pupil's desk): two squares, blocks,
+a polished counter with a bell, a guest book, keys, a small lamp. And the
+upright FENCE reads as a row of poles (posts with a grey strip): a second try
+of the standing fence with its pickets seen. All three after the second tries.
+
+| Sheet | Grid | What | Cut to |
+|---|---|---|---|
+| `objects_long_52` | 2 x 2, 1:1 | long bench: low backrest, seat planks, short legs; honey wood; dark walnut with a red cushion | over `wide/long_bench_h1 ... _v2` and `long_bench.png` (spec `replace`) |
+| `objects_long_53` | 2 x 2, 1:1 | reception desk: bell, guest book, lamp, keys on a board; mahogany with a marble top; oak with green leather | `wide/reception_desk_h1 ... _v2`, `reception_desk.png` |
+| `objects_long_54` | 2 x 1, 16:9 | fence standing, v1 and v2, pickets overlapping up the cell | over `wide/fence_v1.png`, `fence_v2.png` |
+
+**Kept**: the old bench and standing fence files are in `output/old/`
+(`long_bench*_before.png`, `fence_v1_before.png`, `fence_v2_before.png`). The
+long bench also stands outdoors in the data (Garden, Square, Yard, Street,
+Pier, Playground and more; docs/Settings.md), so the green park bench is kept
+as a kind of its own should the data want one: `wide/park_bench_h1.png`,
+`park_bench_v1.png` and `park_bench.png` (one variant; copied from the old
+`long_bench_h2` and `_v2`, not made by the cutter).
+
+**Code**: prompts in `tool/sprite_prompts_rooms.py` (the bench's new look
+replaces `LONG_OBJECTS["long bench"]`; the record of the old prompt is kept);
+the plan puts the reception desk in the hotel Lobby (`more_settings.dart`'s
+Reception and Front Desk could take it too). A sheet of second tries
+(`retry`) now redraws cells refused elsewhere (`LONG_UNUSABLE`), and its
+variant 1 keeps the colours of the drawing on its reference sheet. Run with
+none delivered: both scripts exit 0.

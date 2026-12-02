@@ -2877,8 +2877,8 @@ WAITING_OBJECTS = {
     "tram": (
         "three", True, True,
         "a small old-fashioned city TRAM " + _VEHICLE + ". Lying, over three squares: a long "
-        "flat roof with a pole rising to an overhead wire (the wire not drawn), and the near "
-        "side with a row of windows, a door and small wheels on rails. Standing: the long "
+        "flat roof with NOTHING standing up on it (no pole, no pantograph), and the "
+        "near side with a row of windows, a door and small wheels. Standing: the long "
         "roof running up the cell, and the rounded front with a wide windscreen, one "
         "headlight and a bumper at the bottom. A tram is LONG AND LOW: lying, exactly three "
         "times as long as it is tall. The ROOF is plain and flat from end to end: a token "
@@ -3697,11 +3697,14 @@ LONG_SHEETS[variants.SERVICE_AGAIN] = variants.service_again_sheet()  # new13 (1
 LONG_SHEETS["objects_long_38"]["share"] = 0.95
 LONG_SHEETS[variants.TRAM_AGAIN] = variants.tram_again_sheet()  # new13 (12.19)
 LONG_SHEETS.update(rooms.sheets())  # the rooms left thin (12.20)
+variants.NOT_CUT.update(rooms.NOT_CUT)  # their lying drawings refused (12.21)
 LONG_IMPORTANT = len(LONG_DRAWN_SHEETS) + len(LONG_DRAWN_CORNERS)
 
 
 def check_long_sheets():
     asked = {}
+    # drawn again on purpose (the long bench, owner 2026-12-02: "Redraw")
+    replaced = {n for s in LONG_SHEETS.values() if s.get("replace") for n in s["names"]}
     for sheet, s in LONG_SHEETS.items():
         if len(s["cells"]) > s["cols"] * s["rows"]:
             sys.exit(f"{sheet}: its cells do not fit its grid")
@@ -3729,7 +3732,7 @@ def check_long_sheets():
         for way in ways:
             have = (name, way) in asked
             if way == first and name in LONG_DRAWN:
-                if have and name not in LONG_VEHICLES:
+                if have and name not in LONG_VEHICLES and name not in replaced:
                     sys.exit(f"{name} {way} is asked for again; it is the drawing in use")
             elif not have:
                 sys.exit(f"no sheet asks for {name} {way}")
@@ -3791,7 +3794,8 @@ def long_sheet_prompt(sheet):
                 "heavy, its whole top taken up, so that there is plainly no room to stand")
         first = (f"Variant 1 has the colours of the one ALREADY DRAWN and shown on the "
                  f"reference sheet ({one}). "
-                 if second or short or (name in LONG_CORNER_TOO and corner) else
+                 if second or short or s.get("retry") or (name in LONG_CORNER_TOO and corner)
+                 else
                  f"Variant 1 has the COLOURS of the one already in the game ({one}), but "
                  "NOT its view: that one is a flat plan from above and is replaced. "
                  if redraw else
@@ -5421,7 +5425,7 @@ def main():
     dune = [n for n in todo if n in variants.REDRAW]
     orn = [n for n in todo if n in ornaments.SHEETS and n not in again]
     work = [n for n in todo if n == variants.WORKTOP_SHEET]
-    thin = [n for n in todo if n in rooms.SHEETS_ALL]
+    thin = [n for n in todo if n in rooms.SHEETS_ALL and n not in again]
     rest = [n for n in todo
             if n not in redrawn + again + new_ui + waiting + firsts + dune + orn + work + thin]
 

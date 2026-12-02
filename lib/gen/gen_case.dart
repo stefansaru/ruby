@@ -113,10 +113,19 @@ GenOutcome generateCase(GenConfig cfg) {
     }
     pass(Gate.variety);
 
-    // Extras last, so they never decide which draw is accepted.
-    final full = parseCase(
-      writeCase(back.copyWith(extras: chooseExtras(back, cfg, rnd))),
-    );
+    // Extras last, so they never decide which draw is accepted. Counted as
+    // statements they must not make the case harder for the logic solver
+    // (GEN-035, GEN-039): the last are let go until they do not (no random
+    // call; hard-068 of 2026-12-02 needed a what-if with all of them).
+    final extras = chooseExtras(back, cfg, rnd);
+    while (extras.isNotEmpty &&
+        solveLogic(back.copyWith(clues: <Clue>[...back.clues, ...extras]))
+                .hardest
+                .index >
+            hardest.index) {
+      extras.removeLast();
+    }
+    final full = parseCase(writeCase(back.copyWith(extras: extras)));
     return GenOutcome(full, grade, funnel, draw, <Family>[
       for (final Candidate x in chosen) x.family,
     ]);

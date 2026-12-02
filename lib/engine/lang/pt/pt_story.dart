@@ -5,6 +5,7 @@
 library;
 
 import '../../atoms.dart';
+import '../../clue.dart';
 import '../../logic_solver.dart';
 import '../../model.dart';
 import '../../story.dart';
@@ -206,6 +207,20 @@ mixin PtHints on WordingBase, PtNames, PtCommon, PtStatements, PtStory {
       case WrongReason.statement:
         final said = denied(c, why.said!, mode);
         if (said != null) return '$head: ali $said.';
+        // A statement about others too ("sozinha", "a única", "abaixo de
+        // Bea") has no plain opposite: whose statement it breaks
+        // (2026-12-02, TODO 186). Brazil "a afirmação dela", Portugal "a
+        // sua afirmação".
+        final dono = c.people[person].gender == Gender.male
+            ? Dono.ele
+            : Dono.ela;
+        final whose = seu('a', 'afirmação', dono);
+        final what = why.said;
+        if (what is Rel) {
+          return '$head: isso contraria $whose sobre '
+              '${quem(c, what.other, mode)}.';
+        }
+        return '$head: isso contraria $whose.';
       case WrongReason.clash:
         final both = '${quem(c, person, mode)} e ${quem(c, why.other!, mode)}';
         final n = (why.line ?? 0) + 1;
@@ -244,17 +259,21 @@ mixin PtHints on WordingBase, PtNames, PtCommon, PtStatements, PtStory {
     if (index == null) return '';
     if (index == victimRule) {
       final find = findOf(c, mode);
+      // "A área da vítima", not "essa área": said also when the area is
+      // not yet one the grid can light (2026-12-02, TODO 186).
       if (find.key == 'victim') {
-        return 'A vítima estava sozinha com o assassino, por isso essa área '
-            'tem exatamente **duas** pessoas.';
+        return 'A vítima estava sozinha com o assassino, por isso a área da '
+            'vítima tem exatamente **duas** pessoas.';
       }
+      final n = findNoun(find);
+      final area = 'a área ${contrair('de', artigo(n))} ${n.$1}';
       if (find.named) {
-        return 'Um gato ${findDid(find)} ${aCoisa(find)}, por isso essa '
-            'área tem exatamente **dois**.';
+        return 'Um gato ${findDid(find)} ${aCoisa(find)}, por isso $area '
+            'tem exatamente **dois**.';
       }
       final (String um, String quem) = umDeles(c, mode);
-      return 'Só $um $quem ${findDid(find)} ${aCoisa(find)}, por isso essa '
-          'área tem ${aCoisa(find)} e exatamente **$um** $quem.';
+      return 'Só $um $quem ${findDid(find)} ${aCoisa(find)}, por isso $area '
+          'tem ${aCoisa(find)} e exatamente **$um** $quem.';
     }
     if (index == noTouchRule) return semVizinhos();
     final what = c.clues[index];
@@ -316,14 +335,83 @@ mixin PtHints on WordingBase, PtNames, PtCommon, PtStatements, PtStory {
             'isso mais ninguém pode estar '
             '${out.length == 1 ? 'lá' : 'neles'}.';
       case Technique.subset:
+        // The group named and its lines listed (2026-12-02, TODO 186).
+        if (s.group.isNotEmpty && s.lines.isNotEmpty) {
+          final who = joined(<String>[
+            for (final q in s.group) quem(c, q, mode),
+          ], 'e');
+          // "a **linha 4**", "as **linhas 4, 5 e 6**".
+          String list(bool rows) {
+            final n = <String>[
+              for (final l in s.lines)
+                if (l.$2 == rows) '${l.$3 + 1}',
+            ];
+            if (n.isEmpty) return '';
+            final word = rows ? 'linha' : 'coluna';
+            return n.length == 1
+                ? 'a **$word ${n.first}**'
+                : 'as **${word}s ${joined(n, 'e')}**';
+          }
+
+          final rows = list(true);
+          final cols = list(false);
+          final where = two
+              ? ' da $grade ${gridName(c, s.lines.first.$1)}'
+              : '';
+          final lines = <String>[
+            if (rows.isNotEmpty) rows,
+            if (cols.isNotEmpty) cols,
+          ].join(' e ');
+          // The simpler sentence (owner ruling 2026-12-02).
+          return '${capital(who)} ocupam $lines$where, por isso mais ninguém '
+              'pode estar lá.';
+        }
         return 'Alguns só podem estar em tantas linhas ou colunas quantos '
             'eles são, por isso mais ninguém pode estar nessas linhas ou '
             'colunas.';
       case Technique.whatIf:
-        return 'Um dos quadrados possíveis ${para(s.person)} leva a um beco '
-            'sem saída, por isso está descartado.';
+        // The square tried and what goes wrong there (2026-12-02, TODO 186).
+        final dead = s.deadEnd;
+        final out = s.squaresOut;
+        if (dead != null && s.person != null && out.length == 1) {
+          final who = quem(c, s.person!, mode);
+          return 'Se $who estivesse na **${square(c, out.first)}**, '
+              '${_deadEnd(c, dead, mode)}, por isso $who não pode estar lá.';
+        }
+        return 'Um dos quadrados possíveis ${para(s.person)} não pode ser, '
+            'por isso está descartado.';
       case Technique.liarSplit:
         return 'Exatamente uma afirmação é falsa: $testeCadaUma.';
+    }
+  }
+
+  /// What goes wrong at a dead end: "**Ben** ficaria sem quadrado".
+  String _deadEnd(CaseDef c, DeadEnd dead, Mode mode) {
+    final two = c.grids.length > 1;
+    switch (dead.kind) {
+      case DeadEndKind.noSquare:
+        return '${quem(c, dead.person!, mode)} ficaria sem quadrado';
+      case DeadEndKind.noOne:
+        final (grid, isRow, index) = dead.line!;
+        final where = two ? ' da $grade ${gridName(c, grid)}' : '';
+        return 'ninguém poderia estar na '
+            '**${isRow ? 'linha' : 'coluna'} ${index + 1}**$where';
+      case DeadEndKind.tooFew:
+        final who = joined(<String>[
+          for (final q in dead.group) quem(c, q, mode),
+        ], 'e');
+        return '$who não teriam linhas ou colunas suficientes para todos';
+      case DeadEndKind.count:
+        final i = dead.clue;
+        if (i == null || i == victimRule) {
+          return 'o que diz a carta ${quem(c, c.victim, mode, prep: 'de')} '
+              'não poderia ser verdade';
+        }
+        if (i == noTouchRule) return 'dois estariam em quadrados vizinhos';
+        final speaker = c.clues[i].subject;
+        return speaker == null
+            ? 'a afirmação não poderia ser verdade'
+            : 'o que ${quem(c, speaker, mode)} disse não poderia ser verdade';
     }
   }
 }

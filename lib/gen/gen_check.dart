@@ -31,7 +31,12 @@ String? checkShipped(String text, Tier tier) {
       misshapenObject(c) ??
       bareRoom(c) ??
       looseMount(c) ??
-      dryPier(c);
+      dryPier(c) ??
+      looseBridge(c) ??
+      shutOutdoors(c) ??
+      smallWater(c) ??
+      crowdedKind(c) ??
+      misplacedGrid(c);
   if (misplaced != null) return misplaced;
   final victim = c.people[c.victim];
   if (c.victim != c.people.length - 1) return 'the victim is not listed last';
@@ -230,15 +235,16 @@ String? looseMount(CaseDef c) {
 }
 
 /// Null when every room of [c] that stands at the water's edge
-/// ([pierRooms]: a Pier, a Jetty, a Boat House...) shares a wall with a
-/// water room ([waterRooms]) on its own grid (GEN-051), otherwise what is
+/// ([pierRooms]: a Pier, a Jetty, a Boat House...) has at least
+/// [pierWetSquares] squares beside a water room ([waterRooms]) on its own
+/// grid (GEN-051, two since the evening of 2026-12-02), otherwise what is
 /// wrong with the first that does not. A door is not needed: the wall is
 /// the water's edge.
 String? dryPier(CaseDef c) {
   for (var a = 0; a < c.areas.length; a++) {
     final name = c.areas[a].name;
     if (!pierRooms.contains(name)) continue;
-    final wet = c.cells.any(
+    final wet = c.cells.where(
       (Cell x) =>
           x.area == a &&
           Side.values.any((Side side) {
@@ -247,7 +253,165 @@ String? dryPier(CaseDef c) {
                 waterRooms.contains(c.areas[c.cells[other].area].name);
           }),
     );
-    if (!wet) return 'the $name touches no water';
+    if (wet.isEmpty) return 'the $name touches no water';
+    if (wet.length < pierWetSquares) {
+      return 'the $name meets the water at ${wet.length} square only';
+    }
+  }
+  return null;
+}
+
+/// The setting's spec of each area of [c], by the area's index; null for
+/// an area the setting does not have (left to [misplacedObject]).
+List<AreaSpec?> _specsOf(CaseDef c, SettingDef setting) => <AreaSpec?>[
+  for (final AreaDef a in c.areas)
+    setting.areas.where((AreaSpec s) => s.name == a.name).firstOrNull,
+];
+
+/// Null when every footbridge of [c] ([bridgeKinds]) lies over a water
+/// room and reaches land at both ends (GEN-053, [spansWater]), otherwise
+/// the first that does not.
+String? looseBridge(CaseDef c) {
+  final setting = findSetting(c.setting);
+  if (setting == null) return 'unknown setting ${c.setting}';
+  final specs = _specsOf(c, setting);
+  for (final group in objectsOf(c)) {
+    final first = c.cells[group.first];
+    final kind = c.kinds[first.kind].name;
+    if (!bridgeKinds.contains(kind)) continue;
+    final where = 'the $kind at ${c.cellLabel(first.index)}';
+    final room = c.areas[first.area].name;
+    if (!waterRooms.contains(room)) return '$where is not over water';
+    final grid = c.grids[first.grid];
+    bool land(int r, int k) {
+      if (r < 0 || k < 0 || r >= grid.rows || k >= grid.cols) return false;
+      final at = grid.cellAt[r][k];
+      if (at < 0) return false;
+      final spec = specs[c.cells[at].area];
+      return spec != null && !spec.indoor && !waterRooms.contains(spec.name);
+    }
+
+    final squares = <(int, int)>[
+      for (final x in group) (c.cells[x].row, c.cells[x].col),
+    ];
+    if (!spansWater(squares, land)) {
+      return '$where does not reach land at both ends';
+    }
+  }
+  return null;
+}
+
+/// Null when every outdoor room of [c] reaches the open air (GEN-054): it
+/// touches the grid's outline, or another outdoor room that does, and so
+/// on; otherwise the first that is shut in by rooms indoors (a Bow walled
+/// in between the Cabin and the Galley, a Garden as a courtyard).
+String? shutOutdoors(CaseDef c) {
+  final setting = findSetting(c.setting);
+  if (setting == null) return 'unknown setting ${c.setting}';
+  final specs = _specsOf(c, setting);
+  bool outdoor(int cell) => !(specs[c.cells[cell].area]?.indoor ?? true);
+  final open = <int>{};
+  final todo = <int>[];
+  for (final x in c.cells) {
+    if (!outdoor(x.index)) continue;
+    if (Side.values.any((Side s) => c.neighbor(x.index, s) < 0)) {
+      open.add(x.index);
+      todo.add(x.index);
+    }
+  }
+  while (todo.isNotEmpty) {
+    final at = todo.removeLast();
+    for (final s in Side.values) {
+      final next = c.neighbor(at, s);
+      if (next >= 0 && outdoor(next) && open.add(next)) todo.add(next);
+    }
+  }
+  for (var a = 0; a < c.areas.length; a++) {
+    if (specs[a]?.indoor ?? true) continue;
+    if (!c.cells.any((Cell x) => x.area == a && open.contains(x.index))) {
+      return 'the ${c.areas[a].name} is shut in by rooms indoors';
+    }
+  }
+  return null;
+}
+
+/// Null when every room of [c] drawn with the water floor has at least
+/// [waterRoomMin] squares (GEN-055), otherwise the first that has fewer.
+String? smallWater(CaseDef c) {
+  for (var a = 0; a < c.areas.length; a++) {
+    if (floorOf(c.areas[a].name, c.setting) != 'water') continue;
+    final size = c.cells.where((Cell x) => x.area == a).length;
+    if (size < waterRoomMin) {
+      return 'the ${c.areas[a].name} is $size squares of water';
+    }
+  }
+  return null;
+}
+
+/// Null when [c] can be counted at a glance (GEN-056): no room holds more
+/// than [kindsPerRoom] objects of one kind, and no two long or cornered
+/// objects of one kind share a side (they read as one object); otherwise
+/// the first that breaks it.
+String? crowdedKind(CaseDef c) {
+  final groups = objectsOf(c);
+  final count = <(int, int), int>{};
+  final groupOf = <int, int>{};
+  for (var i = 0; i < groups.length; i++) {
+    final first = c.cells[groups[i].first];
+    final n = count[(first.area, first.kind)] =
+        (count[(first.area, first.kind)] ?? 0) + 1;
+    if (n > kindsPerRoom) {
+      return 'the ${c.areas[first.area].name} holds $n of the '
+          '${c.kinds[first.kind].name}';
+    }
+    for (final x in groups[i]) {
+      groupOf[x] = i;
+    }
+  }
+  for (var i = 0; i < groups.length; i++) {
+    if (groups[i].length < 2) continue;
+    for (final x in groups[i]) {
+      for (final s in Side.values) {
+        final next = c.neighbor(x, s);
+        final j = next < 0 ? null : groupOf[next];
+        if (j == null || j == i || c.cells[next].kind != c.cells[x].kind) {
+          continue;
+        }
+        return 'two of the ${c.kinds[c.cells[x].kind].name} touch at '
+            '${c.cellLabel(x)}';
+      }
+    }
+  }
+  return null;
+}
+
+/// Null when the rooms of a case of two grids stand on the grid their
+/// names allow (GEN-057, [AreaSpec.grid]: no Kitchen "Upstairs") and a grid
+/// named after a room holds it ([AreaSpec.namesGrid]: the grid "Paddock"
+/// has the Paddock); otherwise the first that does not. A case of one grid
+/// has nothing to agree with.
+String? misplacedGrid(CaseDef c) {
+  if (c.grids.length != 2) return null;
+  final setting = findSetting(c.setting);
+  if (setting == null) return 'unknown setting ${c.setting}';
+  final specs = _specsOf(c, setting);
+  final gridOf = <int, int>{for (final x in c.cells) x.area: x.grid};
+  for (var a = 0; a < c.areas.length; a++) {
+    final want = specs[a]?.grid;
+    if (want != null && gridOf[a] != want) {
+      return 'the ${c.areas[a].name} is on the grid '
+          '${c.grids[gridOf[a]!].name}';
+    }
+  }
+  for (final spec in setting.areas) {
+    if (!spec.namesGrid) continue;
+    final held = <int>[
+      for (var a = 0; a < c.areas.length; a++)
+        if (c.areas[a].name == spec.name && gridOf[a] == spec.grid) a,
+    ];
+    if (held.isEmpty) {
+      return 'the grid ${c.grids[spec.grid!].name} has no ${spec.name}';
+    }
   }
   return null;
 }

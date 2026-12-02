@@ -77,10 +77,10 @@ const Map<String, String> ptptLessons = <String, String>{
       'O Mar só tem um quadrado na linha 3. Toca nele.',
   'Tap the lamp for hints.':
       'Toca na lâmpada para veres pistas.',
-  'Every mark is a square where {C} can still be. The bar under the grid gives the reason. Tap the lamp again for the next reason.':
-      'Cada marca é um quadrado onde {C} ainda pode estar. A barra por baixo da grelha explica o motivo. Toca outra vez na lâmpada para veres o motivo seguinte.',
-  'One mark is left, and it is green. Tap it.':
-      'Sobrou uma só marca, e é verde. Toca nela.',
+  'A mark is a square left for {C}. The bar says why; the lamp goes on.':
+      'Uma marca é um quadrado que sobra para {C}. A barra diz porquê; a lâmpada continua.',
+  'One green mark is left. Tap it.':
+      'Sobra uma marca verde. Toca nela.',
   'The **+** on a card gives another true statement. No case needs them; they are there when you want a nudge. Tap it.':
       'O **+** de uma carta dá mais uma afirmação verdadeira. Nenhum caso precisa delas; estão lá para quando quiseres uma ajudinha. Toca nele.',
   'The round arrow clears the board. Tap it.':

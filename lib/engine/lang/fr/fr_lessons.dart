@@ -126,10 +126,10 @@ const Map<String, String> frLessons = <String, String>{
       "Touchez l'ampoule pour avoir un indice.",
   'The marks':
       "Les marques",
-  'Every mark is a square where {C} can still be. The bar under the grid gives the reason. Tap the lamp again for the next reason.':
-      "Chaque marque est une case où {C} peut encore être. La barre sous la grille donne la raison. Touchez encore l'ampoule pour la raison suivante.",
-  'One mark is left, and it is green. Tap it.':
-      "Il reste une seule marque, et elle est verte. Touchez-la.",
+  'A mark is a square left for {C}. The bar says why; the lamp goes on.':
+      "Une marque : une case possible pour {C}. La barre dit pourquoi ; l'ampoule continue.",
+  'One green mark is left. Tap it.':
+      "Il reste une marque verte. Touchez-la.",
   'One more statement':
       "Une déclaration de plus",
   'The **+** on a card gives another true statement. No case needs them; they are there when you want a nudge. Tap it.':

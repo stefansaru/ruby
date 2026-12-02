@@ -11,6 +11,7 @@ library;
 
 import 'atoms.dart';
 import 'clue.dart';
+import 'hint_support.dart';
 import 'logic_solver.dart';
 import 'model.dart';
 import 'session.dart';
@@ -286,7 +287,19 @@ class _Walk {
     : marks = <int>{
         for (var x = 0; x < c.cells.length; x++)
           if (c.canOccupy(x) && !fixed.containsValue(x)) x,
-      };
+      },
+      seen = <Set<int>>[
+        for (var q = 0; q < c.people.length; q++)
+          if (fixed.containsKey(q))
+            <int>{fixed[q]!}
+          else
+            <int>{
+              for (var x = 0; x < c.cells.length; x++)
+                if (c.canOccupy(x) &&
+                    !fixed.values.any((int f) => c.conflict(f, x)))
+                  x,
+            },
+      ];
 
   final CaseDef c;
 
@@ -300,7 +313,23 @@ class _Walk {
 
   /// The squares still possible for [p].
   final Set<int> marks;
+
+  /// What the walk has shown of everybody else: the squares the board
+  /// leaves them, less those a step took away (GEN-052). [p]'s are
+  /// [marks].
+  final List<Set<int>> seen;
+
+  /// The (person, square) pairs the walk has shown ruled out, as
+  /// [Supports.key] numbers.
+  final Set<int> told = <int>{};
   final List<WalkStep> out = <WalkStep>[];
+
+  int _key(int q, int x) => q * c.cells.length + x;
+
+  void _show(int q, int x) {
+    told.add(_key(q, x));
+    if (q != p) seen[q].remove(x);
+  }
 
   /// Adds a step that takes [gone] away. One that takes nothing away is
   /// not told, unless it must be ([always]: words a walk rests on, or a
@@ -338,13 +367,21 @@ class _Walk {
         technique: technique,
       ),
     );
+    for (final x in removed) {
+      _show(p, x);
+    }
+    othersGone.forEach((int q, Set<int> xs) {
+      for (final x in xs) {
+        _show(q, x);
+      }
+    });
     marks.removeAll(removed);
     return true;
   }
 
   /// The walk from the solver's [steps]. With [cell] it ends when only
   /// that square is left; with [stopAt] it ends with the step that takes
-  /// that square away.
+  /// that square away, and tells only what that square rests on.
   HintWalk tell(List<LogicStep> steps, {int? cell, int? stopAt}) {
     final start = Set<int>.of(marks);
     bool done() => stopAt != null && !marks.contains(stopAt);
@@ -362,6 +399,7 @@ class _Walk {
         WalkCause.words,
         const <int>{},
         clue: lie,
+        areas: _clueAreas(c.clues[lie!]),
         always: true,
       );
     }
@@ -371,113 +409,79 @@ class _Walk {
     // the same step (owner, 2026-12-01: one step per statement).
     final folded = <int>{};
 
-    // 1. Their own statements about a square, in the order of their card.
     final clues = List<Clue>.of(c.clues);
     final false_ = lie;
     if (false_ != null) clues[false_] = negate(clues[false_]);
     // Not in a liar case whose lie the solver has not found: any of
     // their statements may be the false one, and proves nothing.
     final trusted = !c.liar || false_ != null;
-    for (final a in Atoms(c, clues, rules: false).unary) {
-      if (done() || !trusted) break;
-      if (a.person != p || c.clues[a.clue].subject != p) continue;
-      // What the same statement rules out for the others, as the solver
-      // took it away.
-      final same = <int>[
-        for (var i = 0; i < steps.length; i++)
-          if (steps[i].technique == Technique.clue &&
-              steps[i].clue == a.clue &&
-              !folded.contains(i))
-            i,
-      ];
-      final told = _add(
-        describeStep(
-          c,
-          LogicStep(Technique.clue, person: p, clue: a.clue),
-          mode: mode,
-          lie: lie,
-        ),
-        WalkCause.ownStatement,
-        <int>{
-          for (final x in marks)
-            if (!a.test.test(c, x)) x,
-        },
-        clue: a.clue,
-        objects: _objects(c, a.test),
-        lines: _linesOf(c, a.test, null),
-        areas: _areasOf(a.test),
-        othersGone: _gone(<LogicStep>[for (final i in same) steps[i]]),
-      );
-      if (told) folded.addAll(same);
-    }
 
-    // 2. The rows and columns of the people already placed.
-    if (!done()) {
+    // 1. Their own statements about a square, in the order of their card,
+    // and 2. the rows and columns of the people already placed. Not in
+    // the walk of a wrong placement, which tells only what rules its
+    // square out (2026-12-02, GEN-052).
+    if (stopAt == null) {
+      for (final a in Atoms(c, clues, rules: false).unary) {
+        if (!trusted) break;
+        if (a.person != p || c.clues[a.clue].subject != p) continue;
+        // What the same statement rules out for the others, as the
+        // solver took it away.
+        final same = <int>[
+          for (var i = 0; i < steps.length; i++)
+            if (steps[i].technique == Technique.clue &&
+                steps[i].clue == a.clue &&
+                !folded.contains(i))
+              i,
+        ];
+        final said = _add(
+          describeStep(
+            c,
+            LogicStep(Technique.clue, person: p, clue: a.clue),
+            mode: mode,
+            lie: lie,
+          ),
+          WalkCause.ownStatement,
+          <int>{
+            for (final x in marks)
+              if (!a.test.test(c, x)) x,
+          },
+          clue: a.clue,
+          objects: _objects(c, a.test),
+          lines: _linesOf(c, a.test, null),
+          areas: _areasOf(a.test),
+          othersGone: _gone(<LogicStep>[for (final i in same) steps[i]]),
+        );
+        if (said) folded.addAll(same);
+      }
       _add(words.hintTaken(c, p, mode), WalkCause.taken, <int>{
         for (final x in marks)
           if (fixed.values.any((int y) => c.conflict(x, y))) x,
       });
     }
 
-    // 3. Whatever else the solver needed. Which of its steps to tell,
-    // last to first: those that ruled out a square of the person, and
-    // before a step that rests on someone else, those about that someone.
-    final focus = <int, Set<int>>{};
-    final needed = <int>{p};
-    // A row or column only one person can still be in rests on everybody
-    // else having left it: the step that took each one's last square in
-    // it is told too (owner, 2026-12-01, problem 29: "Row 1 must hold
-    // someone, and only Bea can still be there" was said without the step
-    // that took the victim out of row 1).
-    final leftLine = <int, Set<int>>{};
-    for (var i = steps.length - 1; i >= 0; i--) {
-      final s = steps[i];
-      if (s.technique == Technique.single && fixed.containsKey(s.person)) {
-        continue;
-      }
-      final touched = <int>{
-        for (final (int q, int _) in s.removed)
-          if (needed.contains(q)) q,
-        ...?leftLine[i],
-      };
-      if (touched.isEmpty) continue;
-      focus[i] = touched;
-      needed.addAll(_restsOn(c, s));
-      final line = s.line;
-      if (s.technique == Technique.lastInLine && line != null) {
-        for (var q = 0; q < c.people.length; q++) {
-          if (q == s.person || fixed.containsKey(q)) continue;
-          for (var j = i - 1; j >= 0; j--) {
-            final t = steps[j];
-            if (t.technique == Technique.single &&
-                fixed.containsKey(t.person)) {
-              continue;
-            }
-            if (t.removed.any(
-              ((int, int) r) => r.$1 == q && _inLine(c, line, r.$2),
-            )) {
-              (leftLine[j] ??= <int>{}).add(q);
-              break;
-            }
-          }
-        }
-      }
-    }
-    // The squares still possible for everyone, as the solver began.
-    final cand = <Set<int>>[
-      for (var q = 0; q < c.people.length; q++)
-        <int>{
-          if (fixed.containsKey(q))
-            fixed[q]!
-          else
-            for (var x = 0; x < c.cells.length; x++)
-              if (c.canOccupy(x)) x,
-        },
+    // 3. Whatever else the solver needed (GEN-052): the steps that rule
+    // out the person's squares left, and before each, the steps that
+    // ruled out what it rests on, and so on back; nothing else.
+    final sup = Supports(c, clues, fixed, steps);
+    bool known(int k) => told.contains(k) || sup.free(k);
+    final needed = <int>{};
+    final work = <int>[
+      if (stopAt != null)
+        _key(p, stopAt)
+      else if (cell != null)
+        for (final x in marks)
+          if (x != cell) _key(p, x),
     ];
-    var i = 0;
-    while (i < steps.length && !done()) {
-      // One statement's steps in a row are one step: the solver takes a
-      // statement person by person, the player reads it once.
+    while (work.isNotEmpty) {
+      final k = work.removeLast();
+      if (known(k) || !needed.add(k)) continue;
+      work.addAll(sup.of(k) ?? const <int>{});
+    }
+
+    // The steps as the player reads them: one statement's steps in a
+    // row are one (the solver takes a statement person by person).
+    final units = <(int, int)>[];
+    for (var i = 0; i < steps.length;) {
       var j = i + 1;
       if (steps[i].technique == Technique.clue) {
         while (j < steps.length &&
@@ -486,42 +490,154 @@ class _Walk {
           j++;
         }
       }
-      final run = <LogicStep>[
-        for (var k = i; k < j; k++)
-          if (!folded.contains(k)) steps[k],
-      ];
-      final touched = <int>{
-        for (var k = i; k < j; k++)
-          if (!folded.contains(k)) ...?focus[k],
+      units.add((i, j));
+      i = j;
+    }
+    List<int> pairsOf(int u) => <int>[
+      for (var k = units[u].$1; k < units[u].$2; k++)
+        if (!folded.contains(k))
+          for (final (int q, int x) in steps[k].removed) _key(q, x),
+    ];
+    final toTell = <int>[
+      for (var u = 0; u < units.length; u++)
+        if (pairsOf(u).any(needed.contains)) u,
+    ];
+    // A statement told again later is told once, at the later place,
+    // when nothing told in between rests on what it showed the first
+    // time (2026-12-02, TODO 186).
+    int? sentence(int u) {
+      final s = steps[units[u].$1];
+      final i = s.clue;
+      return i != null &&
+              (s.technique == Technique.clue ||
+                  s.technique == Technique.pair ||
+                  s.technique == Technique.counting)
+          ? i
+          : null;
+    }
+
+    final carry = <int, List<int>>{};
+    final merged = <int>{};
+    for (var a = 0; a < toTell.length; a++) {
+      final u = toTell[a];
+      final key = sentence(u);
+      if (key == null) continue;
+      var b = a + 1;
+      while (b < toTell.length && sentence(toTell[b]) != key) {
+        b++;
+      }
+      if (b == toTell.length) continue;
+      final mine = <int>{
+        ...?carry[u],
+        for (final k in pairsOf(u))
+          if (needed.contains(k)) k,
       };
-      for (var k = i; k < j; k++) {
-        for (final (int q, int x) in steps[k].removed) {
-          cand[q].remove(x);
+      var free = true;
+      for (var w = a + 1; w < b && free; w++) {
+        for (final k in <int>[...?carry[toTell[w]], ...pairsOf(toTell[w])]) {
+          if (!needed.contains(k)) continue;
+          if ((sup.of(k) ?? const <int>{}).any(mine.contains)) {
+            free = false;
+            break;
+          }
         }
       }
-      i = j;
-      if (touched.isEmpty) continue;
+      if (!free) continue;
+      (carry[toTell[b]] ??= <int>[]).insertAll(0, mine);
+      merged.add(u);
+    }
+
+    for (final u in toTell) {
+      if (done()) break;
+      if (merged.contains(u)) continue;
+      final (i0, j0) = units[u];
+      final run = <LogicStep>[
+        for (var k = i0; k < j0; k++)
+          if (!folded.contains(k)) steps[k],
+      ];
+      if (run.isEmpty) continue;
       final s = run.first;
+      // What this step shows: what is needed, and whatever else it rules
+      // out that follows from what has been shown.
+      final shown = <int>[];
+      final rests = <int>{};
+      for (final k in <int>[...?carry[u], ...pairsOf(u)]) {
+        if (known(k)) continue;
+        final on = sup.of(k) ?? const <int>{};
+        if (!needed.contains(k) && !on.every(known)) continue;
+        shown.add(k);
+        rests.addAll(on);
+        told.add(k);
+      }
+      // Taken back: [_add] shows them, with the marks as they were.
+      told.removeAll(shown);
+      if (shown.isEmpty) continue;
+      final pairs = <(int, int)>[
+        for (final k in shown) (k ~/ c.cells.length, k % c.cells.length),
+      ];
       final index = s.clue;
       final test = index != null && index >= 0 ? _testOf(c.clues[index]) : null;
-      // The others shown: those the step narrows, and those it rests on.
-      final shown = <int>{...touched, for (final t in run) ..._restsOn(c, t)}
-        ..remove(p)
-        ..removeWhere(fixed.containsKey);
       final person = s.person;
       final placed = s.placed;
       final placedAt = placed == null ? null : c.cells[placed];
+      // The others shown: those the step rests on, and those it is about.
+      final others = <int>{
+        for (final k in rests) k ~/ c.cells.length,
+        if (s.technique == Technique.single ||
+            s.technique == Technique.lastInLine ||
+            s.technique == Technique.intersection ||
+            s.technique == Technique.whatIf)
+          ?person,
+        ...s.group,
+      }..removeWhere((int q) => q == p || fixed.containsKey(q));
+      // A dead end names what goes wrong, from what has been shown.
+      final dead = s.technique == Technique.whatIf
+          ? deadEnd(
+              c,
+              clues,
+              <Set<int>>[
+                for (var q = 0; q < c.people.length; q++)
+                  if (q == p) marks else seen[q],
+              ],
+              pairs.first.$1,
+              pairs.first.$2,
+            )
+          : null;
+      if (dead != null) {
+        others.addAll(<int>[?dead.person, ...dead.group]);
+        others.removeWhere((int q) => q == p || fixed.containsKey(q));
+      }
+      final told_ = LogicStep(
+        s.technique,
+        person: person,
+        clue: index,
+        placed: placed,
+        line: s.line ?? dead?.line,
+        removed: pairs,
+        group: s.group,
+        lines: s.lines,
+        deadEnd: dead,
+      );
+      final othersGone = <int, Set<int>>{};
+      for (final (q, x) in pairs) {
+        if (q != p) (othersGone[q] ??= <int>{}).add(x);
+      }
+      final view = <int, Set<int>>{
+        for (final q in others) q: Set<int>.of(seen[q]),
+      };
+      // "That area": the one area left for the person the count is about
+      // (the victim, or someone who was alone), as shown.
+      final mine = person == null ? null : seen[person];
       _add(
-        describeStep(c, s, mode: mode, lie: lie),
+        describeStep(c, told_, mode: mode, lie: lie),
         WalkCause.solver,
         <int>{
-          for (final t in run)
-            for (final (int q, int x) in t.removed)
-              if (q == p) x,
+          for (final (q, x) in pairs)
+            if (q == p) x,
         },
-        clue: index,
+        clue: index ?? dead?.clue,
         lines: <(int, bool, int)>[
-          ?s.line,
+          ?told_.line,
           ...s.lines,
           if (placedAt != null) ...<(int, bool, int)>[
             (placedAt.grid, true, placedAt.row),
@@ -534,33 +650,43 @@ class _Walk {
           ?placed,
           if ((s.technique == Technique.intersection && s.line == null) ||
               s.technique == Technique.whatIf)
-            ...s.squaresOut,
+            ...told_.squaresOut,
         },
         areas: <int>{
-          if (test != null) ..._areasOf(test),
-          // "That area": the one area left for the person the count is
-          // about (the victim, or someone who was alone).
+          if (index != null && index >= 0) ..._clueAreas(c.clues[index]),
           if (s.technique == Technique.counting &&
               person != null &&
-              cand[person].isNotEmpty &&
-              cand[person].every(
-                (int x) => c.cells[x].area == c.cells[cand[person].first].area,
+              mine != null &&
+              person != p &&
+              mine.isNotEmpty &&
+              mine.every(
+                (int x) => c.cells[x].area == c.cells[mine.first].area,
               ))
-            c.cells[cand[person].first].area,
+            c.cells[mine.first].area,
+          if (s.technique == Technique.counting &&
+              person == p &&
+              marks.isNotEmpty &&
+              marks.every(
+                (int x) => c.cells[x].area == c.cells[marks.first].area,
+              ))
+            c.cells[marks.first].area,
         },
-        others: <int, Set<int>>{for (final q in shown) q: Set<int>.of(cand[q])},
+        others: view,
         othersGone: switch (s.technique) {
           // A placement and a full line are lit; their marks would bury
-          // the grid.
+          // the grid. What they take away is shown all the same.
           Technique.single ||
           Technique.lastInLine ||
           Technique.subset ||
           Technique.liarSplit => const <int, Set<int>>{},
-          _ => _gone(run),
+          _ => othersGone,
         },
         technique: s.technique,
-        always: touched.any((int q) => q != p),
+        always: true,
       );
+      for (final (q, x) in pairs) {
+        _show(q, x);
+      }
     }
 
     if (cell != null) {
@@ -614,7 +740,10 @@ class _Walk {
 List<WalkStep> _oncePerSentence(List<WalkStep> steps) {
   final out = <WalkStep>[];
   for (final s in steps) {
-    if (out.isEmpty || out.last.text != s.text) {
+    // Two group steps stay two: each rests on its own group (GEN-052).
+    if (out.isEmpty ||
+        out.last.text != s.text ||
+        s.technique == Technique.subset) {
       out.add(s);
       continue;
     }
@@ -632,7 +761,13 @@ List<WalkStep> _oncePerSentence(List<WalkStep> steps) {
         clue: a.clue,
         lines: <(int, bool, int)>{...a.lines, ...s.lines}.toList(),
         objects: <int>{...a.objects, ...s.objects},
-        others: <int, Set<int>>{...a.others, ...s.others},
+        // The marks of others as they were before the first of the two
+        // (GEN-052: never fewer than the walk has shown).
+        others: <int, Set<int>>{
+          for (final e in s.others.entries)
+            e.key: <int>{...e.value, ...?a.gone[e.key]},
+          ...a.others,
+        },
         gone: gone,
         squares: <int>{...a.squares, ...s.squares},
         areas: <int>{...a.areas, ...s.areas},
@@ -644,25 +779,6 @@ List<WalkStep> _oncePerSentence(List<WalkStep> steps) {
   return out;
 }
 
-bool _inLine(CaseDef c, (int, bool, int) line, int x) {
-  final cell = c.cells[x];
-  return cell.grid == line.$1 && (line.$2 ? cell.row : cell.col) == line.$3;
-}
-
-/// The people whose squares step [s] reasons from.
-Set<int> _restsOn(CaseDef c, LogicStep s) {
-  final clue = s.clue;
-  final what = clue != null && clue >= 0 ? c.clues[clue] : null;
-  return <int>{
-    if (s.technique == Technique.intersection ||
-        s.technique == Technique.subset ||
-        s.technique == Technique.single)
-      ?s.person,
-    ...s.group,
-    if (what is Rel) ...<int>[what.subject, what.other],
-  };
-}
-
 /// The test about a square a statement makes, when it makes one.
 CellTest? _testOf(Clue clue) => switch (clue) {
   Is(:final CellTest test) ||
@@ -672,6 +788,18 @@ CellTest? _testOf(Clue clue) => switch (clue) {
   Group(:final CellTest test) => test,
   Negated(:final Clue inner) => _testOf(inner),
   _ => null,
+};
+
+/// The areas a statement names: lit with a step that cites it (2026-12-02,
+/// TODO 186: More people were in the Bridge than in the Cabin and the
+/// false statement of a liar case lit nothing).
+Set<int> _clueAreas(Clue clue) => switch (clue) {
+  More(:final int more, :final int fewer) => <int>{more, fewer},
+  Negated(:final Clue inner) => _clueAreas(inner),
+  _ => switch (_testOf(clue)) {
+    final CellTest test => _areasOf(test),
+    null => const <int>{},
+  },
 };
 
 /// The areas a test about a square names.

@@ -406,9 +406,11 @@ solution A=1:1:1 V=1:2:4
     }
     // The room audit of 2026-12-01: 66 of the 102 rooms asked for
     // something; the Bank no longer does since its counter went to the
-    // food rooms the same evening (input/problem21), so 65.
+    // food rooms the same evening (input/problem21), so 65; and 66 again
+    // since the evening of 2026-12-02, when it came to show the service
+    // counter, drawn lying by then.
     expect(areas, 102);
-    expect(asking, 65);
+    expect(asking, 66);
     // The report: a "Pines" that held only a berry bush.
     expect(must('forest', 'Pines'), <String>{'pine tree'});
     expect(kinds('forest', 'Pines'), isNot(contains('bush')));
@@ -428,10 +430,11 @@ solution A=1:1:1 V=1:2:4
     expect(must('forest', 'Lake'), isEmpty);
     // The Pool is water from wall to wall: only what floats or stands in it.
     // The ladder lay flat on the water; it left on 2026-12-02 ("Only where
-    // work is done"), and nothing else drawn fits the Pool (it waits for a
-    // drawing: two long kinds).
+    // work is done"); the lane rope, drawn floating, came on the evening
+    // of 2026-12-02 (input/new14).
     expect(kinds('hotel', 'Pool'), <String>{
       'air mattress', 'diving board', 'swim ring', 'beach ball', //
+      'lane rope', //
     });
     // No leafy summer tree in the snow.
     for (final s in christmasSettings) {
@@ -683,10 +686,11 @@ solution A=1:4:1 C=1:2:4 V=1:3:2
     // drawings are not planned yet, docs/Art.md section 12.6).
     final inPacks = <SettingDef>[...settings, ...christmasSettings];
     expect(inPacks, hasLength(16));
+    // Fewer since the evening of 2026-12-02: the new drawings filled most
+    // (input/new14); the Frozen Pond lost its bench to the ice rule
+    // (GEN-058), and the Ice Rink, which has none, is below.
     const waitingForLong = <String>{
-      'Garage', 'Dunes', 'Rocks', 'Cave', 'Engine', 'Hold', 'Pool', //
-      'Toy Bench', 'Paint Room', 'Hay Loft', 'Bank', 'Mail Room', //
-      'Post Office', //
+      'Garage', 'Cave', 'Engine', 'Hay Loft', 'Frozen Pond', //
     };
     var areas = 0;
     for (final s in inPacks) {
@@ -703,9 +707,12 @@ solution A=1:4:1 C=1:2:4 V=1:3:2
         // Thirteen rooms keep fewer since the owner had every misfit removed
         // (2026-12-02); they wait for drawings that fit them, listed in
         // test/data/mapping_test.dart. Every room keeps one at least.
+        // Nothing long stands on the ice of the rink (GEN-058).
         expect(
           long.length,
-          greaterThanOrEqualTo(waitingForLong.contains(a.name) ? 1 : 3),
+          a.name == 'Ice Rink'
+              ? isZero
+              : greaterThanOrEqualTo(waitingForLong.contains(a.name) ? 1 : 3),
           reason: '${s.id} ${a.name}',
         );
       }

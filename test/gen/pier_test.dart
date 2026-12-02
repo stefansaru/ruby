@@ -74,13 +74,26 @@ void main() {
     );
   });
 
-  test('GEN-051 the honest check refuses a pier away from the water and '
-      'takes one beside it', () {
+  test('GEN-051 the honest check refuses a pier away from the water, or '
+      'beside it at one square, and takes one beside it at two', () {
     final dry = beach();
     expect(dryPier(parseCase(dry)), 'the Pier touches no water');
     expect(checkShipped(dry, Tier.tutorial), 'the Pier touches no water');
-    // The Sea at the bottom left, under the Pier's square at row 2.
-    final wet = beach(row3: 'W.. S.. S..', more: 'area W Sea');
+    // The Sea at the bottom left, under the Pier's square at row 2: one
+    // square beside the water is not enough since the evening of
+    // 2026-12-02 (a Pier of twenty squares met the Sea at one).
+    final one = beach(row3: 'W.. S.. S..', more: 'area W Sea');
+    expect(pierWetSquares, 2);
+    expect(
+      dryPier(parseCase(one)),
+      'the Pier meets the water at 1 square only',
+    );
+    // The Sea beside two of its squares.
+    final wet = beach(
+      row2: 'P.. W.. S..',
+      row3: 'W.. W.. S..',
+      more: 'area W Sea',
+    );
     expect(dryPier(parseCase(wet)), isNull);
     // The Sea at the bottom right, beside no square of the Pier.
     final apart = beach(row3: 'S.. S.. W..', more: 'area W Sea');

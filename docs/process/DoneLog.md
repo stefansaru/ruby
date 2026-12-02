@@ -699,3 +699,38 @@ Two rulings of the owner (progress note `output/progress/app_ticks_variants_2026
   Christmas complete, cats with what is drawn; the peeking cats show by themselves when
   cut. New `test/widgets/mode_look_test.dart`, `test/screens/mode_look_screens_test.dart`,
   pictures in `output/shots/themes/`; the two ornament folders added to `pubspec.yaml`.
+
+## The hint order round (2026-12-02; the hint agent)
+
+- TODO 184 and 185 closed: GEN-052 written first (a walk uses nothing it has not shown),
+  APP-GAM-006 amended; `lib/engine/hint_support.dart` works out what each square a
+  solver step rules out rests on; `hintWalk` tells the closure of what the person's
+  squares need, shows only what follows from what was shown, and others' marks as
+  shown; `deadEnd` in the solver; a permanent leap test (`hint_honest_test.dart`). The
+  campaign sweep: 0 steps resting on something not shown (before 1296 and 1569 walks).
+- From TODO 186: a dead end names its contradiction, a group names its people and lines,
+  "its area" for the victim's rule, areas of "more ... than ..." and of the lie lit, a
+  statement told again merged where nothing in between needs it, "Wrong square: that
+  breaks her statement (about X)", wrong-square walks only what the square rests on.
+- TODO 175: lesson 2's two hint steps shortened (owner's ruling), the lesson card 4 px
+  tighter; nothing scrolls at 360 x 780.
+
+## The map viewers' round (2026-12-02 evening; the generator agent)
+
+- The owner's rulings on the three map viewers (`output/campaign_2026-12-02/viewer_*.md`):
+  GEN-053 (a footbridge crosses water), GEN-054 (an outdoor room reaches the open air),
+  GEN-055 (water rooms of four squares), GEN-056 (two of a kind in a room at most, long
+  ones of a kind never touch), GEN-057 (grid names agree with their rooms; TODO 7 closed),
+  GEN-058 (only what belongs on ice on an ice floor), GEN-051 at two squares; the long
+  bench, corner bench and hedge shown in their first drawing where the second
+  contradicts the room, touching one-square objects always differ (APP-UX-013); the
+  Camp's Field grass; the hotel's school desk out (the Lobby has the service counter).
+- New kinds from input/new14: the service counter lying (TODO 182 closed), cargo pallet,
+  cargo net, haystack, work table, rock pool, beach grass, lane rope, ball basket; names
+  in every language (drafts).
+- All seven packs made again, both Very hard seed tables searched in full; before and
+  after counts in `output/mapsense_2026-12-02/`. Extras that would make a case harder
+  for the logic solver are let go (GEN-035; hard-068 broke GEN-039 S3).
+
+- (Hint order round, evening of 2026-12-02) TODO 129 closed by the owner ("Leave them long, as long as they explain clearly step by step, what is going on"); the group sentence in the owner's simpler form in all eight languages; "dead end" no longer said to a player (the fallback: "One square for **Anna** cannot work, so it is ruled out.").
+- (Hint order round, final) The campaign sweep on the remade packs: 0 leaps (S1, S2), 0 unnamed groups or dead ends, 0 "that area", 0 unlit areas, 0 bare "Wrong square." for a broken statement; one walk with no reason left (hard-006 from one board, the solver stops: TODO 191). `RUBY_HONEST_ALL`: 0 leaps over every board along the solver's order.

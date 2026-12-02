@@ -74,8 +74,14 @@ void main() {
       say(const Is(2, Not(InArea(<int>{2})))),
       'Wrong square: she was in the Pond there.',
     );
-    // A statement between two people has no plain denial: the short line.
-    expect(say(const Rel(2, 0, RelKind.sameArea)), 'Wrong square.');
+    // A statement between two people has no plain denial: whose statement
+    // it breaks, about whom (2026-12-02, TODO 186; until then the bare
+    // "Wrong square.", which the sweep found in 477 cases).
+    expect(
+      say(const Rel(2, 0, RelKind.sameArea)),
+      'Wrong square: that breaks her statement about Anna.',
+    );
+    expect(say(const Alone(2)), 'Wrong square: that breaks her statement.');
     final t = _noTouch();
     expect(
       plainText(

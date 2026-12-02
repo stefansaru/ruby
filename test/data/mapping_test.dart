@@ -151,9 +151,13 @@ void main() {
       // counter, and every Kitchen and the Galley a kitchen worktop.
       expect(rooms('bookcase'), containsAll(<String>['Library', 'Hall']));
       expect(rooms('bookcase'), isNot(contains('Bank')));
-      // The service counter is drawn only standing so far; it waits in no
-      // room of the packs until its lying drawing comes (2026-12-02).
-      expect(rooms('service counter'), isEmpty);
+      // The service counter, drawn lying since the evening of 2026-12-02
+      // (input/new14), stands where things are handed over a counter: the
+      // Bank shows one; and the hotel Lobby has it for a reception desk
+      // until one is drawn (its school desk left the Hotel).
+      expect(rooms('service counter'), <String>{
+        'Bank', 'Shop', 'Gift Shop', 'Mail Room', 'Post Office', 'Lobby', //
+      });
       expect(rooms('bookshelf'), containsAll(<String>['Library', 'Hall']));
       expect(rooms('kitchen worktop'), <String>{'Kitchen', 'Galley'});
     });
@@ -208,14 +212,19 @@ void main() {
       // back only with drawings that truly fit it. These rooms have none to
       // fill with; each waits for a drawing or for the owner to relax its
       // minimum (output/progress/gen_misfits_2026-12-02.md, "Not filled").
+      // The drawings of the evening of 2026-12-02 (input/new14) filled
+      // the Dunes, the Rocks, the Hold, the Pool, the Toy Bench, the Paint
+      // Room, the Bank, the Mail Room, the Post Office and the Gym. These
+      // wait for a tool bench, stalagmites and a coal heap drawn lying (the
+      // standing ones came) or for more; the Ice Rink and the Frozen Pond
+      // lost their benches and fences (GEN-058).
       const fewLong = <String>{
-        'home Garage', 'beach Dunes', 'beach Rocks', 'forest Cave', //
-        'train Engine', 'ship Hold', 'hotel Pool', 'workshop Toy Bench', //
-        'workshop Paint Room', 'stable Hay Loft', //
-        // These three wait for the lying drawing of the service counter.
-        'city Bank', 'workshop Mail Room', 'village Post Office', //
+        'home Garage', 'forest Cave', 'train Engine', 'stable Hay Loft', //
+        'stable Frozen Pond', 'village Ice Rink', //
       };
-      const fewSingle = <String>{'school Gym'};
+      const fewSingle = <String>{};
+      // Nothing long belongs on the ice of a rink.
+      const nothingLong = <String>{'village Ice Rink'};
       final short = <String>{};
       for (final s in <SettingDef>[...settings, ...christmasSettings]) {
         for (final a in s.areas) {
@@ -225,8 +234,8 @@ void main() {
           if (listed.where((KindSpec k) => !k.wide).length < 2) short.add(room);
           // Every room keeps something long and something of one square.
           expect(
-            listed.where((KindSpec k) => k.wide),
-            isNotEmpty,
+            listed.where((KindSpec k) => k.wide).isNotEmpty,
+            !nothingLong.contains(room),
             reason: room,
           );
           expect(
@@ -292,9 +301,22 @@ void main() {
         ('train', 'First Class', 'long table'), ('train', 'Engine', 'ladder'),
         ('museum', 'Gift Shop', 'shelf'), ('city', 'Bank', 'bookcase'),
         ('beach', 'Sand', 'boat'), ('stable', 'Frozen Pond', 'sleigh'),
+        // The map viewers' report (owner, 2026-12-02, "Fix all"): the
+        // hotel's desk is the school pupil's; benches and fences off the
+        // ice; footbridges off the dry Paths.
+        ('hotel', 'Lobby', 'desk'), ('hotel', 'Suite', 'desk'),
+        ('hotel', 'Attic', 'desk'), ('village', 'Ice Rink', 'long bench'),
+        ('village', 'Ice Rink', 'corner bench'),
+        ('village', 'Ice Rink', 'fence'),
+        ('stable', 'Frozen Pond', 'long bench'),
+        ('forest', 'Path', 'footbridge'), ('park', 'Path', 'footbridge'),
       ]) {
         expect(lists(place, area, kind), isFalse, reason: '$kind in $area');
       }
+      expect(
+        findSetting('hotel')!.kinds.map((KindSpec k) => k.name),
+        isNot(contains('desk')),
+      );
       // The waiting places: no park bench or street bin indoors, no jar
       // shelf outside food rooms and stores, no leafy tree in the snow.
       const food = <String>{
@@ -320,6 +342,108 @@ void main() {
           if (s.christmas) expect(names, isNot(contains('tree')), reason: room);
         }
       }
+    });
+
+    test('GEN-058 nothing but what belongs on the ice stands on an ice '
+        'floor', () {
+      var rooms = 0;
+      for (final s in allSettings) {
+        for (final a in s.areas) {
+          if (floorOf(a.name, s.id) != 'ice') continue;
+          rooms++;
+          for (final k in s.kinds.where(a.allows)) {
+            expect(onIce, contains(k.name), reason: '${s.id} ${a.name}');
+          }
+        }
+      }
+      // The Ice Rink, the Frozen Pond, and two of the waiting places.
+      expect(rooms, greaterThanOrEqualTo(4));
+      for (final name in <String>['long bench', 'corner bench', 'fence']) {
+        expect(onIce, isNot(contains(name)));
+      }
+    });
+
+    test('GEN-029 GEN-046 the new kinds of the evening of 2026-12-02, each '
+        'the same everywhere, in the rooms they were drawn for', () {
+      const drawn = <String, (Shape, bool)>{
+        'cargo pallet': (Shape.two, false),
+        'cargo net': (Shape.three, false),
+        'haystack': (Shape.two, true),
+        'work table': (Shape.two, false),
+        'rock pool': (Shape.two, false),
+        'beach grass': (Shape.two, false),
+        'lane rope': (Shape.three, false),
+        'ball basket': (Shape.one, false),
+      };
+      Set<String> rooms(String name) => <String>{
+        for (final s in <SettingDef>[...settings, ...christmasSettings])
+          for (final k in s.kinds)
+            if (k.name == name)
+              for (final a in s.areas)
+                if (a.allows(k)) '${s.id} ${a.name}',
+      };
+      for (final MapEntry(key: name, value: (shape, sit)) in drawn.entries) {
+        expect(objectShapes(name), <Shape>[shape], reason: name);
+        for (final s in allSettings) {
+          for (final k in s.kinds.where((KindSpec k) => k.name == name)) {
+            expect(k.sit, sit, reason: '${s.id} $name');
+            expect(k.once, isFalse, reason: '${s.id} $name');
+          }
+        }
+      }
+      expect(rooms('cargo pallet'), <String>{'ship Hold'});
+      expect(rooms('cargo net'), <String>{'ship Hold'});
+      expect(rooms('haystack'), <String>{'stable Hay Loft'});
+      expect(rooms('work table'), <String>{
+        'workshop Toy Bench', 'workshop Paint Room', //
+      });
+      expect(rooms('rock pool'), <String>{'beach Rocks'});
+      expect(rooms('beach grass'), <String>{'beach Dunes'});
+      expect(rooms('lane rope'), <String>{'hotel Pool'});
+      expect(rooms('ball basket'), <String>{'school Gym'});
+      // Drawn standing only: not a kind until it lies too.
+      for (final name in <String>[
+        'tool bench', 'drying rack', 'coal heap', 'stalagmites', //
+      ]) {
+        expect(objectShapes(name), isEmpty, reason: name);
+      }
+      const us = WordingEnUs();
+      expect(us.name(NameKind.object, 'rock pool'), 'tide pool');
+    });
+
+    test('APP-UX-013 the kinds shown in their first drawing only, where the '
+        'second contradicts the room, are long and drawn', () {
+      expect(firstDrawingOnly.keys, <String>{
+        'long bench', 'corner bench', 'hedge', //
+      });
+      for (final name in firstDrawingOnly.keys) {
+        // Long: two of them never touch (GEN-056), so the one drawing is
+        // never seen twice side by side.
+        expect(objectShapes(name).first, isNot(Shape.one), reason: name);
+      }
+      final home = findSetting('home')!;
+      final cabin = findSetting('cabin')!;
+      AreaSpec room(SettingDef s, String name) =>
+          s.areas.firstWhere((AreaSpec a) => a.name == name);
+      expect(onlyFirstDrawing('long bench', home, room(home, 'Hall')), isTrue);
+      expect(
+        onlyFirstDrawing('long bench', home, room(home, 'Garden')),
+        isFalse,
+      );
+      expect(
+        onlyFirstDrawing('corner bench', home, room(home, 'Kitchen')),
+        isFalse,
+      );
+      expect(
+        onlyFirstDrawing('corner bench', cabin, room(cabin, 'Porch')),
+        isTrue,
+      );
+      expect(
+        onlyFirstDrawing('hedge', cabin, room(cabin, 'Snowy Yard')),
+        isTrue,
+      );
+      expect(onlyFirstDrawing('hedge', home, room(home, 'Garden')), isFalse);
+      expect(onlyFirstDrawing('chair', home, room(home, 'Hall')), isFalse);
     });
 
     test('GEN-048 the names of the room audit: a Christmas tree, a Suite and '

@@ -47,148 +47,148 @@ solution A=1:5:1 B=1:3:2 C=1:4:3 D=1:2:5 V=1:1:4
 case easy-002
 title The Broken Postcard
 setting beach
-area A Sea
-area B Dunes
-area C Cafe
-area D Pier
-kind m sit air mattress
+area A Dunes
+area B Sand
+area C Sea
+area D Cafe
 kind y block dune
+kind p block palm
+kind m sit air mattress
 kind o block long table
-kind h sit corner bench
+kind c sit chair
 grid Beach 5 5
-D.. D.. A.. A.. A..
-D.. D.. A.. A.. C..
-D.. A.. Am1 Am1 C..
-Dh3 Dh3 By. B.. Co2
-D.. Dh3 D.. B.. Co2
+Bp. B.. B.. Dc. D..
+B.. Cm1 Cm1 D.. D..
+Bp. Ay. C.. D.. D..
+B.. A.. C.. Do2 D..
+A.. A.. D.. Do2 D..
 person A Anna f
 person B Bea f
-person C Cora f
+person C Carl m
 person D Dan m
-victim V Vera f
-clue A is col 3
-clue A is beside m
-clue B is beside o
+victim V Vanda f
+clue A is beside o
+clue B is row 4
+clue B is in C
 clue C is in A
-clue D is col 1
-clue D is on h
-extra A is in A
-extra B is in C
-extra B is row 3
-extra C is col 4
-extra D is in D
-solution A=1:2:3 B=1:3:5 C=1:1:4 D=1:4:1 V=1:5:2
+clue C is col 2
+clue D is in B
+extra A is in D
+extra A is col 4
+extra D is row 2
+extra D is beside p
+solution A=1:3:4 B=1:4:3 C=1:5:2 D=1:2:1 V=1:1:5
 ''',
   '''
 case easy-003
 title The Broken Axe
 setting forest
 area A Cave
-area B Path
-area C Pines
-area D Cabin
-kind v block big rock
-kind l sit log
-kind e block pine tree
-kind m sit corner bench
+area B Lake
+area C Cabin
+area D Clearing
+kind k block rock
+kind i sit raft
+kind q block duck
+kind t block table
+kind u block bush
 grid Forest 5 5
-A.. Av1 Av1 A.. D..
-C.. Ce. D.. D.. Dm2
-C.. D.. D.. Dm2 Dm2
-B.. Bl. Bl. D.. D..
-B.. B.. B.. B.. D..
-person A Adam m
+B.. B.. B.. Ak. A..
+B.. B.. Bi1 A.. A..
+B.. B.. Bi1 Du. Ak.
+Bq. C.. C.. D.. A..
+B.. Ct. C.. D.. D..
+person A Anna f
 person B Bea f
 person C Carl m
 person D Dan m
-victim V Vince m
-clue A is col 2
-clue B is beside v
-clue C is in C
-clue C is row 3
-clue D is corner
+victim V Viola f
+clue A is beside q
+clue B is beside k
+clue C is row 4
+clue C is beside k
+clue D is in C
 extra A is in B
-extra A is on l
-extra B is row 1
+extra A is col 1
 extra B is in A
-extra D is in D
-extra D is col 5
-solution A=1:4:2 B=1:1:4 C=1:3:1 D=1:5:5 V=1:2:3
+extra B is col 4
+extra C is in A
+extra D is beside t
+extra D is row 5
+solution A=1:3:1 B=1:2:4 C=1:4:5 D=1:5:3 V=1:1:2
 ''',
   '''
 case easy-004
 title The Broken Pavement
 setting city
-area A Shop
-area B Street
+area A Cafe
+area B Park
 area C Bank
 area D Square
-kind s block shelf
-kind m block lamp
-kind f block fence
 kind t block table
-kind n sit bench
+kind h block hedge
+kind q block service counter
+kind i block bin
 grid City 5 5
-D.. D.. B.. B.. Ct.
-Dn. D.. Dn. B.. C..
-Dn. D.. Bf1 Bf1 As.
-D.. D.. Bm. Bf1 A..
-B.. B.. B.. B.. A..
-person A Adam m
+Di. Bh1 Bh1 B.. B..
+D.. B.. B.. Cq2 C..
+D.. C.. C.. Cq2 C..
+D.. D.. At. C.. C..
+D.. Di. A.. A.. C..
+person A Anna f
 person B Bea f
-person C Carl m
-person D Dan m
-victim V Vlad m
-clue A is corner
-clue B is in B
-clue C is col 5
-clue D is beside m
+person C Cora f
+person D Dana f
+victim V Vera f
+clue A is beside i
+clue B is beside h
+clue B is col 3
+clue C is row 1
+clue C is corner
+clue D is beside q
+extra A is corner
 extra A is in D
-extra A is beside n
-extra B is col 4
-extra B is beside f
-extra C is in A
-extra C is beside s
-extra D is row 5
-extra D is in B
-solution A=1:1:1 B=1:2:4 C=1:4:5 D=1:5:3 V=1:3:2
+extra B is in B
+extra C is in B
+extra D is row 4
+extra D is in C
+solution A=1:5:1 B=1:2:3 C=1:1:5 D=1:4:4 V=1:3:2
 ''',
   '''
 case easy-005
 title The Broken Gate
 setting farm
-area A Orchard
-area B Yard
-area C Barn
-area D Field
-kind x block apple tree
-kind h sit hay bale
+area A Yard
+area B House
+area C Field
+area D Barn
+kind i block log pile
+kind t block table
 kind a sit tractor
-kind g block pig
-kind o block cow
+kind u block trough
 grid Farm 5 5
-Bh. B.. D.. Do. D..
-B.. B.. B.. B.. B..
-Ba1 Ba1 B.. Bh. B..
-Cg. C.. Cg. A.. A..
-C.. C.. C.. C.. Ax.
+D.. D.. D.. Du3 Du3
+D.. A.. A.. A.. A..
+A.. A.. Ai1 Ai1 Ai1
+C.. C.. C.. C.. C..
+Ca2 Ca2 C.. Bt. B..
 person A Adam m
 person B Bea f
-person C Carl m
-person D Dan m
+person C Cora f
+person D Dana f
 victim V Vera f
-clue A is beside g
-clue B is beside o
-clue C is row 3
-clue C is beside a
-clue D is in A
-extra A is corner
-extra A is row 5
-extra B is in D
-extra B is row 1
-extra C is in B
-extra D is col 4
-solution A=1:5:1 B=1:1:5 C=1:3:3 D=1:4:4 V=1:2:2
+clue A is beside u
+clue B is in C
+clue B is col 5
+clue C is beside i
+clue D is col 4
+extra A is in D
+extra A is row 1
+extra C is in A
+extra C is col 2
+extra D is beside i
+extra D is in A
+solution A=1:1:3 B=1:4:5 C=1:3:2 D=1:2:4 V=1:5:1
 ''',
   '''
 case easy-006
@@ -196,253 +196,252 @@ title The Broken Register
 setting school
 area A Gym
 area B Yard
-area C Hall
-area D Classroom
+area C Canteen
+area D Library
 kind m sit mat
-kind b sit long bench
+kind h block hedge
+kind u block counter
 kind q block bookshelf
-kind d block desk
 grid School 5 5
-A.. A.. A.. A.. Bb1
-A.. Am. Am. B.. Bb1
-D.. A.. A.. B.. Bb1
-D.. Cq. B.. B.. B..
-Dd. C.. C.. B.. B..
+Cu2 C.. D.. Dq. D..
+Cu2 C.. C.. A.. A..
+C.. C.. B.. A.. A..
+B.. Bh1 B.. B.. A..
+B.. Bh1 B.. B.. Am.
 person A Anna f
-person B Ben m
-person C Cora f
-person D Dana f
-victim V Vicky f
-clue A is in D
-clue A is row 3
-clue B is beside b
-clue C is on m
-clue D is beside q
+person B Bea f
+person C Carl m
+person D Dan m
+victim V Viola f
+clue A is row 2
+clue A is in A
+clue B is beside m
+clue C is beside u
+clue D is corner
+extra B is in A
 extra B is row 4
-extra B is in B
-extra C is col 3
-extra C is in A
-extra D is in C
-extra D is col 2
-solution A=1:3:1 B=1:4:5 C=1:2:3 D=1:5:2 V=1:1:4
+extra C is col 2
+extra C is in C
+extra D is row 5
+extra D is beside h
+solution A=1:2:4 B=1:4:5 C=1:1:2 D=1:5:1 V=1:3:3
 ''',
   '''
 case easy-007
 title The Broken Berth
 setting train
-area A Dining Car
-area B Luggage Car
-area C Engine
-area D Second Class
-kind t block table
-kind u block counter
-kind l block suitcase
+area A First Class
+area B Engine
+area C Second Class
+area D Luggage Car
+kind o sit long sofa
 kind i block stove
-kind j sit corner bench
+kind c sit seat
+kind l block suitcase
+kind h block clothes rack
 grid Train 5 5
-At. A.. D.. D.. D..
-A.. A.. D.. D.. Dj2
-Au1 A.. D.. Dj2 Dj2
-Au1 A.. D.. D.. D..
-Bl. B.. B.. C.. Ci.
-person A Adam m
-person B Bea f
+Bi. B.. B.. A.. A..
+Dh2 Ao1 Ao1 Ao1 A..
+Dh2 D.. A.. A.. A..
+D.. Dl. D.. C.. C..
+D.. D.. D.. C.. Cc.
+person A Anna f
+person B Ben m
 person C Cora f
-person D Dana f
-victim V Vicky f
-clue A is beside t
-clue B is on j
-clue B is col 4
-clue C is in B
-clue D is col 2
-clue D is beside u
-extra A is in A
-extra A is row 2
+person D Dan m
+victim V Vlad m
+clue A is corner
+clue A is in A
+clue B is corner
+clue C is in C
+clue D is beside l
+extra A is row 1
 extra B is in D
-extra C is col 3
-extra D is in A
-solution A=1:2:1 B=1:3:4 C=1:5:3 D=1:4:2 V=1:1:5
+extra B is row 5
+extra C is row 4
+extra D is row 3
+extra D is in D
+solution A=1:1:5 B=1:5:1 C=1:4:4 D=1:3:2 V=1:2:3
 ''',
   '''
 case easy-008
 title The Broken Sail
 setting ship
-area A Hold
-area B Bow
-area C Bridge
+area A Bridge
+area B Cabin
+area C Galley
 area D Deck
-kind k block crate
-kind h sit corner bench
 kind t block table
+kind b sit bed
+kind i block kitchen worktop
 kind c sit chair
 grid Ship 5 5
-A.. A.. A.. A.. B..
-A.. Ak. B.. B.. B..
-C.. B.. Bh1 Bh1 B..
-Ct. D.. D.. Bh1 B..
-D.. Dc. D.. D.. B..
+C.. C.. C.. Cc. C..
+Ci2 Ci2 C.. A.. A..
+C.. D.. D.. A.. A..
+D.. D.. Dc. Bb1 At.
+D.. Dc. B.. Bb1 B..
 person A Adam m
 person B Bea f
-person C Carl m
-person D Dan m
-victim V Vlad m
-clue A is beside k
-clue B is beside h
-clue C is on c
-clue D is in D
+person C Cora f
+person D Dana f
+victim V Vince m
+clue A is beside t
+clue B is col 1
+clue B is beside c
+clue C is in B
+clue D is row 2
+extra A is row 3
 extra A is in A
-extra A is row 2
-extra B is in B
-extra B is row 3
-extra C is row 5
-extra C is in D
-extra D is row 4
-solution A=1:2:1 B=1:3:5 C=1:5:2 D=1:4:3 V=1:1:4
+extra B is in D
+extra C is on b
+extra C is col 4
+extra D is beside i
+extra D is in C
+solution A=1:3:5 B=1:5:1 C=1:4:4 D=1:2:3 V=1:1:2
 ''',
   '''
 case easy-009
 title The Broken Firewood
 setting camp
-area A Kitchen
-area B Woods
-area C Fire Ring
-area D Tents
-kind r block kitchen worktop
-kind e block tree
-kind f block campfire
+area A Tents
+area B Lake
+area C Field
+area D Fire Ring
 kind n sit tent
+kind k block rock
+kind c sit chair
+kind f block campfire
 grid Camp 5 5
-A.. A.. B.. B.. Be.
-Ar1 A.. B.. B.. Be.
-Ar1 A.. D.. D.. D..
-A.. A.. A.. Dn. D..
-A.. A.. C.. C.. Cf.
+C.. C.. C.. D.. D..
+Cc. Cc. C.. D.. D..
+B.. B.. C.. D.. D..
+B.. Bk. A.. Df. D..
+A.. A.. A.. An. An.
 person A Adam m
-person B Bea f
-person C Carl m
+person B Ben m
+person C Cora f
 person D Dan m
-victim V Vera f
-clue A is beside r
-clue A is col 2
-clue B is row 3
-clue B is beside n
+victim V Vince m
+clue A is row 3
+clue A is beside f
+clue B is corner
 clue C is in D
-clue D is in B
-extra A is in A
-extra B is in D
-extra C is col 5
-extra C is beside n
-extra D is col 3
-solution A=1:2:2 B=1:3:4 C=1:4:5 D=1:1:3 V=1:5:1
+clue C is row 2
+clue D is in A
+clue D is col 2
+extra A is in D
+extra B is beside c
+extra B is in C
+solution A=1:3:4 B=1:1:1 C=1:2:5 D=1:5:2 V=1:4:3
 ''',
   '''
 case easy-010
 title The Broken Pillow
 setting hotel
-area A Lobby
-area B Pool
-area C Garden
+area A Garden
+area B Lobby
+area C Pool
 area D Bar
-kind o sit sofa
-kind v sit diving board
-kind e block tree
+kind p block plant
+kind f sit corner sofa
+kind s sit air mattress
 kind k block counter
 grid Hotel 5 5
-D.. D.. D.. C.. C..
-D.. Dk3 Ce. C.. Ce.
-D.. Dk3 A.. A.. Ao1
-B.. B.. B.. A.. Ao1
-Bv2 Bv2 B.. B.. A..
-person A Adam m
-person B Ben m
+B.. B.. Bf1 D.. D..
+B.. Bf1 Bf1 D.. Dk3
+B.. B.. B.. B.. Dk3
+B.. A.. C.. Cs2 Cs2
+B.. A.. Ap. A.. C..
+person A Anna f
+person B Bea f
 person C Carl m
-person D Dana f
-victim V Vlad m
-clue A is on v
-clue B is in C
-clue B is row 1
-clue C is beside k
-clue D is on o
-clue D is row 3
+person D Dan m
+victim V Vanda f
+clue A is on f
+clue B is beside k
+clue C is in A
+clue D is row 4
+clue D is in A
 extra A is in B
-extra A is col 2
-extra C is in D
-extra C is row 2
-extra D is in A
-solution A=1:5:2 B=1:1:4 C=1:2:1 D=1:3:5 V=1:4:3
+extra A is row 2
+extra B is col 5
+extra B is in D
+extra C is row 5
+extra C is beside p
+solution A=1:2:3 B=1:1:5 C=1:5:4 D=1:4:2 V=1:3:1
 ''',
   '''
 case easy-011
 title The Broken Carousel
 setting park
-area A Rose Garden
-area B Lawn
-area C Path
-area D Playground
+area A Lawn
+area B Rose Garden
+area C Pond
+area D Cafe
+kind u block bush
 kind y block rose bush
-kind e block tree
-kind l sit long bench
-kind w sit swing
+kind q block reeds
+kind t block table
 grid Park 5 5
-Ay. A.. C.. C.. C..
 A.. A.. A.. C.. C..
-Ay. A.. B.. Cl1 C..
-A.. Ay. B.. Cl1 C..
-Dw. D.. Be. Cl1 C..
+A.. A.. B.. C.. C..
+Au. By. B.. Cq1 C..
+Au. D.. B.. Cq1 Cq1
+D.. Dt. B.. B.. By.
 person A Adam m
 person B Ben m
 person C Cora f
-person D Dana f
+person D Dan m
 victim V Vera f
-clue A is beside y
-clue B is on l
-clue B is row 3
-clue C is in B
-clue D is in D
+clue A is in B
+clue A is row 2
+clue B is beside q
+clue C is row 4
+clue D is row 1
 clue D is corner
-extra A is col 2
-extra A is in A
 extra B is in C
-extra C is row 4
-extra C is beside e
-extra D is on w
-solution A=1:1:2 B=1:3:4 C=1:4:3 D=1:5:1 V=1:2:5
+extra B is row 3
+extra C is in D
+extra C is beside t
+extra D is in A
+solution A=1:2:3 B=1:3:5 C=1:4:2 D=1:1:1 V=1:5:4
 ''',
   '''
 case easy-012
 title The Broken Mask
 setting museum
-area A Gallery
-area B Cafe
-area C Hall
-area D Dino Room
+area A Cafe
+area B Gallery
+area C Gift Shop
+area D Garden
+kind g block long table
+kind u block statue
 kind d block display case
-kind k block counter
-kind a sit long rug
-kind o block skeleton
+kind h block hedge
 grid Museum 5 5
-D.. Do. C.. C.. C..
-D.. Ca3 Ca3 Ca3 C..
-A.. Ad1 C.. C.. C..
-A.. Ad1 B.. Bk2 B..
-A.. A.. A.. Bk2 B..
-person A Adam m
+D.. D.. Dh3 D.. D..
+D.. D.. Dh3 Dh3 D..
+Ag1 Ag1 A.. C.. C..
+A.. A.. A.. B.. Cd2
+A.. A.. Bu. B.. Cd2
+person A Anna f
 person B Ben m
-person C Carl m
-person D Dan m
-victim V Vanda f
-clue A is beside o
-clue B is in A
-clue B is col 3
-clue C is beside k
-clue D is beside a
-extra A is in D
-extra A is col 1
-extra C is col 5
-extra C is in B
-extra D is row 3
-extra D is in C
-solution A=1:1:1 B=1:5:3 C=1:4:5 D=1:3:4 V=1:2:2
+person C Cora f
+person D Dana f
+victim V Vince m
+clue A is in C
+clue B is row 5
+clue C is beside h
+clue C is col 5
+clue D is beside h
+extra A is col 4
+extra B is in A
+extra B is corner
+extra C is in D
+extra D is row 1
+extra D is in D
+solution A=1:3:4 B=1:5:1 C=1:2:5 D=1:1:2 V=1:4:3
 ''',
   '''
 case easy-013
@@ -483,185 +482,183 @@ solution A=1:1:4 B=1:2:1 C=1:4:3 D=1:3:2 V=1:5:5
 case easy-014
 title The Borrowed Parasol
 setting beach
-area A Pier
-area B Cafe
+area A Rocks
+area B Sea
 area C Dunes
-area D Sea
-kind c sit chair
-kind o block long table
-kind t block table
+area D Sand
+kind x block big rock
+kind e sit raft
+kind q sit swim ring
 kind y block dune
-kind a sit canoe
+kind p block palm
 grid Beach 5 5
-D.. D.. Bo1 Bo1 B..
-D.. D.. B.. B.. B..
-Da2 Ac. A.. B.. B..
-Da2 A.. A.. Cy. B..
-A.. A.. Ac. C.. Bt.
-person A Anna f
+B.. B.. B.. B.. Bq.
+A.. A.. Cy. Be2 Be2
+A.. D.. C.. B.. B..
+A.. Dp. C.. C.. B..
+Ax1 Ax1 C.. B.. B..
+person A Adam m
 person B Ben m
-person C Cora f
+person C Carl m
 person D Dana f
-victim V Vicky f
-clue A is beside t
-clue B is beside y
-clue C is on c
-clue D is row 1
-extra A is in B
+victim V Vlad m
+clue A is on q
+clue B is in D
+clue C is in C
+clue D is beside x
+extra A is beside e
 extra A is col 5
-extra B is in C
-extra B is col 4
-extra C is col 2
-extra C is in A
-extra D is in D
-extra D is corner
-solution A=1:4:5 B=1:5:4 C=1:3:2 D=1:1:1 V=1:2:3
+extra B is row 3
+extra B is beside p
+extra C is row 5
+extra D is col 1
+extra D is in A
+solution A=1:1:5 B=1:3:2 C=1:5:3 D=1:4:1 V=1:2:4
 ''',
   '''
 case easy-015
 title The Borrowed Birdsong
 setting forest
-area A Cave
-area B Clearing
-area C Lake
-area D Path
-kind k block rock
-kind n sit fallen tree
+area A Cabin
+area B Cave
+area C Path
+area D Clearing
+kind c sit chair
+kind v block big rock
 kind u block bush
+kind f block fence
 grid Forest 5 5
-B.. B.. Bn1 Bn1 Bn1
-B.. B.. B.. B.. C..
-Dk. D.. D.. D.. Ck.
-D.. D.. Du. Dk. C..
-D.. D.. D.. Ak. A..
+D.. D.. D.. D.. D..
+Df2 Df2 Df2 D.. D..
+B.. B.. Bv1 B.. B..
+B.. B.. Bv1 Ac. A..
+B.. C.. Cu. C.. A..
 person A Anna f
 person B Ben m
 person C Cora f
-person D Dan m
-victim V Vicky f
-clue A is corner
-clue B is col 2
-clue B is in B
-clue C is in C
-clue D is on n
-clue D is col 3
-extra A is in D
-extra A is col 1
-extra C is beside k
-extra C is row 4
-extra D is in B
-solution A=1:5:1 B=1:2:2 C=1:4:5 D=1:1:3 V=1:3:4
+person D Dana f
+victim V Vera f
+clue A is on c
+clue B is row 2
+clue C is beside u
+clue D is in B
+extra A is in A
+extra A is col 4
+extra B is in D
+extra C is col 2
+extra C is in C
+extra D is row 3
+solution A=1:4:4 B=1:2:5 C=1:5:2 D=1:3:1 V=1:1:3
 ''',
   '''
 case easy-016
 title The Borrowed Clocktower
 setting city
-area A Bank
-area B Shop
-area C Cafe
+area A Street
+area B Cafe
+area C Square
 area D Park
-kind c sit chair
-kind y block display case
-kind s block shelf
-kind o block long table
+kind u sit bus
+kind t block table
 kind e block tree
 grid City 5 5
-Ac. Co2 C.. C.. De.
-A.. Co2 C.. C.. D..
-C.. C.. Cc. B.. Bs.
-B.. B.. B.. B.. B..
-B.. By1 By1 B.. B..
-person A Anna f
+B.. B.. Bt. Ce. A..
+C.. Ce. C.. C.. A..
+C.. C.. C.. A.. Au1
+D.. D.. A.. A.. Au1
+De. A.. A.. A.. Au1
+person A Adam m
 person B Bea f
 person C Cora f
 person D Dan m
-victim V Vlad m
-clue A is in C
-clue B is beside e
-clue C is row 5
-clue D is in C
-clue D is col 1
-extra A is beside o
-extra A is col 3
-extra B is in D
-extra B is col 5
-extra C is in B
-extra C is beside y
-solution A=1:1:3 B=1:2:5 C=1:5:4 D=1:3:1 V=1:4:2
+victim V Vanda f
+clue A is in D
+clue B is row 5
+clue B is corner
+clue C is beside e
+clue C is col 3
+clue D is corner
+extra A is col 2
+extra B is in A
+extra C is in C
+extra D is in B
+extra D is col 1
+solution A=1:4:2 B=1:5:5 C=1:2:3 D=1:1:1 V=1:3:4
 ''',
   '''
 case easy-017
 title The Borrowed Harvest
 setting farm
 area A Barn
-area B House
-area C Orchard
+area B Orchard
+area C Field
 area D Yard
-kind u block trough
-kind b sit bed
+kind h sit hay bale
 kind x block apple tree
-kind n sit wagon
+kind o block cow
+kind g block pig
+kind u block trough
 grid Farm 5 5
-Dn3 D.. B.. B.. B..
-Dn3 D.. B.. B.. B..
-D.. B.. B.. Bb2 Bb2
-A.. A.. A.. C.. C..
-Au1 Au1 A.. Cx. C..
-person A Anna f
+C.. C.. Ah. A.. A..
+C.. Co. Co. B.. B..
+D.. C.. D.. D.. B..
+D.. D.. Du1 D.. Bx.
+D.. D.. Du1 Dg. D..
+person A Adam m
 person B Ben m
 person C Carl m
 person D Dan m
-victim V Val m
-clue A is col 5
-clue A is beside b
-clue B is in C
-clue C is on n
-clue D is beside u
-extra A is in B
-extra B is beside x
-extra B is row 4
-extra C is in D
-extra C is col 1
-extra D is in A
-extra D is col 3
-solution A=1:2:5 B=1:4:4 C=1:1:1 D=1:5:3 V=1:3:2
+victim V Vince m
+clue A is beside g
+clue B is in A
+clue C is col 4
+clue C is in B
+clue D is beside o
+extra A is in D
+extra A is col 5
+extra B is col 3
+extra B is on h
+extra D is in C
+extra D is row 3
+solution A=1:5:5 B=1:1:3 C=1:2:4 D=1:3:2 V=1:4:1
 ''',
   '''
 case easy-018
 title The Borrowed Eraser
 setting school
-area A Hall
+area A Classroom
 area B Gym
 area C Yard
-area D Classroom
-kind a block clothes rack
+area D Canteen
+kind d block desk
 kind m sit mat
 kind b sit long bench
-kind k block blackboard
+kind n sit bench
+kind t block table
 grid School 5 5
-C.. C.. Cb2 A.. Aa1
-C.. C.. Cb2 A.. Aa1
-C.. C.. Cb2 A.. A..
-D.. D.. D.. B.. Bm.
-D.. Dk3 Dk3 B.. B..
+B.. Bm. C.. D.. Dt.
+Bm. B.. Cn. D.. Cb1
+B.. C.. C.. C.. Cb1
+B.. A.. C.. C.. Cb1
+A.. Ad. A.. C.. C..
 person A Adam m
 person B Ben m
-person C Cora f
-person D Dana f
+person C Carl m
+person D Dan m
 victim V Val m
-clue A is beside k
-clue B is beside b
-clue B is row 1
-clue C is col 5
-clue D is row 4
-clue D is beside k
+clue A is beside t
+clue B is in A
+clue C is beside b
+clue D is on m
+extra A is col 4
 extra A is in D
-extra A is row 5
-extra B is in C
-extra C is in A
-extra C is beside a
-extra D is in D
-solution A=1:5:1 B=1:1:2 C=1:3:5 D=1:4:3 V=1:2:4
+extra B is row 4
+extra B is beside d
+extra C is in C
+extra C is col 5
+extra D is in B
+extra D is row 2
+solution A=1:1:4 B=1:4:2 C=1:5:5 D=1:2:1 V=1:3:3
 ''',
   '''
 case easy-019
@@ -705,35 +702,36 @@ solution A=1:5:1 B=1:2:5 C=1:1:4 D=1:3:3 V=1:4:2
 case easy-020
 title The Borrowed Cargo
 setting ship
-area A Galley
-area B Deck
-area C Bow
-area D Hold
-kind i block kitchen worktop
-kind k block crate
+area A Deck
+area B Hold
+area C Cabin
+area D Bridge
 kind l block barrel
+kind b sit bed
+kind c sit chair
 grid Ship 5 5
-A.. Cl. C.. D.. D..
-A.. A.. C.. D.. D..
-Ai1 B.. B.. B.. Dk.
-Ai1 B.. Bk. D.. D..
-B.. Bk. B.. Dk. Dk.
+A.. A.. A.. B.. B..
+A.. A.. Al. Bl. B..
+C.. Al. D.. Bl. B..
+C.. Cb1 D.. D.. Dc.
+C.. Cb1 Dc. D.. D..
 person A Anna f
 person B Bea f
 person C Carl m
 person D Dana f
-victim V Vlad m
-clue A is in C
+victim V Vera f
 clue A is row 2
-clue B is in B
-clue C is col 2
-clue D is beside k
-clue D is col 5
-extra B is col 1
-extra B is corner
-extra C is in B
-extra D is in D
-solution A=1:2:3 B=1:5:1 C=1:3:2 D=1:4:5 V=1:1:4
+clue B is on c
+clue C is on b
+clue D is beside l
+clue D is row 3
+extra A is in A
+extra B is in D
+extra B is row 5
+extra C is in C
+extra C is col 2
+extra D is in B
+solution A=1:2:1 B=1:5:3 C=1:4:2 D=1:3:5 V=1:1:4
 ''',
   '''
 case easy-021
@@ -777,115 +775,110 @@ solution A=1:5:1 B=1:1:5 C=1:4:3 D=1:3:2 V=1:2:4
 case easy-022
 title The Borrowed Reservation
 setting hotel
-area A Pool
+area A Bar
 area B Garden
-area C Lobby
-area D Bar
-kind u sit swim ring
-kind v sit diving board
-kind h block hedge
-kind d block desk
+area C Attic
+area D Lobby
 kind k block counter
+kind p block plant
+kind i sit picnic blanket
+kind b sit bed
 grid Hotel 5 5
-B.. A.. A.. A.. A..
-B.. A.. Au. Av1 A..
-B.. Bh2 D.. Av1 A..
-B.. Bh2 Dk3 Cd. C..
-B.. B.. Dk3 D.. D..
+B.. B.. Bi2 Bi2 B..
+B.. A.. Bp. B.. B..
+Ak1 A.. D.. D.. Dp.
+Ak1 A.. C.. Cb3 Cb3
+A.. A.. C.. C.. C..
 person A Anna f
-person B Bea f
+person B Ben m
 person C Carl m
 person D Dana f
-victim V Viola f
-clue A is beside d
-clue B is on u
-clue C is on v
-clue D is beside h
-extra A is in C
-extra A is row 4
-extra B is in A
-extra B is row 2
-extra C is col 4
-extra C is in A
-extra D is col 2
-extra D is in B
-solution A=1:4:5 B=1:2:3 C=1:3:4 D=1:5:2 V=1:1:1
+victim V Vlad m
+clue A is beside k
+clue B is beside b
+clue C is col 4
+clue C is beside i
+clue D is in A
+clue D is corner
+extra A is in A
+extra A is col 2
+extra B is in C
+extra B is col 3
+extra C is beside p
+extra D is beside k
+solution A=1:3:2 B=1:4:3 C=1:2:4 D=1:5:1 V=1:1:5
 ''',
   '''
 case easy-023
 title The Borrowed Balloon
 setting park
-area A Lawn
-area B Path
+area A Path
+area B Lawn
 area C Playground
-area D Pond
-kind u block bush
-kind m block flower bed
-kind g sit seesaw
+area D Cafe
+kind n sit bench
 kind w sit swing
-kind x block rock
+kind r block corner counter
 grid Park 5 5
-C.. C.. D.. Dx. D..
-C.. Cg2 C.. Au. A..
-C.. Cg2 C.. Bm1 B..
-C.. Cw. Bm1 Bm1 B..
-C.. C.. B.. B.. B..
-person A Anna f
-person B Ben m
+B.. B.. A.. A.. An.
+B.. Bn. D.. A.. A..
+B.. B.. D.. Dr1 C..
+B.. B.. Dr1 Dr1 Cw.
+B.. Bn. D.. D.. D..
+person A Adam m
+person B Bea f
 person C Carl m
 person D Dan m
-victim V Vera f
-clue A is in A
-clue B is beside g
-clue B is row 3
-clue C is beside m
+victim V Vince m
+clue A is corner
+clue B is on w
+clue C is in D
+clue C is row 3
 clue D is in D
-extra A is beside u
-extra A is col 5
+extra A is row 1
+extra A is in B
 extra B is in C
-extra C is row 5
-extra C is in B
-extra D is beside x
-extra D is col 3
-solution A=1:2:5 B=1:3:1 C=1:5:4 D=1:1:3 V=1:4:2
+extra B is col 5
+extra C is beside r
+extra D is beside r
+extra D is col 4
+solution A=1:1:1 B=1:4:5 C=1:3:3 D=1:5:4 V=1:2:2
 ''',
   '''
 case easy-024
 title The Borrowed Sculpture
 setting museum
 area A Gift Shop
-area B Dino Room
+area B Garden
 area C Hall
 area D Cafe
 kind d block display case
-kind o block skeleton
-kind u block statue
-kind k block counter
-kind t block table
+kind i block rose bush
+kind p block plant
+kind g block long table
 grid Museum 5 5
-C.. B.. B.. Bo. D..
-C.. A.. B.. Dk2 Dk2
-Cu. Ad1 B.. Dt. D..
-A.. Ad1 B.. D.. D..
-A.. A.. B.. B.. D..
-person A Adam m
-person B Bea f
-person C Cora f
+C.. C.. B.. D.. D..
+C.. C.. Bi. D.. D..
+C.. C.. B.. D.. D..
+Cp. Cp. Dg2 Dg2 D..
+C.. A.. A.. Ad1 Ad1
+person A Anna f
+person B Ben m
+person C Carl m
 person D Dana f
-victim V Vanda f
-clue A is beside k
-clue B is row 2
-clue C is corner
-clue D is beside o
-extra A is row 3
-extra A is beside t
-extra B is beside d
-extra B is in A
-extra C is in A
-extra C is row 5
-extra D is in B
-extra D is col 3
-solution A=1:3:5 B=1:2:2 C=1:5:1 D=1:1:3 V=1:4:4
+victim V Val m
+clue A is in D
+clue B is col 2
+clue B is beside p
+clue C is beside g
+clue D is in B
+extra A is col 4
+extra B is in C
+extra C is row 4
+extra C is in D
+extra D is row 1
+extra D is beside i
+solution A=1:2:4 B=1:3:2 C=1:4:5 D=1:1:3 V=1:5:1
 ''',
   '''
 case easy-025
@@ -927,401 +920,405 @@ solution A=1:2:2 B=1:5:5 C=1:3:1 D=1:1:3 V=1:4:4
 case easy-026
 title The Quiet Sandcastle
 setting beach
-area A Rocks
-area B Dunes
-area C Cafe
+area A Pier
+area B Sea
+area C Dunes
 area D Sand
-kind x block big rock
+kind c sit chair
+kind s block surfboard
+kind k block rock
 kind y block dune
-kind o block long table
-kind t block table
-kind p block palm
+kind j block beach ball
 grid Beach 5 5
-C.. C.. Co2 B.. B..
-C.. C.. Co2 B.. B..
-Ct. C.. Ax1 By. By.
-C.. A.. Ax1 D.. B..
-A.. A.. A.. Dp. D..
-person A Anna f
-person B Ben m
+C.. B.. B.. B.. B..
+Cy. B.. B.. B.. Bs1
+C.. C.. C.. B.. Bs1
+A.. A.. Ac. Bk. Dj.
+Ac. A.. A.. B.. D..
+person A Adam m
+person B Bea f
 person C Carl m
-person D Dana f
+person D Dan m
 victim V Val m
-clue A is col 3
-clue B is col 4
-clue B is beside y
-clue C is beside t
-clue D is beside t
+clue A is in B
+clue A is corner
+clue B is beside s
+clue C is in C
+clue C is col 2
 clue D is row 4
-extra A is beside x
-extra A is in A
+clue D is on c
+extra A is row 1
 extra B is in B
-extra C is col 2
-extra C is in C
-extra D is in C
-solution A=1:5:3 B=1:2:4 C=1:3:2 D=1:4:1 V=1:1:5
+extra B is col 4
+extra D is in A
+solution A=1:1:5 B=1:2:4 C=1:3:2 D=1:4:3 V=1:5:1
 ''',
   '''
 case easy-027
 title The Quiet Acorn
 setting forest
-area A Cave
-area B Clearing
-area C Path
-area D Lake
-kind v block big rock
+area A Lake
+area B Path
+area C Clearing
+area D Pines
+kind i sit raft
 kind l sit log
-kind k block rock
+kind p sit picnic blanket
+kind e block pine tree
 grid Forest 5 5
-C.. Ck. C.. Ck. C..
-C.. C.. C.. Al. B..
-C.. Av1 A.. A.. B..
-Dk. Av1 A.. A.. B..
-D.. A.. A.. B.. Bk.
+C.. C.. D.. D.. B..
+C.. Cp2 C.. De. B..
+C.. Cp2 A.. Bl. B..
+Ai1 A.. A.. A.. B..
+Ai1 A.. A.. A.. B..
 person A Adam m
 person B Ben m
-person C Carl m
-person D Dana f
-victim V Val m
-clue A is beside k
+person C Cora f
+person D Dan m
+victim V Vera f
+clue A is in D
+clue A is col 3
 clue B is in C
-clue B is col 3
-clue C is beside v
-clue D is on l
-extra A is row 4
-extra A is in B
-extra B is beside k
+clue C is beside i
+clue C is row 4
+clue D is beside l
+extra B is beside p
+extra B is row 2
 extra C is in A
-extra C is row 5
-extra D is col 4
-extra D is in A
-solution A=1:4:5 B=1:1:3 C=1:5:2 D=1:2:4 V=1:3:1
+extra D is in B
+extra D is row 3
+solution A=1:1:3 B=1:2:1 C=1:4:2 D=1:3:5 V=1:5:4
 ''',
   '''
 case easy-028
 title The Quiet Taxi
 setting city
-area A Street
-area B Cafe
-area C Shop
-area D Square
-kind m block lamp
-kind o block long table
-kind y block display case
-kind t block table
+area A Shop
+area B Park
+area C Bank
+area D Cafe
+kind d block clothes rack
 kind h block hedge
+kind n sit bench
+kind q block service counter
+kind t block table
 grid City 5 5
-Bo1 Bo1 B.. C.. C..
-B.. A.. A.. C.. C..
-D.. Am. A.. Ct. Ct.
-D.. Dh3 Cy2 Cy2 C..
-D.. Dh3 D.. C.. C..
+B.. Bn. B.. B.. B..
+Bh2 Bh2 B.. B.. B..
+A.. Ad1 A.. C.. C..
+A.. Ad1 A.. C.. Cq3
+A.. D.. Dt. C.. Cq3
 person A Adam m
 person B Bea f
-person C Carl m
-person D Dana f
-victim V Vicky f
-clue A is beside m
-clue B is in D
-clue C is row 3
-clue C is in D
-clue D is beside t
-extra A is in A
-extra A is col 2
-extra B is beside h
+person C Cora f
+person D Dan m
+victim V Victor m
+clue A is row 2
+clue B is beside t
+clue C is in C
+clue D is row 3
+clue D is beside q
+extra A is in B
+extra A is beside h
+extra B is in D
 extra B is row 5
-extra D is row 4
-extra D is beside y
-solution A=1:2:2 B=1:5:3 C=1:3:1 D=1:4:5 V=1:1:4
+extra C is row 4
+extra C is beside q
+extra D is in C
+solution A=1:2:3 B=1:5:2 C=1:4:4 D=1:3:5 V=1:1:1
 ''',
   '''
 case easy-029
 title The Quiet Scarecrow
 setting farm
-area A Barn
-area B Field
-area C Yard
+area A Pond
+area B Yard
+area C Field
 area D House
+kind e block duck
+kind h sit hay bale
 kind u block trough
-kind n sit wagon
-kind l block long table
+kind w block wardrobe
 grid Farm 5 5
-A.. Au1 A.. D.. D..
-A.. Au1 D.. Dl4 Dl4
-B.. D.. D.. C.. C..
-B.. B.. Bn2 Cn3 C..
-B.. B.. Bn2 Cn3 C..
-person A Adam m
+B.. B.. Dw2 Dw2 D..
+A.. Bh. B.. D.. C..
+A.. Bh. Cu1 C.. C..
+A.. Ae. Cu1 C.. C..
+A.. A.. Ae. C.. C..
+person A Anna f
 person B Ben m
 person C Cora f
 person D Dana f
 victim V Vicky f
-clue A is in D
-clue B is beside u
-clue B is col 3
-clue C is row 2
-clue D is on n
-clue D is row 4
-extra A is row 3
-extra B is in A
-extra C is beside u
+clue A is beside u
+clue A is row 4
+clue B is in B
+clue C is beside e
+clue D is corner
+clue D is in B
+extra A is in C
+extra B is row 2
+extra B is beside h
 extra C is in A
-extra D is in C
-solution A=1:3:2 B=1:1:3 C=1:2:1 D=1:4:4 V=1:5:5
+extra C is col 2
+extra D is col 1
+solution A=1:4:4 B=1:2:3 C=1:5:2 D=1:1:1 V=1:3:5
 ''',
   '''
 case easy-030
 title The Quiet Blackboard
 setting school
-area A Library
-area B Hall
-area C Canteen
-area D Classroom
-kind q block bookshelf
-kind t block table
-kind d block desk
+area A Canteen
+area B Library
+area C Yard
+area D Gym
+kind u block counter
+kind o block bookcase
+kind i block bin
+kind m sit mat
 grid School 5 5
-A.. Dd. D.. Dd. D..
-A.. Aq. D.. D.. B..
-A.. Aq. Bq. Bq. B..
-A.. A.. B.. B.. B..
-Aq. A.. C.. C.. Ct.
+Bo2 B.. B.. B.. B..
+Bo2 B.. Au1 A.. C..
+B.. D.. Au1 C.. C..
+D.. D.. A.. C.. C..
+D.. Dm. D.. Ci. Ci.
 person A Anna f
-person B Ben m
+person B Bea f
 person C Carl m
 person D Dana f
 victim V Vicky f
-clue A is in B
-clue A is col 4
-clue B is in A
-clue C is col 3
+clue A is col 2
+clue A is beside m
+clue B is in B
+clue C is in C
 clue D is in A
-clue D is corner
-extra A is beside q
-extra B is beside q
-extra B is col 2
-extra C is in D
-extra D is col 1
-solution A=1:4:4 B=1:5:2 C=1:2:3 D=1:1:1 V=1:3:5
+extra A is in D
+extra B is row 1
+extra C is col 5
+extra D is beside u
+extra D is row 2
+solution A=1:4:2 B=1:1:3 C=1:3:5 D=1:2:4 V=1:5:1
 ''',
   '''
 case easy-031
 title The Quiet Ticket
 setting train
-area A Sleeper
-area B Dining Car
+area A Luggage Car
+area B Engine
 area C First Class
-area D Luggage Car
-kind b sit bed
-kind t block table
-kind c sit seat
+area D Second Class
 kind k block trunk
+kind i block stove
+kind c sit seat
 grid Train 5 5
-Bt. Ab2 Ab2 A.. A..
-B.. Ab1 A.. A.. A..
-B.. Ab1 A.. A.. A..
-D.. D.. C.. C.. Cc.
-Dk. D.. Cc. C.. C..
+B.. B.. Bi. C.. Cc.
+B.. B.. B.. D.. D..
+B.. Ak. A.. Dc. D..
+Ak. A.. A.. D.. D..
+A.. A.. A.. D.. Dc.
 person A Adam m
 person B Bea f
 person C Cora f
 person D Dan m
-victim V Vicky f
-clue A is beside b
-clue A is col 4
-clue B is col 3
-clue B is on c
-clue C is in C
-clue D is beside t
+victim V Val m
+clue A is beside k
+clue A is col 3
+clue B is corner
+clue C is in B
+clue C is corner
+clue D is in B
 extra A is in A
-extra B is in C
-extra C is col 5
-extra C is on c
-extra D is in B
+extra B is col 5
+extra B is in D
+extra C is row 1
 extra D is row 2
-solution A=1:1:4 B=1:5:3 C=1:4:5 D=1:2:1 V=1:3:2
+solution A=1:3:3 B=1:5:5 C=1:1:1 D=1:2:2 V=1:4:4
 ''',
   '''
 case easy-032
 title The Quiet Anchor
 setting ship
 area A Cabin
-area B Hold
-area C Galley
-area D Bow
+area B Deck
+area C Hold
+area D Bridge
 kind b sit bed
-kind k block crate
-kind e block corner counter
-kind a sit lifeboat
+kind h sit corner bench
+kind l block barrel
+kind c sit chair
 grid Ship 5 5
-Ce2 Ce2 C.. A.. A..
-Ce2 C.. C.. Ab1 Ab1
-C.. C.. C.. Bk. B..
-D.. Da3 Da3 B.. Bk.
-D.. D.. D.. B.. B..
-person A Adam m
-person B Bea f
+B.. B.. B.. D.. Dc.
+B.. B.. B.. Bh2 D..
+A.. Ab1 Bh2 Bh2 D..
+A.. Ab1 B.. C.. C..
+C.. Cl. C.. C.. Cl.
+person A Anna f
+person B Ben m
 person C Carl m
 person D Dana f
-victim V Vanda f
-clue A is col 1
-clue B is corner
-clue C is in B
-clue D is beside a
-clue D is col 3
+victim V Vera f
+clue A is beside l
+clue B is on h
+clue C is in C
+clue C is col 3
+clue D is on b
 extra A is in C
-extra A is beside e
-extra B is in A
-extra B is beside b
-extra C is row 4
-extra C is beside k
-extra D is in D
-solution A=1:3:1 B=1:1:5 C=1:4:4 D=1:5:3 V=1:2:2
+extra A is row 4
+extra B is col 4
+extra B is in B
+extra C is beside l
+extra D is row 3
+extra D is in A
+solution A=1:4:5 B=1:2:4 C=1:5:3 D=1:3:2 V=1:1:1
 ''',
   '''
 case easy-033
 title The Quiet Marshmallow
 setting camp
-area A Tents
-area B Field
-area C Lake
-area D Woods
+area A Kitchen
+area B Tents
+area C Fire Ring
+area D Lake
+kind r block kitchen worktop
 kind n sit tent
-kind t block table
+kind f block campfire
+kind h sit raft
 kind w block duck
-kind y block pine tree
 grid Camp 5 5
-C.. A.. A.. Dy. D..
-C.. Cw. A.. D.. B..
-A.. A.. A.. B.. Bt.
-An. An. B.. B.. B..
-B.. B.. B.. Bt. B..
-person A Anna f
+C.. D.. D.. B.. Bn.
+C.. D.. Dw. D.. D..
+C.. C.. D.. D.. D..
+Cf. C.. Dh2 Dh2 A..
+Ar1 Ar1 A.. A.. A..
+person A Adam m
 person B Bea f
-person C Carl m
-person D Dana f
+person C Cora f
+person D Dan m
 victim V Vanda f
-clue A is col 4
-clue B is on n
+clue A is col 1
+clue B is row 5
 clue C is beside w
-clue D is in D
-extra A is beside t
-extra A is in B
+clue C is row 1
+clue D is beside h
+extra A is in C
 extra B is in A
-extra B is col 2
-extra C is col 1
-extra C is in C
-extra D is beside y
-extra D is row 1
-solution A=1:3:4 B=1:4:2 C=1:2:1 D=1:1:5 V=1:5:3
+extra B is corner
+extra C is in D
+extra D is row 3
+extra D is in D
+solution A=1:2:1 B=1:5:5 C=1:1:3 D=1:3:4 V=1:4:2
 ''',
   '''
 case easy-034
 title The Quiet Room Key
 setting hotel
-area A Garden
+area A Lobby
 area B Bar
-area C Attic
-area D Kitchen
+area C Garden
+area D Pool
 kind p block plant
 kind k block counter
-kind b sit bed
-kind r block corner counter
+kind 1 block rose bush
+kind s sit air mattress
+kind u sit swim ring
 grid Hotel 5 5
-D.. A.. A.. A.. Bk1
-Dr3 Ap. B.. B.. Bk1
-Dr3 Dr3 D.. D.. C..
-D.. C.. C.. C.. C..
-D.. Cb2 Cb2 C.. C..
-person A Anna f
+A.. Ap. C.. C.. C1.
+A.. C.. C.. C.. C..
+D.. D.. D.. C1. B..
+Du. D.. D.. B.. B..
+Ds2 Ds2 B.. Bk1 Bk1
+person A Adam m
 person B Bea f
-person C Cora f
+person C Carl m
 person D Dana f
-victim V Vicky f
-clue A is beside r
-clue B is on b
-clue C is row 2
-clue D is in A
-clue D is col 4
-extra A is in D
-extra A is col 1
-extra B is in C
+victim V Victor m
+clue A is row 1
+clue B is beside k
+clue C is beside 1
+clue D is on u
+extra A is in C
+extra A is beside 1
+extra B is in B
 extra B is row 5
-extra C is in B
-solution A=1:4:1 B=1:5:2 C=1:2:3 D=1:1:4 V=1:3:5
+extra C is in C
+extra C is col 5
+extra D is in D
+extra D is beside s
+solution A=1:1:4 B=1:5:3 C=1:2:5 D=1:4:1 V=1:3:2
 ''',
   '''
 case easy-035
 title The Quiet Picnic
 setting park
-area A Path
-area B Lawn
-area C Playground
-area D Rose Garden
-kind n sit bench
-kind a block fence
-kind s sit slide
+area A Cafe
+area B Rose Garden
+area C Lawn
+area D Path
+kind k block counter
 kind y block rose bush
+kind h block hedge
+kind u block bush
+kind n sit bench
 grid Park 5 5
-A.. A.. C.. Cs2 D..
-An. A.. C.. Cs2 D..
-C.. C.. Cn. C.. Dy.
-C.. B.. B.. B.. B..
-C.. B.. Ba1 Ba1 Ba1
-person A Anna f
+C.. C.. Dn. By. B..
+C.. Cu. D.. B.. B..
+C.. A.. D.. B.. B..
+A.. A.. Bh2 Bh2 B..
+A.. Ak1 Ak1 By. B..
+person A Adam m
 person B Ben m
-person C Cora f
+person C Carl m
 person D Dana f
 victim V Vanda f
-clue A is row 5
-clue B is in A
-clue B is on n
-clue C is beside n
-clue D is in D
-extra A is in B
-extra A is beside a
-extra B is row 2
-extra C is beside s
-extra C is row 3
-extra D is corner
-extra D is col 5
-solution A=1:5:2 B=1:2:1 C=1:3:4 D=1:1:5 V=1:4:3
+clue A is in C
+clue A is row 3
+clue B is col 4
+clue C is beside k
+clue D is col 3
+extra B is beside y
+extra B is in B
+extra C is row 4
+extra C is in A
+extra D is in D
+extra D is on n
+solution A=1:3:1 B=1:2:4 C=1:4:2 D=1:1:3 V=1:5:5
 ''',
   '''
 case easy-036
 title The Quiet Painting
 setting museum
-area A Cafe
-area B Gift Shop
-area C Gallery
-area D Hall
-kind g block long table
+area A Hall
+area B Dino Room
+area C Garden
+area D Gift Shop
+kind p block plant
+kind o block skeleton
+kind i block rose bush
+kind l sit long bench
 kind d block display case
-kind u block statue
 grid Museum 5 5
-A.. C.. Cu. D.. Du.
-A.. B.. Bd3 D.. B..
-A.. B.. Bd3 B.. B..
-Ag1 Ag1 A.. B.. B..
-A.. A.. B.. Bd2 Bd2
+C.. A.. A.. A.. Ap.
+C.. D.. Dd2 Dd2 B..
+Ci. C.. D.. D.. B..
+C.. C.. C.. D.. Bo.
+C.. Cl1 Cl1 Cl1 C..
 person A Adam m
-person B Ben m
-person C Carl m
+person B Bea f
+person C Cora f
 person D Dan m
-victim V Victor m
+victim V Viola f
 clue A is beside d
-clue B is corner
-clue C is in C
-clue D is in A
-extra A is in B
-extra A is col 4
-extra B is in A
-extra B is beside g
-extra C is beside u
-extra C is col 2
-extra D is beside g
-extra D is row 4
-solution A=1:3:4 B=1:5:1 C=1:1:2 D=1:4:3 V=1:2:5
+clue B is on l
+clue C is beside o
+clue D is in D
+extra A is in D
+extra A is col 2
+extra B is in C
+extra B is row 5
+extra C is in B
+extra C is col 5
+extra D is col 4
+solution A=1:2:2 B=1:5:3 C=1:3:5 D=1:4:4 V=1:1:1
 ''',
   '''
 case easy-037
@@ -1364,148 +1361,150 @@ solution A=1:3:1 B=1:4:5 C=1:2:3 D=1:5:2 V=1:1:4
 case easy-038
 title The Second Seashell
 setting beach
-area A Sea
-area B Cafe
+area A Sand
+area B Sea
 area C Dunes
-area D Sand
-kind s block surfboard
-kind o block long table
+area D Cafe
+kind p block palm
+kind x block big rock
 kind y block dune
-kind w sit towel
+kind i sit picnic blanket
+kind t block table
 grid Beach 5 5
-A.. A.. As1 As1 A..
-A.. A.. A.. A.. Bo2
-A.. A.. D.. D.. Bo2
-Cy. C.. C.. Dw. B..
-C.. Cy. C.. C.. B..
+Bx1 Bx1 B.. B.. C..
+B.. Ci2 Ci2 C.. Cy.
+C.. C.. A.. A.. A..
+Cy. C.. A.. Ap. A..
+C.. C.. D.. Dt. Ap.
 person A Anna f
 person B Bea f
 person C Cora f
-person D Dan m
-victim V Vlad m
-clue A is corner
-clue B is on w
-clue C is in B
-clue D is in D
-extra A is in A
-extra A is row 1
-extra B is row 4
-extra B is in D
-extra C is col 5
-extra C is corner
-extra D is row 3
-solution A=1:1:1 B=1:4:4 C=1:5:5 D=1:3:3 V=1:2:2
+person D Dana f
+victim V Viola f
+clue A is in B
+clue B is beside p
+clue C is beside p
+clue C is col 5
+clue D is corner
+extra A is beside x
+extra A is col 3
+extra B is in A
+extra B is row 3
+extra C is in A
+extra D is in C
+extra D is beside y
+solution A=1:1:3 B=1:3:4 C=1:4:5 D=1:5:1 V=1:2:2
 ''',
   '''
 case easy-039
 title The Second Mushroom
 setting forest
-area A Cabin
-area B Lake
+area A Cave
+area B Cabin
 area C Pines
 area D Path
-kind r sit rug
 kind k block rock
+kind m sit corner bench
+kind t block table
 kind e block pine tree
 kind l sit log
-kind g block log pile
 grid Forest 5 5
-B.. Bk. C.. C.. C..
-Ce. Ce. Cl. C.. C..
-A.. Ar. C.. D.. C..
-A.. D.. Dg1 Dg1 Dg1
-D.. D.. D.. D.. D..
+Dl. Ce. C.. A.. A..
+D.. A.. Ak. Ak. A..
+D.. Bm1 Bm1 B.. B..
+D.. Bm1 B.. B.. B..
+D.. Bt. B.. B.. B..
 person A Anna f
 person B Bea f
 person C Cora f
-person D Dana f
-victim V Vicky f
-clue A is row 4
-clue B is corner
-clue B is in C
-clue C is beside r
-clue D is on l
-extra A is beside g
-extra A is in D
-extra B is col 5
-extra C is in A
-extra C is row 3
-extra D is row 2
-extra D is in C
-solution A=1:4:2 B=1:1:5 C=1:3:1 D=1:2:3 V=1:5:4
+person D Dan m
+victim V Val m
+clue A is row 3
+clue A is beside m
+clue B is row 1
+clue B is in A
+clue C is corner
+clue D is in A
+extra A is in B
+extra B is corner
+extra C is col 1
+extra C is in D
+extra D is col 2
+extra D is beside k
+solution A=1:3:4 B=1:1:5 C=1:5:1 D=1:2:2 V=1:4:3
 ''',
   '''
 case easy-040
 title The Second Newspaper
 setting city
-area A Square
-area B Street
-area C Cafe
-area D Park
-kind h block hedge
-kind m block lamp
-kind k block counter
-kind e block tree
+area A Cafe
+area B Shop
+area C Park
+area D Bank
+kind t block table
+kind y block display case
+kind s block shelf
+kind w block flower bed
+kind q block service counter
 grid City 5 5
-A.. A.. A.. D.. D..
-A.. Ah1 Ah1 C.. De.
-A.. Ah1 C.. C.. Ck2
-A.. A.. C.. C.. Ck2
-A.. A.. C.. Bm. B..
-person A Adam m
+A.. At. B.. B.. B..
+B.. B.. B.. By1 B..
+D.. Dq3 Dq3 By1 Bs.
+Cw2 D.. D.. C.. C..
+Cw2 Cw2 C.. C.. C..
+person A Anna f
 person B Ben m
-person C Carl m
+person C Cora f
 person D Dan m
-victim V Val m
-clue A is row 2
-clue B is in D
-clue C is col 2
-clue D is beside k
-clue D is row 4
-extra A is in A
-extra A is beside h
-extra B is beside e
-extra B is row 1
-extra C is in A
-extra D is in C
-solution A=1:2:1 B=1:1:5 C=1:5:2 D=1:4:4 V=1:3:3
+victim V Viola f
+clue A is beside s
+clue B is beside w
+clue C is row 1
+clue D is row 3
+extra A is beside y
+extra A is row 2
+extra B is in C
+extra B is row 5
+extra C is beside y
+extra C is in B
+extra D is in D
+extra D is beside q
+solution A=1:2:5 B=1:5:3 C=1:1:4 D=1:3:1 V=1:4:2
 ''',
   '''
 case easy-041
 title The Second Pitchfork
 setting farm
-area A Barn
-area B Yard
-area C Field
-area D House
-kind u block trough
+area A Yard
+area B Orchard
+area C House
+area D Barn
 kind g block pig
-kind f block fence
+kind x block apple tree
+kind s sit sofa
 kind t block table
 grid Farm 5 5
-D.. D.. C.. C.. C..
-D.. Dt. D.. Cf2 C..
-Dt. D.. A.. Cf2 C..
-D.. A.. A.. Cf2 B..
-Dt. A.. Au1 Au1 Bg.
-person A Adam m
+C.. Cs1 A.. Ag. A..
+C.. Cs1 C.. A.. A..
+C.. C.. D.. A.. Ag.
+C.. Ct. Dg. D.. B..
+Bx. B.. Bx. B.. B..
+person A Anna f
 person B Bea f
 person C Carl m
 person D Dan m
-victim V Vera f
-clue A is in D
-clue B is row 5
-clue C is col 4
-clue D is beside f
-clue D is row 2
-extra A is col 1
-extra A is beside t
-extra B is beside u
-extra B is in A
-extra C is beside f
-extra C is in C
-extra D is in C
-solution A=1:4:1 B=1:5:2 C=1:1:4 D=1:2:5 V=1:3:3
+victim V Vanda f
+clue A is in B
+clue A is col 2
+clue B is in B
+clue C is in C
+clue C is row 3
+clue D is row 1
+extra A is beside x
+extra B is row 4
+extra D is in A
+extra D is beside g
+solution A=1:5:2 B=1:4:5 C=1:3:1 D=1:1:3 V=1:2:4
 ''',
   '''
 case easy-042
@@ -1514,36 +1513,35 @@ setting school
 area A Canteen
 area B Hall
 area C Gym
-area D Yard
-kind l block long table
+area D Classroom
 kind t block table
-kind q block bookshelf
+kind l block long table
+kind c sit chair
 kind m sit mat
-kind b sit long bench
+kind d block desk
 grid School 5 5
-A.. D.. Db2 Db2 Db2
-Al1 D.. D.. D.. D..
-Al1 A.. A.. Cm. C..
-At. A.. A.. A.. B..
-A.. A.. A.. Bq. B..
-person A Adam m
+A.. A.. A.. A.. A..
+Al1 Al1 A.. A.. At.
+C.. Cm. C.. Cm. C..
+C.. C.. C.. D.. Dd.
+B.. Bc. D.. D.. D..
+person A Anna f
 person B Bea f
 person C Cora f
 person D Dan m
-victim V Vince m
-clue A is corner
-clue B is col 3
-clue B is beside b
-clue C is on m
-clue D is on b
-extra A is in A
-extra A is beside t
-extra B is in D
-extra C is in C
-extra C is row 3
+victim V Vicky f
+clue A is in A
+clue A is col 3
+clue B is col 2
+clue B is beside m
+clue C is beside t
+clue D is beside d
+extra B is in C
+extra C is col 4
+extra C is in A
 extra D is in D
-extra D is row 1
-solution A=1:5:1 B=1:2:3 C=1:3:4 D=1:1:5 V=1:4:2
+extra D is corner
+solution A=1:1:3 B=1:4:2 C=1:2:4 D=1:5:5 V=1:3:1
 ''',
   '''
 case easy-043
@@ -1586,184 +1584,184 @@ solution A=1:2:4 B=1:5:5 C=1:3:3 D=1:1:1 V=1:4:2
 case easy-044
 title The Second Porthole
 setting ship
-area A Bridge
-area B Hold
-area C Deck
-area D Galley
-kind c sit chair
-kind l block barrel
-kind k block crate
+area A Galley
+area B Deck
+area C Bridge
+area D Cabin
 kind i block kitchen worktop
+kind c sit chair
+kind t block table
+kind b sit bed
 grid Ship 5 5
-C.. Ck. Ac. A.. A..
-C.. A.. A.. A.. Ac.
-B.. Bl. B.. D.. Dc.
-B.. B.. D.. D.. D..
-Bl. B.. Di1 Di1 D..
+D.. D.. B.. B.. B..
+D.. D.. Bc. B.. Bc.
+Db2 A.. A.. A.. Ac.
+Db2 C.. A.. Ai1 Ai1
+Ct. C.. A.. A.. A..
 person A Adam m
-person B Bea f
-person C Carl m
-person D Dan m
-victim V Victor m
-clue A is beside i
-clue B is beside l
-clue C is beside l
+person B Ben m
+person C Cora f
+person D Dana f
+victim V Vicky f
+clue A is on b
+clue A is row 4
+clue B is beside c
+clue B is col 5
 clue C is row 5
-clue D is on c
-clue D is row 1
+clue C is beside i
+clue D is in D
 extra A is in D
-extra A is row 4
 extra B is in B
-extra B is col 1
-extra C is in B
-extra D is in A
-solution A=1:4:4 B=1:3:1 C=1:5:2 D=1:1:3 V=1:2:5
+extra C is in A
+extra D is col 2
+solution A=1:4:1 B=1:1:5 C=1:5:4 D=1:2:2 V=1:3:3
 ''',
   '''
 case easy-045
 title The Second Sleeping Bag
 setting camp
-area A Field
-area B Lake
-area C Tents
-area D Woods
-kind o block long table
-kind b sit canoe
+area A Tents
+area B Kitchen
+area C Field
+area D Fire Ring
 kind n sit tent
-kind y block pine tree
+kind r block kitchen worktop
+kind t block table
+kind c sit chair
+kind f block campfire
 grid Camp 5 5
-D.. C.. C.. Cn. C..
-Dy. D.. C.. C.. C..
-A.. C.. Cn. Cn. C..
-Ao1 Ao1 B.. Bb2 C..
-A.. B.. B.. Bb2 B..
-person A Anna f
+A.. A.. An. Df. D..
+A.. A.. B.. D.. D..
+B.. B.. B.. Cc. C..
+Bt. Br1 Br1 Cc. C..
+B.. B.. C.. C.. C..
+person A Adam m
 person B Bea f
-person C Cora f
+person C Carl m
 person D Dan m
 victim V Vicky f
-clue A is col 2
-clue A is in B
+clue A is beside t
+clue A is row 3
 clue B is beside n
-clue B is col 4
-clue C is beside b
-clue D is in A
-extra B is in C
-extra C is col 3
-extra C is in B
-extra D is col 1
-extra D is beside o
-solution A=1:5:2 B=1:2:4 C=1:4:3 D=1:3:1 V=1:1:5
+clue C is on c
+clue D is in D
+extra A is in B
+extra B is in A
+extra B is col 2
+extra C is in C
+extra C is row 4
+extra D is col 5
+solution A=1:3:1 B=1:1:2 C=1:4:4 D=1:2:5 V=1:5:3
 ''',
   '''
 case easy-046
 title The Second Luggage Cart
 setting hotel
-area A Lobby
+area A Bar
 area B Pool
-area C Garden
-area D Kitchen
-kind o sit sofa
-kind v sit diving board
-kind e block tree
-kind 0 block kitchen worktop
+area C Lobby
+area D Suite
+kind k block counter
+kind u sit swim ring
+kind c sit chair
+kind b sit bed
 grid Hotel 5 5
-A.. B.. B.. C.. Ce.
-A.. Bv2 Bv2 B.. C..
-A.. A.. B.. B.. B..
-Ao1 Ao1 D.. B.. B..
-D.. D.. D03 D03 B..
+D.. D.. D.. B.. B..
+Db2 Db2 B.. B.. A..
+Cc. D.. B.. Bu. Ak1
+C.. Cc. B.. A.. Ak1
+C.. C.. A.. A.. A..
 person A Adam m
 person B Ben m
-person C Carl m
+person C Cora f
 person D Dan m
 victim V Vicky f
-clue A is beside o
-clue B is beside 0
-clue C is in C
-clue D is col 2
-clue D is on v
-extra A is in A
-extra A is row 3
-extra B is col 3
-extra B is in D
-extra C is beside e
-extra C is col 4
-extra D is in B
-solution A=1:3:1 B=1:4:3 C=1:1:4 D=1:2:2 V=1:5:5
+clue A is on b
+clue A is col 1
+clue B is corner
+clue C is on c
+clue D is in A
+clue D is col 4
+extra A is in D
+extra B is in B
+extra B is col 5
+extra C is col 2
+extra C is in C
+solution A=1:2:1 B=1:1:5 C=1:4:2 D=1:5:4 V=1:3:3
 ''',
   '''
 case easy-047
 title The Second Kite
 setting park
-area A Cafe
-area B Rose Garden
-area C Playground
+area A Rose Garden
+area B Cafe
+area C Lawn
 area D Path
-kind k block counter
-kind t block table
 kind y block rose bush
-kind g sit seesaw
-kind u block bush
+kind t block table
+kind e block tree
+kind h block hedge
 grid Park 5 5
-Cg2 Cg2 C.. C.. C..
-Du. By. B.. A.. A..
-D.. B.. B.. A.. A..
-D.. B.. A.. A.. A..
-At. At. Ak1 Ak1 A..
+Dh1 D.. A.. A.. A..
+Dh1 A.. A.. C.. Ay.
+D.. D.. C.. C.. Ay.
+D.. B.. B.. C.. A..
+D.. Bt. Ce. C.. A..
 person A Adam m
 person B Bea f
 person C Carl m
-person D Dana f
-victim V Vlad m
-clue A is in D
-clue B is beside g
-clue C is col 4
-clue D is beside y
-extra A is row 4
-extra B is row 1
+person D Dan m
+victim V Victor m
+clue A is corner
+clue B is beside e
+clue C is beside t
+clue D is in D
+extra A is row 1
+extra A is in A
+extra B is row 5
 extra B is in C
-extra C is in A
-extra D is in B
-extra D is col 2
-solution A=1:4:1 B=1:1:3 C=1:2:4 D=1:3:2 V=1:5:5
+extra C is in B
+extra C is col 2
+extra D is col 1
+extra D is beside h
+solution A=1:1:5 B=1:5:4 C=1:4:2 D=1:3:1 V=1:2:3
 ''',
   '''
 case easy-048
 title The Second Fossil
 setting museum
-area A Garden
-area B Gift Shop
-area C Cafe
+area A Gift Shop
+area B Gallery
+area C Garden
 area D Hall
-kind w block flower bed
 kind d block display case
-kind t block table
-kind e sit corner bench
+kind u block statue
+kind w block flower bed
+kind l sit long bench
 grid Museum 5 5
-A.. Aw1 Aw1 A.. A..
-A.. A.. Aw1 A.. A..
-B.. Bd2 Bd2 B.. Ct.
-D.. D.. De3 D.. C..
-D.. D.. De3 De3 C..
+A.. A.. A.. Ad1 Ad1
+C.. C.. C.. C.. Cw2
+Bu. D.. C.. Cw2 Cw2
+B.. D.. D.. D.. D..
+D.. Dl3 Dl3 Dl3 D..
 person A Anna f
-person B Bea f
+person B Ben m
 person C Cora f
 person D Dan m
-victim V Vlad m
+victim V Vicky f
 clue A is in D
-clue B is in B
+clue A is col 4
+clue B is corner
+clue C is row 1
 clue C is corner
-clue C is beside w
-clue D is beside e
-clue D is row 4
-extra A is on e
-extra A is row 5
-extra B is beside d
-extra B is row 3
-extra C is row 1
-extra D is in D
-solution A=1:5:3 B=1:3:4 C=1:1:1 D=1:4:2 V=1:2:5
+clue D is beside w
+extra A is beside l
+extra B is beside l
+extra B is in D
+extra C is in A
+extra D is row 3
+extra D is in C
+solution A=1:4:4 B=1:5:5 C=1:1:1 D=1:3:3 V=1:2:2
 ''',
   '''
 case easy-049
@@ -1806,261 +1804,259 @@ case easy-050
 title The Stolen Sunhat
 setting beach
 area A Sand
-area B Dunes
-area C Sea
-area D Cafe
-kind i sit picnic blanket
-kind y block dune
+area B Pier
+area C Rocks
+area D Sea
+kind p block palm
+kind t block table
 kind k block rock
-kind o block long table
-kind c sit chair
+kind g block rock pool
+kind m sit air mattress
 grid Beach 5 5
-A.. A.. By. B.. B..
-A.. A.. B.. Ck. C..
-Ai1 Ai1 A.. D.. D..
-D.. D.. D.. D.. Dc.
-D.. Dc. D.. Do2 Do2
-person A Anna f
-person B Bea f
+C.. C.. D.. D.. D..
+C.. C.. D.. D.. B..
+C.. D.. Dm2 Dm2 Bt.
+Cg1 Cg1 Ap. A.. A..
+Ck. A.. A.. A.. Ap.
+person A Adam m
+person B Ben m
 person C Carl m
 person D Dana f
-victim V Victor m
-clue A is col 4
-clue B is on c
-clue B is beside o
-clue C is on c
-clue D is on i
-extra A is beside y
-extra A is in B
+victim V Val m
+clue A is row 5
+clue B is on m
+clue C is col 1
+clue D is beside m
+clue D is col 4
+extra A is in A
 extra B is in D
-extra C is row 5
-extra C is in D
-extra D is in A
-extra D is col 1
-solution A=1:1:4 B=1:4:5 C=1:5:2 D=1:3:1 V=1:2:3
+extra B is row 3
+extra C is in C
+extra C is corner
+extra D is in D
+solution A=1:5:2 B=1:3:3 C=1:1:1 D=1:2:4 V=1:4:5
 ''',
   '''
 case easy-051
 title The Stolen Owl
 setting forest
-area A Lake
+area A Path
 area B Cave
 area C Pines
 area D Clearing
-area E Path
-kind k block rock
+area E Lake
+kind l sit log
 kind v block big rock
 kind e block pine tree
-kind n sit fallen tree
-kind l sit log
+kind u block bush
+kind k block rock
+kind a sit canoe
 grid Forest 6 6
-E.. E.. B.. Bv1 Dl. D..
-E.. Ek. B.. Bv1 D.. D..
-C.. C.. Ak. B.. D.. D..
-C.. C.. A.. B.. B.. D..
-Ce. C.. A.. D.. D.. D..
-C.. Ce. Ce. Dn2 Dn2 Dn2
+Ea2 Ea2 E.. E.. E.. Ek.
+Bv1 E.. E.. E.. E.. E..
+Bv1 B.. B.. E.. E.. Ek.
+Ce. C.. C.. D.. D.. Du.
+C.. A.. A.. A.. D.. D..
+A.. Al. A.. Al. Du. D..
 person A Anna f
-person B Ben m
-person C Carl m
+person B Bea f
+person C Cora f
 person D Dan m
 person E Eli m
-victim V Vlad m
-clue A is beside v
-clue B is beside e
-clue C is in A
-clue D is on n
-clue D is col 5
-clue E is beside k
-clue E is col 1
-extra A is col 4
-extra A is in B
-extra B is in C
-extra B is col 2
-extra C is row 4
-extra C is beside k
-extra D is in D
-extra E is in E
-solution A=1:3:4 B=1:5:2 C=1:4:3 D=1:6:5 E=1:2:1 V=1:1:6
+victim V Val m
+clue A is in D
+clue A is col 4
+clue B is col 5
+clue C is beside a
+clue D is col 3
+clue D is in B
+clue E is beside e
+extra B is in E
+extra B is beside k
+extra C is row 2
+extra C is in E
+extra E is in C
+extra E is col 1
+solution A=1:4:4 B=1:1:5 C=1:2:2 D=1:3:3 E=1:5:1 V=1:6:6
 ''',
   '''
 case easy-052
 title The Stolen Tram
 setting city
-area A Street
-area B Square
-area C Shop
+area A Bank
+area B Shop
+area C Park
 area D Cafe
-area E Park
-kind a sit car
+area E Square
+kind q block service counter
+kind c sit chair
+kind y block display case
 kind h block hedge
-kind m block lamp
-kind s block shelf
 kind t block table
+kind n sit bench
 kind e block tree
 grid City 6 6
-D.. Cs. C.. B.. B.. B..
-D.. D.. C.. Bm. Bm. B..
-Dt. E.. Ee. A.. A.. A..
-D.. E.. E.. A.. Ah2 A..
-D.. A.. A.. A.. Ah2 A..
-Dt. A.. A.. Aa1 Aa1 A..
+B.. B.. B.. A.. A.. Ac.
+By2 B.. B.. A.. A.. A..
+By2 E.. E.. Aq1 Aq1 A..
+B.. En. E.. C.. C.. Ch3
+Dt. D.. E.. En. E.. Ch3
+D.. D.. D.. Ee. E.. E..
 person A Anna f
 person B Bea f
 person C Cora f
-person D Dan m
-person E Eva f
-victim V Vanda f
-clue A is in B
-clue B is beside t
-clue C is beside s
-clue D is beside a
-clue E is in E
-extra A is beside m
-extra A is row 2
-extra B is in D
-extra B is col 1
-extra C is in C
-extra C is row 1
-extra D is in A
-extra D is beside h
-extra E is beside e
-extra E is row 3
-solution A=1:2:6 B=1:4:1 C=1:1:3 D=1:5:4 E=1:3:2 V=1:6:5
+person D Dana f
+person E Eli m
+victim V Viola f
+clue A is beside t
+clue B is in B
+clue C is col 5
+clue C is beside q
+clue D is in C
+clue E is row 5
+clue E is beside t
+extra A is row 6
+extra A is in D
+extra B is row 1
+extra C is in A
+extra D is row 4
+extra E is in D
+solution A=1:6:1 B=1:1:3 C=1:2:5 D=1:4:4 E=1:5:2 V=1:3:6
 ''',
   '''
 case easy-053
 title The Stolen Rooster
 setting farm
-area A Barn
+area A Yard
 area B Orchard
-area C Field
-area D Pond
-area E Yard
-kind o block cow
+area C Pond
+area D Barn
+area E House
 kind n sit wagon
+kind h sit hay bale
 kind x block apple tree
-kind a sit tractor
-kind k block rock
+kind p sit picnic blanket
 kind d sit boat
-kind u block trough
-kind g block pig
+kind e block duck
+kind o block cow
+kind c sit chair
 grid Farm 6 6
-An1 An1 A.. A.. Bx. B..
-D.. A.. A.. E.. Ca2 B..
-D.. Ao. A.. E.. Ca2 C..
-D.. D.. Dk. Eg. E.. C..
-D.. D.. E.. E.. E.. E..
-Dd3 Dd3 E.. Eu4 Eu4 E..
+B.. B.. B.. Cd3 C.. C..
+B.. Bp2 Bp2 Cd3 C.. C..
+Bx. B.. B.. Ce. C.. C..
+D.. Do. A.. A.. A.. Ah.
+A.. A.. A.. An1 An1 A..
+Ah. A.. E.. Ec. E.. E..
 person A Anna f
-person B Ben m
+person B Bea f
 person C Cora f
 person D Dan m
-person E Eva f
-victim V Vera f
-clue A is beside n
-clue B is in C
-clue B is row 4
-clue C is col 2
-clue D is beside u
-clue E is on a
-clue E is row 2
+person E Eli m
+victim V Vince m
+clue A is on h
+clue B is beside e
+clue C is on c
+clue D is beside h
+clue E is beside p
+clue E is col 2
 extra A is in A
-extra A is col 3
-extra C is on d
-extra C is in D
-extra D is beside g
-extra D is in E
-extra E is in C
-solution A=1:1:3 B=1:4:6 C=1:6:2 D=1:5:4 E=1:2:5 V=1:3:1
+extra A is col 6
+extra B is in C
+extra B is row 3
+extra C is in E
+extra C is col 4
+extra D is in A
+extra D is col 1
+extra E is in B
+solution A=1:4:6 B=1:3:5 C=1:6:4 D=1:5:1 E=1:1:2 V=1:2:3
 ''',
   '''
 case easy-054
 title The Stolen Ruler
 setting school
-area A Canteen
-area B Yard
-area C Classroom
-area D Hall
-area E Gym
-kind u block counter
-kind h block hedge
-kind j block corner desk
-kind p sit corner bench
-kind m sit mat
+area A Classroom
+area B Gym
+area C Library
+area D Canteen
+area E Hall
+kind d block desk
+kind v block volleyball net
+kind o block bookcase
+kind t block table
+kind c sit chair
 grid School 6 6
-A.. A.. C.. C.. C.. C..
-Au1 A.. B.. B.. C.. Cj3
-Au1 A.. Bh2 Bh2 Cj3 Cj3
-A.. A.. D.. D.. D.. C..
-A.. D.. Dp4 Dp4 D.. E..
-A.. D.. Dp4 E.. Em. E..
+Bv1 B.. B.. Co2 C.. C..
+Bv1 B.. B.. Co2 C.. C..
+Bv1 B.. B.. E.. C.. C..
+Ad. A.. A.. Ec. E.. E..
+Dt. A.. A.. E.. E.. Et.
+D.. A.. E.. E.. Ec. E..
 person A Anna f
-person B Bea f
-person C Carl m
+person B Ben m
+person C Cora f
 person D Dan m
 person E Eli m
 victim V Viola f
-clue A is col 4
-clue A is in B
-clue B is beside m
-clue C is on p
-clue D is row 3
-clue E is in C
-extra A is beside h
-extra B is row 6
-extra B is corner
+clue A is in D
+clue B is beside v
+clue B is row 3
+clue C is in A
+clue D is on c
+clue E is corner
+extra A is row 6
+extra A is beside t
+extra B is in B
 extra C is col 3
-extra C is in D
-extra D is beside u
-extra D is in A
-extra E is col 5
-solution A=1:2:4 B=1:6:6 C=1:5:3 D=1:3:2 E=1:1:5 V=1:4:1
+extra D is in E
+extra D is col 4
+extra E is in C
+extra E is row 1
+solution A=1:6:1 B=1:3:2 C=1:5:3 D=1:4:4 E=1:1:6 V=1:2:5
 ''',
   '''
 case easy-055
 title The Stolen Whistle
 setting train
 area A Engine
-area B Dining Car
-area C Luggage Car
-area D Second Class
+area B Luggage Car
+area C Second Class
+area D Dining Car
 area E Sleeper
 kind i block stove
-kind g block long table
 kind c sit seat
-kind k block trunk
-kind j sit corner bench
+kind l block suitcase
+kind n sit long bench
+kind t block table
 kind b sit bed
-kind r sit rug
 grid Train 6 6
-Dj2 D.. D.. D.. B.. B..
-Dj2 Dj2 D.. D.. B.. Bc.
-D.. Eb3 E.. C.. Bg1 Bg1
-E.. Eb3 E.. C.. B.. B..
-E.. Er. Ai. Ck. B.. B..
-E.. E.. A.. A.. B.. B..
+E.. E.. E.. Ac. A.. C..
+B.. E.. E.. A.. C.. C..
+B.. Eb2 A.. A.. C.. C..
+Bl. Eb2 A.. Ai. Cn1 C..
+B.. E.. Ac. A.. Cn1 C..
+B.. D.. Dt. A.. Cn1 C..
 person A Anna f
 person B Bea f
 person C Cora f
-person D Dana f
-person E Eva f
-victim V Vicky f
-clue A is in E
-clue B is on j
-clue B is row 2
-clue C is in D
-clue D is row 3
-clue D is on b
-clue E is corner
-extra A is beside b
-extra A is row 4
-extra B is in D
-extra C is row 1
-extra D is in E
-extra E is col 6
-extra E is in B
-solution A=1:4:3 B=1:2:1 C=1:1:4 D=1:3:2 E=1:6:6 V=1:5:5
+person D Dan m
+person E Eli m
+victim V Vlad m
+clue A is beside c
+clue B is corner
+clue C is beside b
+clue D is in B
+clue D is corner
+clue E is on n
+clue E is row 5
+extra A is in A
+extra A is beside i
+extra B is in C
+extra B is col 6
+extra C is row 2
+extra C is in E
+extra D is row 6
+extra E is in C
+solution A=1:4:3 B=1:1:6 C=1:2:2 D=1:6:1 E=1:5:5 V=1:3:4
 ''',
   '''
 case easy-056
@@ -2068,392 +2064,397 @@ title The Stolen Compass
 setting ship
 area A Bow
 area B Deck
-area C Cabin
-area D Galley
-area E Bridge
+area C Hold
+area D Cabin
+area E Galley
+kind l block barrel
 kind a sit lifeboat
-kind c sit chair
 kind k block crate
 kind b sit bed
+kind c sit chair
 kind i block kitchen worktop
-kind t block table
 grid Ship 6 6
-E.. E.. Bk. B.. A.. A..
-E.. E.. B.. A.. A.. A..
-Et. E.. B.. A.. A.. Ac.
-D.. Di3 Di3 A.. A.. Aa1
-D.. D.. C.. C.. A.. Aa1
-C.. Cb2 Cb2 A.. A.. Ac.
-person A Adam m
+D.. D.. Ei3 Ei3 E.. Ck.
+D.. D.. Dc. B.. E.. C..
+Db2 D.. Ba1 B.. E.. E..
+Db2 D.. Ba1 B.. B.. E..
+D.. D.. D.. B.. B.. E..
+D.. Dc. D.. D.. Al. A..
+person A Anna f
 person B Bea f
 person C Carl m
-person D Dana f
+person D Dan m
 person E Eva f
-victim V Vanda f
-clue A is in C
-clue B is on b
-clue C is in B
-clue C is row 2
-clue D is beside c
+victim V Vera f
+clue A is in D
+clue B is col 4
+clue B is in D
+clue C is row 4
+clue C is beside b
+clue D is beside b
+clue D is row 2
 clue E is beside i
 extra A is row 5
-extra B is in C
-extra B is row 6
-extra C is beside k
-extra D is col 5
-extra D is in A
-extra E is row 4
-extra E is in D
-solution A=1:5:4 B=1:6:2 C=1:2:3 D=1:3:5 E=1:4:1 V=1:1:6
+extra C is in D
+extra D is in D
+extra E is col 5
+extra E is in E
+solution A=1:5:3 B=1:6:4 C=1:4:2 D=1:2:1 E=1:1:5 V=1:3:6
 ''',
   '''
 case easy-057
 title The Stolen Torch
 setting camp
-area A Kitchen
-area B Lake
-area C Fire Ring
-area D Field
+area A Field
+area B Fire Ring
+area C Lake
+area D Kitchen
 area E Woods
-kind r block kitchen worktop
-kind j sit footbridge
+kind c sit chair
 kind f block campfire
-kind d block fence
-kind t block table
+kind p sit picnic blanket
+kind w block duck
+kind r block kitchen worktop
 kind y block pine tree
 grid Camp 6 6
-D.. D.. D.. C.. Cf. Ey.
-Dt. D.. Dd3 C.. C.. E..
-D.. Dd3 Dd3 C.. C.. C..
-D.. D.. D.. D.. A.. C..
-Bj2 Bj2 Bj2 B.. Ar1 Ar1
-B.. B.. B.. B.. A.. A..
+D.. D.. D.. Ac. Ac. A..
+Dr2 D.. D.. Bp1 A.. A..
+Dr2 D.. D.. Bp1 Bf. B..
+E.. E.. E.. B.. B.. C..
+Ey. E.. E.. B.. C.. C..
+E.. Ey. E.. B.. C.. Cw.
 person A Anna f
-person B Bea f
+person B Ben m
 person C Carl m
-person D Dan m
-person E Eli m
-victim V Vince m
-clue A is on j
-clue A is col 3
-clue B is beside d
-clue C is in B
-clue C is col 4
-clue D is in E
-clue E is in C
-extra A is in B
-extra B is col 2
-extra B is in D
-extra D is beside y
-extra D is col 6
-extra E is row 3
-solution A=1:5:3 B=1:4:2 C=1:6:4 D=1:2:6 E=1:3:5 V=1:1:1
+person D Dana f
+person E Eva f
+victim V Victor m
+clue A is in B
+clue A is col 5
+clue B is in A
+clue C is beside r
+clue D is on c
+clue E is row 5
+extra A is beside f
+extra B is row 2
+extra C is in D
+extra C is col 2
+extra D is in A
+extra D is col 4
+extra E is in E
+solution A=1:4:5 B=1:2:6 C=1:3:2 D=1:1:4 E=1:5:3 V=1:6:1
 ''',
   '''
 case easy-058
 title The Stolen Suite
 setting hotel
-area A Pool
+area A Lobby
 area B Kitchen
-area C Suite
-area D Bar
-area E Garden
-kind u sit swim ring
-kind 0 block kitchen worktop
-kind b sit bed
-kind k block counter
-kind c sit chair
+area C Garden
+area D Pool
+area E Attic
 kind p block plant
+kind 0 block kitchen worktop
+kind e block tree
+kind u sit swim ring
+kind s sit air mattress
+kind b sit bed
+kind t block table
 grid Hotel 6 6
-Ep. A.. B.. B01 B01 B..
-E.. A.. Au. Dc. C.. C..
-E.. E.. D.. D.. Cb2 Cb2
-E.. D.. D.. D.. C.. C..
-E.. D.. D.. D.. C.. C..
-D.. D.. Dk3 Dk3 C.. C..
-person A Adam m
+Eb3 Ds2 Ds2 D.. Du. D..
+Eb3 E.. D.. D.. C.. C..
+E.. E.. D.. D.. C.. Ce.
+E.. E.. D.. C.. C.. Ce.
+E.. E.. B.. B01 C.. C..
+Et. E.. B.. B01 Ap. A..
+person A Anna f
 person B Ben m
 person C Carl m
 person D Dana f
 person E Eli m
-victim V Victor m
-clue A is in E
-clue B is on u
-clue C is beside b
-clue C is col 5
-clue D is in A
-clue E is beside c
-extra A is col 1
+victim V Vanda f
+clue A is on u
+clue B is beside p
+clue C is beside t
+clue D is in C
+clue E is beside s
+extra A is in D
+extra A is col 5
 extra B is in A
-extra B is col 3
-extra C is in C
-extra D is col 2
-extra E is row 3
+extra B is corner
+extra C is row 5
+extra C is in E
+extra D is row 4
+extra E is row 2
 extra E is in D
-solution A=1:5:1 B=1:2:3 C=1:4:5 D=1:1:2 E=1:3:4 V=1:6:6
+solution A=1:1:5 B=1:6:6 C=1:5:1 D=1:4:4 E=1:2:3 V=1:3:2
 ''',
   '''
 case easy-059
 title The Stolen Duck
 setting park
 area A Lawn
-area B Pond
-area C Path
-area D Rose Garden
-area E Playground
-kind h block hedge
-kind e block tree
-kind v block duck
-kind i sit footbridge
+area B Cafe
+area C Pond
+area D Path
+area E Rose Garden
+kind n sit bench
+kind u block bush
+kind k block counter
+kind d sit raft
+kind x block rock
 kind y block rose bush
-kind w sit swing
 grid Park 6 6
-E.. A.. A.. Ae. C.. Ci2
-E.. A.. A.. C.. C.. Ci2
-E.. A.. A.. C.. C.. Ci2
-E.. Ew. A.. C.. C.. Dy.
-E.. Bv. A.. A.. A.. D..
-B.. B.. B.. A.. Ah1 Ah1
-person A Anna f
+Cd2 Cd2 An. Au. A.. A..
+C.. C.. C.. A.. An. A..
+C.. C.. C.. A.. A.. A..
+C.. C.. Cx. C.. C.. Du.
+C.. E.. C.. B.. B.. D..
+E.. E.. Ey. B.. Bk1 Bk1
+person A Adam m
 person B Ben m
-person C Carl m
-person D Dana f
+person C Cora f
+person D Dan m
 person E Eli m
-victim V Victor m
-clue A is beside h
-clue B is on w
-clue C is col 4
-clue D is in E
-clue D is row 2
-clue E is in B
-extra A is in A
-extra A is col 5
-extra B is in E
-extra B is col 2
-extra C is in C
-extra E is row 6
-solution A=1:5:5 B=1:4:2 C=1:3:4 D=1:2:1 E=1:6:3 V=1:1:6
+victim V Val m
+clue A is row 6
+clue B is row 4
+clue B is beside x
+clue C is corner
+clue D is col 4
+clue D is beside n
+clue E is in A
+extra A is in E
+extra A is corner
+extra B is in C
+extra C is in A
+extra C is col 6
+extra D is beside u
+extra E is beside n
+extra E is row 3
+solution A=1:6:1 B=1:4:2 C=1:1:6 D=1:2:4 E=1:3:5 V=1:5:3
 ''',
   '''
 case easy-060
 title The Stolen Mummy
 setting museum
-area A Gallery
+area A Garden
 area B Gift Shop
 area C Cafe
-area D Garden
-area E Dino Room
-kind v block vase
+area D Dino Room
+area E Hall
+kind h block hedge
 kind d block display case
-kind g block long table
-kind p block plant
+kind r block corner counter
 kind o block skeleton
+kind p block plant
 grid Museum 6 6
-E.. B.. B.. Bd1 Bd1 B..
-Eo. B.. B.. B.. B.. B..
-Bv. B.. B.. Av. Av. A..
-C.. D.. Dp. A.. A.. Av.
-C.. D.. Dp. A.. A.. A..
-Cg2 Cg2 D.. D.. A.. A..
-person A Adam m
+D.. Do. D.. D.. Bd2 B..
+A.. D.. D.. D.. Bd2 B..
+Ah1 D.. Cr3 Cr3 Ep. E..
+Ah1 D.. D.. Cr3 E.. E..
+A.. D.. C.. C.. E.. Ep.
+A.. A.. C.. C.. C.. E..
+person A Anna f
 person B Bea f
-person C Carl m
+person C Cora f
 person D Dana f
-person E Eli m
-victim V Vlad m
-clue A is row 4
-clue B is in E
-clue C is beside v
-clue C is col 2
-clue D is in B
-clue D is col 5
-clue E is in D
+person E Eva f
+victim V Val m
+clue A is beside h
+clue B is beside r
+clue C is in E
+clue C is row 6
+clue D is in E
+clue E is row 3
 extra A is in A
-extra A is beside v
-extra B is beside o
-extra B is corner
-extra C is in B
-extra D is beside d
-extra E is beside p
-extra E is row 6
-solution A=1:4:4 B=1:1:1 C=1:3:2 D=1:2:5 E=1:6:3 V=1:5:6
+extra A is row 2
+extra B is in C
+extra B is col 4
+extra C is beside p
+extra D is beside p
+extra D is col 5
+extra E is in D
+solution A=1:2:1 B=1:5:4 C=1:6:6 D=1:4:5 E=1:3:2 V=1:1:3
 ''',
   '''
 case easy-061
 title The Crooked Doorbell
 setting home
-area A Hall
-area B Garage
-area C Bathroom
-area D Garden
-area E Bedroom
+area A Living Room
+area B Bathroom
+area C Garage
+area D Hall
+area E Kitchen
+kind d sit sofa
+kind z block bathtub
 kind p block plant
 kind a sit car
-kind z block bathtub
-kind 4 block apple tree
-kind b sit bed
-kind r sit rug
+kind w block wardrobe
+kind k block kitchen worktop
 grid Home 6 6
-C.. C.. C.. C.. C.. C..
-E.. Er. A.. Cz2 Cz2 C..
-E.. E.. A.. Ap. C.. Cp.
-Eb3 Eb3 A.. D.. D.. D..
-E.. E.. D.. D.. D4. B..
-E.. E.. D.. B.. Ba1 Ba1
+C.. C.. C.. C.. C.. E..
+Ca3 Ca3 E.. E.. Ek5 E..
+B.. A.. Ad1 E.. Ek5 D..
+B.. B.. Ad1 A.. D.. D..
+B.. Bp. Bz2 Bz2 Dw4 D..
+B.. B.. B.. B.. Dw4 D..
 person A Adam m
 person B Ben m
 person C Carl m
 person D Dana f
-person E Eli m
-victim V Vince m
-clue A is in C
-clue A is col 2
-clue B is beside r
-clue C is row 4
-clue C is beside 4
-clue D is corner
-clue E is beside p
-extra B is in E
-extra B is col 1
-extra C is in D
-extra D is in B
-extra D is col 6
-extra E is in A
-extra E is row 3
-solution A=1:1:2 B=1:2:1 C=1:4:5 D=1:6:6 E=1:3:3 V=1:5:4
+person E Eva f
+victim V Viola f
+clue A is in D
+clue B is row 5
+clue C is on d
+clue D is on a
+clue D is col 1
+clue E is beside z
+extra A is beside w
+extra A is row 4
+extra B is beside w
+extra B is in D
+extra C is in A
+extra C is row 3
+extra D is in C
+extra E is in B
+extra E is col 4
+solution A=1:4:5 B=1:5:6 C=1:3:3 D=1:2:1 E=1:6:4 V=1:1:2
 ''',
   '''
 case easy-062
 title The Crooked Lighthouse
 setting beach
-area A Sand
-area B Sea
-area C Dunes
-area D Rocks
-area E Pier
-kind d sit sunbed
-kind q sit swim ring
-kind y block dune
-kind x block big rock
-kind i sit picnic blanket
-kind w sit towel
-kind h sit corner bench
-grid Beach 6 6
-C.. Cy. C.. B.. A.. Ad.
-D.. D.. Dx1 Bq. A.. A..
-Dw. Di2 Dx1 E.. E.. A..
-D.. Di2 D.. E.. Eh3 Eh3
-D.. D.. D.. D.. E.. Eh3
-D.. D.. D.. D.. E.. E..
-person A Anna f
-person B Bea f
-person C Carl m
-person D Dana f
-person E Eva f
-victim V Victor m
-clue A is on w
-clue B is beside i
-clue C is beside i
-clue C is row 5
-clue D is corner
-clue E is in D
-extra A is in D
-extra A is beside i
-extra B is in D
-extra B is col 3
-extra C is in D
-extra D is row 1
-extra D is on d
-extra E is row 6
-solution A=1:3:1 B=1:4:3 C=1:5:2 D=1:1:6 E=1:6:4 V=1:2:5
-''',
-  '''
-case easy-063
-title The Crooked Trail
-setting forest
-area A Path
-area B Lake
-area C Cave
-area D Clearing
-area E Cabin
-kind k block rock
-kind j sit footbridge
-kind b sit boat
-kind q block duck
-kind u block bush
-kind t block table
-grid Forest 6 6
-A.. A.. Bq. B.. B.. B..
-A.. A.. B.. B.. B.. B..
-Aj1 A.. B.. Bb2 Bq. B..
-Aj1 A.. E.. Bb2 B.. Du.
-Aj1 A.. E.. Et. E.. D..
-Ak. E.. Et. Ck. C.. C..
-person A Anna f
-person B Bea f
-person C Carl m
-person D Dan m
-person E Eli m
-victim V Vlad m
-clue A is row 4
-clue A is on j
-clue B is beside k
-clue C is on b
-clue D is in E
-clue E is row 1
-clue E is in B
-extra A is in A
-extra B is row 6
-extra B is in C
-extra C is in B
-extra C is beside q
-extra D is row 5
-extra D is beside t
-extra E is corner
-solution A=1:4:1 B=1:6:5 C=1:3:4 D=1:5:3 E=1:1:6 V=1:2:2
-''',
-  '''
-case easy-064
-title The Crooked Alley
-setting city
-area A Street
+area A Pier
 area B Cafe
-area C Bank
-area D Shop
-area E Park
-kind u sit bus
-kind k block counter
-kind c sit chair
-kind y block display case
-kind h block hedge
-grid City 6 6
-D.. D.. A.. E.. Eh4 Eh4
-Dy3 A.. A.. C.. C.. E..
-Dy3 D.. A.. Cc. C.. E..
-D.. A.. A.. B.. B.. B..
-D.. Au1 Au1 Au1 B.. Bk2
-D.. A.. A.. B.. B.. Bk2
+area C Sea
+area D Rocks
+area E Sand
+kind l sit long bench
+kind o block long table
+kind e sit raft
+kind k block rock
+kind i sit picnic blanket
+kind u block umbrella
+kind p block palm
+grid Beach 6 6
+A.. A.. A.. A.. E.. E..
+A.. Al1 C.. Ce3 Eu. E..
+A.. Al1 C.. Ce3 Ei4 Ei4
+A.. Al1 A.. C.. E.. Ep.
+A.. B.. B.. E.. E.. E..
+Bo2 Bo2 B.. D.. Dk. E..
 person A Anna f
 person B Bea f
 person C Cora f
 person D Dan m
 person E Eva f
-victim V Vanda f
-clue A is on u
-clue A is col 3
+victim V Val m
+clue A is col 2
+clue A is beside o
+clue B is row 2
+clue C is in B
+clue D is corner
+clue E is in A
+clue E is row 3
+extra A is in B
+extra B is on e
+extra B is in C
+extra C is beside o
+extra C is col 3
+extra D is in E
+extra D is row 1
+extra E is beside l
+solution A=1:5:2 B=1:2:4 C=1:6:3 D=1:1:6 E=1:3:1 V=1:4:5
+''',
+  '''
+case easy-063
+title The Crooked Trail
+setting forest
+area A Lake
+area B Pines
+area C Cave
+area D Path
+area E Cabin
+kind a sit canoe
+kind k block rock
+kind e block pine tree
+kind v block big rock
+kind l sit log
+kind t block table
+grid Forest 6 6
+E.. Et. E.. E.. A.. A..
+E.. Et. E.. D.. Ak. A..
+B.. Be. C.. Dk. Ak. A..
+C.. C.. C.. C.. A.. A..
+C.. Cl. C.. A.. A.. A..
+Cv2 Cv2 C.. Aa1 Aa1 A..
+person A Anna f
+person B Ben m
+person C Cora f
+person D Dana f
+person E Eli m
+victim V Viola f
+clue A is on l
 clue B is beside k
-clue C is in E
-clue C is row 3
-clue D is in D
-clue E is beside h
-extra A is in A
-extra B is in B
-extra B is row 6
-extra D is beside y
-extra D is col 1
+clue C is on a
+clue D is corner
+clue E is in D
+extra A is in C
+extra A is col 2
+extra B is in A
+extra B is col 6
+extra C is in A
+extra C is row 6
+extra D is in E
+extra D is beside t
+extra E is row 2
+extra E is beside k
+solution A=1:5:2 B=1:3:6 C=1:6:5 D=1:1:1 E=1:2:4 V=1:4:3
+''',
+  '''
+case easy-064
+title The Crooked Alley
+setting city
+area A Cafe
+area B Bank
+area C Shop
+area D Street
+area E Park
+kind k block counter
+kind q block service counter
+kind t block table
+kind d block clothes rack
+kind a sit car
+kind h block hedge
+grid City 6 6
+D.. Da4 Da4 A.. A.. A..
+D.. D.. D.. E.. A.. Ak1
+C.. C.. D.. Eh5 B.. Ak1
+Cd3 C.. E.. Eh5 B.. A..
+Cd3 C.. E.. E.. B.. B..
+C.. B.. Bt. Bq2 Bq2 B..
+person A Anna f
+person B Ben m
+person C Cora f
+person D Dana f
+person E Eli m
+victim V Vicky f
+clue A is in D
+clue B is row 1
+clue B is beside k
+clue C is in D
+clue C is col 1
+clue D is beside t
+clue E is in E
+extra A is col 3
+extra B is corner
+extra D is row 6
+extra D is in B
+extra E is beside h
 extra E is col 4
-extra E is in E
-solution A=1:5:3 B=1:6:5 C=1:3:6 D=1:4:1 E=1:1:4 V=1:2:2
+solution A=1:3:3 B=1:1:6 C=1:2:1 D=1:6:2 E=1:5:4 V=1:4:5
 ''',
   '''
 case easy-065
@@ -2504,1538 +2505,1533 @@ solution A=1:1:1 B=1:5:6 C=1:3:3 D=1:6:5 E=1:2:4 V=1:4:2
 case easy-066
 title The Crooked Homework
 setting school
-area A Canteen
+area A Yard
 area B Library
 area C Hall
-area D Classroom
-area E Yard
-kind t block table
-kind q block bookshelf
-kind o block bookcase
-kind k block blackboard
+area D Gym
+area E Canteen
 kind h block hedge
-kind i block bin
+kind q block bookshelf
+kind t block table
+kind m sit mat
+kind u block counter
 grid School 6 6
-Dk3 Dk3 At. Co2 C.. C..
-D.. D.. A.. Co2 C.. B..
-D.. A.. A.. Bo1 B.. B..
-D.. B.. B.. Bo1 B.. B..
-E.. E.. E.. E.. Ei. Bq.
-E.. E.. E.. E.. Eh4 Eh4
+B.. E.. E.. E.. E.. E..
+B.. Eu2 E.. E.. E.. E..
+Bq. Eu2 Dm. D.. Et. E..
+C.. C.. D.. D.. Ah1 E..
+A.. C.. C.. Ct. Ah1 Ah1
+A.. A.. A.. A.. A.. A..
 person A Anna f
-person B Ben m
-person C Cora f
-person D Dan m
-person E Eli m
-victim V Val m
-clue A is corner
-clue B is in C
-clue C is row 3
-clue C is beside o
-clue D is beside i
-clue E is beside t
-extra A is col 1
-extra A is in E
-extra B is col 6
-extra B is corner
-extra C is in B
-extra D is col 4
+person B Bea f
+person C Carl m
+person D Dana f
+person E Eva f
+victim V Vince m
+clue A is beside m
+clue B is col 5
+clue B is beside h
+clue C is in C
+clue D is beside u
+clue E is in A
+extra A is row 3
+extra A is in D
+extra B is in A
+extra C is col 2
 extra D is in E
-extra E is in A
-extra E is row 2
-solution A=1:6:1 B=1:1:6 C=1:3:5 D=1:5:4 E=1:2:3 V=1:4:2
+extra D is row 2
+extra E is col 1
+solution A=1:3:4 B=1:6:5 C=1:4:2 D=1:2:3 E=1:5:1 V=1:1:6
 ''',
   '''
 case easy-067
 title The Crooked Timetable
 setting train
-area A Engine
-area B Dining Car
-area C First Class
+area A Dining Car
+area B First Class
+area C Second Class
 area D Luggage Car
-area E Second Class
-kind i block stove
-kind n sit long bench
+area E Sleeper
 kind t block table
-kind c sit seat
+kind f sit sofa
+kind j sit corner bench
 kind l block suitcase
+kind h block clothes rack
+kind b sit bed
 grid Train 6 6
-A.. A.. A.. An1 A.. A..
-A.. Ai. A.. An1 A.. C..
-En2 E.. E.. An1 A.. Cc.
-En2 E.. Ec. E.. D.. Dl.
-En2 E.. E.. Ec. Bt. D..
-E.. E.. E.. E.. B.. D..
-person A Adam m
-person B Ben m
-person C Cora f
-person D Dana f
-person E Eli m
+B.. Bf1 C.. D.. Dl. D..
+B.. Bf1 C.. D.. D.. D..
+C.. C.. Cj2 D.. D.. Dh3
+C.. Cj2 Cj2 D.. D.. Dh3
+E.. E.. C.. D.. D.. At.
+Eb4 Eb4 E.. E.. A.. A..
+person A Anna f
+person B Bea f
+person C Carl m
+person D Dan m
+person E Eva f
 victim V Val m
-clue A is in B
-clue B is in A
-clue C is beside c
-clue C is row 3
+clue A is in E
+clue B is beside j
+clue B is col 1
+clue C is in C
+clue C is row 1
 clue D is beside l
-clue E is corner
-extra A is beside t
-extra A is col 5
-extra B is on n
-extra B is row 2
-extra C is in E
+clue E is beside t
+extra A is col 2
+extra A is beside b
+extra B is in C
 extra D is in D
-extra D is col 6
-extra E is row 1
+extra D is col 5
+extra E is corner
 extra E is in A
-solution A=1:6:5 B=1:2:4 C=1:3:3 D=1:5:6 E=1:1:1 V=1:4:2
+solution A=1:5:2 B=1:4:1 C=1:1:3 D=1:2:5 E=1:6:6 V=1:3:4
 ''',
   '''
 case easy-068
 title The Crooked Logbook
 setting ship
 area A Hold
-area B Bridge
-area C Deck
-area D Galley
-area E Bow
+area B Cabin
+area C Bow
+area D Bridge
+area E Deck
 kind l block barrel
+kind j block cargo pallet
+kind b sit bed
+kind n sit long bench
 kind t block table
 kind k block crate
-kind i block kitchen worktop
-kind c sit chair
 grid Ship 6 6
-Al. A.. Al. C.. C.. B..
-A.. A.. A.. C.. Ck. B..
-Ec. D.. Di1 Di1 B.. B..
-E.. E.. Ec. D.. B.. B..
-E.. E.. E.. D.. Dt. Bt.
-E.. E.. D.. D.. D.. D..
-person A Adam m
+C.. C.. C.. C.. A.. Al.
+Cn3 Cn3 Cn3 C.. Aj1 Aj1
+Dt. D.. C.. C.. A.. A..
+D.. D.. D.. Ek. Ek. A..
+D.. E.. E.. E.. B.. A..
+E.. E.. B.. B.. Bb2 Bb2
+person A Anna f
 person B Bea f
-person C Carl m
+person C Cora f
 person D Dana f
 person E Eli m
-victim V Viola f
-clue A is corner
-clue B is in A
-clue C is in B
-clue D is col 1
-clue D is beside c
-clue E is in D
-clue E is col 3
-extra A is in B
-extra A is row 1
-extra B is col 2
-extra C is row 3
-extra D is in E
-solution A=1:1:6 B=1:2:2 C=1:3:5 D=1:4:1 E=1:6:3 V=1:5:4
+victim V Vanda f
+clue A is in A
+clue A is row 4
+clue B is in D
+clue C is beside b
+clue D is on n
+clue D is col 2
+clue E is beside j
+clue E is row 3
+extra B is col 1
+extra C is col 4
+extra C is in B
+extra D is in C
+extra E is in A
+solution A=1:4:6 B=1:5:1 C=1:6:4 D=1:2:2 E=1:3:5 V=1:1:3
 ''',
   '''
 case easy-069
 title The Crooked Rucksack
 setting camp
-area A Woods
+area A Lake
 area B Kitchen
 area C Field
-area D Lake
+area D Tents
 area E Fire Ring
-kind e block tree
+kind x sit swim ring
+kind a sit boat
 kind r block kitchen worktop
-kind t block table
-kind h sit raft
+kind c sit chair
+kind p sit picnic blanket
+kind n sit tent
 kind f block campfire
 grid Camp 6 6
-A.. A.. A.. E.. E.. E..
-A.. A.. A.. Ae. E.. E..
-A.. A.. A.. A.. Ef. E..
-Ae. Ae. A.. D.. D.. D..
-B.. B.. C.. Ct. D.. Dh2
-Br1 Br1 B.. C.. D.. Dh2
-person A Anna f
+E.. E.. E.. A.. A.. Ax.
+Ef. E.. Dn. A.. Aa1 C..
+Dn. D.. D.. A.. Aa1 C..
+D.. B.. B.. A.. Cp3 C..
+B.. Br2 Br2 C.. Cp3 C..
+B.. B.. Bc. C.. C.. Cc.
+person A Adam m
 person B Ben m
 person C Carl m
 person D Dan m
 person E Eli m
-victim V Victor m
-clue A is beside f
-clue B is beside t
+victim V Val m
+clue A is in A
+clue B is beside f
 clue C is in B
-clue C is col 2
-clue D is corner
-clue D is col 6
-clue E is row 4
-extra A is col 5
-extra A is in E
-extra B is in C
-extra B is row 6
+clue C is row 4
+clue D is beside x
+clue E is on c
+extra A is beside a
+extra A is row 3
+extra B is in E
+extra B is col 2
 extra C is beside r
-extra D is in E
-extra E is beside e
-extra E is in A
-solution A=1:2:5 B=1:6:4 C=1:5:2 D=1:1:6 E=1:4:3 V=1:3:1
+extra D is in A
+extra D is beside a
+extra E is in C
+extra E is row 6
+solution A=1:3:4 B=1:2:2 C=1:4:3 D=1:1:5 E=1:6:6 V=1:5:1
 ''',
   '''
 case easy-070
 title The Crooked Guestbook
 setting hotel
-area A Pool
-area B Lobby
-area C Kitchen
-area D Bar
-area E Garden
-kind v sit diving board
-kind o sit sofa
-kind 0 block kitchen worktop
+area A Attic
+area B Bar
+area C Pool
+area D Garden
+area E Kitchen
+kind b sit bed
 kind k block counter
-kind p block plant
+kind u sit swim ring
+kind v sit diving board
+kind 1 block rose bush
+kind 0 block kitchen worktop
+kind c sit chair
 grid Hotel 6 6
-C03 C03 C.. Ep. E.. E..
-C.. C.. C.. E.. E.. E..
-A.. A.. A.. Ep. E.. E..
-A.. A.. A.. E.. E.. Ep.
-Av1 Bo2 B.. B.. B.. D..
-Av1 Bo2 B.. D.. Dk4 Dk4
+E.. Ec. E.. E.. C.. Cu.
+E.. E.. E04 E04 C.. C..
+E.. A.. A.. A.. Cv3 C..
+A.. Ab1 Ab1 A.. Cv3 C..
+A.. Bk2 Bk2 B.. B.. C..
+D.. D.. D1. B.. B.. C..
 person A Anna f
 person B Ben m
 person C Carl m
-person D Dana f
+person D Dan m
 person E Eva f
-victim V Vlad m
-clue A is row 1
-clue B is beside o
-clue C is row 5
-clue C is beside k
-clue D is row 3
-clue E is in C
-clue E is col 2
-extra A is beside p
-extra A is in E
-extra B is in B
+victim V Vanda f
+clue A is beside k
+clue B is beside 1
+clue C is beside c
+clue D is on b
+clue E is on v
+extra A is in B
+extra A is col 4
+extra B is in D
 extra B is row 6
-extra C is in D
+extra C is corner
+extra C is in E
+extra D is col 3
 extra D is in A
-extra E is beside 0
-solution A=1:1:5 B=1:6:3 C=1:5:6 D=1:3:1 E=1:2:2 V=1:4:4
+extra E is col 5
+extra E is in C
+solution A=1:5:4 B=1:6:2 C=1:1:1 D=1:4:3 E=1:3:5 V=1:2:6
 ''',
   '''
 case easy-071
 title The Crooked Bandstand
 setting park
-area A Playground
+area A Cafe
 area B Path
-area C Cafe
-area D Rose Garden
+area C Lawn
+area D Playground
 area E Pond
-kind g sit seesaw
+kind t block table
+kind k block counter
+kind n sit bench
 kind u block bush
-kind o block long table
-kind y block rose bush
+kind s sit slide
+kind b sit boat
 kind x block rock
-kind d sit raft
 grid Park 6 6
-C.. Co2 E.. E.. Ex. E..
-C.. Co2 E.. E.. Ed3 E..
-Dy. D.. E.. A.. Ed3 Ex.
-D.. D.. Ag1 Ag1 B.. B..
-D.. D.. A.. A.. B.. Bu.
-D.. A.. A.. A.. B.. Bu.
+D.. C.. C.. Cu. C.. C..
+D.. A.. At. A.. Ak1 B..
+Ds2 Ds2 E.. A.. Ak1 B..
+E.. E.. E.. A.. A.. Bn.
+E.. E.. Ex. Eb3 E.. E..
+E.. E.. E.. Eb3 Ex. E..
 person A Adam m
-person B Bea f
-person C Carl m
+person B Ben m
+person C Cora f
 person D Dana f
 person E Eva f
-victim V Vera f
-clue A is in D
-clue A is row 5
-clue B is on g
-clue B is col 4
-clue C is beside y
-clue D is beside x
-clue E is on d
+victim V Vanda f
+clue A is in B
+clue B is beside k
+clue C is col 3
+clue D is beside k
+clue D is row 3
+clue E is in E
+clue E is corner
+extra A is row 2
+extra B is col 5
 extra B is in A
-extra C is col 2
-extra C is in D
-extra D is row 1
-extra D is in E
-extra E is in E
-extra E is col 5
-solution A=1:5:1 B=1:4:4 C=1:3:2 D=1:1:6 E=1:2:5 V=1:6:3
+extra C is beside u
+extra C is in C
+extra D is in A
+extra E is col 1
+solution A=1:2:6 B=1:4:5 C=1:1:3 D=1:3:4 E=1:6:1 V=1:5:2
 ''',
   '''
 case easy-072
 title The Crooked Catalogue
 setting museum
-area A Garden
+area A Hall
 area B Gallery
-area C Gift Shop
-area D Hall
-area E Cafe
-kind h block hedge
+area C Cafe
+area D Gift Shop
+area E Garden
 kind u block statue
-kind e sit corner bench
-kind d block display case
-kind p block plant
 kind t block table
+kind d block display case
+kind v block vase
+kind i block rose bush
+kind h block hedge
 grid Museum 6 6
-C.. Cd3 B.. B.. B.. Bu.
-C.. Cd3 A.. B.. B.. B..
-A.. Ah1 A.. A.. B.. B..
-A.. Ah1 A.. D.. B.. B..
-D.. Dp. D.. D.. Be2 Be2
-Dp. D.. Et. E.. E.. Be2
-person A Adam m
-person B Ben m
-person C Cora f
+C.. Ct. C.. C.. A.. A..
+E.. B.. Bu. B.. A.. Au.
+E.. E.. E.. E.. E.. Ei.
+D.. D.. Eh2 Eh2 E.. E..
+D.. D.. D.. D.. Ei. E..
+D.. D.. Dv. Dd1 Dd1 D..
+person A Anna f
+person B Bea f
+person C Carl m
 person D Dan m
 person E Eli m
-victim V Victor m
-clue A is beside h
-clue A is row 4
-clue B is in D
-clue C is row 5
-clue C is in D
-clue D is beside d
-clue D is row 2
-clue E is beside u
-extra A is in A
-extra B is beside p
-extra B is row 6
-extra D is in C
-extra E is row 1
-extra E is in B
-solution A=1:4:3 B=1:6:2 C=1:5:4 D=1:2:1 E=1:1:5 V=1:3:6
+victim V Vanda f
+clue A is col 5
+clue B is in E
+clue B is col 1
+clue C is beside t
+clue D is row 6
+clue E is in B
+clue E is col 2
+extra A is in E
+extra A is beside i
+extra C is in C
+extra C is row 1
+extra D is beside d
+extra D is in D
+extra E is beside u
+solution A=1:4:5 B=1:3:1 C=1:1:3 D=1:6:6 E=1:2:2 V=1:5:4
 ''',
   '''
 case easy-073
 title The Final Curtain
 setting home
-area A Bedroom
-area B Kitchen
-area C Bathroom
-area D Hall
-area E Garden
-kind b sit bed
-kind c sit chair
-kind k block kitchen worktop
-kind z block bathtub
+area A Garden
+area B Hall
+area C Garage
+area D Kitchen
+area E Living Room
 kind p block plant
-kind e block tree
+kind m sit picnic blanket
+kind i sit long bench
+kind a sit car
+kind 6 block bin
+kind n block corner counter
+kind d sit sofa
 grid Home 6 6
-A.. A.. Ac. A.. Ab1 A..
-B.. Ee. E.. A.. Ab1 A..
-B.. E.. E.. Ee. C.. C..
-B.. D.. E.. C.. C.. C..
-Bk2 D.. D.. C.. C.. Cz3
-Bk2 D.. Dp. C.. C.. Cz3
+Ap. Am1 A.. A.. Bi2 B..
+A.. Am1 A.. A.. Bi2 B..
+C.. Ed5 Ed5 E.. Bi2 B..
+C.. C.. E.. B.. B.. Dn4
+C6. C.. D.. D.. Dn4 Dn4
+Ca3 Ca3 C.. D.. D.. D..
 person A Adam m
-person B Bea f
-person C Cora f
+person B Ben m
+person C Carl m
 person D Dan m
 person E Eva f
-victim V Victor m
-clue A is corner
-clue B is beside p
-clue C is beside p
-clue C is col 3
+victim V Viola f
+clue A is col 6
+clue B is on d
+clue C is in D
 clue D is in C
-clue E is beside z
-extra A is in A
-extra A is row 1
-extra B is in D
-extra B is row 6
-extra C is in D
-extra D is row 3
-extra E is in C
-extra E is col 6
-solution A=1:1:1 B=1:6:2 C=1:5:3 D=1:3:5 E=1:4:6 V=1:2:4
+clue D is col 3
+clue E is beside m
+extra A is in B
+extra A is beside i
+extra B is row 3
+extra B is in E
+extra C is beside n
+extra C is col 4
+extra D is beside a
+extra E is beside p
+extra E is col 1
+solution A=1:1:6 B=1:3:2 C=1:5:4 D=1:6:3 E=1:2:1 V=1:4:5
 ''',
   '''
 case easy-074
 title The Final Tide
 setting beach
-area A Dunes
-area B Sea
+area A Sea
+area B Sand
 area C Pier
-area D Rocks
-area E Sand
+area D Dunes
+area E Rocks
+kind s block surfboard
+kind j block beach ball
+kind t block table
 kind y block dune
-kind m sit air mattress
-kind h sit corner bench
-kind x block big rock
-kind u block umbrella
+kind i sit picnic blanket
+kind k block rock
 grid Beach 6 6
-A.. A.. A.. Bm1 B.. B..
-A.. A.. A.. Bm1 B.. B..
-A.. A.. Ay. C.. C.. C..
-Ay. D.. D.. Ch2 Ch2 C..
-Eu. Dx3 D.. D.. Ch2 C..
-E.. Dx3 D.. D.. C.. C..
+C.. C.. C.. A.. As1 As1
+C.. C.. C.. A.. A.. D..
+C.. C.. C.. Di2 D.. D..
+Ct. Ct. D.. Di2 Dy. B..
+D.. D.. D.. D.. Dy. B..
+D.. D.. D.. E.. Ek. Bj.
 person A Anna f
 person B Ben m
 person C Carl m
 person D Dan m
 person E Eva f
-victim V Vicky f
+victim V Vince m
 clue A is corner
-clue B is on h
-clue C is beside x
-clue C is row 6
-clue D is beside x
-clue E is beside y
-extra A is col 6
-extra A is in B
-extra B is col 5
-extra B is in C
-extra C is in D
-extra D is in D
-extra D is row 4
-extra E is in A
-extra E is row 3
-solution A=1:1:6 B=1:5:5 C=1:6:3 D=1:4:2 E=1:3:1 V=1:2:4
+clue B is beside j
+clue C is col 2
+clue D is beside s
+clue D is col 4
+clue E is in A
+extra A is in D
+extra A is row 6
+extra B is in B
+extra B is col 6
+extra C is beside t
+extra C is in C
+extra D is in A
+extra E is beside s
+extra E is row 2
+solution A=1:6:1 B=1:5:6 C=1:3:2 D=1:1:4 E=1:2:5 V=1:4:3
 ''',
   '''
 case easy-075
 title The Final Fern
 setting forest
-area A Path
-area B Clearing
-area C Cave
-area D Lake
-area E Pines
-kind u block bush
-kind g block log pile
-kind v block big rock
-kind k block rock
+area A Pines
+area B Cave
+area C Path
+area D Clearing
+area E Lake
 kind e block pine tree
+kind k block rock
+kind l sit log
+kind n sit fallen tree
+kind i sit raft
 grid Forest 6 6
-Au. A.. A.. E.. E.. Ee.
-B.. A.. B.. E.. E.. Ee.
-Bg1 B.. B.. B.. Ee. E..
-Bg1 B.. B.. C.. C.. E..
-Bg1 B.. D.. D.. C.. C..
-B.. B.. D.. Dk. Cv2 Cv2
-person A Adam m
+Ek. A.. A.. A.. Bk. B..
+E.. E.. Ae. C.. D.. Dn1
+Ei2 E.. A.. Cl. D.. Dn1
+Ei2 E.. A.. C.. D.. Dn1
+E.. E.. C.. C.. D.. D..
+E.. C.. Cl. C.. D.. D..
+person A Anna f
 person B Ben m
-person C Carl m
+person C Cora f
 person D Dana f
-person E Eli m
-victim V Victor m
-clue A is beside k
-clue B is row 3
-clue B is in E
-clue C is beside v
-clue D is col 1
-clue E is beside u
-extra A is in D
-extra A is col 3
-extra B is beside e
-extra C is in C
-extra C is row 5
-extra D is beside g
-extra D is in B
-extra E is in A
-extra E is row 1
-solution A=1:6:3 B=1:3:6 C=1:5:5 D=1:2:1 E=1:1:2 V=1:4:4
+person E Eva f
+victim V Vanda f
+clue A is beside l
+clue B is on l
+clue C is in A
+clue D is beside n
+clue D is row 3
+clue E is on i
+extra A is row 2
+extra A is in C
+extra B is in C
+extra B is row 6
+extra C is col 2
+extra D is in D
+extra E is in E
+extra E is col 1
+solution A=1:2:4 B=1:6:3 C=1:1:2 D=1:3:5 E=1:4:1 V=1:5:6
 ''',
   '''
 case easy-076
 title The Final Rooftop
 setting city
-area A Square
-area B Park
-area C Street
-area D Cafe
-area E Bank
+area A Park
+area B Street
+area C Square
+area D Shop
+area E Cafe
 kind e block tree
-kind m block lamp
-kind l sit long bench
+kind a sit car
 kind i block bin
+kind h block hedge
+kind y block display case
 kind t block table
-kind c sit chair
 grid City 6 6
-Ae. E.. E.. E.. E.. E..
-A.. E.. E.. E.. E.. E..
-Dt. Ec. E.. El2 El2 El2
-D.. Ci. C.. C.. C.. C..
-C.. C.. C.. Cl1 Cl1 Cl1
-Cm. C.. C.. C.. Be. B..
-person A Adam m
-person B Bea f
+Et. E.. E.. C.. C.. C..
+Dy3 D.. C.. C.. Ch2 Ch2
+Dy3 D.. Dt. Ba1 B.. A..
+D.. D.. D.. Ba1 B.. A..
+D.. D.. B.. B.. Ae. A..
+D.. D.. B.. Bi. A.. Ae.
+person A Anna f
+person B Ben m
 person C Carl m
 person D Dana f
-person E Eli m
+person E Eva f
 victim V Victor m
-clue A is in E
+clue A is beside y
 clue B is beside e
-clue C is beside i
-clue D is on c
-clue E is col 5
-clue E is beside l
-extra A is col 4
-extra B is corner
-extra B is in B
-extra C is row 4
-extra C is in C
-extra D is in E
-extra D is col 2
-extra E is in E
-solution A=1:1:4 B=1:6:6 C=1:4:3 D=1:3:2 E=1:2:5 V=1:5:1
+clue C is in C
+clue C is col 3
+clue D is in D
+clue E is beside a
+clue E is row 3
+extra A is col 1
+extra A is in D
+extra B is in A
+extra B is row 5
+extra D is row 6
+extra E is in B
+solution A=1:4:1 B=1:5:6 C=1:2:3 D=1:6:2 E=1:3:5 V=1:1:4
 ''',
   '''
 case easy-077
 title The Final Milk Pail
 setting farm
-area A Yard
-area B Field
-area C Pond
-area D House
-area E Barn
-kind g block pig
-kind o block cow
-kind d sit boat
-kind s sit sofa
-kind t block table
+area A Field
+area B Barn
+area C Yard
+area D Orchard
+area E House
 kind h sit hay bale
+kind o block cow
+kind n sit wagon
+kind x block apple tree
+kind t block table
 grid Farm 6 6
-Bo. B.. A.. E.. E.. E..
-B.. Bo. Ag. A.. E.. Eh.
-B.. B.. Dt. D.. E.. Eh.
-C.. B.. D.. D.. D.. D..
-C.. C.. C.. D.. D.. Ds2
-C.. C.. Cd1 Cd1 D.. Ds2
+D.. D.. D.. Dx. C.. C..
+Dx. D.. D.. C.. Cn1 Cn1
+A.. A.. B.. C.. C.. C..
+Ah. B.. B.. Bo. B.. Bh.
+E.. E.. B.. B.. B.. B..
+E.. Et. B.. Bh. B.. B..
 person A Anna f
-person B Ben m
-person C Carl m
+person B Bea f
+person C Cora f
 person D Dana f
-person E Eli m
-victim V Victor m
-clue A is row 5
-clue A is beside s
-clue B is beside g
+person E Eva f
+victim V Vince m
+clue A is on h
+clue B is beside n
 clue B is row 1
-clue C is in A
-clue D is in B
-clue E is beside d
-extra A is in D
-extra B is in A
-extra C is beside g
-extra C is col 4
-extra D is col 1
-extra E is row 6
+clue C is in E
+clue D is corner
+clue D is in E
+clue E is beside n
+extra A is row 4
+extra A is in B
+extra B is in C
+extra C is row 5
+extra C is beside t
+extra D is row 6
 extra E is in C
-solution A=1:5:5 B=1:1:3 C=1:2:4 D=1:3:1 E=1:6:2 V=1:4:6
+extra E is row 2
+solution A=1:4:6 B=1:1:5 C=1:5:2 D=1:6:1 E=1:2:4 V=1:3:3
 ''',
   '''
 case easy-078
 title The Final Bell
 setting school
-area A Gym
-area B Canteen
-area C Hall
-area D Yard
-area E Classroom
+area A Hall
+area B Yard
+area C Gym
+area D Canteen
+area E Library
+kind b sit long bench
+kind i block bin
 kind m sit mat
-kind t block table
+kind u block counter
 kind o block bookcase
-kind e block tree
-kind j block corner desk
 grid School 6 6
-B.. D.. D.. D.. D.. D..
-Bt. D.. De. De. D.. E..
-D.. D.. De. D.. E.. E..
-D.. C.. C.. C.. E.. E..
-A.. C.. Co1 E.. Ej2 Ej2
-A.. Am. Co1 E.. Ej2 E..
-person A Anna f
-person B Bea f
+E.. B.. Bi. Bi. B.. Cm.
+E.. B.. B.. B.. C.. C..
+E.. E.. E.. E.. A.. A..
+Eo3 E.. D.. A.. Ab1 A..
+Eo3 D.. D.. D.. Ab1 A..
+D.. Du2 Du2 A.. Ab1 A..
+person A Adam m
+person B Ben m
 person C Carl m
 person D Dan m
-person E Eva f
-victim V Vince m
-clue A is in C
-clue B is row 2
-clue C is beside t
-clue D is col 3
-clue E is corner
-extra A is beside o
-extra A is row 5
-extra B is beside e
-extra B is in D
+person E Eli m
+victim V Vanda f
+clue A is in D
+clue A is col 4
+clue B is row 6
+clue B is beside b
+clue C is corner
+clue D is beside o
+clue E is beside i
+extra B is corner
 extra C is row 1
-extra C is in B
-extra D is beside o
-extra D is in C
-extra E is beside j
-extra E is in E
-solution A=1:5:2 B=1:2:5 C=1:1:1 D=1:4:3 E=1:6:6 V=1:3:4
+extra C is in E
+extra D is in E
+extra D is row 4
+extra E is in B
+extra E is col 3
+solution A=1:5:4 B=1:6:6 C=1:1:1 D=1:4:2 E=1:2:3 V=1:3:5
 ''',
   '''
 case easy-079
 title The Final Platform
 setting train
-area A First Class
-area B Dining Car
+area A Second Class
+area B Sleeper
 area C Engine
-area D Sleeper
-area E Luggage Car
-kind o sit long sofa
-kind t block table
-kind i block stove
+area D First Class
+area E Dining Car
+kind c sit seat
 kind b sit bed
-kind l block suitcase
+kind i block stove
+kind f sit sofa
+kind t block table
 grid Train 6 6
-E.. A.. Ao1 Ao1 Ao1 A..
-E.. El. El. A.. A.. A..
-E.. D.. Db2 D.. A.. Bt.
-D.. D.. Db2 C.. C.. B..
-D.. C.. C.. Ci. C.. C..
-C.. C.. C.. C.. C.. C..
+C.. C.. C.. C.. C.. D..
+C.. Cc. C.. C.. Ci. D..
+B.. C.. A.. E.. Et. D..
+B.. A.. A.. Ac. E.. Df2
+B.. B.. B.. B.. D.. Df2
+B.. Bb1 Bb1 B.. B.. D..
 person A Anna f
-person B Bea f
-person C Carl m
-person D Dana f
-person E Eli m
-victim V Victor m
-clue A is in E
-clue A is row 2
-clue B is in A
-clue C is on o
-clue C is col 4
-clue D is beside b
-clue E is beside i
-extra A is beside l
-extra B is row 3
-extra C is in A
-extra D is in D
-extra D is row 4
-extra E is row 5
+person B Ben m
+person C Cora f
+person D Dan m
+person E Eva f
+victim V Vince m
+clue A is in D
+clue B is on b
+clue C is in B
+clue D is in D
+clue D is row 3
+clue E is beside c
+clue E is col 2
+extra A is row 5
+extra A is beside f
+extra B is col 3
+extra B is in B
+extra C is col 1
+extra D is beside f
 extra E is in C
-solution A=1:2:1 B=1:3:5 C=1:1:4 D=1:4:2 E=1:5:3 V=1:6:6
+solution A=1:5:5 B=1:6:3 C=1:4:1 D=1:3:6 E=1:1:2 V=1:2:4
 ''',
   '''
 case easy-080
 title The Final Lifebuoy
 setting ship
-area A Galley
-area B Deck
-area C Hold
-area D Bow
-area E Cabin
-kind i block kitchen worktop
+area A Deck
+area B Galley
+area C Bow
+area D Hold
+area E Bridge
+kind a sit lifeboat
 kind c sit chair
-kind k block crate
-kind h sit corner bench
-kind b sit bed
+kind i block kitchen worktop
+kind l block barrel
+kind n sit long bench
+kind t block table
 grid Ship 6 6
-E.. E.. E.. A.. A.. A..
-E.. E.. E.. A.. A.. A..
-Eb3 Eb3 C.. Ac. A.. Ai1
-E.. E.. Ck. A.. A.. Ai1
-D.. D.. Dh2 D.. D.. Bk.
-D.. D.. Dh2 Dh2 B.. B..
-person A Adam m
-person B Ben m
+Et. En4 En4 En4 Bi2 Bi2
+C.. E.. E.. B.. B.. Ac.
+C.. Dl. E.. E.. A.. A..
+C.. D.. E.. Aa1 Aa1 A..
+C.. C.. E.. E.. A.. A..
+C.. Ca3 Ca3 E.. A.. A..
+person A Anna f
+person B Bea f
 person C Cora f
 person D Dan m
-person E Eli m
-victim V Victor m
-clue A is on h
-clue B is beside k
-clue C is beside c
-clue D is col 2
-clue D is on b
-clue E is beside i
-extra A is in D
-extra A is col 3
-extra B is in B
-extra B is row 6
-extra C is row 2
+person E Eva f
+victim V Vanda f
+clue A is in E
+clue A is row 6
+clue B is beside a
+clue C is on c
+clue D is on a
+clue E is on n
+extra B is in C
+extra B is row 5
 extra C is in A
-extra D is in E
-extra E is row 4
-extra E is in A
-solution A=1:5:3 B=1:6:6 C=1:2:4 D=1:3:2 E=1:4:5 V=1:1:1
+extra C is col 6
+extra D is row 4
+extra D is in A
+extra E is col 3
+extra E is in E
+solution A=1:6:4 B=1:5:2 C=1:2:6 D=1:4:5 E=1:1:3 V=1:3:1
 ''',
   '''
 case easy-081
 title The Final Tent Peg
 setting camp
 area A Lake
-area B Fire Ring
-area C Woods
+area B Kitchen
+area C Fire Ring
 area D Tents
-area E Kitchen
-kind w block duck
+area E Woods
+kind a sit boat
+kind r block kitchen worktop
 kind f block campfire
-kind y block pine tree
 kind n sit tent
-kind g block corner counter
-kind t block table
+kind p sit picnic blanket
+kind y block pine tree
 grid Camp 6 6
-C.. Cy. C.. C.. Cy. B..
-E.. E.. C.. C.. B.. Bf.
-E.. E.. A.. A.. Aw. A..
-Et. E.. E.. D.. D.. D..
-E.. Eg1 Dn. D.. Dn. D..
-Eg1 Eg1 Dn. D.. D.. D..
+D.. Dp3 Dp3 D.. D.. Dn.
+D.. D.. D.. E.. Ey. Ey.
+C.. C.. D.. E.. E.. E..
+C.. Cf. C.. E.. E.. A..
+C.. B.. C.. A.. A.. A..
+B.. Br2 Br2 Aa1 Aa1 A..
 person A Anna f
-person B Bea f
-person C Carl m
+person B Ben m
+person C Cora f
 person D Dana f
-person E Eli m
-victim V Val m
-clue A is in B
-clue B is row 2
-clue B is in E
-clue C is beside g
-clue C is row 5
+person E Eva f
+victim V Victor m
+clue A is beside f
+clue B is in A
+clue B is row 4
+clue C is beside p
 clue D is beside n
-clue D is col 4
-clue E is in A
-extra A is row 1
-extra A is corner
-extra C is beside t
+clue E is on a
+extra A is in C
+extra A is row 3
+extra C is in D
+extra C is row 2
+extra D is col 5
 extra D is in D
-extra E is row 3
-solution A=1:1:6 B=1:2:2 C=1:5:1 D=1:6:4 E=1:3:3 V=1:4:5
+extra E is col 4
+extra E is in A
+solution A=1:3:2 B=1:4:6 C=1:2:3 D=1:1:5 E=1:6:4 V=1:5:1
 ''',
   '''
 case easy-082
 title The Final Trolley
 setting hotel
-area A Attic
-area B Suite
-area C Kitchen
+area A Lobby
+area B Attic
+area C Bar
 area D Garden
-area E Bar
+area E Pool
+kind c sit chair
 kind b sit bed
-kind 0 block kitchen worktop
+kind k block counter
 kind 1 block rose bush
-kind i sit picnic blanket
-kind r block corner counter
+kind u sit swim ring
 grid Hotel 6 6
-C.. C.. C.. C.. C03 C03
-D.. C.. D.. D.. B.. B..
-D.. D.. Di4 Di4 Bb2 Bb2
-D1. D.. E.. E.. E.. B..
-A.. A.. Ab1 Ab1 E.. Er5
-A.. A.. A.. E.. Er5 Er5
+D.. D.. D.. D1. A.. C..
+E.. Bb1 B.. A.. A.. C..
+E.. Bb1 B.. A.. A.. Ck2
+Eu. B.. B.. A.. A.. Ck2
+E.. E.. E.. A.. A.. C..
+E.. Eu. Ac. A.. Ac. C..
 person A Anna f
 person B Ben m
-person C Carl m
+person C Cora f
 person D Dana f
 person E Eva f
-victim V Vera f
-clue A is in E
-clue B is on b
-clue C is corner
-clue D is in D
-clue D is row 4
-clue E is beside 0
-extra A is col 5
-extra A is beside r
-extra B is col 6
-extra B is in B
-extra C is in A
-extra C is row 6
-extra D is beside 1
-extra E is in C
-extra E is row 1
-solution A=1:5:5 B=1:3:6 C=1:6:1 D=1:4:2 E=1:1:4 V=1:2:3
+victim V Vanda f
+clue A is row 1
+clue B is in B
+clue C is beside k
+clue D is beside u
+clue D is row 3
+clue E is on b
+extra A is in A
+extra B is row 4
+extra C is col 6
+extra C is in C
+extra D is in E
+extra E is in B
+extra E is col 2
+solution A=1:1:5 B=1:4:3 C=1:5:6 D=1:3:1 E=1:2:2 V=1:6:4
 ''',
   '''
 case easy-083
 title The Final Ice Cream
 setting park
-area A Playground
+area A Cafe
 area B Rose Garden
-area C Lawn
-area D Cafe
-area E Path
-kind g sit seesaw
+area C Pond
+area D Path
+area E Playground
+kind k block counter
 kind y block rose bush
-kind e block tree
-kind t block table
-kind o block long table
-kind n sit bench
+kind d sit raft
+kind h block hedge
+kind g sit seesaw
 grid Park 6 6
-D.. D.. D.. B.. B.. B..
-Do2 Do2 D.. By. B.. B..
-A.. C.. Dt. D.. By. B..
-Ag1 C.. C.. C.. En. En.
-Ag1 C.. Ce. E.. E.. E..
-A.. C.. C.. Ce. Ce. E..
-person A Anna f
-person B Bea f
-person C Cora f
-person D Dan m
+Eg5 E.. A.. A.. C.. C..
+Eg5 E.. A.. C.. Cd3 C..
+A.. A.. Ak1 C.. Cd3 C..
+A.. A.. Ak1 C.. D.. Dh4
+A.. A.. A.. A.. D.. Dh4
+Ak2 Ak2 A.. By. B.. B..
+person A Adam m
+person B Ben m
+person C Carl m
+person D Dana f
 person E Eva f
-victim V Viola f
-clue A is in E
-clue B is col 3
-clue C is in B
+victim V Victor m
+clue A is in C
+clue A is row 4
+clue B is row 6
+clue C is beside d
+clue C is row 2
 clue D is corner
-clue E is row 6
-clue E is beside g
-extra A is row 5
-extra B is beside e
-extra B is in C
-extra C is row 2
-extra C is beside y
-extra D is in B
-extra D is row 1
-extra E is in A
-solution A=1:5:4 B=1:4:3 C=1:2:5 D=1:1:6 E=1:6:1 V=1:3:2
+clue E is beside h
+extra B is beside k
+extra B is in A
+extra C is in C
+extra D is in E
+extra D is on g
+extra E is row 5
+extra E is in D
+solution A=1:4:4 B=1:6:3 C=1:2:6 D=1:1:1 E=1:5:5 V=1:3:2
 ''',
   '''
 case easy-084
 title The Final Exhibit
 setting museum
-area A Gift Shop
-area B Gallery
-area C Dino Room
-area D Hall
-area E Cafe
+area A Dino Room
+area B Cafe
+area C Hall
+area D Gallery
+area E Garden
+kind o block skeleton
+kind g block long table
+kind c sit chair
 kind d block display case
 kind v block vase
-kind o block skeleton
-kind p block plant
-kind r block corner counter
-kind t block table
+kind i block rose bush
 grid Museum 6 6
-Dd2 B.. B.. B.. A.. A..
-Dd2 D.. Bv. Bv. Ad1 A..
-D.. D.. E.. E.. Ad1 E..
-D.. Dp. E.. E.. E.. E..
-D.. D.. E.. Er3 Er3 E..
-D.. D.. Et. Er3 C.. Co.
+E.. Ei. C.. B.. B.. B..
+A.. C.. C.. C.. B.. B..
+Ao. D.. D.. Cd2 B.. B..
+D.. D.. Dv. Cd2 B.. Bg1
+D.. D.. D.. Dv. B.. Bg1
+D.. D.. D.. D.. D.. Bc.
 person A Adam m
-person B Bea f
+person B Ben m
 person C Cora f
 person D Dan m
-person E Eva f
-victim V Vicky f
-clue A is in C
-clue B is corner
-clue C is in E
-clue D is beside d
+person E Eli m
+victim V Vlad m
+clue A is on c
+clue B is in C
+clue C is beside d
 clue D is col 1
-clue E is beside t
-extra A is beside o
-extra A is row 6
-extra B is in A
+clue E is beside g
+clue E is row 4
+extra A is in B
+extra A is corner
 extra B is row 1
-extra C is beside r
-extra C is row 4
+extra C is col 4
+extra C is in C
 extra D is in D
-extra E is beside r
-extra E is col 3
-solution A=1:6:5 B=1:1:6 C=1:4:4 D=1:3:1 E=1:5:3 V=1:2:2
+extra E is in B
+solution A=1:6:6 B=1:1:3 C=1:2:4 D=1:5:1 E=1:4:5 V=1:3:2
 ''',
   '''
 case easy-085
 title The Broken Saucepan
 setting home
-area A Bedroom
-area B Hall
-area C Living Room
-area D Garage
-area E Bathroom
-kind b sit bed
-kind w block wardrobe
-kind r sit rug
-kind d sit sofa
-kind a sit car
-kind 7 block paint pot
+area A Bathroom
+area B Kitchen
+area C Hall
+area D Garden
+area E Bedroom
 kind z block bathtub
+kind p block plant
+kind k block kitchen worktop
+kind t block table
+kind e block tree
+kind m sit picnic blanket
+kind b sit bed
 grid Home 6 6
-B.. B.. B.. C.. Ab1 Ab1
-Bw2 B.. B.. C.. A.. A..
-Bw2 B.. B.. Cd3 Cd3 A..
-Br. B.. Br. Da4 Da4 D..
-D.. D.. D.. D.. D7. D..
-D.. D.. Ez5 Ez5 E.. E..
+C.. C.. Cp. A.. A.. Az1
+B.. B.. A.. A.. A.. Az1
+B.. B.. A.. D.. Ap. E..
+Bt. B.. A.. D.. De. E..
+Bk2 B.. D.. D.. D.. Eb4
+Bk2 D.. Dm3 Dm3 D.. Eb4
 person A Adam m
-person B Ben m
-person C Cora f
-person D Dan m
+person B Bea f
+person C Carl m
+person D Dana f
 person E Eli m
-victim V Viola f
-clue A is beside d
-clue B is row 3
-clue C is in D
-clue C is col 3
-clue D is in E
-clue E is on a
-extra A is col 4
-extra A is in C
-extra B is in B
-extra B is beside w
-extra D is col 6
-extra D is corner
-extra E is beside 7
-extra E is row 4
-solution A=1:2:4 B=1:3:2 C=1:5:3 D=1:6:6 E=1:4:5 V=1:1:1
+victim V Victor m
+clue A is beside z
+clue A is row 1
+clue B is in A
+clue B is col 4
+clue C is row 6
+clue C is beside m
+clue D is beside b
+clue E is in B
+extra A is in A
+extra C is in D
+extra D is in E
+extra D is row 4
+extra E is beside t
+extra E is col 1
+solution A=1:1:5 B=1:2:4 C=1:6:2 D=1:4:6 E=1:3:1 V=1:5:3
 ''',
   '''
 case easy-086
 title The Broken Deckchair
 setting beach
-area A Pier
-area B Sea
-area C Cafe
-area D Sand
-area E Rocks
-kind c sit chair
+area A Rocks
+area B Dunes
+area C Pier
+area D Sea
+area E Sand
 kind x block big rock
-kind o block long table
-kind v block volleyball net
-kind i sit picnic blanket
-kind j block beach ball
 kind k block rock
+kind w sit towel
+kind y block dune
+kind c sit chair
+kind a sit canoe
+kind v block volleyball net
+kind d sit sunbed
 grid Beach 6 6
-A.. A.. A.. D.. D.. D..
-Ac. A.. A.. D.. Di4 Di4
-B.. Ac. D.. D.. D.. Co2
-B.. D.. Dj. D.. Dv3 Co2
-B.. B.. D.. D.. Dv3 C..
-Bx1 Bx1 Ek. E.. Dv3 C..
-person A Anna f
+Ev3 Ev3 Ev3 E.. E.. Ed.
+E.. C.. E.. E.. E.. E..
+Cc. Cc. D.. A.. A.. Aw.
+C.. Da2 Da2 A.. Ax1 Ax1
+C.. D.. Ak. A.. A.. B..
+C.. A.. A.. A.. A.. By.
+person A Adam m
 person B Ben m
-person C Cora f
-person D Dana f
+person C Carl m
+person D Dan m
 person E Eva f
-victim V Viola f
-clue A is in C
-clue B is beside v
-clue C is in D
-clue D is beside v
-clue D is row 5
-clue E is on c
-extra A is corner
-extra A is row 6
-extra B is beside i
-extra B is col 5
-extra C is col 2
-extra C is beside j
-extra D is in D
-extra E is in A
-extra E is row 2
-solution A=1:6:6 B=1:3:5 C=1:4:2 D=1:5:4 E=1:2:1 V=1:1:3
+victim V Vince m
+clue A is on c
+clue B is corner
+clue C is on d
+clue D is beside k
+clue E is in D
+extra A is in C
+extra A is col 2
+extra B is col 1
+extra B is in C
+extra C is in E
+extra C is row 1
+extra D is in A
+extra D is col 4
+extra E is row 4
+extra E is on a
+solution A=1:3:2 B=1:6:1 C=1:1:6 D=1:5:4 E=1:4:3 V=1:2:5
 ''',
   '''
 case easy-087
 title The Broken Pinecone
 setting forest
-area A Cabin
+area A Pines
 area B Path
-area C Pines
-area D Lake
-area E Clearing
-kind t block table
-kind n sit fallen tree
-kind k block rock
+area C Cabin
+area D Clearing
+area E Cave
 kind e block pine tree
-kind q block duck
-kind u block bush
-kind p sit picnic blanket
+kind g block log pile
+kind k block rock
+kind c sit chair
 kind l sit log
 grid Forest 6 6
-C.. C.. Ce. A.. A.. At.
-C.. C.. E.. Dq. D.. El.
-Ce. E.. E.. E.. E.. E..
-B.. Bk. E.. Ep2 Ep2 Eu.
-B.. Bn1 Bn1 Bn1 B.. B..
-B.. B.. B.. B.. B.. B..
-person A Adam m
-person B Bea f
-person C Carl m
-person D Dana f
-person E Eva f
-victim V Viola f
-clue A is beside u
-clue B is beside p
-clue C is col 4
-clue C is beside n
-clue D is corner
+B.. Bg1 E.. E.. Cc. Ae.
+B.. Bg1 E.. C.. C.. A..
+Bk. Bg1 Ek. C.. Cc. A..
+B.. B.. D.. C.. D.. Ae.
+B.. B.. D.. D.. D.. A..
+B.. B.. B.. Dl. D.. Dl.
+person A Anna f
+person B Ben m
+person C Cora f
+person D Dan m
+person E Eli m
+victim V Victor m
+clue A is col 2
+clue B is beside e
+clue C is col 5
+clue C is beside c
+clue D is beside l
 clue E is in D
-extra A is in E
-extra A is row 3
-extra B is col 3
-extra B is in E
-extra C is in B
-extra D is col 1
-extra D is in C
-extra E is beside q
-extra E is row 2
-solution A=1:3:6 B=1:4:3 C=1:6:4 D=1:1:1 E=1:2:5 V=1:5:2
+extra A is in B
+extra B is col 6
+extra B is in A
+extra C is in C
+extra D is in D
+extra D is col 4
+extra E is row 4
+solution A=1:6:2 B=1:3:6 C=1:2:5 D=1:5:4 E=1:4:3 V=1:1:1
 ''',
   '''
 case easy-088
 title The Broken Briefcase
 setting city
-area A Park
-area B Square
-area C Street
-area D Shop
-area E Bank
-kind e block tree
-kind f block fence
-kind u sit bus
-kind m block lamp
-kind d block clothes rack
+area A Square
+area B Bank
+area C Cafe
+area D Street
+area E Shop
+kind n sit bench
+kind q block service counter
+kind k block counter
 kind c sit chair
+kind a sit car
+kind m block lamp
+kind s block shelf
 grid City 6 6
-E.. E.. A.. A.. A.. A..
-E.. E.. C.. Cm. Af1 A..
-Ec. E.. Ec. C.. Af1 Af1
-D.. B.. B.. C.. Ae. A..
-D.. D.. B.. B.. A.. A..
-Dd3 Dd3 Bu2 Bu2 Bu2 B..
-person A Adam m
+B.. B.. E.. Es. A.. An.
+B.. B.. Ck2 C.. C.. A..
+Bq1 Bq1 Ck2 C.. Cc. C..
+D.. D.. D.. C.. C.. C..
+Dm. D.. D.. D.. D.. C..
+D.. D.. Da3 Da3 D.. Dm.
+person A Anna f
 person B Ben m
 person C Carl m
 person D Dan m
-person E Eli m
-victim V Vince m
-clue A is col 5
-clue B is col 4
-clue C is row 4
+person E Eva f
+victim V Vanda f
+clue A is beside m
+clue A is row 6
+clue B is beside a
 clue C is in D
-clue D is in D
+clue D is col 4
+clue D is beside c
+clue E is beside n
 clue E is row 1
-clue E is corner
-extra A is on u
-extra A is in B
-extra B is beside m
-extra B is in C
-extra D is row 5
-extra D is beside d
+extra A is in D
+extra B is in D
+extra B is col 3
+extra C is col 2
+extra D is beside k
 extra E is in A
-solution A=1:6:5 B=1:3:4 C=1:4:1 D=1:5:2 E=1:1:6 V=1:2:3
+solution A=1:6:1 B=1:5:3 C=1:4:2 D=1:3:4 E=1:1:5 V=1:2:6
 ''',
   '''
 case easy-089
 title The Broken Horseshoe
 setting farm
-area A Field
-area B Barn
-area C Orchard
-area D Pond
-area E Yard
-kind o block cow
-kind u block trough
+area A Orchard
+area B Yard
+area C Field
+area D House
+area E Barn
 kind x block apple tree
-kind m sit footbridge
-kind e block duck
-kind h sit hay bale
+kind n sit wagon
+kind f block fence
+kind t block table
+kind s sit sofa
+kind o block cow
 grid Farm 6 6
-D.. D.. C.. Bu1 Bu1 B..
-Dm2 D.. C.. C.. B.. B..
-Dm2 De. C.. Cx. B.. B..
-Dm2 D.. Eh. E.. Eh. E..
-D.. D.. D.. E.. E.. Eh.
-D.. D.. E.. E.. Ao. A..
-person A Adam m
+C.. C.. B.. B.. B.. B..
+C.. Cf3 Cf3 Bn2 Bn2 B..
+C.. Cf3 C.. D.. Ds4 Ds4
+A.. An1 Ax. D.. D.. E..
+A.. An1 A.. D.. D.. Eo.
+A.. A.. A.. D.. D.. Dt.
+person A Anna f
 person B Bea f
-person C Carl m
+person C Cora f
 person D Dan m
-person E Eva f
-victim V Val m
-clue A is beside h
-clue B is beside u
-clue C is corner
-clue D is beside e
-clue D is row 4
-clue E is row 3
-extra A is col 5
-extra A is in E
-extra B is in B
-extra B is col 6
-extra C is col 1
+person E Eli m
+victim V Vicky f
+clue A is row 2
+clue A is beside n
+clue B is corner
+clue C is on s
+clue D is beside f
+clue E is in A
+extra A is in B
+extra B is in A
+extra B is row 6
 extra C is in D
-extra D is beside m
-extra E is beside x
-extra E is in C
-solution A=1:5:5 B=1:1:6 C=1:6:1 D=1:4:2 E=1:3:3 V=1:2:4
+extra C is row 3
+extra D is col 2
+extra D is in C
+extra E is col 3
+extra E is beside n
+solution A=1:2:6 B=1:6:1 C=1:3:5 D=1:1:2 E=1:5:3 V=1:4:4
 ''',
   '''
 case easy-090
 title The Broken Notebook
 setting school
-area A Yard
-area B Canteen
-area C Library
-area D Classroom
-area E Hall
-kind v block volleyball net
-kind l block long table
-kind o block bookcase
-kind d block desk
+area A Library
+area B Hall
+area C Classroom
+area D Yard
+area E Gym
+kind q block bookshelf
 kind t block table
+kind d block desk
+kind h block hedge
+kind v block volleyball net
+kind m sit mat
 grid School 6 6
-B.. E.. E.. Et. E.. Et.
-B.. Bl2 Bl2 E.. E.. D..
-A.. A.. A.. C.. C.. D..
-A.. Av1 A.. Co3 C.. D..
-A.. Av1 C.. Co3 D.. Dd.
-A.. Av1 C.. C.. D.. Dd.
-person A Anna f
-person B Bea f
+D.. D.. D.. B.. C.. Cd.
+Em. E.. Dh1 Bt. B.. C..
+E.. E.. Dh1 B.. B.. Bt.
+E.. Ev2 D.. D.. Aq. B..
+E.. Ev2 E.. E.. A.. A..
+E.. Ev2 E.. A.. A.. Aq.
+person A Adam m
+person B Ben m
 person C Cora f
-person D Dana f
+person D Dan m
 person E Eli m
-victim V Vlad m
-clue A is col 3
-clue B is beside d
-clue C is in D
-clue C is row 6
-clue D is in A
-clue D is col 2
-clue E is beside v
-extra A is in E
+victim V Vicky f
+clue A is in B
+clue A is row 2
+clue B is corner
+clue B is row 1
+clue C is col 2
+clue D is beside q
+clue E is col 4
+clue E is in D
 extra A is beside t
-extra B is col 6
 extra B is in D
-extra C is beside d
-extra D is beside v
-extra E is in A
-extra E is col 1
-solution A=1:1:3 B=1:4:6 C=1:6:5 D=1:3:2 E=1:5:1 V=1:2:4
+extra C is in E
+extra C is beside v
+extra D is in A
+extra D is row 5
+solution A=1:2:5 B=1:1:1 C=1:3:2 D=1:5:6 E=1:4:4 V=1:6:3
 ''',
   '''
 case easy-091
 title The Broken Lantern
 setting train
-area A First Class
+area A Second Class
 area B Luggage Car
 area C Dining Car
-area D Second Class
-area E Sleeper
+area D Sleeper
+area E Engine
 kind c sit seat
-kind k block trunk
-kind g block long table
-kind j sit corner bench
 kind l block suitcase
+kind t block table
 kind b sit bed
+kind i block stove
 grid Train 6 6
-A.. Ac. Ac. A.. D.. D..
-A.. C.. C.. D.. D.. Dl.
-Cg1 Cg1 C.. E.. D.. D..
-B.. B.. Eb3 E.. D.. Dj2
-Bk. B.. Eb3 E.. Dj2 Dj2
-B.. B.. E.. D.. D.. D..
+B.. C.. Ct. C.. Ec. E..
+Bl. E.. E.. E.. E.. Db1
+A.. E.. Ec. E.. D.. Db1
+A.. E.. E.. E.. D.. D..
+Ac. A.. E.. E.. E.. D..
+A.. Ac. E.. E.. Ei. D..
 person A Adam m
+person B Bea f
+person C Cora f
+person D Dana f
+person E Eli m
+victim V Vera f
+clue A is col 2
+clue A is in E
+clue B is in A
+clue B is corner
+clue C is beside c
+clue C is row 4
+clue D is beside b
+clue E is beside t
+extra B is beside c
+extra C is in E
+extra D is in D
+extra D is row 3
+extra E is in C
+extra E is col 4
+solution A=1:2:2 B=1:6:1 C=1:4:3 D=1:3:5 E=1:1:4 V=1:5:6
+''',
+  '''
+case easy-092
+title The Broken Rope
+setting ship
+area A Bow
+area B Cabin
+area C Galley
+area D Bridge
+area E Deck
+kind l block barrel
+kind b sit bed
+kind c sit chair
+kind e block corner counter
+kind k block crate
+grid Ship 6 6
+Ek. D.. D.. D.. D.. B..
+E.. D.. Dc. D.. B.. B..
+E.. Dc. B.. B.. B.. B..
+C.. Ce2 C.. Bb1 Bb1 B..
+Ce2 Ce2 C.. B.. B.. Bc.
+C.. C.. C.. C.. Al. A..
+person A Adam m
+person B Ben m
+person C Carl m
+person D Dana f
+person E Eva f
+victim V Victor m
+clue A is beside e
+clue B is in D
+clue B is col 5
+clue C is on c
+clue D is on c
+clue D is row 5
+clue E is row 3
+clue E is in E
+extra A is in C
+extra A is row 6
+extra C is in D
+extra C is row 2
+extra D is in B
+solution A=1:6:2 B=1:1:5 C=1:2:3 D=1:5:6 E=1:3:1 V=1:4:4
+''',
+  '''
+case easy-093
+title The Broken Kettle
+setting camp
+area A Fire Ring
+area B Lake
+area C Tents
+area D Kitchen
+area E Woods
+kind f block campfire
+kind k block rock
+kind n sit tent
+kind m sit fallen tree
+kind r block kitchen worktop
+kind y block pine tree
+grid Camp 6 6
+C.. Cm1 C.. D.. D.. Af.
+C.. Cm1 C.. Dr2 A.. A..
+Cn. Cm1 D.. Dr2 Bk. Bk.
+C.. C.. C.. Ey. E.. B..
+C.. E.. E.. Ey. E.. B..
+C.. C.. E.. E.. E.. B..
+person A Adam m
+person B Bea f
+person C Carl m
+person D Dan m
+person E Eli m
+victim V Vera f
+clue A is beside y
+clue A is row 6
+clue B is in E
+clue B is col 5
+clue C is beside n
+clue D is beside k
+clue E is in D
+extra A is in E
+extra B is beside y
+extra C is col 1
+extra C is in C
+extra D is in B
+extra D is col 6
+extra E is row 3
+extra E is beside r
+solution A=1:6:4 B=1:5:5 C=1:2:1 D=1:4:6 E=1:3:3 V=1:1:2
+''',
+  '''
+case easy-094
+title The Broken Towel
+setting hotel
+area A Attic
+area B Kitchen
+area C Bar
+area D Lobby
+area E Pool
+kind b sit bed
+kind c sit chair
+kind 0 block kitchen worktop
+kind k block counter
+kind p block plant
+kind v sit diving board
+grid Hotel 6 6
+B.. B02 B02 C.. C.. Ck3
+Dp. B.. E.. E.. C.. Ck3
+D.. Ev4 Ev4 E.. E.. C..
+D.. A.. A.. E.. E.. E..
+A.. A.. A.. A.. A.. A..
+Ab1 Ab1 Ac. A.. A.. A..
+person A Anna f
 person B Bea f
 person C Cora f
 person D Dana f
 person E Eli m
 victim V Vanda f
 clue A is in C
-clue B is in E
-clue B is row 6
+clue B is beside v
 clue C is in E
-clue D is on j
-clue D is col 5
-clue E is beside k
-extra A is col 2
-extra A is beside g
-extra B is beside b
-extra C is row 3
-extra D is in D
-extra E is in B
-extra E is col 1
-solution A=1:2:2 B=1:6:3 C=1:3:4 D=1:5:5 E=1:4:1 V=1:1:6
-''',
-  '''
-case easy-092
-title The Broken Rope
-setting ship
-area A Hold
-area B Galley
-area C Bridge
-area D Cabin
-area E Bow
-kind l block barrel
-kind f block ladder
-kind i block kitchen worktop
-kind c sit chair
-kind b sit bed
-kind a sit lifeboat
-grid Ship 6 6
-Ea4 E.. E.. A.. A.. A..
-Ea4 E.. E.. A.. A.. A..
-El. C.. E.. A.. A.. Al.
-C.. Cc. D.. Af1 B.. Bi2
-D.. D.. Db3 Af1 B.. Bi2
-D.. D.. Db3 Af1 B.. B..
-person A Anna f
-person B Ben m
-person C Cora f
-person D Dan m
-person E Eli m
-victim V Vera f
-clue A is beside a
-clue A is row 1
-clue B is in B
-clue C is beside f
-clue D is on b
-clue E is row 4
-clue E is in B
-extra A is in E
-extra B is row 6
-extra B is beside i
-extra C is in A
-extra C is col 4
-extra D is row 5
-extra D is in D
-extra E is beside i
-solution A=1:1:2 B=1:6:6 C=1:3:4 D=1:5:3 E=1:4:5 V=1:2:1
-''',
-  '''
-case easy-093
-title The Broken Kettle
-setting camp
-area A Lake
-area B Tents
-area C Woods
-area D Kitchen
-area E Field
-kind x sit swim ring
-kind n sit tent
-kind y block pine tree
-kind r block kitchen worktop
-kind c sit chair
-kind v block volleyball net
-grid Camp 6 6
-C.. C.. Cy. C.. B.. B..
-D.. Ax. A.. D.. Bn. D..
-D.. D.. D.. D.. D.. Dr1
-Dc. E.. D.. D.. Dr2 Dr1
-E.. E.. E.. E.. Dr2 D..
-E.. Ev3 Ev3 Ev3 D.. D..
-person A Adam m
-person B Bea f
-person C Carl m
-person D Dana f
-person E Eva f
-victim V Vanda f
-clue A is on n
-clue B is in B
-clue C is beside r
-clue D is row 6
-clue E is col 2
-clue E is beside v
-extra A is in B
+clue C is col 4
+clue D is beside p
+clue E is beside b
 extra A is col 5
-extra B is row 1
-extra B is corner
-extra C is in D
-extra C is col 4
-extra D is beside v
-extra D is corner
-extra E is in E
-solution A=1:2:5 B=1:1:6 C=1:4:4 D=1:6:1 E=1:5:2 V=1:3:3
-''',
-  '''
-case easy-094
-title The Broken Towel
-setting hotel
-area A Lobby
-area B Garden
-area C Suite
-area D Kitchen
-area E Bar
-kind a sit long rug
-kind e block tree
-kind h block hedge
-kind b sit bed
-kind 0 block kitchen worktop
-kind k block counter
-grid Hotel 6 6
-D.. D04 C.. C.. C.. B..
-D.. D04 C.. Cb3 C.. B..
-A.. A.. A.. Cb3 Bh2 Bh2
-A.. Aa1 A.. E.. Be. B..
-A.. Aa1 Ek5 Ek5 E.. B..
-A.. Aa1 A.. A.. A.. B..
-person A Adam m
-person B Bea f
-person C Cora f
-person D Dan m
-person E Eli m
-victim V Victor m
-clue A is beside h
-clue B is in D
-clue B is row 2
-clue C is row 5
-clue D is in C
-clue D is col 5
-clue E is on b
-extra A is beside e
-extra A is in B
-extra B is beside 0
-extra C is in A
-extra C is on a
-extra E is col 4
-extra E is in C
-solution A=1:4:6 B=1:2:1 C=1:5:2 D=1:1:5 E=1:3:4 V=1:6:3
+extra A is beside k
+extra B is in E
+extra B is row 2
+extra D is col 1
+extra D is in D
+extra E is in A
+extra E is row 5
+solution A=1:1:5 B=1:2:3 C=1:4:4 D=1:3:1 E=1:5:2 V=1:6:6
 ''',
   '''
 case easy-095
 title The Broken Squirrel
 setting park
 area A Path
-area B Rose Garden
+area B Playground
 area C Cafe
-area D Playground
-area E Pond
-kind i sit footbridge
-kind y block rose bush
+area D Rose Garden
+area E Lawn
+kind m block flower bed
+kind w sit swing
 kind o block long table
-kind g sit seesaw
-kind x block rock
+kind y block rose bush
+kind n sit bench
+kind p sit picnic blanket
 grid Park 6 6
-C.. Co2 A.. A.. Ai1 A..
-C.. Co2 A.. A.. Ai1 A..
-C.. D.. D.. D.. Ai1 E..
-C.. By. D.. Dg3 Ex. E..
-B.. B.. D.. Dg3 Ex. E..
-B.. B.. D.. D.. E.. E..
-person A Anna f
-person B Bea f
-person C Carl m
-person D Dan m
-person E Eli m
-victim V Vince m
-clue A is beside x
-clue B is in B
-clue C is in C
-clue C is row 3
-clue D is on i
-clue D is row 1
-clue E is beside g
+A.. Am1 A.. A.. A.. Ep3
+Am1 Am1 A.. D.. D.. Ep3
+Bw. D.. D.. Dy. E.. E..
+B.. C.. C.. E.. E.. E..
+B.. B.. C.. E.. E.. En.
+B.. Bw. Co2 Co2 En. E..
+person A Adam m
+person B Ben m
+person C Cora f
+person D Dana f
+person E Eva f
+victim V Viola f
+clue A is in A
+clue B is in A
+clue B is col 5
+clue C is corner
+clue D is in D
+clue E is in B
 clue E is row 5
-extra A is row 4
-extra A is in E
-extra B is row 6
-extra D is in A
-extra E is in D
-solution A=1:4:6 B=1:6:2 C=1:3:1 D=1:1:5 E=1:5:3 V=1:2:4
+extra A is col 3
+extra A is beside m
+extra C is col 6
+extra C is beside n
+extra D is col 2
+solution A=1:2:3 B=1:1:5 C=1:6:6 D=1:3:2 E=1:5:1 V=1:4:4
 ''',
   '''
 case easy-096
 title The Broken Audio Guide
 setting museum
-area A Dino Room
-area B Cafe
-area C Gallery
-area D Gift Shop
-area E Hall
-kind o block skeleton
-kind t block table
-kind u block statue
+area A Gift Shop
+area B Hall
+area C Dino Room
+area D Gallery
+area E Cafe
 kind d block display case
+kind o block skeleton
+kind u block statue
+kind t block table
 grid Museum 6 6
-Dd1 Dd1 D.. C.. C.. Bt.
-D.. D.. C.. C.. B.. B..
-D.. D.. C.. Cu. B.. Bt.
-D.. C.. C.. C.. B.. A..
-E.. Eu. C.. C.. Ao. A..
-E.. C.. C.. A.. A.. A..
-person A Adam m
-person B Ben m
-person C Cora f
+C.. C.. Co. C.. A.. Ad1
+E.. Et. C.. C.. A.. Ad1
+E.. Et. Bd3 C.. D.. D..
+E.. E.. Bd3 B.. B.. Du.
+Bd2 B.. B.. B.. B.. D..
+Bd2 B.. B.. B.. D.. D..
+person A Anna f
+person B Bea f
+person C Carl m
 person D Dan m
 person E Eli m
-victim V Victor m
-clue A is in C
-clue A is row 2
-clue B is beside u
-clue C is in A
-clue D is col 2
-clue E is col 4
-clue E is in A
-extra B is in E
-extra B is col 1
-extra C is row 4
-extra D is in D
-solution A=1:2:3 B=1:5:1 C=1:4:6 D=1:3:2 E=1:6:4 V=1:1:5
+victim V Vanda f
+clue A is corner
+clue B is col 3
+clue C is beside u
+clue C is row 5
+clue D is in E
+clue E is beside d
+extra A is in C
+extra A is col 1
+extra B is in B
+extra C is in D
+extra D is beside t
+extra D is row 4
+extra E is row 2
+extra E is in A
+solution A=1:1:1 B=1:6:3 C=1:5:6 D=1:4:2 E=1:2:5 V=1:3:4
 ''',
   '''
 case easy-097
 title The Borrowed Cushion
 setting home
-area A Living Room
-area B Garden
+area A Garden
+area B Hall
 area C Bedroom
 area D Kitchen
-area E Bathroom
-kind g sit long sofa
+area E Garage
 kind e block tree
+kind u sit long rug
+kind r sit rug
 kind b sit bed
 kind k block kitchen worktop
-kind z block bathtub
-kind r sit rug
+kind a sit car
 grid Home 6 6
-A.. A.. A.. A.. A.. Dk3
-A.. Ag1 Ag1 Ag1 D.. Dk3
-C.. Cb2 A.. D.. D.. D..
-C.. Cb2 E.. E.. Ez4 Ez4
-B.. Be. E.. E.. E.. E..
-B.. B.. B.. E.. Er. E..
+B.. Bu1 Bu1 Bu1 B.. B..
+Ea4 B.. B.. B.. Br. B..
+Ea4 E.. E.. C.. D.. Dk3
+E.. E.. C.. C.. D.. Dk3
+A.. A.. Ae. C.. C.. D..
+A.. Ae. Cb2 Cb2 C.. D..
 person A Adam m
-person B Ben m
-person C Cora f
+person B Bea f
+person C Carl m
 person D Dana f
 person E Eva f
-victim V Vera f
-clue A is in C
-clue B is beside g
+victim V Val m
+clue A is row 6
+clue B is on u
 clue B is col 3
-clue C is beside k
-clue D is in B
-clue E is on r
-extra A is col 2
-extra A is on b
-extra B is in A
-extra C is in D
-extra C is col 6
-extra D is beside e
-extra D is row 5
-extra E is in E
-extra E is col 5
-solution A=1:4:2 B=1:1:3 C=1:3:6 D=1:5:1 E=1:6:5 V=1:2:4
+clue C is in C
+clue C is row 4
+clue D is in D
+clue E is beside r
+extra A is in A
+extra A is beside e
+extra B is in B
+extra D is col 5
+extra D is beside k
+extra E is row 2
+extra E is in B
+solution A=1:6:1 B=1:1:3 C=1:4:4 D=1:3:5 E=1:2:6 V=1:5:2
 ''',
   '''
 case easy-098
 title The Borrowed Lifebelt
 setting beach
-area A Sea
-area B Pier
-area C Dunes
-area D Sand
-area E Rocks
-kind a sit canoe
-kind h sit corner bench
+area A Cafe
+area B Sea
+area C Sand
+area D Dunes
+area E Pier
 kind t block table
+kind h sit corner bench
+kind c sit chair
+kind s block surfboard
+kind i sit picnic blanket
 kind y block dune
-kind p block palm
-kind x block big rock
 grid Beach 6 6
-Aa1 A.. B.. B.. B.. B..
-Aa1 A.. A.. B.. Bt. B..
-C.. E.. E.. E.. B.. Bh2
-C.. Ex3 Ex3 B.. Bh2 Bh2
-C.. D.. D.. D.. B.. Bt.
-Cy. Dp. D.. Dp. B.. B..
-person A Anna f
+Ah1 Ah1 A.. A.. A.. A..
+At. Ah1 A.. A.. Ac. A..
+C.. D.. Di4 A.. A.. A..
+C.. D.. Di4 B.. Ec. E..
+Ci3 Dy. D.. Bs2 B.. E..
+Ci3 D.. D.. Bs2 B.. E..
+person A Adam m
 person B Ben m
 person C Cora f
 person D Dan m
-person E Eli m
-victim V Victor m
-clue A is col 5
-clue B is beside p
-clue C is in D
-clue C is col 2
-clue D is in E
-clue E is in C
-extra A is in B
-extra A is beside t
-extra B is in D
-extra B is col 3
-extra C is beside p
-extra D is col 4
-extra E is row 4
-solution A=1:1:5 B=1:6:3 C=1:5:2 D=1:3:4 E=1:4:1 V=1:2:6
+person E Eva f
+victim V Vera f
+clue A is in C
+clue B is row 6
+clue B is beside s
+clue C is in B
+clue D is row 1
+clue D is on h
+clue E is in E
+extra A is col 1
+extra B is in B
+extra C is beside s
+extra C is row 4
+extra D is in A
+extra E is col 6
+solution A=1:3:1 B=1:6:5 C=1:4:4 D=1:1:2 E=1:5:6 V=1:2:3
 ''',
   '''
 case easy-099
 title The Borrowed Moss
 setting forest
-area A Pines
-area B Cave
-area C Cabin
-area D Lake
-area E Path
+area A Lake
+area B Pines
+area C Cave
+area D Clearing
+area E Cabin
+kind b sit boat
 kind e block pine tree
-kind v block big rock
-kind x block campfire
-kind o block long table
-kind i sit raft
-kind n sit fallen tree
+kind k block rock
+kind f block fence
+kind c sit chair
 grid Forest 6 6
-E.. E.. D.. Di3 B.. B..
-E.. E.. D.. Di3 B.. Bv1
-En4 En4 En4 A.. B.. Bv1
-E.. E.. Ae. A.. A.. B..
-C.. E.. A.. A.. A.. Bx.
-C.. Co2 Co2 A.. Ae. B..
-person A Adam m
-person B Bea f
+Dk. D.. D.. D.. Ec. E..
+D.. Df2 Df2 D.. D.. E..
+A.. A.. Df2 D.. C.. C..
+A.. A.. D.. D.. Dk. C..
+A.. Ab1 D.. B.. B.. C..
+A.. Ab1 D.. Be. B.. Ck.
+person A Anna f
+person B Ben m
 person C Carl m
 person D Dana f
-person E Eli m
-victim V Vlad m
-clue A is in E
-clue A is corner
-clue B is on n
-clue C is beside e
-clue C is row 4
-clue D is row 6
-clue E is beside n
-extra A is row 1
-extra B is in E
-extra B is row 3
-extra C is in A
-extra D is corner
-extra D is beside x
+person E Eva f
+victim V Val m
+clue A is col 3
+clue B is beside e
+clue C is in C
+clue D is on b
+clue E is on c
+extra A is in D
+extra A is beside f
+extra B is col 4
+extra B is in B
+extra C is row 3
+extra D is in A
+extra D is row 6
 extra E is in E
-extra E is row 2
-solution A=1:1:1 B=1:3:3 C=1:4:4 D=1:6:6 E=1:2:2 V=1:5:5
+extra E is col 5
+solution A=1:4:3 B=1:5:4 C=1:3:6 D=1:6:2 E=1:1:5 V=1:2:1
 ''',
   '''
 case easy-100
 title The Borrowed Pigeon
 setting city
-area A Park
-area B Square
-area C Shop
+area A Bank
+area B Cafe
+area C Park
 area D Street
-area E Bank
-kind e block tree
-kind w block flower bed
-kind y block display case
-kind u sit bus
+area E Shop
+kind q block service counter
 kind t block table
+kind h block hedge
+kind a sit car
+kind y block display case
 grid City 6 6
-C.. Cy2 Cy2 C.. E.. Et.
-C.. C.. Ae. A.. E.. D..
-C.. C.. A.. A.. D.. D..
-B.. B.. B.. B.. D.. Du3
-B.. B.. B.. Bw1 D.. Du3
-B.. B.. Be. Bw1 Bw1 Du3
-person A Anna f
+Ch2 C.. A.. Bt. B.. A..
+Ch2 A.. A.. A.. A.. A..
+C.. A.. E.. E.. At. A..
+E.. E.. E.. E.. At. Aq1
+Ey4 Ey4 D.. D.. A.. Aq1
+D.. D.. Da3 Da3 A.. A..
+person A Adam m
 person B Bea f
-person C Cora f
+person C Carl m
 person D Dan m
-person E Eva f
-victim V Vera f
-clue A is beside w
+person E Eli m
+victim V Vlad m
+clue A is in C
 clue B is in D
-clue C is in A
-clue C is beside e
+clue C is on a
+clue C is col 3
 clue D is beside y
-clue E is row 2
-clue E is in D
-extra A is in B
-extra A is row 4
-extra B is beside u
-extra B is col 5
-extra C is row 3
-extra D is corner
-extra D is in C
-solution A=1:4:4 B=1:5:5 C=1:3:3 D=1:1:1 E=1:2:6 V=1:6:2
+clue E is corner
+extra A is col 1
+extra A is beside h
+extra B is beside a
+extra B is col 4
+extra C is in D
+extra D is in E
+extra D is row 4
+extra E is row 1
+extra E is in A
+solution A=1:3:1 B=1:5:4 C=1:6:3 D=1:4:2 E=1:1:6 V=1:2:5
 ''',
 ];

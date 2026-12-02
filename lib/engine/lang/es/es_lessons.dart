@@ -113,10 +113,10 @@ const Map<String, String> esLessons = <String, String>{
       'Toca la bombilla para ver pistas.',
   'The marks':
       'Las marcas',
-  'Every mark is a square where {C} can still be. The bar under the grid gives the reason. Tap the lamp again for the next reason.':
-      'Cada marca es una casilla donde {C} aún puede estar. La barra de debajo del tablero explica por qué. Toca otra vez la bombilla para ver el siguiente motivo.',
-  'One mark is left, and it is green. Tap it.':
-      'Queda una sola marca, y es verde. Tócala.',
+  'A mark is a square left for {C}. The bar says why; the lamp goes on.':
+      'Una marca es una casilla libre para {C}. La barra dice por qué; la bombilla sigue.',
+  'One green mark is left. Tap it.':
+      'Queda una marca verde. Tócala.',
   'One more statement':
       'Una declaración más',
   'The **+** on a card gives another true statement. No case needs them; they are there when you want a nudge. Tap it.':

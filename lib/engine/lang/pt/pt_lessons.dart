@@ -117,10 +117,10 @@ const Map<String, String> ptbrLessons = <String, String>{
       'Toque na lâmpada para ver dicas.',
   'The marks':
       'As marcas',
-  'Every mark is a square where {C} can still be. The bar under the grid gives the reason. Tap the lamp again for the next reason.':
-      'Cada marca é um quadrado onde {C} ainda pode estar. A barra embaixo da grade explica o motivo. Toque na lâmpada de novo para ver o próximo motivo.',
-  'One mark is left, and it is green. Tap it.':
-      'Sobrou uma marca só, e ela é verde. Toque nela.',
+  'A mark is a square left for {C}. The bar says why; the lamp goes on.':
+      'Uma marca é um quadrado que sobra para {C}. A barra diz por quê; a lâmpada continua.',
+  'One green mark is left. Tap it.':
+      'Sobrou uma marca verde. Toque nela.',
   'One more statement':
       'Mais uma afirmação',
   'The **+** on a card gives another true statement. No case needs them; they are there when you want a nudge. Tap it.':

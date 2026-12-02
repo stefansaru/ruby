@@ -33,7 +33,7 @@ void main() {
   for (final tier in Tier.values) {
     final pack = casePacks[tier.name]!;
 
-    test('APP-QAL-002 GEN-010 GEN-013 GEN-014 GEN-015 GEN-019 GEN-020 GEN-025 GEN-044 GEN-045 GEN-046 GEN-048 GEN-049 GEN-050 GEN-051 '
+    test('APP-QAL-002 GEN-010 GEN-013 GEN-014 GEN-015 GEN-019 GEN-020 GEN-025 GEN-044 GEN-045 GEN-046 GEN-048 GEN-049 GEN-050 GEN-051 GEN-053 GEN-054 GEN-055 GEN-056 GEN-057 '
         'every ${tier.name} case passes the honest check', () {
       for (var i = 0; i < pack.length; i++) {
         expect(

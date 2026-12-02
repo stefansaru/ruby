@@ -5,6 +5,7 @@ import 'package:flutter/foundation.dart';
 import 'package:flutter/services.dart';
 
 import '../data/christmas.dart';
+import '../data/settings.dart';
 import '../engine/model.dart';
 import '../engine/objects.dart';
 import '../engine/wording.dart' show Find, Mode;
@@ -135,11 +136,14 @@ class Art {
     return ui_('paper');
   }
 
-  /// The floor of an area, by the area's name.
-  ui.Image? floor(String area) => _images['floors/${floorOf(area)}'];
+  /// The floor of an area, by the area's name and the id of its place
+  /// ([setting]: the Camp's Field is grass, the Farm's soil).
+  ui.Image? floor(String area, [String? setting]) =>
+      _images['floors/${floorOf(area, setting)}'];
 
   /// How many times the floor of [area] is repeated along a square's side.
-  int floorRepeat(String area) => denseFloors.contains(floorOf(area)) ? 3 : 1;
+  int floorRepeat(String area, [String? setting]) =>
+      denseFloors.contains(floorOf(area, setting)) ? 3 : 1;
 
   /// A one-square object, a door or a window. [variant] 1 asks for the
   /// second drawing, `objects/<name>_2` (owner, 2026-12-01: "two objects of
@@ -398,12 +402,41 @@ Lie lieOf(List<(int, int)> at) {
 /// visit, and a kind with one drawing simply shows it for both numbers.
 /// (Until 2026-12-01 a hash of the case's id and the first square chose,
 /// which could give two neighbours the same drawing.)
+///
+/// Two more rules since the evening of 2026-12-02 (owner, on the map
+/// viewers' report):
+///
+/// - a kind whose second drawing contradicts the room shows only its first
+///   there ([onlyFirstDrawing]: "indoor rooms use ONLY the long bench's
+///   first drawing"; its second is the green iron park bench). Two of
+///   such a kind never touch (GEN-056), so this never shows one drawing
+///   twice side by side;
+/// - one-square objects of a kind that touch, in a cluster of any shape,
+///   always differ: the first of a cluster takes what its room gives, and
+///   the others follow it like the squares of a chessboard. Until then an
+///   object between two earlier ones of both drawings had to repeat one
+///   (chairs at (1, 1), (1, 3), then (1, 2)).
 Map<int, int> variantsOf(CaseDef c) {
   final out = <int, int>{};
   final last = <String, int>{};
   final drawnAlike = <String, List<List<int>>>{};
+  final place = findSetting(c.setting);
+  final specs = <String, AreaSpec>{
+    for (final AreaSpec a in place?.areas ?? const <AreaSpec>[]) a.name: a,
+  };
+  // The first square of each one-square cluster of a kind, and its
+  // variant, by the cluster's squares.
+  final cluster = <int, int>{};
+  final clusterVariant = <int, int>{};
   for (final group in objectGroups(c.cells, c.grids)) {
     final first = c.cells[group.first];
+    final spec = specs[c.areas[first.area].name];
+    if (place != null &&
+        spec != null &&
+        onlyFirstDrawing(c.kinds[first.kind].name, place, spec)) {
+      out[group.first] = 0;
+      continue;
+    }
     final way = group.length > 1
         ? lieOf(<(int, int)>[
             for (final x in group) (c.cells[x].row, c.cells[x].col),
@@ -413,16 +446,49 @@ Map<int, int> variantsOf(CaseDef c) {
     final room = '${first.area} $alike';
     var want = last.containsKey(room) ? 1 - last[room]! : 0;
     final earlier = drawnAlike.putIfAbsent(alike, () => <List<int>>[]);
-    final taken = <int>{
-      for (final other in earlier)
-        if (_touch(c, group, other)) out[other.first]!,
-    };
-    if (taken.contains(want) && !taken.contains(1 - want)) want = 1 - want;
+    if (group.length == 1) {
+      final head = cluster[first.index] ?? _cluster(c, first.index, cluster);
+      if (head != first.index) {
+        final h = c.cells[head];
+        final odd = (h.row + h.col + first.row + first.col).isOdd;
+        want = odd ? 1 - clusterVariant[head]! : clusterVariant[head]!;
+      } else {
+        clusterVariant[head] = want;
+      }
+    } else {
+      final taken = <int>{
+        for (final other in earlier)
+          if (_touch(c, group, other)) out[other.first]!,
+      };
+      if (taken.contains(want) && !taken.contains(1 - want)) want = 1 - want;
+    }
     out[group.first] = want;
     last[room] = want;
     earlier.add(group);
   }
   return out;
+}
+
+/// Marks in [cluster] every one-square object of the kind of the square
+/// [start] that it reaches through others of that kind, side by side in
+/// any area, with [start] as their first; returns [start]. Objects come in
+/// reading order, so the first one met of a cluster is its first square.
+int _cluster(CaseDef c, int start, Map<int, int> cluster) {
+  final kind = c.cells[start].kind;
+  final todo = <int>[start];
+  cluster[start] = start;
+  while (todo.isNotEmpty) {
+    final at = todo.removeLast();
+    for (final s in Side.values) {
+      final next = c.neighbor(at, s);
+      if (next < 0 || cluster.containsKey(next)) continue;
+      final y = c.cells[next];
+      if (y.kind != kind || y.instance != '.') continue;
+      cluster[next] = start;
+      todo.add(next);
+    }
+  }
+  return start;
 }
 
 /// True when a square of [a] and a square of [b] share a side.

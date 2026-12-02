@@ -150,9 +150,13 @@ void _checkWalk(CaseDef c, List<int> pos, Hint h, HintWalk walk) {
         }
       case WalkCause.solver:
         phase = 3;
-        // Told because it removes a square or narrows somebody else.
+        // Told because it removes a square or narrows somebody else
+        // (GEN-052: a statement's step that only narrows somebody a later
+        // step rests on shows their struck marks and nobody's others).
         expect(
-          step.removed.isNotEmpty || step.others.isNotEmpty,
+          step.removed.isNotEmpty ||
+              step.others.isNotEmpty ||
+              step.gone.isNotEmpty,
           isTrue,
           reason: '$why: ${step.text}',
         );

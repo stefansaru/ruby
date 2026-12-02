@@ -111,6 +111,49 @@ List<KindSpec> _kindsFor(List<KindSpec> all, KindSpec? shown, int size) {
   return out;
 }
 
+/// Whether an outdoor area of one grid is shut in by areas indoors
+/// (GEN-054): no square of it reaches the grid's outline through outdoor
+/// squares. [has] says where the grid has a square, [areaOf] the area of
+/// each (an index into [specs]).
+bool _shutIn(
+  List<List<bool>> has,
+  List<List<int>> areaOf,
+  List<AreaSpec> specs,
+) {
+  final rows = has.length;
+  final cols = has.first.length;
+  bool inside(int r, int k) =>
+      r >= 0 && k >= 0 && r < rows && k < cols && has[r][k];
+  bool outdoor(int r, int k) => inside(r, k) && !specs[areaOf[r][k]].indoor;
+  const steps = <(int, int)>[(-1, 0), (1, 0), (0, -1), (0, 1)];
+  final open = <(int, int)>{};
+  final todo = <(int, int)>[];
+  for (var r = 0; r < rows; r++) {
+    for (var k = 0; k < cols; k++) {
+      if (!outdoor(r, k)) continue;
+      if (steps.any(((int, int) d) => !inside(r + d.$1, k + d.$2))) {
+        open.add((r, k));
+        todo.add((r, k));
+      }
+    }
+  }
+  while (todo.isNotEmpty) {
+    final (r, k) = todo.removeLast();
+    for (final (dr, dk) in steps) {
+      if (outdoor(r + dr, k + dk) && open.add((r + dr, k + dk))) {
+        todo.add((r + dr, k + dk));
+      }
+    }
+  }
+  final reached = <int>{for (final (r, k) in open) areaOf[r][k]};
+  for (var r = 0; r < rows; r++) {
+    for (var k = 0; k < cols; k++) {
+      if (outdoor(r, k) && !reached.contains(areaOf[r][k])) return true;
+    }
+  }
+  return false;
+}
+
 /// How many different titles [christmasTitle] can make for one lost thing:
 
 /// one per adjective (sixty since the evening of 2026-12-01).
@@ -165,6 +208,26 @@ CaseDef? drawScene(GenConfig cfg, Random rnd) {
     final wanted = max(2, min(share, sqrt(count).round() - 1));
     // A setting with too few areas for this shape: no scene.
     if (areaSpecs.length + wanted > areaPool.length) return null;
+    // In a case of two grids the areas go where the grids' names allow
+    // (GEN-057): the one a grid is named after first, then those only this
+    // grid may have, then those either may, each in the drawn order. No
+    // random call: a case of one grid takes the areas as it always did.
+    if (cfg.grids.length == 2) {
+      final rest = areaPool.sublist(areaSpecs.length);
+      int rank(AreaSpec s) => s.grid == g ? (s.namesGrid ? 0 : 1) : 2;
+      final mine = rest
+          .where((AreaSpec s) => s.grid == null || s.grid == g)
+          .toList();
+      // A stable sort keeps the drawn order within each rank.
+      final ordered = <AreaSpec>[
+        for (var r = 0; r < 3; r++) ...mine.where((AreaSpec s) => rank(s) == r),
+      ];
+      if (ordered.length < wanted) return null;
+      final others = rest.where((AreaSpec s) => !ordered.contains(s));
+      areaPool
+        ..removeRange(areaSpecs.length, areaPool.length)
+        ..addAll(<AreaSpec>[...ordered, ...others]);
+    }
     final areaOf = List<List<int>>.generate(
       rows,
       (_) => List<int>.filled(cols, -1),
@@ -213,6 +276,16 @@ CaseDef? drawScene(GenConfig cfg, Random rnd) {
       }
     }
     if (sizes.any((int s) => s < 2 || s > count * 0.5)) return null;
+    // A room of water has room to be water (GEN-055), and every outdoor
+    // room reaches the open air (GEN-054). No random call: a scene that
+    // keeps both is drawn on as before.
+    for (var a = 0; a < wanted; a++) {
+      if (floorOf(areaSpecs[first + a].name, cfg.setting) == 'water' &&
+          sizes[a] < waterRoomMin) {
+        return null;
+      }
+    }
+    if (_shutIn(has, areaOf, areaSpecs)) return null;
 
     // Objects: about a quarter of each area.
     final kindAt = List<List<int>>.generate(
@@ -243,12 +316,15 @@ CaseDef? drawScene(GenConfig cfg, Random rnd) {
       var placed = 0;
       // The landmarks this area already has: one of each at most (GEN-045).
       final standing = <KindSpec>{};
+      // How many of each kind it has: [kindsPerRoom] at most (GEN-056).
+      final held = <KindSpec, int>{};
 
       // Lays one [kind] with its first square at (r, k) when it may stand
       // there; false when it may not.
       bool lay(KindSpec kind, int r, int k) {
         if (kindAt[r][k] >= 0) return false;
         if (kind.once && standing.contains(kind)) return false;
+        if ((held[kind] ?? 0) >= kindsPerRoom) return false;
         bool free((int, int) d) {
           final rr = r + d.$1;
           final kk = k + d.$2;
@@ -287,8 +363,51 @@ CaseDef? drawScene(GenConfig cfg, Random rnd) {
                           areaOf[rr][kk] == first + a,
                     ) !=
                     null;
+            // A footbridge crosses water from land to land (GEN-053).
+            bool crosses(List<(int, int)> w) =>
+                !bridgeKinds.contains(kind.name) ||
+                spansWater(
+                  <(int, int)>[
+                    (r, k),
+                    for (final (dr, dc) in w) (r + dr, k + dc),
+                  ],
+                  (int rr, int kk) {
+                    if (rr < 0 || kk < 0 || rr >= rows || kk >= cols) {
+                      return false;
+                    }
+                    if (!has[rr][kk]) return false;
+                    final s = areaSpecs[areaOf[rr][kk]];
+                    return !s.indoor && !waterRooms.contains(s.name);
+                  },
+                );
+            // Two of one long kind never touch (GEN-056): side by side
+            // they read as one object.
+            final mine = usedKinds.indexOf(kind);
+            bool apart(List<(int, int)> w) =>
+                mine < 0 ||
+                <(int, int)>[
+                  (r, k),
+                  for (final (dr, dc) in w) (r + dr, k + dc),
+                ].every(
+                  ((int, int) at) =>
+                      const <(int, int)>[
+                        (-1, 0),
+                        (1, 0),
+                        (0, -1),
+                        (0, 1),
+                      ].every(((int, int) d) {
+                        final rr = at.$1 + d.$1;
+                        final kk = at.$2 + d.$2;
+                        return rr < 0 ||
+                            kk < 0 ||
+                            rr >= rows ||
+                            kk >= cols ||
+                            kindAt[rr][kk] != mine;
+                      }),
+                );
             final fit = ways.where(
-              (List<(int, int)> w) => w.every(free) && mounts(w),
+              (List<(int, int)> w) =>
+                  w.every(free) && mounts(w) && crosses(w) && apart(w),
             );
             if (fit.isEmpty) continue;
             rest = fit.first;
@@ -305,6 +424,7 @@ CaseDef? drawScene(GenConfig cfg, Random rnd) {
         kindAt[r][k] = index;
         placed++;
         standing.add(kind);
+        held[kind] = (held[kind] ?? 0) + 1;
         if (rest.isNotEmpty) {
           final tag = instanceTag(nextInstance++);
           instanceAt[r][k] = tag;

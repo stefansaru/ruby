@@ -224,8 +224,8 @@ void main() {
         seen[mode] = (seen[mode] ?? 0) + n;
       }
     }
-    // Detective has none; Christmas its bar and its four corners; the cats
-    // their two corners while the peeking cats are not drawn.
+    // Detective has none; Christmas and the cats their bar and their four
+    // corners.
     expect(seen[Mode.detective], 0);
     expect(seen[Mode.christmas], greaterThan(0));
     expect(seen[Mode.cat], greaterThan(0));

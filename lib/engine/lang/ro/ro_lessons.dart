@@ -116,10 +116,10 @@ const Map<String, String> roLessons = <String, String>{
       'Atinge becul pentru indicii.',
   'The marks':
       'Semnele',
-  'Every mark is a square where {C} can still be. The bar under the grid gives the reason. Tap the lamp again for the next reason.':
-      'Fiecare semn arată o căsuță pe care {C} mai poate fi. Bara de sub grilă îți spune motivul. Atinge din nou becul pentru următorul motiv.',
-  'One mark is left, and it is green. Tap it.':
-      'A rămas un singur semn și este verde. Atinge-l.',
+  'A mark is a square left for {C}. The bar says why; the lamp goes on.':
+      'Un semn e o căsuță rămasă pentru {C}. Bara spune de ce; becul continuă.',
+  'One green mark is left. Tap it.':
+      'A rămas un singur semn verde. Atinge-l.',
   'One more statement':
       'Încă o afirmație',
   'The **+** on a card gives another true statement. No case needs them; they are there when you want a nudge. Tap it.':

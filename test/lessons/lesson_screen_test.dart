@@ -163,6 +163,13 @@ void main() {
       expect(checked, greaterThan(400));
       // ignore: avoid_print
       print('${size.width.toInt()}: ${scrolls.length} steps scroll: $scrolls');
+      // Owner, 2026-12-02 (TODO 175): lesson 2's "The marks" and "Place
+      // {C}" were shortened so that nothing scrolls, in English.
+      expect(
+        scrolls.where((String s) => s.startsWith('lesson-02')),
+        isEmpty,
+        reason: 'lesson 2 has a card whose text scrolls',
+      );
       expect(tester.takeException(), isNull);
     });
   }

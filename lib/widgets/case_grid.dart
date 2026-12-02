@@ -704,13 +704,13 @@ class _GridPainter extends CustomPainter {
     for (final x in c.cells) {
       if (x.grid != gridIndex) continue;
       final rect = g.rectOf(x.row, x.col);
-      final floor = art?.floor(c.areas[x.area].name);
+      final floor = art?.floor(c.areas[x.area].name, c.setting);
       if (floor == null) {
         canvas.drawRect(rect, Paint()..color = areaColor(x.area));
       } else {
         // A floor of large tiles is drawn smaller, several times over, so
         // its tiles are not taken for squares of the game.
-        final n = art!.floorRepeat(c.areas[x.area].name);
+        final n = art!.floorRepeat(c.areas[x.area].name, c.setting);
         final part = cell / n;
         for (var i = 0; i < n * n; i++) {
           _image(

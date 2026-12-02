@@ -577,7 +577,9 @@ RETRY_REFERENCE = (
 
 
 def retry_sheet():
-    return dict(cols=2, rows=2, names=["steps"], drawn=False, retry=True,
+    # "even" (input/new14): the side walls of the two standing flights line
+    # up down the whole sheet and passed for grid lines.
+    return dict(cols=2, rows=2, names=["steps"], drawn=False, retry=True, even=True,
                 cells=[("steps", way) for way in ("h1", "v1", "h2", "v2")],
                 reference=RETRY_REFERENCE)
 
@@ -598,7 +600,11 @@ SERVICE_AGAIN_REFERENCE = (
 
 
 def service_again_sheet():
+    # "even" (input/new14): the long edges of the counters passed for grid
+    # lines. That sheet came with each counter drawn twice in its cell, one
+    # above the other; the lower ones were cleared in the sprites/ copy.
     return dict(cols=2, rows=1, names=["service counter"], drawn=False, retry=True,
+                even=True,
                 cells=[("service counter", way) for way in ("h1", "h2")],
                 reference=SERVICE_AGAIN_REFERENCE)
 
@@ -621,6 +627,12 @@ TRAM_SHORT = ("with its pantograph standing up on the roof the drawing is only 1
               "half")
 NOT_CUT.update({("objects_long_38", "tram", way): TRAM_SHORT for way in ("h1", "h2")})
 TRAM_AGAIN = "objects_long_44"
+# The second try came back (input/new14, 2026-12-02) worse: not cut, not in
+# sprites/ (docs/Art.md 12.21).
+TRAM_SLANT = ("objects_long_44 (input/new14, 2026-12-02) drew each tram at a slant, "
+              "running up to the right, with its pantograph up, two poles, overhead wires "
+              "running into the grid lines and rails under it: 1.5 times as long as tall, "
+              "not 3")
 TRAM_AGAIN_REFERENCE = (
     "THIS SHEET IS A SECOND TRY of the two LYING drawings of the TRAM; its standing "
     "drawings came back well and are in the game. Attach `objects_long_38`, the sheet it "
@@ -629,7 +641,11 @@ TRAM_AGAIN_REFERENCE = (
     f"went wrong the first time: {TRAM_SHORT}. So: NO pantograph standing up (the roof is "
     "plain and flat, at most a low flat box on it), and the whole drawing, wheels to roof, "
     "exactly THREE TIMES as long as it is tall. Attach `objects_long_31` too: the bus "
-    "there is a vehicle of three squares in this view.")
+    "there is a vehicle of three squares in this view. "
+    f"IT HAS ALSO FAILED A SECOND TIME: {TRAM_SLANT}. So: the tram SQUARE to the "
+    "camera, its side parallel to the bottom of the cell, its roof a flat band seen from "
+    "above; NO pantograph, NO poles, NO overhead wires, NO rails and NO ground drawn; only "
+    "the tram, with a clear white margin between it and every grid line.")
 
 
 def tram_again_sheet():
@@ -802,7 +818,8 @@ def notes(p):
             "drawings and the fallen pillar from objects_long_38 are in; the lying ones are "
             "not.",
             p.sheet_size(2, 1) + "; attach sprites/objects_long_38.png, objects_long_31.png",
-            f"objects_long_38 (input/new13, 2026-12-02): lying, {TRAM_SHORT}.")}
+            f"objects_long_38 (input/new13, 2026-12-02): lying, {TRAM_SHORT}. Then "
+            f"{TRAM_SLANT}.")}
     out[WORKTOP_SHEET] = (
         "New (owner, 2026-12-02): the counter of the game has a till, a shop or cafe "
         "counter, and is being taken out of the home kitchens and the ship's galley. "

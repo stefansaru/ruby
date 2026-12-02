@@ -4,6 +4,7 @@
 library;
 
 import '../../atoms.dart';
+import '../../clue.dart';
 import '../../logic_solver.dart';
 import '../../model.dart';
 import '../../story.dart';
@@ -175,6 +176,17 @@ mixin FrHints on WordingBase, FrCommon, FrStatements, FrStory {
       case WrongReason.statement:
         final said = denied(c, why.said!, mode);
         if (said != null) return frTypo('$head : là, $said.');
+        // A statement about others too ("seul", "le seul", "sous Bea") has
+        // no plain opposite: whose statement it breaks (2026-12-02, TODO
+        // 186).
+        final what = why.said;
+        if (what is Rel) {
+          return frTypo(
+            '$head : cela contredit sa déclaration sur '
+            '${piece(c, what.other, mode)}.',
+          );
+        }
+        return frTypo('$head : cela contredit sa déclaration.');
       case WrongReason.clash:
         final both =
             '${piece(c, person, mode)} et ${piece(c, why.other!, mode)}';
@@ -210,15 +222,20 @@ mixin FrHints on WordingBase, FrCommon, FrStatements, FrStory {
     if (index == null) return '';
     if (index == victimRule) {
       final find = findOf(c, mode);
+      // "La zone de la victime", not "cette zone": said also when the area
+      // is not yet one the grid can light (2026-12-02, TODO 186).
       if (find.key == 'victim') {
-        return 'La victime était seule avec le meurtrier, donc cette zone '
-            'contient exactement **deux** personnes.';
+        return 'La victime était seule avec le meurtrier, donc la zone de la '
+            'victime contient exactement **deux** personnes.';
       }
       final f = findEntry(find);
       final it = f.noun.theWord;
+      final zone = 'la zone ${f.noun.du}${f.noun.word}';
       if (find.named) {
-        return 'Un seul chat ${f.did} $it, donc ils sont exactement '
-            '**deux** dans cette zone.';
+        return frTypo(
+          'Un seul chat ${f.did} $it, donc ils sont exactement **deux** dans '
+          '$zone.',
+        );
       }
       final (String only, String one) = c.lost != null
           ? ('Un seul ami', '**un** ami')
@@ -226,8 +243,7 @@ mixin FrHints on WordingBase, FrCommon, FrStatements, FrStory {
           ? ('Un seul chat', '**un** chat')
           : ('Une seule personne', '**une** personne');
       return frTypo(
-        '$only ${f.did} $it, donc cette zone contient $it et exactement '
-        '$one.',
+        '$only ${f.did} $it, donc $zone contient $it et exactement $one.',
       );
     }
     if (index == noTouchRule) {
@@ -305,21 +321,99 @@ mixin FrHints on WordingBase, FrCommon, FrStatements, FrStory {
           '${out.length == 1 ? 'y être' : 'être sur ces cases'}.',
         );
       case Technique.subset:
+        // The group named and its lines listed (2026-12-02, TODO 186).
+        if (s.group.isNotEmpty && s.lines.isNotEmpty) {
+          final who = joined(<String>[
+            for (final q in s.group)
+              piece(c, q, mode, first: q == s.group.first),
+          ], 'et');
+          // "la **ligne 4**", "les **lignes 4, 5 et 6**".
+          String list(bool rows) {
+            final n = <String>[
+              for (final l in s.lines)
+                if (l.$2 == rows) '${l.$3 + 1}',
+            ];
+            if (n.isEmpty) return '';
+            final word = rows ? 'ligne' : 'colonne';
+            return n.length == 1
+                ? 'la **$word ${n.first}**'
+                : 'les **${word}s ${joined(n, 'et')}**';
+          }
+
+          final rows = list(true);
+          final cols = list(false);
+          final where = two
+              ? ' de la grille ${gridName(c, s.lines.first.$1)}'
+              : '';
+          final lines = <String>[
+            if (rows.isNotEmpty) rows,
+            if (cols.isNotEmpty) cols,
+          ].join(' et ');
+          // The simpler sentence (owner ruling 2026-12-02).
+          return frTypo(
+            "$who occupent $lines$where, donc personne d'autre ne peut y "
+            'être.',
+          );
+        }
         return frTypo(
           'Quelques-uns ne peuvent être que dans un petit nombre de lignes '
           "ou de colonnes : il y en a juste autant qu'eux. Personne "
           "d'autre ne peut donc être dans ces lignes ou ces colonnes.",
         );
       case Technique.whatIf:
+        // The square tried and what goes wrong there (2026-12-02, TODO 186).
+        final dead = s.deadEnd;
+        final out = s.squaresOut;
+        if (dead != null && s.person != null && out.length == 1) {
+          final who = piece(c, s.person!, mode);
+          return frTypo(
+            'Si $who était sur la case **${square(c, out.first)}**, '
+            '${_deadEnd(c, dead, mode)}, donc $who ne peut pas y être.',
+          );
+        }
         return frTypo(
-          'Une des cases possibles pour ${named(s.person)} mène à une '
-          'impasse, donc elle est éliminée.',
+          'Une des cases possibles pour ${named(s.person)} ne peut pas '
+          'convenir, donc elle est éliminée.',
         );
       case Technique.liarSplit:
         return frTypo(
           'Exactement une déclaration est fausse : essayez chacune comme '
           'mensonge.',
         );
+    }
+  }
+
+  /// What goes wrong at a dead end: "**Ben** n'aurait plus aucune case".
+  String _deadEnd(CaseDef c, DeadEnd dead, Mode mode) {
+    final two = c.grids.length > 1;
+    switch (dead.kind) {
+      case DeadEndKind.noSquare:
+        return "${piece(c, dead.person!, mode)} n'aurait plus aucune case";
+      case DeadEndKind.noOne:
+        final (grid, isRow, index) = dead.line!;
+        final where = two ? ' de la grille ${gridName(c, grid)}' : '';
+        return 'personne ne pourrait être dans la '
+            '**${isRow ? 'ligne' : 'colonne'} ${index + 1}**$where';
+      case DeadEndKind.tooFew:
+        final who = joined(<String>[
+          for (final q in dead.group) piece(c, q, mode),
+        ], 'et');
+        final all = dead.group.every((int q) => pieceFem(c, q, mode))
+            ? 'elles toutes'
+            : 'eux tous';
+        return "$who n'auraient pas assez de lignes ou de colonnes pour "
+            '$all';
+      case DeadEndKind.count:
+        final i = dead.clue;
+        if (i == null || i == victimRule) {
+          return 'ce que dit la carte ${pieceDe(c, c.victim, mode)} serait '
+              'faux';
+        }
+        if (i == noTouchRule) return 'deux seraient sur des cases voisines';
+        final speaker = c.clues[i].subject;
+        return speaker == null
+            ? 'la déclaration serait fausse'
+            : "ce qu'a dit ${piece(c, speaker, mode)} serait faux";
     }
   }
 }

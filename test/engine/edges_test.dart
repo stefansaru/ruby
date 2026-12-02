@@ -193,7 +193,20 @@ victim V Vera f
       expect(say(LogicStep(Technique.subset)), contains('rows or columns'));
       expect(
         say(LogicStep(Technique.whatIf, person: 3)),
-        contains('**Dan** leads to a dead end'),
+        // Never "dead end" (owner, 2026-12-02).
+        contains('**Dan** cannot work'),
+      );
+      expect(
+        say(
+          LogicStep(
+            Technique.subset,
+            person: 1,
+            group: const <int>[1, 2],
+            lines: const <(int, bool, int)>[(0, true, 3), (0, true, 4)],
+          ),
+        ),
+        '**Ben** and **Cora** fill **rows 4 and 5**, so nobody else can be '
+        'there.',
       );
       expect(
         say(LogicStep(Technique.liarSplit)),

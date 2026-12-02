@@ -68,6 +68,9 @@
   sprites/objects_long_40.png  -> assets/art/wide/service_counter_h1.png, _v1,
                                   _h2, _v2 and service_counter.png; _42 the
                                   same for kitchen_worktop (2026-12-02)
+  sprites/objects_long_45.png ... _51.png, objects_ball_basket.png
+                               -> wide/<name>_h1 ... _v2.png, objects/ball_basket.png,
+                                  _2.png: the rooms left thin (docs/Art.md 12.20, 12.21)
   sprites/floor_tile.png       -> assets/art/floors/tile.png, over the tile of
                                   the terrain sheet, if it passes its check
   sprites/ui_magnifier.png, ui_icons_1.png, ui_icons_2.png, ui_marks.png,
@@ -477,7 +480,7 @@ def save(tile, folder, name):
     extra.save_png(tile, ART / folder / f"{file_name(name)}.png")  # atomic
 
 
-def cut_objects(sheet, names, cols=4, rows=3, folder="objects"):
+def cut_objects(sheet, names, cols=4, rows=3, folder="objects", even=False):
     im = load(sheet)
     if im is None:
         return 0
@@ -486,6 +489,10 @@ def cut_objects(sheet, names, cols=4, rows=3, folder="objects"):
         # One drawing alone has no grid, and no lines are looked for: the
         # dark upright of a shelf passed for a grid line (2026-12-01).
         grid = [[(0, 0, im.width, im.height)]]
+    elif even:
+        # The wire of the ball baskets ran from top to bottom and passed for
+        # grid lines (input/new14, 2026-12-02): lines only near an even split.
+        grid = even_cells(im, cols, rows)
     else:
         grid = cells_of(im, is_black, cols, rows, sheet)
     done = 0
@@ -1351,8 +1358,10 @@ def cut_long_sheet(sheet):
             continue
         name, way = cell
         what = f"{sheet}, {name} {way}"
-        why_not = prompts.LONG_UNUSABLE.get(cell)
-        if why_not is None and not spec.get("again"):
+        # A sheet of second tries (retry) draws again what those lists refuse
+        # elsewhere (the long bench and the standing fence, 2026-12-02).
+        why_not = None if spec.get("retry") else prompts.LONG_UNUSABLE.get(cell)
+        if why_not is None and not spec.get("again") and not spec.get("retry"):
             why_not = prompts.LONG_WRONG_CELL.get(cell)
         if why_not is None:  # judged on one sheet only (input/new12, 2026-12-01)
             why_not = prompts.variants.NOT_CUT.get((sheet, *cell))
@@ -1405,7 +1414,7 @@ def cut_long_sheet(sheet):
         # vehicle drawn again (its sheet replaces the top-down one in use).
         # The same for a lying vehicle drawn again longer (spec "short").
         if way in ("h1", "ne1") and (name not in prompts.LONG_DRAWN or spec.get("redraw")
-                                     or spec.get("short")):
+                                     or spec.get("short") or spec.get("replace")):
             save(tile, "wide", name)
         done += 1
     return done
@@ -1901,7 +1910,8 @@ def main():
             sheet, prompts.variants.variant_files(sheet), 4, 2)
            for sheet in prompts.variants.VARIANT_SHEETS},
         # The ball basket of the Gym (2026-12-02, docs/Art.md 12.20): new files.
-        "ball basket": cut_objects(prompts.rooms.ONE_SHEET, prompts.rooms.ONE_FILES, 2, 1),
+        "ball basket": cut_objects(prompts.rooms.ONE_SHEET, prompts.rooms.ONE_FILES, 2, 1,
+                                   even=True),
         "Christmas sleigh": cut_alone("christmas_wide", prompts.CHRISTMAS_WIDE[0]),
         "new places: objects, sheet 1": cut_objects("places_objects_1", prompts.MORE_SHEET_1),
         "new places: objects, sheet 2": cut_objects(

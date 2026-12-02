@@ -4,6 +4,7 @@
 library;
 
 import '../../atoms.dart';
+import '../../clue.dart';
 import '../../logic_solver.dart';
 import '../../model.dart';
 import '../../story.dart';
@@ -156,6 +157,15 @@ mixin EsHints on WordingBase, EsNames, EsCommon, EsStory {
       case WrongReason.statement:
         final said = denied(c, why.said!, mode);
         if (said != null) return '$head: allí $said.';
+        // A statement about others too ("sola", "la única", "debajo de
+        // Bea") has no plain opposite: whose statement it breaks
+        // (2026-12-02, TODO 186).
+        final what = why.said;
+        if (what is Rel) {
+          return '$head: eso contradice su declaración sobre '
+              '${piece(c, what.other, mode)}.';
+        }
+        return '$head: eso contradice su declaración.';
       case WrongReason.clash:
         final both =
             '${piece(c, person, mode)} y ${piece(c, why.other!, mode)}';
@@ -194,13 +204,16 @@ mixin EsHints on WordingBase, EsNames, EsCommon, EsStory {
     if (index == null) return '';
     if (index == victimRule) {
       final find = findOf(c, mode);
+      // "La zona de la víctima", not "esa zona": said also when the area
+      // is not yet one the grid can light (2026-12-02, TODO 186).
       if (find.key == 'victim') {
-        return 'La víctima estaba a solas con el asesino, así que en esa '
-            'zona hay exactamente **dos** personas.';
+        return 'La víctima estaba a solas con el asesino, así que en la zona '
+            'de la víctima hay exactamente **dos** personas.';
       }
       final f = findWords(find);
+      final zone = 'la zona ${f.noun.withDel}';
       if (find.named) {
-        return 'Un gato ${f.didIt}, así que en esa zona hay exactamente '
+        return 'Un gato ${f.didIt}, así que en $zone hay exactamente '
             '**dos**.';
       }
       final (one, counted) = switch (castOf(c, mode)) {
@@ -208,7 +221,7 @@ mixin EsHints on WordingBase, EsNames, EsCommon, EsStory {
         EsCast.cats => ('Solo un gato', '**un** gato'),
         EsCast.christmas => ('Solo un amigo', '**un** amigo'),
       };
-      return '$one ${f.didIt}, así que en esa zona están ${f.noun.withEl} '
+      return '$one ${f.didIt}, así que en $zone están ${f.noun.withEl} '
           'y exactamente $counted.';
     }
     if (index == noTouchRule) return '${noTouching(castOf(c, mode))}.';
@@ -269,17 +282,87 @@ mixin EsHints on WordingBase, EsNames, EsCommon, EsStory {
             'que nadie más puede estar '
             '${out.length == 1 ? 'ahí' : 'en esas casillas'}.';
       case Technique.subset:
+        // The group named and its lines listed (2026-12-02, TODO 186).
+        if (s.group.isNotEmpty && s.lines.isNotEmpty) {
+          final who = joined(<String>[
+            for (final q in s.group)
+              piece(c, q, mode, first: q == s.group.first),
+          ], 'y');
+          // "la **fila 4**", "las **filas 4, 5 y 6**".
+          String list(bool rows) {
+            final n = <String>[
+              for (final l in s.lines)
+                if (l.$2 == rows) '${l.$3 + 1}',
+            ];
+            if (n.isEmpty) return '';
+            final word = rows ? 'fila' : 'columna';
+            return n.length == 1
+                ? 'la **$word ${n.first}**'
+                : 'las **${word}s ${joined(n, 'y')}**';
+          }
+
+          final rows = list(true);
+          final cols = list(false);
+          final where = two
+              ? ' del tablero ${gridName(c, s.lines.first.$1)}'
+              : '';
+          final lines = <String>[
+            if (rows.isNotEmpty) rows,
+            if (cols.isNotEmpty) cols,
+          ].join(' y ');
+          // The simpler sentence (owner ruling 2026-12-02).
+          return '$who ocupan $lines$where, así que nadie más puede estar '
+              'ahí.';
+        }
         return 'Algunos solo pueden estar en tantas filas o columnas como '
             'son ellos, así que nadie más puede estar en esas líneas.';
       case Technique.whatIf:
+        // The square tried and what goes wrong there (2026-12-02, TODO 186).
+        final dead = s.deadEnd;
+        final out = s.squaresOut;
+        if (dead != null && s.person != null && out.length == 1) {
+          final who = piece(c, s.person!, mode);
+          return 'Si $who estuviera en la **${square(c, out.first)}**, '
+              '${_deadEnd(c, dead, mode)}, así que $who no puede estar ahí.';
+        }
         final whose = s.person == null
             ? 'de alguien'
             : piece(c, s.person!, mode, de: true);
-        return 'Una de las casillas $whose lleva a un '
-            'callejón sin salida, así que queda descartada.';
+        return 'Una de las casillas $whose no es posible, así que queda '
+            'descartada.';
       case Technique.liarSplit:
         return 'Exactamente una declaración es falsa: prueba con cada una '
             'como si fuera la mentira.';
+    }
+  }
+
+  /// What goes wrong at a dead end: "**Ben** se quedaría sin casilla".
+  String _deadEnd(CaseDef c, DeadEnd dead, Mode mode) {
+    final two = c.grids.length > 1;
+    switch (dead.kind) {
+      case DeadEndKind.noSquare:
+        return '${piece(c, dead.person!, mode)} se quedaría sin casilla';
+      case DeadEndKind.noOne:
+        final (grid, isRow, index) = dead.line!;
+        final where = two ? ' del tablero ${gridName(c, grid)}' : '';
+        return 'nadie podría estar en la '
+            '**${isRow ? 'fila' : 'columna'} ${index + 1}**$where';
+      case DeadEndKind.tooFew:
+        final who = joined(<String>[
+          for (final q in dead.group) piece(c, q, mode),
+        ], 'y');
+        return '$who no tendrían filas o columnas suficientes para todos';
+      case DeadEndKind.count:
+        final i = dead.clue;
+        if (i == null || i == victimRule) {
+          return 'lo que dice la tarjeta '
+              '${piece(c, c.victim, mode, de: true)} no podría ser cierto';
+        }
+        if (i == noTouchRule) return 'habría dos en casillas vecinas';
+        final speaker = c.clues[i].subject;
+        return speaker == null
+            ? 'la declaración no podría ser cierta'
+            : 'lo que dijo ${piece(c, speaker, mode)} no podría ser cierto';
     }
   }
 }

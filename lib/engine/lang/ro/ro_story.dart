@@ -6,6 +6,7 @@
 library;
 
 import '../../atoms.dart';
+import '../../clue.dart';
 import '../../logic_solver.dart';
 import '../../model.dart';
 import '../../story.dart';
@@ -166,6 +167,15 @@ mixin RoHints on WordingBase, RoNames, RoCommon, RoStory {
       case WrongReason.statement:
         final said = denied(c, why.said!, mode);
         if (said != null) return '$head: acolo $said.';
+        // A statement about others too ("singură", "singura", "sub Bea")
+        // has no plain opposite: whose statement it breaks (2026-12-02,
+        // TODO 186). "Sa" serves him and her.
+        final what = why.said;
+        if (what is Rel) {
+          return '$head: asta contrazice afirmația sa despre '
+              '${piece(c, what.other, mode, bare: true)}.';
+        }
+        return '$head: asta contrazice afirmația sa.';
       case WrongReason.clash:
         final both =
             '${piece(c, person, mode)} și ${piece(c, why.other!, mode)}';
@@ -206,13 +216,15 @@ mixin RoHints on WordingBase, RoNames, RoCommon, RoStory {
     if (index == null) return '';
     if (index == victimRule) {
       final find = findOf(c, mode);
+      // "În zona victimei", not "în zona aceea": said also when the area
+      // is not yet one the grid can light (2026-12-02, TODO 186).
       if (find.key == 'victim') {
-        return 'Victima era singură cu criminalul, deci în zona aceea sunt '
+        return 'Victima era singură cu criminalul, deci în zona victimei sunt '
             'exact **două** persoane.';
       }
       final t = thingOf(find);
       if (find.named) {
-        return 'O singură pisică ${t.did} ${t.noun.def}, deci în zona aceea '
+        return 'O singură pisică ${t.did} ${t.noun.def}, deci în zona ${t.gen} '
             'sunt exact **doi**: ${t.noun.def} și o pisică.';
       }
       final (one, exactly) = christmas(c)
@@ -220,7 +232,7 @@ mixin RoHints on WordingBase, RoNames, RoCommon, RoStory {
           : (cats(c, mode)
                 ? ('O singură pisică', '**o** pisică')
                 : ('O singură persoană', '**o** persoană'));
-      return '$one ${t.did} ${t.noun.def}, deci în zona aceea sunt '
+      return '$one ${t.did} ${t.noun.def}, deci în zona ${t.gen} sunt '
           '${t.noun.def} și exact $exactly.';
     }
     if (index == noTouchRule) {
@@ -284,15 +296,92 @@ mixin RoHints on WordingBase, RoNames, RoCommon, RoStory {
             '${out.length == 1 ? 'căsuța' : 'căsuțele'} $list, deci nimeni '
             'altcineva nu poate fi ${out.length == 1 ? 'acolo' : 'pe ele'}.';
       case Technique.subset:
+        // The group named and its lines listed (2026-12-02, TODO 186).
+        if (s.group.isNotEmpty && s.lines.isNotEmpty) {
+          final who = joined(<String>[
+            for (final q in s.group) piece(c, q, mode, first: q == s.group.first),
+          ], 'și');
+          // "**rândul 4**", "**rândurile 4, 5 și 6**".
+          String list(bool rows) {
+            final n = <String>[
+              for (final l in s.lines)
+                if (l.$2 == rows) '${l.$3 + 1}',
+            ];
+            if (n.isEmpty) return '';
+            final word = n.length == 1
+                ? (rows ? 'rândul' : 'coloana')
+                : (rows ? 'rândurile' : 'coloanele');
+            return '**$word ${joined(n, 'și')}**';
+          }
+
+          final rows = list(true);
+          final cols = list(false);
+          final where = two ? ' de pe grila ${gridName(c, s.lines.first.$1)}' : '';
+          final lines = <String>[
+            if (rows.isNotEmpty) rows,
+            if (cols.isNotEmpty) cols,
+          ].join(' și ');
+          // The simpler sentence (owner ruling 2026-12-02).
+          return '${capital(who)} ocupă $lines$where, deci nimeni altcineva nu '
+              'poate fi acolo.';
+        }
         return 'Câțiva pot fi doar pe tot atâtea rânduri sau coloane câți '
             'sunt ei, deci nimeni altcineva nu poate fi pe acele rânduri sau '
             'coloane.';
       case Technique.whatIf:
-        return 'O căsuță pentru ${forWhom(s.person)} duce la o fundătură, '
-            'deci este eliminată.';
+        // The square tried and what goes wrong there (2026-12-02, TODO 186).
+        final dead = s.deadEnd;
+        final out = s.squaresOut;
+        if (dead != null && s.person != null && out.length == 1) {
+          final who = piece(c, s.person!, mode);
+          return 'Dacă $who ar fi pe **${square(c, out.first)}**, '
+              '${_deadEnd(c, dead, mode)}, deci $who nu poate fi acolo.';
+        }
+        return 'O căsuță pentru ${forWhom(s.person)} nu se potrivește, deci '
+            'este eliminată.';
       case Technique.liarSplit:
         return 'Exact o afirmație este falsă: încearcă-le una câte una, ca '
             'și cum ar fi minciuna.';
     }
+  }
+
+  /// What goes wrong at a dead end: "**Ben** nu ar mai avea nicio căsuță".
+  String _deadEnd(CaseDef c, DeadEnd dead, Mode mode) {
+    final two = c.grids.length > 1;
+    switch (dead.kind) {
+      case DeadEndKind.noSquare:
+        return '${piece(c, dead.person!, mode)} nu ar mai avea nicio căsuță';
+      case DeadEndKind.noOne:
+        final (grid, isRow, index) = dead.line!;
+        final where = two ? ' de pe grila ${gridName(c, grid)}' : '';
+        return 'nimeni nu ar putea fi pe '
+            '**${isRow ? 'rândul' : 'coloana'} ${index + 1}**$where';
+      case DeadEndKind.tooFew:
+        final who = joined(<String>[
+          for (final q in dead.group) piece(c, q, mode),
+        ], 'și');
+        return '$who nu ar avea destule rânduri sau coloane pentru toți';
+      case DeadEndKind.count:
+        final i = dead.clue;
+        if (i == null || i == victimRule) {
+          return 'ce scrie pe cartonașul ${_of(c, c.victim, mode)} nu ar putea '
+              'fi adevărat';
+        }
+        if (i == noTouchRule) return 'doi ar fi pe căsuțe vecine';
+        final speaker = c.clues[i].subject;
+        return speaker == null
+            ? 'afirmația nu ar putea fi adevărată'
+            : 'ce a spus ${piece(c, speaker, mode)} nu ar putea fi adevărat';
+    }
+  }
+
+  /// The genitive of piece [p]: "lui **Ben**", "**Corei**",
+  /// "**portofelului**".
+  String _of(CaseDef c, int p, Mode mode) {
+    if (isThing(c, p, mode)) return '**${thingOf(findOf(c, mode)).gen}**';
+    final said = personForm(c.people[p], 'gen');
+    return said.startsWith('lui ')
+        ? 'lui **${said.substring(4)}**'
+        : '**$said**';
   }
 }

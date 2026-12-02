@@ -1,0 +1,58 @@
+Create ONE pixel-art sheet of four drawings of LARGE OBJECTS (STEPS), each covering several squares of the map, for the game described below.
+
+ABOUT THE GAME
+
+These sprites are for "Detective Sudoku", a cosy murder-mystery logic puzzle for phones. The screen shows a small map seen from above: a grid of square cells divided into named areas (Kitchen, Garden, Pond...) by thick walls. Objects stand on some cells. The player reads short clues ("She was beside a table", "He was on a chair") and places one suspect token per row and column until only one square is left for the victim; whoever shared the victim's area is the murderer. The mood is a board game on a rainy afternoon: warm, tidy, friendly. Nothing is shown of the crime itself.
+
+In the game one cell is drawn 30-56 pixels wide, so everything must read instantly at that size, and the player must be able to tell at a glance WHICH object is on a cell, because the clues name objects.
+
+ART STYLE
+
+- Crisp, low-resolution retro RPG pixel art, like a classic 16-bit game.
+- Crisp square pixels, a dark 1-2 pixel outline, a limited warm palette, subtle pixel shading only.
+- No anti-aliasing, no blur, no gradients, no painterly rendering, no smooth vector edges, no 3D, no photorealism.
+- Hand-made look: simple shapes, a few well-chosen details, the same outline weight and the same light direction (from the top left) on every drawing.
+- Cosy and family-friendly: no blood, no weapons, no bodies, nothing frightening.
+
+WHAT THESE ARE FOR
+
+Most objects of the game fill one map cell. These are bigger: each covers TWO or THREE neighbouring cells. The game treats every cell of an object separately, so an object must be spread EVENLY over its cells: cut into squares, every square holds an equal part of it, no square is nearly empty, and each part still reads as part of that object when seen alone.
+
+HORIZONTAL AND VERTICAL ARE TWO DRAWINGS. An object can lie left to right in a room or run top to bottom. The game does NOT rotate pictures, so each direction is its own drawing. The VERTICAL drawing is the SAME object as the horizontal one, turned a quarter turn in the room and drawn again from the same camera, with the light still coming from the top left. It is NOT the horizontal picture rotated: anything seen from the front keeps a front face towards the bottom of the cell, and things lying on it stay upright.
+
+TWO VARIANTS. Each object is drawn in two variants, so that two rooms do not look the same. Both variants are the SAME KIND of thing, the same size and the same shape: the player must read the same word for both. They differ in colour and in one or two details, as listed.
+
+THIS SHEET IS A SECOND TRY of the STEPS. Attach `objects_long_37`, the sheet they came on: keep their colours, their stone blocks, their low side walls and their pixel style exactly, and change ONLY their proportions. What went wrong the first time: the flight is a deep block 1.8 times as long as it is wide, not 3: over three squares it would fill less than two. The steps cover THREE squares in a line, so the flight must be LONG AND SHALLOW: LYING, a wide flight exactly THREE TIMES as wide as it is deep, only two or three LOW treads from front to back, each tread running the whole width; STANDING, the same flight turned so that it climbs from the bottom of the cell to the top, exactly THREE TIMES as tall as it is wide, with six to nine treads one above the other. Cut into three equal squares, every square must show a plain, flat, pale tread where a token sits. Attach `objects_long_18` and `objects_long_13` too, for the view of the game's furniture. IT HAS ALSO FAILED A SECOND TIME: the standing flights were only twice as tall as wide, every drawing ran into the grid lines, and the lying flight was a low wall between two square posts that looked like a bench or a sofa. So: NO posts at the ends, the treads plainly stepping UP one behind the other with a shadowed riser under each, and a clear white margin between every drawing and the grid lines.
+
+THE VIEW. Each object says how it is seen. FROM STRAIGHT ABOVE is a flat plan view, with no front and no side face. FROM THE FRONT AND ABOVE is the view of the game's furniture: mostly the top, and below it a low front face. Keep to the view given for the object in all its drawings. No cast shadow under anything.
+
+THE OBJECTS
+
+- STEPS - THREE squares in a line. A wide flight of STONE STEPS seen FROM THE FRONT AND ABOVE: three broad steps one above the other, each with a flat top (the tread) and a low front face (the riser). LYING ACROSS, the treads run left to right over all three squares and the flight rises away from the viewer; STANDING, the same flight turned so that it climbs from the bottom of the cell to the top, many treads one above the other. Every square shows a plain, flat, pale tread where a token sits. A PERSON CAN BE ON IT: draw it LIGHT, WARM, low and rounded, and give EACH of its squares a plain, flat, empty place in its middle, big enough to carry a round token. Variant 1: pale sand-coloured stone. Variant 2: warm pinkish-red sandstone with a few marigold petals on the edges.
+
+WHAT TO DRAW - 4 CELLS, LEFT TO RIGHT, ROW BY ROW
+
+Row 1: 1. STEPS, VARIANT 1 (pale sand-coloured stone), HORIZONTAL: lying left to right over three squares, a wide drawing THREE TIMES as wide as it is tall, filling the width of the cell; 2. STEPS, VARIANT 1 (pale sand-coloured stone), VERTICAL: running top to bottom over three squares, a tall drawing THREE TIMES as tall as it is wide, filling the height of the cell.
+Row 2: 3. STEPS, VARIANT 2 (warm pinkish-red sandstone with a few marigold petals on the edges), HORIZONTAL: lying left to right over three squares, a wide drawing THREE TIMES as wide as it is tall, filling the width of the cell; 4. STEPS, VARIANT 2 (warm pinkish-red sandstone with a few marigold petals on the edges), VERTICAL: running top to bottom over three squares, a tall drawing THREE TIMES as tall as it is wide, filling the height of the cell.
+
+SHEET LAYOUT - ONE IMAGE, 2 COLUMNS x 2 ROWS
+
+- ONE image with the aspect ratio 1:1, divided into EXACTLY 2 columns x 2 rows = 4 cells OF EQUAL SIZE: every column has the same width and every row the same height.
+- With this aspect ratio every cell is exactly square.
+- Draw the cell borders as THIN 1-PIXEL SOLID BLACK LINES (#000000) between all cells and around the outside edge, so every cell is a closed box.
+- The background inside every cell is plain solid WHITE (#FFFFFF). It is cut away afterwards, so draw NO floor, NO grass, NO shadow and NO scenery behind anything.
+- NO PURE WHITE INSIDE A DRAWING: white is cut away by colour. Use cream, pale grey or pale blue instead, and give every drawing a dark 1-2 pixel outline all the way round.
+- No text, labels, numbers or arrows anywhere on the image.
+- The cells are all of ONE size, and each holds ONE drawing, centred. What matters is that EACH DRAWING HAS ITS TRUE SHAPE (a lying drawing of two squares is twice as wide as tall, a corner piece is as wide as it is tall) and that all drawings are at one scale; a drawing is never stretched to the shape of its cell. NOTHING touches a grid line.
+- A HORIZONTAL drawing is a wide strip across the middle of its cell, reaching almost from the left side to the right side; the cell stays white above and below it. A VERTICAL drawing is a tall strip down the middle of its cell, reaching almost from top to bottom; the cell stays white to its left and right.
+- An object of two squares is exactly TWICE as long as it is thick, one of three squares exactly THREE TIMES. Cut into squares, every square holds an equal part of it.
+- All drawings on the sheet are at ONE scale: a square of an object is the same size in every cell.
+
+FINAL CHECK
+
+- 2 x 2 equal cells, thin black grid, white background, no pure white inside a drawing.
+- Horizontal drawings are wide strips, vertical drawings tall strips, of the right length for two or three squares.
+- A vertical drawing is the object turned and drawn again, not the horizontal picture rotated.
+- Variant 2 is the same kind of object as variant 1 in other colours.
+- What a person can be on is light and has a free flat place on every square; what blocks is darker and full.
+- No text, labels, numbers or arrows.

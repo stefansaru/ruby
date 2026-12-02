@@ -69,12 +69,12 @@ const List<SettingDef> christmasSettings = <SettingDef>[
     <String>['Downstairs', 'Upstairs'],
     <AreaSpec>[
       AreaSpec('Parlour', 'afrxuiq3z'),
-      AreaSpec('Bedroom', 'brcyz4h', must: 'b'),
-      AreaSpec('Kitchen', 'ctsodw5j', must: 'owj'),
+      AreaSpec('Bedroom', 'brcyz4h', must: 'b', grid: 1),
+      AreaSpec('Kitchen', 'ctsodw5j', must: 'owj', grid: 0),
       AreaSpec('Hall', 'rxhz2v8'),
-      AreaSpec('Pantry', 'sw1yek', must: 'sek'),
-      AreaSpec('Porch', 'cnlv50', indoor: false),
-      AreaSpec('Snowy Yard', 'nlgp0m67', indoor: false),
+      AreaSpec('Pantry', 'sw1yek', must: 'sek', grid: 0),
+      AreaSpec('Porch', 'cnlv50', indoor: false, grid: 0),
+      AreaSpec('Snowy Yard', 'nlgp0m67', indoor: false, grid: 0),
     ],
     <KindSpec>[
       KindSpec('a', 'armchair', sit: true),
@@ -121,13 +121,13 @@ const List<SettingDef> christmasSettings = <SettingDef>[
     'Workshop',
     <String>['Toy Floor', 'Packing Floor'],
     <AreaSpec>[
-      AreaSpec('Toy Bench', 'wukbo', must: 'w'),
-      AreaSpec('Paint Room', 'ubjwo', must: 'j'),
-      AreaSpec('Wrapping Room', 'tukrpbo', must: 'k'),
+      AreaSpec('Toy Bench', 'wukbo3', must: 'w', grid: 0),
+      AreaSpec('Paint Room', 'ubjwo3', must: 'j', grid: 0),
+      AreaSpec('Wrapping Room', 'tukrpbo', must: 'k', grid: 1),
       AreaSpec('Store Room', 'skqyhm'),
-      AreaSpec('Mail Room', 'dcb2ko', must: '2'),
+      AreaSpec('Mail Room', 'dcb2ko1', must: '2', grid: 1),
       AreaSpec('Break Room', 'acrxflbeiz'),
-      AreaSpec('Loading Bay', 'gqn0yvk', must: 'g0q', indoor: false),
+      AreaSpec('Loading Bay', 'gqn0yvk', must: 'g0q', indoor: false, grid: 1),
     ],
     <KindSpec>[
       KindSpec('w', 'workbench', sit: false),
@@ -158,6 +158,8 @@ const List<SettingDef> christmasSettings = <SettingDef>[
       KindSpec('o', 'corner bench', sit: true, shape: Shape.ell),
       KindSpec('j', 'paint pot', sit: false),
       KindSpec('2', 'postbox', sit: false),
+      KindSpec('1', 'service counter', sit: false, shape: Shape.two),
+      KindSpec('3', 'work table', sit: false, shape: Shape.two),
     ],
     <String>[],
     christmas: true,
@@ -167,12 +169,19 @@ const List<SettingDef> christmasSettings = <SettingDef>[
     'Stable',
     <String>['Stalls', 'Paddock'],
     <AreaSpec>[
-      AreaSpec('Stalls', 'hqtfa', must: 'ht'),
-      AreaSpec('Hay Loft', 'hqa', must: 'h'),
+      AreaSpec('Stalls', 'hqtfa', must: 'ht', grid: 0, namesGrid: true),
+      AreaSpec('Hay Loft', 'hqas', must: 'h'),
       AreaSpec('Tack Room', 'uqbcvw'),
       AreaSpec('Sleigh Shed', 'gqapjku', must: 'g'),
-      AreaSpec('Paddock', 'nlftdpjeh', must: 'ft', indoor: false),
-      AreaSpec('Frozen Pond', 'inbrxy', must: 'ixr', indoor: false),
+      AreaSpec(
+        'Paddock',
+        'nlftdpjeh',
+        must: 'ft',
+        indoor: false,
+        grid: 1,
+        namesGrid: true,
+      ),
+      AreaSpec('Frozen Pond', 'inrxy', must: 'ixr', indoor: false),
       AreaSpec('Pine Wood', 'onfmpge', must: 'e', indoor: false),
     ],
     <KindSpec>[
@@ -200,6 +209,7 @@ const List<SettingDef> christmasSettings = <SettingDef>[
       KindSpec('x', 'reeds', sit: false, shape: Shape.ell),
       KindSpec('e', 'pine tree', sit: false),
       KindSpec('y', 'sledge', sit: true),
+      KindSpec('s', 'haystack', sit: true, shape: Shape.two),
     ],
     <String>[],
     christmas: true,
@@ -212,8 +222,8 @@ const List<SettingDef> christmasSettings = <SettingDef>[
       AreaSpec('Market', 'ymlq4hw', must: 'y', indoor: false),
       AreaSpec('Square', 'xjlmw6ig', indoor: false),
       AreaSpec('Bakery', 'tcsouzh36', must: 'ouz3'),
-      AreaSpec('Post Office', 'dckwe6', must: 'e'),
-      AreaSpec('Ice Rink', 'jnw6p', indoor: false),
+      AreaSpec('Post Office', 'dckwe65', must: 'e'),
+      AreaSpec('Ice Rink', 'jn', indoor: false),
       AreaSpec('Snowy Lane', 'nlgpi047j', indoor: false),
       AreaSpec('Inn', 'afrthbv12u'),
     ],
@@ -251,6 +261,7 @@ const List<SettingDef> christmasSettings = <SettingDef>[
       KindSpec('6', 'corner bench', sit: true, shape: Shape.ell),
       KindSpec('e', 'postbox', sit: false),
       KindSpec('7', 'pine tree', sit: false),
+      KindSpec('5', 'service counter', sit: false, shape: Shape.two),
     ],
     <String>[],
     christmas: true,
@@ -334,9 +345,14 @@ List<int> objectSquareCounts(String name) {
 /// see [objectSquareCounts].
 int objectSquares(String name) => objectSquareCounts(name).last;
 
-/// The floor an area is drawn with, whichever list its place is in.
-String? floorOf(String area) =>
-    floorOfArea[area] ?? christmasFloorOfArea[area] ?? moreFloorOfArea[area];
+/// The floor an area is drawn with, whichever list its place is in; in
+/// the place [setting] (its id) when that place draws it otherwise
+/// ([placeFloorOfArea]: the Camp's Field is grass, the Farm's soil).
+String? floorOf(String area, [String? setting]) =>
+    placeFloorOfArea[setting]?[area] ??
+    floorOfArea[area] ??
+    christmasFloorOfArea[area] ??
+    moreFloorOfArea[area];
 
 /// Whether a door may stand between areas [a] and [b] (GEN-044): a door
 /// belongs to a building, so one side at least is indoors, and it never

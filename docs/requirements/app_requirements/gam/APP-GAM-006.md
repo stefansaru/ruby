@@ -12,15 +12,17 @@ The lamp starts a walk about the next person the logic can place from the board 
 
 1. first the person's **own statements** that speak of a square by itself, in the order of their card ("She was beside a boat" leaves the marks round the boat; "She was in column 2" leaves those in that column);
 2. then the rows and columns of the people already placed;
-3. then whatever else the solver needed, its own steps replayed, with the steps about another person that a step rests on.
+3. then whatever else the solver needed, its own steps replayed: those that rule out the person's squares left, and before each, the steps that ruled out what it rests on, and so on back; nothing else.
 
-**One step per statement** (owner, 2026-12-01): a step takes away the squares of everyone the statement rules out, all at once, each as a small struck mark with that person's letter; a sentence is never shown in two steps in a row. A step that speaks of a line, an area or a square **lights it**: a row or column it names as a band, a crossing square or the square of a placed person as a lit square, an area with its outline, the objects it names ringed. Every sentence shown is true of what is drawn: "every square left for Cora is in one line" is said only when they are in one line, and names it; when they only cross, the step names the squares it rules out ("...in the same row or column as **column 4, row 2**"). A step that rests on others having left a row or column ("Row 1 must hold someone, and only Bea can still be there") is told after the steps that took each of them out of it.
+**The walk uses nothing it has not shown** (owner, 2026-12-02; [GEN-052](../../gen/GEN-052.md)): every step follows from the board, the case's rules, the one statement or rule it cites, and only what earlier steps of the same walk (and its opening marks) have shown. A step that uses another person's possible squares comes after the steps that narrowed them; the marks a step shows for another person are what the walk has shown of them; a step takes away only what follows from what was shown. A dead end says what goes wrong ("If **Anna** were on **column 4, row 1**, **Ben** would have no square left, so **Anna** cannot be there."); a group of people who fill some lines is named, with the lines ("**Ben**, **Cora** and the **wallet** fill **rows 4, 5 and 6**, so nobody else can be there.", the owner's simpler form). The walk stays as short as that allows: a step is told only when something it takes away is needed, and a statement that nothing told in between needs is told once, where it is last needed.
+
+**One step per statement** (owner, 2026-12-01): a step takes away the squares of everyone the statement rules out, all at once, each as a small struck mark with that person's letter; a sentence is never shown in two steps in a row. A step that speaks of a line, an area or a square **lights it**: a row or column it names as a band, a crossing square or the square of a placed person as a lit square, an area with its outline, the objects it names ringed. Every sentence shown is true of what is drawn: "every square left for Cora is in one line" is said only when they are in one line, and names it; when they only cross, the step names the squares it rules out ("...in the same row or column as **column 4, row 2**"). A step that rests on others having left a row or column ("Row 1 must hold someone, and only Bea can still be there") is told after the steps that took each of them out of it: every step that took any of their squares in that line, not only the last one (2026-12-02).
 
 A step that would remove nothing is not told. The marks are **black while more than one square is left and green when one is left**. Nothing is placed for the player: they tap the green mark themselves.
 
 The lamp again, or "Next", shows the next step. The bar is laid out as the owner asked (2026-12-01): "Step n of m" on top; the sentence with "Last step" (on a long walk) and Close beside it; **Previous** and Next under it. Previous goes back one step with the marks exactly as they were; it is off on the first step, and Next is not there on the last. Placing or lifting anybody, starting again or leaving ends the walk; asking again starts a new one from the new board.
 
-If a piece stands on a wrong square the hint is about that piece: it says **why** it is wrong (a statement of theirs the square breaks, quoted; or the row or column of somebody placed right, or the no-touch rule; or, when the square fits their own statements, the steps that rule it out), and always ends "Take **Cora** off this square and place her elsewhere."
+If a piece stands on a wrong square the hint is about that piece: it says **why** it is wrong (a statement of theirs the square breaks, quoted; or the row or column of somebody placed right, or the no-touch rule; or, when the square fits their own statements, the steps that rule it out, and only those (2026-12-02)), and always ends "Take **Cora** off this square and place her elsewhere."
 
 The walk decides nothing by itself: every mark it removes is ruled out by a statement's own truth test or by a step of the logic solver (GEN-026). Hints are free: no price, no balance, no limit (2026-11-25).
 
@@ -29,7 +31,13 @@ Owner, 2026-12-01, with screenshots `input/problem15` to `problem18`: "the hint 
 
 Owner, 2026-12-01, with `input/problem24` to `problem29`: "steps 2 and 3 show the same sentence" (one statement told once per person) ruled "one step per statement: a step removes the squares for everyone that statement rules out, all at once, each mark with its letter"; "Every square left for Cora is in one line" with no line visible (and the two squares only crossed) ruled "highlight it", for every sentence that speaks of a line, area or square; "the walk needs a Previous button", with the layout above. The owner took "The Wrong Parasol" for a case that needs a guess: it does not (the logic solver finishes it; the walk had left out the step about the victim in column 5 that "only Bea can still be in row 1" rests on).
 
+Owner, 2026-12-02, on the campaign sweep (`output/campaign_2026-12-02/sweep_report.md`, TODO 184 to 186): "address first the two, ensure it is specified in the requirements what is expected, then implement fix, and test it too. Please also check the smaller ones, and do the same to them too." The sweep had found 1296 walks in 330 cases with a step resting on a fact never shown and 1569 walks in 455 cases resting on another person's marks never explained.
+
 ## Acceptance Criteria
+- [x] Every step follows from what the walk has shown (GEN-052): 0 leaps over the campaign sweep's 47,248 walks (2026-12-02), a sample in the normal suite (`test/engine/hint_honest_test.dart`)
+- [x] A dead end names its contradiction; a group step names the group and its lines (2026-12-02)
+- [x] The owner approves the dead-end sentence, "that breaks her statement about **Bea**" and the group sentence in his simpler form (2026-12-02); never "dead end" in a player's sentence
+- [ ] "its area" / "the victim's area" (2026-12-02) approved
 - [x] The walk of every hint of every shipped case and lesson only removes squares, removes none the person could be on, and ends on the square of the solution (`test/engine/hint_walk_test.dart`)
 - [x] Own statements come first, in card order
 - [x] A wrong placement gets a reason of one of the three kinds and the closing instruction
@@ -39,7 +47,7 @@ Owner, 2026-12-01, with `input/problem24` to `problem29`: "steps 2 and 3 show th
 - [x] Lines, crossing squares, placed squares, areas lit; a crossing step says the truth (`test/engine/hint_reach_test.dart`)
 - [x] A row or column only one person can still be in is told after the steps that took the others out of it ("The Wrong Parasol", `test/engine/hint_reach_test.dart`)
 - [x] Previous, with the marks as they were; the layout of the bar (`test/screens/hint_bar_test.dart`)
-- [ ] The owner approves the new sentences of the crossing step and the word "Previous" (2026-12-01)
+- [x] The owner approves the new sentences of the crossing step and the word "Previous" (2026-12-01; approved as written 2026-12-02)
 - [x] Nothing is placed by a hint
 - [ ] The owner approves the sentences (TODO 128) and judges the walk on a phone (TODO 127)
 - [ ] The name of the technique in a step, and a hint about a person the player chooses (the old ladder's ideas; TODO 24, 25)

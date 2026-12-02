@@ -229,6 +229,7 @@ void _checkWalk(
               x,
         },
   ];
+  _placedNow = placed.keys.toSet();
   final strict = start();
   final lenient = start();
   final lie = h.lie;
@@ -369,7 +370,9 @@ void _checkWalk(
     }
     // Hard to follow, by technique.
     switch (s.technique) {
-      case Technique.subset:
+      // 2026-12-02: a group step names its people, a dead end its
+      // contradiction; only the old general sentences are found.
+      case Technique.subset when plain.startsWith('A few'):
         find(
           'S3',
           'subset step does not say who the few people are',
@@ -377,7 +380,7 @@ void _checkWalk(
           step: i + 1,
           text: text,
         );
-      case Technique.whatIf:
+      case Technique.whatIf when !plain.startsWith('If '):
         find(
           'S3',
           'dead-end step: the contradiction is not shown',
@@ -511,6 +514,11 @@ void _implied(CaseDef c, WalkStep s, List<Set<int>> k, int about) {
 
 /// The people whose squares all lie in the lines of a subset step, when
 /// there are as many of them as lines of one kind.
+// 2026-12-02 (hint order round): somebody not placed with one square left
+// (a victim waiting to be placed last) is one of a group too; the first
+// sweep left them out and so called some honest subset steps leaps.
+Set<int> _placedNow = <int>{};
+
 Set<int>? _group(CaseDef c, WalkStep s, List<Set<int>> k) {
   for (final rows in <bool>[true, false]) {
     final lines = [
@@ -520,7 +528,8 @@ Set<int>? _group(CaseDef c, WalkStep s, List<Set<int>> k) {
     if (lines.isEmpty) continue;
     final g = <int>{
       for (var q = 0; q < c.people.length; q++)
-        if (k[q].length > 1 &&
+        if (!_placedNow.contains(q) &&
+            k[q].isNotEmpty &&
             k[q].every(
               (int x) => lines.any(((int, bool, int) l) => _inLine(c, l, x)),
             ))

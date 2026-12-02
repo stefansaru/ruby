@@ -38,6 +38,10 @@ analyzer:
     - windows/**
     - macos/**
     - linux/**
+    # output/ is the agent's scratch area, ignored by git (CLAUDE.md); a
+    # one-off script left there must not fail the gate (2026-12-02).
+    - output/**
+    - input/**
 
 linter:
   rules:

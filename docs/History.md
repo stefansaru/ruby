@@ -5,6 +5,61 @@ docs describe the present; this one keeps the reasons from being lost.
 
 ## 2026-12-02
 
+### The map viewers' round (2026-12-02 evening; the generator agent)
+
+- The areas of a case of two grids were dealt to the grids at random, so "Upstairs" could
+  hold the Garden, a Porch or the Kitchen and the grid "Paddock" lack the Paddock (TODO
+  7); since then rooms are pinned to grids (GEN-057).
+- The Camp's Field shared the Farm's ploughed soil, which Settings.md called intended; it
+  is grass since (`placeFloorOfArea`).
+- The footbridge was listed on the dry Paths of the Forest and the Park, and nothing
+  checked its ends; it crosses water from land to land since (GEN-053).
+- The Ice Rink listed the long bench, the corner bench and the fence, the Frozen Pond the
+  long bench (GEN-058). The Hotel had the school pupil's desk in the Lobby, the Suite and
+  the Attic.
+- A Pier needed one square beside water (GEN-051); two since.
+- A room could hold any number of one kind and two long objects of a kind could touch
+  (GEN-056); outdoor rooms could be courtyards (GEN-054) and rooms of water two squares
+  (GEN-055).
+- The second drawing of the long bench (the green park bench) was shown indoors, of the
+  corner bench (a teal booth) outdoors, of the hedge (in flower) in the snow; and a
+  one-square object between two of its kind could repeat one's drawing (APP-UX-013).
+- The service counter waited for its lying drawing in no room of the packs (TODO 182).
+
+### The hint order round (2026-12-02; the hint agent, TODO 184 to 186)
+
+- A walk chose the solver's steps to tell by people: every step that took a square of
+  the hinted person, and of anybody a told step "rested on" (`_restsOn`: the two people
+  of a relation, the person of a crossing or a group); and, for "must hold someone",
+  the one latest step that took each other person's square in that line. Statements
+  about company ("alone", "no other man"), "the only one" and counts rested on nobody,
+  so they used squares never shown (the campaign sweep: 1296 walks in 330 cases), and
+  the latest step alone left earlier ones untold (1569 walks in 455 cases). Replaced by
+  exact supports, square by square (`hint_support.dart`, GEN-052).
+- The marks shown for somebody else were the solver's own; now what the walk has shown.
+- The walk of a wrong placement (reason (c)) first told the person's own statements
+  and the taken rows and columns, which never rule that square out; now only what the
+  square rests on.
+- "One square for **Anna** leads to a dead end, so it is ruled out." is gone: the owner
+  ruled the same day that "dead end" is never said to a player; when the walk cannot
+  name what goes wrong it says "One square for **Anna** cannot work, so it is ruled
+  out." "A few people can only be in as many rows or columns as there are of them, so
+  nobody else can be in those lines." is said only for a group with no lines; a group is
+  named: first "...can only be in **rows 4, 5 and 6**, as many as there are of them, so
+  nobody else can be in those rows.", the same evening the owner's simpler "**Ben**,
+  **Cora** and the **wallet** fill **rows 4, 5 and 6**, so nobody else can be there."; "...so that area holds..." became "...so the
+  victim's area holds..." / "its area".
+- "Wrong square." alone for a broken statement about others (APP-GAM-015, the agent's
+  decision of the same morning) became "Wrong square: that breaks her statement (about
+  **Cora**)."
+- "The Wrong Birdsong" (problems 24 to 26): its walk no longer has the crossing step
+  ("in the same row or column as column 4, row 2"); Eva's statement rules the square
+  out from Cora's two marks alone.
+- Lesson 2: "Every mark is a square where {C} can still be. The bar under the grid
+  gives the reason. Tap the lamp again for the next reason." and "One mark is left, and
+  it is green. Tap it." shortened (owner: nothing may scroll on a small phone); the
+  lesson card 4 px tighter at top and bottom.
+
 ### The play round (2026-12-02; the play-screen agent)
 
 - Area names are no longer drawn last; people, doors and windows go over the tab, and a

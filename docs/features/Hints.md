@@ -1,7 +1,7 @@
 # Hints
 
-**Status, 2026-12-01 (night): hints are free and are told on the game's own
-grid, one reason at a time. Built; the sentences are proposed, not approved, and
+**Status, 2026-12-02: hints are free and are told on the game's own
+grid, one reason at a time, and a walk uses nothing it has not shown (GEN-052). Built; the sentences are proposed, not approved, and
 nothing has been seen on a phone.** There are no coins and no ads: the owner ruled
 on 2026-11-25 that the game carries no advertising, and the coin balance existed
 only to be topped up by a rewarded video
@@ -107,19 +107,55 @@ the player taps it.
    row or column that is already taken."
 4. **Whatever else the solver needed**: its own steps replayed in its order
    (statements about other people, a row that must hold someone, the other
-   techniques of [Techniques.md](../Techniques.md)), and before a step that rests
-   on somebody else, the steps that narrowed that somebody. A row or column that
-   only one person can still be in rests on everybody else having left it: for
-   each of them the step that took their last square in it is told first
-   (2026-12-01). *Why:* "The Wrong Parasol" (problem 29) said "Row 1 must hold
+   techniques of [Techniques.md](../Techniques.md)): the steps that rule out the
+   person's squares, and before each, the steps that ruled out what it rests on,
+   and so on back (2026-12-02, [GEN-052](../requirements/gen/GEN-052.md)).
+   *Why (owner, 2026-12-02, on the campaign sweep):* "address first the two,
+   ensure it is specified in the requirements what is expected, then implement
+   fix, and test it too." The sweep re-derived each step from only what the walk
+   had shown and found 330 cases with a step resting on something never shown
+   (normal-082: Eva's "alone" took four squares from Dana, resting on Eva's
+   untold "beside a potted plant") and 455 resting on another person's marks
+   never explained ("Column 3 must hold someone, and only Eli can still be
+   there", with no step saying why Dana had left column 3). What a step rests on
+   is worked out square by square (`lib/engine/hint_support.dart`): a placement
+   rests on every square its person lost; "must hold someone" on every square
+   any other person lost in that line; a crossing on the squares its person lost
+   off the crossing; a statement about two people on the squares of the other
+   that would have gone with the one ruled out; a count on the squares that make
+   it certain; a statement checked whole on the squares its proof ran into; a dead
+   end on the fewest earlier steps that still lead to it, found by asking the
+   solver again (`deadEnd`).
+   Earlier (2026-12-01): a row or column that only one person can still be in
+   was told after the one step that took each other person's last square in it. *Why:* "The Wrong Parasol" (problem 29) said "Row 1 must hold
    someone, and only **Bea** can still be there" while row 1 looked open to the
    victim too; the step that put the victim in column 5 (its square in row 1 is
    a big rock) had been left out, and the owner took the case for one that needs
    a guess. It does not: the logic solver finishes it from the empty board.
    The solver's own steps on one statement, person by person, are told as one.
 
-A step that would remove nothing is not told, unless it narrows somebody a later
-step rests on. The walk ends with exactly one square left.
+A step of the solver is told only when something it takes away is needed: for the
+person, or for a later step that is told. It then shows everything it rules out
+that follows from what was shown before it, for everyone (one step per
+statement), and nothing that does not. The marks it shows for others are what the
+walk has shown of them. A statement the solver used twice is told once, at the
+later place, when nothing told in between rests on what it showed the first time
+(2026-12-02). The walk ends with exactly one square left.
+
+**What a step says** (2026-12-02, TODO 186; the dead end and the group approved by the owner the same day, the group in the simpler form he chose; "its area" proposed). The words "dead end" are never said to the player (owner, 2026-12-02):
+- a dead end names what goes wrong, from what was shown: "If **Anna** were on
+  **column 4, row 1**, **Ben** would have no square left, so **Anna** cannot be
+  there." (or "nobody could be in **row 3**", "**Ben** and **Cora** would have
+  fewer rows or columns than there are of them", "what **Ben** said could not be
+  true", "what **Vera**'s card says could not be true"); the square, the line and
+  the people it speaks of are lit or shown;
+- a group names its people and lines: "**Ben**, **Cora** and the **wallet** can
+  only be in **rows 4, 5 and 6**, as many as there are of them, so nobody else
+  can be in those rows.";
+- the victim's rule says "the victim's area" (or "its area"), not "that area",
+  which pointed at nothing when the area was not yet one the grid could light;
+- the areas of "more were in the Bridge than in the Cabin" and of the false
+  statement of a liar case are lit.
 
 ### A wrong placement
 
@@ -138,9 +174,11 @@ the first reason that applies, in this order:
 - **(b) Somebody placed right takes the row or the column, or touches** in a
   no-touch case: "**Ben** is already in this row, so **Cora** cannot be."
 - **(c) The square fits what they said and is still not theirs.** The hint takes
-  the piece off in thought and walks as for any hint, from the people who are
-  placed right, until a step takes this very square away; then "So this square
-  is not one of those left for **Cora**."
+  the piece off in thought and tells, from the people who are placed right, only
+  the steps that this very square rests on, until a step takes it away; then "So
+  this square is not one of those left for **Cora**." (Since 2026-12-02 without
+  the person's own statements and the taken rows first: they never rule this
+  square out. Wrong-square walks over 12 steps fell from 137 to 62 in the sweep.)
 
 It always ends with its own last step: "Take **Cora** off this square and place
 her elsewhere." The hint lifts nobody.
@@ -172,6 +210,10 @@ her elsewhere." The hint lifts nobody.
 
 - `CaseSession.hint` in `lib/engine/session.dart`: who the hint is about, the
   solver's steps before their placement, or the wrong placement.
+- `Supports` in `lib/engine/hint_support.dart`: what each square a solver step
+  rules out rests on (2026-12-02, GEN-052); `deadEnd` and `DeadEnd` in
+  `lib/engine/logic_solver.dart`: a dead end asked again of what was shown, and
+  what goes wrong in it (`LogicStep.deadEnd` carries it to the sentence).
 - `hintWalk` in `lib/engine/hint_story.dart` returns a `HintWalk`: the person,
   the square, `start` (every free square), the `steps` and the `closing` line. A
   `WalkStep` has the sentence, the marks `before`, those `removed`, the `clue` it
@@ -199,7 +241,14 @@ her elsewhere." The hint lifts nobody.
   In such a walk no statement of the person is told as a reason either: any of
   them may be the false one.
 
-<!-- NUMBERS --> After the hint round of 2026-12-01 (one step per statement, the
+<!-- NUMBERS --> After the hint order round of 2026-12-02 (GEN-052): the campaign
+sweep's 47,248 walks have 0 steps resting on something not shown (before: 1296 and
+1569 walks). Over every board along the solver's and the card order (13,891 walks,
+`output/walk_lengths.dart`): 4.25 steps on average (4.23 before), median 3, 90% at
+10, 30 at most (27 before), 700 over 12 (689 before); wrong-square walks 2.60 on
+average (2.91 before), 25 at most (35 before). The walks take about twice the time
+(37 s for the 13,891 against 17 s), most of it in dead ends.
+After the hint round of 2026-12-01 (one step per statement, the
 steps a row that must hold someone rests on): 8540 walks, 4.76 steps on average, 32 at
 most (`christmas-huge-054`), no fallback. From 12065 partial boards (every prefix of the
 solver's order in every shipped case, and three random correct boards each) every walk
@@ -237,14 +286,20 @@ See [Tutorial.md](Tutorial.md).
 
 ### Known limits (2026-12-01)
 
-- **A walk can be long on a very hard case** (32 steps at most, above): every
-  step is true, but nobody reads thirty. Whether to shorten is open (TODO 129).
+- **A walk can be long on a very hard case** (30 steps at most since 2026-12-02;
+  700 of 13,891 walks along the solver's and the card order are over 12): every
+  step is now needed by a later one. The owner ruled on 2026-12-02: "Leave them
+  long, as long as they explain clearly step by step, what is going on" (TODO 129,
+  closed).
+- **A statement can come back** later in a walk (948 walks in the sweep), when a
+  step in between rests on what it showed the first time: told once, the later
+  step would use something not yet shown.
 - **Reason (c) of a wrong placement can say where somebody not yet placed
   stands**, when the reasoning that rules the square out needs it ("**Ben** is
   on **column 2, row 3**, so ..."). TODO 130.
-- **The name of the technique is not said**, and a counting step, a "few people
-  share rows" step or a dead end is told in general terms: the marks show what
-  goes, the sentence says why only roughly.
+- **The name of the technique is not said**, and a counting step is told by its
+  statement only: the marks show what goes. (A group and a dead end say who and
+  why since 2026-12-02.)
 - **No hint about a person the player chooses**: the hint is about the next
   person the solver can place.
 - **The sentences are proposed, not approved** (TODO 128), and **nothing has
@@ -293,7 +348,8 @@ in the glossary; the hint text comes from the wording, like clue text.
   ([Monetisation.md](../strategy/Monetisation.md)).
 - Whether a solved-with-hints case is marked differently from a clean solve.
 - Whether a case solved with extra statements is marked differently.
-- The hint sentences (TODO 128) and how long a walk may be (TODO 129).
+- The hint sentences (TODO 128). (How long a walk may be: ruled 2026-12-02, long
+  is fine while every step explains itself; TODO 129.)
 
 ## No longer true
 

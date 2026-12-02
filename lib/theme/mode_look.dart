@@ -5,8 +5,9 @@
 /// owner's choice: colour tokens plus a few ornament sprites laid OVER the
 /// one drawn kit of APP-UX-012, never a second kit. Christmas: snowy
 /// pale-blue paper, holly and snow on the wooden top bar, fairy lights.
-/// Cats: cream paper with faint paw prints, a ginger accent, a cat peeking
-/// over a corner when it is drawn. Detective: unchanged.
+/// Cats: cream paper with faint paw prints, a ginger accent, cats peeking
+/// over the bar and the hint note, paws across the solved card. Detective:
+/// unchanged.
 ///
 /// What never changes with the mode (owner, 2026-12-01): the grid's border
 /// and crosses (`boardInk`, they stay dark for reading), the fonts
@@ -129,9 +130,14 @@ class ModeLook extends ThemeExtension<ModeLook> {
   );
 
   /// Cream paper with paw prints, a warm brown ink, a ginger accent. The
-  /// three peeking cats are asked again (docs/Art.md 12.19): until they
-  /// are cut, the tail and the paws hold their corners and the bar has
-  /// nothing. The rejected trail of paws is named nowhere.
+  /// peeking cats (docs/Art.md 12.21, cut 2026-12-02): one over the bar,
+  /// two over the hint note's corners (the tail stands in for the left one
+  /// when it is missing). The solved card: the trail of paws on its top
+  /// left walks towards the prints on its top right, a cat that walked
+  /// over the card (chosen by looking at pictures, 2026-12-02: a trail
+  /// along the top edge reads as one walk with the corner's prints and
+  /// keeps to the top corners the owner ruled; under the card it would
+  /// need room of its own between the card and the statements).
   static const ModeLook cat = ModeLook(
     name: 'cat',
     ink: Color(0xFF3A2214),
@@ -141,6 +147,7 @@ class ModeLook extends ThemeExtension<ModeLook> {
       OrnamentSlot(OrnamentSpot.barMiddle, <String>['peek_bar']),
       OrnamentSlot(OrnamentSpot.noteLeft, <String>['peek_left', 'tail_left']),
       OrnamentSlot(OrnamentSpot.noteRight, <String>['peek_right']),
+      OrnamentSlot(OrnamentSpot.solvedLeft, <String>['paw_trail']),
       OrnamentSlot(OrnamentSpot.solvedRight, <String>['paws_corner']),
     ],
   );

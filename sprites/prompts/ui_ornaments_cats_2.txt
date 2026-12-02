@@ -1,0 +1,48 @@
+Create ONE pixel-art sheet of four small DECORATIONS for the screens of the game, in its CAT MODE (the suspects are drawn as cats), for the game described below.
+
+ABOUT THE GAME
+
+These sprites are for "Detective Sudoku", a cosy murder-mystery logic puzzle for phones. The screen shows a small map seen from above: a grid of square cells divided into named areas (Kitchen, Garden, Pond...) by thick walls. Objects stand on some cells. The player reads short clues ("She was beside a table", "He was on a chair") and places one suspect token per row and column until only one square is left for the victim; whoever shared the victim's area is the murderer. The mood is a board game on a rainy afternoon: warm, tidy, friendly. Nothing is shown of the crime itself.
+
+In the game one cell is drawn 30-56 pixels wide, so everything must read instantly at that size, and the player must be able to tell at a glance WHICH object is on a cell, because the clues name objects.
+
+ART STYLE
+
+- Crisp, low-resolution retro RPG pixel art, like a classic 16-bit game.
+- Crisp square pixels, a dark 1-2 pixel outline, a limited warm palette, subtle pixel shading only.
+- No anti-aliasing, no blur, no gradients, no painterly rendering, no smooth vector edges, no 3D, no photorealism.
+- Hand-made look: simple shapes, a few well-chosen details, the same outline weight and the same light direction (from the top left) on every drawing.
+- Cosy and family-friendly: no blood, no weapons, no bodies, nothing frightening.
+
+WHAT THESE ARE FOR
+
+THIS SHEET IS A SECOND TRY of the three peeking cats and the trail of paws of `ui_ornaments_cats` (attach it: keep their cats, colours and pixels). What went wrong: each cat was drawn onto a black line of its own (a card's edge or the bar's) that runs into the grid lines; cut, the line would lie over the game's own edges; the trail: its first paw print runs into the left grid line and is cut in half, and the end of a strip is shown whole.
+
+The game's screens are already drawn in pixel art: a dark wooden bar at the top, cream paper cards, a pale yellow hint note with a red pin, a certificate-like card when a case is solved, blue buttons and a cream paper background. Attach `ui_panels`, the sheet they come from. In this mode the game lays a few small DECORATIONS OVER those screens: along the top bar and in the top corners of the hint note and the solved card, and a paper of its own behind everything. They never cover the puzzle, the text or a button, so each is SMALL and sits at an edge or in a corner. They do not move.
+
+They must look as if drawn by the same hand as `ui_panels` and the game's objects: the same chunky square pixels, the same dark 1-2 pixel outline, flat shading with one darker tone, light from the top left. COLOURS: the warm limited palette of the game (attach `ui_panels` and `cats`), with GINGER (warm orange, near #D9822B, with darker orange stripes) as the accent of this mode; cream for anything light, never pure white.
+
+NOTHING on this sheet may look like a mouse, a kitten, a fish or a ball of wool (or any yarn): those are what the cases of this mode are about, and the player looks for them on the screen. No text.
+
+WHAT TO DRAW - 4 CELLS, LEFT TO RIGHT, ROW BY ROW
+
+Row 1: 1. A GINGER CAT PEEKING ROUND THE TOP-LEFT CORNER: a ginger tabby's head (two ears, round eyes, pink nose, a few whiskers) and two front paws hooked over the corner, as if the cat were looking over the TOP-LEFT corner of a card from behind it; nothing of the cat below its paws; about half the cell wide, tucked into the top-left corner. DRAW NO LINE, NO EDGE, NO CARD AND NO BAR: the game lays this drawing over its own card, whose edge is already there. Only the cat is drawn, with a clear white margin between it and every grid line; 2. A CAT PEEKING ROUND THE TOP-RIGHT CORNER: the same pose for the TOP-RIGHT corner, a ginger-and-cream cat with one ear folded a little (drawn anew, not mirrored: the light still comes from the top left). DRAW NO LINE, NO EDGE, NO CARD AND NO BAR: the game lays this drawing over its own card, whose edge is already there. Only the cat is drawn, with a clear white margin between it and every grid line.
+Row 2: 3. A GINGER CAT PEEKING OVER AN EDGE: the top of a ginger tabby's head, two ears and two eyes and nothing below the eyes, rising over a STRAIGHT bottom edge, as if peeking over the top of the wooden bar; twice as wide as it is tall: its STRAIGHT bottom edge is where the cat's head is cut off, a plain edge of the drawing. DRAW NO LINE, NO EDGE, NO CARD AND NO BAR: the game lays this drawing over its own card, whose edge is already there. Only the cat is drawn, with a clear white margin between it and every grid line; 4. A TRAIL OF PAWS: six small ginger-brown paw prints walking left to right in a straight line, left and right paws in turn, about five times as long as it is tall; even spacing, so that the game can stretch the middle of the trail. Every print WHOLE, the first and the last well inside the cell, with a clear white margin to the grid lines.
+
+SHEET LAYOUT - ONE IMAGE, 2 COLUMNS x 2 ROWS
+
+- ONE image with the aspect ratio 1:1, divided into EXACTLY 2 columns x 2 rows = 4 cells OF EQUAL SIZE: every column has the same width and every row the same height.
+- With this aspect ratio every cell is exactly square.
+- Draw the cell borders as THIN 1-PIXEL SOLID BLACK LINES (#000000) between all cells and around the outside edge, so every cell is a closed box.
+- The background inside every cell is plain solid WHITE (#FFFFFF). It is cut away afterwards, so draw NO floor, NO grass, NO shadow and NO scenery behind anything.
+- NO PURE WHITE INSIDE A DRAWING: white is cut away by colour. Use cream, pale grey or pale blue instead, and give every drawing a dark 1-2 pixel outline all the way round.
+- No text, labels, numbers or arrows anywhere on the image.
+- A corner piece is tucked into the corner of its cell that its line names, with a small white margin from the grid lines; every other drawing is centred in its cell. NOTHING touches a grid line, but for the paper, which fills its cell.
+- The long bands (their lines say "times as long as") lie left to right across the middle of their cell and fill most of its width.
+
+FINAL CHECK
+
+- 2 x 2 equal cells, thin black grid, white background around every drawing but the paper.
+- Every decoration is small, sits at an edge or a corner, and has a dark outline.
+- Nothing looks like a mouse, a kitten, a fish or a ball of wool (or any yarn); no text.
+- The paper tile repeats without a seam and is not white.

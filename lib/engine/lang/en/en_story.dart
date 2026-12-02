@@ -4,6 +4,7 @@
 library;
 
 import '../../atoms.dart';
+import '../../clue.dart';
 import '../../logic_solver.dart';
 import '../../model.dart';
 import '../../story.dart';
@@ -153,6 +154,16 @@ mixin EnHints on WordingBase, EnCommon, EnStory {
       case WrongReason.statement:
         final said = denied(c, why.said!, mode);
         if (said != null) return '$head: $said there.';
+        // A statement about others too ("alone", "the only one", "below
+        // Bea") has no plain opposite: whose statement it breaks (2026-12-02,
+        // TODO 186; the card's checklist crosses which one).
+        final whose = c.people[person].gender == Gender.male ? 'his' : 'her';
+        final what = why.said;
+        if (what is Rel) {
+          return '$head: that breaks $whose statement about '
+              '${piece(c, what.other, mode)}.';
+        }
+        return '$head: that breaks $whose statement.';
       case WrongReason.clash:
         final who = piece(c, person, mode);
         final other = piece(c, why.other!, mode);
@@ -187,16 +198,18 @@ mixin EnHints on WordingBase, EnCommon, EnStory {
     if (index == null) return '';
     if (index == victimRule) {
       final find = findOf(c, mode);
+      // "Its area", not "that area": said also when the area is not yet
+      // one the grid can light (2026-12-02, TODO 186).
       if (find.key == 'victim') {
-        return 'The victim was alone with the murderer, so that area holds '
-            'exactly **two** people.';
+        return "The victim was alone with the murderer, so the victim's area "
+            'holds exactly **two** people.';
       }
       if (find.named) {
-        return 'One cat found the ${findName(find)}, so that area holds '
+        return 'One cat found the ${findName(find)}, so its area holds '
             'exactly **two**.';
       }
       final who = one(c, mode);
-      return 'Only one $who ${findDid(find)} the ${findName(find)}, so that '
+      return 'Only one $who ${findDid(find)} the ${findName(find)}, so its '
           'area holds the ${findName(find)} and exactly **one** $who.';
     }
     if (index == noTouchRule) {
@@ -254,16 +267,81 @@ mixin EnHints on WordingBase, EnCommon, EnStory {
             'or column as $list, so nobody else can be '
             '${out.length == 1 ? 'there' : 'on those squares'}.';
       case Technique.subset:
+        // The group named and its lines listed (2026-12-02, TODO 186).
+        if (s.group.isNotEmpty && s.lines.isNotEmpty) {
+          final who = joined(<String>[
+            for (final q in s.group) piece(c, q, mode),
+          ], 'and');
+          String list(bool rows) {
+            final n = <String>[
+              for (final l in s.lines)
+                if (l.$2 == rows) '${l.$3 + 1}',
+            ];
+            if (n.isEmpty) return '';
+            final word = rows ? 'row' : 'column';
+            return '**${n.length == 1 ? word : '${word}s'} '
+                '${joined(n, 'and')}**';
+          }
+
+          final rows = list(true);
+          final cols = list(false);
+          final where = two ? ' of the ${gridName(c, s.lines.first.$1)}' : '';
+          final lines = <String>[
+            if (rows.isNotEmpty) rows,
+            if (cols.isNotEmpty) cols,
+          ].join(' and ');
+          // The owner's simpler sentence (2026-12-02).
+          return '$who fill $lines$where, so nobody else can be there.';
+        }
         final few = mode == Mode.detective && c.lost == null
             ? 'A few people'
             : 'A few';
         return '$few can only be in as many rows or columns as there '
             'are of them, so nobody else can be in those lines.';
       case Technique.whatIf:
-        return 'One square for ${named(s.person)} leads to a dead end, so it '
-            'is ruled out.';
+        final dead = s.deadEnd;
+        final out = s.squaresOut;
+        if (dead != null && s.person != null && out.length == 1) {
+          final who = piece(c, s.person!, mode, first: true);
+          return 'If $who were on **${square(c, out.first)}**, '
+              '${_deadEnd(c, dead, mode)}, so $who cannot be there.';
+        }
+        // Never "dead end" in what a player reads (owner, 2026-12-02).
+        return 'One square for ${named(s.person)} cannot work, so it is '
+            'ruled out.';
       case Technique.liarSplit:
         return 'Exactly one statement is false: try each one as the lie.';
+    }
+  }
+
+  /// What goes wrong at a dead end: "**Ben** would have no square left".
+  String _deadEnd(CaseDef c, DeadEnd dead, Mode mode) {
+    final two = c.grids.length > 1;
+    switch (dead.kind) {
+      case DeadEndKind.noSquare:
+        return '${piece(c, dead.person!, mode)} would have no square left';
+      case DeadEndKind.noOne:
+        final (grid, isRow, index) = dead.line!;
+        final where = two ? ' of the ${gridName(c, grid)}' : '';
+        return 'nobody could be in **${isRow ? 'row' : 'column'} '
+            '${index + 1}**$where';
+      case DeadEndKind.tooFew:
+        final who = joined(<String>[
+          for (final q in dead.group) piece(c, q, mode),
+        ], 'and');
+        return '$who would have fewer rows or columns than there are of '
+            'them';
+      case DeadEndKind.count:
+        final i = dead.clue;
+        if (i == null || i == victimRule) {
+          return "what ${piece(c, c.victim, mode)}'s card says could not be "
+              'true';
+        }
+        if (i == noTouchRule) return 'two would be next to each other';
+        final speaker = c.clues[i].subject;
+        return speaker == null
+            ? 'the clue could not be true'
+            : 'what ${piece(c, speaker, mode)} said could not be true';
     }
   }
 }

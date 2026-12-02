@@ -4,6 +4,7 @@
 library;
 
 import '../../atoms.dart';
+import '../../clue.dart';
 import '../../logic_solver.dart';
 import '../../model.dart';
 import '../../story.dart';
@@ -183,6 +184,16 @@ mixin PlHints on WordingBase, PlNames, PlStatements, PlStory {
       case WrongReason.statement:
         final said = denied(c, why.said!, mode);
         if (said != null) return '$head: tam $said.';
+        // A statement about others too ("sama", "jedyna", "pod Beą") has
+        // no plain opposite: whose statement it breaks (2026-12-02, TODO
+        // 186).
+        final whose = pieceGender(c, person, mode) == G.f ? 'jej' : 'jego';
+        final what = why.said;
+        if (what is Rel) {
+          return '$head: to przeczy $whose zeznaniu o '
+              '${piece(c, what.other, mode, kase: Case.loc)}.';
+        }
+        return '$head: to przeczy $whose zeznaniu.';
       case WrongReason.clash:
         final both =
             '${piece(c, person, mode)} i ${piece(c, why.other!, mode)}';
@@ -219,15 +230,17 @@ mixin PlHints on WordingBase, PlNames, PlStatements, PlStory {
     if (index == null) return '';
     if (index == victimRule) {
       final find = findOf(c, mode);
+      // "W obszarze ofiary", not "w tym obszarze": said also when the area
+      // is not yet one the grid can light (2026-12-02, TODO 186).
       if (find.key == 'victim') {
-        return 'Ofiara była sama z mordercą, więc w tym obszarze są '
+        return 'Ofiara była sama z mordercą, więc w obszarze ofiary są '
             'dokładnie **dwie** osoby.';
       }
       final noun = findNoun(find);
       final one = oneOf(folkOf(c, mode));
       return 'Tylko ${one.jeden} ${one.one} ${findDid(find, one.g)} '
-          '${noun.acc}, więc w tym obszarze jest ${noun.nom} i dokładnie '
-          '**${one.jeden}** ${one.one}.';
+          '${noun.acc}, więc w obszarze ${noun.gen} jest ${noun.nom} i '
+          'dokładnie **${one.jeden}** ${one.one}.';
     }
     if (index == noTouchRule) return '${noTouchWords(folkOf(c, mode))}.';
     final what = c.clues[index];
@@ -292,16 +305,96 @@ mixin PlHints on WordingBase, PlNames, PlStatements, PlStory {
             '${out.length == 1 ? 'pole' : 'pola'} $list, więc nikt inny '
             'nie może ${out.length == 1 ? 'tam być' : 'być na tych polach'}.';
       case Technique.subset:
+        // The group named and its lines listed (2026-12-02, TODO 186).
+        if (s.group.isNotEmpty && s.lines.isNotEmpty) {
+          final who = joined(<String>[
+            for (final q in s.group)
+              piece(c, q, mode, first: q == s.group.first),
+          ], 'i');
+          // Accusative after "zajmują": "**rząd 4**", "**rzędy 4, 5 i 6**",
+          // "**kolumnę 1**", "**kolumny 1 i 4**".
+          String list(bool rows) {
+            final n = <String>[
+              for (final l in s.lines)
+                if (l.$2 == rows) '${l.$3 + 1}',
+            ];
+            if (n.isEmpty) return '';
+            final word = n.length == 1
+                ? (rows ? 'rząd' : 'kolumnę')
+                : (rows ? 'rzędy' : 'kolumny');
+            return '**$word ${joined(n, 'i')}**';
+          }
+
+          final rows = list(true);
+          final cols = list(false);
+          final where = two
+              ? ' na planszy ${gridName(c, s.lines.first.$1)}'
+              : '';
+          final lines = <String>[
+            if (rows.isNotEmpty) rows,
+            if (cols.isNotEmpty) cols,
+          ].join(' i ');
+          // The simpler sentence (owner ruling 2026-12-02).
+          return '$who zajmują $lines$where, więc nikt inny nie może tam '
+              'być.';
+        }
         return 'Kilka ${oneOf(folkOf(c, mode)).many} może być tylko w tylu '
             'rzędach lub kolumnach, ile ich jest, więc nikt inny nie może '
             'być w tych liniach.';
       case Technique.whatIf:
+        // The square tried and what goes wrong there (2026-12-02, TODO 186).
+        final dead = s.deadEnd;
+        final out = s.squaresOut;
+        if (dead != null && p != null && out.length == 1) {
+          final who = piece(c, p, mode);
+          return 'Gdyby $who ${byl(pieceGender(c, p, mode))} na polu '
+              '**${square(c, out.first)}**, ${_deadEnd(c, dead, mode)}, '
+              'więc $who nie może tam być.';
+        }
         return 'Jedno z pól dla '
             '${p == null ? 'kogoś' : piece(c, p, mode, kase: Case.gen)} '
-            'prowadzi w ślepy zaułek, więc odpada.';
+            'nie może być prawdziwe, więc odpada.';
       case Technique.liarSplit:
         return 'Dokładnie jedno zeznanie jest fałszywe: sprawdź każde po '
             'kolei, jakby to ono było kłamstwem.';
+    }
+  }
+
+  /// What goes wrong at a dead end: "dla **Bena** nie zostałoby żadne
+  /// pole".
+  String _deadEnd(CaseDef c, DeadEnd dead, Mode mode) {
+    final two = c.grids.length > 1;
+    switch (dead.kind) {
+      case DeadEndKind.noSquare:
+        return 'dla ${piece(c, dead.person!, mode, kase: Case.gen)} nie '
+            'zostałoby żadne pole';
+      case DeadEndKind.noOne:
+        final (grid, isRow, index) = dead.line!;
+        final where = two ? ' na planszy ${gridName(c, grid)}' : '';
+        return 'nikt nie mógłby być w '
+            '**${isRow ? 'rzędzie' : 'kolumnie'} ${index + 1}**$where';
+      case DeadEndKind.tooFew:
+        final whom = joined(<String>[
+          for (final q in dead.group) piece(c, q, mode, kase: Case.gen),
+        ], 'i');
+        return 'dla $whom zostałoby za mało rzędów lub kolumn';
+      case DeadEndKind.count:
+        final i = dead.clue;
+        if (i == null || i == victimRule) {
+          return 'to, co mówi karta '
+              '${piece(c, c.victim, mode, kase: Case.gen)}, nie mogłoby być '
+              'prawdą';
+        }
+        if (i == noTouchRule) return 'ktoś sąsiadowałby z kimś';
+        final speaker = c.clues[i].subject;
+        if (speaker == null) return 'zeznanie nie mogłoby być prawdą';
+        final said = switch (pieceGender(c, speaker, mode)) {
+          G.m => 'powiedział',
+          G.f => 'powiedziała',
+          G.n || G.pv || G.pn => 'powiedziało',
+        };
+        return 'to, co ${piece(c, speaker, mode)} $said, nie mogłoby być '
+            'prawdą';
     }
   }
 }

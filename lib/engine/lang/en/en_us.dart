@@ -29,6 +29,8 @@ const Map<String, String> usObjects = <String, String>{
   // 2026-12-01, one of the room audit's new objects.
   'paint pot': 'paint can',
   'kitchen worktop': 'kitchen countertop',
+  // 2026-12-02 evening, one of the new kinds: what an American calls it.
+  'rock pool': 'tide pool',
 };
 
 /// Areas (`NameKind.area`).

@@ -16,6 +16,8 @@ import 'package:ruby/engine/session.dart';
 import 'package:ruby/engine/story.dart';
 import 'package:ruby/lessons/lessons.dart';
 
+import '../support/walk_honesty.dart';
+
 /// "The Wrong Parasol", normal-038 as it was made on the night of
 /// 2026-12-01: the case of `input/problem28.jpeg` and `problem29.jpeg`.
 const String _parasol = '''
@@ -298,9 +300,11 @@ void main() {
       final victim = walk.steps[2];
       expect(victim.technique, Technique.lastInLine);
       expect(victim.lines, <(int, bool, int)>[(0, false, 4)]);
-      expect(victim.others, <int, Set<int>>{
-        c.victim: <int>{_at(c, 5, 2)},
-      });
+      // The victim's marks as the walk has shown them (GEN-052), among
+      // them the one square in column 5.
+      expect(victim.others.keys, <int>[c.victim]);
+      expect(victim.others[c.victim], contains(_at(c, 5, 2)));
+      expect(walkLeaps(c, s.pos, h, walk, Mode.detective), isEmpty);
       final last = walk.steps[3];
       expect(last.technique, Technique.lastInLine);
       expect(last.lines, <(int, bool, int)>[(0, true, 0)]);
@@ -332,16 +336,19 @@ void main() {
       );
     });
 
-    test('the step after "only beside a fence" names the square the two '
-        'left for Cora cross on, and lights it', () {
-      final cross = walk.steps.firstWhere(
-        (WalkStep w) => w.technique == Technique.intersection,
-      );
-      expect(cross.before, <int>{_at(c, 5, 2), _at(c, 4, 3)});
-      expect(cross.text, contains('**column 4, row 2**'));
-      expect(cross.text, isNot(contains('one line')));
-      expect(cross.squares, <int>{_at(c, 4, 2)});
-      expect(cross.gone[_person(c, 'Bea')], <int>{_at(c, 4, 2)});
+    // Until 2026-12-02 the walk then crossed Cora's two squares ("in the
+    // same row or column as column 4, row 2"). Since GEN-052 a walk tells
+    // only what her square rests on: Eva's statement rules out column 4,
+    // row 3 from Cora's two marks alone. The crossing sentence is checked
+    // over every case above.
+    test('GEN-052 after "only beside a fence", one statement that rests on '
+        'nothing but what was shown leaves Cora one square', () {
+      expect(walk.steps, hasLength(2));
+      final eva = walk.steps[1];
+      expect(eva.technique, Technique.pair);
+      expect(eva.before, <int>{_at(c, 5, 2), _at(c, 4, 3)});
+      expect(eva.left, <int>{_at(c, 5, 2)});
+      expect(walkLeaps(c, s.pos, h, walk, Mode.cat), isEmpty);
     });
   });
 }

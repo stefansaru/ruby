@@ -57,6 +57,7 @@ class LogicStep {
     this.removed = const <(int, int)>[],
     this.group = const <int>[],
     this.lines = const <(int, bool, int)>[],
+    this.deadEnd,
   }) {
     // What the sentence of a step and the walk of a hint read: a
     // placement names who and where, a line names its line.
@@ -95,6 +96,11 @@ class LogicStep {
   /// For [Technique.subset]: the rows and columns the group fills, which
   /// nobody else can be in.
   final List<(int, bool, int)> lines;
+
+  /// For [Technique.whatIf] as a hint tells it: what goes wrong with
+  /// [person] on the square ruled out (2026-12-02, GEN-052). The solver
+  /// leaves it null.
+  final DeadEnd? deadEnd;
 
   /// The squares this step rules out for anybody, each once, in order.
   List<int> get squaresOut =>
@@ -209,7 +215,67 @@ LogicResult solveLogic(
   );
 }
 
-class _Stop implements Exception {}
+/// What a contradiction is (2026-12-02, GEN-052: a dead end in a hint
+/// names it).
+enum DeadEndKind {
+  /// [DeadEnd.person] has no square left.
+  noSquare,
+
+  /// [DeadEnd.line] must hold someone and nobody can be there.
+  noOne,
+
+  /// [DeadEnd.group] can only be in fewer rows or columns than they are.
+  tooFew,
+
+  /// Statement or rule [DeadEnd.clue] counts more or fewer than it says.
+  count,
+}
+
+/// A contradiction the solver ran into.
+class DeadEnd {
+  const DeadEnd(
+    this.kind, {
+    this.person,
+    this.line,
+    this.group = const <int>[],
+    this.clue,
+  });
+  final DeadEndKind kind;
+  final int? person;
+  final (int, bool, int)? line;
+  final List<int> group;
+  final int? clue;
+}
+
+class _Stop implements Exception {
+  _Stop(this.why);
+  final DeadEnd why;
+}
+
+/// Puts [person] on [square], with everybody else's squares as in [cand],
+/// and follows every technique up to counting (as a dead end of the
+/// solver does). The contradiction it runs into, or null when there is
+/// none. Pure: [cand] is not changed. (2026-12-02, GEN-052: a hint walk
+/// asks this of what it has shown, to tell a dead end only from that.)
+DeadEnd? deadEnd(
+  CaseDef c,
+  List<Clue> clues,
+  List<Set<int>> cand,
+  int person,
+  int square,
+) {
+  if (!cand[person].contains(square)) {
+    return DeadEnd(DeadEndKind.noSquare, person: person);
+  }
+  final s = _Solver.from(c, clues, Technique.counting, cand);
+  s.cand[person] = <int>{square};
+  try {
+    s._propagate(Technique.counting);
+  } on _Stop catch (e) {
+    return e.why;
+  }
+  return null;
+}
 
 class _Solver {
   _Solver(this.c, this.clues, this.max, Map<int, int> fixed)
@@ -226,6 +292,17 @@ class _Solver {
     );
     done = List<bool>.filled(n, false);
     victimGiven = fixed.containsKey(c.victim);
+    _findFullLines();
+  }
+
+  /// A solver from squares already narrowed. Nobody waits: the order of
+  /// placements is how a hint reads, not what follows.
+  _Solver.from(this.c, this.clues, this.max, List<Set<int>> from)
+    : n = c.people.length,
+      atoms = Atoms(c, clues) {
+    cand = <Set<int>>[for (final s in from) Set<int>.of(s)];
+    done = List<bool>.filled(n, false);
+    victimGiven = true;
     _findFullLines();
   }
 
@@ -340,7 +417,9 @@ class _Solver {
         out.add((p, x));
       }
     }
-    if (cand[p].isEmpty) throw _Stop();
+    if (cand[p].isEmpty) {
+      throw _Stop(DeadEnd(DeadEndKind.noSquare, person: p));
+    }
     return out;
   }
 
@@ -409,7 +488,7 @@ class _Solver {
           holders++;
         }
       }
-      if (holders == 0) throw _Stop();
+      if (holders == 0) throw _Stop(DeadEnd(DeadEndKind.noOne, line: line));
       if (holders != 1) continue;
       final out = _filter(holder, (int x) => _inLine(line, x));
       if (_add(Technique.lastInLine, out, person: holder, line: line)) {
@@ -493,7 +572,9 @@ class _Solver {
         }
       }
       if (rows.length < group.length || cols.length < group.length) {
-        throw _Stop();
+        throw _Stop(
+          DeadEnd(DeadEndKind.tooFew, person: group.first, group: group),
+        );
       }
       final out = <(int, int)>[];
       for (var q = 0; q < n; q++) {
@@ -543,6 +624,7 @@ class _Solver {
     List<int> people,
     bool Function(int x) test,
     int target,
+    int clue,
   ) {
     var sure = 0;
     var possible = 0;
@@ -550,7 +632,9 @@ class _Solver {
       if (cand[p].every(test)) sure++;
       if (cand[p].any(test)) possible++;
     }
-    if (sure > target || possible < target) throw _Stop();
+    if (sure > target || possible < target) {
+      throw _Stop(DeadEnd(DeadEndKind.count, clue: clue));
+    }
     final out = <(int, int)>[];
     if (sure == target) {
       for (final p in people) {
@@ -566,7 +650,7 @@ class _Solver {
 
   bool _counting() {
     for (final a in atoms.counts) {
-      final out = _exactly(a.people, (int x) => a.test.test(c, x), a.n);
+      final out = _exactly(a.people, (int x) => a.test.test(c, x), a.n, a.clue);
       if (_add(Technique.counting, out, clue: a.clue)) return true;
     }
     for (final a in atoms.others) {
@@ -590,7 +674,12 @@ class _Solver {
       final areas = <int>{for (final x in cand[a.subject]) c.cells[x].area};
       if (areas.length == 1) {
         out.addAll(
-          _exactly(a.people, (int y) => c.cells[y].area == areas.first, a.n),
+          _exactly(
+            a.people,
+            (int y) => c.cells[y].area == areas.first,
+            a.n,
+            a.clue,
+          ),
         );
       }
       if (_add(Technique.counting, out, person: a.subject, clue: a.clue)) {

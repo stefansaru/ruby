@@ -68,3 +68,10 @@ Conventions:
 | [GEN-049](GEN-049.md) | Nobody on an X is said to be beside an X |
 | [GEN-050](GEN-050.md) | A diving board is fixed at the pool's edge |
 | [GEN-051](GEN-051.md) | A pier touches water |
+| [GEN-052](GEN-052.md) | A hint walk uses nothing it has not shown |
+| [GEN-053](GEN-053.md) | A footbridge crosses water |
+| [GEN-054](GEN-054.md) | An outdoor room reaches the open air |
+| [GEN-055](GEN-055.md) | A room of water has four squares or more |
+| [GEN-056](GEN-056.md) | Objects of one kind can be counted at a glance |
+| [GEN-057](GEN-057.md) | A grid's name agrees with its rooms |
+| [GEN-058](GEN-058.md) | Nothing but what belongs on ice stands on an ice floor |

@@ -27,6 +27,10 @@ const Map<String, N> ptObjects = <String, N>{
   'lantern': ('lanterna', 'f'),
   'display case': ('vitrina', 'f'),
   'service counter': ('guiché', 'm'),
+  // The new kinds of the evening of 2026-12-02: agent drafts (TODO 183).
+  'cargo pallet': ('palete de carga', 'f'),
+  'beach grass': ('erva de duna', 'f'),
+  'lane rope': ('corda de pista', 'f'),
   'bus': ('autocarro', 'm'),
   'trough': ('manjedoura', 'f'),
   'blackboard': ('quadro', 'm'),
