@@ -1,6 +1,7 @@
 import 'dart:math';
 
 import 'package:flutter_test/flutter_test.dart';
+import 'package:ruby/data/cats.dart';
 import 'package:ruby/data/christmas.dart';
 import 'package:ruby/data/settings.dart';
 import 'package:ruby/engine/case_text.dart';
@@ -160,8 +161,17 @@ void main() {
             ))
           x.clue,
     ];
+    // No two people make the same statement (GEN-063), so only those that
+    // say what nobody else says.
+    final added = <Clue>[];
+    for (final x in more) {
+      if (added.length == c.clues.length) break;
+      if (sameStatement(c, <Clue>[...c.clues, ...added, x]) == null) {
+        added.add(x);
+      }
+    }
     final crowded = c.copyWith(
-      clues: <Clue>[...c.clues, ...more.take(c.clues.length)],
+      clues: <Clue>[...c.clues, ...added],
       extras: const <Clue>[],
     );
     expect(
@@ -344,7 +354,7 @@ kind r sit rug
 grid Home 4 4
 $rows
 person A Anna f
-victim V Vera f
+silent V Vera f
 clue A is in G
 solution A=1:1:1 V=1:2:4
 ''';
@@ -390,7 +400,11 @@ solution A=1:1:1 V=1:2:4
 
     var asking = 0;
     var areas = 0;
-    for (final s in <SettingDef>[...settings, ...christmasSettings]) {
+    for (final s in <SettingDef>[
+      ...settings,
+      ...catPlaces,
+      ...christmasSettings,
+    ]) {
       for (final a in s.areas) {
         areas++;
         if (a.must.isNotEmpty) asking++;
@@ -409,8 +423,11 @@ solution A=1:1:1 V=1:2:4
     // food rooms the same evening (input/problem21), so 65; and 66 again
     // since the evening of 2026-12-02, when it came to show the service
     // counter, drawn lying by then.
-    expect(areas, 102);
-    expect(asking, 66);
+    // The places of 2026-12-02 (GEN-061): 97 rooms more in the packs of the
+    // three modes (the cats' own seven places and eight Christmas places),
+    // 59 of them asking for their thing.
+    expect(areas, 199);
+    expect(asking, 125);
     // The report: a "Pines" that held only a berry bush.
     expect(must('forest', 'Pines'), <String>{'pine tree'});
     expect(kinds('forest', 'Pines'), isNot(contains('bush')));
@@ -509,8 +526,11 @@ solution A=1:1:1 V=1:2:4
     expect(scenes, greaterThan(800));
     expect(asked, greaterThan(2000));
     // A scene with a room too small for its thing is drawn again; that is
-    // not most scenes.
-    expect(none, lessThan(scenes));
+    // not most scenes. Since 2026-12-02 the winter places of Christmas
+    // (GEN-061) are drawn again more often: the Frozen Lake has two rooms
+    // that must touch its water (GEN-051), and is drawn about one time in
+    // six.
+    expect(none, lessThan(scenes * 3 ~/ 2));
     // Long and one-square must kinds both keep their chance.
     expect(shown, contains('home/Living Room/corner sofa'));
     expect(shown, contains('home/Living Room/sofa'));
@@ -537,7 +557,7 @@ P.. P.. P.. P..
 C.. C.. C.. C..
 C.. C.. C.. C..
 person A Anna f
-victim V Vera f
+silent V Vera f
 clue A is on l
 solution A=1:1:2 V=1:2:4
 ''';
@@ -569,7 +589,7 @@ Y.. Y.. Y.. Y..
 Y.. Y.. Y.. Y..
 person A Anna f
 person C Cora f
-victim V Vera f
+silent V Vera f
 $clue
 clue C is row 2
 solution A=1:4:1 C=1:2:4 V=1:3:2
@@ -662,15 +682,20 @@ solution A=1:4:1 C=1:2:4 V=1:3:2
         expect(codes.add(k.code), isTrue, reason: '${s.id}: ${k.code} twice');
         // One name is to be on, or blocks, wherever it stands.
         expect(sit.putIfAbsent(k.name, () => k.sit), k.sit, reason: k.name);
-        // Nothing is listed that no area has.
+        // Nothing is listed that no area has (or a room that waits for
+        // its drawing, GEN-064: the Cat Cafe's sofa is in the Nap Room).
         expect(
-          s.areas.any((AreaSpec a) => a.allows(k)),
+          <AreaSpec>[
+            ...s.areas,
+            ...s.awaitedAreas,
+          ].any((AreaSpec a) => a.allows(k)),
           isTrue,
           reason: '${s.id}: ${k.name}',
         );
       }
-      // A digit only where the letters have run out.
-      if (s.kinds.length <= 26) {
+      // A digit only where the letters have run out, the kinds that wait
+      // for their drawings counted (GEN-064).
+      if (s.kinds.length + s.awaited.length <= 26) {
         expect(codes.every((String c) => c.compareTo('a') >= 0), isTrue);
       }
       for (final a in s.areas) {
@@ -682,23 +707,26 @@ solution A=1:4:1 C=1:2:4 V=1:3:2
         expect(codes, containsAll(a.kinds.split('')), reason: a.name);
       }
     }
-    // The sixteen places of the packs (the sixteen that wait for their
-    // drawings are not planned yet, docs/Art.md section 12.6).
-    final inPacks = <SettingDef>[...settings, ...christmasSettings];
-    expect(inPacks, hasLength(16));
+    // The places of the packs of the three modes (GEN-061): the twelve of
+    // Detective, the cats' own seven, the twelve of Christmas.
+    final inPacks = <SettingDef>[
+      ...settings,
+      ...catPlaces,
+      ...christmasSettings,
+    ];
+    expect(inPacks, hasLength(31));
     // Fewer since the evening of 2026-12-02: the new drawings filled most
     // (input/new14); the Frozen Pond lost its bench to the ice rule
     // (GEN-058), and the Ice Rink, which has none, is below.
     const waitingForLong = <String>{
-      'Garage', 'Cave', 'Engine', 'Hay Loft', 'Frozen Pond', //
+      'Garage', 'Cave', 'Engine', 'Hay Loft', 'Frozen Pond', 'Open Ice', //
     };
     var areas = 0;
     for (final s in inPacks) {
+      // One code each, and with the awaited ones (GEN-064) 36 at most.
       expect(
-        s.kinds.length,
-        s.id == 'home' || s.id == 'hotel' || s.christmas && s.id != 'stable'
-            ? greaterThan(26)
-            : lessThanOrEqualTo(26),
+        s.kinds.length + s.awaited.length,
+        lessThanOrEqualTo(36),
         reason: s.id,
       );
       for (final a in s.areas) {
@@ -710,14 +738,14 @@ solution A=1:4:1 C=1:2:4 V=1:3:2
         // Nothing long stands on the ice of the rink (GEN-058).
         expect(
           long.length,
-          a.name == 'Ice Rink'
+          a.name == 'Ice Rink' || a.name == 'Skating Rink'
               ? isZero
               : greaterThanOrEqualTo(waitingForLong.contains(a.name) ? 1 : 3),
           reason: '${s.id} ${a.name}',
         );
       }
     }
-    expect(areas, 102);
+    expect(areas, 199);
     // What the plan marks as a landmark stands once in an area (GEN-045).
     for (final name in <String>[
       'piano', 'pool table', 'bathtub', 'blackboard', 'wagon', 'footbridge',
@@ -796,7 +824,7 @@ kind r sit rug
 grid Cabin 4 4
 $rows
 person A Santa m
-victim V Star f
+silent V Star f
 clue A is in P
 solution A=1:1:1 V=1:2:3
 ''';
@@ -856,7 +884,7 @@ solution A=1:1:1 V=1:2:3
         if (scene == null) continue;
         expect(scene.check(scene.solution!), isNull, reason: 'seed $seed');
         expect(scene.people.length, cfg.people);
-        expect(scene.people.where((Person p) => p.isVictim), hasLength(1));
+        expect(scene.people.where((Person p) => p.isSilent), hasLength(1));
         expect(
           scene.people.map((Person p) => p.id).toSet(),
           hasLength(cfg.people),
@@ -949,22 +977,22 @@ solution A=1:1:1 V=1:2:3
       expect(easy.every((Candidate x) => x.clue is Is), isTrue);
     });
 
-    test('GEN-021 no statement names the victim or the victim area', () {
+    test('GEN-021 no statement names the silent piece or its area', () {
       for (var seed = 0; seed < 12; seed++) {
         final s = scene(Tier.expert, seed * 7, traits: true);
         final pos = s.solution!;
-        final victimArea = s.cells[pos[s.victim]].area;
+        final silentArea = s.cells[pos[s.silent]].area;
         for (final x in listCandidates(s, pos, Tier.expert)) {
           final clue = x.clue;
-          expect(clue.subject, isNot(s.victim));
-          if (clue is Rel) expect(clue.other, isNot(s.victim));
-          if (clue is AloneWith) expect(clue.others, isNot(contains(s.victim)));
+          expect(clue.subject, isNot(s.silent));
+          if (clue is Rel) expect(clue.other, isNot(s.silent));
+          if (clue is AloneWith) expect(clue.others, isNot(contains(s.silent)));
           if (clue is Alone || clue is AloneWith || clue is Others) {
-            expect(s.cells[pos[clue.subject!]].area, isNot(victimArea));
+            expect(s.cells[pos[clue.subject!]].area, isNot(silentArea));
           }
           if (clue is More) {
-            expect(clue.more, isNot(victimArea));
-            expect(clue.fewer, isNot(victimArea));
+            expect(clue.more, isNot(silentArea));
+            expect(clue.fewer, isNot(silentArea));
           }
         }
       }

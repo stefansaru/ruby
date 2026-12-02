@@ -19,6 +19,8 @@ import 'package:ruby/services/store.dart';
 import 'package:ruby/widgets/case_grid.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
+import '../support/doors.dart';
+
 void main() {
   setUp(() => Progress.init(MemoryStore()));
 
@@ -251,6 +253,7 @@ void main() {
     };
     await tester.pumpWidget(const app.DetectiveSudokuApp());
     await tester.pumpAndSettle();
+    await openDoor(tester, Mode.detective);
     // The lessons are the first tab; the cases start on the second.
     await tester.tap(find.text('Very easy'));
     await tester.pumpAndSettle();
@@ -328,7 +331,9 @@ void main() {
     expect(given, RandomCases.givenUp);
   });
 
-  testWidgets('the app starts from what the device has saved', (tester) async {
+  testWidgets('APP-UX-017 the app starts from what the device has saved', (
+    tester,
+  ) async {
     final first = readHeader(casePacks['tutorial']!.first);
     SharedPreferences.setMockInitialValues(<String, Object>{
       'solved': first.id,
@@ -339,22 +344,33 @@ void main() {
     // second isolate runs: test/services/ready_cases_test.dart.
     ReadyCases.reset();
     await tester.pumpAndSettle();
-    await tester.tap(find.text('Very easy'));
-    await tester.pumpAndSettle();
-    expect(find.text('Detective Sudoku'), findsOneWidget);
-    expect(Progress.solved.value, <String>{first.id});
-    expect(Progress.mode.value, Mode.cat);
-    expect(find.byIcon(Icons.check_circle), findsOneWidget);
+    // The main page, whatever mode was saved (APP-UX-017); the tick of
+    // before, saved without a mode, is behind both everyday doors.
+    expect(find.text(words.appTitle), findsOneWidget);
+    expect(Progress.mode.value, Mode.detective);
+    for (final mode in <Mode>[Mode.cat, Mode.detective]) {
+      await openDoor(tester, mode);
+      await tester.tap(find.text('Very easy'));
+      await tester.pumpAndSettle();
+      expect(Progress.solved.value, <String>{first.id});
+      // Since 2026-12-02 the Cats door has cases of its own (GEN-061): the
+      // old tick names a Detective case, so only that list shows it.
+      expect(
+        find.byIcon(Icons.check_circle),
+        mode == Mode.detective ? findsOneWidget : findsNothing,
+      );
+      await tester.pageBack();
+      await tester.pumpAndSettle();
+    }
 
-    // What is done now is written back to the device.
+    // What is done now is written back to the device, in its mode.
     final store = await app.openStore();
     expect(store, isA<PrefsStore>());
-    await store.write('mode', 'detective');
-    expect(store.read('mode'), 'detective');
     Progress.markSolved('tutorial-002');
     await tester.pump();
     final prefs = await SharedPreferences.getInstance();
-    expect(prefs.getString('solved'), contains('tutorial-002'));
+    expect(prefs.getString('solved.detective'), contains('tutorial-002'));
+    expect(prefs.getString('solved.cat'), isNot(contains('tutorial-002')));
   });
 
   test(
@@ -389,8 +405,10 @@ void main() {
     Progress.setMode(Mode.cat);
     Progress.setExtrasShown('easy-001', <int>[1]);
     await Future<void>.delayed(Duration.zero);
-    expect(Progress.solved.value, <String>{'easy-001'});
     expect(Progress.mode.value, Mode.cat);
+    expect(Progress.solved.value, isEmpty);
+    Progress.setMode(Mode.detective);
+    expect(Progress.solved.value, <String>{'easy-001'});
   });
 
   test('saved numbers that make no sense are read as nothing opened', () {

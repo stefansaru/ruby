@@ -30,6 +30,33 @@ void main() {
     }
   });
 
+  // The Cats pack (GEN-061), level by level, held to the same check.
+  final catSlots = catCampaign();
+  test('GEN-061 there is a Cats case for every slot, stored as written', () {
+    expect(catPackCases, hasLength(catSlots.length));
+    for (var i = 0; i < catPackCases.length; i++) {
+      final c = parseCase(catPackCases[i]);
+      expect(c.id, catSlots[i].id);
+      expect(c.setting, catSlots[i].setting);
+      expect(c.people.length, catSlots[i].people);
+      expect(writeCase(c), catPackCases[i]);
+    }
+  });
+  for (final tier in Tier.values) {
+    test('GEN-061 GEN-062 GEN-063 every Cats ${tier.name} case passes the '
+        'honest check', () {
+      final pack = catPacks[tier.name]!;
+      expect(pack, hasLength(100));
+      for (var i = 0; i < pack.length; i++) {
+        expect(
+          checkShipped(pack[i], tier),
+          isNull,
+          reason: 'cat ${tier.name} #${i + 1}',
+        );
+      }
+    });
+  }
+
   for (final tier in Tier.values) {
     final pack = casePacks[tier.name]!;
 
@@ -72,25 +99,18 @@ void main() {
             expect(s, isNot(contains('  ')));
             expect(s.toLowerCase(), isNot(matches(compass)));
           }
-          // A case is about a victim or, in its turn, about a thing.
-          expect(
-            describeVictim(c),
-            contains(
-              findOf(c).key == 'victim'
-                  ? 'alone with the murderer'
-                  : 'person is in its area',
-            ),
-          );
+          // A case is about a thing, in its turn (GEN-059).
+          expect(describeSilent(c), contains('person is in its area'));
         }
       },
     );
 
-    test('GEN-021 no ${tier.name} statement mentions the victim', () {
+    test('GEN-021 no ${tier.name} statement mentions the silent piece', () {
       for (final text in pack) {
         final c = parseCase(text);
         for (final clue in c.clues) {
-          if (clue is Rel) expect(clue.other, isNot(c.victim));
-          if (clue is AloneWith) expect(clue.others, isNot(contains(c.victim)));
+          if (clue is Rel) expect(clue.other, isNot(c.silent));
+          if (clue is AloneWith) expect(clue.others, isNot(contains(c.silent)));
         }
       }
     });

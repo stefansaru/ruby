@@ -138,12 +138,12 @@ void main() {
       final c = parseCase(text);
       for (final mode in Mode.values) {
         if (mode == Mode.christmas) continue;
-        final spans = linkedVictim(c, mode);
+        final spans = linkedSilent(c, mode);
         expect(
           spans.map((ClueSpan s) => s.text).join(),
-          describeVictim(c, mode).replaceAll('**', ''),
+          describeSilent(c, mode).replaceAll('**', ''),
         );
-        expect(describeVictim(c, mode), isNot(contains('[[')));
+        expect(describeSilent(c, mode), isNot(contains('[[')));
       }
     }
   });

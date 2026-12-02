@@ -69,7 +69,8 @@
 ///   case              sprawa
 ///   rule              zasada
 ///   false, a lie      fałszywe (To fałsz: ...), kłamstwo
-///   victim, murderer  ofiara, morderca / morderczyni
+///   thief, stolen     złodziej / złodziejka, skradziony (2026-12-02, the
+///                     ruby round; agent's draft, TODO 142)
 ///   person, people    osoba, osoby, osób
 ///   man, woman        mężczyzna, kobieta
 ///   cat(s)            kot, koty, kotów; male and female: samiec, samica

@@ -84,7 +84,7 @@ void main() {
             ]
           : <int>[
               for (var q = 0; q < c.people.length; q++)
-                if (q != c.victim) q,
+                if (q != c.silent) q,
             ];
       for (final p in order.take(k)) {
         final card = find.byKey(ValueKey<String>('person-${c.people[p].id}'));

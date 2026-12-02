@@ -52,8 +52,9 @@
 ///   hint              indice
 ///   case              enquête
 ///   rule              règle
-///   victim            victime
-///   murderer          meurtrier, meurtrière
+///   what was stolen   ce qui a été volé (since 2026-12-02: no crime
+///                     of violence, GEN-059; draft, TODO 142)
+///   thief             voleur, voleuse
 ///   person, people    personne, personnes
 ///   man, woman        homme, femme
 ///   cat(s)            chat(s); a male cat "mâle", a female cat "femelle"

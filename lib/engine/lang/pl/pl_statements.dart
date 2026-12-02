@@ -191,7 +191,7 @@ mixin PlStatements on WordingBase, PlNames {
     final counting = thing == null
         ? ''
         : 'Licząc ${thing.acc} jak ${one.oneAcc}, ';
-    String named(int p, Case kase) => thing != null && p == c.victim
+    String named(int p, Case kase) => thing != null && p == c.silent
         ? '**${thing.of(kase)}**'
         : '**${personIn(c.people[p], kase)}**';
     final s = clue.subject;
@@ -261,7 +261,7 @@ mixin PlStatements on WordingBase, PlNames {
             ? '$wasCap $alone w swoim ${term('area', 'obszarze')}.'
             : '$wasCap $alone w swoim ${term('area', 'obszarze')}; ${thing.gen} tam nie było.';
       case AloneWith(:final List<int> others):
-        final gone = thing == null || others.contains(c.victim)
+        final gone = thing == null || others.contains(c.silent)
             ? '.'
             : '; ${thing.gen} tam nie było.';
         final company = <String>[

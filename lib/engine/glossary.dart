@@ -54,12 +54,12 @@ class Term {
 
 const String _people2 = '''
 person A Anna f
-victim V Vera f''';
+silent V Vera f''';
 
 const String _people3 = '''
 person A Anna f
 person B Ben m
-victim V Vera f''';
+silent V Vera f''';
 
 const String _oneArea = '''
 area K Kitchen
@@ -662,5 +662,10 @@ List<ClueSpan> linkedClue(
 
 /// The line on the card of the silent piece, cut into pieces, its words
 /// linked: "Exactly one person is in its **area**." (owner, 2026-12-02).
+List<ClueSpan> linkedSilent(CaseDef c, [Mode mode = Mode.detective]) =>
+    spansOf(words.silentLine(c, mode));
+
+/// TRANSITION (2026-12-02): the old name of [linkedSilent]; removed when no
+/// widget calls it.
 List<ClueSpan> linkedVictim(CaseDef c, [Mode mode = Mode.detective]) =>
-    spansOf(words.victimLine(c, mode));
+    linkedSilent(c, mode);

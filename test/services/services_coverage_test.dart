@@ -72,7 +72,7 @@ void main() {
         forms,
         startsWith('# Every form of every statement: Spanish (es)'),
       );
-      expect(forms, contains('## Told as: detective, a victim'));
+      expect(forms, contains('## Told as: detective, a ruby'));
       expect(
         RegExp('^  es: ', multiLine: true).allMatches(forms).length,
         greaterThan(50),

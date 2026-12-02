@@ -221,7 +221,7 @@ void main() {
     final (pack, index, c) = _caseWith((CaseDef c) {
       if (c.liar || c.people.length < 5) return false;
       for (var q = 1; q < c.people.length; q++) {
-        if (c.people[q].isVictim) continue;
+        if (c.people[q].isSilent) continue;
         for (final x in c.cells) {
           if (!c.canOccupy(x.index) || c.solution!.contains(x.index)) continue;
           final s = CaseSession(c)..place(q, x.index);

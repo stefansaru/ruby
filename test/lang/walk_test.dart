@@ -15,6 +15,7 @@ import 'package:ruby/screens/app_menu.dart';
 import 'package:ruby/services/progress.dart';
 import 'package:ruby/services/store.dart';
 
+import '../support/doors.dart';
 import '../support/languages.dart';
 import '../support/marked_wording.dart';
 import '../support/walk.dart';
@@ -78,6 +79,9 @@ void main() {
           ...inEnglish!.material,
           for (final l in Language.values) l.ownName,
           for (final m in christmasCast) m.name,
+          // The game's name is a name (a working one, TODO 49), on the bar
+          // of the main page since 2026-12-02 (APP-UX-017).
+          w.appTitle,
         };
         seen.texts.forEach((String where, Set<String> texts) {
           final english = inEnglish!.texts[where] ?? const <String>{};
@@ -105,6 +109,7 @@ void main() {
   ) async {
     await tester.pumpWidget(const DetectiveSudokuApp());
     await tester.pumpAndSettle();
+    await openDoor(tester, Progress.mode.value);
     expect(find.text('Tutorial'), findsOneWidget);
     await tester.tap(find.byType(AppMenu));
     await tester.pumpAndSettle();

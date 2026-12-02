@@ -43,8 +43,9 @@
 ///   hint                   dica                      pista
 ///   case                   caso                      caso
 ///   rule                   regra                     regra
-///   victim                 vítima                    vítima
-///   murderer               assassino, assassina      assassino, assassina
+///   what was stolen        o que foi roubado         o que foi roubado
+///   thief                  ladrão, ladra             ladrão, ladra
+///   took (the ruby)        pegou                     levou
 ///   person, people         pessoa, pessoas           pessoa, pessoas
 ///   cat(s)                 gato(s), gata             gato(s), gata
 ///   counted among cats     animal, macho, fêmea      animal, macho, fêmea
@@ -58,6 +59,10 @@
 ///   his / her (row, area)  ... dele / ... dela       na sua ...
 ///   their own (a group)    na própria ...            na própria ...
 ///   a person's name        Cora, de Cora             a Cora, da Cora
+///
+/// The story without a victim (2026-12-02, GEN-059: a thing is stolen and
+/// the one person in its area is the thief, "o ladrão") is an agent draft
+/// that no native speaker has read (TODO 142).
 ///
 /// The files:
 ///

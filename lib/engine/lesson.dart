@@ -306,9 +306,11 @@ final RegExp _placeholder = RegExp(r'\{([A-Za-z]+)(?::([A-Za-z0-9_:]+))?\}');
 ///
 /// [raw] is the English source (tool/write_lessons.py); the wording gives
 /// its own text for it, then the placeholders are filled. `{A}` is the
-/// name of the first suspect, `{B}` of the second; `{V}` is "the victim",
+/// name of the first suspect, `{B}` of the second; `{V}` is "the ruby",
 /// "the mouse" or "the star" (`{TheV}` at the start of a sentence);
-/// `{culprit}` is who the case is looking for; `{one}`, `{ones}` and
+/// `{culprit}` is who the case is looking for ("the thief", "the cat that
+/// found the mouse"; the key keeps its name, its words changed on
+/// 2026-12-02, GEN-059); `{one}`, `{ones}` and
 /// `{Ones}` are "person", "people" and "People", or cats. A language whose
 /// words change with their place in the sentence asks for a form:
 /// `{V:acc}`, `{A:gen}`; what the forms are called is that language's own
@@ -345,7 +347,9 @@ List<String> lessonProblems(Lesson lesson) {
   if (!isLessonId(c.id)) wrong.add('the id ${c.id} is not a lesson id');
   final answer = c.solution;
   if (answer == null) return <String>['no certified solution'];
-  if (c.victim != c.people.length - 1) wrong.add('the victim is not last');
+  if (c.silent != c.people.length - 1) {
+    wrong.add('the silent piece is not last');
+  }
   final found = solveExact(c);
   if (found.length != 1) wrong.add('${found.length} solutions, not one');
   if (!solveLogic(c).solved) wrong.add('not solved by logic');

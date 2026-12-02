@@ -53,7 +53,8 @@ needs no new technique.
 When the people exactly fill the grids (always true for generated cases), every row of a
 grid that has no more rows than columns must hold a person, and every column of a grid that
 has no more columns than rows must too. On a square grid that is every row and every column;
-on a 6 by 8 grid it is the six rows only. The technique "last in line" uses these lines.
+on a 6 by 8 grid it is the six rows only. The techniques "last in line" and "one free
+square" (since 2026-12-02) use these lines.
 
 ## The techniques, easiest first
 
@@ -88,7 +89,51 @@ been ruled out of the other two. Cora is in column 1.
 
 *Hint.* "Someone has to be in column 1, and only Cora still can be."
 
-### 4. Intersection (weight 3)
+### 4. One free square (weight 2)
+
+Added 2026-12-02 by the owner's ruling ("a row or column with only one free square:
+someone stands there, so the rest of that square's row (or column) is empty", at the
+level of last in line; `output/ruby_story/decisions_2026-12-02.md`, section "Lessons on
+the techniques", from input/problem38-39). *Why:* it is how a person reads a nearly
+full line, and until that day the solver found it only through "what if", which made
+such cases look harder than they are.
+
+A row or column that must hold someone has only **one free square** left: one square
+that some person can still be on. Somebody stands there, even before you know who, so
+nobody else can be in that square's row (when the line is a column) or column (when the
+line is a row). No one is placed by the step.
+
+*Sound for anybody.* Whoever stands on the square, every other person is somewhere
+else and cannot share its row or column, and the one who stands there is on that square,
+not elsewhere in its row or column. So the step holds when several people can still take
+the square, and when the one who takes it is the silent piece waiting to be placed last
+(GEN-031: the step places nobody). When only one person can still take the square, "last
+in line" (3) comes first and keeps them there; a suspect is then placed by "single", while
+the waiting silent piece is not, and this step is what empties the square's row or column
+(before 2026-12-02 only "what if" did that from the empty board). The exact solver checks
+it on every pack case and lesson, with correct placements and with statements left out
+(`test/engine/one_free_square_test.dart`).
+
+*What it changed (measured 2026-12-02 on the packs made 2026-12-01, before they were made
+again).* Of 1200 pack cases, 262 use it (327 steps; none in tutorial or easy, as those
+tiers stop at "single"); what-if uses fall from 611 to 571; 15 cases get an easier hardest
+technique, 14 of them out of their tier's range (12 expert cases now need only counting,
+one expert and one hard case only pair). The packs are made again with it
+(DATA, same round).
+
+*Example.* Column 1 has four squares. A shelf blocks one, and everyone has been ruled
+out of two others; only column 1, row 2 is free, and both Anna and Ben could still be
+there. Somebody stands on column 1, row 2, so nobody else is in row 2.
+
+*Hint (the owner's sentence, 2026-12-02).* "**Column 1** has one free square left, so
+someone stands on **column 1, row 2**, and nobody else can be in **row 2**." The walk
+lights the line, the line across it and the square. It rests on every person being
+ruled out of every other square of the line (`hint_support.dart`, GEN-052).
+
+The solver records the line in `LogicStep.line`, the square in `LogicStep.square` and
+the line across in `LogicStep.lines`.
+
+### 5. Intersection (weight 3)
 
 Take the squares still open for one person. Any square that shares a row or column with
 *every one* of them cannot hold anybody else: wherever that person ends up, it is blocked.
@@ -108,7 +153,7 @@ nobody else can be on those squares." and lights those squares. *Why:* "is in on
 was said of two squares that only crossed, and the player could not see which line. The
 solver records the line in `LogicStep.line` when there is one.
 
-### 5. Pair (weight 3)
+### 6. Pair (weight 3)
 
 A clue links two people. A square is ruled out for one of them when the other has no square
 left that goes with it (and does not share its row or column).
@@ -119,7 +164,7 @@ row 1 or 2. And since someone must be above Eli, Eli is not in row 1.
 *Hint.* "Look at Dana's statement about Eli: Dana in column 4, row 4 would leave Eli
 nowhere to stand."
 
-### 6. Subset (weight 4)
+### 7. Subset (weight 4)
 
 Two (or three) people whose open squares all lie in the same two (three) rows of one grid
 take those rows between them; nobody else can be in them. The same for columns.
@@ -129,7 +174,7 @@ take those rows between them; nobody else can be in them. The same for columns.
 
 *Hint.* "Anna and Ben share columns 1 and 2 between them. Nobody else fits there."
 
-### 7. Counting (weight 5)
+### 8. Counting (weight 5)
 
 For a count ("exactly 2 people were on a chair"): once enough people certainly qualify,
 nobody else can; once only just enough people still could, they all must.
@@ -145,7 +190,7 @@ victim is not in the Hall.
 *Hint.* "The victim was alone with one person. The Hall already holds two, so the victim
 was not there."
 
-### 8. What if (weight 8)
+### 9. What if (weight 8)
 
 Suppose a person is on one of their last two or three squares and follow the techniques
 above. If that ends in a contradiction, the square is ruled out.
@@ -155,7 +200,7 @@ have to be in column 6, which would leave nobody for row 6. So Gus is in column 
 
 *Hint.* "Try Gus in column 3, row 4 and see what happens to row 6."
 
-### 9. Liar split (weight 10)
+### 10. Liar split (weight 10)
 
 Only in a case with the rule "exactly one statement is false". Take each statement in turn,
 suppose it is the false one (and all the others true), and solve. The case is solved by
@@ -172,7 +217,7 @@ A case belongs to the tier whose range contains the hardest technique it needed 
 |---|---|
 | tutorial ("Very easy") | clue and single |
 | easy | clue and single |
-| normal | last in line and pair |
+| normal | last in line and pair (one free square, added 2026-12-02, lies in this range) |
 | hard | subset and counting |
 | expert | what if and liar split |
 | huge ("Very hard") | subset and liar split (owner, 2026-11-27: the tier about size, grids of 10 to 12; `docs/Levels.md` section 3) |
@@ -193,7 +238,8 @@ game then names the wrong piece, says why (`WrongReason`: one of its own stateme
 with somebody placed right, or the steps of the walk) and asks for it to be taken off
 (`lib/engine/hint_story.dart`). The step record exists today
 (`LogicStep`: technique, person, clue index, square placed, the row or column of a
-"last in line" step (`line`), squares ruled out). Since 2026-11-25 `LogicResult` also has
+"last in line" or "one free square" step (`line`), the free square of the latter
+(`square`, 2026-12-02), squares ruled out). Since 2026-11-25 `LogicResult` also has
 `lie`, the index of the false statement in a solved liar case.
 `dart run tool/show_case.dart <tier> <n> --answer` prints the steps of any shipped case. A
 hint exists (`CaseSession.hint`, and since 2026-12-01 `hintWalk`, which tells it on the
@@ -207,7 +253,7 @@ columns; their squares were renamed to the game's "column 2, row 3" on 2026-12-0
 ## Limits, stated honestly
 
 - **What-if is bounded.** It is tried only on people with two or three squares left, and
-  the consequences are followed with techniques 1 to 7 only (no what-if inside a what-if).
+  the consequences are followed with techniques 1 to 8 only (no what-if inside a what-if).
   A case that needs deeper trial and error is rejected by the generator, not shipped.
 - **Clues without a technique of their own** ("more people in A than in B", and in liar
   cases the opposite of a company or general clue) are handled by a bounded search: a square

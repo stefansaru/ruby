@@ -51,6 +51,22 @@ void main() {
     stdout.writeln('  christmas #${i + 1}: $wrong');
   }
   stdout.writeln('christmas: ${christmasPackCases.length} cases');
+  // The Cats pack (GEN-061), each case held to its slot's level.
+  final catSlots = catCampaign();
+  if (catSlots.length != catPackCases.length) {
+    bad++;
+    stdout.writeln(
+      '  cat: ${catPackCases.length} cases, ${catSlots.length} slots',
+    );
+  }
+  for (var i = 0; i < catPackCases.length && i < catSlots.length; i++) {
+    total++;
+    final wrong = checkShipped(catPackCases[i], catSlots[i].tier);
+    if (wrong == null) continue;
+    bad++;
+    stdout.writeln('  cat #${i + 1}: $wrong');
+  }
+  stdout.writeln('cat: ${catPackCases.length} cases');
   // The tutorial lessons: sound cases whose walkthrough steps fit them.
   for (var i = 0; i < lessons.length; i++) {
     total++;

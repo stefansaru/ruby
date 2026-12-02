@@ -1,55 +1,148 @@
 import 'package:flutter/material.dart';
 
-import '../data/cases.dart';
 import '../engine/case_text.dart';
 import '../engine/lesson.dart';
 import '../engine/tier.dart';
 import '../engine/wording.dart';
 import '../lessons/telling.dart';
+import '../services/packs.dart';
 import '../services/progress.dart';
 import '../services/random_case.dart';
 import '../services/ready_cases.dart';
 import '../services/sounds.dart';
 import '../theme/mode_look.dart';
+import '../widgets/art.dart';
+import '../widgets/mode_door.dart';
 import '../widgets/ui_art.dart';
 import 'app_menu.dart';
+import 'app_theme.dart';
 import 'case_screen.dart';
 
-/// The packs, easiest first, and the cases inside each.
-class HomeScreen extends StatefulWidget {
+/// The main page (APP-UX-017; owner, 2026-12-02: "3 big doors"): the
+/// game's name, the menu, and a door for each mode, Detective, Cats and
+/// Christmas, each in its own look. A door opens its mode's list. The page
+/// itself wears the Detective look, the kit as it is: it is no mode's.
+class HomeScreen extends StatelessWidget {
   const HomeScreen({super.key});
 
+  /// The doors, top to bottom.
+  static const List<Mode> doors = <Mode>[
+    Mode.detective,
+    Mode.cat,
+    Mode.christmas,
+  ];
+
+  /// The heads on each door, by the name of their drawing: a few of the
+  /// cast the mode's cases are told with, never a find (APP-UX-015).
+  static const Map<Mode, List<String>> doorHeads = <Mode, List<String>>{
+    Mode.detective: <String>[
+      'people_heads/anna',
+      'people_heads/ben',
+      'people_heads/cora',
+    ],
+    Mode.cat: <String>[
+      'cats_heads/woman_01',
+      'cats_heads/man_03',
+      'cats_heads/woman_06',
+    ],
+    Mode.christmas: <String>[
+      'christmas_heads/santa',
+      'christmas_heads/mrs_claus',
+      'christmas_heads/dasher',
+    ],
+  };
+
+  /// Goes through the door of [mode]: its list, its ticks, its look.
+  static Future<void> open(BuildContext context, Mode mode) {
+    Progress.setMode(mode);
+    Sounds.play(effectOfMode(mode));
+    return Navigator.of(context).push(
+      MaterialPageRoute<void>(builder: (_) => ModeListScreen(mode: mode)),
+    );
+  }
+
   @override
-  State<HomeScreen> createState() => _HomeScreenState();
+  Widget build(BuildContext context) => ListenableBuilder(
+    // Said again when the language changes; drawn again when the art
+    // arrives (the looks know which ornaments are drawn).
+    listenable: Listenable.merge(<Listenable>[Progress.language, Art.loaded]),
+    builder: (context, _) {
+      final art = Art.loaded.value;
+      return Theme(
+        data: themeFor(lookFor(Mode.detective, art)),
+        child: Builder(
+          builder: (context) => PaperBackground(
+            child: Scaffold(
+              backgroundColor: Colors.transparent,
+              appBar: PixelAppBar(
+                look: ModeLook.of(context),
+                title: Text(words.appTitle),
+                actions: const <Widget>[AppMenu(story: Mode.detective)],
+              ),
+              body: SafeArea(
+                child: Padding(
+                  padding: const EdgeInsets.fromLTRB(16, 8, 16, 12),
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.stretch,
+                    children: <Widget>[
+                      for (final mode in doors)
+                        Expanded(
+                          child: Padding(
+                            padding: const EdgeInsets.symmetric(vertical: 7),
+                            child: Theme(
+                              data: themeFor(lookFor(mode, art)),
+                              child: ModeDoor(
+                                key: ValueKey<String>('door-${mode.name}'),
+                                label: words.modeLabel(mode),
+                                heads: doorHeads[mode]!,
+                                onPressed: () => open(context, mode),
+                              ),
+                            ),
+                          ),
+                        ),
+                    ],
+                  ),
+                ),
+              ),
+            ),
+          ),
+        ),
+      );
+    },
+  );
 }
 
-class _HomeScreenState extends State<HomeScreen> {
-  /// The tiers that have a pack, easiest first.
-  final List<Tier> tiers = <Tier>[
-    for (final tier in Tier.values)
-      if (casePacks.containsKey(tier.name)) tier,
-  ];
+/// The list behind one door (APP-UX-017): the Tutorial tab and the levels
+/// of [mode], easiest first, and the cases inside each, in [mode]'s look.
+class ModeListScreen extends StatefulWidget {
+  const ModeListScreen({required this.mode, super.key});
 
-  /// The levels of the Christmas pack, easiest first.
-  final List<Tier> christmasTiers = <Tier>[
-    for (final tier in Tier.values)
-      if (christmasPacks[tier.name]?.isNotEmpty ?? false) tier,
-  ];
+  final Mode mode;
+
+  @override
+  State<ModeListScreen> createState() => _ModeListScreenState();
+}
+
+class _ModeListScreenState extends State<ModeListScreen> {
+  Mode get mode => widget.mode;
+
+  /// The levels that have cases, easiest first.
+  late final List<Tier> tiers = tiersOf(mode);
 
   /// The tier a random case is being made for.
   Tier? making;
 
-  Future<void> _makeRandom(Tier tier, {required bool christmas}) async {
+  Future<void> _makeRandom(Tier tier) async {
     if (making != null) return;
     Sounds.play(Sfx.randomStart);
     // Made ahead while the player played (APP-GAM-018): opened at once,
     // without the line that says a case is being made.
-    var text = ReadyCases.take(tier, christmas: christmas);
+    var text = ReadyCases.take(tier, mode: mode);
     var given = false;
     if (text == null) {
       setState(() => making = tier);
       try {
-        text = await ReadyCases.make(tier, christmas: christmas);
+        text = await ReadyCases.make(tier, mode: mode);
       } on Object catch (e) {
         debugPrint('no random case: $e');
         given = e is StateError && e.message == RandomCases.givenUp;
@@ -71,7 +164,7 @@ class _HomeScreenState extends State<HomeScreen> {
         builder: (_) => CaseScreen(
           pack: <String>[made],
           index: 0,
-          random: (tier: tier, christmas: christmas),
+          random: (tier: tier, mode: mode),
         ),
       ),
     );
@@ -80,86 +173,64 @@ class _HomeScreenState extends State<HomeScreen> {
   @override
   Widget build(BuildContext context) => ListenableBuilder(
     // Everything on this screen is said again when the language changes.
-    listenable: Listenable.merge(<Listenable>[
-      Progress.mode,
-      Progress.language,
-    ]),
-    // Christmas mode has a pack of its own, with fewer levels: the tabs
-    // are built anew when the mode changes between it and the others.
-    builder: (context, _) => Progress.mode.value == Mode.christmas
-        ? _tabs(
-            key: const ValueKey<String>('christmas-tabs'),
-            title: christmasTitleBar,
-            tiers: christmasTiers,
-            packs: christmasPacks,
-            christmas: true,
-          )
-        : _tabs(
-            key: const ValueKey<String>('tier-tabs'),
-            title: words.appTitle,
-            tiers: tiers,
-            packs: casePacks,
-            christmas: false,
-          ),
+    listenable: Listenable.merge(<Listenable>[Progress.language, Art.loaded]),
+    builder: (context, _) {
+      // In the mode's look, whatever the app's theme is at that moment.
+      final look = lookFor(mode, Art.loaded.value);
+      if (ModeLook.of(context) == look) return _tabs(context);
+      return Theme(data: themeFor(look), child: Builder(builder: _tabs));
+    },
   );
 
-  Widget _tabs({
-    required Key key,
-    required String title,
-    required List<Tier> tiers,
-    required Map<String, List<String>> packs,
-    required bool christmas,
-  }) => DefaultTabController(
-    key: key,
-    length: tiers.length + 1,
-    // The lessons come first. Someone who has done them all starts on
-    // the easiest cases instead.
-    initialIndex: _lessonsDone(christmas) ? 1 : 0,
-    // On paper, under the wooden bar and its tabs (APP-UX-012).
-    child: PaperBackground(
-      child: Scaffold(
-        backgroundColor: Colors.transparent,
-        appBar: PixelAppBar(
-          look: ModeLook.of(context),
-          title: Text(title),
-          actions: const <Widget>[AppMenu()],
-          bottom: PixelTabBar(
-            labels: <String>[
-              lessonsLabel,
-              for (final tier in tiers) tierLabel(tier),
+  Widget _tabs(BuildContext context) {
+    final packs = packsFor(mode);
+    return DefaultTabController(
+      length: tiers.length + 1,
+      // The lessons come first. Someone who has done them all starts on
+      // the easiest cases instead.
+      initialIndex: _lessonsDone(mode) ? 1 : 0,
+      // On paper, under the wooden bar and its tabs (APP-UX-012).
+      child: PaperBackground(
+        child: Scaffold(
+          backgroundColor: Colors.transparent,
+          appBar: PixelAppBar(
+            look: ModeLook.of(context),
+            title: Text(words.modeLabel(mode)),
+            actions: <Widget>[AppMenu(story: mode)],
+            bottom: PixelTabBar(
+              labels: <String>[
+                lessonsLabel,
+                for (final tier in tiers) tierLabel(tier),
+              ],
+            ),
+          ),
+          body: TabBarView(
+            children: <Widget>[
+              _LessonList(lessons: lessonsFor(mode), mode: mode),
+              for (final tier in tiers)
+                _PackList(pack: packs[tier.name]!, mode: mode),
             ],
           ),
-        ),
-        body: TabBarView(
-          children: <Widget>[
-            _LessonList(
-              lessons: lessonsFor(
-                christmas ? Mode.christmas : Progress.mode.value,
-              ),
-              mode: christmas ? Mode.christmas : Progress.mode.value,
-            ),
-            for (final tier in tiers) _PackList(pack: packs[tier.name]!),
-          ],
-        ),
-        // Always on screen, under every list (owner, 2026-12-01): it makes a
-        // case of the tab on show; on the Tutorial tab, a very easy one.
-        bottomNavigationBar: Builder(
-          builder: (context) {
-            final tabs = DefaultTabController.of(context);
-            return ListenableBuilder(
-              listenable: tabs,
-              builder: (context, _) => _randomBar(
-                tabs.index == 0 ? Tier.tutorial : tiers[tabs.index - 1],
-                christmas: christmas,
-              ),
-            );
-          },
+          // Always on screen, under every list (owner, 2026-12-01): it
+          // makes a case of the tab on show; on the Tutorial tab, a very
+          // easy one.
+          bottomNavigationBar: Builder(
+            builder: (context) {
+              final tabs = DefaultTabController.of(context);
+              return ListenableBuilder(
+                listenable: tabs,
+                builder: (context, _) => _randomBar(
+                  tabs.index == 0 ? Tier.tutorial : tiers[tabs.index - 1],
+                ),
+              );
+            },
+          ),
         ),
       ),
-    ),
-  );
+    );
+  }
 
-  Widget _randomBar(Tier tier, {required bool christmas}) {
+  Widget _randomBar(Tier tier) {
     final busy = making != null;
     // On the wooden bar, as the bar at the top; without it, as before.
     final onWood = hasPanel(UiArt.panelBar);
@@ -175,9 +246,7 @@ class _HomeScreenState extends State<HomeScreen> {
                 child: PixelButton(
                   key: ValueKey<String>('random-${tier.name}'),
                   tonal: true,
-                  onPressed: busy
-                      ? null
-                      : () => _makeRandom(tier, christmas: christmas),
+                  onPressed: busy ? null : () => _makeRandom(tier),
                   leading: busy
                       ? SizedBox(
                           width: 18,
@@ -241,13 +310,15 @@ Widget _rowNumber(BuildContext context, int n) {
   );
 }
 
-bool _lessonsDone(bool christmas) {
-  final solved = Progress.solved.value;
-  return lessonsFor(christmas ? Mode.christmas : Mode.detective)
+/// Every lesson [mode] shows is ticked: a lesson ticked behind one door
+/// counts behind all (APP-UX-017).
+bool _lessonsDone(Mode mode) {
+  final solved = Progress.solvedIn(mode);
+  return lessonsFor(mode)
       .every((Lesson l) => solved.contains(readHeader(l.text).id));
 }
 
-/// The Tutorial tab: the lessons of the chosen story, in order.
+/// The Tutorial tab: the lessons told in [mode], in order.
 class _LessonList extends StatelessWidget {
   const _LessonList({required this.lessons, required this.mode});
 
@@ -259,59 +330,65 @@ class _LessonList extends StatelessWidget {
   @override
   Widget build(BuildContext context) => ValueListenableBuilder<Set<String>>(
     valueListenable: Progress.solved,
-    builder: (context, solved, _) => ListView.builder(
-      itemCount: lessons.length,
-      itemBuilder: (context, i) {
-        final c = readHeader(lessons[i].text);
-        return ListTile(
-          key: ValueKey<String>(c.id),
-          leading: _rowNumber(context, i + 1),
-          title: Text(words.caseTitle(c.id, c.title)),
-          subtitle: Text(
-            lessonText(lessons[i].teaches, lessonCase(lessons[i], mode), mode),
-          ),
-          trailing: _rowEnd(solved: solved.contains(c.id)),
-          onTap: () => Navigator.of(context).push(
-            MaterialPageRoute<void>(
-              builder: (_) => CaseScreen.lesson(lessons: lessons, index: i),
+    builder: (context, _, _) {
+      final solved = Progress.solvedIn(mode);
+      return ListView.builder(
+        itemCount: lessons.length,
+        itemBuilder: (context, i) {
+          final c = readHeader(lessons[i].text);
+          return ListTile(
+            key: ValueKey<String>(c.id),
+            leading: _rowNumber(context, i + 1),
+            title: Text(words.caseTitle(c.id, c.title)),
+            subtitle: Text(
+              lessonText(lessons[i].teaches, lessonCase(lessons[i], mode), mode),
             ),
-          ),
-        );
-      },
-    ),
+            trailing: _rowEnd(solved: solved.contains(c.id)),
+            onTap: () => Navigator.of(context).push(
+              MaterialPageRoute<void>(
+                builder: (_) => CaseScreen.lesson(lessons: lessons, index: i),
+              ),
+            ),
+          );
+        },
+      );
+    },
   );
 }
 
+/// One level's cases, ticked as solved in [mode].
 class _PackList extends StatelessWidget {
-  const _PackList({required this.pack});
+  const _PackList({required this.pack, required this.mode});
 
   final List<String> pack;
+  final Mode mode;
 
   @override
   Widget build(BuildContext context) => ValueListenableBuilder<Set<String>>(
     valueListenable: Progress.solved,
-    builder: (context, solved, _) => ListView.builder(
-      itemCount: pack.length,
-      itemBuilder: (context, i) {
-        // Only the header is read here; the case is checked when opened.
-        final c = readHeader(pack[i]);
-        final size = c.sizes
-            .map(((int, int) g) => '${g.$1}x${g.$2}')
-            .join(' + ');
-        return ListTile(
-          leading: _rowNumber(context, i + 1),
-          title: Text(words.caseTitle(c.id, c.title)),
-          subtitle: Text(
-            words.packLine(c.setting, size, c.people, Progress.mode.value),
-          ),
-          trailing: _rowEnd(solved: solved.contains(c.id)),
-          onTap: () => Navigator.of(context).push(
-            MaterialPageRoute<void>(
-              builder: (_) => CaseScreen(pack: pack, index: i),
+    builder: (context, _, _) {
+      final solved = Progress.solvedIn(mode);
+      return ListView.builder(
+        itemCount: pack.length,
+        itemBuilder: (context, i) {
+          // Only the header is read here; the case is checked when opened.
+          final c = readHeader(pack[i]);
+          final size = c.sizes
+              .map(((int, int) g) => '${g.$1}x${g.$2}')
+              .join(' + ');
+          return ListTile(
+            leading: _rowNumber(context, i + 1),
+            title: Text(words.caseTitle(c.id, c.title)),
+            subtitle: Text(words.packLine(c.setting, size, c.people, mode)),
+            trailing: _rowEnd(solved: solved.contains(c.id)),
+            onTap: () => Navigator.of(context).push(
+              MaterialPageRoute<void>(
+                builder: (_) => CaseScreen(pack: pack, index: i),
+              ),
             ),
-          ),
-        );
-      },
-    ),
+          );
+        },
+      );
+    },
   );
 }

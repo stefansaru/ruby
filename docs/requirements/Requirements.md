@@ -135,6 +135,7 @@ Criteria* (checkboxes), *Implementation*, *Related Tests*, *Related Requirements
 | [APP-UX-014](app_requirements/ux/APP-UX-014.md) | A Face Is Shown Whole, Without a Disc | UX, Look, Art, Accessibility | 🟡 Built, not judged on a phone |
 | [APP-UX-015](app_requirements/ux/APP-UX-015.md) | Each Mode Has Its Own Look | UX, Look, Art, Modes | 🟡 Built, not judged on a phone |
 | [APP-UX-016](app_requirements/ux/APP-UX-016.md) | An Object With a Back Turns It to the Nearer Wall | UX, Look, Art | 🟡 Built, not judged on a phone |
+| [APP-UX-017](app_requirements/ux/APP-UX-017.md) | Three Doors on the Main Page: Detective, Cats, Christmas | UX, Modes, Navigation, Progression | 🟡 Built, not judged on a phone |
 
 ### App — Purchase
 

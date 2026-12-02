@@ -555,3 +555,15 @@ Not run. APP-GAM-005, APP-GAM-017, APP-UX-008, APP-UX-012, APP-UX-014; pictures 
 | MT-38.7 | Tabs | A farm case (Yard, Pond, House, Orchard, Field, Barn). | Every tab see-through; each name readable on pale and dark floors. |
 | MT-38.8 | Necklace | A case whose find is the necklace: look at its card, place it right, then wrong. | No pale or blotchy ground round the pearls; a thin green, then red edge and the cross. |
 | MT-38.9 | Solved card | Solve a small case in cat mode with the list scrolled to the end. | No statement card sits half hidden under the solved card. |
+
+### MT-39: The three doors (2026-12-02; APP-UX-017)
+
+| Id | What | Steps | Expected |
+|---|---|---|---|
+| MT-39.1 | Main page | Start the app. | "Ruby Detective Sudoku" on the bar, the menu, three big doors: Detective (plain), Cats (paw paper, the peeking cat), Christmas (snow, lights, pale blue paper), each with three heads. |
+| MT-39.2 | A door | Tap each door, then the back arrow. | Its own list in its look: its name on the bar, Tutorial and the levels, the random button; back to the main page. |
+| MT-39.3 | No mode in the menu | Open the menu on the main page, a list and a case. | Heads, Letters, Grid numbers, Sound, Language, Glossary, Licences; no mode. |
+| MT-39.4 | Ticks per door | Solve a Very easy case behind Cats; open the same tab behind Detective. | Ticked behind Cats only. |
+| MT-39.5 | Lessons shared | Solve lesson 1 behind Christmas; open the Tutorial tab of the other doors. | Lesson 1 ticked behind all three. |
+| MT-39.6 | Update keeps progress | Install over the build before the doors, with ticks made. | Lessons, Christmas and everyday ticks are where they were; everyday ticks behind both Detective and Cats. |
+| MT-39.7 | The name | Look at the launcher. | The app is called "Ruby Detective Sudoku" (it may be cut short under the icon). |

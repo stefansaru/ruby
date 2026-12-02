@@ -76,4 +76,12 @@ const Map<String, String> floorOfArea = <String, String>{
 const Map<String, Map<String, String>> placeFloorOfArea =
     <String, Map<String, String>>{
       'camp': <String, String>{'Field': 'grass'},
+      // The places of 2026-12-02 (GEN-061, places spec section 3): Grandma's living room dressed for Christmas, a
+      // playground under snow, the Cat Cafe's stone hall.
+      // London's Bus Stop (waiting) is a plain path; Winter City's is
+      // snowy (christmas.dart).
+      'london': <String, String>{'Bus Stop': 'path'},
+      'grandma': <String, String>{'Living Room': 'festive_carpet'},
+      'winterpark': <String, String>{'Playground': 'snow'},
+      'catcafe': <String, String>{'Hall': 'stone'},
     };

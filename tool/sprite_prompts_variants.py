@@ -310,7 +310,9 @@ def check(p):
     """Every one-square object of the packs has exactly one second variant on
     one sheet, every sheet has eight cells, and every look is written."""
     check_worktop_rooms(p)
-    kinds = one_square_kinds(p)
+    # Not the one-square kinds drawn in both variants on a sheet of their own
+    # (the ball basket, 12.20; the ruby round's cat things, 12.24): p.LONG_NAMES.
+    kinds = {n: s for n, s in one_square_kinds(p).items() if n not in p.LONG_NAMES}
     cells = [n for _, names in VARIANT_SHEETS.values() for n in drawn(names)]
     # The dune and the snow pile: both variants on a sheet of their own
     # (problem 28 and the owner's "Yes, redraw", 2026-12-01).
@@ -324,7 +326,14 @@ def check(p):
     for sheet, (_, names) in VARIANT_SHEETS.items():
         if len(names) != 8:
             problems.append(f"{sheet} has {len(names)} cells, not 8")
+    # The objects of the places that waited (MORE_LOOKS, WAITING_ONE) joined
+    # the packs in the ruby round (2026-12-02) with one drawing: a note, not a
+    # stop, until the owner asks for their second variants (docs/Art.md 12.24).
+    waited = set(p.MORE_LOOKS) | {n for n, _, _ in p.WAITING_ONE}
     for name in sorted(set(kinds) - set(cells)):
+        if name in waited:
+            print(f"note     {name!r} has no second variant yet (a place that waited)")
+            continue
         problems.append(f"{name!r} is a one-square object of the packs with no second variant")
     for name in cells:
         if name not in BOOKSHELF and name not in VARIANTS and name not in redrawn:
@@ -511,7 +520,8 @@ WORKTOP_REFERENCE = (
 # check() holds this list to the data, so that a Kitchen added there is not
 # missed.
 WORKTOP_ROOMS = [("home", "Kitchen"), ("camp", "Kitchen"), ("hotel", "Kitchen"),
-                 ("cabin", "Kitchen"), ("ship", "Galley")]
+                 ("cabin", "Kitchen"), ("ship", "Galley"),
+                 ("grandma", "Kitchen")]  # Grandma's House, the ruby round (12.24)
 
 
 def worktop_sheet():

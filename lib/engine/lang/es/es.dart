@@ -52,7 +52,8 @@
 /// | case | caso | |
 /// | rule | regla | |
 /// | true, false, lie | verdadero / verdad, falso, mentira | |
-/// | victim, murderer | víctima, asesino / asesina | |
+/// | thief, stolen, took | ladrón / ladrona, robado, se llevó | 2026-12-02; DRAFT (TODO 142) |
+/// | what was stolen | lo que se robó | the glossary's word for the find |
 /// | person, people | persona, personas | |
 /// | man, woman | hombre, mujer | cats: macho, hembra; Christmas: chico, chica |
 /// | cat(s) | gato, gatos | no noun where the mouse is counted too |

@@ -2,7 +2,7 @@
 /// [writeCase] writes it back. The format is described in docs/Levels.md.
 ///
 /// A case that parses is well formed: every reference resolves, every area is
-/// one connected piece, there is exactly one victim, and a stated solution
+/// one connected piece, there is exactly one silent piece, and a stated solution
 /// obeys every rule and clue. Nothing malformed can reach the game.
 library;
 
@@ -28,6 +28,12 @@ CaseDef parseCase(String text) => _Parser(text).parse();
 const Set<String> _areaSigns = <String>{'-', '|'};
 const Set<String> _kindSigns = <String>{'-', '.'};
 const Set<String> _personSigns = <String>{'*', '='};
+
+/// The keyword of the silent piece's line (GEN-059), and the keyword it had
+/// until 2026-12-02. TRANSITION: the old one is read until every pack and
+/// lesson is written again with the new one (DATA, LESSONS); then it goes.
+const String _silentWord = 'silent';
+const String _oldSilentWord = 'victim';
 
 class _Parser {
   _Parser(String text) : lines = text.split('\n');
@@ -141,7 +147,8 @@ class _Parser {
           i += rows;
         case 'open':
           openLines.add((lineNo, t));
-        case 'person' || 'victim':
+        case 'person' || _silentWord || _oldSilentWord:
+          final silent = t[0] != 'person';
           if (t.length < 4 || t.length > 5 || t[1].length != 1) {
             fail('${t[0]} <id> <name> m|f [traits]');
           }
@@ -160,6 +167,10 @@ class _Parser {
             fail('two people are called $name');
           }
           final traits = t.length > 4 ? t[4].split(',').toSet() : <String>{};
+          // What the case is about wears nothing (GEN-059).
+          if (silent && traits.isNotEmpty) {
+            fail('what the case is about has no look');
+          }
           for (final trait in traits) {
             // These words already mean something where a trait is named.
             if (trait.isEmpty ||
@@ -174,7 +185,7 @@ class _Parser {
               name: name,
               gender: t[3] == 'm' ? Gender.male : Gender.female,
               traits: traits,
-              isVictim: t[0] == 'victim',
+              isSilent: silent,
             ),
           );
         case 'clue':
@@ -192,16 +203,15 @@ class _Parser {
     if (id.isEmpty) fail('missing "case <id>"');
     if (setting.isEmpty) fail('missing "setting <id>"');
     if (grids.isEmpty) fail('no grid');
-    if (people.where((Person p) => p.isVictim).length != 1) {
-      fail('a case has exactly one victim');
+    if (people.where((Person p) => p.isSilent).length != 1) {
+      fail('a case has exactly one silent piece');
     }
-    if (people.length < 2) fail('a case needs the victim and a suspect');
-    // `?` is the letter of what is lost, and of nothing else: the rules
-    // read it as a thing (Person.isThing).
+    if (people.length < 2) fail('a case needs the silent piece and a suspect');
+    // `?` is the letter of what is lost, and of nothing else.
     for (final p in people) {
-      if (p.isThing != (lost != null && p.isVictim)) {
+      if (p.isLost != (lost != null && p.isSilent)) {
         fail(
-          lost == null || !p.isVictim
+          lost == null || !p.isSilent
               ? 'only what is lost has the letter $lostId'
               : 'what is lost has the letter $lostId',
         );
@@ -216,8 +226,8 @@ class _Parser {
     for (final (int n, List<String> t) in clueLines) {
       lineNo = n;
       final clue = _clue(t);
-      if (clue.subject != null && people[clue.subject!].isVictim) {
-        fail('the victim gives no statement');
+      if (clue.subject != null && people[clue.subject!].isSilent) {
+        fail('the silent piece gives no statement');
       }
       clues.add(clue);
     }
@@ -226,7 +236,7 @@ class _Parser {
       final clue = _clue(t);
       final who = clue.subject;
       if (who == null) fail('an extra statement needs a speaker');
-      if (people[who].isVictim) fail('the victim gives no statement');
+      if (people[who].isSilent) fail('the silent piece gives no statement');
       extras.add(clue);
     }
     List<int>? solution;
@@ -646,7 +656,7 @@ CaseHeader readHeader(String text) {
         final rows = t.length == 3 ? int.tryParse(t[1]) : null;
         final cols = t.length == 3 ? int.tryParse(t[2]) : null;
         if (rows != null && cols != null) sizes.add((rows, cols));
-      case 'person' || 'victim':
+      case 'person' || _silentWord || _oldSilentWord:
         people++;
     }
   }
@@ -771,7 +781,7 @@ String writeCase(CaseDef c) {
   for (final p in c.people) {
     final traits = p.traits.isEmpty ? '' : ' ${p.traits.join(',')}';
     b.writeln(
-      '${p.isVictim ? 'victim' : 'person'} ${p.id} '
+      '${p.isSilent ? _silentWord : 'person'} ${p.id} '
       '${p.name.replaceAll(' ', '_')} '
       '${p.gender == Gender.male ? 'm' : 'f'}$traits',
     );

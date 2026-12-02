@@ -5,6 +5,19 @@ docs describe the present; this one keeps the reasons from being lost.
 
 ## 2026-12-02
 
+### 2026-12-02 night: the ruby round
+
+- Until 2026-12-02 the everyday cases were a murder story (a victim, a murderer, a gun among
+  the finds); since then every case is about a thing stolen and the thief (GEN-059, GEN-060),
+  and the game is called "Ruby Detective Sudoku". The cat and Christmas cases were the
+  everyday cases retold (cats) or four places (Christmas); since then each mode has its own
+  600 cases on 12 places, chosen behind three doors on the main page (APP-UX-017); the
+  menu's mode switch is gone. The solver found "one free square" only by "what if"; it is now
+  its own technique. Lesson 9's old case counted the victim as a man and was replaced.
+- Books: subtitle "Murder mystery logic puzzles" -> "Stolen treasure logic puzzles"; answer
+  line "The murderer is" -> "Who took the ruby?". Store listing draft 2 -> 3, reel scripts
+  draft 1 -> 2.
+
 ### 2026-12-02: books
 
 - KDP Letter dropped (KDP is A4 only, owner's mirror margins); portraits on cards lose the
@@ -858,3 +871,16 @@ progress.
   undo existed the owner ruled, 2026-12-02: "No question, Undo is enough". The card and
   its three words are gone; Start again clears at once and Undo brings the board back
   (APP-GAM-005). The lesson's "Leave the lesson?" stays.
+
+## The mode in the menu (2026-11-26 to 2026-12-02)
+
+- From 2026-11-26 the menu's first three entries chose the mode: Detective mode, Cat
+  mode, Christmas mode, saved under `mode`. From 2026-12-01 the same menu stood in a case,
+  where an entry the case could not be told in was greyed (Christmas over an everyday
+  case; all three in a Christmas case or a lesson), and choosing the cats inside a case
+  told it again at once. Detective and Cats shared one list of ticks (`solved`), so a case
+  solved as cats was ticked as detective too. The owner, 2026-12-02: "we should have the
+  Detective / Cat / Christmas selection from the main menu page. We should therefore not
+  allow the user to change the mode"; "3 big doors". Since then the main page has three
+  doors, the menu no mode, the mode is not saved, and the ticks are kept per mode
+  (APP-UX-017). The list's titles were "Detective Sudoku" and "Christmas cases".

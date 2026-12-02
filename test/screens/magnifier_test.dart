@@ -32,7 +32,7 @@ import '../support/taps.dart';
       if (c.grids.length != 1 || c.grids.first.cols > 5 || c.liar) continue;
       final s = CaseSession(c);
       for (var p = 0; p < c.people.length; p++) {
-        if (p != c.victim) s.place(p, c.solution![p]);
+        if (p != c.silent) s.place(p, c.solution![p]);
       }
       if (s.lastSquare >= 0) return (<String>[text], c);
     }
@@ -76,7 +76,7 @@ Future<void> _place(WidgetTester tester, CaseDef c, int p, int cell) async {
 /// Everybody but the silent one on their square.
 Future<void> _allButLast(WidgetTester tester, CaseDef c) async {
   for (var p = 0; p < c.people.length; p++) {
-    if (p != c.victim) await _place(tester, c, p, c.solution![p]);
+    if (p != c.silent) await _place(tester, c, p, c.solution![p]);
   }
 }
 
@@ -89,7 +89,7 @@ void main() {
       'five seconds without a touch, not before, and a touch takes it away '
       'and starts the wait again', (tester) async {
     final (pack, c) = _case();
-    final last = c.solution![c.victim];
+    final last = c.solution![c.silent];
     await _open(tester, pack);
     // Nothing to show while more than one piece waits, however long.
     await tester.pump(const Duration(seconds: 8));
@@ -145,7 +145,7 @@ void main() {
     // Two suspects on each other's squares, the rest right: one piece
     // waits, but something is wrong.
     for (var p = 0; p < c.people.length; p++) {
-      if (p == c.victim) continue;
+      if (p == c.silent) continue;
       await _place(tester, c, p, answer[p < 2 ? 1 - p : p]);
     }
     await tester.pump(const Duration(seconds: 12));
@@ -158,7 +158,7 @@ void main() {
       'glass: the glass lingers, pops out, and the piece pulses slowly, for '
       'a while and not for ever', (tester) async {
     final (pack, c) = _case();
-    final last = c.solution![c.victim];
+    final last = c.solution![c.silent];
     await _open(tester, pack);
     await _allButLast(tester, c);
     await tester.pump(const Duration(milliseconds: 5100));
@@ -184,7 +184,7 @@ void main() {
     expect(_grid(tester).glass, -1);
     // And the found piece pulses: its size goes up and comes back, once
     // in about 1.6 seconds.
-    expect(_grid(tester).target, c.victim);
+    expect(_grid(tester).target, c.silent);
     expect(_grid(tester).steady, isFalse);
     final pulse = _grid(tester).targetPulse!;
     final seen = <double>[];
@@ -199,7 +199,7 @@ void main() {
     expect(seen.toSet().length, greaterThan(8));
     // It comes to rest by itself: the screen settles.
     await tester.pumpAndSettle();
-    expect(_grid(tester).target, c.victim);
+    expect(_grid(tester).target, c.silent);
     expect(tester.takeException(), isNull);
   });
 
@@ -210,10 +210,10 @@ void main() {
     final (pack, c) = _case();
     await _open(tester, pack);
     await _allButLast(tester, c);
-    await tapSquare(tester, c, c.solution![c.victim]);
+    await tapSquare(tester, c, c.solution![c.silent]);
     await tester.pump();
     expect(_grid(tester).glass, -1);
-    expect(_grid(tester).target, c.victim);
+    expect(_grid(tester).target, c.silent);
     await tester.pump(_second);
     await tester.tap(find.byTooltip('Start again'));
     // Start again clears at once (owner, 2026-12-02; APP-GAM-005).
@@ -227,7 +227,7 @@ void main() {
   testWidgets('APP-GAM-016 with animations off the glass simply appears and '
       'goes, and the found piece has a steady ring, no pulse', (tester) async {
     final (pack, c) = _case();
-    final last = c.solution![c.victim];
+    final last = c.solution![c.silent];
     await _open(tester, pack, reduced: true);
     await _allButLast(tester, c);
     await tester.pump(const Duration(milliseconds: 5100));
@@ -238,7 +238,7 @@ void main() {
     await tester.pump(const Duration(milliseconds: 500));
     await tester.pump();
     expect(_grid(tester).glass, -1);
-    expect(_grid(tester).target, c.victim);
+    expect(_grid(tester).target, c.silent);
     expect(_grid(tester).steady, isTrue);
     expect(_grid(tester).targetPulse!.isAnimating, isFalse);
     await tester.pumpAndSettle();

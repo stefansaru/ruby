@@ -45,9 +45,14 @@ String pieceTitle(CaseDef c, int p, [Mode mode = Mode.detective]) =>
     words.pieceTitle(c, p, mode);
 
 /// The line on the card of the silent piece, without its links
-/// (`linkedVictim` in glossary.dart cuts it with them).
+/// (`linkedSilent` in glossary.dart cuts it with them).
+String describeSilent(CaseDef c, [Mode mode = Mode.detective]) =>
+    stripLinks(words.silentLine(c, mode));
+
+/// TRANSITION (2026-12-02): the old name of [describeSilent]; removed when
+/// no file outside lib/engine calls it.
 String describeVictim(CaseDef c, [Mode mode = Mode.detective]) =>
-    stripLinks(words.victimLine(c, mode));
+    describeSilent(c, mode);
 
 /// The line shown when the case is solved; [pos] is the answer.
 String describeSolved(CaseDef c, List<int> pos, [Mode mode = Mode.detective]) =>

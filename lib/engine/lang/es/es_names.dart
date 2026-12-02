@@ -233,6 +233,14 @@ const Map<String, EsNoun> esObjects = <String, EsNoun>{
   'washer': EsNoun.f('lavadora'),
   'well': EsNoun.m('pozo'),
   'workbench': EsNoun.m('banco de trabajo'),
+  // 2026-12-02, the new places' objects (draft, TODO 142).
+  'barrier': EsNoun.f('barrera'),
+  'basket': EsNoun.f('cesta'),
+  'clock': EsNoun.m('reloj'),
+  'planter': EsNoun.f('jardinera'),
+  'ski lift': EsNoun.m('telesilla'),
+  'ski rack': EsNoun.m('soporte de esquís'),
+  'steps': EsNoun.mp('escalones'),
 };
 
 /// Areas (`NameKind.area`): the label on the tab, with a capital. Every
@@ -440,6 +448,18 @@ const Map<String, EsNoun> esAreas = <String, EsNoun>{
   'Woods': EsNoun.m('Bosque'),
   'Wrapping Room': EsNoun.f('Sala de envolver'),
   'Yard': EsNoun.m('Patio'),
+  // 2026-12-02, the rooms of the new places (draft, TODO 142).
+  'Alley': EsNoun.m('Callejón'),
+  'Back Yard': EsNoun.m('Patio trasero'),
+  'Cafe Room': EsNoun.m('Salón del café'),
+  'Carol Hall': EsNoun.f('Sala de villancicos'),
+  'Fire Escape': EsNoun.f('Escalera de incendios'),
+  'Pine Forest': EsNoun.m('Pinar'),
+  'Reading Nook': EsNoun.m('Rincón de lectura'),
+  'Sledge Hill': EsNoun.f('Cuesta de trineos'),
+  'Snowy Garden': EsNoun.m('Jardín nevado'),
+  'Snowy Lawn': EsNoun.m('Césped nevado'),
+  'Snowy Path': EsNoun.m('Sendero nevado'),
 };
 
 /// Grids (`NameKind.grid`): the label above a grid when a case has two.
@@ -499,6 +519,8 @@ const Map<String, String> esGrids = <String, String>{
   'South Shore': 'Orilla sur',
   'Cabin': 'Cabaña',
   'Yard': 'Patio',
+  'Street': 'Calle',
+  'Roofs': 'Tejados',
 };
 
 /// Places (`NameKind.place`): the id of a setting, as the line under a
@@ -536,6 +558,15 @@ const Map<String, String> esPlaces = <String, String>{
   'wintercity': 'Ciudad invernal',
   'ski': 'Pista de esquí',
   'frozenlake': 'Lago helado',
+  // 2026-12-02, the places of the three modes (draft, TODO 142).
+  'snowtrain': 'Tren de nieve',
+  'winterpark': 'Parque invernal',
+  'school_xmas': 'Escuela en Navidad',
+  'grandma': 'Casa de la abuela',
+  'home_cat': 'Casa',
+  'farm_cat': 'Granja',
+  'catcafe': 'Café de gatos',
+  'rooftops': 'Tejados',
 };
 
 /// What somebody can wear (`NameKind.trait`). No article in Spanish:
@@ -572,16 +603,31 @@ class EsFind {
       '$did ${animal ? '${noun.al} ${noun.word}' : noun.withEl}';
 }
 
-/// The finds of the everyday stories (`NameKind.find`).
+/// The finds of the everyday stories (`NameKind.find`): ten stolen things
+/// and ten finds of the cats (2026-12-02, GEN-059). DRAFT: the new nouns
+/// of 2026-12-02 are an agent's, no native speaker has read them (TODO
+/// 142).
 const Map<String, EsFind> esFinds = <String, EsFind>{
-  'victim': EsFind(EsNoun.f('víctima'), '', ''),
+  'ruby': EsFind(EsNoun.m('rubí'), 'robad', 'se llevó'),
   'wallet': EsFind(EsNoun.f('cartera'), 'robad', 'se llevó'),
-  'gun': EsFind(EsNoun.f('pistola'), 'escondid', 'escondió'),
   'necklace': EsFind(EsNoun.m('collar'), 'robad', 'se llevó'),
+  'crown': EsFind(EsNoun.f('corona'), 'robad', 'se llevó'),
+  'pocket_watch': EsFind(EsNoun.m('reloj de bolsillo'), 'robad', 'se llevó'),
+  'painting': EsFind(EsNoun.m('cuadro'), 'robad', 'se llevó'),
+  'gold_coin': EsFind(EsNoun.f('moneda de oro'), 'robad', 'se llevó'),
+  'diamond_ring': EsFind(EsNoun.m('anillo de diamantes'), 'robad', 'se llevó'),
+  'key': EsFind(EsNoun.f('llave'), 'robad', 'se llevó'),
+  'piggy_bank': EsFind(EsNoun.f('hucha'), 'robad', 'se llevó'),
   'mouse': EsFind(EsNoun.m('ratón'), 'escondid', 'encontró', animal: true),
   'kitten': EsFind(EsNoun.m('gatito'), 'perdid', 'encontró', animal: true),
   'fish': EsFind(EsNoun.m('pescado'), 'escondid', 'encontró'),
   'wool': EsFind(EsNoun.m('ovillo de lana'), 'perdid', 'encontró'),
+  'toy_bird': EsFind(EsNoun.m('pájaro de juguete'), 'escondid', 'encontró'),
+  'collar_bell': EsFind(EsNoun.m('cascabel del collar'), 'perdid', 'encontró'),
+  'feather_toy': EsFind(EsNoun.m('juguete de plumas'), 'escondid', 'encontró'),
+  'treat_bag': EsFind(EsNoun.f('bolsa de premios'), 'escondid', 'encontró'),
+  'sardine_tin': EsFind(EsNoun.f('lata de sardinas'), 'escondid', 'encontró'),
+  'sock': EsFind(EsNoun.m('calcetín'), 'perdid', 'encontró'),
 };
 
 /// What is lost at Christmas (`NameKind.lost`).
@@ -730,7 +776,7 @@ mixin EsNames on WordingBase {
   /// people ("Star"); nobody else's name changes.
   @override
   String personName(Person person) {
-    if (!person.isThing) return person.name;
+    if (!person.isLost) return person.name;
     final key = person.name.toLowerCase().replaceAll(' ', '_');
     final lost = esLost[key];
     return lost == null ? person.name : capital(lost.noun.word);

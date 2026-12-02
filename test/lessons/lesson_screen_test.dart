@@ -1,6 +1,7 @@
 // The owner's rulings of 2026-12-02 on the lessons (APP-GAM-008): one card
 // at the end, the card never over what a step lights, Back asks first, a
-// tap that misses the lit square nudges, and the copy of lessons 9 and 11.
+// tap that misses the lit square nudges, and the copy of lessons 9 and 11
+// (made again in the ruby round, 2026-12-02).
 //
 // Set RUBY_SHOTS to a folder to have the changed steps saved there as PNGs.
 
@@ -346,43 +347,35 @@ void main() {
     });
   }
 
-  test('APP-GAM-008 lesson 9 says the chairs as approved, and lesson 11 '
-      'lights only the square left for Ava (owner, 2026-12-02)', () {
+  test('APP-GAM-008 lesson 9 counts a suspect, never the ruby, and lesson '
+      '11 lights only the square left for Ava (owner, 2026-12-02)', () {
     final nine = lessons[8];
     LessonStep titled(Lesson l, String title) =>
         l.steps.firstWhere((LessonStep s) => s.title == title);
-    expect(
-      titled(nine, 'Two on a chair').text,
-      'Exactly **2** {ones} were on a chair. {A} and {D} cannot reach one. '
-      'Three chairs are left, in the Lobby, the Bar and the Garden; exactly '
-      'two of them were used.',
-    );
-    final lobby = titled(nine, 'Suppose {V} is on the Lobby chair');
+    // The ruby round (2026-12-02, GEN-059): the silent piece is a thing,
+    // never counted as a man; the man with Cora is Dan, a suspect.
+    final other = titled(nine, 'Exactly 1 other {man}');
     final c = lessonCase(nine, Mode.detective);
     expect(
-      lessonText(lobby.text, c),
-      "Then one person shares the Lobby with the victim. Not Anna: Anna's "
-      'statement allows no other man with Anna, and the victim is a man. So '
-      'it would be Cora.',
+      lessonText(other.text, c),
+      'The ruby never counts in a statement about men or women. Ben is in '
+      'the Bar, so the man with Cora in the Garden is Dan.',
     );
-    // The words are literally true: Anna's statement is "no other man in
-    // her area", and the victim is a man.
-    final anna = c.people.indexWhere((Person p) => p.name == 'Anna');
+    final cora = c.people.indexWhere((Person p) => p.name == 'Cora');
     expect(
       c.clues
-          .where((clue) => clue.subject == anna)
+          .where((clue) => clue.subject == cora)
           .map((clue) => describeClue(c, clue)),
-      contains('She had **no** other man in her area.'),
+      contains('She had exactly **1** other man in her area.'),
     );
-    expect(c.people[c.victim].gender, Gender.male);
     // With the cats it reads the same, by their words.
     expect(
-      lessonText(lobby.text, lessonCase(nine, Mode.cat), Mode.cat),
-      contains('no other male with Anna, and the mouse is a male'),
+      lessonText(other.text, lessonCase(nine, Mode.cat), Mode.cat),
+      startsWith('The mouse never counts'),
     );
     final eleven = lessons[10];
     final where = titled(eleven, 'Where {A} was');
-    expect(where.spot!.squares, <String>['B3']);
+    expect(where.spot!.squares, <String>['C1']);
   });
 
   testWidgets('pictures of the steps changed on 2026-12-02, when RUBY_SHOTS '
@@ -395,15 +388,19 @@ void main() {
     addTearDown(tester.view.reset);
     Progress.setMode(Mode.detective);
     // (lesson, titles of the steps to picture)
+    // The ruby round (2026-12-02): every step of the lessons whose board or
+    // words changed.
+    Set<String> all(int i) => <String>{for (final s in lessons[i].walk) s.title};
     for (final (index, titles) in <(int, Set<String>)>[
-      (1, <String>{'The marks', 'Place {C}'}),
-      (3, <String>{'{A} was beside a barrel'}),
-      (7, <String>{}),
-      (8, <String>{'Two on a chair', 'Suppose {V} is on the Lobby chair'}),
-      (10, <String>{'Where {A} was'}),
-      // Lessons 14 and 15 (2026-12-02): every step.
-      (13, <String>{for (final s in lessons[13].walk) s.title}),
-      (14, <String>{for (final s in lessons[14].walk) s.title}),
+      (0, <String>{'{TheV}', 'Your goal'}),
+      (3, <String>{'A row with one free square'}),
+      (4, all(4)),
+      (6, <String>{'The only one'}),
+      (7, all(7)),
+      (8, all(8)),
+      (9, all(9)),
+      (10, all(10)),
+      (13, all(13)),
     ]) {
       await _open(tester, lessons, index, art: true);
       do {

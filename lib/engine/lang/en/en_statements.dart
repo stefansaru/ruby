@@ -124,7 +124,7 @@ mixin EnCommon on WordingBase {
   /// [first] at the start of a sentence: "The **wallet**".
   String piece(CaseDef c, int p, Mode mode, {bool first = false}) {
     final find = findOf(c, mode);
-    if (p != c.victim || find.named) return '**${personName(c.people[p])}**';
+    if (p != c.silent || find.named) return '**${personName(c.people[p])}**';
     return '${first ? 'The' : 'the'} **${findName(find)}**';
   }
 }
@@ -239,7 +239,7 @@ mixin EnStatements on WordingBase, EnCommon {
     final find = about ?? findOf(c, mode);
     // "the wallet", or null when the silent piece is somebody.
     final thing = find.named ? null : 'the ${findName(find)}';
-    String named(int p) => thing != null && p == c.victim
+    String named(int p) => thing != null && p == c.silent
         ? 'the **${findName(find)}**'
         : '**${personName(c.people[p])}**';
     final s = clue.subject;
@@ -309,7 +309,7 @@ mixin EnStatements on WordingBase, EnCommon {
             ? '$he was $alone in $his $area.'
             : '$he was $alone in $his $area; $thing was not there.';
       case AloneWith(:final List<int> others):
-        final gone = thing == null || others.contains(c.victim)
+        final gone = thing == null || others.contains(c.silent)
             ? '.'
             : '; $thing was not there.';
         return '$he was **${term('alonewith', 'alone with')}** '
@@ -320,7 +320,7 @@ mixin EnStatements on WordingBase, EnCommon {
           return count == 0
               ? '$he had **${term('others', 'nobody')}** else in $his $area; '
                     '$thing was not there.'
-              : 'Counting $thing, $he had exactly **$count** '
+              : 'Counting $thing, ${he.toLowerCase()} had exactly **$count** '
                     '${term('others', count == 1 ? 'other' : 'others')} '
                     'in $his $area.';
         }
@@ -389,21 +389,23 @@ mixin EnStatements on WordingBase, EnCommon {
       for (var g = 0; g < c.grids.length; g++) {
         final grid = c.grids[g];
         final where = c.grids.length > 1 ? ' in the ${gridName(c, g)}' : '';
+        // "1 column stays empty", "2 columns stay empty" (2026-12-02).
+        String empty(int n, String line) => n == 1
+            ? '**1** $line$where stays empty.'
+            : '**$n** ${line}s$where stay empty.';
         if (grid.rows > grid.cols) {
-          out.add('**${grid.rows - grid.cols}** rows$where stay empty.');
+          out.add(empty(grid.rows - grid.cols, 'row'));
         } else if (grid.cols > grid.rows) {
-          out.add('**${grid.cols - grid.rows}** columns$where stay empty.');
+          out.add(empty(grid.cols - grid.rows, 'column'));
         }
       }
     }
     if (c.noTouch) {
-      // The rule binds the silent piece too, and a mouse is no cat and a
-      // star no friend: with them it names nobody.
-      final who = mode == Mode.detective && c.lost == null ? ' people' : '';
-      out.add(
-        'No two$who were next to each other, **not even '
-        'diagonally**.',
-      );
+      // The rule binds the silent piece too, and a mouse is no cat, a star
+      // no friend and a ruby no person: it names nobody. (Until 2026-12-02
+      // the detective's said "No two people", when the silent piece could
+      // be a victim; GEN-059.)
+      out.add('No two were next to each other, **not even diagonally**.');
     }
     if (c.liar) out.add('Exactly **one** statement is **false**.');
     return out;

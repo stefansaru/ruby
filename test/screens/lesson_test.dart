@@ -22,6 +22,7 @@ import 'package:ruby/widgets/art.dart';
 import 'package:ruby/widgets/case_grid.dart';
 import 'package:ruby/widgets/walkthrough.dart';
 
+import '../support/doors.dart';
 import '../support/fonts.dart';
 import '../support/lesson_play.dart';
 import '../support/taps.dart';
@@ -273,6 +274,7 @@ void main() {
       'easiest cases are called Very easy', (WidgetTester tester) async {
     await tester.pumpWidget(const DetectiveSudokuApp());
     await tester.pumpAndSettle();
+    await openDoor(tester, Progress.mode.value);
     expect(find.text('Tutorial'), findsOneWidget);
     expect(find.text('Very easy'), findsOneWidget);
     expect(find.text('The First Case'), findsOneWidget);

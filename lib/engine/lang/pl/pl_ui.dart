@@ -15,7 +15,7 @@ import 'pl_people.dart';
 
 /// The words of a lesson that follow the gender of whoever they are said
 /// of: `{A:byl}` is "był" for Ben and "była" for Anna, `{V:byl}` follows
-/// the noun the silent one is called by ("ofiara była", "prezent był"),
+/// the noun the silent one is called by ("rubin był", "myszka była"),
 /// `{one:byl}` the noun of those who speak ("osoba była", "kot był").
 /// Masculine, feminine, neuter. The labels are plain letters because a
 /// placeholder holds no others.
@@ -94,8 +94,10 @@ Case? _caseOf(String? form) => switch (form) {
 };
 
 mixin PlUi on WordingBase, PlNames {
+  /// The working name "Ruby Detective Sudoku", English in every language
+  /// (owner, 2026-12-02).
   @override
-  String get appTitle => 'Detektyw Sudoku';
+  String get appTitle => 'Ruby Detective Sudoku';
 
   /// The title of the case list in Christmas mode.
   @override
@@ -118,15 +120,15 @@ mixin PlUi on WordingBase, PlNames {
 
   @override
   String modeLabel(Mode mode) => switch (mode) {
-    Mode.detective => 'Tryb detektywa',
-    Mode.cat => 'Tryb kotów',
-    Mode.christmas => 'Tryb świąteczny',
+    // The three doors of the main page (owner, 2026-12-02: "Detective /
+    // Cats / Christmas"); agent's draft (TODO 142).
+    Mode.detective => 'Detektyw',
+    Mode.cat => 'Koty',
+    Mode.christmas => 'Święta',
   };
 
-  /// [people] counts the silent piece too. With the detective that is
-  /// the victim, a person: "5 osób". With the cats and at Christmas it is
-  /// a mouse, a ball of wool or a star, so "5 kotów" would be one cat too
-  /// many: those lists count the tokens, "5 pionków" (2026-12-01).
+  /// [people] counts the silent piece too: a ruby, a mouse or a star, no
+  /// one who speaks, so every list says one fewer (2026-12-01, 2026-12-02).
   @override
   String packLine(String place, String size, int people, Mode mode) {
     // The cats counted as cats, the Christmas cast as "postacie", as
@@ -281,6 +283,8 @@ mixin PlUi on WordingBase, PlNames {
   @override
   Set<String> get sameAsEnglish => const <String>{
     'Menu',
+    // The game's name is English in every language (owner, 2026-12-02).
+    'Ruby Detective Sudoku',
     'Bank',
     'Park',
     'Bar',
@@ -346,21 +350,21 @@ mixin PlUi on WordingBase, PlNames {
   /// `acc`, `ins`, `loc`; none is the nominative) or a word of [plAgree].
   ///
   /// - `{A}`, `{A:gen}`: a name, declined; `{A:byl}`: "był" or "była".
-  /// - `{V}`, `{V:acc}`: "ofiara", "myszka", "gwiazdka" in a case;
+  /// - `{V}`, `{V:acc}`: "rubin", "myszka", "gwiazdka" in a case;
   ///   `{TheV}` the same with a capital; `{V:byl}` agrees with that noun.
   /// - `{one}`, `{ones}`, `{Ones}`: "osoba", "kot", "postać" and their
   ///   plurals in a case; `{one:jeden}` agrees with the noun.
-  /// - `{culprit}`: "morderca", "kot, który znalazł myszkę", "ten, kto
+  /// - `{culprit}`: "złodziej", "kot, który znalazł myszkę", "ten, kto
   ///   znalazł gwiazdkę" (and `gen`, `ins`); `{culprit:is}` is said of
   ///   the one the lesson's case finds, in that one's gender:
-  ///   "morderczyni", "kotka, która znalazła myszkę".
+  ///   "złodziejka", "kotka, która znalazła myszkę". The key keeps its
+  ///   name; "the thief" since 2026-12-02 (owner, GEN-059).
   @override
   String? lessonWord(String key, String? form, CaseDef c, Mode mode) {
     final find = findOf(c, mode);
     final folk = folkOf(c, mode);
-    // "ofiara" in the detective's story; the thing or the animal by its
-    // name in the others.
-    final silent = folk == Folk.people ? plFinds['victim']! : findNoun(find);
+    // The thing or the animal by its own name: "rubin", "myszka".
+    final silent = findNoun(find);
     final kase = _caseOf(form);
     switch (key) {
       case 'sq':
@@ -406,10 +410,10 @@ mixin PlUi on WordingBase, PlNames {
     if (form == 'is') {
       // The one this case finds: a man or a woman, a tom or a she-cat.
       final pos = c.solution;
-      final who = pos == null ? -1 : c.murdererIn(pos);
+      final who = pos == null ? -1 : c.answerIn(pos);
       final she = who >= 0 && c.people[who].gender == Gender.female;
       return switch (folk) {
-        Folk.people => she ? 'morderczyni' : 'morderca',
+        Folk.people => she ? 'złodziejka' : 'złodziej',
         Folk.cats =>
           she ? 'kotka, która znalazła $what' : 'kot, który znalazł $what',
         Folk.cast =>
@@ -422,12 +426,12 @@ mixin PlUi on WordingBase, PlNames {
       case Folk.people:
         return const Noun(
           G.m,
-          'morderca',
-          'mordercy',
-          'mordercy',
-          'mordercę',
-          'mordercą',
-          'mordercy',
+          'złodziej',
+          'złodzieja',
+          'złodziejowi',
+          'złodzieja',
+          'złodziejem',
+          'złodzieju',
         ).of(kase);
       case Folk.cats:
         return '${plFolk[Folk.cats]!.$1.of(kase)}, który znalazł $what';

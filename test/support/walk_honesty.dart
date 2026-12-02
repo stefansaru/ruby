@@ -130,6 +130,14 @@ void _implied(
     case Technique.lastInLine:
       if (about < 0 || s.lines.isEmpty) return;
       k[about].removeWhere((int x) => !_inLine(c, s.lines.first, x));
+    case Technique.oneFreeSquare:
+      // Somebody stands on the free square: its row and column are empty
+      // for everybody else, whoever that is.
+      if (s.squares.length != 1) return;
+      final x = s.squares.first;
+      for (var q = 0; q < n; q++) {
+        k[q].removeWhere((int y) => y != x && c.conflict(x, y));
+      }
     case Technique.subset:
       final g = _group(c, s, k, placed);
       if (g == null) return;
@@ -145,7 +153,7 @@ void _implied(
 
 /// The group of a subset step: the people not placed whose squares all
 /// lie in its lines of one kind, as many as those lines. (Somebody with one
-/// square left who is not placed, such as a victim waiting to be placed
+/// square left who is not placed, such as the silent piece waiting to be placed
 /// last, counts; the sweep's first check left them out.)
 Set<int>? _group(CaseDef c, WalkStep s, List<Set<int>> k, Set<int> placed) {
   for (final rows in <bool>[true, false]) {
@@ -285,6 +293,28 @@ String? _justify(
       return also.isEmpty
           ? null
           : 'as shown, ${also.join(', ')} could still be in that line';
+    case Technique.oneFreeSquare:
+      // As shown, nobody can be on another square of the line, and what
+      // the step takes away is in the free square's row or column.
+      if (s.lines.isEmpty || s.squares.length != 1) {
+        return 'line or square not given';
+      }
+      final l = s.lines.first;
+      final x = s.squares.first;
+      if (!_inLine(c, l, x)) return 'the square is not in the line';
+      final also = <String>[
+        for (var q = 0; q < c.people.length; q++)
+          if (k[q].any((int y) => y != x && _inLine(c, l, y)))
+            c.people[q].name,
+      ];
+      if (also.isNotEmpty) {
+        return 'as shown, ${also.join(', ')} could still be on another '
+            'square of that line';
+      }
+      return settle(
+        (r) => r.$2 != x && c.conflict(r.$2, x),
+        (r) => '${label(r)} is not in line with the free square',
+      );
     case Technique.intersection:
       if (about < 0) return 'person not named';
       final mine = k[about];
@@ -318,7 +348,7 @@ String? _justify(
     case Technique.counting:
       final i = s.clue;
       bool ok(List<int> pos) {
-        if (i == victimRule) return c.murdererIn(pos) >= 0;
+        if (i == silentRule) return c.answerIn(pos) >= 0;
         if (i == null || i < 0) return true;
         return clues[i].holds(c, pos);
       }

@@ -147,9 +147,13 @@ const Map<String, (String title, String text)> frGlossary =
       ),
       'others': (
         'Les autres dans la zone',
-        'Comptez tous les autres dans la zone de celui qui parle ; {V} compte '
-            'aussi. **Exactement 1 autre** veut dire un seul : ni deux, ni '
-            'zéro.',
+        // DRAFT 2026-12-02 (TODO 142): {V} counts only when everyone is
+        // counted, never by "il" or "elle" or by a look (GEN-059).
+        'Comptez tous les autres dans la zone de celui qui parle, {V} aussi, '
+            'mais seulement quand la déclaration compte tout le monde : '
+            'jamais quand elle compte par « il » ou « elle », ou par ce '
+            "qu'on porte. **Exactement 1 autre** veut dire un seul : ni deux, "
+            'ni zéro.',
       ),
       'only': (
         'Le seul',
@@ -200,8 +204,9 @@ mixin FrGlossary on WordingBase {
   String termText(String id, Mode mode) => frTypo(
     (frGlossary[id]?.$2 ?? id)
         .replaceAll('{V}', switch (mode) {
-          Mode.detective => 'la victime',
-          Mode.cat => 'la souris',
+          // "what was stolen" (2026-12-02, owner; GEN-059).
+          Mode.detective => 'ce qui a été volé',
+          Mode.cat => 'ce qui a été caché',
           Mode.christmas => 'ce qui est perdu',
         })
         .replaceAll('{ones}', switch (mode) {
@@ -214,7 +219,8 @@ mixin FrGlossary on WordingBase {
           Mode.cat => 'un chat',
           Mode.christmas => 'un ami',
         })
-        // The rule against touching binds the mouse too: no "chat".
-        .replaceAll('{nobody}', mode == Mode.cat ? 'aucun' : 'personne'),
+        // The rule against touching binds the silent piece too: a mouse
+        // is no cat and a ruby no person (2026-12-02).
+        .replaceAll('{nobody}', 'aucun'),
   );
 }

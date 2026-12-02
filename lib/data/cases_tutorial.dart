@@ -9,31 +9,27 @@ const List<String> tutorialCases = <String>[
 case tutorial-001
 title The Missing Teacup
 setting home
-area A Garage
-area B Living Room
-area C Garden
-kind a sit car
-kind d sit sofa
-kind e block tree
+area A Bathroom
+area B Kitchen
+area C Hall
+kind z block bathtub
+kind k block kitchen worktop
+kind p block plant
 grid Home 4 4
-Bd2 B.. C.. C..
-Bd2 B.. Ce. C..
-Aa1 A.. C.. C..
-Aa1 A.. A.. C..
-person A Anna f
+A.. A.. C.. C..
+Az1 Az1 C.. Cp.
+B.. B.. C.. Cp.
+B.. Bk2 Bk2 B..
+person A Adam m
 person B Ben m
 person C Carl m
-victim V Val m
-clue A is beside d
-clue A is row 2
-clue B is in B
-clue C is beside e
-extra A is in B
-extra B is on d
-extra B is col 1
-extra C is in C
-extra C is col 3
-solution A=1:2:2 B=1:1:1 C=1:3:3 V=1:4:4
+silent V Val m
+clue A is in A
+clue B is col 3
+clue C is beside k
+clue C is row 3
+extra B is beside p
+solution A=1:1:1 B=1:2:3 C=1:3:2 V=1:4:4
 ''',
   '''
 case tutorial-002
@@ -53,15 +49,10 @@ B.. Bb2 Bb2 B..
 person A Adam m
 person B Bea f
 person C Carl m
-victim V Vlad m
+silent V Vlad m
 clue A is on b
 clue B is row 1
 clue C is beside t
-extra A is in B
-extra A is col 3
-extra B is in A
-extra C is in C
-extra C is row 2
 solution A=1:4:3 B=1:1:1 C=1:2:2 V=1:3:4
 ''',
   '''
@@ -81,16 +72,11 @@ C.. C.. C.. B..
 person A Adam m
 person B Bea f
 person C Cora f
-victim V Victor m
+silent V Victor m
 clue A is beside e
 clue B is in A
 clue B is col 2
 clue C is col 3
-extra A is col 4
-extra A is in B
-extra B is beside k
-extra C is in C
-extra C is beside k
 solution A=1:1:4 B=1:2:2 C=1:4:3 V=1:3:1
 ''',
   '''
@@ -111,15 +97,12 @@ Bd1 Bd1 C.. Cq2
 person A Adam m
 person B Ben m
 person C Carl m
-victim V Vince m
+silent V Vince m
 clue A is row 4
 clue B is beside d
 clue B is col 2
 clue C is in B
-extra A is beside q
-extra A is in C
-extra B is in B
-extra C is col 1
+extra C is row 2
 solution A=1:4:3 B=1:3:2 C=1:2:1 V=1:1:4
 ''',
   '''
@@ -141,47 +124,36 @@ Cn1 Cn1 C.. C..
 person A Anna f
 person B Ben m
 person C Carl m
-victim V Vince m
+silent V Vince m
 clue A is row 1
 clue B is in B
 clue C is on n
-extra A is beside t
-extra A is in A
-extra B is col 1
-extra B is beside o
-extra C is beside g
-extra C is in C
 solution A=1:1:3 B=1:3:1 C=1:4:2 V=1:2:4
 ''',
   '''
 case tutorial-006
 title The Missing Blackboard
 setting school
-area A Gym
-area B Hall
-area C Canteen
+area A Hall
+area B Gym
+area C Library
+kind a block clothes rack
 kind m sit mat
-kind b sit long bench
-kind t block table
+kind q block bookshelf
 grid School 4 4
-B.. B.. A.. A..
-B.. Bb1 C.. Am.
-B.. Bb1 Ct. C..
-B.. Bb1 C.. C..
+A.. Aa1 C.. Cq.
+A.. Aa1 C.. C..
+B.. B.. Cq. C..
+B.. B.. Bm. C..
 person A Adam m
-person B Ben m
+person B Bea f
 person C Carl m
-victim V Vince m
-clue A is in C
-clue B is beside b
-clue B is col 1
-clue C is on m
-extra A is beside t
-extra A is col 3
-extra B is in B
-extra C is in A
-extra C is col 4
-solution A=1:4:3 B=1:3:1 C=1:2:4 V=1:1:2
+silent V Vera f
+clue A is beside m
+clue B is in B
+clue C is row 1
+extra B is row 3
+solution A=1:4:2 B=1:3:1 C=1:1:3 V=1:2:4
 ''',
   '''
 case tutorial-007
@@ -200,16 +172,13 @@ B.. A.. Ac. A..
 person A Anna f
 person B Ben m
 person C Carl m
-victim V Val m
+silent V Val m
 clue A is on c
 clue B is in A
 clue B is col 4
 clue C is in B
 extra A is col 3
-extra A is in C
-extra B is beside c
-extra C is beside g
-extra C is col 1
+extra C is row 3
 solution A=1:2:3 B=1:4:4 C=1:3:1 V=1:1:2
 ''',
   '''
@@ -230,133 +199,115 @@ Ai1 C.. Ch3 Ch3
 person A Anna f
 person B Ben m
 person C Carl m
-victim V Vicky f
+silent V Vicky f
 clue A is on h
 clue A is row 3
 clue B is beside b
 clue C is in A
-extra A is in C
-extra B is in B
-extra B is col 2
-extra C is beside i
-extra C is col 1
 solution A=1:3:4 B=1:1:2 C=1:2:1 V=1:4:3
 ''',
   '''
 case tutorial-009
 title The Missing Marshmallow
 setting camp
-area A Woods
-area B Tents
-area C Kitchen
-kind y block pine tree
-kind n sit tent
+area A Kitchen
+area B Lake
+area C Tents
 kind r block kitchen worktop
+kind k block rock
+kind n sit tent
 grid Camp 4 4
-C.. C.. C.. A..
-Cr1 Cr1 A.. A..
-B.. B.. A.. Ay.
-B.. Bn. Ay. A..
+A.. B.. B.. Bk.
+A.. B.. B.. B..
+Ar1 B.. Bk. C..
+Ar1 C.. Cn. C..
 person A Anna f
-person B Bea f
+person B Ben m
 person C Carl m
-victim V Vlad m
+silent V Vicky f
 clue A is in A
-clue A is row 1
-clue B is beside n
-clue B is row 3
-clue C is in A
-extra B is in B
-extra C is row 2
-solution A=1:1:4 B=1:3:2 C=1:2:3 V=1:4:1
+clue B is col 3
+clue C is col 4
+clue C is in B
+solution A=1:1:1 B=1:4:3 C=1:2:4 V=1:3:2
 ''',
   '''
 case tutorial-010
 title The Missing Room Key
 setting hotel
 area A Garden
-area B Suite
-area C Kitchen
-kind 1 block rose bush
-kind b sit bed
+area B Kitchen
+area C Suite
+kind p block plant
 kind 0 block kitchen worktop
+kind b sit bed
 grid Hotel 4 4
-B.. B.. C.. C..
-Bb1 B.. C02 C..
-Bb1 B.. C02 C..
-B.. B.. A1. A..
-person A Anna f
+Ap. A.. C.. B..
+C.. C.. C.. B01
+Cb2 Cb2 B.. B01
+C.. C.. B.. B..
+person A Adam m
 person B Ben m
-person C Cora f
-victim V Viola f
-clue A is beside b
-clue A is row 4
-clue B is in C
-clue B is row 3
-clue C is beside 0
-extra A is in B
-extra B is beside 0
-extra C is in C
-extra C is col 3
-solution A=1:4:1 B=1:3:4 C=1:1:3 V=1:2:2
+person C Carl m
+silent V Vanda f
+clue A is in A
+clue B is col 4
+clue C is beside b
+extra C is row 2
+solution A=1:1:2 B=1:4:4 C=1:2:1 V=1:3:3
 ''',
   '''
 case tutorial-011
 title The Missing Picnic
 setting park
 area A Pond
-area B Playground
-area C Cafe
-kind v block duck
-kind g sit seesaw
-kind n sit bench
+area B Cafe
+area C Lawn
+kind d sit raft
 kind k block counter
+kind u block bush
 grid Park 4 4
-A.. A.. Av. C..
-A.. Ck2 Ck2 C..
-B.. B.. B.. B..
-B.. Bg1 Bg1 Bn.
-person A Adam m
-person B Bea f
-person C Cora f
-victim V Viola f
-clue A is beside n
-clue B is row 1
-clue B is in C
-clue C is in A
-extra A is in B
-extra A is on g
-extra C is col 1
-solution A=1:4:3 B=1:1:4 C=1:2:1 V=1:3:2
+A.. A.. B.. B..
+Ad1 Ad1 B.. B..
+Cu. A.. Bk2 B..
+C.. A.. Bk2 B..
+person A Anna f
+person B Ben m
+person C Carl m
+silent V Vanda f
+clue A is beside d
+clue B is row 3
+clue C is beside k
+clue C is row 4
+extra A is row 1
+solution A=1:1:1 B=1:3:2 C=1:4:4 V=1:2:3
 ''',
   '''
 case tutorial-012
 title The Missing Painting
 setting museum
-area A Garden
-area B Gift Shop
-area C Gallery
-kind p block plant
+area A Gift Shop
+area B Garden
+area C Hall
 kind d block display case
-kind v block vase
+kind h block hedge
+kind p block plant
 grid Museum 4 4
-B.. B.. Bd1 Bd1
-A.. A.. B.. B..
-A.. Ap. C.. Cv.
-A.. C.. C.. Cv.
+B.. Bp. B.. B..
+B.. Bh2 Bh2 B..
+C.. A.. A.. Ad1
+Cp. A.. A.. Ad1
 person A Anna f
-person B Ben m
-person C Cora f
-victim V Vera f
-clue A is col 1
-clue A is in B
-clue B is row 3
-clue C is in B
-extra B is in C
-extra B is beside v
-extra C is beside d
-extra C is col 4
-solution A=1:1:1 B=1:3:3 C=1:2:4 V=1:4:2
+person B Bea f
+person C Carl m
+silent V Vanda f
+clue A is in A
+clue B is row 4
+clue B is beside d
+clue C is beside p
+extra A is col 2
+extra C is col 1
+solution A=1:3:2 B=1:4:3 C=1:1:1 V=1:2:4
 ''',
   '''
 case tutorial-013
@@ -376,75 +327,64 @@ A.. A.. A.. B..
 person A Adam m
 person B Bea f
 person C Carl m
-victim V Vince m
+silent V Vince m
 clue A is on b
 clue B is in C
 clue C is col 2
 clue C is beside d
-extra A is in B
-extra A is col 4
 extra B is beside p
-extra B is row 1
-extra C is in A
 solution A=1:2:4 B=1:1:3 C=1:3:2 V=1:4:1
 ''',
   '''
 case tutorial-014
 title The Hidden Seashell
 setting beach
-area A Pier
+area A Sea
 area B Sand
-area C Sea
-kind c sit chair
+area C Cafe
+kind s block surfboard
 kind d sit sunbed
-kind a sit canoe
+kind t block table
 grid Beach 4 4
-A.. Bd. B.. B..
-A.. A.. Ac. A..
-C.. C.. C.. C..
-Ca1 Ca1 C.. C..
-person A Adam m
+Bd. A.. A.. As1
+B.. A.. C.. As1
+B.. C.. C.. Ct.
+B.. C.. Ct. C..
+person A Anna f
 person B Ben m
-person C Carl m
-victim V Vanda f
-clue A is col 3
-clue A is beside a
-clue B is in A
-clue B is col 4
-clue C is in A
-extra A is in C
-extra B is beside c
-extra C is row 1
-solution A=1:4:3 B=1:2:4 C=1:1:1 V=1:3:2
+person C Cora f
+silent V Vlad m
+clue A is in A
+clue B is on d
+clue C is row 3
+extra A is col 2
+extra C is in C
+solution A=1:2:2 B=1:1:1 C=1:3:3 V=1:4:4
 ''',
   '''
 case tutorial-015
 title The Hidden Mushroom
 setting forest
-area A Pines
+area A Cabin
 area B Cave
-area C Clearing
-kind e block pine tree
+area C Path
+kind w block wardrobe
 kind k block rock
-kind g block log pile
+kind u block bush
 grid Forest 4 4
-C.. C.. A.. Ae.
-Cg1 C.. B.. B..
-Cg1 C.. B.. Bk.
-Cg1 C.. B.. B..
+B.. B.. C.. Cu.
+Bk. B.. B.. C..
+Aw1 Aw1 A.. A..
+A.. A.. A.. A..
 person A Anna f
 person B Bea f
-person C Cora f
-victim V Val m
-clue A is col 1
-clue B is in B
-clue B is row 4
+person C Carl m
+silent V Vince m
+clue A is in C
+clue A is row 1
+clue B is row 3
 clue C is beside k
-clue C is row 2
-extra A is in C
-extra A is beside g
-extra C is in B
-solution A=1:1:1 B=1:4:3 C=1:2:4 V=1:3:2
+solution A=1:1:3 B=1:3:4 C=1:2:2 V=1:4:1
 ''',
   '''
 case tutorial-016
@@ -464,13 +404,11 @@ C.. C.. C.. C..
 person A Anna f
 person B Ben m
 person C Cora f
-victim V Val m
+silent V Val m
 clue A is row 3
 clue B is in B
 clue B is row 2
 clue C is in A
-extra A is beside k
-extra A is in C
 extra C is row 1
 solution A=1:3:3 B=1:2:1 C=1:1:2 V=1:4:4
 ''',
@@ -478,180 +416,159 @@ solution A=1:3:3 B=1:2:1 C=1:1:2 V=1:4:4
 case tutorial-017
 title The Hidden Pitchfork
 setting farm
-area A Orchard
-area B Field
-area C Pond
+area A House
+area B Pond
+area C Orchard
+kind t block table
+kind d sit boat
 kind x block apple tree
-kind o block cow
-kind j sit raft
 grid Farm 4 4
-A.. Ax. Ax. A..
-A.. B.. A.. C..
-B.. Bo. C.. Cj1
-B.. B.. C.. Cj1
+A.. A.. A.. At.
+A.. B.. Bd1 Bd1
+C.. C.. B.. B..
+C.. Cx. B.. B..
 person A Anna f
-person B Ben m
+person B Bea f
 person C Cora f
-victim V Viola f
-clue A is in B
-clue B is in A
-clue C is beside j
-clue C is col 4
-extra A is row 4
-extra A is beside o
-extra B is col 1
-extra B is beside x
-extra C is in C
-solution A=1:4:2 B=1:1:1 C=1:2:4 V=1:3:3
+silent V Vanda f
+clue A is in A
+clue B is col 3
+clue B is beside d
+clue C is beside x
+extra A is row 1
+solution A=1:1:2 B=1:3:3 C=1:4:1 V=1:2:4
 ''',
   '''
 case tutorial-018
 title The Hidden Satchel
 setting school
-area A Classroom
+area A Yard
 area B Canteen
-area C Library
-kind d block desk
-kind u block counter
-kind q block bookshelf
+area C Gym
+kind v block volleyball net
+kind t block table
+kind m sit mat
 grid School 4 4
-C.. C.. C.. Cq.
-Bu1 B.. C.. C..
-Bu1 B.. Cq. C..
-B.. B.. A.. Ad.
+Av1 Av1 Av1 A..
+A.. A.. A.. A..
+Cm. C.. Bt. Bt.
+B.. B.. B.. B..
 person A Anna f
 person B Bea f
-person C Carl m
-victim V Vanda f
-clue A is row 2
-clue A is in B
-clue B is row 1
-clue C is beside u
-extra A is beside u
-extra B is beside q
-extra B is in C
-extra C is in B
-extra C is row 4
-solution A=1:2:2 B=1:1:3 C=1:4:1 V=1:3:4
+person C Cora f
+silent V Victor m
+clue A is on m
+clue B is beside v
+clue B is col 3
+clue C is col 2
+solution A=1:3:1 B=1:2:3 C=1:4:2 V=1:1:4
 ''',
   '''
 case tutorial-019
 title The Hidden Luggage
 setting train
-area A Second Class
-area B First Class
-area C Sleeper
-kind c sit seat
-kind f sit sofa
+area A Sleeper
+area B Luggage Car
+area C Second Class
 kind b sit bed
-kind r sit rug
+kind l block suitcase
+kind h block clothes rack
+kind c sit seat
 grid Train 4 4
-C.. C.. Ac. A..
-C.. Cb2 B.. B..
-C.. Cb2 Bf1 B..
-Cr. C.. Bf1 B..
-person A Anna f
-person B Ben m
-person C Carl m
-victim V Vanda f
-clue A is beside r
-clue B is row 4
-clue B is beside f
-clue C is in B
-extra A is in C
-extra A is beside b
-extra B is in B
-extra C is beside f
-extra C is col 3
-solution A=1:3:1 B=1:4:4 C=1:2:3 V=1:1:2
+Ab1 Ab1 A.. C..
+Bl. A.. A.. C..
+B.. B.. B.. Cc.
+Bh2 Bh2 B.. B..
+person A Adam m
+person B Bea f
+person C Cora f
+silent V Vicky f
+clue A is beside l
+clue B is col 2
+clue C is in C
+clue C is row 1
+extra B is in A
+solution A=1:3:1 B=1:2:2 C=1:1:4 V=1:4:3
 ''',
   '''
 case tutorial-020
 title The Hidden Porthole
 setting ship
-area A Hold
-area B Bow
+area A Bow
+area B Deck
 area C Galley
 kind l block barrel
+kind c sit chair
 kind i block kitchen worktop
 grid Ship 4 4
-C.. Ci1 Ci1 A..
-C.. C.. A.. A..
-Bl. C.. C.. Al.
-B.. A.. A.. A..
+C.. C.. C.. C..
+C.. C.. Ci1 Ci1
+Al. B.. Bc. Bc.
+A.. B.. B.. B..
 person A Adam m
 person B Bea f
 person C Cora f
-victim V Vera f
-clue A is in A
-clue A is col 2
-clue B is row 1
-clue C is beside l
-extra B is beside i
-extra B is in C
-extra C is in A
-extra C is row 2
-solution A=1:4:2 B=1:1:1 C=1:2:4 V=1:3:3
+silent V Vicky f
+clue A is on c
+clue A is col 4
+clue B is in B
+clue C is row 2
+clue C is beside i
+extra B is beside c
+extra B is col 3
+solution A=1:3:4 B=1:4:3 C=1:2:2 V=1:1:1
 ''',
   '''
 case tutorial-021
 title The Hidden Sleeping Bag
 setting camp
-area A Fire Ring
-area B Lake
-area C Field
+area A Woods
+area B Fire Ring
+area C Tents
+kind y block pine tree
 kind f block campfire
-kind b sit canoe
-kind x sit swim ring
-kind c sit chair
+kind n sit tent
 grid Camp 4 4
-B.. B.. Cc. C..
-B.. B.. C.. Cc.
-Bb1 Bb1 Af. C..
-B.. Bx. A.. A..
-person A Adam m
+B.. B.. A.. Ay.
+B.. C.. C.. Cn.
+B.. Cn. C.. C..
+Bf. B.. C.. C..
+person A Anna f
 person B Ben m
 person C Cora f
-victim V Vanda f
-clue A is in C
-clue B is col 4
-clue B is in A
-clue C is beside b
-clue C is col 2
-extra A is on c
-extra A is row 1
-extra C is in B
-solution A=1:1:3 B=1:4:4 C=1:2:2 V=1:3:1
+silent V Vera f
+clue A is in B
+clue B is beside n
+clue B is col 2
+clue C is beside y
+extra A is col 1
+solution A=1:3:1 B=1:2:2 C=1:1:3 V=1:4:4
 ''',
   '''
 case tutorial-022
 title The Hidden Luggage Cart
 setting hotel
 area A Pool
-area B Lobby
-area C Attic
-kind u sit swim ring
-kind p block plant
-kind b sit bed
+area B Bar
+area C Garden
+kind s sit air mattress
+kind k block counter
+kind 1 block rose bush
 grid Hotel 4 4
-Cb1 Cb1 C.. C..
-Bp. C.. C.. C..
-B.. Au. A.. A..
-B.. A.. A.. Au.
+C1. A.. A.. As1
+C.. C.. A.. As1
+C1. C.. Bk2 B..
+C.. C.. Bk2 B..
 person A Anna f
-person B Bea f
-person C Carl m
-victim V Viola f
-clue A is col 1
-clue B is row 3
-clue B is on u
-clue C is on u
-extra A is on b
-extra A is in C
-extra B is in A
-extra C is in A
-extra C is col 4
-solution A=1:1:1 B=1:3:2 C=1:4:4 V=1:2:3
+person B Ben m
+person C Cora f
+silent V Vlad m
+clue A is row 1
+clue A is on s
+clue B is in A
+clue C is col 1
+extra B is beside s
+solution A=1:1:4 B=1:2:3 C=1:4:1 V=1:3:2
 ''',
   '''
 case tutorial-023
@@ -671,47 +588,37 @@ Bg2 Bg2 B.. B..
 person A Adam m
 person B Bea f
 person C Cora f
-victim V Viola f
+silent V Viola f
 clue A is in C
 clue B is col 2
 clue B is on g
 clue C is on b
-extra A is beside t
-extra A is col 1
-extra B is in B
-extra C is col 3
-extra C is in A
 solution A=1:1:1 B=1:4:2 C=1:2:3 V=1:3:4
 ''',
   '''
 case tutorial-024
 title The Hidden Fossil
 setting museum
-area A Garden
-area B Dino Room
-area C Hall
-kind i block rose bush
-kind o block skeleton
+area A Gallery
+area B Hall
+area C Gift Shop
 kind u block statue
+kind p block plant
+kind d block display case
 grid Museum 4 4
-B.. B.. B.. Bo.
-C.. C.. A.. Ai.
-C.. Cu. A.. A..
-C.. C.. A.. Ai.
-person A Adam m
-person B Ben m
-person C Carl m
-victim V Vicky f
-clue A is beside o
+B.. Au. A.. A..
+B.. Cd1 Cd1 A..
+B.. Bp. C.. C..
+B.. B.. Bp. B..
+person A Anna f
+person B Bea f
+person C Cora f
+silent V Vicky f
+clue A is beside u
 clue B is in A
-clue C is beside u
-clue C is row 2
-extra A is col 3
-extra A is in B
-extra B is beside i
+clue C is row 3
 extra B is col 4
-extra C is in C
-solution A=1:1:3 B=1:3:4 C=1:2:2 V=1:4:1
+solution A=1:1:3 B=1:2:4 C=1:3:1 V=1:4:2
 ''',
   '''
 case tutorial-025
@@ -731,15 +638,11 @@ A.. B.. Bp. B..
 person A Anna f
 person B Bea f
 person C Cora f
-victim V Vera f
+silent V Vera f
 clue A is row 2
 clue B is in B
 clue C is in C
 clue C is row 1
-extra A is in A
-extra A is beside z
-extra B is row 4
-extra B is beside p
 solution A=1:2:3 B=1:4:2 C=1:1:4 V=1:3:1
 ''',
   '''
@@ -760,16 +663,11 @@ Ab1 A.. A.. A..
 person A Adam m
 person B Ben m
 person C Cora f
-victim V Vanda f
+silent V Vanda f
 clue A is on b
 clue A is row 4
 clue B is col 4
 clue C is beside b
-extra A is in A
-extra B is in C
-extra B is beside i
-extra C is in A
-extra C is col 2
 solution A=1:4:1 B=1:1:4 C=1:3:2 V=1:2:3
 ''',
   '''
@@ -790,75 +688,67 @@ B.. Be. B.. B..
 person A Adam m
 person B Ben m
 person C Carl m
-victim V Vicky f
+silent V Vicky f
 clue A is in B
-clue A is row 3
 clue B is beside q
-clue B is row 1
-clue C is in B
-extra B is in C
-extra C is beside e
-extra C is col 1
+clue B is col 3
+clue C is beside e
+extra A is row 3
 solution A=1:3:4 B=1:1:3 C=1:4:1 V=1:2:2
 ''',
   '''
 case tutorial-028
 title The Forgotten Tram
 setting city
-area A Street
+area A Cafe
 area B Shop
-area C Cafe
-kind a sit car
+area C Park
+kind o block long table
 kind d block clothes rack
-kind k block counter
+kind h block hedge
 grid City 4 4
-Ck3 Aa1 Aa1 A..
-Ck3 C.. A.. A..
 C.. B.. B.. Bd2
-B.. B.. B.. Bd2
-person A Adam m
-person B Ben m
+C.. C.. B.. Bd2
+Ch3 Ao1 A.. A..
+Ch3 Ao1 A.. A..
+person A Anna f
+person B Bea f
 person C Carl m
-victim V Vlad m
+silent V Viola f
 clue A is in B
-clue A is col 1
-clue B is in B
-clue C is beside a
-clue C is col 3
-extra B is row 3
-extra C is in A
-solution A=1:4:1 B=1:3:2 C=1:2:3 V=1:1:4
+clue B is in C
+clue C is beside o
+clue C is row 3
+extra A is row 1
+extra B is row 2
+solution A=1:1:2 B=1:2:1 C=1:3:3 V=1:4:4
 ''',
   '''
 case tutorial-029
 title The Forgotten Rooster
 setting farm
-area A Orchard
-area B Pond
+area A House
+area B Field
 area C Barn
-kind x block apple tree
-kind e block duck
-kind o block cow
+kind s sit sofa
+kind u block trough
+kind h sit hay bale
 kind n sit wagon
 grid Farm 4 4
-B.. Be. C.. A..
-B.. Cn1 Cn1 Ax.
-B.. Co. C.. A..
-C.. C.. C.. A..
-person A Anna f
+C.. Ch. C.. C..
+Cn3 Cn3 C.. A..
+B.. B.. C.. A..
+Bu2 Bu2 As1 As1
+person A Adam m
 person B Bea f
-person C Cora f
-victim V Victor m
-clue A is beside e
-clue B is beside x
-clue C is on n
-clue C is col 3
-extra A is in B
-extra A is row 1
-extra B is row 3
-extra B is in A
-extra C is in C
-solution A=1:1:1 B=1:3:4 C=1:2:3 V=1:4:2
+person C Carl m
+silent V Viola f
+clue A is on s
+clue A is col 4
+clue B is beside h
+clue B is beside n
+clue C is in B
+solution A=1:4:4 B=1:1:1 C=1:3:2 V=1:2:3
 ''',
   '''
 case tutorial-030
@@ -878,15 +768,12 @@ Am. Ck1 C.. C..
 person A Adam m
 person B Ben m
 person C Cora f
-victim V Viola f
+silent V Viola f
 clue A is in B
 clue A is row 2
 clue B is row 3
 clue C is on m
-extra B is beside k
 extra B is in C
-extra C is in A
-extra C is col 1
 solution A=1:2:4 B=1:3:3 C=1:4:1 V=1:1:2
 ''',
   '''
@@ -907,16 +794,12 @@ A.. A.. Ac. A..
 person A Adam m
 person B Ben m
 person C Cora f
-victim V Vera f
+silent V Vera f
 clue A is in B
 clue A is row 1
 clue B is beside l
 clue C is row 3
 clue C is beside c
-extra A is beside l
-extra B is in B
-extra B is row 2
-extra C is in A
 solution A=1:1:3 B=1:2:4 C=1:3:1 V=1:4:2
 ''',
   '''
@@ -937,135 +820,117 @@ C.. Cl. A.. A..
 person A Anna f
 person B Ben m
 person C Carl m
-victim V Viola f
+silent V Viola f
 clue A is row 1
 clue A is on b
 clue B is in A
 clue C is beside k
-extra A is in B
-extra B is col 3
-extra C is col 4
-extra C is in A
+extra B is row 4
 solution A=1:1:2 B=1:4:3 C=1:3:4 V=1:2:1
 ''',
   '''
 case tutorial-033
 title The Forgotten Torch
 setting camp
-area A Kitchen
-area B Lake
-area C Fire Ring
-kind r block kitchen worktop
-kind x sit swim ring
+area A Woods
+area B Fire Ring
+area C Field
+kind y block pine tree
 kind f block campfire
+kind c sit chair
 grid Camp 4 4
-C.. A.. Ar1 Ar1
+B.. Bf. B.. A..
+B.. B.. Ay. A..
+Cc. A.. Ay. A..
 C.. C.. A.. A..
-Cf. C.. B.. B..
-B.. Bx. B.. Bx.
 person A Adam m
-person B Ben m
-person C Cora f
-victim V Vince m
-clue A is in A
-clue A is row 2
-clue B is in A
-clue C is row 3
-clue C is beside x
-extra A is beside r
-extra B is row 1
-extra B is beside r
-extra C is in B
-solution A=1:2:3 B=1:1:2 C=1:3:4 V=1:4:1
+person B Bea f
+person C Carl m
+silent V Vlad m
+clue A is beside y
+clue A is col 3
+clue B is in C
+clue C is col 2
+extra B is col 1
+solution A=1:4:3 B=1:3:1 C=1:2:2 V=1:1:4
 ''',
   '''
 case tutorial-034
 title The Forgotten Suite
 setting hotel
-area A Kitchen
-area B Garden
-area C Suite
-kind 0 block kitchen worktop
-kind 1 block rose bush
-kind b sit bed
+area A Lobby
+area B Pool
+area C Garden
+kind c sit chair
+kind v sit diving board
+kind p block plant
 grid Hotel 4 4
-B1. B.. B.. A..
-A.. A.. A01 A01
-C.. C.. C.. C..
-C.. Cb2 Cb2 C..
+B.. Bv1 Cp. C..
+B.. Bv1 C.. A..
+B.. B.. Ac. Ac.
+B.. A.. A.. A..
 person A Anna f
-person B Ben m
-person C Carl m
-victim V Victor m
-clue A is row 2
-clue B is on b
-clue C is beside 1
-extra A is in A
-extra B is row 4
-extra B is in C
-extra C is col 2
-extra C is in B
-solution A=1:2:1 B=1:4:3 C=1:1:2 V=1:3:4
+person B Bea f
+person C Cora f
+silent V Viola f
+clue A is col 1
+clue A is beside v
+clue B is beside c
+clue B is row 4
+clue C is beside p
+clue C is row 1
+solution A=1:2:1 B=1:4:3 C=1:1:4 V=1:3:2
 ''',
   '''
 case tutorial-035
 title The Forgotten Duck
 setting park
 area A Rose Garden
-area B Path
-area C Pond
+area B Playground
+area C Lawn
 kind y block rose bush
+kind g sit seesaw
 kind u block bush
-kind d sit raft
 grid Park 4 4
-Cd1 B.. B.. B..
-Cd1 C.. B.. Bu.
-C.. C.. B.. B..
-C.. A.. Ay. Bu.
+A.. Ay. Bg1 Cu.
+A.. Ay. Bg1 C..
+A.. A.. B.. C..
+A.. B.. B.. B..
 person A Anna f
 person B Ben m
 person C Cora f
-victim V Val m
-clue A is row 1
-clue A is beside u
-clue B is on d
-clue C is row 4
-extra A is in B
-extra B is in C
-extra B is row 2
-extra C is beside y
-extra C is in A
-solution A=1:1:4 B=1:2:1 C=1:4:2 V=1:3:3
+silent V Vanda f
+clue A is in A
+clue B is beside y
+clue B is row 2
+clue C is on g
+extra A is row 3
+solution A=1:3:2 B=1:2:1 C=1:1:3 V=1:4:4
 ''',
   '''
 case tutorial-036
 title The Forgotten Mummy
 setting museum
-area A Hall
-area B Cafe
-area C Gallery
+area A Dino Room
+area B Gallery
+area C Hall
+kind o block skeleton
 kind u block statue
-kind t block table
-kind v block vase
+kind p block plant
 grid Museum 4 4
-C.. A.. Bt. B..
-C.. Au. B.. Bt.
-C.. A.. A.. B..
-Cv. C.. A.. B..
+B.. C.. C.. A..
+Bu. C.. Cp. Ao.
+B.. C.. C.. A..
+B.. B.. B.. B..
 person A Adam m
 person B Bea f
 person C Carl m
-victim V Vince m
-clue A is col 4
-clue B is beside v
-clue C is row 3
+silent V Viola f
+clue A is beside u
+clue B is row 2
 clue C is in C
-extra A is beside t
-extra A is in B
-extra B is col 2
-extra B is in C
-extra C is beside v
-solution A=1:1:4 B=1:4:2 C=1:3:1 V=1:2:3
+clue C is row 3
+solution A=1:1:1 B=1:2:2 C=1:3:3 V=1:4:4
 ''',
   '''
 case tutorial-037
@@ -1085,162 +950,141 @@ A.. Ca2 Ca2 C..
 person A Adam m
 person B Ben m
 person C Cora f
-victim V Val m
+silent V Val m
 clue A is row 2
 clue A is beside r
 clue B is in A
 clue C is on a
-extra A is in B
-extra B is row 1
-extra C is in C
-extra C is col 2
+extra B is col 1
 solution A=1:2:3 B=1:1:1 C=1:4:2 V=1:3:4
 ''',
   '''
 case tutorial-038
 title The Odd Lighthouse
 setting beach
-area A Sand
-area B Rocks
-area C Dunes
-kind i sit picnic blanket
+area A Rocks
+area B Dunes
+area C Cafe
 kind k block rock
+kind g block rock pool
 kind y block dune
+kind t block table
 grid Beach 4 4
-A.. A.. A.. Ai1
-A.. A.. C.. Ai1
-B.. B.. C.. Cy.
-Bk. B.. Bk. B..
+A.. A.. Ct. C..
+A.. Ag1 Ag1 B..
+A.. A.. B.. B..
+Ak. By. B.. B..
 person A Adam m
-person B Bea f
+person B Ben m
 person C Carl m
-victim V Vanda f
-clue A is beside i
-clue B is in B
-clue B is col 4
-clue C is beside k
-extra A is in A
-extra A is col 3
-extra B is beside k
-extra C is in B
-extra C is row 3
-solution A=1:1:3 B=1:4:4 C=1:3:1 V=1:2:2
+silent V Victor m
+clue A is in C
+clue B is col 2
+clue C is beside y
+solution A=1:1:4 B=1:3:2 C=1:4:3 V=1:2:1
 ''',
   '''
 case tutorial-039
 title The Odd Trail
 setting forest
-area A Lake
-area B Cave
-area C Path
-kind b sit boat
-kind v block big rock
-kind k block rock
+area A Clearing
+area B Path
+area C Cabin
+kind u block bush
+kind d sit bed
 grid Forest 4 4
-A.. B.. Bv2 B..
-Ab1 B.. Bv2 C..
-Ab1 B.. Ck. C..
-A.. A.. A.. A..
+C.. C.. Cd1 Cd1
+C.. C.. C.. C..
+A.. B.. B.. Bu.
+A.. Au. Bu. B..
 person A Anna f
-person B Ben m
-person C Cora f
-victim V Vince m
-clue A is in B
+person B Bea f
+person C Carl m
+silent V Vlad m
+clue A is in A
 clue A is row 3
-clue B is in B
-clue C is col 3
-extra B is beside v
-extra B is col 4
-extra C is in A
-solution A=1:3:2 B=1:1:4 C=1:4:3 V=1:2:1
+clue B is beside u
+clue C is col 2
+clue C is beside d
+extra B is in B
+solution A=1:3:1 B=1:4:4 C=1:1:2 V=1:2:3
 ''',
   '''
 case tutorial-040
 title The Odd Alley
 setting city
-area A Cafe
-area B Street
-area C Square
-kind k block counter
-kind m block lamp
-kind i block bin
+area A Square
+area B Bank
+area C Shop
+kind n sit bench
+kind q block service counter
+kind s block shelf
 grid City 4 4
-Bm. B.. B.. B..
-B.. B.. C.. Ci.
-B.. A.. A.. A..
-Ak1 Ak1 A.. A..
+A.. A.. An. A..
+C.. Cs. B.. B..
+C.. C.. B.. B..
+B.. B.. Bq1 Bq1
 person A Anna f
 person B Ben m
 person C Carl m
-victim V Vera f
-clue A is in A
+silent V Victor m
+clue A is beside q
 clue A is col 4
-clue B is beside k
-clue B is row 3
-clue C is beside m
-extra B is in A
-extra C is row 2
-extra C is in B
-solution A=1:4:4 B=1:3:2 C=1:2:1 V=1:1:3
+clue B is col 3
+clue C is beside s
+solution A=1:3:4 B=1:1:3 C=1:2:1 V=1:4:2
 ''',
   '''
 case tutorial-041
 title The Odd Haystack
 setting farm
 area A Yard
-area B House
-area C Orchard
+area B Field
+area C House
 kind h sit hay bale
-kind w block wardrobe
-kind x block apple tree
+kind o block cow
+kind b sit bed
 grid Farm 4 4
-Ah. B.. C.. C..
-A.. B.. C.. C..
-A.. Bw1 B.. C..
-B.. Bw1 B.. Cx.
+B.. Bo. B.. C..
+B.. B.. Cb1 C..
+A.. A.. Cb1 A..
+Ah. A.. Ah. A..
 person A Adam m
 person B Ben m
 person C Cora f
-victim V Val m
-clue A is col 2
-clue B is in C
-clue B is row 1
-clue C is beside x
-extra A is beside w
-extra A is in B
-extra C is in C
-extra C is row 3
-solution A=1:2:2 B=1:1:3 C=1:3:4 V=1:4:1
+silent V Val m
+clue A is on h
+clue B is in B
+clue C is beside o
+clue C is col 3
+extra B is row 2
+solution A=1:4:1 B=1:2:2 C=1:1:3 V=1:3:4
 ''',
   '''
 case tutorial-042
 title The Odd Homework
 setting school
-area A Library
-area B Gym
-area C Canteen
-kind o block bookcase
-kind m sit mat
+area A Yard
+area B Canteen
+area C Gym
+kind i block bin
 kind t block table
+kind m sit mat
 grid School 4 4
-A.. A.. C.. Ct.
-Ao1 A.. B.. Bm.
-Ao1 A.. B.. B..
-A.. A.. B.. B..
+C.. Cm. C.. Bt.
+C.. C.. B.. B..
+A.. A.. Bt. B..
+Ai. A.. B.. B..
 person A Anna f
 person B Ben m
-person C Cora f
-victim V Vince m
-clue A is row 2
+person C Carl m
+silent V Val m
+clue A is on m
 clue B is in C
-clue C is in A
-clue C is row 3
-extra A is in B
-extra A is on m
-extra B is col 3
-extra B is beside t
-extra C is beside o
-solution A=1:2:4 B=1:1:3 C=1:3:2 V=1:4:1
+clue C is col 3
+extra B is row 2
+extra C is beside t
+solution A=1:1:2 B=1:2:1 C=1:4:3 V=1:3:4
 ''',
   '''
 case tutorial-043
@@ -1260,16 +1104,12 @@ A.. A.. Ac. C..
 person A Adam m
 person B Bea f
 person C Cora f
-victim V Vanda f
+silent V Vanda f
 clue A is on b
 clue B is beside i
 clue C is in A
 clue C is col 2
-extra A is in B
-extra A is row 3
-extra B is in C
-extra B is row 2
-extra C is beside c
+extra B is col 4
 solution A=1:3:1 B=1:2:4 C=1:4:2 V=1:1:3
 ''',
   '''
@@ -1290,194 +1130,163 @@ At. A.. B.. B..
 person A Anna f
 person B Ben m
 person C Cora f
-victim V Victor m
+silent V Victor m
 clue A is on b
 clue B is row 2
 clue B is beside k
 clue C is col 1
-extra A is in C
-extra A is col 4
-extra B is in B
-extra C is in A
-extra C is beside t
 solution A=1:1:4 B=1:2:3 C=1:3:1 V=1:4:2
 ''',
   '''
 case tutorial-045
 title The Odd Rucksack
 setting camp
-area A Lake
-area B Fire Ring
-area C Woods
-kind w block duck
+area A Fire Ring
+area B Tents
+area C Lake
 kind f block campfire
-kind y block pine tree
+kind n sit tent
+kind x sit swim ring
+kind a sit boat
 grid Camp 4 4
-B.. Bf. B.. A..
-B.. B.. Aw. A..
-B.. B.. Aw. A..
-C.. Cy. A.. A..
+A.. Ca1 C.. B..
+Af. Ca1 Cx. B..
+C.. C.. B.. B..
+C.. C.. Bn. B..
 person A Anna f
 person B Bea f
-person C Carl m
-victim V Vanda f
-clue A is beside w
-clue B is col 2
-clue C is in A
-clue C is row 2
-extra A is col 3
-extra A is in A
-extra B is in B
-extra C is beside w
-solution A=1:4:3 B=1:3:2 C=1:2:4 V=1:1:1
+person C Cora f
+silent V Vlad m
+clue A is in A
+clue B is on a
+clue C is col 3
+clue C is beside n
+solution A=1:1:1 B=1:2:2 C=1:3:3 V=1:4:4
 ''',
   '''
 case tutorial-046
 title The Odd Guestbook
 setting hotel
 area A Attic
-area B Garden
-area C Kitchen
+area B Bar
+area C Pool
 kind b sit bed
-kind p block plant
-kind r block corner counter
+kind k block counter
+kind s sit air mattress
 grid Hotel 4 4
-A.. A.. C.. C..
-A.. Cr2 Cr2 C..
-Ab1 Cr2 C.. C..
-Ab1 A.. Bp. B..
-person A Anna f
-person B Ben m
-person C Cora f
-victim V Vicky f
-clue A is row 2
-clue B is row 4
-clue B is on b
-clue C is in A
-extra A is in C
-extra A is beside r
-extra B is in A
-extra C is row 1
-solution A=1:2:4 B=1:4:1 C=1:1:2 V=1:3:3
+A.. C.. C.. Cs3
+A.. B.. Bk2 Cs3
+Ab1 B.. Bk2 C..
+Ab1 B.. B.. C..
+person A Adam m
+person B Bea f
+person C Carl m
+silent V Victor m
+clue A is beside b
+clue B is on s
+clue C is col 3
+solution A=1:2:1 B=1:1:4 C=1:4:3 V=1:3:2
 ''',
   '''
 case tutorial-047
 title The Odd Bandstand
 setting park
-area A Cafe
-area B Rose Garden
-area C Path
-kind k block counter
-kind y block rose bush
+area A Lawn
+area B Cafe
+area C Rose Garden
 kind u block bush
+kind r block corner counter
+kind y block rose bush
 grid Park 4 4
-C.. Cu. A.. Ak1
-Cu. C.. A.. Ak1
-C.. B.. By. A..
-C.. B.. B.. A..
+B.. Br1 Cy. C..
+Br1 Br1 C.. Au.
+B.. B.. A.. A..
+B.. B.. Au. A..
 person A Anna f
-person B Bea f
-person C Carl m
-victim V Val m
-clue A is in C
-clue B is row 3
+person B Ben m
+person C Cora f
+silent V Vince m
+clue A is row 1
+clue B is beside y
+clue C is in A
 clue C is row 4
-clue C is in C
-extra A is beside u
-extra A is row 2
-extra B is beside k
-extra B is in A
-solution A=1:2:2 B=1:3:4 C=1:4:1 V=1:1:3
+solution A=1:1:1 B=1:2:3 C=1:4:4 V=1:3:2
 ''',
   '''
 case tutorial-048
 title The Odd Catalogue
 setting museum
-area A Gallery
-area B Garden
+area A Dino Room
+area B Gallery
 area C Cafe
-kind u block statue
-kind p block plant
+kind o block skeleton
+kind v block vase
 kind t block table
-kind g block long table
 grid Museum 4 4
-Ct. C.. C.. C..
-C.. Cg1 Cg1 C..
-A.. A.. Bp. B..
-Au. A.. B.. B..
-person A Anna f
+Ct. C.. C.. A..
+Ct. C.. C.. Ao.
+B.. B.. A.. A..
+Bv. B.. A.. A..
+person A Adam m
 person B Bea f
 person C Cora f
-victim V Vanda f
-clue A is beside p
-clue B is row 1
-clue C is row 3
-clue C is beside p
-extra A is row 4
-extra A is in B
-extra B is in C
-extra B is beside g
-extra C is in B
-solution A=1:4:3 B=1:1:2 C=1:3:4 V=1:2:1
+silent V Vera f
+clue A is beside v
+clue B is col 4
+clue C is beside t
+clue C is row 1
+solution A=1:3:1 B=1:4:4 C=1:1:2 V=1:2:3
 ''',
   '''
 case tutorial-049
 title The Midnight Curtain
 setting home
-area A Garden
-area B Kitchen
-area C Bathroom
-kind 3 block rose bush
-kind k block kitchen worktop
+area A Bathroom
+area B Garage
+area C Bedroom
 kind z block bathtub
+kind a sit car
+kind b sit bed
 grid Home 4 4
-A.. A3. A.. C..
-Bk1 B.. Cz2 Cz2
-Bk1 B.. C.. C..
-B.. B.. C.. C..
-person A Adam m
-person B Bea f
-person C Cora f
-victim V Vlad m
-clue A is beside z
-clue A is row 1
-clue B is beside z
-clue C is row 2
-extra A is in C
-extra B is in C
-extra B is row 3
-extra C is in B
-extra C is beside k
-solution A=1:1:4 B=1:3:3 C=1:2:2 V=1:4:1
+A.. Az1 A.. B..
+C.. Az1 Ba2 B..
+Cb3 Cb3 Ba2 B..
+C.. C.. C.. C..
+person A Anna f
+person B Ben m
+person C Carl m
+silent V Viola f
+clue A is in A
+clue B is on a
+clue B is row 2
+clue C is beside b
+extra C is row 4
+solution A=1:1:1 B=1:2:3 C=1:4:2 V=1:3:4
 ''',
   '''
 case tutorial-050
 title The Midnight Tide
 setting beach
-area A Rocks
-area B Cafe
-area C Sand
-kind k block rock
-kind n block counter
+area A Sand
+area B Dunes
+area C Cafe
 kind u block umbrella
+kind y block dune
+kind t block table
 grid Beach 4 4
-Ak. A.. A.. A..
-Cu. C.. C.. A..
-B.. B.. B.. Ak.
-B.. Bn1 Bn1 A..
+Ct. C.. C.. Ct.
+C.. B.. By. A..
+C.. B.. A.. A..
+C.. B.. A.. Au.
 person A Adam m
-person B Bea f
-person C Cora f
-victim V Vlad m
-clue A is beside n
-clue A is row 3
-clue B is beside u
-clue C is row 1
-extra A is in B
-extra B is col 2
-extra B is in C
-extra C is in A
-solution A=1:3:3 B=1:2:2 C=1:1:4 V=1:4:1
+person B Ben m
+person C Carl m
+silent V Vanda f
+clue A is beside y
+clue B is row 1
+clue C is in A
+extra C is beside u
+solution A=1:2:2 B=1:1:3 C=1:3:4 V=1:4:1
 ''',
   '''
 case tutorial-051
@@ -1497,16 +1306,11 @@ Cd1 A.. A.. A..
 person A Anna f
 person B Ben m
 person C Cora f
-victim V Viola f
+silent V Viola f
 clue A is beside u
 clue A is col 4
 clue B is on d
 clue C is col 2
-extra A is in A
-extra B is in C
-extra B is col 1
-extra C is beside e
-extra C is in B
 solution A=1:4:4 B=1:3:1 C=1:1:2 V=1:2:3
 ''',
   '''
@@ -1527,47 +1331,37 @@ Co2 Co2 A.. Aq1
 person A Adam m
 person B Ben m
 person C Carl m
-victim V Vince m
+silent V Vince m
 clue A is row 4
 clue B is in A
 clue C is beside o
-extra A is beside q
-extra A is in A
-extra B is col 4
-extra B is beside q
-extra C is in C
-extra C is col 1
+extra B is row 2
 solution A=1:4:3 B=1:2:4 C=1:3:1 V=1:1:2
 ''',
   '''
 case tutorial-053
 title The Midnight Milk Pail
 setting farm
-area A Barn
-area B Pond
-area C Yard
-kind u block trough
-kind d sit boat
+area A Yard
+area B Field
+area C Pond
 kind n sit wagon
+kind e block duck
 grid Farm 4 4
-Cn3 Cn3 C.. C..
-A.. Au1 Au1 A..
-A.. Bd2 Bd2 B..
-B.. B.. B.. B..
+C.. Ce. B.. An1
+C.. B.. B.. An1
+C.. B.. Bn2 A..
+B.. B.. Bn2 A..
 person A Anna f
-person B Ben m
-person C Cora f
-victim V Vince m
-clue A is row 2
-clue B is on n
-clue C is beside d
+person B Bea f
+person C Carl m
+silent V Vlad m
+clue A is in A
+clue A is on n
+clue B is beside e
+clue C is beside n
 clue C is row 3
-extra A is in A
-extra A is beside u
-extra B is row 1
-extra B is in C
-extra C is in B
-solution A=1:2:1 B=1:1:2 C=1:3:4 V=1:4:3
+solution A=1:2:4 B=1:1:1 C=1:3:2 V=1:4:3
 ''',
   '''
 case tutorial-054
@@ -1587,106 +1381,88 @@ A.. Bq. B.. B..
 person A Anna f
 person B Bea f
 person C Carl m
-victim V Vicky f
+silent V Vicky f
 clue A is beside e
 clue A is col 2
 clue B is in A
 clue C is beside q
 clue C is row 4
-extra A is in C
-extra B is row 3
-extra B is beside d
-extra C is in B
 solution A=1:2:2 B=1:3:1 C=1:4:3 V=1:1:4
 ''',
   '''
 case tutorial-055
 title The Midnight Platform
 setting train
-area A Luggage Car
-area B Second Class
+area A Second Class
+area B First Class
 area C Engine
-kind k block trunk
 kind c sit seat
 kind i block stove
 grid Train 4 4
-A.. Ak. A.. A..
-A.. B.. Ak. A..
-B.. B.. Ci. C..
-B.. Bc. C.. C..
-person A Anna f
-person B Ben m
-person C Cora f
-victim V Vlad m
-clue A is col 3
-clue B is beside k
-clue B is col 1
-clue C is beside c
-extra A is in C
-extra A is beside i
-extra B is in A
-extra C is in B
-extra C is col 2
-solution A=1:4:3 B=1:1:1 C=1:3:2 V=1:2:4
+C.. C.. Ci. C..
+C.. C.. C.. A..
+C.. A.. Ac. A..
+A.. Ac. Bc. B..
+person A Adam m
+person B Bea f
+person C Carl m
+silent V Viola f
+clue A is beside c
+clue B is beside i
+clue C is col 4
+clue C is in B
+extra A is row 3
+solution A=1:3:2 B=1:2:3 C=1:4:4 V=1:1:1
 ''',
   '''
 case tutorial-056
 title The Midnight Lifebuoy
 setting ship
-area A Bow
-area B Deck
-area C Cabin
+area A Hold
+area B Bow
+area C Deck
 kind l block barrel
-kind a sit lifeboat
-kind b sit bed
+kind c sit chair
+kind k block crate
 grid Ship 4 4
-C.. C.. C.. C..
-C.. Cb2 Cb2 C..
-B.. B.. A.. Al.
-B.. Ba1 Ba1 A..
-person A Adam m
+B.. Bc. C.. C..
+Ck. C.. C.. C..
+Ck. A.. A.. A..
+C.. A.. A.. Al.
+person A Anna f
 person B Bea f
 person C Cora f
-victim V Vera f
-clue A is on b
-clue B is in B
-clue C is on a
-clue C is col 3
-extra A is row 2
-extra A is in C
-extra B is col 1
-extra C is in B
-solution A=1:2:2 B=1:3:1 C=1:4:3 V=1:1:4
+silent V Val m
+clue A is col 4
+clue B is in C
+clue B is col 3
+clue C is beside c
+solution A=1:3:4 B=1:2:3 C=1:1:1 V=1:4:2
 ''',
   '''
 case tutorial-057
 title The Midnight Tent Peg
 setting camp
-area A Tents
-area B Kitchen
-area C Field
+area A Lake
+area B Tents
+area C Woods
+kind w block duck
 kind n sit tent
-kind r block kitchen worktop
-kind p sit picnic blanket
+kind e block tree
 grid Camp 4 4
-A.. A.. B.. Br1
-A.. C.. C.. Br1
-An. C.. C.. B..
-A.. C.. Cp2 Cp2
+Aw. C.. C.. Ce.
+Aw. A.. C.. C..
+A.. A.. B.. B..
+A.. A.. B.. Bn.
 person A Adam m
-person B Ben m
-person C Cora f
-victim V Val m
-clue A is on p
-clue A is col 3
-clue B is beside r
-clue C is beside n
-extra A is in C
-extra B is row 3
-extra B is in B
-extra C is col 1
-extra C is in A
-solution A=1:4:3 B=1:3:4 C=1:2:1 V=1:1:2
+person B Bea f
+person C Carl m
+silent V Victor m
+clue A is col 1
+clue B is row 3
+clue B is beside n
+clue C is beside e
+solution A=1:4:1 B=1:3:4 C=1:1:3 V=1:2:2
 ''',
   '''
 case tutorial-058
@@ -1706,76 +1482,64 @@ A.. A01 A.. B..
 person A Anna f
 person B Ben m
 person C Cora f
-victim V Vanda f
+silent V Vanda f
 clue A is beside 0
 clue B is in C
 clue C is col 3
 clue C is on b
-extra A is in A
 extra A is col 1
-extra B is col 2
-extra B is beside 1
-extra C is in B
 solution A=1:4:1 B=1:1:2 C=1:3:3 V=1:2:4
 ''',
   '''
 case tutorial-059
 title The Midnight Ice Cream
 setting park
-area A Path
-area B Playground
-area C Pond
-kind h block hedge
-kind w sit swing
-kind x block rock
+area A Cafe
+area B Pond
+area C Lawn
+kind t block table
+kind k block counter
+kind b sit boat
+kind e block tree
 grid Park 4 4
-Cx. C.. Bw. B..
-C.. Cx. B.. B..
-Ah1 C.. B.. Bw.
-Ah1 A.. A.. A..
+Ce. C.. B.. Bb2
+C.. C.. B.. Bb2
+A.. A.. At. A..
+A.. A.. Ak1 Ak1
 person A Adam m
-person B Bea f
-person C Cora f
-victim V Vicky f
-clue A is in C
-clue B is row 3
-clue B is beside w
-clue C is beside h
-extra A is col 1
-extra A is beside x
-extra B is in B
-extra C is in A
-extra C is col 2
-solution A=1:2:1 B=1:3:3 C=1:4:2 V=1:1:4
+person B Ben m
+person C Carl m
+silent V Victor m
+clue A is beside e
+clue A is col 1
+clue B is beside b
+clue C is row 4
+solution A=1:2:1 B=1:1:3 C=1:4:2 V=1:3:4
 ''',
   '''
 case tutorial-060
 title The Midnight Exhibit
 setting museum
-area A Garden
-area B Dino Room
+area A Hall
+area B Cafe
 area C Gallery
-kind i block rose bush
-kind o block skeleton
-kind v block vase
+kind p block plant
+kind t block table
+kind u block statue
 grid Museum 4 4
-A.. A.. Ai. Ai.
-C.. B.. A.. A..
-C.. Bo. A.. A..
-C.. Cv. C.. Cv.
+B.. C.. C.. Cu.
+Bt. B.. C.. C..
+B.. A.. A.. A..
+B.. A.. A.. Ap.
 person A Anna f
 person B Ben m
-person C Carl m
-victim V Vicky f
-clue A is in C
-clue A is row 2
-clue B is row 1
-clue C is beside v
-extra B is in A
-extra B is beside i
-extra C is row 4
-extra C is in C
-solution A=1:2:1 B=1:1:2 C=1:4:3 V=1:3:4
+person C Cora f
+silent V Vlad m
+clue A is beside p
+clue B is col 3
+clue B is beside u
+clue C is col 1
+solution A=1:3:4 B=1:1:3 C=1:4:1 V=1:2:2
 ''',
   '''
 case tutorial-061
@@ -1795,225 +1559,193 @@ B.. C.. Cd2 C..
 person A Adam m
 person B Bea f
 person C Cora f
-victim V Vince m
+silent V Vince m
 clue A is on d
 clue A is row 4
 clue B is in A
 clue B is row 1
 clue C is beside a
-extra A is in C
-extra C is col 1
-extra C is in B
 solution A=1:4:3 B=1:1:4 C=1:2:1 V=1:3:2
 ''',
   '''
 case tutorial-062
 title The Quiet Deckchair
 setting beach
-area A Sand
-area B Dunes
-area C Sea
-kind u block umbrella
-kind y block dune
+area A Sea
+area B Cafe
+area C Rocks
+kind j block beach ball
 kind b sit boat
+kind t block table
+kind k block rock
 grid Beach 4 4
-By. C.. Cb1 Cb1
-B.. B.. C.. C..
-B.. B.. C.. C..
-A.. A.. A.. Au.
-person A Anna f
-person B Bea f
-person C Carl m
-victim V Vince m
-clue A is on b
-clue A is col 3
-clue B is in A
-clue C is beside y
-extra A is in C
-extra B is col 2
-extra C is in B
-extra C is row 2
-solution A=1:1:3 B=1:4:2 C=1:2:1 V=1:3:4
+Ck. C.. B.. Bt.
+C.. C.. B.. B..
+A.. A.. Ab1 Ab1
+A.. A.. A.. Aj.
+person A Adam m
+person B Ben m
+person C Cora f
+silent V Vanda f
+clue A is in B
+clue B is beside k
+clue B is col 1
+clue C is row 4
+extra A is beside t
+solution A=1:1:3 B=1:2:1 C=1:4:2 V=1:3:4
 ''',
   '''
 case tutorial-063
 title The Quiet Pinecone
 setting forest
-area A Cave
-area B Lake
-area C Cabin
-kind k block rock
-kind q block duck
-kind o block long table
-kind r sit rug
+area A Cabin
+area B Pines
+area C Clearing
+kind w block wardrobe
+kind e block pine tree
+kind l sit log
 grid Forest 4 4
-B.. B.. C.. C..
-Bq. Ak. C.. Cr.
-B.. A.. C.. C..
-Bq. B.. Co1 Co1
-person A Adam m
+A.. Aw1 Aw1 A..
+C.. Cl. A.. A..
+C.. C.. A.. A..
+Be. B.. B.. B..
+person A Anna f
 person B Bea f
-person C Cora f
-victim V Victor m
+person C Carl m
+silent V Vlad m
 clue A is in B
-clue B is row 4
-clue C is row 1
-clue C is beside r
-extra A is beside q
-extra A is row 3
-extra B is in B
-extra B is beside q
-extra C is in C
-solution A=1:3:1 B=1:4:2 C=1:1:4 V=1:2:3
+clue B is row 2
+clue B is beside w
+clue C is beside l
+solution A=1:4:4 B=1:2:3 C=1:3:2 V=1:1:1
 ''',
   '''
 case tutorial-064
 title The Quiet Briefcase
 setting city
 area A Park
-area B Bank
-area C Square
-kind h block hedge
-kind q block service counter
+area B Cafe
+area C Street
 kind e block tree
+kind o block long table
+kind c sit chair
+kind a sit car
 grid City 4 4
-B.. B.. B.. B..
-A.. A.. Bq2 Bq2
-A.. Ah1 A.. A..
-Ah1 Ah1 C.. Ce.
+B.. Bo1 C.. C..
+B.. Bo1 Ca2 C..
+B.. B.. Ca2 C..
+B.. Bc. Ae. A..
 person A Adam m
-person B Bea f
-person C Carl m
-victim V Vince m
-clue A is in C
-clue B is beside q
-clue C is row 3
-extra A is beside e
-extra A is col 3
-extra B is row 1
-extra B is in B
-extra C is in A
-extra C is beside h
-solution A=1:4:3 B=1:1:4 C=1:3:1 V=1:2:2
+person B Ben m
+person C Cora f
+silent V Viola f
+clue A is beside a
+clue A is row 3
+clue B is in C
+clue B is row 1
+clue C is on c
+solution A=1:3:4 B=1:1:3 C=1:4:2 V=1:2:1
 ''',
   '''
 case tutorial-065
 title The Quiet Horseshoe
 setting farm
-area A Yard
-area B House
-area C Orchard
-kind n sit wagon
-kind c sit chair
-kind x block apple tree
+area A Pond
+area B Barn
+area C House
+kind k block rock
+kind o block cow
+kind b sit bed
 grid Farm 4 4
-C.. C.. C.. Cx.
-Cx. C.. C.. B..
-A.. A.. A.. Bc.
-A.. An1 An1 B..
-person A Anna f
-person B Ben m
-person C Cora f
-victim V Victor m
-clue A is beside n
-clue B is beside x
-clue B is row 2
-clue C is on c
-extra A is row 4
-extra A is in A
-extra B is in C
-extra C is row 3
-extra C is in B
-solution A=1:4:1 B=1:2:2 C=1:3:4 V=1:1:3
+B.. B.. Cb1 C..
+B.. B.. Cb1 C..
+Bo. C.. C.. A..
+B.. Ak. A.. A..
+person A Adam m
+person B Bea f
+person C Carl m
+silent V Val m
+clue A is beside k
+clue B is col 1
+clue C is in C
+clue C is row 2
+solution A=1:4:3 B=1:1:1 C=1:2:4 V=1:3:2
 ''',
   '''
 case tutorial-066
 title The Quiet Notebook
 setting school
-area A Gym
+area A Classroom
 area B Library
-area C Classroom
-kind m sit mat
-kind q block bookshelf
+area C Gym
 kind k block blackboard
+kind q block bookshelf
+kind m sit mat
 grid School 4 4
-C.. Ck1 Ck1 B..
-Am. C.. C.. Bq.
-Am. A.. B.. B..
-A.. A.. B.. Bq.
+A.. A.. B.. B..
+Ak1 Bq. B.. Bq.
+Ak1 C.. C.. C..
+Cm. C.. C.. Cm.
 person A Anna f
-person B Bea f
-person C Carl m
-victim V Vince m
-clue A is col 4
-clue B is beside k
-clue B is col 2
-clue C is in C
-extra A is in B
-extra A is beside q
-extra B is in C
-extra C is beside k
-extra C is col 1
-solution A=1:3:4 B=1:2:2 C=1:1:1 V=1:4:3
+person B Ben m
+person C Cora f
+silent V Vicky f
+clue A is row 2
+clue B is in B
+clue C is on m
+extra B is row 1
+solution A=1:2:3 B=1:1:4 C=1:4:1 V=1:3:2
 ''',
   '''
 case tutorial-067
 title The Quiet Lantern
 setting train
-area A Luggage Car
-area B Dining Car
+area A Sleeper
+area B Luggage Car
 area C Second Class
+kind b sit bed
 kind k block trunk
-kind t block table
 kind c sit seat
 grid Train 4 4
-B.. Ak. A.. A..
-B.. Ak. A.. A..
-Bt. B.. Cc. C..
-B.. Bt. C.. C..
+A.. A.. A.. A..
+Ab1 Ab1 B.. B..
+B.. B.. B.. Bk.
+B.. Cc. C.. C..
 person A Anna f
-person B Ben m
+person B Bea f
 person C Cora f
-victim V Vince m
+silent V Vanda f
 clue A is beside k
-clue A is row 2
-clue B is row 3
-clue C is in A
-extra A is in A
-extra B is in B
-extra B is beside t
-extra C is col 4
-solution A=1:2:3 B=1:3:2 C=1:1:4 V=1:4:1
+clue B is on b
+clue B is col 2
+clue C is in C
+solution A=1:3:3 B=1:2:2 C=1:4:4 V=1:1:1
 ''',
   '''
 case tutorial-068
 title The Quiet Rope
 setting ship
-area A Deck
-area B Bridge
+area A Bridge
+area B Deck
 area C Hold
 kind c sit chair
-kind t block table
-kind l block barrel
+kind n sit long bench
+kind k block crate
 grid Ship 4 4
-Ac. A.. A.. B..
-A.. Ac. Cl. Bt.
-A.. C.. C.. C..
-Cl. C.. C.. C..
-person A Anna f
+Ac. A.. C.. C..
+A.. Ac. A.. Ck.
+B.. B.. B.. B..
+Bn1 Bn1 Bn1 B..
+person A Adam m
 person B Ben m
 person C Cora f
-victim V Vanda f
-clue A is col 3
-clue A is beside l
-clue B is in B
-clue C is beside c
-extra A is in C
-extra B is beside t
-extra B is row 1
-extra C is col 1
-extra C is in A
-solution A=1:3:3 B=1:1:4 C=1:2:1 V=1:4:2
+silent V Vlad m
+clue A is beside n
+clue A is row 4
+clue B is beside c
+clue C is in C
+extra B is row 2
+solution A=1:4:4 B=1:2:1 C=1:1:3 V=1:3:2
 ''',
   '''
 case tutorial-069
@@ -2033,16 +1765,12 @@ A.. Ay. A.. A..
 person A Anna f
 person B Ben m
 person C Cora f
-victim V Vlad m
+silent V Vlad m
 clue A is beside b
 clue B is col 2
 clue C is on b
 clue C is col 3
-extra A is in B
 extra A is row 2
-extra B is beside y
-extra B is in A
-extra C is in B
 solution A=1:2:4 B=1:3:2 C=1:1:3 V=1:4:1
 ''',
   '''
@@ -2064,76 +1792,63 @@ C.. C.. Ac. A..
 person A Anna f
 person B Ben m
 person C Carl m
-victim V Vlad m
+silent V Vlad m
 clue A is in B
 clue A is row 3
 clue B is on u
 clue C is in A
-extra B is in C
-extra B is row 1
-extra C is beside c
-extra C is col 4
+extra C is row 4
 solution A=1:3:3 B=1:1:2 C=1:4:4 V=1:2:1
 ''',
   '''
 case tutorial-071
 title The Quiet Squirrel
 setting park
-area A Playground
+area A Pond
 area B Path
-area C Rose Garden
-kind w sit swing
-kind g sit seesaw
-kind n sit bench
-kind y block rose bush
+area C Cafe
+kind x block rock
+kind u block bush
+kind k block counter
 grid Park 4 4
-C.. C.. C.. Cy.
-C.. Cy. A.. Ag1
-B.. A.. Aw. Ag1
-Bn. A.. A.. A..
+B.. B.. C.. Ax.
+Bu. C.. C.. A..
+C.. Ck1 Ax. A..
+C.. Ck1 A.. A..
 person A Anna f
-person B Ben m
-person C Carl m
-victim V Val m
-clue A is beside y
+person B Bea f
+person C Cora f
+silent V Victor m
+clue A is row 2
+clue A is beside k
 clue B is in B
-clue C is beside w
-clue C is col 2
-extra A is col 3
-extra A is in C
-extra B is on n
-extra B is row 4
-extra C is in A
-solution A=1:1:3 B=1:4:1 C=1:3:2 V=1:2:4
+clue C is row 3
+solution A=1:2:2 B=1:1:1 C=1:3:4 V=1:4:3
 ''',
   '''
 case tutorial-072
 title The Quiet Audio Guide
 setting museum
-area A Garden
-area B Cafe
-area C Dino Room
+area A Hall
+area B Gallery
+area C Garden
+kind u block statue
+kind v block vase
 kind p block plant
-kind t block table
-kind o block skeleton
 grid Museum 4 4
+C.. Cp. C.. A..
+C.. Cp. Au. A..
 C.. C.. A.. A..
-C.. C.. A.. A..
-Co. B.. A.. Ap.
-Bt. B.. Ap. A..
+Bv. B.. B.. A..
 person A Anna f
 person B Bea f
 person C Cora f
-victim V Vicky f
-clue A is beside o
+silent V Victor m
+clue A is beside v
 clue B is in C
-clue C is col 3
-extra A is col 1
-extra A is in C
-extra B is row 1
-extra C is beside p
-extra C is in A
-solution A=1:2:1 B=1:1:2 C=1:3:3 V=1:4:4
+clue B is row 3
+clue C is row 2
+solution A=1:4:2 B=1:3:1 C=1:2:4 V=1:1:3
 ''',
   '''
 case tutorial-073
@@ -2153,15 +1868,10 @@ B.. B.. B.. B..
 person A Anna f
 person B Ben m
 person C Cora f
-victim V Vicky f
+silent V Vicky f
 clue A is beside z
 clue B is row 3
 clue C is in C
-extra A is in A
-extra A is col 4
-extra B is beside 2
-extra B is in B
-extra C is row 2
 extra C is on b
 solution A=1:1:4 B=1:3:3 C=1:2:1 V=1:4:2
 ''',
@@ -2169,117 +1879,104 @@ solution A=1:1:4 B=1:3:3 C=1:2:1 V=1:4:2
 case tutorial-074
 title The Second Lifebelt
 setting beach
-area A Pier
-area B Sea
-area C Cafe
-kind t block table
-kind m sit air mattress
+area A Sea
+area B Rocks
+area C Dunes
+kind x block big rock
+kind k block rock
+kind y block dune
 grid Beach 4 4
-A.. A.. A.. A..
-At. A.. B.. B..
-Ct. C.. B.. B..
-C.. Bm1 Bm1 B..
+Cy. A.. A.. A..
+C.. A.. A.. Ax1
+C.. C.. A.. Ax1
+Cy. C.. B.. Bk.
 person A Adam m
-person B Ben m
+person B Bea f
 person C Cora f
-victim V Vince m
-clue A is col 3
-clue A is beside m
-clue B is in C
-clue C is beside t
-extra A is in B
-extra B is beside t
-extra B is col 1
-extra C is in A
-extra C is col 2
-solution A=1:3:3 B=1:4:1 C=1:2:2 V=1:1:4
+silent V Victor m
+clue A is col 4
+clue B is beside y
+clue C is in C
+clue C is row 2
+solution A=1:1:4 B=1:4:2 C=1:2:1 V=1:3:3
 ''',
   '''
 case tutorial-075
 title The Second Moss
 setting forest
-area A Cave
-area B Path
-area C Cabin
+area A Cabin
+area B Cave
+area C Lake
+kind d sit bed
 kind k block rock
-kind g block log pile
-kind r sit rug
+kind a sit canoe
 grid Forest 4 4
-Ak. A.. B.. Bg1
-A.. A.. B.. Bg1
-C.. C.. B.. Bg1
-C.. Cr. B.. B..
-person A Anna f
+A.. Ad1 A.. C..
+A.. Ad1 C.. C..
+A.. B.. C.. C..
+B.. Bk. Ca2 Ca2
+person A Adam m
 person B Bea f
-person C Cora f
-victim V Vera f
-clue A is in B
-clue A is row 2
-clue B is beside k
-clue C is row 3
-extra A is beside g
-extra B is col 2
-extra B is in A
-extra C is in C
-solution A=1:2:3 B=1:1:2 C=1:3:1 V=1:4:4
+person C Carl m
+silent V Vince m
+clue A is row 1
+clue A is on d
+clue B is in A
+clue B is row 3
+clue C is on a
+clue C is col 3
+solution A=1:1:2 B=1:3:1 C=1:4:3 V=1:2:4
 ''',
   '''
 case tutorial-076
 title The Second Pigeon
 setting city
-area A Shop
+area A Street
 area B Square
-area C Park
-kind s block shelf
-kind n sit bench
-kind e block tree
+area C Shop
+kind a sit car
+kind i block bin
+kind d block clothes rack
 grid City 4 4
-B.. B.. B.. Bn.
-B.. Bn. B.. Ce.
-Ce. C.. C.. C..
-A.. A.. As. C..
+A.. B.. B.. Bi.
+Aa1 A.. A.. B..
+Aa1 C.. A.. A..
+C.. Cd2 Cd2 A..
 person A Anna f
-person B Ben m
+person B Bea f
 person C Cora f
-victim V Vlad m
-clue A is in A
-clue A is col 1
-clue B is in C
-clue B is col 3
-clue C is col 4
-extra C is in B
-extra C is on n
-solution A=1:4:1 B=1:3:3 C=1:1:4 V=1:2:2
+silent V Victor m
+clue A is beside i
+clue B is row 4
+clue C is row 2
+clue C is in B
+solution A=1:1:3 B=1:4:1 C=1:2:4 V=1:3:2
 ''',
   '''
 case tutorial-077
 title The Second Wheelbarrow
 setting farm
-area A Yard
-area B Barn
-area C Field
-kind a sit tractor
-kind h sit hay bale
+area A Orchard
+area B Field
+area C Barn
+kind x block apple tree
 kind n sit wagon
+kind g block pig
 grid Farm 4 4
-C.. C.. A.. A..
-Cn2 A.. A.. Aa1
-Cn2 A.. A.. Aa1
-B.. B.. Bh. B..
+A.. A.. A.. A..
+Ax. Ax. A.. A..
+B.. B.. B.. Cg.
+B.. Bn1 Bn1 C..
 person A Anna f
 person B Ben m
 person C Carl m
-victim V Vince m
-clue A is on a
-clue A is row 3
-clue B is on h
-clue C is beside n
-extra A is in A
-extra B is in B
-extra B is col 3
-extra C is in C
-extra C is row 1
-solution A=1:3:4 B=1:4:3 C=1:1:1 V=1:2:2
+silent V Val m
+clue A is col 3
+clue A is beside x
+clue B is in B
+clue C is on n
+extra B is row 3
+solution A=1:2:3 B=1:3:1 C=1:4:2 V=1:1:4
 ''',
   '''
 case tutorial-078
@@ -2299,15 +1996,12 @@ C.. A.. A.. Bc.
 person A Anna f
 person B Ben m
 person C Carl m
-victim V Vera f
+silent V Vera f
 clue A is in A
 clue B is row 3
 clue C is in C
 clue C is row 4
-extra A is beside d
 extra A is col 3
-extra B is in B
-extra B is beside c
 solution A=1:2:3 B=1:3:4 C=1:4:1 V=1:1:2
 ''',
   '''
@@ -2315,29 +2009,24 @@ case tutorial-079
 title The Second Carriage
 setting train
 area A Engine
-area B Dining Car
-area C Second Class
+area B First Class
+area C Luggage Car
 kind i block stove
-kind t block table
-kind n sit long bench
+kind c sit seat
+kind l block suitcase
 grid Train 4 4
-B.. B.. C.. C..
-Bt. A.. Cn1 C..
-Ai. A.. Cn1 C..
-A.. A.. Cn1 C..
-person A Anna f
+B.. Bc. B.. Cl.
+Bc. B.. B.. C..
+A.. A.. A.. A..
+Ai. A.. A.. A..
+person A Adam m
 person B Bea f
-person C Cora f
-victim V Vlad m
-clue A is in A
-clue B is beside n
-clue B is row 1
-clue C is in A
-clue C is row 2
-extra A is beside i
-extra A is row 4
-extra B is in C
-solution A=1:4:1 B=1:1:3 C=1:2:2 V=1:3:4
+person C Carl m
+silent V Vlad m
+clue A is beside l
+clue B is on c
+clue C is col 1
+solution A=1:2:4 B=1:1:2 C=1:3:1 V=1:4:3
 ''',
   '''
 case tutorial-080
@@ -2357,16 +2046,12 @@ A.. A.. B.. Bl.
 person A Anna f
 person B Ben m
 person C Cora f
-victim V Val m
+silent V Val m
 clue A is col 1
 clue A is in A
 clue B is on b
 clue C is col 3
 clue C is beside l
-extra A is beside i
-extra B is col 2
-extra B is in C
-extra C is in B
 solution A=1:3:1 B=1:1:2 C=1:4:3 V=1:2:4
 ''',
   '''
@@ -2387,164 +2072,141 @@ B.. Br1 Br1 A..
 person A Anna f
 person B Bea f
 person C Cora f
-victim V Vince m
+silent V Vince m
 clue A is in A
 clue B is row 2
 clue C is beside r
 clue C is row 3
-extra A is col 4
-extra B is in C
-extra C is in B
 solution A=1:4:4 B=1:2:1 C=1:3:2 V=1:1:3
 ''',
   '''
 case tutorial-082
 title The Second Minibar
 setting hotel
-area A Attic
+area A Suite
 area B Pool
-area C Kitchen
+area C Garden
 kind b sit bed
-kind s sit air mattress
-kind 0 block kitchen worktop
+kind v sit diving board
+kind e block tree
 grid Hotel 4 4
-C03 C.. Bs2 B..
-C03 C.. Bs2 B..
-C.. A.. Ab1 B..
-C.. C.. Ab1 A..
+A.. A.. A.. Ab1
+B.. Bv2 B.. Ab1
+B.. Bv2 Ce. C..
+B.. B.. B.. C..
 person A Anna f
-person B Bea f
+person B Ben m
 person C Carl m
-victim V Vanda f
-clue A is row 1
+silent V Vanda f
+clue A is in A
+clue A is col 2
 clue B is on b
-clue B is row 4
-clue C is row 2
-clue C is beside 0
-extra A is in B
-extra A is beside s
-extra B is in A
-extra C is in C
-solution A=1:1:4 B=1:4:3 C=1:2:2 V=1:3:1
+clue C is col 3
+extra C is in B
+solution A=1:1:2 B=1:2:4 C=1:4:3 V=1:3:1
 ''',
   '''
 case tutorial-083
 title The Second Frisbee
 setting park
-area A Rose Garden
-area B Lawn
-area C Path
-kind y block rose bush
+area A Path
+area B Cafe
+area C Lawn
 kind n sit bench
+kind t block table
+kind u block bush
 grid Park 4 4
-Bn. B.. B.. B..
-B.. B.. A.. A..
-B.. Bn. Ay. A..
-Cn. C.. A.. A..
+B.. Bt. B.. C..
+B.. Bt. C.. C..
+An. B.. Cu. C..
+A.. B.. B.. Cu.
 person A Anna f
 person B Bea f
 person C Carl m
-victim V Vera f
-clue A is col 3
-clue B is row 1
-clue B is on n
-clue C is in C
-extra A is in A
-extra A is beside y
-extra B is in B
-extra C is col 2
-extra C is beside n
-solution A=1:2:3 B=1:1:1 C=1:4:2 V=1:3:4
+silent V Viola f
+clue A is beside u
+clue A is row 3
+clue B is in C
+clue C is beside t
+extra B is row 2
+extra C is col 1
+solution A=1:3:4 B=1:2:3 C=1:1:1 V=1:4:2
 ''',
   '''
 case tutorial-084
 title The Second Portrait
 setting museum
-area A Dino Room
-area B Hall
-area C Cafe
-kind o block skeleton
+area A Hall
+area B Dino Room
+area C Gallery
 kind u block statue
-kind g block long table
+kind o block skeleton
 grid Museum 4 4
-C.. C.. C.. A..
-Cg1 C.. A.. Ao.
-Cg1 B.. B.. B..
-B.. Bu. B.. B..
+A.. Au. A.. A..
+Cu. A.. A.. A..
+C.. C.. B.. Bo.
+C.. C.. B.. B..
 person A Anna f
-person B Bea f
-person C Cora f
-victim V Vlad m
-clue A is beside o
-clue B is row 3
-clue C is row 2
-clue C is in A
-extra A is in A
-extra A is row 1
-extra B is beside u
-extra B is in B
-extra C is beside o
-solution A=1:1:4 B=1:3:2 C=1:2:3 V=1:4:1
+person B Ben m
+person C Carl m
+silent V Vince m
+clue A is row 1
+clue B is in C
+clue B is beside u
+clue C is beside o
+solution A=1:1:3 B=1:3:1 C=1:4:4 V=1:2:2
 ''',
   '''
 case tutorial-085
 title The Stolen Doormat
 setting home
-area A Garden
-area B Hall
-area C Garage
-kind 3 block rose bush
-kind q block bookshelf
-kind a sit car
+area A Living Room
+area B Garden
+area C Bedroom
+kind d sit sofa
+kind e block tree
+kind b sit bed
 grid Home 4 4
-A.. A.. A3. A..
-A3. A.. A.. Bq.
-C.. Ca1 C.. B..
-C.. Ca1 C.. C..
-person A Anna f
-person B Ben m
+A.. A.. C.. C..
+A.. Ad1 Cb2 Cb2
+A.. Ad1 B.. Be.
+A.. A.. B.. B..
+person A Adam m
+person B Bea f
 person C Carl m
-victim V Vera f
-clue A is beside q
-clue B is in C
-clue B is col 1
-clue C is col 3
-extra A is col 4
-extra A is in B
-extra B is beside a
-extra C is in A
-extra C is beside 3
-solution A=1:3:4 B=1:4:1 C=1:2:3 V=1:1:2
+silent V Viola f
+clue A is on d
+clue B is in B
+clue C is beside e
+clue C is col 4
+extra B is col 3
+solution A=1:2:2 B=1:3:3 C=1:4:4 V=1:1:1
 ''',
   '''
 case tutorial-086
 title The Stolen Flip-Flop
 setting beach
-area A Sea
-area B Dunes
-area C Sand
-kind e sit raft
-kind y block dune
-kind d sit sunbed
+area A Sand
+area B Cafe
+area C Rocks
+kind u block umbrella
+kind t block table
+kind k block rock
 grid Beach 4 4
-A.. C.. C.. Cd.
-A.. A.. C.. C..
-A.. Ae1 C.. Cd.
-A.. Ae1 By. B..
-person A Anna f
+B.. B.. A.. A..
+Bt. B.. Au. A..
+B.. A.. Au. A..
+B.. Bt. C.. Ck.
+person A Adam m
 person B Ben m
-person C Carl m
-victim V Vlad m
-clue A is row 1
-clue A is on d
-clue B is beside e
+person C Cora f
+silent V Vanda f
+clue A is row 3
+clue B is in B
 clue B is row 4
-clue C is beside d
-extra A is in C
-extra B is in A
-extra C is row 3
-extra C is in C
-solution A=1:1:4 B=1:4:1 C=1:3:3 V=1:2:2
+clue C is beside t
+extra A is beside u
+solution A=1:3:4 B=1:4:1 C=1:2:2 V=1:1:3
 ''',
   '''
 case tutorial-087
@@ -2564,47 +2226,38 @@ A.. An1 C.. C..
 person A Adam m
 person B Ben m
 person C Carl m
-victim V Vlad m
+silent V Vlad m
 clue A is in C
 clue B is beside n
 clue B is col 2
 clue C is on l
-extra A is row 4
-extra A is beside k
-extra B is in A
-extra C is col 3
-extra C is in B
 solution A=1:4:4 B=1:1:2 C=1:2:3 V=1:3:1
 ''',
   '''
 case tutorial-088
 title The Stolen Signpost
 setting city
-area A Cafe
-area B Street
-area C Square
-kind t block table
-kind m block lamp
-kind h block hedge
+area A Bank
+area B Square
+area C Street
+kind q block service counter
+kind c sit chair
+kind e block tree
+kind a sit car
 grid City 4 4
-C.. Cm. B.. Bh1
-C.. Cm. C.. Bh1
-At. C.. B.. Bm.
-A.. B.. B.. B..
-person A Adam m
-person B Ben m
+B.. Be. A.. A..
+C.. C.. Aq1 Aq1
+Ca2 Ca2 A.. A..
+C.. C.. Ac. A..
+person A Anna f
+person B Bea f
 person C Cora f
-victim V Viola f
-clue A is beside h
-clue B is in C
-clue C is row 2
-extra A is in B
-extra A is col 3
-extra B is row 3
-extra B is beside m
-extra C is in C
-extra C is beside m
-solution A=1:1:3 B=1:3:2 C=1:2:1 V=1:4:4
+silent V Vicky f
+clue A is beside a
+clue B is on c
+clue C is in B
+extra A is col 2
+solution A=1:2:2 B=1:4:3 C=1:1:1 V=1:3:4
 ''',
   '''
 case tutorial-089
@@ -2624,102 +2277,90 @@ B.. Bu1 A.. A..
 person A Adam m
 person B Bea f
 person C Cora f
-victim V Vicky f
+silent V Vicky f
 clue A is on h
 clue B is beside x
 clue C is row 1
 clue C is in B
-extra A is in A
-extra A is row 3
-extra B is in C
-extra B is col 2
 solution A=1:3:4 B=1:2:2 C=1:1:3 V=1:4:1
 ''',
   '''
 case tutorial-090
 title The Stolen Report Card
 setting school
-area A Classroom
-area B Yard
+area A Canteen
+area B Gym
 area C Hall
-kind k block blackboard
-kind n sit bench
-kind c sit chair
+kind u block counter
+kind m sit mat
+kind t block table
 grid School 4 4
-A.. A.. A.. Bn.
-Ak1 B.. B.. B..
-Ak1 C.. B.. B..
-Cc. C.. Bn. B..
-person A Anna f
-person B Ben m
-person C Cora f
-victim V Vince m
-clue A is beside k
-clue B is in C
-clue C is on n
-extra A is in A
-extra A is col 1
-extra B is row 3
-extra C is in B
-extra C is row 4
-solution A=1:1:1 B=1:3:2 C=1:4:3 V=1:2:4
+C.. Ct. Ct. B..
+C.. C.. A.. B..
+C.. C.. A.. Bm.
+C.. A.. Au1 Au1
+person A Adam m
+person B Bea f
+person C Carl m
+silent V Victor m
+clue A is row 1
+clue B is on m
+clue C is beside u
+solution A=1:1:1 B=1:3:4 C=1:4:2 V=1:2:3
 ''',
   '''
 case tutorial-091
 title The Stolen Compartment
 setting train
-area A Engine
-area B Dining Car
-area C Sleeper
-kind i block stove
+area A Dining Car
+area B Second Class
+area C Luggage Car
 kind t block table
-kind b sit bed
+kind c sit seat
+kind k block trunk
 grid Train 4 4
-A.. C.. C.. Cb1
-A.. A.. C.. Cb1
-Ai. B.. B.. B..
-B.. B.. Bt. Bt.
-person A Adam m
-person B Ben m
+C.. Ck. C.. Ck.
+A.. C.. C.. C..
+A.. B.. B.. Bc.
+At. A.. B.. Bc.
+person A Anna f
+person B Bea f
 person C Carl m
-victim V Val m
-clue A is col 2
-clue A is in C
-clue B is beside b
-clue C is row 4
-extra B is in C
-extra B is col 3
-extra C is in B
-solution A=1:1:2 B=1:2:3 C=1:4:1 V=1:3:4
+silent V Vera f
+clue A is on c
+clue A is row 4
+clue B is beside k
+clue B is row 2
+clue C is in B
+extra C is col 3
+solution A=1:4:4 B=1:2:2 C=1:3:3 V=1:1:1
 ''',
   '''
 case tutorial-092
 title The Stolen Chart
 setting ship
-area A Cabin
-area B Hold
-area C Deck
-kind b sit bed
-kind k block crate
-kind n sit long bench
+area A Galley
+area B Bridge
+area C Bow
+kind i block kitchen worktop
+kind t block table
+kind a sit lifeboat
 grid Ship 4 4
-C.. A.. A.. A..
-C.. A.. Ab1 Ab1
-C.. C.. C.. Bk.
-Cn2 Cn2 Cn2 B..
-person A Anna f
-person B Bea f
-person C Cora f
-victim V Val m
-clue A is on b
-clue B is in A
-clue C is beside n
-clue C is col 3
-extra A is in A
-extra A is row 2
-extra B is col 2
-extra C is in C
-solution A=1:2:4 B=1:1:2 C=1:3:3 V=1:4:1
+A.. A.. B.. B..
+A.. Ai1 Bt. C..
+A.. Ai1 C.. C..
+C.. C.. Ca2 Ca2
+person A Adam m
+person B Ben m
+person C Carl m
+silent V Val m
+clue A is in A
+clue B is in B
+clue C is col 4
+clue C is beside a
+extra A is col 1
+extra A is beside i
+solution A=1:2:1 B=1:1:3 C=1:3:4 V=1:4:2
 ''',
   '''
 case tutorial-093
@@ -2739,14 +2380,11 @@ B.. By. B.. B..
 person A Adam m
 person B Ben m
 person C Carl m
-victim V Viola f
+silent V Viola f
 clue A is in A
 clue A is row 1
 clue B is row 4
 clue C is beside f
-extra B is in B
-extra C is row 2
-extra C is in C
 solution A=1:1:1 B=1:4:4 C=1:2:3 V=1:3:2
 ''',
   '''
@@ -2768,16 +2406,11 @@ C.. C.. C.. B..
 person A Anna f
 person B Ben m
 person C Carl m
-victim V Vince m
+silent V Vince m
 clue A is beside p
 clue B is on s
 clue B is col 3
 clue C is beside k
-extra A is row 1
-extra A is in A
-extra B is in B
-extra C is in C
-extra C is row 4
 solution A=1:1:1 B=1:3:3 C=1:4:2 V=1:2:4
 ''',
   '''
@@ -2798,16 +2431,12 @@ Cy. C.. A.. A..
 person A Adam m
 person B Ben m
 person C Cora f
-victim V Vince m
+silent V Vince m
 clue A is row 2
 clue B is in C
 clue C is on n
-extra A is beside u
-extra A is in A
-extra B is row 3
 extra B is beside y
-extra C is col 4
-extra C is in B
+extra B is col 1
 solution A=1:2:2 B=1:3:1 C=1:1:4 V=1:4:3
 ''',
   '''
@@ -2816,29 +2445,25 @@ title The Stolen Relic
 setting museum
 area A Hall
 area B Dino Room
-area C Cafe
-kind d block display case
+area C Gift Shop
 kind u block statue
 kind o block skeleton
-kind k block counter
+kind d block display case
 grid Museum 4 4
-Ck2 B.. A.. A..
-Ck2 Bo. A.. Au.
-C.. C.. A.. A..
-C.. C.. Ad1 Ad1
-person A Adam m
+C.. C.. B.. Bo.
+C.. A.. B.. B..
+Cd1 A.. A.. Au.
+Cd1 C.. A.. A..
+person A Anna f
 person B Bea f
-person C Cora f
-victim V Vince m
-clue A is in C
-clue B is col 4
-clue C is beside o
-extra A is col 1
-extra B is beside d
-extra B is beside u
-extra C is in B
-extra C is col 2
-solution A=1:4:1 B=1:3:4 C=1:1:2 V=1:2:3
+person C Carl m
+silent V Victor m
+clue A is beside d
+clue A is col 1
+clue B is in B
+clue C is beside u
+extra B is beside o
+solution A=1:2:1 B=1:1:3 C=1:4:4 V=1:3:2
 ''',
   '''
 case tutorial-097
@@ -2858,104 +2483,87 @@ C.. B.. Bz2 Bz2
 person A Adam m
 person B Bea f
 person C Carl m
-victim V Vlad m
+silent V Vlad m
 clue A is row 4
 clue B is on b
 clue C is beside d
-extra A is in B
-extra A is beside z
-extra B is in C
-extra B is row 2
-extra C is in A
-extra C is row 1
 solution A=1:4:2 B=1:2:1 C=1:1:4 V=1:3:3
 ''',
   '''
 case tutorial-098
 title The Crooked Bucket
 setting beach
-area A Sand
-area B Sea
-area C Rocks
-kind w sit towel
+area A Sea
+area B Pier
+area C Cafe
 kind m sit air mattress
-kind q sit swim ring
-kind k block rock
+kind c sit chair
+kind n block counter
 grid Beach 4 4
-A.. B.. Bq. B..
-A.. Bm1 Bm1 B..
-Aw. A.. A.. B..
-A.. C.. Ck. B..
-person A Anna f
-person B Bea f
-person C Carl m
-victim V Val m
+A.. A.. A.. A..
+A.. Am1 Am1 A..
+B.. Bc. C.. Cn2
+B.. B.. C.. Cn2
+person A Adam m
+person B Ben m
+person C Cora f
+silent V Vicky f
 clue A is on m
-clue B is in A
-clue B is row 1
-clue C is beside w
-extra A is in B
-extra A is beside q
-extra C is col 2
-extra C is in A
-solution A=1:2:3 B=1:1:1 C=1:3:2 V=1:4:4
+clue B is row 4
+clue B is beside c
+clue C is in B
+extra C is col 1
+solution A=1:2:3 B=1:4:2 C=1:3:1 V=1:1:4
 ''',
   '''
 case tutorial-099
 title The Crooked Hollow
 setting forest
-area A Clearing
-area B Cave
+area A Cabin
+area B Lake
 area C Path
+kind w block wardrobe
+kind b sit boat
 kind l sit log
-kind k block rock
-kind n sit fallen tree
 grid Forest 4 4
-Cn1 C.. Bk. B..
-Cn1 C.. Al. A..
-Cn1 C.. A.. A..
-C.. C.. A.. A..
-person A Anna f
-person B Ben m
+Cl. A.. Bb2 B..
+C.. A.. Bb2 B..
+A.. A.. B.. B..
+Aw1 Aw1 B.. B..
+person A Adam m
+person B Bea f
 person C Carl m
-victim V Vlad m
-clue A is in A
-clue A is row 3
-clue B is beside n
+silent V Vanda f
+clue A is in C
 clue B is row 1
-clue C is on l
-extra B is in C
-extra C is in A
-extra C is row 2
-solution A=1:3:4 B=1:1:2 C=1:2:3 V=1:4:1
+clue B is beside b
+clue C is in A
+extra C is row 3
+solution A=1:2:1 B=1:1:4 C=1:3:2 V=1:4:3
 ''',
   '''
 case tutorial-100
 title The Crooked Receipt
 setting city
-area A Cafe
-area B Shop
-area C Bank
-kind o block long table
-kind y block display case
+area A Bank
+area B Square
+area C Shop
 kind q block service counter
+kind e block tree
+kind y block display case
 grid City 4 4
-A.. A.. B.. By2
-A.. Ao1 B.. By2
-A.. Ao1 C.. C..
-Cq3 Cq3 C.. C..
+C.. Cy2 Cy2 C..
+A.. A.. A.. Aq1
+B.. B.. A.. Aq1
+B.. Be. A.. A..
 person A Adam m
-person B Ben m
+person B Bea f
 person C Cora f
-victim V Val m
-clue A is col 2
-clue B is beside q
-clue C is in C
-extra A is in A
-extra A is beside o
-extra B is in C
-extra B is row 4
-extra C is row 3
-solution A=1:1:2 B=1:4:3 C=1:3:4 V=1:2:1
+silent V Victor m
+clue A is in C
+clue B is beside e
+clue C is beside q
+clue C is row 4
+solution A=1:1:1 B=1:3:2 C=1:4:4 V=1:2:3
 ''',
 ];

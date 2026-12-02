@@ -47,7 +47,7 @@ person B Bea f
 person C Carl m
 person D Dana f
 person E Eva f
-victim V Vanda f
+silent V Vanda f
 clue A is not beside k
 clue B is border
 clue C is line col o
@@ -87,7 +87,7 @@ person B Bea f
 person C Cora f
 person D Dana f
 person E Eva f
-victim V Victor m
+silent V Victor m
 clue A is in D
 clue A is row 1
 clue B dir C 0 1
@@ -302,8 +302,8 @@ void main() {
       expect(victim.lines, <(int, bool, int)>[(0, false, 4)]);
       // The victim's marks as the walk has shown them (GEN-052), among
       // them the one square in column 5.
-      expect(victim.others.keys, <int>[c.victim]);
-      expect(victim.others[c.victim], contains(_at(c, 5, 2)));
+      expect(victim.others.keys, <int>[c.silent]);
+      expect(victim.others[c.silent], contains(_at(c, 5, 2)));
       expect(walkLeaps(c, s.pos, h, walk, Mode.detective), isEmpty);
       final last = walk.steps[3];
       expect(last.technique, Technique.lastInLine);
@@ -329,7 +329,7 @@ void main() {
       for (final who in <String>['Bea', 'Dana', 'Eva']) {
         expect(first.gone[_person(c, who)], first.left, reason: who);
       }
-      expect(first.gone[c.victim], first.left);
+      expect(first.gone[c.silent], first.left);
       expect(
         walk.steps.where((WalkStep w) => w.text == first.text),
         hasLength(1),

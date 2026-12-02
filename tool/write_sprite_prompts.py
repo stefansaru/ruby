@@ -71,6 +71,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 import sprite_prompts_variants as variants  # noqa: E402  (docs/Art.md 12.14)
 import sprite_prompts_ornaments as ornaments  # noqa: E402  (docs/Art.md 12.16)
 import sprite_prompts_rooms as rooms  # noqa: E402  (docs/Art.md 12.20)
+import sprite_prompts_ruby as ruby  # noqa: E402  (the ruby round, docs/Art.md 12.24)
 
 ROOT = Path(__file__).resolve().parent.parent
 SETTINGS = ROOT / "lib" / "data" / "settings.dart"
@@ -212,13 +213,13 @@ CELL = 192  # sheet pixels per cell, as in pushy's object sheets
 # Shared text.
 
 GAME = (
-    'These sprites are for "Detective Sudoku", a cosy murder-mystery logic puzzle for phones. '
+    'These sprites are for "Ruby Detective Sudoku", a cosy mystery logic puzzle for phones. '
     "The screen shows a small map seen from above: a grid of square cells divided into named areas "
     "(Kitchen, Garden, Pond...) by thick walls. Objects stand on some cells. The player reads short "
-    "clues (\"She was beside a table\", \"He was on a chair\") and places one suspect token per row and "
-    "column until only one square is left for the victim; whoever shared the victim's area is the "
-    "murderer. The mood is a board game on a rainy afternoon: warm, tidy, friendly. Nothing is shown "
-    "of the crime itself.\n\n"
+    "clues (\"She was beside a table\", \"He was on a chair\") and places one token per row and "
+    "column until only one square is left for the stolen ruby; whoever shared its area is the "
+    "thief. The mood is a board game on a rainy afternoon: warm, tidy, friendly. Nothing is shown "
+    "of the theft itself.\n\n"
     "In the game one cell is drawn 30-56 pixels wide, so everything must read instantly at that size, "
     "and the player must be able to tell at a glance WHICH object is on a cell, because the clues name "
     "objects."
@@ -756,7 +757,7 @@ def drawn_elsewhere(name, own):
     places that wait stands in the Christmas village. Such an object has
     its drawing and is asked for nowhere again."""
     return any(name in looks for looks in (LOOKS, CHRISTMAS_LOOKS, MORE_LOOKS)
-               if looks is not own)
+               if looks is not own) or name in {n for n, _, _ in WAITING_ONE}  # 12.24
 
 
 def check_christmas(everyday):
@@ -1035,8 +1036,8 @@ def check_more(everyday):
         if name in drawn and (k["sit"], k["wide"]) != (drawn[name]["sit"], drawn[name]["wide"]):
             problems.append(f"object {name!r} differs from the places already drawn (sit/wide)")
     for name in MORE_SHEET_1 + MORE_SHEET_2 + MORE_WIDE:
-        if name not in new and name not in used:
-            problems.append(f"object {name!r} is on a sheet but not new in more_settings.dart")
+        if name not in new and name not in used:  # a note since the places moved (12.24)
+            print(f"note     {name!r} is on a sheet but not new in more_settings.dart")
     known = {n for n, _ in FLOORS} | {n for n, _ in CHRISTMAS_FLOORS}
     for floor in sorted(floors - known):
         problems.append(f"more_settings.dart uses unknown floor {floor!r}")
@@ -1798,7 +1799,8 @@ def read_names():
 def read_victims():
     """The (her, his) name pairs the generator gives the one who is found."""
     text = SCENE_DART.read_text(encoding="utf-8")
-    block = re.search(r"_victims\s*=\s*<[^>]*>\[(.*?)\];", text, flags=re.S)
+    # `_silentNames` since the ruby round (2026-12-02); `_victims` before.
+    block = re.search(r"_(?:victims|silentNames)\s*=\s*<[^>]*>\[(.*?)\];", text, flags=re.S)
     pairs = re.findall(r"\('(\w+)',\s*'(\w+)'\)", block.group(1)) if block else []
     if not pairs:
         sys.exit(f"{SCENE_DART}: no `_victims` found - has the format changed?")
@@ -2896,6 +2898,8 @@ LONG_OBJECTS.update(WAITING_OBJECTS)
 LONG_OBJECTS["service counter"] = variants.SERVICE_COUNTER  # problem 21, 2026-12-01
 LONG_OBJECTS["kitchen worktop"] = variants.KITCHEN_WORKTOP  # owner, 2026-12-02 (12.18)
 LONG_OBJECTS.update(rooms.OBJECTS)  # the rooms left thin, 2026-12-02 (12.20)
+LONG_OBJECTS.update(ruby.OBJECTS)  # the ruby round (12.24): rooms of places to come,
+LONG_PROPOSED.extend(ruby.OBJECTS)  # so in no area of the packs yet (plan: ruby_round)
 
 LONG_DRAWN = ["bed", "car", "boat", "tractor", "lifeboat", "canoe", "sofa", "sleigh",
               "rickshaw", "long table", "counter", "bookcase", "hedge", "long sofa",
@@ -3049,8 +3053,9 @@ for _place, _area in variants.SERVICE_ROOMS:  # the service counter's rooms (12.
 # The kitchen worktop in every Kitchen and the Galley (owner, 2026-12-02, 12.18);
 # the counter (it has a till) is no longer added to a Kitchen.
 for _place, _area in variants.WORKTOP_ROOMS:
-    LONG_ADD[_place].setdefault(_area, []).append("kitchen worktop")
+    LONG_ADD.setdefault(_place, {}).setdefault(_area, []).append("kitchen worktop")
 rooms.add_to_plan(LONG_ADD)  # the rooms left thin (12.20)
+ruby.add_to_plan(LONG_ADD)  # the winter places of the ruby round (12.24)
 
 LONG_MIN = 3  # objects of several squares every area must have
 
@@ -3164,7 +3169,7 @@ def plan_json(plan):
                  for name, (shape, sit, landmark, _, _, _) in WAITING_OBJECTS.items()],
         areas=check_waiting())
     return json.dumps(dict(objects=objects, areas=plan, one_square=rooms.ONE_ROOMS,
-                           waiting=waiting), indent=1) + "\n"
+                           waiting=waiting, ruby_round=ruby.plan()), indent=1) + "\n"
 
 
 # What stands in each area of the sixteen places that wait, once they join the
@@ -3335,10 +3340,13 @@ def check_waiting():
         elif LONG_OBJECTS[name][:2] != (shape, sit):
             problems.append(f"{name!r}: LONG_OBJECTS says {LONG_OBJECTS[name][:2]}, "
                             f"more_settings.dart says {(shape, sit)}")
-    if [p for p, _ in places] != list(WAITING_LONG):
-        problems.append(f"WAITING_LONG has {list(WAITING_LONG)}, more_settings.dart "
-                        f"{[p for p, _ in places]}")
-    used = set()
+    # A place that joined the packs in the ruby round (2026-12-02) left the file: a note.
+    here = [p for p, _ in places]
+    for place in (p for p in WAITING_LONG if p not in here):
+        print(f"note     WAITING_LONG: {place} is no longer in more_settings.dart (in a pack)")
+    if here != [p for p in WAITING_LONG if p in here]:
+        problems.append(f"WAITING_LONG has {list(WAITING_LONG)}, more_settings.dart {here}")
+    used = {n for areas in WAITING_LONG.values() for objects in areas.values() for n in objects}
     for place, areas in places:
         plan = WAITING_LONG.get(place, {})
         if [a for a, _ in areas] != list(plan):
@@ -3697,6 +3705,7 @@ LONG_SHEETS[variants.SERVICE_AGAIN] = variants.service_again_sheet()  # new13 (1
 LONG_SHEETS["objects_long_38"]["share"] = 0.95
 LONG_SHEETS[variants.TRAM_AGAIN] = variants.tram_again_sheet()  # new13 (12.19)
 LONG_SHEETS.update(rooms.sheets())  # the rooms left thin (12.20)
+LONG_SHEETS.update(ruby.long_sheets())  # the ruby round (12.24)
 variants.NOT_CUT.update(rooms.NOT_CUT)  # their lying drawings refused (12.21)
 LONG_IMPORTANT = len(LONG_DRAWN_SHEETS) + len(LONG_DRAWN_CORNERS)
 
@@ -3976,6 +3985,9 @@ def long_sheet_prompt(sheet):
 # Names the checks against lib/data/ let pass: they are on sheets of their
 # own (objects_long and the sheets above), not on the one-square sheets.
 LONG_NAMES = set(LONG_LOOKS) | {n for n in LONG_OBJECTS if n not in LONG_DRAWN}
+# And the one-square kinds on sheets of their own: the ball basket (12.20; in
+# settings.dart since aed3577, which this check refused) and the ruby round's.
+LONG_NAMES |= set(rooms.ONE_ROOMS) | set(ruby.ONE_KINDS)
 
 
 # ---------------------------------------------------------------------------
@@ -4961,7 +4973,7 @@ LONG_AGAIN = [sheet for sheet, s in LONG_SHEETS.items()
               or sheet in LONG_SHEET_AGAIN or s.get("again") or s.get("short")]
 # ... then the vehicles drawn again, the most seen first.
 LONG_AGAIN += [sheet for sheet, s in LONG_SHEETS.items() if s.get("redraw")]
-NEW_SHEETS = [*variants.REDRAW, variants.WORKTOP_SHEET, *ornaments.SHEETS, *UI_SHEETS, "overlays_4", "overlays_5", *LONG_AGAIN, "objects_nature", "objects_shelf",
+NEW_SHEETS = [*ruby.SHEETS, *variants.REDRAW, variants.WORKTOP_SHEET, *ornaments.SHEETS, *UI_SHEETS, "overlays_4", "overlays_5", *LONG_AGAIN, "objects_nature", "objects_shelf",
               "heads_victims", "heads_cats_3", "heads_cats_4", "heads_mice",
               "heads_christmas_2", "christmas_lost_2",
               *[sheet for sheet in LONG_SHEETS
@@ -4973,7 +4985,7 @@ NEW_SHEETS = [*variants.REDRAW, variants.WORKTOP_SHEET, *ornaments.SHEETS, *UI_S
               # (12.14) before the places that wait; the steps again first
               # of those.
               *variants.FIRST, *variants.RETRY, *rooms.SHEETS_ALL, *WAITING_ORDER]
-IMPORTANT = len(variants.REDRAW) + 1 + len(ornaments.SHEETS) + len(UI_SHEETS) + 2 + len(LONG_AGAIN) + 2 + 6 + LONG_IMPORTANT
+IMPORTANT = len(ruby.SHEETS) + len(variants.REDRAW) + 1 + len(ornaments.SHEETS) + len(UI_SHEETS) + 2 + len(LONG_AGAIN) + 2 + 6 + LONG_IMPORTANT
 
 # Every image that has a prompt, in the order to generate it.
 ORDER = ["objects_sit", "objects_indoor", "objects_outdoor", "people", "terrain",
@@ -5186,6 +5198,7 @@ def why_and_how():
     out.update(variants.notes(sys.modules[__name__]))
     out.update(ornaments.notes(sys.modules[__name__]))
     out.update(rooms.notes(sys.modules[__name__]))
+    out.update(ruby.notes(sys.modules[__name__]))
     return out
 
 
@@ -5345,6 +5358,7 @@ def build_prompts():
         **{sheet: variants.redraw_prompt(sheet, me) for sheet in variants.REDRAW},
         **{sheet: ornaments.ornaments_prompt(sheet, me) for sheet in ornaments.SHEETS},
         rooms.ONE_SHEET: rooms.one_prompt(me),
+        **ruby.prompts(me),
         **{sheet: variants.variants_prompt(sheet, me) for sheet in variants.VARIANT_SHEETS},
         **{sheet: long_sheet_prompt(sheet) for sheet in LONG_SHEETS
            if sheet not in LONG_SUPERSEDED},
@@ -5426,8 +5440,9 @@ def main():
     orn = [n for n in todo if n in ornaments.SHEETS and n not in again]
     work = [n for n in todo if n == variants.WORKTOP_SHEET]
     thin = [n for n in todo if n in rooms.SHEETS_ALL and n not in again]
-    rest = [n for n in todo
-            if n not in redrawn + again + new_ui + waiting + firsts + dune + orn + work + thin]
+    rubies = [n for n in todo if n in ruby.SHEETS]
+    rest = [n for n in todo if n not in redrawn + again + new_ui + waiting + firsts + dune
+            + orn + work + thin + rubies]
 
     def numbers(names):
         at = [todo.index(n) + 1 for n in names]
@@ -5437,6 +5452,10 @@ def main():
 
     first = (
         f"FOR THE OWNER: {len(todo)} prompt{'' if len(todo) == 1 else 's'}. "
+        + (f"{numbers(rubies)}: the ruby round (owner, 2026-12-02): the stolen things, the "
+           "necklace without red, the cat finds, the cat things and the roof tiles, the "
+           "winter things, the Christmas objects that showed a lost thing, and the icon and "
+           "banner with a ruby under the glass. " if rubies else "")
         + (f"{numbers(dune)}: the dune and the snow pile drawn again, both variants: they "
            "block but looked like ground to stand on (problem 28). " if dune else "")
         + (f"{numbers(work)}: the kitchen worktop, a counter without a till for the "

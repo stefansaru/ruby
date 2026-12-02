@@ -33,60 +33,51 @@ mixin FrStory on WordingBase, FrCommon, FrStatements {
       ? 'un ami'
       : (mode == Mode.cat ? 'un chat' : 'une personne');
 
+  /// « **Le rubis volé.** Exactement une personne est dans sa zone. »
+  /// (the English of 2026-12-02; a draft no native speaker has read, TODO
+  /// 142).
   @override
-  String victimLine(CaseDef c, Mode mode) {
-    final v = c.people[c.victim];
-    final male = v.gender == Gender.male;
-    final find = findOf(c, mode);
-    if (find.key == 'victim') {
-      return frTypo(
-        '**La victime.** ${male ? 'Il était seul' : 'Elle était seule'} '
-        'avec le meurtrier.',
-      );
-    }
-    final f = findEntry(find);
+  String silentLine(CaseDef c, Mode mode) {
+    final f = findEntry(findOf(c, mode));
+    final sa = f.noun.plural ? 'leur' : 'sa';
     return frTypo(
       '**${capital(f.noun.theWord)} ${f.what}.** '
-      'Exactement ${oneOf(c, mode)} est dans sa ${term('area', 'zone')}.',
+      'Exactement ${oneOf(c, mode)} est dans $sa ${term('area', 'zone')}.',
     );
   }
 
+  /// « **Anna** était la seule personne avec le rubis dans la
+  /// Bibliothèque. Anna a pris le rubis. » (2026-12-02).
   @override
   String solvedLine(CaseDef c, List<int> pos, Mode mode) {
-    final who = c.people[c.murdererIn(pos)];
+    final who = c.people[c.answerIn(pos)];
     final male = who.gender == Gender.male;
-    final culprit = personName(who);
-    final victim = personName(c.people[c.victim]);
-    final area = inAreaPlain(c, c.cells[pos[c.victim]].area);
+    final taker = personName(who);
+    final silent = personName(c.people[c.silent]);
+    final area = inAreaPlain(c, c.cells[pos[c.silent]].area);
     final find = findOf(c, mode);
-    if (find.key == 'victim') {
-      return frTypo(
-        '**$culprit** était ${male ? 'seul' : 'seule'} avec $victim $area. '
-        '$culprit est ${male ? 'le meurtrier' : 'la meurtrière'}.',
-      );
-    }
     final f = findEntry(find);
     final only = cats(c, mode)
         ? 'le seul chat'
         : c.lost != null
         ? (male ? 'le seul ami' : 'la seule amie')
-        : (male ? 'le seul' : 'la seule');
-    final with_ = find.named ? victim : f.noun.theWord;
+        : 'la seule personne';
+    final with_ = find.named ? silent : f.noun.theWord;
     return frTypo(
-      '**$culprit** était $only avec $with_ $area. '
-      '$culprit ${f.did} ${f.noun.theWord}.',
+      '**$taker** était $only avec $with_ $area. '
+      '$taker ${f.did} ${f.noun.theWord}.',
     );
   }
 
   @override
   List<String> howToPlay(Mode mode) {
     final (who, last, answer) = switch (mode) {
+      // The English of 2026-12-02 (owner).
       Mode.detective => (
         'suspect',
-        "la **victime**, ou sur l'objet volé ou caché",
-        'La seule personne dans la même zone que la victime est le '
-            "**meurtrier** ; celle qui est dans la même zone qu'un objet "
-            "l'a **pris** ou **caché**.",
+        'ce qui a été **volé**',
+        "La seule personne dans la même zone est le **voleur** : c'est elle "
+            "qui l'a pris.",
       ),
       Mode.cat => (
         'chat',
@@ -208,7 +199,9 @@ mixin FrHints on WordingBase, FrCommon, FrStatements, FrStory {
 
   @override
   String hintTakeOff(CaseDef c, int person, Mode mode) {
-    final la = pieceFem(c, person, mode) ? 'la' : 'le';
+    final plural =
+        isThing(c, person, mode) && findEntry(findOf(c, mode)).noun.plural;
+    final la = plural ? 'les' : (pieceFem(c, person, mode) ? 'la' : 'le');
     return frTypo(
       'Retirez ${piece(c, person, mode)} de cette case et placez-$la '
       'ailleurs.',
@@ -219,15 +212,10 @@ mixin FrHints on WordingBase, FrCommon, FrStatements, FrStory {
   /// or who said the statement and the statement itself.
   String because(CaseDef c, int? index, Mode mode, int? lie) {
     if (index == null) return '';
-    if (index == victimRule) {
+    if (index == silentRule) {
       final find = findOf(c, mode);
-      // "La zone de la victime", not "cette zone": said also when the area
-      // is not yet one the grid can light (2026-12-02, TODO 186).
-      if (find.key == 'victim') {
-        return 'La victime était seule avec le meurtrier, donc la '
-            "${term('area', 'zone')} de la victime contient exactement "
-            '**deux** personnes.';
-      }
+      // "La zone du rubis", not "cette zone": said also when the area is
+      // not yet one the grid can light (2026-12-02, TODO 186).
       final f = findEntry(find);
       final it = f.noun.theWord;
       final zone = "la ${term('area', 'zone')} ${f.noun.du}${f.noun.word}";
@@ -299,6 +287,23 @@ mixin FrHints on WordingBase, FrCommon, FrStatements, FrStory {
         return frTypo(
           "$line$where doit contenir quelqu'un, et $only ${named(p)} peut "
           'encore y être.',
+        );
+      case Technique.oneFreeSquare:
+        // Agent draft (2026-12-02), not read by a native speaker.
+        final (grid, isRow, index) = s.line!;
+        final where = two ? ' de la grille ${gridName(c, grid)}' : '';
+        final cell = c.cells[s.square!];
+        final line = isRow
+            ? 'La **ligne ${index + 1}**'
+            : 'La **colonne ${index + 1}**';
+        final across = isRow
+            ? '**colonne ${cell.col + 1}**'
+            : '**ligne ${cell.row + 1}**';
+        return frTypo(
+          "$line$where n'a plus qu'une case libre, donc quelqu'un est sur la "
+          'case **${square(c, s.square!)}**, et personne '
+          "d'autre ne peut être dans la $across"
+          "${two ? ' de cette grille' : ''}.",
         );
       case Technique.intersection:
         // 2026-12-01 (problem 26): the line, or the squares, named.
@@ -407,8 +412,8 @@ mixin FrHints on WordingBase, FrCommon, FrStatements, FrStory {
             '$all';
       case DeadEndKind.count:
         final i = dead.clue;
-        if (i == null || i == victimRule) {
-          return 'ce que dit la carte ${pieceDe(c, c.victim, mode)} serait '
+        if (i == null || i == silentRule) {
+          return 'ce que dit la carte ${pieceDe(c, c.silent, mode)} serait '
               'faux';
         }
         if (i == noTouchRule) return 'deux seraient sur des cases voisines';

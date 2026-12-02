@@ -13,9 +13,10 @@ import 'es_names.dart';
 import 'es_statements.dart';
 
 mixin EsUi on WordingBase, EsNames, EsCommon {
-  /// A working title, and a name: it stays as it is.
+  /// A working title, and a name: it stays as it is ("Ruby Detective
+  /// Sudoku" since 2026-12-02, owner).
   @override
-  String get appTitle => 'Detective Sudoku';
+  String get appTitle => 'Ruby Detective Sudoku';
 
   @override
   String get christmasTitleBar => 'Casos de Navidad';
@@ -35,9 +36,10 @@ mixin EsUi on WordingBase, EsNames, EsCommon {
 
   @override
   String modeLabel(Mode mode) => switch (mode) {
-    Mode.detective => 'Modo detective',
-    Mode.cat => 'Modo gatos',
-    Mode.christmas => 'Modo Navidad',
+    // The three doors of the main page (owner, 2026-12-02).
+    Mode.detective => 'Detective',
+    Mode.cat => 'Gatos',
+    Mode.christmas => 'Navidad',
   };
 
   @override
@@ -189,7 +191,8 @@ mixin EsUi on WordingBase, EsNames, EsCommon {
   /// What is the same word in Spanish and in English, on purpose.
   @override
   Set<String> get sameAsEnglish => const <String>{
-    'Detective Sudoku',
+    // The game's name is English in every language (owner, 2026-12-02).
+    'Ruby Detective Sudoku',
     'Tutorial',
     'Normal',
     // Names that are the same word in both languages.
@@ -234,10 +237,10 @@ mixin EsUi on WordingBase, EsNames, EsCommon {
 
   /// What a placeholder stands for. The forms Spanish defines:
   ///
-  /// - `{V}` "la víctima", `{V:de}` "de la víctima" / "del ratón",
-  ///   `{V:a}` "a la víctima" / "al ratón", `{TheV}` "La víctima";
-  /// - `{culprit}` "el asesino" (nobody in particular), `{culprit:es}`
-  ///   agreeing with the one it is in this lesson ("la asesina");
+  /// - `{V}` "el rubí", `{V:de}` "del rubí" / "del ratón",
+  ///   `{V:a}` "al rubí" / "al ratón", `{TheV}` "El rubí";
+  /// - `{culprit}` "el ladrón" (nobody in particular), `{culprit:es}`
+  ///   agreeing with the one it is in this lesson ("la ladrona");
   /// - `{one}` and `{ones}` with the forms of [_one] and [_ones];
   /// - `{man}`, `{men}`, `{Men}`, `{women}`: "hombre", "hombres",
   ///   "Hombres", "mujeres"; for cats "macho", "machos", "hembras"; at
@@ -261,11 +264,8 @@ mixin EsUi on WordingBase, EsNames, EsCommon {
     }
     final find = findOf(c, mode);
     final cast = castOf(c, mode);
-    // "la víctima" in the detective's story; the thing or the animal by
-    // its name in the others.
-    final v = find.named && cast == EsCast.people
-        ? esFinds['victim']!.noun
-        : findWords(find).noun;
+    // The thing or the animal by its name: "el rubí", "el ratón".
+    final v = findWords(find).noun;
     final (one, ones, fem) = switch (cast) {
       EsCast.people => ('persona', 'personas', true),
       EsCast.cats => ('gato', 'gatos', false),
@@ -287,10 +287,11 @@ mixin EsUi on WordingBase, EsNames, EsCommon {
         final female =
             form == 'es' &&
             solution != null &&
-            c.people[c.murdererIn(solution)].gender == Gender.female;
+            c.people[c.answerIn(solution)].gender == Gender.female;
         final found = findWords(find).didIt;
         return switch (cast) {
-          EsCast.people => female ? 'la asesina' : 'el asesino',
+          // "the thief" (owner, 2026-12-02; DRAFT, TODO 142).
+          EsCast.people => female ? 'la ladrona' : 'el ladrón',
           EsCast.cats => '${female ? 'la gata' : 'el gato'} que $found',
           EsCast.christmas => 'quien $found',
         };

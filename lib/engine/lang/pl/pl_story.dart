@@ -20,27 +20,30 @@ import 'pl_titles.dart';
 mixin PlStory on WordingBase, PlNames {
   /// "skradziony", "ukryty", "zagubiony": what happened to [find], in the
   /// masculine; it is agreed with the find's noun where it is said.
-  String findWhat(Find find) => switch (find.key) {
-    'wallet' || 'necklace' => 'skradziony',
-    'gun' || 'mouse' || 'fish' => 'ukryty',
+  String findWhat(Find find) => switch (find.what) {
+    'stolen' => 'skradziony',
+    'hidden' => 'ukryty',
     _ => 'zagubiony',
   };
 
-  /// "zabrał", "ukryła", "znalazł": what a culprit of gender [g] did
-  /// with [find].
+  /// "zabrał", "znalazła": what the one of gender [g] who shares its area
+  /// did with [find].
   String findDid(Find find, G g) {
-    final stem = switch (find.key) {
-      'wallet' || 'necklace' => 'zabrał',
-      'gun' => 'ukrył',
-      _ => 'znalazł',
-    };
+    final stem = find.did == 'took' ? 'zabrał' : 'znalazł';
     return g == G.m ? stem : '${stem}a';
   }
+
+  /// "jej", "jego", "ich": whose area, of the find's noun [g].
+  String findWhose(G g) => switch (g) {
+    G.f => 'jej',
+    G.pv || G.pn => 'ich',
+    _ => 'jego',
+  };
 
   @override
   String pieceTitle(CaseDef c, int p, Mode mode) {
     final find = findOf(c, mode);
-    if (p != c.victim || find.named) return personName(c.people[p]);
+    if (p != c.silent || find.named) return personName(c.people[p]);
     return capital(findNoun(find).nom);
   }
 
@@ -49,50 +52,43 @@ mixin PlStory on WordingBase, PlNames {
       ? ''
       : ' (${traits.map((String t) => name(NameKind.trait, t)).join(', ')})';
 
+  /// "**Skradziony rubin.** W jego obszarze jest dokładnie jedna osoba."
+  /// (the owner's English of 2026-12-02; an agent's draft, TODO 142).
   @override
-  String victimLine(CaseDef c, Mode mode) {
+  String silentLine(CaseDef c, Mode mode) {
     final find = findOf(c, mode);
-    if (find.key == 'victim') {
-      final g = genderOf(c.people[c.victim]);
-      return '**Ofiara.** ${capital(byl(g))} ${sam(g)} z mordercą.';
-    }
     final noun = findNoun(find);
     final one = oneOf(folkOf(c, mode));
     return '**${capital(adjectiveFor(findWhat(find), noun.g))} '
-        '${noun.nom}.** W ${noun.g == G.f ? 'jej' : 'jego'} '
+        '${noun.nom}.** W ${findWhose(noun.g)} '
         "${term('area', 'obszarze')} jest "
         'dokładnie ${one.jeden} ${one.one}.';
   }
 
   @override
   String solvedLine(CaseDef c, List<int> pos, Mode mode) {
-    final who = c.people[c.murdererIn(pos)];
+    final who = c.people[c.answerIn(pos)];
     final g = genderOf(who);
-    final culprit = personName(who);
-    final victim = personIn(c.people[c.victim], Case.ins);
-    final where = inArea(c, c.cells[pos[c.victim]].area);
+    final taker = personName(who);
+    final silent = personIn(c.people[c.silent], Case.ins);
+    final where = inArea(c, c.cells[pos[c.silent]].area);
     final find = findOf(c, mode);
-    if (find.key == 'victim') {
-      return '**$culprit** ${byl(g)} ${sam(g)} ${zPrep(victim)} $victim '
-          '$where. $culprit jest '
-          '${g == G.m ? 'mordercą' : 'morderczynią'}.';
-    }
     final noun = findNoun(find);
-    final with_ = find.named ? victim : noun.ins;
-    return 'Tylko **$culprit** ${byl(g)} ${zPrep(with_)} $with_ $where. '
-        '$culprit ${findDid(find, g)} ${noun.acc}.';
+    final with_ = find.named ? silent : noun.ins;
+    return 'Tylko **$taker** ${byl(g)} ${zPrep(with_)} $with_ $where. '
+        '$taker ${findDid(find, g)} ${noun.acc}.';
   }
 
   @override
   List<String> howToPlay(Mode mode) {
     final (who, never, last, answer) = switch (mode) {
+      // The owner's English of 2026-12-02 (agent's draft, TODO 142).
       Mode.detective => (
         'każdego podejrzanego',
         'nigdy dwóch',
-        'o **ofierze** ani o rzeczy, którą skradziono lub ukryto',
-        'Jedyna osoba w tym samym obszarze co ofiara to **morderca**; '
-            'jedyna osoba w tym samym obszarze co rzecz **zabrała** ją '
-            'lub **ukryła**.',
+        'o tym, co **skradziono**',
+        'Jedyna osoba w tym samym obszarze to **złodziej**: to ona to '
+            'zabrała.',
       ),
       Mode.cat => (
         'każdego kota',
@@ -164,13 +160,18 @@ mixin PlHints on WordingBase, PlNames, PlStatements, PlStory {
   ) {
     final who = piece(c, person, mode);
     final there = piece(c, other, mode, first: true);
+    final is_ = jestOf(c, other, mode);
+    final can = switch (pieceGender(c, person, mode)) {
+      G.pn || G.pv => 'mogą',
+      _ => 'może',
+    };
     return switch (clash) {
       Clash.row =>
-        '$there jest już w tym rzędzie, więc $who nie może w nim być.',
+        '$there $is_ już w tym rzędzie, więc $who nie $can w nim być.',
       Clash.column =>
-        '$there jest już w tej kolumnie, więc $who nie może w niej być.',
+        '$there $is_ już w tej kolumnie, więc $who nie $can w niej być.',
       Clash.touch =>
-        '$there jest na polu, które styka się z tym polem, a '
+        '$there $is_ na polu, które styka się z tym polem, a '
             '${noTouchWords(folkOf(c, mode), first: false)}.',
     };
   }
@@ -228,19 +229,16 @@ mixin PlHints on WordingBase, PlNames, PlStatements, PlStory {
   /// or who said the statement and the statement itself.
   String because(CaseDef c, int? index, Mode mode, int? lie) {
     if (index == null) return '';
-    if (index == victimRule) {
+    if (index == silentRule) {
       final find = findOf(c, mode);
-      // "W obszarze ofiary", not "w tym obszarze": said also when the area
+      // "W obszarze rubinu", not "w tym obszarze": said also when the area
       // is not yet one the grid can light (2026-12-02, TODO 186).
-      if (find.key == 'victim') {
-        return 'Ofiara była sama z mordercą, więc w '
-            "${term('area', 'obszarze')} ofiary są dokładnie **dwie** osoby.";
-      }
       final noun = findNoun(find);
       final one = oneOf(folkOf(c, mode));
+      final are = noun.g == G.pn || noun.g == G.pv ? 'są' : 'jest';
       return 'Tylko ${one.jeden} ${one.one} ${findDid(find, one.g)} '
-          '${noun.acc}, więc w ${term('area', 'obszarze')} ${noun.gen} jest ${noun.nom} i '
-          'dokładnie **${one.jeden}** ${one.one}.';
+          '${noun.acc}, więc w ${term('area', 'obszarze')} ${noun.gen} $are '
+          '${noun.nom} i dokładnie **${one.jeden}** ${one.one}.';
     }
     if (index == noTouchRule) return '${noTouchWords(folkOf(c, mode))}.';
     final what = c.clues[index];
@@ -274,7 +272,8 @@ mixin PlHints on WordingBase, PlNames, PlStatements, PlStory {
         return because(c, s.clue, mode, lie);
       case Technique.single:
         final cell = c.cells[s.placed!];
-        return '${piece(c, p!, mode, first: true)} jest na polu '
+        return '${piece(c, p!, mode, first: true)} ${jestOf(c, p, mode)} '
+            'na polu '
             '**${square(c, s.placed!)}**, więc **rząd ${cell.row + 1}** i '
             '**kolumna ${cell.col + 1}** są ${two ? 'tam ' : ''}zajęte.';
       case Technique.lastInLine:
@@ -285,6 +284,20 @@ mixin PlHints on WordingBase, PlNames, PlStatements, PlStory {
             : 'W **kolumnie ${index + 1}**';
         return '$line$where ktoś musi być, a może tam jeszcze być tylko '
             '${p == null ? 'jedna osoba' : piece(c, p, mode)}.';
+      case Technique.oneFreeSquare:
+        // Agent draft (2026-12-02), not read by a native speaker.
+        final (grid, isRow, index) = s.line!;
+        final where = two ? ' na planszy ${gridName(c, grid)}' : '';
+        final cell = c.cells[s.square!];
+        final line = isRow
+            ? 'W **rzędzie ${index + 1}**'
+            : 'W **kolumnie ${index + 1}**';
+        final across = isRow
+            ? '**kolumnie ${cell.col + 1}**'
+            : '**rzędzie ${cell.row + 1}**';
+        return '$line$where zostało tylko jedno wolne pole, więc ktoś stoi '
+            'na polu **${square(c, s.square!)}**, a nikt inny nie może być '
+            'w $across${two ? ' tej planszy' : ''}.';
       case Technique.intersection:
         // 2026-12-01 (problem 26): the line, or the squares, named.
         final whom = p == null ? 'kogoś' : piece(c, p, mode, kase: Case.gen);
@@ -350,7 +363,8 @@ mixin PlHints on WordingBase, PlNames, PlStatements, PlStory {
           final who = piece(c, p, mode);
           return 'Gdyby $who ${byl(pieceGender(c, p, mode))} na polu '
               '**${square(c, out.first)}**, ${_deadEnd(c, dead, mode)}, '
-              'więc $who nie może tam być.';
+              'więc $who nie '
+              '${jestOf(c, p, mode) == 'są' ? 'mogą' : 'może'} tam być.';
         }
         return 'Jedno z pól dla '
             '${p == null ? 'kogoś' : piece(c, p, mode, kase: Case.gen)} '
@@ -381,9 +395,9 @@ mixin PlHints on WordingBase, PlNames, PlStatements, PlStory {
         return 'dla $whom zostałoby za mało rzędów lub kolumn';
       case DeadEndKind.count:
         final i = dead.clue;
-        if (i == null || i == victimRule) {
+        if (i == null || i == silentRule) {
           return 'to, co mówi karta '
-              '${piece(c, c.victim, mode, kase: Case.gen)}, nie mogłoby być '
+              '${piece(c, c.silent, mode, kase: Case.gen)}, nie mogłoby być '
               'prawdą';
         }
         if (i == noTouchRule) return 'ktoś sąsiadowałby z kimś';

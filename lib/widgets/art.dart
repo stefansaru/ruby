@@ -90,6 +90,12 @@ class Art {
 
   int get count => _images.length;
 
+  /// Any drawing by its path under `assets/art/` without `.png`
+  /// (`people_heads/anna`), or null when it is not drawn: for a picture
+  /// that is not a piece of a case (the heads on the doors of the main
+  /// page, APP-UX-017).
+  ui.Image? drawing(String key) => _images[key];
+
   /// A drawing of the screens themselves (`assets/art/ui/<name>.png`): an
   /// icon, a mark, a panel, the magnifying glass. Null while it is not
   /// drawn: whoever asks then draws what the game drew before. The names
@@ -228,16 +234,16 @@ class Art {
 
   /// The token of a person in the story of [mode]: the whole figure, which
   /// the printed books show, and the drawing of a thing to find. Cat mode
-  /// shows the cat of the same look (the mouse for the victim) when it has
-  /// been drawn, and the person otherwise. [find] is what the case is
-  /// about: a wallet or a kitten in the victim's place is its own drawing
-  /// or nothing, never the victim's.
+  /// shows the cat of the same look (the mouse figure for the silent piece)
+  /// when it has been drawn, and the person otherwise. [find] is what the
+  /// case is about: a ruby or a kitten in the silent place is its own
+  /// drawing or nothing (GEN-059).
   ui.Image? token(Person person, [Mode mode = Mode.detective, Find? find]) {
     // The Christmas cast are themselves or nothing: Santa is never shown
     // as the pawn of some man.
     if (mode == Mode.christmas) return _images[christmasTokenName(person)];
-    if (person.isVictim && find != null && !hasLetter(person, find)) {
-      return _images['things/${find.key}'];
+    if (person.isSilent && find != null && !hasLetter(person, find)) {
+      return _images['things/${thingFile(find.key)}'];
     }
     final name = tokenName(person);
     return (mode == Mode.cat ? _images['cats/$name'] : null) ??
@@ -253,10 +259,11 @@ class Art {
   /// by name, `christmas_heads/santa`. It is used whole and the person's
   /// looks are laid over it ([looks]).
   ///
-  /// The silent one of an everyday case is an ordinary person (owner,
-  /// 2026-12-01: "the victim should not be the purple dude"):
-  /// `people_heads/vera`, for the cats `cats_heads/mouse_vera`, and until
-  /// those sheets are cut the one head of the folder, `victim`.
+  /// The silent piece of a cat case named for the mouse is a mouse of its
+  /// own, `cats_heads/mouse_vera`, and until that sheet is cut the one
+  /// mouse head of the folder, whose file is still called `victim`
+  /// ([silentFigure]). In Detective mode the silent piece is a thing since
+  /// 2026-12-02 (GEN-059) and never asks for a head.
   ///
   /// Without a head file: at Christmas nothing (the whole figures of the
   /// cast show looks no case gave them); otherwise the head cut out of the whole figure of the
@@ -272,13 +279,10 @@ class Art {
     final heads = switch (mode) {
       Mode.christmas => <String>['christmas_heads/$own'],
       Mode.cat =>
-        person.isVictim
-            ? <String>['cats_heads/mouse_$own', 'cats_heads/victim']
+        person.isSilent
+            ? <String>['cats_heads/mouse_$own', 'cats_heads/$silentFigure']
             : <String>['cats_heads/${sex}_$nth'],
-      Mode.detective => <String>[
-        'people_heads/$own',
-        if (person.isVictim) 'people_heads/victim',
-      ],
+      Mode.detective => <String>['people_heads/$own'],
     };
     for (final key in heads) {
       final drawn = _images[key];
@@ -287,7 +291,7 @@ class Art {
         drawn,
         null,
         distinct: true,
-        silent: person.isVictim,
+        silent: person.isSilent,
         // A hat drawn into the head is not laid on again.
         looks: looks(
           person,
@@ -312,10 +316,7 @@ class Art {
           at.width * whole.width,
           at.height * whole.height,
         ),
-        silent: person.isVictim,
-        // The victim's figure lies on the floor, head to the left: its
-        // head is shown upright (owner, 2026-12-01).
-        turns: key == 'people/victim' ? 1 : 0,
+        silent: person.isSilent,
         // The figures have their hat and glasses drawn in, and no scarf.
         looks: looks(person, except: const <String>{'hat', 'glasses'}),
       );
@@ -605,10 +606,8 @@ Set<String> drawnInto(String name) {
 /// figures whose head is not at the top middle. Measured on the sheets of
 /// 2026-11-26. Only for a person without a head file ([Art.head]).
 const Map<String, Rect> _headOf = <String, Rect>{
-  // The victim lies on the floor with the head to the left.
-  'people/victim': Rect.fromLTWH(0.03, 0.26, 0.48, 0.48),
   // The mouse is small and stands low in its box.
-  'cats/victim': Rect.fromLTWH(0.2, 0.18, 0.56, 0.56),
+  'cats/$silentFigure': Rect.fromLTWH(0.2, 0.18, 0.56, 0.56),
 };
 
 /// Floors whose pattern is as large as a square of the game and so reads
@@ -655,10 +654,9 @@ class Piece {
   /// them apart (owner, 2026-12-01).
   final bool distinct;
 
-  /// The silent piece of the case: the victim, the mouse, the thing to
-  /// find. It has a gold ring in every mode and in both views, because
-  /// since 2026-12-01 a victim's head is an ordinary person's and nothing
-  /// else on the grid says which piece makes no statement.
+  /// The silent piece of the case: the mouse, the thing to find. It has a
+  /// gold ring in every mode and in both views, so that the grid says which
+  /// piece makes no statement (2026-12-01).
   final bool silent;
 
   /// Quarter turns clockwise that set the head upright.
@@ -699,23 +697,38 @@ Piece pieceOf(
   // cards. It is also what stands for somebody who has no head to show.
   return (heads ? art?.head(person, mode) : null) ??
       Piece.letter(
-        silent: person.isVictim,
+        silent: person.isSilent,
         looks: <PieceLook>[for (final String t in person.traits) PieceLook(t)],
       );
 }
 
-/// The finds whose token is the victim's own drawing of the mode, with
-/// a medallion for the letter: the victim and the mouse.
-const Set<String> _letteredFinds = <String>{'victim', 'mouse'};
+/// The finds whose token is the silent piece's own figure of the mode,
+/// with a medallion for the letter: the mouse. Every other find, the ruby
+/// first, is its own drawing (`things/<key>`), and while that is not drawn
+/// a lettered disc in the gold ring ([pieceOf]; agent, 2026-12-02).
+const Set<String> _letteredFinds = <String>{'mouse'};
+
+/// The file name, under `things/`, of the drawing of the find [key]: the
+/// key itself, but where the art was cut under another name.
+String thingFile(String key) => _thingFiles[key] ?? key;
+
+const Map<String, String> _thingFiles = <String, String>{
+  'treat_bag': 'cat_treat_bag',
+};
+
+/// The file name of the silent piece's figure and head where they have
+/// one (the cats' mouse, `cats/victim`, `cats_heads/victim`): files named
+/// before 2026-12-02, renamed when ART cuts them again.
+const String silentFigure = 'victim';
 
 /// True when the game writes a letter on the token of [person]. What is
 /// to be found (a wallet, a kitten, a star) is its own drawing without one.
 bool hasLetter(Person person, Find find) =>
-    !person.isVictim || _letteredFinds.contains(find.key);
+    !person.isSilent || _letteredFinds.contains(find.key);
 
 /// The letter on the disc of [person]: their id, for a thing to find too
 /// (2026-12-01, problem 32). The silent piece of an everyday case is `V`
-/// whatever it is in the story (Viola the kitten, the wallet, the gun):
+/// whatever it is in the story (Viola the kitten, the ruby, the wallet):
 /// its id in the case text, which no suspect has. The lost thing of a
 /// Christmas case has the id `?` in its case text (no member of the cast
 /// is lettered so) and keeps it: what is lost has no name to take a
@@ -728,7 +741,7 @@ String artName(String kind) => kind.replaceAll(' ', '_');
 
 /// Which token shows a person: only what a clue can mention.
 String tokenName(Person person) {
-  if (person.isVictim) return 'victim';
+  if (person.isSilent) return silentFigure;
   return '${person.gender == Gender.female ? 'woman' : 'man'}'
       '${person.traits.contains('hat') ? '_hat' : ''}'
       '${person.traits.contains('glasses') ? '_glasses' : ''}';
@@ -857,5 +870,5 @@ Map<String, OrnamentSize> readOrnaments(String json) {
 /// of what is lost ("christmas/lost_star").
 String christmasTokenName(Person person) {
   final name = person.name.toLowerCase().replaceAll(' ', '_');
-  return person.isVictim ? 'christmas/lost_$name' : 'christmas/$name';
+  return person.isSilent ? 'christmas/lost_$name' : 'christmas/$name';
 }

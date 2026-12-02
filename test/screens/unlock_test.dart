@@ -12,6 +12,8 @@ import 'package:ruby/screens/case_screen.dart';
 import 'package:ruby/services/progress.dart';
 import 'package:ruby/services/store.dart';
 
+import '../support/doors.dart';
+
 /// The list of cases on screen: the one whose rows are the cases of
 /// [pack].
 ListView _listOf(WidgetTester tester, List<String> pack) =>
@@ -26,6 +28,7 @@ Future<void> _everyCaseOpens(
 ) async {
   await tester.pumpWidget(const DetectiveSudokuApp());
   await tester.pumpAndSettle();
+  await openDoor(tester, Progress.mode.value);
   for (final tier in Tier.values) {
     final pack = packs[tier.name];
     if (pack == null || pack.isEmpty) continue;
@@ -53,6 +56,11 @@ Future<void> _everyCaseOpens(
         matching: find.byType(Scrollable),
       ),
     );
+    // scrollUntilVisible ends with a jump that is not laid out yet: without
+    // this pump the tap lands where the row was, which can be under the
+    // "Generate" bar (a real case made in an isolate, a spinner that never
+    // settles under the test clock).
+    await tester.pumpAndSettle();
     await tester.tap(last);
     await tester.pumpAndSettle();
     final screen = tester.widget<CaseScreen>(find.byType(CaseScreen));

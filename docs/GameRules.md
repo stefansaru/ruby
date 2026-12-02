@@ -1,7 +1,8 @@
 # Game rules
 
 Written 2026-11-24, checked against the code on 2026-12-01. This file is the authority on
-how the game (working title "Detective Sudoku", TODO 49) behaves. The engine in
+how the game (working title "Ruby Detective Sudoku" since 2026-12-02, "Detective Sudoku"
+until then; TODO 49) behaves. The engine in
 `lib/engine/` implements it; where the two ever disagree, that is a bug in one of them and
 gets fixed, not explained away. The sentences quoted here are the English (UK) ones,
 produced by `lib/engine/lang/en/en_statements.dart` (asked through
@@ -11,10 +12,18 @@ check cannot drift apart. Every other language says the same clue in its own wor
 
 ## 1. The game in one paragraph
 
-A crime scene is a grid of squares split into named areas (Kitchen, Garden, Pond). Some
-squares hold objects. A handful of people were on the scene: the suspects, each of whom makes
-one or more statements, and the victim. You work out the square each person stood on. Whoever
-was in the same area as the victim, with nobody else there, is the murderer.
+A scene is a grid of squares split into named areas (Kitchen, Garden, Pond). Some squares
+hold objects. Something was stolen: a ruby, a wallet, a crown (the **silent piece**, what the
+case is about). A handful of people were on the scene: the suspects, each of whom makes one
+or more statements. You work out the square each person stood on, and the thing takes the
+square that is left. Whoever was in the same area as the thing, with nobody else there, is
+the thief: they took it. With the cats a cat found a mouse, a fish or a sock; at Christmas a
+friend found what was lost (`docs/features/Modes.md`).
+
+*Why no victim* (owner, 2026-12-02): "instead of victim, we should find a ruby instead. So no
+murder keyword anywhere, this would help the rating, and make the book more child friendly"
+(GEN-059, GEN-060). Until then the silent piece was a victim and the answer the murderer
+(`docs/History.md`).
 
 ## 2. Base rules
 
@@ -55,21 +64,27 @@ was in the same area as the victim, with nobody else there, is the murderer.
    *Why:* the owner met Cora on the lower of two hay bales in one column, "beside a hay
    bale" through the upper one; on screen the two read as one stack, and the statement
    as false. The rule itself is unchanged; the generator avoids the statement.
-4. **The victim makes no statement.** Nothing tells you directly where the victim was. The
-   parser rejects a case in which the victim speaks. *Why:* finding the victim by elimination
-   is the last step of every case and the reveal. The solver and the hints keep to that
-   order (GEN-031), and in shipped cases the victim's name begins with V (GEN-030).
-5. **The murderer.** The victim's area holds exactly two people: the victim and the murderer.
-   A placement in which the victim is alone, or has two or more companions, is not a
+4. **The silent piece makes no statement.** Nothing tells you directly where the stolen
+   thing was. The parser rejects a case in which the silent piece speaks (GEN-008). *Why:*
+   finding it by elimination is the last step of every case and the reveal. The solver and
+   the hints keep to that order (GEN-031); in the case text it is listed last, on a
+   `silent` line, with the letter V (at Christmas `?`; GEN-030).
+5. **The thief.** The silent piece's area holds it and exactly one person: the one who took
+   it (GEN-003). A placement in which it is alone, or has two or more companions, is not a
    solution. *Why:* this is itself a rule you can reason with (see `docs/Techniques.md`,
    counting).
 6. **One solution, no guessing.** A shipped case has exactly one placement that satisfies
    every rule and statement, and it can be reached by the named techniques alone. Both are
    checked by machine before a case ships (`docs/Levels.md`). *Why:* ambiguous cases are the
    top complaint in this genre.
-7. **Everyone counts.** Words like "people", "person", "nobody else" and "everyone" include
-   the victim. *Why:* the statements describe where everybody was while the victim was still
-   alive.
+7. **The silent piece counts as a thing.** "Nobody else", "alone", "the only person",
+   "exactly 2 others" and "exactly 2 were on a rug" count it, and their sentence names it:
+   "She was alone in her area; the ruby was not there.", "Counting the ruby, he had exactly 2
+   others in his area." (GEN-043). A statement about men, women or people with or without a
+   look never counts it: a ruby is no man, and a mouse no female cat (GEN-059,
+   `Selector.matches`); it has no look, and the parser refuses one. *Why:* the statements
+   describe where everything was; a thing is in a room, but it is nobody (owner, 2026-12-02;
+   until then the silent piece was a victim and counted as a man or a woman).
 
 ### Grid shapes
 
@@ -125,10 +140,10 @@ Each word below means exactly this, everywhere in the game.
 | **corner of an area** | Same, with walls: a wall above or below and a wall left or right. A wall is the outline of the grid or the border between two areas. |
 | **see** an object | Looking straight up, down, left or right from the person's square, the first object met is of that kind. Any object stops the view behind it. A wall stops the view unless it has a door or window at that point. The object on the person's own square does not count, and for someone on a long object none of its squares does: the view passes over it (GEN-047). People do not block the view. |
 | had an object **in his/her row** (column) | Some other square of the same row (column) of the same grid holds that object. Walls and distance do not matter. The other squares of the long object the person is on do not count (GEN-047). |
-| **alone** | Nobody else was in the person's area, not even the victim. |
+| **alone** | Nobody else was in the person's area, not even the silent piece. |
 | **alone with** X (and Y) | The person's area held exactly the person and the people named. |
-| exactly N **other** people / men / women / people with a hat, with glasses, with a scarf | Counting everyone except the speaker, exactly N of that description were in the speaker's area. |
-| the **only** person who... | The statement is true of the speaker and false of everybody else, the victim included. |
+| exactly N **other** people / men / women / people with a hat, with glasses, with a scarf | Counting everyone except the speaker, exactly N of that description were in the speaker's area. "Others" counts the silent piece; men, women and a look never do (GEN-059). |
+| the **only** person who... | The statement is true of the speaker and false of everybody else, the silent piece included. |
 | **everyone except** him/her | The statement is true of everybody else and false of the speaker. |
 | in a row **above** / **below** X | On the same grid, in a row with a smaller / larger number than X. Any number of rows, any column. |
 | in a column to the **left** / **right** of X | On the same grid, in a column with a lower / higher number than X. Any number of columns, any row. |
@@ -222,8 +237,10 @@ for columns; `*` leaves an axis free and 0 is refused because it is impossible.
 | The only one | `A only on c` | She was the **only** person who was on a **chair**. | normal | G |
 | Everyone except | `A allothers on c` | **Everyone except** her was on a **chair**. | - | G |
 
-The generator never gives a company statement to someone standing in the victim's area: it
-would name the murderer outright.
+The generator never gives a company statement to someone standing in the silent piece's
+area: it would name the thief outright (GEN-021). When the silent piece is a thing, the
+sentences that count it name it (section 2, rule 7): "Counting the ruby, she had exactly
+**2** others in her area."
 
 ### General clues (`clue * ...`)
 
@@ -263,11 +280,12 @@ cats and a mouse or kitten in the silent place, a count of anyone says no noun (
 **3** were in the **Hall**."), because the mouse is counted and is no cat. The sentences
 in the tables above are the detective's.
 
-**What is lost at Christmas is a thing** (the piece with the letter `?`): a statement
-about men, women, or people with or without a look never counts it. Only a statement
-about anyone does, and it says so ("Counting the star, ...", GEN-043). *Why:* the case
-text gives every piece an `m` or an `f`, and "Every man was on the edge" must not count a
-star (2026-12-01, GEN-042).
+**The silent piece is a thing** in every mode (GEN-059, 2026-12-02; at Christmas since
+2026-12-01, GEN-042): a statement about men, women, or people with or without a look never
+counts it. Only a statement about anyone does, and it says so ("Counting the star, ...",
+GEN-043). *Why:* the case text gives every piece an `m` or an `f`, and "Every man was on
+the edge" must not count a star or a ruby. The `m` or `f` of the silent piece is only the
+"he" or "she" of a named cat find (the mouse, the kitten).
 
 **An object whose name is a plural** takes "some" where the others take "a", and "any"
 after "not": "She was beside some **reeds**.", "He could **not** see any **reeds**.", "She
@@ -279,11 +297,11 @@ of reeds is one object of three squares.
 
 A case rule changes the rules for one case. The game shows it above the statements.
 
-- **No touching** (`rule notouch`): "No two people were next to each other, **not even
-  diagonally**." No two people on the same grid stand on squares that touch by a side or a
-  corner. *New here; borrowed from star-battle puzzles.* Expert tier. With the cats and at
-  Christmas the sentence names nobody ("No two were next to each other, ..."): the rule
-  binds the mouse or the lost thing too.
+- **No touching** (`rule notouch`): "No two were next to each other, **not even
+  diagonally**." No two pieces on the same grid stand on squares that touch by a side or a
+  corner. *New here; borrowed from star-battle puzzles.* Expert tier. The sentence names
+  nobody: the rule binds the silent piece too, and a ruby is no person (2026-12-02; until
+  then the detective's sentence said "No two people", proposed copy).
 - **One liar** (`rule liar`): "Exactly **one** statement is **false**." Exactly one of the
   statements made by suspects is false; all the others are true. General clues and case
   rules are always true. A liar case needs at least two statements. *New here.* Expert tier.
@@ -293,7 +311,8 @@ A case rule changes the rules for one case. The game shows it above the statemen
 ## 7. What came from the puzzle-book genre and what we changed
 
 The base rules (one per row and column, objects you can and cannot be on, beside means
-orthogonal and same area, the victim is found last, alone with the victim) are the genre's.
+orthogonal and same area, the one to find is found last, alone with one person) are the
+genre's. The genre's murder is not: here something is stolen (owner, 2026-12-02, GEN-059).
 We did not copy any published puzzle, name, sentence or drawing. What we changed, and why:
 
 | Genre habit | Here | Why |
@@ -326,8 +345,9 @@ is built.
   one area. Design: two placements linked by a movement rule.
 - **Testimony revealed as you place.** Placing a suspect unlocks their next statement.
   Design: statements carry a "revealed after" person; the generator must certify the order.
-- **Weapon and motive.** After the placement, deduce the weapon from which object the
-  murderer was beside. Design: a second, small deduction on top of the solved grid.
+- **The hiding place.** After the placement, deduce where the thief hid the stolen thing
+  from which object they were beside. Design: a second, small deduction on top of the
+  solved grid. (Until 2026-12-02 this was "weapon and motive"; no weapon since GEN-060.)
 - **Locked doors and keys.** A door that only the key holder can have passed. Design: needs
   the timeline first.
 - **Conditional clues.** "If Anna was in the Kitchen, Ben was by a window." Design: a clue

@@ -48,8 +48,8 @@ enum NameKind {
   /// "hat", "glasses", "scarf": what a statement can count people by.
   trait,
 
-  /// "victim", "wallet", "gun", "necklace", "mouse", "kitten", "fish",
-  /// "wool": [Find.key] of the everyday stories.
+  /// "ruby", "wallet", "pocket_watch", "mouse", "wool", "treat_bag":
+  /// [Find.key] of the everyday stories (`detectiveFinds`, `catFinds`).
   find,
 
   /// "star", "candy_cane": [CaseDef.lost], one of `lostThings`.
@@ -149,8 +149,13 @@ abstract class Wording {
   /// A case rule as a line above the statements: "Rule: ...".
   String ruleLine(String rule);
 
-  /// The line on the card of the silent piece.
-  String victimLine(CaseDef c, Mode mode);
+  /// The line on the card of the silent piece: "**The stolen ruby.**
+  /// Exactly one person is in its area." (owner, 2026-12-02).
+  String silentLine(CaseDef c, Mode mode);
+
+  /// TRANSITION (2026-12-02): the old name of [silentLine]; removed when
+  /// no file outside lib/engine calls it.
+  String victimLine(CaseDef c, Mode mode) => silentLine(c, mode);
 
   /// The line shown when the case is solved; [pos] is the answer.
   String solvedLine(CaseDef c, List<int> pos, Mode mode);
@@ -356,7 +361,7 @@ abstract class Wording {
   /// there."), but only a statement about their own square (`Is`); a
   /// clash names who is in the way ("Wrong square: Beth shares row 2
   /// with Anna."); without a plain reason, "Wrong square." The person can
-  /// be the silent piece (a victim, a mouse, a thing).
+  /// be the silent piece (a stolen thing, a mouse, what is lost).
   String wrongSquare(CaseDef c, int person, WrongWhy why, Mode mode);
 
   /// The buttons and marks of the case screen.

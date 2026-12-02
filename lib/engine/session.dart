@@ -120,13 +120,13 @@ class CaseSession {
     _selected = person;
   }
 
-  /// The next person to place: suspects in order, the victim last
+  /// The next person to place: suspects in order, the silent piece last
   /// (GEN-031). -1 when everyone is placed.
   int get nextWaiting {
     for (var p = 0; p < pos.length; p++) {
-      if (p != c.victim && pos[p] < 0) return p;
+      if (p != c.silent && pos[p] < 0) return p;
     }
-    return pos[c.victim] < 0 ? c.victim : -1;
+    return pos[c.silent] < 0 ? c.silent : -1;
   }
 
   /// A tap on [cell]. A person standing there is lifted and selected,
@@ -321,7 +321,7 @@ class CaseSession {
   ];
 
   /// What [person]'s card shows: their statements, then the first [shown]
-  /// of their extras. Empty for the victim, who says nothing.
+  /// of their extras. Empty for the silent piece, which says nothing.
   List<Clue> statementsOf(int person, {int shown = 0}) => <Clue>[
     for (final Clue x in c.clues)
       if (x.subject == person) x,
@@ -343,7 +343,7 @@ class CaseSession {
   /// their extra statements are open.
   bool fitsButMisplaced(int person, {int shown = 0}) {
     final at = pos[person];
-    if (at < 0 || person == c.victim || c.solution![person] == at) {
+    if (at < 0 || person == c.silent || c.solution![person] == at) {
       return false;
     }
     final mine = statementsOf(person, shown: shown);
@@ -451,12 +451,16 @@ class CaseSession {
     More(:final more, :final fewer) => _placedIn(more) > _placedIn(fewer),
   };
 
-  /// How the rule "the victim was alone with one person" stands: like a
-  /// statement, judged among the people placed (GEN-036): met while
-  /// exactly one placed person shares the victim's area, broken once two
+  /// TRANSITION (2026-12-02): the old name of [silentMark]; removed when no
+  /// file outside lib/engine reads it.
+  ClueMark get victimMark => silentMark;
+
+  /// How the rule "exactly one person is in the silent piece's area"
+  /// stands: like a statement, judged among the people placed (GEN-036):
+  /// met while exactly one placed person shares its area, broken once two
   /// do, and on a full board when nobody does.
-  ClueMark get victimMark {
-    final v = c.victim;
+  ClueMark get silentMark {
+    final v = c.silent;
     if (pos[v] < 0) return ClueMark.open;
     final area = c.cells[pos[v]].area;
     var company = 0;
@@ -516,7 +520,7 @@ class CaseSession {
 
   /// The one piece that is not placed yet when everybody else is, and is
   /// on their own square: the piece the last square is for. Normally the
-  /// silent one (the victim, the mouse, what is lost), which goes last,
+  /// silent one (the ruby, the mouse, what is lost), which goes last,
   /// but the rule is general. -1 when two or more wait, when nobody
   /// waits, or when anybody on the board is on a wrong square.
   int get lastPiece {
@@ -565,12 +569,17 @@ class CaseSession {
     return true;
   }
 
-  /// The murderer of the certified solution.
-  int get murderer => c.murdererIn(c.solution!);
+  /// The answer of the certified solution: who took or found the silent
+  /// piece.
+  int get answer => c.answerIn(c.solution!);
+
+  /// TRANSITION (2026-12-02): the old name of [answer]; removed when no
+  /// file outside lib/engine reads it.
+  int get murderer => answer;
 
   /// A wrong placement if there is one, otherwise the next person the
   /// logic solver can place from here, with the steps that explain it.
-  /// The victim comes last (GEN-031). Null when the case is solved.
+  /// The silent piece comes last (GEN-031). Null when the case is solved.
   ///
   /// The answer is worked out once per board: asking again without
   /// moving anyone returns the same hint without solving again.

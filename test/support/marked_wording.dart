@@ -184,8 +184,8 @@ class MarkedWording extends WordingEnGb {
   @override
   String ruleLine(String rule) => _m(super.ruleLine(rule));
   @override
-  String victimLine(CaseDef c, Mode mode) =>
-      _m(const WordingEnGb().victimLine(c, mode));
+  String silentLine(CaseDef c, Mode mode) =>
+      _m(const WordingEnGb().silentLine(c, mode));
   @override
   String solvedLine(CaseDef c, List<int> pos, Mode mode) =>
       _m(const WordingEnGb().solvedLine(c, pos, mode));

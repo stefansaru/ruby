@@ -583,3 +583,29 @@ things are drawn (`drawnLostThings` is 10 in `lib/engine/model.dart`).
   generator now lets the last extras go until they do not; it makes no random call and
   decides no draw, so the packs were built once more with the same cases (the same draws)
   and only some extras fewer (`mapsense_build2_<pack>.txt`).
+
+## Additions of 2026-12-02, the ruby round (three modes, extras)
+
+- **Three modes, three sets of packs** (GEN-061; owner, 2026-12-02: "each with its own
+  cases"). Detective keeps `cases_<tier>.dart` (ids `easy-003`); Cats has one pack
+  `cases_cat.dart` (ids `cat-easy-003`, `catCampaign`), Christmas `cases_christmas.dart`
+  (`christmasCampaign`, now over twelve places). Each has the six levels of a hundred with
+  the shapes of the Detective level of the same name. `lib/data/cases.dart` gives
+  `casePacks`, `catPacks` and `christmasPacks` by level name; the screens read them
+  through `packsFor(Mode)` (`lib/services/packs.dart`). Cats seeds start at 2 000 000, and
+  "Very hard" of each mode has its own table of moved seeds (`_hugeReseed`,
+  `_catReseed`, `_christmasReseed`), found as before with `tool/try_slot.dart` under a
+  time limit (`output/ruby_data/reseed.py`).
+- **A Cats case is named after its find**: the find is the case's by its number (`findOf`:
+  the ten cat finds in equal turn, ten of each per level), and the title is "The
+  <adjective> <find>" with one of sixty adjectives that moves on every ten cases, so the
+  600 titles differ. `checkShipped` refuses a Cats case whose title names another find,
+  and a case of a mode's pack in a place of another mode.
+- **The silent piece wears nothing** (GEN-059): the generator draws no look for it and
+  `checkShipped` refuses one; the case text calls its line `silent`.
+- **Extras** (GEN-062, GEN-063; owner, 2026-12-02): every extra takes away a square its
+  speaker's own statements (the card and the extras before it) allow, and leaves two at
+  least; a statement that says nothing of the speaker's own square ("was alone") is no
+  longer an extra. No two people make the same statement, on the card or in the extras.
+  So a suspect may have fewer than three statements in all.
+

@@ -106,7 +106,7 @@ void main() {
       // languages.
       final easy = casePacks['easy']!;
       Progress.markSolved(readHeader(easy.first).id);
-      await show(const HomeScreen());
+      await show(ModeListScreen(mode: Progress.mode.value));
       await save('01_list_lessons');
       await tester.tap(find.byType(Tab).at(2), warnIfMissed: false);
       await tester.pumpAndSettle();

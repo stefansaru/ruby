@@ -46,6 +46,7 @@ const Map<String, N> ptObjects = <String, N>{
   'speaker': ('altifalante', 'm'),
   'tent': ('tenda', 'f'),
   'phone box': ('cabine telefónica', 'f'),
+  'ski lift': ('telesqui', 'm'),
 };
 
 const Map<String, N> ptAreas = <String, N>{
@@ -107,6 +108,10 @@ const Map<String, N> ptAreas = <String, N>{
   'Fir Forest': ('Floresta de Abetos', 'f'),
   'Summit': ('Cume', 'm'),
   'Shed': ('Barracão', 'm'),
+  // 2026-12-02 (draft, TODO 142).
+  'Snowy Lawn': ('Relvado Nevado', 'm'),
+  'Snowy Path': ('Caminho Nevado', 'm'),
+  'Sledge Hill': ('Encosta dos Trenós', 'f'),
 };
 
 const Map<String, N> ptPlaces = <String, N>{
@@ -116,6 +121,10 @@ const Map<String, N> ptPlaces = <String, N>{
   'police': ('Esquadra', 'f'),
   'wintertown': ('Vila de Inverno', 'f'),
   'frozenlake': ('Lago Gelado', 'm'),
+  // 2026-12-02 (draft, TODO 142).
+  'snowtrain': ('Comboio da Neve', 'm'),
+  'farm_cat': ('Quinta', 'f'),
+  'grandma': ('Casa da Avó', 'f'),
 };
 
 /// The British "Ground Floor" is the "Rés-do-chão"; the British "First
@@ -139,6 +148,11 @@ const Map<String, N> ptGrids = <String, N>{
 
 const Map<String, N> ptFinds = <String, N>{
   'mouse': ('rato', 'm'),
+  // 2026-12-02, agent draft (TODO 142): Portugal's words.
+  'piggy_bank': ('mealheiro', 'm'),
+  'toy_bird': ('passarinho de brincar', 'm'),
+  'collar_bell': ('guizo da coleira', 'm'),
+  'treat_bag': ('saquinho de guloseimas', 'm'),
 };
 
 const Map<String, N> ptLost = <String, N>{
@@ -214,6 +228,10 @@ const Map<String, N> ptTitleNouns = <String, N>{
   'Present': ('prenda', 'f'),
   'Toy Train': ('comboio de brincar', 'm'),
   'Toy Drum': ('tambor de brincar', 'm'),
+  // 2026-12-02, the cats' finds (draft, TODO 142).
+  'Toy Bird': ('passarinho de brincar', 'm'),
+  'Collar Bell': ('guizo da coleira', 'm'),
+  'Cat Treat Bag': ('saquinho de guloseimas', 'm'),
 };
 
 /// Portugal's table for [kind], or null when it has no difference there.

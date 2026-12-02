@@ -22,7 +22,7 @@ Owner, 2026-12-01, after playing the build that offered a font choice: "please l
 
 The Square style of Geist Pixel: all five styles were drawn on small discs and only Square stays solid at that size (`output/shots/geist_pixel_styles.png`; the choice of the agent that fetched the font, reported to the owner).
 
-One place for "bold": a widget that sets a bold weight on a face with no bold gets a smeared, synthetic bold. `lib/theme/faces.dart` holds the four family names and `boldOf`, the one function that makes a style bold; the theme (`themeFor` in `lib/main.dart`) builds its title and label styles with it.
+One place for "bold": a widget that sets a bold weight on a face with no bold gets a smeared, synthetic bold. `lib/theme/faces.dart` holds the four family names and `boldOf`, the one function that makes a style bold; the theme (`themeFor` in `lib/screens/app_theme.dart` (in `lib/main.dart` until 2026-12-02)) builds its title and label styles with it.
 
 ## Acceptance Criteria
 - [x] The menu has no font entry; `Progress` holds no font
@@ -32,7 +32,7 @@ One place for "bold": a widget that sets a bold weight on a face with no bold ge
 - [ ] The owner finds the sizes readable on a phone (TODO 127)
 
 ## Implementation
-`lib/theme/faces.dart` (`textFace`, `boldFace`, `gridFace`, `tinyFace`, `boldOf`); `themeFor` in `lib/main.dart`; `ClueText` in `lib/widgets/clue_text.dart` draws `**key words**` with `boldOf`; `paintPiece` (`lib/widgets/piece.dart`), `_GridPainter` (`lib/widgets/case_grid.dart`) and `_PicturePainter` (`lib/widgets/term_picture.dart`) name the faces of what they draw. The fonts are declared in `pubspec.yaml`; `fontLicences` in `lib/main.dart` registers the four licence texts of `assets/licenses/`.
+`lib/theme/faces.dart` (`textFace`, `boldFace`, `gridFace`, `tinyFace`, `boldOf`); `themeFor` in `lib/screens/app_theme.dart` (in `lib/main.dart` until 2026-12-02); `ClueText` in `lib/widgets/clue_text.dart` draws `**key words**` with `boldOf`; `paintPiece` (`lib/widgets/piece.dart`), `_GridPainter` (`lib/widgets/case_grid.dart`) and `_PicturePainter` (`lib/widgets/term_picture.dart`) name the faces of what they draw. The fonts are declared in `pubspec.yaml`; `fontLicences` in `lib/main.dart` registers the four licence texts of `assets/licenses/`.
 
 ## Related Tests
 `test/screens/fonts_test.dart`, `test/screens/menu_test.dart`.

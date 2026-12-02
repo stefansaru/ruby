@@ -49,8 +49,9 @@ const Map<String, (String people, String animals, String friends)> _ones =
 };
 
 mixin RoUi on WordingBase, RoNames, RoCommon {
+  /// The working name, kept as it is (owner, 2026-12-02; TODO 49).
   @override
-  String get appTitle => 'Detective Sudoku';
+  String get appTitle => 'Ruby Detective Sudoku';
 
   @override
   String get christmasTitleBar => 'Cazuri de Crăciun';
@@ -70,9 +71,10 @@ mixin RoUi on WordingBase, RoNames, RoCommon {
 
   @override
   String modeLabel(Mode mode) => switch (mode) {
-    Mode.detective => 'Modul detectiv',
-    Mode.cat => 'Modul pisici',
-    Mode.christmas => 'Modul Crăciun',
+    // The three doors of the main page (owner, 2026-12-02).
+    Mode.detective => 'Detectiv',
+    Mode.cat => 'Pisici',
+    Mode.christmas => 'Crăciun',
   };
 
   /// "5 personaje" for the detective; "4 pisici" and "4 prieteni" in the
@@ -212,7 +214,8 @@ mixin RoUi on WordingBase, RoNames, RoCommon {
   /// that are the same word in Romanian.
   @override
   Set<String> get sameAsEnglish => const <String>{
-    'Detective Sudoku',
+    // The game's name is English in every language (owner, 2026-12-02).
+    'Ruby Detective Sudoku',
     'Expert',
     'Bar',
     'Bistro',
@@ -290,7 +293,7 @@ mixin RoUi on WordingBase, RoNames, RoCommon {
   /// - a person: `{A}` the name; `{A:gen}` "lui Ben" / "Corei";
   ///   `{A:lpe}` "-l pe Ben" / "-o pe Cora" (glued to an imperative);
   ///   `{A:il}` "îl" / "o"; `{A:singur}` "singur" / "singură";
-  /// - `{V}` "victima", "șoricelul", "steaua"; `{V:gen}` "victimei";
+  /// - `{V}` "rubinul", "șoricelul", "steaua"; `{V:gen}` "rubinului";
   /// - `{culprit}` agrees with who it is; `{culprit:cine}` does not say
   ///   (the goal of a case is told before the answer is known);
   /// - `{one}`, `{ones}`, `{Ones}`: see [_one] and [_ones].
@@ -301,11 +304,8 @@ mixin RoUi on WordingBase, RoNames, RoCommon {
     final cat = cats(c, mode);
     String pick((String, String, String) forms) =>
         xmas ? forms.$3 : (cat ? forms.$2 : forms.$1);
-    // "victima" in the detective's story; the thing or the animal by its
-    // name in the others.
-    final silent = find.named && !xmas && mode != Mode.cat
-        ? roFinds['victim']!
-        : thingOf(find);
+    // The thing or the animal by its name: "rubinul", "șoricelul".
+    final silent = thingOf(find);
     switch (key) {
       case 'sq':
         return lessonSquareWord(c, form);
@@ -322,7 +322,7 @@ mixin RoUi on WordingBase, RoNames, RoCommon {
         // Who it is, when the sentence may say: null before the answer.
         final solution = c.solution;
         final who = form == null && solution != null
-            ? c.people[c.murdererIn(solution)].gender
+            ? c.people[c.answerIn(solution)].gender
             : null;
         final female = who == Gender.female;
         if (xmas) {
@@ -334,7 +334,8 @@ mixin RoUi on WordingBase, RoNames, RoCommon {
               ? 'motanul care a găsit ${silent.noun.def}'
               : 'pisica ce a găsit ${silent.noun.def}';
         }
-        return female ? 'criminala' : 'criminalul';
+        // "the thief" (owner, 2026-12-02; agent draft, TODO 142).
+        return female ? 'hoața' : 'hoțul';
       case 'man':
         return form == null ? pick(_one['barbat']!) : null;
       case 'men':

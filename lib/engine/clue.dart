@@ -182,9 +182,11 @@ class Selector {
   final String? trait;
   final bool negate;
 
-  /// What is lost at Christmas is a thing ([Person.isThing]): it is no
-  /// man and no woman and wears nothing, so only "anyone" counts it
-  /// (2026-12-01, when Christmas statements began to count men and women).
+  /// The silent piece is a thing ([Person.isThing]): it is no man and no
+  /// woman and wears nothing, so only "anyone" counts it. So since
+  /// 2026-12-01 for what is lost at Christmas, when its statements began
+  /// to count men and women; since 2026-12-02 for the silent piece of
+  /// every case (GEN-059: a ruby is no man, and a mouse no female cat).
   bool matches(Person p) {
     if (p.isThing) return gender == null && trait == null;
     if (gender != null) return p.gender == gender;
@@ -274,7 +276,7 @@ class Rel extends Clue {
   bool holds(CaseDef c, List<int> pos) => between(c, pos[subject], pos[other]);
 }
 
-/// Nobody else was in the subject's area, not even the victim.
+/// Nobody else was in the subject's area, not even the silent piece.
 class Alone extends Clue {
   const Alone(this.subject);
   @override

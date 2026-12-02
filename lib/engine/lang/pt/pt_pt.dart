@@ -103,11 +103,10 @@ class WordingPtPt extends WordingPtBr {
     final (who, find) = switch (mode) {
       Mode.detective => (
         'suspeito',
-        '**Descobre.** Nada se diz sobre a **vítima**, ou sobre a coisa que '
-            'foi roubada ou escondida: fica no quadrado que sobrar. A única '
-            'pessoa na mesma área que a vítima é o **assassino**; a única '
-            'na mesma área que uma coisa foi quem a **levou** ou '
-            '**escondeu**.',
+        // After the owner's English of 2026-12-02 (agent draft, TODO 142).
+        '**Descobre.** Nada se diz sobre **o que foi roubado**: está no '
+            'quadrado que sobrar. A única pessoa na mesma área que ele é o '
+            '**ladrão**: foi quem o levou.',
       ),
       Mode.cat => (
         'gato',
@@ -173,9 +172,6 @@ class WordingPtPt extends WordingPtBr {
   @override
   (String, String) glossaryEntry(String id) =>
       ptGlossary[id] ?? super.glossaryEntry(id);
-
-  @override
-  String get oRato => 'o rato';
 
   // ---- the lessons ----------------------------------------------------
 

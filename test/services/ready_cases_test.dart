@@ -4,20 +4,24 @@ import 'dart:async';
 
 import 'package:flutter_test/flutter_test.dart';
 import 'package:ruby/engine/tier.dart';
+import 'package:ruby/engine/wording.dart' show Mode;
+import 'package:ruby/services/packs.dart';
+import 'package:ruby/services/progress.dart';
 import 'package:ruby/services/random_case.dart';
 import 'package:ruby/services/ready_cases.dart';
+import 'package:ruby/services/store.dart';
 
 /// A maker that hands out a completer per case, so a test says when each
 /// one is done, and counts how many are being made at once.
 class FakeMaker {
-  final List<(Tier, bool, Completer<String>)> asked =
-      <(Tier, bool, Completer<String>)>[];
+  final List<(Tier, Mode, Completer<String>)> asked =
+      <(Tier, Mode, Completer<String>)>[];
   int running = 0;
   int most = 0;
 
-  Future<String> make(Tier tier, {required bool christmas}) {
+  Future<String> make(Tier tier, {required Mode mode}) {
     final done = Completer<String>();
-    asked.add((tier, christmas, done));
+    asked.add((tier, mode, done));
     running++;
     if (running > most) most = running;
     return done.future.whenComplete(() => running--);
@@ -44,9 +48,9 @@ void main() {
     ReadyCases.maker = fake.make;
     ReadyCases.stopper = fake.stop;
     ReadyCases.delay = const Duration(seconds: 1);
-    ReadyCases.wanted = () => <(Tier, bool)>[
-      (Tier.easy, false),
-      (Tier.huge, false),
+    ReadyCases.wanted = () => <(Tier, Mode)>[
+      (Tier.easy, Mode.detective),
+      (Tier.huge, Mode.detective),
     ];
   });
   tearDown(ReadyCases.reset);
@@ -62,21 +66,21 @@ void main() {
         expect(fake.asked, isEmpty);
         await tester.pump(const Duration(milliseconds: 200));
         expect(fake.asked.map((a) => a.$1), <Tier>[Tier.easy]);
-        expect(ReadyCases.making, (Tier.easy, false));
+        expect(ReadyCases.making, (Tier.easy, Mode.detective));
         // The second waits for the first.
         await tester.pump(const Duration(seconds: 30));
         expect(fake.asked, hasLength(1));
         fake.finish(0);
         await tester.pump();
-        expect(ReadyCases.isReady(Tier.easy, christmas: false), isTrue);
+        expect(ReadyCases.isReady(Tier.easy, mode: Mode.detective), isTrue);
         await tester.pump(const Duration(seconds: 2));
         expect(fake.asked.map((a) => a.$1), <Tier>[Tier.easy, Tier.huge]);
         fake.finish(1);
         await tester.pump();
         // Taken at once, and made again after it.
-        expect(ReadyCases.take(Tier.huge, christmas: false), 'case huge');
-        expect(ReadyCases.take(Tier.huge, christmas: false), isNull);
-        expect(ReadyCases.isReady(Tier.easy, christmas: true), isFalse);
+        expect(ReadyCases.take(Tier.huge, mode: Mode.detective), 'case huge');
+        expect(ReadyCases.take(Tier.huge, mode: Mode.detective), isNull);
+        expect(ReadyCases.isReady(Tier.easy, mode: Mode.christmas), isFalse);
         await tester.pump(const Duration(seconds: 2));
         expect(fake.asked, hasLength(3));
         expect(fake.asked.last.$1, Tier.huge);
@@ -93,7 +97,7 @@ void main() {
       await tester.pump(const Duration(seconds: 2));
       // Easy is being made ahead; huge is asked for: easy gives way.
       String? got;
-      ReadyCases.make(Tier.huge, christmas: false).then((t) => got = t);
+      ReadyCases.make(Tier.huge, mode: Mode.detective).then((t) => got = t);
       await tester.pump();
       expect(fake.asked.map((a) => a.$1), <Tier>[Tier.easy, Tier.huge]);
       expect(fake.asked[0].$3.isCompleted, isTrue, reason: 'given up');
@@ -104,20 +108,20 @@ void main() {
       fake.finish(1);
       await tester.pump();
       expect(got, 'case huge');
-      expect(ReadyCases.isReady(Tier.huge, christmas: false), isFalse);
+      expect(ReadyCases.isReady(Tier.huge, mode: Mode.detective), isFalse);
       // Then the making ahead goes on: easy again.
       await tester.pump(const Duration(seconds: 2));
       expect(fake.asked.last.$1, Tier.easy);
       // Easy asked for while it is being made ahead: the same case, made
       // once, and not kept as well.
       String? easy;
-      ReadyCases.make(Tier.easy, christmas: false).then((t) => easy = t);
+      ReadyCases.make(Tier.easy, mode: Mode.detective).then((t) => easy = t);
       await tester.pump();
       expect(fake.asked, hasLength(3));
       fake.finish(2);
       await tester.pump();
       expect(easy, 'case easy');
-      expect(ReadyCases.isReady(Tier.easy, christmas: false), isFalse);
+      expect(ReadyCases.isReady(Tier.easy, mode: Mode.detective), isFalse);
       expect(fake.most, 1);
       ReadyCases.reset();
     }
@@ -140,7 +144,7 @@ void main() {
       expect(fake.asked.last.$1, Tier.easy);
       // A request for huge, cancelled by the player.
       Object? error;
-      ReadyCases.make(Tier.huge, christmas: false).then(
+      ReadyCases.make(Tier.huge, mode: Mode.detective).then(
         (_) {},
         onError: (Object e) {
           error = e;
@@ -159,5 +163,31 @@ void main() {
       expect(fake.asked.length, lessThanOrEqualTo(before + 1));
       ReadyCases.reset();
     }
+  });
+
+  testWidgets('APP-UX-017 APP-GAM-018 a case made ahead belongs to its mode, '
+      'and only the levels of the door in use are made ahead', (tester) async {
+    ReadyCases.wanted = () => <(Tier, Mode)>[(Tier.easy, Mode.cat)];
+    ReadyCases.start();
+    await tester.pump(const Duration(seconds: 2));
+    expect(fake.asked.single.$2, Mode.cat);
+    fake.finish(0);
+    await tester.pump();
+    expect(ReadyCases.isReady(Tier.easy, mode: Mode.cat), isTrue);
+    // Not behind the Detective door, though both tell everyday cases.
+    expect(ReadyCases.isReady(Tier.easy, mode: Mode.detective), isFalse);
+    expect(ReadyCases.take(Tier.easy, mode: Mode.detective), isNull);
+    expect(ReadyCases.take(Tier.easy, mode: Mode.cat), 'case easy');
+    ReadyCases.reset();
+
+    // The levels wanted are those of the door in use, each of its mode.
+    Progress.init(MemoryStore());
+    for (final mode in Mode.values) {
+      Progress.setMode(mode);
+      expect(ReadyCases.wanted(), <(Tier, Mode)>[
+        for (final tier in tiersOf(mode)) (tier, mode),
+      ], reason: mode.name);
+    }
+    Progress.init(MemoryStore());
   });
 }

@@ -35,6 +35,33 @@ const List<String> christmasTitleAdjectives = <String>[
   'Splendid', 'Charming', 'Beloved', 'Peculiar', //
 ];
 
+/// The adjectives of a Cats title ("The Sleepy Mouse"): a Cats case is
+/// named after its find, as a Christmas case is (owner, 2026-12-02, places
+/// spec C6; GEN-061). Sixty, so that the ten finds in turn give the six
+/// hundred cases six hundred titles. Every one is already a word of the
+/// two lists above, so every language has it; none speaks of winter or a
+/// theft, and each reads with a mouse and with a sock. Like the lists
+/// above, a word is only ever added at the end.
+const List<String> catTitleAdjectives = <String>[
+  'Missing', 'Hidden', 'Lost', 'Quiet', 'Secret', 'Silent', 'Curious',
+  'Vanishing', 'Midnight', 'Mysterious', 'Forgotten', 'Borrowed',
+  'Wandering', 'Runaway', 'Little', 'Tiny', 'Sleepy', 'Shy', 'Stray',
+  'Starlit', 'Cosy', 'Magic', 'Precious', 'Favourite', 'Wonderful',
+  'Surprise', 'Lucky', 'Brave', 'Gentle', 'Bright', 'Moonlit',
+  'Travelling', 'Treasured', 'Splendid', 'Charming', 'Beloved', 'Peculiar',
+  'Special', 'Cheerful', 'Smallest', 'Dusty', 'Shiny', 'Golden', 'Silver',
+  'Sparkling', 'Glittering', 'Shimmering', 'Dazzling', 'Enchanted', 'Odd',
+  'Spare', 'Old', 'Last', 'Jolly', 'Second', 'Final', 'Third', 'Merry',
+  'Unlucky', 'Twinkling', //
+];
+
+/// What a Cats title calls the find whose English name is [name] ("ball
+/// of wool"): "Ball of Wool", "Cat Treat Bag".
+String findTitleNoun(String name) => name
+    .split(' ')
+    .map((String w) => w == 'of' ? w : w[0].toUpperCase() + w.substring(1))
+    .join(' ');
+
 /// What a Christmas title calls the lost thing [lost] (one of
 /// `lostThings`, as the case text holds it: "candy_cane"): "Candy Cane",
 /// "Sleigh Bell". The same words `lostName` gives, with capitals.

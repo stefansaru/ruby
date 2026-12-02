@@ -1,0 +1,302 @@
+// The three modes' places and packs (GEN-061) and the kinds and rooms that
+// wait for their drawings (GEN-064). Owner, 2026-12-02: three modes, "each
+// with its own cases"; the new kinds "must not enter packs until their
+// drawings exist".
+import 'package:flutter_test/flutter_test.dart';
+import 'package:ruby/data/cases.dart';
+import 'package:ruby/data/cats.dart';
+import 'package:ruby/data/christmas.dart';
+import 'package:ruby/data/more_settings.dart';
+import 'package:ruby/data/settings.dart';
+import 'package:ruby/data/title_words.dart';
+import 'package:ruby/engine/case_text.dart';
+import 'package:ruby/engine/story.dart';
+import 'package:ruby/gen/gen_campaign.dart';
+import 'package:ruby/gen/gen_case.dart';
+import 'package:ruby/gen/gen_check.dart';
+import 'package:ruby/gen/gen_config.dart';
+
+final RegExp _setting = RegExp(r'^setting (\S+)$', multiLine: true);
+final RegExp _kind = RegExp(r'^kind \S+ \w+ (.+)$', multiLine: true);
+final RegExp _area = RegExp(r'^area \S+ (.+)$', multiLine: true);
+
+/// Every pack of every mode, by mode.
+Map<Mode, List<String>> packsByMode() => <Mode, List<String>>{
+  Mode.detective: <String>[for (final p in casePacks.values) ...p],
+  Mode.cat: catPackCases,
+  Mode.christmas: christmasPackCases,
+};
+
+void main() {
+  group('GEN-061 the places of each mode', () {
+    test('GEN-061 twelve places a mode, in the order of the places spec', () {
+      expect(settings.map((SettingDef s) => s.name), <String>[
+        'Home', 'Beach', 'Forest', 'City', 'Farm', 'School', 'Train', //
+        'Ship', 'Camp', 'Hotel', 'Park', 'Museum', //
+      ]);
+      expect(catSettings.map((SettingDef s) => s.name), <String>[
+        'Home', 'Farm', 'Park', 'City', 'School', 'Ship', 'Beach', //
+        'Flower Market', 'Paris Crossroads', 'Apartment Building', //
+        'Cat Cafe', 'Rooftops', //
+      ]);
+      expect(christmasSettings.map((SettingDef s) => s.name), <String>[
+        'Cabin', 'Workshop', 'Stable', 'Village', 'Winter Town', //
+        'Winter City', 'Ski Slope', 'Frozen Lake', "Grandma's House", //
+        'Snow Train', 'Winter Park', 'School', //
+      ]);
+      for (final s in christmasSettings) {
+        expect(s.christmas, isTrue, reason: s.id);
+      }
+      for (final s in <SettingDef>[...settings, ...catSettings]) {
+        expect(s.christmas, isFalse, reason: s.id);
+      }
+    });
+
+    test('GEN-061 the cats roam five Detective places as they are, and '
+        'every place there is has an id of its own', () {
+      for (final id in catSharedPlaces) {
+        final detective = settings.firstWhere((SettingDef s) => s.id == id);
+        expect(
+          identical(
+            catSettings.firstWhere((SettingDef s) => s.id == id),
+            detective,
+          ),
+          isTrue,
+          reason: id,
+        );
+      }
+      final ids = <String>[for (final s in allSettings) s.id];
+      expect(ids.toSet().length, ids.length);
+      for (final s in <SettingDef>[...catSettings, ...christmasSettings]) {
+        expect(allSettings, contains(s), reason: s.id);
+        expect(findSetting(s.id), same(s), reason: s.id);
+      }
+      // The waiting places that joined a mode left the waiting list.
+      final waiting = <String>{for (final s in moreSettings) s.id};
+      for (final id in <String>[
+        'flats', 'paris', 'flowers', 'wintertown', 'wintercity', 'ski', //
+        'frozenlake', //
+      ]) {
+        expect(waiting, isNot(contains(id)), reason: id);
+      }
+    });
+
+    test('GEN-061 every room of every mode has a floor that is drawn', () {
+      const drawn = <String>{
+        'wood', 'carpet', 'stone', 'concrete', 'cobble', 'deck', 'metal', //
+        'grass', 'meadow', 'soil', 'forest', 'sand', 'rock', 'path', //
+        'water', 'tile', 'snow', 'snowy_forest', 'snowy_path', 'ice', //
+        'straw', 'festive_carpet', //
+      };
+      for (final s in <SettingDef>[...catSettings, ...christmasSettings]) {
+        for (final a in s.areas) {
+          expect(
+            drawn,
+            contains(floorOf(a.name, s.id)),
+            reason: '${s.id} ${a.name}',
+          );
+        }
+      }
+      expect(floorOf('Bus Stop', 'wintercity'), 'snowy_path');
+      expect(floorOf('Bus Stop', 'london'), 'path');
+      expect(floorOf('Living Room', 'grandma'), 'festive_carpet');
+      expect(floorOf('Playground', 'winterpark'), 'snow');
+    });
+
+    test('GEN-061 every case of a pack takes place in a place of its mode, '
+        'and the case list of each mode holds six levels of a hundred', () {
+      packsByMode().forEach((Mode mode, List<String> pack) {
+        final ids = <String>{for (final s in placesOf(mode)) s.id};
+        expect(pack, hasLength(600), reason: mode.name);
+        for (final text in pack) {
+          final id = readHeader(text).id;
+          expect(modeOfId(id), mode, reason: id);
+          expect(
+            ids,
+            contains(_setting.firstMatch(text)!.group(1)),
+            reason: id,
+          );
+        }
+      });
+      for (final level in catPacks.values) {
+        expect(level, hasLength(100));
+      }
+    });
+
+    test('GEN-061 a Cats case is named after its find, the ten in equal turn, '
+        'and no two titles of the pack are the same', () {
+      final titles = <String>{};
+      final perLevel = <String, Map<String, int>>{};
+      for (final text in catPackCases) {
+        final c = parseCase(text);
+        final find = findOf(c, Mode.cat);
+        expect(c.title, endsWith(' ${findTitleNoun(find.name)}'), reason: c.id);
+        expect(titles.add(c.title), isTrue, reason: c.title);
+        final level = c.id.split('-')[1];
+        (perLevel[level] ??= <String, int>{}).update(
+          find.key,
+          (int n) => n + 1,
+          ifAbsent: () => 1,
+        );
+      }
+      for (final counts in perLevel.values) {
+        expect(counts.length, catFinds.length);
+        expect(counts.values.toSet(), <int>{100 ~/ catFinds.length});
+      }
+      expect(findTitleNoun('ball of wool'), 'Ball of Wool');
+      expect(findTitleNoun('cat treat bag'), 'Cat Treat Bag');
+      expect(catTitleAdjectives.toSet(), hasLength(catTitleAdjectives.length));
+    });
+
+    test('GEN-061 the honest check refuses a Cats case in a Detective-only '
+        'place or with a title that does not name its find', () {
+      final text = catPackCases.first;
+      expect(checkShipped(text, Tier.tutorial), isNull);
+      final title = readHeader(text).title;
+      expect(
+        checkShipped(
+          text.replaceFirst('title $title', 'title The Odd Sock'),
+          Tier.tutorial,
+        ),
+        contains('does not name'),
+      );
+      final place = _setting.firstMatch(text)!.group(1)!;
+      expect(
+        checkShipped(
+          text.replaceFirst('setting $place', 'setting camp'),
+          Tier.tutorial,
+        ),
+        contains('not a place of its mode'),
+      );
+      expect(modeOfId('cat-huge-041'), Mode.cat);
+      expect(modeOfId('random-cat-huge-41'), Mode.cat);
+      expect(modeOfId('random-christmas-easy-9'), Mode.christmas);
+      expect(modeOfId('easy-003'), Mode.detective);
+      expect(modeOfId('lesson-01'), isNull);
+    });
+
+    test('GEN-061 a place that cannot hold two grids gives its turn to the '
+        'next', () {
+      final cafe = catSettings.firstWhere((SettingDef s) => s.id == 'catcafe');
+      expect(holdsShape(cafe, const <(int, int)>[(4, 4), (4, 4)]), isFalse);
+      expect(holdsShape(cafe, const <(int, int)>[(8, 8)]), isTrue);
+      final slot = catSlot(Tier.hard, 59, reseed: 0);
+      expect(slot.setting, 'rooftops');
+      for (final s in <SettingDef>[...settings, ...christmasSettings]) {
+        expect(
+          holdsShape(s, const <(int, int)>[(4, 4), (4, 4)]),
+          isTrue,
+          reason: s.id,
+        );
+      }
+    });
+
+    test('GEN-061 a case made on request takes a place of the mode of its '
+        'door, and a Cats one names its find', () {
+      for (final mode in Mode.values) {
+        final cfg = randomConfigFor(mode, Tier.easy, 7);
+        expect(
+          placesOf(mode).map((SettingDef s) => s.id),
+          contains(cfg.setting),
+          reason: mode.name,
+        );
+        expect(modeOfId(cfg.id), mode, reason: cfg.id);
+      }
+      final cfg = randomCatConfig(Tier.easy, 12);
+      final made = generateCase(cfg).result!;
+      expect(findOf(made, Mode.cat).name, cfg.find);
+      expect(checkShipped(writeCase(made), Tier.easy), isNull);
+    });
+  });
+
+  group('GEN-064 what waits for its drawing', () {
+    const awaitedKinds = <String>{
+      'toboggan', 'snow bank', 'ice sculpture', 'feed bin', 'tool bench', //
+      'coal heap', 'cat tree', 'window seat', 'cat tunnel', 'skylight', //
+      'washing line', 'scratching post', 'cat bed', 'food bowl', //
+      'cardboard box', 'chimney', //
+    };
+
+    test('GEN-064 the awaited kinds have codes of their own and are listed '
+        'only in rooms that await them', () {
+      final seen = <String>{};
+      for (final s in allSettings) {
+        final codes = <String>{for (final k in s.kinds) k.code};
+        final names = <String>{for (final k in s.kinds) k.name};
+        final waiting = <String>{for (final k in s.awaited) k.code};
+        expect(codes.intersection(waiting), isEmpty, reason: s.id);
+        expect(
+          codes.length + waiting.length,
+          lessThanOrEqualTo(36),
+          reason: s.id,
+        );
+        for (final k in s.awaited) {
+          seen.add(k.name);
+          expect(names, isNot(contains(k.name)), reason: '${s.id} ${k.name}');
+          expect(awaitedKinds, contains(k.name), reason: k.name);
+        }
+        for (final a in <AreaSpec>[...s.areas, ...s.awaitedAreas]) {
+          for (final code in a.awaits.split('')) {
+            expect(waiting, contains(code), reason: '${s.id} ${a.name} $code');
+          }
+          for (final code in a.kinds.split('')) {
+            expect(codes, contains(code), reason: '${s.id} ${a.name} $code');
+          }
+        }
+      }
+      expect(seen, awaitedKinds);
+      // Their shapes and meanings, as the art plan of 2026-12-02 has them.
+      KindSpec spec(String name) => allSettings
+          .expand((SettingDef s) => s.awaited)
+          .firstWhere((KindSpec k) => k.name == name);
+      for (final name in <String>['window seat', 'toboggan', 'cat bed']) {
+        expect(spec(name).sit, isTrue, reason: name);
+      }
+      expect(spec('toboggan').once, isTrue);
+      expect(spec('ice sculpture').once, isTrue);
+      for (final name in <String>['toboggan', 'snow bank', 'ice sculpture']) {
+        expect(onIce, contains(name));
+      }
+    });
+
+    test('GEN-064 the rooms that wait are the Play Room, the Nap Room and '
+        'the Roofs', () {
+      expect(
+        <String>{
+          for (final s in allSettings)
+            for (final a in s.awaitedAreas) '${s.id} ${a.name}',
+        },
+        <String>{'catcafe Play Room', 'catcafe Nap Room', 'rooftops Roofs'},
+      );
+      for (final s in allSettings) {
+        final names = <String>{for (final a in s.areas) a.name};
+        for (final a in s.awaitedAreas) {
+          expect(names, isNot(contains(a.name)), reason: s.id);
+        }
+      }
+    });
+
+    test('GEN-064 no pack holds an awaited kind or a room that waits', () {
+      final rooms = <String>{
+        for (final s in allSettings)
+          for (final a in s.awaitedAreas) a.name,
+      };
+      packsByMode().forEach((Mode mode, List<String> pack) {
+        for (final text in pack) {
+          for (final m in _kind.allMatches(text)) {
+            expect(awaitedKinds, isNot(contains(m.group(1))), reason: text);
+          }
+          final place = findSetting(_setting.firstMatch(text)!.group(1)!)!;
+          final own = <String>{for (final a in place.areas) a.name};
+          for (final m in _area.allMatches(text)) {
+            expect(own, contains(m.group(1)), reason: readHeader(text).id);
+            expect(
+              rooms.contains(m.group(1)) && !own.contains(m.group(1)),
+              isFalse,
+            );
+          }
+        }
+      });
+    });
+  });
+}

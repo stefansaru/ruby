@@ -8,6 +8,7 @@
 // Two more forms, for the same kind of search:
 //
 //   dart run tool/try_slot.dart christmas expert 41 0   a Christmas slot
+//   dart run tool/try_slot.dart cat huge 41 0           a Cats slot
 //   dart run tool/try_slot.dart random huge 12345       a case made on
 //                                                       request, one seed
 //
@@ -23,6 +24,12 @@ void main(List<String> args) {
   final GenConfig cfg;
   if (args[0] == 'random') {
     cfg = randomConfig(Tier.values.byName(args[1]), int.parse(args[2]));
+  } else if (args[0] == catPack) {
+    cfg = catSlot(
+      Tier.values.byName(args[1]),
+      int.parse(args[2]),
+      reseed: int.parse(args[3]),
+    );
   } else if (args[0] == christmasPack) {
     cfg = christmasSlot(
       Tier.values.byName(args[1]),

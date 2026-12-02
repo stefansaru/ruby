@@ -117,7 +117,7 @@ mixin EsCommon on WordingBase, EsNames {
     bool a = false,
   }) {
     final find = findOf(c, mode);
-    if (p != c.victim || find.named) {
+    if (p != c.silent || find.named) {
       final who = '**${personName(c.people[p])}**';
       return de ? 'de $who' : (a ? 'a $who' : who);
     }
@@ -269,10 +269,11 @@ mixin EsStatements on WordingBase, EsNames, EsCommon {
     // "la cartera", or null when the silent piece is somebody.
     final thingNoun = find.named ? null : findWords(find).noun;
     final thing = thingNoun?.withEl;
+    const was = 'estaba';
     // "**Ben**", "la **cartera**"; after "de": "de **Ben**", "del
     // **collar**".
     String named(int p, {bool de = false}) {
-      if (thingNoun != null && p == c.victim) {
+      if (thingNoun != null && p == c.silent) {
         return '${de ? thingNoun.del : thingNoun.el} **${thingNoun.word}**';
       }
       final who = '**${personName(c.people[p])}**';
@@ -342,11 +343,11 @@ mixin EsStatements on WordingBase, EsNames, EsCommon {
         final alone = '**${term('alone', female ? 'sola' : 'solo')}**';
         return thing == null
             ? 'Estaba $alone en su $zona.'
-            : 'Estaba $alone en su $zona; $thing no estaba allí.';
+            : 'Estaba $alone en su $zona; $thing no $was allí.';
       case AloneWith(:final List<int> others):
-        final gone = thing == null || others.contains(c.victim)
+        final gone = thing == null || others.contains(c.silent)
             ? '.'
-            : '; $thing no estaba allí.';
+            : '; $thing no $was allí.';
         return 'Estaba **${term('alonewith', 'a solas con')}** '
             '${joined(others.map(named).toList(), 'y')} en su $zona$gone';
       case Others(who: final Selector sel, :final int count):
@@ -356,7 +357,7 @@ mixin EsStatements on WordingBase, EsNames, EsCommon {
         if (thing != null && sel.gender == null && sel.trait == null) {
           return count == 0
               ? 'En su $zona no había **nadie** $more; $thing tampoco '
-                    'estaba allí.'
+                    '$was allí.'
               : 'Contando $thing, en su $zona había exactamente **$count** '
                     '$more.';
         }

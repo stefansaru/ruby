@@ -19,13 +19,13 @@ class OraclePerson {
     this.name,
     this.male,
     this.traits, {
-    required this.victim,
+    required this.silent,
   });
   final String id;
   final String name;
   final bool male;
   final Set<String> traits;
-  final bool victim;
+  final bool silent;
 }
 
 class OracleSquare {
@@ -76,14 +76,16 @@ class Oracle {
           final (dr, dk) = _step[t[4]]!;
           // An opening belongs to both squares it joins.
           openings.add(((g, r, k), (g, r + dr, k + dk), t[5] == 'door'));
-        case 'person' || 'victim':
+        // `silent` is the line of what the case is about; `victim` its
+        // keyword until 2026-12-02, still in texts not yet written again.
+        case 'person' || 'silent' || 'victim':
           people.add(
             OraclePerson(
               t[1],
               t[2],
               t[3] == 'm',
               t.length > 4 ? t[4].split(',').toSet() : <String>{},
-              victim: t[0] == 'victim',
+              silent: t[0] != 'person',
             ),
           );
         case 'clue':
@@ -126,7 +128,7 @@ class Oracle {
   late final List<Truth> extras;
   Map<String, Sq>? solution;
 
-  OraclePerson get victim => people.firstWhere((OraclePerson p) => p.victim);
+  OraclePerson get silent => people.firstWhere((OraclePerson p) => p.silent);
 
   // ------------------------------------------------------------ the scene
 
@@ -304,9 +306,10 @@ class Oracle {
 
   bool Function(OraclePerson) _who(String s) {
     if (s == 'any') return (OraclePerson p) => true;
-    // What is lost at Christmas (the piece written `?`) is a thing: no
-    // man, no woman, and not "someone without a hat" either.
-    bool somebody(OraclePerson p) => p.id != '?';
+    // The silent piece (what the case is about: a ruby, a mouse, what is
+    // lost at Christmas) is a thing: no man, no woman, and not "someone
+    // without a hat" either (docs/GameRules.md, GEN-059).
+    bool somebody(OraclePerson p) => !p.silent;
     if (s == 'm') return (OraclePerson p) => somebody(p) && p.male;
     if (s == 'f') return (OraclePerson p) => somebody(p) && !p.male;
     if (s.startsWith('!')) {
@@ -325,7 +328,7 @@ class Oracle {
     if (t[0] == '*') {
       switch (t[1]) {
         case 'count':
-          // "Exactly N people ...", the victim included.
+          // "Exactly N ...", the silent piece included.
           final n = int.parse(t[2]);
           final test = squareTest(t.sublist(3));
           return (Map<String, Sq> pos) => pos.values.where(test).length == n;
@@ -349,8 +352,8 @@ class Oracle {
         final test = squareTest(t.sublist(2));
         return (Map<String, Sq> pos) => test(pos[me]!);
       case 'only':
-        // "True of the speaker and false of everybody else, the victim
-        // included."
+        // "True of the speaker and false of everybody else, the silent
+        // piece included."
         final test = squareTest(t.sublist(2));
         return (Map<String, Sq> pos) =>
             test(pos[me]!) &&
@@ -362,7 +365,7 @@ class Oracle {
             !test(pos[me]!) &&
             everyoneElse().every((String o) => test(pos[o]!));
       case 'alone':
-        // "Nobody else was in the person's area, not even the victim."
+        // "Nobody else was in the person's area, not even the silent piece."
         return (Map<String, Sq> pos) =>
             everyoneElse().every((String o) => area(pos[o]!) != area(pos[me]!));
       case 'alonewith':
@@ -453,10 +456,12 @@ class Oracle {
         }
       }
     }
-    // "The victim's area holds exactly two people."
-    final where = area(pos[victim.id]!);
+    // "The silent piece's area holds it and exactly one person."
+    final where = area(pos[silent.id]!);
     final there = pos.values.where((Sq s) => area(s) == where).length;
-    if (there != 2) return 'the victim is with ${there - 1} people, not one';
+    if (there != 2) {
+      return 'the silent piece is with ${there - 1} people, not one';
+    }
     return null;
   }
 
@@ -479,11 +484,11 @@ class Oracle {
     return null;
   }
 
-  /// The murderer of [pos]: the one other person in the victim's area.
-  String murderer(Map<String, Sq> pos) => people
+  /// The answer of [pos]: the one other person in the silent piece's area.
+  String answer(Map<String, Sq> pos) => people
       .firstWhere(
         (OraclePerson p) =>
-            !p.victim && area(pos[p.id]!) == area(pos[victim.id]!),
+            !p.silent && area(pos[p.id]!) == area(pos[silent.id]!),
       )
       .id;
 

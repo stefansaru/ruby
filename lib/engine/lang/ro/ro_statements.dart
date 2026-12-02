@@ -113,7 +113,7 @@ mixin RoCommon on WordingBase, RoNames {
 
   /// True when [p] is the silent piece of [c] and a thing in this story.
   bool isThing(CaseDef c, int p, Mode mode) =>
-      p == c.victim && !findOf(c, mode).named;
+      p == c.silent && !findOf(c, mode).named;
 
   /// "**Ben**", or "**portofelul**" for a silent piece that is a thing.
   /// [first] at the start of a sentence: "**Portofelul**". [bare] after a
@@ -225,7 +225,8 @@ mixin RoStatements on WordingBase, RoNames, RoCommon {
     final cat = cats(c, mode);
     // The thing in the silent place, or null when it is somebody.
     final thing = find.named ? null : thingOf(find);
-    String named(int p, {bool bare = false}) => thing != null && p == c.victim
+    const wasThere = 'era';
+    String named(int p, {bool bare = false}) => thing != null && p == c.silent
         ? '**${bare ? thing.bare : thing.noun.def}**'
         : '**${personName(c.people[p])}**';
     final s = clue.subject;
@@ -292,11 +293,11 @@ mixin RoStatements on WordingBase, RoNames, RoCommon {
         final alone = '**${term('alone', singur)}**';
         return thing == null
             ? 'Era $alone în ${term('area', 'zona')} sa.'
-            : 'Era $alone în ${term('area', 'zona')} sa; nici ${thing.noun.def} nu era acolo.';
+            : 'Era $alone în ${term('area', 'zona')} sa; nici ${thing.noun.def} nu $wasThere acolo.';
       case AloneWith(:final List<int> others):
-        final gone = thing == null || others.contains(c.victim)
+        final gone = thing == null || others.contains(c.silent)
             ? '.'
-            : '; nici ${thing.noun.def} nu era acolo.';
+            : '; nici ${thing.noun.def} nu $wasThere acolo.';
         return 'Era **${term('alonewith', '$singur cu')}** '
             '${joined(others.map(named).toList(), 'și')} în ${term('area', 'zona')} sa$gone';
       case Others(who: final Selector sel, :final int count):
@@ -304,7 +305,7 @@ mixin RoStatements on WordingBase, RoNames, RoCommon {
         // Only "anyone" counts the thing: it is no man and no woman.
         if (thing != null && sel.gender == null && sel.trait == null) {
           return count == 0
-              ? 'În ${term('area', 'zona')} sa nu $was **nimeni**; nici ${thing.noun.def} nu era acolo.'
+              ? 'În ${term('area', 'zona')} sa nu $was **nimeni**; nici ${thing.noun.def} nu $wasThere acolo.'
               : 'În ${term('area', 'zona')} sa $was exact **$count**, numărând și ${thing.noun.def}.';
         }
         final who = whoOf(c, mode, sel, named: thing == null);
@@ -315,7 +316,8 @@ mixin RoStatements on WordingBase, RoNames, RoCommon {
         final only = '**${term('only', 'Doar')}** $el ${phrase(c, test)}';
         if (thing == null) return '$only.';
         final (CellTest inner, bool neg) = bare(test);
-        return '$only; ${thing.noun.def} ${phrase(c, inner, neg: !neg)}.';
+        return '$only; ${thing.noun.def} '
+            '${phrase(c, inner, neg: !neg)}.';
       case AllOthers(:final CellTest test):
         final (CellTest inner, bool neg) = bare(test);
         if (neg) {

@@ -190,7 +190,7 @@ void main() {
         }
 
         // The case list.
-        await show(const HomeScreen());
+        await show(ModeListScreen(mode: Progress.mode.value));
         await tester.tap(find.text(words.tierLabel(Tier.easy)).first);
         await tester.pumpAndSettle();
         await _save(tester, dir, '${shot}_1_home');

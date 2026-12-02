@@ -60,7 +60,7 @@ class RoArea {
 /// What a case can be about: a noun, its genitive, the form after a
 /// preposition that takes no article ("pentru portofel", but "pentru
 /// ghemul de lână"), what happened to it ("furat"), agreed with it, and
-/// what the culprit did ("a luat").
+/// what the one who shares its area did ("a luat").
 class RoThing {
   const RoThing(this.noun, this.gen, this.bare, this.what, this.did);
   final RoNoun noun;
@@ -209,6 +209,16 @@ const Map<String, RoNoun> roObjects = <String, RoNoun>{
   'rickshaw': RoNoun('f', 'ricșă', 'ricșa'),
   'mannequin': RoNoun('n', 'manechin', 'manechinul'),
   'phone box': RoNoun('f', 'cabină telefonică', 'cabina telefonică'),
+  // 2026-12-02, the new places' objects (draft, TODO 142).
+  'barrier': RoNoun('f', 'barieră', 'bariera'),
+  'basket': RoNoun('m', 'coș', 'coșul'),
+  'clock': RoNoun('n', 'ceas de perete', 'ceasul de perete'),
+  'planter': RoNoun('f', 'jardinieră', 'jardiniera'),
+  // Not "telescaun": that is the area "Ski Lift".
+  'ski lift': RoNoun('n', 'teleschi', 'teleschiul'),
+  'ski rack': RoNoun('n', 'suport de schiuri', 'suportul de schiuri'),
+  // A singular noun: the table has no plural ("scăriță", a short stair).
+  'steps': RoNoun('f', 'scăriță', 'scărița'),
 };
 
 /// Door and window, with the genitive "în fața" asks for.
@@ -471,6 +481,18 @@ const Map<String, RoArea> roAreas = <String, RoArea>{
   'Station': RoArea('Gară', 'în', 'gară'),
   'Restaurant': RoArea('Restaurant', 'în', 'restaurant'),
   'Shed': RoArea('Șopron', 'în', 'șopron'),
+  // 2026-12-02, the rooms of the new places (draft, TODO 142).
+  'Alley': RoArea('Ulicioară', 'pe', 'ulicioară'),
+  'Back Yard': RoArea('Curte', 'în', 'spate', 'curtea din'),
+  'Cafe Room': RoArea('Cafenea', 'în', 'cafenea', 'sala de'),
+  'Carol Hall': RoArea('Colinde', 'în', 'colinde', 'sala de'),
+  'Fire Escape': RoArea('Scară exterioară', 'pe', 'scara exterioară'),
+  'Pine Forest': RoArea('Pini', 'printre', 'pini'),
+  'Reading Nook': RoArea('Lectură', 'în', 'lectură', 'colțul de'),
+  'Sledge Hill': RoArea('Săniuș', 'pe', 'dealul de săniuș'),
+  'Snowy Garden': RoArea('Grădină', 'în', 'grădina înzăpezită'),
+  'Snowy Lawn': RoArea('Peluză', 'pe', 'peluza înzăpezită'),
+  'Snowy Path': RoArea('Potecă', 'pe', 'poteca înzăpezită'),
 };
 
 // ---------------------------------------------------------------------
@@ -532,6 +554,8 @@ const Map<String, String> roGrids = <String, String>{
   'South Shore': 'Malul de sud',
   'Cabin': 'Cabană',
   'Yard': 'Curte',
+  'Street': 'Strada',
+  'Roofs': 'Acoperișuri',
 };
 
 /// The places, as the list of cases names them.
@@ -568,22 +592,45 @@ const Map<String, String> roPlaces = <String, String>{
   'wintercity': 'Oraș de iarnă',
   'ski': 'Pârtie de schi',
   'frozenlake': 'Lac înghețat',
+  // 2026-12-02, the places of the three modes (draft, TODO 142).
+  'snowtrain': 'Trenul zăpezii',
+  'winterpark': 'Parc de iarnă',
+  'school_xmas': 'Școala de Crăciun',
+  'grandma': 'Casa bunicii',
+  'home_cat': 'Acasă',
+  'farm_cat': 'Fermă',
+  'catcafe': 'Cafenea cu pisici',
+  'rooftops': 'Acoperișuri',
 };
 
 // ---------------------------------------------------------------------
 // What a case is about
 // ---------------------------------------------------------------------
 
-/// The everyday finds, by `Find.key`.
+/// The everyday finds, by `Find.key`: ten stolen things and ten cat
+/// finds (owner, 2026-12-02). The fourteen added that day are an agent
+/// draft no native speaker has read (TODO 142).
 const Map<String, RoThing> roFinds = <String, RoThing>{
-  'victim': RoThing(RoNoun('f', 'victimă', 'victima'), 'victimei', 'victimă', '', ''),
+  'ruby': RoThing(RoNoun('n', 'rubin', 'rubinul'), 'rubinului', 'rubin', 'furat', 'a luat'),
   'wallet': RoThing(RoNoun('n', 'portofel', 'portofelul'), 'portofelului', 'portofel', 'furat', 'a luat'),
-  'gun': RoThing(RoNoun('n', 'pistol', 'pistolul'), 'pistolului', 'pistol', 'ascuns', 'a ascuns'),
   'necklace': RoThing(RoNoun('n', 'colier', 'colierul'), 'colierului', 'colier', 'furat', 'a luat'),
+  'crown': RoThing(RoNoun('f', 'coroană', 'coroana'), 'coroanei', 'coroană', 'furată', 'a luat'),
+  'pocket_watch': RoThing(RoNoun('n', 'ceas de buzunar', 'ceasul de buzunar'), 'ceasului de buzunar', 'ceasul de buzunar', 'furat', 'a luat'),
+  'painting': RoThing(RoNoun('n', 'tablou', 'tabloul'), 'tabloului', 'tablou', 'furat', 'a luat'),
+  'gold_coin': RoThing(RoNoun('f', 'monedă de aur', 'moneda de aur'), 'monedei de aur', 'moneda de aur', 'furată', 'a luat'),
+  'diamond_ring': RoThing(RoNoun('n', 'inel cu diamant', 'inelul cu diamant'), 'inelului cu diamant', 'inelul cu diamant', 'furat', 'a luat'),
+  'key': RoThing(RoNoun('f', 'cheie', 'cheia'), 'cheii', 'cheie', 'furată', 'a luat'),
+  'piggy_bank': RoThing(RoNoun('f', 'pușculiță', 'pușculița'), 'pușculiței', 'pușculiță', 'furată', 'a luat'),
   'mouse': RoThing(RoNoun('m', 'șoricel', 'șoricelul'), 'șoricelului', 'șoricel', 'ascuns', 'a găsit'),
   'kitten': RoThing(RoNoun('m', 'pisoi', 'pisoiul'), 'pisoiului', 'pisoi', 'pierdut', 'a găsit'),
   'fish': RoThing(RoNoun('m', 'pește', 'peștele'), 'peștelui', 'pește', 'ascuns', 'a găsit'),
   'wool': RoThing(RoNoun('n', 'ghem de lână', 'ghemul de lână'), 'ghemului de lână', 'ghemul de lână', 'pierdut', 'a găsit'),
+  'toy_bird': RoThing(RoNoun('f', 'pasăre de jucărie', 'pasărea de jucărie'), 'păsării de jucărie', 'pasărea de jucărie', 'ascunsă', 'a găsit'),
+  'collar_bell': RoThing(RoNoun('n', 'clopoțel de zgardă', 'clopoțelul de zgardă'), 'clopoțelului de zgardă', 'clopoțelul de zgardă', 'pierdut', 'a găsit'),
+  'feather_toy': RoThing(RoNoun('f', 'jucărie cu pene', 'jucăria cu pene'), 'jucăriei cu pene', 'jucăria cu pene', 'ascunsă', 'a găsit'),
+  'treat_bag': RoThing(RoNoun('f', 'punguță cu recompense', 'punguța cu recompense'), 'punguței cu recompense', 'punguța cu recompense', 'ascunsă', 'a găsit'),
+  'sardine_tin': RoThing(RoNoun('f', 'conservă de sardine', 'conserva de sardine'), 'conservei de sardine', 'conserva de sardine', 'ascunsă', 'a găsit'),
+  'sock': RoThing(RoNoun('f', 'șosetă', 'șoseta'), 'șosetei', 'șosetă', 'pierdută', 'a găsit'),
 };
 
 /// What is lost at Christmas, by the word of the case text.

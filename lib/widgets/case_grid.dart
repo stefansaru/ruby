@@ -904,7 +904,7 @@ class _GridPainter extends CustomPainter {
       final x = c.cells[pos[p]];
       if (x.grid != gridIndex) continue;
       final person = c.people[p];
-      final colour = person.isVictim ? Colors.black87 : personColor(p);
+      final colour = person.isSilent ? Colors.black87 : personColor(p);
       final piece = pieceOf(
         art,
         person,

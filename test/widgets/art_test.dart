@@ -172,7 +172,7 @@ void main() {
       for (final text in pack) {
         for (final p in parseCase(text).people) {
           final key = 'people_heads/${p.name.toLowerCase()}';
-          if (p.isVictim) {
+          if (p.isSilent) {
             // A victim is an ordinary person and a mouse of its own,
             // drawn since the night of 2026-12-01 (or awaited).
             final mouse = 'cats_heads/mouse_${p.name.toLowerCase()}';
@@ -236,9 +236,9 @@ void main() {
       id: 'V',
       name: 'Vera',
       gender: Gender.female,
-      isVictim: true,
+      isSilent: true,
     );
-    expect(tokenName(victim), 'victim');
+    expect(tokenName(victim), silentFigure);
     for (final gender in Gender.values) {
       for (final traits in <Set<String>>[
         <String>{},
@@ -250,7 +250,7 @@ void main() {
         expect(drawn('people', tokenName(p)), isTrue, reason: tokenName(p));
       }
     }
-    expect(drawn('people', 'victim'), isTrue);
+    expect(drawn('cats', silentFigure), isTrue);
     // The shipped cases, everyday and Christmas, use no look but the
     // three the game lays over a head.
     for (final text in <String>[
@@ -305,7 +305,7 @@ void main() {
           id: lostId,
           name: lostPersonName(thing),
           gender: Gender.male,
-          isVictim: true,
+          isSilent: true,
         );
         final file = 'assets/art/${christmasTokenName(p)}.png';
         expect(file, 'assets/art/christmas/lost_$thing.png');
@@ -430,14 +430,14 @@ void main() {
         id: 'V',
         name: 'Vera',
         gender: Gender.female,
-        isVictim: true,
+        isSilent: true,
       );
-      final murder = detectiveFinds.first;
-      final wallet = detectiveFinds.firstWhere((Find f) => !f.named);
+      final ruby = detectiveFinds.first;
+      final wallet = detectiveFinds.firstWhere((Find f) => f.key == 'wallet');
       for (final mode in <Mode>[Mode.detective, Mode.cat]) {
         // A head of one's own, whole, on the one template: a thin dark ring
         // (`distinct`), nothing turned, nothing cut out.
-        final head = pieceOf(art, anna, mode, murder, heads: true);
+        final head = pieceOf(art, anna, mode, ruby, heads: true);
         expect(head.image, isNotNull);
         expect(head.image, isNot(same(art.token(anna, mode))));
         expect(head.thing, isFalse);
@@ -448,24 +448,25 @@ void main() {
         expect(head.image!.width, 128);
         expect(head.image!.height, 128);
         // Letters: no picture at all.
-        expect(pieceOf(art, anna, mode, murder, heads: false).image, isNull);
+        expect(pieceOf(art, anna, mode, ruby, heads: false).image, isNull);
         // Without art a head cannot be shown: the letter is.
-        expect(pieceOf(null, anna, mode, murder, heads: true).image, isNull);
+        expect(pieceOf(null, anna, mode, ruby, heads: true).image, isNull);
       }
       // Anna the person and Anna the cat are two drawings.
       expect(
         pieceOf(art, anna, Mode.cat, catFinds.first, heads: true).image,
         isNot(
-          same(pieceOf(art, anna, Mode.detective, murder, heads: true).image),
+          same(pieceOf(art, anna, Mode.detective, ruby, heads: true).image),
         ),
       );
-      // The silent one is marked as such in every view: a gold ring.
-      final victim = pieceOf(art, vera, Mode.detective, murder, heads: true);
-      expect(victim.silent, isTrue);
-      expect(victim.part, isNull);
-      expect(victim.turns, 0);
+      // The silent one is marked as such in every view: a gold ring. The
+      // ruby, not drawn yet (2026-12-02), is its lettered disc.
+      final silent = pieceOf(art, vera, Mode.detective, ruby, heads: true);
+      expect(silent.silent, isTrue);
+      expect(silent.part, isNull);
+      expect(silent.turns, 0);
       expect(
-        pieceOf(art, vera, Mode.detective, murder, heads: false).silent,
+        pieceOf(art, vera, Mode.detective, ruby, heads: false).silent,
         isTrue,
       );
       expect(
@@ -502,10 +503,9 @@ void main() {
     },
   );
 
-  testWidgets('a victim is an ordinary person: their own head by name, '
-      'and until it is drawn the one head of the folder', (
-    WidgetTester tester,
-  ) async {
+  testWidgets('GEN-059 the mouse has a head of its own by name, and until '
+      'it is drawn the one mouse head of the folder; in Detective mode the '
+      'silent piece is a thing and has no head', (WidgetTester tester) async {
     await tester.runAsync(Art.load);
     final art = Art.loaded.value!;
     final a = (await tester.runAsync(
@@ -518,42 +518,38 @@ void main() {
       id: 'V',
       name: 'Vince',
       gender: Gender.male,
-      isVictim: true,
+      isSilent: true,
     );
-    final murder = detectiveFinds.first;
+    final ruby = detectiveFinds.first;
     final mouse = catFinds.first;
-    // Today: the retired lilac head and the grey mouse, for every victim.
-    final today = pieceOf(art, vince, Mode.detective, murder, heads: true);
+    // Today: the grey mouse of the folder, for every mouse.
+    final today = pieceOf(art, vince, Mode.cat, mouse, heads: true);
     expect(today.image, isNotNull);
     expect(today.distinct, isTrue);
     final later = Art(<String, ui.Image>{
-      'people_heads/victim': a,
       'people_heads/vince': b,
-      'cats_heads/victim': a,
+      'cats_heads/$silentFigure': a,
       'cats_heads/mouse_vince': b,
     });
-    // With the sheets `heads_victims` and `heads_mice` cut: by name.
+    // In Detective mode the silent piece is the ruby, never a head.
     expect(
-      pieceOf(later, vince, Mode.detective, murder, heads: true).image,
-      same(b),
+      pieceOf(later, vince, Mode.detective, ruby, heads: true).image,
+      isNull,
     );
+    // With the sheet `heads_mice` cut: by name.
     expect(pieceOf(later, vince, Mode.cat, mouse, heads: true).image, same(b));
-    // Another victim, whose head has not arrived, keeps the folder's one.
+    // Another mouse, whose head has not arrived, keeps the folder's one.
     const vera = Person(
       id: 'V',
       name: 'Vera',
       gender: Gender.female,
-      isVictim: true,
-    );
-    expect(
-      pieceOf(later, vera, Mode.detective, murder, heads: true).image,
-      same(a),
+      isSilent: true,
     );
     expect(pieceOf(later, vera, Mode.cat, mouse, heads: true).image, same(a));
-    // A suspect never gets the victim's head.
+    // A suspect never gets the silent piece's head.
     const zed = Person(id: 'Z', name: 'Zed', gender: Gender.male);
     expect(
-      pieceOf(later, zed, Mode.detective, murder, heads: true).image,
+      pieceOf(later, zed, Mode.detective, ruby, heads: true).image,
       isNull,
     );
   });
@@ -574,15 +570,14 @@ void main() {
       id: 'V',
       name: 'Vera',
       gender: Gender.female,
-      isVictim: true,
+      isSilent: true,
     );
-    final murder = detectiveFinds.first;
+    final ruby = detectiveFinds.first;
     List<String> laid(Piece p) => <String>[for (final l in p.looks) l.name];
     // A bundle with the whole figures only, as the game had until the
     // evening of 2026-12-01.
     final figures = Art(<String, ui.Image>{
       'people/woman_hat_glasses': art.token(ann)!,
-      'people/victim': art.token(vera)!,
       'cats/woman_hat_glasses': art.token(ann, Mode.cat)!,
       'cats/victim': art.token(vera, Mode.cat)!,
       'christmas/santa': art.token(
@@ -591,7 +586,7 @@ void main() {
       )!,
     });
     for (final mode in <Mode>[Mode.detective, Mode.cat]) {
-      final head = pieceOf(figures, ann, mode, murder, heads: true);
+      final head = pieceOf(figures, ann, mode, ruby, heads: true);
       final whole = figures.token(ann, mode)!;
       expect(head.image, same(whole));
       // A part of the figure, from its upper half. Several people can have
@@ -605,12 +600,7 @@ void main() {
       // figure has, is laid on.
       expect(laid(head), <String>['scarf']);
     }
-    // The victim's figure lies down, head to the left: the head is cut
-    // from the left half and turned upright. The mouse stands.
-    final lying = pieceOf(figures, vera, Mode.detective, murder, heads: true);
-    expect(lying.part!.center.dx, lessThan(lying.image!.width * 0.5));
-    expect(lying.turns, 1);
-    expect(lying.silent, isTrue);
+    // The mouse stands: its head is not turned.
     expect(
       pieceOf(figures, vera, Mode.cat, catFinds.first, heads: true).turns,
       0,
@@ -659,7 +649,7 @@ void main() {
     await tester.runAsync(Art.load);
     final art = Art.loaded.value!;
     final star = lostFind('star');
-    final murder = detectiveFinds.first;
+    final ruby = detectiveFinds.first;
     const all = <String>{'hat', 'glasses', 'scarf'};
     List<String> laid(Piece p) => <String>[for (final l in p.looks) l.name];
     // An everyday person and a cat: all three, each with a drawing.
@@ -670,10 +660,10 @@ void main() {
       traits: all,
     );
     for (final mode in <Mode>[Mode.detective, Mode.cat]) {
-      final piece = pieceOf(art, anna, mode, murder, heads: true);
+      final piece = pieceOf(art, anna, mode, ruby, heads: true);
       expect(laid(piece), <String>['hat', 'glasses', 'scarf']);
       expect(piece.looks.every((PieceLook l) => l.image != null), isTrue);
-      final letter = pieceOf(art, anna, mode, murder, heads: false);
+      final letter = pieceOf(art, anna, mode, ruby, heads: false);
       expect(letter.image, isNull);
       expect(laid(letter), <String>['hat', 'glasses', 'scarf']);
       // A mark, not a drawing.
@@ -755,7 +745,7 @@ void main() {
       art,
       Person(id: id, name: 'Anna', gender: Gender.female, traits: all),
       Mode.detective,
-      murder,
+      ruby,
       heads: true,
     );
     expect(
@@ -779,7 +769,7 @@ void main() {
       name: 'Vera',
       gender: Gender.female,
       traits: all,
-      isVictim: true,
+      isSilent: true,
     );
     final recorder = ui.PictureRecorder();
     final canvas = Canvas(recorder);
@@ -787,10 +777,10 @@ void main() {
       for (final piece in <Piece>[
         wearing('A'),
         pieceOf(art, anna, Mode.cat, catFinds.first, heads: true),
-        pieceOf(art, anna, Mode.detective, murder, heads: false),
+        pieceOf(art, anna, Mode.detective, ruby, heads: false),
         pieceOf(null, anna, Mode.christmas, star, heads: false),
-        pieceOf(art, vera, Mode.detective, murder, heads: true),
-        pieceOf(art, vera, Mode.detective, murder, heads: false),
+        pieceOf(art, vera, Mode.detective, ruby, heads: true),
+        pieceOf(art, vera, Mode.detective, ruby, heads: false),
         pieceOf(art, vera, Mode.detective, detectiveFinds[1], heads: true),
         Piece.head(
           one,
@@ -953,40 +943,42 @@ void main() {
     expect(both.object('barrel', 1), isNull);
   });
 
-  testWidgets('GEN-043 a thing is its own drawing or none, never the '
-      'victim or the mouse', (WidgetTester tester) async {
+  testWidgets('GEN-043 GEN-059 a thing is its own drawing or none, never '
+      'the mouse; the mouse is lettered', (WidgetTester tester) async {
     await tester.runAsync(Art.load);
     final art = Art.loaded.value!;
     const piece = Person(
       id: 'V',
       name: 'Vera',
       gender: Gender.female,
-      isVictim: true,
+      isSilent: true,
     );
     const ann = Person(id: 'A', name: 'Ann', gender: Gender.female);
-    final victim = art.token(piece);
     final mouse = art.token(piece, Mode.cat);
-    expect(victim, isNotNull);
-    expect(mouse, isNot(same(victim)));
-    // The victim and the mouse are the lettered drawings of their mode.
-    expect(
-      art.token(piece, Mode.detective, detectiveFinds.first),
-      same(victim),
-    );
+    expect(mouse, isNotNull);
+    // The mouse is the one lettered drawing: its mode's figure.
     expect(art.token(piece, Mode.cat, catFinds.first), same(mouse));
-    expect(hasLetter(piece, detectiveFinds.first), isTrue);
     expect(hasLetter(piece, catFinds.first), isTrue);
     expect(pieceLetter(piece, catFinds.first), 'V');
+    // Every other find, the ruby first, is a thing (GEN-059).
     final things = <(Mode, Find)>[
-      for (final f in detectiveFinds.skip(1)) (Mode.detective, f),
+      for (final f in detectiveFinds) (Mode.detective, f),
       for (final f in catFinds.skip(1)) (Mode.cat, f),
     ];
-    expect(things, hasLength(6));
+    expect(things, hasLength(19));
+    final victim = art.token(ann);
     for (final (mode, find) in things) {
       // Drawn or not, it is never somebody else's drawing, and the others
       // keep their own.
       final token = art.token(piece, mode, find);
-      expect(token, drawn('things', find.key) ? isNotNull : isNull);
+      expect(token, drawn('things', thingFile(find.key)) ? isNotNull : isNull);
+      // Not drawn yet (the ruby, 2026-12-02): a lettered disc in the gold
+      // ring until it is.
+      if (token == null) {
+        final disc = pieceOf(art, piece, mode, find, heads: true);
+        expect(disc.image, isNull, reason: find.key);
+        expect(disc.silent, isTrue, reason: find.key);
+      }
       expect(token, isNot(same(victim)));
       expect(token, isNot(same(mouse)));
       expect(art.token(ann, mode, find), same(art.token(ann, mode)));
@@ -995,7 +987,9 @@ void main() {
       // Its letter is its id, like everyone's (problem 32).
       expect(pieceLetter(piece, find), 'V');
       expect(pieceLetter(ann, find), 'A');
-      final own = Art(<String, ui.Image>{'things/${find.key}': victim!});
+      final own = Art(<String, ui.Image>{
+        'things/${thingFile(find.key)}': victim!,
+      });
       expect(own.token(piece, mode, find), same(victim));
       // Its drawing with heads; its letter in the letters view; its
       // drawing again on a printed map.

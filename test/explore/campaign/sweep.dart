@@ -34,6 +34,8 @@ List<(String, String, Mode)> sweepCases() => <(String, String, Mode)>[
   for (final e in casePacks.entries)
     for (final t in e.value) (e.key, t, Mode.detective),
   for (final t in christmasPackCases) ('christmas', t, Mode.christmas),
+  // The Cats pack (GEN-061), told as cats.
+  for (final t in catPackCases) ('cat', t, Mode.cat),
 ];
 
 String _plain(String s) => s.replaceAll('**', '');
@@ -405,6 +407,7 @@ void _checkWalk(
         s.gone.values.every((Set<int> g) => g.isEmpty) &&
         s.technique != Technique.single &&
         s.technique != Technique.lastInLine &&
+        s.technique != Technique.oneFreeSquare &&
         s.technique != Technique.subset) {
       find(
         'S4',
@@ -499,6 +502,12 @@ void _implied(CaseDef c, WalkStep s, List<Set<int>> k, int about) {
     case Technique.lastInLine:
       if (about < 0 || s.lines.isEmpty) return;
       k[about].removeWhere((int x) => !_inLine(c, s.lines.first, x));
+    case Technique.oneFreeSquare:
+      if (s.squares.length != 1) return;
+      final x = s.squares.first;
+      for (var q = 0; q < n; q++) {
+        k[q].removeWhere((int y) => y != x && c.conflict(x, y));
+      }
     case Technique.subset:
       final g = _group(c, s, k);
       if (g == null) return;
@@ -620,6 +629,25 @@ String? _justify(
         return 'as told, ${also.join(', ')} could still be in that line';
       }
       return null;
+    case Technique.oneFreeSquare:
+      if (s.lines.isEmpty || s.squares.length != 1) {
+        return 'line or square not given';
+      }
+      final l = s.lines.first;
+      final x = s.squares.first;
+      final also = <String>[
+        for (var q = 0; q < c.people.length; q++)
+          if (k[q].any((int y) => y != x && _inLine(c, l, y)))
+            c.people[q].name,
+      ];
+      if (also.isNotEmpty) {
+        return 'as told, ${also.join(', ')} could still be on another '
+            'square of that line';
+      }
+      return settle(
+        (r) => r.$2 != x && c.conflict(r.$2, x),
+        (r) => '${label(r)} is not in line with the free square',
+      );
     case Technique.intersection:
       if (about < 0) return 'person not named';
       final mine = k[about];
@@ -655,7 +683,7 @@ String? _justify(
     case Technique.counting:
       final i = s.clue;
       bool ok(List<int> pos) {
-        if (i == victimRule) return c.murdererIn(pos) >= 0;
+        if (i == silentRule) return c.answerIn(pos) >= 0;
         if (i == null || i < 0) return true;
         return clueAt(i).holds(c, pos);
       }
@@ -703,7 +731,9 @@ void sweepShard(int shard) {
     ) {
       done++;
       final (folder, c, mode) = parsed[ci];
-      final tierName = folder == 'christmas' ? c.id.split('-')[1] : folder;
+      final tierName = folder == 'christmas' || folder == 'cat'
+          ? c.id.split('-')[1]
+          : folder;
       _sweepCase(sw, folder, tierName, c, mode, perCase, firstWalks, ci);
     }
     findings.writeln(
@@ -941,8 +971,8 @@ void _sweepCase(
   }
   final cardOrder = <int>[
     for (var p = 0; p < n; p++)
-      if (p != c.victim) p,
-    c.victim,
+      if (p != c.silent) p,
+    c.silent,
   ];
   final orders = <(String, List<int>)>[
     ('solver order', solverOrder),
@@ -1170,7 +1200,7 @@ void _sweepCase(
         );
       }
     }
-    if (s.victimMark == ClueMark.broken) {
+    if (s.silentMark == ClueMark.broken) {
       sw.find(
         'S1',
         'victim rule crossed on a correct board',

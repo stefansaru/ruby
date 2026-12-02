@@ -228,7 +228,7 @@ class _PicturePainter extends CustomPainter {
         canvas.drawCircle(
           r.center,
           cell * 0.32,
-          Paint()..color = person.isVictim ? Colors.black87 : personColor(p),
+          Paint()..color = person.isSilent ? Colors.black87 : personColor(p),
         );
         _label(
           canvas,

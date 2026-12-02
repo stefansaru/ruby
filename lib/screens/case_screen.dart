@@ -32,7 +32,7 @@ import '../widgets/zoom_view.dart';
 import 'app_menu.dart';
 
 /// The level and the story of a case made on request.
-typedef RandomRequest = ({Tier tier, bool christmas});
+typedef RandomRequest = ({Tier tier, Mode mode});
 
 /// Plays one pack: shows case [index] and moves on to the next when asked.
 ///
@@ -324,9 +324,10 @@ class _CaseScreenState extends State<CaseScreen> with TickerProviderStateMixin {
     super.dispose();
   }
 
-  /// The menu changed the story, how people are shown or the numbers
-  /// round the grid: draw again. A hint on the grid was told in the story
-  /// before, so it goes.
+  /// The menu changed how people are shown or the numbers round the grid,
+  /// or the mode changed (no longer from the menu since APP-UX-017, only
+  /// by the doors of the main page): draw again. A hint on the grid was
+  /// told in the story before, so it goes.
   void _retold() {
     if (!mounted) return;
     setState(() {
@@ -1117,15 +1118,10 @@ class _CaseScreenState extends State<CaseScreen> with TickerProviderStateMixin {
             ),
             onPressed: _hint,
           ),
-          // A lesson is told in the story it was opened in, and while its
-          // walkthrough leads, only the lit control answers.
-          AppMenu(
-            modes: lesson != null || c.lost != null
-                ? const <Mode>[]
-                : const <Mode>[Mode.detective, Mode.cat],
-            story: mode,
-            enabled: now == null,
-          ),
+          // The menu has no mode: a case is told in the mode of its door
+          // (APP-UX-017). While a lesson's walkthrough leads, only the lit
+          // control answers.
+          AppMenu(story: mode, enabled: now == null),
         ],
       ),
       body: SafeArea(
@@ -1444,7 +1440,7 @@ class _CaseScreenState extends State<CaseScreen> with TickerProviderStateMixin {
     final isSelected = p == session.selected;
     final find = findOf(c, mode);
     // A thing has no hat: only somebody shows what they wear.
-    final traits = person.traits.isEmpty || !(find.named || !person.isVictim)
+    final traits = person.traits.isEmpty || !(find.named || !person.isSilent)
         ? ''
         : words.traitsNote(person.traits);
     final where = placed ? '  ·  ${words.square(c, session.pos[p])}' : '';
@@ -1542,12 +1538,12 @@ class _CaseScreenState extends State<CaseScreen> with TickerProviderStateMixin {
                           '${pieceTitle(c, p, mode)}$traits$where',
                           style: Theme.of(context).textTheme.titleSmall,
                         ),
-                        if (person.isVictim)
+                        if (person.isSilent)
                           _statement(
                             // With its links: "its area" opens the card
                             // of an area (owner, 2026-12-02).
-                            words.victimLine(c, mode),
-                            session.victimMark,
+                            words.silentLine(c, mode),
+                            session.silentMark,
                           )
                         else
                           for (final clue in session.statementsOf(
@@ -1639,12 +1635,12 @@ class _CaseScreenState extends State<CaseScreen> with TickerProviderStateMixin {
     if (making != null) return;
     Sounds.play(Sfx.randomStart);
     // Made ahead while this case was played (APP-GAM-018): at once.
-    var text = ReadyCases.take(order.tier, christmas: order.christmas);
+    var text = ReadyCases.take(order.tier, mode: order.mode);
     var given = false;
     if (text == null) {
       setState(() => making = order.tier);
       try {
-        text = await ReadyCases.make(order.tier, christmas: order.christmas);
+        text = await ReadyCases.make(order.tier, mode: order.mode);
       } on Object catch (e) {
         debugPrint('no random case: $e');
         given = e is StateError && e.message == RandomCases.givenUp;

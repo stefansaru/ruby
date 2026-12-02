@@ -3,7 +3,7 @@
 // glossary, a lesson with its walkthrough, a hint on the grid step by
 // step, the cards of a
 // term and of an object, a solved case, an everyday case with a wrong
-// placement, and Christmas mode with a case.
+// placement, and the Christmas door with a case.
 //
 // test/lang/walk_test.dart takes the walk in the tests' marked language
 // (everything must carry the mark) and in every real language (nothing
@@ -17,9 +17,11 @@ import 'package:ruby/engine/wording.dart';
 import 'package:ruby/lessons/lessons.dart';
 import 'package:ruby/main.dart';
 import 'package:ruby/screens/case_screen.dart';
+import 'package:ruby/services/progress.dart';
 import 'package:ruby/widgets/case_grid.dart';
 import 'package:ruby/widgets/term_picture.dart';
 
+import 'doors.dart';
 import 'taps.dart';
 
 /// What the walk saw: every text, under the name of the place it was at.
@@ -191,6 +193,9 @@ Future<Seen> walkApp(WidgetTester tester) async {
   addTearDown(tester.view.reset);
   await tester.pumpWidget(const DetectiveSudokuApp());
   await tester.pumpAndSettle();
+  // The main page: its three doors (APP-UX-017).
+  look(tester, seen, 'main page');
+  await openDoor(tester, Progress.mode.value);
 
   // The case list: every tab.
   final tabs = find.byType(Tab);
@@ -285,13 +290,10 @@ Future<Seen> walkApp(WidgetTester tester) async {
     await _back(tester);
   }
 
-  // Christmas mode: its list and a case.
-  await _openMenu(tester);
-  await tester.tap(
-    find.text(words.modeLabel(Mode.christmas)),
-    warnIfMissed: false,
-  );
-  await tester.pumpAndSettle();
+  // Christmas: back to the main page, through its door to its list and
+  // a case.
+  await _back(tester);
+  await openDoor(tester, Mode.christmas);
   final festive = find.byType(Tab);
   for (var i = 0; i < festive.evaluate().length; i++) {
     await tester.ensureVisible(festive.at(i));
@@ -313,11 +315,7 @@ Future<Seen> walkApp(WidgetTester tester) async {
   await _back(tester);
   await _openMenu(tester);
   look(tester, seen, 'menu at Christmas');
-  await tester.tap(
-    find.text(words.modeLabel(Mode.detective)),
-    warnIfMissed: false,
-  );
-  await tester.pumpAndSettle();
+  await _back(tester);
   expect(tester.takeException(), isNull);
   return seen;
 }

@@ -115,7 +115,7 @@ mixin PtCommon on WordingBase, PtNames {
     final find = about ?? findOf(c, mode);
     final String art;
     final String word;
-    if (p != c.victim || find.named) {
+    if (p != c.silent || find.named) {
       final person = c.people[p];
       art = artigoNoNome ? (person.gender == Gender.male ? 'o' : 'a') : '';
       word = personName(person);
@@ -293,7 +293,12 @@ mixin PtStatements on WordingBase, PtNames, PtCommon {
     final find = about ?? findOf(c, mode);
     // "a carteira", or null when the silent piece is somebody.
     final thing = find.named ? null : aCoisa(find);
-    final thingDono = isFem(findNoun(find)) ? Dono.ela : Dono.ele;
+    // A find whose noun is a plural would say "não estavam lá".
+    final many = isPlural(findNoun(find));
+    final thingDono = many
+        ? Dono.grupo
+        : (isFem(findNoun(find)) ? Dono.ela : Dono.ele);
+    final estava = many ? 'estavam' : 'estava';
     String de(int p) => quem(c, p, mode, prep: 'de', about: find);
     String que(int p) => 'que ${quem(c, p, mode, about: find)}';
     final s = clue.subject;
@@ -369,11 +374,11 @@ mixin PtStatements on WordingBase, PtNames, PtCommon {
         final alone = '**${term('alone', sozinho)}**';
         return thing == null
             ? '$ele estava $alone $naArea.'
-            : '$ele estava $alone $naArea; $thing não estava lá.';
+            : '$ele estava $alone $naArea; $thing não $estava lá.';
       case AloneWith(:final List<int> others):
-        final gone = thing == null || others.contains(c.victim)
+        final gone = thing == null || others.contains(c.silent)
             ? '.'
-            : '; $thing não estava lá.';
+            : '; $thing não $estava lá.';
         final names = <String>[
           for (final int p in others) quem(c, p, mode, about: find),
         ];
@@ -386,7 +391,7 @@ mixin PtStatements on WordingBase, PtNames, PtCommon {
           return count == 0
               ? '$ele não estava com '
                     '**${term('others', 'mais ninguém')}** $naArea; '
-                    '$thing não estava lá.'
+                    '$thing não $estava lá.'
               : 'Contando $thing, ${ele.toLowerCase()} estava com '
                     'exatamente **$count** '
                     '${term('others', count == 1 ? 'outro' : 'outros')} '
@@ -414,7 +419,8 @@ mixin PtStatements on WordingBase, PtNames, PtCommon {
             '${phrase(c, test, Dono.grupo)}';
         return thing == null
             ? '$only.'
-            : '$only; $thing ${phrase(c, test, thingDono, neg: true)}.';
+            : '$only; $thing '
+                  '${phrase(c, test, thingDono, neg: true, plural: many)}.';
       case AllOthers(:final CellTest test):
         // Denied of everyone else is said with "ninguém": "Ninguém além
         // dela estava na Cozinha".

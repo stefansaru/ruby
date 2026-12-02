@@ -9,27 +9,15 @@ import '../widgets/art.dart';
 import '../widgets/term_picture.dart';
 import '../widgets/ui_art.dart';
 
-/// The three-dots menu, the same on the case list and in a case: the
-/// story, heads or letters, the numbers round the grid, the language, the
-/// glossary, the licences.
+/// The three-dots menu, the same on the main page, a list and in a case:
+/// heads or letters, the numbers round the grid, the sound, the language,
+/// the glossary, the licences. No mode: the mode is chosen by the doors of
+/// the main page only (owner, 2026-12-02; APP-UX-017).
 class AppMenu extends StatelessWidget {
-  const AppMenu({
-    this.modes = Mode.values,
-    this.story,
-    this.enabled = true,
-    super.key,
-  });
+  const AppMenu({this.story, this.enabled = true, super.key});
 
-  /// The stories that can be chosen here; the others are greyed. All of
-  /// them on the case list.
-  /// Inside a case only the ones that case can be told in (2026-12-01:
-  /// the menu offered Christmas over an everyday case, and only its tick
-  /// moved): detective and cat for an everyday case, none for a Christmas
-  /// case or a lesson.
-  final List<Mode> modes;
-
-  /// The story on screen, when it is not simply the chosen one: it gets
-  /// the tick, and the glossary is told in it.
+  /// The story on screen, when it is not simply the one of the door in
+  /// use: the glossary is told in it.
   final Mode? story;
 
   final bool enabled;
@@ -97,23 +85,9 @@ class AppMenu extends StatelessWidget {
             case 'letters':
               Progress.setHeads(value: false);
               Sounds.play(Sfx.toggleOff);
-            default:
-              final chosen = Mode.values.byName(choice);
-              Progress.setMode(chosen);
-              Sounds.play(effectOfMode(chosen));
           }
         },
         itemBuilder: (context) => <PopupMenuEntry<String>>[
-          // A story that cannot be chosen here is shown greyed, not
-          // hidden (owner, 2026-12-01).
-          for (final m in Mode.values)
-            CheckedPopupMenuItem<String>(
-              value: m.name,
-              checked: mode == m,
-              enabled: modes.contains(m),
-              child: Text(words.modeLabel(m)),
-            ),
-          const PopupMenuDivider(),
           CheckedPopupMenuItem<String>(
             value: 'heads',
             checked: heads,

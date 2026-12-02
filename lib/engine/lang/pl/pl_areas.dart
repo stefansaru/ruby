@@ -252,6 +252,18 @@ const Map<String, Place> plAreas = <String, Place>{
   'Station': Place('Stacja', 'na', 'stacji'),
   'Restaurant': Place('Restauracja', 'w', 'restauracji'),
   'Shed': Place('Szopa', 'w', 'szopie'),
+  // 2026-12-02, the rooms of the new places (draft, TODO 142).
+  'Alley': Place('Zaułek', 'w', 'zaułku'),
+  'Back Yard': Place('Podwórze', 'na', 'podwórzu'),
+  'Cafe Room': Place('Sala kawiarni', 'w', 'sali kawiarni'),
+  'Carol Hall': Place('Sala kolęd', 'w', 'sali kolęd'),
+  'Fire Escape': Place('Schody pożarowe', 'na', 'schodach pożarowych'),
+  'Pine Forest': Place('Bór', 'w', 'borze'),
+  'Reading Nook': Place('Kącik czytelniczy', 'w', 'kąciku czytelniczym'),
+  'Sledge Hill': Place('Górka saneczkowa', 'na', 'górce saneczkowej'),
+  'Snowy Garden': Place('Zaśnieżony ogród', 'w', 'zaśnieżonym ogrodzie'),
+  'Snowy Lawn': Place('Zaśnieżony trawnik', 'na', 'zaśnieżonym trawniku'),
+  'Snowy Path': Place('Zaśnieżona ścieżka', 'na', 'zaśnieżonej ścieżce'),
 };
 
 /// The places, as the list of cases names them. The key is the id of the
@@ -289,6 +301,15 @@ const Map<String, String> plPlaces = <String, String>{
   'wintercity': 'Zimowe miasto',
   'ski': 'Narty',
   'frozenlake': 'Zamarznięte jezioro',
+  // 2026-12-02, the places of the three modes (draft, TODO 142).
+  'snowtrain': 'Śnieżny pociąg',
+  'winterpark': 'Zimowy park',
+  'school_xmas': 'Szkoła w święta',
+  'grandma': 'Dom babci',
+  'home_cat': 'Dom',
+  'farm_cat': 'Farma',
+  'catcafe': 'Kocia kawiarnia',
+  'rooftops': 'Dachy',
 };
 
 /// The grids of a case with two. A name stands above its grid and, in a
@@ -349,4 +370,7 @@ const Map<String, String> plGrids = <String, String>{
   // the lessons
   'Cabin': 'Chata',
   'Yard': 'Podwórko',
+  // 2026-12-02 (draft, TODO 142).
+  'Street': 'Ulica',
+  'Roofs': 'Dachy',
 };

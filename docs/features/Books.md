@@ -4,7 +4,8 @@
 and after the owner's four rulings of that evening (section "The books of 2026-12-01"),
 and on 2026-12-02 after the owner's rulings of that day (section "The books of
 2026-12-02": KDP in A4 with the owner's margins, a practice grid, portraits without a
-circle, a running head with mode and place).
+circle, a running head with mode and place), and in the ruby round of that day (a
+stolen ruby, no victim; the title "Ruby Detective Sudoku").
 English only. Every word of the books themselves (titles, headings, tips, the pictures
 for the shop) is proposed copy, not approved. Nothing has been uploaded anywhere.**
 
@@ -176,7 +177,8 @@ from the pages of the finished Etsy PDF, as JPG files and as a Word file and a P
 
 The three books were made again on 2026-12-02, end to end (cases with `--force`,
 pictures, pages), after the owner's rulings of that day, and looked at in pictures of
-the PDF at print size. **The current files are in `output/20261202_203125/`.** The maps
+the PDF at print size. Their files are in `output/20261202_203125/` (current until the ruby round's run of
+the same evening, `output/20261202_225136/`). The maps
 and solved maps are drawn with `CaseGrid(solidTabs: true)`: the game's area tabs are
 see-through since 2026-12-02, the printed ones stay solid wall ink because a thin edge
 of a letter is lost in print (B1's decision of that day). The maps also show the objects
@@ -208,8 +210,64 @@ with a back turned to the nearer wall (APP-UX-016), as the game does.
    lettered disc.
 4. **The running head** is "RUBY DETECTIVE SUDOKU · CAT · TRAIN": the name, the
    story (Detective, Cat, Christmas) and, on a chapter's and a case's pages, the place.
-   The case's number and title stay under it. The title page still says "Detective
-   Sudoku" (not part of the ruling).
+   The case's number and title stay under it. The title page said "Detective Sudoku"
+   until the ruby round of the same day (next section).
+
+### The ruby round (2026-12-02)
+
+The owner ruled on 2026-12-02 that nothing is murdered: a thing is stolen, and the one
+person alone with it is the thief (GEN-059); no word of the books speaks of a crime of
+violence (GEN-060, whose test reads `BOOKS` in `tool/make_book.py`). *Why:* the owner:
+"no murder keyword anywhere, this would help the rating, and make the book more child
+friendly". The books follow:
+
+| Field (`BOOKS`) | Before | After |
+|---|---|---|
+| title, all three books | Detective Sudoku | **Ruby Detective Sudoku** (the working name, owner 2026-12-02; TODO 49) |
+| detective sub | Murder mystery logic puzzles | **Stolen treasure logic puzzles** (approved) |
+| detective line | Everyone says where they were. One of them was alone with the victim. | **Something was stolen. Everyone says where they were. One of them took it.** (approved) |
+| detective tips_last | The victim says nothing and goes last, on the only square left. | Nobody says where the stolen thing was. It goes last, on the only square left. (spec 4.10, taken by the owner) |
+| answer line of a case | "The murderer is" on a case about a victim, else "Who took the wallet?" | "Who took the ruby?", "Who found the mouse?": every case is about a thing (proposed) |
+
+The cat and Christmas books keep their sub, line and tips. The "How to play" page is
+the engine's `howToPlay`, so it says what the game says: "Nothing is said about what
+was stolen: it is on the square that is left. The one person in the same area as it is
+the thief: they took it." The detective book's cases are about the ten stolen things in
+turn, as the game's are (`findOf`); the silent piece's card is grey with its sentence
+("The stolen ruby. ..."). `book.json` names the silent piece `silent` (was `victim`).
+The three books are still one per story: detective (the ruby and nine other stolen
+things), cats, Christmas.
+
+**Made again on the evening of 2026-12-02**, end to end, after DATA's final packs of the
+ruby round (cases with `--force`, pictures, pages): **the current files are in
+`output/20261202_225136/`**, pictures of pages in its `_look/`. All three books 158 pages;
+KDP A4 PDFs 20.2 to 21.6 MB, Etsy PDFs 18.6 to 19.9 MB (the Christmas Etsy files are
+within 0.1 MB of the 20 MB read as Etsy's limit); 0 maps show an object without a
+drawing; one practice grid under `practice_min` (Christmas 11-04). No word of GEN-060's
+list is in the text of any of the three KDP PDFs (scanned with PyMuPDF).
+
+Looked at: the three title pages ("Ruby Detective Sudoku" fits on one line at 40
+points; the detective sub and line as approved), the detective "How to play" (the
+engine's new third step and the new last tip), case 31 of each book (detective "The
+Third Berth", Train; cat "The Wrong Reservation", Hotel; Christmas "The Vanishing
+Present", Ski Slope, one of the new Christmas places) on both pages, and the detective
+book's last page of solutions ("Finn was the only person with the ruby in the Dino
+Room. Finn took the ruby."). Found:
+
+- **Three of the five detective finds in the book have no drawing** (ruby, crown,
+  pocket watch): their card and their solved map show a black disc with "V", 36 of 60
+  cases. The cat book's toy bird likewise (12 cases). The art waits (ART's prompts of
+  the ruby round); the books are not for sale anyway.
+- **A book uses five of the ten finds, not ten.** `findOf` takes its turn from the last
+  number of the case id, and a book case's id ends in its number inside its chapter (1
+  to 5): the detective book has 12 each of ruby, wallet, necklace, crown, pocket watch,
+  and none of painting, gold coin, diamond ring, keys, piggy bank; the cat book likewise
+  stops at the toy bird. The Christmas book names its lost thing itself and has all ten.
+- The necklace on the cards is still the drawing with a red jewel the owner asked to
+  have redrawn (it can be read as the ruby).
+- The Christmas book still calls its cast "suspects" under a case title while its
+  statements say "friend"; the running head says "CAT" while the main page says
+  "Cats". Both are the books' own words, unchanged, for the owner.
 
 ### What was looked at (2026-12-02)
 

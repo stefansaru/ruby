@@ -1,6 +1,6 @@
 // The sentences of the hint order round (2026-12-02, GEN-052, TODO 186),
 // in every language and every story: a dead end of each kind, a group
-// with its lines, the victim's rule ("its area"), and a broken statement
+// with its lines, the silent piece's rule ("its area"), and a broken statement
 // about others on the card. Proposed copy, so only checked to be said:
 // whole, with the people's names, and never the old general sentence when
 // the new one can be said.
@@ -56,7 +56,7 @@ void main() {
           DeadEnd(DeadEndKind.noOne, line: (g, true, 0)),
           DeadEnd(DeadEndKind.noOne, line: (g, false, 1)),
           const DeadEnd(DeadEndKind.tooFew, group: <int>[1, 2]),
-          const DeadEnd(DeadEndKind.count, clue: victimRule),
+          const DeadEnd(DeadEndKind.count, clue: silentRule),
           const DeadEnd(DeadEndKind.count),
           const DeadEnd(DeadEndKind.count, clue: noTouchRule),
           const DeadEnd(DeadEndKind.count, clue: 0),
@@ -104,7 +104,7 @@ void main() {
             LogicStep(
               Technique.subset,
               person: 1,
-              group: <int>[1, 2, c.victim],
+              group: <int>[1, 2, c.silent],
               lines: lines,
             ),
             mode,
@@ -121,7 +121,7 @@ void main() {
         said(
           w.step(
             c,
-            LogicStep(Technique.counting, clue: victimRule),
+            LogicStep(Technique.counting, clue: silentRule),
             mode,
             null,
           ),

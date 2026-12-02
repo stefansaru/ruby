@@ -98,6 +98,10 @@ void _checkWalk(CaseDef c, List<int> pos, Hint h, HintWalk walk) {
     switch (step.technique) {
       case Technique.lastInLine:
         expect(step.lines, hasLength(1), reason: '$why: ${step.text}');
+      case Technique.oneFreeSquare:
+        // The line, the line across it, and the free square.
+        expect(step.lines, hasLength(2), reason: '$why: ${step.text}');
+        expect(step.squares, hasLength(1), reason: '$why: ${step.text}');
       case Technique.intersection:
         expect(
           step.lines.isNotEmpty || step.squares.isNotEmpty,
@@ -447,19 +451,19 @@ void main() {
     );
     expect(walk.steps.first.lines, <(int, bool, int)>[(0, true, 1)]);
 
-    // (c) Dan, who says nothing, on a free square that is not his: the
-    // steps of the walk rule it out.
+    // (c) The ruby (Dan in the case text), which says nothing, on a free
+    // square that is not its own: the steps of the walk rule it out.
     s = CaseSession(c)..place(3, at(c, 1, 2));
     walk = hintWalk(c, s.pos, s.hint()!);
     expect(walk.reason, WrongReason.walk);
     expect(walk.steps.length, greaterThanOrEqualTo(3));
     expect(
       walk.steps[walk.steps.length - 2].text,
-      'So this square is not one of those left for **Dan**.',
+      'So this square is not one of those left for the **ruby**.',
     );
     expect(
       walk.steps.last.text,
-      'Take **Dan** off this square and place him elsewhere.',
+      'Take the **ruby** off this square and place it elsewhere.',
     );
   });
 

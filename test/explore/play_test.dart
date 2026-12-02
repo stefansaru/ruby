@@ -124,10 +124,10 @@ void checkBoard(Shipped s, CaseSession play, String trail) {
       reason: '$trail: ${s.oracle.wrong(board)}',
     );
     if (play.solved) {
-      expect(play.victimMark, ClueMark.met, reason: trail);
+      expect(play.silentMark, ClueMark.met, reason: trail);
       expect(
-        c.people[play.murderer].id,
-        s.oracle.murderer(board),
+        c.people[play.answer].id,
+        s.oracle.answer(board),
         reason: trail,
       );
     }
@@ -149,7 +149,7 @@ void checkBoard(Shipped s, CaseSession play, String trail) {
     expect(hint!.wrong, isFalse, reason: trail);
     expect(play.pos[hint.person], -1, reason: trail);
     expect(hint.cell, answer[hint.person], reason: trail);
-    if (hint.person == c.victim) {
+    if (hint.person == c.silent) {
       expect(placed.length, c.people.length - 1, reason: trail);
     }
   }
@@ -410,13 +410,13 @@ void main() {
           expect(hint.cell, c.solution![hint.person], reason: '$s');
           final suspectsWaiting = <int>[
             for (var p = 0; p < c.people.length; p++)
-              if (p != c.victim && play.pos[p] < 0) p,
+              if (p != c.silent && play.pos[p] < 0) p,
           ];
-          if (hint.person == c.victim) {
+          if (hint.person == c.silent) {
             expect(suspectsWaiting, isEmpty, reason: '$s');
           }
           // A suspect's hint always has a reason to give.
-          if (hint.person != c.victim && !c.liar) {
+          if (hint.person != c.silent && !c.liar) {
             expect(hint.because, isNotEmpty, reason: '$s');
           }
           play.place(hint.person, hint.cell);

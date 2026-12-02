@@ -188,7 +188,7 @@ void main() {
         order.add(p);
         s.place(p, c.solution![p]);
       }
-      expect(order.last, c.victim);
+      expect(order.last, c.silent);
       s.clear();
       expect(s.selected, 0);
       expect(() => s.select(99), throwsRangeError);
@@ -202,7 +202,7 @@ void main() {
         final c = parseCase(text);
         final answer = c.solution!;
         for (var p = 0; p < c.people.length; p++) {
-          if (p == c.victim) continue;
+          if (p == c.silent) continue;
           final s = CaseSession(c);
           // Nobody placed: nothing to say.
           expect(s.fitsButMisplaced(p), isFalse);
@@ -221,8 +221,8 @@ void main() {
           }
         }
         // The victim never gets the line.
-        final v = CaseSession(c)..place(c.victim, answer[0]);
-        expect(v.fitsButMisplaced(c.victim), isFalse);
+        final v = CaseSession(c)..place(c.silent, answer[0]);
+        expect(v.fitsButMisplaced(c.silent), isFalse);
       }
       expect(found, greaterThan(20));
     });
@@ -240,7 +240,7 @@ void main() {
       expect(s.statementsOf(0, shown: 1), hasLength(needed + 1));
       expect(s.statementsOf(0, shown: 99), hasLength(needed + extras));
       expect(s.statementsOf(0, shown: -3), hasLength(needed));
-      expect(s.statementsOf(c.victim, shown: 9), isEmpty);
+      expect(s.statementsOf(c.silent, shown: 9), isEmpty);
     });
 
     test('GEN-026 a hint is worked out once per board, from the solver', () {

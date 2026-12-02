@@ -2,7 +2,8 @@
 /// bold. The placeholders are filled by [RoGlossary.termText] for the
 /// story in use:
 ///
-/// - `{V}`: the silent piece, "victima", "șoricelul", "ce s-a pierdut";
+/// - `{V}`: the silent piece, "ce a fost furat", "ce a fost ascuns", "ce s-a
+///   pierdut";
 /// - `{one}`: "o singură persoană", "un singur animal", "un singur
 ///   prieten";
 /// - `{each}`: "câte o persoană", "câte un animal", "câte un prieten".
@@ -148,9 +149,12 @@ roGlossary = <String, (String, String)>{
   ),
   'others': (
     'Cine mai era în zonă',
-    'Numără pe toată lumea din zona celui care vorbește, în afară de el; '
-        'se numără și {V}. **Mai era exact 1** înseamnă unul, nu doi și nu '
-        'niciunul.',
+    // DRAFT 2026-12-02 (TODO 142): {V} counts only when everyone is
+    // counted, never by he or she or by a look (GEN-059).
+    'Numără pe toată lumea din zona celui care vorbește, în afară de el, '
+        'inclusiv {V}, dar numai când afirmația îi numără pe toți: niciodată '
+        'când numără după el sau ea, ori după ce poartă cineva. **Mai era '
+        'exact 1** înseamnă unul, nu doi și nu niciunul.',
   ),
   'only': (
     'Doar el, doar ea',
@@ -198,8 +202,10 @@ mixin RoGlossary on WordingBase {
   @override
   String termText(String id, Mode mode) => roGlossary[id]!.$2
       .replaceAll('{V}', switch (mode) {
-        Mode.detective => 'victima',
-        Mode.cat => 'șoricelul',
+        // "what was stolen" (owner, 2026-12-02; agent draft, TODO 142).
+        Mode.detective => 'ce a fost furat',
+        // "what was hidden" (owner, 2026-12-02; "șoricelul" until then).
+        Mode.cat => 'ce a fost ascuns',
         Mode.christmas => 'ce s-a pierdut',
       })
       .replaceAll('{one}', switch (mode) {

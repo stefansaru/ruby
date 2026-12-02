@@ -15,27 +15,45 @@ enum Gender { male, female }
 
 enum Side { north, east, south, west }
 
-/// A person in a case. Exactly one person per case is the victim.
+/// A piece of a case: a suspect, or the silent piece. Exactly one piece
+/// per case is the silent piece: what the case is about (the stolen ruby,
+/// the cats' mouse, what is lost at Christmas; GEN-059). It makes no
+/// statement and is placed last.
 class Person {
   const Person({
     required this.id,
     required this.name,
     required this.gender,
     this.traits = const <String>{},
-    this.isVictim = false,
-  });
+    bool isSilent = false,
+    // TRANSITION (2026-12-02): the old name of [isSilent], read until
+    // lib/gen and the tests say `isSilent:`; then removed.
+    bool isVictim = false,
+  }) : isSilent = isSilent || isVictim;
 
   /// One character, unique in the case; what a token shows.
   final String id;
   final String name;
   final Gender gender;
   final Set<String> traits;
-  final bool isVictim;
+
+  /// The silent piece: what the case is about.
+  final bool isSilent;
+
+  /// TRANSITION (2026-12-02): the old name of [isSilent]; removed when no
+  /// file outside lib/engine reads it.
+  bool get isVictim => isSilent;
+
+  /// A thing to the rules: no man, no woman, and wearing nothing, so only
+  /// a statement about anyone counts it (`Selector.matches`). True of the
+  /// silent piece of every case in every mode since 2026-12-02 (GEN-059:
+  /// "no murder keyword anywhere", owner); until then only of what is lost
+  /// at Christmas.
+  bool get isThing => isSilent;
 
   /// What is lost in a Christmas case: the piece with the letter `?`
-  /// ([lostId]). A thing, not somebody: a statement that counts men,
-  /// women or people with a look never counts it.
-  bool get isThing => id == lostId;
+  /// ([lostId]).
+  bool get isLost => id == lostId;
 }
 
 /// A kind of object ("chair", "tree"). A person can stand on a square
@@ -221,8 +239,8 @@ class CaseDef {
   /// Case rule: no two people touch, not even diagonally.
   final bool noTouch;
 
-  /// A Christmas case: what was lost, one of [lostThings]. It stands where
-  /// the victim stands in any other case; null everywhere else.
+  /// A Christmas case: what was lost, one of [lostThings]. It is the
+  /// silent piece ([silent]); null everywhere else.
   final String? lost;
 
   /// Person index to cell index.
@@ -249,7 +267,12 @@ class CaseDef {
   bool sameObject(int a, int b) =>
       _objectOf[a] >= 0 && _objectOf[a] == _objectOf[b];
 
-  int get victim => people.indexWhere((Person p) => p.isVictim);
+  /// The index of the silent piece: what the case is about (GEN-059).
+  int get silent => people.indexWhere((Person p) => p.isSilent);
+
+  /// TRANSITION (2026-12-02): the old name of [silent]; removed when no
+  /// file outside lib/engine reads it.
+  int get victim => silent;
 
   /// How many people the grids can hold.
   int get capacity => grids.fold(0, (int sum, GridDef g) => sum + g.capacity);
@@ -331,10 +354,15 @@ class CaseDef {
     return null;
   }
 
-  /// The murderer in [pos]: the one other person in the victim's area,
-  /// or -1 when the victim is alone or has more than one companion.
-  int murdererIn(List<int> pos) {
-    final v = victim;
+  /// TRANSITION (2026-12-02): the old name of [answerIn]; removed when no
+  /// file outside lib/engine calls it.
+  int murdererIn(List<int> pos) => answerIn(pos);
+
+  /// The answer in [pos]: the one other person in the silent piece's area
+  /// (who took the ruby, the cat that found the mouse; GEN-003), or -1
+  /// when the silent piece is alone or has more than one companion.
+  int answerIn(List<int> pos) {
+    final v = silent;
     final area = cells[pos[v]].area;
     var found = -1;
     for (var p = 0; p < people.length; p++) {
@@ -368,7 +396,9 @@ class CaseDef {
         }
       }
     }
-    if (murdererIn(pos) < 0) return 'the victim is not alone with one person';
+    if (answerIn(pos) < 0) {
+      return 'the silent piece is not alone with one person';
+    }
     var broken = 0;
     for (final clue in clues) {
       if (clue.holds(this, pos)) continue;

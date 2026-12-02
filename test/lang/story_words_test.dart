@@ -107,7 +107,7 @@ void main() {
           for (final rule in w.rules(c, mode)) {
             check(rule, '$code ${c.id} ${mode.name} rule');
           }
-          check(w.victimLine(c, mode), '$code ${c.id} card');
+          check(w.silentLine(c, mode), '$code ${c.id} card');
           check(w.solvedLine(c, c.solution!, mode), '$code ${c.id} solved');
           check(
             w.packLine(c.setting, '5x5', c.people.length, mode),

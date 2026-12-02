@@ -8,6 +8,8 @@
 ## Requirement
 The menu offers three modes. Detective and cat mode tell the same tier cases: in cat mode the silent piece is a hidden mouse and the cat in its area found it. Christmas mode shows its own pack in place of the tiers: something is lost (a present, a star, a sleigh bell, a toy drum; ten things, GEN-042) and one of a fixed cast of twelve found it. No telling uses a word of another: no "murderer" in cat or Christmas mode. A Christmas case is always told as Christmas, and no other case ever is.
 
+Since 2026-12-02 the mode is chosen by the three doors of the main page and nowhere else, and is not saved (owner; APP-UX-017): the menu offers no mode, and the criteria below about choosing the mode in the menu and saving it describe how it was until that day.
+
 ## Why
 Owner rulings of 2026-11-26: the kitten story becomes cats finding a mouse ("found", so nothing happens to the mouse), and a Christmas mode with its own storyline and art is added, always in the menu.
 

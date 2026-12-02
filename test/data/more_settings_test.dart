@@ -3,6 +3,7 @@
 // and kept out of every pack until they are drawn.
 import 'package:flutter_test/flutter_test.dart';
 import 'package:ruby/data/cases.dart';
+import 'package:ruby/data/cats.dart';
 import 'package:ruby/data/christmas.dart';
 import 'package:ruby/data/more_settings.dart';
 import 'package:ruby/data/settings.dart';
@@ -14,10 +15,21 @@ import 'package:ruby/gen/gen_config.dart';
 
 void main() {
   group('the places that wait for drawings', () {
-    test('thirty-two places in all, no id or name twice', () {
-      expect(allSettings, hasLength(32));
-      expect(<String>{for (final s in allSettings) s.id}, hasLength(32));
-      expect(<String>{for (final s in allSettings) s.name}, hasLength(32));
+    test('forty places in all, no id twice and no name twice in a mode', () {
+      // Since 2026-12-02 (GEN-061): twelve Detective places, the cats' own
+      // seven (their other five are Detective places), twelve at
+      // Christmas, and nine that still wait. A name may be in two modes
+      // (the Home of Detective and of the cats).
+      expect(allSettings, hasLength(40));
+      expect(<String>{for (final s in allSettings) s.id}, hasLength(40));
+      for (final mode in <List<SettingDef>>[
+        settings,
+        catSettings,
+        christmasSettings,
+        moreSettings,
+      ]) {
+        expect(<String>{for (final s in mode) s.name}, hasLength(mode.length));
+      }
       for (final s in moreSettings) {
         expect(findSetting(s.id), same(s));
       }
@@ -30,17 +42,18 @@ void main() {
       for (final s in christmasSettings) {
         expect(s.christmas, isTrue, reason: s.id);
       }
-      expect(
-        <String>[
-          for (final s in moreSettings)
-            if (s.christmas) s.id,
-        ],
-        <String>['wintertown', 'wintercity', 'ski', 'frozenlake'],
-      );
-      // A Christmas case is named after what is lost; an everyday one after
-      // a thing of its place.
+      expect(<String>[
+        for (final s in moreSettings)
+          if (s.christmas) s.id,
+      ], isEmpty);
+      // A Christmas case is named after what is lost, a Cats case after its
+      // find (GEN-061); a Detective one after a thing of its place.
       for (final s in allSettings) {
-        expect(s.titles, hasLength(s.christmas ? 0 : 12), reason: s.id);
+        expect(
+          s.titles,
+          hasLength(s.christmas || catPlaces.contains(s) ? 0 : 12),
+          reason: s.id,
+        );
       }
     });
 
@@ -94,7 +107,11 @@ void main() {
       }
       // No new floor tile is asked for: every floor is one already drawn.
       final drawn = <String>{
-        for (final s in <SettingDef>[...settings, ...christmasSettings])
+        for (final s in <SettingDef>[
+          ...settings,
+          ...catPlaces,
+          ...christmasSettings,
+        ])
           for (final a in s.areas) floorOf(a.name)!,
         // Drawn on the Christmas floor sheet, used by no place until now.
         'snowy_path',
@@ -117,6 +134,7 @@ void main() {
       final waiting = <String>{for (final s in moreSettings) s.id};
       for (final pack in <List<String>>[
         ...casePacks.values,
+        catPackCases,
         christmasPackCases,
       ]) {
         for (final text in pack) {

@@ -31,7 +31,7 @@ $row2
 $row3
 person A Anna f
 person B Ben m
-victim V Vera f
+silent V Vera f
 clue A is in P
 clue B is row 3
 solution A=1:2:1 B=1:3:3 V=1:1:2

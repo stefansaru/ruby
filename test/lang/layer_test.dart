@@ -249,7 +249,7 @@ P.. Pa.
 P.. P..
 person A Anna f
 person B Ben m
-victim V Vera f''');
+silent V Vera f''');
       String say(Wording w, Clue clue) =>
           stripLinks(w.clue(c, clue, Mode.detective));
       expect(say(gb, const Is(0, BesideKind(0))), 'She was beside a **bin**.');

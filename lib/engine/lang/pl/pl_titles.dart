@@ -432,4 +432,16 @@ const Map<String, (String, G)> plTitleNouns = <String, (String, G)>{
   'Stocking': ('skarpeta', G.f),
   'Toy Train': ('ciuchcia', G.f),
   'Toy Drum': ('bębenek', G.m),
+  // what the cats find: a Cats title names it ("The Sleepy Mouse";
+  // 2026-12-02, draft, TODO 142)
+  'Mouse': ('myszka', G.f),
+  'Kitten': ('kotek', G.m),
+  'Fish': ('rybka', G.f),
+  'Ball of Wool': ('kłębek wełny', G.m),
+  'Toy Bird': ('ptaszek', G.m),
+  'Collar Bell': ('dzwoneczek od obroży', G.m),
+  'Feather Toy': ('zabawka z piórkami', G.f),
+  'Cat Treat Bag': ('torebka smakołyków', G.f),
+  'Sardine Tin': ('puszka sardynek', G.f),
+  'Sock': ('skarpetka', G.f),
 };

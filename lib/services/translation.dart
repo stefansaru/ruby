@@ -178,11 +178,11 @@ You are asked to review a translation of a small puzzle game for phones.
 You are a native speaker of the target language. Everything a player can
 read is below, each line with its English source.
 
-**The game.** A cosy logic puzzle, in the style of a murder mystery with no
-gore at all. People stand on a grid of squares, split into named areas
-(rooms). Each person makes true statements about where they stood ("I was
-beside a table", "I was in row 3"). The player places everyone. Exactly one
-person shared an area with the victim: that is the culprit. The same cases
+**The game.** A cosy mystery logic puzzle: something was stolen. People
+stand on a grid of squares, split into named areas (rooms). Each person
+makes true statements about where they stood ("I was beside a table", "I
+was in row 3"). The player places everyone. Exactly one person shared an
+area with the stolen thing (a ruby, a wallet...): that is the thief. The same cases
 are also told as cats looking for a hidden mouse, and, in a Christmas pack,
 as a fixed cast of friends (Santa, an elf, a snowman...) looking for
 something that got lost.
@@ -420,7 +420,7 @@ String reviewPrompt(Language language) {
     ..writeln(
       'Thirteen lessons lead a new player through the game, one '
       'step at a time. Words in curly brackets are filled in by the game: '
-      '{A}, {B}... are names; {V} is "the victim", "the mouse" or what is '
+      '{A}, {B}... are names; {V} is "the ruby", "the mouse" or what is '
       'lost; {culprit} is who the case looks for; {one}/{ones} are '
       '"person"/"people" or cats. Below, each step is shown as written '
       '(with its brackets) and then as a player of the detective story '
@@ -490,12 +490,12 @@ String reviewForms(Language language) {
     final form = s.form.substring(0, cut);
     final told = s.form.substring(cut + 2);
     final pair = (stripLinks(s.say(en)), stripLinks(s.say(w)));
-    final first = told == 'detective, a victim';
+    final first = told == 'detective, a ruby';
     // At Christmas every name is another; what matters there is how the
     // lost thing and the looks are said, not a statement about one square.
     final clue = s.clue!;
     if (told.startsWith('Christmas') &&
-        (clue is Is || (clue is Rel && clue.other != s.c!.victim))) {
+        (clue is Is || (clue is Rel && clue.other != s.c!.silent))) {
       continue;
     }
     if (first) base['${s.kind}|${_shape(s)}'] = pair;
@@ -1155,7 +1155,7 @@ class _AiSection {
     ]);
     out
       ..writeln(
-        '### The silent one (victim, mouse, lost thing), find by find\n',
+        '### The silent one (stolen thing, mouse, lost thing), find by find\n',
       )
       ..writeln(
         'Its card for each thing a detective case or a cat case can be '
@@ -1245,7 +1245,7 @@ class _AiSection {
       )
       ..writeln(
         'Words in curly brackets are filled in by the game: {A}, {B} are '
-        'names; {V} is "the victim", "the mouse" or what is lost; {culprit} '
+        'names; {V} is "the ruby", "the mouse" or what is lost; {culprit} '
         'is who the case looks for; {one}/{ones} "person"/"people" or the '
         "cats' word; {sq:C2} the name of a square. Keep each bracket "
         'exactly. What they become is listed after the lessons. (A line '
@@ -1290,7 +1290,7 @@ String _short(Saying s) =>
 /// (kind, story, case, clue, mode).
 List<(String, String, CaseDef, Clue, Mode)> aiStatementSamples() {
   const stories = <String>[
-    'detective, a victim',
+    'detective, a ruby',
     'detective, a thing',
     'cats, the mouse',
     'cats, a thing',
@@ -1311,7 +1311,7 @@ List<(String, String, CaseDef, Clue, Mode)> aiStatementSamples() {
       Mode.christmas => 'Christmas',
       Mode.cat => find.key == 'mouse' ? 'cats, the mouse' : 'cats, a thing',
       Mode.detective =>
-        find.named ? 'detective, a victim' : 'detective, a thing',
+        find.key == 'ruby' ? 'detective, a ruby' : 'detective, a thing',
     };
     for (final clue in <Clue>[...c.clues, ...c.extras]) {
       seen
@@ -1330,7 +1330,7 @@ List<(String, String, CaseDef, Clue, Mode)> aiStatementSamples() {
     final kind = kinds[i];
     final there = seen[kind] ?? const <String, Example>{};
     final wanted = counting.contains(kind)
-        ? <String>['detective, a victim', 'cats, the mouse', 'Christmas']
+        ? <String>['detective, a ruby', 'cats, the mouse', 'Christmas']
         : <String>[
             for (var k = 0; k < stories.length; k++)
               stories[(i + k) % stories.length],
@@ -1454,13 +1454,13 @@ You are a native-speaker editor of games for children and families, asked to rev
 
 ## The game
 
-A cosy logic puzzle in the style of a murder mystery, with no gore at all. People stand on a grid of squares split into named areas (rooms). Each person makes a statement about where they stood ("I was beside a table", "I was in row 3"). The player places everyone; exactly one person was alone with the victim in an area, and that is the culprit. The same cases are also told as cats looking for a hidden mouse (cat mode), and a Christmas pack has a fixed cast of friends looking for something that got lost.
+A cosy mystery logic puzzle: something was stolen. People stand on a grid of squares split into named areas (rooms). Each person makes a statement about where they stood ("I was beside a table", "I was in row 3"). The player places everyone; exactly one person was in the same area as the stolen thing (a ruby, a wallet...), and that is the thief. The same cases are also told as cats looking for a hidden mouse (cat mode), and a Christmas pack has a fixed cast of friends looking for something that got lost.
 
 Rules of the genre: one person in each row and each column; some objects can be stood on (a chair, a rug), others block their square (a table, a tree); every statement is true (unless a case says exactly one is false).
 
 ## The audience and the tone
 
-Players from about ten years old, and their parents and grandparents. Cosy, friendly and plain: short sentences, simple everyday words a ten-year-old reads without help. No slang, no jokes that need explaining, nothing frightening, no gore (the victim is never described).
+Players from about ten years old, and their parents and grandparents. Cosy, friendly and plain: short sentences, simple everyday words a ten-year-old reads without help. No slang, no jokes that need explaining, nothing frightening, no crime words (the game says "stolen", "took" and "thief", nothing worse).
 
 ## How the text is made
 

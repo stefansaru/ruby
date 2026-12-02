@@ -56,7 +56,11 @@ const Map<String, String> usGrids = <String, String>{
 };
 
 /// Finds (`NameKind.find`).
-const Map<String, String> usFinds = <String, String>{'wool': 'ball of yarn'};
+const Map<String, String> usFinds = <String, String>{
+  'wool': 'ball of yarn',
+  // 2026-12-02, one of the ten cat finds.
+  'sardine_tin': 'sardine can',
+};
 
 /// Title adjectives (`NameKind.titleAdjective`).
 const Map<String, String> usTitleAdjectives = <String, String>{

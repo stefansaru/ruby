@@ -223,7 +223,7 @@ victim V Vera f
       );
       expect(
         say(LogicStep(Technique.counting, clue: 1)),
-        startsWith('Clue: Exactly **2**'),
+        startsWith('Clue: Counting the ruby, exactly **2**'),
       );
       expect(
         say(LogicStep(Technique.pair, clue: noTouchRule)),
@@ -232,24 +232,30 @@ victim V Vera f
       expect(say(LogicStep(Technique.counting)), isEmpty);
     });
 
-    test('the victim rule is told in the words of the mode', () {
-      final step = LogicStep(Technique.counting, clue: victimRule);
-      expect(describeStep(c, step), contains('murderer'));
-      expect(describeStep(c, step, mode: Mode.cat), contains('mouse'));
+    test('the rule of the silent piece is told in the words of the mode', () {
+      final step = LogicStep(Technique.counting, clue: silentRule);
       expect(
-        describeStep(c, step, mode: Mode.cat),
-        isNot(contains('murderer')),
+        describeStep(c, step),
+        'Only one person took the ruby, so its area holds the ruby and '
+        'exactly **one** person.',
       );
+      expect(describeStep(c, step, mode: Mode.cat), contains('mouse'));
+      expect(describeStep(c, step, mode: Mode.cat), isNot(contains('ruby')));
     });
 
-    test('the sentences of a hint: for the victim, for a harder step, and '
-        'a square by its column and row', () {
+    test('the sentences of a hint: for the silent piece, for a harder step, '
+        'and a square by its column and row', () {
       expect(
-        words.hintOneLeft(c, c.victim, Mode.detective),
-        'One square is left for **Eva**.',
+        words.hintOneLeft(c, c.silent, Mode.detective),
+        'One square is left for the **ruby**.',
       );
       expect(
-        words.hintTakeOff(c, c.victim, Mode.detective),
+        words.hintTakeOff(c, c.silent, Mode.detective),
+        'Take the **ruby** off this square and place it elsewhere.',
+      );
+      // The mouse keeps the name of the piece (GEN-059).
+      expect(
+        words.hintTakeOff(c, c.silent, Mode.cat),
         'Take **Eva** off this square and place her elsewhere.',
       );
       expect(
@@ -291,13 +297,14 @@ victim V Vera f
       final pos = solved.solution!;
       expect(
         describeSolved(solved, pos),
-        '**Dan** was alone with Eva in the **Hall**. Dan is the murderer.',
+        '**Dan** was the only person with the ruby in the **Hall**. Dan took '
+        'the ruby.',
       );
       expect(
         describeSolved(solved, pos, Mode.cat),
         contains('found the mouse'),
       );
-      expect(describeVictim(solved, Mode.cat), contains('hidden mouse'));
+      expect(describeSilent(solved, Mode.cat), contains('hidden mouse'));
       for (final mode in Mode.values) {
         final steps = howToPlay(mode);
         expect(steps, hasLength(3));
@@ -305,7 +312,8 @@ victim V Vera f
         expect(steps[1], startsWith('**Place.**'));
         expect(steps[2], startsWith('**Find.**'));
       }
-      expect(howToPlay(Mode.cat).join(), isNot(contains('murderer')));
+      expect(howToPlay(Mode.cat).join(), isNot(contains('thief')));
+      expect(howToPlay().join(), contains('**thief**'));
       expect(howToPlay().join(), isNot(contains('mouse')));
     });
   });
@@ -324,7 +332,7 @@ victim V Vera f
       expect(r.pos, everyElement(-1));
     });
 
-    test('GEN-026 a hint still names someone, the victim last', () {
+    test('GEN-026 a hint still names someone, the silent piece last', () {
       // Without Cora\'s second statement the starter case has several
       // answers: the solver cannot finish it, the stated answer still stands.
       final c = parseCase(starterCase.replaceFirst('clue C is beside r\n', ''));
@@ -339,7 +347,7 @@ victim V Vera f
         s.place(h.person, h.cell);
       }
       expect(order.toSet(), hasLength(c.people.length));
-      expect(order.last, c.victim);
+      expect(order.last, c.silent);
       expect(s.solved, isTrue);
     });
   });

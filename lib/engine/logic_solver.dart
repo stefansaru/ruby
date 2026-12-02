@@ -21,6 +21,11 @@ enum Technique {
   /// A row or column that must hold someone has one person who can be there.
   lastInLine(2),
 
+  /// A row or column that must hold someone has one free square left:
+  /// someone stands there, even before it is known who, so nobody else is
+  /// in that square's row or column (owner, 2026-12-02).
+  oneFreeSquare(2),
+
   /// Every square left for a person lines up with a square: nobody else
   /// can be on it.
   intersection(3),
@@ -34,7 +39,7 @@ enum Technique {
   subset(4),
 
   /// Counting people in an area or on an object, including the rule that
-  /// the victim's area holds exactly two people.
+  /// the silent piece's area holds exactly two.
   counting(5),
 
   /// Suppose a person is on a square and follow it to a contradiction.
@@ -54,6 +59,7 @@ class LogicStep {
     this.clue,
     this.placed,
     this.line,
+    this.square,
     this.removed = const <(int, int)>[],
     this.group = const <int>[],
     this.lines = const <(int, bool, int)>[],
@@ -67,13 +73,17 @@ class LogicStep {
     if (technique == Technique.lastInLine && line == null) {
       throw ArgumentError('a step about a line names the line');
     }
+    if (technique == Technique.oneFreeSquare &&
+        (line == null || square == null)) {
+      throw ArgumentError('a step about a free square names line and square');
+    }
   }
   final Technique technique;
 
   /// The person the step is about, when there is one.
   final int? person;
 
-  /// Index into [CaseDef.clues]; [victimRule] or [noTouchRule] for the
+  /// Index into [CaseDef.clues]; [silentRule] or [noTouchRule] for the
   /// two rules that are not clues.
   final int? clue;
 
@@ -81,10 +91,15 @@ class LogicStep {
   final int? placed;
 
   /// (grid, isRow, index) of the row or column the step is about, for
-  /// [Technique.lastInLine]; for [Technique.intersection], the one line
+  /// [Technique.lastInLine] and [Technique.oneFreeSquare]; for [Technique.intersection], the one line
   /// every square left for [person] is in, when there is one (null when
   /// they only cross: then the step is about the squares it rules out).
   final (int, bool, int)? line;
+
+  /// For [Technique.oneFreeSquare]: the one free square of [line], which
+  /// somebody stands on (nobody is placed by the step: it is not known
+  /// who).
+  final int? square;
 
   /// (person, square) pairs ruled out by this step.
   final List<(int, int)> removed;
@@ -94,7 +109,9 @@ class LogicStep {
   final List<int> group;
 
   /// For [Technique.subset]: the rows and columns the group fills, which
-  /// nobody else can be in.
+  /// nobody else can be in. For [Technique.oneFreeSquare]: the one line
+  /// across [line] through [square], which the step empties for everybody
+  /// not on [square].
   final List<(int, bool, int)> lines;
 
   /// For [Technique.whatIf] as a hint tells it: what goes wrong with
@@ -291,7 +308,7 @@ class _Solver {
             },
     );
     done = List<bool>.filled(n, false);
-    victimGiven = fixed.containsKey(c.victim);
+    silentGiven = fixed.containsKey(c.silent);
     fromPlacements = fixed.isNotEmpty;
     _findFullLines();
   }
@@ -303,7 +320,7 @@ class _Solver {
       atoms = Atoms(c, clues) {
     cand = <Set<int>>[for (final s in from) Set<int>.of(s)];
     done = List<bool>.filled(n, false);
-    victimGiven = true;
+    silentGiven = true;
     fromPlacements = true;
     _findFullLines();
   }
@@ -316,18 +333,18 @@ class _Solver {
   late List<Set<int>> cand;
   late List<bool> done;
 
-  /// The player has already put the victim down.
-  late final bool victimGiven;
+  /// The player has already put the silent piece down.
+  late final bool silentGiven;
 
   /// The run starts from the player's placements, not from the empty
-  /// board: a waiting victim with one square left may then rule out its
-  /// row and column when nothing else moves ([_victimKnown]; TODO 191).
+  /// board: a waiting silent piece with one square left may then rule out its
+  /// row and column when nothing else moves ([_silentKnown]; TODO 191).
   late final bool fromPlacements;
 
-  /// The victim is placed last (GEN-031): never before every suspect is,
+  /// The silent piece is placed last (GEN-031): never before every suspect is,
   /// unless the player has already done it.
-  bool _victimWaits(int p) {
-    if (p != c.victim || victimGiven) return false;
+  bool _silentWaits(int p) {
+    if (p != c.silent || silentGiven) return false;
     for (var q = 0; q < n; q++) {
       if (q != p && !done[q]) return true;
     }
@@ -386,7 +403,7 @@ class _Solver {
         if (c.clash(pos[p], pos[q])) return false;
       }
     }
-    return c.murdererIn(pos) >= 0 &&
+    return c.answerIn(pos) >= 0 &&
         clues.every((Clue clue) => clue.holds(c, pos));
   }
 
@@ -396,12 +413,13 @@ class _Solver {
       _single,
       _clues,
       if (allowed(Technique.lastInLine)) _lastInLine,
+      if (allowed(Technique.oneFreeSquare)) _oneFreeSquare,
       if (allowed(Technique.intersection)) _intersection,
       if (allowed(Technique.pair)) _pairs,
       if (allowed(Technique.subset)) _subsets,
       if (allowed(Technique.counting)) _counting,
       if (allowed(Technique.counting)) _generic,
-      if (fromPlacements && allowed(Technique.intersection)) _victimKnown,
+      if (fromPlacements && allowed(Technique.intersection)) _silentKnown,
       if (allowed(Technique.whatIf)) _whatIf,
     ];
     var progress = true;
@@ -438,6 +456,7 @@ class _Solver {
     int? clue,
     int? placed,
     (int, bool, int)? line,
+    int? square,
     List<int> group = const <int>[],
     List<(int, bool, int)> lines = const <(int, bool, int)>[],
   }) {
@@ -449,6 +468,7 @@ class _Solver {
         clue: clue,
         placed: placed,
         line: line,
+        square: square,
         removed: removed,
         group: group,
         lines: lines,
@@ -469,7 +489,7 @@ class _Solver {
 
   bool _single() {
     for (var p = 0; p < n; p++) {
-      if (done[p] || cand[p].length != 1 || _victimWaits(p)) continue;
+      if (done[p] || cand[p].length != 1 || _silentWaits(p)) continue;
       done[p] = true;
       final x = cand[p].first;
       final out = <(int, int)>[];
@@ -506,10 +526,48 @@ class _Solver {
     return false;
   }
 
+  /// A line that must hold someone with one free square left (a square
+  /// somebody can still be on): somebody stands there, so nobody else is
+  /// in its row or column. Sound whoever it is, the waiting silent piece too
+  /// (GEN-031: nobody is placed by it). (Owner, 2026-12-02: found before
+  /// only by "what if".)
+  bool _oneFreeSquare() {
+    for (final line in fullLines) {
+      final free = <int>{
+        for (var p = 0; p < n; p++)
+          for (final x in cand[p])
+            if (_inLine(line, x)) x,
+      };
+      if (free.isEmpty) throw _Stop(DeadEnd(DeadEndKind.noOne, line: line));
+      if (free.length != 1) continue;
+      final x = free.first;
+      final out = <(int, int)>[];
+      for (var q = 0; q < n; q++) {
+        out.addAll(_filter(q, (int y) => y == x || !c.conflict(x, y)));
+      }
+      final cell = c.cells[x];
+      if (_add(
+        Technique.oneFreeSquare,
+        out,
+        line: line,
+        square: x,
+        lines: <(int, bool, int)>[
+          if (line.$2)
+            (cell.grid, false, cell.col)
+          else
+            (cell.grid, true, cell.row),
+        ],
+      )) {
+        return true;
+      }
+    }
+    return false;
+  }
+
   bool _intersection() {
     for (var p = 0; p < n; p++) {
-      // A waiting victim with one square left would be a placement.
-      if (done[p] || (cand[p].length == 1 && _victimWaits(p))) continue;
+      // A waiting silent piece with one square left would be a placement.
+      if (done[p] || (cand[p].length == 1 && _silentWaits(p))) continue;
       final out = <(int, int)>[];
       for (var q = 0; q < n; q++) {
         if (q == p) continue;
@@ -529,20 +587,20 @@ class _Solver {
     return false;
   }
 
-  /// A waiting victim with one square left, on a board that started from
+  /// A waiting silent piece with one square left, on a board that started from
   /// the player's placements: nobody else can be in its row or column.
-  /// The victim is still not placed (GEN-031), so the step is told as the
+  /// The silent piece is still not placed (GEN-031), so the step is told as the
   /// squares it rules out ([LogicStep.line] null).
   ///
   /// Why (2026-12-02, TODO 191, GEN-026): with only Finn placed on his
-  /// square of hard-006, the facts that come before the victim's square
-  /// from the empty board were taken by the placement, the victim was
+  /// square of hard-006, the facts that come before the silent piece's square
+  /// from the empty board were taken by the placement, the silent piece was
   /// left with one square, and that square ruled nothing out: the solver
   /// stopped on a correct board. From the empty board this never runs, so
   /// the packs and their grades are as they were.
-  bool _victimKnown() {
-    final v = c.victim;
-    if (done[v] || cand[v].length != 1 || !_victimWaits(v)) return false;
+  bool _silentKnown() {
+    final v = c.silent;
+    if (done[v] || cand[v].length != 1 || !_silentWaits(v)) return false;
     final x = cand[v].first;
     final out = <(int, int)>[];
     for (var q = 0; q < n; q++) {

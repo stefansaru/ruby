@@ -1,7 +1,7 @@
 /// Polish: the titles and explanations of the glossary. `**` marks bold.
 /// What changes with the story is filled by [PlGlossary.termText]:
-/// `{V}` the silent piece in the nominative ("ofiara", "myszka",
-/// "zguba"), `{Vgen}`, `{Vacc}`, `{Vloc}` its other cases; `{jeden}` one
+/// `{V}` the silent piece in the nominative ("to, co zostało skradzione",
+/// "to, co zostało ukryte", "zguba"), `{Vgen}`, `{Vacc}`, `{Vloc}` its other cases; `{jeden}` one
 /// of those who speak ("jedna osoba", "jeden kot", "jedna postać"),
 /// `{inny}` one other of them, `{raz}` and `{dwa}` the bare numbers in
 /// their gender.
@@ -140,8 +140,12 @@ plGlossary = <String, (String, String)>{
   ),
   'others': (
     'Inni w obszarze',
-    'Policz wszystkich innych w obszarze tego, kto mówi; {V} też się '
-        'liczy. **Dokładnie 1 {inny}** znaczy: {raz}, nie {dwa} i nie zero.',
+    // DRAFT 2026-12-02 (TODO 142): {V} counts only when everyone is
+    // counted, never by he or she or by a look (GEN-059).
+    'Policz wszystkich innych w obszarze tego, kto mówi, także {Vacc}, ale '
+        'tylko wtedy, gdy zeznanie liczy wszystkich: nigdy, gdy liczy według '
+        'płci albo według tego, co ktoś nosi. **Dokładnie 1 {inny}** znaczy: '
+        '{raz}, nie {dwa} i nie zero.',
   ),
   'only': (
     'Tylko on, tylko ona',
@@ -191,8 +195,20 @@ mixin PlGlossary on WordingBase {
   String termText(String id, Mode mode) {
     // nominative, genitive, accusative, locative of the silent piece.
     final v = switch (mode) {
-      Mode.detective => const <String>['ofiara', 'ofiary', 'ofiarę', 'ofierze'],
-      Mode.cat => const <String>['myszka', 'myszki', 'myszkę', 'myszce'],
+      // "what was stolen" (owner, 2026-12-02); agent's draft (TODO 142).
+      Mode.detective => const <String>[
+        'to, co zostało skradzione',
+        'tego, co zostało skradzione',
+        'to, co zostało skradzione',
+        'tym, co zostało skradzione',
+      ],
+      // "what was hidden" (owner, 2026-12-02; "myszka" until then).
+      Mode.cat => const <String>[
+        'to, co zostało ukryte',
+        'tego, co zostało ukryte',
+        'to, co zostało ukryte',
+        'tym, co zostało ukryte',
+      ],
       Mode.christmas => const <String>['zguba', 'zguby', 'zgubę', 'zgubie'],
     };
     final (jeden, inny, raz, dwa) = switch (mode) {

@@ -94,13 +94,14 @@ void main() {
     }
 
     final fr = <String?, List<String>>{
-      null: <String>['la victime', 'la souris', 'le cadeau'],
-      'de': <String>['de la victime', 'de la souris', 'du cadeau'],
-      'a': <String>['à la victime', 'à la souris', 'au cadeau'],
-      'e': <String>['e', 'e', ''],
-      'il': <String>['elle', 'elle', 'il'],
-      'Il': <String>['Elle', 'Elle', 'Il'],
-      'le': <String>['la', 'la', 'le'],
+      // The ruby (2026-12-02; a victim until then), the mouse, a present.
+      null: <String>['le rubis', 'la souris', 'le cadeau'],
+      'de': <String>['du rubis', 'de la souris', 'du cadeau'],
+      'a': <String>['au rubis', 'à la souris', 'au cadeau'],
+      'e': <String>['', 'e', ''],
+      'il': <String>['il', 'elle', 'il'],
+      'Il': <String>['Il', 'Elle', 'Il'],
+      'le': <String>['le', 'la', 'le'],
     };
     fr.forEach((String? form, List<String> said) {
       for (var m = 0; m < Mode.values.length; m++) {
@@ -114,11 +115,11 @@ void main() {
     expect(say(Language.fr, 'qq', Mode.detective), isNull);
     expect(
       <String?>[for (final mode in Mode.values) say(Language.es, 'a', mode)],
-      <String>['a la víctima', 'al ratón', 'al regalo'],
+      <String>['al rubí', 'al ratón', 'al regalo'],
     );
     expect(
       <String?>[for (final mode in Mode.values) say(Language.ptBr, 'a', mode)],
-      <String>['à vítima', 'ao ratinho', 'ao presente'],
+      <String>['ao rubi', 'ao ratinho', 'ao presente'],
     );
   });
 

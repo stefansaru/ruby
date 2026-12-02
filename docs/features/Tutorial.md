@@ -39,20 +39,20 @@ for the move.
 
 | # | Title | What it shows |
 |---|---|---|
-| 1 | The First Case | The grid, areas and their names, the cards, the goal, placing, one per row and column, square names, "on", "beside", the silent one goes last. |
+| 1 | The First Case | The grid, areas and their names, the cards, the goal, placing, one per row and column, square names, "on", "beside", the silent piece (the ruby) goes last: nobody says where it was. |
 | 2 | The Controls | Selecting a card, the tick, a wrong placement and the red cross, lifting someone off, the piece that turns green or red, the lamp for hints (the hint is told on the grid: "Stuck?" waits for the lamp, "The marks" for the next reason by the lamp again, "Place {C}" for the one green mark; 2026-12-01), "+" for one more statement, start again. Ends by leaving the case to the player. |
 | 3 | On and Beside | Objects that hold a person and objects that block, a wide object, beside: not through a wall, not at a corner. Tip: someone on one of two squares in a row closes that row. |
-| 4 | Rows and Columns | More columns than rows, a row with one free square must hold someone, a clash: the piece on the wrong square turns red (no red ring since 2026-12-01). |
-| 5 | Edges and Corners | A grid with a missing square, in front of a window and of a door, corner of the grid, edge, corner of an area. |
+| 4 | Rows and Columns | More columns than rows, a row with one free square must hold someone (the solver's *one free square*, which it needs here: 2026-12-02), a clash: the piece on the wrong square turns red (no red ring since 2026-12-01). Row 1 is blocked by two trees and two cows (two of a kind at most in a room, GEN-056; four trees until 2026-12-02). |
+| 5 | Edges and Corners | A grid with a missing square, in front of a window and of a door, the edge, corner of the grid, corner of an area. Each of the six statements is needed (board remade 2026-12-02: the door between the Kitchen and the Hall, the window of the Study). |
 | 6 | Above, Below, Left, Right | In a row above, exactly N columns to the left, same diagonal, below and to the right. |
 | 7 | Not, Or, Only | The only one, not in an area, an object in the same row, one of two areas, not beside. |
-| 8 | Company | Alone, alone with, exactly 1 other; the silent one counts. Tip: the silent one is never in the area of someone who was alone. |
-| 9 | Hats, Glasses and Counting | Traits, statements about everyone, "exactly 2 were on a chair", "no other man". **Not shown at Christmas.** "Two on a chair" and the step after it were retold as the owner approved on 2026-12-02 (below). |
-| 10 | Two Grids | One per row and column inside each grid, same grid, same position on another grid. |
-| 11 | Looking and Steps | A tree on exactly 2 sides, seeing an object and what stops the view, steps apart, more in one area. |
+| 8 | Company | Alone, alone with, exactly 1 other: the ruby counts, and the statement says so ("Counting the ruby, ..."). {D}'s one other is the ruby, which places {D} (2026-12-02; before, a statement of {C} that nothing needed). More in one area: "Counting the ruby, more were in the Garden than in the Lobby" is the one statement that places {A} (owner, 2026-12-02: "Yes, a short step in a lesson"; it replaced {A}'s "row 5"). Tip: the ruby is never in the area of someone who was alone. |
+| 9 | Hats, Glasses and Counting | Traits, statements about everyone (everyone with glasses on a chair, everyone with a hat on the edge, exactly 2 on a chair, the ruby counted), "exactly 1 other man": the man is Dan, a suspect, because the ruby never counts in a statement about men or women (GEN-059). The ruby goes last, by row and column. **Not shown at Christmas.** A new case of 2026-12-02: the old one was solved only because the victim counted as a man. |
+| 10 | Two Grids | One per row and column inside each grid, same grid, same position on another grid. The grids are Downstairs (Kitchen, Living Room) and Upstairs (Hall, Bedroom), as the Home's grids are (GEN-057; "Cabin" and "Yard" until 2026-12-02, with the Bedroom on the Cabin). |
+| 11 | Looking and Steps | A tree on exactly 2 sides, seeing an object and what stops the view (a wall, a tree), left of someone, steps apart. Tip: steps are never diagonal. "More in one area" left on 2026-12-02: on this board no count could decide anything, so its statement was never needed; lesson 8 teaches it now. |
 | 12 | No Touching | A case rule: nobody next to anybody, not even diagonally. |
 | 13 | One Liar | A case rule: one statement is false. Ends with what to do when stuck. |
-| 14 | Two in Two Columns | Two who can only be in the same two columns fill them: nobody else is there (the solver's *subset*). Then a row only one can still reach (*last in line*), and a row with one free square: someone stands there before you know who. Tip: full rows and columns, two in two, three in three. |
+| 14 | Two in Two Columns | Two who can only be in the same two columns fill them: nobody else is there (the solver's *subset*). Then a row only one can still reach (*last in line*), and a row with one free square: someone stands there before you know who, so nobody else is in its column (*one free square*). Tip: full rows and columns, two in two, three in three. |
 | 15 | Crossing Squares | Someone with two squares in different rows and columns: nobody else on the other two corners of their rectangle. Three squares that all line up with one square: nobody else on it (*intersection*). Tip: the hint lights such squares too. |
 
 **Lessons 14 and 15 (owner, 2026-12-02: "Please teach in the tutorials, also the
@@ -65,9 +65,10 @@ bed"). What was missing: two people who take two columns between them, and the
 crossing squares. Each new board is built so that its idea is needed, not only shown:
 `test/data/lessons_test.dart` checks that the logic solver cannot finish lesson 14 with
 every technique below *subset*, nor lesson 15 below *intersection*, and that lesson
-15's intersections are all of the crossing kind. The "one free square" of lesson 14
-(row 2) is reasoning the solver does not have as a technique yet; its solve does not
-need it (the solver gets there by *last in line*). *Why at the end and not after lesson
+15's intersections are all of the crossing kind, and that lesson 14 then uses the
+solver's *one free square* on row 2 before it can place Max. Lesson 14's board was
+made again on 2026-12-02 when the solver learnt *one free square*: the old board fell
+to it and to *intersection* without the subset. *Why at the end and not after lesson
 4:* the ideas are for when the simple reading stops, and new ids keep the saved ticks
 of lessons 1 to 13. Whether they should move earlier is the owner's call.
 
@@ -88,8 +89,8 @@ except" and "exact rows and columns", which the generator does not draw either.
   where and who did it). `lessonProblems` refuses a step after the solving move and a
   tip before it. *Why:* the lesson card lay on the solved card (L01_14) and the "tip
   for later" covered "Next lesson" (L08_13). Tips now: lesson 4 and 8 "A tip for
-  later", lesson 10 "Another area" (proposed copy, 2026-12-02), lesson 11 "More in one
-  area", lesson 13 "When you are stuck", lesson 14 "Rows and columns that are full",
+  later", lesson 10 "Another area" (proposed copy, 2026-12-02), lesson 11 "Steps are never
+  diagonal" (proposed, 2026-12-02), lesson 13 "When you are stuck", lesson 14 "Rows and columns that are full",
   lesson 15 "Squares nobody else can take" (proposed copy, 2026-12-02).
 - A step is a title, a text and either something to light (`Spot`: a grid, squares, an
   area, a row, a column, a card, the cards, a button, the hint, a notice; the solved card until 2026-12-02) or a move
@@ -103,14 +104,16 @@ except" and "exact rows and columns", which the generator does not draw either.
   on a wrong square to see the red cross and the piece turn red, and a later step lifts
   them.
 - **Words.** A step names people by their place in the case (`{A}`, `{B}`), the silent one
-  as `{V}` ("the victim", "the mouse", "the star") and who is looked for as `{culprit}`;
+  as `{V}` ("the ruby", "the mouse", "the star") and who is looked for as `{culprit}`
+  ("the thief"; until 2026-12-02 "the victim" and "the murderer", GEN-059);
   `{one}` and `{ones}` are "person" and "people", "cat" and "cats", or "friend" and
   "friends", by the story. A step never says "he" or "she".
-  *Why:* the same steps are told with three casts.
+  *Why:* the same steps are told with three casts. The silent piece is a thing: no step
+  counts it as a man or a woman (GEN-059).
 - **Squares, rows and columns (2026-12-01, APP-GAM-014).** A text says "row 2" and
   "column 3", both numbers. A square is never typed as a player would read it:
   `{sq:D3}` stands for its name in the language in use ("column 4, row 3";
-  `{sq:2:C2}` on a second grid, "column 3, row 2 (Yard)"). The key inside is the
+  `{sq:2:C2}` on a second grid, "column 3, row 2 (Upstairs)"). The key inside is the
   notation of the step's own data (`place(..., "D3")`, `sq("A1")`: a letter for the
   column, a number for the row), which no player sees. **A square is named only where
   it must be**: a step lights the squares it speaks of, so "these two squares" or "the
@@ -156,7 +159,7 @@ them, has not held since the evening of 2026-12-01, when the owner gave Christma
 same statements as the other modes (GEN-042; boys and girls, `docs/features/Modes.md`).
 Whether lesson 9 should now be shown at Christmas is open (owner).
 
-A lesson is always about the first find of its mode (a victim, a mouse), whatever its
+A lesson is always about the first find of its mode (the ruby, the mouse), whatever its
 number, because its steps say so (`findOf`).
 
 ## On the screen
@@ -220,6 +223,9 @@ number, because its steps say so (`findOf`).
   in the solved card and "Next lesson" under them can be tapped at both edges without
   scrolling; Back asks, Stay stays, Leave leaves and the lesson starts again; a missed
   tap nudges (and with reduced motion nothing moves); the texts of lessons 9 and 11.
+- `test/data/lessons_test.dart` (2026-12-02): the solver uses every statement of every
+  lesson; every lesson keeps GEN-056 and GEN-057; lesson 4 needs *one free square*;
+  lesson 9 counts Dan, never the ruby (GEN-059).
 - `test/screens/lesson_test.dart` plays every lesson through its walkthrough in all three
   tellings by making the move each step waits for at the place the screen shows it
   (`test/support/lesson_play.dart`), and checks that every step that lights something
@@ -233,24 +239,20 @@ number, because its steps say so (`findOf`).
 
 ## The owner's rulings on the copy, 2026-12-02
 
-- Lesson 9, "Two on a chair": "Exactly **2** {ones} were on a chair. {A} and {D} cannot
-  reach one. Three chairs are left, in the Lobby, the Bar and the Garden; exactly two
-  of them were used." (before: "... So two of the three chairs were used: by {V} in the
-  Lobby, by {B} in the Bar, by {C} in the Garden.", which named three).
-- Lesson 9, "Suppose {V} is on the Lobby chair": "... Not {A}: {A}'s statement allows
-  no other {man} with {A}, and {V} is a {man}. ..." (before: "{A} had no other {man}
-  there, and {V} counts as a {man}", which read like a special rule). The owner's words
-  said "her statement ... with her"; the steps never say "he" or "she", so the name
-  stands for the pronoun. {A}'s statement is "She had no other man in her area.", and
-  the victim of lesson 9 is a man: literally true. With the cats: "no other male with
-  Anna, and the mouse is a male".
-- Lesson 11, "Where {A} was": lights only the square that is left (column 2, row 3),
-  not the two of row 1 that the step rules out.
+- Lesson 9's two steps of that ruling, "Two on a chair" and "Suppose {V} is on the
+  Lobby chair", went with its old case in the ruby round (2026-12-02): that case was
+  solved only because the victim counted as a man (docs/History.md). The new lesson 9
+  and the other lesson lines of the ruby round were **approved by the owner on
+  2026-12-02** ("Approve, I'll check on the phone"; listed in
+  output/progress/ruby_lessons_2026-12-02.md). Lesson 8's "More in one area" step came
+  after that ruling and waits for the owner's look on the phone with the rest.
+- Lesson 11, "Where {A} was": lights only the square that is left (column 3, row 1
+  since 2026-12-02), not the one the step rules out.
 
 ## Open
 
-- The copy of all 170 steps and tips (counted by `tool/write_lessons.py`, 2026-12-02,
-  with the 21 of lessons 14 and 15; 159 before the "Solved" steps went), the titles
+- The copy of all 168 steps and tips (counted by `tool/write_lessons.py` after the
+  ruby round, 2026-12-02; 170 before it, 159 before the "Solved" steps went), the titles
   and the one-line summaries (owner, TODO 99). About 75 lines were retold on 2026-12-01
   for numbered columns, green and red pieces and the hint on the grid (TODO 128).
 - The words are also explained by the glossary since 2026-11-27, a tap away from any

@@ -5,6 +5,7 @@ import 'package:ruby/engine/lesson.dart';
 import 'package:ruby/engine/logic_solver.dart';
 import 'package:ruby/engine/model.dart';
 import 'package:ruby/engine/wording.dart';
+import 'package:ruby/gen/gen_check.dart';
 import 'package:ruby/lessons/lessons.dart';
 import 'package:ruby/lessons/telling.dart';
 
@@ -26,7 +27,8 @@ void main() {
       solveLogic(parseCase(lessons[lesson - 1].text), max: max);
 
   test('APP-GAM-008 lesson 14 needs two who fill two columns (subset), '
-      'and then a row only one can reach (last in line)', () {
+      'then a row only one can reach (last in line), then a row with one '
+      'free square (one free square)', () {
     expect(solved(14, Technique.pair).solved, isFalse);
     final r = solved(14, Technique.subset);
     expect(r.solved, isTrue);
@@ -36,12 +38,119 @@ void main() {
     final subset = r.steps[at];
     // Ada and Hugo, in columns 1 and 2 (grid 0, columns, 0 and 1).
     expect(subset.group.map((p) => c.people[p].name), <String>['Ada', 'Hugo']);
-    expect(subset.lines.toSet(), <(int, bool, int)>{(0, false, 0), (0, false, 1)});
+    expect(subset.lines.toSet(), <(int, bool, int)>{
+      (0, false, 0),
+      (0, false, 1),
+    });
     // Right after it, Ada is the last who can be in row 4.
     final next = r.steps[at + 1];
     expect(next.technique, Technique.lastInLine);
     expect(c.people[next.person!].name, 'Ada');
     expect(next.line, (0, true, 3));
+    // Then row 2 has one free square, column 5 of it (the step "One free
+    // square", 2026-12-02): someone stands there before it is known who,
+    // and that leaves Max one square beside a tree.
+    final free = r.steps.indexWhere(
+      (s) => s.technique == Technique.oneFreeSquare,
+    );
+    expect(free, greaterThan(at + 1));
+    expect(r.steps[free].line, (0, true, 1));
+    expect(c.cells[r.steps[free].square!].col, 4);
+    expect(
+      r.steps
+          .sublist(0, free)
+          .any(
+            (s) =>
+                s.technique == Technique.single &&
+                c.people[s.person!].name == 'Max',
+          ),
+      isFalse,
+    );
+  });
+
+  test('APP-GAM-008 lesson 4 needs its row with one free square: last in '
+      'line does not finish it', () {
+    expect(solved(4, Technique.lastInLine).solved, isFalse);
+    final r = solved(4, Technique.oneFreeSquare);
+    expect(r.solved, isTrue);
+    expect(r.steps.first.technique, isNot(Technique.oneFreeSquare));
+    expect(
+      r.steps.firstWhere((s) => s.technique == Technique.oneFreeSquare).line,
+      (0, true, 0),
+    );
+  });
+
+  // Owner, 2026-12-02: the statements of lessons 5, 8, 9 and 11 that the
+  // solution never needed were removed or made useful, and the lessons keep
+  // the map rules of the packs (GEN-056: at most two of a kind in a room;
+  // GEN-057: a grid's name agrees with its rooms).
+  test('APP-GAM-008 the solver uses every statement of every lesson, and '
+      'every lesson keeps the map rules', () {
+    for (var i = 0; i < lessons.length; i++) {
+      final c = parseCase(lessons[i].text);
+      final r = solveLogic(c);
+      final used = <int>{
+        for (final s in r.steps)
+          if (s.clue != null) s.clue!,
+      };
+      for (var k = 0; k < c.clues.length; k++) {
+        expect(
+          used,
+          contains(k),
+          reason:
+              'lesson ${i + 1}: "${describeClue(c, c.clues[k])}" is '
+              'never used',
+        );
+      }
+      expect(crowdedKind(c), isNull, reason: 'lesson ${i + 1}');
+      expect(misplacedGrid(c), isNull, reason: 'lesson ${i + 1}');
+    }
+  });
+
+  // Owner, 2026-12-02: "Yes, a short step in a lesson": more in one area,
+  // taught where the count really decides a square.
+  test('APP-GAM-008 lesson 8 needs its "more in one area": it places Alex, '
+      'and without it the case has more than one answer', () {
+    final text = lessons[7].text;
+    final c = parseCase(text);
+    final more = c.clues.indexWhere(
+      (clue) => describeClue(c, clue).contains('**more**'),
+    );
+    expect(more, isNonNegative);
+    final r = solveLogic(c);
+    final at = r.steps.indexWhere((s) => s.clue == more);
+    expect(at, isNonNegative);
+    final alex = c.people.indexWhere((Person p) => p.name == 'Alex');
+    // Alex is placed only after the count.
+    expect(
+      r.steps
+          .sublist(0, at)
+          .any((s) => s.technique == Technique.single && s.person == alex),
+      isFalse,
+    );
+    final without = parseCase(
+      text.replaceFirst('clue * more S Q\n', '').replaceAll(
+        RegExp('solution .*'),
+        '',
+      ),
+    );
+    expect(solveExact(without).length, greaterThan(1));
+  });
+
+  test('GEN-059 lesson 9 counts a man who is a suspect, never the silent '
+      'piece', () {
+    final c = parseCase(lessons[8].text);
+    final cora = c.people.indexWhere((Person p) => p.name == 'Cora');
+    final dan = c.people.indexWhere((Person p) => p.name == 'Dan');
+    final pos = c.solution!;
+    expect(c.cells[pos[cora]].area, c.cells[pos[dan]].area);
+    expect(c.cells[pos[c.silent]].area, isNot(c.cells[pos[cora]].area));
+    expect(
+      c.clues
+          .where((clue) => clue.subject == cora)
+          .map((clue) => describeClue(c, clue)),
+      contains('She had exactly **1** other man in her area.'),
+    );
   });
 
   test('APP-GAM-008 lesson 15 needs crossing squares (intersection): the '
@@ -96,7 +205,7 @@ void main() {
           plain.people.first.name,
         );
         // A lesson is about the first find of its mode, whatever its number.
-        expect(findOf(plain).key, 'victim');
+        expect(findOf(plain).key, 'ruby');
         expect(findOf(plain, Mode.cat).key, 'mouse');
       }
       final shown = lessonsFor(Mode.christmas);
@@ -110,7 +219,7 @@ void main() {
         final c = lessonCase(lesson, Mode.christmas);
         final plain = parseCase(lesson.text);
         expect(c.lost, isNotNull);
-        expect(c.people[c.victim].id, lostId);
+        expect(c.people[c.silent].id, lostId);
         expect(c.people.first.name, 'Santa');
         expect(c.solution, plain.solution);
         expect(solveExact(c), hasLength(1));
@@ -131,8 +240,7 @@ void main() {
     const raw = '{TheV} and {V}: {A} is {culprit}, one {one} of the {ones}.';
     expect(
       lessonText(raw, c),
-      'The victim and the victim: Anna is the murderer, one person of the '
-      'people.',
+      'The ruby and the ruby: Anna is the thief, one person of the people.',
     );
     expect(
       lessonText(raw, c, Mode.cat),

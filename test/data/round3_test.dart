@@ -103,12 +103,12 @@ void main() {
         final said = <String>{for (final x in c.clues) clueNotation(c, x)};
         for (final x in c.extras) {
           expect(x.subject, isNotNull, reason: c.id);
-          expect(x.subject, isNot(c.victim), reason: c.id);
+          expect(x.subject, isNot(c.silent), reason: c.id);
           expect(x.holds(c, c.solution!), isTrue, reason: c.id);
           expect(said.add(clueNotation(c, x)), isTrue, reason: c.id);
         }
         for (var p = 0; p < c.people.length; p++) {
-          if (p == c.victim) continue;
+          if (p == c.silent) continue;
           final needed = c.clues.where((Clue x) => x.subject == p).length;
           final extra = c.extras.where((Clue x) => x.subject == p).length;
           if (extra > 0) {
@@ -122,14 +122,18 @@ void main() {
           if (needed + extra >= statementsPerSuspect) full++;
         }
       }
-      // A few suspects in small scenes have nothing more to say.
-      expect(full / suspects, greaterThan(0.9));
+      // Since 2026-12-02 an extra must narrow its speaker's squares and
+      // never to one (GEN-062), and no two people say the same (GEN-063):
+      // about half the suspects are topped up to three (0.52 in the packs
+      // made that night), the rest have no such statement left.
+      expect(full / suspects, greaterThan(0.4));
     });
 
-    test('GEN-035 extras never speak of company in the area of the victim', () {
+    test('GEN-035 extras never speak of company in the area of the silent '
+        'piece', () {
       for (final c in shipped()) {
         final pos = c.solution!;
-        final victimArea = c.cells[pos[c.victim]].area;
+        final silentArea = c.cells[pos[c.silent]].area;
         for (final x in c.extras) {
           final company =
               x is Alone ||
@@ -139,7 +143,7 @@ void main() {
           if (company) {
             expect(
               c.cells[pos[x.subject!]].area,
-              isNot(victimArea),
+              isNot(silentArea),
               reason: c.id,
             );
           }
@@ -148,7 +152,8 @@ void main() {
     });
 
     test('GEN-035 the case is the same puzzle without its extras', () {
-      for (final c in shipped(8)) {
+      for (final c
+          in shipped().where((CaseDef c) => c.extras.isNotEmpty).take(48)) {
         final bare = c.copyWith(extras: const <Clue>[]);
         expect(solveExact(bare), <List<int>>[c.solution!], reason: c.id);
         expect(writeCase(c), contains('\nextra '), reason: c.id);
@@ -178,7 +183,7 @@ void main() {
           throwsA(isA<CaseFormatException>()),
         );
         expect(
-          () => parseCase(withLine('extra ${c.people[c.victim].id} is row 1')),
+          () => parseCase(withLine('extra ${c.people[c.silent].id} is row 1')),
           throwsA(isA<CaseFormatException>()),
         );
       },
@@ -205,7 +210,7 @@ void main() {
         for (final x in c.extras) {
           expect(s.markOf(x), ClueMark.met, reason: c.id);
         }
-        expect(s.victimMark, ClueMark.met, reason: c.id);
+        expect(s.silentMark, ClueMark.met, reason: c.id);
       }
     });
 
@@ -223,7 +228,7 @@ void main() {
               expect(s.markOf(x), ClueMark.open, reason: c.id);
             }
           }
-          expect(s.victimMark, isNot(ClueMark.broken), reason: c.id);
+          expect(s.silentMark, isNot(ClueMark.broken), reason: c.id);
           s.place(p, c.solution![p]);
         }
       }
@@ -245,24 +250,24 @@ void main() {
       }
     });
 
-    test('GEN-036 the victim with one companion is ticked, with two '
+    test('GEN-036 the silent piece with one companion is ticked, with two '
         'crossed at once', () {
       final c = shipped(1).first;
       final s = CaseSession(c);
       final pos = c.solution!;
-      final area = c.cells[pos[c.victim]].area;
+      final area = c.cells[pos[c.silent]].area;
       final inArea = <int>[
         for (final x in c.cells)
           if (x.area == area && c.canOccupy(x.index)) x.index,
       ];
       if (inArea.length < 3) return;
       s
-        ..place(c.victim, inArea[0])
+        ..place(c.silent, inArea[0])
         ..place(0, inArea[1]);
       // Judged among the people placed (owner, 2026-12-01).
-      expect(s.victimMark, ClueMark.met);
+      expect(s.silentMark, ClueMark.met);
       s.place(1, inArea[2]);
-      expect(s.victimMark, ClueMark.broken);
+      expect(s.silentMark, ClueMark.broken);
     });
   });
 
@@ -309,7 +314,8 @@ void main() {
   });
 
   group('what the app remembers', () {
-    test('solved cases, the mode and opened extras survive a restart', () {
+    test('APP-UX-017 solved cases and opened extras survive a restart; the '
+        'game opens in no door', () {
       final store = MemoryStore();
       Progress.init(store);
       expect(Progress.solved.value, isEmpty);
@@ -321,7 +327,8 @@ void main() {
 
       Progress.init(store);
       expect(Progress.solved.value, <String>{'easy-003'});
-      expect(Progress.mode.value, Mode.cat);
+      // The mode is a door, not a setting: the game opens on the main page.
+      expect(Progress.mode.value, Mode.detective);
       expect(Progress.extrasShown('easy-003', 4), <int>[1, 0, 2, 0]);
       expect(Progress.extrasShown('easy-004', 2), <int>[0, 0]);
       Progress.init(MemoryStore());

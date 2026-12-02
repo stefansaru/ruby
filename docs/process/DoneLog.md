@@ -788,3 +788,34 @@ Two rulings of the owner (progress note `output/progress/app_ticks_variants_2026
   case's first page, portraits without a circle, running head with mode and place; fresh
   batch `output/20261202_203125/` looked at; Etsy PDFs kept under 20 MB; make_book about
   twice as fast.
+
+## The three doors (2026-12-02, C3; APP-UX-017)
+
+- The main page with three big doors, Detective, Cats, Christmas, each in its mode's look
+  (`HomeScreen`, `ModeDoor`); each door opens its own list (`ModeListScreen`) with the
+  Tutorial tab and its levels; the menu without the mode switch; progress per mode
+  (`solved.<mode>`, `solved.lessons`, extras of the cats under `extras.cat.<id>`) with the
+  old ticks shared out once; the cases made ahead per mode; `packsFor(mode)` for DATA's
+  cat pack; `themeFor` moved to `lib/screens/app_theme.dart`; the app's label "Ruby
+  Detective Sudoku" on Android and iOS. Pictures `output/shots/doors/`.
+- The screens, widgets and services moved off the old victim names (ENGINE's renames,
+  GEN-059): `isSilent`, `silentMark`, `silentLine`; the ruby and the other new finds are a
+  lettered disc in the gold ring until drawn; the cat treat bag maps to the file
+  `cat_treat_bag`; the translator's brief says "A cosy mystery logic puzzle: something
+  was stolen".
+
+## The ruby round (2026-12-02, night)
+
+- ENGINE: GEN-059 (no victim; the find never a person to the rules), GEN-060 (no crime words,
+  scanned), ten finds per mode in equal turn, the approved copy in 8 languages, the silent
+  piece's own names in the code, "key" singular, "what was hidden" for cats.
+- SOLVER: technique "one free square" (weight 2) with its hint; soundness checked against the
+  exact solver; 262 of 1200 old cases used it.
+- DATA: cats.dart (12 places), Christmas 12 places, GEN-061..064, extras rules, 1800 cases
+  (600 per mode), all three Very hard seed tables; sweep 0 guesses, 0 leaps; map rules 0.
+- SCREENS: three doors (APP-UX-017), progress per mode, no mode switch in the menu, app name.
+- LESSONS: retold for the ruby, a new lesson 9, every statement needed, map rules kept,
+  lesson 14 uses one free square, "more in one area" taught again in lesson 8.
+- BOOKS + STORE: books remade (output/20261202_225136/), store listing draft 3, reel scripts.
+- ART: 18 prompts (things, cat things, winter things, redraws, icon and banner).
+

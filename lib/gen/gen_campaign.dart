@@ -4,9 +4,12 @@ library;
 
 import 'dart:math';
 
+import '../data/cats.dart';
 import '../data/christmas.dart';
 import '../data/settings.dart';
+import '../data/title_words.dart' show catTitleAdjectives;
 import '../engine/model.dart' show lostThings, randomIdPrefix;
+import '../engine/story.dart' show Mode, catFinds;
 import 'gen_config.dart';
 import 'gen_scene.dart' show christmasTitleCount, titleCount;
 
@@ -127,45 +130,46 @@ GenConfig randomConfig(Tier tier, int seed) {
 /// 571 s), and in full once more the same day, when every misfit left its
 /// room (`huge_reseed_misfit2_2026-12-02.txt`, 460 s), and in full again that
 /// evening, after the map viewers' report (GEN-053 to GEN-058,
-/// `huge_reseed_mapsense_2026-12-02.txt`, 710 s, six at once): 33 of the
-/// 100 slots are moved on. *Why pinned
+/// `huge_reseed_mapsense_2026-12-02.txt`, 710 s, six at once), and in full
+/// once more late that day for the ruby round (the silent piece a thing,
+/// GEN-059; the extras rules, GEN-062 and GEN-063; the one free square of
+/// the logic solver; `huge_reseed_ruby_2026-12-02.txt`, 633 s, six at
+/// once): 31 of the 100 slots are moved on. *Why pinned
 /// here:* on grids this large one unlucky scene can keep the checks busy
 /// for an hour, and a pack must rebuild the same on every machine, so a
 /// time limit cannot be part of the build itself.
 const Map<int, int> _hugeReseed = <int, int>{
-  6: 2,
-  7: 1,
-  24: 1,
-  34: 2,
-  35: 1,
+  21: 1,
+  26: 1,
+  36: 1,
   40: 1,
-  44: 1,
-  46: 2,
-  48: 1,
-  55: 1,
-  66: 1,
+  51: 1,
+  57: 1,
+  58: 1,
+  59: 2,
   67: 1,
-  68: 3,
-  69: 1,
-  70: 2,
-  71: 3,
+  68: 4,
+  69: 2,
+  71: 2,
   72: 1,
-  73: 3,
-  74: 3,
-  75: 6,
+  73: 2,
+  75: 2,
   76: 1,
-  77: 8,
-  80: 9,
-  81: 8,
-  84: 2,
-  91: 5,
-  92: 3,
+  78: 2,
+  81: 1,
+  82: 3,
+  86: 1,
+  87: 2,
+  88: 4,
+  89: 3,
+  90: 2,
+  91: 1,
+  92: 7,
+  93: 1,
+  94: 2,
   95: 3,
-  96: 2,
-  97: 3,
-  98: 1,
+  97: 1,
   99: 1,
-  100: 2,
 };
 
 /// Every slot of [tier], in pack order. Settings rotate so each pack
@@ -249,42 +253,35 @@ List<_Shape> _christmasShapes(Tier tier) {
 /// `christmas_reseed_misfit_2026-12-02.txt`, 438 s), and once more the same
 /// day when every misfit left its room (`christmas_reseed_misfit2_2026-12-02.txt`,
 /// 249 s), and in full again that evening after the map viewers' report
-/// (`christmas_reseed_mapsense_2026-12-02.txt`, 478 s): 34 of the hundred
-/// are moved on.
+/// (`christmas_reseed_mapsense_2026-12-02.txt`, 478 s), and in full once
+/// more late that day for the ruby round, over the twelve places of
+/// GEN-061 (`christmas_reseed_ruby_2026-12-02.txt`, 389 s): 25 of the
+/// hundred are moved on.
 const Map<String, int> _christmasReseed = <String, int>{
-  'christmas-huge-014': 1,
-  'christmas-huge-027': 1,
-  'christmas-huge-033': 1,
-  'christmas-huge-035': 1,
-  'christmas-huge-036': 1,
-  'christmas-huge-037': 3,
-  'christmas-huge-040': 1,
-  'christmas-huge-044': 1,
-  'christmas-huge-047': 2,
-  'christmas-huge-049': 1,
-  'christmas-huge-053': 1,
-  'christmas-huge-059': 1,
-  'christmas-huge-060': 2,
-  'christmas-huge-069': 1,
-  'christmas-huge-071': 1,
-  'christmas-huge-074': 2,
-  'christmas-huge-076': 4,
+  'christmas-huge-001': 1,
+  'christmas-huge-026': 2,
+  'christmas-huge-040': 2,
+  'christmas-huge-042': 1,
+  'christmas-huge-053': 2,
+  'christmas-huge-054': 3,
+  'christmas-huge-056': 1,
+  'christmas-huge-057': 1,
+  'christmas-huge-064': 1,
+  'christmas-huge-068': 1,
+  'christmas-huge-069': 2,
+  'christmas-huge-071': 2,
+  'christmas-huge-072': 2,
+  'christmas-huge-074': 1,
+  'christmas-huge-075': 4,
   'christmas-huge-077': 1,
-  'christmas-huge-078': 1,
-  'christmas-huge-079': 2,
-  'christmas-huge-080': 2,
-  'christmas-huge-082': 1,
-  'christmas-huge-083': 2,
-  'christmas-huge-084': 1,
-  'christmas-huge-088': 2,
-  'christmas-huge-090': 1,
-  'christmas-huge-091': 3,
-  'christmas-huge-093': 2,
-  'christmas-huge-094': 2,
-  'christmas-huge-095': 1,
-  'christmas-huge-097': 1,
-  'christmas-huge-098': 2,
-  'christmas-huge-099': 2,
+  'christmas-huge-078': 2,
+  'christmas-huge-080': 4,
+  'christmas-huge-085': 1,
+  'christmas-huge-086': 1,
+  'christmas-huge-087': 3,
+  'christmas-huge-089': 1,
+  'christmas-huge-091': 2,
+  'christmas-huge-094': 1,
   'christmas-huge-100': 1,
 };
 
@@ -386,3 +383,169 @@ GenConfig christmasSlot(Tier tier, int number, {required int reseed}) {
     lost: cfg.lost,
   );
 }
+
+/// Whether a case of the shape [grids] can be drawn in [place] at all: in a
+/// case of two grids each grid takes some of the place's rooms, and a room
+/// named for one grid stands only there (GEN-057). The Cat Cafe has only
+/// the Reading Nook and the Hall upstairs while the Play Room and the Nap
+/// Room wait for their drawings (GEN-064), and a grid of four by four wants
+/// three rooms. The same sums as `drawScene`, for a grid without its
+/// corners cut.
+bool holdsShape(SettingDef place, List<(int, int)> grids) {
+  if (grids.length < 2) return true;
+  final rooms = place.areas.length;
+  final first = max(
+    2,
+    min(rooms ~/ 2, sqrt(grids[0].$1 * grids[0].$2).round() - 1),
+  );
+  final second = max(
+    2,
+    min(rooms - first, sqrt(grids[1].$1 * grids[1].$2).round() - 1),
+  );
+  int on(int g) =>
+      place.areas.where((AreaSpec a) => a.grid == null || a.grid == g).length;
+  return first + second <= rooms && on(0) >= first && on(1) >= second;
+}
+
+/// The id of the place of [places] whose turn it is, [turn], or of the
+/// next one after it that can hold the slot's [shape] ([holdsShape]).
+String _holding(List<SettingDef> places, int turn, _Shape shape) {
+  for (var i = 0; i < places.length; i++) {
+    final place = places[(turn + i) % places.length];
+    if (holdsShape(place, shape.grids)) return place.id;
+  }
+  throw StateError('no place holds ${shape.grids}');
+}
+
+/// The name of the Cats pack: its file, its variable, its case ids
+/// ("cat-easy-003"; GEN-061).
+const String catPack = 'cat';
+
+/// The slots of the Cats pack whose own seed does not give a case in
+/// reasonable time, by case id, and how far their seed is moved on: the
+/// same remedy as [_hugeReseed], for the same reason, found the same way
+/// on 2026-12-02 (`output/progress/cat_reseed_ruby_2026-12-02.txt`, 441 s,
+/// six at once, 40 seconds a seed): 24 of the hundred are moved on.
+const Map<String, int> _catReseed = <String, int>{
+  'cat-huge-019': 1,
+  'cat-huge-037': 1,
+  'cat-huge-038': 1,
+  'cat-huge-040': 1,
+  'cat-huge-045': 1,
+  'cat-huge-048': 1,
+  'cat-huge-056': 1,
+  'cat-huge-063': 2,
+  'cat-huge-068': 1,
+  'cat-huge-070': 1,
+  'cat-huge-073': 1,
+  'cat-huge-077': 1,
+  'cat-huge-079': 1,
+  'cat-huge-082': 2,
+  'cat-huge-083': 1,
+  'cat-huge-084': 1,
+  'cat-huge-085': 2,
+  'cat-huge-087': 2,
+  'cat-huge-088': 4,
+  'cat-huge-091': 1,
+  'cat-huge-094': 1,
+  'cat-huge-097': 3,
+  'cat-huge-098': 5,
+  'cat-huge-099': 4,
+};
+
+/// Slot [number] (from 1) of the Cats level [tier], its seed moved on by
+/// [reseed] (GEN-061). The Cats levels have the shapes of the Detective
+/// levels of the same name (owner, 2026-12-02: "each with its own cases",
+/// "levels as today"). The twelve cat places take turns as the Detective
+/// ones do; the ten finds take theirs by the case's number (`findOf`), and
+/// the title names the find, with an adjective that moves on every ten
+/// cases, so that no two titles of the pack are the same.
+GenConfig _catSlot(Tier tier, _Shape shape, int number, int reseed) {
+  final id = '$catPack-${tier.name}-${number.toString().padLeft(3, '0')}';
+  final turn = (tier.index * 100 + number - 1) ~/ catFinds.length;
+  if (turn >= catTitleAdjectives.length) {
+    throw StateError(
+      'the Cats pack holds at most '
+      '${catTitleAdjectives.length * catFinds.length} cases before titles '
+      'repeat',
+    );
+  }
+  return GenConfig(
+    id: id,
+    tier: tier,
+    setting: _holding(catSettings, (number - 1) % catSettings.length, shape),
+    grids: shape.grids,
+    // Slots are 7919 apart, as in the other packs, and the pack's seeds
+    // start where no other pack's do.
+    seed: 2000000 + tier.index * 100000 + number * 7919 + reseed,
+    titleIndex: turn,
+    irregular: shape.irregular,
+    liar: shape.liar,
+    noTouch: shape.noTouch,
+    traits: shape.traits,
+    find: catFinds[(number - 1) % catFinds.length].name,
+  );
+}
+
+/// Every slot of the Cats pack, in pack order: the six levels, easiest
+/// first, a hundred each (GEN-061).
+List<GenConfig> catCampaign() => <GenConfig>[
+  for (final tier in Tier.values)
+    ...() {
+      final out = <GenConfig>[];
+      for (final shape in _plan[tier]!) {
+        for (var i = 0; i < shape.count; i++) {
+          final number = out.length + 1;
+          final id =
+              '$catPack-${tier.name}-${number.toString().padLeft(3, '0')}';
+          out.add(_catSlot(tier, shape, number, _catReseed[id] ?? 0));
+        }
+      }
+      return out;
+    }(),
+];
+
+/// Slot [number] (from 1) of the Cats level [tier] with its seed moved on
+/// by [reseed] instead of what the table says: what `tool/try_slot.dart`
+/// tries.
+GenConfig catSlot(Tier tier, int number, {required int reseed}) {
+  if (number < 1) throw RangeError.range(number, 1, null, 'number');
+  var first = 1;
+  for (final shape in _plan[tier]!) {
+    if (number < first + shape.count) {
+      return _catSlot(tier, shape, number, reseed);
+    }
+    first += shape.count;
+  }
+  throw RangeError.range(number, 1, first - 1, 'number');
+}
+
+/// A fresh Cats case of [tier] made on request (GEN-037): a shape, one of
+/// the cat places and a title drawn from [seed]. Its find is the one its
+/// id gives (`findOf` reads the id's last number, which is [seed]), and
+/// the title names it.
+GenConfig randomCatConfig(Tier tier, int seed) {
+  final rnd = Random(seed);
+  final shapes = _plan[tier]!;
+  final shape = shapes[rnd.nextInt(shapes.length)];
+  return GenConfig(
+    id: '$randomIdPrefix$catPack-${tier.name}-$seed',
+    tier: tier,
+    setting: _holding(catSettings, rnd.nextInt(catSettings.length), shape),
+    grids: shape.grids,
+    seed: seed,
+    titleIndex: rnd.nextInt(catTitleAdjectives.length),
+    irregular: shape.irregular,
+    liar: shape.liar,
+    noTouch: shape.noTouch,
+    traits: shape.traits,
+    find: catFinds[(seed - 1).abs() % catFinds.length].name,
+  );
+}
+
+/// A fresh case of [tier] for the door of [mode] (GEN-037, GEN-061).
+GenConfig randomConfigFor(Mode mode, Tier tier, int seed) => switch (mode) {
+  Mode.detective => randomConfig(tier, seed),
+  Mode.cat => randomCatConfig(tier, seed),
+  Mode.christmas => randomChristmasConfig(tier, seed),
+};

@@ -49,8 +49,8 @@
 /// | hint | indiciu | |
 /// | case | caz | |
 /// | rule | regulă | |
-/// | victim | victimă | |
-/// | murderer | criminalul, criminala | |
+/// | the silent piece (what was stolen) | ce a fost furat; "rubinul furat" | since 2026-12-02 (GEN-059); agent draft, TODO 142 |
+/// | thief | hoțul, hoața | "a luat" for what the thief did |
 /// | person, people | persoană, persoane; bărbat, femeie | |
 /// | cat(s) | pisică, pisici; counted by "he" and "she": mascul, femelă; counted with a mouse or a kitten in the silent place: animal | the mouse in the silent place is counted and is no cat, so "motan" would be wrong of it; owner's ruling of 2026-12-01 |
 /// | (Christmas) | prieten, prieteni; băiat, fată | |

@@ -26,10 +26,10 @@ void main() {
     expect(s.lastSquare, -1);
     // One waits (the silent one), the others are right.
     s.place(2, answer[2]);
-    expect(s.lastPiece, c.victim);
-    expect(s.lastSquare, answer[c.victim]);
+    expect(s.lastPiece, c.silent);
+    expect(s.lastSquare, answer[c.silent]);
     // Placed: nobody waits.
-    s.place(c.victim, answer[c.victim]);
+    s.place(c.silent, answer[c.silent]);
     expect(s.lastPiece, -1);
     expect(s.lastSquare, -1);
   });
@@ -55,7 +55,7 @@ void main() {
     expect(s.lastSquare, -1);
     // Put right, it is named again.
     s.place(2, answer[2]);
-    expect(s.lastSquare, answer[c.victim]);
+    expect(s.lastSquare, answer[c.silent]);
   });
 
   test('APP-GAM-016 the rule is general: whoever is the one piece left, '
@@ -90,9 +90,9 @@ void main() {
       final answer = c.solution!;
       final s = CaseSession(c);
       for (var p = 0; p < c.people.length; p++) {
-        if (p != c.victim) s.place(p, answer[p]);
+        if (p != c.silent) s.place(p, answer[p]);
       }
-      expect(s.lastPiece, c.victim, reason: c.id);
+      expect(s.lastPiece, c.silent, reason: c.id);
       // What the board leaves open, worked out here from rows and
       // columns alone.
       final free = <int>[
@@ -102,10 +102,10 @@ void main() {
               !s.pos.any((int y) => y >= 0 && c.clash(x.index, y)))
             x.index,
       ];
-      expect(free.contains(answer[c.victim]), isTrue, reason: c.id);
+      expect(free.contains(answer[c.silent]), isTrue, reason: c.id);
       if (free.length == 1) {
         named++;
-        expect(s.lastSquare, answer[c.victim], reason: c.id);
+        expect(s.lastSquare, answer[c.silent], reason: c.id);
       } else {
         // More columns than people, or the like: the glass would give a
         // square away, so it is not shown.

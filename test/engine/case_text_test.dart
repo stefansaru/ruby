@@ -35,7 +35,7 @@ void main() {
       'Cora',
       'Dan',
     ]);
-    expect(c.victim, 3);
+    expect(c.silent, 3);
     expect(c.clues, hasLength(4));
     expect(c.cellLabel(c.solution![0]), 'B2');
   });
@@ -137,14 +137,14 @@ void main() {
       );
     });
 
-    test('exactly one victim', () {
+    test('exactly one silent piece', () {
       expect(
-        () => parseCase(swap('victim D Dan m', 'person D Dan m')),
-        rejects('exactly one victim'),
+        () => parseCase(swap('silent D Dan m', 'person D Dan m')),
+        rejects('exactly one silent piece'),
       );
       expect(
-        () => parseCase(swap('person C Cora f', 'victim C Cora f')),
-        rejects('exactly one victim'),
+        () => parseCase(swap('person C Cora f', 'silent C Cora f')),
+        rejects('exactly one silent piece'),
       );
     });
 
@@ -204,10 +204,10 @@ void main() {
     expect(() => parseCase(swap(' D=1:4:3', '')), rejects('place everyone'));
   });
 
-  test('GEN-008 the victim gives no statement', () {
+  test('GEN-008 the silent piece gives no statement', () {
     expect(
       () => parseCase(swap('clue A is on c', 'clue D is in K')),
-      rejects('victim gives no statement'),
+      rejects('silent piece gives no statement'),
     );
   });
 

@@ -1,5 +1,5 @@
 // Christmas mode (docs/features/Modes.md): its own places, a fixed cast and
-// something lost in place of a victim. GEN-042.
+// something lost as the silent piece. GEN-042.
 import 'package:flutter_test/flutter_test.dart';
 import 'package:ruby/data/cases.dart';
 import 'package:ruby/data/christmas.dart';
@@ -29,8 +29,11 @@ void main() {
       for (final s in christmasSettings) {
         expect(everyday, isNot(contains(s.id)));
         expect(findSetting(s.id), same(s));
-        // One word: it is the name of the grid in the case text.
-        expect(s.name, isNot(contains(' ')));
+        // The name of a grid of one in the case text: since 2026-12-02
+        // (GEN-061) a name of two words ("Winter Town") is written there
+        // with an underscore, as the waiting places' names always were.
+        expect(s.name.replaceAll(' ', '_'), isNot(contains(' ')));
+        expect(s.name.trim(), s.name);
       }
       expect(findSetting('home'), isNotNull);
       expect(findSetting('nowhere'), isNull);
@@ -73,7 +76,7 @@ void main() {
         expect(m.id, m.name[0]);
       }
       // The four reindeer joined on the evening of 2026-12-01, last in the
-      // list. Vixen is V: at Christmas no victim has that letter, what is
+      // list. Vixen is V: at Christmas no silent piece has that letter, what is
       // lost is "?".
       expect(
         <String>[
@@ -126,11 +129,11 @@ void main() {
         expect(c.title.toLowerCase(), endsWith(words.last), reason: c.id);
         expect(titles.add(c.title), isTrue, reason: 'twice: ${c.title}');
         lostIn.putIfAbsent(c.setting, () => <String>{}).add(c.lost!);
-        final lost = c.people[c.victim];
+        final lost = c.people[c.silent];
         expect(lost.id, lostId);
         expect(lost.name, lostPersonName(c.lost!));
         expect(lost.name.toLowerCase().replaceAll(' ', '_'), c.lost);
-        expect(c.victim, c.people.length - 1);
+        expect(c.silent, c.people.length - 1);
       }
       // Every place loses every thing.
       expect(lostIn.keys, hasLength(christmasSettings.length));
@@ -164,7 +167,7 @@ void main() {
       final seen = <String>{};
       for (final c in cases) {
         for (final p in c.people) {
-          if (p.isVictim) {
+          if (p.isSilent) {
             expect(p.traits, isEmpty, reason: c.id);
             expect(p.isThing, isTrue, reason: c.id);
             continue;
@@ -222,7 +225,7 @@ void main() {
             expect(said, isNot(matches(RegExp(r'\b(man|men|woman|women)\b'))));
             // What is lost is no boy and no girl: such a statement holds
             // whether or not the lost thing is counted.
-            expect(who.matches(c.people[c.victim]), isFalse);
+            expect(who.matches(c.people[c.silent]), isFalse);
           }
           if (who.trait == null) continue;
           expect(hard, isTrue, reason: '${c.id} counts ${who.trait}');
@@ -242,7 +245,7 @@ void main() {
         if (look) told.update(tier.name, (int n) => n + 1, ifAbsent: () => 1);
         if (sex) gender.update(tier.name, (int n) => n + 1, ifAbsent: () => 1);
         for (final p in c.people) {
-          if (p.isVictim) continue;
+          if (p.isSilent) continue;
           final own = christmasCast
               .firstWhere((CastMember m) => m.id == p.id)
               .wears;
@@ -260,7 +263,9 @@ void main() {
       expect(told.keys.toSet(), levels);
       expect(gender.keys.toSet(), levels);
       for (final level in levels) {
-        expect(told[level], greaterThan(15), reason: level);
+        // Fifteen at the least since the remake of 2026-12-02 (the silent
+        // piece wears nothing, GEN-059, so fewer statements count a look).
+        expect(told[level], greaterThanOrEqualTo(15), reason: level);
         expect(gender[level], greaterThan(10), reason: level);
       }
     });
@@ -268,7 +273,7 @@ void main() {
     test('GEN-042 what is lost is a thing: no man, no woman, nobody with '
         'or without a hat', () {
       final c = cases.first;
-      final lost = c.people[c.victim];
+      final lost = c.people[c.silent];
       expect(lost.isThing, isTrue);
       expect(const Selector.any().matches(lost), isTrue);
       for (final who in const <Selector>[
@@ -279,16 +284,17 @@ void main() {
       ]) {
         expect(who.matches(lost), isFalse);
       }
-      // An everyday victim is somebody and is counted.
+      // Since 2026-12-02 the silent piece of every case is a thing
+      // (GEN-059): an everyday one is no man and no woman either.
       final everyday = parseCase(casePacks['hard']!.first);
-      final victim = everyday.people[everyday.victim];
-      expect(victim.isThing, isFalse);
-      expect(Selector.gender(victim.gender).matches(victim), isTrue);
+      final silent = everyday.people[everyday.silent];
+      expect(silent.isThing, isTrue);
+      expect(Selector.gender(silent.gender).matches(silent), isFalse);
       // "?" is the letter of what is lost and of nothing else.
       final text = christmasPackCases.first;
-      final line = RegExp(r'\nvictim \? ').firstMatch(text)!.group(0)!;
+      final line = RegExp(r'\nsilent \? ').firstMatch(text)!.group(0)!;
       expect(
-        () => parseCase(text.replaceFirst(line, '\nvictim X ')),
+        () => parseCase(text.replaceFirst(line, '\nsilent X ')),
         throwsA(
           isA<CaseFormatException>().having(
             (CaseFormatException e) => e.toString(),
@@ -299,7 +305,7 @@ void main() {
       );
       final plainCase = casePacks['tutorial']!.first;
       expect(
-        () => parseCase(plainCase.replaceFirst('\nvictim V ', '\nvictim ? ')),
+        () => parseCase(plainCase.replaceFirst('\nsilent V ', '\nsilent ? ')),
         throwsA(
           isA<CaseFormatException>().having(
             (CaseFormatException e) => e.toString(),
@@ -517,7 +523,7 @@ void main() {
       final largest = cases.lastWhere((CaseDef c) => c.grids.first.rows == 12);
       expect(largest.people, hasLength(12));
       expect(
-        largest.people.where((Person p) => !p.isVictim),
+        largest.people.where((Person p) => !p.isSilent),
         hasLength(christmasCast.length - 1),
       );
     });
@@ -609,14 +615,14 @@ void main() {
         final name = lostName(thing);
         expect(name, names[thing]);
         expect(
-          pieceTitle(c, c.victim, Mode.christmas),
+          pieceTitle(c, c.silent, Mode.christmas),
           name[0].toUpperCase() + name.substring(1),
         );
-        final card = plain(describeVictim(c, Mode.christmas));
+        final card = plain(describeSilent(c, Mode.christmas));
         final solved = plain(describeSolved(c, c.solution!, Mode.christmas));
         expect(card, startsWith('The lost $name.'));
         expect(solved, endsWith('found the $name.'));
-        final finder = c.people[c.murdererIn(c.solution!)].name;
+        final finder = c.people[c.answerIn(c.solution!)].name;
         expect(
           solved,
           startsWith('$finder was the only friend with the $name'),
@@ -624,19 +630,19 @@ void main() {
         // Every sentence that names what is lost names it in full, with
         // "the" (never "a snow globe", never the word of the case text).
         final hint = <String>[
-          words.hintOneLeft(c, c.victim, Mode.christmas),
-          words.hintTakeOff(c, c.victim, Mode.christmas),
+          words.hintOneLeft(c, c.silent, Mode.christmas),
+          words.hintTakeOff(c, c.silent, Mode.christmas),
         ];
         final all = <String>[
           card,
           solved,
           ...hint.map(plain),
-          plain(words.hintNotAmong(c, c.victim, Mode.christmas)),
-          plain(words.hintOnlyLeft(c, c.victim, Mode.christmas)),
+          plain(words.hintNotAmong(c, c.silent, Mode.christmas)),
+          plain(words.hintOnlyLeft(c, c.silent, Mode.christmas)),
           plain(
             describeStep(
               c,
-              LogicStep(Technique.counting, clue: victimRule),
+              LogicStep(Technique.counting, clue: silentRule),
               mode: Mode.christmas,
             ),
           ),
@@ -649,7 +655,7 @@ void main() {
             const AllOthers(0, OnBorder()),
             const Count(OnBorder(), 2),
             const More(0, 1),
-            Rel(0, c.victim, RelKind.notSameArea),
+            Rel(0, c.silent, RelKind.notSameArea),
           ])
             plain(describeClue(c, clue, Mode.christmas)),
         ];

@@ -173,7 +173,7 @@ abstract class WordingBase extends Wording {
   /// The person behind a lesson placeholder's letter, or null.
   Person? lessonPersonOf(CaseDef c, String key) {
     final p = key.length == 1 ? lessonPerson(c, key) : -1;
-    return p < 0 || p == c.victim ? null : c.people[p];
+    return p < 0 || p == c.silent ? null : c.people[p];
   }
 
   /// A name of a lesson's cast in [form]; the name itself unless a
@@ -186,7 +186,8 @@ abstract class WordingBase extends Wording {
   // ---- finds --------------------------------------------------------
 
   /// The key and kind of what [find] is called by: a lost thing at
-  /// Christmas, one of the eight finds otherwise.
+  /// Christmas, one of the twenty finds of the detective and the cats
+  /// otherwise.
   NameKind findKind(Find find) =>
       lostThings.contains(find.key) ? NameKind.lost : NameKind.find;
 }

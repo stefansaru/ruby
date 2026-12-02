@@ -1,8 +1,9 @@
-// The object-to-area mapping (GEN-029), the victim's name (GEN-030) and the
-// victim being placed last (GEN-031), checked on the settings list and on
+// The object-to-area mapping (GEN-029), the silent piece's letter (GEN-030)
+// and the silent piece placed last (GEN-031), checked on the settings list and on
 // every shipped case.
 import 'package:flutter_test/flutter_test.dart';
 import 'package:ruby/data/cases.dart';
+import 'package:ruby/data/cats.dart';
 import 'package:ruby/data/christmas.dart';
 import 'package:ruby/data/more_settings.dart';
 import 'package:ruby/data/settings.dart';
@@ -105,13 +106,21 @@ void main() {
       const food = <String>{
         'Kitchen', 'Cafe', 'Canteen', 'Dining Car', 'Galley', 'Bar', //
         'Bakery', 'Inn', 'Pantry',
+        // The places of 2026-12-02 (GEN-061): shops and rooms that serve food.
+        'Chocolate Shop', 'Coffee House', 'Bistro', 'Cafe Room', //
       };
       const stores = <String>{
         'Kitchen', 'Bakery', 'Pantry', 'Shop', 'Gift Shop', 'Store Room', //
+        'Chocolate Shop', 'Cellar', //
       };
-      // The sixteen places of the packs; the waiting ones are another list.
+      // The places of the packs of the three modes; the waiting ones are
+      // another list.
       Set<String> rooms(String name) => <String>{
-        for (final s in <SettingDef>[...settings, ...christmasSettings])
+        for (final s in <SettingDef>[
+          ...settings,
+          ...catPlaces,
+          ...christmasSettings,
+        ])
           for (final k in s.kinds)
             if (k.name == name)
               for (final a in s.areas)
@@ -141,6 +150,7 @@ void main() {
       // Pantry keep the corner counter (a sink and pans).
       expect(rooms('counter'), <String>{
         'Cafe', 'Canteen', 'Dining Car', 'Bar', 'Bakery', 'Inn', //
+        'Chocolate Shop', 'Coffee House', 'Bistro', 'Cafe Room', //
       });
       expect(
         rooms('corner counter'),
@@ -157,6 +167,9 @@ void main() {
       // until one is drawn (its school desk left the Hotel).
       expect(rooms('service counter'), <String>{
         'Bank', 'Shop', 'Gift Shop', 'Mail Room', 'Post Office', 'Lobby', //
+        // The places of 2026-12-02, re-audited (places spec 2.4).
+        'Bookshop', 'Department Store', 'Rental Hut', 'Station Hall', //
+        'Town Hall', 'Toy Shop', //
       });
       expect(rooms('bookshelf'), containsAll(<String>['Library', 'Hall']));
       expect(rooms('kitchen worktop'), <String>{'Kitchen', 'Galley'});
@@ -170,7 +183,11 @@ void main() {
       // green iron bench is a park bench, the bin a street bin, the long
       // table a banquet with food.
       Set<String> rooms(String name) => <String>{
-        for (final s in <SettingDef>[...settings, ...christmasSettings])
+        for (final s in <SettingDef>[
+          ...settings,
+          ...catPlaces,
+          ...christmasSettings,
+        ])
           for (final k in s.kinds)
             if (k.name == name)
               for (final a in s.areas)
@@ -180,9 +197,14 @@ void main() {
         'Garage', 'Barn', 'Orchard', 'Luggage Car', 'Hold', //
         'Pantry', 'Store Room', 'Loading Bay', 'Stalls', 'Hay Loft', //
         'Sleigh Shed', //
+        'Boat House', 'Cellar', 'Potting Shed', // (2026-12-02, GEN-061)
       });
       // Outdoors only, and the bin also in the Garage.
-      for (final s in <SettingDef>[...settings, ...christmasSettings]) {
+      for (final s in <SettingDef>[
+        ...settings,
+        ...catPlaces,
+        ...christmasSettings,
+      ]) {
         for (final a in s.areas.where((AreaSpec a) => a.indoor)) {
           final names = <String>{
             for (final k in s.kinds)
@@ -218,15 +240,26 @@ void main() {
       // wait for a tool bench, stalagmites and a coal heap drawn lying (the
       // standing ones came) or for more; the Ice Rink and the Frozen Pond
       // lost their benches and fences (GEN-058).
+      // The places of 2026-12-02 (GEN-061) add their copies of these and
+      // the rooms that wait for the ice kinds, the tool bench, the coal
+      // heap and the cardboard box (GEN-064).
       const fewLong = <String>{
         'home Garage', 'forest Cave', 'train Engine', 'stable Hay Loft', //
         'stable Frozen Pond', 'village Ice Rink', //
+        'wintercity Skating Rink', 'frozenlake Open Ice', 'grandma Garage', //
+        'snowtrain Engine', 'winterpark Frozen Pond', 'home_cat Garage', //
       };
-      const fewSingle = <String>{};
+      const fewSingle = <String>{'home_cat Garage'};
       // Nothing long belongs on the ice of a rink.
-      const nothingLong = <String>{'village Ice Rink'};
+      const nothingLong = <String>{
+        'village Ice Rink', 'wintercity Skating Rink', //
+      };
       final short = <String>{};
-      for (final s in <SettingDef>[...settings, ...christmasSettings]) {
+      for (final s in <SettingDef>[
+        ...settings,
+        ...catPlaces,
+        ...christmasSettings,
+      ]) {
         for (final a in s.areas) {
           final listed = s.kinds.where(a.allows);
           final room = '${s.id} ${a.name}';
@@ -376,7 +409,11 @@ void main() {
         'ball basket': (Shape.one, false),
       };
       Set<String> rooms(String name) => <String>{
-        for (final s in <SettingDef>[...settings, ...christmasSettings])
+        for (final s in <SettingDef>[
+          ...settings,
+          ...catPlaces,
+          ...christmasSettings,
+        ])
           for (final k in s.kinds)
             if (k.name == name)
               for (final a in s.areas)
@@ -400,7 +437,7 @@ void main() {
       expect(rooms('rock pool'), <String>{'beach Rocks'});
       expect(rooms('beach grass'), <String>{'beach Dunes'});
       expect(rooms('lane rope'), <String>{'hotel Pool'});
-      expect(rooms('ball basket'), <String>{'school Gym'});
+      expect(rooms('ball basket'), <String>{'school Gym', 'school_xmas Gym'});
       // Drawn standing only: not a kind until it lies too.
       for (final name in <String>[
         'tool bench', 'drying rack', 'coal heap', 'stalagmites', //
@@ -515,7 +552,7 @@ P.. P.. L..
 P.. L.. L..
 person A Anna f
 person B Ben m
-victim V Vera f
+silent V Vera f
 clue A is on b
 clue B is in L
 solution A=1:1:1 B=1:3:2 V=1:2:3
@@ -527,33 +564,33 @@ solution A=1:1:1 B=1:3:2 V=1:2:3
       expect(checkShipped(text, Tier.tutorial), contains('does not belong'));
     });
 
-    test('GEN-030 the victim is listed last and begins with V', () {
+    test('GEN-030 the silent piece is listed last and begins with V', () {
       for (final tier in Tier.values) {
         for (final text in casePacks[tier.name]!) {
           final c = parseCase(text);
-          final victim = c.people[c.victim];
-          expect(c.victim, c.people.length - 1, reason: c.id);
-          expect(victim.id, 'V', reason: c.id);
-          expect(victim.name, startsWith('V'), reason: c.id);
+          final silent = c.people[c.silent];
+          expect(c.silent, c.people.length - 1, reason: c.id);
+          expect(silent.id, 'V', reason: c.id);
+          expect(silent.name, startsWith('V'), reason: c.id);
           for (final p in c.people) {
-            if (!p.isVictim) expect(p.id, isNot('V'), reason: c.id);
+            if (!p.isSilent) expect(p.id, isNot('V'), reason: c.id);
           }
         }
       }
     });
 
-    test('GEN-030 a victim with another initial is not shipped', () {
+    test('GEN-030 a silent piece with another initial is not shipped', () {
       final text = casePacks['tutorial']!.first;
       final c = parseCase(text);
-      final name = c.people[c.victim].name;
+      final name = c.people[c.silent].name;
       final renamed = text
-          .replaceAll('victim V $name', 'victim W Will')
+          .replaceAll('silent V $name', 'silent W Will')
           .replaceAll(' V=', ' W=');
       expect(renamed, isNot(text));
       expect(checkShipped(renamed, Tier.tutorial), contains('begin with V'));
     });
 
-    test('GEN-031 the solver places the victim after every suspect', () {
+    test('GEN-031 the solver places the silent piece after every suspect', () {
       for (final tier in Tier.values) {
         for (final text in casePacks[tier.name]!) {
           final c = parseCase(text);
@@ -561,9 +598,9 @@ solution A=1:1:1 B=1:3:2 V=1:2:3
             for (final s in solveLogic(c).steps)
               if (s.technique == Technique.single) s.person!,
           ];
-          expect(placed.last, c.victim, reason: c.id);
+          expect(placed.last, c.silent, reason: c.id);
           expect(
-            placed.where((int p) => p == c.victim).length,
+            placed.where((int p) => p == c.silent).length,
             1,
             reason: c.id,
           );
@@ -571,24 +608,27 @@ solution A=1:1:1 B=1:3:2 V=1:2:3
       }
     });
 
-    test('GEN-031 hints never name the victim before the last suspect', () {
-      for (final tier in Tier.values) {
-        for (final text in casePacks[tier.name]!.take(6)) {
-          final c = parseCase(text);
-          final s = CaseSession(c);
-          for (var i = 0; i < c.people.length; i++) {
-            final h = s.hint()!;
-            expect(
-              h.person == c.victim,
-              i == c.people.length - 1,
-              reason: c.id,
-            );
-            s.place(h.person, h.cell);
+    test(
+      'GEN-031 hints never name the silent piece before the last suspect',
+      () {
+        for (final tier in Tier.values) {
+          for (final text in casePacks[tier.name]!.take(6)) {
+            final c = parseCase(text);
+            final s = CaseSession(c);
+            for (var i = 0; i < c.people.length; i++) {
+              final h = s.hint()!;
+              expect(
+                h.person == c.silent,
+                i == c.people.length - 1,
+                reason: c.id,
+              );
+              s.place(h.person, h.cell);
+            }
+            expect(s.solved, isTrue, reason: c.id);
           }
-          expect(s.solved, isTrue, reason: c.id);
         }
-      }
-    });
+      },
+    );
 
     test('GEN-032 tutorial and easy cases need a statement and the people '
         'already placed, nothing more', () {

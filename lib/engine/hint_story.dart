@@ -96,7 +96,7 @@ class WalkStep {
   Set<int> get left => before.difference(removed);
 
   /// The statement or rule the step cites: an index into the case's
-  /// clues, `victimRule` or `noTouchRule`; null when it cites none.
+  /// clues, `silentRule` or `noTouchRule`; null when it cites none.
   final int? clue;
 
   /// (grid, isRow, index) of the rows and columns the step is about.
@@ -619,6 +619,7 @@ class _Walk {
         clue: index,
         placed: placed,
         line: s.line ?? dead?.line,
+        square: s.square,
         removed: pairs,
         group: s.group,
         lines: s.lines,
@@ -632,7 +633,7 @@ class _Walk {
         for (final q in others) q: Set<int>.of(seen[q]),
       };
       // "That area": the one area left for the person the count is about
-      // (the victim, or someone who was alone), as shown.
+      // (the silent piece, or someone who was alone), as shown.
       final mine = person == null ? null : seen[person];
       _add(
         markedStep(c, told_, mode: mode, lie: lie),
@@ -654,6 +655,7 @@ class _Walk {
         objects: test == null ? const <int>{} : _objects(c, test),
         squares: <int>{
           ?placed,
+          ?s.square,
           if ((s.technique == Technique.intersection && s.line == null) ||
               s.technique == Technique.whatIf)
             ...told_.squaresOut,
@@ -685,6 +687,8 @@ class _Walk {
           Technique.lastInLine ||
           Technique.subset ||
           Technique.liarSplit => const <int, Set<int>>{},
+          // A free square names nobody: what it takes away from the others
+          // is marked (2026-12-02).
           _ => othersGone,
         },
         technique: s.technique,

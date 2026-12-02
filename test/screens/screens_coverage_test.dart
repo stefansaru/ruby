@@ -27,6 +27,7 @@ import 'package:ruby/widgets/art.dart';
 import 'package:ruby/widgets/ui_art.dart';
 import 'package:ruby/widgets/walkthrough.dart';
 
+import '../support/doors.dart';
 import '../support/lesson_play.dart';
 
 class _Heard implements SoundPlayer {
@@ -269,6 +270,7 @@ void main() {
     RandomCases.inBackground = (Tier tier) => waiting.future;
     await tester.pumpWidget(const DetectiveSudokuApp());
     await tester.pumpAndSettle();
+    await openDoor(tester, Progress.mode.value);
     await tester.tap(find.byKey(const ValueKey<String>('random-tutorial')));
     await tester.pump();
     expect(find.text(randomMaking), findsOneWidget);

@@ -32,10 +32,11 @@ void main() {
       expect(c.check(onTable), contains('blocked'));
     });
 
-    test('GEN-003 the murderer is the one other person in the victim area', () {
-      expect(c.murdererIn(pos), 3);
+    test('GEN-003 the answer is the one other person in the silent piece '
+        'area', () {
+      expect(c.answerIn(pos), 3);
       expect(c.check(pos), isNull);
-      // Victim alone in the Hall: everyone else is elsewhere.
+      // The silent piece alone in the Hall: everyone else is elsewhere.
       final alone = <int>[
         at(c, 2, 1),
         at(c, 1, 2),
@@ -43,9 +44,9 @@ void main() {
         at(c, 4, 4),
         at(c, 5, 3),
       ];
-      expect(c.murdererIn(alone), -1);
-      expect(c.check(alone), contains('victim'));
-      // Two people with the victim: Anna joins the Hall.
+      expect(c.answerIn(alone), -1);
+      expect(c.check(alone), contains('silent piece'));
+      // Two people with the silent piece: Anna joins the Hall.
       final crowd = <int>[
         at(c, 3, 1),
         at(c, 1, 4),
@@ -53,7 +54,7 @@ void main() {
         at(c, 4, 3),
         at(c, 5, 2),
       ];
-      expect(c.murdererIn(crowd), -1);
+      expect(c.answerIn(crowd), -1);
     });
   });
 

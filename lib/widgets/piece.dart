@@ -301,7 +301,7 @@ void _paintBadge(Canvas canvas, Offset centre, double radius, Color colour) {
     ..drawLine(at - Offset(d, -d), at + Offset(d, -d), line);
 }
 
-/// The ring of the silent piece (the victim, the mouse, what is to be
+/// The ring of the silent piece (the ruby, the mouse, what is to be
 /// found): gold between two thin dark lines, so that it shows on a pale
 /// floor and on a dark one. The agent's choice of 2026-12-01, for the
 /// owner to confirm (TODO 122).

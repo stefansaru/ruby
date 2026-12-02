@@ -18,7 +18,7 @@ mixin EsStory on WordingBase, EsNames, EsCommon {
   @override
   String pieceTitle(CaseDef c, int p, Mode mode) {
     final find = findOf(c, mode);
-    if (p != c.victim || find.named) return personName(c.people[p]);
+    if (p != c.silent || find.named) return personName(c.people[p]);
     return capital(findWords(find).noun.word);
   }
 
@@ -35,44 +35,45 @@ mixin EsStory on WordingBase, EsNames, EsCommon {
     EsCast.christmas => 'un amigo',
   };
 
+  /// "**El rubí robado.** Exactamente una persona está en su zona."
+  /// (English of the owner, 2026-12-02; DRAFT, TODO 142.)
   @override
-  String victimLine(CaseDef c, Mode mode) {
-    final find = findOf(c, mode);
-    if (find.key == 'victim') {
-      return '**La víctima.** Estaba a solas con el asesino.';
-    }
-    final f = findWords(find);
+  String silentLine(CaseDef c, Mode mode) {
+    final f = findWords(findOf(c, mode));
     return '**${capital(f.noun.el)} ${f.noun.word} ${f.what}.** '
         'Exactamente ${oneOfThem(castOf(c, mode))} está en su '
         "${term('area', 'zona')}.";
   }
 
+  /// "**Anna** era la única persona con el rubí en la Biblioteca. Anna se
+  /// llevó el rubí." (English of the owner, 2026-12-02; DRAFT, TODO 142.)
   @override
   String solvedLine(CaseDef c, List<int> pos, Mode mode) {
-    final who = c.people[c.murdererIn(pos)];
-    final culprit = personName(who);
-    final victim = personName(c.people[c.victim]);
-    final where = inArea(c, c.cells[pos[c.victim]].area);
+    final who = c.people[c.answerIn(pos)];
+    final taker = personName(who);
+    final silent = personName(c.people[c.silent]);
+    final where = inArea(c, c.cells[pos[c.silent]].area);
     final find = findOf(c, mode);
-    if (find.key == 'victim') {
-      return '**$culprit** estaba a solas con $victim $where. $culprit es '
-          '${who.gender == Gender.female ? 'la asesina' : 'el asesino'}.';
-    }
+    final female = who.gender == Gender.female;
+    final only = switch (castOf(c, mode)) {
+      EsCast.people => 'la única persona',
+      EsCast.cats => female ? 'la única gata' : 'el único gato',
+      EsCast.christmas => female ? 'la única amiga' : 'el único amigo',
+    };
     final f = findWords(find);
-    final with_ = find.named ? victim : f.noun.withEl;
-    return '**$culprit** estaba a solas con $with_ $where. '
-        '$culprit ${f.didIt}.';
+    final with_ = find.named ? silent : f.noun.withEl;
+    return '**$taker** era $only con $with_ $where. $taker ${f.didIt}.';
   }
 
   @override
   List<String> howToPlay(Mode mode) {
     final (who, last) = switch (mode) {
+      // The owner's English of 2026-12-02 (DRAFT, TODO 142).
       Mode.detective => (
         'sospechoso',
-        'No se dice nada de la **víctima**, ni de lo que se robó o se '
-            'escondió: está en la casilla que queda. La única persona que '
-            'está en la misma zona que la víctima es **el asesino**; quien '
-            'está con un objeto **se lo llevó** o **lo escondió**.',
+        'No se dice nada de **lo que se robó**: está en la casilla que '
+            'queda. La única persona que está en su misma zona es **el '
+            'ladrón**: se lo llevó.',
       ),
       Mode.cat => (
         'gato',
@@ -192,8 +193,9 @@ mixin EsHints on WordingBase, EsNames, EsCommon, EsStory {
   String hintTakeOff(CaseDef c, int person, Mode mode) {
     final who = c.people[person];
     final find = findOf(c, mode);
-    final thing = who.isVictim && !find.named;
-    final fem = thing ? findWords(find).noun.fem : who.gender == Gender.female;
+    final thing = who.isSilent && !find.named;
+    final noun = findWords(find).noun;
+    final fem = thing ? noun.fem : who.gender == Gender.female;
     return 'Quita ${piece(c, person, mode, a: true)} de esta casilla y '
         'colóca${fem ? 'la' : 'lo'} en otra.';
   }
@@ -202,15 +204,10 @@ mixin EsHints on WordingBase, EsNames, EsCommon, EsStory {
   /// or who said the statement and the statement itself.
   String because(CaseDef c, int? index, Mode mode, int? lie) {
     if (index == null) return '';
-    if (index == victimRule) {
+    if (index == silentRule) {
       final find = findOf(c, mode);
-      // "La zona de la víctima", not "esa zona": said also when the area
-      // is not yet one the grid can light (2026-12-02, TODO 186).
-      if (find.key == 'victim') {
-        return 'La víctima estaba a solas con el asesino, así que en la '
-            "${term('area', 'zona')} de la víctima hay exactamente **dos** "
-            'personas.';
-      }
+      // "La zona del rubí", not "esa zona": said also when the area is
+      // not yet one the grid can light (2026-12-02, TODO 186).
       final f = findWords(find);
       final zone = "la ${term('area', 'zona')} ${f.noun.withDel}";
       if (find.named) {
@@ -265,6 +262,20 @@ mixin EsHints on WordingBase, EsNames, EsCommon, EsStory {
             : '**columna ${index + 1}**';
         return 'En la $line$where tiene que haber alguien, y ya solo '
             '${named(s.person)} puede estar ahí.';
+      case Technique.oneFreeSquare:
+        // Agent draft (2026-12-02), not read by a native speaker.
+        final (grid, isRow, index) = s.line!;
+        final where = two ? ' del tablero ${gridName(c, grid)}' : '';
+        final cell = c.cells[s.square!];
+        final line = isRow
+            ? '**fila ${index + 1}**'
+            : '**columna ${index + 1}**';
+        final across = isRow
+            ? '**columna ${cell.col + 1}**'
+            : '**fila ${cell.row + 1}**';
+        return 'En la $line$where solo queda una casilla libre, así que '
+            'alguien está en la **${square(c, s.square!)}**, y nadie más '
+            'puede estar en la $across${two ? ' de ese tablero' : ''}.';
       case Technique.intersection:
         // 2026-12-01 (problem 26): the line, or the squares, named.
         final one = s.line;
@@ -356,9 +367,9 @@ mixin EsHints on WordingBase, EsNames, EsCommon, EsStory {
         return '$who no tendrían filas o columnas suficientes para todos';
       case DeadEndKind.count:
         final i = dead.clue;
-        if (i == null || i == victimRule) {
+        if (i == null || i == silentRule) {
           return 'lo que dice la tarjeta '
-              '${piece(c, c.victim, mode, de: true)} no podría ser cierto';
+              '${piece(c, c.silent, mode, de: true)} no podría ser cierto';
         }
         if (i == noTouchRule) return 'habría dos en casillas vecinas';
         final speaker = c.clues[i].subject;

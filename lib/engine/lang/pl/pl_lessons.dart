@@ -8,7 +8,7 @@
 /// here says "był" or "była" of a placeholder by hand: `{A:byl}` gives the
 /// verb in the gender of whoever A is, `{A:gen}` the name in the genitive
 /// ("karta Anny"), `{V:byl}` agrees with the noun of the silent one
-/// ("ofiara była", "prezent był"), `{one:jeden} {one}` is "jedna osoba" or
+/// ("rubin był", "myszka była"), `{one:jeden} {one}` is "jedna osoba" or
 /// "jeden kot". The forms are listed in pl_ui.dart (`plAgree`,
 /// `lessonWord`).
 // dart format off
@@ -61,10 +61,8 @@ const Map<String, String> plLessons = <String, String>{
       'Postaw {C:acc}',
   '{C} was in the Hall, in column 3. The Hall has one square in column 3.':
       '{C} {C:byl} w holu, w kolumnie 3. Hol ma jedno pole w kolumnie 3.',
-  'The silent one':
-      'Bez zeznania',
-  '{TheV} has no statement. Place everyone else first: {V} takes the square that is left.':
-      '{TheV} nie ma zeznania. Najpierw postaw wszystkich innych: {V} zajmie pole, które zostanie.',
+  'Nobody says where {V} was. Place everyone else first: {V} takes the square that is left.':
+      'Nikt nie mówi, gdzie {V:byl} {V}. Najpierw postaw wszystkich innych: {V} zajmie pole, które zostanie.',
   'The last square':
       'Ostatnie pole',
   'One row and one column are still free. They meet on one square.':
@@ -135,7 +133,7 @@ const Map<String, String> plLessons = <String, String>{
   'Your turn':
       'Twoja kolej',
   'Solve this case on your own. {TheV} goes last, on the square that is left.':
-      'Rozwiąż tę sprawę samodzielnie. {TheV} idzie na końcu, na pole, które zostanie.',
+      'Rozwiąż tę sprawę samodzielnie. {TheV:acc} postaw na końcu, na polu, które zostanie.',
   // ---- lesson-03 ----
   'On and Beside':
       'Na i obok',
@@ -194,8 +192,8 @@ const Map<String, String> plLessons = <String, String>{
       'Dotknij pola {sq:E3}.',
   'A row with one free square':
       'Rząd z jednym wolnym polem',
-  'Trees block row 1 except for one square. Every row holds someone, so someone is on that square, whoever it is.':
-      'Drzewa blokują cały rząd 1 poza jednym polem. W każdym rzędzie ktoś jest, więc ktoś jest na tym polu, kimkolwiek jest.',
+  'Trees and cows block row 1 except for one square. Every row holds someone, so someone is on that square, whoever it is.':
+      'Drzewa i krowy blokują cały rząd 1 poza jednym polem. W każdym rzędzie ktoś jest, więc ktoś jest na tym polu, kimkolwiek jest.',
   'Who is it?':
       'Kto to?',
   'Whoever is in row 1 is the one {one} of column 3. {C} was in column 3. So it is {C}.':
@@ -239,28 +237,28 @@ const Map<String, String> plLessons = <String, String>{
       'Przed drzwiami',
   'A door sits on the wall between two squares. Both are in front of it.':
       'Drzwi są w ścianie między dwoma polami. Oba te pola są przed drzwiami.',
-  '{B} was in front of a door, and in the Hall.':
-      '{B} {B:byl} przed drzwiami i w holu.',
+  'The edge':
+      'Krawędź',
+  'On the **edge** means at least one side of the square lies on the outline of the [[grid|grid]].':
+      'Na **krawędzi** znaczy: co najmniej jeden bok pola leży na obrysie [[grid|planszy]].',
+  '{B} was in front of a door, and on the edge. Only one of the two squares is.':
+      '{B} {B:byl} przed drzwiami i na krawędzi. Na krawędzi leży tylko jedno z tych dwóch pól.',
   'Corners of the grid':
       'Rogi planszy',
   'A **corner** has the outline of the [[grid|grid]] above or below it, and also left or right. The missing square makes two more, beside it.':
       '**Róg** ma obrys [[grid|planszy]] nad sobą albo pod sobą, a do tego z lewej albo z prawej strony. Brakujące pole tworzy dwa dodatkowe rogi, tuż przy sobie.',
   '{A} was in a corner. Columns 1 and 5 are taken. One corner is left.':
       '{A} {A:byl} w rogu. Kolumny 1 i 5 są zajęte. Został jeden róg.',
-  'The edge':
-      'Krawędź',
-  'On the **edge** means at least one side of the square lies on the outline of the [[grid|grid]].':
-      'Na **krawędzi** znaczy: co najmniej jeden bok pola leży na obrysie [[grid|planszy]].',
   'Corners of an area':
       'Rogi obszaru',
   'A corner of an [[area|area]] has a wall above or below, and a wall left or right. A wall is the outline or the border between two areas.':
       'Róg [[area|obszaru]] ma ścianę nad sobą albo pod sobą i ścianę z lewej albo z prawej strony. Ściana to obrys planszy albo granica między dwoma obszarami.',
   'Place {D}':
       'Postaw {D:acc}',
-  '{D} was in a corner of the Garden, on the edge. That makes three squares, and two of them are in column 5, which is taken.':
-      '{D} {D:byl} w rogu ogrodu, na krawędzi. To trzy pola, a dwa z nich są w kolumnie 5, która jest zajęta.',
-  'Row 3 and column 2 are left.':
-      'Zostały rząd 3 i kolumna 2.',
+  '{D} was in a corner of the Garden. Rows 4 and 5 and columns 2 and 3 are left. The Garden has two squares there, and one is a corner.':
+      '{D} {D:byl} w rogu ogrodu. Zostały rzędy 4 i 5 oraz kolumny 2 i 3. Ogród ma tam dwa pola, a jedno z nich to róg.',
+  'Row 4 and column 2 are left.':
+      'Zostały rząd 4 i kolumna 2.',
   // ---- lesson-06 ----
   'Above, Below, Left, Right':
       'Wyżej, niżej, na lewo, na prawo',
@@ -310,6 +308,8 @@ const Map<String, String> plLessons = <String, String>{
       'Dwie kolumny na lewo od {A:gen}, w rzędzie 4.',
   'Right of {A}, in row 5: column 4 or 5, and column 5 is taken.':
       'Na prawo od {A:gen}, w rzędzie 5: kolumna 4 albo 5, a kolumna 5 jest zajęta.',
+  'Row 3 and column 2 are left.':
+      'Zostały rząd 3 i kolumna 2.',
   // ---- lesson-07 ----
   'Not, Or, Only':
       'Nie, albo, tylko',
@@ -317,8 +317,8 @@ const Map<String, String> plLessons = <String, String>{
       'Nie, albo-albo, „tylko” i obiekt w tym samym rzędzie',
   'The only one':
       'Tylko on, tylko ona',
-  '{B} was the **only** {one} on a chair. That is true of {B} and false of everybody else, {V} included.':
-      '**Tylko** {B} {B:byl} na krześle. To prawda o {B:loc}, a o wszystkich innych nieprawda, także o {V:loc}.',
+  '{B} was the **only** {one} on a chair, and {V} was not on one either. That is true of {B} and false of everybody else.':
+      '{B} {B:byl} **{one:jedynym}** {one:ins} na krześle, a {V} też nie {V:byl} na żadnym. To prawda o {B:loc}, a o wszystkich innych nieprawda.',
   '{B} was **not** in the Garden. That rules out the chair in the Garden.':
       '{B} **nie** {B:byl} w ogrodzie. Krzesło w ogrodzie więc odpada.',
   'In the same row':
@@ -346,10 +346,10 @@ const Map<String, String> plLessons = <String, String>{
   // ---- lesson-08 ----
   'Company':
       'Towarzystwo',
-  'Alone, alone with, exactly one other, and how the silent one counts':
-      'Sam, sam z kimś, dokładnie 1 inny i jak liczy się ten, kto nie ma zeznania',
-  'These statements count who shared an [[area|area]]. Everyone counts, {V} too.':
-      'Te zeznania liczą, kto był razem w jednym [[area|obszarze]]. Liczy się każdy, {V} też.',
+  'Alone, alone with, exactly one other, more in one area, and how the silent one counts':
+      'Sam, sam z kimś, dokładnie 1 inny, więcej w jednym obszarze i jak liczy się ten, kto nie ma zeznania',
+  'These statements count who shared an [[area|area]]. {TheV} counts too, and the statement says so.':
+      'Te zeznania liczą, kto był razem w jednym [[area|obszarze]]. {TheV} też się liczy, a zeznanie mówi to wprost.',
   'Alone':
       'Sam',
   '**Alone**: nobody else was in that [[area|area]], not even {V}.':
@@ -360,10 +360,8 @@ const Map<String, String> plLessons = <String, String>{
       '**{B:Sam} z** {C:ins}: w tym [[area|obszarze]] nie było nikogo oprócz nich.',
   'Exactly 1 other':
       'Dokładnie 1 {one:inny} {one}',
-  '**Exactly 1 other**: count everyone in the [[area|area]] except the one speaking.':
-      '**Dokładnie 1 {one:inny} {one}**: policz wszystkich w [[area|obszarze]] oprócz tego, kto mówi.',
-  '{D} gives a row and a column. They meet on one square.':
-      '{D} podaje rząd i kolumnę. Przecinają się na jednym polu.',
+  '**Exactly 1 other**: count everyone in the [[area|area]] except the one speaking, {V} included.':
+      '**Dokładnie 1 {one:inny} {one}**: policz wszystkich w [[area|obszarze]] oprócz tego, kto mówi, także {V:acc}.',
   '{B} and {C} share an area':
       '{B} i {C} są w jednym obszarze',
   "{B} is in column 3 and {C} in column 1, in one [[area|area]], in different rows, and row 3 is {D}'s. Only the Pool fits, on these two squares.":
@@ -372,12 +370,22 @@ const Map<String, String> plLessons = <String, String>{
       'Kolumna 3 w basenie.',
   "Column 1 of the Pool, not in {B}'s row.":
       'Kolumna 1 w basenie, ale nie w rzędzie {B:gen}.',
-  '{A} was alone, in row 5':
-      '{A} {A:byl} {A:sam}, w rzędzie 5',
-  'Columns 1, 3 and 4 are taken. Column 5 is in the Terrace there, where {D} is: not alone. That leaves column 2.':
-      'Kolumny 1, 3 i 4 są zajęte. Kolumna 5 jest tam na tarasie, gdzie jest {D}, a {A} {A:byl} {A:sam}. Zostaje kolumna 2.',
-  'Tap {sq:B5}.':
-      'Dotknij pola {sq:B5}.',
+  "{D}'s one other":
+      'Kto był z {D:ins}',
+  '{B} and {C} were alone together, and {A} was alone. So the one other with {D} is {V}, in row 4 or row 5.':
+      '{B} {B:byl} {B:sam} z {C:ins}, a {A} {A:byl} {A:sam}. Czyli z {D:ins} {V:byl} {V}, w rzędzie 4 albo 5.',
+  'Where {D} was':
+      'Gdzie {D:byl} {D}',
+  '{D} was in row 3. From the Lobby or the Restaurant, no free square of rows 4 and 5 is in the same [[area|area]]. From the Terrace, there is.':
+      '{D} {D:byl} w rzędzie 3. Z holu ani z restauracji żadne wolne pole rzędów 4 i 5 nie leży w tym samym [[area|obszarze]]. Z tarasu tak.',
+  'Tap the square in the Terrace.':
+      'Dotknij pola na tarasie.',
+  'More in one area':
+      'Więcej w jednym obszarze',
+  'Counting {V}, **more** were in the Garden than in the Lobby. So someone was in the Garden. {TheV} is with {D}, so it is {A}.':
+      'Licząc {V:acc}, w ogrodzie było **więcej** niż w holu. Ktoś więc był w ogrodzie. {TheV} {V:byl} z {D:ins}, więc to {A}.',
+  'In the Garden, columns 1, 3 and 4 are taken.':
+      'W ogrodzie kolumny 1, 3 i 4 są zajęte.',
   'Row 4 and column 5 are left.':
       'Zostały rząd 4 i kolumna 5.',
   '{TheV} shares an [[area|area]] with exactly one {one}. So {V} is never in the area of someone who was alone, or alone with somebody else.':
@@ -395,48 +403,30 @@ const Map<String, String> plLessons = <String, String>{
       'Zeznania o wszystkich',
   'The statements above the cards belong to nobody. They are true of the whole case.':
       'Zeznania nad kartami nie należą do nikogo. Są prawdą o całej sprawie.',
+  'Everyone with glasses':
+      'Każdy w okularach',
+  'Only {B} wears glasses, so {B} was on a chair. {B} was in the Bar, and the Bar has one chair.':
+      'Tylko {B} nosi okulary, więc {B} {B:byl} na krześle. {B} {B:byl} w barze, a w barze jest jedno krzesło.',
+  'Tap the chair in the Bar.':
+      'Dotknij krzesła w barze.',
   'Everyone with a hat':
       'Każdy w kapeluszu',
-  '{A} and {D} wear hats, so both were on the edge. {D} was in column 4: at its top or at its bottom.':
-      '{A} i {D} noszą kapelusze, więc {A} jest na krawędzi i {D} też. {D} {D:byl} w kolumnie 4: na jej górze albo na jej dole.',
-  '{B} is in column 5':
-      '{B} jest w kolumnie 5',
-  '{B} was in the Bar. Column 4 belongs to {D}, so {B} is in column 5.':
-      '{B} {B:byl} w barze. Kolumna 4 należy do {D:gen}, więc {B} jest w kolumnie 5.',
-  '{A}':
-      '{A}',
-  "{A} was in a corner, and column 5 is {B}'s. That leaves the corners of column 1.":
-      '{A} {A:byl} w rogu, a kolumna 5 należy do {B:gen}. Zostają rogi w kolumnie 1.',
-  'Column 2':
-      'Kolumna 2',
-  'Columns 1, 3, 4 and 5 each have their {one}. So {V} is in column 2.':
-      'Każda z kolumn 1, 3, 4 i 5 ma już kogoś. Czyli {V} jest w kolumnie 2.',
+  "{A} and {D} wear hats, so both were on the edge. {A} was in a corner too, and column 5 is {B}'s. Two corners are left.":
+      '{A} i {D} noszą kapelusze, więc {A} jest na krawędzi i {D} też. {A} {A:byl} do tego w rogu, a kolumna 5 należy do {B:gen}. Zostają dwa rogi.',
+  '{D} was in row 5, so the bottom corner is out.':
+      '{D} {D:byl} w rzędzie 5, więc dolny róg odpada.',
   'Two on a chair':
       'Dwa zajęte krzesła',
-  'Exactly **2** {ones} were on a chair. {A} and {D} cannot reach one. Three chairs are left, in the Lobby, the Bar and the Garden; exactly two of them were used.':
-      'Dokładnie **2** {ones} były na krześle. {A} i {D} nie mogą być na żadnym. Zostają trzy krzesła: w holu, w barze i w ogrodzie; dokładnie dwa z nich były zajęte.',
-  'Suppose {V} is on the Lobby chair':
-      'Załóżmy, że {V} jest na krześle w holu',
-  "Then one {one} shares the Lobby with {V}. Not {A}: {A}'s statement allows no other {man} with {A}, and {V} is a {man}. So it would be {C}.":
-      'Wtedy {one:jeden} {one} jest w holu razem z {V:ins}. Nie {A}: zeznanie {A:gen} nie dopuszcza z {A:ins} żadnego innego {one:mangen}, a {V} to {one:man}. Czyli {C:bylby} to {C}.',
-  'That cannot be':
-      'Tak nie może być',
-  "Then {C} is in the Lobby, not on the Garden chair, and {B} cannot be on the Bar chair, in {V}'s row. One chair in use, not two. So {V} is not on that chair.":
-      'Wtedy {C} jest w holu, a nie na krześle w ogrodzie, a {B} nie może być na krześle w barze, bo to rząd {V:gen}. Zajęte byłoby jedno krzesło, a nie dwa. Czyli {V} nie jest na tym krześle.',
-  'So the other two chairs are both used.':
-      'Czyli dwa pozostałe krzesła są zajęte.',
-  'The chair in the Garden.':
-      'Krzesło w ogrodzie.',
+  "Exactly **2** were on a chair, {V} counted too. {B} is on one. The Lobby chair is in {B}'s row, so someone was on the Garden chair.":
+      'Zajęte były dokładnie **2** krzesła, licząc też {V:acc}. {B} jest na jednym. Krzesło w holu jest w rzędzie {B:gen}, więc krzesło w ogrodzie było zajęte.',
+  "The Garden chair is in column 3, and column 3 is {C}'s.":
+      'Krzesło w ogrodzie jest w kolumnie 3, a kolumna 3 należy do {C:gen}.',
   'Exactly 1 other {man}':
       'Dokładnie 1 inny {one:man}',
-  '{Men} count, {V} too. {D} is never in the Garden, so the {man} with {C} is {V}. An [[area|area]] with {V} holds two, so {A} is not there.':
-      '{Ones:men} się liczą, {V} też. {D} nigdy nie jest w ogrodzie, więc {one:man} razem z {C:ins} to {V}. W [[area|obszarze]] z {V:ins} są tylko dwa pionki, więc {A:gen} tam nie ma.',
-  'Not the bottom corner, which is in the Garden.':
-      'Nie dolny róg, bo on jest w ogrodzie.',
-  "The top of column 4 is in {A}'s row.":
-      'Góra kolumny 4 jest w rzędzie {A:gen}.',
-  'Column 2, and row 3 is the row left.':
-      'Kolumna 2, a jedyny wolny rząd to rząd 3.',
+  '{TheV} never counts in a statement about {men} or {women}. {B} is in the Bar, so the {man} with {C} in the Garden is {D}.':
+      'Gdy w zeznaniu liczą się tylko {ones:men} albo tylko {ones:women}, {V} nigdy się nie liczy. {B} jest w barze, więc {one:man} z {C:ins} w ogrodzie to {D}.',
+  "Row 5 of the Garden, and column 1 is {A}'s.":
+      'Rząd 5 w ogrodzie, a kolumna 1 należy do {A:gen}.',
   // ---- lesson-10 ----
   'Two Grids':
       'Dwie plansze',
@@ -444,39 +434,39 @@ const Map<String, String> plLessons = <String, String>{
       'Dwie plansze, ta sama plansza, to samo miejsce na innej planszy',
   'Two grids':
       'Dwie plansze',
-  'This case has [[twogrids|two grids]]. One {one} per row and column holds **inside each grid**. A row of the Cabin has nothing to do with a row of the Yard.':
-      'Ta sprawa ma [[twogrids|dwie plansze]]. Zasada „{one:jeden} {one} w rzędzie i w kolumnie” działa **na każdej planszy osobno**. Rząd planszy Chata nie ma nic wspólnego z rzędem planszy Podwórko.',
+  'This case has [[twogrids|two grids]]. One {one} per row and column holds **inside each grid**. A row Downstairs has nothing to do with a row Upstairs.':
+      'Ta sprawa ma [[twogrids|dwie plansze]]. Zasada „{one:jeden} {one} w rzędzie i w kolumnie” działa **na każdej planszy osobno**. Rząd na parterze nie ma nic wspólnego z rzędem na piętrze.',
   'Its own numbers':
       'Własne numery',
   'Each [[grid|grid]] has its own rows and columns, numbered from 1, so a statement says which grid it means. Anyone can be on either grid.':
       'Każda [[grid|plansza]] ma własne rzędy i kolumny, numerowane od 1, więc zeznanie mówi, o którą planszę chodzi. Każdy może być na dowolnej z nich.',
   '{A} was in the Kitchen, in a corner of the [[grid|grid]]. The Kitchen has one.':
       '{A} {A:byl} w kuchni, w rogu [[grid|planszy]]. Kuchnia ma jeden taki róg.',
-  "{B} was on the bed, in column 3 of the Cabin: row 1 or row 2. Row 1 there is {A}'s.":
-      '{B} {B:byl} na łóżku, w kolumnie 3 planszy Chata: w rzędzie 1 albo 2. Rząd 1 należy tam do {A:gen}.',
+  "{B} was on the sofa, in column 3 Downstairs: row 1 or row 2. Row 1 there is {A}'s.":
+      '{B} {B:byl} na kanapie, w kolumnie 3 na parterze: w rzędzie 1 albo 2. Rząd 1 należy tam do {A:gen}.',
   'Same position':
       'To samo miejsce',
   '**Same position**, on [[twogrids|another grid]]: the same row and the same column. {B} is on {sq:1:C2}, so {D} is on {sq:2:C2}.':
       '**To samo miejsce**, ale na [[twogrids|innej planszy]]: ten sam rząd i ta sama kolumna. {B} jest na polu {sq:1:C2}, więc {D} jest na polu {sq:2:C2}.',
   'Tap {sq:2:C2}.':
       'Dotknij pola {sq:2:C2}.',
-  '{C} was on the [[twogrids|same grid]] as {A}, in row 3. Columns 1 and 3 of the Cabin are taken.':
-      '{C} {C:byl} na [[twogrids|tej samej planszy]] co {A}, w rzędzie 3. Kolumny 1 i 3 planszy Chata są zajęte.',
+  '{C} was on the [[twogrids|same grid]] as {A}, in row 3. Columns 1 and 3 Downstairs are taken.':
+      '{C} {C:byl} na [[twogrids|tej samej planszy]] co {A}, w rzędzie 3. Kolumny 1 i 3 na parterze są zajęte.',
   'Place {E}':
       'Postaw {E:acc}',
-  "{E} was on the Yard [[grid|grid]], in column 2. Row 2 is {D}'s and a tree blocks row 3.":
-      '{E} {E:byl} na [[grid|planszy]] Podwórko, w kolumnie 2. Rząd 2 należy do {D:gen}, a rząd 3 blokuje drzewo.',
-  'The Cabin is full: three rows, three {ones}. In the Yard, row 3 and column 1 are left.':
-      'Plansza Chata jest pełna: trzy rzędy, trzy {ones}. Na planszy Podwórko zostały rząd 3 i kolumna 1.',
+  "{E} was on the Upstairs [[grid|grid]], in column 2. Row 2 is {D}'s and a plant blocks row 3.":
+      '{E} {E:byl} na [[grid|planszy]] Piętro, w kolumnie 2. Rząd 2 należy do {D:gen}, a rząd 3 blokuje roślina.',
+  'Downstairs is full: three rows, three {ones}. Upstairs, row 3 and column 1 are left.':
+      'Parter jest pełny: trzy rzędy, trzy {ones}. Na piętrze zostały rząd 3 i kolumna 1.',
   'Another area':
       'Inny obszar',
-  'The Yard has two [[area|areas]]. {D} was in the Shed, so only {E} was with {V} in the Garden.':
-      'Podwórko ma dwa [[area|obszary]]. {D} {D:byl} w szopie, więc tylko {E} {E:byl} z {V:ins} w ogrodzie.',
+  'Upstairs has two [[area|areas]]. {D} was in the Bedroom, so only {E} was with {V} in the Hall.':
+      'Piętro ma dwa [[area|obszary]]. {D} {D:byl} w sypialni, więc tylko {E} {E:byl} z {V:ins} w holu.',
   // ---- lesson-11 ----
   'Looking and Steps':
       'Patrzenie i kroki',
-  'Seeing an object, steps apart, an object on two sides, more in one area':
-      'Widzenie obiektu, odległość w krokach, obiekt z dwóch stron, więcej w jednym obszarze',
+  'Seeing an object, steps apart, an object on two sides':
+      'Widzenie obiektu, odległość w krokach, obiekt z dwóch stron',
   '{D} was on a bench. There is one.':
       '{D} {D:byl} na ławce. Ławka jest jedna.',
   'On exactly 2 sides':
@@ -487,30 +477,28 @@ const Map<String, String> plLessons = <String, String>{
       'Dotknij pola {sq:E2}.',
   'Seeing':
       'Widzenie',
-  'To **see** a fountain: look straight up, down, left or right. The first object met is a fountain. From these four squares it is.':
-      '**Widzieć** fontannę: popatrz prosto w górę, w dół, w lewo albo w prawo. Pierwszy napotkany obiekt to fontanna. Z tych czterech pól tak właśnie jest.',
+  'To **see** a fountain: look straight up, down, left or right. The first object met is a fountain. From these two squares it is.':
+      '**Widzieć** fontannę: popatrz prosto w górę, w dół, w lewo albo w prawo. Pierwszy napotkany obiekt to fontanna. Z tych dwóch pól tak właśnie jest.',
   'What stops the view':
       'Co zasłania widok',
-  'A wall stops the view, unless it has a door or window there. Any object stops it too. {Ones} do not.':
-      'Ściana zasłania widok, chyba że właśnie tam ma drzwi albo okno. Każdy obiekt też go zasłania. {Ones} nie.',
+  'A wall stops the view, unless it has a door or window there. Any object stops it too: from these two squares, a wall or a tree is in the way. {Ones} do not.':
+      'Ściana zasłania widok, chyba że właśnie tam ma drzwi albo okno. Każdy obiekt też go zasłania: z tych dwóch pól na drodze stoi ściana albo drzewo. {Ones} nie.',
   'Where {A} was':
       'Gdzie {A:byl} {A}',
-  "The fourth, in row 2, is in {C}'s row. {B} was **above** and to the right of {A}, so {A} is not in row 1 either.":
-      'Czwarte, w rzędzie 2, jest w rzędzie {C:gen}. {B} {B:byl} **wyżej** i na prawo od {A:gen}, więc {A} nie jest też w rzędzie 1.',
+  '{B} was in a column to the **left** of {A}. Nothing is left of column 1, so {A} is in column 3.':
+      '{B} {B:byl} w kolumnie **na lewo** od {A:gen}. Na lewo od kolumny 1 nic nie ma, więc {A} jest w kolumnie 3.',
   'Tap {sq:B3}.':
       'Dotknij pola {sq:B3}.',
   'Steps':
       'Kroki',
-  '**3 steps**: rows apart plus columns apart make 3. Above and to the right of {A}, that makes two squares.':
-      '**3 kroki**: rzędy plus kolumny między polami dają razem 3. Wyżej i na prawo od {A:gen} to dwa pola.',
-  "The one in row 2 is in {C}'s row.":
-      'To w rzędzie 2 jest w rzędzie {C:gen}.',
+  '**3 steps**: rows apart plus columns apart make 3. Of the squares left for {B}, left of {A}, only one is 3 steps away.':
+      '**3 kroki**: rzędy plus kolumny między polami dają razem 3. Z pól, które zostały dla {B:gen} na lewo od {A:gen}, tylko jedno leży 3 kroki dalej.',
   'Row 5 and column 1 are left.':
       'Zostały rząd 5 i kolumna 1.',
-  'More in one area':
-      'Więcej w jednym obszarze',
-  'The statement about everyone checks out: 2 in the Park, 1 in the Square. Such a statement can also be the one that decides.':
-      'Zeznanie o wszystkich się zgadza: 2 w parku, 1 na placu. Takie zeznanie też może rozstrzygać.',
+  'Steps are never diagonal':
+      'Kroki nigdy nie idą na ukos',
+  'One square up and one to the right is 2 steps, not 1. Count the rows apart, then the columns apart, and add them.':
+      'Jedno pole w górę i jedno w prawo to 2 kroki, nie 1. Policz rzędy między polami, potem kolumny, i dodaj je.',
   // ---- lesson-12 ----
   'No Touching':
       'Bez sąsiadów',
@@ -578,34 +566,34 @@ const Map<String, String> plLessons = <String, String>{
       'Dwa pionki, które wypełniają dwie kolumny, i rząd, do którego sięga tylko jeden',
   'Chairs and rugs':
       'Krzesła i dywany',
-  '{A} was on a chair and {B} on a rug. There are two of each, and all four are in columns 1 and 2.':
-      '{A} {A:byl} na krześle, a {B} na dywanie. Są dwa krzesła i dwa dywany, a wszystkie cztery stoją w kolumnach 1 i 2.',
+  '{A} was on a chair and {B} on a rug. All three chairs and both rugs are in columns 1 and 2.':
+      '{A} {A:byl} na krześle, a {B} na dywanie. Wszystkie trzy krzesła i oba dywany stoją w kolumnach 1 i 2.',
   'Two {ones}, two columns':
       'Dwa pionki, dwie kolumny',
   'Whichever squares they take, {A} and {B} fill columns 1 and 2 between them, one each. Nobody else can be in those two columns.':
       'Jakiekolwiek pola zajmą, {A} i {B} wypełnią razem kolumny 1 i 2, każde po jednej. Nikt inny nie może być w tych dwóch kolumnach.',
   'Only one can reach row 4':
       'Do rzędu 4 sięga tylko jeden pionek',
-  'Every row holds someone. In row 4, trees and a table leave two squares, both in columns 1 and 2. So it is {A} or {B}, and {B} has no rug there. It is {A}.':
-      'W każdym rzędzie ktoś jest. W rzędzie 4 drzewa i stół zostawiają dwa pola, oba w kolumnach 1 i 2. Czyli to {A} albo {B}, a {B} nie ma tam dywanu. To {A}.',
+  'Every row holds someone. In row 4, a plant and two trees leave two squares, both in columns 1 and 2. So it is {A} or {B}, and {B} has no rug there. It is {A}.':
+      'W każdym rzędzie ktoś jest. W rzędzie 4 roślina i dwa drzewa zostawiają dwa pola, oba w kolumnach 1 i 2. Czyli to {A} albo {B}, a {B} nie ma tam dywanu. To {A}.',
   'The chair in row 4.':
       'Krzesło w rzędzie 4.',
   "Column 2 is {A}'s now. {B} takes the rug in column 1.":
       'Kolumna 2 należy teraz do {A:gen}. {B} zajmuje dywan w kolumnie 1.',
-  'Beside a tree':
-      'Obok drzewa',
-  "{D} was beside a tree. Three squares of the Garden are beside one, and two of them are in {B}'s row.":
-      '{D} {D:byl} obok drzewa. W ogrodzie trzy pola są obok drzewa, a dwa z nich leżą w rzędzie {B:gen}.',
-  'Tap the one in row 3.':
-      'Dotknij tego w rzędzie 3.',
   'One free square':
       'Jedno wolne pole',
-  "Row 2 must hold someone too. The table, columns 1 and 2 and {D}'s column leave one square. Someone stands there, even before you know who.":
-      'W rzędzie 2 też ktoś musi być. Stół, kolumny 1 i 2 oraz kolumna {D:gen} zostawiają jedno pole. Ktoś tam stoi, nawet jeśli jeszcze nie wiesz kto.',
-  '{C} was on the edge, and the free square of row 2 is not. So it waits for {V}, and column 4 is taken. {C} has one square left in the Kitchen.':
-      '{C} {C:byl} na krawędzi planszy, a wolne pole w rzędzie 2 nie leży na krawędzi. Czeka więc na {V:acc}, a kolumna 4 jest zajęta. {C} ma w kuchni już tylko jedno pole.',
-  '{TheV} goes on the free square of row 2.':
-      '{TheV} idzie na wolne pole w rzędzie 2.',
+  'Row 2 must hold someone too. Columns 1 and 2, the table and the shelf leave one square. Someone stands there, even before you know who. So nobody else is in column 5.':
+      'W rzędzie 2 też ktoś musi być. Kolumny 1 i 2, stół i regał zostawiają jedno pole. Ktoś tam stoi, nawet jeśli jeszcze nie wiesz kto. Czyli w kolumnie 5 nie ma nikogo innego.',
+  'Beside a tree':
+      'Obok drzewa',
+  "{D} was beside a tree. Four squares of the Garden are beside one. Row 3 is {B}'s, and column 5 is out.":
+      '{D} {D:byl} obok drzewa. W ogrodzie cztery pola są obok drzewa. Rząd 3 należy do {B:gen}, a kolumna 5 odpada.',
+  'One of the four is left.':
+      'Zostało jedno z czterech.',
+  '{C} and {V} take the free square of row 2 and the last square of row 1. That one is beside the table, and {C} was not beside a table.':
+      '{C} i {V} zajmą wolne pole w rzędzie 2 i ostatnie pole w rzędzie 1. To drugie jest obok stołu, a {C} nie {C:byl} obok stołu.',
+  'Row 1 and column 3 are left.':
+      'Zostały rząd 1 i kolumna 3.',
   'Rows and columns that are full':
       'Pełne rzędy i kolumny',
   'Two {ones} who can only be in the same two columns fill them between them. So do two in two rows, or three in three. Nobody else fits there.':

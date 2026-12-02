@@ -19,12 +19,12 @@ Conventions:
 |---|---|
 | [GEN-001](GEN-001.md) | One person per row and column on each grid |
 | [GEN-002](GEN-002.md) | A person stands on floor or on an object that can hold one |
-| [GEN-003](GEN-003.md) | The murderer is the one other person in the victim's area |
+| [GEN-003](GEN-003.md) | The answer is the one other person in the silent piece's area |
 | [GEN-004](GEN-004.md) | Every clue has one meaning |
 | [GEN-005](GEN-005.md) | Words about a square mean one thing |
 | [GEN-006](GEN-006.md) | The parser is the validator |
 | [GEN-007](GEN-007.md) | A stated solution must solve the case |
-| [GEN-008](GEN-008.md) | The victim gives no statement |
+| [GEN-008](GEN-008.md) | The silent piece gives no statement |
 | [GEN-009](GEN-009.md) | Writing a parsed case gives the same text back |
 | [GEN-010](GEN-010.md) | A shipped case has exactly one solution |
 | [GEN-011](GEN-011.md) | One liar means exactly one false statement |
@@ -37,7 +37,7 @@ Conventions:
 | [GEN-018](GEN-018.md) | Gates run in a fixed order and are counted |
 | [GEN-019](GEN-019.md) | No statement can be left out |
 | [GEN-020](GEN-020.md) | Every suspect says something |
-| [GEN-021](GEN-021.md) | No statement gives the murderer away |
+| [GEN-021](GEN-021.md) | No statement gives the answer away |
 | [GEN-022](GEN-022.md) | Packs are generated source and can be rebuilt exactly |
 | [GEN-023](GEN-023.md) | The engine decides, the view draws |
 | [GEN-024](GEN-024.md) | Wording is plain and exact |
@@ -46,8 +46,8 @@ Conventions:
 | [GEN-027](GEN-027.md) | Grids need not be square |
 | [GEN-028](GEN-028.md) | Packs are well formed as a set |
 | [GEN-029](GEN-029.md) | Every object stands in an area it belongs in |
-| [GEN-030](GEN-030.md) | The victim is listed last and begins with V |
-| [GEN-031](GEN-031.md) | The victim is placed last |
+| [GEN-030](GEN-030.md) | The silent piece is listed last and has the letter V |
+| [GEN-031](GEN-031.md) | The silent piece is placed last |
 | [GEN-032](GEN-032.md) | Tutorial and easy cases need no technique beyond clue and single |
 | [GEN-033](GEN-033.md) | A title belongs to its setting |
 | [GEN-034](GEN-034.md) | No door or window unless a clue uses it |
@@ -75,3 +75,9 @@ Conventions:
 | [GEN-056](GEN-056.md) | Objects of one kind can be counted at a glance |
 | [GEN-057](GEN-057.md) | A grid's name agrees with its rooms |
 | [GEN-058](GEN-058.md) | Nothing but what belongs on ice stands on an ice floor |
+| [GEN-059](GEN-059.md) | No victim: every case is about something to find, and the find is never a person to the rules |
+| [GEN-060](GEN-060.md) | No player-facing English speaks of a crime of violence |
+| [GEN-061](GEN-061.md) | Three modes, each with its own places and its own six levels of a hundred |
+| [GEN-062](GEN-062.md) | An extra narrows its speaker's squares, never to one square |
+| [GEN-063](GEN-063.md) | No two people make the same statement |
+| [GEN-064](GEN-064.md) | A kind not drawn yet, and a room that needs one, wait outside the packs |

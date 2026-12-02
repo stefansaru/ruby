@@ -14,8 +14,17 @@ class AreaSpec {
     this.indoor = true,
     this.grid,
     this.namesGrid = false,
+    this.awaits = '',
   });
   final String name;
+
+  /// The codes of the kinds this area will list once they are drawn
+  /// (GEN-064; owner, 2026-12-02: the new kinds "must not enter packs until
+  /// their drawings exist"). Each is a kind of its place's
+  /// [SettingDef.awaited]; the generator never reads it. When a drawing
+  /// arrives its code moves to [kinds] (and its kind to
+  /// [SettingDef.kinds]), and the packs are made again.
+  final String awaits;
 
   /// In a case of two grids, the only grid this area may be on: 0 for the
   /// first of its setting's grid names, 1 for the second; null for either
@@ -231,6 +240,8 @@ const int kindsPerRoom = 2;
 /// furniture of the bank, not of the ice.
 const Set<String> onIce = <String>{
   'sledge', 'snow pile', 'ice hole', 'reeds', 'footbridge', //
+  // Awaited (GEN-064), drawn for the ice (places spec of 2026-12-02, X3).
+  'toboggan', 'snow bank', 'ice sculpture', //
 };
 
 /// Where a kind's second drawing contradicts the room, so that only its
@@ -282,6 +293,10 @@ const Set<String> landmarks = <String>{
   'volleyball net', 'diving board', 'slide', 'seesaw', //
   'car', 'tractor', 'sleigh', 'boat', 'canoe', 'lifeboat', 'rickshaw',
   'wagon', 'bus', //
+  // The places of the ruby round (2026-12-02): a town has one clock and a
+  // slope one lift; the toboggan is a vehicle and the ice sculpture the
+  // rink's one carving (awaited, GEN-064).
+  'clock', 'ski lift', 'toboggan', 'ice sculpture', //
 };
 
 class SettingDef {
@@ -293,9 +308,23 @@ class SettingDef {
     this.kinds,
     this.titles, {
     this.christmas = false,
+    this.awaited = const <KindSpec>[],
+    this.awaitedAreas = const <AreaSpec>[],
   });
   final String id;
   final String name;
+
+  /// The kinds this place will have once they are drawn (GEN-064): listed
+  /// in the rooms' [AreaSpec.awaits], with codes of their own that no kind
+  /// of [kinds] has. Never drawn into a scene, never in a pack, never named
+  /// to a player.
+  final List<KindSpec> awaited;
+
+  /// The rooms of this place that wait for a drawing (GEN-064): a room
+  /// whose every must kind is awaited (the Play Room is its cat tree), or
+  /// that has fewer than two drawn kinds. The generator draws only from
+  /// [areas]; a room moves there when its drawing arrives.
+  final List<AreaSpec> awaitedAreas;
 
   /// The names of the two grids when a case is split in two.
   final List<String> gridNames;
@@ -312,6 +341,9 @@ class SettingDef {
   final bool christmas;
 }
 
+/// The twelve places of Detective mode, in the order its packs give them
+/// turns (GEN-061). Five of them are Cats places too, as they are
+/// (`catSettings` in cats.dart).
 const List<SettingDef> settings = <SettingDef>[
   SettingDef(
     'home',

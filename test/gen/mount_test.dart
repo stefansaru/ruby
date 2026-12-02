@@ -33,7 +33,7 @@ $row4
 person A Anna f
 person B Ben m
 person C Cora f
-victim V Victor m
+silent V Victor m
 clue A is in B
 clue A is beside b
 clue B is col 4

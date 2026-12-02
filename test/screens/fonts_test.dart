@@ -22,6 +22,7 @@ import 'package:ruby/services/store.dart';
 import 'package:ruby/theme/faces.dart';
 import 'package:ruby/widgets/term_picture.dart';
 
+import '../support/doors.dart';
 import '../support/taps.dart';
 
 bool _isFlag(String text) =>
@@ -90,6 +91,7 @@ void main() {
     var seen = 0;
     await tester.pumpWidget(const DetectiveSudokuApp());
     await tester.pumpAndSettle();
+    await openDoor(tester, Progress.mode.value);
     seen += _check(tester, 'the list of lessons');
 
     // The menu, the list of languages, the glossary.

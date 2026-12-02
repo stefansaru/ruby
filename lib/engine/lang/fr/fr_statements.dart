@@ -329,7 +329,9 @@ mixin FrStatements on WordingBase, FrCommon {
     final thing = find.named ? null : findEntry(find).noun;
     // "le portefeuille", "l'étoile".
     final theThing = thing?.theWord ?? '';
-    bool isIt(int p) => thing != null && p == c.victim;
+    // A find whose noun is a plural would say "n'y étaient pas".
+    final etait = thing != null && thing.plural ? 'étaient' : 'était';
+    bool isIt(int p) => thing != null && p == c.silent;
     String named(int p) => isIt(p)
         ? '${thing!.le}**${thing.word}**'
         : '**${personName(c.people[p])}**';
@@ -415,11 +417,11 @@ mixin FrStatements on WordingBase, FrCommon {
         final only = '**${term('alone', alone)}**';
         return thing == null
             ? '$he était $only dans sa ${term('area', 'zone')}.'
-            : "$he était $only dans sa ${term('area', 'zone')} ; $theThing n'y était pas.";
+            : "$he était $only dans sa ${term('area', 'zone')} ; $theThing n'y $etait pas.";
       case AloneWith(:final List<int> others):
-        final gone = thing == null || others.contains(c.victim)
+        final gone = thing == null || others.contains(c.silent)
             ? '.'
-            : " ; $theThing n'y était pas.";
+            : " ; $theThing n'y $etait pas.";
         return '$he était **${term('alonewith', '$alone avec')}** '
             '${joined(others.map(named).toList(), 'et')} dans sa ${term('area', 'zone')}$gone';
       case Others(who: final Selector sel, :final int count):
@@ -428,7 +430,7 @@ mixin FrStatements on WordingBase, FrCommon {
           return count == 0
               ? "$he n'était avec "
                     "**${term('others', "personne d'autre")}** dans sa ${term('area', 'zone')} ; "
-                    "$theThing n'y était pas."
+                    "$theThing n'y $etait pas."
               : 'En comptant $theThing, ${he.toLowerCase()} était avec '
                     'exactement **$count** '
                     '${term('others', count == 1 ? 'autre' : 'autres')} '
@@ -455,7 +457,7 @@ mixin FrStatements on WordingBase, FrCommon {
         if (thing == null) return '$only.';
         final (CellTest inner, bool denied) = _unwrap(test);
         return '$only ; $theThing '
-            '${phrase(c, inner, neg: denied ? FrNeg.none : FrNeg.pas)}.';
+            '${phrase(c, inner, neg: denied ? FrNeg.none : FrNeg.pas, plural: thing.plural, poss: thing.plural ? 'leur' : 'sa')}.';
       case AllOthers(:final CellTest test):
         final (CellTest inner, bool denied) = _unwrap(test);
         if (denied) {

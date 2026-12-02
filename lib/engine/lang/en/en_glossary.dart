@@ -132,8 +132,12 @@ enGlossary = <String, (String, String)>{
   ),
   'others': (
     'Others in the area',
-    "Count everyone else in the speaker's area; {V} counts too. "
-        '**Exactly 1 other** means one, not two and not none.',
+    // {V} is counted only by "others" of everyone, never by he, she or a
+    // look (GEN-059; until 2026-12-02 "{V} counts too", wrong for "no
+    // other man"). Owner's approved copy, 2026-12-02.
+    "Count everyone else in the speaker's area, {V} too, but only when "
+        'the statement counts everyone: never when it counts by he or she, '
+        'or by a look. **Exactly 1 other** means one, not two and not none.',
   ),
   'only': (
     'The only one',
@@ -178,8 +182,10 @@ mixin EnGlossary on WordingBase {
   @override
   String termText(String id, Mode mode) => enGlossary[id]!.$2
       .replaceAll('{V}', switch (mode) {
-        Mode.detective => 'the victim',
-        Mode.cat => 'the mouse',
+        // Owner, 2026-12-02 ("the victim" until then; GEN-059).
+        Mode.detective => 'what was stolen',
+        // Owner, 2026-12-02 ("the mouse" until then).
+        Mode.cat => 'what was hidden',
         Mode.christmas => 'what is lost',
       })
       .replaceAll('{ones}', switch (mode) {

@@ -1189,6 +1189,30 @@ Items added after the sections above were full; numbered on from 133.
 204. [ ] **Horizontal sofas and beds along a bottom wall face the wrong way** (cat book p49,
     "The Second Whistle"): a left-right mirror cannot fix it (APP-UX-016); needs a drawing seen
     from the other side or a generator rule. **(owner)** then **(art)**/**(agent)**
+205. [ ] **Judge the three doors on a phone** (APP-UX-017; owner, 2026-12-02: "3 big
+    doors"; MT-39): the main page, each door's list in its look, the back arrow to the
+    main page, no mode in the menu, ticks per door and lessons shared. Pictures:
+    `output/shots/doors/`. **(owner)** **(device)**
+206. [ ] **A drawn door per mode, if wanted** (APP-UX-017): today each door is built from
+    the kit (card edge, bar wood with the mode's band ornaments, the mode's paper, three
+    heads). Prompt line if the owner wants drawings: "Three wide pixel-art door panels,
+    192x128, same kit as panel_card: a detective's study door with a brass magnifier
+    knocker; a cat-flap door with paw prints; a snowy wooden door with a wreath; no
+    words, no finds." **(owner)** then **(art)**
+207. [ ] **The Cats door lists the cats' own pack** when DATA ships it: one line in
+    `packsFor` (`lib/services/packs.dart`, `Mode.cat => catPacks`) and the cat
+    generator behind `RandomCases.catInBackground` (`lib/services/random_case.dart`);
+    then the cat ticks of before (copied from the everyday ones, APP-UX-017) name cases
+    the door no longer lists and can be dropped. **(agent)**
+208. [ ] **Retire `christmasTitleBar`**: since the doors (2026-12-02) every list says its
+    mode's name (`modeLabel`); the key is used by no screen. **(agent, ENGINE)**
+
+209. [ ] **Book finds**: a book uses 5 of its mode's 10 finds because `findOf` takes its turn from the case number within a chapter (1-5). Give book cases a running number, or let `gen_book` choose the find, so every book has all ten in equal turn (owner 2026-12-02 "All things in equal turn"); then remake the books. **(agent)**
+210. [ ] **Drawings still missing for the ruby round** (prompts in output/prompts/all_prompts.txt, 2026-12-02): ruby, crown, pocket watch, painting, gold coin, diamond ring, key, piggy bank, the cat finds, the necklace without its red jewel; until then a card and a map show a lettered disc. Held back from the packs until drawn: cat things, winter things (output/progress/ruby_data_2026-12-02.md). **(owner)** then **(art)**
+211. [ ] **Ruby Detective Sudoku everywhere** (2026-12-02): the app, books, store listing and reel scripts carry the name; the trademark and store check (TODO 49) still runs before any sale. **(owner)**
+212. [ ] **Open copy** (2026-12-02): store "A cosy, bloodless mystery" -> "A cosy, gentle mystery" (proposed); the Christmas book's "suspects" -> "friends"; the book running head "CAT" -> "CATS"; the store's "Many places" line names the old places. **(owner)**
+213. [ ] **Rooms below the minimum until drawn** (ruby round): Ice Rink, Skating Rink, Open Ice, both Frozen Ponds, Hay Loft, the Garages of Grandma's House and the cats' Home, the Snow Train's Engine; the Cat Cafe's Play Room and Nap Room and the Rooftops' Roofs are held back. **(art)** then **(agent)**
+214. [ ] **Full honesty run** (`RUBY_HONEST_ALL=1`, `RUBY_FREE_ALL=1`) never finished in the ruby round (stopped after 80 minutes); the samples and the campaign sweep (70,694 walks, 0 leaps) pass. Run it once on a quiet machine. **(agent)**
 
 ## Parked (do not start without an owner ruling)
 

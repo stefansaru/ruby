@@ -213,6 +213,14 @@ const Map<String, N> brObjects = <String, N>{
   'rickshaw': ('riquixá', 'm'),
   'mannequin': ('manequim', 'm'),
   'phone box': ('cabine telefônica', 'f'),
+  // 2026-12-02, the new places' objects (draft, TODO 142).
+  'barrier': ('barreira', 'f'),
+  'basket': ('cesto', 'm'),
+  'clock': ('relógio de parede', 'm'),
+  'planter': ('floreira', 'f'),
+  'ski lift': ('teleférico', 'm'),
+  'ski rack': ('suporte de esquis', 'm'),
+  'steps': ('degraus', 'mp'),
 };
 
 const Map<String, N> brOpenings = <String, N>{
@@ -460,6 +468,18 @@ const Map<String, N> brAreas = <String, N>{
   'Station': ('Estação', 'f'),
   'Restaurant': ('Restaurante', 'm'),
   'Shed': ('Galpão', 'm'),
+  // 2026-12-02, the rooms of the new places (draft, TODO 142).
+  'Alley': ('Beco', 'm'),
+  'Back Yard': ('Quintal dos Fundos', 'm'),
+  'Cafe Room': ('Salão do Café', 'm'),
+  'Carol Hall': ('Sala dos Cânticos', 'f'),
+  'Fire Escape': ('Escada de Incêndio', 'f'),
+  'Pine Forest': ('Pinhal', 'm'),
+  'Reading Nook': ('Cantinho de Leitura', 'm'),
+  'Sledge Hill': ('Ladeira dos Trenós', 'f'),
+  'Snowy Garden': ('Jardim Nevado', 'm'),
+  'Snowy Lawn': ('Gramado Nevado', 'm'),
+  'Snowy Path': ('Trilha Nevada', 'f'),
 };
 
 // ---------------------------------------------------------------------
@@ -499,6 +519,15 @@ const Map<String, N> brPlaces = <String, N>{
   'wintercity': ('Cidade de Inverno', 'f'),
   'ski': ('Pista de Esqui', 'f'),
   'frozenlake': ('Lago Congelado', 'm'),
+  // 2026-12-02, the places of the three modes (draft, TODO 142).
+  'snowtrain': ('Trem da Neve', 'm'),
+  'winterpark': ('Parque de Inverno', 'm'),
+  'school_xmas': ('Escola no Natal', 'f'),
+  'grandma': ('Casa da Vovó', 'f'),
+  'home_cat': ('Casa', 'f'),
+  'farm_cat': ('Fazenda', 'f'),
+  'catcafe': ('Café dos Gatos', 'm'),
+  'rooftops': ('Telhados', 'mp'),
 };
 
 /// The British "Ground Floor" is the Brazilian "Térreo"; the British
@@ -556,6 +585,8 @@ const Map<String, N> brGrids = <String, N>{
   'South Shore': ('Margem Sul', 'f'),
   'Cabin': ('Cabana', 'f'),
   'Yard': ('Quintal', 'm'),
+  'Street': ('Rua', 'f'),
+  'Roofs': ('Telhados', 'mp'),
 };
 
 // ---------------------------------------------------------------------
@@ -568,15 +599,30 @@ const Map<String, N> brTraits = <String, N>{
   'scarf': ('cachecol', 'm'),
 };
 
+/// What a case is about (`detectiveFinds`, `catFinds`): ten stolen things
+/// and ten cat finds since 2026-12-02 (GEN-059). Agent draft, not read by
+/// a native speaker (TODO 142).
 const Map<String, N> brFinds = <String, N>{
-  'victim': ('vítima', 'f'),
+  'ruby': ('rubi', 'm'),
   'wallet': ('carteira', 'f'),
-  'gun': ('arma', 'f'),
   'necklace': ('colar', 'm'),
+  'crown': ('coroa', 'f'),
+  'pocket_watch': ('relógio de bolso', 'm'),
+  'painting': ('quadro', 'm'),
+  'gold_coin': ('moeda de ouro', 'f'),
+  'diamond_ring': ('anel de diamante', 'm'),
+  'key': ('chave', 'f'),
+  'piggy_bank': ('cofrinho', 'm'),
   'mouse': ('ratinho', 'm'),
   'kitten': ('gatinho', 'm'),
   'fish': ('peixe', 'm'),
   'wool': ('novelo de lã', 'm'),
+  'toy_bird': ('passarinho de brinquedo', 'm'),
+  'collar_bell': ('sininho da coleira', 'm'),
+  'feather_toy': ('brinquedo de penas', 'm'),
+  'treat_bag': ('saquinho de petiscos', 'm'),
+  'sardine_tin': ('lata de sardinha', 'f'),
+  'sock': ('meia', 'f'),
 };
 
 const Map<String, N> brLost = <String, N>{
@@ -919,6 +965,18 @@ const Map<String, N> brTitleNouns = <String, N>{
   'Stocking': ('meia de Natal', 'f'),
   'Toy Train': ('trem de brinquedo', 'm'),
   'Toy Drum': ('tambor de brinquedo', 'm'),
+  // What the cats find: a Cats title names it ("The Sleepy Mouse";
+  // 2026-12-02, draft, TODO 142).
+  'Mouse': ('ratinho', 'm'),
+  'Kitten': ('gatinho', 'm'),
+  'Fish': ('peixe', 'm'),
+  'Ball of Wool': ('novelo de lã', 'm'),
+  'Toy Bird': ('passarinho de brinquedo', 'm'),
+  'Collar Bell': ('sininho da coleira', 'm'),
+  'Feather Toy': ('brinquedo de penas', 'm'),
+  'Cat Treat Bag': ('saquinho de petiscos', 'm'),
+  'Sardine Tin': ('lata de sardinha', 'f'),
+  'Sock': ('meia', 'f'),
 };
 
 // Built by functions, so not const; unmodifiable so that nothing can

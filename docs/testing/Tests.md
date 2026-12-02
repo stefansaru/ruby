@@ -482,3 +482,14 @@ real phone (MT-30), the feel of the long press (MT-32).
 | `test/services/sounds_test.dart` (changed) | Start again plays one `button`, no `menu_open`. | APP-UX-011 |
 | `test/screens/undo_test.dart`, `notes_test.dart`, `magnifier_test.dart`, `play_test.dart`, `test/support/walk.dart` (changed) | Start again without tapping "Clear". | APP-GAM-005 |
 | `test/widgets/tabs_test.dart` (changed) | `solidTabs` makes the tabs solid; `onPaper` alone does not. | APP-UX-008 |
+
+### 2026-12-02: the three doors (C3)
+
+| File | What it checks | Requirement |
+|---|---|---|
+| `test/screens/doors_test.dart` (new) | Three doors in their looks, in order; each opens its own list in its look with the Tutorial tab and its levels, back to the main page; the packs per door; no mode in the menu on the main page, a list or a case; ticks per door, lessons shared; at 360x780 and 411x914 the doors fit with their heads, pictures with RUBY_SHOTS (`output/shots/doors/`). | APP-UX-017 |
+| `test/services/progress_test.dart` (new) | Ticks per mode and shared lessons, saved and read back; extras per mode; old ticks shared out once and not again. | APP-UX-017 |
+| `test/services/ready_cases_test.dart` (changed) | Cases made ahead keyed by level and mode; the levels wanted are the door's. | APP-UX-017, APP-GAM-018 |
+| `test/support/doors.dart` (new) | `openDoor`: a test that starts the app goes through a door. Used by play, edges, menu, fonts, lesson, unlock, huge, screens coverage, ready case and the language walk. | APP-UX-017 |
+| `test/screens/play_test.dart`, `edges_test.dart`, `test/data/round3_test.dart` (changed) | The Cats door instead of the menu's cat mode; the mode not saved; ticks separate; the old saved tick behind both everyday doors. | APP-UX-017 |
+| `test/widgets/art_test.dart`, `test/screens/look_shots_test.dart` (changed) | The silent piece is a thing in Detective mode (no head, a lettered disc until drawn); the mouse keeps its head; `thingFile`. | GEN-059 |

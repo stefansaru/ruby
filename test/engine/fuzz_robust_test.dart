@@ -109,10 +109,11 @@ String _damaged(String text, Random rnd) {
             : '${lines[at].substring(0, 7)}Quux Room';
       }
     case 7:
-      // `person` and `victim` swapped on a line.
+      // `person` and `silent` swapped on a line (`victim` was the keyword
+      // of `silent` until 2026-12-02 and is still read).
       if (words.first == 'person') {
-        words[0] = 'victim';
-      } else if (words.first == 'victim') {
+        words[0] = 'silent';
+      } else if (words.first == 'silent' || words.first == 'victim') {
         words[0] = 'person';
       }
       lines[i] = words.join(' ');
@@ -246,7 +247,7 @@ void main() {
       for (final clue in <Clue>[...c.clues, ...c.extras]) {
         expect(describeClue(c, clue, mode), isNotEmpty);
       }
-      expect(describeVictim(c, mode), isA<String>());
+      expect(describeSilent(c, mode), isA<String>());
       describeRules(c, mode);
       dropTestWordings();
       // The honest check reports, and never throws.

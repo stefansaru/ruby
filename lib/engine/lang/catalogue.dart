@@ -61,7 +61,7 @@ person B Ben m glasses
 person C Cora f
 person D Dan m hat,glasses
 person E Eva f
-victim V Vera f''';
+silent V Vera f''';
 
 const String _christmasPeople = '''
 person S Santa m
@@ -69,7 +69,7 @@ person M Mrs_Claus f glasses
 person F Frosty m scarf
 person J Juniper f
 person T Tinsel m
-victim ? Star m''';
+silent ? Star m''';
 
 const String _kinds = '''
 kind c sit chair
@@ -110,7 +110,7 @@ CaseDef _case(String id, {required bool two, String? lost}) => parseCase(
 );
 
 /// The catalogue's case about find number [turn] of its story (0 is the
-/// victim or the mouse), with [two] grids or one; at Christmas, about
+/// ruby or the mouse), with [two] grids or one; at Christmas, about
 /// [lost].
 CaseDef catalogueCase({int turn = 0, bool two = true, String? lost}) =>
     _case('catalogue-${turn + 1}', two: two, lost: lost);
@@ -227,7 +227,7 @@ String formOf(CaseDef c, Clue clue) {
       :final int? a,
       :final int? b,
     ):
-      if (other == c.victim) parts.add('of the silent one');
+      if (other == c.silent) parts.add('of the silent one');
       if (kind == RelKind.direction) {
         parts.add(
           '${a == -1
@@ -254,7 +254,7 @@ String formOf(CaseDef c, Clue clue) {
       if (kind == RelKind.distance) parts.add(_countClass(a!));
     case AloneWith(:final List<int> others):
       parts.add('${others.length}');
-      if (others.contains(c.victim)) parts.add('with the silent one');
+      if (others.contains(c.silent)) parts.add('with the silent one');
     case Others(:final int count):
       parts.add(_countClass(count));
     case Negated(:final Clue inner):
@@ -302,7 +302,7 @@ List<CellTest> catalogueTests({required bool two}) => <CellTest>[
 List<Clue> catalogueClues(CaseDef c) {
   final two = c.grids.length > 1;
   final christmas = c.lost != null;
-  final v = c.victim;
+  final v = c.silent;
   final tests = catalogueTests(two: two);
   final both = <CellTest>[...tests, for (final t in tests) Not(t)];
   // Men and women (boys and girls) at Christmas too: the Christmas cases
@@ -427,12 +427,12 @@ class Telling {
   final Mode mode;
 }
 
-/// The stories: somebody and a thing in the silent place for the
-/// detective and for the cats, a lost thing at Christmas; two grids, and
-/// one (where a row needs no "of her grid").
+/// The stories: a stolen thing for the detective (two, of two genders in
+/// most languages), somebody and a thing for the cats, a lost thing at
+/// Christmas; two grids, and one (where a row needs no "of her grid").
 List<Telling> catalogueTellings() => <Telling>[
-  Telling('detective, a victim', catalogueCase(), Mode.detective),
-  Telling('detective, a wallet', catalogueCase(turn: 1), Mode.detective),
+  Telling('detective, a ruby', catalogueCase(), Mode.detective),
+  Telling('detective, a crown', catalogueCase(turn: 3), Mode.detective),
   Telling('cats, a mouse', catalogueCase(), Mode.cat),
   Telling('cats, a ball of wool', catalogueCase(turn: 3), Mode.cat),
   Telling('Christmas, a star', catalogueCase(lost: 'star'), Mode.christmas),
@@ -603,27 +603,27 @@ List<Saying> catalogue() {
     // others stand in the bottom row, in other areas.
     final pos = <int>[
       for (var p = 0; p < c.people.length; p++)
-        if (p == 0) 0 else if (p == c.victim) 1 else 11 + p,
+        if (p == 0) 0 else if (p == c.silent) 1 else 11 + p,
     ];
     void add(String kind, String form, String Function(Wording) say) =>
         out.add(Saying('case', kind, '$form${t.label}', say));
     add(
       'the card of the silent one',
       '',
-      (Wording w) => w.victimLine(c, t.mode),
+      (Wording w) => w.silentLine(c, t.mode),
     );
     add('the solved line', '', (Wording w) => w.solvedLine(c, pos, t.mode));
     add(
       'the name on the card of the silent one',
       '',
-      (Wording w) => w.pieceTitle(c, c.victim, t.mode),
+      (Wording w) => w.pieceTitle(c, c.silent, t.mode),
     );
     add(
       'on a wrong square, the silent one',
       '',
       (Wording w) => w.wrongSquare(
         c,
-        c.victim,
+        c.silent,
         const WrongWhy.clash(0, Clash.row, line: 1),
         t.mode,
       ),
@@ -633,31 +633,31 @@ List<Saying> catalogue() {
     hint(
       'a step that rests on the rule of the silent one',
       (Wording w) =>
-          w.step(c, LogicStep(Technique.clue, clue: victimRule), t.mode, null),
+          w.step(c, LogicStep(Technique.clue, clue: silentRule), t.mode, null),
     );
     hint(
       'one square is left, for the silent one',
-      (Wording w) => w.hintOneLeft(c, c.victim, t.mode),
+      (Wording w) => w.hintOneLeft(c, c.silent, t.mode),
     );
     hint(
       'only this square is left, for the silent one',
-      (Wording w) => w.hintOnlyLeft(c, c.victim, t.mode),
+      (Wording w) => w.hintOnlyLeft(c, c.silent, t.mode),
     );
     hint(
       'a wrong placement of the silent one: somebody is in the row',
-      (Wording w) => w.hintWrongClash(c, c.victim, 0, Clash.row, t.mode),
+      (Wording w) => w.hintWrongClash(c, c.silent, 0, Clash.row, t.mode),
     );
     hint(
       'a wrong placement: the silent one is in the column',
-      (Wording w) => w.hintWrongClash(c, 0, c.victim, Clash.column, t.mode),
+      (Wording w) => w.hintWrongClash(c, 0, c.silent, Clash.column, t.mode),
     );
     hint(
       'a wrong placement of the silent one: the steps ruled the square out',
-      (Wording w) => w.hintNotAmong(c, c.victim, t.mode),
+      (Wording w) => w.hintNotAmong(c, c.silent, t.mode),
     );
     hint(
       'a wrong placement of the silent one: take it off',
-      (Wording w) => w.hintTakeOff(c, c.victim, t.mode),
+      (Wording w) => w.hintTakeOff(c, c.silent, t.mode),
     );
   }
 
@@ -708,6 +708,35 @@ List<Saying> catalogue() {
             Technique.lastInLine,
             person: 0,
             line: (two ? 1 : 0, isRow, 2),
+          ),
+          mode,
+          null,
+        ),
+      );
+    }
+    // A line with one free square left (owner, 2026-12-02).
+    for (final isRow in <bool>[true, false]) {
+      final line = (two ? 1 : 0, isRow, 2);
+      final free = d.cells.firstWhere(
+        (Cell x) =>
+            x.grid == line.$1 &&
+            (isRow ? x.row : x.col) == 2 &&
+            (isRow ? x.col : x.row) == 1,
+      );
+      hint(
+        'a ${isRow ? 'row' : 'column'} with one free square left',
+        (Wording w) => w.step(
+          d,
+          LogicStep(
+            Technique.oneFreeSquare,
+            line: line,
+            square: free.index,
+            lines: <(int, bool, int)>[
+              if (isRow)
+                (line.$1, false, free.col)
+              else
+                (line.$1, true, free.row),
+            ],
           ),
           mode,
           null,
@@ -806,7 +835,7 @@ List<Saying> catalogue() {
         ('shares a row', const WrongWhy.clash(2, Clash.row, line: 1)),
         ('shares a column', const WrongWhy.clash(2, Clash.column, line: 2)),
         ('touches', const WrongWhy.clash(2, Clash.touch)),
-        ('touches the silent one', WrongWhy.clash(c.victim, Clash.touch)),
+        ('touches the silent one', WrongWhy.clash(c.silent, Clash.touch)),
         ('no plain reason', const WrongWhy.unsaid()),
       ]) {
         out.add(
@@ -972,7 +1001,7 @@ grid Home 2 4
 K.. K.. K.. K..
 K.. K.. K.. K..
 person A Anna f
-victim V Vera f''';
+silent V Vera f''';
 
 const String _tallCase = '''
 case catalogue-tall
@@ -984,7 +1013,7 @@ K.. K..
 K.. K..
 K.. K..
 person A Anna f
-victim V Vera f''';
+silent V Vera f''';
 
 const String _twoWideCase = '''
 case catalogue-two
@@ -999,4 +1028,4 @@ B..
 B..
 B..
 person A Anna f
-victim V Vera f''';
+silent V Vera f''';

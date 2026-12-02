@@ -32,7 +32,7 @@ The agent's decisions (2026-12-02, by looking at pictures at phone size): the ba
 - [ ] Judged on a phone by the owner (docs/testing/ManualTestPlan.md MT-36)
 
 ## Implementation
-`ModeLook` (a `ThemeExtension`) and `withLook` in `lib/theme/mode_look.dart`; `lookFor`, `ornamentAt`, `BarOrnaments`, `CornerOrnaments` and the mode-aware `PixelAppBar`, `NineSlice`, `PaperBackground`, `UiIcon`, `PixelButton`, `PixelTabBar` in `lib/widgets/ui_art.dart`; `Art.ornament`, `Art.paperOf`, `Art.panelOf`, `Art.uiOf`, `readOrnaments` in `lib/widgets/art.dart`; `themeFor(look)` and the app listening to the mode and the art in `lib/main.dart`; the corners in `lib/screens/case_screen.dart` (`_hintBar`, `_messageCard`, `_solvedCard`; a case told in another mode than the menu's wraps itself in its own look).
+`ModeLook` (a `ThemeExtension`) and `withLook` in `lib/theme/mode_look.dart`; `lookFor`, `ornamentAt`, `BarOrnaments`, `CornerOrnaments` and the mode-aware `PixelAppBar`, `NineSlice`, `PaperBackground`, `UiIcon`, `PixelButton`, `PixelTabBar` in `lib/widgets/ui_art.dart`; `Art.ornament`, `Art.paperOf`, `Art.panelOf`, `Art.uiOf`, `readOrnaments` in `lib/widgets/art.dart`; `themeFor(look)` in `lib/screens/app_theme.dart` and the app listening to the mode and the art in `lib/main.dart`; each door of the main page and each mode's list in its own look (`HomeScreen`, `ModeListScreen`, APP-UX-017); the corners in `lib/screens/case_screen.dart` (`_hintBar`, `_messageCard`, `_solvedCard`; a case told in another mode than the menu's wraps itself in its own look).
 
 ## Related Tests
 `test/widgets/mode_look_test.dart`; `test/screens/mode_look_screens_test.dart` (and its pictures).

@@ -1036,6 +1036,60 @@ The tables below are written from `lib/data/christmas.dart` (the evening of 2026
 | pine tree | 7 | no | 1 |
 | service counter | 5 | no | 2 in a line |
 
+## The places of each mode (2026-12-02)
+
+Owner, 2026-12-02: three modes chosen on the main page, Detective, Cats and Christmas,
+"each with its own cases", and "let's do for christmas and cats the same number of places
+as for detective"; places may be reused ("e.g. Home, Farm, City, Park, School"). The
+choice of places and of every room is the places spec
+(`output/places_per_mode/spec_2026-12-02.md`, sections 3.1 and 3.2, its tables written
+by `check_minimums.py`), approved as recommended (X1 to X6, C1 to C6, A1). GEN-061.
+
+| Mode | List | Places |
+|---|---|---|
+| Detective | `settings` (settings.dart) | Home, Beach, Forest, City, Farm, School, Train, Ship, Camp, Hotel, Park, Museum |
+| Cats | `catSettings` (cats.dart) | Home and Farm (cat versions `home_cat`, `farm_cat`), Park, City, School, Ship, Beach (the Detective data itself), Flower Market, Paris Crossroads, Apartment Building (moved from the waiting places, re-audited), Cat Cafe, Rooftops (new) |
+| Christmas | `christmasSettings` (christmas.dart) | Cabin, Workshop, Stable, Village, Winter Town, Winter City, Ski Slope, Frozen Lake (moved from the waiting places, re-audited), Grandma's House (`grandma`), Snow Train (`snowtrain`), Winter Park (`winterpark`), School (`school_xmas`) |
+
+- **A reused place is the same object or a place of its own.** The five places the cats
+  share are the very `SettingDef`s of Detective (`catSharedPlaces`). A changed one (the
+  cats' Home and Farm, the four winter versions of Detective places) is a full copy with
+  an id of its own, changed as the spec's tables say. *Why a copy and not an overlay:* the
+  winter versions rename rooms (a Garden in snow is a "Snowy Garden": the floor is looked
+  up by the room's name) and change floors and kinds; a copy is checked by the same tests
+  as any place. A floor that differs from the room's name elsewhere is in
+  `placeFloorOfArea` (floors.dart): London's waiting Bus Stop keeps the plain path (Winter City's is a snowy path),
+  Grandma's Living Room the festive carpet, Winter Park's Playground snow, the Cat Cafe's
+  Hall stone.
+- **The re-audit of the waiting places** (spec section 2.4): the shop counter left the
+  rooms that serve no food, the jar shelf the shops that are no food stores, the school
+  desk the Town Hall, Rental Hut and Station Hall, the park bench the rooms indoors; the
+  Jetty lost the footbridge and the Shore the boat; the Chapel is the Carol Hall, the Tram
+  Stop a Bus Stop with the drawn bus, the Fir Forest the Pine Forest, Flat 1 and Flat 2
+  the Living Room and the Bedroom. The Village's Inn lost the pool table to free a code
+  for the ice kinds (36 codes a place).
+- **What is not drawn yet waits** (GEN-064; owner: the new kinds "must not enter packs
+  until their drawings exist"). A place lists its awaited kinds in `awaited` and each room
+  their codes in `awaits`; the generator never reads them. Awaited: toboggan, snow bank,
+  ice sculpture, feed bin, tool bench, coal heap; cat tree, window seat, cat tunnel,
+  skylight, washing line, scratching post, cat bed, food bowl, cardboard box, chimney. A
+  room that is nothing without them waits in `awaitedAreas`: the Cat Cafe's Play Room (its
+  cat tree) and Nap Room (its cat bed), the Rooftops' Roofs (its chimney, and the roof
+  tiles, `catAwaitedFloorOfArea`). When a drawing is cut, its kind moves to `kinds`, its
+  codes from `awaits` to the rooms' kinds, and the packs are made again.
+- **Below the minimums until a drawing comes** (three long or cornered kinds and two of
+  one square), besides the rooms listed above: the Skating Rink (no long kind, like the
+  Ice Rink), the Open Ice and Winter Park's Frozen Pond (two long), Grandma's Garage and
+  the Snow Train's Engine (as in Detective), the cats' Garage (two long, one of one square:
+  the cardboard box and the tool bench wait).
+- **A place gives its turn when it cannot hold two grids** (`holdsShape` in
+  gen_campaign.dart): while the Play Room and the Nap Room wait, the Cat Cafe has only
+  the Reading Nook and the Hall upstairs, too few for a grid of four by four, so its turn
+  at a case of two grids goes to the next place.
+- A Cats place has no title words: a Cats case is named after its find ("The Sleepy
+  Mouse", `catTitleAdjectives` in title_words.dart), as a Christmas case after what is
+  lost.
+
 ## The places that wait for their drawings (2026-11-27)
 
 The owner approved thirty-two places (2026-11-27). Sixteen are drawn and in the packs
@@ -1057,8 +1111,10 @@ cases are named after what is lost.
 |---|---|
 | Everyday, drawn | Home, Beach, Forest, City, Farm, School, Train, Ship, Camp, Hotel, Park, Museum |
 | Christmas, drawn | Cabin, Workshop, Stable, Village |
-| Everyday, waiting | IT Office, Police Station, E-sports Arena, Apartment Building, Paris Crossroads, Flower Market, Music Festival, Desert Oasis, Jungle, Cairo Bazaar, Indian Street, London |
-| Christmas, waiting | Winter Town, Winter City, Ski Slope, Frozen Lake |
+| Everyday, waiting | IT Office, Police Station, E-sports Arena, Music Festival, Desert Oasis, Jungle, Cairo Bazaar, Indian Street, London |
+
+Since 2026-12-02 (GEN-061) the Apartment Building, Paris Crossroads and the Flower Market
+are Cats places and the four winter places Christmas places (section above); nine wait.
 
 Their drawings are made: the three images they needed (`places_objects_1`,
 `places_objects_2`, `places_wide`) came back on 2026-12-01 and are cut (`docs/Art.md`

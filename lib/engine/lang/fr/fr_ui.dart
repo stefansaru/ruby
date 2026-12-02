@@ -47,9 +47,10 @@ const Map<String, (String, String, String)> _onesForms =
     };
 
 mixin FrUi on WordingBase, FrCommon {
-  /// The name of the game is a working title and is kept as it is.
+  /// The name of the game is a working title and is kept as it is ("Ruby
+  /// Detective Sudoku" since 2026-12-02, owner).
   @override
-  String get appTitle => 'Detective Sudoku';
+  String get appTitle => 'Ruby Detective Sudoku';
 
   @override
   String get christmasTitleBar => 'Enquêtes de Noël';
@@ -69,9 +70,10 @@ mixin FrUi on WordingBase, FrCommon {
 
   @override
   String modeLabel(Mode mode) => switch (mode) {
-    Mode.detective => 'Mode détective',
-    Mode.cat => 'Mode chat',
-    Mode.christmas => 'Mode Noël',
+    // The three doors of the main page (2026-12-02, as the English).
+    Mode.detective => 'Détective',
+    Mode.cat => 'Chats',
+    Mode.christmas => 'Noël',
   };
 
   @override
@@ -220,7 +222,7 @@ mixin FrUi on WordingBase, FrCommon {
 
   @override
   Set<String> get sameAsEnglish => const <String>{
-    'Detective Sudoku',
+    'Ruby Detective Sudoku',
     'Menu',
     'Normal',
     'Expert',
@@ -291,11 +293,13 @@ mixin FrUi on WordingBase, FrCommon {
     };
   }
 
-  /// `{V}` is "la victime", "la souris", "l'étoile"; its forms are "de"
-  /// ("de la victime", "du cadeau"), "a" ("à la victime", "au cadeau"),
-  /// "e" (the ending of an adjective that agrees), "il", "Il", "le".
-  /// `{culprit}` is said of nobody in particular; `{culprit:C}` of person
-  /// C, and agrees ("la meurtrière", "celle qui a trouvé l'étoile").
+  /// `{V}` is "le rubis", "la souris", "l'étoile"; its forms are "de"
+  /// ("du rubis", "du cadeau"), "a" ("au rubis", "au cadeau"), "e" (the
+  /// ending of an adjective that agrees), "il", "Il", "le" ("les" for a
+  /// plural noun). `{culprit}` is said of nobody in particular; `{culprit:C}` of
+  /// person C, and agrees ("la voleuse", "celle qui a trouvé l'étoile").
+  /// The detective's words since 2026-12-02 (a thief, GEN-059); a draft
+  /// no native speaker has read (TODO 142).
   @override
   String? lessonWord(String key, String? form, CaseDef c, Mode mode) {
     final word = _lessonWord(key, form, c, mode);
@@ -306,11 +310,8 @@ mixin FrUi on WordingBase, FrCommon {
     final find = findOf(c, mode);
     final christmas = c.lost != null;
     final cat = mode == Mode.cat && !christmas;
-    // "la victime" in the detective's story; the thing or the animal by
-    // its name in the others.
-    final victim = find.named && !christmas && mode != Mode.cat
-        ? frFinds['victim']!.noun
-        : findEntry(find).noun;
+    // The thing or the animal by its name: "le rubis", "la souris".
+    final silent = findEntry(find).noun;
     // The word of the story: (people, cats, Christmas).
     String? pick(Map<String, (String, String, String)> table, [String? f]) {
       final forms = table[f ?? form ?? ''];
@@ -322,26 +323,30 @@ mixin FrUi on WordingBase, FrCommon {
       case 'sq':
         return lessonSquareWord(c, form);
       case 'V':
+        final many = silent.plural;
         return switch (form) {
-          null => victim.theWord,
-          'de' => '${victim.du}${victim.word}',
-          'a' => '${victim.au}${victim.word}',
-          'e' => victim.fem ? 'e' : '',
-          'il' => victim.fem ? 'elle' : 'il',
-          'Il' => victim.fem ? 'Elle' : 'Il',
-          'le' => victim.fem ? 'la' : 'le',
+          null => silent.theWord,
+          'de' => '${silent.du}${silent.word}',
+          'a' => '${silent.au}${silent.word}',
+          'e' => '${silent.fem ? 'e' : ''}${many ? 's' : ''}',
+          'il' => many
+              ? (silent.fem ? 'elles' : 'ils')
+              : (silent.fem ? 'elle' : 'il'),
+          'Il' => many
+              ? (silent.fem ? 'Elles' : 'Ils')
+              : (silent.fem ? 'Elle' : 'Il'),
+          'le' => many ? 'les' : (silent.fem ? 'la' : 'le'),
           _ => null,
         };
       case 'TheV':
-        return capital(victim.theWord);
+        return capital(silent.theWord);
       case 'culprit':
         final person = form == null ? null : lessonPersonOf(c, form);
         if (form != null && person == null) return null;
         final fem = person?.gender == Gender.female;
         final f = findEntry(find);
-        if (find.key == 'victim' && !cat && !christmas) {
-          return fem ? 'la meurtrière' : 'le meurtrier';
-        }
+        // "le voleur" since 2026-12-02 (owner: the thief).
+        if (!cat && !christmas) return fem ? 'la voleuse' : 'le voleur';
         if (cat) return 'le chat qui ${f.did} ${f.noun.theWord}';
         return '${fem ? 'celle' : 'celui'} qui ${f.did} ${f.noun.theWord}';
       case 'one':

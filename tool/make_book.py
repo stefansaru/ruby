@@ -60,22 +60,25 @@ BOLD_RATIO = 0.92
 # 0.16 of the size narrower (`textWordGap`) and so do the books.
 WORD_GAP = 0.16
 
-# The words of the books themselves. Proposed copy (owner to approve); the
-# title is the game's working title and changes with it (TODO 49).
+# The words of the books themselves. The detective book's sub, line and
+# tips_last are the owner's approved copy of 2026-12-02 (no crime: a thing
+# is stolen, GEN-059, GEN-060); the rest is proposed copy. The title is the
+# game's working name "Ruby Detective Sudoku" (owner, 2026-12-02) and
+# changes with it (TODO 49).
 BOOKS = {
     'detective': {
-        'title': 'Detective Sudoku',
+        'title': 'Ruby Detective Sudoku',
         'mode': 'Detective',
-        'sub': 'Murder mystery logic puzzles',
+        'sub': 'Stolen treasure logic puzzles',
         'who': 'suspects',
-        'line': 'Everyone says where they were. One of them was alone with '
-                'the victim.',
+        'line': 'Something was stolen. Everyone says where they were. One '
+                'of them took it.',
         'colour': '1F3A5F', 'accent': 'E0A526',
-        'tips_last': 'The victim says nothing and goes last, on the only '
-                     'square left.',
+        'tips_last': 'Nobody says where the stolen thing was. It goes last, '
+                     'on the only square left.',
     },
     'cat': {
-        'title': 'Detective Sudoku',
+        'title': 'Ruby Detective Sudoku',
         'mode': 'Cat',
         'sub': 'Cats and mouse logic puzzles',
         'who': 'cats',
@@ -85,7 +88,7 @@ BOOKS = {
                      'square left.',
     },
     'christmas': {
-        'title': 'Detective Sudoku',
+        'title': 'Ruby Detective Sudoku',
         'mode': 'Christmas',
         'sub': 'Christmas logic puzzles',
         'who': 'suspects',
@@ -1077,8 +1080,8 @@ class Book:
                 nest = plain_table(outer, 1, 1, [card])
                 outer._tc.remove(outer.paragraphs[0]._p)
                 cell = nest.rows[0].cells[0]
-            fill = 'EEEEEE' if person['victim'] else tint(person['colour'], 0.16)
-            edge = '999999' if person['victim'] else tint(person['colour'], 0.6)
+            fill = 'EEEEEE' if person['silent'] else tint(person['colour'], 0.16)
+            edge = '999999' if person['silent'] else tint(person['colour'], 0.6)
             shade(cell, fill)
             cell_border(cell, edge, 8)
             pad = 150 if len(people) <= 6 else 80

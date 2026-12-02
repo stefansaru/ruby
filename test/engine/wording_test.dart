@@ -34,8 +34,16 @@ void main() {
     expect(say('B is sees e'), 'He could **see** a **tree**.');
     expect(say('B is not sees e'), 'He could **not** **see** a **tree**.');
     expect(say('A is line row t'), 'She had a **table** in her **row**.');
-    expect(say('A alone'), 'She was **alone** in her area.');
-    expect(say('B alonewith C'), 'He was **alone with** **Cora** in his area.');
+    // The board's case is about the ruby (GEN-059): what counts it says so
+    // (GEN-043).
+    expect(
+      say('A alone'),
+      'She was **alone** in her area; the ruby was not there.',
+    );
+    expect(
+      say('B alonewith C'),
+      'He was **alone with** **Cora** in his area; the ruby was not there.',
+    );
     expect(
       say('B others f 1'),
       'He had exactly **1** other woman in his area.',
@@ -47,17 +55,26 @@ void main() {
     );
     expect(
       say('A only on c'),
-      'She was the **only** person who was on a **chair**.',
+      'She was the **only** person who was on a **chair**; the ruby was '
+      '**not** on a **chair**.',
     );
     expect(
       say('D allothers border'),
-      '**Everyone except** him was on the **edge** of the grid.',
+      '**Everyone except** him, and the ruby too, was on the **edge** of the '
+      'grid.',
     );
-    expect(say('* count 2 on c'), 'Exactly **2** people were on a **chair**.');
-    expect(say('* count 1 on c'), 'Exactly **1** person was on a **chair**.');
+    expect(
+      say('* count 2 on c'),
+      'Counting the ruby, exactly **2** were on a **chair**.',
+    );
+    expect(
+      say('* count 1 on c'),
+      'Counting the ruby, exactly **1** was on a **chair**.',
+    );
     expect(
       say('* more G K'),
-      '**More** people were in the **Garden** than in the **Kitchen**.',
+      'Counting the ruby, **more** were in the **Garden** than in the '
+      '**Kitchen**.',
     );
     expect(
       say('* group hat on c'),
@@ -108,13 +125,17 @@ void main() {
     }
   });
 
-  test('the victim card and the case rules', () {
+  test('the card of the silent piece and the case rules', () {
     final c = board(<String>['rule notouch']);
     expect(
-      describeVictim(c),
-      '**The victim.** She was alone with the murderer.',
+      describeSilent(c),
+      '**The stolen ruby.** Exactly one person is in its area.',
     );
-    expect(describeRules(c).single, contains('not even diagonally'));
+    // The rule binds the ruby too, and a ruby is no person (2026-12-02).
+    expect(
+      describeRules(c).single,
+      'No two were next to each other, **not even diagonally**.',
+    );
     expect(describeRules(board()), isEmpty);
   });
 }

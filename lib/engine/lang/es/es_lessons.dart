@@ -54,10 +54,8 @@ const Map<String, String> esLessons = <String, String>{
       'Coloca a {C}',
   '{C} was in the Hall, in column 3. The Hall has one square in column 3.':
       '{C} estaba en el Pasillo, en la columna 3. El Pasillo solo tiene una casilla en la columna 3.',
-  'The silent one':
-      'Quien no dice nada',
-  '{TheV} has no statement. Place everyone else first: {V} takes the square that is left.':
-      '{TheV} no tiene ninguna declaración. Coloca primero a todos los demás: {V} va en la casilla que queda.',
+  'Nobody says where {V} was. Place everyone else first: {V} takes the square that is left.':
+      'Nadie dice dónde estaba {V}. Coloca primero a todos los demás: {V} va en la casilla que queda.',
   'The last square':
       'La última casilla',
   'One row and one column are still free. They meet on one square.':
@@ -187,8 +185,8 @@ const Map<String, String> esLessons = <String, String>{
       'Toca la {sq:E3}.',
   'A row with one free square':
       'Una fila con una casilla libre',
-  'Trees block row 1 except for one square. Every row holds someone, so someone is on that square, whoever it is.':
-      'Los árboles bloquean la fila 1, menos una casilla. En cada fila hay alguien, así que alguien está en esa casilla, sea quien sea.',
+  'Trees and cows block row 1 except for one square. Every row holds someone, so someone is on that square, whoever it is.':
+      'Los árboles y las vacas bloquean la fila 1, menos una casilla. En cada fila hay alguien, así que alguien está en esa casilla, sea quien sea.',
   'Who is it?':
       '¿Quién es?',
   'Whoever is in row 1 is the one {one} of column 3. {C} was in column 3. So it is {C}.':
@@ -232,8 +230,8 @@ const Map<String, String> esLessons = <String, String>{
       'Delante de una puerta',
   'A door sits on the wall between two squares. Both are in front of it.':
       'Una puerta está en la pared que hay entre dos casillas. Las dos están delante de la puerta.',
-  '{B} was in front of a door, and in the Hall.':
-      '{B} estaba delante de una puerta, y en el Pasillo.',
+  '{B} was in front of a door, and on the edge. Only one of the two squares is.':
+      '{B} estaba delante de una puerta, y en el borde. Solo una de las dos casillas lo está.',
   'Corners of the grid':
       'Esquinas del tablero',
   'A **corner** has the outline of the [[grid|grid]] above or below it, and also left or right. The missing square makes two more, beside it.':
@@ -250,11 +248,13 @@ const Map<String, String> esLessons = <String, String>{
       'Una esquina de una [[area|zona]] tiene una pared encima o debajo, y una pared a la izquierda o a la derecha. Una pared es el contorno del tablero o el límite entre dos zonas.',
   'Place {D}':
       'Coloca a {D}',
-  '{D} was in a corner of the Garden, on the edge. That makes three squares, and two of them are in column 5, which is taken.':
-      '{D} estaba en una esquina del Jardín, en el borde. Eso son tres casillas, y dos de ellas están en la columna 5, que está ocupada.',
+  '{D} was in a corner of the Garden. Rows 4 and 5 and columns 2 and 3 are left. The Garden has two squares there, and one is a corner.':
+      '{D} estaba en una esquina del Jardín. Quedan las filas 4 y 5 y las columnas 2 y 3. Ahí el Jardín tiene dos casillas, y una es una esquina.',
+  'Row 4 and column 2 are left.':
+      'Quedan la fila 4 y la columna 2.',
+  // ---- lesson-06 ----
   'Row 3 and column 2 are left.':
       'Quedan la fila 3 y la columna 2.',
-  // ---- lesson-06 ----
   'Above, Below, Left, Right':
       'Arriba, abajo, izquierda, derecha',
   'Above, below, left and right of someone, exact distances, diagonals':
@@ -310,8 +310,8 @@ const Map<String, String> esLessons = <String, String>{
       'No, una zona o la otra, el único, y un objeto en la misma fila',
   'The only one':
       'El único',
-  '{B} was the **only** {one} on a chair. That is true of {B} and false of everybody else, {V} included.':
-      '{B} era **{unico:B}** que estaba sobre una silla. Es verdad para {B} y falso para todos los demás, también para {V}.',
+  '{B} was the **only** {one} on a chair, and {V} was not on one either. That is true of {B} and false of everybody else.':
+      '{B} era **{unico:B}** que estaba sobre una silla, y {V} tampoco estaba sobre ninguna. Es verdad para {B} y falso para todos los demás.',
   '{B} was **not** in the Garden. That rules out the chair in the Garden.':
       '{B} **no** estaba en el Jardín. Eso descarta la silla del Jardín.',
   'In the same row':
@@ -339,10 +339,10 @@ const Map<String, String> esLessons = <String, String>{
   // ---- lesson-08 ----
   'Company':
       'Compañía',
-  'Alone, alone with, exactly one other, and how the silent one counts':
-      'Solo, a solas con, exactamente uno más, y cómo cuenta quien no dice nada',
-  'These statements count who shared an [[area|area]]. Everyone counts, {V} too.':
-      'Estas declaraciones cuentan quién compartía una [[area|zona]]. Todos cuentan, {V} también.',
+  'Alone, alone with, exactly one other, more in one area, and how the silent one counts':
+      'Solo, a solas con, exactamente uno más, más en una zona, y cómo cuenta la pieza que no habla',
+  'These statements count who shared an [[area|area]]. {TheV} counts too, and the statement says so.':
+      'Estas declaraciones cuentan quién compartía una [[area|zona]]. {TheV} también cuenta, y la declaración lo dice.',
   'Alone':
       'Solo, sola',
   '**Alone**: nobody else was in that [[area|area]], not even {V}.':
@@ -353,10 +353,8 @@ const Map<String, String> esLessons = <String, String>{
       '**A solas con** {C}: en la [[area|zona]] había exactamente dos, {C} y quien lo dice.',
   'Exactly 1 other':
       'Exactamente 1 más',
-  '**Exactly 1 other**: count everyone in the [[area|area]] except the one speaking.':
-      '**Exactamente 1 más**: cuenta a todos los que estaban en la [[area|zona]], menos a quien habla.',
-  '{D} gives a row and a column. They meet on one square.':
-      '{D} da una fila y una columna. Se cruzan en una sola casilla.',
+  '**Exactly 1 other**: count everyone in the [[area|area]] except the one speaking, {V} included.':
+      '**Exactamente 1 más**: cuenta a todos los que estaban en la [[area|zona]], menos a quien habla. {TheV} también cuenta.',
   '{B} and {C} share an area':
       '{B} y {C} comparten zona',
   "{B} is in column 3 and {C} in column 1, in one [[area|area]], in different rows, and row 3 is {D}'s. Only the Pool fits, on these two squares.":
@@ -365,12 +363,22 @@ const Map<String, String> esLessons = <String, String>{
       'La columna 3 de la Piscina.',
   "Column 1 of the Pool, not in {B}'s row.":
       'La columna 1 de la Piscina, pero no en la fila de {B}.',
-  '{A} was alone, in row 5':
-      '{A} estaba {solo:A}, en la fila 5',
-  'Columns 1, 3 and 4 are taken. Column 5 is in the Terrace there, where {D} is: not alone. That leaves column 2.':
-      'Las columnas 1, 3 y 4 están ocupadas. Ahí la columna 5 está en la Terraza, donde está {D}: {A} no estaría {solo:A}. Queda la columna 2.',
-  'Tap {sq:B5}.':
-      'Toca la {sq:B5}.',
+  "{D}'s one other":
+      'El «1 más» de {D}',
+  '{B} and {C} were alone together, and {A} was alone. So the one other with {D} is {V}, in row 4 or row 5.':
+      '{B} y {C} estaban a solas, y {A} estaba {solo:A}. Así que con {D} solo puede estar {V}, en la fila 4 o en la 5.',
+  'Where {D} was':
+      'Dónde estaba {D}',
+  '{D} was in row 3. From the Lobby or the Restaurant, no free square of rows 4 and 5 is in the same [[area|area]]. From the Terrace, there is.':
+      '{D} estaba en la fila 3. Desde el Vestíbulo o el Restaurante, ninguna casilla libre de las filas 4 y 5 está en la misma [[area|zona]]. Desde la Terraza, sí.',
+  'Tap the square in the Terrace.':
+      'Toca la casilla de la Terraza.',
+  'More in one area':
+      'Más en una zona',
+  'Counting {V}, **more** were in the Garden than in the Lobby. So someone was in the Garden. {TheV} is with {D}, so it is {A}.':
+      'Contando {V}, había **más** en el Jardín que en el Vestíbulo. Así que alguien estaba en el Jardín. {TheV} está con {D}, así que es {A}.',
+  'In the Garden, columns 1, 3 and 4 are taken.':
+      'En el Jardín, las columnas 1, 3 y 4 están ocupadas.',
   'Row 4 and column 5 are left.':
       'Quedan la fila 4 y la columna 5.',
   '{TheV} shares an [[area|area]] with exactly one {one}. So {V} is never in the area of someone who was alone, or alone with somebody else.':
@@ -388,48 +396,30 @@ const Map<String, String> esLessons = <String, String>{
       'Declaraciones sobre todos',
   'The statements above the cards belong to nobody. They are true of the whole case.':
       'Las declaraciones que están encima de las tarjetas no son de nadie. Valen para todo el caso.',
+  'Everyone with glasses':
+      'Todos los que llevaban gafas',
+  'Only {B} wears glasses, so {B} was on a chair. {B} was in the Bar, and the Bar has one chair.':
+      'Solo {B} lleva gafas, así que {B} estaba sobre una silla. {B} estaba en el Bar, y el Bar tiene una sola silla.',
+  'Tap the chair in the Bar.':
+      'Toca la silla del Bar.',
   'Everyone with a hat':
       'Todos los que llevaban sombrero',
-  '{A} and {D} wear hats, so both were on the edge. {D} was in column 4: at its top or at its bottom.':
-      '{A} y {D} llevan sombrero, así que los dos estaban en el borde. {D} estaba en la columna 4: arriba del todo o abajo del todo.',
-  '{B} is in column 5':
-      '{B} está en la columna 5',
-  '{B} was in the Bar. Column 4 belongs to {D}, so {B} is in column 5.':
-      '{B} estaba en el Bar. La columna 4 es de {D}, así que {B} está en la columna 5.',
-  '{A}':
-      '{A}',
-  "{A} was in a corner, and column 5 is {B}'s. That leaves the corners of column 1.":
-      '{A} estaba en una esquina, y la columna 5 es de {B}. Quedan las esquinas de la columna 1.',
-  'Column 2':
-      'La columna 2',
-  'Columns 1, 3, 4 and 5 each have their {one}. So {V} is in column 2.':
-      'Las columnas 1, 3, 4 y 5 ya tienen cada una a alguien. Así que {V} está en la columna 2.',
+  "{A} and {D} wear hats, so both were on the edge. {A} was in a corner too, and column 5 is {B}'s. Two corners are left.":
+      '{A} y {D} llevan sombrero, así que los dos estaban en el borde. {A} además estaba en una esquina, y la columna 5 es de {B}. Quedan dos esquinas.',
+  '{D} was in row 5, so the bottom corner is out.':
+      '{D} estaba en la fila 5, así que la esquina de abajo queda descartada.',
   'Two on a chair':
       'Dos sobre una silla',
-  'Exactly **2** {ones} were on a chair. {A} and {D} cannot reach one. Three chairs are left, in the Lobby, the Bar and the Garden; exactly two of them were used.':
-      'Exactamente **2** estaban sobre una silla. {A} y {D} no llegan a ninguna. Quedan tres sillas, en el Vestíbulo, el Bar y el Jardín; exactamente dos de ellas se usaron.',
-  'Suppose {V} is on the Lobby chair':
-      'Supón que {V} está en la silla del Vestíbulo',
-  "Then one {one} shares the Lobby with {V}. Not {A}: {A}'s statement allows no other {man} with {A}, and {V} is a {man}. So it would be {C}.":
-      'Entonces {one:un} comparte el Vestíbulo con {V}. No es {A}: la declaración de {A} no permite ningún otro {man} con {A}, y {V} es un {man}. Así que sería {C}.',
-  'That cannot be':
-      'No puede ser',
-  "Then {C} is in the Lobby, not on the Garden chair, and {B} cannot be on the Bar chair, in {V}'s row. One chair in use, not two. So {V} is not on that chair.":
-      'Entonces {C} está en el Vestíbulo, no en la silla del Jardín, y {B} no puede estar en la silla del Bar, que está en la fila {V:de}. Una silla usada, no dos. Así que {V} no está en esa silla.',
-  'So the other two chairs are both used.':
-      'Así que se usan las otras dos sillas.',
-  'The chair in the Garden.':
-      'La silla del Jardín.',
+  "Exactly **2** were on a chair, {V} counted too. {B} is on one. The Lobby chair is in {B}'s row, so someone was on the Garden chair.":
+      'Exactamente **2** estaban sobre una silla, y {V} también cuenta. {B} está en una. La silla del Vestíbulo está en la fila de {B}, así que alguien estaba en la silla del Jardín.',
+  "The Garden chair is in column 3, and column 3 is {C}'s.":
+      'La silla del Jardín está en la columna 3, y la columna 3 es de {C}.',
   'Exactly 1 other {man}':
       'Exactamente 1 {man} más',
-  '{Men} count, {V} too. {D} is never in the Garden, so the {man} with {C} is {V}. An [[area|area]] with {V} holds two, so {A} is not there.':
-      '{men:Los} cuentan, {V} también. {D} nunca está en el Jardín, así que el {man} que está con {C} es {V}. En una [[area|zona]] con {V} hay dos, así que {A} no está ahí.',
-  'Not the bottom corner, which is in the Garden.':
-      'No en la esquina de abajo, que está en el Jardín.',
-  "The top of column 4 is in {A}'s row.":
-      'La casilla de arriba de la columna 4 está en la fila de {A}.',
-  'Column 2, and row 3 is the row left.':
-      'La columna 2, y la fila 3 es la que queda.',
+  '{TheV} never counts in a statement about {men} or {women}. {B} is in the Bar, so the {man} with {C} in the Garden is {D}.':
+      '{TheV} nunca cuenta en una declaración sobre {men} o {women}. {B} está en el Bar, así que el {man} que está con {C} en el Jardín es {D}.',
+  "Row 5 of the Garden, and column 1 is {A}'s.":
+      'La fila 5 del Jardín, y la columna 1 es de {A}.',
   // ---- lesson-10 ----
   'Two Grids':
       'Dos tableros',
@@ -437,39 +427,39 @@ const Map<String, String> esLessons = <String, String>{
       'Dos tableros, el mismo tablero, la misma posición en otro tablero',
   'Two grids':
       'Dos tableros',
-  'This case has [[twogrids|two grids]]. One {one} per row and column holds **inside each grid**. A row of the Cabin has nothing to do with a row of the Yard.':
-      'Este caso tiene [[twogrids|dos tableros]]. La regla de {one:un} por fila y por columna vale **dentro de cada tablero**. Una fila de la Cabaña no tiene nada que ver con una fila del Patio.',
+  'This case has [[twogrids|two grids]]. One {one} per row and column holds **inside each grid**. A row Downstairs has nothing to do with a row Upstairs.':
+      'Este caso tiene [[twogrids|dos tableros]]. La regla de {one:un} por fila y por columna vale **dentro de cada tablero**. Una fila de la Planta baja no tiene nada que ver con una fila de la Planta alta.',
   'Its own numbers':
       'Sus propios números',
   'Each [[grid|grid]] has its own rows and columns, numbered from 1, so a statement says which grid it means. Anyone can be on either grid.':
       'Cada [[grid|tablero]] tiene sus propias filas y columnas, numeradas desde el 1, así que una declaración dice de qué tablero habla. Cualquiera puede estar en cualquiera de los dos tableros.',
   '{A} was in the Kitchen, in a corner of the [[grid|grid]]. The Kitchen has one.':
       '{A} estaba en la Cocina, en una esquina del [[grid|tablero]]. La Cocina solo tiene una.',
-  "{B} was on the bed, in column 3 of the Cabin: row 1 or row 2. Row 1 there is {A}'s.":
-      '{B} estaba sobre la cama, en la columna 3 de la Cabaña: fila 1 o fila 2. Allí la fila 1 es de {A}.',
+  "{B} was on the sofa, in column 3 Downstairs: row 1 or row 2. Row 1 there is {A}'s.":
+      '{B} estaba sobre el sofá, en la columna 3 de la Planta baja: fila 1 o fila 2. Allí la fila 1 es de {A}.',
   'Same position':
       'La misma posición',
   '**Same position**, on [[twogrids|another grid]]: the same row and the same column. {B} is on {sq:1:C2}, so {D} is on {sq:2:C2}.':
       '**La misma posición**, en [[twogrids|otro tablero]]: la misma fila y la misma columna. {B} está en la {sq:1:C2}, así que {D} está en la {sq:2:C2}.',
   'Tap {sq:2:C2}.':
       'Toca la {sq:2:C2}.',
-  '{C} was on the [[twogrids|same grid]] as {A}, in row 3. Columns 1 and 3 of the Cabin are taken.':
-      '{C} estaba en el [[twogrids|mismo tablero]] que {A}, en la fila 3. Las columnas 1 y 3 de la Cabaña están ocupadas.',
+  '{C} was on the [[twogrids|same grid]] as {A}, in row 3. Columns 1 and 3 Downstairs are taken.':
+      '{C} estaba en el [[twogrids|mismo tablero]] que {A}, en la fila 3. Las columnas 1 y 3 de la Planta baja están ocupadas.',
   'Place {E}':
       'Coloca a {E}',
-  "{E} was on the Yard [[grid|grid]], in column 2. Row 2 is {D}'s and a tree blocks row 3.":
-      '{E} estaba en el [[grid|tablero]] Patio, en la columna 2. La fila 2 es de {D} y un árbol bloquea la fila 3.',
-  'The Cabin is full: three rows, three {ones}. In the Yard, row 3 and column 1 are left.':
-      'La Cabaña está completa: tres filas, tres {ones}. En el Patio quedan la fila 3 y la columna 1.',
+  "{E} was on the Upstairs [[grid|grid]], in column 2. Row 2 is {D}'s and a plant blocks row 3.":
+      '{E} estaba en el [[grid|tablero]] de la Planta alta, en la columna 2. La fila 2 es de {D} y una planta bloquea la fila 3.',
+  'Downstairs is full: three rows, three {ones}. Upstairs, row 3 and column 1 are left.':
+      'La Planta baja está completa: tres filas, tres {ones}. En la Planta alta quedan la fila 3 y la columna 1.',
   'Another area':
       'Otra zona',
-  'The Yard has two [[area|areas]]. {D} was in the Shed, so only {E} was with {V} in the Garden.':
-      'El Patio tiene dos [[area|zonas]]. {D} estaba en el Cobertizo, así que solo {E} estaba con {V} en el Jardín.',
+  'Upstairs has two [[area|areas]]. {D} was in the Bedroom, so only {E} was with {V} in the Hall.':
+      'La Planta alta tiene dos [[area|zonas]]. {D} estaba en el Dormitorio, así que solo {E} estaba con {V} en el Pasillo.',
   // ---- lesson-11 ----
   'Looking and Steps':
       'Ver y contar pasos',
-  'Seeing an object, steps apart, an object on two sides, more in one area':
-      'Ver un objeto, pasos de distancia, un objeto en dos lados, más en una zona',
+  'Seeing an object, steps apart, an object on two sides':
+      'Ver un objeto, pasos de distancia, un objeto en dos lados',
   '{D} was on a bench. There is one.':
       '{D} estaba sobre un banco. Solo hay uno.',
   'On exactly 2 sides':
@@ -480,30 +470,28 @@ const Map<String, String> esLessons = <String, String>{
       'Toca la {sq:E2}.',
   'Seeing':
       'Ver',
-  'To **see** a fountain: look straight up, down, left or right. The first object met is a fountain. From these four squares it is.':
-      '**Ver** una fuente: mira en línea recta hacia arriba, hacia abajo, a la izquierda o a la derecha. El primer objeto que encuentras tiene que ser una fuente. Desde estas cuatro casillas, lo es.',
+  'To **see** a fountain: look straight up, down, left or right. The first object met is a fountain. From these two squares it is.':
+      '**Ver** una fuente: mira en línea recta hacia arriba, hacia abajo, a la izquierda o a la derecha. El primer objeto que encuentras tiene que ser una fuente. Desde estas dos casillas, lo es.',
   'What stops the view':
       'Lo que corta la vista',
-  'A wall stops the view, unless it has a door or window there. Any object stops it too. {Ones} do not.':
-      'Una pared corta la vista, salvo que tenga ahí una puerta o una ventana. Cualquier objeto también la corta. {ones:Los} no.',
+  'A wall stops the view, unless it has a door or window there. Any object stops it too: from these two squares, a wall or a tree is in the way. {Ones} do not.':
+      'Una pared corta la vista, salvo que tenga ahí una puerta o una ventana. Cualquier objeto también la corta: desde estas dos casillas, hay una pared o un árbol en medio. {ones:Los} no.',
   'Where {A} was':
       'Dónde estaba {A}',
-  "The fourth, in row 2, is in {C}'s row. {B} was **above** and to the right of {A}, so {A} is not in row 1 either.":
-      'La cuarta, en la fila 2, está en la fila de {C}. {B} estaba **más arriba** y más a la derecha que {A}, así que {A} tampoco está en la fila 1.',
-  'Tap {sq:B3}.':
-      'Toca la {sq:B3}.',
+  '{B} was in a column to the **left** of {A}. Nothing is left of column 1, so {A} is in column 3.':
+      '{B} estaba en una columna más a la **izquierda** que {A}. A la izquierda de la columna 1 no hay nada, así que {A} está en la columna 3.',
   'Steps':
       'Pasos',
-  '**3 steps**: rows apart plus columns apart make 3. Above and to the right of {A}, that makes two squares.':
-      '**3 pasos**: las filas de distancia más las columnas de distancia suman 3. Más arriba y más a la derecha que {A}, eso son dos casillas.',
-  "The one in row 2 is in {C}'s row.":
-      'La de la fila 2 está en la fila de {C}.',
+  '**3 steps**: rows apart plus columns apart make 3. Of the squares left for {B}, left of {A}, only one is 3 steps away.':
+      '**3 pasos**: las filas de distancia más las columnas de distancia suman 3. De las casillas que le quedan a {B}, a la izquierda de {A}, solo una está a 3 pasos.',
+  'Tap {sq:B3}.':
+      'Toca la {sq:B3}.',
   'Row 5 and column 1 are left.':
       'Quedan la fila 5 y la columna 1.',
-  'More in one area':
-      'Más en una zona',
-  'The statement about everyone checks out: 2 in the Park, 1 in the Square. Such a statement can also be the one that decides.':
-      'La declaración sobre todos se cumple: 2 en el Parque, 1 en la Plaza. Una declaración así también puede ser la que decida.',
+  'Steps are never diagonal':
+      'Los pasos nunca van en diagonal',
+  'One square up and one to the right is 2 steps, not 1. Count the rows apart, then the columns apart, and add them.':
+      'Una casilla hacia arriba y una a la derecha son 2 pasos, no 1. Cuenta las filas de distancia, luego las columnas de distancia, y súmalas.',
   // ---- lesson-12 ----
   'No Touching':
       'Sin vecinos',
@@ -571,34 +559,34 @@ const Map<String, String> esLessons = <String, String>{
       'Dos que llenan dos columnas, y una fila a la que solo llega uno',
   'Chairs and rugs':
       'Sillas y alfombras',
-  '{A} was on a chair and {B} on a rug. There are two of each, and all four are in columns 1 and 2.':
-      '{A} estaba sobre una silla y {B} sobre una alfombra. Hay dos sillas y dos alfombras, y las cuatro están en las columnas 1 y 2.',
+  '{A} was on a chair and {B} on a rug. All three chairs and both rugs are in columns 1 and 2.':
+      '{A} estaba sobre una silla y {B} sobre una alfombra. Las tres sillas y las dos alfombras están en las columnas 1 y 2.',
   'Two {ones}, two columns':
       'Dos {ones}, dos columnas',
   'Whichever squares they take, {A} and {B} fill columns 1 and 2 between them, one each. Nobody else can be in those two columns.':
       'Ocupen las casillas que ocupen, {A} y {B} llenan entre los dos las columnas 1 y 2, una cada uno. Nadie más puede estar en esas dos columnas.',
   'Only one can reach row 4':
       'Solo uno llega a la fila 4',
-  'Every row holds someone. In row 4, trees and a table leave two squares, both in columns 1 and 2. So it is {A} or {B}, and {B} has no rug there. It is {A}.':
-      'En cada fila hay alguien. En la fila 4, los árboles y una mesa dejan dos casillas, las dos en las columnas 1 y 2. Así que es {A} o {B}, y {B} no tiene alfombra ahí. Es {A}.',
+  'Every row holds someone. In row 4, a plant and two trees leave two squares, both in columns 1 and 2. So it is {A} or {B}, and {B} has no rug there. It is {A}.':
+      'En cada fila hay alguien. En la fila 4, una planta y dos árboles dejan dos casillas, las dos en las columnas 1 y 2. Así que es {A} o {B}, y {B} no tiene alfombra ahí. Es {A}.',
   'The chair in row 4.':
       'La silla de la fila 4.',
   "Column 2 is {A}'s now. {B} takes the rug in column 1.":
       'Ahora la columna 2 es de {A}. {B} se queda con la alfombra de la columna 1.',
-  'Beside a tree':
-      'Junto a un árbol',
-  "{D} was beside a tree. Three squares of the Garden are beside one, and two of them are in {B}'s row.":
-      '{D} estaba junto a un árbol. Tres casillas del Jardín están junto a uno, y dos de ellas están en la fila de {B}.',
-  'Tap the one in row 3.':
-      'Toca la de la fila 3.',
   'One free square':
       'Una sola casilla libre',
-  "Row 2 must hold someone too. The table, columns 1 and 2 and {D}'s column leave one square. Someone stands there, even before you know who.":
-      'En la fila 2 también tiene que haber alguien. La mesa, las columnas 1 y 2 y la columna de {D} dejan una casilla. Ahí hay alguien, aunque aún no sepas quién.',
-  '{C} was on the edge, and the free square of row 2 is not. So it waits for {V}, and column 4 is taken. {C} has one square left in the Kitchen.':
-      '{C} estaba en el borde, y la casilla libre de la fila 2 no lo está. Así que es {V:de}, y la columna 4 queda ocupada. A {C} le queda una sola casilla en la Cocina.',
-  '{TheV} goes on the free square of row 2.':
-      '{TheV} va a la casilla libre de la fila 2.',
+  'Row 2 must hold someone too. Columns 1 and 2, the table and the shelf leave one square. Someone stands there, even before you know who. So nobody else is in column 5.':
+      'En la fila 2 también tiene que haber alguien. Las columnas 1 y 2, la mesa y el estante dejan una casilla. Ahí hay alguien, aunque aún no sepas quién. Así que nadie más está en la columna 5.',
+  'Beside a tree':
+      'Junto a un árbol',
+  "{D} was beside a tree. Four squares of the Garden are beside one. Row 3 is {B}'s, and column 5 is out.":
+      '{D} estaba junto a un árbol. Cuatro casillas del Jardín están junto a uno. La fila 3 es de {B}, y la columna 5 queda descartada.',
+  'One of the four is left.':
+      'Queda una de las cuatro.',
+  '{C} and {V} take the free square of row 2 and the last square of row 1. That one is beside the table, and {C} was not beside a table.':
+      '{C} y {V} ocupan la casilla libre de la fila 2 y la última casilla libre de la fila 1. Esa está junto a la mesa, y {C} no estaba junto a ninguna mesa.',
+  'Row 1 and column 3 are left.':
+      'Quedan la fila 1 y la columna 3.',
   'Rows and columns that are full':
       'Filas y columnas llenas',
   'Two {ones} who can only be in the same two columns fill them between them. So do two in two rows, or three in three. Nobody else fits there.':

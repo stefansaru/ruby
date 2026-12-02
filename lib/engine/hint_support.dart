@@ -119,6 +119,13 @@ class Supports {
         final h = s.person!;
         final sup = absent((int q, int y) => q != h && _inLine(line, y));
         each((_) => sup);
+      case Technique.oneFreeSquare:
+        // Everybody ruled out of every other square of the line
+        // (2026-12-02): then the free square is somebody's.
+        final line = s.line!;
+        final x = s.square!;
+        final sup = absent((int _, int y) => y != x && _inLine(line, y));
+        each((_) => sup);
       case Technique.intersection:
         final a = s.person!;
         each((r) => absent((int q, int y) => q == a && !c.conflict(r.$2, y)));
@@ -185,7 +192,7 @@ class Supports {
   }
 
   /// A counting step: a count statement, a statement about company in an
-  /// area (and the victim's rule), or a statement checked whole.
+  /// area (and the silent piece's rule), or a statement checked whole.
   List<Set<int>>? _counting(
     LogicStep s,
     List<Set<int>> state,
@@ -252,7 +259,7 @@ class Supports {
     return null;
   }
 
-  /// "Alone", "no other man", "exactly 2 others" and the victim's rule:
+  /// "Alone", "no other man", "exactly 2 others" and the silent piece's rule:
   /// first the subject's squares where the count cannot be met, then,
   /// when one area is left, the count in that area.
   List<Set<int>>? _others(

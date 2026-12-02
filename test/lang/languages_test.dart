@@ -26,8 +26,8 @@ import 'package:ruby/engine/wording.dart'
     show
         describeRuleLine,
         describeRules,
+        describeSilent,
         describeSolved,
-        describeVictim,
         pieceTitle;
 import 'package:ruby/lessons/lessons.dart';
 import 'package:ruby/lessons/telling.dart';
@@ -197,7 +197,7 @@ void main() {
             reason: '$code ${c.id}: "$line"',
           );
         }
-        check(describeVictim(c, mode), 'card of the silent one');
+        check(describeSilent(c, mode), 'card of the silent one');
         check(describeSolved(c, c.solution!, mode), 'solved line');
         for (final rule in describeRules(c)) {
           check(describeRuleLine(rule), 'rule');
@@ -210,7 +210,7 @@ void main() {
           );
           check(w.personName(c.people[p]), 'name');
           // The letter on the grid is the first letter of the name.
-          if (!c.people[p].isVictim || c.lost == null) {
+          if (!c.people[p].isLost) {
             expect(
               w.personName(c.people[p])[0],
               c.people[p].name[0],
@@ -321,7 +321,7 @@ void main() {
           final c = parseCase(
             'case test-cabin\ntitle The Curious Armchair\nsetting $place\n'
             'area C Cabin\narea D Deck\ngrid G 2 2\nC.. C..\nD.. D..\n'
-            'person A Anna f\nvictim V Vera f',
+            'person A Anna f\nsilent V Vera f',
           );
           final line = plainText(
             w.clue(c, const Is(0, InArea(<int>{0})), Mode.detective),

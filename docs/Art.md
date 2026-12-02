@@ -2554,3 +2554,77 @@ drawing is mirrored when its back (`drawnBacks`) is on the side with more. As ma
 way: drawn as it is. The kinds are `backedKinds` in `lib/data/settings.dart`. A new drawing
 of a backed kind is added to `drawnBacks` (a test fails on a one-square drawing missing
 from it).
+
+### 12.24 The ruby round: stolen things, cat things, winter things, a ruby on the icon (2026-12-02)
+
+**Asked** (owner, 2026-12-02, `output/ruby_story/decisions_2026-12-02.md`): "No murder
+anywhere: a thing is stolen; the person alone with it is the thief." Ten things per mode,
+"All things in equal turn": Detective ruby, wallet, "necklace (redrawn without a red
+jewel)", crown, pocket watch, painting, gold coin, diamond ring, keys, piggy bank; Cats
+mouse, kitten, fish, ball of wool, toy bird, collar bell, feather toy, cat treat bag,
+sardine tin, sock. Twelve places per mode: "About 10 new cat things and a roof-tile floor";
+Christmas "New drawings: toboggan, snow bank, ice sculpture, feed bin"; "Redraw the
+Christmas objects that show a lost thing, fir tree without the star, workbench with tools
+only, sack tied shut". "App icon and store banner: keep the picture, the magnifying glass
+looks at a small red ruby on the floor instead of a detective (new prompt)." Sizes, "on
+it" and rooms of the new kinds are those of `output/places_per_mode/spec_2026-12-02.md`
+section 4. Reason for each: the game now tells of a theft, and every mode has its own
+places and finds.
+
+**The sheets**, first in `all_prompts.txt` in this order (the coordinator's: things, cat
+finds, cat things, winter things, redraws, icon and banner), prompts and plan in
+`tool/sprite_prompts_ruby.py`, cut by `tool/cut_sheets_ruby.py`:
+
+| # | Sheet | Grid, ratio | Cells | Attach | Cut to |
+|---|---|---|---|---|---|
+| 1 | `things_2` | 4 x 2, 16:9 | ruby, crown, pocket watch, painting, gold coin, diamond ring, key (one ornate old key), piggy bank | things | `things/<name>.png` |
+| 2 | `things_3` | 4 x 2, 16:9 | necklace (pearls, gold heart locket, no red), toy bird, collar bell, feather toy, cat treat bag, sardine tin, sock, a second ruby (oval) | things, things_2 | `things/<name>.png`, `ruby_2.png`; necklace OVER the old |
+| 3 | `objects_cats_1` | 4 x 2, 16:9 | scratching post, cat bed (a cat can be on it), food bowl, cardboard box, two variants each | objects_sit, objects_indoor, objects_variants_1 | `objects/<name>.png`, `_2.png` |
+| 4 | `objects_cats_2` | 2 x 1, 16:9 | chimney, two variants | objects_indoor, objects_outdoor | `objects/chimney.png`, `_2.png` |
+| 5 | `objects_long_57` | 4 x 2, 16:9 | cat tree (2, blocks), window seat (2, on it) | long_18, long_42, long_4, long_25 | `wide/<name>_h1 ... _v2.png`, `wide/<name>.png` |
+| 6 | `objects_long_58` | 4 x 2, 16:9 | cat tunnel (3), washing line (3) | long_18, long_42, long_10, long_2 | the same |
+| 7 | `objects_long_59` | 2 x 2, 1:1 | skylight (2) | long_18, long_42, objects_outdoor | the same |
+| 8 | `floor_roof_tiles` | one, 1:1 | pale terracotta roof tiles | terrain, floor_tile | `floors/roof_tiles.png` (if bright enough) |
+| 9 | `objects_long_55` | 4 x 2, 16:9 | toboggan (2, on it, landmark), snow bank (2) | long_18, long_42, christmas_objects, objects_snow_pile | `wide/...` |
+| 10 | `objects_long_56` | 4 x 2, 16:9 | ice sculpture (2, landmark), feed bin (2) | long_18, long_42, christmas_terrain, objects_variants_3 | `wide/...` |
+| 11 | `objects_christmas_redraw` | 2 x 2, 1:1 | fir tree v1 and v2 without the star, workbench v1 tools only, sack v1 tied shut | christmas_objects, objects_variants_2, objects_variants_5 | OVER `objects/fir_tree.png`, `fir_tree_2.png`, `workbench.png`, `sack.png` |
+| 12 | `icon_ruby` | 1:1 | today's icon, a ruby under the lens, both detectives outside it | icon | the launcher icons (`icon_ruby` wins over `icon`) |
+| 13 | `feature_graphic_ruby` | 16:9 | today's banner, a ruby under the lens | feature_graphic | cropped about its middle to 1024 x 500, OVER `sprites/feature_graphic.png` |
+
+**Later the same day** (owner, 2026-12-02): the stolen "keys" become a single "key", one old key, singular: one ornate brass key, cut to `things/key.png`. Reason: one thing, one word.
+
+**Choices, with their reasons.** The finds in the game are one drawing each (no
+`_2`), so the new things are too; the eighth cell of `things_3` gives a second ruby to
+choose from. The ruby is the one red gem: the crown has blue and green stones, the ring
+a pale-blue diamond, the sock green stripes, the collar is blue. The pocket watch is
+silver so that it is not taken for the gold coin. The sardine tin is closed and the treat
+bag shows a paw, never a fish: the fish is a cat find of its own. No new drawing shows a
+find of its mode (places spec 2.2); each prompt says so. The long sheets keep the places
+spec's numbers (55 to 59); the market hut and the snowy cobble are skipped (spec A1). The
+store banner is asked for at 16:9 (the image tool makes nothing wider) with its top and
+bottom 7% plain, and cropped.
+
+**Replaced files are kept**: before a sheet of this round first writes over a file, the
+file is copied once to `output/old/<name>_before.png` (`necklace`, `fir_tree`,
+`fir_tree_2`, `workbench`, `sack`, `ic_launcher_<density>`, `feature_graphic`); every
+write is atomic (12.19). The launcher icons are now written atomically too.
+
+**The plan** (`long_objects_plan.json`, key `ruby_round`): every new kind with its shape,
+"on it", landmark, `on_ice` (toboggan, snow bank, ice sculpture), its rooms in the places
+spec and its file names; the roof-tile floor; the things; the redrawn files. The winter
+kinds are also added to the plan of the Christmas places now in `christmas.dart` (Ice
+Rink, Skating Rink, Open Ice, Sledge Hill, the Frozen Ponds, Stalls, Hay Loft), with the
+tool bench in Grandma's Garage and the coal heap in the Snow Train's Engine. `lib/data/`
+decides; nothing is in the packs before its drawing comes.
+
+**The checks of the prompt writer follow the data's move** (the waiting places joined
+`christmas.dart` and the new `cats.dart` the same day): a place gone from
+`more_settings.dart` is a note, not a stop; the objects of the places that waited have no
+second variant yet (a note: clock, mannequin, ski lift); one-square kinds drawn in both
+variants on a sheet of their own (the ball basket, the cat things) pass; the silent piece's
+names are read from `_silentNames`. The `GAME` text of every prompt speaks of a stolen ruby
+and a thief, not of a victim and a murderer (records of accepted sheets are not
+rewritten). Run on 2026-12-02 with none delivered: both scripts exit 0 and every file of
+`assets/`, `sprites/` and the launcher icons is byte for byte what it was. Not drawn again
+in this round: the TV banner (`tv_banner`, no detective under its lens), the retired gun
+and victim drawings (left on disk, spec 6).

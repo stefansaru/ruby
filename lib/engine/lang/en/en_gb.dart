@@ -40,7 +40,35 @@ const Map<String, String> enObjects = <String, String>{
   'fir tree': 'Christmas tree',
 };
 
-/// The names, in English: the key is the name, but for [enObjects].
+/// Places (`NameKind.place`) whose name is not their id with a capital:
+/// the id is one word ("frozenlake", "school_xmas"), the name as the list
+/// shows it (2026-12-02: the list said "Grandma" for Grandma's House).
+const Map<String, String> enPlaces = <String, String>{
+  'wintertown': 'Winter Town',
+  'wintercity': 'Winter City',
+  'ski': 'Ski Slope',
+  'frozenlake': 'Frozen Lake',
+  'snowtrain': 'Snow Train',
+  'winterpark': 'Winter Park',
+  'school_xmas': 'School at Christmas',
+  'grandma': "Grandma's House",
+  'home_cat': 'Home',
+  'farm_cat': 'Farm',
+  'flowers': 'Flower Market',
+  'paris': 'Paris Crossroads',
+  'flats': 'Apartment Building',
+  'catcafe': 'Cat Cafe',
+  'office': 'IT Office',
+  'police': 'Police Station',
+  'arena': 'E-sports Arena',
+  'festival': 'Music Festival',
+  'desert': 'Desert Oasis',
+  'cairo': 'Cairo Bazaar',
+  'india': 'Indian Street',
+};
+
+/// The names, in English: the key is the name, but for [enObjects] and
+/// [enPlaces].
 mixin EnNames on WordingBase, EnCommon {
   @override
   bool knows(NameKind kind, String key) => true;
@@ -48,7 +76,7 @@ mixin EnNames on WordingBase, EnCommon {
   @override
   String name(NameKind kind, String key, {String? place}) => switch (kind) {
     // A case header stores the id of its place: "home".
-    NameKind.place => capital(key),
+    NameKind.place => enPlaces[key] ?? capital(key),
     NameKind.find => enFind(key),
     NameKind.lost => lostName(key),
     NameKind.object => enObjects[key] ?? key,

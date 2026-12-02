@@ -1,14 +1,18 @@
 import 'package:flutter/foundation.dart';
 
 import '../engine/lang/lang.dart' as lang show setLanguage;
-import '../engine/model.dart' show isRandomId;
+import '../engine/model.dart' show isLessonId, isRandomId;
 import '../engine/wording.dart';
 import 'store.dart';
 
-/// What the player has done and chosen: solved cases, the mode, heads or
-/// letters, the numbers round the grid, the
-/// language, and how many extra statements they have opened in each case. Saved through a
+/// What the player has done and chosen: solved cases, the mode in use,
+/// heads or letters, the numbers round the grid, the language, and how
+/// many extra statements they have opened in each case. Saved through a
 /// [KeyValueStore]; in memory until [init] is given a real one.
+///
+/// Progress is kept per mode (owner, 2026-12-02; APP-UX-017): the ticks
+/// of each mode's cases under `solved.<mode>`, the ticks of the lessons,
+/// which count in every mode, under `solved.lessons`.
 ///
 /// One per app, reached statically: the screens listen to [solved] and
 /// [mode]. Tests call [init] with a fresh [MemoryStore] before each test;
@@ -16,11 +20,58 @@ import 'store.dart';
 abstract final class Progress {
   static KeyValueStore _store = MemoryStore();
 
+  /// What is ticked in the list of the mode in use: its own cases and the
+  /// lessons. Follows [mode].
   static final ValueNotifier<Set<String>> solved = ValueNotifier<Set<String>>(
     <String>{},
   );
 
+  /// The cases solved in each mode, and the lessons solved in any.
+  static final Map<Mode, Set<String>> _ticks = <Mode, Set<String>>{
+    for (final m in Mode.values) m: <String>{},
+  };
+  static Set<String> _lessons = <String>{};
+
+  /// The mode of the door in use (APP-UX-017): chosen on the main page
+  /// only, and not saved, since the game always opens there.
   static final ValueNotifier<Mode> mode = ValueNotifier<Mode>(Mode.detective);
+
+  /// What is ticked in the list of [m]: its cases and the lessons.
+  static Set<String> solvedIn(Mode m) => <String>{..._ticks[m]!, ..._lessons};
+
+  static String _ticksKey(Mode m) => 'solved.${m.name}';
+  static const String _lessonsKey = 'solved.lessons';
+
+  /// The ticks saved before progress was kept per mode (one list under
+  /// `solved`), shared out (APP-UX-017): a lesson's to the lessons, a
+  /// Christmas case's to Christmas, an everyday case's to both Detective
+  /// and Cats, because the old list showed it ticked in both and the tick
+  /// did not say in which it was made.
+  static (Map<Mode, Set<String>>, Set<String>) splitOldTicks(
+    Iterable<String> ids,
+  ) {
+    final ticks = <Mode, Set<String>>{
+      for (final m in Mode.values) m: <String>{},
+    };
+    final lessons = <String>{};
+    for (final id in ids) {
+      if (id.isEmpty || isRandomId(id)) continue;
+      if (isLessonId(id)) {
+        lessons.add(id);
+      } else if (id.startsWith('christmas-')) {
+        ticks[Mode.christmas]!.add(id);
+      } else {
+        ticks[Mode.detective]!.add(id);
+        ticks[Mode.cat]!.add(id);
+      }
+    }
+    return (ticks, lessons);
+  }
+
+  static Set<String> _ids(String? saved) => <String>{
+    for (final id in (saved ?? '').split(','))
+      if (id.isNotEmpty) id,
+  };
 
   /// People are shown as heads (true) or as letters (false), never both
   /// (owner, 2026-12-01: a picture with a letter on it was hard to read).
@@ -54,16 +105,26 @@ abstract final class Progress {
         ? spoken
         : fallback;
     lang.setLanguage(language.value);
-    final ids = store.read('solved') ?? '';
-    solved.value = <String>{
-      for (final id in ids.split(','))
-        if (id.isNotEmpty) id,
-    };
-    final saved = store.read('mode');
-    mode.value = Mode.values.firstWhere(
-      (Mode m) => m.name == saved,
-      orElse: () => Mode.detective,
-    );
+    final old = store.read('solved');
+    if (old != null && store.read(_lessonsKey) == null) {
+      // Saved before progress was kept per mode: shared out once and
+      // saved the new way. The old list is left as it was.
+      final (ticks, lessons) = splitOldTicks(_ids(old));
+      for (final m in Mode.values) {
+        _ticks[m] = ticks[m]!;
+        _save(_ticksKey(m), ticks[m]!.join(','));
+      }
+      _lessons = lessons;
+      _save(_lessonsKey, lessons.join(','));
+    } else {
+      for (final m in Mode.values) {
+        _ticks[m] = _ids(store.read(_ticksKey(m)));
+      }
+      _lessons = _ids(store.read(_lessonsKey));
+    }
+    // The game opens on the main page, in no mode's list.
+    mode.value = Mode.detective;
+    solved.value = solvedIn(mode.value);
     heads.value = store.read('tokens') != 'letters';
     gridNumbers.value = store.read('grid_numbers') != 'off';
     sound.value = store.read('sound') != 'off';
@@ -79,16 +140,26 @@ abstract final class Progress {
     }
   }
 
-  /// Cases made on request have no place in the list, so no tick.
+  /// Ticks [caseId] in the mode in use, or for every mode when it is a
+  /// lesson. Cases made on request have no place in the list, so no tick.
   static void markSolved(String caseId) {
     if (isRandomId(caseId) || solved.value.contains(caseId)) return;
-    solved.value = <String>{...solved.value, caseId};
-    _save('solved', solved.value.join(','));
+    if (isLessonId(caseId)) {
+      _lessons = <String>{..._lessons, caseId};
+      _save(_lessonsKey, _lessons.join(','));
+    } else {
+      final m = mode.value;
+      _ticks[m] = <String>{..._ticks[m]!, caseId};
+      _save(_ticksKey(m), _ticks[m]!.join(','));
+    }
+    solved.value = solvedIn(mode.value);
   }
 
+  /// Goes through the door of [value] (APP-UX-017): its list, its ticks,
+  /// its look. Not saved.
   static void setMode(Mode value) {
     mode.value = value;
-    _save('mode', value.name);
+    solved.value = solvedIn(value);
   }
 
   /// Switches the whole game to [value] at once. A language that is not
@@ -124,10 +195,20 @@ abstract final class Progress {
     _save('tokens', value ? 'heads' : 'letters');
   }
 
-  /// How many extra statements each person of [caseId] has open: one
-  /// number per person, never negative, whatever was saved.
+  /// Where the extra statements of [caseId] are kept in the mode in use:
+  /// per mode (APP-UX-017). The cats have keys of their own, since they
+  /// tell the everyday cases too; Detective keeps the keys of before, so
+  /// what was opened before the doors stays with it, and a Christmas
+  /// case's id is its own.
+  static String _extrasKey(String caseId) => mode.value == Mode.cat
+      ? 'extras.cat.$caseId'
+      : 'extras.$caseId';
+
+  /// How many extra statements each person of [caseId] has open in the
+  /// mode in use: one number per person, never negative, whatever was
+  /// saved.
   static List<int> extrasShown(String caseId, int people) {
-    final saved = (_store.read('extras.$caseId') ?? '').split(',');
+    final saved = (_store.read(_extrasKey(caseId)) ?? '').split(',');
     int at(int p) {
       final n = p < saved.length ? int.tryParse(saved[p]) ?? 0 : 0;
       return n < 0 ? 0 : n;
@@ -138,6 +219,6 @@ abstract final class Progress {
 
   static void setExtrasShown(String caseId, List<int> shown) {
     if (isRandomId(caseId)) return;
-    _save('extras.$caseId', shown.join(','));
+    _save(_extrasKey(caseId), shown.join(','));
   }
 }

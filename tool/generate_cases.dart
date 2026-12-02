@@ -37,6 +37,7 @@ void main(List<String> args) {
   final packs = <String, List<GenConfig> Function()>{
     for (final Tier t in Tier.values) t.name: () => campaign(t),
     christmasPack: christmasCampaign,
+    catPack: catCampaign,
   };
   final badTier = only != null && !packs.containsKey(only);
   if (unknown.isNotEmpty || badTier || (probe != null && probe < 1)) {

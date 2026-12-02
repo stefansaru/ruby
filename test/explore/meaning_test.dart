@@ -31,8 +31,8 @@ void main() {
       expect(s.oracle.wrong(answer), isNull, reason: '$s');
       expect(c.check(c.solution!), isNull, reason: '$s');
       expect(
-        s.oracle.murderer(answer),
-        c.people[c.murdererIn(c.solution!)].id,
+        s.oracle.answer(answer),
+        c.people[c.answerIn(c.solution!)].id,
         reason: '$s',
       );
       for (var i = 0; i < c.extras.length; i++) {

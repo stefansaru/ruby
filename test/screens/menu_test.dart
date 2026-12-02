@@ -7,11 +7,14 @@ import 'dart:io';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:ruby/engine/wording.dart';
 import 'package:ruby/main.dart';
 import 'package:ruby/screens/app_menu.dart';
 import 'package:ruby/services/progress.dart';
 import 'package:ruby/services/store.dart';
 import 'package:ruby/theme/faces.dart';
+
+import '../support/doors.dart';
 
 void main() {
   setUp(() => Progress.init(MemoryStore()));
@@ -109,6 +112,7 @@ void main() {
       'a case; American English spells it "Licenses"', (tester) async {
     await tester.pumpWidget(const DetectiveSudokuApp());
     await tester.pumpAndSettle();
+    await openDoor(tester, Progress.mode.value);
     await tester.tap(find.byType(AppMenu));
     await tester.pumpAndSettle();
     expect(find.text('Licenses'), findsNothing);
@@ -119,7 +123,7 @@ void main() {
     await tester.pump(const Duration(seconds: 1));
     expect(find.byType(LicensePage), findsOneWidget);
     final page = tester.widget<LicensePage>(find.byType(LicensePage));
-    expect(page.applicationName, 'Detective Sudoku');
+    expect(page.applicationName, words.appTitle);
     tester.state<NavigatorState>(find.byType(Navigator).first).pop();
     await tester.pump();
     await tester.pump(const Duration(seconds: 1));

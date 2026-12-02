@@ -16,6 +16,8 @@ import 'package:ruby/services/progress.dart';
 import 'package:ruby/services/random_case.dart';
 import 'package:ruby/services/store.dart';
 
+import '../support/doors.dart';
+
 void main() {
   test('the plan: a third each of 10, 11 and 12, in that order', () {
     final slots = campaign(Tier.huge);
@@ -60,6 +62,7 @@ void main() {
     addTearDown(tester.view.reset);
     await tester.pumpWidget(const DetectiveSudokuApp());
     await tester.pumpAndSettle();
+    await openDoor(tester, Progress.mode.value);
     await tester.dragUntilVisible(
       find.text('Very hard'),
       find.byType(TabBar),

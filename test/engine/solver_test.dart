@@ -39,10 +39,10 @@ void main() {
       }
     });
 
-    test('GEN-003 no solution leaves the victim alone or in a crowd', () {
+    test('GEN-003 no solution leaves the silent piece alone or in a crowd', () {
       final c = board();
       for (final pos in solveExact(c, limit: 200)) {
-        expect(c.murdererIn(pos), isNot(-1));
+        expect(c.answerIn(pos), isNot(-1));
       }
     });
 
@@ -188,7 +188,7 @@ void main() {
       expect(solveLogic(c, max: Technique.whatIf).solved, isFalse);
     });
 
-    test('GEN-031 the victim is the last person placed', () {
+    test('GEN-031 the silent piece is the last placed', () {
       final c = parseCase(starterCase);
       final r = solveLogic(c);
       expect(r.solved, isTrue);
@@ -197,20 +197,20 @@ void main() {
           if (s.technique == Technique.single) s.person!,
       ];
       expect(placed, hasLength(c.people.length));
-      expect(placed.last, c.victim);
+      expect(placed.last, c.silent);
     });
 
-    test('GEN-031 a victim the player has placed is taken as given', () {
+    test('GEN-031 a silent piece the player has placed is taken as given', () {
       final c = parseCase(starterCase);
       final r = solveLogic(
         c,
-        fixed: <int, int>{c.victim: c.solution![c.victim]},
+        fixed: <int, int>{c.silent: c.solution![c.silent]},
       );
       expect(r.solved, isTrue);
       final first = r.steps.firstWhere(
         (LogicStep s) => s.technique == Technique.single,
       );
-      expect(first.person, c.victim);
+      expect(first.person, c.silent);
     });
   });
 }

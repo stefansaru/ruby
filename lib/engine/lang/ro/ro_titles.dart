@@ -429,4 +429,16 @@ const Map<String, RoNoun> roTitleNouns = <String, RoNoun>{
   'Stocking': RoNoun('m', 'Ciorap', 'Ciorapul'),
   'Toy Train': RoNoun('n', 'Trenuleț', 'Trenulețul'),
   'Toy Drum': RoNoun('f', 'Tobiță', 'Tobița'),
+  // what the cats find: a Cats title names it ("The Sleepy Mouse";
+  // 2026-12-02, draft, TODO 142)
+  'Mouse': RoNoun('m', 'Șoricel', 'Șoricelul'),
+  'Kitten': RoNoun('m', 'Pisoi', 'Pisoiul'),
+  'Fish': RoNoun('m', 'Pește', 'Peștele'),
+  'Ball of Wool': RoNoun('n', 'Ghem de lână', 'Ghemul de lână'),
+  'Toy Bird': RoNoun('f', 'Păsărică de jucărie', 'Păsărica de jucărie'),
+  'Collar Bell': RoNoun('m', 'Clopoțel de zgardă', 'Clopoțelul de zgardă'),
+  'Feather Toy': RoNoun('f', 'Jucărie cu pene', 'Jucăria cu pene'),
+  'Cat Treat Bag': RoNoun('f', 'Punguță cu recompense', 'Punguța cu recompense'),
+  'Sardine Tin': RoNoun('f', 'Conservă de sardine', 'Conserva de sardine'),
+  'Sock': RoNoun('f', 'Șosetă', 'Șoseta'),
 };

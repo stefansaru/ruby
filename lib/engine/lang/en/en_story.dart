@@ -19,13 +19,13 @@ mixin EnStory on WordingBase, EnCommon {
   /// table by [Find.key], agreed with its noun.
   String findWhat(Find find) => find.what;
 
-  /// "took", "hid", "found": what the culprit did with [find].
+  /// "took", "found": what the one who shares its area did with [find].
   String findDid(Find find) => find.did;
 
   @override
   String pieceTitle(CaseDef c, int p, Mode mode) {
     final find = findOf(c, mode);
-    if (p != c.victim || find.named) return personName(c.people[p]);
+    if (p != c.silent || find.named) return personName(c.people[p]);
     return capital(findName(find));
   }
 
@@ -34,43 +34,39 @@ mixin EnStory on WordingBase, EnCommon {
       ? ''
       : ' (${traits.map((String t) => name(NameKind.trait, t)).join(', ')})';
 
+  /// "**The stolen ruby.** Exactly one person is in its area." (owner,
+  /// 2026-12-02; until then a victim's card said who was alone with her).
   @override
-  String victimLine(CaseDef c, Mode mode) {
-    final v = c.people[c.victim];
-    final she = v.gender == Gender.male ? 'He' : 'She';
+  String silentLine(CaseDef c, Mode mode) {
     final find = findOf(c, mode);
-    if (find.key == 'victim') {
-      return '**The victim.** $she was alone with the murderer.';
-    }
     return '**The ${findWhat(find)} ${findName(find)}.** '
         'Exactly one ${one(c, mode)} is in its ${term('area', 'area')}.';
   }
 
+  /// "**Anna** was the only person with the ruby in the **Library**. Anna
+  /// took the ruby." (owner, 2026-12-02).
   @override
   String solvedLine(CaseDef c, List<int> pos, Mode mode) {
-    final culprit = personName(c.people[c.murdererIn(pos)]);
-    final victim = personName(c.people[c.victim]);
-    final area = areaName(c, c.cells[pos[c.victim]].area);
+    final taker = personName(c.people[c.answerIn(pos)]);
+    final silent = personName(c.people[c.silent]);
+    final area = areaName(c, c.cells[pos[c.silent]].area);
     final find = findOf(c, mode);
-    if (find.key == 'victim') {
-      return '**$culprit** was alone with $victim in the **$area**. '
-          '$culprit is the murderer.';
-    }
     // "the only cat with the mouse", "the only friend with the star".
     final only = one(c, mode);
-    final with_ = find.named ? victim : 'the ${findName(find)}';
-    return '**$culprit** was the only $only with $with_ in the **$area**. '
-        '$culprit ${findDid(find)} the ${findName(find)}.';
+    final with_ = find.named ? silent : 'the ${findName(find)}';
+    return '**$taker** was the only $only with $with_ in the **$area**. '
+        '$taker ${findDid(find)} the ${findName(find)}.';
   }
 
   @override
   List<String> howToPlay(Mode mode) {
     final (who, last, answer) = switch (mode) {
+      // The owner's words of 2026-12-02.
       Mode.detective => (
         'suspect',
-        'the **victim**, or the thing that was stolen or hidden: that is',
-        'The one person in the same area as the victim is the **murderer**; '
-            'the one beside a thing **took** or **hid** it.',
+        '**what was stolen**: it is',
+        'The one person in the same area as it is the **thief**: they took '
+            'it.',
       ),
       Mode.cat => (
         'cat',
@@ -185,8 +181,11 @@ mixin EnHints on WordingBase, EnCommon, EnStory {
   @override
   String hintTakeOff(CaseDef c, int person, Mode mode) {
     final who = c.people[person];
-    final thing = who.isVictim && !findOf(c, mode).named;
-    final them = thing ? 'it' : (who.gender == Gender.male ? 'him' : 'her');
+    final find = findOf(c, mode);
+    final thing = who.isSilent && !find.named;
+    final them = thing
+        ? 'it'
+        : (who.gender == Gender.male ? 'him' : 'her');
     return 'Take ${piece(c, person, mode)} off this square and place $them '
         'elsewhere.';
   }
@@ -195,27 +194,24 @@ mixin EnHints on WordingBase, EnCommon, EnStory {
   /// or who said the statement and the statement itself.
   String because(CaseDef c, int? index, Mode mode, int? lie) {
     if (index == null) return '';
-    if (index == victimRule) {
+    if (index == silentRule) {
       final find = findOf(c, mode);
       // "Its area", not "that area": said also when the area is not yet
       // one the grid can light (2026-12-02, TODO 186).
-      if (find.key == 'victim') {
-        return 'The victim was alone with the murderer, so the '
-            "victim's ${term('area', 'area')} holds exactly **two** people.";
-      }
       if (find.named) {
         return 'One cat found the ${findName(find)}, so its '
             "${term('area', 'area')} holds exactly **two**.";
       }
+      // "Only one person took the ruby, so its area holds the ruby and
+      // exactly one person." (owner, 2026-12-02).
       final who = one(c, mode);
       return 'Only one $who ${findDid(find)} the ${findName(find)}, so its '
           "${term('area', 'area')} holds the ${findName(find)} and exactly "
           '**one** $who.';
     }
     if (index == noTouchRule) {
-      return mode == Mode.detective && c.lost == null
-          ? 'No two people were next to each other.'
-          : 'No two were next to each other.';
+      // A ruby is no person: the rule names nobody (2026-12-02).
+      return 'No two were next to each other.';
     }
     final what = c.clues[index];
     // The statement keeps its links: a hint's words open the glossary as
@@ -251,6 +247,19 @@ mixin EnHints on WordingBase, EnCommon, EnStory {
         final line = isRow ? '**Row ${index + 1}**' : '**Column ${index + 1}**';
         return '$line$where must hold someone, and only ${named(s.person)} '
             'can still be there.';
+      case Technique.oneFreeSquare:
+        // The owner's sentence (2026-12-02): somebody stands on the one
+        // free square of a line, not yet known who.
+        final (grid, isRow, index) = s.line!;
+        final where = two ? ' of the ${gridName(c, grid)}' : '';
+        final cell = c.cells[s.square!];
+        final line = isRow ? '**Row ${index + 1}**' : '**Column ${index + 1}**';
+        final across = isRow
+            ? '**column ${cell.col + 1}**'
+            : '**row ${cell.row + 1}**';
+        return '$line$where has one free square left, so someone stands on '
+            '**${square(c, s.square!)}**, and nobody else can be in '
+            '$across${two ? ' there' : ''}.';
       case Technique.intersection:
         // Owner, 2026-12-01 (problem 26): "in one line" was said of two
         // squares that only crossed. Now the line, or the squares, named.
@@ -335,8 +344,8 @@ mixin EnHints on WordingBase, EnCommon, EnStory {
             'them';
       case DeadEndKind.count:
         final i = dead.clue;
-        if (i == null || i == victimRule) {
-          return "what ${piece(c, c.victim, mode)}'s card says could not be "
+        if (i == null || i == silentRule) {
+          return "what ${piece(c, c.silent, mode)}'s card says could not be "
               'true';
         }
         if (i == noTouchRule) return 'two would be next to each other';

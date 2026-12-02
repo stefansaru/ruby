@@ -21,8 +21,11 @@ const List<(String, String)> _names = <(String, String)>[
   ('Wanda', 'Will'), ('Zoe', 'Zak'), //
 ];
 
-/// The victim is always a V, so the black "V" disc reads as "victim".
-const List<(String, String)> _victims = <(String, String)>[
+/// The silent piece of an everyday case has the letter V, which no suspect
+/// can have (suspects take A to L, GEN-030), and a V-name: the name of the
+/// mouse or the kitten in Cats mode. Until 2026-12-02 the V read as
+/// "victim" (GEN-059).
+const List<(String, String)> _silentNames = <(String, String)>[
   ('Vera', 'Victor'),
   ('Viola', 'Vince'),
   ('Vicky', 'Vlad'),
@@ -163,6 +166,12 @@ const int christmasTitleCount = 60;
 String christmasTitle(String lost, int index) =>
     'The ${christmasTitleAdjectives[index % christmasTitleCount]} '
     '${lostTitleNoun(lost)}';
+
+/// "The Sleepy Mouse": a Cats case is named after its find, whose English
+/// name is [find] (GEN-061; places spec C6).
+String catTitle(String find, int index) =>
+    'The ${catTitleAdjectives[index % catTitleAdjectives.length]} '
+    '${findTitleNoun(find)}';
 
 /// A scene, a cast and a rule-abiding placement, or null when this draw
 /// did not work out (the caller draws again).
@@ -507,38 +516,43 @@ CaseDef? drawScene(GenConfig cfg, Random rnd) {
       ObjectKind(k.code, k.name, canOccupy: k.sit),
   ];
 
-  // Cast: suspects A, B, C... and, listed last, a victim whose name
-  // begins with V (GEN-030).
+  // Cast: suspects A, B, C... and, listed last, the silent piece with the
+  // letter V (GEN-030). The silent piece is a thing to the rules and has
+  // no look (GEN-059), so no look is drawn for it.
   final n = cfg.people;
   final lost = cfg.lost;
   final people = lost != null
       ? _christmasPeople(lost, n, rnd, looks: cfg.traits)
       : <Person>[];
-  final victimName = lost != null
-      ? _victims.first
-      : _victims[rnd.nextInt(_victims.length)];
+  final silentName = lost != null
+      ? _silentNames.first
+      : _silentNames[rnd.nextInt(_silentNames.length)];
   if (lost == null) {
     people.addAll(<Person>[
       for (var p = 0; p < n; p++)
         () {
           final male = rnd.nextBool();
-          final (her, his) = p == n - 1 ? victimName : _names[p];
+          final silent = p == n - 1;
+          final (her, his) = silent ? silentName : _names[p];
           final name = male ? his : her;
           return Person(
             id: name[0],
             name: name,
             gender: male ? Gender.male : Gender.female,
-            traits: cfg.traits ? _drawLooks(rnd) : const <String>{},
-            isVictim: p == n - 1,
+            traits: cfg.traits && !silent ? _drawLooks(rnd) : const <String>{},
+            isSilent: silent,
           );
         }(),
     ]);
   }
 
+  final find = cfg.find;
   final scene = CaseDef(
     id: cfg.id,
     title: lost != null
         ? christmasTitle(lost, cfg.titleIndex)
+        : find != null
+        ? catTitle(find, cfg.titleIndex)
         : titleFor(setting, cfg.titleIndex),
     setting: cfg.setting,
     grids: grids,
@@ -589,7 +603,7 @@ Set<String> _drawLooks(Random rnd) {
 }
 
 /// [n] - 1 of the Christmas cast in a drawn order and, listed last where
-/// the victim is, what is lost.
+/// the silent piece is, what is lost.
 ///
 /// With [looks] each of the cast is given looks for this case exactly as
 /// everyday people are ([_drawLooks], GEN-042): drawn anew for every
@@ -624,7 +638,7 @@ List<Person> _christmasPeople(
       id: lostId,
       name: lostPersonName(lost),
       gender: Gender.male,
-      isVictim: true,
+      isSilent: true,
     ),
   ];
 }
@@ -660,7 +674,7 @@ List<Opening> _drawOpenings(CaseDef c, List<AreaSpec> specs, Random rnd) {
 }
 
 /// One person per row and column on squares that can hold a person, the
-/// victim alone with exactly one suspect.
+/// silent piece alone with exactly one suspect.
 List<int>? _drawPlacement(CaseDef c, Random rnd) {
   final n = c.people.length;
   for (var attempt = 0; attempt < 300; attempt++) {
@@ -696,7 +710,7 @@ List<int>? _drawPlacement(CaseDef c, Random rnd) {
       }
     }
     if (!ok) return null; // No placement fits this scene at all.
-    if (c.murdererIn(pos) < 0) continue;
+    if (c.answerIn(pos) < 0) continue;
     if (c.noTouch) {
       var touch = false;
       for (var p = 0; p < n && !touch; p++) {

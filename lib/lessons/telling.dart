@@ -39,12 +39,12 @@ CaseDef lessonCase(Lesson lesson, Mode mode) {
     openings: c.openings,
     people: <Person>[
       for (final p in c.people)
-        if (p.isVictim)
+        if (p.isSilent)
           Person(
             id: lostId,
             name: lostPersonName(lost),
             gender: p.gender,
-            isVictim: true,
+            isSilent: true,
           )
         else
           _cast(christmasCast[next++]),

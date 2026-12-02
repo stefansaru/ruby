@@ -14,6 +14,8 @@ import 'package:ruby/services/store.dart';
 import 'package:ruby/widgets/case_grid.dart';
 import 'package:ruby/widgets/term_picture.dart';
 
+import '../support/doors.dart';
+
 String plain(String s) => s.replaceAll('**', '');
 
 void main() {
@@ -67,10 +69,11 @@ void main() {
   testWidgets('the app opens on the packs and into a case', (tester) async {
     await tester.pumpWidget(const DetectiveSudokuApp());
     await tester.pumpAndSettle();
+    await openDoor(tester, Progress.mode.value);
     // The lessons are the first tab; the cases start on the second.
     await tester.tap(find.text('Very easy'));
     await tester.pumpAndSettle();
-    expect(find.text('Detective Sudoku'), findsOneWidget);
+    expect(find.text(words.modeLabel(Mode.detective)), findsOneWidget);
     expect(find.text('Tutorial'), findsOneWidget);
     expect(find.text('Very easy'), findsOneWidget);
     expect(find.text('Expert'), findsOneWidget);
@@ -78,13 +81,15 @@ void main() {
     await tester.tap(find.text(first.title));
     await tester.pumpAndSettle();
     expect(find.byType(CaseGrid), findsOneWidget);
-    expect(find.textContaining('alone with the murderer'), findsOneWidget);
+    // The silent piece's card: a thing was stolen (GEN-059).
+    expect(find.textContaining('The stolen '), findsOneWidget);
   });
 
   testWidgets('a solved case shows a green tick in the list', (tester) async {
     final first = parseCase(casePacks['tutorial']!.first);
     await tester.pumpWidget(const DetectiveSudokuApp());
     await tester.pumpAndSettle();
+    await openDoor(tester, Progress.mode.value);
     // The lessons are the first tab; the cases start on the second.
     await tester.tap(find.text('Very easy'));
     await tester.pumpAndSettle();
@@ -96,10 +101,13 @@ void main() {
     expect(tick.semanticLabel, 'Solved');
   });
 
-  testWidgets('the menu switches to cat mode, to letters and back, and is '
-      'the same in a case', (tester) async {
+  testWidgets('APP-UX-017 the menu switches to letters and back, and is '
+      'the same in a case; the Cats door tells the cases as cats', (
+    tester,
+  ) async {
     await tester.pumpWidget(const DetectiveSudokuApp());
     await tester.pumpAndSettle();
+    await openDoor(tester, Mode.cat);
     // The lessons are the first tab; the cases start on the second.
     await tester.tap(find.text('Very easy'));
     await tester.pumpAndSettle();
@@ -113,35 +121,19 @@ void main() {
     await tester.pumpAndSettle();
     expect(Progress.heads.value, isFalse);
 
-    await tester.tap(find.byTooltip('Menu'));
-    await tester.pumpAndSettle();
-    await tester.tap(find.text('Cat mode'));
-    await tester.pumpAndSettle();
     expect(Progress.mode.value, Mode.cat);
-    final first = parseCase(casePacks['tutorial']!.first);
+    // The Cats door has its own cases since 2026-12-02 (GEN-061).
+    final first = parseCase(catPacks['tutorial']!.first);
     await tester.tap(find.text(first.title));
     await tester.pumpAndSettle();
     expect(find.textContaining('The hidden mouse'), findsOneWidget);
     expect(find.textContaining('murderer'), findsNothing);
-    // The same menu inside the case: back to the detective story, which
-    // re-tells the open case, and on to the glossary.
+    // The same menu inside the case: heads again, and on to the glossary.
     await tester.tap(find.byTooltip('Menu'));
     await tester.pumpAndSettle();
     await tester.tap(find.text('Heads'));
     await tester.pumpAndSettle();
     expect(Progress.heads.value, isTrue);
-    await tester.tap(find.byTooltip('Menu'));
-    await tester.pumpAndSettle();
-    // An everyday case cannot be told as a Christmas case, so inside it
-    // that story is greyed in the menu (2026-12-01: it was offered, and only
-    // the tick moved).
-    CheckedPopupMenuItem<String> entry(String label) =>
-        tester.widget(find.widgetWithText(CheckedPopupMenuItem<String>, label));
-    expect(entry('Christmas mode').enabled, isFalse);
-    expect(entry('Cat mode').enabled, isTrue);
-    await tester.tap(find.text('Detective mode'));
-    await tester.pumpAndSettle();
-    expect(find.textContaining('The hidden mouse'), findsNothing);
     await tester.tap(find.byTooltip('Menu'));
     await tester.pumpAndSettle();
     await tester.tap(find.text('Glossary'));
@@ -154,6 +146,7 @@ void main() {
     tallPhone(tester);
     await tester.pumpWidget(const DetectiveSudokuApp());
     await tester.pumpAndSettle();
+    await openDoor(tester, Progress.mode.value);
     // On the Tutorial tab it makes a very easy case.
     expect(find.byKey(const ValueKey<String>('random-tutorial')), findsOne);
     for (final (label, tier) in <(String, String)>[
@@ -186,17 +179,11 @@ void main() {
     tallPhone(tester);
     await tester.pumpWidget(const DetectiveSudokuApp());
     await tester.pumpAndSettle();
-    // The lessons are the first tab; the cases start on the second.
-    await tester.tap(find.text('Very easy'));
-    await tester.pumpAndSettle();
-    await tester.tap(find.byTooltip('Menu'));
-    await tester.pumpAndSettle();
-    await tester.tap(find.text('Christmas mode'));
-    await tester.pumpAndSettle();
+    await openDoor(tester, Mode.christmas);
     expect(Progress.mode.value, Mode.christmas);
     // The Christmas pack in place of the tier packs, with its six levels:
     // "Very hard" too since the cast is twelve (the evening of 2026-12-01).
-    expect(find.text(christmasTitleBar), findsOneWidget);
+    expect(find.text(words.modeLabel(Mode.christmas)), findsOneWidget);
     for (final level in <String>[
       'Tutorial',
       'Very easy',
@@ -227,18 +214,19 @@ void main() {
     expect(Progress.solved.value, contains(c.id));
   });
 
-  testWidgets('GEN-042 a saved Christmas mode comes back, and other modes '
-      'never tell a tier case as Christmas', (tester) async {
+  testWidgets('APP-UX-017 GEN-042 the mode is a door, not a setting, and a '
+      'tier case is never told as Christmas', (tester) async {
     final store = MemoryStore();
     Progress.init(store);
     Progress.setMode(Mode.christmas);
     await tester.pump();
     Progress.init(store);
-    expect(Progress.mode.value, Mode.christmas);
+    expect(Progress.mode.value, Mode.detective);
+    Progress.setMode(Mode.christmas);
     // A tier case opened while Christmas is chosen is a detective case.
     await open(tester, 'tutorial');
     await tester.pumpAndSettle();
-    expect(find.textContaining('The victim.'), findsOneWidget);
+    expect(find.textContaining('The stolen '), findsOneWidget);
     expect(find.textContaining('The lost'), findsNothing);
   });
 
@@ -251,6 +239,7 @@ void main() {
     Progress.setMode(Mode.christmas);
     await tester.pumpWidget(const DetectiveSudokuApp());
     await tester.pumpAndSettle();
+    await openDoor(tester, Progress.mode.value);
     // The lessons are the first tab; the cases start on the second.
     await tester.tap(find.text('Very easy'));
     await tester.pumpAndSettle();
@@ -282,7 +271,7 @@ void main() {
     );
     expect(find.textContaining('The stolen wallet'), findsOneWidget);
     expect(find.textContaining('Wallet'), findsOneWidget);
-    expect(find.textContaining(c.people[c.victim].name), findsNothing);
+    expect(find.textContaining(c.people[c.silent].name), findsNothing);
     for (var p = 0; p < c.people.length; p++) {
       await tapPerson(tester, c.people[p].id);
       await tapCell(tester, c, c.solution![p]);
@@ -400,6 +389,7 @@ void main() {
     RandomCases.inBackground = (tier) async => RandomCases.make(tier, 7);
     await tester.pumpWidget(const DetectiveSudokuApp());
     await tester.pumpAndSettle();
+    await openDoor(tester, Progress.mode.value);
     // The lessons are the first tab; the cases start on the second.
     await tester.tap(find.text('Very easy'));
     await tester.pumpAndSettle();
@@ -578,15 +568,11 @@ void main() {
         await tapCell(tester, c, answer[p]);
       }
       expect(find.text('Case solved'), findsOneWidget);
-      // What the case is about takes turns (GEN-043): a murder, or a
-      // thing somebody took or hid.
+      // What the case is about takes turns (GEN-043, GEN-059): a thing
+      // somebody took.
       final about = findOf(c);
       expect(
-        find.textContaining(
-          about.key == 'victim'
-              ? 'is the murderer'
-              : '${about.did} the ${about.name}',
-        ),
+        find.textContaining('${about.did} the ${about.name}'),
         findsOneWidget,
       );
       expect(find.byIcon(Icons.cancel), findsNothing);

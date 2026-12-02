@@ -45,12 +45,14 @@ const Map<String, (String, String)> _genderedPlural =
     };
 
 /// The prepositions a placeholder can stand behind: `{A:de}` is "de Anna"
-/// in Brazil and "da Anna" in Portugal, `{V:a}` is "à vítima".
+/// in Brazil and "da Anna" in Portugal, `{V:a}` is "ao rubi".
 const Set<String> _preps = <String>{'de', 'em', 'a', 'por', 'para', 'com'};
 
 mixin PtUi on WordingBase, PtNames, PtCommon, PtStatements, PtStory, PtHints {
+  /// The working name "Ruby Detective Sudoku", English in every language
+  /// (owner, 2026-12-02).
   @override
-  String get appTitle => 'Detetive Sudoku';
+  String get appTitle => 'Ruby Detective Sudoku';
 
   /// The title of the case list in Christmas mode.
   @override
@@ -72,9 +74,11 @@ mixin PtUi on WordingBase, PtNames, PtCommon, PtStatements, PtStory, PtHints {
 
   @override
   String modeLabel(Mode mode) => switch (mode) {
-    Mode.detective => 'Modo detetive',
-    Mode.cat => 'Modo gato',
-    Mode.christmas => 'Modo Natal',
+    // The three doors of the main page (owner, 2026-12-02: "Detective /
+    // Cats / Christmas").
+    Mode.detective => 'Detetive',
+    Mode.cat => 'Gatos',
+    Mode.christmas => 'Natal',
   };
 
   @override
@@ -227,6 +231,8 @@ mixin PtUi on WordingBase, PtNames, PtCommon, PtStatements, PtStory, PtHints {
   @override
   Set<String> get sameAsEnglish => const <String>{
     'Menu',
+    // The game's name is English in every language (owner, 2026-12-02).
+    'Ruby Detective Sudoku',
     'Tutorial',
     'Hall',
     'Bar',
@@ -269,7 +275,7 @@ mixin PtUi on WordingBase, PtNames, PtCommon, PtStatements, PtStory, PtHints {
   ///
   /// - for a person (`{A}`) and the silent one (`{V}`): `S` at the start
   ///   of a sentence ("A Anna" in Portugal), `de`, `em`, `a`, `por`,
-  ///   `para`, `com` behind that preposition ("da vítima", "pelo Ben"),
+  ///   `para`, `com` behind that preposition ("do rubi", "pelo Ben"),
   ///   and the words that follow the gender: `o`, `e` (an ending), `pron`,
   ///   `um`, `esse`, `proximo`, `unico`, `outro`, `seu`, `ele`, `dele`;
   /// - for `{one}`: the same gender words ("{one:um} {one}" is "uma
@@ -282,7 +288,7 @@ mixin PtUi on WordingBase, PtNames, PtCommon, PtStatements, PtStory, PtHints {
   ///   "ele" and "ela": "homem", "homens", "Homens", "mulheres"; among the
   ///   cats "macho", "machos", "Machos", "fêmeas"; at Christmas "menino",
   ///   "meninos", "Meninos", "meninas". `{Men:os}` is "Os homens";
-  /// - for `{culprit}`: `g` for whoever it may be ("o assassino").
+  /// - for `{culprit}`: `g` for whoever it may be ("o ladrão").
   @override
   String? lessonWord(String key, String? form, CaseDef c, Mode mode) {
     final find = findOf(c, mode);
@@ -295,25 +301,23 @@ mixin PtUi on WordingBase, PtNames, PtCommon, PtStatements, PtStory, PtHints {
         return lessonSquareWord(c, form);
       case 'V':
       case 'TheV':
-        // "a vítima" in the detective's story; the thing or the animal
-        // by its name in the others.
-        final n = find.named && !christmas && mode != Mode.cat
-            ? nounOf(NameKind.find, 'victim')
-            : findNoun(find);
+        // The thing or the animal by its name: "o rubi", "o ratinho".
+        final n = findNoun(find);
         return _piece(key == 'TheV' ? 'S' : form, artigo(n), n.$1, isFem(n));
       case 'culprit':
+        // "o ladrão" / "a ladra" since 2026-12-02 (owner: "the thief").
         final solution = c.solution;
         final male =
             form == 'g' ||
             solution == null ||
-            c.murdererIn(solution) < 0 ||
-            c.people[c.murdererIn(solution)].gender == Gender.male;
+            c.answerIn(solution) < 0 ||
+            c.people[c.answerIn(solution)].gender == Gender.male;
         if (form != null && form != 'g') return null;
         if (christmas) return 'quem $achou ${aCoisa(find)}';
         if (mode == Mode.cat) {
           return '${male ? 'o gato' : 'a gata'} que $achou ${aCoisa(find)}';
         }
-        return male ? 'o assassino' : 'a assassina';
+        return male ? 'o ladrão' : 'a ladra';
       case 'one':
         switch (form) {
           case null:

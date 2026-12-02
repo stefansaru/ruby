@@ -3,8 +3,10 @@
 /// tests and `tool/check_cases.dart` both run it over every case.
 library;
 
+import '../data/cats.dart';
 import '../data/christmas.dart';
 import '../data/settings.dart';
+import '../data/title_words.dart';
 import '../engine/case_text.dart';
 import '../engine/clue.dart';
 import '../engine/exact_solver.dart';
@@ -12,6 +14,8 @@ import '../engine/logic_solver.dart';
 import '../engine/model.dart';
 import '../engine/objects.dart';
 import '../engine/openings.dart';
+import '../engine/story.dart';
+import 'gen_campaign.dart' show catPack, christmasPack;
 import 'gen_clues.dart';
 import 'gen_config.dart';
 
@@ -26,6 +30,9 @@ String? checkShipped(String text, Tier tier) {
   final answer = c.solution;
   if (answer == null) return 'no certified solution';
 
+  // A case of a mode's pack is in a place of its mode (GEN-061).
+  final wrongPlace = placeOfOtherMode(c);
+  if (wrongPlace != null) return wrongPlace;
   final misplaced =
       misplacedObject(c) ??
       misshapenObject(c) ??
@@ -38,15 +45,21 @@ String? checkShipped(String text, Tier tier) {
       crowdedKind(c) ??
       misplacedGrid(c);
   if (misplaced != null) return misplaced;
-  final victim = c.people[c.victim];
-  if (c.victim != c.people.length - 1) return 'the victim is not listed last';
+  final silent = c.people[c.silent];
+  if (c.silent != c.people.length - 1) {
+    return 'the silent piece is not listed last';
+  }
+  // The find is a thing: it wears nothing (GEN-059).
+  if (silent.traits.isNotEmpty) return 'the silent piece has a look';
+  final title = catTitleFault(c);
+  if (title != null) return title;
   final lost = c.lost;
   if (lost != null) {
-    if (victim.id != lostId || victim.name != lostPersonName(lost)) {
+    if (silent.id != lostId || silent.name != lostPersonName(lost)) {
       return 'what is lost is not listed as $lostId ${lostPersonName(lost)}';
     }
     for (final p in c.people) {
-      if (p.isVictim) continue;
+      if (p.isSilent) continue;
       final known = christmasCast.any(
         (CastMember m) => m.id == p.id && m.name == p.name,
       );
@@ -66,7 +79,6 @@ String? checkShipped(String text, Tier tier) {
         return '${p.name} has a look, and the ${tier.name} level has none';
       }
     }
-    if (victim.traits.isNotEmpty) return 'what is lost has a look';
     for (final clue in <Clue>[...c.clues, ...c.extras]) {
       final who = switch (clue) {
         Others(:final Selector who) || Group(:final Selector who) => who,
@@ -77,8 +89,8 @@ String? checkShipped(String text, Tier tier) {
             'none';
       }
     }
-  } else if (victim.id != 'V' || !victim.name.startsWith('V')) {
-    return 'the victim ${victim.name} does not begin with V';
+  } else if (silent.id != 'V' || !silent.name.startsWith('V')) {
+    return 'the silent piece ${silent.name} does not begin with V';
   }
   // A hat, glasses, a scarf, in every mode: a statement can only count a
   // look somebody has, so this covers the statements.
@@ -96,6 +108,17 @@ String? checkShipped(String text, Tier tier) {
     return 'a door or window is on the map but in no clue';
   }
   final said = <String>{};
+  // No two people make the same statement (GEN-063).
+  final same = sameStatement(c, <Clue>[...c.clues, ...c.extras]);
+  if (same != null) {
+    return '"${statementKey(c, same)}" is said by two people';
+  }
+  // An extra narrows its speaker's squares, never to one (GEN-062).
+  for (var i = 0; i < c.extras.length; i++) {
+    final x = c.extras[i];
+    final fault = extraFault(c, x, <Clue>[...c.clues, ...c.extras.take(i)]);
+    if (fault != null) return 'the extra "${clueNotation(c, x)}" $fault';
+  }
   for (final clue in <Clue>[...c.clues, ...c.extras]) {
     if (!said.add(clueNotation(c, clue))) return 'a statement is repeated';
     // Nobody on a hay bale is said to be beside one (GEN-049).
@@ -112,7 +135,7 @@ String? checkShipped(String text, Tier tier) {
 
   // Every suspect speaks.
   for (var p = 0; p < c.people.length; p++) {
-    if (p == c.victim) continue;
+    if (p == c.silent) continue;
     if (!c.clues.any((Clue clue) => clue.subject == p)) {
       return '${c.people[p].name} says nothing';
     }
@@ -138,8 +161,8 @@ String? checkShipped(String text, Tier tier) {
     for (final LogicStep s in grade.steps)
       if (s.technique == Technique.single) s.person!,
   ];
-  if (placements.isEmpty || placements.last != c.victim) {
-    return 'the victim is not the last person placed';
+  if (placements.isEmpty || placements.last != c.silent) {
+    return 'the silent piece is not the last placed';
   }
 
   // Nothing said can be left out.
@@ -156,6 +179,53 @@ String? checkShipped(String text, Tier tier) {
     }
   }
   return null;
+}
+
+final RegExp _packId = RegExp(
+  r'^(?:random-)?(?:(cat|christmas)-)?(?:tutorial|easy|normal|hard|expert|huge)-\d+$',
+);
+
+/// The mode whose pack (or whose cases made on request) the case [id]
+/// belongs to, by its id: "cat-easy-003" is a Cats case, "christmas-..." a
+/// Christmas one, "easy-003" a Detective one; null for an id of no pack (a
+/// lesson, a test's case).
+Mode? modeOfId(String id) {
+  final m = _packId.firstMatch(id);
+  if (m == null) return null;
+  return switch (m.group(1)) {
+    catPack => Mode.cat,
+    christmasPack => Mode.christmas,
+    _ => Mode.detective,
+  };
+}
+
+/// The places of [mode] (GEN-061): the Detective ones, the cats' twelve,
+/// the Christmas twelve.
+List<SettingDef> placesOf(Mode mode) => switch (mode) {
+  Mode.detective => settings,
+  Mode.cat => catSettings,
+  Mode.christmas => christmasSettings,
+};
+
+/// Null when a case of a mode's pack takes place in one of that mode's
+/// places (GEN-061), otherwise what is wrong. A case of no pack is not
+/// judged.
+String? placeOfOtherMode(CaseDef c) {
+  final mode = modeOfId(c.id);
+  if (mode == null) return null;
+  if (placesOf(mode).any((SettingDef s) => s.id == c.setting)) return null;
+  return 'a ${mode.name} case in ${c.setting}, which is not a place of '
+      'its mode';
+}
+
+/// Null when a Cats case is named after its find (GEN-061: "The Sleepy
+/// Mouse", the find that is the case's by its number, `findOf`), or when
+/// [c] is no Cats case; otherwise what is wrong.
+String? catTitleFault(CaseDef c) {
+  if (modeOfId(c.id) != Mode.cat) return null;
+  final noun = findTitleNoun(findOf(c, Mode.cat).name);
+  final named = catTitleAdjectives.any((String a) => c.title == 'The $a $noun');
+  return named ? null : 'the title "${c.title}" does not name the $noun';
 }
 
 /// Null when every door of [c] stands where one fits (GEN-044), otherwise

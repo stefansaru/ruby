@@ -5,6 +5,7 @@ library;
 
 import 'dart:math';
 
+import '../engine/atoms.dart';
 import '../engine/case_text.dart';
 import '../engine/clue.dart';
 import '../engine/exact_solver.dart';
@@ -107,6 +108,65 @@ bool besideOwnKind(CaseDef c, List<int> pos, Clue clue) {
   };
 }
 
+/// What [clue] says with its speaker left out: "is on c", "with B", "others
+/// m 1". Two statements of two people with the same key say the same
+/// thing (GEN-063); a statement about nobody in particular is its whole
+/// notation.
+String statementKey(CaseDef c, Clue clue) {
+  final text = clueNotation(c, clue);
+  return clue.subject == null ? text : text.substring(text.indexOf(' ') + 1);
+}
+
+/// The first statement of [clues] that says what a statement of another
+/// person said before it (GEN-063), or null.
+Clue? sameStatement(CaseDef c, List<Clue> clues) {
+  final said = <String, int?>{};
+  for (final clue in clues) {
+    final key = statementKey(c, clue);
+    if (said.containsKey(key) && said[key] != clue.subject) return clue;
+    said[key] = clue.subject;
+  }
+  return null;
+}
+
+/// The squares a person can stand on where [clue] lets its speaker [p]
+/// stand, judged by the clue alone (`Atoms` without the case's rules): all
+/// of them for a statement that says nothing of the speaker's own square
+/// ("was alone", "was with Ben").
+Set<int> squaresAllowed(CaseDef c, Clue clue, int p) {
+  final tests = <CellTest>[
+    for (final UnaryAtom u in Atoms(c, <Clue>[clue], rules: false).unary)
+      if (u.person == p) u.test,
+  ];
+  return <int>{
+    for (var x = 0; x < c.cells.length; x++)
+      if (c.canOccupy(x) && tests.every((CellTest t) => t.test(c, x))) x,
+  };
+}
+
+/// Why [extra] may not be told on the card of its speaker, who has already
+/// said [said] (their statements on the card and the extras before it), or
+/// null when it may (GEN-062; owner, 2026-12-02: "an extra must narrow its
+/// speaker's squares but never to one square"). It narrows: some square
+/// the speaker's own statements allow, it does not. Never to one: what
+/// they allow together with it is two squares or more, so an extra never
+/// gives the square away.
+String? extraFault(CaseDef c, Clue extra, List<Clue> said) {
+  final p = extra.subject;
+  if (p == null) return 'is about nobody in particular';
+  var own = <int>{
+    for (var x = 0; x < c.cells.length; x++)
+      if (c.canOccupy(x)) x,
+  };
+  for (final clue in said) {
+    if (clue.subject == p) own = own.intersection(squaresAllowed(c, clue, p));
+  }
+  final left = own.intersection(squaresAllowed(c, extra, p));
+  if (left.length == own.length) return "adds nothing to the speaker's own";
+  if (left.length < 2) return 'gives the square away';
+  return null;
+}
+
 class Candidate {
   Candidate(this.clue, this.family);
   final Clue clue;
@@ -126,8 +186,8 @@ List<Candidate> listCandidates(CaseDef c, List<int> pos, Tier tier) {
   }
 
   final n = c.people.length;
-  final victim = c.victim;
-  final victimArea = c.cells[pos[victim]].area;
+  final silent = c.silent;
+  final silentArea = c.cells[pos[silent]].area;
   final multi = c.grids.length > 1;
   final hasDoor = c.openings.any((Opening o) => o.isDoor);
   final hasWindow = c.openings.any((Opening o) => !o.isDoor);
@@ -144,7 +204,7 @@ List<Candidate> listCandidates(CaseDef c, List<int> pos, Tier tier) {
   ];
 
   for (var p = 0; p < n; p++) {
-    if (p == victim) continue;
+    if (p == silent) continue;
     final cell = c.cells[pos[p]];
     add(Family.area, Is(p, InArea(<int>{cell.area})));
     for (var a = 0; a < c.areas.length; a++) {
@@ -184,9 +244,9 @@ List<Candidate> listCandidates(CaseDef c, List<int> pos, Tier tier) {
     if (hasWindow) add(Family.front, Is(p, const FrontOf(door: false)));
     if (multi) add(Family.grid, Is(p, InGrid(cell.grid)));
 
-    // Statements about company never mention the victim's area: they
-    // would name the murderer outright.
-    if (cell.area != victimArea) {
+    // Statements about company never mention the silent piece's area: they
+    // would name the answer outright (GEN-021).
+    if (cell.area != silentArea) {
       add(Family.alone, Alone(p));
       final company = <int>[
         for (var q = 0; q < n; q++)
@@ -204,9 +264,9 @@ List<Candidate> listCandidates(CaseDef c, List<int> pos, Tier tier) {
     }
 
     for (var q = 0; q < n; q++) {
-      if (q == p || q == victim) continue;
+      if (q == p || q == silent) continue;
       final other = c.cells[pos[q]];
-      if (cell.area != victimArea) {
+      if (cell.area != silentArea) {
         add(Family.together, Rel(p, q, RelKind.sameArea));
       }
       add(Family.apart, Rel(p, q, RelKind.notSameArea));
@@ -237,9 +297,9 @@ List<Candidate> listCandidates(CaseDef c, List<int> pos, Tier tier) {
     add(Family.count, Count(OnKind(k), on));
   }
   for (var a = 0; a < c.areas.length; a++) {
-    if (a == victimArea) continue;
+    if (a == silentArea) continue;
     for (var b = 0; b < c.areas.length; b++) {
-      if (b != a && b != victimArea) add(Family.more, More(a, b));
+      if (b != a && b != silentArea) add(Family.more, More(a, b));
     }
   }
   for (final who in selectors.skip(1)) {
@@ -285,12 +345,17 @@ List<Candidate>? chooseClues(CaseDef scene, GenConfig cfg, Random rnd) {
   final perPerson = cfg.tier.index >= Tier.hard.index ? 3 : 2;
   final chosen = <Candidate>[];
   final used = <String>{};
+  // What each statement says without its speaker, and who said it: no two
+  // people make the same statement (GEN-063).
+  final said = <String, int?>{};
 
   int speaks(int p) =>
       chosen.where((Candidate x) => x.clue.subject == p).length;
   bool allowed(Candidate x) {
     if (used.contains(clueNotation(c, x.clue))) return false;
     final s = x.clue.subject;
+    final key = statementKey(c, x.clue);
+    if (said.containsKey(key) && said[key] != s) return false;
     if (s == null) {
       return chosen.where((Candidate y) => y.clue.subject == null).length < 2;
     }
@@ -313,6 +378,7 @@ List<Candidate>? chooseClues(CaseDef scene, GenConfig cfg, Random rnd) {
   void take(Candidate x) {
     chosen.add(x);
     used.add(clueNotation(c, x.clue));
+    said[statementKey(c, x.clue)] = x.clue.subject;
   }
 
   // A kind of statement the case already has is drawn less often, so the
@@ -344,7 +410,7 @@ List<Candidate>? chooseClues(CaseDef scene, GenConfig cfg, Random rnd) {
   }
   // Everyone says one thing.
   for (var p = 0; p < n; p++) {
-    if (p == c.victim || speaks(p) > 0) continue;
+    if (p == c.silent || speaks(p) > 0) continue;
     final x = draw(
       pool.where((Candidate x) => x.clue.subject == p && allowed(x)).toList(),
       weightOf,
@@ -414,7 +480,10 @@ const int statementsPerSuspect = 3;
 
 /// Extra true statements for [c] (GEN-035): each suspect is topped up to
 /// [statementsPerSuspect]. They come from the same list of true
-/// statements as the clues, so none speaks of the victim's area.
+/// statements as the clues, so none speaks of the silent piece's area.
+/// Each narrows its speaker's squares, never to one ([extraFault],
+/// GEN-062), and none says what another person says (GEN-063); a suspect
+/// with no such statement left gets fewer.
 List<Clue> chooseExtras(CaseDef c, GenConfig cfg, Random rnd) {
   // In a liar case a true extra beside the lie would name the liar, and
   // leaving only the liar without extras would too: such a case has none.
@@ -422,9 +491,17 @@ List<Clue> chooseExtras(CaseDef c, GenConfig cfg, Random rnd) {
   final pos = c.solution!;
   final pool = listCandidates(c, pos, cfg.tier)..shuffle(rnd);
   final used = <String>{for (final Clue x in c.clues) clueNotation(c, x)};
+  final said = <String, int?>{
+    for (final Clue x in c.clues) statementKey(c, x): x.subject,
+  };
+  bool another(Clue x) {
+    final key = statementKey(c, x);
+    return said.containsKey(key) && said[key] != x.subject;
+  }
+
   final out = <Clue>[];
   for (var p = 0; p < c.people.length; p++) {
-    if (p == c.victim) continue;
+    if (p == c.silent) continue;
     final mine = <Clue>[
       for (final Clue x in c.clues)
         if (x.subject == p) x,
@@ -439,7 +516,9 @@ List<Clue> chooseExtras(CaseDef c, GenConfig cfg, Random rnd) {
               // A row and a column together would name the square.
               !(namesLine(x.clue) && mine.any(namesLine)) &&
               // One statement by another person's place is enough (GEN-025).
-              !(x.family.relative && mine.any(isRelative)))
+              !(x.family.relative && mine.any(isRelative)) &&
+              !another(x.clue) &&
+              extraFault(c, x.clue, mine) == null)
             x,
       ];
       if (open.isEmpty) break;
@@ -453,6 +532,7 @@ List<Clue> chooseExtras(CaseDef c, GenConfig cfg, Random rnd) {
       mine.add(pick.clue);
       out.add(pick.clue);
       used.add(clueNotation(c, pick.clue));
+      said[statementKey(c, pick.clue)] = p;
     }
   }
   return out;

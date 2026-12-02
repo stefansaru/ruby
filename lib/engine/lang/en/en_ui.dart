@@ -10,8 +10,10 @@ import '../words.dart';
 import 'en_statements.dart';
 
 mixin EnUi on WordingBase, EnCommon {
+  /// A working name (owner, 2026-12-02; the store and trademark check of
+  /// TODO 49 still runs before release). "Detective Sudoku" until then.
   @override
-  String get appTitle => 'Detective Sudoku';
+  String get appTitle => 'Ruby Detective Sudoku';
 
   /// The title of the case list in Christmas mode.
   @override
@@ -31,11 +33,14 @@ mixin EnUi on WordingBase, EnCommon {
     _ => capital(tier.name),
   };
 
+  /// The three doors of the main page (owner, 2026-12-02: "Detective /
+  /// Cats / Christmas"); until then "Detective mode", "Cat mode" and
+  /// "Christmas mode" on the menu's switch.
   @override
   String modeLabel(Mode mode) => switch (mode) {
-    Mode.detective => 'Detective mode',
-    Mode.cat => 'Cat mode',
-    Mode.christmas => 'Christmas mode',
+    Mode.detective => 'Detective',
+    Mode.cat => 'Cats',
+    Mode.christmas => 'Christmas',
   };
 
   @override
@@ -177,23 +182,22 @@ mixin EnUi on WordingBase, EnCommon {
   String? lessonWord(String key, String? form, CaseDef c, Mode mode) {
     final find = findOf(c, mode);
     final christmas = c.lost != null;
-    // "the victim" in the detective's story; the thing or the animal by
-    // its name in the others.
-    final victim = find.named && !christmas && mode != Mode.cat
-        ? 'victim'
-        : findName(find);
+    // The thing or the animal by its name: "the ruby", "the mouse".
+    final silent = findName(find);
     switch (key) {
       case 'sq':
         return lessonSquareWord(c, form);
       case 'V':
-        return 'the $victim';
+        return 'the $silent';
       case 'TheV':
-        return 'The $victim';
+        return 'The $silent';
       case 'culprit':
+        // Who the case looks for (the key keeps its name): "the thief"
+        // since 2026-12-02 (owner), "the murderer" until then.
         if (christmas) return 'the one who found the ${findName(find)}';
         return mode == Mode.cat
             ? 'the cat that found the ${findName(find)}'
-            : 'the murderer';
+            : 'the thief';
       case 'one':
         return one(c, mode);
       case 'ones':

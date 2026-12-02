@@ -1,6 +1,6 @@
 /// Portuguese: the titles and explanations of the glossary. `**` marks
 /// bold. Filled by [PtGlossary.termText]: `{V}` is the silent piece of the
-/// story ("a vítima", "o ratinho", "o que se perdeu"), `{um_dos}` is "uma
+/// story ("o que foi roubado", "o ratinho", "o que se perdeu"), `{um_dos}` is "uma
 /// das pessoas" or "um dos gatos", `{um}` is "uma" or "um" to go with it.
 ///
 /// Brazil's table is whole; Portugal's holds the entries that read
@@ -97,7 +97,9 @@ brGlossary = <String, (String, String)>{
   ),
   'others': (
     'Outros na área',
-    'Conte todos os outros que estão na área de quem fala; {V} também conta. **Exatamente 1** quer dizer um: nem dois, nem nenhum.',
+    // DRAFT 2026-12-02 (TODO 142): {V} counts only when everyone is
+    // counted, never by he or she or by a look (GEN-059).
+    'Conte todos os outros que estão na área de quem fala, também {V}, mas só quando a frase conta todos: nunca quando conta por ele ou ela, ou pelo que alguém usa. **Exatamente 1** quer dizer um: nem dois, nem nenhum.',
   ),
   'only': (
     'O único, a única',
@@ -194,7 +196,7 @@ ptGlossary = <String, (String, String)>{
   ),
   'others': (
     'Outros na área',
-    'Conta todos os outros que estão na área de quem fala; {V} também conta. **Exatamente 1** quer dizer um: nem dois, nem nenhum.',
+    'Conta todos os outros que estão na área de quem fala, também {V}, mas só quando a frase conta todos: nunca quando conta por ele ou ela, ou pelo que alguém traz vestido. **Exatamente 1** quer dizer um: nem dois, nem nenhum.',
   ),
   'area': (
     'Área',
@@ -226,17 +228,17 @@ mixin PtGlossary on WordingBase {
   /// The entry of term [id] in this country.
   (String, String) glossaryEntry(String id) => brGlossary[id]!;
 
-  /// "o ratinho" in Brazil, "o rato" in Portugal.
-  String get oRato => 'o ratinho';
-
   @override
   String termTitle(String id) => glossaryEntry(id).$1;
 
   @override
   String termText(String id, Mode mode) => glossaryEntry(id).$2
       .replaceAll('{V}', switch (mode) {
-        Mode.detective => 'a vítima',
-        Mode.cat => oRato,
+        // "what was stolen" (owner, 2026-12-02; GEN-059). Agent draft,
+        // TODO 142.
+        Mode.detective => 'o que foi roubado',
+        // "what was hidden" (owner, 2026-12-02; "o ratinho" until then).
+        Mode.cat => 'o que foi escondido',
         Mode.christmas => 'o que se perdeu',
       })
       .replaceAll(

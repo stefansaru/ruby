@@ -56,15 +56,20 @@ class GenericAtom {
   final List<List<int>> witnesses = <List<int>>[];
 }
 
-/// Clue index used for the rule that the victim's area holds exactly two.
-const int victimRule = -1;
+/// Clue index used for the rule that the silent piece's area holds exactly
+/// two: the silent piece and the one who took or found it (GEN-003).
+const int silentRule = -1;
+
+/// TRANSITION (2026-12-02): the old name of [silentRule]; removed when no
+/// file reads it (logic_solver.dart, hint_story.dart, tests).
+const int victimRule = silentRule;
 
 /// Clue index used for the no-touch case rule.
 const int noTouchRule = -2;
 
 class Atoms {
-  /// The pieces of [clues] for case [c], plus, with [rules], the victim
-  /// rule and the no-touch rule when the case has it. Each piece remembers
+  /// The pieces of [clues] for case [c], plus, with [rules], the silent
+  /// piece's rule and the no-touch rule when the case has it. Each piece remembers
   /// the index of the clue it came from. Without [rules] the pieces are
   /// those of the clues alone (used to mark one statement).
   Atoms(this.c, List<Clue> clues, {bool rules = true}) {
@@ -73,7 +78,7 @@ class Atoms {
     }
     if (!rules) return;
     final n = c.people.length;
-    others.add(OthersAtom(c.victim, _allBut(c.victim), 1, victimRule));
+    others.add(OthersAtom(c.silent, _allBut(c.silent), 1, silentRule));
     if (c.noTouch) {
       for (var p = 0; p < n; p++) {
         for (var q = p + 1; q < n; q++) {

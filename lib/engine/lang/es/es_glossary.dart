@@ -1,6 +1,6 @@
 /// Spanish: the titles and explanations of the glossary. `**` marks bold;
-/// `{V}` is the silent piece of the story ("la víctima", "el ratón", "lo
-/// que se ha perdido"), `{TheV}` the same at the start of a sentence, and
+/// `{V}` is the silent piece of the story ("lo que se robó", "el ratón",
+/// "lo que se ha perdido"), `{TheV}` the same at the start of a sentence, and
 /// `{un}` one of those who make statements ("una persona", "un gato", "un
 /// amigo"); all filled by [EsGlossary.termText].
 library;
@@ -132,9 +132,12 @@ esGlossary = <String, (String, String)>{
   ),
   'others': (
     'Cuántos más en la zona',
-    'Cuenta a todos los demás que están en la zona de quien habla; {V} '
-        'también cuenta. **Exactamente 1 más** quiere decir uno: ni dos ni '
-        'ninguno.',
+    // DRAFT 2026-12-02 (TODO 142): {V} counts only when everyone is
+    // counted, never by he or she or by a look (GEN-059).
+    'Cuenta a todos los demás que están en la zona de quien habla, también '
+        '{V}, pero solo cuando la frase cuenta a todos: nunca cuando cuenta '
+        'por él o ella, o por algo que se lleva puesto. **Exactamente 1 más** '
+        'quiere decir uno: ni dos ni ninguno.',
   ),
   'only': (
     'El único, la única',
@@ -194,8 +197,9 @@ mixin EsGlossary on WordingBase {
   @override
   String termText(String id, Mode mode) {
     final v = switch (mode) {
-      Mode.detective => 'la víctima',
-      Mode.cat => 'el ratón',
+      // "what was stolen" (owner, 2026-12-02; DRAFT, TODO 142).
+      Mode.detective => 'lo que se robó',
+      Mode.cat => 'lo que se escondió',
       Mode.christmas => 'lo que se ha perdido',
     };
     final un = switch (mode) {

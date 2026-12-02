@@ -296,6 +296,22 @@ const Map<String, Thing> plObjects = <String, Thing>{
     'budki telefonicznej',
     'budkę telefoniczną',
   ),
+  // 2026-12-02, the new places' objects (draft, TODO 142). Only the steps
+  // can be stood on.
+  'barrier': Thing(G.f, 'barierka', 'barierki', 'barierkę'),
+  // Not "kosz": that is the bin.
+  'basket': Thing(G.m, 'koszyk', 'koszyka', 'koszyk'),
+  'clock': Thing(G.m, 'zegar', 'zegara', 'zegar'),
+  'planter': Thing(G.f, 'donica', 'donicy', 'donicę'),
+  // Not "wyciąg": that is the area "Ski Lift".
+  'ski lift': Thing(G.m, 'orczyk', 'orczyka', 'orczyk'),
+  'ski rack': Thing(
+    G.m,
+    'stojak na narty',
+    'stojaka na narty',
+    'stojak na narty',
+  ),
+  'steps': Thing(G.pn, 'schodki', 'schodków', 'schodki', 'na', 'schodkach'),
 };
 
 /// Door and window: the name, and the form after "przed". "drzwi" is
@@ -313,16 +329,137 @@ const Map<String, Look> plLooks = <String, Look>{
   'scarf': Look('szalik', 'szaliku', 'szalika', 'szalikach', 'szalików'),
 };
 
-/// What an everyday case is about.
+/// What an everyday case is about: the ten stolen things of the detective
+/// and the ten finds of the cats (owner, 2026-12-02; GEN-059). The new
+/// nouns of 2026-12-02 are an agent's draft that no native speaker has
+/// read (TODO 142).
 const Map<String, Noun> plFinds = <String, Noun>{
-  'victim': Noun(
+  'ruby': Noun(
+    G.m,
+    'rubin',
+    'rubinu',
+    'rubinowi',
+    'rubin',
+    'rubinem',
+    'rubinie',
+  ),
+  'crown': Noun(
     G.f,
-    'ofiara',
-    'ofiary',
-    'ofierze',
-    'ofiarę',
-    'ofiarą',
-    'ofierze',
+    'korona',
+    'korony',
+    'koronie',
+    'koronę',
+    'koroną',
+    'koronie',
+  ),
+  'pocket_watch': Noun(
+    G.m,
+    'zegarek kieszonkowy',
+    'zegarka kieszonkowego',
+    'zegarkowi kieszonkowemu',
+    'zegarek kieszonkowy',
+    'zegarkiem kieszonkowym',
+    'zegarku kieszonkowym',
+  ),
+  'painting': Noun(
+    G.m,
+    'obraz',
+    'obrazu',
+    'obrazowi',
+    'obraz',
+    'obrazem',
+    'obrazie',
+  ),
+  'gold_coin': Noun(
+    G.f,
+    'złota moneta',
+    'złotej monety',
+    'złotej monecie',
+    'złotą monetę',
+    'złotą monetą',
+    'złotej monecie',
+  ),
+  'diamond_ring': Noun(
+    G.m,
+    'pierścionek z brylantem',
+    'pierścionka z brylantem',
+    'pierścionkowi z brylantem',
+    'pierścionek z brylantem',
+    'pierścionkiem z brylantem',
+    'pierścionku z brylantem',
+  ),
+  // One old key (owner, 2026-12-02).
+  'key': Noun(
+    G.m,
+    'klucz',
+    'klucza',
+    'kluczowi',
+    'klucz',
+    'kluczem',
+    'kluczu',
+  ),
+  'piggy_bank': Noun(
+    G.f,
+    'skarbonka',
+    'skarbonki',
+    'skarbonce',
+    'skarbonkę',
+    'skarbonką',
+    'skarbonce',
+  ),
+  'toy_bird': Noun(
+    G.m,
+    'zabawkowy ptaszek',
+    'zabawkowego ptaszka',
+    'zabawkowemu ptaszkowi',
+    'zabawkowego ptaszka',
+    'zabawkowym ptaszkiem',
+    'zabawkowym ptaszku',
+  ),
+  'collar_bell': Noun(
+    G.m,
+    'dzwoneczek od obroży',
+    'dzwoneczka od obroży',
+    'dzwoneczkowi od obroży',
+    'dzwoneczek od obroży',
+    'dzwoneczkiem od obroży',
+    'dzwoneczku od obroży',
+  ),
+  'feather_toy': Noun(
+    G.f,
+    'zabawka z piórkami',
+    'zabawki z piórkami',
+    'zabawce z piórkami',
+    'zabawkę z piórkami',
+    'zabawką z piórkami',
+    'zabawce z piórkami',
+  ),
+  'treat_bag': Noun(
+    G.f,
+    'torebka smakołyków',
+    'torebki smakołyków',
+    'torebce smakołyków',
+    'torebkę smakołyków',
+    'torebką smakołyków',
+    'torebce smakołyków',
+  ),
+  'sardine_tin': Noun(
+    G.f,
+    'puszka sardynek',
+    'puszki sardynek',
+    'puszce sardynek',
+    'puszkę sardynek',
+    'puszką sardynek',
+    'puszce sardynek',
+  ),
+  'sock': Noun(
+    G.f,
+    'skarpetka',
+    'skarpetki',
+    'skarpetce',
+    'skarpetkę',
+    'skarpetką',
+    'skarpetce',
   ),
   'wallet': Noun(
     G.m,
@@ -332,15 +469,6 @@ const Map<String, Noun> plFinds = <String, Noun>{
     'portfel',
     'portfelem',
     'portfelu',
-  ),
-  'gun': Noun(
-    G.m,
-    'pistolet',
-    'pistoletu',
-    'pistoletowi',
-    'pistolet',
-    'pistoletem',
-    'pistolecie',
   ),
   'necklace': Noun(
     G.m,

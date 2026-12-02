@@ -49,10 +49,11 @@ class Story {
   final String woman;
   final String women;
 
-  /// True when the silent piece is a lost thing that a statement names
-  /// where it is counted ("Counting the star, ...").
+  /// True when the silent piece is a thing that a statement names where it
+  /// is counted ("Counting the star, ...", "Counting the ruby, ...").
   final bool thing;
 
+  // Told about the ruby, a thing, since 2026-12-02 (GEN-059).
   static const Story detective = Story(
     'detective',
     one: 'person',
@@ -61,6 +62,7 @@ class Story {
     men: 'men',
     woman: 'woman',
     women: 'women',
+    thing: true,
   );
   static const Story cats = Story(
     'cats, the mouse',
@@ -82,6 +84,18 @@ class Story {
     thing: true,
   );
   static const List<Story> all = <Story>[detective, cats, christmas];
+
+  /// The detective's words with nobody in the silent place: the checker's
+  /// own test reads plain sentences with it.
+  static const Story plain = Story(
+    'detective',
+    one: 'person',
+    ones: 'people',
+    man: 'man',
+    men: 'men',
+    woman: 'woman',
+    women: 'women',
+  );
 }
 
 /// What the case text says the codes stand for, read without the engine.
@@ -100,7 +114,7 @@ class Names {
           kind[t[1]] = name == 'fir tree' ? 'Christmas tree' : name;
         case 'grid':
           grids.add(t[1].replaceAll('_', ' '));
-        case 'person' || 'victim':
+        case 'person' || 'silent' || 'victim':
           person[t[1]] = t[2].replaceAll('_', ' ');
           male[t[1]] = t[3] == 'm';
         case 'lost':
@@ -185,11 +199,14 @@ List<String> faults(
   Names n,
   String notation,
   String said, [
-  Story story = Story.detective,
+  Story story = Story.plain,
 ]) {
   final out = <String>[];
-  // "the star": what is lost, named where anyone is counted (W6).
-  final thing = story.thing && n.lost != null ? 'the ${n.lost}' : null;
+  // "the star": what is lost, named where anyone is counted (W6); "the
+  // ruby", what the detective's classic telling is about (GEN-059).
+  final thing = !story.thing
+      ? null
+      : (n.lost != null ? 'the ${n.lost}' : 'the ruby');
   // What a statement adds of the lost thing ("; the star was not there",
   // ", and the star too,") is a clause of its own: the rest is read as
   // for the detective (finds_test.dart reads the clause).
@@ -279,13 +296,13 @@ List<String> faults(
     case 'allothers':
       must('Everyone except ${he ? 'him' : 'her'}');
     default:
-      // "Counting the star, He had ..." (sic: that capital is on the
-      // owner's list of English copy, TODO).
+      // "Counting the star, he had ..." (the capital after the comma was
+      // fixed on 2026-12-02: the pronoun is lower case after the lead).
       final lead = thing == null ? '' : 'Counting $thing, ';
-      final start = lead.isNotEmpty && sentence.startsWith(lead)
-          ? sentence.substring(lead.length)
-          : sentence;
-      if (!start.startsWith(he ? 'He ' : 'She ')) {
+      final led = lead.isNotEmpty && sentence.startsWith(lead);
+      final start = led ? sentence.substring(lead.length) : sentence;
+      final pronoun = he ? 'He ' : 'She ';
+      if (!start.startsWith(led ? pronoun.toLowerCase() : pronoun)) {
         out.add('starts with the wrong pronoun');
       }
   }
@@ -527,7 +544,7 @@ kind c sit chair
 kind t block table
 person A Anna f
 person B Ben m
-victim V Vera f
+silent V Vera f
 ''');
     void wrong(String notation, String sentence) => expect(
       faults(n, notation, sentence),

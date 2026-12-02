@@ -84,7 +84,7 @@ List<int> anyPlacement(CaseDef c, Random rnd) {
 }
 
 /// One person per row and column on each grid, squares that can hold a
-/// person; the clues and the victim rule are not looked at. Null when the
+/// person; the clues and the rule of the silent piece are not looked at. Null when the
 /// draw got stuck (rare; the caller draws again).
 List<int>? lawfulPlacement(CaseDef c, Random rnd) {
   final pos = <int>[];

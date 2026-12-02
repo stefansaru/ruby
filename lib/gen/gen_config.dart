@@ -20,9 +20,17 @@ class GenConfig {
     this.noTouch = false,
     this.traits = false,
     this.lost,
+    this.find,
     this.attempts = 1500,
   }) {
     if (id.isEmpty) throw ArgumentError.value(id, 'id', 'must not be empty');
+    if (find != null && lost != null) {
+      throw ArgumentError.value(
+        find,
+        'find',
+        'a Christmas case is named after what is lost',
+      );
+    }
     if (findSetting(setting) == null) {
       throw ArgumentError.value(setting, 'setting', 'unknown setting');
     }
@@ -85,6 +93,11 @@ class GenConfig {
   /// cast (GEN-042).
 
   final String? lost;
+
+  /// A Cats case: the English name of its find ("ball of wool"), which its
+  /// title names (GEN-061). The find itself is the case's by its number
+  /// (`findOf`); this only says it in the title. Null in every other mode.
+  final String? find;
 
   /// How many scenes to try before giving up on this slot.
   final int attempts;

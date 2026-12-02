@@ -166,7 +166,7 @@ void main() {
     final c = await _open(
       tester,
       pack: <String>[first],
-      random: (tier: Tier.tutorial, christmas: false),
+      random: (tier: Tier.tutorial, mode: Mode.detective),
     );
     expect(isRandomId(c.id), isTrue);
     await _solve(tester, c);
@@ -184,7 +184,7 @@ void main() {
     expect(asked, <Tier>[Tier.tutorial]);
     // The new case is on screen, empty, and nothing is solved.
     final now = tester.widget<CaseScreen>(find.byType(CaseScreen));
-    expect(now.random, (tier: Tier.tutorial, christmas: false));
+    expect(now.random, (tier: Tier.tutorial, mode: Mode.detective));
     expect(parseCase(now.pack.single).id, isNot(c.id));
     expect(_pos(tester).every((int at) => at < 0), isTrue);
     expect(_another, findsNothing);
@@ -203,7 +203,7 @@ void main() {
     final c = await _open(
       tester,
       pack: <String>[first],
-      random: (tier: Tier.tutorial, christmas: true),
+      random: (tier: Tier.tutorial, mode: Mode.christmas),
     );
     await _solve(tester, c);
     await tester.ensureVisible(_another);
@@ -223,7 +223,7 @@ void main() {
     final c = await _open(
       tester,
       pack: <String>[RandomCases.make(Tier.tutorial, 7)],
-      random: (tier: Tier.tutorial, christmas: false),
+      random: (tier: Tier.tutorial, mode: Mode.detective),
     );
     await _solve(tester, c);
     await tester.ensureVisible(_another);

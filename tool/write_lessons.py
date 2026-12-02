@@ -10,10 +10,12 @@ typed twice. Everything written here is checked by `lessonProblems`
 `dart run tool/check_cases.dart`: change a lesson here, run this, run those.
 
 Words a step may use: {A} {B} ... the suspects by their place in the case,
-{V} "the victim" / "the mouse" / "the star", {TheV} the same at the start
-of a sentence, {culprit} who the case looks for, {one} {ones} {Ones}
-"person" / "people" / "People" or cats. No "he" or "she": the Christmas
-telling has a different cast.
+{V} "the ruby" / "the mouse" / "the star", {TheV} the same at the start
+of a sentence, {culprit} who the case looks for ("the thief"), {one} {ones}
+{Ones} "person" / "people" / "People" or cats, {man} {men} {Men} {women}.
+No "he" or "she": the Christmas telling has a different cast. The silent
+piece is a thing (GEN-059): it is never a man or a woman and never wears
+a hat, so no step may count it as one.
 
 A square is never written as a player would read it: {sq:D3} stands for
 its name in the language in use ("column 4, row 3"; {sq:2:C2} on the second
@@ -107,7 +109,7 @@ LESSONS = [
         say("Beside the tree", "**Beside** means directly above, below, left or right, in the [[samearea|same area]]. Three squares are beside the tree.", sq("D1", "C2", "D3")),
         place("Place {B}", "{B} was beside a tree and in **row 1**. Only one of the three squares is in row 1.", "B", "D1"),
         place("Place {C}", "{C} was in the Hall, in column 3. The Hall has one square in column 3.", "C", "C4"),
-        say("The silent one", "{TheV} has no statement. Place everyone else first: {V} takes the square that is left.", card("V")),
+        say("{TheV}", "Nobody says where {V} was. Place everyone else first: {V} takes the square that is left.", card("V")),
         place("The last square", "One row and one column are still free. They meet on one square.", "V", "A3"),
     ]),
     ("Selecting, lifting, ticks and crosses, hints, start again", True, [
@@ -144,7 +146,7 @@ LESSONS = [
         say("More columns than rows", "Four rows, five columns, four {ones}. Every row holds exactly one of them and one column stays empty. The game says so above the statements.", GRID),
         say("{A} was beside a barrel", "The square to its left is across a wall, so only the square above the barrel is beside it.", sq("E3", "E4")),
         place("Place {A}", "Tap {sq:E3}.", "A", "E3"),
-        say("A row with one free square", "Trees block row 1 except for one square. Every row holds someone, so someone is on that square, whoever it is.", row("1")),
+        say("A row with one free square", "Trees and cows block row 1 except for one square. Every row holds someone, so someone is on that square, whoever it is.", row("1")),
         say("Who is it?", "Whoever is in row 1 is the one {one} of column 3. {C} was in column 3. So it is {C}.", column("C")),
         place("Place {C}", "Tap {sq:C1}.", "C", "C1"),
         place("A clash, on purpose", "{B} was beside a crate: left of it, above it or right of it. Try the square above it.", "B",
@@ -157,18 +159,18 @@ LESSONS = [
     ]),
     ("Corners, edges, doors and windows, and a grid with a piece missing", True, [
         say("A piece is missing", "This [[grid|grid]] has no square at the top right. A missing square is not there at all: nobody stands on it.", GRID),
-        say("In front of a window", "**In front of** a window: the window is on one side of the square. The only window is on the right side of the lit square.", sq("E4")),
-        place("Place {C}", "{C} was in front of a window.", "C", "E4"),
-        say("In front of a door", "A door sits on the wall between two squares. Both are in front of it.", sq("A2", "A3")),
-        place("Place {B}", "{B} was in front of a door, and in the Hall.", "B", "A2"),
+        say("In front of a window", "**In front of** a window: the window is on one side of the square. The only window is on the right side of the lit square.", sq("E2")),
+        place("Place {C}", "{C} was in front of a window.", "C", "E2"),
+        say("In front of a door", "A door sits on the wall between two squares. Both are in front of it.", sq("A3", "B3")),
+        say("The edge", "On the **edge** means at least one side of the square lies on the outline of the [[grid|grid]].", GRID),
+        place("Place {B}", "{B} was in front of a door, and on the edge. Only one of the two squares is.", "B", "A3"),
         say("Corners of the grid", "A **corner** has the outline of the [[grid|grid]] above or below it, and also left or right. The missing square makes two more, beside it.",
             sq("A1", "D1", "E2", "A5", "E5")),
         place("Place {A}", "{A} was in a corner. Columns 1 and 5 are taken. One corner is left.", "A", "D1"),
-        say("The edge", "On the **edge** means at least one side of the square lies on the outline of the [[grid|grid]].", GRID),
         say("Corners of an area", "A corner of an [[area|area]] has a wall above or below, and a wall left or right. A wall is the outline or the border between two areas.",
             sq("C3", "E3", "C5", "E5")),
-        place("Place {D}", "{D} was in a corner of the Garden, on the edge. That makes three squares, and two of them are in column 5, which is taken.", "D", "C5"),
-        place("The last square", "Row 3 and column 2 are left.", "V", "B3"),
+        place("Place {D}", "{D} was in a corner of the Garden. Rows 4 and 5 and columns 2 and 3 are left. The Garden has two squares there, and one is a corner.", "D", "C5"),
+        place("The last square", "Row 4 and column 2 are left.", "V", "B4"),
     ]),
     ("Above, below, left and right of someone, exact distances, diagonals", True, [
         say("Comparing two", "These statements say where one {one} stood compared with another. Each word has one meaning."),
@@ -189,7 +191,7 @@ LESSONS = [
         place("The last square", "Row 3 and column 2 are left.", "V", "B3"),
     ]),
     ("Not, either-or, the only one, and an object in the same row", True, [
-        say("The only one", "{B} was the **only** {one} on a chair. That is true of {B} and false of everybody else, {V} included.", sq("D3", "B4")),
+        say("The only one", "{B} was the **only** {one} on a chair, and {V} was not on one either. That is true of {B} and false of everybody else.", sq("D3", "B4")),
         place("Place {B}", "{B} was **not** in the Garden. That rules out the chair in the Garden.",
               "B", "D3"),
         say("In the same row", "{C} had a table **in the row**: somewhere in the same row, at any distance. Walls do not matter. The only table is in row 1.", row("1")),
@@ -200,69 +202,68 @@ LESSONS = [
         place("Place {A}", "One square of the Garden is left.", "A", "C4"),
         place("The last square", "Row 2 and column 2 are left.", "V", "B2"),
     ]),
-    ("Alone, alone with, exactly one other, and how the silent one counts", True, [
-        say("Company", "These statements count who shared an [[area|area]]. Everyone counts, {V} too."),
+    ("Alone, alone with, exactly one other, more in one area, and how the silent one counts", True, [
+        say("Company", "These statements count who shared an [[area|area]]. {TheV} counts too, and the statement says so."),
         say("Alone", "**Alone**: nobody else was in that [[area|area]], not even {V}.", card("A")),
         say("Alone with", "**Alone with** {C}: the [[area|area]] held exactly those two.", card("B")),
-        say("Exactly 1 other", "**Exactly 1 other**: count everyone in the [[area|area]] except the one speaking.", card("C")),
-        place("Place {D}", "{D} gives a row and a column. They meet on one square.", "D", "D3"),
+        say("Exactly 1 other", "**Exactly 1 other**: count everyone in the [[area|area]] except the one speaking, {V} included.", card("D")),
         say("{B} and {C} share an area", "{B} is in column 3 and {C} in column 1, in one [[area|area]], in different rows, and row 3 is {D}'s. Only the Pool fits, on these two squares.",
             sq("C1", "A2")),
         place("Place {B}", "Column 3 of the Pool.", "B", "C1"),
         place("Place {C}", "Column 1 of the Pool, not in {B}'s row.", "C", "A2"),
-        say("{A} was alone, in row 5", "Columns 1, 3 and 4 are taken. Column 5 is in the Terrace there, where {D} is: not alone. That leaves column 2.", row("5")),
-        place("Place {A}", "Tap {sq:B5}.", "A", "B5"),
+        say("{D}'s one other", "{B} and {C} were alone together, and {A} was alone. So the one other with {D} is {V}, in row 4 or row 5."),
+        say("Where {D} was", "{D} was in row 3. From the Lobby or the Restaurant, no free square of rows 4 and 5 is in the same [[area|area]]. From the Terrace, there is.",
+            sq("B3", "D3", "E3")),
+        place("Place {D}", "Tap the square in the Terrace.", "D", "D3"),
+        say("More in one area", "Counting {V}, **more** were in the Garden than in the Lobby. So someone was in the Garden. {TheV} is with {D}, so it is {A}.", area("Garden")),
+        place("Place {A}", "In the Garden, columns 1, 3 and 4 are taken.", "A", "B5"),
         place("The last square", "Row 4 and column 5 are left.", "V", "E4"),
         tip("A tip for later", "{TheV} shares an [[area|area]] with exactly one {one}. So {V} is never in the area of someone who was alone, or alone with somebody else."),
     ]),
     ("Hats and glasses, {men} and {women}, and statements about everyone", False, [
         say("Hats and glasses", "Some {ones} wear a hat or glasses. It shows on the token and on the card. It matters only when a statement names it.", CARDS),
         say("Statements about everyone", "The statements above the cards belong to nobody. They are true of the whole case."),
-        say("Everyone with a hat", "{A} and {D} wear hats, so both were on the edge. {D} was in column 4: at its top or at its bottom.", sq("D1", "D5")),
-        say("{B} is in column 5", "{B} was in the Bar. Column 4 belongs to {D}, so {B} is in column 5.", sq("E1", "E2", "E3")),
-        say("{A}", "{A} was in a corner, and column 5 is {B}'s. That leaves the corners of column 1.", sq("A1", "A5")),
-        say("Column 2", "Columns 1, 3, 4 and 5 each have their {one}. So {V} is in column 2.", column("B")),
-        say("Two on a chair", "Exactly **2** {ones} were on a chair. {A} and {D} cannot reach one. Three chairs are left, in the Lobby, the Bar and the Garden; exactly two of them were used.",
-            sq("B2", "E2", "C4")),
-        say("Suppose {V} is on the Lobby chair", "Then one {one} shares the Lobby with {V}. Not {A}: {A}'s statement allows no other {man} with {A}, and {V} is a {man}. So it would be {C}.",
-            area("Lobby")),
-        say("That cannot be", "Then {C} is in the Lobby, not on the Garden chair, and {B} cannot be on the Bar chair, in {V}'s row. One chair in use, not two. So {V} is not on that chair."),
-        place("Place {B}", "So the other two chairs are both used.", "B", "E2"),
-        place("Place {C}", "The chair in the Garden.", "C", "C4"),
-        say("Exactly 1 other {man}", "{Men} count, {V} too. {D} is never in the Garden, so the {man} with {C} is {V}. An [[area|area]] with {V} holds two, so {A} is not there.",
+        say("Everyone with glasses", "Only {B} wears glasses, so {B} was on a chair. {B} was in the Bar, and the Bar has one chair.", sq("E2")),
+        place("Place {B}", "Tap the chair in the Bar.", "B", "E2"),
+        say("Everyone with a hat", "{A} and {D} wear hats, so both were on the edge. {A} was in a corner too, and column 5 is {B}'s. Two corners are left.",
+            sq("A1", "A5")),
+        place("Place {A}", "{D} was in row 5, so the bottom corner is out.", "A", "A1"),
+        say("Two on a chair", "Exactly **2** were on a chair, {V} counted too. {B} is on one. The Lobby chair is in {B}'s row, so someone was on the Garden chair.",
+            sq("B2", "C4")),
+        place("Place {C}", "The Garden chair is in column 3, and column 3 is {C}'s.", "C", "C4"),
+        say("Exactly 1 other {man}", "{TheV} never counts in a statement about {men} or {women}. {B} is in the Bar, so the {man} with {C} in the Garden is {D}.",
             area("Garden")),
-        place("Place {A}", "Not the bottom corner, which is in the Garden.", "A", "A1"),
-        place("Place {D}", "The top of column 4 is in {A}'s row.", "D", "D5"),
-        place("The last square", "Column 2, and row 3 is the row left.", "V", "B3"),
+        place("Place {D}", "Row 5 of the Garden, and column 1 is {A}'s.", "D", "B5"),
+        place("The last square", "Row 3 and column 4 are left.", "V", "D3"),
     ]),
     ("Two grids, the same grid, the same position on another grid", True, [
-        say("Two grids", "This case has [[twogrids|two grids]]. One {one} per row and column holds **inside each grid**. A row of the Cabin has nothing to do with a row of the Yard.", "Spot.grid(0)"),
+        say("Two grids", "This case has [[twogrids|two grids]]. One {one} per row and column holds **inside each grid**. A row Downstairs has nothing to do with a row Upstairs.", "Spot.grid(0)"),
         say("Its own numbers", "Each [[grid|grid]] has its own rows and columns, numbered from 1, so a statement says which grid it means. Anyone can be on either grid.",
             "Spot.grid(1)"),
         place("Place {A}", "{A} was in the Kitchen, in a corner of the [[grid|grid]]. The Kitchen has one.", "A", "1:A1"),
-        place("Place {B}", "{B} was on the bed, in column 3 of the Cabin: row 1 or row 2. Row 1 there is {A}'s.", "B", "1:C2"),
+        place("Place {B}", "{B} was on the sofa, in column 3 Downstairs: row 1 or row 2. Row 1 there is {A}'s.", "B", "1:C2"),
         say("Same position", "**Same position**, on [[twogrids|another grid]]: the same row and the same column. {B} is on {sq:1:C2}, so {D} is on {sq:2:C2}.",
             sq("1:C2", "2:C2")),
         place("Place {D}", "Tap {sq:2:C2}.", "D", "2:C2"),
-        place("Place {C}", "{C} was on the [[twogrids|same grid]] as {A}, in row 3. Columns 1 and 3 of the Cabin are taken.", "C", "1:B3"),
-        place("Place {E}", "{E} was on the Yard [[grid|grid]], in column 2. Row 2 is {D}'s and a tree blocks row 3.", "E", "2:B1"),
-        place("The last square", "The Cabin is full: three rows, three {ones}. In the Yard, row 3 and column 1 are left.", "V", "2:A3"),
-        tip("Another area", "The Yard has two [[area|areas]]. {D} was in the Shed, so only {E} was with {V} in the Garden."),
+        place("Place {C}", "{C} was on the [[twogrids|same grid]] as {A}, in row 3. Columns 1 and 3 Downstairs are taken.", "C", "1:B3"),
+        place("Place {E}", "{E} was on the Upstairs [[grid|grid]], in column 2. Row 2 is {D}'s and a plant blocks row 3.", "E", "2:B1"),
+        place("The last square", "Downstairs is full: three rows, three {ones}. Upstairs, row 3 and column 1 are left.", "V", "2:A3"),
+        tip("Another area", "Upstairs has two [[area|areas]]. {D} was in the Bedroom, so only {E} was with {V} in the Hall."),
     ]),
-    ("Seeing an object, steps apart, an object on two sides, more in one area", True, [
+    ("Seeing an object, steps apart, an object on two sides", True, [
         place("Place {D}", "{D} was on a bench. There is one.", "D", "D4"),
         say("On exactly 2 sides", "{C} had a tree on **exactly 2 sides**: two of the four squares around hold a tree, in the [[samearea|same area]]. Only one square has a tree above and a tree below.", sq("E2")),
         place("Place {C}", "Tap {sq:E2}.", "C", "E2"),
-        say("Seeing", "To **see** a fountain: look straight up, down, left or right. The first object met is a fountain. From these four squares it is.",
-            sq("A1", "C1", "B2", "B3")),
-        say("What stops the view", "A wall stops the view, unless it has a door or window there. Any object stops it too. {Ones} do not.", sq("D1", "B4")),
-        say("Where {A} was", "The fourth, in row 2, is in {C}'s row. {B} was **above** and to the right of {A}, so {A} is not in row 1 either.",
-            sq("B3")),
-        place("Place {A}", "Tap {sq:B3}.", "A", "B3"),
-        say("Steps", "**3 steps**: rows apart plus columns apart make 3. Above and to the right of {A}, that makes two squares.", sq("C1", "D2")),
-        place("Place {B}", "The one in row 2 is in {C}'s row.", "B", "C1"),
+        say("Seeing", "To **see** a fountain: look straight up, down, left or right. The first object met is a fountain. From these two squares it is.",
+            sq("A1", "C1")),
+        say("What stops the view", "A wall stops the view, unless it has a door or window there. Any object stops it too: from these two squares, a wall or a tree is in the way. {Ones} do not.",
+            sq("D1", "B3")),
+        say("Where {A} was", "{B} was in a column to the **left** of {A}. Nothing is left of column 1, so {A} is in column 3.", sq("C1")),
+        place("Place {A}", "Tap {sq:C1}.", "A", "C1"),
+        say("Steps", "**3 steps**: rows apart plus columns apart make 3. Of the squares left for {B}, left of {A}, only one is 3 steps away.", sq("A3", "B3", "A5")),
+        place("Place {B}", "Tap {sq:B3}.", "B", "B3"),
         place("The last square", "Row 5 and column 1 are left.", "V", "A5"),
-        tip("More in one area", "The statement about everyone checks out: 2 in the Park, 1 in the Square. Such a statement can also be the one that decides."),
+        tip("Steps are never diagonal", "One square up and one to the right is 2 steps, not 1. Count the rows apart, then the columns apart, and add them."),
     ]),
     ("A case with its own rule: nobody next to anybody", True, [
         say("A rule for this case", "A case can have a rule of its own, shown above the statements. Here no two {ones} were next to each other, **not even diagonally**."),
@@ -288,25 +289,27 @@ LESSONS = [
     ]),
     # Lessons 14 and 15 (owner, 2026-12-02: "teach in the tutorials, also the
     # topics" of two pages of another book): the ideas only, on boards of our
-    # own. 14 needs the solver's subset and then a last in line; 15 needs
+    # own. 14 needs the solver's subset and then a last in line, and later
+    # its one free square (board remade 2026-12-02 when the solver learnt
+    # that technique: the old board fell to it without the subset); 15 needs
     # its intersection, both the crossing kind (asserted in
     # test/data/lessons_test.dart).
     ("Two who fill two columns, and a row only one can reach", True, [
-        say("Chairs and rugs", "{A} was on a chair and {B} on a rug. There are two of each, and all four are in columns 1 and 2.",
-            sq("A1", "B4", "B2", "A5")),
+        say("Chairs and rugs", "{A} was on a chair and {B} on a rug. All three chairs and both rugs are in columns 1 and 2.",
+            sq("A1", "B2", "B4", "A3", "B5")),
         say("Two {ones}, two columns", "Whichever squares they take, {A} and {B} fill columns 1 and 2 between them, one each. Nobody else can be in those two columns.",
             sq("A1", "A2", "A3", "A4", "A5", "B1", "B2", "B3", "B4", "B5")),
-        say("Only one can reach row 4", "Every row holds someone. In row 4, trees and a table leave two squares, both in columns 1 and 2. So it is {A} or {B}, and {B} has no rug there. It is {A}.",
+        say("Only one can reach row 4", "Every row holds someone. In row 4, a plant and two trees leave two squares, both in columns 1 and 2. So it is {A} or {B}, and {B} has no rug there. It is {A}.",
             row("4")),
         place("Place {A}", "The chair in row 4.", "A", "B4"),
-        place("Place {B}", "Column 2 is {A}'s now. {B} takes the rug in column 1.", "B", "A5"),
-        say("Beside a tree", "{D} was beside a tree. Three squares of the Garden are beside one, and two of them are in {B}'s row.",
-            sq("C5", "E3", "E5")),
-        place("Place {D}", "Tap the one in row 3.", "D", "E3"),
-        say("One free square", "Row 2 must hold someone too. The table, columns 1 and 2 and {D}'s column leave one square. Someone stands there, even before you know who.",
+        place("Place {B}", "Column 2 is {A}'s now. {B} takes the rug in column 1.", "B", "A3"),
+        say("One free square", "Row 2 must hold someone too. Columns 1 and 2, the table and the shelf leave one square. Someone stands there, even before you know who. So nobody else is in column 5.",
             row("2")),
-        place("Place {C}", "{C} was on the edge, and the free square of row 2 is not. So it waits for {V}, and column 4 is taken. {C} has one square left in the Kitchen.", "C", "C1"),
-        place("The last square", "{TheV} goes on the free square of row 2.", "V", "D2"),
+        say("Beside a tree", "{D} was beside a tree. Four squares of the Garden are beside one. Row 3 is {B}'s, and column 5 is out.",
+            sq("D3", "E3", "D5", "E5")),
+        place("Place {D}", "One of the four is left.", "D", "D5"),
+        place("Place {C}", "{C} and {V} take the free square of row 2 and the last square of row 1. That one is beside the table, and {C} was not beside a table.", "C", "E2"),
+        place("The last square", "Row 1 and column 3 are left.", "V", "C1"),
         tip("Rows and columns that are full", "Two {ones} who can only be in the same two columns fill them between them. So do two in two rows, or three in three. Nobody else fits there."),
     ]),
     ("Crossing squares: where nobody else can be", True, [

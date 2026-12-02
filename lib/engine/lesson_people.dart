@@ -7,12 +7,12 @@ import 'model.dart';
 /// The person a step's letter means: "V" is the silent piece, "A" the
 /// first suspect, "B" the second. -1 when the case has no such person.
 int lessonPerson(CaseDef c, String letter) {
-  if (letter == 'V') return c.victim;
+  if (letter == 'V') return c.silent;
   if (letter.length != 1) return -1;
   final n = letter.codeUnitAt(0) - 65;
   var seen = -1;
   for (var p = 0; p < c.people.length; p++) {
-    if (p == c.victim) continue;
+    if (p == c.silent) continue;
     if (++seen == n) return p;
   }
   return -1;

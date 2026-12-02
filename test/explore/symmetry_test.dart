@@ -45,8 +45,8 @@ void main() {
           expect(oracle.wrong(oracle.solution!), isNull, reason: '$s');
           // The murderer is the same person.
           expect(
-            m.people[m.murdererIn(m.solution!)].id,
-            s.c.people[s.c.murdererIn(s.c.solution!)].id,
+            m.people[m.answerIn(m.solution!)].id,
+            s.c.people[s.c.answerIn(s.c.solution!)].id,
             reason: '$s',
           );
           // S2: still no guessing.

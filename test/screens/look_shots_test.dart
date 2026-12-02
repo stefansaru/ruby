@@ -93,7 +93,7 @@ void main() {
 
     for (final mode in Mode.values) {
       Progress.setMode(mode);
-      await tester.pumpWidget(app(const HomeScreen(), 'home-${mode.name}'));
+      await tester.pumpWidget(app(ModeListScreen(mode: Progress.mode.value), 'home-${mode.name}'));
       await tester.pumpAndSettle();
       await tester.tap(find.text('Easy'));
       await tester.pumpAndSettle();
@@ -139,10 +139,8 @@ void main() {
               c.lost != null &&
               christmasCast.indexWhere((CastMember m) => m.id == p.id) >= 8,
         );
-        // A case about somebody: the victim, or the mouse, with its ring.
-        final somebody =
-            c.lost != null ||
-            const <String>{'victim', 'mouse'}.contains(findOf(c, mode).key);
+        // A case about somebody: the mouse, with its ring.
+        final somebody = c.lost != null || findOf(c, mode).key == 'mouse';
         final score =
             worn * 10 + kinds * 100 + (deer ? 500 : 0) + (somebody ? 1000 : 0);
         if (c.grids.length == 1 && score > most) {
@@ -187,7 +185,7 @@ void main() {
       padding: const EdgeInsets.all(2),
       child: PieceView(
         piece: pieceOf(art, p, mode, find, heads: heads),
-        colour: p.isVictim ? Colors.black87 : personColor(i),
+        colour: p.isSilent ? Colors.black87 : personColor(i),
         letter: pieceLetter(p, find),
         size: size,
       ),
@@ -233,7 +231,7 @@ void main() {
                   name: 'Vera',
                   gender: Gender.female,
                   traits: traits,
-                  isVictim: true,
+                  isSilent: true,
                 ),
                 mode,
                 mode == Mode.cat ? catFinds.first : detectiveFinds.first,
@@ -247,7 +245,7 @@ void main() {
                   id: 'V',
                   name: 'Vera',
                   gender: Gender.female,
-                  isVictim: true,
+                  isSilent: true,
                 ),
                 mode,
                 mode == Mode.cat ? catFinds.last : detectiveFinds[1],
@@ -261,7 +259,7 @@ void main() {
                 id: lostId,
                 name: 'Star',
                 gender: Gender.male,
-                isVictim: true,
+                isSilent: true,
               ),
               Mode.christmas,
               star,
@@ -274,7 +272,7 @@ void main() {
                 id: lostId,
                 name: 'Toy drum',
                 gender: Gender.male,
-                isVictim: true,
+                isSilent: true,
               ),
               Mode.christmas,
               lostFind('toy_drum'),
@@ -493,7 +491,7 @@ void roundShots() {
 
     // The case list and the menu.
     phone(big);
-    await show(const HomeScreen());
+    await show(ModeListScreen(mode: Progress.mode.value));
     await save('home');
     await tester.tap(find.byType(PopupMenuButton<String>));
     await tester.pumpAndSettle();
@@ -533,7 +531,7 @@ void roundShots() {
         for (var p = 0; p < c.people.length; p++) {
           if (!on(answer[p]) || c.cells[answer[p]].kind >= 0) continue;
           for (var q = 0; q < c.people.length; q++) {
-            if (q == p || c.people[q].isVictim) continue;
+            if (q == p || c.people[q].isSilent) continue;
             for (final x in c.cells) {
               if (x.kind < 0 &&
                   on(x.index) &&
@@ -765,7 +763,7 @@ void roundShots() {
         if (c.grids.length != 1 || c.grids.first.cols > 5) return false;
         final s = CaseSession(c);
         for (var p = 0; p < c.people.length; p++) {
-          if (p != c.victim) s.place(p, c.solution![p]);
+          if (p != c.silent) s.place(p, c.solution![p]);
         }
         return s.lastSquare >= 0 && where(c, s.lastSquare);
       });
@@ -775,13 +773,13 @@ void roundShots() {
         Progress.setHeads(value: heads);
         await show(CaseScreen(pack: hit.$1, index: hit.$2));
         for (var p = 0; p < c.people.length; p++) {
-          if (p != c.victim) await _put(tester, c, p, c.solution![p]);
+          if (p != c.silent) await _put(tester, c, p, c.solution![p]);
         }
         await tester.pump(const Duration(milliseconds: 5100));
         await tester.pumpAndSettle();
         await save('glass_${name}_${heads ? 'heads' : 'letters'}');
         if (name == 'middle' && heads) {
-          await tapSquare(tester, c, c.solution![c.victim]);
+          await tapSquare(tester, c, c.solution![c.silent]);
           await tester.pump();
           await save('glass_found_1_lingers');
           await tester.pump(const Duration(milliseconds: 560));

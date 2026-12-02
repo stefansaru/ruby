@@ -2,16 +2,15 @@
 /// here: the words are the active wording's (lang/lang.dart).
 library;
 
-import 'clue.dart';
 import 'model.dart';
 
 /// The story the same case is told as. Only words change with the mode:
 /// the rules, the clues and the answer are the same (docs/features/Modes.md).
 enum Mode {
-  /// A victim and a murderer.
+  /// Something was stolen, and the one person in its area took it.
   detective,
 
-  /// A hidden mouse and the cat who found it.
+  /// Something is hidden or lost, and the one cat in its area found it.
   cat,
 
   /// Something is lost at Christmas, and one of the cast found it. Told
@@ -40,25 +39,47 @@ class Find {
   /// "took": the English solved line reads "Ben took the wallet."
   final String did;
 
-  /// Somebody, not something: it keeps the name and the "he" or "she" of
-  /// the person in the case, and statements count it like anyone else.
+  /// An animal with a name (the mouse, the kitten): it keeps the name and
+  /// the "he" or "she" of the silent piece in the case text. To the rules
+  /// it is a thing like any find (GEN-059): only a statement about anyone
+  /// counts it.
   final bool named;
 }
 
-/// What a detective case can be about. The first is the classic one.
+/// What a detective case can be about: ten stolen things, in equal turn
+/// (owner, 2026-12-02: "Ruby, wallet, necklace plus other things that are
+/// typically stolen and are family friendly"; "All things in equal turn").
+/// The ruby is first: the game is "Ruby Detective Sudoku", and a lesson is
+/// about the first. Until 2026-12-02 the first was a victim, and a gun was
+/// one of four (GEN-059).
 const List<Find> detectiveFinds = <Find>[
-  Find('victim', 'victim', '', '', named: true),
+  Find('ruby', 'ruby', 'stolen', 'took'),
   Find('wallet', 'wallet', 'stolen', 'took'),
-  Find('gun', 'gun', 'hidden', 'hid'),
   Find('necklace', 'necklace', 'stolen', 'took'),
+  Find('crown', 'crown', 'stolen', 'took'),
+  Find('pocket_watch', 'pocket watch', 'stolen', 'took'),
+  Find('painting', 'painting', 'stolen', 'took'),
+  Find('gold_coin', 'gold coin', 'stolen', 'took'),
+  Find('diamond_ring', 'diamond ring', 'stolen', 'took'),
+  // One old key (owner, 2026-12-02: "A key (singular)"; "keys" for some
+  // hours that day).
+  Find('key', 'key', 'stolen', 'took'),
+  Find('piggy_bank', 'piggy bank', 'stolen', 'took'),
 ];
 
-/// What the cats can find.
+/// What the cats can find: ten, in equal turn (owner, 2026-12-02). The
+/// mouse is first, and a lesson is about it.
 const List<Find> catFinds = <Find>[
   Find('mouse', 'mouse', 'hidden', 'found', named: true),
   Find('kitten', 'kitten', 'lost', 'found', named: true),
   Find('fish', 'fish', 'hidden', 'found'),
   Find('wool', 'ball of wool', 'lost', 'found'),
+  Find('toy_bird', 'toy bird', 'hidden', 'found'),
+  Find('collar_bell', 'collar bell', 'lost', 'found'),
+  Find('feather_toy', 'feather toy', 'hidden', 'found'),
+  Find('treat_bag', 'cat treat bag', 'hidden', 'found'),
+  Find('sardine_tin', 'sardine tin', 'hidden', 'found'),
+  Find('sock', 'sock', 'lost', 'found'),
 ];
 
 /// What a Christmas case about [lost] is about.
@@ -66,36 +87,19 @@ Find lostFind(String lost) => Find(lost, lostName(lost), 'lost', 'found');
 
 final RegExp _lastNumber = RegExp(r'(\d+)$');
 
-/// True when a statement of [c] counts the silent piece as a man, a woman
-/// or somebody with a hat. Such a case cannot be told about a thing.
-bool countsVictimAsSomebody(CaseDef c) {
-  final v = c.people[c.victim];
-  bool counts(Clue clue) => switch (clue) {
-    Others(:final Selector who) || Group(:final Selector who) =>
-      (who.gender != null || who.trait != null) && who.matches(v),
-    Negated(:final Clue inner) => counts(inner),
-    _ => false,
-  };
-  return c.clues.any(counts) || c.extras.any(counts);
-}
-
 /// What [c] is about when told in [mode]. A Christmas case says so itself
-/// ([CaseDef.lost]). Every other case takes its turn by its number, so
-/// the same case is always about the same thing; a case whose statements
-/// count the silent piece as a man or a woman stays with somebody.
+/// ([CaseDef.lost]). A lesson is about the first find of its mode. Every
+/// other case takes its turn by its number, so the same case is always
+/// about the same thing, and a pack of a hundred has each of the ten ten
+/// times (GEN-043, GEN-059). No case falls back to somebody: no statement
+/// counts the silent piece as a man, a woman or a look (GEN-059).
 Find findOf(CaseDef c, [Mode mode = Mode.detective]) {
   final lost = c.lost;
   if (lost != null) return lostFind(lost);
   final finds = mode == Mode.cat ? catFinds : detectiveFinds;
-  // A lesson speaks of "the victim" and "the mouse" in its steps.
+  // A lesson speaks of "the ruby" and "the mouse" in its steps.
   if (isLessonId(c.id)) return finds.first;
   final digits = _lastNumber.firstMatch(c.id)?.group(1);
   final turn = ((digits == null ? 1 : int.tryParse(digits) ?? 1) - 1).abs();
-  final find = finds[turn % finds.length];
-  if (find.named || !countsVictimAsSomebody(c)) return find;
-  final somebody = <Find>[
-    for (final Find f in finds)
-      if (f.named) f,
-  ];
-  return somebody[turn % somebody.length];
+  return finds[turn % finds.length];
 }

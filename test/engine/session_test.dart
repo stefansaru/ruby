@@ -241,7 +241,7 @@ void main() {
       s.place(3, c.solution![3]);
       expect(s.complete, isTrue);
       expect(s.solved, isTrue);
-      expect(c.people[s.murderer].name, 'Cora');
+      expect(c.people[s.answer].name, 'Cora');
       s.clear();
       expect(s.pos.every((int x) => x == -1), isTrue);
     },
@@ -476,11 +476,11 @@ void main() {
     test('GEN-036 the victim with one companion is ticked, with two '
         'crossed', () {
       final s = CaseSession(played)..place(4, at(c, 5, 2));
-      expect(s.victimMark, ClueMark.open);
+      expect(s.silentMark, ClueMark.open);
       s.place(3, at(c, 4, 3));
-      expect(s.victimMark, ClueMark.met);
+      expect(s.silentMark, ClueMark.met);
       s.place(0, at(c, 3, 1));
-      expect(s.victimMark, ClueMark.broken);
+      expect(s.silentMark, ClueMark.broken);
     });
   });
 

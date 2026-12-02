@@ -117,7 +117,7 @@ void main() {
     await open(farm.$1, farm.$2, Mode.detective);
     await save('1_bar_undo_off_farm_tabs');
     // The necklace's card, waiting.
-    final victim = c.victim;
+    final victim = c.silent;
     await tester.ensureVisible(
       find.byKey(ValueKey<String>('person-${c.people[victim].id}')),
     );
@@ -168,15 +168,15 @@ void main() {
       final n = parseCase(pack[i]);
       await open(pack, i, Mode.detective);
       final card = find.byKey(
-        ValueKey<String>('person-${n.people[n.victim].id}'),
+        ValueKey<String>('person-${n.people[n.silent].id}'),
       );
       await tester.ensureVisible(card);
       await tester.pumpAndSettle();
       await save('8_necklace_waiting');
-      await placeAt(n, n.victim, n.solution![n.victim]);
+      await placeAt(n, n.silent, n.solution![n.silent]);
       await save('9_necklace_placed');
       // And on a wrong square.
-      await tapSquare(tester, n, n.solution![n.victim]);
+      await tapSquare(tester, n, n.solution![n.silent]);
       await tester.pumpAndSettle();
       final wrong = n.cells
           .map((Cell x) => x.index)

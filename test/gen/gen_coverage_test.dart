@@ -77,7 +77,7 @@ void main() {
     });
 
     test('a lost thing listed under another name', () {
-      final text = good.replaceFirst('victim ? Present m', 'victim ? Gift m');
+      final text = good.replaceFirst('silent ? Present m', 'silent ? Gift m');
       expect(
         checkShipped(text, Tier.tutorial),
         startsWith('what is lost is not listed as ?'),

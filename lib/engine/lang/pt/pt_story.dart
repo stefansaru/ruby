@@ -17,15 +17,44 @@ import 'pt_statements.dart';
 
 /// What happened to each find, as the stem of a participle: "roubad" gives
 /// "roubada" for the wallet and "roubado" for the necklace. What is lost
-/// at Christmas is "perdid".
+/// at Christmas is "perdid". Every detective find is stolen since
+/// 2026-12-02 (GEN-059); agent draft, not read by a native speaker
+/// (TODO 142).
 const Map<String, String> _what = <String, String>{
+  'ruby': 'roubad',
   'wallet': 'roubad',
-  'gun': 'escondid',
   'necklace': 'roubad',
+  'crown': 'roubad',
+  'pocket_watch': 'roubad',
+  'painting': 'roubad',
+  'gold_coin': 'roubad',
+  'diamond_ring': 'roubad',
+  'key': 'roubad',
+  'piggy_bank': 'roubad',
   'mouse': 'escondid',
   'kitten': 'perdid',
   'fish': 'escondid',
   'wool': 'perdid',
+  'toy_bird': 'escondid',
+  'collar_bell': 'perdid',
+  'feather_toy': 'escondid',
+  'treat_bag': 'escondid',
+  'sardine_tin': 'escondid',
+  'sock': 'perdid',
+};
+
+/// The finds a thief took: the detective's ten.
+const Set<String> _stolen = <String>{
+  'ruby',
+  'wallet',
+  'necklace',
+  'crown',
+  'pocket_watch',
+  'painting',
+  'gold_coin',
+  'diamond_ring',
+  'key',
+  'piggy_bank',
 };
 
 mixin PtStory on WordingBase, PtNames, PtCommon {
@@ -37,15 +66,17 @@ mixin PtStory on WordingBase, PtNames, PtCommon {
 
   /// "roubada", "escondido", "perdida": what happened to [find], agreed
   /// with its noun.
-  String findWhat(Find find) =>
-      '${_what[find.key] ?? 'perdid'}${isFem(findNoun(find)) ? 'a' : 'o'}';
+  String findWhat(Find find) {
+    final n = findNoun(find);
+    return '${_what[find.key] ?? 'perdid'}${isFem(n) ? 'a' : 'o'}'
+        '${isPlural(n) ? 's' : ''}';
+  }
 
-  /// "pegou", "escondeu", "achou": what the culprit did with [find].
-  String findDid(Find find) => switch (find.key) {
-    'wallet' || 'necklace' => pegou,
-    'gun' => 'escondeu',
-    _ => achou,
-  };
+  /// "pegou", "achou": what the one who shares its area did with [find].
+  String findDid(Find find) => _stolen.contains(find.key) ? pegou : achou;
+
+  /// "está", "estão": the verb of [find] as a subject.
+  String esta(Find find) => isPlural(findNoun(find)) ? 'estão' : 'está';
 
   /// "uma" and "pessoa", "um" and "gato", "um" and "amigo" (Christmas):
   /// one of those who make statements.
@@ -56,7 +87,7 @@ mixin PtStory on WordingBase, PtNames, PtCommon {
   @override
   String pieceTitle(CaseDef c, int p, Mode mode) {
     final find = findOf(c, mode);
-    if (p != c.victim || find.named) return personName(c.people[p]);
+    if (p != c.silent || find.named) return personName(c.people[p]);
     return capital(findNoun(find).$1);
   }
 
@@ -65,15 +96,11 @@ mixin PtStory on WordingBase, PtNames, PtCommon {
       ? ''
       : ' (${traits.map((String t) => name(NameKind.trait, t)).join(', ')})';
 
+  /// "**O rubi roubado.** Exatamente uma pessoa está na mesma área."
+  /// (2026-12-02, after the owner's English; agent draft, TODO 142).
   @override
-  String victimLine(CaseDef c, Mode mode) {
-    final v = c.people[c.victim];
+  String silentLine(CaseDef c, Mode mode) {
     final find = findOf(c, mode);
-    if (find.key == 'victim') {
-      return v.gender == Gender.male
-          ? '**A vítima.** Ele estava sozinho com o assassino.'
-          : '**A vítima.** Ela estava sozinha com o assassino.';
-    }
     final (String um, String quem) = umDeles(c, mode);
     return '**${capital(aCoisa(find))} ${findWhat(find)}.** '
         "Exatamente $um $quem está na mesma ${term('area', 'área')}.";
@@ -81,24 +108,24 @@ mixin PtStory on WordingBase, PtNames, PtCommon {
 
   @override
   String solvedLine(CaseDef c, List<int> pos, Mode mode) {
-    final who = c.murdererIn(pos);
+    final who = c.answerIn(pos);
     final male = c.people[who].gender == Gender.male;
-    final culprit = quem(c, who, mode, first: true);
+    final taker = quem(c, who, mode, first: true);
     final again = quem(c, who, mode, first: true, bold: false);
-    final area = emArea(c, c.cells[pos[c.victim]].area);
-    final withWhom = quem(c, c.victim, mode, bold: false);
+    final area = emArea(c, c.cells[pos[c.silent]].area);
+    final withWhom = quem(c, c.silent, mode, bold: false);
     final find = findOf(c, mode);
-    if (find.key == 'victim') {
-      return '$culprit estava ${male ? 'sozinho' : 'sozinha'} com $withWhom '
-          '$area. $again é ${male ? 'o assassino' : 'a assassina'}.';
-    }
-    // "o único gato", "a única amiga": the thing or the mouse is named
-    // right after, so the noun leaves nobody out.
-    final cat = c.lost != null
-        ? (male ? ' amigo' : ' amiga')
-        : (gatos(c, mode) ? (male ? ' gato' : ' gata') : '');
-    return '$culprit era ${male ? 'o único' : 'a única'}$cat com $withWhom '
-        '$area. $again ${findDid(find)} ${aCoisa(find)}.';
+    // "a única pessoa", "o único gato", "a única amiga": the thing or the
+    // mouse is named right after, so the noun leaves nobody out. The
+    // detective's "pessoa" since 2026-12-02, after the owner's English
+    // ("the only person with the ruby").
+    final only = c.lost != null
+        ? (male ? 'o único amigo' : 'a única amiga')
+        : gatos(c, mode)
+        ? (male ? 'o único gato' : 'a única gata')
+        : 'a única pessoa';
+    return '$taker era $only com $withWhom $area. '
+        '$again ${findDid(find)} ${aCoisa(find)}.';
   }
 
   @override
@@ -106,11 +133,10 @@ mixin PtStory on WordingBase, PtNames, PtCommon {
     final (who, find) = switch (mode) {
       Mode.detective => (
         'suspeito',
-        '**Descubra.** Nada se diz sobre a **vítima**, ou sobre a coisa que '
-            'foi roubada ou escondida: ela fica no quadrado que sobrar. A '
-            'única pessoa na mesma área que a vítima é o **assassino**; a '
-            'única na mesma área que uma coisa foi quem a **pegou** ou '
-            '**escondeu**.',
+        // After the owner's English of 2026-12-02 (agent draft).
+        '**Descubra.** Nada se diz sobre **o que foi roubado**: está no '
+            'quadrado que sobrar. A única pessoa na mesma área que ele é o '
+            '**ladrão**: foi quem o pegou.',
       ),
       Mode.cat => (
         'gato',
@@ -243,7 +269,7 @@ mixin PtHints on WordingBase, PtNames, PtCommon, PtStatements, PtStory {
   String pronome(CaseDef c, int person, Mode mode) {
     final who = c.people[person];
     final find = findOf(c, mode);
-    if (who.isVictim && !find.named) return isFem(findNoun(find)) ? 'a' : 'o';
+    if (who.isSilent && !find.named) return artigo(findNoun(find));
     return who.gender == Gender.male ? 'o' : 'a';
   }
 
@@ -256,15 +282,12 @@ mixin PtHints on WordingBase, PtNames, PtCommon, PtStatements, PtStory {
   /// or who said the statement and the statement itself.
   String because(CaseDef c, int? index, Mode mode, int? lie) {
     if (index == null) return '';
-    if (index == victimRule) {
+    if (index == silentRule) {
       final find = findOf(c, mode);
-      // "A área da vítima", not "essa área": said also when the area is
-      // not yet one the grid can light (2026-12-02, TODO 186).
-      if (find.key == 'victim') {
-        return 'A vítima estava sozinha com o assassino, por isso a '
-            "${term('area', 'área')} da vítima tem exatamente **duas** "
-            'pessoas.';
-      }
+      // "A área do rubi", not "essa área": said also when the area is
+      // not yet one the grid can light (2026-12-02, TODO 186). "Só uma
+      // pessoa pegou o rubi, por isso a área do rubi tem o rubi e
+      // exatamente uma pessoa." (after the owner's English, 2026-12-02).
       final n = findNoun(find);
       final area =
           "a ${term('area', 'área')} ${contrair('de', artigo(n))} ${n.$1}";
@@ -318,6 +341,21 @@ mixin PtHints on WordingBase, PtNames, PtCommon, PtStatements, PtStory {
         final who = s.person == null ? 'alguém' : quem(c, s.person!, mode);
         return '$line$where $precisaTer alguém, e só $who ainda pode estar '
             'lá.';
+      case Technique.oneFreeSquare:
+        // Agent draft (2026-12-02), not read by a native speaker; the
+        // same words in Brazil and Portugal but the grid's name.
+        final (grid, isRow, index) = s.line!;
+        final where = two ? ' da $grade ${gridName(c, grid)}' : '';
+        final cell = c.cells[s.square!];
+        final line = isRow
+            ? 'A **linha ${index + 1}**'
+            : 'A **coluna ${index + 1}**';
+        final across = isRow
+            ? '**coluna ${cell.col + 1}**'
+            : '**linha ${cell.row + 1}**';
+        return '$line$where só tem um quadrado livre, por isso alguém está '
+            'na **${square(c, s.square!)}**, e mais ninguém pode estar na '
+            '$across${two ? ' dessa $grade' : ''}.';
       case Technique.intersection:
         // 2026-12-01 (problem 26): the line, or the squares, named.
         final one = s.line;
@@ -405,8 +443,8 @@ mixin PtHints on WordingBase, PtNames, PtCommon, PtStatements, PtStory {
         return '$who não teriam linhas ou colunas suficientes para todos';
       case DeadEndKind.count:
         final i = dead.clue;
-        if (i == null || i == victimRule) {
-          return 'o que diz a carta ${quem(c, c.victim, mode, prep: 'de')} '
+        if (i == null || i == silentRule) {
+          return 'o que diz a carta ${quem(c, c.silent, mode, prep: 'de')} '
               'não poderia ser verdade';
         }
         if (i == noTouchRule) return 'dois estariam em quadrados vizinhos';

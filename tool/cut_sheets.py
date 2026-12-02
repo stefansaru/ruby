@@ -77,6 +77,10 @@
   ui_panels.png, ui_solved.png -> assets/art/ui/ (see cut_magnifier and the
                                   note above it), with ui/panels.json
   sprites/icon.png             -> the Android launcher icons
+  the ruby round (2026-12-02)  -> tool/cut_sheets_ruby.py: things_2, things_3,
+                                  objects_cats_1, _2, objects_christmas_redraw,
+                                  floor_roof_tiles, icon_ruby (wins over icon.png),
+                                  feature_graphic_ruby; objects_long_55 to _59 above
 
 A sheet that is not in sprites/ is skipped, never an error.
 
@@ -117,6 +121,7 @@ from PIL import Image, ImageChops
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import write_sprite_prompts as prompts  # noqa: E402
 import cut_sheets_extra as extra  # noqa: E402  (atomic writes, ornaments; 2026-12-02)
+import cut_sheets_ruby as ruby  # noqa: E402  (the ruby round's sheets, docs/Art.md 12.24)
 
 ROOT = Path(__file__).resolve().parent.parent
 SPRITES = ROOT / "sprites"
@@ -1851,15 +1856,9 @@ def cut_ornaments(sheet):
 
 
 def cut_icon():
-    path = SPRITES / "icon.png"
-    if not path.exists():
-        return 0
-    im = Image.open(path).convert("RGB")
-    res = ROOT / "android" / "app" / "src" / "main" / "res"
-    for density, size in ICON_SIZES.items():
-        im.resize((size, size), Image.LANCZOS).save(
-            res / f"mipmap-{density}" / "ic_launcher.png", optimize=True)
-    return len(ICON_SIZES)
+    """From sprites/icon_ruby.png once it has come, else icon.png
+    (tool/cut_sheets_ruby.py: atomic, the old icons kept in output/old/)."""
+    return ruby.launcher_icons(sys.modules[__name__])
 
 
 def main():
@@ -1932,6 +1931,9 @@ def main():
         "interface: panels and paper": cut_panels(),
         "interface: the solved flourish": cut_solved(),
         **{f"ornaments: {sheet}": cut_ornaments(sheet) for sheet in prompts.ornaments.SHEETS},
+        # The ruby round (12.24): last, so that its redraws and the necklace
+        # go over what the older sheets above wrote.
+        **ruby.cut_all(sys.modules[__name__]),
         "launcher icons": cut_icon(),
     }
     for what, n in counts.items():

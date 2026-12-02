@@ -164,7 +164,7 @@ class FrAdj {
 }
 
 /// What a case is about: its noun, what happened to it (agreed: "volé",
-/// "cachée") and what the culprit did ("a pris").
+/// "cachée") and what the one in its area did ("a pris").
 class FrFind {
   const FrFind(this.noun, this.what, this.did);
   final FrNoun noun;
@@ -315,6 +315,15 @@ const Map<String, FrNoun> frObjects = <String, FrNoun>{
   'rickshaw': FrNoun('pousse-pousse', _m),
   'mannequin': FrNoun('mannequin', _m),
   'phone box': FrNoun('cabine téléphonique', _f),
+  // 2026-12-02, the new places' objects (draft, TODO 142).
+  'barrier': FrNoun('barrière', _f),
+  'basket': FrNoun('panier', _m),
+  'clock': FrNoun('horloge', _f),
+  'planter': FrNoun('jardinière', _f),
+  // Not "télésiège": that is the area "Ski Lift".
+  'ski lift': FrNoun('remonte-pente', _m),
+  'ski rack': FrNoun('râtelier à skis', _m),
+  'steps': FrNoun('marches', _fp),
 };
 
 /// Areas (`NameKind.area`), each with its preposition. Written on a narrow
@@ -524,6 +533,18 @@ const Map<String, FrArea> frAreas = <String, FrArea>{
   'Station': FrArea('Gare', _f),
   'Restaurant': FrArea('Restaurant', _m, 'à'),
   'Shed': FrArea('Abri', _m),
+  // 2026-12-02, the rooms of the new places (draft, TODO 142).
+  'Alley': FrArea('Ruelle', _f),
+  'Back Yard': FrArea('Arrière-cour', _f),
+  'Cafe Room': FrArea('Salle du café', _f),
+  'Carol Hall': FrArea('Salle des chants', _f),
+  'Fire Escape': FrArea('Escalier de secours', _m, 'sur'),
+  'Pine Forest': FrArea('Forêt de pins', _f),
+  'Reading Nook': FrArea('Coin lecture', _m),
+  'Sledge Hill': FrArea('Pente de luge', _f, 'sur'),
+  'Snowy Garden': FrArea('Jardin enneigé', _m),
+  'Snowy Lawn': FrArea('Pelouse enneigée', _f, 'sur'),
+  'Snowy Path': FrArea('Chemin enneigé', _m, 'sur'),
 };
 
 /// Grids (`NameKind.grid`): always said after the word "grille" ("sur la
@@ -583,6 +604,8 @@ const Map<String, String> frGrids = <String, String>{
   'South Shore': 'Rive sud',
   'Cabin': 'Cabane',
   'Yard': 'Cour',
+  'Street': 'Rue',
+  'Roofs': 'Toits',
 };
 
 /// Places (`NameKind.place`), by the id a case header stores.
@@ -619,6 +642,15 @@ const Map<String, String> frPlaces = <String, String>{
   'wintercity': 'Ville en hiver',
   'ski': 'Piste de ski',
   'frozenlake': 'Lac gelé',
+  // 2026-12-02, the places of the three modes (draft, TODO 142).
+  'snowtrain': 'Train des neiges',
+  'winterpark': "Parc d'hiver",
+  'school_xmas': 'École à Noël',
+  'grandma': 'Chez Mamie',
+  'home_cat': 'Maison',
+  'farm_cat': 'Ferme',
+  'catcafe': 'Bar à chats',
+  'rooftops': 'Toits',
 };
 
 /// Looks (`NameKind.trait`).
@@ -634,16 +666,38 @@ const Map<String, FrNoun> frOpenings = <String, FrNoun>{
   'window': FrNoun('fenêtre', _f),
 };
 
-/// What a case is about (`NameKind.find` and `NameKind.lost`).
+/// What a case is about (`NameKind.find` and `NameKind.lost`). The ten
+/// stolen things and the ten cat finds of 2026-12-02 (GEN-059); a draft
+/// no native speaker has read (TODO 142).
 const Map<String, FrFind> frFinds = <String, FrFind>{
-  'victim': FrFind(FrNoun('victime', _f), '', ''),
+  'ruby': FrFind(FrNoun('rubis', _m), 'volé', 'a pris'),
   'wallet': FrFind(FrNoun('portefeuille', _m), 'volé', 'a pris'),
-  'gun': FrFind(FrNoun('pistolet', _m), 'caché', 'a caché'),
   'necklace': FrFind(FrNoun('collier', _m), 'volé', 'a pris'),
+  'crown': FrFind(FrNoun('couronne', _f), 'volée', 'a pris'),
+  'pocket_watch': FrFind(FrNoun('montre à gousset', _f), 'volée', 'a pris'),
+  'painting': FrFind(FrNoun('tableau', _m), 'volé', 'a pris'),
+  'gold_coin': FrFind(FrNoun("pièce d'or", _f), 'volée', 'a pris'),
+  'diamond_ring': FrFind(FrNoun('bague en diamant', _f), 'volée', 'a pris'),
+  'key': FrFind(FrNoun('clé', _f), 'volée', 'a pris'),
+  'piggy_bank': FrFind(FrNoun('tirelire', _f), 'volée', 'a pris'),
   'mouse': FrFind(FrNoun('souris', _f), 'cachée', 'a trouvé'),
   'kitten': FrFind(FrNoun('chaton', _m), 'perdu', 'a trouvé'),
   'fish': FrFind(FrNoun('poisson', _m), 'caché', 'a trouvé'),
   'wool': FrFind(FrNoun('pelote de laine', _f), 'perdue', 'a trouvé'),
+  'toy_bird': FrFind(FrNoun('oiseau en peluche', _m), 'caché', 'a trouvé'),
+  'collar_bell': FrFind(
+    FrNoun('clochette de collier', _f),
+    'perdue',
+    'a trouvé',
+  ),
+  'feather_toy': FrFind(FrNoun('jouet à plumes', _m), 'caché', 'a trouvé'),
+  'treat_bag': FrFind(
+    FrNoun('sachet de friandises', _m),
+    'caché',
+    'a trouvé',
+  ),
+  'sardine_tin': FrFind(FrNoun('boîte de sardines', _f), 'cachée', 'a trouvé'),
+  'sock': FrFind(FrNoun('chaussette', _f), 'perdue', 'a trouvé'),
 };
 
 const Map<String, FrFind> frLost = <String, FrFind>{
@@ -1062,6 +1116,18 @@ const Map<String, FrNoun> frTitleNouns = <String, FrNoun>{
   // Petit Train", "Le Train doré").
   'Toy Train': FrNoun('Train', _m),
   'Toy Drum': FrNoun('Tambour', _m),
+  // What the cats find: a Cats title names it ("The Sleepy Mouse";
+  // 2026-12-02, draft, TODO 142). Short, as a title has its own adjective.
+  'Mouse': FrNoun('Souris', _f),
+  'Kitten': FrNoun('Chaton', _m),
+  'Fish': FrNoun('Poisson', _m),
+  'Ball of Wool': FrNoun('Pelote', _f),
+  'Toy Bird': FrNoun('Oiseau en peluche', _m),
+  'Collar Bell': FrNoun('Clochette', _f),
+  'Feather Toy': FrNoun('Jouet à plumes', _m),
+  'Cat Treat Bag': FrNoun('Sachet de friandises', _m),
+  'Sardine Tin': FrNoun('Boîte de sardines', _f),
+  'Sock': FrNoun('Chaussette', _f),
 };
 
 // ---------------------------------------------------------------------
@@ -1098,18 +1164,16 @@ mixin FrCommon on WordingBase {
   /// True when the story is the cats' own (not a Christmas case).
   bool cats(CaseDef c, Mode mode) => mode == Mode.cat && c.lost == null;
 
-  /// Who the rule against touching speaks of: "Personne", and "Aucun"
-  /// in the cats' story ([first] at the start of a sentence). The rule
-  /// binds the mouse too, so it names no cat (2026-12-01; until then
-  /// "Aucun chat").
-  String nobodyNear(CaseDef c, Mode mode, {bool first = true}) {
-    final who = cats(c, mode) ? 'aucun' : 'personne';
-    return first ? capital(who) : who;
-  }
+  /// Who the rule against touching speaks of: "Aucun" ([first] at the
+  /// start of a sentence). The rule binds the silent piece too, and a
+  /// mouse is no cat and a ruby no person, so it names nobody (2026-12-02,
+  /// as the English; until then "Personne" in the detective's story).
+  String nobodyNear(CaseDef c, Mode mode, {bool first = true}) =>
+      first ? 'Aucun' : 'aucun';
 
   /// True when person [p] is a thing in the silent place.
   bool isThing(CaseDef c, int p, Mode mode) =>
-      p == c.victim && !findOf(c, mode).named;
+      p == c.silent && !findOf(c, mode).named;
 
   /// True when the piece is spoken of in the feminine: a woman, a female
   /// cat, or a thing whose noun is feminine.
@@ -1141,7 +1205,7 @@ mixin FrCommon on WordingBase {
   /// Everybody else keeps their name, and so their letter.
   @override
   String personName(Person person) {
-    if (person.isVictim && person.id == lostId) {
+    if (person.isSilent && person.id == lostId) {
       final key = person.name.toLowerCase().replaceAll(' ', '_');
       final found = frLost[key];
       if (found != null) return frTypo(capital(found.noun.word));

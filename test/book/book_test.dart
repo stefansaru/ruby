@@ -162,7 +162,7 @@ void main() {
           final key = <String>[
             person.name,
             ...person.traits.toList()..sort(),
-            if (person.isVictim) find.key,
+            if (person.isSilent) find.key,
             // A disc is of the colour of the person's place in the case.
             if (!drawn) 'disc$p',
           ].join('_').toLowerCase().replaceAll(' ', '_');
@@ -186,7 +186,7 @@ void main() {
                       padding: const EdgeInsets.all(24),
                       child: PieceView(
                         piece: piece,
-                        colour: person.isVictim
+                        colour: person.isSilent
                             ? Colors.black87
                             : personColor(p),
                         letter: pieceLetter(person, find),
@@ -247,7 +247,7 @@ void main() {
         final setting = places.firstWhere((SettingDef s) => s.id == c.setting);
         // `book-<book>-<chapter>-<n>`: a place can have several chapters.
         final chapter = int.parse(c.id.split('-')[2]);
-        final culprit = c.murdererIn(c.solution!);
+        final culprit = c.answerIn(c.solution!);
         cases.add(<String, Object?>{
           'id': c.id,
           'chapter': chapter,
@@ -288,16 +288,16 @@ void main() {
                   'letter': pieceLetter(person, find),
                   'hasLetter': hasLetter(person, find),
                   'name': pieceTitle(c, p, mode),
-                  'victim': person.isVictim,
-                  'traits': person.isVictim && !find.named
+                  'silent': person.isSilent,
+                  'traits': person.isSilent && !find.named
                       ? <String>[]
                       : person.traits.toList(),
-                  'colour': person.isVictim ? '#222222' : hex(personColor(p)),
+                  'colour': person.isSilent ? '#222222' : hex(personColor(p)),
                   'face': faceOf[p],
                   // The picture is already a disc with the letter on it.
                   'lettered': lettered[p],
-                  'says': person.isVictim
-                      ? <Object>[spans(plainSpans(describeVictim(c, mode)))]
+                  'says': person.isSilent
+                      ? <Object>[spans(plainSpans(describeSilent(c, mode)))]
                       : <Object>[
                           for (final Clue clue in c.clues)
                             if (clue.subject == p)
@@ -307,11 +307,10 @@ void main() {
               }(),
           ],
           'answer': describeSolved(c, c.solution!, mode),
-          // What the reader writes the answer under. Not every detective
-          // case is a murder: some are about a wallet or a necklace.
-          'ask': find.key == 'victim'
-              ? 'The murderer is'
-              : 'Who ${find.did} the ${find.name}?',
+          // What the reader writes the answer under: "Who took the
+          // ruby?", "Who found the mouse?" (every case is about a thing
+          // since 2026-12-02, GEN-059). Proposed copy, the books' own.
+          'ask': 'Who ${find.did} the ${find.name}?',
           'culprit': culprit < 0 ? '' : c.people[culprit].name,
           'squares': <String, String>{
             for (var p = 0; p < c.people.length; p++)
@@ -325,7 +324,7 @@ void main() {
         'book': book,
         'howToPlay': howToPlay(mode),
         'ask': switch (mode) {
-          Mode.detective => 'The murderer is',
+          Mode.detective => 'The thief is',
           Mode.cat => 'The mouse was found by',
           Mode.christmas => 'It was found by',
         },

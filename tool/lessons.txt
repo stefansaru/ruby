@@ -15,7 +15,7 @@ H.. Ht. H.. G..
 person A Anna f
 person B Ben m
 person C Cora f
-victim V Vera f
+silent V Vera f
 clue A is on c
 clue B is beside e
 clue B is row 1
@@ -40,7 +40,7 @@ C.. Ct. C.. W..
 person A Adam m
 person B Bea f
 person C Carl m
-victim V Vlad m
+silent V Vlad m
 clue A is on w
 clue B is in W
 clue B is row 3
@@ -68,7 +68,7 @@ K.. K.. K.. L..
 person A Alma f
 person B Bruno m
 person C Clara f
-victim V Viktor m
+silent V Viktor m
 clue A is on b
 clue B is beside t
 clue C is on r
@@ -85,14 +85,14 @@ kind k block crate
 kind l block barrel
 kind o block cow
 grid Farm 4 5
-Fe. Fe. F.. Fe. Fe.
+Fe. Fe. F.. Fo. Fo.
 F.. F.. F.. Bo. B..
 Y.. Y.. Y.. B.. B..
 Y.. Yk. Y.. Y.. Bl.
 person A Abel m
 person B Beth f
 person C Cleo f
-victim V Vito m
+silent V Vito m
 clue A is beside l
 clue B is beside k
 clue C is col 3
@@ -111,21 +111,20 @@ H.. H.. S.. S.. S..
 K.. H.. G.. G.. G..
 K.. K.. G.. G.. G..
 K.. K.. G.. G.. G..
-open Home 2 1 S door
-open Home 4 5 E window
+open Home 3 1 E door
+open Home 2 5 E window
 person A Ada f
 person B Bo m
 person C Cy m
 person D Dora f
-victim V Val f
+silent V Val f
 clue A is corner
 clue B is front door
-clue B is in H
+clue B is border
 clue C is front window
 clue D is in G
 clue D is areacorner
-clue D is border
-solution A=1:1:4 B=1:2:1 C=1:4:5 D=1:5:3 V=1:3:2
+solution A=1:1:4 B=1:3:1 C=1:2:5 D=1:5:3 V=1:4:2
 ====
 case lesson-06
 title Above, Below, Left, Right
@@ -144,7 +143,7 @@ person A Amy f
 person B Bill m
 person C Cass f
 person D Dev m
-victim V Vik m
+silent V Vik m
 clue A offset C 1 *
 clue A dir C 0 -1
 clue B diag A
@@ -171,7 +170,7 @@ G.. Gc. G.. G..
 person A Aron m
 person B Bella f
 person C Cleo f
-victim V Vern m
+silent V Vern m
 clue A is in K|G
 clue A is not beside t
 clue B only on c
@@ -191,22 +190,21 @@ area S Garden
 grid Hotel 5 5
 P.. P.. P.. R.. R..
 P.. P.. R.. R.. R..
-Q.. Q.. Q.. T.. T..
+Q.. Q.. Q.. T.. R..
 Q.. Q.. Q.. T.. T..
 S.. S.. S.. S.. T..
 person A Alex m
 person B Bree f
 person C Cara f
 person D Dino m
-victim V Vera f
+silent V Vera f
 clue A alone
-clue A is row 5
 clue B alonewith C
 clue B is col 3
-clue C others any 1
 clue C is col 1
+clue D others any 1
 clue D is row 3
-clue D is col 4
+clue * more S Q
 solution A=1:5:2 B=1:1:3 C=1:2:1 D=1:3:4 V=1:4:5
 ====
 case lesson-09
@@ -227,51 +225,49 @@ person A Anna f hat
 person B Ben m glasses
 person C Cora f
 person D Dan m hat
-victim V Vince m
+silent V Vince m
 clue * group hat border
+clue * group glasses on c
 clue * count 2 on c
-clue A others m 0
 clue A is corner
-clue C others m 1
-clue C is col 3
-clue D others f 0
 clue B is in B
-clue D is col 4
-solution A=1:1:1 B=1:2:5 C=1:4:3 D=1:5:4 V=1:3:2
+clue C is col 3
+clue C others m 1
+clue D is row 5
+solution A=1:1:1 B=1:2:5 C=1:4:3 D=1:5:2 V=1:3:4
 ====
 case lesson-10
 title Two Grids
 setting home
 area K Kitchen
+area L Living Room
+area H Hall
 area B Bedroom
-area G Garden
-area S Shed
-kind b sit bed
+kind d sit sofa
 kind t block table
-kind s block shelf
-kind e block tree
-grid Cabin 3 3
-K.. K.. Bb1
-K.. Kt. Bb1
-B.. B.. B..
-grid Yard 3 3
-G.. G.. Ss.
-G.. G.. S..
-G.. Ge. G..
+kind b sit bed
+kind p block plant
+grid Downstairs 3 3
+K.. K.. Ld1
+K.. Kt. Ld1
+L.. L.. L..
+grid Upstairs 3 3
+H.. H.. Bb1
+H.. H.. Bb1
+H.. Hp. H..
 person A Ali m
 person B Bea f
 person C Cal m
 person D Dee f
 person E Eli m
-victim V Val f
+silent V Val f
 clue A is in K
-
 clue A is corner
-clue B is on b
+clue B is on d
 clue C samegrid A
 clue C is row 3
 clue D samepos B
-clue E is grid Yard
+clue E is grid Upstairs
 clue E is col 2
 solution A=1:1:1 B=1:2:3 C=1:3:2 D=2:2:3 E=2:1:2 V=2:3:1
 ====
@@ -286,7 +282,7 @@ kind e block tree
 kind n sit bench
 grid City 5 5
 P.. Pf. P.. Q.. Qe.
-P.. P.. P.. Q.. Q..
+P.. Pe. P.. Q.. Q..
 P.. P.. P.. Q.. Qe.
 M.. M.. M.. Mn. Q..
 M.. Me. M.. M.. M..
@@ -294,14 +290,13 @@ person A Ava f
 person B Ben m
 person C Cy m
 person D Dot f
-victim V Vic m
+silent V Vic m
 clue A is sees f
 clue B dist A 3
-clue B dir A -1 1
+clue B dir A 0 -1
 clue C is beside e x2
 clue D is on n
-clue * more P Q
-solution A=1:3:2 B=1:1:3 C=1:2:5 D=1:4:4 V=1:5:1
+solution A=1:1:3 B=1:3:2 C=1:2:5 D=1:4:4 V=1:5:1
 ====
 case lesson-12
 title No Touching
@@ -321,7 +316,7 @@ person A Abe m
 person B Bea f
 person C Cal m
 person D Dee f
-victim V Viv f
+silent V Viv f
 clue A is corner
 clue B is in P
 clue C is in R
@@ -347,7 +342,7 @@ H.. Ht. H.. Gc.
 person A Anna f
 person B Ben m
 person C Cora f
-victim V Vera f
+silent V Vera f
 clue A is row 1
 clue A is on c
 clue B is in H
@@ -367,23 +362,24 @@ kind c sit chair
 kind r sit rug
 kind e block tree
 kind t block table
+kind s block shelf
+kind p block plant
 grid Home 5 5
 Lc. L.. K.. K.. K..
-L.. Lr. Kt. K.. K..
-B.. B.. K.. G.. G..
-B.. Bc. Ge. Gt. Ge.
-Br. B.. G.. G.. G..
+L.. Lc. Kt. Ks. K..
+Br. B.. K.. G.. G..
+B.. Bc. Gp. Ge. Ge.
+B.. Br. G.. G.. G..
 person A Ada f
 person B Hugo m
 person C Cara f
 person D Max m
-victim V Vito m
+silent V Vito m
 clue A is on c
 clue B is on r
-clue C is in K
-clue C is border
+clue C is not beside t
 clue D is beside e
-solution A=1:4:2 B=1:5:1 C=1:1:3 D=1:3:5 V=1:2:4
+solution A=1:4:2 B=1:3:1 C=1:2:5 D=1:5:4 V=1:1:3
 ====
 case lesson-15
 title Crossing Squares
@@ -406,7 +402,7 @@ person A Alma f
 person B Leo m
 person C Clara f
 person D Otto m
-victim V Viktor m
+silent V Viktor m
 clue A is on c
 clue B is on d
 clue C is on r

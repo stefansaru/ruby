@@ -49,10 +49,11 @@ void main() {
       ..place(3, at(c, 3, 2));
     expect(
       noticeWrongSquare(c, s.pos, 3),
-      'Wrong square: Dan shares column 2 with Anna.',
+      // Dan is the silent piece of a case about the ruby (GEN-059).
+      'Wrong square: the ruby shares column 2 with Anna.',
     );
-    // Dan, who says nothing, on a free square of his own row and column:
-    // no plain reason.
+    // The ruby, which says nothing, on a free square of its own row and
+    // column: no plain reason.
     s = CaseSession(c)..place(3, at(c, 1, 2));
     expect(noticeWrongSquare(c, s.pos, 3), 'Wrong square.');
     // Right, or not placed: nothing to say.
@@ -122,7 +123,7 @@ void main() {
       const WrongWhy.clash(0, Clash.row, line: 1),
       const WrongWhy.clash(0, Clash.column, line: 3),
       const WrongWhy.clash(0, Clash.touch),
-      WrongWhy.clash(c.victim, Clash.touch),
+      WrongWhy.clash(c.silent, Clash.touch),
       for (var i = 0; i < c.clues.length; i++)
         WrongWhy.statement(i, c.clues[i]),
     ];
@@ -131,9 +132,9 @@ void main() {
       final shorts = <String>{};
       for (final mode in Mode.values) {
         for (final why in whys) {
-          // The speaker of a statement, else Ben; the victim too.
-          for (final p in <int>[why.said?.subject ?? 1, c.victim]) {
-            if (p == c.victim && why.reason == WrongReason.statement) continue;
+          // The speaker of a statement, else Ben; the silent piece too.
+          for (final p in <int>[why.said?.subject ?? 1, c.silent]) {
+            if (p == c.silent && why.reason == WrongReason.statement) continue;
             if (p == why.other) continue;
             final line = plainText(words.wrongSquare(c, p, why, mode));
             final where = '${language.name} ${mode.name} ${why.reason} $p';

@@ -225,9 +225,16 @@ mixin PlNames on WordingBase {
   };
 
   /// True when person [p] of [c] is a thing in the story of [mode]: the
-  /// silent piece of a case about a wallet or a star.
+  /// silent piece of a case about a ruby or a star.
   bool isThing(CaseDef c, int p, Mode mode) =>
-      p == c.victim && !findOf(c, mode).named;
+      p == c.silent && !findOf(c, mode).named;
+
+  /// "jest", or "są" of a plural noun: the verb "to be" in the
+  /// present for piece [p].
+  String jestOf(CaseDef c, int p, Mode mode) {
+    final g = pieceGender(c, p, mode);
+    return g == G.pn || g == G.pv ? 'są' : 'jest';
+  }
 
   /// "**Bena**", or "**portfela**" for a silent piece that is a thing:
   /// piece [p] in [kase]. [first] at the start of a sentence gives a

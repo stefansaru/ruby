@@ -2,6 +2,7 @@
 /// are generated files (`cases_<tier>.dart`); this index is hand-written.
 library;
 
+import 'cases_cat.dart';
 import 'cases_christmas.dart';
 import 'cases_easy.dart';
 import 'cases_expert.dart';
@@ -10,6 +11,7 @@ import 'cases_huge.dart';
 import 'cases_normal.dart';
 import 'cases_tutorial.dart';
 
+/// The Detective packs by level (GEN-061).
 const Map<String, List<String>> casePacks = <String, List<String>>{
   'tutorial': tutorialCases,
   'easy': easyCases,
@@ -24,19 +26,39 @@ const Map<String, List<String>> casePacks = <String, List<String>>{
 /// is not in [casePacks].
 const List<String> christmasPackCases = christmasCases;
 
+/// The level names, easiest first (`Tier.name`; the data may not import
+/// the engine).
+const List<String> _levels = <String>[
+  'tutorial',
+  'easy',
+  'normal',
+  'hard',
+  'expert',
+  'huge',
+];
+
+/// The cases of [pack] split by level: a case says its level in its id
+/// ("christmas-easy-003", "cat-huge-041").
+Map<String, List<String>> _byLevel(String prefix, List<String> pack) =>
+    <String, List<String>>{
+      for (final String tier in _levels)
+        tier: <String>[
+          for (final String text in pack)
+            if (text.trimLeft().startsWith('case $prefix-$tier-')) text,
+        ],
+    };
+
 /// The Christmas pack by level, easiest first. A Christmas case says its
 /// level in its id ("christmas-easy-003").
-final Map<String, List<String>> christmasPacks = <String, List<String>>{
-  for (final String tier in const <String>[
-    'tutorial',
-    'easy',
-    'normal',
-    'hard',
-    'expert',
-    'huge',
-  ])
-    tier: <String>[
-      for (final String text in christmasCases)
-        if (text.trimLeft().startsWith('case christmas-$tier-')) text,
-    ],
-};
+final Map<String, List<String>> christmasPacks = _byLevel(
+  'christmas',
+  christmasCases,
+);
+
+/// The Cats pack (GEN-061; owner, 2026-12-02: three modes, "each with its
+/// own cases"): its own twelve places and ten finds, six levels of a
+/// hundred. Not a tier's pack, so it is not in [casePacks].
+const List<String> catPackCases = catCases;
+
+/// The Cats pack by level, easiest first ("cat-easy-003").
+final Map<String, List<String>> catPacks = _byLevel('cat', catCases);

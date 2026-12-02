@@ -337,3 +337,26 @@ still ornaments. Where they go, and why there:
 - **A thing without a halo** (APP-UX-014): above.
 
 Seen in pictures (`output/shots/play_screen/`), on no phone. Manual check: MT-38.
+
+## The main page and its three doors (2026-12-02; APP-UX-017)
+
+Owner, 2026-12-02: "we should have the Detective / Cat / Christmas selection from the
+main menu page. We should therefore not allow the user to change the mode"; "3 big
+doors". The game opens on a main page instead of the case list:
+
+- **The bar**: the game's name ("Ruby Detective Sudoku") and the menu, in the Detective
+  look. The menu has no mode entry anywhere since that day (docs/features/Modes.md).
+- **Three doors**, one under the other, sharing the height under the bar (each about
+  200 pixels tall on a phone of 360 by 780): Detective, Cats, Christmas. A door is a
+  small screen of its mode: the card's dark edge round it, the bar's wood on top with the
+  mode's ornaments on their band (snow and lights at Christmas, the peeking cat for the
+  cats) and the mode's name in cream, then the mode's paper with three heads of its cast.
+  The whole door is one button (a screen reader hears the mode's name); pressed, it sinks
+  two pixels, as the drawn button's face does. Reason for no drawing of its own: none is
+  needed to ship; a drawn door can replace the kit later (TODO).
+- **Each door's list** (`ModeListScreen`) is the case list of before for one mode: its
+  name on the bar, the back arrow to the main page, the Tutorial tab and the levels,
+  the random-case button under every tab, all in the mode's look.
+
+Seen in pictures (`output/shots/doors/`, `test/screens/doors_test.dart` with
+RUBY_SHOTS) at 360x780 and 411x914, on no phone.

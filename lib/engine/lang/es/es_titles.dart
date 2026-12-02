@@ -448,4 +448,16 @@ const Map<String, EsNoun> esTitleNouns = <String, EsNoun>{
   'Stocking': EsNoun.m('calcetín'),
   'Toy Train': EsNoun.m('tren de juguete'),
   'Toy Drum': EsNoun.m('tambor de juguete'),
+  // What the cats find: a Cats title names it ("The Sleepy Mouse";
+  // 2026-12-02, draft, TODO 142).
+  'Mouse': EsNoun.m('ratón'),
+  'Kitten': EsNoun.m('gatito'),
+  'Fish': EsNoun.m('pez'),
+  'Ball of Wool': EsNoun.m('ovillo de lana'),
+  'Toy Bird': EsNoun.m('pájaro de juguete'),
+  'Collar Bell': EsNoun.m('cascabel del collar'),
+  'Feather Toy': EsNoun.m('juguete de plumas'),
+  'Cat Treat Bag': EsNoun.f('bolsa de premios'),
+  'Sardine Tin': EsNoun.f('lata de sardinas'),
+  'Sock': EsNoun.m('calcetín'),
 };

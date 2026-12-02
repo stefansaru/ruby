@@ -320,7 +320,7 @@ After the owner saw the art that came back. The reasons are the owner's unless m
   women since that evening, and the case text gives the lost star an `m`. The parser
   refuses a `?` anywhere else (the agent's design; GEN-042).
 - **One list of looks, `allLooks`**, in `model.dart`, for every mode.
-- **`themeFor` takes its sizes from the theme's typography** (`lib/main.dart`). *Why:* a
+- **`themeFor` takes its sizes from the theme's typography** (`lib/screens/app_theme.dart`; `lib/main.dart` until 2026-12-02). *Why:* a
   bare `ThemeData` has no sizes to scale (found by `test/screens/menu_test.dart`). (That
   evening it took the chosen font as an argument; the choice is gone, section 13 and
   `docs/History.md`.)

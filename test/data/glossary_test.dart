@@ -107,15 +107,16 @@ void main() {
 
   test('the explanation follows the story', () {
     final alone = termOf('alone');
-    expect(termText(alone), contains('the victim'));
-    expect(termText(alone, Mode.cat), contains('the mouse'));
+    expect(termText(alone), contains('what was stolen'));
+    expect(termText(alone, Mode.cat), contains('what was hidden'));
     expect(termText(alone, Mode.christmas), contains('what is lost'));
     for (final term in glossary) {
       for (final mode in Mode.values) {
         expect(termText(term, mode), isNot(contains('{')), reason: term.id);
       }
-      expect(termText(term, Mode.cat), isNot(contains('victim')));
-      expect(termText(term, Mode.christmas), isNot(contains('victim')));
+      for (final mode in Mode.values) {
+        expect(termText(term, mode), isNot(contains('victim')));
+      }
     }
   });
 
@@ -184,8 +185,8 @@ void main() {
 
     // Ben on B2: his row and column are out; the edge is the rest.
     expect(squares('grid'), 'A1 A3 A4 C1 C4 D1 D3 D4');
-    // Ben in the Kitchen and the victim in the Garden: only the Hall is
-    // left, with Ben's row and column and the victim's taken.
+    // Ben in the Kitchen and the silent piece in the Garden: only the Hall is
+    // left, with Ben's row and column and the silent piece's taken.
     expect(squares('area'), 'B2 B3 C2');
     expect(TermPicture.of(termOf('area'))!.example(), contains('area'));
     expect(TermPicture.of(termOf('grid'))!.example(), contains('grid'));

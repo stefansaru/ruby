@@ -437,7 +437,7 @@ victim V Vera f
           }
           said
             ..addAll(describeRules(c, mode))
-            ..add(describeVictim(c, mode))
+            ..add(describeSilent(c, mode))
             ..add(describeSolved(c, pos, mode));
           for (var p = 0; p < c.people.length; p++) {
             said
@@ -485,6 +485,7 @@ victim V Vera f
               clue: 0,
               placed: pos[0],
               line: (1, false, 2),
+              square: pos[0],
             );
             said.add(describeStep(c, step, mode: mode));
           }
@@ -532,7 +533,7 @@ victim V Vera f
           for (final clue in c.clues) {
             expect(describeClue(c, clue, Mode.christmas), isNotEmpty);
           }
-          expect(describeVictim(c, Mode.christmas), isNotEmpty);
+          expect(describeSilent(c, Mode.christmas), isNotEmpty);
           expect(describeRules(c, Mode.christmas), isA<List<String>>());
           for (var p = 0; p < c.people.length; p++) {
             expect(pieceTitle(c, p, Mode.christmas), isNotEmpty);

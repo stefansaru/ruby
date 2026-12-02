@@ -26,7 +26,7 @@ mixin RoStory on WordingBase, RoNames, RoCommon {
   @override
   String pieceTitle(CaseDef c, int p, Mode mode) {
     final find = findOf(c, mode);
-    if (p != c.victim || find.named) return personName(c.people[p]);
+    if (p != c.silent || find.named) return personName(c.people[p]);
     return capital(thingOf(find).noun.sg);
   }
 
@@ -35,14 +35,11 @@ mixin RoStory on WordingBase, RoNames, RoCommon {
       ? ''
       : ' (${traits.map((String t) => name(NameKind.trait, t)).join(', ')})';
 
+  /// "**Rubinul furat.** Exact o persoană este în aceeași zonă." (the
+  /// owner's English of 2026-12-02; agent draft, TODO 142).
   @override
-  String victimLine(CaseDef c, Mode mode) {
-    final v = c.people[c.victim];
+  String silentLine(CaseDef c, Mode mode) {
     final find = findOf(c, mode);
-    if (find.key == 'victim') {
-      return '**Victima.** Era ${v.gender == Gender.male ? 'singur' : 'singură'} '
-          'cu criminalul.';
-    }
     final t = thingOf(find);
     final who = christmas(c)
         ? 'unul dintre prieteni'
@@ -51,35 +48,34 @@ mixin RoStory on WordingBase, RoNames, RoCommon {
         "aceeași ${term('area', 'zonă')}.";
   }
 
+  /// "**Anna** era singura persoană cu rubinul în bibliotecă. Anna a luat
+  /// rubinul." (the owner's English of 2026-12-02; agent draft, TODO 142).
   @override
   String solvedLine(CaseDef c, List<int> pos, Mode mode) {
-    final who = c.people[c.murdererIn(pos)];
-    final male = who.gender == Gender.male;
-    final culprit = personName(who);
-    final victim = personName(c.people[c.victim]);
-    final area = inAreaPlain(c, c.cells[pos[c.victim]].area);
+    final taker = personName(c.people[c.answerIn(pos)]);
+    final silent = personName(c.people[c.silent]);
+    final area = inAreaPlain(c, c.cells[pos[c.silent]].area);
     final find = findOf(c, mode);
-    if (find.key == 'victim') {
-      return '**$culprit** era ${male ? 'singur' : 'singură'} cu $victim '
-          '$area. $culprit este ${male ? 'criminalul' : 'criminala'}.';
-    }
     final t = thingOf(find);
-    final with_ = find.named ? victim : t.noun.def;
-    return 'Doar **$culprit** era cu $with_ $area. '
-        '$culprit ${t.did} ${t.noun.def}.';
+    final with_ = find.named ? silent : t.noun.def;
+    // "singura persoană", "singura pisică", "singurul prieten".
+    final only = christmas(c)
+        ? 'singurul prieten'
+        : (cats(c, mode) ? 'singura pisică' : 'singura persoană');
+    return '**$taker** era $only cu $with_ $area. '
+        '$taker ${t.did} ${t.noun.def}.';
   }
 
   @override
   List<String> howToPlay(Mode mode) {
     final (each, one, last, answer) = switch (mode) {
+      // The owner's English of 2026-12-02 (agent draft, TODO 142).
       Mode.detective => (
         'Fiecare suspect',
         '**unul** singur, niciodată doi',
-        'Despre **victimă**, sau despre lucrul furat ori ascuns, nu se spune '
-            'nimic: stă',
-        'Singura persoană din aceeași zonă cu victima este **criminalul**; '
-            'singura din zona unui lucru este cea care l-a **luat** sau l-a '
-            '**ascuns**.',
+        'Despre **ce a fost furat** nu se spune nimic: stă',
+        'Singura persoană din aceeași zonă cu lucrul furat este **hoțul**: '
+            'l-a luat.',
       ),
       Mode.cat => (
         'Fiecare pisică',
@@ -199,10 +195,11 @@ mixin RoHints on WordingBase, RoNames, RoCommon, RoStory {
     final who = c.people[person];
     if (isThing(c, person, mode)) {
       // A thing is taken with no "pe" and no pronoun before it; the
-      // pronoun that follows agrees with its noun.
-      final fem = thingOf(findOf(c, mode)).noun.fem;
+      // pronoun that follows agrees with its noun ("pune-o", "pune-l").
+      final t = thingOf(findOf(c, mode));
+      final it = t.noun.fem ? 'o' : 'l';
       return 'Ia ${piece(c, person, mode)} de pe această căsuță și '
-          'pune-${fem ? 'o' : 'l'} în altă parte.';
+          'pune-$it în altă parte.';
     }
     final o = who.gender == Gender.male ? 'l' : 'o';
     return 'Ia-$o pe ${piece(c, person, mode)} de pe această căsuță și '
@@ -213,15 +210,10 @@ mixin RoHints on WordingBase, RoNames, RoCommon, RoStory {
   /// or who said the statement and the statement itself.
   String because(CaseDef c, int? index, Mode mode, int? lie) {
     if (index == null) return '';
-    if (index == victimRule) {
+    if (index == silentRule) {
       final find = findOf(c, mode);
-      // "În zona victimei", not "în zona aceea": said also when the area
+      // "În zona rubinului", not "în zona aceea": said also when the area
       // is not yet one the grid can light (2026-12-02, TODO 186).
-      if (find.key == 'victim') {
-        return 'Victima era singură cu criminalul, deci în '
-            "${term('area', 'zona')} victimei sunt "
-            'exact **două** persoane.';
-      }
       final t = thingOf(find);
       if (find.named) {
         return 'O singură pisică ${t.did} ${t.noun.def}, deci în ${term('area', 'zona')} ${t.gen} '
@@ -278,6 +270,20 @@ mixin RoHints on WordingBase, RoNames, RoCommon, RoStory {
         final line = isRow ? '**rândul ${index + 1}**' : '**coloana ${index + 1}**';
         return 'Pe $line$where trebuie să fie cineva și doar '
             '${named(s.person)} mai poate fi acolo.';
+      case Technique.oneFreeSquare:
+        // Agent draft (2026-12-02), not read by a native speaker.
+        final (grid, isRow, index) = s.line!;
+        final where = two ? ' de pe grila ${gridName(c, grid)}' : '';
+        final cell = c.cells[s.square!];
+        final line = isRow
+            ? '**rândul ${index + 1}**'
+            : '**coloana ${index + 1}**';
+        final across = isRow
+            ? '**coloana ${cell.col + 1}**'
+            : '**rândul ${cell.row + 1}**';
+        return 'Pe $line$where a rămas o singură căsuță liberă, deci cineva '
+            'stă pe **${square(c, s.square!)}** și nimeni altcineva nu poate '
+            'fi pe $across${two ? ' de acolo' : ''}.';
       case Technique.intersection:
         // 2026-12-01 (problem 26): the line, or the squares, named.
         final one = s.line;
@@ -365,8 +371,8 @@ mixin RoHints on WordingBase, RoNames, RoCommon, RoStory {
         return '$who nu ar avea destule rânduri sau coloane pentru toți';
       case DeadEndKind.count:
         final i = dead.clue;
-        if (i == null || i == victimRule) {
-          return 'ce scrie pe cartonașul ${_of(c, c.victim, mode)} nu ar putea '
+        if (i == null || i == silentRule) {
+          return 'ce scrie pe cartonașul ${_of(c, c.silent, mode)} nu ar putea '
               'fi adevărat';
         }
         if (i == noTouchRule) return 'doi ar fi pe căsuțe vecine';

@@ -4,7 +4,7 @@ library;
 import 'package:ruby/engine/case_text.dart';
 import 'package:ruby/engine/model.dart';
 
-/// A 4x4 starter case: three suspects and the victim, three areas.
+/// A 4x4 starter case: three suspects and the silent piece, three areas.
 const String starterCase = '''
 case test-starter
 title The Quiet Garden
@@ -23,7 +23,7 @@ Pr. P.. P.. K..
 person A Anna f
 person B Ben m
 person C Cora f
-victim D Dan m
+silent D Dan m
 clue A is on c
 clue B is beside t
 clue C is in P
@@ -55,7 +55,7 @@ person A Anna f hat
 person B Ben m
 person C Cora f hat
 person D Dan m glasses
-victim E Eva f
+silent E Eva f
 ''';
 
 /// The board with extra lines (clues, rules, a solution) appended.
@@ -66,7 +66,7 @@ CaseDef board([List<String> lines = const <String>[]]) =>
 int at(CaseDef c, int row, int col) => c.grids.first.cellAt[row - 1][col - 1];
 
 /// Anna on the Kitchen chair, Ben and Cora in the Garden, Dan with the
-/// victim Eva in the Hall. Dan is the murderer.
+/// silent piece Eva in the Hall. Dan is the answer.
 List<int> boardPlacement(CaseDef c) => <int>[
   at(c, 2, 1),
   at(c, 1, 4),

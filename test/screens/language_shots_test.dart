@@ -139,7 +139,7 @@ void main() {
     }
 
     // The list, each tab, and the menu.
-    await show(const HomeScreen(), 'home');
+    await show(ModeListScreen(mode: Progress.mode.value), 'home');
     await save('list_lessons');
     final tabs = find.byType(Tab);
     await tester.tap(tabs.at(1), warnIfMissed: false);
@@ -211,7 +211,7 @@ void main() {
     );
     await save('case_longest_title');
     Progress.setMode(Mode.christmas);
-    await show(const HomeScreen(), 'christmas-home');
+    await show(ModeListScreen(mode: Progress.mode.value), 'christmas-home');
     await save('christmas_list');
     await shootCase('christmas_case', christmasPacks['normal']!.first);
     Progress.setMode(Mode.detective);

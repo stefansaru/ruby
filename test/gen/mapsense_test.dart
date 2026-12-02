@@ -46,7 +46,7 @@ $row2
 K.. K.. K.. K.. K.. K..
 person A Anna f
 person B Ben m
-victim V Vera f
+silent V Vera f
 clue A is in C
 clue B is row 3
 solution A=1:1:1 B=1:3:4 V=1:2:2
@@ -66,7 +66,7 @@ ${rows.join('\n')}
 person A Anna f
 person B Ben m
 person E Eli m
-victim V Vera f
+silent V Vera f
 clue A is in C
 clue B is row 1
 clue E is row 4
@@ -261,7 +261,15 @@ void main() {
           final may = s.areas.where(
             (AreaSpec a) => a.grid == null || a.grid == g,
           );
-          expect(may.length, greaterThanOrEqualTo(3), reason: '${s.id} $g');
+          // But in a place whose rooms of that grid wait for their
+          // drawings (GEN-064: the Cat Cafe upstairs, the Rooftops' Roofs):
+          // it gives its turn at two grids to the next place (GEN-061,
+          // `holdsShape`) until they come.
+          expect(
+            may.length,
+            greaterThanOrEqualTo(s.awaitedAreas.isEmpty ? 3 : 2),
+            reason: '${s.id} $g',
+          );
         }
       }
       AreaSpec spec(String place, String area) =>
@@ -300,7 +308,7 @@ $grid2
 person S Santa m
 person M Mrs_Claus f
 person T Tinsel m
-victim ? Bell m
+silent ? Bell m
 clue S is row 1
 clue M is row 1
 clue T is row 2

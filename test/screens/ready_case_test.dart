@@ -14,6 +14,8 @@ import 'package:ruby/services/ready_cases.dart';
 import 'package:ruby/services/store.dart';
 import 'package:ruby/widgets/case_grid.dart';
 
+import '../support/doors.dart';
+
 void main() {
   setUp(() {
     Progress.init(MemoryStore());
@@ -27,21 +29,22 @@ void main() {
     addTearDown(tester.view.reset);
     await tester.pumpWidget(const DetectiveSudokuApp());
     await tester.pumpAndSettle();
+    await openDoor(tester, Mode.detective);
   }
 
   testWidgets('APP-GAM-018 a case made ahead opens at once, without the '
       'line that says one is being made', (tester) async {
     var made = 0;
-    ReadyCases.maker = (Tier tier, {required bool christmas}) async {
+    ReadyCases.maker = (Tier tier, {required Mode mode}) async {
       made++;
       return RandomCases.make(tier, 7);
     };
-    ReadyCases.wanted = () => <(Tier, bool)>[(Tier.tutorial, false)];
+    ReadyCases.wanted = () => <(Tier, Mode)>[(Tier.tutorial, Mode.detective)];
     ReadyCases.delay = const Duration(seconds: 1);
     ReadyCases.start();
     await openList(tester);
     await tester.pump(const Duration(seconds: 2));
-    expect(ReadyCases.isReady(Tier.tutorial, christmas: false), isTrue);
+    expect(ReadyCases.isReady(Tier.tutorial, mode: Mode.detective), isTrue);
     expect(made, 1);
     // The Tutorial tab makes a very easy case.
     await tester.tap(find.byKey(const ValueKey<String>('random-tutorial')));
@@ -49,7 +52,7 @@ void main() {
     expect(find.text(randomMaking), findsNothing);
     await tester.pumpAndSettle();
     expect(find.byType(CaseGrid), findsOneWidget);
-    expect(ReadyCases.isReady(Tier.tutorial, christmas: false), isFalse);
+    expect(ReadyCases.isReady(Tier.tutorial, mode: Mode.detective), isFalse);
     // And the next one is made ahead while this one is played.
     await tester.pump(const Duration(seconds: 2));
     expect(made, 2);
@@ -59,7 +62,7 @@ void main() {
   testWidgets('APP-GAM-018 with none ready the button says a case is being '
       'made, as before', (tester) async {
     final waiting = Completer<String>();
-    ReadyCases.maker = (Tier tier, {required bool christmas}) => waiting.future;
+    ReadyCases.maker = (Tier tier, {required Mode mode}) => waiting.future;
     await openList(tester);
     await tester.tap(find.byKey(const ValueKey<String>('random-tutorial')));
     await tester.pump();
