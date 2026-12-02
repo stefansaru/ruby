@@ -169,18 +169,31 @@ void main() {
           if (!faces.containsKey(key)) {
             faces[key] = '$book/faces/$key.png';
             await shoot(
-              // Room all round: a hat stands above the ring and a scarf
-              // hangs below it.
-              Padding(
-                padding: const EdgeInsets.all(24),
-                child: PieceView(
-                  piece: piece,
-                  colour: person.isVictim ? Colors.black87 : personColor(p),
-                  letter: pieceLetter(person, find),
-                  size: 192,
-                  face: gridFace,
-                ),
-              ),
+              drawn
+                  // A portrait with no circle, no ring and no edge, its
+                  // tile filling the picture (owner, 2026-12-02, problem
+                  // 37: "just show the portraits as big as the circle
+                  // itself and remove the circle"). The find likewise,
+                  // without its gold ring: on a card its grey card and its
+                  // sentence already say it is silent.
+                  ? SizedBox.square(
+                      dimension: 240,
+                      child: CustomPaint(painter: _Portrait(piece)),
+                    )
+                  // Whoever has no drawing stays a lettered disc: the disc
+                  // is the piece itself, not a frame round a portrait.
+                  : Padding(
+                      padding: const EdgeInsets.all(24),
+                      child: PieceView(
+                        piece: piece,
+                        colour: person.isVictim
+                            ? Colors.black87
+                            : personColor(p),
+                        letter: pieceLetter(person, find),
+                        size: 192,
+                        face: gridFace,
+                      ),
+                    ),
               240,
               '$out/${faces[key]}',
             );
@@ -208,6 +221,10 @@ void main() {
               gridIndex: g,
               onTapCell: (_) {},
               mode: mode,
+              // The tabs of the area names solid, not see-through as in
+              // the game: a thin edge of a letter is lost in print (B1's
+              // decision, 2026-12-02).
+              solidTabs: true,
             ),
             1100,
             '$out/$book/maps/${c.id}$tag.png',
@@ -219,6 +236,7 @@ void main() {
               onTapCell: (_) {},
               mode: mode,
               onPaper: true,
+              solidTabs: true,
             ),
             500,
             '$out/$book/solved/${c.id}$tag.png',
@@ -257,10 +275,10 @@ void main() {
           ],
           // The glossary terms this case uses, its rules included.
           'terms': <String>{
-            for (final Clue clue in c.clues) ...termsOfClue(clue),
+            for (final Clue clue in c.clues) ...termsOfClue(clue, c),
             if (c.noTouch) 'notouch',
             if (c.liar) 'liar',
-            if (c.grids.length > 1) 'grid',
+            if (c.grids.length > 1) 'twogrids',
           }.toList(),
           'people': <Map<String, Object?>>[
             for (var p = 0; p < c.people.length; p++)
@@ -365,6 +383,48 @@ List<Map<String, Object?>> spans(List<ClueSpan> pieces) =>
       for (final ClueSpan s in pieces)
         <String, Object?>{'t': s.text, 'b': s.bold, 'term': s.term},
     ];
+
+/// A person's drawing on a card of a book, bare: the head turned upright
+/// with its looks laid over it tile on tile (`paintLooks`), or the thing to
+/// find, filling the picture. What `PieceView` draws inside its circle,
+/// without the circle's edges (owner, 2026-12-02). A head cut out of a whole
+/// figure is still cut round, as in the game: a square cut would show.
+class _Portrait extends CustomPainter {
+  _Portrait(this.piece);
+
+  final Piece piece;
+
+  @override
+  void paint(Canvas canvas, Size size) {
+    final image = piece.image!;
+    final tile = Offset.zero & size;
+    final paint = Paint()..filterQuality = FilterQuality.medium;
+    final whole = Rect.fromLTWH(
+      0,
+      0,
+      image.width.toDouble(),
+      image.height.toDouble(),
+    );
+    if (piece.thing) {
+      canvas.drawImageRect(image, whole, tile, paint);
+      return;
+    }
+    final part = piece.part;
+    final centre = tile.center;
+    canvas.save();
+    if (part != null) canvas.clipPath(Path()..addOval(tile));
+    canvas
+      ..translate(centre.dx, centre.dy)
+      ..rotate(piece.turns * 1.5707963267948966)
+      ..translate(-centre.dx, -centre.dy)
+      ..drawImageRect(image, part ?? whole, tile, paint)
+      ..restore();
+    if (piece.looks.isNotEmpty) paintLooks(canvas, tile, piece.looks);
+  }
+
+  @override
+  bool shouldRepaint(_Portrait old) => old.piece != piece;
+}
 
 /// The level a book case was made for, read back from the book's plan.
 Tier tierOfBookCase(String id, String book) =>

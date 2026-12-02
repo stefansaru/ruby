@@ -100,7 +100,7 @@ Criteria* (checkboxes), *Implementation*, *Related Tests*, *Related Requirements
 | [APP-GAM-002](app_requirements/gam/APP-GAM-002.md) | Accusation and Win Check | Gameplay, Core | ⚠️ Partial |
 | [APP-GAM-003](app_requirements/gam/APP-GAM-003.md) | Notes per Suspect | Gameplay, Notes | ❌ Pending |
 | [APP-GAM-004](app_requirements/gam/APP-GAM-004.md) | Auto-Eliminate Toggle | Gameplay, Notes, Settings | ❌ Pending |
-| [APP-GAM-005](app_requirements/gam/APP-GAM-005.md) | Undo, Redo and Restart | Gameplay | ⚠️ Partial |
+| [APP-GAM-005](app_requirements/gam/APP-GAM-005.md) | Undo, Redo and Restart | Gameplay | ⚠️ Partial (undo and Start again built 2026-12-02; no redo) |
 | [APP-GAM-006](app_requirements/gam/APP-GAM-006.md) | Hints on the Grid (rewritten 2026-12-01; until then "Hint Ladder") | Gameplay, Hints | 🟡 Built, copy proposed |
 | [APP-GAM-007](app_requirements/gam/APP-GAM-007.md) | Hint Economy: One Coin Balance | Gameplay, Hints, Monetisation, Persistence | ⛔ Retired |
 | [APP-GAM-008](app_requirements/gam/APP-GAM-008.md) | Tutorial | Gameplay, Onboarding | 🟡 Built, copy proposed |
@@ -134,6 +134,7 @@ Criteria* (checkboxes), *Implementation*, *Related Tests*, *Related Requirements
 | [APP-UX-013](app_requirements/ux/APP-UX-013.md) | Objects of One Kind Read as Two Things | UX, Look, Art | 🟡 Built, not judged on a phone |
 | [APP-UX-014](app_requirements/ux/APP-UX-014.md) | A Face Is Shown Whole, Without a Disc | UX, Look, Art, Accessibility | 🟡 Built, not judged on a phone |
 | [APP-UX-015](app_requirements/ux/APP-UX-015.md) | Each Mode Has Its Own Look | UX, Look, Art, Modes | 🟡 Built, not judged on a phone |
+| [APP-UX-016](app_requirements/ux/APP-UX-016.md) | An Object With a Back Turns It to the Nearer Wall | UX, Look, Art | 🟡 Built, not judged on a phone |
 
 ### App — Purchase
 

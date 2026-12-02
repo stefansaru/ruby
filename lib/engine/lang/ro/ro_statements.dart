@@ -189,19 +189,19 @@ mixin RoStatements on WordingBase, RoNames, RoCommon {
         return '$be ${term('front', 'în fața')} ${neg ? o.$3 : o.$2}';
       case InRow(:final row):
         return '$be pe **${term('rowcol', 'rândul ${row + 1}')}**'
-            '${two ? ' al grilei ${plural ? 'lor' : 'sale'}' : ''}';
+            '${two ? ' al ${term('twogrids', 'grilei')} ${plural ? 'lor' : 'sale'}' : ''}';
       case InCol(:final col):
         return '$be pe **${term('rowcol', 'coloana ${col + 1}')}**'
-            '${two ? ' a grilei ${plural ? 'lor' : 'sale'}' : ''}';
+            '${two ? ' a ${term('twogrids', 'grilei')} ${plural ? 'lor' : 'sale'}' : ''}';
       case InGrid(:final grid):
-        return '$be pe ${term('grid', 'grila')} **${gridName(c, grid)}**';
+        return '$be pe ${term('twogrids', 'grila')} **${gridName(c, grid)}**';
       case OnBorder():
-        return '$be pe **${term('edge', 'marginea')}** grilei';
+        return '$be pe **${term('edge', 'marginea')}** ${term('grid', 'grilei')}';
       case GridCorner():
-        return '$be ${neg ? 'în niciun' : 'într-un'} **${term('corner', 'colț')}** al grilei';
+        return '$be ${neg ? 'în niciun' : 'într-un'} **${term('corner', 'colț')}** al ${term('grid', 'grilei')}';
       case AreaCorner():
         return '$be ${neg ? 'în niciun' : 'într-un'} **${term('areacorner', 'colț')}** '
-            'al zonei ${plural ? 'lor' : 'sale'}';
+            'al ${term('area', 'zonei')} ${plural ? 'lor' : 'sale'}';
       case Sees(:final int kind):
         return '${neg ? '**nu** ' : ''}${plural ? 'puteau' : 'putea'} '
             '**${term('see', 'vedea')}** ${anObject(c, kind, none: neg)}';
@@ -280,10 +280,10 @@ mixin RoStatements on WordingBase, RoNames, RoCommon {
           case RelKind.notSameArea:
             return '**Nu** era în ${term('samearea', 'aceeași zonă')} cu $o.';
           case RelKind.sameGrid:
-            return 'Era pe **${term('grid', 'aceeași grilă')}** cu $o.';
+            return 'Era pe **${term('twogrids', 'aceeași grilă')}** cu $o.';
           case RelKind.samePosition:
             return 'Era în **${term('position', 'aceeași poziție')}** ca $o, '
-                'pe altă grilă.';
+                "pe altă ${term('twogrids', 'grilă')}.";
           case RelKind.distance:
             return 'Era la exact **${term('steps', counted(a!, 'pas', 'pași', bold: false))}** '
                 'de ${named(other, bare: true)} (rânduri plus coloane).';
@@ -291,26 +291,26 @@ mixin RoStatements on WordingBase, RoNames, RoCommon {
       case Alone():
         final alone = '**${term('alone', singur)}**';
         return thing == null
-            ? 'Era $alone în zona sa.'
-            : 'Era $alone în zona sa; nici ${thing.noun.def} nu era acolo.';
+            ? 'Era $alone în ${term('area', 'zona')} sa.'
+            : 'Era $alone în ${term('area', 'zona')} sa; nici ${thing.noun.def} nu era acolo.';
       case AloneWith(:final List<int> others):
         final gone = thing == null || others.contains(c.victim)
             ? '.'
             : '; nici ${thing.noun.def} nu era acolo.';
         return 'Era **${term('alonewith', '$singur cu')}** '
-            '${joined(others.map(named).toList(), 'și')} în zona sa$gone';
+            '${joined(others.map(named).toList(), 'și')} în ${term('area', 'zona')} sa$gone';
       case Others(who: final Selector sel, :final int count):
         final was = term('others', count == 1 || count == 0 ? 'mai era' : 'mai erau');
         // Only "anyone" counts the thing: it is no man and no woman.
         if (thing != null && sel.gender == null && sel.trait == null) {
           return count == 0
-              ? 'În zona sa nu $was **nimeni**; nici ${thing.noun.def} nu era acolo.'
-              : 'În zona sa $was exact **$count**, numărând și ${thing.noun.def}.';
+              ? 'În ${term('area', 'zona')} sa nu $was **nimeni**; nici ${thing.noun.def} nu era acolo.'
+              : 'În ${term('area', 'zona')} sa $was exact **$count**, numărând și ${thing.noun.def}.';
         }
         final who = whoOf(c, mode, sel, named: thing == null);
         return count == 0
-            ? 'În zona sa nu $was **${who.fem ? 'nicio' : 'niciun'}** ${who.one}${who.tail}.'
-            : 'În zona sa $was exact ${counted(count, who.one, who.many)}${who.tail}.';
+            ? 'În ${term('area', 'zona')} sa nu $was **${who.fem ? 'nicio' : 'niciun'}** ${who.one}${who.tail}.'
+            : 'În ${term('area', 'zona')} sa $was exact ${counted(count, who.one, who.many)}${who.tail}.';
       case OnlyOne(:final CellTest test):
         final only = '**${term('only', 'Doar')}** $el ${phrase(c, test)}';
         if (thing == null) return '$only.';

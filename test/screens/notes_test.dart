@@ -78,13 +78,11 @@ void main() {
     await tester.pumpAndSettle();
     expect(session().notes, isEmpty);
 
-    // Start again (it asks, as someone is on the board) clears them.
+    // Start again clears them, at once (APP-GAM-005, 2026-12-02).
     await tester.longPressAt(squareCentre(tester, c, spare));
     await tester.pumpAndSettle();
     expect(session().notes, isNotEmpty);
     await tester.tap(find.byTooltip('Start again'));
-    await tester.pumpAndSettle();
-    await tester.tap(find.byKey(const ValueKey<String>('restart-clear')));
     await tester.pumpAndSettle();
     expect(session().notes, isEmpty);
     expect(session().empty, isTrue);

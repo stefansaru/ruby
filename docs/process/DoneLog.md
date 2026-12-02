@@ -734,3 +734,57 @@ Two rulings of the owner (progress note `output/progress/app_ticks_variants_2026
 
 - (Hint order round, evening of 2026-12-02) TODO 129 closed by the owner ("Leave them long, as long as they explain clearly step by step, what is going on"); the group sentence in the owner's simpler form in all eight languages; "dead end" no longer said to a player (the fallback: "One square for **Anna** cannot work, so it is ruled out.").
 - (Hint order round, final) The campaign sweep on the remade packs: 0 leaps (S1, S2), 0 unnamed groups or dead ends, 0 "that area", 0 unlit areas, 0 bare "Wrong square." for a broken statement; one walk with no reason left (hard-006 from one board, the solver stops: TODO 191). `RUBY_HONEST_ALL`: 0 leaps over every board along the solver's order.
+
+## The play screen round (2026-12-02; the play-screen agent, B1)
+
+- Undo with a full history in the engine (`CaseSession.undo`, `canUndo`; a copy of the
+  board before each action): placement, lift, a cross, a whole stroke of crosses, Start
+  again; not on a solved board. An undo arrow in the case bar, faint when off; its icon a
+  stand-in drawn in code (`PixelUndo`) until `icon_undo` is drawn (TODO 192). New word
+  `undoButton` in all eight languages (drafts). APP-GAM-005 (the existing undo id, used
+  rather than a new one).
+- Press and drag for the player's crosses, erasing when begun on a cross
+  (`startNotes`, `strokeNote`, `endNotes`; the grid reports long-press moves). APP-GAM-017
+  amended.
+- The case bar: `[back][start again]` title `[undo][hint][menu]` (`PixelAppBar.leading`).
+  APP-UX-012.
+- Every area tab see-through, the name edged eight ways (`tabNameEdge`); solid on paper.
+  APP-UX-008.
+- No white halo and no gold edge round a thing to find; heads keep theirs. APP-UX-014.
+- On solving, a statement card cut by the top of the list is scrolled whole into view,
+  so no card looks covered by the solved card.
+- Pictures: `output/shots/play_screen/` (`test/screens/play_screen_shots_test.dart`).
+
+## Objects with a back (2026-12-02; B2)
+
+- APP-UX-016: objects with a back face the nearer wall (`lib/widgets/facing.dart`,
+  `backedKinds`, Art.md 12.23). 10 kinds, 19 drawings in the table, 506 of 1596 backed
+  objects in the packs mirrored. Packs unchanged.
+
+## The glossary's area and grid (2026-12-02; B4)
+
+- Glossary cards "Area" and "Grid" (the owner's copy) with computed pictures, in eight
+  languages (six drafts); every "area" and "grid" a statement, the find's card or a hint
+  says is a link; the object card shows every drawing of that kind on the grid
+  (problem 34); TODO 191 fixed in the solver.
+
+## Start again without a question (2026-12-02; B1)
+
+- Owner: "No question, Undo is enough". `_restart` clears at once; `askClearBoard` and
+  the words `restartAsk`, `restartClear`, `restartCancel` removed from all eight
+  languages. "Undo" approved as written (TODO 195). `CaseGrid.solidTabs` for the books
+  (tabs solid apart from `onPaper`).
+
+## Lessons 14 and 15 (2026-12-02, B5)
+
+- Lessons 14 (subset, then last in line, one free square) and 15 (crossing squares:
+  rectangle corners; three squares lining up with one), each needed by the logic solver and
+  asserted; drafts in six languages; glossary link marks in 26 lesson texts in all languages;
+  pictures of every new step checked.
+
+## Books (2026-12-02, B3)
+
+- Owner's book rulings: A4 KDP with mirror margins 1.5/1.8/2.4/1.7 cm, practice grid on each
+  case's first page, portraits without a circle, running head with mode and place; fresh
+  batch `output/20261202_203125/` looked at; Etsy PDFs kept under 20 MB; make_book about
+  twice as fast.

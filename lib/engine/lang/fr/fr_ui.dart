@@ -134,11 +134,7 @@ mixin FrUi on WordingBase, FrCommon {
   @override
   String get restartButton => 'Recommencer';
   @override
-  String get restartAsk => frTypo('Effacer la grille ?');
-  @override
-  String get restartClear => 'Effacer';
-  @override
-  String get restartCancel => 'Annuler';
+  String get undoButton => 'Annuler';
   @override
   String get closeButton => 'Fermer';
   @override
@@ -167,7 +163,8 @@ mixin FrUi on WordingBase, FrCommon {
   @override
   String get walkYourMove => 'À vous';
   @override
-  String get lessonLeaveAsk => frTypo('Quitter la leçon ? Vous la reprendrez depuis le début.');
+  String get lessonLeaveAsk =>
+      frTypo('Quitter la leçon ? Vous la reprendrez depuis le début.');
   @override
   String get lessonLeave => 'Quitter';
   @override

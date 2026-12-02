@@ -98,11 +98,7 @@ mixin EsUi on WordingBase, EsNames, EsCommon {
   @override
   String get restartButton => 'Empezar de nuevo';
   @override
-  String get restartAsk => '¿Borrar el tablero?';
-  @override
-  String get restartClear => 'Borrar';
-  @override
-  String get restartCancel => 'Cancelar';
+  String get undoButton => 'Deshacer';
   @override
   String get closeButton => 'Cerrar';
   @override
@@ -131,7 +127,8 @@ mixin EsUi on WordingBase, EsNames, EsCommon {
   @override
   String get walkYourMove => 'Te toca';
   @override
-  String get lessonLeaveAsk => '¿Salir de la lección? La empezarás de nuevo desde el principio.';
+  String get lessonLeaveAsk =>
+      '¿Salir de la lección? La empezarás de nuevo desde el principio.';
   @override
   String get lessonLeave => 'Salir';
   @override

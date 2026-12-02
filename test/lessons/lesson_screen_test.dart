@@ -401,6 +401,9 @@ void main() {
       (7, <String>{}),
       (8, <String>{'Two on a chair', 'Suppose {V} is on the Lobby chair'}),
       (10, <String>{'Where {A} was'}),
+      // Lessons 14 and 15 (2026-12-02): every step.
+      (13, <String>{for (final s in lessons[13].walk) s.title}),
+      (14, <String>{for (final s in lessons[14].walk) s.title}),
     ]) {
       await _open(tester, lessons, index, art: true);
       do {

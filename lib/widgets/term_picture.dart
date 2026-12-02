@@ -1,15 +1,20 @@
+import 'dart:ui' as ui;
+
 import 'package:flutter/material.dart';
 
 import '../data/christmas.dart';
 import '../data/settings.dart';
 import '../engine/glossary.dart';
 import '../engine/model.dart';
+import '../engine/objects.dart';
 import '../engine/wording.dart';
 import '../theme/faces.dart';
 import '../theme/mode_look.dart';
 import '../theme/palette.dart';
+import 'anchors.dart';
 import 'art.dart';
 import 'clue_text.dart';
+import 'facing.dart';
 import 'ui_art.dart';
 
 /// The colour of a square the statement allows.
@@ -405,14 +410,129 @@ class TermCard extends StatelessWidget {
   }
 }
 
-/// One object: its drawing, its name, and whether someone can be on it.
+/// One drawing of an object as a grid shows it: the image, the quarter
+/// turns that lay it the way it lies, and its mirrors (as [LongArt]).
+class ShownDrawing {
+  const ShownDrawing(
+    this.image, {
+    this.turns = 0,
+    this.flipX = false,
+    this.flipY = false,
+  });
+
+  final ui.Image image;
+  final int turns;
+  final bool flipX;
+  final bool flipY;
+
+  /// Width over height once turned.
+  double get aspect =>
+      turns.isOdd ? image.height / image.width : image.width / image.height;
+
+  @override
+  bool operator ==(Object other) =>
+      other is ShownDrawing &&
+      identical(other.image, image) &&
+      other.turns == turns &&
+      other.flipX == flipX &&
+      other.flipY == flipY;
+
+  @override
+  int get hashCode => Object.hash(identityHashCode(image), turns, flipX, flipY);
+}
+
+/// Every drawing of the object [name] that the grid of case [c] shows,
+/// each once, in reading order: two pigs drawn differently are two
+/// drawings, a mirrored one is a drawing of its own (owner, 2026-12-02,
+/// problem34: "when pressing over the name of an object, e.g. pig and
+/// there are two kinds of pigs depicted on the grid, both pig images
+/// should appear"; APP-UX-004). Without a case, or for an object the case
+/// does not draw: the object's first drawing and its second, where it has
+/// one. Empty without the art.
+///
+/// The choice is the grid's own ([variantsOf], [Art.long], [mirrorAlong],
+/// [mirrorBack]),
+/// as `CaseGrid` makes it: a rule that turns or mirrors a drawing on the
+/// grid belongs here too.
+List<ShownDrawing> drawingsOfObject(Art? art, String name, [CaseDef? c]) {
+  final out = <ShownDrawing>[];
+  if (art == null) return out;
+  void add(ShownDrawing? d) {
+    if (d != null && !out.contains(d)) out.add(d);
+  }
+
+  ShownDrawing? fromLong(LongArt? long) => long == null
+      ? null
+      : ShownDrawing(
+          long.image,
+          turns: long.turns,
+          flipX: long.flipX,
+          flipY: long.flipY,
+        );
+
+  ShownDrawing? plain(ui.Image? image) =>
+      image == null ? null : ShownDrawing(image);
+
+  if (c != null) {
+    final variants = variantsOf(c);
+    for (final group in objectsOf(c)) {
+      final first = c.cells[group.first];
+      if (c.kinds[first.kind].name != name) continue;
+      final variant = variants[group.first] ?? 0;
+      if (group.length > 1) {
+        final way = lieOf(<(int, int)>[
+          for (final x in group) (c.cells[x].row, c.cells[x].col),
+        ]);
+        add(
+          fromLong(
+            art.long(
+              name,
+              way,
+              variant,
+              mirror: mirrorAlong(c, group),
+              back: (String d) => mirrorBack(c, group, d),
+            ),
+          ),
+        );
+      } else {
+        final image = art.object(name, variant);
+        add(
+          image == null
+              ? plain(art.wide(name))
+              : ShownDrawing(
+                  image,
+                  // Its back to the nearer wall (APP-UX-016).
+                  flipX: mirrorBack(c, group, art.objectName(name, variant)),
+                ),
+        );
+      }
+    }
+    if (out.isNotEmpty) return out;
+  }
+  if (art.wide(name) != null) {
+    // A long object: its drawings lying across, else its first one.
+    add(fromLong(art.long(name, Lie.h, 0)));
+    add(fromLong(art.long(name, Lie.h, 1)));
+    if (out.isEmpty) add(plain(art.wide(name)));
+    return out;
+  }
+  add(plain(art.object(name)));
+  add(plain(art.object(name, 1)));
+  return out;
+}
+
+/// One object: its drawings, its name, and whether someone can be on it.
 class ObjectCard extends StatelessWidget {
-  const ObjectCard({required this.name, required this.sit, super.key});
+  const ObjectCard({required this.name, required this.sit, this.c, super.key});
 
   /// The English name of the object: its key, and the name of its
   /// drawing. The card shows the name in the language in use.
   final String name;
   final bool sit;
+
+  /// The case whose grid the card is opened from: the card shows every
+  /// drawing of the object that grid shows ([drawingsOfObject]).
+  final CaseDef? c;
 
   @override
   Widget build(BuildContext context) {
@@ -421,59 +541,116 @@ class ObjectCard extends StatelessWidget {
     final sizes = objectSquareCounts(name);
     final squares = sizes.last;
     final shown = words.name(NameKind.object, name);
-    return Row(
-      key: ValueKey<String>('object-$name'),
+    final text = Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: <Widget>[
-        ValueListenableBuilder<Art?>(
-          valueListenable: Art.loaded,
-          builder: (context, art, _) {
-            final image = art?.wide(name) ?? art?.object(name);
-            return SizedBox(
+        Text(
+          shown.isEmpty ? shown : shown[0].toUpperCase() + shown.substring(1),
+          style: theme.textTheme.titleMedium,
+        ),
+        const SizedBox(height: 4),
+        Text(sit ? objectSits(name) : objectBlocks(name)),
+        if (squares > 1)
+          Text(objectCovers(name, sizes.first, most: squares, sit: sit)),
+      ],
+    );
+    return ValueListenableBuilder<Art?>(
+      key: ValueKey<String>('object-$name'),
+      valueListenable: Art.loaded,
+      builder: (context, art, _) {
+        final drawings = drawingsOfObject(art, name, c);
+        final boxes = <Widget>[
+          if (drawings.isEmpty)
+            SizedBox(
               width: 72,
               height: 56,
-              child: image == null
-                  ? DecoratedBox(
-                      decoration: BoxDecoration(
-                        color: sit ? Colors.white70 : const Color(0xFF5D5348),
-                        border: Border.all(color: Colors.black54),
-                        borderRadius: BorderRadius.circular(sit ? 12 : 3),
-                      ),
-                    )
-                  : RawImage(image: image, fit: BoxFit.contain),
-            );
-          },
-        ),
-        const SizedBox(width: 14),
-        Expanded(
-          child: Column(
+              child: DecoratedBox(
+                decoration: BoxDecoration(
+                  color: sit ? Colors.white70 : const Color(0xFF5D5348),
+                  border: Border.all(color: Colors.black54),
+                  borderRadius: BorderRadius.circular(sit ? 12 : 3),
+                ),
+              ),
+            ),
+          for (var i = 0; i < drawings.length; i++)
+            SizedBox(
+              key: ValueKey<String>('object-$name-drawing-$i'),
+              width: 72,
+              height: 56,
+              child: CustomPaint(painter: _DrawingPainter(drawings[i])),
+            ),
+        ];
+        // One drawing beside the words, as before; two or more side by
+        // side over them.
+        if (boxes.length == 1) {
+          return Row(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: <Widget>[
-              Text(
-                shown.isEmpty
-                    ? shown
-                    : shown[0].toUpperCase() + shown.substring(1),
-                style: theme.textTheme.titleMedium,
-              ),
-              const SizedBox(height: 4),
-              Text(sit ? objectSits(name) : objectBlocks(name)),
-              if (squares > 1)
-                Text(objectCovers(name, sizes.first, most: squares, sit: sit)),
+              boxes.single,
+              const SizedBox(width: 14),
+              Expanded(child: text),
             ],
-          ),
-        ),
-      ],
+          );
+        }
+        return Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: <Widget>[
+            Wrap(spacing: 12, runSpacing: 8, children: boxes),
+            const SizedBox(height: 8),
+            text,
+          ],
+        );
+      },
     );
   }
 }
 
+/// Paints one [ShownDrawing] as large as fits, centred.
+class _DrawingPainter extends CustomPainter {
+  _DrawingPainter(this.drawing);
+
+  final ShownDrawing drawing;
+
+  @override
+  void paint(Canvas canvas, Size size) {
+    final image = drawing.image;
+    // The box the drawing takes once turned, fitted into [size].
+    var w = size.width;
+    var h = w / drawing.aspect;
+    if (h > size.height) {
+      h = size.height;
+      w = h * drawing.aspect;
+    }
+    // In the drawing's own frame, before the turns.
+    final across = drawing.turns.isOdd ? h : w;
+    final down = drawing.turns.isOdd ? w : h;
+    canvas
+      ..save()
+      ..translate(size.width / 2, size.height / 2)
+      ..rotate(drawing.turns * 1.5707963267948966)
+      ..scale(drawing.flipX ? -1 : 1, drawing.flipY ? -1 : 1)
+      ..drawImageRect(
+        image,
+        Rect.fromLTWH(0, 0, image.width.toDouble(), image.height.toDouble()),
+        Rect.fromCenter(center: Offset.zero, width: across, height: down),
+        Paint()..filterQuality = FilterQuality.medium,
+      )
+      ..restore();
+  }
+
+  @override
+  bool shouldRepaint(_DrawingPainter old) => old.drawing != drawing;
+}
+
 /// Shows one term, or one object, over the game, as a sheet from the
-/// bottom.
+/// bottom. [c] is the case it is opened from: an object's card then shows
+/// the drawings its grid shows.
 Future<void> showTerm(
   BuildContext context,
   String id,
   Mode mode, {
   bool numbers = true,
+  CaseDef? c,
 }) {
   final object = objectOfLink(id);
   return showModalBottomSheet<void>(
@@ -487,7 +664,7 @@ Future<void> showTerm(
         padding: const EdgeInsets.fromLTRB(20, 0, 20, 20),
         child: object == null
             ? TermCard(termOf(id), mode: mode, numbers: numbers)
-            : ObjectCard(name: object.name, sit: object.sit),
+            : ObjectCard(name: object.name, sit: object.sit, c: c),
       ),
     ),
   );

@@ -98,11 +98,7 @@ mixin EnUi on WordingBase, EnCommon {
   @override
   String get restartButton => 'Start again';
   @override
-  String get restartAsk => 'Clear the board?';
-  @override
-  String get restartClear => 'Clear';
-  @override
-  String get restartCancel => 'Cancel';
+  String get undoButton => 'Undo';
   @override
   String get closeButton => 'Close';
   @override
@@ -131,7 +127,8 @@ mixin EnUi on WordingBase, EnCommon {
   @override
   String get walkYourMove => 'Your move';
   @override
-  String get lessonLeaveAsk => 'Leave the lesson? You will start it again from the beginning.';
+  String get lessonLeaveAsk =>
+      'Leave the lesson? You will start it again from the beginning.';
   @override
   String get lessonLeave => 'Leave';
   @override

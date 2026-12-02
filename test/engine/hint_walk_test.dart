@@ -374,7 +374,7 @@ void main() {
           final board = List<int>.of(answer)..[p] = at;
           expect(clue.holds(c, board), isFalse, reason: why);
           expect(
-            first.text,
+            first.marked,
             words.hintWrongStatement(c, p, cited, Mode.detective),
             reason: why,
           );
@@ -419,7 +419,7 @@ void main() {
     var walk = hintWalk(c, s.pos, s.hint()!);
     expect(walk.reason, WrongReason.statement);
     expect(
-      <String>[for (final step in walk.steps) step.text],
+      <String>[for (final step in walk.steps) step.marked],
       <String>[
         words.hintWrongStatement(c, 0, 0, Mode.detective),
         'Take **Anna** off this square and place her elsewhere.',

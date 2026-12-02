@@ -245,7 +245,8 @@ Owner's reports `input/problem24`..`31`.
   find are their own drawing, no disc and no ring. Placed, a thin green or red edge hugs
   the shape, white outside it; the silent piece keeps a gold edge (inside the green or
   red once placed); a head several people share has an edge of the person's colour.
-  Owner: "Outline hugging the face".
+  Owner: "Outline hugging the face". A thing to find has no white and no gold since
+  2026-12-02 (problem 35, the necklace's "background looks nasty"): only the green or red.
 - **No tick on a right piece; a cross on a wrong one** (APP-GAM-015). Owner: "We should
   not show the green ticks on the characters placed". The cross stays so that "wrong" is
   not told by red alone (APP-ACC-001; TODO 167).
@@ -257,6 +258,9 @@ Owner's reports `input/problem24`..`31`.
 - **The player's own crosses** (APP-GAM-017): a long press on an empty square puts a thin
   black cross on it, a second takes it away; a tap is never delayed; a placement on it
   takes the square; Start again clears them. Thinner and wider than the game's cross.
+  Since 2026-12-02 the finger held down can be dragged: every empty square it passes is
+  crossed, or, when the first square had a cross, every cross it passes goes; the whole
+  stroke is one step for Undo.
 - **Numbers at an even distance** (APP-UX-010): the ink of each number is as far from the
   grid's border on all four sides.
 - **The solved card has one button across it**: "Next case", or "Generate another" for a
@@ -269,7 +273,8 @@ Seen in pictures (`output/shots/view_round/`), on no phone. Manual checks: MT-31
 Owner's rulings on `output/explore_emulator_2026-12-01/report.md`.
 
 - **Tabs under the people** (APP-UX-008): people, doors and windows are drawn over the
-  tabs with the area names; a tab over an object is 35% opaque; a name is never smaller
+  tabs with the area names; every tab is 35% opaque (over an object only until the owner
+  asked for all, 2026-12-02, problem 35), its white name edged all round; a name is never smaller
   than the grid's numbers, and is cut with an ellipsis only past its stretch of wall.
   Reason: the tabs hid a door, a vase and a head, and were too small to read on 10x10.
 - **Row numbers once between two grids** (APP-UX-010): two grids of one shape stand edge
@@ -310,3 +315,25 @@ still ornaments. Where they go, and why there:
   never covers the first line or the close button.
 - Never over the grid, a statement or a button; no touch, no screen-reader label, no
   movement (owner, 2026-12-01, Q5 and Q7). Pictures: `output/shots/themes/`.
+
+## The play screen round (2026-12-02, owner's list)
+
+- **Undo** (APP-GAM-005): an arrow in the case bar takes back the last action: a
+  placement, a lift, a cross, a whole stroke of crosses, Start again. The history is the
+  engine's (`CaseSession.undo`, `canUndo`); the arrow is faint and dead when there is
+  nothing to take back, on a solved board and while a lesson's walkthrough leads.
+  Owner: "should have an undo button for this kind of situation, or when adding
+  different characters and you want to undo".
+- **The case bar** (APP-UX-012): `[back][start again]` title `[undo][hint][menu]`. Owner:
+  "reset button should be near the back button". Start again clears at once, with no
+  question (owner, the same day: "No question, Undo is enough").
+- **Press and drag for crosses** (APP-GAM-017): above.
+- **Every tab see-through** (APP-UX-008): above.
+- **No card cut under the solved card**: once the case is solved and its card has taken
+  its room, a statement card cut by the top of the list is scrolled down whole into view
+  (`_snapList`). Reason: in cat mode "She was in the Hall" sat half hidden under the
+  solved card and looked covered by it (`output/shots/themes/cat_411_4_solved.png`).
+  Only on solving: a list scrolled by the player is left where the player put it.
+- **A thing without a halo** (APP-UX-014): above.
+
+Seen in pictures (`output/shots/play_screen/`), on no phone. Manual check: MT-38.

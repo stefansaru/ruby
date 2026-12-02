@@ -143,7 +143,9 @@ mixin EnStatements on WordingBase, EnCommon {
     final was = plural ? 'were' : 'was';
     final be = neg ? '$was **not**' : was;
     // With two grids a row or column number means the speaker's own grid.
-    final ofGrid = c.grids.length > 1 ? ' of $his grid' : '';
+    final ofGrid = c.grids.length > 1
+        ? ' of $his ${term('twogrids', 'grid')}'
+        : '';
     switch (t) {
       case Not(:final CellTest inner):
         return phrase(c, inner, his, neg: !neg, plural: plural);
@@ -172,13 +174,16 @@ mixin EnStatements on WordingBase, EnCommon {
         return '$be in **${term('rowcol', 'column ${col + 1}')}**'
             '$ofGrid';
       case InGrid(:final grid):
-        return '$be on the **${gridName(c, grid)}** ${term('grid', 'grid')}';
+        return '$be on the **${gridName(c, grid)}** ${term('twogrids', 'grid')}';
       case OnBorder():
-        return '$be on the **${term('edge', 'edge')}** of the grid';
+        return '$be on the **${term('edge', 'edge')}** of the '
+            '${term('grid', 'grid')}';
       case GridCorner():
-        return '$be in a **${term('corner', 'corner')}** of the grid';
+        return '$be in a **${term('corner', 'corner')}** of the '
+            '${term('grid', 'grid')}';
       case AreaCorner():
-        return '$be in a **${term('areacorner', 'corner')}** of $his area';
+        return '$be in a **${term('areacorner', 'corner')}** of $his '
+            '${term('area', 'area')}';
       case Sees(:final int kind):
         return 'could ${neg ? '**not** ' : ''}**${term('see', 'see')}** '
             '${aObject(c, kind, denied: neg)}';
@@ -242,6 +247,8 @@ mixin EnStatements on WordingBase, EnCommon {
     final he = male ? 'He' : 'She';
     final his = male ? 'his' : 'her';
     final him = male ? 'him' : 'her';
+    // "her area": the word opens the card of an area (owner, 2026-12-02).
+    final area = term('area', 'area');
     String steps(int n, String unit) => '$n $unit${n == 1 ? '' : 's'}';
     switch (clue) {
       case Is(:final CellTest test):
@@ -286,11 +293,11 @@ mixin EnStatements on WordingBase, EnCommon {
             return '$he was **not** in the ${term('samearea', 'same area')} '
                 'as $o.';
           case RelKind.sameGrid:
-            return '$he was on the **${term('grid', 'same grid')}** as $o.';
+            return '$he was on the **${term('twogrids', 'same grid')}** as $o.';
           case RelKind.samePosition:
             return '$he was in the '
                 '**${term('position', 'same position')}** as $o, on another '
-                'grid.';
+                '${term('twogrids', 'grid')}.';
           case RelKind.distance:
             return '$he was exactly '
                 '**${term('steps', steps(a!, 'step'))}** from $o '
@@ -299,23 +306,23 @@ mixin EnStatements on WordingBase, EnCommon {
       case Alone():
         final alone = '**${term('alone', 'alone')}**';
         return thing == null
-            ? '$he was $alone in $his area.'
-            : '$he was $alone in $his area; $thing was not there.';
+            ? '$he was $alone in $his $area.'
+            : '$he was $alone in $his $area; $thing was not there.';
       case AloneWith(:final List<int> others):
         final gone = thing == null || others.contains(c.victim)
             ? '.'
             : '; $thing was not there.';
         return '$he was **${term('alonewith', 'alone with')}** '
-            '${joined(others.map(named).toList(), 'and')} in $his area$gone';
+            '${joined(others.map(named).toList(), 'and')} in $his $area$gone';
       case Others(who: final Selector sel, :final int count):
         // Only "other people" counts the thing: it is no man and no woman.
         if (thing != null && sel.gender == null && sel.trait == null) {
           return count == 0
-              ? '$he had **${term('others', 'nobody')}** else in $his area; '
+              ? '$he had **${term('others', 'nobody')}** else in $his $area; '
                     '$thing was not there.'
               : 'Counting $thing, $he had exactly **$count** '
                     '${term('others', count == 1 ? 'other' : 'others')} '
-                    'in $his area.';
+                    'in $his $area.';
         }
         // With the cats and a mouse in the silent place, "others" and
         // "nobody else" without "cats": the mouse is counted too.
@@ -326,16 +333,16 @@ mixin EnStatements on WordingBase, EnCommon {
                     '${this.worn(sel.trait!)}';
           return count == 0
               ? '$he had **${term('others', 'nobody')}** else$worn in $his '
-                    'area.'
+                    '$area.'
               : '$he had exactly **$count** '
                     '${term('others', count == 1 ? 'other' : 'others')}$worn '
-                    'in $his area.';
+                    'in $his $area.';
         }
         final other = term('others', 'other');
         return count == 0
-            ? '$he had **no** $other ${who(sel, 1, c, mode)} in $his area.'
+            ? '$he had **no** $other ${who(sel, 1, c, mode)} in $his $area.'
             : '$he had exactly **$count** $other '
-                  '${who(sel, count, c, mode)} in $his area.';
+                  '${who(sel, count, c, mode)} in $his $area.';
       case OnlyOne(:final CellTest test):
         final only =
             '$he was the **${term('only', 'only')}** '

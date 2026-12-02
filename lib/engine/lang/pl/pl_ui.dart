@@ -186,11 +186,7 @@ mixin PlUi on WordingBase, PlNames {
   @override
   String get restartButton => 'Zacznij od nowa';
   @override
-  String get restartAsk => 'Wyczyścić planszę?';
-  @override
-  String get restartClear => 'Wyczyść';
-  @override
-  String get restartCancel => 'Anuluj';
+  String get undoButton => 'Cofnij';
   @override
   String get closeButton => 'Zamknij';
   @override

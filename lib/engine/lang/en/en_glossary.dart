@@ -1,5 +1,6 @@
 /// English: the titles and explanations of the glossary. `**` marks bold;
-/// `{V}` is the silent piece of the story and `{ones}` its people or cats
+/// `{V}` is the silent piece of the story, `{ones}` its people or cats and
+/// `{one}` one of them
 /// (filled by [EnGlossary.termText]).
 library;
 
@@ -8,6 +9,19 @@ import '../base.dart';
 
 const Map<String, (String title, String text)>
 enGlossary = <String, (String, String)>{
+  // Owner's copy, 2026-12-02 (the two-grid case "The Lost Axe"): the
+  // plain words "area" and "grid" open a card of their own.
+  'area': (
+    'Area',
+    'A room or zone of the map, inside thick walls, with its name on a '
+        'tag. Everyone in the same area shares it.',
+  ),
+  'grid': (
+    'Grid',
+    'The whole board of squares. There is one {one} in each row and each '
+        'column. Some cases have two grids, each with its own rows and '
+        'columns.',
+  ),
   'rowcol': (
     'Row and column',
     'Columns and rows carry **numbers**, written round the grid: columns '
@@ -125,7 +139,7 @@ enGlossary = <String, (String, String)>{
     'The only one',
     'True of the speaker and of **nobody else**, {V} included.',
   ),
-  'grid': (
+  'twogrids': (
     'Two grids',
     'Some cases have two grids. Each has its own rows and columns, and '
         'one of the {ones} per row and per column inside it. On the '
@@ -172,5 +186,10 @@ mixin EnGlossary on WordingBase {
         Mode.detective => 'people',
         Mode.cat => 'cats',
         Mode.christmas => 'friends',
+      })
+      .replaceAll('{one}', switch (mode) {
+        Mode.detective => 'person',
+        Mode.cat => 'cat',
+        Mode.christmas => 'friend',
       });
 }

@@ -10,7 +10,6 @@ import '../../model.dart';
 import '../../story.dart';
 import '../../wrong_square.dart';
 import '../base.dart';
-import '../marks.dart';
 import '../words.dart';
 import 'fr_names.dart';
 import 'fr_statements.dart';
@@ -48,7 +47,7 @@ mixin FrStory on WordingBase, FrCommon, FrStatements {
     final f = findEntry(find);
     return frTypo(
       '**${capital(f.noun.theWord)} ${f.what}.** '
-      'Exactement ${oneOf(c, mode)} est dans sa zone.',
+      'Exactement ${oneOf(c, mode)} est dans sa ${term('area', 'zone')}.',
     );
   }
 
@@ -225,12 +224,13 @@ mixin FrHints on WordingBase, FrCommon, FrStatements, FrStory {
       // "La zone de la victime", not "cette zone": said also when the area
       // is not yet one the grid can light (2026-12-02, TODO 186).
       if (find.key == 'victim') {
-        return 'La victime était seule avec le meurtrier, donc la zone de la '
-            'victime contient exactement **deux** personnes.';
+        return 'La victime était seule avec le meurtrier, donc la '
+            "${term('area', 'zone')} de la victime contient exactement "
+            '**deux** personnes.';
       }
       final f = findEntry(find);
       final it = f.noun.theWord;
-      final zone = 'la zone ${f.noun.du}${f.noun.word}';
+      final zone = "la ${term('area', 'zone')} ${f.noun.du}${f.noun.word}";
       if (find.named) {
         return frTypo(
           'Un seul chat ${f.did} $it, donc ils sont exactement **deux** dans '
@@ -252,7 +252,9 @@ mixin FrHints on WordingBase, FrCommon, FrStatements, FrStory {
       );
     }
     final what = c.clues[index];
-    final text = stripLinks(clue(c, what, mode));
+    // The statement keeps its links: a hint's words open the glossary as
+    // a card's do (2026-12-02).
+    final text = clue(c, what, mode);
     final speaker = what.subject;
     if (index == lie) {
       return frTypo(

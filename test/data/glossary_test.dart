@@ -3,6 +3,8 @@ import 'package:ruby/data/cases.dart';
 import 'package:ruby/engine/case_text.dart';
 import 'package:ruby/engine/clue.dart';
 import 'package:ruby/engine/glossary.dart';
+import 'package:ruby/engine/lang/catalogue.dart';
+import 'package:ruby/engine/lang/lang.dart';
 import 'package:ruby/engine/wording.dart';
 import 'package:ruby/lessons/lessons.dart';
 
@@ -25,7 +27,11 @@ void main() {
         expect(picture.placed.containsValue(cell), isFalse, reason: term.id);
       }
       // The picture is of the term it belongs to.
-      expect(termsOfClue(picture.clue), contains(term.id), reason: term.id);
+      expect(
+        termsOfClue(picture.clue, picture.c),
+        contains(term.id),
+        reason: term.id,
+      );
       // Its own sentence links the term.
       final spans = picture.linked();
       expect(
@@ -68,7 +74,7 @@ void main() {
         if ((mode == Mode.christmas) != (c.lost != null)) continue;
         for (final clue in <Clue>[...c.clues, ...c.extras]) {
           final sentence = describeClue(c, clue, mode);
-          final terms = termsOfClue(clue);
+          final terms = termsOfClue(clue, c);
           final spans = linkedClue(c, clue, mode);
           expect(
             spans.map((ClueSpan s) => s.text).join(),
@@ -111,5 +117,77 @@ void main() {
       expect(termText(term, Mode.cat), isNot(contains('victim')));
       expect(termText(term, Mode.christmas), isNot(contains('victim')));
     }
+  });
+
+  test('APP-UX-004 every "area" and "grid" an English statement, card or '
+      'hint says opens a card: the word is in a link (owner, 2026-12-02)', () {
+    setLanguage(Language.enGb);
+    final link = RegExp(r'\[\[([^|\[\]]+)\|([^\[\]]*)\]\]');
+    var checked = 0;
+    final seen = <String>{};
+    for (final s in catalogue()) {
+      if (!<String>{'statement', 'case', 'hint'}.contains(s.group)) continue;
+      // The last line of a card on a wrong square is one bold notice, with
+      // no links (APP-GAM-015).
+      if (s.kind.startsWith('on a wrong square')) continue;
+      // "How to play" is printed in the books only, where nothing opens.
+      if (s.kind.startsWith('how to play')) continue;
+      final line = s.say(words);
+      // Every link, by the words it covers; a term is linked once in a
+      // sentence, so a word said again is covered by the first.
+      final linked = <String, String>{
+        for (final Match m in link.allMatches(line))
+          m.group(2)!.toLowerCase(): m.group(1)!,
+      };
+      final plain = plainText(line).toLowerCase();
+      for (final word in <String>['area', 'grid']) {
+        final said = RegExp('\\b$word\\b');
+        if (!said.hasMatch(plain)) continue;
+        checked++;
+        final ids = <String>[
+          for (final e in linked.entries)
+            if (said.hasMatch(e.key)) e.value,
+        ];
+        expect(ids, isNotEmpty, reason: '${s.group} ${s.kind}: "$line"');
+        seen.addAll(ids);
+      }
+    }
+    expect(checked, greaterThan(100));
+    // The plain words open their own cards; "same area" and the two grids
+    // keep theirs.
+    expect(seen, containsAll(<String>['area', 'grid', 'samearea', 'twogrids']));
+  });
+
+  test('APP-UX-004 the cards of "area" and "grid" have the words of the owner '
+      'and pictures', () {
+    setLanguage(Language.enGb);
+    expect(termOf('area').title, 'Area');
+    expect(
+      termText(termOf('area')),
+      'A room or zone of the map, inside thick walls, with its name on a '
+      'tag. Everyone in the same area shares it.',
+    );
+    expect(termOf('grid').title, 'Grid');
+    expect(
+      termText(termOf('grid')),
+      'The whole board of squares. There is one person in each row and each '
+      'column. Some cases have two grids, each with its own rows and '
+      'columns.',
+    );
+    expect(termText(termOf('grid'), Mode.cat), contains('one cat in each'));
+    expect(termOf('twogrids').title, 'Two grids');
+    String squares(String id) {
+      final p = TermPicture.of(termOf(id))!;
+      final out = <String>[for (final x in p.yes) p.c.cellLabel(x)]..sort();
+      return out.join(' ');
+    }
+
+    // Ben on B2: his row and column are out; the edge is the rest.
+    expect(squares('grid'), 'A1 A3 A4 C1 C4 D1 D3 D4');
+    // Ben in the Kitchen and the victim in the Garden: only the Hall is
+    // left, with Ben's row and column and the victim's taken.
+    expect(squares('area'), 'B2 B3 C2');
+    expect(TermPicture.of(termOf('area'))!.example(), contains('area'));
+    expect(TermPicture.of(termOf('grid'))!.example(), contains('grid'));
   });
 }

@@ -19,16 +19,16 @@ const Map<String, String> roLessons = <String, String>{
       'Scopul, grila, cartonașele și cum îi pui pe toți la locul lor',
   'The scene':
       'Locul întâmplării',
-  "This is where it happened. Thick walls split the squares into **areas**. Each area's name hangs on a tab.":
-      'Aici s-a întâmplat totul. Pereții groși împart căsuțele în **zone**. Numele fiecărei zone este scris pe o etichetă.',
+  "This is where it happened. Thick walls split the squares into [[area|areas]]. Each area's name hangs on a tab.":
+      'Aici s-a întâmplat totul. Pereții groși împart căsuțele în [[area|zone]]. Numele fiecărei zone este scris pe o etichetă.',
   'The cards':
       'Cartonașele',
   'Everyone who was here has a card. What a card says is true, and it tells you where that {one} stood.':
       'Oricine a fost aici are un cartonaș. Ce scrie pe cartonaș este adevărat și îți spune unde a stat {one:acea}.',
   'Your goal':
       'Scopul tău',
-  "Find everyone's square. Exactly one of them shared an area with {V}: that is {culprit}.":
-      'Găsește căsuța fiecăruia. Exact {one:o} a fost în aceeași zonă cu {V}: este {culprit:cine}.',
+  "Find everyone's square. Exactly one of them shared an [[area|area]] with {V}: that is {culprit}.":
+      'Găsește căsuța fiecăruia. Exact {one:o} a fost în aceeași [[area|zonă]] cu {V}: este {culprit:cine}.',
   '{A} was on a chair':
       '{A} era pe un scaun',
   '**On** an object means standing on the square that holds it. This scene has one chair, in the Kitchen.':
@@ -47,8 +47,8 @@ const Map<String, String> roLessons = <String, String>{
       'Coloanele și rândurile au numere: coloanele de la stânga, rândurile de sus. {A} este pe **{sq:B2}**.',
   'Beside the tree':
       'Lângă copac',
-  '**Beside** means directly above, below, left or right, in the same area. Three squares are beside the tree.':
-      '**Lângă** înseamnă chiar deasupra, dedesubt, la stânga sau la dreapta, în aceeași zonă. Trei căsuțe sunt lângă copac.',
+  '**Beside** means directly above, below, left or right, in the [[samearea|same area]]. Three squares are beside the tree.':
+      '**Lângă** înseamnă chiar deasupra, dedesubt, la stânga sau la dreapta, în [[samearea|aceeași zonă]]. Trei căsuțe sunt lângă copac.',
   'Place {B}':
       'Pune{B:lpe}',
   '{B} was beside a tree and in **row 1**. Only one of the three squares is in row 1.':
@@ -104,8 +104,8 @@ const Map<String, String> roLessons = <String, String>{
       '{B} se înroșește: căsuța greșită. Este în mare, deci acea afirmație are o bifă. Nu este pe rândul 3, deci cealaltă are un X roșu.',
   'Take it back':
       'Ia înapoi',
-  'Tap {B} on the grid to lift {B} off again.':
-      'Atinge{B:lpe} pe grilă ca să {B:il} ridici de acolo.',
+  'Tap {B} on the [[grid|grid]] to lift {B} off again.':
+      'Atinge{B:lpe} pe [[grid|grilă]] ca să {B:il} ridici de acolo.',
   'The right square':
       'Căsuța bună',
   'The Sea has one square in row 3. Tap it.':
@@ -155,12 +155,12 @@ const Map<String, String> roLessons = <String, String>{
       'Este un singur covor. Atinge-l.',
   'Beside the table':
       'Lângă masă',
-  '{B} was **beside** a table: directly left, right, above or below it, in the same area. In the Kitchen that makes two squares.':
-      '{B} era **lângă** o masă: chiar la stânga, la dreapta, deasupra sau dedesubtul ei, în aceeași zonă. În bucătărie sunt două astfel de căsuțe.',
+  '{B} was **beside** a table: directly left, right, above or below it, in the [[samearea|same area]]. In the Kitchen that makes two squares.':
+      '{B} era **lângă** o masă: chiar la stânga, la dreapta, deasupra sau dedesubtul ei, în [[samearea|aceeași zonă]]. În bucătărie sunt două astfel de căsuțe.',
   'Not through a wall':
       'Nu prin perete',
-  'These two squares touch the table too, but they are in other areas. A wall is in between: not beside.':
-      'Și aceste două căsuțe ating masa, dar sunt în alte zone. Între ele și masă este un perete: nu sunt lângă.',
+  'These two squares touch the table too, but they are in other [[area|areas]]. A wall is in between: not beside.':
+      'Și aceste două căsuțe ating masa, dar sunt în alte [[area|zone]]. Între ele și masă este un perete: nu sunt lângă.',
   'Not at a corner':
       'Nu la colț',
   'These two touch the table only at a corner. Diagonals never count.':
@@ -223,8 +223,8 @@ const Map<String, String> roLessons = <String, String>{
       'Colțuri, margini, uși și ferestre și o grilă din care lipsește o bucată',
   'A piece is missing':
       'Lipsește o bucată',
-  'This grid has no square at the top right. A missing square is not there at all: nobody stands on it.':
-      'Această grilă nu are căsuță în dreapta sus. O căsuță care lipsește nu există deloc: nimeni nu stă pe ea.',
+  'This [[grid|grid]] has no square at the top right. A missing square is not there at all: nobody stands on it.':
+      'Această [[grid|grilă]] nu are căsuță în dreapta sus. O căsuță care lipsește nu există deloc: nimeni nu stă pe ea.',
   'In front of a window':
       'În fața unei ferestre',
   '**In front of** a window: the window is on one side of the square. The only window is on the right side of the lit square.':
@@ -239,18 +239,18 @@ const Map<String, String> roLessons = <String, String>{
       '{B} era în fața unei uși și în hol.',
   'Corners of the grid':
       'Colțurile grilei',
-  'A **corner** has the outline of the grid above or below it, and also left or right. The missing square makes two more, beside it.':
-      'Un **colț** are conturul grilei deasupra sau dedesubt și, de asemenea, la stânga sau la dreapta. Căsuța care lipsește mai face două colțuri, de o parte și de alta a ei.',
+  'A **corner** has the outline of the [[grid|grid]] above or below it, and also left or right. The missing square makes two more, beside it.':
+      'Un **colț** are conturul [[grid|grilei]] deasupra sau dedesubt și, de asemenea, la stânga sau la dreapta. Căsuța care lipsește mai face două colțuri, de o parte și de alta a ei.',
   '{A} was in a corner. Columns 1 and 5 are taken. One corner is left.':
       '{A} era într-un colț. Coloanele 1 și 5 sunt ocupate. A rămas un singur colț.',
   'The edge':
       'Marginea',
-  'On the **edge** means at least one side of the square lies on the outline of the grid.':
-      'Pe **margine** înseamnă că cel puțin o latură a căsuței este pe conturul grilei.',
+  'On the **edge** means at least one side of the square lies on the outline of the [[grid|grid]].':
+      'Pe **margine** înseamnă că cel puțin o latură a căsuței este pe conturul [[grid|grilei]].',
   'Corners of an area':
       'Colțurile unei zone',
-  'A corner of an **area** has a wall above or below, and a wall left or right. A wall is the outline or the border between two areas.':
-      'Un colț al unei **zone** are un perete deasupra sau dedesubt și un perete la stânga sau la dreapta. Un perete este conturul grilei sau granița dintre două zone.',
+  'A corner of an [[area|area]] has a wall above or below, and a wall left or right. A wall is the outline or the border between two areas.':
+      'Un colț al unei [[area|zone]] are un perete deasupra sau dedesubt și un perete la stânga sau la dreapta. Un perete este conturul grilei sau granița dintre două zone.',
   'Place {D}':
       'Pune{D:lpe}',
   '{D} was in a corner of the Garden, on the edge. That makes three squares, and two of them are in column 5, which is taken.':
@@ -344,26 +344,26 @@ const Map<String, String> roLessons = <String, String>{
       'Cine cu cine',
   'Alone, alone with, exactly one other, and how the silent one counts':
       'Singur, singur cu cineva, cine mai era în zonă și cum se numără cel care tace',
-  'These statements count who shared an area. Everyone counts, {V} too.':
-      'Aceste afirmații numără cine a fost în aceeași zonă. Se numără toată lumea, și {V}.',
+  'These statements count who shared an [[area|area]]. Everyone counts, {V} too.':
+      'Aceste afirmații numără cine a fost în aceeași [[area|zonă]]. Se numără toată lumea, și {V}.',
   'Alone':
       'Singur',
-  '**Alone**: nobody else was in that area, not even {V}.':
-      '**Singur** sau **singură**: nimeni altcineva nu era în acea zonă, nici măcar {V}.',
+  '**Alone**: nobody else was in that [[area|area]], not even {V}.':
+      '**Singur** sau **singură**: nimeni altcineva nu era în acea [[area|zonă]], nici măcar {V}.',
   'Alone with':
       'Singur cu',
-  '**Alone with** {C}: the area held exactly those two.':
-      '**Singur cu** {C} sau **singură cu** {C}: în zonă erau exact ei doi.',
+  '**Alone with** {C}: the [[area|area]] held exactly those two.':
+      '**Singur cu** {C} sau **singură cu** {C}: în [[area|zonă]] erau exact ei doi.',
   'Exactly 1 other':
       'Mai era exact 1',
-  '**Exactly 1 other**: count everyone in the area except the one speaking.':
-      '**Mai era exact 1**: numără pe toată lumea din zonă, în afară de cel care vorbește.',
+  '**Exactly 1 other**: count everyone in the [[area|area]] except the one speaking.':
+      '**Mai era exact 1**: numără pe toată lumea din [[area|zonă]], în afară de cel care vorbește.',
   '{D} gives a row and a column. They meet on one square.':
       '{D} dă un rând și o coloană. Ele se întâlnesc pe o singură căsuță.',
   '{B} and {C} share an area':
       '{B} și {C} sunt în aceeași zonă',
-  "{B} is in column 3 and {C} in column 1, in one area, in different rows, and row 3 is {D}'s. Only the Pool fits, on these two squares.":
-      '{B} este pe coloana 3 și {C} pe coloana 1, în aceeași zonă, pe rânduri diferite, iar rândul 3 este al {D:gen}. Se potrivește doar piscina, cu aceste două căsuțe.',
+  "{B} is in column 3 and {C} in column 1, in one [[area|area]], in different rows, and row 3 is {D}'s. Only the Pool fits, on these two squares.":
+      '{B} este pe coloana 3 și {C} pe coloana 1, în aceeași [[area|zonă]], pe rânduri diferite, iar rândul 3 este al {D:gen}. Se potrivește doar piscina, cu aceste două căsuțe.',
   'Column 3 of the Pool.':
       'Coloana 3 din piscină.',
   "Column 1 of the Pool, not in {B}'s row.":
@@ -376,8 +376,8 @@ const Map<String, String> roLessons = <String, String>{
       'Atinge căsuța de pe {sq:B5}.',
   'Row 4 and column 5 are left.':
       'Au rămas rândul 4 și coloana 5.',
-  '{TheV} shares an area with exactly one {one}. So {V} is never in the area of someone who was alone, or alone with somebody else.':
-      '{TheV} este în aceeași zonă cu exact {one:o}. Deci {V} nu este niciodată în zona cuiva care era singur sau singur cu altcineva.',
+  '{TheV} shares an [[area|area]] with exactly one {one}. So {V} is never in the area of someone who was alone, or alone with somebody else.':
+      '{TheV} este în aceeași [[area|zonă]] cu exact {one:o}. Deci {V} nu este niciodată în zona cuiva care era singur sau singur cu altcineva.',
   // ---- lesson-09 ----
   'Hats, Glasses and Counting':
       'Pălării, ochelari și numărat',
@@ -425,8 +425,8 @@ const Map<String, String> roLessons = <String, String>{
       'Scaunul din grădină.',
   'Exactly 1 other {man}':
       'Mai era exact 1 {man}',
-  '{Men} count, {V} too. {D} is never in the Garden, so the {man} with {C} is {V}. An area with {V} holds two, so {A} is not there.':
-      'Se numără {ones:barbatii}, și {V}. {D} nu este niciodată în grădină, deci {one:barbatul} din zona {C:gen} este {V}. Într-o zonă cu {V} sunt doi, deci {A} nu este acolo.',
+  '{Men} count, {V} too. {D} is never in the Garden, so the {man} with {C} is {V}. An [[area|area]] with {V} holds two, so {A} is not there.':
+      'Se numără {ones:barbatii}, și {V}. {D} nu este niciodată în grădină, deci {one:barbatul} din [[area|zona]] {C:gen} este {V}. Într-o zonă cu {V} sunt doi, deci {A} nu este acolo.',
   'Not the bottom corner, which is in the Garden.':
       'Nu colțul de jos, care este în grădină.',
   "The top of column 4 is in {A}'s row.":
@@ -440,34 +440,34 @@ const Map<String, String> roLessons = <String, String>{
       'Două grile, aceeași grilă, aceeași poziție pe altă grilă',
   'Two grids':
       'Două grile',
-  'This case has two grids. One {one} per row and column holds **inside each grid**. A row of the Cabin has nothing to do with a row of the Yard.':
-      'Acest caz are două grile. Regula cu {one:osingura} pe rând și pe coloană este valabilă **în fiecare grilă** separat. Un rând de pe grila Cabană nu are nicio legătură cu un rând de pe grila Curte.',
+  'This case has [[twogrids|two grids]]. One {one} per row and column holds **inside each grid**. A row of the Cabin has nothing to do with a row of the Yard.':
+      'Acest caz are [[twogrids|două grile]]. Regula cu {one:osingura} pe rând și pe coloană este valabilă **în fiecare grilă** separat. Un rând de pe grila Cabană nu are nicio legătură cu un rând de pe grila Curte.',
   'Its own numbers':
       'Numere proprii',
-  'Each grid has its own rows and columns, numbered from 1, so a statement says which grid it means. Anyone can be on either grid.':
-      'Fiecare grilă are rândurile și coloanele ei, numărate de la 1, așa că o afirmație spune despre ce grilă este vorba. Oricine poate fi pe oricare dintre grile.',
-  '{A} was in the Kitchen, in a corner of the grid. The Kitchen has one.':
-      '{A} era în bucătărie, într-un colț al grilei. Bucătăria are unul singur.',
+  'Each [[grid|grid]] has its own rows and columns, numbered from 1, so a statement says which grid it means. Anyone can be on either grid.':
+      'Fiecare [[grid|grilă]] are rândurile și coloanele ei, numărate de la 1, așa că o afirmație spune despre ce grilă este vorba. Oricine poate fi pe oricare dintre grile.',
+  '{A} was in the Kitchen, in a corner of the [[grid|grid]]. The Kitchen has one.':
+      '{A} era în bucătărie, într-un colț al [[grid|grilei]]. Bucătăria are unul singur.',
   "{B} was on the bed, in column 3 of the Cabin: row 1 or row 2. Row 1 there is {A}'s.":
       '{B} era pe pat, pe coloana 3 de pe grila Cabană: rândul 1 sau rândul 2. Acolo, rândul 1 este al {A:gen}.',
   'Same position':
       'Aceeași poziție',
-  '**Same position**, on another grid: the same row and the same column. {B} is on {sq:1:C2}, so {D} is on {sq:2:C2}.':
-      '**Aceeași poziție**, pe altă grilă: același rând și aceeași coloană. {B} este pe {sq:1:C2}, deci {D} este pe {sq:2:C2}.',
+  '**Same position**, on [[twogrids|another grid]]: the same row and the same column. {B} is on {sq:1:C2}, so {D} is on {sq:2:C2}.':
+      '**Aceeași poziție**, pe [[twogrids|altă grilă]]: același rând și aceeași coloană. {B} este pe {sq:1:C2}, deci {D} este pe {sq:2:C2}.',
   'Tap {sq:2:C2}.':
       'Atinge căsuța de pe {sq:2:C2}.',
-  '{C} was on the **same grid** as {A}, in row 3. Columns 1 and 3 of the Cabin are taken.':
-      '{C} era pe **aceeași grilă** cu {A}, pe rândul 3. Coloanele 1 și 3 de pe grila Cabană sunt ocupate.',
+  '{C} was on the [[twogrids|same grid]] as {A}, in row 3. Columns 1 and 3 of the Cabin are taken.':
+      '{C} era pe [[twogrids|aceeași grilă]] cu {A}, pe rândul 3. Coloanele 1 și 3 de pe grila Cabană sunt ocupate.',
   'Place {E}':
       'Pune{E:lpe}',
-  "{E} was on the Yard grid, in column 2. Row 2 is {D}'s and a tree blocks row 3.":
-      '{E} era pe grila Curte, pe coloana 2. Rândul 2 este al {D:gen}, iar un copac blochează rândul 3.',
+  "{E} was on the Yard [[grid|grid]], in column 2. Row 2 is {D}'s and a tree blocks row 3.":
+      '{E} era pe [[grid|grila]] Curte, pe coloana 2. Rândul 2 este al {D:gen}, iar un copac blochează rândul 3.',
   'The Cabin is full: three rows, three {ones}. In the Yard, row 3 and column 1 are left.':
       'Grila Cabană este plină: trei rânduri, trei {ones}. Pe grila Curte au rămas rândul 3 și coloana 1.',
   'Another area':
       'Altă zonă',
-  'The Yard has two areas. {D} was in the Shed, so only {E} was with {V} in the Garden.':
-      'Curtea are două zone. {D} era în șopron, deci doar {E} era cu {V} în grădină.',
+  'The Yard has two [[area|areas]]. {D} was in the Shed, so only {E} was with {V} in the Garden.':
+      'Curtea are două [[area|zone]]. {D} era în șopron, deci doar {E} era cu {V} în grădină.',
   // ---- lesson-11 ----
   'Looking and Steps':
       'Privit și pași',
@@ -477,8 +477,8 @@ const Map<String, String> roLessons = <String, String>{
       '{D} era pe o bancă. Este una singură.',
   'On exactly 2 sides':
       'Pe exact 2 laturi',
-  '{C} had a tree on **exactly 2 sides**: two of the four squares around hold a tree, in the same area. Only one square has a tree above and a tree below.':
-      '{C} avea câte un copac pe **exact 2 laturi**: pe două dintre cele patru căsuțe din jur este câte un copac, în aceeași zonă. O singură căsuță are un copac deasupra și un copac dedesubt.',
+  '{C} had a tree on **exactly 2 sides**: two of the four squares around hold a tree, in the [[samearea|same area]]. Only one square has a tree above and a tree below.':
+      '{C} avea câte un copac pe **exact 2 laturi**: pe două dintre cele patru căsuțe din jur este câte un copac, în [[samearea|aceeași zonă]]. O singură căsuță are un copac deasupra și un copac dedesubt.',
   'Tap {sq:E2}.':
       'Atinge căsuța de pe {sq:E2}.',
   'Seeing':
@@ -551,8 +551,8 @@ const Map<String, String> roLessons = <String, String>{
       'Deci celelalte sunt adevărate',
   "There is only one lie, and it is one of {A}'s. Everything {B} and {C} say is true.":
       'Este o singură minciună și este una dintre afirmațiile {A:gen}. Tot ce spun {B} și {C} este adevărat.',
-  'In the Hall, in a corner of the grid.':
-      'În hol, într-un colț al grilei.',
+  'In the Hall, in a corner of the [[grid|grid]].':
+      'În hol, într-un colț al [[grid|grilei]].',
   'Beside a tree, in row 2.':
       'Lângă un copac, pe rândul 2.',
   'Which one is the lie?':
@@ -567,4 +567,76 @@ const Map<String, String> roLessons = <String, String>{
       'Când te blochezi',
   'Start with whoever has the fewest possible squares. Read every word again. Look along rows and columns. Or ask for a hint.':
       'Începe cu cine are cele mai puține căsuțe posibile. Citește din nou fiecare cuvânt. Uită-te de-a lungul rândurilor și al coloanelor. Sau cere un indiciu.',
+  // ---- lesson-14 (agent draft, 2026-12-02) ----
+  'Two in Two Columns':
+      'Doi pe două coloane',
+  'Two who fill two columns, and a row only one can reach':
+      'Doi care umplu două coloane și un rând la care ajunge unul singur',
+  'Chairs and rugs':
+      'Scaune și covoare',
+  '{A} was on a chair and {B} on a rug. There are two of each, and all four are in columns 1 and 2.':
+      '{A} era pe un scaun, iar {B} pe un covor. Sunt câte două din fiecare și toate patru sunt pe coloanele 1 și 2.',
+  'Two {ones}, two columns':
+      'Două coloane pentru doi',
+  'Whichever squares they take, {A} and {B} fill columns 1 and 2 between them, one each. Nobody else can be in those two columns.':
+      'Oricare ar fi căsuțele lor, {A} și {B} umplu împreună coloanele 1 și 2, câte una fiecare. Nimeni altcineva nu poate fi pe aceste două coloane.',
+  'Only one can reach row 4':
+      'Doar unul ajunge la rândul 4',
+  'Every row holds someone. In row 4, trees and a table leave two squares, both in columns 1 and 2. So it is {A} or {B}, and {B} has no rug there. It is {A}.':
+      'Pe fiecare rând este cineva. Pe rândul 4, copacii și o masă lasă două căsuțe, amândouă pe coloanele 1 și 2. Deci este {A} sau {B}, iar {B} nu are niciun covor acolo. Este {A}.',
+  'The chair in row 4.':
+      'Scaunul de pe rândul 4.',
+  "Column 2 is {A}'s now. {B} takes the rug in column 1.":
+      'Coloana 2 este acum a {A:gen}. {B} ia covorul de pe coloana 1.',
+  'Beside a tree':
+      'Lângă un copac',
+  "{D} was beside a tree. Three squares of the Garden are beside one, and two of them are in {B}'s row.":
+      '{D} era lângă un copac. În grădină, trei căsuțe sunt lângă un copac, iar două dintre ele sunt pe rândul {B:gen}.',
+  'Tap the one in row 3.':
+      'Atinge-o pe cea de pe rândul 3.',
+  'One free square':
+      'O singură căsuță liberă',
+  "Row 2 must hold someone too. The table, columns 1 and 2 and {D}'s column leave one square. Someone stands there, even before you know who.":
+      'Și pe rândul 2 trebuie să fie cineva. Masa, coloanele 1 și 2 și coloana {D:gen} lasă o singură căsuță. Acolo stă cineva, chiar dacă nu știi încă cine.',
+  '{C} was on the edge, and the free square of row 2 is not. So it waits for {V}, and column 4 is taken. {C} has one square left in the Kitchen.':
+      '{C} era pe marginea grilei, iar căsuța liberă de pe rândul 2 nu este pe margine. Deci e pentru {V}, iar coloana 4 este ocupată. {C} mai are o singură căsuță în bucătărie.',
+  '{TheV} goes on the free square of row 2.':
+      '{TheV} merge pe căsuța liberă de pe rândul 2.',
+  'Rows and columns that are full':
+      'Rânduri și coloane pline',
+  'Two {ones} who can only be in the same two columns fill them between them. So do two in two rows, or three in three. Nobody else fits there.':
+      'Doi care pot fi doar pe aceleași două coloane le umplu împreună. La fel doi pe două rânduri sau trei pe trei. Nimeni altcineva nu mai încape acolo.',
+  // ---- lesson-15 (agent draft, 2026-12-02) ----
+  'Crossing Squares':
+      'Căsuțe încrucișate',
+  'Crossing squares: where nobody else can be':
+      'Căsuțe încrucișate: unde nu mai poate fi nimeni altcineva',
+  '{C} was on a rug. There is one.':
+      '{C} era pe un covor. Este unul singur.',
+  'Two chairs':
+      'Două scaune',
+  '{A} was on a chair. The two chairs are in different rows and different columns.':
+      '{A} era pe un scaun. Cele două scaune sunt pe rânduri diferite și pe coloane diferite.',
+  'Crossing squares':
+      'Căsuțe încrucișate',
+  "Picture the chairs as two corners of a rectangle. The other two corners share a row or a column with both chairs. Whichever chair is {A}'s, nobody else can stand on them.":
+      'Închipuie-ți scaunele ca două colțuri ale unui dreptunghi. Celelalte două colțuri sunt pe același rând sau pe aceeași coloană cu fiecare scaun. Oricare ar fi scaunul {A:gen}, nimeni altcineva nu poate sta pe ele.',
+  '{B} was on a sofa':
+      '{B} era pe o canapea',
+  "One sofa lies in row 1, the other in column 5. {C}'s column rules out one square of the first, so three squares are left for {B}.":
+      'O canapea este pe rândul 1, cealaltă pe coloana 5. Coloana {C:gen} scoate o căsuță a primei canapele, deci pentru {B} rămân trei căsuțe.',
+  'One square lines up with all':
+      'O căsuță aliniată cu toate',
+  'The top right corner is in row 1 and in column 5: it shares a line with all three squares left for {B}. Wherever {B} is, nobody else can be on that corner.':
+      'Colțul din dreapta sus este pe rândul 1 și pe coloana 5: e pe aceeași linie cu toate cele trei căsuțe rămase pentru {B}. Oriunde ar fi {B}, nimeni altcineva nu poate sta în acel colț.',
+  '{D} was in a corner. A plant fills one, and the last two steps ruled out two more.':
+      '{D} era într-un colț. O plantă ocupă unul, iar ultimii doi pași au scos încă două.',
+  "The chair in row 5 is in {D}'s row.":
+      'Scaunul de pe rândul 5 este pe rândul {D:gen}.',
+  "Column 5 is {D}'s, so {B} is on the sofa in row 1, on the square that is left.":
+      'Coloana 5 este a {D:gen}, deci {B} este pe canapeaua de pe rândul 1, pe căsuța care a rămas.',
+  'Squares nobody else can take':
+      'Căsuțe pe care nu le poate lua nimeni altcineva',
+  'When every square left for someone shares a row or a column with one square, nobody else can be on it. A hint lights such squares too.':
+      'Când fiecare căsuță rămasă pentru cineva este pe același rând sau pe aceeași coloană cu o anumită căsuță, nimeni altcineva nu poate sta pe ea. Și indiciul luminează astfel de căsuțe.',
 };

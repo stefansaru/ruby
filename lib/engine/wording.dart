@@ -44,9 +44,10 @@ String describeClue(
 String pieceTitle(CaseDef c, int p, [Mode mode = Mode.detective]) =>
     words.pieceTitle(c, p, mode);
 
-/// The line on the card of the silent piece.
+/// The line on the card of the silent piece, without its links
+/// (`linkedVictim` in glossary.dart cuts it with them).
 String describeVictim(CaseDef c, [Mode mode = Mode.detective]) =>
-    words.victimLine(c, mode);
+    stripLinks(words.victimLine(c, mode));
 
 /// The line shown when the case is solved; [pos] is the answer.
 String describeSolved(CaseDef c, List<int> pos, [Mode mode = Mode.detective]) =>
@@ -117,6 +118,15 @@ List<String> describeRules(CaseDef c, [Mode mode = Mode.detective]) =>
 /// [lie] is [LogicResult.lie]: a step that rests on that statement rests
 /// on it being false, and says so.
 String describeStep(
+  CaseDef c,
+  LogicStep s, {
+  Mode mode = Mode.detective,
+  int? lie,
+}) => stripLinks(words.step(c, s, mode, lie));
+
+/// [describeStep] with the links to the glossary its words carry: what a
+/// hint walk shows, where "area" opens its card (owner, 2026-12-02).
+String markedStep(
   CaseDef c,
   LogicStep s, {
   Mode mode = Mode.detective,

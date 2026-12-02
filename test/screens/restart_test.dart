@@ -1,8 +1,8 @@
-// Start again asks first (APP-GAM-005, owner 2026-12-01), and a case made
+// Start again clears at once and Undo brings the board back (APP-GAM-005,
+// owner 2026-12-02; it asked first from 2026-12-01), and a case made
 // on request offers another like it on its solved card (GEN-037, owner
 // 2026-12-01).
 import 'dart:async';
-import 'dart:ui' as ui;
 
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -18,16 +18,12 @@ import 'package:ruby/screens/case_screen.dart';
 import 'package:ruby/services/progress.dart';
 import 'package:ruby/services/random_case.dart';
 import 'package:ruby/services/store.dart';
-import 'package:ruby/widgets/art.dart';
 import 'package:ruby/widgets/case_grid.dart';
-import 'package:ruby/widgets/ui_art.dart';
 
 import '../support/lesson_play.dart';
 import '../support/taps.dart';
 
 final Finder _ask = find.byKey(const ValueKey<String>('restart-ask'));
-final Finder _clear = find.byKey(const ValueKey<String>('restart-clear'));
-final Finder _cancel = find.byKey(const ValueKey<String>('restart-cancel'));
 final Finder _another = find.byKey(const ValueKey<String>('solved-another'));
 
 List<int> _pos(WidgetTester tester) => tester
@@ -85,38 +81,21 @@ Future<void> _tapRestart(WidgetTester tester) async {
 void main() {
   setUp(() => Progress.init(MemoryStore()));
 
-  testWidgets('APP-GAM-005 Start again asks first; Cancel keeps the board', (
-    tester,
-  ) async {
+  testWidgets('APP-GAM-005 Start again clears at once, with no question, '
+      'and one Undo brings the board back (owner, 2026-12-02)', (tester) async {
     final c = await _open(tester);
     await _place(tester, c, 0, c.solution![0]);
     final before = List<int>.of(_pos(tester));
     expect(before[0], c.solution![0]);
     await _tapRestart(tester);
-    expect(_ask, findsOneWidget);
-    expect(find.text(words.restartAsk), findsOneWidget);
-    expect(find.text(words.restartClear), findsOneWidget);
-    expect(find.text(words.restartCancel), findsOneWidget);
-    await tester.tap(_cancel);
-    await tester.pumpAndSettle();
+    // "No question, Undo is enough".
     expect(_ask, findsNothing);
-    expect(_pos(tester), before);
-    // A tap beside the question is a Cancel too.
-    await _tapRestart(tester);
-    await tester.tapAt(const Offset(4, 4));
-    await tester.pumpAndSettle();
-    expect(_ask, findsNothing);
-    expect(_pos(tester), before);
-  });
-
-  testWidgets('APP-GAM-005 Clear empties the board', (tester) async {
-    final c = await _open(tester);
-    await _place(tester, c, 0, c.solution![0]);
-    await _tapRestart(tester);
-    await tester.tap(_clear);
-    await tester.pumpAndSettle();
-    expect(_ask, findsNothing);
+    expect(find.byType(Dialog), findsNothing);
+    expect(find.byType(AlertDialog), findsNothing);
     expect(_pos(tester).every((int at) => at < 0), isTrue);
+    await tester.tap(find.byTooltip(words.undoButton));
+    await tester.pumpAndSettle();
+    expect(_pos(tester), before);
   });
 
   testWidgets('APP-GAM-005 an empty board is cleared without a question', (
@@ -125,44 +104,6 @@ void main() {
     await _open(tester);
     await _tapRestart(tester);
     expect(_ask, findsNothing);
-    expect(_pos(tester).every((int at) => at < 0), isTrue);
-  });
-
-  testWidgets('APP-GAM-005 the question is drawn on the card of the art', (
-    tester,
-  ) async {
-    final images = <String, ui.Image>{};
-    await tester.runAsync(() async {
-      for (final name in <String>[UiArt.panelCard, UiArt.panelButton]) {
-        final recorder = ui.PictureRecorder();
-        Canvas(recorder).drawRect(
-          const Rect.fromLTWH(0, 0, 9, 9),
-          Paint()..color = const Color(0xFF996633),
-        );
-        images['ui/$name'] = await recorder.endRecording().toImage(9, 9);
-      }
-    });
-    Art.loaded.value = Art(
-      images,
-      panels: const <String, PanelInsets>{
-        UiArt.panelCard: PanelInsets(left: 3, top: 3, right: 3, bottom: 3),
-        UiArt.panelButton: PanelInsets(left: 3, top: 3, right: 3, bottom: 3),
-      },
-    );
-    addTearDown(() => Art.loaded.value = null);
-    final c = await _open(tester);
-    await _place(tester, c, 0, c.solution![0]);
-    await _tapRestart(tester);
-    expect(
-      tester
-          .widgetList<NineSlice>(
-            find.descendant(of: _ask, matching: find.byType(NineSlice)),
-          )
-          .map((NineSlice n) => n.name),
-      containsAll(<String>[UiArt.panelCard, UiArt.panelButton]),
-    );
-    await tester.tap(_clear);
-    await tester.pumpAndSettle();
     expect(_pos(tester).every((int at) => at < 0), isTrue);
   });
 
@@ -235,10 +176,7 @@ void main() {
     // One button across the card, and no "Back to the list" (APP-UX-012).
     expect(find.text(words.backToList), findsNothing);
     final row = find.ancestor(of: _another, matching: find.byType(Column));
-    expect(
-      tester.getSize(_another).width,
-      tester.getSize(row.first).width,
-    );
+    expect(tester.getSize(_another).width, tester.getSize(row.first).width);
     expect(tester.getSize(_another).width, greaterThan(300));
     await tester.ensureVisible(_another);
     await tester.tap(_another);

@@ -355,3 +355,60 @@ clue B is corner
 clue C is beside e
 clue C is row 2
 solution A=1:1:2 B=1:4:1 C=1:2:3 V=1:3:4
+====
+case lesson-14
+title Two in Two Columns
+setting home
+area L Living Room
+area K Kitchen
+area B Bedroom
+area G Garden
+kind c sit chair
+kind r sit rug
+kind e block tree
+kind t block table
+grid Home 5 5
+Lc. L.. K.. K.. K..
+L.. Lr. Kt. K.. K..
+B.. B.. K.. G.. G..
+B.. Bc. Ge. Gt. Ge.
+Br. B.. G.. G.. G..
+person A Ada f
+person B Hugo m
+person C Cara f
+person D Max m
+victim V Vito m
+clue A is on c
+clue B is on r
+clue C is in K
+clue C is border
+clue D is beside e
+solution A=1:4:2 B=1:5:1 C=1:1:3 D=1:3:5 V=1:2:4
+====
+case lesson-15
+title Crossing Squares
+setting home
+area K Kitchen
+area L Living Room
+area B Bedroom
+area G Garden
+kind c sit chair
+kind d sit sofa
+kind r sit rug
+kind p block plant
+grid Home 5 5
+Kp. K.. Ld1 Ld1 L..
+Kc. K.. L.. L.. Ld2
+B.. B.. B.. L.. Ld2
+B.. B.. Br. L.. L..
+B.. Bc. B.. G.. G..
+person A Alma f
+person B Leo m
+person C Clara f
+person D Otto m
+victim V Viktor m
+clue A is on c
+clue B is on d
+clue C is on r
+clue D is corner
+solution A=1:2:1 B=1:1:4 C=1:4:3 D=1:5:5 V=1:3:2

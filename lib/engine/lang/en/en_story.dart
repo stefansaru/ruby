@@ -10,7 +10,6 @@ import '../../model.dart';
 import '../../story.dart';
 import '../../wrong_square.dart';
 import '../base.dart';
-import '../marks.dart';
 import '../words.dart';
 import 'en_statements.dart';
 
@@ -44,7 +43,7 @@ mixin EnStory on WordingBase, EnCommon {
       return '**The victim.** $she was alone with the murderer.';
     }
     return '**The ${findWhat(find)} ${findName(find)}.** '
-        'Exactly one ${one(c, mode)} is in its area.';
+        'Exactly one ${one(c, mode)} is in its ${term('area', 'area')}.';
   }
 
   @override
@@ -201,16 +200,17 @@ mixin EnHints on WordingBase, EnCommon, EnStory {
       // "Its area", not "that area": said also when the area is not yet
       // one the grid can light (2026-12-02, TODO 186).
       if (find.key == 'victim') {
-        return "The victim was alone with the murderer, so the victim's area "
-            'holds exactly **two** people.';
+        return 'The victim was alone with the murderer, so the '
+            "victim's ${term('area', 'area')} holds exactly **two** people.";
       }
       if (find.named) {
-        return 'One cat found the ${findName(find)}, so its area holds '
-            'exactly **two**.';
+        return 'One cat found the ${findName(find)}, so its '
+            "${term('area', 'area')} holds exactly **two**.";
       }
       final who = one(c, mode);
       return 'Only one $who ${findDid(find)} the ${findName(find)}, so its '
-          'area holds the ${findName(find)} and exactly **one** $who.';
+          "${term('area', 'area')} holds the ${findName(find)} and exactly "
+          '**one** $who.';
     }
     if (index == noTouchRule) {
       return mode == Mode.detective && c.lost == null
@@ -218,7 +218,9 @@ mixin EnHints on WordingBase, EnCommon, EnStory {
           : 'No two were next to each other.';
     }
     final what = c.clues[index];
-    final text = stripLinks(clue(c, what, mode));
+    // The statement keeps its links: a hint's words open the glossary as
+    // a card's do (owner, 2026-12-02).
+    final text = clue(c, what, mode);
     final speaker = what.subject;
     String named(int? p) => p == null ? 'Someone' : piece(c, p, mode);
     if (index == lie) {

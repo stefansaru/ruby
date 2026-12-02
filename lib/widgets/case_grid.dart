@@ -12,6 +12,7 @@ import '../theme/faces.dart';
 import '../theme/palette.dart';
 import 'anchors.dart';
 import 'art.dart';
+import 'facing.dart';
 import 'ink.dart';
 import 'piece.dart';
 import 'ui_art.dart';
@@ -101,9 +102,25 @@ double tabFontOf(GridGeometry g) {
   return math.max(g.cell * 0.17, least);
 }
 
-/// How opaque the tab of an area's name is where it lies over an object:
-/// the object shows through (owner, 2026-12-02, "e.g. 35% opacity").
+/// How opaque the tab of an area's name is: the floor and any object show
+/// through (owner, 2026-12-02, "e.g. 35% opacity"; at first only over an
+/// object, and the same day on every tab: "all the area tags shown on the
+/// grid should be semi-transparent, not just some of them").
 const double tabSeeThrough = 0.35;
+
+/// The edge of the white name on a see-through tab: the wall's colour a
+/// little under a pixel out in eight directions, so that every stroke of
+/// a letter has a dark side whatever floor shows through (APP-UX-008).
+const List<Shadow> tabNameEdge = <Shadow>[
+  Shadow(color: _wallColor, offset: Offset(0.8, 0)),
+  Shadow(color: _wallColor, offset: Offset(-0.8, 0)),
+  Shadow(color: _wallColor, offset: Offset(0, 0.8)),
+  Shadow(color: _wallColor, offset: Offset(0, -0.8)),
+  Shadow(color: _wallColor, offset: Offset(0.6, 0.6)),
+  Shadow(color: _wallColor, offset: Offset(-0.6, 0.6)),
+  Shadow(color: _wallColor, offset: Offset(0.6, -0.6)),
+  Shadow(color: _wallColor, offset: Offset(-0.6, -0.6)),
+];
 
 /// What a hint shows on a grid at one of its steps (APP-GAM-006): where
 /// one person can still be, what the step rules out, and what it speaks
@@ -183,6 +200,7 @@ class CaseGrid extends StatelessWidget {
     required this.onTapCell,
     this.mode = Mode.detective,
     this.onPaper = false,
+    this.solidTabs = false,
     this.heads = true,
     this.numbers = true,
     this.marks,
@@ -193,6 +211,8 @@ class CaseGrid extends StatelessWidget {
     this.targetPulse,
     this.steady = false,
     this.onLongPressCell,
+    this.onLongPressMoveCell,
+    this.onLongPressEnd,
     this.joined,
     super.key,
   });
@@ -209,6 +229,15 @@ class CaseGrid extends StatelessWidget {
   /// a long press does nothing. A tap is reported at once whether or not
   /// this is given: a tap ends before a press is long.
   final ValueChanged<int>? onLongPressCell;
+
+  /// The finger of a long press moved over a square (APP-GAM-017: a
+  /// stroke of crosses); reported for every move, the same square again
+  /// too. Null: moving does nothing.
+  final ValueChanged<int>? onLongPressMoveCell;
+
+  /// The finger of a long press came up, or the press was given up: the
+  /// stroke is over.
+  final VoidCallback? onLongPressEnd;
 
   /// The square the magnifying glass is over, or -1 (APP-GAM-016). The
   /// screen says when; the session says which square.
@@ -232,6 +261,12 @@ class CaseGrid extends StatelessWidget {
   /// A map for a printed page: no crosses, nobody ringed as selected and
   /// no green or red, which are helps for someone playing on the screen.
   final bool onPaper;
+
+  /// The tabs of the area names in the solid ink of the walls, not
+  /// see-through ([tabSeeThrough]): for a printed page, where the thin
+  /// edge of a white name is lost (the agent's decision, 2026-12-02).
+  /// Apart from [onPaper], which also changes the faces.
+  final bool solidTabs;
 
   /// People as heads (true) or as letters.
   final bool heads;
@@ -272,6 +307,18 @@ class CaseGrid extends StatelessWidget {
                     final cell = geometry.cellAt(details.localPosition);
                     if (cell >= 0) onLongPressCell!(cell);
                   },
+            // The finger held down and moved: every square it passes
+            // (APP-GAM-017, owner, 2026-12-02).
+            onLongPressMoveUpdate: onLongPressMoveCell == null
+                ? null
+                : (details) {
+                    final cell = geometry.cellAt(details.localPosition);
+                    if (cell >= 0) onLongPressMoveCell!(cell);
+                  },
+            onLongPressEnd: onLongPressEnd == null
+                ? null
+                : (_) => onLongPressEnd!(),
+            onLongPressCancel: onLongPressEnd,
             child: ValueListenableBuilder<Art?>(
               valueListenable: Art.loaded,
               builder: (context, art, _) => CustomPaint(
@@ -291,6 +338,7 @@ class CaseGrid extends StatelessWidget {
                   // says nothing in a printed book.
                   heads: heads && !onPaper,
                   onPaper: onPaper,
+                  solidTabs: solidTabs,
                   marks: onPaper ? null : marks,
                   pulse: pulse,
                   glass: onPaper ? -1 : glass,
@@ -323,6 +371,7 @@ class _GridPainter extends CustomPainter {
     this.crosses = true,
     this.heads = true,
     this.onPaper = false,
+    this.solidTabs = false,
     this.marks,
     this.pulse,
     this.glass = -1,
@@ -350,6 +399,7 @@ class _GridPainter extends CustomPainter {
   final bool crosses;
   final bool heads;
   final bool onPaper;
+  final bool solidTabs;
   final GridMarks? marks;
   final Animation<double>? pulse;
 
@@ -425,6 +475,8 @@ class _GridPainter extends CustomPainter {
         way,
         _variants[group.first]!,
         mirror: mirrorAlong(session.c, group),
+        // Its back to the nearer wall (APP-UX-016).
+        back: (String d) => mirrorBack(session.c, group, d),
       );
       if (long == null) return false;
       // Drawn once, from its first square, over all of them.
@@ -470,7 +522,18 @@ class _GridPainter extends CustomPainter {
     }
     final single = art?.object(name, _variants[group.first]!);
     if (single != null) {
+      // Its back to the nearer wall (APP-UX-016): mirrored about the square.
+      final turn = mirrorBack(
+        session.c,
+        group,
+        art!.objectName(name, _variants[group.first]!),
+      );
+      canvas
+        ..save()
+        ..translate(turn ? rect.left + rect.right : 0, 0)
+        ..scale(turn ? -1 : 1, 1);
       _image(canvas, single, rect.deflate(cell * 0.06));
+      canvas.restore();
       return true;
     }
     canvas
@@ -1279,8 +1342,8 @@ class _GridPainter extends CustomPainter {
   /// left wall when that gives the name more room.
   ///
   /// Owner, 2026-12-02: people, doors and windows are drawn over the tab
-  /// (they come after it); a tab that lies over an object is see-through
-  /// ([tabSeeThrough]); the name keeps the size of [tabFontOf] and is cut
+  /// (they come after it); every tab is see-through ([tabSeeThrough]),
+  /// its name edged all round ([tabNameEdge]); the name keeps the size of [tabFontOf] and is cut
   /// with an ellipsis only when, set as narrow as the face allows, it is
   /// longer than the squares of its stretch of wall.
   void _areaNames(Canvas canvas) {
@@ -1331,14 +1394,9 @@ class _GridPainter extends CustomPainter {
             ],
             // The tab is the colour of the wall; the name stands out on it.
             color: Colors.white,
-            // Edged in the wall's colour, so that it reads on a tab that
-            // lets an object show through.
-            shadows: const <Shadow>[
-              Shadow(color: _wallColor, offset: Offset(0.7, 0)),
-              Shadow(color: _wallColor, offset: Offset(-0.7, 0)),
-              Shadow(color: _wallColor, offset: Offset(0, 0.7)),
-              Shadow(color: _wallColor, offset: Offset(0, -0.7)),
-            ],
+            // Edged all round in the wall's colour, so that it reads on a
+            // tab that lets the floor and any object show through.
+            shadows: tabNameEdge,
           ),
         ),
         textDirection: TextDirection.ltr,
@@ -1371,17 +1429,6 @@ class _GridPainter extends CustomPainter {
         painter = written(narrow, most: math.max(space, font));
       }
       final width = painter.width + 2 * pad;
-      // The squares the tab lies on: is any of them an object?
-      final (int r0, int k0, int along) = turned ? down : across;
-      final reach = ((width + slant) / cell).ceil().clamp(1, along + 1);
-      var overObject = false;
-      for (var i = 0; i < reach; i++) {
-        final r = turned ? r0 + down.$3 - 1 - i : r0;
-        final k = turned ? k0 : k0 + i;
-        if (r < 0 || k < 0 || r >= grid.rows || k >= grid.cols) continue;
-        final index = grid.cellAt[r][k];
-        if (index >= 0 && c.cells[index].kind >= 0) overObject = true;
-      }
       canvas.save();
       // Move to where the tab meets the wall, x running along the wall.
       if (turned) {
@@ -1401,10 +1448,12 @@ class _GridPainter extends CustomPainter {
             ..lineTo(width, height)
             ..lineTo(0, height)
             ..close(),
+          // A printed map keeps its tabs solid: thin edges of a letter
+          // are lost in print (the agent's decision, 2026-12-02).
           Paint()
-            ..color = overObject
-                ? _wallColor.withValues(alpha: tabSeeThrough)
-                : _wallColor,
+            ..color = solidTabs
+                ? _wallColor
+                : _wallColor.withValues(alpha: tabSeeThrough),
         )
         ..translate(pad, (height - painter.height) / 2);
       painter
@@ -1435,6 +1484,7 @@ class _GridPainter extends CustomPainter {
       old.target != target ||
       old.steady != steady ||
       old.joined != joined ||
+      old.solidTabs != solidTabs ||
       !_sameFlags(old.misplaced, misplaced) ||
       old.session != session ||
       !identical(old.wording, wording) ||

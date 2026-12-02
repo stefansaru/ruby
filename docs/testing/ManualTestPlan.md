@@ -41,7 +41,7 @@ then says "Retired" or points to the later one. "Detective Sudoku" is a working 
 | MT-25 | Magnifying glass and sound (fifth round) | runnable; sound waits for its files |
 | MT-26 | Every language by hand | runnable, best with a native reader |
 | MT-27 | The screens in pixel art (sixth round) | runnable |
-| MT-28 | Start again asks first; "Generate another" (late) | runnable |
+| MT-28 | Start again; "Generate another" (late) | runnable (28.1 to 28.3 and 28.5 changed 2026-12-02: no question) |
 
 ## Part A — runnable now
 
@@ -416,11 +416,11 @@ in one other language.
 
 | Id | What | Steps | Expected |
 |---|---|---|---|
-| MT-28.1 | The question | Open a case, place one person, tap the round arrow. | A small card "Clear the board?" with "Clear" and "Cancel", drawn like the language list; a soft menu sound. |
-| MT-28.2 | Cancel | In the card tap "Cancel"; then open it again and tap beside the card. | The card goes; every piece is where it was. |
-| MT-28.3 | Clear | Open it again and tap "Clear". | The board is empty, the first person is selected. |
+| MT-28.1 | No question (since 2026-12-02) | Open a case, place one person, tap the round arrow. | The board clears at once: no card, the button sound, the first person selected. |
+| MT-28.2 | Undo | Then tap the undo arrow. | Every piece and cross is back where it was. |
+| MT-28.3 | (retired 2026-12-02) | The card's "Clear" button. | Gone with the card (owner: "No question, Undo is enough"). |
 | MT-28.4 | Nothing to lose | On an empty board tap the round arrow. | No card; nothing changes. |
-| MT-28.5 | Lesson 2 | Play lesson 2 to its "Start again" step and tap the arrow. Then skip the walkthrough of a lesson, place someone, tap it. | In the step the board clears at once, no card, and the lesson goes on; after the walkthrough the card is asked as in a case. |
+| MT-28.5 | Lesson 2 | Play lesson 2 to its "Start again" step and tap the arrow. Then skip the walkthrough of a lesson, place someone, tap it. | In the step the board clears at once, no card, and the lesson goes on; after the walkthrough it clears at once as in a case. |
 | MT-28.6 | Generate another | Generate a random case (Easy), solve it. Then at Christmas, a random Christmas case, solve it. | A button "Generate another" across the card (no "Next case"; no "Back to the list" since 2026-12-01 evening). It makes another case of the same level and story, which opens in place of the solved one; Back goes to the list. |
 | MT-28.7 | Waiting and Cancel | A random Very hard case, solved; tap "Generate another", then Cancel. | The button says it is making a case (a few minutes on Very hard) and a Cancel shows under it; Cancel brings the button back, no message. |
 
@@ -511,7 +511,7 @@ Not run. The play-screen agent's round.
 | Id | What | Steps | Expected |
 |---|---|---|---|
 | MT-35.1 | Cases made ahead | Play a minute, then Generate on each tab; background the app while a Very hard case is being made, return. | Each opens at once; the case being made carries on. |
-| MT-35.2 | Tabs on a big grid | A 12x12 case. | Tab names readable, tabs over objects see-through, no door, window or head hidden by a tab. |
+| MT-35.2 | Tabs on a big grid | A 12x12 case. | Tab names readable, every tab see-through (since 2026-12-02), no door, window or head hidden by a tab. |
 | MT-35.3 | Wrong square | Wrong placements, in each mode. | Each card's line names a reason. |
 
 
@@ -538,3 +538,20 @@ Not run. APP-GAM-006, GEN-052; pictures in `output/shots/hint_order/`.
 | MT-37.3 | Group | A hard case until a step names a few people and their rows or columns. | The lines named are lit. |
 | MT-37.4 | Wrong square | Put someone on a square that fits their statements but is wrong; read the card and the hint. | The hint tells only steps that lead to that square; a broken statement about others gives "that breaks her statement". |
 | MT-37.5 | Lesson 2 | Lesson 2 on a small phone. | "The marks" and "Place {C}" do not scroll. |
+
+### MT-38: The play screen round (2026-12-02)
+
+Not run. APP-GAM-005, APP-GAM-017, APP-UX-008, APP-UX-012, APP-UX-014; pictures in
+`output/shots/play_screen/`.
+
+| Id | What | Steps | Expected |
+|---|---|---|---|
+| MT-38.1 | Drag crosses | Hold a finger on an empty square until a cross appears, then drag along a row and down a column; lift. | Every empty square passed gets a thin cross; squares with a piece or an object nobody stands on are passed over; nothing moves or zooms. |
+| MT-38.2 | Drag erases | Hold on a square with your cross and drag over other crosses. | The first cross goes and every cross passed goes; empty squares stay empty. |
+| MT-38.3 | Taps | Tap squares quickly between drags. | A tap places or lifts at once, never crosses. |
+| MT-38.4 | Undo | Place three people, drag a row of crosses, lift one person; press the undo arrow five times. | The lift comes back, the whole row of crosses goes in one press, then the people go one by one; the arrow turns faint when nothing is left. |
+| MT-38.5 | Undo Start again | Place people and crosses, tap Start again (no question since 2026-12-02), then undo. | The board clears at once; one undo brings the board, the crosses and the selected card back. |
+| MT-38.6 | The bar | Open a case with a long title on the smallest phone. | Back, round arrow, the title (two lines at most), undo, lamp, three dots; nothing cut, each easy to hit. |
+| MT-38.7 | Tabs | A farm case (Yard, Pond, House, Orchard, Field, Barn). | Every tab see-through; each name readable on pale and dark floors. |
+| MT-38.8 | Necklace | A case whose find is the necklace: look at its card, place it right, then wrong. | No pale or blotchy ground round the pearls; a thin green, then red edge and the cross. |
+| MT-38.9 | Solved card | Solve a small case in cat mode with the list scrolled to the end. | No statement card sits half hidden under the solved card. |

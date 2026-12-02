@@ -223,12 +223,9 @@ void main() {
         anyOf(isEmpty, <Sfx>{Sfx.hintStep}),
       );
     }
-    // Start again asks first (APP-GAM-005, 2026-12-01): the question opens
-    // with the menu sound and Clear plays the button.
+    // Start again clears at once (owner, 2026-12-02; APP-GAM-005): one
+    // button sound, no question and so no menu sound.
     await tester.tap(find.byTooltip('Start again'));
-    await tester.pumpAndSettle();
-    expect(since(), <Sfx>[Sfx.menuOpen]);
-    await tester.tap(find.byKey(const ValueKey<String>('restart-clear')));
     await tester.pumpAndSettle();
     expect(since(), <Sfx>[Sfx.button]);
 

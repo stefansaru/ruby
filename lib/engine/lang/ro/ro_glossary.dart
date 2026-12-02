@@ -15,6 +15,19 @@ import '../base.dart';
 
 const Map<String, (String title, String text)>
 roGlossary = <String, (String, String)>{
+  // Agent draft of the owner's copy of 2026-12-02; no Romanian speaker has
+  // read it (TODO 142).
+  'area': (
+    'Zonă',
+    'O cameră sau o zonă a hărții, între pereți groși, cu numele ei pe o '
+        'etichetă. Toți cei din aceeași zonă o împart.',
+  ),
+  'grid': (
+    'Grilă',
+    'Toată tabla de căsuțe. Pe fiecare rând și pe fiecare coloană este '
+        '{one}. Unele cazuri au două grile, fiecare cu rândurile și '
+        'coloanele ei.',
+  ),
   'rowcol': (
     'Rând și coloană',
     'Coloanele și rândurile au **numere**, scrise în jurul grilei: '
@@ -144,7 +157,7 @@ roGlossary = <String, (String, String)>{
     'Este adevărat despre cel care vorbește și despre **nimeni '
         'altcineva**: nici {V} nu face excepție.',
   ),
-  'grid': (
+  'twogrids': (
     'Două grile',
     'Unele cazuri au două grile. Fiecare are rândurile și coloanele ei, '
         'iar în fiecare grilă este {each} pe rând și pe coloană. Pe '

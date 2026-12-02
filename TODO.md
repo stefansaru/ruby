@@ -1060,7 +1060,8 @@ Items added after the sections above were full; numbered on from 133.
     same day; the seven drafts wait on item 142. The new line for a broken statement
     about others (item 186) is proposed apart.
 179. [ ] **Judge on a phone: the tabs** (APP-UX-008; 2026-12-02): 12x12 tab names at the
-    numbers' size, see-through tabs over objects. **(owner)** **(device)**
+    numbers' size, every tab see-through (all of them since the owner's problem 35 the
+    same day), the white names readable on pale floors. **(owner)** **(device)**
 180. [ ] **Judge on a phone: cases made ahead** (APP-GAM-018; 2026-12-02): "Generate"
     instant after a minute of play; the phone not warm. **(owner)** **(device)**
 
@@ -1126,7 +1127,7 @@ Items added after the sections above were full; numbered on from 133.
     Christmas bar (32 px taller) too busy or too tall; the snow corners float a little
     above the solved card; the cats' paw prints are small; the cat bar is empty until the
     peeking cats are drawn. **(owner)** **(device)**
-191. [ ] **The solver stops on a correct board of hard-006** (hint agent, 2026-12-02, the
+191. [x] **The solver stops on a correct board of hard-006** (hint agent, 2026-12-02, the
     final sweep of the remade packs): with only Finn placed (on his square), `solveLogic`
     does not finish ("The Wrong Chalk", 10 steps, hardest pair; from the empty board it
     does), so the hint for Anna has no steps and ends on "Only this square is left" with
@@ -1134,6 +1135,60 @@ Items added after the sections above were full; numbered on from 133.
     only liar cases fell short (TODO 133). One board in 47,233. Either a check in
     `checkShipped` that every one-person board solves (the generator agent), or a solver
     that is stronger after a placement. **(agent)**
+    Fixed 2026-12-02 (B4): a waiting victim with one square left rules out its row and
+    column on a board that starts from placements (`_victimKnown`, `logic_solver.dart`);
+    never from the empty board, so the packs are unchanged;
+    `test/engine/partial_solve_test.dart`.
+192. [ ] **Draw the undo icon** (APP-GAM-005, APP-UX-012; 2026-12-02): the case bar's undo
+    arrow is drawn in code until then (`lib/widgets/pixel_undo.dart`, a stand-in, not
+    final art); a file `assets/art/ui/icon_undo.png` (128 x 128, as the other icons) is
+    picked up by its name with no code change. Prompt line, in the form of `UI_ICONS_1`
+    in `tool/write_sprite_prompts.py`: `("icon_undo", "UNDO: one thick ARROW that turns
+    back on itself, a hook: its head pointing LEFT at the upper left, its shaft running
+    right and curling down and round to the left below, like a U on its side; it must
+    not look like the circular START AGAIN arrow")`. **(art)**
+193. [x] **Start again still asks first** (APP-GAM-005; 2026-12-02): ruled by the owner the
+    same day, "No question, Undo is enough". Start again clears at once; one Undo brings
+    the board back; the card and its three words are gone.
+194. [ ] **Judge the play screen round on a phone** (2026-12-02; MT-38): press and drag
+    for crosses (and erase), the undo arrow, the bar's new order with long titles, every
+    tab see-through, the necklace without its halo, no card cut under the solved card.
+    **(owner)** **(device)**
+195. [x] **Copy to approve: "Undo"** (2026-12-02): the tooltip of the new arrow,
+    `Wording.undoButton`: "Undo" (en-GB and en-US), **approved as written** by the owner
+    the same day; drafts "Deshacer", "Annuler",
+    "Cofnij", "Desfazer", "Anulează" wait on item 142. **(owner)**
+196. [ ] **Objects with a back** (APP-UX-016; 2026-12-02, B2): owner to judge on a phone
+    and in a printed book (`output/shots/facing/compare_*.png`). Open choices: the sunbed
+    is left out; a backed object exactly in the middle stays as drawn. **(owner)**
+    **(device)**
+197. [ ] **Judge on a phone: "area" and "grid" as links** (APP-UX-004; 2026-12-02, B4):
+    they are now bold links everywhere (statements, the find's card, hints). Not too much
+    bold? Do the taps get in the way of selecting a card? **(owner)** **(device)**
+198. [ ] **Native review: the "Area" and "Grid" cards** (2026-12-02, B4): the six
+    language drafts need a native reader; goes with item 142. **(owner)**
+
+199. [x] **Lessons 14 "Two in Two Columns" and 15 "Crossing Squares"** (2026-12-02, owner:
+    "teach in the tutorials also the topics depicted in input/problem38 and 39"; boards and
+    words of our own): English copy proposed, six languages agent drafts; owner to decide
+    whether they move before the case-rule lessons. Ruled 2026-12-02: they stay at the end
+    (14, 15); English approved ("Approve, I'll check on the phone"). **(owner)**
+200. [x] **Lesson texts carry glossary link marks** for area / grid / same area / same grid
+    (26 lines, 2026-12-02): approved 2026-12-02, to be checked on the phone. **(owner)**
+
+201. [ ] **Books, copy to approve** (2026-12-02): "Try ideas here" and the running head
+    "RUBY DETECTIVE SUDOKU · <mode> · <place>"; should the title page also say "Ruby Detective
+    Sudoku"? Batch `output/20261202_203125/`. **(owner)**
+202. [ ] **KDP Expanded Distribution**: A4 is probably not eligible (from summaries; check
+    kdp.amazon.com). If it is wanted, make the paperback in Letter too (one entry in TARGETS
+    of tool/make_book.py). **(owner)**
+203. [ ] **Books: measure the cards' height from a first PDF** instead of the estimate, so 9x9
+    pages can use their free 1.5-2 in for larger statements and a larger practice grid; four
+    cases get a practice grid under the minimum (cat 11-04, 12-04, 12-05, Christmas 12-04).
+    Etsy PDFs are 18.7-19.6 MB, close to 20 MB. **(agent)**
+204. [ ] **Horizontal sofas and beds along a bottom wall face the wrong way** (cat book p49,
+    "The Second Whistle"): a left-right mirror cannot fix it (APP-UX-016); needs a drawing seen
+    from the other side or a generator rule. **(owner)** then **(art)**/**(agent)**
 
 ## Parked (do not start without an owner ruling)
 
@@ -1154,6 +1209,7 @@ rest. Every item named here says what is left.
   Language entry); and the lessons round, 173.
 - Items 174 and 175 (2026-12-02): lesson 10's tip, lesson 2's hint steps on a small
   phone.
+- Item 194 (2026-12-02, the play screen round): judge it on the phone.
 - Item 138: generate the 27 sounds (and check the ElevenLabs licence for a paid app).
 - Item 142: the native review, Romanian first; item 146 goes with it, and the cast
   names are asked again after it. (Ruled 2026-12-01: drafts stay on the menu until the

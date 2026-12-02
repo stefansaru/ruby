@@ -55,7 +55,9 @@ mixin PlStatements on WordingBase, PlNames {
     final be = neg ? '**nie** ${byl(g)}' : byl(g);
     final have = neg ? '**nie** ${mial(g)}' : mial(g);
     // With two grids a row or column number means the speaker's own grid.
-    final ofGrid = c.grids.length > 1 ? ' swojej planszy' : '';
+    final ofGrid = c.grids.length > 1
+        ? ' swojej ${term('twogrids', 'planszy')}'
+        : '';
     // An object's name, bold and linked to its card, in the case a
     // denied or a plain sentence asks for.
     String object(int kind, {required bool genitive}) {
@@ -90,13 +92,16 @@ mixin PlStatements on WordingBase, PlNames {
       case InCol(:final col):
         return '$be w **${term('rowcol', 'kolumnie ${col + 1}')}**$ofGrid';
       case InGrid(:final grid):
-        return '$be na ${term('grid', 'planszy')} **${gridName(c, grid)}**';
+        return '$be na ${term('twogrids', 'planszy')} **${gridName(c, grid)}**';
       case OnBorder():
-        return '$be na **${term('edge', 'krawędzi')}** planszy';
+        return '$be na **${term('edge', 'krawędzi')}** '
+            '${term('grid', 'planszy')}';
       case GridCorner():
-        return '$be w **${term('corner', 'rogu')}** planszy';
+        return '$be w **${term('corner', 'rogu')}** '
+            '${term('grid', 'planszy')}';
       case AreaCorner():
-        return '$be w **${term('areacorner', 'rogu')}** swojego obszaru';
+        return '$be w **${term('areacorner', 'rogu')}** swojego '
+            '${term('area', 'obszaru')}';
       case Sees(:final int kind):
         return '${neg ? '**nie** ' : ''}**${term('see', widzial(g))}** '
             '${object(kind, genitive: neg)}';
@@ -240,11 +245,11 @@ mixin PlStatements on WordingBase, PlNames {
             return '**Nie** $was w ${term('samearea', 'tym samym obszarze')} '
                 'co $oNom.';
           case RelKind.sameGrid:
-            return '$wasCap na **${term('grid', 'tej samej planszy')}** '
+            return '$wasCap na **${term('twogrids', 'tej samej planszy')}** '
                 'co $oNom.';
           case RelKind.samePosition:
             return '$wasCap w **${term('position', 'tym samym miejscu')}** '
-                'co $oNom, ale na innej planszy.';
+                'co $oNom, ale na innej ${term('twogrids', 'planszy')}.';
           case RelKind.distance:
             return '$wasCap dokładnie '
                 '**${term('steps', '${a!} ${kroki(a)}')}** od $oGen '
@@ -253,8 +258,8 @@ mixin PlStatements on WordingBase, PlNames {
       case Alone():
         final alone = '**${term('alone', sam(g))}**';
         return thing == null
-            ? '$wasCap $alone w swoim obszarze.'
-            : '$wasCap $alone w swoim obszarze; ${thing.gen} tam nie było.';
+            ? '$wasCap $alone w swoim ${term('area', 'obszarze')}.'
+            : '$wasCap $alone w swoim ${term('area', 'obszarze')}; ${thing.gen} tam nie było.';
       case AloneWith(:final List<int> others):
         final gone = thing == null || others.contains(c.victim)
             ? '.'
@@ -264,7 +269,7 @@ mixin PlStatements on WordingBase, PlNames {
         ];
         final z = zPrep(plainText(company.first));
         return '$wasCap **${term('alonewith', '${sam(g)} $z')}** '
-            '${joined(company, 'i')} w swoim obszarze$gone';
+            '${joined(company, 'i')} w swoim ${term('area', 'obszarze')}$gone';
       case Others(who: final Selector sel, :final int count):
         final plain = sel.gender == null && sel.trait == null;
         // Only "inne osoby" counts the thing: it is no man and no woman.
@@ -275,16 +280,16 @@ mixin PlStatements on WordingBase, PlNames {
             : ' ${wearing(sel, several: count > 1)}';
         if (count == 0) {
           if (plain) {
-            return 'W $his obszarze **nie** było nikogo '
+            return 'W $his ${term('area', 'obszarze')} **nie** było nikogo '
                 '${term('others', 'innego')}'
                 '${thing == null ? '.' : '; ${thing.gen} też tam nie było.'}';
           }
           final none = who.zadnegoInnego.split(' ');
-          return 'W $his obszarze **nie** było ${none[0]} '
+          return 'W $his ${term('area', 'obszarze')} **nie** było ${none[0]} '
               '${term('others', none[1])} ${who.oneGen}$look.';
         }
         final body =
-            'w $his obszarze ${byl(who.verb(count))} dokładnie **$count** '
+            'w $his ${term('area', 'obszarze')} ${byl(who.verb(count))} dokładnie **$count** '
             '${term('others', who.other(count))} ${who.after(count)}$look.';
         return lead.isEmpty ? capital(body) : '$lead$body';
       case OnlyOne(:final CellTest test):

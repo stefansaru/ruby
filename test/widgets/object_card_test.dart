@@ -2,11 +2,16 @@
 // covers, when it comes in two sizes too, and that only an object somebody
 // can be on says that someone on one of its squares is "on" it, not
 // "beside" the square next to it (the owner's words of 2026-12-01).
+import 'dart:ui' as ui;
+
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:ruby/data/christmas.dart';
 import 'package:ruby/data/settings.dart';
+import 'package:ruby/engine/case_text.dart';
 import 'package:ruby/engine/lang/lang.dart';
+import 'package:ruby/engine/model.dart';
+import 'package:ruby/widgets/art.dart';
 import 'package:ruby/widgets/term_picture.dart';
 
 void main() {
@@ -74,4 +79,86 @@ void main() {
       expect(twoSizes, greaterThan(0), reason: 'a hedge is 2 or 3 squares');
     },
   );
+
+  // Owner, 2026-12-02 (input/problem34): "when pressing over the name of an
+  // object, e.g. pig and there are two kinds of pigs depicted on the grid,
+  // both pig images should appear".
+  testWidgets('APP-UX-004 the card of an object shows every drawing of it the '
+      'grid shows, each once; without a case, both drawings', (tester) async {
+    final images = await tester.runAsync(
+      () async => <ui.Image>[
+        await createTestImage(width: 4, height: 3),
+        await createTestImage(width: 4, height: 3),
+      ],
+    );
+    final art = Art(<String, ui.Image>{
+      'objects/pig': images![0],
+      'objects/pig_2': images[1],
+    });
+    addTearDown(() => Art.loaded.value = null);
+    // Two pigs in one yard: the second takes the second drawing.
+    final two = parseCase('''
+case pigs
+title Pigs
+setting farm
+area Y Yard
+kind g block pig
+grid Farm 4 4
+Yg. Y.. Y.. Y..
+Y.. Y.. Y.. Y..
+Y.. Y.. Yg. Y..
+Y.. Y.. Y.. Y..
+person A Anna f
+person B Ben m
+person C Cora f
+victim V Vera f
+''');
+    final one = parseCase('''
+case pig
+title Pig
+setting farm
+area Y Yard
+kind g block pig
+grid Farm 4 4
+Yg. Y.. Y.. Y..
+Y.. Y.. Y.. Y..
+Y.. Y.. Y.. Y..
+Y.. Y.. Y.. Y..
+person A Anna f
+person B Ben m
+person C Cora f
+victim V Vera f
+''');
+    final shown = drawingsOfObject(art, 'pig', two);
+    expect(shown.map((ShownDrawing d) => d.image), images);
+    expect(drawingsOfObject(art, 'pig', one), hasLength(1));
+    expect(drawingsOfObject(art, 'pig').map((d) => d.image), images);
+    // A kind with one drawing shows it once, whatever the grid.
+    final plain = Art(<String, ui.Image>{'objects/pig': images[0]});
+    expect(drawingsOfObject(plain, 'pig', two), hasLength(1));
+    expect(drawingsOfObject(null, 'pig', two), isEmpty);
+
+    Art.loaded.value = art;
+    for (final (CaseDef? c, int count) in <(CaseDef?, int)>[
+      (two, 2),
+      (one, 1),
+      (null, 2),
+    ]) {
+      await tester.pumpWidget(
+        MaterialApp(
+          home: Scaffold(
+            body: ObjectCard(name: 'pig', sit: false, c: c),
+          ),
+        ),
+      );
+      for (var i = 0; i < 3; i++) {
+        expect(
+          find.byKey(ValueKey<String>('object-pig-drawing-$i')),
+          i < count ? findsOneWidget : findsNothing,
+          reason: '${c?.id} drawing $i',
+        );
+      }
+      expect(find.text('Pig'), findsOneWidget);
+    }
+  });
 }

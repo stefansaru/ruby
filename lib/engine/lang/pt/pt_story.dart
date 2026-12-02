@@ -11,7 +11,6 @@ import '../../model.dart';
 import '../../story.dart';
 import '../../wrong_square.dart';
 import '../base.dart';
-import '../marks.dart';
 import '../words.dart';
 import 'pt_names.dart';
 import 'pt_statements.dart';
@@ -77,7 +76,7 @@ mixin PtStory on WordingBase, PtNames, PtCommon {
     }
     final (String um, String quem) = umDeles(c, mode);
     return '**${capital(aCoisa(find))} ${findWhat(find)}.** '
-        'Exatamente $um $quem está na mesma área.';
+        "Exatamente $um $quem está na mesma ${term('area', 'área')}.";
   }
 
   @override
@@ -262,11 +261,13 @@ mixin PtHints on WordingBase, PtNames, PtCommon, PtStatements, PtStory {
       // "A área da vítima", not "essa área": said also when the area is
       // not yet one the grid can light (2026-12-02, TODO 186).
       if (find.key == 'victim') {
-        return 'A vítima estava sozinha com o assassino, por isso a área da '
-            'vítima tem exatamente **duas** pessoas.';
+        return 'A vítima estava sozinha com o assassino, por isso a '
+            "${term('area', 'área')} da vítima tem exatamente **duas** "
+            'pessoas.';
       }
       final n = findNoun(find);
-      final area = 'a área ${contrair('de', artigo(n))} ${n.$1}';
+      final area =
+          "a ${term('area', 'área')} ${contrair('de', artigo(n))} ${n.$1}";
       if (find.named) {
         return 'Um gato ${findDid(find)} ${aCoisa(find)}, por isso $area '
             'tem exatamente **dois**.';
@@ -277,7 +278,8 @@ mixin PtHints on WordingBase, PtNames, PtCommon, PtStatements, PtStory {
     }
     if (index == noTouchRule) return semVizinhos();
     final what = c.clues[index];
-    final text = stripLinks(clue(c, what, mode));
+    // The statement keeps its links, as in English (2026-12-02).
+    final text = clue(c, what, mode);
     final speaker = what.subject;
     if (index == lie) {
       final whose = speaker == null

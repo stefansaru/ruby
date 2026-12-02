@@ -391,6 +391,7 @@ real phone (MT-30), the feel of the long press (MT-32).
 |---|---|---|
 | `test/lessons/lesson_screen_test.dart` (new) | At 360 x 780 and 411 x 914, every step of every lesson in every story: the card lies on the screen and overlaps no lit place, and every lit place is on the screen (it prints the steps whose card text scrolls: lesson 2's "The marks" and "Place {C}" at 360 x 780, none at 411 x 914). A solved lesson shows no lesson card, its tips are in the solved card under the sentence and above "Next lesson", whose top and bottom edges take a tap without scrolling. Back: leaves at once on the first step and when solved; otherwise asks, Stay keeps the step, the bar's arrow asks too after Skip, Leave leaves and the lesson starts again at 1. A tap on another square in a waiting step: the overlay counts a miss, the card moves and the outline glows, no text is added, all at rest after 0.6 s, the step still waits; with reduced motion the card does not move and the outline glows; a read step takes no nudge. Lesson 9's two lines word for word (with the cats too) and lesson 11's one lit square. With `RUBY_SHOTS`, pictures of the changed steps, the ends, the question and a nudge. | APP-GAM-008 |
 | `test/data/lessons_test.dart` (added to) | A lesson's walk and tips add up to its steps; no walk step is titled "Solved"; `lessonProblems` takes tips after the solving move and refuses a tip before it, a step after a tip and a step after the solving move. | APP-GAM-008 |
+| `test/data/lessons_test.dart` (added to, 2026-12-02) | 15 lessons; lesson 14 is not solved at max pair and is solved at subset (Ada and Hugo, columns 1-2), then Ada is last in row 4; lesson 15 is not solved at max lastInLine and is solved at intersection, all of the crossing kind. Lesson screen pictures of lessons 14 and 15 under RUBY_SHOTS. | APP-GAM-008 |
 | `test/screens/lesson_test.dart` (changed) | Counts the steps of the walkthrough (`Lesson.walk`), not the tips. | - |
 
 ### 2026-12-02: the generator's misfits round
@@ -447,3 +448,37 @@ real phone (MT-30), the feel of the long press (MT-32).
 | `test/gen/pier_test.dart` (changed) | A Pier beside water at one square only is refused; at two it is taken. | GEN-051 |
 | `test/gen/gen_test.dart` (changed) | 66 rooms ask for something (the Bank its service counter); the thin rooms; the Pool's lane rope. | GEN-048, GEN-046 |
 | `test/data/packs_test.dart` (changed) | The honest check of every case cites GEN-053 to GEN-057. | GEN-053 to GEN-057 |
+
+### 2026-12-02: the play screen round (B1)
+
+| File | What it checks | Requirement |
+|---|---|---|
+| `test/engine/session_test.dart` (changed) | A stroke of crosses paints every square passed and erases when begun on a cross, passing over squares that take none; undo takes back every action one at a time to the empty board (a cross, a placement with the cross it took, a stroke as one, a lift, Start again), restores the selection, ends a stroke under way; a solved board cannot be undone, Start again on it can. | APP-GAM-017, APP-GAM-005 |
+| `test/screens/undo_test.dart` (new) | On the screen: a press held and dragged crosses a row, begun on a cross erases, passes a piece by; the undo arrow off with nothing to undo, a stroke undone at once, Start again undone; the bar reads back, start again, title, undo, hint, menu, each at least 40 wide. | APP-GAM-017, APP-GAM-005, APP-UX-012 |
+| `test/widgets/tabs_test.dart` (changed) | Every tab 35 % opaque in the ink of the walls; the name's edge goes eight ways under a pixel in the walls' ink (more than 7:1 against white), and white stays apart from every placeholder floor seen through a tab. | APP-UX-008 |
+| `test/widgets/standing_test.dart` (changed) | A placed thing has no white outside its green or red; a waiting thing to find has nothing round it, a placed one only green, no gold. | APP-UX-014 |
+| `test/screens/play_screen_shots_test.dart` (new) | Pictures only, with `RUBY_SHOTS`: the bar with undo off and on, a farm case's tabs, strokes of crosses and an undo, a necklace waiting, right and wrong, a solved case in cat mode. | - |
+
+### 2026-12-02: objects with a back (B2)
+
+| File | What it checks | Requirement |
+|---|---|---|
+| `test/widgets/facing_test.dart` (new) | The owner's book page rebuilt by hand; the wall rules (middle, corner, front views); the drawing table against the assets; a sweep over every pack case; grid pictures under `RUBY_SHOTS` (`facing_<name>.png`). | APP-UX-016 |
+
+### 2026-12-02: the glossary's area and grid (B4)
+
+| File | What it checks | Requirement |
+|---|---|---|
+| `test/engine/partial_solve_test.dart` (new) | The solver finishes from partial boards. | GEN-026 |
+| `test/widgets/area_grid_cards_test.dart` (new) | The "Area" and "Grid" cards. | APP-UX-004 |
+| `test/data/glossary_test.dart` (changed) | Two new tests. | APP-UX-004 |
+| `test/widgets/object_card_test.dart` (changed) | One new test. | APP-UX-004 |
+
+### 2026-12-02: Start again without a question (B1)
+
+| File | What it checks | Requirement |
+|---|---|---|
+| `test/screens/restart_test.dart` (changed) | Start again clears at once, no card, and one Undo brings the board back; an empty board; lesson 2 in every story. The tests of the card (Cancel, Clear, the drawn card) are gone with it. | APP-GAM-005 |
+| `test/services/sounds_test.dart` (changed) | Start again plays one `button`, no `menu_open`. | APP-UX-011 |
+| `test/screens/undo_test.dart`, `notes_test.dart`, `magnifier_test.dart`, `play_test.dart`, `test/support/walk.dart` (changed) | Start again without tapping "Clear". | APP-GAM-005 |
+| `test/widgets/tabs_test.dart` (changed) | `solidTabs` makes the tabs solid; `onPaper` alone does not. | APP-UX-008 |

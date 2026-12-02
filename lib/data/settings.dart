@@ -103,7 +103,28 @@ class KindSpec {
   /// One end of it is fixed to the edge of its area ([mountedKinds],
   /// GEN-050).
   bool get mounted => mountedKinds.contains(name);
+
+  /// It has a back, which the grid turns to the nearer wall of its area
+  /// ([backedKinds], APP-UX-016). A matter of drawing only: the generator
+  /// never asks.
+  bool get backed => backedKinds.contains(name);
 }
+
+/// Objects with a back that the grid turns to the nearer wall of their
+/// area, by mirroring their drawing left to right (APP-UX-016; owner,
+/// 2026-12-02, of a book page, `input/problem36.png`: "Perhaps we can flip
+/// horizontally certain objects, to look more realistic"). Judged from the
+/// drawings (docs/Art.md section 12.23): each of these has at least one
+/// drawing with its back at its left or right side (`drawnBacks`,
+/// `lib/widgets/facing.dart`). Not the armchair, bookcase, bookshelf or
+/// wardrobe, drawn from the front with the back at the top; not the
+/// sunbed, which stands out on a beach or by a pool; not a cornered sofa
+/// or bench, whose shape a mirror would change. None is mounted
+/// ([mountedKinds]).
+const Set<String> backedKinds = <String>{
+  'bed', 'bunk', 'sofa', 'long sofa', 'piano', 'bathtub', //
+  'kitchen worktop', 'chair', 'seat', 'bench', //
+};
 
 /// Long objects with one end fixed to the edge of their area, and the
 /// other end free inside it (GEN-050; owner, 2026-12-01, of a diving board

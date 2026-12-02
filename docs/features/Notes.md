@@ -7,8 +7,11 @@
 
 **Built on 2026-12-01 (evening), a first and simpler note:** the player's own cross on a
 square, "nobody is here", by a long press ([APP-GAM-017](../requirements/app_requirements/gam/APP-GAM-017.md);
-owner's ruling). It is the plain cross this design goes beyond; the notes about one
-person below are still not built.
+owner's ruling); since 2026-12-02 a press held and dragged crosses every square it
+passes, or erases when it began on a cross, and an undo arrow takes back any action,
+a whole stroke at once ([APP-GAM-005](../requirements/app_requirements/gam/APP-GAM-005.md)).
+It is the plain cross this design goes beyond; the notes about one person below are
+still not built.
 
 ## The problem
 
@@ -64,7 +67,11 @@ their row and column, and removing the person removes exactly those crosses.
   places nobody, `docs/features/Hints.md`.)
 - **Undoing a placement keeps the notes** that were there before it.
 - A shortcut or an auto-elimination is one undo step, not one per square.
-- Restart clears the board and the notes after a confirmation.
+- Restart clears the board and the notes after a confirmation, and can be undone.
+
+Built on 2026-12-02 for what exists (pieces and the player's crosses): undo with no
+limit, a stroke of crosses as one step, the cross a placement took coming back with
+its undo, Start again undoable; no redo (`CaseSession.undo`, APP-GAM-005).
 
 ## What notes are not
 

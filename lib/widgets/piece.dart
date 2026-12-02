@@ -40,6 +40,9 @@ const Color letterBlack = Color(0xFF1A1A1A);
 /// outline of green or red hugging its shape, white outside that so that
 /// it shows on a lawn ("Outline hugging the face", the owner's choice of
 /// 2026-12-01); the silent piece keeps its gold inside the green or red.
+/// A thing to find is the exception (owner, 2026-12-02): no white and no
+/// gold round it, nothing while it waits and only the thin green or red
+/// once placed.
 ///
 /// A piece on a wrong square has a badge at its lower right, a cross, so
 /// that "wrong" is said by a shape as well as by red (APP-ACC-001). A
@@ -156,15 +159,24 @@ void _paintBody(
   // The bands of the edge, from the outside in: (colour, reach in pixels).
   // Thin: the owner asked for "a thin green outline".
   final w = (radius * 0.07).clamp(1.5, 2.5);
+  // A thing to find (a necklace, a wallet, a ball of wool) has no white
+  // and no gold round it, and no edge at all while it waits: grown round
+  // a shape full of gaps (the pearls of a necklace) they filled the gaps
+  // with a blotchy ground (owner, 2026-12-02, problem 35: "background
+  // looks nasty"). Placed, it keeps the thin green or red that says right
+  // or wrong (APP-GAM-015). A head keeps its white: without it a thin
+  // green edge was lost on a lawn (2026-12-01; APP-UX-014).
   final bands = <(Color, double)>[
-    if (told != null) ...<(Color, double)>[
+    if (piece.thing) ...<(Color, double)>[
+      if (told != null) (told, w),
+    ] else if (told != null) ...<(Color, double)>[
       (const Color(0xF2FFFFFF), w * (piece.silent ? 3.0 : 2.0)),
       (told, w * (piece.silent ? 2.0 : 1.0)),
       if (piece.silent) (silentGold, w),
     ] else if (piece.silent) ...<(Color, double)>[
       (const Color(0xDD000000), w * 1.5),
       (silentGold, w),
-    ] else if (!piece.distinct && !piece.thing)
+    ] else if (!piece.distinct)
       (colour, w * 1.2),
   ];
   for (final (Color c, double reach) in bands) {

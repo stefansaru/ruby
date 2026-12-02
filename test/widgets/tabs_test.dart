@@ -1,5 +1,7 @@
 // The tabs that carry the names of the areas, and the row numbers between
 // two grids (owner, 2026-12-02; APP-UX-008, APP-UX-010).
+import 'dart:math' as math;
+
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:ruby/engine/case_text.dart';
@@ -118,10 +120,106 @@ void main() {
     ];
     expect(lines, hasLength(2));
     expect(lines.first, greaterThan(lastTab));
-    // The Garden's tab reaches its tree (row 1, column 5); the Hall's
-    // lies over nothing: full ink.
-    expect(tabs.map((Color x) => x.toARGB32()), contains(boardInk.toARGB32()));
-    expect(tabs.map((Color x) => x.a), contains(closeTo(tabSeeThrough, 0.01)));
+    // Every tab is see-through, over an object (the Garden's reaches its
+    // tree) or over a bare floor (the Hall's) alike (owner, 2026-12-02:
+    // "all the area tags shown on the grid should be semi-transparent").
+    expect(tabs, hasLength(c.areas.length));
+    for (final tab in tabs) {
+      expect(tab.a, closeTo(tabSeeThrough, 0.01));
+      expect(
+        tab.withValues(alpha: 1).toARGB32(),
+        boardInk.withValues(alpha: 1).toARGB32(),
+      );
+    }
+  });
+
+  testWidgets('APP-UX-008 a grid for a printed page can ask for solid tabs, '
+      'apart from its faces', (tester) async {
+    final c = board(<String>[
+      'clue A is in K',
+      'clue B is in G',
+      'solution A=1:1:1 B=1:2:4 C=1:4:5 D=1:3:2 E=1:5:3',
+    ]);
+    List<Color> tabs({required bool solid, bool paper = false}) => <Color>[
+      for (final (method, args) in _calls(
+        tester,
+        find.byKey(ValueKey<String>('grid-$solid-$paper')),
+      ))
+        if (method == #drawPath) (args[1] as Paint).color,
+    ];
+    for (final (bool solid, bool paper) in <(bool, bool)>[
+      (true, false),
+      (false, true),
+    ]) {
+      await tester.pumpWidget(
+        MaterialApp(
+          home: SizedBox(
+            width: 360,
+            height: 360,
+            child: Align(
+              alignment: Alignment.topLeft,
+              child: CaseGrid(
+                key: ValueKey<String>('grid-$solid-$paper'),
+                session: CaseSession(c),
+                gridIndex: 0,
+                onTapCell: (_) {},
+                solidTabs: solid,
+                onPaper: paper,
+              ),
+            ),
+          ),
+        ),
+      );
+      final colours = tabs(solid: solid, paper: paper);
+      expect(colours, isNotEmpty);
+      for (final tab in colours) {
+        // Solid only when asked: a page drawn with the screen's faces
+        // (not onPaper) can have them, and onPaper alone does not.
+        expect(
+          tab.a,
+          solid ? closeTo(boardInk.a, 0.01) : closeTo(tabSeeThrough, 0.01),
+        );
+      }
+    }
+  });
+
+  test('APP-UX-008 a see-through tab keeps its name readable: white '
+      'edged all round in the ink of the walls, on every floor', () {
+    // White on the ink of the walls: far more than 7 to 1, so every
+    // stroke has a dark side whatever shows through the tab.
+    double contrast(Color a, Color b) {
+      final x = a.computeLuminance();
+      final y = b.computeLuminance();
+      return (math.max(x, y) + 0.05) / (math.min(x, y) + 0.05);
+    }
+
+    expect(contrast(Colors.white, boardInk), greaterThan(7));
+    // The edge goes round the letter: eight ways, none further than a
+    // pixel (it is an edge, not a shadow that moves the name).
+    final ways = <Offset>{for (final s in tabNameEdge) s.offset};
+    expect(ways, hasLength(8));
+    for (final s in tabNameEdge) {
+      expect(s.color.toARGB32(), boardInk.toARGB32());
+      expect(s.offset.distance, inInclusiveRange(0.5, 1.0));
+      expect(s.blurRadius, 0);
+    }
+    expect(ways.map((Offset o) => o.dx.sign).toSet(), <double>{-1, 0, 1});
+    expect(ways.map((Offset o) => o.dy.sign).toSet(), <double>{-1, 0, 1});
+    // On the lightest and the darkest floor of the placeholder colours the
+    // tab lies over, white stays apart from what shows through by 1.5 to 1
+    // at the least, and the edge does the rest.
+    for (var a = 0; a < 8; a++) {
+      final floor = areaColor(a);
+      final under = Color.alphaBlend(
+        boardInk.withValues(alpha: tabSeeThrough),
+        floor,
+      );
+      expect(contrast(Colors.white, under), greaterThan(1.5), reason: '$a');
+      expect(
+        contrast(boardInk, under),
+        lessThan(contrast(Colors.white, boardInk)),
+      );
+    }
   });
 
   testWidgets('APP-UX-010 a window on the outer wall stays out of the margin '

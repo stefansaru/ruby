@@ -53,6 +53,9 @@ abstract final class UiArt {
   static const String restart = 'icon_restart';
   static const String soundOff = 'icon_sound_off';
   static const String soundOn = 'icon_sound_on';
+
+  /// Not drawn yet (2026-12-02): `PixelUndo` stands in.
+  static const String undo = 'icon_undo';
   static const String zoomReset = 'icon_zoom_reset';
 
   /// The nine-slice panels; their insets are in `panels.json`.
@@ -525,8 +528,19 @@ class PixelAppBar extends StatelessWidget implements PreferredSizeWidget {
     this.actions,
     this.bottom,
     this.look,
+    this.leading,
+    this.leadingWidth,
+    this.titleSpacing,
     super.key,
   });
+
+  /// What stands at the left of the bar in place of the back arrow alone
+  /// (the case bar: back, then Start again), and how wide it is.
+  final Widget? leading;
+  final double? leadingWidth;
+
+  /// The room on each side of the title (null: Flutter's).
+  final double? titleSpacing;
 
   final Widget? title;
   final List<Widget>? actions;
@@ -549,6 +563,9 @@ class PixelAppBar extends StatelessWidget implements PreferredSizeWidget {
       final band = _band;
       if (panel == null) {
         return AppBar(
+          leading: leading,
+          leadingWidth: leadingWidth,
+          titleSpacing: titleSpacing,
           title: title,
           actions: actions,
           bottom: bottom,
@@ -558,6 +575,9 @@ class PixelAppBar extends StatelessWidget implements PreferredSizeWidget {
       final (image, insets) = panel;
       final bar = AppBar(
         primary: band <= 0,
+        leading: leading,
+        leadingWidth: leadingWidth,
+        titleSpacing: titleSpacing,
         title: title,
         actions: actions,
         bottom: bottom,

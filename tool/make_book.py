@@ -5,10 +5,10 @@ Input: output/book/, written by
     RUBY_BOOK=output/book flutter test test/book/book_test.dart
 
 Output: output/<yyyymmdd_hhmmss>/ with
-    kdp_docx/  kdp_pdf/     paperback interiors, mirrored margins, no bleed
-    etsy_docx/ etsy_pdf/    downloads to print at home, even margins
+    kdp_docx/  kdp_pdf/     paperback interiors, A4, mirrored margins, no bleed
+    etsy_docx/ etsy_pdf/    downloads to print at home, A4 and US Letter
     etsy_promo_docx/ etsy_promo_pdf/   square pages for the shop listing
-each book in A4 and in US Letter. The PDFs are exported from the DOCX files
+The PDFs are exported from the DOCX files
 by Word itself, so the two always show the same pages.
 
     py -3 tool/make_book.py [--books detective,cat,christmas] [--sample N]
@@ -65,6 +65,7 @@ WORD_GAP = 0.16
 BOOKS = {
     'detective': {
         'title': 'Detective Sudoku',
+        'mode': 'Detective',
         'sub': 'Murder mystery logic puzzles',
         'who': 'suspects',
         'line': 'Everyone says where they were. One of them was alone with '
@@ -75,6 +76,7 @@ BOOKS = {
     },
     'cat': {
         'title': 'Detective Sudoku',
+        'mode': 'Cat',
         'sub': 'Cats and mouse logic puzzles',
         'who': 'cats',
         'line': 'Every cat says where it was. One of them found the mouse.',
@@ -84,6 +86,7 @@ BOOKS = {
     },
     'christmas': {
         'title': 'Detective Sudoku',
+        'mode': 'Christmas',
         'sub': 'Christmas logic puzzles',
         'who': 'suspects',
         'line': 'Something is lost on Christmas Eve. Everyone says where '
@@ -106,16 +109,57 @@ TIPS = [
     'Someone who was alone is never in the area you are looking for.',
 ]
 
-SIZES = {'a4': (8.27, 11.69), 'letter': (8.5, 11.0)}
+SIZES = {'a4': (21 / 2.54, 29.7 / 2.54), 'letter': (8.5, 11.0)}
 
-# target: margins in inches (inside, outside, top, bottom), picture widths
-# in pixels (map, solved map, glossary picture), JPEG quality.
+# The running head of every page after the title: the name, the story, and
+# on a chapter's and a case's pages the place (owner, 2026-12-02: "Ruby
+# Detective Sudoku · <mode name> · <place name>"). Proposed copy; the name
+# is the working title and changes with it (TODO 49).
+BRAND = 'Ruby Detective Sudoku'
+
+CM = 1 / 2.54
+
+# How much a portrait's tile is enlarged on a card (`Pictures.avatar`).
+PORTRAIT_ZOOM = 1.22
+
+# target: margins in inches (inside, outside, top, bottom), the page sizes
+# it is made in, picture widths in pixels (map, solved map, glossary
+# picture, practice grid, portrait on a card), JPEG quality. Etsy's
+# practice grid and portrait are smaller (2026-12-02): with the practice
+# grids at KDP's share the downloads came to 20.0 to 20.8 MB, over Etsy's
+# 20 MB a file; at 480 pixels a practice grid of 3 inches still has the
+# 160 dots an inch of Etsy's maps.
+#
+# KDP: the paperback is A4 only, with mirror margins of 2.4 cm inside, 1.7
+# outside, 1.5 top and 1.8 bottom (owner, 2026-12-02, after advice). No
+# bleed: the pages are white and nothing is printed to their edge, so the
+# page is 21 x 29.7 cm as it is (with bleed it would be 21.32 x 30.33).
 TARGETS = {
-    'kdp': {'margins': (0.8, 0.55, 0.6, 0.7), 'mirror': True,
-            'px': (2200, 700, 640), 'q': 92},
+    'kdp': {'margins': (2.4 * CM, 1.7 * CM, 1.5 * CM, 1.8 * CM),
+            'mirror': True, 'sizes': ('a4',),
+            'px': (2200, 700, 640, 1210, 480), 'q': 92},
     'etsy': {'margins': (0.6, 0.6, 0.55, 0.65), 'mirror': False,
-             'px': (1150, 420, 420), 'q': 80},
+             'sizes': ('a4', 'letter'),
+             'px': (1150, 420, 420, 480, 300), 'q': 80},
 }
+
+# The practice grid on the first page of a case (owner, 2026-12-02: "a
+# smaller grid, grayed out for trying out ideas without messing the big
+# design"): the case's own map in light grey, as wide as the page leaves
+# room for between these two, in inches. The smallest is wider for a
+# larger grid, so that a square still takes a pencilled letter (about
+# 6.5 mm at 9x9). 0.34 a column at first: the 9x9 cases then set their
+# cards at the smallest size to give the grid a whole card's width
+# (looked at, 2026-12-02); 0.3 lets their statements stay larger.
+PRACTICE_MAX = 3.4
+
+
+def practice_min(cols):
+    return max(2.4, 0.3 * cols)
+
+
+# Proposed copy (owner to approve).
+PRACTICE_LABEL = 'Try ideas here'
 
 
 # ----------------------------------------------------------------- pictures
@@ -136,7 +180,9 @@ class Pictures:
             image.convert('RGB').save(path, quality=self.target['q'],
                                       optimize=True)
         else:
-            image.save(path, optimize=True)
+            # Not optimised: it took half the time of a book (2026-12-02),
+            # and the file is only read back into the DOCX.
+            image.save(path, compress_level=3)
         return path
 
     @staticmethod
@@ -158,35 +204,69 @@ class Pictures:
             self.made[key] = self._save(image, rel[:-4].replace('/', '_'))
         return self.made[key]
 
+    def practice(self, rel):
+        """The practice grid of a case: its map in light grey (owner,
+        2026-12-02). Walls, area names and numbers stay a mid grey that
+        reads; floors and objects go pale, so that a pencil shows on them
+        and nobody takes it for the map to answer on."""
+        key = (rel, 'practice')
+        if key not in self.made:
+            width = self.target['px'][3]
+            image = self._flat(os.path.join(SRC, rel)).convert('L')
+            if image.width > width:
+                image = image.resize(
+                    (width, round(image.height * width / image.width)),
+                    Image.LANCZOS)
+            # 0 (a wall) becomes 120, 255 stays white.
+            image = image.point(lambda v: round(255 - (255 - v) * 0.53))
+            self.made[key] = self._save(
+                image, rel[:-4].replace('/', '_') + '_practice')
+        return self.made[key]
+
     def avatar(self, person):
         """The picture on a person's card: what the game shows for them
         (their head with their looks, drawn by the game's own painter in
-        test/book/book_test.dart), and at its lower right the letter the
-        reader writes on the map, on a disc of the person's colour as the
-        solved maps show it. A thing to find has no letter; whoever has no
-        drawing is already a lettered disc."""
+        test/book/book_test.dart) with no circle round it, as big as the
+        circle was (owner, 2026-12-02), and at its lower right the letter
+        the reader writes on the map, on a disc of the person's colour as
+        the solved maps show it. A thing to find has no letter and no gold
+        ring; whoever has no drawing is already a lettered disc."""
         key = ('avatar', person['face'], person['letter'], person['colour'],
                person['hasLetter'], person['lettered'])
         if key in self.made:
             return self.made[key]
-        size = 480
+        size = self.target['px'][4]
         face = Image.open(os.path.join(SRC, person['face'])).convert('RGBA')
         image = Image.new('RGBA', (size, size), (255, 255, 255, 0))
-        if person['lettered'] or not person['hasLetter']:
+        if person['lettered']:
             face = face.resize((size, size), Image.LANCZOS)
             image.alpha_composite(face)
         else:
-            # The head a little smaller, so the letter has a corner.
-            side = round(size * 0.88)
-            face = face.resize((side, side), Image.LANCZOS)
-            image.alpha_composite(face)
+            # A head is drawn on about three fifths of its tile: the tile
+            # is enlarged by PORTRAIT_ZOOM round the middle of the drawing,
+            # so that a bare head comes out about as wide as the circle it
+            # stood in until 2026-12-02, and a head whose hat or scarf
+            # would leave the picture is enlarged only as far as it fits.
+            box = face.getchannel('A').point(
+                lambda v: 255 if v > 24 else 0).getbbox() or (
+                0, 0, face.width, face.height)
+            bw, bh = box[2] - box[0], box[3] - box[1]
+            zoom = min(PORTRAIT_ZOOM, face.width / bw, face.height / bh)
+            zoom *= size / face.width
+            face = face.crop(box).resize(
+                (round(bw * zoom), round(bh * zoom)), Image.LANCZOS)
+            image.alpha_composite(face, ((size - face.width) // 2,
+                                         (size - face.height) // 2))
+        if not person['lettered'] and person['hasLetter']:
+            # The letter at the lower right corner, where a round head
+            # leaves the most room.
             colour = tuple(int(person['colour'][i:i + 2], 16)
                            for i in (1, 3, 5))
-            r = size * 0.19
+            r = size * 0.16
             x = y = size - r - 2
             draw = ImageDraw.Draw(image)
             draw.ellipse((x - r, y - r, x + r, y + r), fill=colour + (255,),
-                         outline='white', width=8)
+                         outline='white', width=round(size / 60))
             bold = ImageFont.truetype(DISC_FILE, round(r * 1.25))
             draw.text((x, y), person['letter'], fill='white', font=bold,
                       anchor='mm')
@@ -550,6 +630,8 @@ class Book:
         field(footer, 'PAGE', '1', size=9, colour='666666')
         self.number = {case['id']: i + 1 for i, case in enumerate(self.cases)}
         self.first = True
+        # Cases whose practice grid is narrower than `practice_min`.
+        self.cramped = []
 
     def of_chapter(self, index):
         """The cases of chapter [index] (from 0). By the chapter's number
@@ -584,11 +666,19 @@ class Book:
             bookmark(p, anchor)
         return p
 
-    def brand(self):
+    def brand(self, place=None):
+        """The running head: "Ruby Detective Sudoku · Cat · Train",
+        the place only on the pages of a chapter and its cases (owner,
+        2026-12-02)."""
+        parts = [BRAND, self.words['mode']] + ([place] if place else [])
         p = self.doc.add_paragraph()
         tight(p, after=2)
-        run(p, self.words['title'].upper(), 8, bold=True, colour='999999')
+        run(p, '  ·  '.join(parts).upper(), 8, bold=True,
+            colour='999999')
         return p
+
+    def place_of(self, case):
+        return self.data['chapters'][case['chapter'] - 1]['name']
 
     def new_page(self):
         if self.first:
@@ -752,7 +842,7 @@ class Book:
     def chapter_spread(self, index, chapter, cases):
         doc = self.doc
         self.new_page()
-        self.brand()
+        self.brand(chapter['name'])
         for _ in range(4):
             tight(doc.add_paragraph())
         p = doc.add_paragraph()
@@ -786,7 +876,7 @@ class Book:
 
         # The facing page: what the maps of this place show.
         self.new_page()
-        self.brand()
+        self.brand(chapter['name'])
         self.heading('What you will see on the map', 18, after=10)
         for on, title, note in (
                 (True, 'You can be on these',
@@ -854,11 +944,12 @@ class Book:
         return [[{'t': 'Rule: ' + r, 'b': False, 'term': None}]
                 for r in case['rules']] + case['general']
 
-    def left_height(self, case, size, face=None):
+    def left_height(self, case, size, face=None, last=0.0):
         """Inches the left page of a case takes with its cards at `size`,
-        estimated from the faces' own measures (`count_lines`). It decides
-        the size, and `check_pdf` checks the result: a case that ran over
-        would push its map onto a left page."""
+        estimated from the faces' own measures (`count_lines`), the last
+        row of cards at least `last` high. It decides the size, and
+        `check_pdf` checks the result: a case that ran over would push its
+        map onto a left page."""
         pt = 1 / 72
         h = 8 * TEXT_FACTOR * BOLD_RATIO * BOLD_LINE * pt + 2 * pt   # brand
         h += 20 * TEXT_FACTOR * BOLD_RATIO * BOLD_LINE * pt + 2 * pt  # title
@@ -886,23 +977,58 @@ class Book:
                 t += lines * points * TEXT_LINE * 1.05 * pt + 2 * pt
             heights.append(max(t, face + 0.03) + 2 * pad / 1440 + 2 * pt)
         for i in range(0, len(heights), 2):
-            h += max(heights[i:i + 2]) + 100 / 1440
+            row = heights[i:i + 2] + ([last] if i + 2 >= len(heights) else [])
+            h += max(row) + 100 / 1440
         return h
 
-    def card_size(self, case):
-        """The largest size whose page fits, with a tenth of the page kept
-        free for what the estimate does not see."""
+    # The line over the practice grid and the space round it, in inches.
+    PRACTICE_HEAD = 0.45
+    # The practice grid in the empty place beside the last card is this
+    # much narrower than a card.
+    PRACTICE_INSET = 0.2
+
+    def card_layout(self, case):
+        """The size of the cards, the width of the practice grid and where
+        it goes: beside the last card when the cards are odd in number (a
+        case of 5, 7 or 9 people: the place is empty anyway, and the last
+        card is the short one of the silent piece), else under the cards.
+        The largest size whose cards leave room for a practice grid at
+        least `practice_min` wide (or as wide as the place beside the last
+        card), with a tenth of the page kept free for what the estimate
+        does not see; the grid then takes the room left, up to
+        PRACTICE_MAX. When no size leaves that room, the smallest size and
+        what room there is, and `self.cramped` names the case."""
+        with Image.open(os.path.join(SRC, case['maps'][0])) as image:
+            ratio = image.height / image.width
+        beside = len(case['people']) % 2 == 1
+        widest = PRACTICE_MAX
+        if beside:
+            widest = min(widest, (self.w - 0.12) / 2 - self.PRACTICE_INSET)
+        least = min(practice_min(case['cols']), widest)
+        room = self.h * 0.9
+        rest = 0
         for size in self.CARD_SIZES:
-            if self.left_height(case, size) <= self.h * 0.9:
-                return size
-        return self.CARD_SIZES[-1]
+            if beside:
+                # The pages without the last row, then what that row may
+                # take: its height is the grid's or the last card's.
+                big = 1000.0
+                without = self.left_height(case, size, last=big) - big
+                rest = (room - without - self.PRACTICE_HEAD) / ratio
+            else:
+                rest = (room - self.left_height(case, size)
+                        - self.PRACTICE_HEAD) / ratio
+            if rest >= least:
+                return size, min(widest, rest), beside
+        self.cramped.append(case['id'])
+        return self.CARD_SIZES[-1], max(min(widest, rest), 1.5), beside
 
     def case_spread(self, case):
         doc = self.doc
         n = self.number[case['id']]
+        place = self.place_of(case)
         # Left page: who says what.
         self.new_page()
-        self.brand()
+        self.brand(place)
         p = self.heading('%d   %s' % (n, case['title']), 20,
                          anchor='case_%d' % n, after=2)
         p = doc.add_paragraph()
@@ -934,12 +1060,23 @@ class Book:
         rows = (len(people) + cols - 1) // cols
         # The largest size the page holds (2026-12-01; until then the size
         # went by the number of people only, and nine people were set at
-        # 12.5 points with a third of the page empty).
-        size = self.card_size(case)
+        # 12.5 points with a third of the page empty), less the room of the
+        # practice grid (2026-12-02).
+        size, practice, beside = self.card_layout(case)
         face = self.card_face(size)
         table = plain_table(doc, rows, 3, [card, gap, card])
         for i, person in enumerate(people):
             cell = table.rows[i // cols].cells[(i % cols) * 2]
+            outer = None
+            if beside and i == len(people) - 1:
+                # The row is as tall as the practice grid beside it: the
+                # card is a table of its own inside the cell, so that it
+                # stays as tall as its words and does not stretch.
+                outer = cell
+                cell_margins(outer, 0, 0, 0, 0)
+                nest = plain_table(outer, 1, 1, [card])
+                outer._tc.remove(outer.paragraphs[0]._p)
+                cell = nest.rows[0].cells[0]
             fill = 'EEEEEE' if person['victim'] else tint(person['colour'], 0.16)
             edge = '999999' if person['victim'] else tint(person['colour'], 0.6)
             shade(cell, fill)
@@ -971,11 +1108,37 @@ class Book:
             # it a point high. (Until 2026-12-01 a second one was added and
             # both took a line: 0.3 inches under every row of cards.)
             hairline(cell.paragraphs[-1])
+            if outer is not None:
+                hairline(outer.paragraphs[-1])
         self._row_gaps(table)
+
+        # The practice grid (owner, 2026-12-02): the map in light grey, to
+        # try ideas on without marking the map itself. Beside the last
+        # card or under the cards (`card_layout`).
+        if beside:
+            cell = table.rows[-1].cells[2]
+            cell.vertical_alignment = WD_CELL_VERTICAL_ALIGNMENT.TOP
+            cell_margins(cell, 40, 0, 0, 0)
+            p = clear(cell)
+            tight(p, after=4)
+            p.alignment = WD_ALIGN_PARAGRAPH.CENTER
+            run(p, PRACTICE_LABEL, 11, bold=True, colour='777777')
+            p = cell.add_paragraph()
+            p.alignment = WD_ALIGN_PARAGRAPH.CENTER
+            tight(p)
+        else:
+            p = doc.add_paragraph()
+            p.alignment = WD_ALIGN_PARAGRAPH.CENTER
+            tight(p, before=10, after=4)
+            run(p, PRACTICE_LABEL, 11, bold=True, colour='777777')
+            p = doc.add_paragraph()
+            p.alignment = WD_ALIGN_PARAGRAPH.CENTER
+            tight(p)
+        picture(p, self.pictures.practice(case['maps'][0]), practice)
 
         # Right page: the map.
         self.new_page()
-        self.brand()
+        self.brand(place)
         p = doc.add_paragraph()
         tight(p, after=6)
         run(p, '%d   %s' % (n, case['title']), 13, bold=True,
@@ -1152,7 +1315,9 @@ def pdf_fonts(pdf):
 
 
 def check_pdf(pdf, book):
-    """Every case must open on a left (even) page with its map facing it."""
+    """Every case must open on a left (even) page with its map facing it,
+    and that page must hold the practice grid (its label: a grid pushed
+    onto the next page would push the map with it)."""
     import fitz
     doc = fitz.open(pdf)
     texts = [page.get_text() for page in doc]
@@ -1166,6 +1331,8 @@ def check_pdf(pdf, book):
               and ' %s' % book.words['who'] in t]
         if len(at) != 1 or (at[0] + 1) % 2 == 1:
             wrong.append('%s on page %s' % (head, [a + 1 for a in at]))
+        elif PRACTICE_LABEL not in ' '.join(texts[at[0]].split()):
+            wrong.append('%s: no practice grid on page %d' % (head, at[0] + 1))
     return len(doc), wrong
 
 
@@ -1351,6 +1518,9 @@ def main():
             flush=True)
         for target in ('kdp', 'etsy'):
             for size in args.sizes.split(','):
+                # The paperback is A4 only (owner, 2026-12-02).
+                if size not in TARGETS[target]['sizes']:
+                    continue
                 book = Book(name, size, target, work, args.sample)
                 base = '%s_en_%s' % (name, size)
                 docx = os.path.join(out, target + '_docx', base + '.docx')
@@ -1359,6 +1529,9 @@ def main():
                 pairs.append((docx, pdf))
                 built.append((book, target, size, docx, pdf))
                 print('docx', target, base, flush=True)
+                if book.cramped:
+                    print('  practice grid narrower than practice_min: %s'
+                          % ', '.join(book.cramped), flush=True)
     if args.no_pdf:
         return 0
     with GameFonts():

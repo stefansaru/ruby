@@ -12,6 +12,7 @@ library;
 import 'atoms.dart';
 import 'clue.dart';
 import 'hint_support.dart';
+import 'lang/marks.dart' show stripLinks;
 import 'logic_solver.dart';
 import 'model.dart';
 import 'session.dart';
@@ -44,7 +45,7 @@ enum WalkCause {
 /// grid lights with it.
 class WalkStep {
   const WalkStep({
-    required this.text,
+    required String text,
     required this.cause,
     this.before = const <int>{},
     this.removed = const <int>{},
@@ -57,11 +58,11 @@ class WalkStep {
     this.areas = const <int>{},
     this.spot,
     this.technique,
-  });
+  }) : marked = text;
 
   /// This step with [spot] ringed.
   WalkStep withSpot(int? spot) => WalkStep(
-    text: text,
+    text: marked,
     cause: cause,
     before: before,
     removed: removed,
@@ -76,8 +77,13 @@ class WalkStep {
     technique: technique,
   );
 
-  /// The sentence, with `**bold**` marks.
-  final String text;
+  /// The sentence, with `**bold**` marks and its links to the glossary
+  /// (`[[area|area]]`, marks.dart): what the hint bar shows, cut by
+  /// `spansOf` (owner, 2026-12-02: "area" in a hint opens its card).
+  final String marked;
+
+  /// The sentence, with `**bold**` marks only.
+  String get text => stripLinks(marked);
   final WalkCause cause;
 
   /// The squares still possible for the person before this step.
@@ -389,8 +395,8 @@ class _Walk {
     // In a liar case everything rests on which statement is false.
     if (lie != null) {
       _add(
-        '${describeStep(c, LogicStep(Technique.liarSplit), mode: mode)} '
-        '${describeStep(
+        '${markedStep(c, LogicStep(Technique.liarSplit), mode: mode)} '
+        '${markedStep(
           c,
           LogicStep(Technique.clue, clue: lie),
           mode: mode,
@@ -434,7 +440,7 @@ class _Walk {
               i,
         ];
         final said = _add(
-          describeStep(
+          markedStep(
             c,
             LogicStep(Technique.clue, person: p, clue: a.clue),
             mode: mode,
@@ -629,7 +635,7 @@ class _Walk {
       // (the victim, or someone who was alone), as shown.
       final mine = person == null ? null : seen[person];
       _add(
-        describeStep(c, told_, mode: mode, lie: lie),
+        markedStep(c, told_, mode: mode, lie: lie),
         WalkCause.solver,
         <int>{
           for (final (q, x) in pairs)
@@ -754,7 +760,7 @@ List<WalkStep> _oncePerSentence(List<WalkStep> steps) {
     s.gone.forEach((int q, Set<int> xs) => (gone[q] ??= <int>{}).addAll(xs));
     out.add(
       WalkStep(
-        text: a.text,
+        text: a.marked,
         cause: a.cause,
         before: a.before,
         removed: <int>{...a.removed, ...s.removed},

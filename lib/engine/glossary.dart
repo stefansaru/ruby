@@ -71,6 +71,44 @@ K.. K.. K.. K..''';
 
 const List<Term> glossary = <Term>[
   Term('rowcol', scene: '$_oneArea\n$_people2\nclue A is col 3'),
+  // The board itself and its rooms (owner, 2026-12-02): every "grid" and
+  // "area" a sentence says opens one of these two. The grid's picture: one
+  // of the {ones} per row and column, so Ben's row and column are out.
+  Term(
+    'grid',
+    scene:
+        '''
+area K Kitchen
+area G Garden
+grid Home 4 4
+K.. K.. G.. G..
+K.. K.. G.. G..
+K.. K.. G.. G..
+K.. K.. G.. G..
+$_people3
+clue A is border''',
+    places: 'B=B2',
+    no: <String>['B1', 'D2'],
+  ),
+  // The area's picture: three rooms of odd shapes; nobody else may share
+  // the speaker's, however far its walls reach.
+  Term(
+    'area',
+    scene:
+        '''
+area K Kitchen
+area G Garden
+area H Hall
+grid Home 4 4
+K.. K.. K.. G..
+K.. H.. H.. G..
+K.. H.. G.. G..
+H.. H.. G.. G..
+$_people3
+clue A others any 0''',
+    places: 'B=A1 V=D4',
+    no: <String>['C3'],
+  ),
   Term(
     'in',
     scene:
@@ -326,7 +364,7 @@ clue A only on c''',
     places: 'B=C3 V=D4',
   ),
   Term(
-    'grid',
+    'twogrids',
     scene:
         '''
 area K Kitchen
@@ -459,8 +497,10 @@ class TermPicture {
 }
 
 /// The ids of the terms the sentence of [clue] uses, in reading order of
-/// importance.
-List<String> termsOfClue(Clue clue) {
+/// importance. [c] is the case the sentence is said in: with two grids a
+/// row or a column is named with "her grid" (null: one grid).
+List<String> termsOfClue(Clue clue, [CaseDef? c]) {
+  final two = c != null && c.grids.length > 1;
   final out = <String>[];
   void add(String id) {
     if (!out.contains(id)) out.add(id);
@@ -480,14 +520,19 @@ List<String> termsOfClue(Clue clue) {
         add('front');
       case InRow() || InCol():
         add('rowcol');
+        // "in row 2 of her grid": with two grids a line is the speaker's.
+        if (two) add('twogrids');
       case InGrid():
-        add('grid');
+        add('twogrids');
       case OnBorder():
         add('edge');
+        add('grid');
       case GridCorner():
         add('corner');
+        add('grid');
       case AreaCorner():
         add('areacorner');
+        add('area');
       case Sees():
         add('see');
       case LineHas():
@@ -514,18 +559,22 @@ List<String> termsOfClue(Clue clue) {
           case RelKind.sameArea || RelKind.notSameArea:
             add('samearea');
           case RelKind.sameGrid:
-            add('grid');
+            add('twogrids');
           case RelKind.samePosition:
             add('position');
+            add('twogrids');
           case RelKind.distance:
             add('steps');
         }
       case Alone():
         add('alone');
+        add('area');
       case AloneWith():
         add('alonewith');
+        add('area');
       case Others():
         add('others');
+        add('area');
       case OnlyOne(test: final CellTest t):
         add('only');
         test(t);
@@ -598,7 +647,8 @@ Set<int> objectsOfClue(Clue clue) {
 String objectLinkOf(ObjectKind kind) =>
     '$objectLink${kind.canOccupy ? 'sit' : 'block'}:${kind.name}';
 
-/// A sentence with `**` marks and no links, cut into pieces.
+/// A sentence with `**` marks, and the links it carries if any, cut into
+/// pieces.
 List<ClueSpan> plainSpans(String sentence) => spansOf(sentence);
 
 /// The pieces of the sentence of [clue] in case [c], its glossary words
@@ -609,3 +659,8 @@ List<ClueSpan> linkedClue(
   Mode mode = Mode.detective,
   Find? about,
 ]) => spansOf(words.clue(c, clue, mode, about));
+
+/// The line on the card of the silent piece, cut into pieces, its words
+/// linked: "Exactly one person is in its **area**." (owner, 2026-12-02).
+List<ClueSpan> linkedVictim(CaseDef c, [Mode mode = Mode.detective]) =>
+    spansOf(words.victimLine(c, mode));

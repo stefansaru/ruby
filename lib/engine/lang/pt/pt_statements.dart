@@ -195,7 +195,9 @@ mixin PtStatements on WordingBase, PtNames, PtCommon {
     final conseguia = plural ? 'conseguiam' : 'conseguia';
     final nao = neg ? '**não** ' : '';
     // With two grids a row or column number means the speaker's own grid.
-    final ofGrid = c.grids.length > 1 ? ' ${seu('da', grade, d)}' : '';
+    final ofGrid = c.grids.length > 1
+        ? ' ${seu('da', term('twogrids', grade), d)}'
+        : '';
     switch (t) {
       case Not(:final CellTest inner):
         return phrase(c, inner, d, neg: !neg, plural: plural);
@@ -231,16 +233,18 @@ mixin PtStatements on WordingBase, PtNames, PtCommon {
         return '$nao$estava na **${term('rowcol', 'coluna ${col + 1}')}**'
             '$ofGrid';
       case InGrid(:final grid):
-        return '$nao$estava na ${term('grid', grade)} '
+        return '$nao$estava na ${term('twogrids', grade)} '
             '**${gridName(c, grid)}**';
       case OnBorder():
-        return '$nao$estava na **${term('edge', 'borda')}** da $grade';
+        return '$nao$estava na **${term('edge', 'borda')}** da '
+            '${term('grid', grade)}';
       case GridCorner():
         return '$nao$estava ${neg ? 'em nenhum' : emUm(_canto)} '
-            '**${term('corner', 'canto')}** da $grade';
+            '**${term('corner', 'canto')}** da ${term('grid', grade)}';
       case AreaCorner():
         return '$nao$estava ${neg ? 'em nenhum' : emUm(_canto)} '
-            '**${term('areacorner', 'canto')}** ${seu('da', 'área', d)}';
+            '**${term('areacorner', 'canto')}** '
+            "${seu('da', term('area', 'área'), d)}";
       case Sees(:final int kind):
         return '$nao$conseguia **${term('see', 'ver')}** '
             '${umObjeto(c, kind, denied: neg)}';
@@ -298,7 +302,8 @@ mixin PtStatements on WordingBase, PtNames, PtCommon {
     final dele = male ? 'dele' : 'dela';
     final dono = male ? Dono.ele : Dono.ela;
     final sozinho = male ? 'sozinho' : 'sozinha';
-    final naArea = seu('na', 'área', dono);
+    // "na área dela": the word opens the card of an area (2026-12-02).
+    final naArea = seu('na', term('area', 'área'), dono);
     String linhas(int n) => n == 1 ? '1 linha' : '$n linhas';
     String colunas(int n) => n == 1 ? '1 coluna' : '$n colunas';
     switch (clue) {
@@ -348,12 +353,12 @@ mixin PtStatements on WordingBase, PtNames, PtCommon {
             return '$ele **não** estava na '
                 '${term('samearea', 'mesma área')} ${que(other)}.';
           case RelKind.sameGrid:
-            return '$ele estava na **${term('grid', 'mesma $grade')}** '
+            return '$ele estava na **${term('twogrids', 'mesma $grade')}** '
                 '${que(other)}.';
           case RelKind.samePosition:
             return '$ele estava na '
                 '**${term('position', 'mesma posição')}** ${que(other)}, '
-                '$emOutra $grade.';
+                "$emOutra ${term('twogrids', grade)}.";
           case RelKind.distance:
             final steps = a == 1 ? '1 passo' : '$a passos';
             return '$ele estava a exatamente '

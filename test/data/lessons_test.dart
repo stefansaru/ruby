@@ -2,6 +2,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:ruby/engine/case_text.dart';
 import 'package:ruby/engine/exact_solver.dart';
 import 'package:ruby/engine/lesson.dart';
+import 'package:ruby/engine/logic_solver.dart';
 import 'package:ruby/engine/model.dart';
 import 'package:ruby/engine/wording.dart';
 import 'package:ruby/lessons/lessons.dart';
@@ -10,10 +11,70 @@ import 'package:ruby/lessons/telling.dart';
 void main() {
   test('APP-GAM-008 every lesson is sound: one solution, solved by logic, and its steps '
       'fit the case', () {
-    expect(lessons, hasLength(13));
+    expect(lessons, hasLength(15));
     for (var i = 0; i < lessons.length; i++) {
       expect(lessonProblems(lessons[i]), isEmpty, reason: 'lesson ${i + 1}');
     }
+  });
+
+  // Owner, 2026-12-02: "teach in the tutorials, also the topics" of two
+  // pages of another book (input/problem38, problem39): the ideas only, on
+  // boards of our own. Each new lesson is built so that its idea is needed:
+  // the logic solver cannot finish it with every technique below it, and
+  // its path uses the technique.
+  LogicResult solved(int lesson, [Technique max = Technique.liarSplit]) =>
+      solveLogic(parseCase(lessons[lesson - 1].text), max: max);
+
+  test('APP-GAM-008 lesson 14 needs two who fill two columns (subset), '
+      'and then a row only one can reach (last in line)', () {
+    expect(solved(14, Technique.pair).solved, isFalse);
+    final r = solved(14, Technique.subset);
+    expect(r.solved, isTrue);
+    expect(r.hardest, Technique.subset);
+    final at = r.steps.indexWhere((s) => s.technique == Technique.subset);
+    final c = parseCase(lessons[13].text);
+    final subset = r.steps[at];
+    // Ada and Hugo, in columns 1 and 2 (grid 0, columns, 0 and 1).
+    expect(subset.group.map((p) => c.people[p].name), <String>['Ada', 'Hugo']);
+    expect(subset.lines.toSet(), <(int, bool, int)>{(0, false, 0), (0, false, 1)});
+    // Right after it, Ada is the last who can be in row 4.
+    final next = r.steps[at + 1];
+    expect(next.technique, Technique.lastInLine);
+    expect(c.people[next.person!].name, 'Ada');
+    expect(next.line, (0, true, 3));
+  });
+
+  test('APP-GAM-008 lesson 15 needs crossing squares (intersection): the '
+      'two corners of the chairs and the corner the sofas line up with', () {
+    expect(solved(15, Technique.lastInLine).solved, isFalse);
+    final r = solved(15, Technique.intersection);
+    expect(r.solved, isTrue);
+    expect(r.hardest, Technique.intersection);
+    final c = parseCase(lessons[14].text);
+    String name(int x) {
+      final cell = c.cells[x];
+      return '${String.fromCharCode(65 + cell.col)}${cell.row + 1}';
+    }
+
+    final crossing = <String, Set<String>>{
+      for (final s in r.steps)
+        if (s.technique == Technique.intersection)
+          c.people[s.person!].name: <String>{
+            for (final (_, x) in s.removed) name(x),
+          },
+    };
+    // No square of these lies in one line: they only cross.
+    expect(
+      r.steps
+          .where((s) => s.technique == Technique.intersection)
+          .every((s) => s.line == null),
+      isTrue,
+    );
+    // Alma's two chairs rule out the other two corners for Otto (the
+    // corner) and Viktor; Leo's three sofa squares rule out the corner of
+    // row 1 and column 5.
+    expect(crossing['Alma'], <String>{'A5', 'B2'});
+    expect(crossing['Leo'], <String>{'E1'});
   });
 
   test('lesson ids are lesson-01 onwards and nothing else uses the prefix', () {

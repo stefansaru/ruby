@@ -141,7 +141,9 @@ mixin EsStatements on WordingBase, EsNames, EsCommon {
     final was = '${no}estaba$n';
     final had = '${no}tenía$n';
     // With two grids a row or column number means the speaker's own grid.
-    final ofGrid = c.grids.length > 1 ? ' de su tablero' : '';
+    final ofGrid = c.grids.length > 1
+        ? ' de su ${term('twogrids', 'tablero')}'
+        : '';
     switch (t) {
       case Not(:final CellTest inner):
         return phrase(c, inner, neg: !neg, plural: plural);
@@ -169,14 +171,17 @@ mixin EsStatements on WordingBase, EsNames, EsCommon {
         return '$was en la **${term('rowcol', 'columna ${col + 1}')}**'
             '$ofGrid';
       case InGrid(:final grid):
-        return '$was en el ${term('grid', 'tablero')} '
+        return '$was en el ${term('twogrids', 'tablero')} '
             '**${gridName(c, grid)}**';
       case OnBorder():
-        return '$was en el **${term('edge', 'borde')}** del tablero';
+        return '$was en el **${term('edge', 'borde')}** del '
+            '${term('grid', 'tablero')}';
       case GridCorner():
-        return '$was en una **${term('corner', 'esquina')}** del tablero';
+        return '$was en una **${term('corner', 'esquina')}** del '
+            '${term('grid', 'tablero')}';
       case AreaCorner():
-        return '$was en una **${term('areacorner', 'esquina')}** de su zona';
+        return '$was en una **${term('areacorner', 'esquina')}** de su '
+            '${term('area', 'zona')}';
       case Sees(:final int kind):
         return '${no}podía$n **${term('see', 'ver')}** '
             '${aObject(c, kind, denied: neg, bare: true)}';
@@ -276,6 +281,8 @@ mixin EsStatements on WordingBase, EsNames, EsCommon {
 
     final s = clue.subject;
     final female = s != null && c.people[s].gender == Gender.female;
+    // "su zona": the word opens the card of an area (2026-12-02).
+    final zona = term('area', 'zona');
     final el = female ? 'ella' : 'él';
     String unit(int n, String one, String many) => '$n ${n == 1 ? one : many}';
     switch (clue) {
@@ -320,12 +327,12 @@ mixin EsStatements on WordingBase, EsNames, EsCommon {
             return '**No** estaba en la ${term('samearea', 'misma zona')} '
                 'que $o.';
           case RelKind.sameGrid:
-            return 'Estaba en el **${term('grid', 'mismo tablero')}** '
+            return 'Estaba en el **${term('twogrids', 'mismo tablero')}** '
                 'que $o.';
           case RelKind.samePosition:
             return 'Estaba en la '
                 '**${term('position', 'misma posición')}** que $o, pero en '
-                'otro tablero.';
+                'otro ${term('twogrids', 'tablero')}.';
           case RelKind.distance:
             return 'Estaba exactamente a '
                 '**${term('steps', unit(a!, 'paso', 'pasos'))}** '
@@ -334,23 +341,23 @@ mixin EsStatements on WordingBase, EsNames, EsCommon {
       case Alone():
         final alone = '**${term('alone', female ? 'sola' : 'solo')}**';
         return thing == null
-            ? 'Estaba $alone en su zona.'
-            : 'Estaba $alone en su zona; $thing no estaba allí.';
+            ? 'Estaba $alone en su $zona.'
+            : 'Estaba $alone en su $zona; $thing no estaba allí.';
       case AloneWith(:final List<int> others):
         final gone = thing == null || others.contains(c.victim)
             ? '.'
             : '; $thing no estaba allí.';
         return 'Estaba **${term('alonewith', 'a solas con')}** '
-            '${joined(others.map(named).toList(), 'y')} en su zona$gone';
+            '${joined(others.map(named).toList(), 'y')} en su $zona$gone';
       case Others(who: final Selector sel, :final int count):
         final more = term('others', 'más');
         // Only "anyone at all" counts the thing: it is no man and no
         // woman.
         if (thing != null && sel.gender == null && sel.trait == null) {
           return count == 0
-              ? 'En su zona no había **nadie** $more; $thing tampoco '
+              ? 'En su $zona no había **nadie** $more; $thing tampoco '
                     'estaba allí.'
-              : 'Contando $thing, en su zona había exactamente **$count** '
+              : 'Contando $thing, en su $zona había exactamente **$count** '
                     '$more.';
         }
         final (one, many, fem) = counted(sel, cast, named: find.named);
@@ -359,12 +366,12 @@ mixin EsStatements on WordingBase, EsNames, EsCommon {
             : ' ${worn(sel.trait!, without: sel.negate)}';
         if (count == 0) {
           return one.isEmpty || (sel.trait == null && sel.gender == null)
-              ? 'En su zona no había **nadie** $more$wears.'
-              : 'En su zona no había **${fem ? 'ninguna' : 'ningún'}** '
+              ? 'En su $zona no había **nadie** $more$wears.'
+              : 'En su $zona no había **${fem ? 'ninguna' : 'ningún'}** '
                     '$one $more$wears.';
         }
         final noun = one.isEmpty ? '' : '${count == 1 ? one : many} ';
-        return 'En su zona había exactamente **$count** $noun$more$wears.';
+        return 'En su $zona había exactamente **$count** $noun$more$wears.';
       case OnlyOne(:final CellTest test):
         final unique = '**${term('only', female ? 'única' : 'único')}**';
         final only = switch (cast) {

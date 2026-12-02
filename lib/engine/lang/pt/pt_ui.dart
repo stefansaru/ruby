@@ -137,11 +137,7 @@ mixin PtUi on WordingBase, PtNames, PtCommon, PtStatements, PtStory, PtHints {
   @override
   String get restartButton => 'Recomeçar';
   @override
-  String get restartAsk => 'Limpar a $grade?';
-  @override
-  String get restartClear => 'Limpar';
-  @override
-  String get restartCancel => 'Cancelar';
+  String get undoButton => 'Desfazer';
   @override
   String get closeButton => 'Fechar';
   @override
@@ -170,7 +166,8 @@ mixin PtUi on WordingBase, PtNames, PtCommon, PtStatements, PtStory, PtHints {
   @override
   String get walkYourMove => 'Sua vez';
   @override
-  String get lessonLeaveAsk => 'Sair da lição? Você vai começar de novo do início.';
+  String get lessonLeaveAsk =>
+      'Sair da lição? Você vai começar de novo do início.';
   @override
   String get lessonLeave => 'Sair';
   @override

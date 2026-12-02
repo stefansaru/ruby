@@ -12,7 +12,6 @@ import '../../model.dart';
 import '../../story.dart';
 import '../../wrong_square.dart';
 import '../base.dart';
-import '../marks.dart';
 import '../words.dart';
 import 'ro_names.dart';
 import 'ro_statements.dart';
@@ -48,8 +47,8 @@ mixin RoStory on WordingBase, RoNames, RoCommon {
     final who = christmas(c)
         ? 'unul dintre prieteni'
         : (cats(c, mode) ? 'o pisică' : 'o persoană');
-    return '**${capital(t.noun.def)} ${t.what}.** Exact $who este în aceeași '
-        'zonă.';
+    return '**${capital(t.noun.def)} ${t.what}.** Exact $who este în '
+        "aceeași ${term('area', 'zonă')}.";
   }
 
   @override
@@ -219,12 +218,13 @@ mixin RoHints on WordingBase, RoNames, RoCommon, RoStory {
       // "În zona victimei", not "în zona aceea": said also when the area
       // is not yet one the grid can light (2026-12-02, TODO 186).
       if (find.key == 'victim') {
-        return 'Victima era singură cu criminalul, deci în zona victimei sunt '
+        return 'Victima era singură cu criminalul, deci în '
+            "${term('area', 'zona')} victimei sunt "
             'exact **două** persoane.';
       }
       final t = thingOf(find);
       if (find.named) {
-        return 'O singură pisică ${t.did} ${t.noun.def}, deci în zona ${t.gen} '
+        return 'O singură pisică ${t.did} ${t.noun.def}, deci în ${term('area', 'zona')} ${t.gen} '
             'sunt exact **doi**: ${t.noun.def} și o pisică.';
       }
       final (one, exactly) = christmas(c)
@@ -232,14 +232,16 @@ mixin RoHints on WordingBase, RoNames, RoCommon, RoStory {
           : (cats(c, mode)
                 ? ('O singură pisică', '**o** pisică')
                 : ('O singură persoană', '**o** persoană'));
-      return '$one ${t.did} ${t.noun.def}, deci în zona ${t.gen} sunt '
+      return '$one ${t.did} ${t.noun.def}, deci în ${term('area', 'zona')} ${t.gen} sunt '
           '${t.noun.def} și exact $exactly.';
     }
     if (index == noTouchRule) {
       return 'Nimeni nu era pe o căsuță vecină cu altcineva.';
     }
     final what = c.clues[index];
-    final text = stripLinks(clue(c, what, mode));
+    // The statement keeps its links: a hint's words open the glossary as
+    // a card's do (2026-12-02).
+    final text = clue(c, what, mode);
     final speaker = what.subject;
     if (index == lie) {
       return speaker == null

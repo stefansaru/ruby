@@ -363,12 +363,9 @@ abstract class Wording {
   String get hintButton;
   String get restartButton;
 
-  /// The small question when Start again is tapped on a board with
-  /// someone on it (owner, 2026-12-01; APP-GAM-005): "Clear the board?",
-  /// and its two answers, "Clear" and "Cancel".
-  String get restartAsk;
-  String get restartClear;
-  String get restartCancel;
+  /// The undo arrow of the case bar (owner, 2026-12-02; APP-GAM-005).
+  String get undoButton;
+
   String get closeButton;
 
   /// The button over a zoomed grid that brings all of it back into view.

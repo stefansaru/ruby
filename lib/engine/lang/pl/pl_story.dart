@@ -10,7 +10,6 @@ import '../../model.dart';
 import '../../story.dart';
 import '../../wrong_square.dart';
 import '../base.dart';
-import '../marks.dart';
 import '../words.dart';
 import 'pl_grammar.dart';
 import 'pl_names.dart';
@@ -60,7 +59,8 @@ mixin PlStory on WordingBase, PlNames {
     final noun = findNoun(find);
     final one = oneOf(folkOf(c, mode));
     return '**${capital(adjectiveFor(findWhat(find), noun.g))} '
-        '${noun.nom}.** W ${noun.g == G.f ? 'jej' : 'jego'} obszarze jest '
+        '${noun.nom}.** W ${noun.g == G.f ? 'jej' : 'jego'} '
+        "${term('area', 'obszarze')} jest "
         'dokładnie ${one.jeden} ${one.one}.';
   }
 
@@ -233,18 +233,19 @@ mixin PlHints on WordingBase, PlNames, PlStatements, PlStory {
       // "W obszarze ofiary", not "w tym obszarze": said also when the area
       // is not yet one the grid can light (2026-12-02, TODO 186).
       if (find.key == 'victim') {
-        return 'Ofiara była sama z mordercą, więc w obszarze ofiary są '
-            'dokładnie **dwie** osoby.';
+        return 'Ofiara była sama z mordercą, więc w '
+            "${term('area', 'obszarze')} ofiary są dokładnie **dwie** osoby.";
       }
       final noun = findNoun(find);
       final one = oneOf(folkOf(c, mode));
       return 'Tylko ${one.jeden} ${one.one} ${findDid(find, one.g)} '
-          '${noun.acc}, więc w obszarze ${noun.gen} jest ${noun.nom} i '
+          '${noun.acc}, więc w ${term('area', 'obszarze')} ${noun.gen} jest ${noun.nom} i '
           'dokładnie **${one.jeden}** ${one.one}.';
     }
     if (index == noTouchRule) return '${noTouchWords(folkOf(c, mode))}.';
     final what = c.clues[index];
-    final text = stripLinks(clue(c, what, mode));
+    // The statement keeps its links, as in English (2026-12-02).
+    final text = clue(c, what, mode);
     final speaker = what.subject;
     if (index == lie) {
       final whose = speaker == null

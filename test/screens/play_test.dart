@@ -550,13 +550,11 @@ void main() {
         findsOneWidget,
       );
       expect(find.textContaining('${c.people[0].name}  ·  '), findsOneWidget);
-      // Start again puts the hint away with everything else (after its
-      // question: someone is on the board, APP-GAM-005).
+      // Start again puts the hint away with everything else, at once:
+      // no question (owner, 2026-12-02; APP-GAM-005).
       await tester.tap(find.byTooltip('Start again'));
       await tester.pumpAndSettle();
-      expect(find.text('Clear the board?'), findsOneWidget);
-      await tester.tap(find.byKey(const ValueKey<String>('restart-clear')));
-      await tester.pumpAndSettle();
+      expect(find.text('Clear the board?'), findsNothing);
       expect(find.byKey(const ValueKey<String>('hint-bar')), findsNothing);
 
       // On an empty board the hint walks to one green mark, and the

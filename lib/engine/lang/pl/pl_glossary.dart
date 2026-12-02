@@ -12,6 +12,18 @@ import '../base.dart';
 
 const Map<String, (String title, String text)>
 plGlossary = <String, (String, String)>{
+  // Draft of the owner's copy of 2026-12-02 (agent; no native reader).
+  'area': (
+    'Obszar',
+    'Pokój albo strefa mapy, otoczona grubymi ścianami, z nazwą na '
+        'tabliczce. Wszyscy w tym samym obszarze dzielą go ze sobą.',
+  ),
+  'grid': (
+    'Plansza',
+    'Cała plansza z polami. W każdym rzędzie i w każdej kolumnie jest '
+        '{jeden}. W niektórych sprawach są dwie plansze, każda z własnymi '
+        'rzędami i kolumnami.',
+  ),
   'rowcol': (
     'Rząd i kolumna',
     'Kolumny i rzędy mają **numery**, wypisane wokół planszy: kolumny od '
@@ -136,7 +148,7 @@ plGlossary = <String, (String, String)>{
     'To prawda o tym, kto mówi, a o **nikim innym** już nie: o {Vloc} też '
         'nie.',
   ),
-  'grid': (
+  'twogrids': (
     'Dwie plansze',
     'W niektórych sprawach są dwie plansze. Każda ma własne rzędy i '
         'kolumny, a w każdym jej rzędzie i w każdej jej kolumnie jest tylko '

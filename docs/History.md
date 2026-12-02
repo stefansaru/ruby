@@ -5,6 +5,19 @@ docs describe the present; this one keeps the reasons from being lost.
 
 ## 2026-12-02
 
+### 2026-12-02: books
+
+- KDP Letter dropped (KDP is A4 only, owner's mirror margins); portraits on cards lose the
+  circle and the find its gold ring; tabs of printed maps solid through `solidTabs` (game tabs
+  see-through); the books of 2026-12-01 (`output/20261201_192835/`) are superseded by
+  `output/20261202_203125/`.
+
+### 2026-12-02: the Tutorial grew to 15 lessons
+
+- Until 2026-12-02 the Tutorial had 13 lessons; lessons 14 and 15 were added for the owner's
+  "teach also the topics of problem38/39" (subset, last in line, one free square, crossing
+  squares), on boards of our own.
+
 ### The map viewers' round (2026-12-02 evening; the generator agent)
 
 - The areas of a case of two grids were dealt to the grids at random, so "Upstairs" could
@@ -799,3 +812,49 @@ progress.
   (APP-UX-015). Detective is unchanged.
 - **The theme followed the language only**: `MaterialApp` listened to
   `Progress.language`; it now listens to the mode and the art too.
+
+## The play screen of 2026-12-02 (the owner's list)
+
+- **The case bar until 2026-12-02** read back, the title, hint, Start again, menu: Start
+  again sat between the hint and the menu. The owner asked for it beside the back arrow;
+  since then `[back][start again]` title `[undo][hint][menu]` (APP-UX-012).
+- **No undo until 2026-12-02**: a placement was taken back by tapping the piece, a cross
+  by a second long press, and Start again could not be taken back (only its question
+  stood between a slip and a lost board). Since then the session keeps a full history
+  and Start again can be undone (APP-GAM-005).
+- **One cross per long press until 2026-12-02**: a long press crossed or uncrossed one
+  square; the finger moved after it did nothing. Since then a drag crosses, or erases,
+  every square it passes (APP-GAM-017).
+- **Solid tabs over bare floor until 2026-12-02**: only a tab lying over an object was
+  see-through (35 %); the others were the solid ink of the walls, and the name's edge went
+  four ways. Since the owner's problem 35 every tab is see-through on the screen, with an
+  edge of eight ways; a printed map's tabs are solid (they were see-through over objects).
+- **White and gold round a thing to find until 2026-12-02**: a placed thing had the same
+  white halo outside its green or red as a head; a waiting silent thing (the find) had a
+  gold edge with a dark line outside. Grown round the pearls of the necklace they made a
+  blotchy ground (problem 35). Since then a thing has only the thin green or red, placed.
+
+## Objects with a back (2026-12-02)
+
+- Until 2026-12-02 furniture faced the way it was drawn wherever it stood (Art.md 12.17:
+  "a piece of furniture out in a room is ordinary; the facing does not depend on a
+  wall"). Since problem 36 an object with a back is mirrored to put its back to the
+  nearer wall (APP-UX-016).
+
+## The glossary's area and grid (2026-12-02; B4)
+
+- The glossary term `grid` (the card "Two grids") was renamed `twogrids`; `grid` is now
+  the plain card "Grid".
+- The object card showed only the first drawing of an object until 2026-12-02.
+- `describeStep` and `WalkStep.text` carried no links until 2026-12-02; the hint bar now
+  shows `WalkStep.marked`.
+
+## Start again asked first (2026-12-01 to 2026-12-02)
+
+- From the owner's ruling "Ask first" (2026-12-01) Start again on a board with someone
+  on it showed a card, "Clear the board?", with "Clear" and "Cancel" (`askClearBoard`;
+  the words `restartAsk`, `restartClear`, `restartCancel` in eight languages; sounds
+  `menu_open` and `menu_close`), except on an empty board and at lesson 2's step. Once
+  undo existed the owner ruled, 2026-12-02: "No question, Undo is enough". The card and
+  its three words are gone; Start again clears at once and Undo brings the board back
+  (APP-GAM-005). The lesson's "Leave the lesson?" stays.

@@ -1,7 +1,10 @@
 # Books: the printed and downloadable editions
 
 **Status: first draft built 2026-11-27, made again on 2026-12-01 after the game changed
-and after the owner's four rulings of that evening (section "The books of 2026-12-01").
+and after the owner's four rulings of that evening (section "The books of 2026-12-01"),
+and on 2026-12-02 after the owner's rulings of that day (section "The books of
+2026-12-02": KDP in A4 with the owner's margins, a practice grid, portraits without a
+circle, a running head with mode and place).
 English only. Every word of the books themselves (titles, headings, tips, the pictures
 for the shop) is proposed copy, not approved. Nothing has been uploaded anywhere.**
 
@@ -13,9 +16,9 @@ first two hold since the final run of 2026-12-01 (`output/20261201_192835/`); th
 copyright page, the cover and the final title do not exist.
 
 Three books, one per story: **detective**, **cats and mouse**, **Christmas**. Each is made
-as a Word file and a PDF, in A4 and in US Letter, once for a paperback at Amazon KDP and
-once as a download for Etsy, plus square pictures for the Etsy listing (owner,
-2026-11-26).
+as a Word file and a PDF: in A4 for a paperback at Amazon KDP (owner, 2026-12-02; until
+then also in US Letter), in A4 and in US Letter as a download for Etsy, plus square
+pictures for the Etsy listing (owner, 2026-11-26).
 
 ## What the owner asked for
 
@@ -58,8 +61,13 @@ open anyway (TODO 49).
 | 4 onwards | What the words mean: nine pictures a page, only the words this book uses. |
 | (one) | A "Notes" page, only when needed so that the first chapter opens on a left page. |
 | 2 per chapter | Left: chapter number, place, levels, its cases with their pages. Right: the objects of the place (which hold someone, which fill their square, how many squares a long one covers) and its areas. |
-| 2 per case | Left: number, title, level, size; the case's rules and general statements in a box; a card per person with their head, their letter, name and statements. Right: the map, the line to write the answer on, which objects of this map hold someone, links to the words and to the solution. |
+| 2 per case | Left: number, title, level, size; the case's rules and general statements in a box; a card per person with their head, their letter, name and statements; the practice grid, "Try ideas here". Right: the map, the line to write the answer on, which objects of this map hold someone, links to the words and to the solution. |
 | last | Solutions: nine solved maps a page, each with its sentence. |
+
+Every page after the title carries a running head in small grey capitals: "Ruby
+Detective Sudoku · Cat", and on a chapter's and a case's pages the place as well, "Ruby
+Detective Sudoku · Cat · Train" (owner, 2026-12-02). The case's number and title
+stay under it.
 
 In the PDF and the Word file every bold key word of a statement jumps to its picture,
 every case jumps to its solution and back, and the contents jump to the chapters.
@@ -106,7 +114,9 @@ py -3 tool/make_book.py                                  pages -> output/<stamp>
    or the rules (2026-12-01: kept files had stopped parsing).
 2. `test/book/book_test.dart` draws every map with the game's own `CaseGrid` (nobody
    placed, so no crosses and no ring), every solved map with `CaseGrid(onPaper: true)`
-   (people as lettered discs), the head of everyone on a card with `PieceView`, the
+   (people as lettered discs), the head of everyone on a card bare, with no circle
+   (`_Portrait`: the drawing and its looks as `PieceView` lays them, without its edges;
+   `PieceView` only for whoever has no drawing, a lettered disc), the
    pictures of the words with `TermPictureView`, and writes one `book.json` per book with
    every sentence, taken from the engine's wording and `glossary.dart`. It loads the
    game's four font files from `assets/fonts/` with `FontLoader` under the names the
@@ -118,8 +128,8 @@ py -3 tool/make_book.py                                  pages -> output/<stamp>
    same pages. It needs Word on the machine. While Word works, the two faces of the
    pages are made known to Windows from `assets/fonts/` for that session only
    (`AddFontResourceW`, nothing installed, nothing in the registry). It then checks every
-   PDF: every case opens on a left page, and every face in it is one of the game's and is
-   embedded; it lists the faces of each PDF and fails otherwise. It also prints, per
+   PDF: every case opens on a left page that holds its practice grid, and every face in
+   it is one of the game's and is embedded; it lists the faces of each PDF and fails otherwise. It also prints, per
    book, how many maps show an object that has no drawing.
 
 `--sample N` keeps N cases a chapter for a quick look; `--books`, `--sizes`, `--no-pdf`
@@ -129,10 +139,25 @@ narrow the run.
 
 | | KDP paperback | Etsy download |
 |---|---|---|
-| Margins | mirrored: 0.8 in inside, 0.55 in outside | 0.6 in all round |
+| Page | A4, 21 x 29.7 cm (owner, 2026-12-02) | A4 and Letter in one listing |
+| Margins | mirrored: top 1.5 cm, bottom 1.8, inside 2.4, outside 1.7 (owner, 2026-12-02, after advice) | 0.6 in all round |
 | Bleed | none: nothing reaches the edge of the page, so a Word file is accepted | none |
 | Maps | 2200 pixels wide | 1150 pixels wide, to stay under Etsy's 20 MB a file |
-| Sizes | A4 and Letter, one per title | A4 and Letter in one listing |
+
+**No bleed** (decided 2026-12-02 from the design): the pages are white, the cards, maps
+and practice grids sit inside the margins, and nothing is printed to the edge of the
+page. With bleed the page would be 21.32 x 30.33 cm (0.3175 cm added on three sides);
+it is needed only if a later design (a coloured page, a picture to the edge) prints to
+the edge. The margins are well above KDP's least (0.5 in inside for 151 to 300 pages,
+0.25 in outside without bleed; read from summaries, see "Not done, and not checked").
+
+**A4 is probably not eligible for KDP's Expanded Distribution** (bookshops and
+libraries through KDP), which takes a list of trim sizes on which 8.5 x 11 in stands
+and A4 (8.27 x 11.69 in) does not, as far as summaries say; to be read on
+kdp.amazon.com before uploading. A4 is sold on Amazon itself either way. *Why it is
+recorded:* if Expanded Distribution is wanted, the paperback is made again in Letter,
+which `tool/make_book.py` still lays out for Etsy (TARGETS: add `'letter'` to KDP's
+sizes; the margins in centimetres fit Letter too).
 
 The promo pictures are seven square pages a book (2000 pixels): cover, a case spread, how
 to play, the words, the levels, the solutions, what the download holds. They are made
@@ -147,11 +172,88 @@ from the pages of the finished Etsy PDF, as JPG files and as a Word file and a P
   Romanian and Spanish, and German is no longer on it (`Translation.md`). Whether the
   books follow the new list, German included or not, has not been asked.
 
+## The books of 2026-12-02
+
+The three books were made again on 2026-12-02, end to end (cases with `--force`,
+pictures, pages), after the owner's rulings of that day, and looked at in pictures of
+the PDF at print size. **The current files are in `output/20261202_203125/`.** The maps
+and solved maps are drawn with `CaseGrid(solidTabs: true)`: the game's area tabs are
+see-through since 2026-12-02, the printed ones stay solid wall ink because a thin edge
+of a letter is lost in print (B1's decision of that day). The maps also show the objects
+with a back turned to the nearer wall (APP-UX-016), as the game does.
+
+### The owner's rulings of 2026-12-02
+
+1. **The paperback is A4 with mirror margins** of 1.5 cm top, 1.8 bottom, 2.4 inside,
+   1.7 outside, no bleed (see "The two targets"). KDP is no longer made in Letter.
+2. **A practice grid on the first page of every case**: "a smaller grid, grayed out for
+   trying out ideas without messing the big design". It is the case's own map in light
+   grey (walls, area names and numbers a mid grey, floors and objects pale), under the
+   line "Try ideas here" (proposed copy). *Where:* when the cards are odd in number
+   (5, 7, 9 people: every case of a 5x5, 7x7 or 9x9 grid) it stands in the empty place
+   beside the last card, the short card of the silent piece, which keeps its own height;
+   else it is centred under the cards. *Size:* the cards are set at the largest size
+   that leaves the grid at least 2.4 inches wide (0.3 inch a column on larger grids, so
+   that a pencilled letter fits a square; 0.34 at first set every 9x9 case's cards at the
+   smallest size) and the grid takes the room left, up to 3.4
+   inches or the width of a card. The run prints the cases where even the smallest size
+   leaves less (`practice grid narrower than practice_min`).
+3. **Portraits without the circle** (problem 37): a card shows the head bare, enlarged
+   round its drawing to about the size the circle had (`PORTRAIT_ZOOM` 1.22; a head with
+   a hat and a scarf is enlarged only as far as it fits, so it is a little smaller).
+   The thing to find is shown the same way, without its gold ring (its grey card and its
+   sentence say it is silent). **The letter badge stays**, at the lower right: the reader
+   writes letters on the map, and two people may share a head, so the badge is what
+   ties a card to a letter (ruling 1 of 2026-12-01). Whoever has no drawing stays a
+   lettered disc.
+4. **The running head** is "RUBY DETECTIVE SUDOKU · CAT · TRAIN": the name, the
+   story (Detective, Cat, Christmas) and, on a chapter's and a case's pages, the place.
+   The case's number and title stay under it. The title page still says "Detective
+   Sudoku" (not part of the ruling).
+
+### What was looked at (2026-12-02)
+
+Pictures of the KDP A4 PDFs at 100 dots an inch, in `output/20261202_203125/_look/`:
+the first spread of each book's first case, the 9x9 spreads (detective 55, Christmas
+60, cat 60), the cat book's "The Second Whistle" (17), a page of solutions (detective
+156), and Etsy Letter page 138. Every run checks that each case opens on a left page
+with its practice grid on it and that the PDFs hold only the game's faces, embedded.
+
+- **Sizes:** all three books 158 pages (the practice grid takes no page). KDP A4 PDFs
+  20.4 to 21.1 MB, Word files 78 to 90 MB; Etsy PDFs 18.7 to 19.6 MB, Word files 26 to
+  31 MB. *Why Etsy's pictures are smaller:* the first run of the day, with the practice
+  grids and portraits at KDP's share, made Etsy PDFs of 20.0 to 20.8 MB, over the 20 MB
+  a file (still read from summaries). The margin under 20 MB is now small.
+- **The margins** read well: the wider inside margin of 2.4 cm leaves the cards and the
+  map clear of the spine; the map of the right page is 6.65 inches wide (6.92 before).
+- **The practice grid** reads as a scratch area: pale, clearly not the map, with walls,
+  area names and numbers still to be made out. The numbers round it are small (about
+  5 points on a 9x9 grid); a pencil does not need them.
+- **The 9x9 cases are crowded.** Nine cards and the grid beside the last one: the
+  statements are set at the smallest size (10, VT323 12.5 points), as before for the
+  largest cases, and the grid is 2.9 inches (6.5 mm a square). The cat book's cases
+  11-04, 12-04, 12-05 and the Christmas case 12-04 get a grid under `practice_min`.
+  Yet the left page keeps 1.5 to 2 inches free at its foot, because the estimate of the
+  cards' height (`left_height`) errs on the large side by up to half an inch on a page
+  of nine cards; a measure from a first PDF would let the cards grow, and is not built.
+- **The pages of easy cases** keep a third of the page free under the practice grid.
+  Not changed: the grid is already at its largest (3.4 inches, or a card's width).
+- **Sofas along a top or bottom wall** still have their back to the room (cat book
+  page 49, "The Second Whistle": the long sofa on row 5 against the bottom wall). The
+  mirroring of APP-UX-016 turns a drawing left to right, and a horizontal sofa is drawn
+  with its back at the top; it needs a drawing from the other side or a generator rule.
+
+**How long a run takes** (this machine, 2026-12-02, other runs going on): the cases 2 to
+7 seconds, the pictures and words 4 to 5 minutes, the pages about 12 minutes (the
+intermediate pictures are no longer optimised PNG files, which had taken half the time
+of a book).
+
 ## The books of 2026-12-01
 
 The three books were made again on 2026-12-01, end to end, after the owner's rulings of
 that evening and after the art and the wording of that evening were finished, and were
-looked at in pictures of the PDF. **The current files are in `output/20261201_192835/`.**
+looked at in pictures of the PDF. Their files are in `output/20261201_192835/`
+(current until 2026-12-02).
 Earlier runs of the day: `output/20261201_175610/` (before the rulings: Trebuchet MS and
 Arial, Christmas 40 cases) and `output/20261201_183726/` (pixel faces, Christmas 60, but
 drawn before the last art and with nine lost things). The files of 2026-11-27 stay in
@@ -260,7 +362,8 @@ squares, most of it Word.
   JSON, which the pages do not print.
 - **The pages of words** hold the terms each book uses, nine to a page.
 - **The page of objects** of a chapter says how many squares a long object covers.
-- **Sizes:** all three books 158 pages, in A4 and in Letter, KDP and Etsy (60 cases:
+- **Sizes on 2026-12-01** (for 2026-12-02 see "The books of 2026-12-02"): all three
+  books 158 pages, in A4 and in Letter, KDP and Etsy (60 cases:
   title, contents, how to play, three pages of words, a notes page, 12 chapter spreads,
   60 case spreads, 7 pages of solutions). PDFs: KDP 17.9 to 19.4 MB, Etsy 16.7 to 17.9 MB
   (Etsy's limit read as 20 MB, not checked); the KDP Word files are 59 to 65 MB.

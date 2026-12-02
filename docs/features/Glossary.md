@@ -1,7 +1,9 @@
 # Glossary: what the words mean, with pictures
 
 **Status: built 2026-11-27; the term "In", the linked object words and the list of objects
-added 2026-12-01. The explanations are proposed copy, not approved.**
+added 2026-12-01; "Area" and "Grid", links in the find's card and in hints, and an object
+card with every drawing on the grid added 2026-12-02. The explanations are proposed copy,
+not approved, except "Area" and "Grid" (the owner's own, 2026-12-02).**
 
 Every word of a statement that has one fixed meaning (`docs/GameRules.md`, section 4) has
 a term: a heading, a short explanation and, for most, a small picture. The same terms are
@@ -24,6 +26,17 @@ the books keep as a heading).
   case.
 - The word "in" of "in the Kitchen" is a link with its own explanation.
 - Object words (chair, rug, tree) can be tapped "just like the other keywords".
+
+2026-12-02 (looking at the two-grid case "The Lost Axe", and at `input/problem34`):
+
+- Wherever a statement, the find's card, a hint or a lesson says "area" or "grid" ("in her
+  area", "edge of the grid", "Exactly one person is in its area", "on the same grid"), the
+  word is tappable and opens a card with a computed picture. Approved copy: "Area: A room
+  or zone of the map, inside thick walls, with its name on a tag. Everyone in the same
+  area shares it." and "Grid: The whole board of squares. There is one person in each row
+  and each column. Some cases have two grids, each with its own rows and columns."
+- "When pressing over the name of an object, e.g. pig and there are two kinds of pigs
+  depicted on the grid, both pig images should appear."
 
 ## A picture cannot be wrong
 
@@ -56,12 +69,14 @@ has no italic, and a slant laid on it by the engine is hard to read (the agent's
 
 ## The terms
 
-Twenty-eight (27 until 2026-12-01; the list is `glossary` in `lib/engine/glossary.dart`):
+Thirty (28 until 2026-12-02, 27 until 2026-12-01; the list is `glossary` in
+`lib/engine/glossary.dart`):
 
-Row and column; in; on; beside; on exactly N sides; in front of; edge; corner of the grid;
+Row and column; grid; area; in; on; beside; on exactly N sides; in front of; edge; corner of the grid;
 corner of an area; in the row, in the column; see; above, below; left, right; above and to
 the right; exactly N rows or columns; diagonal; steps; same area; alone; alone with;
-others in the area; the only one; two grids; same position; everyone except; statements
+others in the area; the only one; two grids (id `twogrids`, `grid` until 2026-12-02);
+same position; everyone except; statements
 about everyone; no touching; one liar. The last four have no picture.
 
 **In** (id `in`, added 2026-12-01) reads: "**In** an area means on any square of that
@@ -69,14 +84,25 @@ area. The thick walls show where an area ends, and its name is written on its wa
 picture is a Kitchen and a Garden with the Kitchen lit and two Garden squares next to the
 wall crossed.
 
-`{V}` in an explanation is "the victim", "the mouse" or "what is lost", and `{ones}` is
-"people", "cats" or "friends", by the story (`termText` in
+**Grid** (id `grid`, 2026-12-02) and **Area** (id `area`) carry the owner's copy (above).
+The grid's picture: Ben on column 2, row 2 and "She was on the edge of the grid." lit on
+the edge squares outside his row and column, two of them crossed; it shows the board and
+its one-per-row-and-column rule at once. The area's picture: three rooms of odd shapes,
+Ben in the Kitchen and the victim in the Garden, and "She had no other person in her
+area." lit on the Hall only, with a Garden square far from the victim crossed: everyone
+inside the same walls shares the area, however far apart. "Same grid", "on the Upstairs
+grid", "on another grid" and, with two grids, "row 2 of her grid" open **Two grids**;
+"same area" keeps its own card. *Why two ids for the grid:* the two-grid card explains
+what only a two-grid case needs, and the owner asked to keep it for "same grid".
+
+`{V}` in an explanation is "the victim", "the mouse" or "what is lost", `{ones}` is
+"people", "cats" or "friends" and `{one}` "person", "cat" or "friend", by the story (`termText` in
 `lib/engine/lang/en/en_glossary.dart`).
 
 ## Links
 
-`termsOfClue(clue)` lists the terms a clue uses, from the clue object and not from its
-sentence. **The wording that writes the sentence marks the words itself**
+`termsOfClue(clue, [c])` lists the terms a clue uses, from the clue object and not from its
+sentence; the case `c` tells it when a row or a column is said "of her grid" (two grids). **The wording that writes the sentence marks the words itself**
 (`lib/engine/lang/marks.dart`, since 2026-12-01):
 
     She was [[beside|beside]] a **[[obj:block:table|table]]**.
@@ -96,7 +122,17 @@ of the pictures are data and in no language; the sentence under a picture is the
 picture's clue said by the wording in use.
 
 **What stays plain bold:** the name of an area and the name of a person. An area is
-explained by the map itself, where its name is written.
+explained by the map itself, where its name is written; the word "area" opens the card
+of an area (2026-12-02).
+
+**Beyond statements** (2026-12-02): the find's card ("Exactly one person is in its
+**area**.") and the hints carry links too. `describeVictim` and `describeStep` stay plain
+(books, tools); `linkedVictim` (glossary.dart), `markedStep` (wording.dart) and
+`WalkStep.marked` (hint_story.dart) keep the links, and a hint quoting a statement keeps
+that statement's links. `ClueText` cuts any sentence with links; with `onTerm` they open
+their cards. Not linked: the last line of a card on a wrong square (one bold notice,
+APP-GAM-015) and "How to play" (books only). Lessons link by writing the same marks in
+their text: `[[area|area]]`, `[[grid|grid]]` (tool/lessons.txt).
 
 - **In the game** a tap on a linked word opens a sheet from the bottom (`showTerm`): the
   term with its picture, or for an object its card (next section). The menu, on the case
@@ -114,8 +150,12 @@ explained by the map itself, where its name is written.
 
 An object has no written term. Its card (`ObjectCard`) is made from the object itself:
 
-- its drawing (a plain box, light or dark, when it has none; every long and cornered
-  object is drawn since the night of 2026-12-01, `docs/Art.md` section 12);
+- its drawings: opened from a case, **every drawing of that kind the grid shows**, each
+  once and side by side, as the grid lays it (the second drawing of APP-UX-013, a long
+  one's way and mirror, a back turned to the wall of APP-UX-016); from the Glossary page,
+  the first drawing and the second where there is one (owner, 2026-12-02, problem34;
+  `drawingsOfObject` in `lib/widgets/term_picture.dart`, which makes the grid's own
+  choices). A plain box, light or dark, when there is none;
 - its name;
 - "Someone can be on it." or "It fills its square: nobody can be there.";
 - for an object of more than one square, "It covers N squares.", or "It covers 2 or 3
@@ -154,7 +194,9 @@ and the page's name as members of `Wording` (`lib/engine/lang/words.dart`: `obje
 
 ## What checks it
 
-`test/data/glossary_test.dart`: every picture parses, lights a square, crosses out only
+`test/data/glossary_test.dart`: every "area" and "grid" an English statement, find's
+card or hint says is inside a link, and the two cards have the owner's words and light
+what the rules say (2026-12-02); every picture parses, lights a square, crosses out only
 refused squares, and is of its own term; the pictures of beside, above, left, on, in front
 of, see, alone and same position light exactly the squares the rules say; **every
 statement of every shipped case and lesson, in every story, links every term it uses**;
@@ -164,11 +206,12 @@ proves the links again for every language: the marks of a statement name exactly
 page draws every term in the three stories and, under them, the heading "Objects" with
 cards; a tap on "beside" in a case opens the term, and a tap on the object after it opens
 that object's card; an object word links to its object and "in" to its term, while the
-area's name stays plain.
+area's name stays plain. `test/widgets/object_card_test.dart`: two pigs drawn
+differently on one grid give two drawings on the card, one pig one, no case both.
 
 ## Open
 
-- The copy of the 28 explanations and of the object cards (owner, TODO 112, 116 and 128).
+- The copy of the 28 explanations other than Area and Grid and of the object cards (owner, TODO 112, 116 and 128).
 - A guide to the objects of the open case (APP-UX-004, see "Objects").
 - "Tap a statement to see the squares it allows" on the real map (TODO 17).
 
@@ -186,8 +229,8 @@ area's name stays plain.
 
 - **Twenty-seven more object cards**, one for each long or cornered object of the plan of
   that evening (`docs/Settings.md`). They had no drawing that evening and showed a plain
-  box; all are drawn since that night. A card always shows the object's first drawing,
-  lying across; the grid shows the drawing for the way the object lies (`Art.long`).
+  box; all are drawn since that night. (Until 2026-12-02 a card showed only the object's
+  first drawing, lying across; see "Objects".)
 - **Looks:** "hat", "glasses" and "scarf" are plain bold words in every mode now, and
   Christmas statements count boys and girls where the others count men and women, or
   males and females (owner, the evening of 2026-12-01; `docs/features/Modes.md`); the

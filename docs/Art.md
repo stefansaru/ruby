@@ -2286,9 +2286,9 @@ purpose, since each entry constrains where the generator may put it (GEN-050).
 | Kind | Fixed end | In the drawings | Why |
 |---|---|---|---|
 | diving board | **Yes**: the bolted plate | left end (h), top end (v) | A plate bolted to open water, or a board bridging the pool with nothing to dive into, makes no sense. |
-| bed | no | headboard left (h), top (v) | Usually against a wall, but a bed out in a room (hotel, hospital) reads fine. Its v drawing is a front view of the headboard: mirrored it would stand on its head, so it could not be turned anyway. |
-| sofa, long sofa, corner sofa, piano, wardrobe, bookcase, blackboard, clothes rack, display case | no, they face a side | front views, back to the top (h) or to the left (v) | In this game's view a piece of furniture out in a room is ordinary; the facing does not depend on a wall. |
-| bathtub | no | taps left (h), top (v) | A claw-foot tub stands free. |
+| bed | no | headboard left (h), top (v) | Usually against a wall, but a bed out in a room (hotel, hospital) reads fine. Its v drawing is a front view of the headboard: mirrored it would stand on its head, so it could not be turned anyway. Since 2026-12-02 its h drawings turn the headboard to the nearer wall (12.23, APP-UX-016); that moves no end, so it is not a fixed end. |
+| sofa, long sofa, corner sofa, piano, wardrobe, bookcase, blackboard, clothes rack, display case | no, they face a side | front views, back to the top (h) or to the left (v) | A piece of furniture out in a room is ordinary, so it fixes nothing for the generator. Since 2026-12-02 the sofa, long sofa and piano lying down turn their back to the nearer wall (12.23, APP-UX-016). |
+| bathtub | no | taps left (h), top (v) | A claw-foot tub stands free. Since 2026-12-02 its taps turn to the nearer wall when it lies across (12.23). |
 | slide, seesaw, volleyball net, ladder, footbridge, long bench, long table, counter, kitchen worktop (12.18), corner counter, corner desk, long rug, picnic blanket, air mattress, pool table, trough, log pile, fallen tree, big rock, hedge, fence, flower bed, reeds | no | symmetric, or free-standing | Stands anywhere in its area. A footbridge would ideally span from bank to bank, but its areas are not water and bank, so there is nothing to check. |
 | boat, canoe, lifeboat, raft, surfboard, car, bus, tractor, wagon, rickshaw, sleigh, barrier, planter, long desk | no | bow or front at one end | A vehicle or a boat points either way; nothing fixes it. |
 
@@ -2508,3 +2508,49 @@ Reception and Front Desk could take it too). A sheet of second tries
 (`retry`) now redraws cells refused elsewhere (`LONG_UNUSABLE`), and its
 variant 1 keeps the colours of the drawing on its reference sheet. Run with
 none delivered: both scripts exit 0.
+
+### 12.23 Objects with a back: which side the back is on (2026-12-02)
+
+**Asked** (owner, `input/problem36.png`, a book page with a sofa whose back faced the room
+and whose seat faced the grid's edge, a bed with its headboard away from the wall, and a
+Second Class seat facing the wall): "The sofa placed towards the wall makes less sense,
+than a sofa flipped horizontally in this case. So does the bed. The bed should be flipped
+horizontally too. And so does the chair in second class. Perhaps we can flip horizontally
+certain objects, to look more realistic." Asked how: "Back to the nearest wall".
+
+**Every candidate drawing was looked at** on 2026-12-02, each beside its mirror (a contact
+sheet of `wide/<name>_h1/_h2/_v1/_v2` and `objects/<name>`, `<name>_2`). Where the back is
+on the left or right of a drawing, a mirror left to right brings it to the other side;
+where it is at the top (a front view), no mirror moves it.
+
+| Kind | Back in the drawings | Mirrorable | Verdict |
+|---|---|---|---|
+| bed | headboard left (h1, h2); top (v1, v2, front views) | h only | backed |
+| bunk | headboard right (one drawing) | yes | backed |
+| sofa | backrest top (h, front views); left (v1, v2) | v only | backed |
+| long sofa | backrest top (h); left (v1, v2) | v only | backed |
+| piano | body top (h, keyboard to the front); body left, keys and stool right (v1, v2) | v only | backed |
+| bathtub | taps left (h1, h2); top (v1, v2) | h only | backed: taps go to a wall |
+| kitchen worktop | splashback top (h, front views); left, doors right (v1, v2) | v only | backed |
+| chair | backrest left, facing right (both drawings) | yes | backed |
+| seat | blue: back left, facing right; red (`seat_2`): back right, facing left | yes | backed |
+| bench | green: back right, facing down left; orange (`bench_2`): back left, facing down right | yes | backed |
+| armchair | front views, back at the top (both) | no | not backed: cannot be fixed by mirroring |
+| bookcase, bookshelf, wardrobe, locker, shelf, fireplace, stove, server, washer, printer, phone box | front views, back at the top | no | not backed: cannot be fixed by mirroring |
+| corner sofa, corner bench, corner desk, corner counter | backs along the outer sides, already | no (a mirror changes the shape) | not backed |
+| sunbed | raised back top left (1), top right (2) | yes | not backed: it stands on a beach or by a pool, where a wall means nothing |
+| long bench, park bench (its second drawing) | slats seen from above, no backrest that reads | - | not backed |
+| desk, table, counter, service counter, long desk, display case, clothes rack | free-standing or front views | - | not backed |
+
+**Mirrored, every backed drawing still reads**: the shading of the sofas and the worktops
+moves to the other edge, the piano's music sheet is too small to read either way, the
+seats' and benches' three-quarter views simply face the other way. None looked wrong; no
+new drawing is needed.
+
+**The rule** (APP-UX-016, `lib/widgets/facing.dart`): a wall is the area's border or the
+grid's outline. On each row of the object, its area's squares are counted leftwards from
+its leftmost square and rightwards from its rightmost; each side takes its fewest; the
+drawing is mirrored when its back (`drawnBacks`) is on the side with more. As many each
+way: drawn as it is. The kinds are `backedKinds` in `lib/data/settings.dart`. A new drawing
+of a backed kind is added to `drawnBacks` (a test fails on a one-square drawing missing
+from it).

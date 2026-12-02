@@ -166,14 +166,14 @@ Future<void> _lookAtCase(
   await tester.pumpAndSettle();
   look(tester, seen, '$where, misplaced');
   await _walkHint(tester, seen, '$where, hint of a wrong placement');
-  // Someone on the board, so that Start again asks first (APP-GAM-005).
+  // Someone on the board; Start again clears it at once (owner,
+  // 2026-12-02; APP-GAM-005), and Undo brings it back.
   if (_empty(tester)) await _placeAt(tester, c, 0, answer[0]);
   expect(_empty(tester), isFalse, reason: where);
   await tester.tap(find.byTooltip(words.restartButton));
   await tester.pumpAndSettle();
   look(tester, seen, '$where, start again');
-  await tester.tap(find.byKey(const ValueKey<String>('restart-clear')));
-  await tester.pumpAndSettle();
+  expect(_empty(tester), isTrue, reason: where);
   // Everyone but the last on their square, the last on a wrong one: the
   // notice that something does not fit. Then solved.
   for (var p = 0; p < c.people.length; p++) {

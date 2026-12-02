@@ -292,6 +292,7 @@ class _Solver {
     );
     done = List<bool>.filled(n, false);
     victimGiven = fixed.containsKey(c.victim);
+    fromPlacements = fixed.isNotEmpty;
     _findFullLines();
   }
 
@@ -303,6 +304,7 @@ class _Solver {
     cand = <Set<int>>[for (final s in from) Set<int>.of(s)];
     done = List<bool>.filled(n, false);
     victimGiven = true;
+    fromPlacements = true;
     _findFullLines();
   }
 
@@ -316,6 +318,11 @@ class _Solver {
 
   /// The player has already put the victim down.
   late final bool victimGiven;
+
+  /// The run starts from the player's placements, not from the empty
+  /// board: a waiting victim with one square left may then rule out its
+  /// row and column when nothing else moves ([_victimKnown]; TODO 191).
+  late final bool fromPlacements;
 
   /// The victim is placed last (GEN-031): never before every suspect is,
   /// unless the player has already done it.
@@ -394,6 +401,7 @@ class _Solver {
       if (allowed(Technique.subset)) _subsets,
       if (allowed(Technique.counting)) _counting,
       if (allowed(Technique.counting)) _generic,
+      if (fromPlacements && allowed(Technique.intersection)) _victimKnown,
       if (allowed(Technique.whatIf)) _whatIf,
     ];
     var progress = true;
@@ -519,6 +527,28 @@ class _Solver {
       }
     }
     return false;
+  }
+
+  /// A waiting victim with one square left, on a board that started from
+  /// the player's placements: nobody else can be in its row or column.
+  /// The victim is still not placed (GEN-031), so the step is told as the
+  /// squares it rules out ([LogicStep.line] null).
+  ///
+  /// Why (2026-12-02, TODO 191, GEN-026): with only Finn placed on his
+  /// square of hard-006, the facts that come before the victim's square
+  /// from the empty board were taken by the placement, the victim was
+  /// left with one square, and that square ruled nothing out: the solver
+  /// stopped on a correct board. From the empty board this never runs, so
+  /// the packs and their grades are as they were.
+  bool _victimKnown() {
+    final v = c.victim;
+    if (done[v] || cand[v].length != 1 || !_victimWaits(v)) return false;
+    final x = cand[v].first;
+    final out = <(int, int)>[];
+    for (var q = 0; q < n; q++) {
+      if (q != v) out.addAll(_filter(q, (int y) => !c.conflict(x, y)));
+    }
+    return _add(Technique.intersection, out, person: v);
   }
 
   /// The row or column all of [squares] are in, or null. (Owner,

@@ -140,7 +140,19 @@ esGlossary = <String, (String, String)>{
     'El único, la única',
     'Es verdad para quien habla y para **nadie más**: tampoco para {V}.',
   ),
+  'area': (
+    'Zona',
+    'Una habitación o un espacio del mapa, dentro de paredes gruesas, con '
+        'su nombre en una etiqueta. Todos los que están en la misma zona la '
+        'comparten.',
+  ),
   'grid': (
+    'Tablero',
+    'Todo el conjunto de casillas. Hay {un} en cada fila y en cada '
+        'columna. Algunos casos tienen dos tableros, cada uno con sus '
+        'propias filas y columnas.',
+  ),
+  'twogrids': (
     'Dos tableros',
     'Algunos casos tienen dos tableros. Cada uno tiene sus propias filas y '
         'columnas, y dentro de él nunca hay más de {un} por fila ni por '

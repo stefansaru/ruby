@@ -11,9 +11,8 @@ import '../theme/faces.dart';
 /// links: they look like the other key words (bold, no underline, no blue;
 /// owner, 2026-11-26) and a tap on one calls [onTerm] with the term's id.
 class ClueText extends StatefulWidget {
-  const ClueText(this.text, {this.style, super.key})
-    : spans = null,
-      onTerm = null;
+  const ClueText(this.text, {this.style, this.onTerm, super.key})
+    : spans = null;
 
   /// The pieces of a statement as [linkedClue] cuts them.
   const ClueText.linked(
@@ -52,7 +51,12 @@ class _ClueTextState extends State<ClueText> {
   Widget build(BuildContext context) {
     _drop();
     final bold = boldOf(DefaultTextStyle.of(context).style.merge(widget.style));
-    final spans = widget.spans;
+    // A sentence that carries links (`[[area|area]]`, a hint's or a
+    // card's words, 2026-12-02) is cut like a statement; without [onTerm]
+    // its links are only bold words.
+    final spans =
+        widget.spans ??
+        (widget.text.contains('[[') ? plainSpans(widget.text) : null);
     if (spans == null) {
       final parts = widget.text.split('**');
       return Text.rich(

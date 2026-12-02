@@ -2,7 +2,8 @@
 
 **Status: built 2026-11-26. All the copy is proposed, not approved (TODO 99).**
 
-The first tab of the case list is **Tutorial**: thirteen lessons. Each lesson is one small
+The first tab of the case list is **Tutorial**: fifteen lessons (thirteen until
+2026-12-02). Each lesson is one small
 hand-written case that shows one thing, with a walkthrough that leads the player through
 it. The easiest tier of generated cases, which carried the name "Tutorial" until
 2026-11-26, is now called **Very easy**; its id (`tutorial`) and its cases are unchanged,
@@ -51,6 +52,24 @@ for the move.
 | 11 | Looking and Steps | A tree on exactly 2 sides, seeing an object and what stops the view, steps apart, more in one area. |
 | 12 | No Touching | A case rule: nobody next to anybody, not even diagonally. |
 | 13 | One Liar | A case rule: one statement is false. Ends with what to do when stuck. |
+| 14 | Two in Two Columns | Two who can only be in the same two columns fill them: nobody else is there (the solver's *subset*). Then a row only one can still reach (*last in line*), and a row with one free square: someone stands there before you know who. Tip: full rows and columns, two in two, three in three. |
+| 15 | Crossing Squares | Someone with two squares in different rows and columns: nobody else on the other two corners of their rectangle. Three squares that all line up with one square: nobody else on it (*intersection*). Tip: the hint lights such squares too. |
+
+**Lessons 14 and 15 (owner, 2026-12-02: "Please teach in the tutorials, also the
+topics depicted in input/problem38 and 39").** Two pages of another book of the genre
+showed its advanced tips; the ideas are taught here on boards and in words of our own,
+as everywhere in the lessons. What the thirteen lessons already had: a row with one
+free square and who must be on it (lesson 4, "A row with one free square", "Who is
+it?" and its tip), and squares that all lie in one row (lesson 3, "{A} was on the
+bed"). What was missing: two people who take two columns between them, and the
+crossing squares. Each new board is built so that its idea is needed, not only shown:
+`test/data/lessons_test.dart` checks that the logic solver cannot finish lesson 14 with
+every technique below *subset*, nor lesson 15 below *intersection*, and that lesson
+15's intersections are all of the crossing kind. The "one free square" of lesson 14
+(row 2) is reasoning the solver does not have as a technique yet; its solve does not
+need it (the solver gets there by *last in line*). *Why at the end and not after lesson
+4:* the ideas are for when the simple reading stops, and new ids keep the saved ticks
+of lessons 1 to 13. Whether they should move earlier is the owner's call.
 
 Every clue family of `docs/GameRules.md` section 5 appears in a lesson except "everyone
 except" and "exact rows and columns", which the generator does not draw either.
@@ -58,7 +77,7 @@ except" and "exact rows and columns", which the generator does not draw either.
 ## How a lesson is made
 
 - **The case** is in `tool/lessons.txt`, in the text format of `docs/Levels.md`, with ids
-  `lesson-01` to `lesson-13`. It is written by hand to show its subject.
+  `lesson-01` to `lesson-15`. It is written by hand to show its subject.
 - **The steps** are in `tool/write_lessons.py`. `py -3 tool/write_lessons.py` writes both
   into `lib/lessons/lessons.dart`. That file is never edited by hand.
 - **The end of a lesson (owner, 2026-12-02).** The move that solves the case ends the
@@ -70,18 +89,16 @@ except" and "exact rows and columns", which the generator does not draw either.
   tip before it. *Why:* the lesson card lay on the solved card (L01_14) and the "tip
   for later" covered "Next lesson" (L08_13). Tips now: lesson 4 and 8 "A tip for
   later", lesson 10 "Another area" (proposed copy, 2026-12-02), lesson 11 "More in one
-  area", lesson 13 "When you are stuck".
+  area", lesson 13 "When you are stuck", lesson 14 "Rows and columns that are full",
+  lesson 15 "Squares nobody else can take" (proposed copy, 2026-12-02).
 - A step is a title, a text and either something to light (`Spot`: a grid, squares, an
   area, a row, a column, a card, the cards, a button, the hint, a notice; the solved card until 2026-12-02) or a move
   to wait for (`Act`: place someone on a square, lift someone, select a card, the hint
   button, the next step of the hint on the grid (`hintNext`, 2026-12-01), start again,
   "+").
-- **Start again inside a step does not ask first** (2026-12-01): outside a lesson, and
-  in a lesson once its walkthrough has ended or been skipped, Start again on a board
-  with someone on it asks "Clear the board?" (APP-GAM-005, owner’s ruling of
-  2026-12-01). While the step of lesson 2 that asks for the tap is on screen it clears
-  at once. *Why:* the step asked for it, and a question inside the step would be one
-  more thing for the lesson to explain.
+- **Start again clears at once** (owner, 2026-12-02: "No question, Undo is enough";
+  APP-GAM-005), in a lesson's step as everywhere. From 2026-12-01 to 2026-12-02 it asked
+  "Clear the board?" outside lesson 2's step (docs/History.md).
 - **A step may be a mistake on purpose** (`wrong: true`): the player is told to put someone
   on a wrong square to see the red cross and the piece turn red, and a later step lifts
   them.
@@ -103,6 +120,16 @@ except" and "exact rows and columns", which the generator does not draw either.
   menu says (the agent's decision, 2026-12-01; APP-UX-010). *Why:* lesson 1 says
   "Columns and rows have numbers" and other steps light a row or a column by its
   number.
+- **Words of the glossary (2026-12-02, with the glossary's agent).** A step's text and a
+  tip carry the same link marks as a statement: `[[area|area]]`, `[[grid|grid]]`,
+  `[[samearea|same area]]`, `[[twogrids|same grid]]` (or "two grids", "another grid"),
+  the first time in that text; a link is drawn bold, so no `**` round it. Taps on a
+  link do nothing while the walkthrough leads; in the solved card a tip's link opens
+  the glossary. Titles and the "teaches" line are plain text and carry none. Every
+  language marks its own word in the same places (`[[area|zone]]`, `[[grid|planszy]]`).
+  *Why:* the words the glossary explains read the same in a lesson as in a statement.
+  26 lines were marked on 2026-12-02 (`output/b5_marks.py` did it, checked line by
+  line).
 - **Limits:** a title of at most 40 characters and a text of at most 45 words (the limits
   amethyst found readable on a card over a dimmed screen).
 - **Other languages (2026-12-01).** The English lines above are the source. A language
@@ -124,7 +151,7 @@ stay the same. The scenes are everyday ones (a kitchen, a beach) in all three te
 
 Lesson 9 is about men, women, hats and glasses and is left out at Christmas
 (`atChristmas: false`, `lessonsFor` in `lib/lessons/telling.dart`), so the Christmas tab
-has twelve lessons. The reason it was left out, that no Christmas statement spoke of
+has fourteen lessons (twelve until lessons 14 and 15 came, 2026-12-02). The reason it was left out, that no Christmas statement spoke of
 them, has not held since the evening of 2026-12-01, when the owner gave Christmas the
 same statements as the other modes (GEN-042; boys and girls, `docs/features/Modes.md`).
 Whether lesson 9 should now be shown at Christmas is open (owner).
@@ -222,8 +249,8 @@ number, because its steps say so (`findOf`).
 
 ## Open
 
-- The copy of all 149 steps and tips (counted by `tool/write_lessons.py`, 2026-12-02;
-  159 before the "Solved" steps went), the titles
+- The copy of all 170 steps and tips (counted by `tool/write_lessons.py`, 2026-12-02,
+  with the 21 of lessons 14 and 15; 159 before the "Solved" steps went), the titles
   and the one-line summaries (owner, TODO 99). About 75 lines were retold on 2026-12-01
   for numbered columns, green and red pieces and the hint on the grid (TODO 128).
 - The words are also explained by the glossary since 2026-11-27, a tap away from any

@@ -136,7 +136,14 @@ void main() {
           reason: name,
         );
         expect(_near(_at(wrong, near(1.4)), standingRed), isTrue, reason: name);
-        expect(_pale(_at(right, near(4.0))), isTrue, reason: name);
+        // A head has white outside that, so that green shows on a lawn; a
+        // thing has none (owner, 2026-12-02: the white round a necklace's
+        // pearls looked "nasty").
+        if (name == 'head') {
+          expect(_pale(_at(right, near(4.0))), isTrue, reason: name);
+        } else {
+          expect(_at(right, near(4.0)).a, lessThan(0.1), reason: name);
+        }
         // Further out it is clear: the outline is thin and follows the
         // shape. Where a disc would have been there is nothing.
         expect(_at(right, near(7)).a, lessThan(0.1), reason: name);
@@ -189,6 +196,29 @@ void main() {
       // person's colour while it waits.
       final shared = await _paint(Piece.head(head, null), Standing.waiting);
       expect(_near(_at(shared, _beyond(1.4)), personColor(1)), isTrue);
+    });
+  });
+
+  testWidgets('APP-UX-014 a thing to find has no white halo and no gold edge: '
+      'nothing round it while it waits, only the thin green or red once '
+      'placed', (tester) async {
+    await tester.runAsync(() async {
+      const pearl = Color(0xFFEEDDCC);
+      final drawing = await _round(pearl);
+      // The find of a case is its silent piece.
+      final thing = Piece.thing(drawing);
+      const edge = _edgeAt * 0.92;
+      Offset out(double by) => _centre - Offset(edge + by, 0);
+      final waiting = await _paint(thing, Standing.waiting);
+      final right = await _paint(thing, Standing.right);
+      for (final by in <double>[1.2, 2.5, 4.0, 6.0]) {
+        expect(_at(waiting, out(by)).a, lessThan(0.1), reason: 'waiting $by');
+      }
+      expect(_near(_at(right, out(1.2)), standingGreen), isTrue);
+      expect(_near(_at(right, out(1.2)), silentGold), isFalse);
+      for (final by in <double>[4.0, 6.0]) {
+        expect(_at(right, out(by)).a, lessThan(0.1), reason: 'placed $by');
+      }
     });
   });
 

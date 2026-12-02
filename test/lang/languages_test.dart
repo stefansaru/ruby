@@ -121,7 +121,17 @@ void main() {
           expect(fault(line), isNull, reason: '$where: "$line"');
           final clue = s.clue;
           if (clue == null) {
-            expect(linksOf(line), isEmpty, reason: '$where: "$line"');
+            // A card or a hint links only words of the glossary ("its
+            // area", owner 2026-12-02) and the objects of the statements
+            // it quotes.
+            for (final id in linksOf(line)) {
+              if (id.startsWith(objectLink)) continue;
+              expect(
+                glossary.map((Term t) => t.id),
+                contains(id),
+                reason: '$where: "$line"',
+              );
+            }
             continue;
           }
           final c = s.c!;
@@ -129,7 +139,7 @@ void main() {
           final terms = links.where((String id) => !id.startsWith(objectLink));
           expect(
             terms.toSet(),
-            termsOfClue(clue).toSet(),
+            termsOfClue(clue, c).toSet(),
             reason: '$where: "$line"',
           );
           expect(terms.length, terms.toSet().length, reason: '$where: "$line"');
@@ -173,7 +183,7 @@ void main() {
           final terms = links.where((String id) => !id.startsWith(objectLink));
           expect(
             terms.toSet(),
-            termsOfClue(clue).toSet(),
+            termsOfClue(clue, c).toSet(),
             reason: '$code ${c.id}: "$line"',
           );
           final objects = <String>{

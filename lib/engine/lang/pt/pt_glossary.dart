@@ -103,7 +103,15 @@ brGlossary = <String, (String, String)>{
     'O único, a única',
     'É verdade só para quem fala: para **mais ninguém**, nem para {V}.',
   ),
+  'area': (
+    'Área',
+    'Um cômodo ou uma zona do mapa, dentro de paredes grossas, com o nome em uma etiqueta. Todos que estão na mesma área a compartilham.',
+  ),
   'grid': (
+    'Grade',
+    'O tabuleiro inteiro de quadrados. Em cada linha e em cada coluna fica só {um_dos}. Alguns casos têm duas grades, cada uma com as suas próprias linhas e colunas.',
+  ),
+  'twogrids': (
     'Duas grades',
     'Alguns casos têm duas grades. Cada uma tem as suas linhas e colunas, e dentro dela só {um_dos} fica em cada linha e em cada coluna. Na **mesma grade** quer dizer que os dois estão em uma delas.',
   ),
@@ -188,7 +196,15 @@ ptGlossary = <String, (String, String)>{
     'Outros na área',
     'Conta todos os outros que estão na área de quem fala; {V} também conta. **Exatamente 1** quer dizer um: nem dois, nem nenhum.',
   ),
+  'area': (
+    'Área',
+    'Uma divisão ou zona do mapa, dentro de paredes grossas, com o nome numa etiqueta. Todos os que estão na mesma área partilham-na.',
+  ),
   'grid': (
+    'Grelha',
+    'O tabuleiro inteiro de quadrados. Em cada linha e em cada coluna fica só {um_dos}. Alguns casos têm duas grelhas, cada uma com as suas próprias linhas e colunas.',
+  ),
+  'twogrids': (
     'Duas grelhas',
     'Alguns casos têm duas grelhas. Cada uma tem as suas linhas e colunas, e dentro dela só {um_dos} fica em cada linha e em cada coluna. Na **mesma grelha** quer dizer que os dois estão numa delas.',
   ),

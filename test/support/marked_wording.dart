@@ -48,9 +48,7 @@ const List<String> markedGetters = <String>[
   'noticeNoRandomCase',
   'hintButton',
   'restartButton',
-  'restartAsk',
-  'restartClear',
-  'restartCancel',
+  'undoButton',
   'closeButton',
   'zoomResetButton',
   'moreButton',
@@ -133,11 +131,7 @@ class MarkedWording extends WordingEnGb {
   @override
   String get restartButton => _m(super.restartButton);
   @override
-  String get restartAsk => _m(super.restartAsk);
-  @override
-  String get restartClear => _m(super.restartClear);
-  @override
-  String get restartCancel => _m(super.restartCancel);
+  String get undoButton => _m(super.undoButton);
   @override
   String get closeButton => _m(super.closeButton);
   @override

@@ -78,6 +78,146 @@ void main() {
     expect(s.notes, isEmpty);
   });
 
+  test('APP-GAM-017 a stroke of crosses: a press on an empty square crosses '
+      'it and every square passed; a press on a cross erases instead; '
+      'squares that take no cross are passed over', () {
+    final c = parseCase(starterCase);
+    final s = CaseSession(c);
+    final free = <int>[
+      for (final x in c.cells)
+        if (c.canOccupy(x.index)) x.index,
+    ];
+    final table = at(c, 2, 4);
+    expect(c.canOccupy(table), isFalse);
+    expect(s.stroke, isNull);
+    // Painting.
+    expect(s.startNotes(free[0]), isTrue);
+    expect(s.stroke, isTrue);
+    expect(s.strokeNote(free[1]), isTrue);
+    // The same square again, and a table: nothing.
+    expect(s.strokeNote(free[1]), isFalse);
+    expect(s.strokeNote(table), isFalse);
+    expect(s.strokeNote(free[2]), isTrue);
+    s.endNotes();
+    expect(s.stroke, isNull);
+    expect(s.notes, <int>{free[0], free[1], free[2]});
+    // No stroke under way: a move does nothing.
+    expect(s.strokeNote(free[3]), isFalse);
+    // Erasing: it starts on a cross.
+    expect(s.startNotes(free[1]), isTrue);
+    expect(s.stroke, isFalse);
+    // An empty square passed is not crossed by an erasing stroke.
+    expect(s.strokeNote(free[3]), isFalse);
+    expect(s.strokeNote(free[2]), isTrue);
+    s.endNotes();
+    expect(s.notes, <int>{free[0]});
+    // A press on a piece or a table starts nothing.
+    s.place(0, free[4]);
+    expect(s.startNotes(free[4]), isFalse);
+    expect(s.startNotes(table), isFalse);
+    expect(s.stroke, isNull);
+    // A solved board starts nothing.
+    s.clear();
+    for (var p = 0; p < c.people.length; p++) {
+      s.place(p, c.solution![p]);
+    }
+    expect(
+      s.startNotes(free.firstWhere((int x) => s.personAt(x) < 0)),
+      isFalse,
+    );
+  });
+
+  test('APP-GAM-005 undo takes back every action, one at a time, to the '
+      'empty board: a placement with the cross it took, a lift, a cross, a '
+      'whole stroke as one, and Start again', () {
+    final c = parseCase(starterCase);
+    final s = CaseSession(c);
+    final answer = c.solution!;
+    final free = <int>[
+      for (final x in c.cells)
+        if (c.canOccupy(x.index) && !answer.contains(x.index)) x.index,
+    ];
+    expect(s.canUndo, isFalse);
+    expect(s.undo(), isFalse);
+    // Boards seen after each action, to come back through in reverse.
+    final seen = <(List<int>, Set<int>, int)>[];
+    void mark() => seen.add((List<int>.of(s.pos), s.notes, s.selected));
+
+    mark();
+    s.toggleNote(answer[0]); // one cross
+    mark();
+    s.tap(answer[0]); // a placement that takes the cross
+    expect(s.notes, isEmpty);
+    mark();
+    s.startNotes(free[0]); // a stroke of three
+    s
+      ..strokeNote(free[1])
+      ..strokeNote(free[2])
+      ..endNotes();
+    mark();
+    s.tap(answer[0]); // a lift
+    expect(s.pos[0], -1);
+    mark();
+    s.tap(answer[0]); // and back
+    mark();
+    // A refused placement and a select are not actions.
+    expect(s.place(1, at(c, 2, 4)), isFalse);
+    s.select(2);
+    s.select(1);
+    s.clear(); // Start again
+    expect(s.empty && s.notes.isEmpty, isTrue);
+    expect(s.canUndo, isTrue);
+    for (var i = seen.length - 1; i >= 0; i--) {
+      expect(s.undo(), isTrue, reason: 'step $i');
+      final (pos, notes, _) = seen[i];
+      expect(s.pos, pos, reason: 'step $i');
+      expect(s.notes, notes, reason: 'step $i');
+    }
+    expect(s.canUndo, isFalse);
+    expect(s.empty, isTrue);
+    // The selection comes back with the board: the placement selected the
+    // next person, and its undo selects the first again.
+    s.tap(answer[0]);
+    expect(s.selected, isNot(0));
+    s.undo();
+    expect(s.selected, 0);
+    // A Start again on an empty board is nothing to undo.
+    s.clear();
+    expect(s.canUndo, isFalse);
+    // An erasing stroke that passes an empty square leaves it empty, and
+    // its undo brings back the one cross it took.
+    s.toggleNote(free[0]);
+    s.startNotes(free[0]);
+    s
+      ..strokeNote(free[3])
+      ..endNotes();
+    expect(s.undo(), isTrue);
+    expect(s.notes, <int>{free[0]});
+    // Undo in the middle of a stroke ends it first: the stroke is undone.
+    s.startNotes(free[1]);
+    s.strokeNote(free[2]);
+    expect(s.undo(), isTrue);
+    expect(s.stroke, isNull);
+    expect(s.notes, <int>{free[0]});
+  });
+
+  test('APP-GAM-005 a solved board cannot be undone, but Start again on it '
+      'can, which brings the solved board back', () {
+    final c = parseCase(starterCase);
+    final s = CaseSession(c);
+    for (var p = 0; p < c.people.length; p++) {
+      s.place(p, c.solution![p]);
+    }
+    expect(s.solved, isTrue);
+    expect(s.canUndo, isFalse);
+    expect(s.undo(), isFalse);
+    s.clear();
+    expect(s.canUndo, isTrue);
+    expect(s.undo(), isTrue);
+    expect(s.complete && s.solved, isTrue);
+    expect(s.canUndo, isFalse);
+  });
+
   test('GEN-001 APP-GAM-001 people sharing a row or column are reported, not refused', () {
     final c = parseCase(starterCase);
     final s = CaseSession(c)

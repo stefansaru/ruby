@@ -10,7 +10,6 @@ import '../../model.dart';
 import '../../story.dart';
 import '../../wrong_square.dart';
 import '../base.dart';
-import '../marks.dart';
 import '../words.dart';
 import 'es_names.dart';
 import 'es_statements.dart';
@@ -44,7 +43,8 @@ mixin EsStory on WordingBase, EsNames, EsCommon {
     }
     final f = findWords(find);
     return '**${capital(f.noun.el)} ${f.noun.word} ${f.what}.** '
-        'Exactamente ${oneOfThem(castOf(c, mode))} está en su zona.';
+        'Exactamente ${oneOfThem(castOf(c, mode))} está en su '
+        "${term('area', 'zona')}.";
   }
 
   @override
@@ -207,11 +207,12 @@ mixin EsHints on WordingBase, EsNames, EsCommon, EsStory {
       // "La zona de la víctima", not "esa zona": said also when the area
       // is not yet one the grid can light (2026-12-02, TODO 186).
       if (find.key == 'victim') {
-        return 'La víctima estaba a solas con el asesino, así que en la zona '
-            'de la víctima hay exactamente **dos** personas.';
+        return 'La víctima estaba a solas con el asesino, así que en la '
+            "${term('area', 'zona')} de la víctima hay exactamente **dos** "
+            'personas.';
       }
       final f = findWords(find);
-      final zone = 'la zona ${f.noun.withDel}';
+      final zone = "la ${term('area', 'zona')} ${f.noun.withDel}";
       if (find.named) {
         return 'Un gato ${f.didIt}, así que en $zone hay exactamente '
             '**dos**.';
@@ -226,7 +227,8 @@ mixin EsHints on WordingBase, EsNames, EsCommon, EsStory {
     }
     if (index == noTouchRule) return '${noTouching(castOf(c, mode))}.';
     final what = c.clues[index];
-    final text = stripLinks(clue(c, what, mode));
+    // The statement keeps its links, as in English (2026-12-02).
+    final text = clue(c, what, mode);
     final speaker = what.subject;
     if (index == lie) {
       final whose = speaker == null

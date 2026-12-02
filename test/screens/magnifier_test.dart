@@ -216,9 +216,7 @@ void main() {
     expect(_grid(tester).target, c.victim);
     await tester.pump(_second);
     await tester.tap(find.byTooltip('Start again'));
-    await tester.pump();
-    // Someone is on the board: Start again asks first (APP-GAM-005).
-    await tester.tap(find.byKey(const ValueKey<String>('restart-clear')));
+    // Start again clears at once (owner, 2026-12-02; APP-GAM-005).
     await tester.pump();
     expect(_grid(tester).target, -1);
     await tester.pumpAndSettle();

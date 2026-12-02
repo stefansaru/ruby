@@ -133,11 +133,7 @@ mixin RoUi on WordingBase, RoNames, RoCommon {
   @override
   String get restartButton => 'Ia-o de la capăt';
   @override
-  String get restartAsk => 'Golești grila?';
-  @override
-  String get restartClear => 'Golește';
-  @override
-  String get restartCancel => 'Renunță';
+  String get undoButton => 'Anulează';
   @override
   String get closeButton => 'Închide';
   @override

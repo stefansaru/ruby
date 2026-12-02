@@ -150,9 +150,17 @@ class Art {
   /// the same kind side by side ... drawn in different variants so they
   /// read as two things"; APP-UX-013); where it is not drawn, the one
   /// drawing there is. The glossary and the books' lists show variant 0.
-  ui.Image? object(String kind, [int variant = 0]) {
+  ui.Image? object(String kind, [int variant = 0]) =>
+      _images[objectName(kind, variant)];
+
+  /// The name of the drawing [object] shows for [kind] and [variant]:
+  /// `objects/<name>_2` for variant 1 where it is drawn, else
+  /// `objects/<name>`. Which way it faces depends on it (APP-UX-016).
+  String objectName(String kind, [int variant = 0]) {
     final name = 'objects/${artName(kind)}';
-    return (variant.isOdd ? _images['${name}_2'] : null) ?? _images[name];
+    return variant.isOdd && _images.containsKey('${name}_2')
+        ? '${name}_2'
+        : name;
   }
 
   /// The first drawing of a long object, lying left to right; of a
@@ -174,21 +182,35 @@ class Art {
   /// straight drawing along its length, so a diving board's plate comes to
   /// the bottom or right end: a mirror, not a half turn, so the light still
   /// falls from the left (across) or the top (down).
-  LongArt? long(String kind, Lie way, int pick, {bool mirror = false}) {
+  ///
+  /// [back] (from `mirrorBack`, facing.dart; APP-UX-016) answers, for the
+  /// name of the drawing chosen (`wide/bed_h1`), whether it is mirrored
+  /// left to right to turn its back to the nearer wall. Only a drawing
+  /// laid unturned is asked. No kind is both mounted and backed; were one
+  /// both, the two mirrors would undo each other across.
+  LongArt? long(
+    String kind,
+    Lie way,
+    int pick, {
+    bool mirror = false,
+    bool Function(String drawing)? back,
+  }) {
     final base = 'wide/${artName(kind)}';
-    final own = <ui.Image>[];
+    final own = <String>[];
     for (var n = 1; ; n++) {
-      final image = _images['${base}_${way.name}$n'];
-      if (image == null) break;
-      own.add(image);
+      final name = '${base}_${way.name}$n';
+      if (!_images.containsKey(name)) break;
+      own.add(name);
     }
     final flip = mirror && !way.corner;
     if (own.isNotEmpty) {
       final down = way == Lie.v;
+      final name = own[pick.abs() % own.length];
+      final turn = !way.corner && (back?.call(name) ?? false);
       return LongArt(
-        own[pick.abs() % own.length],
+        _images[name]!,
         0,
-        flipX: flip && !down,
+        flipX: (flip && !down) != turn,
         flipY: flip && down,
       );
     }

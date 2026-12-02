@@ -24,6 +24,7 @@ import '../widgets/bar_title.dart';
 import '../widgets/case_grid.dart';
 import '../widgets/clue_text.dart';
 import '../widgets/piece.dart';
+import '../widgets/pixel_undo.dart';
 import '../widgets/term_picture.dart';
 import '../widgets/ui_art.dart';
 import '../widgets/walkthrough.dart';
@@ -571,6 +572,36 @@ class _CaseScreenState extends State<CaseScreen> with TickerProviderStateMixin {
     message = null;
   }
 
+  /// Once the solved card has taken its room above the list, no card is
+  /// left cut by the top of the list: one that is cut is scrolled down
+  /// whole into view. Cut there, under the solved card, a card looked as
+  /// if the solved card lay over it (owner, 2026-12-02, "She was in the
+  /// Hall" half hidden). One cut at the bottom of the list reads as more
+  /// to come, and stays.
+  void _snapList() {
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (!mounted || !cardsScroll.hasClients) return;
+      final view = cardsKey.currentContext?.findRenderObject();
+      if (view is! RenderBox || !view.attached) return;
+      final top = view.localToGlobal(Offset.zero).dy;
+      for (final key in cardKeys) {
+        final box = key.currentContext?.findRenderObject();
+        if (box is! RenderBox || !box.attached) continue;
+        final start = box.localToGlobal(Offset.zero).dy;
+        final end = start + box.size.height;
+        if (start < top - 0.5 && end > top + 0.5) {
+          // Its top to the top of the list, with the list's own padding.
+          final to = (cardsScroll.offset - (top - start) - 4).clamp(
+            0.0,
+            cardsScroll.position.maxScrollExtent,
+          );
+          cardsScroll.jumpTo(to);
+          return;
+        }
+      }
+    });
+  }
+
   void _tapCell(int cell) {
     // A step that asks for a square takes that square only, and a step
     // that asks for something else takes no square.
@@ -587,17 +618,50 @@ class _CaseScreenState extends State<CaseScreen> with TickerProviderStateMixin {
     _did(Act.lift);
   }
 
-  /// A long press on a square: the player's own cross goes on or off
-  /// (APP-GAM-017). The session says whether the square takes one. Not
+  /// A long press on a square starts a stroke of the player's own crosses
+  /// (APP-GAM-017; owner, 2026-12-02): it crosses the square, or takes
+  /// its cross away, and the finger moved on does the same to every
+  /// square it passes. The session says what each square takes. Not
   /// while a walkthrough leads: no step asks for it.
   void _noteCell(int cell) {
     if (_step != null) return;
     var changed = false;
     setState(() {
       _clearMessage();
-      changed = session.toggleNote(cell);
+      changed = session.startNotes(cell);
     });
     if (changed) Sounds.play(Sfx.tap);
+  }
+
+  /// The finger of a stroke of crosses passed over [cell].
+  void _strokeCell(int cell) {
+    if (session.stroke == null) return;
+    var changed = false;
+    setState(() => changed = session.strokeNote(cell));
+    if (changed) Sounds.play(Sfx.tap);
+  }
+
+  /// The finger came up: the stroke is one action for Undo.
+  void _endStroke() {
+    if (session.stroke == null) return;
+    setState(session.endNotes);
+  }
+
+  /// The undo arrow (owner, 2026-12-02; APP-GAM-005): takes back the last
+  /// action, as the session keeps them. Off while a walkthrough leads (no
+  /// step asks for it) and when there is nothing to take back.
+  void _undo() {
+    if (_step != null || !session.canUndo) return;
+    Sounds.play(Sfx.button);
+    targetPulse.stop();
+    setState(() {
+      found = -1;
+      steady = false;
+      session.undo();
+      _clearMessage();
+      _endWalk();
+      _showSelected();
+    });
   }
 
   void _placeOrLift(int cell) {
@@ -640,6 +704,7 @@ class _CaseScreenState extends State<CaseScreen> with TickerProviderStateMixin {
       if (session.solved) {
         // The whole grid is seen when the case is solved.
         zoomKey.currentState?.reset();
+        _snapList();
         Progress.markSolved(c.id);
         // The piece that was placed last is the one that pulses.
         _targetFound(session.personAt(cell));
@@ -770,25 +835,12 @@ class _CaseScreenState extends State<CaseScreen> with TickerProviderStateMixin {
     );
   }
 
-  /// Start again. On a board with someone on it the game asks first
-  /// (owner, 2026-12-01; APP-GAM-005), so a slip of the finger does not
-  /// lose a solve. It does not ask on an empty board (nothing to lose),
-  /// nor while a walkthrough step leads: the step itself asked for the
-  /// tap (lesson 2), and a question in the middle of it would be a second
-  /// thing to explain.
-  Future<void> _restart() async {
+  /// Start again: the board is cleared at once, with no question, and one
+  /// Undo brings it back (owner, 2026-12-02: "No question, Undo is
+  /// enough"; APP-GAM-005). From 2026-12-01 it asked "Clear the board?"
+  /// first (docs/History.md).
+  void _restart() {
     if (!_allowed(Act.restart)) return;
-    if (_step == null && !session.empty) {
-      _idle?.cancel();
-      Sounds.play(Sfx.menuOpen);
-      final clear = await askClearBoard(context);
-      if (!mounted) return;
-      if (!clear) {
-        Sounds.play(Sfx.menuClose);
-        _restartIdle();
-        return;
-      }
-    }
     Sounds.play(Sfx.button);
     targetPulse.stop();
     setState(() {
@@ -853,6 +905,8 @@ class _CaseScreenState extends State<CaseScreen> with TickerProviderStateMixin {
                         gridIndex: g,
                         onTapCell: _tapCell,
                         onLongPressCell: _noteCell,
+                        onLongPressMoveCell: _strokeCell,
+                        onLongPressEnd: _endStroke,
                         mode: mode,
                         heads: Progress.heads.value,
                         numbers: numbers,
@@ -996,12 +1050,34 @@ class _CaseScreenState extends State<CaseScreen> with TickerProviderStateMixin {
     // 28 pixels on the dark wood; the buttons round them, their tooltips
     // and their 48 pixels of touch are Material's.
     const barIcon = 28.0;
+    // The bar, as the owner laid it out (2026-12-02; APP-UX-012):
+    // [back][start again] title ... [undo][hint][menu]. Start again
+    // beside the back arrow, away from the hint and the undo arrow the
+    // thumb uses most.
+    final back = ModalRoute.of(context)?.impliesAppBarDismissal ?? false;
+    final restart = IconButton(
+      key: restartKey,
+      tooltip: words.restartButton,
+      icon: const UiIcon(
+        UiArt.restart,
+        fallback: Icons.restart_alt,
+        size: barIcon,
+      ),
+      onPressed: _restart,
+    );
+    final canUndo = session.canUndo && now == null;
     final screen = Scaffold(
       backgroundColor: Colors.transparent,
       appBar: PixelAppBar(
         look: ModeLook.of(context),
+        leading: Row(
+          mainAxisSize: MainAxisSize.min,
+          children: <Widget>[if (back) const BackButton(), restart],
+        ),
+        leadingWidth: back ? 96 : 48,
         // Whole, on two lines when it is long: never cut with "…".
         title: BarTitle(words.caseTitle(c.id, c.title)),
+        titleSpacing: 4,
         actions: <Widget>[
           // While the grids are enlarged: the way back to the whole of
           // them, here in the bar, where it covers no square.
@@ -1016,6 +1092,21 @@ class _CaseScreenState extends State<CaseScreen> with TickerProviderStateMixin {
               ),
               onPressed: () => zoomKey.currentState?.reset(),
             ),
+          // Faint and dead when there is nothing to take back.
+          IconButton(
+            key: const ValueKey<String>('undo'),
+            tooltip: words.undoButton,
+            icon: Opacity(
+              opacity: canUndo ? 1 : 0.35,
+              child: const UiIcon(
+                UiArt.undo,
+                fallback: null,
+                fallbackWidget: PixelUndo(size: barIcon),
+                size: barIcon,
+              ),
+            ),
+            onPressed: canUndo ? _undo : null,
+          ),
           IconButton(
             key: hintKey,
             tooltip: words.hintButton,
@@ -1025,16 +1116,6 @@ class _CaseScreenState extends State<CaseScreen> with TickerProviderStateMixin {
               size: barIcon,
             ),
             onPressed: _hint,
-          ),
-          IconButton(
-            key: restartKey,
-            tooltip: words.restartButton,
-            icon: const UiIcon(
-              UiArt.restart,
-              fallback: Icons.restart_alt,
-              size: barIcon,
-            ),
-            onPressed: _restart,
           ),
           // A lesson is told in the story it was opened in, and while its
           // walkthrough leads, only the lit control answers.
@@ -1178,7 +1259,8 @@ class _CaseScreenState extends State<CaseScreen> with TickerProviderStateMixin {
                           crossAxisAlignment: CrossAxisAlignment.start,
                           children: <Widget>[
                             ClueText(
-                              at.text,
+                              at.marked,
+                              onTerm: _onTerm,
                               key: const ValueKey<String>('hint-text'),
                             ),
                             if (last && open.closing.isNotEmpty)
@@ -1304,6 +1386,13 @@ class _CaseScreenState extends State<CaseScreen> with TickerProviderStateMixin {
   /// The words of a statement that the glossary explains are links to
   /// their page. Not while a lesson's walkthrough is leading: there a tap
   /// on a card must be the tap the step waits for.
+  /// Opens the card of a word of the glossary or of an object, with the
+  /// drawings this grid shows of it (owner, 2026-12-02). Null while a
+  /// lesson's walkthrough leads.
+  ValueChanged<String>? get _onTerm => step != null
+      ? null
+      : (String id) => showTerm(context, id, mode, numbers: numbers, c: c);
+
   Widget _statement(String text, ClueMark mark, {Clue? clue}) => Padding(
     padding: const EdgeInsets.symmetric(vertical: 2),
     child: Row(
@@ -1342,14 +1431,8 @@ class _CaseScreenState extends State<CaseScreen> with TickerProviderStateMixin {
         ),
         Expanded(
           child: clue == null
-              ? ClueText(text)
-              : ClueText.linked(
-                  linkedClue(c, clue, mode),
-                  onTerm: step != null
-                      ? null
-                      : (String id) =>
-                            showTerm(context, id, mode, numbers: numbers),
-                ),
+              ? ClueText(text, onTerm: _onTerm)
+              : ClueText.linked(linkedClue(c, clue, mode), onTerm: _onTerm),
         ),
       ],
     ),
@@ -1461,7 +1544,9 @@ class _CaseScreenState extends State<CaseScreen> with TickerProviderStateMixin {
                         ),
                         if (person.isVictim)
                           _statement(
-                            describeVictim(c, mode),
+                            // With its links: "its area" opens the card
+                            // of an area (owner, 2026-12-02).
+                            words.victimLine(c, mode),
                             session.victimMark,
                           )
                         else
@@ -1648,7 +1733,10 @@ class _CaseScreenState extends State<CaseScreen> with TickerProviderStateMixin {
                                         .titleSmall,
                                   ),
                                   const SizedBox(height: 2),
-                                  ClueText(lessonText(tip.text, c, mode)),
+                                  ClueText(
+                                    lessonText(tip.text, c, mode),
+                                    onTerm: _onTerm,
+                                  ),
                                 ],
                               ),
                             ),
@@ -1727,26 +1815,14 @@ class _CaseScreenState extends State<CaseScreen> with TickerProviderStateMixin {
 
 /// "Leave the lesson? You will start it again from the beginning." with
 /// "Stay" and "Leave" (owner, 2026-12-02; APP-GAM-008): true when the
-/// player chose Leave. Drawn as [askClearBoard] is.
+/// player chose Leave. On the card of the art as the language list is
+/// drawn (APP-UX-012), else Material's dialog.
 Future<bool> askLeaveLesson(BuildContext context) => _ask(
   context,
   key: 'lesson-leave',
   question: words.lessonLeaveAsk,
   no: words.lessonStay,
   yes: words.lessonLeave,
-);
-
-/// "Clear the board?" with "Clear" and "Cancel" (owner, 2026-12-01;
-/// APP-GAM-005): true when the player chose Clear. On the card of the art
-/// as the language list is drawn (APP-UX-012), else Material's dialog.
-Future<bool> askClearBoard(BuildContext context) => _ask(
-  context,
-  key: 'restart',
-  question: words.restartAsk,
-  no: words.restartCancel,
-  yes: words.restartClear,
-  noKey: 'restart-cancel',
-  yesKey: 'restart-clear',
 );
 
 /// A small question with two answers, on the card of the art when there is

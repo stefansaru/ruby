@@ -1,6 +1,6 @@
 /// French: the titles and explanations of the glossary. `**` marks bold;
-/// `{V}` is the silent piece of the story and `{ones}` its people or cats
-/// (filled by [FrGlossary.termText]). `{V}` is always written where no
+/// `{V}` is the silent piece of the story, `{ones}` its people or cats and
+/// `{one}` one of them with its article (filled by [FrGlossary.termText]). `{V}` is always written where no
 /// word has to agree with it or contract with it.
 library;
 
@@ -10,6 +10,20 @@ import 'fr_names.dart';
 
 const Map<String, (String title, String text)> frGlossary =
     <String, (String, String)>{
+      // Agent draft of the owner's copy of 2026-12-02; no French speaker
+      // has read it (TODO 142).
+      'area': (
+        'Zone',
+        'Une pièce ou un espace de la carte, entouré de murs épais, avec son '
+            'nom sur une étiquette. Tous ceux qui sont dans la même zone la '
+            'partagent.',
+      ),
+      'grid': (
+        'Grille',
+        'Tout le plateau de cases. Il y a {one} dans chaque ligne et dans '
+            'chaque colonne. Certaines enquêtes ont deux grilles, chacune '
+            'avec ses propres lignes et colonnes.',
+      ),
       'rowcol': (
         'Ligne et colonne',
         'Les colonnes et les lignes portent des **numéros**, écrits autour de '
@@ -142,7 +156,7 @@ const Map<String, (String title, String text)> frGlossary =
         "Vrai pour celui qui parle et pour **personne d'autre** : {V} compte "
             'aussi.',
       ),
-      'grid': (
+      'twogrids': (
         'Deux grilles',
         'Certaines enquêtes ont deux grilles. Chacune a ses propres lignes et '
             "colonnes : dans une grille, il n'y a jamais deux {ones} dans la "
@@ -194,6 +208,11 @@ mixin FrGlossary on WordingBase {
           Mode.detective => 'personnes',
           Mode.cat => 'chats',
           Mode.christmas => 'amis',
+        })
+        .replaceAll('{one}', switch (mode) {
+          Mode.detective => 'une personne',
+          Mode.cat => 'un chat',
+          Mode.christmas => 'un ami',
         })
         // The rule against touching binds the mouse too: no "chat".
         .replaceAll('{nobody}', mode == Mode.cat ? 'aucun' : 'personne'),

@@ -137,7 +137,9 @@ mixin FrStatements on WordingBase, FrCommon {
     final have = _verb('avoir', neg, plural, infinitive);
     final denied = neg != FrNeg.none;
     // With two grids a row or column number means the speaker's own grid.
-    final ofGrid = c.grids.length > 1 ? ' de $poss grille' : '';
+    final ofGrid = c.grids.length > 1
+        ? ' de $poss ${term('twogrids', 'grille')}'
+        : '';
     switch (t) {
       case Not(:final CellTest inner):
         return phrase(
@@ -177,13 +179,16 @@ mixin FrStatements on WordingBase, FrCommon {
         return '$be dans la **${term('rowcol', 'colonne ${col + 1}')}**'
             '$ofGrid';
       case InGrid(:final grid):
-        return '$be sur la ${term('grid', 'grille')} **${gridName(c, grid)}**';
+        return '$be sur la ${term('twogrids', 'grille')} **${gridName(c, grid)}**';
       case OnBorder():
-        return '$be au **${term('edge', 'bord')}** de la grille';
+        return '$be au **${term('edge', 'bord')}** de la '
+            '${term('grid', 'grille')}';
       case GridCorner():
-        return '$be dans un **${term('corner', 'coin')}** de la grille';
+        return '$be dans un **${term('corner', 'coin')}** de la '
+            '${term('grid', 'grille')}';
       case AreaCorner():
-        return '$be dans un **${term('areacorner', 'coin')}** de $poss zone';
+        return '$be dans un **${term('areacorner', 'coin')}** de $poss '
+            '${term('area', 'zone')}';
       case Sees(:final int kind):
         return '${_see(neg, plural, infinitive)} '
             '${denied ? deObject(c, kind) : aObject(c, kind)}';
@@ -394,12 +399,13 @@ mixin FrStatements on WordingBase, FrCommon {
             return "$he n'était **pas** dans la "
                 '${term('samearea', 'même zone')} ${queNamed(other)}.';
           case RelKind.sameGrid:
-            return '$he était sur la **${term('grid', 'même grille')}** '
+            return '$he était sur la **${term('twogrids', 'même grille')}** '
                 '${queNamed(other)}.';
           case RelKind.samePosition:
             return '$he était à la '
                 '**${term('position', 'même position')}** '
-                '${queNamed(other)}, sur une autre grille.';
+                '${queNamed(other)}, sur une autre '
+                '${term('twogrids', 'grille')}.';
           case RelKind.distance:
             return '$he était à exactement '
                 '**${term('steps', '${a!} pas')}** ${deNamed(other)} '
@@ -408,25 +414,25 @@ mixin FrStatements on WordingBase, FrCommon {
       case Alone():
         final only = '**${term('alone', alone)}**';
         return thing == null
-            ? '$he était $only dans sa zone.'
-            : "$he était $only dans sa zone ; $theThing n'y était pas.";
+            ? '$he était $only dans sa ${term('area', 'zone')}.'
+            : "$he était $only dans sa ${term('area', 'zone')} ; $theThing n'y était pas.";
       case AloneWith(:final List<int> others):
         final gone = thing == null || others.contains(c.victim)
             ? '.'
             : " ; $theThing n'y était pas.";
         return '$he était **${term('alonewith', '$alone avec')}** '
-            '${joined(others.map(named).toList(), 'et')} dans sa zone$gone';
+            '${joined(others.map(named).toList(), 'et')} dans sa ${term('area', 'zone')}$gone';
       case Others(who: final Selector sel, :final int count):
         // Only "other people" counts the thing: it is no man and no woman.
         if (thing != null && sel.gender == null && sel.trait == null) {
           return count == 0
               ? "$he n'était avec "
-                    "**${term('others', "personne d'autre")}** dans sa zone ; "
+                    "**${term('others', "personne d'autre")}** dans sa ${term('area', 'zone')} ; "
                     "$theThing n'y était pas."
               : 'En comptant $theThing, ${he.toLowerCase()} était avec '
                     'exactement **$count** '
                     '${term('others', count == 1 ? 'autre' : 'autres')} '
-                    'dans sa zone.';
+                    'dans sa ${term('area', 'zone')}.';
         }
         final (String noun, bool fem) = who(sel, count, c, mode, find);
         // A woman is not "another man": when the speaker is not of the
@@ -437,11 +443,11 @@ mixin FrStatements on WordingBase, FrCommon {
         String other(String word) => apart ? '' : '${term('others', word)} ';
         if (count == 0) {
           return "$he n'était $with_ **${fem ? 'aucune' : 'aucun'}** "
-              '${other('autre')}$noun dans sa zone.';
+              '${other('autre')}$noun dans sa ${term('area', 'zone')}.';
         }
         return '$he était $with_ exactement **$count** '
             '${other(count == 1 ? 'autre' : 'autres')}$noun '
-            'dans sa zone.';
+            'dans sa ${term('area', 'zone')}.';
       case OnlyOne(:final CellTest test):
         final only =
             '$he était **${term('only', male ? 'le seul' : 'la seule')}** à '

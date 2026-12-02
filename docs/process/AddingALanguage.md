@@ -494,6 +494,7 @@ The analyser lists every member still missing as soon as your class no longer ex
 - `noticeFitsButWrong`
 - `hintButton`: The buttons and marks of the case screen.
 - `restartButton`
+- `undoButton`: The undo arrow of the case bar (owner, 2026-12-02).
 - `closeButton`
 - `zoomResetButton`: The button that brings all of a zoomed grid back into view (in the case's bar since the night of 2026-12-01).
 - `moreButton`

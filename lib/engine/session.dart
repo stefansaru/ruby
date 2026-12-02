@@ -59,6 +59,30 @@ class Hint {
   final int? lie;
 }
 
+/// The board as it was before one action of the player's: where everyone
+/// stood, the player's crosses and who was selected ([CaseSession.undo]).
+class _Board {
+  _Board(CaseSession s)
+    : pos = List<int>.of(s.pos),
+      notes = Set<int>.of(s._notes),
+      selected = s._selected;
+  final List<int> pos;
+  final Set<int> notes;
+  final int selected;
+
+  bool sameAs(CaseSession s) =>
+      _sameList(pos, s.pos) &&
+      notes.length == s._notes.length &&
+      notes.containsAll(s._notes);
+
+  static bool _sameList(List<int> a, List<int> b) {
+    for (var i = 0; i < a.length; i++) {
+      if (a[i] != b[i]) return false;
+    }
+    return true;
+  }
+}
+
 class CaseSession {
   /// Throws an [ArgumentError] for a case without a certified solution of
   /// one square per person: a played case always has one, and [solved],
@@ -112,7 +136,9 @@ class CaseSession {
   /// stays on them, so that the player sees the mistake where they made
   /// it (owner, 2026-12-01; APP-GAM-015). Once the case is solved taps
   /// change nothing.
-  TapOutcome tap(int cell) {
+  TapOutcome tap(int cell) => _action(() => _tap(cell));
+
+  TapOutcome _tap(int cell) {
     if (complete && solved) return TapOutcome.ignored;
     final there = personAt(cell);
     if (there >= 0) {
@@ -134,13 +160,67 @@ class CaseSession {
   /// instead of being stopped by it.
   bool place(int person, int cell) {
     RangeError.checkValidIndex(person, pos, 'person');
-    if (cell < 0 || cell >= c.cells.length || !c.canOccupy(cell)) return false;
-    final there = personAt(cell);
-    if (there >= 0 && there != person) return false;
-    pos[person] = cell;
-    // A cross of the player's never stops a placement: the piece takes
-    // the square, and the cross goes.
-    _notes.remove(cell);
+    return _action(() {
+      if (cell < 0 || cell >= c.cells.length || !c.canOccupy(cell)) {
+        return false;
+      }
+      final there = personAt(cell);
+      if (there >= 0 && there != person) return false;
+      pos[person] = cell;
+      // A cross of the player's never stops a placement: the piece takes
+      // the square, and the cross goes (and comes back with an undo).
+      _notes.remove(cell);
+      return true;
+    });
+  }
+
+  // The undo history (owner, 2026-12-02: "should have an undo button for
+  // this kind of situation, or when adding different characters and you
+  // want to undo"; APP-GAM-005). One board per action of the player's,
+  // the one from before it; no limit within a case. A board is a few
+  // dozen numbers, so a whole copy is kept rather than a recipe to undo.
+  final List<_Board> _history = <_Board>[];
+
+  // How deep inside an action the session is: an action made of others
+  // (a tap that lifts and places, a stroke of crosses) is one step.
+  int _depth = 0;
+
+  // The board before the stroke of crosses under way, or null.
+  _Board? _strokeFrom;
+
+  /// Runs [act] as one action of the player's: when it changes the board,
+  /// the board from before it goes on the history. Inside another action
+  /// or a stroke it is part of that one.
+  T _action<T>(T Function() act) {
+    if (_depth > 0 || _strokeFrom != null) return act();
+    final before = _Board(this);
+    _depth++;
+    try {
+      return act();
+    } finally {
+      _depth--;
+      if (!before.sameAs(this)) _history.add(before);
+    }
+  }
+
+  /// True when there is an action to undo. Never once the case is solved:
+  /// the board no longer changes then, as with a tap (Start again still
+  /// clears it, and that can be undone).
+  bool get canUndo => _history.isNotEmpty && !(complete && solved);
+
+  /// Takes back the last action of the player's: a placement, a lift, a
+  /// cross put on or taken off, a whole stroke of crosses, or Start again.
+  /// The board, the crosses and the selection are as they were before it.
+  /// False when there is nothing to undo ([canUndo]).
+  bool undo() {
+    endNotes();
+    if (!canUndo) return false;
+    final back = _history.removeLast();
+    pos.setAll(0, back.pos);
+    _notes
+      ..clear()
+      ..addAll(back.notes);
+    _selected = back.selected;
     return true;
   }
 
@@ -155,27 +235,83 @@ class CaseSession {
   /// away. Only an empty square a person could stand on can be crossed;
   /// anything else is ignored (returns false). Once the case is solved
   /// nothing changes, as with a tap.
-  bool toggleNote(int cell) {
+  bool toggleNote(int cell) => _action(() {
     if (complete && solved) return false;
     if (_notes.remove(cell)) return true;
+    return _cross(cell);
+  });
+
+  /// Crosses [cell] when it takes a cross: empty, and a square a person
+  /// could stand on.
+  bool _cross(int cell) {
     if (cell < 0 || cell >= c.cells.length || !c.canOccupy(cell)) return false;
     if (personAt(cell) >= 0) return false;
-    _notes.add(cell);
+    return _notes.add(cell);
+  }
+
+  /// What the stroke of crosses under way does to each square it passes:
+  /// crosses it (true), takes its cross away (false), or null when no
+  /// stroke is under way.
+  bool? get stroke => _strokeFrom == null ? null : _strokeCrosses;
+  bool _strokeCrosses = true;
+
+  /// A press held on [cell] starts a stroke of crosses (owner, 2026-12-02:
+  /// "press and hold for 'X' marking, you can drag to add 'x's";
+  /// APP-GAM-017). On a square without the player's cross it crosses it,
+  /// and every empty square the finger then passes is crossed; on a square
+  /// with one it takes it away, and the stroke takes away every cross it
+  /// passes. The whole stroke is one action for [undo].
+  ///
+  /// False, and no stroke, when the case is solved or [cell] takes no
+  /// cross (a piece stands there, or nobody can).
+  bool startNotes(int cell) {
+    endNotes();
+    if (complete && solved) return false;
+    final before = _Board(this);
+    if (_notes.remove(cell)) {
+      _strokeCrosses = false;
+    } else if (_cross(cell)) {
+      _strokeCrosses = true;
+    } else {
+      return false;
+    }
+    _strokeFrom = before;
     return true;
+  }
+
+  /// The finger of a stroke passed over [cell]: crossed or uncrossed as
+  /// the stroke began ([startNotes]). True when the square changed; false
+  /// when it already was so, takes no cross, or no stroke is under way.
+  bool strokeNote(int cell) {
+    if (_strokeFrom == null) return false;
+    return _strokeCrosses ? _cross(cell) : _notes.remove(cell);
+  }
+
+  /// The finger came up: the stroke is over, and goes on the history as
+  /// one action. Nothing when no stroke is under way.
+  void endNotes() {
+    final from = _strokeFrom;
+    if (from == null) return;
+    _strokeFrom = null;
+    if (!from.sameAs(this)) _history.add(from);
   }
 
   /// Lifts [person] off the board; nothing changes when they are not on it.
   void remove(int person) {
     RangeError.checkValidIndex(person, pos, 'person');
-    pos[person] = -1;
+    _action(() => pos[person] = -1);
   }
 
   /// Back to an empty board, the first suspect selected, and none of the
-  /// player's crosses ([notes]).
+  /// player's crosses ([notes]). It is one action, and [undo] brings the
+  /// board back (owner, 2026-12-02).
   void clear() {
-    pos.fillRange(0, pos.length, -1);
-    _notes.clear();
-    _selected = nextWaiting;
+    endNotes();
+    _action(() {
+      pos.fillRange(0, pos.length, -1);
+      _notes.clear();
+      _selected = nextWaiting;
+    });
   }
 
   /// The extra statements of [person], in the order they are revealed.

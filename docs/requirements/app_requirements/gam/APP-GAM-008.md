@@ -50,6 +50,18 @@ A newcomer has five minutes and will not read a rules page. Competitors that int
   0.6 s. *Why:* a tap off the lit square was ignored silently.
 - [x] **Copy:** lesson 9, "Two on a chair" and the step after it, as approved; lesson
   11, "Where {A} was" lights only the square left. All languages follow (drafts).
+- [x] **The ideas of the advanced tips** (owner, 2026-12-02: "Please teach in the
+  tutorials, also the topics depicted in input/problem38 and 39"). Two lessons at the
+  end, on boards and in words of our own: lesson 14, "Two in Two Columns" (two who can
+  only be in the same two columns fill them, so nobody else is there; then a row only
+  one can still reach; then a row with one free square, someone stands there before
+  you know who), and lesson 15, "Crossing Squares" (someone with two squares in
+  different rows and columns rules out the other two corners of their rectangle;
+  three squares that all line up with one square rule it out). Each is built so that
+  its idea is needed: the logic solver cannot finish lesson 14 without subset nor
+  lesson 15 without intersection, and the test says so. English proposed, the six
+  languages agent drafts (TODO 99, 142). *Why at the end:* the ideas are for when the
+  simple reading stops, and new ids keep the saved ticks of lessons 1 to 13.
 
 "How to play" was a sheet in the menu beside the Tutorial until 2026-12-01. The owner took it out of the app; the lessons are the one place the game is taught.
 
@@ -59,7 +71,7 @@ Since the night of 2026-12-01 (159 steps): lesson 2 teaches the hint on the grid
 `lib/engine/lesson.dart` (the model and `lessonProblems`), `lib/lessons/` (the lessons, written by `tool/write_lessons.py` from `tool/lessons.txt`, and their three tellings), `lib/widgets/walkthrough.dart` (the overlay), `CaseScreen.lesson` and the Tutorial tab in `lib/screens/`. See `docs/features/Tutorial.md`.
 
 ## Related Tests
-- `test/data/lessons_test.dart`
+- `test/data/lessons_test.dart` (2026-12-02: lessons 14 and 15 need their technique)
 - `test/screens/lesson_test.dart`
 - `test/lessons/lesson_words_test.dart`
 - `test/lessons/lesson_screen_test.dart` (2026-12-02: the card's place, the end, Back,
