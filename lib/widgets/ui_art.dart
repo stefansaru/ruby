@@ -14,7 +14,9 @@ import 'dart:ui' as ui;
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart' show SystemUiOverlayStyle;
 
+import '../engine/wording.dart' show Mode;
 import '../theme/faces.dart';
+import '../theme/mode_look.dart';
 import 'art.dart';
 
 abstract final class UiArt {
@@ -27,7 +29,7 @@ abstract final class UiArt {
   static const String markBroken = 'mark_check_cross';
   static const String markOpen = 'mark_check_open';
 
-  /// The line "Incorrectly placed." of a card; a solved case in a list.
+  /// The line "Wrong square: ..." of a card; a solved case in a list.
   static const String markWrongPlace = 'mark_wrong_place';
   static const String markSolved = 'mark_solved';
 
@@ -175,7 +177,7 @@ class UiIcon extends StatelessWidget {
   Widget build(BuildContext context) => ValueListenableBuilder<Art?>(
     valueListenable: Art.loaded,
     builder: (context, art, _) {
-      final image = art?.ui_(name);
+      final image = art?.uiOf(name, ModeLook.of(context).name);
       if (image == null) {
         final icon = fallback;
         if (icon == null) return fallbackWidget ?? const SizedBox.shrink();
@@ -293,7 +295,7 @@ class NineSlice extends StatelessWidget {
   Widget build(BuildContext context) => ValueListenableBuilder<Art?>(
     valueListenable: Art.loaded,
     builder: (context, art, _) {
-      final panel = art?.panel(name);
+      final panel = art?.panelOf(name, ModeLook.of(context).name);
       if (panel == null) return fallback?.call(context, child) ?? child;
       final (image, insets) = panel;
       return Padding(
@@ -310,8 +312,9 @@ class NineSlice extends StatelessWidget {
   );
 }
 
-/// The paper behind a screen, tiled at its own size and never stretched;
-/// without it the theme's plain background, as before.
+/// The paper behind a screen, tiled at its own size and never stretched:
+/// the paper of the mode in use (APP-UX-015); without it the theme's
+/// plain background, as before, or the mode's ground.
 class PaperBackground extends StatelessWidget {
   const PaperBackground({required this.child, super.key});
 
@@ -321,10 +324,13 @@ class PaperBackground extends StatelessWidget {
   Widget build(BuildContext context) => ValueListenableBuilder<Art?>(
     valueListenable: Art.loaded,
     builder: (context, art, _) {
-      final paper = art?.ui_(UiArt.paper);
+      final look = ModeLook.of(context);
+      final paper = art?.paperOf(look.name);
       if (paper == null) {
         return ColoredBox(
-          color: Theme.of(context).scaffoldBackgroundColor,
+          color: look.plain
+              ? Theme.of(context).scaffoldBackgroundColor
+              : look.ground,
           child: child,
         );
       }
@@ -442,7 +448,9 @@ class _PixelButtonState extends State<PixelButton> {
   Widget build(BuildContext context) => ValueListenableBuilder<Art?>(
     valueListenable: Art.loaded,
     builder: (context, art, _) {
-      if (art?.panel(UiArt.panelButton) == null) return _material();
+      if (art?.panelOf(UiArt.panelButton, ModeLook.of(context).name) == null) {
+        return _material();
+      }
       final enabled = widget.onPressed != null;
       final down = pressed && enabled;
       final icon = _icon(drawn: true);
@@ -505,27 +513,51 @@ class _PixelButtonState extends State<PixelButton> {
 /// The bar at the top of a screen on `panel_bar`, its title and icons in
 /// cream; without the panel the [AppBar] of before. The back arrow is the
 /// theme's (`themeFor`), so it is drawn whichever bar it is in.
+///
+/// [look] is the mode's look (APP-UX-015), given by the screen because a
+/// bar's height must be known without a context: when the look has a
+/// band ([ModeLook.band]), a band of the same wood lies on top of the bar
+/// with the mode's bar ornaments on it ([BarOrnaments]), between the
+/// phone's own bar and the title, so that they cover neither.
 class PixelAppBar extends StatelessWidget implements PreferredSizeWidget {
-  const PixelAppBar({this.title, this.actions, this.bottom, super.key});
+  const PixelAppBar({
+    this.title,
+    this.actions,
+    this.bottom,
+    this.look,
+    super.key,
+  });
 
   final Widget? title;
   final List<Widget>? actions;
   final PreferredSizeWidget? bottom;
+  final ModeLook? look;
+
+  double get _band => look?.band ?? 0;
 
   @override
-  Size get preferredSize =>
-      Size.fromHeight(kToolbarHeight + (bottom?.preferredSize.height ?? 0));
+  Size get preferredSize => Size.fromHeight(
+    kToolbarHeight + _band + (bottom?.preferredSize.height ?? 0),
+  );
 
   @override
   Widget build(BuildContext context) => ValueListenableBuilder<Art?>(
     valueListenable: Art.loaded,
     builder: (context, art, _) {
-      final panel = art?.panel(UiArt.panelBar);
+      final mode = (look ?? ModeLook.of(context)).name;
+      final panel = art?.panelOf(UiArt.panelBar, mode);
+      final band = _band;
       if (panel == null) {
-        return AppBar(title: title, actions: actions, bottom: bottom);
+        return AppBar(
+          title: title,
+          actions: actions,
+          bottom: bottom,
+          toolbarHeight: kToolbarHeight + band,
+        );
       }
       final (image, insets) = panel;
-      return AppBar(
+      final bar = AppBar(
+        primary: band <= 0,
         title: title,
         actions: actions,
         bottom: bottom,
@@ -537,10 +569,226 @@ class PixelAppBar extends StatelessWidget implements PreferredSizeWidget {
         foregroundColor: UiArt.cream,
         // Light icons in the phone's own bar, over the dark wood.
         systemOverlayStyle: SystemUiOverlayStyle.light,
-        flexibleSpace: CustomPaint(
-          painter: _PanelPainter(image, insets),
+        flexibleSpace: band > 0
+            ? null
+            : CustomPaint(
+                painter: _PanelPainter(image, insets),
+                child: const SizedBox.expand(),
+              ),
+      );
+      if (band <= 0) return bar;
+      // One panel under the band and the bar together, so that the wood
+      // is one piece; the band under the phone's own bar.
+      final top = MediaQuery.paddingOf(context).top;
+      return CustomPaint(
+        painter: _PanelPainter(image, insets),
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: <Widget>[
+            SizedBox(height: top),
+            SizedBox(
+              height: band,
+              child: BarOrnaments(look: look!),
+            ),
+            SizedBox(
+              height: kToolbarHeight + (bottom?.preferredSize.height ?? 0),
+              child: bar,
+            ),
+          ],
+        ),
+      );
+    },
+  );
+}
+
+/// The first drawn ornament of [look] at [spot], or null.
+(ui.Image, OrnamentSize)? ornamentAt(
+  Art? art,
+  ModeLook look,
+  OrnamentSpot spot,
+) {
+  if (art == null || look.plain) return null;
+  for (final name in look.namesAt(spot)) {
+    final drawn = art.ornament(look.name, name);
+    if (drawn != null) return drawn;
+  }
+  return null;
+}
+
+/// The look of [mode] with what [art] has drawn of it: its band is there
+/// only when one of its bar ornaments is (APP-UX-015). The app's theme
+/// carries it (`themeFor`); a missing ornament leaves its place empty.
+ModeLook lookFor(Mode mode, Art? art) {
+  final look = ModeLook.named(mode.name);
+  final drawn = OrnamentSpot.values.any(
+    (OrnamentSpot s) => s.onBar && ornamentAt(art, look, s) != null,
+  );
+  return look.copyWith(band: drawn ? ModeLook.bandHeight : 0);
+}
+
+/// How large an ornament's pixels are drawn on the bar: a quarter, near
+/// the third of the panels ([UiArt.panelScale]), so that its chunky pixels
+/// match the wood's (chosen by looking at pictures, 2026-12-02).
+const double barOrnamentScale = 1 / 4;
+
+/// The ornaments of the band on top of the bar, as [look] names them and
+/// the art has them: the strip along it, the garland repeated along it,
+/// a piece at the left end and one in the middle. Still, untouchable and
+/// silent: a decoration, not a control (APP-UX-015).
+class BarOrnaments extends StatelessWidget {
+  const BarOrnaments({required this.look, super.key});
+
+  final ModeLook look;
+
+  @override
+  Widget build(BuildContext context) => ValueListenableBuilder<Art?>(
+    valueListenable: Art.loaded,
+    builder: (context, art, _) => IgnorePointer(
+      child: ExcludeSemantics(
+        child: CustomPaint(
+          key: const ValueKey<String>('bar-ornaments'),
+          painter: _BarOrnamentPainter(
+            strip: ornamentAt(art, look, OrnamentSpot.barStrip),
+            garland: ornamentAt(art, look, OrnamentSpot.barGarland),
+            left: ornamentAt(art, look, OrnamentSpot.barLeft),
+            middle: ornamentAt(art, look, OrnamentSpot.barMiddle),
+          ),
           child: const SizedBox.expand(),
         ),
+      ),
+    ),
+  );
+}
+
+class _BarOrnamentPainter extends CustomPainter {
+  const _BarOrnamentPainter({this.strip, this.garland, this.left, this.middle});
+
+  final (ui.Image, OrnamentSize)? strip;
+  final (ui.Image, OrnamentSize)? garland;
+  final (ui.Image, OrnamentSize)? left;
+  final (ui.Image, OrnamentSize)? middle;
+
+  @override
+  void paint(Canvas canvas, Size size) {
+    const s = barOrnamentScale;
+    final paint = Paint()..filterQuality = UiArt.panelFilter;
+    Rect whole(ui.Image image) =>
+        Rect.fromLTWH(0, 0, image.width.toDouble(), image.height.toDouble());
+    final strip = this.strip;
+    if (strip != null) {
+      // Along the top of the band, its ends drawn, its middle stretched.
+      final (image, of) = strip;
+      final ends =
+          of.ends ?? const PanelInsets(left: 0, top: 0, right: 0, bottom: 0);
+      paintPanel(
+        canvas,
+        Rect.fromLTWH(
+          0,
+          0,
+          size.width,
+          math.min(image.height * s, size.height),
+        ),
+        image,
+        ends,
+        scale: s,
+      );
+    }
+    final garland = this.garland;
+    if (garland != null) {
+      // Whole, repeated: as many as fit at about their size, a little
+      // wider or narrower so that they meet the ends of the band.
+      final (image, _) = garland;
+      final h = math.min(image.height * s, size.height);
+      final w = image.width * h / image.height;
+      final n = math.max(1, (size.width / w).round());
+      final each = size.width / n;
+      for (var i = 0; i < n; i++) {
+        canvas.drawImageRect(
+          image,
+          whole(image),
+          Rect.fromLTWH(i * each, size.height - h, each, h),
+          paint,
+        );
+      }
+    }
+    void piece((ui.Image, OrnamentSize)? drawn, double Function(double) x) {
+      if (drawn == null) return;
+      final (image, _) = drawn;
+      final h = math.min(image.height * s, size.height);
+      final w = image.width * h / image.height;
+      canvas.drawImageRect(
+        image,
+        whole(image),
+        Rect.fromLTWH(x(w), size.height - h, w, h),
+        paint,
+      );
+    }
+
+    piece(left, (double w) => 6);
+    piece(middle, (double w) => (size.width - w) / 2);
+  }
+
+  @override
+  bool shouldRepaint(_BarOrnamentPainter old) =>
+      old.strip?.$1 != strip?.$1 ||
+      old.garland?.$1 != garland?.$1 ||
+      old.left?.$1 != left?.$1 ||
+      old.middle?.$1 != middle?.$1;
+}
+
+/// [child], a card on a panel, with the mode's ornaments on its two top
+/// corners (APP-UX-015): the hint note's at [left] and [right], or the
+/// solved card's. Each is [ModeLook.cornerSize] tall, its corner on the
+/// card's corner, and rises [ModeLook.cornerRise] above it into room left
+/// above the card for it, so that what lies on the card stays in the
+/// card's border. Without a drawn ornament, [child] alone, as before.
+class CornerOrnaments extends StatelessWidget {
+  const CornerOrnaments({
+    required this.left,
+    required this.right,
+    required this.child,
+    super.key,
+  });
+
+  final OrnamentSpot left;
+  final OrnamentSpot right;
+  final Widget child;
+
+  @override
+  Widget build(BuildContext context) => ValueListenableBuilder<Art?>(
+    valueListenable: Art.loaded,
+    builder: (context, art, _) {
+      final look = ModeLook.of(context);
+      final l = ornamentAt(art, look, left);
+      final r = ornamentAt(art, look, right);
+      if (l == null && r == null) return child;
+      Widget piece((ui.Image, OrnamentSize) drawn, OrnamentSpot spot) {
+        final (image, _) = drawn;
+        const size = ModeLook.cornerSize;
+        return IgnorePointer(
+          child: ExcludeSemantics(
+            child: RawImage(
+              key: ValueKey<String>('ornament-${spot.name}'),
+              image: image,
+              width: image.width * size / image.height,
+              height: size,
+              filterQuality: UiArt.iconFilter,
+            ),
+          ),
+        );
+      }
+
+      return Stack(
+        clipBehavior: Clip.none,
+        children: <Widget>[
+          Padding(
+            padding: const EdgeInsets.only(top: ModeLook.cornerRise),
+            child: child,
+          ),
+          if (l != null) Positioned(left: 0, top: 0, child: piece(l, left)),
+          if (r != null) Positioned(right: 0, top: 0, child: piece(r, right)),
+        ],
       );
     },
   );
@@ -563,9 +811,10 @@ class PixelTabBar extends StatelessWidget implements PreferredSizeWidget {
   Widget build(BuildContext context) => ValueListenableBuilder<Art?>(
     valueListenable: Art.loaded,
     builder: (context, art, _) {
+      final mode = ModeLook.of(context).name;
       final drawn =
-          art?.panel(UiArt.panelTab) != null &&
-          art?.panel(UiArt.panelTabSelected) != null;
+          art?.panelOf(UiArt.panelTab, mode) != null &&
+          art?.panelOf(UiArt.panelTabSelected, mode) != null;
       if (!drawn) {
         return TabBar(
           isScrollable: true,
@@ -615,7 +864,7 @@ class _TabFace extends StatelessWidget {
                 maxLines: 1,
                 softWrap: false,
                 style: boldOf(Theme.of(context).textTheme.titleSmall)
-                    .copyWith(color: UiArt.ink),
+                    .copyWith(color: ModeLook.of(context).ink),
               ),
             ),
           ),

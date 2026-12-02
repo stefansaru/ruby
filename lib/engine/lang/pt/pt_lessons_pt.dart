@@ -171,8 +171,6 @@ const Map<String, String> ptptLessons = <String, String>{
       'As colunas 1, 3 e 4 estão ocupadas. Ali, a coluna 5 fica na Esplanada, onde está {D}: não estaria sozinh{A:e}. Sobra a coluna 2.',
   'Tap {sq:B5}.':
       'Toca na {sq:B5}.',
-  '{TheV} was in the Terrace with {D} only. {D} is {culprit}.':
-      '{TheV} estava na Esplanada só com {D}. {D:S} é {culprit}.',
   '{TheV} shares an area with exactly one {one}. So {V} is never in the area of someone who was alone, or alone with somebody else.':
       '{TheV} partilha a área com exatamente {one:um} {one}. Por isso {V} nunca está na área de quem estava sozinho, ou sozinho com outro.',
   // ---- lesson-09 ----
@@ -180,12 +178,12 @@ const Map<String, String> ptptLessons = <String, String>{
       '{A:S} e {D} usam chapéu, por isso estavam na borda. {D:S} estava na coluna 4: em cima ou em baixo.',
   "{A} was in a corner, and column 5 is {B}'s. That leaves the corners of column 1.":
       '{A:S} estava num canto, e a coluna 5 é {B:de}. Sobram os cantos da coluna 1.',
-  'Exactly **2** {ones} were on a chair. {A} and {D} cannot reach one. So two of the three chairs were used: by {V} in the Lobby, by {B} in the Bar, by {C} in the Garden.':
-      'Exatamente **2** {ones:c} estavam numa cadeira. {A:S} e {D} não chegam a nenhuma. Então duas das três cadeiras foram usadas: a do Átrio {V:por}, a do Bar {B:por}, a do Jardim {C:por}.',
+  'Exactly **2** {ones} were on a chair. {A} and {D} cannot reach one. Three chairs are left, in the Lobby, the Bar and the Garden; exactly two of them were used.':
+      'Exatamente **2** {ones:c} estavam numa cadeira. {A:S} e {D} não chegam a nenhuma. Restam três cadeiras, no Átrio, no Bar e no Jardim; exatamente duas delas foram usadas.',
   'Suppose {V} is on the Lobby chair':
       'E se {V} estiver na cadeira do Átrio?',
-  'Then one {one} shares the Lobby with {V}. Not {A}: {A} had no other {man} there, and {V} counts as a {man}. So it would be {C}.':
-      'Então {one:um} {one} partilha o Átrio com {V}. Não é {A}: {A} não estava com nenhum outro {man} ali, e {V} conta como {man}. Então seria {C}.',
+  "Then one {one} shares the Lobby with {V}. Not {A}: {A}'s statement allows no other {man} with {A}, and {V} is a {man}. So it would be {C}.":
+      'Então {one:um} {one} partilha o Átrio com {V}. Não é {A}: a afirmação {A:de} não permite nenhum outro {man} {A:com}, e {V} é {man}. Então seria {C}.',
   "Then {C} is in the Lobby, not on the Garden chair, and {B} cannot be on the Bar chair, in {V}'s row. One chair in use, not two. So {V} is not on that chair.":
       'Então {C} está no Átrio, não na cadeira do Jardim, e {B} não pode estar na cadeira do Bar, que fica na linha {V:de}. Uma cadeira usada, não duas. Logo, {V} não está nessa cadeira.',
   "The top of column 4 is in {A}'s row.":
@@ -213,8 +211,8 @@ const Map<String, String> ptptLessons = <String, String>{
       'Coloca {E}',
   "{E} was on the Yard grid, in column 2. Row 2 is {D}'s and a tree blocks row 3.":
       '{E:S} estava na grelha Quintal, na coluna 2. A linha 2 é {D:de} e uma árvore bloqueia a linha 3.',
-  '{TheV} was in the Garden with {E}. {D} was in the Shed, another area. {E} is {culprit}.':
-      '{TheV} estava no Jardim com {E}. {D:S} estava no Barracão, outra área. {E:S} é {culprit}.',
+  'The Yard has two areas. {D} was in the Shed, so only {E} was with {V} in the Garden.':
+      'O Quintal tem duas áreas. {D:S} estava no Barracão, por isso só {E} estava com {V} no Jardim.',
   // ---- lesson-11 ----
   'Seeing an object, steps apart, an object on two sides, more in one area':
       'Ver um objeto, passos de distância, um objeto em dois lados, mais numa área',

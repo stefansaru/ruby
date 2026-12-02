@@ -944,16 +944,15 @@ Items added after the sections above were full; numbered on from 133.
     packs (TODO 103). **(agent)**
 162. [ ] The pantry shelf was kept in the Home and Cabin Kitchens and the Bakery as well
     as pantries, shops and stores (2026-12-01): confirm. **(owner)**
-163. [ ] **A look per mode: Christmas and cats** (owner, 2026-12-01: "update the theme
-    for Christmas mode and for cat mode: background / border colours and some kind of
-    ornaments; investigate the best approach"). Investigation and draft prompts:
-    `output/progress/theme_investigation_2026-12-01.md` (recommends colour tokens and
-    ornament sprites on the present kit, a ModeLook ThemeExtension keyed by
-    `Progress.mode`, a file-name fallback `<name>_<mode>`). The board's walls, border
-    and crosses already take one colour, `boardInk` (`lib/theme/palette.dart`), so a
-    theme changes them together. Waits for the owner's answers to the questions of
-    that note; then two prompts (`ui_ornaments_christmas`, `ui_ornaments_cats`), the
-    cut, the code and tests. **(owner, then art agent and agent)**
+163. [ ] **A look per mode: Christmas and cats** (owner, 2026-12-01). Built
+    2026-12-02 as the owner chose, approach (c) (APP-UX-015,
+    `lib/theme/mode_look.dart`, docs/features/Modes.md "The look of each mode"):
+    Christmas complete (paper, ink, a band of snow, lights and holly on the top bar,
+    holly on the hint note, snow on the solved card); cats with what is drawn (paper,
+    ink, ginger accent, the tail on the note, paws on the solved card). Left: the owner
+    judges it on a phone (MT-36), and the three peeking cats (`ui_ornaments_cats_2`) are
+    cut; they then show by themselves (listed in `ornaments.json`, no code).
+    **(owner, then art agent)**
 164. [ ] **Dune redrawn with cacti** (problem 28): the prompt `objects_dune` is first in
     `output/prompts/all_prompts.txt`; the old drawing is kept in
     `output/old/dune_before.png`. The snow pile has the same fault (a pale heap on pale
@@ -995,6 +994,86 @@ Items added after the sections above were full; numbered on from 133.
     pool's edge. See it on the phone: tutorial-010's plate should now be at row 4.
     **(owner)**
 
+## 12. The round of 2026-12-02
+
+172. [ ] **Exploratory campaign over every case** (owner, 2026-12-02: "run exploratory
+    testing, playing all the grids ... identify UI issues or findings from player's
+    perspective, as well as gameplay issues ... things that appear misplaced, wrong
+    hints, or wrong hint order, unclear hints, maps that can't be solved and guessing
+    is needed (no guessing must be needed)"). Shape chosen by the owner: a machine
+    sweep of all 1213 cases (solved by logic with no guess; hint walk from every step
+    of the solver's order: true sentences, sensible order, never repeating, reaching
+    one square; every map rendered) with agents looking at every rendered map in
+    batches for misplaced or odd things, plus about 60 cases played on the emulator as
+    a player (10 per level, every mode, Christmas included); at most 6 agents at once.
+    Starts when the 2026-12-02 round (lessons, play screen, room misfits) is in.
+    **(agent)**
+173. [ ] **Judge the lessons round on a phone** (2026-12-02, APP-GAM-008; MT-34): one
+    card at the end with the tips above "Next lesson", the card never over a lit place,
+    Back asks, a missed tap glows and shakes. **(owner)** **(device)**
+174. [ ] **Copy to approve, lessons round** (2026-12-02): lesson 10's last line became
+    a tip, retold by the agent: "Another area" / "The Yard has two areas. {D} was in the
+    Shed, so only {E} was with {V} in the Garden." (before, a "Solved" step: "{TheV} was
+    in the Garden with {E}. {D} was in the Shed, another area. {E} is {culprit}."). The
+    six translations of it, of lesson 9's two approved lines and of "Leave the lesson?"
+    / Leave / Stay are agent drafts (TODO 142). **(owner)**
+175. [ ] **Lesson 2's hint steps on a small phone** (2026-12-02): at 360 x 780, "The
+    marks" (three lines) and "Place {C}" (a few pixels) have a card whose text scrolls,
+    with a bar, because the lamp, the grid and the hint's bar are lit together and the
+    card may cover none of them. Shorter copy for those two steps would remove it;
+    keep the scroll or shorten? **(owner)**
+176. [x] **Owner to judge the borderline rooms of 2026-12-02**: ruled the same day,
+    "Please remove all the misfits"; all removed (GEN-029, `docs/Settings.md`).
+177. [x] **Waiting places: the same misfits**: removed on 2026-12-02 (park bench and
+    street bin indoors, jar shelf outside food rooms, gym mat outside, leafy tree in the
+    snow now the pine tree, workbench in the Boat House, crate in the Server Room).
+181. [ ] **Rooms below the minimums, waiting for a drawing that fits** (2026-12-02):
+    Garage, Dunes, Rocks, Cave, Engine, Hold, Pool, Toy Bench, Paint Room, Hay Loft (fewer
+    than three long kinds) and the Gym (one one-square kind). For each, a new drawing or a
+    relaxed minimum; the drawing each needs is proposed in
+    `output/progress/gen_misfits_2026-12-02.md` ("Not filled"). **(owner)**
+182. [ ] **The service counter lying** (2026-12-02): drawn only standing (v1, v2), the
+    lying h1/h2 re-prompted. When cut: put it in the Bank (as its must), the Shop, the
+    Gift Shop, the Mail Room and the Post Office, and make the packs again (the Bank, Mail
+    Room and Post Office are below three long kinds until then). **(art)** then **(agent)**
+183. [ ] **Native review of the names of the new kinds** (bookshelf, kitchen worktop,
+    service counter; agent drafts in all seven, 2026-12-02); goes with item 142.
+    **(owner)**
+178. [ ] **Copy to approve: the "Wrong square:" sentences** per reason kind, English and
+    seven drafts (APP-GAM-015; play-screen agent, 2026-12-02). **(owner)**
+179. [ ] **Judge on a phone: the tabs** (APP-UX-008; 2026-12-02): 12x12 tab names at the
+    numbers' size, see-through tabs over objects. **(owner)** **(device)**
+180. [ ] **Judge on a phone: cases made ahead** (APP-GAM-018; 2026-12-02): "Generate"
+    instant after a minute of play; the phone not warm. **(owner)** **(device)**
+
+184. [ ] **Hint order: a step rests on a fact never shown** (campaign sweep 2026-12-02,
+    `output/campaign_2026-12-02/sweep_report.md` S1: 1296 walks, 330 cases, 66 on the
+    first hint). "Alone", "alone with", "no other", "only one" and counting steps use
+    people whose squares were never told (e.g. normal-082, Eva's "alone" step resting on
+    her untold "beside a potted plant"); subset steps show a group's marks for the first
+    time in the same step. Owner, 2026-12-02: specify in the requirements, fix, test.
+    **(agent)**
+185. [ ] **Hint order: a step rests on another person's marks never explained** (sweep
+    S2: 1569 walks, 455 cases; mostly "Column 3 must hold someone, and only Eli can still
+    be there" with no step saying why Dana left column 3; the class of problem 29).
+    **(agent)**
+186. [ ] **Smaller hint and case findings of the sweep** (2026-12-02; owner: check each,
+    specify, fix, test): walks longer than 12 steps (up to 31; 353 cases); a statement
+    told twice in one walk, not in a row (293); "Wrong square." with no reason although
+    a statement is broken (477); dead-end steps with no contradiction shown (263); "A few
+    people ..." never says who (202); "that area" said with no area lit (107); wrong-square
+    hints over 12 steps (122); an area named but not lit (75); "Wrong square." because
+    only the walk rules the square out (677); extras that add nothing (900); two people
+    with the same statement (186); an extra that alone gives the square away (97);
+    statements the case does not need (70). **(agent)**
+187. [ ] **Campaign phases 2 and 3**: the three map viewers' findings
+    (`output/campaign_2026-12-02/viewer_*.md`), then about 60 cases played on emulators
+    as a player (10 per level, every mode, Christmas included). **(agent)**
+188. [ ] **Judge the mode looks on a phone** (APP-UX-015, MT-36, 2026-12-02): is the
+    Christmas bar (32 px taller) too busy or too tall; the snow corners float a little
+    above the solved card; the cats' paw prints are small; the cat bar is empty until the
+    peeking cats are drawn. **(owner)** **(device)**
+
 ## Parked (do not start without an owner ruling)
 
 - Ranked duels, co-op, level editor, community cases: competitors have them; they
@@ -1011,7 +1090,9 @@ rest. Every item named here says what is left.
 
 - Plug in the phone for the next build; then judge it (items 127, 137, 148; also 110,
   113, 117, 120, 122, 124: heads and rings, the packs and rooms, the gold ring, the
-  Language entry).
+  Language entry); and the lessons round, 173.
+- Items 174 and 175 (2026-12-02): lesson 10's tip, lesson 2's hint steps on a small
+  phone.
 - Item 138: generate the 27 sounds (and check the ElevenLabs licence for a paid app).
 - Item 142: the native review, Romanian first; item 146 goes with it, and the cast
   names are asked again after it. (Ruled 2026-12-01: drafts stay on the menu until the

@@ -384,3 +384,40 @@ real phone (MT-30), the feel of the long press (MT-32).
 |---|---|---|
 | `test/widgets/art_test.dart` (changed) | A thing to find is its drawing with heads, a silent letter disc without, and its drawing again on a printed map (`drawnThing`); its letter is its id, `V`. | APP-UX-008, GEN-043 |
 | `test/widgets/object_card_test.dart` (changed) | The card's sentence is the owner's wording with the object's name ("the sofa", "the adjacent sofa square"), and only for objects one can be on. | APP-UX-004 |
+
+### 2026-12-02: the lessons round
+
+| File | What it checks | Requirement |
+|---|---|---|
+| `test/lessons/lesson_screen_test.dart` (new) | At 360 x 780 and 411 x 914, every step of every lesson in every story: the card lies on the screen and overlaps no lit place, and every lit place is on the screen (it prints the steps whose card text scrolls: lesson 2's "The marks" and "Place {C}" at 360 x 780, none at 411 x 914). A solved lesson shows no lesson card, its tips are in the solved card under the sentence and above "Next lesson", whose top and bottom edges take a tap without scrolling. Back: leaves at once on the first step and when solved; otherwise asks, Stay keeps the step, the bar's arrow asks too after Skip, Leave leaves and the lesson starts again at 1. A tap on another square in a waiting step: the overlay counts a miss, the card moves and the outline glows, no text is added, all at rest after 0.6 s, the step still waits; with reduced motion the card does not move and the outline glows; a read step takes no nudge. Lesson 9's two lines word for word (with the cats too) and lesson 11's one lit square. With `RUBY_SHOTS`, pictures of the changed steps, the ends, the question and a nudge. | APP-GAM-008 |
+| `test/data/lessons_test.dart` (added to) | A lesson's walk and tips add up to its steps; no walk step is titled "Solved"; `lessonProblems` takes tips after the solving move and refuses a tip before it, a step after a tip and a step after the solving move. | APP-GAM-008 |
+| `test/screens/lesson_test.dart` (changed) | Counts the steps of the walkthrough (`Lesson.walk`), not the tips. | - |
+
+### 2026-12-02: the generator's misfits round
+
+| File | What it checks | Requirement |
+|---|---|---|
+| `test/gen/pier_test.dart` (new) | The name sets, `dryPier` and `checkShipped`, drawn scenes on one and two grids: a pier touches water. | GEN-051 |
+| `test/data/packs_test.dart` (added to) | The GEN-051 sweep over the shipped packs. | GEN-051 |
+| `test/data/mapping_test.dart` (added to) | Counter rooms, ladder rooms, no park bench or street bin indoors, no banquet in workrooms; the second ruling (every borderline object gone, in the waiting places too); the three new kinds (shape, blocks, English names); three long and two one-square kinds per room but the fourteen rooms that wait for a drawing (named). | GEN-029, GEN-046 |
+| `test/gen/gen_test.dart` (changed) | The Pool's kinds without the ladder; the rooms that wait for a drawing keep one long kind at least; default attempts 1000. | GEN-046, GEN-048 |
+
+### 2026-12-02: the play round
+
+| File | What it checks | Requirement |
+|---|---|---|
+| `test/engine/wrong_square_test.dart` (new) | The "Wrong square:" line and its reason. | APP-GAM-015 |
+| `test/engine/pack_line_test.dart` (new) | The list's line counts those who make a statement, in every mode. | - |
+| `test/services/ready_cases_test.dart` (new) | Random cases made ahead. | APP-GAM-018 |
+| `test/screens/ready_case_test.dart` (new) | "Generate" opens a case made ahead. | APP-GAM-018 |
+| `test/screens/two_grids_test.dart` (new) | Row numbers drawn once between two grids. | APP-UX-010 |
+| `test/widgets/tabs_test.dart` (new) | Area tabs under people, doors and windows, see-through over objects, minimum size, ellipsis. | APP-UX-008 |
+| `test/screens/play_round_shots_test.dart` (new) | Pictures only, with `RUBY_SHOTS`. | - |
+
+
+## Additions of 2026-12-02: the look of each mode (APP-UX-015)
+
+| File | What it checks |
+|---|---|
+| `test/widgets/mode_look_test.dart` | The app's theme follows the mode; each mode has its look and Detective's theme is the one of before; no ornament is named after a find, the rejected paw trail nowhere; `ornaments.json` is read and a broken one gives none; a missing or unlisted ornament leaves its place empty and adds no room; a peeking cat takes its place by itself; the bar's band lies above the title and takes no touch; a mode's own paper, panel or icon (`<name>_<mode>`) is taken before the kit's; ink and text keep 4.5:1 on the paper, a card, the accent and the ground of every mode (the real art). |
+| `test/screens/mode_look_screens_test.dart` | In every mode at 360x780 and 411x914: the case list, a case, the hint note and the solved card; no ornament covers the grid, text or a button (the parts on show, inside their scrolling lists), leaves the screen or takes a touch; Detective shows none. With RUBY_SHOTS it writes the pictures of `output/shots/themes/`. |

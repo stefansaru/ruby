@@ -41,9 +41,9 @@ enum SpotKind {
   hint,
   restart,
 
-  /// The card with a hint or a notice, and the card of a solved case.
+  /// The card with a hint or a notice. (The card of a solved case was a
+  /// spot too until 2026-12-02; a lesson's end is its own now: one card.)
   message,
-  solved,
 }
 
 class Spot {
@@ -99,11 +99,6 @@ class Spot {
       squares = const <String>[],
       name = '',
       grid = 0;
-  const Spot.solved()
-    : kind = SpotKind.solved,
-      squares = const <String>[],
-      name = '',
-      grid = 0;
 
   final SpotKind kind;
   final List<String> squares;
@@ -144,7 +139,20 @@ class LessonStep {
     : act = Act.next,
       person = '',
       square = '',
-      wrong = false;
+      wrong = false,
+      tip = false;
+
+  /// Something to read once the lesson is solved: not a step of the
+  /// walkthrough but a line of the solved card, above "Next lesson"
+  /// (owner, 2026-12-02: one card at the end; APP-GAM-008). Tips come
+  /// after every step, and the step before them solves the case.
+  const LessonStep.tip(this.title, this.text)
+    : act = Act.next,
+      spot = null,
+      person = '',
+      square = '',
+      wrong = false,
+      tip = true;
 
   /// The player places [person] on [square]. [wrong] marks a placement
   /// that is a mistake on purpose, to show what a mistake looks like; a
@@ -156,40 +164,47 @@ class LessonStep {
     this.square, {
     this.wrong = false,
   }) : act = Act.place,
-       spot = null;
+       spot = null,
+       tip = false;
   const LessonStep.lift(this.title, this.text, this.person)
     : act = Act.lift,
       spot = null,
       square = '',
-      wrong = false;
+      wrong = false,
+      tip = false;
   const LessonStep.select(this.title, this.text, this.person)
     : act = Act.select,
       spot = null,
       square = '',
-      wrong = false;
+      wrong = false,
+      tip = false;
   const LessonStep.hint(this.title, this.text)
     : act = Act.hint,
       spot = null,
       person = '',
       square = '',
-      wrong = false;
+      wrong = false,
+      tip = false;
   const LessonStep.hintNext(this.title, this.text)
     : act = Act.hintNext,
       spot = null,
       person = '',
       square = '',
-      wrong = false;
+      wrong = false,
+      tip = false;
   const LessonStep.restart(this.title, this.text)
     : act = Act.restart,
       spot = null,
       person = '',
       square = '',
-      wrong = false;
+      wrong = false,
+      tip = false;
   const LessonStep.more(this.title, this.text, this.person)
     : act = Act.more,
       spot = null,
       square = '',
-      wrong = false;
+      wrong = false,
+      tip = false;
 
   final String title;
 
@@ -203,6 +218,10 @@ class LessonStep {
   final String person;
   final String square;
   final bool wrong;
+
+  /// A line of the solved card, not a step of the walkthrough
+  /// ([LessonStep.tip]).
+  final bool tip;
 }
 
 class Lesson {
@@ -218,7 +237,22 @@ class Lesson {
 
   /// The case, in the text format, told with everyday people.
   final String text;
+
+  /// The steps of the walkthrough, then the tips of the solved card.
   final List<LessonStep> steps;
+
+  /// The steps the walkthrough leads through, in order: [steps] without
+  /// the tips.
+  List<LessonStep> get walk => <LessonStep>[
+    for (final s in steps)
+      if (!s.tip) s,
+  ];
+
+  /// What the solved card says under the solution, in order.
+  List<LessonStep> get tips => <LessonStep>[
+    for (final s in steps)
+      if (s.tip) s,
+  ];
 
   /// False for a lesson about men, women, hats or glasses: the Christmas
   /// cast has none of them in a statement (GEN-042).
@@ -255,7 +289,6 @@ List<int>? spotSquares(CaseDef c, Spot spot) {
     case SpotKind.hint:
     case SpotKind.restart:
     case SpotKind.message:
-    case SpotKind.solved:
       return const <int>[];
   }
   return <int>[
@@ -322,9 +355,22 @@ List<String> lessonProblems(Lesson lesson) {
   final extras = <int, int>{};
   // The steps a hint on the grid still has, while one is open.
   var hintSteps = 0;
+  // The board was solved by the step before: the walkthrough is over
+  // there, and only tips may follow (owner, 2026-12-02: one card at the
+  // end).
+  var solved = false;
+  var tips = false;
   for (var i = 0; i < lesson.steps.length; i++) {
     final step = lesson.steps[i];
     void bad(String what) => wrong.add('step ${i + 1} "${step.title}": $what');
+    if (step.tip) {
+      tips = true;
+      if (!solved) bad('a tip before the case is solved');
+    } else if (tips) {
+      bad('a step after a tip');
+    } else if (solved) {
+      bad('a step after the case is solved: the walkthrough ends there');
+    }
     if (step.title.isEmpty || step.title.length > lessonTitleMax) {
       bad('the title is empty or longer than $lessonTitleMax');
     }
@@ -397,6 +443,11 @@ List<String> lessonProblems(Lesson lesson) {
         final has = c.extras.where((clue) => clue.subject == p).length;
         if (shown > has) bad('${step.person} has no more extra statements');
     }
+    var all = true;
+    for (var p = 0; p < pos.length && all; p++) {
+      all = pos[p] == answer[p];
+    }
+    solved = all;
   }
   for (var p = 0; p < pos.length; p++) {
     if (pos[p] >= 0 && pos[p] != answer[p]) {

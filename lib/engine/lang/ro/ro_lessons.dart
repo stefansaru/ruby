@@ -65,10 +65,6 @@ const Map<String, String> roLessons = <String, String>{
       'Ultima căsuță',
   'One row and one column are still free. They meet on one square.':
       'Un rând și o coloană sunt încă libere. Ele se întâlnesc pe o singură căsuță.',
-  'Solved':
-      'Rezolvat',
-  '{TheV} was in the Hall. So was {C}, and nobody else. {C} is {culprit}.':
-      '{TheV} era în hol. La fel și {C}, și nimeni altcineva. {C} este {culprit}.',
   // ---- lesson-02 ----
   'The Controls':
       'Comenzile',
@@ -177,8 +173,6 @@ const Map<String, String> roLessons = <String, String>{
       '{B} are coloana 2, deci jumătatea din dreapta a patului nu mai e bună.',
   'One row and one column are left.':
       'Au rămas un rând și o coloană.',
-  '{TheV} was in the Living Room with {C} and nobody else. {C} is {culprit}.':
-      '{TheV} era în living cu {C} și cu nimeni altcineva. {C} este {culprit}.',
   // ---- lesson-04 ----
   'Rows and Columns':
       'Rânduri și coloane',
@@ -218,8 +212,6 @@ const Map<String, String> roLessons = <String, String>{
       'Rândul 3 este al {A:gen}, iar coloana 3 este a {C:gen}. Rămâne căsuța din stânga lăzii.',
   'Row 2 is left. Columns 1, 3 and 5 are taken and a cow stands in column 4.':
       'A rămas rândul 2. Coloanele 1, 3 și 5 sunt ocupate, iar pe coloana 4 stă o vacă.',
-  '{TheV} was in the Field with {C}. {C} is {culprit}.':
-      '{TheV} era pe câmp cu {C}. {C} este {culprit}.',
   'A tip for later':
       'Un sfat pentru mai târziu',
   'When stuck, look along rows and columns. One with a single free square must hold someone, even before you know who.':
@@ -265,8 +257,6 @@ const Map<String, String> roLessons = <String, String>{
       '{D} era într-un colț al grădinii, pe margine. Sunt trei astfel de căsuțe, iar două dintre ele sunt pe coloana 5, care este ocupată.',
   'Row 3 and column 2 are left.':
       'Au rămas rândul 3 și coloana 2.',
-  '{TheV} was in the Hall with {B}. {B} is {culprit}.':
-      '{TheV} era în hol cu {B}. {B} este {culprit}.',
   // ---- lesson-06 ----
   'Above, Below, Left, Right':
       'Sus, jos, stânga, dreapta',
@@ -316,8 +306,6 @@ const Map<String, String> roLessons = <String, String>{
       'Cu două coloane mai la stânga decât {A}, pe rândul 4.',
   'Right of {A}, in row 5: column 4 or 5, and column 5 is taken.':
       'Mai la dreapta decât {A}, pe rândul 5: coloana 4 sau 5, iar coloana 5 este ocupată.',
-  '{TheV} was in the Square with {B}. {B} is {culprit}.':
-      '{TheV} era în piață cu {B}. {B} este {culprit}.',
   // ---- lesson-07 ----
   'Not, Or, Only':
       'Nu, sau, doar',
@@ -351,8 +339,6 @@ const Map<String, String> roLessons = <String, String>{
       'A rămas o singură căsuță din grădină.',
   'Row 2 and column 2 are left.':
       'Au rămas rândul 2 și coloana 2.',
-  '{TheV} was in the Kitchen with {C}. {C} is {culprit}.':
-      '{TheV} era în bucătărie cu {C}. {C} este {culprit}.',
   // ---- lesson-08 ----
   'Company':
       'Cine cu cine',
@@ -390,8 +376,6 @@ const Map<String, String> roLessons = <String, String>{
       'Atinge căsuța de pe {sq:B5}.',
   'Row 4 and column 5 are left.':
       'Au rămas rândul 4 și coloana 5.',
-  '{TheV} was in the Terrace with {D} only. {D} is {culprit}.':
-      '{TheV} era pe terasă doar cu {D}. {D} este {culprit}.',
   '{TheV} shares an area with exactly one {one}. So {V} is never in the area of someone who was alone, or alone with somebody else.':
       '{TheV} este în aceeași zonă cu exact {one:o}. Deci {V} nu este niciodată în zona cuiva care era singur sau singur cu altcineva.',
   // ---- lesson-09 ----
@@ -425,12 +409,12 @@ const Map<String, String> roLessons = <String, String>{
       'Coloanele 1, 3, 4 și 5 au fiecare câte {one:o}. Deci {V} este pe coloana 2.',
   'Two on a chair':
       'Doi pe câte un scaun',
-  'Exactly **2** {ones} were on a chair. {A} and {D} cannot reach one. So two of the three chairs were used: by {V} in the Lobby, by {B} in the Bar, by {C} in the Garden.':
-      'Exact **2** {ones} erau pe un scaun. {A} și {D} nu pot ajunge la niciunul. Deci pe două dintre cele trei scaune a stat cineva: {V} în foaier, {B} la bar, {C} în grădină.',
+  'Exactly **2** {ones} were on a chair. {A} and {D} cannot reach one. Three chairs are left, in the Lobby, the Bar and the Garden; exactly two of them were used.':
+      'Exact **2** {ones} erau pe un scaun. {A} și {D} nu pot ajunge la niciunul. Rămân trei scaune, în foaier, la bar și în grădină; exact două dintre ele au fost folosite.',
   'Suppose {V} is on the Lobby chair':
       'Să zicem că {V} e pe scaunul din foaier',
-  'Then one {one} shares the Lobby with {V}. Not {A}: {A} had no other {man} there, and {V} counts as a {man}. So it would be {C}.':
-      'Atunci {one:o} este în foaier cu {V}. Nu {A}: în zona {A:gen} nu mai era niciun {man}, iar {V} se numără ca {man}. Deci ar fi {C}.',
+  "Then one {one} shares the Lobby with {V}. Not {A}: {A}'s statement allows no other {man} with {A}, and {V} is a {man}. So it would be {C}.":
+      'Atunci {one:o} este în foaier cu {V}. Nu {A}: afirmația {A:gen} nu permite niciun alt {man} cu {A}, iar {V} este {man}. Deci ar fi {C}.',
   'That cannot be':
       'Nu se poate',
   "Then {C} is in the Lobby, not on the Garden chair, and {B} cannot be on the Bar chair, in {V}'s row. One chair in use, not two. So {V} is not on that chair.":
@@ -449,8 +433,6 @@ const Map<String, String> roLessons = <String, String>{
       'Capătul de sus al coloanei 4 este pe rândul {A:gen}.',
   'Column 2, and row 3 is the row left.':
       'Coloana 2, iar rândul 3 este cel rămas.',
-  '{TheV} was in the Garden with {C}. {C} is {culprit}.':
-      '{TheV} era în grădină cu {C}. {C} este {culprit}.',
   // ---- lesson-10 ----
   'Two Grids':
       'Două grile',
@@ -482,8 +464,10 @@ const Map<String, String> roLessons = <String, String>{
       '{E} era pe grila Curte, pe coloana 2. Rândul 2 este al {D:gen}, iar un copac blochează rândul 3.',
   'The Cabin is full: three rows, three {ones}. In the Yard, row 3 and column 1 are left.':
       'Grila Cabană este plină: trei rânduri, trei {ones}. Pe grila Curte au rămas rândul 3 și coloana 1.',
-  '{TheV} was in the Garden with {E}. {D} was in the Shed, another area. {E} is {culprit}.':
-      '{TheV} era în grădină cu {E}. {D} era în șopron, altă zonă. {E} este {culprit}.',
+  'Another area':
+      'Altă zonă',
+  'The Yard has two areas. {D} was in the Shed, so only {E} was with {V} in the Garden.':
+      'Curtea are două zone. {D} era în șopron, deci doar {E} era cu {V} în grădină.',
   // ---- lesson-11 ----
   'Looking and Steps':
       'Privit și pași',
@@ -550,8 +534,6 @@ const Map<String, String> roLessons = <String, String>{
       '{C} era pe drum. Rândurile 1 și 2 sunt ocupate. Pe rândul 3, coloana 3 este a {B:gen}, iar coloana 4 este vecină cu {B}.',
   'Row 5 and column 4 are left, and that square touches nobody.':
       'Au rămas rândul 5 și coloana 4, iar acea căsuță nu este vecină cu nimeni.',
-  '{TheV} was in the Station with {D}. {D} is {culprit}.':
-      '{TheV} era în gară cu {D}. {D} este {culprit}.',
   // ---- lesson-13 ----
   'One Liar':
       'Un mincinos',

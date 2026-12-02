@@ -40,10 +40,10 @@ mixin EnUi on WordingBase, EnCommon {
 
   @override
   String packLine(String place, String size, int people, Mode mode) {
-    // The silent piece is on the grid and in [people]; it is no cat and
-    // no friend.
+    // The silent piece is on the grid and in [people]; it is no cat, no
+    // friend, and not one of the people who speak (2026-12-02).
     final who = switch (mode) {
-      Mode.detective => '$people people',
+      Mode.detective => '${people - 1} ${people == 2 ? 'person' : 'people'}',
       Mode.cat => '${people - 1} ${people == 2 ? 'cat' : 'cats'}',
       Mode.christmas => '${people - 1} ${people == 2 ? 'friend' : 'friends'}',
     };
@@ -93,17 +93,6 @@ mixin EnUi on WordingBase, EnCommon {
   @override
   String get noticeNoRandomCase => 'No case could be made. Please try again.';
 
-  /// The last line of the card of someone who is placed on a wrong square
-  /// (owner, 2026-12-01), and what is added when every statement of theirs
-  /// has its tick all the same (owner's words, "tile" made "square" as
-  /// everywhere else).
-  @override
-  String noticeMisplaced(CaseDef c, int person, Mode mode) =>
-      'Incorrectly placed.';
-  @override
-  String noticeFitsButWrong(CaseDef c, int person, Mode mode) =>
-      'Place on a different square that meets these criteria.';
-
   @override
   String get hintButton => 'Hint';
   @override
@@ -141,6 +130,12 @@ mixin EnUi on WordingBase, EnCommon {
   String get walkDone => 'Done';
   @override
   String get walkYourMove => 'Your move';
+  @override
+  String get lessonLeaveAsk => 'Leave the lesson? You will start it again from the beginning.';
+  @override
+  String get lessonLeave => 'Leave';
+  @override
+  String get lessonStay => 'Stay';
 
   /// The glossary's cards of objects (2026-12-01).
   @override

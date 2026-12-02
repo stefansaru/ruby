@@ -4,6 +4,7 @@ import '../engine/wording.dart';
 import '../services/progress.dart';
 import '../services/sounds.dart';
 import '../theme/faces.dart';
+import '../theme/mode_look.dart';
 import '../widgets/art.dart';
 import '../widgets/term_picture.dart';
 import '../widgets/ui_art.dart';
@@ -55,9 +56,9 @@ class AppMenu extends StatelessWidget {
         icon: UiIcon(UiArt.menu, fallback: Icons.adaptive.more, size: size),
         color: drawn ? UiArt.card : null,
         shape: drawn
-            ? const RoundedRectangleBorder(
-                side: BorderSide(color: UiArt.ink, width: 2),
-                borderRadius: BorderRadius.all(Radius.circular(3)),
+            ? RoundedRectangleBorder(
+                side: BorderSide(color: ModeLook.of(context).ink, width: 2),
+                borderRadius: const BorderRadius.all(Radius.circular(3)),
               )
             : null,
         onOpened: () => Sounds.play(Sfx.menuOpen),
@@ -278,7 +279,7 @@ Future<void> showLanguages(BuildContext context) => showDialog<void>(
                 padding: const EdgeInsets.fromLTRB(20, 0, 20, 8),
                 child: DefaultTextStyle(
                   style: theme.textTheme.headlineSmall!.copyWith(
-                    color: UiArt.ink,
+                    color: ModeLook.of(context).ink,
                   ),
                   child: title,
                 ),

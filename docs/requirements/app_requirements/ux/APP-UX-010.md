@@ -1,12 +1,16 @@
 # APP-UX-010 — Numbers Round the Grid
 
 **Tags:** UX, Clarity, Grid, Settings
-**Status:** 🟡 Built, not yet judged by the owner on a phone (written 2026-12-01)
+**Status:** 🟡 Built, not yet judged by the owner on a phone (written 2026-12-01; two grids and the outer wall amended 2026-12-02)
 **Checked by tests:** yes (a test whose name starts with the id; `test/requirements_test.dart`, 2026-12-01)
 **NORM Sources:** (derived; no normative register exists yet)
 
 ## Requirement
 Columns and rows are both **numbered**: column 1 is on the left, row 1 at the top. Every grid shows small numbers in the face Tiny5 on **all four sides**, close to the grid, in a margin of about a fifth of a square per side. On a case with two grids each grid has its own numbers.
+
+**Between two grids the row numbers are shown once** (2026-12-02): when the two grids of a case have the same number of rows and columns, they stand edge to edge (the left one at the right of its half, the right one at the left of its half) and the row numbers of the gap are drawn once, centred in it (by the left grid, on the edge of its box; the right grid draws none on its left). Two grids of different shapes keep their own numbers on both sides, as their rows do not line up. With the numbers off nothing is joined.
+
+**Nothing on the outer wall covers a number** (2026-12-02): a door or a window on the grid's outer wall is set inward by half a wall and clipped at the wall's outer edge, so that no part of its drawing reaches into the margin.
 
 The three-dots menu has a checked entry **"Grid numbers"**. Off: no numbers and no margin at all; the grid uses the full width. The choice is saved (key `grid_numbers`, on by default) and the case screen and the glossary's pictures follow it at once. **A lesson always shows the numbers**, whatever the switch says, and so does the glossary's picture of "Row and column": both explain the numbers.
 
@@ -23,6 +27,8 @@ Lessons always show them (the agent's decision, 2026-12-01): lesson 1 says "Colu
 
 With the numbers off a statement still says "column 2": accepted by the owner's ruling (the player can count from the left).
 
+Owner, 2026-12-02, on the emulator's pictures (L10_01, "1 1" between the two grids of lesson 10): "TWO GRIDS (L10_01): between two grids the row numbers are shown once, centred in the gap (not "1 1")." And, as a bug to fix without asking: "a window overlaps the row number "4" (L05_04: windows/doors on the outer wall must not cover the margin numbers)". Only for grids of one shape (the agent's decision): with other shapes the rows of the two grids are at other heights and one column of numbers would be wrong for one of them; every two-grid case of the packs and lessons has two grids of one shape today. Edge to edge rather than measuring the gap (the agent's decision): the gap is then the two margins, its middle is the edge of the left box, and no grid has to know where the other one is.
+
 Owner, 2026-12-01 (evening, `input/problem24.jpeg`): "please ensure that the numbers on the border of the grid appear at an even distance, roughly half the distance between left and the grid (or between right and the grid, or between top and the grid) so that the numbers under the bottom row appear at the same distance as the others. currently these are too close to the bottom border of the grid". The cause: the numbers were placed by their text box, and the wall is drawn across the grid's edge, half of it in the margin. Equal gaps on all four sides rather than every number centred in its margin (the agent's decision): beside the grid a centred "1" and a centred "12" would stand at two distances from the border.
 
 ## Acceptance Criteria
@@ -32,13 +38,15 @@ Owner, 2026-12-01 (evening, `input/problem24.jpeg`): "please ensure that the num
 - [x] A lesson shows numbers with the switch off
 - [x] The ink of the numbers is the same distance from the border on all four sides, within 1 px, at two sizes, measured on a drawn grid (`test/widgets/ink_test.dart`)
 - [x] No test computes a square's place by a constant of its own (`grep` for `0.6` in `test/`)
+- [x] Two grids of one shape meet and the row numbers between them are drawn once, on the joint; with the numbers off nothing is joined (`test/widgets/tabs_test.dart`, `test/screens/two_grids_test.dart`)
+- [x] A door or window on the outer wall is drawn inside a clip that ends at the wall's outer edge (`test/widgets/tabs_test.dart`)
 - [ ] The owner finds the numbers readable on a phone, on a 12 by 12 grid too (TODO 127)
 
 ## Implementation
-`GridGeometry` and `CaseGrid.numbers` in `lib/widgets/case_grid.dart`; `GridPicture.numbers` in `lib/widgets/term_picture.dart`; `Progress.gridNumbers` in `lib/services/progress.dart`; the entry in `lib/screens/app_menu.dart` (`Wording.gridNumbersLabel`); `CaseScreen` passes `lesson != null || Progress.gridNumbers.value`.
+`GridGeometry`, `CaseGrid.numbers`, `CaseGrid.joined` and `_openings` in `lib/widgets/case_grid.dart`; `share` in `CaseScreen.build`; `GridPicture.numbers` in `lib/widgets/term_picture.dart`; `Progress.gridNumbers` in `lib/services/progress.dart`; the entry in `lib/screens/app_menu.dart` (`Wording.gridNumbersLabel`); `CaseScreen` passes `lesson != null || Progress.gridNumbers.value`.
 
 ## Related Tests
-`test/screens/numbers_test.dart`, `test/screens/zoom_test.dart`, `test/screens/lesson_test.dart`.
+`test/screens/numbers_test.dart`, `test/screens/zoom_test.dart`, `test/screens/lesson_test.dart`, `test/screens/two_grids_test.dart`, `test/widgets/tabs_test.dart`.
 
 ## Related Requirements
 - [APP-GAM-014](../../app_requirements/gam/APP-GAM-014.md) — The Word Is "Square", and a Square Is "Column C, Row R"

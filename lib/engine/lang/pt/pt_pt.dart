@@ -61,6 +61,9 @@ class WordingPtPt extends WordingPtBr {
   String get grade => 'grelha';
 
   @override
+  String get seTocam => 'tocam-se';
+
+  @override
   String get emOutra => 'noutra';
 
   @override
@@ -146,11 +149,6 @@ class WordingPtPt extends WordingPtBr {
   String get noticeNoRandomCase =>
       'Não foi possível criar um caso. Tenta de novo.';
   @override
-  String noticeFitsButWrong(CaseDef c, int person, Mode mode) =>
-      'Coloca-${pronome(c, person, mode)} noutro quadrado que cumpra estas '
-      'condições.';
-
-  @override
   String get hintButton => 'Pista';
   @override
   String get fitsMark => 'Bate certo';
@@ -167,6 +165,8 @@ class WordingPtPt extends WordingPtBr {
   String get walkDone => 'Feito';
   @override
   String get walkYourMove => 'É a tua vez';
+  @override
+  String get lessonLeaveAsk => 'Sair da lição? Vais começar de novo do início.';
 
   // ---- the glossary ---------------------------------------------------
 

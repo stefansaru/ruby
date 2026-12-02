@@ -306,8 +306,8 @@ void main() {
     expect(find.textContaining('wallet'), findsNothing);
   });
 
-  testWidgets('someone on a wrong square is told so on their card, which '
-      'is not dimmed', (tester) async {
+  testWidgets('APP-GAM-015 someone on a wrong square is told so on their '
+      'card in one line, which is not dimmed', (tester) async {
     // Owner, 2026-12-01. The first easy case in which the first person has
     // a wrong square that every statement of theirs allows, and one that a
     // statement rules out.
@@ -349,12 +349,16 @@ void main() {
         .opacity;
     expect(line, findsNothing);
 
-    // A square a statement rules out: only "Incorrectly placed."
+    // A square a statement rules out: "Wrong square: " and the reason the
+    // hint would give first (owner, 2026-12-02; APP-GAM-015).
     await tapPerson(tester, id);
     await tapCell(tester, c, breaks!);
     expect(line, findsOneWidget);
+    final broken = (CaseSession(c)..place(0, breaks)).pos;
+    final told = noticeWrongSquare(c, broken, 0);
+    expect(told, startsWith('Wrong square'));
     expect(
-      find.descendant(of: line, matching: find.text(noticeMisplaced(c, 0))),
+      find.descendant(of: line, matching: find.text(told)),
       findsOneWidget,
     );
     expect(opacity(), 1);
@@ -363,18 +367,19 @@ void main() {
     expect(opacity(), 1);
     expect(line, findsOneWidget);
 
-    // A square every statement allows: the card says to look further.
+    // A square every statement allows: the same one line, never the
+    // long "Place on a different square" any more.
     await tapPerson(tester, id);
     await tapCell(tester, c, fits!);
+    final fitting = (CaseSession(c)..place(0, fits)).pos;
     expect(
       find.descendant(
         of: line,
-        matching: find.text(
-          '${noticeMisplaced(c, 0)} ${noticeFitsButWrong(c, 0)}',
-        ),
+        matching: find.text(noticeWrongSquare(c, fitting, 0)),
       ),
       findsOneWidget,
     );
+    expect(find.textContaining('Place on a different'), findsNothing);
     await tapPerson(tester, c.people[1].id);
     expect(opacity(), 1);
 
@@ -384,7 +389,7 @@ void main() {
     expect(line, findsNothing);
     await tapPerson(tester, c.people[1].id);
     expect(opacity(), lessThan(1));
-    expect(find.text(noticeMisplaced(c, 0)), findsNothing);
+    expect(find.textContaining('Wrong square'), findsNothing);
   });
 
   testWidgets('GEN-037 the button under a pack makes and opens a new case', (

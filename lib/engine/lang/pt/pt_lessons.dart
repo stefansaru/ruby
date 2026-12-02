@@ -66,10 +66,6 @@ const Map<String, String> ptbrLessons = <String, String>{
       'O último quadrado',
   'One row and one column are still free. They meet on one square.':
       'Ainda há uma linha e uma coluna livres. Elas se cruzam em um quadrado.',
-  'Solved':
-      'Resolvido',
-  '{TheV} was in the Hall. So was {C}, and nobody else. {C} is {culprit}.':
-      '{TheV} estava no Hall. {C:S} também, e mais ninguém. {C:S} é {culprit}.',
   // ---- lesson-02 ----
   'The Controls':
       'Os controles',
@@ -178,8 +174,6 @@ const Map<String, String> ptbrLessons = <String, String>{
       '{B:S} tem a coluna 2, por isso a metade direita da cama está fora.',
   'One row and one column are left.':
       'Sobram uma linha e uma coluna.',
-  '{TheV} was in the Living Room with {C} and nobody else. {C} is {culprit}.':
-      '{TheV} estava na Sala com {C} e mais ninguém. {C:S} é {culprit}.',
   // ---- lesson-04 ----
   'Rows and Columns':
       'Linhas e colunas',
@@ -219,8 +213,6 @@ const Map<String, String> ptbrLessons = <String, String>{
       'A linha 3 é {A:de} e a coluna 3 é {C:de}. Sobra o quadrado à esquerda do caixote.',
   'Row 2 is left. Columns 1, 3 and 5 are taken and a cow stands in column 4.':
       'Sobra a linha 2. As colunas 1, 3 e 5 estão ocupadas e há uma vaca na coluna 4.',
-  '{TheV} was in the Field with {C}. {C} is {culprit}.':
-      '{TheV} estava no Campo com {C}. {C:S} é {culprit}.',
   'A tip for later':
       'Uma dica para depois',
   'When stuck, look along rows and columns. One with a single free square must hold someone, even before you know who.':
@@ -266,8 +258,6 @@ const Map<String, String> ptbrLessons = <String, String>{
       '{D:S} estava em um canto do Jardim, na borda. Isso dá três quadrados, e dois deles ficam na coluna 5, que está ocupada.',
   'Row 3 and column 2 are left.':
       'Sobram a linha 3 e a coluna 2.',
-  '{TheV} was in the Hall with {B}. {B} is {culprit}.':
-      '{TheV} estava no Hall com {B}. {B:S} é {culprit}.',
   // ---- lesson-06 ----
   'Above, Below, Left, Right':
       'Acima, abaixo, esquerda, direita',
@@ -317,8 +307,6 @@ const Map<String, String> ptbrLessons = <String, String>{
       'Duas colunas à esquerda {A:de}, na linha 4.',
   'Right of {A}, in row 5: column 4 or 5, and column 5 is taken.':
       'À direita {A:de}, na linha 5: coluna 4 ou 5, e a coluna 5 está ocupada.',
-  '{TheV} was in the Square with {B}. {B} is {culprit}.':
-      '{TheV} estava na Praça com {B}. {B:S} é {culprit}.',
   // ---- lesson-07 ----
   'Not, Or, Only':
       'Não, ou, só',
@@ -352,8 +340,6 @@ const Map<String, String> ptbrLessons = <String, String>{
       'Sobra um quadrado do Jardim.',
   'Row 2 and column 2 are left.':
       'Sobram a linha 2 e a coluna 2.',
-  '{TheV} was in the Kitchen with {C}. {C} is {culprit}.':
-      '{TheV} estava na Cozinha com {C}. {C:S} é {culprit}.',
   // ---- lesson-08 ----
   'Company':
       'Companhia',
@@ -391,8 +377,6 @@ const Map<String, String> ptbrLessons = <String, String>{
       'Toque na {sq:B5}.',
   'Row 4 and column 5 are left.':
       'Sobram a linha 4 e a coluna 5.',
-  '{TheV} was in the Terrace with {D} only. {D} is {culprit}.':
-      '{TheV} estava no Terraço só com {D}. {D:S} é {culprit}.',
   '{TheV} shares an area with exactly one {one}. So {V} is never in the area of someone who was alone, or alone with somebody else.':
       '{TheV} divide a área com exatamente {one:um} {one}. Por isso {V} nunca está na área de quem estava sozinho, ou sozinho com outro.',
   // ---- lesson-09 ----
@@ -426,12 +410,12 @@ const Map<String, String> ptbrLessons = <String, String>{
       'As colunas 1, 3, 4 e 5 já têm cada uma {one:o} {one:seu} {one}. Então {V} está na coluna 2.',
   'Two on a chair':
       'Dois em cadeiras',
-  'Exactly **2** {ones} were on a chair. {A} and {D} cannot reach one. So two of the three chairs were used: by {V} in the Lobby, by {B} in the Bar, by {C} in the Garden.':
-      'Exatamente **2** {ones:c} estavam em uma cadeira. {A:S} e {D} não alcançam nenhuma. Então duas das três cadeiras foram usadas: a do Saguão {V:por}, a do Bar {B:por}, a do Jardim {C:por}.',
+  'Exactly **2** {ones} were on a chair. {A} and {D} cannot reach one. Three chairs are left, in the Lobby, the Bar and the Garden; exactly two of them were used.':
+      'Exatamente **2** {ones:c} estavam em uma cadeira. {A:S} e {D} não alcançam nenhuma. Restam três cadeiras, no Saguão, no Bar e no Jardim; exatamente duas delas foram usadas.',
   'Suppose {V} is on the Lobby chair':
       'E se {V} estiver na cadeira do Saguão?',
-  'Then one {one} shares the Lobby with {V}. Not {A}: {A} had no other {man} there, and {V} counts as a {man}. So it would be {C}.':
-      'Então {one:um} {one} divide o Saguão com {V}. Não é {A}: {A} não estava com nenhum outro {man} ali, e {V} conta como {man}. Então seria {C}.',
+  "Then one {one} shares the Lobby with {V}. Not {A}: {A}'s statement allows no other {man} with {A}, and {V} is a {man}. So it would be {C}.":
+      'Então {one:um} {one} divide o Saguão com {V}. Não é {A}: a afirmação {A:de} não permite nenhum outro {man} {A:com}, e {V} é {man}. Então seria {C}.',
   'That cannot be':
       'Isso não pode ser',
   "Then {C} is in the Lobby, not on the Garden chair, and {B} cannot be on the Bar chair, in {V}'s row. One chair in use, not two. So {V} is not on that chair.":
@@ -450,8 +434,6 @@ const Map<String, String> ptbrLessons = <String, String>{
       'O alto da coluna 4 fica na linha {A:de}.',
   'Column 2, and row 3 is the row left.':
       'Coluna 2, e a linha que sobra é a 3.',
-  '{TheV} was in the Garden with {C}. {C} is {culprit}.':
-      '{TheV} estava no Jardim com {C}. {C:S} é {culprit}.',
   // ---- lesson-10 ----
   'Two Grids':
       'Duas grades',
@@ -483,8 +465,10 @@ const Map<String, String> ptbrLessons = <String, String>{
       '{E:S} estava na grade Quintal, na coluna 2. A linha 2 é {D:de} e uma árvore bloqueia a linha 3.',
   'The Cabin is full: three rows, three {ones}. In the Yard, row 3 and column 1 are left.':
       'A Cabana está cheia: três linhas, três {ones}. No Quintal, sobram a linha 3 e a coluna 1.',
-  '{TheV} was in the Garden with {E}. {D} was in the Shed, another area. {E} is {culprit}.':
-      '{TheV} estava no Jardim com {E}. {D:S} estava no Galpão, outra área. {E:S} é {culprit}.',
+  'Another area':
+      'Outra área',
+  'The Yard has two areas. {D} was in the Shed, so only {E} was with {V} in the Garden.':
+      'O Quintal tem duas áreas. {D:S} estava no Galpão, então só {E} estava com {V} no Jardim.',
   // ---- lesson-11 ----
   'Looking and Steps':
       'Ver e passos',
@@ -551,8 +535,6 @@ const Map<String, String> ptbrLessons = <String, String>{
       '{C:S} estava na Estrada. As linhas 1 e 2 estão ocupadas. Na linha 3, a coluna 3 é {B:de} e a coluna 4 é vizinha {B:de}.',
   'Row 5 and column 4 are left, and that square touches nobody.':
       'Sobram a linha 5 e a coluna 4, e esse quadrado não é vizinho de ninguém.',
-  '{TheV} was in the Station with {D}. {D} is {culprit}.':
-      '{TheV} estava na Estação com {D}. {D:S} é {culprit}.',
   // ---- lesson-13 ----
   'One Liar':
       'Um mentiroso',

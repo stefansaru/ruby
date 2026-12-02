@@ -26,7 +26,7 @@ GenConfig config({
   bool noTouch = false,
   bool traits = false,
   String setting = 'home',
-  int attempts = 400,
+  int attempts = 1000,
   String? lost,
 }) => GenConfig(
   lost: lost,
@@ -316,12 +316,13 @@ void main() {
     expect(objectSquareCounts('bed'), <int>[2]);
     expect(objectSquares('hedge'), 3);
     expect(objectSquares('no such thing'), 1);
-    // Both shapes of both are drawn.
+    // Both shapes of both are drawn (a corner hedge 5 times in these
+    // scenes since the rooms changed on 2026-12-02; 6 or more before).
     for (final name in <String>['fence', 'hedge']) {
       for (final shape in objectShapes(name)) {
         expect(
           bent[(name, shape)] ?? 0,
-          greaterThan(5),
+          greaterThan(2),
           reason: '$name $shape',
         );
       }
@@ -426,8 +427,11 @@ solution A=1:1:1 V=1:2:4
     expect(must('home', 'Hall'), isEmpty);
     expect(must('forest', 'Lake'), isEmpty);
     // The Pool is water from wall to wall: only what floats or stands in it.
+    // The ladder lay flat on the water; it left on 2026-12-02 ("Only where
+    // work is done"), and nothing else drawn fits the Pool (it waits for a
+    // drawing: two long kinds).
     expect(kinds('hotel', 'Pool'), <String>{
-      'air mattress', 'diving board', 'swim ring', 'beach ball', 'ladder', //
+      'air mattress', 'diving board', 'swim ring', 'beach ball', //
     });
     // No leafy summer tree in the snow.
     for (final s in christmasSettings) {
@@ -679,6 +683,11 @@ solution A=1:4:1 C=1:2:4 V=1:3:2
     // drawings are not planned yet, docs/Art.md section 12.6).
     final inPacks = <SettingDef>[...settings, ...christmasSettings];
     expect(inPacks, hasLength(16));
+    const waitingForLong = <String>{
+      'Garage', 'Dunes', 'Rocks', 'Cave', 'Engine', 'Hold', 'Pool', //
+      'Toy Bench', 'Paint Room', 'Hay Loft', 'Bank', 'Mail Room', //
+      'Post Office', //
+    };
     var areas = 0;
     for (final s in inPacks) {
       expect(
@@ -691,9 +700,12 @@ solution A=1:4:1 C=1:2:4 V=1:3:2
       for (final a in s.areas) {
         areas++;
         final long = s.kinds.where((KindSpec k) => a.allows(k) && k.wide);
+        // Thirteen rooms keep fewer since the owner had every misfit removed
+        // (2026-12-02); they wait for drawings that fit them, listed in
+        // test/data/mapping_test.dart. Every room keeps one at least.
         expect(
           long.length,
-          greaterThanOrEqualTo(3),
+          greaterThanOrEqualTo(waitingForLong.contains(a.name) ? 1 : 3),
           reason: '${s.id} ${a.name}',
         );
       }
@@ -755,7 +767,9 @@ solution A=1:4:1 C=1:2:4 V=1:3:2
         }
       }
     }
-    expect(scenes, greaterThan(300));
+    // 278 of the 576 draws since 2026-12-02, when Kitchens came to need a
+    // corner counter (three squares, so a room of eight) and a Pier water.
+    expect(scenes, greaterThan(250));
     // Seen often: the aim is visual variety (owner, 2026-12-01).
     expect(withLong / scenes, greaterThan(0.8));
   });

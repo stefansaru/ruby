@@ -660,3 +660,42 @@ Two rulings of the owner (progress note `output/progress/app_ticks_variants_2026
   check and a mirrored drawing (`lib/widgets/anchors.dart`) keep its plate on the pool's
   edge; 25 Hotel cases remade, Very hard seeds 70 -> 5 and 94 -> 4; gates green.
 
+## The lessons round (2026-12-02; the lessons agent)
+
+- The owner's rulings of 2026-12-02 on the lessons (APP-GAM-008, amended): one card at
+  the end (tips in the solved card, `LessonStep.tip`, the "Solved" steps gone), the card
+  never over a lit place (measured, checked at 360 x 780 and 411 x 914 for every step),
+  Back asks "Leave the lesson?" (eight languages), a missed tap pulses and shakes
+  (reduced motion respected), lesson 9's two lines as approved, lesson 11 lights one
+  square, lesson 4's barrel lit. New `test/lessons/lesson_screen_test.dart`.
+
+## The generator's misfits round (2026-12-02; the generator agent)
+
+- The emulator sweep's misfits removed per the owner's rulings, every room audited
+  against its drawings, GEN-051 a pier touches water, all packs made again, both Very
+  hard seed tables searched (28 and 31 slots), gates green.
+- The owner's second ruling, "Please remove all the misfits": every borderline object
+  out of the pack places and the waiting places; the bookshelf and the kitchen worktop
+  in as kinds (names in all languages, agent drafts); the service counter only in the
+  waiting places until its lying drawing comes; fourteen rooms listed for a drawing; all
+  packs made again with both seed tables searched.
+
+## The play round (2026-12-02; the play-screen agent)
+
+- Tabs under people, doors and windows, see-through over objects, a minimum size and an
+  ellipsis; a "Wrong square:" line in 8 languages from the hint's first reason
+  (`lib/engine/wrong_square.dart`); random cases made ahead
+  (`lib/services/ready_cases.dart`, APP-GAM-018); row numbers once between two grids;
+  doors and windows kept out of the number margin; object drawings clipped to their
+  squares; list counts consistent across modes.
+
+## The looks of the modes (2026-12-02; the themes agent)
+
+- APP-UX-015, approach (c) as the owner chose: a `ModeLook` theme extension per mode
+  (paper, ink, accent, where the ornaments go), the app's theme following the mode and
+  the art, the ornaments of `assets/art/ui/ornaments/<mode>/` laid by their
+  `ornaments.json` (a band of the wood above the bar's title, the top corners of the
+  hint note and of the solved card), a drawing of the kit per mode as `<name>_<mode>`.
+  Christmas complete, cats with what is drawn; the peeking cats show by themselves when
+  cut. New `test/widgets/mode_look_test.dart`, `test/screens/mode_look_screens_test.dart`,
+  pictures in `output/shots/themes/`; the two ornament folders added to `pubspec.yaml`.

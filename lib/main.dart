@@ -6,9 +6,11 @@ import 'package:flutter_localizations/flutter_localizations.dart';
 import 'engine/wording.dart';
 import 'screens/home_screen.dart';
 import 'services/progress.dart';
+import 'services/ready_cases.dart';
 import 'services/sounds.dart';
 import 'services/store.dart';
 import 'theme/faces.dart';
+import 'theme/mode_look.dart';
 import 'widgets/art.dart';
 import 'widgets/ui_art.dart';
 
@@ -31,6 +33,12 @@ Future<void> main() async {
   // Which sound effects have a file: none plays until this has looked.
   Sounds.load().ignore();
   LicenseRegistry.addLicense(fontLicences);
+  // The next case of each level is made ahead while the player plays,
+  // and not while the app is in the background (owner, 2026-12-02;
+  // APP-GAM-018).
+  ReadyCases.start();
+  // The binding keeps the listener for the life of the app.
+  AppLifecycleListener(onPause: ReadyCases.pause, onResume: ReadyCases.resume);
   runApp(const DetectiveSudokuApp());
 }
 
@@ -83,10 +91,16 @@ Locale localeOf(Language language) =>
 /// `ThemeData` has none yet (Material fills them in under the app), and
 /// scaling a size that is not there fails an assertion in a debug build
 /// and does nothing in a release build (found by the test of 2026-12-01).
-ThemeData themeFor() {
+///
+/// [look] is the look of the mode in use (APP-UX-015): the theme carries
+/// it for every widget that draws the kit, and in Christmas and cat mode
+/// its ink is the colour of text. The detective's look is the theme as it
+/// was before the looks.
+ThemeData themeFor([ModeLook look = ModeLook.detective]) {
   final theme = ThemeData(
     colorScheme: ColorScheme.fromSeed(seedColor: const Color(0xFF9B2335)),
     fontFamily: textFace,
+    extensions: <ThemeExtension<dynamic>>[look],
   );
   final sizes = theme.typography.englishLike;
   TextTheme faces(TextTheme given) {
@@ -119,7 +133,7 @@ ThemeData themeFor() {
     );
   }
 
-  return theme.copyWith(
+  final faced = theme.copyWith(
     textTheme: faces(theme.textTheme),
     primaryTextTheme: faces(theme.primaryTextTheme),
     // The back arrow of every bar, the licence page's too, is the drawn
@@ -130,6 +144,8 @@ ThemeData themeFor() {
           UiIcon(UiArt.back, fallback: Icons.adaptive.arrow_back, size: 28),
     ),
   );
+  // In Christmas and cat mode the mode's ink is the colour of the text.
+  return look.plain ? faced : withLook(faced, look);
 }
 
 class DetectiveSudokuApp extends StatelessWidget {
@@ -137,7 +153,13 @@ class DetectiveSudokuApp extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => ListenableBuilder(
-    listenable: Progress.language,
+    // The theme follows the mode, and the art once it has loaded: the
+    // look of a mode knows which of its ornaments are drawn.
+    listenable: Listenable.merge(<Listenable>[
+      Progress.language,
+      Progress.mode,
+      Art.loaded,
+    ]),
     builder: (context, _) => MaterialApp(
       onGenerateTitle: (_) => words.appTitle,
       // Material's own words follow the language chosen in the game, not
@@ -145,7 +167,7 @@ class DetectiveSudokuApp extends StatelessWidget {
       locale: localeOf(Progress.language.value),
       supportedLocales: <Locale>[for (final l in Language.values) localeOf(l)],
       localizationsDelegates: GlobalMaterialLocalizations.delegates,
-      theme: themeFor(),
+      theme: themeFor(lookFor(Progress.mode.value, Art.loaded.value)),
       home: const HomeScreen(),
     ),
   );

@@ -1,7 +1,7 @@
 # APP-GAM-008 — Tutorial
 
 **Tags:** Gameplay, Onboarding
-**Status:** 🟡 Built, copy proposed (written 2026-11-24, built 2026-11-26)
+**Status:** 🟡 Built, copy proposed (written 2026-11-24, built 2026-11-26; amended with the owner's rulings of 2026-12-02)
 **Checked by tests:** yes (a test whose name starts with the id; `test/requirements_test.dart`, 2026-12-01)
 **NORM Sources:** (derived; no normative register exists yet)
 
@@ -20,6 +20,37 @@ A newcomer has five minutes and will not read a rules page. Competitors that int
 - [x] A word of a statement can be looked up in a glossary from the case (APP-UX-004; built 2026-11-27, "in" and the object words since 2026-12-01)
 - [ ] A new word met in an ordinary case is introduced there by itself (TODO 100)
 
+### The owner's rulings of 2026-12-02 (after the emulator run of 2026-12-01)
+
+- [x] **One card at the end.** "When the lesson is solved its own card closes and any
+  tip is shown inside the solved card, above one full-width 'Next lesson' button."
+  The move that solves a lesson ends its walkthrough; what followed it (a tip, lesson
+  11's "More in one area", lesson 10's line about the second area) is a *tip*
+  (`LessonStep.tip`), shown in the solved card, which scrolls its tips and keeps the
+  button in view. The eleven "Solved" steps are gone: the solved card says the same.
+  `lessonProblems` refuses a step after the solving move and a tip before it.
+  *Why:* two cards on top of each other at the end (L01_14, L08_13), and "Done" over
+  "Next lesson".
+- [x] **The lesson card never covers what a step lights.** "The lesson card must never
+  cover a spotted square/object; move the card (top/bottom) or scroll so the spot is
+  visible." The card is measured and put in a band of the screen that no lit place
+  crosses; where no band is tall enough, it takes the tallest and its text scrolls (a
+  scroll bar shows it). Lesson 4's "{A} was beside a barrel" lights the barrel too.
+  Checked for every step of every lesson in every story at 360 x 780 and 411 x 914.
+  *Why:* "the square above the barrel" with the barrel under the card (L04_02).
+- [x] **Back asks first.** "Leave the lesson? You will start it again from the
+  beginning." with Leave and Stay (the English approved by the owner; the six
+  translations are agent drafts, TODO 142). Asked by the phone's Back and the bar's
+  arrow once something would be lost: not on the first step with an empty board, not
+  once the lesson is solved. *Why:* Back left a lesson without a word (X_back).
+- [x] **A tap off the lit square answers.** "The lit square pulses and the lesson card
+  shakes slightly (no text)." While a step waits for a move; a step that is read takes
+  no nudge. With the device's reduced motion (the app has no setting of its own;
+  `MediaQuery.disableAnimations`) nothing moves and the outline thickens in gold for
+  0.6 s. *Why:* a tap off the lit square was ignored silently.
+- [x] **Copy:** lesson 9, "Two on a chair" and the step after it, as approved; lesson
+  11, "Where {A} was" lights only the square left. All languages follow (drafts).
+
 "How to play" was a sheet in the menu beside the Tutorial until 2026-12-01. The owner took it out of the app; the lessons are the one place the game is taught.
 
 Since the night of 2026-12-01 (159 steps): lesson 2 teaches the hint on the grid in three steps ("Stuck?" waits for the lamp, "The marks" for the next reason, "Place {C}" for the one green mark; `Act.hint`, `Act.hintNext`), a piece that turns green or red is part of lessons 2 and 4, columns are numbers in every text, a square is named through `{sq:D3}` (APP-GAM-014), and a lesson always shows the numbers round its grid (APP-UX-010). About 75 lines of copy were retold and wait for approval with the rest (TODO 99, 128).
@@ -31,6 +62,8 @@ Since the night of 2026-12-01 (159 steps): lesson 2 teaches the hint on the grid
 - `test/data/lessons_test.dart`
 - `test/screens/lesson_test.dart`
 - `test/lessons/lesson_words_test.dart`
+- `test/lessons/lesson_screen_test.dart` (2026-12-02: the card's place, the end, Back,
+  the nudge, lessons 9 and 11)
 
 ## Related Requirements
 - [APP-UX-004](../../app_requirements/ux/APP-UX-004.md) — Glossary and Object Guide in the Game

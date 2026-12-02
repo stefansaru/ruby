@@ -70,6 +70,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import sprite_prompts_variants as variants  # noqa: E402  (docs/Art.md 12.14)
 import sprite_prompts_ornaments as ornaments  # noqa: E402  (docs/Art.md 12.16)
+import sprite_prompts_rooms as rooms  # noqa: E402  (docs/Art.md 12.20)
 
 ROOT = Path(__file__).resolve().parent.parent
 SETTINGS = ROOT / "lib" / "data" / "settings.dart"
@@ -2893,11 +2894,17 @@ WAITING_OBJECTS = {
 }
 LONG_OBJECTS.update(WAITING_OBJECTS)
 LONG_OBJECTS["service counter"] = variants.SERVICE_COUNTER  # problem 21, 2026-12-01
+LONG_OBJECTS["kitchen worktop"] = variants.KITCHEN_WORKTOP  # owner, 2026-12-02 (12.18)
+LONG_OBJECTS.update(rooms.OBJECTS)  # the rooms left thin, 2026-12-02 (12.20)
 
 LONG_DRAWN = ["bed", "car", "boat", "tractor", "lifeboat", "canoe", "sofa", "sleigh",
               "rickshaw", "long table", "counter", "bookcase", "hedge", "long sofa",
               "long bench", "fence", "corner sofa", "corner counter"]
 
+# 2026-12-02: no longer adds what the generator took out as a misfit that day
+# (output/progress/gen_misfits_2026-12-02.md): the ladder of the Cave and the
+# Deck, the long table of the Bridge, Classroom, Toy Bench and Paint Room, the
+# log pile of the Hold, the ladder of the Paint Room.
 # What the plan ADDS to each area, beside the objects of several squares the
 # area lists in lib/data/ today (those are read from the .dart files, so the
 # plan cannot lose one). place id -> area -> objects.
@@ -2925,7 +2932,7 @@ LONG_ADD = {
         "Lake": ["canoe", "raft", "footbridge", "reeds"],
         "Cabin": ["bed", "long table", "corner bench", "wardrobe"],
         "Path": ["fallen tree", "footbridge", "log pile"],
-        "Cave": ["log pile", "ladder", "picnic blanket"],
+        "Cave": ["log pile", "picnic blanket"],
     },
     "city": {
         "Street": ["bus", "fence", "hedge"],
@@ -2944,7 +2951,7 @@ LONG_ADD = {
         "Orchard": ["ladder", "wagon", "picnic blanket"],
     },
     "school": {
-        "Classroom": ["corner desk", "blackboard", "long table", "long bench"],
+        "Classroom": ["corner desk", "blackboard", "long bench"],
         "Library": ["corner desk", "long sofa"],
         "Gym": ["corner bench", "volleyball net"],
         "Hall": ["clothes rack", "long rug", "corner bench"],
@@ -2960,11 +2967,11 @@ LONG_ADD = {
         "Luggage Car": ["clothes rack", "ladder", "wardrobe", "long bench"],
     },
     "ship": {
-        "Deck": ["corner bench", "ladder"],
-        "Bridge": ["corner desk", "long table", "long bench"],
+        "Deck": ["corner bench"],
+        "Bridge": ["corner desk", "long bench"],
         "Cabin": ["wardrobe", "corner desk", "long rug"],
         "Galley": ["corner counter", "long table", "corner bench"],
-        "Hold": ["ladder", "log pile", "canoe"],
+        "Hold": ["ladder", "canoe"],
         "Bow": ["long bench", "corner bench", "lifeboat"],
     },
     "camp": {
@@ -2973,7 +2980,7 @@ LONG_ADD = {
         "Lake": ["boat", "raft", "footbridge", "reeds"],
         "Woods": ["fallen tree", "log pile", "fence"],
         "Field": ["picnic blanket", "volleyball net", "fence"],
-        "Kitchen": ["counter", "corner counter", "corner bench"],
+        "Kitchen": ["corner counter", "corner bench"],
     },
     "hotel": {
         "Lobby": ["long sofa", "piano", "long rug"],
@@ -2981,7 +2988,7 @@ LONG_ADD = {
         "Room 2": ["wardrobe", "sofa", "long rug"],
         "Bar": ["piano", "pool table", "corner counter"],
         "Pool": ["air mattress", "diving board", "hedge", "long bench"],
-        "Kitchen": ["counter", "long table", "corner bench"],
+        "Kitchen": ["long table", "corner bench"],
         "Garden": ["flower bed", "long bench", "picnic blanket"],
     },
     "park": {
@@ -3003,15 +3010,15 @@ LONG_ADD = {
     "cabin": {
         "Parlour": ["sofa", "long sofa", "piano", "long rug"],
         "Bedroom": ["wardrobe", "long rug", "corner desk"],
-        "Kitchen": ["counter", "corner counter", "corner bench"],
+        "Kitchen": ["corner counter", "corner bench"],
         "Hall": ["long rug", "clothes rack", "long bench"],
         "Pantry": ["counter", "ladder", "wardrobe"],
         "Porch": ["long bench", "corner bench", "log pile"],
         "Snowy Yard": ["log pile", "hedge"],
     },
     "workshop": {
-        "Toy Bench": ["long table", "corner desk", "long bench"],
-        "Paint Room": ["long table", "corner desk", "ladder", "long bench"],
+        "Toy Bench": ["corner desk", "long bench"],
+        "Paint Room": ["corner desk", "long bench"],
         "Wrapping Room": ["counter", "long rug", "corner counter"],
         "Store Room": ["ladder", "bookcase", "wardrobe"],
         "Mail Room": ["corner counter", "corner desk", "long bench"],
@@ -3039,6 +3046,11 @@ LONG_ADD = {
 }
 for _place, _area in variants.SERVICE_ROOMS:  # the service counter's rooms (12.14)
     LONG_ADD[_place].setdefault(_area, []).append("service counter")
+# The kitchen worktop in every Kitchen and the Galley (owner, 2026-12-02, 12.18);
+# the counter (it has a till) is no longer added to a Kitchen.
+for _place, _area in variants.WORKTOP_ROOMS:
+    LONG_ADD[_place].setdefault(_area, []).append("kitchen worktop")
+rooms.add_to_plan(LONG_ADD)  # the rooms left thin (12.20)
 
 LONG_MIN = 3  # objects of several squares every area must have
 
@@ -3151,7 +3163,8 @@ def plan_json(plan):
         objects=[dict(name=name, sit=sit, shape=shape, landmark=landmark, new=True)
                  for name, (shape, sit, landmark, _, _, _) in WAITING_OBJECTS.items()],
         areas=check_waiting())
-    return json.dumps(dict(objects=objects, areas=plan, waiting=waiting), indent=1) + "\n"
+    return json.dumps(dict(objects=objects, areas=plan, one_square=rooms.ONE_ROOMS,
+                           waiting=waiting), indent=1) + "\n"
 
 
 # What stands in each area of the sixteen places that wait, once they join the
@@ -3159,18 +3172,20 @@ def plan_json(plan):
 # LONG_ADD is; the room audit of those places, output/room_audit_waiting_
 # 2026-12-01.json, has the same lists inside its "kinds"). place id -> area ->
 # objects. Areas by their names in lib/data/more_settings.dart today.
+# 2026-12-02: the office Kitchen has the kitchen worktop, the shops and desks
+# the service counter, in place of the counter with a till (as the data now).
 WAITING_LONG = {
     "office": {
         "Open Office": ["corner desk", "long desk", "bookcase"],
         "Meeting Room": ["long desk", "blackboard", "sofa"],
         "Server Room": ["long desk", "ladder", "wardrobe"],
-        "Kitchen": ["counter", "corner counter", "long table", "corner bench"],
-        "Reception": ["sofa", "long desk", "long sofa", "long rug"],
+        "Kitchen": ["kitchen worktop", "corner counter", "long table", "corner bench"],
+        "Reception": ["sofa", "long desk", "long sofa", "long rug", "service counter"],
         "Lounge": ["sofa", "corner sofa", "long sofa", "pool table", "long rug"],
         "Print Room": ["long desk", "bookcase", "wardrobe"],
     },
     "police": {
-        "Front Desk": ["long desk", "long bench", "corner bench"],
+        "Front Desk": ["long desk", "long bench", "corner bench", "service counter"],
         "Detectives": ["long desk", "corner desk", "bookcase", "blackboard"],
         "Cells": ["long bench", "corner bench", "bed"],
         "Interview Room": ["long desk", "long bench", "corner bench"],
@@ -3203,7 +3218,7 @@ WAITING_LONG = {
         "Terrace": ["planter", "corner bench", "long bench"],
         "Kiosk Corner": ["long bench", "hedge", "flower bed"],
         "Plaza": ["long bench", "corner bench", "flower bed"],
-        "Bookshop": ["bookcase", "counter", "long rug"],
+        "Bookshop": ["bookcase", "service counter", "long rug"],
     },
     "flowers": {
         "Flower Rows": ["planter", "flower bed", "wagon"],
@@ -3266,13 +3281,13 @@ WAITING_LONG = {
         "Tea Room": ["long table", "display case", "corner bench"],
         "Green": ["hedge", "flower bed", "picnic blanket", "long bench"],
         "Tube Station": ["long bench", "barrier", "corner bench"],
-        "Bookshop": ["bookcase", "counter", "long rug"],
+        "Bookshop": ["bookcase", "service counter", "long rug"],
     },
     "wintertown": {
         "Christmas Market": ["wagon", "long bench", "counter"],
         "Town Hall": ["long rug", "corner desk", "bookcase"],
         "Clock Square": ["long bench", "hedge", "sleigh"],
-        "Toy Shop": ["display case", "counter", "bookcase"],
+        "Toy Shop": ["display case", "service counter", "bookcase"],
         "Chocolate Shop": ["counter", "display case", "corner bench"],
         "Snowy Park": ["long bench", "hedge", "fence"],
         "Chapel": ["long bench", "long rug", "piano"],
@@ -3280,7 +3295,7 @@ WAITING_LONG = {
     "wintercity": {
         "Skating Rink": ["long bench", "corner bench", "fence"],
         "Tram Stop": ["tram", "long bench", "fence"],
-        "Department Store": ["display case", "clothes rack", "counter"],
+        "Department Store": ["display case", "clothes rack", "service counter"],
         "Avenue": ["sleigh", "hedge", "long bench"],
         "Coffee House": ["counter", "corner bench", "long sofa"],
         "Rooftop Garden": ["hedge", "corner bench", "long bench"],
@@ -3675,6 +3690,13 @@ def _long_sheets():
 LONG_SHEETS = _long_sheets()
 LONG_SHEETS[variants.SERVICE_SHEET] = variants.service_sheet()
 LONG_SHEETS[variants.RETRY_SHEET] = variants.retry_sheet()  # the steps again (new12)
+LONG_SHEETS[variants.WORKTOP_SHEET] = variants.worktop_sheet()  # 2026-12-02 (12.18)
+LONG_SHEETS[variants.SERVICE_AGAIN] = variants.service_again_sheet()  # new13 (12.19)
+# input/new13: the outlines of the standing tram and pillar line up and passed
+# for a grid line; on this sheet a line runs the whole height (cutter: share).
+LONG_SHEETS["objects_long_38"]["share"] = 0.95
+LONG_SHEETS[variants.TRAM_AGAIN] = variants.tram_again_sheet()  # new13 (12.19)
+LONG_SHEETS.update(rooms.sheets())  # the rooms left thin (12.20)
 LONG_IMPORTANT = len(LONG_DRAWN_SHEETS) + len(LONG_DRAWN_CORNERS)
 
 
@@ -4935,7 +4957,7 @@ LONG_AGAIN = [sheet for sheet, s in LONG_SHEETS.items()
               or sheet in LONG_SHEET_AGAIN or s.get("again") or s.get("short")]
 # ... then the vehicles drawn again, the most seen first.
 LONG_AGAIN += [sheet for sheet, s in LONG_SHEETS.items() if s.get("redraw")]
-NEW_SHEETS = [*variants.REDRAW, *ornaments.SHEETS, *UI_SHEETS, "overlays_4", "overlays_5", *LONG_AGAIN, "objects_nature", "objects_shelf",
+NEW_SHEETS = [*variants.REDRAW, variants.WORKTOP_SHEET, *ornaments.SHEETS, *UI_SHEETS, "overlays_4", "overlays_5", *LONG_AGAIN, "objects_nature", "objects_shelf",
               "heads_victims", "heads_cats_3", "heads_cats_4", "heads_mice",
               "heads_christmas_2", "christmas_lost_2",
               *[sheet for sheet in LONG_SHEETS
@@ -4946,8 +4968,8 @@ NEW_SHEETS = [*variants.REDRAW, *ornaments.SHEETS, *UI_SHEETS, "overlays_4", "ov
               # The service counter, the bookshelf and the second variants
               # (12.14) before the places that wait; the steps again first
               # of those.
-              *variants.FIRST, *variants.RETRY, *WAITING_ORDER]
-IMPORTANT = len(variants.REDRAW) + len(ornaments.SHEETS) + len(UI_SHEETS) + 2 + len(LONG_AGAIN) + 2 + 6 + LONG_IMPORTANT
+              *variants.FIRST, *variants.RETRY, *rooms.SHEETS_ALL, *WAITING_ORDER]
+IMPORTANT = len(variants.REDRAW) + 1 + len(ornaments.SHEETS) + len(UI_SHEETS) + 2 + len(LONG_AGAIN) + 2 + 6 + LONG_IMPORTANT
 
 # Every image that has a prompt, in the order to generate it.
 ORDER = ["objects_sit", "objects_indoor", "objects_outdoor", "people", "terrain",
@@ -5159,6 +5181,7 @@ def why_and_how():
                           + " and ".join(f"{n}.png" for n in more), reason + ".")
     out.update(variants.notes(sys.modules[__name__]))
     out.update(ornaments.notes(sys.modules[__name__]))
+    out.update(rooms.notes(sys.modules[__name__]))
     return out
 
 
@@ -5317,6 +5340,7 @@ def build_prompts():
         "objects_stall": objects_stall_prompt(),
         **{sheet: variants.redraw_prompt(sheet, me) for sheet in variants.REDRAW},
         **{sheet: ornaments.ornaments_prompt(sheet, me) for sheet in ornaments.SHEETS},
+        rooms.ONE_SHEET: rooms.one_prompt(me),
         **{sheet: variants.variants_prompt(sheet, me) for sheet in variants.VARIANT_SHEETS},
         **{sheet: long_sheet_prompt(sheet) for sheet in LONG_SHEETS
            if sheet not in LONG_SUPERSEDED},
@@ -5395,8 +5419,11 @@ def main():
     waiting = [n for n in todo if n in WAITING_ORDER]
     firsts = [n for n in todo if n in variants.FIRST]
     dune = [n for n in todo if n in variants.REDRAW]
-    orn = [n for n in todo if n in ornaments.SHEETS]
-    rest = [n for n in todo if n not in redrawn + again + new_ui + waiting + firsts + dune + orn]
+    orn = [n for n in todo if n in ornaments.SHEETS and n not in again]
+    work = [n for n in todo if n == variants.WORKTOP_SHEET]
+    thin = [n for n in todo if n in rooms.SHEETS_ALL]
+    rest = [n for n in todo
+            if n not in redrawn + again + new_ui + waiting + firsts + dune + orn + work + thin]
 
     def numbers(names):
         at = [todo.index(n) + 1 for n in names]
@@ -5408,6 +5435,8 @@ def main():
         f"FOR THE OWNER: {len(todo)} prompt{'' if len(todo) == 1 else 's'}. "
         + (f"{numbers(dune)}: the dune and the snow pile drawn again, both variants: they "
            "block but looked like ground to stand on (problem 28). " if dune else "")
+        + (f"{numbers(work)}: the kitchen worktop, a counter without a till for the "
+           "kitchens and the galley (owner 2026-12-02). " if work else "")
         + (f"{numbers(orn)}: the ornaments of Christmas mode and cat mode (the look of each "
            "mode, owner 2026-12-01). " if orn else "")
         + (f"{numbers(new_ui)}: the interface in pixels and the magnifying glass, all "
@@ -5423,6 +5452,9 @@ def main():
            "of 2026-12-01), then a SECOND VARIANT of every one-square object of the packs, "
            "the sheets of the most used objects first (docs/Art.md 12.14). "
            if firsts else "")
+        + (f"{numbers(thin)}: new objects for the rooms left thin when the misfits were "
+           "taken out (owner 2026-12-02: New drawings, allow fewer meanwhile). "
+           if thin else "")
         + (f"{numbers(waiting)}: the new drawings the sixteen places that wait need "
            "before they join the packs (room audit of 2026-12-01, "
            "output/room_audit_waiting_2026-12-01.md; docs/Art.md 12.13), the most useful "

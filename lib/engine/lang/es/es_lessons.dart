@@ -62,10 +62,6 @@ const Map<String, String> esLessons = <String, String>{
       'La última casilla',
   'One row and one column are still free. They meet on one square.':
       'Aún quedan libres una fila y una columna. Se cruzan en una sola casilla.',
-  'Solved':
-      'Resuelto',
-  '{TheV} was in the Hall. So was {C}, and nobody else. {C} is {culprit}.':
-      '{TheV} estaba en el Pasillo. {C} también, y nadie más. {C} es {culprit:es}.',
   // ---- lesson-02 ----
   'The Controls':
       'Los controles',
@@ -174,8 +170,6 @@ const Map<String, String> esLessons = <String, String>{
       '{B} ocupa la columna 2, así que la mitad derecha de la cama queda descartada.',
   'One row and one column are left.':
       'Quedan una fila y una columna.',
-  '{TheV} was in the Living Room with {C} and nobody else. {C} is {culprit}.':
-      '{TheV} estaba en el Salón con {C} y nadie más. {C} es {culprit:es}.',
   // ---- lesson-04 ----
   'Rows and Columns':
       'Filas y columnas',
@@ -215,8 +209,6 @@ const Map<String, String> esLessons = <String, String>{
       'La fila 3 es de {A} y la columna 3 es de {C}. Solo queda la casilla que está a la izquierda de la caja.',
   'Row 2 is left. Columns 1, 3 and 5 are taken and a cow stands in column 4.':
       'Queda la fila 2. Las columnas 1, 3 y 5 están ocupadas y en la columna 4 hay una vaca.',
-  '{TheV} was in the Field with {C}. {C} is {culprit}.':
-      '{TheV} estaba en el Campo con {C}. {C} es {culprit:es}.',
   'A tip for later':
       'Un consejo para más adelante',
   'When stuck, look along rows and columns. One with a single free square must hold someone, even before you know who.':
@@ -262,8 +254,6 @@ const Map<String, String> esLessons = <String, String>{
       '{D} estaba en una esquina del Jardín, en el borde. Eso son tres casillas, y dos de ellas están en la columna 5, que está ocupada.',
   'Row 3 and column 2 are left.':
       'Quedan la fila 3 y la columna 2.',
-  '{TheV} was in the Hall with {B}. {B} is {culprit}.':
-      '{TheV} estaba en el Pasillo con {B}. {B} es {culprit:es}.',
   // ---- lesson-06 ----
   'Above, Below, Left, Right':
       'Arriba, abajo, izquierda, derecha',
@@ -313,8 +303,6 @@ const Map<String, String> esLessons = <String, String>{
       'Dos columnas más a la izquierda que {A}, en la fila 4.',
   'Right of {A}, in row 5: column 4 or 5, and column 5 is taken.':
       'Más a la derecha que {A}, en la fila 5: columna 4 o 5, y la columna 5 está ocupada.',
-  '{TheV} was in the Square with {B}. {B} is {culprit}.':
-      '{TheV} estaba en la Plaza con {B}. {B} es {culprit:es}.',
   // ---- lesson-07 ----
   'Not, Or, Only':
       'No, o, único',
@@ -348,8 +336,6 @@ const Map<String, String> esLessons = <String, String>{
       'Queda una sola casilla del Jardín.',
   'Row 2 and column 2 are left.':
       'Quedan la fila 2 y la columna 2.',
-  '{TheV} was in the Kitchen with {C}. {C} is {culprit}.':
-      '{TheV} estaba en la Cocina con {C}. {C} es {culprit:es}.',
   // ---- lesson-08 ----
   'Company':
       'Compañía',
@@ -387,8 +373,6 @@ const Map<String, String> esLessons = <String, String>{
       'Toca la {sq:B5}.',
   'Row 4 and column 5 are left.':
       'Quedan la fila 4 y la columna 5.',
-  '{TheV} was in the Terrace with {D} only. {D} is {culprit}.':
-      '{TheV} estaba en la Terraza con {D} y nadie más. {D} es {culprit:es}.',
   '{TheV} shares an area with exactly one {one}. So {V} is never in the area of someone who was alone, or alone with somebody else.':
       '{TheV} comparte zona con exactamente {one:un}. Así que {V} nunca está en la zona de alguien que estaba solo, ni en la de alguien que estaba a solas con otro.',
   // ---- lesson-09 ----
@@ -422,12 +406,12 @@ const Map<String, String> esLessons = <String, String>{
       'Las columnas 1, 3, 4 y 5 ya tienen cada una a alguien. Así que {V} está en la columna 2.',
   'Two on a chair':
       'Dos sobre una silla',
-  'Exactly **2** {ones} were on a chair. {A} and {D} cannot reach one. So two of the three chairs were used: by {V} in the Lobby, by {B} in the Bar, by {C} in the Garden.':
-      'Exactamente **2** estaban sobre una silla. {A} y {D} no llegan a ninguna. Así que se usaron dos de las tres sillas: la del Vestíbulo solo puede ser para {V}, la del Bar para {B} y la del Jardín para {C}.',
+  'Exactly **2** {ones} were on a chair. {A} and {D} cannot reach one. Three chairs are left, in the Lobby, the Bar and the Garden; exactly two of them were used.':
+      'Exactamente **2** estaban sobre una silla. {A} y {D} no llegan a ninguna. Quedan tres sillas, en el Vestíbulo, el Bar y el Jardín; exactamente dos de ellas se usaron.',
   'Suppose {V} is on the Lobby chair':
       'Supón que {V} está en la silla del Vestíbulo',
-  'Then one {one} shares the Lobby with {V}. Not {A}: {A} had no other {man} there, and {V} counts as a {man}. So it would be {C}.':
-      'Entonces {one:un} comparte el Vestíbulo con {V}. No es {A}: en la zona de {A} no había ningún {man} más, y {V} cuenta como {man}. Así que sería {C}.',
+  "Then one {one} shares the Lobby with {V}. Not {A}: {A}'s statement allows no other {man} with {A}, and {V} is a {man}. So it would be {C}.":
+      'Entonces {one:un} comparte el Vestíbulo con {V}. No es {A}: la declaración de {A} no permite ningún otro {man} con {A}, y {V} es un {man}. Así que sería {C}.',
   'That cannot be':
       'No puede ser',
   "Then {C} is in the Lobby, not on the Garden chair, and {B} cannot be on the Bar chair, in {V}'s row. One chair in use, not two. So {V} is not on that chair.":
@@ -446,8 +430,6 @@ const Map<String, String> esLessons = <String, String>{
       'La casilla de arriba de la columna 4 está en la fila de {A}.',
   'Column 2, and row 3 is the row left.':
       'La columna 2, y la fila 3 es la que queda.',
-  '{TheV} was in the Garden with {C}. {C} is {culprit}.':
-      '{TheV} estaba en el Jardín con {C}. {C} es {culprit:es}.',
   // ---- lesson-10 ----
   'Two Grids':
       'Dos tableros',
@@ -479,8 +461,10 @@ const Map<String, String> esLessons = <String, String>{
       '{E} estaba en el tablero Patio, en la columna 2. La fila 2 es de {D} y un árbol bloquea la fila 3.',
   'The Cabin is full: three rows, three {ones}. In the Yard, row 3 and column 1 are left.':
       'La Cabaña está completa: tres filas, tres {ones}. En el Patio quedan la fila 3 y la columna 1.',
-  '{TheV} was in the Garden with {E}. {D} was in the Shed, another area. {E} is {culprit}.':
-      '{TheV} estaba en el Jardín con {E}. {D} estaba en el Cobertizo, que es otra zona. {E} es {culprit:es}.',
+  'Another area':
+      'Otra zona',
+  'The Yard has two areas. {D} was in the Shed, so only {E} was with {V} in the Garden.':
+      'El Patio tiene dos zonas. {D} estaba en el Cobertizo, así que solo {E} estaba con {V} en el Jardín.',
   // ---- lesson-11 ----
   'Looking and Steps':
       'Ver y contar pasos',
@@ -547,8 +531,6 @@ const Map<String, String> esLessons = <String, String>{
       '{C} estaba en la Carretera. Las filas 1 y 2 están ocupadas. En la fila 3, la columna 3 es de {B} y la columna 4 es vecina a la casilla de {B}.',
   'Row 5 and column 4 are left, and that square touches nobody.':
       'Quedan la fila 5 y la columna 4, y esa casilla no es vecina a la de nadie.',
-  '{TheV} was in the Station with {D}. {D} is {culprit}.':
-      '{TheV} estaba en la Estación con {D}. {D} es {culprit:es}.',
   // ---- lesson-13 ----
   'One Liar':
       'Una mentira',

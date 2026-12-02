@@ -7,6 +7,7 @@ import '../../atoms.dart';
 import '../../logic_solver.dart';
 import '../../model.dart';
 import '../../story.dart';
+import '../../wrong_square.dart';
 import '../base.dart';
 import '../marks.dart';
 import '../words.dart';
@@ -171,6 +172,29 @@ mixin PlHints on WordingBase, PlNames, PlStatements, PlStory {
         '$there jest na polu, które styka się z tym polem, a '
             '${noTouchWords(folkOf(c, mode), first: false)}.',
     };
+  }
+
+  /// "Złe pole: tam nie była obok **płotu**." (owner, 2026-12-02: one
+  /// line in every story, the hint's first reason.)
+  @override
+  String wrongSquare(CaseDef c, int person, WrongWhy why, Mode mode) {
+    const head = 'Złe pole';
+    switch (why.reason) {
+      case WrongReason.statement:
+        final said = denied(c, why.said!, mode);
+        if (said != null) return '$head: tam $said.';
+      case WrongReason.clash:
+        final both =
+            '${piece(c, person, mode)} i ${piece(c, why.other!, mode)}';
+        final n = (why.line ?? 0) + 1;
+        return switch (why.clash!) {
+          Clash.row => '$head: $both są w rzędzie $n.',
+          Clash.column => '$head: $both są w kolumnie $n.',
+          Clash.touch => '$head: $both stykają się.',
+        };
+      case WrongReason.walk:
+    }
+    return '$head.';
   }
 
   @override

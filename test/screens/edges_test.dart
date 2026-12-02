@@ -14,6 +14,7 @@ import 'package:ruby/main.dart' as app;
 import 'package:ruby/screens/case_screen.dart';
 import 'package:ruby/services/progress.dart';
 import 'package:ruby/services/random_case.dart';
+import 'package:ruby/services/ready_cases.dart';
 import 'package:ruby/services/store.dart';
 import 'package:ruby/widgets/case_grid.dart';
 import 'package:shared_preferences/shared_preferences.dart';
@@ -334,6 +335,9 @@ void main() {
       'mode': 'cat',
     });
     await app.main();
+    // The app makes cases ahead (APP-GAM-018); not here, where no
+    // second isolate runs: test/services/ready_cases_test.dart.
+    ReadyCases.reset();
     await tester.pumpAndSettle();
     await tester.tap(find.text('Very easy'));
     await tester.pumpAndSettle();

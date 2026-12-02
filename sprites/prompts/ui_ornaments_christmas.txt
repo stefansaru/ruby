@@ -1,0 +1,46 @@
+Create ONE pixel-art sheet of eight small DECORATIONS for the screens of the game, in its CHRISTMAS MODE, for the game described below.
+
+ABOUT THE GAME
+
+These sprites are for "Detective Sudoku", a cosy murder-mystery logic puzzle for phones. The screen shows a small map seen from above: a grid of square cells divided into named areas (Kitchen, Garden, Pond...) by thick walls. Objects stand on some cells. The player reads short clues ("She was beside a table", "He was on a chair") and places one suspect token per row and column until only one square is left for the victim; whoever shared the victim's area is the murderer. The mood is a board game on a rainy afternoon: warm, tidy, friendly. Nothing is shown of the crime itself.
+
+In the game one cell is drawn 30-56 pixels wide, so everything must read instantly at that size, and the player must be able to tell at a glance WHICH object is on a cell, because the clues name objects.
+
+ART STYLE
+
+- Crisp, low-resolution retro RPG pixel art, like a classic 16-bit game.
+- Crisp square pixels, a dark 1-2 pixel outline, a limited warm palette, subtle pixel shading only.
+- No anti-aliasing, no blur, no gradients, no painterly rendering, no smooth vector edges, no 3D, no photorealism.
+- Hand-made look: simple shapes, a few well-chosen details, the same outline weight and the same light direction (from the top left) on every drawing.
+- Cosy and family-friendly: no blood, no weapons, no bodies, nothing frightening.
+
+WHAT THESE ARE FOR
+
+The game's screens are already drawn in pixel art: a dark wooden bar at the top, cream paper cards, a pale yellow hint note with a red pin, a certificate-like card when a case is solved, blue buttons and a cream paper background. Attach `ui_panels`, the sheet they come from. In this mode the game lays a few small DECORATIONS OVER those screens: along the top bar and in the top corners of the hint note and the solved card, and a paper of its own behind everything. They never cover the puzzle, the text or a button, so each is SMALL and sits at an edge or in a corner. They do not move.
+
+They must look as if drawn by the same hand as `ui_panels` and the game's objects: the same chunky square pixels, the same dark 1-2 pixel outline, flat shading with one darker tone, light from the top left. COLOURS: the warm limited palette of the game (attach `ui_panels`), with holly green, berry red, gold and the pale blues of snow; cream or pale blue for anything light, never pure white.
+
+NOTHING on this sheet may look like a present, a star, a sleigh bell, a mitten, a candy cane, a snow globe, a stocking, a wreath, a toy train or a toy drum: those are what the cases of this mode are about, and the player looks for them on the screen. No text.
+
+WHAT TO DRAW - 8 CELLS, LEFT TO RIGHT, ROW BY ROW
+
+Row 1: 1. HOLLY, TOP-LEFT CORNER: two glossy dark-green holly leaves with spiky edges and three round red berries, tucked into the TOP-LEFT corner of the cell, as if pinned to the top-left corner of a card; about a third of the cell wide, the rest of the cell empty; 2. HOLLY, TOP-RIGHT CORNER: the same holly, two leaves and three berries, arranged for the TOP-RIGHT corner of the cell (drawn anew, not mirrored: the light still comes from the top left); 3. SNOW ON A BEAM: a long band of soft fresh snow as it lies on top of a wooden beam, about five times as long as it is thick, its underside STRAIGHT and its top gently lumpy; its two ENDS rounded and drawn, its MIDDLE an even band of snow (the game stretches the middle to the length of the bar); pale blue-white with light-blue shadows along its underside, never pure white; 4. FAIRY LIGHTS: a dark-green wire hanging in two gentle shallow loops, with seven small round bulbs along it in red, gold, green, blue, red, gold, green, each with a one-pixel glint; the two ends of the wire at the left and right ends of the drawing, at the same height; about five times as long as it is tall.
+Row 2: 5. SNOW, TOP-LEFT CORNER: a small drift of snow lying over the TOP-LEFT corner of a card, as if it had settled there, with two short icicles hanging from it; pale blue-white with light-blue shadows; about a third of the cell wide; 6. SNOW, TOP-RIGHT CORNER: the same drift and two icicles, arranged for the TOP-RIGHT corner (drawn anew, light from the top left); 7. A SMALL HOLLY SPRIG lying on its side, three leaves and a cluster of three red berries, with a tiny red ribbon bow at its stem; it will sit on the wooden top bar beside the title; 8. SNOWY PAPER, THE EXCEPTION ON THIS SHEET: a plain square of pale, cool PALE-BLUE paper (near #E3ECF2, clearly darker than white) with a faint grain and a FEW very faint, small, slightly darker blue six-armed snowflakes scattered over it, low in contrast; NO border, NO outline, NO corners, NO shadow, and it FILLS ITS CELL to the grid lines. It is repeated side by side in all directions behind the screens, so it must run on without a seam: its left edge continues its right, its top its bottom, and no snowflake is cut by an edge.
+
+SHEET LAYOUT - ONE IMAGE, 4 COLUMNS x 2 ROWS
+
+- ONE image with the aspect ratio 16:9, divided into EXACTLY 4 columns x 2 rows = 8 cells OF EQUAL SIZE: every column has the same width and every row the same height.
+- With this aspect ratio a cell is NOT exactly square: it is a little taller than it is wide. That is fine and expected. What matters is that the grid lines are straight and all cells are the same size. NEVER stretch or squash a drawing to fit its cell: every drawing keeps its true proportions and is centred in its cell, with white left over above and below it or at its sides.
+- Draw the cell borders as THIN 1-PIXEL SOLID BLACK LINES (#000000) between all cells and around the outside edge, so every cell is a closed box.
+- The background inside every cell is plain solid WHITE (#FFFFFF). It is cut away afterwards, so draw NO floor, NO grass, NO shadow and NO scenery behind anything.
+- NO PURE WHITE INSIDE A DRAWING: white is cut away by colour. Use cream, pale grey or pale blue instead, and give every drawing a dark 1-2 pixel outline all the way round.
+- No text, labels, numbers or arrows anywhere on the image.
+- A corner piece is tucked into the corner of its cell that its line names, with a small white margin from the grid lines; every other drawing is centred in its cell. NOTHING touches a grid line, but for the paper, which fills its cell.
+- The long bands (their lines say "times as long as") lie left to right across the middle of their cell and fill most of its width.
+
+FINAL CHECK
+
+- 4 x 2 equal cells, thin black grid, white background around every drawing but the paper.
+- Every decoration is small, sits at an edge or a corner, and has a dark outline.
+- Nothing looks like a present, a star, a sleigh bell, a mitten, a candy cane, a snow globe, a stocking, a wreath, a toy train or a toy drum; no text.
+- The paper tile repeats without a seam and is not white.

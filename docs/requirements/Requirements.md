@@ -113,6 +113,7 @@ Criteria* (checkboxes), *Implementation*, *Related Tests*, *Related Requirements
 | [APP-GAM-015](app_requirements/gam/APP-GAM-015.md) | Right or Wrong Is Shown at Once | Gameplay, Feedback, Accessibility | 🟡 Built, not judged |
 | [APP-GAM-016](app_requirements/gam/APP-GAM-016.md) | The Magnifying Glass Finds the Last Square | Gameplay, Feedback, Motion | 🟡 Built, not judged |
 | [APP-GAM-017](app_requirements/gam/APP-GAM-017.md) | The Player's Own Crosses | Gameplay, Notes, Input | 🟡 Built, not judged |
+| [APP-GAM-018](app_requirements/gam/APP-GAM-018.md) | A Random Case Is Ready at Once | Gameplay, Performance, Generator | 🟡 Built, not judged |
 
 ### App — User experience
 
@@ -125,13 +126,14 @@ Criteria* (checkboxes), *Implementation*, *Related Tests*, *Related Requirements
 | [APP-UX-005](app_requirements/ux/APP-UX-005.md) | A Line of Story | UX, Tone, Content | ⚠️ Partial |
 | [APP-UX-006](app_requirements/ux/APP-UX-006.md) | No Early Rating Prompt | UX, PlayerRespect | ❌ Pending |
 | [APP-UX-007](app_requirements/ux/APP-UX-007.md) | A Clue List You Can Work With | UX, Gameplay | ⛔ Retired |
-| [APP-UX-008](app_requirements/ux/APP-UX-008.md) | Nothing Covers an Area Name, and a Person Is a Head or a Letter (retitled 2026-12-01) | UX, Art | 🟡 Built, not judged |
+| [APP-UX-008](app_requirements/ux/APP-UX-008.md) | An Area Name Reads on Every Grid, and a Person Is a Head or a Letter (retitled 2026-12-01 and 2026-12-02) | UX, Art | 🟡 Built, not judged |
 | [APP-UX-009](app_requirements/ux/APP-UX-009.md) | Fixed Fonts, One Face per Job | UX, Look, Licences | 🟡 Built, not judged |
 | [APP-UX-010](app_requirements/ux/APP-UX-010.md) | Numbers Round the Grid | UX, Clarity, Grid, Settings | 🟡 Built, not judged |
 | [APP-UX-011](app_requirements/ux/APP-UX-011.md) | Sound Effects, Dropped In | UX, Sound, Settings | 🟡 Built with the owner's files, not yet heard on a phone |
 | [APP-UX-012](app_requirements/ux/APP-UX-012.md) | The Screens Drawn in the Game's Own Pixel Art | UX, Look, Art, Accessibility | 🟡 Built, not judged on a phone |
 | [APP-UX-013](app_requirements/ux/APP-UX-013.md) | Objects of One Kind Read as Two Things | UX, Look, Art | 🟡 Built, not judged on a phone |
 | [APP-UX-014](app_requirements/ux/APP-UX-014.md) | A Face Is Shown Whole, Without a Disc | UX, Look, Art, Accessibility | 🟡 Built, not judged on a phone |
+| [APP-UX-015](app_requirements/ux/APP-UX-015.md) | Each Mode Has Its Own Look | UX, Look, Art, Modes | 🟡 Built, not judged on a phone |
 
 ### App — Purchase
 

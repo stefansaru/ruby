@@ -7,6 +7,7 @@ import '../../atoms.dart';
 import '../../logic_solver.dart';
 import '../../model.dart';
 import '../../story.dart';
+import '../../wrong_square.dart';
 import '../base.dart';
 import '../marks.dart';
 import '../words.dart';
@@ -162,6 +163,30 @@ mixin FrHints on WordingBase, FrCommon, FrStatements, FrStory {
             "${nobodyNear(c, mode, first: false)} n'était sur une case "
             "voisine d'un autre.",
     });
+  }
+
+  /// « Mauvaise case : là, elle n'était pas à côté d'une **clôture**. »
+  /// (owner, 2026-12-02: one line in every story, the hint's first
+  /// reason.)
+  @override
+  String wrongSquare(CaseDef c, int person, WrongWhy why, Mode mode) {
+    const head = 'Mauvaise case';
+    switch (why.reason) {
+      case WrongReason.statement:
+        final said = denied(c, why.said!, mode);
+        if (said != null) return frTypo('$head : là, $said.');
+      case WrongReason.clash:
+        final both =
+            '${piece(c, person, mode)} et ${piece(c, why.other!, mode)}';
+        final n = (why.line ?? 0) + 1;
+        return frTypo(switch (why.clash!) {
+          Clash.row => '$head : $both sont dans la ligne $n.',
+          Clash.column => '$head : $both sont dans la colonne $n.',
+          Clash.touch => '$head : $both se touchent.',
+        });
+      case WrongReason.walk:
+    }
+    return '$head.';
   }
 
   @override

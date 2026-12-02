@@ -433,8 +433,8 @@ interface, and then in every language. The reasons are the translators' unless m
   away, Polish ł after l, Spanish ñ after n, Romanian ș and ț after s and t); the
   glossary's objects are sorted by it (`term_picture.dart`). *Why:* by code unit,
   "Árbol" came after "Vitrina".
-- **Agreement needs the thing it agrees with.** `noticeMisplaced(c, person, mode)` and
-  `noticeFitsButWrong(c, person, mode)` take the person; `objectSits(object)`,
+- **Agreement needs the thing it agrees with.** `wrongSquare(c, person, why, mode)`
+  takes the person (and the reason, `WrongWhy`, `lib/engine/wrong_square.dart`); `objectSits(object)`,
   `objectBlocks(object)` and `objectCovers(object, squares, ...)` take the object's key.
   *Why:* "Mal placée", "él/ella", Polish nouns that are only plural.
 - **The story is passed where words depend on it**: `rules(c, mode)` (the no-touch rule

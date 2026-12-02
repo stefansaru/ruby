@@ -2241,8 +2241,9 @@ investigation, with the three ways and their costs, is
   things; a mouse, kitten, fish or ball of wool. Reason: the player looks
   for the find on the screen.
 
-**The sheets**, third and fourth in `all_prompts.txt`, after the dune and
-the snow pile; prompts in `tool/sprite_prompts_ornaments.py`:
+**The sheets**, fourth and fifth in `all_prompts.txt` (third and fourth until
+the kitchen worktop of 12.18 went before them on 2026-12-02), after the dune,
+the snow pile and the worktop; prompts in `tool/sprite_prompts_ornaments.py`:
 
 | Sheet | Grid, ratio | Cells | Attach |
 |---|---|---|---|
@@ -2284,7 +2285,7 @@ purpose, since each entry constrains where the generator may put it (GEN-050).
 | bed | no | headboard left (h), top (v) | Usually against a wall, but a bed out in a room (hotel, hospital) reads fine. Its v drawing is a front view of the headboard: mirrored it would stand on its head, so it could not be turned anyway. |
 | sofa, long sofa, corner sofa, piano, wardrobe, bookcase, blackboard, clothes rack, display case | no, they face a side | front views, back to the top (h) or to the left (v) | In this game's view a piece of furniture out in a room is ordinary; the facing does not depend on a wall. |
 | bathtub | no | taps left (h), top (v) | A claw-foot tub stands free. |
-| slide, seesaw, volleyball net, ladder, footbridge, long bench, long table, counter, corner counter, corner desk, long rug, picnic blanket, air mattress, pool table, trough, log pile, fallen tree, big rock, hedge, fence, flower bed, reeds | no | symmetric, or free-standing | Stands anywhere in its area. A footbridge would ideally span from bank to bank, but its areas are not water and bank, so there is nothing to check. |
+| slide, seesaw, volleyball net, ladder, footbridge, long bench, long table, counter, kitchen worktop (12.18), corner counter, corner desk, long rug, picnic blanket, air mattress, pool table, trough, log pile, fallen tree, big rock, hedge, fence, flower bed, reeds | no | symmetric, or free-standing | Stands anywhere in its area. A footbridge would ideally span from bank to bank, but its areas are not water and bank, so there is nothing to check. |
 | boat, canoe, lifeboat, raft, surfboard, car, bus, tractor, wagon, rickshaw, sleigh, barrier, planter, long desk | no | bow or front at one end | A vehicle or a boat points either way; nothing fixes it. |
 
 **The rule** (GEN-050): the fixed end is the end square whose square beyond, along the
@@ -2300,3 +2301,133 @@ The board is flat and evenly lit, and the mirrored drawings were checked by eye 
 2026-12-01: plate and bolts are symmetric and read as the same board. So **no new drawing
 is needed**. Unlike the corner ornaments of 12.16, which are never mirrored because their
 shading shows, this mirror leaves the light looking the same.
+
+### 12.18 The kitchen worktop (2026-12-02)
+
+**What was wrong**: the `counter` (two squares, blocks; `wide/counter_h1.png`) is
+drawn with a brass cash register, jars, scales and a bread board, and its second
+variant with a cake stand and a coffee machine: a shop or cafe counter. It stood in
+the home Kitchens and in the ship's Galley, where a till reads wrong. **The owner's
+ruling, 2026-12-02**: the counter is taken out of those rooms now (another agent,
+in `lib/data/`), and "a prompt for a plain kitchen worktop (hob, chopping board, no
+till); when drawn, kitchens get it". Reason: a kitchen is a place to cook; a till
+says "shop".
+
+- **The object**: `kitchen worktop`, two squares in a line, blocks, seen from the
+  front and above like the other long objects. On its top a small hob of two
+  rings, a chopping board with vegetables and a knife, a kettle and a pot of
+  wooden spoons; NO till, scales, shop goods, cake or coffee machine, and no sink
+  (the sink is the corner counter's, so that the two are told apart).
+- **It matches the corner counter** (`objects_long_7`, `wide/corner_counter_*`),
+  which stands in the same kitchens: the same depth of top, wooden upstand along
+  the back and cupboard front with knobs. Variant 1 has the colours of the first
+  corner counter (grey stone top on dark wood), variant 2 those of the second
+  (cream top on a dark-red cabinet). Reason: the two stand side by side in one
+  room and must read as one set of cupboards.
+- **The sheet**: `objects_long_42`, 2 x 2 at 1:1 (h1, v1, h2, v2), like the
+  service counter's (12.14). Attach `objects_long_7` (match it),
+  `objects_long_18` and `objects_long_13` (the view) and `objects_long_3` (the
+  shop counter it must NOT look like). Third in `all_prompts.txt`, after the dune
+  and the snow pile and before the ornaments of 12.16. Prompt: `KITCHEN_WORKTOP`
+  and `WORKTOP_REFERENCE` in `tool/sprite_prompts_variants.py`.
+- **Cut** by `cut_long_sheet` (no new cutter code; the sheet is marked `service`
+  so that stray specks and the white fringe are dropped, 12.14) to
+  `wide/kitchen_worktop_h1.png`, `_v1`, `_h2`, `_v2` and `wide/kitchen_worktop.png`
+  (the first drawing).
+- **The plan** (`long_objects_plan.json`): the worktop is added to every Kitchen
+  of `settings.dart` and `christmas.dart` (home, camp, hotel, cabin) and to the
+  ship's Galley (`WORKTOP_ROOMS`; the script stops if a Kitchen is added to the
+  data and not to that list). `LONG_ADD` no longer adds the `counter` to a
+  Kitchen (camp, hotel, cabin). `lib/data/` gets the worktop when the drawings
+  arrive, not before. Not changed: the counter of the cafes, bars, the Canteen,
+  the cabin's Pantry and the shops, and the plans of the sixteen waiting places
+  (the office Kitchen there listed `counter`; later the same day
+  `more_settings.dart` gave it the worktop and the shops the service counter,
+  and `WAITING_LONG` follows, 12.19).
+
+Run on 2026-12-02 with the sheet not delivered: both scripts exit 0 and every
+file of `assets/`, `sprites/` and the launcher icons is byte for byte what it was.
+The sheet arrived the same morning (12.19) and is cut.
+
+### 12.19 The batch of 2026-12-02 (input/new13)
+
+**What came**: eighteen images, every prompt of `all_prompts.txt`, under tool
+names; each was matched to its sheet by looking, every cell checked against
+its prompt. Accepted sheets were copied to `sprites/<sheet>.png` and cut;
+contact sheets are in `output/shots/art_round4/new13_*.png`.
+
+| Sheet | Verdict |
+|---|---|
+| `objects_dune`, `objects_snow_pile` | Accepted, both variants: tall, dark-outlined, plainly not ground. Dune 2's saguaros are taller than the half-mound asked, still read as a dune. Over the old ones (`output/old/<name>_before.png`). |
+| `objects_long_42` kitchen worktop | Accepted, all four; matches the corner counter (contact sheet, last row). |
+| `ui_ornaments_christmas` | Accepted, all eight. The snow cap carries its own short wooden beam: to be checked on the bar. |
+| `ui_ornaments_cats` | paw, paws_corner, tail_left, paper accepted. **Not cut**: the three peeking cats (each drawn onto a black line of its own, a card's edge or the bar, running into the grid lines) and the paw trail (its first print cut in half by the grid line). Asked again: `ui_ornaments_cats_2`, 2 x 2. |
+| `objects_long_40` service counter | Standing v1, v2 accepted. **Lying not cut**: a deep block seen at a slant with a side face, 1.5 and 1.4 times as long as deep; the furniture is seen square from the front. Asked again: `objects_long_43`, 2 x 1. |
+| `objects_variants_1` to `_7` | All 54 drawings accepted (bookshelf and 52 second variants; the dune's and snow pile's cells empty as asked). |
+| `objects_waiting` | Accepted: basket, waterfall, clock, ski lift. |
+| `objects_stall` | Accepted (generating it was the answer to Q1 of the room audit): `objects/stall.png` is now a plain market stall; the old one is `output/old/stall_before.png`. Its variant 2 (`stall_2.png`) is the Christmas stall with a green awning. |
+| `objects_long_38` tram, fallen pillar | Pillar all four accepted; tram standing accepted. **Tram lying not cut**: with its pantograph up it is 1.7 times as long as tall, not 3. Asked again: `objects_long_44`, 2 x 1. The files `wide/tram_h1.png`, `tram_h2.png`, `tram.png` of the first cut that morning stay on disk (no file is deleted while tests run) but are refused; delete them before the tram is used. |
+| `objects_long_39` bamboo, ski rack | Accepted, all eight. The sheet's two inner grid lines were drawn in the top row only; they were moved to a column empty in both rows and drawn full height before cutting (`sprites/` copy only). |
+| `objects_long_41` steps (second try) | **Rejected**: standing flights twice as tall as wide, not three times; every drawing runs into the grid lines; the lying flight reads as a bench between two posts. Asked a third time. |
+
+**Cutter changes** (reasons in the code): every file under `assets/` is written
+to a temporary file and renamed over the old one (other agents' tests read the
+assets while the cutter runs; `tool/cut_sheets_extra.py`); a sheet can take its
+cells from an even split (`even`, the worktop: its standing outlines passed for
+grid lines) or demand lines the full height (`share`, `objects_long_38`: the
+standing tram and pillar did the same); ornaments have `NOT_CUT`, a sheet of
+second tries of another grid (`GRID`) and an `ornaments.json` that is merged.
+
+**Still outstanding** after this batch: `ui_ornaments_cats_2`,
+`objects_long_41` (steps, third try), `objects_long_43` (service counter
+lying), `objects_long_44` (tram lying); then the sheets of 12.20.
+
+### 12.20 New objects for the rooms left thin (2026-12-02)
+
+**Why**: the generator agent took every misfit out of the rooms of the packs
+(`output/progress/gen_misfits_2026-12-02.md`); eleven rooms were left below the
+minimum of kinds (three more wait for the service counter lying, 12.19). **The
+owner's ruling**: "New drawings, allow fewer meanwhile": the rooms stay thin
+for now and get these when they are drawn (`lib/data/` then).
+
+| Object | Squares | On it? | Rooms | Sheet |
+|---|---|---|---|---|
+| cargo pallet (sacks and crates on a pallet) | 2 | blocks | ship Hold | `objects_long_45` |
+| cargo net (cargo under a rope net) | 3 | blocks | ship Hold | `objects_long_45` |
+| haystack (loose, low, flat-topped) | 2 | **a person can be on it** | stable Hay Loft | `objects_long_46` |
+| tool bench (garage bench, vice, pegboard) | 2 | blocks | home Garage | `objects_long_46` |
+| work table (a toymaker's table, no food) | 2 | blocks | workshop Toy Bench, Paint Room | `objects_long_47` |
+| drying rack (painted toys drying) | 2 | blocks | workshop Paint Room | `objects_long_47` |
+| coal heap (coal in an iron bunker) | 2 | blocks | train Engine | `objects_long_48` |
+| stalagmites | 2 | blocks | forest Cave | `objects_long_48` |
+| rock pool | 2 | blocks | beach Rocks | `objects_long_49` |
+| beach grass (on a sand ridge) | 2 | blocks | beach Dunes | `objects_long_49` |
+| lane rope (fat floats, from straight above) | 3 | blocks | hotel Pool | `objects_long_50` (2 x 2) |
+| ball basket (a wheeled basket of balls) | 1 | blocks | school Gym | `objects_ball_basket` (2 x 1) |
+
+**Sizes**, from the drawings round them: two squares for what is as big as a bed
+or a long table; three for what runs the length of a room (as the long rug and
+the fence); one square for the ball basket, beside the gym mat. Everything
+blocks but the haystack, which is low and flat like the hay bale a person can
+be on. Each long object is drawn lying and standing in two variants (h1, v1,
+h2, v2), two objects to a 4 x 2 sheet at 16:9, in the view of the furniture
+(front and above; the lane rope from straight above, as a thing floating
+flat). Each sheet attaches `objects_long_18` and `objects_long_13` for the view
+and one sheet with the object it must match or must not look like (the log
+pile, the big rock, the long table, the Christmas workbench, the dune...).
+
+**Cut**: the long sheets by `cut_long_sheet` like the service counter's (stray
+specks and white fringe cleared) to `wide/<name>_h1 ... _v2.png` and
+`wide/<name>.png`; the ball basket like the dune to `objects/ball_basket.png`
+and `ball_basket_2.png`. Prompts and plan: `tool/sprite_prompts_rooms.py`.
+
+**The plan** (`long_objects_plan.json`) adds each object to its rooms, and a
+key `one_square` names the ball basket's room. The same day the plan stopped
+adding back what the generator removed as misfits (the ladder of the Cave and
+the Deck, the long table of the Bridge, Classroom, Toy Bench and Paint Room,
+the log pile of the Hold, the ladder of the Paint Room).
+
+**In `all_prompts.txt`**: after the four second tries of 12.19, in the order of
+the rooms that need them most (the Hold and the Hay Loft have one kind).
+Run on 2026-12-02 with none delivered: both scripts exit 0 and no file of
+`assets/`, `sprites/` or the launcher icons changed.

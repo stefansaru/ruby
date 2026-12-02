@@ -67,3 +67,4 @@ Conventions:
 | [GEN-048](GEN-048.md) | A room named after a thing shows that thing |
 | [GEN-049](GEN-049.md) | Nobody on an X is said to be beside an X |
 | [GEN-050](GEN-050.md) | A diving board is fixed at the pool's edge |
+| [GEN-051](GEN-051.md) | A pier touches water |

@@ -44,6 +44,9 @@ class GridGeometry {
   /// can be read.
   static const double minMargin = 10;
 
+  /// The size of the numbers, as a share of the margin.
+  static const double numberShare = 0.82;
+
   final GridDef grid;
   final bool numbers;
   final double cell;
@@ -86,6 +89,21 @@ class GridGeometry {
     return grid.cellAt[row][col];
   }
 }
+
+/// The size of the names on the tabs of the areas of [g]: a sixth of a
+/// square, but never smaller than the numbers round the grid (owner,
+/// 2026-12-02: on a grid of ten and more the names were too small to
+/// read). Without the numbers, the size they would have at their least.
+double tabFontOf(GridGeometry g) {
+  final least =
+      (g.numbers ? g.margin : GridGeometry.minMargin) *
+      GridGeometry.numberShare;
+  return math.max(g.cell * 0.17, least);
+}
+
+/// How opaque the tab of an area's name is where it lies over an object:
+/// the object shows through (owner, 2026-12-02, "e.g. 35% opacity").
+const double tabSeeThrough = 0.35;
 
 /// What a hint shows on a grid at one of its steps (APP-GAM-006): where
 /// one person can still be, what the step rules out, and what it speaks
@@ -175,8 +193,17 @@ class CaseGrid extends StatelessWidget {
     this.targetPulse,
     this.steady = false,
     this.onLongPressCell,
+    this.joined,
     super.key,
   });
+
+  /// The side on which this grid meets the other grid of a two-grid case,
+  /// whose rows are the same: the row numbers between the two are shown
+  /// once, centred in the gap (owner, 2026-12-02; APP-UX-010). [Side.east]:
+  /// this grid draws them, centred on the right edge of its box, which
+  /// the screen puts against the other grid's box; [Side.west]: this grid
+  /// draws none on its left. Null: numbers on both sides.
+  final Side? joined;
 
   /// A long press on a square (APP-GAM-017: the player's own cross). Null:
   /// a long press does nothing. A tap is reported at once whether or not
@@ -271,6 +298,7 @@ class CaseGrid extends StatelessWidget {
                   target: onPaper ? -1 : target,
                   targetPulse: targetPulse,
                   steady: steady,
+                  joined: joined,
                 ),
               ),
             ),
@@ -302,6 +330,7 @@ class _GridPainter extends CustomPainter {
     this.target = -1,
     this.targetPulse,
     this.steady = false,
+    this.joined,
   }) : misplaced = <bool>[
          for (var p = 0; p < pos.length; p++) session.misplaced(p),
        ],
@@ -314,6 +343,9 @@ class _GridPainter extends CustomPainter {
   final int target;
   final Animation<double>? targetPulse;
   final bool steady;
+
+  /// See [CaseGrid.joined].
+  final Side? joined;
 
   final bool crosses;
   final bool heads;
@@ -411,8 +443,16 @@ class _GridPainter extends CustomPainter {
           : (way == Lie.h || turned)
           ? Size(across, cell * 0.95)
           : Size(cell * 0.95, across);
+      // Only on its own squares: the empty quarter of a corner object is
+      // another square, which may hold something else (owner, 2026-12-02,
+      // a towel drawn over a corner bench's edge).
+      final own = Path();
+      for (final y in cells) {
+        own.addRect(g.rectOf(y.row, y.col));
+      }
       canvas
         ..save()
+        ..clipPath(own)
         ..translate(box.center.dx, box.center.dy)
         ..rotate(long.turns * 1.5707963267948966)
         ..scale(long.flipX ? -1 : 1, long.flipY ? -1 : 1);
@@ -433,8 +473,18 @@ class _GridPainter extends CustomPainter {
       _image(canvas, single, rect.deflate(cell * 0.06));
       return true;
     }
-    // A long object on one square only (a hand-written case may have
-    // one; the generator never does): its whole drawing, small.
+    canvas
+      ..save()
+      ..clipRect(rect);
+    final drawn = _wide(canvas, name, rect);
+    canvas.restore();
+    return drawn;
+  }
+
+  /// A long object on one square only (a hand-written case may have one;
+  /// the generator never does): its whole drawing, small.
+  bool _wide(Canvas canvas, String name, Rect rect) {
+    final cell = g.cell;
     final wide = art?.wide(name);
     if (wide == null) return false;
     _image(
@@ -464,7 +514,7 @@ class _GridPainter extends CustomPainter {
     final cell = g.cell;
     final m = g.margin;
     final far = g.size;
-    final size = m * 0.82;
+    final size = m * GridGeometry.numberShare;
     // The border's outer edge: the wall is drawn across the grid's edge.
     final room = m - cell * wallShare / 2;
     for (final (bool across, int count) in <(bool, int)>[
@@ -497,8 +547,13 @@ class _GridPainter extends CustomPainter {
         } else {
           final x = room - gap - box.width / 2;
           centres = <Offset>[
-            Offset(x, along),
-            Offset(far.width - room + gap + box.width / 2, along),
+            if (joined != Side.west) Offset(x, along),
+            // Between two grids, once, in the middle of the gap: the
+            // screen sets the two boxes edge to edge (owner, 2026-12-02).
+            if (joined == Side.east)
+              Offset(far.width, along)
+            else
+              Offset(far.width - room + gap + box.width / 2, along),
           ];
         }
         for (final at in centres) {
@@ -507,6 +562,73 @@ class _GridPainter extends CustomPainter {
         painter.dispose();
       }
     }
+  }
+
+  /// The doors and windows, each on its wall. One on the outer wall of
+  /// the grid is set inward so that nothing of it reaches past the wall
+  /// into the margin of the numbers (owner, 2026-12-02: a window covered
+  /// the row number 4), and clipped at the wall's outer edge.
+  void _openings(Canvas canvas) {
+    final c = session.c;
+    final cell = g.cell;
+    final grid = g.grid;
+    final half = cell * wallShare / 2;
+    final outer = Rect.fromLTWH(
+      g.margin - half,
+      g.margin - half,
+      grid.cols * cell + 2 * half,
+      grid.rows * cell + 2 * half,
+    );
+    canvas
+      ..save()
+      ..clipRect(outer);
+    for (final o in c.openings) {
+      final x = c.cells[o.cell];
+      if (x.grid != gridIndex) continue;
+      var (a, b) = _edge(g.rectOf(x.row, x.col), o.side);
+      // On the outer wall: inward by half a wall.
+      final inward = switch (o.side) {
+        Side.north when x.row == 0 => Offset(0, half),
+        Side.south when x.row == grid.rows - 1 => Offset(0, -half),
+        Side.west when x.col == 0 => Offset(half, 0),
+        Side.east when x.col == grid.cols - 1 => Offset(-half, 0),
+        _ => Offset.zero,
+      };
+      a += inward;
+      b += inward;
+      final bar = art?.object(o.isDoor ? 'door' : 'window');
+      if (bar != null) {
+        // The drawing lies left to right; turn it for a wall that runs down.
+        final middle = Offset.lerp(a, b, 0.5)!;
+        canvas
+          ..save()
+          ..translate(middle.dx, middle.dy);
+        if (a.dx == b.dx) canvas.rotate(1.5707963267948966);
+        _image(
+          canvas,
+          bar,
+          Rect.fromCenter(
+            center: Offset.zero,
+            width: cell * 0.66,
+            height: cell * 0.66,
+          ),
+        );
+        canvas.restore();
+        continue;
+      }
+      canvas.drawLine(
+        Offset.lerp(a, b, 0.25)!,
+        Offset.lerp(a, b, 0.75)!,
+        Paint()
+          ..strokeWidth = cell * 0.13
+          ..strokeCap = StrokeCap.round
+          ..color = o.isDoor
+              ? const Color(0xFFB7791F)
+              : const Color(0xFF7CC4EE),
+      );
+    }
+
+    canvas.restore();
   }
 
   /// How thick a wall is, as a share of a square.
@@ -678,7 +800,7 @@ class _GridPainter extends CustomPainter {
     final marks = this.marks;
     if (marks != null) _lit(canvas, marks);
 
-    // Walls, then doors and windows on them.
+    // Walls (the doors and windows go on them after the names).
     for (final x in c.cells) {
       if (x.grid != gridIndex) continue;
       final rect = g.rectOf(x.row, x.col);
@@ -688,42 +810,6 @@ class _GridPainter extends CustomPainter {
         canvas.drawLine(a, b, wall);
       }
     }
-    for (final o in c.openings) {
-      final x = c.cells[o.cell];
-      if (x.grid != gridIndex) continue;
-      final (a, b) = _edge(g.rectOf(x.row, x.col), o.side);
-      final bar = art?.object(o.isDoor ? 'door' : 'window');
-      if (bar != null) {
-        // The drawing lies left to right; turn it for a wall that runs down.
-        final middle = Offset.lerp(a, b, 0.5)!;
-        canvas
-          ..save()
-          ..translate(middle.dx, middle.dy);
-        if (a.dx == b.dx) canvas.rotate(1.5707963267948966);
-        _image(
-          canvas,
-          bar,
-          Rect.fromCenter(
-            center: Offset.zero,
-            width: cell * 0.66,
-            height: cell * 0.66,
-          ),
-        );
-        canvas.restore();
-        continue;
-      }
-      canvas.drawLine(
-        Offset.lerp(a, b, 0.25)!,
-        Offset.lerp(a, b, 0.75)!,
-        Paint()
-          ..strokeWidth = cell * 0.13
-          ..strokeCap = StrokeCap.round
-          ..color = o.isDoor
-              ? const Color(0xFFB7791F)
-              : const Color(0xFF7CC4EE),
-      );
-    }
-
     // A cross on every empty square in the row or column of someone
     // already placed: nobody else can go there. In the ink of the board
     // (owner, 2026-12-01: black, "in the same colour as the border").
@@ -739,6 +825,14 @@ class _GridPainter extends CustomPainter {
         if (!crossed.contains(index)) _cross(canvas, index, game: false);
       }
     }
+
+    // The names of the areas, over the floors, the objects, the walls
+    // and the crosses; under the doors, the windows and the people
+    // (owner, 2026-12-02).
+    _areaNames(canvas);
+
+    // Doors and windows on the walls, over the names.
+    _openings(canvas);
 
     // People.
     final find = findOf(c, mode);
@@ -838,9 +932,6 @@ class _GridPainter extends CustomPainter {
     }
 
     if (marks != null) _marks(canvas, marks);
-
-    // Last, so that nothing covers a name.
-    _areaNames(canvas);
 
     // But the magnifying glass, which is over everything for the moment
     // it is there.
@@ -1186,10 +1277,17 @@ class _GridPainter extends CustomPainter {
   /// Writes each area's name on a tab in the colour of the wall, hanging
   /// from its longest stretch of top wall, or from its longest stretch of
   /// left wall when that gives the name more room.
+  ///
+  /// Owner, 2026-12-02: people, doors and windows are drawn over the tab
+  /// (they come after it); a tab that lies over an object is see-through
+  /// ([tabSeeThrough]); the name keeps the size of [tabFontOf] and is cut
+  /// with an ellipsis only when, set as narrow as the face allows, it is
+  /// longer than the squares of its stretch of wall.
   void _areaNames(Canvas canvas) {
     final c = session.c;
     final grid = g.grid;
     final cell = g.cell;
+    final font = tabFontOf(g);
     for (var a = 0; a < c.areas.length; a++) {
       bool mine(int r, int k) =>
           r >= 0 &&
@@ -1216,14 +1314,16 @@ class _GridPainter extends CustomPainter {
         }
       }
       if (across.$3 == 0) continue; // The area is on another grid.
+      final name = words.name(NameKind.area, c.areas[a].name, place: c.setting);
       // The name in the pixel face made for small sizes, [width] per cent
-      // as wide as it is drawn by default.
-      TextPainter written(double width) => TextPainter(
+      // as wide as it is drawn by default; cut to [most] pixels with an
+      // ellipsis when given.
+      TextPainter written(double width, {double? most}) => TextPainter(
         text: TextSpan(
-          text: words.name(NameKind.area, c.areas[a].name, place: c.setting),
+          text: name,
           style: TextStyle(
             fontFamily: _small,
-            fontSize: cell * 0.17,
+            fontSize: font,
             height: 1,
             fontVariations: <FontVariation>[
               FontVariation('wdth', width),
@@ -1231,30 +1331,57 @@ class _GridPainter extends CustomPainter {
             ],
             // The tab is the colour of the wall; the name stands out on it.
             color: Colors.white,
+            // Edged in the wall's colour, so that it reads on a tab that
+            // lets an object show through.
+            shadows: const <Shadow>[
+              Shadow(color: _wallColor, offset: Offset(0.7, 0)),
+              Shadow(color: _wallColor, offset: Offset(-0.7, 0)),
+              Shadow(color: _wallColor, offset: Offset(0, 0.7)),
+              Shadow(color: _wallColor, offset: Offset(0, -0.7)),
+            ],
           ),
         ),
         textDirection: TextDirection.ltr,
         maxLines: 1,
-      )..layout();
+        ellipsis: most == null ? null : '…',
+      )..layout(maxWidth: most ?? double.infinity);
       var painter = written(100);
       // The name sits on a tab that hangs from the wall: as wide as the
-      // name at the wall, cut slanted at its far end.
-      final height = cell * 0.2;
-      final pad = cell * 0.07;
+      // name at the wall, cut slanted at its far end. Its size follows the
+      // name's, as it did at a sixth of a square.
+      final height = font / 0.17 * 0.2;
+      final pad = font / 0.17 * 0.07;
       final slant = height * 0.7;
-      double room(int squares) => squares * cell - 2 * pad - slant;
+      // The room for the name on a stretch of [squares]: its squares less
+      // the padding (the slanted end may reach a little past them).
+      double room(int squares) => squares * cell - 2 * pad;
       // Turn the name only when it does not fit across and fits better down.
       final turned = painter.width > room(across.$3) && down.$3 > across.$3;
       final space = room(turned ? down.$3 : across.$3);
       // A name too long for its wall is first set narrower (the face has
-      // a width of its own for that), and only then shrunk.
+      // a width of its own for that), and only then cut.
+      var narrow = 100.0;
       if (painter.width > space) {
-        final narrow = (100 * space / painter.width).clamp(60.0, 100.0);
+        narrow = (100 * space / painter.width).clamp(60.0, 100.0);
         painter.dispose();
         painter = written(narrow);
       }
-      final scale = painter.width > space ? space / painter.width : 1.0;
-      final width = painter.width * scale + 2 * pad;
+      if (painter.width > space) {
+        painter.dispose();
+        painter = written(narrow, most: math.max(space, font));
+      }
+      final width = painter.width + 2 * pad;
+      // The squares the tab lies on: is any of them an object?
+      final (int r0, int k0, int along) = turned ? down : across;
+      final reach = ((width + slant) / cell).ceil().clamp(1, along + 1);
+      var overObject = false;
+      for (var i = 0; i < reach; i++) {
+        final r = turned ? r0 + down.$3 - 1 - i : r0;
+        final k = turned ? k0 : k0 + i;
+        if (r < 0 || k < 0 || r >= grid.rows || k >= grid.cols) continue;
+        final index = grid.cellAt[r][k];
+        if (index >= 0 && c.cells[index].kind >= 0) overObject = true;
+      }
       canvas.save();
       // Move to where the tab meets the wall, x running along the wall.
       if (turned) {
@@ -1274,10 +1401,12 @@ class _GridPainter extends CustomPainter {
             ..lineTo(width, height)
             ..lineTo(0, height)
             ..close(),
-          Paint()..color = _wallColor,
+          Paint()
+            ..color = overObject
+                ? _wallColor.withValues(alpha: tabSeeThrough)
+                : _wallColor,
         )
-        ..translate(pad, (height - painter.height * scale) / 2)
-        ..scale(scale);
+        ..translate(pad, (height - painter.height) / 2);
       painter
         ..paint(canvas, Offset.zero)
         ..dispose();
@@ -1305,6 +1434,7 @@ class _GridPainter extends CustomPainter {
       old.glass != glass ||
       old.target != target ||
       old.steady != steady ||
+      old.joined != joined ||
       !_sameFlags(old.misplaced, misplaced) ||
       old.session != session ||
       !identical(old.wording, wording) ||

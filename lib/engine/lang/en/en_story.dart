@@ -7,6 +7,7 @@ import '../../atoms.dart';
 import '../../logic_solver.dart';
 import '../../model.dart';
 import '../../story.dart';
+import '../../wrong_square.dart';
 import '../base.dart';
 import '../marks.dart';
 import '../words.dart';
@@ -140,6 +141,30 @@ mixin EnHints on WordingBase, EnCommon, EnStory {
         '$there is on a square next to this one, and no two were next to '
             'each other.',
     };
+  }
+
+  /// "Wrong square: she was not beside a **fence** there.", "Wrong
+  /// square: **Beth** shares row 2 with **Anna**.", "Wrong square." (owner,
+  /// 2026-12-02: one line in every story, the hint's first reason).
+  @override
+  String wrongSquare(CaseDef c, int person, WrongWhy why, Mode mode) {
+    const head = 'Wrong square';
+    switch (why.reason) {
+      case WrongReason.statement:
+        final said = denied(c, why.said!, mode);
+        if (said != null) return '$head: $said there.';
+      case WrongReason.clash:
+        final who = piece(c, person, mode);
+        final other = piece(c, why.other!, mode);
+        final n = (why.line ?? 0) + 1;
+        return switch (why.clash!) {
+          Clash.row => '$head: $who shares row $n with $other.',
+          Clash.column => '$head: $who shares column $n with $other.',
+          Clash.touch => '$head: $who is next to $other.',
+        };
+      case WrongReason.walk:
+    }
+    return '$head.';
   }
 
   @override

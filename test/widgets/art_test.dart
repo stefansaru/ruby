@@ -1139,8 +1139,10 @@ void main() {
         await tester.pumpAndSettle();
       }
       expect(tester.takeException(), isNull, reason: entry.key);
-      // Area names are painted after every drawing (floors, objects,
-      // tokens), so nothing covers one; their tabs are the only paths.
+      // Area names are painted after the floors and the objects, and
+      // under the doors, the windows and the people (owner, 2026-12-02);
+      // their tabs are the only paths (an object's own squares are a
+      // clip, not a path drawn).
       for (var g = 0; g < c.grids.length; g++) {
         final calls = <Symbol>[];
         expect(
@@ -1154,14 +1156,10 @@ void main() {
           }),
         );
         expect(calls, contains(#drawPath), reason: entry.key);
+        // Somebody stands on every grid: drawn after the last tab.
         expect(
           calls.lastIndexOf(#drawImageRect),
-          lessThan(calls.indexOf(#drawPath)),
-          reason: entry.key,
-        );
-        expect(
-          calls.lastIndexOf(#drawCircle),
-          lessThan(calls.indexOf(#drawPath)),
+          greaterThan(calls.lastIndexOf(#drawPath)),
           reason: entry.key,
         );
       }

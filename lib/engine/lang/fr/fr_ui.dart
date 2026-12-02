@@ -80,7 +80,7 @@ mixin FrUi on WordingBase, FrCommon {
     // friends (owner, 2026-12-01); the silent piece is neither, so they
     // are one fewer than [people].
     final (one, n) = switch (mode) {
-      Mode.detective => ('personne', people),
+      Mode.detective => ('personne', people - 1),
       Mode.cat => ('chat', people - 1),
       Mode.christmas => ('ami', people - 1),
     };
@@ -129,22 +129,6 @@ mixin FrUi on WordingBase, FrCommon {
   String get noticeNoRandomCase =>
       'Impossible de créer une enquête. Veuillez réessayer.';
 
-  /// "Mal placé." agrees with whose card it is: a woman or a female cat
-  /// ("Mal placée."), a thing by its noun ("la clé": "Mal placée.").
-  /// (Until 2026-12-01 the card was not told whose it was and said
-  /// "Mauvaise case.")
-  @override
-  String noticeMisplaced(CaseDef c, int person, Mode mode) {
-    final plural =
-        isThing(c, person, mode) && findEntry(findOf(c, mode)).noun.plural;
-    return 'Mal placé${pieceFem(c, person, mode) ? 'e' : ''}'
-        '${plural ? 's' : ''}.';
-  }
-
-  @override
-  String noticeFitsButWrong(CaseDef c, int person, Mode mode) =>
-      'Choisissez une autre case qui respecte ces déclarations.';
-
   @override
   String get hintButton => 'Indice';
   @override
@@ -182,6 +166,12 @@ mixin FrUi on WordingBase, FrCommon {
   String get walkDone => 'Terminé';
   @override
   String get walkYourMove => 'À vous';
+  @override
+  String get lessonLeaveAsk => frTypo('Quitter la leçon ? Vous la reprendrez depuis le début.');
+  @override
+  String get lessonLeave => 'Quitter';
+  @override
+  String get lessonStay => 'Rester';
 
   @override
   String get glossaryLabel => 'Glossaire';

@@ -19,6 +19,8 @@ The owner's words, 2026-12-01:
   objects: the SERVICE COUNTER (two squares, blocks; wide/service_counter_h1
   ...) and the BOOKSHELF (one square, blocks; objects/bookshelf.png and
   bookshelf_2.png). lib/data/ is changed to use them when they arrive.
+- 2026-12-02: the KITCHEN WORKTOP (two squares, blocks; docs/Art.md 12.18),
+  a kitchen counter with no till for the Kitchens and the Galley.
 """
 
 OWNER_WORDS = (
@@ -307,6 +309,7 @@ def one_square_kinds(p):
 def check(p):
     """Every one-square object of the packs has exactly one second variant on
     one sheet, every sheet has eight cells, and every look is written."""
+    check_worktop_rooms(p)
     kinds = one_square_kinds(p)
     cells = [n for _, names in VARIANT_SHEETS.values() for n in drawn(names)]
     # The dune and the snow pile: both variants on a sheet of their own
@@ -456,6 +459,83 @@ def service_sheet():
 FIRST = [SERVICE_SHEET, *VARIANT_SHEETS]
 
 # ---------------------------------------------------------------------------
+# The kitchen worktop (owner, 2026-12-02; docs/Art.md 12.18): the `counter`
+# drawing has a cash register (a shop or cafe counter) but stood in home
+# Kitchens and the ship's Galley, and is being taken out of them. The owner:
+# "a prompt for a plain kitchen worktop (hob, chopping board, no till); when
+# drawn, kitchens get it". Two squares, blocks; one sheet of 2 x 2 cells, h1,
+# v1, h2, v2, cut by cut_long_sheet to wide/kitchen_worktop_h1.png ... and
+# wide/kitchen_worktop.png. Its colours are those of the two corner counters
+# (objects_long_7), so that a worktop and a corner counter stand together.
+
+WORKTOP_SHEET = "objects_long_42"
+WORKTOP_WORDS = ("\"a prompt for a plain kitchen worktop (hob, chopping board, no till); when "
+                 "drawn, kitchens get it\"")
+KITCHEN_WORKTOP = (
+    "two", False, False,
+    "a plain KITCHEN WORKTOP of a home kitchen or a ship's galley, seen FROM THE FRONT AND "
+    "ABOVE like the furniture of the game: a long, solid run of kitchen cupboards twice as "
+    "long as it is deep, a flat worktop with a narrow wooden upstand along its back edge, "
+    "and below the top a front face of cupboard doors and drawers with small knobs, built "
+    "EXACTLY like the CORNER COUNTER of the game, as if it were one more length of it. On "
+    "its top, spread from end to end so that no part of it is free: a small HOB of two "
+    "black cooking rings at one end, a wooden CHOPPING BOARD with fresh VEGETABLES on it "
+    "(carrots, a leek, a red tomato) and a small knife, a KETTLE, and a pot of wooden "
+    "spoons and a whisk. It is a place to COOK. NO till, NO cash register, NO scales, NO "
+    "shop goods, NO price tags, NO cake, NO cake stand, NO coffee machine, NO cups in a "
+    "row: it is NOT the shop counter of the game. NO sink either: the sink belongs to the "
+    "corner counter",
+    "a grey stone top on dark wood, the colours of the first corner counter; the two hob "
+    "rings at the FIRST end (left when lying, top when standing), a black kettle beside "
+    "them, the chopping board with its vegetables at the other end",
+    "a cream top on a dark-red cabinet, the colours of the second corner counter; the hob "
+    "rings at the SECOND end (right when lying, bottom when standing) with a small copper "
+    "pan on one ring, a silver kettle, the chopping board at the other end, and a striped "
+    "tea towel hanging over the front edge")
+WORKTOP_REFERENCE = (
+    "The object on this sheet is NEW, but it stands in the same kitchens as the CORNER "
+    "COUNTER of the game and must look like part of the SAME SET of kitchen cupboards. "
+    "Attach `objects_long_7`: it shows the corner counter in its two variants (a grey "
+    "stone top on dark wood; a cream top on a dark-red cabinet with a black hob). Copy "
+    "from it exactly the depth of the top, the colours of each variant, the stone and the "
+    "cream of the top, the wooden upstand along the back, the cupboard front with its "
+    "panels and knobs, the size of the jars, pans and boards, the chunky pixels, the dark "
+    "outline, the flat shading and the light from the top left; set beside it, the "
+    "worktop must read as one more straight length of the same counter. Attach "
+    "`objects_long_18` (a piano and a pool table) and `objects_long_13` (a corner desk) "
+    "too: THAT is the view wanted, the top seen from above with a front face below it. "
+    "Attach `objects_long_3` last: it shows the shop COUNTER of the game (a brass till, "
+    "jars, scales, a cake, a coffee machine), which the worktop must NOT look like: this "
+    "is where food is cooked at home or on a ship, with no till and nothing for sale.")
+# Every Kitchen of settings.dart and christmas.dart, and the ship's Galley.
+# check() holds this list to the data, so that a Kitchen added there is not
+# missed.
+WORKTOP_ROOMS = [("home", "Kitchen"), ("camp", "Kitchen"), ("hotel", "Kitchen"),
+                 ("cabin", "Kitchen"), ("ship", "Galley")]
+
+
+def worktop_sheet():
+    # "even": its cells are taken where an even split puts the grid lines
+    # (its standing outlines line up and pass for lines; input/new13).
+    return dict(cols=2, rows=2, names=["kitchen worktop"], drawn=False, service=True,
+                even=True, cells=[("kitchen worktop", way) for way in ("h1", "v1", "h2", "v2")],
+                reference=WORKTOP_REFERENCE)
+
+
+def check_worktop_rooms(p):
+    """WORKTOP_ROOMS is every area called Kitchen of the places in the packs,
+    and the ship's Galley."""
+    want = {("ship", "Galley")}
+    for path in (p.SETTINGS, p.CHRISTMAS_DART):
+        places, _ = p.read_places(path)
+        want |= {(place, area) for place, areas in places for area, _ in areas
+                 if area == "Kitchen"}
+    if want != set(WORKTOP_ROOMS):
+        raise SystemExit("WORKTOP_ROOMS is not every Kitchen and the Galley: missing "
+                         f"{sorted(want - set(WORKTOP_ROOMS))}, not in the data "
+                         f"{sorted(set(WORKTOP_ROOMS) - want)}")
+
+# ---------------------------------------------------------------------------
 # What came back on 2026-12-01 (input/new12): objects_long_36 (long desk,
 # planter) and objects_long_37 (barrier, steps), both in sprites/ and cut,
 # but for the steps. The steps came back as a deep flight 1.8 times as long
@@ -466,6 +546,16 @@ FIRST = [SERVICE_SHEET, *VARIANT_SHEETS]
 STEPS_SHORT = ("the flight is a deep block 1.8 times as long as it is wide, not 3: over "
                "three squares it would fill less than two")
 NOT_CUT = {("objects_long_37", "steps", way): STEPS_SHORT for way in ("h1", "v1", "h2", "v2")}
+# input/new13 (2026-12-02): the lying service counters came back as deep
+# blocks seen at a slant, a side face showing, 1.5 and 1.4 times as long as
+# deep, not 2: over two squares each fills three quarters. The standing
+# ones (2.6 and 2.7) are cut. The lying ones are asked again (SERVICE_AGAIN).
+SERVICE_SHORT = ("it came back as a deep block seen at a slant, with its left side face "
+                 "showing, only 1.5 times as long as it is deep, not 2: over two squares it "
+                 "fills three quarters, and the game's furniture is seen square from the "
+                 "front, never from a corner")
+NOT_CUT.update({("objects_long_40", "service counter", way): SERVICE_SHORT
+                for way in ("h1", "h2")})
 RETRY_SHEET = "objects_long_41"
 RETRY_REFERENCE = (
     "THIS SHEET IS A SECOND TRY of the STEPS. Attach `objects_long_37`, the sheet they "
@@ -478,7 +568,12 @@ RETRY_REFERENCE = (
     "exactly THREE TIMES as tall as it is wide, with six to nine treads one above the "
     "other. Cut into three equal squares, every square must show a plain, flat, pale tread "
     "where a token sits. Attach `objects_long_18` and `objects_long_13` too, for the view "
-    "of the game's furniture.")
+    "of the game's furniture. IT HAS ALSO FAILED A SECOND TIME: the standing flights were "
+    "only twice as tall as wide, every drawing ran into the grid lines, and the lying "
+    "flight was a low wall between two square posts that looked like a bench or a sofa. "
+    "So: NO posts at the ends, the treads plainly stepping UP one behind the other with "
+    "a shadowed riser under each, and a clear white margin between every drawing and the "
+    "grid lines.")
 
 
 def retry_sheet():
@@ -487,7 +582,63 @@ def retry_sheet():
                 reference=RETRY_REFERENCE)
 
 
-RETRY = [RETRY_SHEET]
+SERVICE_AGAIN = "objects_long_43"
+SERVICE_AGAIN_REFERENCE = (
+    "THIS SHEET IS A SECOND TRY of the two LYING drawings of the SERVICE COUNTER; its "
+    "standing drawings came back well and are in the game. Attach `objects_long_40`, the "
+    "sheet it came on: keep its colours, its brass till, bell, ledger, pen, papers and "
+    "parcels, its panelled front and its pixel style exactly, and change ONLY the view "
+    f"and the proportions. What went wrong the first time: {SERVICE_SHORT}. Seen SQUARE "
+    "FROM THE FRONT AND ABOVE, like the piano and the pool table of `objects_long_18`: "
+    "the top as a flat band, the front face straight below it, NO side face at either "
+    "end, and the whole drawing exactly TWICE as wide as it is tall, its top no deeper "
+    "than its front face is high. Attach `objects_long_18` and `objects_long_13` for that "
+    "view, and `objects_long_42` (the kitchen worktop), which is drawn in exactly the "
+    "view and proportions wanted.")
+
+
+def service_again_sheet():
+    return dict(cols=2, rows=1, names=["service counter"], drawn=False, retry=True,
+                cells=[("service counter", way) for way in ("h1", "h2")],
+                reference=SERVICE_AGAIN_REFERENCE)
+
+
+# The steps came back a second time (input/new13, 2026-12-02) still too short
+# standing (2 times as tall as wide, not 3), drawn up to and over the grid
+# lines, and lying as a low wall with posts at both ends that reads as a bench
+# or a sofa, not as a flight; not cut (objects_long_41 is not in sprites/).
+STEPS_AGAIN = ("objects_long_41 (input/new13, 2026-12-02): the standing flights are "
+               "only twice as tall as wide, not three times; every drawing runs into the "
+               "grid lines, so its ends are cut off; and the lying flight is a low wall "
+               "between two square posts that reads as a bench or a sofa, not as steps")
+
+# The lying trams of objects_long_38 (input/new13): with the pantograph on
+# the roof the drawing is 1.7 times as long as tall, not 3; over three squares
+# it fills little more than half. The standing trams and the fallen pillar
+# are cut.
+TRAM_SHORT = ("with its pantograph standing up on the roof the drawing is only 1.7 times "
+              "as long as it is tall, not 3: over three squares it fills little more than "
+              "half")
+NOT_CUT.update({("objects_long_38", "tram", way): TRAM_SHORT for way in ("h1", "h2")})
+TRAM_AGAIN = "objects_long_44"
+TRAM_AGAIN_REFERENCE = (
+    "THIS SHEET IS A SECOND TRY of the two LYING drawings of the TRAM; its standing "
+    "drawings came back well and are in the game. Attach `objects_long_38`, the sheet it "
+    "came on: keep its colours (red and cream; dark green with a gold stripe), its windows, "
+    "doors and wheels and its pixel style exactly, and change ONLY its proportions. What "
+    f"went wrong the first time: {TRAM_SHORT}. So: NO pantograph standing up (the roof is "
+    "plain and flat, at most a low flat box on it), and the whole drawing, wheels to roof, "
+    "exactly THREE TIMES as long as it is tall. Attach `objects_long_31` too: the bus "
+    "there is a vehicle of three squares in this view.")
+
+
+def tram_again_sheet():
+    return dict(cols=2, rows=1, names=["tram"], drawn=False, retry=True,
+                cells=[("tram", way) for way in ("h1", "h2")],
+                reference=TRAM_AGAIN_REFERENCE)
+
+
+RETRY = [RETRY_SHEET, SERVICE_AGAIN, TRAM_AGAIN]
 
 # ---------------------------------------------------------------------------
 # One-square objects that BLOCK but were drawn so that they look like ground
@@ -638,7 +789,27 @@ def notes(p):
             "are in; the steps are not.",
             p.sheet_size(2, 2) + "; attach sprites/objects_long_37.png, objects_long_18.png, "
             "objects_long_13.png",
-            f"objects_long_37 (input/new12, 2026-12-01): {STEPS_SHORT}.")}
+            f"objects_long_37 (input/new12, 2026-12-01): {STEPS_SHORT}. Then "
+            f"{STEPS_AGAIN}."),
+        SERVICE_AGAIN: (
+            "The SERVICE COUNTER lying, again (two variants): its standing drawings from "
+            "objects_long_40 are in; the lying ones are not.",
+            p.sheet_size(2, 1) + "; attach sprites/objects_long_40.png, objects_long_18.png, "
+            "objects_long_13.png, objects_long_42.png",
+            f"objects_long_40 (input/new13, 2026-12-02): lying, {SERVICE_SHORT}."),
+        TRAM_AGAIN: (
+            "The TRAM lying, again (two variants), for the places that wait: its standing "
+            "drawings and the fallen pillar from objects_long_38 are in; the lying ones are "
+            "not.",
+            p.sheet_size(2, 1) + "; attach sprites/objects_long_38.png, objects_long_31.png",
+            f"objects_long_38 (input/new13, 2026-12-02): lying, {TRAM_SHORT}.")}
+    out[WORKTOP_SHEET] = (
+        "New (owner, 2026-12-02): the counter of the game has a till, a shop or cafe "
+        "counter, and is being taken out of the home kitchens and the ship's galley. "
+        f"{WORKTOP_WORDS}. Two squares, blocks; lying and standing, two variants, in the "
+        "colours of the two corner counters. Cut to wide/kitchen_worktop_h1 ... _v2.",
+        p.sheet_size(2, 2) + "; attach sprites/objects_long_7.png, objects_long_18.png, "
+        "objects_long_13.png, objects_long_3.png")
     for sheet, r in REDRAWS.items():
         out[sheet] = (r["why"], p.sheet_size(2, 1) + "; attach sprites/" + ", ".join(
             f"{a}.png" for a in r["attach"]))

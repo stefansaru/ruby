@@ -180,14 +180,19 @@ the same on every phone, so here a clock may decide, as it may not for a pack. N
 timed on a phone; if a phone is four times slower than the desktop, about half the seeds
 give a case inside the limit (other work ran on the desktop during the measurement).
 
-**Thirty-seven of its hundred slots have a pinned seed** (`_hugeReseed` in
-`lib/gen/gen_campaign.dart`; the three Hotel slots after the one that stopped the build
+**Twenty-eight of its hundred slots have a pinned seed** (`_hugeReseed` in
+`lib/gen/gen_campaign.dart`; searched in full again on 2026-12-02, when the misfits of the
+emulator sweep left their rooms and a pier came to touch water (GEN-051),
+`output/progress/huge_reseed_misfit_2026-12-02.txt`, 571 s, and once more that day when
+every misfit left its room, `huge_reseed_misfit2_2026-12-02.txt`, 460 s; thirty-seven before: the three Hotel slots after the one that stopped the build
 searched again later that night, when the diving board was fixed at the pool's edge
 (GEN-050): 70 and 94 moved, `output/progress/huge_reseed_g50_2026-12-01.txt`; thirty-six
 before that; searched once more that night of 2026-12-01, when GEN-049
 and the moved counters and shelves changed every draw; thirty-four late that evening,
-thirty-two earlier that evening, thirty-seven that afternoon), and twenty-eight of the
-hundred Christmas Very hard slots (`_christmasReseed`; twenty-two before). On
+thirty-two earlier that evening, thirty-seven that afternoon), and thirteen of the
+hundred Christmas Very hard slots (`_christmasReseed`,
+`christmas_reseed_misfit2_2026-12-02.txt`, 249 s; thirty-one that morning, twenty-eight
+before, twenty-two before that). On
 grids this large one unlucky scene can keep the uniqueness check busy for an hour (in
 2026-11-27 slot 33 ran over twenty minutes on its own seed).
 `tool/try_slot.dart` was run for every slot under a limit of 40 seconds, eight at work
@@ -213,7 +218,7 @@ Christmas pack of 600 in the same six levels (`lib/data/cases_christmas.dart`), 
 tutorial lessons (`lib/lessons/lessons.dart`): 1213 cases in all. Every pack was made
 again on the night of 2026-12-01 (GEN-045 to GEN-049, and the counters and shelves moved);
 later that night the 25 Hotel cases that had held or tried a diving board were made again
-(GEN-050).
+(GEN-050). Every pack was made again on 2026-12-02 (the misfits of the emulator sweep, GEN-051).
 
 *Why Dart source and not asset files:* a broken case then fails a test (or fails to compile)
 on the developer's machine instead of failing on a player's phone, and no asset loading is
@@ -517,3 +522,28 @@ things are drawn (`drawnLostThings` is 10 in `lib/engine/model.dart`).
   and 79 of 150). The filter makes no random call, so only Hotel cases changed: 3
   tutorial, 6 easy, 6 normal, 2 hard, 3 expert, 5 very hard, no Christmas case and no
   lesson. tutorial-010 itself is unchanged; its board is now drawn the right way round.
+
+## Additions of 2026-12-02 (the emulator sweep: misfits, ladders, counters, a pier on water)
+
+- **Objects leave rooms their drawings contradict** (owner's rulings on the sweep,
+  `output/explore_emulator_2026-12-01/report.md`; GEN-029, `docs/Settings.md`): the counter
+  (drawn with a till) leaves the Kitchens, the Galley and the Pantry; the ladder (lying
+  flat) stays only where work is done; the park bench and the street bin stay outdoors;
+  the banquet table leaves the workrooms; the log pile leaves the Hold. Every room keeps
+  three long kinds and two of one square; the Workshop gains the corner bench and the
+  Hotel the surfboard as kinds. Kitchens and the Galley must show the corner counter.
+- **A pier touches water** (GEN-051): before, 24 of the 47 cases with a Pier had it away
+  from the Sea (`output/progress/gen051_before_2026-12-02.txt`); after, none
+  (`gen051_after_2026-12-02.txt`).
+- **Every misfit removed** (the owner on the borderline list the same day: "Please remove
+  all the misfits"), in the waiting places too; rooms filled back only with drawings that
+  fit; the bookshelf and the kitchen worktop are new kinds; the service counter waits for
+  its lying drawing; fourteen rooms are below the minimums until drawings come
+  (`docs/Settings.md`, TODO 181 and 182).
+- **All seven packs were made again**, 1200 cases (`output/progress/misfit2_build_<pack>.txt`):
+  Very easy 4148 draws (the kitchen worktop of two squares lets a small Kitchen show
+  what it is), Easy 5753, Normal 5625 in 9 seconds, Hard 814 in 5 seconds, Expert 608 in
+  20 seconds, Very hard 437 draws in 193 seconds, Christmas 15 683 draws in 228 seconds.
+  Both Very hard seed tables were searched in full (28 everyday slots moved on, 460 s; 13
+  Christmas, 249 s). No case is the one it was, so ticks saved on a phone point at other
+  cases.

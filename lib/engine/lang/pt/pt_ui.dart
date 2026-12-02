@@ -82,7 +82,7 @@ mixin PtUi on WordingBase, PtNames, PtCommon, PtStatements, PtStory, PtHints {
     // Who the list counts follows the story: "gatos" with the cats,
     // "amigos" at Christmas. [people] counts the silent piece too, which
     // is no cat and no friend: those two say one fewer.
-    final n = mode == Mode.detective ? people : people - 1;
+    final n = people - 1;
     final who = switch (mode) {
       Mode.detective => n == 1 ? 'pessoa' : 'pessoas',
       Mode.cat => n == 1 ? 'gato' : 'gatos',
@@ -132,19 +132,6 @@ mixin PtUi on WordingBase, PtNames, PtCommon, PtStatements, PtStory, PtHints {
   String get noticeNoRandomCase =>
       'Não foi possível criar um caso. Tente de novo.';
 
-  /// "No quadrado errado." needs no agreement and reads better than
-  /// "Mal colocado/colocada": kept for every piece.
-  @override
-  String noticeMisplaced(CaseDef c, int person, Mode mode) =>
-      'No quadrado errado.';
-
-  /// "Coloque-a", "Coloque-o": the pronoun of the piece, as in
-  /// `hintTakeOff`.
-  @override
-  String noticeFitsButWrong(CaseDef c, int person, Mode mode) =>
-      'Coloque-${pronome(c, person, mode)} em outro quadrado que atenda a '
-      'estas condições.';
-
   @override
   String get hintButton => 'Dica';
   @override
@@ -182,6 +169,12 @@ mixin PtUi on WordingBase, PtNames, PtCommon, PtStatements, PtStory, PtHints {
   String get walkDone => 'Pronto';
   @override
   String get walkYourMove => 'Sua vez';
+  @override
+  String get lessonLeaveAsk => 'Sair da lição? Você vai começar de novo do início.';
+  @override
+  String get lessonLeave => 'Sair';
+  @override
+  String get lessonStay => 'Ficar';
 
   @override
   String get glossaryLabel => 'Glossário';

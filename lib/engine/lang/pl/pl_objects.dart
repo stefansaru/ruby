@@ -140,6 +140,9 @@ const Map<String, Thing> plObjects = <String, Thing>{
   'bench': Thing(G.f, 'ławka', 'ławki', 'ławkę', 'na', 'ławce'),
   'lamp': Thing(G.f, 'lampa', 'lampy', 'lampę'),
   'display case': Thing(G.f, 'gablota', 'gabloty', 'gablotę'),
+  'service counter': Thing(G.n, 'okienko', 'okienka', 'okienko'),
+  'bookshelf': Thing(G.f, 'półka na książki', 'półki na książki', 'półkę na książki'),
+  'kitchen worktop': Thing(G.m, 'blat kuchenny', 'blatu kuchennego', 'blat kuchenny'),
   'bus': Thing(G.m, 'autobus', 'autobusu', 'autobus', 'w', 'autobusie'),
   'hay bale': Thing(
     G.f,

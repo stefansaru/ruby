@@ -7,6 +7,7 @@ import '../../atoms.dart';
 import '../../logic_solver.dart';
 import '../../model.dart';
 import '../../story.dart';
+import '../../wrong_square.dart';
 import '../base.dart';
 import '../marks.dart';
 import '../words.dart';
@@ -145,6 +146,29 @@ mixin EsHints on WordingBase, EsNames, EsCommon, EsStory {
   }
 
   String _lower(String s) => s[0].toLowerCase() + s.substring(1);
+
+  /// "Casilla equivocada: allí no estaba junto a una **valla**." (owner,
+  /// 2026-12-02: one line in every story, the hint's first reason.)
+  @override
+  String wrongSquare(CaseDef c, int person, WrongWhy why, Mode mode) {
+    const head = 'Casilla equivocada';
+    switch (why.reason) {
+      case WrongReason.statement:
+        final said = denied(c, why.said!, mode);
+        if (said != null) return '$head: allí $said.';
+      case WrongReason.clash:
+        final both =
+            '${piece(c, person, mode)} y ${piece(c, why.other!, mode)}';
+        final n = (why.line ?? 0) + 1;
+        return switch (why.clash!) {
+          Clash.row => '$head: $both están en la fila $n.',
+          Clash.column => '$head: $both están en la columna $n.',
+          Clash.touch => '$head: $both se tocan.',
+        };
+      case WrongReason.walk:
+    }
+    return '$head.';
+  }
 
   @override
   String hintNotAmong(CaseDef c, int person, Mode mode) =>

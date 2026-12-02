@@ -9,211 +9,213 @@ const List<String> hardCases = <String>[
 case hard-001
 title The Wrong Cushion
 setting home
-area A Bathroom
-area B Kitchen
-area C Garden
-area D Hall
+area A Hall
+area B Bathroom
+area C Bedroom
+area D Garage
 area E Living Room
-area F Garage
+area F Garden
+kind p block plant
 kind z block bathtub
-kind k block counter
-kind 2 block flower bed
-kind 3 block rose bush
-kind w block wardrobe
-kind g sit long sofa
-kind t block table
+kind r sit rug
+kind b sit bed
 kind a sit car
+kind d sit sofa
+kind t block table
 grid Home 7 7
-A.. C.. C.. D.. D.. D.. D..
-Az1 Az1 C23 D.. D.. Dw4 Dw4
-A.. C23 C23 C.. F.. F.. Fa6
-C3. C.. C.. C.. C.. C.. Fa6
-E.. E.. E.. E.. C.. B.. B..
-E.. E.. E.. E.. E.. Bk2 B..
-Eg5 Eg5 Eg5 Et. B.. Bk2 B..
-open Home 3 4 N door
-open Home 5 5 S door
+D.. B.. Bz1 B.. B.. B.. B..
+D.. B.. Bz1 B.. B.. B.. B..
+D.. Da3 Da3 D.. F.. F.. Br.
+Ap. A.. A.. D.. F.. F.. F..
+A.. Ap. E.. Ft. Fp. Fp. F..
+E.. E.. E.. F.. F.. C.. Cb2
+Ed4 Ed4 E.. F.. C.. C.. Cb2
 person A Adam m hat
-person B Bea f glasses
+person B Bea f
 person C Cora f
-person D Dan m glasses
-person E Eva f scarf
-person F Faye f
-victim V Victor m hat
-clue A is line row t
-clue B is in D
-clue C alonewith B
-clue D is on a
-clue E offset B * -1
-clue E is beside g
-clue F is front door
-extra A is in A|E
+person D Dana f scarf
+person E Eva f hat,glasses,scarf
+person F Finn m
+victim V Vlad m hat
+clue A is on d
+clue B is line row a
+clue C others hat 1
+clue D is in A|D
+clue D is row 2
+clue E is col 6
+clue F is line col t
+clue F alonewith E
+extra A dir C 1 0
 extra A is in E
-extra B notwith D
-extra B is line row 2
-extra C notwith F
-extra C others glasses 1
-extra D others f 0
-extra D dir E -1 1
-extra E is in A|E
-extra F dir A 0 1
-extra F notwith D
-solution A=1:7:1 B=1:2:4 C=1:1:6 D=1:3:7 E=1:6:3 F=1:5:5 V=1:4:2
+extra B diag E
+extra B is on r
+extra C notwith E
+extra C offset E 1 *
+extra D notwith B
+extra E others f 0
+extra E is beside p
+extra F only beside t
+solution A=1:7:2 B=1:3:7 C=1:5:3 D=1:2:1 E=1:4:6 F=1:6:4 V=1:1:5
 ''',
   '''
 case hard-002
 title The Wrong Lifebelt
 setting beach
-area A Pier
+area A Sea
 area B Rocks
-area C Cafe
-area D Sand
-area E Sea
-area F Dunes
-kind l sit long bench
-kind x block big rock
-kind t block table
-kind s block surfboard
+area C Sand
+area D Dunes
+area E Cafe
+area F Pier
+kind m sit air mattress
+kind q sit swim ring
+kind a sit canoe
 kind k block rock
+kind i sit picnic blanket
+kind j block beach ball
 kind y block dune
+kind o block long table
+kind c sit chair
 grid Beach 7 7
-B.. B.. B.. C.. C.. A.. Al1
-B.. B.. B.. Ct. A.. A.. Al1
-B.. B.. Bx2 Bx2 A.. A.. Al1
-D.. Ds3 Ds3 F.. F.. F.. A..
-D.. E.. E.. F.. F.. Fy. A..
-D.. Ek. E.. F.. Fy. Fy. F..
-E.. E.. Ek. F.. F.. Fy. Fy.
-person A Adam m hat,glasses
-person B Bea f
-person C Cora f hat
-person D Dan m glasses,scarf
+E.. E.. Bk. F.. D.. D.. Dy.
+E.. Eo5 B.. Fc. D.. Dy. D..
+E.. Eo5 A.. F.. D.. D.. C..
+A.. A.. A.. Aq. C.. C.. Ci3
+A.. A.. A.. Aa2 Ci4 C.. Ci3
+A.. A.. A.. Aa2 Ci4 C.. C..
+Am1 Am1 C.. Cj. C.. C.. C..
+person A Adam m hat,scarf
+person B Bea f hat
+person C Cora f scarf
+person D Dan m
 person E Eva f hat,glasses
-person F Finn m scarf
-victim V Vera f
-clue A is beside y x2
-clue B notwith F
-clue C is line row t
-clue D is not on l
-clue E is in B
-clue F alonewith A D
-clue F is beside y
-clue F is line row y
-clue * group glasses border
-extra A is in A|F
-extra A with D
-extra B dir F -1 0
-extra B is in C|D
-extra C is in A
-extra C dir F 0 1
-extra D diag B
-extra D others glasses 1
-extra E is line col x
-extra E notwith F
-solution A=1:6:7 B=1:4:1 C=1:2:6 D=1:7:4 E=1:1:3 F=1:5:5 V=1:3:2
+person F Faye f glasses,scarf
+victim V Val m
+clue A offset F -2 *
+clue A is in C|F
+clue B is in B|C
+clue C is line row q
+clue D is areacorner
+clue E is line row j
+clue E is col 1
+clue F is line col c
+extra A is line col i
+extra B dir A -1 0
+extra B is line row c
+extra C with E
+extra C is in A|E
+extra D offset C * 3
+extra D is in A|D
+extra E offset C 3 *
+extra F is in A|D
+extra F notwith A
+solution A=1:3:7 B=1:2:3 C=1:4:2 D=1:1:5 E=1:7:1 F=1:5:4 V=1:6:6
 ''',
   '''
 case hard-003
 title The Wrong Moss
 setting forest
-area A Cabin
-area B Cave
-area C Clearing
-area D Lake
-area E Pines
-area F Path
-kind t block table
-kind v block big rock
-kind k block rock
-kind n sit fallen tree
-kind p sit picnic blanket
+area A Path
+area B Pines
+area C Cave
+area D Clearing
+area E Lake
+area F Cabin
+kind u block bush
 kind e block pine tree
-kind l sit log
+kind v block big rock
+kind b sit boat
+kind s block reeds
+kind k block rock
+kind c sit chair
 grid Forest 7 7
-A.. Dk. D.. C.. C.. C.. C..
-A.. D.. C.. C.. C.. C.. C..
-At. D.. Cp3 Cp3 C.. C.. Ee.
-Cn2 Cn2 Cn2 C.. C.. C.. E..
-B.. Bk. Bv1 C.. C.. C.. E..
-B.. B.. Bv1 Fl. E.. E.. Ee.
-B.. B.. B.. F.. F.. Ee. E..
-person A Adam m
-person B Bea f hat
-person C Carl m hat
-person D Dan m hat
-person E Eli m hat
-person F Faye f hat
-victim V Vicky f
-clue A is in B|E
-clue B is in C
-clue B is line row n
-clue C is beside k
-clue D is beside e
-clue E others m 0
-clue E is line row k
-clue F is row 5
-clue * count 1 on p
-extra A is in B
-extra A dir D 1 -1
-extra B is in A|C
-extra C dir F 0 -1
-extra C alone
-extra D is in E|F
-extra D offset F * -1
-extra E alone
-extra F is beside e
-extra F notwith B
-solution A=1:7:3 B=1:4:5 C=1:2:2 D=1:6:6 E=1:1:1 F=1:5:7 V=1:3:4
+Du. D.. D.. C.. C.. C.. F..
+A.. Au. D.. Cv1 Cv1 C.. F..
+A.. A.. D.. B.. C.. C.. F..
+E.. E.. E.. B.. Be. F.. F..
+E.. E.. E.. B.. B.. Fc. Fc.
+Ek. E.. E.. Es3 Eb2 E.. E..
+E.. E.. Es3 Es3 Eb2 E.. E..
+person A Anna f hat,scarf
+person B Ben m hat,glasses,scarf
+person C Carl m
+person D Dana f
+person E Eli m scarf
+person F Faye f glasses
+victim V Viola f
+clue A dir B -1 0
+clue B is in B|E
+clue C with E
+clue C is line col c
+clue D with A
+clue D is row 2
+clue E is row 3
+clue F only beside s
+extra A is line col u
+extra A others f 1
+extra B offset D 3 *
+extra B alone
+extra C others m 1
+extra D others any 1
+extra E offset F -3 *
+extra E alonewith C
+extra F dir A 1 0
+extra F is in D|E
+solution A=1:1:2 B=1:5:4 C=1:4:6 D=1:2:3 E=1:3:7 F=1:6:5 V=1:7:1
 ''',
   '''
 case hard-004
 title The Wrong Pigeon
 setting city
-area A Cafe
+area A Bank
 area B Street
 area C Square
-area D Park
-area E Bank
-area F Shop
-kind t block table
+area D Cafe
+area E Shop
+area F Park
+kind c sit chair
+kind a sit car
 kind m block lamp
+kind i block bin
+kind t block table
+kind s block shelf
+kind b block bookcase
 kind e block tree
-kind g block corner desk
-kind y block display case
 grid City 7 7
-D.. D.. De. Ce. C.. C.. C..
-F.. F.. F.. F.. C.. C.. Cm.
-F.. F.. F.. F.. Et. C.. C..
-B.. F.. Fy2 Fy2 E.. Cm. Eg1
-B.. Bm. B.. E.. E.. Eg1 Eg1
-B.. B.. B.. Bm. E.. E.. E..
-B.. Bm. At. A.. A.. E.. E..
-person A Anna f hat,scarf
-person B Bea f
-person C Carl m glasses,scarf
-person D Dana f hat
-person E Eli m hat
-person F Faye f scarf
-victim V Vera f
-clue A is beside y
-clue B only beside e
-clue C is in A|F
-clue D is line col e
-clue E is line col e
-clue E is in E
-clue F is in E
-clue F offset B * 1
-extra A is line col m
-extra A diag B
-extra B dir A 0 1
-extra B is in A|C
-extra C others m 0
-extra C is in E|F
-extra D notwith E
-extra D dir C 1 0
-extra E offset D -1 *
-extra F is in C|E
-solution A=1:4:2 B=1:1:5 C=1:2:1 D=1:6:3 E=1:5:4 F=1:7:6 V=1:3:7
+E.. A.. F.. Fe. F.. F.. B..
+Eb2 A.. A.. Ac. E.. Fe. B..
+Eb2 E.. E.. E.. E.. B.. Ba1
+Ci. Ci. Es. Dt. E.. B.. Ba1
+C.. C.. Ci. D.. D.. B.. B..
+C.. C.. C.. D.. Dt. B.. B..
+C.. C.. D.. D.. B.. B.. Bm.
+person A Anna f scarf
+person B Bea f glasses
+person C Cora f
+person D Dan m hat,glasses
+person E Eva f
+person F Finn m glasses
+victim V Viola f scarf
+clue A is border
+clue A is beside i
+clue B dir A -1 1
+clue B is in D|F
+clue C is line col e
+clue C is not beside a
+clue D dir C -1 0
+clue E is in B|D
+clue E is areacorner
+clue F is col 2
+clue * count 1 on c
+extra A others f 0
+extra B notwith E
+extra C dir F 1 0
+extra D is in A|F
+extra D is row 2
+extra E is in A|D
+extra F offset B 2 *
+extra F is not border
+solution A=1:5:1 B=1:1:5 C=1:6:6 D=1:2:4 E=1:7:3 F=1:3:2 V=1:4:7
 ''',
   '''
 case hard-005
@@ -270,161 +272,166 @@ case hard-006
 title The Wrong Chalk
 setting school
 area A Yard
-area B Canteen
+area B Gym
 area C Library
-area D Classroom
-area E Gym
-area F Hall
-kind b sit long bench
-kind l block long table
-kind o block bookcase
-kind k block blackboard
-kind v block volleyball net
-kind i block bin
+area D Hall
+area E Canteen
+area F Classroom
+kind w block flower bed
+kind e block tree
+kind m sit mat
+kind q block bookshelf
+kind a block clothes rack
+kind t block table
+kind d block desk
 grid School 7 7
-C.. E.. E.. Ev5 Ev5 Ev5 F..
-Co3 E.. Bl2 Bl2 E.. E.. Fi.
-Co3 B.. B.. E.. E.. E.. F..
-C.. A.. B.. B.. Dk4 D.. F..
-C.. A.. A.. B.. Dk4 D.. Fi.
-C.. Ab1 Ab1 Ab1 D.. D.. A..
-C.. C.. A.. A.. A.. A.. A..
+F.. F.. Et. E.. E.. E.. A..
+Fd. F.. F.. Fd. E.. Et. Aw1
+D.. D.. D.. E.. E.. Aw1 Aw1
+D.. Da2 Da2 E.. Et. A.. A..
+B.. B.. B.. Bm. B.. A.. A..
+B.. C.. B.. Bm. Bm. A.. A..
+C.. Cq. C.. C.. Cq. A.. Ae.
+open School 3 6 W door
+open School 5 2 N door
+open School 5 5 N door
+open School 6 6 W door
+open School 7 6 W door
 person A Anna f
-person B Bea f
-person C Carl m hat,glasses
+person B Ben m hat,glasses,scarf
+person C Carl m
 person D Dana f hat,scarf
-person E Eva f hat
-person F Finn m hat
-victim V Victor m hat
-clue A is in B|E
-clue B is beside o
-clue C offset D -2 *
-clue D dir B -1 1
-clue D is col 6
-clue E others glasses 1
-clue F is line col l
-clue * count 1 on b
-extra A notwith C
-extra A alone
-extra B is in A|C
-extra B is in C
-extra C is in C|E
-extra C is in B|E
-extra D with C
-extra E notwith B
-extra E others any 2
-extra F notwith C
-extra F dir D 1 0
-solution A=1:5:4 B=1:4:1 C=1:1:2 D=1:3:6 E=1:2:5 F=1:6:3 V=1:7:7
+person E Eli m
+person F Faye f glasses
+victim V Vanda f hat,scarf
+clue A is line col a
+clue A is beside q
+clue B is row 3
+clue C is beside e
+clue D dir C -1 -1
+clue E dir B 0 -1
+clue E is front door
+clue F is in A|C
+extra A notwith F
+extra B dir D 1 1
+extra B is in C|E
+extra C is line col w
+extra C others glasses 1
+extra D notwith F
+extra D is in A|F
+extra E is not border
+extra F others any 1
+extra F offset C -2 *
+solution A=1:7:3 B=1:3:4 C=1:6:7 D=1:1:1 E=1:5:2 F=1:4:6 V=1:2:5
 ''',
   '''
 case hard-007
 title The Wrong Carriage
 setting train
-area A Sleeper
-area B Second Class
-area C First Class
-area D Engine
-area E Dining Car
-area F Luggage Car
-kind b sit bed
-kind l block suitcase
+area A First Class
+area B Engine
+area C Luggage Car
+area D Second Class
+area E Sleeper
+area F Dining Car
 kind c sit seat
-kind o sit long sofa
+kind f sit sofa
 kind i block stove
+kind l block suitcase
+kind j sit corner bench
+kind b sit bed
+kind r sit rug
 kind t block table
 grid Train 7 7
-A.. A.. C.. C.. C.. Cc. C..
-A.. A.. A.. A.. C.. C.. C..
-A.. A.. A.. A.. C.. Co2 C..
-F.. Al. A.. Ab1 Ab1 Co2 C..
-F.. Fl. B.. B.. E.. Co2 C..
-Bc. B.. B.. Bc. Et. C.. E..
-B.. D.. Di. E.. E.. E.. E..
-open Train 4 5 S door
-open Train 6 2 N door
-open Train 5 4 E door
-open Train 5 6 W door
-open Train 7 1 E door
-open Train 7 3 E door
-person A Adam m
-person B Bea f glasses,scarf
-person C Cora f
-person D Dan m hat
-person E Eva f glasses
-person F Finn m hat,scarf
-victim V Vanda f hat
-clue A alonewith D
-clue A is beside l
+A.. B.. B.. B.. E.. E.. E..
+A.. Af1 B.. Bi. B.. E.. Er.
+A.. Af1 Ac. F.. F.. E.. Eb3
+A.. A.. A.. Ft. E.. E.. Eb3
+A.. C.. A.. A.. A.. E.. E..
+Cl. C.. C.. D.. Dj2 Dj2 D..
+C.. C.. Cl. D.. Dj2 D.. D..
+open Train 2 2 N door
+open Train 5 1 E door
+open Train 5 4 S door
+open Train 5 5 N door
+person A Adam m hat,glasses
+person B Bea f
+person C Cora f hat
+person D Dan m
+person E Eva f
+person F Faye f glasses,scarf
+victim V Val m scarf
+clue A offset F 1 *
 clue B is front door
-clue B is line row t
-clue C is col 5
-clue C others glasses 1
-clue D is row 2
-clue E is row 1
-clue F is corner
-extra A is in A|F
-extra B offset C * -3
-extra C dir F 0 -1
-extra D offset E 1 *
-extra D is in A|F
-extra E diag A
-extra E is in C|E
-extra F dir D 0 1
-extra F others f 0
-solution A=1:4:3 B=1:6:2 C=1:3:5 D=1:2:1 E=1:1:6 F=1:7:7 V=1:5:4
+clue C is line col t
+clue D with C
+clue D is not border
+clue E is on c
+clue E others glasses 2
+clue F is in A|D
+extra A only on f
+extra A notwith D
+extra B is in E
+extra B is line col j
+extra C notwith F
+extra C dir F 1 1
+extra D dir B 1 1
+extra E offset B * -2
+extra F offset E -2 *
+extra F notwith B
+solution A=1:2:2 B=1:4:5 C=1:7:4 D=1:6:6 E=1:3:3 F=1:1:1 V=1:5:7
 ''',
   '''
 case hard-008
 title The Wrong Gangway
 setting ship
 area A Hold
-area B Bow
-area C Deck
+area B Deck
+area C Cabin
 area D Bridge
-area E Cabin
-area F Galley
-kind l block barrel
-kind n sit long bench
-kind g block long table
+area E Galley
+area F Bow
+kind k block crate
+kind c sit chair
 kind b sit bed
 kind t block table
 kind e block corner counter
+kind l block barrel
 grid Ship 7 7
-F.. F.. B.. B.. B.. B.. B..
-F.. Eb3 B.. B.. Bn1 Bn1 Bn1
-F.. Eb3 E.. E.. E.. E.. E..
-F.. F.. F.. Et. E.. E.. C..
-Fe4 Fe4 Dg2 D.. E.. E.. Cl.
-Fe4 F.. Dg2 D.. D.. E.. C..
-D.. D.. D.. D.. A.. Al. A..
-person A Anna f hat,scarf
+D.. D.. B.. B.. C.. C.. C..
+E.. Dt. B.. Bc. C.. C.. C..
+E.. D.. A.. A.. Cb1 Cb1 Cc.
+Ee2 Dt. D.. Ak. A.. C.. C..
+Ee2 Ee2 E.. A.. F.. F.. C..
+Ec. E.. E.. E.. F.. Fl. C..
+E.. E.. E.. E.. F.. F.. F..
+person A Anna f hat
 person B Ben m scarf
-person C Cora f
-person D Dana f
-person E Eli m glasses
-person F Faye f hat
-victim V Vera f scarf
-clue A is col 6
-clue B is line col e
-clue B is row 4
-clue C is beside n
-clue D is line row e
-clue E with B
-clue E is line row g
-clue F offset C 2 *
-clue * group hat not border
-extra A others f 1
-extra A dir F -1 1
-extra B with E
-extra C is in B
-extra C is in B|D
-extra D offset B 1 *
-extra D is in D|E
-extra E dir A 1 -1
-extra F notwith D
-extra F is in E
-solution A=1:2:6 B=1:4:1 C=1:1:7 D=1:5:4 E=1:6:2 F=1:3:5 V=1:7:3
+person C Cora f hat,glasses
+person D Dana f hat
+person E Eli m scarf
+person F Faye f scarf
+victim V Victor m scarf
+clue A only beside l
+clue B dir A 0 1
+clue B is on c
+clue C dir E -1 -1
+clue C is in B
+clue D is not border
+clue E is in D|F
+clue E is line row e
+clue F is line row e
+clue * count 1 on c
+extra A is border
+extra A dir F 0 1
+extra B is beside b
+extra C is in B|F
+extra D offset B 3 *
+extra D is in E
+extra E dir C 1 0
+extra F dir D -1 0
+extra F is line row k
+solution A=1:7:6 B=1:3:7 C=1:1:4 D=1:6:2 E=1:5:5 F=1:4:3 V=1:2:1
 ''',
   '''
 case hard-009
@@ -441,7 +448,7 @@ kind l sit log
 kind d block fence
 kind s block reeds
 kind n sit tent
-kind r block counter
+kind r block kitchen worktop
 kind y block pine tree
 grid Camp 7 7
 Er3 F.. F.. Af. Al. A.. Al.
@@ -485,50 +492,51 @@ setting hotel
 area A Pool
 area B Attic
 area C Garden
-area D Lobby
-area E Kitchen
-area F Bar
+area D Bar
+area E Lobby
+area F Suite
 kind s sit air mattress
+kind z block beach ball
 kind b sit bed
-kind 1 block rose bush
-kind g sit long bench
-kind j block piano
+kind c sit chair
+kind e block tree
 kind k block counter
-kind r block corner counter
+kind f sit corner sofa
+kind d block desk
 grid Hotel 7 7
-C.. C.. C.. Bb2 As1 As1 A..
-C.. C.. C.. Bb2 B.. B.. A..
-C.. Cg3 Cg3 Cg3 B.. B.. B..
-C.. C1. C.. D.. D.. F.. F..
-C.. E.. C.. Dj4 D.. F.. F..
-E.. E.. C.. Dj4 D.. F.. Fr6
-E.. Ek5 Ek5 E.. F.. Fr6 Fr6
-person A Anna f hat
-person B Ben m hat
-person C Cora f hat,glasses
-person D Dan m glasses
-person E Eva f scarf
-person F Faye f hat,glasses,scarf
-victim V Vlad m hat,scarf
-clue A offset B * 1
-clue A is row 5
-clue B others f 1
-clue B dir D 1 1
-clue C is line row g
-clue D only on s
-clue E is line col b
-clue F is in C|D
-extra A is in A|F
-extra B notwith E
-extra C dir E 0 -1
-extra C with F
-extra D dir F 0 1
-extra D others m 0
-extra E dir C 1 0
-extra E is line row k
-extra F offset C * 2
-extra F others f 1
-solution A=1:5:7 B=1:4:6 C=1:3:1 D=1:1:5 E=1:7:4 F=1:2:3 V=1:6:2
+A.. A.. A.. A.. D.. Dk3 Dk3
+As1 As1 Ce. C.. B.. D.. B..
+Az. A.. Az. Bc. B.. Bb2 Bb2
+A.. A.. B.. B.. B.. F.. F..
+A.. E.. E.. E.. B.. Fb5 F..
+E.. Ef4 Ef4 E.. F.. Fb5 F..
+E.. Ef4 E.. E.. Ed. F.. Fc.
+person A Adam m hat
+person B Bea f
+person C Carl m hat
+person D Dan m hat,glasses
+person E Eli m hat
+person F Finn m hat
+victim V Vicky f hat,glasses,scarf
+clue A offset E * -3
+clue A is line row b
+clue B is line col s
+clue C alone
+clue C is in A
+clue D is line col f
+clue D is line col s
+clue E is row 6
+clue F is in A|B
+extra A others m 1
+extra B is in A|E
+extra B dir A 0 -1
+extra C is row 1
+extra D is in C|E
+extra E is in A|F
+extra E is in B|F
+extra F dir A 0 1
+extra F is in B|F
+solution A=1:3:4 B=1:7:1 C=1:1:3 D=1:5:2 E=1:6:7 F=1:2:5 V=1:4:6
 ''',
   '''
 case hard-011
@@ -587,267 +595,270 @@ solution A=1:4:7 B=1:3:2 C=1:2:3 D=1:7:4 E=1:6:5 F=1:1:1 V=1:5:6
 case hard-012
 title The Wrong Portrait
 setting museum
-area A Gallery
-area B Cafe
-area C Dino Room
-area D Hall
-area E Gift Shop
-area F Garden
-kind u block statue
-kind g block long table
-kind t block table
-kind o block skeleton
-kind e sit corner bench
-kind n sit bench
-kind p block plant
+area A Gift Shop
+area B Gallery
+area C Hall
+area D Garden
+area E Cafe
+area F Dino Room
 kind d block display case
+kind v block vase
+kind u block statue
+kind p block plant
+kind k block counter
+kind t block table
+kind g block long table
+kind o block skeleton
 grid Museum 7 7
-Fp. F.. Ed3 E.. D.. D.. D..
-F.. F.. Ed3 E.. D.. D.. D..
-Co. B.. Bg1 D.. D.. D.. D..
-C.. B.. Bg1 De2 De2 D.. Dn.
-B.. B.. Bt. D.. De2 D.. D..
-B.. B.. Au. A.. D.. D.. D..
-B.. Bt. B.. A.. D.. Dp. D..
-person A Anna f hat,glasses
-person B Ben m hat,glasses
-person C Cora f glasses
-person D Dan m glasses,scarf
-person E Eli m
-person F Faye f hat,glasses
-victim V Victor m
-clue A is beside e
-clue B offset E * 1
-clue C others glasses 3
-clue C is areacorner
-clue D is in C
-clue E only beside t
-clue F is not in F
-extra A dir D 1 0
-extra A is in B|D
-extra B notwith E
-extra B is in C|D
-extra C dir B -1 1
-extra D notwith B
-extra D offset B * -3
-extra E is in B|C
-extra E dir D 1 0
-extra F dir C 1 0
-extra F is row 2
-solution A=1:6:5 B=1:5:4 C=1:1:7 D=1:4:1 E=1:7:3 F=1:2:6 V=1:3:2
+E.. E.. E.. E.. Ek2 E.. E..
+E.. Et. E.. E.. Ek2 E.. E..
+E.. E.. E.. Eg4 Eg4 B.. B..
+E.. Ek3 Ek3 B.. B.. B.. D..
+F.. F.. F.. Bv. C.. Cu. D..
+Fo. F.. F.. A.. A.. Dp. D..
+F.. F.. Ad1 Ad1 A.. A.. A..
+person A Adam m scarf
+person B Bea f hat
+person C Carl m
+person D Dan m hat
+person E Eva f glasses,scarf
+person F Faye f
+victim V Val m
+clue A is in B|C
+clue B with D
+clue C is in D|E
+clue D dir C -1 1
+clue D only beside t
+clue E is in E
+clue E is not border
+clue F is line col p
+extra A offset B 3 *
+extra A is areacorner
+extra B is in D|E
+extra B others any 3
+extra C is in E|F
+extra C dir E 1 -1
+extra D is in D|E
+extra E dir D 1 1
+extra F is line col u
+extra F offset C 3 *
+solution A=1:5:5 B=1:2:7 C=1:4:1 D=1:1:2 E=1:3:3 F=1:7:6 V=1:6:4
 ''',
   '''
 case hard-013
 title The Old Doormat
 setting home
-area A Bedroom
-area B Kitchen
-area C Living Room
+area A Bathroom
+area B Garden
+area C Hall
 area D Garage
-area E Bathroom
-area F Garden
-kind b sit bed
-kind k block counter
-kind g sit long sofa
-kind t block table
-kind a sit car
+area E Bedroom
+area F Kitchen
 kind z block bathtub
-kind r sit rug
 kind p block plant
-kind 3 block rose bush
+kind 4 block apple tree
+kind q block bookshelf
+kind a sit car
+kind 6 block bin
+kind 7 block paint pot
+kind b sit bed
+kind k block kitchen worktop
 grid Home 7 7
-C.. C.. Cg3 Ez5 Ez5 Ep. E..
-C.. C.. Cg3 E.. Er. E.. E..
-C.. Ct. Cg3 E.. E.. Er. E..
-A.. C.. C.. Bk2 E.. E.. E..
-A.. Ab1 Ab1 Bk2 D.. E.. D..
-B.. B.. B.. B.. Da4 D.. D..
-B.. F3. F.. D.. Da4 D.. D..
-person A Adam m
-person B Bea f glasses,scarf
-person C Carl m
-person D Dan m hat
-person E Eli m glasses
-person F Finn m
-victim V Val m
-clue A is line row a
-clue B is line col 3
-clue C only beside t
-clue D is in C|E
-clue D is col 1
-clue E is line row b
-clue F is beside a
-extra A dir C 1 1
-extra A is in D|F
-extra B diag D
-extra B others m 2
-extra C dir E 0 -1
-extra C is in C|E
-extra D is in A|C
-extra E notwith F
-extra E offset C * 3
-extra F is in D
-extra F dir A 0 -1
-solution A=1:6:7 B=1:1:2 C=1:3:3 D=1:2:1 E=1:5:6 F=1:7:4 V=1:4:5
+C.. Da2 Da2 D6. D.. D6. D..
+Cq. D.. D.. D.. D.. D.. D..
+C.. D.. D.. D.. D.. D7. D..
+A.. A.. D.. A.. A.. A.. A..
+A.. A.. Ap. A.. A.. Az1 Az1
+A.. A.. A.. Eb3 Fk4 B4. B..
+E.. E.. E.. Eb3 Fk4 F.. F..
+person A Anna f hat
+person B Ben m scarf
+person C Cora f hat
+person D Dan m glasses,scarf
+person E Eva f glasses
+person F Faye f glasses
+victim V Viola f glasses
+clue A is in A|C
+clue B offset D * 1
+clue C is line row 6
+clue D with F
+clue D is areacorner
+clue E is row 4
+clue E is areacorner
+clue F is line col p
+clue * count 1 on a
+extra A dir B -1 0
+extra A others f 0
+extra B others any 1
+extra B notwith A
+extra C dir F 0 -1
+extra C notwith B
+extra D is in E
+extra E dir C 1 1
+extra F offset D 1 *
+extra F is in C|E
+solution A=1:3:1 B=1:5:5 C=1:1:2 D=1:6:4 E=1:4:7 F=1:7:3 V=1:2:6
 ''',
   '''
 case hard-014
 title The Old Flip-Flop
 setting beach
-area A Sand
-area B Sea
-area C Dunes
-area D Pier
-area E Rocks
-area F Cafe
-kind u block umbrella
-kind e sit raft
-kind y block dune
-kind h sit corner bench
-kind c sit chair
-kind k block rock
-kind i sit picnic blanket
+area A Cafe
+area B Dunes
+area C Sand
+area D Rocks
+area E Pier
+area F Sea
 kind o block long table
+kind y block dune
+kind i sit picnic blanket
+kind d sit sunbed
+kind x block big rock
+kind t block table
+kind s block surfboard
+kind j block beach ball
+kind e sit raft
 grid Beach 7 7
-C.. C.. Dh2 Dh2 D.. D.. D..
-Cy. Cy. D.. Dh2 Dc. D.. D..
-C.. C.. D.. D.. A.. A.. A..
-Au. A.. A.. A.. A.. A.. Au.
-B.. Be1 A.. A.. Au. E.. E..
-B.. Be1 Fo4 F.. A.. E.. Ei3
-B.. F.. Fo4 Ek. E.. E.. Ei3
-person A Adam m hat
-person B Bea f hat,glasses
-person C Cora f
+Et. D.. D.. D.. D.. B.. By.
+E.. D.. D.. Dx3 Dx3 B.. Bi2
+Fj. F.. F.. F.. Cd. B.. Bi2
+F.. F.. F.. Fs4 C.. B.. B..
+F.. F.. F.. Fs4 F.. B.. B..
+F.. Fe5 Fe5 F.. A.. Ao1 Ao1
+F.. F.. F.. F.. A.. A.. A..
+person A Adam m
+person B Bea f
+person C Cora f hat
 person D Dana f
-person E Eli m glasses,scarf
-person F Faye f hat,scarf
-victim V Vince m scarf
-clue A is in C|D
-clue A is border
-clue B offset F * 2
-clue B is on h
-clue C is line col h
-clue D is beside k
-clue E is on e
-clue F is line row u
-extra A dir E 0 1
-extra B is in C|D
-extra C is line row u
-extra C dir E 0 1
-extra D offset E 1 *
-extra D is line row o
-extra E others scarf 1
-extra E dir F 0 1
-extra F notwith C
-extra F offset E -1 *
-solution A=1:2:7 B=1:1:3 C=1:4:4 D=1:7:5 E=1:6:2 F=1:5:1 V=1:3:6
+person E Eli m hat
+person F Finn m hat
+victim V Vince m glasses,scarf
+clue A is in A|F
+clue B is row 4
+clue B is not border
+clue C is areacorner
+clue C alonewith B
+clue D dir C 1 -1
+clue D is line col s
+clue D is not beside e
+clue E is col 3
+clue F is in A|E
+extra A dir B 0 -1
+extra A alone
+extra B with C
+extra C dir F 0 1
+extra E dir C -1 -1
+extra E is in A|D
+extra F offset B -2 *
+extra F is line row x
+solution A=1:6:5 B=1:4:6 C=1:5:7 D=1:7:4 E=1:1:3 F=1:2:1 V=1:3:2
 ''',
   '''
 case hard-015
 title The Old Birdhouse
 setting forest
 area A Pines
-area B Cave
-area C Cabin
-area D Lake
-area E Clearing
+area B Clearing
+area C Cave
+area D Cabin
+area E Lake
 area F Path
 kind e block pine tree
+kind f block fence
+kind k block rock
 kind v block big rock
-kind t block table
-kind b sit boat
-kind p sit picnic blanket
-kind g block log pile
+kind d sit bed
+kind i sit raft
+kind l sit log
 grid Forest 7 7
-A.. Ae. C.. C.. C.. Fg6 F..
-A.. A.. Ct. C.. Ct. Fg6 F..
-A.. Ae. D.. C.. F.. Fg6 F..
-A.. D.. Db4 B.. B.. Bv1 F..
-E.. E.. Db4 B.. B.. Bv1 B..
-Ep5 Ep5 E.. Bv2 Bv2 B.. B..
-Bv3 Bv3 B.. B.. B.. B.. B..
-person A Adam m hat
-person B Ben m hat,glasses,scarf
-person C Cora f hat,glasses
-person D Dana f hat
+B.. B.. B.. B.. B.. Bk. A..
+Bf1 B.. B.. Bk. B.. Ae. A..
+Bf1 B.. B.. B.. B.. B.. A..
+Bf1 E.. D.. D.. Dd3 Dd3 A..
+E.. E.. F.. F.. Fl. D.. D..
+Ei4 Ei4 E.. E.. C.. D.. D..
+E.. E.. E.. E.. Cv2 Cv2 C..
+person A Anna f
+person B Ben m
+person C Carl m
+person D Dan m hat,glasses
 person E Eva f
-person F Faye f
-victim V Vicky f glasses
-clue A is in F
-clue A others f 0
-clue B is line row p
-clue C is col 6
-clue D others f 0
-clue E is line row t
-clue F offset E * -3
-clue * group m not border
-extra A offset D -1 *
-extra B is line col t
-extra B only beside p
-extra C dir D 1 1
-extra C notwith A
-extra D dir A 1 -1
-extra D is in C|D
-extra E dir B -1 0
-extra E others m 0
-extra F alone
-extra F is border
-solution A=1:3:5 B=1:6:3 C=1:7:6 D=1:4:2 E=1:2:4 F=1:1:1 V=1:5:7
+person F Finn m glasses,scarf
+victim V Vicky f hat
+clue A is in B|C
+clue B is areacorner
+clue C only beside e
+clue D is line row l
+clue E alonewith D
+clue E is line row v
+clue F dir A 0 1
+clue F is col 3
+clue F is in B|F
+clue * group hat not border
+extra A notwith C
+extra A dir B -1 -1
+extra B dir F 0 1
+extra B is in D
+extra C is beside e
+extra C is in A|C
+extra D dir C 1 0
+extra D notwith F
+extra E dir D 1 1
+solution A=1:1:1 B=1:6:6 C=1:2:7 D=1:5:2 E=1:7:4 F=1:3:3 V=1:4:5
 ''',
   '''
 case hard-016
 title The Old Signpost
 setting city
-area A Square
+area A Shop
 area B Street
-area C Shop
-area D Cafe
-area E Park
+area C Square
+area D Park
+area E Cafe
 area F Bank
-kind i block bin
-kind m block lamp
 kind s block shelf
-kind l sit long bench
-kind k block counter
-kind h block hedge
+kind a sit car
+kind i block bin
+kind e block tree
 kind n sit bench
+kind w block flower bed
+kind o block long table
 kind t block table
 grid City 7 7
-E.. E.. C.. C.. C.. Cs. C..
-E.. E.. En. C.. C.. C.. C..
-E.. E.. E.. Eh3 C.. Cl1 C..
-E.. E.. Eh3 Eh3 C.. Cl1 C..
-Ai. E.. E.. E.. E.. Cl1 Ft.
-A.. Dk2 B.. B.. Bm. F.. F..
-D.. Dk2 D.. D.. D.. F.. F..
-person A Adam m
-person B Ben m
-person C Carl m hat
-person D Dana f
-person E Eli m
+Ba1 Bi. B.. F.. Ft. D.. D..
+Ba1 B.. B.. B.. Dw2 Dw2 D..
+B.. B.. B.. B.. D.. Dw2 A..
+C.. C.. Ce. C.. D.. As. A..
+C.. C.. C.. C.. D.. D.. As.
+Eo3 Eo3 Cn. Ce. D.. D.. A..
+E.. E.. C.. Ce. C.. D.. D..
+person A Anna f
+person B Bea f hat,scarf
+person C Cora f scarf
+person D Dan m glasses
+person E Eva f scarf
 person F Finn m glasses
-victim V Vanda f hat
-clue A offset B * 2
-clue B is beside h
-clue C is line row m
-clue C offset F * 2
-clue D notwith F
-clue D is not beside l
-clue E is in F
-clue E is line col t
-clue F with B
-clue * count 0 on l
-extra A others glasses 1
-extra A others f 0
-extra B dir E -1 0
-extra B is not border
+victim V Vicky f hat,glasses,scarf
+clue A diag C
+clue B is areacorner
+clue C is on a
+clue D is row 4
+clue E is line col n
+clue F alonewith B D
+clue * group m beside e
+extra A is line row o
+extra A is in B|D
+extra B diag A
+extra B is border
+extra C notwith A
 extra C is in B
-extra D is beside s
-extra E is in D|F
-extra F others f 0
-extra F dir C -1 0
-solution A=1:5:4 B=1:4:2 C=1:6:3 D=1:1:5 E=1:7:7 F=1:3:1 V=1:2:6
+extra D is in C|D
+extra D others m 1
+extra E dir B -1 -1
+extra E others f 1
+extra F is in A|C
+extra F others f 1
+solution A=1:6:6 B=1:7:5 C=1:1:1 D=1:4:2 E=1:3:3 F=1:5:4 V=1:2:7
 ''',
   '''
 case hard-017
@@ -905,266 +916,262 @@ solution A=1:4:7 B=1:3:4 C=1:5:1 D=1:7:5 E=1:6:6 F=1:2:3 V=1:1:2
 case hard-018
 title The Old Report Card
 setting school
-area A Library
-area B Hall
+area A Classroom
+area B Yard
 area C Canteen
-area D Yard
-area E Classroom
-area F Gym
-kind o block bookcase
+area D Gym
+area E Hall
+area F Library
+kind j block corner desk
 kind d block desk
-kind i block bin
-kind l block long table
-kind c sit chair
-kind h block hedge
-kind k block blackboard
+kind n sit bench
+kind t block table
 kind m sit mat
+kind p sit corner bench
+kind q block bookshelf
 grid School 7 7
-B.. Bi. B.. C.. F.. Fm. F..
-E.. B.. C.. Cl2 Cl2 C.. F..
-E.. Ek5 C.. C.. C.. C.. F..
-E.. Ek5 Cc. C.. C.. C.. F..
-E.. E.. C.. C.. Cl3 Cl3 Fm.
-E.. Dh4 Dh4 A.. A.. Ao1 Ad.
-D.. D.. D.. A.. A.. Ao1 A..
-person A Adam m glasses
-person B Bea f hat,scarf
-person C Cora f hat,glasses
-person D Dan m glasses
+A.. A.. A.. D.. D.. D.. D..
+A.. A.. A.. D.. Dm. D.. D..
+A.. Ad. Aj1 Aj1 Dp2 Dp2 D..
+E.. E.. Aj1 Ct. C.. Dp2 D..
+E.. Eq. A.. Ct. C.. C.. C..
+Eq. Eq. E.. E.. C.. Ct. C..
+F.. Fq. F.. B.. Bn. B.. B..
+person A Anna f hat,glasses
+person B Ben m hat,glasses
+person C Carl m glasses
+person D Dan m
 person E Eli m hat
-person F Faye f scarf
-victim V Vanda f hat
-clue A dir C -1 -1
-clue A is beside i
-clue B is line row c
-clue C dir E -1 0
-clue C is row 3
-clue D only on m
+person F Finn m glasses,scarf
+victim V Viola f scarf
+clue A only beside j
+clue B is in A|C
+clue B is line row j
+clue C notwith F
+clue D is on n
 clue E is col 2
-clue F is not beside o
-extra A only beside i
-extra B offset D -1 *
-extra B notwith E
-extra C is in A|C
-extra D dir A 0 1
-extra D notwith E
-extra E offset F * -2
-extra E is in D|E
-extra F dir C 1 0
-extra F is col 4
-solution A=1:1:3 B=1:4:1 C=1:3:5 D=1:5:7 E=1:7:2 F=1:6:4 V=1:2:6
+clue E is in E
+clue F is not beside t
+clue F is not border
+clue * group f not border
+extra A dir C 1 0
+extra A is in A|F
+extra B others any 1
+extra C notwith A
+extra C dir B 0 1
+extra D offset F * 1
+extra D only on n
+extra E offset A -1 *
+extra F alonewith E
+solution A=1:5:3 B=1:3:1 C=1:1:7 D=1:7:5 E=1:4:2 F=1:6:4 V=1:2:6
 ''',
   '''
 case hard-019
 title The Old Compartment
 setting train
-area A Engine
-area B First Class
-area C Luggage Car
-area D Sleeper
-area E Dining Car
-area F Second Class
-kind i block stove
-kind c sit seat
-kind k block trunk
-kind b sit bed
+area A Dining Car
+area B Second Class
+area C Engine
+area D First Class
+area E Luggage Car
+area F Sleeper
 kind t block table
-kind j sit corner bench
+kind c sit seat
+kind i block stove
+kind m block crate
 kind l block suitcase
+kind n sit long bench
+kind b sit bed
 grid Train 7 7
-F.. F.. F.. F.. F.. E.. E..
-F.. F.. F.. B.. B.. Et. E..
-C.. F.. F.. B.. Bc. E.. E..
-C.. Ck. F.. F.. Fl. E.. Et.
-A.. C.. F.. F.. Fj2 Fj2 F..
-A.. Ai. D.. D.. Fl. Fj2 F..
-A.. A.. Db1 Db1 D.. D.. D..
-person A Anna f glasses
-person B Bea f
-person C Cora f hat
-person D Dan m scarf
+E.. D.. D.. D.. C.. Bc. B..
+E.. E.. D.. Dc. C.. C.. Ci.
+E.. Dc. D.. D.. Cm. C.. Cm.
+E.. E.. E.. El. E.. C.. C..
+E.. E.. En1 En1 En1 E.. C..
+F.. At. A.. E.. E.. E.. E..
+F.. F.. F.. Fb2 Fb2 El. E..
+person A Adam m scarf
+person B Ben m hat,glasses,scarf
+person C Cora f hat,glasses
+person D Dan m hat,scarf
 person E Eli m hat
-person F Finn m scarf
-victim V Vicky f hat
-clue A is beside k
-clue B offset E -1 *
-clue C offset E 1 *
-clue D is beside b
-clue E is in C|E
-clue F is line row i
-clue F is col 3
-clue * group hat border
-extra A offset B 3 *
-extra A is col 2
+person F Faye f glasses
+victim V Vera f hat,glasses,scarf
+clue A dir E 0 -1
+clue A is line col l
+clue B is in B|E
+clue B is line col m
+clue C only beside c
+clue D notwith F
+clue D is row 4
+clue E others f 0
+clue F is col 7
+extra A is in D|F
 extra B notwith C
-extra B notwith F
 extra C notwith D
-extra C is line row t
-extra D others any 1
-extra D is in A|D
-extra E notwith A
-extra E notwith B
-extra F is in C|D
-solution A=1:5:2 B=1:2:4 C=1:4:1 D=1:7:5 E=1:3:7 F=1:6:3 V=1:1:6
+extra C diag D
+extra D dir E 1 -1
+extra E dir B -1 1
+extra E is in B|F
+extra F offset D 1 *
+extra F is in B|C
+solution A=1:7:4 B=1:6:5 C=1:2:3 D=1:4:1 E=1:1:6 F=1:5:7 V=1:3:2
 ''',
   '''
 case hard-020
 title The Old Chart
 setting ship
-area A Hold
-area B Galley
-area C Deck
-area D Cabin
-area E Bridge
-area F Bow
-kind l block barrel
-kind u block counter
-kind c sit chair
+area A Cabin
+area B Bridge
+area C Hold
+area D Galley
+area E Bow
+area F Deck
 kind b sit bed
-kind n sit long bench
-kind t block table
+kind c sit chair
+kind k block crate
+kind f block ladder
+kind e block corner counter
 kind a sit lifeboat
 grid Ship 7 7
-E.. E.. E.. E.. A.. B.. B..
-E.. En3 E.. E.. Al. B.. B..
-D.. En3 Et. E.. Ec. Et. B..
-D.. En3 E.. E.. E.. E.. Bu1
-D.. D.. Db2 D.. F.. F.. Bu1
-D.. D.. Db2 D.. F.. F.. F..
-C.. C.. C.. Cc. Cc. Fa4 Fa4
+C.. E.. Ec. A.. A.. Bc. B..
+C.. Ab1 Ab1 A.. A.. Bc. B..
+C.. C.. De3 A.. A.. F.. B..
+C.. C.. De3 De3 D.. Fa4 Fa4
+C.. Cf2 Dc. D.. D.. F.. F..
+Ck. Cf2 D.. D.. D.. Dc. D..
+C.. Cf2 D.. D.. Dc. D.. D..
 person A Anna f scarf
-person B Bea f scarf
-person C Carl m
-person D Dana f
-person E Eva f
-person F Finn m glasses
+person B Ben m hat
+person C Cora f hat
+person D Dan m
+person E Eli m hat,scarf
+person F Finn m
 victim V Vera f scarf
-clue A alonewith C
-clue A is line row l
-clue B is on n
-clue C is col 7
-clue D offset B 3 *
-clue E is beside t
-clue F is beside b
-clue F is row 6
-clue * count 1 on b
-extra A dir E -1 0
-extra B offset D -3 *
-extra B others f 1
-extra C with A
-extra C is in B
-extra D is in C|D
-extra D is line row a
-extra E is col 5
-extra E dir B 0 1
-extra F notwith D
-solution A=1:2:6 B=1:4:2 C=1:1:7 D=1:7:1 E=1:3:5 F=1:6:4 V=1:5:3
+clue A is line row a
+clue A dir F 0 1
+clue B diag C
+clue C is in B|C
+clue C with B
+clue C is row 3
+clue D is areacorner
+clue E is col 5
+clue F is not beside e
+clue * group scarf not border
+clue * count 1 on c
+extra A is in C|F
+extra B is line row b
+extra B notwith A
+extra D dir E -1 0
+extra D is line col e
+extra E dir C 1 0
+extra E is in A|D
+extra F dir D 0 -1
+extra F is line col k
+solution A=1:4:2 B=1:2:6 C=1:3:7 D=1:1:4 E=1:5:5 F=1:7:1 V=1:6:3
 ''',
   '''
 case hard-021
 title The Old Songbook
 setting camp
 area A Field
-area B Tents
+area B Lake
 area C Kitchen
 area D Woods
-area E Fire Ring
-area F Lake
-kind o block long table
-kind n sit tent
-kind g block corner counter
-kind y block pine tree
-kind k block rock
-kind f block campfire
+area E Tents
+area F Fire Ring
 kind c sit chair
-kind a sit boat
-kind x sit swim ring
+kind s block reeds
+kind g block corner counter
+kind e block tree
+kind n sit tent
+kind f block campfire
 grid Camp 7 7
-F.. F.. Fx. D.. E.. E.. E..
-F.. F.. D.. D.. E.. E.. E..
-F.. Fa3 Dk. Dy. E.. E.. C..
-F.. Fa3 D.. D.. D.. Ec. C..
-B.. Bn. B.. Dy. D.. Ef. C..
-A.. Ao1 A.. D.. C.. Cg2 C..
-A.. Ao1 A.. C.. C.. Cg2 Cg2
-person A Anna f hat
-person B Ben m
-person C Cora f hat,glasses,scarf
-person D Dana f hat
-person E Eli m hat,glasses
-person F Faye f hat
-victim V Vicky f hat
-clue A is not in A
-clue B offset F * -1
+D.. D.. F.. F.. F.. Ff. Ac.
+D.. De. C.. F.. F.. F.. Ac.
+D.. De. C.. C.. C.. C.. A..
+C.. Cg2 Cg2 C.. C.. C.. A..
+C.. Cg2 C.. C.. Cc. C.. A..
+En. B.. B.. Bs1 B.. B.. A..
+E.. B.. B.. Bs1 Bs1 B.. B..
+person A Anna f glasses
+person B Ben m hat,scarf
+person C Cora f glasses
+person D Dan m
+person E Eli m
+person F Finn m glasses
+victim V Val m
+clue A is line col f
+clue B dir D -1 -1
 clue B is in A|C
-clue C is corner
-clue D is on a
-clue E is line row c
-clue E others f 0
-clue F is beside g
-extra A dir C 1 0
-extra A others f 0
-extra B others f 1
-extra C is in C|E
-extra C notwith B
-extra D is in C|F
-extra D dir B 0 -1
-extra E diag D
-extra F offset E 2 *
-extra F alonewith B
-solution A=1:5:1 B=1:7:4 C=1:1:7 D=1:3:2 E=1:4:3 F=1:6:5 V=1:2:6
+clue C is col 4
+clue D others m 0
+clue E is row 5
+clue F is beside s
+clue F is border
+extra A diag B
+extra A is in F
+extra B is in C|D
+extra C dir A -1 0
+extra C is line row c
+extra D dir A 0 1
+extra D is in A|F
+extra E others scarf 1
+extra E dir A 0 -1
+extra F is in B|E
+solution A=1:2:6 B=1:3:5 C=1:1:4 D=1:4:7 E=1:5:1 F=1:7:3 V=1:6:2
 ''',
   '''
 case hard-022
 title The Old Revolving Door
 setting hotel
-area A Lobby
+area A Garden
 area B Suite
-area C Pool
-area D Kitchen
-area E Bar
-area F Garden
-kind c sit chair
+area C Attic
+area D Bar
+area E Lobby
+area F Pool
+kind h block hedge
 kind b sit bed
-kind d block desk
-kind u sit swim ring
 kind r block corner counter
-kind 1 block rose bush
-kind i sit picnic blanket
+kind d block desk
+kind v sit diving board
+kind s sit air mattress
 grid Hotel 7 7
-D.. D.. D.. D.. Dr2 Dr2 D..
-A.. Ac. D.. D.. Dr2 D.. D..
-A.. A.. D.. E.. E.. E.. Er3
-Dc. D.. D.. E.. E.. Er3 Er3
-B.. B.. B.. Fi4 Fi4 F1. Cu.
-B.. Bd. Bb1 B.. F.. F.. C..
-B.. B.. Bb1 F.. F.. F.. C..
+Cb4 B.. B.. Bb2 B.. B.. Ah1
+Cb4 B.. Bb3 Bb2 B.. A.. Ah1
+C.. D.. Bb3 B.. B.. A.. A..
+C.. D.. B.. E.. B.. F.. F..
+D.. Dr5 B.. Ed. Fv6 F.. F..
+Dr5 Dr5 B.. F.. Fv6 F.. F..
+D.. D.. F.. F.. Fs7 Fs7 F..
 person A Anna f hat
-person B Bea f hat,glasses,scarf
-person C Cora f
-person D Dan m glasses
-person E Eva f
-person F Finn m hat
-victim V Vanda f hat,scarf
-clue A is in E
-clue B is in D
-clue C is on u
-clue D is beside b
-clue E is line col b
-clue F others glasses 1
-clue F is beside c
-extra A is not border
-extra A offset B * -1
-extra B is in D|F
-extra B is in C|D
-extra C is border
-extra C dir F 1 1
-extra D offset C * -3
-extra D only beside b
-extra E diag A
-extra E notwith C
-extra F is in C|D
-solution A=1:3:5 B=1:2:6 C=1:5:7 D=1:6:4 E=1:1:3 F=1:4:2 V=1:7:1
+person B Ben m hat,glasses
+person C Carl m scarf
+person D Dana f hat
+person E Eli m hat
+person F Finn m
+victim V Vera f
+clue A is beside h
+clue B offset C -3 *
+clue B is row 1
+clue C notwith D
+clue D is on b
+clue E only beside r
+clue F alonewith B
+clue * count 0 on v
+extra A others f 0
+extra A dir D 1 0
+extra B notwith D
+extra C dir A 0 -1
+extra C notwith E
+extra D notwith C
+extra D dir A 0 -1
+extra E is in B|D
+extra E is in C|D
+extra F dir C 1 0
+extra F others any 1
+solution A=1:3:7 B=1:1:5 C=1:4:6 D=1:2:1 E=1:7:2 F=1:5:3 V=1:6:4
 ''',
   '''
 case hard-023
@@ -1223,109 +1230,107 @@ solution A=1:3:1 B=1:5:4 C=1:1:3 D=1:7:7 E=1:6:6 F=1:2:5 V=1:4:2
 case hard-024
 title The Old Relic
 setting museum
-area A Gift Shop
-area B Dino Room
-area C Hall
-area D Garden
-area E Cafe
-area F Gallery
-kind s block shelf
-kind o block skeleton
-kind n sit bench
-kind e sit corner bench
+area A Cafe
+area B Gift Shop
+area C Garden
+area D Gallery
+area E Dino Room
+area F Hall
+kind k block counter
 kind p block plant
-kind i block rose bush
-kind r block corner counter
 kind d block display case
+kind i block rose bush
+kind o block skeleton
+kind l sit long bench
 grid Museum 7 7
-F.. F.. C.. Cp. B.. Bn. B..
-Fd3 F.. C.. B.. B.. Be1 Be1
-Fd3 F.. F.. B.. B.. Bn. Be1
-Er2 Er2 B.. B.. B.. Bn. B..
-E.. Er2 B.. B.. B.. Bo. B..
-E.. E.. E.. A.. As. Di. D..
-E.. E.. E.. A.. A.. D.. D..
+B.. Bd2 E.. E.. C.. C.. D..
+B.. Bd2 E.. C.. Ci. C.. Dd3
+B.. Ed4 Ed4 E.. E.. A.. Dd3
+B.. B.. E.. E.. Ak1 Ak1 D..
+F.. F.. Fl5 Eo. A.. A.. A..
+F.. F.. Fl5 A.. Ap. A.. A..
+F.. F.. Fl5 A.. A.. A.. A..
 person A Anna f
-person B Ben m hat,scarf
-person C Carl m hat
-person D Dana f
-person E Eva f hat
-person F Finn m
-victim V Viola f
-clue A is beside n x2
-clue B is line col s
-clue C dir E -1 1
-clue C is beside n
-clue D is not in C
-clue E others f 0
-clue E others m 1
-clue F is beside d
-clue F is line row e
-extra A with D
-extra A is col 6
-extra B dir F 1 1
-extra B notwith D
-extra C is in B
-extra D others f 1
-extra D others any 2
-extra E dir A 0 -1
-extra F is in C|F
-solution A=1:2:6 B=1:7:5 C=1:4:7 D=1:5:3 E=1:6:4 F=1:3:2 V=1:1:1
+person B Ben m hat
+person C Cora f hat
+person D Dan m
+person E Eva f
+person F Finn m hat,scarf
+victim V Vanda f glasses
+clue A dir C 1 1
+clue A is on l
+clue A is line row p
+clue B dir C 0 -1
+clue C is not beside d
+clue D is col 4
+clue D is border
+clue E is line col i
+clue E is border
+clue F alone
+clue F is in C|E
+extra B is in B|D
+extra B others f 1
+extra C offset D 3 *
+extra C with B
+extra D notwith B
+extra E dir C 1 0
+extra F is areacorner
+solution A=1:6:3 B=1:3:1 C=1:4:2 D=1:1:4 E=1:7:5 F=1:2:6 V=1:5:7
 ''',
   '''
 case hard-025
 title The Unlucky Armchair
 setting home
-area A Hall
-area B Bathroom
-area C Living Room
-area D Garden
-area E Bedroom
-area F Garage
-kind p block plant
-kind z block bathtub
-kind d sit sofa
-kind r sit rug
-kind e block tree
+area A Bedroom
+area B Kitchen
+area C Garage
+area D Hall
+area E Bathroom
+area F Living Room
 kind b sit bed
+kind r sit rug
+kind k block kitchen worktop
+kind c sit chair
 kind a sit car
-kind 6 block bin
+kind i sit long bench
+kind z block bathtub
+kind f sit corner sofa
 grid Home 7 7
-C.. C.. C.. C.. C.. B.. B..
-Cr. Cd2 Cd2 C.. C.. Bz1 B..
-F.. C.. C.. C.. D.. Bz1 E..
-F.. F.. C.. C.. De. Eb3 Eb3
-F.. F.. F.. Ap. D.. E.. E..
-F6. F.. Fa4 A.. De. D.. D..
-F.. F.. Fa4 F.. D.. D.. D..
-person A Anna f hat
-person B Bea f hat,glasses
-person C Carl m hat
-person D Dan m hat
-person E Eli m
-person F Faye f
-victim V Val m glasses
-clue A dir F 0 1
-clue B others m 0
-clue B is on b
-clue C only on d
-clue C with A
-clue D is in B|E
-clue E is areacorner
-clue F is beside 6
-clue * group glasses not border
-clue * count 0 on a
-extra A is in A|C
-extra A others hat 1
-extra B alone
-extra C dir F 0 1
-extra D offset A -2 *
-extra D notwith C
-extra E others m 0
-extra E notwith A
-extra F offset A * -3
-extra F is col 1
-solution A=1:3:4 B=1:4:6 C=1:2:3 D=1:1:7 E=1:7:5 F=1:5:1 V=1:6:2
+A.. A.. A.. B.. B.. B.. B..
+A.. A.. B.. B.. Bk2 Bk2 B..
+A.. Ar. A.. Ab1 Ab1 Bc. B..
+F.. F.. Ff6 C.. C.. D.. D..
+F.. Ff6 Ff6 C.. C.. Di4 D..
+F.. E.. F.. Ca3 Ca3 Di4 D..
+E.. Ez5 Ez5 C.. D.. Di4 D..
+person A Adam m hat
+person B Ben m hat,glasses,scarf
+person C Carl m hat,scarf
+person D Dan m hat,glasses
+person E Eli m scarf
+person F Finn m
+victim V Vanda f
+clue A is in B|F
+clue B is beside k
+clue B offset E -2 *
+clue C offset E * -1
+clue D is line col b
+clue D is row 6
+clue E is in B|D
+clue F is beside b
+clue * count 1 on i
+clue * count 0 on f
+extra A dir D -1 0
+extra A others m 0
+extra B is line col a
+extra C is in B|D
+extra C others any 1
+extra D is line row i
+extra E dir D 0 1
+extra E is in D|F
+extra F is line col f
+extra F dir D -1 0
+solution A=1:5:1 B=1:2:4 C=1:7:6 D=1:6:5 E=1:4:7 F=1:3:3 V=1:1:2
 ''',
   '''
 case hard-026
@@ -1333,172 +1338,174 @@ title The Unlucky Bucket
 setting beach
 area A Sea
 area B Pier
-area C Dunes
-area D Sand
-area E Cafe
-area F Rocks
+area C Sand
+area D Cafe
+area E Rocks
+area F Dunes
 kind a sit canoe
-kind l sit long bench
 kind c sit chair
-kind y block dune
-kind i sit picnic blanket
-kind j block beach ball
+kind s block surfboard
 kind o block long table
+kind t block table
 kind k block rock
+kind x block big rock
+kind y block dune
 grid Beach 8 8
-C.. C.. Cy. C.. E.. E.. E.. E..
-C.. C.. C.. Cy. Eo4 Eo4 Ec. E..
-Cy. D.. C.. C.. E.. E.. E.. E..
-D.. D.. A.. Aa1 E.. E.. B.. B..
-D.. Dj. A.. Aa1 B.. B.. B.. B..
-D.. D.. A.. A.. Fk. B.. Bl2 B..
-Dj. D.. A.. A.. F.. B.. Bl2 B..
-D.. Di3 Di3 F.. F.. Bc. Bl2 B..
-person A Adam m hat
-person B Bea f
-person C Carl m hat,scarf
-person D Dan m
-person E Eli m hat,scarf
-person F Faye f glasses
-person G Gina f hat
-victim V Vlad m hat
-clue A is on i
-clue A is line col j
-clue B is not beside c
-clue B others scarf 2
-clue B is beside l
-clue C is line row k
-clue D is row 2
-clue E is col 7
-clue F is not border
-clue G is beside j
-extra A is in B|D
-extra C dir F 1 1
-extra C notwith D
-extra D dir A 0 1
-extra D is in C
-extra E is line col c
-extra E is not border
-extra F offset C -3 *
-extra F notwith B
-extra G dir F 1 -1
-extra G is row 5
-solution A=1:8:2 B=1:7:8 C=1:6:6 D=1:2:3 E=1:4:7 F=1:3:5 G=1:5:1 V=1:1:4
+D.. D.. Fy. F.. F.. Cs2 Cs2 C..
+D.. D.. D.. F.. F.. Fy. C.. C..
+D.. D.. D.. D.. E.. E.. E.. Bc.
+D.. D.. E.. Ex6 E.. E.. E.. B..
+D.. D.. D.. Ex6 E.. Ek. E.. Aa1
+D.. D.. D.. D.. Do3 D.. A.. Aa1
+D.. D.. D.. D.. Do3 Do5 A.. A..
+D.. Do4 Do4 D.. Dt. Do5 A.. A..
+person A Anna f scarf
+person B Ben m
+person C Cora f
+person D Dana f glasses
+person E Eli m hat,glasses,scarf
+person F Finn m hat
+person G Gina f scarf
+victim V Vera f
+clue A is beside o
+clue B dir A 1 0
+clue B is col 8
+clue C alonewith D
+clue C is row 5
+clue D notwith B
+clue E notwith F
+clue F is areacorner
+clue G is line row x
+clue * group scarf not border
+extra A dir C 1 -1
+extra A is line col o
+extra B notwith F
+extra C is in C|E
+extra D with C
+extra D dir F 1 0
+extra E dir G -1 1
+extra E is in D|F
+extra F dir D -1 0
+extra F others scarf 2
+extra G offset C * -3
+extra G others m 1
+solution A=1:7:3 B=1:8:8 C=1:5:5 D=1:3:6 E=1:2:4 F=1:1:1 G=1:4:2 V=1:6:7
 ''',
   '''
 case hard-027
 title The Unlucky Hollow
 setting forest
 area A Cave
-area B Lake
-area C Path
-area D Pines
-area E Clearing
-area F Cabin
-kind k block rock
-kind s block reeds
-kind b sit boat
-kind n sit fallen tree
+area B Clearing
+area C Pines
+area D Cabin
+area E Lake
+area F Path
+kind v block big rock
+kind g block log pile
 kind e block pine tree
-kind l sit log
+kind k block rock
 kind d sit bed
+kind t block table
+kind l sit log
 grid Forest 8 8
-C.. Cn3 E.. E.. B.. B.. B.. Bs1
-C.. Cn3 El. B.. Bb2 B.. Bs1 Bs1
-C.. Cn3 E.. B.. Bb2 B.. B.. B..
-C.. E.. E.. B.. B.. B.. B.. Bk.
-C.. El. E.. Bk. B.. Bk. B.. B..
-F.. F.. F.. Fd4 B.. D.. De. D..
-F.. F.. Fd5 Fd4 A.. A.. D.. D..
-F.. F.. Fd5 F.. Ak. A.. D.. De.
-person A Anna f glasses,scarf
-person B Ben m
-person C Cora f hat
-person D Dana f hat
-person E Eva f
-person F Faye f hat,scarf
-person G Gus m
-victim V Vera f glasses
-clue A offset D * 1
-clue A is row 4
-clue B is not beside d
-clue C is line row n
-clue D others glasses 1
-clue D is in C|E
-clue E is in B|F
-clue E is row 7
-clue F is beside b
-clue G is line row l
-clue * group m not border
-extra A notwith G
-extra B is areacorner
-extra B is line row e
-extra C dir D 0 1
-extra C is line row b
-extra D is col 2
-extra E notwith B
-extra F is in B|C
-extra F dir C -1 0
-extra G notwith E
-extra G with C
-solution A=1:4:3 B=1:6:6 C=1:3:8 D=1:5:2 E=1:7:1 F=1:1:5 G=1:2:4 V=1:8:7
+C.. C.. Ce. C.. Ce. E.. E.. E..
+C.. Ce. C.. C.. C.. Ek. F.. F..
+C.. C.. C.. C.. C.. Ce. F.. F..
+C.. C.. C.. C.. Ce. C.. Fl. F..
+D.. D.. Dd3 Ck. C.. C.. Ce. Fl.
+D.. Dt. Dd3 A.. Bg2 Bg2 Bg2 F..
+D.. D.. D.. A.. B.. B.. B.. B..
+D.. D.. A.. Av1 Av1 B.. B.. B..
+person A Anna f glasses
+person B Ben m scarf
+person C Carl m hat
+person D Dan m hat
+person E Eli m hat
+person F Finn m hat
+person G Gus m glasses,scarf
+victim V Vince m
+clue A is border
+clue B is col 3
+clue C alonewith D G
+clue C is beside e
+clue D others any 2
+clue E is in C|D
+clue E is line row k
+clue F is line col v
+clue G dir C 1 -1
+clue * group scarf not border
+extra A is in A|F
+extra A dir C 0 1
+extra B others f 0
+extra B dir C 1 -1
+extra C others f 0
+extra D others scarf 1
+extra D others glasses 1
+extra E others any 1
+extra F notwith C
+extra F offset D * -1
+extra G others m 2
+extra G is in C|E
+solution A=1:2:8 B=1:6:3 C=1:1:4 D=1:4:6 E=1:5:1 F=1:7:5 G=1:3:2 V=1:8:7
 ''',
   '''
 case hard-028
 title The Unlucky Receipt
 setting city
 area A Shop
-area B Square
-area C Cafe
-area D Park
-area E Street
-area F Bank
-kind y block display case
-kind u sit bus
-kind e block tree
-kind o block long table
+area B Cafe
+area C Park
+area D Street
+area E Bank
+area F Square
+kind d block clothes rack
 kind t block table
+kind e block tree
+kind p sit picnic blanket
 kind a sit car
-kind b block bookcase
+kind i block bin
+kind j sit corner bench
 grid City 8 8
-B.. B.. B.. Be. Co3 Co3 C.. C..
-B.. B.. B.. B.. C.. C.. C.. C..
-B.. Bu2 Bu2 Bu2 C.. C.. Ct. C..
-B.. B.. B.. D.. D.. C.. C.. C..
-De. B.. D.. D.. E.. Ea4 Ea4 C..
-D.. De. De. D.. A.. A.. E.. Ct.
-Fb5 F.. D.. De. A.. A.. A.. A..
-Fb5 F.. F.. D.. A.. Ay1 Ay1 A..
-person A Adam m glasses
-person B Bea f glasses
-person C Carl m
-person D Dan m scarf
+B.. B.. Bt. B.. F.. F.. F.. Da3
+B.. Bt. Bt. B.. F.. F.. F.. Da3
+A.. A.. A.. At. F.. F.. F.. D..
+A.. A.. A.. At. Fj4 D.. D.. D..
+A.. At. Ad1 Ad1 Fj4 Fj4 D.. D..
+A.. E.. E.. Et. Et. E.. D.. Di.
+A.. A.. E.. Et. C.. C.. Ce. C..
+A.. A.. E.. E.. Cp2 Cp2 C.. C..
+person A Adam m
+person B Ben m
+person C Cora f hat,glasses
+person D Dan m hat
 person E Eva f hat,glasses
-person F Faye f
-person G Gina f scarf
-victim V Vlad m hat,glasses
-clue A only beside e
-clue B dir C 0 1
-clue B is in D|E
-clue C notwith G
-clue D dir C 0 -1
-clue D is row 6
-clue E is line row o
-clue E others f 1
-clue F is in F
-clue G is line row u
-extra A others f 2
-extra A notwith F
-extra B is in E
-extra C notwith F
-extra C dir D 0 1
-extra D is line row t
-extra E offset F * -1
-extra F is in E|F
-extra F is in A|F
-extra G offset E 2 *
-extra G is in B|D
-solution A=1:2:4 B=1:5:7 C=1:4:6 D=1:6:5 E=1:1:2 F=1:8:3 G=1:3:1 V=1:7:8
+person F Faye f hat
+person G Gus m hat,glasses,scarf
+victim V Vanda f scarf
+clue A is in D|F
+clue B offset A -1 *
+clue B with D
+clue B only beside d
+clue C alone
+clue C is line col t
+clue D dir C -1 0
+clue E is in E
+clue E is line row t
+clue F is col 7
+clue F is areacorner
+clue G others m 0
+clue * count 1 on a
+extra A dir G 1 0
+extra A is in A|F
+extra C dir F 1 -1
+extra D is in A|F
+extra D is in A|C
+extra E notwith C
+extra F offset G * -1
+extra G offset C * 3
+extra G notwith F
+solution A=1:5:6 B=1:4:3 C=1:7:5 D=1:3:1 E=1:6:2 F=1:1:7 G=1:2:8 V=1:8:4
 ''',
   '''
 case hard-029
@@ -1563,299 +1570,299 @@ solution A=1:3:5 B=1:6:4 C=1:1:8 D=1:4:7 E=1:7:3 F=1:5:6 G=1:2:1 V=1:8:2
 case hard-030
 title The Unlucky Lunchbox
 setting school
-area A Yard
-area B Library
-area C Classroom
-area D Gym
-area E Canteen
-area F Hall
-kind e block tree
-kind o block bookcase
+area A Classroom
+area B Hall
+area C Yard
+area D Library
+area E Gym
+area F Canteen
 kind d block desk
+kind o block bookcase
+kind t block table
+kind w block flower bed
 kind v block volleyball net
-kind n sit bench
-kind u block counter
-kind i block bin
+kind l block long table
 grid School 8 8
-D.. D.. B.. B.. B.. Cd. C.. C..
-D.. D.. D.. B.. B.. C.. C.. Cd.
-D.. D.. D.. B.. B.. E.. E.. E..
-Dn. D.. D.. Bo1 Bo1 E.. Eu3 E..
-D.. D.. Dn. B.. Eu4 Eu4 Eu3 E..
-Dv2 Dv2 Dv2 Fi. F.. F.. E.. E..
-D.. Dn. Ae. A.. A.. F.. E.. E..
-D.. A.. Ae. A.. Fi. F.. E.. E..
-person A Anna f hat
-person B Bea f hat,glasses
-person C Cora f
-person D Dana f hat
-person E Eli m scarf
-person F Finn m glasses
-person G Gus m hat
-victim V Vince m
-clue A is in A|B
-clue B is on n
-clue C dir E 1 1
-clue D offset G -1 *
-clue E is not in B
-clue E is line col e
-clue F with C
-clue F is col 4
-clue G is in E
-extra A dir C 1 -1
+A.. A.. B.. Bt. B.. B.. B.. D..
+A.. Ad. B.. Bt. B.. B.. D.. Do4
+A.. A.. B.. B.. B.. B.. D.. Do4
+A.. A.. A.. Bo2 Bo2 B.. B.. D..
+Ao1 Ao1 A.. B.. B.. B.. B.. Bt.
+E.. E.. E.. E.. Bt. C.. C.. C..
+E.. Ev5 Ev5 Ev5 E.. Cw3 Cw3 C..
+E.. F.. F.. Fl6 Fl6 C.. Cw3 C..
+person A Adam m glasses
+person B Ben m glasses
+person C Carl m hat,scarf
+person D Dan m scarf
+person E Eli m hat
+person F Faye f
+person G Gus m
+victim V Vera f glasses
+clue A is line row d
+clue B offset A * -2
+clue B is in E
+clue C dir D 1 -1
+clue C is areacorner
+clue D is in C|E
+clue E is border
+clue E dir A 1 0
+clue E is not beside o
+clue F is beside t
+clue F is line col t
+clue G others f 1
+clue * group f not border
 extra A notwith D
-extra B dir C 1 0
-extra B is in C|D
-extra C others f 0
-extra C is beside o
-extra D is in B|F
-extra D is in F
-extra E is line col v
-extra F dir G 0 -1
-extra G offset F * 3
-extra G is line row n
-solution A=1:8:2 B=1:4:1 C=1:3:5 D=1:6:6 E=1:2:3 F=1:1:4 G=1:7:7 V=1:5:8
+extra A dir E -1 1
+extra B notwith G
+extra C is line row l
+extra D dir B 1 1
+extra D is line col o
+extra F diag B
+extra G notwith E
+extra G is col 7
+solution A=1:2:6 B=1:6:4 C=1:8:2 D=1:7:8 E=1:3:1 F=1:5:5 G=1:1:7 V=1:4:3
 ''',
   '''
 case hard-031
 title The Unlucky Signal
 setting train
 area A Sleeper
-area B Engine
-area C First Class
-area D Luggage Car
+area B First Class
+area C Luggage Car
+area D Second Class
 area E Dining Car
-area F Second Class
+area F Engine
 kind b sit bed
-kind i block stove
+kind r sit rug
 kind c sit seat
-kind p block log pile
+kind a sit long rug
 kind k block trunk
-kind h block clothes rack
-kind g block long table
 kind j sit corner bench
+kind g block long table
+kind t block table
+kind i block stove
 grid Train 8 8
-D.. D.. D.. Dh3 Dh3 D.. D.. D..
-D.. D.. D.. Dk. D.. Eg4 Eg4 E..
-B.. F.. F.. F.. E.. E.. E.. A..
-B.. F.. Fj5 B.. B.. E.. A.. Ab1
-Bc. Bp2 Fj5 Fj5 B.. A.. A.. Ab1
-Bc. Bp2 F.. F.. B.. Bi. A.. A..
-C.. Bp2 B.. B.. B.. B.. B.. Bc.
-Cc. C.. B.. B.. Bc. B.. B.. B..
-open Train 1 8 S door
-open Train 2 3 S door
-open Train 3 1 N door
-open Train 7 4 N door
-open Train 4 5 N door
-person A Anna f hat
-person B Ben m scarf
-person C Cora f scarf
-person D Dan m hat,glasses
-person E Eli m hat,glasses,scarf
-person F Faye f glasses
+Dj3 Dj3 D.. A.. A.. C.. C.. C..
+Dj3 D.. D.. A.. A.. C.. C.. Ck.
+D.. D.. A.. Ab1 Ar. A.. Fi. F..
+D.. B.. Br. Ab1 A.. E.. Et. Eg4
+B.. B.. B.. A.. E.. E.. E.. Eg4
+B.. B.. B.. Ba2 E.. Eg5 E.. E..
+B.. B.. B.. Ba2 B.. Eg5 E.. E..
+B.. Bc. B.. Ba2 Br. E.. E.. E..
+person A Anna f hat,scarf
+person B Ben m hat
+person C Carl m
+person D Dan m
+person E Eli m
+person F Finn m glasses
 person G Gus m glasses
-victim V Val m
-clue A others f 0
-clue B offset C -2 *
-clue B is line col h
-clue B is front door
-clue C is areacorner
-clue D is in B|D
-clue D offset C -1 *
-clue E is line col h
-clue F is beside j
-clue G is row 8
-clue G is in A|C
-extra A alone
-extra A others m 0
-extra C is line row b
-extra C dir G 0 1
-extra D is in B|C
-extra E offset C * -2
-extra E is in A|B
-extra F is in B|F
-extra F dir A 1 -1
-extra G offset E 1 *
-solution A=1:1:7 B=1:3:5 C=1:5:6 D=1:4:1 E=1:7:4 F=1:6:3 G=1:8:2 V=1:2:8
+victim V Vicky f
+clue A with C
+clue A is line row a
+clue B only beside a
+clue C is col 7
+clue C is not border
+clue D is in A|C
+clue E is beside j
+clue F is beside k
+clue G dir B -1 0
+clue G is beside r
+clue * group hat not border
+extra A is in D|E
+extra B offset D 3 *
+extra B is in A|B
+extra C dir B 0 1
+extra D dir A 0 -1
+extra D is in A|B
+extra E notwith G
+extra E is row 2
+extra F dir A -1 1
+extra F is in C|F
+extra G is col 6
+solution A=1:6:5 B=1:7:3 C=1:5:7 D=1:4:4 E=1:2:2 F=1:1:8 G=1:3:6 V=1:8:1
 ''',
   '''
 case hard-032
 title The Unlucky Hammock
 setting ship
-area A Galley
-area B Bow
-area C Cabin
-area D Hold
-area E Deck
-area F Bridge
-kind e block corner counter
+area A Hold
+area B Cabin
+area C Bridge
+area D Galley
+area E Bow
+area F Deck
 kind l block barrel
 kind b sit bed
-kind r sit rug
 kind t block table
+kind h sit corner bench
+kind c sit chair
+kind i block kitchen worktop
+kind a sit lifeboat
+kind k block crate
 grid Ship 8 8
-F.. F.. F.. Ft. Ft. Dl. D.. Dl.
-Ft. F.. F.. F.. F.. D.. D.. D..
-El. E.. E.. A.. D.. D.. D.. Dl.
-C.. E.. El. Ae1 D.. D.. B.. Bl.
-C.. C.. A.. Ae1 Ae1 A.. B.. B..
-C.. C.. C.. Cr. Cb2 A.. A.. A..
-C.. Cr. C.. C.. Cb2 A.. A.. A..
-Cr. C.. C.. Cr. C.. C.. Cr. C..
-open Ship 3 2 N door
-open Ship 4 7 N door
-open Ship 7 6 W door
-open Ship 5 6 E door
-person A Adam m
-person B Ben m
-person C Cora f glasses
-person D Dana f hat,scarf
-person E Eli m hat
-person F Faye f hat,glasses
-person G Gina f glasses
-victim V Vera f hat
-clue A is corner
-clue B is beside l
-clue C others glasses 2
-clue C is in A|F
-clue C is col 6
-clue D is in D|F
-clue D is front door
-clue E is not border
-clue E is not on b
-clue F dir A 1 0
-clue G is row 6
-extra A notwith F
-extra A offset F -2 *
-extra B offset A 3 *
-extra B others f 0
-extra D offset A * 1
-extra E dir D 1 1
-extra F others m 0
-extra F with C
-extra G dir E -1 1
-extra G is line row r
-solution A=1:1:1 B=1:4:7 C=1:5:6 D=1:2:2 E=1:7:3 F=1:3:4 G=1:6:8 V=1:8:5
+E.. E.. E.. E.. E.. Fk. A.. A..
+E.. Ea4 Ea4 E.. Ec. F.. Al. A..
+Bb1 Bb1 B.. A.. A.. A.. A.. A..
+B.. B.. B.. B.. D.. Di3 A.. A..
+B.. B.. Bt. B.. D.. Di3 Al. A..
+C.. C.. Cc. C.. C.. C.. C.. Al.
+C.. Ch2 Ch2 Cc. C.. C.. C.. C..
+C.. Ch2 C.. C.. C.. C.. C.. Ct.
+open Ship 3 5 N door
+open Ship 3 5 S door
+open Ship 4 4 E door
+open Ship 5 1 S door
+open Ship 6 8 S door
+open Ship 6 5 N door
+person A Anna f
+person B Bea f scarf
+person C Carl m
+person D Dana f
+person E Eli m
+person F Finn m
+person G Gus m hat
+victim V Val m
+clue A dir C -1 -1
+clue A is border
+clue A with C
+clue B is line row a
+clue C dir G -1 1
+clue C is front door
+clue D is line col h
+clue E is on b
+clue F is in A
+clue G is line col c
+extra B is in D|F
+extra B dir C 0 -1
+extra C notwith F
+extra D dir G 0 -1
+extra D is in D|E
+extra E is in B|D
+extra E dir B 1 0
+extra F is beside l
+extra F dir A 0 1
+extra G is in B|C
+extra G dir F 1 -1
+solution A=1:6:1 B=1:2:6 C=1:7:8 D=1:1:3 E=1:3:2 F=1:4:7 G=1:8:5 V=1:5:4
 ''',
   '''
 case hard-033
 title The Unlucky Paddle
 setting camp
-area A Lake
-area B Tents
+area A Woods
+area B Kitchen
 area C Field
-area D Fire Ring
-area E Kitchen
-area F Woods
-kind b sit canoe
-kind n sit tent
-kind v block volleyball net
-kind t block table
-kind f block campfire
-kind l sit log
-kind g block corner counter
+area D Lake
+area E Tents
+area F Fire Ring
 kind e block tree
+kind r block kitchen worktop
+kind t block table
+kind a sit boat
+kind w block duck
+kind n sit tent
+kind f block campfire
 grid Camp 8 8
-E.. Eg3 Eg3 B.. Bn. B.. Bn. B..
-E.. E.. Eg3 Bn. B.. B.. Bn. B..
-E.. E.. D.. B.. B.. C.. C.. C..
-E.. D.. Df. D.. B.. C.. C.. C..
-D.. D.. D.. D.. C.. C.. C.. C..
-Dl. D.. D.. D.. Ct. C.. C.. C..
-Ab1 Ab1 F.. Fe. Cv2 Cv2 Cv2 C..
-A.. A.. Fe. F.. F.. C.. C.. C..
-person A Adam m glasses
-person B Bea f scarf
+F.. F.. Ff. B.. B.. C.. C.. Ct.
+Br1 B.. B.. B.. Ct. Ct. C.. C..
+Br1 Br2 B.. B.. C.. C.. C.. Dw.
+B.. Br2 B.. B.. C.. D.. D.. D..
+A.. B.. B.. B.. Ct. Dw. D.. Da3
+A.. A.. Ae. A.. C.. C.. D.. Da3
+A.. A.. Ae. A.. Ae. Ct. D.. D..
+A.. En. E.. A.. A.. D.. D.. D..
+open Camp 2 1 N door
+open Camp 1 5 E door
+person A Anna f hat
+person B Ben m hat,scarf
 person C Cora f
-person D Dana f hat,scarf
-person E Eva f hat,glasses
+person D Dana f hat
+person E Eva f hat
 person F Finn m hat,scarf
-person G Gus m
-victim V Vlad m
-clue A is row 4
-clue B dir A -1 1
-clue B is line col v
-clue C is in C|F
-clue D is line col g
-clue D is row 5
-clue E is line col b
-clue F dir C 1 0
-clue F alonewith A
-clue G is on n
-extra A dir F -1 -1
-extra A others f 0
+person G Gina f hat,glasses
+victim V Vicky f
+clue A is row 6
+clue B is corner
+clue C notwith D
+clue C is in B|C
+clue D is in A|C
+clue D is front door
+clue E offset G 1 *
+clue E only on a
+clue F is row 2
+clue G others scarf 1
+clue G is beside r
+extra A alonewith D
+extra A dir D 1 -1
 extra B is in A|B
-extra C is in E|F
-extra C diag A
-extra D dir A 0 -1
-extra E is in D|E
-extra E dir D -1 0
-extra F is line row e
-extra G offset B -1 *
-extra G is in B|C
-solution A=1:4:6 B=1:2:7 C=1:7:3 D=1:5:2 E=1:3:1 F=1:8:8 G=1:1:5 V=1:6:4
+extra B is line row n
+extra C is line row r
+extra D dir F -1 0
+extra E is line row t
+extra F notwith B
+extra F is in B
+extra G offset A -2 *
+solution A=1:6:5 B=1:8:1 C=1:3:4 D=1:1:6 E=1:5:8 F=1:2:2 G=1:4:3 V=1:7:7
 ''',
   '''
 case hard-034
 title The Unlucky Elevator
 setting hotel
-area A Garden
-area B Pool
+area A Pool
+area B Garden
 area C Suite
 area D Attic
-area E Bar
-area F Kitchen
+area E Kitchen
+area F Bar
 area G Lobby
-kind e block tree
 kind s sit air mattress
-kind b sit bed
-kind c sit chair
-kind r block corner counter
-kind k block counter
 kind p block plant
+kind b sit bed
+kind 0 block kitchen worktop
+kind r block corner counter
+kind c sit chair
+kind l sit long sofa
 grid Hotel 8 8
-G.. G.. G.. F.. F.. D.. D.. Db3
-G.. G.. Gp. Fk5 Fk5 D.. D.. Db3
-G.. Gc. B.. Bs1 Bs1 D.. C.. C..
-G.. G.. B.. B.. B.. Dc. Cb2 Cb2
-G.. E.. Er4 E.. A.. A.. A.. A..
-E.. Er4 Er4 E.. A.. A.. A.. A..
-E.. E.. E.. Ec. A.. Ae. A.. A..
-E.. Ec. E.. E.. Ae. Ae. Ae. A..
-open Hotel 3 8 E window
-open Hotel 7 1 W window
-person A Anna f
-person B Ben m hat
-person C Carl m
-person D Dana f
-person E Eli m scarf
-person F Faye f scarf
-person G Gina f scarf
-victim V Val m glasses,scarf
-clue A is line row p
-clue B is line col b
-clue B is row 6
-clue C is line col c
-clue D is in G
-clue E is front window
-clue F is col 1
-clue F is line row c
-clue G others f 0
-clue G is line col r
-clue G offset B 2 *
-clue * count 0 on c
-extra A is in D
+Fr5 F.. F.. F.. F.. F.. F.. Bp.
+Fr5 Fr5 F.. Fl6 Fl6 Fl6 F.. B..
+F.. Fc. F.. F.. F.. F.. F.. C..
+F.. F.. F.. D.. As1 A.. C.. C..
+F.. F.. D.. Db3 As1 A.. C.. Cb2
+G.. G.. G.. Db3 D.. E.. C.. Cb2
+G.. Gl7 Gl7 Gl7 E.. E.. C.. C..
+G.. G.. G.. G.. E.. E.. E04 E04
+person A Anna f hat
+person B Ben m glasses
+person C Carl m hat,scarf
+person D Dana f hat
+person E Eva f scarf
+person F Finn m
+person G Gus m hat,scarf
+victim V Vince m hat,glasses
+clue A dir F -1 -1
+clue A is col 4
+clue B is line row c
+clue B is not beside r
+clue C offset D -1 *
+clue D others m 1
+clue D is beside s
+clue E is in B|D
+clue F is row 6
+clue G only on l
 extra A is in D|F
-extra B offset C 1 *
-extra C offset D * 2
-extra C notwith F
-extra D diag B
-extra D is in F|G
-extra E is beside b
+extra B dir E 1 0
+extra C notwith E
+extra C is line col l
+extra D dir A 1 0
+extra E is border
 extra E others f 0
-extra F dir C -1 0
-solution A=1:2:6 B=1:6:7 C=1:5:4 D=1:1:2 E=1:3:8 F=1:4:1 G=1:8:3 V=1:7:5
+extra F only beside b
+extra F is in C|D
+extra G dir B 1 -1
+extra G notwith C
+solution A=1:1:4 B=1:3:3 C=1:4:5 D=1:5:6 E=1:2:8 F=1:6:7 G=1:7:2 V=1:8:1
 ''',
   '''
 case hard-035
@@ -1927,306 +1934,289 @@ area D Garden
 area E Cafe
 area F Hall
 kind o block skeleton
-kind u block statue
-kind s block shelf
-kind b block bookcase
-kind v block vase
-kind p block plant
+kind d block display case
+kind w block flower bed
 kind n sit bench
-kind k block counter
-kind t block table
-kind a sit long rug
+kind g block long table
+kind u block statue
 grid Museum 8 8
-A.. A.. Ao. E.. Et. E.. Cb1 Cb1
-A.. A.. E.. E.. E.. E.. C.. C..
-A.. E.. Ek2 F.. Fa3 F.. C.. Cs.
-A.. D.. Ek2 F.. Fa3 F.. C.. C..
-D.. D.. D.. F.. Fa3 C.. C.. Cv.
-Dn. Dp. D.. F.. F.. B.. C.. C..
-D.. D.. D.. B.. Bu. B.. C.. C..
-D.. Dp. D.. B.. B.. B.. C.. C..
-open Museum 2 5 S door
-open Museum 5 6 W door
-open Museum 4 1 E door
-open Museum 5 3 E door
-open Museum 8 6 E door
-open Museum 7 4 N door
-open Museum 8 4 W door
-person A Adam m hat
-person B Ben m hat,glasses,scarf
-person C Cora f hat,glasses
-person D Dana f hat,scarf
-person E Eli m hat
-person F Finn m
-person G Gina f hat,scarf
-victim V Vince m hat,glasses
-clue A offset C * -1
-clue B only beside s
-clue C is beside p
-clue C is areacorner
-clue D offset G * -2
-clue D is in B
-clue E is front door
-clue F is line col s
-clue G is in B|E
-clue G is not border
-extra A notwith F
-extra A notwith D
-extra B dir C 0 1
-extra B notwith C
-extra C diag D
-extra D is in B|D
-extra E dir B 0 -1
-extra E is line col t
-extra F dir E 1 1
-extra F is row 6
-extra G dir F 0 -1
-solution A=1:1:2 B=1:3:7 C=1:8:3 D=1:7:4 E=1:5:5 F=1:6:8 G=1:2:6 V=1:4:1
+A.. A.. Ao. E.. E.. Eg6 Cd2 C..
+A.. A.. E.. E.. E.. Eg6 Cd2 C..
+A.. E.. E.. F.. F.. F.. Cd3 C..
+A.. D.. E.. F.. Fu. F.. Cd3 C..
+D.. D.. D.. F.. F.. C.. C.. C..
+D.. D.. D.. Fd7 Fd7 B.. Cd4 C..
+D.. Dw5 Dw5 B.. Bd1 Bd1 Cd4 C..
+D.. Dn. Dw5 B.. B.. B.. C.. C..
+person A Adam m scarf
+person B Ben m hat
+person C Carl m hat,glasses,scarf
+person D Dana f hat,glasses
+person E Eva f hat,scarf
+person F Finn m hat
+person G Gus m
+victim V Vicky f hat,scarf
+clue A offset B -1 *
+clue B is in E
+clue B is col 2
+clue C is line col u
+clue D dir G 1 1
+clue D alone
+clue E others m 1
+clue E is beside d x2
+clue F is in C|E
+clue G is line row w
+extra A is in B|E
+extra A others glasses 1
+extra B dir G 0 1
+extra C others any 2
+extra C is line row d
+extra D notwith F
+extra E notwith C
+extra F others f 1
+extra F dir B 1 1
+extra G dir F 1 0
+extra G is in C|D
+solution A=1:2:4 B=1:3:2 C=1:1:5 D=1:8:6 E=1:5:7 F=1:4:8 G=1:7:1 V=1:6:3
 ''',
   '''
 case hard-037
 title The Mysterious Teapot
 setting home
-area A Living Room
-area B Bathroom
-area C Bedroom
-area D Garden
-area E Garage
-area F Kitchen
-area G Hall
-kind f sit corner sofa
-kind p block plant
+area A Bathroom
+area B Hall
+area C Garage
+area D Bedroom
+area E Kitchen
+area F Living Room
+area G Garden
 kind z block bathtub
-kind b sit bed
-kind 3 block rose bush
+kind r sit rug
 kind a sit car
-kind 7 block paint pot
-kind k block counter
-kind o block bookcase
+kind b sit bed
+kind n block corner counter
+kind p block plant
+kind f sit corner sofa
+kind y block piano
+kind 3 block rose bush
 grid Home 8 8
-F.. F.. E.. E.. Ea4 Ea4 E.. E..
-D.. Fk5 F.. E.. E.. E.. E.. E..
-D3. Fk5 F.. E.. E.. E7. E7. A..
-G.. Gp. Go6 E.. E.. A.. A.. Ap.
-G.. G.. Go6 E.. C.. A.. A.. A..
-G.. Bp. B.. B.. Cb3 Af1 Af1 A..
-G.. B.. Bz2 Bz2 Cb3 C.. Af1 A..
-G.. B.. B.. B.. C.. C.. C.. A..
-open Home 2 1 N door
-open Home 3 1 S door
-open Home 4 6 W door
-open Home 4 4 W door
-open Home 5 5 N door
-open Home 6 6 S door
-open Home 6 4 N door
-person A Adam m
-person B Ben m scarf
-person C Cora f
-person D Dana f scarf
-person E Eli m
-person F Finn m scarf
-person G Gina f hat
-victim V Vlad m hat
-clue A is in C|G
-clue B is line row a
-clue B only beside k
-clue C is front door
-clue D is in A|E
-clue E others any 1
-clue E with F
-clue E is beside f
-clue F dir C 0 1
-clue G offset A -3 *
-clue G is line col f
-clue G is line col a
-extra A notwith B
-extra A dir G 1 -1
-extra B notwith D
-extra C dir F 1 -1
-extra C is line col z
-extra D notwith A
-extra D dir C -1 0
-extra F is in A
-extra F is in A|C
-solution A=1:5:1 B=1:1:2 C=1:6:4 D=1:3:5 E=1:7:8 F=1:4:7 G=1:2:6 V=1:8:3
+D.. Ca2 C.. C.. Az1 B.. Br. B..
+D.. Ca2 C.. C.. Az1 A.. B.. B..
+D.. D.. E.. E.. A.. A.. A.. Br.
+Db3 Db3 Dr. E.. A.. A.. F.. F..
+D.. D.. En4 E.. Fy6 Fy6 F.. F..
+E.. En4 En4 E.. Ff5 Ff5 F.. F..
+Ep. E.. E.. G3. G.. Ff5 F.. Fp.
+F.. F.. F.. F.. F.. F.. F.. F..
+open Home 5 1 W window
+open Home 1 4 N window
+open Home 1 5 N window
+open Home 2 8 E window
+open Home 8 4 S window
+person A Adam m hat,scarf
+person B Bea f scarf
+person C Cora f glasses,scarf
+person D Dan m hat
+person E Eli m hat
+person F Faye f
+person G Gus m hat
+victim V Vicky f glasses,scarf
+clue A is in C
+clue A is not border
+clue B is in B
+clue B is col 7
+clue C dir E 0 -1
+clue C is row 4
+clue D is front window
+clue E dir B 0 -1
+clue F is in B|F
+clue G is line col p
+clue G is line row r
+extra A dir E 0 -1
+extra B dir A 0 1
+extra C is in A|G
+extra D dir F 1 0
+extra D is in C|F
+extra E is not border
+extra E others f 1
+extra F is in A|F
+extra F others any 2
+extra G notwith A
+solution A=1:2:3 B=1:1:7 C=1:4:5 D=1:8:4 E=1:7:6 F=1:6:8 G=1:3:1 V=1:5:2
 ''',
   '''
 case hard-038
 title The Mysterious Crab
 setting beach
-area A Sea
+area A Dunes
 area B Pier
 area C Sand
-area D Rocks
-area E Dunes
-area F Cafe
-kind e sit raft
-kind k block rock
-kind c sit chair
-kind j block beach ball
-kind x block big rock
-kind w sit towel
+area D Cafe
+area E Sea
+area F Rocks
 kind y block dune
-kind n block counter
-kind o block long table
+kind t block table
+kind u block umbrella
+kind r block corner counter
+kind s block surfboard
+kind a sit canoe
+kind k block rock
 grid Beach 8 8
-D.. D.. D.. D.. D.. Dx2 D.. D..
-D.. Dw. D.. D.. D.. Dx2 D.. D..
-A.. A.. Dw. D.. D.. D.. D.. Dx3
-A.. A.. F.. F.. D.. D.. D.. Dx3
-A.. A.. F.. Fo5 F.. D.. D.. B..
-A.. Ae1 F.. Fo5 F.. C.. C.. B..
-Ak. Ae1 F.. Fn4 Ey. E.. Cj. B..
-A.. A.. F.. Fn4 E.. E.. E.. Bc.
-person A Anna f hat
-person B Bea f hat,glasses
-person C Cora f hat
-person D Dan m scarf
+E.. E.. E.. E.. E.. D.. Dr1 D..
+E.. Ea3 E.. Es2 E.. Dt. Dr1 Dr1
+E.. Ea3 E.. Es2 E.. D.. D.. D..
+E.. Ek. E.. E.. E.. E.. D.. D..
+C.. Cu. E.. Es4 Es4 B.. D.. D..
+E.. Ek. E.. E.. B.. Bt. Fk. F..
+A.. A.. E.. Ek. Bt. B.. F.. F..
+A.. Ay. Ay. A.. B.. B.. B.. Bt.
+open Beach 5 8 S door
+person A Anna f hat,scarf
+person B Ben m hat
+person C Carl m hat
+person D Dana f hat
 person E Eli m
-person F Faye f glasses,scarf
-person G Gus m
-victim V Vanda f hat
-clue A is col 8
-clue B is in B|F
-clue B is line row e
-clue C dir G 0 1
-clue C is col 3
-clue D is not beside c
-clue E offset C 3 *
-clue E alonewith B
-clue F is in D
-clue G alone
-clue * group scarf not border
-extra A is areacorner
-extra A dir G 1 1
-extra B dir D -1 -1
-extra C alonewith F
-extra D dir F 0 1
-extra D is beside y
-extra E others m 0
-extra F dir A -1 -1
+person F Finn m hat,glasses,scarf
+person G Gina f hat,glasses
+victim V Vanda f
+clue A dir C 0 1
+clue A is beside k
+clue B is beside s
+clue C is beside k
+clue D is line row k
+clue E dir B -1 1
+clue F alonewith E
+clue G is front door
+extra A alonewith B C
+extra B dir F 0 -1
+extra B is line row t
+extra C offset D * 1
+extra C is col 2
+extra D dir A 0 -1
+extra D is in A|F
+extra E is col 6
+extra E others scarf 1
+extra F dir A 1 0
 extra F is in C|D
-extra G dir B 0 -1
-extra G is in A|C
-solution A=1:5:8 B=1:6:5 C=1:1:3 D=1:7:6 E=1:4:4 F=1:2:2 G=1:3:1 V=1:8:7
+extra G dir F 1 1
+extra G notwith A
+solution A=1:4:3 B=1:2:5 C=1:3:2 D=1:7:1 E=1:1:6 F=1:5:7 G=1:6:8 V=1:8:4
 ''',
   '''
 case hard-039
 title The Mysterious Footprint
 setting forest
-area A Clearing
-area B Lake
+area A Lake
+area B Path
 area C Cave
-area D Pines
-area E Cabin
-area F Path
+area D Clearing
+area E Pines
+area F Cabin
+kind i sit raft
+kind j sit footbridge
 kind l sit log
 kind k block rock
-kind e block pine tree
+kind v block big rock
 kind f block fence
-kind m sit corner bench
+kind e block pine tree
 kind r sit rug
 grid Forest 8 8
-D.. D.. D.. D.. D.. D.. D.. D..
-Df1 Df1 D.. D.. D.. D.. E.. E..
-De. Df1 Fl. F.. F.. E.. E.. E..
-F.. Fl. F.. E.. E.. E.. E.. Er.
-A.. B.. B.. C.. E.. E.. E.. E..
-A.. B.. B.. C.. C.. Em2 Em2 E..
-A.. Bk. B.. C.. Ck. C.. Em2 E..
-A.. Al. C.. C.. Ck. E.. E.. E..
-person A Adam m
-person B Ben m hat
+Df4 D.. D.. D.. Ee. E.. E.. E..
+Df4 D.. F.. D.. E.. E.. E.. E..
+Df4 D.. Fr. B.. A.. A.. Ee. Ee.
+Bl. B.. B.. B.. A.. A.. Ai1 Ai1
+B.. B.. B.. B.. B.. C.. C.. Cv3
+B.. Bj2 Bj2 Bj2 B.. C.. Ck. Cv3
+Bl. B.. B.. B.. B.. C.. C.. C..
+B.. B.. B.. B.. C.. Ck. C.. C..
+person A Anna f glasses
+person B Bea f
 person C Cora f hat
-person D Dan m
+person D Dana f scarf
 person E Eva f
-person F Faye f glasses
-person G Gus m scarf
-victim V Victor m glasses,scarf
-clue A is line col r
-clue B is in C|F
-clue B others m 0
-clue C offset E * 1
-clue C is beside k
-clue D is line row m
-clue D is in B
-clue E dir B 0 1
-clue E is in B|E
-clue E is in B|F
-clue F notwith C
-clue F others m 0
-clue G is col 7
-clue G dir A 1 0
-extra A dir F 1 1
-extra A with G
-extra B dir C -1 0
+person F Faye f glasses,scarf
+person G Gus m
+victim V Viola f hat
+clue A dir F -1 0
+clue B is areacorner
+clue C dir A -1 -1
+clue C is line col r
+clue D only beside k
+clue E is line col f
+clue E is row 5
+clue F is col 7
+clue G with F
+clue * count 0 on j
+extra A is in B|D
+extra A is in C|D
+extra B offset F * 1
+extra B with D
 extra C notwith G
-extra D notwith G
-extra F notwith G
-extra G others f 0
-solution A=1:2:8 B=1:4:1 C=1:8:4 D=1:6:2 E=1:5:3 F=1:1:5 G=1:3:7 V=1:7:6
+extra D others f 1
+extra D is in C
+extra E dir F 0 -1
+extra F with G
+extra F dir G 0 1
+extra G dir E 0 1
+extra G is line row r
+solution A=1:2:4 B=1:8:8 C=1:1:3 D=1:6:6 E=1:5:1 F=1:4:7 G=1:3:5 V=1:7:2
 ''',
   '''
 case hard-040
 title The Mysterious Umbrella
 setting city
-area A Street
-area B Bank
-area C Park
-area D Shop
-area E Cafe
-area F Square
-kind m block lamp
-kind c sit chair
-kind h block hedge
-kind p sit picnic blanket
-kind y block display case
-kind s block shelf
-kind l sit long bench
-kind i block bin
+area A Square
+area B Cafe
+area C Bank
+area D Park
+area E Street
+area F Shop
+kind e block tree
 kind t block table
+kind c sit chair
+kind j sit corner bench
+kind w block flower bed
 kind u sit bus
+kind d block clothes rack
 grid City 8 8
-Di. Dl5 Dy3 D.. D.. Ds. F.. F..
-D.. Dl5 Dy3 D.. D.. F.. F.. F..
-D.. Dl5 D.. D.. D.. Fu6 Fu6 Fu6
-D.. D.. D.. Dy4 D.. E.. F.. F..
-D.. D.. D.. Dy4 D.. E.. E.. E..
-C.. C.. C.. C.. C.. E.. Et. Et.
-C.. C.. Cp2 Cp2 C.. A.. E.. A..
-Bc. B.. B.. Ch1 Ch1 A.. A.. Am.
-person A Adam m hat,scarf
-person B Bea f scarf
-person C Cora f
+A.. A.. A.. Ae. B.. B.. B.. B..
+D.. D.. D.. Eu3 E.. B.. Bc. B..
+D.. D.. D.. Eu3 E.. Bt. Bt. B..
+D.. Dw2 E.. Eu3 B.. B.. B.. Bc.
+Dw2 Dw2 E.. B.. B.. B.. Bj1 B..
+Ct. E.. E.. B.. B.. Bj1 Bj1 Bc.
+C.. F.. Fd4 Fd4 B.. B.. Bt. B..
+C.. F.. F.. F.. B.. Bt. B.. B..
+person A Anna f glasses
+person B Ben m hat,glasses
+person C Carl m glasses
 person D Dan m hat,scarf
-person E Eva f hat
-person F Faye f hat,glasses
-person G Gus m hat,glasses
-victim V Vicky f hat
-clue A is row 3
-clue A is border
-clue B is col 3
-clue C dir F 0 -1
-clue C is not in B
-clue D dir A 1 0
-clue D is in B|F
-clue D others glasses 1
-clue E is line row y
-clue F is in C|D
-clue F is line row s
-clue G with A
-clue * count 1 on l
-clue * count 1 on p
-extra A is in E|F
-extra B notwith A
-extra B dir E 1 0
-extra C notwith E
-extra E offset F * 3
-extra E alonewith F
-extra F offset C * 1
-extra G dir D 0 -1
-extra G is in C|F
-solution A=1:3:8 B=1:8:3 C=1:6:1 D=1:4:7 E=1:5:5 F=1:1:2 G=1:2:6 V=1:7:4
+person E Eva f scarf
+person F Finn m hat,scarf
+person G Gina f hat,scarf
+victim V Vince m
+clue A is line col t
+clue B is in C
+clue C is in C|E
+clue D offset C * -3
+clue E dir G -1 1
+clue E only beside t
+clue F is in B|E
+clue G is col 7
+extra A is in B|E
+extra A notwith C
+extra B notwith D
+extra B is row 8
+extra C dir E -1 0
+extra C is beside u
+extra D others f 0
+extra D is areacorner
+extra E with F
+extra F with A
+extra F dir E 1 0
+extra G only on j
+extra G dir E 1 -1
+solution A=1:1:6 B=1:8:1 C=1:2:5 D=1:7:2 E=1:3:8 F=1:6:4 G=1:5:7 V=1:4:3
 ''',
   '''
 case hard-041
@@ -2292,118 +2282,117 @@ solution A=1:5:8 B=1:2:4 C=1:3:7 D=1:7:6 E=1:8:5 F=1:6:1 G=1:1:2 V=1:4:3
 case hard-042
 title The Mysterious Pencil
 setting school
-area A Yard
-area B Gym
-area C Canteen
-area D Library
-area E Hall
-area F Classroom
-kind v block volleyball net
-kind m sit mat
-kind l block long table
-kind p sit corner bench
+area A Library
+area B Yard
+area C Gym
+area D Classroom
+area E Canteen
+area F Hall
 kind o block bookcase
-kind d block desk
-kind a block clothes rack
-kind n sit bench
+kind g sit long sofa
+kind i block bin
+kind m sit mat
+kind k block blackboard
+kind c sit chair
+kind l block long table
+kind q block bookshelf
 grid School 8 8
-Dd. D.. D.. C.. A.. A.. A.. A..
-D.. D.. D.. C.. A.. A.. A.. Av1
-D.. D.. D.. C.. C.. A.. A.. Av1
-D.. Do4 Dd. C.. C.. Cl2 Cl2 Av1
-En. Do4 C.. C.. C.. Fd. F.. F..
-E.. En. C.. C.. C.. C.. Cp3 Cp3
-B.. Ea5 Ea5 E.. E.. E.. Cp3 C..
-B.. Bm. E.. E.. E.. E.. E.. E..
-person A Anna f
-person B Bea f glasses
-person C Carl m
-person D Dan m hat,scarf
-person E Eli m
-person F Finn m
-person G Gus m hat,scarf
-victim V Vlad m scarf
-clue A dir G 1 1
-clue B only beside l
-clue C offset D * 1
-clue C notwith F
-clue D is in B|E
-clue E is row 3
-clue F is line col d
-clue F is beside a
-clue G dir C -1 0
-clue G is col 7
-extra A notwith D
-extra A others m 0
-extra B notwith G
-extra B dir F -1 1
-extra C alone
-extra D notwith B
-extra D notwith G
-extra E with G
-extra E dir G 1 -1
-extra F offset B * -2
-extra G is in A
-solution A=1:5:8 B=1:4:5 C=1:2:2 D=1:7:1 E=1:3:6 F=1:8:3 G=1:1:7 V=1:6:4
+Dc. Dk3 D.. Cm. C.. D.. B.. B..
+D.. Dk3 D.. D.. D.. D.. B.. Bi.
+D.. D.. D.. D.. Dc. A.. Bi. B..
+D.. A.. A.. A.. A.. Ao1 Ao1 A..
+A.. A.. A.. F.. F.. Fq. E.. E..
+A.. A.. A.. F.. F.. E.. El4 E..
+A.. Ag2 Ag2 Ag2 E.. E.. El4 E..
+A.. A.. A.. A.. A.. E.. E.. E..
+person A Anna f hat
+person B Bea f glasses,scarf
+person C Cora f
+person D Dana f
+person E Eva f hat
+person F Faye f hat
+person G Gina f hat,glasses
+victim V Victor m
+clue A is in B
+clue A is line row c
+clue B is beside k
+clue C is col 8
+clue D is line row k
+clue D is col 3
+clue E is in C|E
+clue F is on g
+clue G is not on c
+extra A offset D -1 *
+extra B dir E -1 0
+extra B is in D
+extra C dir B 1 1
+extra C others hat 1
+extra D offset B * 1
+extra E others f 1
+extra E notwith D
+extra F dir D 0 1
+extra F notwith D
+extra G diag D
+extra G is border
+solution A=1:1:7 B=1:3:2 C=1:5:8 D=1:2:3 E=1:6:6 F=1:7:4 G=1:4:1 V=1:8:5
 ''',
   '''
 case hard-043
 title The Mysterious Tunnel
 setting train
-area A Sleeper
+area A Engine
 area B Dining Car
-area C Second Class
-area D Luggage Car
-area E Engine
-area F First Class
-kind b sit bed
-kind r sit rug
-kind w block wardrobe
-kind t block table
-kind n sit long bench
-kind c sit seat
-kind l block suitcase
+area C First Class
+area D Second Class
+area E Luggage Car
+area F Sleeper
 kind i block stove
+kind p block log pile
+kind t block table
 kind f sit sofa
+kind c sit seat
+kind n sit long bench
+kind k block trunk
+kind b sit bed
 grid Train 8 8
-Ei. B.. B.. Ff4 Ff4 F.. Ar. Aw2
-E.. E.. Bt. F.. F.. F.. Ar. Aw2
-E.. E.. C.. C.. C.. A.. A.. A..
-E.. C.. Cn3 Cn3 Cn3 C.. A.. A..
-D.. C.. C.. C.. Cc. A.. A.. A..
-D.. Dl. C.. C.. C.. A.. Ab1 A..
-Dl. D.. D.. C.. Cc. C.. Ab1 A..
-D.. D.. D.. C.. C.. C.. A.. A..
-person A Anna f hat
-person B Ben m
+E.. E.. E.. A.. A.. A.. A.. A..
+E.. Ek. E.. A.. A.. A.. A.. A..
+Ek. E.. C.. C.. C.. A.. A.. A..
+Cf2 Cf2 C.. C.. D.. Dn3 A.. Ap1
+D.. D.. D.. D.. D.. Dn3 Ai. Ap1
+D.. D.. D.. D.. D.. Dn3 A.. Ap1
+F.. Fb4 D.. Bt. Dc. D.. Bt. A..
+F.. Fb4 F.. B.. B.. B.. B.. B..
+person A Adam m
+person B Bea f hat,glasses
 person C Carl m
-person D Dan m glasses
-person E Eva f glasses
-person F Finn m hat,scarf
-person G Gina f scarf
-victim V Val m
-clue A alonewith B
-clue A offset G * 3
-clue B is line row n
-clue C is row 2
-clue C is not border
-clue D only on c
-clue E offset D * 1
-clue F is beside t
-clue G only beside n
-extra A only on b
-extra B dir C 1 1
-extra B is in A|C
-extra C is in E
-extra D offset A 1 *
-extra D alonewith E G
-extra E others scarf 1
-extra E is in B|C
-extra F dir A -1 0
-extra F notwith D
-extra G dir C 1 1
-extra G notwith F
-solution A=1:6:7 B=1:4:8 C=1:2:2 D=1:7:5 E=1:8:6 F=1:1:3 G=1:5:4 V=1:3:1
+person D Dan m
+person E Eva f
+person F Faye f hat
+person G Gina f
+victim V Victor m
+clue A dir E -1 1
+clue A is line col n
+clue B is in A|B
+clue C is col 1
+clue C only beside k
+clue D alonewith G
+clue E is beside n
+clue F is line row c
+clue F is not in A
+clue G is on f
+extra A is border
+extra B dir A 1 1
+extra B is line row b
+extra C dir E 0 -1
+extra D dir B 0 -1
+extra D others m 0
+extra E is in D|F
+extra E dir G 1 0
+extra F is line row b
+extra G dir B 0 -1
+extra G is in C
+solution A=1:1:6 B=1:8:8 C=1:2:1 D=1:3:4 E=1:5:5 F=1:7:3 G=1:4:2 V=1:6:7
 ''',
   '''
 case hard-044
@@ -2411,174 +2400,173 @@ title The Mysterious Spyglass
 setting ship
 area A Hold
 area B Cabin
-area C Galley
+area C Bridge
 area D Bow
-area E Deck
-area F Bridge
+area E Galley
+area F Deck
 kind l block barrel
-kind p block log pile
 kind b sit bed
-kind r sit rug
-kind e block corner counter
-kind k block crate
 kind c sit chair
+kind a sit lifeboat
+kind i block kitchen worktop
+kind k block crate
 grid Ship 8 8
-C.. A.. A.. A.. A.. Al. Al. A..
-C.. E.. A.. E.. A.. Ap1 Ap1 Ap1
-C.. E.. Ek. E.. A.. A.. A.. A..
-C.. C.. C.. E.. E.. Ek. F.. F..
-Ce4 Ce4 C.. B.. Bb2 F.. F.. Fc.
-Ce4 D.. Br. B.. Bb2 B.. B.. Br.
-C.. D.. D.. Dl. B.. B.. B.. B..
-D.. Dl. D.. B.. B.. B.. Bb3 Bb3
-person A Anna f
-person B Ben m hat,glasses
-person C Cora f scarf
-person D Dan m hat,glasses
-person E Eva f glasses
-person F Finn m
-person G Gina f scarf
+B.. B.. B.. C.. C.. A.. A.. A..
+Bb1 Bb1 C.. C.. C.. A.. A.. Al.
+B.. Fa4 C.. Cc. Cc. C.. C.. A..
+B.. Fa4 F.. Cc. C.. C.. A.. Al.
+F.. F.. Fc. Fk. F.. F.. F.. F..
+F.. F.. F.. E.. E.. E.. F.. F..
+Dl. D.. D.. D.. E.. Ei3 E.. E..
+D.. Da2 Da2 D.. D.. Ei3 E.. El.
+person A Anna f hat
+person B Bea f
+person C Carl m hat
+person D Dana f
+person E Eva f scarf
+person F Finn m hat,glasses
+person G Gina f
 victim V Vanda f
-clue A is row 7
-clue B offset E 2 *
-clue B only beside r
-clue C is not border
-clue D others m 0
-clue E is in B|F
-clue F dir G -1 1
-clue F offset D * 1
-clue G only beside e
-extra A notwith D
-extra A is in D
-extra B is line col l
-extra C is beside p
-extra C dir A 0 1
-extra D others f 0
-extra D is not border
-extra E others m 0
-extra E dir C 1 1
-extra F is line row l
-extra G dir F 1 -1
-extra G others f 0
-solution A=1:7:2 B=1:6:7 C=1:3:6 D=1:2:4 E=1:4:8 F=1:1:5 G=1:5:3 V=1:8:1
+clue A is line row k
+clue B is in B|F
+clue B only on a
+clue C dir D 0 -1
+clue C is in B|E
+clue C alonewith D
+clue D is not beside l
+clue E is beside b
+clue F is not in F
+clue G is line col k
+clue G is areacorner
+clue G is not on c
+extra A is in C|F
+extra A dir B 1 0
+extra B dir C 0 -1
+extra D alonewith C
+extra D dir B 0 1
+extra E offset B * -1
+extra E is col 1
+extra F dir C 1 -1
+extra F notwith E
+solution A=1:5:8 B=1:4:2 C=1:6:6 D=1:7:7 E=1:3:1 F=1:8:5 G=1:1:4 V=1:2:3
 ''',
   '''
 case hard-045
 title The Mysterious Guy Rope
 setting camp
-area A Lake
-area B Tents
-area C Fire Ring
-area D Kitchen
-area E Field
-area F Woods
-kind h sit raft
-kind x sit swim ring
-kind n sit tent
-kind m sit fallen tree
-kind f block campfire
-kind g block corner counter
-kind t block table
+area A Field
+area B Fire Ring
+area C Lake
+area D Woods
+area E Kitchen
+area F Tents
 kind c sit chair
-kind y block pine tree
+kind f block campfire
+kind p sit picnic blanket
+kind b sit canoe
+kind h sit raft
+kind e block tree
+kind r block kitchen worktop
+kind n sit tent
 grid Camp 8 8
-A.. A.. Ah1 Ah1 Ax. B.. B.. B..
-A.. A.. A.. A.. Fy. F.. Bn. B..
-A.. A.. A.. C.. F.. F.. B.. Bm2
-Dt. C.. C.. Cf. F.. Fy. B.. Bm2
-D.. D.. D.. C.. F.. Fy. B.. Bm2
-D.. D.. D.. C.. F.. E.. E.. Ec.
-Dt. D.. Dg3 Dg3 D.. E.. E.. E..
-D.. D.. D.. Dg3 D.. E.. Ec. E..
+F.. Fn. Fn. F.. F.. Fn. B.. B..
+F.. F.. F.. B.. B.. Bp1 Bp1 B..
+F.. F.. F.. B.. Bf. E.. E.. De.
+F.. F.. F.. E.. E.. E.. D.. D..
+F.. C.. F.. E.. E.. E.. D.. De.
+F.. C.. Ch3 Er4 Er4 E.. Ac. A..
+Fn. C.. Ch3 C.. C.. C.. A.. A..
+C.. C.. C.. Cb2 Cb2 C.. A.. A..
 person A Anna f
-person B Bea f
+person B Bea f hat
 person C Carl m
 person D Dan m
-person E Eli m
-person F Finn m hat,glasses
-person G Gina f hat,scarf
-victim V Vlad m
-clue A dir G 1 1
-clue B dir G 1 -1
-clue B others m 0
-clue C offset B * 1
-clue C is beside t
-clue D alonewith F
-clue E with A
-clue E is corner
-clue F is line row c
-clue G is in C|F
-extra A notwith D
-extra A is in B|E
-extra B alone
-extra C is in D
-extra D dir G 0 -1
-extra D is beside f
-extra E others any 1
-extra F is line col g
-extra F alonewith D
-extra G dir A -1 0
-extra G only beside y
-solution A=1:5:7 B=1:3:1 C=1:7:2 D=1:4:3 E=1:1:8 F=1:6:4 G=1:2:6 V=1:8:5
+person E Eva f scarf
+person F Faye f hat
+person G Gus m scarf
+victim V Vera f hat,glasses
+clue A with G
+clue B is in D
+clue C is on p
+clue D dir G 1 1
+clue E dir D -1 0
+clue E only on h
+clue F is line row h
+clue F others m 1
+clue F is line col p
+clue G dir A 1 -1
+clue * count 0 on n
+extra A dir D -1 0
+extra A is in E|F
+extra B is in C|D
+extra B offset E -2 *
+extra C dir G 0 1
+extra C is in B|E
+extra D others any 2
+extra D is line row b
+extra E is in C
+extra G notwith C
+extra G notwith F
+solution A=1:1:5 B=1:4:8 C=1:2:7 D=1:8:2 E=1:6:3 F=1:7:6 G=1:5:1 V=1:3:4
 ''',
   '''
 case hard-046
 title The Mysterious Wake-Up Call
 setting hotel
 area A Kitchen
-area B Suite
-area C Pool
-area D Lobby
-area E Garden
-area F Attic
-area G Bar
-kind k block counter
-kind b sit bed
-kind v sit diving board
+area B Pool
+area C Bar
+area D Suite
+area E Attic
+area F Lobby
+area G Garden
+kind 0 block kitchen worktop
+kind u sit swim ring
 kind z block beach ball
-kind o sit sofa
-kind e block tree
-kind d block desk
+kind k block counter
 kind c sit chair
+kind b sit bed
+kind d block desk
+kind h block hedge
 grid Hotel 8 8
-B.. B.. B.. F.. F.. F.. F.. F..
-B.. B.. B.. Bb2 F.. Fb5 Fb5 Fd.
-E.. C.. C.. Bb2 F.. F.. G.. G..
-E.. C.. Cz. C.. C.. G.. G.. G..
-E.. C.. Cz. C.. C.. G.. G.. G..
-Ee. Cv3 D.. D.. C.. G.. Gc. G..
-Cz. Cv3 A.. D.. D.. D.. Gk6 G..
-A.. A.. Ak1 Ak1 Do4 Do4 Gk6 G..
-person A Anna f hat,scarf
-person B Bea f
-person C Cora f hat,scarf
-person D Dan m glasses,scarf
+Gh7 G.. G.. E.. C.. A.. A.. A01
+Gh7 E.. E.. E.. C.. A.. A.. A01
+E.. Eb5 Eb5 B.. C.. C.. C.. C..
+E.. Eb6 Fd. Bu. C.. C.. Cc. D..
+E.. Eb6 F.. B.. C.. D.. D.. Db4
+E.. E.. B.. Bz. C.. C.. C.. Db4
+B.. B.. B.. B.. C.. C.. C.. C..
+B.. B.. Bu. Bu. Ck2 Ck2 Ck3 Ck3
+person A Adam m scarf
+person B Ben m glasses
+person C Carl m hat,glasses,scarf
+person D Dan m
 person E Eva f hat
-person F Faye f
-person G Gina f glasses,scarf
-victim V Vicky f hat
-clue A only beside k
-clue B is in F
-clue B only on b
-clue C is not beside e
-clue D with F
-clue E is col 6
-clue E is on o
-clue F others f 0
-clue F is line row b
-clue G is line col v
-extra A is in E|G
-extra A offset C 3 *
-extra B only beside d
-extra C dir A 0 -1
-extra C is in D|E
-extra D dir B 1 -1
-extra D is in C|E
-extra E dir D 1 0
-extra F offset G * 1
-extra G dir D 0 -1
-extra G notwith E
-solution A=1:7:8 B=1:2:7 C=1:4:1 D=1:5:5 E=1:8:6 F=1:3:3 G=1:1:2 V=1:6:4
+person F Faye f hat,glasses
+person G Gina f
+victim V Vera f
+clue A others m 0
+clue A is in C|D
+clue B others glasses 1
+clue B only beside k
+clue B is col 6
+clue C dir G -1 -1
+clue D is line row b
+clue E dir D -1 0
+clue E is col 1
+clue F is on u
+clue G is row 6
+clue G is in D
+extra A dir D 0 1
+extra C is in C|E
+extra C notwith G
+extra D dir F -1 1
+extra D others hat 1
+extra E notwith B
+extra F others f 0
+extra F notwith C
+extra G notwith C
+solution A=1:5:7 B=1:7:6 C=1:1:5 D=1:4:4 E=1:3:1 F=1:8:3 G=1:6:8 V=1:2:2
 ''',
   '''
 case hard-047
@@ -2650,298 +2638,281 @@ area E Garden
 area F Cafe
 kind o block skeleton
 kind d block display case
-kind s block shelf
 kind u block statue
+kind p block plant
 kind i block rose bush
-kind n sit bench
-kind g block long table
-kind r block corner counter
+kind k block counter
 kind c sit chair
 grid Museum 8 8
-C.. C.. C.. Cd3 E.. E.. Ei. A..
-Bs. C.. C.. Cd3 E.. E.. Ad1 A..
+C.. C.. C.. C.. E.. E.. E.. A..
+B.. C.. C.. C.. E.. E.. Ad1 A..
 B.. C.. C.. E.. Ei. Ei. Ad1 A..
-B.. Cd2 Cd2 En. E.. E.. A.. A..
-Bs. F.. F.. F.. E.. F.. A.. A..
-B.. F.. F.. F.. F.. F.. Ao. A..
-B.. F.. Fc. F.. F.. Fr5 A.. A..
-B.. B.. Fg4 Fg4 Fr5 Fr5 D.. Du.
-person A Adam m scarf
-person B Ben m glasses
-person C Cora f hat
-person D Dana f hat
-person E Eva f
-person F Faye f hat
-person G Gus m
-victim V Vicky f hat,scarf
-clue A is in A|B
-clue A is line row d
-clue B dir D 0 -1
-clue C only beside r
-clue C others f 0
-clue D is row 8
-clue E is beside n
-clue F is in E|F
-clue G dir B -1 0
-clue G is not beside d
-clue * group m border
-extra A offset D * 1
-extra B notwith A
-extra B is in A|B
-extra C dir E 1 1
-extra D dir B 0 1
-extra D notwith G
-extra E offset F * -1
-extra E only beside i
-extra F dir C -1 0
-extra F is line row s
-extra G is line row d
-solution A=1:4:8 B=1:7:1 C=1:6:6 D=1:8:7 E=1:3:4 F=1:5:5 G=1:1:2 V=1:2:3
+B.. Cu. C.. Ei. E.. E.. A.. A..
+Bd2 F.. F.. F.. E.. F.. A.. A..
+Bd2 F.. F.. Fk4 F.. F.. Ao. A..
+B.. F.. F.. Fk4 F.. F.. A.. A..
+B.. B.. Fc. F.. Fk3 Fk3 Dp. D..
+person A Anna f glasses
+person B Bea f hat,scarf
+person C Cora f scarf
+person D Dan m
+person E Eli m
+person F Finn m scarf
+person G Gus m hat
+victim V Victor m glasses
+clue A dir G 1 0
+clue A is in E|F
+clue B is beside i
+clue C is row 3
+clue D alonewith C
+clue E is line col o
+clue F is beside i x2
+clue G only beside k
+extra A with G
+extra B is line row d
+extra B offset F * 1
+extra C offset G * -2
+extra C notwith B
+extra D is in A|C
+extra D dir B -1 -1
+extra E notwith B
+extra E dir B 1 1
+extra F dir B 1 -1
+extra F is row 4
+extra G dir B 1 -1
+extra G is in B|F
+solution A=1:8:3 B=1:2:6 C=1:3:2 D=1:1:1 E=1:7:7 F=1:4:5 G=1:5:4 V=1:6:8
 ''',
   '''
 case hard-049
 title The Lost Photograph
 setting home
-area A Hall
-area B Garage
-area C Living Room
-area D Bedroom
-area E Bathroom
-area F Kitchen
+area A Kitchen
+area B Bathroom
+area C Bedroom
+area D Hall
+area E Garage
+area F Living Room
 area G Garden
-kind w block wardrobe
-kind p block plant
-kind a sit car
-kind d sit sofa
-kind b sit bed
-kind c sit chair
-kind z block bathtub
 kind n block corner counter
-kind s block shelf
-kind 4 block apple tree
+kind z block bathtub
+kind b sit bed
+kind w block wardrobe
+kind u sit long rug
+kind a sit car
+kind 6 block bin
+kind f sit corner sofa
+kind e block tree
 grid Home 8 8
-A.. A.. A.. D.. D.. F.. Fn6 F..
-Ap. A.. A.. D.. D.. F.. Fn6 Fn6
-A.. Aw1 A.. D.. D.. Db4 F.. F..
-Ap. Aw1 A.. D.. D.. Db4 F.. F..
-G.. G4. G.. D.. D.. Dc. Dc. F..
-G.. G.. E.. Dc. E.. E.. E.. Fs.
-G.. G.. E.. Ez5 Ez5 Ba2 C.. C..
-G.. G4. B.. B.. B.. Ba2 Cd3 Cd3
-open Home 1 3 E door
-open Home 5 7 N door
-open Home 5 4 W door
-open Home 6 7 E door
-open Home 8 5 N door
-open Home 7 7 N door
-open Home 7 8 N door
-open Home 8 3 W door
-person A Adam m glasses
-person B Bea f hat,scarf
+G.. G.. G.. F.. Bz2 Bz2 An1 An1
+Ge. G.. F.. F.. B.. B.. A.. An1
+F.. Ff7 F.. F.. B.. B.. A.. A..
+D.. Ff7 Ff7 F.. Cb3 A.. A.. A..
+D.. Du5 Du5 Du5 Cb3 C.. C.. C..
+D.. D.. E6. D.. C.. C.. C.. C..
+E.. E.. Ea6 Ea6 C.. C.. Cw4 Cw4
+E.. E.. E.. E.. E.. C.. C.. C..
+person A Anna f
+person B Bea f hat
 person C Carl m
-person D Dana f glasses
-person E Eva f
-person F Faye f hat,glasses,scarf
-person G Gus m hat
-victim V Vince m scarf
-clue A is in C
-clue B is front door
-clue C is in F|G
-clue D only on a
-clue E is not in D
-clue E is line row w
-clue F is line row 4
-clue F is front door
-clue G is row 1
-clue G is beside p
-clue * count 1 on d
-extra A diag G
-extra A notwith G
-extra B is line col c
-extra B offset D * 1
-extra C dir E 1 0
-extra C is in B|G
-extra D is in B|C
-extra D offset E * 3
-extra E dir G 1 1
-extra F dir D 0 -1
-extra G is in A|F
-solution A=1:8:8 B=1:4:7 C=1:6:2 D=1:7:6 E=1:3:3 F=1:5:4 G=1:1:1 V=1:2:5
+person D Dana f hat,scarf
+person E Eva f hat,scarf
+person F Finn m hat
+person G Gus m
+victim V Vanda f hat,scarf
+clue A is in B
+clue B is line row n
+clue C is not on a
+clue D is beside e
+clue E offset F * -3
+clue E is col 2
+clue F offset E 2 *
+clue F others m 1
+clue G is line col u
+clue G is line row b
+extra A diag B
+extra A is in B|C
+extra B dir E -1 0
+extra B is line col w
+extra C dir B 1 0
+extra C is in C|E
+extra D offset A -2 *
+extra D is in B|G
+extra E is in D|F
+extra F is not border
+extra G is in D|F
+solution A=1:3:6 B=1:2:7 C=1:8:8 D=1:1:1 E=1:5:2 F=1:7:5 G=1:4:3 V=1:6:4
 ''',
   '''
 case hard-050
 title The Lost Postcard
 setting beach
-area A Rocks
-area B Sea
-area C Cafe
-area D Sand
-area E Dunes
-area F Pier
-kind k block rock
-kind e sit raft
-kind j block beach ball
+area A Cafe
+area B Dunes
+area C Sand
+area D Pier
+area E Rocks
+area F Sea
 kind t block table
-kind w sit towel
 kind y block dune
+kind u block umbrella
 kind f block fence
 kind h sit corner bench
+kind x block big rock
+kind m sit air mattress
 grid Beach 8 8
-E.. Ey. E.. F.. F.. Fh3 C.. C..
-Ef2 E.. E.. F.. F.. Fh3 Fh3 C..
-Ef2 E.. E.. F.. F.. F.. Ct. C..
-Ef2 E.. B.. C.. Ct. C.. C.. C..
-E.. E.. B.. Bj. Ct. C.. C.. C..
-A.. Ak. B.. B.. B.. D.. Dw. D..
-A.. A.. Ak. B.. B.. B.. B.. D..
-A.. A.. B.. B.. B.. Be1 Be1 B..
-person A Adam m scarf
-person B Ben m hat,scarf
-person C Cora f
-person D Dan m
-person E Eva f
-person F Finn m scarf
-person G Gus m glasses,scarf
-victim V Vince m
-clue A is not beside k
-clue A is line col f
-clue B dir E 1 0
-clue B alonewith E
-clue C is col 7
-clue C offset E * 1
-clue D others scarf 1
-clue D is areacorner
-clue E only beside t
-clue F is beside y
-clue G is line col t
-clue * count 1 on h
-extra A dir E 1 0
-extra B is in C|E
-extra C is in B|F
-extra D is in A|F
-extra E dir C 1 0
-extra E is beside t
-extra F is in E
-extra F notwith D
-extra G dir C 1 0
-extra G is in B|C
-solution A=1:7:1 B=1:5:8 C=1:2:7 D=1:8:2 E=1:4:6 F=1:1:3 G=1:6:5 V=1:3:4
+F.. F.. Fm4 E.. E.. Ex3 D.. D..
+F.. F.. Fm4 E.. E.. Ex3 D.. D..
+C.. C.. F.. E.. D.. D.. D.. D..
+C.. C.. F.. F.. D.. D.. Df1 Df1
+C.. Cu. C.. Cu. D.. Dh2 D.. Df1
+At. C.. D.. D.. Dh2 Dh2 D.. D..
+At. A.. A.. Dt. D.. D.. D.. Dt.
+A.. A.. A.. B.. By. B.. B.. D..
+person A Anna f hat,glasses
+person B Ben m hat
+person C Cora f hat,glasses
+person D Dana f hat
+person E Eva f hat
+person F Faye f glasses
+person G Gus m
+victim V Vlad m hat,glasses,scarf
+clue A is line col m
+clue B is not in D
+clue C is corner
+clue D is in C|D
+clue D others m 0
+clue E is beside t
+clue F offset B 2 *
+clue F is on h
+clue G is beside t
+clue G only beside f
+extra A others m 0
+extra A offset D * 1
+extra B dir C 0 1
+extra B notwith E
+extra C notwith A
+extra C is in D|F
+extra D is beside u
+extra E dir F 1 1
+extra E others glasses 1
+extra F with E
+extra G dir E -1 1
+solution A=1:8:3 B=1:3:4 C=1:1:1 D=1:4:2 E=1:7:7 F=1:5:6 G=1:6:8 V=1:2:5
 ''',
   '''
 case hard-051
 title The Lost Axe
 setting forest
-area A Lake
-area B Clearing
-area C Cave
-area D Cabin
-area E Pines
-area F Path
-kind k block rock
-kind u block bush
-kind t block table
+area A Pines
+area B Lake
+area C Cabin
+area D Path
+area E Clearing
+area F Cave
 kind e block pine tree
-kind l sit log
+kind q block duck
+kind w block wardrobe
+kind u block bush
+kind k block rock
+kind v block big rock
 grid East_Woods 4 4
-C.. C.. C.. B..
-Ck. Bu. B.. B..
-B.. Bu. B.. A..
-A.. A.. A.. Ak.
+A.. Ae. A.. B..
+Ae. A.. A.. Bq.
+A.. Cw1 Cw1 C..
+A.. C.. C.. C..
 grid West_Woods 4 4
-D.. D.. D.. Fl.
-D.. Dt. F.. F..
-Ee. E.. F.. E..
-E.. Ee. E.. E..
-open East_Woods 2 2 N door
-open West_Woods 2 2 E door
-open West_Woods 2 2 S door
-person A Adam m
-person B Ben m
+E.. F.. F.. F..
+E.. Fv2 Fv2 F..
+E.. Ek. E.. Du.
+E.. Ek. D.. D..
+person A Anna f
+person B Bea f
 person C Cora f
 person D Dana f
-person E Eva f
+person E Eli m
 person F Faye f
 person G Gina f
-victim V Victor m
-clue A dir B 0 -1
-clue B dir C 0 1
-clue C is not beside k
-clue D is front door
-clue E is in D
-clue F dir E -1 0
-clue F samepos A
-clue G others m 1
-extra A is in C
-extra A is in C|E
-extra B is in B|D
-extra B notwith A
+victim V Viola f
+clue A others f 1
+clue B is row 1
+clue C offset D 3 *
+clue D alone
+clue E dir B 1 0
+clue E is col 1
+clue F is beside u
+clue G is line col w
+clue G is areacorner
+extra A is beside e
+extra A samegrid C
+extra B samegrid F
+extra B offset F * -2
+extra C only beside w
 extra C notwith B
-extra C samegrid B
-extra D notwith A
-extra D offset E 1 *
-extra E dir F 1 0
-extra E is beside t
-extra F others f 1
-extra G is in B|C
-extra G diag A
-solution A=1:1:3 B=1:2:4 C=1:4:2 D=2:3:2 E=2:2:1 F=2:1:3 G=1:3:1 V=2:4:4
+extra D is in A|B
+extra D notwith E
+extra E is in A|E
+extra F dir B 1 1
+extra F is in A|D
+extra G is in A|C
+solution A=1:3:1 B=2:1:2 C=1:4:2 D=1:1:4 E=2:2:1 F=2:4:4 G=1:2:3 V=2:3:3
 ''',
   '''
 case hard-052
 title The Lost Pavement
 setting city
 area A Park
-area B Square
-area C Shop
-area D Cafe
-area E Bank
-area F Street
+area B Street
+area C Cafe
+area D Square
+area E Shop
+area F Bank
 kind e block tree
-kind m block lamp
-kind d block clothes rack
+kind a sit car
+kind o block long table
+kind i block bin
+kind s block shelf
 kind t block table
-kind c sit chair
 grid Old_Town 4 4
-C.. Cd1 Cd1 B..
-C.. C.. C.. B..
-B.. B.. B.. Bm.
-Ae. A.. B.. Bm.
+A.. B.. B.. B..
+A.. Ba1 Ba1 B..
+Ae. C.. C.. C..
+A.. Co2 Co2 C..
 grid New_Town 4 4
-D.. D.. E.. Ec.
-D.. D.. E.. E..
-Dt. Dt. F.. Fm.
-D.. Dt. F.. F..
-open New_Town 1 1 N window
-person A Anna f
-person B Bea f
-person C Cora f
-person D Dan m
-person E Eva f
-person F Finn m
-person G Gina f
-victim V Victor m
-clue A is col 4
-clue B dir C 1 0
-clue C is front window
-clue D is in A|F
-clue D dir A -1 -1
-clue E is in C
-clue E is line col d
-clue F offset G -1 *
-clue G is line row m
-extra A dir D 1 1
-extra A notwith G
-extra B is beside t
-extra B is line col t
-extra C dir A -1 0
-extra C is corner
-extra D is grid New_Town
-extra E is beside d
-extra F is in B|D
-extra F is in B|F
-extra G is in A|E
-extra G alone
-solution A=2:4:4 B=2:2:2 C=2:1:1 D=2:3:3 E=1:2:3 F=1:3:1 G=1:4:2 V=1:1:4
+E.. D.. D.. Di.
+E.. Es. D.. D..
+F.. F.. D.. D..
+F.. Ft. F.. Di.
+person A Adam m
+person B Ben m
+person C Carl m
+person D Dana f
+person E Eli m
+person F Faye f
+person G Gus m
+victim V Vince m
+clue A dir F 1 1
+clue A is areacorner
+clue B is beside i
+clue C is line row o
+clue D dir B 0 1
+clue E others f 0
+clue E is on a
+clue F notwith C
+clue G is row 4
+extra A is in C|F
+extra B notwith F
+extra B samegrid D
+extra C is grid Old_Town
+extra C samegrid A
+extra D is in D|E
+extra D others m 1
+extra E notwith F
+extra F dir E 0 -1
+extra F is in A|D
+extra G notwith C
+extra G is areacorner
+solution A=1:3:2 B=2:1:3 C=1:4:4 D=2:2:4 E=1:2:3 F=1:1:1 G=2:4:1 V=2:3:2
 ''',
   '''
 case hard-053
@@ -3004,171 +2975,173 @@ solution A=2:4:1 B=1:3:4 C=2:3:4 D=2:1:2 E=1:1:2 F=1:4:3 G=1:2:1 V=2:2:3
 case hard-054
 title The Lost Register
 setting school
-area A Gym
+area A Canteen
 area B Classroom
-area C Hall
-area D Canteen
-area E Library
-area F Yard
+area C Yard
+area D Gym
+area E Hall
+area F Library
+kind l block long table
+kind d block desk
+kind e block tree
 kind m sit mat
-kind k block blackboard
-kind i block bin
-kind t block table
+kind p sit corner bench
 kind o block bookcase
 grid Ground_Floor 4 4
-A.. Am. B.. B..
-A.. Ci. B.. B..
-C.. C.. Bk1 Bk1
-Ci. C.. B.. B..
+Al1 Al1 A.. A..
+C.. A.. Bd. B..
+C.. C.. B.. Bd.
+Ce. B.. B.. B..
 grid First_Floor 4 4
-E.. E.. E.. E..
-F.. Eo2 Eo2 D..
-Fi. D.. Dt. D..
-F.. D.. Dt. D..
-person A Anna f
-person B Ben m
-person C Carl m
+Fo3 Dm. D.. D..
+Fo3 D.. Ep2 Ep2
+F.. E.. Ep2 E..
+F.. E.. E.. E..
+person A Adam m
+person B Bea f
+person C Cora f
 person D Dana f
-person E Eli m
+person E Eva f
 person F Faye f
 person G Gus m
-victim V Vlad m
-clue A samepos D
-clue B offset G 2 *
-clue C notwith B
-clue D dir B -1 0
-clue D is in B
-clue E offset G * 2
-clue F only beside o
-clue G is not beside i
-extra A offset F * 1
-extra A is in D
-extra B is beside i
-extra B is in C|D
-extra C is in C|F
-extra C others f 0
-extra D with E
-extra E notwith F
-extra E samegrid G
-extra F dir A -1 -1
-extra F is line col t
-extra G is in A
-extra G dir D 0 -1
-solution A=2:2:4 B=1:3:2 C=2:4:1 D=1:2:4 E=1:4:3 F=2:1:3 G=1:1:1 V=2:3:2
+victim V Val m
+clue A diag G
+clue A offset B -3 *
+clue B is in A|E
+clue C is in C|E
+clue D samegrid A
+clue E offset C * 3
+clue E samepos D
+clue F is not on m
+clue G is in C|F
+extra A is in A|D
+extra B diag G
+extra B is in B|E
+extra C is in C|D
+extra C samepos G
+extra D notwith C
+extra D notwith E
+extra E is in A|B
+extra F is beside l
+extra F others m 0
+extra G offset A 2 *
+extra G notwith A
+solution A=2:1:3 B=2:4:2 C=1:3:1 D=2:2:4 E=1:2:4 F=1:1:3 G=2:3:1 V=1:4:2
 ''',
   '''
 case hard-055
 title The Lost Berth
 setting train
-area A Engine
-area B Dining Car
-area C Second Class
-area D Luggage Car
-area E First Class
-area F Sleeper
-kind i block stove
-kind g block long table
-kind c sit seat
-kind k block trunk
+area A Sleeper
+area B Engine
+area C First Class
+area D Dining Car
+area E Luggage Car
+area F Second Class
 kind b sit bed
+kind i block stove
+kind c sit seat
+kind g block long table
 kind l block suitcase
 grid Front_Cars 4 4
-B.. B.. B.. C..
-B.. Bg1 Bg1 C..
-A.. C.. C.. C..
-Ai. Cc. Cc. C..
+C.. C.. Cc. C..
+C.. C.. Bi. B..
+A.. A.. A.. A..
+A.. A.. Ab1 Ab1
 grid Rear_Cars 4 4
-Fl. F.. F.. F..
-F.. F.. Fb2 Fb2
-D.. E.. E.. Ec.
-D.. D.. Dk. E..
-person A Adam m
-person B Bea f
-person C Carl m
-person D Dan m
+Fc. F.. F.. Fc.
+F.. F.. El. E..
+Dg2 D.. E.. E..
+Dg2 D.. E.. E..
+person A Anna f
+person B Ben m
+person C Cora f
+person D Dana f
 person E Eli m
 person F Faye f
 person G Gus m
-victim V Victor m
-clue A dir E -1 0
+victim V Vanda f
+clue A is in E
 clue A is corner
-clue B dir D -1 -1
-clue B is line col i
-clue C is in B|D
-clue C is areacorner
-clue D notwith B
-clue E is corner
-clue F is line col k
-clue G is not on c
-clue G is row 4
-extra A is in A|F
-extra B is beside g
-extra C is col 3
-extra D is not border
-extra D others m 1
-extra E offset F 1 *
-extra E is line col l
-extra F offset E * 2
-extra F notwith A
-extra G is beside c
-solution A=2:1:4 B=1:2:1 C=1:1:3 D=1:3:2 E=2:4:1 F=2:3:3 G=1:4:4 V=2:2:2
+clue B offset C * 1
+clue C is row 1
+clue D samepos B
+clue E is not in B
+clue E is not in F
+clue F offset D -1 *
+clue F is line col g
+clue G others m 1
+clue G notwith E
+extra A with D
+extra B notwith E
+extra B only beside b
+extra C dir E -1 1
+extra C alonewith E
+extra D dir A 0 -1
+extra D samegrid F
+extra E offset C * -1
+extra F is grid Rear_Cars
+extra G offset C * 2
+solution A=2:4:4 B=1:3:3 C=1:1:2 D=2:3:3 E=1:2:1 F=2:2:1 G=1:4:4 V=2:1:2
 ''',
   '''
 case hard-056
 title The Lost Sail
 setting ship
-area A Deck
+area A Galley
 area B Hold
-area C Bow
-area D Bridge
-area E Galley
+area C Deck
+area D Bow
+area E Bridge
 area F Cabin
-kind k block crate
+kind i block kitchen worktop
 kind l block barrel
 kind t block table
-kind u block counter
 kind b sit bed
-kind r sit rug
 grid Upper_Deck 4 4
-Ak. A.. B.. B..
-Ak. Cl. C.. Bl.
-A.. A.. C.. B..
-A.. A.. C.. B..
+C.. C.. B.. Bl.
+Cl. C.. B.. B..
+Ai1 Ai1 A.. A..
+A.. A.. A.. A..
 grid Lower_Deck 4 4
-E.. E.. E.. Eu1
-F.. F.. F.. Eu1
-F.. Fb2 Fr. D..
-F.. Fb2 Dt. D..
+E.. E.. E.. D..
+E.. F.. Et. D..
+F.. F.. Fb2 Dl.
+F.. F.. Fb2 D..
+open Upper_Deck 1 3 W door
+open Upper_Deck 3 3 N door
+open Lower_Deck 1 2 S door
+open Lower_Deck 3 4 W door
 person A Anna f
 person B Bea f
-person C Cora f
-person D Dan m
+person C Carl m
+person D Dana f
 person E Eli m
-person F Finn m
+person F Faye f
 person G Gina f
-victim V Vera f
-clue A dir B -1 0
-clue A dir C 1 0
-clue B is beside k
-clue C notwith D
-clue D is beside r
-clue E is not beside r
-clue E is in A|F
-clue F samegrid G
-clue G dir E 0 -1
-extra A is beside l
-extra B offset A 1 *
-extra B is border
-extra C dir A -1 1
-extra C is line row k
-extra D is line col t
-extra D diag F
-extra E notwith C
-extra F others f 0
-extra F dir G 1 0
-extra G others m 0
-extra G samegrid F
-solution A=1:2:3 B=1:3:1 C=1:1:4 D=2:2:3 E=2:4:2 F=2:3:4 G=2:1:1 V=1:4:2
+victim V Vince m
+clue A is in D|F
+clue B is in A|F
+clue B is corner
+clue C is not in C
+clue D offset F 1 *
+clue D is front door
+clue E offset A * -2
+clue E is line row t
+clue F is beside l
+clue G dir F 0 1
+clue G is row 3
+extra A is in B|D
+extra A is corner
+extra B notwith A
+extra C dir A 1 0
+extra C is front door
+extra D notwith A
+extra E is in F
+extra F alone
+extra F is in C|E
+extra G is in A
+solution A=2:1:4 B=2:4:1 C=2:3:3 D=1:2:3 E=2:2:2 F=1:1:1 G=1:3:4 V=1:4:2
 ''',
   '''
 case hard-057
@@ -3183,7 +3156,7 @@ area F Woods
 kind f block campfire
 kind p sit picnic blanket
 kind b sit canoe
-kind r block counter
+kind r block kitchen worktop
 kind n sit tent
 kind y block pine tree
 grid Lakeside 4 4
@@ -3231,57 +3204,58 @@ solution A=2:1:2 B=1:3:4 C=2:4:1 D=2:3:3 E=1:1:3 F=1:4:2 G=1:2:1 V=2:2:4
 case hard-058
 title The Lost Pillow
 setting hotel
-area A Lobby
-area B Bar
-area C Pool
-area D Suite
-area E Kitchen
-area F Garden
+area A Kitchen
+area B Pool
+area C Garden
+area D Lobby
+area E Suite
+area F Bar
+kind 0 block kitchen worktop
+kind s sit air mattress
+kind h block hedge
 kind d block desk
-kind k block counter
-kind u sit swim ring
 kind b sit bed
-kind p block plant
+kind k block counter
 grid Ground_Floor 4 4
-Ad. A.. A.. A..
-A.. A.. B.. Ad.
-C.. Bk1 B.. B..
-Cu. Bk1 B.. B..
+A.. A.. A.. A..
+A01 A01 Ch3 C..
+Bs2 Bs2 Ch3 C..
+B.. B.. C.. C..
 grid First_Floor 4 4
-Ek3 E.. E.. Db2
-Ek3 D.. D.. Db2
-D.. D.. F.. F..
-D.. D.. F.. Fp.
-person A Adam m
+Dd. D.. F.. F..
+Dd. D.. D.. Fk5
+Eb4 Eb4 E.. Fk5
+E.. E.. E.. E..
+person A Anna f
 person B Ben m
 person C Cora f
-person D Dana f
-person E Eli m
-person F Faye f
+person D Dan m
+person E Eva f
+person F Finn m
 person G Gus m
 victim V Vince m
 clue A only beside d
-clue B others f 0
-clue C is not on b
-clue D offset C -3 *
-clue D is beside k
-clue E is in C|E
-clue E dir F -1 -1
-clue F notwith A
-clue G is line col b
-extra A dir F -1 0
-extra A is grid Ground_Floor
-extra B others m 1
-extra B offset E * 1
-extra C is in D|F
-extra C is in C|D
-extra D samegrid C
-extra E is line col d
-extra F notwith E
-extra F others f 0
-extra G is in E|F
-extra G dir D 1 0
-solution A=1:1:4 B=1:2:2 C=2:4:1 D=2:1:2 E=1:3:1 F=1:4:3 G=2:3:4 V=2:2:3
+clue B is in C|F
+clue C only on b
+clue D offset B 2 *
+clue D is col 2
+clue E others f 0
+clue F is in C|E
+clue G with A
+extra A diag G
+extra A is in D
+extra B notwith C
+extra B is in C|D
+extra C offset F * -3
+extra C is line row k
+extra D is in A|B
+extra E is in A|D
+extra E notwith B
+extra F is in D|E
+extra F others any 1
+extra G dir C 0 1
+extra G is in B|D
+solution A=2:1:2 B=1:2:4 C=2:3:1 D=1:4:2 E=1:1:3 F=2:4:4 G=2:2:3 V=1:3:1
 ''',
   '''
 case hard-059
@@ -3343,285 +3317,289 @@ solution A=2:2:1 B=2:4:2 C=1:1:4 D=2:1:3 E=2:3:4 F=1:4:3 G=1:2:2 V=1:3:1
 case hard-060
 title The Lost Mask
 setting museum
-area A Hall
-area B Cafe
-area C Garden
-area D Gallery
-area E Dino Room
-area F Gift Shop
-kind u block statue
-kind k block counter
+area A Garden
+area B Gift Shop
+area C Cafe
+area D Dino Room
+area E Gallery
+area F Hall
 kind p block plant
-kind o block skeleton
 kind d block display case
+kind g block long table
+kind o block skeleton
+kind v block vase
+kind u block statue
 grid Ground_Floor 4 4
-C.. Cp. C.. C..
-Au. A.. C.. C..
-A.. B.. Bk1 B..
-B.. B.. Bk1 B..
+C.. B.. B.. Bd1
+C.. B.. B.. Bd1
+C.. Cg2 Cg2 B..
+C.. C.. Ap. A..
 grid First_Floor 4 4
-E.. F.. F.. Fd3
-Ed2 F.. F.. Fd3
-Ed2 E.. Du. D..
-E.. E.. Eo. E..
+Fu. F.. F.. Do.
+F.. F.. D.. D..
+E.. D.. D.. D..
+E.. Ev. D.. D..
+open Ground_Floor 4 4 N door
+open First_Floor 2 3 W door
+open First_Floor 3 1 N door
+open First_Floor 3 2 S door
 person A Anna f
 person B Ben m
 person C Cora f
 person D Dana f
-person E Eva f
-person F Faye f
+person E Eli m
+person F Finn m
 person G Gus m
-victim V Vlad m
-clue A offset D * -3
-clue B alonewith D
-clue C is line col u
+victim V Val m
+clue A is in C|D
+clue B dir F 0 1
+clue B is not border
+clue C is beside d
 clue D is row 1
-clue E is beside u
-clue F offset C 2 *
-clue G offset C * -1
+clue E is front door
+clue F dir A -1 0
+clue G alonewith B
+extra A is in A|D
 extra A notwith G
-extra A is in B|D
-extra B dir A -1 1
-extra B with D
-extra C dir F -1 1
-extra C is beside d
-extra D diag A
-extra D notwith A
-extra E dir F -1 1
-extra E notwith F
-extra F is in A|E
+extra B notwith C
+extra C notwith A
+extra C dir E -1 0
+extra D dir E -1 0
+extra D notwith F
+extra E is line row g
+extra E is in B|E
+extra F is in D|E
 extra F is in E
-extra G alonewith C
-extra G is in C|F
-solution A=1:4:1 B=1:2:3 C=2:2:3 D=1:1:4 E=2:3:4 F=2:4:1 G=2:1:2 V=1:3:2
+extra G offset A -3 *
+extra G samegrid F
+solution A=2:4:4 B=2:2:2 C=1:2:3 D=1:1:1 E=1:3:4 F=2:3:1 G=2:1:3 V=1:4:2
 ''',
   '''
 case hard-061
 title The Spare Blanket
 setting home
-area A Kitchen
-area B Bathroom
-area C Garage
-area D Hall
-area E Garden
+area A Garden
+area B Hall
+area C Bathroom
+area D Kitchen
+area E Bedroom
 area F Living Room
-kind k block counter
+kind p block plant
+kind q block bookshelf
 kind z block bathtub
-kind a sit car
-kind o block bookcase
-kind 4 block apple tree
+kind k block kitchen worktop
+kind b sit bed
 kind d sit sofa
 grid Downstairs 4 4
-A.. A.. C.. C..
-Ak1 C.. C.. Ca3
-Ak1 C.. C.. Ca3
-B.. B.. Bz2 Bz2
+C.. C.. Cz1 Cz1
+B.. B.. B.. B..
+Bq. B.. A.. A..
+B.. A.. Ap. A..
 grid Upstairs 4 4
-E.. F.. F.. F..
-E.. Fd5 Fd5 F..
-E.. D.. D.. Do4
-E.. E4. D.. Do4
-person A Anna f
-person B Ben m
-person C Carl m
-person D Dan m
+Dk2 F.. Fd4 F..
+Dk2 D.. Fd4 F..
+D.. D.. Eb3 Eb3
+D.. D.. E.. E..
+person A Adam m
+person B Bea f
+person C Cora f
+person D Dana f
 person E Eli m
-person F Faye f
+person F Finn m
 person G Gina f
-victim V Victor m
-clue A is in B|F
-clue A is not beside d
-clue B notwith G
-clue C only beside a
-clue D is in C|D
-clue E is in B
-clue F offset D * 2
-clue G offset C * -2
-clue G offset C -1 *
-extra A dir D -1 1
-extra B dir A 0 -1
-extra B is in E|F
-extra C is line col z
-extra C is in C|D
-extra D offset B -1 *
-extra D samegrid F
-extra E offset G 3 *
-extra E alone
-extra F others f 1
-extra F is in D|F
-extra G others m 0
-solution A=2:2:3 B=2:4:1 C=1:2:3 D=2:3:2 E=1:4:2 F=2:1:4 G=1:1:1 V=1:3:4
+victim V Vlad m
+clue A dir E -1 -1
+clue B is beside k
+clue C is row 1
+clue D is line col b
+clue E dir G 1 -1
+clue E is col 3
+clue F notwith D
+clue G samepos F
+clue G others m 0
+extra A is border
+extra A is line col q
+extra B dir D -1 -1
+extra B is in D|E
+extra C dir F 0 -1
+extra C is in F
+extra D is beside b
+extra D offset B * 2
+extra E notwith F
+extra F dir D -1 0
+extra F is line col b
+extra G dir E -1 0
+solution A=1:1:1 B=2:3:1 C=2:1:2 D=2:4:3 E=1:3:3 F=2:2:4 G=1:2:4 V=1:4:2
 ''',
   '''
 case hard-062
 title The Spare Parasol
 setting beach
-area A Dunes
-area B Pier
-area C Sea
-area D Rocks
-area E Cafe
-area F Sand
-kind y block dune
+area A Cafe
+area B Dunes
+area C Rocks
+area D Sea
+area E Sand
+area F Pier
 kind t block table
-kind x block big rock
+kind y block dune
 kind k block rock
-kind o block long table
-kind s block surfboard
+kind x block big rock
+kind d sit sunbed
+kind l sit long bench
 grid North_Beach 4 4
-A.. B.. Bt. Bt.
-Ay. B.. B.. B..
-A.. A.. C.. C..
-A.. Cx1 Cx1 C..
+A.. C.. C.. C..
+A.. Ck. B.. C..
+At. By. B.. B..
+B.. B.. B.. By.
 grid South_Beach 4 4
-E.. Et. F.. Fs3
-E.. E.. F.. Fs3
-Eo2 E.. F.. Dk.
-Eo2 E.. D.. D..
-person A Anna f
+F.. F.. F.. F..
+Fl2 Fl2 Fl2 F..
+E.. Ed. Dx1 Dx1
+E.. E.. D.. D..
+person A Adam m
 person B Bea f
 person C Carl m
-person D Dana f
-person E Eli m
+person D Dan m
+person E Eva f
 person F Finn m
-person G Gina f
-victim V Viola f
-clue A others f 0
-clue B dir F 1 -1
-clue B dir E -1 -1
-clue C is line col t
-clue C is line row s
-clue D is in D|E
-clue E is beside x
-clue F is areacorner
-clue G is in C|E
-extra A notwith G
-extra A is in D|F
-extra B others f 0
-extra C others any 1
-extra D is in A|D
-extra D diag G
-extra E is in C|F
-extra E dir F 1 0
-extra F offset B -2 *
-extra F is grid North_Beach
-extra G dir D -1 -1
-extra G with C
-solution A=2:3:3 B=1:3:1 C=2:2:2 D=2:4:4 E=1:4:4 F=1:1:2 G=2:1:1 V=1:2:3
+person G Gus m
+victim V Vanda f
+clue A is on d
+clue B dir G -1 1
+clue C dir A 0 -1
+clue D with G
+clue D is col 3
+clue E is beside t
+clue F is on l
+clue G offset E * 1
+extra A is in A|E
+extra A offset C * 1
+extra B is in C
+extra B notwith F
+extra C is in A|E
+extra C is in E
+extra D is line row y
+extra E others m 0
+extra E dir B 1 0
+extra F is in F
+extra F dir A 0 1
+extra G is line col k
+extra G others m 1
+solution A=2:3:2 B=1:1:4 C=2:4:1 D=1:3:3 E=1:2:1 F=2:2:3 G=1:4:2 V=2:1:4
 ''',
   '''
 case hard-063
 title The Spare Birdsong
 setting forest
-area A Lake
-area B Path
-area C Cave
-area D Clearing
-area E Cabin
-area F Pines
+area A Cave
+area B Clearing
+area C Pines
+area D Lake
+area E Path
+area F Cabin
+kind k block rock
+kind n sit fallen tree
+kind e block pine tree
 kind a sit canoe
 kind l sit log
-kind v block big rock
-kind u block bush
-kind o block long table
-kind e block pine tree
+kind c sit chair
 grid East_Woods 4 4
-C.. Cv2 A.. Aa1
-C.. Cv2 A.. Aa1
-C.. C.. A.. A..
-C.. Bl. B.. B..
+Bn1 B.. Ce. C..
+Bn1 B.. C.. C..
+Bn1 B.. Ak. A..
+B.. B.. A.. A..
 grid West_Woods 4 4
-E.. E.. E.. Fe.
-E.. Eo3 Eo3 F..
-D.. D.. E.. F..
-D.. D.. Du. D..
-person A Adam m
-person B Ben m
+E.. Da2 Da2 D..
+E.. D.. D.. Dk.
+El. E.. D.. F..
+E.. E.. D.. Fc.
+person A Anna f
+person B Bea f
 person C Cora f
-person D Dana f
-person E Eva f
+person D Dan m
+person E Eli m
 person F Finn m
-person G Gus m
+person G Gina f
 victim V Viola f
-clue A dir E 0 1
-clue A is on a
-clue B is in F
-clue C notwith D
-clue D is in D|E
-clue D others m 1
-clue E is in B|D
-clue E samepos C
-clue F is row 2
-clue G dir B 1 0
-extra A is in A
-extra B samegrid C
-extra B dir D 1 0
-extra C notwith A
-extra C dir G 1 0
-extra D dir G -1 0
-extra E samegrid F
-extra F is in A|C
-extra F is line row a
-extra G is in E
-extra G others m 0
-solution A=1:1:4 B=2:2:4 C=2:4:2 D=2:1:1 E=1:4:2 F=1:2:1 G=2:3:3 V=1:3:3
+clue A dir D 1 -1
+clue B is col 2
+clue C is in B
+clue D offset G * 1
+clue E is not beside a
+clue E alonewith G
+clue F offset C -2 *
+clue F is line row e
+clue G others f 0
+extra A alone
+extra A others f 0
+extra B dir C 1 1
+extra B samegrid F
+extra C is line row k
+extra C is in B|F
+extra D is in D|F
+extra D is line col k
+extra E notwith C
+extra F is line row n
+extra G is line col a
+extra G is in D|F
+solution A=2:4:1 B=1:4:2 C=1:3:1 D=2:3:4 E=2:1:2 F=1:1:4 G=2:2:3 V=1:2:3
 ''',
   '''
 case hard-064
 title The Spare Clocktower
 setting city
-area A Square
-area B Park
-area C Cafe
-area D Bank
+area A Park
+area B Square
+area C Bank
+area D Street
 area E Shop
-area F Street
-kind h block hedge
+area F Cafe
+kind e block tree
 kind t block table
-kind b block bookcase
-kind c sit chair
-kind s block shelf
 kind a sit car
+kind y block display case
+kind k block counter
 grid Old_Town 4 4
-B.. B.. B.. C..
-Bh2 B.. A.. Ct.
-Bh2 B.. Ah1 C..
-A.. A.. Ah1 A..
+B.. Be. B.. Be.
+Be. B.. B.. B..
+C.. Ct. A.. A..
+C.. C.. A.. Ae.
 grid New_Town 4 4
-D.. Dc. D.. D..
-D.. Db3 Db3 F..
-Es. F.. D.. F..
-E.. Fa4 Fa4 F..
+E.. E.. Ey2 F..
+E.. Et. Ey2 F..
+Da1 E.. E.. Fk3
+Da1 D.. D.. Fk3
 person A Adam m
 person B Ben m
 person C Carl m
-person D Dana f
+person D Dan m
 person E Eva f
 person F Finn m
-person G Gus m
-victim V Vince m
+person G Gina f
+victim V Vicky f
 clue A is not in C
-clue B is row 3
-clue C is line col b
-clue C others any 1
-clue D offset A * -3
-clue E offset G 3 *
-clue F only on a
-clue F notwith A
-clue G is in A|C
-extra A dir D -1 1
-extra A others m 0
-extra B offset G 2 *
-extra B notwith G
-extra C is beside a
-extra D with A
-extra D is in D
-extra E is row 4
-extra E is in A|F
-extra F offset C 1 *
-extra G samepos A
-extra G offset B * 2
-solution A=2:1:4 B=1:3:2 C=2:3:2 D=2:2:1 E=1:4:1 F=2:4:3 G=1:1:4 V=1:2:3
+clue B samegrid E
+clue B dir C -1 0
+clue C is in C|F
+clue D samepos F
+clue E is not border
+clue F with G
+clue F offset A * 2
+clue G others f 0
+extra A dir F 0 -1
+extra A notwith G
+extra B samegrid C
+extra C offset B * 3
+extra C is col 4
+extra D is grid New_Town
+extra D dir C 1 0
+extra E is in C|E
+extra E offset D * -1
+extra F is in A|F
+extra G is row 3
+extra G is line row t
+solution A=1:1:1 B=2:1:1 C=2:2:4 D=2:4:3 E=2:3:2 F=1:4:3 G=1:3:4 V=1:2:2
 ''',
   '''
 case hard-065
@@ -3684,168 +3662,165 @@ solution A=1:4:3 B=2:4:3 C=2:1:2 D=1:1:1 E=1:2:2 F=2:2:4 G=2:3:1 V=1:3:4
 case hard-066
 title The Spare Eraser
 setting school
-area A Hall
-area B Classroom
-area C Canteen
-area D Library
-area E Gym
-area F Yard
-kind n sit bench
-kind d block desk
+area A Canteen
+area B Library
+area C Gym
+area D Classroom
+area E Yard
+area F Hall
 kind u block counter
-kind o block bookcase
-kind v block volleyball net
-kind e block tree
+kind q block bookshelf
+kind m sit mat
+kind d block desk
+kind w block flower bed
+kind a block clothes rack
 grid Ground_Floor 4 4
-Cu1 Cu1 C.. C..
-B.. C.. Bd. B..
-B.. B.. Bd. B..
-An. A.. A.. A..
+B.. B.. B.. A..
+B.. Bq. Au1 Au1
+C.. C.. A.. A..
+Cm. Cm. C.. A..
 grid First_Floor 4 4
-D.. D.. E.. E..
-D.. D.. E.. Ev3
-Do2 Do2 E.. Ev3
-Fe. F.. E.. Ev3
+Ew2 Ew2 E.. F..
+E.. Ew2 E.. Fa3
+E.. E.. F.. Fa3
+D.. Dd. D.. D..
 person A Adam m
 person B Bea f
 person C Carl m
-person D Dan m
-person E Eli m
-person F Finn m
-person G Gina f
-victim V Victor m
-clue A alone
-clue A is not beside o
-clue B dir G -1 1
-clue C is col 4
-clue D offset G 1 *
-clue E is not in C
-clue F is row 3
-clue F is areacorner
-clue G is in E
-extra A dir F 1 1
-extra B samepos C
-extra B samegrid E
-extra C offset A * 1
-extra C notwith D
-extra D is in A|F
-extra D only beside e
-extra E notwith A
-extra E dir B 1 -1
-extra F notwith C
-extra G is in C|E
-extra G dir D -1 0
-solution A=1:4:3 B=2:1:4 C=1:1:4 D=2:4:2 E=2:2:1 F=1:3:1 G=2:3:3 V=1:2:2
+person D Dana f
+person E Eva f
+person F Faye f
+person G Gus m
+victim V Vlad m
+clue A is in A
+clue B others f 0
+clue C diag D
+clue C is row 1
+clue D dir F 1 -1
+clue E is line row u
+clue F notwith A
+clue G dir A 1 1
+extra A notwith E
+extra A offset E 1 *
+extra B offset F * -2
+extra B is corner
+extra C is line row w
+extra D is in E
+extra D is line col d
+extra E is in B|C
+extra E dir A 0 -1
+extra F offset B * 2
+extra F is areacorner
+extra G with A
+extra G samegrid A
+solution A=1:3:3 B=2:4:1 C=2:1:4 D=2:3:2 E=1:2:1 F=2:2:3 G=1:4:4 V=1:1:2
 ''',
   '''
 case hard-067
 title The Spare Luggage Rack
 setting train
-area A Engine
-area B Sleeper
-area C Second Class
-area D Luggage Car
-area E Dining Car
-area F First Class
-kind i block stove
-kind b sit bed
-kind c sit seat
+area A Luggage Car
+area B Second Class
+area C Engine
+area D Dining Car
+area E First Class
+area F Sleeper
 kind k block trunk
-kind t block table
-kind f sit sofa
+kind c sit seat
+kind i block stove
+kind g block long table
+kind b sit bed
 grid Front_Cars 4 4
-A.. A.. A.. A..
-A.. A.. B.. B..
-C.. Ai. Bb1 B..
-Cc. C.. Bb1 B..
+B.. B.. Bc. B..
+C.. C.. B.. B..
+C.. A.. A.. A..
+Ci. Ak. A.. A..
 grid Rear_Cars 4 4
-F.. F.. Ff2 F..
-F.. Dk. Ff2 F..
-E.. D.. D.. D..
-Et. D.. D.. Dk.
-open Rear_Cars 2 2 N door
-open Rear_Cars 3 1 N door
-person A Adam m
-person B Ben m
+Fb2 F.. E.. E..
+Fb2 F.. E.. E..
+F.. D.. Dg1 Ec.
+D.. D.. Dg1 D..
+open Front_Cars 3 4 N door
+person A Anna f
+person B Bea f
 person C Cora f
 person D Dana f
-person E Eli m
-person F Finn m
+person E Eva f
+person F Faye f
 person G Gus m
-victim V Val m
-clue A is in B|C
-clue B dir D 1 -1
-clue C offset F * -2
-clue D alonewith B
-clue D is front door
-clue E is line row t
-clue F is in A
-clue G with F
-clue * count 1 on c
-extra A notwith D
-extra A dir C -1 1
-extra B is in F
-extra B alonewith D
-extra C samegrid G
-extra C notwith F
-extra D dir B -1 1
-extra E is grid Rear_Cars
-extra E notwith F
-extra F samegrid C
-extra F dir C -1 1
-extra G offset A * -2
-extra G notwith E
-solution A=1:3:4 B=2:2:1 C=1:4:1 D=2:1:2 E=2:4:3 F=1:1:3 G=1:2:2 V=2:3:4
+victim V Vlad m
+clue A is not in C
+clue B is in D|F
+clue C offset F * -1
+clue D notwith A
+clue E is front door
+clue F others m 0
+clue G offset D * 1
+clue G with B
+clue * group f border
+extra A dir G 0 1
+extra A is in B|E
+extra B is in B|D
+extra B is in C|D
+extra C notwith G
+extra C is line col i
+extra D is in C|F
+extra D is in F
+extra E is grid Front_Cars
+extra E is in A|F
+extra F is in B|D
+extra F is beside c
+extra G is in D|E
+solution A=2:1:3 B=2:4:4 C=1:2:1 D=2:2:1 E=1:3:4 F=1:1:2 G=2:3:2 V=1:4:3
 ''',
   '''
 case hard-068
 title The Spare Cargo
 setting ship
-area A Bridge
-area B Hold
-area C Galley
-area D Cabin
-area E Deck
-area F Bow
-kind t block table
-kind k block crate
-kind e block corner counter
-kind b sit bed
-kind h sit corner bench
+area A Deck
+area B Cabin
+area C Bow
+area D Bridge
+area E Galley
+area F Hold
+kind a sit lifeboat
+kind l block barrel
 kind c sit chair
+kind b sit bed
+kind t block table
+kind e block corner counter
+kind k block crate
 grid Ship 6 8
-E.. E.. E.. B.. B.. B.. B.. B..
-Eh3 Eh3 E.. C.. C.. C.. Fc. Bk.
-E.. Eh3 E.. C.. C.. C.. F.. F..
-E.. E.. C.. Ce1 Ce1 Ct. F.. F..
-Ec. E.. C.. Ce1 D.. Db2 Db2 D..
-A.. At. A.. A.. A.. A.. D.. D..
-open Ship 1 4 W door
-open Ship 4 5 S door
-open Ship 5 8 N door
-open Ship 6 3 N door
-person A Anna f hat,glasses
-person B Ben m
-person C Cora f
+A.. Ac. A.. C.. Cl. C.. C.. Dt.
+A.. A.. A.. A.. A.. Al. Cl. D..
+E.. E.. E.. A.. A.. A.. F.. D..
+E.. E.. E.. E.. A.. F.. F.. Fk.
+Ee3 Ee3 Aa1 Al. A.. A.. B.. Bb2
+Ee3 A.. Aa1 A.. A.. B.. B.. Bb2
+person A Anna f hat
+person B Bea f hat,glasses,scarf
+person C Carl m scarf
 person D Dan m
-person E Eli m
-victim V Vanda f hat,scarf
-clue A is front door
-clue B is col 5
-clue C is col 1
-clue C with A
-clue D only beside c
-clue E is on b
-extra A is in A|E
-extra A dir B -1 0
-extra B is in A|B
-extra B others m 0
-extra C is on h
-extra D offset B -3 *
-extra D is in C|F
-extra E notwith A
-extra E diag B
-solution A=1:1:3 B=1:6:5 C=1:2:1 D=1:3:7 E=1:5:6 V=1:4:8
+person E Eli m hat
+victim V Val m glasses,scarf
+clue A dir B 1 0
+clue A is in C|E
+clue B is line row l
+clue C only beside b
+clue D is col 2
+clue E others scarf 1
+clue E is col 4
+clue * group hat not border
+clue * count 0 on b
+extra A is col 3
+extra B offset C -3 *
+extra B is row 2
+extra C is in B|C
+extra C dir D 1 0
+extra D offset A * -1
+extra D with E
+extra E others m 1
+solution A=1:4:3 B=1:2:5 C=1:5:7 D=1:1:2 E=1:3:4 V=1:6:6
 ''',
   '''
 case hard-069
@@ -3857,7 +3832,7 @@ area C Fire Ring
 area D Tents
 area E Field
 area F Woods
-kind r block counter
+kind r block kitchen worktop
 kind x sit swim ring
 kind b sit canoe
 kind f block campfire
@@ -3901,46 +3876,47 @@ case hard-070
 title The Spare Reservation
 setting hotel
 area A Lobby
-area B Kitchen
-area C Suite
-area D Bar
+area B Pool
+area C Bar
+area D Attic
 area E Garden
-area F Attic
-kind c sit chair
-kind k block counter
+area F Kitchen
+kind o sit sofa
+kind v sit diving board
+kind r block corner counter
 kind b sit bed
-kind p block plant
-kind i sit picnic blanket
+kind e block tree
+kind 0 block kitchen worktop
 grid Hotel 6 8
-B.. Bk1 Bk1 A.. A.. Ep. E.. E..
-B.. B.. B.. A.. A.. Ac. Ei4 Ei4
-C.. C.. B.. Ac. Ac. A.. E.. E..
-C.. Cc. C.. C.. A.. Dk3 Dk3 E..
-Fb5 Fb5 Cb2 Cb2 D.. D.. D.. D..
-F.. F.. F.. D.. D.. D.. Dc. D..
-person A Anna f scarf
-person B Ben m
-person C Cora f
-person D Dan m glasses,scarf
-person E Eva f hat,glasses
-victim V Viola f scarf
-clue A is col 5
-clue B only on c
-clue C is in C|D
-clue C is beside k
-clue D is line row k
-clue E diag B
-clue * group m border
-extra A is in A|E
-extra A dir C -1 0
-extra B dir E 1 1
-extra B is line col k
-extra C offset B * -1
-extra D dir C -1 0
-extra D is border
-extra E others f 0
-extra E others m 0
-solution A=1:1:5 B=1:6:7 C=1:5:6 D=1:4:1 E=1:2:3 V=1:3:2
+D.. A.. A.. Ao1 Ao1 Bv2 B.. B..
+D.. Db5 F.. F.. A.. Bv2 B.. B..
+D.. Db5 F06 F06 Cr3 B.. C.. B..
+E.. D.. F.. Cr3 Cr3 C.. C.. C..
+E.. Ee. C.. C.. C.. C.. Co4 Co4
+E.. E.. C.. C.. C.. C.. C.. C..
+person A Adam m glasses
+person B Bea f glasses,scarf
+person C Carl m glasses
+person D Dana f hat,scarf
+person E Eva f glasses
+victim V Vera f glasses
+clue A is line row r
+clue A is beside b
+clue B only on o
+clue B others glasses 1
+clue C is line row r
+clue D is row 1
+clue E is corner
+clue * count 1 on b
+extra A offset D 2 *
+extra B offset D * 1
+extra C notwith D
+extra C dir D 0 -1
+extra D dir B 0 -1
+extra D is in B
+extra E is in B|C
+extra E is in C|D
+solution A=1:3:1 B=1:5:7 C=1:4:3 D=1:1:6 E=1:6:8 V=1:2:2
 ''',
   '''
 case hard-071
@@ -3995,238 +3971,244 @@ solution A=1:6:3 B=1:3:5 C=1:2:7 D=1:5:8 E=1:1:4 V=1:4:1
 case hard-072
 title The Spare Sculpture
 setting museum
-area A Hall
-area B Gift Shop
-area C Cafe
-area D Garden
-area E Gallery
-area F Dino Room
-kind e sit corner bench
-kind s block shelf
-kind g block long table
-kind h block hedge
-kind v block vase
+area A Garden
+area B Gallery
+area C Dino Room
+area D Cafe
+area E Hall
+area F Gift Shop
+kind i block rose bush
+kind u block statue
 kind o block skeleton
+kind k block counter
+kind d block display case
 grid Museum 6 8
-A.. D.. D.. D.. D.. Dh3 Dh3 D..
-Ae1 Ae1 A.. D.. D.. Dh4 D.. C..
-Ae1 A.. A.. A.. D.. Dh4 C.. C..
-Ev. F.. F.. Bs. D.. D.. C.. C..
-E.. Fo. F.. B.. D.. D.. C.. C..
-E.. E.. E.. Ev. D.. D.. Cg2 Cg2
-person A Anna f hat,glasses,scarf
-person B Ben m glasses
+B.. Bu. B.. F.. F.. F.. Ai. Ai.
+B.. B.. B.. B.. F.. F.. A.. A..
+D.. D.. B.. B.. F.. F.. F.. A..
+D.. D.. Dk2 Dk2 Fd3 Fd3 E.. A..
+D.. C.. Co. D.. D.. E.. Eu. E..
+C.. C.. D.. Dk1 Dk1 E.. E.. E..
+open Museum 2 4 N door
+open Museum 3 3 S door
+open Museum 4 4 E door
+open Museum 4 8 S door
+open Museum 6 5 E door
+person A Anna f
+person B Bea f scarf
 person C Cora f hat
-person D Dan m hat,scarf
-person E Eva f hat
-victim V Val m hat,scarf
-clue A is line col g
-clue B is col 8
-clue C is in F
-clue C is not beside o
-clue D dir E -1 0
-clue D is in B|C
-clue E is col 5
-extra A dir C -1 0
-extra A with B
-extra B others any 1
-extra B diag A
-extra C dir D -1 -1
-extra D notwith E
-extra E is in C|D
-extra E dir D 1 0
-solution A=1:3:7 B=1:2:8 C=1:4:3 D=1:5:4 E=1:6:5 V=1:1:2
+person D Dan m glasses,scarf
+person E Eva f
+victim V Viola f
+clue A is front door
+clue B alonewith C
+clue B is areacorner
+clue C is row 5
+clue D others f 0
+clue D is beside u
+clue E is corner
+clue E is in E
+extra A offset D -1 *
+extra A is row 1
+extra B dir C -1 0
+extra C notwith A
+extra C others any 1
+extra D diag C
+extra E is in C|E
+solution A=1:1:4 B=1:3:1 C=1:5:5 D=1:2:2 E=1:6:8 V=1:4:7
 ''',
   '''
 case hard-073
 title The Last Teacup
 setting home
-area A Garage
-area B Kitchen
-area C Garden
-area D Bathroom
-area E Bedroom
-area F Living Room
-kind a sit car
-kind 5 block crate
-kind n block corner counter
-kind 4 block apple tree
-kind z block bathtub
+area A Hall
+area B Living Room
+area C Kitchen
+area D Bedroom
+area E Garage
+area F Garden
+kind u sit long rug
+kind q block bookshelf
+kind f sit corner sofa
+kind k block kitchen worktop
 kind b sit bed
-kind d sit sofa
-kind t block table
+kind a sit car
+kind e block tree
 grid Home 6 8
-Fd5 F.. Ft. Dz3 D.. B.. B.. B..
-Fd5 F.. D.. Dz3 D.. B.. Bn2 Bn2
-F.. F.. F.. F.. B.. B.. B.. Bn2
-E.. Eb4 Eb4 C.. A.. A.. Aa1 A..
-E.. C.. C.. C.. C.. A.. Aa1 A..
-E.. C.. C4. C4. C4. C.. A.. A5.
-open Home 1 5 N window
-open Home 1 6 N window
-person A Adam m hat
-person B Ben m hat,scarf
-person C Cora f
-person D Dan m hat
-person E Eva f scarf
-victim V Vince m hat
-clue A offset C * -1
-clue B is line col t
-clue C is on a
-clue D is row 5
-clue D is in D|E
-clue E is front window
-extra A notwith D
-extra A is in C
-extra B dir C -1 0
-extra B is in A|F
-extra C is in A|D
-extra C offset D -1 *
-extra D others m 0
-extra E notwith D
-extra E dir D -1 0
-solution A=1:6:6 B=1:3:3 C=1:4:7 D=1:5:1 E=1:1:5 V=1:2:2
+A.. A.. A.. E.. E.. Ea5 Ea5 E..
+A.. A.. A.. A.. Ck3 Ck3 C.. C..
+F.. A.. A.. Aq. D.. Db4 Db4 D..
+Fe. Au1 Au1 Au1 B.. B.. B.. D..
+F.. A.. A.. A.. B.. Bf2 Bf2 B..
+F.. F.. F.. A.. B.. B.. Bf2 B..
+person A Anna f glasses
+person B Bea f hat,glasses
+person C Cora f scarf
+person D Dana f hat
+person E Eva f glasses
+victim V Val m
+clue A is line row e
+clue A is col 2
+clue B dir C 1 -1
+clue B is in C|E
+clue C is in C|E
+clue D is line row f
+clue D is line col f
+clue E dir A 1 1
+extra A offset C 3 *
+extra B is in C
+extra C notwith B
+extra C is beside a
+extra D others any 1
+extra E alonewith D
+extra E others hat 1
+solution A=1:4:2 B=1:2:7 C=1:1:8 D=1:6:6 E=1:5:5 V=1:3:3
 ''',
   '''
 case hard-074
 title The Last Sandcastle
 setting beach
-area A Sea
-area B Cafe
-area C Rocks
-area D Dunes
-area E Pier
-area F Sand
-kind j block beach ball
-kind n block counter
-kind k block rock
+area A Dunes
+area B Rocks
+area C Cafe
+area D Pier
+area E Sand
+area F Sea
 kind y block dune
-kind h sit corner bench
+kind f block fence
+kind k block rock
+kind i sit picnic blanket
+kind t block table
 kind c sit chair
-kind u block umbrella
+kind s block surfboard
+kind q sit swim ring
 grid Beach 6 8
-D.. D.. Dy. D.. Dy. B.. B.. Bn1
-D.. D.. D.. D.. Dy. E.. B.. Bn1
-Dy. D.. Dy. E.. Ec. E.. E.. E..
-A.. Aj. D.. E.. E.. Eh2 Eh2 E..
-A.. A.. Aj. E.. F.. E.. Eh2 C..
-A.. A.. Aj. F.. Fu. E.. Ck. C..
-person A Anna f hat,scarf
-person B Bea f
-person C Cora f hat
+A.. A.. A.. F.. Ct. Ct. C.. C..
+A.. A.. A.. F.. F.. C.. B.. B..
+Af1 Af1 A.. F.. Es3 B.. B.. B..
+Af1 A.. Ay. Fq. Es3 B.. B.. Bk.
+D.. D.. D.. Dc. E.. E.. Bi2 Bi2
+D.. D.. D.. D.. Dc. D.. Dc. D..
+person A Adam m
+person B Bea f hat
+person C Carl m glasses,scarf
 person D Dana f glasses
-person E Eva f
-victim V Victor m
-clue A is areacorner
-clue A is line row j
-clue A is col 7
-clue B dir A 1 -1
-clue C is beside j
-clue D is in B|C
-clue E is col 4
-clue * count 0 on c
-extra B is line row k
-extra B is line row u
-extra C notwith D
-extra C offset D 3 *
-extra D is line row n
-extra D dir B 0 1
-extra E offset B * 2
-extra E is in C|D
-solution A=1:5:7 B=1:6:2 C=1:4:1 D=1:1:6 E=1:2:4 V=1:3:8
+person E Eva f hat,glasses,scarf
+victim V Vicky f hat
+clue A offset B 3 *
+clue A alone
+clue A is col 1
+clue B dir C 0 1
+clue B others f 0
+clue B is not beside k
+clue C is not on i
+clue D is line col t
+clue D is not beside s
+clue E is col 3
+clue * group glasses not border
+extra C is line row k
+extra C is on q
+extra D offset C * 2
+extra E is in A|E
+extra E is in A
+solution A=1:6:1 B=1:3:7 C=1:4:4 D=1:5:6 E=1:2:3 V=1:1:2
 ''',
   '''
 case hard-075
 title The Last Acorn
 setting forest
-area A Cabin
+area A Pines
 area B Cave
-area C Path
-area D Clearing
-area E Lake
-area F Pines
-kind t block table
-kind k block rock
-kind u block bush
-kind a sit canoe
+area C Cabin
+area D Lake
+area E Clearing
+area F Path
 kind e block pine tree
+kind k block rock
+kind w block wardrobe
+kind i sit raft
+kind f block fence
+kind u block bush
+kind n sit fallen tree
+kind l sit log
 grid Forest 6 8
-A.. A.. A.. A.. At. C.. C.. Ck.
-F.. F.. F.. F.. F.. F.. D.. C..
-Fe. F.. Fe. F.. D.. Du. D.. D..
-Bk. B.. F.. F.. D.. D.. D.. D..
-E.. E.. Fe. Fe. E.. Du. D.. D..
-E.. Ea1 Ea1 E.. E.. D.. Du. Du.
-person A Anna f glasses
-person B Ben m
-person C Cora f scarf
-person D Dan m hat,glasses
-person E Eli m hat,scarf
-victim V Viola f glasses
-clue A only on a
-clue B is col 4
-clue B is line row k
-clue C others any 1
-clue C offset B * 2
-clue D notwith C
-clue E dir A -1 -1
-clue E is in A|B
-clue * group glasses border
-extra A dir C 1 0
-extra A is in E
-extra B dir C 0 -1
-extra C notwith A
-extra D is in A|D
-extra D is line row e
-extra E others m 0
-solution A=1:6:3 B=1:4:4 C=1:2:6 D=1:3:8 E=1:1:2 V=1:5:1
+B.. B.. Bk. Ef3 F.. A.. A.. Ae.
+E.. E.. Ef3 Ef3 F.. A.. A.. A..
+E.. E.. E.. F.. F.. F.. D.. A..
+C.. E.. E.. F.. F.. F.. D.. Di2
+C.. C.. Eu. Fl. Fl. F.. D.. Di2
+Cw1 Cw1 E.. E.. F.. Fn4 Fn4 Fn4
+person A Anna f
+person B Ben m hat
+person C Carl m hat
+person D Dan m hat
+person E Eva f hat
+victim V Vlad m scarf
+clue A offset C -2 *
+clue A is line row e
+clue A others any 1
+clue B is on i
+clue B is row 5
+clue C is col 3
+clue C alone
+clue D is col 7
+clue E is line row n
+extra B is line col n
+extra C others m 0
+extra D dir C -1 1
+extra D is in A|F
+extra E dir D 1 0
+extra E notwith D
+solution A=1:1:6 B=1:5:8 C=1:3:3 D=1:2:7 E=1:6:5 V=1:4:4
 ''',
   '''
 case hard-076
 title The Last Taxi
 setting city
-area A Bank
-area B Square
-area C Shop
-area D Park
+area A Shop
+area B Park
+area C Bank
+area D Cafe
 area E Street
-area F Cafe
-kind b block bookcase
-kind g block corner desk
-kind i block bin
+area F Square
 kind s block shelf
-kind h block hedge
-kind a sit car
-kind o block long table
+kind e block tree
+kind g block corner desk
+kind k block counter
+kind m block lamp
 grid City 6 8
-C.. Cs. A.. A.. A.. F.. B.. Bi.
-C.. C.. A.. Ag2 F.. Fo5 B.. B..
-A.. A.. Ag2 Ag2 F.. Fo5 F.. B..
-A.. A.. A.. A.. F.. Bi. Bi. B..
-A.. A.. A.. Dh3 D.. Ea4 B.. B..
-A.. Ab1 Ab1 Dh3 D.. Ea4 E.. E..
-person A Adam m
+C.. C.. Cg2 Fm. F.. E.. D.. D..
+C.. Cg2 Cg2 F.. E.. E.. E.. Dk3
+C.. C.. C.. C.. C.. E.. E.. Dk3
+C.. Cg1 Cg1 C.. B.. Be. Em. D..
+C.. Cg1 Be. B.. B.. B.. A.. A..
+B.. B.. B.. B.. As. As. A.. A..
+open City 1 3 E door
+open City 5 4 N door
+open City 5 7 N door
+open City 5 8 N door
+person A Adam m scarf
 person B Bea f
-person C Carl m hat
-person D Dan m
-person E Eva f hat,glasses,scarf
-victim V Vanda f hat
-clue A dir D 1 1
-clue B only beside b
-clue B is line col g
-clue C dir A -1 -1
-clue C is not in C
-clue C is border
-clue D is col 6
-clue E is beside a
-extra A notwith E
-extra A is beside i
-extra B is in A
-extra D is in F
-extra D is line col i
-extra E is line col i
-extra E is line row a
-solution A=1:4:8 B=1:5:3 C=1:3:1 D=1:1:6 E=1:6:7 V=1:2:5
+person C Carl m hat,scarf
+person D Dana f scarf
+person E Eli m hat,scarf
+victim V Vlad m scarf
+clue A is in C|F
+clue A alonewith B
+clue B is line col m
+clue C diag A
+clue C is col 2
+clue D is line col m
+clue E only beside k
+clue E is front door
+extra A is in A|C
+extra B dir A -1 0
+extra B others scarf 1
+extra C notwith B
+extra D is in B|E
+extra D offset E -2 *
+extra E dir C 0 1
+solution A=1:5:1 B=1:3:4 C=1:6:2 D=1:2:7 E=1:4:8 V=1:1:6
 ''',
   '''
 case hard-077
@@ -4280,250 +4262,247 @@ case hard-078
 title The Last Blackboard
 setting school
 area A Gym
-area B Yard
+area B Hall
 area C Canteen
 area D Library
-area E Hall
-area F Classroom
-kind v block volleyball net
-kind i block bin
+area E Classroom
+area F Yard
+kind m sit mat
+kind p sit corner bench
+kind q block bookshelf
 kind l block long table
-kind o block bookcase
-kind n sit bench
 kind j block corner desk
-kind c sit chair
+kind i block bin
 grid School 6 8
-B.. B.. Bi. B.. B.. D.. Do3 Do3
-Bi. B.. A.. A.. D.. D.. D.. C..
-F.. Fj4 Fj4 Av1 A.. D.. D.. C..
-F.. Fj4 F.. Av1 A.. D.. Ci. Cl2
-Fc. F.. F.. Av1 A.. E.. C.. Cl2
-F.. F.. F.. E.. En. E.. C.. C..
-open School 2 2 S door
-open School 2 3 N door
-open School 2 3 S door
-open School 4 7 W door
-open School 5 4 S door
-open School 5 7 W door
-person A Adam m
-person B Bea f
-person C Cora f hat,glasses,scarf
-person D Dan m
-person E Eva f glasses,scarf
-victim V Viola f hat
-clue A is front door
-clue B is line col l
-clue C is areacorner
-clue D dir A -1 0
-clue D is line col v
-clue E others m 1
-clue * group hat beside i
-extra A offset D 2 *
-extra A notwith D
-extra B diag E
-extra B is row 6
-extra C is beside i
-extra C is border
-extra D is in A|D
-extra E dir C 1 0
-extra E is in A|E
-solution A=1:4:6 B=1:6:8 C=1:1:1 D=1:2:4 E=1:3:5 V=1:5:7
+B.. B.. B.. Ap1 Ap1 E.. E.. E..
+B.. Bq. B.. A.. Ap1 Ej3 Ej3 E..
+B.. Bq. B.. A.. A.. E.. Ej3 E..
+F.. F.. F.. Am. A.. A.. E.. E..
+F.. F.. F.. A.. A.. C.. C.. E..
+Fi. Fi. Dq. D.. A.. C.. Cl2 Cl2
+open School 2 1 W window
+open School 1 5 N window
+open School 6 7 S window
+person A Anna f
+person B Bea f hat,scarf
+person C Cora f hat,glasses
+person D Dan m hat,scarf
+person E Eva f glasses
+victim V Victor m hat
+clue A dir B -1 0
+clue A is in A|F
+clue B is in A|F
+clue B is in A|E
+clue B notwith A
+clue C is line col j
+clue D diag E
+clue E is front window
+clue * count 1 on m
+extra A is row 5
+extra C is in E|F
+extra C dir A -1 0
+extra D with E
+extra D is in A|B
+extra E offset A -3 *
+extra E is in B|C
+solution A=1:5:3 B=1:6:5 C=1:3:6 D=1:1:2 E=1:2:1 V=1:4:4
 ''',
   '''
 case hard-079
 title The Last Ticket
 setting train
-area A First Class
+area A Dining Car
 area B Luggage Car
 area C Second Class
-area D Engine
-area E Sleeper
-area F Dining Car
-kind o sit long sofa
-kind k block trunk
-kind c sit seat
-kind i block stove
-kind b sit bed
+area D Sleeper
+area E Engine
+area F First Class
+kind g block long table
 kind l block suitcase
-kind t block table
+kind c sit seat
+kind b sit bed
+kind i block stove
+kind f sit sofa
 grid Train 6 8
-A.. A.. A.. A.. E.. E.. E.. E..
-A.. Ao1 Ao1 Ao1 El. E.. E.. E..
-Bk. B.. D.. A.. A.. E.. Eb2 Eb2
-B.. B.. D.. Di. C.. C.. Cc. E..
-Bk. B.. D.. F.. F.. F.. F.. F..
-B.. B.. Ft. F.. F.. Ft. Ft. F..
-open Train 3 5 S door
-open Train 5 3 S door
-open Train 4 5 S door
-open Train 4 7 E door
-open Train 4 8 S door
-open Train 6 2 E door
+A.. A.. F.. F.. F.. D.. D.. Db2
+Ag1 Ag1 F.. Ff4 Db3 Db3 D.. Db2
+E.. Ei. E.. Ff4 D.. D.. D.. D..
+B.. B.. C.. Cc. D.. D.. D.. D..
+Bl. C.. C.. C.. Cc. C.. D.. D..
+C.. Cc. C.. C.. C.. C.. D.. D..
+open Train 1 6 W door
+open Train 4 1 N door
+open Train 4 4 N door
+open Train 5 6 N door
 person A Anna f
-person B Ben m hat
-person C Carl m
-person D Dan m hat,glasses,scarf
-person E Eli m hat,scarf
-victim V Val m
-clue A is in D|E
-clue B is in A
-clue C is front door
-clue C is border
-clue D is line row b
-clue D is in B|F
-clue E is row 1
-clue E dir A 0 -1
-extra A is line row i
-extra A dir E 1 0
-extra B offset D -1 *
-extra B is in A|B
-extra C is line row k
-extra D offset C -2 *
-extra E others f 0
-solution A=1:4:3 B=1:2:4 C=1:5:8 D=1:3:2 E=1:1:1 V=1:6:5
+person B Bea f hat
+person C Carl m scarf
+person D Dan m scarf
+person E Eva f hat
+victim V Vicky f hat,scarf
+clue A dir C -1 0
+clue A is front door
+clue B alonewith C
+clue B is beside b
+clue C is beside b
+clue D offset C * -2
+clue D only beside c
+clue E only beside l
+clue * count 0 on c
+extra A is in B|F
+extra B dir A 1 1
+extra C dir D 0 1
+extra C is line row f
+extra D is in C|F
+extra E offset C 1 *
+extra E is beside l
+solution A=1:1:5 B=1:2:7 C=1:3:8 D=1:5:6 E=1:4:1 V=1:6:4
 ''',
   '''
 case hard-080
 title The Last Anchor
 setting ship
 area A Hold
-area B Bridge
-area C Galley
-area D Cabin
-area E Deck
-area F Bow
+area B Bow
+area C Cabin
+area D Deck
+area E Bridge
+area F Galley
 kind l block barrel
 kind f block ladder
-kind g block long table
-kind u block counter
-kind b sit bed
 kind a sit lifeboat
-kind c sit chair
+kind b sit bed
+kind k block crate
+kind t block table
+kind i block kitchen worktop
 grid Ship 6 8
-D.. D.. D.. F.. F.. E.. E.. C..
-D.. Db4 Db4 Fc. Ea5 E.. C.. C..
-D.. A.. A.. A.. Ea5 E.. C.. C..
-A.. A.. A.. A.. A.. Af1 Cu3 C..
-A.. A.. A.. Al. Al. Af1 Cu3 C..
-B.. Bg2 Bg2 B.. A.. Af1 A.. Al.
-person A Adam m scarf
-person B Bea f glasses,scarf
+B.. B.. B.. Dk. D.. D.. Dk. D..
+B.. B.. B.. Af1 Al. A.. A.. Fi4
+B.. B.. A.. Af1 A.. A.. F.. Fi4
+Ba2 Ba2 A.. Af1 A.. A.. A.. Fl.
+E.. E.. C.. Cb3 C.. F.. F.. F..
+Et. E.. E.. Cb3 C.. F.. F.. F..
+person A Anna f
+person B Ben m hat
 person C Cora f
-person D Dan m scarf
-person E Eva f hat,glasses
-victim V Val m hat
-clue A is in D|E
-clue B is in D
-clue C offset A * -3
-clue D with E
-clue D is col 3
-clue E is col 1
-clue E is line row l
-clue * count 1 on a
-extra A dir E 0 1
-extra A is row 1
-extra B offset A 1 *
-extra B alone
-extra C is in B|F
-extra C is line col l
-extra D is in A|F
-extra E dir D 1 0
-solution A=1:1:7 B=1:2:2 C=1:6:4 D=1:4:3 E=1:5:1 V=1:3:5
+person D Dana f
+person E Eli m hat,glasses,scarf
+victim V Val m hat,glasses,scarf
+clue A is in C
+clue B offset A * 1
+clue B others f 1
+clue B is line row f
+clue C is beside l
+clue D dir E -1 -1
+clue E is line col a
+clue * group hat not border
+extra A only on b
+extra A notwith D
+extra C dir E -1 1
+extra C only beside l
+extra D others glasses 1
+extra D others hat 1
+extra E offset B -1 *
+extra E is in B
+solution A=1:6:4 B=1:4:5 C=1:2:6 D=1:1:1 E=1:3:2 V=1:5:3
 ''',
   '''
 case hard-081
 title The Last Marshmallow
 setting camp
-area A Kitchen
-area B Woods
-area C Lake
-area D Field
-area E Fire Ring
-area F Tents
-kind g block corner counter
-kind y block pine tree
-kind k block rock
-kind w block duck
-kind c sit chair
-kind f block campfire
+area A Tents
+area B Lake
+area C Field
+area D Woods
+area E Kitchen
+area F Fire Ring
 kind n sit tent
+kind j sit footbridge
+kind x sit swim ring
+kind c sit chair
+kind y block pine tree
+kind r block kitchen worktop
+kind f block campfire
 grid Camp 6 8
-Bk. B.. C.. C.. C.. D.. D.. E..
-B.. B.. By. B.. Cw. Dc. E.. E..
-B.. B.. B.. By. F.. F.. E.. Ef.
-B.. B.. By. F.. Fn. A.. A.. A..
-B.. By. B.. Fn. F.. Ag1 Ag1 A..
-B.. B.. B.. F.. A.. A.. Ag1 A..
-person A Adam m
-person B Ben m hat
-person C Carl m
+E.. E.. F.. F.. F.. F.. Dy. D..
+E.. Er2 E.. F.. F.. Ff. D.. D..
+E.. Er2 E.. E.. F.. B.. D.. Dy.
+A.. E.. E.. B.. B.. B.. Bx. C..
+An. A.. Bj1 Bj1 Bj1 B.. B.. Cc.
+A.. A.. B.. B.. B.. B.. B.. B..
+person A Adam m hat
+person B Ben m glasses
+person C Cora f
 person D Dana f
-person E Eva f hat
-victim V Vera f
-clue A others f 1
-clue B is col 2
-clue C is col 5
-clue D is in A|D
-clue D offset C * 3
-clue D is not beside g
-clue E only beside n
-clue * group f border
+person E Eli m hat,scarf
+victim V Viola f glasses
+clue A is beside f
+clue B is in E|F
+clue B others f 0
+clue C dir B -1 -1
+clue D is line row c
+clue D is border
+clue E is line col f
+clue * count 1 on x
+extra A alonewith C
 extra A is in C|F
-extra A others m 0
-extra B is line col y
-extra B dir E -1 0
-extra C dir E -1 1
-extra C is in C|D
-extra E dir C 0 -1
-extra E is beside n
-solution A=1:3:6 B=1:2:2 C=1:1:5 D=1:4:8 E=1:6:4 V=1:5:1
+extra B dir D -1 1
+extra C is row 1
+extra C others m 1
+extra D dir E -1 0
+extra E dir C 0 1
+extra E is in B
+solution A=1:2:5 B=1:3:4 C=1:1:3 D=1:5:1 E=1:6:6 V=1:4:7
 ''',
   '''
 case hard-082
 title The Last Room Key
 setting hotel
-area A Garden
-area B Pool
-area C Suite
-area D Kitchen
-area E Attic
-area F Lobby
+area A Lobby
+area B Garden
+area C Kitchen
+area D Pool
+area E Suite
+area F Bar
+kind j block piano
 kind p block plant
-kind u sit swim ring
-kind 0 block ladder
+kind 0 block kitchen worktop
+kind s sit air mattress
 kind b sit bed
 kind k block counter
-kind l sit long sofa
 grid Hotel 6 8
-B.. B.. B.. F.. F.. F.. F.. F..
-B.. B.. B.. B.. C.. Fl5 Fl5 Fl5
-B.. B01 B01 B01 C.. C.. F.. F..
-B.. Bu. B.. Eb4 Cb2 Cb2 F.. D..
-B.. B.. B.. Eb4 Ap. A.. D.. Dk3
-B.. E.. E.. E.. E.. D.. D.. Dk3
-person A Anna f hat
-person B Bea f hat,scarf
+B.. Bp. B.. A.. A.. Aj1 Aj1 A..
+B.. B.. B.. A.. A.. A.. A.. A..
+B.. Bp. Ap. A.. A.. A.. C.. C..
+D.. D.. Ds3 F.. A.. C.. C02 C02
+D.. D.. Ds3 F.. F.. F.. E.. E..
+D.. D.. Fk5 Fk5 F.. Eb4 Eb4 E..
+open Hotel 2 7 S door
+open Hotel 4 5 S door
+open Hotel 6 6 W door
+person A Anna f hat,scarf
+person B Ben m scarf
 person C Carl m
-person D Dana f hat,scarf
-person E Eva f scarf
-victim V Vlad m
-clue A offset D 2 *
-clue A is line col b
-clue B is not border
-clue C dir D 1 -1
-clue C is in B|D
-clue C others m 0
-clue D only beside b
-clue E is in E
-clue * count 1 on b
-extra A is in A|F
+person D Dan m hat,glasses
+person E Eva f
+victim V Val m hat,scarf
+clue A dir E 0 -1
+clue A dir C 0 1
+clue B is beside b
+clue C alone
+clue C is row 1
+clue D is in B|C
+clue D is front door
+clue E others m 0
+clue E is line col k
+clue * count 0 on s
+extra A notwith B
+extra B is areacorner
 extra B dir A 0 1
-extra B is on l
-extra D others f 0
-extra D is col 5
-extra E dir C 0 1
-extra E is on b
-solution A=1:5:6 B=1:2:7 C=1:6:1 D=1:3:5 E=1:4:4 V=1:1:8
+extra C notwith D
+extra D is in C
+extra E is in A|D
+solution A=1:5:2 B=1:6:8 C=1:1:1 D=1:3:7 E=1:2:4 V=1:4:6
 ''',
   '''
 case hard-083
@@ -4575,291 +4554,283 @@ solution A=1:4:2 B=1:3:3 C=1:5:4 D=1:1:1 E=1:2:6 V=1:6:7
 case hard-084
 title The Last Painting
 setting museum
-area A Gift Shop
-area B Dino Room
-area C Cafe
-area D Gallery
+area A Dino Room
+area B Gift Shop
+area C Hall
+area D Cafe
 area E Garden
-area F Hall
-kind s block shelf
+area F Gallery
 kind o block skeleton
-kind n sit bench
-kind t block table
 kind d block display case
-kind h block hedge
+kind b block bookcase
+kind l sit long bench
+kind t block table
+kind i block rose bush
+kind v block vase
 kind u block statue
 grid Museum 6 8
-F.. F.. A.. A.. As. B.. B.. B..
-F.. F.. F.. Fu. B.. B.. B.. B..
-Ct. E.. E.. B.. B.. B.. Bn. B..
-C.. C.. Eh2 B.. B.. B.. B.. D..
-E.. Eh2 Eh2 Bo. B.. B.. D.. D..
-E.. E.. E.. Bn. Bn. Dd1 Dd1 D..
-open Museum 2 5 W door
-open Museum 3 1 N door
-person A Anna f hat,glasses
-person B Ben m hat
-person C Carl m
-person D Dana f hat
+D.. D.. Dt. B.. B.. B.. B.. Bd1
+Ei. F.. B.. B.. Bb2 Bb2 B.. Bd1
+E.. Fu. F.. B.. B.. B.. C.. B..
+F.. F.. F.. A.. A.. C.. C.. B..
+Fv. F.. F.. Ao. C.. C.. C.. C..
+Fd4 Fd4 F.. C.. C.. Cl3 Cl3 Cl3
+person A Adam m scarf
+person B Ben m glasses
+person C Cora f glasses,scarf
+person D Dana f
 person E Eli m glasses
-victim V Vince m hat,scarf
-clue A dir C 0 1
-clue A alonewith C D
-clue A is border
-clue B is in B|F
-clue C is front door
-clue D is beside n
-clue E is line row o
-extra B is line col h
-extra B dir C 0 -1
-extra C dir D 0 -1
-extra C others f 2
-extra D is not border
-extra D offset A 1 *
-extra E notwith B
-extra E is in A|E
-solution A=1:3:8 B=1:1:2 C=1:2:5 D=1:4:7 E=1:5:1 V=1:6:3
+victim V Val m hat
+clue A others glasses 1
+clue A is col 6
+clue B others f 0
+clue B is not beside o
+clue C only beside u
+clue C is line col t
+clue D only on l
+clue E is beside b
+clue E is line col l
+extra A dir E -1 -1
+extra B offset E 2 *
+extra C dir E 0 -1
+extra D dir B 1 0
+extra D is in C
+extra E is not border
+solution A=1:1:6 B=1:4:5 C=1:3:3 D=1:6:8 E=1:2:7 V=1:5:2
 ''',
   '''
 case hard-085
 title The Wrong Key
 setting home
-area A Garage
-area B Living Room
+area A Hall
+area B Garage
 area C Garden
-area D Kitchen
+area D Living Room
 area E Bedroom
 area F Bathroom
-area G Hall
+area G Kitchen
+kind o block bookcase
 kind a sit car
-kind 5 block crate
-kind f sit corner sofa
 kind 4 block apple tree
-kind k block counter
+kind d sit sofa
 kind b sit bed
 kind r sit rug
 kind z block bathtub
-kind p block plant
+kind n block corner counter
 grid Home 8 8
---- A.. A5. F.. F.. F.. F.. Fp.
-A.. A.. A.. F.. F.. Fz5 Fz5 F..
-A.. Aa1 Aa1 E.. E.. E.. E.. E..
-A.. A.. A.. A.. Er. E.. E.. E..
-A.. A.. A5. D.. D.. Eb4 Eb4 E..
-Gr. Dk3 Dk3 D.. B.. B.. B.. E..
-G.. G.. G.. Bf2 B.. C.. C4. C..
-G.. B.. B.. Bf2 Bf2 C4. C.. ---
-open Home 5 5 E door
-open Home 6 5 W door
-open Home 6 7 N door
-open Home 6 7 S door
-open Home 7 8 N door
+--- --- A.. A.. Ao1 Ao1 A.. A..
+--- D.. D.. F.. Fz5 Fz5 C.. C..
+Dd3 Dd3 D.. D.. F.. C.. C.. C..
+E.. E.. E.. E.. F.. C4. C.. C..
+Eb4 Eb4 E.. E.. C4. C4. Ba2 Ba2
+G.. G.. G.. E.. C.. B.. B.. B..
+G.. Gn6 E.. Er. B.. B.. B.. ---
+Gn6 Gn6 G.. G.. B.. B.. --- ---
 person A Anna f
 person B Ben m
 person C Cora f
-person D Dan m
+person D Dana f
 person E Eli m
-person F Finn m
+person F Faye f
 person G Gina f
 victim V Vlad m
-clue A is front door
-clue B is not beside f
-clue B is in B|E
-clue C dir F 0 -1
-clue C others f 1
-clue C is areacorner
-clue D is in F|G
-clue D is in A|F
-clue E with C
-clue E is beside b
-clue E is col 7
-clue F is line row z
-clue G is not border
-extra A dir E 0 -1
-extra A notwith G
-extra B is in B|F
-extra D notwith E
-extra F offset E * 1
-extra F is beside z
-extra G dir D 1 0
-extra G notwith B
-solution A=1:5:6 B=1:8:2 C=1:3:4 D=1:1:5 E=1:4:7 F=1:2:8 G=1:7:3 V=1:6:1
+clue A only beside r
+clue B is in B|F
+clue C is on d
+clue C is col 2
+clue D is line row n
+clue E is areacorner
+clue F is in F
+clue G others f 1
+clue G only on a
+extra A is in C|E
+extra A dir F 1 -1
+extra B offset A -1 *
+extra B others any 2
+extra C dir F 0 -1
+extra D dir C 0 1
+extra D others any 2
+extra E notwith G
+extra E offset G * 1
+extra F dir C -1 1
+extra F alone
+extra G dir F 0 1
+solution A=1:7:3 B=1:6:6 C=1:3:2 D=1:8:5 E=1:1:8 F=1:2:4 G=1:5:7 V=1:4:1
 ''',
   '''
 case hard-086
 title The Wrong Seashell
 setting beach
-area A Sea
+area A Dunes
 area B Pier
-area C Cafe
+area C Rocks
 area D Sand
-area E Dunes
-area F Rocks
-kind b sit boat
-kind q sit swim ring
-kind c sit chair
-kind t block table
-kind n block counter
-kind v block volleyball net
-kind u block umbrella
+area E Cafe
+area F Sea
 kind y block dune
-kind x block big rock
+kind f block fence
+kind k block rock
+kind i sit picnic blanket
+kind w sit towel
+kind r block corner counter
+kind t block table
+kind c sit chair
+kind m sit air mattress
+kind q sit swim ring
 grid Beach 8 8
---- --- B.. A.. A.. Ab1 F.. F..
---- B.. B.. A.. A.. Ab1 A.. Fx4
-Bc. B.. B.. D.. Aq. A.. A.. Fx4
-D.. Dv3 D.. Du. D.. D.. F.. F..
-D.. Dv3 D.. D.. D.. D.. F.. E..
-D.. Dv3 C.. C.. C.. Ey. Ey. E..
---- C.. C.. Cn2 Cn2 C.. E.. E..
---- --- C.. Ct. E.. E.. E.. Ey.
-person A Adam m
-person B Bea f
-person C Carl m
-person D Dana f
+--- D.. Di2 Di2 B.. B.. C.. Ck.
+D.. Dw. D.. D.. B.. B.. C.. C..
+D.. D.. F.. Ay. A.. B.. Bf1 Bf1
+F.. Fm5 Fm5 F.. F.. F.. F.. Bf1
+F.. E.. E.. Fq. E.. F.. E.. E..
+E.. E.. Er4 E.. Er3 Er3 E.. Et.
+E.. E.. Er4 Er4 E.. Er3 E.. ---
+Ec. E.. E.. E.. E.. E.. --- ---
+person A Anna f
+person B Ben m
+person C Cora f
+person D Dan m
 person E Eli m
-person F Finn m
-person G Gus m
+person F Faye f
+person G Gina f
 victim V Vince m
-clue A offset E -1 *
-clue A is in E|F
-clue B only on c
-clue C is beside y
-clue D offset E -3 *
-clue D is line col t
-clue E is in B|D
-clue F is row 7
-clue G alonewith C
-clue * count 1 on b
-extra A is in A|F
-extra B is corner
-extra B dir D 1 0
-extra C notwith B
-extra C dir G 0 1
-extra D is in A|D
-extra E offset D * -1
-extra E is row 5
-extra F is in B|C
-extra F offset B * 1
-extra G offset C 2 *
-extra G is in C|E
-solution A=1:4:7 B=1:3:1 C=1:6:8 D=1:2:4 E=1:5:3 F=1:7:2 G=1:8:5 V=1:1:6
+clue A dir E 1 -1
+clue A is line col w
+clue B offset C * 2
+clue C others any 3
+clue D is in B
+clue E dir B 0 -1
+clue F is line row m
+clue F is col 7
+clue G is on i
+extra A notwith D
+extra B is in D|E
+extra B notwith G
+extra C dir F 1 0
+extra C is in A|E
+extra D dir E 0 1
+extra D notwith G
+extra E is in E|F
+extra E with B
+extra F is in A|F
+extra G notwith E
+extra G is line col m
+solution A=1:7:2 B=1:5:8 C=1:8:6 D=1:2:5 E=1:6:4 F=1:4:7 G=1:1:3 V=1:3:1
 ''',
   '''
 case hard-087
 title The Wrong Mushroom
 setting forest
-area A Path
+area A Pines
 area B Lake
-area C Clearing
-area D Cave
-area E Pines
-area F Cabin
-kind l sit log
-kind q block duck
-kind u block bush
+area C Cave
+area D Path
+area E Cabin
+area F Clearing
+kind e block pine tree
+kind a sit canoe
 kind k block rock
 kind g block log pile
-kind e block pine tree
-kind o block long table
+kind l sit log
+kind x block campfire
 kind t block table
+kind n sit fallen tree
 grid Forest 8 8
-A.. B.. B.. F.. Ft. F.. --- ---
-Al. A.. B.. F.. F.. F.. C.. ---
-A.. Al. Bq. Fo2 Fo2 F.. C.. C..
-Ee. A.. A.. D.. F.. C.. C.. C..
-E.. Dg1 D.. D.. D.. C.. C.. Cu.
-E.. Dg1 D.. D.. D.. C.. Cl. Cl.
---- Dg1 D.. D.. D.. Dk. D.. D..
---- --- D.. D.. D.. D.. D.. D..
+--- Fn4 F.. C.. C.. B.. B.. B..
+F.. Fn4 F.. C.. C.. Ba1 Ba1 B..
+F.. Fn4 C.. Ck. D.. D.. D.. Dg3
+F.. F.. Ck. C.. Cl. D.. D.. Dg3
+C.. Cg2 Cg2 Cg2 C.. C.. E.. Dg3
+Ck. C.. Cx. C.. C.. Et. E.. E..
+C.. C.. C.. Ck. C.. E.. E.. Et.
+--- C.. C.. C.. C.. Ck. A.. Ae.
 person A Anna f
 person B Bea f
-person C Cora f
+person C Carl m
 person D Dana f
-person E Eli m
+person E Eva f
 person F Finn m
 person G Gus m
-victim V Vera f
-clue A only beside o
-clue B is in F
-clue C is border
-clue D is line col g
-clue E dir F -1 -1
-clue F is border
-clue F is beside k
-clue G alonewith E F
-clue * count 3 on l
-extra A dir F -1 -1
-extra A notwith C
-extra B is in D|F
-extra B dir A 0 -1
-extra C dir F -1 0
-extra C only beside u
-extra D dir G 0 -1
-extra D is in A|D
-extra E notwith D
-extra E others any 2
-extra F dir C 1 0
-extra G is in C|D
-extra G dir B 1 1
-solution A=1:4:5 B=1:1:4 C=1:6:8 D=1:3:2 E=1:5:3 F=1:8:6 G=1:7:7 V=1:2:1
+victim V Viola f
+clue A is line row k
+clue A only beside n
+clue B notwith C
+clue C only on a
+clue D is line col l
+clue E is in D|F
+clue E is beside g
+clue F offset G 2 *
+clue G is in A|E
+extra A dir B -1 0
+extra B is beside k
+extra B dir D 1 0
+extra C is on a
+extra C dir G 0 -1
+extra D notwith A
+extra D is beside g
+extra E dir B -1 1
+extra F is in C|E
+extra F alonewith B D
+extra G dir D 1 0
+extra G is line col g
+solution A=1:3:1 B=1:7:3 C=1:2:6 D=1:5:5 E=1:4:7 F=1:8:4 G=1:6:8 V=1:1:2
 ''',
   '''
 case hard-088
 title The Wrong Newspaper
 setting city
 area A Street
-area B Park
-area C Square
-area D Cafe
-area E Shop
-area F Bank
+area B Square
+area C Park
+area D Shop
+area E Bank
+area F Cafe
 kind m block lamp
-kind h block hedge
 kind e block tree
-kind r block corner counter
-kind c sit chair
+kind n sit bench
+kind w block flower bed
 kind s block shelf
-kind d block clothes rack
+kind l sit long bench
+kind k block counter
 grid City 8 8
-F.. F.. Fc. F.. A.. Am. --- ---
-F.. F.. F.. F.. A.. A.. A.. ---
-Fc. D.. F.. Am. A.. A.. Ce. C..
-D.. D.. Fc. A.. A.. A.. C.. Ce.
-D.. D.. D.. A.. A.. A.. Am. C..
-D.. D.. Dc. B.. B.. Bh1 Bh1 B..
-D.. D.. Dr2 B.. E.. E.. E.. E..
---- Dr2 Dr2 E.. Es. Ed3 Ed3 E..
-person A Adam m
-person B Ben m
-person C Carl m
-person D Dana f
+D.. D.. Ds. Ds. C.. C.. --- ---
+D.. F.. A.. C.. C.. C.. C.. ---
+Fk3 Fk3 A.. C.. Cn. Ce. C.. C..
+B.. F.. Am. C.. C.. C.. Cw1 Cw1
+Bm. B.. B.. C.. C.. C.. Cw1 C..
+B.. Bm. B.. C.. Ce. C.. C.. C..
+Bm. E.. E.. E.. E.. E.. E.. ---
+B.. El2 El2 El2 E.. E.. --- ---
+person A Anna f
+person B Bea f
+person C Cora f
+person D Dan m
 person E Eli m
-person F Faye f
-person G Gus m
-victim V Val m
-clue A only on c
-clue B is beside c
-clue C is row 5
-clue D is beside r x2
-clue E dir C 1 0
-clue E is line col s
-clue F is line col d
-clue F is in C
-clue G is beside s
-extra A is in F
-extra A offset B * 2
-extra B dir G 0 -1
-extra B others f 0
-extra C is in A
-extra C dir F 1 -1
-extra D is in D|E
-extra D is row 7
-extra E notwith A
-extra F offset E * 2
-extra G dir E 1 -1
-extra G is row 8
-solution A=1:1:3 B=1:2:1 C=1:5:6 D=1:7:2 E=1:6:5 F=1:4:7 G=1:8:4 V=1:3:8
+person F Finn m
+person G Gina f
+victim V Vlad m
+clue A is col 6
+clue B is in B|C
+clue C dir B 0 -1
+clue D only on l
+clue E only beside e
+clue F is in A|F
+clue F only beside m
+clue G is beside n
+extra A is in C|D
+extra A dir B 0 -1
+extra B offset G * 3
+extra B is in C|D
+extra C notwith B
+extra C is in D|E
+extra D is in A|E
+extra D offset E 2 *
+extra E others f 3
+extra E is line row e
+extra F dir G -1 0
+extra G with E
+extra G dir F 1 0
+solution A=1:1:6 B=1:5:8 C=1:2:1 D=1:8:2 E=1:6:4 F=1:3:3 G=1:4:5 V=1:7:7
 ''',
   '''
 case hard-089
@@ -4924,173 +4895,172 @@ solution A=1:5:7 B=1:2:1 C=1:4:8 D=1:6:3 E=1:3:2 F=1:1:6 G=1:7:5 V=1:8:4
 case hard-090
 title The Wrong Satchel
 setting school
-area A Hall
-area B Canteen
-area C Library
-area D Yard
-area E Gym
-area F Classroom
-kind a block clothes rack
+area A Canteen
+area B Hall
+area C Classroom
+area D Gym
+area E Library
+area F Yard
 kind l block long table
-kind o block bookcase
-kind d block desk
-kind i block bin
-kind m sit mat
+kind t block table
+kind p sit corner bench
 kind k block blackboard
+kind q block bookshelf
+kind m sit mat
+kind n sit bench
 grid School 8 8
-A.. A.. A.. Aa1 Fd. Fi. F.. F..
-A.. A.. A.. Aa1 F.. F.. F.. F..
-C.. Cd. C.. Fk4 Fk4 F.. Fi. F..
-C.. C.. Co3 C.. Di. D.. D.. F..
-C.. C.. Co3 C.. B.. D.. Di. F..
-C.. C.. C.. Cd. B.. Bl2 Bl2 B..
---- Em. E.. E.. E.. B.. B.. B..
---- --- E.. E.. Em. B.. B.. ---
+--- A.. A.. E.. Eq. B.. B.. B..
+Al1 Al1 At. Dm. D.. B.. B.. F..
+A.. A.. A.. D.. Bp2 B.. F.. F..
+D.. A.. D.. D.. Bp2 Bp2 Fn. F..
+Dm. D.. Dm. Cq. C.. B.. F.. Fn.
+C.. Ck3 Ck3 Cq. C.. C.. C.. F..
+C.. C.. C.. C.. C.. C.. C.. C..
+--- C.. C.. Cq. C.. C.. C.. C..
 person A Anna f
 person B Bea f
 person C Cora f
 person D Dana f
-person E Eli m
+person E Eva f
 person F Faye f
 person G Gus m
-victim V Vlad m
-clue A offset C -1 *
-clue B others m 0
-clue B is not border
-clue C is in C
-clue D is corner
-clue E is beside o
-clue F is line row i
-clue G is line col l
-clue G offset F 3 *
-clue G is areacorner
-clue * group m not border
-extra A others f 1
-extra A is line col i
-extra B is line col d
-extra C notwith B
-extra C offset G -1 *
-extra D notwith B
-extra D is in A|E
-extra E offset D -3 *
-extra E is col 2
-extra F with A
-extra F dir G -1 0
-solution A=1:2:6 B=1:6:5 C=1:3:1 D=1:8:3 E=1:5:2 F=1:1:8 G=1:4:7 V=1:7:4
+victim V Vanda f
+clue A is line col p
+clue B is in F
+clue C offset F -3 *
+clue C is col 2
+clue D dir G -1 -1
+clue E others any 1
+clue E is beside q
+clue F is line col m
+clue G is in A|F
+clue G is row 4
+extra A dir B -1 -1
+extra A is in B|C
+extra B dir D 1 1
+extra B only beside n
+extra C is in B|D
+extra D is beside l
+extra D others f 0
+extra E is in C|F
+extra F is in A|C
+extra F dir D 1 1
+extra G offset C -1 *
+solution A=1:1:6 B=1:6:8 C=1:5:2 D=1:3:1 E=1:7:4 F=1:8:3 G=1:4:7 V=1:2:5
 ''',
   '''
 case hard-091
 title The Wrong Luggage
 setting train
-area A First Class
-area B Sleeper
-area C Second Class
-area D Engine
+area A Sleeper
+area B First Class
+area C Engine
+area D Second Class
 area E Luggage Car
 area F Dining Car
-kind c sit seat
 kind b sit bed
 kind l block suitcase
-kind j sit corner bench
+kind o sit long sofa
 kind i block stove
-kind d block ladder
+kind c sit seat
+kind k block trunk
 kind g block long table
-kind r sit rug
 grid Train 8 8
-C.. C.. C.. C.. C.. B.. B.. B..
-C.. Cj3 Cj3 C.. F.. B.. B.. B..
-C.. Cj3 F.. F.. Fg5 Bb1 Bb1 B..
-F.. Fr. F.. F.. Fg5 B.. B.. B..
-D.. D.. Di. D.. Dd4 B.. B.. B..
-D.. D.. D.. D.. Dd4 D.. Bb2 Bb2
-D.. D.. D.. D.. Dd4 Ac. El. Bl.
---- D.. D.. D.. A.. A.. E.. ---
-person A Anna f
+D.. D.. Dc. E.. Ek. Ab1 --- ---
+D.. E.. E.. E.. A.. Ab1 A.. ---
+D.. E.. E.. A.. A.. A.. A.. A..
+E.. E.. E.. A.. A.. A.. C.. C..
+Ek. Fg3 Fg3 Al. A.. A.. C.. C..
+Ek. F.. F.. B.. B.. B.. C.. Ci.
+--- F.. F.. B.. Bo2 Bo2 Bo2 C..
+--- --- F.. B.. B.. B.. C.. C..
+person A Adam m
 person B Ben m
 person C Carl m
-person D Dana f
-person E Eva f
-person F Finn m
+person D Dan m
+person E Eli m
+person F Faye f
 person G Gina f
-victim V Vera f
-clue A is col 2
-clue A is line row b
-clue B is col 8
-clue C is on b
-clue D alone
-clue D only on j
-clue E is line col b
-clue F alonewith E
-clue G is border
-extra A dir E -1 0
-extra B offset C -2 *
-extra B is in B|E
-extra C alonewith B
-extra C only on b
-extra D dir C 0 -1
-extra E dir B 1 -1
-extra E alonewith F
+victim V Vicky f
+clue A diag B
+clue A only beside i
+clue B is line col c
+clue C is not beside k
+clue D dir G 1 1
+clue D is areacorner
+clue E is col 6
+clue E others f 0
+clue F is in A|E
+clue G is in F
+extra A is in A|C
+extra B offset C * -2
+extra B others any 1
+extra C is row 3
+extra C notwith G
+extra D notwith B
+extra E dir C 0 1
+extra F with B
 extra F dir C 1 -1
-extra F is line col g
-extra G offset E -3 *
-extra G is beside r
-solution A=1:6:2 B=1:1:8 C=1:3:7 D=1:2:3 E=1:7:6 F=1:8:5 G=1:4:1 V=1:5:4
+extra G dir B 1 -1
+extra G is line row i
+solution A=1:7:8 B=1:2:3 C=1:3:5 D=1:8:4 E=1:1:6 F=1:4:1 G=1:6:2 V=1:5:7
 ''',
   '''
 case hard-092
 title The Wrong Porthole
 setting ship
-area A Bridge
-area B Cabin
-area C Hold
-area D Deck
-area E Bow
-area F Galley
-kind g block long table
-kind c sit chair
-kind b sit bed
+area A Bow
+area B Deck
+area C Cabin
+area D Bridge
+area E Galley
+area F Hold
 kind l block barrel
+kind a sit lifeboat
+kind b sit bed
+kind t block table
+kind n sit long bench
+kind i block kitchen worktop
 kind k block crate
-kind e block corner counter
 grid Ship 8 8
---- --- B.. B.. D.. Dk. --- ---
---- Ec. B.. Bb2 Bb2 B.. Cl. ---
-F.. E.. E.. Cl. C.. C.. C.. A..
-F.. F.. E.. C.. C.. C.. A.. A..
-F.. F.. Ec. C.. Cl. C.. C.. A..
-Fe3 Fe3 Cl. C.. C.. C.. A.. Ac.
-Fc. Fe3 Ck. C.. Cl. C.. A.. Ag1
-F.. F.. Cl. A.. A.. A.. A.. Ag1
-person A Anna f
+E.. E.. Ei4 Ei4 D.. A.. Al. A..
+E.. E.. D.. D.. D.. Dt. A.. A..
+C.. D.. Dn3 D.. D.. D.. Ba1 Ba1
+Ct. Cb2 Dn3 D.. D.. B.. B.. B..
+C.. Cb2 Dn3 D.. D.. F.. B.. B..
+C.. C.. C.. F.. F.. Fk. F.. F..
+C.. C.. C.. F.. Fk. F.. F.. ---
+--- F.. Fl. Fl. Fl. F.. --- ---
+person A Adam m
 person B Ben m
 person C Cora f
 person D Dana f
-person E Eva f
+person E Eli m
 person F Finn m
 person G Gina f
 victim V Vanda f
-clue A only beside e
-clue B is line col k
-clue C is row 4
-clue D dir B -1 -1
-clue D only beside l
-clue D is line row c
-clue E is not border
-clue F is row 2
-clue G notwith B
-clue G with E
-extra A is in A|F
-extra A is in E|F
-extra B dir D 1 0
-extra B is in A|C
-extra C dir A 0 -1
-extra C notwith D
-extra E is in A|C
-extra E dir G 1 0
-extra F is in B|F
-extra F notwith E
-extra G dir E -1 1
-solution A=1:8:2 B=1:6:6 C=1:4:1 D=1:5:4 E=1:7:7 F=1:2:5 G=1:3:8 V=1:1:3
+clue A notwith B
+clue B is beside k
+clue C is line col n
+clue D is col 2
+clue E only beside l
+clue F others m 0
+clue G dir F 1 -1
+clue G only on a
+extra A dir C -1 0
+extra A is in D|E
+extra B is line col l
+extra B is in B|F
+extra C dir E -1 0
+extra C is in A|C
+extra D is in B|E
+extra D dir C 0 -1
+extra E offset C 1 *
+extra E is in C|F
+extra F dir D 1 0
+extra F is border
+extra G notwith B
+solution A=1:4:4 B=1:6:5 C=1:7:3 D=1:1:2 E=1:8:6 F=1:2:8 G=1:3:7 V=1:5:1
 ''',
   '''
 case hard-093
@@ -5111,7 +5081,7 @@ kind d block fence
 kind l sit log
 kind n sit tent
 kind p sit picnic blanket
-kind r block counter
+kind r block kitchen worktop
 grid Camp 8 8
 En. E.. E.. Ep3 Ep3 E.. D.. D..
 E.. E.. Ak. D.. D.. Dd2 D.. D..
@@ -5158,61 +5128,62 @@ solution A=1:3:4 B=1:5:8 C=1:1:5 D=1:7:6 E=1:6:3 F=1:4:1 G=1:2:2 V=1:8:7
 case hard-094
 title The Wrong Luggage Cart
 setting hotel
-area A Kitchen
-area B Bar
-area C Attic
-area D Suite
-area E Lobby
-area F Pool
-area G Garden
-kind r block corner counter
-kind k block counter
-kind b sit bed
+area A Lobby
+area B Suite
+area C Kitchen
+area D Bar
+area E Attic
+area F Garden
+area G Pool
 kind c sit chair
-kind j block piano
-kind s sit air mattress
+kind b sit bed
+kind 0 block kitchen worktop
+kind k block counter
+kind h block hedge
+kind u sit swim ring
 kind z block beach ball
-kind p block plant
 grid Hotel 8 8
-D.. Db4 D.. D.. D.. Dc. Ar1 Ar1
-D.. Db4 D.. G.. Gp. G.. G.. Ar1
-D.. D.. D.. E.. E.. Ej5 E.. A..
-B.. B.. E.. E.. E.. Ej5 A.. A..
-Bk2 F.. E.. Ec. E.. A.. A.. A..
-Bk2 F.. F.. F.. E.. E.. Cb3 Cb3
-F.. F.. F.. F.. E.. E.. C.. C..
---- Fz. Fs6 Fs6 F.. F.. C.. ---
-person A Anna f
-person B Ben m
+--- A.. Ac. C02 G.. G.. G.. F..
+Ac. A.. A.. C02 Gu. G.. G.. F..
+E.. A.. C.. C.. Gu. Gu. F.. Fc.
+E.. Eb4 C.. C.. G.. G.. F.. F..
+E.. Eb4 C.. G.. Gu. F.. Fh5 Fh5
+E.. Bb1 Bb1 G.. Gz. F.. Fh5 F..
+B.. B.. B.. D.. D.. F.. F.. F..
+--- B.. Dk3 Dk3 D.. D.. F.. F..
+open Hotel 5 3 W door
+open Hotel 6 3 N door
+open Hotel 7 3 S door
+person A Adam m
+person B Bea f
 person C Cora f
-person D Dana f
+person D Dan m
 person E Eva f
-person F Faye f
+person F Finn m
 person G Gina f
 victim V Victor m
-clue A is line col r
-clue B dir G 1 0
-clue B is areacorner
-clue C is in B|F
-clue D dir C 0 1
-clue E is in G
-clue F offset D -2 *
-clue F is beside c
-clue G is line row b
-clue * group m beside b
-extra A is line row c
-extra A is in A|G
-extra B others m 0
-extra C is in C|F
-extra C dir A 1 0
-extra D notwith G
-extra D is in E
-extra E is in C|G
-extra E dir D -1 0
-extra F alonewith D
-extra G is in A|D
-extra G dir D -1 0
-solution A=1:5:7 B=1:7:8 C=1:8:3 D=1:6:5 E=1:2:6 F=1:4:4 G=1:1:1 V=1:3:2
+clue A dir E 1 1
+clue B is in A|C
+clue B is front door
+clue C is row 3
+clue D is line col u
+clue D is beside k
+clue E others m 0
+clue F dir C 1 1
+clue F is beside u
+clue G with A
+clue G is beside c
+extra A is in C|F
+extra A notwith D
+extra B others f 0
+extra C notwith E
+extra C is border
+extra D is line col z
+extra E dir C -1 0
+extra E is in A|E
+extra F notwith C
+extra G dir C -1 1
+solution A=1:7:7 B=1:5:3 C=1:3:1 D=1:8:5 E=1:1:2 F=1:4:6 G=1:2:8 V=1:6:4
 ''',
   '''
 case hard-095
@@ -5277,310 +5248,296 @@ solution A=1:4:8 B=1:3:5 C=1:6:4 D=1:5:7 E=1:2:1 F=1:1:2 G=1:7:3 V=1:8:6
 case hard-096
 title The Wrong Fossil
 setting museum
-area A Cafe
-area B Gallery
-area C Dino Room
-area D Garden
-area E Hall
-area F Gift Shop
-kind t block table
-kind k block counter
+area A Gift Shop
+area B Cafe
+area C Garden
+area D Hall
+area E Dino Room
+area F Gallery
 kind d block display case
-kind v block vase
-kind o block skeleton
+kind t block table
 kind i block rose bush
-kind l sit long bench
+kind e sit corner bench
+kind p block plant
+kind o block skeleton
+kind u block statue
+kind a sit long rug
+kind v block vase
 grid Museum 8 8
---- --- B.. B.. D.. D.. D.. Di.
---- C.. Co. B.. Di. D.. D.. A..
-B.. B.. B.. Bd2 Bd2 Bv. A.. A..
-B.. Bv. B.. B.. B.. A.. A.. A..
-F.. F.. F.. F.. B.. A.. A.. Ak1
-E.. Fd4 Fd4 F.. F.. A.. A.. Ak1
-E.. El3 El3 El3 E.. A.. At. A..
---- E.. E.. E.. E.. At. A.. A..
-open Museum 3 3 N door
-open Museum 3 6 N door
-open Museum 3 7 N door
-open Museum 4 1 S door
-open Museum 6 1 N door
-open Museum 6 6 W door
+--- F.. F.. D.. D.. D.. Ad1 E..
+F.. F.. Fv. F.. De2 De2 Ad1 Eo.
+Fu. F.. F.. F.. De2 D.. A.. A..
+F.. F.. Fa3 Fa3 Fa3 D.. D.. D..
+C.. C.. F.. F.. F.. Dp. D.. Dp.
+C.. C.. Ci. Fv. F.. D.. B.. D..
+C.. C.. C.. C.. F.. Dp. Bt. B..
+--- Ci. Ci. C.. F.. Bt. B.. B..
 person A Adam m
 person B Bea f
 person C Cora f
 person D Dan m
 person E Eli m
-person F Faye f
+person F Finn m
 person G Gus m
 victim V Vera f
-clue A is in C|D
-clue A is front door
-clue A is not beside i
-clue B offset E -3 *
-clue B alone
-clue C is row 5
-clue D dir C 0 -1
-clue E is line col o
-clue E with D
-clue F others m 0
-clue F is in B|D
-clue G is line col t
-extra B is beside k
-extra C notwith E
-extra C is in E|F
-extra D is in C|E
-extra D others any 1
-extra E offset B 3 *
-extra F dir E 0 -1
-extra G offset B -3 *
-extra G is in A|D
-solution A=1:2:7 B=1:4:8 C=1:5:4 D=1:8:2 E=1:7:3 F=1:3:1 G=1:1:6 V=1:6:5
+clue A is line col i
+clue B is on a
+clue C is line col p
+clue C is beside t
+clue D dir G 1 0
+clue E offset F * 3
+clue E others m 2
+clue F is row 5
+clue G is in E|F
+clue G is row 1
+clue G is not beside v
+extra A notwith F
+extra A is not border
+extra B dir A 0 1
+extra B with G
+extra C is in B
+extra D is row 6
+extra D is in D|F
+extra E is line row d
+extra F offset E 3 *
+extra F is border
+solution A=1:3:3 B=1:4:5 C=1:7:8 D=1:6:6 E=1:2:4 F=1:5:1 G=1:1:2 V=1:8:7
 ''',
   '''
 case hard-097
 title The Old Slipper
 setting home
-area A Kitchen
-area B Garage
-area C Bathroom
-area D Garden
-area E Hall
-area F Living Room
-area G Bedroom
-kind n block corner counter
-kind c sit chair
-kind t block table
-kind a sit car
-kind z block bathtub
-kind p block plant
-kind 3 block rose bush
-kind x block clothes rack
+area A Living Room
+area B Bedroom
+area C Hall
+area D Bathroom
+area E Kitchen
+area F Garden
+area G Garage
 kind d sit sofa
 kind b sit bed
+kind x block clothes rack
+kind z block bathtub
+kind k block kitchen worktop
+kind h block hedge
+kind a sit car
+kind 7 block paint pot
 grid Home 8 8
-Gc. Gb6 E.. Ex4 E.. A.. A.. Ac.
-G.. Gb6 E.. Ex4 E.. A.. A.. An1
-G.. G.. E.. E.. A.. A.. An1 An1
-G.. G.. C.. C.. A.. A.. Ac. A..
-C.. Cz3 Cz3 C.. B.. At. A.. A..
-C.. C.. C.. C.. Ba2 Ba2 A.. A..
-C.. Cp. Fd5 B.. B.. D.. D3. ---
---- F.. Fd5 F.. F.. F.. --- ---
-open Home 1 6 W door
-open Home 4 3 N door
-open Home 6 5 W door
-open Home 6 3 S door
-open Home 7 4 S door
+E.. E.. E.. E.. E.. E.. A.. A..
+E.. E.. E.. E.. Ek5 Ek5 Ad1 Ad1
+E.. Ek6 Ek6 E.. D.. D.. F.. Fh7
+C.. C.. G.. Ga8 Dz4 Dz4 F.. Fh7
+C.. Cx3 G.. Ga8 G.. F.. F.. F..
+C.. Cx3 G.. G.. B.. Bb2 B.. B..
+C.. C.. G.. G.. B.. Bb2 B.. ---
+--- C.. G7. G7. B.. B.. --- ---
+open Home 2 7 S door
+open Home 4 6 S door
+open Home 8 2 E door
+open Home 4 5 W door
+open Home 5 6 W door
 person A Adam m
 person B Bea f
-person C Cora f
-person D Dana f
+person C Carl m
+person D Dan m
 person E Eva f
-person F Faye f
+person F Finn m
 person G Gina f
-victim V Viola f
-clue A is row 1
-clue B is in C
-clue B is front door
-clue C dir F -1 0
-clue D others m 1
-clue D is col 7
-clue E is beside n
-clue F is beside z
-clue G is line row d
-clue * count 1 on b
-extra A dir F -1 0
-extra A is in A|F
-extra B is in C|E
-extra C others m 0
-extra C is in F|G
-extra D dir A 1 0
-extra E is line row n
-extra E offset A * -2
-extra F dir G 0 -1
-extra F is in C|D
-extra G dir D 1 -1
-extra G is in F
-solution A=1:1:8 B=1:6:4 C=1:2:2 D=1:4:7 E=1:3:6 F=1:5:1 G=1:8:5 V=1:7:3
+victim V Vince m
+clue A others m 1
+clue A is line col k
+clue B is line row h
+clue C dir G -1 0
+clue C only on a
+clue D alone
+clue E is front door
+clue E is line col d
+clue F is beside k
+clue F is col 5
+clue G dir E 0 1
+extra A is in E
+extra B others any 1
+extra B offset G -2 *
+extra C notwith A
+extra D dir E 0 -1
+extra D notwith G
+extra E others m 0
+extra F is in E
+extra G is in B|C
+extra G notwith B
+solution A=1:2:2 B=1:4:3 C=1:5:4 D=1:7:1 E=1:3:7 F=1:1:5 G=1:6:8 V=1:8:6
 ''',
   '''
 case hard-098
 title The Old Sunhat
 setting beach
-area A Sand
-area B Dunes
-area C Sea
-area D Pier
-area E Cafe
-area F Rocks
-kind b sit boat
-kind w sit towel
-kind y block dune
-kind f block fence
-kind a sit canoe
-kind j block beach ball
-kind t block table
-kind r block corner counter
-kind k block rock
-grid Beach 8 8
---- C.. C.. Bf2 Bf2 Bf2 By. B..
-C.. C.. C.. C.. B.. B.. B.. B..
-A.. C.. C.. C.. B.. B.. B.. B..
-A.. A.. Ca3 Ca3 Cj. B.. B.. B..
-Ab1 A.. A.. Aw. A.. B.. By. B..
-Ab1 D.. D.. D.. Dt. Er4 Er4 E..
---- D.. Dt. D.. Dt. Er4 E.. E..
---- --- Fk. F.. E.. E.. E.. E..
-person A Anna f
-person B Bea f
-person C Carl m
-person D Dan m
-person E Eva f
-person F Faye f
-person G Gus m
-victim V Vicky f
-clue A is line col f
-clue B is on b
-clue C others any 2
-clue C is border
-clue D only beside a
-clue D is line col w
-clue E is not in F
-clue F is col 7
-clue F is line row j
-clue G offset C * 3
-clue G is in A|F
-extra A dir B 0 1
-extra A is in A|E
-extra B dir E 1 -1
-extra B notwith A
-extra C is row 1
-extra D dir G 0 -1
-extra E is in B|C
-extra E dir B -1 1
-extra F dir G 0 1
-extra G is col 5
-solution A=1:8:6 B=1:6:1 C=1:1:2 D=1:3:4 E=1:2:3 F=1:4:7 G=1:5:5 V=1:7:8
-''',
-  '''
-case hard-099
-title The Old Owl
-setting forest
-area A Clearing
-area B Cabin
-area C Pines
-area D Lake
-area E Path
-area F Cave
-kind k block rock
-kind c sit chair
-kind w block wardrobe
-kind e block pine tree
-kind b sit boat
-kind u block bush
-kind v block big rock
-kind g block log pile
-grid Forest 8 8
---- F.. Fv3 F.. E.. E.. --- ---
-F.. F.. Fv3 E.. E.. E.. Ce. ---
-F.. F.. F.. Eu. Ce. C.. C.. C..
-F.. F.. F.. F.. Fg5 C.. C.. C..
-B.. F.. F.. Fk. Fg5 F.. Db2 D..
-B.. Fg4 Fg4 Fg4 Fg5 F.. Db2 D..
-B.. Bw1 Bw1 F.. F.. F.. F.. D..
-B.. B.. Bc. F.. F.. A.. A.. Ak.
-open Forest 2 4 N door
-open Forest 4 6 S door
-person A Anna f
-person B Bea f
-person C Carl m
-person D Dan m
-person E Eva f
-person F Finn m
-person G Gus m
-victim V Vera f
-clue A dir F 1 -1
-clue B dir C -1 1
-clue C is col 2
-clue D is line col v
-clue D with B
-clue E is front door
-clue E is in C|F
-clue F is line col b
-clue F is row 4
-clue G offset D * 3
-extra A others m 1
-extra A notwith B
-extra B is beside g
-extra B is in F
-extra C dir G 1 0
-extra C others f 1
-extra D is in D|F
-extra E dir B 0 -1
-extra F dir D 0 1
-extra G is col 6
-extra G notwith B
-solution A=1:6:1 B=1:7:5 C=1:8:2 D=1:5:3 E=1:1:4 F=1:4:7 G=1:2:6 V=1:3:8
-''',
-  '''
-case hard-100
-title The Old Tram
-setting city
 area A Cafe
-area B Park
-area C Square
-area D Bank
-area E Street
-area F Shop
+area B Pier
+area C Sand
+area D Dunes
+area E Rocks
+area F Sea
 kind t block table
-kind c sit chair
-kind h block hedge
-kind m block lamp
-kind i block bin
-kind l sit long bench
-kind s block shelf
-grid City 8 8
---- Ac. C.. Ci. Ci. C.. C.. ---
-A.. A.. A.. A.. Em. E.. C.. C..
-At. At. A.. B.. E.. E.. E.. E..
-A.. A.. B.. Bm. B.. El3 El3 El3
-A.. B.. Bh1 Bh1 D.. D.. E.. E..
-F.. B.. B.. B.. D.. D.. D.. D..
-F.. B.. B.. Bm. D.. Dt. D.. D..
-Fs. F.. Dl2 Dl2 Dl2 D.. D.. D..
-open City 3 3 S door
-open City 5 1 S door
-open City 7 2 S door
-open City 8 3 W door
+kind o block long table
+kind s block surfboard
+kind u block umbrella
+kind y block dune
+kind k block rock
+kind i sit picnic blanket
+kind x block big rock
+kind b sit boat
+kind j block beach ball
+grid Beach 8 8
+--- --- E.. E.. E.. E.. Ex4 Ex4
+--- A.. Ao1 At. E.. Ek. E.. Ei3
+A.. A.. Ao1 E.. E.. E.. E.. Ei3
+D.. A.. A.. F.. F.. F.. F.. F..
+Dy. B.. B.. B.. B.. Fb5 Fb5 Fj.
+Cs2 Cs2 Bt. B.. B.. Bt. B.. B..
+C.. C.. C.. B.. B.. B.. B.. ---
+C.. C.. Cu. Bt. B.. Bt. --- ---
 person A Anna f
 person B Ben m
 person C Cora f
 person D Dan m
 person E Eva f
-person F Finn m
+person F Faye f
+person G Gina f
+victim V Victor m
+clue A is in C|D
+clue B is in B
+clue C offset G * -2
+clue C is beside b
+clue D offset A * -2
+clue E offset B * -1
+clue F is row 3
+clue G is in B|D
+extra A diag C
+extra A notwith E
+extra B is in B|D
+extra B dir D -1 1
+extra C is in F
+extra D is in C|F
+extra D is line col y
+extra E is in E|F
+extra E is in E
+extra F others f 0
+extra F offset E 2 *
+extra G is in B|C
+extra G others m 1
+solution A=1:7:3 B=1:5:5 C=1:4:6 D=1:8:1 E=1:1:4 F=1:3:2 G=1:6:8 V=1:2:7
+''',
+  '''
+case hard-099
+title The Old Owl
+setting forest
+area A Lake
+area B Pines
+area C Cabin
+area D Path
+area E Clearing
+area F Cave
+kind b sit boat
+kind j sit footbridge
+kind i sit raft
+kind k block rock
+kind e block pine tree
+kind c sit chair
+kind u block bush
+grid Forest 8 8
+E.. E.. E.. E.. Ek. Be. Be. B..
+F.. F.. Ek. A.. Ab1 B.. B.. B..
+Fk. F.. F.. A.. Ab1 B.. B.. B..
+D.. F.. Cc. Ai3 Ai3 Aj2 Be. B..
+D.. Fk. C.. A.. Ak. Aj2 A.. A..
+Du. C.. C.. A.. A.. Aj2 A.. A..
+D.. C.. A.. A.. A.. A.. Ak. A..
+--- C.. Cc. A.. A.. A.. A.. ---
+person A Anna f
+person B Bea f
+person C Carl m
+person D Dana f
+person E Eli m
+person F Faye f
+person G Gina f
+victim V Val m
+clue A is line col b
+clue B is beside b
+clue B is areacorner
+clue C is in C|F
+clue C is in D|F
+clue D is beside j
+clue E is line col j
+clue F is not border
+clue G offset F -2 *
+extra A dir G 1 0
+extra A is in A
+extra B offset E * -2
+extra C offset A * -3
+extra D dir F 0 1
+extra D is row 6
+extra E offset A * 1
+extra E is in B|C
+extra F dir C 0 1
+extra F is in A|B
+extra G is in D|F
+extra G is in C|D
+solution A=1:8:5 B=1:2:4 C=1:4:2 D=1:6:7 E=1:3:6 F=1:7:3 G=1:5:1 V=1:1:8
+''',
+  '''
+case hard-100
+title The Old Tram
+setting city
+area A Shop
+area B Square
+area C Park
+area D Street
+area E Cafe
+area F Bank
+kind y block display case
+kind t block table
+kind i block bin
+kind w block flower bed
+kind u sit bus
+kind g block corner desk
+grid City 8 8
+A.. A.. At. A.. A.. A.. --- ---
+F.. F.. Fg4 Bi. Ay1 Ay1 A.. ---
+F.. Fg4 Fg4 B.. B.. B.. B.. D..
+F.. F.. F.. F.. Bi. B.. Bi. D..
+F.. C.. C.. C.. B.. D.. Du3 D..
+C.. C.. Cw2 C.. B.. D.. Du3 D..
+--- Cw2 Cw2 Et. B.. D.. Du3 D..
+--- --- C.. E.. E.. D.. D.. Di.
+person A Adam m
+person B Bea f
+person C Cora f
+person D Dana f
+person E Eli m
+person F Faye f
 person G Gus m
-victim V Vlad m
-clue A is beside l
-clue B is beside t
-clue C is line col h
-clue D is in E|F
-clue D is not in E
-clue D dir B 1 1
-clue E is line col t
-clue F is front door
-clue G is row 3
-clue G is not border
-extra A is in A|D
-extra A is line col i
-extra B others m 0
-extra B dir E 1 0
-extra C is beside m
-extra C diag D
-extra E is in C|F
-extra E offset B -1 *
-extra F notwith E
-extra F is col 3
-extra G dir F 0 1
-solution A=1:7:5 B=1:2:1 C=1:6:4 D=1:8:2 E=1:1:6 F=1:4:3 G=1:3:7 V=1:5:8
+victim V Vanda f
+clue A is line col u
+clue A is in B|C
+clue B offset D -2 *
+clue C is beside i
+clue D is col 1
+clue E dir C -1 0
+clue E is in C|D
+clue E others f 0
+clue F is in B|E
+clue G is corner
+extra A dir B 0 1
+extra B is beside g x2
+extra B others any 1
+extra C dir A 0 1
+extra C is beside u
+extra D notwith C
+extra D others f 1
+extra F dir G 1 -1
+extra F notwith B
+extra G dir C -1 0
+extra G is beside y
+solution A=1:3:7 B=1:2:2 C=1:7:8 D=1:4:1 E=1:5:3 F=1:8:4 G=1:1:6 V=1:6:5
 ''',
 ];

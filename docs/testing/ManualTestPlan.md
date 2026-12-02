@@ -488,3 +488,41 @@ Not run. Problem 32 and two rulings of the same evening.
 | MT-33.1 | The find in each view | Each story (a murder, a wallet; the mouse, a kitten; a Christmas case), letters view then faces view; look at the card and place the find. | Letters: the find is a black disc with its letter and a gold ring (`V`; `?` at Christmas), green or red once placed. Faces: its drawing whole with a gold edge. |
 | MT-33.2 | The lightbulb on the cards | A card with more statements to give. | A lightbulb where the "+" was; it adds one statement; TalkBack says the same as before. |
 | MT-33.3 | The object card | Glossary, a bed (and a sofa, a long bench). | "If someone is standing on one of the squares, it is considered "on" the bed, not "beside" the adjacent bed square." with each object's own name. |
+
+### MT-34: The lessons round (2026-12-02)
+
+Not run. The owner's rulings of 2026-12-02 on the lessons (APP-GAM-008).
+
+| Id | What | Steps | Expected |
+|---|---|---|---|
+| MT-34.1 | One card at the end | Play lessons 1, 4 and 8 to the end. | When the last piece goes on, the lesson card goes; the solved card shows the stamp, the sentence, then (lessons 4 and 8) "A tip for later" and its text, then one "Next lesson" across the card, all seen without scrolling on the phone. |
+| MT-34.2 | The card and the barrel | Lesson 4, step 2. | The barrel and the square above it are lit and both seen; the card lies under them. |
+| MT-34.3 | No card over a lit place | Walk every lesson once on the phone. | No card ever lies on a lit square, card or button. On a small phone, in lesson 2's "The marks", the card's text may scroll (a bar at its right shows it). |
+| MT-34.4 | Back asks | In a lesson after the first Next, press the phone's Back. Then Stay; then Skip and the bar's arrow; then Leave. | "Leave the lesson? You will start it again from the beginning." with Stay and Leave; Stay keeps the step; Leave goes to the list; opening the lesson again starts at 1. On the first step, and after solving, Back leaves at once. |
+| MT-34.5 | A missed tap | On a step that says "Your move", tap another square, then the dimmed list. | The lit square glows gold and the card shakes once, no words; the step still waits. With "Remove animations" on in Android's settings: nothing moves, the outline only thickens for a moment. |
+| MT-34.6 | Lesson 9 | Steps 7 and 8. | "Three chairs are left, in the Lobby, the Bar and the Garden; exactly two of them were used." and "Not Anna: Anna's statement allows no other man with Anna, and the victim is a man." With the cats: "male", "the mouse". |
+| MT-34.7 | Lesson 11 | Step "Where Ava was". | Only column 2, row 3 is lit. |
+| MT-34.8 | Other languages | Repeat 34.1, 34.4 and 34.6 in French and Polish. | The texts read whole; the question fits its card. |
+
+### MT-35: The play round (2026-12-02)
+
+Not run. The play-screen agent's round.
+
+| Id | What | Steps | Expected |
+|---|---|---|---|
+| MT-35.1 | Cases made ahead | Play a minute, then Generate on each tab; background the app while a Very hard case is being made, return. | Each opens at once; the case being made carries on. |
+| MT-35.2 | Tabs on a big grid | A 12x12 case. | Tab names readable, tabs over objects see-through, no door, window or head hidden by a tab. |
+| MT-35.3 | Wrong square | Wrong placements, in each mode. | Each card's line names a reason. |
+
+
+### MT-36: The look of each mode (2026-12-02)
+
+Not run. APP-UX-015; pictures in `output/shots/themes/`.
+
+| Id | What | Steps | Expected |
+|---|---|---|---|
+| MT-36.1 | Christmas | Menu, Christmas mode; the list; a case; a hint; solve it. | Pale-blue snowy paper; snow, fairy lights and a holly sprig on a band above the title; holly on the hint note's top corners, snow on the solved card's. Nothing covers the grid, a statement or a button; the phone's clock and battery stay readable over the wood. Cosy, not cluttered? |
+| MT-36.2 | Cats | The same in cat mode. | Cream paper with faint paw prints; ginger number discs; a ginger tail on the hint note, paw prints on the solved card; the bar as in Detective. |
+| MT-36.3 | Detective | The same in Detective mode. | As before the looks: no ornament, the paper and the ink of before. |
+| MT-36.4 | Switching | Switch the mode on the menu of the list, both ways. | The look changes at once, no flash of the other mode. |
+| MT-36.5 | Reading | Read the list rows and the cards in each mode, in daylight. | Every line reads easily on its paper. |

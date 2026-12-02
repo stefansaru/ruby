@@ -372,3 +372,37 @@ pawn with its letter on a spot, since 2026-11-26). The choice is saved
   in the game, and no case uses them. Open for the owner (TODO 125): draw the names of a
   case from all twenty-two pairs, which changes the letters on the grid from A to K into
   any eleven letters and makes every pack again.
+
+## The look of each mode (added 2026-12-02; APP-UX-015)
+
+Owner, 2026-12-01: "update the theme for Christmas mode and for cat mode. We should
+change the background / border colours and add some kind of ornaments." The owner chose
+approach (c) of `output/progress/theme_investigation_2026-12-01.md` (colour tokens and
+ornament sprites laid over the one drawn kit) and answered its questions the same
+night; 2026-12-02: "Start now", Christmas complete and the cats with what is drawn.
+
+| | Detective | Cats | Christmas |
+|---|---|---|---|
+| Paper | the cream paper | cream with faint paw prints | snowy pale blue |
+| Ink of text | as before | warm brown `#3A2214` | winter blue `#1C2838` |
+| Accent (number discs) | tan | ginger `#EDAE6E` | ice `#C6DAEA` |
+| Top bar | as before | the peeking cat on a band, when drawn | a band: snow, fairy lights, a holly sprig |
+| Hint note, top corners | none | a ginger tail (left); peeking cats when drawn | holly, left and right |
+| Solved card, top corners | none | paw prints (right) | snow with icicles |
+
+- **Unchanged in every mode**: the grid's border and crosses (`boardInk`; owner, Q9:
+  they stay dark for reading), the fonts, the words, the buttons and the wood.
+- **No ornament shows a find** (no yarn, no star, no bell...). Reason: the player looks
+  for the find on the screen.
+- **Still**: nothing moves (owner, Q7).
+- **The code**: `ModeLook` in `lib/theme/mode_look.dart` is a theme extension, one per
+  mode, made by `lookFor` (`lib/widgets/ui_art.dart`) from the mode and the art; the app's
+  theme follows `Progress.mode` and the art; a case told in another mode than the menu's
+  (a Christmas case is always one) wraps itself in its own look. Each place lists the
+  drawings that may fill it in order, and the first one drawn AND listed in its mode's
+  `assets/art/ui/ornaments/<mode>/ornaments.json` is laid: so the three peeking cats,
+  asked again (docs/Art.md 12.19), show by themselves when cut, and a drawing in the
+  folder but not in the list (the rejected `paw_trail.png`) never shows.
+- **A second kit later, piece by piece**: a drawing `<name>_<mode>` of the kit
+  (`panel_bar_christmas`, `paper_cat`) is taken in that mode instead of `<name>`, with
+  no code (a panel also needs its insets in `panels.json`).

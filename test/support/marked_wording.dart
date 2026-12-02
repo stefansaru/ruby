@@ -13,6 +13,7 @@ import 'package:ruby/engine/logic_solver.dart';
 import 'package:ruby/engine/model.dart';
 import 'package:ruby/engine/story.dart';
 import 'package:ruby/engine/tier.dart';
+import 'package:ruby/engine/wrong_square.dart';
 
 /// What every string of [MarkedWording] starts with.
 const String mark = '\u00A4';
@@ -63,6 +64,9 @@ const List<String> markedGetters = <String>[
   'walkNext',
   'walkDone',
   'walkYourMove',
+  'lessonLeaveAsk',
+  'lessonLeave',
+  'lessonStay',
 ];
 
 class MarkedWording extends WordingEnGb {
@@ -160,6 +164,12 @@ class MarkedWording extends WordingEnGb {
   String get walkDone => _m(super.walkDone);
   @override
   String get walkYourMove => _m(super.walkYourMove);
+  @override
+  String get lessonLeaveAsk => _m(super.lessonLeaveAsk);
+  @override
+  String get lessonLeave => _m(super.lessonLeave);
+  @override
+  String get lessonStay => _m(super.lessonStay);
   // ---- names ----
   @override
   String name(NameKind kind, String key, {String? place}) =>
@@ -263,9 +273,6 @@ class MarkedWording extends WordingEnGb {
   String packLine(String place, String size, int people, Mode mode) =>
       _m(const WordingEnGb().packLine(place, size, people, mode));
   @override
-  String noticeMisplaced(CaseDef c, int person, Mode mode) =>
-      _m(super.noticeMisplaced(c, person, mode));
-  @override
-  String noticeFitsButWrong(CaseDef c, int person, Mode mode) =>
-      _m(super.noticeFitsButWrong(c, person, mode));
+  String wrongSquare(CaseDef c, int person, WrongWhy why, Mode mode) =>
+      _m(super.wrongSquare(c, person, why, mode));
 }

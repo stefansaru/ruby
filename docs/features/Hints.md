@@ -256,7 +256,9 @@ See [Tutorial.md](Tutorial.md).
 - **Right or wrong is shown at once** on every placed piece, green or red with
   a tick or a cross
   ([APP-GAM-015](../requirements/app_requirements/gam/APP-GAM-015.md)); the
-  card of somebody on a wrong square says "Incorrectly placed."
+  card of somebody on a wrong square says, in one line, "Wrong square: " and the
+  first reason the hint gives ("Wrong square: Beth shares row 2 with Anna.";
+  owner, 2026-12-02; until then "Incorrectly placed.")
 - **Statements show a tick or a cross** as people are placed: a tick when the
   placements fit the statement, a cross when they contradict it, an empty ring
   until then. A statement about everybody else ("the only one beside a chair",

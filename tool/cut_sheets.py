@@ -66,7 +66,8 @@
                                   packs, and bookshelf.png, bookshelf_2.png
                                   (2026-12-01; prompts.variants)
   sprites/objects_long_40.png  -> assets/art/wide/service_counter_h1.png, _v1,
-                                  _h2, _v2 and service_counter.png
+                                  _h2, _v2 and service_counter.png; _42 the
+                                  same for kitchen_worktop (2026-12-02)
   sprites/floor_tile.png       -> assets/art/floors/tile.png, over the tile of
                                   the terrain sheet, if it passes its check
   sprites/ui_magnifier.png, ui_icons_1.png, ui_icons_2.png, ui_marks.png,
@@ -112,6 +113,7 @@ from PIL import Image, ImageChops
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import write_sprite_prompts as prompts  # noqa: E402
+import cut_sheets_extra as extra  # noqa: E402  (atomic writes, ornaments; 2026-12-02)
 
 ROOT = Path(__file__).resolve().parent.parent
 SPRITES = ROOT / "sprites"
@@ -180,10 +182,10 @@ def is_magenta(p):
     return p[0] > 180 and p[1] < 110 and p[2] > 180
 
 
-def cells_of(im, is_line, cols, rows, name):
+def cells_of(im, is_line, cols, rows, name, share=0.5):
     if name in ON_BLACK:
         return grey_cells(name, cols, rows)
-    vertical, horizontal = find_lines(im, is_line)
+    vertical, horizontal = find_lines(im, is_line, share)
     xs, ys = gaps(vertical, im.size[0]), gaps(horizontal, im.size[1])
 
     def without_margin(spans, want):
@@ -472,9 +474,7 @@ def must_be_cut_out(im, name):
 
 
 def save(tile, folder, name):
-    out = ART / folder
-    out.mkdir(parents=True, exist_ok=True)
-    tile.save(out / f"{file_name(name)}.png", optimize=True)
+    extra.save_png(tile, ART / folder / f"{file_name(name)}.png")  # atomic
 
 
 def cut_objects(sheet, names, cols=4, rows=3, folder="objects"):
@@ -1341,8 +1341,10 @@ def cut_long_sheet(sheet):
     # outlines of the roofs and sills of two long buses line up across the
     # whole sheet and pass for grid lines (objects_long_35, 2026-12-01:
     # "2 x 4 cells"), so the lines are looked for only near an even split.
-    grid = (even_cells(im, cols, rows) if spec.get("short")
-            else cells_of(im, is_black, cols, rows, sheet))
+    # (Also a sheet marked "even": the kitchen worktop's standing outlines
+    # line up across both rows and passed for grid lines, 2026-12-02.)
+    grid = (even_cells(im, cols, rows) if spec.get("short") or spec.get("even")
+            else cells_of(im, is_black, cols, rows, sheet, spec.get("share", 0.5)))
     done = 0
     for i, cell in enumerate(spec["cells"]):
         if cell is None:
@@ -1777,9 +1779,7 @@ def cut_panels():
             save(tile, "ui", name)
             table[name] = dict(width=tile.width, height=tile.height, **border)
         done += 1
-    out = ART / "ui"
-    out.mkdir(parents=True, exist_ok=True)
-    (out / "panels.json").write_text(json.dumps(table, indent=1) + "\n", encoding="utf-8")
+    extra.write_text(ART / "ui" / "panels.json", json.dumps(table, indent=1) + "\n")
     return done
 
 
@@ -1837,44 +1837,8 @@ def cut_redraw(sheet):
 
 
 def cut_ornaments(sheet):
-    """The ornaments of a mode (docs/Art.md 12.16) to ui/ornaments/<mode>/,
-    with ornaments.json: a piece cropped, longer side TILE, not centred (a
-    corner piece keeps its corner); a strip cropped, longer side 3 TILE, its
-    ends a quarter of its width each as nine-slice insets; the paper as
-    ui/paper.png is cut."""
-    import json
-    o = prompts.ornaments
-    im = load(sheet)
-    if im is None:
-        return 0
-    must_be_cut_out(im, sheet)
-    folder = f"ui/ornaments/{o.MODES[sheet]}"
-    grid = even_cells(im, 4, 2)
-    table, done = {}, 0
-    for i, (name, kind, _) in enumerate(o.ORNAMENTS[sheet]):
-        box = drawing_box(im, grid[i // 4][i % 4])
-        if box is None:
-            print(f"     {sheet}: cell {i + 1} ({name}) is empty; NOT cut")
-            continue
-        piece = im.crop(box)
-        if kind == "paper":
-            inset = round(0.06 * min(piece.size))
-            piece = piece.crop((inset, inset, piece.width - inset, piece.height - inset))
-            tile = piece.resize((TILE, TILE), Image.LANCZOS).convert("RGB")
-            table[name] = dict(width=TILE, height=TILE, tile=True)
-        else:
-            k = (3 * TILE if kind == "strip" else TILE) / max(piece.size)
-            tile = piece.resize((max(1, round(piece.width * k)),
-                                 max(1, round(piece.height * k))), Image.LANCZOS)
-            table[name] = dict(width=tile.width, height=tile.height)
-            if kind == "strip":
-                table[name].update(left=tile.width // 4, right=tile.width // 4, top=0,
-                                   bottom=0)
-        save(tile, folder, name)
-        done += 1
-    (ART / folder / "ornaments.json").write_text(json.dumps(table, indent=1) + "\n",
-                                                 encoding="utf-8")
-    return done
+    """The ornaments of a mode (docs/Art.md 12.16): tool/cut_sheets_extra.py."""
+    return extra.cut_ornaments(sheet, sys.modules[__name__])
 
 
 def cut_icon():
@@ -1936,6 +1900,8 @@ def main():
         **{f"second variants: {sheet}": cut_objects(
             sheet, prompts.variants.variant_files(sheet), 4, 2)
            for sheet in prompts.variants.VARIANT_SHEETS},
+        # The ball basket of the Gym (2026-12-02, docs/Art.md 12.20): new files.
+        "ball basket": cut_objects(prompts.rooms.ONE_SHEET, prompts.rooms.ONE_FILES, 2, 1),
         "Christmas sleigh": cut_alone("christmas_wide", prompts.CHRISTMAS_WIDE[0]),
         "new places: objects, sheet 1": cut_objects("places_objects_1", prompts.MORE_SHEET_1),
         "new places: objects, sheet 2": cut_objects(

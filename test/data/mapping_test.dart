@@ -4,6 +4,7 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:ruby/data/cases.dart';
 import 'package:ruby/data/christmas.dart';
+import 'package:ruby/data/more_settings.dart';
 import 'package:ruby/data/settings.dart';
 import 'package:ruby/engine/case_text.dart';
 import 'package:ruby/engine/lang/en/en_gb.dart';
@@ -135,11 +136,190 @@ void main() {
         expect(rooms('counter'), isNot(contains(room)));
         expect(rooms('shelf'), isNot(contains(room)));
       }
-      // The rooms that lost the shelf and read as rooms with books.
+      // The counter's drawing has a till: a shop or cafe counter, not a
+      // kitchen worktop (owner, 2026-12-02). Kitchens, the Galley and the
+      // Pantry keep the corner counter (a sink and pans).
+      expect(rooms('counter'), <String>{
+        'Cafe', 'Canteen', 'Dining Car', 'Bar', 'Bakery', 'Inn', //
+      });
       expect(
-        rooms('bookcase'),
-        containsAll(<String>['Library', 'Hall', 'Bank']),
+        rooms('corner counter'),
+        containsAll(<String>['Kitchen', 'Galley', 'Pantry']),
       );
+      // The rooms that lost the shelf and read as rooms with books; the
+      // Bank's bookcase was a misfit (2026-12-02); it waits for the service
+      // counter, and every Kitchen and the Galley a kitchen worktop.
+      expect(rooms('bookcase'), containsAll(<String>['Library', 'Hall']));
+      expect(rooms('bookcase'), isNot(contains('Bank')));
+      // The service counter is drawn only standing so far; it waits in no
+      // room of the packs until its lying drawing comes (2026-12-02).
+      expect(rooms('service counter'), isEmpty);
+      expect(rooms('bookshelf'), containsAll(<String>['Library', 'Hall']));
+      expect(rooms('kitchen worktop'), <String>{'Kitchen', 'Galley'});
+    });
+
+    test('GEN-029 the sweep of 2026-12-02: a ladder only where work is done, '
+        'park benches and street bins outdoors, no banquet in a workroom', () {
+      // The owner's rulings on the emulator sweep
+      // (output/explore_emulator_2026-12-01/report.md), each judged from
+      // the drawing: the ladder lies flat ("Only where work is done"), the
+      // green iron bench is a park bench, the bin a street bin, the long
+      // table a banquet with food.
+      Set<String> rooms(String name) => <String>{
+        for (final s in <SettingDef>[...settings, ...christmasSettings])
+          for (final k in s.kinds)
+            if (k.name == name)
+              for (final a in s.areas)
+                if (a.allows(k)) a.name,
+      };
+      expect(rooms('ladder'), <String>{
+        'Garage', 'Barn', 'Orchard', 'Luggage Car', 'Hold', //
+        'Pantry', 'Store Room', 'Loading Bay', 'Stalls', 'Hay Loft', //
+        'Sleigh Shed', //
+      });
+      // Outdoors only, and the bin also in the Garage.
+      for (final s in <SettingDef>[...settings, ...christmasSettings]) {
+        for (final a in s.areas.where((AreaSpec a) => a.indoor)) {
+          final names = <String>{
+            for (final k in s.kinds)
+              if (a.allows(k)) k.name,
+          };
+          expect(names, isNot(contains('bench')), reason: '${s.id} ${a.name}');
+          if (a.name != 'Garage') {
+            expect(names, isNot(contains('bin')), reason: '${s.id} ${a.name}');
+          }
+        }
+      }
+      for (final room in <String>[
+        'Classroom', 'Library', 'Bridge', 'Toy Bench', 'Paint Room', //
+        'Wrapping Room', 'Mail Room', 'Post Office', //
+      ]) {
+        expect(rooms('long table'), isNot(contains(room)), reason: room);
+      }
+      expect(rooms('log pile'), isNot(contains('Hold')));
+      // The Paint Room works at a workbench.
+      expect(rooms('workbench'), contains('Paint Room'));
+    });
+
+    test('GEN-029 GEN-046 every room of the packs lists three long or '
+        'cornered kinds and two of one square, but the rooms that wait for '
+        'a drawing that fits them', () {
+      // Owner, 2026-12-02: "Please remove all the misfits", and fill a room
+      // back only with drawings that truly fit it. These rooms have none to
+      // fill with; each waits for a drawing or for the owner to relax its
+      // minimum (output/progress/gen_misfits_2026-12-02.md, "Not filled").
+      const fewLong = <String>{
+        'home Garage', 'beach Dunes', 'beach Rocks', 'forest Cave', //
+        'train Engine', 'ship Hold', 'hotel Pool', 'workshop Toy Bench', //
+        'workshop Paint Room', 'stable Hay Loft', //
+        // These three wait for the lying drawing of the service counter.
+        'city Bank', 'workshop Mail Room', 'village Post Office', //
+      };
+      const fewSingle = <String>{'school Gym'};
+      final short = <String>{};
+      for (final s in <SettingDef>[...settings, ...christmasSettings]) {
+        for (final a in s.areas) {
+          final listed = s.kinds.where(a.allows);
+          final room = '${s.id} ${a.name}';
+          if (listed.where((KindSpec k) => k.wide).length < 3) short.add(room);
+          if (listed.where((KindSpec k) => !k.wide).length < 2) short.add(room);
+          // Every room keeps something long and something of one square.
+          expect(
+            listed.where((KindSpec k) => k.wide),
+            isNotEmpty,
+            reason: room,
+          );
+          expect(
+            listed.where((KindSpec k) => !k.wide),
+            isNotEmpty,
+            reason: room,
+          );
+        }
+      }
+      expect(short, <String>{...fewLong, ...fewSingle});
+    });
+
+    test(
+      'GEN-029 GEN-046 the three new kinds of 2026-12-02: a service '
+      'counter, a bookshelf and a kitchen worktop, each the same everywhere',
+      () {
+        expect(objectShapes('service counter'), <Shape>[Shape.two]);
+        expect(objectShapes('kitchen worktop'), <Shape>[Shape.two]);
+        expect(objectShapes('bookshelf'), <Shape>[Shape.one]);
+        for (final s in allSettings) {
+          for (final k in s.kinds) {
+            if (const <String>{
+              'service counter', 'bookshelf', 'kitchen worktop', //
+            }.contains(k.name)) {
+              expect(k.sit, isFalse, reason: '${s.id} ${k.name}');
+              expect(k.once, isFalse, reason: '${s.id} ${k.name}');
+            }
+          }
+        }
+        const gb = WordingEnGb();
+        const us = WordingEnUs();
+        expect(gb.name(NameKind.object, 'kitchen worktop'), 'kitchen worktop');
+        expect(
+          us.name(NameKind.object, 'kitchen worktop'),
+          'kitchen countertop',
+        );
+        expect(
+          gb.forms(NameKind.object, 'service counter')['a'],
+          'a service counter',
+        );
+      },
+    );
+
+    test('GEN-029 the second ruling of 2026-12-02: every borderline object '
+        'left its room', () {
+      bool lists(String place, String area, String kind) {
+        final s = findSetting(place)!;
+        final a = s.areas.firstWhere((AreaSpec x) => x.name == area);
+        return s.kinds.any((KindSpec k) => k.name == kind && a.allows(k));
+      }
+
+      for (final (place, area, kind) in const <(String, String, String)>[
+        ('ship', 'Hold', 'wardrobe'), ('ship', 'Hold', 'canoe'), //
+        ('train', 'Luggage Car', 'wardrobe'), ('hotel', 'Pool', 'surfboard'),
+        ('forest', 'Cave', 'fallen tree'), ('school', 'Gym', 'chair'),
+        ('workshop', 'Toy Bench', 'corner desk'),
+        ('workshop', 'Paint Room', 'corner desk'),
+        ('workshop', 'Mail Room', 'corner desk'),
+        ('village', 'Post Office', 'corner desk'),
+        ('beach', 'Rocks', 'log pile'), ('beach', 'Dunes', 'log pile'),
+        ('home', 'Garage', 'log pile'), ('stable', 'Hay Loft', 'long bench'),
+        ('stable', 'Hay Loft', 'corner bench'),
+        ('train', 'First Class', 'long table'), ('train', 'Engine', 'ladder'),
+        ('museum', 'Gift Shop', 'shelf'), ('city', 'Bank', 'bookcase'),
+        ('beach', 'Sand', 'boat'), ('stable', 'Frozen Pond', 'sleigh'),
+      ]) {
+        expect(lists(place, area, kind), isFalse, reason: '$kind in $area');
+      }
+      // The waiting places: no park bench or street bin indoors, no jar
+      // shelf outside food rooms and stores, no leafy tree in the snow.
+      const food = <String>{
+        'Kitchen', 'Bakery', 'Potting Shed', 'Cellar', 'Sweet Shop', //
+        'Chocolate Shop',
+      };
+      for (final s in moreSettings) {
+        for (final a in s.areas) {
+          final names = <String>{
+            for (final k in s.kinds)
+              if (a.allows(k)) k.name,
+          };
+          final room = '${s.id} ${a.name}';
+          if (a.indoor) {
+            expect(names, isNot(contains('bench')), reason: room);
+            expect(names, isNot(contains('bin')), reason: room);
+          } else {
+            expect(names, isNot(contains('mat')), reason: room);
+          }
+          if (!food.contains(a.name)) {
+            expect(names, isNot(contains('shelf')), reason: room);
+          }
+          if (s.christmas) expect(names, isNot(contains('tree')), reason: room);
+        }
+      }
     });
 
     test('GEN-048 the names of the room audit: a Christmas tree, a Suite and '

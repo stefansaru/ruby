@@ -1,0 +1,48 @@
+Create ONE pixel-art sheet of TWO DRAWINGS OF ONE OBJECT THAT FILLS ONE SQUARE, a sand DUNE with small cacti, in two variants, for the game described below.
+
+ABOUT THE GAME
+
+These sprites are for "Detective Sudoku", a cosy murder-mystery logic puzzle for phones. The screen shows a small map seen from above: a grid of square cells divided into named areas (Kitchen, Garden, Pond...) by thick walls. Objects stand on some cells. The player reads short clues ("She was beside a table", "He was on a chair") and places one suspect token per row and column until only one square is left for the victim; whoever shared the victim's area is the murderer. The mood is a board game on a rainy afternoon: warm, tidy, friendly. Nothing is shown of the crime itself.
+
+In the game one cell is drawn 30-56 pixels wide, so everything must read instantly at that size, and the player must be able to tell at a glance WHICH object is on a cell, because the clues name objects.
+
+ART STYLE
+
+- Crisp, low-resolution retro RPG pixel art, like a classic 16-bit game.
+- Crisp square pixels, a dark 1-2 pixel outline, a limited warm palette, subtle pixel shading only.
+- No anti-aliasing, no blur, no gradients, no painterly rendering, no smooth vector edges, no 3D, no photorealism.
+- Hand-made look: simple shapes, a few well-chosen details, the same outline weight and the same light direction (from the top left) on every drawing.
+- Cosy and family-friendly: no blood, no weapons, no bodies, nothing frightening.
+
+WHAT THIS IS FOR
+
+Each of these fills ONE map cell and NOBODY can be on it: it blocks the square (a suspect can only be beside it). So each must read as tall, solid and in the way, filling its cell with a strong DARK silhouette. This is how the player tells them apart from chairs and rugs, which a token can be placed on.
+
+WHY IT IS DRAWN AGAIN. Attach `objects_nature`: its dune (a low mound of pale sand with tufts of beach grass) is the drawing in the game today. It stands on a PALE SAND FLOOR in an area called Dunes, and there it looks like more sand that a token could be placed on. But NOBODY can stand on a dune: it blocks its square. The new dune must read at once as "not here": a TALLER, steeper mound with a strong dark outline and a darker shaded side, so that it stands out from a pale sand floor, and SMALL CACTI growing on it, which nobody would stand on. It must NOT look flat, low or soft like a rug, a towel or a mat.
+
+The game also has a CACTUS of its own (on `places_objects_2`: one TALL cactus with two arms and a pink flower, standing alone). This is NOT that object: here the SAND MOUND is the main shape and fills most of the drawing, and the cacti on it are SMALL, no taller than half the mound, so that the player still reads the word "dune". Attach `objects_outdoor` (the rock and the bush) and `places_objects_2` (the cactus) too: the same chunky pixels, the same dark outline, the same flat shading, the same light from the top left and the same size of drawing as the objects there.
+
+TWO VARIANTS. The two drawings are the SAME KIND of thing, the same size, view and footprint, and the player must read the same word for both; they differ in colour and in the details listed.
+
+WHAT TO DRAW - 2 CELLS, LEFT TO RIGHT
+
+Row 1: 1. DUNE, VARIANT 1: a steep, clearly RAISED mound of GOLDEN sand, wider than tall, with a sharp crest and its shaded side in a DARKER ORANGE-BROWN on the right, ringed at its foot by a dark outline and a few small pebbles; on it grow TWO SMALL CACTI: a short upright green cactus with ONE little arm on the left slope, and a round BARREL cactus with a tiny yellow flower near the crest. No grass; 2. DUNE, VARIANT 2: the same steep raised mound in WARMER ORANGE-RED desert sand, its crest leaning the other way (shaded side on the LEFT), with THREE SMALL CACTI on it: a flat-padded PRICKLY PEAR with two pink fruits, a short upright cactus with two little arms, and a tiny round cactus at its foot; one dry brown twig. No grass.
+
+SHEET LAYOUT - ONE IMAGE, 2 COLUMNS x 1 ROW
+
+- ONE image with the aspect ratio 16:9, divided into EXACTLY 2 columns x 1 rows = 2 cells OF EQUAL SIZE: every column has the same width and every row the same height.
+- With this aspect ratio a cell is NOT exactly square: it is a little taller than it is wide. That is fine and expected. What matters is that the grid lines are straight and all cells are the same size. NEVER stretch or squash a drawing to fit its cell: every drawing keeps its true proportions and is centred in its cell, with white left over above and below it or at its sides.
+- Draw the cell borders as THIN 1-PIXEL SOLID BLACK LINES (#000000) between all cells and around the outside edge, so every cell is a closed box.
+- The background inside every cell is plain solid WHITE (#FFFFFF). It is cut away afterwards, so draw NO floor, NO grass, NO shadow and NO scenery behind anything.
+- NO PURE WHITE INSIDE A DRAWING: white is cut away by colour. Use cream, pale grey or pale blue instead, and give every drawing a dark 1-2 pixel outline all the way round.
+- No text, labels, numbers or arrows anywhere on the image.
+- Each drawing is centred in its cell and fills about 80% of its WIDTH, with a clear white margin on every side. NOTHING touches a grid line.
+- Both drawings share one scale and one viewpoint: seen from the front and slightly above, as in a classic top-down RPG.
+
+FINAL CHECK
+
+- 2 x 1 equal cells, thin black grid, white background; NO sand floor drawn round the dunes.
+- Each is a raised sand mound with two or three SMALL cacti on it: plainly a dune, plainly not a cactus, plainly not a place to stand.
+- No grass tufts, no beach things, no writing.
+- No pure white inside anything (use cream or pale blue); dark outlines everywhere.
+- It can be named at 40 pixels.

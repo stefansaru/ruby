@@ -8,7 +8,9 @@ import '../engine/wording.dart';
 import '../lessons/telling.dart';
 import '../services/progress.dart';
 import '../services/random_case.dart';
+import '../services/ready_cases.dart';
 import '../services/sounds.dart';
+import '../theme/mode_look.dart';
 import '../widgets/ui_art.dart';
 import 'app_menu.dart';
 import 'case_screen.dart';
@@ -40,19 +42,21 @@ class _HomeScreenState extends State<HomeScreen> {
   Future<void> _makeRandom(Tier tier, {required bool christmas}) async {
     if (making != null) return;
     Sounds.play(Sfx.randomStart);
-    setState(() => making = tier);
-    String? text;
+    // Made ahead while the player played (APP-GAM-018): opened at once,
+    // without the line that says a case is being made.
+    var text = ReadyCases.take(tier, christmas: christmas);
     var given = false;
-    try {
-      text = christmas
-          ? await RandomCases.christmasInBackground(tier)
-          : await RandomCases.inBackground(tier);
-    } on Object catch (e) {
-      debugPrint('no random case: $e');
-      given = e is StateError && e.message == RandomCases.givenUp;
+    if (text == null) {
+      setState(() => making = tier);
+      try {
+        text = await ReadyCases.make(tier, christmas: christmas);
+      } on Object catch (e) {
+        debugPrint('no random case: $e');
+        given = e is StateError && e.message == RandomCases.givenUp;
+      }
+      if (!mounted) return;
+      setState(() => making = null);
     }
-    if (!mounted) return;
-    setState(() => making = null);
     // Given up by the player: nothing to say.
     if (given) return;
     Sounds.play(text == null ? Sfx.errorBlocked : Sfx.randomReady);
@@ -116,6 +120,7 @@ class _HomeScreenState extends State<HomeScreen> {
       child: Scaffold(
         backgroundColor: Colors.transparent,
         appBar: PixelAppBar(
+          look: ModeLook.of(context),
           title: Text(title),
           actions: const <Widget>[AppMenu()],
           bottom: PixelTabBar(
@@ -222,14 +227,16 @@ Widget _rowEnd({required bool solved}) => solved
       )
     : const UiIcon(UiArt.next, fallback: Icons.chevron_right, size: 20);
 
-/// The number of a row: on paper a disc of the tabs' tan with dark ink,
+/// The number of a row: on paper a disc of the mode's accent (the tabs'
+/// tan; ginger for the cats, ice at Christmas; APP-UX-015) with its ink,
 /// so it belongs to the wood and paper round it; without the art the
 /// theme's disc of before.
-Widget _rowNumber(int n) {
+Widget _rowNumber(BuildContext context, int n) {
   final drawn = hasPanel(UiArt.panelTab);
+  final look = ModeLook.of(context);
   return CircleAvatar(
-    backgroundColor: drawn ? const Color(0xFFD7B98D) : null,
-    foregroundColor: drawn ? UiArt.ink : null,
+    backgroundColor: drawn ? look.accent : null,
+    foregroundColor: drawn ? look.ink : null,
     child: Text('$n'),
   );
 }
@@ -258,7 +265,7 @@ class _LessonList extends StatelessWidget {
         final c = readHeader(lessons[i].text);
         return ListTile(
           key: ValueKey<String>(c.id),
-          leading: _rowNumber(i + 1),
+          leading: _rowNumber(context, i + 1),
           title: Text(words.caseTitle(c.id, c.title)),
           subtitle: Text(
             lessonText(lessons[i].teaches, lessonCase(lessons[i], mode), mode),
@@ -292,7 +299,7 @@ class _PackList extends StatelessWidget {
             .map(((int, int) g) => '${g.$1}x${g.$2}')
             .join(' + ');
         return ListTile(
-          leading: _rowNumber(i + 1),
+          leading: _rowNumber(context, i + 1),
           title: Text(words.caseTitle(c.id, c.title)),
           subtitle: Text(
             words.packLine(c.setting, size, c.people, Progress.mode.value),

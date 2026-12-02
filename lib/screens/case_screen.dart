@@ -14,8 +14,10 @@ import '../engine/wording.dart';
 import '../lessons/telling.dart';
 import '../services/progress.dart';
 import '../services/random_case.dart';
+import '../services/ready_cases.dart';
 import '../services/sounds.dart';
 import '../theme/faces.dart';
+import '../theme/mode_look.dart';
 import '../theme/palette.dart';
 import '../widgets/art.dart';
 import '../widgets/bar_title.dart';
@@ -75,6 +77,22 @@ class CaseScreen extends StatefulWidget {
 class _CaseScreenState extends State<CaseScreen> with TickerProviderStateMixin {
   /// The lesson being played, or null for an ordinary case.
   late final Lesson? lesson = widget.lessons?[widget.index];
+
+  /// The steps its walkthrough leads through; its tips are said by the
+  /// solved card instead (owner, 2026-12-02: one card at the end).
+  late final List<LessonStep> walkSteps = lesson?.walk ?? const <LessonStep>[];
+
+  /// How often a tap has missed what the step lights: each one makes the
+  /// lit place pulse and the card shake (owner, 2026-12-02; APP-GAM-008).
+  int missed = 0;
+
+  /// The player has done something in the lesson that Back would lose: a
+  /// step read or a piece placed. Back then asks first (owner,
+  /// 2026-12-02; APP-GAM-008).
+  bool get _lessonUnderway =>
+      lesson != null &&
+      !(session.complete && session.solved) &&
+      (!session.empty || (step ?? 1) > 0);
 
   late final CaseSession session = CaseSession(
     lesson == null
@@ -283,7 +301,7 @@ class _CaseScreenState extends State<CaseScreen> with TickerProviderStateMixin {
     Progress.heads.addListener(_retold);
     Progress.gridNumbers.addListener(_retold);
     Progress.language.addListener(_respoken);
-    if (lesson != null && lesson!.steps.isNotEmpty) {
+    if (walkSteps.isNotEmpty) {
       step = 0;
       _enterStep();
     }
@@ -301,6 +319,7 @@ class _CaseScreenState extends State<CaseScreen> with TickerProviderStateMixin {
     targetPulse.dispose();
     pulse.dispose();
     cardsScroll.dispose();
+    tipsScroll.dispose();
     super.dispose();
   }
 
@@ -346,7 +365,7 @@ class _CaseScreenState extends State<CaseScreen> with TickerProviderStateMixin {
     return now == null || now.act == act || now.act == or;
   }
 
-  LessonStep? get _step => step == null ? null : lesson!.steps[step!];
+  LessonStep? get _step => step == null ? null : walkSteps[step!];
 
   /// Gets the board ready for the step now on screen.
   void _enterStep() {
@@ -392,13 +411,32 @@ class _CaseScreenState extends State<CaseScreen> with TickerProviderStateMixin {
     Sounds.play(Sfx.lessonNext);
     setState(() {
       final next = step! + 1;
-      step = next < lesson!.steps.length ? next : null;
+      step = next < walkSteps.length ? next : null;
       holes = const <Rect>[];
       _enterStep();
     });
   }
 
   void _skipSteps() => setState(() => step = null);
+
+  /// A tap missed what the step waits for: the lit place pulses and the
+  /// card shakes, with no words (owner, 2026-12-02; APP-GAM-008).
+  void _miss() => setState(() => missed++);
+
+  /// Back in a lesson that is under way asks first (owner, 2026-12-02;
+  /// APP-GAM-008): leaving starts the lesson again from its beginning.
+  Future<void> _back() async {
+    _idle?.cancel();
+    Sounds.play(Sfx.menuOpen);
+    final leave = await askLeaveLesson(context);
+    if (!mounted) return;
+    if (!leave) {
+      Sounds.play(Sfx.menuClose);
+      _restartIdle();
+      return;
+    }
+    Navigator.of(context).pop();
+  }
 
   /// Finds what the step lights on the screen as it is laid out now.
   void _measure() {
@@ -499,8 +537,6 @@ class _CaseScreenState extends State<CaseScreen> with TickerProviderStateMixin {
         return one(restartKey);
       case SpotKind.message:
         return one(messageKey);
-      case SpotKind.solved:
-        return one(solvedKey);
     }
   }
 
@@ -543,6 +579,7 @@ class _CaseScreenState extends State<CaseScreen> with TickerProviderStateMixin {
     if (now != null &&
         now.act == Act.place &&
         cell != lessonSquare(c, now.square)) {
+      _miss();
       return;
     }
     _placeOrLift(cell);
@@ -765,47 +802,75 @@ class _CaseScreenState extends State<CaseScreen> with TickerProviderStateMixin {
     _did(Act.restart);
   }
 
+  /// The case is drawn in the look of its own mode (APP-UX-015): the same
+  /// as the menu's today, but a Christmas case is always told as one.
   @override
   Widget build(BuildContext context) {
+    final look = lookFor(mode, Art.loaded.value);
+    if (ModeLook.of(context) == look) return _page(context);
+    return Theme(
+      data: withLook(Theme.of(context), look),
+      child: Builder(builder: _page),
+    );
+  }
+
+  Widget _page(BuildContext context) {
     final marks = _marks;
+    // Two grids of the same shape stand edge to edge and show the row
+    // numbers between them once, in the middle of the gap (owner,
+    // 2026-12-02; APP-UX-010): not "1 1".
+    final share =
+        numbers &&
+        c.grids.length == 2 &&
+        c.grids[0].rows == c.grids[1].rows &&
+        c.grids[0].cols == c.grids[1].cols;
     final board = Row(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: <Widget>[
         for (var g = 0; g < c.grids.length; g++)
           Expanded(
-            child: Column(
-              mainAxisSize: MainAxisSize.min,
-              children: <Widget>[
-                if (c.grids.length > 1)
-                  Text(
-                    words.name(NameKind.grid, c.grids[g].label),
-                    style: Theme.of(context).textTheme.labelLarge,
-                  ),
-                // Flexible: the grid also shrinks to the height it is
-                // given, so a wide or short screen never clips its rows.
-                Flexible(
-                  child: KeyedSubtree(
-                    key: gridKeys[g],
-                    child: CaseGrid(
-                      key: ValueKey<String>('grid-$g'),
-                      session: session,
-                      gridIndex: g,
-                      onTapCell: _tapCell,
-                      onLongPressCell: _noteCell,
-                      mode: mode,
-                      heads: Progress.heads.value,
-                      numbers: numbers,
-                      marks: marks,
-                      pulse: pulse,
-                      glass: glassAt,
-                      glassPop: glassSize,
-                      target: found,
-                      targetPulse: targetPulse,
-                      steady: steady,
+            child: Align(
+              alignment: !share
+                  ? Alignment.topCenter
+                  : (g == 0 ? Alignment.topRight : Alignment.topLeft),
+              heightFactor: 1,
+              child: Column(
+                mainAxisSize: MainAxisSize.min,
+                children: <Widget>[
+                  if (c.grids.length > 1)
+                    Text(
+                      words.name(NameKind.grid, c.grids[g].label),
+                      style: Theme.of(context).textTheme.labelLarge,
+                    ),
+                  // Flexible: the grid also shrinks to the height it is
+                  // given, so a wide or short screen never clips its rows.
+                  Flexible(
+                    child: KeyedSubtree(
+                      key: gridKeys[g],
+                      child: CaseGrid(
+                        key: ValueKey<String>('grid-$g'),
+                        session: session,
+                        gridIndex: g,
+                        onTapCell: _tapCell,
+                        onLongPressCell: _noteCell,
+                        mode: mode,
+                        heads: Progress.heads.value,
+                        numbers: numbers,
+                        marks: marks,
+                        pulse: pulse,
+                        glass: glassAt,
+                        glassPop: glassSize,
+                        target: found,
+                        targetPulse: targetPulse,
+                        steady: steady,
+                        joined: !share
+                            ? null
+                            : (g == 0 ? Side.east : Side.west),
+                      ),
                     ),
                   ),
-                ),
-              ],
+                ],
+              ),
             ),
           ),
       ],
@@ -826,9 +891,13 @@ class _CaseScreenState extends State<CaseScreen> with TickerProviderStateMixin {
     final notices = Padding(
       padding: const EdgeInsets.symmetric(horizontal: 12),
       child: Column(
+        mainAxisSize: MainAxisSize.min,
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: <Widget>[
-          if (session.complete && session.solved) _solvedCard(context),
+          if (_tipsShown)
+            Flexible(child: _solvedCard(context))
+          else if (session.complete && session.solved)
+            _solvedCard(context),
           if (message != null) _messageCard(context),
         ],
       ),
@@ -860,52 +929,62 @@ class _CaseScreenState extends State<CaseScreen> with TickerProviderStateMixin {
       ),
     );
 
-    final cards = Column(
-      children: <Widget>[
-        // A long hint scrolls inside its share of the screen, so it can
-        // never push the statements off it. A solved case has more room:
-        // its card with the stamp and two buttons is what matters then,
-        // and in a long language it would not fit in less (2026-12-01).
-        // The bar of a hint shares it with any notice: its sentence
-        // scrolls inside it and its buttons stay where the thumb is.
-        ConstrainedBox(
-          constraints: BoxConstraints(
-            maxHeight:
-                MediaQuery.sizeOf(context).height *
-                (session.complete && session.solved
-                    ? 0.42
-                    : walk != null
-                    ? 0.34
-                    : 0.3),
-          ),
-          child: Column(
-            mainAxisSize: MainAxisSize.min,
-            children: <Widget>[
-              if (walk != null)
-                Flexible(
-                  flex: 3,
-                  child: Padding(
-                    padding: const EdgeInsets.symmetric(horizontal: 12),
-                    // On a low screen the share is too small for the count
-                    // and the buttons: then the whole bar scrolls.
-                    child: LayoutBuilder(
-                      builder: (context, box) => box.maxHeight < 200
-                          ? SingleChildScrollView(
-                              child: _hintBar(context, roomy: false),
-                            )
-                          : _hintBar(context),
+    final cards = LayoutBuilder(
+      builder: (context, box) => Column(
+        children: <Widget>[
+          // A long hint scrolls inside its share of the screen, so it can
+          // never push the statements off it. A solved case has more room:
+          // its card with the stamp and two buttons is what matters then,
+          // and in a long language it would not fit in less (2026-12-01).
+          // The bar of a hint shares it with any notice: its sentence
+          // scrolls inside it and its buttons stay where the thumb is.
+          ConstrainedBox(
+            constraints: BoxConstraints(
+              // A solved lesson with tips takes what it needs, up to the
+              // whole of the room under the grid: its tips are above
+              // "Next lesson", which must be seen (owner, 2026-12-02).
+              maxHeight: _tipsShown
+                  ? box.maxHeight
+                  : MediaQuery.sizeOf(context).height *
+                        (session.complete && session.solved
+                            ? 0.42
+                            : walk != null
+                            ? 0.34
+                            : 0.3),
+            ),
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              children: <Widget>[
+                if (walk != null)
+                  Flexible(
+                    flex: 3,
+                    child: Padding(
+                      padding: const EdgeInsets.symmetric(horizontal: 12),
+                      // On a low screen the share is too small for the count
+                      // and the buttons: then the whole bar scrolls.
+                      child: LayoutBuilder(
+                        builder: (context, box) => box.maxHeight < 200
+                            ? SingleChildScrollView(
+                                child: _hintBar(context, roomy: false),
+                              )
+                            : _hintBar(context),
+                      ),
                     ),
                   ),
-                ),
-              // Only when there is one: an empty share would take room
-              // from the bar.
-              if (message != null || (session.complete && session.solved))
-                Flexible(child: SingleChildScrollView(child: notices)),
-            ],
+                // Only when there is one: an empty share would take room
+                // from the bar.
+                if (message != null || (session.complete && session.solved))
+                  Flexible(
+                    child: _tipsShown
+                        ? notices
+                        : SingleChildScrollView(child: notices),
+                  ),
+              ],
+            ),
           ),
-        ),
-        Expanded(child: list),
-      ],
+          Expanded(child: list),
+        ],
+      ),
     );
 
     final now = _step;
@@ -920,6 +999,7 @@ class _CaseScreenState extends State<CaseScreen> with TickerProviderStateMixin {
     final screen = Scaffold(
       backgroundColor: Colors.transparent,
       appBar: PixelAppBar(
+        look: ModeLook.of(context),
         // Whole, on two lines when it is long: never cut with "…".
         title: BarTitle(words.caseTitle(c.id, c.title)),
         actions: <Widget>[
@@ -1003,7 +1083,7 @@ class _CaseScreenState extends State<CaseScreen> with TickerProviderStateMixin {
         ),
       ),
     );
-    return Stack(
+    final page = Stack(
       key: screenKey,
       children: <Widget>[
         // Every finger on the screen is the player doing something: the
@@ -1024,13 +1104,23 @@ class _CaseScreenState extends State<CaseScreen> with TickerProviderStateMixin {
               open: now.act != Act.next,
               title: lessonText(now.title, c, mode),
               text: lessonText(now.text, c, mode),
-              count: '${step! + 1} / ${lesson!.steps.length}',
-              last: step! + 1 == lesson!.steps.length,
+              count: '${step! + 1} / ${walkSteps.length}',
+              last: step! + 1 == walkSteps.length,
+              missed: missed,
+              onMiss: _miss,
               onNext: now.act == Act.next ? _nextStep : null,
               onSkip: _skipSteps,
             ),
           ),
       ],
+    );
+    // Back, the phone's or the bar's, asks first in a lesson under way.
+    return PopScope(
+      canPop: !_lessonUnderway,
+      onPopInvokedWithResult: (bool didPop, Object? _) {
+        if (!didPop) unawaited(_back());
+      },
+      child: page,
     );
   }
 
@@ -1049,112 +1139,117 @@ class _CaseScreenState extends State<CaseScreen> with TickerProviderStateMixin {
     final at = open.steps[walkAt];
     final last = walkAt + 1 == open.steps.length;
     final theme = Theme.of(context);
-    // A pinned note of the art (APP-UX-012), else the card of before.
-    return NineSlice(
-      UiArt.panelHint,
-      key: hintBarKey,
-      padding: const EdgeInsets.fromLTRB(2, 8, 4, 2),
-      margin: const EdgeInsets.symmetric(vertical: 4),
-      fallback: (context, child) =>
-          Card(color: theme.colorScheme.secondaryContainer, child: child),
-      child: Padding(
-        padding: const EdgeInsets.fromLTRB(12, 8, 4, 6),
-        child: Column(
-          key: const ValueKey<String>('hint-bar'),
-          mainAxisSize: MainAxisSize.min,
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: <Widget>[
-            FittedBox(
-              fit: BoxFit.scaleDown,
-              child: Text(
-                words.hintStepOf(walkAt + 1, open.steps.length),
-                key: const ValueKey<String>('hint-count'),
-                style: theme.textTheme.labelMedium,
+    // A pinned note of the art (APP-UX-012), else the card of before;
+    // the mode's ornaments on its top corners (APP-UX-015).
+    return CornerOrnaments(
+      left: OrnamentSpot.noteLeft,
+      right: OrnamentSpot.noteRight,
+      child: NineSlice(
+        UiArt.panelHint,
+        key: hintBarKey,
+        padding: const EdgeInsets.fromLTRB(2, 8, 4, 2),
+        margin: const EdgeInsets.symmetric(vertical: 4),
+        fallback: (context, child) =>
+            Card(color: theme.colorScheme.secondaryContainer, child: child),
+        child: Padding(
+          padding: const EdgeInsets.fromLTRB(12, 8, 4, 6),
+          child: Column(
+            key: const ValueKey<String>('hint-bar'),
+            mainAxisSize: MainAxisSize.min,
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: <Widget>[
+              FittedBox(
+                fit: BoxFit.scaleDown,
+                child: Text(
+                  words.hintStepOf(walkAt + 1, open.steps.length),
+                  key: const ValueKey<String>('hint-count'),
+                  style: theme.textTheme.labelMedium,
+                ),
               ),
-            ),
-            _scrollsIf(
-              roomy,
-              Row(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: <Widget>[
-                  Expanded(
-                    child: Padding(
-                      padding: const EdgeInsets.only(top: 4, right: 4),
-                      child: Column(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        children: <Widget>[
-                          ClueText(
-                            at.text,
-                            key: const ValueKey<String>('hint-text'),
-                          ),
-                          if (last && open.closing.isNotEmpty)
-                            Padding(
-                              padding: const EdgeInsets.only(top: 4),
-                              child: ClueText(
-                                open.closing,
-                                key: const ValueKey<String>('hint-closing'),
-                              ),
+              _scrollsIf(
+                roomy,
+                Row(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: <Widget>[
+                    Expanded(
+                      child: Padding(
+                        padding: const EdgeInsets.only(top: 4, right: 4),
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: <Widget>[
+                            ClueText(
+                              at.text,
+                              key: const ValueKey<String>('hint-text'),
                             ),
-                        ],
-                      ),
-                    ),
-                  ),
-                  // A long hint can be cut short: straight to what it
-                  // leaves. Not in a lesson, which walks step by step.
-                  if (_step == null && open.steps.length - walkAt > 3)
-                    ConstrainedBox(
-                      constraints: const BoxConstraints(maxWidth: 104),
-                      child: TextButton(
-                        key: const ValueKey<String>('hint-last'),
-                        onPressed: _lastHint,
-                        child: Text(
-                          words.hintLastButton,
-                          textAlign: TextAlign.center,
+                            if (last && open.closing.isNotEmpty)
+                              Padding(
+                                padding: const EdgeInsets.only(top: 4),
+                                child: ClueText(
+                                  open.closing,
+                                  key: const ValueKey<String>('hint-closing'),
+                                ),
+                              ),
+                          ],
                         ),
                       ),
                     ),
-                  IconButton(
-                    key: const ValueKey<String>('hint-close'),
-                    tooltip: words.closeButton,
-                    icon: const UiIcon(
-                      UiArt.close,
-                      fallback: Icons.close,
-                      size: 28,
+                    // A long hint can be cut short: straight to what it
+                    // leaves. Not in a lesson, which walks step by step.
+                    if (_step == null && open.steps.length - walkAt > 3)
+                      ConstrainedBox(
+                        constraints: const BoxConstraints(maxWidth: 104),
+                        child: TextButton(
+                          key: const ValueKey<String>('hint-last'),
+                          onPressed: _lastHint,
+                          child: Text(
+                            words.hintLastButton,
+                            textAlign: TextAlign.center,
+                          ),
+                        ),
+                      ),
+                    IconButton(
+                      key: const ValueKey<String>('hint-close'),
+                      tooltip: words.closeButton,
+                      icon: const UiIcon(
+                        UiArt.close,
+                        fallback: Icons.close,
+                        size: 28,
+                      ),
+                      onPressed: _closeHint,
                     ),
-                    onPressed: _closeHint,
-                  ),
-                ],
+                  ],
+                ),
               ),
-            ),
-            // A Wrap: on a narrow phone, or in a language with long
-            // words, Next goes under Previous instead of out of the card.
-            Padding(
-              padding: const EdgeInsets.only(top: 6),
-              child: Wrap(
-                spacing: 12,
-                runSpacing: 6,
-                children: <Widget>[
-                  PixelButton(
-                    key: const ValueKey<String>('hint-previous'),
-                    onPressed: walkAt == 0 || _step != null
-                        ? null
-                        : _previousHint,
-                    label: words.hintPreviousButton,
-                    icon: UiArt.back,
-                    fallbackIcon: Icons.arrow_back,
-                    tonal: true,
-                  ),
-                  if (!last)
+              // A Wrap: on a narrow phone, or in a language with long
+              // words, Next goes under Previous instead of out of the card.
+              Padding(
+                padding: const EdgeInsets.only(top: 6),
+                child: Wrap(
+                  spacing: 12,
+                  runSpacing: 6,
+                  children: <Widget>[
                     PixelButton(
-                      key: const ValueKey<String>('hint-next'),
-                      onPressed: _nextHint,
-                      label: words.walkNext,
-                      icon: UiArt.next,
+                      key: const ValueKey<String>('hint-previous'),
+                      onPressed: walkAt == 0 || _step != null
+                          ? null
+                          : _previousHint,
+                      label: words.hintPreviousButton,
+                      icon: UiArt.back,
+                      fallbackIcon: Icons.arrow_back,
+                      tonal: true,
                     ),
-                ],
+                    if (!last)
+                      PixelButton(
+                        key: const ValueKey<String>('hint-next'),
+                        onPressed: _nextHint,
+                        label: words.walkNext,
+                        icon: UiArt.next,
+                      ),
+                  ],
+                ),
               ),
-            ),
-          ],
+            ],
+          ),
         ),
       ),
     );
@@ -1166,32 +1261,39 @@ class _CaseScreenState extends State<CaseScreen> with TickerProviderStateMixin {
       scrolls ? Flexible(child: SingleChildScrollView(child: child)) : child;
 
   /// A notice, with a button to put it away.
-  Widget _messageCard(BuildContext context) => NineSlice(
-    UiArt.panelHint,
-    key: messageKey,
-    padding: const EdgeInsets.fromLTRB(2, 8, 4, 2),
-    margin: const EdgeInsets.symmetric(vertical: 4),
-    fallback: (context, child) => Card(
-      color: Theme.of(context).colorScheme.secondaryContainer,
-      child: child,
-    ),
-    child: Padding(
-      padding: const EdgeInsets.fromLTRB(12, 4, 4, 8),
-      child: Row(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: <Widget>[
-          Expanded(
-            child: Padding(
-              padding: const EdgeInsets.only(top: 8),
-              child: ClueText(message!, key: const ValueKey<String>('message')),
+  Widget _messageCard(BuildContext context) => CornerOrnaments(
+    left: OrnamentSpot.noteLeft,
+    right: OrnamentSpot.noteRight,
+    child: NineSlice(
+      UiArt.panelHint,
+      key: messageKey,
+      padding: const EdgeInsets.fromLTRB(2, 8, 4, 2),
+      margin: const EdgeInsets.symmetric(vertical: 4),
+      fallback: (context, child) => Card(
+        color: Theme.of(context).colorScheme.secondaryContainer,
+        child: child,
+      ),
+      child: Padding(
+        padding: const EdgeInsets.fromLTRB(12, 4, 4, 8),
+        child: Row(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: <Widget>[
+            Expanded(
+              child: Padding(
+                padding: const EdgeInsets.only(top: 8),
+                child: ClueText(
+                  message!,
+                  key: const ValueKey<String>('message'),
+                ),
+              ),
             ),
-          ),
-          IconButton(
-            tooltip: words.closeButton,
-            icon: const UiIcon(UiArt.close, fallback: Icons.close, size: 24),
-            onPressed: () => setState(_clearMessage),
-          ),
-        ],
+            IconButton(
+              tooltip: words.closeButton,
+              icon: const UiIcon(UiArt.close, fallback: Icons.close, size: 24),
+              onPressed: () => setState(_clearMessage),
+            ),
+          ],
+        ),
       ),
     ),
   );
@@ -1393,13 +1495,10 @@ class _CaseScreenState extends State<CaseScreen> with TickerProviderStateMixin {
                                 ),
                                 Expanded(
                                   child: Text(
-                                    session.fitsButMisplaced(
-                                          p,
-                                          shown: extrasShown[p],
-                                        )
-                                        ? '${noticeMisplaced(c, p, mode)} '
-                                              '${noticeFitsButWrong(c, p, mode)}'
-                                        : noticeMisplaced(c, p, mode),
+                                    // One line in every story: "Wrong
+                                    // square: " and the hint's first
+                                    // reason (owner, 2026-12-02).
+                                    noticeWrongSquare(c, session.pos, p, mode),
                                     style: boldOf(
                                       Theme.of(context).textTheme.bodyMedium,
                                     ),
@@ -1454,19 +1553,20 @@ class _CaseScreenState extends State<CaseScreen> with TickerProviderStateMixin {
   Future<void> _another(RandomRequest order) async {
     if (making != null) return;
     Sounds.play(Sfx.randomStart);
-    setState(() => making = order.tier);
-    String? text;
+    // Made ahead while this case was played (APP-GAM-018): at once.
+    var text = ReadyCases.take(order.tier, christmas: order.christmas);
     var given = false;
-    try {
-      text = order.christmas
-          ? await RandomCases.christmasInBackground(order.tier)
-          : await RandomCases.inBackground(order.tier);
-    } on Object catch (e) {
-      debugPrint('no random case: $e');
-      given = e is StateError && e.message == RandomCases.givenUp;
+    if (text == null) {
+      setState(() => making = order.tier);
+      try {
+        text = await ReadyCases.make(order.tier, christmas: order.christmas);
+      } on Object catch (e) {
+        debugPrint('no random case: $e');
+        given = e is StateError && e.message == RandomCases.givenUp;
+      }
+      if (!mounted) return;
+      setState(() => making = null);
     }
-    if (!mounted) return;
-    setState(() => making = null);
     if (given) return;
     Sounds.play(text == null ? Sfx.errorBlocked : Sfx.randomReady);
     if (text == null) {
@@ -1483,6 +1583,14 @@ class _CaseScreenState extends State<CaseScreen> with TickerProviderStateMixin {
     );
   }
 
+  /// A solved lesson with tips: its solved card holds them, and its
+  /// button stays in view (owner, 2026-12-02: one card at the end).
+  /// The tips of a solved lesson, when they must scroll.
+  final ScrollController tipsScroll = ScrollController();
+
+  bool get _tipsShown =>
+      session.complete && session.solved && (lesson?.tips.isNotEmpty ?? false);
+
   Widget _solvedCard(BuildContext context) {
     final lessons = widget.lessons;
     final order = widget.random;
@@ -1492,118 +1600,196 @@ class _CaseScreenState extends State<CaseScreen> with TickerProviderStateMixin {
         (lessons == null ? widget.pack.length : lessons.length);
     // The framed card of the art with its stamp, rosette and star burst
     // (APP-UX-012), else the card of before with the words as its title.
-    return NineSlice(
-      UiArt.panelSolved,
-      key: solvedKey,
-      padding: const EdgeInsets.all(6),
-      margin: const EdgeInsets.symmetric(vertical: 4),
-      fallback: (context, child) => Card(
-        color: Theme.of(context).colorScheme.primaryContainer,
-        child: child,
-      ),
-      child: Padding(
-        padding: const EdgeInsets.all(14),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: <Widget>[
-            SolvedStamp(words.caseSolved),
-            const SizedBox(height: 4),
-            ClueText(describeSolved(c, c.solution!, mode)),
-            const SizedBox(height: 8),
-            // One button the width of the card: "Next case", or for a case
-            // made on request "Generate another". No "Back to the list":
-            // the back arrow of the bar does that (owner, 2026-12-01,
-            // problem 31; APP-UX-012).
-            Column(
-              crossAxisAlignment: CrossAxisAlignment.stretch,
-              children: <Widget>[
-                if (hasNext && order == null)
-                  PixelButton(
-                    key: const ValueKey<String>('solved-next'),
-                    icon: UiArt.next,
-                    label: lessons == null ? words.nextCase : words.nextLesson,
-                    onPressed: () => Navigator.of(context).pushReplacement(
-                      MaterialPageRoute<void>(
-                        builder: (_) => lessons == null
-                            ? CaseScreen(
-                                pack: widget.pack,
-                                index: widget.index + 1,
-                              )
-                            : CaseScreen.lesson(
-                                lessons: lessons,
-                                index: widget.index + 1,
+    return CornerOrnaments(
+      left: OrnamentSpot.solvedLeft,
+      right: OrnamentSpot.solvedRight,
+      child: NineSlice(
+        UiArt.panelSolved,
+        key: solvedKey,
+        padding: const EdgeInsets.all(6),
+        margin: const EdgeInsets.symmetric(vertical: 4),
+        fallback: (context, child) => Card(
+          color: Theme.of(context).colorScheme.primaryContainer,
+          child: child,
+        ),
+        child: Padding(
+          padding: const EdgeInsets.all(14),
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: <Widget>[
+              SolvedStamp(words.caseSolved),
+              const SizedBox(height: 4),
+              ClueText(describeSolved(c, c.solution!, mode)),
+              // A lesson's tips, in the card that ends it, above "Next
+              // lesson" (owner, 2026-12-02: one card at the end).
+              // They scroll, if they must, and the button stays in view.
+              if (_tipsShown)
+                Flexible(
+                  child: Scrollbar(
+                    controller: tipsScroll,
+                    thumbVisibility: true,
+                    child: SingleChildScrollView(
+                      controller: tipsScroll,
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: <Widget>[
+                          for (final tip in lesson!.tips)
+                            Padding(
+                              key: ValueKey<String>('solved-tip-${tip.title}'),
+                              padding: const EdgeInsets.only(top: 10),
+                              child: Column(
+                                crossAxisAlignment: CrossAxisAlignment.start,
+                                children: <Widget>[
+                                  Text(
+                                    lessonText(tip.title, c, mode),
+                                    style: Theme.of(context)
+                                        .textTheme
+                                        .titleSmall,
+                                  ),
+                                  const SizedBox(height: 2),
+                                  ClueText(lessonText(tip.text, c, mode)),
+                                ],
                               ),
+                            ),
+                        ],
                       ),
                     ),
                   ),
-                // A case made on request has no next one: it offers
-                // another like it instead.
-                if (order != null && isRandomId(c.id))
-                  PixelButton(
-                    key: const ValueKey<String>('solved-another'),
-                    onPressed: busy ? null : () => _another(order),
-                    leading: busy
-                        ? const SizedBox(
-                            width: 18,
-                            height: 18,
-                            child: CircularProgressIndicator(strokeWidth: 2),
-                          )
-                        : null,
-                    icon: UiArt.dice,
-                    fallbackIcon: Icons.casino_outlined,
-                    label: !busy
-                        ? words.randomAnother
-                        : making == Tier.huge
-                        ? randomMakingLong
-                        : randomMaking,
-                  ),
-                if (busy)
-                  Center(
-                    child: TextButton(
-                      key: const ValueKey<String>('solved-another-cancel'),
-                      onPressed: RandomCases.cancel,
-                      child: Text(randomCancel),
+                ),
+              const SizedBox(height: 8),
+              // One button the width of the card: "Next case", or for a case
+              // made on request "Generate another". No "Back to the list":
+              // the back arrow of the bar does that (owner, 2026-12-01,
+              // problem 31; APP-UX-012).
+              Column(
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                children: <Widget>[
+                  if (hasNext && order == null)
+                    PixelButton(
+                      key: const ValueKey<String>('solved-next'),
+                      icon: UiArt.next,
+                      label: lessons == null
+                          ? words.nextCase
+                          : words.nextLesson,
+                      onPressed: () => Navigator.of(context).pushReplacement(
+                        MaterialPageRoute<void>(
+                          builder: (_) => lessons == null
+                              ? CaseScreen(
+                                  pack: widget.pack,
+                                  index: widget.index + 1,
+                                )
+                              : CaseScreen.lesson(
+                                  lessons: lessons,
+                                  index: widget.index + 1,
+                                ),
+                        ),
+                      ),
                     ),
-                  ),
-              ],
-            ),
-          ],
+                  // A case made on request has no next one: it offers
+                  // another like it instead.
+                  if (order != null && isRandomId(c.id))
+                    PixelButton(
+                      key: const ValueKey<String>('solved-another'),
+                      onPressed: busy ? null : () => _another(order),
+                      leading: busy
+                          ? const SizedBox(
+                              width: 18,
+                              height: 18,
+                              child: CircularProgressIndicator(strokeWidth: 2),
+                            )
+                          : null,
+                      icon: UiArt.dice,
+                      fallbackIcon: Icons.casino_outlined,
+                      label: !busy
+                          ? words.randomAnother
+                          : making == Tier.huge
+                          ? randomMakingLong
+                          : randomMaking,
+                    ),
+                  if (busy)
+                    Center(
+                      child: TextButton(
+                        key: const ValueKey<String>('solved-another-cancel'),
+                        onPressed: RandomCases.cancel,
+                        child: Text(randomCancel),
+                      ),
+                    ),
+                ],
+              ),
+            ],
+          ),
         ),
       ),
     );
   }
 }
 
+/// "Leave the lesson? You will start it again from the beginning." with
+/// "Stay" and "Leave" (owner, 2026-12-02; APP-GAM-008): true when the
+/// player chose Leave. Drawn as [askClearBoard] is.
+Future<bool> askLeaveLesson(BuildContext context) => _ask(
+  context,
+  key: 'lesson-leave',
+  question: words.lessonLeaveAsk,
+  no: words.lessonStay,
+  yes: words.lessonLeave,
+);
+
 /// "Clear the board?" with "Clear" and "Cancel" (owner, 2026-12-01;
 /// APP-GAM-005): true when the player chose Clear. On the card of the art
 /// as the language list is drawn (APP-UX-012), else Material's dialog.
-Future<bool> askClearBoard(BuildContext context) async {
+Future<bool> askClearBoard(BuildContext context) => _ask(
+  context,
+  key: 'restart',
+  question: words.restartAsk,
+  no: words.restartCancel,
+  yes: words.restartClear,
+  noKey: 'restart-cancel',
+  yesKey: 'restart-clear',
+);
+
+/// A small question with two answers, on the card of the art when there is
+/// one (APP-UX-012), else Material's dialog: true when the player chose
+/// [yes]. The dialog's key is `<key>-ask`; its buttons' keys are [noKey]
+/// and [yesKey], `<key>-no` and `<key>-yes` when not given.
+Future<bool> _ask(
+  BuildContext context, {
+  required String key,
+  required String question,
+  required String no,
+  required String yes,
+  String? noKey,
+  String? yesKey,
+}) async {
   final answer = await showDialog<bool>(
     context: context,
     builder: (context) {
-      void answer(bool clear) => Navigator.of(context).pop(clear);
+      void answer(bool chosen) => Navigator.of(context).pop(chosen);
       final drawn = hasPanel(UiArt.panelCard);
       final cancel = TextButton(
-        key: const ValueKey<String>('restart-cancel'),
-        style: drawn ? TextButton.styleFrom(foregroundColor: UiArt.ink) : null,
+        key: ValueKey<String>(noKey ?? '$key-no'),
+        style: drawn
+            ? TextButton.styleFrom(foregroundColor: ModeLook.of(context).ink)
+            : null,
         onPressed: () => answer(false),
-        child: Text(words.restartCancel),
+        child: Text(no),
       );
-      final clear = PixelButton(
-        key: const ValueKey<String>('restart-clear'),
-        label: words.restartClear,
+      final confirm = PixelButton(
+        key: ValueKey<String>(yesKey ?? '$key-yes'),
+        label: yes,
         onPressed: () => answer(true),
       );
-      final title = Text(words.restartAsk);
+      final title = Text(question);
       if (!drawn) {
         return AlertDialog(
-          key: const ValueKey<String>('restart-ask'),
+          key: ValueKey<String>('$key-ask'),
           title: title,
-          actions: <Widget>[cancel, clear],
+          actions: <Widget>[cancel, confirm],
         );
       }
       return Dialog(
-        key: const ValueKey<String>('restart-ask'),
+        key: ValueKey<String>('$key-ask'),
         backgroundColor: Colors.transparent,
         surfaceTintColor: Colors.transparent,
         shadowColor: Colors.transparent,
@@ -1617,7 +1803,7 @@ Future<bool> askClearBoard(BuildContext context) async {
             children: <Widget>[
               DefaultTextStyle(
                 style: Theme.of(context).textTheme.headlineSmall!
-                    .copyWith(color: UiArt.ink),
+                    .copyWith(color: ModeLook.of(context).ink),
                 child: title,
               ),
               const SizedBox(height: 16),
@@ -1626,7 +1812,7 @@ Future<bool> askClearBoard(BuildContext context) async {
                 crossAxisAlignment: WrapCrossAlignment.center,
                 spacing: 8,
                 runSpacing: 4,
-                children: <Widget>[cancel, clear],
+                children: <Widget>[cancel, confirm],
               ),
             ],
           ),

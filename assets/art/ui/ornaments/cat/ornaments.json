@@ -1,0 +1,19 @@
+{
+ "paw": {
+  "width": 128,
+  "height": 117
+ },
+ "paws_corner": {
+  "width": 121,
+  "height": 128
+ },
+ "tail_left": {
+  "width": 109,
+  "height": 128
+ },
+ "paper": {
+  "width": 128,
+  "height": 128,
+  "tile": true
+ }
+}

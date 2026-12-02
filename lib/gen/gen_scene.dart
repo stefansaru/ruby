@@ -9,6 +9,7 @@ import '../data/settings.dart';
 import '../data/title_words.dart';
 import '../engine/clue.dart';
 import '../engine/model.dart';
+import 'gen_check.dart' show dryPier;
 import 'gen_config.dart';
 
 const List<(String, String)> _names = <(String, String)>[
@@ -430,6 +431,10 @@ CaseDef? drawScene(GenConfig cfg, Random rnd) {
     noTouch: cfg.noTouch,
     lost: lost,
   );
+  // A pier touches water (GEN-051): a scene whose Pier came out away from
+  // the Sea, or without it, or on the other grid, is drawn again. The test
+  // makes no random call, so a scene that keeps the rule is drawn as before.
+  if (dryPier(scene) != null) return null;
   final openings = _drawOpenings(scene, areaSpecs, rnd);
   final solution = _drawPlacement(scene, rnd);
   if (solution == null) return null;

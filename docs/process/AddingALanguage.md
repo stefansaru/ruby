@@ -507,6 +507,10 @@ The analyser lists every member still missing as soon as your class no longer ex
 - `walkNext`
 - `walkDone`
 - `walkYourMove`
+- `lessonLeaveAsk`: What Back asks in a lesson (owner, 2026-12-02): "Leave the lesson? You
+  will start it again from the beginning.", a title over two buttons.
+- `lessonLeave`: "Leave", the button that leaves.
+- `lessonStay`: "Stay", the button that stays.
 
 New in the fifth round: `soundLabel` ("Sound", a checked menu entry; keep it short) and
 `hintLastButton` ("Last step", a small button in the bar of a hint).

@@ -28,6 +28,7 @@ const Map<String, String> usObjects = <String, String>{
   'drum kit': 'drum set',
   // 2026-12-01, one of the room audit's new objects.
   'paint pot': 'paint can',
+  'kitchen worktop': 'kitchen countertop',
 };
 
 /// Areas (`NameKind.area`).

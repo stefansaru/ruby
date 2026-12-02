@@ -128,6 +128,37 @@ ORNAMENTS = {
          "right, its top its bottom, and no paw print is cut by an edge"),
     ],
 }
+
+# input/new13 (2026-12-02): the cat sheet came back with its three peeking
+# cats drawn onto lines of their own: a black upright beside each corner cat
+# (a card's edge, its paws hooked over it), the bar cat on a black line
+# across its whole cell, and all three touching or crossing the grid lines.
+# Cut, those lines would lie over the card's own edge and the bar. The cats
+# and the trail (below) are asked again on a sheet of their own; the other
+# four cells are cut.
+PEEK_WRONG = ("drawn onto a black line of its own (a card's edge or the bar's) that runs "
+              "into the grid lines; cut, the line would lie over the game's own edges")
+NOT_CUT = {("ui_ornaments_cats", name): PEEK_WRONG
+           for name in ("peek_left", "peek_right", "peek_bar")}
+# The trail of paws ran into the left grid line: its first print is cut in
+# half, and that end is kept whole when the game stretches the strip.
+TRAIL_WRONG = ("its first paw print runs into the left grid line and is cut in half, and "
+               "the end of a strip is shown whole")
+NOT_CUT[("ui_ornaments_cats", "paw_trail")] = TRAIL_WRONG
+PEEK_AGAIN = ("DRAW NO LINE, NO EDGE, NO CARD AND NO BAR: the game lays this drawing over "
+              "its own card, whose edge is already there. Only the cat is drawn, with a "
+              "clear white margin between it and every grid line")
+_peeks = {name: look for name, _, look in ORNAMENTS["ui_ornaments_cats"]}
+ORNAMENTS["ui_ornaments_cats_2"] = [
+    ("peek_left", "piece", _peeks["peek_left"] + ". " + PEEK_AGAIN),
+    ("peek_right", "piece", _peeks["peek_right"] + ". " + PEEK_AGAIN),
+    ("peek_bar", "piece", _peeks["peek_bar"] + ": its STRAIGHT bottom edge is where the "
+     "cat's head is cut off, a plain edge of the drawing. " + PEEK_AGAIN),
+    ("paw_trail", "strip", _peeks["paw_trail"] + ". Every print WHOLE, the first and the "
+     "last well inside the cell, with a clear white margin to the grid lines"),
+]
+MODES["ui_ornaments_cats_2"] = "cat"
+GRID = {"ui_ornaments_cats_2": (2, 2)}  # sheet -> (cols, rows); 4 x 2 otherwise
 SHEETS = list(ORNAMENTS)
 
 
@@ -135,7 +166,15 @@ def ornaments_prompt(sheet, p):
     christmas = sheet.endswith("christmas")
     mode = "CHRISTMAS MODE" if christmas else "CAT MODE (the suspects are drawn as cats)"
     banned = CHRISTMAS_NOT if christmas else CATS_NOT
-    items = [look for _, _, look in ORNAMENTS[sheet]]
+    items = [None if cell is None else cell[2] for cell in ORNAMENTS[sheet]]
+    cols, rows = GRID.get(sheet, (4, 2))
+    drawn = len([i for i in items if i is not None])
+    count = {8: "eight", 4: "four"}.get(drawn, str(drawn))
+    again = (
+        "THIS SHEET IS A SECOND TRY of the three peeking cats and the trail of paws of "
+        "`ui_ornaments_cats` (attach it: keep their cats, colours and pixels). What went "
+        f"wrong: each cat was {PEEK_WRONG}; the trail: {TRAIL_WRONG}.\n\n"
+        if sheet in GRID else "")
     colours = (
         "COLOURS: the warm limited palette of the game (attach `ui_panels`), with holly "
         "green, berry red, gold and the pale blues of snow; cream or pale blue for anything "
@@ -145,9 +184,9 @@ def ornaments_prompt(sheet, p):
         "with GINGER (warm orange, near #D9822B, with darker orange stripes) as the accent "
         "of this mode; cream for anything light, never pure white.")
     return (
-        p.head(f"eight small DECORATIONS for the screens of the game, in its {mode},")
-        + "WHAT THESE ARE FOR\n\n"
-        "The game's screens are already drawn in pixel art: a dark wooden bar at the top, "
+        p.head(f"{count} small DECORATIONS for the screens of the game, in its {mode},")
+        + "WHAT THESE ARE FOR\n\n" + again
+        + "The game's screens are already drawn in pixel art: a dark wooden bar at the top, "
         "cream paper cards, a pale yellow hint note with a red pin, a certificate-like "
         "card when a case is solved, blue buttons and a cream paper background. Attach "
         "`ui_panels`, the sheet they come from. In this mode the game lays a few small "
@@ -161,18 +200,18 @@ def ornaments_prompt(sheet, p):
         + colours + "\n\n"
         f"NOTHING on this sheet may look like {banned}: those are what the cases of this "
         "mode are about, and the player looks for them on the screen. No text.\n\n"
-        "WHAT TO DRAW - 8 CELLS, LEFT TO RIGHT, ROW BY ROW\n\n"
-        f"{p.cells_text(items, 4)}\n\n"
-        "SHEET LAYOUT - ONE IMAGE, 4 COLUMNS x 2 ROWS\n\n"
-        f"{p.grid_text(4, 2)}\n"
+        f"WHAT TO DRAW - {cols * rows} CELLS, LEFT TO RIGHT, ROW BY ROW\n\n"
+        f"{p.cells_text(items, cols)}\n\n"
+        f"SHEET LAYOUT - ONE IMAGE, {cols} COLUMNS x {rows} ROWS\n\n"
+        f"{p.grid_text(cols, rows)}\n"
         "- A corner piece is tucked into the corner of its cell that its line names, with "
         "a small white margin from the grid lines; every other drawing is centred in its "
         "cell. NOTHING touches a grid line, but for the paper, which fills its cell.\n"
         "- The long bands (their lines say \"times as long as\") lie left to right across "
         "the middle of their cell and fill most of its width.\n\n"
         "FINAL CHECK\n\n"
-        "- 4 x 2 equal cells, thin black grid, white background around every drawing but "
-        "the paper.\n"
+        f"- {cols} x {rows} equal cells, thin black grid, white background around every "
+        "drawing but the paper.\n"
         "- Every decoration is small, sits at an edge or a corner, and has a dark outline.\n"
         f"- Nothing looks like {banned}; no text.\n"
         "- The paper tile repeats without a seam and is not white.\n")
@@ -193,4 +232,12 @@ def notes(p):
             "paw prints, a ginger tail, and a cream paper with faint paw prints. No yarn "
             "(a ball of wool is a cat find). Cut to assets/art/ui/ornaments/cat/.",
             p.sheet_size(4, 2) + "; attach sprites/ui_panels.png, cats.png"),
+        "ui_ornaments_cats_2": (
+            "The three peeking cats of cat mode again (top-left, top-right, over the bar) "
+            "and the trail of paws; the paw, the paws in a corner, the tail and the paper "
+            "of ui_ornaments_cats are in. Cut to assets/art/ui/ornaments/cat/.",
+            p.sheet_size(2, 2) + "; attach sprites/ui_ornaments_cats.png, ui_panels.png, "
+            "cats.png",
+            f"ui_ornaments_cats (input/new13, 2026-12-02): each cat was {PEEK_WRONG}; the "
+            f"trail of paws: {TRAIL_WRONG}."),
     }

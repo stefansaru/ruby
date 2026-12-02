@@ -65,31 +65,42 @@ abstract final class RandomCases {
 
   /// Gives up the case being made: its future ends with a [StateError].
   /// A very hard case can take minutes (every tier has the button since
-  /// 2026-12-01), so the wait can be ended.
-  static void cancel() => _stop?.call();
+  /// 2026-12-01), so the wait can be ended. It also ends a case being
+  /// made ahead (`ReadyCases`): one is made at a time.
+  static void cancel() => _current?.cancel();
 
-  static void Function()? _stop;
+  /// The case being made, if any.
+  static _Job? _current;
 
-  static Future<String> _start(Tier tier, {required bool christmas}) {
+  static Future<String> _start(Tier tier, {required bool christmas}) async {
     final limit = seedLimit(tier);
     final seed = DateTime.now().microsecondsSinceEpoch & 0x3fffffff;
-    // Without a limit one isolate walks through the seeds itself. With
-    // one, each seed gets an isolate of its own, ended when its time is up.
-    return limit == null
-        ? _run(tier, seed, seedsTried, christmas: christmas)
-        : _watched(tier, seed, limit, christmas: christmas);
+    final job = _current = _Job();
+    try {
+      // Without a limit one isolate walks through the seeds itself. With
+      // one, each seed gets an isolate of its own, ended when its time is
+      // up.
+      return limit == null
+          ? await _run(job, tier, seed, seedsTried, christmas: christmas)
+          : await _watched(job, tier, seed, limit, christmas: christmas);
+    } finally {
+      if (identical(_current, job)) _current = null;
+    }
   }
 
   /// One seed after the other, each for [limit] at most.
   static Future<String> _watched(
+    _Job job,
     Tier tier,
     int seed,
     Duration limit, {
     required bool christmas,
   }) async {
     for (var s = seed; s < seed + seedsTried; s++) {
+      // Given up between two seeds: no next one.
+      if (job.cancelled) throw StateError(givenUp);
       try {
-        return await _run(tier, s, 1, christmas: christmas, limit: limit);
+        return await _run(job, tier, s, 1, christmas: christmas, limit: limit);
       } on StateError catch (e) {
         if (e.message == givenUp) rethrow;
         // Out of time, or no case from this seed: the next one.
@@ -99,6 +110,7 @@ abstract final class RandomCases {
   }
 
   static Future<String> _run(
+    _Job job,
     Tier tier,
     int seed,
     int tries, {
@@ -107,10 +119,9 @@ abstract final class RandomCases {
   }) async {
     final done = Completer<String>();
     final port = ReceivePort();
-    // Given up while the isolate is still being started: remembered, and
-    // acted on as soon as there is something to end.
-    var early = false;
-    _stop = () => early = true;
+    // Given up while the isolate is still being started: remembered in
+    // [job], and acted on as soon as there is something to end.
+    job.stop = null;
     final isolate = await Isolate.spawn(
       _job,
       (port.sendPort, tier.index, seed, tries, christmas),
@@ -121,7 +132,7 @@ abstract final class RandomCases {
     void end() {
       clock?.cancel();
       port.close();
-      _stop = null;
+      job.stop = null;
     }
 
     void kill(String why) {
@@ -130,8 +141,8 @@ abstract final class RandomCases {
       end();
     }
 
-    _stop = () => kill(givenUp);
-    if (early) {
+    job.stop = () => kill(givenUp);
+    if (job.cancelled) {
       kill(givenUp);
       return done.future;
     }
@@ -159,4 +170,16 @@ abstract final class RandomCases {
     job.$1,
     make(Tier.values[job.$2], job.$3, tries: job.$4, christmas: job.$5),
   );
+}
+
+/// One case being made: whether it was given up, and how to end the
+/// isolate working on it now.
+class _Job {
+  bool cancelled = false;
+  void Function()? stop;
+
+  void cancel() {
+    cancelled = true;
+    stop?.call();
+  }
 }

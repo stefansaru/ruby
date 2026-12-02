@@ -860,11 +860,11 @@ const Map<Language, String> _aiKnown = <Language, String>{
       '- At Christmas the Polish text still counts the cast as "pan/pani" '
       'and "postać" where the ruling asks for friend/boy/girl (an open '
       'point): say which words you would use.\n'
-      '- "Incorrectly placed." is one neutral line, not agreed with the '
-      'piece: say if it reads well.',
+      '- The line of a wrong square ("Wrong square: Ben and Anna are in '
+      'row 2.") names both and needs no agreement: say if it reads well.',
   Language.ro:
-      '- "Incorrectly placed." is one neutral line, not agreed with the '
-      'piece: say if it reads well.',
+      '- The line of a wrong square ("Wrong square: Ben and Anna are in '
+      'row 2.") names both and needs no agreement: say if it reads well.',
 };
 
 /// One thing said, for the AI review: a label, its English, and how a

@@ -23,6 +23,7 @@ import '../logic_solver.dart';
 import '../model.dart';
 import '../story.dart';
 import '../tier.dart';
+import '../wrong_square.dart';
 import 'language.dart';
 
 /// The kinds of name a case stores in English and a language says its own
@@ -309,7 +310,11 @@ abstract class Wording {
   /// header of a case counts). [mode] is the story the list is shown in:
   /// the cats' list counts cats and the Christmas list friends (owner,
   /// 2026-12-01), and the silent piece is neither, so both say one fewer:
-  /// "Home  ·  5x5  ·  4 cats", "Cabin  ·  5x5  ·  4 friends".
+  /// "Home  ·  5x5  ·  4 cats", "Cabin  ·  5x5  ·  4 friends". The people
+  /// of a detective case are counted the same way since 2026-12-02, those
+  /// who make a statement ("4 people"): the list said "4 people" where the
+  /// cats' said "3 cats" for one case, and counted a wallet as a person
+  /// (owner, 2026-12-02: "make the counts consistent").
   String packLine(String place, String size, int people, Mode mode);
 
   /// What a screen reader says for the tick of a solved case in the list.
@@ -344,15 +349,15 @@ abstract class Wording {
   String get noticeNoRandomCase;
 
   /// The last line of the card of [person] of case [c] when they stand on
-  /// a wrong square: "Incorrectly placed." The person, the case and the
-  /// story are given so that the sentence can agree ("Mal placée."); the
-  /// person can be the silent piece (a victim, a mouse, a thing).
-  String noticeMisplaced(CaseDef c, int person, Mode mode);
-
-  /// Added to [noticeMisplaced] when every statement of theirs has its
-  /// tick all the same: "Place on a different square that meets these
-  /// criteria."
-  String noticeFitsButWrong(CaseDef c, int person, Mode mode);
+  /// a wrong square, in one line in every story (owner, 2026-12-02;
+  /// APP-GAM-015): "Wrong square: " and the first reason a hint would
+  /// give, [why]. A statement of theirs that is not true there is said
+  /// denied, of that square ("Wrong square: she was not beside a fence
+  /// there."), but only a statement about their own square (`Is`); a
+  /// clash names who is in the way ("Wrong square: Beth shares row 2
+  /// with Anna."); without a plain reason, "Wrong square." The person can
+  /// be the silent piece (a victim, a mouse, a thing).
+  String wrongSquare(CaseDef c, int person, WrongWhy why, Mode mode);
 
   /// The buttons and marks of the case screen.
   String get hintButton;
@@ -381,4 +386,11 @@ abstract class Wording {
   String get walkNext;
   String get walkDone;
   String get walkYourMove;
+
+  /// Back in a lesson asks first (owner, 2026-12-02; APP-GAM-008): "Leave
+  /// the lesson? You will start it again from the beginning.", and its
+  /// two answers, "Leave" and "Stay".
+  String get lessonLeaveAsk;
+  String get lessonLeave;
+  String get lessonStay;
 }

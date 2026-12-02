@@ -26,6 +26,7 @@ const Map<String, N> ptObjects = <String, N>{
   'lamp': ('candeeiro', 'm'),
   'lantern': ('lanterna', 'f'),
   'display case': ('vitrina', 'f'),
+  'service counter': ('guiché', 'm'),
   'bus': ('autocarro', 'm'),
   'trough': ('manjedoura', 'f'),
   'blackboard': ('quadro', 'm'),

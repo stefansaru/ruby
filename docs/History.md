@@ -3,6 +3,52 @@
 What is no longer true, and decisions that were reversed, newest first. The other
 docs describe the present; this one keeps the reasons from being lost.
 
+## 2026-12-02
+
+### The play round (2026-12-02; the play-screen agent)
+
+- Area names are no longer drawn last; people, doors and windows go over the tab, and a
+  long name is cut with an ellipsis instead of shrunk (APP-UX-008).
+- "Incorrectly placed." and "Place on a different square that meets these criteria."
+  replaced by one line, "Wrong square: <reason>" (APP-GAM-015).
+- The detective list counted the find ("4 people" beside "3 cats"); every list now
+  counts those who make a statement.
+- Two grids each drew their own row numbers between them ("1 1"); now drawn once
+  (APP-UX-010).
+
+### The generator's misfits round (2026-12-02; the generator agent)
+
+- The counter (with a till) stood in Kitchens, the Galley and the Pantry; ladders, park
+  benches, street bins and banquet tables stood in rooms their drawings contradict; a
+  Pier could stand away from the Sea (24 of 47 cases). Superseded by GEN-029 (sweep
+  rulings) and GEN-051.
+- For a few hours of 2026-12-02 rooms kept a stretch to reach three long kinds (a
+  wardrobe and a canoe in the Hold, a surfboard in the Pool, a fallen tree in the Cave,
+  the computer desk in the Christmas Workshop and the Post Office, driftwood on the Rocks,
+  a boat on the Sand, and more). The owner: "Please remove all the misfits"; the rooms
+  that fall short now wait for drawings (TODO 181). The Bank's bookcase went with them;
+  the Kitchens' must became the corner counter or the new kitchen worktop.
+
+### The lessons round (owner's rulings of 2026-12-02, after the emulator run)
+
+- **A lesson ended with a "Solved" step** (eleven of them, each a card that said who,
+  where and who did it, with Done), and a "tip for later" after it: two cards on top
+  of each other, and the tip over "Next lesson" (L01_14, L08_13). Now the solving move
+  closes the walkthrough and the tips are in the solved card. Lesson 10's "Solved" line
+  ("{D} was in the Shed, another area") became the tip "Another area" (proposed copy);
+  lesson 11's last step, "More in one area", became a tip.
+- **The lesson card went above or below the lit places by a fixed guess** (170 pixels
+  of room), and lay over them at the bottom when neither side had it; it covered the
+  barrel of lesson 4 (L04_02). Now it is measured and never covers a lit place.
+- **Back left a lesson without a word**; now it asks "Leave the lesson?".
+- **A tap off the lit square was ignored silently**; now the lit place pulses and the
+  card shakes.
+- Lesson 9's "Two on a chair" named three chairs as used ("by {V} in the Lobby, by {B}
+  in the Bar, by {C} in the Garden") under "two of the three chairs were used"; its next
+  step said "{V} counts as a {man}", which read like a special rule. Retold as approved.
+- Lesson 11's "Where {A} was" lit the two squares of row 1 it rules out as well as the
+  one left.
+
 ## 2026-12-01
 
 Newest first, by the round of the day. Quoted words are the owner's.
@@ -689,3 +735,12 @@ its first cases with steps taken from the logic solver. The owner asked instead 
 separate Tutorial of hand-written lessons, each showing one thing, and for the tier to be
 called "Very easy". The tier keeps its id `tutorial` in the code, the packs and the saved
 progress.
+
+## The look of the modes (2026-12-02)
+
+- **Until 2026-12-02** every mode drew the screens alike: the same cream paper, the
+  same ink, no ornament; only the board (floors, objects, heads) changed with the mode.
+  Since then Christmas and cat mode have their own paper, ink, accent and ornaments
+  (APP-UX-015). Detective is unchanged.
+- **The theme followed the language only**: `MaterialApp` listened to
+  `Progress.language`; it now listens to the mode and the art too.

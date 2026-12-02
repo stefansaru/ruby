@@ -86,7 +86,7 @@ void main() {
           done++;
           // A step that lights something has found it on the screen.
           final overlay = _overlay(tester);
-          final step = done < lesson.steps.length ? lesson.steps[done] : null;
+          final step = done < lesson.walk.length ? lesson.walk[done] : null;
           if (overlay != null && step != null) {
             final lights = step.act != Act.next || step.spot != null;
             expect(
@@ -97,9 +97,9 @@ void main() {
             expect(overlay.title, isNot(contains('{')));
             expect(overlay.text, isNot(contains('{')));
           }
-          expect(done, lessThanOrEqualTo(lesson.steps.length));
+          expect(done, lessThanOrEqualTo(lesson.walk.length));
         }
-        expect(done, lesson.steps.length, reason: id);
+        expect(done, lesson.walk.length, reason: id);
         // Every lesson but the one that ends on "start again" is solved
         // by its own steps.
         final restarts = lesson.steps.any(
@@ -232,7 +232,7 @@ void main() {
     Progress.setMode(Mode.detective);
     await _open(tester, lessons, 0);
     expect(find.byType(WalkthroughOverlay), findsOneWidget);
-    expect(find.text('1 / ${lessons.first.steps.length}'), findsOneWidget);
+    expect(find.text('1 / ${lessons.first.walk.length}'), findsOneWidget);
     await _doStep(tester);
     await tester.tap(find.byKey(const ValueKey<String>('walkthrough-skip')));
     await tester.pumpAndSettle();
@@ -252,7 +252,7 @@ void main() {
     await tester.pumpAndSettle();
     expect(find.byKey(const ValueKey<String>('message')), findsNothing);
     expect(find.byKey(const ValueKey<String>('hint-bar')), findsNothing);
-    expect(find.text('1 / ${lessons.first.steps.length}'), findsOneWidget);
+    expect(find.text('1 / ${lessons.first.walk.length}'), findsOneWidget);
     // On to the first step that waits (place Anna on the chair).
     while (_overlay(tester)!.onNext != null) {
       await _doStep(tester);

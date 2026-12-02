@@ -8,6 +8,7 @@ import '../../atoms.dart';
 import '../../logic_solver.dart';
 import '../../model.dart';
 import '../../story.dart';
+import '../../wrong_square.dart';
 import '../base.dart';
 import '../marks.dart';
 import '../words.dart';
@@ -193,6 +194,29 @@ mixin PtHints on WordingBase, PtNames, PtCommon, PtStatements, PtStory {
         '$there está ${emUm(_quadrado)} quadrado vizinho a este, e '
             '${rule[0].toLowerCase()}${rule.substring(1)}',
     };
+  }
+
+  /// "Quadrado errado: ali ela não estava ao lado de uma **cerca**."
+  /// (owner, 2026-12-02: one line in every story, the hint's first
+  /// reason.)
+  @override
+  String wrongSquare(CaseDef c, int person, WrongWhy why, Mode mode) {
+    const head = 'Quadrado errado';
+    switch (why.reason) {
+      case WrongReason.statement:
+        final said = denied(c, why.said!, mode);
+        if (said != null) return '$head: ali $said.';
+      case WrongReason.clash:
+        final both = '${quem(c, person, mode)} e ${quem(c, why.other!, mode)}';
+        final n = (why.line ?? 0) + 1;
+        return switch (why.clash!) {
+          Clash.row => '$head: $both estão na linha $n.',
+          Clash.column => '$head: $both estão na coluna $n.',
+          Clash.touch => '$head: $both $seTocam.',
+        };
+      case WrongReason.walk:
+    }
+    return '$head.';
   }
 
   @override

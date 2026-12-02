@@ -25,6 +25,7 @@ import 'package:ruby/engine/logic_solver.dart';
 import 'package:ruby/engine/model.dart';
 import 'package:ruby/engine/session.dart';
 import 'package:ruby/engine/wording.dart';
+import 'package:ruby/engine/wrong_square.dart';
 
 import 'fixtures.dart';
 
@@ -441,8 +442,15 @@ victim V Vera f
           for (var p = 0; p < c.people.length; p++) {
             said
               ..add(pieceTitle(c, p, mode))
-              ..add(noticeMisplaced(c, p, mode))
-              ..add(noticeFitsButWrong(c, p, mode))
+              ..add(words.wrongSquare(c, p, const WrongWhy.unsaid(), mode))
+              ..add(
+                words.wrongSquare(
+                  c,
+                  p,
+                  WrongWhy.clash((p + 1) % 4, Clash.row, line: 0),
+                  mode,
+                ),
+              )
               ..add(words.hintTaken(c, p, mode))
               ..add(words.hintOneLeft(c, p, mode))
               ..add(words.hintOnlyLeft(c, p, mode))
@@ -454,7 +462,18 @@ victim V Vera f
           }
           for (var i = 0; i < c.clues.length; i++) {
             final s = c.clues[i].subject;
-            if (s != null) said.add(words.hintWrongStatement(c, s, i, mode));
+            if (s != null) {
+              said
+                ..add(words.hintWrongStatement(c, s, i, mode))
+                ..add(
+                  words.wrongSquare(
+                    c,
+                    s,
+                    WrongWhy.statement(i, c.clues[i]),
+                    mode,
+                  ),
+                );
+            }
           }
           for (final step in solveLogic(c).steps) {
             said.add(describeStep(c, step, mode: mode));

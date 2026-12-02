@@ -19,8 +19,13 @@ class Art {
   Art(
     Map<String, ui.Image> images, {
     Map<String, PanelInsets> panels = const <String, PanelInsets>{},
+    Map<String, Map<String, OrnamentSize>> ornaments =
+        const <String, Map<String, OrnamentSize>>{},
   }) : _images = Map<String, ui.Image>.unmodifiable(images),
-       _panels = Map<String, PanelInsets>.unmodifiable(panels);
+       _panels = Map<String, PanelInsets>.unmodifiable(panels),
+       _ornaments = Map<String, Map<String, OrnamentSize>>.unmodifiable(
+         ornaments,
+       );
 
   /// "objects/chair", "floors/wood", "people/woman_hat"... to its image.
   final Map<String, ui.Image> _images;
@@ -29,8 +34,20 @@ class Art {
   /// `assets/art/ui/panels.json` gives them ("panel_card" to its insets).
   final Map<String, PanelInsets> _panels;
 
+  /// The ornaments of each mode that may be laid, by the mode's name and
+  /// the ornament's ("christmas" to "lights" to its size): what the
+  /// `ornaments.json` beside them lists (docs/Art.md 12.16). A drawing in
+  /// the folder that the file does not list (a rejected one) is never laid.
+  final Map<String, Map<String, OrnamentSize>> _ornaments;
+
   /// Where the insets of the panels are written (docs/Art.md 12.10).
   static const String panelsFile = '${_root}ui/panels.json';
+
+  /// Where the ornaments of a mode and their list are
+  /// (`assets/art/ui/ornaments/<mode>/ornaments.json`; APP-UX-015).
+  static final RegExp ornamentsFile = RegExp(
+    r'^assets/art/ui/ornaments/([a-z_]+)/ornaments\.json$',
+  );
 
   /// The loaded art, or null until [load] has finished.
   static final ValueNotifier<Art?> loaded = ValueNotifier<Art?>(null);
@@ -45,9 +62,17 @@ class Art {
       final manifest = await AssetManifest.loadFromAssetBundle(bundle);
       final images = <String, ui.Image>{};
       var panels = const <String, PanelInsets>{};
+      final ornaments = <String, Map<String, OrnamentSize>>{};
       for (final path in manifest.listAssets()) {
         if (path == panelsFile) {
           panels = readPanels(await bundle.loadString(path));
+          continue;
+        }
+        final listed = ornamentsFile.firstMatch(path);
+        if (listed != null) {
+          ornaments[listed.group(1)!] = readOrnaments(
+            await bundle.loadString(path),
+          );
           continue;
         }
         if (!path.startsWith(_root) || !path.endsWith('.png')) continue;
@@ -56,7 +81,7 @@ class Art {
         final frame = await codec.getNextFrame();
         images[path.substring(_root.length, path.length - 4)] = frame.image;
       }
-      loaded.value = Art(images, panels: panels);
+      loaded.value = Art(images, panels: panels, ornaments: ornaments);
     } on Object catch (e) {
       debugPrint('the art could not be loaded: $e');
     }
@@ -77,6 +102,37 @@ class Art {
     final insets = _panels[name];
     if (image == null || insets == null) return null;
     return (image, insets);
+  }
+
+  /// The drawing [name] of the kit as mode [mode] has it: its own,
+  /// `<name>_<mode>`, when there is one, else the one of every mode
+  /// (APP-UX-015). [mode] '' is the detective, who has the kit as it is.
+  ui.Image? uiOf(String name, String mode) =>
+      (mode.isEmpty ? null : ui_('${name}_$mode')) ?? ui_(name);
+
+  /// The panel [name] as mode [mode] has it, as [uiOf] does for a drawing.
+  (ui.Image, PanelInsets)? panelOf(String name, String mode) =>
+      (mode.isEmpty ? null : panel('${name}_$mode')) ?? panel(name);
+
+  /// The ornament [name] of mode [mode] with its size, or null when it is
+  /// not drawn or not listed in the mode's `ornaments.json`.
+  (ui.Image, OrnamentSize)? ornament(String mode, String name) {
+    final size = _ornaments[mode]?[name];
+    final image = _images['ui/ornaments/$mode/$name'];
+    if (size == null || image == null) return null;
+    return (image, size);
+  }
+
+  /// The paper of mode [mode]: `paper_<mode>` of the kit, else the tile
+  /// of its ornaments, else the paper of every mode.
+  ui.Image? paperOf(String mode) {
+    if (mode.isNotEmpty) {
+      final own = ui_('paper_$mode');
+      if (own != null) return own;
+      final tile = ornament(mode, 'paper');
+      if (tile != null && tile.$2.tile) return tile.$1;
+    }
+    return ui_('paper');
   }
 
   /// The floor of an area, by the area's name.
@@ -647,6 +703,64 @@ Map<String, PanelInsets> readPanels(String json) {
     }
   } on FormatException catch (e) {
     debugPrint('the insets of the panels could not be read: $e');
+  }
+  return out;
+}
+
+/// The size of an ornament in the pixels of its image, as its mode's
+/// `ornaments.json` gives it; for a strip the ends that keep their size
+/// while its middle stretches ([ends]); for the paper, [tile].
+@immutable
+class OrnamentSize {
+  const OrnamentSize({
+    required this.width,
+    required this.height,
+    this.ends,
+    this.tile = false,
+  });
+
+  final double width;
+  final double height;
+  final PanelInsets? ends;
+  final bool tile;
+
+  @override
+  bool operator ==(Object other) =>
+      other is OrnamentSize &&
+      other.width == width &&
+      other.height == height &&
+      other.ends == ends &&
+      other.tile == tile;
+
+  @override
+  int get hashCode => Object.hash(width, height, ends, tile);
+}
+
+/// The ornaments of one `ornaments.json`: `{"holly_left": {"width": 128,
+/// "height": 124}, "snow_cap": {..., "left": 96, "top": 0, "right": 96,
+/// "bottom": 0}, "paper": {..., "tile": true}}`. An entry without its width
+/// and height is left out, and a file that cannot be read gives none: the
+/// mode then has no ornaments, and the rest of the art still loads.
+Map<String, OrnamentSize> readOrnaments(String json) {
+  final out = <String, OrnamentSize>{};
+  try {
+    final all = jsonDecode(json);
+    if (all is! Map<String, Object?>) return out;
+    final ends = readPanels(json);
+    for (final MapEntry<String, Object?>(:key, :value) in all.entries) {
+      if (value is! Map<String, Object?>) continue;
+      final w = value['width'];
+      final h = value['height'];
+      if (w is! num || h is! num || w <= 0 || h <= 0) continue;
+      out[key] = OrnamentSize(
+        width: w.toDouble(),
+        height: h.toDouble(),
+        ends: ends[key],
+        tile: value['tile'] == true,
+      );
+    }
+  } on FormatException catch (e) {
+    debugPrint('the list of ornaments could not be read: $e');
   }
   return out;
 }

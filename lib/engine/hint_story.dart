@@ -15,6 +15,9 @@ import 'logic_solver.dart';
 import 'model.dart';
 import 'session.dart';
 import 'wording.dart';
+import 'wrong_square.dart';
+
+export 'wrong_square.dart' show WrongReason;
 
 /// Where a step of a walk has its reason from.
 enum WalkCause {
@@ -34,19 +37,6 @@ enum WalkCause {
   /// from some boards, one walk in a shipped case, TODO 133): the rest is
   /// taken away without a reason.
   fallback,
-}
-
-/// What a hint about a wrong placement gives as the reason.
-enum WrongReason {
-  /// A statement of the person's own is not true on the square.
-  statement,
-
-  /// Somebody placed right is in the same row or column, or touches.
-  clash,
-
-  /// The square fits their own statements; the steps of the walk rule
-  /// it out.
-  walk,
 }
 
 /// One step of a walk: a sentence, the marks it takes away, and what the
@@ -185,13 +175,8 @@ HintWalk hintWalk(
   c.checkPlacement(pos, partial: true);
   RangeError.checkValidIndex(hint.person, c.people, 'hint.person');
   RangeError.checkValidIndex(hint.cell, c.cells, 'hint.cell');
-  final answer = c.solution;
-  // The people the reasoning may build on: those placed right. (Without a
-  // certified solution nothing can be called wrong.)
-  final fixed = <int, int>{
-    for (var q = 0; q < pos.length; q++)
-      if (pos[q] >= 0 && (answer == null || answer[q] == pos[q])) q: pos[q],
-  };
+  // The people the reasoning may build on: those placed right.
+  final fixed = placedRight(c, pos);
   if (!hint.wrong) {
     return _Walk(
       c,
@@ -222,12 +207,14 @@ HintWalk _wrong(CaseDef c, Map<int, int> fixed, Hint hint, Mode mode) {
         steps: <WalkStep>[...steps, off],
       );
 
-  // (a) A statement of theirs that is not true on this square. Not in a
-  // liar case: there a statement that fails may be the lie.
-  if (!c.liar) {
-    for (var i = 0; i < c.clues.length; i++) {
+  // (a) A statement of theirs that is not true on this square, else (b)
+  // somebody placed right in the way: the reason the card says too
+  // (wrong_square.dart).
+  final why = wrongWhy(c, fixed, p, at);
+  switch (why.reason) {
+    case WrongReason.statement:
+      final i = why.clue!;
       final clue = c.clues[i];
-      if (clue.subject != p || !_breaks(c, clue, p, at, fixed)) continue;
       return told(WrongReason.statement, <WalkStep>[
         WalkStep(
           text: words.hintWrongStatement(c, p, i, mode),
@@ -238,26 +225,24 @@ HintWalk _wrong(CaseDef c, Map<int, int> fixed, Hint hint, Mode mode) {
           lines: clue is Is ? _linesOf(c, clue.test, at) : const [],
         ),
       ]);
-    }
-  }
-
-  // (b) Somebody placed right takes the row or the column, or touches.
-  for (final MapEntry<int, int>(key: q, value: there) in fixed.entries) {
-    final clash = c.clashOf(at, there);
-    if (clash == null) continue;
-    final x = c.cells[there];
-    return told(WrongReason.clash, <WalkStep>[
-      WalkStep(
-        text: words.hintWrongClash(c, p, q, clash, mode),
-        cause: WalkCause.taken,
-        clue: clash == Clash.touch ? noTouchRule : null,
-        spot: at,
-        lines: <(int, bool, int)>[
-          if (clash == Clash.row) (x.grid, true, x.row),
-          if (clash == Clash.column) (x.grid, false, x.col),
-        ],
-      ),
-    ]);
+    case WrongReason.clash:
+      final q = why.other!;
+      final clash = why.clash!;
+      final x = c.cells[fixed[q]!];
+      return told(WrongReason.clash, <WalkStep>[
+        WalkStep(
+          text: words.hintWrongClash(c, p, q, clash, mode),
+          cause: WalkCause.taken,
+          clue: clash == Clash.touch ? noTouchRule : null,
+          spot: at,
+          lines: <(int, bool, int)>[
+            if (clash == Clash.row) (x.grid, true, x.row),
+            if (clash == Clash.column) (x.grid, false, x.col),
+          ],
+        ),
+      ]);
+    case WrongReason.walk:
+      break;
   }
 
   // (c) The square fits what they said. Take them off in thought and walk
@@ -293,25 +278,6 @@ HintWalk _wrong(CaseDef c, Map<int, int> fixed, Hint hint, Mode mode) {
       spot: at,
     ),
   ], walk.start);
-}
-
-/// True when [clue], said by [p], cannot be true with [p] on [at] and the
-/// people of [fixed] where they are: a piece of it about [p]'s square
-/// fails, or a piece between [p] and one of them does.
-bool _breaks(CaseDef c, Clue clue, int p, int at, Map<int, int> fixed) {
-  final pieces = Atoms(c, <Clue>[clue], rules: false);
-  for (final a in pieces.unary) {
-    if (a.person == p && !a.test.test(c, at)) return true;
-  }
-  for (final a in pieces.binary) {
-    if (a.p == p && fixed.containsKey(a.q) && !a.ok(at, fixed[a.q]!)) {
-      return true;
-    }
-    if (a.q == p && fixed.containsKey(a.p) && !a.ok(fixed[a.p]!, at)) {
-      return true;
-    }
-  }
-  return false;
 }
 
 /// Builds the steps of one walk.

@@ -39,6 +39,9 @@ mixin PtCommon on WordingBase, PtNames {
   /// The word for a grid.
   String get grade => 'grade';
 
+  /// "se tocam": two that touch; "tocam-se" in Portugal.
+  String get seTocam => 'se tocam';
+
   /// "em outra" before a feminine noun; "noutra" in Portugal.
   String get emOutra => 'em outra';
 

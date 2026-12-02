@@ -33,7 +33,7 @@ void main() {
   for (final tier in Tier.values) {
     final pack = casePacks[tier.name]!;
 
-    test('APP-QAL-002 GEN-010 GEN-013 GEN-014 GEN-015 GEN-019 GEN-020 GEN-025 GEN-044 GEN-045 GEN-046 GEN-048 GEN-049 GEN-050 '
+    test('APP-QAL-002 GEN-010 GEN-013 GEN-014 GEN-015 GEN-019 GEN-020 GEN-025 GEN-044 GEN-045 GEN-046 GEN-048 GEN-049 GEN-050 GEN-051 '
         'every ${tier.name} case passes the honest check', () {
       for (var i = 0; i < pack.length; i++) {
         expect(
@@ -155,6 +155,23 @@ void main() {
     // hold boards, and some of them are fixed at their bottom or right end.
     expect(boards, greaterThan(5));
     expect(mirrored, greaterThan(0));
+  });
+
+  test('GEN-051 every pier of every pack and lesson shares a wall with '
+      'water', () {
+    var piers = 0;
+    for (final text in <String>[
+      for (final pack in casePacks.values) ...pack,
+      ...christmasPackCases,
+      for (final Lesson lesson in lessons) lesson.text,
+    ]) {
+      final c = parseCase(text);
+      expect(dryPier(c), isNull, reason: c.id);
+      if (c.areas.any((AreaDef a) => pierRooms.contains(a.name))) piers++;
+    }
+    // Before the rule (2026-12-02) 24 of the 47 cases with a Pier had it
+    // away from the Sea; the Beach still has its Pier in every level.
+    expect(piers, greaterThan(20));
   });
 
   test('GEN-015 each tier needs its own techniques and no harder ones', () {

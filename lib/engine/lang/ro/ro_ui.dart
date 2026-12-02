@@ -83,7 +83,8 @@ mixin RoUi on WordingBase, RoNames, RoCommon {
   String packLine(String place, String size, int people, Mode mode) =>
       '${name(NameKind.place, place)}  ·  $size  ·  '
       '${switch (mode) {
-        Mode.detective => counted(people, 'personaj', 'personaje', bold: false),
+        Mode.detective =>
+          counted(people - 1, 'personaj', 'personaje', bold: false),
         Mode.cat => counted(people - 1, 'pisică', 'pisici', bold: false),
         Mode.christmas => counted(people - 1, 'prieten', 'prieteni', bold: false),
       }}';
@@ -127,16 +128,6 @@ mixin RoUi on WordingBase, RoNames, RoCommon {
   String get noticeNoRandomCase =>
       'Nu s-a putut crea niciun caz. Te rog, încearcă din nou.';
 
-  /// Kept without a subject on purpose (2026-12-01, when the person
-  /// became known here): "Loc greșit." is what one says, and an agreeing
-  /// "Pus greșit." / "Pusă greșit." reads curt and would need a noun's
-  /// gender for a thing in the silent place.
-  @override
-  String noticeMisplaced(CaseDef c, int person, Mode mode) => 'Loc greșit.';
-  @override
-  String noticeFitsButWrong(CaseDef c, int person, Mode mode) =>
-      'Alege altă căsuță care se potrivește cu aceste afirmații.';
-
   @override
   String get hintButton => 'Indiciu';
   @override
@@ -174,6 +165,12 @@ mixin RoUi on WordingBase, RoNames, RoCommon {
   String get walkDone => 'Gata';
   @override
   String get walkYourMove => 'Acum tu';
+  @override
+  String get lessonLeaveAsk => 'Ieși din lecție? O vei lua de la capăt.';
+  @override
+  String get lessonLeave => 'Ieși';
+  @override
+  String get lessonStay => 'Rămâi';
 
   @override
   String get glossaryLabel => 'Glosar';

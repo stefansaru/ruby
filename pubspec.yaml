@@ -86,6 +86,10 @@ flutter:
     # The art of the screens (icons, marks, panels, paper, stamps), cut
     # on the night of 2026-12-01; switched into the screens in a later round.
     - assets/art/ui/
+    # The ornaments of Christmas and cat mode and their lists (APP-UX-015,
+    # docs/Art.md 12.16): a folder of assets is not read into its folders.
+    - assets/art/ui/ornaments/christmas/
+    - assets/art/ui/ornaments/cat/
 
   # To add assets to your application, add an assets section, like this:
   # assets:

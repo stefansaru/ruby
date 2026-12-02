@@ -9,6 +9,7 @@ import '../../atoms.dart';
 import '../../logic_solver.dart';
 import '../../model.dart';
 import '../../story.dart';
+import '../../wrong_square.dart';
 import '../base.dart';
 import '../marks.dart';
 import '../words.dart';
@@ -154,6 +155,29 @@ mixin RoHints on WordingBase, RoNames, RoCommon, RoStory {
         '$there este pe o căsuță vecină cu aceasta, iar nimeni nu era pe o '
             'căsuță vecină cu altcineva.',
     };
+  }
+
+  /// "Căsuță greșită: acolo nu era lângă un **gard**." (owner,
+  /// 2026-12-02: one line in every story, the hint's first reason.)
+  @override
+  String wrongSquare(CaseDef c, int person, WrongWhy why, Mode mode) {
+    const head = 'Căsuță greșită';
+    switch (why.reason) {
+      case WrongReason.statement:
+        final said = denied(c, why.said!, mode);
+        if (said != null) return '$head: acolo $said.';
+      case WrongReason.clash:
+        final both =
+            '${piece(c, person, mode)} și ${piece(c, why.other!, mode)}';
+        final n = (why.line ?? 0) + 1;
+        return switch (why.clash!) {
+          Clash.row => '$head: $both sunt pe rândul $n.',
+          Clash.column => '$head: $both sunt pe coloana $n.',
+          Clash.touch => '$head: $both se ating.',
+        };
+      case WrongReason.walk:
+    }
+    return '$head.';
   }
 
   @override

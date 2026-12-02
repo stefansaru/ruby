@@ -27,7 +27,11 @@ String? checkShipped(String text, Tier tier) {
   if (answer == null) return 'no certified solution';
 
   final misplaced =
-      misplacedObject(c) ?? misshapenObject(c) ?? bareRoom(c) ?? looseMount(c);
+      misplacedObject(c) ??
+      misshapenObject(c) ??
+      bareRoom(c) ??
+      looseMount(c) ??
+      dryPier(c);
   if (misplaced != null) return misplaced;
   final victim = c.people[c.victim];
   if (c.victim != c.people.length - 1) return 'the victim is not listed last';
@@ -221,6 +225,29 @@ String? looseMount(CaseDef c) {
       return 'the ${kind.name} at ${c.cellLabel(first.index)} has no end '
           'on the edge of the ${c.areas[first.area].name}, or both';
     }
+  }
+  return null;
+}
+
+/// Null when every room of [c] that stands at the water's edge
+/// ([pierRooms]: a Pier, a Jetty, a Boat House...) shares a wall with a
+/// water room ([waterRooms]) on its own grid (GEN-051), otherwise what is
+/// wrong with the first that does not. A door is not needed: the wall is
+/// the water's edge.
+String? dryPier(CaseDef c) {
+  for (var a = 0; a < c.areas.length; a++) {
+    final name = c.areas[a].name;
+    if (!pierRooms.contains(name)) continue;
+    final wet = c.cells.any(
+      (Cell x) =>
+          x.area == a &&
+          Side.values.any((Side side) {
+            final other = c.neighbor(x.index, side);
+            return other >= 0 &&
+                waterRooms.contains(c.areas[c.cells[other].area].name);
+          }),
+    );
+    if (!wet) return 'the $name touches no water';
   }
   return null;
 }

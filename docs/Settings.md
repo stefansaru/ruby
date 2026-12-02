@@ -72,9 +72,11 @@ name says enough (Hall, Path, Sand, Lake), and 39 lists changed. What changed, i
   `input/problem21`, `problem23`). The drawing of `counter` shows bread, coffee and a
   till, `corner counter` a sink and pans, `shelf` jars, tins and a flour sack; the data had
   them in the Bank, the Library, Halls and other rooms where they look wrong. The owner:
-  "Remove now, new drawings later". The counter and the corner counter now stand only
-  where food is made or served (the Kitchens, Cafes, the Canteen, the Dining Car, the
-  Galley, the Bar, the Bakery, the Inn and the Pantry); the shelf only in Kitchens, the
+  "Remove now, new drawings later". The counter and the corner counter stand only
+  where food is made or served (the corner counter in the Kitchens, Cafes, the Canteen,
+  the Dining Car, the Galley, the Bar, the Bakery and the Pantry; the counter, since
+  2026-12-02, in the Cafes, the Canteen, the Dining Car, the Bar, the Bakery and the Inn:
+  next bullet); the shelf only in Kitchens, the
   Bakery, the Pantry, the Shop, the Gift Shop and the Store Room. The counter left the Shop,
   the Bank, the Gift Shop, the Mail Room, the Post Office and the Market; the shelf left
   sixteen (the Bedroom, Bathroom, Hall and Garage at Home, the Bank, the Classroom, Library
@@ -85,6 +87,44 @@ name says enough (Hall, Path, Sand, Lake), and 39 lists changed. What changed, i
   counter) and the Library for the bookcase. The School, the Train, the Stable and the
   Workshop no longer list the object they lost from every room. When a service counter
   and a library bookshelf are drawn (`docs/Art.md`), those rooms get them back.
+- **Only where it belongs, judged from the drawing** (owner's rulings of 2026-12-02 on the
+  emulator sweep, `output/explore_emulator_2026-12-01/report.md`, and on the borderline
+  list that followed: "Please remove all the misfits"; progress note
+  `output/progress/gen_misfits_2026-12-02.md`). The `counter` drawing has a till (a shop or
+  cafe counter): it stands only in the Cafes, the Canteen, the Dining Car, the Bar, the
+  Bakery and the Inn. The `ladder` lies flat: it stands only "where work is done", in the
+  Garage, the Barn, the Orchard, the Luggage Car, the ship's Hold, the Pantry, the Store
+  Room, the Loading Bay, the Stalls, the Hay Loft (a barn loft) and the Sleigh Shed. The
+  green iron `bench` is a park bench and the `bin` a street bin: both stand outdoors only
+  (the bin also in the Garage). The `long table` is a banquet with food: it is in no room
+  where other work is done. The `corner desk` has a computer: it is in no room of the
+  Christmas Workshop and not in the Post Office. Gone too: the log pile from the Hold, the
+  Garage and as driftwood from the Rocks and the Dunes; the canoe and the wardrobe from the
+  Hold; the wardrobe from the Luggage Car; the boat from the Sand; the sleigh from the
+  Frozen Pond; the benches from the Hay Loft; the banquet from First Class; the ladder
+  from the Engine; the jar shelf from the Gift Shop; the bookcase from the Bank. Rooms were
+  filled back only with drawings that fit them: the Paint Room has the workbench and the
+  corner bench, the Toy Bench, Wrapping Room, Mail Room, Post Office and Bridge the corner
+  bench, the Pantry the corner counter, the school Hall a chair and a table, the Dino Room
+  and the Gift Shop a plant.
+- **New kinds, drawn on 2026-12-02** (`docs/Art.md`): the `bookshelf`
+  (one square, blocks: a low shelf of books) in the Library (which must show it or the
+  bookcase), the Halls of the Home, the School and the Cabin, and the Classroom; the
+  `kitchen worktop` (two squares, blocks: a hob, a kettle, a chopping board) in every
+  Kitchen and the Galley, which must show it or the corner counter. Their names in the
+  other languages are agent drafts (TODO 142). The `service counter` (two squares, blocks:
+  a till, a bell, a ledger and parcels, no food) is drawn only standing so far; it is in
+  the waiting places (Reception, Front Desk, the Bookshops, the Toy Shop, the Department
+  Store) and in no room of the packs until its lying drawing comes; then the Bank (which
+  is to show it), the Shop, the Gift Shop, the Mail Room and the Post Office get it.
+  *Why not standing only:* a limit on the way an object lies would be one more rule in the
+  generator and the view for one drawing that is on its way.
+- **Rooms below the minimums, waiting for a drawing that fits** (2026-12-02): rather than
+  keep a misfit, thirteen rooms list fewer than three long kinds (the Garage, the Dunes,
+  the Rocks, the Cave, the Engine, the Hold, the Pool, the Toy Bench, the Paint Room, the
+  Hay Loft; the Bank, the Mail Room and the Post Office until the service counter lies)
+  and the Gym one kind of one square. Each needs a drawing or the owner's word to
+  relax its minimum (the list with what each needs is in the progress note).
 - **The snowy Christmas rooms have the pine tree** in place of the leafy summer `tree`
   (Snowy Yard, Paddock, Snowy Lane, Pine Wood); no Christmas place lists `tree` now.
 - **The Hotel's "Room 1" and "Room 2" are the "Suite" and the "Attic"**: the old names
@@ -174,10 +214,18 @@ diving board. *Why:* the owner saw a board whose plate stood in the middle of th
 "It makes no sense". Every other long object was judged from its drawings and stands free
 (docs/Art.md section 12.17).
 
+**A pier touches water** (GEN-051, 2026-12-02). A room named Pier, Jetty, Boat House, Dock
+or Quay (`pierRooms` in `lib/data/settings.dart`) shares a wall with a water room (`waterRooms`:
+Sea, Lake, Pond, Pool, River, Canal, Spring, Frozen Pond, Open Ice) on its own grid. The
+owner: "A pier must touch water". The generator draws a scene again when it does not;
+`checkShipped` refuses a case where it does not. The Workshop's Loading Bay is not one: it
+is a yard for sleighs and wagons. *Why:* the sweep saw a Pier with no Sea beside it; of the
+47 cases of the packs with a Pier, 24 had it away from the Sea or without one.
+
 When a case has two grids, the grids take the setting's two grid names.
 
-The tables below are written from `lib/data/settings.dart` (last late on 2026-12-01,
-after the counters and shelves moved, by a script that reads the data); `test/data/mapping_test.dart` checks
+The tables below are written from `lib/data/settings.dart` (last on 2026-12-02, after
+the misfits of the emulator sweep moved, by a script that reads the data); `test/data/mapping_test.dart` checks
 the list itself and every shipped case against it.
 
 ## Titles
@@ -195,13 +243,13 @@ Title words: Teacup, Key, Slipper, Doorbell, Curtain, Saucepan, Cushion, Doormat
 
 | Area | Indoor | Must have (at least one of) | Objects that belong there |
 |---|---|---|---|
-| Kitchen | yes | counter, corner counter | chair, table, shelf, plant, long table, counter, corner counter, corner bench |
+| Kitchen | yes | corner counter, kitchen worktop | chair, table, shelf, plant, long table, corner counter, corner bench, kitchen worktop |
 | Bedroom | yes | bed | chair, bed, rug, bookcase, wardrobe, long rug, corner desk |
 | Bathroom | yes | bathtub | rug, plant, wardrobe, long rug, bathtub |
 | Living Room | yes | corner sofa, sofa, long sofa | chair, rug, table, plant, long table, bookcase, corner sofa, sofa, long sofa, long rug, piano |
-| Hall | yes | - | rug, plant, bookcase, long bench, wardrobe, long rug, clothes rack |
+| Hall | yes | - | rug, plant, bookcase, long bench, wardrobe, long rug, clothes rack, bookshelf |
 | Garden | no | plant, tree, hedge, flower bed, rose bush, apple tree | chair, table, plant, tree, hedge, long bench, fence, picnic blanket, flower bed, rose bush, apple tree |
-| Garage | yes | car | car, log pile, ladder, crate, bin, paint pot |
+| Garage | yes | car | car, ladder, crate, bin, paint pot |
 
 | Object | Code | Can be on it | Squares |
 |---|---|---|---|
@@ -214,7 +262,6 @@ Title words: Teacup, Key, Slipper, Doorbell, Curtain, Saucepan, Cushion, Doormat
 | tree | e | no | 1 |
 | car | a | yes | 2 in a line |
 | long table | l | no | 2 in a line |
-| counter | k | no | 2 in a line |
 | corner counter | n | no | 3 round a corner |
 | bookcase | o | no | 2 in a line |
 | hedge | h | no | 2 in a line, or 3 round a corner |
@@ -226,7 +273,6 @@ Title words: Teacup, Key, Slipper, Doorbell, Curtain, Saucepan, Cushion, Doormat
 | wardrobe | w | no | 2 in a line |
 | long rug | u | yes | 3 in a line |
 | picnic blanket | m | yes | 2 in a line |
-| log pile | q | no | 3 in a line |
 | ladder | v | no | 3 in a line |
 | clothes rack | x | no | 2 in a line |
 | piano | y | no | 2 in a line |
@@ -239,6 +285,8 @@ Title words: Teacup, Key, Slipper, Doorbell, Curtain, Saucepan, Cushion, Doormat
 | crate | 5 | no | 1 |
 | bin | 6 | no | 1 |
 | paint pot | 7 | no | 1 |
+| kitchen worktop | k | no | 2 in a line |
+| bookshelf | q | no | 1 |
 
 ### Beach — grids: North Beach, South Beach
 
@@ -246,12 +294,12 @@ Title words: Sandcastle, Seashell, Sunhat, Lighthouse, Tide, Deckchair, Lifebelt
 
 | Area | Indoor | Must have (at least one of) | Objects that belong there |
 |---|---|---|---|
-| Sand | no | - | towel, boat, sunbed, umbrella, palm, picnic blanket, volleyball net, surfboard, beach ball |
+| Sand | no | - | towel, sunbed, umbrella, palm, picnic blanket, volleyball net, surfboard, beach ball |
 | Sea | no | - | boat, rock, canoe, raft, surfboard, air mattress, beach ball, swim ring, big rock |
 | Pier | no | - | chair, table, fence, long bench, corner bench |
 | Cafe | yes | table, counter, long table, corner counter | chair, table, counter, long table, corner counter, corner bench |
-| Dunes | no | dune | towel, palm, rock, fence, picnic blanket, log pile, dune |
-| Rocks | no | rock, big rock | towel, rock, picnic blanket, log pile, big rock |
+| Dunes | no | dune | towel, palm, rock, fence, picnic blanket, dune |
+| Rocks | no | rock, big rock | towel, rock, picnic blanket, big rock |
 
 | Object | Code | Can be on it | Squares |
 |---|---|---|---|
@@ -270,7 +318,6 @@ Title words: Sandcastle, Seashell, Sunhat, Lighthouse, Tide, Deckchair, Lifebelt
 | long table | o | no | 2 in a line |
 | corner counter | r | no | 3 round a corner |
 | picnic blanket | i | yes | 2 in a line |
-| log pile | g | no | 3 in a line |
 | raft | e | yes | 2 in a line |
 | volleyball net | v | no | 3 in a line |
 | surfboard | s | no | 2 in a line |
@@ -292,7 +339,7 @@ Title words: Acorn, Mushroom, Owl, Trail, Fern, Pinecone, Moss, Birdhouse, Hollo
 | Lake | no | - | rock, boat, canoe, raft, footbridge, reeds, duck |
 | Cabin | yes | - | chair, table, rug, bed, long table, wardrobe, corner bench |
 | Path | no | - | bush, rock, log, fence, log pile, footbridge, fallen tree |
-| Cave | yes | rock, big rock | rock, log, log pile, ladder, big rock, campfire |
+| Cave | yes | rock, big rock | rock, log, log pile, big rock, campfire |
 
 | Object | Code | Can be on it | Squares |
 |---|---|---|---|
@@ -310,7 +357,6 @@ Title words: Acorn, Mushroom, Owl, Trail, Fern, Pinecone, Moss, Birdhouse, Hollo
 | wardrobe | w | no | 2 in a line |
 | picnic blanket | p | yes | 2 in a line |
 | log pile | g | no | 3 in a line |
-| ladder | h | no | 3 in a line |
 | raft | i | yes | 2 in a line |
 | footbridge | j | yes | 3 in a line |
 | fallen tree | n | yes | 3 in a line |
@@ -328,10 +374,10 @@ Title words: Taxi, Newspaper, Tram, Alley, Rooftop, Briefcase, Pigeon, Signpost,
 | Area | Indoor | Must have (at least one of) | Objects that belong there |
 |---|---|---|---|
 | Street | no | car, lamp, bus | car, lamp, bin, hedge, long bench, fence, bus |
-| Shop | yes | shelf, clothes rack, display case | shelf, table, bin, long bench, bookcase, clothes rack, display case |
-| Cafe | yes | table, counter, long table, corner counter | table, chair, bin, counter, long table, corner counter, corner bench |
+| Shop | yes | shelf, clothes rack, display case | shelf, table, long bench, bookcase, clothes rack, display case |
+| Cafe | yes | table, counter, long table, corner counter | table, chair, counter, long table, corner counter, corner bench |
 | Square | no | - | bench, lamp, tree, bin, hedge, long bench, bus, corner bench, flower bed |
-| Bank | yes | - | table, chair, long bench, bookcase, corner desk |
+| Bank | yes | - | table, chair, long bench, corner desk |
 | Park | no | tree, hedge, flower bed | bench, lamp, tree, bin, hedge, long bench, fence, picnic blanket, flower bed |
 
 | Object | Code | Can be on it | Squares |
@@ -406,11 +452,11 @@ Title words: Blackboard, Satchel, Ruler, Homework, Bell, Notebook, Chalk, Report
 
 | Area | Indoor | Must have (at least one of) | Objects that belong there |
 |---|---|---|---|
-| Classroom | yes | desk, blackboard, corner desk | desk, chair, bin, bookcase, long table, long bench, blackboard, corner desk |
-| Library | yes | bookcase | desk, chair, table, bookcase, long table, long sofa, corner desk |
-| Gym | yes | mat, volleyball net | mat, bench, long bench, volleyball net, corner bench |
-| Hall | yes | - | bench, bin, bookcase, long bench, long rug, clothes rack, corner bench |
-| Canteen | yes | table, long table, counter | chair, table, bin, long table, long bench, counter, corner bench |
+| Classroom | yes | desk, blackboard, corner desk | desk, chair, bookcase, long bench, blackboard, corner desk, bookshelf |
+| Library | yes | bookcase, bookshelf | desk, chair, table, bookcase, long sofa, corner desk, bookshelf |
+| Gym | yes | mat, volleyball net | mat, long bench, volleyball net, corner bench |
+| Hall | yes | - | chair, table, bookcase, long bench, long rug, clothes rack, corner bench, bookshelf |
+| Canteen | yes | table, long table, counter | chair, table, long table, long bench, counter, corner bench |
 | Yard | no | - | bench, tree, bin, hedge, long bench, fence, volleyball net, flower bed |
 
 | Object | Code | Can be on it | Squares |
@@ -436,6 +482,7 @@ Title words: Blackboard, Satchel, Ruler, Homework, Bell, Notebook, Chalk, Report
 | corner desk | j | no | 3 round a corner |
 | corner bench | p | yes | 3 round a corner |
 | flower bed | w | no | 3 round a corner |
+| bookshelf | q | no | 1 |
 
 ### Train — grids: Front Cars, Rear Cars
 
@@ -443,12 +490,12 @@ Title words: Ticket, Luggage, Whistle, Timetable, Platform, Lantern, Carriage, C
 
 | Area | Indoor | Must have (at least one of) | Objects that belong there |
 |---|---|---|---|
-| Engine | yes | stove | seat, long bench, log pile, ladder, stove, crate |
-| First Class | yes | seat, long sofa, sofa | seat, table, rug, suitcase, long sofa, sofa, long table, long rug |
+| Engine | yes | stove | seat, long bench, log pile, stove, crate |
+| First Class | yes | seat, long sofa, sofa | seat, table, rug, suitcase, long sofa, sofa, long rug |
 | Second Class | yes | seat, long bench, corner bench | seat, suitcase, long bench, long rug, corner bench |
 | Dining Car | yes | table, long table | seat, table, rug, counter, long table, corner counter, corner bench |
 | Sleeper | yes | bed | bed, rug, suitcase, wardrobe, long rug |
-| Luggage Car | yes | trunk, suitcase | trunk, suitcase, long bench, wardrobe, ladder, clothes rack |
+| Luggage Car | yes | trunk, suitcase | trunk, suitcase, long bench, ladder, clothes rack |
 
 | Object | Code | Can be on it | Squares |
 |---|---|---|---|
@@ -479,11 +526,11 @@ Title words: Anchor, Porthole, Compass, Logbook, Lifebuoy, Rope, Gangway, Chart,
 
 | Area | Indoor | Must have (at least one of) | Objects that belong there |
 |---|---|---|---|
-| Deck | no | - | chair, crate, barrel, lifeboat, long bench, ladder, corner bench |
-| Bridge | yes | - | chair, table, long bench, long table, corner desk |
+| Deck | no | - | chair, crate, barrel, lifeboat, long bench, corner bench |
+| Bridge | yes | - | chair, table, long bench, corner desk, corner bench |
 | Cabin | yes | bed | chair, bed, table, rug, wardrobe, long rug, corner desk |
-| Galley | yes | counter, corner counter | chair, barrel, table, counter, long table, corner counter, corner bench |
-| Hold | yes | crate, barrel | crate, barrel, canoe, log pile, ladder |
+| Galley | yes | corner counter, kitchen worktop | chair, barrel, table, long table, corner counter, corner bench, kitchen worktop |
+| Hold | yes | crate, barrel | crate, barrel, ladder |
 | Bow | no | - | chair, barrel, lifeboat, long bench, corner bench |
 
 | Object | Code | Can be on it | Squares |
@@ -496,16 +543,14 @@ Title words: Anchor, Porthole, Compass, Logbook, Lifebuoy, Rope, Gangway, Chart,
 | table | t | no | 1 |
 | rug | r | yes | 1 |
 | long bench | n | yes | 3 in a line |
-| counter | u | no | 2 in a line |
-| canoe | o | yes | 2 in a line |
 | long table | g | no | 2 in a line |
 | corner counter | e | no | 3 round a corner |
 | wardrobe | w | no | 2 in a line |
 | long rug | d | yes | 3 in a line |
-| log pile | p | no | 3 in a line |
 | ladder | f | no | 3 in a line |
 | corner desk | s | no | 3 round a corner |
 | corner bench | h | yes | 3 round a corner |
+| kitchen worktop | i | no | 2 in a line |
 
 ### Camp — grids: Lakeside, Hillside
 
@@ -518,7 +563,7 @@ Title words: Marshmallow, Sleeping Bag, Torch, Rucksack, Tent Peg, Kettle, Flask
 | Lake | no | - | canoe, rock, boat, raft, footbridge, reeds, duck, swim ring |
 | Woods | no | tree, pine tree | log, tree, rock, fence, log pile, fallen tree, pine tree |
 | Field | no | - | table, chair, long table, fence, picnic blanket, volleyball net |
-| Kitchen | yes | counter, corner counter | table, chair, long table, counter, corner counter, corner bench |
+| Kitchen | yes | corner counter, kitchen worktop | table, chair, long table, corner counter, corner bench, kitchen worktop |
 
 | Object | Code | Can be on it | Squares |
 |---|---|---|---|
@@ -533,7 +578,6 @@ Title words: Marshmallow, Sleeping Bag, Torch, Rucksack, Tent Peg, Kettle, Flask
 | long table | o | no | 2 in a line |
 | long bench | u | yes | 3 in a line |
 | boat | a | yes | 2 in a line |
-| counter | r | no | 2 in a line |
 | fence | d | no | 3 in a line, or 3 round a corner |
 | corner counter | g | no | 3 round a corner |
 | picnic blanket | p | yes | 2 in a line |
@@ -547,6 +591,7 @@ Title words: Marshmallow, Sleeping Bag, Torch, Rucksack, Tent Peg, Kettle, Flask
 | duck | w | no | 1 |
 | swim ring | x | yes | 1 |
 | pine tree | y | no | 1 |
+| kitchen worktop | r | no | 2 in a line |
 
 ### Hotel — grids: Ground Floor, First Floor
 
@@ -558,8 +603,8 @@ Title words: Room Key, Luggage Cart, Suite, Guestbook, Trolley, Towel, Minibar, 
 | Suite | yes | bed | bed, chair, desk, wardrobe, long rug, corner desk |
 | Attic | yes | bed | bed, chair, sofa, desk, wardrobe, long rug |
 | Bar | yes | counter, corner counter | chair, sofa, table, counter, corner counter, long sofa, piano, pool table |
-| Pool | no | air mattress, diving board, swim ring | air mattress, diving board, swim ring, beach ball, ladder |
-| Kitchen | yes | counter, corner counter | chair, table, counter, corner counter, long table, corner bench |
+| Pool | no | air mattress, diving board, swim ring | air mattress, diving board, swim ring, beach ball |
+| Kitchen | yes | corner counter, kitchen worktop | chair, table, corner counter, long table, corner bench, kitchen worktop |
 | Garden | no | plant, tree, hedge, flower bed, rose bush | chair, plant, tree, hedge, long bench, picnic blanket, flower bed, rose bush |
 
 | Object | Code | Can be on it | Squares |
@@ -590,8 +635,8 @@ Title words: Room Key, Luggage Cart, Suite, Guestbook, Trolley, Towel, Minibar, 
 | flower bed | y | no | 3 round a corner |
 | swim ring | u | yes | 1 |
 | beach ball | z | no | 1 |
-| ladder | 0 | no | 3 in a line |
 | rose bush | 1 | no | 1 |
+| kitchen worktop | 0 | no | 2 in a line |
 
 ### Park — grids: North Park, South Park
 
@@ -640,10 +685,10 @@ Title words: Painting, Fossil, Mummy, Catalogue, Exhibit, Audio Guide, Portrait,
 
 | Area | Indoor | Must have (at least one of) | Objects that belong there |
 |---|---|---|---|
-| Hall | yes | - | bench, statue, plant, long bench, long rug, display case, corner bench |
-| Gallery | yes | statue, vase, display case | bench, statue, vase, long bench, long rug, display case, corner bench |
-| Dino Room | yes | skeleton | bench, skeleton, long bench, display case, corner bench |
-| Gift Shop | yes | shelf, display case | vase, shelf, long bench, bookcase, display case |
+| Hall | yes | - | statue, plant, long bench, long rug, display case, corner bench |
+| Gallery | yes | statue, vase, display case | statue, vase, long bench, long rug, display case, corner bench |
+| Dino Room | yes | skeleton | skeleton, plant, long bench, display case, corner bench |
+| Gift Shop | yes | display case | vase, plant, long bench, bookcase, display case |
 | Cafe | yes | table, counter, long table, corner counter | chair, table, plant, counter, long table, corner counter, corner bench |
 | Garden | no | plant, hedge, flower bed, rose bush | bench, statue, plant, long bench, hedge, fence, flower bed, rose bush |
 
@@ -653,7 +698,6 @@ Title words: Painting, Fossil, Mummy, Catalogue, Exhibit, Audio Guide, Portrait,
 | statue | u | no | 1 |
 | vase | v | no | 1 |
 | skeleton | o | no | 1 |
-| shelf | s | no | 1 |
 | chair | c | yes | 1 |
 | table | t | no | 1 |
 | plant | p | no | 1 |
@@ -681,11 +725,9 @@ Title words: Painting, Fossil, Mummy, Catalogue, Exhibit, Audio Guide, Portrait,
   (`output/room_audit_2026-12-01.md`, "Flags"). For the owner.
 - An object that blocks must be a real obstacle. The Train's lamp was not, so it is a
   suitcase since 2026-11-25; the City's lamp is a lamp post and stays.
-- Some areas keep objects that are a stretch, to have three long ones (2026-12-01,
-  `docs/Art.md` section 12.6): a log pile in the Garage and as driftwood on the Rocks and
-  the Dunes, a canoe in the Hold of the ship, a wardrobe in the Luggage Car. The room
-  audit of the same day passed these and removed the worse ones. For the owner to judge
-  on the phone (TODO 124).
+- No area keeps an object that is a stretch to reach three long ones (owner, 2026-12-02:
+  "Please remove all the misfits"); the rooms that fall short wait for drawings (above,
+  "Rooms below the minimums").
 
 ## Adding a setting
 
@@ -728,7 +770,7 @@ cornered objects of the table above, as the everyday places do. Christmas cases
 have no title nouns per place: a title names what was lost. Floors of the new areas are in
 `christmasFloorOfArea` in the same file.
 
-The tables below are written from `lib/data/christmas.dart` (2026-12-01).
+The tables below are written from `lib/data/christmas.dart` (2026-12-02).
 
 ### Cabin — grids: Downstairs, Upstairs
 
@@ -736,9 +778,9 @@ The tables below are written from `lib/data/christmas.dart` (2026-12-01).
 |---|---|---|---|
 | Parlour | yes | - | armchair, rug, fireplace, fir tree, corner sofa, sofa, long sofa, long rug, piano |
 | Bedroom | yes | bed | bed, rug, chair, bookcase, wardrobe, long rug, corner desk |
-| Kitchen | yes | stove, counter, corner counter | chair, table, shelf, stove, long table, counter, corner counter, corner bench |
-| Hall | yes | - | rug, fir tree, bookcase, long bench, long rug, clothes rack |
-| Pantry | yes | shelf, crate, barrel | shelf, counter, wardrobe, ladder, crate, barrel |
+| Kitchen | yes | stove, corner counter, kitchen worktop | chair, table, shelf, stove, long table, corner counter, corner bench, kitchen worktop |
+| Hall | yes | - | rug, fir tree, bookcase, long bench, long rug, clothes rack, bookshelf |
+| Pantry | yes | shelf, crate, barrel | shelf, corner counter, wardrobe, ladder, crate, barrel |
 | Porch | no | - | chair, snow pile, lantern, long bench, log pile, corner bench |
 | Snowy Yard | no | - | snow pile, lantern, sleigh, fence, hedge, log pile, pine tree, sledge |
 
@@ -761,7 +803,6 @@ The tables below are written from `lib/data/christmas.dart` (2026-12-01).
 | bookcase | h | no | 2 in a line |
 | fence | p | no | 3 in a line, or 3 round a corner |
 | sofa | i | yes | 2 in a line |
-| counter | j | no | 2 in a line |
 | hedge | m | no | 2 in a line, or 3 round a corner |
 | long sofa | q | yes | 3 in a line |
 | long bench | v | yes | 3 in a line |
@@ -778,16 +819,18 @@ The tables below are written from `lib/data/christmas.dart` (2026-12-01).
 | barrel | k | no | 1 |
 | pine tree | 6 | no | 1 |
 | sledge | 7 | yes | 1 |
+| kitchen worktop | j | no | 2 in a line |
+| bookshelf | 8 | no | 1 |
 
 ### Workshop — grids: Toy Floor, Packing Floor
 
 | Area | Indoor | Must have (at least one of) | Objects that belong there |
 |---|---|---|---|
-| Toy Bench | yes | workbench | workbench, stool, sack, long table, long bench, corner desk |
-| Paint Room | yes | paint pot | stool, long table, long bench, ladder, corner desk, paint pot |
-| Wrapping Room | yes | sack | stool, sack, table, rug, long table, long bench, long rug |
+| Toy Bench | yes | workbench | workbench, stool, sack, long bench, corner bench |
+| Paint Room | yes | paint pot | workbench, stool, long bench, corner bench, paint pot |
+| Wrapping Room | yes | sack | stool, sack, table, rug, long bench, long rug, corner bench |
 | Store Room | yes | - | sack, shelf, crate, bookcase, wardrobe, ladder |
-| Mail Room | yes | postbox | sack, desk, chair, long table, long bench, corner desk, postbox |
+| Mail Room | yes | postbox | sack, desk, chair, long bench, corner bench, postbox |
 | Break Room | yes | - | rug, chair, armchair, fir tree, fireplace, long table, long bench, sofa, corner sofa, pool table |
 | Loading Bay | no | crate, sleigh, wagon | sack, crate, sleigh, snow pile, log pile, ladder, wagon |
 
@@ -818,7 +861,7 @@ The tables below are written from `lib/data/christmas.dart` (2026-12-01).
 | ladder | y | no | 3 in a line |
 | pool table | z | no | 2 in a line |
 | wagon | 0 | yes | 2 in a line |
-| corner desk | 1 | no | 3 round a corner |
+| corner bench | o | yes | 3 round a corner |
 | paint pot | j | no | 1 |
 | postbox | 2 | no | 1 |
 
@@ -827,11 +870,11 @@ The tables below are written from `lib/data/christmas.dart` (2026-12-01).
 | Area | Indoor | Must have (at least one of) | Objects that belong there |
 |---|---|---|---|
 | Stalls | yes | hay bale, trough | hay bale, crate, fence, ladder, trough |
-| Hay Loft | yes | hay bale | hay bale, crate, long bench, ladder, corner bench |
+| Hay Loft | yes | hay bale | hay bale, crate, ladder |
 | Tack Room | yes | - | crate, stool, long bench, wardrobe, clothes rack, corner bench |
 | Sleigh Shed | yes | sleigh | crate, sack, stool, sleigh, log pile, ladder, wagon |
 | Paddock | no | fence, trough | hay bale, lantern, snow pile, fence, hedge, log pile, trough, wagon, pine tree |
-| Frozen Pond | no | ice hole, footbridge, reeds | sleigh, snow pile, ice hole, long bench, footbridge, reeds, sledge |
+| Frozen Pond | no | ice hole, footbridge, reeds | snow pile, ice hole, long bench, footbridge, reeds, sledge |
 | Pine Wood | no | pine tree | sleigh, snow pile, log, fence, log pile, fallen tree, pine tree |
 
 | Object | Code | Can be on it | Squares |
@@ -868,7 +911,7 @@ The tables below are written from `lib/data/christmas.dart` (2026-12-01).
 | Market | no | stall | stall, bench, lantern, crate, long table, long bench, wagon |
 | Square | no | - | bench, lantern, fir tree, sledge, sleigh, hedge, long bench, corner bench |
 | Bakery | yes | stove, counter, corner counter, display case | table, chair, shelf, stove, counter, long table, corner counter, display case, corner bench |
-| Post Office | yes | postbox | chair, desk, sack, long table, long bench, corner desk, postbox |
+| Post Office | yes | postbox | chair, desk, sack, long bench, corner bench, postbox |
 | Ice Rink | no | - | sledge, snow pile, fence, long bench, corner bench |
 | Snowy Lane | no | - | lantern, sledge, snow pile, sleigh, fence, hedge, log pile, wagon, pine tree |
 | Inn | yes | - | table, armchair, fireplace, rug, counter, long table, corner sofa, long sofa, piano, pool table |
@@ -905,7 +948,6 @@ The tables below are written from `lib/data/christmas.dart` (2026-12-01).
 | pool table | 2 | no | 2 in a line |
 | display case | 3 | no | 2 in a line |
 | wagon | 4 | yes | 2 in a line |
-| corner desk | 5 | no | 3 round a corner |
 | corner bench | 6 | yes | 3 round a corner |
 | postbox | e | no | 1 |
 | pine tree | 7 | no | 1 |

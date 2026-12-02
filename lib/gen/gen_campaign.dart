@@ -121,48 +121,44 @@ GenConfig randomConfig(Tier tier, int seed) {
 /// changes only Hotel scenes: the three Hotel slots after the one where
 /// the build stopped (70, 82, 94) were searched again the same way
 /// (`output/progress/huge_reseed_g50_2026-12-01.txt`); 70 moved from 2 to
-/// 5, 94 from 0 to 4, 82 stays. 37 of the 100 slots are moved on. *Why pinned
+/// 5, 94 from 0 to 4, 82 stays. Searched again in full on 2026-12-02, when the
+/// misfits of the emulator sweep left their rooms and a pier came to touch
+/// water (GEN-051), the same way (`output/progress/huge_reseed_misfit_2026-12-02.txt`,
+/// 571 s), and in full once more the same day, when every misfit left its
+/// room (`huge_reseed_misfit2_2026-12-02.txt`, 460 s): 28 of the 100 slots
+/// are moved on. *Why pinned
 /// here:* on grids this large one unlucky scene can keep the checks busy
 /// for an hour, and a pack must rebuild the same on every machine, so a
 /// time limit cannot be part of the build itself.
 const Map<int, int> _hugeReseed = <int, int>{
-  4: 1,
-  26: 1,
-  32: 1,
-  49: 1,
-  50: 1,
-  51: 2,
-  54: 2,
-  55: 1,
-  61: 1,
-  64: 1,
-  66: 1,
-  67: 1,
-  68: 1,
-  70: 5,
+  24: 1,
+  37: 1,
+  51: 1,
+  52: 1,
+  56: 3,
+  60: 1,
+  68: 3,
+  69: 1,
+  70: 1,
   71: 4,
-  72: 2,
-  73: 1,
-  75: 3,
+  72: 1,
+  76: 1,
   77: 1,
-  78: 1,
-  79: 2,
-  80: 5,
-  81: 1,
+  80: 2,
+  81: 5,
+  82: 4,
   83: 4,
-  84: 3,
-  85: 3,
+  85: 1,
   86: 1,
-  88: 5,
-  90: 4,
-  91: 3,
-  92: 2,
-  93: 2,
-  94: 4,
+  88: 1,
+  90: 3,
+  92: 1,
+  93: 3,
   95: 1,
-  96: 3,
-  97: 2,
-  100: 3,
+  96: 1,
+  97: 4,
+  98: 1,
+  100: 4,
 };
 
 /// Every slot of [tier], in pack order. Settings rotate so each pack
@@ -240,37 +236,26 @@ List<_Shape> _christmasShapes(Tier tier) {
 /// same remedy as [_hugeReseed], for the same reason. Only "Very hard"
 /// slots need it: searched again that night of 2026-12-01 like the everyday
 /// ones (GEN-049 and the counters and shelves; 40 seconds a seed, eight at
-/// work at once, `output/progress/christmas_reseed_p20_2026-12-01.txt`);
-/// 28 of the hundred are moved on.
+/// work at once, `output/progress/christmas_reseed_p20_2026-12-01.txt`),
+/// and in full again on 2026-12-02 when the misfits left their rooms and the
+/// Christmas Kitchen, Pantry and Workshop changed (GEN-029,
+/// `christmas_reseed_misfit_2026-12-02.txt`, 438 s), and once more the same
+/// day when every misfit left its room (`christmas_reseed_misfit2_2026-12-02.txt`,
+/// 249 s): 13 of the hundred are moved on.
 const Map<String, int> _christmasReseed = <String, int>{
-  'christmas-huge-012': 1,
-  'christmas-huge-016': 1,
-  'christmas-huge-023': 1,
-  'christmas-huge-032': 1,
-  'christmas-huge-040': 1,
-  'christmas-huge-045': 1,
-  'christmas-huge-048': 1,
-  'christmas-huge-050': 1,
-  'christmas-huge-051': 1,
-  'christmas-huge-066': 1,
-  'christmas-huge-070': 5,
-  'christmas-huge-072': 2,
+  'christmas-huge-029': 1,
+  'christmas-huge-052': 1,
+  'christmas-huge-062': 2,
   'christmas-huge-074': 1,
-  'christmas-huge-075': 2,
-  'christmas-huge-076': 2,
-  'christmas-huge-078': 4,
-  'christmas-huge-079': 4,
-  'christmas-huge-080': 1,
-  'christmas-huge-086': 2,
-  'christmas-huge-087': 1,
-  'christmas-huge-088': 1,
-  'christmas-huge-089': 1,
-  'christmas-huge-090': 1,
-  'christmas-huge-091': 1,
+  'christmas-huge-075': 4,
+  'christmas-huge-077': 1,
+  'christmas-huge-082': 1,
+  'christmas-huge-086': 5,
+  'christmas-huge-087': 2,
+  'christmas-huge-091': 2,
   'christmas-huge-092': 1,
-  'christmas-huge-093': 5,
-  'christmas-huge-094': 1,
-  'christmas-huge-095': 1,
+  'christmas-huge-097': 2,
+  'christmas-huge-100': 1,
 };
 
 /// A fresh Christmas case of [tier] made on request, as [randomConfig]

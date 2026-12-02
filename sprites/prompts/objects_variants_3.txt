@@ -1,0 +1,50 @@
+Create ONE pixel-art sheet of seven OBJECTS THAT FILL ONE SQUARE (outdoor and nature), each the SECOND VARIANT of an object already in the game, for the game described below.
+
+ABOUT THE GAME
+
+These sprites are for "Detective Sudoku", a cosy murder-mystery logic puzzle for phones. The screen shows a small map seen from above: a grid of square cells divided into named areas (Kitchen, Garden, Pond...) by thick walls. Objects stand on some cells. The player reads short clues ("She was beside a table", "He was on a chair") and places one suspect token per row and column until only one square is left for the victim; whoever shared the victim's area is the murderer. The mood is a board game on a rainy afternoon: warm, tidy, friendly. Nothing is shown of the crime itself.
+
+In the game one cell is drawn 30-56 pixels wide, so everything must read instantly at that size, and the player must be able to tell at a glance WHICH object is on a cell, because the clues name objects.
+
+ART STYLE
+
+- Crisp, low-resolution retro RPG pixel art, like a classic 16-bit game.
+- Crisp square pixels, a dark 1-2 pixel outline, a limited warm palette, subtle pixel shading only.
+- No anti-aliasing, no blur, no gradients, no painterly rendering, no smooth vector edges, no 3D, no photorealism.
+- Hand-made look: simple shapes, a few well-chosen details, the same outline weight and the same light direction (from the top left) on every drawing.
+- Cosy and family-friendly: no blood, no weapons, no bodies, nothing frightening.
+
+WHAT THESE ARE FOR
+
+Most objects of the game fill one map cell, and each was drawn once. The owner of the game asked for a second drawing of each: "when having multiple objects of the same kind in the same room, it is preferred to use both variants of that object for more visual variety". So when a room has two chairs, one is the chair already drawn and the other is the chair drawn here.
+
+A SECOND VARIANT is the SAME KIND of thing as the drawing already in the game: the same size, the same view (seen from the front and slightly above, as in a classic top-down RPG), the same footprint in its square and the same pose, and clearly the same word at a glance. It differs in COLOUR and in ONE OR TWO DETAILS, exactly as listed for each object below: never another object, never another view, never larger or smaller. Side by side, the two must look like two pieces of one set.
+
+Attach `objects_outdoor`, `objects_sit`, `christmas_objects`, `places_objects_2`, the sheets already in the game: `objects_outdoor` holds the first rock, campfire, fountain and lamp; `objects_sit` holds the first hay bale; `christmas_objects` holds the first ice hole; `places_objects_2` holds the first postbox. Look at each first drawing and draw its second variant with the same chunky pixels, the same dark outline, the same flat shading, the same light from the top left and the same size of drawing. Do NOT draw the first variant again: every cell here is the NEW drawing.
+
+Objects marked ON IT are things a token can be placed on: like their first variant they stay low, flat, LIGHT and warm, with a plain flat middle that leaves room for a round token. Objects marked BLOCKS stay tall, solid and with a strong DARK silhouette that fills the cell. The player tells the two groups apart by exactly this. No second variant shows a reindeer, a present, a star, a sleigh bell, a mitten, a candy cane, a snow globe, a stocking, a wreath, a toy train or a toy drum: those are what the Christmas cases are about.
+
+ONLY SEVEN DRAWINGS: the last cell stays EMPTY, plain white inside its grid lines. Draw nothing there.
+
+WHAT TO DRAW - 8 CELLS, LEFT TO RIGHT, ROW BY ROW
+
+Row 1: 1. ROCK (BLOCKS), VARIANT 2 [variant 1, on `objects_outdoor`, is a big grey boulder of rounded blocks with green moss patches]: the same big boulder in PALE WARM GREY with NO moss, a few dark cracks and a small tuft of grass at its foot; 2. HAY BALE (ON IT), VARIANT 2 [variant 1, on `objects_sit`, is a golden rectangular hay bale tied with two brown cords]: the same rectangular hay bale in PALER straw yellow, tied with two RED cords, a few loose straws on its flat top; 3. ICE HOLE (BLOCKS), VARIANT 2 [variant 1, on `christmas_objects`, is a round hole of dark-blue water in pale ice, ringed with broken ice chunks]: the same hole cut in the ice, a little SQUARER, darker TEAL water with one small floating ice chunk, and a short wooden fishing rod lying beside it; 4. CAMPFIRE (BLOCKS), VARIANT 2 [variant 1, on `objects_outdoor`, is a ring of grey stones round crossed logs with a big cheerful orange flame]: the same ring of stones in DARKER grey, the logs stacked as a small TEPEE, a smaller YELLOW flame with a few sparks.
+Row 2: 5. FOUNTAIN (BLOCKS), VARIANT 2 [variant 1, on `objects_outdoor`, is a round grey stone fountain of two tiers with blue water and a jet]: the same round fountain in WARM SAND-COLOURED stone, ONE tier, with a small stone fish in the middle spouting the jet; 6. LAMP (BLOCKS), VARIANT 2 [variant 1, on `objects_outdoor`, is a black iron street lamp post with a glowing square lantern on top]: the same street lamp post painted DARK GREEN, with a ROUND glowing globe lamp on top and a curly iron bracket under it; 7. POSTBOX (BLOCKS), VARIANT 2 [variant 1, on `places_objects_2`, is a red round pillar postbox with a dark cap and a black base, no writing]: the same red pillar postbox, a little SLIMMER, with a DOMED dark-red cap and a gold band under it, the slot showing; still no writing; 8. leave this cell EMPTY (plain white).
+
+SHEET LAYOUT - ONE IMAGE, 4 COLUMNS x 2 ROWS
+
+- ONE image with the aspect ratio 16:9, divided into EXACTLY 4 columns x 2 rows = 8 cells OF EQUAL SIZE: every column has the same width and every row the same height.
+- With this aspect ratio a cell is NOT exactly square: it is a little taller than it is wide. That is fine and expected. What matters is that the grid lines are straight and all cells are the same size. NEVER stretch or squash a drawing to fit its cell: every drawing keeps its true proportions and is centred in its cell, with white left over above and below it or at its sides.
+- Draw the cell borders as THIN 1-PIXEL SOLID BLACK LINES (#000000) between all cells and around the outside edge, so every cell is a closed box.
+- The background inside every cell is plain solid WHITE (#FFFFFF). It is cut away afterwards, so draw NO floor, NO grass, NO shadow and NO scenery behind anything.
+- NO PURE WHITE INSIDE A DRAWING: white is cut away by colour. Use cream, pale grey or pale blue instead, and give every drawing a dark 1-2 pixel outline all the way round.
+- No text, labels, numbers or arrows anywhere on the image.
+- Each drawing is centred in its cell and fills about 80% of it, with a clear white margin on every side. NOTHING touches a grid line.
+- All drawings share one scale and one viewpoint: seen from the front and slightly above, as in a classic top-down RPG, at the size of the first variants on the reference sheets.
+
+FINAL CHECK
+
+- 4 x 2 equal cells, thin black grid, white background; the last cell empty.
+- Every drawing is the second variant of its object: the same kind, size, view and pose as the first, in the colours and with the details listed.
+- Every object is recognisable on its own at 40 pixels and cannot be mistaken for another object of the game.
+- No pure white inside anything (use cream); dark outlines everywhere; no text.

@@ -134,7 +134,7 @@ mixin PlUi on WordingBase, PlNames {
     // are one fewer than [people] (2026-12-01, the owner's ruling for
     // every language; until then "5 pionków", every piece on the grid).
     final (Counted one, int n) = switch (mode) {
-      Mode.detective => (osoba, people),
+      Mode.detective => (osoba, people - 1),
       Mode.cat => (kot, people - 1),
       Mode.christmas => (postac, people - 1),
     };
@@ -182,12 +182,6 @@ mixin PlUi on WordingBase, PlNames {
       'Nie udało się stworzyć sprawy. Spróbuj jeszcze raz.';
 
   @override
-  String noticeMisplaced(CaseDef c, int person, Mode mode) => 'To złe pole.';
-  @override
-  String noticeFitsButWrong(CaseDef c, int person, Mode mode) =>
-      'Wybierz inne pole, które spełnia te warunki.';
-
-  @override
   String get hintButton => 'Podpowiedź';
   @override
   String get restartButton => 'Zacznij od nowa';
@@ -224,6 +218,12 @@ mixin PlUi on WordingBase, PlNames {
   String get walkDone => 'Gotowe';
   @override
   String get walkYourMove => 'Twój ruch';
+  @override
+  String get lessonLeaveAsk => 'Wyjść z lekcji? Zaczniesz ją od początku.';
+  @override
+  String get lessonLeave => 'Wyjdź';
+  @override
+  String get lessonStay => 'Zostań';
 
   @override
   String get glossaryLabel => 'Słowniczek';

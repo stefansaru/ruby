@@ -46,7 +46,7 @@ for the move.
 | 6 | Above, Below, Left, Right | In a row above, exactly N columns to the left, same diagonal, below and to the right. |
 | 7 | Not, Or, Only | The only one, not in an area, an object in the same row, one of two areas, not beside. |
 | 8 | Company | Alone, alone with, exactly 1 other; the silent one counts. Tip: the silent one is never in the area of someone who was alone. |
-| 9 | Hats, Glasses and Counting | Traits, statements about everyone, "exactly 2 were on a chair", "no other man". **Not shown at Christmas.** |
+| 9 | Hats, Glasses and Counting | Traits, statements about everyone, "exactly 2 were on a chair", "no other man". **Not shown at Christmas.** "Two on a chair" and the step after it were retold as the owner approved on 2026-12-02 (below). |
 | 10 | Two Grids | One per row and column inside each grid, same grid, same position on another grid. |
 | 11 | Looking and Steps | A tree on exactly 2 sides, seeing an object and what stops the view, steps apart, more in one area. |
 | 12 | No Touching | A case rule: nobody next to anybody, not even diagonally. |
@@ -61,8 +61,18 @@ except" and "exact rows and columns", which the generator does not draw either.
   `lesson-01` to `lesson-13`. It is written by hand to show its subject.
 - **The steps** are in `tool/write_lessons.py`. `py -3 tool/write_lessons.py` writes both
   into `lib/lessons/lessons.dart`. That file is never edited by hand.
+- **The end of a lesson (owner, 2026-12-02).** The move that solves the case ends the
+  walkthrough: its card closes, and what is left to say is a **tip**
+  (`tip(...)` in the script, `LessonStep.tip`), shown inside the solved card above one
+  "Next lesson" button the width of the card. The tips scroll there if they must; the
+  button stays in view. There is no "Solved" step any more (the solved card says who,
+  where and who did it). `lessonProblems` refuses a step after the solving move and a
+  tip before it. *Why:* the lesson card lay on the solved card (L01_14) and the "tip
+  for later" covered "Next lesson" (L08_13). Tips now: lesson 4 and 8 "A tip for
+  later", lesson 10 "Another area" (proposed copy, 2026-12-02), lesson 11 "More in one
+  area", lesson 13 "When you are stuck".
 - A step is a title, a text and either something to light (`Spot`: a grid, squares, an
-  area, a row, a column, a card, the cards, a button, the hint, the solved card) or a move
+  area, a row, a column, a card, the cards, a button, the hint, a notice; the solved card until 2026-12-02) or a move
   to wait for (`Act`: place someone on a square, lift someone, select a card, the hint
   button, the next step of the hint on the grid (`hintNext`, 2026-12-01), start again,
   "+").
@@ -125,8 +135,18 @@ number, because its steps say so (`findOf`).
 ## On the screen
 
 - `CaseScreen.lesson` plays a lesson. `WalkthroughOverlay` (`lib/widgets/walkthrough.dart`)
-  dims the screen, leaves holes over what the step lights and shows the card where there
-  is more room, above or below the holes.
+  dims the screen and leaves holes over what the step lights.
+- **The card never covers a hole** (owner, 2026-12-02: "the lesson card must never cover
+  a spotted square/object"). The card is measured and put in a band of the screen no
+  hole crosses: right under the lit part or right over it, the larger room first, else
+  any other band, the tallest first. When no band is tall enough the card takes the
+  tallest and its text scrolls, with a scroll bar (2026-12-02: only lesson 2's two hint
+  steps, "The marks" and "Place {C}", on a 360 x 780 screen, where the lamp, the grid and
+  the hint's bar are lit together). Until 2026-12-02 the card went above or below the
+  holes by a fixed guess of 170 pixels, and lay over them when neither side had it.
+  *Why:* the barrel of lesson 4 was under the card while the card spoke of it (L04_02).
+  A step lights what it speaks of so that the rule can hold: lesson 4's barrel step
+  lights the barrel too.
 - While a step is read, nothing under the overlay can be tapped. While a step waits, only
   the lit square, card or button takes a tap. A step about the hint lights more than one
   thing (the lamp, the grid and the hint's bar, so that the marks and the sentence are
@@ -134,7 +154,18 @@ number, because its steps say so (`findOf`).
   waits for (2026-12-01). For a placement the game selects the person
   itself, so a tap on the lit square is always that person's.
 - **Skip** ends the walkthrough for this visit and leaves the case to the player. Opening
-  the lesson again starts the walkthrough again. There is no Back.
+  the lesson again starts the walkthrough again. There is no step back.
+- **Back asks first** (owner, 2026-12-02): the phone's Back, or the bar's arrow once the
+  walkthrough is skipped (while it leads, the arrow is under the dimmed part), asks
+  "Leave the lesson? You will start it again from the beginning." with Stay and Leave.
+  Not on the first step with an empty board, and not once the lesson is solved: nothing
+  would be lost. *Why:* Back left a lesson half done without a word (X_back).
+- **A tap off the lit square** (owner, 2026-12-02): while a step waits for a move, a tap
+  anywhere the step does not light (or on another square, where the step lights the
+  whole grid) makes the lit place pulse in gold and the card shake for 0.6 s, with no
+  words. A step that is read takes no nudge. With the device's reduced motion
+  (`MediaQuery.disableAnimations`; the app has no setting of its own) nothing moves: the
+  outline only thickens for 0.6 s.
 - A lesson starts with no extra statement open and saves none, because one step is the "+".
 - **The menu in a lesson** (2026-12-01) is the menu of a case with its three mode
   entries greyed, and is greyed as a whole while the walkthrough leads. *Why:* a lesson is told in the story
@@ -156,6 +187,12 @@ number, because its steps say so (`findOf`).
 - `test/lessons/lesson_words_test.dart` (2026-12-01): no step shows a square or a column
   by a letter in any story, `{sq:...}` is filled by the wording, and a step that names a
   square names one it lights or asks for.
+- `test/lessons/lesson_screen_test.dart` (2026-12-02): at 360 x 780 and 411 x 914, in
+  every story, the card of every step lies on the screen and over no lit place, and
+  every lit place is on the screen; a solved lesson shows no lesson card, its tips are
+  in the solved card and "Next lesson" under them can be tapped at both edges without
+  scrolling; Back asks, Stay stays, Leave leaves and the lesson starts again; a missed
+  tap nudges (and with reduced motion nothing moves); the texts of lessons 9 and 11.
 - `test/screens/lesson_test.dart` plays every lesson through its walkthrough in all three
   tellings by making the move each step waits for at the place the screen shows it
   (`test/support/lesson_play.dart`), and checks that every step that lights something
@@ -167,9 +204,26 @@ number, because its steps say so (`findOf`).
   worked out by hand against the case on 2026-11-26; a change to a case needs its steps
   read again.
 
+## The owner's rulings on the copy, 2026-12-02
+
+- Lesson 9, "Two on a chair": "Exactly **2** {ones} were on a chair. {A} and {D} cannot
+  reach one. Three chairs are left, in the Lobby, the Bar and the Garden; exactly two
+  of them were used." (before: "... So two of the three chairs were used: by {V} in the
+  Lobby, by {B} in the Bar, by {C} in the Garden.", which named three).
+- Lesson 9, "Suppose {V} is on the Lobby chair": "... Not {A}: {A}'s statement allows
+  no other {man} with {A}, and {V} is a {man}. ..." (before: "{A} had no other {man}
+  there, and {V} counts as a {man}", which read like a special rule). The owner's words
+  said "her statement ... with her"; the steps never say "he" or "she", so the name
+  stands for the pronoun. {A}'s statement is "She had no other man in her area.", and
+  the victim of lesson 9 is a man: literally true. With the cats: "no other male with
+  Anna, and the mouse is a male".
+- Lesson 11, "Where {A} was": lights only the square that is left (column 2, row 3),
+  not the two of row 1 that the step rules out.
+
 ## Open
 
-- The copy of all 159 steps (counted by `tool/write_lessons.py`, 2026-12-01), the titles
+- The copy of all 149 steps and tips (counted by `tool/write_lessons.py`, 2026-12-02;
+  159 before the "Solved" steps went), the titles
   and the one-line summaries (owner, TODO 99). About 75 lines were retold on 2026-12-01
   for numbered columns, green and red pieces and the hint on the grid (TODO 128).
 - The words are also explained by the glossary since 2026-11-27, a tap away from any

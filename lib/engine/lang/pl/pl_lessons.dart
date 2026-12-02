@@ -69,10 +69,6 @@ const Map<String, String> plLessons = <String, String>{
       'Ostatnie pole',
   'One row and one column are still free. They meet on one square.':
       'Jeden rząd i jedna kolumna są jeszcze wolne. Przecinają się na jednym polu.',
-  'Solved':
-      'Rozwiązane',
-  '{TheV} was in the Hall. So was {C}, and nobody else. {C} is {culprit}.':
-      '{TheV} {V:byl} w holu. {C} też, i nikt więcej. {C} to {culprit:is}.',
   // ---- lesson-02 ----
   'The Controls':
       'Sterowanie',
@@ -181,8 +177,6 @@ const Map<String, String> plLessons = <String, String>{
       '{B} ma kolumnę 2, więc prawa połowa łóżka odpada.',
   'One row and one column are left.':
       'Został jeden rząd i jedna kolumna.',
-  '{TheV} was in the Living Room with {C} and nobody else. {C} is {culprit}.':
-      '{TheV} {V:byl} w salonie z {C:ins} i z nikim więcej. {C} to {culprit:is}.',
   // ---- lesson-04 ----
   'Rows and Columns':
       'Rzędy i kolumny',
@@ -222,8 +216,6 @@ const Map<String, String> plLessons = <String, String>{
       'Rząd 3 należy do {A:gen}, a kolumna 3 do {C:gen}. Zostaje pole z lewej strony skrzyni.',
   'Row 2 is left. Columns 1, 3 and 5 are taken and a cow stands in column 4.':
       'Został rząd 2. Kolumny 1, 3 i 5 są zajęte, a w kolumnie 4 stoi krowa.',
-  '{TheV} was in the Field with {C}. {C} is {culprit}.':
-      '{TheV} {V:byl} na łące z {C:ins}. {C} to {culprit:is}.',
   'A tip for later':
       'Rada na później',
   'When stuck, look along rows and columns. One with a single free square must hold someone, even before you know who.':
@@ -269,8 +261,6 @@ const Map<String, String> plLessons = <String, String>{
       '{D} {D:byl} w rogu ogrodu, na krawędzi. To trzy pola, a dwa z nich są w kolumnie 5, która jest zajęta.',
   'Row 3 and column 2 are left.':
       'Zostały rząd 3 i kolumna 2.',
-  '{TheV} was in the Hall with {B}. {B} is {culprit}.':
-      '{TheV} {V:byl} w holu z {B:ins}. {B} to {culprit:is}.',
   // ---- lesson-06 ----
   'Above, Below, Left, Right':
       'Wyżej, niżej, na lewo, na prawo',
@@ -320,8 +310,6 @@ const Map<String, String> plLessons = <String, String>{
       'Dwie kolumny na lewo od {A:gen}, w rzędzie 4.',
   'Right of {A}, in row 5: column 4 or 5, and column 5 is taken.':
       'Na prawo od {A:gen}, w rzędzie 5: kolumna 4 albo 5, a kolumna 5 jest zajęta.',
-  '{TheV} was in the Square with {B}. {B} is {culprit}.':
-      '{TheV} {V:byl} na placu z {B:ins}. {B} to {culprit:is}.',
   // ---- lesson-07 ----
   'Not, Or, Only':
       'Nie, albo, tylko',
@@ -355,8 +343,6 @@ const Map<String, String> plLessons = <String, String>{
       'W ogrodzie zostało jedno pole.',
   'Row 2 and column 2 are left.':
       'Zostały rząd 2 i kolumna 2.',
-  '{TheV} was in the Kitchen with {C}. {C} is {culprit}.':
-      '{TheV} {V:byl} w kuchni z {C:ins}. {C} to {culprit:is}.',
   // ---- lesson-08 ----
   'Company':
       'Towarzystwo',
@@ -394,8 +380,6 @@ const Map<String, String> plLessons = <String, String>{
       'Dotknij pola {sq:B5}.',
   'Row 4 and column 5 are left.':
       'Zostały rząd 4 i kolumna 5.',
-  '{TheV} was in the Terrace with {D} only. {D} is {culprit}.':
-      '{TheV} {V:byl} na tarasie tylko z {D:ins}. {D} to {culprit:is}.',
   '{TheV} shares an area with exactly one {one}. So {V} is never in the area of someone who was alone, or alone with somebody else.':
       '{TheV} dzieli obszar z dokładnie {one:jednym} {one:ins}. Dlatego {V:gen} nigdy nie ma w obszarze kogoś, kto był sam albo sam z kimś innym.',
   // ---- lesson-09 ----
@@ -429,12 +413,12 @@ const Map<String, String> plLessons = <String, String>{
       'Każda z kolumn 1, 3, 4 i 5 ma już kogoś. Czyli {V} jest w kolumnie 2.',
   'Two on a chair':
       'Dwa zajęte krzesła',
-  'Exactly **2** {ones} were on a chair. {A} and {D} cannot reach one. So two of the three chairs were used: by {V} in the Lobby, by {B} in the Bar, by {C} in the Garden.':
-      'Dokładnie **2** {ones} były na krześle. {A} i {D} nie mogą być na żadnym. Czyli zajęte były dwa z trzech krzeseł: to w holu przez {V:acc}, to w barze przez {B:acc}, to w ogrodzie przez {C:acc}.',
+  'Exactly **2** {ones} were on a chair. {A} and {D} cannot reach one. Three chairs are left, in the Lobby, the Bar and the Garden; exactly two of them were used.':
+      'Dokładnie **2** {ones} były na krześle. {A} i {D} nie mogą być na żadnym. Zostają trzy krzesła: w holu, w barze i w ogrodzie; dokładnie dwa z nich były zajęte.',
   'Suppose {V} is on the Lobby chair':
       'Załóżmy, że {V} jest na krześle w holu',
-  'Then one {one} shares the Lobby with {V}. Not {A}: {A} had no other {man} there, and {V} counts as a {man}. So it would be {C}.':
-      'Wtedy {one:jeden} {one} jest w holu razem z {V:ins}. Nie {A}: {A} nie {A:mial} w swoim obszarze żadnego innego {one:mangen}, a {V} liczy się jako {one:man}. Czyli {C:bylby} to {C}.',
+  "Then one {one} shares the Lobby with {V}. Not {A}: {A}'s statement allows no other {man} with {A}, and {V} is a {man}. So it would be {C}.":
+      'Wtedy {one:jeden} {one} jest w holu razem z {V:ins}. Nie {A}: zeznanie {A:gen} nie dopuszcza z {A:ins} żadnego innego {one:mangen}, a {V} to {one:man}. Czyli {C:bylby} to {C}.',
   'That cannot be':
       'Tak nie może być',
   "Then {C} is in the Lobby, not on the Garden chair, and {B} cannot be on the Bar chair, in {V}'s row. One chair in use, not two. So {V} is not on that chair.":
@@ -453,8 +437,6 @@ const Map<String, String> plLessons = <String, String>{
       'Góra kolumny 4 jest w rzędzie {A:gen}.',
   'Column 2, and row 3 is the row left.':
       'Kolumna 2, a jedyny wolny rząd to rząd 3.',
-  '{TheV} was in the Garden with {C}. {C} is {culprit}.':
-      '{TheV} {V:byl} w ogrodzie z {C:ins}. {C} to {culprit:is}.',
   // ---- lesson-10 ----
   'Two Grids':
       'Dwie plansze',
@@ -486,8 +468,10 @@ const Map<String, String> plLessons = <String, String>{
       '{E} {E:byl} na planszy Podwórko, w kolumnie 2. Rząd 2 należy do {D:gen}, a rząd 3 blokuje drzewo.',
   'The Cabin is full: three rows, three {ones}. In the Yard, row 3 and column 1 are left.':
       'Plansza Chata jest pełna: trzy rzędy, trzy {ones}. Na planszy Podwórko zostały rząd 3 i kolumna 1.',
-  '{TheV} was in the Garden with {E}. {D} was in the Shed, another area. {E} is {culprit}.':
-      '{TheV} {V:byl} w ogrodzie z {E:ins}. {D} {D:byl} w szopie, czyli w innym obszarze. {E} to {culprit:is}.',
+  'Another area':
+      'Inny obszar',
+  'The Yard has two areas. {D} was in the Shed, so only {E} was with {V} in the Garden.':
+      'Podwórko ma dwa obszary. {D} {D:byl} w szopie, więc tylko {E} {E:byl} z {V:ins} w ogrodzie.',
   // ---- lesson-11 ----
   'Looking and Steps':
       'Patrzenie i kroki',
@@ -554,8 +538,6 @@ const Map<String, String> plLessons = <String, String>{
       '{C} {C:byl} na drodze. Rzędy 1 i 2 są zajęte. W rzędzie 3 kolumna 3 należy do {B:gen}, a pole w kolumnie 4 styka się z polem {B:gen}.',
   'Row 5 and column 4 are left, and that square touches nobody.':
       'Zostały rząd 5 i kolumna 4, a to pole nie styka się z niczyim polem.',
-  '{TheV} was in the Station with {D}. {D} is {culprit}.':
-      '{TheV} {V:byl} na stacji z {D:ins}. {D} to {culprit:is}.',
   // ---- lesson-13 ----
   'One Liar':
       'Jeden kłamca',

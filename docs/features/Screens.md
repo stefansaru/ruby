@@ -263,3 +263,50 @@ Owner's reports `input/problem24`..`31`.
   case made on request; "Back to the list" went, the bar's back arrow does it.
 
 Seen in pictures (`output/shots/view_round/`), on no phone. Manual checks: MT-31, MT-32.
+
+## The play round on the emulator (2026-12-02)
+
+Owner's rulings on `output/explore_emulator_2026-12-01/report.md`.
+
+- **Tabs under the people** (APP-UX-008): people, doors and windows are drawn over the
+  tabs with the area names; a tab over an object is 35% opaque; a name is never smaller
+  than the grid's numbers, and is cut with an ellipsis only past its stretch of wall.
+  Reason: the tabs hid a door, a vase and a head, and were too small to read on 10x10.
+- **Row numbers once between two grids** (APP-UX-010): two grids of one shape stand edge
+  to edge and the left one draws the row numbers on the joint. Reason: "1 1" (L10_01).
+- **Doors and windows stay off the margin** (APP-UX-010): one on the outer wall is set in
+  by half a wall and clipped at its edge. Reason: a window covered the row number 4.
+- **An object is drawn on its own squares only**: a long or cornered object is clipped to
+  its squares, so the empty quarter of a corner object can hold something else. Reason:
+  a towel drawn over a corner bench (S15). No object of the game is meant to overhang
+  its squares (2026-12-02); the diving board's plate is inside its own.
+- **One line for a wrong square** (APP-GAM-015): "Wrong square: " and the hint's first
+  reason.
+- **A random case is ready at once** (APP-GAM-018): made ahead in the background.
+- **The list counts the same pieces in every story**: those who make a statement,
+  never the find ("4 people", "4 cats", "4 friends" for one case). Reason: the list said
+  "4 people" where the cats' said "3 cats", and counted a wallet as a person.
+- **English (US) on an American phone is intended**: a fresh install takes the phone's
+  language (`Language.forLocale`, `lib/main.dart`; owner, 2026-12-01), and "en-US" maps to
+  English (US), with its flag and "Licenses". The emulator was set to en-US.
+
+Seen in pictures (`output/shots/play_round/`, `test/screens/play_round_shots_test.dart`),
+on no phone.
+
+## The look of each mode (2026-12-02; APP-UX-015)
+
+The screens wear the look of the mode in use (docs/features/Modes.md, "The look of
+each mode"): the paper, the ink of text, the accent of the number discs, and a few
+still ornaments. Where they go, and why there:
+
+- **The top bar**: a band of the same wood, 32 pixels, above the title and under the
+  phone's own bar, only when the mode has a bar ornament drawn (Christmas: snow along
+  its top, fairy lights repeated whole below it, a holly sprig at the left end; the cats:
+  the peeking cat in the middle, when drawn). Reason: the bar is full of buttons and its
+  top is under the clock; a band of its own covers neither (agent, 2026-12-02).
+- **The top corners of the hint note** (and of the notices on the same panel) **and
+  of the solved card**: a piece 30 pixels tall on each corner, rising 14 pixels above
+  the card into room left for it, so that the part on the card stays in its border and
+  never covers the first line or the close button.
+- Never over the grid, a statement or a button; no touch, no screen-reader label, no
+  movement (owner, 2026-12-01, Q5 and Q7). Pictures: `output/shots/themes/`.

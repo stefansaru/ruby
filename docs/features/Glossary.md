@@ -127,7 +127,9 @@ An object has no written term. Its card (`ObjectCard`) is made from the object i
   Until GEN-047 of 2026-12-01 it ended "Each square counts on its own."; proposed copy,
   TODO 116).
 
-*Why made and not written:* the drawn places have 62 objects (counted 2026-12-01) and each says the same two
+*Why made and not written:* the drawn places have 88 objects in the twelve everyday places and 54 in the four
+Christmas places (counted in `lib/data/settings.dart` and `christmas.dart` on 2026-12-02,
+after the bookshelf and the kitchen worktop joined), and each says the same two
 things; a written entry per object could disagree with the place it stands in.
 
 The Glossary page lists, under the terms, a section **Objects**: every object of the

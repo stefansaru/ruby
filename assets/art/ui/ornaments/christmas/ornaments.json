@@ -1,0 +1,43 @@
+{
+ "holly_left": {
+  "width": 128,
+  "height": 124
+ },
+ "holly_right": {
+  "width": 128,
+  "height": 125
+ },
+ "snow_cap": {
+  "width": 384,
+  "height": 93,
+  "left": 96,
+  "right": 96,
+  "top": 0,
+  "bottom": 0
+ },
+ "lights": {
+  "width": 384,
+  "height": 136,
+  "left": 96,
+  "right": 96,
+  "top": 0,
+  "bottom": 0
+ },
+ "snow_left": {
+  "width": 120,
+  "height": 128
+ },
+ "snow_right": {
+  "width": 120,
+  "height": 128
+ },
+ "holly_sprig": {
+  "width": 128,
+  "height": 104
+ },
+ "paper": {
+  "width": 128,
+  "height": 128,
+  "tile": true
+ }
+}

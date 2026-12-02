@@ -1,0 +1,50 @@
+Create ONE pixel-art sheet of eight OBJECTS THAT FILL ONE SQUARE (furniture), each the SECOND VARIANT of an object already in the game, for the game described below.
+
+ABOUT THE GAME
+
+These sprites are for "Detective Sudoku", a cosy murder-mystery logic puzzle for phones. The screen shows a small map seen from above: a grid of square cells divided into named areas (Kitchen, Garden, Pond...) by thick walls. Objects stand on some cells. The player reads short clues ("She was beside a table", "He was on a chair") and places one suspect token per row and column until only one square is left for the victim; whoever shared the victim's area is the murderer. The mood is a board game on a rainy afternoon: warm, tidy, friendly. Nothing is shown of the crime itself.
+
+In the game one cell is drawn 30-56 pixels wide, so everything must read instantly at that size, and the player must be able to tell at a glance WHICH object is on a cell, because the clues name objects.
+
+ART STYLE
+
+- Crisp, low-resolution retro RPG pixel art, like a classic 16-bit game.
+- Crisp square pixels, a dark 1-2 pixel outline, a limited warm palette, subtle pixel shading only.
+- No anti-aliasing, no blur, no gradients, no painterly rendering, no smooth vector edges, no 3D, no photorealism.
+- Hand-made look: simple shapes, a few well-chosen details, the same outline weight and the same light direction (from the top left) on every drawing.
+- Cosy and family-friendly: no blood, no weapons, no bodies, nothing frightening.
+
+WHAT THESE ARE FOR
+
+Most objects of the game fill one map cell, and each was drawn once. The owner of the game asked for a second drawing of each: "when having multiple objects of the same kind in the same room, it is preferred to use both variants of that object for more visual variety". So when a room has two chairs, one is the chair already drawn and the other is the chair drawn here.
+
+A SECOND VARIANT is the SAME KIND of thing as the drawing already in the game: the same size, the same view (seen from the front and slightly above, as in a classic top-down RPG), the same footprint in its square and the same pose, and clearly the same word at a glance. It differs in COLOUR and in ONE OR TWO DETAILS, exactly as listed for each object below: never another object, never another view, never larger or smaller. Side by side, the two must look like two pieces of one set.
+
+Attach `objects_indoor`, `objects_sit`, `objects_shelf`, `christmas_objects`, the sheets already in the game: `objects_indoor` holds the first table and desk; `objects_sit` holds the first chair; `objects_shelf` holds the first shelf; `christmas_objects` holds the first stool and armchair. Look at each first drawing and draw its second variant with the same chunky pixels, the same dark outline, the same flat shading, the same light from the top left and the same size of drawing. Do NOT draw the first variant again: every cell here is the NEW drawing.
+
+TWO CELLS ARE NEW OBJECTS, not variants: the BOOKSHELF, in its two variants. The game has a long BOOKCASE of two squares and a SHELF of stores (boxes, jars and tins); a library, a hall or a classroom needs a short shelf of books that fills ONE square. `objects_indoor` shows an old tall bookshelf that is retired: the new one is LOWER and plainly a different piece of furniture.
+
+Objects marked ON IT are things a token can be placed on: like their first variant they stay low, flat, LIGHT and warm, with a plain flat middle that leaves room for a round token. Objects marked BLOCKS stay tall, solid and with a strong DARK silhouette that fills the cell. The player tells the two groups apart by exactly this. No second variant shows a reindeer, a present, a star, a sleigh bell, a mitten, a candy cane, a snow globe, a stocking, a wreath, a toy train or a toy drum: those are what the Christmas cases are about.
+
+WHAT TO DRAW - 8 CELLS, LEFT TO RIGHT, ROW BY ROW
+
+Row 1: 1. BOOKSHELF (BLOCKS), NEW, VARIANT 1: a LOW BOOKSHELF: a short open wooden shelf unit, about as wide as it is tall and only waist high, mid-brown wood, with TWO shelves packed with upright books in red, blue, green and mustard, one book lying flat, and a small potted green plant on its top. It must be told at once from the BOOKCASE of the game (two squares long and tall) and from the SHELF of the game (boxes, jars and tins, NO books): this one is SHORT and holds ONLY BOOKS. It is NOT the tall bookshelf on `objects_indoor`, which is retired; 2. BOOKSHELF (BLOCKS), NEW, VARIANT 2: the same LOW BOOKSHELF painted DARK BOTTLE GREEN, its books in cream, brown and dark red with two of them leaning, and on its top a short stack of two books and a cream candle in a brass holder; 3. CHAIR (ON IT), VARIANT 2 [variant 1, on `objects_sit`, is a ladder-back chair of honey-brown wood with a RED seat cushion]: the same ladder-back chair in DARK WALNUT wood with a BLUE seat cushion, and a gently curved top rail on its back; 4. TABLE (BLOCKS), VARIANT 2 [variant 1, on `objects_indoor`, is a square honey-brown wooden table with a small cream-and-blue vase of green sprigs on it]: the same square table in DARKER reddish-brown wood, with a small cream lace doily in the middle and a little bowl of red apples on it instead of the vase.
+Row 2: 5. SHELF (BLOCKS), VARIANT 2 [variant 1, on `objects_shelf`, is an open honey-wood shelf unit of three boards, filled with cardboard boxes, glass jars with coloured lids, tins, a folded cloth and a small sack]: the same open shelf unit PAINTED PALE SAGE GREEN, its boards holding wicker baskets, a stack of cream bowls, green glass bottles and a striped jar; still NO books anywhere on it; 6. STOOL (ON IT), VARIANT 2 [variant 1, on `christmas_objects`, is a round stool with a RED top on four honey-wood legs joined by rungs]: the same round stool with a DARK-GREEN top on darker brown legs, and a small cream stitched rim round the top; 7. ARMCHAIR (ON IT), VARIANT 2 [variant 1, on `christmas_objects`, is a plump RED armchair with a GREEN cushion and short wooden feet]: the same plump armchair in deep MOSS GREEN with a RED-AND-CREAM TARTAN cushion and the same short wooden feet; 8. DESK (BLOCKS), VARIANT 2 [variant 1, on `objects_indoor`, is a school desk: honey-wood top on grey metal legs, an open book and a pencil on it, a shelf under the top]: the same school desk with a PALE GREY top on DARK-BLUE metal legs, a closed red exercise book, a ruler and an apple on it.
+
+SHEET LAYOUT - ONE IMAGE, 4 COLUMNS x 2 ROWS
+
+- ONE image with the aspect ratio 16:9, divided into EXACTLY 4 columns x 2 rows = 8 cells OF EQUAL SIZE: every column has the same width and every row the same height.
+- With this aspect ratio a cell is NOT exactly square: it is a little taller than it is wide. That is fine and expected. What matters is that the grid lines are straight and all cells are the same size. NEVER stretch or squash a drawing to fit its cell: every drawing keeps its true proportions and is centred in its cell, with white left over above and below it or at its sides.
+- Draw the cell borders as THIN 1-PIXEL SOLID BLACK LINES (#000000) between all cells and around the outside edge, so every cell is a closed box.
+- The background inside every cell is plain solid WHITE (#FFFFFF). It is cut away afterwards, so draw NO floor, NO grass, NO shadow and NO scenery behind anything.
+- NO PURE WHITE INSIDE A DRAWING: white is cut away by colour. Use cream, pale grey or pale blue instead, and give every drawing a dark 1-2 pixel outline all the way round.
+- No text, labels, numbers or arrows anywhere on the image.
+- Each drawing is centred in its cell and fills about 80% of it, with a clear white margin on every side. NOTHING touches a grid line.
+- All drawings share one scale and one viewpoint: seen from the front and slightly above, as in a classic top-down RPG, at the size of the first variants on the reference sheets.
+
+FINAL CHECK
+
+- 4 x 2 equal cells, thin black grid, white background.
+- Every drawing is the second variant of its object: the same kind, size, view and pose as the first, in the colours and with the details listed.
+- Every object is recognisable on its own at 40 pixels and cannot be mistaken for another object of the game.
+- No pure white inside anything (use cream); dark outlines everywhere; no text.

@@ -28,6 +28,7 @@ import '../logic_solver.dart';
 import '../model.dart';
 import '../story.dart';
 import '../tier.dart';
+import '../wrong_square.dart';
 import 'words.dart';
 
 class Saying {
@@ -494,6 +495,9 @@ Map<String, String Function(Wording)> get screenWords =>
       'walkNext': (Wording w) => w.walkNext,
       'walkDone': (Wording w) => w.walkDone,
       'walkYourMove': (Wording w) => w.walkYourMove,
+      'lessonLeaveAsk': (Wording w) => w.lessonLeaveAsk,
+      'lessonLeave': (Wording w) => w.lessonLeave,
+      'lessonStay': (Wording w) => w.lessonStay,
       for (final (n, of) in <(int, int)>[(1, 1), (1, 2), (2, 5), (11, 12)])
         'hintStepOf $n of $of': (Wording w) => w.hintStepOf(n, of),
       'objectsHeading': (Wording w) => w.objectsHeading,
@@ -619,9 +623,12 @@ List<Saying> catalogue() {
     add(
       'on a wrong square, the silent one',
       '',
-      (Wording w) =>
-          '${w.noticeMisplaced(c, c.victim, t.mode)} '
-          '${w.noticeFitsButWrong(c, c.victim, t.mode)}',
+      (Wording w) => w.wrongSquare(
+        c,
+        c.victim,
+        const WrongWhy.clash(0, Clash.row, line: 1),
+        t.mode,
+      ),
     );
     void hint(String form, String Function(Wording) say) =>
         out.add(Saying('hint', form, t.label, say));
@@ -788,23 +795,45 @@ List<Saying> catalogue() {
   }
 
   // On a wrong square: the last line of a card, for her, for him, and in
-  // each story (a cat is a cat of its own sex).
+  // each story (a cat is a cat of its own sex), with each kind of reason
+  // (owner, 2026-12-02); a statement denied in every form, once.
   for (final (String label, CaseDef c, Mode mode) in <(String, CaseDef, Mode)>[
     ('detective', catalogueCase(), Mode.detective),
     ('cats', catalogueCase(), Mode.cat),
     ('Christmas', catalogueCase(lost: 'star'), Mode.christmas),
   ]) {
     for (final person in <int>[0, 1]) {
-      out.add(
-        Saying(
-          'case',
-          'on a wrong square',
-          '${c.people[person].gender == Gender.male ? 'he' : 'she'}; $label',
-          (Wording w) =>
-              '${w.noticeMisplaced(c, person, mode)} '
-              '${w.noticeFitsButWrong(c, person, mode)}',
-        ),
-      );
+      final who = c.people[person].gender == Gender.male ? 'he' : 'she';
+      for (final (String kind, WrongWhy why) in <(String, WrongWhy)>[
+        ('shares a row', const WrongWhy.clash(2, Clash.row, line: 1)),
+        ('shares a column', const WrongWhy.clash(2, Clash.column, line: 2)),
+        ('touches', const WrongWhy.clash(2, Clash.touch)),
+        ('touches the silent one', WrongWhy.clash(c.victim, Clash.touch)),
+        ('no plain reason', const WrongWhy.unsaid()),
+      ]) {
+        out.add(
+          Saying(
+            'case',
+            'on a wrong square: $kind',
+            '$who; $label',
+            (Wording w) => w.wrongSquare(c, person, why, mode),
+          ),
+        );
+      }
+      if (mode != Mode.detective) continue;
+      final tests = catalogueTests(two: true);
+      for (final t in <CellTest>[...tests, for (final t in tests) Not(t)]) {
+        final said = Is(person, t);
+        out.add(
+          Saying(
+            'case',
+            'on a wrong square: ${_testKind(t)}',
+            '$who; $label',
+            (Wording w) =>
+                w.wrongSquare(c, person, WrongWhy.statement(-1, said), mode),
+          ),
+        );
+      }
     }
   }
 

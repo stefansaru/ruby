@@ -16,6 +16,7 @@ import 'logic_solver.dart';
 import 'model.dart';
 import 'story.dart';
 import 'tier.dart';
+import 'wrong_square.dart';
 
 export 'lang/lang.dart'
     show
@@ -60,15 +61,19 @@ String get noticeMisfit => words.noticeMisfit;
 String get noticeSolved => words.noticeSolved;
 String get noticeNoRandomCase => words.noticeNoRandomCase;
 
-/// The last line of the card of [person] on a wrong square, and what is
-/// added when every statement of theirs has its tick all the same.
-String noticeMisplaced(CaseDef c, int person, [Mode mode = Mode.detective]) =>
-    words.noticeMisplaced(c, person, mode);
-String noticeFitsButWrong(
+/// The last line of the card of [person] when the board [pos] has them on
+/// a wrong square: "Wrong square: " and the first reason a hint would give
+/// (owner, 2026-12-02; APP-GAM-015). Plain text: the whole line is bold.
+/// Empty when they are not on a wrong square.
+String noticeWrongSquare(
   CaseDef c,
+  List<int> pos,
   int person, [
   Mode mode = Mode.detective,
-]) => words.noticeFitsButWrong(c, person, mode);
+]) {
+  final why = wrongWhyOf(c, pos, person);
+  return why == null ? '' : plainText(words.wrongSquare(c, person, why, mode));
+}
 
 /// The title of the case list in Christmas mode.
 String get christmasTitleBar => words.christmasTitleBar;

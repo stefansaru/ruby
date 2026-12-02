@@ -6,6 +6,7 @@ import '../engine/glossary.dart';
 import '../engine/model.dart';
 import '../engine/wording.dart';
 import '../theme/faces.dart';
+import '../theme/mode_look.dart';
 import '../theme/palette.dart';
 import 'art.dart';
 import 'clue_text.dart';
@@ -524,7 +525,10 @@ class GlossaryScreen extends StatelessWidget {
     return PaperBackground(
       child: Scaffold(
         backgroundColor: Colors.transparent,
-        appBar: PixelAppBar(title: Text(glossaryLabel)),
+        appBar: PixelAppBar(
+          look: ModeLook.of(context),
+          title: Text(glossaryLabel),
+        ),
         body: ListView.separated(
           padding: const EdgeInsets.all(16),
           itemCount: glossary.length + 1 + names.length,

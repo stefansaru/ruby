@@ -1,0 +1,244 @@
+// The tabs that carry the names of the areas, and the row numbers between
+// two grids (owner, 2026-12-02; APP-UX-008, APP-UX-010).
+import 'package:flutter/material.dart';
+import 'package:flutter_test/flutter_test.dart';
+import 'package:ruby/engine/case_text.dart';
+import 'package:ruby/engine/model.dart';
+import 'package:ruby/engine/session.dart';
+import 'package:ruby/theme/palette.dart';
+import 'package:ruby/widgets/case_grid.dart';
+
+import '../engine/fixtures.dart';
+
+/// Every call the grid's painter makes, with its arguments; a paragraph
+/// (disposed once painted) is kept as the left of where it was drawn.
+List<(Symbol, List<dynamic>)> _calls(WidgetTester tester, Finder grid) {
+  final calls = <(Symbol, List<dynamic>)>[];
+  expect(
+    find.descendant(of: grid, matching: find.byType(CustomPaint)),
+    paints..everything((Symbol method, List<dynamic> args) {
+      calls.add((
+        method,
+        method == #drawParagraph ? <dynamic>[(args[1] as Offset).dx] : args,
+      ));
+      return true;
+    }),
+  );
+  return calls;
+}
+
+Future<void> _pump(
+  WidgetTester tester,
+  CaseDef c, {
+  Size size = const Size(360, 360),
+  List<Side?> joined = const <Side?>[null],
+}) async {
+  final s = CaseSession(c);
+  await tester.pumpWidget(
+    MaterialApp(
+      home: Scaffold(
+        body: Row(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: <Widget>[
+            for (var g = 0; g < joined.length; g++)
+              SizedBox.fromSize(
+                size: size,
+                child: Align(
+                  alignment: Alignment.topLeft,
+                  child: CaseGrid(
+                    key: ValueKey<String>('grid-$g'),
+                    session: s,
+                    gridIndex: g,
+                    onTapCell: (_) {},
+                    joined: joined[g],
+                  ),
+                ),
+              ),
+          ],
+        ),
+      ),
+    ),
+  );
+}
+
+void main() {
+  test('APP-UX-008 the names on the tabs are never smaller than the '
+      'numbers round the grid, and a sixth of a square when that is more', () {
+    // Twelve by twelve on a phone 360 points wide.
+    const big = GridDef('Home', 12, 12, <List<int>>[]);
+    final small = GridGeometry(big, const Size(360, 360));
+    expect(
+      tabFontOf(small),
+      closeTo(small.margin * GridGeometry.numberShare, 1e-9),
+    );
+    expect(tabFontOf(small), greaterThan(small.cell * 0.17));
+    // Numbers off: the least the numbers would be.
+    final bare = GridGeometry(big, const Size(360, 360), numbers: false);
+    expect(tabFontOf(bare), GridGeometry.minMargin * GridGeometry.numberShare);
+    // Four by four on a tablet: a sixth of a square is more.
+    const four = GridDef('Home', 4, 4, <List<int>>[]);
+    final large = GridGeometry(four, const Size(800, 800), numbers: false);
+    expect(tabFontOf(large), closeTo(large.cell * 0.17, 1e-9));
+  });
+
+  testWidgets('APP-UX-008 people, doors and windows are drawn over the '
+      'tabs; a tab over an object lets it show through', (tester) async {
+    // Anna, Ben and Cora on their squares; the board has a door and a
+    // window.
+    final c = board(<String>[
+      'clue A is in K',
+      'clue B is in G',
+      'solution A=1:1:1 B=1:2:4 C=1:4:5 D=1:3:2 E=1:5:3',
+    ]);
+    final s = CaseSession(c);
+    for (var p = 0; p < 3; p++) {
+      s.place(p, c.solution![p]);
+    }
+    await _pumpPlaced(tester, c, s);
+    final calls = _calls(tester, find.byKey(const ValueKey<String>('grid-0')));
+    final tabs = <Color>[
+      for (final (method, args) in calls)
+        if (method == #drawPath) (args[1] as Paint).color,
+    ];
+    final lastTab = calls.lastIndexWhere((x) => x.$1 == #drawPath);
+    // Without the art: a person is a disc, a door or a window a line.
+    final lastDisc = calls.lastIndexWhere((x) => x.$1 == #drawCircle);
+    expect(lastDisc, greaterThan(lastTab));
+    // The window on the outer wall (row 1) and the door: their lines come
+    // after the tabs.
+    final lines = <int>[
+      for (var i = 0; i < calls.length; i++)
+        if (calls[i].$1 == #drawLine &&
+            (calls[i].$2[2] as Paint).strokeCap == StrokeCap.round &&
+            <int>[
+              0xFF7CC4EE,
+              0xFFB7791F,
+            ].contains((calls[i].$2[2] as Paint).color.toARGB32()))
+          i,
+    ];
+    expect(lines, hasLength(2));
+    expect(lines.first, greaterThan(lastTab));
+    // The Garden's tab reaches its tree (row 1, column 5); the Hall's
+    // lies over nothing: full ink.
+    expect(tabs.map((Color x) => x.toARGB32()), contains(boardInk.toARGB32()));
+    expect(tabs.map((Color x) => x.a), contains(closeTo(tabSeeThrough, 0.01)));
+  });
+
+  testWidgets('APP-UX-010 a window on the outer wall stays out of the margin '
+      'of the numbers', (tester) async {
+    final c = board(<String>[
+      'clue A is in K',
+      'clue B is in G',
+      'solution A=1:1:1 B=1:2:4 C=1:4:5 D=1:3:2 E=1:5:3',
+    ]);
+    await _pump(tester, c);
+    final calls = _calls(tester, find.byKey(const ValueKey<String>('grid-0')));
+    final g = GridGeometry(c.grids.first, const Size(360, 360));
+    // The window (the opening on the north wall of row 1) is drawn inside
+    // a clip that ends at the outer edge of the wall.
+    final clips = <Rect>[
+      for (final (method, args) in calls)
+        if (method == #clipRect) args[0] as Rect,
+    ];
+    final half = g.cell * 0.09 / 2;
+    expect(
+      clips,
+      contains(
+        Rect.fromLTWH(
+          g.margin - half,
+          g.margin - half,
+          g.grid.cols * g.cell + 2 * half,
+          g.grid.rows * g.cell + 2 * half,
+        ),
+      ),
+    );
+  });
+
+  testWidgets('APP-UX-010 between two grids the row numbers are drawn once, '
+      'in the middle of the gap', (tester) async {
+    final c = parseCase(_twoGrids);
+    List<double> lefts(int g) => <double>[
+      for (final (method, args) in _calls(
+        tester,
+        find.byKey(ValueKey<String>('grid-$g')),
+      ))
+        if (method == #drawParagraph) args[0] as double,
+    ];
+    // Apart, as on one grid: numbers on both sides of both.
+    await _pump(
+      tester,
+      c,
+      size: const Size(180, 180),
+      joined: <Side?>[null, null],
+    );
+    final apart = <List<double>>[lefts(0), lefts(1)];
+    await _pump(
+      tester,
+      c,
+      size: const Size(180, 180),
+      joined: const <Side?>[Side.east, Side.west],
+    );
+    final joined = <List<double>>[lefts(0), lefts(1)];
+    final rows = c.grids[1].rows;
+    // The right grid draws no row number on its left.
+    expect(joined[1].length, apart[1].length - rows);
+    final g = GridGeometry(c.grids[1], const Size(180, 180));
+    // (A tab's name is drawn at its own origin, 0.)
+    expect(joined[1].where((x) => x > 0 && x < g.margin), isEmpty);
+    // The left grid draws them further right: on the edge of its box,
+    // which is the middle of the gap when the boxes meet.
+    expect(joined[0].length, apart[0].length);
+    final width = g.size.width;
+    final edge = joined[0].where((x) => x > width - g.margin / 2).length;
+    expect(edge, rows);
+    expect(apart[0].where((x) => x > width - g.margin / 2), isEmpty);
+  });
+}
+
+/// Pumps the grid of [c] again for [s], which has people placed.
+Future<void> _pumpPlaced(WidgetTester tester, CaseDef c, CaseSession s) async {
+  await tester.pumpWidget(
+    MaterialApp(
+      home: Scaffold(
+        body: SizedBox(
+          width: 360,
+          height: 360,
+          child: Align(
+            alignment: Alignment.topLeft,
+            child: CaseGrid(
+              key: const ValueKey<String>('grid-0'),
+              session: s,
+              gridIndex: 0,
+              onTapCell: (_) {},
+            ),
+          ),
+        ),
+      ),
+    ),
+  );
+}
+
+/// Two grids of three by three.
+const String _twoGrids = '''
+case test-two
+title Two Grids
+setting home
+area K Kitchen
+area G Garden
+area H Shed
+grid Cabin 3 3
+K.. K.. K..
+K.. K.. K..
+K.. K.. K..
+grid Yard 3 3
+G.. G.. H..
+G.. G.. H..
+G.. G.. H..
+person A Ali m
+person B Bea f
+person C Cal m
+person D Dee f
+person E Eli m
+victim V Val f
+solution A=1:1:1 B=1:2:2 C=1:3:3 D=2:1:3 E=2:2:1 V=2:3:2
+''';

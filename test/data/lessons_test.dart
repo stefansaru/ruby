@@ -98,6 +98,47 @@ void main() {
     }
   });
 
+  test('APP-GAM-008 a lesson ends where it is solved: only tips follow the '
+      'move that solves it, and the solved card shows them (owner, '
+      '2026-12-02)', () {
+    for (var i = 0; i < lessons.length; i++) {
+      final l = lessons[i];
+      expect(l.walk.length + l.tips.length, l.steps.length);
+      expect(l.walk.any((LessonStep s) => s.tip), isFalse);
+      // No step of the walkthrough says what the solved card says.
+      expect(
+        l.walk.map((LessonStep s) => s.title),
+        isNot(contains('Solved')),
+        reason: 'lesson ${i + 1}',
+      );
+    }
+    final good = lessons.first;
+    Lesson with_(List<LessonStep> steps) =>
+        Lesson(teaches: 'x', text: good.text, steps: steps);
+    final walk = good.walk;
+    const tip = LessonStep.tip('A tip', 'Read every word again.');
+    expect(lessonProblems(with_(<LessonStep>[...walk, tip, tip])), isEmpty);
+    // A tip while the case is still open.
+    expect(
+      lessonProblems(with_(<LessonStep>[tip, ...walk])).join(' '),
+      contains('a tip before the case is solved'),
+    );
+    // A step after a tip.
+    expect(
+      lessonProblems(
+        with_(<LessonStep>[...walk, tip, const LessonStep.say('More', 'x')]),
+      ).join(' '),
+      contains('a step after a tip'),
+    );
+    // A step after the move that solved the case.
+    expect(
+      lessonProblems(
+        with_(<LessonStep>[...walk, const LessonStep.say('Solved', 'x')]),
+      ).join(' '),
+      contains('a step after the case is solved'),
+    );
+  });
+
   test('a lesson that is not sound is caught', () {
     final good = lessons.first;
     Lesson with_(List<LessonStep> steps) =>

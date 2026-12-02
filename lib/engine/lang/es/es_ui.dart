@@ -44,7 +44,7 @@ mixin EsUi on WordingBase, EsNames, EsCommon {
   String packLine(String place, String size, int people, Mode mode) {
     // [people] counts the silent piece too, and it is neither a cat nor
     // a friend: those lists say one fewer.
-    final n = mode == Mode.detective ? people : people - 1;
+    final n = people - 1;
     final who = switch (mode) {
       Mode.detective => n == 1 ? 'persona' : 'personas',
       Mode.cat => n == 1 ? 'gato' : 'gatos',
@@ -93,34 +93,6 @@ mixin EsUi on WordingBase, EsNames, EsCommon {
   String get noticeNoRandomCase =>
       'No se ha podido crear un caso. Inténtalo de nuevo.';
 
-  /// The noun the piece [person] agrees as: the thing's own noun for a
-  /// thing in the silent place ("la cartera"), else the person's gender
-  /// (a cat is a cat of its own sex).
-  EsNoun _pieceNoun(CaseDef c, int person, Mode mode) {
-    final find = findOf(c, mode);
-    if (person == c.victim && !find.named) return findWords(find).noun;
-    return c.people[person].gender == Gender.female
-        ? const EsNoun.f('')
-        : const EsNoun.m('');
-  }
-
-  /// "Mal colocada.", "Mal colocado.": it agrees with the piece since
-  /// 2026-12-01, when the card began to say whose it is (before that:
-  /// "Casilla equivocada.").
-  @override
-  String noticeMisplaced(CaseDef c, int person, Mode mode) {
-    final n = _pieceNoun(c, person, mode);
-    return 'Mal colocad${n.o}${n.plural ? 's' : ''}.';
-  }
-
-  /// "Colócala en otra casilla ...", "Colócalo ...".
-  @override
-  String noticeFitsButWrong(CaseDef c, int person, Mode mode) {
-    final n = _pieceNoun(c, person, mode);
-    return 'Colócal${n.o}${n.plural ? 's' : ''} en otra casilla que cumpla '
-        'estas condiciones.';
-  }
-
   @override
   String get hintButton => 'Pista';
   @override
@@ -158,6 +130,12 @@ mixin EsUi on WordingBase, EsNames, EsCommon {
   String get walkDone => 'Listo';
   @override
   String get walkYourMove => 'Te toca';
+  @override
+  String get lessonLeaveAsk => '¿Salir de la lección? La empezarás de nuevo desde el principio.';
+  @override
+  String get lessonLeave => 'Salir';
+  @override
+  String get lessonStay => 'Quedarme';
 
   @override
   String get glossaryLabel => 'Glosario';

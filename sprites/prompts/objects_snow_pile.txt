@@ -1,0 +1,48 @@
+Create ONE pixel-art sheet of TWO DRAWINGS OF ONE OBJECT THAT FILLS ONE SQUARE, a SNOW PILE that nobody could stand on, in two variants, for the game described below.
+
+ABOUT THE GAME
+
+These sprites are for "Detective Sudoku", a cosy murder-mystery logic puzzle for phones. The screen shows a small map seen from above: a grid of square cells divided into named areas (Kitchen, Garden, Pond...) by thick walls. Objects stand on some cells. The player reads short clues ("She was beside a table", "He was on a chair") and places one suspect token per row and column until only one square is left for the victim; whoever shared the victim's area is the murderer. The mood is a board game on a rainy afternoon: warm, tidy, friendly. Nothing is shown of the crime itself.
+
+In the game one cell is drawn 30-56 pixels wide, so everything must read instantly at that size, and the player must be able to tell at a glance WHICH object is on a cell, because the clues name objects.
+
+ART STYLE
+
+- Crisp, low-resolution retro RPG pixel art, like a classic 16-bit game.
+- Crisp square pixels, a dark 1-2 pixel outline, a limited warm palette, subtle pixel shading only.
+- No anti-aliasing, no blur, no gradients, no painterly rendering, no smooth vector edges, no 3D, no photorealism.
+- Hand-made look: simple shapes, a few well-chosen details, the same outline weight and the same light direction (from the top left) on every drawing.
+- Cosy and family-friendly: no blood, no weapons, no bodies, nothing frightening.
+
+WHAT THIS IS FOR
+
+Each of these fills ONE map cell and NOBODY can be on it: it blocks the square (a suspect can only be beside it). So each must read as tall, solid and in the way, filling its cell with a strong DARK silhouette. This is how the player tells them apart from chairs and rugs, which a token can be placed on.
+
+WHY IT IS DRAWN AGAIN. Attach `christmas_objects`: its snow pile (a low, soft, pale blue-white heap) is the drawing in the game today. It stands on PALE SNOW FLOORS (attach `christmas_terrain`), and there it looks like more snow that a token could be placed on. But NOBODY can stand on a snow pile: it blocks its square. The new one must read at once as "not here": a TALL, steep, packed heap, TALLER than it is wide at the top, with a strong DARK BLUE-GREY outline and a clearly darker blue shaded side, so that it stands out from a pale snow floor, with something STUCK IN IT that shows it is a heap shovelled up, not ground. It must NOT look flat, low or soft like a rug, a towel or a mat.
+
+The game has a SNOWMAN among its characters (Frosty, on `christmas_people`). This is NOT a snowman: NO face, NO eyes, NO carrot nose, NO hat, NO scarf, NO buttons, and NOT two or three round balls stacked; it is one rough heap with an uneven top: the same chunky pixels, the same dark outline, the same flat shading, the same light from the top left and the same size of drawing as the objects there.
+
+TWO VARIANTS. The two drawings are the SAME KIND of thing, the same size, view and footprint, and the player must read the same word for both; they differ in colour and in the details listed.
+
+WHAT TO DRAW - 2 CELLS, LEFT TO RIGHT
+
+Row 1: 1. SNOW PILE, VARIANT 1: a tall, steep heap of packed snow with a lumpy uneven top, pale blue-white (no pure white) with DARKER BLUE shadows on its right side and a strong dark outline; a SNOW SHOVEL with a long honey-wood handle and a red blade stuck upright into its top, the handle rising above the heap; a few lumps of snow at its foot; 2. SNOW PILE, VARIANT 2: the same tall packed heap leaning a little the other way (shadows on its LEFT), with a bare dark-brown BRANCH with two twigs sticking out of its side, a few small grey stones showing through the snow and two small snowballs at its foot; no face anywhere.
+
+SHEET LAYOUT - ONE IMAGE, 2 COLUMNS x 1 ROW
+
+- ONE image with the aspect ratio 16:9, divided into EXACTLY 2 columns x 1 rows = 2 cells OF EQUAL SIZE: every column has the same width and every row the same height.
+- With this aspect ratio a cell is NOT exactly square: it is a little taller than it is wide. That is fine and expected. What matters is that the grid lines are straight and all cells are the same size. NEVER stretch or squash a drawing to fit its cell: every drawing keeps its true proportions and is centred in its cell, with white left over above and below it or at its sides.
+- Draw the cell borders as THIN 1-PIXEL SOLID BLACK LINES (#000000) between all cells and around the outside edge, so every cell is a closed box.
+- The background inside every cell is plain solid WHITE (#FFFFFF). It is cut away afterwards, so draw NO floor, NO grass, NO shadow and NO scenery behind anything.
+- NO PURE WHITE INSIDE A DRAWING: white is cut away by colour. Use cream, pale grey or pale blue instead, and give every drawing a dark 1-2 pixel outline all the way round.
+- No text, labels, numbers or arrows anywhere on the image.
+- Each drawing is centred in its cell and fills about 80% of its WIDTH, with a clear white margin on every side. NOTHING touches a grid line.
+- Both drawings share one scale and one viewpoint: seen from the front and slightly above, as in a classic top-down RPG.
+
+FINAL CHECK
+
+- 2 x 1 equal cells, thin black grid, white background; NO snow floor drawn round the heaps.
+- Each is a tall heap with a dark outline and something stuck in it: plainly a pile of snow, plainly not a snowman, plainly not a place to stand.
+- Nothing of a present, a star, a bell, a mitten, a candy cane, a snow globe, a stocking, a wreath, a toy train or a drum: those are what the Christmas cases are about; no writing.
+- No pure white inside anything (use cream or pale blue); dark outlines everywhere.
+- It can be named at 40 pixels.
