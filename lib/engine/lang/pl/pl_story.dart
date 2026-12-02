@@ -1,0 +1,283 @@
+/// Polish: the lines of a case that are not statements (the card of the
+/// silent piece, the solved line, the name on a card), the hints, and
+/// the "How to play" sheet of the books.
+library;
+
+import '../../atoms.dart';
+import '../../logic_solver.dart';
+import '../../model.dart';
+import '../../story.dart';
+import '../base.dart';
+import '../marks.dart';
+import '../words.dart';
+import 'pl_grammar.dart';
+import 'pl_names.dart';
+import 'pl_people.dart';
+import 'pl_statements.dart';
+import 'pl_titles.dart';
+
+mixin PlStory on WordingBase, PlNames {
+  /// "skradziony", "ukryty", "zagubiony": what happened to [find], in the
+  /// masculine; it is agreed with the find's noun where it is said.
+  String findWhat(Find find) => switch (find.key) {
+    'wallet' || 'necklace' => 'skradziony',
+    'gun' || 'mouse' || 'fish' => 'ukryty',
+    _ => 'zagubiony',
+  };
+
+  /// "zabrał", "ukryła", "znalazł": what a culprit of gender [g] did
+  /// with [find].
+  String findDid(Find find, G g) {
+    final stem = switch (find.key) {
+      'wallet' || 'necklace' => 'zabrał',
+      'gun' => 'ukrył',
+      _ => 'znalazł',
+    };
+    return g == G.m ? stem : '${stem}a';
+  }
+
+  @override
+  String pieceTitle(CaseDef c, int p, Mode mode) {
+    final find = findOf(c, mode);
+    if (p != c.victim || find.named) return personName(c.people[p]);
+    return capital(findNoun(find).nom);
+  }
+
+  @override
+  String traitsNote(Iterable<String> traits) => traits.isEmpty
+      ? ''
+      : ' (${traits.map((String t) => name(NameKind.trait, t)).join(', ')})';
+
+  @override
+  String victimLine(CaseDef c, Mode mode) {
+    final find = findOf(c, mode);
+    if (find.key == 'victim') {
+      final g = genderOf(c.people[c.victim]);
+      return '**Ofiara.** ${capital(byl(g))} ${sam(g)} z mordercą.';
+    }
+    final noun = findNoun(find);
+    final one = oneOf(folkOf(c, mode));
+    return '**${capital(adjectiveFor(findWhat(find), noun.g))} '
+        '${noun.nom}.** W ${noun.g == G.f ? 'jej' : 'jego'} obszarze jest '
+        'dokładnie ${one.jeden} ${one.one}.';
+  }
+
+  @override
+  String solvedLine(CaseDef c, List<int> pos, Mode mode) {
+    final who = c.people[c.murdererIn(pos)];
+    final g = genderOf(who);
+    final culprit = personName(who);
+    final victim = personIn(c.people[c.victim], Case.ins);
+    final where = inArea(c, c.cells[pos[c.victim]].area);
+    final find = findOf(c, mode);
+    if (find.key == 'victim') {
+      return '**$culprit** ${byl(g)} ${sam(g)} ${zPrep(victim)} $victim '
+          '$where. $culprit jest '
+          '${g == G.m ? 'mordercą' : 'morderczynią'}.';
+    }
+    final noun = findNoun(find);
+    final with_ = find.named ? victim : noun.ins;
+    return 'Tylko **$culprit** ${byl(g)} ${zPrep(with_)} $with_ $where. '
+        '$culprit ${findDid(find, g)} ${noun.acc}.';
+  }
+
+  @override
+  List<String> howToPlay(Mode mode) {
+    final (who, never, last, answer) = switch (mode) {
+      Mode.detective => (
+        'każdego podejrzanego',
+        'nigdy dwóch',
+        'o **ofierze** ani o rzeczy, którą skradziono lub ukryto',
+        'Jedyna osoba w tym samym obszarze co ofiara to **morderca**; '
+            'jedyna osoba w tym samym obszarze co rzecz **zabrała** ją '
+            'lub **ukryła**.',
+      ),
+      Mode.cat => (
+        'każdego kota',
+        'nigdy dwa',
+        'o **myszce** ani o tym, co jeszcze ukryto lub zgubiono',
+        'Jedyny kot w tym samym obszarze to ten, który to **znalazł**.',
+      ),
+      Mode.christmas => (
+        'każdego z przyjaciół',
+        'nigdy dwóch',
+        'o tym, co się **zgubiło**',
+        'Jedyny z przyjaciół w tym samym obszarze to ten, kto to '
+            '**znalazł**.',
+      ),
+    };
+    final speaker = switch (mode) {
+      Mode.detective => 'Każdy podejrzany',
+      Mode.cat => 'Każdy kot',
+      Mode.christmas => 'Każdy z przyjaciół',
+    };
+    final read =
+        '**Czytaj.** $speaker mówi, gdzie był. Każde zeznanie jest '
+        'prawdziwe, chyba że sprawa mówi, że jedno jest fałszywe.';
+    final place =
+        '**Ustawiaj.** Postaw $who na polu. W każdym rzędzie i w każdej '
+        'kolumnie jest **jeden**, $never. Ciemny obiekt blokuje swoje pole; '
+        'na jasnym można stanąć.';
+    final find =
+        '**Szukaj.** Nikt nic nie mówi $last: szukaj tego na polu, które '
+        'zostało. $answer';
+    return <String>[read, place, find];
+  }
+}
+
+mixin PlHints on WordingBase, PlNames, PlStatements, PlStory {
+  @override
+  String hintStepOf(int number, int of) => 'Krok $number z $of';
+
+  @override
+  String get hintLastButton => 'Ostatni krok';
+
+  @override
+  String get hintPreviousButton => 'Wstecz';
+
+  @override
+  String hintTaken(CaseDef c, int person, Mode mode) =>
+      'Nie w rzędzie ani w kolumnie, które są już zajęte.';
+
+  @override
+  String hintOneLeft(CaseDef c, int person, Mode mode) =>
+      'Dla ${piece(c, person, mode, kase: Case.gen)} zostało jedno pole.';
+
+  @override
+  String hintOnlyLeft(CaseDef c, int person, Mode mode) =>
+      'Dla ${piece(c, person, mode, kase: Case.gen)} zostało tylko to pole.';
+
+  @override
+  String hintWrongStatement(CaseDef c, int person, int clue, Mode mode) =>
+      '${because(c, clue, mode, null)} To pole nie pasuje do tego '
+      'zeznania.';
+
+  @override
+  String hintWrongClash(
+    CaseDef c,
+    int person,
+    int other,
+    Clash clash,
+    Mode mode,
+  ) {
+    final who = piece(c, person, mode);
+    final there = piece(c, other, mode, first: true);
+    return switch (clash) {
+      Clash.row =>
+        '$there jest już w tym rzędzie, więc $who nie może w nim być.',
+      Clash.column =>
+        '$there jest już w tej kolumnie, więc $who nie może w niej być.',
+      Clash.touch =>
+        '$there jest na polu, które styka się z tym polem, a '
+            '${noTouchWords(folkOf(c, mode), first: false)}.',
+    };
+  }
+
+  @override
+  String hintNotAmong(CaseDef c, int person, Mode mode) =>
+      'Czyli to pole nie jest jednym z tych, które zostały dla '
+      '${piece(c, person, mode, kase: Case.gen)}.';
+
+  @override
+  String hintTakeOff(CaseDef c, int person, Mode mode) {
+    final them = switch (pieceGender(c, person, mode)) {
+      G.m => 'go',
+      G.f => 'ją',
+      G.n || G.pv || G.pn => 'je',
+    };
+    return 'Zdejmij ${piece(c, person, mode, kase: Case.acc)} z tego pola i '
+        'postaw $them gdzie indziej.';
+  }
+
+  /// What a step that rests on statement or rule [index] says: the rule,
+  /// or who said the statement and the statement itself.
+  String because(CaseDef c, int? index, Mode mode, int? lie) {
+    if (index == null) return '';
+    if (index == victimRule) {
+      final find = findOf(c, mode);
+      if (find.key == 'victim') {
+        return 'Ofiara była sama z mordercą, więc w tym obszarze są '
+            'dokładnie **dwie** osoby.';
+      }
+      final noun = findNoun(find);
+      final one = oneOf(folkOf(c, mode));
+      return 'Tylko ${one.jeden} ${one.one} ${findDid(find, one.g)} '
+          '${noun.acc}, więc w tym obszarze jest ${noun.nom} i dokładnie '
+          '**${one.jeden}** ${one.one}.';
+    }
+    if (index == noTouchRule) return '${noTouchWords(folkOf(c, mode))}.';
+    final what = c.clues[index];
+    final text = stripLinks(clue(c, what, mode));
+    final speaker = what.subject;
+    if (index == lie) {
+      final whose = speaker == null
+          ? 'kogoś'
+          : piece(c, speaker, mode, kase: Case.gen);
+      return 'Fałszywe jest zeznanie $whose: $text';
+    }
+    if (speaker == null) return 'Zeznanie o wszystkich: $text';
+    final said = switch (pieceGender(c, speaker, mode)) {
+      G.m => 'powiedział',
+      G.f => 'powiedziała',
+      G.n || G.pv || G.pn => 'powiedziało',
+    };
+    return '${piece(c, speaker, mode, first: true)} $said: $text';
+  }
+
+  @override
+  String step(CaseDef c, LogicStep s, Mode mode, int? lie) {
+    // With two grids a row, a column or a square is named with its grid.
+    final two = c.grids.length > 1;
+    final p = s.person;
+    switch (s.technique) {
+      case Technique.clue:
+      case Technique.pair:
+      case Technique.counting:
+        return because(c, s.clue, mode, lie);
+      case Technique.single:
+        final cell = c.cells[s.placed!];
+        return '${piece(c, p!, mode, first: true)} jest na polu '
+            '**${square(c, s.placed!)}**, więc **rząd ${cell.row + 1}** i '
+            '**kolumna ${cell.col + 1}** są ${two ? 'tam ' : ''}zajęte.';
+      case Technique.lastInLine:
+        final (grid, isRow, index) = s.line!;
+        final where = two ? ' na planszy ${gridName(c, grid)}' : '';
+        final line = isRow
+            ? 'W **rzędzie ${index + 1}**'
+            : 'W **kolumnie ${index + 1}**';
+        return '$line$where ktoś musi być, a może tam jeszcze być tylko '
+            '${p == null ? 'jedna osoba' : piece(c, p, mode)}.';
+      case Technique.intersection:
+        // 2026-12-01 (problem 26): the line, or the squares, named.
+        final whom = p == null ? 'kogoś' : piece(c, p, mode, kase: Case.gen);
+        final one = s.line;
+        if (one != null) {
+          final (grid, isRow, index) = one;
+          final where = two ? ' na planszy ${gridName(c, grid)}' : '';
+          final (inIt, inThat) = isRow
+              ? ('rzędzie', 'w tym rzędzie')
+              : ('kolumnie', 'w tej kolumnie');
+          return 'Wszystkie pola, które zostały dla $whom, są w '
+              '**$inIt ${index + 1}**$where, więc nikt inny nie może być '
+              '$inThat.';
+        }
+        final out = s.squaresOut;
+        final list = out.map((int x) => '**${square(c, x)}**').join(' i ');
+        return 'Każde pole, które zostało dla $whom, jest w tym samym '
+            'rzędzie lub w tej samej kolumnie co '
+            '${out.length == 1 ? 'pole' : 'pola'} $list, więc nikt inny '
+            'nie może ${out.length == 1 ? 'tam być' : 'być na tych polach'}.';
+      case Technique.subset:
+        return 'Kilka ${oneOf(folkOf(c, mode)).many} może być tylko w tylu '
+            'rzędach lub kolumnach, ile ich jest, więc nikt inny nie może '
+            'być w tych liniach.';
+      case Technique.whatIf:
+        return 'Jedno z pól dla '
+            '${p == null ? 'kogoś' : piece(c, p, mode, kase: Case.gen)} '
+            'prowadzi w ślepy zaułek, więc odpada.';
+      case Technique.liarSplit:
+        return 'Dokładnie jedno zeznanie jest fałszywe: sprawdź każde po '
+            'kolei, jakby to ono było kłamstwem.';
+    }
+  }
+}

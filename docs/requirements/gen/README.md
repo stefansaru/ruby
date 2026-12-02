@@ -58,3 +58,12 @@ Conventions:
 | [GEN-039](GEN-039.md) | A case seen in a mirror is the same puzzle |
 | [GEN-040](GEN-040.md) | Play never breaks the board |
 | [GEN-041](GEN-041.md) | The sentence says what the clue means |
+| [GEN-042](GEN-042.md) | A Christmas case has its own places, the fixed cast and something lost |
+| [GEN-043](GEN-043.md) | A case told about a thing says so wherever the thing is counted |
+| [GEN-044](GEN-044.md) | A door joins a building |
+| [GEN-045](GEN-045.md) | A landmark stands once in a room |
+| [GEN-046](GEN-046.md) | One name, one meaning, one or more shapes; long and cornered objects lie whole |
+| [GEN-047](GEN-047.md) | The object someone is on is not beside them |
+| [GEN-048](GEN-048.md) | A room named after a thing shows that thing |
+| [GEN-049](GEN-049.md) | Nobody on an X is said to be beside an X |
+| [GEN-050](GEN-050.md) | A diving board is fixed at the pool's edge |

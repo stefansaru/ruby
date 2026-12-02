@@ -31,19 +31,26 @@ projects' docs true):
 | [Architecture.md](Architecture.md) | Layers, files, tools, how a case flows from generator to pack. |
 | [Testing.md](Testing.md) | The gates and the reason for each. |
 | [testing/Tests.md](testing/Tests.md) | Inventory of the test files. |
+| [testing/Coverage.md](testing/Coverage.md) | Line coverage per folder and file, the coverage floor (gate 5), and the lines left uncovered with their reasons. |
 | [testing/ManualTestPlan.md](testing/ManualTestPlan.md) | Checks a person runs. |
 | [testing/Exploratory.md](testing/Exploratory.md) | The rules explored by tests that draw their own inputs, the second witness, planted bugs, and charters for exploring by hand. |
 | [Performance.md](Performance.md) | Measured generator and solver times. |
 | [Art.md](Art.md) | What must be drawn, sheet formats, the art pipeline. |
+| [Sound.md](Sound.md) | The sound effects: the list and the style, the prompts, and how a file gets into the game. |
+| [Licences.md](Licences.md) | What ships with the game that somebody else made: the four fonts and the packages, with their licences. |
 | [architecture/ads/Ads.md](architecture/ads/Ads.md) | Retired 2026-11-25: the game carries no ads. Kept as a pointer. |
 
 ## Features (designs; see TODO for what is built)
 
 | File | Owns |
 |---|---|
-| [features/Modes.md](features/Modes.md) | Detective and cat mode: the research, what changes (only words), the draft copy, what is open. |
+| [features/Modes.md](features/Modes.md) | Detective, cat (cats and a mouse) and Christmas mode: the research, what changes, the proposed copy, what is open. Also the three-dots menu and heads or letters. |
 | [features/Screens.md](features/Screens.md) | Landscape, tablets, Google TV and other sizes: what works, what does not, what each needs. |
-| [features/Hints.md](features/Hints.md) | Hints (free): what the draft does, the hint ladder, extra statements. |
+| [features/Tutorial.md](features/Tutorial.md) | The Tutorial tab: the thirteen lessons, what each shows, how a lesson and its walkthrough steps are written and checked, the three tellings. |
+| [features/Glossary.md](features/Glossary.md) | The glossary: the terms, their computed pictures, the linked words of a statement, the cards of objects. |
+| [features/Translation.md](features/Translation.md) | The eight languages: which are built, why a language is code, the wording layer, the catalogue of everything it must say, what checks a language, the review prompts. |
+| [features/Books.md](features/Books.md) | The printed and downloadable books: parts, cases, how they are made, the KDP and Etsy files, what is not done. |
+| [features/Hints.md](features/Hints.md) | Hints (free): the hint told on the game's own grid one reason at a time, what a wrong placement is told, extra statements, what is left of the hint ladder. |
 | [features/Notes.md](features/Notes.md) | Per-suspect notes and marks. |
 | [features/DailyCase.md](features/DailyCase.md) | The shared daily case. |
 
@@ -67,5 +74,6 @@ projects' docs true):
 | [requirements/Requirements.md](requirements/Requirements.md) | Entry point: strategy, app and process requirements, one file per id. |
 | [requirements/gen/README.md](requirements/gen/README.md) | The machine-checked engine and generator register (GEN ids). |
 | [process/CommitChecklist.md](process/CommitChecklist.md) | What to run before a commit. |
+| [process/AddingALanguage.md](process/AddingALanguage.md) | The guide for a translator: which files, in what order, how to check, look at and review one language. |
 | [process/DoneLog.md](process/DoneLog.md) | Finished work, by date. |
 | [History.md](History.md) | Decisions reversed and things no longer true. |

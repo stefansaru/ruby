@@ -1,0 +1,75 @@
+Create ONE pixel-art sheet of eight HATS, each drawn AS WORN on a plain mannequin head, for the game described below.
+
+ABOUT THE GAME
+
+These sprites are for "Detective Sudoku", a cosy murder-mystery logic puzzle for phones. The screen shows a small map seen from above: a grid of square cells divided into named areas (Kitchen, Garden, Pond...) by thick walls. Objects stand on some cells. The player reads short clues ("She was beside a table", "He was on a chair") and places one suspect token per row and column until only one square is left for the victim; whoever shared the victim's area is the murderer. The mood is a board game on a rainy afternoon: warm, tidy, friendly. Nothing is shown of the crime itself.
+
+In the game one cell is drawn 30-56 pixels wide, so everything must read instantly at that size, and the player must be able to tell at a glance WHICH object is on a cell, because the clues name objects.
+
+ART STYLE
+
+- Crisp, low-resolution retro RPG pixel art, like a classic 16-bit game.
+- Crisp square pixels, a dark 1-2 pixel outline, a limited warm palette, subtle pixel shading only.
+- No anti-aliasing, no blur, no gradients, no painterly rendering, no smooth vector edges, no 3D, no photorealism.
+- Hand-made look: simple shapes, a few well-chosen details, the same outline weight and the same light direction (from the top left) on every drawing.
+- Cosy and family-friendly: no blood, no weapons, no bodies, nothing frightening.
+
+WHAT THESE ARE FOR
+
+On the map each character is shown small, as a HEAD inside a round ring. The heads are drawn bare. Whether a character wears a hat, glasses or a scarf changes from puzzle to puzzle, so those are separate pieces that the game lays ON TOP of a head: people, cats, mice, Santa, a snowman, a reindeer. One piece must fit every head.
+
+A first sheet drew each hat alone, as an object lying on a table, seen a little from above. That failed: the woolly hat and the beret showed their hollow inside and looked EMPTY, and none of the hats sat on a head. So this sheet draws every hat ON A HEAD.
+
+The head it is drawn on is a MANNEQUIN, a dummy: it is only there so that the piece is drawn at the right size, in the right place and as it is worn. Afterwards the mannequin is removed by its colour and only the piece is kept. So the mannequin must be exactly as described, the same in every cell, and the piece must be complete where it lies in front of the mannequin.
+
+Attach `overlays` (two felt hats; match their pixel style, NOT their view) and `heads_women_1` (heads of the game: the mannequin has the size and place of the faces there, and the same chunky pixels).
+
+THE MANNEQUIN - THE SAME IN EVERY CELL
+
+Think of every cell as holding a small SQUARE chart, 100 units wide and 100 units tall, as wide as the cell's shorter side and centred in the cell (in a square cell it is the whole cell): x runs from 0 at the chart's left edge to 100 at its right edge, y runs from 0 at its TOP edge to 100 at its bottom edge. All positions below are given on this chart, and they are THE SAME IN EVERY CELL. A unit is the same length across and down: nothing is stretched.
+
+- A plain, smooth, EGG-SHAPED head in ONE FLAT colour: LIME GREEN (#7FD858), like a green-screen dummy. No shading, no highlight, no texture, no outline in another colour (if it has an outline, it is a slightly darker green).
+- It is 58 units wide and centred on x = 50: the top of its skull is at y = 24, its chin at y = 82, its sides at x = 21 and x = 79. Below the chin a short green NECK, 20 units wide, runs down to y = 96. No shoulders, no body.
+- It has TWO EYE DOTS and nothing else: two small round near-black dots (#1E1E1E), each about 5 units across, at x = 39, y = 56 and at x = 61, y = 56. They are 22 units apart. The dots are how the piece is measured afterwards, so they are in EXACTLY the same place in every cell and nothing ever covers them.
+- NO nose, NO mouth, NO ears, NO hair, NO eyebrows, NO cheeks. It faces the viewer straight on, upright, not tilted, not turned.
+- If the cells were laid on top of each other, all the mannequins and all the eye dots would cover each other exactly. The mannequin NEVER changes size or place to make room for a piece.
+
+THE HAT, AS WORN. Each hat is seen STRAIGHT FROM THE FRONT, at eye level, sitting on the mannequin's skull, pulled down as a person wears it:
+- The hat COVERS the top of the head. Its LOWER EDGE runs across the forehead at about y = 38 (a little above the eyes, never over them) and follows the curve of the head.
+- NOTHING OF ITS INSIDE IS VISIBLE: no opening, no hollow, no underside, no lining, no dark ellipse under the rim. The viewer is level with the hat, not above it and not below it. A hat that shows its inside is wrong.
+- The FACE STAYS FREE below the hat: from y = 46 down the mannequin is bare, with both eye dots fully visible.
+- The hat is at least as wide as the head (58 units) and at most 80 units wide, centred on x = 50, level, not tilted, and its top is not above y = 4: a tall hat is drawn SHORT, never by shrinking the head.
+- A lighter line along the brim or rim, so that the hat also shows on black hair. Each hat must be read at once as a different hat from the others when it is 25 pixels wide: a clear silhouette and one or two strong colours.
+
+NO GREEN IN A PIECE. The colour of the mannequin belongs to the mannequin alone: no piece on this sheet uses lime green or any other bright or yellowish green, anywhere, not even as a shade or a highlight. Everything that is that green is erased.
+
+NOTHING ELSE: no body, no shadow, no stand, no guide lines, no chart marks, and nothing drawn on the forehead, the eyes and everything below them of the mannequin.
+
+WHAT TO DRAW - 8 CELLS, LEFT TO RIGHT, ROW BY ROW
+
+Row 1: 1. a FLAT CAP of grey-brown tweed, pulled down on the head, its short stiff peak pointing forward over the forehead, on the lime green mannequin head; 2. a STRAW SUN HAT, pale golden straw, with a wide round brim that stands out level on both sides of the head and a sky-blue ribbon round the crown, on the lime green mannequin head; 3. a BOWLER HAT, glossy dark charcoal, a round dome and a short curled brim, with a lighter line along the brim, on the lime green mannequin head; 4. a WOOLLY BOBBLE HAT, knitted, bright red, with a cream turned-up rim lying flat against the forehead as a plain band and a cream bobble on top, on the lime green mannequin head.
+Row 2: 5. a BERET, soft and flat, deep burgundy, lying on the head like a flat cushion and drooping a little to one side, with a little stalk on top; its lower edge is a thin band across the forehead, on the lime green mannequin head; 6. a COWBOY HAT, tan leather colour, the brim curled up at both sides of the head and a dent along the crown, with a dark band, on the lime green mannequin head; 7. a SHORT TOP HAT, straight-sided, dark plum with a gold band and a lighter line along the brim; NOT taller than the other hats, on the lime green mannequin head; 8. a BASEBALL CAP, bright blue with a cream front panel, its peak pointing forward: seen from the front the peak is a short flat curved strip across the forehead, on the lime green mannequin head.
+
+COLOURS
+
+- Every piece is strongly coloured with a dark 1-2 pixel outline all the way round, ALSO where it lies against the mannequin: it is shown about 15-25 pixels wide on top of a head and must be seen at once on a pale face and a dark-brown face, black hair and blonde hair, cream, ginger, grey and black fur.
+- NO PURE WHITE anywhere in a piece: the lightest colour allowed is a warm cream.
+
+SHEET LAYOUT - ONE IMAGE, 4 COLUMNS x 2 ROWS
+
+- ONE image with the aspect ratio 16:9, divided into EXACTLY 4 columns x 2 rows = 8 cells OF EQUAL SIZE: every column has the same width and every row the same height.
+- With this aspect ratio a cell is NOT exactly square: it is a little taller than it is wide. That is fine and expected. What matters is that the grid lines are straight and all cells are the same size. NEVER stretch or squash a drawing to fit its cell: every drawing keeps its true proportions and is centred in its cell, with white left over above and below it or at its sides.
+- Draw the cell borders as THIN 1-PIXEL SOLID BLACK LINES (#000000) between all cells and around the outside edge, so every cell is a closed box.
+- The background inside every cell is plain solid WHITE (#FFFFFF). It is cut away afterwards, so draw NO floor, NO grass, NO shadow and NO scenery behind anything.
+- NO PURE WHITE INSIDE A DRAWING: white is cut away by colour. Use cream, pale grey or pale blue instead, and give every drawing a dark 1-2 pixel outline all the way round.
+- No text, labels, numbers or arrows anywhere on the image.
+- The cells are all of ONE size. The mannequin is at the same place and size in every cell, as the chart says. NOTHING touches a grid line.
+
+FINAL CHECK
+
+- 4 x 2 equal cells, thin black grid, white background.
+- In every cell the same flat lime green egg-shaped mannequin with two dark eye dots at (39, 56) and (61, 56), and one piece on it.
+- Every hat sits ON the head, seen from the front; no hat shows its inside or its opening.
+- Both eye dots are visible under every hat.
+- No lime green and no other bright green inside any piece.
+- No letters, no numbers.

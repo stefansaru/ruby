@@ -1,0 +1,61 @@
+Create ONE pixel-art sheet of nine LONG AND L-SHAPED OBJECTS, seen from straight above, for the game described below.
+
+ABOUT THE GAME
+
+These sprites are for "Detective Sudoku", a cosy murder-mystery logic puzzle for phones. The screen shows a small map seen from above: a grid of square cells divided into named areas (Kitchen, Garden, Pond...) by thick walls. Objects stand on some cells. The player reads short clues ("She was beside a table", "He was on a chair") and places one suspect token per row and column until only one square is left for the victim; whoever shared the victim's area is the murderer. The mood is a board game on a rainy afternoon: warm, tidy, friendly. Nothing is shown of the crime itself.
+
+In the game one cell is drawn 30-56 pixels wide, so everything must read instantly at that size, and the player must be able to tell at a glance WHICH object is on a cell, because the clues name objects.
+
+ART STYLE
+
+- Crisp, low-resolution retro RPG pixel art, like a classic 16-bit game.
+- Crisp square pixels, a dark 1-2 pixel outline, a limited warm palette, subtle pixel shading only.
+- No anti-aliasing, no blur, no gradients, no painterly rendering, no smooth vector edges, no 3D, no photorealism.
+- Hand-made look: simple shapes, a few well-chosen details, the same outline weight and the same light direction (from the top left) on every drawing.
+- Cosy and family-friendly: no blood, no weapons, no bodies, nothing frightening.
+
+WHAT THESE ARE FOR
+
+Each of these covers TWO or THREE neighbouring map cells. The game treats every cell of an object separately, so an object must be spread EVENLY over its cells: cut into squares, every square holds an equal part of it, no square is nearly empty, and each part still reads as part of that object when seen alone. Three shapes: TWO cells in a line, THREE cells in a line, and an L of THREE cells (a 2 x 2 block with one quarter missing).
+
+TWO KINDS, which the player must tell apart at a glance. A suspect token can be placed ON the sofas and the bench: draw those LIGHT, WARM, low and rounded, and give EACH of their cells a plain, flat, empty place in its middle, big enough to carry a round token. The other six BLOCK their squares, nobody can be on them: draw those DARK, solid and heavy, with their whole top taken up by things, books or leaves, so that there is plainly no room to stand.
+
+IMPORTANT - STRICTLY FROM DIRECTLY ABOVE: the game turns these drawings by quarter turns to lay an object the other way on the map. So draw each one as a flat plan view, looking STRAIGHT DOWN: no front face, no side face, no legs seen from the side, no cast shadow, and shading that does not say where the light comes from. A drawing must look right when the image is rotated 90 degrees.
+
+WHAT TO DRAW
+
+Row 1, columns 1-2: a LONG DINING TABLE of dark brown wood, laid from end to end with plates, a bowl of fruit and a candlestick, so that no part of its top is free, lying LEFT TO RIGHT (it BLOCKS its squares).
+Row 1, columns 3-4: a shop or kitchen COUNTER: a long dark wooden block with a grey stone top, a brass till at one end and jars, a set of scales and a bread board along the rest, so that no part of its top is free, lying LEFT TO RIGHT (it BLOCKS its squares).
+Row 1, columns 5-6: a long BOOKCASE: a dark wooden frame packed from end to end with rows of coloured books, drawn as it looks from above, tops of the books showing, lying LEFT TO RIGHT (it BLOCKS its squares).
+Row 2, columns 1-2: a clipped garden HEDGE: a long, dense, DARK-GREEN block of leaves with straight sides and a few small red berries, lying LEFT TO RIGHT (it BLOCKS its squares).
+Row 2, columns 3-4: leave this slot EMPTY (plain white).
+Row 2, columns 5-6: leave this slot EMPTY (plain white).
+Row 3, columns 1-3: a LONG THREE-SEAT SOFA in warm mustard yellow: a low backrest along its top edge, an armrest at each end, and three equal flat square seat cushions in a row, one per cell, each cushion plain and empty, lying LEFT TO RIGHT (a person can be ON it).
+Row 3, columns 4-6: a LONG wooden BENCH with no back, of pale honey-coloured slats running along its length, in three equal sections, one per cell, each plain and empty, lying LEFT TO RIGHT (a person can be ON it).
+Row 4, columns 1-3: a wooden PICKET FENCE of DARK brown wood, drawn as it would look laid flat: a tight row of pointed pickets on two long rails, with a square post at each end and at each third of its length, lying LEFT TO RIGHT (it BLOCKS its squares).
+Row 4, columns 4-6: leave this slot EMPTY (plain white).
+Rows 5-6, columns 1-2: an L-shaped CORNER SOFA in soft coral pink: a low backrest along its two outer edges (the left side and the bottom) and three equal flat square seat cushions, one in each of its three cells, each cushion plain and empty, L-SHAPED, with its corner at the BOTTOM LEFT and the TOP-RIGHT quarter of the slot left plain white (a person can be ON it).
+Rows 5-6, columns 3-4: an L-shaped CORNER COUNTER: dark wood with a grey stone top, a sink in the corner cell, and jars, pans and a chopping board on both arms, so that no part of its top is free, L-SHAPED, with its corner at the BOTTOM LEFT and the TOP-RIGHT quarter of the slot left plain white (it BLOCKS its squares).
+Rows 5-6, columns 5-6: leave this slot EMPTY (plain white).
+
+SHEET LAYOUT
+
+- ONE square image, 6 cells wide and 6 cells tall, each cell 192 x 192 pixels, so the whole image is 1152 x 1152.
+- It is divided into SLOTS, one object per slot, in three parts from the top:
+  - Rows 1 and 2: each row is THREE slots, each 2 cells wide and 1 cell tall (384 x 192).
+  - Rows 3 and 4: each row is TWO slots, each 3 cells wide and 1 cell tall (576 x 192).
+  - Rows 5 and 6 together: THREE square slots, each 2 cells wide and 2 cells tall (384 x 384).
+- Draw THIN 1-PIXEL SOLID BLACK LINES (#000000) around every slot and around the outside of the image: a line under each of rows 1, 2, 3 and 4, and the upright lines between the slots of a row. Draw NO line INSIDE a slot: an object crosses its cells, and a line through it would cut it in two.
+- An object in a line fills its slot from end to end: a two-cell object is twice as long as it is tall, a three-cell object three times as long as it is tall.
+- An L-shaped object fills the LEFT half of its slot from top to bottom and the BOTTOM half from left to right. Both arms are exactly half the slot thick, so the object is three equal squares: top left, bottom left, bottom right. The TOP-RIGHT quarter of the slot stays plain white.
+- The background is plain solid WHITE (#FFFFFF); it is cut away afterwards. Draw NO floor and NO shadow. NO PURE WHITE inside a drawing (use cream or pale grey), and a dark 1-2 pixel outline all the way round.
+- Each object is centred in its slot with a white margin of about 6% of a cell on every side. NOTHING touches a line.
+- No text, labels or numbers.
+
+FINAL CHECK
+
+- Rows 1-2: four two-cell objects and two empty slots. Rows 3-4: three three-cell objects and one empty slot. Rows 5-6: two L-shaped objects and one empty slot.
+- No line inside a slot; every slot closed by lines.
+- The two sofas and the bench are light and have a free flat place on every cell; the other six are dark and full.
+- Each L has its corner at the bottom left and nothing in its top-right quarter.
+- Every object is a plan view from straight above and still looks right turned on its side.

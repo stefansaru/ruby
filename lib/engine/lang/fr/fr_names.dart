@@ -1,0 +1,1279 @@
+/// French: the noun types, the small pieces every sentence is made of, and
+/// the tables of names (objects, areas, grids, places, looks, finds, lost
+/// things, door and window, title words).
+///
+/// A table is keyed by the English name exactly as the game stores it.
+/// Text is written here with a plain apostrophe and a plain space before
+/// ":", ";", "?" and "!"; [frTypo] turns them into the typographic
+/// apostrophe and a no-break space on the way out.
+library;
+
+import '../../model.dart';
+import '../../story.dart';
+import '../base.dart';
+import '../words.dart';
+
+// ---------------------------------------------------------------------
+// Typography and elision
+// ---------------------------------------------------------------------
+
+/// French typography: the apostrophe is the typographic one, and a
+/// no-break space (U+00A0) stands before ":", ";", "?" and "!" and inside
+/// the guillemets. Every font of the game has these glyphs (checked on the
+/// files, 2026-12-01); the narrow no-break space U+202F is in none of
+/// them, so it is not used.
+String frTypo(String s) => s
+    .replaceAll("'", '’')
+    .replaceAll(' :', ' :')
+    .replaceAll(' ;', ' ;')
+    .replaceAll(' ?', ' ?')
+    .replaceAll(' !', ' !')
+    .replaceAll('« ', '« ')
+    .replaceAll(' »', ' »');
+
+const String _vowels = 'aeiouàâäéèêëîïôöùûüœæ';
+
+/// True when "le", "la", "de" and "que" lose their vowel before [word]:
+/// it starts with a vowel or with a mute h. [aspirated] says the h is
+/// sounded ("le hall", "la haie").
+bool frElides(String word, {bool aspirated = false}) {
+  if (word.isEmpty) return false;
+  final c = word[0].toLowerCase();
+  if (c == 'h') return !aspirated;
+  return _vowels.contains(c);
+}
+
+/// "de " or "d'" before [word].
+String frDe(String word, {bool aspirated = false}) =>
+    frElides(word, aspirated: aspirated) ? "d'" : 'de ';
+
+/// "que " or "qu'" before [word].
+String frQue(String word, {bool aspirated = false}) =>
+    frElides(word, aspirated: aspirated) ? "qu'" : 'que ';
+
+// ---------------------------------------------------------------------
+// The noun types
+// ---------------------------------------------------------------------
+
+const String _m = 'm';
+const String _f = 'f';
+const String _mp = 'mp';
+const String _fp = 'fp';
+
+/// A French noun: the word, its gender and number ("m", "f", "mp", "fp"),
+/// and whether an initial h is sounded.
+class FrNoun {
+  const FrNoun(this.word, this.g, {this.h = false});
+  final String word;
+  final String g;
+
+  /// An aspirated h: no elision ("le hall", "de haie").
+  final bool h;
+
+  bool get plural => g.length == 2;
+  bool get fem => g[0] == 'f';
+  bool get elides => frElides(word, aspirated: h);
+
+  /// "un", "une", "des".
+  String get un => plural ? 'des' : (fem ? 'une' : 'un');
+
+  /// "le ", "la ", "l'", "les ": ready to stand before the word.
+  String get le => plural
+      ? 'les '
+      : elides
+      ? "l'"
+      : fem
+      ? 'la '
+      : 'le ';
+
+  /// "du ", "de la ", "de l'", "des ".
+  String get du => plural
+      ? 'des '
+      : elides
+      ? "de l'"
+      : fem
+      ? 'de la '
+      : 'du ';
+
+  /// "au ", "à la ", "à l'", "aux ".
+  String get au => plural
+      ? 'aux '
+      : elides
+      ? "à l'"
+      : fem
+      ? 'à la '
+      : 'au ';
+
+  /// "de " or "d'": after a negation ("pas de chaise", "pas d'arbre").
+  String get de => frDe(word, aspirated: h);
+
+  /// "une chaise", "des roseaux".
+  String get aWord => '$un $word';
+
+  /// "la chaise", "l'arbre".
+  String get theWord => '$le$word';
+}
+
+/// An area: a noun with the preposition that says "in" it: "dans" (the
+/// default), "sur", "à", "sous", "en" (no article), "chez".
+class FrArea extends FrNoun {
+  const FrArea(super.word, super.g, [this.prep = 'dans', bool h = false])
+    : super(h: h);
+  final String prep;
+
+  /// The preposition as the glossary links it, and what stands between it
+  /// and the name: ("dans", " la "), ("au", " "), ("à", " l'"), ("en", " ").
+  (String, String) get inParts {
+    if (prep == 'en') return ('en', ' ');
+    if (prep == 'à') {
+      if (plural) return ('aux', ' ');
+      if (elides) return ('à', " l'");
+      return fem ? ('à', ' la ') : ('au', ' ');
+    }
+    return (prep, ' $le');
+  }
+
+  /// "dans la Cuisine", "au Café", "en 1re classe".
+  String get inWord => '${inParts.$1}${inParts.$2}$word';
+}
+
+/// A title adjective: masculine, feminine, and whether it stands before
+/// the noun ("Le Vieux Fauteuil") or after it ("Le Fauteuil curieux").
+/// [inv] never changes ("de minuit", "surprise").
+class FrAdj {
+  const FrAdj(this.m, [String? f, this.before = false])
+    : f = f ?? m,
+      inv = false;
+  const FrAdj.inv(this.m) : f = m, before = false, inv = true;
+  final String m;
+  final String f;
+  final bool before;
+  final bool inv;
+
+  String _plural(String s) => s.endsWith('s') || s.endsWith('x') ? s : '${s}s';
+
+  /// The form that agrees with [noun]; [vowel] is true when the word that
+  /// follows starts with a vowel sound ("vieil arbre").
+  String agree(FrNoun noun, {bool vowel = false}) {
+    if (inv) return m;
+    if (noun.fem) return noun.plural ? _plural(f) : f;
+    if (noun.plural) return _plural(m);
+    if (m == 'vieux' && vowel) return 'vieil';
+    return m;
+  }
+}
+
+/// What a case is about: its noun, what happened to it (agreed: "volé",
+/// "cachée") and what the culprit did ("a pris").
+class FrFind {
+  const FrFind(this.noun, this.what, this.did);
+  final FrNoun noun;
+  final String what;
+  final String did;
+}
+
+// ---------------------------------------------------------------------
+// The tables
+// ---------------------------------------------------------------------
+
+/// Objects (`NameKind.object`). Short where it can be: with no drawing an
+/// object's name is written on its square.
+const Map<String, FrNoun> frObjects = <String, FrNoun>{
+  'chair': FrNoun('chaise', _f),
+  'bed': FrNoun('lit', _m),
+  'rug': FrNoun('tapis', _m),
+  'table': FrNoun('table', _f),
+  'shelf': FrNoun('étagère', _f),
+  'plant': FrNoun('plante', _f),
+  'tree': FrNoun('arbre', _m),
+  'car': FrNoun('voiture', _f),
+  'long table': FrNoun('longue table', _f),
+  'counter': FrNoun('comptoir', _m),
+  'corner counter': FrNoun("comptoir d'angle", _m),
+  'bookcase': FrNoun('bibliothèque', _f),
+  'hedge': FrNoun('haie', _f, h: true),
+  'corner sofa': FrNoun("canapé d'angle", _m),
+  'sofa': FrNoun('canapé', _m),
+  'long sofa': FrNoun('long canapé', _m),
+  'long bench': FrNoun('long banc', _m),
+  'fence': FrNoun('clôture', _f),
+  'wardrobe': FrNoun('armoire', _f),
+  'long rug': FrNoun('long tapis', _m),
+  'picnic blanket': FrNoun('couverture', _f),
+  'log pile': FrNoun('tas de bois', _m),
+  'ladder': FrNoun('échelle', _f),
+  'clothes rack': FrNoun('portant', _m),
+  'piano': FrNoun('piano', _m),
+  'bathtub': FrNoun('baignoire', _f),
+  'corner desk': FrNoun("bureau d'angle", _m),
+  'corner bench': FrNoun("banc d'angle", _m),
+  'flower bed': FrNoun('parterre', _m),
+  'rose bush': FrNoun('rosier', _m),
+  'apple tree': FrNoun('pommier', _m),
+  'crate': FrNoun('caisse', _f),
+  'bin': FrNoun('poubelle', _f),
+  'paint pot': FrNoun('pot de peinture', _m),
+  'towel': FrNoun('serviette', _f),
+  'boat': FrNoun('barque', _f),
+  'sunbed': FrNoun('transat', _m),
+  'umbrella': FrNoun('parasol', _m),
+  'palm': FrNoun('palmier', _m),
+  'rock': FrNoun('rocher', _m),
+  'canoe': FrNoun('canoë', _m),
+  'raft': FrNoun('radeau', _m),
+  'volleyball net': FrNoun('filet de volley', _m),
+  'surfboard': FrNoun('planche de surf', _f),
+  'air mattress': FrNoun('matelas gonflable', _m),
+  'beach ball': FrNoun('ballon de plage', _m),
+  'swim ring': FrNoun('bouée', _f),
+  'big rock': FrNoun('gros rocher', _m),
+  'dune': FrNoun('dune', _f),
+  'bush': FrNoun('buisson', _m),
+  'log': FrNoun('bûche', _f),
+  'footbridge': FrNoun('passerelle', _f),
+  'fallen tree': FrNoun('arbre couché', _m),
+  // One clump of reeds is one object; French says it in the plural too.
+  'reeds': FrNoun('roseaux', _mp),
+  'pine tree': FrNoun('pin', _m),
+  'duck': FrNoun('canard', _m),
+  'campfire': FrNoun('feu de camp', _m),
+  'bench': FrNoun('banc', _m),
+  'lamp': FrNoun('lampadaire', _m),
+  'display case': FrNoun('vitrine', _f),
+  'bus': FrNoun('bus', _m),
+  'hay bale': FrNoun('botte de foin', _f),
+  'tractor': FrNoun('tracteur', _m),
+  'cow': FrNoun('vache', _f),
+  'pig': FrNoun('cochon', _m),
+  'trough': FrNoun('abreuvoir', _m),
+  'wagon': FrNoun('chariot', _m),
+  'desk': FrNoun('bureau', _m),
+  'mat': FrNoun('natte', _f),
+  'blackboard': FrNoun('tableau noir', _m),
+  'seat': FrNoun('siège', _m),
+  'trunk': FrNoun('malle', _f),
+  'suitcase': FrNoun('valise', _f),
+  'stove': FrNoun('poêle', _m),
+  'barrel': FrNoun('tonneau', _m),
+  'lifeboat': FrNoun('canot', _m),
+  'tent': FrNoun('tente', _f),
+  'pool table': FrNoun('billard', _m),
+  'diving board': FrNoun('plongeoir', _m),
+  'fountain': FrNoun('fontaine', _f),
+  'swing': FrNoun('balançoire', _f),
+  'slide': FrNoun('toboggan', _m),
+  'seesaw': FrNoun('bascule', _f),
+  'statue': FrNoun('statue', _f),
+  'vase': FrNoun('vase', _m),
+  'skeleton': FrNoun('squelette', _m),
+  'armchair': FrNoun('fauteuil', _m),
+  'fireplace': FrNoun('cheminée', _f),
+  // The drawing is a decorated tree; "sapin" and "pin" are two plain
+  // words in French, so no "de Noël" is needed to tell them apart.
+  'fir tree': FrNoun('sapin', _m),
+  'snow pile': FrNoun('tas de neige', _m),
+  'lantern': FrNoun('lanterne', _f),
+  'sleigh': FrNoun('traîneau', _m),
+  'sledge': FrNoun('luge', _f),
+  'workbench': FrNoun('établi', _m),
+  'stool': FrNoun('tabouret', _m),
+  'sack': FrNoun('sac', _m),
+  'postbox': FrNoun('boîte aux lettres', _f),
+  'ice hole': FrNoun('trou de pêche', _m),
+  'stall': FrNoun('étal', _m),
+  'screen': FrNoun('écran', _m),
+  'server': FrNoun('serveur', _m),
+  'beanbag': FrNoun('pouf', _m),
+  'printer': FrNoun('imprimante', _f),
+  'bunk': FrNoun('couchette', _f),
+  'locker': FrNoun('casier', _m),
+  'trophy': FrNoun('trophée', _m),
+  'speaker': FrNoun('enceinte', _f),
+  'bicycle': FrNoun('vélo', _m),
+  'washer': FrNoun('lave-linge', _m),
+  'kiosk': FrNoun('kiosque', _m),
+  'cart': FrNoun('charrette', _f),
+  'drum kit': FrNoun('batterie', _f),
+  'hammock': FrNoun('hamac', _m, h: true),
+  'cactus': FrNoun('cactus', _m),
+  'well': FrNoun('puits', _m),
+  'camel': FrNoun('chameau', _m),
+  // Not "colonne": that word is the column of the grid.
+  'pillar': FrNoun('pilier', _m),
+  'rickshaw': FrNoun('pousse-pousse', _m),
+  'mannequin': FrNoun('mannequin', _m),
+  'phone box': FrNoun('cabine téléphonique', _f),
+};
+
+/// Areas (`NameKind.area`), each with its preposition. Written on a narrow
+/// tab: the short word wins.
+const Map<String, FrArea> frAreas = <String, FrArea>{
+  'Kitchen': FrArea('Cuisine', _f),
+  'Bedroom': FrArea('Chambre', _f),
+  'Bathroom': FrArea('Salle de bain', _f),
+  'Living Room': FrArea('Salon', _m),
+  'Hall': FrArea('Hall', _m, 'dans', true),
+  'Garden': FrArea('Jardin', _m),
+  'Garage': FrArea('Garage', _m),
+  'Sand': FrArea('Sable', _m, 'sur'),
+  'Sea': FrArea('Mer', _f),
+  'Pier': FrArea('Jetée', _f, 'sur'),
+  'Cafe': FrArea('Café', _m, 'à'),
+  'Dunes': FrArea('Dunes', _fp),
+  'Rocks': FrArea('Rochers', _mp, 'sur'),
+  'Clearing': FrArea('Clairière', _f),
+  'Pines': FrArea('Pinède', _f),
+  'Lake': FrArea('Lac', _m, 'à'),
+  // One key, two things: a hut in the forest ("Cabane", the general
+  // word) and a room on the ship ("Cabine"). An area is asked for with
+  // its place since 2026-12-01, so each has its own word.
+  'Cabin': FrArea('Cabane', _f),
+  'ship|Cabin': FrArea('Cabine', _f),
+  // A forest has a "sentier"; a town's park has an "allée".
+  'Path': FrArea('Sentier', _m, 'sur'),
+  'park|Path': FrArea('Allée', _f),
+  'Cave': FrArea('Grotte', _f),
+  'Street': FrArea('Rue', _f),
+  'Shop': FrArea('Magasin', _m),
+  'Square': FrArea('Place', _f, 'sur'),
+  'Bank': FrArea('Banque', _f, 'à'),
+  'Park': FrArea('Parc', _m, 'à'),
+  'Barn': FrArea('Grange', _f),
+  'Field': FrArea('Champ', _m),
+  'Yard': FrArea('Cour', _f),
+  'House': FrArea('Maison', _f),
+  'Pond': FrArea('Étang', _m, 'à'),
+  'Orchard': FrArea('Verger', _m),
+  'Classroom': FrArea('Classe', _f),
+  // Not "Bibliothèque": the school also has the object "bibliothèque"
+  // (a bookcase).
+  'Library': FrArea('Médiathèque', _f, 'à'),
+  'Gym': FrArea('Gymnase', _m, 'à'),
+  'Canteen': FrArea('Cantine', _f, 'à'),
+  'Engine': FrArea('Locomotive', _f),
+  'First Class': FrArea('1re classe', _f, 'en'),
+  'Second Class': FrArea('2e classe', _f, 'en'),
+  'Dining Car': FrArea('Restaurant', _m, 'à'),
+  'Sleeper': FrArea('Wagon-lit', _m),
+  'Luggage Car': FrArea('Fourgon', _m),
+  'Deck': FrArea('Pont', _m, 'sur'),
+  'Bridge': FrArea('Passerelle', _f, 'sur'),
+  'Galley': FrArea('Cuisine', _f),
+  'Hold': FrArea('Cale', _f),
+  'Bow': FrArea('Proue', _f, 'à'),
+  // Not "Feu de camp": that is the object.
+  'Fire Ring': FrArea('Coin du feu', _m, 'à'),
+  'Tents': FrArea('Campement', _m, 'à'),
+  'Woods': FrArea('Bois', _m),
+  'Lobby': FrArea('Hall', _m, 'dans', true),
+  'Suite': FrArea('Suite', _f),
+  'Attic': FrArea('Grenier', _m),
+  'Bar': FrArea('Bar', _m, 'à'),
+  'Pool': FrArea('Piscine', _f, 'à'),
+  'Lawn': FrArea('Pelouse', _f, 'sur'),
+  'Playground': FrArea('Aire de jeux', _f, 'sur'),
+  'Rose Garden': FrArea('Roseraie', _f),
+  'Gallery': FrArea('Galerie', _f),
+  'Dino Room': FrArea('Salle des dinos', _f),
+  'Gift Shop': FrArea('Boutique', _f, 'à'),
+  'Parlour': FrArea('Salon', _m),
+  'Pantry': FrArea('Cellier', _m),
+  'Porch': FrArea('Porche', _m, 'sous'),
+  'Snowy Yard': FrArea('Cour enneigée', _f),
+  'Toy Bench': FrArea('Fabrique', _f, 'à'),
+  'Paint Room': FrArea('Peinture', _f, 'à'),
+  'Wrapping Room': FrArea('Emballage', _m, 'à'),
+  'Store Room': FrArea('Réserve', _f),
+  'Mail Room': FrArea('Courrier', _m, 'à'),
+  'Break Room': FrArea('Coin pause', _m, 'à'),
+  'Loading Bay': FrArea('Quai', _m, 'sur'),
+  'Stalls': FrArea('Stalles', _fp),
+  'Hay Loft': FrArea('Grenier', _m),
+  'Tack Room': FrArea('Sellerie', _f),
+  'Sleigh Shed': FrArea('Remise', _f),
+  'Paddock': FrArea('Enclos', _m),
+  'Frozen Pond': FrArea('Étang gelé', _m, 'sur'),
+  'Pine Wood': FrArea('Bois de pins', _m),
+  'Market': FrArea('Marché', _m, 'à'),
+  'Bakery': FrArea('Boulangerie', _f, 'à'),
+  'Post Office': FrArea('Poste', _f, 'à'),
+  'Ice Rink': FrArea('Patinoire', _f, 'à'),
+  'Snowy Lane': FrArea('Ruelle enneigée', _f),
+  'Inn': FrArea('Auberge', _f, 'à'),
+  // Not "Bureaux": the office has the object "bureau" (a desk).
+  'Open Office': FrArea('Grande salle', _f),
+  'Meeting Room': FrArea('Réunion', _f, 'en'),
+  'Server Room': FrArea('Salle serveur', _f),
+  'Reception': FrArea('Réception', _f, 'à'),
+  'Lounge': FrArea('Salon', _m),
+  'Print Room': FrArea('Imprimerie', _f, 'à'),
+  'Front Desk': FrArea('Accueil', _m, 'à'),
+  'Detectives': FrArea('Inspecteurs', _mp, 'chez'),
+  'Cells': FrArea('Cellules', _fp),
+  'Interview Room': FrArea('Interrogatoire', _m, 'à'),
+  'Evidence Room': FrArea('Preuves', _fp, 'à'),
+  'Car Park': FrArea('Parking', _m, 'sur'),
+  'Stage': FrArea('Scène', _f, 'sur'),
+  'Stands': FrArea('Gradins', _mp),
+  'Backstage': FrArea('Coulisses', _fp),
+  'Practice Room': FrArea('Entraînement', _m, 'à'),
+  'Snack Bar': FrArea('Snack', _m, 'à'),
+  'Entrance': FrArea('Entrée', _f, 'à'),
+  'Commentary Box': FrArea('Cabine', _f),
+  'Stairwell': FrArea('Escalier', _m),
+  'Flat 1': FrArea('Appartement 1', _m),
+  'Flat 2': FrArea('Appartement 2', _m),
+  'Laundry': FrArea('Laverie', _f, 'à'),
+  'Roof Terrace': FrArea('Toit', _m, 'sur'),
+  'Courtyard': FrArea('Cour', _f),
+  'Cellar': FrArea('Cave', _f),
+  'Boulevard': FrArea('Boulevard', _m, 'sur'),
+  'Bistro': FrArea('Bistrot', _m, 'à'),
+  'Terrace': FrArea('Terrasse', _f, 'sur'),
+  'Kiosk Corner': FrArea('Coin du kiosque', _m, 'à'),
+  'Plaza': FrArea('Place', _f, 'sur'),
+  'Bookshop': FrArea('Librairie', _f, 'à'),
+  'Flower Rows': FrArea('Allées', _fp),
+  'Greenhouse': FrArea('Serre', _f),
+  'Tulip Beds': FrArea('Tulipes', _fp),
+  'Tea Garden': FrArea('Jardin de thé', _m),
+  'Potting Shed': FrArea('Cabanon', _m),
+  // Not "Bord du canal": "bord" is the edge of the grid.
+  'Canal Side': FrArea('Quai', _m, 'sur'),
+  'Canal': FrArea('Canal', _m, 'sur'),
+  'Main Stage': FrArea('Grande scène', _f, 'sur'),
+  'Crowd Field': FrArea('Public', _m),
+  'Food Court': FrArea('Coin repas', _m, 'à'),
+  'Campsite': FrArea('Camping', _m, 'à'),
+  'Chill-Out Tent': FrArea('Coin détente', _m, 'à'),
+  'Ticket Gate': FrArea('Billetterie', _f, 'à'),
+  'Spring': FrArea('Source', _f, 'à'),
+  'Palm Grove': FrArea('Palmeraie', _f),
+  'Caravan Camp': FrArea('Campement', _m, 'à'),
+  'High Dunes': FrArea('Grandes dunes', _fp),
+  'Well Yard': FrArea('Cour du puits', _f),
+  'Ruins': FrArea('Ruines', _fp),
+  'Trading Tent': FrArea('Tente marchande', _f, 'sous'),
+  'River': FrArea('Rivière', _f, 'sur'),
+  'Riverbank': FrArea('Berge', _f, 'sur'),
+  'Temple': FrArea('Temple', _m),
+  'Tree House': FrArea('Cabane perchée', _f),
+  'Base Camp': FrArea('Camp de base', _m, 'à'),
+  'Waterfall': FrArea('Cascade', _f, 'à'),
+  'Thicket': FrArea('Fourré', _m),
+  'Spice Lane': FrArea('Rue des épices', _f),
+  'Carpet Shop': FrArea('Souk aux tapis', _m, 'à'),
+  'Tea House': FrArea('Salon de thé', _m, 'à'),
+  'Lamp Shop': FrArea('Souk aux lampes', _m, 'à'),
+  // Not "Vieille porte": "porte" is the door a statement speaks of.
+  'Old Gate': FrArea('Vieux portail', _m, 'à'),
+  'Main Road': FrArea('Grande route', _f, 'sur'),
+  'Tea Stall': FrArea('Stand de thé', _m, 'à'),
+  'Temple Steps': FrArea('Marches', _fp, 'sur'),
+  'Sweet Shop': FrArea('Confiserie', _f, 'à'),
+  'Tailor': FrArea('Tailleur', _m, 'chez'),
+  'Ghat': FrArea('Ghat', _m, 'sur'),
+  'High Street': FrArea('Grand-rue', _f),
+  'Bus Stop': FrArea('Arrêt de bus', _m, 'à'),
+  'Pub': FrArea('Pub', _m, 'à'),
+  'Tea Room': FrArea('Salon de thé', _m, 'à'),
+  'Green': FrArea('Pré', _m),
+  'Tube Station': FrArea('Métro', _m),
+  'Christmas Market': FrArea('Marché de Noël', _m, 'à'),
+  'Town Hall': FrArea('Mairie', _f, 'à'),
+  'Clock Square': FrArea('Horloge', _f, 'sous'),
+  'Toy Shop': FrArea('Jouets', _mp, 'à'),
+  'Chocolate Shop': FrArea('Chocolaterie', _f, 'à'),
+  'Snowy Park': FrArea('Parc enneigé', _m),
+  'Chapel': FrArea('Chapelle', _f),
+  'Skating Rink': FrArea('Patinoire', _f, 'à'),
+  'Tram Stop': FrArea('Arrêt de tram', _m, 'à'),
+  'Department Store': FrArea('Grand magasin', _m),
+  'Avenue': FrArea('Avenue', _f, 'sur'),
+  'Coffee House': FrArea('Café', _m, 'à'),
+  'Rooftop Garden': FrArea('Toit-jardin', _m, 'sur'),
+  'Station Hall': FrArea('Gare', _f),
+  'Slope': FrArea('Piste', _f, 'sur'),
+  'Ski Lift': FrArea('Télésiège', _m, 'à'),
+  'Chalet': FrArea('Chalet', _m),
+  'Rental Hut': FrArea('Location', _f, 'à'),
+  'Sun Terrace': FrArea('Terrasse', _f, 'sur'),
+  'Fir Forest': FrArea('Sapinière', _f),
+  'Summit': FrArea('Sommet', _m, 'à'),
+  'Open Ice': FrArea('Glace', _f, 'sur'),
+  'Fishing Hut': FrArea('Cabane de pêche', _f),
+  'Jetty': FrArea('Ponton', _m, 'sur'),
+  'Shore': FrArea('Rivage', _m, 'sur'),
+  'Boat House': FrArea('Hangar', _m, 'dans', true),
+  'Island': FrArea('Île', _f, 'sur'),
+  'Warming Hut': FrArea('Refuge', _m),
+  'Study': FrArea('Bureau', _m),
+  'Road': FrArea('Route', _f, 'sur'),
+  'Station': FrArea('Gare', _f),
+  'Restaurant': FrArea('Restaurant', _m, 'à'),
+  'Shed': FrArea('Abri', _m),
+};
+
+/// Grids (`NameKind.grid`): always said after the word "grille" ("sur la
+/// grille Étage"), so a grid needs no gender and no preposition. The
+/// British "Ground Floor" is the French "rez-de-chaussée" and "First
+/// Floor" the "1er étage".
+const Map<String, String> frGrids = <String, String>{
+  'Downstairs': 'Rez-de-chaussée',
+  'Upstairs': 'Étage',
+  'North Beach': 'Plage nord',
+  'South Beach': 'Plage sud',
+  'East Woods': 'Bois est',
+  'West Woods': 'Bois ouest',
+  'Old Town': 'Vieille ville',
+  'New Town': 'Ville nouvelle',
+  'Farmyard': 'Cour de ferme',
+  'Fields': 'Champs',
+  'Ground Floor': 'Rez-de-chaussée',
+  'First Floor': '1er étage',
+  'Front Cars': 'Wagons avant',
+  'Rear Cars': 'Wagons arrière',
+  'Upper Deck': 'Pont supérieur',
+  'Lower Deck': 'Pont inférieur',
+  'Lakeside': 'Côté lac',
+  'Hillside': 'Côté colline',
+  'North Park': 'Parc nord',
+  'South Park': 'Parc sud',
+  'Toy Floor': 'Étage des jouets',
+  'Packing Floor': 'Étage des colis',
+  'Stalls': 'Stalles',
+  'Paddock': 'Enclos',
+  'Upper Village': 'Haut du village',
+  'Lower Village': 'Bas du village',
+  'Arena Floor': 'Niveau arène',
+  'Upper Level': 'Niveau supérieur',
+  'Lower Floors': 'Étages du bas',
+  'Upper Floors': 'Étages du haut',
+  'Left Bank': 'Rive gauche',
+  'Right Bank': 'Rive droite',
+  'Old Market': 'Vieux marché',
+  'New Market': 'Nouveau marché',
+  'Main Field': 'Champ principal',
+  'Far Field': 'Champ du fond',
+  'East Oasis': 'Oasis est',
+  'West Oasis': 'Oasis ouest',
+  'North Bank': 'Rive nord',
+  'South Bank': 'Rive sud',
+  'Old Bazaar': 'Vieux bazar',
+  'New Bazaar': 'Nouveau bazar',
+  'North Side': 'Côté nord',
+  'South Side': 'Côté sud',
+  'Uptown': 'Ville haute',
+  'Downtown': 'Centre-ville',
+  'Upper Slope': 'Haut de la piste',
+  'Lower Slope': 'Bas de la piste',
+  'North Shore': 'Rive nord',
+  'South Shore': 'Rive sud',
+  'Cabin': 'Cabane',
+  'Yard': 'Cour',
+};
+
+/// Places (`NameKind.place`), by the id a case header stores.
+const Map<String, String> frPlaces = <String, String>{
+  'home': 'Maison',
+  'beach': 'Plage',
+  'forest': 'Forêt',
+  'city': 'Ville',
+  'farm': 'Ferme',
+  'school': 'École',
+  'train': 'Train',
+  'ship': 'Navire',
+  'camp': 'Camp',
+  'hotel': 'Hôtel',
+  'park': 'Parc',
+  'museum': 'Musée',
+  'cabin': 'Chalet',
+  'workshop': 'Atelier',
+  'stable': 'Écurie',
+  'village': 'Village',
+  'office': 'Bureaux',
+  'police': 'Commissariat',
+  'arena': 'Arène e-sport',
+  'flats': 'Immeuble',
+  'paris': 'Carrefour de Paris',
+  'flowers': 'Marché aux fleurs',
+  'festival': 'Festival de musique',
+  'desert': 'Oasis du désert',
+  'jungle': 'Jungle',
+  'cairo': 'Bazar du Caire',
+  'india': 'Rue indienne',
+  'london': 'Londres',
+  'wintertown': 'Bourg en hiver',
+  'wintercity': 'Ville en hiver',
+  'ski': 'Piste de ski',
+  'frozenlake': 'Lac gelé',
+};
+
+/// Looks (`NameKind.trait`).
+const Map<String, FrNoun> frTraits = <String, FrNoun>{
+  'hat': FrNoun('chapeau', _m),
+  'glasses': FrNoun('lunettes', _fp),
+  'scarf': FrNoun('écharpe', _f),
+};
+
+/// Door and window (`NameKind.opening`).
+const Map<String, FrNoun> frOpenings = <String, FrNoun>{
+  'door': FrNoun('porte', _f),
+  'window': FrNoun('fenêtre', _f),
+};
+
+/// What a case is about (`NameKind.find` and `NameKind.lost`).
+const Map<String, FrFind> frFinds = <String, FrFind>{
+  'victim': FrFind(FrNoun('victime', _f), '', ''),
+  'wallet': FrFind(FrNoun('portefeuille', _m), 'volé', 'a pris'),
+  'gun': FrFind(FrNoun('pistolet', _m), 'caché', 'a caché'),
+  'necklace': FrFind(FrNoun('collier', _m), 'volé', 'a pris'),
+  'mouse': FrFind(FrNoun('souris', _f), 'cachée', 'a trouvé'),
+  'kitten': FrFind(FrNoun('chaton', _m), 'perdu', 'a trouvé'),
+  'fish': FrFind(FrNoun('poisson', _m), 'caché', 'a trouvé'),
+  'wool': FrFind(FrNoun('pelote de laine', _f), 'perdue', 'a trouvé'),
+};
+
+const Map<String, FrFind> frLost = <String, FrFind>{
+  'present': FrFind(FrNoun('cadeau', _m), 'perdu', 'a trouvé'),
+  'star': FrFind(FrNoun('étoile', _f), 'perdue', 'a trouvé'),
+  'bell': FrFind(FrNoun('grelot', _m), 'perdu', 'a trouvé'),
+  'mitten': FrFind(FrNoun('moufle', _f), 'perdue', 'a trouvé'),
+  'candy_cane': FrFind(FrNoun("sucre d'orge", _m), 'perdu', 'a trouvé'),
+  'snow_globe': FrFind(FrNoun('boule à neige', _f), 'perdue', 'a trouvé'),
+  'stocking': FrFind(FrNoun('chaussette', _f), 'perdue', 'a trouvé'),
+  'wreath': FrFind(FrNoun('couronne', _f), 'perdue', 'a trouvé'),
+  'toy_train': FrFind(FrNoun('petit train', _m), 'perdu', 'a trouvé'),
+  'toy_drum': FrFind(FrNoun('petit tambour', _m), 'perdu', 'a trouvé'),
+};
+
+/// Title adjectives (`NameKind.titleAdjective`), of the everyday titles
+/// and of the Christmas ones.
+const Map<String, FrAdj> frTitleAdjectives = <String, FrAdj>{
+  'Missing': FrAdj('disparu', 'disparue'),
+  'Quiet': FrAdj('tranquille'),
+  'Broken': FrAdj('cassé', 'cassée'),
+  'Last': FrAdj('dernier', 'dernière', true),
+  'Lost': FrAdj('perdu', 'perdue'),
+  'Hidden': FrAdj('caché', 'cachée'),
+  'Second': FrAdj('deuxième', 'deuxième', true),
+  'Borrowed': FrAdj('emprunté', 'empruntée'),
+  'Wrong': FrAdj('mauvais', 'mauvaise', true),
+  'Spare': FrAdj.inv('de rechange'),
+  'Forgotten': FrAdj('oublié', 'oubliée'),
+  'Stolen': FrAdj('volé', 'volée'),
+  'Secret': FrAdj('secret', 'secrète'),
+  'Old': FrAdj('vieux', 'vieille', true),
+  'Silent': FrAdj('silencieux', 'silencieuse'),
+  'Odd': FrAdj('bizarre'),
+  'Crooked': FrAdj('tordu', 'tordue'),
+  'Curious': FrAdj('curieux', 'curieuse'),
+  'Unlucky': FrAdj('malchanceux', 'malchanceuse'),
+  'Vanishing': FrAdj('envolé', 'envolée'),
+  'Midnight': FrAdj.inv('de minuit'),
+  'Final': FrAdj('ultime', 'ultime', true),
+  'Third': FrAdj('troisième', 'troisième', true),
+  'Mysterious': FrAdj('mystérieux', 'mystérieuse'),
+  'Wandering': FrAdj('vagabond', 'vagabonde'),
+  'Runaway': FrAdj.inv('en fuite'),
+  'Little': FrAdj('petit', 'petite', true),
+  'Golden': FrAdj('doré', 'dorée'),
+  'Icy': FrAdj('glacé', 'glacée'),
+  'Snowy': FrAdj('enneigé', 'enneigée'),
+  'Silver': FrAdj('argenté', 'argentée'),
+  'Tiny': FrAdj('minuscule'),
+  'Sleepy': FrAdj('endormi', 'endormie'),
+  'Shy': FrAdj('timide'),
+  'Merry': FrAdj('joyeux', 'joyeuse'),
+  'Wintry': FrAdj('hivernal', 'hivernale'),
+  'Sparkling': FrAdj('étincelant', 'étincelante'),
+  'Stray': FrAdj('égaré', 'égarée'),
+  'Starlit': FrAdj('étoilé', 'étoilée'),
+  'Twinkling': FrAdj('scintillant', 'scintillante'),
+  'Jolly': FrAdj('rieur', 'rieuse'),
+  'Shiny': FrAdj('brillant', 'brillante'),
+  'Glittering': FrAdj('pailleté', 'pailletée'),
+  'Cosy': FrAdj('douillet', 'douillette'),
+  'Magic': FrAdj('magique'),
+  'Festive': FrAdj('festif', 'festive'),
+  'Precious': FrAdj('précieux', 'précieuse'),
+  'Favourite': FrAdj('préféré', 'préférée'),
+  'Wonderful': FrAdj('merveilleux', 'merveilleuse'),
+  'Surprise': FrAdj.inv('surprise'),
+  'Lucky': FrAdj.inv('porte-bonheur'),
+  'Brave': FrAdj('courageux', 'courageuse'),
+  'Gentle': FrAdj('doux', 'douce'),
+  'Bright': FrAdj('lumineux', 'lumineuse'),
+  'Shimmering': FrAdj('chatoyant', 'chatoyante'),
+  'Dusty': FrAdj('poussiéreux', 'poussiéreuse'),
+  'Smallest': FrAdj('tout petit', 'toute petite', true),
+  'Special': FrAdj('spécial', 'spéciale'),
+  'Cheerful': FrAdj('gai', 'gaie'),
+  'Moonlit': FrAdj.inv('au clair de lune'),
+  'Travelling': FrAdj('voyageur', 'voyageuse'),
+  'Frozen': FrAdj('gelé', 'gelée'),
+  'Painted': FrAdj('peint', 'peinte'),
+  'Enchanted': FrAdj('enchanté', 'enchantée'),
+  'Dazzling': FrAdj('éblouissant', 'éblouissante'),
+  'Treasured': FrAdj('chéri', 'chérie'),
+  'Homemade': FrAdj('fait maison', 'faite maison'),
+  'Splendid': FrAdj('splendide'),
+  'Charming': FrAdj('charmant', 'charmante'),
+  'Beloved': FrAdj('bien-aimé', 'bien-aimée'),
+  'Peculiar': FrAdj('étrange'),
+};
+
+/// Title nouns (`NameKind.titleNoun`): each place's own twelve, and the
+/// ten lost things of Christmas.
+const Map<String, FrNoun> frTitleNouns = <String, FrNoun>{
+  // Home
+  'Teacup': FrNoun('Tasse', _f),
+  'Key': FrNoun('Clé', _f),
+  'Slipper': FrNoun('Pantoufle', _f),
+  'Doorbell': FrNoun('Sonnette', _f),
+  'Curtain': FrNoun('Rideau', _m),
+  'Saucepan': FrNoun('Casserole', _f),
+  'Cushion': FrNoun('Coussin', _m),
+  'Doormat': FrNoun('Paillasson', _m),
+  'Armchair': FrNoun('Fauteuil', _m),
+  'Teapot': FrNoun('Théière', _f),
+  'Photograph': FrNoun('Photo', _f),
+  'Blanket': FrNoun('Couverture', _f),
+  // Beach
+  'Sandcastle': FrNoun('Château de sable', _m),
+  'Seashell': FrNoun('Coquillage', _m),
+  'Sunhat': FrNoun('Chapeau de soleil', _m),
+  'Lighthouse': FrNoun('Phare', _m),
+  'Tide': FrNoun('Marée', _f),
+  'Deckchair': FrNoun('Transat', _m),
+  'Lifebelt': FrNoun('Bouée', _f),
+  'Flip-Flop': FrNoun('Tong', _f),
+  'Bucket': FrNoun('Seau', _m),
+  'Crab': FrNoun('Crabe', _m),
+  'Postcard': FrNoun('Carte postale', _f),
+  'Parasol': FrNoun('Parasol', _m),
+  // Forest
+  'Acorn': FrNoun('Gland', _m),
+  'Mushroom': FrNoun('Champignon', _m),
+  'Owl': FrNoun('Hibou', _m, h: true),
+  'Trail': FrNoun('Sentier', _m),
+  'Fern': FrNoun('Fougère', _f),
+  'Pinecone': FrNoun('Pomme de pin', _f),
+  'Moss': FrNoun('Mousse', _f),
+  'Birdhouse': FrNoun('Nichoir', _m),
+  'Hollow': FrNoun('Terrier', _m),
+  'Footprint': FrNoun('Empreinte', _f),
+  'Axe': FrNoun('Hache', _f, h: true),
+  'Birdsong': FrNoun("Chant d'oiseau", _m),
+  // City
+  'Taxi': FrNoun('Taxi', _m),
+  'Newspaper': FrNoun('Journal', _m),
+  'Tram': FrNoun('Tramway', _m),
+  'Alley': FrNoun('Ruelle', _f),
+  'Rooftop': FrNoun('Toit', _m),
+  'Briefcase': FrNoun('Mallette', _f),
+  'Pigeon': FrNoun('Pigeon', _m),
+  'Signpost': FrNoun('Panneau', _m),
+  'Receipt': FrNoun('Ticket de caisse', _m),
+  'Umbrella': FrNoun('Parapluie', _m),
+  'Pavement': FrNoun('Trottoir', _m),
+  'Clocktower': FrNoun('Horloge', _f),
+  // Farm
+  'Scarecrow': FrNoun('Épouvantail', _m),
+  'Pitchfork': FrNoun('Fourche', _f),
+  'Rooster': FrNoun('Coq', _m),
+  'Haystack': FrNoun('Meule de foin', _f),
+  'Milk Pail': FrNoun('Seau à lait', _m),
+  'Horseshoe': FrNoun('Fer à cheval', _m),
+  'Wheelbarrow': FrNoun('Brouette', _f),
+  'Fence': FrNoun('Clôture', _f),
+  'Egg Basket': FrNoun("Panier d'œufs", _m),
+  'Weathervane': FrNoun('Girouette', _f),
+  'Gate': FrNoun('Portail', _m),
+  'Harvest': FrNoun('Récolte', _f),
+  // School
+  'Blackboard': FrNoun('Tableau noir', _m),
+  'Satchel': FrNoun('Cartable', _m),
+  'Ruler': FrNoun('Règle', _f),
+  'Homework': FrNoun('Devoir', _m),
+  'Bell': FrNoun('Cloche', _f),
+  'Notebook': FrNoun('Cahier', _m),
+  'Chalk': FrNoun('Craie', _f),
+  'Report Card': FrNoun('Bulletin', _m),
+  'Lunchbox': FrNoun('Boîte à goûter', _f),
+  'Pencil': FrNoun('Crayon', _m),
+  'Register': FrNoun("Cahier d'appel", _m),
+  'Eraser': FrNoun('Gomme', _f),
+  // Train
+  'Ticket': FrNoun('Billet', _m),
+  'Luggage': FrNoun('Bagage', _m),
+  'Whistle': FrNoun('Sifflet', _m),
+  'Timetable': FrNoun('Horaire', _m),
+  'Platform': FrNoun('Quai', _m),
+  'Lantern': FrNoun('Lanterne', _f),
+  'Carriage': FrNoun('Wagon', _m),
+  'Compartment': FrNoun('Compartiment', _m),
+  'Signal': FrNoun('Signal', _m),
+  'Tunnel': FrNoun('Tunnel', _m),
+  'Berth': FrNoun('Couchette', _f),
+  'Luggage Rack': FrNoun('Porte-bagages', _m),
+  // Ship
+  'Anchor': FrNoun('Ancre', _f),
+  'Porthole': FrNoun('Hublot', _m, h: true),
+  'Compass': FrNoun('Boussole', _f),
+  'Logbook': FrNoun('Journal de bord', _m),
+  'Lifebuoy': FrNoun('Bouée de sauvetage', _f),
+  'Rope': FrNoun('Corde', _f),
+  'Gangway': FrNoun('Passerelle', _f),
+  'Chart': FrNoun('Carte marine', _f),
+  'Hammock': FrNoun('Hamac', _m, h: true),
+  'Spyglass': FrNoun('Longue-vue', _f),
+  'Sail': FrNoun('Voile', _f),
+  'Cargo': FrNoun('Cargaison', _f),
+  // Camp
+  'Marshmallow': FrNoun('Guimauve', _f),
+  'Sleeping Bag': FrNoun('Sac de couchage', _m),
+  'Torch': FrNoun('Lampe de poche', _f),
+  'Rucksack': FrNoun('Sac à dos', _m),
+  'Tent Peg': FrNoun('Piquet de tente', _m),
+  'Kettle': FrNoun('Bouilloire', _f),
+  'Flask': FrNoun('Gourde', _f),
+  'Songbook': FrNoun('Chansonnier', _m),
+  'Paddle': FrNoun('Pagaie', _f),
+  'Guy Rope': FrNoun('Hauban', _m, h: true),
+  'Firewood': FrNoun('Fagot', _m),
+  'Billycan': FrNoun('Gamelle', _f),
+  // Hotel
+  'Room Key': FrNoun('Clé de chambre', _f),
+  'Luggage Cart': FrNoun('Chariot à bagages', _m),
+  'Suite': FrNoun('Suite', _f),
+  'Guestbook': FrNoun("Livre d'or", _m),
+  'Trolley': FrNoun('Desserte', _f),
+  'Towel': FrNoun('Serviette', _f),
+  'Minibar': FrNoun('Minibar', _m),
+  'Revolving Door': FrNoun('Porte tambour', _f),
+  'Elevator': FrNoun('Ascenseur', _m),
+  'Wake-Up Call': FrNoun('Réveil', _m),
+  'Pillow': FrNoun('Oreiller', _m),
+  'Reservation': FrNoun('Réservation', _f),
+  // Park
+  'Picnic': FrNoun('Pique-nique', _m),
+  'Kite': FrNoun('Cerf-volant', _m),
+  'Duck': FrNoun('Canard', _m),
+  'Bandstand': FrNoun('Kiosque à musique', _m),
+  'Ice Cream': FrNoun('Glace', _f),
+  'Squirrel': FrNoun('Écureuil', _m),
+  'Frisbee': FrNoun('Frisbee', _m),
+  'Watering Can': FrNoun('Arrosoir', _m),
+  'Birdbath': FrNoun("Bain d'oiseaux", _m),
+  'Sundial': FrNoun('Cadran solaire', _m),
+  'Carousel': FrNoun('Manège', _m),
+  'Balloon': FrNoun('Ballon', _m),
+  // Museum
+  'Painting': FrNoun('Tableau', _m),
+  'Fossil': FrNoun('Fossile', _m),
+  'Mummy': FrNoun('Momie', _f),
+  'Catalogue': FrNoun('Catalogue', _m),
+  'Exhibit': FrNoun('Pièce de musée', _f),
+  'Audio Guide': FrNoun('Audioguide', _m),
+  'Portrait': FrNoun('Portrait', _m),
+  'Relic': FrNoun('Relique', _f),
+  'Display Case': FrNoun('Vitrine', _f),
+  'Ticket Stub': FrNoun("Ticket d'entrée", _m),
+  'Mask': FrNoun('Masque', _m),
+  'Sculpture': FrNoun('Sculpture', _f),
+  // IT Office
+  'Password': FrNoun('Mot de passe', _m),
+  'Laptop': FrNoun('Ordinateur', _m),
+  'Stapler': FrNoun('Agrafeuse', _f),
+  'Coffee Mug': FrNoun('Tasse à café', _f),
+  'Deadline': FrNoun('Date limite', _f),
+  'Spreadsheet': FrNoun('Tableur', _m),
+  'Keycard': FrNoun('Badge', _m),
+  'Sticky Note': FrNoun('Post-it', _m),
+  'Printout': FrNoun('Feuille imprimée', _f),
+  'Headset': FrNoun('Casque', _m),
+  'Backup': FrNoun('Sauvegarde', _f),
+  'Memo': FrNoun('Mémo', _m),
+  // Police Station
+  'Badge': FrNoun('Insigne', _m),
+  'Fingerprint': FrNoun('Empreinte digitale', _f),
+  'Handcuffs': FrNoun('Menottes', _fp),
+  'Alibi': FrNoun('Alibi', _m),
+  'Case File': FrNoun('Dossier', _m),
+  'Siren': FrNoun('Sirène', _f),
+  'Mugshot': FrNoun("Photo d'identité", _f),
+  'Witness': FrNoun('Témoin', _m),
+  'Statement': FrNoun('Déposition', _f),
+  'Patrol': FrNoun('Patrouille', _f),
+  'Evidence Bag': FrNoun('Sachet de preuves', _m),
+  'Magnifier': FrNoun('Loupe', _f),
+  // E-sports Arena
+  'Joystick': FrNoun('Joystick', _m),
+  'High Score': FrNoun('Record', _m),
+  'Controller': FrNoun('Manette', _f),
+  'Final Round': FrNoun('Finale', _f),
+  'Team Jersey': FrNoun('Maillot', _m),
+  'Scoreboard': FrNoun('Tableau des scores', _m),
+  'Power-Up': FrNoun('Bonus', _m),
+  'Replay': FrNoun('Ralenti', _m),
+  'Keyboard': FrNoun('Clavier', _m),
+  'Champion': FrNoun('Champion', _m),
+  'Wildcard': FrNoun('Joker', _m),
+  'Medal': FrNoun('Médaille', _f),
+  // Apartment Building
+  'Letterbox': FrNoun('Boîte aux lettres', _f),
+  'Staircase': FrNoun('Escalier', _m),
+  'Landlord': FrNoun('Propriétaire', _m),
+  'Balcony': FrNoun('Balcon', _m),
+  'Lift': FrNoun('Monte-charge', _m),
+  'Doorstep': FrNoun('Seuil', _m),
+  'Neighbour': FrNoun('Voisin', _m),
+  'Parcel': FrNoun('Colis', _m),
+  'Buzzer': FrNoun('Interphone', _m),
+  'Washing Line': FrNoun('Corde à linge', _f),
+  'Skylight': FrNoun('Lucarne', _f),
+  'Tenant': FrNoun('Locataire', _m),
+  // Paris Crossroads
+  'Croissant': FrNoun('Croissant', _m),
+  'Baguette': FrNoun('Baguette', _f),
+  'Beret': FrNoun('Béret', _m),
+  'Accordion': FrNoun('Accordéon', _m),
+  'Macaron': FrNoun('Macaron', _m),
+  'Poodle': FrNoun('Caniche', _m),
+  'Eclair': FrNoun('Éclair', _m),
+  'Metro Ticket': FrNoun('Ticket de métro', _m),
+  'Easel': FrNoun('Chevalet', _m),
+  'Crepe': FrNoun('Crêpe', _f),
+  'Waiter': FrNoun('Serveur', _m),
+  'Menu': FrNoun('Menu', _m),
+  // Flower Market
+  'Tulip': FrNoun('Tulipe', _f),
+  'Bouquet': FrNoun('Bouquet', _m),
+  'Rose': FrNoun('Rose', _f),
+  'Daisy': FrNoun('Pâquerette', _f),
+  'Sunflower': FrNoun('Tournesol', _m),
+  'Seed Packet': FrNoun('Sachet de graines', _m),
+  'Wreath': FrNoun('Couronne', _f),
+  'Flowerpot': FrNoun('Pot de fleurs', _m),
+  'Orchid': FrNoun('Orchidée', _f),
+  'Petal': FrNoun('Pétale', _m),
+  'Ribbon': FrNoun('Ruban', _m),
+  'Bumblebee': FrNoun('Bourdon', _m),
+  // Music Festival
+  'Guitar': FrNoun('Guitare', _f),
+  'Wristband': FrNoun("Bracelet d'entrée", _m),
+  'Encore': FrNoun('Rappel', _m),
+  'Microphone': FrNoun('Micro', _m),
+  'Drumstick': FrNoun('Baguette de tambour', _f),
+  'Setlist': FrNoun('Programme', _m),
+  'Poster': FrNoun('Affiche', _f),
+  'Glow Stick': FrNoun('Bâton lumineux', _m),
+  'Tambourine': FrNoun('Tambourin', _m),
+  'Headliner': FrNoun("Tête d'affiche", _f),
+  'Amplifier': FrNoun('Ampli', _m),
+  'Banjo': FrNoun('Banjo', _m),
+  // Desert Oasis
+  'Mirage': FrNoun('Mirage', _m),
+  'Caravan': FrNoun('Caravane', _f),
+  'Waterskin': FrNoun('Outre', _f),
+  'Sandstorm': FrNoun('Tempête de sable', _f),
+  'Scorpion': FrNoun('Scorpion', _m),
+  'Date Palm': FrNoun('Dattier', _m),
+  'Turban': FrNoun('Turban', _m),
+  'Oasis': FrNoun('Oasis', _f),
+  'Camel Bell': FrNoun('Clochette', _f),
+  'Dune': FrNoun('Dune', _f),
+  'Lizard': FrNoun('Lézard', _m),
+  'Star Map': FrNoun('Carte du ciel', _f),
+  // Jungle
+  'Parrot': FrNoun('Perroquet', _m),
+  'Vine': FrNoun('Liane', _f),
+  'Toucan': FrNoun('Toucan', _m),
+  'Idol': FrNoun('Idole', _f),
+  'Monkey': FrNoun('Singe', _m),
+  'Banana': FrNoun('Banane', _f),
+  'Tree Frog': FrNoun('Rainette', _f),
+  'Butterfly': FrNoun('Papillon', _m),
+  'Coconut': FrNoun('Noix de coco', _f),
+  'Explorer': FrNoun('Explorateur', _m),
+  'Treasure Map': FrNoun('Carte au trésor', _f),
+  'Jaguar': FrNoun('Jaguar', _m),
+  // Cairo Bazaar
+  'Spice Jar': FrNoun("Pot d'épices", _m),
+  'Carpet': FrNoun('Tapis', _m),
+  'Scarab': FrNoun('Scarabée', _m),
+  'Papyrus': FrNoun('Papyrus', _m),
+  'Pyramid': FrNoun('Pyramide', _f),
+  'Tea Glass': FrNoun('Verre à thé', _m),
+  'Brass Lamp': FrNoun('Lampe en cuivre', _f),
+  'Felucca': FrNoun('Felouque', _f),
+  'Sphinx': FrNoun('Sphinx', _m),
+  'Mint Tea': FrNoun('Thé à la menthe', _m),
+  'Perfume Bottle': FrNoun('Flacon de parfum', _m),
+  'Backgammon': FrNoun('Backgammon', _m),
+  // Indian Street
+  'Bangle': FrNoun('Bracelet', _m),
+  'Marigold': FrNoun("Œillet d'Inde", _m),
+  'Sari': FrNoun('Sari', _m),
+  'Chai': FrNoun('Chaï', _m),
+  'Sitar': FrNoun('Sitar', _m),
+  'Mango': FrNoun('Mangue', _f),
+  'Samosa': FrNoun('Samosa', _m),
+  'Elephant': FrNoun('Éléphant', _m),
+  'Peacock': FrNoun('Paon', _m),
+  'Tiffin': FrNoun('Boîte à repas', _f),
+  'Garland': FrNoun('Guirlande', _f),
+  'Spice Box': FrNoun('Boîte à épices', _f),
+  // London
+  'Bowler Hat': FrNoun('Chapeau melon', _m),
+  'Double-Decker': FrNoun('Bus à étage', _m),
+  'Crumpet': FrNoun('Crumpet', _m),
+  'Raincoat': FrNoun('Imperméable', _m),
+  'Pocket Watch': FrNoun('Montre à gousset', _f),
+  'Guardsman': FrNoun('Garde royal', _m),
+  'Telephone': FrNoun('Téléphone', _m),
+  'Scone': FrNoun('Scone', _m),
+  'Monocle': FrNoun('Monocle', _m),
+  'Cab': FrNoun('Taxi londonien', _m),
+  'Walking Stick': FrNoun('Canne', _f),
+  'Marmalade': FrNoun('Marmelade', _f),
+  // What is lost at Christmas ("Wreath" is the Flower Market's too).
+  'Present': FrNoun('Cadeau', _m),
+  'Star': FrNoun('Étoile', _f),
+  'Sleigh Bell': FrNoun('Grelot', _m),
+  'Mitten': FrNoun('Moufle', _f),
+  'Candy Cane': FrNoun("Sucre d'orge", _m),
+  'Snow Globe': FrNoun('Boule à neige', _f),
+  'Stocking': FrNoun('Chaussette', _f),
+  // "Petit train" in a sentence; a title has its own adjective ("Le
+  // Petit Train", "Le Train doré").
+  'Toy Train': FrNoun('Train', _m),
+  'Toy Drum': FrNoun('Tambour', _m),
+};
+
+// ---------------------------------------------------------------------
+// The pieces every French sentence is made of
+// ---------------------------------------------------------------------
+
+mixin FrCommon on WordingBase {
+  /// The noun of object [kind] of case [c].
+  FrNoun objectNoun(CaseDef c, int kind) {
+    final key = c.kinds[kind].name;
+    return frObjects[key] ?? FrNoun(key, _m);
+  }
+
+  /// The noun of area [a] of case [c].
+  FrArea areaNoun(CaseDef c, int a) {
+    final key = c.areas[a].name;
+    return placed(frAreas, key, c.setting) ?? FrArea(key, _m);
+  }
+
+  /// "colonne 2, ligne 3": the column first, as in English (APP-GAM-014).
+  /// It stands after "la case" in a sentence and alone on a card.
+  @override
+  String squareName(int col, int row) => 'colonne ${col + 1}, ligne ${row + 1}';
+
+  /// The grid [g] of case [c]: "Étage".
+  String gridName(CaseDef c, int g) => name(NameKind.grid, c.grids[g].label);
+
+  /// What the case is about, as a noun: "portefeuille", "pelote de laine".
+  FrFind findEntry(Find find) =>
+      frLost[find.key] ??
+      frFinds[find.key] ??
+      FrFind(FrNoun(find.name, _m), 'perdu', 'a trouvé');
+
+  /// True when the story is the cats' own (not a Christmas case).
+  bool cats(CaseDef c, Mode mode) => mode == Mode.cat && c.lost == null;
+
+  /// Who the rule against touching speaks of: "Personne", and "Aucun"
+  /// in the cats' story ([first] at the start of a sentence). The rule
+  /// binds the mouse too, so it names no cat (2026-12-01; until then
+  /// "Aucun chat").
+  String nobodyNear(CaseDef c, Mode mode, {bool first = true}) {
+    final who = cats(c, mode) ? 'aucun' : 'personne';
+    return first ? capital(who) : who;
+  }
+
+  /// True when person [p] is a thing in the silent place.
+  bool isThing(CaseDef c, int p, Mode mode) =>
+      p == c.victim && !findOf(c, mode).named;
+
+  /// True when the piece is spoken of in the feminine: a woman, a female
+  /// cat, or a thing whose noun is feminine.
+  bool pieceFem(CaseDef c, int p, Mode mode) => isThing(c, p, mode)
+      ? findEntry(findOf(c, mode)).noun.fem
+      : c.people[p].gender == Gender.female;
+
+  /// "**Ben**", or "le **portefeuille**" for a silent piece that is a
+  /// thing. [first] at the start of a sentence: "Le **portefeuille**".
+  String piece(CaseDef c, int p, Mode mode, {bool first = false}) {
+    if (!isThing(c, p, mode)) return '**${personName(c.people[p])}**';
+    final noun = findEntry(findOf(c, mode)).noun;
+    final le = first ? capital(noun.le) : noun.le;
+    return '$le**${noun.word}**';
+  }
+
+  /// "de **Ben**", "d'**Anna**", "du **portefeuille**".
+  String pieceDe(CaseDef c, int p, Mode mode) {
+    if (!isThing(c, p, mode)) {
+      final who = personName(c.people[p]);
+      return '${frDe(who)}**$who**';
+    }
+    final noun = findEntry(findOf(c, mode)).noun;
+    return '${noun.du}**${noun.word}**';
+  }
+
+  /// The lost thing a Christmas case puts in the silent place has a name
+  /// in the list of people ("Star"): it is said in French ("Étoile").
+  /// Everybody else keeps their name, and so their letter.
+  @override
+  String personName(Person person) {
+    if (person.isVictim && person.id == lostId) {
+      final key = person.name.toLowerCase().replaceAll(' ', '_');
+      final found = frLost[key];
+      if (found != null) return frTypo(capital(found.noun.word));
+    }
+    return person.name;
+  }
+}
+
+/// The names, from the tables.
+mixin FrNames on WordingBase, FrCommon {
+  @override
+  bool knows(NameKind kind, String key) => switch (kind) {
+    NameKind.object => frObjects.containsKey(key),
+    NameKind.area => frAreas.containsKey(key),
+    NameKind.place => frPlaces.containsKey(key),
+    NameKind.grid => frGrids.containsKey(key),
+    NameKind.trait => frTraits.containsKey(key),
+    NameKind.find => frFinds.containsKey(key),
+    NameKind.lost => frLost.containsKey(key),
+    NameKind.opening => frOpenings.containsKey(key),
+    NameKind.titleNoun => frTitleNouns.containsKey(key),
+    NameKind.titleAdjective => frTitleAdjectives.containsKey(key),
+  };
+
+  @override
+  String name(NameKind kind, String key, {String? place}) =>
+      frTypo(switch (kind) {
+        NameKind.object => frObjects[key]?.word ?? key,
+        NameKind.area => placed(frAreas, key, place)?.word ?? key,
+        NameKind.place => frPlaces[key] ?? capital(key),
+        NameKind.grid => frGrids[key] ?? key,
+        NameKind.trait => frTraits[key]?.word ?? key,
+        NameKind.find => frFinds[key]?.noun.word ?? key,
+        NameKind.lost => frLost[key]?.noun.word ?? key,
+        NameKind.opening => frOpenings[key]?.word ?? key,
+        NameKind.titleNoun => frTitleNouns[key]?.word ?? key,
+        NameKind.titleAdjective => frTitleAdjectives[key]?.m ?? key,
+      });
+
+  @override
+  Map<String, String> forms(NameKind kind, String key, {String? place}) {
+    final out = _forms(kind, key, place);
+    return <String, String>{
+      for (final e in out.entries) e.key: frTypo(e.value),
+    };
+  }
+
+  Map<String, String> _forms(NameKind kind, String key, String? place) {
+    switch (kind) {
+      case NameKind.object:
+      case NameKind.opening:
+        final n = (kind == NameKind.object ? frObjects : frOpenings)[key];
+        if (n == null) return <String, String>{'nom': key};
+        return <String, String>{
+          'un': n.aWord,
+          'le': n.theWord,
+          'à côté de': n.plural
+              ? 'à côté de ${n.word}'
+              : 'à côté ${frDe(n.un)}${n.aWord}',
+          'pas de': 'pas ${n.de}${n.word}',
+        };
+      case NameKind.area:
+        final a = placed(frAreas, key, place);
+        if (a == null) return <String, String>{'nom': key};
+        return <String, String>{
+          'dans': a.inWord,
+          'le': a.theWord,
+          'de': '${a.du}${a.word}',
+          'que dans': '${frQue(a.inWord)}${a.inWord}',
+        };
+      case NameKind.grid:
+        final g = name(kind, key);
+        return <String, String>{
+          'sur': 'sur la grille $g',
+          'de': 'de la grille $g',
+        };
+      case NameKind.trait:
+        final t = frTraits[key];
+        if (t == null) return <String, String>{'nom': key};
+        return <String, String>{
+          'avec': 'avec ${t.aWord}',
+          'sans': 'sans ${t.word}',
+        };
+      case NameKind.find:
+      case NameKind.lost:
+        final f = (kind == NameKind.find ? frFinds : frLost)[key];
+        if (f == null) return <String, String>{'nom': key};
+        final n = f.noun;
+        return <String, String>{
+          'le': n.theWord,
+          'du': '${n.du}${n.word}',
+          'carte': capital(n.word),
+          if (f.what.isNotEmpty) 'ce qui est arrivé': '${n.theWord} ${f.what}',
+          if (f.did.isNotEmpty)
+            "ce qu'a fait le coupable": '${f.did} ${n.theWord}',
+          'pronom': n.fem ? 'la' : 'le',
+        };
+      case NameKind.place:
+        return <String, String>{'nom': name(kind, key)};
+      case NameKind.titleNoun:
+        final n = frTitleNouns[key];
+        if (n == null) return <String, String>{'nom': key};
+        return <String, String>{
+          'adjectif après': titleFrom('Curious', key),
+          'adjectif avant': titleFrom('Old', key),
+        };
+      case NameKind.titleAdjective:
+        final a = frTitleAdjectives[key];
+        if (a == null) return <String, String>{'nom': key};
+        return <String, String>{
+          'masculin': titleFrom(key, 'Armchair'),
+          'féminin': titleFrom(key, 'Key'),
+          'devant une voyelle': titleFrom(key, 'Scarecrow'),
+        };
+    }
+  }
+
+  /// "Le Fauteuil curieux", "La Dernière Clé", "Le Vieil Épouvantail",
+  /// "L'Étoile perdue", "Les Menottes cassées". The article and the first
+  /// noun take a capital, and so does an adjective that stands before the
+  /// noun, as French titles are written.
+  @override
+  String titleFrom(String adjective, String noun) {
+    final n = frTitleNouns[noun];
+    final a = frTitleAdjectives[adjective];
+    if (n == null || a == null) return 'The $adjective $noun';
+    final String rest;
+    if (a.before) {
+      final adj = a.agree(n, vowel: n.elides);
+      rest =
+          '${adj.split(' ').map(capital).join(' ')} '
+          '${n.word}';
+    } else {
+      rest = '${n.word} ${a.agree(n)}';
+    }
+    final first = a.before ? a.agree(n, vowel: n.elides) : n.word;
+    final elides = frElides(first, aspirated: !a.before && n.h);
+    final article = n.plural
+        ? 'Les '
+        : elides
+        ? "L'"
+        : n.fem
+        ? 'La '
+        : 'Le ';
+    return frTypo('$article$rest');
+  }
+}

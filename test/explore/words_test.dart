@@ -6,17 +6,83 @@
 //
 // Rules explored here:
 //   W1  Every sentence names what its clue names: the area, the object,
-//       the row number, the column letter, the other person.
+//       the row number, the column number, the other person.
 //   W2  Direction words match the numbers: above/below, left/right, and
 //       how many rows or columns.
 //   W3  A sentence says "not" or "no" exactly when its clue is a denial.
 //   W4  "He" and "his" for a man, "She" and "her" for a woman.
 //   W5  Counts are the clue's counts, and "more in A than in B" keeps
 //       its order.
+//   W6  Each story counts its own folk (owner, 2026-12-01): people, men
+//       and women for the detective; with the cats and the mouse no noun
+//       where anyone is counted (the mouse is counted and is no cat), and
+//       males and females; at Christmas friends, boys and girls, and the
+//       lost thing named wherever anyone is counted.
 import 'package:flutter_test/flutter_test.dart';
+import 'package:ruby/data/cases.dart';
+import 'package:ruby/engine/tier.dart';
 import 'package:ruby/engine/wording.dart';
 
 import '../support/explore.dart';
+
+/// The words a story counts by, kept by the witness itself (W6).
+class Story {
+  const Story(
+    this.name, {
+    required this.one,
+    required this.ones,
+    required this.man,
+    required this.men,
+    required this.woman,
+    required this.women,
+    this.thing = false,
+  });
+
+  final String name;
+
+  /// "person", "friend"; null when anyone counted has no noun (the cats
+  /// with the mouse).
+  final String? one;
+  final String? ones;
+  final String man;
+  final String men;
+  final String woman;
+  final String women;
+
+  /// True when the silent piece is a lost thing that a statement names
+  /// where it is counted ("Counting the star, ...").
+  final bool thing;
+
+  static const Story detective = Story(
+    'detective',
+    one: 'person',
+    ones: 'people',
+    man: 'man',
+    men: 'men',
+    woman: 'woman',
+    women: 'women',
+  );
+  static const Story cats = Story(
+    'cats, the mouse',
+    one: null,
+    ones: null,
+    man: 'male',
+    men: 'males',
+    woman: 'female',
+    women: 'females',
+  );
+  static const Story christmas = Story(
+    'Christmas',
+    one: 'friend',
+    ones: 'friends',
+    man: 'boy',
+    men: 'boys',
+    woman: 'girl',
+    women: 'girls',
+    thing: true,
+  );
+  static const List<Story> all = <Story>[detective, cats, christmas];
+}
 
 /// What the case text says the codes stand for, read without the engine.
 class Names {
@@ -27,15 +93,26 @@ class Names {
         case 'area':
           area[t[1]] = t.sublist(2).join(' ');
         case 'kind':
-          kind[t[1]] = t.sublist(3).join(' ');
+          // The decorated tree is `fir tree` in the text and is read as
+          // "Christmas tree" (owner, 2026-12-01); the witness keeps its
+          // own copy of that one name.
+          final name = t.sublist(3).join(' ');
+          kind[t[1]] = name == 'fir tree' ? 'Christmas tree' : name;
         case 'grid':
           grids.add(t[1].replaceAll('_', ' '));
         case 'person' || 'victim':
           person[t[1]] = t[2].replaceAll('_', ' ');
           male[t[1]] = t[3] == 'm';
+        case 'lost':
+          // The witness's own names of what is lost.
+          lost = switch (t[1]) {
+            'bell' => 'sleigh bell',
+            _ => t[1].replaceAll('_', ' '),
+          };
       }
     }
   }
+  String? lost;
   final Map<String, String> area = <String, String>{};
   final Map<String, String> kind = <String, String>{};
   final Map<String, String> person = <String, String>{};
@@ -43,14 +120,20 @@ class Names {
   final List<String> grids = <String>[];
 }
 
-String _an(String noun) => 'aeiou'.contains(noun[0]) ? 'an $noun' : 'a $noun';
+/// "a chair", "an armchair"; and for the one object whose name is a
+/// plural, "some reeds", or "any reeds" after "not" (2026-12-01). The
+/// witness keeps its own list of such names.
+String _an(String noun, {bool denied = false}) {
+  if (noun == 'reeds') return '${denied ? 'any' : 'some'} $noun';
+  return 'aeiou'.contains(noun[0]) ? 'an $noun' : 'a $noun';
+}
 
 /// The phrases a sentence must contain for the test [t], and whether the
 /// test is a denial.
-(List<String>, bool) testWords(Names n, List<String> t) {
+(List<String>, bool) testWords(Names n, List<String> t, {bool denied = false}) {
   if (t[0] == 'not') {
-    final (words, denied) = testWords(n, t.sublist(1));
-    return (words, !denied);
+    final (words, inner) = testWords(n, t.sublist(1), denied: !denied);
+    return (words, !inner);
   }
   switch (t[0]) {
     case 'in':
@@ -71,16 +154,13 @@ String _an(String noun) => 'aeiou'.contains(noun[0]) ? 'an $noun' : 'a $noun';
           false,
         );
       }
-      return (<String>['beside ${_an(n.kind[t[1]]!)}'], false);
+      return (<String>['beside ${_an(n.kind[t[1]]!, denied: denied)}'], false);
     case 'front':
       return (<String>['in front of a ${t[1]}'], false);
     case 'row':
       return (<String>['in row ${t[1]}'], false);
     case 'col':
-      return (
-        <String>['in column ${String.fromCharCode(64 + int.parse(t[1]))}'],
-        false,
-      );
+      return (<String>['in column ${t[1]}'], false);
     case 'grid':
       return (<String>['on the ${t[1].replaceAll('_', ' ')} grid'], false);
     case 'border':
@@ -90,7 +170,7 @@ String _an(String noun) => 'aeiou'.contains(noun[0]) ? 'an $noun' : 'a $noun';
     case 'areacorner':
       return (<String>['in a corner of', 'area'], false);
     case 'sees':
-      return (<String>['see ${_an(n.kind[t[1]]!)}'], false);
+      return (<String>['see ${_an(n.kind[t[1]]!, denied: denied)}'], false);
     case 'line':
       final line = t[1] == 'row' ? ' row' : ' column';
       return (<String>[n.kind[t[2]]!, line], false);
@@ -101,10 +181,44 @@ String _an(String noun) => 'aeiou'.contains(noun[0]) ? 'an $noun' : 'a $noun';
 bool denies(String sentence) => RegExp(r'\b(not|no)\b').hasMatch(sentence);
 
 /// Checks one sentence against its notation; returns what is wrong.
-List<String> faults(Names n, String notation, String sentence) {
+List<String> faults(
+  Names n,
+  String notation,
+  String said, [
+  Story story = Story.detective,
+]) {
   final out = <String>[];
+  // "the star": what is lost, named where anyone is counted (W6).
+  final thing = story.thing && n.lost != null ? 'the ${n.lost}' : null;
+  // What a statement adds of the lost thing ("; the star was not there",
+  // ", and the star too,") is a clause of its own: the rest is read as
+  // for the detective (finds_test.dart reads the clause).
+  final sentence = thing == null
+      ? said
+      : said
+            .replaceAll(RegExp('; $thing [^.]*'), '')
+            .replaceAll(', and $thing too,', '');
   void must(String phrase) {
     if (!sentence.contains(phrase)) out.add('lacks "$phrase"');
+  }
+
+  // W6: nobody is called by the words of another story.
+  for (final other in Story.all) {
+    if (other.name == story.name) continue;
+    for (final word in <String?>[
+      other.one,
+      other.ones,
+      other.man,
+      other.men,
+      other.woman,
+      other.women,
+    ]) {
+      if (word == null || word == story.one || word == story.ones) continue;
+      if (RegExp('\\b$word\\b').hasMatch(sentence)) out.add('says "$word"');
+    }
+  }
+  if (story.one == null && RegExp(r'\bcats?\b').hasMatch(sentence)) {
+    out.add('calls those counted cats');
   }
 
   void mustNot(String word) {
@@ -128,17 +242,28 @@ List<String> faults(Names n, String notation, String sentence) {
     switch (t[1]) {
       case 'count':
         final count = int.parse(t[2]);
-        must('Exactly $count ${count == 1 ? 'person' : 'people'}');
+        if (thing != null) {
+          must('Counting $thing, exactly $count ');
+        } else if (story.one == null) {
+          must('Exactly $count ${count == 1 ? 'was' : 'were'} ');
+        } else {
+          must('Exactly $count ${count == 1 ? story.one : story.ones}');
+        }
         test(t.sublist(3));
       case 'more':
         // The order is the meaning.
+        final rest = 'in the ${n.area[t[2]]} than in the ${n.area[t[3]]}';
         must(
-          'More people were in the ${n.area[t[2]]} than in the ${n.area[t[3]]}',
+          thing != null
+              ? 'Counting $thing, more were $rest'
+              : story.ones == null
+              ? 'More were $rest'
+              : 'More ${story.ones} were $rest',
         );
       case 'group':
         must(switch (t[2]) {
-          'm' => 'Every man',
-          'f' => 'Every woman',
+          'm' => 'Every ${story.man}',
+          'f' => 'Every ${story.woman}',
           'any' => 'Everyone',
           _ => t[2].startsWith('!') ? 'Everyone without' : 'Everyone with',
         });
@@ -152,9 +277,15 @@ List<String> faults(Names n, String notation, String sentence) {
   final he = n.male[t[0]]!;
   switch (t[1]) {
     case 'allothers':
-      must('Everyone except ${he ? 'him' : 'her'} ');
+      must('Everyone except ${he ? 'him' : 'her'}');
     default:
-      if (!sentence.startsWith(he ? 'He ' : 'She ')) {
+      // "Counting the star, He had ..." (sic: that capital is on the
+      // owner's list of English copy, TODO).
+      final lead = thing == null ? '' : 'Counting $thing, ';
+      final start = lead.isNotEmpty && sentence.startsWith(lead)
+          ? sentence.substring(lead.length)
+          : sentence;
+      if (!start.startsWith(he ? 'He ' : 'She ')) {
         out.add('starts with the wrong pronoun');
       }
   }
@@ -166,7 +297,7 @@ List<String> faults(Names n, String notation, String sentence) {
     case 'is':
       test(t.sublist(2));
     case 'only':
-      must('the only person who');
+      must('the only ${story.one ?? 'one'} who');
       test(t.sublist(2));
     case 'allothers':
       test(t.sublist(2));
@@ -248,13 +379,23 @@ List<String> faults(Names n, String notation, String sentence) {
       }
     case 'others':
       final count = int.parse(t[3]);
-      must(count == 0 ? 'had no other' : 'had exactly $count other');
       final one = count <= 1;
-      must(switch (t[2]) {
-        'm' => one ? 'man' : 'men',
-        'f' => one ? 'woman' : 'women',
-        _ => one ? 'person' : 'people',
-      });
+      final gendered = t[2] == 'm' || t[2] == 'f';
+      // Anyone, when the mouse or the lost thing may be among them, has
+      // no noun: "had exactly 2 others", "had nobody else".
+      final bare =
+          !gendered && (story.one == null || (thing != null && t[2] == 'any'));
+      if (bare) {
+        must(count == 0 ? 'had nobody else' : 'had exactly $count other');
+        if (thing != null && count > 0) must('Counting $thing, ');
+      } else {
+        must(count == 0 ? 'had no other' : 'had exactly $count other');
+        must(switch (t[2]) {
+          'm' => one ? story.man : story.men,
+          'f' => one ? story.woman : story.women,
+          _ => one ? story.one! : story.ones!,
+        });
+      }
       if (t[2].startsWith('!')) {
         must('without');
         must(t[2].substring(1));
@@ -269,58 +410,34 @@ List<String> faults(Names n, String notation, String sentence) {
   return out;
 }
 
+/// The witness reads the sentences of the classic telling, of the cats
+/// about the mouse, and of Christmas about what is lost; what a thing
+/// adds to the everyday sentences is checked in
+/// test/engine/finds_test.dart.
+final Find classic = detectiveFinds.first;
+final Find mouse = catFinds.first;
+
 void main() {
-  test('GEN-041 W1 to W5 every shipped sentence says what its clue means', () {
-    final kinds = <String>{};
-    var read = 0;
-    for (final s in shipped()) {
-      final names = Names(s.text);
-      final clues = <(String, String)>[
-        for (var i = 0; i < s.c.clues.length; i++)
-          (s.oracle.clueLines[i], describeClue(s.c, s.c.clues[i])),
-        for (var i = 0; i < s.c.extras.length; i++)
-          (s.oracle.extraLines[i], describeClue(s.c, s.c.extras[i])),
-      ];
-      for (final (notation, sentence) in clues) {
-        final plain = sentence.replaceAll('**', '');
-        // The two-grid tail "of her grid" is checked on its own below.
-        expect(
-          faults(names, notation, plain),
-          isEmpty,
-          reason: '$s: "$notation" reads "$plain"',
-        );
-        // One sentence, ending in a full stop, with balanced bold marks.
-        expect(plain, endsWith('.'), reason: '$s');
-        expect('**'.allMatches(sentence).length.isEven, isTrue, reason: '$s');
-        final t = notation.split(' ');
-        kinds.add(t[0] == '*' ? '* ${t[1]}' : t[1]);
-        read++;
-      }
-    }
-    expect(read, greaterThan(4000));
-    // Every family the generator draws was read.
-    expect(
-      kinds,
-      containsAll(<String>[
-        'is',
-        'dir',
-        'offset',
-        'diag',
-        'dist',
-        'with',
-        'notwith',
-        'alone',
-        'alonewith',
-        'others',
-        'only',
-        'samegrid',
-        'samepos',
-        '* count',
-        '* more',
-        '* group',
-      ]),
-    );
-  });
+  for (final (Story story, Mode mode, Find? about) in <(Story, Mode, Find?)>[
+    (Story.detective, Mode.detective, classic),
+    (Story.cats, Mode.cat, mouse),
+    (Story.christmas, Mode.christmas, null),
+  ]) {
+    test('GEN-041 W1 to W6 every shipped sentence says what its clue means '
+        '(${story.name})', () {
+      _readAll(
+        story == Story.christmas
+            ? <Shipped>[
+                for (final text in christmasPackCases) Shipped(Tier.hard, text),
+              ]
+            : shipped(),
+        story,
+        mode,
+        about,
+        everyday: story != Story.christmas,
+      );
+    });
+  }
 
   test('GEN-041 W1 on two grids a row or column says "of her grid"', () {
     var seen = 0;
@@ -337,6 +454,70 @@ void main() {
     expect(seen, greaterThan(0));
   });
 
+  _checkerTest();
+}
+
+/// Reads every statement of [cases] told in [mode] (about [about]) with
+/// the words of [story].
+void _readAll(
+  List<Shipped> cases,
+  Story story,
+  Mode mode,
+  Find? about, {
+  required bool everyday,
+}) {
+  final kinds = <String>{};
+  var read = 0;
+  for (final s in cases) {
+    final names = Names(s.text);
+    final clues = <(String, String)>[
+      for (var i = 0; i < s.c.clues.length; i++)
+        (s.oracle.clueLines[i], describeClue(s.c, s.c.clues[i], mode, about)),
+      for (var i = 0; i < s.c.extras.length; i++)
+        (s.oracle.extraLines[i], describeClue(s.c, s.c.extras[i], mode, about)),
+    ];
+    for (final (notation, sentence) in clues) {
+      final plain = sentence.replaceAll('**', '');
+      // The two-grid tail "of her grid" is checked on its own below.
+      expect(
+        faults(names, notation, plain, story),
+        isEmpty,
+        reason: '$s: "$notation" reads "$plain"',
+      );
+      // One sentence, ending in a full stop, with balanced bold marks.
+      expect(plain, endsWith('.'), reason: '$s');
+      expect('**'.allMatches(sentence).length.isEven, isTrue, reason: '$s');
+      final t = notation.split(' ');
+      kinds.add(t[0] == '*' ? '* ${t[1]}' : t[1]);
+      read++;
+    }
+  }
+  expect(read, greaterThan(everyday ? 4000 : 1000));
+  // Every family the generator draws was read (at Christmas, those that
+  // need no second grid).
+  expect(
+    kinds,
+    containsAll(<String>[
+      if (everyday) ...<String>['samegrid', 'samepos'],
+      'is',
+      'dir',
+      'offset',
+      'diag',
+      'dist',
+      'with',
+      'notwith',
+      'alone',
+      'alonewith',
+      'others',
+      'only',
+      '* count',
+      '* more',
+      '* group',
+    ]),
+  );
+}
+
+void _checkerTest() {
   test('GEN-041 the checker itself notices a wrong sentence', () {
     // A guard on the test: each of these must be reported.
     final n = Names('''
@@ -374,8 +555,9 @@ victim V Vera f
     wrong('A is not in K', 'She was in the Kitchen.');
     wrong('A is in K', 'He was in the Kitchen.');
     wrong('B is in K', 'She was in the Kitchen.');
-    right('A is col 3', 'She was in column C.');
-    wrong('A is col 3', 'She was in column B.');
+    right('A is col 3', 'She was in column 3.');
+    wrong('A is col 3', 'She was in column 2.');
+    wrong('A is col 3', 'She was in column C.');
     wrong('A is row 3', 'She was in row 2.');
     wrong('A is on c', 'She was beside a chair.');
     wrong('A is beside t', 'She was beside a chair.');
@@ -393,5 +575,54 @@ victim V Vera f
       'She was exactly 2 steps from Ben (rows plus columns).',
     );
     wrong('A alone', 'She was alone with Ben in her area.');
+    // W6: each story's own folk.
+    void story(Story s, String notation, String sentence, {bool ok = true}) {
+      // The lost star is read only by the Christmas story.
+      final found = faults(_withStar(n), notation, sentence, s);
+      expect(found.isEmpty, ok, reason: '${s.name}: "$sentence" $found');
+    }
+
+    story(Story.cats, 'A others m 0', 'She had no other male in her area.');
+    story(
+      Story.cats,
+      'A others m 0',
+      'She had no other man in her area.',
+      ok: false,
+    );
+    story(Story.cats, '* count 2 on c', 'Exactly 2 were on a chair.');
+    story(
+      Story.cats,
+      '* count 2 on c',
+      'Exactly 2 cats were on a chair.',
+      ok: false,
+    );
+    story(Story.cats, '* group f on c', 'Every female was on a chair.');
+    story(Story.christmas, '* group m on c', 'Every boy was on a chair.');
+    story(
+      Story.christmas,
+      '* group m on c',
+      'Every man was on a chair.',
+      ok: false,
+    );
+    story(
+      Story.christmas,
+      '* count 2 on c',
+      'Counting the star, exactly 2 were on a chair.',
+    );
+    story(
+      Story.christmas,
+      'A only on c',
+      'She was the only friend who was on a chair; the star was not on a '
+          'chair.',
+    );
+    story(
+      Story.christmas,
+      'A only on c',
+      'She was the only person who was on a chair.',
+      ok: false,
+    );
   });
 }
+
+/// The checker's little case, losing a star at Christmas.
+Names _withStar(Names n) => n..lost = 'star';

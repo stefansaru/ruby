@@ -1,0 +1,58 @@
+Create ONE pixel-art sheet of eight drawings of LARGE OBJECTS (LOG PILE and PICNIC BLANKET), each covering several squares of the map, for the game described below.
+
+ABOUT THE GAME
+
+These sprites are for "Detective Sudoku", a cosy murder-mystery logic puzzle for phones. The screen shows a small map seen from above: a grid of square cells divided into named areas (Kitchen, Garden, Pond...) by thick walls. Objects stand on some cells. The player reads short clues ("She was beside a table", "He was on a chair") and places one suspect token per row and column until only one square is left for the victim; whoever shared the victim's area is the murderer. The mood is a board game on a rainy afternoon: warm, tidy, friendly. Nothing is shown of the crime itself.
+
+In the game one cell is drawn 30-56 pixels wide, so everything must read instantly at that size, and the player must be able to tell at a glance WHICH object is on a cell, because the clues name objects.
+
+ART STYLE
+
+- Crisp, low-resolution retro RPG pixel art, like a classic 16-bit game.
+- Crisp square pixels, a dark 1-2 pixel outline, a limited warm palette, subtle pixel shading only.
+- No anti-aliasing, no blur, no gradients, no painterly rendering, no smooth vector edges, no 3D, no photorealism.
+- Hand-made look: simple shapes, a few well-chosen details, the same outline weight and the same light direction (from the top left) on every drawing.
+- Cosy and family-friendly: no blood, no weapons, no bodies, nothing frightening.
+
+WHAT THESE ARE FOR
+
+Most objects of the game fill one map cell. These are bigger: each covers TWO or THREE neighbouring cells. The game treats every cell of an object separately, so an object must be spread EVENLY over its cells: cut into squares, every square holds an equal part of it, no square is nearly empty, and each part still reads as part of that object when seen alone.
+
+HORIZONTAL AND VERTICAL ARE TWO DRAWINGS. An object can lie left to right in a room or run top to bottom. The game does NOT rotate pictures, so each direction is its own drawing. The VERTICAL drawing is the SAME object as the horizontal one, turned a quarter turn in the room and drawn again from the same camera, with the light still coming from the top left. It is NOT the horizontal picture rotated: anything seen from the front keeps a front face towards the bottom of the cell, and things lying on it stay upright.
+
+TWO VARIANTS. Each object is drawn in two variants, so that two rooms do not look the same. Both variants are the SAME KIND of thing, the same size and the same shape: the player must read the same word for both. They differ in colour and in one or two details, as listed.
+
+Attach `objects_wide` and `objects_long`, the sheets already in the game, as references. The objects on this sheet are NEW, but they belong beside those: the same chunky pixels, the same dark outline, the same flat shading, the same light, the same level of detail.
+
+THE VIEW. Each object says how it is seen. FROM STRAIGHT ABOVE is a flat plan view, with no front and no side face. FROM THE FRONT AND ABOVE is the view of the game's furniture: mostly the top, and below it a low front face. Keep to the view given for the object in all its drawings. No cast shadow under anything.
+
+THE OBJECTS
+
+- LOG PILE - THREE squares in a line. A LOG PILE seen from the front and above: a long neat stack of cut firewood, the round ends of the logs showing, tall and solid. IT BLOCKS ITS SQUARES, nobody can be on it: draw it DARKER, solid and heavy, its whole top taken up, so that there is plainly no room to stand. Variant 1: brown bark with pale ends. Variant 2: birch logs with cream-white bark and a little moss.
+- PICNIC BLANKET - TWO squares in a line. A PICNIC BLANKET spread flat, seen from straight above: checked cloth, plain and empty except for one small basket in a corner. A PERSON CAN BE ON IT: draw it LIGHT, WARM, low and rounded, and give EACH of its squares a plain, flat, empty place in its middle, big enough to carry a round token. Variant 1: red-and-cream check. Variant 2: blue-and-cream check.
+
+WHAT TO DRAW - 8 CELLS, LEFT TO RIGHT, ROW BY ROW
+
+Row 1: 1. LOG PILE, VARIANT 1 (brown bark with pale ends), HORIZONTAL: lying left to right over three squares, a wide drawing THREE TIMES as wide as it is tall, filling the width of the cell; 2. LOG PILE, VARIANT 1 (brown bark with pale ends), VERTICAL: running top to bottom over three squares, a tall drawing THREE TIMES as tall as it is wide, filling the height of the cell; 3. LOG PILE, VARIANT 2 (birch logs with cream-white bark and a little moss), HORIZONTAL: lying left to right over three squares, a wide drawing THREE TIMES as wide as it is tall, filling the width of the cell; 4. LOG PILE, VARIANT 2 (birch logs with cream-white bark and a little moss), VERTICAL: running top to bottom over three squares, a tall drawing THREE TIMES as tall as it is wide, filling the height of the cell.
+Row 2: 5. PICNIC BLANKET, VARIANT 1 (red-and-cream check), HORIZONTAL: lying left to right over two squares, a wide drawing TWICE as wide as it is tall, filling the width of the cell; 6. PICNIC BLANKET, VARIANT 1 (red-and-cream check), VERTICAL: running top to bottom over two squares, a tall drawing TWICE as tall as it is wide, filling the height of the cell; 7. PICNIC BLANKET, VARIANT 2 (blue-and-cream check), HORIZONTAL: lying left to right over two squares, a wide drawing TWICE as wide as it is tall, filling the width of the cell; 8. PICNIC BLANKET, VARIANT 2 (blue-and-cream check), VERTICAL: running top to bottom over two squares, a tall drawing TWICE as tall as it is wide, filling the height of the cell.
+
+SHEET LAYOUT - ONE IMAGE, 4 COLUMNS x 2 ROWS
+
+- ONE image divided into EXACTLY 4 columns x 2 rows = 8 equal SQUARE cells, each cell 192 x 192 pixels, so the whole image is 768 x 384.
+- Draw the cell borders as THIN 1-PIXEL SOLID BLACK LINES (#000000) between all cells and around the outside edge, so every cell is a closed box.
+- The background inside every cell is plain solid WHITE (#FFFFFF). It is cut away afterwards, so draw NO floor, NO grass, NO shadow and NO scenery behind anything.
+- NO PURE WHITE INSIDE A DRAWING: white is cut away by colour. Use cream, pale grey or pale blue instead, and give every drawing a dark 1-2 pixel outline all the way round.
+- No text, labels, numbers or arrows anywhere on the image.
+- The cells are exact SQUARES of one size, and each holds ONE drawing, centred. NOTHING touches a grid line.
+- A HORIZONTAL drawing is a wide strip across the middle of its square cell, reaching almost from the left side to the right side; the cell stays white above and below it. A VERTICAL drawing is a tall strip down the middle of its cell, reaching almost from top to bottom; the cell stays white to its left and right.
+- An object of two squares is exactly TWICE as long as it is thick, one of three squares exactly THREE TIMES. Cut into squares, every square holds an equal part of it.
+- All drawings on the sheet are at ONE scale: a square of an object is the same size in every cell.
+
+FINAL CHECK
+
+- 4 x 2 square cells, thin black grid, white background, no pure white inside a drawing.
+- Horizontal drawings are wide strips, vertical drawings tall strips, of the right length for two or three squares.
+- A vertical drawing is the object turned and drawn again, not the horizontal picture rotated.
+- Variant 2 is the same kind of object as variant 1 in other colours.
+- What a person can be on is light and has a free flat place on every square; what blocks is darker and full.
+- No text, labels, numbers or arrows.

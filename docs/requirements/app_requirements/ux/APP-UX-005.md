@@ -1,7 +1,7 @@
 # APP-UX-005 — A Line of Story
 
 **Tags:** UX, Tone, Content
-**Status:** ❌ Pending (written 2026-11-24)
+**Status:** ⚠️ Partial (written 2026-11-24; titles and the solved line built 2026-11-25; no opening lines)
 **NORM Sources:** (derived; no normative register exists yet)
 
 ## Requirement
@@ -11,12 +11,12 @@ A case opens with a title and one or two lines that set the scene, and ends with
 A fan of the market leader asks for case intros. A sentence is enough to make a grid a whodunit.
 
 ## Acceptance Criteria
-- [ ] Every case has a title
+- [x] Every case has a title (`CaseDef.title`, said by `Wording.caseTitle`; GEN-033)
 - [ ] Intro and ending text come from templates and the case's own data
 - [ ] No text describes violence
 
 ## Implementation
-Nothing built yet.
+Every case has a title from its setting (GEN-033), said through the wording. The solved card says who found the victim (or the mouse, or the lost thing) and where (`describeSolved` in `lib/engine/wording.dart`, shown by `lib/screens/case_screen.dart`). There are no opening lines that set the scene. Status corrected by the architecture audit of 2026-12-01.
 
 ## Related Tests
 None yet.

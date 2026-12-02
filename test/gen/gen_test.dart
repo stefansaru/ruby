@@ -1,11 +1,13 @@
 import 'dart:math';
 
 import 'package:flutter_test/flutter_test.dart';
+import 'package:ruby/data/christmas.dart';
 import 'package:ruby/data/settings.dart';
 import 'package:ruby/engine/case_text.dart';
 import 'package:ruby/engine/clue.dart';
 import 'package:ruby/engine/exact_solver.dart';
 import 'package:ruby/engine/model.dart';
+import 'package:ruby/engine/objects.dart';
 import 'package:ruby/engine/openings.dart';
 import 'package:ruby/engine/wording.dart';
 import 'package:ruby/gen/gen_campaign.dart';
@@ -25,7 +27,9 @@ GenConfig config({
   bool traits = false,
   String setting = 'home',
   int attempts = 400,
+  String? lost,
 }) => GenConfig(
+  lost: lost,
   id: 'test-001',
   tier: tier,
   setting: setting,
@@ -61,7 +65,7 @@ void main() {
       expect(() => config(setting: 'moon'), refuses('setting'));
       expect(() => config(grids: <(int, int)>[]), refuses('grids'));
       expect(() => config(grids: <(int, int)>[(2, 5)]), refuses('grids'));
-      expect(() => config(grids: <(int, int)>[(13, 13)]), refuses('grids'));
+      expect(() => config(grids: <(int, int)>[(16, 16)]), refuses('grids'));
       expect(
         () => config(grids: <(int, int)>[(4, 4), (4, 4), (4, 4)]),
         refuses('grids'),
@@ -98,21 +102,712 @@ void main() {
     expect(counts.first, lessThanOrEqualTo(out.draws));
   });
 
-  test('GEN-025 an accepted case mixes clue families', () {
+  test('GEN-025 an accepted case mixes its kinds of statement', () {
     for (final tier in <Tier>[Tier.easy, Tier.normal, Tier.hard]) {
-      final out = generateCase(config(tier: tier, grids: <(int, int)>[(6, 6)]));
-      final families = out.families;
-      expect(families, hasLength(out.result!.clues.length));
-      final kinds = families.toSet();
-      expect(
-        kinds.length,
-        greaterThanOrEqualTo(tier.index >= Tier.normal.index ? 3 : 2),
-      );
-      for (final f in kinds) {
-        final share = families.where((Family x) => x == f).length;
-        expect(share * 10, lessThanOrEqualTo(families.length * 6));
+      for (var seed = 11; seed < 15; seed++) {
+        final out = generateCase(
+          config(tier: tier, grids: <(int, int)>[(6, 6)], seed: seed),
+        );
+        final families = out.families;
+        final clues = out.result!.clues;
+        expect(families, hasLength(clues.length));
+        // The relative families are one kind of statement.
+        final kinds = <Family>{for (final f in families) f.sort};
+        expect(
+          kinds.length,
+          greaterThanOrEqualTo(tier.index >= Tier.normal.index ? 3 : 2),
+        );
+        for (final k in kinds) {
+          final share = families.where((Family x) => x.sort == k).length;
+          expect(share * 10, lessThanOrEqualTo(families.length * 6));
+        }
+        // What the family says of a statement, the statement says itself.
+        for (var i = 0; i < clues.length; i++) {
+          expect(isRelative(clues[i]), families[i].relative);
+        }
+        expect(
+          clues.where(isRelative).length,
+          lessThanOrEqualTo(relativeCap(clues.length)),
+        );
+        // The extra statements of a suspect add one relative at most.
+        final c = out.result!;
+        for (var p = 0; p < c.people.length; p++) {
+          final extra = c.extras.where((Clue x) => x.subject == p);
+          expect(extra.where(isRelative).length, lessThanOrEqualTo(1));
+        }
       }
     }
+  });
+
+  test('GEN-025 a third of the statements, rounded up, may be relative', () {
+    expect(
+      <int>[for (var n = 1; n <= 7; n++) relativeCap(n)],
+      <int>[
+        1, 1, 1, 2, 2, 2, 3, //
+      ],
+    );
+    expect(Family.offset.sort, Family.direction.sort);
+    expect(Family.area.sort, Family.area);
+    // A case told mostly by other people's rows and columns is refused.
+    final c = generateCase(
+      config(tier: Tier.normal, grids: <(int, int)>[(6, 6)]),
+    ).result!;
+    final more = <Clue>[
+      for (final x in listCandidates(c, c.solution!, Tier.normal))
+        if (x.family == Family.direction &&
+            !c.clues.any(
+              (Clue y) => clueNotation(c, y) == clueNotation(c, x.clue),
+            ))
+          x.clue,
+    ];
+    final crowded = c.copyWith(
+      clues: <Clue>[...c.clues, ...more.take(c.clues.length)],
+      extras: const <Clue>[],
+    );
+    expect(
+      checkShipped(writeCase(crowded), Tier.normal),
+      contains('more than a third'),
+    );
+  });
+
+  test('GEN-044 a door joins a building and never opens onto water', () {
+    var doors = 0;
+    // The places that wait for their drawings have no titles yet, so no
+    // scene; the rule itself knows nothing of the place.
+    for (final s in allSettings.where((SettingDef s) => s.titles.isNotEmpty)) {
+      final byName = <String, AreaSpec>{for (final a in s.areas) a.name: a};
+      for (var seed = 0; seed < 12; seed++) {
+        final scene = drawScene(
+          config(setting: s.id, grids: <(int, int)>[(7, 7)], seed: seed),
+          Random(seed),
+        );
+        if (scene == null) continue;
+        expect(misplacedDoor(scene), isNull, reason: '${s.id} seed $seed');
+        for (final o in scene.openings) {
+          if (!o.isDoor) continue;
+          doors++;
+          final a = byName[scene.areas[scene.cells[o.cell].area].name]!;
+          final other = scene.neighbor(o.cell, o.side);
+          final b = byName[scene.areas[scene.cells[other].area].name]!;
+          expect(a.indoor || b.indoor, isTrue, reason: '${a.name} ${b.name}');
+          expect(floorOf(a.name), isNot('water'));
+          expect(floorOf(b.name), isNot('water'));
+        }
+      }
+    }
+    expect(doors, greaterThan(50));
+    final beach = findSetting('beach')!;
+    AreaSpec area(String name) =>
+        beach.areas.firstWhere((AreaSpec a) => a.name == name);
+    expect(doorFits(area('Rocks'), area('Sea')), isFalse);
+    expect(doorFits(area('Cafe'), area('Sea')), isFalse);
+    expect(doorFits(area('Sand'), area('Dunes')), isFalse);
+    expect(doorFits(area('Cafe'), area('Sand')), isTrue);
+    expect(doorFits(area('Sand'), area('Cafe')), isTrue);
+  });
+
+  test('GEN-044 a door between two outdoor areas is refused', () {
+    for (var seed = 0; ; seed++) {
+      final scene = drawScene(
+        config(setting: 'beach', grids: <(int, int)>[(7, 7)], seed: seed),
+        Random(seed),
+      );
+      if (scene == null) continue;
+      final beach = findSetting('beach')!;
+      bool outdoor(int cell) => !beach.areas
+          .firstWhere(
+            (AreaSpec a) => a.name == scene.areas[scene.cells[cell].area].name,
+          )
+          .indoor;
+      for (final cell in scene.cells) {
+        for (final side in Side.values) {
+          final other = scene.neighbor(cell.index, side);
+          if (other < 0 || scene.cells[other].area == cell.area) continue;
+          if (!outdoor(cell.index) || !outdoor(other)) continue;
+          final odd = scene.copyWith(
+            openings: <Opening>[Opening(cell.index, side, isDoor: true)],
+          );
+          expect(misplacedDoor(odd), contains('joins no building'));
+          expect(
+            checkShipped(writeCase(odd), Tier.easy),
+            contains('joins no building'),
+          );
+          return;
+        }
+      }
+    }
+  });
+
+  test('GEN-045 GEN-046 a landmark stands once in an area, and a long or '
+      'cornered object lies whole inside one', () {
+    final shapes = <Shape, int>{};
+    // A name with two shapes: how often it came out in each.
+    final bent = <(String, Shape), int>{};
+    var landmarks = 0;
+    for (final s in allSettings.where((SettingDef s) => s.titles.isNotEmpty)) {
+      for (var seed = 0; seed < 30; seed++) {
+        final scene = drawScene(
+          config(setting: s.id, grids: <(int, int)>[(8, 8)], seed: seed),
+          Random(seed),
+        );
+        if (scene == null) continue;
+        expect(misshapenObject(scene), isNull, reason: '${s.id} seed $seed');
+        final seen = <(int, String)>{};
+        for (final group in objectsOf(scene)) {
+          final first = scene.cells[group.first];
+          final spec = s.kinds.firstWhere(
+            (KindSpec k) => k.name == scene.kinds[first.kind].name,
+          );
+          // The shape it has here: one of the shapes of its name.
+          final shape = group.length == 3
+              ? (inLine(scene, group) ? Shape.three : Shape.ell)
+              : (group.length == 2 ? Shape.two : Shape.one);
+          expect(spec.shapes, contains(shape), reason: spec.name);
+          shapes[shape] = (shapes[shape] ?? 0) + 1;
+          if (spec.also != null) {
+            bent[(spec.name, shape)] = (bent[(spec.name, shape)] ?? 0) + 1;
+          }
+          if (!spec.once) continue;
+          landmarks++;
+          expect(
+            seen.add((first.area, spec.name)),
+            isTrue,
+            reason: 'two of the ${spec.name} in ${s.id} seed $seed',
+          );
+        }
+      }
+    }
+    // Every shape is drawn, and often.
+    for (final shape in Shape.values) {
+      expect(shapes[shape] ?? 0, greaterThan(10), reason: shape.name);
+    }
+    expect(landmarks, greaterThan(50));
+    // One name, one meaning and one set of shapes, wherever it stands
+    // (GEN-046 as amended on 2026-12-01).
+    final shapesOf = <String, String>{};
+    final sitOf = <String, bool>{};
+    for (final s in allSettings) {
+      for (final k in s.kinds) {
+        final mine = k.shapes.map((Shape x) => x.name).join(',');
+        expect(shapesOf.putIfAbsent(k.name, () => mine), mine, reason: k.name);
+        expect(sitOf.putIfAbsent(k.name, () => k.sit), k.sit, reason: k.name);
+        // A second shape is another shape, and of a long object.
+        if (k.also != null) {
+          expect(k.also, isNot(k.shape), reason: k.name);
+          expect(k.wide && k.also != Shape.one, isTrue, reason: k.name);
+        }
+      }
+    }
+    // A fence runs straight or turns a corner, a hedge covers two squares
+    // in a line or three round a corner; nothing else has two shapes.
+    expect(objectShapes('fence'), <Shape>[Shape.three, Shape.ell]);
+    expect(objectShapes('hedge'), <Shape>[Shape.two, Shape.ell]);
+    expect(
+      <String>{
+        for (final s in allSettings)
+          for (final k in s.kinds)
+            if (k.also != null) k.name,
+      },
+      <String>{'fence', 'hedge'},
+    );
+    expect(objectSquareCounts('fence'), <int>[3]);
+    expect(objectSquareCounts('hedge'), <int>[2, 3]);
+    expect(objectSquareCounts('chair'), <int>[1]);
+    expect(objectSquareCounts('bed'), <int>[2]);
+    expect(objectSquares('hedge'), 3);
+    expect(objectSquares('no such thing'), 1);
+    // Both shapes of both are drawn.
+    for (final name in <String>['fence', 'hedge']) {
+      for (final shape in objectShapes(name)) {
+        expect(
+          bent[(name, shape)] ?? 0,
+          greaterThan(5),
+          reason: '$name $shape',
+        );
+      }
+    }
+  });
+
+  test('GEN-046 a fence or a hedge is accepted straight and round a corner, '
+      'and in no other shape', () {
+    String scene(String rows) =>
+        '''
+case x
+title X
+setting home
+area G Garden
+area H Hall
+kind j block fence
+kind h block hedge
+kind r sit rug
+grid Home 4 4
+$rows
+person A Anna f
+victim V Vera f
+clue A is in G
+solution A=1:1:1 V=1:2:4
+''';
+    String? wrong(String garden) => misshapenObject(
+      parseCase(scene('$garden\nH.. H.. H.. H..\nH.. H.. H.. H..')),
+    );
+    expect(wrong('G.. Gj1 Gj1 Gj1\nG.. G.. G.. G..'), isNull);
+    expect(wrong('G.. Gj1 Gj1 G..\nG.. Gj1 G.. G..'), isNull);
+    expect(wrong('G.. Gj1 Gj1 G..\nG.. G.. Gj1 G..'), isNull);
+    expect(
+      wrong('G.. Gj1 Gj1 G..\nG.. G.. G.. G..'),
+      contains('covers 2 squares, not 3'),
+    );
+    expect(wrong('G.. Gh1 Gh1 G..\nG.. G.. G.. G..'), isNull);
+    expect(wrong('G.. Gh1 Gh1 G..\nG.. Gh1 G.. G..'), isNull);
+    // Three in a line is a fence's shape, not a hedge's.
+    expect(wrong('G.. Gh1 Gh1 Gh1\nG.. G.. G.. G..'), contains('wrong shape'));
+    expect(
+      wrong('G.. Gh. G.. G..\nG.. G.. G.. G..'),
+      contains('covers 1 squares, not 2 or 3'),
+    );
+  });
+
+  test('GEN-048 the must kinds of an area are among its kinds, and the rooms '
+      'the owner named ask for their thing', () {
+    Set<String> must(String setting, String area) {
+      final s = findSetting(setting)!;
+      final a = s.areas.firstWhere((AreaSpec a) => a.name == area);
+      return <String>{
+        for (final k in s.kinds)
+          if (a.needs(k)) k.name,
+      };
+    }
+
+    Set<String> kinds(String setting, String area) {
+      final s = findSetting(setting)!;
+      final a = s.areas.firstWhere((AreaSpec a) => a.name == area);
+      return <String>{
+        for (final k in s.kinds)
+          if (a.allows(k)) k.name,
+      };
+    }
+
+    var asking = 0;
+    var areas = 0;
+    for (final s in <SettingDef>[...settings, ...christmasSettings]) {
+      for (final a in s.areas) {
+        areas++;
+        if (a.must.isNotEmpty) asking++;
+        expect(
+          a.must.split('').toSet(),
+          hasLength(a.must.length),
+          reason: '${s.id} ${a.name}: a code twice',
+        );
+        for (final code in a.must.split('')) {
+          expect(a.kinds, contains(code), reason: '${s.id} ${a.name}');
+        }
+      }
+    }
+    // The room audit of 2026-12-01: 66 of the 102 rooms asked for
+    // something; the Bank no longer does since its counter went to the
+    // food rooms the same evening (input/problem21), so 65.
+    expect(areas, 102);
+    expect(asking, 65);
+    // The report: a "Pines" that held only a berry bush.
+    expect(must('forest', 'Pines'), <String>{'pine tree'});
+    expect(kinds('forest', 'Pines'), isNot(contains('bush')));
+    expect(kinds('forest', 'Pines'), isNot(contains('tree')));
+    expect(must('stable', 'Pine Wood'), <String>{'pine tree'});
+    expect(must('park', 'Rose Garden'), <String>{'rose bush'});
+    expect(kinds('park', 'Rose Garden'), isNot(contains('bush')));
+    expect(must('farm', 'Orchard'), <String>{'apple tree'});
+    expect(must('beach', 'Dunes'), <String>{'dune'});
+    expect(must('workshop', 'Paint Room'), <String>{'paint pot'});
+    expect(must('home', 'Bedroom'), <String>{'bed'});
+    expect(must('hotel', 'Suite'), <String>{'bed'});
+    expect(must('hotel', 'Attic'), <String>{'bed'});
+    expect(must('park', 'Playground'), <String>{'swing', 'slide', 'seesaw'});
+    // A room whose floor or plain name says enough asks for nothing.
+    expect(must('home', 'Hall'), isEmpty);
+    expect(must('forest', 'Lake'), isEmpty);
+    // The Pool is water from wall to wall: only what floats or stands in it.
+    expect(kinds('hotel', 'Pool'), <String>{
+      'air mattress', 'diving board', 'swim ring', 'beach ball', 'ladder', //
+    });
+    // No leafy summer tree in the snow.
+    for (final s in christmasSettings) {
+      expect(s.kinds.map((KindSpec k) => k.name), isNot(contains('tree')));
+    }
+    // A pine, a leafy tree and the decorated one are three things.
+    expect(objectShapes('pine tree'), <Shape>[Shape.one]);
+    expect(objectShapes('tree'), <Shape>[Shape.one]);
+    expect(objectShapes('fir tree'), <Shape>[Shape.one]);
+    expect(landmarks, contains('fir tree'));
+    expect(landmarks, isNot(contains('pine tree')));
+    expect(objectShapes('big rock'), <Shape>[Shape.two]);
+  });
+
+  test('GEN-048 every drawn scene shows, in each area that asks for it, one '
+      'of its must kinds, and a landmark among them once', () {
+    var scenes = 0;
+    var asked = 0;
+    var none = 0;
+    final shown = <String>{};
+    for (final s in <SettingDef>[...settings, ...christmasSettings]) {
+      for (final side in <int>[4, 5, 8, 10]) {
+        for (var seed = 0; seed < 25; seed++) {
+          final scene = drawScene(
+            config(
+              setting: s.id,
+              grids: <(int, int)>[(side, side)],
+              seed: seed,
+              lost: s.christmas ? 'star' : null,
+            ),
+            Random(seed),
+          );
+          if (scene == null) {
+            none++;
+            continue;
+          }
+          scenes++;
+          final reason = '${s.id} $side seed $seed';
+          expect(bareRoom(scene), isNull, reason: reason);
+          expect(misshapenObject(scene), isNull, reason: reason);
+          expect(misplacedObject(scene), isNull, reason: reason);
+          final objects = objectsOf(scene);
+          for (var a = 0; a < scene.areas.length; a++) {
+            final spec = s.areas.firstWhere(
+              (AreaSpec x) => x.name == scene.areas[a].name,
+            );
+            if (spec.must.isEmpty) continue;
+            asked++;
+            final mine = <String>[
+              for (final group in objects)
+                if (scene.cells[group.first].area == a)
+                  scene.kinds[scene.cells[group.first].kind].name,
+            ];
+            final wanted = <String>{
+              for (final k in s.kinds)
+                if (spec.needs(k)) k.name,
+            };
+            final has = mine.where(wanted.contains).toList();
+            expect(has, isNotEmpty, reason: '$reason ${spec.name}');
+            shown.addAll(has.map((String n) => '${s.id}/${spec.name}/$n'));
+            for (final name in has.toSet().where(landmarks.contains)) {
+              expect(
+                has.where((String n) => n == name),
+                hasLength(1),
+                reason: '$reason ${spec.name}: $name',
+              );
+            }
+          }
+        }
+      }
+    }
+    expect(scenes, greaterThan(800));
+    expect(asked, greaterThan(2000));
+    // A scene with a room too small for its thing is drawn again; that is
+    // not most scenes.
+    expect(none, lessThan(scenes));
+    // Long and one-square must kinds both keep their chance.
+    expect(shown, contains('home/Living Room/corner sofa'));
+    expect(shown, contains('home/Living Room/sofa'));
+    expect(shown, contains('park/Playground/swing'));
+    expect(shown, contains('park/Playground/slide'));
+    expect(shown, contains('city/Street/lamp'));
+    expect(shown, contains('city/Street/bus'));
+    expect(shown, contains('forest/Pines/pine tree'));
+  });
+
+  test('GEN-048 a room that shows none of what it must have is refused', () {
+    String text(String pines) =>
+        '''
+case x
+title X
+setting forest
+area P Pines
+area C Clearing
+kind e block pine tree
+kind l sit log
+grid Forest 4 4
+$pines
+P.. P.. P.. P..
+C.. C.. C.. C..
+C.. C.. C.. C..
+person A Anna f
+victim V Vera f
+clue A is on l
+solution A=1:1:2 V=1:2:4
+''';
+    final bare = text('P.. Pl. P.. P..');
+    expect(bareRoom(parseCase(bare)), contains('Pines shows none'));
+    expect(bareRoom(parseCase(bare)), contains('pine tree'));
+    expect(checkShipped(bare, Tier.tutorial), contains('Pines shows none'));
+    expect(bareRoom(parseCase(text('P.. Pl. P.. Pe.'))), isNull);
+    // An area that asks for nothing may be empty.
+    expect(parseCase(bare).areas[1].name, 'Clearing');
+  });
+
+  test('GEN-049 someone on a hay bale is never said to be beside, see or '
+      'have in her line a hay bale, as on the farm of problem 20', () {
+    // input/problem20: two hay bales on touching squares of column 4, Cora
+    // on the lower one, "beside a hay bale" true only through the other.
+    String text(String clue) =>
+        '''
+case x
+title X
+setting farm
+area F Field
+area Y Yard
+kind h sit hay bale
+grid Farm 4 4
+F.. F.. F.. Fh.
+F.. F.. F.. Fh.
+Y.. Y.. Y.. Y..
+Y.. Y.. Y.. Y..
+person A Anna f
+person C Cora f
+victim V Vera f
+$clue
+clue C is row 2
+solution A=1:4:1 C=1:2:4 V=1:3:2
+''';
+    final c = parseCase(text('clue A is in Y'));
+    final at = c.solution!;
+    const cora = 1;
+    const bale = 0;
+    expect(c.people[cora].name, 'Cora');
+    expect(c.kinds[bale].name, 'hay bale');
+    // The engine is right: the other bale is beside her (GEN-047) ...
+    final caught = <Clue>[
+      const Is(cora, BesideKind(bale)),
+      const Is(cora, BesideKind(bale, exactly: 1)),
+      const Is(cora, LineHas(bale, row: false)),
+      const Is(cora, Sees(bale)),
+      const OnlyOne(cora, BesideKind(bale)),
+    ];
+    for (final clue in caught) {
+      expect(clue.holds(c, at), isTrue, reason: clueNotation(c, clue));
+      // ... and the statement is not made.
+      expect(besideOwnKind(c, at, clue), isTrue, reason: clueNotation(c, clue));
+    }
+    // Caught whether or not it is true: the liar's statement as well.
+    for (final clue in <Clue>[
+      const AllOthers(0, BesideKind(bale)),
+      const Group(Selector.gender(Gender.female), BesideKind(bale)),
+      const Negated(Is(cora, Sees(bale))),
+    ]) {
+      expect(besideOwnKind(c, at, clue), isTrue, reason: '${clue.runtimeType}');
+    }
+    // What is not caught: what is not so, and anyone not on a bale.
+    for (final clue in <Clue>[
+      const Is(cora, Not(BesideKind(bale))),
+      const Is(cora, Not(Sees(bale))),
+      const Is(cora, OnKind(bale)),
+      const Is(cora, InRow(1)),
+      const Is(0, BesideKind(bale)),
+      const Count(BesideKind(bale), 1),
+    ]) {
+      expect(
+        besideOwnKind(c, at, clue),
+        isFalse,
+        reason: clueNotation(c, clue),
+      );
+    }
+    // Moved off the bale, the same statement is fair.
+    final beside = c.cells
+        .firstWhere((Cell x) => x.row == c.cells[at[cora]].row && x.col == 2)
+        .index;
+    expect(c.cells[beside].kind, -1);
+    expect(const Is(cora, BesideKind(bale)).test.test(c, beside), isTrue);
+    expect(
+      besideOwnKind(c, <int>[
+        at[0],
+        beside,
+        at[2],
+      ], const Is(cora, BesideKind(bale))),
+      isFalse,
+    );
+    // The clue choice never lists it, and the honest check refuses it.
+    final listed = listCandidates(c, at, Tier.hard);
+    expect(listed, isNotEmpty);
+    expect(
+      listed.where((Candidate x) => besideOwnKind(c, at, x.clue)),
+      isEmpty,
+    );
+    expect(
+      listed.map((Candidate x) => clueNotation(c, x.clue)),
+      isNot(contains('C is beside h')),
+    );
+    expect(
+      checkShipped(text('clue C is beside h'), Tier.tutorial),
+      contains('said of someone on that kind of object'),
+    );
+    expect(
+      checkShipped(text('clue C is beside h'), Tier.tutorial),
+      contains('C is beside h'),
+    );
+  });
+
+  test('GEN-046 every area of the places in the packs lists three long or '
+      'cornered objects, and every kind has a code of its own', () {
+    final code = RegExp(r'^[a-z0-9]$');
+    final sit = <String, bool>{};
+    for (final s in allSettings) {
+      final codes = <String>{};
+      for (final k in s.kinds) {
+        expect(code.hasMatch(k.code), isTrue, reason: '${s.id}: ${k.code}');
+        expect(codes.add(k.code), isTrue, reason: '${s.id}: ${k.code} twice');
+        // One name is to be on, or blocks, wherever it stands.
+        expect(sit.putIfAbsent(k.name, () => k.sit), k.sit, reason: k.name);
+        // Nothing is listed that no area has.
+        expect(
+          s.areas.any((AreaSpec a) => a.allows(k)),
+          isTrue,
+          reason: '${s.id}: ${k.name}',
+        );
+      }
+      // A digit only where the letters have run out.
+      if (s.kinds.length <= 26) {
+        expect(codes.every((String c) => c.compareTo('a') >= 0), isTrue);
+      }
+      for (final a in s.areas) {
+        expect(
+          a.kinds.split('').toSet(),
+          hasLength(a.kinds.length),
+          reason: '${s.id} ${a.name}: a code twice',
+        );
+        expect(codes, containsAll(a.kinds.split('')), reason: a.name);
+      }
+    }
+    // The sixteen places of the packs (the sixteen that wait for their
+    // drawings are not planned yet, docs/Art.md section 12.6).
+    final inPacks = <SettingDef>[...settings, ...christmasSettings];
+    expect(inPacks, hasLength(16));
+    var areas = 0;
+    for (final s in inPacks) {
+      expect(
+        s.kinds.length,
+        s.id == 'home' || s.id == 'hotel' || s.christmas && s.id != 'stable'
+            ? greaterThan(26)
+            : lessThanOrEqualTo(26),
+        reason: s.id,
+      );
+      for (final a in s.areas) {
+        areas++;
+        final long = s.kinds.where((KindSpec k) => a.allows(k) && k.wide);
+        expect(
+          long.length,
+          greaterThanOrEqualTo(3),
+          reason: '${s.id} ${a.name}',
+        );
+      }
+    }
+    expect(areas, 102);
+    // What the plan marks as a landmark stands once in an area (GEN-045).
+    for (final name in <String>[
+      'piano', 'pool table', 'bathtub', 'blackboard', 'wagon', 'footbridge',
+      'volleyball net', 'diving board', 'slide', 'seesaw', 'bus', //
+    ]) {
+      expect(landmarks, contains(name));
+      expect(sit, contains(name), reason: '$name stands nowhere');
+    }
+  });
+
+  test('GEN-046 an area is furnished with a long object first and few '
+      'kinds, and a small area is not filled by one', () {
+    var scenes = 0;
+    var withLong = 0;
+    for (final s in <SettingDef>[...settings, ...christmasSettings]) {
+      for (final side in <int>[4, 5, 8]) {
+        for (var seed = 0; seed < 12; seed++) {
+          final scene = drawScene(
+            config(
+              setting: s.id,
+              grids: <(int, int)>[(side, side)],
+              seed: seed,
+              lost: s.christmas ? 'star' : null,
+            ),
+            Random(seed),
+          );
+          if (scene == null) continue;
+          scenes++;
+          final size = <int, int>{};
+          for (final x in scene.cells) {
+            size[x.area] = (size[x.area] ?? 0) + 1;
+          }
+          final kinds = <int, Set<int>>{};
+          final long = <int, int>{};
+          for (final group in objectsOf(scene)) {
+            final first = scene.cells[group.first];
+            kinds.putIfAbsent(first.area, () => <int>{}).add(first.kind);
+            if (group.length == 1) continue;
+            long[first.area] = (long[first.area] ?? 0) + 1;
+            final reason = '${s.id} $side seed $seed';
+            // Two squares from an area of four, three from one of eight.
+            expect(
+              size[first.area],
+              greaterThanOrEqualTo(group.length == 3 ? 8 : 4),
+              reason: reason,
+            );
+          }
+          if (long.isNotEmpty) withLong++;
+          kinds.forEach((int area, Set<int> mine) {
+            final most =
+                2 + (size[area]! >= 10 ? 1 : 0) + (size[area]! >= 20 ? 1 : 0);
+            expect(mine.length, lessThanOrEqualTo(most));
+          });
+        }
+      }
+    }
+    expect(scenes, greaterThan(300));
+    // Seen often: the aim is visual variety (owner, 2026-12-01).
+    expect(withLong / scenes, greaterThan(0.8));
+  });
+
+  test('GEN-045 GEN-046 a second fireplace, half a bed and an object of '
+      'four squares are refused', () {
+    String scene(String rows) =>
+        '''
+case x
+title X
+setting cabin
+area P Parlour
+area H Hall
+kind f block fireplace
+kind u sit corner sofa
+kind r sit rug
+grid Cabin 4 4
+$rows
+person A Santa m
+victim V Star f
+clue A is in P
+solution A=1:1:1 V=1:2:3
+''';
+    CaseDef parse(String rows) => parseCase(scene(rows));
+    const hall = 'H.. H.. H.. H..';
+    expect(
+      misshapenObject(parse('P.. Pf. P.. Pf.\nP.. P.. P.. P..\n$hall\n$hall')),
+      contains('two of the fireplace'),
+    );
+    expect(
+      misshapenObject(parse('P.. Pf. P.. P..\nP.. P.. P.. P..\n$hall\n$hall')),
+      isNull,
+    );
+    // A corner sofa is three squares round a corner: not one, not three
+    // in a line.
+    expect(
+      misshapenObject(parse('P.. Pu. P.. P..\nP.. P.. P.. P..\n$hall\n$hall')),
+      contains('covers 1 squares'),
+    );
+    expect(
+      misshapenObject(parse('P.. Pu1 Pu1 Pu1\nP.. P.. P.. P..\n$hall\n$hall')),
+      contains('wrong shape'),
+    );
+    expect(
+      misshapenObject(parse('P.. Pu1 Pu1 P..\nP.. Pu1 P.. P..\n$hall\n$hall')),
+      isNull,
+    );
+    // No object is larger than three squares: the text itself is refused.
+    expect(
+      () => parse('P.. Pu1 Pu1 P..\nP.. Pu1 Pu1 P..\n$hall\n$hall'),
+      throwsA(isA<CaseFormatException>()),
+    );
   });
 
   test('GEN-018 a slot that cannot be filled says so', () {

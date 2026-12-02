@@ -1,9 +1,10 @@
 # Hints
 
-**Status, 2026-11-25: hints are free. A first draft is built; the hint ladder
-below is the design target and is not built.** There are no coins and no ads:
-the owner ruled on 2026-11-25 that the game carries no advertising, and the coin
-balance existed only to be topped up by a rewarded video
+**Status, 2026-12-01 (night): hints are free and are told on the game's own
+grid, one reason at a time. Built; the sentences are proposed, not approved, and
+nothing has been seen on a phone.** There are no coins and no ads: the owner ruled
+on 2026-11-25 that the game carries no advertising, and the coin balance existed
+only to be topped up by a rewarded video
 ([Monetisation.md](../strategy/Monetisation.md)). What is outstanding is in
 [TODO.md](../../TODO.md).
 
@@ -11,102 +12,276 @@ balance existed only to be topped up by a rewarded video
 > [APP-GAM-006](../requirements/app_requirements/gam/APP-GAM-006.md) is the
 > requirement. The coin economy
 > ([APP-GAM-007](../requirements/app_requirements/gam/APP-GAM-007.md)) is
-> retired.
+> retired. What the hint was before (a page of pictured steps) is in
+> [History.md](../History.md).
 
 ## What is free, always
 
 **Tapping a clue shows what the clue means**: the squares that clue allows on
-the bare grid, ignoring everyone else. This is not a hint.
+the bare grid, ignoring everyone else. This is not a hint. (Not built; the
+linked words of a statement open the glossary instead.)
 *Why:* it is the remedy for the genre's first complaint, ambiguous wording, and
 a player must never pay, in any model, to learn what a sentence means
 ([APP-UX-002](../requirements/app_requirements/ux/APP-UX-002.md)).
 
-## What is built (2026-11-25)
+## The hint: a walk on the grid (2026-12-01)
 
-A draft, free, with draft wording that waits for the owner's review
-(PROC-CNT-003):
+*Why (owner, 2026-12-01, with `input/problem15` to `problem18`):* "the hint
+should progressively show on the map depending on which character is next to be
+placed, the remaining places where that character can be, by gradually removing
+from the available options, using respective justifications. In the case of Cora
+[...] we should first indicate the tiles around the boat, and then highlight the
+column B, leaving only the single tile for Cora" / "The letter 'C' should have
+black background if it's more than one option." Ruled by question: on the game's
+own grid, the hint page goes; when one square is left its mark turns green and
+the player taps it.
 
-- **One hint button** on the case screen.
-- **First tap:** says who to look at, and gives any step that cannot be read
-  off the grid (a ruling-out the player would otherwise have to work out).
-- **Second tap:** gives the square.
-- **The hint card has a close button.**
-- **A wrong placement is named first.** If someone on the board is not where
-  the certified solution puts them, the hint says so before anything else, and
-  gives no next step on a wrong board.
-- **Statements show a tick or a cross** as people are placed: a tick when the
-  placements fit the statement, a cross when they contradict it, an empty ring
-  until then.
-- **Extra statements.** A "+" on a character card reveals one more true
-  statement by that person. Free. Whether these are ever sold is open (below).
+### What the player sees
 
-The engine side is `CaseSession.hint` in `lib/engine/session.dart` and
-`describeStep` in `lib/engine/wording.dart`.
+- **The lamp** in the bar of a case starts a hint about the next person the
+  logic can place from the board as it stands. That person is selected.
+- **Marks.** Every square where they could still be carries a small disc with
+  their letter (a letter also when the game shows heads; "?" for a thing without
+  a letter). **Black while more than one square is left, green and a little
+  larger when one is left.** A mark is smaller than a placed piece and has no
+  badge, so that nobody takes one for the other.
+- **A bar pinned above the cards**, laid out as the owner asked (2026-12-01,
+  `input/problem27.jpeg`): "Step n of m" on top; the sentence, with "Last step"
+  (on a long walk) and **Close** beside it; **Previous** and **Next** under it.
+  Previous goes back one step with the marks exactly as they were (a step is a
+  picture of its own, nothing is undone); it is there but off on the first step.
+  The lamp again does what Next does. At the last step there is no Next, and the
+  lamp changes nothing. The bar has its own share of the screen (a third of its
+  height at most): a long sentence scrolls inside it and the buttons stay put.
+- **Each step takes away the marks its reason rules out.** The squares a step
+  takes away show a faint mark struck through for that step and are gone in the
+  next. The first step that removes anything starts from every free square, so it
+  shows only what it leaves: a struck mark on all the others would bury the
+  picture (owner: "simply show the grid around the boat").
+- **One step per statement** (owner, 2026-12-01, problems 24 and 25): a
+  statement that rules out squares of several people ("She was the only cat who
+  was beside a fence") is one step, which takes all of them away at once: the
+  person's own marks as usual, everyone else's as small struck marks with their
+  letter. *Why:* the same sentence shown in two steps in a row, once for Bea and
+  once for Eva, read as a repeat. A sentence is never shown twice in a row (a
+  tested property over every walk).
+- **What a step speaks of is lit** (owner, 2026-12-01, problem 26: "highlight
+  it"): a row or column named by a statement or by the solver is lit from end
+  to end (a row that must hold someone, the line all of someone's squares are
+  in, the lines a group fills, the row and column of somebody placed); a single
+  square the sentence names is lit the same way (the square two of someone's
+  squares cross on, the square of somebody placed, a square a dead end rules
+  out); an area a statement or a count speaks of is lit with its outline; the
+  squares of the objects a statement names are ringed. Somebody else a step
+  rests on is shown where they can still be, as small pale marks with their
+  letter in the lower right corner of each square (the tabs with the area names
+  hang from the top and the left), four to a row when several share a square.
+- **With the last step** the bar also says "One square is left for **Cora**."
+  and the one green mark swells and settles three times, once, over about 2.4
+  seconds, then stands still. It does not move at all when the device asks for
+  no animations. *Why once:* a mark that pulsed for ever would never let the
+  screen come to rest (and no test could wait for it).
+- **Nothing is placed for the player.** They tap the green mark themselves.
+- **What ends a hint:** placing or lifting anybody (if it is the hinted person on
+  the hinted square the hint simply ends, and the piece is green), Start again,
+  Close, leaving the case, changing the story or the language in the menu.
+  Asking again starts a new hint from the board as it is then, at its first
+  step.
+- **Two grids:** the same marks are handed to both grids and each draws those
+  on its own squares. **Zoom:** the marks are part of the grid and are enlarged
+  with it.
+- **On a solved case** the lamp says "This case is solved."
 
-## The hint ladder (design target, not built)
+### The order of the reasons
 
-Each step gives more. The player chooses the step. All three are free.
+1. **In a liar case, first what everything rests on:** one step of words only,
+   "Exactly one statement is false: try each one as the lie. The false statement
+   is **Ben**'s: ...". It removes nothing. The false statement is then used as
+   its opposite and is never quoted as something Ben said.
+2. **The person's own statements that speak of a square by itself**, in the
+   order of their card (in an area, on or beside or in front of something, a row
+   or column, an edge or corner, sees, has something in the row...). One step per
+   statement: "**Cora** said: She was beside a **boat**." leaves the marks round
+   the boat, "**Cora** said: She was in **column 2**." those in that column.
+3. **The rows and columns of the people already placed**, as one step: "Not in a
+   row or column that is already taken."
+4. **Whatever else the solver needed**: its own steps replayed in its order
+   (statements about other people, a row that must hold someone, the other
+   techniques of [Techniques.md](../Techniques.md)), and before a step that rests
+   on somebody else, the steps that narrowed that somebody. A row or column that
+   only one person can still be in rests on everybody else having left it: for
+   each of them the step that took their last square in it is told first
+   (2026-12-01). *Why:* "The Wrong Parasol" (problem 29) said "Row 1 must hold
+   someone, and only **Bea** can still be there" while row 1 looked open to the
+   victim too; the step that put the victim in column 5 (its square in row 1 is
+   a big rock) had been left out, and the owner took the case for one that needs
+   a guess. It does not: the logic solver finishes it from the empty board.
+   The solver's own steps on one statement, person by person, are told as one.
 
-| Step | Name | What the player gets |
-|---|---|---|
-| 1 | **Show squares** | For the suspect the player selects: every square that suspect can still occupy, given all clues and everyone already placed. The work of combining clues is done for them; the conclusion is not. |
-| 2 | **Who is next** | The person (or the row, column or area) the next logical step concerns is highlighted, with the technique's name: "Look at Ben", "Look at row 3". No square is given away. |
-| 3 | **Explain and place** | The full step in words, naming the technique and the square ("Only one square in column C is still free, so someone is at C4; Ben is the only one who can be there"), and a **Place** button that makes the move. |
+A step that would remove nothing is not told, unless it narrows somebody a later
+step rests on. The walk ends with exactly one square left.
 
-The draft's two taps are steps 2 and 3 without the technique's name and
-without the Place button. Step 1 is not built.
+### A wrong placement
 
-Rules:
+*Why (owner, 2026-12-01):* "In case of a wrongly placed character, we should
+tell in the hint why the character is wrongly placed. We should then state remove
+it from that tile and place the character elsewhere".
 
-1. **A hint is always the next step of the logical solver from the player's
-   current position**, never a look-up of the stored solution. *Why:* the hint
-   must be a reason, and a reason has to follow from what is on the board.
-2. **If the board contradicts the solution, the hint says so first** ("Dana
-   cannot be at B2: she was beside a tree"). *Why:* explaining a next step on a
-   wrong board would teach a falsehood. The stored solution is read for this
-   and for nothing else.
-3. **Step 3 never places without the player pressing Place.** *Why:* some
-   players want the reason and their own hand on the move.
-4. **A hint can be reread until the board changes.**
-5. **The technique names are the ones in [Techniques.md](../Techniques.md)** and
-   in the glossary; the hint text comes from templates, like clue text.
+If a piece stands on a wrong square the hint is about that piece (the first of
+them, when there are several), its square is framed in red, and the hint gives
+the first reason that applies, in this order:
+
+- **(a) A statement of theirs is not true there**, quoted: "**Cora** said: She
+  was beside a **boat**. This square does not fit that statement." A statement
+  about somebody else counts when that somebody is placed right. Not in a liar
+  case: there a statement that fails may be the lie.
+- **(b) Somebody placed right takes the row or the column, or touches** in a
+  no-touch case: "**Ben** is already in this row, so **Cora** cannot be."
+- **(c) The square fits what they said and is still not theirs.** The hint takes
+  the piece off in thought and walks as for any hint, from the people who are
+  placed right, until a step takes this very square away; then "So this square
+  is not one of those left for **Cora**."
+
+It always ends with its own last step: "Take **Cora** off this square and place
+her elsewhere." The hint lifts nobody.
+
+### Rules
+
+1. **A hint is the next step of the logical solver from the player's position**,
+   never a look-up of the stored solution. *Why:* the hint must be a reason, and
+   a reason has to follow from what is on the board. The square a walk ends on is
+   the solver's own (`LogicStep.placed`).
+2. **The walk decides nothing by itself.** A mark is taken away by a statement's
+   own truth test on that square (`CellTest.test`) or by a step of the solver
+   (GEN-026). *Why:* a hint that reasoned on its own could disagree with the
+   rules.
+3. **If the board contradicts the solution, the hint is about that first.**
+   *Why:* explaining a next step on a wrong board would teach a falsehood. The
+   stored solution is read for this (who is wrong, and which placed people the
+   reasoning may build on) and for nothing else.
+4. **Nothing is ever placed or lifted by a hint.** *Why:* owner's ruling; the
+   player's own hand makes the move.
+5. **A hint can be reread until the board changes**: asking again without moving
+   anyone gives the same walk; the solver runs once per board.
 6. **A hint is never held back by a timer, a count per day or a balance.**
    *Why:* the game has no energy and no coins (Monetisation.md rules 3 and 8).
    If the owner later decides to sell something hint-like, this rule is
    reworded first.
 
-### What the engine gives (2026-11-25)
+### Where it is in the code
 
-`solveLogic(case, fixed: placements)` in `lib/engine/logic_solver.dart` returns
-the steps from the player's position. Each `LogicStep` carries the technique,
-the person, the clue index (or the victim rule or the no-touch rule), the
-square placed and the (person, square) pairs ruled out. That is enough for
-steps 2 and 3 of the ladder. Step 1 (the squares one suspect can still occupy)
-is not returned as such: the solver keeps those sets internally and has no
-call that hands them out. Still open:
+- `CaseSession.hint` in `lib/engine/session.dart`: who the hint is about, the
+  solver's steps before their placement, or the wrong placement.
+- `hintWalk` in `lib/engine/hint_story.dart` returns a `HintWalk`: the person,
+  the square, `start` (every free square), the `steps` and the `closing` line. A
+  `WalkStep` has the sentence, the marks `before`, those `removed`, the `clue` it
+  cites, `lines`, `objects`, `others` (left for the others), `gone` (taken from
+  the others), `squares` and `areas` lit, the `technique` of the solver's step it
+  tells, and the `spot` of a wrong placement.
+  `WalkCause` says where a step has its reason from (`words`, `ownStatement`,
+  `taken`, `solver`, `fallback`); `WrongReason` which of the three reasons a
+  wrong placement was given (`statement`, `clash`, `walk`).
+- The sentences are members of `Wording` (`step`, `hintTaken`, `hintOneLeft`,
+  `hintOnlyLeft`, `hintWrongStatement`, `hintWrongClash`, `hintNotAmong`,
+  `hintTakeOff`, `hintStepOf`, `hintLastButton`, `hintPreviousButton`); English in `lib/engine/lang/en/en_story.dart`.
+- `GridMarks` and `CaseGrid.marks` in `lib/widgets/case_grid.dart` draw the
+  marks and what a step lights; `_hint`, `_nextHint`, `_previousHint`, `_marks` and `_hintBar` in
+  `lib/screens/case_screen.dart` are the lamp and the bar.
+- **When the solver's steps do not leave one square** the walk ends with a step
+  that takes the rest away without a reason, "Only this square is left for
+  **Cora**." (`WalkCause.fallback`). It exists so that a hand-written case that
+  needs guessing still gets help. **It can also happen in a shipped case with a
+  liar**: such a case is solved by logic from the empty board (GEN-014), but with
+  some people already placed the solver's test of each statement as the lie can
+  come to no end, and `CaseSession.hint` then names the next person from the stated
+  answer with no steps (that way out is older than the walk). One walk in 8540 is
+  of this kind today; a test counts them and allows one in a thousand (TODO 133).
+  In such a walk no statement of the person is told as a reason either: any of
+  them may be the false one.
 
-- **Hint sentences.** `describeStep` gives one draft sentence per step; the
-  wording is not approved, and the technique is not yet named to the player.
-- **The reason for a wrong placement.** The draft names the misplaced person by
-  comparing the board with the certified solution; it does not yet say which
-  statement the placement breaks.
-- **A step is a ruling-out, not always a placement.** The "next step" may
-  remove squares without placing anyone. The draft runs on to the next `single`
-  step and shows the rulings-out that concern that person as the reason.
-- **The square of a hint is the solver's own** (`LogicStep.placed`), in keeping with
-  rule 1 (2026-11-25; it used to be read from the stored solution). The stored
-  solution is read only to name a wrong placement (rule 2).
-- **When the solver cannot go on** the next person is named from the stated answer.
-  This cannot happen in a shipped case, which is solved by logic from any correct
-  board (GEN-014); it exists so that a hand-written case that needs guessing still
-  gets help.
-- **Liar cases** (2026-11-25): the hint first says that trying each statement as the
-  false one leaves one, names it ("The false statement is Ben's: ..."), and never
-  quotes it as something Ben said.
-- **Two grids** (2026-11-25): a square is "A4 (Upper Deck)" and a line "Row 4 of the
-  Upper Deck", because both grids have an A4 and a row 4.
-- **Asking again** without moving anyone returns the same hint; the solver runs once
-  per board. The slowest hint measured in the audit was 23 ms on the PC.
+<!-- NUMBERS --> After the hint round of 2026-12-01 (one step per statement, the
+steps a row that must hold someone rests on): 8540 walks, 4.76 steps on average, 32 at
+most (`christmas-huge-054`), no fallback. From 12065 partial boards (every prefix of the
+solver's order in every shipped case, and three random correct boards each) every walk
+reaches one square (`test/engine/hint_reach_test.dart`, 14 s). Of the solver's
+intersection steps in the shipped packs, 1374 cross (and were told as "in one line"
+before) and 2495 are in one line. Before that round: measured on the packs as remade on the night of 2026-12-01, by
+`test/engine/hint_walk_test.dart`: 8540 walks over 1213 cases (every case and lesson
+walked by its hints from the empty board to the solved one), 4.32 steps on average,
+32 at most (a Very hard Christmas case), and **one** walk that ends on the fallback
+step: `christmas-expert-077`, a case with a liar, at its fourth hint. (On the packs
+before that night's remake: no fallback, 4.37 on average, 34 at most.) Wrong
+placements, three drawn at random per case: 2334 explained by a statement, 774 by a
+row, a column or a touch, 531 by the steps that rule the square out.
+
+### A long hint
+
+While more than three steps are still to come the bar has a small button, "Last step"
+(proposed copy, TODO 140), that goes straight to the last step: the one green mark, or
+the instruction to take a piece off. Not in a lesson, which walks step by step. The
+count, the buttons and Close are a Wrap: on a narrow phone, or in a language with long
+words, the buttons go under "Step n of m" and never out of the card (2026-12-01, the
+fifth round; it answers part of TODO 129, which stays open for the walk itself).
+
+### In the tutorial
+
+Lesson 2 teaches the hint. "Stuck?" / "Tap the lamp for hints." (the owner's
+words) waits for the lamp (`Act.hint`); "The marks" waits for the next reason,
+by the lamp or by Next (`Act.hintNext`), with the lamp, the grid and the bar all
+lit so that the dimmed part of the screen hides neither the marks nor the
+sentence; "Place {C}" asks for the one green mark, with the grid and the bar
+lit. While a walkthrough leads, only what the step waits for answers: a tap on a
+square, on Start again or on a card inside the lit part does nothing.
+`lessonProblems` fails a lesson whose `hintNext` has no further step to show.
+See [Tutorial.md](Tutorial.md).
+
+### Known limits (2026-12-01)
+
+- **A walk can be long on a very hard case** (32 steps at most, above): every
+  step is true, but nobody reads thirty. Whether to shorten is open (TODO 129).
+- **Reason (c) of a wrong placement can say where somebody not yet placed
+  stands**, when the reasoning that rules the square out needs it ("**Ben** is
+  on **column 2, row 3**, so ..."). TODO 130.
+- **The name of the technique is not said**, and a counting step, a "few people
+  share rows" step or a dead end is told in general terms: the marks show what
+  goes, the sentence says why only roughly.
+- **No hint about a person the player chooses**: the hint is about the next
+  person the solver can place.
+- **The sentences are proposed, not approved** (TODO 128), and **nothing has
+  been seen on a phone** (TODO 127): sizes of the marks on a 12 by 12 grid, the
+  pulse, the bar over the cards.
+
+## Also built
+
+- **Right or wrong is shown at once** on every placed piece, green or red with
+  a tick or a cross
+  ([APP-GAM-015](../requirements/app_requirements/gam/APP-GAM-015.md)); the
+  card of somebody on a wrong square says "Incorrectly placed."
+- **Statements show a tick or a cross** as people are placed: a tick when the
+  placements fit the statement, a cross when they contradict it, an empty ring
+  until then. A statement about everybody else ("the only one beside a chair",
+  "alone", counts) is ticked when it fits the people placed so far, and that
+  tick can turn into a cross when someone else is placed (owner, 2026-12-01;
+  [GEN-036](../requirements/gen/GEN-036.md)). Neither the hint walk nor the
+  magnifying glass reads the marks: both work from the placements and the
+  certified solution.
+- **Extra statements.** A "+" on a character card reveals one more true
+  statement by that person. Free. Whether these are ever sold is open (below).
+
+## The hint ladder (plans, not built)
+
+The design target of 2026-11-24 was three hints of rising value, chosen by the
+player, all free. The walk on the grid took its place; what is left of it as a
+plan:
+
+| Idea | What the player would get | State |
+|---|---|---|
+| **Show squares** for a suspect the player chooses | Every square that suspect can still occupy, given all clues and everyone placed. | Not built. The walk shows this for the person the hint is about only. The solver keeps those sets internally and has no call that hands them out. |
+| **Who is next**, with the technique's name | "Look at Ben", "Look at row 3": no square given away. | Half: the hint selects the person; no technique is named. |
+| **Explain and place** | The step in words and a **Place** button. | The words are the walk. The Place button is ruled out (owner, 2026-12-01: the player taps the green mark). |
+
+The technique names would be the ones in [Techniques.md](../Techniques.md) and
+in the glossary; the hint text comes from the wording, like clue text.
 
 ## Open, for the owner
 
@@ -116,7 +291,7 @@ call that hands them out. Still open:
   ([Monetisation.md](../strategy/Monetisation.md)).
 - Whether a solved-with-hints case is marked differently from a clean solve.
 - Whether a case solved with extra statements is marked differently.
-- The hint sentences (TODO.md).
+- The hint sentences (TODO 128) and how long a walk may be (TODO 129).
 
 ## No longer true
 
@@ -125,3 +300,7 @@ first solve, a grant per rewarded ad), a price per hint step, and an ad flow in
 which a rewarded video paid for a hint the player could not afford. All of that
 is retired with the ads ([Ads.md](../architecture/ads/Ads.md),
 [History.md](../History.md)).
+
+From 2026-11-29 to 2026-12-01 the hint was a page of its own: one card per step,
+each a sentence over a small map, the last step covered until "Show the square".
+Replaced by the walk on the grid ([History.md](../History.md)).

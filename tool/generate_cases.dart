@@ -34,22 +34,26 @@ void main(List<String> args) {
   // A mistyped flag must not quietly rewrite every pack or pass a gate.
   final known = RegExp(r'^--(dry-run|verbose|only=\w+|probe=\d+)$');
   final unknown = args.where((String a) => !known.hasMatch(a)).toList();
-  final badTier = only != null && !Tier.values.any((Tier t) => t.name == only);
+  final packs = <String, List<GenConfig> Function()>{
+    for (final Tier t in Tier.values) t.name: () => campaign(t),
+    christmasPack: christmasCampaign,
+  };
+  final badTier = only != null && !packs.containsKey(only);
   if (unknown.isNotEmpty || badTier || (probe != null && probe < 1)) {
     stderr.writeln(
       'usage: generate_cases [--only=<tier>] [--dry-run] [--probe=<n>] '
       '[--verbose]\n'
-      'tiers:${Tier.values.map((Tier t) => t.name).join(', ')}',
+      'packs: ${packs.keys.join(', ')}',
     );
     exitCode = 64;
     return;
   }
   var failed = false;
 
-  for (final tier in Tier.values) {
-    if (only != null && tier.name != only) continue;
+  for (final name in packs.keys) {
+    if (only != null && name != only) continue;
     final watch = Stopwatch()..start();
-    var slots = campaign(tier);
+    var slots = packs[name]!();
     if (probe != null) slots = slots.take(probe).toList();
     final cases = <CaseDef>[];
     final funnel = <Gate, int>{for (final Gate g in Gate.values) g: 0};
@@ -79,7 +83,7 @@ void main(List<String> args) {
     }
     stdout
       ..writeln(
-        '${tier.name}: ${cases.length}/${slots.length} cases, '
+        '$name: ${cases.length}/${slots.length} cases, '
         '$draws draws, ${watch.elapsed.inSeconds}s',
       )
       ..writeln(
@@ -91,12 +95,12 @@ void main(List<String> args) {
     if (probe != null) continue;
     if (cases.length != slots.length) {
       // A short pack is never written or compared: the file on disk stays.
-      stdout.writeln('  ${tier.name}: pack not written, slots are missing');
+      stdout.writeln('  $name: pack not written, slots are missing');
       continue;
     }
 
-    final file = File('lib/data/${packFileName(tier)}');
-    final text = renderPack(tier, cases);
+    final file = File('lib/data/cases_$name.dart');
+    final text = renderNamedPack(name, cases);
     if (dryRun) {
       final same =
           file.existsSync() &&

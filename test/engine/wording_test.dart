@@ -69,9 +69,9 @@ void main() {
     );
   });
 
-  test('GEN-024 rows are numbered, columns lettered, no compass words', () {
+  test('GEN-024 rows and columns are numbered, no compass words', () {
     expect(say('B is row 1'), 'He was in **row 1**.');
-    expect(say('B is col 4'), 'He was in **column D**.');
+    expect(say('B is col 4'), 'He was in **column 4**.');
     expect(say('A dir C -1 0'), 'She was in a row **above** **Cora**.');
     expect(say('A dir C 1 0'), 'She was in a row **below** **Cora**.');
     expect(

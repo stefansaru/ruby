@@ -1,19 +1,26 @@
 # Testing
 
-Dated 2026-11-24, revised 2026-11-25. The inventory of test files is [testing/Tests.md](testing/Tests.md);
+Dated 2026-11-24, revised 2026-11-25 and 2026-12-01 (docs audit). The inventory of test files is [testing/Tests.md](testing/Tests.md);
 checks a person runs are in [testing/ManualTestPlan.md](testing/ManualTestPlan.md).
 
 ## 1. The gates
 
 Run before every commit, in this order. `doctor.sh` / `doctor.ps1` run them all and
-stop at the first failure. CI (`.github/workflows/dart.yml`) runs the same four.
+stop at the first failure. CI (`.github/workflows/dart.yml`) runs the first four
+(checked against both scripts and the workflow on 2026-12-01); the fifth, the
+coverage floor, was added to the scripts the same day (TODO 13) and is not in CI yet.
+
+Gate 3 is no longer quick: it builds every pack again, the everyday Very hard pack in
+4 minutes 37 seconds and the Christmas pack in 2 minutes 33 seconds on the owner's
+desktop (measured 2026-12-01, `docs/Levels.md`).
 
 | # | Command | Why it is a gate |
 |---|---|---|
 | 1 | `flutter analyze` | The analyzer options are strict on purpose; a warning left in becomes ten. |
-| 2 | `flutter test --reporter=failures-only` | Everything below. |
+| 2 | `flutter test --coverage --reporter=failures-only` | Everything below. With coverage so that gate 5 reads what this run wrote, and the suite runs once. |
 | 3 | `dart run tool/generate_cases.dart --dry-run` | The committed packs must be exactly what the committed generator makes. A difference means a pack was edited by hand or the generator changed without regenerating. |
 | 4 | `dart run tool/check_cases.dart` | Every stored case, checked from its text alone. |
+| 5 | `dart run test/support/coverage_floor.dart` | Line coverage of `lib/engine` and `lib/gen` together (generated packs left out) must not fall below the floor: a new branch of the rules comes with its test. Details in [testing/Coverage.md](testing/Coverage.md). |
 
 No tolerated red. A gate that fails is fixed, or the change is not committed.
 
@@ -47,6 +54,9 @@ No tolerated red. A gate that fails is fixed, or the change is not committed.
 - **The structure** (`test/architecture_test.dart`): the layer rules.
 - **The register** (`test/requirements_test.dart`): every GEN requirement is cited by
   a test and every cited id exists.
+- **Everything added since** (lessons, glossary, art, hints on the grid, zoom, the
+  magnifying glass, sound, fonts, the languages in `test/lang/`, the screens in pixel
+  art): one row per file in [testing/Tests.md](testing/Tests.md), which is the full list.
 
 ## 3. The honest check
 
@@ -54,20 +64,30 @@ No tolerated red. A gate that fails is fixed, or the change is not committed.
 It takes the stored text and trusts nothing the generator said:
 
 1. it parses (so the stated solution obeys every rule and clue);
-2. every object stands in an area that lists it (GEN-029);
+2. every object stands in an area that lists it (GEN-029), has one of its shapes and
+   lies in one area (GEN-046); no area has two of a landmark (GEN-045); a room named
+   after a thing shows one (GEN-048); no statement says "beside / on N sides / sees /
+   in her row" a kind of someone standing on that kind (GEN-049, 2026-12-01); a diving
+   board has exactly one end on its area's edge (GEN-050, the night of 2026-12-01);
 3. the victim is listed last and has the id V and a name that begins with V (GEN-030);
-4. every door and window is used by a clue (GEN-034);
-5. no statement, extras included, is repeated;
-6. the exact solver finds exactly one solution, the stated one;
-7. the logic solver finishes it and lands on the same answer;
-8. the hardest technique used lies in the tier's range;
-9. the victim is the last person the logic solver places (GEN-031);
-10. every suspect says something;
-11. no clue can be removed without losing uniqueness (a suspect's only statement is
+   in a Christmas case what is lost is listed last under its own id, everyone else is
+   one of the cast, and no look is given or counted below Hard (GEN-042);
+4. every look anyone has is a look of the game (hat, glasses, scarf);
+5. every door stands where one fits (GEN-044) and every door and window is used by a
+   clue (GEN-034);
+6. no statement, extras included, is repeated;
+7. at most a third of the statements place one person by another (GEN-025);
+8. every suspect says something;
+9. the exact solver finds exactly one solution, the stated one;
+10. the logic solver finishes it and lands on the same answer;
+11. the hardest technique used lies in the tier's range;
+12. the victim is the last person the logic solver places (GEN-031);
+13. no clue can be removed without losing uniqueness (a suspect's only statement is
     exempt).
 
-This list is the complete one (2026-11-25); other docs name the check and point
-here, so the list is kept true in one place.
+This list is the complete one (checked against `checkShipped` on 2026-12-01; eleven
+steps on 2026-11-25); other docs name the check and point here, so the list is kept
+true in one place.
 
 Reason for a second, independent check: the generator certifies its own output. If
 its idea of "unique" or "solved" were wrong, a check that reused its verdict would
@@ -90,10 +110,9 @@ agree with it. This one recomputes everything from the text.
 ## 5. Not covered yet
 
 Widget tests of the draft are in `test/screens/`; there are no integration tests on a
-device. Line coverage of the hand-written code in `lib/` was 99.96% on 2026-11-25
-(2610 of 2611 lines, `flutter test --coverage`; before the audit 95.6%). The one line
-is a contradiction check in the subset technique that an easier technique always
-reaches first. No floor is enforced by the doctor script yet (TODO 13). The generator's
+device. Line coverage, per folder and per file, the floor of gate 5 and every line
+left uncovered with its reason are in [testing/Coverage.md](testing/Coverage.md)
+(measured 2026-12-01). The generator's
 quality as a puzzle setter (are the cases fun?) is not something a test can decide;
 that is the paper-solving check in the manual test plan.
 

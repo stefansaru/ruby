@@ -1,0 +1,78 @@
+Create ONE pixel-art sheet of the HEADS of twelve TOM-CATS for the game described below.
+
+ABOUT THE GAME
+
+These sprites are for "Detective Sudoku", a cosy murder-mystery logic puzzle for phones. The screen shows a small map seen from above: a grid of square cells divided into named areas (Kitchen, Garden, Pond...) by thick walls. Objects stand on some cells. The player reads short clues ("She was beside a table", "He was on a chair") and places one suspect token per row and column until only one square is left for the victim; whoever shared the victim's area is the murderer. The mood is a board game on a rainy afternoon: warm, tidy, friendly. Nothing is shown of the crime itself.
+
+In the game one cell is drawn 30-56 pixels wide, so everything must read instantly at that size, and the player must be able to tell at a glance WHICH object is on a cell, because the clues name objects.
+
+ART STYLE
+
+- Crisp, low-resolution retro RPG pixel art, like a classic 16-bit game.
+- Crisp square pixels, a dark 1-2 pixel outline, a limited warm palette, subtle pixel shading only.
+- No anti-aliasing, no blur, no gradients, no painterly rendering, no smooth vector edges, no 3D, no photorealism.
+- Hand-made look: simple shapes, a few well-chosen details, the same outline weight and the same light direction (from the top left) on every drawing.
+- Cosy and family-friendly: no blood, no weapons, no bodies, nothing frightening.
+
+WHAT THESE ARE FOR
+
+On the map each cat is shown small, as a HEAD on a pale cream disc inside a round DARK ring. The game draws the disc and the ring itself; these drawings are what goes inside. So a head must read on its own against a pale background: give it a dark outline all the way round, and no coloured outline, glow or halo.
+
+The game has a second, gentler telling of every puzzle, with no crime in it: the characters are cats and the puzzle is to find which cat found a hidden mouse. Each cat of a puzzle has its OWN head, so that no two cats in a puzzle look alike. The game has twelve she-cats and twelve tom-cats, on two sheets of heads; this sheet holds the twelve tom-cats.
+
+Attach the `cats` sheet already in the game for the pixel style, and the two sheets of cat heads already made, `heads_cats_1` and `heads_cats_2`. THIS SHEET REPLACES the twelve cats of `heads_cats_2`: draw THE SAME twelve cats again, each recognisably the cat in the same cell of that sheet (the same fur, pattern, ears and eye colour, the same size and place), with the two changes described below.
+
+EVERY HEAD IS A DIFFERENT CAT. They differ in FUR COLOUR and PATTERN, in the shape of the EARS and in EYE COLOUR. Draw each exactly as listed, and make the differences BIG: at 40 pixels a head is told by two or three flat colours. Flat fur, big simple patches and stripes, no fine hair texture, no whisker clutter.
+
+CHANGE 1 - NOTHING AT THE NECK. As on the earlier sheet, no tom-cat wears anything. NO bow, NO collar, NO bell, NO ribbon on any cat: the drawing ends at the chin and the cheek fur.
+
+CHANGE 2 - SHE-CATS AND TOM-CATS BY THEIR FACES. Nothing a cat wears says whether it is a she-cat or a tom-cat any more, so the FACE says it, gently: these are TOM-CATS. Give every one broader, heavier cheeks, a wider muzzle, a heavier brow line above the eyes, whiskers set wide, NO eyelashes, and a calm closed mouth; one or two may have a scuffed or notched ear where the list says so. It need not be certain at a glance; it is a leaning, not a label.
+
+BARE HEADS. In the game a character may wear a HAT, GLASSES, a SCARF, any two of them or all three, and which of them changes from puzzle to puzzle. None of that is drawn here: the game has many hats, glasses and scarves as separate pieces and lays them on these heads. So NO head has a hat, a cap, a hood, a headband, glasses, a scarf, a bow, a collar with a bell, or anything else on top of the head, over the eyes or round the neck. A hat will hide everything above the forehead, glasses lie on the eyes and a scarf covers the neck, so a head must STILL be told from the others by the fur of its cheeks, muzzle and forehead.
+
+HEAD ONLY. Draw the head and the face, with its hair and ears. NO body, NO shoulders, NO pedestal, NO pawn base: the drawing ends under the chin.
+
+NOTHING ELSE. NO letter, NO name, NO number, NO disc, NO ring, NO circle, NO frame, NO badge, NO guide lines, NO chart marks and NO background behind a head.
+
+SHOWN AT 40 PIXELS. In the game a head is about 40 pixels across, so use big simple shapes and very few details. Every head must be told from every other at that size. These are board-game pieces, not portraits: no detailed faces.
+
+THE HEAD CHART - EVERY HEAD IN EXACTLY THE SAME PLACE AND SIZE
+
+This is the most important rule of this sheet. The game lays separately drawn pieces (a hat, a pair of glasses, a scarf) ON TOP of these heads, and one piece must fit every head. That only works if every head has the same size and sits at the same place in its cell, and its eyes are at the same two points.
+
+Think of every cell as a small chart, 100 units wide and 100 units tall: x runs from 0 at the cell's left edge to 100 at its right edge, y runs from 0 at its TOP edge to 100 at its bottom edge. All positions below are given on this chart, and they are THE SAME IN EVERY CELL.
+
+- The head FACES THE VIEWER STRAIGHT ON, upright, not tilted, not turned, and is centred left-right on x = 50.
+- THE FACE (the skin, fur, snow or biscuit itself, WITHOUT hair, ears, hat or beard) is roughly a CIRCLE 58 units across, centred at x = 50, y = 53. So the top of the skull is at y = 24, the chin at y = 82, and the sides of the face at x = 21 and x = 79.
+- THE EYES are two dots on the horizontal line y = 56: one at x = 39, one at x = 61. On every head, whoever it is.
+- Hair, ears and a character's own hat may rise above the skull, but not above y = 4, and may spread sideways, but not beyond x = 6 and x = 94. A cat's two ears stand on the top of the head, do not rise above y = 8, and leave the middle of the top of the head free.
+- NOTHING is drawn below y = 96: the drawing ends just under the chin.
+- If the cells were laid on top of each other, all the faces would cover each other exactly and all the eyes would fall on the same two points. Do NOT centre a head with a tall hat or big ears differently, and do NOT shrink it: the FACE stays where the chart puts it and the rest is added round it.
+
+WHAT TO DRAW - 12 CELLS, LEFT TO RIGHT, ROW BY ROW
+
+(The names and numbers only say which head goes in which cell. Write NOTHING on the image.)
+
+Row 1: 1. TOM-CAT 1: plain BLUE-GREY fur with a cream muzzle; pointed ears; yellow eyes; 2. TOM-CAT 2: ORANGE TABBY: orange fur with three darker stripes on each cheek; pointed ears; green eyes; 3. TOM-CAT 3: COW-PATCHED: cream fur with two big black patches, one over each eye; pointed ears; amber eyes; 4. TOM-CAT 4: CREAM fur with one ginger patch over the right ear and eye; pointed ears; blue eyes.
+Row 2: 5. TOM-CAT 5: plain DARK CHOCOLATE-BROWN fur; pointed ears; amber eyes; 6. TOM-CAT 6: plain MID-GREY fur with broad round cheeks; small ROUNDED ears; orange eyes; 7. TOM-CAT 7: SPOTTED: sandy-beige fur with small dark-brown spots on the cheeks and forehead; pointed ears; green eyes; 8. TOM-CAT 8: BLACK fur with a cream chin; pointed ears; blue eyes.
+Row 3: 9. TOM-CAT 9: BICOLOUR: ginger on the top half of the head, cream on the bottom half, the border running under the eyes; pointed ears; brown eyes; 10. TOM-CAT 10: CHARCOAL TABBY: dark-grey fur with three black stripes on each cheek; pointed ears, the right one with a small notch; yellow eyes; 11. TOM-CAT 11: long fluffy PALE-GINGER fur with wide fluffy cheeks; pointed ears with tufts; green eyes; 12. TOM-CAT 12: RUSSET red-brown fur with a cream stripe down the nose; pointed ears; amber eyes.
+
+SHEET LAYOUT - ONE IMAGE, 4 COLUMNS x 3 ROWS
+
+- ONE image divided into EXACTLY 4 columns x 3 rows = 12 equal SQUARE cells, each cell 192 x 192 pixels, so the whole image is 768 x 576.
+- Draw the cell borders as THIN 1-PIXEL SOLID BLACK LINES (#000000) between all cells and around the outside edge, so every cell is a closed box.
+- The background inside every cell is plain solid WHITE (#FFFFFF). It is cut away afterwards, so draw NO floor, NO grass, NO shadow and NO scenery behind anything.
+- NO PURE WHITE INSIDE A DRAWING: white is cut away by colour. Use cream, pale grey or pale blue instead, and give every drawing a dark 1-2 pixel outline all the way round.
+- No text, labels, numbers or arrows anywhere on the image.
+- The cells are exact SQUARES of one size, and each head sits in its cell exactly where the head chart says. NOTHING touches a grid line.
+- ALL HEADS ARE DRAWN AT THE SAME SCALE: the face is the same size in every cell.
+
+FINAL CHECK
+
+- 4 x 3 square cells, thin black grid, white background, no pure white inside a head.
+- Heads only: no body, no base. Facing the viewer, upright.
+- In every cell: the eyes are at (39, 56) and (61, 56), 22 units apart; the chin is at y = 82; nothing is below y = 96.
+- No hat, no glasses, no scarf, NO BOW and no collar on any head.
+- No cat has eyelashes; broad cheeks.
+- No letters, no names, no numbers, no discs, no rings, no guide lines.
+- No two heads on the sheet could be mistaken for each other at 40 pixels.

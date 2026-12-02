@@ -1,10 +1,15 @@
 /// The case model: grids, areas, objects, people. Pure Dart, no Flutter.
 ///
 /// Coordinates are 0-based here. Players and the case text format see
-/// 1-based rows (1 at the top) and lettered columns (A on the left).
+/// 1-based rows (1 at the top) and 1-based columns (1 on the left); a
+/// player reads a square as the wording names it ("column 2, row 3",
+/// `Wording.square`). [colLabel] and [CaseDef.cellLabel] ("B", "B3") are
+/// a notation for messages to a developer, for the tools and for the keys
+/// of lesson steps: no player reads them (APP-GAM-014, 2026-12-01).
 library;
 
 import 'clue.dart';
+import 'objects.dart';
 
 enum Gender { male, female }
 
@@ -26,6 +31,11 @@ class Person {
   final Gender gender;
   final Set<String> traits;
   final bool isVictim;
+
+  /// What is lost in a Christmas case: the piece with the letter `?`
+  /// ([lostId]). A thing, not somebody: a statement that counts men,
+  /// women or people with a look never counts it.
+  bool get isThing => id == lostId;
 }
 
 /// A kind of object ("chair", "tree"). A person can stand on a square
@@ -75,13 +85,24 @@ class Opening {
   final bool isDoor;
 }
 
-/// "C" for the third column: columns are lettered, rows are numbered.
+/// "C" for the third column, in the notation of the tools and of lesson
+/// keys. A player reads "column 3" (until 2026-12-01 the grid showed
+/// these letters).
 String colLabel(int col) => String.fromCharCode(65 + col);
+
+/// How two people on two squares break a placement rule: they share a
+/// row, they share a column, or they touch in a no-touch case.
+enum Clash { row, column, touch }
 
 /// Ids of cases made on request begin with this; shipped ids never do.
 const String randomIdPrefix = 'random-';
 
 bool isRandomId(String caseId) => caseId.startsWith(randomIdPrefix);
+
+/// Ids of tutorial lessons begin with this; no other case id does.
+const String lessonIdPrefix = 'lesson-';
+
+bool isLessonId(String caseId) => caseId.startsWith(lessonIdPrefix);
 
 class GridDef {
   const GridDef(this.name, this.rows, this.cols, this.cellAt);
@@ -101,6 +122,51 @@ class GridDef {
   final List<List<int>> cellAt;
 }
 
+/// What can be lost in a Christmas case (docs/features/Modes.md). The word
+/// is what the case text holds, one word with `_` for a space; [lostName]
+/// is how a sentence says it. Ten since 2026-12-01 (owner). The reindeer
+/// was the first of them until that evening, when reindeer joined the cast
+/// (owner: "Replace it"); the toy drum took its place, at the end.
+const List<String> lostThings = <String>[
+  'present',
+  'star',
+  'bell',
+  'mitten',
+  'candy_cane',
+  'snow_globe',
+  'stocking',
+  'wreath',
+  'toy_train',
+  'toy_drum',
+];
+
+/// How many of [lostThings], from the first, have a drawing: all ten
+/// since `christmas/lost_toy_drum.png` was cut (night of 2026-12-01; it was
+/// 9). The lessons and the printed books keep to them, because a lesson or
+/// a page about a "?" disc would be a poor one; a thing added to the list
+/// before its drawing goes last and this stays below the length until it
+/// is cut. Raising it changed the Christmas tellings of lessons 10 to 13
+/// (lib/lessons/telling.dart) and the plan of the Christmas book
+/// (lib/gen/gen_book.dart); the shipped packs do not read it.
+const int drawnLostThings = 10;
+
+String lostName(String thing) =>
+    thing == 'bell' ? 'sleigh bell' : thing.replaceAll('_', ' ');
+
+/// The letter of what is lost: it is the one to find.
+const String lostId = '?';
+
+/// The name the lost thing goes by in the list of people: "Star",
+/// "Candy cane".
+String lostPersonName(String lost) =>
+    lost[0].toUpperCase() + lost.substring(1).replaceAll('_', ' ');
+
+/// The looks a statement can count, in the order a case lists them: the
+/// same three in every mode (owner, the evening of 2026-12-01: "Hat,
+/// glasses and scarf in every mode"). Until that evening an everyday case
+/// had hats and glasses and a Christmas case glasses and scarves.
+const List<String> allLooks = <String>['hat', 'glasses', 'scarf'];
+
 /// A complete case: the scene, the cast, the clues and the certified answer.
 class CaseDef {
   CaseDef({
@@ -117,6 +183,7 @@ class CaseDef {
     this.extras = const <Clue>[],
     this.liar = false,
     this.noTouch = false,
+    this.lost,
     this.solution,
   }) {
     _neighbor = List<List<int>>.generate(cells.length, (int i) {
@@ -154,10 +221,33 @@ class CaseDef {
   /// Case rule: no two people touch, not even diagonally.
   final bool noTouch;
 
+  /// A Christmas case: what was lost, one of [lostThings]. It stands where
+  /// the victim stands in any other case; null everywhere else.
+  final String? lost;
+
   /// Person index to cell index.
   final List<int>? solution;
 
   late final List<List<int>> _neighbor;
+
+  /// The number of the object each square is part of, or -1 for bare
+  /// floor: the squares of a bed share one number.
+  late final List<int> _objectOf = () {
+    final of = List<int>.filled(cells.length, -1);
+    final groups = objectGroups(cells, grids);
+    for (var i = 0; i < groups.length; i++) {
+      for (final x in groups[i]) {
+        of[x] = i;
+      }
+    }
+    return of;
+  }();
+
+  /// True when squares [a] and [b] are part of one object (GEN-047):
+  /// someone on a bed is on it, and is not beside it, does not see it and
+  /// does not have it in their row.
+  bool sameObject(int a, int b) =>
+      _objectOf[a] >= 0 && _objectOf[a] == _objectOf[b];
 
   int get victim => people.indexWhere((Person p) => p.isVictim);
 
@@ -192,6 +282,7 @@ class CaseDef {
     extras: extras ?? this.extras,
     liar: liar ?? this.liar,
     noTouch: noTouch ?? this.noTouch,
+    lost: lost,
     solution: solution ?? this.solution,
   );
 
@@ -262,7 +353,10 @@ class CaseDef {
 
   /// Checks the placement rules and every clue against a full placement.
   /// Returns null when it is a valid answer, otherwise the reason it is not.
+  /// Throws an [ArgumentError] when [pos] is not a full placement: one
+  /// square of this case for every person.
   String? check(List<int> pos) {
+    checkPlacement(pos);
     for (var p = 0; p < people.length; p++) {
       if (!canOccupy(pos[p])) return '${people[p].name} is on a blocked square';
       for (var q = 0; q < p; q++) {
@@ -285,12 +379,49 @@ class CaseDef {
     return null;
   }
 
+  /// Throws an [ArgumentError] unless [pos] gives every person a square
+  /// of this case ([partial]: or -1, not placed). For the entry points
+  /// that take a placement from their caller; the solvers' own loops do
+  /// not ask (docs/Architecture.md, "Errors and boundaries").
+  void checkPlacement(List<int> pos, {bool partial = false}) {
+    if (pos.length != people.length) {
+      throw ArgumentError.value(
+        pos.length,
+        'pos',
+        'a placement of case $id has ${people.length} entries',
+      );
+    }
+    for (var p = 0; p < pos.length; p++) {
+      final x = pos[p];
+      if ((x < 0 && !(partial && x == -1)) || x >= cells.length) {
+        throw ArgumentError.value(
+          x,
+          'pos[$p]',
+          'case $id has squares 0 to ${cells.length - 1}',
+        );
+      }
+    }
+  }
+
+  /// How [a] and [b] clash, or null when two people may stand on them:
+  /// the same row first, then the same column, then touching.
+  Clash? clashOf(int a, int b) {
+    final x = cells[a];
+    final y = cells[b];
+    if (x.grid == y.grid && a != b) {
+      if (x.row == y.row) return Clash.row;
+      if (x.col == y.col) return Clash.column;
+    }
+    return noTouch && a != b && touching(a, b) ? Clash.touch : null;
+  }
+
   /// "B3", and with two grids "B3 (Upper Deck)": both grids have a B3.
+  /// The notation of tools and tests; a player reads `Wording.square`.
   String placeLabel(int cell) => grids.length > 1
       ? '${cellLabel(cell)} (${grids[cells[cell].grid].label})'
       : cellLabel(cell);
 
-  /// "B3": lettered column, numbered row.
+  /// "B3": lettered column, numbered row, in the notation of the tools.
   String cellLabel(int cell) {
     final c = cells[cell];
     return '${colLabel(c.col)}${c.row + 1}';

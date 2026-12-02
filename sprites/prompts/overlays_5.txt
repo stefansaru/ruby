@@ -1,0 +1,76 @@
+Create ONE pixel-art sheet of six SCARVES, each drawn AS WORN on a plain mannequin head, for the game described below.
+
+ABOUT THE GAME
+
+These sprites are for "Detective Sudoku", a cosy murder-mystery logic puzzle for phones. The screen shows a small map seen from above: a grid of square cells divided into named areas (Kitchen, Garden, Pond...) by thick walls. Objects stand on some cells. The player reads short clues ("She was beside a table", "He was on a chair") and places one suspect token per row and column until only one square is left for the victim; whoever shared the victim's area is the murderer. The mood is a board game on a rainy afternoon: warm, tidy, friendly. Nothing is shown of the crime itself.
+
+In the game one cell is drawn 30-56 pixels wide, so everything must read instantly at that size, and the player must be able to tell at a glance WHICH object is on a cell, because the clues name objects.
+
+ART STYLE
+
+- Crisp, low-resolution retro RPG pixel art, like a classic 16-bit game.
+- Crisp square pixels, a dark 1-2 pixel outline, a limited warm palette, subtle pixel shading only.
+- No anti-aliasing, no blur, no gradients, no painterly rendering, no smooth vector edges, no 3D, no photorealism.
+- Hand-made look: simple shapes, a few well-chosen details, the same outline weight and the same light direction (from the top left) on every drawing.
+- Cosy and family-friendly: no blood, no weapons, no bodies, nothing frightening.
+
+WHAT THESE ARE FOR
+
+On the map each character is shown small, as a HEAD inside a round ring. The heads are drawn bare. Whether a character wears a hat, glasses or a scarf changes from puzzle to puzzle, so those are separate pieces that the game lays ON TOP of a head: people, cats, mice, Santa, a snowman, a reindeer. One piece must fit every head.
+
+A first sheet drew each scarf alone, as an object. That failed: every scarf came back as a CLOSED LOOP seen from above, a ring with a hole where the neck would be. Laid on a head, such a ring floats in front of the chin. So this sheet draws every scarf ON A HEAD, and only the part of it that is seen from the front.
+
+The head it is drawn on is a MANNEQUIN, a dummy: it is only there so that the piece is drawn at the right size, in the right place and as it is worn. Afterwards the mannequin is removed by its colour and only the piece is kept. So the mannequin must be exactly as described, the same in every cell, and the piece must be complete where it lies in front of the mannequin.
+
+Attach `overlays` (a green striped scarf; match its pixel style) and `heads_women_1` (heads of the game: the mannequin has the size and place of the faces there, and the same chunky pixels).
+
+THE MANNEQUIN - THE SAME IN EVERY CELL
+
+Think of every cell as holding a small SQUARE chart, 100 units wide and 100 units tall, as wide as the cell's shorter side and centred in the cell (in a square cell it is the whole cell): x runs from 0 at the chart's left edge to 100 at its right edge, y runs from 0 at its TOP edge to 100 at its bottom edge. All positions below are given on this chart, and they are THE SAME IN EVERY CELL. A unit is the same length across and down: nothing is stretched.
+
+- A plain, smooth, EGG-SHAPED head in ONE FLAT colour: LIME GREEN (#7FD858), like a green-screen dummy. No shading, no highlight, no texture, no outline in another colour (if it has an outline, it is a slightly darker green).
+- It is 58 units wide and centred on x = 50: the top of its skull is at y = 24, its chin at y = 82, its sides at x = 21 and x = 79. Below the chin a short green NECK, 20 units wide, runs down to y = 96. No shoulders, no body.
+- It has TWO EYE DOTS and nothing else: two small round near-black dots (#1E1E1E), each about 5 units across, at x = 39, y = 56 and at x = 61, y = 56. They are 22 units apart. The dots are how the piece is measured afterwards, so they are in EXACTLY the same place in every cell and nothing ever covers them.
+- NO nose, NO mouth, NO ears, NO hair, NO eyebrows, NO cheeks. It faces the viewer straight on, upright, not tilted, not turned.
+- If the cells were laid on top of each other, all the mannequins and all the eye dots would cover each other exactly. The mannequin NEVER changes size or place to make room for a piece.
+
+THE SCARF, AS WORN - ONLY ITS FRONT. Each scarf is seen STRAIGHT FROM THE FRONT, at eye level, tied under the mannequin's chin:
+- A thick soft BAND comes out from BEHIND THE JAW on the left and on the right (at about y = 76), runs down and inwards, and CROSSES UNDER THE CHIN (the chin is at y = 82), where it is tied in a knot a little to one side.
+- From the knot ONE short fringed END hangs straight down, to about y = 96. Nothing is drawn below y = 99.
+- NOTHING OF THE SCARF IS ABOVE y = 72: it does not cover the mouth, the cheeks or the ears.
+- NO RING AND NO LOOP: the part of the scarf that goes round the BACK of the neck is hidden by the head and is NOT drawn. There is no hole in the scarf and no far side showing behind the head. Seen alone, the scarf is a shallow U or a smile-shaped band with a knot and a hanging end, like a bib, never a ring.
+- The band is 38 to 50 units wide in all (a little narrower than the head), centred on x = 50, and hides the mannequin's neck completely.
+- All six have the SAME shape and size; only the colours and the pattern change, as listed. A dark outline, the knit or the pattern in big pixels.
+
+NO GREEN IN A PIECE. The colour of the mannequin belongs to the mannequin alone: no piece on this sheet uses lime green or any other bright or yellowish green, anywhere, not even as a shade or a highlight. Everything that is that green is erased.
+
+NOTHING ELSE: no body, no shadow, no stand, no guide lines, no chart marks, and nothing drawn on the whole face down to the chin of the mannequin.
+
+WHAT TO DRAW - 6 CELLS, LEFT TO RIGHT, ROW BY ROW
+
+Row 1: 1. a SCARF in RED AND WHITE-CREAM STRIPES, on the lime green mannequin head; 2. a SCARF in BLUE with pale DOTS, on the lime green mannequin head; 3. a SCARF in plain YELLOW, chunky knitted, with the knit showing, on the lime green mannequin head.
+Row 2: 4. a SCARF in PURPLE with a lilac ZIGZAG, on the lime green mannequin head; 5. a SCARF in ORANGE CHECK: orange with darker orange and cream lines crossing, on the lime green mannequin head; 6. a SCARF in TEAL AND GREY STRIPES, on the lime green mannequin head.
+
+COLOURS
+
+- Every piece is strongly coloured with a dark 1-2 pixel outline all the way round, ALSO where it lies against the mannequin: it is shown about 15-25 pixels wide on top of a head and must be seen at once on a pale face and a dark-brown face, black hair and blonde hair, cream, ginger, grey and black fur.
+- NO PURE WHITE anywhere in a piece: the lightest colour allowed is a warm cream.
+
+SHEET LAYOUT - ONE IMAGE, 3 COLUMNS x 2 ROWS
+
+- ONE image with the aspect ratio 4:3, divided into EXACTLY 3 columns x 2 rows = 6 cells OF EQUAL SIZE: every column has the same width and every row the same height.
+- With this aspect ratio a cell is NOT exactly square: it is a little taller than it is wide. That is fine and expected. What matters is that the grid lines are straight and all cells are the same size. NEVER stretch or squash a drawing to fit its cell: every drawing keeps its true proportions and is centred in its cell, with white left over above and below it or at its sides.
+- Draw the cell borders as THIN 1-PIXEL SOLID BLACK LINES (#000000) between all cells and around the outside edge, so every cell is a closed box.
+- The background inside every cell is plain solid WHITE (#FFFFFF). It is cut away afterwards, so draw NO floor, NO grass, NO shadow and NO scenery behind anything.
+- NO PURE WHITE INSIDE A DRAWING: white is cut away by colour. Use cream, pale grey or pale blue instead, and give every drawing a dark 1-2 pixel outline all the way round.
+- No text, labels, numbers or arrows anywhere on the image.
+- The cells are all of ONE size. The mannequin is at the same place and size in every cell, as the chart says. NOTHING touches a grid line.
+
+FINAL CHECK
+
+- 3 x 2 equal cells, thin black grid, white background.
+- In every cell the same flat lime green egg-shaped mannequin with two dark eye dots at (39, 56) and (61, 56), and one piece on it.
+- Every scarf lies UNDER the chin as a band with a knot and one hanging end; no scarf is a ring or shows a hole.
+- No scarf reaches above the chin line; the eye dots and the whole face are free.
+- No lime green and no other bright green inside any piece.
+- No letters, no numbers.

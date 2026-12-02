@@ -1,0 +1,42 @@
+Create ONE square pixel-art image of ONE CARPET PATTERN for the game described below.
+
+ABOUT THE GAME
+
+These sprites are for "Detective Sudoku", a cosy murder-mystery logic puzzle for phones. The screen shows a small map seen from above: a grid of square cells divided into named areas (Kitchen, Garden, Pond...) by thick walls. Objects stand on some cells. The player reads short clues ("She was beside a table", "He was on a chair") and places one suspect token per row and column until only one square is left for the victim; whoever shared the victim's area is the murderer. The mood is a board game on a rainy afternoon: warm, tidy, friendly. Nothing is shown of the crime itself.
+
+In the game one cell is drawn 30-56 pixels wide, so everything must read instantly at that size, and the player must be able to tell at a glance WHICH object is on a cell, because the clues name objects.
+
+ART STYLE
+
+- Crisp, low-resolution retro RPG pixel art, like a classic 16-bit game.
+- Crisp square pixels, a dark 1-2 pixel outline, a limited warm palette, subtle pixel shading only.
+- No anti-aliasing, no blur, no gradients, no painterly rendering, no smooth vector edges, no 3D, no photorealism.
+- Hand-made look: simple shapes, a few well-chosen details, the same outline weight and the same light direction (from the top left) on every drawing.
+- Cosy and family-friendly: no blood, no weapons, no bodies, nothing frightening.
+
+WHAT THIS IS FOR
+
+THIS SHEET IS FOR THE GAME'S CHRISTMAS MODE. The same puzzle is told as a gentle Christmas story with no crime in it: something has gone missing at the North Pole (a reindeer, a present, a star, a sleigh bell) and the puzzle is to work out which of Santa's friends found it. Same pixel-art style, same outline and same light as the rest of the game, with a snowy, festive palette: deep red, pine green, cream, gold and soft snow blue.
+
+Every cell of the map has a floor. This image is the carpet of the parlour and of the wrapping room at Christmas: it is drawn once on EVERY cell of such a room, copy beside copy, and objects and characters stand on top of it. The carpet used until now was a strong bright red with cream stars. It was too loud: a red sack of toys, Santa in his red suit, a brick fireplace and a dark table all sank into it, and the player could not see clearly what stood on a square. So the new carpet keeps the idea - a festive carpet with small stars - but is PALE, MUTED AND QUIET.
+
+WHAT TO DRAW
+
+A soft carpet seen from directly above, in a pale DUSTY ROSE: a faded, greyed, milky pink-red, like a red carpet washed a hundred times, or like strawberry ice cream with a little grey in it. As a guide, a colour near #DDB0AA; NOT red, NOT crimson, NOT hot pink. On it, a regular pattern of small motifs only a little lighter than the carpet (a warm cream-pink, near #EBCFC6): EXACTLY 6 across and 6 down (36 motifs), evenly spaced, alternating like a chessboard between a small eight-pointed STAR and a tiny DIAMOND DOT. A faint woven texture of the same colours. Nothing else: no furniture, no border, no fringe, no stains, no shadow.
+
+RULES
+
+- PALE: the whole carpet is a light colour, about as light as pale sand, much lighter than a red sack or a brick. Imagine a bright red object, a dark-brown table and a cream face each laid on it: all three must stand out at once.
+- MUTED: low saturation. If the carpet looks like a clear, strong red or pink, it is wrong; it should look faded and a little grey. Strong red belongs to the objects that stand on it, not to the floor.
+- LOW CONTRAST: the stars are only slightly lighter than the carpet, so they are seen when looked for and never catch the eye. No dark star, no white star, no gold star, no dark line and no strong outline anywhere. (The dark-outline rule of the art style is for objects, not for this floor.)
+- SMALL AND MANY: a star is small, about a tenth of the image wide, with clear carpet round it. The pattern must read as a fine, even texture and never as a second grid of squares on top of the squares of the puzzle.
+- SEAMLESS: copies of the image are laid side by side in all four directions and the pattern must run on without a break. So every motif is WHOLE and the motifs sit in the middles of an even grid: half a gap of plain carpet lies between the outer motifs and each edge of the image, and because 6 is an even number the stars and the dots keep alternating across every edge: the top-left motif is a star, the top-right motif is a dot.
+- The image is FILLED EDGE TO EDGE with the carpet: no margin, no border, no frame, no white, no transparent pixels, no grid lines.
+- ONE square image, 1024 x 1024 pixels. No text, labels or numbers.
+
+FINAL CHECK
+
+- 6 x 6 small motifs, stars and dots alternating, all whole.
+- Squint at it: it reads as one pale, even, dusty-rose surface. No red.
+- A red object, a dark object and a cream object would each be seen on it at once.
+- Laid beside copies of itself, no seam shows.

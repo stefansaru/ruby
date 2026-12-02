@@ -1,7 +1,7 @@
 # APP-GAM-011 — Mistakes Are Not Punished
 
 **Tags:** Gameplay, Tone
-**Status:** ❌ Pending (written 2026-11-24)
+**Status:** ⚠️ Partial (written 2026-11-24; the draft has no fail state, no lives and no timer since 2026-11-25, untested)
 **NORM Sources:** (derived; no normative register exists yet)
 
 ## Requirement
@@ -15,7 +15,7 @@ The audience plays for calm. Punishing a trial placement punishes the way a dedu
 - [ ] If time or hint use is shown at the end, it is information, not a score that locks anything
 
 ## Implementation
-Nothing built yet.
+Met by the draft as it stands, not by a check: a case has no lives, no mistake counter and no timer; a wrong piece turns red (APP-GAM-015) and stays until the player lifts it or a hint names it (APP-GAM-006); a full board that does not fit shows a notice (`noticeMisfit`) and takes nothing away. Nothing is shown at the end but the solved card. Status corrected by the architecture audit of 2026-12-01.
 
 ## Related Tests
 None yet.

@@ -5,6 +5,11 @@
 [APP-GAM-004](../requirements/app_requirements/gam/APP-GAM-004.md),
 [APP-GAM-005](../requirements/app_requirements/gam/APP-GAM-005.md).
 
+**Built on 2026-12-01 (evening), a first and simpler note:** the player's own cross on a
+square, "nobody is here", by a long press ([APP-GAM-017](../requirements/app_requirements/gam/APP-GAM-017.md);
+owner's ruling). It is the plain cross this design goes beyond; the notes about one
+person below are still not built.
+
 ## The problem
 
 In most apps of the genre a cross on a square means "nobody is here". The
@@ -36,6 +41,10 @@ per person, the victim included.
 
 ## Auto-eliminate
 
+What is built (since 2026-11-24): the grid itself crosses the rest of a placed
+person's row and column, always, with no setting (`docs/features/Modes.md`). The rest of
+this section is the design, not built.
+
 A setting, **on by default** for the tutorial and easy tiers and remembered
 afterwards. When on, placing a person adds Everyone-crosses on the rest of
 their row and column, and removing the person removes exactly those crosses.
@@ -50,8 +59,9 @@ their row and column, and removing the person removes exactly those crosses.
 
 ## Undo
 
-- Undo and redo cover every action: place, remove, cross, candidate, shortcut,
-  and a hint's Place.
+- Undo and redo cover every action: place, remove, cross, candidate, shortcut.
+  (A hint's Place was on this list until the owner ruled it out on 2026-12-01: a hint
+  places nobody, `docs/features/Hints.md`.)
 - **Undoing a placement keeps the notes** that were there before it.
 - A shortcut or an auto-elimination is one undo step, not one per square.
 - Restart clears the board and the notes after a confirmation.

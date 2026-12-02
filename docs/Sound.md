@@ -1,0 +1,179 @@
+# Sound
+
+Sound effects for the game. Written on 2026-12-01. The game knows the 27
+effects and has a "Sound" switch (section 7); the owner's files for twenty-four
+of them are in `assets/sounds/` (2026-12-01). The owner heard nothing on the
+phone on vibrate; the cause was the stream, fixed that evening (section 7), and
+the fix has not been heard on a phone yet. This doc owns the list of effects, their style and the open points;
+the prompts are written by `tool/write_sprite_prompts.py` (`SFX`, `SFX_STYLE`)
+to `output/prompts/sfx_prompts.txt` on every run.
+
+## 1. The ruling
+
+Owner, 2026-12-01: "a prompt with the audio sfx that we could add, perhaps in
+a low-bitrate vintage computer style." Asked how many, she chose the fuller
+set (about twenty effects) and NO music. She makes them herself with the
+text-to-sound-effect tool of ElevenLabs (https://elevenlabs.io/sound-effects).
+
+## 2. The style, and why
+
+- **One style for every effect: an old home computer's sound chip.** Square
+  wave and noise channel, low bitrate, dry (no reverb, no echo), no voice, no
+  music bed, short, soft. Reason: the owner's words above; it matches the
+  pixel art; and short dry chip sounds stay small and never tire the ear in a
+  game where a piece is placed hundreds of times.
+- **The style sentence is repeated in every prompt** (`SFX_STYLE`). Reason:
+  the tool makes one sound per prompt and knows nothing of the others, so a
+  family only comes out if each prompt asks for the same instrument.
+- **One family of pitches.** Up means good, forward, open, on; down means
+  back, close, off; a flat low note means no; a thud without pitch means
+  "blocked". Reason: the player learns the meaning from the contour, and
+  pairs (menu open and close, zoom in and out, the glass popping up and away)
+  are told apart without looking.
+- **Soft, never alarming.** The game is cosy (docs/README.md): "wrong" is a
+  low soft buzz, not a buzzer; "solved" is a small jingle, not a fanfare.
+- **No music** (owner, 2026-12-01).
+
+## 3. The effects
+
+27 effects: 24 for every telling and one touch for each of the three
+tellings. File names are the names below with the ending the tool gives
+(`.mp3` or `.wav`); the owner saves them into `sounds/` at the top of the
+project, which is the source folder.
+
+| File | Plays when | Length (s) | Contour |
+|---|---|---|---|
+| `tap` | a card or a square is touched | 0.2 | one flat mid blip |
+| `place` | a piece is set down on a square | 0.3 | low click, tiny rise |
+| `lift` | a piece is taken off a square | 0.3 | tiny fall |
+| `right` | a piece turns out to be placed correctly | 0.5 | two notes up, a fifth |
+| `wrong` | a piece turns out to be placed incorrectly | 0.4 | flat low soft buzz |
+| `hint_open` | the hint lamp is pressed | 0.4 | one high ping |
+| `hint_step` | the hint shows its next reason | 0.2 | dry tick |
+| `hint_one_left` | the hint has one square left | 0.6 | four high notes running up |
+| `magnifier_pop` | the magnifying glass pops up | 0.4 | pop, chirp sliding up |
+| `magnifier_out` | the magnifying glass pops away | 0.4 | chirp sliding down, pop |
+| `target_found` | what was looked for is seen under the glass | 0.8 | three notes up, a major chord |
+| `case_solved` | a case is solved | 1.4 | six notes up, the last held |
+| `menu_open` | the menu opens | 0.3 | two quick notes up |
+| `menu_close` | the menu closes | 0.3 | two quick notes down |
+| `button` | any other button | 0.2 | one flat mid-low click |
+| `toggle_on` | a switch is turned on | 0.3 | low then high |
+| `toggle_off` | a switch is turned off | 0.3 | high then low |
+| `zoom_in` | the map is made larger | 0.3 | glide up |
+| `zoom_out` | the map is made smaller, or shown whole | 0.3 | glide down |
+| `random_start` | a random case is being made | 0.8 | noise rattle, slowing |
+| `random_ready` | the random case is ready | 0.4 | one clear ping |
+| `error_blocked` | a square nobody can stand on is touched | 0.3 | dull thud, no pitch |
+| `lesson_next` | the next page of a lesson | 0.4 | noise swish, tiny blip |
+| `language_switch` | the language is changed | 0.5 | up, down, up |
+| `cat_meow` | a case is solved in the cats' telling | 0.6 | one note bent up and down |
+| `christmas_bell` | a case is solved at Christmas | 0.9 | five high tinkles, twice |
+| `detective_sting` | a case is opened in the detective telling | 1.0 | two low notes, the second lower |
+
+When each plays is the proposal from the art side, written into the
+prompts. The game plays some of them at other moments (the three
+per-telling touches when that story is chosen in the menu, not when a case
+is solved): section 7 says when each is heard in the game.
+
+## 4. How the prompts are used
+
+`output/prompts/sfx_prompts.txt` says it for the owner: one effect per
+prompt; the length set by hand to the seconds given (if the tool does not
+take a length that short, its shortest: the rest is silence and is cut off);
+prompt influence high; several tries, and the best kept; saved under the
+given name into `sounds/`. To change a prompt, change `SFX` in the script,
+not the text file: it is rewritten on every run.
+
+## 5. Format in the game
+
+Suggested by the art side: mono, 22 050 Hz, leading and trailing silence
+trimmed, all effects brought to one loudness, in `assets/sounds/`, listed in
+`pubspec.yaml`. Reason: chip sounds have nothing above 10 kHz worth keeping,
+mono halves the size, and a click that starts late feels wrong. The game
+took all of it and chose WAV over OGG (section 7: an iPhone plays no Ogg).
+The sound switch is in the menu, with the drawn icons `icon_sound_on` and
+`icon_sound_off` (docs/Art.md 12.10), and the game stays fully playable with
+sound off.
+
+## 6. Open points for the owner
+
+- **The licence must be checked before the game is published.** Whether
+  sound effects generated with ElevenLabs may be used in a commercial app
+  depends on the plan the account is on and on ElevenLabs' terms at the time
+  of generation; this doc does not know which plan the owner has and does not
+  assert that the use is allowed. To do: read the current terms for sound
+  effects for that plan, keep a note of the plan and the date with the
+  sounds, and name the source in the licences screen if the terms ask for
+  it.
+- Whether the three per-telling touches are wanted at all, or one "solved"
+  jingle is enough for every telling.
+- Whether sound is on or off at first start.
+
+## 7. In the game (written by the app agent, 2026-12-01)
+
+What is built, so that the sounds only need dropping in (APP-UX-011). Since 2026-12-01
+twenty-four of the twenty-seven files are in `assets/sounds/` (no `random_ready`, `zoom_in`, `zoom_out`).
+
+- **The names** are the enum `Sfx` in `lib/services/sounds.dart`, each with the name of
+  its file: the twenty-seven of the list above. A test holds the list to it.
+- **A file is found by its name**: `assets/sounds/place.wav` is the sound of `place`.
+  `.wav` is looked for first, then `.mp3`, `.ogg`, `.m4a`. An effect without a file is
+  silent, with no error and nothing logged.
+- **From the owner's files to the game's:**
+
+      py -3 tool/convert_sounds.py            # sounds/ -> assets/sounds/
+      py -3 tool/convert_sounds.py --check    # what is there, what is missing
+
+  Save each effect in `sounds/` at the root of the repository under its name, in
+  whatever format the generator gives (`sounds/place.mp3`). The tool writes
+  `assets/sounds/<name>.wav`: one channel, 22 050 Hz, 16 bit, silence cut from both
+  ends, levelled, three seconds at most. It needs `ffmpeg` on the PATH (it is on this
+  machine); without it the files are copied as they are, which the game also plays.
+  WAV because every platform plays it without a decoder (an iPhone plays no Ogg) and a
+  short effect starts at once; a second is 44 KB. `sounds/` itself is not part of the
+  build.
+- **When each is heard** (the session says what happened, the screen names its sound):
+
+  | Effect | When |
+  |---|---|
+  | `tap` | A card is chosen. |
+  | `place` | A piece is put on a square, right or wrong. |
+  | `right`, `wrong` | With `place`: the piece is on its own square, or not. |
+  | `lift` | A piece is taken off. |
+  | `error_blocked` | A square nobody can stand on is tapped; a random case could not be made. |
+  | `hint_open`, `hint_step`, `hint_one_left` | The lamp opens a hint; a further step; the step that leaves one green mark. |
+  | `magnifier_pop`, `magnifier_out` | The magnifying glass appears; it goes after the target is found. |
+  | `target_found` | The last piece is put on the square the glass was showing. |
+  | `case_solved` | The placement that solves the case (in place of `right`). |
+  | `menu_open`, `menu_close` | The three-dots menu opens; it is put away without a choice. |
+  | `toggle_on`, `toggle_off` | Grid numbers, Sound, and Heads (on) or Letters (off). |
+  | `cat_meow`, `christmas_bell`, `detective_sting` | That story is chosen in the menu. |
+  | `language_switch` | A language is chosen. |
+  | `button` | Start again; "+" for one more statement. |
+  | `zoom_in`, `zoom_out` | The grid becomes larger than its normal size; it is back at it. |
+  | `random_start`, `random_ready` | "Generate a random case" is pressed; the case is there. |
+  | `lesson_next` | A step of a lesson's walkthrough moves on. |
+
+- **The switch** is "Sound" in the three-dots menu, on at first, saved (key `sound`).
+  Whether it should be on at first start is the owner's question above: it is one word
+  in `Progress.init`.
+- **The package** is `audioplayers` (MIT). Why this one: APP-UX-011.
+- **The stream** (since 2026-12-01, evening): on Android the **media stream**, at the
+  media volume (usage "game", content "sonification", no audio focus, so the player's
+  music goes on); on iOS the **"ambient"** category, muted by the ring/silent switch,
+  mixing with other audio (`soundContext()` in `lib/services/sounds.dart`). Until then
+  the game asked the package to "respect silence", which on Android is the notification
+  ringtone stream: a phone on vibrate muted every effect, whatever its media volume. That
+  was why the owner heard nothing "even at full volume" (the screenshots show vibrate).
+- **The players**: one per effect in the package's ordinary mode (MediaPlayer on
+  Android), given its file once and played again from the start; the effects of the
+  moves (tap, place, lift, right, wrong, button, error_blocked) are got ready at start.
+  Not the low-latency mode (SoundPool): it drops a play asked for while its file loads,
+  which was every first play, since a pool of four players was given a new file on each
+  play. Two effects still overlap (two players).
+- **A failure** is silence for the player and a line in the debug log for a developer
+  (`sound: <file>: <error>`, debug builds only); until 2026-12-01 it was swallowed.
+- **Not heard yet by the owner** (TODO 138): the plumbing and the audio context are
+  tested (`test/services/sounds_test.dart`); hearing it on the phone on vibrate is
+  ManualTestPlan MT-30.

@@ -1,0 +1,41 @@
+Create ONE pixel-art sheet of ten OUTDOOR OBJECTS THAT BLOCK A SQUARE, plus a door and a window for the game described below.
+
+ABOUT THE GAME
+
+These sprites are for "Detective Sudoku", a cosy murder-mystery logic puzzle for phones. The screen shows a small map seen from above: a grid of square cells divided into named areas (Kitchen, Garden, Pond...) by thick walls. Objects stand on some cells. The player reads short clues ("She was beside a table", "He was on a chair") and places one suspect token per row and column until only one square is left for the victim; whoever shared the victim's area is the murderer. The mood is a board game on a rainy afternoon: warm, tidy, friendly. Nothing is shown of the crime itself.
+
+In the game one cell is drawn 30-56 pixels wide, so everything must read instantly at that size, and the player must be able to tell at a glance WHICH object is on a cell, because the clues name objects.
+
+ART STYLE
+
+- Crisp, low-resolution retro RPG pixel art, like a classic 16-bit game.
+- Crisp square pixels, a dark 1-2 pixel outline, a limited warm palette, subtle pixel shading only.
+- No anti-aliasing, no blur, no gradients, no painterly rendering, no smooth vector edges, no 3D, no photorealism.
+- Hand-made look: simple shapes, a few well-chosen details, the same outline weight and the same light direction (from the top left) on every drawing.
+- Cosy and family-friendly: no blood, no weapons, no bodies, nothing frightening.
+
+WHAT THESE ARE FOR
+
+Each of these fills ONE map cell and NOBODY can be on it: it blocks the square (a suspect can only be beside it). So each must read as tall, solid and in the way, filling its cell with a strong DARK silhouette. This is how the player tells them apart from chairs and rugs, which a token can be placed on. The last two drawings, the door and the window, are different: they are thin bars laid over the wall between two cells, and block nothing.
+
+WHAT TO DRAW - 12 CELLS, LEFT TO RIGHT, ROW BY ROW
+
+Row 1: 1. a round leafy green TREE with a short brown trunk; 2. a PALM TREE with a curved trunk and five fronds; 3. a thick round green BUSH with a few red berries; 4. a big grey BOULDER with a mossy patch.
+Row 2: 5. a tall street LAMP POST with a glowing yellow lantern; 6. a red-and-white striped BEACH UMBRELLA, open, seen from above and slightly in front; 7. a small CAMPFIRE: a ring of stones, crossed logs, a cheerful orange flame; 8. a round stone FOUNTAIN with blue water and a small jet.
+Row 3: 9. a cute black-and-white COW standing, facing right; 10. a cute pink PIG standing, facing right; 11. a DOOR seen from above: a short brown wooden bar with a brass handle, lying LEFT-RIGHT across the middle of the cell (the game lays it over a wall line and rotates it); 12. a WINDOW seen from above: a short pale-blue glass bar in a cream frame, lying LEFT-RIGHT across the middle of the cell.
+
+SHEET LAYOUT - ONE IMAGE, 4 COLUMNS x 3 ROWS
+
+- ONE image divided into EXACTLY 4 columns x 3 rows = 12 equal SQUARE cells, each cell 192 x 192 pixels, so the whole image is 768 x 576.
+- Draw the cell borders as THIN 1-PIXEL SOLID BLACK LINES (#000000) between all cells and around the outside edge, so every cell is a closed box.
+- The background inside every cell is plain solid WHITE (#FFFFFF). It is cut away afterwards, so draw NO floor, NO grass, NO shadow and NO scenery behind anything.
+- NO PURE WHITE INSIDE A DRAWING: white is cut away by colour. Use cream, pale grey or pale blue instead, and give every drawing a dark 1-2 pixel outline all the way round.
+- No text, labels, numbers or arrows anywhere on the image.
+- Each drawing is centred in its cell and fills about 80% of it, with a clear white margin of at least 10% on every side. NOTHING touches a grid line.
+- All drawings share one scale and one viewpoint: seen from above and slightly in front, as in a classic top-down RPG.
+
+FINAL CHECK
+
+- 4 x 3 square cells, thin black grid, white background.
+- Every object is recognisable on its own at 40 pixels and cannot be mistaken for another object on this sheet.
+- No pure white inside anything; dark outlines everywhere.

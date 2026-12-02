@@ -1,0 +1,726 @@
+/// Spanish: the noun type and the tables of names (objects, areas, grids,
+/// places, looks, finds, lost things, door and window). The title words
+/// are in es_titles.dart.
+///
+/// The key of every table is the English name exactly as the game stores
+/// it. An area's name is written with a capital, in a sentence too: it is
+/// the label on the area's tab ("Estaba en la **Cocina**."), as board
+/// games in Spanish write the rooms of their map. An object's name is a
+/// common noun, in lower case.
+library;
+
+import '../../model.dart';
+import '../../story.dart';
+import '../base.dart';
+import '../words.dart';
+import 'es_titles.dart';
+
+/// A Spanish noun: its word, gender and number, and what its articles
+/// need to know.
+class EsNoun {
+  /// Masculine singular: "el sillón".
+  const EsNoun.m(this.word)
+    : fem = false,
+      plural = false,
+      tonicA = false,
+      bare = false;
+
+  /// Feminine singular: "la silla".
+  const EsNoun.f(this.word)
+    : fem = true,
+      plural = false,
+      tonicA = false,
+      bare = false;
+
+  /// Feminine singular that begins with a stressed "a": "el aula", "un
+  /// hacha", but "la última hacha" and "el aula vacía" (still feminine).
+  const EsNoun.fa(this.word)
+    : fem = true,
+      plural = false,
+      tonicA = true,
+      bare = false;
+
+  /// Masculine plural: "los juncos".
+  const EsNoun.mp(this.word)
+    : fem = false,
+      plural = true,
+      tonicA = false,
+      bare = false;
+
+  /// Feminine plural: "las gafas".
+  const EsNoun.fp(this.word)
+    : fem = true,
+      plural = true,
+      tonicA = false,
+      bare = false;
+
+  /// An area that takes no article, like a section or a counter with a
+  /// sign: "en Primera clase", "en Correos".
+  const EsNoun.bare(this.word, {this.fem = false, this.plural = false})
+    : tonicA = false,
+      bare = true;
+
+  final String word;
+  final bool fem;
+  final bool plural;
+  final bool tonicA;
+  final bool bare;
+
+  /// "el", "la", "los", "las" ("el" before a stressed "a").
+  String get el =>
+      plural ? (fem ? 'las' : 'los') : (fem && !tonicA ? 'la' : 'el');
+
+  /// "un", "una", "unos", "unas" ("un" before a stressed "a").
+  String get un =>
+      plural ? (fem ? 'unas' : 'unos') : (fem && !tonicA ? 'una' : 'un');
+
+  /// "ningún", "ninguna": said of one only.
+  String get ningun => fem ? 'ninguna' : 'ningún';
+
+  /// "del", "de la", "de los", "de las".
+  String get del => el == 'el' ? 'del' : 'de $el';
+
+  /// "al", "a la", "a los", "a las".
+  String get al => el == 'el' ? 'al' : 'a $el';
+
+  /// "o" or "a": the ending of an adjective or participle that agrees.
+  String get o => fem ? 'a' : 'o';
+
+  /// "la silla", "el aula"; the word alone for a [bare] one.
+  String get withEl => bare ? word : '$el $word';
+
+  /// "de la silla", "del sillón"; "de Correos".
+  String get withDel => bare ? 'de $word' : '$del $word';
+
+  /// "una silla", "unos juncos".
+  String get withUn => '$un $word';
+}
+
+/// Objects (`NameKind.object`). Short where a short word exists: with no
+/// drawing the name is written on the square.
+const Map<String, EsNoun> esObjects = <String, EsNoun>{
+  'air mattress': EsNoun.f('colchoneta'),
+  'apple tree': EsNoun.m('manzano'),
+  'armchair': EsNoun.m('sillón'),
+  'barrel': EsNoun.m('barril'),
+  'bathtub': EsNoun.f('bañera'),
+  'beach ball': EsNoun.f('pelota de playa'),
+  'beanbag': EsNoun.m('puf'),
+  'bed': EsNoun.f('cama'),
+  'bench': EsNoun.m('banco'),
+  'bicycle': EsNoun.f('bicicleta'),
+  'big rock': EsNoun.f('roca grande'),
+  'bin': EsNoun.f('papelera'),
+  'blackboard': EsNoun.f('pizarra'),
+  'boat': EsNoun.f('barca'),
+  'bookcase': EsNoun.f('estantería'),
+  'bunk': EsNoun.f('litera'),
+  'bus': EsNoun.m('autobús'),
+  'bush': EsNoun.m('arbusto'),
+  'cactus': EsNoun.m('cactus'),
+  'camel': EsNoun.m('camello'),
+  'campfire': EsNoun.f('hoguera'),
+  'canoe': EsNoun.f('canoa'),
+  'car': EsNoun.m('coche'),
+  'cart': EsNoun.m('carro'),
+  'chair': EsNoun.f('silla'),
+  'clothes rack': EsNoun.m('perchero'),
+  'corner bench': EsNoun.m('banco de esquina'),
+  'corner counter': EsNoun.m('mostrador de esquina'),
+  'corner desk': EsNoun.m('escritorio de esquina'),
+  'corner sofa': EsNoun.m('sofá de esquina'),
+  'counter': EsNoun.m('mostrador'),
+  'cow': EsNoun.f('vaca'),
+  'crate': EsNoun.f('caja'),
+  'desk': EsNoun.m('escritorio'),
+  'display case': EsNoun.f('vitrina'),
+  'diving board': EsNoun.m('trampolín'),
+  'drum kit': EsNoun.f('batería'),
+  'duck': EsNoun.m('pato'),
+  'dune': EsNoun.f('duna'),
+  'fallen tree': EsNoun.m('árbol caído'),
+  'fence': EsNoun.f('valla'),
+  // The decorated tree of the Christmas places (English: "Christmas tree").
+  'fir tree': EsNoun.m('árbol de Navidad'),
+  'fireplace': EsNoun.f('chimenea'),
+  'flower bed': EsNoun.m('parterre'),
+  'footbridge': EsNoun.m('puente'),
+  'fountain': EsNoun.f('fuente'),
+  'hammock': EsNoun.f('hamaca'),
+  'hay bale': EsNoun.f('paca de heno'),
+  'hedge': EsNoun.m('seto'),
+  'ice hole': EsNoun.m('agujero en el hielo'),
+  'kiosk': EsNoun.m('quiosco'),
+  'ladder': EsNoun.f('escalera'),
+  'lamp': EsNoun.f('farola'),
+  'lantern': EsNoun.m('farol'),
+  'lifeboat': EsNoun.m('bote salvavidas'),
+  'locker': EsNoun.f('taquilla'),
+  'log': EsNoun.m('tronco'),
+  'log pile': EsNoun.m('montón de leña'),
+  'long bench': EsNoun.m('banco largo'),
+  'long rug': EsNoun.f('alfombra larga'),
+  'long sofa': EsNoun.m('sofá largo'),
+  'long table': EsNoun.f('mesa larga'),
+  'mannequin': EsNoun.m('maniquí'),
+  'mat': EsNoun.f('esterilla'),
+  'paint pot': EsNoun.m('bote de pintura'),
+  'palm': EsNoun.f('palmera'),
+  'phone box': EsNoun.f('cabina telefónica'),
+  'piano': EsNoun.m('piano'),
+  'picnic blanket': EsNoun.f('manta de pícnic'),
+  'pig': EsNoun.m('cerdo'),
+  'pillar': EsNoun.m('pilar'),
+  'pine tree': EsNoun.m('pino'),
+  'plant': EsNoun.f('planta'),
+  'pool table': EsNoun.f('mesa de billar'),
+  'postbox': EsNoun.m('buzón'),
+  'printer': EsNoun.f('impresora'),
+  'raft': EsNoun.f('balsa'),
+  // One clump of them is one object; Spanish says it in the plural too.
+  'reeds': EsNoun.mp('juncos'),
+  'rickshaw': EsNoun.m('rickshaw'),
+  'rock': EsNoun.f('roca'),
+  'rose bush': EsNoun.m('rosal'),
+  'rug': EsNoun.f('alfombra'),
+  'sack': EsNoun.m('saco'),
+  'screen': EsNoun.f('pantalla'),
+  'seat': EsNoun.m('asiento'),
+  'seesaw': EsNoun.m('balancín'),
+  'server': EsNoun.m('servidor'),
+  'shelf': EsNoun.m('estante'),
+  'skeleton': EsNoun.m('esqueleto'),
+  'sledge': EsNoun.m('trineo pequeño'),
+  'sleigh': EsNoun.m('trineo'),
+  'slide': EsNoun.m('tobogán'),
+  'snow pile': EsNoun.m('montón de nieve'),
+  'sofa': EsNoun.m('sofá'),
+  'speaker': EsNoun.m('altavoz'),
+  'stall': EsNoun.m('puesto'),
+  'statue': EsNoun.f('estatua'),
+  'stool': EsNoun.m('taburete'),
+  'stove': EsNoun.f('estufa'),
+  'suitcase': EsNoun.f('maleta'),
+  'sunbed': EsNoun.f('tumbona'),
+  'surfboard': EsNoun.f('tabla de surf'),
+  'swim ring': EsNoun.m('flotador'),
+  'swing': EsNoun.m('columpio'),
+  'table': EsNoun.f('mesa'),
+  'tent': EsNoun.f('tienda de campaña'),
+  'towel': EsNoun.f('toalla'),
+  'tractor': EsNoun.m('tractor'),
+  'tree': EsNoun.m('árbol'),
+  'trophy': EsNoun.m('trofeo'),
+  'trough': EsNoun.m('abrevadero'),
+  'trunk': EsNoun.m('baúl'),
+  'umbrella': EsNoun.f('sombrilla'),
+  'vase': EsNoun.m('jarrón'),
+  'volleyball net': EsNoun.f('red de voleibol'),
+  'wagon': EsNoun.f('carreta'),
+  'wardrobe': EsNoun.m('armario'),
+  'washer': EsNoun.f('lavadora'),
+  'well': EsNoun.m('pozo'),
+  'workbench': EsNoun.m('banco de trabajo'),
+};
+
+/// Areas (`NameKind.area`): the label on the tab, with a capital. Every
+/// area takes "en" in Spanish ("en la Cocina", "en la Cubierta", "en el
+/// Camino"); what differs is the article.
+///
+/// A key that is two things in two places has an entry per place, keyed
+/// "place|key" (`WordingBase.placed`, 2026-12-01): a "Cabin" is a
+/// "Cabaña" in the forest and a "Camarote" on the ship; a "Hall" is the
+/// "Pasillo" of a home, the "Salón de actos" of a school and the
+/// "Vestíbulo" of a museum. The entry without a place is the general one.
+const Map<String, EsNoun> esAreas = <String, EsNoun>{
+  'Attic': EsNoun.m('Desván'),
+  'Avenue': EsNoun.f('Avenida'),
+  'Backstage': EsNoun.mp('Camerinos'),
+  'Bakery': EsNoun.f('Panadería'),
+  'Bank': EsNoun.m('Banco'),
+  'Bar': EsNoun.m('Bar'),
+  'Barn': EsNoun.m('Granero'),
+  'Base Camp': EsNoun.m('Campamento base'),
+  'Bathroom': EsNoun.m('Baño'),
+  'Bedroom': EsNoun.m('Dormitorio'),
+  'Bistro': EsNoun.m('Bistró'),
+  'Boat House': EsNoun.f('Casa de botes'),
+  'Bookshop': EsNoun.f('Librería'),
+  'Boulevard': EsNoun.m('Bulevar'),
+  'Bow': EsNoun.f('Proa'),
+  'Break Room': EsNoun.f('Sala de descanso'),
+  'Bridge': EsNoun.m('Puente'),
+  'Bus Stop': EsNoun.f('Parada'),
+  'Cabin': EsNoun.f('Cabaña'),
+  'ship|Cabin': EsNoun.m('Camarote'),
+  'Cafe': EsNoun.m('Café'),
+  'Campsite': EsNoun.f('Acampada'),
+  'Canal': EsNoun.m('Canal'),
+  'Canal Side': EsNoun.f('Orilla del canal'),
+  'Canteen': EsNoun.m('Comedor'),
+  'Car Park': EsNoun.m('Parking'),
+  'Caravan Camp': EsNoun.m('Campamento'),
+  'Carpet Shop': EsNoun.f('Tienda de alfombras'),
+  'Cave': EsNoun.f('Cueva'),
+  'Cellar': EsNoun.m('Sótano'),
+  'Cells': EsNoun.fp('Celdas'),
+  'Chalet': EsNoun.m('Chalet'),
+  'Chapel': EsNoun.f('Capilla'),
+  'Chill-Out Tent': EsNoun.f('Carpa de relax'),
+  'Chocolate Shop': EsNoun.f('Chocolatería'),
+  'Christmas Market': EsNoun.m('Mercadillo'),
+  'Classroom': EsNoun.fa('Aula'),
+  'Clearing': EsNoun.m('Claro'),
+  'Clock Square': EsNoun.f('Plaza del reloj'),
+  'Coffee House': EsNoun.f('Cafetería'),
+  'Commentary Box': EsNoun.f('Cabina'),
+  'Courtyard': EsNoun.m('Patio'),
+  'Crowd Field': EsNoun.f('Explanada'),
+  'Deck': EsNoun.f('Cubierta'),
+  'Department Store': EsNoun.mp('Grandes almacenes'),
+  'Detectives': EsNoun.bare('Detectives', plural: true),
+  'Dining Car': EsNoun.m('Coche comedor'),
+  'Dino Room': EsNoun.f('Sala de dinos'),
+  'Dunes': EsNoun.fp('Dunas'),
+  'Engine': EsNoun.f('Locomotora'),
+  'Entrance': EsNoun.f('Entrada'),
+  'Evidence Room': EsNoun.f('Sala de pruebas'),
+  'Field': EsNoun.m('Campo'),
+  'Fir Forest': EsNoun.m('Abetal'),
+  'Fire Ring': EsNoun.f('Fogata'),
+  'First Class': EsNoun.bare('Primera clase', fem: true),
+  'Fishing Hut': EsNoun.f('Caseta de pesca'),
+  'Flat 1': EsNoun.m('Piso 1'),
+  'Flat 2': EsNoun.m('Piso 2'),
+  'Flower Rows': EsNoun.fp('Hileras de flores'),
+  'Food Court': EsNoun.m('Merendero'),
+  'Front Desk': EsNoun.f('Recepción'),
+  'Frozen Pond': EsNoun.m('Estanque helado'),
+  'Gallery': EsNoun.f('Galería'),
+  'Galley': EsNoun.f('Cocina'),
+  'Garage': EsNoun.m('Garaje'),
+  'Garden': EsNoun.m('Jardín'),
+  'Ghat': EsNoun.m('Ghat'),
+  'Gift Shop': EsNoun.f('Tienda'),
+  'Green': EsNoun.m('Prado'),
+  'Greenhouse': EsNoun.m('Invernadero'),
+  'Gym': EsNoun.m('Gimnasio'),
+  'Hall': EsNoun.m('Pasillo'),
+  'school|Hall': EsNoun.m('Salón de actos'),
+  'museum|Hall': EsNoun.m('Vestíbulo'),
+  'Hay Loft': EsNoun.m('Pajar'),
+  'High Dunes': EsNoun.fp('Dunas altas'),
+  'High Street': EsNoun.f('Calle mayor'),
+  'Hold': EsNoun.f('Bodega'),
+  'House': EsNoun.f('Casa'),
+  'Ice Rink': EsNoun.f('Pista de hielo'),
+  'Inn': EsNoun.f('Posada'),
+  'Interview Room': EsNoun.bare('Interrogatorios', plural: true),
+  'Island': EsNoun.f('Isla'),
+  'Jetty': EsNoun.m('Embarcadero'),
+  'Kiosk Corner': EsNoun.m('Rincón del quiosco'),
+  'Kitchen': EsNoun.f('Cocina'),
+  'Lake': EsNoun.m('Lago'),
+  'Lamp Shop': EsNoun.f('Tienda de lámparas'),
+  'Laundry': EsNoun.f('Lavandería'),
+  'Lawn': EsNoun.m('Césped'),
+  'Library': EsNoun.f('Biblioteca'),
+  'Living Room': EsNoun.m('Salón'),
+  'Loading Bay': EsNoun.m('Muelle de carga'),
+  'Lobby': EsNoun.m('Vestíbulo'),
+  'Lounge': EsNoun.f('Sala de estar'),
+  'Luggage Car': EsNoun.m('Furgón'),
+  'Mail Room': EsNoun.m('Correo'),
+  'Main Road': EsNoun.f('Calle principal'),
+  'Main Stage': EsNoun.m('Gran escenario'),
+  'Market': EsNoun.m('Mercado'),
+  'Meeting Room': EsNoun.f('Sala de reuniones'),
+  'Old Gate': EsNoun.m('Portón viejo'),
+  'Open Ice': EsNoun.m('Hielo'),
+  'Open Office': EsNoun.f('Oficina'),
+  'Orchard': EsNoun.m('Huerto'),
+  'Paddock': EsNoun.m('Cercado'),
+  'Paint Room': EsNoun.f('Sala de pintura'),
+  'Palm Grove': EsNoun.m('Palmeral'),
+  'Pantry': EsNoun.f('Despensa'),
+  'Park': EsNoun.m('Parque'),
+  'Parlour': EsNoun.m('Salón'),
+  'Path': EsNoun.m('Camino'),
+  'Pier': EsNoun.m('Muelle'),
+  'Pine Wood': EsNoun.m('Pinar'),
+  'Pines': EsNoun.m('Pinar'),
+  'Playground': EsNoun.m('Recreo'),
+  'Plaza': EsNoun.f('Plaza'),
+  'Pond': EsNoun.m('Estanque'),
+  'Pool': EsNoun.f('Piscina'),
+  'Porch': EsNoun.m('Porche'),
+  'Post Office': EsNoun.bare('Correos'),
+  'Potting Shed': EsNoun.m('Cobertizo'),
+  'Practice Room': EsNoun.f('Sala de entreno'),
+  'Print Room': EsNoun.f('Sala de copias'),
+  'Pub': EsNoun.m('Pub'),
+  'Reception': EsNoun.f('Recepción'),
+  'Rental Hut': EsNoun.m('Alquiler'),
+  'Restaurant': EsNoun.m('Restaurante'),
+  'River': EsNoun.m('Río'),
+  'Riverbank': EsNoun.f('Orilla'),
+  'Road': EsNoun.f('Carretera'),
+  'Rocks': EsNoun.fp('Rocas'),
+  'Roof Terrace': EsNoun.f('Azotea'),
+  'Rooftop Garden': EsNoun.f('Azotea'),
+  'Rose Garden': EsNoun.f('Rosaleda'),
+  'Ruins': EsNoun.fp('Ruinas'),
+  'Sand': EsNoun.f('Arena'),
+  'Sea': EsNoun.m('Mar'),
+  'Second Class': EsNoun.bare('Segunda clase', fem: true),
+  'Server Room': EsNoun.f('Sala de servidores'),
+  'Shed': EsNoun.m('Cobertizo'),
+  'Shop': EsNoun.f('Tienda'),
+  'Shore': EsNoun.f('Orilla'),
+  'Skating Rink': EsNoun.f('Pista de patinaje'),
+  'Ski Lift': EsNoun.m('Telesilla'),
+  'Sleeper': EsNoun.m('Coche cama'),
+  'Sleigh Shed': EsNoun.m('Cobertizo'),
+  'Slope': EsNoun.f('Pista'),
+  'Snack Bar': EsNoun.f('Cantina'),
+  'Snowy Lane': EsNoun.f('Calle nevada'),
+  'Snowy Park': EsNoun.m('Parque nevado'),
+  'Snowy Yard': EsNoun.m('Patio nevado'),
+  'Spice Lane': EsNoun.f('Calle de especias'),
+  'Spring': EsNoun.m('Manantial'),
+  'Square': EsNoun.f('Plaza'),
+  'Stage': EsNoun.m('Escenario'),
+  'Stairwell': EsNoun.f('Escalera'),
+  'Stalls': EsNoun.fp('Cuadras'),
+  'Stands': EsNoun.fp('Gradas'),
+  'Station': EsNoun.f('Estación'),
+  'Station Hall': EsNoun.f('Estación'),
+  'Store Room': EsNoun.m('Almacén'),
+  'Street': EsNoun.f('Calle'),
+  'Study': EsNoun.m('Despacho'),
+  'Suite': EsNoun.f('Suite'),
+  'Summit': EsNoun.f('Cima'),
+  'Sun Terrace': EsNoun.f('Terraza al sol'),
+  'Sweet Shop': EsNoun.f('Dulcería'),
+  'Tack Room': EsNoun.f('Sala de monturas'),
+  'Tailor': EsNoun.f('Sastrería'),
+  'Tea Garden': EsNoun.m('Jardín de té'),
+  'Tea House': EsNoun.f('Casa de té'),
+  'Tea Room': EsNoun.m('Salón de té'),
+  'Tea Stall': EsNoun.m('Puesto de té'),
+  'Temple': EsNoun.m('Templo'),
+  'Temple Steps': EsNoun.f('Escalinata'),
+  'Tents': EsNoun.fp('Tiendas'),
+  'Terrace': EsNoun.f('Terraza'),
+  'Thicket': EsNoun.m('Matorral'),
+  'Ticket Gate': EsNoun.f('Entrada'),
+  'Town Hall': EsNoun.m('Ayuntamiento'),
+  'Toy Bench': EsNoun.f('Sala de juguetes'),
+  'Toy Shop': EsNoun.f('Juguetería'),
+  'Trading Tent': EsNoun.f('Carpa'),
+  'Tram Stop': EsNoun.f('Parada'),
+  'Tree House': EsNoun.f('Casa del árbol'),
+  'Tube Station': EsNoun.m('Metro'),
+  'Tulip Beds': EsNoun.mp('Tulipanes'),
+  'Warming Hut': EsNoun.m('Refugio'),
+  'Waterfall': EsNoun.f('Cascada'),
+  'Well Yard': EsNoun.m('Patio del pozo'),
+  'Woods': EsNoun.m('Bosque'),
+  'Wrapping Room': EsNoun.f('Sala de envolver'),
+  'Yard': EsNoun.m('Patio'),
+};
+
+/// Grids (`NameKind.grid`): the label above a grid when a case has two.
+/// In a sentence it follows "tablero": "en el tablero **Planta alta**".
+/// "Ground Floor" and "First Floor" are the British ones: "Planta baja"
+/// and "Primera planta".
+const Map<String, String> esGrids = <String, String>{
+  'Downstairs': 'Planta baja',
+  'Upstairs': 'Planta alta',
+  'North Beach': 'Playa norte',
+  'South Beach': 'Playa sur',
+  'East Woods': 'Bosque este',
+  'West Woods': 'Bosque oeste',
+  'Old Town': 'Ciudad vieja',
+  'New Town': 'Ciudad nueva',
+  'Farmyard': 'Corral',
+  'Fields': 'Campos',
+  'Ground Floor': 'Planta baja',
+  'First Floor': 'Primera planta',
+  'Front Cars': 'Vagones delanteros',
+  'Rear Cars': 'Vagones traseros',
+  'Upper Deck': 'Cubierta superior',
+  'Lower Deck': 'Cubierta inferior',
+  'Lakeside': 'Orilla del lago',
+  'Hillside': 'Ladera',
+  'North Park': 'Parque norte',
+  'South Park': 'Parque sur',
+  'Toy Floor': 'Planta de juguetes',
+  'Packing Floor': 'Planta de envíos',
+  'Stalls': 'Cuadras',
+  'Paddock': 'Cercado',
+  'Upper Village': 'Pueblo alto',
+  'Lower Village': 'Pueblo bajo',
+  'Arena Floor': 'Pista central',
+  'Upper Level': 'Nivel superior',
+  'Lower Floors': 'Plantas bajas',
+  'Upper Floors': 'Plantas altas',
+  'Left Bank': 'Orilla izquierda',
+  'Right Bank': 'Orilla derecha',
+  'Old Market': 'Mercado viejo',
+  'New Market': 'Mercado nuevo',
+  'Main Field': 'Campo principal',
+  'Far Field': 'Campo lejano',
+  'East Oasis': 'Oasis este',
+  'West Oasis': 'Oasis oeste',
+  'North Bank': 'Orilla norte',
+  'South Bank': 'Orilla sur',
+  'Old Bazaar': 'Bazar viejo',
+  'New Bazaar': 'Bazar nuevo',
+  'North Side': 'Parte norte',
+  'South Side': 'Parte sur',
+  'Uptown': 'Parte alta',
+  'Downtown': 'Centro',
+  'Upper Slope': 'Pista alta',
+  'Lower Slope': 'Pista baja',
+  'North Shore': 'Orilla norte',
+  'South Shore': 'Orilla sur',
+  'Cabin': 'Cabaña',
+  'Yard': 'Patio',
+};
+
+/// Places (`NameKind.place`): the id of a setting, as the line under a
+/// case in the list says it.
+const Map<String, String> esPlaces = <String, String>{
+  'home': 'Casa',
+  'beach': 'Playa',
+  'forest': 'Bosque',
+  'city': 'Ciudad',
+  'farm': 'Granja',
+  'school': 'Escuela',
+  'train': 'Tren',
+  'ship': 'Barco',
+  'camp': 'Campamento',
+  'hotel': 'Hotel',
+  'park': 'Parque',
+  'museum': 'Museo',
+  'cabin': 'Cabaña',
+  'workshop': 'Taller',
+  'stable': 'Establo',
+  'village': 'Pueblo',
+  'office': 'Oficina',
+  'police': 'Comisaría',
+  'arena': 'Estadio de e-sports',
+  'flats': 'Edificio de pisos',
+  'paris': 'Cruce de París',
+  'flowers': 'Mercado de flores',
+  'festival': 'Festival de música',
+  'desert': 'Oasis del desierto',
+  'jungle': 'Selva',
+  'cairo': 'Bazar de El Cairo',
+  'india': 'Calle de la India',
+  'london': 'Londres',
+  'wintertown': 'Pueblo invernal',
+  'wintercity': 'Ciudad invernal',
+  'ski': 'Pista de esquí',
+  'frozenlake': 'Lago helado',
+};
+
+/// What somebody can wear (`NameKind.trait`). No article in Spanish:
+/// "con sombrero", "sin gafas", "llevaban bufanda".
+const Map<String, EsNoun> esTraits = <String, EsNoun>{
+  'hat': EsNoun.m('sombrero'),
+  'glasses': EsNoun.fp('gafas'),
+  'scarf': EsNoun.f('bufanda'),
+};
+
+/// Door and window (`NameKind.opening`).
+const Map<String, EsNoun> esOpenings = <String, EsNoun>{
+  'door': EsNoun.f('puerta'),
+  'window': EsNoun.f('ventana'),
+};
+
+/// What a case is about: its noun, the stem of what happened to it
+/// ("robad" + o/a) and what the one who shared its area did, as the
+/// verb alone ("se llevó", "encontró").
+class EsFind {
+  const EsFind(this.noun, this.stem, this.did, {this.animal = false});
+  final EsNoun noun;
+  final String stem;
+  final String did;
+
+  /// A mouse or a kitten: "encontró **al** ratón".
+  final bool animal;
+
+  /// "robada", "perdido".
+  String get what => '$stem${noun.o}';
+
+  /// "se llevó la cartera", "encontró al ratón".
+  String get didIt =>
+      '$did ${animal ? '${noun.al} ${noun.word}' : noun.withEl}';
+}
+
+/// The finds of the everyday stories (`NameKind.find`).
+const Map<String, EsFind> esFinds = <String, EsFind>{
+  'victim': EsFind(EsNoun.f('víctima'), '', ''),
+  'wallet': EsFind(EsNoun.f('cartera'), 'robad', 'se llevó'),
+  'gun': EsFind(EsNoun.f('pistola'), 'escondid', 'escondió'),
+  'necklace': EsFind(EsNoun.m('collar'), 'robad', 'se llevó'),
+  'mouse': EsFind(EsNoun.m('ratón'), 'escondid', 'encontró', animal: true),
+  'kitten': EsFind(EsNoun.m('gatito'), 'perdid', 'encontró', animal: true),
+  'fish': EsFind(EsNoun.m('pescado'), 'escondid', 'encontró'),
+  'wool': EsFind(EsNoun.m('ovillo de lana'), 'perdid', 'encontró'),
+};
+
+/// What is lost at Christmas (`NameKind.lost`).
+const Map<String, EsFind> esLost = <String, EsFind>{
+  'present': EsFind(EsNoun.m('regalo'), 'perdid', 'encontró'),
+  'star': EsFind(EsNoun.f('estrella'), 'perdid', 'encontró'),
+  'bell': EsFind(EsNoun.m('cascabel'), 'perdid', 'encontró'),
+  'mitten': EsFind(EsNoun.f('manopla'), 'perdid', 'encontró'),
+  'candy_cane': EsFind(EsNoun.m('bastón de caramelo'), 'perdid', 'encontró'),
+  'snow_globe': EsFind(EsNoun.f('bola de nieve'), 'perdid', 'encontró'),
+  'stocking': EsFind(EsNoun.m('calcetín'), 'perdid', 'encontró'),
+  'wreath': EsFind(EsNoun.f('corona'), 'perdid', 'encontró'),
+  'toy_train': EsFind(EsNoun.m('tren de juguete'), 'perdid', 'encontró'),
+  'toy_drum': EsFind(EsNoun.m('tambor de juguete'), 'perdid', 'encontró'),
+};
+
+/// The names, in Spanish, and the small pieces every sentence is made of.
+mixin EsNames on WordingBase {
+  /// The noun of object [key]; the key itself as a masculine noun when
+  /// the table has none (a test finds a missing entry).
+  EsNoun objectNoun(String key) => esObjects[key] ?? EsNoun.m(key);
+
+  /// The noun of area [key] as it is said in [place] (a setting's id).
+  EsNoun areaNoun(String key, [String? place]) =>
+      placed(esAreas, key, place) ?? EsNoun.m(key);
+
+  EsFind findWords(Find find) =>
+      esLost[find.key] ??
+      esFinds[find.key] ??
+      EsFind(EsNoun.m(find.key), 'perdid', 'encontró');
+
+  @override
+  bool knows(NameKind kind, String key) => switch (kind) {
+    NameKind.object => esObjects.containsKey(key),
+    NameKind.area => esAreas.containsKey(key),
+    NameKind.place => esPlaces.containsKey(key),
+    NameKind.grid => esGrids.containsKey(key),
+    NameKind.trait => esTraits.containsKey(key),
+    NameKind.find => esFinds.containsKey(key),
+    NameKind.lost => esLost.containsKey(key),
+    NameKind.opening => esOpenings.containsKey(key),
+    NameKind.titleNoun => esTitleNouns.containsKey(key),
+    NameKind.titleAdjective => esTitleAdjectives.containsKey(key),
+  };
+
+  @override
+  String name(NameKind kind, String key, {String? place}) => switch (kind) {
+    NameKind.object => esObjects[key]?.word ?? key,
+    NameKind.area => placed(esAreas, key, place)?.word ?? key,
+    NameKind.place => esPlaces[key] ?? key,
+    NameKind.grid => esGrids[key] ?? key,
+    NameKind.trait => esTraits[key]?.word ?? key,
+    NameKind.find => esFinds[key]?.noun.word ?? key,
+    NameKind.lost => esLost[key]?.noun.word ?? key,
+    NameKind.opening => esOpenings[key]?.word ?? key,
+    NameKind.titleNoun => esTitleNouns[key]?.word ?? key,
+    NameKind.titleAdjective => esTitleAdjectives[key]?.m ?? key,
+  };
+
+  @override
+  Map<String, String> forms(NameKind kind, String key, {String? place}) {
+    if (!knows(kind, key)) return <String, String>{'nombre': key};
+    switch (kind) {
+      case NameKind.object:
+      case NameKind.opening:
+        final n = kind == NameKind.object ? esObjects[key]! : esOpenings[key]!;
+        return <String, String>{
+          'un': n.withUn,
+          'negado': n.plural
+              ? '${n.withUn} (tras preposición); ${n.word} (tras verbo)'
+              : '${n.ningun} ${n.word}',
+          'el': n.withEl,
+          'del': n.withDel,
+        };
+      case NameKind.area:
+        final n = placed(esAreas, key, place)!;
+        return <String, String>{
+          'en': 'en ${n.withEl}',
+          'el': n.withEl,
+          'del': n.withDel,
+        };
+      case NameKind.grid:
+        final g = esGrids[key]!;
+        return <String, String>{
+          'en': 'en el tablero $g',
+          'del': 'del tablero $g',
+        };
+      case NameKind.trait:
+        final n = esTraits[key]!;
+        return <String, String>{
+          'con': 'con ${n.word}',
+          'sin': 'sin ${n.word}',
+          'llevar': 'llevaban ${n.word}',
+        };
+      case NameKind.find:
+      case NameKind.lost:
+        final f = kind == NameKind.find ? esFinds[key]! : esLost[key]!;
+        return <String, String>{
+          'el': f.noun.withEl,
+          'del': f.noun.withDel,
+          'tarjeta': capital(f.noun.word),
+          if (f.stem.isNotEmpty) ...<String, String>{
+            'qué le pasó': '${f.noun.withEl} ${f.what}',
+            'qué hizo quien estaba con él': f.didIt,
+            'pronombre': 'colóca${f.noun.fem ? 'la' : 'lo'}',
+          },
+        };
+      case NameKind.place:
+        return <String, String>{'nombre': esPlaces[key]!};
+      case NameKind.titleNoun:
+        final n = esTitleNouns[key]!;
+        return <String, String>{
+          'el': n.withEl,
+          'título': titleFrom('Lost', key),
+          'título (delante)': titleFrom('Last', key),
+        };
+      case NameKind.titleAdjective:
+        final a = esTitleAdjectives[key]!;
+        return <String, String>{
+          'm': a.of(const EsNoun.m('')),
+          'f': a.of(const EsNoun.f('')),
+          'mp': a.of(const EsNoun.mp('')),
+          'fp': a.of(const EsNoun.fp('')),
+          if (a.before) 'lugar': 'delante del nombre',
+        };
+    }
+  }
+
+  /// "El sillón curioso", "La última llave", "El hacha rota", "Las
+  /// esposas perdidas": the article, the noun, and the adjective behind
+  /// it and agreeing with it; a few adjectives stand in front.
+  @override
+  String titleFrom(String adjective, String noun) {
+    final n = esTitleNouns[noun];
+    final a = esTitleAdjectives[adjective];
+    if (n == null || a == null) return 'The $adjective $noun';
+    if (a.before) {
+      // "La última hacha": the article is "la" away from the noun.
+      final art = n.plural ? n.el : (n.fem ? 'la' : 'el');
+      return '${capital(art)} ${a.of(n)} ${n.word}';
+    }
+    return '${capital(n.el)} ${n.word} ${a.of(n)}';
+  }
+
+  /// What is lost at Christmas goes by its own name in the list of
+  /// people ("Star"); nobody else's name changes.
+  @override
+  String personName(Person person) {
+    if (!person.isThing) return person.name;
+    final key = person.name.toLowerCase().replaceAll(' ', '_');
+    final lost = esLost[key];
+    return lost == null ? person.name : capital(lost.noun.word);
+  }
+}

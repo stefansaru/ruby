@@ -1,0 +1,384 @@
+/// Everything the game says, as one interface. A language is one class
+/// that implements it (docs/process/AddingALanguage.md).
+///
+/// A wording is given STRUCTURE, never English: the clue object, the case,
+/// the story, the solver's step. It answers with a finished sentence in
+/// its language, with its own word order, agreement and contractions.
+/// English (en/en_gb.dart) is the reference: read it beside this file.
+///
+/// Marks in what a wording returns (marks.dart):
+///
+/// - `**bold**` round the key words, everywhere;
+/// - `[[term|words]]` round the words of a glossary term, and
+///   `[[obj:sit:chair|chaise]]` round an object's name, in [Wording.clue]
+///   only.
+///
+/// What a wording never changes: the people's names (but see
+/// [Wording.personName]), the numbers of rows and columns, and the
+/// meaning: `Clue.holds` decides what is true.
+library;
+
+import '../clue.dart';
+import '../logic_solver.dart';
+import '../model.dart';
+import '../story.dart';
+import '../tier.dart';
+import 'language.dart';
+
+/// The kinds of name a case stores in English and a language says its own
+/// way. The English name is the key.
+enum NameKind {
+  /// "chair", "long table": [ObjectKind.name].
+  object,
+
+  /// "Kitchen", "Living Room": [AreaDef.name]. Written on a narrow tab on
+  /// the wall: keep it short. The one kind of name that is asked for with
+  /// its place ([Wording.name]): a "Cabin" is a hut in the forest and a
+  /// room on the ship.
+  area,
+
+  /// "home", "beach": the id of a setting, as a case header stores it.
+  place,
+
+  /// "Upstairs", "Upper Deck": [GridDef.label], shown above a grid when a
+  /// case has two.
+  grid,
+
+  /// "hat", "glasses", "scarf": what a statement can count people by.
+  trait,
+
+  /// "victim", "wallet", "gun", "necklace", "mouse", "kitten", "fish",
+  /// "wool": [Find.key] of the everyday stories.
+  find,
+
+  /// "star", "candy_cane": [CaseDef.lost], one of `lostThings`.
+  lost,
+
+  /// "door", "window".
+  opening,
+
+  /// "Armchair", "Coffee Mug", "Candy Cane": the noun of a case title.
+  titleNoun,
+
+  /// "Curious", "Midnight": the adjective of a case title.
+  titleAdjective,
+}
+
+abstract class Wording {
+  const Wording();
+
+  /// Which language this is.
+  Language get language;
+
+  /// True when the language is complete and may be offered in the menu.
+  /// A language under way says false; its translator turns it to true as
+  /// the last step, in their own file.
+  bool get ready;
+
+  // ------------------------------------------------------------------
+  // Names
+  // ------------------------------------------------------------------
+
+  /// True when this language has its own entry for [key]. English knows
+  /// every name: the key is the name.
+  bool knows(NameKind kind, String key);
+
+  /// [key] as it stands alone: on the area's tab, on a grid's tile, in a
+  /// list. Objects, traits and finds in the case of running text
+  /// ("chair"), areas, places and grids as a label ("Kitchen"). An unknown
+  /// key comes back unchanged.
+  ///
+  /// [place] is the id of the setting the name is said in ("forest",
+  /// "ship": [CaseDef.setting]), given with every area of a case (since
+  /// 2026-12-01): the same key can be two things, a "Cabin" a hut in the
+  /// forest and a room on the ship, a "Hall" the hall of a home, of a
+  /// school and of a museum. A language answers with its word for that
+  /// place when it has one and with its general word otherwise
+  /// (`WordingBase.placed`). Without [place], and for every other kind,
+  /// the general word. English says one word everywhere.
+  String name(NameKind kind, String key, {String? place});
+
+  /// Every form of [key] this language's sentences use, each under a short
+  /// label ("a": "a chair"; "in": "in the Kitchen"). Read by the review
+  /// prompt and by the tests; no sentence is built from it. [place] as in
+  /// [name].
+  Map<String, String> forms(NameKind kind, String key, {String? place});
+
+  /// What a list of names in this language is sorted by: [name] in lower
+  /// case with what the alphabet does not tell apart taken away ("árbol"
+  /// sorts as "arbol"), and what it does tell apart kept in its place
+  /// (Spanish "ñ" after "n", Polish "ł" after "l"). Two keys are compared
+  /// as strings. The glossary's list of objects is in this order.
+  String sortKey(String name);
+
+  /// The name of [person] as shown. English: the name itself. A language
+  /// may only change a name whose first letter stays: it is the letter on
+  /// the grid.
+  String personName(Person person);
+
+  /// The title of a case. [stored] is the English title the pack holds:
+  /// "The Curious Armchair" ("The", an adjective, a noun), or a lesson's
+  /// hand-written title. A part this language does not know falls back to
+  /// [stored].
+  String caseTitle(String caseId, String stored);
+
+  /// The name of a square as a player reads it, by its column and its
+  /// row, both numbers, as they would stand inside a sentence: English
+  /// "column 2, row 3", and with two grids "column 2, row 3 (Upstairs)"
+  /// with the grid in this language. The one place a square is named
+  /// (APP-GAM-014): cards, hints and lessons all ask here.
+  String square(CaseDef c, int cell);
+
+  // ------------------------------------------------------------------
+  // Statements and the lines of a case
+  // ------------------------------------------------------------------
+
+  /// The sentence of [clue] in case [c], told in [mode]; [about] tells it
+  /// about that find whatever the case's turn is. With `**` and link
+  /// marks. It must say exactly what `clue.holds` tests.
+  String clue(CaseDef c, Clue clue, Mode mode, [Find? about]);
+
+  /// The case rules that go beyond the base rules, as sentences, in the
+  /// story of [mode]. The rule that no two were next to each other binds
+  /// the silent piece too (the mouse, the lost star), so with the cats and
+  /// at Christmas it names nobody: "No two were next to each other", not
+  /// "no two cats".
+  List<String> rules(CaseDef c, Mode mode);
+
+  /// A case rule as a line above the statements: "Rule: ...".
+  String ruleLine(String rule);
+
+  /// The line on the card of the silent piece.
+  String victimLine(CaseDef c, Mode mode);
+
+  /// The line shown when the case is solved; [pos] is the answer.
+  String solvedLine(CaseDef c, List<int> pos, Mode mode);
+
+  /// The name on the card of person [p]: the thing's own for a thing.
+  String pieceTitle(CaseDef c, int p, Mode mode);
+
+  /// What follows the name on a card for someone who wears [traits]:
+  /// " (hat, glasses)". Empty for nobody.
+  String traitsNote(Iterable<String> traits);
+
+  /// The game in three steps, for the "How to play" sheet of the books.
+  List<String> howToPlay(Mode mode);
+
+  // ------------------------------------------------------------------
+  // Hints
+  // ------------------------------------------------------------------
+
+  /// One sentence saying what a solver step shows. [lie] is the index of
+  /// the false statement, when the hint rests on it.
+  String step(CaseDef c, LogicStep s, Mode mode, int? lie);
+
+  /// The step of a hint's walk that takes away the squares in the rows
+  /// and columns of the people already placed: "Not in a row or column
+  /// that is already taken." [person] is whose marks are on the grid.
+  String hintTaken(CaseDef c, int person, Mode mode);
+
+  /// Said with the step that leaves one mark, which turns green: "One
+  /// square is left for **Cora**."
+  String hintOneLeft(CaseDef c, int person, Mode mode);
+
+  /// The last step of a walk the solver's steps did not finish (rare: a
+  /// liar case from some boards): "Only this square is left for
+  /// **Cora**."
+  String hintOnlyLeft(CaseDef c, int person, Mode mode);
+
+  /// Why [person] is on a wrong square: statement [clue] of theirs (an
+  /// index into the case's clues) is not true there. The statement is
+  /// quoted: "**Cora** said: She was beside a **boat**. This square does
+  /// not fit that statement."
+  String hintWrongStatement(CaseDef c, int person, int clue, Mode mode);
+
+  /// Why [person] is on a wrong square: [other], who is placed right, is
+  /// in the same row or column, or touches them in a no-touch case.
+  String hintWrongClash(
+    CaseDef c,
+    int person,
+    int other,
+    Clash clash,
+    Mode mode,
+  );
+
+  /// After the steps that ruled the square out: "So this square is not
+  /// one of those left for **Cora**."
+  String hintNotAmong(CaseDef c, int person, Mode mode);
+
+  /// What ends every hint about a wrong placement: "Take **Cora** off
+  /// this square and place her elsewhere."
+  String hintTakeOff(CaseDef c, int person, Mode mode);
+
+  /// "Step 2 of 5" in the bar of a hint.
+  String hintStepOf(int number, int of);
+
+  /// The button in the bar of a long hint that goes straight to its last
+  /// step: "Last step".
+  String get hintLastButton;
+
+  /// The button in the bar of a hint that goes back one step: "Previous"
+  /// (owner, 2026-12-01, problem 27).
+  String get hintPreviousButton;
+
+  // ------------------------------------------------------------------
+  // The glossary
+  // ------------------------------------------------------------------
+
+  /// The word of term [id] as a heading: "Beside".
+  String termTitle(String id);
+
+  /// The explanation of term [id] in the story of [mode], with `**`.
+  String termText(String id, Mode mode);
+
+  String get glossaryLabel;
+  String get objectsHeading;
+
+  /// What the card of an object says under its name: "Someone can be on
+  /// it." for one that can be stood on, "It fills its square: nobody can
+  /// be there." for one that blocks. [object] is the object's key (its
+  /// English name, as [name] takes it), so that "it" can agree with the
+  /// noun: "il/elle", "él/ella", a plural-only noun.
+  String objectSits(String object);
+  String objectBlocks(String object);
+
+  /// What the card of an object that covers more than one square says.
+  /// [object] is its key, as in [objectSits]. [squares] is how many, and [most] the larger number when the object
+  /// comes in two sizes ("It covers 2 or 3 squares."). [sit] is whether
+  /// somebody can be on it: only then does the card add that someone on
+  /// one of its squares is on it and not beside it.
+  String objectCovers(String object, int squares, {int? most, bool sit = true});
+
+  // ------------------------------------------------------------------
+  // The lessons
+  // ------------------------------------------------------------------
+
+  /// A lesson's words in this language: a step's title or text, a lesson's
+  /// "teaches" line or its title. All but the title have their
+  /// placeholders filled afterwards ([lessonWord]); the "teaches" line too
+  /// since 2026-12-01, so a translation of it may use `{ones}` where the
+  /// English has no placeholder. [english] is the source, as
+  /// tool/write_lessons.py holds it, placeholders included; [lessonId] is
+  /// "lesson-03". English returns [english].
+  String lessonString(String english, [String? lessonId]);
+
+  /// What a placeholder of a lesson step stands for: `{V}`, `{TheV}`,
+  /// `{culprit}`, `{one}`, `{ones}`, `{Ones}`, `{man}`, `{men}`, `{Men}`,
+  /// `{women}` (whom a statement counts by "he" and "she": men and women,
+  /// males and females of the cats, boys and girls at Christmas; owner,
+  /// 2026-12-01), a person's letter (`{A}`),
+  /// each optionally with a form this language defines (`{V:acc}`,
+  /// `{A:gen}`); and `{sq:D3}`, a square of the lesson's case, where
+  /// [form] is the square's key in the lesson's data ("D3", or "2:C2" on
+  /// the second grid; `lessonSquare` reads it) and the answer is its name
+  /// as [square] says it. Null for one that means nothing: it is left as
+  /// written, and a test finds it.
+  String? lessonWord(String key, String? form, CaseDef c, Mode mode);
+
+  /// The English lines this language has its own text for: the keys of its
+  /// lesson table. A test fails when one of them is no longer a line of
+  /// the lessons (the English changed: the translation is stale), and when
+  /// a line of the lessons is missing.
+  Iterable<String> get lessonSources;
+
+  // ------------------------------------------------------------------
+  // For the checks
+  // ------------------------------------------------------------------
+
+  /// What this language says exactly as English does, on purpose: "Menu"
+  /// in French, a place name that is not translated. The checks that look
+  /// for English left in a translation pass these by. Whole strings, as
+  /// the screen shows them; and any English name of an object or an area
+  /// that is also a word of this language with another meaning (the
+  /// French "car"), so that it is not taken for a name left untranslated.
+  Set<String> get sameAsEnglish;
+
+  // ------------------------------------------------------------------
+  // Screens
+  // ------------------------------------------------------------------
+
+  String get appTitle;
+  String get christmasTitleBar;
+  String get lessonsLabel;
+  String tierLabel(Tier tier);
+  String modeLabel(Mode mode);
+
+  /// The line under a case in the list: "Home  ·  5x5  ·  5 people".
+  /// [place] is the setting's id, [size] is "5x5" or "4x4 + 4x4". [people]
+  /// is everyone on the grid, THE SILENT PIECE INCLUDED (it is what the
+  /// header of a case counts). [mode] is the story the list is shown in:
+  /// the cats' list counts cats and the Christmas list friends (owner,
+  /// 2026-12-01), and the silent piece is neither, so both say one fewer:
+  /// "Home  ·  5x5  ·  4 cats", "Cabin  ·  5x5  ·  4 friends".
+  String packLine(String place, String size, int people, Mode mode);
+
+  /// What a screen reader says for the tick of a solved case in the list.
+  String get solvedMark;
+
+  String get menuLabel;
+  String get headsLabel;
+  String get lettersLabel;
+  String get languageLabel;
+
+  /// The checked menu entry that shows or hides the numbers round the
+  /// grid, and the entry that opens the page of licences.
+  String get gridNumbersLabel;
+
+  /// The checked menu entry that turns the sound effects on and off.
+  String get soundLabel;
+  String get licensesLabel;
+
+  String get randomLabel;
+  String get randomMaking;
+  String get randomMakingLong;
+  String get randomCancel;
+
+  /// The button beside "Back to the list" on the solved card of a case
+  /// made on request: makes another of the same level and story (owner,
+  /// 2026-12-01; GEN-037).
+  String get randomAnother;
+
+  String get noticeBlocked;
+  String get noticeMisfit;
+  String get noticeSolved;
+  String get noticeNoRandomCase;
+
+  /// The last line of the card of [person] of case [c] when they stand on
+  /// a wrong square: "Incorrectly placed." The person, the case and the
+  /// story are given so that the sentence can agree ("Mal placée."); the
+  /// person can be the silent piece (a victim, a mouse, a thing).
+  String noticeMisplaced(CaseDef c, int person, Mode mode);
+
+  /// Added to [noticeMisplaced] when every statement of theirs has its
+  /// tick all the same: "Place on a different square that meets these
+  /// criteria."
+  String noticeFitsButWrong(CaseDef c, int person, Mode mode);
+
+  /// The buttons and marks of the case screen.
+  String get hintButton;
+  String get restartButton;
+
+  /// The small question when Start again is tapped on a board with
+  /// someone on it (owner, 2026-12-01; APP-GAM-005): "Clear the board?",
+  /// and its two answers, "Clear" and "Cancel".
+  String get restartAsk;
+  String get restartClear;
+  String get restartCancel;
+  String get closeButton;
+
+  /// The button over a zoomed grid that brings all of it back into view.
+  String get zoomResetButton;
+  String get moreButton;
+  String get fitsMark;
+  String get doesNotFitMark;
+  String get caseSolved;
+  String get nextCase;
+  String get nextLesson;
+  String get backToList;
+
+  /// The buttons of the walkthrough card.
+  String get walkSkip;
+  String get walkNext;
+  String get walkDone;
+  String get walkYourMove;
+}

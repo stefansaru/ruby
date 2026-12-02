@@ -1,0 +1,81 @@
+/// Romanian (docs/process/AddingALanguage.md).
+///
+/// This file belongs to the translator of Romanian. Nothing outside this
+/// folder changes for the language: lang.dart already lists [WordingRo],
+/// and offers it once [WordingRo.ready] says true.
+///
+///   ro_names.dart       objects, areas, grids, places, finds, lost things
+///   ro_titles.dart      the nouns and adjectives of the case titles
+///   ro_statements.dart  statements, case rules
+///   ro_story.dart       the card of the silent piece, the solved line,
+///                       hints, "How to play"
+///   ro_ui.dart          menus, buttons, notices, lesson placeholders
+///   ro_glossary.dart    the glossary's titles and explanations
+///   ro_lessons.dart     the thirteen lessons
+///
+/// THE TERMINOLOGY. One Romanian word per term, everywhere: statements,
+/// hints, glossary, lessons.
+///
+/// | English | Romanian | Note |
+/// |---|---|---|
+/// | square | căsuță (căsuța, căsuțe) | what Romanian Sudoku and crossword players call a cell; "pătrat" is the shape, "pătrățel" is a notebook's |
+/// | row | rând (rândul 3) | "pe rândul 3" |
+/// | column | coloană (coloana 2) | "pe coloana 2"; a square is "coloana 2, rândul 3" |
+/// | grid | grilă | "pe grila **Etaj**" |
+/// | area | zonă | not "cameră": the Sea and the Street are areas too |
+/// | object | obiect | |
+/// | in (an area) | în; pe, la, printre for some areas | each area keeps its preposition |
+/// | on (an object) | pe | |
+/// | beside | lângă | never said of anything else: two pieces that touch are "pe căsuțe vecine" |
+/// | in front of | în fața (unei uși, unei ferestre) | |
+/// | on exactly N sides | pe exact N laturi | "avea câte un copac pe exact 2 laturi" |
+/// | edge | margine (marginea grilei) | |
+/// | corner | colț (al grilei, al zonei) | |
+/// | in the row / column | pe rândul său / pe coloana sa | |
+/// | see | a vedea ("putea vedea") | |
+/// | above, below | mai sus, mai jos (decât) | a comparison: no genitive of a name is needed |
+/// | left, right | mai la stânga, mai la dreapta (decât) | |
+/// | exactly | exact | |
+/// | diagonal | diagonală | |
+/// | step | pas, pași | |
+/// | same area | aceeași zonă | |
+/// | alone | singur, singură | |
+/// | alone with | singur cu, singură cu | |
+/// | other(s) | "mai era", "mai erau" | "În zona sa mai erau exact 2 persoane." |
+/// | the only one | doar el, doar ea | "singurul" would be too close to "singur" |
+/// | everyone except | toți în afară de | |
+/// | more | mai mulți, mai multe | |
+/// | statement | afirmație | the word of school logic: an "afirmație" is true or false |
+/// | hint | indiciu | |
+/// | case | caz | |
+/// | rule | regulă | |
+/// | victim | victimă | |
+/// | murderer | criminalul, criminala | |
+/// | person, people | persoană, persoane; bărbat, femeie | |
+/// | cat(s) | pisică, pisici; counted by "he" and "she": mascul, femelă; counted with a mouse or a kitten in the silent place: animal | the mouse in the silent place is counted and is no cat, so "motan" would be wrong of it; owner's ruling of 2026-12-01 |
+/// | (Christmas) | prieten, prieteni; băiat, fată | |
+/// | to place | a pune ("pune-l", "pune-o") | |
+/// | to tap | a atinge | |
+/// | card, tab, token, tick, mark | cartonaș, etichetă, pion, bifă, semn | |
+/// | taken (a row) | ocupat | |
+/// | next to (the no-touch rule) | pe o căsuță vecină cu | |
+library;
+
+import '../base.dart';
+import '../language.dart';
+import 'ro_glossary.dart';
+import 'ro_names.dart';
+import 'ro_statements.dart';
+import 'ro_story.dart';
+import 'ro_ui.dart';
+
+class WordingRo extends WordingBase
+    with RoNames, RoCommon, RoStatements, RoStory, RoHints, RoUi, RoGlossary {
+  const WordingRo();
+
+  @override
+  Language get language => Language.ro;
+
+  @override
+  bool get ready => true;
+}

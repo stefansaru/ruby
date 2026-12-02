@@ -1,87 +1,282 @@
+import 'dart:math' as math;
+import 'dart:ui' as ui;
+
+import 'package:flutter/foundation.dart' show setEquals;
 import 'package:flutter/material.dart';
 
 import '../engine/model.dart';
+import '../engine/objects.dart';
 import '../engine/session.dart';
+import '../engine/wording.dart' show Mode, NameKind, Wording, findOf, words;
+import '../theme/faces.dart';
 import '../theme/palette.dart';
+import 'anchors.dart';
+import 'art.dart';
+import 'ink.dart';
+import 'piece.dart';
+import 'ui_art.dart';
 
-/// Walls, and the tabs that carry the area names on them.
-const Color _wallColor = Color(0xDD000000);
+/// Walls, the tabs that carry the area names on them and the crosses: the
+/// ink of the board, one theme colour ([boardInk]).
+const Color _wallColor = boardInk;
 
-/// Where the squares of one grid are inside a box: lettered columns along
-/// the top, numbered rows down the left, square cells.
+/// The face of everything written on a map for a printed page: the books
+/// are drawn off the phone with a face of their own
+/// (`test/book/book_test.dart` loads it under this name).
+const String paperFace = 'Roboto';
+
+/// Where the squares of one grid are inside a box: square cells, and with
+/// [numbers] a narrow margin on all four sides for the numbers of the
+/// columns and rows (owner, 2026-12-01; APP-UX-010). Without numbers
+/// there is no margin and the grid fills the box.
+///
+/// Everything that needs to know where a square is asks here: the
+/// painter, the taps, the lit squares of a walkthrough, the tests.
 class GridGeometry {
-  GridGeometry(this.grid, Size size)
-    : cell = _min(
-        size.width / (grid.cols + 0.6),
-        size.height / (grid.rows + 0.6),
-      );
+  GridGeometry(this.grid, Size size, {this.numbers = true})
+    : cell = _cell(grid, size, numbers);
+
+  /// The margin, as a share of a square.
+  static const double edge = 0.22;
+
+  /// The least the margin is, in logical pixels: on a grid of twelve by
+  /// twelve on a phone a fifth of a square would not hold a number that
+  /// can be read.
+  static const double minMargin = 10;
 
   final GridDef grid;
+  final bool numbers;
   final double cell;
 
-  static double _min(double a, double b) => a < b ? a : b;
+  static double _cell(GridDef grid, Size size, bool numbers) {
+    double fit(double extent, int n) {
+      if (!extent.isFinite) return double.infinity;
+      if (!numbers) return extent / n;
+      final cell = extent / (n + 2 * edge);
+      return cell * edge >= minMargin ? cell : (extent - 2 * minMargin) / n;
+    }
 
-  double get margin => cell * 0.6;
-  Size get size => Size(margin + grid.cols * cell, margin + grid.rows * cell);
+    final across = fit(size.width, grid.cols);
+    final down = fit(size.height, grid.rows);
+    final cell = across < down ? across : down;
+    // No room at all, or no limit at all: any size will do.
+    if (!cell.isFinite) return 40;
+    return cell < 1 ? 1 : cell;
+  }
+
+  double get margin {
+    if (!numbers) return 0;
+    final m = cell * edge;
+    return m < minMargin ? minMargin : m;
+  }
+
+  /// The box the grid takes with its margins.
+  Size get size =>
+      Size(2 * margin + grid.cols * cell, 2 * margin + grid.rows * cell);
 
   Rect rectOf(int row, int col) =>
       Rect.fromLTWH(margin + col * cell, margin + row * cell, cell, cell);
 
   /// The cell index under [at], or -1.
   int cellAt(Offset at) {
+    if (at.dx < margin || at.dy < margin) return -1;
     final col = ((at.dx - margin) / cell).floor();
     final row = ((at.dy - margin) / cell).floor();
-    if (at.dx < margin || at.dy < margin) return -1;
     if (row < 0 || col < 0 || row >= grid.rows || col >= grid.cols) return -1;
     return grid.cellAt[row][col];
   }
 }
 
-/// One grid of a case, drawn with placeholder shapes until art exists:
-/// a colour per area, thick walls, objects as labelled tiles, people as
-/// lettered discs. Reports taps on squares.
+/// What a hint shows on a grid at one of its steps (APP-GAM-006): where
+/// one person can still be, what the step rules out, and what it speaks
+/// of. Made by the screen from a step of the engine's `HintWalk`; the
+/// grid draws it and decides nothing.
+class GridMarks {
+  const GridMarks({
+    required this.letter,
+    this.left = const <int>{},
+    this.removed = const <int>{},
+    this.lines = const <(int, bool, int)>[],
+    this.objects = const <int>{},
+    this.others = const <String, Set<int>>{},
+    this.gone = const <String, Set<int>>{},
+    this.squares = const <int>{},
+    this.areas = const <int>{},
+    this.spot,
+  });
+
+  /// The letter on the marks: the person the hint is about.
+  final String letter;
+
+  /// The squares still possible: one mark each, black while there are
+  /// several and green when there is one.
+  final Set<int> left;
+
+  /// The squares this step takes away: a faint mark struck through.
+  final Set<int> removed;
+
+  /// (grid, isRow, index) of the rows and columns lit from end to end.
+  final List<(int, bool, int)> lines;
+
+  /// The squares of the objects the step names: ringed.
+  final Set<int> objects;
+
+  /// Somebody else the step rests on, by their letter, with the squares
+  /// still possible for them: small pale marks in a corner of each.
+  final Map<String, Set<int>> others;
+
+  /// Squares of somebody else this step takes away, by their letter: small
+  /// struck marks in a corner (owner, 2026-12-01: one step per statement,
+  /// everyone it rules out at once, each mark with its letter).
+  final Map<String, Set<int>> gone;
+
+  /// Single squares the step speaks of, lit like a line (owner,
+  /// 2026-12-01, problem 26: "highlight it").
+  final Set<int> squares;
+
+  /// The areas the step speaks of, by index: lit, with their outline.
+  final Set<int> areas;
+
+  /// The square of a wrong placement the hint is about: framed.
+  final int? spot;
+}
+
+/// One grid of a case. Reports taps on squares.
 ///
-/// A wide object (a bed, a boat) is two squares of one object in the case
-/// (`Cell.instance`); this draft draws each square as its own tile.
+/// With the art loaded ([Art.loaded]) a square shows its area's floor, its
+/// object's drawing and people as heads in a ring, or as lettered discs
+/// when [heads] is off. Whatever has no drawing, and everything while the
+/// art is not loaded, is drawn as a placeholder shape: a colour per area,
+/// objects as labelled tiles, people as lettered discs. A placed piece is
+/// green or red with a badge (`paintPiece`, APP-GAM-015).
+///
+/// A long or cornered object (a bed, a fence, a corner sofa) is two or
+/// three squares of one object in the case (`Cell.instance`), drawn once
+/// over all of them: with the drawing made for the way it lies, in one of
+/// its variants, or with its first drawing turned ([Art.long]).
+///
+/// The widget is as large as its grid: it takes the largest square cells
+/// that fit the room it is given ([GridGeometry]).
+
 class CaseGrid extends StatelessWidget {
   const CaseGrid({
     required this.session,
     required this.gridIndex,
     required this.onTapCell,
+    this.mode = Mode.detective,
+    this.onPaper = false,
+    this.heads = true,
+    this.numbers = true,
+    this.marks,
+    this.pulse,
+    this.glass = -1,
+    this.glassPop,
+    this.target = -1,
+    this.targetPulse,
+    this.steady = false,
+    this.onLongPressCell,
     super.key,
   });
+
+  /// A long press on a square (APP-GAM-017: the player's own cross). Null:
+  /// a long press does nothing. A tap is reported at once whether or not
+  /// this is given: a tap ends before a press is long.
+  final ValueChanged<int>? onLongPressCell;
+
+  /// The square the magnifying glass is over, or -1 (APP-GAM-016). The
+  /// screen says when; the session says which square.
+  final int glass;
+
+  /// How large the glass is, from 0 (not there) to 1; a little over 1 on
+  /// its way in. Null: full size.
+  final Animation<double>? glassPop;
+
+  /// The person who pulses slowly once the case is solved: the piece the
+  /// glass found. -1 for nobody.
+  final int target;
+
+  /// Runs from 0 to 1 once per pulse of [target].
+  final Animation<double>? targetPulse;
+
+  /// The device asks for no animations: [target] has a steady ring in
+  /// place of its pulse.
+  final bool steady;
+
+  /// A map for a printed page: no crosses, nobody ringed as selected and
+  /// no green or red, which are helps for someone playing on the screen.
+  final bool onPaper;
+
+  /// People as heads (true) or as letters.
+  final bool heads;
+
+  /// The numbers of the columns and rows round the grid.
+  final bool numbers;
+
+  /// The marks of a hint's step, or null when no hint is open.
+  final GridMarks? marks;
+
+  /// Runs from 0 to 1 while the one green mark of a hint pulses; null or
+  /// stopped, the mark is still.
+  final Animation<double>? pulse;
 
   final CaseSession session;
   final int gridIndex;
   final ValueChanged<int> onTapCell;
 
+  /// The story being told: it picks the tokens (people, or cats and a mouse).
+  final Mode mode;
+
   @override
   Widget build(BuildContext context) {
     final grid = session.c.grids[gridIndex];
-    return AspectRatio(
-      aspectRatio: (grid.cols + 0.6) / (grid.rows + 0.6),
-      child: LayoutBuilder(
-        builder: (context, box) {
-          final geometry = GridGeometry(grid, box.biggest);
-          return GestureDetector(
+    return LayoutBuilder(
+      builder: (context, box) {
+        final geometry = GridGeometry(grid, box.biggest, numbers: numbers);
+        return SizedBox.fromSize(
+          size: geometry.size,
+          child: GestureDetector(
             onTapUp: (details) {
               final cell = geometry.cellAt(details.localPosition);
               if (cell >= 0) onTapCell(cell);
             },
-            child: CustomPaint(
-              size: box.biggest,
-              painter: _GridPainter(
-                session,
-                gridIndex,
-                geometry,
-                session.selected,
-                List<int>.of(session.pos),
-                Theme.of(context).colorScheme.onSurface,
+            onLongPressStart: onLongPressCell == null
+                ? null
+                : (details) {
+                    final cell = geometry.cellAt(details.localPosition);
+                    if (cell >= 0) onLongPressCell!(cell);
+                  },
+            child: ValueListenableBuilder<Art?>(
+              valueListenable: Art.loaded,
+              builder: (context, art, _) => CustomPaint(
+                size: geometry.size,
+                painter: _GridPainter(
+                  session,
+                  gridIndex,
+                  geometry,
+                  onPaper ? -1 : session.selected,
+                  List<int>.of(session.pos),
+                  Set<int>.of(session.notes),
+                  Theme.of(context).colorScheme.onSurface,
+                  art,
+                  mode,
+                  crosses: !onPaper,
+                  // On paper a person is a letter: a ring of colour
+                  // says nothing in a printed book.
+                  heads: heads && !onPaper,
+                  onPaper: onPaper,
+                  marks: onPaper ? null : marks,
+                  pulse: pulse,
+                  glass: onPaper ? -1 : glass,
+                  glassPop: glassPop,
+                  target: onPaper ? -1 : target,
+                  targetPulse: targetPulse,
+                  steady: steady,
+                ),
               ),
             ),
-          );
-        },
-      ),
+          ),
+        );
+      },
     );
   }
 }
@@ -93,15 +288,253 @@ class _GridPainter extends CustomPainter {
     this.g,
     this.selected,
     this.pos,
+    this.notes,
     this.ink,
-  );
+    this.art,
+    this.mode, {
+    this.crosses = true,
+    this.heads = true,
+    this.onPaper = false,
+    this.marks,
+    this.pulse,
+    this.glass = -1,
+    this.glassPop,
+    this.target = -1,
+    this.targetPulse,
+    this.steady = false,
+  }) : misplaced = <bool>[
+         for (var p = 0; p < pos.length; p++) session.misplaced(p),
+       ],
+       super(
+         repaint: Listenable.merge(<Listenable?>[pulse, glassPop, targetPulse]),
+       );
+
+  final int glass;
+  final Animation<double>? glassPop;
+  final int target;
+  final Animation<double>? targetPulse;
+  final bool steady;
+
+  final bool crosses;
+  final bool heads;
+  final bool onPaper;
+  final GridMarks? marks;
+  final Animation<double>? pulse;
+
+  /// Who stands on a wrong square, as the session says.
+  final List<bool> misplaced;
+
+  /// The faces of what is written on the grid.
+  String get _letters => onPaper ? paperFace : gridFace;
+  String get _small => onPaper ? paperFace : tinyFace;
+
+  /// The language the names on the grid were written in: another
+  /// language is another picture.
+  final Wording wording = words;
 
   final CaseSession session;
   final int gridIndex;
   final GridGeometry g;
   final int selected;
   final List<int> pos;
+
+  /// The squares the player has crossed (APP-GAM-017), as they were when
+  /// this painter was made.
+  final Set<int> notes;
   final Color ink;
+  final Art? art;
+  final Mode mode;
+
+  static final Paint _picture = Paint()..filterQuality = FilterQuality.medium;
+
+  void _image(Canvas canvas, ui.Image image, Rect into) => canvas.drawImageRect(
+    image,
+    Rect.fromLTWH(0, 0, image.width.toDouble(), image.height.toDouble()),
+    into,
+    _picture,
+  );
+
+  /// The square beside (row + dr, col + dc) when it is part of the same
+  /// object as [x], else null.
+  bool _sameObject(Cell x, int dr, int dc) {
+    final grid = g.grid;
+    final r = x.row + dr;
+    final k = x.col + dc;
+    if (r < 0 || k < 0 || r >= grid.rows || k >= grid.cols) return false;
+    final index = grid.cellAt[r][k];
+    if (index < 0) return false;
+    final y = session.c.cells[index];
+    return x.instance != '.' && y.kind == x.kind && y.instance == x.instance;
+  }
+
+  /// The squares of the object each square is part of.
+  late final Map<int, List<int>> _objects = <int, List<int>>{
+    for (final group in objectsOf(session.c))
+      for (final x in group) x: group,
+  };
+
+  /// Which drawing each object is shown with, by its first square.
+  late final Map<int, int> _variants = variantsOf(session.c);
+
+  /// Draws the object of square [x] from the art. False when there is no
+  /// drawing for it, so the caller draws the placeholder tile.
+  bool _object(Canvas canvas, Cell x, Rect rect) {
+    final name = session.c.kinds[x.kind].name;
+    final cell = g.cell;
+    final group = _objects[x.index]!;
+    if (group.length > 1) {
+      final cells = <Cell>[for (final i in group) session.c.cells[i]];
+      final way = lieOf(<(int, int)>[for (final y in cells) (y.row, y.col)]);
+      // Same-kind objects of a room, and touching ones, alternate their
+      // drawings (APP-UX-013).
+      // A diving board's plate on the pool's edge (GEN-050).
+      final long = art?.long(
+        name,
+        way,
+        _variants[group.first]!,
+        mirror: mirrorAlong(session.c, group),
+      );
+      if (long == null) return false;
+      // Drawn once, from its first square, over all of them.
+      if (group.first != x.index) return true;
+      var box = rect;
+      for (final y in cells) {
+        box = box.expandToInclude(g.rectOf(y.row, y.col));
+      }
+      // A drawing made for this way is laid as it is; the first drawing
+      // of the object (lying across, or with its empty quarter at the top
+      // right) is turned to it.
+      final turned = long.turns.isOdd;
+      final across = way.corner ? cell * 1.94 : cell * (group.length - 0.1);
+      final size = way.corner
+          ? Size(across, across)
+          : (way == Lie.h || turned)
+          ? Size(across, cell * 0.95)
+          : Size(cell * 0.95, across);
+      canvas
+        ..save()
+        ..translate(box.center.dx, box.center.dy)
+        ..rotate(long.turns * 1.5707963267948966)
+        ..scale(long.flipX ? -1 : 1, long.flipY ? -1 : 1);
+      _image(
+        canvas,
+        long.image,
+        Rect.fromCenter(
+          center: Offset.zero,
+          width: size.width,
+          height: size.height,
+        ),
+      );
+      canvas.restore();
+      return true;
+    }
+    final single = art?.object(name, _variants[group.first]!);
+    if (single != null) {
+      _image(canvas, single, rect.deflate(cell * 0.06));
+      return true;
+    }
+    // A long object on one square only (a hand-written case may have
+    // one; the generator never does): its whole drawing, small.
+    final wide = art?.wide(name);
+    if (wide == null) return false;
+    _image(
+      canvas,
+      wide,
+      Rect.fromCenter(
+        center: rect.center,
+        width: cell * 0.92,
+        height: cell * 0.92 * wide.height / wide.width,
+      ),
+    );
+    return true;
+  }
+
+  /// The numbers of the columns and rows round the grid (APP-UX-010). The
+  /// ink of every number is the same distance from the outer edge of the
+  /// grid's border on all four sides: half of what the margin leaves
+  /// beside the ink of a digit's height, so that the numbers over and
+  /// under the grid sit half-way between the edge of the box and the
+  /// border, and those beside it as far from the border as those (owner,
+  /// 2026-12-01: the numbers under the bottom row were "too close to the
+  /// bottom border of the grid"). It is the ink that is placed, not the
+  /// text box: Tiny5 draws its digits high in their box and at the left of
+  /// it ([inkBox]). On paper the face is another and its box is centred.
+  void _numbers(Canvas canvas) {
+    final grid = g.grid;
+    final cell = g.cell;
+    final m = g.margin;
+    final far = g.size;
+    final size = m * 0.82;
+    // The border's outer edge: the wall is drawn across the grid's edge.
+    final room = m - cell * wallShare / 2;
+    for (final (bool across, int count) in <(bool, int)>[
+      (true, grid.cols),
+      (false, grid.rows),
+    ]) {
+      for (var i = 0; i < count; i++) {
+        final text = '${i + 1}';
+        final painter = TextPainter(
+          text: TextSpan(
+            text: text,
+            style: TextStyle(
+              fontFamily: _small,
+              fontSize: size,
+              height: 1,
+              color: ink,
+            ),
+          ),
+          textDirection: TextDirection.ltr,
+        )..layout();
+        final box = inkBox(painter, text, _small, size);
+        // The gap between the ink and the border, the same on all sides:
+        // what a number's height leaves of the room, halved.
+        final gap = ((room - box.height) / 2).clamp(0.0, room);
+        final along = m + (i + 0.5) * cell;
+        final List<Offset> centres;
+        if (across) {
+          final y = room - gap - box.height / 2;
+          centres = <Offset>[Offset(along, y), Offset(along, far.height - y)];
+        } else {
+          final x = room - gap - box.width / 2;
+          centres = <Offset>[
+            Offset(x, along),
+            Offset(far.width - room + gap + box.width / 2, along),
+          ];
+        }
+        for (final at in centres) {
+          painter.paint(canvas, at - box.center);
+        }
+        painter.dispose();
+      }
+    }
+  }
+
+  /// How thick a wall is, as a share of a square.
+  static const double wallShare = 0.09;
+
+  /// A cross on square [index], in the ink of the board with a pale edge
+  /// that keeps it readable on a dark floor. The game's ([game]) is bold
+  /// and small, in the middle of the square; the player's is drawn as a
+  /// pencil would, thin and reaching further.
+  void _cross(Canvas canvas, int index, {required bool game}) {
+    final x = session.c.cells[index];
+    if (x.grid != gridIndex) return;
+    final cell = g.cell;
+    final r = g.rectOf(x.row, x.col).deflate(cell * (game ? 0.36 : 0.3));
+    final width = cell * (game ? 0.05 : 0.028);
+    for (final colour in <Color>[
+      if (art != null) const Color(0x99FFFFFF),
+      _wallColor,
+    ]) {
+      final line = Paint()
+        ..strokeWidth = colour == _wallColor ? width : width * 2
+        ..strokeCap = StrokeCap.round
+        ..color = colour;
+      canvas
+        ..drawLine(r.topLeft, r.bottomRight, line)
+        ..drawLine(r.topRight, r.bottomLeft, line);
+    }
+  }
 
   void _text(
     Canvas canvas,
@@ -109,15 +542,16 @@ class _GridPainter extends CustomPainter {
     Offset centre,
     double size,
     Color color, {
-    bool bold = false,
+    String? face,
   }) {
     final painter = TextPainter(
       text: TextSpan(
         text: text,
         style: TextStyle(
+          fontFamily: face ?? _small,
           fontSize: size,
+          height: 1,
           color: color,
-          fontWeight: bold ? FontWeight.bold : FontWeight.normal,
         ),
       ),
       textDirection: TextDirection.ltr,
@@ -130,7 +564,6 @@ class _GridPainter extends CustomPainter {
   @override
   void paint(Canvas canvas, Size size) {
     final c = session.c;
-    final grid = g.grid;
     final cell = g.cell;
     final thin = Paint()
       ..style = PaintingStyle.stroke
@@ -138,66 +571,95 @@ class _GridPainter extends CustomPainter {
       ..color = Colors.black26;
     final wall = Paint()
       ..style = PaintingStyle.stroke
-      ..strokeWidth = cell * 0.09
+      ..strokeWidth = cell * wallShare
       ..strokeCap = StrokeCap.square
       ..color = _wallColor;
 
-    for (var k = 0; k < grid.cols; k++) {
-      _text(
-        canvas,
-        colLabel(k),
-        Offset(g.margin + (k + 0.5) * cell, g.margin * 0.5),
-        cell * 0.3,
-        ink,
-        bold: true,
-      );
-    }
-    for (var r = 0; r < grid.rows; r++) {
-      _text(
-        canvas,
-        '${r + 1}',
-        Offset(g.margin * 0.5, g.margin + (r + 0.5) * cell),
-        cell * 0.3,
-        ink,
-        bold: true,
-      );
-    }
+    // The numbers of the columns and rows, small, on all four sides.
+    if (g.numbers) _numbers(canvas);
 
     // Floors and objects.
     for (final x in c.cells) {
       if (x.grid != gridIndex) continue;
       final rect = g.rectOf(x.row, x.col);
-      canvas
-        ..drawRect(rect, Paint()..color = areaColor(x.area))
-        ..drawRect(rect, thin);
-      if (x.kind < 0) continue;
+      final floor = art?.floor(c.areas[x.area].name);
+      if (floor == null) {
+        canvas.drawRect(rect, Paint()..color = areaColor(x.area));
+      } else {
+        // A floor of large tiles is drawn smaller, several times over, so
+        // its tiles are not taken for squares of the game.
+        final n = art!.floorRepeat(c.areas[x.area].name);
+        final part = cell / n;
+        for (var i = 0; i < n * n; i++) {
+          _image(
+            canvas,
+            floor,
+            Rect.fromLTWH(
+              rect.left + (i % n) * part,
+              rect.top + (i ~/ n) * part,
+              part,
+              part,
+            ),
+          );
+        }
+      }
+      canvas.drawRect(rect, thin);
+    }
+    final names = <(String, Offset, Color)>[];
+    for (final x in c.cells) {
+      if (x.grid != gridIndex || x.kind < 0) continue;
+      final rect = g.rectOf(x.row, x.col);
+      if (_object(canvas, x, rect)) continue;
       final kind = c.kinds[x.kind];
-      // The top strip of a square is kept free for the area name.
+      // The top strip of a square is kept free for the area name. The
+      // squares of one object are drawn as one shape: no gap between them.
+      final group = _objects[x.index]!;
+      final joined = group.length > 1;
       final tile = RRect.fromRectAndRadius(
         Rect.fromLTRB(
-          rect.left + cell * 0.1,
-          rect.top + cell * 0.2,
-          rect.right - cell * 0.1,
-          rect.bottom - cell * 0.05,
+          rect.left + (_sameObject(x, 0, -1) ? 0 : cell * 0.1),
+          rect.top + (_sameObject(x, -1, 0) ? 0 : cell * 0.2),
+          rect.right - (_sameObject(x, 0, 1) ? 0 : cell * 0.1),
+          rect.bottom - (_sameObject(x, 1, 0) ? 0 : cell * 0.05),
         ),
-        Radius.circular(cell * (kind.canOccupy ? 0.22 : 0.04)),
+        Radius.circular(
+          joined ? cell * 0.04 : cell * (kind.canOccupy ? 0.22 : 0.04),
+        ),
       );
       if (kind.canOccupy) {
         // Something a person can be on: a light outlined tile.
-        canvas
-          ..drawRRect(tile, Paint()..color = Colors.white70)
-          ..drawRRect(
+        canvas.drawRRect(
+          tile,
+          Paint()..color = joined ? const Color(0xFFF1E9DA) : Colors.white70,
+        );
+        if (!joined) {
+          canvas.drawRRect(
             tile,
             Paint()
               ..style = PaintingStyle.stroke
               ..strokeWidth = 1.5
               ..color = Colors.black54,
           );
+        }
       } else {
         // Something that blocks the square: a dark solid tile.
         canvas.drawRRect(tile, Paint()..color = const Color(0xFF5D5348));
       }
-      final name = kind.name.length > 7 ? kind.name.substring(0, 7) : kind.name;
+      if (joined) {
+        // Named once, across its first two squares, after every tile is
+        // drawn so that none covers the name.
+        if (group.first != x.index) continue;
+        final next = c.cells[group[1]];
+        names.add((
+          words.name(NameKind.object, kind.name),
+          Offset.lerp(rect.center, g.rectOf(next.row, next.col).center, 0.5)! +
+              Offset(0, cell * 0.07),
+          kind.canOccupy ? Colors.black87 : Colors.white,
+        ));
+        continue;
+      }
+      final shown = words.name(NameKind.object, kind.name);
+      final name = shown.length > 7 ? shown.substring(0, 7) : shown;
       _text(
         canvas,
         name,
@@ -206,6 +668,15 @@ class _GridPainter extends CustomPainter {
         kind.canOccupy ? Colors.black87 : Colors.white,
       );
     }
+
+    for (final (name, at, colour) in names) {
+      _text(canvas, name, at, cell * 0.17, colour);
+    }
+
+    // What a hint's step speaks of: its rows and columns lit, its objects
+    // ringed. Under the walls, the crosses and the people.
+    final marks = this.marks;
+    if (marks != null) _lit(canvas, marks);
 
     // Walls, then doors and windows on them.
     for (final x in c.cells) {
@@ -221,6 +692,26 @@ class _GridPainter extends CustomPainter {
       final x = c.cells[o.cell];
       if (x.grid != gridIndex) continue;
       final (a, b) = _edge(g.rectOf(x.row, x.col), o.side);
+      final bar = art?.object(o.isDoor ? 'door' : 'window');
+      if (bar != null) {
+        // The drawing lies left to right; turn it for a wall that runs down.
+        final middle = Offset.lerp(a, b, 0.5)!;
+        canvas
+          ..save()
+          ..translate(middle.dx, middle.dy);
+        if (a.dx == b.dx) canvas.rotate(1.5707963267948966);
+        _image(
+          canvas,
+          bar,
+          Rect.fromCenter(
+            center: Offset.zero,
+            width: cell * 0.66,
+            height: cell * 0.66,
+          ),
+        );
+        canvas.restore();
+        continue;
+      }
       canvas.drawLine(
         Offset.lerp(a, b, 0.25)!,
         Offset.lerp(a, b, 0.75)!,
@@ -233,49 +724,464 @@ class _GridPainter extends CustomPainter {
       );
     }
 
-    _areaNames(canvas);
-
     // A cross on every empty square in the row or column of someone
-    // already placed: nobody else can go there.
-    final cross = Paint()
-      ..strokeWidth = cell * 0.05
-      ..strokeCap = StrokeCap.round
-      ..color = const Color(0x99B3261E);
-    for (final index in session.crossedOut) {
-      final x = c.cells[index];
-      if (x.grid != gridIndex) continue;
-      final r = g.rectOf(x.row, x.col).deflate(cell * 0.36);
-      canvas
-        ..drawLine(r.topLeft, r.bottomRight, cross)
-        ..drawLine(r.topRight, r.bottomLeft, cross);
+    // already placed: nobody else can go there. In the ink of the board
+    // (owner, 2026-12-01: black, "in the same colour as the border").
+    final crossed = crosses ? session.crossedOut : const <int>{};
+    for (final index in crossed) {
+      _cross(canvas, index, game: true);
+    }
+    // The player's own crosses (APP-GAM-017): thinner and wider than the
+    // game's, so the two are told apart; under a cross of the game's
+    // only the game's is drawn, which says the same.
+    if (crosses) {
+      for (final index in notes) {
+        if (!crossed.contains(index)) _cross(canvas, index, game: false);
+      }
     }
 
     // People.
-    final clashing = session.conflicts;
+    final find = findOf(c, mode);
     for (var p = 0; p < pos.length; p++) {
       if (pos[p] < 0) continue;
       final x = c.cells[pos[p]];
       if (x.grid != gridIndex) continue;
-      final centre = g.rectOf(x.row, x.col).center + Offset(0, cell * 0.06);
       final person = c.people[p];
-      canvas.drawCircle(
-        centre,
-        cell * 0.3,
-        Paint()..color = person.isVictim ? Colors.black87 : personColor(p),
+      final colour = person.isVictim ? Colors.black87 : personColor(p);
+      final piece = pieceOf(
+        art,
+        person,
+        mode,
+        find,
+        heads: heads,
+        // A printed map keeps the find's drawing among its letters.
+        drawnThing: onPaper,
       );
-      if (clashing.contains(p) || p == selected) {
-        canvas.drawCircle(
-          centre,
-          cell * 0.34,
+      final drawn = piece.image != null;
+      final square = g.rectOf(x.row, x.col);
+      // In the middle of its square, a disc as a head (owner, 2026-12-01,
+      // problem 30: the discs stood low).
+      final centre = square.center;
+      // On an object a drawn piece is smaller, so the chair or the bed
+      // under it can still be seen.
+      final onObject = drawn && x.kind >= 0;
+      var radius = cell * (drawn ? (onObject ? 0.29 : 0.38) : 0.3);
+      if (p == target) {
+        if (steady) {
+          // No animations: a steady ring of gold says "found".
+          canvas.drawCircle(
+            centre,
+            radius + cell * 0.09,
+            Paint()
+              ..style = PaintingStyle.stroke
+              ..strokeWidth = cell * 0.06
+              ..color = silentGold,
+          );
+        } else {
+          // A slow, gentle pulse: up to a twelfth larger and back.
+          final t = targetPulse?.value ?? 0;
+          radius *= 1 + 0.08 * (0.5 - 0.5 * math.cos(t * 2 * math.pi));
+        }
+      }
+      // The selected piece: a second ring, white with a dark edge, so
+      // that it shows on every floor.
+      if (p == selected) {
+        canvas
+          ..drawCircle(
+            centre,
+            radius + cell * 0.07,
+            Paint()
+              ..style = PaintingStyle.stroke
+              ..strokeWidth = cell * 0.075
+              ..color = const Color(0xCC000000),
+          )
+          ..drawCircle(
+            centre,
+            radius + cell * 0.07,
+            Paint()
+              ..style = PaintingStyle.stroke
+              ..strokeWidth = cell * 0.045
+              ..color = Colors.white,
+          );
+      }
+      // Under the glass only what its lens shows: nothing of the piece (its
+      // badge, a square drawing) may run out under the rim (the art
+      // agent's pictures of 2026-12-01).
+      final underGlass =
+          pos[p] == glass && glass >= 0 && (glassPop?.value ?? 1) > 0.01;
+      if (underGlass) {
+        canvas
+          ..save()
+          ..clipPath(
+            Path()..addOval(
+              Rect.fromCircle(
+                center: square.center,
+                radius: cell * UiArt.glassClear,
+              ),
+            ),
+          );
+      }
+      paintPiece(
+        canvas,
+        centre,
+        radius,
+        piece,
+        colour,
+        pieceLetter(person, find),
+        standing: onPaper
+            ? Standing.waiting
+            : (misplaced[p] ? Standing.wrong : Standing.right),
+        face: _letters,
+        badge: art?.ui_(UiArt.badgeWrong),
+      );
+      if (underGlass) canvas.restore();
+    }
+
+    if (marks != null) _marks(canvas, marks);
+
+    // Last, so that nothing covers a name.
+    _areaNames(canvas);
+
+    // But the magnifying glass, which is over everything for the moment
+    // it is there.
+    if (glass >= 0 && c.cells[glass].grid == gridIndex) _glass(canvas, size);
+  }
+
+  /// The magnifying glass over the last square (APP-GAM-016): a little
+  /// over one square across inside its ring, so that the square shows through its
+  /// lens, the handle to the lower right, or turned to where it stays
+  /// inside the grid. The drawing of the art when there is one
+  /// (`UiArt.magnifier`), else drawn here: a brass ring, a pale glint, a
+  /// dark handle.
+  void _glass(Canvas canvas, Size size) {
+    final scale = glassPop?.value ?? 1;
+    if (scale <= 0.01) return;
+    final cell = g.cell;
+    final x = session.c.cells[glass];
+    final centre = g.rectOf(x.row, x.col).center;
+    // The ring lies just outside the clear part of the lens, and the
+    // handle ends where the drawing's does (`UiArt`).
+    final lens = cell * (UiArt.glassClear + 0.07);
+    final reach = cell * 1.5;
+    // Which way the handle points: the first way that stays in the box.
+    var way = const Offset(1, 1);
+    final box = (Offset.zero & g.size).deflate(cell * 0.05);
+    for (final d in const <Offset>[
+      Offset(1, 1),
+      Offset(-1, 1),
+      Offset(1, -1),
+      Offset(-1, -1),
+    ]) {
+      if (box.contains(centre + d * (reach * 0.7071))) {
+        way = d;
+        break;
+      }
+    }
+    canvas
+      ..save()
+      ..translate(centre.dx, centre.dy)
+      ..scale(scale * way.dx, scale * way.dy);
+    final image = art?.ui_(UiArt.magnifier);
+    if (image != null) {
+      final side = cell * UiArt.glassSide;
+      _image(
+        canvas,
+        image,
+        Rect.fromLTWH(
+          -UiArt.glassLens * side,
+          -UiArt.glassLens * side,
+          side,
+          side,
+        ),
+      );
+      canvas.restore();
+      return;
+    }
+    const brass = Color(0xFFC9962B);
+    const dark = Color(0xFF3B2A1A);
+    final from = const Offset(0.7071, 0.7071) * lens;
+    final to = const Offset(0.7071, 0.7071) * reach;
+    canvas
+      // The lens: a faint light, so that the square shows through.
+      ..drawCircle(Offset.zero, lens, Paint()..color = const Color(0x2EFFFFFF))
+      // The handle, dark with a lighter band.
+      ..drawLine(
+        from,
+        to,
+        Paint()
+          ..strokeWidth = cell * 0.24
+          ..strokeCap = StrokeCap.round
+          ..color = dark,
+      )
+      ..drawLine(
+        from * 1.08,
+        to * 0.97,
+        Paint()
+          ..strokeWidth = cell * 0.1
+          ..strokeCap = StrokeCap.round
+          ..color = const Color(0xFF7A5230),
+      )
+      // The ring: brass between two dark edges.
+      ..drawCircle(
+        Offset.zero,
+        lens,
+        Paint()
+          ..style = PaintingStyle.stroke
+          ..strokeWidth = cell * 0.17
+          ..color = dark,
+      )
+      ..drawCircle(
+        Offset.zero,
+        lens,
+        Paint()
+          ..style = PaintingStyle.stroke
+          ..strokeWidth = cell * 0.11
+          ..color = brass,
+      )
+      ..restore()
+      // The glint, upper left inside the ring whichever way the handle
+      // points: the light comes from the same side.
+      ..save()
+      ..translate(centre.dx, centre.dy)
+      ..scale(scale)
+      ..drawArc(
+        Rect.fromCircle(center: Offset.zero, radius: lens * 0.72),
+        3.5,
+        0.9,
+        false,
+        Paint()
+          ..style = PaintingStyle.stroke
+          ..strokeWidth = cell * 0.06
+          ..strokeCap = StrokeCap.round
+          ..color = const Color(0xD9FFFFFF),
+      )
+      ..restore();
+  }
+
+  /// The rows and columns a hint's step lights, the objects it names and
+  /// the square of a wrong placement.
+  void _lit(Canvas canvas, GridMarks marks) {
+    final c = session.c;
+    final grid = g.grid;
+    final cell = g.cell;
+    for (final (int grid_, bool isRow, int index) in marks.lines) {
+      if (grid_ != gridIndex) continue;
+      if (index < 0 || index >= (isRow ? grid.rows : grid.cols)) continue;
+      final band = isRow
+          ? g.rectOf(index, 0).expandToInclude(g.rectOf(index, grid.cols - 1))
+          : g.rectOf(0, index).expandToInclude(g.rectOf(grid.rows - 1, index));
+      canvas
+        ..drawRect(band, Paint()..color = const Color(0x55FFD54F))
+        ..drawRect(
+          band.deflate(cell * 0.03),
           Paint()
             ..style = PaintingStyle.stroke
-            ..strokeWidth = cell * 0.07
-            ..color = clashing.contains(p) ? Colors.red : Colors.white,
+            ..strokeWidth = cell * 0.06
+            ..color = const Color(0xFFE08A00),
         );
+    }
+    // Single squares a step speaks of, and its areas: lit like a line,
+    // an area with its outline (owner, 2026-12-01, problem 26).
+    final edge = Paint()
+      ..style = PaintingStyle.stroke
+      ..strokeWidth = cell * 0.06
+      ..strokeCap = StrokeCap.square
+      ..color = const Color(0xFFE08A00);
+    for (final index in marks.squares) {
+      final x = c.cells[index];
+      if (x.grid != gridIndex) continue;
+      final r = g.rectOf(x.row, x.col);
+      canvas
+        ..drawRect(r, Paint()..color = const Color(0x55FFD54F))
+        ..drawRect(r.deflate(cell * 0.03), edge);
+    }
+    for (final x in c.cells) {
+      if (x.grid != gridIndex || !marks.areas.contains(x.area)) continue;
+      final r = g.rectOf(x.row, x.col);
+      canvas.drawRect(r, Paint()..color = const Color(0x40FFD54F));
+      final inner = r.deflate(cell * 0.03);
+      for (final (Side side, Offset a, Offset b) in <(Side, Offset, Offset)>[
+        (Side.north, inner.topLeft, inner.topRight),
+        (Side.east, inner.topRight, inner.bottomRight),
+        (Side.south, inner.bottomLeft, inner.bottomRight),
+        (Side.west, inner.topLeft, inner.bottomLeft),
+      ]) {
+        if (c.isWall(x.index, side)) canvas.drawLine(a, b, edge);
       }
-      _text(canvas, person.id, centre, cell * 0.36, Colors.white, bold: true);
+    }
+    for (final index in marks.objects) {
+      final x = c.cells[index];
+      if (x.grid != gridIndex) continue;
+      final r = g.rectOf(x.row, x.col).deflate(cell * 0.05);
+      canvas
+        ..drawRRect(
+          RRect.fromRectAndRadius(r, Radius.circular(cell * 0.12)),
+          Paint()
+            ..style = PaintingStyle.stroke
+            ..strokeWidth = cell * 0.1
+            ..color = Colors.white,
+        )
+        ..drawRRect(
+          RRect.fromRectAndRadius(r, Radius.circular(cell * 0.12)),
+          Paint()
+            ..style = PaintingStyle.stroke
+            ..strokeWidth = cell * 0.055
+            ..color = const Color(0xFFE08A00),
+        );
+    }
+    final spot = marks.spot;
+    if (spot != null && c.cells[spot].grid == gridIndex) {
+      final x = c.cells[spot];
+      final r = g.rectOf(x.row, x.col).deflate(cell * 0.04);
+      canvas
+        ..drawRect(
+          r,
+          Paint()
+            ..style = PaintingStyle.stroke
+            ..strokeWidth = cell * 0.11
+            ..color = Colors.white,
+        )
+        ..drawRect(
+          r,
+          Paint()
+            ..style = PaintingStyle.stroke
+            ..strokeWidth = cell * 0.06
+            ..color = standingRed,
+        );
     }
   }
+
+  /// The marks of a hint: a small disc with the person's letter on every
+  /// square still possible, black while there are several and green when
+  /// one is left; a faint struck disc where the step took one away; and
+  /// the squares of somebody else the step rests on, as small pale discs
+  /// in a corner. Smaller than a placed piece and without a badge, so
+  /// that nobody takes a mark for a piece.
+  void _marks(Canvas canvas, GridMarks marks) {
+    final c = session.c;
+    final cell = g.cell;
+    Offset centreOf(int index) {
+      final x = c.cells[index];
+      return g.rectOf(x.row, x.col).center;
+    }
+
+    // Not on the square of the wrong piece a hint is about: the piece
+    // itself stands there.
+    bool here(int index) =>
+        c.cells[index].grid == gridIndex && index != marks.spot;
+
+    for (final index in marks.removed) {
+      if (!here(index)) continue;
+      final at = centreOf(index);
+      final r = cell * 0.17;
+      canvas.drawCircle(at, r, Paint()..color = const Color(0x8CFFFFFF));
+      _text(
+        canvas,
+        marks.letter,
+        at,
+        r * 1.25,
+        const Color(0x99000000),
+        face: _letters,
+      );
+      canvas
+        ..drawCircle(
+          at,
+          r,
+          Paint()
+            ..style = PaintingStyle.stroke
+            ..strokeWidth = cell * 0.02
+            ..color = const Color(0x99000000),
+        )
+        ..drawLine(
+          at + Offset(-r * 1.25, r * 1.25),
+          at + Offset(r * 1.25, -r * 1.25),
+          Paint()
+            ..strokeWidth = cell * 0.045
+            ..strokeCap = StrokeCap.round
+            ..color = const Color(0xE6C5221F),
+        );
+    }
+    // Somebody else's marks, left and taken away, in the lower right
+    // corner (the tabs with the area names hang from the top and the
+    // left): side by side, four to a row, so that a statement that rules
+    // out several people shows each letter (owner, 2026-12-01).
+    final small = <int, List<(String, bool)>>{};
+    void put(Map<String, Set<int>> byLetter, bool struck) {
+      byLetter.forEach((String letter, Set<int> squares) {
+        for (final index in squares) {
+          if (here(index)) {
+            (small[index] ??= <(String, bool)>[]).add((letter, struck));
+          }
+        }
+      });
+    }
+
+    put(marks.others, false);
+    put(marks.gone, true);
+    small.forEach((int index, List<(String, bool)> some) {
+      final x = c.cells[index];
+      final corner = g.rectOf(x.row, x.col).bottomRight;
+      // One alone as before; several a little smaller, to fit four.
+      final r = cell * (some.length == 1 ? 0.13 : 0.11);
+      for (var k = 0; k < some.length; k++) {
+        final (letter, struck) = some[k];
+        final at =
+            corner -
+            Offset(
+              cell * (0.2 + 0.225 * (k % 4)),
+              cell * (0.2 + 0.24 * (k ~/ 4)),
+            );
+        final ink = struck ? const Color(0x99000000) : const Color(0xDD000000);
+        canvas
+          ..drawCircle(
+            at,
+            r,
+            Paint()
+              ..color = struck
+                  ? const Color(0x8CFFFFFF)
+                  : const Color(0xF2FFFFFF),
+          )
+          ..drawCircle(
+            at,
+            r,
+            Paint()
+              ..style = PaintingStyle.stroke
+              ..strokeWidth = cell * 0.025
+              ..color = ink,
+          );
+        _text(canvas, letter, at, r * 1.3, ink, face: _letters);
+        if (struck) {
+          canvas.drawLine(
+            at + Offset(-r * 1.2, r * 1.2),
+            at + Offset(r * 1.2, -r * 1.2),
+            Paint()
+              ..strokeWidth = cell * 0.035
+              ..strokeCap = StrokeCap.round
+              ..color = const Color(0xE6C5221F),
+          );
+        }
+      }
+    });
+    final one = marks.left.length == 1;
+    // The one mark left swells and settles a few times, then stands.
+    final t = pulse?.value ?? 0;
+    final wave = one ? 0.5 - 0.5 * _cos(t * 6 * 3.141592653589793) : 0.0;
+    for (final index in marks.left) {
+      if (!here(index)) continue;
+      final at = centreOf(index);
+      final r = cell * (one ? 0.25 + 0.035 * wave : 0.2);
+      canvas
+        ..drawCircle(at, r + cell * 0.03, Paint()..color = Colors.white)
+        ..drawCircle(
+          at,
+          r,
+          Paint()..color = one ? standingGreen : const Color(0xFF111111),
+        );
+      _text(canvas, marks.letter, at, r * 1.3, Colors.white, face: _letters);
+    }
+  }
+
+  static double _cos(double x) => math.cos(x);
 
   /// Writes each area's name on a tab in the colour of the wall, hanging
   /// from its longest stretch of top wall, or from its longest stretch of
@@ -310,13 +1216,19 @@ class _GridPainter extends CustomPainter {
         }
       }
       if (across.$3 == 0) continue; // The area is on another grid.
-      final painter = TextPainter(
+      // The name in the pixel face made for small sizes, [width] per cent
+      // as wide as it is drawn by default.
+      TextPainter written(double width) => TextPainter(
         text: TextSpan(
-          text: c.areas[a].name,
+          text: words.name(NameKind.area, c.areas[a].name, place: c.setting),
           style: TextStyle(
-            fontSize: cell * 0.15,
+            fontFamily: _small,
+            fontSize: cell * 0.17,
             height: 1,
-            fontWeight: FontWeight.w700,
+            fontVariations: <FontVariation>[
+              FontVariation('wdth', width),
+              const FontVariation('wght', 500),
+            ],
             // The tab is the colour of the wall; the name stands out on it.
             color: Colors.white,
           ),
@@ -324,6 +1236,7 @@ class _GridPainter extends CustomPainter {
         textDirection: TextDirection.ltr,
         maxLines: 1,
       )..layout();
+      var painter = written(100);
       // The name sits on a tab that hangs from the wall: as wide as the
       // name at the wall, cut slanted at its far end.
       final height = cell * 0.2;
@@ -333,6 +1246,13 @@ class _GridPainter extends CustomPainter {
       // Turn the name only when it does not fit across and fits better down.
       final turned = painter.width > room(across.$3) && down.$3 > across.$3;
       final space = room(turned ? down.$3 : across.$3);
+      // A name too long for its wall is first set narrower (the face has
+      // a width of its own for that), and only then shrunk.
+      if (painter.width > space) {
+        final narrow = (100 * space / painter.width).clamp(60.0, 100.0);
+        painter.dispose();
+        painter = written(narrow);
+      }
       final scale = painter.width > space ? space / painter.width : 1.0;
       final width = painter.width * scale + 2 * pad;
       canvas.save();
@@ -375,10 +1295,28 @@ class _GridPainter extends CustomPainter {
   @override
   bool shouldRepaint(_GridPainter old) =>
       old.selected != selected ||
+      old.art != art ||
+      old.mode != mode ||
+      old.heads != heads ||
       old.ink != ink ||
       old.g.cell != g.cell ||
+      old.g.numbers != g.numbers ||
+      !identical(old.marks, marks) ||
+      old.glass != glass ||
+      old.target != target ||
+      old.steady != steady ||
+      !_sameFlags(old.misplaced, misplaced) ||
       old.session != session ||
-      !_same(old.pos, pos);
+      !identical(old.wording, wording) ||
+      !_same(old.pos, pos) ||
+      !setEquals(old.notes, notes);
+
+  static bool _sameFlags(List<bool> a, List<bool> b) {
+    for (var i = 0; i < a.length && i < b.length; i++) {
+      if (a[i] != b[i]) return false;
+    }
+    return a.length == b.length;
+  }
 
   static bool _same(List<int> a, List<int> b) {
     for (var i = 0; i < a.length; i++) {

@@ -26,7 +26,19 @@ const List<Color> _people = <Color>[
   Color(0xFF558B2F),
   Color(0xFFC2185B),
   Color(0xFF455A64),
+  // Three more for grids of up to fifteen people (2026-11-27).
+  Color(0xFF9E9D24),
+  Color(0xFF00695C),
+  Color(0xFF8E24AA),
 ];
+
+/// The ink of the board: the walls and the outer border of a grid, the
+/// tabs of the area names, the game's crosses on squares nobody else can
+/// use and the player's own crosses. One colour, so that a theme (the
+/// Christmas and cat themes of TODO 163) changes them together (owner,
+/// 2026-12-01: "The x on the map should be black, in the same colour as
+/// the border in case we change border colours").
+const Color boardInk = Color(0xDD000000);
 
 Color areaColor(int area) => _areas[area % _areas.length];
 

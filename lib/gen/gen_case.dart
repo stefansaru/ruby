@@ -95,12 +95,22 @@ GenOutcome generateCase(GenConfig cfg) {
     if (!cfg.tier.accepts(hardest)) continue;
     pass(Gate.tier);
 
-    final families = <Family>{for (final Candidate x in chosen) x.family};
-    final most = families
-        .map((Family f) => chosen.where((Candidate x) => x.family == f).length)
+    // The relative families count as one kind of statement, and few of
+    // the statements may be of it (GEN-025).
+    final kinds = <Family>{for (final Candidate x in chosen) x.family.sort};
+    final most = kinds
+        .map(
+          (Family f) =>
+              chosen.where((Candidate x) => x.family.sort == f).length,
+        )
         .reduce(max);
+    final relative = chosen.where((Candidate x) => x.family.relative).length;
     final wanted = cfg.tier.index >= Tier.normal.index ? 3 : 2;
-    if (families.length < wanted || most * 10 > chosen.length * 6) continue;
+    if (kinds.length < wanted ||
+        most * 10 > chosen.length * 6 ||
+        relative > relativeCap(chosen.length)) {
+      continue;
+    }
     pass(Gate.variety);
 
     // Extras last, so they never decide which draw is accepted.

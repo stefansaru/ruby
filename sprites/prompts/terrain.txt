@@ -1,0 +1,55 @@
+Create ONE pixel-art sheet of sixteen FLOOR TILES for the game described below.
+
+ABOUT THE GAME
+
+These sprites are for "Detective Sudoku", a cosy murder-mystery logic puzzle for phones. The screen shows a small map seen from above: a grid of square cells divided into named areas (Kitchen, Garden, Pond...) by thick walls. Objects stand on some cells. The player reads short clues ("She was beside a table", "He was on a chair") and places one suspect token per row and column until only one square is left for the victim; whoever shared the victim's area is the murderer. The mood is a board game on a rainy afternoon: warm, tidy, friendly. Nothing is shown of the crime itself.
+
+In the game one cell is drawn 30-56 pixels wide, so everything must read instantly at that size, and the player must be able to tell at a glance WHICH object is on a cell, because the clues name objects.
+
+ART STYLE
+
+- Crisp, low-resolution retro RPG pixel art, like a classic 16-bit game.
+- Crisp square pixels, a dark 1-2 pixel outline, a limited warm palette, subtle pixel shading only.
+- No anti-aliasing, no blur, no gradients, no painterly rendering, no smooth vector edges, no 3D, no photorealism.
+- Hand-made look: simple shapes, a few well-chosen details, the same outline weight and the same light direction (from the top left) on every drawing.
+- Cosy and family-friendly: no blood, no weapons, no bodies, nothing frightening.
+
+WHAT THESE ARE FOR
+
+Every cell of the map has a floor. Each area has one floor, repeated on all its cells, so each tile below must TILE SEAMLESSLY with copies of itself in all four directions: its left edge continues its right edge and its top continues its bottom. Walls between areas are drawn by the game, so draw NO walls, NO borders and NO frame inside a tile. Floors sit under objects and tokens, so keep them QUIET: low contrast, small texture, no large features, nothing that could be mistaken for an object. Indoor floors and outdoor floors must look clearly different from each other, and water must be unmistakable.
+
+EVERY FLOOR IS LIGHT. Cream-coloured pawns and dark-outlined objects stand on these tiles and must be seen at a glance on every one of them, so NO floor is dark: each tile is a pale or mid-light tone, about as light as the sand or the grass, never a deep, shadowy or saturated dark colour. A first version of this sheet failed on exactly this: its forest floor, soil, metal and carpet were too dark to read a pawn on.
+
+WHAT TO DRAW - 16 CELLS, LEFT TO RIGHT, ROW BY ROW (four per row)
+
+1. warm honey-brown WOODEN FLOORBOARDS running left-right. (Used for: Bar, Barn, Bridge, Cabin, Cafe, Classroom, Gallery, Gym, Hall, Living Room, Room 2, Second Class.)
+2. pale cream-and-blue CHECKED FLOOR TILES, four small tiles per cell. (Used for: Bathroom, Canteen, Dining Car, Galley, Gift Shop, Kitchen, Shop.)
+3. soft pale ROSE-PINK CARPET with a faint woven texture. (Used for: Bank, Bedroom, First Class, House, Library, Room 1, Sleeper.)
+4. grey STONE FLAGS, large irregular slabs with thin dark joints. (Used for: Dino Room, Lobby, Square.)
+5. plain light-grey CONCRETE with a few hairline cracks. (Used for: Garage.)
+6. rounded warm-grey COBBLESTONES. (Used for: Street.)
+7. weathered grey-brown SHIP DECK PLANKS running top-bottom. (Used for: Bow, Deck, Pier.)
+8. pale steel-grey RIVETED METAL PLATE, light like brushed aluminium. (Used for: Engine, Hold, Luggage Car.)
+9. short bright GREEN GRASS with a few lighter tufts. (Used for: Clearing, Garden, Lawn, Park, Tents.)
+10. taller yellow-green MEADOW GRASS with tiny white and yellow flowers. (Used for: Dunes, Orchard, Rose Garden.)
+11. light sandy-brown TILLED SOIL in soft furrows. (Used for: Field.)
+12. light MOSSY-GREEN FOREST FLOOR, a soft sage green clearly lighter than a pine tree, with a few fallen needles and small leaves. (Used for: Pines, Woods.)
+13. pale golden SAND with a few darker speckles. (Used for: Playground, Sand.)
+14. rough grey-brown BARE ROCK. (Used for: Cave, Rocks.)
+15. light tan PACKED-EARTH PATH with small pebbles. (Used for: Fire Ring, Path, Yard.)
+16. calm blue WATER with a few short lighter ripple strokes. (Used for: Lake, Pond, Pool, Sea.)
+
+SHEET LAYOUT - ONE IMAGE, 4 COLUMNS x 4 ROWS
+
+- ONE square image divided into EXACTLY 4 columns x 4 rows = 16 equal SQUARE cells, each 192 x 192 pixels (768 x 768 in all).
+- Each cell is FILLED EDGE TO EDGE with its floor: no margin, no white, no transparent pixels.
+- Separate the cells with 2-PIXEL lines of PURE MAGENTA (#FF00FF), and draw the same line around the outside. Magenta appears NOWHERE else on the image. These lines are how the tiles are found and cut, so they must be straight, unbroken and exactly this colour.
+- All sixteen tiles are seen from directly above, at the same scale: a floorboard, a flagstone and a ripple are all sized for a cell that is about one metre across.
+- No text, labels or numbers.
+
+FINAL CHECK
+
+- 4 x 4 cells, 2-pixel pure magenta lines, every cell filled edge to edge.
+- No tile is dark: squint at the sheet and all sixteen read as light tones.
+- Each tile repeats seamlessly; no tile has a border or a picture in it.
+- Sixteen floors that cannot be confused with each other at 40 pixels.

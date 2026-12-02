@@ -1,0 +1,56 @@
+Create ONE pixel-art sheet of seven drawings of LARGE OBJECTS (CORNER SOFA), each covering several squares of the map, for the game described below.
+
+ABOUT THE GAME
+
+These sprites are for "Detective Sudoku", a cosy murder-mystery logic puzzle for phones. The screen shows a small map seen from above: a grid of square cells divided into named areas (Kitchen, Garden, Pond...) by thick walls. Objects stand on some cells. The player reads short clues ("She was beside a table", "He was on a chair") and places one suspect token per row and column until only one square is left for the victim; whoever shared the victim's area is the murderer. The mood is a board game on a rainy afternoon: warm, tidy, friendly. Nothing is shown of the crime itself.
+
+In the game one cell is drawn 30-56 pixels wide, so everything must read instantly at that size, and the player must be able to tell at a glance WHICH object is on a cell, because the clues name objects.
+
+ART STYLE
+
+- Crisp, low-resolution retro RPG pixel art, like a classic 16-bit game.
+- Crisp square pixels, a dark 1-2 pixel outline, a limited warm palette, subtle pixel shading only.
+- No anti-aliasing, no blur, no gradients, no painterly rendering, no smooth vector edges, no 3D, no photorealism.
+- Hand-made look: simple shapes, a few well-chosen details, the same outline weight and the same light direction (from the top left) on every drawing.
+- Cosy and family-friendly: no blood, no weapons, no bodies, nothing frightening.
+
+WHAT THESE ARE FOR
+
+Most objects of the game fill one map cell. These are bigger: each covers TWO or THREE neighbouring cells. The game treats every cell of an object separately, so an object must be spread EVENLY over its cells: cut into squares, every square holds an equal part of it, no square is nearly empty, and each part still reads as part of that object when seen alone.
+
+FOUR WAYS ROUND. A corner piece covers three squares of a 2 x 2 block and leaves one quarter empty, and it can stand four ways round in a room: with the empty quarter at the top right, top left, bottom right or bottom left. The game does NOT rotate pictures, so EACH way round is its own drawing. All four show the SAME object, turned in the room and drawn again from the same camera, with the light still coming from the top left. They are NOT one picture rotated or mirrored: what was the back stays the back, and anything seen from the front keeps its front towards the bottom of the cell.
+
+TWO VARIANTS. Each object is drawn in two variants, so that two rooms do not look the same. Both variants are the SAME KIND of thing, the same size and the same shape: the player must read the same word for both. They differ in colour and in one or two details, as listed.
+
+Attach `objects_wide` and `objects_long`, the sheets already in the game, as references. They show variant 1 of each object on this sheet, lying left to right (the corner pieces with the top-right quarter empty). Every drawing here is THAT object again: the same style, the same view, the same level of detail, the same size of pixels.
+
+THE VIEW. Each object says how it is seen. FROM STRAIGHT ABOVE is a flat plan view, with no front and no side face. FROM THE FRONT AND ABOVE is the view of the game's furniture: mostly the top, and below it a low front face. Keep to the view given for the object in all its drawings. No cast shadow under anything.
+
+THE OBJECTS
+
+- CORNER SOFA - THREE squares round a corner (an L). An L-shaped CORNER SOFA seen from straight above: a low backrest along its two outer edges and three flat plain seat cushions, one in each of its three cells. A PERSON CAN BE ON IT: draw it LIGHT, WARM, low and rounded, and give EACH of its squares a plain, flat, empty place in its middle, big enough to carry a round token. Variant 1 is the one ALREADY DRAWN and shown on the reference sheet (soft coral pink): copy it exactly, the same colours and details. Variant 2: olive green.
+
+WHAT TO DRAW - 8 CELLS, LEFT TO RIGHT, ROW BY ROW
+
+Row 1: 1. CORNER SOFA, VARIANT 1 (soft coral pink), CORNER PIECE with the TOP LEFT quarter of the cell EMPTY: the L fills the other three quarters; 2. CORNER SOFA, VARIANT 1 (soft coral pink), CORNER PIECE with the BOTTOM RIGHT quarter of the cell EMPTY: the L fills the other three quarters; 3. CORNER SOFA, VARIANT 1 (soft coral pink), CORNER PIECE with the BOTTOM LEFT quarter of the cell EMPTY: the L fills the other three quarters; 4. CORNER SOFA, VARIANT 2 (olive green), CORNER PIECE with the TOP RIGHT quarter of the cell EMPTY: the L fills the other three quarters.
+Row 2: 5. CORNER SOFA, VARIANT 2 (olive green), CORNER PIECE with the TOP LEFT quarter of the cell EMPTY: the L fills the other three quarters; 6. CORNER SOFA, VARIANT 2 (olive green), CORNER PIECE with the BOTTOM RIGHT quarter of the cell EMPTY: the L fills the other three quarters; 7. CORNER SOFA, VARIANT 2 (olive green), CORNER PIECE with the BOTTOM LEFT quarter of the cell EMPTY: the L fills the other three quarters; 8. leave this cell EMPTY (plain white).
+
+SHEET LAYOUT - ONE IMAGE, 4 COLUMNS x 2 ROWS
+
+- ONE image divided into EXACTLY 4 columns x 2 rows = 8 equal SQUARE cells, each cell 192 x 192 pixels, so the whole image is 768 x 384.
+- Draw the cell borders as THIN 1-PIXEL SOLID BLACK LINES (#000000) between all cells and around the outside edge, so every cell is a closed box.
+- The background inside every cell is plain solid WHITE (#FFFFFF). It is cut away afterwards, so draw NO floor, NO grass, NO shadow and NO scenery behind anything.
+- NO PURE WHITE INSIDE A DRAWING: white is cut away by colour. Use cream, pale grey or pale blue instead, and give every drawing a dark 1-2 pixel outline all the way round.
+- No text, labels, numbers or arrows anywhere on the image.
+- The cells are exact SQUARES of one size, and each holds ONE drawing, centred. NOTHING touches a grid line.
+- A CORNER PIECE fills three quarters of its square cell: think of the cell as 2 x 2 quarters; the L covers three of them and both its arms are exactly HALF THE CELL thick, so the object is three equal squares. The fourth quarter, the one named in the list, stays plain white. The outer sides of the L reach almost to the cell's sides, with a small margin.
+- All drawings on the sheet are at ONE scale: a square of an object is the same size in every cell.
+
+FINAL CHECK
+
+- 4 x 2 square cells, thin black grid, white background, no pure white inside a drawing.
+- Each corner piece has its empty quarter where the list says, and arms half the cell thick.
+- The four ways round are four drawings of one object, not one picture turned.
+- Variant 2 is the same kind of object as variant 1 in other colours.
+- What a person can be on is light and has a free flat place on every square; what blocks is darker and full.
+- No text, labels, numbers or arrows.

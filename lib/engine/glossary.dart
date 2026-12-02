@@ -1,0 +1,611 @@
+/// The glossary: every word of a statement that has one fixed meaning
+/// (docs/GameRules.md section 4), with a short explanation and a small
+/// picture.
+///
+/// A picture is a tiny scene in the case text format plus one clue. The
+/// squares it lights are not written down: [TermPicture] asks the clue
+/// itself where its speaker could be, so a picture cannot disagree with
+/// the rule it explains.
+///
+/// Nothing here is in any language: a term's title and explanation are the
+/// active wording's (lang/words.dart), and the words of a statement that
+/// open a term are marked by the wording that wrote the sentence
+/// (lang/marks.dart). [termsOfClue] says WHICH terms a statement uses.
+library;
+
+import 'case_text.dart';
+import 'clue.dart';
+import 'lang/lang.dart';
+import 'lesson_people.dart';
+import 'model.dart';
+import 'story.dart';
+
+export 'lang/marks.dart' show ClueSpan, objectLink;
+
+class Term {
+  const Term(
+    this.id, {
+    this.scene,
+    this.places = '',
+    this.no = const <String>[],
+    this.linked = true,
+  });
+
+  final String id;
+
+  /// The word as a heading, in the language in use: "Beside".
+  String get title => words.termTitle(id);
+
+  /// The body of a small case (areas, kinds, one or two grids, people and
+  /// one `clue` line whose speaker is A), or null for a term without a
+  /// picture.
+  final String? scene;
+
+  /// Where the other people of the picture stand: "B=B3 V=D4".
+  final String places;
+
+  /// Squares the picture crosses out: the ones a newcomer would wrongly
+  /// expect to count. Each is checked to be a square the clue refuses.
+  final List<String> no;
+
+  /// False for a term no statement says: a case rule.
+  final bool linked;
+}
+
+const String _people2 = '''
+person A Anna f
+victim V Vera f''';
+
+const String _people3 = '''
+person A Anna f
+person B Ben m
+victim V Vera f''';
+
+const String _oneArea = '''
+area K Kitchen
+grid Home 4 4
+K.. K.. K.. K..
+K.. K.. K.. K..
+K.. K.. K.. K..
+K.. K.. K.. K..''';
+
+const List<Term> glossary = <Term>[
+  Term('rowcol', scene: '$_oneArea\n$_people2\nclue A is col 3'),
+  Term(
+    'in',
+    scene:
+        '''
+area K Kitchen
+area G Garden
+grid Home 4 4
+K.. K.. G.. G..
+K.. K.. G.. G..
+K.. G.. G.. G..
+G.. G.. G.. G..
+$_people2
+clue A is in K''',
+    no: <String>['C1', 'B3'],
+  ),
+  Term(
+    'on',
+    scene:
+        '''
+area K Kitchen
+kind c sit chair
+kind t block table
+grid Home 4 4
+K.. K.. K.. K..
+K.. Kc. K.. K..
+K.. K.. Kt. K..
+K.. K.. K.. K..
+$_people2
+clue A is on c''',
+    no: <String>['C3'],
+  ),
+  Term(
+    'beside',
+    scene:
+        '''
+area K Kitchen
+area G Garden
+kind t block table
+grid Home 4 4
+K.. K.. K.. G..
+K.. K.. Kt. G..
+K.. K.. K.. G..
+G.. G.. G.. G..
+$_people2
+clue A is beside t''',
+    no: <String>['D2', 'B1', 'B3'],
+  ),
+  Term(
+    'sides',
+    scene:
+        '''
+area G Garden
+kind e block tree
+grid Home 4 4
+G.. Ge. G.. G..
+Ge. G.. G.. G..
+G.. G.. Ge. G..
+G.. G.. G.. Ge.
+$_people2
+clue A is beside e x2''',
+    no: <String>['C2'],
+  ),
+  Term(
+    'front',
+    scene:
+        '''
+area K Kitchen
+area G Garden
+grid Home 4 4
+K.. K.. G.. G..
+K.. K.. G.. G..
+K.. K.. G.. G..
+K.. K.. G.. G..
+open Home 1 2 N window
+open Home 3 2 E door
+$_people2
+clue A is front door''',
+    no: <String>['B1'],
+  ),
+  Term(
+    'edge',
+    scene: '$_oneArea\n$_people2\nclue A is border',
+    no: <String>['B2'],
+  ),
+  Term(
+    'corner',
+    scene: '$_oneArea\n$_people2\nclue A is corner',
+    no: <String>['B1'],
+  ),
+  Term(
+    'areacorner',
+    scene:
+        '''
+area K Kitchen
+area G Garden
+grid Home 4 4
+K.. K.. K.. G..
+K.. K.. G.. G..
+K.. K.. G.. G..
+G.. G.. G.. G..
+$_people2
+clue A is areacorner''',
+    no: <String>['B1', 'C3'],
+  ),
+  Term(
+    'line',
+    scene:
+        '''
+area K Kitchen
+kind t block table
+grid Home 4 4
+K.. K.. K.. K..
+K.. K.. Kt. K..
+K.. K.. K.. K..
+K.. K.. K.. K..
+$_people2
+clue A is line row t''',
+    no: <String>['C1'],
+  ),
+  Term(
+    'see',
+    scene:
+        '''
+area K Kitchen
+area G Garden
+kind t block table
+kind p block plant
+grid Home 4 4
+K.. K.. Kt. K..
+K.. K.. K.. K..
+K.. K.. Kp. K..
+G.. G.. G.. G..
+$_people2
+clue A is sees t''',
+    no: <String>['C4', 'B2'],
+  ),
+  Term(
+    'above',
+    scene: '$_oneArea\n$_people3\nclue A dir B -1 0',
+    places: 'B=B3',
+    no: <String>['A4'],
+  ),
+  Term(
+    'left',
+    scene: '$_oneArea\n$_people3\nclue A dir B 0 -1',
+    places: 'B=C2',
+    no: <String>['D1'],
+  ),
+  Term(
+    'both',
+    scene: '$_oneArea\n$_people3\nclue A dir B -1 1',
+    places: 'B=B3',
+    no: <String>['A1', 'C4'],
+  ),
+  Term(
+    'exactly',
+    scene: '$_oneArea\n$_people3\nclue A offset B -2 *',
+    places: 'B=B4',
+    no: <String>['A1', 'A3'],
+  ),
+  Term(
+    'diagonal',
+    scene: '$_oneArea\n$_people3\nclue A diag B',
+    places: 'B=B2',
+    no: <String>['A4'],
+  ),
+  Term(
+    'steps',
+    scene: '$_oneArea\n$_people3\nclue A dist B 3',
+    places: 'B=A1',
+    no: <String>['B2'],
+  ),
+  Term(
+    'samearea',
+    scene:
+        '''
+area K Kitchen
+area G Garden
+grid Home 4 4
+K.. K.. K.. G..
+K.. K.. K.. G..
+K.. K.. K.. G..
+G.. G.. G.. G..
+$_people3
+clue A with B''',
+    places: 'B=A1',
+    no: <String>['D2'],
+  ),
+  Term(
+    'alone',
+    scene:
+        '''
+area K Kitchen
+area G Garden
+area H Hall
+grid Home 4 4
+K.. K.. G.. G..
+K.. K.. G.. G..
+H.. H.. H.. H..
+H.. H.. H.. H..
+$_people3
+clue A alone''',
+    places: 'B=A1 V=B3',
+    no: <String>['B2', 'C4'],
+  ),
+  Term(
+    'alonewith',
+    scene:
+        '''
+area K Kitchen
+area G Garden
+area H Hall
+grid Home 4 4
+K.. K.. G.. G..
+K.. K.. G.. G..
+H.. H.. H.. H..
+H.. H.. H.. H..
+$_people3
+clue A alonewith B''',
+    places: 'B=A1 V=C3',
+    no: <String>['D2'],
+  ),
+  Term(
+    'others',
+    scene:
+        '''
+area K Kitchen
+area G Garden
+area H Hall
+grid Home 4 4
+K.. K.. G.. G..
+K.. K.. G.. G..
+H.. H.. H.. H..
+H.. H.. H.. H..
+$_people3
+clue A others any 1''',
+    places: 'B=A1 V=C3',
+    no: <String>['D2'],
+  ),
+  Term(
+    'only',
+    scene:
+        '''
+area K Kitchen
+kind c sit chair
+grid Home 4 4
+K.. Kc. K.. K..
+K.. K.. K.. Kc.
+K.. K.. K.. K..
+Kc. K.. K.. K..
+$_people3
+clue A only on c''',
+    places: 'B=C3 V=D4',
+  ),
+  Term(
+    'grid',
+    scene:
+        '''
+area K Kitchen
+area B Bedroom
+grid Downstairs 3 3
+K.. K.. K..
+K.. K.. K..
+K.. K.. K..
+grid Upstairs 3 3
+B.. B.. B..
+B.. B.. B..
+B.. B.. B..
+$_people3
+clue A samegrid B''',
+    places: 'B=1:B2',
+  ),
+  Term(
+    'position',
+    scene:
+        '''
+area K Kitchen
+area B Bedroom
+grid Downstairs 3 3
+K.. K.. K..
+K.. K.. K..
+K.. K.. K..
+grid Upstairs 3 3
+B.. B.. B..
+B.. B.. B..
+B.. B.. B..
+$_people3
+clue A samepos B''',
+    places: 'B=1:B2',
+  ),
+  Term('except'),
+  Term('general'),
+  Term('notouch', linked: false),
+  Term('liar', linked: false),
+];
+
+/// The object behind a link id: its name and whether someone can be on it.
+/// Null when [id] is a term's.
+({String name, bool sit})? objectOfLink(String id) {
+  if (!id.startsWith(objectLink)) return null;
+  final rest = id.substring(objectLink.length);
+  final at = rest.indexOf(':');
+  return (name: rest.substring(at + 1), sit: rest.substring(0, at) == 'sit');
+}
+
+/// The term with [id]; throws when there is none.
+Term termOf(String id) => glossary.firstWhere((Term t) => t.id == id);
+
+/// The explanation of [term] in the story of [mode], in the language in
+/// use.
+String termText(Term term, [Mode mode = Mode.detective]) =>
+    words.termText(term.id, mode);
+
+/// The picture of a term: its scene, who stands where, and the squares the
+/// clue allows its speaker.
+class TermPicture {
+  TermPicture._(this.c, this.clue, this.placed, this.yes, this.no);
+
+  /// The picture of [term], or null when it has none.
+  static TermPicture? of(Term term) {
+    final body = term.scene;
+    if (body == null) return null;
+    final c = parseCase(
+      'case glossary-${term.id}\ntitle ${term.title}\nsetting home\n$body',
+    );
+    final clue = c.clues.single;
+    final placed = <int, int>{};
+    for (final part in term.places.split(' ')) {
+      if (part.isEmpty) continue;
+      final at = part.indexOf('=');
+      final who = c.people.indexWhere(
+        (Person p) => p.id == part.substring(0, at),
+      );
+      final cell = lessonSquare(c, part.substring(at + 1));
+      if (who < 0 || cell < 0) {
+        throw ArgumentError.value(part, 'places', 'in term ${term.id}');
+      }
+      placed[who] = cell;
+    }
+    final subject = clue.subject!;
+    // A statement about company reads everybody's square.
+    final needsAll = clue is! Is && clue is! Rel;
+    if (needsAll && placed.length != c.people.length - 1) {
+      throw ArgumentError.value(
+        term.places,
+        'places',
+        'term ${term.id} must place everyone but the speaker',
+      );
+    }
+    final pos = List<int>.filled(c.people.length, -1);
+    placed.forEach((int p, int cell) => pos[p] = cell);
+    final yes = <int>{};
+    for (final cell in c.cells) {
+      final x = cell.index;
+      if (!c.canOccupy(x)) continue;
+      if (placed.values.any((int y) => y == x || c.conflict(x, y))) continue;
+      pos[subject] = x;
+      if (clue.holds(c, pos)) yes.add(x);
+    }
+    final no = <int>{
+      for (final String square in term.no) lessonSquare(c, square),
+    };
+    return TermPicture._(c, clue, placed, yes, no);
+  }
+
+  final CaseDef c;
+  final Clue clue;
+
+  /// Person index to square, for everyone the picture shows.
+  final Map<int, int> placed;
+
+  /// Where the speaker could be.
+  final Set<int> yes;
+
+  /// The squares crossed out.
+  final Set<int> no;
+
+  /// The statement the picture is of, as a card would show it.
+  String example([Mode mode = Mode.detective]) => stripLinks(_marked(mode));
+
+  /// The same statement cut into pieces, its glossary words linked.
+  List<ClueSpan> linked([Mode mode = Mode.detective]) => spansOf(_marked(mode));
+
+  String _marked(Mode mode) =>
+      words.clue(c, clue, mode == Mode.christmas ? Mode.detective : mode);
+}
+
+/// The ids of the terms the sentence of [clue] uses, in reading order of
+/// importance.
+List<String> termsOfClue(Clue clue) {
+  final out = <String>[];
+  void add(String id) {
+    if (!out.contains(id)) out.add(id);
+  }
+
+  void test(CellTest t) {
+    switch (t) {
+      case Not(:final CellTest inner):
+        test(inner);
+      case InArea():
+        add('in');
+      case OnKind():
+        add('on');
+      case BesideKind(:final int? exactly):
+        add(exactly == null ? 'beside' : 'sides');
+      case FrontOf():
+        add('front');
+      case InRow() || InCol():
+        add('rowcol');
+      case InGrid():
+        add('grid');
+      case OnBorder():
+        add('edge');
+      case GridCorner():
+        add('corner');
+      case AreaCorner():
+        add('areacorner');
+      case Sees():
+        add('see');
+      case LineHas():
+        add('line');
+    }
+  }
+
+  void walk(Clue c) {
+    switch (c) {
+      case Is(test: final CellTest t):
+        test(t);
+      case Rel(:final RelKind kind, :final int? a, :final int? b):
+        switch (kind) {
+          case RelKind.direction:
+            if (a != 0 && b != 0) {
+              add('both');
+            } else {
+              add(b == 0 ? 'above' : 'left');
+            }
+          case RelKind.offset:
+            add('exactly');
+          case RelKind.diagonal:
+            add('diagonal');
+          case RelKind.sameArea || RelKind.notSameArea:
+            add('samearea');
+          case RelKind.sameGrid:
+            add('grid');
+          case RelKind.samePosition:
+            add('position');
+          case RelKind.distance:
+            add('steps');
+        }
+      case Alone():
+        add('alone');
+      case AloneWith():
+        add('alonewith');
+      case Others():
+        add('others');
+      case OnlyOne(test: final CellTest t):
+        add('only');
+        test(t);
+      case AllOthers(test: final CellTest t):
+        add('except');
+        test(t);
+      case Count(test: final CellTest t):
+        add('general');
+        test(t);
+      case More():
+        add('general');
+      case Group(test: final CellTest t):
+        add('general');
+        test(t);
+      case Negated(:final Clue inner):
+        walk(inner);
+    }
+  }
+
+  walk(clue);
+  return out;
+}
+
+/// The objects the sentence of [clue] names: indexes into
+/// [CaseDef.kinds]. A wording links an object's name where it writes it
+/// bold, so the links of a sentence are among these.
+Set<int> objectsOfClue(Clue clue) {
+  final out = <int>{};
+  void test(CellTest t) {
+    switch (t) {
+      case Not(:final CellTest inner):
+        test(inner);
+      case OnKind(:final int kind) ||
+          BesideKind(:final int kind) ||
+          Sees(:final int kind) ||
+          LineHas(:final int kind):
+        out.add(kind);
+      case InArea() ||
+          FrontOf() ||
+          InRow() ||
+          InCol() ||
+          InGrid() ||
+          OnBorder() ||
+          GridCorner() ||
+          AreaCorner():
+        break;
+    }
+  }
+
+  void walk(Clue c) {
+    switch (c) {
+      case Is(test: final CellTest t) ||
+          OnlyOne(test: final CellTest t) ||
+          AllOthers(test: final CellTest t) ||
+          Count(test: final CellTest t) ||
+          Group(test: final CellTest t):
+        test(t);
+      case Negated(:final Clue inner):
+        walk(inner);
+      case Rel() || Alone() || AloneWith() || Others() || More():
+        break;
+    }
+  }
+
+  walk(clue);
+  return out;
+}
+
+/// The id a link to object [kind] carries.
+String objectLinkOf(ObjectKind kind) =>
+    '$objectLink${kind.canOccupy ? 'sit' : 'block'}:${kind.name}';
+
+/// A sentence with `**` marks and no links, cut into pieces.
+List<ClueSpan> plainSpans(String sentence) => spansOf(sentence);
+
+/// The pieces of the sentence of [clue] in case [c], its glossary words
+/// and its objects linked by the wording that wrote it.
+List<ClueSpan> linkedClue(
+  CaseDef c,
+  Clue clue, [
+  Mode mode = Mode.detective,
+  Find? about,
+]) => spansOf(words.clue(c, clue, mode, about));

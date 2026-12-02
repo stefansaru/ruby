@@ -6,15 +6,19 @@
 //   P2  The people ringed as clashing are exactly those sharing a row or
 //       column (or touching, in a no-touch case), worked out separately.
 //   P3  A square is crossed out exactly when it is free, can hold a
-//       person, and lies in the row or column of someone placed.
+//       person, and lies in the row or column of someone placed on their
+//       own square (APP-GAM-015: a wrong piece crosses nothing out).
 //   P4  "Solved" is shown exactly when the board is an answer for the
 //       oracle. So no second answer can be reached by play, and the true
 //       answer is never refused.
 //   P5  A statement whose speaker is not placed has no mark. On a full
 //       board a tick means true and a cross means false, for the oracle.
 //   P6  A cross on a part-filled board is final: no way of placing the
-//       others makes the statement true. A tick likewise is never undone
-//       by placing the others.
+//       others makes the statement true. A tick of a statement about the
+//       speaker and the people it names likewise is never undone by
+//       placing the others; a tick of a statement about everybody else
+//       ("the only one", "alone", counts) is judged among the people
+//       placed and may turn into a cross (owner, 2026-12-01, GEN-036).
 //   P7  A hint names a wrongly placed person if there is one; otherwise a
 //       person not yet placed, on their true square, the victim only when
 //       every suspect is placed; and nothing once the case is solved.
@@ -79,11 +83,15 @@ void checkBoard(Shipped s, CaseSession play, String trail) {
     for (final x in play.crossedOut)
       (c.cells[x].grid, c.cells[x].row, c.cells[x].col),
   };
+  final right = <Sq>[
+    for (final p in placed.keys)
+      if (play.pos[p] == answer[p]) placed[p]!,
+  ];
   final shouldCross = <Sq>{
     for (final sq in s.oracle.squares)
       if (s.oracle.canHold(sq) &&
           !placed.values.contains(sq) &&
-          placed.values.any((Sq o) => clash(sq, o)))
+          right.any((Sq o) => clash(sq, o)))
         sq,
   };
   expect(crossed, shouldCross, reason: trail);
@@ -231,6 +239,10 @@ void main() {
   ) {
     final mark = play.markOf(clue);
     if (mark == ClueMark.open) return;
+    // A tick of a statement about people not placed yet is judged among
+    // those placed and may turn into a cross (owner, 2026-12-01); only a
+    // tick about the speaker and the people it names is final.
+    if (mark == ClueMark.met && clue is! Is && clue is! Rel) return;
     final waiting = <int>[
       for (var p = 0; p < c.people.length; p++)
         if (play.pos[p] < 0) p,
@@ -260,7 +272,8 @@ void main() {
     fill(0);
   }
 
-  test('GEN-036 P6 a tick or a cross on a part-filled board is final', () {
+  test('GEN-036 P6 a cross on a part-filled board is final, and so is a '
+      'tick about the speaker and the people named', () {
     const forms = <String>[
       'A is in K',
       'A is not on c',

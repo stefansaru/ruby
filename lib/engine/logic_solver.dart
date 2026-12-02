@@ -55,7 +55,18 @@ class LogicStep {
     this.placed,
     this.line,
     this.removed = const <(int, int)>[],
-  });
+    this.group = const <int>[],
+    this.lines = const <(int, bool, int)>[],
+  }) {
+    // What the sentence of a step and the walk of a hint read: a
+    // placement names who and where, a line names its line.
+    if (technique == Technique.single && (person == null || placed == null)) {
+      throw ArgumentError('a placement step names its person and square');
+    }
+    if (technique == Technique.lastInLine && line == null) {
+      throw ArgumentError('a step about a line names the line');
+    }
+  }
   final Technique technique;
 
   /// The person the step is about, when there is one.
@@ -69,11 +80,25 @@ class LogicStep {
   final int? placed;
 
   /// (grid, isRow, index) of the row or column the step is about, for
-  /// [Technique.lastInLine].
+  /// [Technique.lastInLine]; for [Technique.intersection], the one line
+  /// every square left for [person] is in, when there is one (null when
+  /// they only cross: then the step is about the squares it rules out).
   final (int, bool, int)? line;
 
   /// (person, square) pairs ruled out by this step.
   final List<(int, int)> removed;
+
+  /// For [Technique.subset]: the people who share the lines, [person]
+  /// first (2026-12-01: the hint shows them all, APP-GAM-006).
+  final List<int> group;
+
+  /// For [Technique.subset]: the rows and columns the group fills, which
+  /// nobody else can be in.
+  final List<(int, bool, int)> lines;
+
+  /// The squares this step rules out for anybody, each once, in order.
+  List<int> get squaresOut =>
+      (<int>{for (final (int _, int x) in removed) x}.toList()..sort());
 }
 
 class LogicResult {
@@ -116,6 +141,20 @@ LogicResult solveLogic(
   Technique max = Technique.liarSplit,
   Map<int, int> fixed = const <int, int>{},
 }) {
+  // A placement the caller hands in is checked here, once: the solver
+  // trusts every square it holds.
+  fixed.forEach((int p, int x) {
+    if (p < 0 || p >= c.people.length) {
+      throw ArgumentError.value(p, 'fixed', 'no such person in ${c.id}');
+    }
+    if (x < 0 || x >= c.cells.length || !c.canOccupy(x)) {
+      throw ArgumentError.value(
+        x,
+        'fixed[$p]',
+        'not a square of ${c.id} a person can stand on',
+      );
+    }
+  });
   if (!c.liar) {
     return _Solver(c, c.clues, max, fixed).run();
   }
@@ -312,6 +351,8 @@ class _Solver {
     int? clue,
     int? placed,
     (int, bool, int)? line,
+    List<int> group = const <int>[],
+    List<(int, bool, int)> lines = const <(int, bool, int)>[],
   }) {
     if (removed.isEmpty && placed == null) return false;
     steps.add(
@@ -322,6 +363,8 @@ class _Solver {
         placed: placed,
         line: line,
         removed: removed,
+        group: group,
+        lines: lines,
       ),
     );
     return true;
@@ -387,9 +430,32 @@ class _Solver {
           _filter(q, (int x) => !cand[p].every((int y) => c.conflict(x, y))),
         );
       }
-      if (_add(Technique.intersection, out, person: p)) return true;
+      if (_add(
+        Technique.intersection,
+        out,
+        person: p,
+        line: _oneLine(cand[p]),
+      )) {
+        return true;
+      }
     }
     return false;
+  }
+
+  /// The row or column all of [squares] are in, or null. (Owner,
+  /// 2026-12-01, problem 26: "in one line" was said of squares that only
+  /// crossed; the hint now says which line, or which squares.)
+  (int, bool, int)? _oneLine(Set<int> squares) {
+    final first = c.cells[squares.first];
+    final cells = squares.map((int x) => c.cells[x]);
+    if (cells.any((Cell x) => x.grid != first.grid)) return null;
+    if (cells.every((Cell x) => x.row == first.row)) {
+      return (first.grid, true, first.row);
+    }
+    if (cells.every((Cell x) => x.col == first.col)) {
+      return (first.grid, false, first.col);
+    }
+    return null;
   }
 
   bool _pairs() {
@@ -446,7 +512,18 @@ class _Solver {
           }),
         );
       }
-      return _add(Technique.subset, out, person: group.first);
+      return _add(
+        Technique.subset,
+        out,
+        person: group.first,
+        group: group,
+        lines: <(int, bool, int)>[
+          if (rows.length == group.length)
+            for (final r in rows) (grid, true, r),
+          if (cols.length == group.length)
+            for (final k in cols) (grid, false, k),
+        ],
+      );
     }
 
     for (var i = 0; i < open.length; i++) {

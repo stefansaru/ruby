@@ -2,6 +2,7 @@
 
 **Tags:** Gameplay, Core
 **Status:** ⚠️ Partial (2026-11-25)
+**Checked by tests:** yes (a test whose name starts with the id; `test/requirements_test.dart`, 2026-12-01)
 **NORM Sources:** (derived; no normative register exists yet)
 
 ## Requirement

@@ -1,0 +1,41 @@
+Create ONE pixel-art sheet of the CAT TOKENS for the game described below.
+
+ABOUT THE GAME
+
+These sprites are for "Detective Sudoku", a cosy murder-mystery logic puzzle for phones. The screen shows a small map seen from above: a grid of square cells divided into named areas (Kitchen, Garden, Pond...) by thick walls. Objects stand on some cells. The player reads short clues ("She was beside a table", "He was on a chair") and places one suspect token per row and column until only one square is left for the victim; whoever shared the victim's area is the murderer. The mood is a board game on a rainy afternoon: warm, tidy, friendly. Nothing is shown of the crime itself.
+
+In the game one cell is drawn 30-56 pixels wide, so everything must read instantly at that size, and the player must be able to tell at a glance WHICH object is on a cell, because the clues name objects.
+
+ART STYLE
+
+- Crisp, low-resolution retro RPG pixel art, like a classic 16-bit game.
+- Crisp square pixels, a dark 1-2 pixel outline, a limited warm palette, subtle pixel shading only.
+- No anti-aliasing, no blur, no gradients, no painterly rendering, no smooth vector edges, no 3D, no photorealism.
+- Hand-made look: simple shapes, a few well-chosen details, the same outline weight and the same light direction (from the top left) on every drawing.
+- Cosy and family-friendly: no blood, no weapons, no bodies, nothing frightening.
+
+WHAT THESE ARE FOR
+
+The game has a second, gentler telling of every puzzle, with no crime in it: the suspects are cats and the puzzle is to find which cat found a hidden mouse (a game of hide and seek: nothing happens to the mouse). The grid, the objects and the clues stay the same, so these tokens replace the people tokens one for one. THE LETTER: the game itself draws a round coloured spot with the cat's LETTER over the LOWER HALF of each token. So the token carries NO letter, and also NO disc, medallion, badge, plate, button, pendant or name tag of any kind: its body is plain. The cat's head, ears, eyes, nose, whiskers, glasses and hat lie entirely in the UPPER HALF of the token, so that the spot never covers them: give the token a large head that fills the upper half and a short, wide, PLAIN body that fills the lower half, with no detail that matters on it. What a token must show is only what clues can mention: whether it is a she-cat or a he-cat, and whether it wears a HAT and/or GLASSES. FUR COLOUR says which: all four she-cats are the same warm GINGER ORANGE and all four he-cats the same cool BLUE-GREY, two colours that cannot be confused, also by a colour-blind player (one is clearly lighter than the other). The hat and the glasses must be readable at 30 pixels, so make them large and dark. Board-game pieces, not portraits: flat fur, no stripes, no whisker clutter.
+
+WHAT TO DRAW - 12 CELLS, LEFT TO RIGHT, ROW BY ROW
+
+Row 1: 1. a SHE-CAT token: a sitting cat seen from above and slightly in front, round head, two pointed ears, tail curled round its feet, two dot eyes; her fur is warm GINGER ORANGE with a cream chest; no collar, no tag, nothing on her chest or tummy; 2. the same SHE-CAT wearing a wide-brimmed HAT; 3. the same SHE-CAT wearing round GLASSES; 4. the same SHE-CAT wearing the HAT and the GLASSES.
+Row 2: 5. a HE-CAT token: the same sitting cat in the same pose; his fur is cool BLUE-GREY with a cream chest; no collar, no tag; 6. the same HE-CAT wearing a flat-topped HAT; 7. the same HE-CAT wearing round GLASSES; 8. the same HE-CAT wearing the HAT and the GLASSES.
+Row 3: 9. the MOUSE: a small plump light-grey mouse with big round pink ears and a long thin tail, sitting up and looking friendly, seen from the same angle as the cats; much smaller than a cat but drawn large enough to fill half the cell; its paws are empty and its tummy is plain; 10. an UNKNOWN CAT token: the sitting cat as a plain DARK CHARCOAL silhouette, much darker than the blue-grey he-cat, with a question mark shape cut out of its chest; 11. the FOUND reveal: a ginger cat sitting happily beside the grey mouse, both smiling, friends - nothing is being chased or caught; 12. a dark PAW PRINT: one large pad and four toe pads - the sign for cat mode.
+
+SHEET LAYOUT - ONE IMAGE, 4 COLUMNS x 3 ROWS
+
+- ONE image divided into EXACTLY 4 columns x 3 rows = 12 equal SQUARE cells, each cell 192 x 192 pixels, so the whole image is 768 x 576.
+- Draw the cell borders as THIN 1-PIXEL SOLID BLACK LINES (#000000) between all cells and around the outside edge, so every cell is a closed box.
+- The background inside every cell is plain solid WHITE (#FFFFFF). It is cut away afterwards, so draw NO floor, NO grass, NO shadow and NO scenery behind anything.
+- NO PURE WHITE INSIDE A DRAWING: white is cut away by colour. Use cream, pale grey or pale blue instead, and give every drawing a dark 1-2 pixel outline all the way round.
+- No text, labels, numbers or arrows anywhere on the image.
+- Each token is centred in its cell and fills about 70% of it. The eight cat tokens are exactly the same size and pose and differ ONLY in fur colour, hat and glasses.
+
+FINAL CHECK
+
+- 4 x 3 cells, thin black grid, white background, no pure white inside a token.
+- She-cat and he-cat tell apart at 30 pixels; so do hat / no hat and glasses / no glasses.
+- The mouse is clearly a mouse, not a small cat. No letters, no numbers.
+- No token has a disc, medallion, collar tag or bell; every face is in the upper half of its token.

@@ -4,16 +4,22 @@
 set -euo pipefail
 cd "$(dirname "$0")"
 
-echo "== 1/4 flutter analyze"
+echo "== 1/5 flutter analyze"
 flutter analyze
 
-echo "== 2/4 flutter test"
-flutter test --reporter=failures-only
+# The tests run once, with coverage: gate 5 reads what they write.
+echo "== 2/5 flutter test (with coverage)"
+flutter test --coverage --reporter=failures-only
 
-echo "== 3/4 packs are what the generator makes"
+echo "== 3/5 packs are what the generator makes"
 dart run tool/generate_cases.dart --dry-run
 
-echo "== 4/4 every case: one answer, no guessing"
+echo "== 4/5 every case: one answer, no guessing"
 dart run tool/check_cases.dart
+
+# Line coverage of lib/engine + lib/gen, generated packs left out, against
+# the floor in test/support/coverage_floor.dart (docs/testing/Coverage.md).
+echo "== 5/5 core coverage at or above the floor"
+dart run test/support/coverage_floor.dart
 
 echo "All gates green."

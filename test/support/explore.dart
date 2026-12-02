@@ -24,6 +24,17 @@ final int depth = max(
   int.tryParse(Platform.environment['RUBY_EXPLORE'] ?? '') ?? 1,
 );
 
+/// Seeds from which a very hard case made on request comes out in under a
+/// second on a desktop (measured on the evening of 2026-12-01 with
+/// `tool/try_slot.dart random huge <seed>` over sixty seeds, five seconds
+/// each at most: output/progress/random_huge_r2_2026-12-01.txt). Other
+/// seeds take up to a minute and more, which is why the game gives a slow
+/// seed up (`RandomCases.seedLimit`) and why the tests do not draw theirs.
+/// A change to anything a draw depends on can make these slow, and then
+/// the tests that use them run for many minutes: measure again (that
+/// evening three of the five seeds of the afternoon had turned slow).
+const List<int> quickHugeSeeds = <int>[135623, 127704, 373193, 32676, 8919];
+
 /// One shipped case with everything a test needs.
 class Shipped {
   Shipped(this.tier, this.text) : c = parseCase(text), oracle = Oracle(text);

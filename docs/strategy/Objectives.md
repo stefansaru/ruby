@@ -25,7 +25,7 @@ what exists. Do not read a current count from this page: the case packs in
 | Id | Direction | Note |
 |---|---|---|
 | H1 | Daily case with streak and spoiler-free share card | [DailyCase.md](../features/DailyCase.md); proven by three competitors |
-| H2 | Languages: Spanish, Dutch, German first | The markets where the books sold out; clue text is templated so that this is translation work, not engineering |
+| H2 | Languages | Overtaken on 2026-12-01: the owner chose eight languages (English UK and US, French, Polish, Portuguese of Brazil and of Portugal, Romanian, Spanish; Dutch and German are not among them), and all eight are in the game, six as unreviewed drafts (docs/features/Translation.md, TODO 142). Until then the plan was Spanish, Dutch and German first, the markets where the books sold out |
 | H3 | Paid extras, if any | The one-time unlock moved to v1 (G4) on 2026-11-25 and there are no ads to remove. Open: whether extra statements or hints are ever sold, and whether future packs are included in the one purchase ([Monetisation.md](Monetisation.md)) |
 | H4 | Later rules | Two-time-slot timeline, testimony revealed as you place, weapon and motive, locked doors, conditional clues |
 | H5 | iOS release | The scaffold includes iOS; nothing is tested there yet |

@@ -1,0 +1,92 @@
+/// Portuguese (Brazil): the base of the two Portugueses. Portugal
+/// (pt_pt.dart) extends this class and overrides every difference, as
+/// English (US) extends English (UK).
+///
+/// The player is addressed as "você" in Brazil and as "tu" in Portugal.
+///
+/// THE TERMINOLOGY: one word per term, in every sentence, in the glossary
+/// and in the lessons.
+///
+///   English                Brazil                    Portugal
+///   ---------------------  ------------------------  ----------------------
+///   square                 quadrado                  quadrado
+///   row                    linha                     linha
+///   column                 coluna                    coluna
+///   grid                   grade                     grelha
+///   area                   área                      área
+///   object                 objeto                    objeto
+///   in (an area)           em: na Cozinha            em: na Cozinha
+///   on (an object)         em: em uma cadeira        em: numa cadeira
+///   beside                 ao lado de                ao lado de
+///   in front of            em frente a               em frente a
+///   on exactly N sides     em exatamente N lados     em exatamente N lados
+///   edge                   borda                     borda
+///   outline (of the grid)  contorno                  contorno
+///   wall                   parede                    parede
+///   corner                 canto                     canto
+///   in the row/column      na linha / na coluna      na linha / na coluna
+///   see                    ver (conseguia ver)       ver (conseguia ver)
+///   above, below           acima, abaixo             acima, abaixo
+///   left, right            à esquerda, à direita     à esquerda, à direita
+///   exactly                exatamente                exatamente
+///   diagonal               diagonal                  diagonal
+///   step (distance)        passo                     passo
+///   step (of a hint)       etapa                     etapa
+///   same area              mesma área                mesma área
+///   alone                  sozinho, sozinha          sozinho, sozinha
+///   alone with             sozinho com               sozinho com
+///   other(s)               outro(s), outra(s)        outro(s), outra(s)
+///   the only one           o único, a única          o único, a única
+///   everyone except        todos, menos              todos, menos
+///   more                   mais                      mais
+///   statement              afirmação                 afirmação
+///   hint                   dica                      pista
+///   case                   caso                      caso
+///   rule                   regra                     regra
+///   victim                 vítima                    vítima
+///   murderer               assassino, assassina      assassino, assassina
+///   person, people         pessoa, pessoas           pessoa, pessoas
+///   cat(s)                 gato(s), gata             gato(s), gata
+///   counted among cats     animal, macho, fêmea      animal, macho, fêmea
+///   taken (a row)          ocupada                   ocupada
+///   next to (no touching)  quadrado vizinho          quadrado vizinho
+///   card                   carta                     carta
+///   token                  peça                      peça
+///   fits / does not fit    combina / não combina     bate certo / não bate
+///   tick, red cross        sinal de certo, xis       visto, cruz
+///   to tap                 tocar em                  tocar em
+///   his / her (row, area)  ... dele / ... dela       na sua ...
+///   their own (a group)    na própria ...            na própria ...
+///   a person's name        Cora, de Cora             a Cora, da Cora
+///
+/// The files:
+///
+///   pt_names.dart       the noun type, Brazil's tables, the titles
+///   pt_names_pt.dart    Portugal's names
+///   pt_statements.dart  statements, case rules
+///   pt_story.dart       the card of the silent piece, the solved line,
+///                       hints, "How to play"
+///   pt_ui.dart          menus, buttons, notices, lesson placeholders
+///   pt_glossary.dart    the glossary of both countries
+///   pt_lessons.dart     Brazil's lessons
+///   pt_lessons_pt.dart  the lesson lines Portugal reads differently
+library;
+
+import '../base.dart';
+import '../language.dart';
+import 'pt_glossary.dart';
+import 'pt_names.dart';
+import 'pt_statements.dart';
+import 'pt_story.dart';
+import 'pt_ui.dart';
+
+class WordingPtBr extends WordingBase
+    with PtNames, PtCommon, PtStatements, PtStory, PtHints, PtUi, PtGlossary {
+  const WordingPtBr();
+
+  @override
+  Language get language => Language.ptBr;
+
+  @override
+  bool get ready => true;
+}

@@ -1,0 +1,26 @@
+Create ONE square app icon, 1024 x 1024 pixels, for the game described below.
+
+ABOUT THE GAME
+
+These sprites are for "Detective Sudoku", a cosy murder-mystery logic puzzle for phones. The screen shows a small map seen from above: a grid of square cells divided into named areas (Kitchen, Garden, Pond...) by thick walls. Objects stand on some cells. The player reads short clues ("She was beside a table", "He was on a chair") and places one suspect token per row and column until only one square is left for the victim; whoever shared the victim's area is the murderer. The mood is a board game on a rainy afternoon: warm, tidy, friendly. Nothing is shown of the crime itself.
+
+In the game one cell is drawn 30-56 pixels wide, so everything must read instantly at that size, and the player must be able to tell at a glance WHICH object is on a cell, because the clues name objects.
+
+ART STYLE
+
+- Crisp, low-resolution retro RPG pixel art, like a classic 16-bit game.
+- Crisp square pixels, a dark 1-2 pixel outline, a limited warm palette, subtle pixel shading only.
+- No anti-aliasing, no blur, no gradients, no painterly rendering, no smooth vector edges, no 3D, no photorealism.
+- Hand-made look: simple shapes, a few well-chosen details, the same outline weight and the same light direction (from the top left) on every drawing.
+- Cosy and family-friendly: no blood, no weapons, no bodies, nothing frightening.
+
+WHAT TO DRAW
+
+A 3 x 3 piece of the game's map seen from above, filling the icon: nine square cells with thick dark walls splitting them into two or three areas with different floors (wooden boards, green grass, blue water). On it: one chair, one tree, and two cream pawn tokens on different rows and columns. Over the lower right corner, large, a brass MAGNIFYING GLASS tilted at 45 degrees, its lens over one of the tokens. Big chunky pixels: the whole icon should look as if drawn on a 64 x 64 grid and scaled up.
+
+RULES
+
+- The picture fills the whole square, edge to edge, on a warm deep-red background showing behind the map's rounded corners. No transparent pixels, no border, no drop shadow.
+- Keep everything important inside the central 66% of the square: the icon is cropped to a circle or a rounded square on some phones.
+- NO text, NO letters, NO numbers.
+- It must still read at 48 x 48 pixels: a grid, two pawns, a magnifying glass.

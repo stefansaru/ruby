@@ -1,8 +1,8 @@
 # Launch Campaign — draft
 
-**Draft 1, 2026-11-24. Nothing here is scheduled.** A playable draft with
-placeholder shapes exists (2026-11-25); nothing is releasable or filmable until
-the art is in. Every claim below must be true of the build that ships before it
+**Draft 1, 2026-11-24. Nothing here is scheduled.** A playable draft exists, with
+its art in the game since 2026-12-01; nothing is releasable yet (no purchase, no
+sound files, no final name: TODO 35, 138, 49). Every claim below must be true of the build that ships before it
 is used ([PROC-REL-002](../requirements/process_requirements/PROC-REL-002.md)).
 No dates are set until a releasable build exists.
 

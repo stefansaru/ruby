@@ -1,8 +1,9 @@
 # Reel Scripts — draft
 
 **Draft 1, 2026-11-24.** Building blocks for 20–40 second vertical videos:
-pick one hook, one middle, one ending. A playable draft with placeholder shapes
-exists (2026-11-25); nothing is releasable or filmable until the art is in. Screen text stays within the truth rules of
+pick one hook, one middle, one ending. A playable draft exists, with its art in the
+game since 2026-12-01; nothing is releasable yet, and the name "Detective Sudoku" in
+the lines below is a working title that will change (TODO 49). Screen text stays within the truth rules of
 [Campaign_Launch.md](Campaign_Launch.md).
 
 ## Hooks (first two seconds)

@@ -1,0 +1,62 @@
+Create ONE pixel-art sheet of six SEPARATE PIECES TO WEAR: two hats, three pairs of glasses and a scarf, for the game described below.
+
+ABOUT THE GAME
+
+These sprites are for "Detective Sudoku", a cosy murder-mystery logic puzzle for phones. The screen shows a small map seen from above: a grid of square cells divided into named areas (Kitchen, Garden, Pond...) by thick walls. Objects stand on some cells. The player reads short clues ("She was beside a table", "He was on a chair") and places one suspect token per row and column until only one square is left for the victim; whoever shared the victim's area is the murderer. The mood is a board game on a rainy afternoon: warm, tidy, friendly. Nothing is shown of the crime itself.
+
+In the game one cell is drawn 30-56 pixels wide, so everything must read instantly at that size, and the player must be able to tell at a glance WHICH object is on a cell, because the clues name objects.
+
+ART STYLE
+
+- Crisp, low-resolution retro RPG pixel art, like a classic 16-bit game.
+- Crisp square pixels, a dark 1-2 pixel outline, a limited warm palette, subtle pixel shading only.
+- No anti-aliasing, no blur, no gradients, no painterly rendering, no smooth vector edges, no 3D, no photorealism.
+- Hand-made look: simple shapes, a few well-chosen details, the same outline weight and the same light direction (from the top left) on every drawing.
+- Cosy and family-friendly: no blood, no weapons, no bodies, nothing frightening.
+
+WHAT THESE ARE FOR
+
+On the map each character is shown small, as a HEAD inside a round ring. The heads are drawn bare, on their own sheets. Whether a character wears a hat, glasses or a scarf changes from puzzle to puzzle, so those are drawn here as SEPARATE PIECES, each ALONE in its own cell, and the game lays a piece on top of a head. One hat must fit every people head, one pair of glasses every people head, and so on for the cats and for the Christmas cast (Santa, Mrs Claus, two elves, a snowman, a gingerbread man, a penguin, a nutcracker).
+
+Attach the `people`, `cats` and `christmas_people` sheets as references for the style and for what the hats and glasses look like. If the sheets of heads (their names begin with `heads_`) are already made, attach them too: the pieces are made to fit those heads.
+
+A PIECE ALONE. Each cell holds ONE piece and NOTHING else: NO head, NO face, NO eyes, NO hair, NO ears, NO body, NO shadow, NO guide lines, NO chart marks. A pair of glasses floats in an empty cell; a hat floats in an empty cell.
+
+THE HEAD CHART - WHERE A PIECE LIES IN ITS CELL
+
+This is the most important rule of this sheet. A piece is NOT centred in its cell and does NOT fill it. It is drawn exactly where it would be on a head that is drawn in the same cell, and that head is always the same:
+
+Think of every cell as a small chart, 100 units wide and 100 units tall: x runs from 0 at the cell's left edge to 100 at its right edge, y runs from 0 at its TOP edge to 100 at its bottom edge. All positions below are given on this chart, and they are THE SAME IN EVERY CELL.
+
+- The head that is NOT drawn faces the viewer, upright, centred on x = 50. Its face is a circle 60 units across, centred at (50, 58): top of the skull at y = 28, chin at y = 88, sides at x = 20 and x = 80.
+- Its eyes are at (37, 55) and (63, 55).
+- Every piece is symmetrical about the line x = 50 (only the scarf's hanging end is on one side), level, not tilted, seen from the front.
+
+WHAT TO DRAW - 6 CELLS, LEFT TO RIGHT, ROW BY ROW
+
+Row 1: 1. the PEOPLE'S HAT: a dark grey-brown FELT HAT with a slightly darker band, like the hats on the people reference sheet, seen from the front and a little from above, with a thin lighter line along the edge of the brim so that it also shows on black hair. In its cell: its BRIM is a flat oval 70 units wide (from x = 15 to x = 85) and about 8 units thick, lying on the horizontal line y = 30, which is where the top of the head is. Its CROWN stands on the middle of the brim, 44 units wide (from x = 28 to x = 72), and rises to y = 8, with a slightly rounded flat top. Nothing of the hat is below y = 34. The hat is SOLID and filled, with no hole in it: it covers the top of the head it is laid on; 2. the CATS' HAT: the same kind of dark grey-brown FELT HAT with a dark RED band, like the hats on the cats reference sheet, seen from the front and a little from above, with a thin lighter line along the edge of the brim so that it also shows on black fur. In its cell: its BRIM is a flat oval 70 units wide (from x = 15 to x = 85) and about 8 units thick, lying on the horizontal line y = 30, which is where the top of the head is. Its CROWN stands on the middle of the brim, 48 units wide (from x = 26 to x = 74), and rises to y = 8, with a slightly rounded flat top. Nothing of the hat is below y = 34. The hat is SOLID and filled, with no hole in it: it covers the top of the head it is laid on, and the two ears of a cat; 3. the CHRISTMAS SCARF: a knitted scarf in PINE GREEN AND CREAM STRIPES with a dark outline (green and cream, NOT red: it must show on Santa's red suit, on the red elf, on the dark penguin and on the pale snowman alike). In its cell: a BAND 60 units wide (from x = 20 to x = 80) wrapped under the chin: it lies between y = 82 and y = 91, curving gently down in the middle like a smile, with a small knot right of the centre and ONE short end hanging from the knot down to y = 96. Nothing of the scarf is above y = 82 or below y = 96.
+Row 2: 4. the PEOPLE'S GLASSES: round glasses with a thick DARK CHARCOAL frame, like the glasses on the people reference sheet, and a thin CREAM line along the OUTSIDE of the frame, so that they show on pale skin and on dark-brown skin alike. In its cell: TWO ROUND LENS FRAMES, each 20 units across on the outside, one centred on the eye point (37, 55) and one on the eye point (63, 55), joined by a short BRIDGE at x = 50. The whole piece is 46 units wide (from x = 27 to x = 73) and lies between y = 45 and y = 65. NO side arms. The frame is thick, 2-3 units, so that it shows at 40 pixels. INSIDE EACH LENS THERE IS NOTHING: plain white background, no glass colour, no shine, no eyes. The eyes of the head must show through; 5. the CATS' GLASSES: large round glasses with a thick DARK BROWN-BLACK frame, like the glasses on the cats reference sheet, and a thin CREAM line along the OUTSIDE of the frame, so that they show on cream fur and on black fur alike. In its cell: TWO ROUND LENS FRAMES, each 20 units across on the outside, one centred on the eye point (37, 55) and one on the eye point (63, 55), joined by a short BRIDGE at x = 50. The whole piece is 46 units wide (from x = 27 to x = 73) and lies between y = 45 and y = 65. NO side arms. The frame is thick, 2-3 units, so that it shows at 40 pixels. INSIDE EACH LENS THERE IS NOTHING: plain white background, no glass colour, no shine, no eyes. The eyes of the head must show through; 6. the CHRISTMAS GLASSES: round glasses with a thick DARK NAVY frame and a thin CREAM line along the OUTSIDE of the frame, so that they show on the pale snowman and on the dark penguin alike. In its cell: TWO ROUND LENS FRAMES, each 20 units across on the outside, one centred on the eye point (37, 55) and one on the eye point (63, 55), joined by a short BRIDGE at x = 50. The whole piece is 46 units wide (from x = 27 to x = 73) and lies between y = 45 and y = 65. NO side arms. The frame is thick, 2-3 units, so that it shows at 40 pixels. INSIDE EACH LENS THERE IS NOTHING: plain white background, no glass colour, no shine, no eyes. The eyes of the head must show through.
+
+COLOURS
+
+- Every piece is DARK or strongly coloured with a dark 1-2 pixel outline, because it is shown about 15-25 pixels wide on top of a head and must be seen at once: on a pale face and a dark-brown face, black hair and blonde hair, cream, ginger, grey and black fur, a pale-blue snowman, a brown biscuit and a blue-black penguin.
+- NO WHITE AND NO NEAR-WHITE ANYWHERE IN A PIECE: everything white or almost white on this sheet is cut away, also inside a lens. The lightest colour allowed is a warm CREAM, clearly darker than white.
+
+SHEET LAYOUT - ONE IMAGE, 3 COLUMNS x 2 ROWS
+
+- ONE image divided into EXACTLY 3 columns x 2 rows = 6 equal SQUARE cells, each cell 192 x 192 pixels, so the whole image is 576 x 384.
+- Draw the cell borders as THIN 1-PIXEL SOLID BLACK LINES (#000000) between all cells and around the outside edge, so every cell is a closed box.
+- The background inside every cell is plain solid WHITE (#FFFFFF). It is cut away afterwards, so draw NO floor, NO grass, NO shadow and NO scenery behind anything.
+- NO PURE WHITE INSIDE A DRAWING: white is cut away by colour. Use cream, pale grey or pale blue instead, and give every drawing a dark 1-2 pixel outline all the way round.
+- No text, labels, numbers or arrows anywhere on the image.
+- The cells are exact SQUARES of one size. Most of each cell stays EMPTY WHITE: a piece covers only its own small part of the chart. NOTHING touches a grid line.
+- All pieces are drawn at the scale of the same head.
+
+FINAL CHECK
+
+- 3 x 2 square cells, thin black grid, white background.
+- One piece per cell and nothing else: no head, no face, no eyes.
+- Top row: hat, hat, scarf. The hats have their brim on y = 30 and are 70 units wide; the scarf lies between y = 82 and y = 96 and is 60 units wide.
+- Bottom row: three pairs of glasses, each 46 units wide, their lenses centred at (37, 55) and (63, 55), with empty white lenses.
+- The three pairs of glasses lie at exactly the same place in their cells; so do the two hats.
+- No white or near-white inside a piece; no letters, no numbers.

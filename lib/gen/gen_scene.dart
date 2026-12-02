@@ -4,7 +4,9 @@ library;
 
 import 'dart:math';
 
+import '../data/christmas.dart';
 import '../data/settings.dart';
+import '../data/title_words.dart';
 import '../engine/clue.dart';
 import '../engine/model.dart';
 import 'gen_config.dart';
@@ -26,13 +28,6 @@ const List<(String, String)> _victims = <(String, String)>[
   ('Vanda', 'Val'),
 ];
 
-const List<String> _adjectives = <String>[
-  'Missing', 'Quiet', 'Broken', 'Last', 'Lost', 'Hidden', 'Second',
-  'Borrowed', 'Wrong', 'Spare', 'Forgotten', 'Stolen', 'Secret', 'Old',
-  'Silent', 'Odd', 'Crooked', 'Curious', 'Unlucky', 'Vanishing', 'Midnight',
-  'Final', 'Third', 'Mysterious', //
-];
-
 /// How many different titles [titleFor] can make for one setting.
 const int titleCount = 12 * 24;
 
@@ -43,14 +38,92 @@ String titleFor(SettingDef setting, int index) {
   final i = index % titleCount;
   final count = setting.titles.length;
   final noun = i % count;
-  final adjective = (i ~/ count + 5 * noun) % _adjectives.length;
-  return 'The ${_adjectives[adjective]} ${setting.titles[noun]}';
+  final adjective = (i ~/ count + 5 * noun) % titleAdjectives.length;
+  return 'The ${titleAdjectives[adjective]} ${setting.titles[noun]}';
 }
+
+/// The ways an object of each shape can lie: the squares it takes beside
+/// its first one, as (rows down, columns right).
+const Map<Shape, List<List<(int, int)>>> _lies =
+    <Shape, List<List<(int, int)>>>{
+      Shape.two: <List<(int, int)>>[
+        <(int, int)>[(0, 1)],
+        <(int, int)>[(1, 0)],
+      ],
+      Shape.three: <List<(int, int)>>[
+        <(int, int)>[(0, 1), (0, 2)],
+        <(int, int)>[(1, 0), (2, 0)],
+      ],
+      Shape.ell: <List<(int, int)>>[
+        <(int, int)>[(1, 0), (1, 1)],
+        <(int, int)>[(0, 1), (1, 0)],
+        <(int, int)>[(0, 1), (1, 1)],
+        <(int, int)>[(1, 0), (1, -1)],
+      ],
+    };
+
+/// The marks that tell the long objects of a scene apart, in the order
+/// they are given. Until 2026-12-01 (audit) there were 35 and they went
+/// round again, so that the 36th long object of a scene had the mark of the
+/// first: two of one kind side by side would have read as one object of
+/// four squares or more, which the parser refuses. A scene holds 225
+/// squares at most (`GenConfig`), about a third of them objects, so no
+/// scene comes near 61 long objects (23 at most, measured); the first 35
+/// are as before, and no shipped case has more than fifteen, so the packs
+/// did not change.
+const String instanceTags =
+    '123456789abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ';
+
+/// The mark of the [n]th long object of a scene (from 0). Throws a
+/// [RangeError] past the last mark rather than give one twice.
+String instanceTag(int n) {
+  RangeError.checkValidIndex(n, instanceTags, 'n');
+  return instanceTags[n];
+}
+
+/// The kinds of object one area of [size] squares is furnished with: only
+/// those that belong in it (GEN-029), and few of them, so a scene stays
+/// easy to read. One long or cornered kind and one one-square kind where
+/// the area lists both, so that the long ones are seen often and never
+/// crowd the chairs and plants out (owner, 2026-12-01: "The aim is to have
+/// visual variety"); a third kind from ten squares and a fourth from
+/// twenty, where there is room to tell them apart. Until the evening of
+/// 2026-12-01 it was any two.
+///
+/// [all] is every kind the area lists, already shuffled. [shown] is the
+/// kind the area's name asks for and already has (GEN-048), or null: it is
+/// one of the kinds, and the other is of the other sort, so a Bedroom is
+/// a bed and a chair, the Pines a pine tree and a fallen tree.
+List<KindSpec> _kindsFor(List<KindSpec> all, KindSpec? shown, int size) {
+  final long = all.where((KindSpec k) => k.wide);
+  final single = all.where((KindSpec k) => !k.wide);
+  final out = <KindSpec>[
+    ?shown,
+    if (long.isNotEmpty && !(shown?.wide ?? false)) long.first,
+    if (single.isNotEmpty && (shown?.wide ?? true)) single.first,
+  ];
+  final wanted = 2 + (size >= 10 ? 1 : 0) + (size >= 20 ? 1 : 0);
+  for (final k in all) {
+    if (out.length >= wanted) break;
+    if (!out.contains(k)) out.add(k);
+  }
+  return out;
+}
+
+/// How many different titles [christmasTitle] can make for one lost thing:
+
+/// one per adjective (sixty since the evening of 2026-12-01).
+const int christmasTitleCount = 60;
+
+/// "The Lost Star": a Christmas case is named after what it lost.
+String christmasTitle(String lost, int index) =>
+    'The ${christmasTitleAdjectives[index % christmasTitleCount]} '
+    '${lostTitleNoun(lost)}';
 
 /// A scene, a cast and a rule-abiding placement, or null when this draw
 /// did not work out (the caller draws again).
 CaseDef? drawScene(GenConfig cfg, Random rnd) {
-  final setting = settings.firstWhere((SettingDef s) => s.id == cfg.setting);
+  final setting = findSetting(cfg.setting)!;
   final areaPool = List<AreaSpec>.of(setting.areas)..shuffle(rnd);
 
   final grids = <GridDef>[];
@@ -151,23 +224,78 @@ CaseDef? drawScene(GenConfig cfg, Random rnd) {
     );
     for (var a = 0; a < wanted; a++) {
       final spec = areaSpecs[first + a];
-      // Only objects that belong in this area (GEN-029), and at most two
-      // kinds of them so a scene stays easy to read.
-      final fits = (setting.kinds.where(spec.allows).toList()..shuffle(rnd))
-          .take(2)
-          .toList();
-      if (fits.isEmpty) continue;
       final mine = <(int, int)>[
         for (var r = 0; r < rows; r++)
           for (var k = 0; k < cols; k++)
             if (areaOf[r][k] == first + a) (r, k),
       ]..shuffle(rnd);
+      final listed = setting.kinds.where(spec.allows).toList()..shuffle(rnd);
+      if (listed.isEmpty) continue;
       final target = (mine.length * (0.2 + rnd.nextDouble() * 0.15)).round();
+      // A long or cornered object may take a small area past its target:
+      // two squares from an area of four, three from an area of eight. A
+      // three-square bench in a room of five would leave nowhere to stand.
+      final most = max(
+        max(1, target),
+        mine.length >= 8 ? 3 : (mine.length >= 4 ? 2 : 1),
+      );
       var placed = 0;
-      for (final (r, k) in mine) {
-        if (placed >= max(1, target)) break;
-        if (kindAt[r][k] >= 0) continue;
-        final kind = fits[rnd.nextInt(fits.length)];
+      // The landmarks this area already has: one of each at most (GEN-045).
+      final standing = <KindSpec>{};
+
+      // Lays one [kind] with its first square at (r, k) when it may stand
+      // there; false when it may not.
+      bool lay(KindSpec kind, int r, int k) {
+        if (kindAt[r][k] >= 0) return false;
+        if (kind.once && standing.contains(kind)) return false;
+        bool free((int, int) d) {
+          final rr = r + d.$1;
+          final kk = k + d.$2;
+          return rr >= 0 &&
+              kk >= 0 &&
+              rr < rows &&
+              kk < cols &&
+              areaOf[rr][kk] == first + a &&
+              kindAt[rr][kk] < 0;
+        }
+
+        var rest = const <(int, int)>[];
+        if (kind.wide) {
+          // A long or cornered object lies whole inside its area
+          // (GEN-046), whichever way it fits; a name with two shapes (a
+          // fence straight or round a corner) takes one of those that fit.
+          final shapes = kind.shapes.toList()..shuffle(rnd);
+          var found = false;
+          for (final shape in shapes) {
+            if (placed + shape.squares > most) continue;
+            final ways = _lies[shape]!.toList()..shuffle(rnd);
+            // A diving board has one end on the pool's edge and the other
+            // over the water (GEN-050).
+            bool mounts(List<(int, int)> w) =>
+                !kind.mounted ||
+                mountEnd(
+                      <(int, int)>[
+                        (r, k),
+                        for (final (dr, dc) in w) (r + dr, k + dc),
+                      ],
+                      (int rr, int kk) =>
+                          rr >= 0 &&
+                          kk >= 0 &&
+                          rr < rows &&
+                          kk < cols &&
+                          areaOf[rr][kk] == first + a,
+                    ) !=
+                    null;
+            final fit = ways.where(
+              (List<(int, int)> w) => w.every(free) && mounts(w),
+            );
+            if (fit.isEmpty) continue;
+            rest = fit.first;
+            found = true;
+            break;
+          }
+          if (!found) return false;
+        }
         var index = usedKinds.indexOf(kind);
         if (index < 0) {
           index = usedKinds.length;
@@ -175,20 +303,53 @@ CaseDef? drawScene(GenConfig cfg, Random rnd) {
         }
         kindAt[r][k] = index;
         placed++;
-        if (!kind.wide) continue;
-        // A wide object takes a second square beside the first.
-        for (final (dr, dc) in const <(int, int)>[(0, 1), (1, 0)]) {
-          final rr = r + dr;
-          final kk = k + dc;
-          if (rr >= rows || kk >= cols) continue;
-          if (areaOf[rr][kk] != first + a || kindAt[rr][kk] >= 0) continue;
-          final tag =
-              '123456789abcdefghijklmnopqrstuvwxyz'[nextInstance++ % 35];
-          kindAt[rr][kk] = index;
+        standing.add(kind);
+        if (rest.isNotEmpty) {
+          final tag = instanceTag(nextInstance++);
           instanceAt[r][k] = tag;
-          instanceAt[rr][kk] = tag;
-          placed++;
-          break;
+          for (final (dr, dc) in rest) {
+            kindAt[r + dr][k + dc] = index;
+            instanceAt[r + dr][k + dc] = tag;
+            placed++;
+          }
+        }
+        return true;
+      }
+
+      // A room named after a thing shows that thing (GEN-048): one of the
+      // area's must kinds is laid before anything else, the first of them
+      // (they are shuffled) that finds room. When none does, in an area
+      // too small for its bed, the scene is drawn again: the rule is not
+      // dropped.
+      KindSpec? shown;
+      for (final kind in listed.where(spec.needs)) {
+        for (final (r, k) in mine) {
+          if (lay(kind, r, k)) {
+            shown = kind;
+            break;
+          }
+        }
+        if (shown != null) break;
+      }
+      if (shown == null && spec.must.isNotEmpty) return null;
+
+      final fits = _kindsFor(listed, shown, mine.length);
+      // The area's long kind is tried first, so that it is seen where it
+      // fits at all; after that, any of the area's kinds.
+      var longDue = !(shown?.wide ?? false) && fits.any((KindSpec f) => f.wide);
+      for (final (r, k) in mine) {
+        if (placed >= max(1, target)) break;
+        if (kindAt[r][k] >= 0) continue;
+        // The kind drawn, or the area's other kind when the first is a
+        // landmark that stands here already or has no room to lie.
+        final any = fits[rnd.nextInt(fits.length)];
+        final drawn = longDue ? fits.firstWhere((KindSpec f) => f.wide) : any;
+        longDue = false;
+        for (final kind in <KindSpec>[
+          drawn,
+          ...fits.where((KindSpec f) => f != drawn),
+        ]) {
+          if (lay(kind, r, k)) break;
         }
       }
     }
@@ -215,7 +376,7 @@ CaseDef? drawScene(GenConfig cfg, Random rnd) {
       }
     }
     final name = cfg.grids.length == 1
-        ? setting.name
+        ? setting.name.replaceAll(' ', '_')
         : setting.gridNames[g].replaceAll(' ', '_');
     grids.add(GridDef(name, rows, cols, cellAt));
   }
@@ -228,29 +389,36 @@ CaseDef? drawScene(GenConfig cfg, Random rnd) {
   // Cast: suspects A, B, C... and, listed last, a victim whose name
   // begins with V (GEN-030).
   final n = cfg.people;
-  final victimName = _victims[rnd.nextInt(_victims.length)];
-  final people = <Person>[
-    for (var p = 0; p < n; p++)
-      () {
-        final male = rnd.nextBool();
-        final (her, his) = p == n - 1 ? victimName : _names[p];
-        final name = male ? his : her;
-        return Person(
-          id: name[0],
-          name: name,
-          gender: male ? Gender.male : Gender.female,
-          traits: <String>{
-            if (cfg.traits && rnd.nextInt(100) < 40) 'hat',
-            if (cfg.traits && rnd.nextInt(100) < 30) 'glasses',
-          },
-          isVictim: p == n - 1,
-        );
-      }(),
-  ];
+  final lost = cfg.lost;
+  final people = lost != null
+      ? _christmasPeople(lost, n, rnd, looks: cfg.traits)
+      : <Person>[];
+  final victimName = lost != null
+      ? _victims.first
+      : _victims[rnd.nextInt(_victims.length)];
+  if (lost == null) {
+    people.addAll(<Person>[
+      for (var p = 0; p < n; p++)
+        () {
+          final male = rnd.nextBool();
+          final (her, his) = p == n - 1 ? victimName : _names[p];
+          final name = male ? his : her;
+          return Person(
+            id: name[0],
+            name: name,
+            gender: male ? Gender.male : Gender.female,
+            traits: cfg.traits ? _drawLooks(rnd) : const <String>{},
+            isVictim: p == n - 1,
+          );
+        }(),
+    ]);
+  }
 
   final scene = CaseDef(
     id: cfg.id,
-    title: titleFor(setting, cfg.titleIndex),
+    title: lost != null
+        ? christmasTitle(lost, cfg.titleIndex)
+        : titleFor(setting, cfg.titleIndex),
     setting: cfg.setting,
     grids: grids,
     areas: areas,
@@ -260,6 +428,7 @@ CaseDef? drawScene(GenConfig cfg, Random rnd) {
     people: people,
     clues: const <Clue>[],
     noTouch: cfg.noTouch,
+    lost: lost,
   );
   final openings = _drawOpenings(scene, areaSpecs, rnd);
   final solution = _drawPlacement(scene, rnd);
@@ -276,12 +445,67 @@ CaseDef? drawScene(GenConfig cfg, Random rnd) {
     people: people,
     clues: const <Clue>[],
     noTouch: cfg.noTouch,
+    lost: lost,
     solution: solution,
   );
 }
 
-/// A door between some neighbouring areas, a window on some outer walls
-/// of indoor areas.
+/// The looks of one person in a case whose shape gives looks: a hat for
+/// four in ten, glasses for three in ten, a scarf for three in ten, each
+/// drawn on its own. The same for everyday people and for the Christmas
+/// cast (owner, the evening of 2026-12-01: the same looks in every mode).
+/// All three are always drawn for, so the next draw does not depend on
+/// what came out.
+Set<String> _drawLooks(Random rnd) {
+  final hat = rnd.nextInt(100) < 40;
+  final glasses = rnd.nextInt(100) < 30;
+  final scarf = rnd.nextInt(100) < 30;
+  return <String>{if (hat) 'hat', if (glasses) 'glasses', if (scarf) 'scarf'};
+}
+
+/// [n] - 1 of the Christmas cast in a drawn order and, listed last where
+/// the victim is, what is lost.
+///
+/// With [looks] each of the cast is given looks for this case exactly as
+/// everyday people are ([_drawLooks], GEN-042): drawn anew for every
+/// case, so Santa has glasses in one and none in the next. Whoever is
+/// drawn with a look ([CastMember.wears]) always has it.
+List<Person> _christmasPeople(
+  String lost,
+  int n,
+  Random rnd, {
+  required bool looks,
+}) {
+  final cast = List<CastMember>.of(christmasCast)..shuffle(rnd);
+  Person member(CastMember m) {
+    final drawn = looks ? _drawLooks(rnd) : const <String>{};
+    return Person(
+      id: m.id,
+      name: m.name,
+      gender: m.male ? Gender.male : Gender.female,
+      // Without looks, only what they are drawn with; listed in the
+      // order of the three looks either way.
+      traits: <String>{
+        for (final String look in allLooks)
+          if (m.wears.contains(look) || drawn.contains(look)) look,
+      },
+    );
+  }
+
+  return <Person>[
+    for (final CastMember m in cast.take(n - 1)) member(m),
+
+    Person(
+      id: lostId,
+      name: lostPersonName(lost),
+      gender: Gender.male,
+      isVictim: true,
+    ),
+  ];
+}
+
+/// A door between some neighbouring areas where one fits ([doorFits],
+/// GEN-044), a window on some outer walls of indoor areas.
 List<Opening> _drawOpenings(CaseDef c, List<AreaSpec> specs, Random rnd) {
   final doors = <(int, int), List<Opening>>{};
   final windows = <int, List<Opening>>{};
@@ -294,7 +518,8 @@ List<Opening> _drawOpenings(CaseDef c, List<AreaSpec> specs, Random rnd) {
               .putIfAbsent(cell.area, () => <Opening>[])
               .add(Opening(cell.index, side, isDoor: false));
         }
-      } else if (c.cells[other].area > cell.area) {
+      } else if (c.cells[other].area > cell.area &&
+          doorFits(specs[cell.area], specs[c.cells[other].area])) {
         doors
             .putIfAbsent((cell.area, c.cells[other].area), () => <Opening>[])
             .add(Opening(cell.index, side, isDoor: true));

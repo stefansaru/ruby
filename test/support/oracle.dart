@@ -29,11 +29,15 @@ class OraclePerson {
 }
 
 class OracleSquare {
-  OracleSquare(this.area, this.kind);
+  OracleSquare(this.area, this.kind, this.mark);
   final String area;
 
   /// The kind code of the object on the square, or null for bare floor.
   final String? kind;
+
+  /// The third character of the square: `.` for an object of one square,
+  /// else shared by the squares of one long object.
+  final String mark;
 }
 
 typedef Truth = bool Function(Map<String, Sq> pos);
@@ -59,7 +63,7 @@ class Oracle {
             final cells = lines[i + 1 + r].trim().split(RegExp(r'\s+'));
             OracleSquare? read(String s) => s == '---'
                 ? null
-                : OracleSquare(s[0], s[1] == '.' ? null : s[1]);
+                : OracleSquare(s[0], s[1] == '.' ? null : s[1], s[2]);
             grid.add(cells.take(cols).map(read).toList());
           }
           gridNames.add(t[1]);
@@ -183,6 +187,29 @@ class Oracle {
     (0, 1),
   ];
 
+  /// "The object the person is on": true when [o] lies straight from [s]
+  /// in a straight line and every square from [s] to [o] is one long object
+  /// (same kind, same mark, and the mark is not the dot of a lone object).
+  /// A long object is two or three squares in a line or three round a
+  /// corner, so two of its squares in one row or column always have only
+  /// its own squares between them.
+  bool _ownObject(Sq s, Sq o) {
+    final mine = at(s)!;
+    if (mine.kind == null || mine.mark == '.' || s.$1 != o.$1) return false;
+    final dr = (o.$2 - s.$2).sign;
+    final dk = (o.$3 - s.$3).sign;
+    if (dr != 0 && dk != 0) return false;
+    var here = s;
+    while (here != o) {
+      here = (here.$1, here.$2 + dr, here.$3 + dk);
+      final sq = at(here);
+      if (sq == null || sq.kind != mine.kind || sq.mark != mine.mark) {
+        return false;
+      }
+    }
+    return s != o;
+  }
+
   // ------------------------------------------------- tests on one square
 
   /// The meaning of a test such as `not beside t x2`, as a question about
@@ -200,10 +227,14 @@ class Oracle {
         return (Sq s) => at(s)!.kind == t[1];
       case 'beside':
         // "Directly above, below, left or right of the person's square
-        // and in the same area. Diagonals do not count."
+        // and in the same area. Diagonals do not count. The object the
+        // person is on does not count."
         int count(Sq s) => _four.where(((int, int) d) {
           final n = at(_next(s, d));
-          return n != null && n.area == area(s) && n.kind == t[1];
+          return n != null &&
+              n.area == area(s) &&
+              n.kind == t[1] &&
+              !_ownObject(s, _next(s, d));
         }).length;
         if (t.length == 3) {
           final exactly = int.parse(t[2].substring(1));
@@ -250,19 +281,22 @@ class Oracle {
             if (_wall(here, d) && !_opening(here, d)) return false;
             here = _next(here, d);
             final kind = at(here)!.kind;
-            if (kind != null) return kind == t[1];
+            // The person looks over the object they are on.
+            if (kind != null && !_ownObject(s, here)) return kind == t[1];
           }
         });
       case 'line':
         // "Some other square of the same row (column) of the same grid
-        // holds that object. Walls and distance do not matter."
+        // holds that object. Walls and distance do not matter. The
+        // object the person is on does not count."
         final row = t[1] == 'row';
         return (Sq s) => squares.any(
           (Sq o) =>
               o != s &&
               o.$1 == s.$1 &&
               (row ? o.$2 == s.$2 : o.$3 == s.$3) &&
-              at(o)!.kind == t[2],
+              at(o)!.kind == t[2] &&
+              !_ownObject(s, o),
         );
     }
     throw StateError('the oracle does not know the test "${t.join(' ')}"');
@@ -270,12 +304,16 @@ class Oracle {
 
   bool Function(OraclePerson) _who(String s) {
     if (s == 'any') return (OraclePerson p) => true;
-    if (s == 'm') return (OraclePerson p) => p.male;
-    if (s == 'f') return (OraclePerson p) => !p.male;
+    // What is lost at Christmas (the piece written `?`) is a thing: no
+    // man, no woman, and not "someone without a hat" either.
+    bool somebody(OraclePerson p) => p.id != '?';
+    if (s == 'm') return (OraclePerson p) => somebody(p) && p.male;
+    if (s == 'f') return (OraclePerson p) => somebody(p) && !p.male;
     if (s.startsWith('!')) {
-      return (OraclePerson p) => !p.traits.contains(s.substring(1));
+      return (OraclePerson p) =>
+          somebody(p) && !p.traits.contains(s.substring(1));
     }
-    return (OraclePerson p) => p.traits.contains(s);
+    return (OraclePerson p) => somebody(p) && p.traits.contains(s);
   }
 
   // ---------------------------------------------------------------- clues

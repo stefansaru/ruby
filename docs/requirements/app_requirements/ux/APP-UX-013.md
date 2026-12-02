@@ -1,0 +1,46 @@
+# APP-UX-013 — Objects of One Kind Read as Two Things
+
+**Tags:** UX, Look, Art
+**Status:** 🟡 Built, not judged on a phone (written 2026-12-01)
+**Checked by tests:** yes (a test whose name starts with the id; `test/requirements_test.dart`)
+**NORM Sources:** (derived; no normative register exists yet)
+
+## Requirement
+Where an object has two drawings, the grid uses both, chosen from the case alone (`variantsOf` in `lib/widgets/art.dart`):
+
+- **Drawn alike** means the same kind and, for a long or cornered object, lying the same way (across, down, or round the same corner): a bed across and a bed down are already different drawings.
+- **In one area**, objects drawn alike take the first and second drawing in turn, in the reading order of their first squares: 1, 2, 1, 2...
+- **Touching** objects drawn alike (a side shared, in any area, across a wall too) never show the same drawing. Where the order of the room would give a neighbour's drawing, the other is taken. Only an object touched by earlier ones of both drawings (three in a ring) can share one.
+- **Long and cornered objects** have two drawings for each way (`wide/<name>_h1`, `_h2`, `_v1`, `_v2`, `_ne1` ... `_sw2`; docs/Art.md section 12). **One-square objects** have `objects/<name>.png` and, once drawn, `objects/<name>_2.png`; until a second drawing exists the one drawing is shown for both.
+- **One answer everywhere**: the same case shows the same drawings on every phone, every visit and in the printed books, which draw their maps with the game's grid (`CaseGrid`). A hint is told on the game's own grid and so shows the same drawings as the board.
+- **The glossary** and the books' lists of objects show the first drawing.
+
+## Why
+Owner, 2026-12-01: "when having multiple objects of the same kind in the same room, it is preferred to use both variants of that object" and "two objects of the same kind side by side ... drawn in different variants so they read as two things". Until that day a hash of the case id and the object's first square chose the variant of a long object, which gave neighbours the same drawing about half the time, and one-square objects had one drawing only.
+
+Grouping by the way an object lies (the agent's decision, 2026-12-01): with the kind alone, a room with a bed across, a bed down and a bed across gives the two beds across the same drawing; by kind and way they differ.
+
+Drawing is the view's business (the engine only knows which squares are one object, GEN-046), so the rule is an APP requirement and lives in `lib/widgets/`.
+
+## Acceptance Criteria
+- [x] In one area objects drawn alike alternate; a touching neighbour across a wall flips the order (`test/widgets/art_test.dart`)
+- [x] No two touching objects drawn alike share a variant in the test room
+- [x] A one-square object shows `<name>_2` for variant 1 when it exists, and its one drawing otherwise
+- [x] Seen in pictures (`output/shots/look/`)
+- [ ] Second drawings of the one-square objects cut (`assets/art/objects/<name>_2.png`, the art agent's prompts of 2026-12-01)
+- [ ] Judged on a phone by the owner (docs/testing/ManualTestPlan.md)
+
+## Implementation
+`variantsOf`, `Art.long`, `Art.object` in `lib/widgets/art.dart`; `_GridPainter._object` in `lib/widgets/case_grid.dart`.
+
+## Related Tests
+`test/widgets/art_test.dart` (APP-UX-013 tests); the pictures of `test/screens/look_shots_test.dart`.
+
+## Related Requirements
+- [APP-UX-012](APP-UX-012.md) — The Screens Drawn in the Game's Own Pixel Art
+- [GEN-046](../../gen/GEN-046.md) — which squares are one object
+
+## Related Docs
+- [Art.md](../../../Art.md) section 12
+- [Architecture.md](../../../Architecture.md)
+- [Screens.md](../../../features/Screens.md)

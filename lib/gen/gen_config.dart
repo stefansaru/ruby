@@ -1,7 +1,8 @@
 /// What to generate: one [GenConfig] describes one case slot.
 library;
 
-import '../data/settings.dart';
+import '../data/christmas.dart';
+import '../engine/model.dart' show lostThings;
 import '../engine/tier.dart';
 
 export '../engine/tier.dart';
@@ -18,22 +19,32 @@ class GenConfig {
     this.liar = false,
     this.noTouch = false,
     this.traits = false,
+    this.lost,
     this.attempts = 1500,
   }) {
     if (id.isEmpty) throw ArgumentError.value(id, 'id', 'must not be empty');
-    if (!settings.any((SettingDef s) => s.id == setting)) {
+    if (findSetting(setting) == null) {
       throw ArgumentError.value(setting, 'setting', 'unknown setting');
+    }
+    if (lost != null) {
+      if (!lostThings.contains(lost)) {
+        throw ArgumentError.value(lost, 'lost', 'not a thing that gets lost');
+      }
+      // The cast is fixed, and there are only so many of them.
+      if (people - 1 > christmasCast.length) {
+        throw ArgumentError.value(people, 'grids', 'more than the cast');
+      }
     }
     if (grids.isEmpty || grids.length > 2) {
       throw ArgumentError.value(grids, 'grids', 'one or two grids');
     }
     for (final (int rows, int cols) in grids) {
-      if (rows < 3 || cols < 3 || rows > 12 || cols > 12) {
-        throw ArgumentError.value(grids, 'grids', 'sides are 3 to 12');
+      if (rows < 3 || cols < 3 || rows > 15 || cols > 15) {
+        throw ArgumentError.value(grids, 'grids', 'sides are 3 to 15');
       }
     }
-    if (people < 3 || people > 12) {
-      throw ArgumentError.value(people, 'grids', 'must hold 3 to 12 people');
+    if (people < 3 || people > 15) {
+      throw ArgumentError.value(people, 'grids', 'must hold 3 to 15 people');
     }
     if (titleIndex < 0) {
       throw ArgumentError.value(
@@ -66,8 +77,14 @@ class GenConfig {
   final bool liar;
   final bool noTouch;
 
-  /// Give people hats and glasses that clues can refer to.
+  /// Give people looks that clues can refer to: a hat, glasses, a scarf,
+  /// in every mode (`allLooks`).
   final bool traits;
+
+  /// A Christmas case: what is lost. The suspects are then the Christmas
+  /// cast (GEN-042).
+
+  final String? lost;
 
   /// How many scenes to try before giving up on this slot.
   final int attempts;

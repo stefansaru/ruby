@@ -35,6 +35,7 @@ class Hint {
     this.cell, {
     required this.wrong,
     this.because = const <LogicStep>[],
+    this.steps = const <LogicStep>[],
     this.lie,
   });
   final int person;
@@ -43,6 +44,11 @@ class Hint {
   /// The solver's steps that ruled out squares for [person], in order:
   /// why only [cell] is left. Empty for a wrong placement.
   final List<LogicStep> because;
+
+  /// Every step the solver took before it could place [person], in
+  /// order: [because] and the steps about other people those rest on.
+  /// The walk of a hint is told from these (hint_story.dart).
+  final List<LogicStep> steps;
 
   /// True: the person is on [cell] and was not there. False: the person
   /// can now be worked out and belongs on [cell].
@@ -54,9 +60,17 @@ class Hint {
 }
 
 class CaseSession {
-  CaseSession(this.c)
-    : assert(c.solution != null, 'a played case has a certified solution'),
-      pos = List<int>.filled(c.people.length, -1);
+  /// Throws an [ArgumentError] for a case without a certified solution of
+  /// one square per person: a played case always has one, and [solved],
+  /// [misplaced] and [hint] read it. (Until 2026-12-01 an assert, which a
+  /// release build drops.)
+  CaseSession(this.c) : pos = List<int>.filled(c.people.length, -1) {
+    final answer = c.solution;
+    if (answer == null) {
+      throw ArgumentError.value(c.id, 'c', 'has no certified solution');
+    }
+    c.checkPlacement(answer);
+  }
 
   final CaseDef c;
 
@@ -93,8 +107,11 @@ class CaseSession {
 
   /// A tap on [cell]. A person standing there is lifted and selected,
   /// whoever was selected: nobody is ever replaced by a tap. Otherwise
-  /// the selected person is put there and the next waiting person is
-  /// selected. Once the case is solved taps change nothing.
+  /// the selected person is put there; when that is their square the
+  /// next waiting person is selected, and when it is not the selection
+  /// stays on them, so that the player sees the mistake where they made
+  /// it (owner, 2026-12-01; APP-GAM-015). Once the case is solved taps
+  /// change nothing.
   TapOutcome tap(int cell) {
     if (complete && solved) return TapOutcome.ignored;
     final there = personAt(cell);
@@ -104,6 +121,7 @@ class CaseSession {
       return TapOutcome.lifted;
     }
     if (!place(_selected, cell)) return TapOutcome.refused;
+    if (misplaced(_selected)) return TapOutcome.placed;
     final next = nextWaiting;
     if (next >= 0) _selected = next;
     return TapOutcome.placed;
@@ -115,18 +133,48 @@ class CaseSession {
   /// allowed and reported by [conflicts], so the player can see a mistake
   /// instead of being stopped by it.
   bool place(int person, int cell) {
+    RangeError.checkValidIndex(person, pos, 'person');
     if (cell < 0 || cell >= c.cells.length || !c.canOccupy(cell)) return false;
     final there = personAt(cell);
     if (there >= 0 && there != person) return false;
     pos[person] = cell;
+    // A cross of the player's never stops a placement: the piece takes
+    // the square, and the cross goes.
+    _notes.remove(cell);
     return true;
   }
 
-  void remove(int person) => pos[person] = -1;
+  /// The squares the player has crossed out with a long press: their own
+  /// note that nobody goes there (owner, 2026-12-01; APP-GAM-017). Only a
+  /// note: no rule reads it, it never blocks a placement, and the game's
+  /// own crosses ([crossedOut]) are worked out apart from it.
+  Set<int> get notes => Set<int>.unmodifiable(_notes);
+  final Set<int> _notes = <int>{};
 
-  /// Back to an empty board, the first suspect selected.
+  /// A long press on [cell]: crosses it, or takes the player's cross
+  /// away. Only an empty square a person could stand on can be crossed;
+  /// anything else is ignored (returns false). Once the case is solved
+  /// nothing changes, as with a tap.
+  bool toggleNote(int cell) {
+    if (complete && solved) return false;
+    if (_notes.remove(cell)) return true;
+    if (cell < 0 || cell >= c.cells.length || !c.canOccupy(cell)) return false;
+    if (personAt(cell) >= 0) return false;
+    _notes.add(cell);
+    return true;
+  }
+
+  /// Lifts [person] off the board; nothing changes when they are not on it.
+  void remove(int person) {
+    RangeError.checkValidIndex(person, pos, 'person');
+    pos[person] = -1;
+  }
+
+  /// Back to an empty board, the first suspect selected, and none of the
+  /// player's crosses ([notes]).
   void clear() {
     pos.fillRange(0, pos.length, -1);
+    _notes.clear();
     _selected = nextWaiting;
   }
 
@@ -144,10 +192,42 @@ class CaseSession {
     ...extrasOf(person).take(shown < 0 ? 0 : shown),
   ];
 
-  /// How [clue] stands against the placements so far (GEN-036). A
-  /// statement stays open while its speaker is not placed, and while it
-  /// depends on someone who is not placed yet; it is broken as soon as
-  /// the people already placed contradict it.
+  /// True when [person] is placed and not on their square of the
+  /// certified solution. Their card then says "Incorrectly placed" and is
+  /// not dimmed like a card that is done (owner, 2026-12-01).
+  bool misplaced(int person) {
+    RangeError.checkValidIndex(person, pos, 'person');
+    return pos[person] >= 0 && c.solution![person] != pos[person];
+  }
+
+  /// True when [person] stands on a square that every statement on their
+  /// card allows (each has its tick, none is still open) and that is
+  /// still not their square. The card then says so: all ticks and a wrong
+  /// square looked like "done" (owner, 2026-12-01). [shown] is how many of
+  /// their extra statements are open.
+  bool fitsButMisplaced(int person, {int shown = 0}) {
+    final at = pos[person];
+    if (at < 0 || person == c.victim || c.solution![person] == at) {
+      return false;
+    }
+    final mine = statementsOf(person, shown: shown);
+    return mine.isNotEmpty && mine.every((Clue x) => markOf(x) == ClueMark.met);
+  }
+
+  /// How [clue] stands against the placements so far (GEN-036).
+  ///
+  /// - Open while its speaker is not placed, and while someone it names
+  ///   (the other one of "above Cora", the company of "alone with Ben")
+  ///   is not placed: it cannot be judged without them.
+  /// - Broken as soon as the people placed contradict it whoever else
+  ///   comes: a cross is final while those people stay.
+  /// - Met when it holds among the people placed, the others left out
+  ///   (owner, 2026-12-01: "Tick this kind of checks considering only the
+  ///   characters placed on the grid. A tick can turn into a cross
+  ///   later"). "She was the only person beside a chair" is ticked while
+  ///   nobody else placed is beside a chair. A general statement (no
+  ///   speaker) is ticked only once someone it speaks of is placed.
+  /// - On a full board: [Clue.holds].
   ClueMark markOf(Clue clue) {
     final speaker = clue.subject;
     if (speaker != null && pos[speaker] < 0) return ClueMark.open;
@@ -158,30 +238,87 @@ class CaseSession {
       clue,
       () => Atoms(c, <Clue>[clue], rules: false),
     );
-    var waiting = false;
     for (final a in pieces.unary) {
-      if (pos[a.person] < 0) {
-        waiting = true;
-      } else if (!a.test.test(c, pos[a.person])) {
+      if (pos[a.person] >= 0 && !a.test.test(c, pos[a.person])) {
         return ClueMark.broken;
       }
     }
     for (final a in pieces.binary) {
-      if (pos[a.p] < 0 || pos[a.q] < 0) {
-        waiting = true;
-      } else if (!a.ok(pos[a.p], pos[a.q])) {
+      if (pos[a.p] >= 0 && pos[a.q] >= 0 && !a.ok(pos[a.p], pos[a.q])) {
         return ClueMark.broken;
       }
     }
-    // Counts need everyone on the grid.
-    final counted =
-        pieces.counts.isNotEmpty ||
-        pieces.generic.isNotEmpty ||
-        pieces.others.isNotEmpty;
-    return waiting || counted ? ClueMark.open : ClueMark.met;
+    // A count is broken when it is already passed, or can no longer be
+    // reached with everybody still waiting.
+    for (final a in pieces.counts) {
+      final (so, most) = _between(a.people, (int x) => a.test.test(c, x));
+      if (so > a.n || most < a.n) return ClueMark.broken;
+    }
+    for (final a in pieces.others) {
+      final area = c.cells[pos[a.subject]].area;
+      final (so, most) = _between(a.people, (int x) => c.cells[x].area == area);
+      if (so > a.n || most < a.n) return ClueMark.broken;
+    }
+    if (clue case More(:final more, :final fewer)) {
+      final (_, mostInMore) = _between(<int>[
+        for (var p = 0; p < pos.length; p++) p,
+      ], (int x) => c.cells[x].area == more);
+      if (mostInMore <= _placedIn(fewer)) return ClueMark.broken;
+    }
+    return _holdsAmongPlaced(clue) ? ClueMark.met : ClueMark.open;
   }
 
-  /// How the rule "the victim was alone with one person" stands.
+  bool _placed(int p) => pos[p] >= 0;
+
+  /// Of [people], how many placed stand on a square passing [test], and
+  /// how many could at most once everybody waiting is placed.
+  (int, int) _between(List<int> people, bool Function(int) test) {
+    var so = 0;
+    var waiting = 0;
+    for (final p in people) {
+      if (!_placed(p)) {
+        waiting++;
+      } else if (test(pos[p])) {
+        so++;
+      }
+    }
+    return (so, so + waiting);
+  }
+
+  int _placedIn(int area) =>
+      pos.where((int x) => x >= 0 && c.cells[x].area == area).length;
+
+  /// True when [clue], which no placed person contradicts, holds among
+  /// the people placed: everyone it names is placed, and a count it makes
+  /// of the placed people is reached.
+  bool _holdsAmongPlaced(Clue clue) => switch (clue) {
+    // Only the speaker, or the speaker against everyone placed.
+    Is() || Alone() || OnlyOne() || AllOthers() => true,
+    Rel(:final other) => _placed(other),
+    AloneWith(:final others) => others.every(_placed),
+    Others(:final subject, :final who, :final count) =>
+      _between(<int>[
+            for (var p = 0; p < pos.length; p++)
+              if (p != subject && who.matches(c.people[p])) p,
+          ], (int x) => c.cells[x].area == c.cells[pos[subject]].area).$1 ==
+          count,
+    Count(:final test, :final count) =>
+      pos.any((int x) => x >= 0) &&
+          pos.where((int x) => x >= 0 && test.test(c, x)).length == count,
+    Group(:final who) => <int>[
+      for (var p = 0; p < pos.length; p++)
+        if (who.matches(c.people[p])) p,
+    ].any(_placed),
+    // Never stored in a case (a liar's statement is shown as said); only
+    // the denial of a relation is judged before the board is full.
+    Negated(:final inner) => inner is Rel && _placed(inner.other),
+    More(:final more, :final fewer) => _placedIn(more) > _placedIn(fewer),
+  };
+
+  /// How the rule "the victim was alone with one person" stands: like a
+  /// statement, judged among the people placed (GEN-036): met while
+  /// exactly one placed person shares the victim's area, broken once two
+  /// do, and on a full board when nobody does.
   ClueMark get victimMark {
     final v = c.victim;
     if (pos[v] < 0) return ClueMark.open;
@@ -191,8 +328,8 @@ class CaseSession {
       if (p != v && pos[p] >= 0 && c.cells[pos[p]].area == area) company++;
     }
     if (company > 1) return ClueMark.broken;
-    if (!complete) return ClueMark.open;
-    return company == 1 ? ClueMark.met : ClueMark.broken;
+    if (company == 1) return ClueMark.met;
+    return complete ? ClueMark.broken : ClueMark.open;
   }
 
   /// Everyone who shares a row or column with someone else, or touches
@@ -214,23 +351,73 @@ class CaseSession {
   }
 
   /// The empty squares nobody can be put on any more: those in the row or
-  /// column of someone already placed (and, in a no-touch case, those
-  /// touching them). The view marks them with a cross.
+  /// column of someone placed on their own square (and, in a no-touch
+  /// case, those touching them). The view marks them with a cross.
+  ///
+  /// Someone on a wrong square crosses nothing out: their row and column
+  /// are in fact free, and a cross there would mislead. It gives nothing
+  /// away, since a wrong piece is shown red at once (APP-GAM-015,
+  /// 2026-12-01).
   Set<int> get crossedOut {
-    final placed = <int>[
-      for (final x in pos)
-        if (x >= 0) x,
+    final right = <int>[
+      for (var p = 0; p < pos.length; p++)
+        if (pos[p] >= 0 && !misplaced(p)) pos[p],
     ];
     return <int>{
       for (var x = 0; x < c.cells.length; x++)
         if (c.canOccupy(x) &&
-            !placed.contains(x) &&
-            placed.any((int y) => c.clash(x, y)))
+            !pos.contains(x) &&
+            right.any((int y) => c.clash(x, y)))
           x,
     };
   }
 
   bool get complete => !pos.contains(-1);
+
+  /// True when nobody is on the board: Start again has nothing to take
+  /// off, so it does not ask first (APP-GAM-005).
+  bool get empty => pos.every((int at) => at < 0);
+
+  /// The one piece that is not placed yet when everybody else is, and is
+  /// on their own square: the piece the last square is for. Normally the
+  /// silent one (the victim, the mouse, what is lost), which goes last,
+  /// but the rule is general. -1 when two or more wait, when nobody
+  /// waits, or when anybody on the board is on a wrong square.
+  int get lastPiece {
+    var left = -1;
+    for (var p = 0; p < pos.length; p++) {
+      if (pos[p] < 0) {
+        if (left >= 0) return -1;
+        left = p;
+      } else if (misplaced(p)) {
+        return -1;
+      }
+    }
+    return left;
+  }
+
+  /// The square the magnifying glass may be shown over (owner,
+  /// 2026-12-01; APP-GAM-016): the only square left for [lastPiece], or
+  /// -1 when there is no such piece or more than one square is still
+  /// open to it.
+  ///
+  /// "Left" is what the board itself shows: a square that can hold
+  /// somebody, is free and is not crossed out. Only when exactly one such
+  /// square remains, and it is the piece's square of the certified
+  /// solution, is it named: the glass points at what the player can
+  /// already see, and never gives a square away.
+  int get lastSquare {
+    final piece = lastPiece;
+    if (piece < 0) return -1;
+    final crossed = crossedOut;
+    var only = -1;
+    for (var x = 0; x < c.cells.length; x++) {
+      if (!c.canOccupy(x) || pos.contains(x) || crossed.contains(x)) continue;
+      if (only >= 0) return -1;
+      only = x;
+    }
+    return only == c.solution![piece] ? only : -1;
+  }
 
   /// Everyone is where the certified solution puts them. A shipped case
   /// has one solution, so this is the same as "obeys every clue".
@@ -291,15 +478,17 @@ class CaseSession {
         square,
         wrong: false,
         lie: solving.lie,
+        steps: steps.sublist(0, i),
         because: <LogicStep>[
           for (final LogicStep s in steps.sublist(0, i))
             if (s.removed.any(((int, int) r) => r.$1 == p)) s,
         ],
       );
     }
-    // The solver cannot go on from here. That never happens in a shipped
-    // case (GEN-014); for any other case, name the next person from the
-    // stated answer so the player is not left without help.
+    // The solver cannot go on from here. That never happens from the empty
+    // board of a shipped case (GEN-014), but does from some boards of a
+    // liar case (TODO 133): name the next person from the stated answer so
+    // the player is not left without help.
     final p = nextWaiting;
     return Hint(p, answer[p], wrong: false);
   }

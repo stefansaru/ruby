@@ -1,0 +1,659 @@
+import 'dart:convert';
+import 'dart:ui' as ui;
+
+import 'package:flutter/foundation.dart';
+import 'package:flutter/services.dart';
+
+import '../data/christmas.dart';
+import '../engine/model.dart';
+import '../engine/objects.dart';
+import '../engine/wording.dart' show Find, Mode;
+
+/// The drawings of the game, decoded once and handed to the painters.
+///
+/// Every look-up may answer null: a kind without a drawing, or art that
+/// has not been loaded (the tests, a broken bundle). The painters then
+/// draw the placeholder shape, so the game never depends on a picture
+/// to be playable.
+class Art {
+  Art(
+    Map<String, ui.Image> images, {
+    Map<String, PanelInsets> panels = const <String, PanelInsets>{},
+  }) : _images = Map<String, ui.Image>.unmodifiable(images),
+       _panels = Map<String, PanelInsets>.unmodifiable(panels);
+
+  /// "objects/chair", "floors/wood", "people/woman_hat"... to its image.
+  final Map<String, ui.Image> _images;
+
+  /// The nine-slice insets of the panels of the screens, as
+  /// `assets/art/ui/panels.json` gives them ("panel_card" to its insets).
+  final Map<String, PanelInsets> _panels;
+
+  /// Where the insets of the panels are written (docs/Art.md 12.10).
+  static const String panelsFile = '${_root}ui/panels.json';
+
+  /// The loaded art, or null until [load] has finished.
+  static final ValueNotifier<Art?> loaded = ValueNotifier<Art?>(null);
+
+  static const String _root = 'assets/art/';
+
+  /// Reads every image under `assets/art/`. A failure leaves [loaded]
+  /// as it was: the game goes on with placeholder shapes.
+  static Future<void> load([AssetBundle? from]) async {
+    final bundle = from ?? rootBundle;
+    try {
+      final manifest = await AssetManifest.loadFromAssetBundle(bundle);
+      final images = <String, ui.Image>{};
+      var panels = const <String, PanelInsets>{};
+      for (final path in manifest.listAssets()) {
+        if (path == panelsFile) {
+          panels = readPanels(await bundle.loadString(path));
+          continue;
+        }
+        if (!path.startsWith(_root) || !path.endsWith('.png')) continue;
+        final data = await bundle.load(path);
+        final codec = await ui.instantiateImageCodec(data.buffer.asUint8List());
+        final frame = await codec.getNextFrame();
+        images[path.substring(_root.length, path.length - 4)] = frame.image;
+      }
+      loaded.value = Art(images, panels: panels);
+    } on Object catch (e) {
+      debugPrint('the art could not be loaded: $e');
+    }
+  }
+
+  int get count => _images.length;
+
+  /// A drawing of the screens themselves (`assets/art/ui/<name>.png`): an
+  /// icon, a mark, a panel, the magnifying glass. Null while it is not
+  /// drawn: whoever asks then draws what the game drew before. The names
+  /// are in `ui_art.dart` (APP-UX-012).
+  ui.Image? ui_(String name) => _images['ui/$name'];
+
+  /// A nine-slice panel of the screens: its image with its insets, or null
+  /// when either is missing (then the caller draws what it drew before).
+  (ui.Image, PanelInsets)? panel(String name) {
+    final image = _images['ui/$name'];
+    final insets = _panels[name];
+    if (image == null || insets == null) return null;
+    return (image, insets);
+  }
+
+  /// The floor of an area, by the area's name.
+  ui.Image? floor(String area) => _images['floors/${floorOf(area)}'];
+
+  /// How many times the floor of [area] is repeated along a square's side.
+  int floorRepeat(String area) => denseFloors.contains(floorOf(area)) ? 3 : 1;
+
+  /// A one-square object, a door or a window. [variant] 1 asks for the
+  /// second drawing, `objects/<name>_2` (owner, 2026-12-01: "two objects of
+  /// the same kind side by side ... drawn in different variants so they
+  /// read as two things"; APP-UX-013); where it is not drawn, the one
+  /// drawing there is. The glossary and the books' lists show variant 0.
+  ui.Image? object(String kind, [int variant = 0]) {
+    final name = 'objects/${artName(kind)}';
+    return (variant.isOdd ? _images['${name}_2'] : null) ?? _images[name];
+  }
+
+  /// The first drawing of a long object, lying left to right; of a
+  /// cornered one, with its empty quarter at the top right. What the
+  /// glossary shows, and what [long] turns when a way has no drawing.
+  ui.Image? wide(String kind) => _images['wide/${artName(kind)}'];
+
+  /// The drawing of the long or cornered object [kind] lying [way]
+  /// (owner, 2026-12-01: "differentiate between horizontal and vertical";
+  /// "two variants for each object type, for variety").
+  ///
+  /// Each way has drawings of its own, numbered from 1: `wide/bed_h1`,
+  /// `wide/bed_v2`, `wide/corner_sofa_sw1`. [pick] chooses among those
+  /// that exist, 0 for the first (the caller takes it from [variantsOf]).
+  /// Such a drawing is laid as it is. Where the way has none, the first
+  /// drawing ([wide]) is turned, as every long object was until that day.
+  ///
+  /// [mirror] (from `mirrorAlong`, anchors.dart; GEN-050) mirrors a
+  /// straight drawing along its length, so a diving board's plate comes to
+  /// the bottom or right end: a mirror, not a half turn, so the light still
+  /// falls from the left (across) or the top (down).
+  LongArt? long(String kind, Lie way, int pick, {bool mirror = false}) {
+    final base = 'wide/${artName(kind)}';
+    final own = <ui.Image>[];
+    for (var n = 1; ; n++) {
+      final image = _images['${base}_${way.name}$n'];
+      if (image == null) break;
+      own.add(image);
+    }
+    final flip = mirror && !way.corner;
+    if (own.isNotEmpty) {
+      final down = way == Lie.v;
+      return LongArt(
+        own[pick.abs() % own.length],
+        0,
+        flipX: flip && !down,
+        flipY: flip && down,
+      );
+    }
+    // A name that is sometimes straight and sometimes round a corner (a
+    // fence, a hedge; GEN-046 as amended on 2026-12-01): its first drawing
+    // is of its first shape and is never bent into the other, which waits
+    // for drawings of its own (`wide/fence_ne1`) as a joined placeholder.
+    if (objectShapes(kind).length > 1 && way.corner != cornerFirst(kind)) {
+      return null;
+    }
+    final first = _images[base];
+    // The first drawing lies across, so its length is its width.
+    return first == null ? null : LongArt(first, way.turns, flipX: flip);
+  }
+
+  /// The token of a person in the story of [mode]: the whole figure, which
+  /// the printed books show, and the drawing of a thing to find. Cat mode
+  /// shows the cat of the same look (the mouse for the victim) when it has
+  /// been drawn, and the person otherwise. [find] is what the case is
+  /// about: a wallet or a kitten in the victim's place is its own drawing
+  /// or nothing, never the victim's.
+  ui.Image? token(Person person, [Mode mode = Mode.detective, Find? find]) {
+    // The Christmas cast are themselves or nothing: Santa is never shown
+    // as the pawn of some man.
+    if (mode == Mode.christmas) return _images[christmasTokenName(person)];
+    if (person.isVictim && find != null && !hasLetter(person, find)) {
+      return _images['things/${find.key}'];
+    }
+    final name = tokenName(person);
+    return (mode == Mode.cat ? _images['cats/$name'] : null) ??
+        _images['people/$name'];
+  }
+
+  /// The head of a person, or null when there is none to show (the caller
+  /// then shows the letter).
+  ///
+  /// Every person has a head of their own, cut onto one template
+  /// ([LookTemplate]): `people_heads/anna`; a cat by the person's letter,
+  /// twelve of each sex round and round, `cats_heads/woman_03`; the cast
+  /// by name, `christmas_heads/santa`. It is used whole and the person's
+  /// looks are laid over it ([looks]).
+  ///
+  /// The silent one of an everyday case is an ordinary person (owner,
+  /// 2026-12-01: "the victim should not be the purple dude"):
+  /// `people_heads/vera`, for the cats `cats_heads/mouse_vera`, and until
+  /// those sheets are cut the one head of the folder, `victim`.
+  ///
+  /// Without a head file: at Christmas nothing (the whole figures of the
+  /// cast show looks no case gave them); otherwise the head cut out of the whole figure of the
+  /// person's look, which several people of a case can share. Every head
+  /// file exists since 2026-12-01, so that last way out is for a broken or
+  /// partial bundle.
+  Piece? head(Person person, [Mode mode = Mode.detective]) {
+    final own = person.name.toLowerCase().replaceAll(' ', '_');
+    // Suspects are lettered A, B, C... in the order of the name list: a
+    // cat is one of twelve of its sex, by that order.
+    final nth = '${(person.id.codeUnitAt(0) - 65) % 12 + 1}'.padLeft(2, '0');
+    final sex = person.gender == Gender.female ? 'woman' : 'man';
+    final heads = switch (mode) {
+      Mode.christmas => <String>['christmas_heads/$own'],
+      Mode.cat =>
+        person.isVictim
+            ? <String>['cats_heads/mouse_$own', 'cats_heads/victim']
+            : <String>['cats_heads/${sex}_$nth'],
+      Mode.detective => <String>[
+        'people_heads/$own',
+        if (person.isVictim) 'people_heads/victim',
+      ],
+    };
+    for (final key in heads) {
+      final drawn = _images[key];
+      if (drawn == null) continue;
+      return Piece.head(
+        drawn,
+        null,
+        distinct: true,
+        silent: person.isVictim,
+        // A hat drawn into the head is not laid on again.
+        looks: looks(
+          person,
+          except: mode == Mode.christmas ? drawnInto(person.name) : null,
+        ),
+      );
+    }
+    if (mode == Mode.christmas) return null;
+    final name = tokenName(person);
+    for (final key in <String>[
+      if (mode == Mode.cat) 'cats/$name',
+      'people/$name',
+    ]) {
+      final whole = _images[key];
+      if (whole == null) continue;
+      final at = _headOf[key] ?? const Rect.fromLTWH(0.2, 0.02, 0.6, 0.6);
+      return Piece.head(
+        whole,
+        Rect.fromLTWH(
+          at.left * whole.width,
+          at.top * whole.height,
+          at.width * whole.width,
+          at.height * whole.height,
+        ),
+        silent: person.isVictim,
+        // The victim's figure lies on the floor, head to the left: its
+        // head is shown upright (owner, 2026-12-01).
+        turns: key == 'people/victim' ? 1 : 0,
+        // The figures have their hat and glasses drawn in, and no scarf.
+        looks: looks(person, except: const <String>{'hat', 'glasses'}),
+      );
+    }
+    return null;
+  }
+
+  /// The looks of [person] but those in [except], each with one drawing of
+  /// its series (`overlays/hat_01`, `hat_02`...; owner, 2026-12-01: "more
+  /// varied hats, glasses and scarves"). Which of the series is chosen by
+  /// the person's letter among the drawings that exist, purely for
+  /// variety: a hat is a hat. Without any drawing the game draws a plain
+  /// stand-in itself.
+  List<PieceLook> looks(Person person, {Set<String>? except}) => <PieceLook>[
+    for (final String look in person.traits)
+      if (except == null || !except.contains(look))
+        PieceLook(look, _overlay(look, person.id)),
+  ];
+
+  /// The drawings of each look that exist, in the order of their numbers.
+  /// The numbers need not run on: `hat_01`, `hat_02`, `hat_04` is a
+  /// series of three (2026-12-01: a sheet came back with gaps, and the
+  /// series used to end at the first number missing).
+  late final Map<String, List<ui.Image>> _series = () {
+    final numbered = RegExp(r'^overlays/([a-z]+)_(\d+)$');
+    final found = <String, Map<int, ui.Image>>{};
+    _images.forEach((String key, ui.Image image) {
+      final m = numbered.firstMatch(key);
+      if (m == null) return;
+      found.putIfAbsent(
+        m.group(1)!,
+        () => <int, ui.Image>{},
+      )[int.parse(m.group(2)!)] = image;
+    });
+    return <String, List<ui.Image>>{
+      for (final MapEntry<String, Map<int, ui.Image>>(:key, :value)
+          in found.entries)
+        key: <ui.Image>[for (final n in value.keys.toList()..sort()) value[n]!],
+    };
+  }();
+
+  /// How many drawings look [look] has: for the tests.
+  int seriesOf(String look) => _series[look]?.length ?? 0;
+
+  ui.Image? _overlay(String look, String letter) {
+    final series = _series[look];
+    if (series == null || series.isEmpty) return null;
+    return series[(letter.codeUnitAt(0) - 65).abs() % series.length];
+  }
+}
+
+/// The ways a long or cornered object can lie: across, down, or round a
+/// corner, named by the quarter of its two-by-two block that it leaves
+/// EMPTY (north-east is the top right). The name is the one in the file:
+/// `wide/corner_sofa_sw1.png`.
+enum Lie {
+  h(0),
+  v(1),
+  ne(0),
+  se(1),
+  sw(2),
+  nw(3);
+
+  const Lie(this.turns);
+
+  /// Quarter turns clockwise that bring the first drawing of an object
+  /// (lying across; empty quarter top right) into this way.
+  final int turns;
+
+  bool get corner => index >= ne.index;
+}
+
+/// How an object on the squares [at] (row, column; two or three of them,
+/// touching) lies.
+Lie lieOf(List<(int, int)> at) {
+  final rows = <int>{for (final (int r, _) in at) r};
+  final cols = <int>{for (final (_, int k) in at) k};
+  if (rows.length == 1) return Lie.h;
+  if (cols.length == 1) return Lie.v;
+  final top = rows.reduce((int a, int b) => a < b ? a : b);
+  final left = cols.reduce((int a, int b) => a < b ? a : b);
+  bool has(int r, int k) => at.contains((r, k));
+  if (!has(top, left + 1)) return Lie.ne;
+  if (!has(top + 1, left + 1)) return Lie.se;
+  if (!has(top + 1, left)) return Lie.sw;
+  return Lie.nw;
+}
+
+/// Which drawing every object of case [c] is shown with, by the object's
+/// first square: 0 for the first drawing, 1 for the second (APP-UX-013).
+///
+/// Owner, 2026-12-01: "when having multiple objects of the same kind in
+/// the same room, it is preferred to use both variants of that object" and
+/// "two objects of the same kind side by side ... drawn in different
+/// variants so they read as two things". So, taking the objects in the
+/// reading order of their first squares:
+///
+/// - in one area, the objects drawn alike (same kind; a long one also
+///   lying the same way, since a bed across and a bed down are different
+///   drawings already) take 0, 1, 0, 1...;
+/// - an object that touches an earlier one drawn alike (a side shared,
+///   in any area) never takes that one's variant, unless earlier ones of
+///   both variants touch it, which only a ring of three can do.
+///
+/// The answer depends on the case alone: the same on every phone and every
+/// visit, and a kind with one drawing simply shows it for both numbers.
+/// (Until 2026-12-01 a hash of the case's id and the first square chose,
+/// which could give two neighbours the same drawing.)
+Map<int, int> variantsOf(CaseDef c) {
+  final out = <int, int>{};
+  final last = <String, int>{};
+  final drawnAlike = <String, List<List<int>>>{};
+  for (final group in objectGroups(c.cells, c.grids)) {
+    final first = c.cells[group.first];
+    final way = group.length > 1
+        ? lieOf(<(int, int)>[
+            for (final x in group) (c.cells[x].row, c.cells[x].col),
+          ]).name
+        : '';
+    final alike = '${first.kind} $way';
+    final room = '${first.area} $alike';
+    var want = last.containsKey(room) ? 1 - last[room]! : 0;
+    final earlier = drawnAlike.putIfAbsent(alike, () => <List<int>>[]);
+    final taken = <int>{
+      for (final other in earlier)
+        if (_touch(c, group, other)) out[other.first]!,
+    };
+    if (taken.contains(want) && !taken.contains(1 - want)) want = 1 - want;
+    out[group.first] = want;
+    last[room] = want;
+    earlier.add(group);
+  }
+  return out;
+}
+
+/// True when a square of [a] and a square of [b] share a side.
+bool _touch(CaseDef c, List<int> a, List<int> b) {
+  for (final x in a) {
+    for (final s in Side.values) {
+      if (b.contains(c.neighbor(x, s))) return true;
+    }
+  }
+  return false;
+}
+
+/// A drawing of a long object and the quarter turns clockwise it needs:
+
+/// none for a drawing made for the way the object lies.
+class LongArt {
+  const LongArt(
+    this.image,
+    this.turns, {
+    this.flipX = false,
+    this.flipY = false,
+  });
+  final ui.Image image;
+  final int turns;
+
+  /// Mirrored left to right, or top to bottom, in the drawing's own frame
+  /// (before [turns]): a diving board's plate brought to the other end
+  /// (GEN-050).
+  final bool flipX;
+  final bool flipY;
+}
+
+/// A look laid over a head, or marked on a lettered disc: "glasses",
+/// "hat", "scarf", with its drawing when there is one.
+class PieceLook {
+  const PieceLook(this.name, [this.image]);
+  final String name;
+
+  /// 128 by 128, the look already in its place on the template
+  /// ([LookTemplate], docs/Art.md section 12.2); null when there is no
+  /// drawing: the game then draws a stand-in.
+  final ui.Image? image;
+}
+
+/// Where the looks lie on a head, as shares of the head's square tile
+/// (x from the left, y from the top). Every head and every piece is moved
+/// onto this one chart when its sheet is cut (docs/Art.md section 12.2,
+/// the evening of 2026-12-01), so the game lays tile on tile and needs no
+/// offset per head; the numbers here place the stand-ins the game draws
+/// for a piece that has no drawing. The same for people, cats and the
+/// Christmas cast.
+abstract final class LookTemplate {
+  /// The whole tile: a head drawn to the template.
+  static const Rect whole = Rect.fromLTWH(0, 0, 1, 1);
+
+  /// The line the middle of the eyes is on.
+  static const double eyeLine = 0.56;
+
+  /// From the middle of the face (x 0.5) to the middle of each eye.
+  static const double eyeGap = 0.11;
+
+  /// The outer radius of a lens.
+  static const double lens = 0.09;
+
+  /// The brim of a hat: the line it is on, its thickness, half its width.
+  static const double brim = 0.33;
+  static const double brimThick = 0.10;
+  static const double brimHalf = 0.33;
+
+  /// The crown of a hat: its top and half its width.
+  static const double crownTop = 0.05;
+  static const double crownHalf = 0.20;
+
+  /// A scarf under the chin: the top and bottom of its band, half its
+  /// width, and how far down its hanging end reaches, right of centre.
+  static const double scarfTop = 0.76;
+  static const double scarfBottom = 0.86;
+  static const double scarfHalf = 0.21;
+  static const double scarfEnd = 0.99;
+}
+
+/// The looks drawn into the head of one of the Christmas cast
+/// ([CastMember.wears]): the game does not lay them on again.
+Set<String> drawnInto(String name) {
+  for (final m in christmasCast) {
+    if (m.name == name) return m.wears;
+  }
+  return const <String>{};
+}
+
+/// Where the head is on a whole figure, as shares of its box, for the
+/// figures whose head is not at the top middle. Measured on the sheets of
+/// 2026-11-26. Only for a person without a head file ([Art.head]).
+const Map<String, Rect> _headOf = <String, Rect>{
+  // The victim lies on the floor with the head to the left.
+  'people/victim': Rect.fromLTWH(0.03, 0.26, 0.48, 0.48),
+  // The mouse is small and stands low in its box.
+  'cats/victim': Rect.fromLTWH(0.2, 0.18, 0.56, 0.56),
+};
+
+/// Floors whose pattern is as large as a square of the game and so reads
+/// as squares: drawn three times smaller. Empty since the evening of
+/// 2026-12-01, when the tile floor came back drawn with small tiles
+/// (docs/Art.md section 12.3); until then it held `tile` (owner, that
+/// morning, of the kitchen). Kept for the next floor that needs it.
+const Set<String> denseFloors = <String>{};
+
+/// What stands for a person on the grid and on their card.
+class Piece {
+  const Piece.head(
+    ui.Image this.image,
+    this.part, {
+    this.distinct = false,
+    this.silent = false,
+    this.turns = 0,
+    this.looks = const <PieceLook>[],
+  }) : thing = false;
+  const Piece.thing(ui.Image this.image, {this.silent = true})
+    : part = null,
+      thing = true,
+      distinct = false,
+      turns = 0,
+      looks = const <PieceLook>[];
+  const Piece.letter({this.looks = const <PieceLook>[], this.silent = false})
+    : image = null,
+      part = null,
+      thing = false,
+      distinct = false,
+      turns = 0;
+
+  final ui.Image? image;
+
+  /// The part of [image] to show; null for all of it.
+  final Rect? part;
+
+  /// What is to be found (a wallet, a star): its own drawing, whole.
+  final bool thing;
+
+  /// The head is this person's own and nobody else's in the case. Its
+  /// ring is then dark like the walls of the grid; a head several people
+  /// share keeps a ring of the person's colour, the only thing that tells
+  /// them apart (owner, 2026-12-01).
+  final bool distinct;
+
+  /// The silent piece of the case: the victim, the mouse, the thing to
+  /// find. It has a gold ring in every mode and in both views, because
+  /// since 2026-12-01 a victim's head is an ordinary person's and nothing
+  /// else on the grid says which piece makes no statement.
+  final bool silent;
+
+  /// Quarter turns clockwise that set the head upright.
+  final int turns;
+
+  /// What the game lays over the head, or marks on the lettered disc: the
+  /// looks a statement can count. Without those drawn into the head
+  /// itself; empty for a thing.
+  final List<PieceLook> looks;
+}
+
+/// How [person] is shown: anybody as a head when [heads] is chosen and
+/// there is art, else as a letter; a thing to find as its drawing when
+/// [heads] is chosen, and as its letter otherwise, like everyone else
+/// (owner, 2026-12-01, problem 32: "Viola the lost kitten should be
+/// depicted as "V" not as picture icon").
+///
+/// [drawnThing]: a thing to find is its drawing whatever [heads] says.
+/// The printed books ask for it: their maps are lettered, and their find
+/// was always its picture (not changed by the ruling, which is about the
+/// letters view of the game).
+Piece pieceOf(
+  Art? art,
+  Person person,
+  Mode mode,
+  Find find, {
+  required bool heads,
+  bool drawnThing = false,
+}) {
+  if (!hasLetter(person, find)) {
+    final image = heads || drawnThing ? art?.token(person, mode, find) : null;
+    return image == null
+        ? const Piece.letter(silent: true)
+        : Piece.thing(image);
+  }
+  // A lettered disc carries small marks for all the looks, in every story:
+  // without them a statement about hats could be checked only on the
+  // cards. It is also what stands for somebody who has no head to show.
+  return (heads ? art?.head(person, mode) : null) ??
+      Piece.letter(
+        silent: person.isVictim,
+        looks: <PieceLook>[for (final String t in person.traits) PieceLook(t)],
+      );
+}
+
+/// The finds whose token is the victim's own drawing of the mode, with
+/// a medallion for the letter: the victim and the mouse.
+const Set<String> _letteredFinds = <String>{'victim', 'mouse'};
+
+/// True when the game writes a letter on the token of [person]. What is
+/// to be found (a wallet, a kitten, a star) is its own drawing without one.
+bool hasLetter(Person person, Find find) =>
+    !person.isVictim || _letteredFinds.contains(find.key);
+
+/// The letter on the disc of [person]: their id, for a thing to find too
+/// (2026-12-01, problem 32). The silent piece of an everyday case is `V`
+/// whatever it is in the story (Viola the kitten, the wallet, the gun):
+/// its id in the case text, which no suspect has. The lost thing of a
+/// Christmas case has the id `?` in its case text (no member of the cast
+/// is lettered so) and keeps it: what is lost has no name to take a
+/// letter from, and a first letter of its word ("P" for the present)
+/// could be a cast member's. Until 2026-12-01 every thing showed `?`.
+String pieceLetter(Person person, Find find) => person.id;
+
+/// A kind's name as a file name: "hay bale" is `hay_bale`.
+String artName(String kind) => kind.replaceAll(' ', '_');
+
+/// Which token shows a person: only what a clue can mention.
+String tokenName(Person person) {
+  if (person.isVictim) return 'victim';
+  return '${person.gender == Gender.female ? 'woman' : 'man'}'
+      '${person.traits.contains('hat') ? '_hat' : ''}'
+      '${person.traits.contains('glasses') ? '_glasses' : ''}';
+}
+
+/// The nine-slice insets of one panel of the screens, in the pixels of its
+/// image: the borders that keep their size while the middle stretches.
+@immutable
+class PanelInsets {
+  const PanelInsets({
+    required this.left,
+    required this.top,
+    required this.right,
+    required this.bottom,
+  });
+
+  final double left;
+  final double top;
+  final double right;
+  final double bottom;
+
+  @override
+  bool operator ==(Object other) =>
+      other is PanelInsets &&
+      other.left == left &&
+      other.top == top &&
+      other.right == right &&
+      other.bottom == bottom;
+
+  @override
+  int get hashCode => Object.hash(left, top, right, bottom);
+
+  @override
+  String toString() => 'PanelInsets($left, $top, $right, $bottom)';
+}
+
+/// The insets of `assets/art/ui/panels.json`: `{"panel_card": {"left": 11,
+/// "top": 10, "right": 10, "bottom": 23, ...}, "paper": {"tile": true}}`.
+/// An entry without all four numbers (the paper, which is tiled) is left
+/// out, and a file that cannot be read gives none: the panels then fall
+/// back to what the game drew before, and the rest of the art still loads.
+Map<String, PanelInsets> readPanels(String json) {
+  final out = <String, PanelInsets>{};
+  try {
+    final all = jsonDecode(json);
+    if (all is! Map<String, Object?>) return out;
+    for (final MapEntry<String, Object?>(:key, :value) in all.entries) {
+      if (value is! Map<String, Object?>) continue;
+      final l = value['left'];
+      final t = value['top'];
+      final r = value['right'];
+      final b = value['bottom'];
+      if (l is! num || t is! num || r is! num || b is! num) continue;
+      out[key] = PanelInsets(
+        left: l.toDouble(),
+        top: t.toDouble(),
+        right: r.toDouble(),
+        bottom: b.toDouble(),
+      );
+    }
+  } on FormatException catch (e) {
+    debugPrint('the insets of the panels could not be read: $e');
+  }
+  return out;
+}
+
+/// The drawing of one of the Christmas cast ("christmas/mrs_claus"), or
+/// of what is lost ("christmas/lost_star").
+String christmasTokenName(Person person) {
+  final name = person.name.toLowerCase().replaceAll(' ', '_');
+  return person.isVictim ? 'christmas/lost_$name' : 'christmas/$name';
+}

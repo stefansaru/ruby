@@ -1,0 +1,357 @@
+case lesson-01
+title The First Case
+setting home
+area K Kitchen
+area G Garden
+area H Hall
+kind c sit chair
+kind t block table
+kind e block tree
+grid Home 4 4
+K.. K.. G.. G..
+K.. Kc. G.. Ge.
+H.. H.. G.. G..
+H.. Ht. H.. G..
+person A Anna f
+person B Ben m
+person C Cora f
+victim V Vera f
+clue A is on c
+clue B is beside e
+clue B is row 1
+clue C is in H
+clue C is col 3
+solution A=1:2:2 B=1:1:4 C=1:4:3 V=1:3:1
+====
+case lesson-02
+title The Controls
+setting beach
+area S Sand
+area W Sea
+area C Cafe
+kind w sit towel
+kind p block palm
+kind t block table
+grid Beach 4 4
+S.. Sp. W.. W..
+S.. Sw. W.. W..
+C.. S.. S.. W..
+C.. Ct. C.. W..
+person A Adam m
+person B Bea f
+person C Carl m
+victim V Vlad m
+clue A is on w
+clue B is in W
+clue B is row 3
+clue C is beside t
+clue C is col 1
+extra A is in S
+extra A is col 2
+solution A=1:2:2 B=1:3:4 C=1:4:1 V=1:1:3
+====
+case lesson-03
+title On and Beside
+setting home
+area B Bedroom
+area L Living Room
+area K Kitchen
+kind b sit bed
+kind r sit rug
+kind t block table
+kind s block shelf
+grid Home 4 4
+Bb1 Bb1 L.. Ls.
+B.. B.. L.. L..
+K.. Kt. Lr. L..
+K.. K.. K.. L..
+person A Alma f
+person B Bruno m
+person C Clara f
+victim V Viktor m
+clue A is on b
+clue B is beside t
+clue C is on r
+solution A=1:1:1 B=1:4:2 C=1:3:3 V=1:2:4
+====
+case lesson-04
+title Rows and Columns
+setting farm
+area F Field
+area B Barn
+area Y Yard
+kind e block tree
+kind k block crate
+kind l block barrel
+kind o block cow
+grid Farm 4 5
+Fe. Fe. F.. Fe. Fe.
+F.. F.. F.. Bo. B..
+Y.. Y.. Y.. B.. B..
+Y.. Yk. Y.. Y.. Bl.
+person A Abel m
+person B Beth f
+person C Cleo f
+victim V Vito m
+clue A is beside l
+clue B is beside k
+clue C is col 3
+solution A=1:3:5 B=1:4:1 C=1:1:3 V=1:2:2
+====
+case lesson-05
+title Edges and Corners
+setting home
+area H Hall
+area S Study
+area K Kitchen
+area G Garden
+grid Home 5 5
+H.. H.. S.. S.. ---
+H.. H.. S.. S.. S..
+K.. H.. G.. G.. G..
+K.. K.. G.. G.. G..
+K.. K.. G.. G.. G..
+open Home 2 1 S door
+open Home 4 5 E window
+person A Ada f
+person B Bo m
+person C Cy m
+person D Dora f
+victim V Val f
+clue A is corner
+clue B is front door
+clue B is in H
+clue C is front window
+clue D is in G
+clue D is areacorner
+clue D is border
+solution A=1:1:4 B=1:2:1 C=1:4:5 D=1:5:3 V=1:3:2
+====
+case lesson-06
+title Above, Below, Left, Right
+setting city
+area P Park
+area R Road
+area Q Square
+area T Station
+grid City 5 5
+P.. P.. P.. R.. R..
+P.. P.. P.. R.. R..
+Q.. Q.. Q.. R.. R..
+Q.. Q.. T.. T.. T..
+Q.. Q.. T.. T.. T..
+person A Amy f
+person B Bill m
+person C Cass f
+person D Dev m
+victim V Vik m
+clue A offset C 1 *
+clue A dir C 0 -1
+clue B diag A
+clue B offset A * -2
+clue B dir D -1 0
+clue C is corner
+clue D dir A 1 1
+solution A=1:2:3 B=1:4:1 C=1:1:5 D=1:5:4 V=1:3:2
+====
+case lesson-07
+title Not, Or, Only
+setting home
+area K Kitchen
+area L Living Room
+area G Garden
+kind c sit chair
+kind t block table
+kind r sit rug
+grid Home 4 4
+K.. Kt. L.. L..
+K.. K.. Lr. L..
+G.. G.. L.. Lc.
+G.. Gc. G.. G..
+person A Aron m
+person B Bella f
+person C Cleo f
+victim V Vern m
+clue A is in K|G
+clue A is not beside t
+clue B only on c
+clue B is not in G
+clue C is not in L
+clue C is line row t
+solution A=1:4:3 B=1:3:4 C=1:1:1 V=1:2:2
+====
+case lesson-08
+title Company
+setting hotel
+area P Pool
+area R Restaurant
+area Q Lobby
+area T Terrace
+area S Garden
+grid Hotel 5 5
+P.. P.. P.. R.. R..
+P.. P.. R.. R.. R..
+Q.. Q.. Q.. T.. T..
+Q.. Q.. Q.. T.. T..
+S.. S.. S.. S.. T..
+person A Alex m
+person B Bree f
+person C Cara f
+person D Dino m
+victim V Vera f
+clue A alone
+clue A is row 5
+clue B alonewith C
+clue B is col 3
+clue C others any 1
+clue C is col 1
+clue D is row 3
+clue D is col 4
+solution A=1:5:2 B=1:1:3 C=1:2:1 D=1:3:4 V=1:4:5
+====
+case lesson-09
+title Hats, Glasses and Counting
+setting hotel
+area L Lobby
+area B Bar
+area G Garden
+area R Restaurant
+kind c sit chair
+grid Hotel 5 5
+L.. L.. L.. B.. B..
+L.. Lc. L.. B.. Bc.
+G.. G.. G.. B.. B..
+G.. G.. Gc. R.. R..
+G.. G.. R.. R.. R..
+person A Anna f hat
+person B Ben m glasses
+person C Cora f
+person D Dan m hat
+victim V Vince m
+clue * group hat border
+clue * count 2 on c
+clue A others m 0
+clue A is corner
+clue C others m 1
+clue C is col 3
+clue D others f 0
+clue B is in B
+clue D is col 4
+solution A=1:1:1 B=1:2:5 C=1:4:3 D=1:5:4 V=1:3:2
+====
+case lesson-10
+title Two Grids
+setting home
+area K Kitchen
+area B Bedroom
+area G Garden
+area S Shed
+kind b sit bed
+kind t block table
+kind s block shelf
+kind e block tree
+grid Cabin 3 3
+K.. K.. Bb1
+K.. Kt. Bb1
+B.. B.. B..
+grid Yard 3 3
+G.. G.. Ss.
+G.. G.. S..
+G.. Ge. G..
+person A Ali m
+person B Bea f
+person C Cal m
+person D Dee f
+person E Eli m
+victim V Val f
+clue A is in K
+
+clue A is corner
+clue B is on b
+clue C samegrid A
+clue C is row 3
+clue D samepos B
+clue E is grid Yard
+clue E is col 2
+solution A=1:1:1 B=1:2:3 C=1:3:2 D=2:2:3 E=2:1:2 V=2:3:1
+====
+case lesson-11
+title Looking and Steps
+setting city
+area P Park
+area Q Square
+area M Market
+kind f block fountain
+kind e block tree
+kind n sit bench
+grid City 5 5
+P.. Pf. P.. Q.. Qe.
+P.. P.. P.. Q.. Q..
+P.. P.. P.. Q.. Qe.
+M.. M.. M.. Mn. Q..
+M.. Me. M.. M.. M..
+person A Ava f
+person B Ben m
+person C Cy m
+person D Dot f
+victim V Vic m
+clue A is sees f
+clue B dist A 3
+clue B dir A -1 1
+clue C is beside e x2
+clue D is on n
+clue * more P Q
+solution A=1:3:2 B=1:1:3 C=1:2:5 D=1:4:4 V=1:5:1
+====
+case lesson-12
+title No Touching
+setting city
+rule notouch
+area P Park
+area R Road
+area Q Square
+area S Station
+grid City 5 5
+P.. P.. P.. R.. R..
+P.. P.. P.. R.. R..
+Q.. Q.. R.. R.. R..
+Q.. S.. S.. S.. S..
+Q.. Q.. S.. S.. S..
+person A Abe m
+person B Bea f
+person C Cal m
+person D Dee f
+victim V Viv f
+clue A is corner
+clue B is in P
+clue C is in R
+clue D is in S
+clue D offset A * 1
+solution A=1:1:1 B=1:2:3 C=1:3:5 D=1:4:2 V=1:5:4
+====
+case lesson-13
+title One Liar
+setting home
+rule liar
+area K Kitchen
+area G Garden
+area H Hall
+kind c sit chair
+kind t block table
+kind e block tree
+grid Home 4 4
+K.. K.. G.. Ge.
+K.. Kc. G.. Ge.
+H.. H.. G.. G..
+H.. Ht. H.. Gc.
+person A Anna f
+person B Ben m
+person C Cora f
+victim V Vera f
+clue A is row 1
+clue A is on c
+clue B is in H
+clue B is corner
+clue C is beside e
+clue C is row 2
+solution A=1:1:2 B=1:4:1 C=1:2:3 V=1:3:4

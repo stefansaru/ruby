@@ -1,0 +1,404 @@
+/// English: the statements. THE REFERENCE for every other language: one
+/// fixed sentence per clue type, built from the same clue object the engine
+/// checks, so a sentence always means exactly what `Clue.holds` tests.
+///
+/// Wording rules (docs/GameRules.md): columns and rows are numbered,
+/// never "the right column"; directions are "above", "below",
+/// "left" and "right", never compass points. `**` marks the key words the
+/// view draws bold; `term(id, words)` marks the words of a glossary term
+/// and `objectMark` an object's name (marks.dart).
+///
+/// How to read this file as a translator:
+///
+/// - `EnCommon` holds the small pieces English needs: "a" or "an", the
+///   name of a person or of the thing the case is about.
+/// - `EnStatements.phrase` says ONE fact about ONE square ("was in the
+///   Kitchen"), for a subject it is not told: the caller puts "He", "She",
+///   "Everyone", "Exactly 2 people" in front. English needs to know only
+///   the possessive ("his", "her", "their", "its"), whether the verb is
+///   plural, and whether the fact is denied. Another language will need
+///   more (gender and number for agreement) and passes it the same way.
+/// - `EnStatements.clue` says a whole statement: it switches on the clue
+///   type and calls `phrase` where the clue holds a square test.
+library;
+
+import '../../clue.dart';
+import '../../model.dart';
+import '../../story.dart';
+import '../base.dart';
+import '../words.dart';
+
+/// The objects whose English name is a plural. They take "some" and "any"
+/// where the others take "a": "She was beside some reeds."
+const Set<String> enPlurals = <String>{'reeds'};
+
+/// The pieces every English sentence is made of.
+
+mixin EnCommon on WordingBase {
+  /// The object [kind] of case [c] as English says it: "chair".
+  String objectName(CaseDef c, int kind) =>
+      name(NameKind.object, c.kinds[kind].name);
+
+  /// The area [a] of case [c]: "Kitchen". Asked for with the case's place,
+  /// as every area is (English has one word for every place).
+  String areaName(CaseDef c, int a) =>
+      name(NameKind.area, c.areas[a].name, place: c.setting);
+
+  /// "column 2, row 3": the column first, as the owner ruled
+  /// (2026-12-01, APP-GAM-014).
+  @override
+  String squareName(int col, int row) => 'column ${col + 1}, row ${row + 1}';
+
+  /// The grid [g] of case [c]: "Upstairs".
+  String gridName(CaseDef c, int g) => name(NameKind.grid, c.grids[g].label);
+
+  /// What the case is about, as a sentence says it: "wallet", "ball of
+  /// wool", "sleigh bell".
+  String findName(Find find) => name(findKind(find), find.key);
+
+  /// "a" or "an" for [noun]; "some" for an object whose name is a plural
+  /// ("some reeds": one clump of them is one object, 2026-12-01).
+  String article(String noun) => enPlurals.contains(noun)
+      ? 'some'
+      : ('aeiou'.contains(noun[0].toLowerCase()) ? 'an' : 'a');
+
+  /// "a **chair**", "an **armchair**": [noun] bold behind its article.
+  String a(String noun) => '${article(noun)} **$noun**';
+
+  /// "a **chair**" with the chair linked to its card. [denied] after
+  /// "not": "could not see any reeds", where "some" would be wrong.
+  String aObject(CaseDef c, int kind, {bool denied = false}) {
+    final noun = objectName(c, kind);
+    final a = denied && enPlurals.contains(noun) ? 'any' : article(noun);
+    return '$a **${objectMark(c.kinds[kind], noun)}**';
+  }
+
+  /// "a **hat**", "**glasses**": what somebody wears.
+  String worn(String trait) {
+    final noun = name(NameKind.trait, trait);
+    return noun.endsWith('s') ? '**$noun**' : a(noun);
+  }
+
+  // ---- who a statement counts, in each story -------------------------
+  //
+  // Owner, 2026-12-01: the detective's people are a person, a man and a
+  // woman; the cats are a cat, a male and a female; the Christmas cast
+  // are a friend, a boy and a girl (an elf, a snowman, a penguin and a
+  // reindeer are no men and women, and "male" of them reads like a label
+  // in a zoo). Until then English said "person", "man" and "woman" in
+  // every story.
+
+  /// "person", "cat" or "friend": one of those who make statements.
+  String one(CaseDef c, Mode mode) =>
+      c.lost != null ? 'friend' : (mode == Mode.cat ? 'cat' : 'person');
+
+  /// "people", "cats" or "friends".
+  String ones(CaseDef c, Mode mode) =>
+      c.lost != null ? 'friends' : (mode == Mode.cat ? 'cats' : 'people');
+
+  /// "man" / "men", "male" / "males", "boy" / "boys".
+  String man(CaseDef c, Mode mode, {bool plural = false}) => c.lost != null
+      ? (plural ? 'boys' : 'boy')
+      : mode == Mode.cat
+      ? (plural ? 'males' : 'male')
+      : (plural ? 'men' : 'man');
+
+  /// "woman" / "women", "female" / "females", "girl" / "girls".
+  String woman(CaseDef c, Mode mode, {bool plural = false}) => c.lost != null
+      ? (plural ? 'girls' : 'girl')
+      : mode == Mode.cat
+      ? (plural ? 'females' : 'female')
+      : (plural ? 'women' : 'woman');
+
+  /// True when those a statement counts cannot be called by their noun:
+  /// with the cats, when the silent piece is somebody ([Find.named]: the
+  /// mouse, the kitten). The rules count it like anyone else, and a mouse
+  /// is no cat, so "exactly 3 cats were in the Hall" would say less than
+  /// the rule checks. Such a sentence is said without the noun: "Exactly
+  /// 3 were in the Hall." (A thing in the silent place is named by its own
+  /// clause instead: "Counting the fish, ...".)
+  bool nounless(CaseDef c, Mode mode, Find find) =>
+      c.lost == null && mode == Mode.cat && find.named;
+
+  /// "**Ben**", or "the **wallet**" for a silent piece that is a thing.
+  /// [first] at the start of a sentence: "The **wallet**".
+  String piece(CaseDef c, int p, Mode mode, {bool first = false}) {
+    final find = findOf(c, mode);
+    if (p != c.victim || find.named) return '**${personName(c.people[p])}**';
+    return '${first ? 'The' : 'the'} **${findName(find)}**';
+  }
+}
+
+mixin EnStatements on WordingBase, EnCommon {
+  /// A verb phrase for [t]: "was in the **Kitchen**". [his] is "his",
+  /// "her", "their" or "its"; [plural] switches "was" to "were"; [neg]
+  /// denies it.
+  String phrase(
+    CaseDef c,
+    CellTest t,
+    String his, {
+    bool neg = false,
+    bool plural = false,
+  }) {
+    final was = plural ? 'were' : 'was';
+    final be = neg ? '$was **not**' : was;
+    // With two grids a row or column number means the speaker's own grid.
+    final ofGrid = c.grids.length > 1 ? ' of $his grid' : '';
+    switch (t) {
+      case Not(:final CellTest inner):
+        return phrase(c, inner, his, neg: !neg, plural: plural);
+      case InArea(:final Set<int> areas):
+        // "in the Kitchen", "in the Kitchen or the Hall".
+        return '$be ${term('in', 'in')} ${joined(<String>[for (final int a in areas) 'the **${areaName(c, a)}**'], 'or')}';
+      case OnKind(:final int kind):
+        return '$be ${term('on', 'on')} ${aObject(c, kind)}';
+      case BesideKind(:final int kind, :final int? exactly):
+        if (exactly == null) {
+          return '$be ${term('beside', 'beside')} '
+              '${aObject(c, kind, denied: neg)}';
+        }
+        // "had a table on exactly 2 sides".
+        final sides = term('sides', exactly == 1 ? 'side' : 'sides');
+        return neg
+            ? 'did **not** have ${aObject(c, kind, denied: true)} on exactly '
+                  '**$exactly** $sides'
+            : 'had ${aObject(c, kind)} on exactly **$exactly** $sides';
+      case FrontOf(:final bool door):
+        return '$be ${term('front', 'in front of')} '
+            '${a(name(NameKind.opening, door ? 'door' : 'window'))}';
+      case InRow(:final row):
+        return '$be in **${term('rowcol', 'row ${row + 1}')}**$ofGrid';
+      case InCol(:final col):
+        return '$be in **${term('rowcol', 'column ${col + 1}')}**'
+            '$ofGrid';
+      case InGrid(:final grid):
+        return '$be on the **${gridName(c, grid)}** ${term('grid', 'grid')}';
+      case OnBorder():
+        return '$be on the **${term('edge', 'edge')}** of the grid';
+      case GridCorner():
+        return '$be in a **${term('corner', 'corner')}** of the grid';
+      case AreaCorner():
+        return '$be in a **${term('areacorner', 'corner')}** of $his area';
+      case Sees(:final int kind):
+        return 'could ${neg ? '**not** ' : ''}**${term('see', 'see')}** '
+            '${aObject(c, kind, denied: neg)}';
+      case LineHas(kind: final int k, :final bool row):
+        // "had a table in his row"; denied: "had no table in his row".
+        final line = term('line', row ? 'row' : 'column');
+        return neg
+            ? 'had **no** ${objectName(c, k)} in $his **$line**'
+            : 'had ${aObject(c, k)} in $his **$line**';
+    }
+  }
+
+  /// "man", "men", "person with a **hat**": who a statement counts, in
+  /// the story of [mode] ("male", "cat with a **hat**"; "boy", "friend
+  /// with a **scarf**").
+  String who(Selector s, int count, CaseDef c, Mode mode) {
+    final single = count == 1;
+    if (s.gender == Gender.male) return man(c, mode, plural: !single);
+    if (s.gender == Gender.female) return woman(c, mode, plural: !single);
+    final base = single ? one(c, mode) : ones(c, mode);
+    if (s.trait == null) return base;
+    return '$base ${s.negate ? 'without' : 'with'} ${worn(s.trait!)}';
+  }
+
+  /// "Every **man**", "**Everyone**", "Everyone **with** a **hat**": the
+  /// start of a statement about a group ("Every **male**", "Every
+  /// **boy**").
+  String everyone(Selector s, CaseDef c, Mode mode) {
+    if (s.gender == Gender.male) {
+      return 'Every **${term('general', man(c, mode))}**';
+    }
+    if (s.gender == Gender.female) {
+      return 'Every **${term('general', woman(c, mode))}**';
+    }
+    if (s.trait == null) return '**${term('general', 'Everyone')}**';
+    return 'Everyone **${term('general', s.negate ? 'without' : 'with')}** '
+        '${worn(s.trait!)}';
+  }
+
+  /// The sentence shown to the player for [clue], in the story of [mode].
+  ///
+  /// When the silent piece is a thing (a wallet, a star) and not somebody,
+  /// every statement that counts it says so: "alone", "the only person" and
+  /// "exactly two people" would otherwise leave the thing out, while
+  /// `Clue.holds` counts it.
+  @override
+  String clue(CaseDef c, Clue clue, Mode mode, [Find? about]) =>
+      finish(sentence(c, clue, mode, about));
+
+  /// [clue] as a sentence, every term marked wherever it is said;
+  /// [finish] keeps the first mark of each.
+  String sentence(CaseDef c, Clue clue, Mode mode, Find? about) {
+    final find = about ?? findOf(c, mode);
+    // "the wallet", or null when the silent piece is somebody.
+    final thing = find.named ? null : 'the ${findName(find)}';
+    String named(int p) => thing != null && p == c.victim
+        ? 'the **${findName(find)}**'
+        : '**${personName(c.people[p])}**';
+    final s = clue.subject;
+    final male = s != null && c.people[s].gender == Gender.male;
+    final he = male ? 'He' : 'She';
+    final his = male ? 'his' : 'her';
+    final him = male ? 'him' : 'her';
+    String steps(int n, String unit) => '$n $unit${n == 1 ? '' : 's'}';
+    switch (clue) {
+      case Is(:final CellTest test):
+        return '$he ${phrase(c, test, his)}.';
+      case Rel(
+        :final int other,
+        :final RelKind kind,
+        :final int? a,
+        :final int? b,
+      ):
+        final o = named(other);
+        switch (kind) {
+          case RelKind.direction:
+            // One word for each way; "above and to the right" is a term
+            // of its own ("both").
+            final both = a != 0 && b != 0;
+            final v =
+                '**${term(both ? 'both' : 'above', a == -1 ? 'above' : 'below')}**';
+            final h = both
+                ? '**${b == -1 ? 'left' : 'right'}**'
+                : '**${term('left', b == -1 ? 'left' : 'right')}**';
+            if (b == 0) return '$he was in a row $v $o.';
+            if (a == 0) return '$he was in a column to the $h of $o.';
+            return '$he was $v and to the $h of $o.';
+          case RelKind.offset:
+            final rows = a == null
+                ? ''
+                : '**${term('exactly', '${steps(a.abs(), 'row')} ${a < 0 ? 'above' : 'below'}')}**';
+            final cols = b == null
+                ? ''
+                : '**${term('exactly', '${steps(b.abs(), 'column')} to the ${b < 0 ? 'left' : 'right'}')}** of';
+            if (b == null) return '$he was exactly $rows $o.';
+            if (a == null) return '$he was exactly $cols $o.';
+            return '$he was exactly $rows and $cols $o.';
+          case RelKind.diagonal:
+            return '$he was on the same **${term('diagonal', 'diagonal')}** '
+                'as $o.';
+          case RelKind.sameArea:
+            return '$he was in the **${term('samearea', 'same area')}** '
+                'as $o.';
+          case RelKind.notSameArea:
+            return '$he was **not** in the ${term('samearea', 'same area')} '
+                'as $o.';
+          case RelKind.sameGrid:
+            return '$he was on the **${term('grid', 'same grid')}** as $o.';
+          case RelKind.samePosition:
+            return '$he was in the '
+                '**${term('position', 'same position')}** as $o, on another '
+                'grid.';
+          case RelKind.distance:
+            return '$he was exactly '
+                '**${term('steps', steps(a!, 'step'))}** from $o '
+                '(rows plus columns).';
+        }
+      case Alone():
+        final alone = '**${term('alone', 'alone')}**';
+        return thing == null
+            ? '$he was $alone in $his area.'
+            : '$he was $alone in $his area; $thing was not there.';
+      case AloneWith(:final List<int> others):
+        final gone = thing == null || others.contains(c.victim)
+            ? '.'
+            : '; $thing was not there.';
+        return '$he was **${term('alonewith', 'alone with')}** '
+            '${joined(others.map(named).toList(), 'and')} in $his area$gone';
+      case Others(who: final Selector sel, :final int count):
+        // Only "other people" counts the thing: it is no man and no woman.
+        if (thing != null && sel.gender == null && sel.trait == null) {
+          return count == 0
+              ? '$he had **${term('others', 'nobody')}** else in $his area; '
+                    '$thing was not there.'
+              : 'Counting $thing, $he had exactly **$count** '
+                    '${term('others', count == 1 ? 'other' : 'others')} '
+                    'in $his area.';
+        }
+        // With the cats and a mouse in the silent place, "others" and
+        // "nobody else" without "cats": the mouse is counted too.
+        if (nounless(c, mode, find) && sel.gender == null) {
+          final worn = sel.trait == null
+              ? ''
+              : ' ${sel.negate ? 'without' : 'with'} '
+                    '${this.worn(sel.trait!)}';
+          return count == 0
+              ? '$he had **${term('others', 'nobody')}** else$worn in $his '
+                    'area.'
+              : '$he had exactly **$count** '
+                    '${term('others', count == 1 ? 'other' : 'others')}$worn '
+                    'in $his area.';
+        }
+        final other = term('others', 'other');
+        return count == 0
+            ? '$he had **no** $other ${who(sel, 1, c, mode)} in $his area.'
+            : '$he had exactly **$count** $other '
+                  '${who(sel, count, c, mode)} in $his area.';
+      case OnlyOne(:final CellTest test):
+        final only =
+            '$he was the **${term('only', 'only')}** '
+            '${nounless(c, mode, find) ? 'one' : one(c, mode)} who '
+            '${phrase(c, test, 'their')}';
+        return thing == null
+            ? '$only.'
+            : '$only; $thing ${phrase(c, test, 'its', neg: true)}.';
+      case AllOthers(:final CellTest test):
+        return '**${term('except', 'Everyone except')}** $him'
+            '${thing == null ? '' : ', and $thing too,'} '
+            '${phrase(c, test, 'their')}.';
+      case Count(:final CellTest test, :final int count):
+        final they = thing != null
+            ? 'Counting $thing, ${term('general', 'exactly')} **$count**'
+            : nounless(c, mode, find)
+            ? '${term('general', 'Exactly')} **$count**'
+            : '${term('general', 'Exactly')} **$count** '
+                  '${count == 1 ? one(c, mode) : ones(c, mode)}';
+        return '$they ${phrase(c, test, 'their', plural: count != 1)}.';
+      case More(:final int more, :final int fewer):
+        return thing == null
+            ? '**${term('general', 'More')}**'
+                  '${nounless(c, mode, find) ? '' : ' ${ones(c, mode)}'} '
+                  'were in the **${areaName(c, more)}** '
+                  'than in the **${areaName(c, fewer)}**.'
+            : 'Counting $thing, **${term('general', 'more')}** were in the '
+                  '**${areaName(c, more)}** than in the '
+                  '**${areaName(c, fewer)}**.';
+      case Group(who: final Selector sel, :final CellTest test):
+        return '${everyone(sel, c, mode)} ${phrase(c, test, 'their')}.';
+      case Negated(:final Clue inner):
+        return 'This is **false**: ${sentence(c, inner, mode, about)}';
+    }
+  }
+
+  @override
+  String ruleLine(String rule) => 'Rule: $rule';
+
+  @override
+  List<String> rules(CaseDef c, Mode mode) {
+    final out = <String>[];
+    if (c.isFull) {
+      for (var g = 0; g < c.grids.length; g++) {
+        final grid = c.grids[g];
+        final where = c.grids.length > 1 ? ' in the ${gridName(c, g)}' : '';
+        if (grid.rows > grid.cols) {
+          out.add('**${grid.rows - grid.cols}** rows$where stay empty.');
+        } else if (grid.cols > grid.rows) {
+          out.add('**${grid.cols - grid.rows}** columns$where stay empty.');
+        }
+      }
+    }
+    if (c.noTouch) {
+      // The rule binds the silent piece too, and a mouse is no cat and a
+      // star no friend: with them it names nobody.
+      final who = mode == Mode.detective && c.lost == null ? ' people' : '';
+      out.add(
+        'No two$who were next to each other, **not even '
+        'diagonally**.',
+      );
+    }
+    if (c.liar) out.add('Exactly **one** statement is **false**.');
+    return out;
+  }
+}

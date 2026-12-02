@@ -1,0 +1,47 @@
+Create ONE pixel-art sheet of seven LARGE OBJECTS, each two cells long, lying left-right, for the game described below.
+
+ABOUT THE GAME
+
+These sprites are for "Detective Sudoku", a cosy murder-mystery logic puzzle for phones. The screen shows a small map seen from above: a grid of square cells divided into named areas (Kitchen, Garden, Pond...) by thick walls. Objects stand on some cells. The player reads short clues ("She was beside a table", "He was on a chair") and places one suspect token per row and column until only one square is left for the victim; whoever shared the victim's area is the murderer. The mood is a board game on a rainy afternoon: warm, tidy, friendly. Nothing is shown of the crime itself.
+
+In the game one cell is drawn 30-56 pixels wide, so everything must read instantly at that size, and the player must be able to tell at a glance WHICH object is on a cell, because the clues name objects.
+
+ART STYLE
+
+- Crisp, low-resolution retro RPG pixel art, like a classic 16-bit game.
+- Crisp square pixels, a dark 1-2 pixel outline, a limited warm palette, subtle pixel shading only.
+- No anti-aliasing, no blur, no gradients, no painterly rendering, no smooth vector edges, no 3D, no photorealism.
+- Hand-made look: simple shapes, a few well-chosen details, the same outline weight and the same light direction (from the top left) on every drawing.
+- Cosy and family-friendly: no blood, no weapons, no bodies, nothing frightening.
+
+WHAT THESE ARE FOR
+
+Each of these covers TWO neighbouring map cells, and a suspect token can be placed on either half ("He was on a bed"). The two halves are cut apart and drawn on two cells, so the object must be spread evenly over both: no half may be nearly empty, and the middle of each half must be simple and flat enough to carry a token. Like the small objects a person can be on, they are LIGHT, WARM and rounded.
+
+IMPORTANT - STRICTLY FROM DIRECTLY ABOVE: the game turns these drawings by a quarter turn when an object lies top-to-bottom on the map. So draw each one as a flat plan view, looking STRAIGHT DOWN: no front face, no side face, no legs or wheels seen from the side, no cast shadow, and shading that does not say where the light comes from. A drawing must look right when the image is rotated 90 degrees.
+
+WHAT TO DRAW
+
+Row 1, columns 1-2: a single BED with a wooden frame, a cream pillow and a blue blanket, lying LEFT TO RIGHT (its head or front on the left).
+Row 1, columns 3-4: a small rounded red CAR seen from above, lying LEFT TO RIGHT (its head or front on the left).
+Row 2, columns 1-2: a wooden ROWING BOAT with two oars laid inside, lying LEFT TO RIGHT (its head or front on the left).
+Row 2, columns 3-4: a green farm TRACTOR with big rear wheels, seen from above, lying LEFT TO RIGHT (its head or front on the left).
+Row 3, columns 1-2: an orange LIFEBOAT with a cream rim, lying LEFT TO RIGHT (its head or front on the left).
+Row 3, columns 3-4: a slim yellow CANOE with one paddle inside, lying LEFT TO RIGHT (its head or front on the left).
+Row 4, columns 1-2: a plump teal two-seat SOFA with two cushions, lying LEFT TO RIGHT (its head or front on the left).
+Row 4, columns 3-4: leave EMPTY (plain white).
+
+SHEET LAYOUT
+
+- ONE image divided into EXACTLY 4 columns x 4 rows of equal SQUARE cells, each cell 192 x 192 pixels, so the whole image is 768 x 768.
+- Each object is TWO CELLS WIDE: it fills a cell and the cell directly to its RIGHT. Columns 1-2 hold one object per row, columns 3-4 hold another.
+- Draw THIN 1-PIXEL SOLID BLACK LINES (#000000) between the ROWS, around the outside, and between column 2 and column 3. Draw NO line between columns 1 and 2 or between columns 3 and 4: an object crosses that boundary.
+- The background is plain solid WHITE (#FFFFFF); it is cut away afterwards. Draw NO floor and NO shadow. NO PURE WHITE inside a drawing (use cream or pale grey), and a dark 1-2 pixel outline all the way round.
+- Each object is centred in its two-cell slot with a white margin of about 8% on every side.
+- No text, labels or numbers.
+
+FINAL CHECK
+
+- Eight two-cell slots, seven filled, each object lying left-right across exactly two cells.
+- Each half of each object still reads as part of that object when seen alone.
+- Every object is a plan view from straight above and still looks right turned on its side.

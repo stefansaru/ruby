@@ -1,0 +1,43 @@
+Create ONE pixel-art sheet of nine MORE OBJECTS FOR NEW PLACES for the game described below.
+
+ABOUT THE GAME
+
+These sprites are for "Detective Sudoku", a cosy murder-mystery logic puzzle for phones. The screen shows a small map seen from above: a grid of square cells divided into named areas (Kitchen, Garden, Pond...) by thick walls. Objects stand on some cells. The player reads short clues ("She was beside a table", "He was on a chair") and places one suspect token per row and column until only one square is left for the victim; whoever shared the victim's area is the murderer. The mood is a board game on a rainy afternoon: warm, tidy, friendly. Nothing is shown of the crime itself.
+
+In the game one cell is drawn 30-56 pixels wide, so everything must read instantly at that size, and the player must be able to tell at a glance WHICH object is on a cell, because the clues name objects.
+
+ART STYLE
+
+- Crisp, low-resolution retro RPG pixel art, like a classic 16-bit game.
+- Crisp square pixels, a dark 1-2 pixel outline, a limited warm palette, subtle pixel shading only.
+- No anti-aliasing, no blur, no gradients, no painterly rendering, no smooth vector edges, no 3D, no photorealism.
+- Hand-made look: simple shapes, a few well-chosen details, the same outline weight and the same light direction (from the top left) on every drawing.
+- Cosy and family-friendly: no blood, no weapons, no bodies, nothing frightening.
+
+WHAT THESE ARE FOR
+
+THIS SHEET ADDS OBJECTS FOR NEW PLACES of the same game: an IT office, a police station, an e-sports arena, an apartment building, a Paris street corner, a flower market, a music festival, a desert oasis, a jungle, a Cairo bazaar, an Indian street and London. Same pixel-art style, same outline and same light as the sheets already made; attach those as style references. Nothing on this sheet shows a brand, a logo, a flag or any writing.
+
+Each of these fills ONE map cell and NOBODY can be on it: it blocks the square (a suspect can only be beside it). So each must read as tall, solid and in the way, filling its cell with a strong DARK silhouette. This is how the player tells them apart from chairs and rugs, which a token can be placed on.
+
+WHAT TO DRAW - 9 CELLS, LEFT TO RIGHT, ROW BY ROW
+
+Row 1: 1. a tall black stage LOUDSPEAKER stack, two round cones in each box; 2. a DRUM KIT: a red bass drum, two toms, a snare and two golden cymbals; 3. a tall green CACTUS with two arms and a small pink flower.
+Row 2: 4. a round stone WELL with a little wooden roof, a rope and a bucket; 5. a sandy-brown CAMEL lying down with a red patterned saddle blanket; 6. a broken sand-coloured stone PILLAR with carved bands, ivy on one side.
+Row 3: 7. a tailor's MANNEQUIN on a wooden stand, wearing a bright orange cloth; 8. a red TELEPHONE BOX with glass panes and a domed top, no writing on it; 9. a red round pillar POSTBOX with a dark cap and a slot, no writing on it.
+
+SHEET LAYOUT - ONE IMAGE, 3 COLUMNS x 3 ROWS
+
+- ONE image divided into EXACTLY 3 columns x 3 rows = 9 equal SQUARE cells, each cell 192 x 192 pixels, so the whole image is 576 x 576.
+- Draw the cell borders as THIN 1-PIXEL SOLID BLACK LINES (#000000) between all cells and around the outside edge, so every cell is a closed box.
+- The background inside every cell is plain solid WHITE (#FFFFFF). It is cut away afterwards, so draw NO floor, NO grass, NO shadow and NO scenery behind anything.
+- NO PURE WHITE INSIDE A DRAWING: white is cut away by colour. Use cream, pale grey or pale blue instead, and give every drawing a dark 1-2 pixel outline all the way round.
+- No text, labels, numbers or arrows anywhere on the image.
+- Each drawing is centred in its cell and fills about 80% of it, with a clear white margin of at least 10% on every side. NOTHING touches a grid line.
+- All drawings share one scale and one viewpoint: seen from above and slightly in front, as in a classic top-down RPG.
+
+FINAL CHECK
+
+- 3 x 3 square cells, thin black grid, white background.
+- Every object is recognisable on its own at 40 pixels and cannot be mistaken for another object on this sheet.
+- No pure white inside anything; dark outlines everywhere.

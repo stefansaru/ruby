@@ -45,6 +45,66 @@ enum Family {
   const Family(this.since, this.weight);
   final Tier since;
   final int weight;
+
+  /// Whether the family places one person by another person's row,
+  /// column, diagonal or distance. A case may say few of these (GEN-025).
+  bool get relative =>
+      this == direction ||
+      this == offset ||
+      this == diagonal ||
+      this == distance;
+
+  /// What the variety rule counts: the relative families are one kind of
+  /// statement, every other family is its own.
+  Family get sort => relative ? direction : this;
+}
+
+/// Whether [x] places its speaker by another person's row, column,
+/// diagonal or distance: what [Family.relative] says, read off the clue.
+bool isRelative(Clue x) =>
+    x is Rel &&
+    (x.kind == RelKind.direction ||
+        x.kind == RelKind.offset ||
+        x.kind == RelKind.diagonal ||
+        x.kind == RelKind.distance);
+
+/// How many of [statements] statements may be relative (GEN-025): a third,
+/// rounded up. (Owner, 2026-11-29: a case told in "3 rows above Cora"
+/// alone is hard to follow.)
+int relativeCap(int statements) => (statements + 2) ~/ 3;
+
+/// Whether [clue] says of someone who stands on an object that they were
+/// beside, could see, or had in their row or column an object of that same
+/// kind, in the placement [pos] (GEN-049). Such a statement can only be
+/// true through a second object of that kind (the one someone is on does
+/// not count, GEN-047), and two of a kind on touching squares read as one
+/// thing, so the player takes it for false. "On exactly two sides with" is
+/// a "beside"; a statement that something is NOT so is not caught.
+bool besideOwnKind(CaseDef c, List<int> pos, Clue clue) {
+  bool about(int p, CellTest test) {
+    final kind = switch (test) {
+      BesideKind(:final int kind) => kind,
+      Sees(:final int kind) => kind,
+      LineHas(:final int kind) => kind,
+      _ => -1,
+    };
+    return kind >= 0 && c.cells[pos[p]].kind == kind;
+  }
+
+  return switch (clue) {
+    Is(:final int subject, :final CellTest test) => about(subject, test),
+    OnlyOne(:final int subject, :final CellTest test) => about(subject, test),
+    AllOthers(:final int subject, :final CellTest test) => <int>[
+      for (var p = 0; p < pos.length; p++)
+        if (p != subject) p,
+    ].any((int p) => about(p, test)),
+    Group(:final Selector who, :final CellTest test) => <int>[
+      for (var p = 0; p < pos.length; p++)
+        if (who.matches(c.people[p])) p,
+    ].any((int p) => about(p, test)),
+    Negated(:final Clue inner) => besideOwnKind(c, pos, inner),
+    _ => false,
+  };
 }
 
 class Candidate {
@@ -57,7 +117,10 @@ class Candidate {
 List<Candidate> listCandidates(CaseDef c, List<int> pos, Tier tier) {
   final out = <Candidate>[];
   void add(Family f, Clue clue) {
-    if (f.since.index <= tier.index && clue.holds(c, pos)) {
+    // Never "beside a hay bale" from someone on a hay bale (GEN-049).
+    if (f.since.index <= tier.index &&
+        clue.holds(c, pos) &&
+        !besideOwnKind(c, pos, clue)) {
       out.add(Candidate(clue, f));
     }
   }
@@ -69,6 +132,10 @@ List<Candidate> listCandidates(CaseDef c, List<int> pos, Tier tier) {
   final hasDoor = c.openings.any((Opening o) => o.isDoor);
   final hasWindow = c.openings.any((Opening o) => !o.isDoor);
   final traits = <String>{for (final Person p in c.people) ...p.traits};
+  // The same in every mode since the evening of 2026-12-01 (owner: "Own
+  // pack, same mechanics"): men and women by each one's "he" or "she",
+  // and the looks somebody of the case has. What is lost at Christmas is
+  // counted by none of them but "anyone" (Selector.matches).
   final selectors = <Selector>[
     const Selector.any(),
     const Selector.gender(Gender.male),
@@ -198,7 +265,10 @@ Candidate? _drawLie(CaseDef c, List<int> pos, int liar, Random rnd) {
     for (var k = 0; k < c.kinds.length; k++) ...<Candidate>[
       if (c.kinds[k].canOccupy && cell.kind != k)
         Candidate(Is(liar, OnKind(k)), Family.on),
-      if (!BesideKind(k).test(c, cell.index))
+      // Never "beside a sofa" from someone who is on a sofa: it would be
+      // false only because the object one is on is not beside one
+      // (GEN-047), which is no fair lie to find.
+      if (cell.kind != k && !BesideKind(k).test(c, cell.index))
         Candidate(Is(liar, BesideKind(k)), Family.beside),
     ],
   ];
@@ -225,6 +295,14 @@ List<Candidate>? chooseClues(CaseDef scene, GenConfig cfg, Random rnd) {
       return chosen.where((Candidate y) => y.clue.subject == null).length < 2;
     }
     if (speaks(s) >= perPerson) return false;
+    // Few statements place one person by another (GEN-025). Every suspect
+    // speaks, so a third of the suspects is within a third of the case
+    // however many statements are dropped later.
+    if (x.family.relative &&
+        chosen.where((Candidate y) => y.family.relative).length >=
+            relativeCap(n - 1)) {
+      return false;
+    }
     // A row and a column together would simply name the square.
     return x.family != Family.rowCol ||
         !chosen.any(
@@ -235,6 +313,13 @@ List<Candidate>? chooseClues(CaseDef scene, GenConfig cfg, Random rnd) {
   void take(Candidate x) {
     chosen.add(x);
     used.add(clueNotation(c, x.clue));
+  }
+
+  // A kind of statement the case already has is drawn less often, so the
+  // statements come out mixed (GEN-025).
+  int weightOf(Candidate x) {
+    final uses = chosen.where((Candidate y) => y.family.sort == x.family.sort);
+    return x.family.weight * 6 ~/ (1 + uses.length);
   }
 
   Candidate? draw(List<Candidate> from, int Function(Candidate) weight) {
@@ -262,7 +347,7 @@ List<Candidate>? chooseClues(CaseDef scene, GenConfig cfg, Random rnd) {
     if (p == c.victim || speaks(p) > 0) continue;
     final x = draw(
       pool.where((Candidate x) => x.clue.subject == p && allowed(x)).toList(),
-      (Candidate x) => x.family.weight,
+      weightOf,
     );
     if (x == null) return null;
     take(x);
@@ -296,7 +381,7 @@ List<Candidate>? chooseClues(CaseDef scene, GenConfig cfg, Random rnd) {
     };
     final x = draw(open, (Candidate x) {
       final k = kills[x]!;
-      return k * k * x.family.weight;
+      return k * k * weightOf(x);
     });
     if (x == null) return null;
     take(x);
@@ -352,7 +437,9 @@ List<Clue> chooseExtras(CaseDef c, GenConfig cfg, Random rnd) {
               x.family != Family.notTest &&
               !used.contains(clueNotation(c, x.clue)) &&
               // A row and a column together would name the square.
-              !(namesLine(x.clue) && mine.any(namesLine)))
+              !(namesLine(x.clue) && mine.any(namesLine)) &&
+              // One statement by another person's place is enough (GEN-025).
+              !(x.family.relative && mine.any(isRelative)))
             x,
       ];
       if (open.isEmpty) break;

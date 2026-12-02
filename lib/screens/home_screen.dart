@@ -2,15 +2,16 @@ import 'package:flutter/material.dart';
 
 import '../data/cases.dart';
 import '../engine/case_text.dart';
+import '../engine/lesson.dart';
 import '../engine/tier.dart';
 import '../engine/wording.dart';
+import '../lessons/telling.dart';
 import '../services/progress.dart';
 import '../services/random_case.dart';
-import '../widgets/clue_text.dart';
+import '../services/sounds.dart';
+import '../widgets/ui_art.dart';
+import 'app_menu.dart';
 import 'case_screen.dart';
-
-String _capital(String s) =>
-    s.isEmpty ? s : s[0].toUpperCase() + s.substring(1);
 
 /// The packs, easiest first, and the cases inside each.
 class HomeScreen extends StatefulWidget {
@@ -27,168 +28,276 @@ class _HomeScreenState extends State<HomeScreen> {
       if (casePacks.containsKey(tier.name)) tier,
   ];
 
-  /// The tier a random case is being made for. Kept here and not in the
-  /// button, which is a list row and is thrown away when scrolled off.
+  /// The levels of the Christmas pack, easiest first.
+  final List<Tier> christmasTiers = <Tier>[
+    for (final tier in Tier.values)
+      if (christmasPacks[tier.name]?.isNotEmpty ?? false) tier,
+  ];
+
+  /// The tier a random case is being made for.
   Tier? making;
 
-  Future<void> _makeRandom(Tier tier) async {
+  Future<void> _makeRandom(Tier tier, {required bool christmas}) async {
     if (making != null) return;
+    Sounds.play(Sfx.randomStart);
     setState(() => making = tier);
     String? text;
+    var given = false;
     try {
-      text = await RandomCases.inBackground(tier);
+      text = christmas
+          ? await RandomCases.christmasInBackground(tier)
+          : await RandomCases.inBackground(tier);
     } on Object catch (e) {
       debugPrint('no random case: $e');
+      given = e is StateError && e.message == RandomCases.givenUp;
     }
     if (!mounted) return;
     setState(() => making = null);
+    // Given up by the player: nothing to say.
+    if (given) return;
+    Sounds.play(text == null ? Sfx.errorBlocked : Sfx.randomReady);
     if (text == null) {
       ScaffoldMessenger.of(context)
-          .showSnackBar(const SnackBar(content: Text(noticeNoRandomCase)));
+          .showSnackBar(SnackBar(content: Text(noticeNoRandomCase)));
       return;
     }
     final made = text;
     await Navigator.of(context).push(
       MaterialPageRoute<void>(
-        builder: (_) => CaseScreen(pack: <String>[made], index: 0),
-      ),
-    );
-  }
-
-  void _howToPlay() {
-    final steps = howToPlay(Progress.mode.value);
-    showDialog<void>(
-      context: context,
-      builder: (context) => AlertDialog(
-        title: const Text('How to play'),
-        content: SingleChildScrollView(
-          child: Column(
-            mainAxisSize: MainAxisSize.min,
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: <Widget>[
-              for (var i = 0; i < steps.length; i++)
-                Padding(
-                  padding: const EdgeInsets.only(bottom: 10),
-                  child: ClueText('${i + 1}.  ${steps[i]}'),
-                ),
-            ],
-          ),
+        builder: (_) => CaseScreen(
+          pack: <String>[made],
+          index: 0,
+          random: (tier: tier, christmas: christmas),
         ),
-        actions: <Widget>[
-          TextButton(
-            onPressed: () => Navigator.of(context).pop(),
-            child: const Text('Close'),
-          ),
-        ],
       ),
     );
   }
 
   @override
-  Widget build(BuildContext context) => DefaultTabController(
-    length: tiers.length,
-    child: Scaffold(
-      appBar: AppBar(
-        title: const Text('Detective Sudoku'),
-        actions: <Widget>[
-          ValueListenableBuilder<Mode>(
-            valueListenable: Progress.mode,
-            builder: (context, mode, _) => PopupMenuButton<String>(
-              tooltip: 'Menu',
-              onSelected: (choice) {
-                if (choice == 'how') {
-                  _howToPlay();
-                } else {
-                  Progress.setMode(
-                    choice == Mode.cat.name ? Mode.cat : Mode.detective,
-                  );
-                }
-              },
-              itemBuilder: (context) => <PopupMenuEntry<String>>[
-                CheckedPopupMenuItem<String>(
-                  value: Mode.detective.name,
-                  checked: mode == Mode.detective,
-                  child: const Text('Detective mode'),
-                ),
-                CheckedPopupMenuItem<String>(
-                  value: Mode.cat.name,
-                  checked: mode == Mode.cat,
-                  child: const Text('Cat mode'),
-                ),
-                const PopupMenuDivider(),
-                const PopupMenuItem<String>(
-                  value: 'how',
-                  child: Text('How to play'),
-                ),
-              ],
-            ),
+  Widget build(BuildContext context) => ListenableBuilder(
+    // Everything on this screen is said again when the language changes.
+    listenable: Listenable.merge(<Listenable>[
+      Progress.mode,
+      Progress.language,
+    ]),
+    // Christmas mode has a pack of its own, with fewer levels: the tabs
+    // are built anew when the mode changes between it and the others.
+    builder: (context, _) => Progress.mode.value == Mode.christmas
+        ? _tabs(
+            key: const ValueKey<String>('christmas-tabs'),
+            title: christmasTitleBar,
+            tiers: christmasTiers,
+            packs: christmasPacks,
+            christmas: true,
+          )
+        : _tabs(
+            key: const ValueKey<String>('tier-tabs'),
+            title: words.appTitle,
+            tiers: tiers,
+            packs: casePacks,
+            christmas: false,
           ),
-        ],
-        bottom: TabBar(
-          isScrollable: true,
-          tabs: <Widget>[
-            for (final tier in tiers) Tab(text: _capital(tier.name)),
+  );
+
+  Widget _tabs({
+    required Key key,
+    required String title,
+    required List<Tier> tiers,
+    required Map<String, List<String>> packs,
+    required bool christmas,
+  }) => DefaultTabController(
+    key: key,
+    length: tiers.length + 1,
+    // The lessons come first. Someone who has done them all starts on
+    // the easiest cases instead.
+    initialIndex: _lessonsDone(christmas) ? 1 : 0,
+    // On paper, under the wooden bar and its tabs (APP-UX-012).
+    child: PaperBackground(
+      child: Scaffold(
+        backgroundColor: Colors.transparent,
+        appBar: PixelAppBar(
+          title: Text(title),
+          actions: const <Widget>[AppMenu()],
+          bottom: PixelTabBar(
+            labels: <String>[
+              lessonsLabel,
+              for (final tier in tiers) tierLabel(tier),
+            ],
+          ),
+        ),
+        body: TabBarView(
+          children: <Widget>[
+            _LessonList(
+              lessons: lessonsFor(
+                christmas ? Mode.christmas : Progress.mode.value,
+              ),
+              mode: christmas ? Mode.christmas : Progress.mode.value,
+            ),
+            for (final tier in tiers) _PackList(pack: packs[tier.name]!),
           ],
         ),
-      ),
-      body: TabBarView(
-        children: <Widget>[
-          for (final tier in tiers)
-            _PackList(
-              tier: tier,
-              pack: casePacks[tier.name]!,
-              making: making == tier,
-              onRandom: making == null ? () => _makeRandom(tier) : null,
-            ),
-        ],
+        // Always on screen, under every list (owner, 2026-12-01): it makes a
+        // case of the tab on show; on the Tutorial tab, a very easy one.
+        bottomNavigationBar: Builder(
+          builder: (context) {
+            final tabs = DefaultTabController.of(context);
+            return ListenableBuilder(
+              listenable: tabs,
+              builder: (context, _) => _randomBar(
+                tabs.index == 0 ? Tier.tutorial : tiers[tabs.index - 1],
+                christmas: christmas,
+              ),
+            );
+          },
+        ),
       ),
     ),
   );
+
+  Widget _randomBar(Tier tier, {required bool christmas}) {
+    final busy = making != null;
+    // On the wooden bar, as the bar at the top; without it, as before.
+    final onWood = hasPanel(UiArt.panelBar);
+    return NineSlice(
+      UiArt.panelBar,
+      padding: EdgeInsets.zero,
+      child: SafeArea(
+        child: Padding(
+          padding: EdgeInsets.fromLTRB(16, onWood ? 10 : 8, 16, 10),
+          child: Row(
+            children: <Widget>[
+              Expanded(
+                child: PixelButton(
+                  key: ValueKey<String>('random-${tier.name}'),
+                  tonal: true,
+                  onPressed: busy
+                      ? null
+                      : () => _makeRandom(tier, christmas: christmas),
+                  leading: busy
+                      ? SizedBox(
+                          width: 18,
+                          height: 18,
+                          child: CircularProgressIndicator(
+                            strokeWidth: 2,
+                            color: onWood ? UiArt.cream : null,
+                          ),
+                        )
+                      : null,
+                  icon: UiArt.dice,
+                  fallbackIcon: Icons.casino_outlined,
+                  label: !busy
+                      ? randomLabel
+                      : making == Tier.huge
+                      ? randomMakingLong
+                      : randomMaking,
+                ),
+              ),
+              if (busy)
+                TextButton(
+                  key: const ValueKey<String>('random-cancel'),
+                  style: onWood
+                      ? TextButton.styleFrom(foregroundColor: UiArt.cream)
+                      : null,
+                  onPressed: RandomCases.cancel,
+                  child: Text(randomCancel),
+                ),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
 }
 
-class _PackList extends StatelessWidget {
-  const _PackList({
-    required this.tier,
-    required this.pack,
-    required this.making,
-    required this.onRandom,
-  });
+/// The end of a row of a list: the drawn seal of a solved case, or an
+/// arrow; without the art, the green tick and the chevron of before. 32
+/// pixels: smaller, the seal's tick is lost (docs/Art.md 12.10).
+Widget _rowEnd({required bool solved}) => solved
+    ? UiIcon(
+        UiArt.markSolved,
+        fallback: Icons.check_circle,
+        color: Colors.green,
+        size: 32,
+        semanticLabel: words.solvedMark,
+      )
+    : const UiIcon(UiArt.next, fallback: Icons.chevron_right, size: 20);
 
-  final Tier tier;
-  final List<String> pack;
+/// The number of a row: on paper a disc of the tabs' tan with dark ink,
+/// so it belongs to the wood and paper round it; without the art the
+/// theme's disc of before.
+Widget _rowNumber(int n) {
+  final drawn = hasPanel(UiArt.panelTab);
+  return CircleAvatar(
+    backgroundColor: drawn ? const Color(0xFFD7B98D) : null,
+    foregroundColor: drawn ? UiArt.ink : null,
+    child: Text('$n'),
+  );
+}
 
-  /// A random case of this tier is being made.
-  final bool making;
+bool _lessonsDone(bool christmas) {
+  final solved = Progress.solved.value;
+  return lessonsFor(christmas ? Mode.christmas : Mode.detective)
+      .every((Lesson l) => solved.contains(readHeader(l.text).id));
+}
 
-  /// Null while any random case is being made.
-  final VoidCallback? onRandom;
+/// The Tutorial tab: the lessons of the chosen story, in order.
+class _LessonList extends StatelessWidget {
+  const _LessonList({required this.lessons, required this.mode});
+
+  final List<Lesson> lessons;
+
+  /// The story the list is told in: a lesson's line follows it.
+  final Mode mode;
 
   @override
   Widget build(BuildContext context) => ValueListenableBuilder<Set<String>>(
     valueListenable: Progress.solved,
     builder: (context, solved, _) => ListView.builder(
-      // One more row at the bottom: the random case button.
-      itemCount: pack.length + 1,
+      itemCount: lessons.length,
       itemBuilder: (context, i) {
-        if (i == pack.length) return _randomButton();
+        final c = readHeader(lessons[i].text);
+        return ListTile(
+          key: ValueKey<String>(c.id),
+          leading: _rowNumber(i + 1),
+          title: Text(words.caseTitle(c.id, c.title)),
+          subtitle: Text(
+            lessonText(lessons[i].teaches, lessonCase(lessons[i], mode), mode),
+          ),
+          trailing: _rowEnd(solved: solved.contains(c.id)),
+          onTap: () => Navigator.of(context).push(
+            MaterialPageRoute<void>(
+              builder: (_) => CaseScreen.lesson(lessons: lessons, index: i),
+            ),
+          ),
+        );
+      },
+    ),
+  );
+}
+
+class _PackList extends StatelessWidget {
+  const _PackList({required this.pack});
+
+  final List<String> pack;
+
+  @override
+  Widget build(BuildContext context) => ValueListenableBuilder<Set<String>>(
+    valueListenable: Progress.solved,
+    builder: (context, solved, _) => ListView.builder(
+      itemCount: pack.length,
+      itemBuilder: (context, i) {
         // Only the header is read here; the case is checked when opened.
         final c = readHeader(pack[i]);
         final size = c.sizes
             .map(((int, int) g) => '${g.$1}x${g.$2}')
             .join(' + ');
         return ListTile(
-          leading: CircleAvatar(child: Text('${i + 1}')),
-          title: Text(c.title),
+          leading: _rowNumber(i + 1),
+          title: Text(words.caseTitle(c.id, c.title)),
           subtitle: Text(
-            '${_capital(c.setting)}  ·  $size  ·  ${c.people} people',
+            words.packLine(c.setting, size, c.people, Progress.mode.value),
           ),
-          trailing: solved.contains(c.id)
-              ? const Icon(
-                  Icons.check_circle,
-                  color: Colors.green,
-                  semanticLabel: 'Solved',
-                )
-              : const Icon(Icons.chevron_right),
+          trailing: _rowEnd(solved: solved.contains(c.id)),
           onTap: () => Navigator.of(context).push(
             MaterialPageRoute<void>(
               builder: (_) => CaseScreen(pack: pack, index: i),
@@ -196,22 +305,6 @@ class _PackList extends StatelessWidget {
           ),
         );
       },
-    ),
-  );
-
-  Widget _randomButton() => Padding(
-    padding: const EdgeInsets.fromLTRB(16, 12, 16, 28),
-    child: FilledButton.tonalIcon(
-      key: ValueKey<String>('random-${tier.name}'),
-      onPressed: onRandom,
-      icon: making
-          ? const SizedBox(
-              width: 18,
-              height: 18,
-              child: CircularProgressIndicator(strokeWidth: 2),
-            )
-          : const Icon(Icons.casino_outlined),
-      label: Text(making ? 'Making a case…' : 'Generate a random case'),
     ),
   );
 }

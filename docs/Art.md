@@ -1,12 +1,20 @@
 # Art
 
-What Detective Sudoku needs drawn, in what format, and how a drawing becomes
-an asset. Written 2026-11-24; every rule carries its reason.
+What the game (working title "Detective Sudoku", to be renamed: TODO 49) needs
+drawn, in what format, and how a drawing becomes an asset. Written 2026-11-24;
+every rule carries its reason.
 
-**No art exists yet.** What exists is the needs list, the sheet formats and the
-prompts. `sprites/` holds no sheet, `assets/` holds no image, and the app draws
-placeholder shapes (`lib/widgets/case_grid.dart`); no art exists (2026-11-25).
-The steps that remain are in `TODO.md`.
+**State (2026-12-01, night): everything asked for is drawn and cut.** Eighty-two
+sheets from the owner are in `sprites/` (section 6). `tool/cut_sheets.py` cuts
+all of them into `assets/art/` except the first interface sheet, `ui`, whose
+place the six `ui_*` sheets took (12.10). `output/prompts/all_prompts.txt` says
+"Nothing outstanding", and the `awaited` sets of `test/widgets/art_test.dart`
+are empty. The screens are drawn with the interface art since 2026-12-01
+(APP-UX-012, `lib/widgets/ui_art.dart`); drawings not used yet are TODO 149,
+what is still Material TODO 150. `output/prompts/every_prompt.txt` holds the
+prompt of every image in use. Sound has a doc of its own, `docs/Sound.md`.
+How the art got here, day by day, is in sections 11 and 12 and in
+`docs/History.md`.
 
 The pipeline is pushy's (`pushy/docs/Art.md` sections 6, 8 and 8a), reused
 because it already paid for its lessons: the owner generates sheets from
@@ -34,49 +42,56 @@ tools cut them into assets.
   Reason: "can I put someone here?" is the first question about every square,
   and the answer must not depend on memorising a list.
 - **Wide objects span two squares**, left-right or top-bottom, and a person
-  can be on either half. They are drawn once, lying left-right and seen from
-  straight above, and the game turns them a quarter turn for top-bottom
-  (owner ruling 2026-11-25; before that each orientation was to be drawn).
-  Reason: half the drawing, and one bed that looks the same both ways. The
-  cost is a flatter look than the small objects, which are seen slightly from
-  the front, so the prompt forbids front faces and cast shadows.
-- **Icons over portraits.** People are board-game pawns, not faces. Reason:
-  see section 9.
+  can be on either half. Since 2026-12-01 each way is its own drawing and the
+  game turns nothing (12.6), and every vehicle and boat is to be seen from
+  the front and above like the small objects (12.11); only what lies flat on
+  the floor, and the bed, are seen from straight above. (From 2026-11-25 to
+  that day they were drawn once, lying left-right and seen from straight
+  above, and turned by the game: the seven drawings of `objects_wide`. Every
+  vehicle and boat among them was drawn again from the front and above on
+  2026-12-01, 12.12.)
+- **Icons over portraits.** People are small, plain pixel heads in a ring
+  (since 2026-12-01, 12.1; board-game pawns before), never painted faces.
+  Reason: see section 9.
 
 ## 2. The scene: floors
 
 Every square has a floor; an area uses one floor on all its squares. Sixteen
-floor tiles cover all 12 settings, because many areas share a material and a
+floor tiles cover the 12 everyday settings (the Christmas places add six:
+festive carpet, snow, straw, ice, snowy forest, snowy path), because many areas share a material and a
 floor only has to say "indoors, wood" or "water", not "this is the Library"
 (the area's name is written on it by the game).
 
 | # | Floor | Areas that use it |
 |---|---|---|
-| 1 | wood | Bar, Barn, Bridge, Cabin, Cafe, Classroom, Gallery, Gym, Hall, Living Room, Room 2, Second Class |
+| 1 | wood | Attic, Bar, Barn, Bridge, Cabin, Cafe, Classroom, Gallery, Gym, Hall, Living Room, Second Class |
 | 2 | tile | Bathroom, Canteen, Dining Car, Galley, Gift Shop, Kitchen, Shop |
-| 3 | carpet | Bank, Bedroom, First Class, House, Library, Room 1, Sleeper |
+| 3 | carpet | Bank, Bedroom, First Class, House, Library, Sleeper, Suite |
 | 4 | stone | Dino Room, Lobby, Square |
 | 5 | concrete | Garage |
 | 6 | cobble | Street |
 | 7 | deck | Bow, Deck, Pier |
 | 8 | metal | Engine, Hold, Luggage Car |
 | 9 | grass | Clearing, Garden, Lawn, Park, Tents |
-| 10 | meadow | Dunes, Orchard, Rose Garden |
+| 10 | meadow | Orchard, Rose Garden |
 | 11 | soil | Field |
 | 12 | forest | Pines, Woods |
-| 13 | sand | Playground, Sand |
+| 13 | sand | Dunes, Playground, Sand |
 | 14 | rock | Cave, Rocks |
 | 15 | path | Fire Ring, Path, Yard |
 | 16 | water | Lake, Pond, Pool, Sea |
 
-The mapping lives in `FLOOR_OF` in `tool/write_sprite_prompts.py`, which
-refuses to run when an area in `lib/data/settings.dart` has no floor. This
-table is a copy for reading; the script is the authority.
+The mapping lives in `floorOfArea` in `lib/data/floors.dart` (the Christmas
+and the waiting places in `christmasFloorOfArea` and `moreFloorOfArea`, and
+`floorOf` reads all three); `tool/write_sprite_prompts.py` reads it as
+`FLOOR_OF` and refuses to run when an area in `lib/data/settings.dart` has no
+floor. This table is a copy for reading; `floors.dart` is the authority. (The
+Dunes have the sand floor since the room audit of 2026-12-01,
+`docs/Settings.md`.)
 
 Known weakness: two neighbouring areas of one case can draw the same floor
 (Hall and Living Room are both wood). The wall and the name label still
-separate them, and the game may tint the second one; whether that is enough
-is an owner review item once tiles exist.
+separate them; whether that is enough is an owner review item on the phone.
 
 Floors must be quiet (low contrast, no large features) because objects,
 tokens, notes and labels all sit on top of them.
@@ -99,7 +114,12 @@ tokens, notes and labels all sit on top of them.
 ## 4. The scene: objects
 
 Forty kinds across the 12 settings, read from `lib/data/settings.dart`.
-An object shared by several settings is drawn once.
+An object shared by several settings is drawn once. These tables are the
+first list, of 2026-11-24; the places now list many more objects (the lists
+of today are in `docs/Settings.md`; the objects of several squares in 12.6,
+the one-square objects of the room audit in 12.8), and since 2026-12-01 an
+object of several squares has a drawing for each way it lies, so the game
+turns nothing (12.6).
 
 **A person can be on these (one square), 11:**
 
@@ -117,7 +137,8 @@ An object shared by several settings is drawn once.
 | tent | camp |
 | swing | park |
 
-**A person can be on these (two squares), 7, drawn once and turned by the game:**
+**A person can be on these (two squares), 7, drawn once and turned by the game
+until 2026-12-01:**
 
 | Object | Settings |
 |---|---|
@@ -168,17 +189,37 @@ until the object has a description and a sheet cell.
 
 ## 5. People, marks and interface
 
+**Since 2026-12-01 the screen shows a person as a head in a ring or as a
+letter, never as a whole token** (12.1). The token sheets below stay in
+`sprites/` and are still cut: they give the drawings of the things to find
+and the lost things, and a head cut out of the whole figure for a bundle that
+lacks a head file. What follows describes the tokens as drawn.
+
 **People** (sheet `people`, 12 cells):
 
 - Suspect tokens: woman and man, each plain, with a hat, with glasses, and
   with both: 8 tokens. These are the only things about a person a clue can
   mention (gender, hat, glasses), so they are the only things a token shows.
-- All suspect tokens are the same neutral cream. The game draws a coloured
-  disc under the token and the suspect's letter beside it. Reason: colour and
-  letter come from the case, not from the drawing, so 8 sprites serve every
-  cast, and the letter stays sharp and translatable as text.
-- Victim marker: the pawn in pale lilac, fainted, with small stars. Nothing
-  gory.
+- All suspect tokens are the same neutral cream. Reason: colour and letter
+  come from the case, not from the drawing, so 8 sprites serve every cast.
+- Victim marker: the pawn in pale lilac, fainted, **lying on its side on the
+  floor, head to the left, no stars** (owner, 2026-11-26: a standing pawn under
+  stars did not read as the victim). Nothing gory.
+- **No letter is drawn on a token.** From 2026-11-26 the game laid a spot of
+  the person's colour with the letter over it on the pawn (`letterSpot`, in
+  the code until it was removed on 2026-12-01; `docs/History.md`). The rule
+  that stays is the prompts' (`letter_rule` in `tool/write_sprite_prompts.py`):
+  **a token has no disc, medallion or plate at all**; head, face, hat and
+  beard lie entirely in the upper half and the body below is plain. Reason
+  (owner, 2026-11-26): a drawn plate was asked for twice that day and came
+  back small, then in a different size on people, cats and the Christmas
+  cast. The books put the letter on a disc of the person's colour at the
+  lower right of the head (`avatar` in `tool/make_book.py`).
+- **The victim is drawn standing, like the others, and the cutter turns it**
+  (owner, 2026-11-26: so that it looks just like the other pawns). `cut_tokens`
+  lays a victim that is taller than wide on its side, head to the left, and
+  drops anything floating above it; a sheet whose victim already lies is left
+  as it is. The game still shows it lying (APP-AST-004).
 - Unknown person: a grey silhouette, for card slots not yet revealed.
 - Caught: the pawn behind bars, for the reveal when a case is solved.
 
@@ -188,27 +229,49 @@ atlas for the other. Fur colour says she or he (owner ruling 2026-11-25):
 she-cats are ginger, he-cats blue-grey, because clues can say "women" and
 "men" and the token must show it. The two differ in lightness as well as hue,
 so they stay apart for a colour-blind player. Hat and glasses as on the
-people. The missing kitten is small and lilac; the reveal is a cat with the
-kitten behind it. The twelfth cell is a paw print, the sign for cat mode in
+people. The ninth cell is a **mouse** (owner, 2026-11-26: cat mode is cats
+finding a mouse; it was a missing kitten); the reveal is a cat sitting beside
+the mouse, friends. The twelfth cell is a paw print, the sign for cat mode in
 the menu.
 
-**Marks and interface** (sheet `ui`, 16 cells, all used): cross ("not here"),
+**Christmas** (added 2026-11-26, `docs/features/Modes.md`): sheet
+`things` (asked for and drawn on 2026-11-26) holds what a case can be about
+besides a victim or a mouse: wallet, gun, necklace, kitten, fish, ball of wool, on a
+3 by 2 grid. They are objects, with no medallion and no letter. The file names are the
+keys of the finds in `lib/engine/wording.dart`; the cutter writes them to
+`assets/art/things/`, which is listed in `pubspec.yaml`. The style rule "no
+weapons" has this one exception, written into the prompt: the gun is a small revolver
+drawn as a board-game prop (owner asked for a gun as a find, 2026-11-26). A thing whose
+drawing is missing is a dark disc with "?".
+
+`christmas_people` holds the eight cast pawns (Santa, Mrs Claus, two elves, a
+snowman, a gingerbread man, a penguin, a nutcracker), with no medallion since
+the night of 2026-11-26, and the four lost things (reindeer, present, star,
+sleigh bell; the reindeer is no longer lost, 12.5). `christmas_objects` holds the twelve one-square objects the everyday
+places lack, `christmas_wide` the sleigh on its own, `christmas_terrain` six
+floors (festive carpet, snow, straw, ice, snowy forest, snowy path).
+
+**Marks and interface** (sheet `ui`, 16 cells): cross ("not here"),
 candidate dot ("maybe here"), tick, ring highlight, hint button, plus button,
 close button, empty check box, case-solved stamp, magnifying glass, undo,
 eraser, clue card panel, button and pressed button, star. The coin, the coin
 stack and the watch-an-ad icon were removed from the prompt on 2026-11-25
 (owner ruling: no ads and no coins); plus, close and the empty check box of
-the statement checklist took their cells.
+the statement checklist took their cells. The sheet is in `sprites/` and is
+not cut: since 2026-12-01 the screens are drawn with the six `ui_*` sheets
+(12.10, 12.12; APP-UX-012).
 
 **Drawn by the game, not sprited:** the area-name tabs on the walls (a
 trapezoid in the wall colour with white text, 2026-11-25). Reason: the tab
 carries text and must fit any name at any size.
 
-**Drawn by the font, not sprited:** the column letters and row numbers around
-the grid, the suspect letters, area names, and all clue text. Reason: text in
-a sprite cannot be translated or resized, and the coordinates are the fix for
-the genre's top complaint (ambiguous rows and columns), so they must be the
-sharpest thing on screen. The font itself is an open item in `TODO.md`.
+**Drawn by the font, not sprited:** the column and row numbers around the
+grid (numbers both ways since 2026-12-01, a square is "column 2, row 3":
+APP-UX-010, APP-GAM-014), the suspect letters, area names, and all clue text.
+Reason: text in a sprite cannot be translated or resized, and the coordinates
+are the fix for the genre's top complaint (ambiguous rows and columns), so
+they must be the sharpest thing on screen. The fonts are four fixed pixel
+faces (APP-UX-009, `lib/theme/faces.dart`, `docs/Licences.md`).
 
 **Store art:** the app icon (`icon`, 1024 x 1024) and the store banner
 (`feature_graphic`, 1024 x 500). Neither carries text; the name is added on
@@ -218,21 +281,82 @@ only needed if the game goes to TV (TODO 74 and 75).
 
 ## 6. Sheets
 
-Eleven prompts, written by `tool/write_sprite_prompts.py`:
+Eighty-two sheets are in `sprites/`, their prompts written by
+`tool/write_sprite_prompts.py` (table brought up to date on the night of
+2026-12-01, when the last of them had come back). "Drawn" means the sheet is
+in `sprites/` and cut into `assets/art/`. The background column says what the
+prompt asks for; most sheets of 2026-12-01 came back with the background
+already transparent, the rest on white, which the cutter clears (12.4, 12.8).
 
-| Sheet | Grid | Cells used | Background | Holds |
-|---|---|---|---|---|
-| `terrain` | 4 x 4 | 16 | butted, magenta lines | the 16 floors |
-| `objects_sit` | 4 x 3 | 11 | white, black lines | one-square objects a person can be on |
-| `objects_indoor` | 4 x 3 | 12 | white, black lines | indoor blocking objects |
-| `objects_outdoor` | 4 x 3 | 12 | white, black lines | outdoor blocking objects, door, window |
-| `objects_wide` | 4 x 4 | 14 (7 slots of 2) | white, black lines | wide objects, left-right, from straight above |
-| `people` | 4 x 3 | 11 | white, black lines | tokens |
-| `cats` | 4 x 3 | 12 | white, black lines | the tokens as cats, paw print |
-| `ui` | 4 x 4 | 16 | white, black lines | marks and interface |
-| `icon` | single | 1 | filled | app icon |
-| `feature_graphic` | single | 1 | filled | store banner |
-| `tv_banner` | single | 1 | filled | TV home-screen banner |
+| Sheet | Grid | Cells used | Background | Holds | Drawn |
+|---|---|---|---|---|---|
+| `terrain` | 4 x 4 | 16 | butted, magenta lines | the 16 floors | yes |
+| `objects_sit` | 4 x 3 | 11 | white, black lines | one-square objects a person can be on | yes |
+| `objects_indoor` | 4 x 3 | 12 | white, black lines | indoor blocking objects | yes |
+| `objects_outdoor` | 4 x 3 | 12 | white, black lines | outdoor blocking objects, door, window | yes |
+| `objects_wide` | 4 x 4 | 14 (7 slots of 2) | white, black lines | wide objects, left-right, from straight above | yes |
+| `people` | 4 x 3 | 11 | white, black lines | tokens | yes |
+| `cats` | 4 x 3 | 12 | white, black lines | the tokens as cats, paw print | yes |
+| `things` | 3 x 2 | 6 | white, black lines | wallet, gun, necklace, kitten, fish, ball of wool | yes |
+| `ui` | 4 x 4 | 16 | white, black lines | marks and interface, the first try | in `sprites/`, not cut: the `ui_*` sheets took its place |
+| `christmas_people` | 4 x 3 | 12 | white, black lines | the eight Christmas cast, the four lost things | yes |
+| `christmas_objects` | 4 x 3 | 12 | white, black lines | Christmas objects of one square | yes |
+| `christmas_wide` | single, 2:1 | 1 | white, no lines | the sleigh, from straight above | yes |
+| `christmas_terrain` | 3 x 2 | 6 | butted, magenta lines | the six Christmas floors | yes |
+| `places_objects_1` | 4 x 3 | 12 | white, black lines | objects of the places that wait (`docs/Settings.md`) | yes |
+| `places_objects_2` | 3 x 3 | 9 | white, black lines | more of the same, all blocking | yes |
+| `places_wide` | single, 2:1 | 1 | white, no lines | the rickshaw, from straight above | yes |
+| `heads_women_1` | 4 x 3 | 12 | white, black lines | bare heads of Anna to Lena, at the head chart's place | yes |
+| `heads_women_2` | 4 x 3 | 10 | white, black lines | bare heads of Mia to Zoe | yes |
+| `heads_men_1` | 4 x 3 | 12 | white, black lines | bare heads of Adam to Leo | yes |
+| `heads_men_2` | 4 x 3 | 11 | white, black lines | bare heads of Max to Zak, and the lilac victim's (retired) | yes |
+| `heads_victims` | 4 x 2 | 8 | white, black lines | bare heads of the eight victims, ordinary people | yes |
+| `heads_cats_1` | 4 x 3 | 12 | white, black lines | the heads of twelve she-cats, with bows | yes, cut over by `heads_cats_3` |
+| `heads_cats_2` | 4 x 4 | 13 | white, black lines | the heads of twelve tom-cats, and the first mouse | yes, cut over by `heads_cats_4` but the mouse |
+| `heads_cats_3` | 4 x 3 | 12 | white, black lines | the same twelve she-cats without bows | yes |
+| `heads_cats_4` | 4 x 3 | 12 | white, black lines | the same twelve tom-cats | yes |
+| `heads_mice` | 4 x 2 | 8 | white, black lines | eight mice, one per victim name | yes |
+| `heads_christmas` | 4 x 2 | 8 | white, black lines | the heads of the Christmas cast, with their hats | yes, cut over by `heads_christmas_2` |
+| `heads_christmas_2` | 4 x 3 | 12 | white, black lines | the cast bare, and four reindeer | yes |
+| `overlays` | 3 x 2 | 6 | white, black lines | two hats, a scarf, three pairs of glasses, each alone in its cell | yes |
+| `overlays_2` | 4 x 2 | 8 | white, black lines | eight more hats | yes, one hat cut, and cut over by `overlays_4` (12.8) |
+| `overlays_3` | 4 x 3 | 12 | white, black lines | six more pairs of glasses, six more scarves | yes, the glasses; the scarves not cut (12.8) |
+| `overlays_4` | 4 x 2 | 8 | white, black lines, a lime-green mannequin head in each cell | the eight hats again, as worn | yes |
+| `overlays_5` | 3 x 2 | 6 | the same | the six scarves again, as worn | yes |
+| `christmas_lost` | 3 x 2 | 6 | white, black lines | six more lost things: mitten, candy cane, snow globe, stocking, wreath, toy train | yes |
+| `christmas_lost_2` | single, square | 1 | white, no lines | the toy drum | yes |
+| `objects_long` | 6 x 6, in slots | 26 (9 slots) | white, black lines round each slot | nine objects of two and three squares, lying; the first drawing of each | yes |
+| `objects_long_2` to `_6` | 3 x 3 | 9 | white, black lines | three line objects already drawn per sheet: standing drawing, second variant lying and standing | yes |
+| `objects_long_7`, `_8` | 4 x 2 | 7 | white, black lines | a corner object already drawn: its other three ways round, and a second variant four ways round | yes |
+| `objects_long_9` to `_23`, `_28` | 4 x 2 | 8 | white, black lines | new objects: two line objects per sheet (lying and standing, two variants) or one corner object (four ways round, two variants); section 12.6 | yes |
+| `objects_long_24` | 4 x 2 | 7 | white, black lines | bus and rickshaw, from above | no: came back flat and was superseded by `_31` and `_33` (12.11) |
+| `objects_long_25` | 3 x 3 | 7 | white, black lines | second tries (12.8) | yes |
+| `objects_long_26`, `_27` | 4 x 2 | 8 | white, black lines | fence and hedge as corner pieces | yes |
+| `objects_long_29` to `_33` | 4 x 2 | 8 | white, black lines | the vehicles and boats again, from the front and above (12.11) | yes |
+| `objects_long_34`, `_35` | 2 x 2 | 4 | white, black lines | diving board; bus and tractor lying, longer (12.12) | yes |
+| `objects_nature` | 4 x 2 | 8 | white, black lines | eight one-square objects of the room audit (12.8) | yes |
+| `objects_shelf` | single, square | 1 | white, no lines | the shelf of stores | yes |
+| `ui_magnifier`, `ui_icons_1`, `ui_icons_2`, `ui_marks`, `ui_panels`, `ui_solved` | see 12.10 | | white, black lines | the interface | yes |
+| `floor_tile` | single, square | 1 | filled, no lines | the tile floor with small tiles | yes |
+| `floor_festive_carpet` | single, square | 1 | filled, no lines | the festive carpet, pale and muted | yes |
+| `icon` | single | 1 | filled | app icon | yes |
+| `feature_graphic` | single | 1 | filled | store banner | yes |
+| `tv_banner` | single | 1 | filled | TV home-screen banner | yes |
+
+The slots of `objects_long`, from the top (2026-12-01; `LONG_BANDS` in the
+prompt writer is the authority and the cutter reads it):
+
+| Rows | Slots | Slot size in cells | Holds |
+|---|---|---|---|
+| 1 | 3 | 2 x 1 | long table, counter, bookcase |
+| 2 | 3 | 2 x 1 | hedge, empty, empty |
+| 3 | 2 | 3 x 1 | long sofa, long bench |
+| 4 | 2 | 3 x 1 | fence, empty |
+| 5-6 | 3 | 2 x 2 | corner sofa, corner counter, empty |
+
+Every slot of a band has the same size, and the sheet is square. Reason: a
+band of equal slots is easy to describe to the image model, and a square image
+is what it draws best. The price is four empty slots.
 
 The lamp is on `objects_outdoor`, not `objects_indoor` (2026-11-25). Reason:
 since the Train's lamp became a suitcase, the lamp is only the City's street
@@ -255,35 +379,69 @@ Format rules, all taken from pushy with their reasons:
   far the cells drift.
 - **A wide object's two halves share one slot with no line between them.**
   Reason: a line through the middle invites the model to draw two objects.
-- **Assets are built at 24, 32, 40 and 48 px per square**, like pushy. Reason:
-  pixel art scales cleanly only by whole steps, and these four cover the
-  square sizes a 4 x 4 to 9 x 9 grid gets on phones and tablets.
+- **Assets are cut at 128 px per square** (section 7 says why not pushy's
+  four sizes).
 
 ## 7. Asset tree
 
 ```
 sprites/                  accepted sheets, <name>.png        (tracked)
 sprites/prompts/          the prompt of each accepted sheet  (tracked)
-assets/
-  art/<res>/              terrain.png, objects.png, people.png   atlases,
-                          <res> = 24, 32, 40, 48
-  ui/                     marks and interface pieces
-  icon/                   the app icon sources
-  fonts/                  the game font
+assets/art/
+  floors/<floor>.png      128 x 128, opaque
+  objects/<kind>.png      128 x 128, also door.png and window.png
+  wide/<kind>.png         the first drawing of an object of several squares:
+                          256 x 128 lying left to right, 384 x 128 for three
+                          squares, 256 x 256 for an L (top-right quarter empty)
+  wide/<kind>_h1.png, _h2 lying, variants 1 and 2 (h1 is <kind>.png again)
+  wide/<kind>_v1.png, _v2 standing: 128 x 256 or 128 x 384
+  wide/<kind>_ne1.png, _nw1, _se1, _sw1, _ne2 ...
+                          an L each way round, 256 x 256; the letters name the
+                          EMPTY quarter (ne = top right). Section 12.6
+  people/<token>.png      128 x 128, all tokens cut with one box
+  cats/, christmas/       the same for the cats and the Christmas cast
+  things/<find>.png       128 x 128
+  ui/                     the interface: icons, marks, panels, paper,
+                          the magnifying glass, panels.json (12.10)
+  christmas/lost_<thing>.png
+                          128 x 128, what is lost: four from christmas_people
+                          (lost_reindeer.png is no longer used), six from
+                          christmas_lost, lost_toy_drum from christmas_lost_2
+  people_heads/<name>.png 128 x 128: anna.png ... zak.png (the 44 names in
+                          lower case), vera.png ... val.png (the eight
+                          victims), victim.png (the lilac head, retired). Every head is moved onto the head chart
+                          by its eyes when it is cut (section 12.4)
+  cats_heads/             woman_01.png ... woman_12.png, man_01.png ...
+                          man_12.png, mouse_vera.png ... mouse_val.png,
+                          victim.png (the first mouse); the same
+  christmas_heads/<name>.png
+                          santa.png ... noel.png, dasher, comet, blitzen,
+                          vixen; the same
+  overlays/<piece>.png    128 x 128, transparent, each where it lies on a head
+                          of the chart: hat_01 ... hat_10, glasses_01 ...
+                          glasses_09, scarf_01 ... scarf_07 (all drawn; see
+                          12.9). The six
+                          drawn ones also under their first names: people_hat,
+                          cats_hat, people_glasses, cats_glasses,
+                          christmas_glasses, christmas_scarf
 input/                    raw sheets the owner drops in      (ignored)
 output/prompts/           draft prompts                      (ignored)
-output/                   cut frames, previews               (ignored)
+output/shots/             pictures of drawn cases            (ignored)
 ```
 
-None of `assets/` exists yet. Each folder is listed in `pubspec.yaml` when its
-first file arrives, not before, so the build never names an empty folder.
+`assets/art/` is written by `tool/cut_sheets.py` and never edited by hand. One
+size per drawing, 128 px, scaled by the game (2026-11-25). The first plan was
+atlases at 24, 32, 40 and 48 px; dropped because a square is 30 to 170 real
+pixels across the phones and tablets the game runs on, and one sharp source
+scaled down with filtering looked right at all of them in the first build.
+Revisit if the owner finds the art soft on the phone.
 
 ## 8. Pipeline
 
 1. `py -3 tool/write_sprite_prompts.py` writes every outstanding prompt to
    `output/prompts/<name>.txt`. That folder is therefore the list of art
-   still to make. Today it holds all eleven (last run 2026-11-25, with the
-   cats, the TV banner and the empty check box). The script builds every
+   still to make. Today it holds no draft: nothing is outstanding (last run
+   2026-12-01), and `all_prompts.txt` says so. The script builds every
    prompt before it deletes the old drafts, so a failed check leaves the
    folder as it was. It also writes `output/prompts/README.md`: the order to
    generate the sheets in (small objects first, because they set the look;
@@ -299,15 +457,17 @@ first file arrives, not before, so the build never names an empty folder.
    `.txt`, because the `.txt` is rewritten on every run.
 5. The cutter builds `assets/` from `sprites/`.
 
-**Step 5 is not built.** `pushy/tool/cut_sheet.py` was not copied: it imports
-pushy's character animation spec (`prepare_sprites.py`) and its default mode
-cuts 9 x 11 creature sheets, so it does not run unchanged here. Its named-tile
-mode (`--names --grid`, with `--even --opaque` for terrain) is the part ruby
-needs, about a third of the file. Porting that part, plus a small atlas
-builder after `pushy/tool/build_art.py`, is a `TODO.md` item to do when the
-first sheet arrives, so it is tested against a real sheet and not a guess.
-Two-square slots and magenta-line finding need care there: pushy's cutter
-expects every cell boundary to be a drawn line.
+**Step 5 is `tool/cut_sheets.py`** (2026-11-25), written for ruby and not
+copied from pushy, whose cutter is built around creature animation sheets.
+It reads which drawing is in which cell from `write_sprite_prompts.py`, so
+the prompt and the cut cannot disagree. It finds the grid lines (black on
+the object sheets, magenta on the floors), refuses a sheet whose cell count
+is wrong or whose white background was not removed, crops each object to
+its drawing and fits it in its tile, cuts all tokens with one shared box so
+they keep one size, and writes the Android launcher icons from `icon.png`.
+Until 2026-12-01 the owner removed the white background before dropping a
+sheet in; since then the cutter clears it itself, and a sheet may come
+either way (`without_white`, 12.8).
 
 Lessons carried over from pushy's cutter, to apply when porting:
 
@@ -330,10 +490,12 @@ What is done about it, and why each helps:
 - **One consistent pixel style on every sheet**, with the same outline, light
   and palette rules in every prompt. The tell of generated art is
   inconsistency between pieces more than any single piece.
-- **Icons, not portraits.** Suspects are pawns with a letter. Painted suspect
+- **Icons, not portraits.** Suspects are small plain pixel heads in a ring,
+  or a letter (12.1; pawns with a letter until 2026-12-01). Painted suspect
   portraits are where the complaints landed, and they add nothing a clue uses.
-- **Pixelated to a small fixed size by our own tool.** Low-resolution art cut
-  to 24-48 px leaves little room for the smeared detail people recognise.
+- **Pixelated to a small fixed size by our own tool.** Art cut to 128 px and
+  shown at a few dozen pixels a square leaves little room for the smeared
+  detail people recognise.
 - **Owner review of every sheet before it is accepted**, at real size, with
   redrawing or hand correction of anything that looks off. Nothing reaches
   `sprites/` unreviewed.
@@ -344,11 +506,1797 @@ in `docs/strategy/RiskAnalysis.md`: say nothing false about how the art is made.
 
 ## 10. Open points for the owner
 
-Answered 2026-11-25: wide objects are strict top-down and turned by code; the
+Answered 2026-11-25: wide objects are strict top-down and turned by code (no
+longer so since 2026-12-01: 12.6 and 12.11); the
 fainted pawn with stars is the victim marker; cats show she and he by fur
-colour; no special font for now (the platform font stays, TODO 79).
+colour; no special font for now (the platform font stays, TODO 79; overtaken
+on 2026-12-01: four fixed pixel fonts, APP-UX-009).
 
-Still open:
+Answered 2026-12-01 (TODO 37): suspect colour as a disc under a neutral
+token, or tokens drawn in several colours, was overtaken by a head of one's
+own in a dark ring, or a lettered disc (12.1).
 
-- Suspect colour as a disc under a neutral token (this document), or tokens
-  drawn in several colours.
+Still open: whether the store listing says how the art is made (section 9,
+TODO 42).
+
+## 11. Additions of 2026-11-26
+
+- **Every floor is light**: mean brightness at least 115 of 255 (APP-AST-004). Reason:
+  on the first sheet the forest floor measured 72 and hid the pawn and the log on it;
+  soil 83, metal 98 and carpet 99 were close to it, while everything the owner called
+  fine was 116 or more. The terrain prompt now says so and names the four that failed.
+- **Two stopgaps in `tool/cut_sheets.py`** keep the present sheets usable until the new
+  ones arrive; each is to be removed with its sheet (TODO 91). `MIN_FLOOR_LIGHT`: a floor
+  darker than 115 is blended toward a pale tone until it reaches 128; the tool prints
+  which. `VICTIM_STANDS`: the standing victim loses its stars (everything but the
+  largest connected drawing is cleared) and is turned to lie head-left.
+- **Sheets to be redone** are named in `REDO` in `tool/write_sprite_prompts.py`: their new
+  prompt is a draft in `output/prompts/` while `sprites/prompts/<name>.txt` keeps the
+  prompt that made the sheet in use.
+- **`output/prompts/every_prompt.txt`** holds the prompt of every image, accepted or not,
+  for making the whole set again in one go; `all_prompts.txt` holds only what is owed.
+- **Christmas assets**: tokens go to `assets/art/christmas/` (`santa.png`, `mrs_claus.png`,
+  ..., `lost_star.png`); objects, the sleigh and floors go beside the others. When the
+  first Christmas token is cut, `assets/art/christmas/` must be added to `pubspec.yaml`
+  (a folder that does not exist yet cannot be listed there). In cat mode the same holds
+  for `assets/art/cats/`.
+- **Evening of 2026-11-26: the new sheets arrived.** `REDO` is empty and
+  `VICTIM_STANDS` is off; the floor check stays as a guard and lifted nothing.
+  `assets/art/cats/` and `assets/art/christmas/` are in `pubspec.yaml`. The
+  letter was then drawn on the middle of each token's medallion; where that was
+  differed by sheet and, at Christmas, by character, and was written down in
+  `letterSpot` (`lib/widgets/art.dart`; removed on 2026-12-01, section 5). The
+  game's spot was larger than the drawn medallion on purpose: the letter had to
+  be readable on an 8 by 8 grid.
+- **Night of 2026-11-26: the letter moved down, three sheets asked for again.** The
+  `things` sheet arrived and is cut. The owner found the letter covering the faces, so
+  the game's spot is a little smaller (0.17 of the token's box, was 0.2) and lower (its
+  top below every chin), and `REDO` holds `people`, `cats` and `christmas_people`. Their
+  prompts first asked for a large plate in the lower half; two rounds of sheets (kept in
+  `input/new2`, not used) had plates of differing sizes, so the prompts now ask for no
+  disc at all and for a standing victim. Those sheets arrived the same night
+  (`input/new4`) and are in the game: `REDO` is empty, the cutter laid the victim down,
+  `letterSpotRadius` was set to 0.19 and `letterSpot` measured on them (both removed
+  on 2026-12-01, with the letter on the token; `VICTIM_STANDS` is no longer in the
+  cutter either).
+
+## 12. Additions of 2026-12-01
+
+Twelve images were asked for that morning: `heads_women_1`, `heads_women_2`,
+`heads_men_1`, `heads_men_2`, `heads_cats_1`, `heads_cats_2`, `heads_christmas`,
+`overlays`, `christmas_lost`, `objects_long`, `floor_tile`,
+`floor_festive_carpet`. All twelve came back the same evening, with the three
+sheets of the places that wait, and are cut (section 12.4). The owner then
+ruled on what she saw (12.5 and 12.6), and thirty-one more images were asked
+for. Sixteen of those came back the same day (`input/new6/`) and are cut;
+what the owner saw in them, what was cut and how, and what was asked for
+then is in 12.8. Eleven of the 23 images then asked for came back the same
+evening (`input/new7/`): 12.9. Six sheets of interface art and the magnifying
+glass were then asked for: 12.10. Nine more sheets came back and the owner
+ruled that every vehicle is drawn again (12.11); the last fifteen images came
+back that night and are cut (12.12). Nothing is outstanding now:
+`output/prompts/all_prompts.txt`, the one file of what is still to generate,
+says "Nothing outstanding". Sound effects have a doc of their own,
+`docs/Sound.md`.
+
+Sections 12.1 to 12.3 are written as they hold NOW. What they said that
+morning and no longer holds is in `docs/History.md`, under the late evening of
+2026-12-01 (moved there from 12.7 the same day).
+
+### 12.1 Heads
+
+- **A person is shown as a head in a ring, or as a letter**; which of the two is
+  chosen in the menu. Reason (owner, 2026-12-01): a picture and a letter together
+  on one square were hard to read. A head carries no letter, no disc and no ring:
+  the game draws them.
+- **Every name has its own head** (owner, 2026-12-01, evening: "We can use
+  variations of characters hair, hair color, and skin color, shirt color etc.
+  We can use a dark circle around them, just like the grid border line color.
+  This should make the characters easier to read."). The 22 women and 22 men of
+  `_names` in `lib/gen/gen_scene.dart` each have one head, always the same, so
+  Anna is known by her head and nobody in a case looks like anybody else. This
+  replaces the first plan of that morning (one woman and one man, each drawn
+  plain, with a hat, with glasses and with both). The prompt writer stops when a
+  name of `_names` has no head.
+- **The ring is dark**, the colour of the grid's walls, and no longer the
+  person's colour: with distinct heads the colour is not needed to tell people
+  apart. A head must therefore read on its own, on a pale disc inside a dark
+  ring: it has a dark outline and no coloured outline, glow or halo. The
+  silent piece (victim, mouse, thing) has a gold ring, and a placed piece a
+  green or red one (APP-GAM-015; `lib/widgets/piece.dart`). Only a head cut
+  out of a whole figure, which several people can share, has a ring of the
+  person's colour.
+- **A victim is an ordinary person** (owner, the evening of 2026-12-01: "the
+  victim should not be the purple dude, just use a regular person"). Each of
+  the eight names of `_victims` in `lib/gen/gen_scene.dart` has a head of its
+  own, drawn like everybody else's: eyes open, alive, friendly, nothing that
+  marks a victim. The game marks the victim by its ring and its card. Sheet
+  `heads_victims`, files `people_heads/vera.png`, `victor.png`, `viola.png`,
+  `vince.png`, `vicky.png`, `vlad.png`, `vanda.png`, `val.png`: in the game
+  since 2026-12-01 (12.8). The lilac head on `heads_men_2` is retired; it is
+  still cut to `people_heads/victim.png`, which nothing needs any more.
+- **Woman or man shows on every head**, because statements count women and
+  men: a woman's hair falls at least to her jaw, or she wears earrings; a man's
+  ears are free, his hair never comes below them, and he wears no earrings.
+  Reason for this pair of signs: the hat hides the top of the hair and the
+  glasses the eyes, so the sign must be at the sides and below.
+- **Four sheets of people, 4 x 3 cells each, and not two of 22.** Reason: no
+  sheet has more than 16 cells (section 6), the 4 x 3 sheets are the ones that
+  came back with a regular grid, and on these sheets the place of a drawing in
+  its cell matters more than on any other. Cell 11 of `heads_men_2` holds the
+  lilac victim's head, retired since the victims have a sheet of their own.
+- **Twelve she-cats and twelve tom-cats**, differing in fur colour and pattern,
+  ear shape and eye colour. A cat stands for a person by the place of the
+  person's name in `_names`, modulo twelve, so the files are numbered:
+  `woman_01.png` to `woman_12.png`, `man_01.png` to `man_12.png`.
+- **No cat wears anything; a she-cat is told by her face, gently** (owner, the
+  evening of 2026-12-01: "They have a pink bow, where the scarf should be.
+  Perhaps for cats we can lose the bow altogether", and, asked how she-cats
+  are then told from tom-cats: "Don't need to tell cats apart, just use more
+  feminine features or proportions for female cats like eyelashes or smiles,
+  and more masculine features for male cats, i guess. We can't use collar or
+  bows because of the scarves"). Sheets `heads_cats_3` (she-cats: a softer,
+  rounder face, eyelashes, a small smile) and `heads_cats_4` (tom-cats: broad
+  cheeks, a heavier brow, whiskers set wide) draw the same twenty-four cats
+  again, cell for cell, and are cut over the first two. They arrived on
+  2026-12-01 (12.8): no cat of the game has a bow or a collar. The token
+  sheet `cats` keeps its fur-colour rule: it is what the books and the
+  fallback use.
+- **Eight mice** (the same evening: "Perhaps we could make a grid only with
+  mice, to have more variety"). In the cats' telling the one who is found is a
+  hidden mouse, so each victim name has a mouse: sheet `heads_mice`, files
+  `cats_heads/mouse_vera.png` to `mouse_val.png`, in the game since
+  2026-12-01 (12.8). The grey mouse of `heads_cats_2` stays as
+  `cats_heads/victim.png`.
+- **The Christmas cast is twelve, and bare** (owner, the same evening: "we can
+  include reindeer so that the same cast count is in Christmas as elsewhere.
+  Perhaps we could regenerate the christmas cast without hats, scarves or
+  glasses so that they are compatible with the mechanics from the different
+  modes"). Sheet `heads_christmas_2`: Santa, Mrs Claus, Tinsel, Juniper,
+  Frosty, Ginger, Pebble and Noel without any hat, each known by its face,
+  hair, beard, ears, nose or beak; and four reindeer, Dasher, Comet, Blitzen
+  (he) and Vixen (she), with short antlers set wide so that a hat fits between
+  them, and brown, black or pink noses (no red nose: that is somebody else's
+  reindeer). The reindeer have a head only: no whole figure is drawn for them,
+  and where the game falls back to whole figures it has none for a reindeer.
+  The sheet arrived on 2026-12-01 and all twelve heads are bare (12.8);
+  the hatted heads of `heads_christmas` are replaced. `CHRISTMAS_CAST`,
+  which made the token sheet, is unchanged.
+- **How a head is found** (`Art.head` in `lib/widgets/art.dart`): the game
+  looks for `people_heads/<name>`, `cats_heads/<woman|man>_<nn>` or
+  `christmas_heads/<name>` first. A victim is looked for by name
+  (`people_heads/vera`, `cats_heads/mouse_vera`), else the one head of its
+  folder (`victim`). Without a head file an everyday person or a cat is shown
+  as the head cut out of the whole figure; one of the Christmas cast as a
+  lettered disc, because the whole figures show looks no case gives. Every
+  head file exists since 2026-12-01 (the `awaitedHeads` set of
+  `test/widgets/art_test.dart` is empty), so those ways out are for a broken
+  or partial bundle; they let sheets be accepted one at a time.
+
+Who looks how (a copy for reading; `HEADS_WOMEN`, `HEADS_MEN`, `HEADS_SHE_CATS`
+and `HEADS_TOM_CATS` in `tool/write_sprite_prompts.py` are the authority). Skin
+tones and hair colours are spread evenly on purpose: of each 22 people, six are
+pale, six light tan, five medium brown and five dark brown.
+
+**Women** (`heads_women_1` cells 1-12, `heads_women_2` cells 1-10):
+
+| Sheet, cell | File | Skin | Hair | Marks | Collar |
+|---|---|---|---|---|---|
+| 1, 1 | `anna.png` | pale | long straight blonde hair with a centre parting, falling to the chin | - | blue |
+| 1, 2 | `bea.png` | medium brown | a round cloud of tight black curls | big gold hoop earrings | yellow |
+| 1, 3 | `cora.png` | light tan | a chestnut-brown bob with a straight fringe, cut at the jaw | - | red |
+| 1, 4 | `dana.png` | dark brown | black hair in two round buns, one low at each side of the head | - | green |
+| 1, 5 | `eva.png` | pale | long wavy ginger-red hair falling past the chin | freckles across the cheeks | teal |
+| 1, 6 | `faye.png` | light tan | short curly silver-grey hair, an older lady | rosy cheeks and round red earrings | purple |
+| 1, 7 | `gina.png` | medium brown | dark-brown hair in one thick plait hanging over her left shoulder | - | orange |
+| 1, 8 | `hana.png` | pale | a sleek black bob with a fringe, cut at the chin | - | pink |
+| 1, 9 | `ida.png` | dark brown | very short cropped silver-grey hair, an older lady | round gold earrings | navy blue |
+| 1, 10 | `jade.png` | light tan | black hair pulled back, with a ponytail showing at the right side of her head down to the jaw | - | green |
+| 1, 11 | `kira.png` | pale | a short light-brown pixie cut | freckles and round blue earrings | yellow |
+| 1, 12 | `lena.png` | medium brown | shoulder-length auburn curls, wide at the sides | - | teal |
+| 2, 1 | `mia.png` | dark brown | many thin black braids falling to the chin, with small gold beads at their ends | - | red |
+| 2, 2 | `nora.png` | pale | grey hair drawn up into a bun on top, an older lady, with a strand down each side to the jaw | - | navy blue |
+| 2, 3 | `olga.png` | light tan | blonde hair in two plaits, one hanging at each side | - | red |
+| 2, 4 | `pia.png` | medium brown | short loose black curls round the face, down to the jaw | a small beauty spot on one cheek | pink |
+| 2, 5 | `rosa.png` | dark brown | a big round dark-brown afro | round gold earrings | yellow |
+| 2, 6 | `sara.png` | pale | long wavy dark-brown hair with a side parting, a lock across one side of the forehead | - | green |
+| 2, 7 | `tina.png` | light tan | a curly ginger-red bob, cut at the jaw | - | blue |
+| 2, 8 | `uma.png` | medium brown | long straight black hair with a centre parting, falling past the chin | small gold earrings | purple |
+| 2, 9 | `wanda.png` | dark brown | straight silver-grey hair to the chin, an older lady | - | teal |
+| 2, 10 | `zoe.png` | light tan | a short spiky blonde pixie cut | round green earrings | orange |
+
+**Men** (`heads_men_1` cells 1-12, `heads_men_2` cells 1-10):
+
+| Sheet, cell | File | Skin | Hair | Marks | Collar |
+|---|---|---|---|---|---|
+| 1, 1 | `adam.png` | pale | short dark-brown hair with a side parting | - | blue |
+| 1, 2 | `ben.png` | dark brown | close-cropped black curls | - | yellow |
+| 1, 3 | `carl.png` | light tan | a bald top with grey hair at the sides, an older man | a grey moustache | green |
+| 1, 4 | `dan.png` | medium brown | black hair cut in a square flat top | - | red |
+| 1, 5 | `eli.png` | pale | a mop of ginger-red curls | freckles across the cheeks | teal |
+| 1, 6 | `finn.png` | light tan | blonde hair with a floppy fringe swept to one side | - | orange |
+| 1, 7 | `gus.png` | dark brown | a completely bald head | short black stubble along the jaw | purple |
+| 1, 8 | `hugo.png` | pale | black hair slicked straight back | a thin black moustache | navy blue |
+| 1, 9 | `ivan.png` | medium brown | short grey hair, an older man | a short grey beard close along the jaw | red |
+| 1, 10 | `jack.png` | light tan | spiky dark-brown hair | - | green |
+| 1, 11 | `karl.png` | pale | a pale-blond crew cut | a square jaw | yellow |
+| 1, 12 | `leo.png` | dark brown | short black dreadlocks standing up and out, ears showing | - | orange |
+| 2, 1 | `max.png` | medium brown | wavy chestnut-brown hair, a little longer on top | - | blue |
+| 2, 2 | `ned.png` | pale | thin grey hair combed across the top, an older man | bushy grey eyebrows | brown |
+| 2, 3 | `otto.png` | light tan | a completely bald head | a big brown moustache | teal |
+| 2, 4 | `paul.png` | dark brown | short grey curls, an older man | - | cream |
+| 2, 5 | `rex.png` | pale | a ginger-red crew cut | a short red beard close along the jaw | green |
+| 2, 6 | `sam.png` | medium brown | a wavy black quiff standing up at the front | - | yellow |
+| 2, 7 | `tom.png` | light tan | light-brown curls | long sideburns | red |
+| 2, 8 | `uri.png` | dark brown | shaved sides and a short strip of black hair along the top | - | pink |
+| 2, 9 | `will.png` | medium brown | wavy black hair with a centre parting | - | purple |
+| 2, 10 | `zak.png` | light tan | black hair with a long fringe down over the forehead | a small black tuft of beard on the chin | navy blue |
+
+**She-cats** (`heads_cats_1` cells 1-12, drawn again cell for cell on
+`heads_cats_3`):
+
+| Cell | File | Fur | Ears | Eyes |
+|---|---|---|---|---|
+| 1 | `woman_01.png` | plain ginger-orange fur with a cream muzzle | pointed ears | green |
+| 2 | `woman_02.png` | plain cream fur all over, slightly darker cream at the ears | pointed ears | blue |
+| 3 | `woman_03.png` | plain black fur | pointed ears | yellow |
+| 4 | `woman_04.png` | grey tabby: mid-grey fur with three darker stripes on each cheek | pointed ears | green |
+| 5 | `woman_05.png` | calico: cream fur with one large orange patch over the left cheek and one large black patch over the right cheek | pointed ears | amber |
+| 6 | `woman_06.png` | siamese: cream fur with a dark-brown mask round the nose and dark-brown ears | tall pointed ears | blue |
+| 7 | `woman_07.png` | plain blue-grey fur with a cream muzzle | pointed ears | amber |
+| 8 | `woman_08.png` | brown tabby: warm-brown fur with three darker stripes on each cheek | pointed ears | yellow |
+| 9 | `woman_09.png` | tuxedo: black fur with a cream muzzle and a cream stripe up the nose | pointed ears | green |
+| 10 | `woman_10.png` | plain sandy-gold fur | small ears folded forward and down | brown |
+| 11 | `woman_11.png` | tortoiseshell: black fur mottled with many small orange flecks | pointed ears | amber |
+| 12 | `woman_12.png` | long fluffy silver-grey fur with wide fluffy cheeks | pointed ears with tufts | blue |
+
+**Tom-cats** (`heads_cats_2` cells 1-12, drawn again cell for cell on
+`heads_cats_4`):
+
+| Cell | File | Fur | Ears | Eyes |
+|---|---|---|---|---|
+| 1 | `man_01.png` | plain blue-grey fur with a cream muzzle | pointed ears | yellow |
+| 2 | `man_02.png` | orange tabby: orange fur with three darker stripes on each cheek | pointed ears | green |
+| 3 | `man_03.png` | cow-patched: cream fur with two big black patches, one over each eye | pointed ears | amber |
+| 4 | `man_04.png` | cream fur with one ginger patch over the right ear and eye | pointed ears | blue |
+| 5 | `man_05.png` | plain dark chocolate-brown fur | pointed ears | amber |
+| 6 | `man_06.png` | plain mid-grey fur with broad round cheeks | small rounded ears | orange |
+| 7 | `man_07.png` | spotted: sandy-beige fur with small dark-brown spots on the cheeks and forehead | pointed ears | green |
+| 8 | `man_08.png` | black fur with a cream chin | pointed ears | blue |
+| 9 | `man_09.png` | bicolour: ginger on the top half of the head, cream on the bottom half, the border running under the eyes | pointed ears | brown |
+| 10 | `man_10.png` | charcoal tabby: dark-grey fur with three black stripes on each cheek | pointed ears, the right one with a small notch | yellow |
+| 11 | `man_11.png` | long fluffy pale-ginger fur with wide fluffy cheeks | pointed ears with tufts | green |
+| 12 | `man_12.png` | russet red-brown fur with a cream stripe down the nose | pointed ears | amber |
+
+The other cells: `heads_men_2` cell 11 is `people_heads/victim.png` (the lilac
+head, retired) and cell 12 is empty; `heads_women_2` cells 11 and 12 are empty;
+`heads_cats_2` cell 13 is `cats_heads/victim.png` (the first mouse) and cells
+14 to 16 are empty. `heads_christmas`, cells 1 to 8: `santa.png`,
+`mrs_claus.png`, `tinsel.png`, `juniper.png`, `frosty.png`, `ginger.png`,
+`pebble.png`, `noel.png` in `christmas_heads/`; `heads_christmas_2` has the
+same eight in cells 1 to 8 and `dasher.png`, `comet.png`, `blitzen.png`,
+`vixen.png` in cells 9 to 12.
+
+**The victims** (`heads_victims`, cells 1-8; `HEADS_VICTIMS`):
+
+| Cell | File | Skin | Hair | Marks | Collar |
+|---|---|---|---|---|---|
+| 1 | `vera.png` (woman) | pale | a platinum-blonde bob, almost white, with one bright pink streak at the front, cut at the jaw | - | purple |
+| 2 | `victor.png` (man) | pale | neat short white hair, an older man | a neat white moustache and a small white pointed beard on the chin | burgundy |
+| 3 | `viola.png` (woman) | dark brown | black hair in two round puffs high on the head and short at the sides | big round TURQUOISE earrings | cream |
+| 4 | `vince.png` (man) | light tan | short ash-brown hair brushed up in a small wave | a short full brown beard close along the jaw | teal |
+| 5 | `vicky.png` (woman) | light tan | long straight honey-brown hair with a thick straight fringe, falling past the chin | rosy cheeks | red |
+| 6 | `vlad.png` (man) | dark brown | a very short bleached-blond cropped cut | - | blue |
+| 7 | `vanda.png` (woman) | medium brown | wavy blue-black hair to the jaw with one broad white streak at the front, an older lady | pearl earrings | green |
+| 8 | `val.png` (man) | medium brown | a completely bald head, an older man | a short WHITE beard close along the jaw and white eyebrows | orange |
+
+**The mice** (`heads_mice`, cells 1-8; `HEADS_MICE`):
+
+| Cell | File | Look |
+|---|---|---|
+| 1 | `mouse_vera.png` | pure white fur, big round ears pink inside, a pink nose |
+| 2 | `mouse_victor.png` | dark grey fur with a pale grey muzzle, big round ears |
+| 3 | `mouse_viola.png` | warm sandy-gold fur with a cream muzzle, small neat round ears |
+| 4 | `mouse_vince.png` | chocolate-brown fur; the left ear has a small nibbled notch in its rim |
+| 5 | `mouse_vicky.png` | pale cream fur with one brown patch over the right eye and ear |
+| 6 | `mouse_vlad.png` | a chubby mouse: very plump round cheeks, mid-grey fur with a white blaze down the nose |
+| 7 | `mouse_vanda.png` | silver-grey fur, a slim face and very large thin ears |
+| 8 | `mouse_val.png` | russet red-brown fur with a cream chin, dark tips on the ears and a little tuft of fur on top of the head |
+
+### 12.2 Overlays and the head chart
+
+- **Hat, glasses and scarf are separate pieces that the game lays on a head**
+  (owner, 2026-12-01: "Overlays placed by the game", chosen over drawing each
+  head in every version). Reason: any character can take any look, and 44 people
+  in four versions each would be 176 heads. They are cut to
+  `assets/art/overlays/<name>.png`.
+- **All three looks in every telling, and every piece fits every head** (owner,
+  the evening of 2026-12-01: "Hat, glasses and scarf in every mode"). A person,
+  a cat, a mouse, Santa or a reindeer can each wear a hat, glasses or a scarf.
+  That is why every head of the game is bare (12.1), and why there is no
+  people's hat and cats' hat any more: a piece follows the chart and nothing
+  else.
+- **A piece is one of a numbered series** (owner, the same evening: "please
+  generate also a grid with more varied hats, glasses and scarves, it's good
+  how it's generated but i would like even more variety"). `hat_01` to
+  `hat_10`, `glasses_01` to `glasses_09`, `scarf_01` to `scarf_07` are the
+  numbers, and since the evening of 2026-12-01 every one of them is a file
+  (12.9); the game still picks among the files that exist. The game
+  gives a character who has a look one piece of that series, by the
+  character's letter, purely for variety: a hat is a hat whatever its style.
+  The six pieces of the first sheet are the first of each series, and are also
+  saved under the names of that morning's design, so that code written for it
+  finds them: `people_hat` = `hat_01` (brown band), `cats_hat` = `hat_02` (red
+  band), `christmas_scarf` = `scarf_01`, `people_glasses` = `glasses_01`
+  (charcoal), `cats_glasses` = `glasses_02` (brown), `christmas_glasses` =
+  `glasses_03` (navy). The rest were asked for on `overlays_2` (eight hats:
+  flat cap, straw sun hat, bowler, woolly bobble hat, beret, cowboy hat, short
+  top hat, baseball cap) and `overlays_3` (six glasses: square, cat-eye, small
+  oval, thick black round, red round, aviator-shaped; six scarves: red and
+  cream stripes, blue with dots, plain yellow, purple zigzag, orange check,
+  teal and grey stripes). The glasses in the game are from `overlays_3`; the
+  hats and the scarves were drawn again as worn, on `overlays_4` and
+  `overlays_5`, and those are the ones in the game (12.8, 12.9).
+- **Glasses have clear lenses, never sunglasses** (owner, the same evening).
+  Reason: the eyes tell the faces apart and must stay visible. The cutter also
+  needs each lens to be a closed ring with nothing inside: it finds the two
+  holes and lays their middles on the eye points.
+- **One chart for every head and every piece** (`HEAD_TEMPLATE` in
+  `tool/write_sprite_prompts.py`; the game's copy is `LookTemplate` in
+  `lib/widgets/art.dart`). All values are fractions of the 128 x 128 tile: x
+  from the left edge, y from the top. The numbers were set on the evening of
+  2026-12-01 from the sheets that came back (12.4): the eyes are closer
+  together than the morning's chart said, and a head with a hat on must fit
+  the round window the game shows it in.
+
+  | What | Value |
+  |---|---|
+  | Eye line | y 0.56 |
+  | Eye offset from the centre | x 0.11 left and right (eyes at x 0.39 and 0.61) |
+  | Face, as the prompts describe it | a circle 0.58 across round (x 0.50, y 0.53): skull top y 0.24, chin y 0.82 |
+  | Hair, ears: limits in the prompts | not above y 0.04, not beyond x 0.06 and 0.94, not below y 0.96 |
+  | Glasses | the middles of the two lenses on the two eye points; drawn so, the first three are 0.43 wide and 0.17 tall (x 0.29 to 0.72, y 0.48 to 0.65) |
+  | Hat | centred on x 0.50, its LOWEST edge on y 0.38, 0.66 wide (the first two: x 0.17 to 0.83, top at y 0.05); never taller than from y 0.04 to that edge |
+  | Scarf | centred on x 0.50, its TOP edge on y 0.76, at most 0.42 wide and never below the tile (the first one: x 0.32 to 0.68, y 0.76 to 1.00) |
+
+- **The chart is met when a sheet is cut, not when it is drawn** (the evening
+  of 2026-12-01; `cut_heads`, `cut_overlays`, `on_chart`). A head's two eyes
+  are found on the sheet and the head is scaled and moved so that they land on
+  the two eye points; a piece is scaled and moved by its kind (glasses by
+  their lenses, a hat by its width and lower edge, a scarf by its width and
+  upper edge). Reason: the first sheets did not follow the chart (12.4), and
+  no prompt will make a generated sheet follow it to the pixel. After the cut
+  every head tile and every piece tile agree, so **the game lays tile on tile
+  and needs no offset per head**.
+- **Only the eyes of a head are measured.** Reason: where the eyes are,
+  glasses fit; and a head is as tall as its eyes are far apart (the three bald
+  heads measured 1.51 to 1.54 eye spacings from the eye line up to the top of
+  the skull), so a hat laid a fixed distance above the eyes sits on every
+  head, and a scarf a fixed distance below them lies under every chin. The
+  price: a head whose eyes are far apart for its size comes out small (the
+  penguin of the first Christmas sheet), which the new Christmas prompt
+  avoids by asking for the same face.
+- **Eyes the cutter cannot find** go into the table `EYES` in
+  `tool/cut_sheets.py`, measured by hand as fractions of the cell. On the
+  sheets of people and cats a head without found eyes takes the place the
+  others of its sheet have theirs (they are drawn on one base); at Christmas,
+  where every head is its own shape, such a head is left out with a message.
+- **Folders for `pubspec.yaml`**: `assets/art/people_heads/`, `cats_heads/`,
+  `christmas_heads/` and `overlays/` exist since the evening of 2026-12-01 and
+  are listed there since the same evening; a test fails when a folder of
+  `assets/art/` is not.
+
+### 12.3 The rest
+
+- **No letter is laid on a token any more** (2026-12-01). On the screen a
+  square shows a head or a letter, never a letter on a pawn, and the books
+  show the head with the letter on a disc beside it (`avatar` in
+  `tool/make_book.py`). `letterSpot`, which placed the letter on each token,
+  was removed from the code the same day. The token sheets stay in `sprites/`
+  and are still cut (section 5).
+- **The snowman is Frosty** (2026-12-01; he was Frost). The cutter writes his
+  token to `assets/art/christmas/frosty.png`.
+- **Long and L-shaped objects** (`objects_long`). Nine objects of two or three
+  squares: long table, counter, bookcase and hedge (two squares, block); long
+  sofa and long bench (three squares, a person can be on them); fence (three
+  squares, blocks); corner sofa (an L, a person can be on it) and corner counter
+  (an L, blocks). Reason (owner, 2026-12-01): more variety in the places. They
+  were asked for from straight above like the wide objects, because the game
+  turned them; most came back seen from the front and above, and since the
+  evening of that day the game turns nothing (12.6). An L is drawn with its corner at the bottom left: it fills the top-left,
+  bottom-left and bottom-right squares of a 2 x 2 block and leaves the top-right
+  one empty. Each square of an object must hold an equal part of it, because the
+  game treats every square separately; an object a person can be on has a free
+  flat place on every square. Until this sheet, every blocking object filled one
+  square; a blocking object seen from straight above cannot be tall, so these
+  say "blocked" by being dark and having their whole top taken up.
+- **How long objects are cut** (`cut_long`): a slot's lines are looked for near
+  where the layout says they are, and the most complete line found there is
+  taken. Reason: the slots have three sizes, so a line does not cross the whole
+  sheet, and the straight dark outline of a long object would pass for a line
+  under the rule the other sheets use. Files go to `assets/art/wide/`: 256 x 128
+  for two squares, 384 x 128 for three, 256 x 256 for an L. The cutter says so
+  when more than a tenth of an L's top-right quarter is drawn on.
+- **The tile floor with small tiles** (`floor_tile`). One square image, six by
+  six small cream and pale-blue tiles, low contrast, filled edge to edge. Reason
+  (owner, 2026-12-01): "The square white-blue tiles are too big and make me
+  confuse the game tiles with the kitchen tiles. The tiles pattern should be
+  denser, smaller squares." Six is even, so the check runs on across the edge
+  when the image is repeated. It is one image and not a sheet because only this
+  floor is wanted; `cut_floors` cuts it as a grid of one cell, after the terrain
+  sheet, so it replaces `assets/art/floors/tile.png` and passes the same
+  brightness check (section 11). The line for `tile` in `FLOORS` is unchanged,
+  because `sprites/prompts/terrain.txt` records the prompt that made the sheet
+  in use; if the terrain is drawn again, the new look moves there.
+- **Six more lost things for Christmas** (`christmas_lost`, 3 x 2 cells):
+  mitten, candy cane, snow globe, stocking, wreath, toy train. Reason (owner,
+  2026-12-01): the Christmas pack was to grow from 100 cases to several hundred
+  (it has 600 since the night of 2026-12-01) and four things to lose are too
+  few. Same style and scale as the reindeer, present, star and
+  bell, and cut the same way (each cropped to its drawing and fitted in its
+  tile), to `assets/art/christmas/lost_mitten.png`, `lost_candy_cane.png`,
+  `lost_snow_globe.png`, `lost_stocking.png`, `lost_wreath.png` and
+  `lost_toy_train.png`: the rule of `christmasTokenName` in
+  `lib/widgets/art.dart`. The prompt writer stops when `lostThings` in
+  `lib/engine/model.dart` names a thing with no drawing; a drawing for a thing
+  the game cannot lose yet is allowed, because art is asked for first.
+- **The festive carpet again, pale and muted** (`floor_festive_carpet`). One
+  square image: a dusty-rose carpet (near #DDB0AA) with six by six small motifs,
+  stars and dots in turn, only a little lighter than the carpet. Reason (owner,
+  2026-12-01): "its red color is too bright so that you can't see clearly
+  objects placed on top of it." The carpet in use measures (209, 82, 79):
+  brightness 120, which passes the check of section 11, but a saturation of
+  0.62, a strong red on which the red sack, Santa and the fireplace are lost. So
+  brightness alone was not the right test for this floor: the cutter also says
+  so when this image comes back with a brightness under 150 or a saturation over
+  0.35 (`say_if_loud`). Six is even, so stars and dots run on across the edge.
+  It is cut like `floor_tile`, as a grid of one cell, after the Christmas
+  floors, so it replaces `assets/art/floors/festive_carpet.png`. The line for it
+  in `CHRISTMAS_FLOORS` is unchanged, because `sprites/prompts/christmas_terrain.txt`
+  records the prompt that made the sheet in use.
+- **The prompt writer reads `shape: Shape.two`** (and three, ell) as well as the
+  older `wide: true` when it asks `lib/data/` whether an object covers more than
+  one square (2026-12-01). Reason: the places changed to shapes that day and
+  the writer stopped, taking every bed and boat for a one-square object.
+
+### 12.4 What came back on 2026-12-01, and how it was cut
+
+Fifteen images, in `input/new5/`, copied to `sprites/` under their sheet names.
+Every sheet holds what its prompt listed, cell for cell; none had a drawing
+missing, doubled or in the wrong cell.
+
+| Image | Sheet | Cut to |
+|---|---|---|
+| women heads (12) | `heads_women_1` | `people_heads/` anna ... lena |
+| women heads (10, two cells empty as asked) | `heads_women_2` | `people_heads/` mia ... zoe |
+| men heads | `heads_men_1` | `people_heads/` adam ... leo |
+| character heads | `heads_men_2` | `people_heads/` max ... zak, victim (lilac) |
+| cat heads | `heads_cats_1` | `cats_heads/` woman_01 ... woman_12 |
+| tom-cat and mouse | `heads_cats_2` | `cats_heads/` man_01 ... man_12, victim (mouse) |
+| Christmas cast | `heads_christmas` | `christmas_heads/` santa ... noel |
+| clothing sprites | `overlays` | `overlays/` hat_01, hat_02, scarf_01, glasses_01 ... 03 |
+| Christmas pixel art sheet | `christmas_lost` | `christmas/` lost_mitten ... lost_toy_train |
+| Christmas carpet | `floor_festive_carpet` | `floors/festive_carpet.png` |
+| floor tile | `floor_tile` | `floors/tile.png` |
+| game objects sheet | `places_objects_1` | `objects/` beanbag ... cart |
+| object sheet (3 x 3) | `places_objects_2` | `objects/` speaker ... postbox |
+| object sheet (slots) | `objects_long` | `wide/` long_table ... corner_counter |
+| auto rickshaw | `places_wide` | `wide/rickshaw.png` |
+
+- **The sheets have a transparent background and thin black lines.** An image
+  viewer shows them as black with grey lines, which is what they were first
+  taken for. They are cut as they are; nobody removed a background. The cutter
+  can also clear a sheet that really is on solid black (`without_black`: what
+  is black and reached from the rim, and large black holes; grid lines as long
+  thin runs; cells from the lines, or from an even split where a line is not
+  found, and it says which). That path was tried only on the first sheets
+  flattened onto black, not on a sheet delivered so.
+- **The heads did not follow the morning's chart**, as expected. Measured, as
+  fractions of the cell (eye spacing; eye line):
+
+  | Sheet | Eye spacing | Eye line y | Eyes found by the cutter |
+  |---|---|---|---|
+  | `heads_women_1` | 0.24 to 0.25 | 0.53 | 12 of 12 |
+  | `heads_women_2` | 0.21 to 0.22 | 0.53 to 0.54 | 9 of 10 (Nora as the others) |
+  | `heads_men_1` | 0.23 to 0.24 | 0.54 to 0.55 | 12 of 12 |
+  | `heads_men_2` | 0.25 | 0.54 | 9 of 11 (Ned and the victim as the others) |
+  | `heads_cats_1` | 0.26 to 0.27 | 0.52 | 7 of 12 (five as the others) |
+  | `heads_cats_2` | 0.27 to 0.29 | 0.52 to 0.57 | 7 of 13 (six as the others) |
+  | `heads_christmas` | 0.21 (Santa) to 0.31 (Pebble) | 0.53 to 0.64 | 6 of 8 (Santa and Ginger by hand, `EYES`) |
+
+  The morning's chart said 0.26 and 0.55. Within a sheet the heads agree to a
+  hundredth; between sheets they differ by a fifth in size. The top of a bald
+  skull is 1.51 to 1.54 eye spacings above the eye line (Gus, Otto, the lilac
+  victim); a person's drawing ends 1.3 to 1.7 spacings below it (chin and
+  collar), a cat's about 1.0 below without its bow. The eyes of cats with
+  orange or brown fur are not found (iris and fur are alike in colour); those
+  cats take the place of the others on their sheet, which the pictures confirm.
+- **The pieces were drawn large in the middle of their cells**, not at the
+  chart's places: the hats 0.78 of the cell wide (the chart said 0.70, at the
+  top), the glasses 0.73 wide (0.46), the scarf 0.56 wide and low in its cell.
+  The lenses were transparent inside as they came.
+- **So everything is moved onto the chart when it is cut** (12.2), and the
+  chart was set from these measurements: eyes 0.22 apart on y
+  0.56. Reason for the size: the game shows a head in a round
+  window whose radius is 0.47 of the tile (`lib/widgets/piece.dart`: the ring
+  is 0.12 of the radius and the tile is laid into the circle inside it). With
+  eyes 0.22 apart a head with a hat on reaches from y 0.05 to 0.96 and fits;
+  at the morning's 0.26 the hats and the big hair were cut off.
+- **Checked by pictures**: `output/shots/art_2026-12-01/heads_*.png` show every
+  head as the game draws it (pale disc, dark ring) bare, with glasses, with a
+  hat, with a scarf, with hat and glasses and with all three, at 128 and at 40
+  pixels. On all 44 people, 24 cats, the mouse and the lilac head the glasses
+  sit on the eyes and the hat on the head. At Christmas the glasses sit on the
+  eyes of all eight; a hat laid over a character's own hat looks wrong, which
+  is why the cast is drawn again bare; the penguin and the snowman come out
+  small.
+- **The long objects are not all seen from straight above.** The corner sofa,
+  the hedge, the long bench and the rickshaw are; the long table shows its
+  legs; the counter, the bookcase, the long sofa, the fence and the lower arm
+  of the corner counter are seen from the front. All nine fill their squares
+  (256 x 128, 384 x 128, 256 x 256 with the top-right quarter empty). The
+  frames of the slots were drawn one inside the other in places, so the cutter
+  clears every thin black line with nothing drawn on either side before it
+  cuts (`cut_long`).
+- **Both floors pass and replaced the old ones.** `tile.png`: six by six small
+  tiles to a square, brightness 225 (115 wanted): it reads as a fine texture,
+  not as a second grid. `festive_carpet.png`: brightness 194 (150 wanted),
+  saturation 0.21 (0.35 or less wanted; the old one 0.62): a red sack, Santa
+  and the fireplace stand out on it. A floor drawn again on its own now
+  replaces the one in use only when it passes (`cut_floors`, `alone`), and is
+  not trimmed at its rim, so that it still runs on into its copies.
+- **The prompt that made a sheet is kept** in `sprites/prompts/<name>.txt` and
+  is no longer rewritten when the script changes (it was until this day, so
+  the record followed the script).
+
+### 12.5 The lost things after the evening of 2026-12-01
+
+- **The lost reindeer is retired; a toy drum takes its place** (owner, the same
+  evening). Reason: reindeer are characters now. `lost_reindeer.png` stays on
+  disk, unused. The drum is one drawing on a sheet of its own,
+  `christmas_lost_2`, cut to `assets/art/christmas/lost_toy_drum.png` the same
+  day (12.8). The ten things to lose are: present, star, bell, mitten, candy
+  cane, snow globe, stocking, wreath, toy train, toy drum (`lostThings` in
+  `lib/engine/model.dart`), and all ten are drawn (`drawnLostThings` is 10).
+
+### 12.6 Objects of several squares: catalogue, plan, sheets
+
+Three rulings of the owner on the evening of 2026-12-01:
+
+- "can you please ensure that each room type has several L-shaped, or multiline
+  objects that can be used?" So there is a catalogue of such objects and a plan
+  that gives every area of the sixteen places in the packs at least three of
+  them. The plan is a proposal from the art side; `lib/data/` is changed from
+  it by whoever owns `lib/`. It is `LONG_OBJECTS` and `LONG_ADD` in
+  `tool/write_sprite_prompts.py`, checked on every run (an area with fewer
+  than three stops the script) and written to
+  `output/prompts/long_objects_plan.json`. The sixteen places that wait
+  (`lib/data/more_settings.dart`) have a plan of their own since 2026-12-01
+  (12.13).
+- "Please differentiate between horizontal and vertical." Until then an object
+  was drawn once, lying left to right, and the game turned the picture. That
+  looks wrong for anything not seen exactly from above, and most of what came
+  back is seen from the front. So every line object has a lying drawing and a
+  standing one, and a corner object one drawing for each of its four ways
+  round. **The game turns nothing**; where a drawing is missing it may fall
+  back to `wide/<name>.png` turned, as before.
+- "We can have two variants for each object type, for variety." Both variants
+  are the same kind of thing in other colours; the player reads the same word.
+
+The catalogue: 45 objects (29 of two squares, 10 of three,
+6 corner pieces), 27 of them new; `big rock` (two squares, blocks) was added
+on 2026-12-01 by the room audit and is the 46th (12.8). One name has one
+shape, EXCEPT fence and hedge, which are a line and also a corner piece
+(owner, 2026-12-01; 12.8); a name is either to be on or blocking,
+everywhere. A landmark stands at most once in an area.
+"Areas" counts the areas of the plan it stands in (the rickshaw belongs to a
+place that waits). "Drawing" says whether the object had a drawing when the
+plan was made ("drawn") or was new; since the night of 2026-12-01 all 46 are
+drawn, each way they lie and in both variants (12.8 to 12.12; every object
+has its files in `assets/art/wide/`).
+
+| Object | Shape | A person | Landmark | Drawing | Areas | Variant 1; variant 2 |
+|---|---|---|---|---|---|---|
+| bed | two | on it | - | drawn | 8 | a blue quilt and a mid-brown frame; a red-and-cream checked blanket and a dark frame |
+| car | two | on it | yes | drawn | 2 | bright red; sky blue with a cream roof |
+| boat | two | on it | yes | drawn | 6 | plain brown wood; painted cream with a blue rim |
+| tractor | two | on it | yes | drawn | 3 | green; red with grey wheels |
+| lifeboat | two | on it | yes | drawn | 2 | orange with a cream rim; yellow with a dark-blue rim |
+| canoe | two | on it | yes | drawn | 5 | golden-yellow wood; red with cream ends |
+| sofa | two | on it | - | drawn | 8 | teal; warm orange with brown arms |
+| sleigh | two | on it | yes | drawn | 7 | red with green seats; dark green with red seats |
+| rickshaw | two | on it | yes | drawn | 0 | a yellow body with a green roof; a black body with a yellow roof |
+| long table | two | blocks | - | drawn | 26 | dark brown wood, cream plates, two candles and a bowl of fruit; a pale-green tablecloth, a soup tureen and a cake on a stand |
+| counter | two | blocks | - | drawn | 22 | a grey stone top with a brass till, jars and a bread board, on dark wood; a pale wooden top with a cake stand, a coffee machine and cups, on a dark-blue cabinet |
+| bookcase | two | blocks | - | drawn | 9 | a mid-brown wooden frame; a cream-painted frame, with a globe and a small plant among the books |
+| hedge | two | blocks | - | drawn | 15 | dark green with small red berries; lighter green with small cream flowers |
+| long sofa | three | on it | - | drawn | 7 | mustard yellow; plum purple with cream piping |
+| long bench | three | on it | - | drawn | 44 | pale honey-coloured wood; park-green painted slats on dark iron ends |
+| fence | three | blocks | - | drawn | 24 | dark brown wood; painted cream-white |
+| corner sofa | ell | on it | - | drawn | 5 | soft coral pink; olive green |
+| corner counter | ell | blocks | - | drawn | 19 | a grey stone top on dark wood; a cream top on a red cabinet, with a cooker ring in the corner cell instead of the sink |
+| wardrobe | two | blocks | - | new | 14 | dark walnut wood; painted pale blue with brass knobs |
+| long rug | three | on it | - | new | 18 | warm red with a cream border; blue with a sand-coloured zigzag border |
+| picnic blanket | two | on it | - | new | 14 | red-and-cream check; blue-and-cream check |
+| log pile | three | blocks | - | new | 21 | brown bark with pale ends; birch logs with cream-white bark and a little moss |
+| ladder | three | blocks | - | new | 14 | pale wood; red-painted metal |
+| clothes rack | two | blocks | - | new | 6 | a dark metal rail with coats of many colours; a wooden rail with cream and blue clothes |
+| piano | two | blocks | yes | new | 5 | glossy black; warm brown wood |
+| pool table | two | blocks | yes | new | 3 | green cloth; blue cloth |
+| bathtub | two | blocks | yes | new | 1 | a cream tub with pale-blue water; a copper-coloured tub with pink foam |
+| display case | two | blocks | - | new | 6 | a dark wooden base; a cream base with gold trim |
+| blackboard | two | blocks | yes | new | 1 | a dark-green board; a black board |
+| trough | two | blocks | - | new | 5 | made of wooden planks; made of grey stone |
+| wagon | two | on it | yes | new | 9 | plain wood; painted green with red wheels |
+| raft | two | on it | - | new | 5 | brown logs; pale bamboo with a small red flag at one corner |
+| footbridge | three | on it | yes | new | 7 | brown wood; grey planks with red-painted rails |
+| fallen tree | three | on it | - | new | 7 | brown bark with patches of moss; pale birch bark |
+| volleyball net | three | blocks | yes | new | 4 | a cream net on red posts; a net with a yellow top band on blue posts |
+| surfboard | two | blocks | - | new | 3 | yellow with a red stripe; turquoise with cream flowers |
+| air mattress | two | on it | - | new | 2 | blue and cream stripes; bright pink |
+| diving board | two | on it | yes | new | 1 | a pale-blue plank on a grey base; a cream plank on a red base |
+| slide | two | on it | yes | new | 1 | a red chute with blue steps; a yellow chute with green steps |
+| seesaw | two | on it | yes | new | 1 | a green plank with red seats; a blue plank with yellow seats |
+| bus | three | on it | yes | new | 2 | red; cream with a green stripe along each side |
+| corner desk | ell | blocks | - | new | 13 | oak wood; a cream-white desk with a green lamp |
+| corner bench | ell | on it | - | new | 29 | honey-coloured wood; painted teal, with a striped cushion on each seat |
+| flower bed | ell | blocks | - | new | 9 | red and yellow tulips; purple and cream flowers with a brick edge |
+| reeds | ell | blocks | - | new | 5 | green stalks with brown heads; golden autumn stalks, with one lily pad at their foot |
+
+The plan: what stands in each area. The objects an area listed in `lib/data/`
+that day come first; the rest is added. `lib/data/` was changed from it, and
+then by the room audit of the same day (`docs/Settings.md`, which has the
+lists as they are); where the two differ, the data holds. The Hotel's "Room 1"
+and "Room 2" of the plan are the Suite and the Attic since that audit
+(`LONG_ADD` still says "Room 1" and "Room 2"). Every area has at least three; three
+storerooms have nothing a person can be on (Pantry, Store Room, Stalls), which
+suits them. Where three plausible objects were hard: the Garage (car, ladder,
+log pile), the Cave (log pile, ladder, picnic blanket), the Rocks of the beach
+(picnic blanket, canoe, log pile as driftwood), the Hold of the ship (ladder,
+log pile as timber, canoe), the Engine of the train (corner desk as the
+driver's desk, log pile as fuel, long bench), the Hay Loft and the Frozen Pond
+(a long bench for skaters, a footbridge, frozen reeds, the sleigh).
+
+| Place | Area | Objects of several squares |
+|---|---|---|
+| home | Kitchen | long table, counter, corner counter, corner bench |
+| home | Bedroom | bed, bookcase, wardrobe, long rug, corner desk |
+| home | Bathroom | bathtub, long rug, wardrobe |
+| home | Living Room | long table, bookcase, corner sofa, sofa, long sofa, piano, long rug |
+| home | Hall | bookcase, long rug, wardrobe, clothes rack, long bench |
+| home | Garden | hedge, flower bed, picnic blanket, fence, long bench |
+| home | Garage | car, ladder, log pile |
+| beach | Sand | picnic blanket, surfboard, volleyball net, boat |
+| beach | Sea | boat, raft, canoe, air mattress, surfboard |
+| beach | Pier | long bench, corner bench, fence |
+| beach | Cafe | counter, corner counter, long table, corner bench |
+| beach | Dunes | fence, picnic blanket, surfboard, log pile |
+| beach | Rocks | picnic blanket, canoe, log pile |
+| forest | Clearing | fence, log pile, picnic blanket, fallen tree |
+| forest | Pines | log pile, fallen tree, fence |
+| forest | Lake | boat, canoe, raft, footbridge, reeds |
+| forest | Cabin | bed, long table, corner bench, wardrobe |
+| forest | Path | fence, fallen tree, footbridge, log pile |
+| forest | Cave | log pile, ladder, picnic blanket |
+| city | Street | car, long bench, bus, fence, hedge |
+| city | Shop | counter, corner counter, bookcase, clothes rack, display case, long bench |
+| city | Cafe | counter, corner counter, long table, corner bench |
+| city | Square | hedge, long bench, flower bed, corner bench, bus |
+| city | Bank | counter, corner counter, long bench, corner desk |
+| city | Park | hedge, long bench, flower bed, picnic blanket, fence |
+| farm | Barn | tractor, ladder, trough, wagon |
+| farm | Field | tractor, fence, wagon, trough, picnic blanket |
+| farm | Yard | tractor, fence, trough, log pile, wagon |
+| farm | House | bed, long table, wardrobe, corner bench, sofa |
+| farm | Pond | boat, raft, footbridge, reeds |
+| farm | Orchard | fence, ladder, wagon, picnic blanket |
+| school | Classroom | bookcase, corner desk, blackboard, long table, long bench |
+| school | Library | bookcase, long table, corner desk, long sofa |
+| school | Gym | long bench, corner bench, volleyball net |
+| school | Hall | long bench, clothes rack, long rug, corner bench |
+| school | Canteen | long table, counter, corner bench, long bench |
+| school | Yard | hedge, long bench, fence, flower bed, volleyball net |
+| train | Engine | corner desk, log pile, long bench |
+| train | First Class | long sofa, sofa, long table, long rug |
+| train | Second Class | long bench, corner bench, long rug |
+| train | Dining Car | counter, long table, corner counter, corner bench |
+| train | Sleeper | bed, wardrobe, long rug |
+| train | Luggage Car | clothes rack, ladder, wardrobe, long bench |
+| ship | Deck | lifeboat, long bench, corner bench, ladder |
+| ship | Bridge | corner desk, long table, long bench |
+| ship | Cabin | bed, wardrobe, corner desk, long rug |
+| ship | Galley | counter, corner counter, long table, corner bench |
+| ship | Hold | ladder, log pile, canoe |
+| ship | Bow | long bench, corner bench, lifeboat |
+| camp | Fire Ring | long bench, fallen tree, log pile, picnic blanket |
+| camp | Tents | picnic blanket, log pile, fallen tree |
+| camp | Lake | canoe, boat, raft, footbridge, reeds |
+| camp | Woods | fallen tree, log pile, fence |
+| camp | Field | long table, picnic blanket, volleyball net, fence |
+| camp | Kitchen | long table, counter, corner counter, corner bench |
+| hotel | Lobby | sofa, corner counter, corner sofa, long sofa, piano, long rug |
+| hotel | Suite | bed, wardrobe, corner desk, long rug |
+| hotel | Attic | bed, wardrobe, sofa, long rug |
+| hotel | Bar | sofa, counter, long sofa, piano, pool table, corner counter |
+| hotel | Pool | air mattress, diving board, hedge, long bench |
+| hotel | Kitchen | corner counter, counter, long table, corner bench |
+| hotel | Garden | hedge, flower bed, long bench, picnic blanket |
+| park | Lawn | hedge, long bench, picnic blanket, flower bed, fence |
+| park | Playground | slide, seesaw, long bench, fence |
+| park | Pond | boat, raft, footbridge, reeds |
+| park | Path | hedge, long bench, fence, flower bed, footbridge |
+| park | Rose Garden | hedge, flower bed, long bench, corner bench |
+| park | Cafe | counter, corner counter, long table, corner bench |
+| museum | Hall | long bench, corner bench, long rug, display case |
+| museum | Gallery | long bench, display case, corner bench, long rug |
+| museum | Dino Room | display case, long bench, corner bench |
+| museum | Gift Shop | counter, bookcase, display case, corner counter, long bench |
+| museum | Cafe | counter, corner counter, long table, corner bench |
+| museum | Garden | hedge, flower bed, long bench, fence |
+| cabin | Parlour | corner sofa, sofa, long sofa, piano, long rug |
+| cabin | Bedroom | bed, wardrobe, long rug, corner desk |
+| cabin | Kitchen | long table, counter, corner counter, corner bench |
+| cabin | Hall | bookcase, long rug, clothes rack, long bench |
+| cabin | Pantry | counter, ladder, wardrobe |
+| cabin | Porch | long bench, corner bench, log pile |
+| cabin | Snowy Yard | sleigh, fence, log pile, hedge |
+| workshop | Toy Bench | long table, corner desk, long bench |
+| workshop | Paint Room | long table, corner desk, ladder, long bench |
+| workshop | Wrapping Room | long table, counter, long rug, corner counter |
+| workshop | Store Room | ladder, bookcase, wardrobe |
+| workshop | Mail Room | counter, corner counter, corner desk, long bench |
+| workshop | Break Room | long table, long bench, sofa, corner sofa, pool table |
+| workshop | Loading Bay | sleigh, wagon, ladder, log pile |
+| stable | Stalls | trough, fence, ladder |
+| stable | Hay Loft | ladder, log pile, long bench |
+| stable | Tack Room | long bench, clothes rack, corner bench, wardrobe |
+| stable | Sleigh Shed | sleigh, ladder, log pile, wagon |
+| stable | Paddock | fence, trough, hedge, log pile, wagon |
+| stable | Frozen Pond | long bench, footbridge, reeds, sleigh |
+| stable | Pine Wood | fence, fallen tree, log pile, sleigh |
+| village | Market | wagon, long table, long bench, counter |
+| village | Square | long bench, corner bench, hedge, sleigh |
+| village | Bakery | counter, corner counter, long table, display case, corner bench |
+| village | Post Office | counter, corner counter, corner desk, long bench |
+| village | Ice Rink | long bench, corner bench, fence |
+| village | Snowy Lane | sleigh, fence, hedge, log pile, wagon |
+| village | Inn | long table, corner sofa, long sofa, piano, pool table, counter |
+
+The sheets, in the order they were asked for (all are drawn and cut but
+`objects_long_24`, which came back flat and was superseded: 12.11). The first
+seven complete the objects already in the game; the others bring new objects,
+those that serve most areas first. Later sheets (`objects_long_25` to `_35`)
+are in 12.8 to 12.12. Every cell is a square holding one drawing: a lying drawing
+is a wide strip, a standing one a tall strip, a corner piece fills three
+quarters. Reason for square cells in a plain grid: that is what came back
+regular. The files are in `assets/art/wide/`; a new object's first drawing is
+also saved as `<name>.png`.
+
+| Sheet | Grid | Cells cut to |
+|---|---|---|
+| `objects_long_2` | 3 x 3 | `long_bench_v1`, `long_bench_h2`, `long_bench_v2`, `hedge_v1`, `hedge_h2`, `hedge_v2`, `fence_v1`, `fence_h2`, `fence_v2` |
+| `objects_long_3` | 3 x 3 | `long_table_v1`, `long_table_h2`, `long_table_v2`, `counter_v1`, `counter_h2`, `counter_v2`, `bookcase_v1`, `bookcase_h2`, `bookcase_v2` |
+| `objects_long_4` | 3 x 3 | `bed_v1`, `bed_h2`, `bed_v2`, `sofa_v1`, `sofa_h2`, `sofa_v2`, `long_sofa_v1`, `long_sofa_h2`, `long_sofa_v2` |
+| `objects_long_5` | 3 x 3 | `boat_v1`, `boat_h2`, `boat_v2`, `canoe_v1`, `canoe_h2`, `canoe_v2`, `lifeboat_v1`, `lifeboat_h2`, `lifeboat_v2` |
+| `objects_long_6` | 3 x 3 | `car_v1`, `car_h2`, `car_v2`, `tractor_v1`, `tractor_h2`, `tractor_v2`, `sleigh_v1`, `sleigh_h2`, `sleigh_v2` |
+| `objects_long_7` | 4 x 2 | `corner_counter_nw1`, `corner_counter_se1`, `corner_counter_sw1`, `corner_counter_ne2`, `corner_counter_nw2`, `corner_counter_se2`, `corner_counter_sw2`, - |
+| `objects_long_8` | 4 x 2 | `corner_sofa_nw1`, `corner_sofa_se1`, `corner_sofa_sw1`, `corner_sofa_ne2`, `corner_sofa_nw2`, `corner_sofa_se2`, `corner_sofa_sw2`, - |
+| `objects_long_9` | 4 x 2 | `log_pile_h1`, `log_pile_v1`, `log_pile_h2`, `log_pile_v2`, `picnic_blanket_h1`, `picnic_blanket_v1`, `picnic_blanket_h2`, `picnic_blanket_v2` |
+| `objects_long_10` | 4 x 2 | `long_rug_h1`, `long_rug_v1`, `long_rug_h2`, `long_rug_v2`, `wardrobe_h1`, `wardrobe_v1`, `wardrobe_h2`, `wardrobe_v2` |
+| `objects_long_11` | 4 x 2 | `corner_bench_ne1`, `corner_bench_nw1`, `corner_bench_se1`, `corner_bench_sw1`, `corner_bench_ne2`, `corner_bench_nw2`, `corner_bench_se2`, `corner_bench_sw2` |
+| `objects_long_12` | 4 x 2 | `ladder_h1`, `ladder_v1`, `ladder_h2`, `ladder_v2`, `clothes_rack_h1`, `clothes_rack_v1`, `clothes_rack_h2`, `clothes_rack_v2` |
+| `objects_long_13` | 4 x 2 | `corner_desk_ne1`, `corner_desk_nw1`, `corner_desk_se1`, `corner_desk_sw1`, `corner_desk_ne2`, `corner_desk_nw2`, `corner_desk_se2`, `corner_desk_sw2` |
+| `objects_long_14` | 4 x 2 | `wagon_h1`, `wagon_v1`, `wagon_h2`, `wagon_v2`, `trough_h1`, `trough_v1`, `trough_h2`, `trough_v2` |
+| `objects_long_15` | 4 x 2 | `footbridge_h1`, `footbridge_v1`, `footbridge_h2`, `footbridge_v2`, `raft_h1`, `raft_v1`, `raft_h2`, `raft_v2` |
+| `objects_long_16` | 4 x 2 | `fallen_tree_h1`, `fallen_tree_v1`, `fallen_tree_h2`, `fallen_tree_v2`, `volleyball_net_h1`, `volleyball_net_v1`, `volleyball_net_h2`, `volleyball_net_v2` |
+| `objects_long_17` | 4 x 2 | `flower_bed_ne1`, `flower_bed_nw1`, `flower_bed_se1`, `flower_bed_sw1`, `flower_bed_ne2`, `flower_bed_nw2`, `flower_bed_se2`, `flower_bed_sw2` |
+| `objects_long_18` | 4 x 2 | `piano_h1`, `piano_v1`, `piano_h2`, `piano_v2`, `pool_table_h1`, `pool_table_v1`, `pool_table_h2`, `pool_table_v2` |
+| `objects_long_19` | 4 x 2 | `display_case_h1`, `display_case_v1`, `display_case_h2`, `display_case_v2`, `blackboard_h1`, `blackboard_v1`, `blackboard_h2`, `blackboard_v2` |
+| `objects_long_20` | 4 x 2 | `reeds_ne1`, `reeds_nw1`, `reeds_se1`, `reeds_sw1`, `reeds_ne2`, `reeds_nw2`, `reeds_se2`, `reeds_sw2` |
+| `objects_long_21` | 4 x 2 | `surfboard_h1`, `surfboard_v1`, `surfboard_h2`, `surfboard_v2`, `air_mattress_h1`, `air_mattress_v1`, `air_mattress_h2`, `air_mattress_v2` |
+| `objects_long_22` | 4 x 2 | `bathtub_h1`, `bathtub_v1`, `bathtub_h2`, `bathtub_v2`, `diving_board_h1`, `diving_board_v1`, `diving_board_h2`, `diving_board_v2` |
+| `objects_long_23` | 4 x 2 | `slide_h1`, `slide_v1`, `slide_h2`, `slide_v2`, `seesaw_h1`, `seesaw_v1`, `seesaw_h2`, `seesaw_v2` |
+| `objects_long_24` | 4 x 2 | `bus_h1`, `bus_v1`, `bus_h2`, `bus_v2`, `rickshaw_v1`, `rickshaw_h2`, `rickshaw_v2`, - |
+
+The cutter (`cut_long_sheet`) fits a lying drawing into N x 1 squares, a
+standing one into 1 x N, a corner piece into 2 x 2, and says so when a drawing
+lies the wrong way, is too short for its squares, or has its empty quarter in
+the wrong place. Every such sheet was cut on 2026-12-01 (12.8 to 12.12). Whether a
+drawing is a corner piece is read from its name (`_ne1` ...), not from its
+object, since a fence and a hedge are both.
+
+### 12.7 What section 12 said on the morning of 2026-12-01 and no longer holds
+
+Moved to `docs/History.md` ("The late evening of 2026-12-01") on 2026-12-01.
+
+### 12.8 The second batch of 2026-12-01: what arrived, what was cut, what is asked for again
+
+Sixteen images, in `input/new6/`, copied to `sprites/` under their sheet
+names. Every sheet holds what its prompt listed, cell for cell. Looked at on
+the contact sheets of `output/shots/art_round3/` (`shots.py` there makes
+them).
+
+| Image | Sheet | Cut to | Not cut, or short |
+|---|---|---|---|
+| Christmas cast heads | `heads_christmas_2` | `christmas_heads/` santa ... noel (replaced), dasher, comet, blitzen, vixen | - |
+| character heads | `heads_victims` | `people_heads/` vera ... val | - |
+| mouse heads | `heads_mice` | `cats_heads/` mouse_vera ... mouse_val | - |
+| she-cat heads | `heads_cats_3` | `cats_heads/` woman_01 ... woman_12 (replaced) | - |
+| tom-cat heads | `heads_cats_4` | `cats_heads/` man_01 ... man_12 (replaced) | - |
+| hat sheet | `overlays_2` | `overlays/hat_04` (straw hat) | the other seven hats |
+| glasses and scarves | `overlays_3` | `overlays/glasses_04` ... `glasses_09` | all six scarves |
+| toy drum | `christmas_lost_2` | `christmas/lost_toy_drum.png` | - |
+| large objects | `objects_long_2` | `wide/` long_bench_h2, hedge_v1, hedge_h2, hedge_v2, fence_h2 | long_bench_v1, _v2, fence_v1, _v2 |
+| game objects | `objects_long_3` | `wide/` long_table, counter, bookcase: _v1, _h2, _v2 | - |
+| furniture | `objects_long_4` | `wide/` bed, sofa, long_sofa: _v1, _h2, _v2 | long_sofa_h2 is short |
+| boat sprites | `objects_long_5` | `wide/` boat, canoe, lifeboat: _v1, _h2, _v2 | - |
+| object sprite sheet | `objects_long_6` | `wide/` car, tractor, sleigh: _v1, _h2, _v2 | - |
+| corner counter | `objects_long_7` | `wide/corner_counter_` nw1, se1, sw1, ne2, nw2, se2, sw2 | - |
+| corner sofa | `objects_long_8` | `wide/corner_sofa_` nw1, se1, sw1, ne2, nw2, se2, sw2 | - |
+| log pile and picnic blanket | `objects_long_9` | `wide/` log_pile, picnic_blanket: _h1, _v1, _h2, _v2, and `log_pile.png`, `picnic_blanket.png` | log_pile_h1, _h2 are short |
+
+Thirty-two files were replaced (the 24 cats and the 8 hatted Christmas
+heads); every other file that existed before is byte for byte what it was.
+
+- **The sheets came on white, and the cutter now clears white itself**
+  (`without_white`, `load`). Fifteen of the sixteen were opaque, white with
+  black lines (the victims' sheet was transparent, like the first batch).
+  Until this day a sheet on white was refused. White is background where it
+  belongs to a large white region (a cell, the margin, the gutter between two
+  frames) and where a drawing closes in a large patch of it (a lens, the gap
+  between two pickets); the pale edge next to it goes too. On a sheet of heads
+  only a very large closed patch is cleared. Reason: white hair has pure
+  white lights in it, and Santa lost a patch of his hair to the rule for
+  objects. The mouse sheet has a thick black frame, so a sheet is on white
+  when a third of it is white, asked before its rim is looked at.
+- **The owner then saved fourteen of the sheets again with the background
+  removed** (16:36 to 16:39 that day: "i've updated the input/new6 so that
+  they now have alpha removed, i think we need to re-cut them"). Both versions
+  were cut and compared tile by tile (`compare_sources.py`): they agree to a
+  few edge pixels on every tile (at most 0.8% of a tile's pixels), with two
+  exceptions in favour of the first version: the cream fence (`fence_h2`)
+  keeps white between its pickets in the second version, where the floor
+  must show through, and Juniper's eyes are not found on it. So the game's
+  files are cut from the first, opaque version, which is what is in
+  `sprites/`; nothing needs cutting again, and a sheet may be handed over in
+  either form.
+- **The Christmas cast is truly bare: all twelve.** No head has a hat,
+  glasses or a scarf drawn in. Santa keeps the edge of his red collar and the
+  two elves a collar edge, as asked; nothing else is at any neck. So no
+  character of the cast "always wears" anything. Santa, Mrs Claus and Noel
+  have eyes the cutter does not find (brown, with a light, under dark brows):
+  measured by hand, `EYES`.
+- **No cat has a bow or a collar** (`cats_old_new.png`). The she-cats have
+  eyelashes; the tom-cats broader faces.
+- **The victims have longer faces than the other people**: fitted by the eyes
+  like everybody, their heads are as wide as the others (0.62 of the tile)
+  but reach from y 0.12 to the bottom of the tile where the men of
+  `heads_men_1` end at 0.88, so a scarf lies across the chin of Victor,
+  Vince, Vlad, Vanda and Val. They are in the game as they are; it shows on
+  `heads_victims.png`.
+
+**Hats and scarves are drawn AS WORN, on a mannequin** (owner, 2026-12-01, on
+the two sheets: "please check the scarves generated. I don't think these can
+be added on top of the character profile images. Perhaps we need to generate
+differently these scarves so that they can be attached on the bottom of the
+heads. Same goes for some of the hats. These should not appear empty like
+the christmas hat or the french carmine red bonnet.").
+
+- What came back: a piece drawn ALONE is drawn as an object lying on a table.
+  The six scarves are closed loops seen from above, with the hole for the
+  neck showing; the bobble hat and the beret show their hollow inside; the
+  other hats are seen from above and are tall for their width.
+- So `overlays_4` (the same eight hats, `hat_03` to `hat_10`) and
+  `overlays_5` (the same six scarves, `scarf_02` to `scarf_07`) draw each
+  piece on a plain MANNEQUIN HEAD that has the size and the eye points of
+  the head chart: an egg-shaped head in one flat colour with two dark eye
+  dots. A hat sits on the skull with its lower edge across the forehead and
+  nothing of its inside showing; of a scarf only the FRONT is drawn, a band
+  that comes from behind the jaw, crosses under the chin and hangs down with
+  one end, with no ring behind the neck. Reason: the image tool then fits the
+  piece to a head, and the piece is drawn as it is seen on one.
+- **The mannequin is lime green** (#7FD858; `MANNEQUIN`), not grey. Reason:
+  the cutter tells mannequin from piece by colour alone, and the pieces use
+  grey (the teal-and-grey scarf, the charcoal bowler, tweed). No hat or scarf
+  has that green; the prompts forbid green on these sheets, and the flat cap,
+  grey-green on the first sheet, is grey-brown there.
+- **How such a sheet is cut** (`off_mannequin`, `cut_overlays`): the green is
+  found, then the two dark dots that lie in it, level with each other; the
+  cell is scaled and moved so that the dots land on the chart's eye points,
+  exactly as a head is; green, dots and their soft greenish edge are erased;
+  what is left is the piece. Tried on made-up sheets with mannequins of
+  different sizes and places (`test_mannequin.py`, `test_mannequin.png`), and
+  on the drawn sheets `overlays_4` and `overlays_5` the same evening (12.9).
+- **A piece that looks wrong on a head is not in the game** (`OVERLAY_UNUSABLE`).
+  Reason: the game picks among the files that exist. Not cut: `hat_06`
+  (bobble hat) and `hat_07` (beret), hollow; `scarf_02` to `scarf_07`,
+  rings; and `hat_03`, `hat_05`, `hat_08`, `hat_09`, `hat_10`, which fail the
+  check below. `overlays_rejected.png` shows them on heads. The numbers are
+  kept: `overlays_4` and `overlays_5` draw the same kinds under the same
+  numbers, and are cut over the earlier sheets, so `hat_04` was replaced too
+  when `overlays_4` came (12.9).
+
+**The registration check** (owner, the same day: "please make sure that the
+characters and glasses are scaled so that the distance between their eyes is
+consistent with the glasses size. Same goes for the hats and scarves").
+
+- Moving every head and piece onto the chart was a rule (12.2); it is now
+  also measured. After a tile is made, its anchors are measured ON THE TILE:
+  the two eyes of a head (found again on the tile where the cutter found them
+  on the sheet), the middles of the two lenses of a pair of glasses, the
+  middle, the lower edge and the width of a hat, the top edge of a scarf and
+  whether it reaches below the chin line.
+- **An anchor more than 5% of the tile off its target fails**: the tile is
+  not written, the reason is printed, and the cutter ends with an error
+  after everything else is cut (`registered`, `LIMIT`). Reason for 5%: at 40
+  pixels that is two pixels, the most a pair of glasses can be off and still
+  sit on the eyes.
+- **A hat must be at least as wide as the skull** (0.58 of the tile).
+  Reason: a hat is fitted between the top of the tile and the hat line, so a
+  hat that is tall for its width comes out narrow, a toy hat on a head. Five
+  hats of `overlays_2` failed on this (0.52, 0.51, 0.51, 0.43, 0.37 wide);
+  the flat cap missed by 0.007.
+- The table is written on every run to
+  `output/shots/art_round3/registration.txt`. On 2026-12-01: 130 heads, worst
+  offset 0.013 (Tinsel's left eye); 9 glasses, worst 0.008; 3 hats, worst
+  0.025; 1 scarf, 0.002; none failed. 24 heads have no eyes the cutter finds
+  (12.4) and are placed like the others of their sheet: the table says "as
+  the others" for them, and their numbers are assumed, not measured.
+
+**Fence and hedge: a line and a corner under one name** (owner, the same day,
+on `objects_long_2` and on two screens of the game, `input/problem12.jpeg`
+and `problem13.jpeg`: "the generated vertical fences look like railroad
+tracks. In case of fences or bushes we should have an L-shape too i guess",
+and "please note that the vertically rotated objects look wrong, that is why
+we should generate separately the vertical objects").
+
+- **One name may have several shapes.** `fence` and `hedge` are a line (three
+  and two squares) and also a corner piece of three squares, four ways round,
+  two variants: `wide/fence_ne1.png` ... `fence_sw2.png`, `wide/hedge_ne1.png`
+  ... (`LONG_CORNER_TOO`; sheets `objects_long_26` and `objects_long_27`).
+  Reason: a fence and a hedge run round a garden, and the player reads the
+  same word for the run and for the corner. Every other object keeps one
+  shape.
+- **Every standing drawing was looked at beside its lying partner**
+  (`long_pairs_1.png` to `long_pairs_5.png`, `long_pairs_40px.png`): does it
+  read as the same object the other way? Yes: bed, car, boat, tractor,
+  lifeboat, canoe, sofa, sleigh, long table, counter, hedge, long sofa, picnic
+  blanket, log pile; the bookcase too, as a tall bookcase seen from the front.
+  No: the fence (a railway track or a ladder lying on the ground) and the long
+  bench (a slatted crate or a door on two legs). Those four drawings are not
+  in the game (`LONG_UNUSABLE`); the second try, `objects_long_25`, gave the
+  standing fence and long bench the same evening (12.9).
+- **Three lying drawings are too short**: `long_sofa_h2`, `log_pile_h1` and
+  `log_pile_h2` are twice as long as thick where three squares need three
+  times. They read as their object, so they are in the game (they cover the
+  middle square and half of each end square) and are asked for again
+  (`LONG_SHORT`). `bed_h2` (1.5 for two squares) and `bookcase_h2` (1.4) are
+  a little short and are kept.
+- **The second try** is one sheet, `objects_long_25`: fence and long bench
+  standing, both variants; long sofa lying, variant 2; log pile lying, both.
+  The standing fence is asked for as a fence seen ALONG its length: posts with
+  caps one behind the other, a narrow band of picket tops between them, a
+  narrow ground shadow to one side, and in so many words not a railway track
+  or a ladder.
+
+**One-square objects from the room audit** (2026-12-01).
+
+- **A pine tree** (owner, on a forest whose area "Pines" showed the round
+  bush: "if it's called Pines then it should be a pine tree"): a dark pointed
+  conifer on a bare trunk, with no snow and nothing on it, so that one
+  drawing serves the summer forest and the snowy wood. It must not be taken
+  for `tree` (round leafy crown), for `fir tree` (decorated, in a tub) or for
+  `bush` (low, round, berries).
+- **Seven more**, proposed by the room audit of that day and approved by the
+  owner on 2026-12-01: apple tree, rose bush, dune, duck, swim ring (the only
+  one a person can be on), beach ball, paint pot. All eight are on one sheet
+  of 4 x 2 cells, `objects_nature` (`NATURE_OBJECTS`), cut to
+  `assets/art/objects/pine_tree.png`, `apple_tree.png`, `rose_bush.png`,
+  `dune.png`, `duck.png`, `swim_ring.png`, `beach_ball.png`, `paint_pot.png`.
+- **The shelf is drawn again** (audit, approved 2026-12-01): a plain shelf
+  unit of boxes, jars and tins. Reason: it was drawn full of books, the same
+  thing as the two-square `bookcase`. Sheet `objects_shelf`, one drawing; it
+  arrived the same day and replaced `assets/art/objects/shelf.png` (12.9).
+- **A big rock** of two squares (audit, approved 2026-12-01): one long mossy
+  boulder in the style of `rock`, lying and standing, two variants, sheet
+  `objects_long_28`. It is in the catalogue (`LONG_OBJECTS`,
+  `long_objects_plan.json`: "new"); which areas it stands in is the audit's
+  to say in `lib/data/`.
+- **`fir tree` is called "Christmas tree" in the game's text** (owner,
+  2026-12-01). The file stays `assets/art/objects/fir_tree.png`.
+- The prompt writer's checks against `lib/data/` were loosened that day,
+  because the data was changed from the plan while the drawings were still
+  asked for: an object in the data need not have its drawing yet, an object
+  drawn for one set of places may stand in another (the stove in everyday
+  kitchens), the cast may be the twelve, and an area the plan names that the
+  data has renamed is a note, not a stop.
+
+**The one file of prompts** (2026-12-01).
+
+- **A sheet is asked for in 16:9, 1:1, 4:3, 3:4 or 9:16 and in no other
+  shape** (`RATIOS`, `sheet_ratio`). Reason: the owner's image tool refused
+  the 2:1 that 4 x 2 square cells need ("The supported aspect ratios are
+  16:9, 1:1, 4:3, 3:4, and 9:16."). 4 x 2 cells are asked for as 16:9, 3 x 2
+  and 4 x 3 as 4:3, 3 x 3, 2 x 2 and a single drawing as 1:1. The cells are
+  then not always square, and every prompt says so: the cells must be equal
+  and the lines straight, and a drawing keeps its true shape and is never
+  stretched to its cell; the head chart is a square inside the cell. The
+  cutter assumes square cells nowhere (it finds the lines and crops each
+  drawing to itself); the 4 x 2 sheets of this batch came back as 16:9 with
+  cells of 672 x 756 and cut correctly.
+- **`all_prompts.txt` tells the image tool to work one by one** (owner: "please
+  update the prompt and state in the prompt to generate these one by one";
+  she pastes the whole file). The top says so, every heading repeats
+  "Generate this ONE image now, by itself (image n of N). Aspect ratio: ...
+  Save as ...", and the last line closes the list. The file also says that
+  it is complete and replaces every earlier list. All of this is written by
+  the builder, never by hand.
+
+What was still awaited after this batch (23 images) is in `docs/History.md`;
+all of it arrived the same day, and nothing is awaited now (end of 12.12).
+
+### 12.9 The third batch of 2026-12-01: the mannequin sheets and nine more
+
+Twelve images, in `input/new7/`; eleven are in `sprites/` and cut. Contact
+sheets in `output/shots/art_round3/`.
+
+| Image | Sheet | Cut to | Not cut, or kept short |
+|---|---|---|---|
+| hats on mannequin | `overlays_4` | `overlays/hat_03` ... `hat_10` (`hat_04` replaced) | - |
+| scarves on mannequins | `overlays_5` | `overlays/scarf_02` ... `scarf_07` | - |
+| fence sheet | `objects_long_26` | `wide/fence_` ne1 ... sw2 | - |
+| hedge sheet (a JPEG) | `objects_long_27` | `wide/hedge_` ne1 ... sw2 | - |
+| objects (4 x 2) | `objects_nature` | `objects/` pine_tree, apple_tree, rose_bush, dune, duck, swim_ring, beach_ball, paint_pot | - |
+| object sheet (3 x 3) | `objects_long_25` | `wide/` fence_v1, fence_v2, long_bench_v1, long_bench_v2; long_sofa_h2, log_pile_h1, log_pile_h2 and log_pile.png replaced | the last three are still short |
+| store shelf | `objects_shelf` | `objects/shelf.png` (replaced) | - |
+| rug and wardrobe | `objects_long_10` | `wide/` long_rug, wardrobe: .png, _h1, _v1, _h2, _v2 | - |
+| ladder and clothes | `objects_long_12` | `wide/` ladder, clothes_rack: the same five each | - |
+| corner desk | `objects_long_13` | `wide/corner_desk.png` and `corner_desk_` ne1 ... sw2 | - |
+| wagon and trough | `objects_long_14` | `wide/` wagon, trough: the same five each | - |
+| corner bench | (`objects_long_11`) | nothing | all eight: flat plans |
+
+Every empty quarter of the twenty-four corner drawings is where its name
+says. Five files were replaced (`hat_04`, `shelf`, `long_sofa_h2`,
+`log_pile_h1`, `log_pile_h2`, with `log_pile.png`, the copy of h1); every
+other earlier file is byte for byte what it was.
+
+**What the first real mannequin sheets taught** (`overlays_4`, `overlays_5`;
+`worn_hats.png`, `worn_scarves.png`, `worn_enlarged.png`).
+
+- **The mannequin path works on drawn sheets.** The dummy and its two eye
+  dots are found in all fourteen cells, and no green is left on any piece:
+  0 lime pixels on thirteen tiles, 2 on the bobble hat.
+- **The eye dots give a piece its SIZE and its place left to right; its
+  HEIGHT on the tile is set by the piece itself** (`HEAD_TEMPLATE`:
+  `hat_worn_low` 0.42, `scarf_worn_top` 0.80; `edge_between`). Reason: placed
+  by the dots alone, the hats sat on the eyebrows and the brims lay across
+  the glasses (their lower edge between the eyes at y 0.42 to 0.48, the
+  glasses begin at 0.47), because the image tool drew them pulled low; and
+  the scarves lay round the dummy's chin, which is lower (0.85) than the
+  chin of the game's heads (0.82). So:
+  - **a worn hat**: the lower edge of the hat where it crosses the forehead,
+    measured between the eyes, lies on y 0.42. Moved up by 0.00 to 0.06 of
+    the tile (flat cap 0.015, straw 0.016, bowler 0.062, bobble 0.047, beret
+    0.00, cowboy 0.062, top hat 0.060, baseball cap 0.030). 0.42 and not the
+    0.38 of the first hats: a worn hat is pulled down, and its crown needs
+    the room above.
+  - **a hat too tall for the window is made smaller**, about the middle of
+    its lower edge: nothing rises above y 0.02 (the round window ends at 0.03
+    in the middle of the tile). The bobble hat is 0.88 of its size, the top
+    hat 0.98.
+  - **a worn scarf**: the top edge of the band where it crosses under the
+    chin, measured between the eyes, lies on y 0.80, just above the chin
+    line, so that no gap shows between a chin and its scarf. All six moved up
+    by nearly one amount, 0.045 to 0.059 of the tile. The band then lies from
+    y 0.67 (its sides, beside the jaw) to the bottom of the tile; **the end
+    that hangs from the knot runs off the tile and is cut** (by the dots it
+    would reach y 1.24). 86 to 88% of what is left on the tile is inside the
+    round window of radius 0.47; the first scarf has 92%.
+- **A worn hat is held against the head it was drawn on**, not against the
+  skull of the chart (`piece_anchors`). Reason: the dummy came back narrower
+  than the chart's skull (0.50 of the tile at the scale of its eye dots,
+  against 0.58), and a hat that fits it is right. The check of 12.8 for a
+  worn hat is: middle x 0.50, lower edge between the eyes 0.42, not above
+  y 0.02, at least as wide as the dummy's head; for a worn scarf: top edge
+  between the eyes 0.80, reaching below the chin. All fourteen pass (worst
+  0.027, the beret's middle, which droops to one side as asked). The rule
+  "at least as wide as the skull" stays for a hat drawn alone.
+- **The new straw hat replaces the first `hat_04`.** Reason: it is the same
+  kind of hat, drawn as worn like the other seven, and sits like them; the
+  first was a hat seen from above. `hat_01` and `hat_02`, the two felt hats,
+  stay: no sheet draws them again.
+- **Do they read?** On people, cats, a mouse, Santa, the snowman and a
+  reindeer, at 128 and at 40 pixels: every hat sits on the head and leaves
+  the eyes free; every scarf is a band under the chin with its knot, the
+  hanging end hidden by the ring. On the round heads without a chin (the
+  snowman, the cats) the scarf lies across the bottom of the face, as the
+  first scarf does.
+- `registration.txt` on this day: 130 heads (worst 0.013), 9 glasses (0.008),
+  11 rows of hats (0.027; the straw hat is measured on both of its sheets),
+  7 scarves (0.011); none failed.
+
+**The other sheets.**
+
+- **The standing fence reads as a fence** (`long_pairs_4.png`): square posts
+  with caps one behind the other, a narrow rail between them and a ground
+  shadow to the right. It is no railway track. **The standing long bench** is
+  a narrow plank of slats on short legs with no cross-bars: it reads as a
+  bench seen along its length, well enough to be in the game.
+- **The three short drawings came back short again** (`long_sofa_h2` 2.1,
+  `log_pile_h1` and `_h2` 2.2 times as long as thick, where three squares
+  need 3). They are in the game as they are and are NOT asked for a third
+  time. Reason: the image tool draws these objects at their natural shape
+  whatever the prompt says, and they read correctly; the end squares are
+  half covered.
+- **A JPEG can be cut** (the hedge sheet came as one, 1344 x 756): it is
+  saved as PNG into `sprites/` and its white is cleared like any other; the
+  soft edge the compression leaves is taken with the pale rim. A PNG at the
+  usual size is still better: this sheet has a quarter of the pixels.
+- **A single drawing is cut without looking for lines** (`cut_objects`, a
+  grid of 1 x 1). Reason: the dark upright of the shelf passed for a grid
+  line. **A margin outside a sheet's frame is not a row** (`cells_of`,
+  `without_margin`). Reason: the corner desk sheet has its frame inside the
+  image, and the margin above and below counted as two more rows.
+- **The pine tree** is a dark pointed conifer with cones and a bare trunk; it
+  is not taken for `tree`, `apple_tree` or `fir_tree` at 40 pixels
+  (`objects_nature.png`). **The shelf** holds boxes, jars, tins and a sack,
+  and no book.
+
+**The view of furniture** (owner, 2026-12-01, on the corner bench: "please
+check the corner bench, it's shown from above, while the others are shown
+from perspective. Please provide prompt to regenerate corner benches from
+correct perspective.").
+
+- The fault was the prompt, which said "seen from straight above". The flat
+  benches are not in the game; `objects_long_11` was asked for again under its
+  own name (`LONG_SHEET_AGAIN`; it came back right that night, 12.12), seen
+  from the front and above, with a front
+  face below the seats and a backrest that stands up, "not a flat floor plan,
+  a tray or a picture frame", with the corner sofa and corner desk sheets as
+  references.
+- **Rule** (`LONG_VIEWS`; widened to the vehicles later the same evening,
+  12.11): what lies FLAT on the floor (long rug, ladder on the ground,
+  surfboard, air mattress, diving board, footbridge, picnic blanket, flower
+  bed) is seen from above; FURNITURE AND THINGS WITH HEIGHT that stand among
+  the game's furniture are seen from the front and above, with a front face.
+  Changed for that reason: corner bench, corner
+  desk, pool table, bathtub, trough, slide, seesaw. Of these, the corner desk
+  and the trough had already come back seen from the front and above, as had
+  the wagon's lying drawing; they fit.
+
+What was still awaited after this batch (12 images of objects) is in
+`docs/History.md`; it arrived the same day (12.11, 12.12; the bus and
+rickshaw sheet came back flat and was superseded), and nothing is awaited
+now.
+
+### 12.10 The interface in pixels and the magnifying glass (asked for on 2026-12-01)
+
+Owner, 2026-12-01: "let's also generate a magnifying glass ... Also please
+help me generate also the UI elements, that we could add in the game, in the
+same pixelated style". Asked which, she chose all four groups: buttons and
+icons, marks and badges, panels and frames, the solved flourish. All six
+sheets arrived and were cut on 2026-12-01 (12.12); every file of the table
+below is in `assets/art/ui/`, which `pubspec.yaml` lists, and the screens are
+drawn with them since that night (APP-UX-012; "In the game" below).
+
+- **No text in any of it.** Reason: eight languages; the game writes every
+  word. Two icons are the exception and say so: the digits 1 2 3 on the icon
+  for numbers on the map, and the letter A on the icon for letters, which the
+  game shows on its pieces in every language.
+- **The conventions of the sheets that came back well**: white background,
+  thin black grid, no pure white inside a drawing (light parts are cream),
+  one of the five ratios, the palette of the objects (`UI_PALETTE`).
+
+| Sheet | Ratio, grid | Files in `assets/art/ui/` |
+|---|---|---|
+| `ui_magnifier` | 1:1, one drawing | `magnifier.png`, 256 x 256 |
+| `ui_icons_1` | 4:3, 4 x 3 | `icon_hint`, `icon_restart`, `icon_menu`, `icon_back`, `icon_close`, `icon_next`, `icon_more`, `icon_zoom_reset`, `icon_dice`, `icon_glossary`, `icon_language`, `icon_licences`: 128 x 128 each |
+| `ui_icons_2` | 4:3, 3 x 2 | `icon_grid_numbers`, `icon_heads`, `icon_letters`, `icon_sound_on`, `icon_sound_off`: 128 x 128 each |
+| `ui_marks` | 1:1, 3 x 3 | `mark_badge_tick`, `mark_badge_cross` (on placed pieces), `mark_check_tick`, `mark_check_cross`, `mark_check_open` (the checklist), `mark_wrong_place`, `mark_solved` (the case list), `mark_lock`, `mark_star`: 128 x 128 each |
+| `ui_panels` | 4:3, 4 x 3 | `panel_card`, `panel_card_selected`, `panel_card_done`, `panel_hint`, `panel_solved`, `panel_button`, `panel_button_pressed`, `panel_tab_selected`, `panel_tab`, `panel_bar`: longer side 192, no margin; `paper.png`, 128 x 128, opaque; `panels.json` |
+| `ui_solved` | 16:9, 4 x 2 | `stamp_red`, `stamp_green` (256 x 128), `burst_1` ... `burst_4` (128 x 128), `ribbon` (128 x 128) |
+
+- **Icons and marks are 128 x 128, like every tile.** Reason: one size for
+  everything the cutter makes; the game scales down. An icon is asked for as
+  a bold shape with a cream fill and a dark outline, so that it reads on the
+  pale paper bar and on the dark wooden bar alike, at 24 pixels; a mark must
+  read at 16. Seventeen icons are on two sheets because no sheet has more
+  than 16 cells (section 6).
+- **The magnifying glass has an EMPTY lens, asked for in the mannequin's lime
+  green.** Reason: the game lays the glass over a square so that what is
+  under it shows through (a head, a wallet, a lost star, or the empty last
+  square); on a white sheet an empty lens cannot be told from a white one,
+  and a glass asked for as transparent comes back pale blue. The cutter finds
+  the green disc, scales and moves the whole drawing so that the lens lies at
+  one fixed place, and clears the green (`cut_magnifier`). One glass for
+  every telling: no candy-cane or paw-print variant is asked for. Reason: one
+  drawing to get right first; a variant is one more prompt later.
+- **The geometry of `ui/magnifier.png`, for the game** (`MAGNIFIER`): the
+  image is 256 x 256 and stands for 2 x 2 squares of the map (128 pixels to a
+  square). As fractions of the image: **lens middle (0.35, 0.35), inner
+  radius 0.275**; in squares: middle (0.70, 0.70), inner radius 0.55. The rim
+  is asked for 0.05 of the image thick, so the glass is about 1.3 squares
+  across, and the handle runs down and to the right towards the corner. So
+  the head window (radius 0.47 of a square) fits inside the lens with 0.08 of
+  a square to spare. To put the glass over a square of side S: draw the image
+  2 S wide with its top-left corner 0.20 S to the left of and above the
+  square's top-left corner (the lens middle then lies on the square's
+  middle). The cutter prints the lens it measures on the tile; on the made-up
+  sheet it landed at (0.352, 0.348), radius 0.273.
+- **Panels are nine-slice images, and their borders are measured.** Each is
+  drawn as one square with a narrow decorated border and a completely plain
+  middle; the game keeps the border and stretches the middle. The cutter
+  crops each to the panel with no margin, makes its longer side 192, and
+  measures from each side where the plain middle begins (`border_of`: the
+  middle is the colour of the centre; every line is walked inwards to the
+  first four pixels of that colour; the widest, and one pixel more, is the
+  border, so a corner ornament, a fold or a pin widens it).
+- **`assets/art/ui/panels.json`**, written by the cutter:
+
+  ```json
+  {
+   "panel_card": {"width": 192, "height": 192,
+                  "left": 6, "top": 6, "right": 9, "bottom": 9},
+   "paper": {"width": 128, "height": 128, "tile": true}
+  }
+  ```
+
+  One entry per file, the key being the file name without `.png`. `width` and
+  `height` are the image's pixels; `left`, `top`, `right`, `bottom` are the
+  nine-slice insets in those pixels (the centre rectangle is what is left
+  between them). `"tile": true` marks an image that is repeated, not
+  stretched: `paper`. The numbers above are an example; the measured ones
+  are in 12.12.
+- **A panel's grid lines are looked for only near an even split**
+  (`even_cells`). Reason: the dark straight borders of three panels in a
+  column are a line for most of the sheet's height and passed for a grid line
+  on the made-up sheet, which cut every border off.
+- **The pin of the hint note is in its corner**, not in the middle of its top
+  edge. Reason: the edges of a nine-slice are stretched.
+- **The stamp is an empty frame** (red and green), and the game writes the
+  words into it in its own font and language. **The burst is four frames**
+  played once; all four are cut with one square box round the middle of
+  their cells, so they lie on each other without a jump.
+- **In the game** (switched in on 2026-12-01, APP-UX-012; the game's agent;
+  `UiArt` in `lib/widgets/ui_art.dart` names the files):
+  `paper` tiled behind the list, the case and the glossary; `panel_bar` for the
+  bar at the top of every screen and the bar under the list; `panel_tab` /
+  `panel_tab_selected` for the tabs of the list; `icon_back`, `icon_hint`,
+  `icon_restart`, `icon_menu`, `icon_zoom_reset` in the bars at 28 px (on the dark
+  wood, where the weak ones read); the menu's icons at 28 px; `mark_solved` (32
+  px) and `icon_next` (20 px) at the end of a list's row; `panel_card`,
+  `panel_card_selected`, `panel_card_done` for a person's card, `icon_hint` for
+  its "one more statement" button (was `icon_more`, a "+", until 2026-12-01, owner), `mark_wrong_place` before "Incorrectly placed."; the `mark_check_*`
+  at 20 px (at 16 the empty ring was faint on pale paper); `panel_hint` for the
+  bar of a hint, a notice and the card of a lesson's step, with `icon_close` at
+  28 px; `panel_button` / `panel_button_pressed` for Next, Next case and the
+  random case (`icon_dice`); `panel_solved`, `ribbon`, `stamp_green` (the words
+  written over it at -14.5 degrees, measured on the image) and `burst_1` to
+  `burst_4` (80 ms each, once) for the solved card; `panel_card` for the list of
+  languages; `mark_badge_cross` on a wrong placed piece
+  (APP-GAM-015; `mark_badge_tick` no longer shown since 2026-12-01, owner: "we should not
+  show the green ticks on the characters placed"); `magnifier` for the magnifying glass (APP-GAM-016). Panels at
+  a third of their pixels, nearest pixel; icons smoothed when shrunk. Not used
+  yet: `stamp_red`, `mark_lock` (cases behind the purchase, not built),
+  `mark_star` (TODO 149).
+
+### 12.11 The fourth batch of 2026-12-01, and every vehicle drawn again
+
+Ten images, in `input/new8/`; nine are in `sprites/` and cut
+(`long_pairs_7.png` to `long_pairs_9.png`, `corners.png`).
+
+| Image | Sheet | Cut to `wide/` (each object: `.png`, `_h1`, `_v1`, `_h2`, `_v2`) | Not cut |
+|---|---|---|---|
+| objects sheet | `objects_long_15` | footbridge, raft | - |
+| objects game sheet | `objects_long_16` | fallen_tree, volleyball_net | - |
+| flower bed | `objects_long_17` | flower_bed: `.png` and ne1 ... sw2 | - |
+| piano and pool | `objects_long_18` | piano, pool_table | - |
+| display case | `objects_long_19` | display_case, blackboard | - |
+| reeds | `objects_long_20` | reeds: `.png` and ne1 ... sw2 | - |
+| bathtub, diving board | `objects_long_22` | bathtub | the four cells of the diving board: they hold a second, empty bathtub |
+| slide and seesaw | `objects_long_23` | slide, seesaw | - |
+| big rock | `objects_long_28` | big_rock | - |
+| bus and rickshaw | (`objects_long_24`) | nothing | all seven: flat from above (the ruling below) |
+
+No earlier file changed. The empty quarters of the flower beds and the reeds
+are where their names say.
+
+- **A ground shadow is removed in the cut** (`without_ground_shadow`). The
+  four pool tables and the four bathtubs came back standing on a flat pale
+  grey shadow although the prompt forbids one. A shadow is a large patch of
+  cool pale grey (measured 183 to 194, 187 to 197, 192 to 202) that lies
+  open to the background; pale grey closed in by an outline (a stone, a pane
+  of glass, piano keys) stays. Reason for removing and not rejecting: the
+  drawings are good, and the patch is 11 to 21% of each. Run over every
+  earlier sheet, the rule changed no file.
+- **Short for their squares, and kept**: the footbridge lying (2.1 times as
+  long as thick, three squares), the piano and the blackboard lying (1.1 and
+  1.2, two squares: both are things seen from the front, as wide as they are
+  tall), the display case lying and the pool table standing (1.5). They read
+  as what they are. Same decision as for the log pile (12.9).
+- **The raft came back top-down**, like the wagon of 12.9; both were drawn
+  again on the vehicle sheets below and replaced that night (12.12).
+- **The diving board was asked for again** on a sheet of its own,
+  `objects_long_34` (`LONG_WRONG_CELL`), and came back that night (12.12).
+
+**Every vehicle and boat is drawn again, from the front and above** (owner,
+2026-12-01, on the bus and rickshaw sheet: "The vehicles I would like to
+regenerate because they are shown from different perspective (top-down) than
+the other images." Asked which: "Every vehicle, boats too". Of the flat
+things: "Leave the flat floor things").
+
+- **Which**: car, tractor, bus, rickshaw, wagon, sleigh, boat, canoe,
+  lifeboat, raft. Each lying across and standing, two variants. **What stays
+  seen from above**: long rug, picnic blanket, ladder lying down, surfboard,
+  air mattress, diving board, footbridge, flower bed, and the bed (not
+  chosen).
+- **The view** (`LONG_VIEWS`, `_VEHICLE`, `_BOAT`): the view of the game's
+  furniture. Lying across, a vehicle shows its top from above and, below it,
+  its whole near side with its wheels, front to the left; a boat shows its
+  inside and, below its near rim, its near hull side, and stands on nothing
+  (no water: the floor is the game's). The delivered piano and pool table
+  sheet and the corner desk sheet are the references for the view;
+  `objects_wide` only for what the vehicles are and their colours.
+- **The standing drawing points TOWARDS the viewer**: the vehicle is turned
+  so that its front is at the bottom of the cell, and shows its top and its
+  front face. Reason: a windscreen with two headlights, a tractor's grille,
+  the curls of a sleigh's runners and the bow of a boat are what names a
+  vehicle at 40 pixels; from behind most of them are a box. It is a drawing
+  of its own, not the lying one turned.
+- **A vehicle a person can be on keeps a free place for a head on each of its
+  squares**: the roof of the car, the bus and the rickshaw, the seat and
+  bonnet of the tractor, the seats of the sleigh and the boats, the bed of
+  the wagon, the top of the raft.
+- **The sheets**, two vehicles to a sheet of 4 x 2 cells (16:9), each h1, v1,
+  h2, v2, the most seen first: `objects_long_29` car and boat,
+  `objects_long_30` tractor and sleigh, `objects_long_31` bus and canoe,
+  `objects_long_32` lifeboat and wagon, `objects_long_33` raft and rickshaw
+  (`LONG_VEHICLE_SHEETS`). A sheet cuts over the files in use,
+  `wide/<name>.png` and the series; all five arrived that night and replaced
+  the top-down drawings (12.12). The top-down bus and rickshaw of this batch
+  are not cut, and `objects_long_24`, which asked for them, is asked for no
+  longer (`LONG_SUPERSEDED`); the bus got its drawing from `objects_long_31`
+  and `objects_long_35`.
+
+**Asked for after this batch** (14 images; all arrived the same evening,
+12.12, which has what is awaited now):
+
+| Sheet | What |
+|---|---|
+| `ui_magnifier`, `ui_icons_1`, `ui_icons_2`, `ui_marks`, `ui_panels`, `ui_solved` | the interface (12.10) |
+| `objects_long_11` | corner bench, second try |
+| `objects_long_34` | diving board, second try |
+| `objects_long_29` | car, boat: drawn again |
+| `objects_long_30` | tractor, sleigh: drawn again |
+| `objects_long_31` | bus, canoe: drawn again |
+| `objects_long_32` | lifeboat, wagon: drawn again |
+| `objects_long_33` | raft, rickshaw: drawn again |
+| `objects_long_21` | surfboard, air mattress: never arrived |
+
+### 12.12 The fifth batch of 2026-12-01: the interface, and the vehicles from the front
+
+Fourteen images, in `input/new9/`, all copied unchanged to `sprites/` under
+their sheet names and cut (`py -3 tool/cut_sheets.py`, exit 0). Every one
+came with its background already transparent (not on white as asked), with
+thin dark grid lines; the cutter takes that as it is. Contact sheets in
+`output/shots/art_round3/` (`ui_magnifier.png`, `ui_magnifier_tile.png`,
+`ui_icons.png`, `ui_marks.png`, `ui_panels.png`, `ui_paper_4x4.png`,
+`ui_solved.png`, `vehicles_old_new.png`, `vehicles_40px.png`,
+`new9_objects.png`; made by `ui_shots.py` and `new9_shots.py`).
+
+| Image | Sheet | Cut to | Not cut, or kept short |
+|---|---|---|---|
+| magnifying glass | `ui_magnifier` | `ui/magnifier.png` | - |
+| button icons sheet (4 x 3) | `ui_icons_1` | `ui/icon_` hint, restart, menu, back, close, next, more, zoom_reset, dice, glossary, language, licences | - |
+| game UI button icons (3 x 2) | `ui_icons_2` | `ui/icon_` grid_numbers, heads, letters, sound_on, sound_off | - |
+| UI marks | `ui_marks` | `ui/mark_` badge_tick, badge_cross, check_tick, check_cross, check_open, wrong_place, solved, lock, star | - |
+| interface panels | `ui_panels` | `ui/panel_*` (ten), `ui/paper.png`, `ui/panels.json` | - |
+| flourish sheet | `ui_solved` | `ui/` stamp_red, stamp_green, burst_1 ... burst_4, ribbon | - |
+| corner bench | `objects_long_11` | `wide/corner_bench.png`, `corner_bench_` ne1 ... sw2 | - |
+| diving board | `objects_long_34` | `wide/diving_board` .png, _h1, _v1, _h2, _v2 | - |
+| large objects | `objects_long_21` | `wide/` surfboard, air_mattress: the same five each | - |
+| car and boat | `objects_long_29` | `wide/` car, boat: the same five each (replaced) | - |
+| tractor and sleigh | `objects_long_30` | `wide/` tractor, sleigh (replaced) | tractor lying: 1.3, asked again; replaced by `objects_long_35` |
+| bus and canoe | `objects_long_31` | `wide/` bus (new), canoe (replaced) | bus lying: 1.8 of 3, asked again; replaced by `objects_long_35` |
+| bus and tractor (`input/new10`) | `objects_long_35` | `wide/` bus, tractor: `.png`, `_h1`, `_h2` (replaced) | - |
+| lifeboat and wagon | `objects_long_32` | `wide/` lifeboat, wagon (replaced) | - |
+| vehicle drawings | `objects_long_33` | `wide/` raft (replaced), rickshaw (`.png`, `_h1` replaced; `_v1`, `_h2`, `_v2` new) | raft h2 1.4, rickshaw lying 1.3: kept |
+
+**Replaced**: 42 files, the top-down drawings of car, boat, tractor, sleigh,
+canoe, lifeboat, wagon and raft (`.png`, `_h1`, `_v1`, `_h2`, `_v2` each)
+and `rickshaw.png`, `rickshaw_h1.png`. The whole of `wide/` as it was before
+this batch was copied first (the session's scratchpad, `old/wide_before_new9`).
+**New**: 78 files, 46 in `ui/` and 32 in `wide/` (bus, corner bench, diving
+board, surfboard, air mattress: five or nine each; rickshaw `_v1`, `_h2`,
+`_v2`). Every other file in `assets/art/` is byte for byte what it was
+(sha1 of all 592 files before and after).
+
+**The interface: can the game use it as it is?** Yes, every file; the notes
+are for the code.
+
+- **The magnifying glass** came with an empty lens already (no green: the
+  background and the lens were removed by the tool), so the cutter takes
+  the largest hole closed in by the rim as the lens (`cut_magnifier`).
+  Measured on the tile: **lens middle (0.350, 0.350), inner radius 0.275**,
+  exactly the documented geometry; 8 greenish pixels of 11 888 left on the
+  rim, none visible. The handle runs down and to the right, as documented,
+  and reaches the corner of the image. Laid over a head, a mouse and a
+  wallet at 128 and 56 pixels a square (`ui_magnifier.png`): the head window
+  fits inside the lens; a wallet, which fills its whole tile, runs under the
+  rim at its corners, so the game should clip what it shows to the lens
+  circle (or draw a thing smaller under the glass).
+- **The icons**: the seventeen are the right symbols in the right cells; no
+  text but 1 2 3 and A. At 24 pixels all read on the dark wooden bar; on the
+  pale paper bar two are weak: `icon_zoom_reset` (four corners and four
+  arrows become a speckle) and `icon_grid_numbers` (the digits are lost, a
+  grid remains). Drawn at 32 or more they read. The die shows six pips on
+  top, not five: no matter.
+- **The marks**: the badges read at 16 pixels on pale, green and red;
+  `mark_check_open` (a cream ring) is faint on the pale paper at 16;
+  `mark_solved` reads as a medal at 16, its tick only from 32.
+- **The panels**: insets measured by `border_of` (below). Stretched to a
+  card (320 x 90), a button (200 x 44) and the hint bar (320 x 120) with the
+  border drawn at a third of its pixels, none shows a stretching artefact:
+  the pin and the dog-ear of the hint note stay in their corners, the four
+  corner ornaments of the certificate stay whole, the tab without a bottom
+  border joins what is below. `border_of` was changed for this sheet (its
+  docstring says why): read strictly everywhere, the soft shading in the
+  middle of the generated buttons gave borders of 83 of 192 pixels.
+- **The paper tile** repeats without a visible seam (`ui_paper_4x4.png`, 4 x
+  4 at 2x): the step across a tile edge is 2 to 3 of 255 against 0.4 inside;
+  a faint cluster of specks where four tiles meet repeats every 128 pixels
+  and is seen only when looked for.
+- **The stamps** are empty tilted frames with a worn rubber-stamp edge, no
+  text, 256 x 128. **The burst**: four frames of 128, centred on one point
+  (centres of mass within one pixel of each other), growing outwards and
+  thinning to specks in the fourth: they animate without a jump. **The
+  ribbon**: a red rosette with a brass middle.
+
+`assets/art/ui/panels.json` as written (`left`, `top`, `right`, `bottom` in
+pixels of the image; every panel is 192 x 192 but `panel_card_selected`,
+192 x 191):
+
+| Panel | left | top | right | bottom |
+|---|---|---|---|---|
+| `panel_card` | 11 | 10 | 10 | 23 |
+| `panel_card_selected` | 20 | 19 | 19 | 19 |
+| `panel_card_done` | 11 | 10 | 11 | 23 |
+| `panel_hint` | 32 | 44 | 41 | 6 |
+| `panel_solved` | 36 | 36 | 36 | 36 |
+| `panel_button` | 14 | 23 | 14 | 23 |
+| `panel_button_pressed` | 10 | 14 | 10 | 27 |
+| `panel_tab_selected` | 6 | 10 | 6 | 1 |
+| `panel_tab` | 6 | 11 | 6 | 6 |
+| `panel_bar` | 19 | 24 | 19 | 19 |
+| `paper` | tile, 128 x 128 | | | |
+
+The bottom of the cards (23) is wider than their sides: their shadow strip
+lies along the bottom. The hint note's top (44) and right (41) take in its
+pin and dog-ear, as intended.
+
+**The objects** (`new9_objects.png`, `vehicles_old_new.png`,
+`vehicles_40px.png`).
+
+- **The corner bench is now seen from the front and above** (a backrest
+  standing up, a front face and legs under the seats), like the corner sofa
+  and the corner desk; four ways round, two variants, every empty quarter
+  where its name says. On the four whose empty quarter is at the bottom
+  (`se`, `sw`), 12 to 13% of that quarter is drawn on: the legs and front
+  face of the arm above it, which is right for this view.
+- **The diving board, surfboard and air mattress** are seen from above as
+  the rule says (flat floor things); each fills its two squares, and the air
+  mattress has a free place for a head on each.
+- **Every vehicle now matches the furniture.** Lying and standing read as
+  the same vehicle for all ten: a car, a rowing boat, a tractor, a sleigh, a
+  bus, a canoe, a lifeboat, a wagon, a raft and an auto-rickshaw, lying with
+  the front to the left, standing with the front towards the viewer. Seen
+  at 40 pixels a square with a head on every square, all ten are still
+  named. A head can sit on each square of all of them but two lying ones:
+- **Short, asked again, and replaced the same evening**: the lying bus (1.8
+  times as long as tall over three squares: the end squares were more than
+  half bare, a head there sat on the floor beside the bus) and the lying
+  tractor (1.3 over two: a third of each square bare). A vehicle a person is
+  on needs a place on every square, so these two were asked for again,
+  longer, on a sheet of their own, `objects_long_35` (`LONG_SHORT_AGAIN`),
+  1:1, 2 x 2. It came back in `input/new10/` and is cut: the lying bus is
+  now 2.5 times as long as tall (it covers 81% of its three squares' width,
+  a head sits on the bus on each square), the lying tractor 1.8 (88% of its
+  two). Same vehicles, colours and view as their standing drawings, which
+  are kept from `objects_long_30` and `_31`. Replaced: `wide/bus.png`,
+  `bus_h1`, `bus_h2`, `tractor.png`, `tractor_h1`, `tractor_h2` (the short
+  ones copied first to the scratchpad, `old/wide_before_new10`); no other
+  file changed. Contact sheet: `bus_tractor_old_new.png`
+  (`new10_shots.py`). **The grid of this sheet is read near an even split**
+  (`even_cells`, spec `short`). Reason: the dark roof and sill lines of two
+  long buses side by side run across the whole sheet and passed for grid
+  lines ("2 x 4 cells"). **Short and kept, not asked
+  again**: the raft `h2` (1.4) and the lying rickshaw (1.3), which still
+  read and carry a head on each square, and the rickshaw is in no area of
+  the plan. Same decision as for the piano and blackboard (12.11).
+
+**Still awaited after this batch: nothing.** Every image that had a prompt
+was in `sprites/` and cut. Since 12.13 the six sheets of the places that wait
+are asked for. The sound effects (`sfx_prompts.txt`) are a separate list.
+
+### 12.13 The sixteen waiting places (2026-12-01)
+
+The sixteen places of `lib/data/more_settings.dart` (office, police, arena,
+flats, paris, flowers, festival, desert, jungle, cairo, india, london,
+wintertown, wintercity, ski, frozenlake) had every one-square object and floor
+drawn, but not what the other places got that day: objects of several squares
+in every room (they had 0 to 2 per whole place) and the room audit. The
+owner's ruling, asked how to proceed: "Prepare them, add later: run the room
+audit and plan their multi-square objects now, give you the prompts for the
+drawings they need, and add them to the packs once those drawings arrive (one
+pack remake)." Reason: one pack remake instead of two, and no place reaches a
+player before its drawings.
+
+- **The audit**: `output/room_audit_waiting_2026-12-01.md` (for the owner:
+  ten questions, each with a recommendation) and `.json` (the schema of the
+  approved audit, plus `rename`). Same rules as the first audit: GEN-048
+  musts, at least three objects of several squares and two of one square per
+  room, something to be on but in a store room. 112 rooms; 35 fixed under the
+  ruling, all gain long objects; four names proposed for change (Flat 1 and
+  Flat 2 to Living Room and Bedroom, Lamp Shop to Pottery Shop, Fir Forest to
+  Pine Forest). The most kinds in one place is 32 of 36 (Music Festival).
+- **The plan of objects of several squares**: `WAITING_LONG` in
+  `tool/write_sprite_prompts.py`, written to the key `waiting` of
+  `output/prompts/long_objects_plan.json` (the keys `objects` and `areas`
+  stay the places in the packs). Checked on every run against
+  `more_settings.dart` (`check_waiting`: same areas, nothing an area lists
+  today lost, at least three per area, the shapes of the data). Existing long
+  objects first; the most used are the long bench (46 rooms), the corner
+  bench (26), the counter and the long rug (23).
+- **New objects, one square** (`WAITING_ONE`, all block): basket (7 rooms;
+  it replaces Santa's toy sack in a market and a shed), waterfall, clock, ski
+  lift (each what a named room must show, each a landmark).
+- **New objects of several squares** (`WAITING_OBJECTS`, all seen from the
+  front and above, 12.11): long desk (two, blocks, 11 rooms), planter (two,
+  blocks, 10), barrier (three, blocks, 9), steps (three, on it, 3), fallen
+  pillar (three, on it, 2), bamboo (two, blocks, 3), ski rack (two, blocks,
+  3), tram (three, on it, a vehicle drawn like the bus, 1).
+- **Drawn again if the owner agrees** (Q1 of the audit): the stall, as a
+  plain market stall; today it is a Christmas stall with presents and stands
+  in four everyday markets of these places.
+
+The sheets, in the order of `all_prompts.txt` (`WAITING_ORDER`), the most
+useful first. Same conventions as 12.6 to 12.12: one image per prompt, square
+cells in a plain grid, lying and standing drawings, two variants, only the
+five ratios, references named above each prompt.
+
+| Sheet | Grid, ratio | Cells cut to | Attach |
+|---|---|---|---|
+| `objects_long_36` | 4 x 2, 16:9 | `wide/long_desk_` h1, v1, h2, v2; `planter_` the same | objects_long_18, _13, _17 |
+| `objects_long_37` | 4 x 2, 16:9 | `wide/barrier_` ...; `steps_` ... | objects_long_18, _13, _2 |
+| `objects_waiting` | 2 x 2, 1:1 | `objects/basket`, `waterfall`, `clock`, `ski_lift` | objects_outdoor, places_objects_2 |
+| `objects_stall` | one drawing, 1:1 | `objects/stall.png` (over the Christmas one) | christmas_objects |
+| `objects_long_38` | 4 x 2, 16:9 | `wide/tram_` ...; `fallen_pillar_` ... | objects_long_18, _13, _31, places_objects_2 |
+| `objects_long_39` | 4 x 2, 16:9 | `wide/bamboo_` ...; `ski_rack_` ... | objects_long_18, _13 |
+
+The first drawing of each new long object is also saved as `wide/<name>.png`,
+as for every new object (`cut_long_sheet`). The one-square sheet is 2 x 2 and
+not 4 x 2 because it holds four objects (as `objects_nature` was sized by its
+count). The stall is on a sheet of its own so that it can be skipped if the
+answer to Q1 is no. `tool/cut_sheets.py` cuts all six (a sheet not in
+`sprites/` is skipped); run on 2026-12-01 with none of them delivered it
+exited 0 and every file in `assets/` was byte for byte what it was (sha1 of
+all 625 files before and after).
+
+Nothing in `lib/` changes until the drawings are in. What the pack remake
+must do then is listed at the end of the audit.
+
+### 12.14 Second variants, the service counter and the bookshelf (2026-12-01)
+
+**The owner's rulings.** On variety: "when having multiple objects of the
+same kind in the same room, it is preferred to use both variants of that
+object for more visual variety"; asked about the objects of one square:
+"generate drawings of the one-square objects". On problems 21 and 23 of the
+same day: the `counter` is drawn as a kitchen counter (cake, coffee) and the
+`shelf` as a pantry shelf (jars, tins), so both look wrong in banks, post
+offices, libraries and halls; another agent takes them out of those rooms
+now, with "new drawings later". Reason for both: a room with two chairs
+looked copied, and a bank counter with a cake on it reads wrong.
+
+**The naming rule (for the app).** Variant 1 of a one-square object stays
+`assets/art/objects/<name>.png`; variant 2 is
+`assets/art/objects/<name>_2.png`, the name with its spaces as underscores
+(`pine_tree_2.png`, `hay_bale_2.png`). Every one-square object of the packs
+gets one: 54 objects, every `KindSpec` of `lib/data/settings.dart` and
+`christmas.dart` without a shape of several squares (door and window are not
+objects). A variant is the same kind of thing at the same size, view,
+footprint and pose, in other colours and with one or two other details; each
+look is written in `VARIANTS` of `tool/sprite_prompts_variants.py`, from the
+drawing in use (looked at on 2026-12-01). Until a variant arrives the game
+has only variant 1, so the app must fall back to `<name>.png` when
+`<name>_2.png` is missing.
+
+**The bookshelf** (new, one square, blocks): a LOW shelf of books, unlike
+the two-square `bookcase` and the `shelf` of stores. Files
+`objects/bookshelf.png` and `objects/bookshelf_2.png`. Meant for the
+Library, the Hall, the Classroom and a Study. **The service counter** (new,
+two squares, blocks): a bank, post office or shop counter with a till, a
+bell, a ledger and parcels, no food. Files `wide/service_counter_h1.png`,
+`_v1`, `_h2`, `_v2` and `wide/service_counter.png` (the first drawing), as
+every long object (12.6). Meant for the Bank, the Post Office, the Mail Room
+and the tills of the Shop and the Gift Shop; it is in the plan
+(`long_objects_plan.json`, those five areas, `SERVICE_ROOMS`). `lib/data/`
+is changed to use both when the drawings arrive, not before.
+
+**The sheets**, first in `all_prompts.txt` and in this order (the variant
+sheets by the most used object on each, counted in the cases of the packs on
+2026-12-01: shelf 538 squares, pine tree 478, hay bale 434, crate 425, sack
+337, rug 281, duck 88). All one image per prompt, white background, thin
+black grid, and each with the sheets that hold variant 1 attached:
+
+| Sheet | Grid, ratio | Cells | Attach |
+|---|---|---|---|
+| `objects_long_40` | 2 x 2, 1:1 | service counter h1, v1, h2, v2 | objects_long_18, _13, _3 |
+| `objects_variants_1` | 4 x 2, 16:9 | bookshelf, bookshelf_2, chair, table, shelf, stool, armchair, desk | objects_indoor, objects_sit, objects_shelf, christmas_objects |
+| `objects_variants_2` | 4 x 2, 16:9 | pine tree, tree, plant, rose bush, bush, apple tree, fir tree, palm | objects_nature, objects_outdoor, objects_indoor, christmas_objects |
+| `objects_variants_3` | 4 x 2, 16:9 | rock, hay bale, ice hole, campfire, fountain, lamp, postbox, the last cell empty (the dune moved to `objects_dune`, 12.15) | objects_outdoor, objects_sit, christmas_objects, places_objects_2 |
+| `objects_variants_4` | 4 x 2, 16:9 | crate, barrel, bin, paint pot, suitcase, trunk, vase, statue | objects_indoor, objects_nature |
+| `objects_variants_5` | 4 x 2, 16:9 | sack, sledge, stall, lantern, stove, workbench, fireplace, the last cell empty (the snow pile moved to `objects_snow_pile`, 12.15) | christmas_objects |
+| `objects_variants_6` | 4 x 2, 16:9 | rug, bench, seat, log, tent, mat, towel, sunbed | objects_sit |
+| `objects_variants_7` | 4 x 2, 16:9 | cow, pig, duck, skeleton, swim ring, beach ball, swing, umbrella | objects_outdoor, objects_nature, objects_indoor, objects_sit |
+
+`tool/cut_sheets.py` cuts a variant sheet like every one-square sheet
+(cropped to the drawing, fitted into 128 x 128) to `objects/<name>_2.png`,
+and the bookshelf to its own two files; it writes no file that exists
+today. No second variant shows a thing a Christmas case is about (present,
+star, stocking, toy train...), so that it is never taken for the lost thing.
+The objects of the sixteen waiting places do not get variants yet: they are
+in no pack (cheap to add later as one more sheet).
+
+**What came back the same evening (input/new12).** Two of the sheets of
+12.13: `objects_long_36` (long desk, planter) and `objects_long_37`
+(barrier, steps), both transparent with a grid. In `sprites/` and cut,
+contact sheet `output/shots/art_round3/new12_contact.png`:
+
+- long desk, planter, barrier: all twelve drawings ACCEPTED (front and
+  above, both variants, standing drawings the same object turned) and cut
+  to `wide/<name>_h1 ... _v2.png` and `wide/<name>.png`. These sheets carried
+  stray specks of grid line in the cell corners and a near-white fringe;
+  the cutter drops both for the sheets from 12.13 on (`without_specks`),
+  and only for those, so no older asset changes.
+- steps: NOT cut (`NOT_CUT` in `sprite_prompts_variants.py`): the flight
+  came back as a deep block 1.8 times as long as wide, not 3, so over three
+  squares it would fill less than two. Asked again on `objects_long_41`
+  (2 x 2, 1:1, attach objects_long_37, _18, _13), longer and shallower, with
+  the reason in its heading.
+
+Run on 2026-12-01: both scripts exit 0, and every file of `assets/` and the
+launcher icons that existed before is byte for byte what it was; the only
+new files are those of the long desk, the planter and the barrier.
+
+### 12.15 The dune and the snow pile drawn again (problem 28, 2026-12-01)
+
+**What was wrong** (`input/problem28.jpeg`, `problem29.jpeg`): the `dune`
+blocks (`sit: false` in `lib/data/settings.dart`), but its drawing, a low
+mound of pale sand with tufts of beach grass, stands on the pale sand floor of
+the Dunes and reads as more sand a piece can be put on. **The owner's
+ruling**: "Redraw as a dune with cacti". Same object, still blocks, the packs
+do not change; the drawing gets two or three SMALL cacti on a taller, darker-
+outlined sand mound, so that it reads as "not here". Reason: the one rule
+the player reads off a drawing is "low, flat and light: on it; tall, solid
+and dark: beside it" (section 4), and the old dune broke it.
+
+- **One sheet, both variants**: `objects_dune`, 2 x 1 at 16:9 (a supported
+  ratio; each cell a little taller than wide), FIRST in `all_prompts.txt`.
+  Attach `objects_nature` (the old dune), `objects_outdoor` and
+  `places_objects_2` (the game's own tall cactus, which the dune must not be
+  taken for: the mound is the main shape, the cacti no taller than half of
+  it). Prompt: `REDRAWS` and `redraw_prompt` in
+  `tool/sprite_prompts_variants.py`.
+- **The snow pile, the same night.** The look at the other blockers (below)
+  found the dune's fault in the snow pile; the owner: "Yes, redraw". Sheet
+  `objects_snow_pile`, 2 x 1 at 16:9, SECOND in `all_prompts.txt`: a tall
+  packed heap with a dark blue-grey outline and a darker shaded side, a
+  snow shovel stuck in its top (variant 1), a bare branch, stones and two
+  snowballs (variant 2). Never a snowman (no face, hat, carrot or stacked
+  balls). Reason: Frosty the snowman is one of the Christmas cast. Attach
+  `christmas_objects`, `christmas_terrain`, `christmas_people`.
+- **Cut to** `objects/<name>.png` (over the one cut from `objects_nature` or
+  `christmas_objects`) and `objects/<name>_2.png` (`cut_redraw` in
+  `tool/cut_sheets.py`, run after both). Before the first cut writes over
+  it, the cutter copies the old drawing to `output/old/<name>_before.png`;
+  both copies (`dune_before.png`, `snow_pile_before.png`) were also made on
+  2026-12-01.
+- **The snow pile's cell on `objects_variants_5` is left empty** too.
+- **The dune's cell on `objects_variants_3` is left EMPTY** (the prompt says
+  so; the cutter skips it), so that its second variant is not drawn twice.
+  Reason: the variant asked there was the old look in other colours.
+- **Other one-square objects that block**, looked at the same night for the
+  same fault: the **snow pile** (Christmas, and three waiting places) had the
+  dune's fault: a low pale heap on a pale snow floor (drawn again, above).
+  The **ice hole** is flat but open water
+  reads as "not here". The duck, beach ball, paint pot, campfire, rock,
+  bushes, trees and furniture that block are tall or solid and read as
+  blockers. Every flat floor thing (rug, mat, towel, swim ring, log, hay
+  bale) is one a piece can be on, as drawn.
+
+Run on 2026-12-01 with none of these sheets delivered (12.15, 12.16): both
+scripts exit 0 and every file of `assets/`, `sprites/` and the launcher
+icons is byte for byte what it was (sha1 of 818 files before and after).
+
+### 12.16 Ornaments for Christmas mode and cat mode (2026-12-01)
+
+**Asked**: "update the theme for Christmas mode and for cat mode. We should
+change the background / border colours and add some kind of ornaments". The
+investigation, with the three ways and their costs, is
+`output/progress/theme_investigation_2026-12-01.md`. **The owner's choices,
+2026-12-01**:
+
+- **Approach (c)**: colours plus a few ornament sprites laid OVER the drawn
+  interface of 12.10, not a second interface. Reason: both halves of the
+  request (colours and ornaments) for two images, and one kit to keep.
+- **Christmas**: snowy pale-blue paper; holly and snow on the wooden top bar;
+  fairy lights. **Cats**: cream paper with faint paw prints, a ginger accent,
+  a cat peeking over a corner. **Detective**: unchanged.
+- **Where**: the top bar and the top corners of the hint note and of the
+  solved card; never over the grid, a statement or a button. **Still**: no
+  animation.
+- **No yarn** (a ball of wool is a cat find), and **the grid's border and
+  crosses do not change with the mode** (they stay dark for reading).
+- **No ornament shows a thing a case is about**: the ten Christmas lost
+  things; a mouse, kitten, fish or ball of wool. Reason: the player looks
+  for the find on the screen.
+
+**The sheets**, third and fourth in `all_prompts.txt`, after the dune and
+the snow pile; prompts in `tool/sprite_prompts_ornaments.py`:
+
+| Sheet | Grid, ratio | Cells | Attach |
+|---|---|---|---|
+| `ui_ornaments_christmas` | 4 x 2, 16:9 | holly_left, holly_right, snow_cap (strip), lights (strip), snow_left, snow_right, holly_sprig, paper | ui_panels, ui_icons_1 |
+| `ui_ornaments_cats` | 4 x 2, 16:9 | peek_left, peek_right, peek_bar, paw, paws_corner, paw_trail (strip), tail_left, paper | ui_panels, cats |
+
+**Cut** (`cut_ornaments` in `tool/cut_sheets.py`) to
+`assets/art/ui/ornaments/<mode>/<name>.png`, `<mode>` the mode's name in
+`lib/engine/story.dart` (`christmas`, `cat`), with `ornaments.json` beside
+them (width, height; for a strip its nine-slice insets; `"tile": true` for
+the paper). A **piece** is cropped to its drawing, longer side 128, not
+centred in a box, so a corner piece's corner is the image's corner. A
+**strip** (snow on the bar, the lights, the trail of paws) is cropped,
+longer side 384; its ends, a quarter of its width each, are kept and its
+middle stretched (to be checked by eye when it arrives). The **paper** is
+cut as `ui/paper.png` is: inside its edge, 128 x 128, opaque. Corners are
+drawn for the left and the right separately and never mirrored. Reason: the
+light comes from the top left.
+
+**The code waits for the drawings** (owner). What it will need is in the
+investigation, section 3: a `ModeLook` ThemeExtension keyed by
+`Progress.mode`, the paper and ink by mode, and an ornament layer that takes
+no touches.
+
+### 12.17 Which end is fixed: connection points of the long objects (2026-12-01)
+
+**Asked** (owner, `input/problem33.jpeg`, of a diving board whose bolted plate stood in
+the middle of the pool): "that thing to jump in the pool must be drawn upside down if the
+connection point is not on the pool edge. It makes no sense, or just not draw it at all.
+Please determine connection points for the kind of objects and make sure they make sense."
+
+**Every multi-square drawing was looked at** (`wide/<name>_h1/_h2/_v1/_v2`). An object has
+a **fixed end** only where the wrong end reads as nonsense; the list is kept short on
+purpose, since each entry constrains where the generator may put it (GEN-050).
+
+| Kind | Fixed end | In the drawings | Why |
+|---|---|---|---|
+| diving board | **Yes**: the bolted plate | left end (h), top end (v) | A plate bolted to open water, or a board bridging the pool with nothing to dive into, makes no sense. |
+| bed | no | headboard left (h), top (v) | Usually against a wall, but a bed out in a room (hotel, hospital) reads fine. Its v drawing is a front view of the headboard: mirrored it would stand on its head, so it could not be turned anyway. |
+| sofa, long sofa, corner sofa, piano, wardrobe, bookcase, blackboard, clothes rack, display case | no, they face a side | front views, back to the top (h) or to the left (v) | In this game's view a piece of furniture out in a room is ordinary; the facing does not depend on a wall. |
+| bathtub | no | taps left (h), top (v) | A claw-foot tub stands free. |
+| slide, seesaw, volleyball net, ladder, footbridge, long bench, long table, counter, corner counter, corner desk, long rug, picnic blanket, air mattress, pool table, trough, log pile, fallen tree, big rock, hedge, fence, flower bed, reeds | no | symmetric, or free-standing | Stands anywhere in its area. A footbridge would ideally span from bank to bank, but its areas are not water and bank, so there is nothing to check. |
+| boat, canoe, lifeboat, raft, surfboard, car, bus, tractor, wagon, rickshaw, sleigh, barrier, planter, long desk | no | bow or front at one end | A vehicle or a boat points either way; nothing fixes it. |
+
+**The rule** (GEN-050): the fixed end is the end square whose square beyond, along the
+object's length, is outside its area (another area or off the grid); the free end's square
+beyond is in the area. The generator lays a diving board only where exactly one end is
+fixed, `checkShipped` refuses any other, and the game draws the plate on that end: every
+board drawing has it first (left or top), so when the fixed end is the bottom or right one
+the drawing is **mirrored along its length** (`lib/widgets/anchors.dart`, `Art.long`).
+
+**Why a mirror and not a half turn**: a mirror keeps the light from the left (a board
+lying down) or from the top (a board lying across); a half turn would put it bottom right.
+The board is flat and evenly lit, and the mirrored drawings were checked by eye on
+2026-12-01: plate and bolts are symmetric and read as the same board. So **no new drawing
+is needed**. Unlike the corner ornaments of 12.16, which are never mirrored because their
+shading shows, this mirror leaves the light looking the same.

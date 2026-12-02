@@ -1,0 +1,176 @@
+/// English: the titles and explanations of the glossary. `**` marks bold;
+/// `{V}` is the silent piece of the story and `{ones}` its people or cats
+/// (filled by [EnGlossary.termText]).
+library;
+
+import '../../story.dart';
+import '../base.dart';
+
+const Map<String, (String title, String text)>
+enGlossary = <String, (String, String)>{
+  'rowcol': (
+    'Row and column',
+    'Columns and rows carry **numbers**, written round the grid: columns '
+        'from the left, rows from the top. A square is named by both: '
+        '**column 3, row 2**. Only one of the {ones} is ever in a row, and '
+        'only one in a column.',
+  ),
+  'in': (
+    'In',
+    '**In** an area means on any square of that area. The thick walls show '
+        'where an area ends, and its name is written on its wall.',
+  ),
+  'on': (
+    'On',
+    '**On** an object means on its square. Some objects can hold someone: '
+        'a chair, a bed, a rug. Others, like a table, fill their square and '
+        'nobody can be there.',
+  ),
+  'beside': (
+    'Beside',
+    '**Beside** means the square directly above, below, left or right of '
+        'the object, in the same area. A diagonal square does not count. '
+        'A square across a wall does not count either. Someone **on** a '
+        'long object is on it, not beside it.',
+  ),
+  'sides': (
+    'On exactly N sides',
+    'Count the squares directly above, below, left and right, in the same '
+        'area, that hold the object. **Exactly 2 sides** means two of them: '
+        'not one, not three.',
+  ),
+  'front': (
+    'In front of',
+    'A door or a window sits on one side of a square. Whoever is on that '
+        'square is **in front of** it. A door between two areas has a '
+        'square in front of it on each side.',
+  ),
+  'edge': (
+    'Edge',
+    'The **edge** is every square with a side on the outline of the grid.',
+  ),
+  'corner': (
+    'Corner of the grid',
+    'A **corner** of the grid has the outline above or below it and also '
+        'to its left or right. A grid with a piece cut out has more than '
+        'four corners.',
+  ),
+  'areacorner': (
+    'Corner of an area',
+    'A **corner** of an area has a wall above or below it and a wall to '
+        'its left or right. The outline of the grid counts as a wall.',
+  ),
+  'line': (
+    'In the row, in the column',
+    'An object **in the row** is on another square of the same row. Walls '
+        'and distance do not matter. A column works the same way.',
+  ),
+  'see': (
+    'See',
+    'Look straight up, down, left and right. You **see** the first object '
+        'in each direction. Any object hides what is behind it. A wall '
+        'stops the view unless it has a door or a window just there.',
+  ),
+  'above': (
+    'Above, below',
+    '**In a row above** means any row higher up the grid, in any column. '
+        'It need not be the next row. **Below** works the same way.',
+  ),
+  'left': (
+    'Left, right',
+    '**In a column to the left** means any column further left, in any '
+        'row. It need not be the next column. **Right** works the same way.',
+  ),
+  'both': (
+    'Above and to the right',
+    'Both at once: a row higher up **and** a column further right. Any '
+        'distance each way, not only along the diagonal. The other three '
+        'pairs work the same way.',
+  ),
+  'exactly': (
+    'Exactly N rows or columns',
+    '**Exactly 2 rows above** fixes the distance in rows and leaves the '
+        'column free. With columns it is the other way round.',
+  ),
+  'diagonal': (
+    'Diagonal',
+    'On the same **diagonal**: as many rows apart as columns apart.',
+  ),
+  'steps': (
+    'Steps',
+    '**Steps** count the rows apart plus the columns apart. Two rows down '
+        'and one column across is 3 steps.',
+  ),
+  'samearea': (
+    'Same area',
+    'An **area** is everything inside the same thick walls; its name is '
+        'written on it. In the **same area** means inside the same walls, '
+        'however far apart.',
+  ),
+  'alone': (
+    'Alone',
+    '**Alone** means nobody else is in the area, not even {V}.',
+  ),
+  'alonewith': (
+    'Alone with',
+    '**Alone with** someone means the area holds exactly the two of them '
+        'and nobody else.',
+  ),
+  'others': (
+    'Others in the area',
+    "Count everyone else in the speaker's area; {V} counts too. "
+        '**Exactly 1 other** means one, not two and not none.',
+  ),
+  'only': (
+    'The only one',
+    'True of the speaker and of **nobody else**, {V} included.',
+  ),
+  'grid': (
+    'Two grids',
+    'Some cases have two grids. Each has its own rows and columns, and '
+        'one of the {ones} per row and per column inside it. On the '
+        '**same grid** means both are on one of them.',
+  ),
+  'position': (
+    'Same position',
+    'The **same position** on another grid: the same column number and '
+        'the same row number, on the other grid.',
+  ),
+  'except': (
+    'Everyone except',
+    'True of everybody else, {V} included, and **not** of the speaker.',
+  ),
+  'general': (
+    'Statements about everyone',
+    'A statement with no speaker is about everyone and is always true. '
+        'It counts {V} like anyone else.',
+  ),
+  'notouch': (
+    'No touching',
+    'A rule some cases have: nobody is on a square next to anybody else, '
+        '**not even diagonally**.',
+  ),
+  'liar': (
+    'One liar',
+    'A rule some cases have: exactly **one** statement is false and all '
+        'the others are true. Statements with no speaker are always true.',
+  ),
+};
+
+mixin EnGlossary on WordingBase {
+  @override
+  String termTitle(String id) => enGlossary[id]!.$1;
+
+  @override
+  String termText(String id, Mode mode) => enGlossary[id]!.$2
+      .replaceAll('{V}', switch (mode) {
+        Mode.detective => 'the victim',
+        Mode.cat => 'the mouse',
+        Mode.christmas => 'what is lost',
+      })
+      .replaceAll('{ones}', switch (mode) {
+        Mode.detective => 'people',
+        Mode.cat => 'cats',
+        Mode.christmas => 'friends',
+      });
+}

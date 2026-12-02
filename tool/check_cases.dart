@@ -1,5 +1,6 @@
 // Sweeps every shipped case through the honest check (lib/gen/gen_check.dart):
 // parses, exactly one solution, solved by logic in its tier, no clue to spare.
+// The tutorial lessons are checked with their steps (lib/engine/lesson.dart).
 //
 //   dart run tool/check_cases.dart
 //
@@ -8,8 +9,11 @@
 import 'dart:io';
 
 import 'package:ruby/data/cases.dart';
+import 'package:ruby/engine/lesson.dart';
+import 'package:ruby/gen/gen_campaign.dart';
 import 'package:ruby/gen/gen_check.dart';
 import 'package:ruby/gen/gen_config.dart';
+import 'package:ruby/lessons/lessons.dart';
 
 void main() {
   var bad = 0;
@@ -28,6 +32,34 @@ void main() {
       '${tier.name}: ${pack.length} cases, ${watch.elapsed.inSeconds}s',
     );
   }
+  // The Christmas pack mixes levels: each case is held to its slot's.
+  final slots = christmasCampaign();
+  if (slots.length != christmasPackCases.length) {
+    bad++;
+    stdout.writeln(
+      '  christmas: ${christmasPackCases.length} cases, ${slots.length} slots',
+    );
+  }
+  for (var i = 0; i < christmasPackCases.length && i < slots.length; i++) {
+    total++;
+    final text = christmasPackCases[i];
+    final wrong = text.contains(RegExp('^lost ', multiLine: true))
+        ? checkShipped(text, slots[i].tier)
+        : 'does not say what is lost';
+    if (wrong == null) continue;
+    bad++;
+    stdout.writeln('  christmas #${i + 1}: $wrong');
+  }
+  stdout.writeln('christmas: ${christmasPackCases.length} cases');
+  // The tutorial lessons: sound cases whose walkthrough steps fit them.
+  for (var i = 0; i < lessons.length; i++) {
+    total++;
+    final wrong = lessonProblems(lessons[i]);
+    if (wrong.isEmpty) continue;
+    bad++;
+    stdout.writeln('  lesson #${i + 1}: ${wrong.join('; ')}');
+  }
+  stdout.writeln('lessons: ${lessons.length} cases');
   stdout.writeln(
     bad == 0 ? 'All $total cases are sound.' : '$bad of $total FAILED.',
   );

@@ -1,0 +1,527 @@
+/// French: the statements and the case rules.
+///
+/// One fixed sentence per clue type, built from the same clue object the
+/// engine checks (`Clue.holds`), as English does in en/en_statements.dart.
+///
+/// How the French is put together:
+///
+/// - [FrStatements.phrase] says ONE fact about ONE square, for a subject
+///   it is not told ("était dans la **Cuisine**"). It can say it for one or
+///   for several ("étaient"), as an infinitive ("être", after "le seul à"),
+///   denied with "ne ... pas", or denied "bare" ("n'était"), which is what
+///   follows "Aucun homme" and "Personne".
+/// - No past participle and no adjective follows the subject in a phrase
+///   ("était dans", "était sur", "avait", "voyait"), so only "seul/seule"
+///   and "le seul/la seule" agree with the speaker.
+/// - "Everyone ... was not" is said "Aucun ... n'était", and "Everyone
+///   except her was not" is "Personne sauf elle n'était": in French "tous
+///   ... ne ... pas" reads as "not all", which is another meaning.
+/// - Cats are "chats", "mâles" and "femelles", and the Christmas cast
+///   "amis", "garçons" and "filles", never "personnes", "hommes" and
+///   "femmes" (owner, 2026-12-01, for every language). With a mouse in
+///   the silent place those counted are "animaux" ([FrStatements.folk]).
+library;
+
+import '../../clue.dart';
+import '../../model.dart';
+import '../../story.dart';
+import '../base.dart';
+import 'fr_names.dart';
+
+/// How a phrase is denied.
+enum FrNeg {
+  /// Not denied: "était".
+  none,
+
+  /// "n'était **pas**".
+  pas,
+
+  /// "n'était": after "Aucun homme", "Personne".
+  bare,
+}
+
+mixin FrStatements on WordingBase, FrCommon {
+  // ---- verbs ----------------------------------------------------------
+
+  /// "était", "n'étaient **pas**", "ne **pas** être": [verb] is "être" or
+  /// "avoir".
+  String _verb(String verb, FrNeg neg, bool plural, bool infinitive) {
+    final isBe = verb == 'être';
+    if (infinitive) {
+      return neg == FrNeg.none ? verb : 'ne **pas** $verb';
+    }
+    final v = isBe
+        ? (plural ? 'étaient' : 'était')
+        : (plural ? 'avaient' : 'avait');
+    return switch (neg) {
+      FrNeg.none => v,
+      FrNeg.pas => "n'$v **pas**",
+      FrNeg.bare => "n'$v",
+    };
+  }
+
+  /// "**voyait**", "ne **voyait** **pas**", "ne **pas** **voir**", with the
+  /// verb linked to the glossary.
+  String _see(FrNeg neg, bool plural, bool infinitive) {
+    final v =
+        '**${term('see', infinitive ? 'voir' : (plural ? 'voyaient' : 'voyait'))}**';
+    if (infinitive) return neg == FrNeg.none ? v : 'ne **pas** $v';
+    return switch (neg) {
+      FrNeg.none => v,
+      FrNeg.pas => 'ne $v **pas**',
+      FrNeg.bare => 'ne $v',
+    };
+  }
+
+  // ---- objects --------------------------------------------------------
+
+  /// "**chaise**" linked to the object's card.
+  String _markedObject(CaseDef c, int kind) =>
+      '**${objectMark(c.kinds[kind], objectNoun(c, kind).word)}**';
+
+  /// "une **chaise**", "des **roseaux**".
+  String aObject(CaseDef c, int kind) =>
+      '${objectNoun(c, kind).un} ${_markedObject(c, kind)}';
+
+  /// "de **chaise**", "d'**arbre**": after a negation.
+  String deObject(CaseDef c, int kind) =>
+      '${objectNoun(c, kind).de}${_markedObject(c, kind)}';
+
+  /// "d'une **chaise**", "d'un **arbre**", "de **roseaux**": after "à
+  /// côté".
+  String besideObject(CaseDef c, int kind) {
+    final n = objectNoun(c, kind);
+    return n.plural
+        ? '${n.de}${_markedObject(c, kind)}'
+        : "d'${aObject(c, kind)}";
+  }
+
+  /// "dans la **Cuisine**", "au **Café**", with the preposition linked to
+  /// the glossary.
+  String inArea(CaseDef c, int a) {
+    final area = areaNoun(c, a);
+    final (prep, between) = area.inParts;
+    return '${term('in', prep)}$between**${area.word}**';
+  }
+
+  /// The same without a link, for the lines that are not statements.
+  String inAreaPlain(CaseDef c, int a) {
+    final area = areaNoun(c, a);
+    final (prep, between) = area.inParts;
+    return '$prep$between**${area.word}**';
+  }
+
+  /// "un **chapeau**", "des **lunettes**": what somebody wears.
+  String worn(String trait) {
+    final n = frTraits[trait] ?? FrNoun(trait, 'm');
+    return '${n.un} **${n.word}**';
+  }
+
+  /// "sans **chapeau**".
+  String notWorn(String trait) =>
+      '**${(frTraits[trait] ?? FrNoun(trait, 'm')).word}**';
+
+  // ---- one fact about one square ---------------------------------------
+
+  /// A verb phrase for [t]: "était dans la **Cuisine**". [poss] is "sa" or
+  /// "leur" (zone, ligne, colonne and grille are all feminine).
+  String phrase(
+    CaseDef c,
+    CellTest t, {
+    FrNeg neg = FrNeg.none,
+    bool plural = false,
+    bool infinitive = false,
+    String poss = 'sa',
+  }) {
+    final be = _verb('être', neg, plural, infinitive);
+    final have = _verb('avoir', neg, plural, infinitive);
+    final denied = neg != FrNeg.none;
+    // With two grids a row or column number means the speaker's own grid.
+    final ofGrid = c.grids.length > 1 ? ' de $poss grille' : '';
+    switch (t) {
+      case Not(:final CellTest inner):
+        return phrase(
+          c,
+          inner,
+          neg: denied ? FrNeg.none : FrNeg.pas,
+          plural: plural,
+          infinitive: infinitive,
+          poss: poss,
+        );
+      case InArea(:final Set<int> areas):
+        final places = <String>[for (final int a in areas) inArea(c, a)];
+        // "Not in A or B" is "ni dans A ni dans B": with "pas ... ou" the
+        // sentence could be read as "not in one of the two".
+        if (neg == FrNeg.pas && places.length > 1) {
+          final v = infinitive
+              ? "n'être"
+              : _verb('être', FrNeg.bare, plural, false);
+          return '$v ${places.map((String p) => '**ni** $p').join(' ')}';
+        }
+        return '$be ${joined(places, 'ou')}';
+      case OnKind(:final int kind):
+        return '$be ${term('on', 'sur')} ${aObject(c, kind)}';
+      case BesideKind(:final int kind, :final int? exactly):
+        if (exactly == null) {
+          return '$be ${term('beside', 'à côté')} ${besideObject(c, kind)}';
+        }
+        final sides = term('sides', exactly == 1 ? 'côté' : 'côtés');
+        return '$have ${denied ? deObject(c, kind) : aObject(c, kind)} '
+            'sur exactement **$exactly** $sides';
+      case FrontOf(:final bool door):
+        final n = frOpenings[door ? 'door' : 'window']!;
+        return '$be ${term('front', 'devant')} ${n.un} **${n.word}**';
+      case InRow(:final row):
+        return '$be dans la **${term('rowcol', 'ligne ${row + 1}')}**$ofGrid';
+      case InCol(:final col):
+        return '$be dans la **${term('rowcol', 'colonne ${col + 1}')}**'
+            '$ofGrid';
+      case InGrid(:final grid):
+        return '$be sur la ${term('grid', 'grille')} **${gridName(c, grid)}**';
+      case OnBorder():
+        return '$be au **${term('edge', 'bord')}** de la grille';
+      case GridCorner():
+        return '$be dans un **${term('corner', 'coin')}** de la grille';
+      case AreaCorner():
+        return '$be dans un **${term('areacorner', 'coin')}** de $poss zone';
+      case Sees(:final int kind):
+        return '${_see(neg, plural, infinitive)} '
+            '${denied ? deObject(c, kind) : aObject(c, kind)}';
+      case LineHas(kind: final int k, :final bool row):
+        final line = term('line', row ? 'ligne' : 'colonne');
+        return '$have ${denied ? deObject(c, k) : aObject(c, k)} '
+            'dans $poss **$line**';
+    }
+  }
+
+  /// [t] without its "not"s, and whether an odd number of them was taken
+  /// off.
+  (CellTest, bool) _unwrap(CellTest t) {
+    var inner = t;
+    var denied = false;
+    while (inner is Not) {
+      inner = inner.inner;
+      denied = !denied;
+    }
+    return (inner, denied);
+  }
+
+  // ---- who a statement counts -------------------------------------------
+  //
+  // Owner, 2026-12-01: people are "personnes", "hommes" and "femmes"; the
+  // cats "chats", "mâles" and "femelles"; the Christmas cast "amis",
+  // "garçons" and "filles". With the cats and a mouse (or a kitten) in the
+  // silent place, the rules count it too and it is no cat: those counted
+  // are then "animaux" (a mouse is one), as Portuguese and Romanian say.
+
+  /// Who those counted are, in the story: (singular, plural, feminine).
+  (String, String, bool) folk(CaseDef c, Mode mode, Find find) {
+    if (c.lost != null) return ('ami', 'amis', false);
+    if (cats(c, mode)) {
+      return find.named
+          ? ('animal', 'animaux', false)
+          : ('chat', 'chats', false);
+    }
+    return ('personne', 'personnes', true);
+  }
+
+  /// "homme", "mâle", "garçon" and their plurals; [fem] for the women.
+  String gendered(
+    CaseDef c,
+    Mode mode, {
+    required bool fem,
+    required bool many,
+  }) {
+    final xmas = c.lost != null;
+    final cat = cats(c, mode);
+    final (one, ones) = fem
+        ? (xmas
+              ? ('fille', 'filles')
+              : cat
+              ? ('femelle', 'femelles')
+              : ('femme', 'femmes'))
+        : (xmas
+              ? ('garçon', 'garçons')
+              : cat
+              ? ('mâle', 'mâles')
+              : ('homme', 'hommes'));
+    return many ? ones : one;
+  }
+
+  /// "personne", "hommes", "chat avec un **chapeau**": who a statement
+  /// counts, with the gender of the word.
+  (String, bool fem) who(
+    Selector s,
+    int count,
+    CaseDef c,
+    Mode mode,
+    Find find,
+  ) {
+    final many = count > 1;
+    if (s.gender != null) {
+      final fem = s.gender == Gender.female;
+      return (gendered(c, mode, fem: fem, many: many), fem);
+    }
+    final (one, ones, fem) = folk(c, mode, find);
+    final base = many ? ones : one;
+    if (s.trait == null) return (base, fem);
+    return (
+      '$base ${s.negate ? 'sans ${notWorn(s.trait!)}' : 'avec ${worn(s.trait!)}'}',
+      fem,
+    );
+  }
+
+  /// The start of a statement about a group, and whether its verb is
+  /// plural: "Tous les **hommes**", "**Tout le monde**", "Toutes les
+  /// personnes **avec** un **chapeau**".
+  (String, bool plural) everyone(Selector s, CaseDef c, Mode mode, Find find) {
+    if (s.gender != null) {
+      final fem = s.gender == Gender.female;
+      return (
+        '${fem ? 'Toutes' : 'Tous'} les '
+            '**${term('general', gendered(c, mode, fem: fem, many: true))}**',
+        true,
+      );
+    }
+    if (s.trait == null) {
+      return ('**${term('general', 'Tout le monde')}**', false);
+    }
+    final (_, ones, fem) = folk(c, mode, find);
+    return (
+      '${fem ? 'Toutes' : 'Tous'} les $ones '
+          '**${term('general', s.negate ? 'sans' : 'avec')}** '
+          '${s.negate ? notWorn(s.trait!) : worn(s.trait!)}',
+      true,
+    );
+  }
+
+  /// The start of a statement that is true of nobody in a group: "Aucun
+  /// **homme**", "**Personne**", "Aucune personne **avec** un **chapeau**".
+  String nobody(Selector s, CaseDef c, Mode mode, Find find) {
+    if (s.gender != null) {
+      final fem = s.gender == Gender.female;
+      return '${fem ? 'Aucune' : 'Aucun'} '
+          '**${term('general', gendered(c, mode, fem: fem, many: false))}**';
+    }
+    if (s.trait == null) return '**${term('general', 'Personne')}**';
+    final (one, _, fem) = folk(c, mode, find);
+    return '${fem ? 'Aucune' : 'Aucun'} $one '
+        '**${term('general', s.negate ? 'sans' : 'avec')}** '
+        '${s.negate ? notWorn(s.trait!) : worn(s.trait!)}';
+  }
+
+  // ---- the statements ---------------------------------------------------
+
+  @override
+  String clue(CaseDef c, Clue clue, Mode mode, [Find? about]) =>
+      frTypo(finish(sentence(c, clue, mode, about)));
+
+  /// [clue] as a sentence, every term marked wherever it is said;
+  /// [finish] keeps the first mark of each.
+  String sentence(CaseDef c, Clue clue, Mode mode, Find? about) {
+    final find = about ?? findOf(c, mode);
+    // The noun of the thing in the silent place, or null for somebody.
+    final thing = find.named ? null : findEntry(find).noun;
+    // "le portefeuille", "l'étoile".
+    final theThing = thing?.theWord ?? '';
+    bool isIt(int p) => thing != null && p == c.victim;
+    String named(int p) => isIt(p)
+        ? '${thing!.le}**${thing.word}**'
+        : '**${personName(c.people[p])}**';
+    String deNamed(int p) {
+      if (isIt(p)) return '${thing!.du}**${thing.word}**';
+      final n = personName(c.people[p]);
+      return '${frDe(n)}**$n**';
+    }
+
+    String queNamed(int p) {
+      if (isIt(p)) return 'que ${named(p)}';
+      final n = personName(c.people[p]);
+      return '${frQue(n)}**$n**';
+    }
+
+    final s = clue.subject;
+    final male = s != null && c.people[s].gender == Gender.male;
+    final he = male ? 'Il' : 'Elle';
+    final him = male ? 'lui' : 'elle';
+    final alone = male ? 'seul' : 'seule';
+    final (String one, String ones, _) = folk(c, mode, find);
+    String rows(int n) => '$n ${n == 1 ? 'ligne' : 'lignes'}';
+    String cols(int n) => '$n ${n == 1 ? 'colonne' : 'colonnes'}';
+    switch (clue) {
+      case Is(:final CellTest test):
+        return '$he ${phrase(c, test)}.';
+      case Rel(
+        :final int other,
+        :final RelKind kind,
+        :final int? a,
+        :final int? b,
+      ):
+        switch (kind) {
+          case RelKind.direction:
+            // One word for each way; "au-dessus et à droite" is a term of
+            // its own ("both").
+            final both = a != 0 && b != 0;
+            final vWord = a == -1 ? 'au-dessus' : 'en dessous';
+            final hWord = b == -1 ? 'à gauche' : 'à droite';
+            if (b == 0) {
+              return '$he était dans une ligne '
+                  '**${term('above', vWord)}** ${deNamed(other)}.';
+            }
+            if (a == 0) {
+              return '$he était dans une colonne '
+                  '**${term('left', hWord)}** ${deNamed(other)}.';
+            }
+            return '$he était **${term(both ? 'both' : 'above', vWord)}** '
+                'et **$hWord** ${deNamed(other)}.';
+          case RelKind.offset:
+            final r = a == null
+                ? ''
+                : '**${term('exactly', '${rows(a.abs())} ${a < 0 ? 'au-dessus' : 'en dessous'}')}**';
+            final k = b == null
+                ? ''
+                : '**${term('exactly', '${cols(b.abs())} ${b < 0 ? 'à gauche' : 'à droite'}')}**';
+            if (b == null) return '$he était exactement $r ${deNamed(other)}.';
+            if (a == null) return '$he était exactement $k ${deNamed(other)}.';
+            return '$he était exactement $r et $k ${deNamed(other)}.';
+          case RelKind.diagonal:
+            return '$he était sur la même '
+                '**${term('diagonal', 'diagonale')}** ${queNamed(other)}.';
+          case RelKind.sameArea:
+            return '$he était dans la **${term('samearea', 'même zone')}** '
+                '${queNamed(other)}.';
+          case RelKind.notSameArea:
+            return "$he n'était **pas** dans la "
+                '${term('samearea', 'même zone')} ${queNamed(other)}.';
+          case RelKind.sameGrid:
+            return '$he était sur la **${term('grid', 'même grille')}** '
+                '${queNamed(other)}.';
+          case RelKind.samePosition:
+            return '$he était à la '
+                '**${term('position', 'même position')}** '
+                '${queNamed(other)}, sur une autre grille.';
+          case RelKind.distance:
+            return '$he était à exactement '
+                '**${term('steps', '${a!} pas')}** ${deNamed(other)} '
+                '(lignes plus colonnes).';
+        }
+      case Alone():
+        final only = '**${term('alone', alone)}**';
+        return thing == null
+            ? '$he était $only dans sa zone.'
+            : "$he était $only dans sa zone ; $theThing n'y était pas.";
+      case AloneWith(:final List<int> others):
+        final gone = thing == null || others.contains(c.victim)
+            ? '.'
+            : " ; $theThing n'y était pas.";
+        return '$he était **${term('alonewith', '$alone avec')}** '
+            '${joined(others.map(named).toList(), 'et')} dans sa zone$gone';
+      case Others(who: final Selector sel, :final int count):
+        // Only "other people" counts the thing: it is no man and no woman.
+        if (thing != null && sel.gender == null && sel.trait == null) {
+          return count == 0
+              ? "$he n'était avec "
+                    "**${term('others', "personne d'autre")}** dans sa zone ; "
+                    "$theThing n'y était pas."
+              : 'En comptant $theThing, ${he.toLowerCase()} était avec '
+                    'exactement **$count** '
+                    '${term('others', count == 1 ? 'autre' : 'autres')} '
+                    'dans sa zone.';
+        }
+        final (String noun, bool fem) = who(sel, count, c, mode, find);
+        // A woman is not "another man": when the speaker is not of the
+        // kind that is counted, French leaves "autre" out ("Elle était
+        // avec exactement 1 homme"), and the count is the same.
+        final apart = sel.gender != null && (sel.gender == Gender.male) != male;
+        final with_ = apart ? term('others', 'avec') : 'avec';
+        String other(String word) => apart ? '' : '${term('others', word)} ';
+        if (count == 0) {
+          return "$he n'était $with_ **${fem ? 'aucune' : 'aucun'}** "
+              '${other('autre')}$noun dans sa zone.';
+        }
+        return '$he était $with_ exactement **$count** '
+            '${other(count == 1 ? 'autre' : 'autres')}$noun '
+            'dans sa zone.';
+      case OnlyOne(:final CellTest test):
+        final only =
+            '$he était **${term('only', male ? 'le seul' : 'la seule')}** à '
+            '${phrase(c, test, infinitive: true)}';
+        if (thing == null) return '$only.';
+        final (CellTest inner, bool denied) = _unwrap(test);
+        return '$only ; $theThing '
+            '${phrase(c, inner, neg: denied ? FrNeg.none : FrNeg.pas)}.';
+      case AllOthers(:final CellTest test):
+        final (CellTest inner, bool denied) = _unwrap(test);
+        if (denied) {
+          return '**${term('except', 'Personne sauf')}** $him '
+              '${phrase(c, inner, neg: FrNeg.bare)}'
+              '${thing == null ? '' : ', et $theThing non plus'}.';
+        }
+        return '**${term('except', 'Tous sauf')}** $him'
+            '${thing == null ? '' : ', et aussi $theThing,'} '
+            '${phrase(c, inner, plural: true, poss: 'leur')}.';
+      case Count(:final CellTest test, :final int count):
+        final many = count > 1;
+        final they = thing == null
+            ? '${term('general', 'Exactement')} **$count** '
+                  '${many ? ones : one}'
+            : 'En comptant $theThing, ${term('general', 'exactement')} '
+                  '**$count**';
+        return '$they '
+            '${phrase(c, test, plural: many, poss: many ? 'leur' : 'sa')}.';
+      case More(:final int more, :final int fewer):
+        final there = inAreaPlain(c, more);
+        final than = inAreaPlain(c, fewer);
+        final rest = '$there ${frQue(than)}$than.';
+        return thing == null
+            ? 'Il y avait **${term('general', 'plus')}** '
+                  '${frDe(ones)}$ones $rest'
+            : 'En comptant $theThing, il y en avait '
+                  '**${term('general', 'plus')}** $rest';
+      case Group(who: final Selector sel, :final CellTest test):
+        final (CellTest inner, bool denied) = _unwrap(test);
+        if (denied) {
+          return '${nobody(sel, c, mode, find)} '
+              '${phrase(c, inner, neg: FrNeg.bare)}.';
+        }
+        final (String all, bool plural) = everyone(sel, c, mode, find);
+        return '$all '
+            '${phrase(c, inner, plural: plural, poss: plural ? 'leur' : 'sa')}.';
+      case Negated(:final Clue inner):
+        return "C'est **faux** : ${sentence(c, inner, mode, about)}";
+    }
+  }
+
+  // ---- case rules ---------------------------------------------------------
+
+  @override
+  String ruleLine(String rule) => frTypo('Règle : $rule');
+
+  @override
+  List<String> rules(CaseDef c, Mode mode) {
+    final out = <String>[];
+    if (c.isFull) {
+      for (var g = 0; g < c.grids.length; g++) {
+        final grid = c.grids[g];
+        final where = c.grids.length > 1
+            ? ' de la grille ${gridName(c, g)}'
+            : '';
+        final n = (grid.rows - grid.cols).abs();
+        final stay = n == 1 ? 'reste vide' : 'restent vides';
+        if (grid.rows > grid.cols) {
+          out.add('**$n** ${n == 1 ? 'ligne' : 'lignes'}$where $stay.');
+        } else if (grid.cols > grid.rows) {
+          out.add('**$n** ${n == 1 ? 'colonne' : 'colonnes'}$where $stay.');
+        }
+      }
+    }
+    if (c.noTouch) {
+      out.add(
+        "${nobodyNear(c, mode)} n'était sur une case voisine d'un autre, "
+        '**même pas en diagonale**.',
+      );
+    }
+    if (c.liar) out.add('Exactement **une** déclaration est **fausse**.');
+    return out.map(frTypo).toList();
+  }
+}

@@ -1,6 +1,8 @@
-# Modes: detective and cat
+# Modes: detective, cats and a mouse, Christmas
 
-**Status: built as a wording switch 2026-11-25; copy is a draft for the owner; no cat art.**
+**Status (2026-11-26): three modes built. Detective and cat mode are a wording switch on the same cases; Christmas mode has its own pack (100 cases in four levels then; 600 in six since the evening of 2026-12-01). The detective and the cats have four finds each, Christmas ten lost things (see "What a case is about"). All copy is proposed, not decided. Cat and Christmas art is in, and so are the six things (sheet `things`, 2026-11-26).**
+
+**2026-12-01:** the menu is the same on the case list and in a case, "How to play" left the app, people are shown as heads or as letters, and the snowman is Frosty (section "The menu, and heads or letters"). The same afternoon: the Christmas pack grew to five hundred cases in five levels with ten lost things, and the cast could wear glasses and scarves. **The same evening** the owner ruled the modes alike: a hat, glasses and a scarf in every mode, Christmas with the same statements as the others (he and she counted too, as boys and girls since the ruling below), a cast of twelve with four reindeer, a sixth Christmas level, a toy drum for the lost reindeer, a victim who is an ordinary person, and every person, cat and character with a head of their own (sections "Christmas mode" and "The menu, and heads or letters"; what the afternoon's text said is in `docs/History.md`). **Late that night** every drawing on order was cut, among them the bare Christmas cast with the reindeer, the toy drum, the eight victims and the eight mice; `CastMember.wears` was emptied and the Christmas pack made again. The same evening the owner ruled who a statement counts in each story, in every language: person, man, woman; cat, male, female; friend, boy, girl (section "Who is counted, in each story").
 
 ## What was asked
 
@@ -41,39 +43,332 @@ well), which is a different puzzle and not taken.
 
 What they explain better than the murder books, and what we took:
 
-- Three numbered steps: read, place, find. Taken as the "How to play" sheet (`howToPlay`).
+- Three numbered steps: read, place, find. Taken as `howToPlay`, which was a sheet in the
+  menu until 2026-12-01 and is now printed only in the books (`docs/features/Books.md`).
+  In the app the Tutorial tab teaches the game.
 - "Once you place a cat, cross off the other squares in its row and column." The grid does
   this itself since 2026-11-24.
-- "Where there is furniture, there is nobody." Our sheet says a dark object blocks its
-  square and a light one can be stood on.
+- "Where there is furniture, there is nobody." The books' "How to play" page says a dark
+  object blocks its square and a light one can be stood on; in the app an object's card
+  in the glossary says which it is (`docs/features/Glossary.md`).
 - An answer box "Found in / Who did it". Our solved card names the area and the culprit.
 - Graded hints that end by naming a square. Ours: who to look at, then the square.
 
 ## What is built
 
-`Mode { detective, cat }` in `lib/engine/wording.dart`. The mode changes **words only**:
-the same cases, clues, solvers and answers (GEN-004 is untouched). It is chosen in the menu
-of the case list and saved.
+`Mode { detective, cat, christmas }` in `lib/engine/story.dart` (exported by `lib/engine/wording.dart`). Detective and cat mode
+change **words and tokens only**: the same cases, clues, solvers and answers (GEN-004 is
+untouched). The mode is chosen in the menu, on the case list or in a case, and saved.
+Christmas mode is described in its own section below.
+
+Cat mode was first told as a missing kitten that a cat was hiding (2026-11-25). The owner
+changed it on 2026-11-26 to **cats finding a mouse**, and chose "found" over "caught" so
+that nothing happens to the mouse.
 
 | | Detective | Cat |
 |---|---|---|
-| Silent piece's card | The victim. She was alone with the murderer. | The missing kitten. She was hiding with exactly one cat. |
-| Solved | Ben was alone with Vera in the Hall. Ben is the murderer. | Ben was the only cat with Vera in the Hall. Ben was hiding the kitten. |
-| How to play, step 3 | Nothing is said about the victim... The one person in the same area as the victim is the murderer. | Nothing is said about the missing kitten... The one cat in the same area as the kitten was hiding it. |
-| Hint, counting step | The victim was alone with the murderer, so that area holds exactly two people. | The kitten was hiding with one cat, so that area holds exactly two. |
+| Silent piece's card | The victim. She was alone with the murderer. | The hidden mouse. Exactly one cat is in its area. |
+| Solved | Ben was alone with Vera in the Hall. Ben is the murderer. | Ben was the only cat with Vera in the Hall. Ben found the mouse. |
+| How to play, step 3 (books only since 2026-12-01) | Nothing is said about the victim... The one person in the same area as the victim is the murderer. | Nothing is said about the mouse... The one cat in the same area as the mouse found it. |
+| Hint, counting step | The victim was alone with the murderer, so that area holds exactly two people. | One cat found the mouse, so that area holds exactly two. |
 
-Statements read the same in both modes ("She was in the Kitchen.").
+Statements about one person's own square read the same in every mode ("She was in the
+Kitchen."). Who a statement COUNTS is said in the words of the story (next section).
+
+### Who is counted, in each story (owner, 2026-12-01, every language)
+
+Until the evening of 2026-12-01 every story said "person", "man" and "woman". The owner
+ruled, for every language, English included (the one English copy change of that
+evening, approved):
+
+| | Detective | Cats | Christmas |
+|---|---|---|---|
+| one, many | person, people | cat, cats | friend, friends (Polish: postać, postacie; owner accepted 2026-12-01) |
+| he, she | man, woman (men, women) | male, female (males, females) | boy, girl (boys, girls) (Polish: pan, pani; panowie, panie; owner accepted 2026-12-01) |
+| Group | Every man was on the edge of the grid. | Every male with a hat was on the edge of the grid. | Every girl was in the Bakery. |
+| Count | Exactly 2 people were in the Kitchen. | Exactly 2 females were in the Kitchen. / Exactly 2 were in the Kitchen. | Counting the star, exactly 2 were in the Bakery. / Exactly 2 girls were in the Bakery. |
+| Only one | She was the only person on a rug. | She was the only cat on a rug. / She was the only one who was on a rug. | He was the only friend beside a sack. |
+| Others | He had exactly 2 other men in his area. | He had exactly 2 other males in his area. | He had exactly 2 other boys in his area. |
+| Case list | Home · 5x5 · 5 people | Home · 5x5 · 4 cats | Cabin · 5x5 · 4 friends |
+| No-touch rule | No two people were next to each other. | No two were next to each other. | No two were next to each other. |
+| Lesson 9 subtitle | men and women | males and females | boys and girls (written, but lesson 9 is not shown at Christmas: `docs/features/Tutorial.md`) |
+
+**The mouse is counted and is no cat.** With the cats and the mouse (or the kitten) in
+the silent place, a statement that counts anyone does not call them cats: English says no
+noun ("Exactly 2 were in the Kitchen.", "the only one who"), Portuguese and Romanian
+"animal", French "animal/animaux", Polish "zwierzak". A thing in the silent place (a
+fish, a ball of wool) is named where it is counted instead ("Counting the fish, ...").
+The case list counts cats and friends, one fewer than the pieces: the silent piece is
+neither. One language departs from the ruling, with the owner's leave: Polish says
+"pan/pani" (panowie, panie) and "postać" (postacie) for the Christmas cast instead of
+boy, girl and friend, for the reasons in `lib/engine/lang/pl/pl_statements.dart`
+("chłopiec" would make an old Santa a little boy). Accepted by the owner's ruling of
+2026-12-01 ("Accept"; TODO 145 closed); a native reviewer may still say otherwise
+(TODO 142). Each language's words are in `docs/features/Translation.md`; the test that no
+cat or Christmas sentence of any language says man, woman or person is
+`test/lang/story_words_test.dart`, and the English witness of every sentence is
+`test/explore/words_test.dart` (W6).
 
 ## Not built, and open for the owner
 
 - **The copy above** is a draft (CLAUDE.md: player-facing copy is proposed, not decided).
-- **Cat names and art.** In cat mode the suspects are still Anna, Ben... with lettered
-  discs. Cat names (Mochi, Biscuit...) need a second name list in the generator or a name
-  map in the wording; cat sprites are an art request.
-- **Statements still say "person" words** in a few clue types ("the only **person** on a
-  rug", "exactly 2 other **women**"). Cat mode needs those sentences reworded too.
-- **A third mode, "missing item"**, would fit the same engine: the silent piece is an item
-  ("the cookies"), the answer "the only one in that room took them".
+- **Cat names.** In cat mode the suspects are still Anna, Ben... Cat names (Mochi,
+  Biscuit...) need a second name list in the generator or a name map in the wording. The
+  cats themselves are drawn since 2026-11-26.
+- (Done 2026-12-01: statements no longer say "person" words with the cats or at
+  Christmas; section "Who is counted, in each story".)
+- **A third mode, "missing item"**: taken up on 2026-11-26 as finds inside each mode, not as
+  a mode (next section).
 - **Titles** are shared ("The Last Ticket" works in both).
 - **Store position.** A cat mode widens the audience to people who avoid a murder theme
   and to children; the content rating and listing copy would need to say which it is.
+
+## What a case is about (added 2026-11-26)
+
+**What was asked.** The owner asked for the detective and the cats to have several things to
+find, as Christmas mode has ("a gun, a wallet"; "a kitten besides the mouse"), and ruled:
+the thing **replaces the victim**; the **existing cases are retold** (the packs and the saved
+ticks stay); **four finds per mode**.
+
+| Story | Finds, in turn | Card of the silent piece | Solved line ends |
+|---|---|---|---|
+| Detective | victim | The victim. She was alone with the murderer. | Ben is the murderer. |
+| | wallet | The stolen wallet. Exactly one person is in its area. | Ben took the wallet. |
+| | gun | The hidden gun. Exactly one person is in its area. | Ben hid the gun. |
+| | necklace | The stolen necklace. Exactly one person is in its area. | Ben took the necklace. |
+| Cats | mouse | The hidden mouse. Exactly one cat is in its area. | Ben found the mouse. |
+| | kitten | The lost kitten. Exactly one cat is in its area. | Ben found the kitten. |
+| | fish | The hidden fish. Exactly one cat is in its area. | Ben found the fish. |
+| | ball of wool | The lost ball of wool. Exactly one cat is in its area. | Ben found the ball of wool. |
+| Christmas | present, star, sleigh bell, mitten, candy cane, snow globe, stocking, wreath, toy train, toy drum (the case says which) | The lost star. Exactly one of them is in its area. | Santa found the star. |
+
+**Which case gets which.** `findOf` (`lib/engine/story.dart`) takes the last number of
+the case id: case 1 of a tier is the first find, case 2 the second, and so on round. *Why:*
+the packs must not change (owner ruling), so the find cannot be written into the case; a
+rule on the id gives the same answer every time and needs nothing saved. A random case
+takes its turn from its seed.
+
+**Somebody or something.** The victim, the mouse and the kitten are *somebody*: they keep
+the name on the card ("Vera") and statements count them like anyone. The wallet, gun,
+necklace, fish, ball of wool and the Christmas things are *things*: the card says "Wallet",
+no name of a person appears, and the hint says "Look at the wallet."
+
+**Statements that count the silent piece say so** (GEN-043). The cases were made with a
+person in that place, and "alone", "the only person" and "exactly two people" are checked
+with that person counted. Told about a thing they read:
+
+| Clue | About somebody | About a thing |
+|---|---|---|
+| Alone | She was alone in her area. | She was alone in her area; the wallet was not there. |
+| Alone with | He was alone with Bea in his area. | He was alone with Bea in his area; the wallet was not there. |
+| Others (any) | He had exactly 2 other people in his area. | Counting the wallet, he had exactly 2 others in his area. |
+| Only one | She was the only person who was on a rug. | She was the only person who was on a rug; the wallet was not on a rug. |
+| Count | Exactly 2 people were on a rug. | Counting the wallet, exactly 2 were on a rug. |
+| More | More people were in the Hall than in the Study. | Counting the wallet, more were in the Hall than in the Study. |
+
+Statements about one person's own place, or about two people, read the same in every
+telling. The same wording now serves the Christmas things, which until now were silently
+counted as "people".
+
+**Cases that stay with somebody.** A statement such as "He had exactly 2 other men in his
+area" counts a male victim as a man. A wallet is no man, so such a case (counted 2026-11-26, before the packs were made again on 2026-11-29 and 2026-12-01 and before the Very hard pack, and not counted since: 48 of 436, 39
+hard, 9 expert) is never about a thing: in its turn it is about the victim, or the mouse
+or the kitten.
+
+**Drawings.** The six new things are on one sheet (`things`, drawn 2026-11-26). A thing
+whose drawing is missing shows as a dark disc with "?", never as the victim or the
+mouse; every thing is drawn since the toy drum was cut on the night of 2026-12-01. A thing
+carries no letter.
+
+**Open for the owner (TODO 96, 97).** The list of finds and every word in the tables; how
+often a detective case is still a murder (one in four today, plus the 48 above); whether
+the kitten should have a name of its own.
+
+## Christmas mode (added 2026-11-26)
+
+**What was asked.** The owner sent two pictures of a Christmas puzzle page
+(`input/christmas_mode/`: a lost reindeer, "who found him?", Santa, Mrs Claus, an elf and a
+snowman in a cabin with a toy workshop and a stable) and asked for a Christmas mode beside
+the other two, with its own storyline and art.
+
+**What was taken and what was not.** Only the idea: something is lost and the one who
+shares its area found it. That is the "lucky witness" re-skin of the table above. No
+puzzle, layout, sentence, character name or drawing of that page is used: the cases are
+generated, the cast names are ours (Santa and Mrs Claus are common property; the elf, the
+snowman and the rest have names of our own), and the art is drawn from our own prompts.
+
+**Owner rulings (2026-11-26).** Its own pack with Christmas places; a mixed fixed cast;
+what is lost changes from case to case; always in the menu, not only in December.
+
+**What is built.**
+
+- Menu: Detective mode, Cat mode, **Christmas mode**. Choosing it replaces the six tier
+  tabs with six of its own under the title "Christmas cases": Very easy, Easy, Normal,
+  Hard, Expert, Very hard, after the Tutorial tab (owner, 2026-12-01: a hundred cases per
+  level; five levels that afternoon, six since the cast is twelve). The random-case
+  button pinned under each tab makes a Christmas case of that level (on the Tutorial tab,
+  of the easiest level).
+- **The pack**: 600 generated cases, 100 per level, with ids that say the level
+  (`christmas-easy-003`). Each level has the shapes of the everyday level of the same
+  name (`docs/Levels.md`): Hard has two-grid cases and cut corners, Expert has nine by
+  nine, one liar and no touching, Very hard has ten, eleven and twelve by twelve. Same
+  gates as every shipped case: one solution, solved by logic, level by hardest technique.
+- **Places** (`lib/data/christmas.dart`, described in `docs/Settings.md`): Cabin, Workshop,
+  Stable, Village. A list of their own, so the tier packs did not change.
+- **Cast**, letter = first letter, twelve since the evening of 2026-12-01 (owner: "we can
+  include reindeer so that the same cast count is in Christmas as elsewhere"): **S**anta,
+  **M**rs Claus, **T**insel (an elf), **J**uniper (an elf), **F**rosty (a snowman; he
+  was Frost until 2026-12-01, owner), **G**inger (a gingerbread man), **P**ebble (a
+  penguin), **N**oel (a nutcracker), and the reindeer **D**asher, **C**omet, **B**litzen
+  (he) and **V**ixen (she). A case takes as many of them as it needs, in a drawn order.
+  *V is free for Vixen:* at Christmas no piece is a victim; what is lost has the letter
+  `?`.
+- **What is lost**: one of ten things: a present, a star, a sleigh bell, a mitten, a
+  candy cane, a snow globe, a stocking, a wreath, a toy train or a toy drum; each place
+  loses each thing. **The lost reindeer is retired** (owner, the evening of 2026-12-01:
+  "Replace it"): reindeer are characters now, and the toy drum took its place. It stands
+  where the victim stands in a detective case, has the letter `?`, and the title names it
+  ("The Lost Star", "The Golden Snow Globe"). Sixty adjectives and ten things give the
+  600 cases 600 different titles. The title adjective "Frosty" became "Icy" on 2026-12-01
+  so that no title reads as the snowman's (the agent's proposal; TODO 112). All ten are
+  drawn since the toy drum was cut on the night of 2026-12-01
+  (`assets/art/christmas/lost_toy_drum.png`; `drawnLostThings` = 10 in
+  `lib/engine/model.dart`). The lessons and the printed books take only drawn things,
+  through `drawnLostThings`.
+- **The same mechanics as the other modes** (owner, the evening of 2026-12-01: "Own pack,
+  same mechanics"; GEN-042). The cast can wear a hat, glasses and a scarf, given case by
+  case as to everyday people, and in the Hard, Expert and Very hard levels a statement
+  can count them, and can count boys and girls by each character's "he" or "she":
+  "Everyone **with** a **scarf** was on the **edge** of the grid.", "She had exactly
+  **2** other **girls** in her area." (of Mrs Claus, Juniper, Pebble and Vixen). The card
+  title says who wears what: "Santa (hat, scarf)". Until that evening no Christmas
+  statement counted men or women, and the looks were glasses and a scarf only.
+- **What is lost is a thing.** No statement about boys, girls or a look counts it; a
+  statement about "anyone" does and says so ("Counting the star, ...").
+- **What is seen is what the case says.** Every member of the cast, the four reindeer
+  included, has a bare head of their own (`assets/art/christmas_heads/`, cut late on the
+  night of 2026-12-01), and a hat, glasses or a scarf is laid over it only when the case
+  gives one, as for everyday people. `CastMember.wears` (`lib/data/christmas.dart`) is
+  empty for all twelve since then and the pack was made again. *Why:* a head with a
+  drawn-in hat in a case where its owner has none would make "everyone with a hat"
+  unreadable; how it was before is in `docs/History.md`.
+- **How a look is drawn** (`lib/widgets/piece.dart`, `LookTemplate` in
+  `lib/widgets/art.dart`): next section, the same in every mode.
+
+| | Christmas (proposed copy) |
+|---|---|
+| Lost thing's card | The lost star. Exactly one of them is in its area. |
+| Solved | Santa was the only one with the star in the Stable. Santa found the star. |
+| How to play (books only since 2026-12-01) | Every friend says where they were... Nothing is said about what is lost: it is on the square that is left. The one friend in the same area found it. |
+| Hint, counting step | Only one of them found the star, so that area holds exactly two. |
+
+**Open for the owner.**
+
+- The copy above and the cast names.
+- **Art**: the four sheets (`christmas_people`, `christmas_objects`, `christmas_wide`,
+  `christmas_terrain`) arrived and are in the game since 2026-11-26; the heads, the looks
+  and the lost things since 2026-12-01, the bare cast with the reindeer and the toy drum
+  last of all, that night. Nothing is owed (`docs/Art.md` section 12).
+- **The names of the reindeer** and their "he" and "she" (TODO 123), and that statements
+  call a snowman, a penguin and a nutcracker a "boy" or a "girl".
+- **The marks on the lettered discs** (TODO 117).
+- Is the pack free or behind the purchase? Should the home screen point to it in
+  December? (TODO 94.)
+
+## The menu, and heads or letters (added 2026-12-01)
+
+**The menu.** The three dots open one menu, the same widget on the case list and in a
+case, where it stands after Hint and Start again (`lib/screens/app_menu.dart`). Its
+entries: Detective mode, Cat mode, Christmas mode; then Heads, Letters and the checked
+entry Grid numbers; the checked entry Sound; then Language (with the flag of the
+language in use), Glossary and Licences. Sound switches effects that do not exist yet:
+no sound file is in the game (`docs/Sound.md`).
+
+**Grid numbers** (owner, the night of 2026-12-01; APP-UX-010) shows or hides the numbers
+of the columns and rows round every grid; hidden, the grid has no margin and uses the
+full width. Saved (`Progress.gridNumbers`, key `grid_numbers`, on at first). The
+glossary's pictures follow it; a lesson always shows the numbers.
+
+**The fonts are fixed** (owner, the same night; APP-UX-009): text in VT323, everything
+bold in Jersey 15 at normal weight, letters placed on the grid in Geist Pixel, the names
+of the areas and the numbers round the grid in Tiny5 (`lib/theme/faces.dart`). Text is
+set three tenths larger than its nominal size, because VT323 is drawn small for it, and
+its wide spaces a little closer (`themeFor` in `lib/main.dart`). Tiny5 has a width axis,
+so a long area name is first set narrower and only then shrunk
+(`lib/widgets/case_grid.dart`). There is no "Font" entry: the choice between the device's
+font and two pixel fonts lasted from the evening to the night of 2026-12-01
+(`docs/History.md`). **Licences** opens Flutter's licence page, which lists every package
+in the build and the four fonts (`docs/Licences.md`).
+*Why the same in both places:* the owner asked for it. "How to play" is not in it: the
+menu "should not contain the How to play" (owner), and the Tutorial tab teaches the game.
+"Language" (built 2026-12-01, evening) opens a list of the languages on offer, each with
+its flag and its own name; choosing one changes every text at once, in a case too
+(`docs/features/Translation.md`).
+
+- **Changing the mode inside a case tells the open case again at once**, with the board
+  as it is: detective to cats and back. A Christmas case is always told as Christmas and
+  no other case ever is (APP-GAM-013), so inside an everyday case the entry Christmas
+  mode is shown greyed, and inside a Christmas case all three mode entries are greyed.
+  *Why greyed and not hidden:* the owner, 2026-12-01 (comment in
+  `lib/screens/app_menu.dart`; the case screen passes the modes it allows).
+- **In a lesson the three mode entries are greyed.** *Why:* a lesson is told in the
+  story it was opened in, and its steps were written out for that story. While the
+  walkthrough leads, the whole menu is greyed.
+
+**Heads or letters, never both.** Owner, 2026-12-01: "showing both is hard to read" (a
+pawn with its letter on a spot, since 2026-11-26). The choice is saved
+(`Progress.heads`, key `tokens`); heads is the default.
+
+- **Heads:** the head of the person inside a ring, no letter, the same on the grid and
+  on the card. **Every person has a head of their own** since the evening of 2026-12-01
+  (owner: "We can use variations of characters hair, hair color, and skin color, shirt
+  color etc. We can use a dark circle around them, just like the grid border line
+  color."): an everyday person by name (`people_heads/anna`), a cat by the person's
+  letter, twelve she-cats and twelve tom-cats round and round (`cats_heads/woman_03`),
+  the cast by name (`christmas_heads/santa`). The ring is thin and dark like the walls
+  of the grid. Until that evening the head was cut out of the whole figure of the
+  person's look, which several people shared, and the ring had the person's colour to
+  tell them apart; that is now only what the game falls back to when a head file is
+  missing (`Art.head`), and at Christmas it falls back to the letter instead.
+- **Once placed, a piece is green or red** (owner, the night of 2026-12-01;
+  APP-GAM-015): the ring of a head or the whole lettered disc, with a white outline and
+  a tick or cross badge, on the grid and on the card. The thin dark ring and the gold
+  ring described here are seen only while a piece waits, that is on the card of
+  somebody not placed.
+- **The silent piece has a gold ring** (the agent's choice of 2026-12-01, TODO 122). The
+  owner ruled that "the victim should not be the purple dude, just use a regular
+  person", so a victim's head will look like anybody's and something else must say
+  which piece makes no statement. It is a thicker ring of gold between two thin dark
+  lines, in every mode and both views: round the victim's head, round the mouse, round
+  the wallet or the star, round the black disc with "V" and the disc with "?". *Why one
+  mark for all of them:* the player learns it once. The eight victims and the eight
+  mice are drawn and cut since the night of 2026-12-01: a victim has the head of their
+  own name (`people_heads/vera.png`), a mouse the mouse of the victim's name
+  (`cats_heads/mouse_vera.png`). The one head of each folder (`people_heads/victim.png`,
+  the retired lilac head; `cats_heads/victim.png`, the grey mouse) is only what the game
+  falls back to when a file is missing.
+- **Letters:** a disc of the person's colour with the letter.
+- **Looks in both views, the same three in every mode** (owner, the evening of
+  2026-12-01). A statement about hats, glasses or scarves must be checkable on the grid.
+  Heads: the drawing of the look is laid over the head (`paintLooks`). Every head and
+  every piece is moved onto one chart when its sheet is cut (`docs/Art.md` section
+  12.2), so the game lays tile on tile, with no offset per head. A look is one of a
+  numbered series (`overlays/hat_01`, `hat_02`, ...; owner: "more varied hats, glasses
+  and scarves"); which one a person gets is chosen by their letter among the drawings
+  that exist (ten hats, nine glasses and seven scarves in `assets/art/overlays/` on
+  2026-12-01), purely for variety: a hat is a hat. A piece that has no drawing at all is drawn by the game as a plain stand-in.
+  Letters, in every story: small white marks on the disc, a dark cap across the top for
+  a hat, two small rings under it for glasses, a striped band across the bottom for a
+  scarf; the letter is a little smaller beside them. The marks are the agent's design
+  (TODO 117); on a twelve by twelve grid they are very small.
+- **No cat has a bow or a collar** since `heads_cats_3` and `heads_cats_4` were cut on
+  2026-12-01 (`docs/Art.md` section 12.8), so a scarf never lies over a bow.
+- **A thing to find** (wallet, star...) keeps its own drawing in both views.
+- Glossary pictures show lettered discs in both views: they are diagrams. The marks of a
+  hint on the grid are letters in both views too (`docs/features/Hints.md`).
+- **Only the first eleven pairs of names are ever seen.** A case names its suspects in
+  the order of the name list, and the largest case has eleven: Anna and Adam to Kira and
+  Karl. The heads of the other eleven pairs (Lena and Leo to Zoe and Zak) are drawn and
+  in the game, and no case uses them. Open for the owner (TODO 125): draw the names of a
+  case from all twenty-two pairs, which changes the letters on the grid from A to K into
+  any eleven letters and makes every pack again.

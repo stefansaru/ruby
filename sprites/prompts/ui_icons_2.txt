@@ -1,0 +1,51 @@
+Create ONE pixel-art sheet of 5 BUTTON ICONS for the game's interface for the game described below.
+
+ABOUT THE GAME
+
+These sprites are for "Detective Sudoku", a cosy murder-mystery logic puzzle for phones. The screen shows a small map seen from above: a grid of square cells divided into named areas (Kitchen, Garden, Pond...) by thick walls. Objects stand on some cells. The player reads short clues ("She was beside a table", "He was on a chair") and places one suspect token per row and column until only one square is left for the victim; whoever shared the victim's area is the murderer. The mood is a board game on a rainy afternoon: warm, tidy, friendly. Nothing is shown of the crime itself.
+
+In the game one cell is drawn 30-56 pixels wide, so everything must read instantly at that size, and the player must be able to tell at a glance WHICH object is on a cell, because the clues name objects.
+
+ART STYLE
+
+- Crisp, low-resolution retro RPG pixel art, like a classic 16-bit game.
+- Crisp square pixels, a dark 1-2 pixel outline, a limited warm palette, subtle pixel shading only.
+- No anti-aliasing, no blur, no gradients, no painterly rendering, no smooth vector edges, no 3D, no photorealism.
+- Hand-made look: simple shapes, a few well-chosen details, the same outline weight and the same light direction (from the top left) on every drawing.
+- Cosy and family-friendly: no blood, no weapons, no bodies, nothing frightening.
+
+WHAT THESE ARE FOR
+
+The game's buttons have small ICONS instead of words. Each icon is shown about 24 pixels wide, on a pale paper bar and also on a dark wooden bar, so it must read on BOTH: every icon is a bold simple shape with a LIGHT FILL (cream, or cream with one accent colour) and a DARK 2-pixel OUTLINE all the way round. Nothing thin, nothing detailed: if a part cannot be seen when the icon is 24 pixels wide, leave it out.
+
+ALL ICONS OF ONE FAMILY: the same outline weight, the same cream, the same roundness of corners, each centred in its cell and filling about 70% of it. No button shape, no disc and no square behind an icon unless the list asks for one.
+
+This is the second of two sheets of icons: attach the first, `ui_icons_1`, if it is made, and match it exactly.
+
+COLOURS. The warm, limited palette of the game's objects: cream (near #F3E7CF) for anything light, never pure white; a dark warm brown-black (near #2B2320) for outlines; warm wood browns, brass gold (near #D9A441), a muted brick red (near #C8463C), a leaf green (near #5E9E4A), a soft teal-blue (near #4E8FA6). Flat fills with one darker tone for shading; no gradients, no glow, no soft shadow, no transparency.
+
+NO TEXT, with two exceptions named in the list: the digits 1 2 3 of the grid icon and the letter A of the letter icon. Nothing else is written anywhere.
+
+WHAT TO DRAW - 6 CELLS, LEFT TO RIGHT, ROW BY ROW
+
+(The words in capitals before each colon only say what the drawing means. Write NOTHING of them on the image.)
+
+Row 1: 1. NUMBERS ON THE MAP: a small GRID of 3 x 3 squares with the DIGITS 1, 2 and 3 standing along its left side, one beside each row (these three digits are wanted: the only numbers on the sheet); 2. SHOW FACES: a simple round friendly FACE seen from the front, cream, with two dot eyes, a small smile and a tuft of brown hair, inside a dark ring; 3. SHOW LETTERS: a round DISC in brick red with a dark ring and one bold cream capital LETTER A in its middle (this one letter is wanted: the only letter on the sheet).
+Row 2: 4. SOUND ON: a LOUDSPEAKER seen from the side, pointing right, with three curved sound waves coming out of it; 5. SOUND OFF: the same LOUDSPEAKER pointing right, with NO waves and a thick diagonal bar struck through it; 6. leave this cell EMPTY (plain white).
+
+SHEET LAYOUT - ONE IMAGE, 3 COLUMNS x 2 ROWS
+
+- ONE image with the aspect ratio 4:3, divided into EXACTLY 3 columns x 2 rows = 6 cells OF EQUAL SIZE: every column has the same width and every row the same height.
+- With this aspect ratio a cell is NOT exactly square: it is a little taller than it is wide. That is fine and expected. What matters is that the grid lines are straight and all cells are the same size. NEVER stretch or squash a drawing to fit its cell: every drawing keeps its true proportions and is centred in its cell, with white left over above and below it or at its sides.
+- Draw the cell borders as THIN 1-PIXEL SOLID BLACK LINES (#000000) between all cells and around the outside edge, so every cell is a closed box.
+- The background inside every cell is plain solid WHITE (#FFFFFF). It is cut away afterwards, so draw NO floor, NO grass, NO shadow and NO scenery behind anything.
+- NO PURE WHITE INSIDE A DRAWING: white is cut away by colour. Use cream, pale grey or pale blue instead, and give every drawing a dark 1-2 pixel outline all the way round.
+- No text, labels, numbers or arrows anywhere on the image.
+- One drawing per cell, centred. NOTHING touches a grid line.
+- (The arrows, the digits and the letter that the list asks for are drawings and are wanted. Nothing else is written or labelled.)
+
+FINAL CHECK
+
+- 3 x 2 equal cells, thin black grid, white background, no pure white inside a drawing.
+- Every icon is one bold shape with a cream fill and a dark outline, and can be named at 24 pixels.
+- No words anywhere.

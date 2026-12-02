@@ -31,6 +31,9 @@ Gates 4 and 5 may be skipped only when the commit touches no file under
 - **Player-facing words** (clue templates, hint text, UI strings, store copy):
   proposed to the owner as before and after, and approved, before the commit
   ([PROC-CNT-003](../requirements/process_requirements/PROC-CNT-003.md)).
+  Since 2026-12-01 a change to an English sentence (`lib/engine/lang/en/`) is a
+  change in all eight languages: the tests of `test/lang/` name what each language
+  now lacks (`CLAUDE.md`, `docs/process/AddingALanguage.md`).
 - **A TODO item:** closed items move to [DoneLog.md](DoneLog.md); numbers are
   never reused.
 - **Something that stopped being true:** the old text moves to

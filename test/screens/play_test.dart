@@ -4,6 +4,7 @@ import 'package:ruby/data/cases.dart';
 import 'package:ruby/engine/case_text.dart';
 import 'package:ruby/engine/clue.dart';
 import 'package:ruby/engine/model.dart';
+import 'package:ruby/engine/session.dart';
 import 'package:ruby/engine/wording.dart';
 import 'package:ruby/main.dart';
 import 'package:ruby/screens/case_screen.dart';
@@ -11,6 +12,7 @@ import 'package:ruby/services/progress.dart';
 import 'package:ruby/services/random_case.dart';
 import 'package:ruby/services/store.dart';
 import 'package:ruby/widgets/case_grid.dart';
+import 'package:ruby/widgets/term_picture.dart';
 
 String plain(String s) => s.replaceAll('**', '');
 
@@ -38,7 +40,9 @@ void main() {
   Future<void> tapPerson(WidgetTester tester, String id) async {
     await tester.ensureVisible(card(id));
     await tester.pumpAndSettle();
-    await tester.tap(card(id));
+    // On the token, not the middle of the card: a key word of a statement
+    // there is a link to the glossary.
+    await tester.tapAt(tester.getTopLeft(card(id)) + const Offset(30, 30));
     await tester.pumpAndSettle();
   }
 
@@ -62,8 +66,13 @@ void main() {
 
   testWidgets('the app opens on the packs and into a case', (tester) async {
     await tester.pumpWidget(const DetectiveSudokuApp());
+    await tester.pumpAndSettle();
+    // The lessons are the first tab; the cases start on the second.
+    await tester.tap(find.text('Very easy'));
+    await tester.pumpAndSettle();
     expect(find.text('Detective Sudoku'), findsOneWidget);
     expect(find.text('Tutorial'), findsOneWidget);
+    expect(find.text('Very easy'), findsOneWidget);
     expect(find.text('Expert'), findsOneWidget);
     final first = parseCase(casePacks['tutorial']!.first);
     await tester.tap(find.text(first.title));
@@ -75,6 +84,10 @@ void main() {
   testWidgets('a solved case shows a green tick in the list', (tester) async {
     final first = parseCase(casePacks['tutorial']!.first);
     await tester.pumpWidget(const DetectiveSudokuApp());
+    await tester.pumpAndSettle();
+    // The lessons are the first tab; the cases start on the second.
+    await tester.tap(find.text('Very easy'));
+    await tester.pumpAndSettle();
     expect(find.byIcon(Icons.check_circle), findsNothing);
     Progress.markSolved(first.id);
     await tester.pump();
@@ -83,18 +96,22 @@ void main() {
     expect(tick.semanticLabel, 'Solved');
   });
 
-  testWidgets('the menu explains the game and switches to cat mode', (
-    tester,
-  ) async {
+  testWidgets('the menu switches to cat mode, to letters and back, and is '
+      'the same in a case', (tester) async {
     await tester.pumpWidget(const DetectiveSudokuApp());
+    await tester.pumpAndSettle();
+    // The lessons are the first tab; the cases start on the second.
+    await tester.tap(find.text('Very easy'));
+    await tester.pumpAndSettle();
     await tester.tap(find.byTooltip('Menu'));
     await tester.pumpAndSettle();
-    await tester.tap(find.text('How to play'));
+    // "How to play" left the menu on 2026-12-01: the lessons teach it.
+    expect(find.text('How to play'), findsNothing);
+    expect(find.text('Glossary'), findsOneWidget);
+    expect(Progress.heads.value, isTrue);
+    await tester.tap(find.text('Letters'));
     await tester.pumpAndSettle();
-    expect(find.textContaining('Read.'), findsOneWidget);
-    expect(find.textContaining('is the murderer'), findsOneWidget);
-    await tester.tap(find.text('Close'));
-    await tester.pumpAndSettle();
+    expect(Progress.heads.value, isFalse);
 
     await tester.tap(find.byTooltip('Menu'));
     await tester.pumpAndSettle();
@@ -104,8 +121,270 @@ void main() {
     final first = parseCase(casePacks['tutorial']!.first);
     await tester.tap(find.text(first.title));
     await tester.pumpAndSettle();
-    expect(find.textContaining('The missing kitten'), findsOneWidget);
+    expect(find.textContaining('The hidden mouse'), findsOneWidget);
     expect(find.textContaining('murderer'), findsNothing);
+    // The same menu inside the case: back to the detective story, which
+    // re-tells the open case, and on to the glossary.
+    await tester.tap(find.byTooltip('Menu'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Heads'));
+    await tester.pumpAndSettle();
+    expect(Progress.heads.value, isTrue);
+    await tester.tap(find.byTooltip('Menu'));
+    await tester.pumpAndSettle();
+    // An everyday case cannot be told as a Christmas case, so inside it
+    // that story is greyed in the menu (2026-12-01: it was offered, and only
+    // the tick moved).
+    CheckedPopupMenuItem<String> entry(String label) =>
+        tester.widget(find.widgetWithText(CheckedPopupMenuItem<String>, label));
+    expect(entry('Christmas mode').enabled, isFalse);
+    expect(entry('Cat mode').enabled, isTrue);
+    await tester.tap(find.text('Detective mode'));
+    await tester.pumpAndSettle();
+    expect(find.textContaining('The hidden mouse'), findsNothing);
+    await tester.tap(find.byTooltip('Menu'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Glossary'));
+    await tester.pumpAndSettle();
+    expect(find.byType(GlossaryScreen), findsOneWidget);
+  });
+
+  testWidgets('the random case button is under every list, the lessons '
+      'too', (tester) async {
+    tallPhone(tester);
+    await tester.pumpWidget(const DetectiveSudokuApp());
+    await tester.pumpAndSettle();
+    // On the Tutorial tab it makes a very easy case.
+    expect(find.byKey(const ValueKey<String>('random-tutorial')), findsOne);
+    for (final (label, tier) in <(String, String)>[
+      ('Very easy', 'tutorial'),
+      ('Easy', 'easy'),
+      ('Normal', 'normal'),
+      ('Hard', 'hard'),
+    ]) {
+      // The tabs scroll sideways on a narrow phone.
+      await tester.ensureVisible(find.text(label));
+      await tester.pumpAndSettle();
+      await tester.tap(find.text(label));
+      await tester.pumpAndSettle();
+      final button = find.byKey(ValueKey<String>('random-$tier'));
+      expect(button, findsOne, reason: label);
+      // Pinned: on screen without scrolling the hundred cases above it.
+      expect(
+        tester.getRect(button).bottom,
+        lessThanOrEqualTo(
+          tester.view.physicalSize.height / tester.view.devicePixelRatio,
+        ),
+        reason: label,
+      );
+    }
+  });
+
+  testWidgets('GEN-042 Christmas mode has its own cases and its own story', (
+    tester,
+  ) async {
+    tallPhone(tester);
+    await tester.pumpWidget(const DetectiveSudokuApp());
+    await tester.pumpAndSettle();
+    // The lessons are the first tab; the cases start on the second.
+    await tester.tap(find.text('Very easy'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.byTooltip('Menu'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Christmas mode'));
+    await tester.pumpAndSettle();
+    expect(Progress.mode.value, Mode.christmas);
+    // The Christmas pack in place of the tier packs, with its six levels:
+    // "Very hard" too since the cast is twelve (the evening of 2026-12-01).
+    expect(find.text(christmasTitleBar), findsOneWidget);
+    for (final level in <String>[
+      'Tutorial',
+      'Very easy',
+      'Easy',
+      'Normal',
+      'Hard',
+      'Expert',
+      'Very hard',
+    ]) {
+      expect(find.text(level), findsOneWidget);
+    }
+    await tester.tap(find.text('Very easy'));
+    await tester.pumpAndSettle();
+
+    final c = parseCase(christmasPackCases.first);
+    await tester.tap(find.text(c.title));
+    await tester.pumpAndSettle();
+    final lost = lostName(c.lost!);
+    expect(find.textContaining('The lost $lost'), findsOneWidget);
+    for (var p = 0; p < c.people.length; p++) {
+      await tapPerson(tester, c.people[p].id);
+      await tapCell(tester, c, c.solution![p]);
+    }
+    expect(find.text('Case solved'), findsOneWidget);
+    expect(find.textContaining('found the $lost'), findsOneWidget);
+    expect(find.textContaining('murderer'), findsNothing);
+    expect(find.textContaining('victim'), findsNothing);
+    expect(Progress.solved.value, contains(c.id));
+  });
+
+  testWidgets('GEN-042 a saved Christmas mode comes back, and other modes '
+      'never tell a tier case as Christmas', (tester) async {
+    final store = MemoryStore();
+    Progress.init(store);
+    Progress.setMode(Mode.christmas);
+    await tester.pump();
+    Progress.init(store);
+    expect(Progress.mode.value, Mode.christmas);
+    // A tier case opened while Christmas is chosen is a detective case.
+    await open(tester, 'tutorial');
+    await tester.pumpAndSettle();
+    expect(find.textContaining('The victim.'), findsOneWidget);
+    expect(find.textContaining('The lost'), findsNothing);
+  });
+
+  testWidgets('GEN-042 a level of the Christmas pack makes a random '
+      'Christmas case', (tester) async {
+    final normal = RandomCases.christmasInBackground;
+    addTearDown(() => RandomCases.christmasInBackground = normal);
+    RandomCases.christmasInBackground = (tier) async =>
+        RandomCases.make(tier, 7, christmas: true);
+    Progress.setMode(Mode.christmas);
+    await tester.pumpWidget(const DetectiveSudokuApp());
+    await tester.pumpAndSettle();
+    // The lessons are the first tab; the cases start on the second.
+    await tester.tap(find.text('Very easy'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Easy'));
+    await tester.pumpAndSettle();
+    final button = find.byKey(const ValueKey<String>('random-easy'));
+    await tester.scrollUntilVisible(
+      button,
+      3000,
+      scrollable: find.descendant(
+        of: find.byType(ListView),
+        matching: find.byType(Scrollable),
+      ),
+    );
+    await tester.tap(button);
+    await tester.pumpAndSettle();
+    expect(find.byType(CaseGrid), findsOneWidget);
+    expect(find.textContaining('The lost'), findsOneWidget);
+  });
+
+  testWidgets('GEN-043 a case in its turn is about a wallet, and about a '
+      'kitten for the cats', (tester) async {
+    tallPhone(tester);
+    final pack = casePacks['tutorial']!;
+    final c = parseCase(pack[1]);
+    expect(findOf(c).key, 'wallet');
+    await tester.pumpWidget(
+      MaterialApp(home: CaseScreen(pack: pack, index: 1)),
+    );
+    expect(find.textContaining('The stolen wallet'), findsOneWidget);
+    expect(find.textContaining('Wallet'), findsOneWidget);
+    expect(find.textContaining(c.people[c.victim].name), findsNothing);
+    for (var p = 0; p < c.people.length; p++) {
+      await tapPerson(tester, c.people[p].id);
+      await tapCell(tester, c, c.solution![p]);
+    }
+    expect(find.text('Case solved'), findsOneWidget);
+    expect(find.textContaining('took the wallet'), findsOneWidget);
+    expect(find.textContaining('murderer'), findsNothing);
+
+    Progress.setMode(Mode.cat);
+    await tester.pumpWidget(
+      MaterialApp(
+        home: CaseScreen(
+          key: const ValueKey<String>('cat'),
+          pack: pack,
+          index: 1,
+        ),
+      ),
+    );
+    await tester.pumpAndSettle();
+    expect(find.textContaining('The lost kitten'), findsOneWidget);
+    expect(find.textContaining('wallet'), findsNothing);
+  });
+
+  testWidgets('someone on a wrong square is told so on their card, which '
+      'is not dimmed', (tester) async {
+    // Owner, 2026-12-01. The first easy case in which the first person has
+    // a wrong square that every statement of theirs allows, and one that a
+    // statement rules out.
+    final pack = casePacks['easy']!;
+    int? fits;
+    int? breaks;
+    var index = -1;
+    late CaseDef c;
+    for (var i = 0; i < pack.length && (fits == null || breaks == null); i++) {
+      c = parseCase(pack[i]);
+      index = i;
+      fits = null;
+      breaks = null;
+      for (final cell in c.cells) {
+        final x = cell.index;
+        if (!c.canOccupy(x) || x == c.solution![0]) continue;
+        final s = CaseSession(c)..place(0, x);
+        if (s.fitsButMisplaced(0)) {
+          fits ??= x;
+        } else {
+          breaks ??= x;
+        }
+      }
+    }
+    expect(fits, isNotNull);
+    expect(breaks, isNotNull);
+    tallPhone(tester);
+    await tester.pumpWidget(
+      MaterialApp(
+        home: CaseScreen(pack: pack, index: index),
+      ),
+    );
+    final id = c.people[0].id;
+    final line = find.byKey(ValueKey<String>('misplaced-$id'));
+    double opacity() => tester
+        .widget<Opacity>(
+          find.ancestor(of: card(id), matching: find.byType(Opacity)).first,
+        )
+        .opacity;
+    expect(line, findsNothing);
+
+    // A square a statement rules out: only "Incorrectly placed."
+    await tapPerson(tester, id);
+    await tapCell(tester, c, breaks!);
+    expect(line, findsOneWidget);
+    expect(
+      find.descendant(of: line, matching: find.text(noticeMisplaced(c, 0))),
+      findsOneWidget,
+    );
+    expect(opacity(), 1);
+    // Somebody else is chosen: the card still does not step back.
+    await tapPerson(tester, c.people[1].id);
+    expect(opacity(), 1);
+    expect(line, findsOneWidget);
+
+    // A square every statement allows: the card says to look further.
+    await tapPerson(tester, id);
+    await tapCell(tester, c, fits!);
+    expect(
+      find.descendant(
+        of: line,
+        matching: find.text(
+          '${noticeMisplaced(c, 0)} ${noticeFitsButWrong(c, 0)}',
+        ),
+      ),
+      findsOneWidget,
+    );
+    await tapPerson(tester, c.people[1].id);
+    expect(opacity(), 1);
+
+    // The right square: the line is gone and the card steps back.
+    await tapPerson(tester, id);
+    await tapCell(tester, c, c.solution![0]);
+    expect(line, findsNothing);
+    await tapPerson(tester, c.people[1].id);
+    expect(opacity(), lessThan(1));
+    expect(find.text(noticeMisplaced(c, 0)), findsNothing);
   });
 
   testWidgets('GEN-037 the button under a pack makes and opens a new case', (
@@ -115,6 +394,10 @@ void main() {
     addTearDown(() => RandomCases.inBackground = normal);
     RandomCases.inBackground = (tier) async => RandomCases.make(tier, 7);
     await tester.pumpWidget(const DetectiveSudokuApp());
+    await tester.pumpAndSettle();
+    // The lessons are the first tab; the cases start on the second.
+    await tester.tap(find.text('Very easy'));
+    await tester.pumpAndSettle();
     final button = find.byKey(const ValueKey<String>('random-tutorial'));
     await tester.scrollUntilVisible(
       button,
@@ -133,7 +416,15 @@ void main() {
   testWidgets('statements are a checklist: tick, cross, one more with +', (
     tester,
   ) async {
-    final c = await open(tester, 'tutorial');
+    // The first very easy case whose first person says where she was and
+    // has one more statement to give. (Not "the first case": the packs
+    // are made again now and then.)
+    final index = casePacks['tutorial']!.indexWhere((String t) {
+      final c = parseCase(t);
+      return c.extras.any((Clue x) => x.subject == 0) &&
+          c.clues.firstWhere((Clue x) => x.subject == 0) is Is;
+    });
+    final c = await open(tester, 'tutorial', index);
     final answer = c.solution!;
     final anna = c.people[0];
     expect(inCard(anna.id, Icons.check_circle), findsNothing);
@@ -201,15 +492,21 @@ void main() {
     expect(find.textContaining('${c.people[1].name}  ·  '), findsOneWidget);
   });
 
-  testWidgets('a hint can be closed', (tester) async {
+  testWidgets('APP-GAM-006 a hint opens no page: it is told on the grid, '
+      'in a bar above the cards, and Close puts it away', (tester) async {
     await open(tester, 'easy');
     await tester.tap(find.byTooltip('Hint'));
     await tester.pumpAndSettle();
-    expect(find.textContaining('Look at'), findsOneWidget);
-    await tester.tap(find.byTooltip('Close'));
+    expect(find.byType(CaseScreen), findsOneWidget);
+    final bar = find.byKey(const ValueKey<String>('hint-bar'));
+    expect(bar, findsOneWidget);
+    expect(find.textContaining(RegExp(r'^Step 1 of \d+$')), findsOneWidget);
+    final grid = find.byKey(const ValueKey<String>('grid-0'));
+    expect(tester.widget<CaseGrid>(grid).marks, isNotNull);
+    await tester.tap(find.byKey(const ValueKey<String>('hint-close')));
     await tester.pumpAndSettle();
-    expect(find.textContaining('Look at'), findsNothing);
-    expect(find.byTooltip('Close'), findsNothing);
+    expect(bar, findsNothing);
+    expect(tester.widget<CaseGrid>(grid).marks, isNull);
   });
 
   for (final tier in <String>['tutorial', 'easy', 'hard']) {
@@ -234,34 +531,67 @@ void main() {
       final answer = c.solution!;
       await tapPerson(tester, c.people[0].id);
       await tapCell(tester, c, answer[1]);
+      // The hint is about the wrong piece and ends by telling the player
+      // to take it off; it places and lifts nothing.
       await tester.tap(find.byTooltip('Hint'));
       await tester.pumpAndSettle();
-      expect(find.textContaining('was not on'), findsOneWidget);
+      final next = find.byKey(const ValueKey<String>('hint-next'));
+      for (var i = 0; i < 40 && next.evaluate().isNotEmpty; i++) {
+        await tester.tap(next);
+        await tester.pumpAndSettle();
+      }
+      expect(
+        find.textContaining('off this square and place', findRichText: true),
+        findsOneWidget,
+      );
+      expect(find.textContaining('${c.people[0].name}  ·  '), findsOneWidget);
+      // Start again puts the hint away with everything else (after its
+      // question: someone is on the board, APP-GAM-005).
       await tester.tap(find.byTooltip('Start again'));
       await tester.pumpAndSettle();
+      expect(find.text('Clear the board?'), findsOneWidget);
+      await tester.tap(find.byKey(const ValueKey<String>('restart-clear')));
+      await tester.pumpAndSettle();
+      expect(find.byKey(const ValueKey<String>('hint-bar')), findsNothing);
 
-      // A hint first says who to look at, then on a second tap the square.
+      // On an empty board the hint walks to one green mark, and the
+      // player taps it: nothing is placed for them.
       await tester.tap(find.byTooltip('Hint'));
       await tester.pumpAndSettle();
-      expect(find.textContaining('Look at'), findsOneWidget);
-      expect(find.textContaining('Tap the hint again'), findsOneWidget);
-      await tester.tap(find.byTooltip('Hint'));
+      for (var i = 0; i < 40 && next.evaluate().isNotEmpty; i++) {
+        await tester.tap(next);
+        await tester.pumpAndSettle();
+      }
+      expect(
+        find.textContaining('One square is left for', findRichText: true),
+        findsOneWidget,
+      );
+      expect(find.textContaining('  ·  '), findsNothing);
+      await tester.tap(find.byKey(const ValueKey<String>('hint-close')));
       await tester.pumpAndSettle();
-      expect(find.textContaining('Tap the hint again'), findsNothing);
-      expect(find.textContaining(RegExp(r' was on [A-L]\d')), findsOneWidget);
 
       for (var p = 0; p < c.people.length; p++) {
         await tapPerson(tester, c.people[p].id);
         await tapCell(tester, c, answer[p]);
       }
       expect(find.text('Case solved'), findsOneWidget);
-      expect(find.textContaining('is the murderer'), findsOneWidget);
+      // What the case is about takes turns (GEN-043): a murder, or a
+      // thing somebody took or hid.
+      final about = findOf(c);
+      expect(
+        find.textContaining(
+          about.key == 'victim'
+              ? 'is the murderer'
+              : '${about.did} the ${about.name}',
+        ),
+        findsOneWidget,
+      );
       expect(find.byIcon(Icons.cancel), findsNothing);
       expect(Progress.solved.value, contains(c.id));
     });
   }
 
-  testWidgets('cat mode tells the same case as a missing kitten', (
+  testWidgets('cat mode tells the same case as cats and a hidden mouse', (
     tester,
   ) async {
     Progress.setMode(Mode.cat);
@@ -271,7 +601,7 @@ void main() {
       await tapCell(tester, c, c.solution![p]);
     }
     expect(find.text('Case solved'), findsOneWidget);
-    expect(find.textContaining('was hiding the kitten'), findsOneWidget);
+    expect(find.textContaining('found the mouse'), findsOneWidget);
     expect(find.textContaining('murderer'), findsNothing);
   });
 }

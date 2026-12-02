@@ -1,0 +1,321 @@
+# Books: the printed and downloadable editions
+
+**Status: first draft built 2026-11-27, made again on 2026-12-01 after the game changed
+and after the owner's four rulings of that evening (section "The books of 2026-12-01").
+English only. Every word of the books themselves (titles, headings, tips, the pictures
+for the shop) is proposed copy, not approved. Nothing has been uploaded anywhere.**
+
+**The books are not for sale** (owner, 2026-12-01) until all of these hold: no map shows
+an object without its drawing (the count is printed by every run of
+`tool/make_book.py`), the vehicles on the maps are the drawings from the front and above
+of 2026-12-01, and a copyright page, a cover and the final title (TODO 49) exist. The
+first two hold since the final run of 2026-12-01 (`output/20261201_192835/`); the
+copyright page, the cover and the final title do not exist.
+
+Three books, one per story: **detective**, **cats and mouse**, **Christmas**. Each is made
+as a Word file and a PDF, in A4 and in US Letter, once for a paperback at Amazon KDP and
+once as a download for Etsy, plus square pictures for the Etsy listing (owner,
+2026-11-26).
+
+## What the owner asked for
+
+- Three books, each in English and German, in A4 and Letter, for Etsy and for KDP
+  (2026-11-26).
+- Full colour everywhere (2026-11-27).
+- Word and PDF both, each ready to print for its use, written to
+  `output/<yyyymmdd_hhmmss>/` in the folders `kdp_docx`, `kdp_pdf`, `etsy_docx`,
+  `etsy_pdf`, `etsy_promo_docx`, `etsy_promo_pdf` (2026-11-27).
+- A case is two facing pages: the statements on one, the map on the other (2026-11-27,
+  after a spread of a book of the genre).
+- The structure of a download the owner liked (`input/ideas/v1`, not in git): how to
+  play, a page of small grids that show what the statements mean, chapters by place with
+  the objects of the place, the cases, the solutions (2026-11-27).
+- The explanations of "beside", "above", "left" and the rest are small grids with the
+  allowed squares lit, and the key words of a statement are links to them, drawn bold and
+  not blue or underlined (2026-11-27). See [Glossary.md](Glossary.md).
+
+## What was taken from the examples and what was not
+
+`input/ideas` holds the listing pictures of three downloads by other sellers and
+`input/` holds photographs of a book of the genre. Taken: the **order of the parts** and
+the idea of **a picture per word**. Not taken: any puzzle, name, sentence, drawing, page
+design, colour scheme or title. Our maps are the app's own maps, our words are the
+engine's own sentences (`docs/GameRules.md`), and the pictures of the words are computed
+from our own rules.
+
+**The first example is sold under a name that is our working title with its two words
+swapped.** *Why this matters:* a shopper would confuse the two, and the seller could
+complain to Etsy. The books must not go on sale under "Detective Sudoku"; the name is
+open anyway (TODO 49).
+
+## The parts of a book
+
+| Pages | Part |
+|---|---|
+| 1 | Title: name, a map, how many cases and places. |
+| 2 | Contents, with page numbers and links. |
+| 3 | How to play: the three steps of the story, three first pictures, "When you are stuck". |
+| 4 onwards | What the words mean: nine pictures a page, only the words this book uses. |
+| (one) | A "Notes" page, only when needed so that the first chapter opens on a left page. |
+| 2 per chapter | Left: chapter number, place, levels, its cases with their pages. Right: the objects of the place (which hold someone, which fill their square, how many squares a long one covers) and its areas. |
+| 2 per case | Left: number, title, level, size; the case's rules and general statements in a box; a card per person with their head, their letter, name and statements. Right: the map, the line to write the answer on, which objects of this map hold someone, links to the words and to the solution. |
+| last | Solutions: nine solved maps a page, each with its sentence. |
+
+In the PDF and the Word file every bold key word of a statement jumps to its picture,
+every case jumps to its solution and back, and the contents jump to the chapters.
+
+## Which cases
+
+A book has **its own cases**, made by the same generator with seeds no pack uses
+(`lib/gen/gen_book.dart`), and checked like every shipped case. *Why (proposed
+2026-11-26, not yet ruled on by the owner):* a book that repeats the free cases of the app
+gives a buyer nothing new.
+
+| Book | Chapters | Cases | Levels |
+|---|---|---|---|
+| Detective | the 12 everyday places | 60 | 2 very easy chapters (4x4, one 5x5), 3 easy (5x5, 6x6), 3 normal (6x6, 7x7), 2 hard (7x7, 8x8), 2 expert (8x8, 9x9, one "no touching", one liar) |
+| Cats and mouse | the same places in another order | 60 | the same plan, other cases |
+| Christmas | the 4 Christmas places, each three times (12 chapters) | 60 | the detective book's plan case for case, 4x4 to 9x9 |
+
+**The Christmas book has the detective book's twelve chapters and levels** (owner,
+2026-12-01: "grow to 60 cases across all levels like the detective book"; until then it
+had 40 cases in four chapters, 4x4 to 8x8). Its four places come in turn, so each is met
+once easy, once in the middle and once hard. The Christmas pack of the game has six
+levels and grids up to 12x12; the book stops at **9x9, the detective book's largest
+grid**, because that is the largest grid looked at in print (a square 0.73 inches wide).
+From "hard" on the cast have looks (hat, glasses, scarf; GEN-042), the four reindeer
+included. What is lost is always a thing that has a drawing: the first
+`drawnLostThings` of `lostThings` (`lib/engine/model.dart`), each under one adjective,
+so no two cases share a title.
+
+`test/book/book_plan_test.dart` holds the plan to this table and makes every case of
+every book afresh in the gates (ten seconds). *Why (2026-12-01):* the cases are kept as
+text in `output/book/cases/`, outside git, and those of 2026-11-27 no longer parsed four
+days later; nothing had noticed.
+
+## How it is made
+
+```
+dart run tool/make_book_cases.dart                       cases -> output/book/cases/
+RUBY_BOOK=output/book flutter test test/book/book_test.dart   pictures and words
+py -3 tool/make_book.py                                  pages -> output/<stamp>/
+```
+
+1. `tool/make_book_cases.dart` generates the cases as text. A book whose file exists is
+   kept; `--force` makes it again, and is needed after every change to the generator
+   or the rules (2026-12-01: kept files had stopped parsing).
+2. `test/book/book_test.dart` draws every map with the game's own `CaseGrid` (nobody
+   placed, so no crosses and no ring), every solved map with `CaseGrid(onPaper: true)`
+   (people as lettered discs), the head of everyone on a card with `PieceView`, the
+   pictures of the words with `TermPictureView`, and writes one `book.json` per book with
+   every sentence, taken from the engine's wording and `glossary.dart`. It loads the
+   game's four font files from `assets/fonts/` with `FontLoader` under the names the
+   game uses (`lib/theme/faces.dart`) and fails when one is missing. It does nothing
+   unless `RUBY_BOOK` is set. *Why a test:* only the Flutter test runner can draw the
+   app's widgets without a phone.
+3. `tool/make_book.py` lays the pages out with `python-docx`, then has **Word** open each
+   file, fill in the page numbers and export the PDF, so the two files always show the
+   same pages. It needs Word on the machine. While Word works, the two faces of the
+   pages are made known to Windows from `assets/fonts/` for that session only
+   (`AddFontResourceW`, nothing installed, nothing in the registry). It then checks every
+   PDF: every case opens on a left page, and every face in it is one of the game's and is
+   embedded; it lists the faces of each PDF and fails otherwise. It also prints, per
+   book, how many maps show an object that has no drawing.
+
+`--sample N` keeps N cases a chapter for a quick look; `--books`, `--sizes`, `--no-pdf`
+narrow the run.
+
+## The two targets
+
+| | KDP paperback | Etsy download |
+|---|---|---|
+| Margins | mirrored: 0.8 in inside, 0.55 in outside | 0.6 in all round |
+| Bleed | none: nothing reaches the edge of the page, so a Word file is accepted | none |
+| Maps | 2200 pixels wide | 1150 pixels wide, to stay under Etsy's 20 MB a file |
+| Sizes | A4 and Letter, one per title | A4 and Letter in one listing |
+
+The promo pictures are seven square pages a book (2000 pixels): cover, a case spread, how
+to play, the words, the levels, the solutions, what the download holds. They are made
+from the pages of the finished Etsy PDF, as JPG files and as a Word file and a PDF.
+
+## Decided since the first draft
+
+- **White pages with coloured cards stay** (owner, 2026-11-27). *Why:* a page coloured
+  to the edge needs bleed at KDP and uses a lot of ink for someone printing at home.
+- The languages of the books are those of the game (owner, 2026-11-27). Since 2026-12-01
+  that list is English (UK and US), French, Polish, Portuguese (Brazil and Portugal),
+  Romanian and Spanish, and German is no longer on it (`Translation.md`). Whether the
+  books follow the new list, German included or not, has not been asked.
+
+## The books of 2026-12-01
+
+The three books were made again on 2026-12-01, end to end, after the owner's rulings of
+that evening and after the art and the wording of that evening were finished, and were
+looked at in pictures of the PDF. **The current files are in `output/20261201_192835/`.**
+Earlier runs of the day: `output/20261201_175610/` (before the rulings: Trebuchet MS and
+Arial, Christmas 40 cases) and `output/20261201_183726/` (pixel faces, Christmas 60, but
+drawn before the last art and with nine lost things). The files of 2026-11-27 stay in
+`output/20261127_001714/`, with the cases they were made from.
+
+**How long a run takes** (this machine): the cases 7 seconds, the pictures and words
+4 minutes 20 seconds, the pages about 13 minutes for all twelve files and the promo
+squares, most of it Word.
+
+### The owner's rulings of 2026-12-01
+
+1. **People in print: as made.** A card shows the person's own head with their looks and
+   their letter on a disc of their colour at its corner; a solved map shows lettered
+   discs. *Why:* the reader writes letters on the map, so the letter must be on the card;
+   the head ties the card to the game.
+2. **The game's four pixel fonts, in the jobs they have in the game**
+   (`lib/theme/faces.dart`): VT323 for text, Jersey 15 for bold and headings, Tiny5 for
+   the names of the areas and the numbers on a map, Geist Pixel (Square) for the letter
+   on a disc or a badge. No other face anywhere: not in the DOCX or the PDF, not in the
+   pictures. *Why:* one look for game and books, and all four are under the SIL Open
+   Font License, which allows embedding them in a book for sale.
+3. **The Christmas book has 60 cases across all levels**, like the detective book (see
+   "Which cases").
+4. **Wait for the art; do not leave objects out.** The books are not for sale until no
+   map shows an undrawn object (see the status at the top).
+
+### Fonts in print
+
+- **Where each face is.** VT323 and Jersey 15 are text in the PDF, embedded as subsets
+  by Word. Tiny5 and Geist Pixel are inside pictures: Tiny5 in the maps, drawn by the
+  game's `CaseGrid` in `test/book/book_test.dart`; Geist Pixel in the discs of the solved
+  maps (same test) and in the letter badge of a card (`Pictures.avatar` in
+  `tool/make_book.py`, drawn with Pillow from `assets/fonts/GeistPixel-Square.ttf`).
+- **Checked on 2026-12-01** with pypdf on all fifteen PDFs of `output/20261201_192835/`:
+  every book PDF holds VT323-Regular (twice, as two subsets) and Jersey15-Regular, every
+  promo PDF VT323-Regular only (its pages are pictures); every one embedded, no other
+  face. `tool/make_book.py` fails a run otherwise.
+- **Sizes, chosen by looking at pages.** Every size the pages ask for is set 1.25 times
+  larger in VT323 (the game uses 1.3; on paper 1.25 kept the page counts), bold is
+  Jersey 15 at 0.92 of that, and a space of VT323 is 0.16 of the size narrower, as in
+  the game. *Why:* VT323 is drawn small for its size and is monospaced, with spaces as
+  wide as a letter. A pixel face has no italic: what was italic is set upright.
+- **A case's cards are set as large as the page allows** (2026-12-01): 14 points (17.5
+  once enlarged) down to 10, the largest at which the cards fill at most nine tenths of
+  the page, measured beforehand from the faces' own widths and line heights
+  (`Book.left_height`). The estimate errs on the large side (it was compared with the
+  PDFs: never more than 0.2 inches short); `check_pdf` still checks that every case opens
+  on a left page. Until that day the size went by the number of people only, and a page
+  of nine people was set at 12.5 points with a third of it empty; and every row of cards
+  ended in two empty lines (0.3 inches), which are gone.
+- **What to write on a copyright or credits page** (proposed; the OFL does not require
+  it in a document, it is a courtesy and tells a reader where the faces come from):
+
+  > Set in VT323 (Copyright 2011, The VT323 Project Authors), Jersey 15 (Copyright 2023
+  > The Soft Type Project Authors), Tiny5 (Copyright 2022-2024 The Tiny5 Project
+  > Authors) and Geist Pixel (Copyright 2026 The Geist-Pixel-Font.Git Project Authors),
+  > all under the SIL Open Font License, Version 1.1 (openfontlicense.org).
+
+  *Why it is enough:* the OFL (section "Permissions" and its FAQ) allows embedding the
+  fonts in a document, and a document made with them is not itself under the OFL; the
+  licence text travels with the font files, not with the book. The books do not sell
+  or hand out the font files.
+
+### What was found
+
+- **The books could not be made at all.** The case files of 2026-11-27 no longer parse
+  ("an extra statement is false: C is beside b": "on" is not "beside" since GEN-047).
+  `tool/make_book_cases.dart` keeps a file that exists, so nothing made new ones.
+  *Rule (2026-12-01):* after any change to the generator or the rules, the cases of the
+  books are made with `--force`; `test/book/book_plan_test.dart` now fails in the gates
+  when a book case can no longer be made.
+- **The pictures of the words showed black boxes** where a number or a letter belongs:
+  they ask for the game's own fonts, which the test runner does not have. The test loads
+  the four font files under the game's names, and the run fails when one is missing.
+- **Cases started on right-hand pages.** A place has up to 34 objects now, and the
+  chapter's page of objects ran onto a second page in 4 of the 12 chapters of the
+  detective book, and in the other books too; at KDP's Letter margins the first page of words ran over too. The page of
+  objects has five or six columns now and each picture one box; the pictures of the
+  words give way on a short page.
+- **The cards showed people as the game no longer does:** the whole pawn of 2026-11-26
+  with the letter on its body. The pawns have no scarf, show the Christmas cast with
+  looks no case gave them, and do not exist for the four reindeer, who were plain
+  discs. A card now shows **the person's own head with their looks laid over it**,
+  drawn by the game's own painter (`PieceView`, `pieceOf`), and **the letter beside it**
+  on a disc of the person's colour. Ruled by the owner the same evening.
+- **The Christmas book had no looks.** Its hard and expert cases give the cast hats,
+  glasses and scarves now, the reindeer included, as the Christmas pack does (GEN-042);
+  `test/book/book_plan_test.dart` checks that a reindeer wears looks somewhere in the
+  book. It keeps to the lost things that are drawn: `drawnLostThings` was 10 (the toy
+  drum included) at the final run of 2026-12-01.
+
+### What the books show now
+
+- **Maps:** the game's own grid with nobody placed: the floors and objects, long and
+  cornered objects in their own drawings (the vehicles in the drawings from the front
+  and above of 2026-12-01), doors and windows, the names of the areas, and **numbers**
+  on all four sides. **Every object on every map of the three books has its drawing**
+  (0 of 180 maps show a labelled shape; 71 of 160 on the afternoon of 2026-12-01).
+- **Solved maps:** people as **lettered discs** with the small marks for hat, glasses
+  and scarf, the silent piece with its gold ring, a thing to find as its drawing. The
+  grid draws letters whenever it is on paper (`heads: heads && !onPaper`), so a solved
+  map never showed heads; what this document said on the morning of 2026-12-01 was
+  read from the code wrongly.
+- **Statements** are the engine's sentences in British English, mixed kinds (GEN-025),
+  with "column 3" and "row 2"; the solutions name a square "column 2, row 3" in the
+  JSON, which the pages do not print.
+- **The pages of words** hold the terms each book uses, nine to a page.
+- **The page of objects** of a chapter says how many squares a long object covers.
+- **Sizes:** all three books 158 pages, in A4 and in Letter, KDP and Etsy (60 cases:
+  title, contents, how to play, three pages of words, a notes page, 12 chapter spreads,
+  60 case spreads, 7 pages of solutions). PDFs: KDP 17.9 to 19.4 MB, Etsy 16.7 to 17.9 MB
+  (Etsy's limit read as 20 MB, not checked); the KDP Word files are 59 to 65 MB.
+
+### What waits
+
+- **Not for sale** until a copyright page, a cover and the final title exist (the
+  drawings and the vehicles are done; see the status at the top).
+- **The books' own words (owner):** all of `tool/make_book.py`, with "2 squares" under
+  a long object. The Christmas book calls the cast "suspects" in the line under a title
+  while the engine says "friends" ("the only friend who was beside a workbench").
+- **The Christmas titles repeat their adjective ten times in a row** ("The Wandering
+  Present", "The Wandering Star" ...): the adjective changes every `drawnLostThings`
+  cases so that no title comes twice. Correct, and monotonous; another scheme is the
+  owner's to ask for.
+- **The size of a case's cards varies** from case to case (14 for most, down to 11.5
+  for a full page with a rules box). Whether that is noticed on paper is not known.
+- **An engine sentence that reads oddly in a book** (not the books' to change):
+  "A dark object blocks its square; a light one can be stood on" (`howToPlay`) is true
+  of the shapes without art and not of the drawings. (The cat book no longer says "the
+  only person" of a cat: the final run's statements count cats, `output/book/cat/book.json`.)
+- **Solved maps of 8x8 and 9x9 are small** at nine to a page (2.1 inches): the discs can
+  be read in the PDF, on paper it is not known.
+- **No title-page verso:** no copyright line, no publisher, no year, no ISBN place, no
+  line on how the pictures were made. The PDF's author field is empty.
+- **The pixel faces on paper** are judged on a printed proof, not on a screen: VT323
+  at 17.5 points reads well in the PDF at 150 to 200 dots per inch; its thin strokes in
+  grey (page numbers, "page 46" in a chapter list) are the first thing to check on
+  paper.
+- **Resolution.** A drawing is 128 pixels a square. On a 4x4 map a square is 1.56 inches
+  wide (82 pixels an inch of real detail), on a 9x9 map 0.73 inches (175). The map
+  picture itself is 2200 pixels wide for KDP (about 320 an inch) and 1150 for Etsy
+  (about 160), so a checker counts those; the drawings inside are enlarged and
+  smoothed. Whether that reads as intended pixel art or as blur is judged on a proof.
+- Everything in "Not done, and not checked" below.
+
+## Not done, and not checked
+
+- **German** (asked for on 2026-11-26). The game's sentences are written per language
+  in `lib/engine/lang/`; there is no German wording, and German left the game's plan on
+  2026-12-01 (TODO 44, 115).
+- **Covers** for KDP (front, spine, back, with bleed) are a separate file KDP asks for.
+- **The store rules were read from summaries, not from the stores' own pages**: KDP's
+  margins by page count, whether KDP prints A4 in every marketplace, KDP's duty to
+  declare AI-made pictures and text, Etsy's rules on AI-made and machine-made listings,
+  Etsy's file size limit. To be read on kdp.amazon.com and etsy.com before uploading.
+- **No printed proof.** Whether a 9x9 map reads on paper is judged on paper.
+- The books use the sixteen places that have art. More places: `docs/Settings.md`,
+  "Proposed places".
+- A worked first case step by step on the "How to play" page, a black and white edition
+  and blank grids to print are in the examples and not in the draft. A black and white
+  edition is more than a switch: the areas are told apart by their floors and the
+  people by the colour of their discs, and neither was looked at in grey.
+- **A book in another language.** The engine's sentences exist in eight languages since
+  the evening of 2026-12-01 (`lib/engine/lang/`), but the six beside English are agent
+  drafts no native speaker has read (TODO 142), so no book is made from them. It also
+  needs the books' own words moved out of `tool/make_book.py` into a table per
+  language; the test sets `Language.enGb` in one line.

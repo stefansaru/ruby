@@ -1,0 +1,179 @@
+// The glossary on the screen: the page of all terms, and the linked words
+// of a statement. Set RUBY_SHOTS to a folder to have pictures saved there.
+
+import 'dart:io';
+import 'dart:ui' as ui;
+
+import 'package:flutter/material.dart';
+import 'package:flutter/rendering.dart';
+import 'package:flutter/services.dart';
+import 'package:flutter_test/flutter_test.dart';
+import 'package:ruby/data/cases.dart';
+import 'package:ruby/engine/case_text.dart';
+import 'package:ruby/engine/clue.dart';
+import 'package:ruby/engine/glossary.dart';
+import 'package:ruby/engine/wording.dart';
+import 'package:ruby/screens/case_screen.dart';
+import 'package:ruby/services/progress.dart';
+import 'package:ruby/services/store.dart';
+import 'package:ruby/widgets/art.dart';
+import 'package:ruby/widgets/term_picture.dart';
+
+Future<void> realLetters(WidgetTester tester) async {
+  final font = File('C:/Windows/Fonts/arial.ttf');
+  if (!font.existsSync()) return;
+  final loader = FontLoader('Roboto')
+    ..addFont(
+      Future<ByteData>.value(font.readAsBytesSync().buffer.asByteData()),
+    );
+  await tester.runAsync(loader.load);
+}
+
+void main() {
+  setUp(() => Progress.init(MemoryStore()));
+
+  testWidgets(
+    'APP-UX-004 the page of all terms draws every term in every story',
+    (WidgetTester tester) async {
+      await tester.runAsync(Art.load);
+      final shots = Platform.environment['RUBY_SHOTS'];
+      if (shots != null) await realLetters(tester);
+      for (final mode in Mode.values) {
+        // Tall enough to build every term at once.
+        tester.view.physicalSize = const Size(1080, 60000);
+        tester.view.devicePixelRatio = 3;
+        addTearDown(tester.view.reset);
+        final key = GlobalKey();
+        await tester.pumpWidget(
+          RepaintBoundary(
+            key: key,
+            child: MaterialApp(
+              theme: ThemeData(fontFamily: 'Roboto'),
+              home: GlossaryScreen(mode: mode),
+            ),
+          ),
+        );
+        await tester.pumpAndSettle();
+        expect(tester.takeException(), isNull);
+        for (final term in glossary) {
+          expect(
+            find.byKey(ValueKey<String>('term-${term.id}')),
+            findsOneWidget,
+            reason: term.id,
+          );
+        }
+        expect(
+          find.byType(TermPictureView),
+          findsNWidgets(glossary.where((Term t) => t.scene != null).length),
+        );
+        // Under the words, the objects of this story's places (2026-12-01).
+        expect(find.text(objectsHeading), findsOneWidget);
+        expect(
+          find.byKey(
+            ValueKey<String>(
+              mode == Mode.christmas ? 'object-fireplace' : 'object-chair',
+            ),
+          ),
+          findsOneWidget,
+        );
+        expect(find.byType(ObjectCard), findsAtLeast(10));
+        if (shots != null && mode == Mode.detective) {
+          await tester.runAsync(() async {
+            final boundary =
+                key.currentContext!.findRenderObject()!
+                    as RenderRepaintBoundary;
+            final image = await boundary.toImage(pixelRatio: 2);
+            final bytes = await image.toByteData(
+              format: ui.ImageByteFormat.png,
+            );
+            Directory(shots).createSync(recursive: true);
+            File('$shots/glossary.png')
+                .writeAsBytesSync(bytes!.buffer.asUint8List());
+          });
+        }
+      }
+    },
+  );
+
+  testWidgets('a tap on a linked word of a statement opens its term, and a '
+      'tap beside it still selects the card', (WidgetTester tester) async {
+    // The first very easy case with someone beside something.
+    final pack = casePacks['tutorial']!;
+    final index = pack.indexWhere((String text) {
+      final c = parseCase(text);
+      return c.clues.any((Clue clue) => clue is Is && clue.test is BesideKind);
+    });
+    expect(index, greaterThanOrEqualTo(0));
+    tester.view.physicalSize = const Size(1080, 2340);
+    tester.view.devicePixelRatio = 3;
+    addTearDown(tester.view.reset);
+    await tester.pumpWidget(
+      MaterialApp(
+        home: CaseScreen(pack: pack, index: index),
+      ),
+    );
+    await tester.pumpAndSettle();
+    final word = find.textRange.ofSubstring('beside').first;
+    await tester.ensureVisible(
+      find
+          .byWidgetPredicate(
+            (Widget w) =>
+                w is RichText && w.text.toPlainText().contains('beside'),
+          )
+          .first,
+    );
+    await tester.pumpAndSettle();
+    await tester.tapOnText(word);
+    await tester.pumpAndSettle();
+    expect(find.byKey(const ValueKey<String>('term-beside')), findsOneWidget);
+    expect(find.text('Beside'), findsOneWidget);
+    expect(tester.takeException(), isNull);
+
+    // The object after "beside" is a link too, to a card of the object.
+    await tester.tapAt(const Offset(180, 40));
+    await tester.pumpAndSettle();
+    expect(find.byKey(const ValueKey<String>('term-beside')), findsNothing);
+    final c = parseCase(pack[index]);
+    final beside =
+        (c.clues.firstWhere(
+              (Clue x) => x is Is && x.test is BesideKind,
+            ) as Is).test
+            as BesideKind;
+    final kind = c.kinds[beside.kind];
+    await tester.tapOnText(find.textRange.ofSubstring(kind.name).first);
+    await tester.pumpAndSettle();
+    expect(find.byKey(ValueKey<String>('object-${kind.name}')), findsOneWidget);
+    expect(
+      find.text(
+        kind.canOccupy ? objectSits(kind.name) : objectBlocks(kind.name),
+      ),
+      findsOneWidget,
+    );
+    expect(tester.takeException(), isNull);
+  });
+
+  test('an object word of a statement links to that object, and "in" to '
+      'its term', () {
+    final c = parseCase(
+      casePacks['tutorial']!.firstWhere((String text) {
+        final c = parseCase(text);
+        return c.clues.any((Clue x) => x is Is && x.test is OnKind) &&
+            c.clues.any((Clue x) => x is Is && x.test is InArea);
+      }),
+    );
+    final on = c.clues.firstWhere((Clue x) => x is Is && x.test is OnKind);
+    final kind = c.kinds[((on as Is).test as OnKind).kind];
+    final link = linkedClue(c, on).singleWhere(
+      (ClueSpan s) => s.term != null && s.term!.startsWith(objectLink),
+    );
+    expect(link.text, kind.name);
+    expect(objectOfLink(link.term!), (name: kind.name, sit: true));
+    expect(objectOfLink('beside'), isNull);
+
+    final inArea = c.clues.firstWhere((Clue x) => x is Is && x.test is InArea);
+    final spans = linkedClue(c, inArea);
+    expect(spans.singleWhere((ClueSpan s) => s.term == 'in').text, 'in');
+    // An area's name is not an object: it stays plain bold.
+    expect(spans.where((ClueSpan s) => s.term != null), hasLength(1));
+  });
+}

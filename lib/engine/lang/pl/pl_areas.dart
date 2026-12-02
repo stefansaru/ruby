@@ -1,0 +1,352 @@
+/// Polish: the areas, the places and the grids. The key is the English
+/// name the game stores.
+///
+/// An area: its name as the tab on the wall shows it (short: the tab is
+/// narrow), and how a sentence says "in" it: the preposition and the form
+/// it governs ("w kuchni", "na pokładzie", "przy wejściu", "wśród sosen",
+/// "u krawca", "za kulisami"). In a sentence an area is written small, as
+/// Polish writes any common noun: "Była w **kuchni**."
+///
+/// Words kept out of these names on purpose, because the game uses them
+/// for something else: "pole" (a square), "rząd" (a row), "kolumna" (a
+/// column), "róg" (a corner), "krawędź" (the edge), "plansza" (a grid).
+/// So a field is "łąka", the flower rows are "kwiaty", a camp site is a
+/// "kemping".
+///
+/// An area that is another thing in one place has a second entry keyed
+/// "place|Area" (`WordingBase.placed`, 2026-12-01): the ship's "Cabin" is
+/// a "kajuta", the school's "Yard" a "boisko". The entry without a place
+/// is the general word.
+library;
+
+import 'pl_grammar.dart';
+
+const Map<String, Place> plAreas = <String, Place>{
+  // home
+  'Kitchen': Place('Kuchnia', 'w', 'kuchni'),
+  'Bedroom': Place('Sypialnia', 'w', 'sypialni'),
+  'Bathroom': Place('Łazienka', 'w', 'łazience'),
+  'Living Room': Place('Salon', 'w', 'salonie'),
+  'Hall': Place('Hol', 'w', 'holu'),
+  'Garden': Place('Ogród', 'w', 'ogrodzie'),
+  'Garage': Place('Garaż', 'w', 'garażu'),
+  // beach
+  'Sand': Place('Piasek', 'na', 'piasku'),
+  'Sea': Place('Morze', 'w', 'morzu'),
+  'Pier': Place('Molo', 'na', 'molo'),
+  'Cafe': Place('Kawiarnia', 'w', 'kawiarni'),
+  'Dunes': Place('Wydmy', 'na', 'wydmach'),
+  'Rocks': Place('Skały', 'na', 'skałach'),
+  // forest
+  'Clearing': Place('Polana', 'na', 'polanie'),
+  'Pines': Place('Sosny', 'wśród', 'sosen'),
+  'Lake': Place('Jezioro', 'na', 'jeziorze'),
+  // A hut in the forest ("chata"), a room on the ship ("kajuta"). Until
+  // 2026-12-01 both were "kwatera", the one word not wrong in either.
+  'Cabin': Place('Chata', 'w', 'chacie'),
+  'ship|Cabin': Place('Kajuta', 'w', 'kajucie'),
+  'Path': Place('Ścieżka', 'na', 'ścieżce'),
+  'Cave': Place('Jaskinia', 'w', 'jaskini'),
+  // city
+  'Street': Place('Ulica', 'na', 'ulicy'),
+  'Shop': Place('Sklep', 'w', 'sklepie'),
+  'Square': Place('Plac', 'na', 'placu'),
+  'Bank': Place('Bank', 'w', 'banku'),
+  'Park': Place('Park', 'w', 'parku'),
+  // farm
+  'Barn': Place('Stodoła', 'w', 'stodole'),
+  'Field': Place('Łąka', 'na', 'łące'),
+  'Yard': Place('Podwórko', 'na', 'podwórku'),
+  'House': Place('Dom', 'w', 'domu'),
+  'Pond': Place('Staw', 'na', 'stawie'),
+  'Orchard': Place('Sad', 'w', 'sadzie'),
+  // school
+  'Classroom': Place('Klasa', 'w', 'klasie'),
+  'Library': Place('Biblioteka', 'w', 'bibliotece'),
+  'Gym': Place('Sala sportowa', 'w', 'sali sportowej'),
+  'Canteen': Place('Stołówka', 'w', 'stołówce'),
+  // The farm's yard is a "podwórko"; children at school are "na boisku".
+  'school|Yard': Place('Boisko', 'na', 'boisku'),
+  // train
+  'Engine': Place('Lokomotywa', 'w', 'lokomotywie'),
+  'First Class': Place('Klasa 1', 'w', 'klasie 1'),
+  'Second Class': Place('Klasa 2', 'w', 'klasie 2'),
+  'Dining Car': Place('Wagon z bufetem', 'w', 'wagonie z bufetem'),
+  'Sleeper': Place('Wagon sypialny', 'w', 'wagonie sypialnym'),
+  'Luggage Car': Place('Wagon bagażowy', 'w', 'wagonie bagażowym'),
+  // ship
+  'Deck': Place('Pokład', 'na', 'pokładzie'),
+  'Bridge': Place('Mostek', 'na', 'mostku'),
+  'Galley': Place('Kambuz', 'w', 'kambuzie'),
+  'Hold': Place('Ładownia', 'w', 'ładowni'),
+  'Bow': Place('Dziób', 'na', 'dziobie'),
+  // camp
+  'Fire Ring': Place('Palenisko', 'przy', 'palenisku'),
+  'Tents': Place('Namioty', 'wśród', 'namiotów'),
+  'Woods': Place('Las', 'w', 'lesie'),
+  // hotel
+  'Lobby': Place('Hol', 'w', 'holu'),
+  'Suite': Place('Apartament', 'w', 'apartamencie'),
+  'Attic': Place('Strych', 'na', 'strychu'),
+  'Bar': Place('Bar', 'w', 'barze'),
+  'Pool': Place('Basen', 'w', 'basenie'),
+  // park
+  'Lawn': Place('Trawnik', 'na', 'trawniku'),
+  'Playground': Place('Plac zabaw', 'na', 'placu zabaw'),
+  'Rose Garden': Place('Ogród róż', 'w', 'ogrodzie róż'),
+  // museum
+  'Gallery': Place('Galeria', 'w', 'galerii'),
+  'Dino Room': Place('Dinozaury', 'wśród', 'dinozaurów'),
+  'Gift Shop': Place('Sklepik', 'w', 'sklepiku'),
+  // cabin
+  'Parlour': Place('Salonik', 'w', 'saloniku'),
+  'Pantry': Place('Spiżarnia', 'w', 'spiżarni'),
+  'Porch': Place('Ganek', 'na', 'ganku'),
+  'Snowy Yard': Place('Śnieżne podwórko', 'na', 'śnieżnym podwórku'),
+  // workshop
+  'Toy Bench': Place('Pracownia', 'w', 'pracowni'),
+  'Paint Room': Place('Malarnia', 'w', 'malarni'),
+  'Wrapping Room': Place('Pakowalnia', 'w', 'pakowalni'),
+  'Store Room': Place('Magazyn', 'w', 'magazynie'),
+  'Mail Room': Place('Poczta', 'na', 'poczcie'),
+  'Break Room': Place('Świetlica', 'w', 'świetlicy'),
+  'Loading Bay': Place('Rampa', 'na', 'rampie'),
+  // stable
+  'Stalls': Place('Boksy', 'w', 'boksach'),
+  'Hay Loft': Place('Stryszek', 'na', 'stryszku'),
+  'Tack Room': Place('Siodlarnia', 'w', 'siodlarni'),
+  'Sleigh Shed': Place('Wozownia', 'w', 'wozowni'),
+  'Paddock': Place('Wybieg', 'na', 'wybiegu'),
+  'Frozen Pond': Place('Zamarznięty staw', 'na', 'zamarzniętym stawie'),
+  'Pine Wood': Place('Bór', 'w', 'borze'),
+  // village
+  'Market': Place('Targ', 'na', 'targu'),
+  'Bakery': Place('Piekarnia', 'w', 'piekarni'),
+  'Post Office': Place('Poczta', 'na', 'poczcie'),
+  'Ice Rink': Place('Lodowisko', 'na', 'lodowisku'),
+  'Snowy Lane': Place('Śnieżna uliczka', 'na', 'śnieżnej uliczce'),
+  'Inn': Place('Gospoda', 'w', 'gospodzie'),
+  // office
+  'Open Office': Place('Biuro', 'w', 'biurze'),
+  'Meeting Room': Place('Sala narad', 'w', 'sali narad'),
+  'Server Room': Place('Serwerownia', 'w', 'serwerowni'),
+  'Reception': Place('Recepcja', 'w', 'recepcji'),
+  'Lounge': Place('Salonik', 'w', 'saloniku'),
+  'Print Room': Place('Drukarnia', 'w', 'drukarni'),
+  // police
+  'Front Desk': Place('Dyżurka', 'w', 'dyżurce'),
+  'Detectives': Place('Detektywi', 'u', 'detektywów'),
+  'Cells': Place('Cele', 'w', 'celach'),
+  'Interview Room': Place('Pokój przesłuchań', 'w', 'pokoju przesłuchań'),
+  'Evidence Room': Place('Magazyn dowodów', 'w', 'magazynie dowodów'),
+  'Car Park': Place('Parking', 'na', 'parkingu'),
+  // arena
+  'Stage': Place('Scena', 'na', 'scenie'),
+  'Stands': Place('Trybuny', 'na', 'trybunach'),
+  'Backstage': Place('Kulisy', 'za', 'kulisami'),
+  'Practice Room': Place('Sala ćwiczeń', 'w', 'sali ćwiczeń'),
+  'Snack Bar': Place('Bufet', 'w', 'bufecie'),
+  'Entrance': Place('Wejście', 'przy', 'wejściu'),
+  'Commentary Box': Place('Kabina', 'w', 'kabinie'),
+  // flats
+  'Stairwell': Place('Schody', 'na', 'schodach'),
+  'Flat 1': Place('Mieszkanie 1', 'w', 'mieszkaniu 1'),
+  'Flat 2': Place('Mieszkanie 2', 'w', 'mieszkaniu 2'),
+  'Laundry': Place('Pralnia', 'w', 'pralni'),
+  'Roof Terrace': Place('Dach', 'na', 'dachu'),
+  'Courtyard': Place('Dziedziniec', 'na', 'dziedzińcu'),
+  'Cellar': Place('Piwnica', 'w', 'piwnicy'),
+  // paris
+  'Boulevard': Place('Bulwar', 'na', 'bulwarze'),
+  'Bistro': Place('Bistro', 'w', 'bistro'),
+  'Terrace': Place('Taras', 'na', 'tarasie'),
+  'Kiosk Corner': Place('Skwer', 'na', 'skwerze'),
+  'Plaza': Place('Plac', 'na', 'placu'),
+  'Bookshop': Place('Księgarnia', 'w', 'księgarni'),
+  // flowers
+  'Flower Rows': Place('Kwiaty', 'wśród', 'kwiatów'),
+  'Greenhouse': Place('Szklarnia', 'w', 'szklarni'),
+  'Tulip Beds': Place('Tulipany', 'wśród', 'tulipanów'),
+  'Tea Garden': Place('Herbaciarnia', 'w', 'herbaciarni'),
+  'Potting Shed': Place('Szopa', 'w', 'szopie'),
+  'Canal Side': Place('Nabrzeże', 'na', 'nabrzeżu'),
+  'Canal': Place('Kanał', 'na', 'kanale'),
+  // festival
+  'Main Stage': Place('Scena', 'na', 'scenie'),
+  'Crowd Field': Place('Widownia', 'na', 'widowni'),
+  'Food Court': Place('Bufet', 'w', 'bufecie'),
+  'Campsite': Place('Kemping', 'na', 'kempingu'),
+  'Chill-Out Tent': Place('Strefa relaksu', 'w', 'strefie relaksu'),
+  'Ticket Gate': Place('Bramki', 'przy', 'bramkach'),
+  // desert
+  'Spring': Place('Źródło', 'przy', 'źródle'),
+  'Palm Grove': Place('Gaj', 'w', 'gaju'),
+  'Caravan Camp': Place('Obóz', 'w', 'obozie'),
+  'High Dunes': Place('Wydmy', 'na', 'wydmach'),
+  'Well Yard': Place('Podwórze', 'na', 'podwórzu'),
+  'Ruins': Place('Ruiny', 'w', 'ruinach'),
+  'Trading Tent': Place('Kupcy', 'u', 'kupców'),
+  // jungle
+  'River': Place('Rzeka', 'na', 'rzece'),
+  'Riverbank': Place('Brzeg rzeki', 'na', 'brzegu rzeki'),
+  'Temple': Place('Świątynia', 'w', 'świątyni'),
+  'Tree House': Place('Domek na drzewie', 'w', 'domku na drzewie'),
+  'Base Camp': Place('Obóz', 'w', 'obozie'),
+  'Waterfall': Place('Wodospad', 'przy', 'wodospadzie'),
+  'Thicket': Place('Gąszcz', 'w', 'gąszczu'),
+  // cairo
+  'Spice Lane': Place('Uliczka przypraw', 'na', 'uliczce przypraw'),
+  'Carpet Shop': Place('Sklep z dywanami', 'w', 'sklepie z dywanami'),
+  'Tea House': Place('Herbaciarnia', 'w', 'herbaciarni'),
+  'Lamp Shop': Place('Sklep z lampami', 'w', 'sklepie z lampami'),
+  'Old Gate': Place('Stara brama', 'przy', 'starej bramie'),
+  // india
+  'Main Road': Place('Główna droga', 'na', 'głównej drodze'),
+  'Tea Stall': Place('Herbaciarnia', 'w', 'herbaciarni'),
+  'Temple Steps': Place('Schody świątyni', 'na', 'schodach świątyni'),
+  'Sweet Shop': Place('Cukiernia', 'w', 'cukierni'),
+  'Tailor': Place('Krawiec', 'u', 'krawca'),
+  'Ghat': Place('Ghat', 'na', 'ghacie'),
+  // london
+  'High Street': Place('Główna ulica', 'na', 'głównej ulicy'),
+  'Bus Stop': Place('Przystanek', 'na', 'przystanku'),
+  'Pub': Place('Pub', 'w', 'pubie'),
+  'Tea Room': Place('Herbaciarnia', 'w', 'herbaciarni'),
+  'Green': Place('Skwer', 'na', 'skwerze'),
+  'Tube Station': Place('Metro', 'w', 'metrze'),
+  // wintertown
+  'Christmas Market': Place('Jarmark', 'na', 'jarmarku'),
+  'Town Hall': Place('Ratusz', 'w', 'ratuszu'),
+  'Clock Square': Place('Plac z zegarem', 'na', 'placu z zegarem'),
+  'Toy Shop': Place('Sklep z zabawkami', 'w', 'sklepie z zabawkami'),
+  'Chocolate Shop': Place('Czekoladziarnia', 'w', 'czekoladziarni'),
+  'Snowy Park': Place('Śnieżny park', 'w', 'śnieżnym parku'),
+  'Chapel': Place('Kaplica', 'w', 'kaplicy'),
+  // wintercity
+  'Skating Rink': Place('Lodowisko', 'na', 'lodowisku'),
+  'Tram Stop': Place('Przystanek', 'na', 'przystanku'),
+  'Department Store': Place('Dom towarowy', 'w', 'domu towarowym'),
+  'Avenue': Place('Aleja', 'w', 'alei'),
+  'Coffee House': Place('Kawiarnia', 'w', 'kawiarni'),
+  'Rooftop Garden': Place('Ogród na dachu', 'w', 'ogrodzie na dachu'),
+  'Station Hall': Place('Dworzec', 'na', 'dworcu'),
+  // ski
+  'Slope': Place('Stok', 'na', 'stoku'),
+  'Ski Lift': Place('Wyciąg', 'przy', 'wyciągu'),
+  'Chalet': Place('Schronisko', 'w', 'schronisku'),
+  'Rental Hut': Place('Wypożyczalnia', 'w', 'wypożyczalni'),
+  'Sun Terrace': Place('Taras', 'na', 'tarasie'),
+  'Fir Forest': Place('Las', 'w', 'lesie'),
+  'Summit': Place('Szczyt', 'na', 'szczycie'),
+  // frozenlake
+  'Open Ice': Place('Lód', 'na', 'lodzie'),
+  'Fishing Hut': Place('Chatka rybaka', 'w', 'chatce rybaka'),
+  'Jetty': Place('Pomost', 'na', 'pomoście'),
+  'Shore': Place('Brzeg', 'na', 'brzegu'),
+  'Boat House': Place('Przystań', 'na', 'przystani'),
+  'Island': Place('Wyspa', 'na', 'wyspie'),
+  'Warming Hut': Place('Ogrzewalnia', 'w', 'ogrzewalni'),
+  // the lessons and the glossary's pictures
+  'Study': Place('Gabinet', 'w', 'gabinecie'),
+  'Road': Place('Droga', 'na', 'drodze'),
+  'Station': Place('Stacja', 'na', 'stacji'),
+  'Restaurant': Place('Restauracja', 'w', 'restauracji'),
+  'Shed': Place('Szopa', 'w', 'szopie'),
+};
+
+/// The places, as the list of cases names them. The key is the id of the
+/// setting.
+const Map<String, String> plPlaces = <String, String>{
+  'home': 'Dom',
+  'beach': 'Plaża',
+  'forest': 'Las',
+  'city': 'Miasto',
+  'farm': 'Farma',
+  'school': 'Szkoła',
+  'train': 'Pociąg',
+  'ship': 'Statek',
+  'camp': 'Biwak',
+  'hotel': 'Hotel',
+  'park': 'Park',
+  'museum': 'Muzeum',
+  'cabin': 'Chata',
+  'workshop': 'Warsztat',
+  'stable': 'Stajnia',
+  'village': 'Wioska',
+  'office': 'Biuro',
+  'police': 'Komisariat',
+  'arena': 'Arena',
+  'flats': 'Blok',
+  'paris': 'Paryż',
+  'flowers': 'Targ kwiatów',
+  'festival': 'Festiwal',
+  'desert': 'Pustynia',
+  'jungle': 'Dżungla',
+  'cairo': 'Kair',
+  'india': 'Indie',
+  'london': 'Londyn',
+  'wintertown': 'Zimowe miasteczko',
+  'wintercity': 'Zimowe miasto',
+  'ski': 'Narty',
+  'frozenlake': 'Zamarznięte jezioro',
+};
+
+/// The grids of a case with two. A name stands above its grid and, in a
+/// sentence, after "na planszy", so it is only ever in the nominative:
+/// "Był na planszy **Piętro**."
+const Map<String, String> plGrids = <String, String>{
+  'Downstairs': 'Parter',
+  'Upstairs': 'Piętro',
+  'North Beach': 'Plaża północna',
+  'South Beach': 'Plaża południowa',
+  'East Woods': 'Las wschodni',
+  'West Woods': 'Las zachodni',
+  'Old Town': 'Stare Miasto',
+  'New Town': 'Nowe Miasto',
+  'Farmyard': 'Zagroda',
+  'Fields': 'Łąki',
+  // The British floors: the ground floor and the one above it.
+  'Ground Floor': 'Parter',
+  'First Floor': 'Piętro',
+  'Front Cars': 'Przednie wagony',
+  'Rear Cars': 'Tylne wagony',
+  'Upper Deck': 'Górny pokład',
+  'Lower Deck': 'Dolny pokład',
+  'Lakeside': 'Brzeg jeziora',
+  'Hillside': 'Wzgórze',
+  'North Park': 'Park północny',
+  'South Park': 'Park południowy',
+  'Toy Floor': 'Hala zabawek',
+  'Packing Floor': 'Hala pakowania',
+  'Stalls': 'Boksy',
+  'Paddock': 'Wybieg',
+  'Upper Village': 'Górna wioska',
+  'Lower Village': 'Dolna wioska',
+  'Arena Floor': 'Płyta areny',
+  'Upper Level': 'Górny poziom',
+  'Lower Floors': 'Dolne piętra',
+  'Upper Floors': 'Górne piętra',
+  'Left Bank': 'Lewy brzeg',
+  'Right Bank': 'Prawy brzeg',
+  'Old Market': 'Stary targ',
+  'New Market': 'Nowy targ',
+  'Main Field': 'Główna łąka',
+  'Far Field': 'Dalsza łąka',
+  'East Oasis': 'Oaza wschodnia',
+  'West Oasis': 'Oaza zachodnia',
+  'North Bank': 'Północny brzeg',
+  'South Bank': 'Południowy brzeg',
+  'Old Bazaar': 'Stary bazar',
+  'New Bazaar': 'Nowy bazar',
+  'North Side': 'Strona północna',
+  'South Side': 'Strona południowa',
+  'Uptown': 'Górne miasto',
+  'Downtown': 'Dolne miasto',
+  'Upper Slope': 'Górny stok',
+  'Lower Slope': 'Dolny stok',
+  'North Shore': 'Północny brzeg',
+  'South Shore': 'Południowy brzeg',
+  // the lessons
+  'Cabin': 'Chata',
+  'Yard': 'Podwórko',
+};

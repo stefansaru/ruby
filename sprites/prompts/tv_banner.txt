@@ -1,0 +1,25 @@
+Create ONE wide banner image, 1280 x 720 pixels (16:9), for the home screen of a television, for the game described below. It is shown small (320 x 180) in a row of other apps.
+
+ABOUT THE GAME
+
+These sprites are for "Detective Sudoku", a cosy murder-mystery logic puzzle for phones. The screen shows a small map seen from above: a grid of square cells divided into named areas (Kitchen, Garden, Pond...) by thick walls. Objects stand on some cells. The player reads short clues ("She was beside a table", "He was on a chair") and places one suspect token per row and column until only one square is left for the victim; whoever shared the victim's area is the murderer. The mood is a board game on a rainy afternoon: warm, tidy, friendly. Nothing is shown of the crime itself.
+
+In the game one cell is drawn 30-56 pixels wide, so everything must read instantly at that size, and the player must be able to tell at a glance WHICH object is on a cell, because the clues name objects.
+
+ART STYLE
+
+- Crisp, low-resolution retro RPG pixel art, like a classic 16-bit game.
+- Crisp square pixels, a dark 1-2 pixel outline, a limited warm palette, subtle pixel shading only.
+- No anti-aliasing, no blur, no gradients, no painterly rendering, no smooth vector edges, no 3D, no photorealism.
+- Hand-made look: simple shapes, a few well-chosen details, the same outline weight and the same light direction (from the top left) on every drawing.
+- Cosy and family-friendly: no blood, no weapons, no bodies, nothing frightening.
+
+WHAT TO DRAW
+
+On the LEFT 40%: a 4 x 4 map seen from above, in the game's pixel art, with thick dark walls splitting it into three areas (wooden boards, green grass, blue water), one chair, one tree, and three cream pawn tokens on different rows and columns; a brass magnifying glass rests over its lower right corner. On the RIGHT 60%: plain warm deep-red background with a subtle paper texture, left EMPTY so the game's name can be added later in large letters. Big chunky pixels and very few details: at 320 x 180 it must still read as a grid, pawns and a magnifying glass.
+
+RULES
+
+- Exactly 16:9, filled edge to edge, no transparent pixels, no border, square corners.
+- NO text, NO letters, NO numbers, no logos.
+- Nothing important within 5% of any edge: televisions crop the picture.

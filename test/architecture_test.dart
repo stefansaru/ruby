@@ -2,11 +2,19 @@
 // Each layer has a list of what it MAY import; anything else fails.
 //
 //   lib/engine/   pure Dart, stands alone: imports only its own files
+//                 (lib/engine/lang/ holds one folder per language)
 //   lib/gen/      dart:math, the engine, the data, its own files
 //   lib/data/     imports only its own files
-//   lib/services/ never a screen or a widget; one file, random_case.dart,
-//                 is the app's only door to the generator
-//   lib/widgets/  never a screen or a service
+//   lib/lessons/  the tutorial lessons: the engine, the data, its own files
+//   lib/services/ never a screen or a widget, and of Flutter only
+//                 foundation and services: a service draws nothing; one
+//                 file, random_case.dart, is the app's only door to the
+//                 generator
+//   lib/widgets/  never a screen or a service, and never names one
+//                 (Progress, Sounds, RandomCases): a widget is told what
+//                 to draw and reports what was done
+//   lib/theme/    Flutter only: never the engine, a screen, a widget or a
+//                 service
 //   lib/screens/  never the generator, by import or by name
 //   tool/         dart:io and the package; the only place that reads
 //                 arguments and files
@@ -32,6 +40,23 @@ String name(File f) => f.path.replaceAll(r'\', '/');
 /// A file in the same folder: no scheme and no path.
 bool sibling(String i) => !i.contains(':') && !i.contains('/');
 
+/// True when [f] importing [i] stays inside [folder] (a relative import,
+/// followed through its `../`): the engine has a folder per language
+/// (lib/engine/lang/) and those files import each other and the engine.
+bool within(String folder, File f, String i) {
+  if (i.contains(':')) return false;
+  final parts = name(f).split('/')..removeLast();
+  for (final step in i.split('/')) {
+    if (step == '..') {
+      if (parts.isEmpty) return false;
+      parts.removeLast();
+    } else if (step != '.') {
+      parts.add(step);
+    }
+  }
+  return parts.join('/').startsWith('$folder/');
+}
+
 /// An import that reaches the generator, however it is spelled.
 bool reachesGen(String i) =>
     RegExp('(^|/)gen/').hasMatch(i) || i.startsWith('package:ruby/gen');
@@ -44,9 +69,12 @@ void main() {
       'lib/engine',
       'lib/gen',
       'lib/data',
+      'lib/lessons',
       'lib/services',
       'lib/screens',
       'lib/widgets',
+      'lib/theme',
+      'lib/engine/lang',
       'tool',
     ]) {
       expect(dartFiles(dir), isNotEmpty, reason: dir);
@@ -56,7 +84,11 @@ void main() {
   test('GEN-023 the engine imports nothing but itself', () {
     for (final f in dartFiles('lib/engine')) {
       for (final i in imports(f)) {
-        expect(sibling(i), isTrue, reason: '${name(f)} imports $i');
+        expect(
+          within('lib/engine', f, i),
+          isTrue,
+          reason: '${name(f)} imports $i',
+        );
       }
     }
   });
@@ -82,6 +114,18 @@ void main() {
     }
   });
 
+  test('GEN-023 the lessons import only engine, data and their own files', () {
+    for (final f in dartFiles('lib/lessons')) {
+      for (final i in imports(f)) {
+        final allowed =
+            sibling(i) ||
+            i.startsWith('../engine/') ||
+            i.startsWith('../data/');
+        expect(allowed, isTrue, reason: '${name(f)} imports $i');
+      }
+    }
+  });
+
   test('GEN-023 only one service of the app reaches the generator', () {
     final app = dartFiles('lib')
         .where((File f) => !name(f).startsWith('lib/gen/') && name(f) != door)
@@ -101,20 +145,55 @@ void main() {
     );
   });
 
-  test('GEN-023 screens and widgets never name the generator', () {
+  test('GEN-023 screens, widgets, theme and lessons never name the '
+      'generator', () {
     for (final f in <File>[
       ...dartFiles('lib/screens'),
       ...dartFiles('lib/widgets'),
+      ...dartFiles('lib/theme'),
+      ...dartFiles('lib/lessons'),
+      File('lib/main.dart'),
     ]) {
       final text = f.readAsStringSync();
       for (final word in <String>[
         'generateCase',
         'randomConfig',
+        'randomChristmasConfig',
         'GenConfig',
         'checkShipped',
         'campaign(',
+        'Campaign(',
+        'renderPack',
+        'drawScene',
+        'chooseClues',
       ]) {
         expect(text, isNot(contains(word)), reason: '${name(f)}: $word');
+      }
+    }
+  });
+
+  test('GEN-023 a widget never names a service: it is told what to draw '
+      'and reports what was done', () {
+    for (final f in dartFiles('lib/widgets')) {
+      final text = f.readAsStringSync();
+      for (final word in <String>['Progress.', 'Sounds.', 'RandomCases.']) {
+        expect(text, isNot(contains(word)), reason: '${name(f)}: $word');
+      }
+    }
+  });
+
+  test('GEN-023 a service draws nothing: of Flutter it imports only '
+      'foundation and services', () {
+    for (final f in dartFiles('lib/services')) {
+      for (final i in imports(
+        f,
+      ).where((String i) => i.startsWith('package:flutter/'))) {
+        expect(
+          i == 'package:flutter/foundation.dart' ||
+              i == 'package:flutter/services.dart',
+          isTrue,
+          reason: '${name(f)} imports $i',
+        );
       }
     }
   });
@@ -200,12 +279,49 @@ void main() {
     }
   });
 
+  test('GEN-022 the lessons file says which script writes it, and only it '
+      'does', () {
+    // lib/lessons/lessons.dart is written by tool/write_lessons.py from
+    // tool/lessons.txt and is never edited by hand (CLAUDE.md).
+    for (final f in dartFiles('lib')) {
+      final written = name(f) == 'lib/lessons/lessons.dart';
+      final says = f.readAsStringSync().startsWith(
+        '// WRITTEN by `py -3 tool/write_lessons.py`',
+      );
+      expect(says, written, reason: name(f));
+    }
+  });
+
   test('no hand-written source file grows past 2000 lines', () {
     for (final dir in <String>['lib', 'tool', 'test']) {
       for (final f in dartFiles(dir)) {
         if (RegExp(r'lib/data/cases_\w+\.dart$').hasMatch(name(f))) continue;
         expect(f.readAsLinesSync().length, lessThan(2000), reason: name(f));
       }
+    }
+  });
+
+  test('no Python tool grows past 2000 lines, but the one that holds the '
+      'art prompts', () {
+    // Since 2026-12-01 the rule covers tool/*.py too. The prompt writer is
+    // mostly the prompt text of every sheet; splitting it is TODO work for
+    // the owner to rule on, and it may not grow past where it is now.
+    // Raised from 5100 to 5600 on 2026-12-01: the plan and prompts of the
+    // sixteen waiting places (owner's ruling "prepare them, add later") were
+    // added. Splitting the file into parts is left for later.
+    const known = <String, int>{'tool/write_sprite_prompts.py': 5600};
+    final scripts = Directory('tool')
+        .listSync()
+        .whereType<File>()
+        .where((File f) => f.path.endsWith('.py'))
+        .toList();
+    expect(scripts, isNotEmpty);
+    for (final f in scripts) {
+      expect(
+        f.readAsLinesSync().length,
+        lessThan(known[name(f)] ?? 2000),
+        reason: name(f),
+      );
     }
   });
 }

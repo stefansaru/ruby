@@ -7,7 +7,7 @@
 library;
 
 class AreaSpec {
-  const AreaSpec(this.name, this.kinds, {this.indoor = true});
+  const AreaSpec(this.name, this.kinds, {this.must = '', this.indoor = true});
   final String name;
 
   /// The codes of the objects that belong in this area. An object is only
@@ -15,25 +15,131 @@ class AreaSpec {
   /// never in the Pines.
   final String kinds;
 
+  /// The codes of the objects of which at least one always stands in this
+  /// area (GEN-048; owner, 2026-12-01: "Named-thing rooms hold that
+  /// thing"): a pine tree in the Pines, a bed in the Bedroom. Each is one
+  /// of [kinds]. Empty for a room whose floor or plain name says enough
+  /// (Hall, Path, Sand, Lake). From the room audit of 2026-12-01
+  /// (`output/room_audit_2026-12-01.md`), which the owner approved whole.
+  final String must;
+
   /// Indoor areas can have a window on an outer wall.
   final bool indoor;
 
   bool allows(KindSpec kind) => kinds.contains(kind.code);
+
+  /// Whether [kind] is one of the objects this area must show one of.
+  bool needs(KindSpec kind) => must.contains(kind.code);
+}
+
+/// The squares an object covers (GEN-046): one; two or three in a line,
+/// lying across or down; or three round a corner.
+enum Shape {
+  one(1),
+  two(2),
+  three(3),
+  ell(3);
+
+  const Shape(this.squares);
+  final int squares;
 }
 
 class KindSpec {
-  const KindSpec(this.code, this.name, {required this.sit, this.wide = false});
+  const KindSpec(
+    this.code,
+    this.name, {
+    required this.sit,
+    this.shape = Shape.one,
+    this.also,
+  });
 
-  /// One lower-case letter, unique within its setting.
+  /// One character, unique within its setting: a lower-case letter, or a
+  /// digit where a place has more than twenty-six kinds (2026-12-01; the
+  /// case text takes any character but `.` for a kind, docs/Levels.md).
   final String code;
   final String name;
 
   /// A person can be on it; otherwise it blocks its square.
   final bool sit;
 
-  /// Drawn across two squares (a bed, a car, a boat).
-  final bool wide;
+  /// The squares it covers: a bed two, a long sofa three, a corner sofa
+  /// three round a corner. Each square counts on its own in every rule.
+  final Shape shape;
+
+  /// A second shape the same name can have (GEN-046 as amended on
+  /// 2026-12-01; owner: "Same name, several shapes"): a fence runs straight
+  /// over three squares or turns a corner, a hedge covers two in a line or
+  /// three round a corner. The generator chooses per object. The name still
+  /// has one meaning ([sit]) and the same shapes in every place.
+  final Shape? also;
+
+  /// Every shape an object of this name can have, [shape] first.
+  List<Shape> get shapes => <Shape>[shape, ?also];
+
+  /// Covers more than one square.
+  bool get wide => shape != Shape.one;
+
+  /// A landmark stands at most once in an area (GEN-045).
+  bool get once => landmarks.contains(name);
+
+  /// One end of it is fixed to the edge of its area ([mountedKinds],
+  /// GEN-050).
+  bool get mounted => mountedKinds.contains(name);
 }
+
+/// Long objects with one end fixed to the edge of their area, and the
+/// other end free inside it (GEN-050; owner, 2026-12-01, of a diving board
+/// whose bolted plate stood in the middle of the pool: "that thing to jump
+/// in the pool must be drawn upside down if the connection point is not on
+/// the pool edge. It makes no sense"). Every drawing of one has the fixed
+/// end at its first square: the left when it lies across, the top when it
+/// lies down (docs/Art.md section 12.17). Only kinds where the wrong end
+/// reads as nonsense; a bed, a sofa or a bath can stand out in a room.
+const Set<String> mountedKinds = <String>{'diving board'};
+
+/// Which end of a straight object on [squares] (row, column; two or three
+/// in a line, in any order) is its fixed end (GEN-050): 0 for the top or
+/// left one, 1 for the bottom or right one, or null when neither can be,
+/// because both ends meet the area's edge or neither does. [inArea] says
+/// whether a square lies in the object's own area (false off the grid).
+///
+/// The fixed end is the one whose square beyond, along the object's
+/// length, is outside the area (the area's border or the grid's outline);
+/// the free end's square beyond is in the area: the board reaches out over
+/// the pool.
+int? mountEnd(
+  List<(int, int)> squares,
+  bool Function(int row, int col) inArea,
+) {
+  final sorted = List<(int, int)>.of(squares)
+    ..sort(
+      ((int, int) a, (int, int) b) => a.$1 != b.$1 ? a.$1 - b.$1 : a.$2 - b.$2,
+    );
+  final (r0, k0) = sorted.first;
+  final (r1, k1) = sorted.last;
+  final dr = (r1 - r0).sign;
+  final dk = (k1 - k0).sign;
+  // Not in a line: a cornered object has no such end.
+  if ((dr != 0) == (dk != 0)) return null;
+  final firstOpen = inArea(r0 - dr, k0 - dk);
+  final lastOpen = inArea(r1 + dr, k1 + dk);
+  if (firstOpen == lastOpen) return null;
+  return firstOpen ? 1 : 0;
+}
+
+/// Objects a room has one of, if any (GEN-045; owner, 2026-12-01: two
+/// fireplaces in one room is rarely the case), and every vehicle. The
+/// third line came with the long objects of the evening of 2026-12-01
+/// (`output/prompts/long_objects_plan.json`).
+const Set<String> landmarks = <String>{
+  'fireplace', 'stove', 'fountain', 'campfire', 'well', 'statue', 'skeleton',
+  'drum kit', 'kiosk', 'phone box', 'postbox', 'workbench', 'fir tree',
+  'washer', 'printer', 'server', 'screen', 'trophy', //
+  'piano', 'pool table', 'bathtub', 'blackboard', 'footbridge',
+  'volleyball net', 'diving board', 'slide', 'seesaw', //
+  'car', 'tractor', 'sleigh', 'boat', 'canoe', 'lifeboat', 'rickshaw',
+  'wagon', 'bus', //
+};
 
 class SettingDef {
   const SettingDef(
@@ -42,8 +148,9 @@ class SettingDef {
     this.gridNames,
     this.areas,
     this.kinds,
-    this.titles,
-  );
+    this.titles, {
+    this.christmas = false,
+  });
   final String id;
   final String name;
 
@@ -55,6 +162,11 @@ class SettingDef {
   /// Things that belong to this place, for case titles ("The Last
   /// Ticket"). No word appears in two settings (GEN-033).
   final List<String> titles;
+
+  /// A place of Christmas mode, and of no other mode (owner, 2026-11-27:
+  /// one flag instead of a season per place). Its cases are named after
+  /// what is lost, so it has no [titles].
+  final bool christmas;
 }
 
 const List<SettingDef> settings = <SettingDef>[
@@ -63,23 +175,49 @@ const List<SettingDef> settings = <SettingDef>[
     'Home',
     <String>['Downstairs', 'Upstairs'],
     <AreaSpec>[
-      AreaSpec('Kitchen', 'ctsp'),
-      AreaSpec('Bedroom', 'brcs'),
-      AreaSpec('Bathroom', 'rsp'),
-      AreaSpec('Living Room', 'crtp'),
-      AreaSpec('Hall', 'rsp'),
-      AreaSpec('Garden', 'epct', indoor: false),
-      AreaSpec('Garage', 'as'),
+      AreaSpec('Kitchen', 'ctsplkn1', must: 'kn'),
+      AreaSpec('Bedroom', 'brcowu0', must: 'b'),
+      AreaSpec('Bathroom', 'rpzuw', must: 'z'),
+      AreaSpec('Living Room', 'crtplofdgyu', must: 'dfg'),
+      AreaSpec('Hall', 'rpouwxi'),
+      AreaSpec('Garden', 'epcth2mji34', must: 'e43ph2', indoor: false),
+      AreaSpec('Garage', 'avq567', must: 'a'),
     ],
     <KindSpec>[
       KindSpec('c', 'chair', sit: true),
-      KindSpec('b', 'bed', sit: true, wide: true),
+      KindSpec('b', 'bed', sit: true, shape: Shape.two),
       KindSpec('r', 'rug', sit: true),
       KindSpec('t', 'table', sit: false),
       KindSpec('s', 'shelf', sit: false),
       KindSpec('p', 'plant', sit: false),
       KindSpec('e', 'tree', sit: false),
-      KindSpec('a', 'car', sit: true, wide: true),
+      KindSpec('a', 'car', sit: true, shape: Shape.two),
+      KindSpec('l', 'long table', sit: false, shape: Shape.two),
+      KindSpec('k', 'counter', sit: false, shape: Shape.two),
+      KindSpec('n', 'corner counter', sit: false, shape: Shape.ell),
+      KindSpec('o', 'bookcase', sit: false, shape: Shape.two),
+      KindSpec('h', 'hedge', sit: false, shape: Shape.two, also: Shape.ell),
+      KindSpec('f', 'corner sofa', sit: true, shape: Shape.ell),
+      KindSpec('d', 'sofa', sit: true, shape: Shape.two),
+      KindSpec('g', 'long sofa', sit: true, shape: Shape.three),
+      KindSpec('i', 'long bench', sit: true, shape: Shape.three),
+      KindSpec('j', 'fence', sit: false, shape: Shape.three, also: Shape.ell),
+      KindSpec('w', 'wardrobe', sit: false, shape: Shape.two),
+      KindSpec('u', 'long rug', sit: true, shape: Shape.three),
+      KindSpec('m', 'picnic blanket', sit: true, shape: Shape.two),
+      KindSpec('q', 'log pile', sit: false, shape: Shape.three),
+      KindSpec('v', 'ladder', sit: false, shape: Shape.three),
+      KindSpec('x', 'clothes rack', sit: false, shape: Shape.two),
+      KindSpec('y', 'piano', sit: false, shape: Shape.two),
+      KindSpec('z', 'bathtub', sit: false, shape: Shape.two),
+      KindSpec('0', 'corner desk', sit: false, shape: Shape.ell),
+      KindSpec('1', 'corner bench', sit: true, shape: Shape.ell),
+      KindSpec('2', 'flower bed', sit: false, shape: Shape.ell),
+      KindSpec('3', 'rose bush', sit: false),
+      KindSpec('4', 'apple tree', sit: false),
+      KindSpec('5', 'crate', sit: false),
+      KindSpec('6', 'bin', sit: false),
+      KindSpec('7', 'paint pot', sit: false),
     ],
     <String>[
       'Teacup',
@@ -101,22 +239,39 @@ const List<SettingDef> settings = <SettingDef>[
     'Beach',
     <String>['North Beach', 'South Beach'],
     <AreaSpec>[
-      AreaSpec('Sand', 'wdup', indoor: false),
-      AreaSpec('Sea', 'bk', indoor: false),
-      AreaSpec('Pier', 'ct', indoor: false),
-      AreaSpec('Cafe', 'ct'),
-      AreaSpec('Dunes', 'wpk', indoor: false),
-      AreaSpec('Rocks', 'kw', indoor: false),
+      AreaSpec('Sand', 'wdupisvbj', indoor: false),
+      AreaSpec('Sea', 'bkeamsqjx', indoor: false),
+      AreaSpec('Pier', 'ctlhf', indoor: false),
+      AreaSpec('Cafe', 'ctnroh', must: 'tonr'),
+      AreaSpec('Dunes', 'wpkfigy', must: 'y', indoor: false),
+      AreaSpec('Rocks', 'kwigx', must: 'kx', indoor: false),
     ],
     <KindSpec>[
       KindSpec('w', 'towel', sit: true),
-      KindSpec('b', 'boat', sit: true, wide: true),
+      KindSpec('b', 'boat', sit: true, shape: Shape.two),
       KindSpec('d', 'sunbed', sit: true),
       KindSpec('u', 'umbrella', sit: false),
       KindSpec('p', 'palm', sit: false),
       KindSpec('k', 'rock', sit: false),
       KindSpec('c', 'chair', sit: true),
       KindSpec('t', 'table', sit: false),
+      KindSpec('n', 'counter', sit: false, shape: Shape.two),
+      KindSpec('f', 'fence', sit: false, shape: Shape.three, also: Shape.ell),
+      KindSpec('l', 'long bench', sit: true, shape: Shape.three),
+      KindSpec('a', 'canoe', sit: true, shape: Shape.two),
+      KindSpec('o', 'long table', sit: false, shape: Shape.two),
+      KindSpec('r', 'corner counter', sit: false, shape: Shape.ell),
+      KindSpec('i', 'picnic blanket', sit: true, shape: Shape.two),
+      KindSpec('g', 'log pile', sit: false, shape: Shape.three),
+      KindSpec('e', 'raft', sit: true, shape: Shape.two),
+      KindSpec('v', 'volleyball net', sit: false, shape: Shape.three),
+      KindSpec('s', 'surfboard', sit: false, shape: Shape.two),
+      KindSpec('m', 'air mattress', sit: true, shape: Shape.two),
+      KindSpec('h', 'corner bench', sit: true, shape: Shape.ell),
+      KindSpec('j', 'beach ball', sit: false),
+      KindSpec('q', 'swim ring', sit: true),
+      KindSpec('x', 'big rock', sit: false, shape: Shape.two),
+      KindSpec('y', 'dune', sit: false),
     ],
     <String>[
       'Sandcastle',
@@ -138,22 +293,38 @@ const List<SettingDef> settings = <SettingDef>[
     'Forest',
     <String>['East Woods', 'West Woods'],
     <AreaSpec>[
-      AreaSpec('Clearing', 'lku', indoor: false),
-      AreaSpec('Pines', 'eulk', indoor: false),
-      AreaSpec('Lake', 'bk', indoor: false),
-      AreaSpec('Cabin', 'ctr'),
-      AreaSpec('Path', 'lku', indoor: false),
-      AreaSpec('Cave', 'kl'),
+      AreaSpec('Clearing', 'lkufgpn', indoor: false),
+      AreaSpec('Pines', 'lkgnfe', must: 'e', indoor: false),
+      AreaSpec('Lake', 'bkaijsq', indoor: false),
+      AreaSpec('Cabin', 'ctrdomw'),
+      AreaSpec('Path', 'lkufnjg', indoor: false),
+      AreaSpec('Cave', 'klghvx', must: 'kv'),
     ],
     <KindSpec>[
-      KindSpec('e', 'tree', sit: false),
       KindSpec('u', 'bush', sit: false),
       KindSpec('k', 'rock', sit: false),
       KindSpec('l', 'log', sit: true),
-      KindSpec('b', 'boat', sit: true, wide: true),
+      KindSpec('b', 'boat', sit: true, shape: Shape.two),
       KindSpec('c', 'chair', sit: true),
       KindSpec('t', 'table', sit: false),
       KindSpec('r', 'rug', sit: true),
+      KindSpec('f', 'fence', sit: false, shape: Shape.three, also: Shape.ell),
+      KindSpec('d', 'bed', sit: true, shape: Shape.two),
+      KindSpec('a', 'canoe', sit: true, shape: Shape.two),
+      KindSpec('o', 'long table', sit: false, shape: Shape.two),
+      KindSpec('w', 'wardrobe', sit: false, shape: Shape.two),
+      KindSpec('p', 'picnic blanket', sit: true, shape: Shape.two),
+      KindSpec('g', 'log pile', sit: false, shape: Shape.three),
+      KindSpec('h', 'ladder', sit: false, shape: Shape.three),
+      KindSpec('i', 'raft', sit: true, shape: Shape.two),
+      KindSpec('j', 'footbridge', sit: true, shape: Shape.three),
+      KindSpec('n', 'fallen tree', sit: true, shape: Shape.three),
+      KindSpec('m', 'corner bench', sit: true, shape: Shape.ell),
+      KindSpec('s', 'reeds', sit: false, shape: Shape.ell),
+      KindSpec('e', 'pine tree', sit: false),
+      KindSpec('q', 'duck', sit: false),
+      KindSpec('v', 'big rock', sit: false, shape: Shape.two),
+      KindSpec('x', 'campfire', sit: false),
     ],
     <String>[
       'Acorn',
@@ -175,15 +346,15 @@ const List<SettingDef> settings = <SettingDef>[
     'City',
     <String>['Old Town', 'New Town'],
     <AreaSpec>[
-      AreaSpec('Street', 'ami', indoor: false),
-      AreaSpec('Shop', 'sti'),
-      AreaSpec('Cafe', 'tci'),
-      AreaSpec('Square', 'nmei', indoor: false),
-      AreaSpec('Bank', 'tcs'),
-      AreaSpec('Park', 'neim', indoor: false),
+      AreaSpec('Street', 'amilufh', must: 'aum', indoor: false),
+      AreaSpec('Shop', 'stibdyl', must: 'syd'),
+      AreaSpec('Cafe', 'tcikroj', must: 'tokr'),
+      AreaSpec('Square', 'nmeihlwju', indoor: false),
+      AreaSpec('Bank', 'tclgb'),
+      AreaSpec('Park', 'neimhlwpf', must: 'ehw', indoor: false),
     ],
     <KindSpec>[
-      KindSpec('a', 'car', sit: true, wide: true),
+      KindSpec('a', 'car', sit: true, shape: Shape.two),
       KindSpec('n', 'bench', sit: true),
       KindSpec('m', 'lamp', sit: false),
       KindSpec('e', 'tree', sit: false),
@@ -191,6 +362,20 @@ const List<SettingDef> settings = <SettingDef>[
       KindSpec('t', 'table', sit: false),
       KindSpec('c', 'chair', sit: true),
       KindSpec('i', 'bin', sit: false),
+      KindSpec('k', 'counter', sit: false, shape: Shape.two),
+      KindSpec('h', 'hedge', sit: false, shape: Shape.two, also: Shape.ell),
+      KindSpec('l', 'long bench', sit: true, shape: Shape.three),
+      KindSpec('o', 'long table', sit: false, shape: Shape.two),
+      KindSpec('b', 'bookcase', sit: false, shape: Shape.two),
+      KindSpec('f', 'fence', sit: false, shape: Shape.three, also: Shape.ell),
+      KindSpec('r', 'corner counter', sit: false, shape: Shape.ell),
+      KindSpec('p', 'picnic blanket', sit: true, shape: Shape.two),
+      KindSpec('d', 'clothes rack', sit: false, shape: Shape.two),
+      KindSpec('y', 'display case', sit: false, shape: Shape.two),
+      KindSpec('u', 'bus', sit: true, shape: Shape.three),
+      KindSpec('g', 'corner desk', sit: false, shape: Shape.ell),
+      KindSpec('j', 'corner bench', sit: true, shape: Shape.ell),
+      KindSpec('w', 'flower bed', sit: false, shape: Shape.ell),
     ],
     <String>[
       'Taxi',
@@ -212,23 +397,39 @@ const List<SettingDef> settings = <SettingDef>[
     'Farm',
     <String>['Farmyard', 'Fields'],
     <AreaSpec>[
-      AreaSpec('Barn', 'haog'),
-      AreaSpec('Field', 'hao', indoor: false),
-      AreaSpec('Yard', 'agh', indoor: false),
-      AreaSpec('House', 'ctb'),
-      AreaSpec('Pond', 'k', indoor: false),
-      AreaSpec('Orchard', 'eh', indoor: false),
+      AreaSpec('Barn', 'haogrun', must: 'hogu'),
+      AreaSpec('Field', 'haofnu', indoor: false),
+      AreaSpec('Yard', 'aghfuin', indoor: false),
+      AreaSpec('House', 'ctblwqs'),
+      AreaSpec('Pond', 'kdjmve', indoor: false),
+      AreaSpec('Orchard', 'hfrnpxy', must: 'x', indoor: false),
     ],
     <KindSpec>[
       KindSpec('h', 'hay bale', sit: true),
-      KindSpec('a', 'tractor', sit: true, wide: true),
+      KindSpec('a', 'tractor', sit: true, shape: Shape.two),
       KindSpec('o', 'cow', sit: false),
       KindSpec('g', 'pig', sit: false),
-      KindSpec('e', 'tree', sit: false),
       KindSpec('c', 'chair', sit: true),
       KindSpec('t', 'table', sit: false),
-      KindSpec('b', 'bed', sit: true, wide: true),
+      KindSpec('b', 'bed', sit: true, shape: Shape.two),
       KindSpec('k', 'rock', sit: false),
+      KindSpec('f', 'fence', sit: false, shape: Shape.three, also: Shape.ell),
+      KindSpec('l', 'long table', sit: false, shape: Shape.two),
+      KindSpec('d', 'boat', sit: true, shape: Shape.two),
+      KindSpec('s', 'sofa', sit: true, shape: Shape.two),
+      KindSpec('w', 'wardrobe', sit: false, shape: Shape.two),
+      KindSpec('p', 'picnic blanket', sit: true, shape: Shape.two),
+      KindSpec('i', 'log pile', sit: false, shape: Shape.three),
+      KindSpec('r', 'ladder', sit: false, shape: Shape.three),
+      KindSpec('u', 'trough', sit: false, shape: Shape.two),
+      KindSpec('n', 'wagon', sit: true, shape: Shape.two),
+      KindSpec('j', 'raft', sit: true, shape: Shape.two),
+      KindSpec('m', 'footbridge', sit: true, shape: Shape.three),
+      KindSpec('q', 'corner bench', sit: true, shape: Shape.ell),
+      KindSpec('v', 'reeds', sit: false, shape: Shape.ell),
+      KindSpec('e', 'duck', sit: false),
+      KindSpec('x', 'apple tree', sit: false),
+      KindSpec('y', 'crate', sit: false),
     ],
     <String>[
       'Scarecrow',
@@ -250,22 +451,35 @@ const List<SettingDef> settings = <SettingDef>[
     'School',
     <String>['Ground Floor', 'First Floor'],
     <AreaSpec>[
-      AreaSpec('Classroom', 'dcsi'),
-      AreaSpec('Library', 'stcd'),
-      AreaSpec('Gym', 'mn'),
-      AreaSpec('Hall', 'nis'),
-      AreaSpec('Canteen', 'tci'),
-      AreaSpec('Yard', 'nei', indoor: false),
+      AreaSpec('Classroom', 'dciojklb', must: 'djk'),
+      AreaSpec('Library', 'tcdoljg', must: 'o'),
+      AreaSpec('Gym', 'mnbpv', must: 'mv'),
+      AreaSpec('Hall', 'nibarpo'),
+      AreaSpec('Canteen', 'tcilupb', must: 'tlu'),
+      AreaSpec('Yard', 'neihbfwv', indoor: false),
     ],
     <KindSpec>[
       KindSpec('d', 'desk', sit: false),
       KindSpec('c', 'chair', sit: true),
-      KindSpec('s', 'shelf', sit: false),
       KindSpec('m', 'mat', sit: true),
       KindSpec('n', 'bench', sit: true),
       KindSpec('e', 'tree', sit: false),
       KindSpec('t', 'table', sit: false),
       KindSpec('i', 'bin', sit: false),
+      KindSpec('o', 'bookcase', sit: false, shape: Shape.two),
+      KindSpec('l', 'long table', sit: false, shape: Shape.two),
+      KindSpec('h', 'hedge', sit: false, shape: Shape.two, also: Shape.ell),
+      KindSpec('b', 'long bench', sit: true, shape: Shape.three),
+      KindSpec('u', 'counter', sit: false, shape: Shape.two),
+      KindSpec('g', 'long sofa', sit: true, shape: Shape.three),
+      KindSpec('f', 'fence', sit: false, shape: Shape.three, also: Shape.ell),
+      KindSpec('r', 'long rug', sit: true, shape: Shape.three),
+      KindSpec('a', 'clothes rack', sit: false, shape: Shape.two),
+      KindSpec('k', 'blackboard', sit: false, shape: Shape.two),
+      KindSpec('v', 'volleyball net', sit: false, shape: Shape.three),
+      KindSpec('j', 'corner desk', sit: false, shape: Shape.ell),
+      KindSpec('p', 'corner bench', sit: true, shape: Shape.ell),
+      KindSpec('w', 'flower bed', sit: false, shape: Shape.ell),
     ],
     <String>[
       'Blackboard',
@@ -287,21 +501,34 @@ const List<SettingDef> settings = <SettingDef>[
     'Train',
     <String>['Front Cars', 'Rear Cars'],
     <AreaSpec>[
-      AreaSpec('Engine', 'cs'),
-      AreaSpec('First Class', 'ctrl'),
-      AreaSpec('Second Class', 'csl'),
-      AreaSpec('Dining Car', 'ctr'),
-      AreaSpec('Sleeper', 'brl'),
-      AreaSpec('Luggage Car', 'ksl'),
+      AreaSpec('Engine', 'cpnimd', must: 'i'),
+      AreaSpec('First Class', 'ctrlofga', must: 'cfo'),
+      AreaSpec('Second Class', 'clnja', must: 'cnj'),
+      AreaSpec('Dining Car', 'ctrugej', must: 'tg'),
+      AreaSpec('Sleeper', 'brlwa', must: 'b'),
+      AreaSpec('Luggage Car', 'klhdwn', must: 'kl'),
     ],
     <KindSpec>[
       KindSpec('c', 'seat', sit: true),
-      KindSpec('b', 'bed', sit: true, wide: true),
+      KindSpec('b', 'bed', sit: true, shape: Shape.two),
       KindSpec('t', 'table', sit: false),
       KindSpec('k', 'trunk', sit: false),
       KindSpec('r', 'rug', sit: true),
-      KindSpec('s', 'shelf', sit: false),
       KindSpec('l', 'suitcase', sit: false),
+      KindSpec('n', 'long bench', sit: true, shape: Shape.three),
+      KindSpec('o', 'long sofa', sit: true, shape: Shape.three),
+      KindSpec('u', 'counter', sit: false, shape: Shape.two),
+      KindSpec('f', 'sofa', sit: true, shape: Shape.two),
+      KindSpec('g', 'long table', sit: false, shape: Shape.two),
+      KindSpec('e', 'corner counter', sit: false, shape: Shape.ell),
+      KindSpec('w', 'wardrobe', sit: false, shape: Shape.two),
+      KindSpec('a', 'long rug', sit: true, shape: Shape.three),
+      KindSpec('p', 'log pile', sit: false, shape: Shape.three),
+      KindSpec('d', 'ladder', sit: false, shape: Shape.three),
+      KindSpec('h', 'clothes rack', sit: false, shape: Shape.two),
+      KindSpec('j', 'corner bench', sit: true, shape: Shape.ell),
+      KindSpec('i', 'stove', sit: false),
+      KindSpec('m', 'crate', sit: false),
     ],
     <String>[
       'Ticket',
@@ -323,21 +550,32 @@ const List<SettingDef> settings = <SettingDef>[
     'Ship',
     <String>['Upper Deck', 'Lower Deck'],
     <AreaSpec>[
-      AreaSpec('Deck', 'calk', indoor: false),
-      AreaSpec('Bridge', 'ct'),
-      AreaSpec('Cabin', 'brct'),
-      AreaSpec('Galley', 'tlc'),
-      AreaSpec('Hold', 'kl'),
-      AreaSpec('Bow', 'cl', indoor: false),
+      AreaSpec('Deck', 'calknhf', indoor: false),
+      AreaSpec('Bridge', 'ctsgn'),
+      AreaSpec('Cabin', 'brctwsd', must: 'b'),
+      AreaSpec('Galley', 'tlcuegh', must: 'ue'),
+      AreaSpec('Hold', 'klfpo', must: 'kl'),
+      AreaSpec('Bow', 'clnha', indoor: false),
     ],
     <KindSpec>[
       KindSpec('c', 'chair', sit: true),
-      KindSpec('b', 'bed', sit: true, wide: true),
+      KindSpec('b', 'bed', sit: true, shape: Shape.two),
       KindSpec('k', 'crate', sit: false),
       KindSpec('l', 'barrel', sit: false),
-      KindSpec('a', 'lifeboat', sit: true, wide: true),
+      KindSpec('a', 'lifeboat', sit: true, shape: Shape.two),
       KindSpec('t', 'table', sit: false),
       KindSpec('r', 'rug', sit: true),
+      KindSpec('n', 'long bench', sit: true, shape: Shape.three),
+      KindSpec('u', 'counter', sit: false, shape: Shape.two),
+      KindSpec('o', 'canoe', sit: true, shape: Shape.two),
+      KindSpec('g', 'long table', sit: false, shape: Shape.two),
+      KindSpec('e', 'corner counter', sit: false, shape: Shape.ell),
+      KindSpec('w', 'wardrobe', sit: false, shape: Shape.two),
+      KindSpec('d', 'long rug', sit: true, shape: Shape.three),
+      KindSpec('p', 'log pile', sit: false, shape: Shape.three),
+      KindSpec('f', 'ladder', sit: false, shape: Shape.three),
+      KindSpec('s', 'corner desk', sit: false, shape: Shape.ell),
+      KindSpec('h', 'corner bench', sit: true, shape: Shape.ell),
     ],
     <String>[
       'Anchor',
@@ -359,22 +597,39 @@ const List<SettingDef> settings = <SettingDef>[
     'Camp',
     <String>['Lakeside', 'Hillside'],
     <AreaSpec>[
-      AreaSpec('Fire Ring', 'flkc', indoor: false),
-      AreaSpec('Tents', 'nc', indoor: false),
-      AreaSpec('Lake', 'bk', indoor: false),
-      AreaSpec('Woods', 'elk', indoor: false),
-      AreaSpec('Field', 'nct', indoor: false),
-      AreaSpec('Kitchen', 'tc'),
+      AreaSpec('Fire Ring', 'flkcumip', must: 'f', indoor: false),
+      AreaSpec('Tents', 'ncpim', must: 'n', indoor: false),
+      AreaSpec('Lake', 'bkahjswx', indoor: false),
+      AreaSpec('Woods', 'elkmidy', must: 'ey', indoor: false),
+      AreaSpec('Field', 'ctopvd', indoor: false),
+      AreaSpec('Kitchen', 'tcorgq', must: 'rg'),
     ],
     <KindSpec>[
       KindSpec('n', 'tent', sit: true),
       KindSpec('l', 'log', sit: true),
-      KindSpec('b', 'canoe', sit: true, wide: true),
+      KindSpec('b', 'canoe', sit: true, shape: Shape.two),
       KindSpec('e', 'tree', sit: false),
       KindSpec('f', 'campfire', sit: false),
       KindSpec('k', 'rock', sit: false),
       KindSpec('t', 'table', sit: false),
       KindSpec('c', 'chair', sit: true),
+      KindSpec('o', 'long table', sit: false, shape: Shape.two),
+      KindSpec('u', 'long bench', sit: true, shape: Shape.three),
+      KindSpec('a', 'boat', sit: true, shape: Shape.two),
+      KindSpec('r', 'counter', sit: false, shape: Shape.two),
+      KindSpec('d', 'fence', sit: false, shape: Shape.three, also: Shape.ell),
+      KindSpec('g', 'corner counter', sit: false, shape: Shape.ell),
+      KindSpec('p', 'picnic blanket', sit: true, shape: Shape.two),
+      KindSpec('i', 'log pile', sit: false, shape: Shape.three),
+      KindSpec('h', 'raft', sit: true, shape: Shape.two),
+      KindSpec('j', 'footbridge', sit: true, shape: Shape.three),
+      KindSpec('m', 'fallen tree', sit: true, shape: Shape.three),
+      KindSpec('v', 'volleyball net', sit: false, shape: Shape.three),
+      KindSpec('q', 'corner bench', sit: true, shape: Shape.ell),
+      KindSpec('s', 'reeds', sit: false, shape: Shape.ell),
+      KindSpec('w', 'duck', sit: false),
+      KindSpec('x', 'swim ring', sit: true),
+      KindSpec('y', 'pine tree', sit: false),
     ],
     <String>[
       'Marshmallow',
@@ -396,23 +651,43 @@ const List<SettingDef> settings = <SettingDef>[
     'Hotel',
     <String>['Ground Floor', 'First Floor'],
     <AreaSpec>[
-      AreaSpec('Lobby', 'odpc'),
-      AreaSpec('Room 1', 'bcd'),
-      AreaSpec('Room 2', 'bcd'),
-      AreaSpec('Bar', 'cto'),
-      AreaSpec('Pool', 'up', indoor: false),
-      AreaSpec('Kitchen', 'tc'),
-      AreaSpec('Garden', 'epc', indoor: false),
+      AreaSpec('Lobby', 'odpcflja'),
+      AreaSpec('Suite', 'bcdwqa', must: 'b'),
+      AreaSpec('Attic', 'bcdwoa', must: 'b'),
+      AreaSpec('Bar', 'ctokljmr', must: 'kr'),
+      AreaSpec('Pool', 'svuz0', must: 'svu', indoor: false),
+      AreaSpec('Kitchen', 'tcrknx', must: 'kr'),
+      AreaSpec('Garden', 'epchygi1', must: 'e1phy', indoor: false),
     ],
     <KindSpec>[
-      KindSpec('b', 'bed', sit: true, wide: true),
+      KindSpec('b', 'bed', sit: true, shape: Shape.two),
       KindSpec('c', 'chair', sit: true),
-      KindSpec('o', 'sofa', sit: true, wide: true),
+      KindSpec('o', 'sofa', sit: true, shape: Shape.two),
       KindSpec('t', 'table', sit: false),
       KindSpec('p', 'plant', sit: false),
       KindSpec('d', 'desk', sit: false),
-      KindSpec('u', 'sunbed', sit: true),
       KindSpec('e', 'tree', sit: false),
+      KindSpec('k', 'counter', sit: false, shape: Shape.two),
+      KindSpec('r', 'corner counter', sit: false, shape: Shape.ell),
+      KindSpec('f', 'corner sofa', sit: true, shape: Shape.ell),
+      KindSpec('h', 'hedge', sit: false, shape: Shape.two, also: Shape.ell),
+      KindSpec('l', 'long sofa', sit: true, shape: Shape.three),
+      KindSpec('n', 'long table', sit: false, shape: Shape.two),
+      KindSpec('g', 'long bench', sit: true, shape: Shape.three),
+      KindSpec('w', 'wardrobe', sit: false, shape: Shape.two),
+      KindSpec('a', 'long rug', sit: true, shape: Shape.three),
+      KindSpec('i', 'picnic blanket', sit: true, shape: Shape.two),
+      KindSpec('j', 'piano', sit: false, shape: Shape.two),
+      KindSpec('m', 'pool table', sit: false, shape: Shape.two),
+      KindSpec('s', 'air mattress', sit: true, shape: Shape.two),
+      KindSpec('v', 'diving board', sit: true, shape: Shape.two),
+      KindSpec('q', 'corner desk', sit: false, shape: Shape.ell),
+      KindSpec('x', 'corner bench', sit: true, shape: Shape.ell),
+      KindSpec('y', 'flower bed', sit: false, shape: Shape.ell),
+      KindSpec('u', 'swim ring', sit: true),
+      KindSpec('z', 'beach ball', sit: false),
+      KindSpec('0', 'ladder', sit: false, shape: Shape.three),
+      KindSpec('1', 'rose bush', sit: false),
     ],
     <String>[
       'Room Key',
@@ -434,12 +709,12 @@ const List<SettingDef> settings = <SettingDef>[
     'Park',
     <String>['North Park', 'South Park'],
     <AreaSpec>[
-      AreaSpec('Lawn', 'enu', indoor: false),
-      AreaSpec('Playground', 'wn', indoor: false),
-      AreaSpec('Pond', 'b', indoor: false),
-      AreaSpec('Path', 'nu', indoor: false),
-      AreaSpec('Rose Garden', 'ufn', indoor: false),
-      AreaSpec('Cafe', 'tc'),
+      AreaSpec('Lawn', 'enuhlpma', indoor: false),
+      AreaSpec('Playground', 'wnsgla', must: 'wsg', indoor: false),
+      AreaSpec('Pond', 'bdiqvx', indoor: false),
+      AreaSpec('Path', 'nuhlami', indoor: false),
+      AreaSpec('Rose Garden', 'fnhmljy', must: 'y', indoor: false),
+      AreaSpec('Cafe', 'tckroj', must: 'tokr'),
     ],
     <KindSpec>[
       KindSpec('n', 'bench', sit: true),
@@ -447,9 +722,26 @@ const List<SettingDef> settings = <SettingDef>[
       KindSpec('u', 'bush', sit: false),
       KindSpec('f', 'fountain', sit: false),
       KindSpec('w', 'swing', sit: true),
-      KindSpec('b', 'boat', sit: true, wide: true),
+      KindSpec('b', 'boat', sit: true, shape: Shape.two),
       KindSpec('t', 'table', sit: false),
       KindSpec('c', 'chair', sit: true),
+      KindSpec('h', 'hedge', sit: false, shape: Shape.two, also: Shape.ell),
+      KindSpec('l', 'long bench', sit: true, shape: Shape.three),
+      KindSpec('k', 'counter', sit: false, shape: Shape.two),
+      KindSpec('o', 'long table', sit: false, shape: Shape.two),
+      KindSpec('a', 'fence', sit: false, shape: Shape.three, also: Shape.ell),
+      KindSpec('r', 'corner counter', sit: false, shape: Shape.ell),
+      KindSpec('p', 'picnic blanket', sit: true, shape: Shape.two),
+      KindSpec('d', 'raft', sit: true, shape: Shape.two),
+      KindSpec('i', 'footbridge', sit: true, shape: Shape.three),
+      KindSpec('s', 'slide', sit: true, shape: Shape.two),
+      KindSpec('g', 'seesaw', sit: true, shape: Shape.two),
+      KindSpec('j', 'corner bench', sit: true, shape: Shape.ell),
+      KindSpec('m', 'flower bed', sit: false, shape: Shape.ell),
+      KindSpec('q', 'reeds', sit: false, shape: Shape.ell),
+      KindSpec('v', 'duck', sit: false),
+      KindSpec('x', 'rock', sit: false),
+      KindSpec('y', 'rose bush', sit: false),
     ],
     <String>[
       'Picnic',
@@ -471,12 +763,12 @@ const List<SettingDef> settings = <SettingDef>[
     'Museum',
     <String>['Ground Floor', 'First Floor'],
     <AreaSpec>[
-      AreaSpec('Hall', 'nup'),
-      AreaSpec('Gallery', 'nvu'),
-      AreaSpec('Dino Room', 'on'),
-      AreaSpec('Gift Shop', 'sv'),
-      AreaSpec('Cafe', 'ctp'),
-      AreaSpec('Garden', 'nup', indoor: false),
+      AreaSpec('Hall', 'nuplead'),
+      AreaSpec('Gallery', 'nvuldea', must: 'uvd'),
+      AreaSpec('Dino Room', 'ondle', must: 'o'),
+      AreaSpec('Gift Shop', 'svbdl', must: 'sd'),
+      AreaSpec('Cafe', 'ctpkrge', must: 'tgkr'),
+      AreaSpec('Garden', 'nuphwlfi', must: 'iphw', indoor: false),
     ],
     <KindSpec>[
       KindSpec('n', 'bench', sit: true),
@@ -487,6 +779,18 @@ const List<SettingDef> settings = <SettingDef>[
       KindSpec('c', 'chair', sit: true),
       KindSpec('t', 'table', sit: false),
       KindSpec('p', 'plant', sit: false),
+      KindSpec('k', 'counter', sit: false, shape: Shape.two),
+      KindSpec('l', 'long bench', sit: true, shape: Shape.three),
+      KindSpec('h', 'hedge', sit: false, shape: Shape.two, also: Shape.ell),
+      KindSpec('b', 'bookcase', sit: false, shape: Shape.two),
+      KindSpec('g', 'long table', sit: false, shape: Shape.two),
+      KindSpec('f', 'fence', sit: false, shape: Shape.three, also: Shape.ell),
+      KindSpec('r', 'corner counter', sit: false, shape: Shape.ell),
+      KindSpec('a', 'long rug', sit: true, shape: Shape.three),
+      KindSpec('d', 'display case', sit: false, shape: Shape.two),
+      KindSpec('e', 'corner bench', sit: true, shape: Shape.ell),
+      KindSpec('w', 'flower bed', sit: false, shape: Shape.ell),
+      KindSpec('i', 'rose bush', sit: false),
     ],
     <String>[
       'Painting',

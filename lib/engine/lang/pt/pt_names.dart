@@ -1,0 +1,1114 @@
+/// Portuguese: the names (Brazil; Portugal's differences are in
+/// pt_names_pt.dart) and the small grammar every table needs: gender and
+/// number, the articles, and the contractions of a preposition with an
+/// article ("no", "da", "ao", "pelo").
+///
+/// A noun is a pair: the word and "m", "f", "mp" or "fp" (masculine,
+/// feminine, and their plurals). Every area takes "em" with its article
+/// ("na Cozinha", "no Convés", "nas Dunas"), so an area needs no
+/// preposition of its own, only its gender and number.
+// dart format off
+// ignore_for_file: lines_longer_than_80_chars
+library;
+
+import '../base.dart';
+import '../words.dart';
+
+/// A noun: the word, and "m", "f", "mp" or "fp".
+typedef N = (String, String);
+
+/// An adjective of a title: masculine, feminine, their plurals, and
+/// whether it stands before the noun ("A última chave").
+typedef Adj = (String, String, String, String, bool);
+
+bool isFem(N n) => n.$2.startsWith('f');
+bool isPlural(N n) => n.$2.endsWith('p');
+
+/// "o", "a", "os", "as".
+String artigo(N n) =>
+    '${isFem(n) ? 'a' : 'o'}${isPlural(n) ? 's' : ''}';
+
+/// "um", "uma".
+String um(N n) => isFem(n) ? 'uma' : 'um';
+
+/// "nenhum", "nenhuma".
+String nenhum(N n) => isFem(n) ? 'nenhuma' : 'nenhum';
+
+/// A preposition joined to an article: "de" + "a" is "da", "em" + "os" is
+/// "nos", "a" + "a" is "à", "por" + "o" is "pelo"; "com" and "para" stay
+/// apart ("com a"). With no article the preposition stands alone.
+String contrair(String prep, String art) {
+  if (art.isEmpty) return prep;
+  if (prep.isEmpty) return art;
+  switch (prep) {
+    case 'de':
+      return 'd$art';
+    case 'em':
+      return 'n$art';
+    case 'por':
+      return 'pel$art';
+    case 'a':
+      return switch (art) {
+        'a' => 'à',
+        'as' => 'às',
+        _ => 'a$art',
+      };
+  }
+  return '$prep $art';
+}
+
+Adj _o(String m, {bool antes = false}) {
+  final stem = m.substring(0, m.length - 1);
+  return (m, '${stem}a', '${stem}os', '${stem}as', antes);
+}
+
+/// The same for both genders, plural in "s": "alegre", "cintilante".
+Adj _e(String s) => (s, s, '${s}s', '${s}s', false);
+
+/// The same for both genders, with its plural: "especial", "especiais".
+Adj _l(String s, String pl, {bool antes = false}) => (s, s, pl, pl, antes);
+
+/// Never changes: "da meia-noite", "surpresa".
+Adj _inv(String s) => (s, s, s, s, false);
+
+/// "encantador", "encantadora".
+Adj _or(String m) => (m, '${m}a', '${m}es', '${m}as', false);
+
+// ---------------------------------------------------------------------
+// Objects
+// ---------------------------------------------------------------------
+
+const Map<String, N> brObjects = <String, N>{
+  'chair': ('cadeira', 'f'),
+  'bed': ('cama', 'f'),
+  'rug': ('tapete', 'm'),
+  'table': ('mesa', 'f'),
+  'shelf': ('prateleira', 'f'),
+  'plant': ('planta', 'f'),
+  'tree': ('árvore', 'f'),
+  'car': ('carro', 'm'),
+  'long table': ('mesa comprida', 'f'),
+  'counter': ('balcão', 'm'),
+  'corner counter': ('balcão de canto', 'm'),
+  'bookcase': ('estante', 'f'),
+  'hedge': ('cerca viva', 'f'),
+  'corner sofa': ('sofá de canto', 'm'),
+  'sofa': ('sofá', 'm'),
+  'long sofa': ('sofá comprido', 'm'),
+  'long bench': ('banco comprido', 'm'),
+  'fence': ('cerca', 'f'),
+  'wardrobe': ('guarda-roupa', 'm'),
+  'long rug': ('tapete comprido', 'm'),
+  'picnic blanket': ('toalha de piquenique', 'f'),
+  'log pile': ('pilha de lenha', 'f'),
+  'ladder': ('escada', 'f'),
+  'clothes rack': ('arara de roupas', 'f'),
+  'piano': ('piano', 'm'),
+  'bathtub': ('banheira', 'f'),
+  'corner desk': ('escrivaninha de canto', 'f'),
+  'corner bench': ('banco de canto', 'm'),
+  'flower bed': ('canteiro', 'm'),
+  'rose bush': ('roseira', 'f'),
+  'apple tree': ('macieira', 'f'),
+  'crate': ('caixote', 'm'),
+  'bin': ('lixeira', 'f'),
+  'paint pot': ('lata de tinta', 'f'),
+  'towel': ('toalha', 'f'),
+  'boat': ('barco', 'm'),
+  'sunbed': ('espreguiçadeira', 'f'),
+  'umbrella': ('guarda-sol', 'm'),
+  'palm': ('palmeira', 'f'),
+  'rock': ('pedra', 'f'),
+  'canoe': ('canoa', 'f'),
+  'raft': ('balsa', 'f'),
+  'volleyball net': ('rede de vôlei', 'f'),
+  'surfboard': ('prancha de surfe', 'f'),
+  'air mattress': ('colchão de ar', 'm'),
+  'beach ball': ('bola de praia', 'f'),
+  'swim ring': ('boia', 'f'),
+  'big rock': ('rochedo', 'm'),
+  'dune': ('duna', 'f'),
+  'bush': ('arbusto', 'm'),
+  'log': ('tronco', 'm'),
+  'footbridge': ('ponte', 'f'),
+  'fallen tree': ('árvore caída', 'f'),
+  // One clump of reeds is one object: a singular noun.
+  'reeds': ('juncal', 'm'),
+  'pine tree': ('pinheiro', 'm'),
+  'duck': ('pato', 'm'),
+  'campfire': ('fogueira', 'f'),
+  'bench': ('banco', 'm'),
+  'lamp': ('luminária', 'f'),
+  'display case': ('vitrine', 'f'),
+  'bus': ('ônibus', 'm'),
+  'hay bale': ('fardo de feno', 'm'),
+  'tractor': ('trator', 'm'),
+  'cow': ('vaca', 'f'),
+  'pig': ('porco', 'm'),
+  'trough': ('cocho', 'm'),
+  'wagon': ('carroça', 'f'),
+  'desk': ('escrivaninha', 'f'),
+  'mat': ('esteira', 'f'),
+  'blackboard': ('lousa', 'f'),
+  'seat': ('assento', 'm'),
+  'trunk': ('baú', 'm'),
+  'suitcase': ('mala', 'f'),
+  'stove': ('fogão', 'm'),
+  'barrel': ('barril', 'm'),
+  'lifeboat': ('bote salva-vidas', 'm'),
+  'tent': ('barraca', 'f'),
+  'pool table': ('mesa de sinuca', 'f'),
+  'diving board': ('trampolim', 'm'),
+  'fountain': ('chafariz', 'm'),
+  'swing': ('balanço', 'm'),
+  'slide': ('escorregador', 'm'),
+  'seesaw': ('gangorra', 'f'),
+  'statue': ('estátua', 'f'),
+  'vase': ('vaso', 'm'),
+  'skeleton': ('esqueleto', 'm'),
+  'armchair': ('poltrona', 'f'),
+  'fireplace': ('lareira', 'f'),
+  // English shows "Christmas tree" for it (en_gb.dart).
+  'fir tree': ('árvore de Natal', 'f'),
+  'snow pile': ('monte de neve', 'm'),
+  'lantern': ('lampião', 'm'),
+  'sleigh': ('trenó', 'm'),
+  'sledge': ('trenozinho', 'm'),
+  'workbench': ('bancada', 'f'),
+  'stool': ('banquinho', 'm'),
+  'sack': ('saco', 'm'),
+  'postbox': ('caixa de correio', 'f'),
+  'ice hole': ('buraco no gelo', 'm'),
+  'stall': ('banca', 'f'),
+  'screen': ('tela', 'f'),
+  'server': ('servidor', 'm'),
+  'beanbag': ('pufe', 'm'),
+  'printer': ('impressora', 'f'),
+  'bunk': ('beliche', 'm'),
+  'locker': ('armário', 'm'),
+  'trophy': ('troféu', 'm'),
+  'speaker': ('caixa de som', 'f'),
+  'bicycle': ('bicicleta', 'f'),
+  'washer': ('máquina de lavar', 'f'),
+  'kiosk': ('quiosque', 'm'),
+  'cart': ('carrinho', 'm'),
+  'drum kit': ('bateria', 'f'),
+  'hammock': ('rede', 'f'),
+  'cactus': ('cacto', 'm'),
+  'well': ('poço', 'm'),
+  'camel': ('camelo', 'm'),
+  'pillar': ('pilar', 'm'),
+  'rickshaw': ('riquixá', 'm'),
+  'mannequin': ('manequim', 'm'),
+  'phone box': ('cabine telefônica', 'f'),
+};
+
+const Map<String, N> brOpenings = <String, N>{
+  'door': ('porta', 'f'),
+  'window': ('janela', 'f'),
+};
+
+// ---------------------------------------------------------------------
+// Areas: written on a narrow tab, so the short word wins
+// ---------------------------------------------------------------------
+
+const Map<String, N> brAreas = <String, N>{
+  // Home
+  'Kitchen': ('Cozinha', 'f'),
+  'Bedroom': ('Quarto', 'm'),
+  'Bathroom': ('Banheiro', 'm'),
+  'Living Room': ('Sala', 'f'),
+  // "Hall" is the entrance hall of a home and of the Christmas cabin
+  // ("hall de entrada"). A school's hall is where everybody gathers and a
+  // museum's is the large room one comes into: each has its own word
+  // since a name is asked for with its place (2026-12-01).
+  'Hall': ('Hall', 'm'),
+  'school|Hall': ('Salão', 'm'),
+  'museum|Hall': ('Saguão', 'm'),
+  'Garden': ('Jardim', 'm'),
+  'Garage': ('Garagem', 'f'),
+  // Beach
+  'Sand': ('Areia', 'f'),
+  'Sea': ('Mar', 'm'),
+  'Pier': ('Píer', 'm'),
+  'Cafe': ('Café', 'm'),
+  'Dunes': ('Dunas', 'fp'),
+  'Rocks': ('Rochas', 'fp'),
+  // Forest
+  'Clearing': ('Clareira', 'f'),
+  'Pines': ('Pinheiros', 'mp'),
+  'Lake': ('Lago', 'm'),
+  // A hut in the forest and a room on the ship: "cabana" and "cabine".
+  // (Until 2026-12-01 a name came without its place and both were
+  // "Alojamento".) Without a place it is the hut.
+  'Cabin': ('Cabana', 'f'),
+  'ship|Cabin': ('Cabine', 'f'),
+  'Path': ('Caminho', 'm'),
+  'Cave': ('Caverna', 'f'),
+  // City
+  'Street': ('Rua', 'f'),
+  'Shop': ('Loja', 'f'),
+  'Square': ('Praça', 'f'),
+  'Bank': ('Banco', 'm'),
+  'Park': ('Parque', 'm'),
+  // Farm
+  'Barn': ('Celeiro', 'm'),
+  'Field': ('Campo', 'm'),
+  'Yard': ('Pátio', 'm'),
+  'House': ('Casa', 'f'),
+  'Pond': ('Lagoa', 'f'),
+  'Orchard': ('Pomar', 'm'),
+  // School
+  'Classroom': ('Sala de Aula', 'f'),
+  'Library': ('Biblioteca', 'f'),
+  'Gym': ('Ginásio', 'm'),
+  'Canteen': ('Cantina', 'f'),
+  // Train
+  'Engine': ('Locomotiva', 'f'),
+  'First Class': ('Primeira Classe', 'f'),
+  'Second Class': ('Segunda Classe', 'f'),
+  'Dining Car': ('Restaurante', 'm'),
+  'Sleeper': ('Vagão-leito', 'm'),
+  'Luggage Car': ('Bagageiro', 'm'),
+  // Ship
+  'Deck': ('Convés', 'm'),
+  'Bridge': ('Ponte', 'f'),
+  'Galley': ('Cozinha', 'f'),
+  'Hold': ('Porão', 'm'),
+  'Bow': ('Proa', 'f'),
+  // Camp
+  'Fire Ring': ('Roda da Fogueira', 'f'),
+  'Tents': ('Barracas', 'fp'),
+  'Woods': ('Bosque', 'm'),
+  // Hotel
+  'Lobby': ('Saguão', 'm'),
+  'Suite': ('Suíte', 'f'),
+  'Attic': ('Sótão', 'm'),
+  'Bar': ('Bar', 'm'),
+  'Pool': ('Piscina', 'f'),
+  // Park
+  'Lawn': ('Gramado', 'm'),
+  'Playground': ('Parquinho', 'm'),
+  'Rose Garden': ('Roseiral', 'm'),
+  // Museum
+  'Gallery': ('Galeria', 'f'),
+  'Dino Room': ('Sala dos Dinos', 'f'),
+  'Gift Shop': ('Lojinha', 'f'),
+  // Cabin (Christmas)
+  'Parlour': ('Saleta', 'f'),
+  'Pantry': ('Despensa', 'f'),
+  'Porch': ('Varanda', 'f'),
+  'Snowy Yard': ('Quintal Nevado', 'm'),
+  // Workshop
+  'Toy Bench': ('Sala dos Brinquedos', 'f'),
+  'Paint Room': ('Sala de Pintura', 'f'),
+  'Wrapping Room': ('Sala dos Embrulhos', 'f'),
+  'Store Room': ('Depósito', 'm'),
+  'Mail Room': ('Sala das Cartas', 'f'),
+  'Break Room': ('Sala de Descanso', 'f'),
+  'Loading Bay': ('Doca de Carga', 'f'),
+  // Stable
+  'Stalls': ('Baias', 'fp'),
+  'Hay Loft': ('Palheiro', 'm'),
+  'Tack Room': ('Selaria', 'f'),
+  'Sleigh Shed': ('Galpão do Trenó', 'm'),
+  'Paddock': ('Cercado', 'm'),
+  'Frozen Pond': ('Lagoa Congelada', 'f'),
+  'Pine Wood': ('Pinhal', 'm'),
+  // Village
+  'Market': ('Mercado', 'm'),
+  'Bakery': ('Padaria', 'f'),
+  'Post Office': ('Correio', 'm'),
+  'Ice Rink': ('Pista de Gelo', 'f'),
+  'Snowy Lane': ('Ruela Nevada', 'f'),
+  'Inn': ('Pousada', 'f'),
+  // Office
+  'Open Office': ('Escritório Aberto', 'm'),
+  'Meeting Room': ('Sala de Reunião', 'f'),
+  'Server Room': ('Sala dos Servidores', 'f'),
+  'Reception': ('Recepção', 'f'),
+  'Lounge': ('Sala de Estar', 'f'),
+  'Print Room': ('Sala de Impressão', 'f'),
+  // Police station
+  'Front Desk': ('Atendimento', 'm'),
+  'Detectives': ('Investigação', 'f'),
+  'Cells': ('Celas', 'fp'),
+  'Interview Room': ('Sala de Interrogatório', 'f'),
+  'Evidence Room': ('Sala de Provas', 'f'),
+  'Car Park': ('Estacionamento', 'm'),
+  // Arena
+  'Stage': ('Palco', 'm'),
+  'Stands': ('Arquibancada', 'f'),
+  'Backstage': ('Bastidores', 'mp'),
+  'Practice Room': ('Sala de Treino', 'f'),
+  'Snack Bar': ('Lanchonete', 'f'),
+  'Entrance': ('Entrada', 'f'),
+  'Commentary Box': ('Cabine de Narração', 'f'),
+  // Flats
+  'Stairwell': ('Escadas', 'fp'),
+  'Flat 1': ('Apartamento 1', 'm'),
+  'Flat 2': ('Apartamento 2', 'm'),
+  'Laundry': ('Lavanderia', 'f'),
+  'Roof Terrace': ('Cobertura', 'f'),
+  'Courtyard': ('Pátio Interno', 'm'),
+  'Cellar': ('Porão', 'm'),
+  // Paris
+  'Boulevard': ('Bulevar', 'm'),
+  'Bistro': ('Bistrô', 'm'),
+  'Terrace': ('Terraço', 'm'),
+  'Kiosk Corner': ('Esquina do Quiosque', 'f'),
+  'Plaza': ('Praça', 'f'),
+  'Bookshop': ('Livraria', 'f'),
+  // Flower market
+  'Flower Rows': ('Fileiras de Flores', 'fp'),
+  'Greenhouse': ('Estufa', 'f'),
+  'Tulip Beds': ('Canteiros de Tulipas', 'mp'),
+  'Tea Garden': ('Jardim de Chá', 'm'),
+  'Potting Shed': ('Galpão dos Vasos', 'm'),
+  'Canal Side': ('Beira do Canal', 'f'),
+  'Canal': ('Canal', 'm'),
+  // Festival
+  'Main Stage': ('Palco Principal', 'm'),
+  'Crowd Field': ('Plateia', 'f'),
+  'Food Court': ('Praça de Alimentação', 'f'),
+  'Campsite': ('Acampamento', 'm'),
+  'Chill-Out Tent': ('Tenda de Descanso', 'f'),
+  'Ticket Gate': ('Bilheteria', 'f'),
+  // Desert
+  'Spring': ('Nascente', 'f'),
+  'Palm Grove': ('Palmeiral', 'm'),
+  'Caravan Camp': ('Caravana', 'f'),
+  'High Dunes': ('Dunas Altas', 'fp'),
+  'Well Yard': ('Pátio do Poço', 'm'),
+  'Ruins': ('Ruínas', 'fp'),
+  'Trading Tent': ('Tenda do Mercador', 'f'),
+  // Jungle
+  'River': ('Rio', 'm'),
+  'Riverbank': ('Margem do Rio', 'f'),
+  'Temple': ('Templo', 'm'),
+  'Tree House': ('Casa na Árvore', 'f'),
+  'Base Camp': ('Acampamento-Base', 'm'),
+  'Waterfall': ('Cachoeira', 'f'),
+  'Thicket': ('Matagal', 'm'),
+  // Cairo
+  'Spice Lane': ('Beco das Especiarias', 'm'),
+  'Carpet Shop': ('Loja de Tapetes', 'f'),
+  'Tea House': ('Casa de Chá', 'f'),
+  'Lamp Shop': ('Loja de Luminárias', 'f'),
+  'Old Gate': ('Portão Antigo', 'm'),
+  // India
+  'Main Road': ('Avenida Principal', 'f'),
+  'Tea Stall': ('Banca de Chá', 'f'),
+  'Temple Steps': ('Escadaria do Templo', 'f'),
+  'Sweet Shop': ('Doceria', 'f'),
+  'Tailor': ('Alfaiate', 'm'),
+  'Ghat': ('Ghat', 'm'),
+  // London
+  'High Street': ('Rua Principal', 'f'),
+  'Bus Stop': ('Ponto de Ônibus', 'm'),
+  'Pub': ('Pub', 'm'),
+  'Tea Room': ('Salão de Chá', 'm'),
+  'Green': ('Gramado', 'm'),
+  'Tube Station': ('Metrô', 'm'),
+  // Winter town
+  'Christmas Market': ('Feira de Natal', 'f'),
+  'Town Hall': ('Prefeitura', 'f'),
+  'Clock Square': ('Praça do Relógio', 'f'),
+  'Toy Shop': ('Loja de Brinquedos', 'f'),
+  'Chocolate Shop': ('Chocolateria', 'f'),
+  'Snowy Park': ('Parque Nevado', 'm'),
+  'Chapel': ('Capela', 'f'),
+  // Winter city
+  'Skating Rink': ('Pista de Patinação', 'f'),
+  'Tram Stop': ('Ponto do Bonde', 'm'),
+  'Department Store': ('Loja de Departamentos', 'f'),
+  'Avenue': ('Avenida', 'f'),
+  'Coffee House': ('Cafeteria', 'f'),
+  'Rooftop Garden': ('Jardim da Cobertura', 'm'),
+  'Station Hall': ('Saguão da Estação', 'm'),
+  // Ski slope
+  'Slope': ('Pista', 'f'),
+  'Ski Lift': ('Teleférico', 'm'),
+  'Chalet': ('Chalé', 'm'),
+  'Rental Hut': ('Cabana de Aluguel', 'f'),
+  'Sun Terrace': ('Solário', 'm'),
+  'Fir Forest': ('Floresta de Pinheiros', 'f'),
+  'Summit': ('Topo', 'm'),
+  // Frozen lake
+  'Open Ice': ('Gelo', 'm'),
+  'Fishing Hut': ('Cabana de Pesca', 'f'),
+  'Jetty': ('Cais', 'm'),
+  'Shore': ('Margem', 'f'),
+  'Boat House': ('Casa dos Barcos', 'f'),
+  'Island': ('Ilha', 'f'),
+  'Warming Hut': ('Abrigo Aquecido', 'm'),
+  // The lessons and the glossary's pictures
+  'Study': ('Escritório', 'm'),
+  'Road': ('Estrada', 'f'),
+  'Station': ('Estação', 'f'),
+  'Restaurant': ('Restaurante', 'm'),
+  'Shed': ('Galpão', 'm'),
+};
+
+// ---------------------------------------------------------------------
+// Places and grids
+// ---------------------------------------------------------------------
+
+const Map<String, N> brPlaces = <String, N>{
+  'home': ('Casa', 'f'),
+  'beach': ('Praia', 'f'),
+  'forest': ('Floresta', 'f'),
+  'city': ('Cidade', 'f'),
+  'farm': ('Fazenda', 'f'),
+  'school': ('Escola', 'f'),
+  'train': ('Trem', 'm'),
+  'ship': ('Navio', 'm'),
+  'camp': ('Acampamento', 'm'),
+  'hotel': ('Hotel', 'm'),
+  'park': ('Parque', 'm'),
+  'museum': ('Museu', 'm'),
+  'cabin': ('Cabana', 'f'),
+  'workshop': ('Oficina', 'f'),
+  'stable': ('Estábulo', 'm'),
+  'village': ('Vila', 'f'),
+  'office': ('Escritório', 'm'),
+  'police': ('Delegacia', 'f'),
+  'arena': ('Arena de E-sports', 'f'),
+  'flats': ('Prédio', 'm'),
+  'paris': ('Paris', 'f'),
+  'flowers': ('Mercado de Flores', 'm'),
+  'festival': ('Festival de Música', 'm'),
+  'desert': ('Oásis', 'm'),
+  'jungle': ('Selva', 'f'),
+  'cairo': ('Bazar do Cairo', 'm'),
+  'india': ('Rua da Índia', 'f'),
+  'london': ('Londres', 'f'),
+  'wintertown': ('Vila de Inverno', 'f'),
+  'wintercity': ('Cidade de Inverno', 'f'),
+  'ski': ('Pista de Esqui', 'f'),
+  'frozenlake': ('Lago Congelado', 'm'),
+};
+
+/// The British "Ground Floor" is the Brazilian "Térreo"; the British
+/// "First Floor" is the one above it.
+const Map<String, N> brGrids = <String, N>{
+  'Downstairs': ('Andar de Baixo', 'm'),
+  'Upstairs': ('Andar de Cima', 'm'),
+  'North Beach': ('Praia Norte', 'f'),
+  'South Beach': ('Praia Sul', 'f'),
+  'East Woods': ('Bosque Leste', 'm'),
+  'West Woods': ('Bosque Oeste', 'm'),
+  'Old Town': ('Cidade Velha', 'f'),
+  'New Town': ('Cidade Nova', 'f'),
+  'Farmyard': ('Terreiro', 'm'),
+  'Fields': ('Campos', 'mp'),
+  'Ground Floor': ('Térreo', 'm'),
+  'First Floor': ('Primeiro Andar', 'm'),
+  'Front Cars': ('Vagões da Frente', 'mp'),
+  'Rear Cars': ('Vagões de Trás', 'mp'),
+  'Upper Deck': ('Convés Superior', 'm'),
+  'Lower Deck': ('Convés Inferior', 'm'),
+  'Lakeside': ('Beira do Lago', 'f'),
+  'Hillside': ('Encosta', 'f'),
+  'North Park': ('Parque Norte', 'm'),
+  'South Park': ('Parque Sul', 'm'),
+  'Toy Floor': ('Andar dos Brinquedos', 'm'),
+  'Packing Floor': ('Andar dos Pacotes', 'm'),
+  'Stalls': ('Baias', 'fp'),
+  'Paddock': ('Cercado', 'm'),
+  'Upper Village': ('Vila Alta', 'f'),
+  'Lower Village': ('Vila Baixa', 'f'),
+  'Arena Floor': ('Piso da Arena', 'm'),
+  'Upper Level': ('Nível Superior', 'm'),
+  'Lower Floors': ('Andares de Baixo', 'mp'),
+  'Upper Floors': ('Andares de Cima', 'mp'),
+  'Left Bank': ('Margem Esquerda', 'f'),
+  'Right Bank': ('Margem Direita', 'f'),
+  'Old Market': ('Mercado Velho', 'm'),
+  'New Market': ('Mercado Novo', 'm'),
+  'Main Field': ('Campo Principal', 'm'),
+  'Far Field': ('Campo dos Fundos', 'm'),
+  'East Oasis': ('Oásis Leste', 'm'),
+  'West Oasis': ('Oásis Oeste', 'm'),
+  'North Bank': ('Margem Norte', 'f'),
+  'South Bank': ('Margem Sul', 'f'),
+  'Old Bazaar': ('Bazar Velho', 'm'),
+  'New Bazaar': ('Bazar Novo', 'm'),
+  'North Side': ('Lado Norte', 'm'),
+  'South Side': ('Lado Sul', 'm'),
+  'Uptown': ('Cidade Alta', 'f'),
+  'Downtown': ('Cidade Baixa', 'f'),
+  'Upper Slope': ('Pista de Cima', 'f'),
+  'Lower Slope': ('Pista de Baixo', 'f'),
+  'North Shore': ('Margem Norte', 'f'),
+  'South Shore': ('Margem Sul', 'f'),
+  'Cabin': ('Cabana', 'f'),
+  'Yard': ('Quintal', 'm'),
+};
+
+// ---------------------------------------------------------------------
+// Looks, finds, lost things
+// ---------------------------------------------------------------------
+
+const Map<String, N> brTraits = <String, N>{
+  'hat': ('chapéu', 'm'),
+  'glasses': ('óculos', 'mp'),
+  'scarf': ('cachecol', 'm'),
+};
+
+const Map<String, N> brFinds = <String, N>{
+  'victim': ('vítima', 'f'),
+  'wallet': ('carteira', 'f'),
+  'gun': ('arma', 'f'),
+  'necklace': ('colar', 'm'),
+  'mouse': ('ratinho', 'm'),
+  'kitten': ('gatinho', 'm'),
+  'fish': ('peixe', 'm'),
+  'wool': ('novelo de lã', 'm'),
+};
+
+const Map<String, N> brLost = <String, N>{
+  'present': ('presente', 'm'),
+  'star': ('estrela', 'f'),
+  'bell': ('guizo', 'm'),
+  'mitten': ('luva', 'f'),
+  'candy_cane': ('bengala doce', 'f'),
+  'snow_globe': ('globo de neve', 'm'),
+  'stocking': ('meia de Natal', 'f'),
+  'wreath': ('guirlanda', 'f'),
+  'toy_train': ('trem de brinquedo', 'm'),
+  'toy_drum': ('tambor de brinquedo', 'm'),
+};
+
+// ---------------------------------------------------------------------
+// Titles: "A poltrona curiosa"
+// ---------------------------------------------------------------------
+
+const Map<String, N> brTitleNouns = <String, N>{
+  // Home
+  'Teacup': ('xícara', 'f'),
+  'Key': ('chave', 'f'),
+  'Slipper': ('pantufa', 'f'),
+  'Doorbell': ('campainha', 'f'),
+  'Curtain': ('cortina', 'f'),
+  'Saucepan': ('panela', 'f'),
+  'Cushion': ('almofada', 'f'),
+  'Doormat': ('capacho', 'm'),
+  'Armchair': ('poltrona', 'f'),
+  'Teapot': ('bule', 'm'),
+  'Photograph': ('fotografia', 'f'),
+  'Blanket': ('cobertor', 'm'),
+  // Beach
+  'Sandcastle': ('castelo de areia', 'm'),
+  'Seashell': ('concha', 'f'),
+  'Sunhat': ('chapéu de praia', 'm'),
+  'Lighthouse': ('farol', 'm'),
+  'Tide': ('maré', 'f'),
+  'Deckchair': ('cadeira de praia', 'f'),
+  'Lifebelt': ('colete salva-vidas', 'm'),
+  'Flip-Flop': ('chinelo', 'm'),
+  'Bucket': ('balde', 'm'),
+  'Crab': ('caranguejo', 'm'),
+  'Postcard': ('cartão-postal', 'm'),
+  'Parasol': ('guarda-sol', 'm'),
+  // Forest
+  'Acorn': ('bolota', 'f'),
+  'Mushroom': ('cogumelo', 'm'),
+  'Owl': ('coruja', 'f'),
+  'Trail': ('trilha', 'f'),
+  'Fern': ('samambaia', 'f'),
+  'Pinecone': ('pinha', 'f'),
+  'Moss': ('musgo', 'm'),
+  'Birdhouse': ('casinha de pássaros', 'f'),
+  'Hollow': ('tronco oco', 'm'),
+  'Footprint': ('pegada', 'f'),
+  'Axe': ('machado', 'm'),
+  'Birdsong': ('canto dos pássaros', 'm'),
+  // City
+  'Taxi': ('táxi', 'm'),
+  'Newspaper': ('jornal', 'm'),
+  'Tram': ('bonde', 'm'),
+  'Alley': ('beco', 'm'),
+  'Rooftop': ('telhado', 'm'),
+  'Briefcase': ('maleta', 'f'),
+  'Pigeon': ('pombo', 'm'),
+  'Signpost': ('placa', 'f'),
+  'Receipt': ('recibo', 'm'),
+  'Umbrella': ('guarda-chuva', 'm'),
+  'Pavement': ('calçada', 'f'),
+  'Clocktower': ('torre do relógio', 'f'),
+  // Farm
+  'Scarecrow': ('espantalho', 'm'),
+  'Pitchfork': ('forcado', 'm'),
+  'Rooster': ('galo', 'm'),
+  'Haystack': ('monte de feno', 'm'),
+  'Milk Pail': ('balde de leite', 'm'),
+  'Horseshoe': ('ferradura', 'f'),
+  'Wheelbarrow': ('carrinho de mão', 'm'),
+  'Fence': ('cerca', 'f'),
+  'Egg Basket': ('cesta de ovos', 'f'),
+  'Weathervane': ('cata-vento', 'm'),
+  'Gate': ('portão', 'm'),
+  'Harvest': ('colheita', 'f'),
+  // School
+  'Blackboard': ('lousa', 'f'),
+  'Satchel': ('pasta', 'f'),
+  'Ruler': ('régua', 'f'),
+  'Homework': ('dever de casa', 'm'),
+  'Bell': ('sino', 'm'),
+  'Notebook': ('caderno', 'm'),
+  'Chalk': ('giz', 'm'),
+  'Report Card': ('boletim', 'm'),
+  'Lunchbox': ('lancheira', 'f'),
+  'Pencil': ('lápis', 'm'),
+  'Register': ('lista de chamada', 'f'),
+  'Eraser': ('borracha', 'f'),
+  // Train
+  'Ticket': ('passagem', 'f'),
+  'Luggage': ('bagagem', 'f'),
+  'Whistle': ('apito', 'm'),
+  'Timetable': ('horário', 'm'),
+  'Platform': ('plataforma', 'f'),
+  'Lantern': ('lampião', 'm'),
+  'Carriage': ('vagão', 'm'),
+  'Compartment': ('compartimento', 'm'),
+  'Signal': ('sinal', 'm'),
+  'Tunnel': ('túnel', 'm'),
+  'Berth': ('leito', 'm'),
+  'Luggage Rack': ('bagageiro', 'm'),
+  // Ship
+  'Anchor': ('âncora', 'f'),
+  'Porthole': ('escotilha', 'f'),
+  'Compass': ('bússola', 'f'),
+  'Logbook': ('diário de bordo', 'm'),
+  'Lifebuoy': ('boia', 'f'),
+  'Rope': ('corda', 'f'),
+  'Gangway': ('passarela', 'f'),
+  'Chart': ('carta náutica', 'f'),
+  'Hammock': ('rede', 'f'),
+  'Spyglass': ('luneta', 'f'),
+  'Sail': ('vela', 'f'),
+  'Cargo': ('carga', 'f'),
+  // Camp
+  'Marshmallow': ('marshmallow', 'm'),
+  'Sleeping Bag': ('saco de dormir', 'm'),
+  'Torch': ('lanterna', 'f'),
+  'Rucksack': ('mochila', 'f'),
+  'Tent Peg': ('estaca', 'f'),
+  'Kettle': ('chaleira', 'f'),
+  'Flask': ('garrafa térmica', 'f'),
+  'Songbook': ('livro de canções', 'm'),
+  'Paddle': ('remo', 'm'),
+  'Guy Rope': ('corda da barraca', 'f'),
+  'Firewood': ('lenha', 'f'),
+  'Billycan': ('caçarola', 'f'),
+  // Hotel
+  'Room Key': ('chave do quarto', 'f'),
+  'Luggage Cart': ('carrinho de malas', 'm'),
+  'Suite': ('suíte', 'f'),
+  'Guestbook': ('livro de visitas', 'm'),
+  'Trolley': ('carrinho de serviço', 'm'),
+  'Towel': ('toalha', 'f'),
+  'Minibar': ('frigobar', 'm'),
+  'Revolving Door': ('porta giratória', 'f'),
+  'Elevator': ('elevador', 'm'),
+  'Wake-Up Call': ('despertador', 'm'),
+  'Pillow': ('travesseiro', 'm'),
+  'Reservation': ('reserva', 'f'),
+  // Park
+  'Picnic': ('piquenique', 'm'),
+  'Kite': ('pipa', 'f'),
+  'Duck': ('pato', 'm'),
+  'Bandstand': ('coreto', 'm'),
+  'Ice Cream': ('sorvete', 'm'),
+  'Squirrel': ('esquilo', 'm'),
+  'Frisbee': ('frisbee', 'm'),
+  'Watering Can': ('regador', 'm'),
+  'Birdbath': ('bebedouro de pássaros', 'm'),
+  'Sundial': ('relógio de sol', 'm'),
+  'Carousel': ('carrossel', 'm'),
+  'Balloon': ('balão', 'm'),
+  // Museum
+  'Painting': ('pintura', 'f'),
+  'Fossil': ('fóssil', 'm'),
+  'Mummy': ('múmia', 'f'),
+  'Catalogue': ('catálogo', 'm'),
+  'Exhibit': ('exposição', 'f'),
+  'Audio Guide': ('audioguia', 'm'),
+  'Portrait': ('retrato', 'm'),
+  'Relic': ('relíquia', 'f'),
+  'Display Case': ('vitrine', 'f'),
+  'Ticket Stub': ('canhoto', 'm'),
+  'Mask': ('máscara', 'f'),
+  'Sculpture': ('escultura', 'f'),
+  // IT office
+  'Password': ('senha', 'f'),
+  'Laptop': ('notebook', 'm'),
+  'Stapler': ('grampeador', 'm'),
+  'Coffee Mug': ('caneca de café', 'f'),
+  'Deadline': ('prazo', 'm'),
+  'Spreadsheet': ('planilha', 'f'),
+  'Keycard': ('cartão de acesso', 'm'),
+  'Sticky Note': ('nota adesiva', 'f'),
+  'Printout': ('impressão', 'f'),
+  'Headset': ('fone de ouvido', 'm'),
+  'Backup': ('backup', 'm'),
+  'Memo': ('memorando', 'm'),
+  // Police station
+  'Badge': ('distintivo', 'm'),
+  'Fingerprint': ('impressão digital', 'f'),
+  'Handcuffs': ('algemas', 'fp'),
+  'Alibi': ('álibi', 'm'),
+  'Case File': ('dossiê', 'm'),
+  'Siren': ('sirene', 'f'),
+  'Mugshot': ('foto do suspeito', 'f'),
+  'Witness': ('testemunha', 'f'),
+  'Statement': ('depoimento', 'm'),
+  'Patrol': ('patrulha', 'f'),
+  'Evidence Bag': ('saco de provas', 'm'),
+  'Magnifier': ('lupa', 'f'),
+  // E-sports arena
+  'Joystick': ('joystick', 'm'),
+  'High Score': ('recorde', 'm'),
+  'Controller': ('controle', 'm'),
+  'Final Round': ('rodada final', 'f'),
+  'Team Jersey': ('camisa do time', 'f'),
+  'Scoreboard': ('placar', 'm'),
+  'Power-Up': ('power-up', 'm'),
+  'Replay': ('replay', 'm'),
+  'Keyboard': ('teclado', 'm'),
+  'Champion': ('campeão', 'm'),
+  'Wildcard': ('curinga', 'm'),
+  'Medal': ('medalha', 'f'),
+  // Apartment building
+  'Letterbox': ('caixa de correio', 'f'),
+  'Staircase': ('escadaria', 'f'),
+  'Landlord': ('proprietário', 'm'),
+  'Balcony': ('varanda', 'f'),
+  'Lift': ('elevador de serviço', 'm'),
+  'Doorstep': ('soleira', 'f'),
+  'Neighbour': ('vizinho', 'm'),
+  'Parcel': ('encomenda', 'f'),
+  'Buzzer': ('interfone', 'm'),
+  'Washing Line': ('varal', 'm'),
+  'Skylight': ('claraboia', 'f'),
+  'Tenant': ('inquilino', 'm'),
+  // Paris
+  'Croissant': ('croissant', 'm'),
+  'Baguette': ('baguete', 'f'),
+  'Beret': ('boina', 'f'),
+  'Accordion': ('acordeão', 'm'),
+  'Macaron': ('macaron', 'm'),
+  'Poodle': ('poodle', 'm'),
+  'Eclair': ('bomba de chocolate', 'f'),
+  'Metro Ticket': ('bilhete de metrô', 'm'),
+  'Easel': ('cavalete', 'm'),
+  'Crepe': ('crepe', 'm'),
+  'Waiter': ('garçom', 'm'),
+  'Menu': ('cardápio', 'm'),
+  // Flower market
+  'Tulip': ('tulipa', 'f'),
+  'Bouquet': ('buquê', 'm'),
+  'Rose': ('rosa', 'f'),
+  'Daisy': ('margarida', 'f'),
+  'Sunflower': ('girassol', 'm'),
+  'Seed Packet': ('pacote de sementes', 'm'),
+  'Wreath': ('guirlanda', 'f'),
+  'Flowerpot': ('vaso', 'm'),
+  'Orchid': ('orquídea', 'f'),
+  'Petal': ('pétala', 'f'),
+  'Ribbon': ('fita', 'f'),
+  'Bumblebee': ('zangão', 'm'),
+  // Music festival
+  'Guitar': ('guitarra', 'f'),
+  'Wristband': ('pulseira', 'f'),
+  'Encore': ('bis', 'm'),
+  'Microphone': ('microfone', 'm'),
+  'Drumstick': ('baqueta', 'f'),
+  'Setlist': ('repertório', 'm'),
+  'Poster': ('cartaz', 'm'),
+  'Glow Stick': ('bastão luminoso', 'm'),
+  'Tambourine': ('pandeiro', 'm'),
+  'Headliner': ('atração principal', 'f'),
+  'Amplifier': ('amplificador', 'm'),
+  'Banjo': ('banjo', 'm'),
+  // Desert oasis
+  'Mirage': ('miragem', 'f'),
+  'Caravan': ('caravana', 'f'),
+  'Waterskin': ('cantil', 'm'),
+  'Sandstorm': ('tempestade de areia', 'f'),
+  'Scorpion': ('escorpião', 'm'),
+  'Date Palm': ('tamareira', 'f'),
+  'Turban': ('turbante', 'm'),
+  'Oasis': ('oásis', 'm'),
+  'Camel Bell': ('chocalho do camelo', 'm'),
+  'Dune': ('duna', 'f'),
+  'Lizard': ('lagarto', 'm'),
+  'Star Map': ('mapa das estrelas', 'm'),
+  // Jungle
+  'Parrot': ('papagaio', 'm'),
+  'Vine': ('cipó', 'm'),
+  'Toucan': ('tucano', 'm'),
+  'Idol': ('ídolo', 'm'),
+  'Monkey': ('macaco', 'm'),
+  'Banana': ('banana', 'f'),
+  'Tree Frog': ('rã', 'f'),
+  'Butterfly': ('borboleta', 'f'),
+  'Coconut': ('coco', 'm'),
+  'Explorer': ('explorador', 'm'),
+  'Treasure Map': ('mapa do tesouro', 'm'),
+  'Jaguar': ('onça', 'f'),
+  // Cairo bazaar
+  'Spice Jar': ('pote de temperos', 'm'),
+  'Carpet': ('tapete', 'm'),
+  'Scarab': ('escaravelho', 'm'),
+  'Papyrus': ('papiro', 'm'),
+  'Pyramid': ('pirâmide', 'f'),
+  'Tea Glass': ('copo de chá', 'm'),
+  'Brass Lamp': ('lamparina', 'f'),
+  'Felucca': ('faluca', 'f'),
+  'Sphinx': ('esfinge', 'f'),
+  'Mint Tea': ('chá de hortelã', 'm'),
+  'Perfume Bottle': ('frasco de perfume', 'm'),
+  'Backgammon': ('gamão', 'm'),
+  // Indian street
+  'Bangle': ('bracelete', 'm'),
+  'Marigold': ('calêndula', 'f'),
+  'Sari': ('sári', 'm'),
+  'Chai': ('chai', 'm'),
+  'Sitar': ('sitar', 'm'),
+  'Mango': ('manga', 'f'),
+  'Samosa': ('samosa', 'f'),
+  'Elephant': ('elefante', 'm'),
+  'Peacock': ('pavão', 'm'),
+  'Tiffin': ('marmita', 'f'),
+  'Garland': ('colar de flores', 'm'),
+  'Spice Box': ('caixa de temperos', 'f'),
+  // London
+  'Bowler Hat': ('chapéu-coco', 'm'),
+  'Double-Decker': ('ônibus de dois andares', 'm'),
+  'Crumpet': ('pãozinho', 'm'),
+  'Raincoat': ('capa de chuva', 'f'),
+  'Pocket Watch': ('relógio de bolso', 'm'),
+  'Guardsman': ('guarda real', 'm'),
+  'Telephone': ('telefone', 'm'),
+  'Scone': ('bolinho', 'm'),
+  'Monocle': ('monóculo', 'm'),
+  'Cab': ('táxi londrino', 'm'),
+  'Walking Stick': ('bengala', 'f'),
+  'Marmalade': ('geleia de laranja', 'f'),
+  // Christmas: what is lost ("Wreath" is above, with the flowers)
+  'Present': ('presente', 'm'),
+  'Star': ('estrela', 'f'),
+  'Sleigh Bell': ('guizo', 'm'),
+  'Mitten': ('luva', 'f'),
+  'Candy Cane': ('bengala doce', 'f'),
+  'Snow Globe': ('globo de neve', 'm'),
+  'Stocking': ('meia de Natal', 'f'),
+  'Toy Train': ('trem de brinquedo', 'm'),
+  'Toy Drum': ('tambor de brinquedo', 'm'),
+};
+
+// Built by functions, so not const; unmodifiable so that nothing can
+// change a title at run time (audit, 2026-12-01).
+final Map<String, Adj> brTitleAdjectives = Map<String, Adj>.unmodifiable(<String, Adj>{
+  // Everyday
+  'Missing': _o('sumido'),
+  'Quiet': _o('tranquilo'),
+  'Broken': _o('quebrado'),
+  'Last': _o('último', antes: true),
+  'Lost': _o('perdido'),
+  'Hidden': _o('escondido'),
+  'Second': _o('segundo', antes: true),
+  'Borrowed': _o('emprestado'),
+  'Wrong': _o('errado'),
+  'Spare': ('extra', 'extra', 'extras', 'extras', false),
+  'Forgotten': _o('esquecido'),
+  'Stolen': _o('roubado'),
+  'Secret': _o('secreto'),
+  'Old': _o('antigo'),
+  'Silent': _o('silencioso'),
+  'Odd': _o('estranho'),
+  'Crooked': _o('torto'),
+  'Curious': _o('curioso'),
+  'Unlucky': _o('azarado'),
+  'Vanishing': _o('desaparecido'),
+  'Midnight': _inv('da meia-noite'),
+  'Final': _l('final', 'finais'),
+  'Third': _o('terceiro', antes: true),
+  'Mysterious': _o('misterioso'),
+  // Christmas
+  'Wandering': _e('errante'),
+  'Runaway': _o('fugitivo'),
+  'Little': _o('pequeno', antes: true),
+  'Golden': _o('dourado'),
+  'Icy': _o('gelado'),
+  'Snowy': _o('nevado'),
+  'Silver': _o('prateado'),
+  'Tiny': _o('minúsculo'),
+  'Sleepy': _o('sonolento'),
+  'Shy': _o('tímido'),
+  'Merry': _e('alegre'),
+  'Wintry': _l('invernal', 'invernais'),
+  'Sparkling': _e('cintilante'),
+  'Stray': _o('extraviado'),
+  'Starlit': _o('estrelado'),
+  'Twinkling': _e('reluzente'),
+  'Jolly': _o('risonho'),
+  'Shiny': _e('brilhante'),
+  'Glittering': _e('faiscante'),
+  'Cosy': _e('aconchegante'),
+  'Magic': _o('mágico'),
+  'Festive': _o('festivo'),
+  'Precious': _o('precioso'),
+  'Favourite': _o('favorito'),
+  'Wonderful': _o('maravilhoso'),
+  'Surprise': _inv('surpresa'),
+  'Lucky': _o('sortudo'),
+  'Brave': _o('corajoso'),
+  'Gentle': _o('meigo'),
+  'Bright': _o('luminoso'),
+  'Shimmering': _e('radiante'),
+  'Dusty': _o('empoeirado'),
+  'Smallest': _l('menor', 'menores', antes: true),
+  'Special': _l('especial', 'especiais'),
+  'Cheerful': _e('contente'),
+  'Moonlit': _o('enluarado'),
+  'Travelling': _e('viajante'),
+  'Frozen': _o('congelado'),
+  'Painted': _o('pintado'),
+  'Enchanted': _o('encantado'),
+  'Dazzling': _e('deslumbrante'),
+  'Treasured': _o('estimado'),
+  'Homemade': _o('caseiro'),
+  'Splendid': _o('esplêndido'),
+  'Charming': _or('encantador'),
+  'Beloved': _o('querido'),
+  'Peculiar': _l('peculiar', 'peculiares'),
+});
+
+/// The adjectives Portugal says differently (here because the builders
+/// are private to this file).
+// Built by functions, so not const; unmodifiable so that nothing can
+// change a title at run time (audit, 2026-12-01).
+final Map<String, Adj> ptTitleAdjectives = Map<String, Adj>.unmodifiable(<String, Adj>{
+  'Missing': _inv('em falta'),
+  'Broken': _o('partido'),
+  'Cosy': _or('acolhedor'),
+  'Dusty': _o('poeirento'),
+  'Smallest': (
+    'mais pequeno',
+    'mais pequena',
+    'mais pequenos',
+    'mais pequenas',
+    false,
+  ),
+});
+
+Map<String, N>? _brTable(NameKind kind) => switch (kind) {
+  NameKind.object => brObjects,
+  NameKind.area => brAreas,
+  NameKind.place => brPlaces,
+  NameKind.grid => brGrids,
+  NameKind.trait => brTraits,
+  NameKind.find => brFinds,
+  NameKind.lost => brLost,
+  NameKind.opening => brOpenings,
+  NameKind.titleNoun => brTitleNouns,
+  NameKind.titleAdjective => null,
+};
+
+/// The names, as Brazil says them. Portugal overrides [noun] and
+/// [adjective] with its own tables first (pt_pt.dart).
+mixin PtNames on WordingBase {
+  /// The entry of [key], or null when there is none. With [place] (a
+  /// setting's id, given for an area), the entry "place|key" when the
+  /// table has one: a "Cabin" is a "cabana" in the forest and a "cabine"
+  /// on the ship.
+  N? noun(NameKind kind, String key, [String? place]) =>
+      placed(_brTable(kind) ?? const <String, N>{}, key, place);
+
+  /// The title adjective [key], or null.
+  Adj? adjective(String key) => brTitleAdjectives[key];
+
+  /// "em um" and "em uma" in Brazil, "num" and "numa" in Portugal.
+  String emUm(N n) => 'em ${um(n)}';
+
+  @override
+  bool knows(NameKind kind, String key) => kind == NameKind.titleAdjective
+      ? adjective(key) != null
+      : noun(kind, key) != null;
+
+  @override
+  String name(NameKind kind, String key, {String? place}) =>
+      kind == NameKind.titleAdjective
+      ? (adjective(key)?.$1 ?? key)
+      : (noun(kind, key, place)?.$1 ?? key);
+
+  @override
+  Map<String, String> forms(NameKind kind, String key, {String? place}) {
+    if (kind == NameKind.titleAdjective) {
+      final a = adjective(key);
+      if (a == null) return <String, String>{'nome': key};
+      return <String, String>{
+        'masculino': a.$1,
+        'feminino': a.$2,
+        'masculino plural': a.$3,
+        'feminino plural': a.$4,
+        'lugar': a.$5 ? 'antes do nome' : 'depois do nome',
+      };
+    }
+    final n = noun(kind, key, place);
+    if (n == null) return <String, String>{'nome': key};
+    final word = n.$1;
+    return switch (kind) {
+      NameKind.object => <String, String>{
+        'um': '${um(n)} $word',
+        'nenhum': '${nenhum(n)} $word',
+        'em': '${emUm(n)} $word',
+        'o': '${artigo(n)} $word',
+      },
+      NameKind.opening => <String, String>{
+        'um': '${um(n)} $word',
+        'nenhum': '${nenhum(n)} $word',
+      },
+      NameKind.area => <String, String>{
+        'em': '${contrair('em', artigo(n))} $word',
+      },
+      NameKind.grid => <String, String>{'nome': word},
+      NameKind.trait => <String, String>{
+        'com': 'com $word',
+        'sem': 'sem $word',
+      },
+      NameKind.find || NameKind.lost => <String, String>{
+        'o': '${artigo(n)} $word',
+        'de': '${contrair('de', artigo(n))} $word',
+        'para': 'para ${artigo(n)} $word',
+        'ficha': capital(word),
+      },
+      NameKind.place => <String, String>{'nome': word},
+      NameKind.titleNoun => <String, String>{
+        'o': '${artigo(n)} $word',
+        'título': titleOf(n, brTitleAdjectives['Curious']!),
+      },
+      NameKind.titleAdjective => <String, String>{'nome': word},
+    };
+  }
+
+  /// "A poltrona curiosa", "A última chave", "As algemas perdidas".
+  String titleOf(N n, Adj a) {
+    final form = isFem(n)
+        ? (isPlural(n) ? a.$4 : a.$2)
+        : (isPlural(n) ? a.$3 : a.$1);
+    final art = capital(artigo(n));
+    return a.$5 ? '$art $form ${n.$1}' : '$art ${n.$1} $form';
+  }
+
+  @override
+  String titleFrom(String adjective, String noun) {
+    final n = this.noun(NameKind.titleNoun, noun);
+    final a = this.adjective(adjective);
+    if (n == null || a == null) return 'The $adjective $noun';
+    return titleOf(n, a);
+  }
+}

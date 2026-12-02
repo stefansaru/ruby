@@ -1,0 +1,57 @@
+Create ONE pixel-art sheet of SEPARATE PIECES TO WEAR: six pairs of glasses and six scarves, for the game described below.
+
+ABOUT THE GAME
+
+These sprites are for "Detective Sudoku", a cosy murder-mystery logic puzzle for phones. The screen shows a small map seen from above: a grid of square cells divided into named areas (Kitchen, Garden, Pond...) by thick walls. Objects stand on some cells. The player reads short clues ("She was beside a table", "He was on a chair") and places one suspect token per row and column until only one square is left for the victim; whoever shared the victim's area is the murderer. The mood is a board game on a rainy afternoon: warm, tidy, friendly. Nothing is shown of the crime itself.
+
+In the game one cell is drawn 30-56 pixels wide, so everything must read instantly at that size, and the player must be able to tell at a glance WHICH object is on a cell, because the clues name objects.
+
+ART STYLE
+
+- Crisp, low-resolution retro RPG pixel art, like a classic 16-bit game.
+- Crisp square pixels, a dark 1-2 pixel outline, a limited warm palette, subtle pixel shading only.
+- No anti-aliasing, no blur, no gradients, no painterly rendering, no smooth vector edges, no 3D, no photorealism.
+- Hand-made look: simple shapes, a few well-chosen details, the same outline weight and the same light direction (from the top left) on every drawing.
+- Cosy and family-friendly: no blood, no weapons, no bodies, nothing frightening.
+
+WHAT THESE ARE FOR
+
+On the map each character is shown small, as a HEAD inside a round ring. The heads are drawn bare. Whether a character wears a hat, glasses or a scarf changes from puzzle to puzzle, so those are drawn as SEPARATE PIECES, each ALONE in its own cell, and the game lays a piece on top of a head. The first six pieces exist already; these are MORE of the same, for variety: a character who wears a hat is given one of the hats.
+
+ONE PIECE FITS EVERY HEAD: people, cats, mice, and the Christmas cast (Santa, an elf, a snowman, a gingerbread man, a penguin, a nutcracker, a reindeer). So a piece is drawn for no head in particular: plain, symmetrical, with nothing that belongs to one kind of head (no ear holes, no hair, no strap).
+
+MATCH THE FIRST SHEET. Attach `overlays`, the sheet of the first six pieces (two felt hats, a green striped scarf, three round pairs of glasses), as the reference for STYLE AND SIZE: the same chunky pixels, the same dark outline, the same flat shading, and each piece drawn as LARGE in its cell as the pieces there. Attach a sheet of heads too (`heads_women_1`), to see what the pieces are laid on.
+
+A PIECE ALONE. Each cell holds ONE piece, large and centred, and NOTHING else: NO head, NO face, NO eyes, NO hair, NO ears, NO body, NO shadow, NO guide lines.
+
+GLASSES. Each pair is seen from the front, level: TWO LENS RINGS joined by a short bridge, and a tiny stub at each outer side, no long side arms. EVERY LENS RING IS CLOSED ALL THE WAY ROUND - no half-rims, no gaps - and INSIDE each lens there is NOTHING: plain empty background, no glass colour, no tint, no shine, no eyes. These are clear reading glasses, NEVER sunglasses: the eyes of the face behind must show through. The frames are thick enough to show at 20 pixels wide. The two lenses of all pairs are about the same distance apart as on the reference sheet.
+
+SCARVES. Each has EXACTLY the shape and size of the green scarf on the reference sheet: a knitted band that curves gently down in the middle like a smile, as it lies round a neck seen from the front, with a knot at the right and ONE short fringed end hanging from the knot. Only the colours and the pattern change, as listed. A dark outline.
+
+WHAT TO DRAW - 12 CELLS, LEFT TO RIGHT, ROW BY ROW
+
+Row 1: 1. SQUARE glasses with a thick dark-green frame; 2. CAT-EYE glasses: the frame swept up to a point at each outer top corner, bright purple; 3. small OVAL glasses with a thin gold frame; 4. big ROUND glasses with a very thick black frame.
+Row 2: 5. ROUND glasses with a bright red frame; 6. AVIATOR-SHAPED glasses: two teardrop lens rings and a double bridge, in a steel-blue metal frame; 7. a SCARF in RED AND WHITE-CREAM STRIPES; 8. a SCARF in BLUE with pale DOTS.
+Row 3: 9. a SCARF in plain YELLOW, chunky knitted, with the knit showing; 10. a SCARF in PURPLE with a lilac ZIGZAG; 11. a SCARF in ORANGE CHECK: orange with darker orange and cream lines crossing; 12. a SCARF in TEAL AND GREY STRIPES.
+
+COLOURS
+
+- Every piece is strongly coloured with a dark 1-2 pixel outline, because it is shown about 15-25 pixels wide on top of a head and must be seen at once: on a pale face and a dark-brown face, black hair and blonde hair, cream, ginger, grey and black fur, a pale-blue snowman, a brown biscuit and a blue-black penguin.
+- NO PURE WHITE anywhere in a piece: the lightest colour allowed is a warm cream.
+
+SHEET LAYOUT - ONE IMAGE, 4 COLUMNS x 3 ROWS
+
+- ONE image divided into EXACTLY 4 columns x 3 rows = 12 equal SQUARE cells, each cell 192 x 192 pixels, so the whole image is 768 x 576.
+- Draw the cell borders as THIN 1-PIXEL SOLID BLACK LINES (#000000) between all cells and around the outside edge, so every cell is a closed box.
+- The background inside every cell is plain solid WHITE (#FFFFFF). It is cut away afterwards, so draw NO floor, NO grass, NO shadow and NO scenery behind anything.
+- NO PURE WHITE INSIDE A DRAWING: white is cut away by colour. Use cream, pale grey or pale blue instead, and give every drawing a dark 1-2 pixel outline all the way round.
+- No text, labels, numbers or arrows anywhere on the image.
+- The cells are exact SQUARES of one size. Each piece is centred in its cell and fills about three quarters of its width. NOTHING touches a grid line.
+
+FINAL CHECK
+
+- 4 x 3 square cells, thin black grid, white background.
+- One piece per cell and nothing else: no head, no face, no eyes.
+- Every pair of glasses has two closed lens rings with NOTHING inside them; no sunglasses.
+- Every scarf has the shape of the green one on the reference sheet.
+- No letters, no numbers.

@@ -1,6 +1,7 @@
 # Tests
 
-Written 2026-11-24, revised 2026-11-25. An inventory of every test file under `test/`: what it covers and which
+Written 2026-11-24, revised 2026-11-25 and 2026-12-01 (docs audit: index, inventory
+checked against the files under `test/`). An inventory of every test file under `test/`: what it covers and which
 GEN requirements it cites. A test cites a requirement by putting the id at the start of its
 name; `test/requirements_test.dart` fails when a requirement in
 [the GEN register](../requirements/gen/README.md) is cited by no test, or a test cites an id
@@ -13,6 +14,31 @@ person does by hand are in [ManualTestPlan.md](ManualTestPlan.md).
 
 The number of tests is not written here; `flutter test` prints it.
 
+The tables were added round by round, so a file can have more than one row: the first
+row says what it was written for, later rows what was added. A row marked "as it was
+that day" is overtaken by a later row of the same file.
+
+## Index
+
+| Section | What is in it |
+|---|---|
+| Engine | `test/engine/`: rules, format, solvers, wording, session, hardening, edges |
+| Exploratory | `test/explore/` and the second witness in `test/support/` |
+| Generator | `test/gen/gen_test.dart` |
+| Shipped packs | `test/data/`: round 3, mapping, packs |
+| Screens | `test/screens/`: edges and the playable draft |
+| Whole-repository checks | architecture and the requirements register |
+| What has no automated test yet | the gaps as of 2026-11-25 |
+| Additions of 2026-11-26 | Christmas, glossary, more places, books, lessons, finds, art |
+| Additions of 2026-11-27 and 2026-12-01 | Very hard, pictures, heads; second round (misplaced line, GEN-047, seed limit) |
+| Evening: the languages | `test/lang/` and its support files |
+| Night: enlarging the grid | `zoom_test.dart`; third round (fonts menu, art, Christmas twelve, long objects) |
+| Night: fonts, numbers, right and wrong, hints on the grid | `hint_walk_test`, `hint_bar_test`, `numbers_test`, `fonts_test`, `standing_test`, `lesson_words_test`; the object card and GEN-048 |
+| Fifth round | magnifying glass, sound |
+| The shared wording layer | `story_words_test`, `narrow_test`, W6, the `awaited` lists emptied |
+| Sixth round | the screens in pixel art (`ui_art_test`) |
+| Files with no row elsewhere | `objects_test`, `book_plan_test`, `coverage_floor.dart`, the `*_coverage_test` and `*_robust_test` files of the audits |
+
 ## Engine (`test/engine/`)
 
 | File | What it covers | GEN ids |
@@ -21,7 +47,7 @@ The number of tests is not written here; `flutter test` prints it.
 | `clue_test.dart` | The placement rules on the board (row and column conflict, blocking objects, the murderer is the one other person in the victim's area). The words about one square: beside, in front of, corners, edge, seeing, an object in the row or column. Every clue type's meaning against the reference placement: one person, two people, company, general clues. `negate` gives the opposite. The no-touch rule. | 001, 002, 003, 004, 005, 012 |
 | `case_text_test.dart` | The case text format. The starter case parses into the model. A written case parses back to the same text, including every less common clue form. Everything the parser refuses: unknown names, a broken grid, a split area, a person on a blocking object, zero or two victims, reused ids, a cast too large for the grids, a door off a wall, numbers out of range, stray words, impossible relations. A stated solution that breaks the case; a statement by the victim; a liar case with one statement. | 006, 007, 008, 009, 011 |
 | `solver_test.dart` | The exact solver: one solution for the starter case, more than one when a clue is removed, every solution found obeys the rules and the limit, no solution leaves the victim alone or in a crowd, no-touch removes placements, exactly one false statement in a liar case. The logic solver: solves the starter case with `single` as the hardest technique; stops when capped below a technique the case needs; never calls a case with two answers solved; keeps the player's fixed squares and reports a contradiction on a wrong one; every step says what it did; a liar case is solved by testing each statement; the victim is the last person placed, and a victim the player has placed is taken as given (two tests). | 003, 010, 011, 012, 013, 014, 015, 026, 031 |
-| `wording_test.dart` | The exact English sentence for each clue type, the victim's card and the case rules. Rows are numbers, columns are letters, no compass words. | 024 |
+| `wording_test.dart` | The exact English sentence for each clue type, the victim's card and the case rules. Rows and columns are numbered ("column 4"; columns were letters until 2026-12-01), no compass words. | 024 |
 | `session_test.dart` | `CaseSession`: placing, replacing and removing people, and a person is never pushed off a square by another; people sharing a row or column are reported, not refused; solved only with everyone on the certified squares; hints walk a case from each pack to its solution, name a wrong placement first and carry the steps that explain them; the squares in the row and column of a placed person are crossed out. | 001, 003, 026 |
 | `hardening_test.dart` | Added with the audit of 2026-11-25. Values the parser refuses (a header line twice, a missing setting, a name used twice, keyword traits, distances under 2, negative counts, sides outside 1 to 4, a person twice in a solution, two openings on one wall). `readHeader` agrees with `parseCase` on every shipped case and never throws. The session: a tap places, lifts, is refused or is ignored once solved; the victim waits; a card's statements and extras; a hint is worked out once per board. One statement's pieces without the case rules. Liar cases: the solver names the lie, a hint never quotes it as true, there are no extras. Two grids: squares and lines named with their grid. Capacity, clashes, random ids. Which openings the clues need, for every clue type. Config refusals; a case that does not parse, a clue to spare and a silent suspect are reported; every setting has areas for two grids. | 006, 007, 011, 017, 019, 020, 026, 034, 035, 036 |
 | `edges_test.dart` | Added 2026-11-25. Parser refusals with their reasons (malformed header and scene lines, an area on two grids, unknown tests and clues, an offset of nothing, extras without a solution; a refusal names its line, or the case). The "everyone else" pieces, one per person. Negated wordings ("exactly N sides", "in my row"), and a negated clue has a sentence but is never stored. The rule sentence of a tall grid. A sentence for every technique; the victim rule in the words of the mode; hint lines for the victim and for a suspect with a harder step; the solved line and the rules sheet in both modes. A liar case where every statement as the lie fails; a hint still names someone, the victim last, when logic cannot finish. | 004, 006, 011, 024, 026, 027, 035 |
@@ -36,7 +62,7 @@ listed in [Exploratory.md](Exploratory.md). `RUBY_EXPLORE=<n>` makes them draw n
 | `meaning_test.dart` | The engine against the oracle: the certified answers; every shipped clue on random boards; whether a board is an answer; the slow search finds one answer on small cases; every clue form on the fixture board and on a two-grid scene; the rules of no-touch and cut-corner scenes. | 038 |
 | `solvers_test.dart` | For every clue form, alone, in pairs, with no-touch and with one liar, the exact solver finds exactly what the slow search finds. No technique rules out a square an answer uses, also on a grid with rows to spare. A placement never pushes someone off a square. | 038, 011, 013, 027, 001 |
 | `symmetry_test.dart` | Every case mirrored left to right and top to bottom has one answer, the mirror, and is solved by logic; the mirror changes what it should; mirroring twice gives the case back; extras counted as clues leave one answer. | 039 |
-| `play_test.dart` | A random player on cases of every tier with eight invariants checked after every action; hints finish any board. A tick or cross on a part-filled board is final, for every clue form and on wrong boards. The solver never rules out a true square from any correct board. | 040, 036, 013, 026 |
+| `play_test.dart` | A random player on cases of every tier with eight invariants checked after every action; hints finish any board. A cross on a part-filled board is final, for every clue form and on wrong boards; so is a tick of a statement about the speaker and the people it names (since 2026-12-01 a tick of a statement about everybody else may turn into a cross). The solver never rules out a true square from any correct board. | 040, 036, 013, 026 |
 | `words_test.dart` | Every shipped sentence against its notation: names, directions, counts, denials, pronouns; two-grid rows and columns say "of her grid"; thirty wrong sentences are noticed. | 041 |
 | `fuzz_test.dart` | Damaged case text is refused or sound, and never throws anything else; junk is refused; cases made on request pass the shipped check, the oracle and both mirrors; random taps on the screen at four sizes raise no error. | 006, 037, 040 |
 
@@ -48,22 +74,22 @@ loads the packs and draws boards.
 
 | File | What it covers | GEN ids |
 |---|---|---|
-| `gen_test.dart` | Same config, same case; a different seed, a different case. `GenConfig` refuses nonsense by field name. The funnel narrows gate by gate and ends in one case; a slot that cannot be filled says so. An accepted case mixes clue families. Drawn scenes obey the placement rules, have one victim and distinct tokens, and parse on their own; a non-square grid states its empty columns; cut-corner grids lose squares; titles differ per index and setting; no title word is in two settings. Clue candidates are all true, limited to the families the tier has reached, never about the victim or the victim's area; either-or area clues list areas in area order. Chosen clues leave one solution, give every suspect a statement and have none to spare. A generated liar case has exactly one false statement. The campaign: unique ids, seeds and title indexes; every pack after the tutorial visits every setting (the test skips the tutorial, which also holds all twelve since 2026-11-25). | 001, 002, 003, 004, 011, 015, 016, 017, 018, 019, 020, 021, 025, 027, 028, 033 |
+| `gen_test.dart` | (2026-12-01: in scenes drawn from thirty seeds for every place with title words, a landmark stands once in an area and every long or cornered object has its shape and lies in one area; every shape is drawn often; one name has one shape in every place; a second fireplace, half a bed and an object of four squares are refused: 045, 046.) (2026-11-29: an accepted case mixes its kinds of statement, a third at most relative, and such a case is refused when shipped; a door joins a building in every place that can be drawn, and one between two outdoor areas is refused: 025, 044.) Same config, same case; a different seed, a different case. `GenConfig` refuses nonsense by field name. The funnel narrows gate by gate and ends in one case; a slot that cannot be filled says so. An accepted case mixes clue families. Drawn scenes obey the placement rules, have one victim and distinct tokens, and parse on their own; a non-square grid states its empty columns; cut-corner grids lose squares; titles differ per index and setting; no title word is in two settings. Clue candidates are all true, limited to the families the tier has reached, never about the victim or the victim's area; either-or area clues list areas in area order. Chosen clues leave one solution, give every suspect a statement and have none to spare. A generated liar case has exactly one false statement. The campaign: unique ids, seeds and title indexes; every pack after the tutorial visits every setting (the test skips the tutorial, which also holds all twelve since 2026-11-25). | 001, 002, 003, 004, 011, 015, 016, 017, 018, 019, 020, 021, 025, 027, 028, 033, 044, 045, 046 |
 
 ## Shipped packs (`test/data/`)
 
 | File | What it covers | GEN ids |
 |---|---|---|
-| `round3_test.dart` | A hundred cases in each of tutorial, easy, normal and hard. Titles end in a word of the case's setting and never repeat. No door or window without a clue that uses it; none in tutorial and easy; an unused door is refused. Extras are true, new, spoken by a suspect, never about company in the victim's area, at most three statements per suspect, and the case is the same puzzle without them; a false extra cannot be parsed. Statement marks: all ticked on the answer (one cross in a liar case), never a cross on correct placements, a cross on a contradicting placement, the victim with two companions crossed at once. Cases made on request: same seed same case, every tier passes `checkShipped`. Progress, mode and opened extras survive a restart. | 033, 034, 035, 036, 037 |
+| `round3_test.dart` | A hundred cases in each of tutorial, easy, normal and hard. Titles end in a word of the case's setting and never repeat. No door or window without a clue that uses it; none in tutorial and easy; an unused door is refused. Extras are true, new, spoken by a suspect, never about company in the victim's area, at most three statements per suspect, and the case is the same puzzle without them; a false extra cannot be parsed. Statement marks: all ticked on the answer (one cross in a liar case), never a cross on correct placements, a cross on a contradicting placement, the victim with one companion ticked and with two crossed at once (since late 2026-12-01). Cases made on request: same seed same case, every tier passes `checkShipped`. Progress, mode and opened extras survive a restart. | 033, 034, 035, 036, 037 |
 | `mapping_test.dart` | The settings list: every area lists only objects of its setting, every object has an area, boats are on water, cars on roads, furniture indoors, trees outdoors, no boat in the Pines. Every shipped case: each object stands in an area that lists it (and a misplaced one is reported with its square); the victim is listed last and begins with V; the solver places the victim after every suspect and hints never name the victim earlier; tutorial and easy cases are solved with clue and single only. | 029, 030, 031, 032 |
-| `packs_test.dart` | There is a pack for every tier and a case for every campaign slot. For each tier: every case passes the honest check (`checkShipped`: parses, exactly one solution and it is the certified one, solved by logic to the same answer within the tier, every suspect speaks, no clue to spare); every case is stored exactly as `writeCase` writes it, matches its slot (id, setting, rules, cast size) and has a title no other case in the pack has; every clue reads as a full sentence with no compass words; no statement mentions the victim. Across tiers: each case is not solved when its hardest technique is taken away; a hint is available from every correct partial placement; pack files carry the generated header; regenerating the tutorial and easy packs reproduces the files byte for byte (the dry run covers all five); every case uses a known setting and only its areas and objects. | 009, 010, 013, 014, 015, 019, 020, 021, 022, 024, 026 |
+| `packs_test.dart` | There is a pack for every tier and a case for every campaign slot. For each tier: every case passes the honest check (`checkShipped`: parses, exactly one solution and it is the certified one, solved by logic to the same answer within the tier, every suspect speaks, no clue to spare, at most a third of the statements relative, no door but onto a building, no second landmark in an area and no object off its shape); every case is stored exactly as `writeCase` writes it, matches its slot (id, setting, rules, cast size) and has a title no other case in the pack has; every clue reads as a full sentence with no compass words; no statement mentions the victim. Across tiers: each case is not solved when its hardest technique is taken away; a hint is available from every correct partial placement; pack files carry the generated header; regenerating the tutorial and easy packs reproduces the files byte for byte (the dry run covers all seven packs); every case uses a known setting and only its areas and objects. | 009, 010, 013, 014, 015, 019, 020, 021, 022, 024, 025, 026, 044, 045, 046 |
 
 ## Screens (`test/screens/`)
 
 | File | What it covers | GEN ids |
 |---|---|---|
 | `edges_test.dart` | Added with the audit of 2026-11-25. Nothing overflows and every square can be tapped on a phone on its side, a short wide window, a small phone and a tablet, for a tutorial, a two-grid and a 9 by 9 case. A solved board no longer changes and the hint says so. Everyone placed but wrong gives a notice. "Next case" and "Back to the list". Rules, general clues, traits, doors and two-grid squares are shown. A random case that cannot be made frees the button and says so; the real background maker returns a sound case; a tier that yields nothing is an error. The app starts from what the device saved, and without storage; a failing store does not stop the game; nonsense saved numbers are read as nothing. | 037 |
-| `play_test.dart` | Widget tests of the playable draft. The app opens on the packs and into a case. A tutorial, an easy and a two-grid hard case are played to "Case solved" by tapping, including a refused blocked square, a hint on a wrong placement, "Start again" and the two-step hint (who and why, then the square). A solved case shows a green tick in the list. The menu opens "How to play" and switches to cat mode. The button under a pack makes and opens a new case. Statements are a checklist: a tick on a fitting square, a cross on a contradicting one, one more statement after "+". Tapping a placed person lifts them whoever is selected; a placed card is greyed and the next person is selected. A hint can be closed. Cat mode ends with "was hiding the kitten". | 037 |
+| `play_test.dart` | Widget tests of the playable draft. The app opens on the packs and into a case. A tutorial, an easy and a two-grid hard case are played to "Case solved" by tapping, including a refused blocked square, a hint about a wrong placement that ends "Take ... off this square" and moves nobody, "Start again" (which ends the hint), and a hint walked to "One square is left for ..." with nobody placed (2026-12-01; until then the hint page). A solved case shows a green tick in the list. The menu (2026-12-01) has no "How to play", switches to letters and to cat mode, is the same inside a case, where Detective mode tells the open case again, and opens the glossary. The random-case button is under every list, the Tutorial tab too, and on screen without scrolling. The button under a pack makes and opens a new case. Statements are a checklist: a tick on a fitting square, a cross on a contradicting one, one more statement after "+". Tapping a placed person lifts them whoever is selected; a placed card is greyed and the next person is selected. A hint opens no page: it is told on the grid in a bar above the cards, and Close puts it away (APP-GAM-006; until 2026-12-01 a page of steps). Cat mode ends with "found the mouse". Christmas mode lists its own pack, tells a case by what it lost and ends with "found the star"; the saved mode comes back; a tier case is never told as Christmas. | 037, 042 |
 
 ## Whole-repository checks (`test/`)
 
@@ -81,7 +107,280 @@ loads the packs and draws boards.
   ("was on the **Upstairs** grid"), in front of a door, same grid, same position, and the
   "of her grid" ending on two-grid cases. The data tests only check that such sentences are
   well formed.
-- The Python art tool (`tool/write_sprite_prompts.py`) has no test; it checks its own
-  tables against `lib/data/settings.dart` when it runs.
-- Generating the normal, hard and expert packs inside the suite. They are compared by
+- The Python art tools (`tool/write_sprite_prompts.py`, `tool/cut_sheets.py`) have no
+  test of their own; the first checks its tables against `lib/data/settings.dart` when it
+  runs, and `test/widgets/art_test.dart` fails when an object, a floor or a token the
+  game can ask for has no file in `assets/art/`. That test also draws four cases with the
+  art; set `RUBY_SHOTS=output/shots` to save the pictures. Whether the art looks right is
+  not tested: that is the owner's eye (TODO 89).
+- Generating every pack but tutorial and easy inside the suite. They are compared by
   `dart run tool/generate_cases.dart --dry-run`, a commit gate.
+
+## Additions of 2026-11-26
+
+| File | What it covers | GEN ids |
+|---|---|---|
+| `test/data/christmas_test.dart` | The Christmas places are apart from the everyday ones and list only their own objects; an object is the same thing in every place; the cast have a letter each. The pack has a sound case for every slot at the slot's level; every case names what is lost, in its title too; every place loses every thing; only the cast appear and no sentence counts men, women or hats; eight slots are rebuilt exactly; no tier pack holds a Christmas case. Since 2026-12-01: 500 cases in five levels of 100 with 500 different titles, none of them a name of the cast; each level has the shapes of the everyday level of its name; looks are glasses and scarves, counted only from Hard up, with their sentences word for word; a hat at Christmas, a look below Hard, Mrs Claus without her glasses and a scarf in an everyday case are refused by `checkShipped`; every sentence that names what is lost is read with each of the ten things. The `lost` line round-trips, and an unknown thing, a second line and a bad config are refused. The Christmas story uses none of the detective or cat words. **(As it was that day; rewritten on the evening of 2026-12-01, see the table of the third round below.)** | 042 |
+| `test/data/glossary_test.dart` | Every glossary picture parses, lights a square and crosses out only squares its clue refuses; the pictures of beside, above, left, on, in front of, see, alone and same position light exactly the squares the rules say; every statement of every shipped case and lesson, in every story, links every term it uses and its pieces read as the sentence; an explanation follows the story. |
+| `test/data/more_settings_test.dart` | The sixteen places that wait for drawings: thirty-two places in all with no id or name twice; the Christmas flag is on every Christmas place and on no everyday one; each lists only its own objects and every object has an area; an object is the same thing everywhere; an area has one floor and is indoors or outdoors everywhere, and no new floor is needed; no title word is in two places; **no shipped case takes place in one of them**; the generator makes a sound case in each. |
+| `test/widgets/glossary_test.dart` | The Glossary page draws every term in the three stories and, under them, the heading "Objects" with cards of the story's objects (2026-12-01); a tap on the word "beside" of a statement opens its term, a tap beside it still selects the card, and a tap on the object after it opens that object's card; an object word of a statement links to that object and "in" to its term, while an area's name is no link. With `RUBY_SHOTS` set it saves a picture of the page. |
+| `test/book/book_test.dart` | Not a check: with `RUBY_BOOK` set it draws the maps, solved maps and word pictures of the printed books and writes their words (docs/features/Books.md). Without it, it does nothing. |
+| `test/data/lessons_test.dart` | The thirteen lessons are sound (`lessonProblems`: one solution, solved by logic, steps that fit the case); their ids; each is told with the cast of its mode with the same answer, and the Christmas lessons have no statement about men, women or hats; the words of a step follow the story; a broken lesson is caught. |
+| `test/screens/lesson_test.dart` | Every lesson is played through its walkthrough in all three tellings by making the move each step waits for where the screen shows it (`test/support/lesson_play.dart`: the tap must fall inside what the step lights); every step that lights something has found it; Skip ends the walkthrough; a read step blocks every tap and a waiting step takes only its own square; the Tutorial tab lists the lessons and the easiest tier is called "Very easy". APP-GAM-006: lesson 2 opens the hint with the lamp, the next step lights the lamp, the grid and the bar and lets no other tap through, the last mark is the square the step asks for, and placing ends the hint. APP-UX-010: a lesson shows the numbers with the switch off. With `RUBY_SHOTS` set it saves pictures of some steps. |
+| `test/engine/finds_test.dart` | GEN-043: the finds take turns by case number and every tier has all four in both stories; a case that counts the silent piece as a man or woman stays with somebody; every shipped statement names the thing exactly where it is counted and nowhere uses the stand-in name; each counting clue has its words; card, solved line, hint and rule line of every find. |
+| `test/widgets/art_test.dart` (added to) | No floor file is darker than 115; the victim's drawing is wider than tall; cat mode shows a cat when one is drawn and the person otherwise; on every drawn case the area-name tabs are painted after every image and every disc. **(As it was that day; rewritten on the evening of 2026-12-01, see the table of the third round below.)** | - |
+
+Not tested: whether the lightened floors look right (the owner's eye, TODO 89). The
+Christmas art arrived the same evening and `test/widgets/art_test.dart` covers it.
+
+## Additions of 2026-11-27 and 2026-12-01
+
+| File | What it covers | GEN ids |
+|---|---|---|
+| `test/data/huge_test.dart` | The Very hard pack (2026-11-27): the plan is 34, 33 and 33 of 10, 11 and 12 (a hundred since 2026-12-01); the pack holds it case by case; the tier is called "Very hard". Its tab lists every case, and (2026-12-01) a random case of it says "this can take a few minutes", offers "Cancel", and the button comes back when the wait is given up. | - |
+| `test/screens/look_shots_test.dart` | Not a check (2026-12-01). With `RUBY_SHOTS` set to a folder it writes pictures for the owner: the case list with its pinned button, and a case with heads and the same case with letters, in each story; since the afternoon of 2026-12-01 also a Christmas Expert case and an everyday Hard case rich in looks, as heads and as letters, and a sheet of the eight of the cast with glasses and a scarf at three sizes beside their lettered discs (`looks_sheet.png`, used to place the stand-ins). Without it, it does nothing. **(As it was that day; rewritten on the evening of 2026-12-01, see the table of the third round below.)** | - |
+| `test/widgets/art_test.dart` (added to, 2026-12-01) | A person is a head or a letter, never both; a thing to find stays its drawing in both views; the victim's head is taken from the left of the lying figure; a head drawn by itself is used whole once it exists; the Kitchen's floor is repeated three times along a square and the Garden's once. **(As it was that day; rewritten on the evening of 2026-12-01, see the table of the third round below.)** | - |
+
+Changed on 2026-12-01 and described in their rows above: `test/screens/play_test.dart`
+(the menu test, the test "the random case button is under every list"),
+`test/gen/gen_test.dart` and `test/data/packs_test.dart` (GEN-045, GEN-046),
+`test/widgets/glossary_test.dart` (objects and "in").
+
+Added in the second round of 2026-12-01:
+
+| File | What it holds | GEN |
+|---|---|---|
+| `test/widgets/art_test.dart` | Rewritten to the shape of `Piece`: a shared head is cut from the figure and is not `distinct`; the lying victim's head has one quarter turn, the mouse's none; a head of one's own is found by the person's name, is whole and `distinct`; a cat's by the letter, twelve of each sex, round and round. New: the looks are laid over a bare head and marked on a lettered disc; on each of the Christmas cast what is drawn in and what is laid on together are exactly what the case says, and the three drawn with a look have it in every shipped case; an overlay drawing is used when it exists; every kind of piece paints at two sizes. The six lost things without a drawing are an `awaitedLost` list: each must be missing (or leave the list) and shows as "?". The drawn cases include a Christmas case with looks and one that lost an undrawn thing. **(As it was that day; rewritten on the evening of 2026-12-01, see the table of the third round below.)** | 042 |
+| `test/screens/play_test.dart` | New: someone on a wrong square gets the line `misplaced-<id>`, "Incorrectly placed.", with "Place on a different square that meets these criteria." when every statement of theirs is ticked; the card is not dimmed, also when somebody else is chosen; on the right square the line is gone and the card steps back. The case is found by its property, not by its number. Christmas mode shows its own level tabs (six with Very hard since the evening of 2026-12-01; five that afternoon). | 042 |
+| `test/data/packs_test.dart` | New: in every pack, whoever says "beside", "see" or "in my row" of the kind of object they are on says something true (so it is about another object), liar cases included. | 047 |
+| `test/screens/edges_test.dart` | New: a seed that takes too long is given up for the next and the wait ends (`RandomCases.seedLimit`), with a real isolate; giving up by hand ends it at once. `solve` taps the token of a card, not its middle, where a linked word may lie. | 037 |
+| `test/explore/fuzz_test.dart`, `test/data/round3_test.dart` | Very hard cases made on request come from `quickHugeSeeds` (`test/support/explore.dart`), seeds measured to be quick. Until then F3 drew its seeds and ran for over forty minutes. | 037 |
+
+Not tested on 2026-12-01:
+
+- **Where the stand-in glasses and scarf sit** on each of the eight Christmas heads, and
+  whether the marks on a lettered disc can be read on a small square: the agent looked
+  at `output/shots/looks_sheet.png`; the owner's eye decides (TODO 117, MT-19).
+- **The 30 seconds of a Very hard seed on a phone.** The limit and the hand-over to the
+  next seed are tested with other durations; how many seeds a phone needs is not known.
+
+- **How the heads look.** `test/widgets/art_test.dart` holds which picture is chosen;
+  whether a head cut out of a whole figure sits well in its ring, and whether two rings
+  can be told apart, is the owner's eye (TODO 110, MT-18.6 to 18.8).
+- **A real cancelled isolate.** The widget test replaces `RandomCases.inBackground` and
+  ends its future with the "given up" error; `RandomCases.cancel` killing an isolate that
+  is making a Very hard case is checked by hand (MT-18.3).
+- **Whether three small tiles to a square are small enough** (MT-18.10). The test only
+  holds the number.
+- **The books** with the new objects and the heads (TODO 114).
+
+## Additions of 2026-12-01, evening: the languages (`test/lang/`)
+
+Written once and run for every language on the menu, and for the one the environment
+variable `RUBY_LANG` names while it is being written (`RUBY_LANG=fr flutter test
+test/lang`). A translator registers nothing.
+
+| File | What it holds |
+|---|---|
+| `test/lang/languages_test.dart` | Per language: **every entry of the catalogue** (`lib/engine/lang/catalogue.dart`) is said without a throw, an unfilled placeholder, a `null` or an open mark, and a statement's links are exactly `termsOfClue` plus objects it speaks of; **every statement, extra, card line, solved line, rule, card title, name and title of every shipped case and lesson in every story** the same, with no English name left where the language has its own; the hints of a sample of cases from start to end; **an entry for every name** (`nameKeys()`: objects, areas, grids, places, looks, finds, lost things, title words of all three lists of settings); **every lesson line** has its text, none is kept for a line that is gone, every step reads whole in every story and stays short; **no two titles of a pack** and no two title words read alike; every glossary term has a title and a text in every story and its picture's sentence links it. |
+| `test/lang/walk_test.dart` | APP-L10N-002. The app is walked (`test/support/walk.dart`: every tab of the list, the menu, the list of languages, the whole glossary, a lesson's walkthrough, a lesson, an everyday case and a Christmas case each with a term card, an object card, a hint on the grid step by step (the hint page until the night of 2026-12-01), a wrong placement and its hint, and solved; cases with a rule) in the **marked language** (`test/support/marked_wording.dart`: English with a mark before everything it says): every text, tooltip and screen-reader label on screen carries the mark. Then in every real language but English (UK): no text reads as it does in English, but for what the language lists in `sameAsEnglish`. The Language entry: only languages on offer, each with flag and own name, the tick, the switch at once and from inside a case, Flutter's locale. |
+| `test/lang/layer_test.dart` | The marks (strip, first link per term, pieces); the eight languages in order, their codes and flags, a phone's language mapped to the nearest; a language under way is listed, not offered, and answers nothing; `Progress.language`: English (UK) in a test, saved and restored, a language not on offer refused, the start language; English (US): its words, "a" or "an" after a renamed object, the floors, titles, that it differs in nothing but its tables, its lesson lines are lines the lessons have; the marked language marks every getter of the interface and every entry of the catalogue; the catalogue has every kind of statement the shipped cases make. |
+| `test/support/languages.dart`, `walk.dart`, `marked_wording.dart` | Support: which languages to test, the walk, the marked language. |
+| `test/screens/language_shots_test.dart` | Not a check. With `RUBY_SHOTS` set it writes about thirty pictures of the app in the language `RUBY_LANG` names to `<folder>/<code>/`. Flags are empty boxes there (the test font has no emoji). |
+
+Changed: `test/architecture_test.dart` lets an engine file import files under
+`lib/engine/` in any of its folders (`within`); `test/data/glossary_test.dart` reads a
+term's links from the wording's marks (`Term.linked`, `TermPicture.linked`), no longer
+from patterns; `test/book/book_test.dart` sets English (UK) before it writes a book.
+
+Not tested by a machine: that a translation is good; the names drawn on the grid by a
+painter (they go through `words.name`; a canvas has no text for a test to find); the
+flags on a device.
+
+
+## Additions of 2026-12-01, night: enlarging the grid
+
+| File | What it covers | GEN ids |
+|---|---|---|
+| `test/screens/zoom_test.dart` | Widget tests of pinch to zoom and pan on the case screen (`lib/widgets/zoom_view.dart`; docs/features/Screens.md, last section). At the normal size a tap places on exactly that square after one frame with no time gone by (nothing waits for a second tap). Enlarged 2.5 and 4 times and moved to a different place for every person, a tap where a square is seen (worked out from the view's matrix, not asked of the render tree) places on that square; the solved case glides back to the whole grid. Two fingers moving apart enlarge, never past four times, and place nobody; moving together never goes below the normal size. A drag moves the enlarged grid, places nobody, and a fling stops at the edges; at the normal size a drag does nothing. The button `zoom-reset` is there only while enlarged, has the tooltip from the wording, lies inside the grids' room, glides back, also right after a flick, and a tap after it still lands right. A new case opens at the normal size; turning the phone shows the whole grid. In a lesson with its walkthrough on screen a pinch does nothing, also when it starts inside a lit square; after Skip it enlarges. A case with two grids is enlarged as one and a tap on the second grid lands right. The cards scroll, in portrait and landscape, at the normal size and enlarged, and a drag that starts on the grid does not scroll them. Cases are found by property. With `RUBY_SHOTS` set it also writes `zoom_1x.png`, `zoom_2x.png` and `zoom_corner.png`: a 12 by 12 case on a phone of 320 by 568. | - |
+
+Not tested by a machine: how a pinch feels under real fingers, and whether the button is
+found; both are in MT-21.
+
+Added in the third round of 2026-12-01 (the owner's rulings of the evening):
+
+| File | What it holds | GEN |
+|---|---|---|
+| `test/screens/menu_test.dart` | Rewritten on the night of 2026-12-01 (APP-UX-009): the four faces are declared with their files and licence files; `fontLicences` yields the four OFL texts; the theme sets body text in VT323 and every title, headline and label in Jersey 15, none with a weight; a font saved by the older build is not read; the menu has no "Font" and has "Grid numbers"; "Licences" opens Flutter's `LicensePage` from the list, and the entry is in a case's menu too. (Until that night it tested the font choice.) | - |
+| `test/widgets/art_test.dart` | Rewritten for the art of that evening; this is its current row. Every object has a drawing but those in `awaited`, and one that arrives must leave the list (`awaited`, `awaitedCorners`, `awaitedLost` and `awaitedHeads` are all empty since the night of 2026-12-01; that evening `awaited` held 27 objects and `awaitedHeads` eight victims, eight mice and four reindeer); a drawn long object has `_h1` or `_ne1`; `pubspec.yaml` lists every folder of `assets/art/`; every head a case can ask for exists; a head of one's own is used whole with a dark ring; a victim's head is found by name and falls back to the folder's one; without a head file the cut-out of the figure (scarf laid on), and at Christmas the letter; twelve cats of each sex by letter; the looks in every mode, what is drawn into a Christmas head not laid on again, `wears` exactly as the heads show; the piece of a series by letter; the silent piece marked as a head, a thing and a letter; `lieOf`, `Art.long` and `variantsOf` (until late on 2026-12-01 `variantPick`). | GEN-042 |
+| `test/data/christmas_test.dart` | Rewritten for GEN-042 as it now reads: twelve in the cast, the reindeer with their "he" and "she"; 600 cases and titles, sixty adjectives, no reindeer lost; all twelve are seen; the three looks worn and counted, men and women counted, both only from Hard on, in each of Hard, Expert and Very hard; what is lost is a thing no selector but "anyone" counts; the parser refuses a misplaced `?`; six levels with the everyday shapes, eleven of the twelve on a 12 by 12; a look that is none is refused in both kinds of case; sentences with a hat, "Every woman", "other women". | GEN-042 |
+| `test/gen/gen_test.dart` | New: every area of the sixteen places of the packs lists three long or cornered kinds, every kind has a code of its own (a digit only where a place has more than 26), one name is to be on or blocks everywhere, the eleven new landmarks are landmarks; an area is furnished with few kinds, no long object takes over a small area, and four scenes in five have a long object. | GEN-045, GEN-046 |
+| `test/engine/case_text_test.dart` | New: a digit as a kind code is read and written back. | GEN-009 |
+| `test/explore/words_test.dart` | The second witness of the wording says "some reeds" and "any reeds" for the object whose name is a plural. | GEN-041 |
+| `test/support/oracle.dart` | The second witness of the rules lets no statement about men, women or a look count the piece `?`. | GEN-042 |
+| `test/support/walk.dart`, `test/lang/walk_test.dart` | Since the night of 2026-12-01 the walk has no list of fonts; it steps through a hint on the grid from its first step to its last, on a right board and for a wrong placement, and fails when the lamp opened no hint. | - |
+| `test/support/explore.dart` | `quickHugeSeeds` measured again: three of the five had turned slow and the suite ran for many minutes. | GEN-037 |
+| `test/screens/look_shots_test.dart` | Not a check. More pictures: the looks in each story as heads and letters; a sheet of every piece at three sizes; a kitchen with the tile floor, a room with the festive carpet, a standing bed, bookcase and fence, a corner sofa, objects without a drawing, and a board made by hand with every way an object can lie (`objects_every_way`). | - |
+
+Not tested on the late evening of 2026-12-01:
+
+- **How it looks.** Which drawing is chosen is tested; whether a hat sits well on every
+  head, whether the gold ring reads on every floor, and whether a turned bookcase or
+  fence is acceptable until its own drawing arrives was looked at by the agent in
+  `output/shots_r2/` and is the owner's to judge (TODO 122, 124; MT-22).
+- **The licence page's content** on a device: the test opens the page and reads the
+  four font licences from the registry function, not from the page.
+- **The fonts on a phone**: sizes, the bold face beside the text face, long statements in VT323 (MT-23).
+- **A random Christmas Very hard case** is not made by any test (minutes); its
+  configuration is checked.
+- **The six languages to come** have no entry for the 27 new objects, the toy drum, the
+  ten new adjectives: `test/lang` will say so to each translator. (Overtaken the same
+  night: the six were written and are offered, so `test/lang` checks their entries; the
+  toy drum is cut.)
+
+## Added and changed on the night of 2026-12-01 (fonts, numbers, right and wrong, hints on the grid)
+
+`hint_story_test.dart` and `test/screens/hint_shots_test.dart` are deleted with the hint
+page; their rows are gone from the tables above.
+
+| File | Covers | Cites |
+|---|---|---|
+| `test/engine/hint_walk_test.dart` | New. The hint as a walk (`hintWalk`), over **every** shipped case and lesson from the empty board to the solved one: each step starts from what the one before left and only removes; the true square is never removed; a step that cites a statement is set against that statement's own truth test on every square it removes; "taken" removes only squares in a row or column of somebody placed; own statements come first, in card order, and each that rules a free square out is told; the walk ends on the square. It prints the number of walks, of fallback last steps (none but for a hint that came without steps of the solver, at most one walk in a thousand; one today, TODO 133) and the average and longest walk. The owner's example (beside an object, then a column) found by property. Wrong placements, three random ones per case: the kind of reason is worked out apart from the walk, each of the three kinds occurs, the last step is always the take-off line. The three reasons word for word on a small board. | APP-GAM-006, GEN-026 |
+| `test/engine/session_test.dart` | Added: a wrong piece crosses nothing out and a right one does; after a wrong placement the selection stays and after a right one it moves on; `CaseDef.clashOf` names row, column and touch. | APP-GAM-015 |
+| `test/screens/hint_bar_test.dart` | New. On the case screen: the lamp puts marks on the grid and the bar above the cards; for every step the marks, lit lines and ringed objects are the step's, the sentence and "Step n of m" are shown, Next and the lamp both step on, the last step has no Next and says one square is left, nobody is placed. Close, a placement, lifting and Start again end the hint and a new one starts from the new board. A wrong placement: the card's piece is `Standing.wrong` at once, the list does not scroll, the hint frames the square, says why and to take the piece off, and moves nobody. Two grids get the same marks. | APP-GAM-006, APP-GAM-015 |
+| `test/screens/numbers_test.dart` | New. `Progress.gridNumbers` is on at first, saved and restored. `GridGeometry`: a margin of 0.22 of a square on four sides with numbers and none without, every point of a square is that square, the margins are no square, a geometry made from its own size is the same; a grid of twelve on a small phone keeps `minMargin`. The menu entry takes numbers and margin away at once, a tap in the very corner lands on the first square, a case is solved by taps with the numbers off, the glossary's pictures follow but for "Row and column". | APP-UX-010 |
+| `test/screens/fonts_test.dart` | New. Walks the list, the menu, the languages, the glossary, a lesson, a case with a wrong placement, the hint's bar, a term's card and the solved card with the app's own theme: every run of text is in one of the four faces, none has a weight above normal or a slant (flags and icons exempt). Reads every file of `lib/`: no `FontWeight` but normal, no italic, no font family named as a string. | APP-UX-009 |
+| `test/widgets/standing_test.dart` | New. `paintPiece` drawn and read back pixel by pixel, as a letter, a head, a silent head and a thing: the rim is green or red once placed and neither before, a white outline, a badge with a tick or a cross (told apart where the arm of a cross lies), no badge while waiting, the gold ring only while waiting. White on green and on red has a contrast above 4.5. The drawings of a look are the files that exist: a gap in the numbers does not end the series. | APP-GAM-015, APP-ACC-001 |
+| `test/lessons/lesson_words_test.dart` | New. `{sq:D3}` is the name of that square in the language in use, on one grid and on two; no step of any lesson in any story shows a square or a column by a letter or keeps a placeholder; a step that names a square names one it lights or asks for; no English sentence of the catalogue, the glossary or the lessons (UK and US) says tile, cell or spot. | APP-GAM-014 |
+| `test/support/taps.dart`, `lesson_play.dart`, `fonts.dart` | Helpers, not tests. Where a square is on the screen, asked of `GridGeometry` (no test computes it with a constant of its own any more); doing what a walkthrough step waits for, at the place the screen shows it; loading the four fonts for pictures. | - |
+| `test/screens/look_shots_test.dart` | Not a check. A second test, "pictures of fonts, numbers, right and wrong, and the hint on the grid": with `RUBY_SHOTS=output/shots/app_round` it writes the list and the menu, a case on a 360 and a 320 wide phone with numbers on and off, a right and a wrong piece on grass, water, wood, carpet, sand and the festive carpet as heads and as letters, a twelve by twelve case, a hint frame by frame (the owner's example, a longer one, a wrong placement of each kind) and the glossary. Both tests draw in the game's own fonts now. | - |
+| `test/screens/language_shots_test.dart` | Not a check. Draws in the game's own fonts (it used Arial for Roboto); the hint is shot step by step on the grid. | - |
+| `test/engine/edges_test.dart`, `hardening_test.dart`, `finds_test.dart`, `wording_test.dart`, `test/explore/words_test.dart`, `play_test.dart`, `fuzz_test.dart`, `test/lang/layer_test.dart`, `languages_test.dart`, `test/data/christmas_test.dart` | Follow the new wording: "column 4", "column 2, row 3", the `hint...` members in place of `describeHint` and `describeWrong`; the random player's rule P3 crosses out from right pieces only; the fuzz steps through and closes the hint's bar; `languages_test` reads the walk of a hint and of a wrong placement in every language. | as before |
+
+### Not tested (night of 2026-12-01)
+
+- **How it looks on a phone**: sizes of text, numbers, badges and marks; green and red on
+  every floor; the pulse of the green mark. The agent looked at the pictures of
+  `output/shots/app_round/`; the owner judges (MT-23, TODO 127).
+- **That a reason of the solver is the right reason in words.** The squares a solver
+  step removes are sound (the true square is never removed, and the solver is checked
+  elsewhere); whether its general sentence explains them well is read by a person.
+- **The pulse**: that it runs is not asserted; a test only settles after it.
+- **Zoom with marks**: the marks are painted by the grid, so they are enlarged with it;
+  no test pinches while a hint is open.
+
+### Added after the art and the packs came in, the same night
+
+| File | What it checks | Requirement |
+|---|---|---|
+| `test/widgets/object_card_test.dart` | The card of an object of several squares: "It covers 2 squares.", "2 or 3 squares" for a name with two sizes (`objectSquareCounts`), and "Someone on one of them is on it, not beside it." only when somebody can be on it; every long object of every place gets the card its data asks for. | APP-UX-004 |
+| `test/widgets/standing_test.dart` (third test) | The drawings of a look are the files that exist, whatever their numbers: a gap does not end the series. | - |
+| `test/gen/gen_test.dart`, `test/data/packs_test.dart` (the generator agent's) | GEN-048: a room with a must set shows one of it, in a drawn scene and in every shipped case; GEN-046 as amended: a name with two shapes. | GEN-046, GEN-048 |
+
+`test/engine/hint_walk_test.dart` no longer asks for no fallback at all: it allows a
+walk whose hint came without steps of the solver (a liar case the solver cannot go on
+from, TODO 133), at most one in a thousand, and prints the count.
+
+### The fifth round, 2026-12-01: the magnifying glass, sound, the art of the screens
+
+| File | What it checks | Requirement |
+|---|---|---|
+| `test/engine/last_square_test.dart` | `CaseSession.lastPiece` and `lastSquare`: named with one piece waiting and the others right; not with a mistake, not with two waiting; for whoever is last. Over every shipped case and lesson, one step before the end: the square named is the one square the board leaves (1180 of 1213), and none is named where the board leaves several (33). | APP-GAM-016 |
+| `test/screens/magnifier_test.dart` | The glass on the case screen, with the test's own clock: after five seconds without a touch and not after four; it pops past its size; scrolling the cards and the lamp take it away, and it is back five seconds later; not with a mistake; the last piece on the square under it: lingers, pops out, the piece pulses and comes to rest; solved without waiting; animations off; not in a lesson's walkthrough. Also the seam for the art of the screens: with substitute drawings under the names of `UiArt` the badge and the marks of a statement are those drawings, on the card and on the grid. | APP-GAM-016 |
+| `test/services/sounds_test.dart` | The twenty-seven names; a file plays once; no file, sound off, or a failing player is silence; the effect of a tap follows from the session's outcome; on the case screen each thing done is heard once, with a player that writes down what it is asked; the switch is saved. | APP-UX-011 |
+| `test/screens/zoom_test.dart` | Changed: the button that shows the whole grid is in the bar while enlarged and covers no square. New: a hint stays open through a pinch, its marks are enlarged with the grid, and a tap on the green mark where it is seen places the person. | APP-GAM-006 |
+| `test/screens/look_shots_test.dart` | Also writes `glass_*.png`: the glass in the middle of a grid and in its corner, as heads and letters, and the three moments after the target is found. | - |
+
+Not tested: that a sound is heard (no file exists and a test has no audio); the look of
+the glass beyond the pictures; the pulse's size on the canvas (only that it runs and
+stops).
+
+### The shared wording layer after the translations (2026-12-01, night)
+
+| File | What it checks | Requirement |
+|---|---|---|
+| `test/lang/story_words_test.dart` | For English (UK) and every offered language, with that language's own words for man, woman and person, and for cat, kept beside the test: no statement, rule, card, solved line or list line of any shipped case told with the cats or at Christmas, no lesson line of those tellings, no glossary text and no "How to play" of those stories says them; and with the cats and the mouse in the silent place, no statement that counts anyone calls them cats. | APP-L10N-001, the owner's ruling of 2026-12-01 |
+| `test/screens/narrow_test.dart` | Per language, in the game's fonts: the walkthrough card keeps "Skip", the count and its button inside the card at 320 points; the bar of a long hint keeps its count, "Last step" and "Next" inside the card at 320; the three longest titles of the packs are read whole in the bar of their case at 360 (one or two lines, not shrunk), with the bar's buttons where they were. | APP-L10N-002 |
+| `test/explore/words_test.dart` | W6: the witness reads every shipped sentence in three stories, the detective's, the cats' about the mouse and Christmas (the Christmas pack), with its own words for each (`Story`): people/men/women, no noun/males/females, friends/boys/girls with the lost thing named where anyone is counted; no story says another's words. The checker's own guard has cases for W6. | GEN-041 |
+| `test/lang/languages_test.dart` | (by the first agent of the night) every area of every place has its name and forms as that place says it; a list is sorted by the language's alphabet (`sortKey`). | APP-L10N-003 |
+| `test/lang/layer_test.dart` | A stub is known by being a `WordingTodo` (it answers nothing, whichever member is asked), not by one member that throws; a language being written that extends `WordingBase` with `ready` false is simply not offered. | APP-L10N-002 |
+| `test/data/christmas_test.dart`, `test/data/lessons_test.dart`, `test/engine/finds_test.dart` | English expectations moved to the ruling: "Every girl was on the edge of the grid.", "had exactly 2 other girls in", "had no other boy in", "had exactly 1 other friend with a scarf", "2 other friends with glasses/with a scarf", "Frosty was the only friend with the present", "one friend of the friends"; boys/girls (never men/women) in every Christmas statement that counts by he or she; with the cats, a statement that does not count the thing may differ from the classic telling only in its noun. | GEN-042, GEN-043 |
+| `test/widgets/art_test.dart` | `awaited` is empty (every object drawn, checked on the files); the drawing of a case with the last object to be drawn (the big rock); `drawnLostThings` equals the drawn lost things (ten; the toy drum is cut); the test of `letterSpot` is gone, and `letterSpot` with it. | APP-AST |
+| `test/screens/language_shots_test.dart` | One picture more per language: the case with the longest title as that language says it (`case_longest_title`). | - |
+
+
+### The sixth round, 2026-12-01: the screens in pixel art (APP-UX-012)
+
+| File | What it checks | Requirement |
+|---|---|---|
+| `test/widgets/ui_art_test.dart` (new) | Without its file (no art loaded, and art with no files of the screens) every UI widget draws its Material form: the icon with its semantic label, the fallback card, a `FilledButton`, the theme's plain background, the title in place of the stamp; a case plays to solved with no art of the screens. `readPanels` reads the insets and leaves out the paper and a malformed file; a panel pads its child by its insets at a third (substitute image and insets), and falls back without insets; every panel the game ships has insets. The solved flourish shows the four burst frames once and stops; with animations off no burst and the stamp at full opacity at once. With the real art, the bar's buttons, the close of the hint and the "+" are at least 48 by 48 and keep their tooltips. Contrast, from the average of each panel's middle third: ink and theme text on every pale panel and on paper, quiet text and the primary colour on paper, the stamp's ink and the primary colour on the solved card, cream on the bar at 4.5:1 or more; the button label (20 px, large bold) at 3:1 or more; text on a placed card at its opacity. | APP-UX-012 |
+| `test/screens/ui_art_shots_test.dart` (new) | Pictures only, with RUBY_SHOTS: list, menu, languages, glossary, lesson steps, a case on 360 and 320 wide with a placed and a selected card, a hint, a misplaced card, the solved moment frame by frame, a notice; English and French. | - |
+| `look_shots_test.dart`, `language_shots_test.dart`, `fonts_test.dart`, `lesson_test.dart`, `support/walk.dart`, `support/lesson_play.dart` (changed) | The lamp and "start again" are found by their tooltip (`words.hintButton`, `words.restartButton`), not by their Material icon, which is not there once the art is loaded; the list of languages is found by its key, as it is a `Dialog` on the art's card. | - |
+
+## Files with no row elsewhere (found in the audit of 2026-12-01)
+
+| File | What it checks | Requirement |
+|---|---|---|
+| `test/engine/objects_test.dart` | The squares of one object are found together (`objectsOf`); someone on a tractor is not beside that tractor, does not see it or have it in their row, and looks over it; the second witness reads that rule the same way on every square. | GEN-046, GEN-047 |
+| `test/book/book_plan_test.dart` | The plan of the printed books (`lib/gen/gen_book.dart`): three books, twelve chapters of five cases each, in page order; every case of a book can be made by today's generator, so a change that leaves a book without a case fails a gate and not a print run. | - |
+| `test/support/coverage_floor.dart` | Not a test: reads `coverage/lcov.info` and fails below a floor of line coverage of `lib/engine` and `lib/gen` (docs/testing/Coverage.md, TODO 13). | - |
+| `test/engine/engine_coverage_test.dart` | Coverage audit of 2026-12-01: the branches of the engine no other test reached, each with what it is for. | see the file |
+| `test/gen/gen_coverage_test.dart` | Coverage audit: the slot look-ups `tool/try_slot.dart` uses and refusals of `checkShipped` no shipped case triggers; no pack is generated. | see the file |
+| `test/lang/lang_coverage_test.dart` | Coverage audit: fallbacks and rare forms of the eight languages, pinned as they read today. | see the file |
+| `test/services/services_coverage_test.dart` | Coverage audit: the translator's review files (`lib/services/translation.dart`), the sound list from the real asset bundle, a case made in a second isolate. | see the file |
+| `test/engine/core_robust_test.dart` | Robustness audit of 2026-12-01: the engine handed nonsense, boundary values and odd but legal cases; a caller's nonsense is an `ArgumentError` or `RangeError` that says what was wrong. | see the file |
+| `test/gen/gen_robust_test.dart` | Robustness audit: the generator at its edges. | see the file |
+
+The last six files were added by the coverage and robustness audits of 2026-12-01; their
+details are in the files themselves and in docs/testing/Coverage.md.
+
+### Late on 2026-12-01: the owner's rulings by multiple choice
+
+| File | What it checks | Requirement |
+|---|---|---|
+| `test/screens/restart_test.dart` (new) | Start again on a board with someone on it shows "Clear the board?" with "Clear" and "Cancel"; Cancel, and a tap beside the card, keep the board; Clear empties it; an empty board is cleared without a question; with the art the card is the drawn `panel_card` with a `PixelButton`; lesson 2's "Start again" step clears at once without a question, in all three stories, and the lesson plays on. "Generate another": not on a shipped case (which has "Next case"); on a case made on request it asks for the same level, and the new case replaces the solved one, empty; at Christmas it makes a Christmas case; while it waits Cancel replaces "Back to the list" and gives up without a notice; a case that cannot be made shows the home screen's notice. | APP-GAM-005, GEN-037 |
+| `test/screens/unlock_test.dart` (new; proposed by an auditor of 2026-12-01) | Every row of every pack, and of the Christmas pack, built as the list builds it, answers a tap with nothing solved; the last case of each pack opens from the list. | APP-GAM-009 |
+| `test/support/walk.dart`, `test/lang/walk_test.dart` (changed) | The walk places someone before Start again, looks at the question in every language (so its three strings are read in the marked language and checked in each real one) and answers "Clear". It places a piece by tapping the top corner of the card, not its middle, where a linked word of a long language may lie, and does not tap the card of the one already selected. | APP-L10N-002 |
+| `test/screens/play_test.dart` (changed) | Start again in the played case answers the question with "Clear". | - |
+
+### Late on 2026-12-01: ticks among the placed, two drawings of a kind
+
+| File | What it checks | Requirement |
+|---|---|---|
+| `test/engine/session_test.dart` (added to) | A group of five: the owner's case (input/problem22.jpeg) on a hand-made board: the only one beside a chair is open while she is not placed, ticked with nobody else beside a chair, crossed when another is placed beside one, ticked again when that one is lifted; a relation stays open until the person it names is placed; "alone", "alone with", "others" ticked among the placed and crossed when passed or out of reach; general statements (a count, "every woman", "more in K than in G") open on an empty board and until someone they speak of is placed; the victim with one companion ticked, with two crossed. | GEN-036 |
+| `test/explore/play_test.dart` (changed) | P6 is now: a cross on a part-filled board is final, and a tick is final for a statement about the speaker and the people it names (`Is`, `Rel`); ticks of the other forms may turn into crosses by the owner's choice and are covered by `session_test`. | GEN-036 |
+| `test/data/round3_test.dart` (changed) | "Correct placements never show a cross" (renamed: no claim any more that a mark never changes); the victim with one companion is ticked, with two crossed. | GEN-036 |
+| `test/widgets/art_test.dart` (changed) | The test of `variantPick` is gone with it. New: `variantsOf` on a hand-made farm: beds across alternate in the House, a third that touches the first takes the other drawing, a bed lying down starts its own count, a Yard hay bale touching the House's across the wall flips, the next alternates; the same on every call; no two touching objects drawn alike share a variant. `Art.object` with substitute images: variant 1 is `<name>_2` when it exists, the one drawing otherwise, null without any. | APP-UX-013 |
+| `tool/plant_bugs.py` (changed) | The two planted tick bugs ("a tick before everyone it depends on is placed", "counting statements ticked early") described the old rule; replaced by "a relation ticked before the person it names is placed" and "a count crossed before it is reached". | - |
+
+### Evening of 2026-12-01: the view round (problems 24 to 31)
+
+| File | What it checks | Requirement |
+|---|---|---|
+| `test/widgets/standing_test.dart` (rewritten) | `paintPiece` drawn and read back: a letter's disc is green or red inside a white outline once placed, of its colour before; a head and a thing (a round drawing on a clear ground) are drawn whole, nothing round them while they wait, a green or red edge just outside their shape once placed with white outside that, clear further out and where a disc would have been; no badge on a right piece, a white cross on a wrong one; the silent piece's gold edge waiting and inside the green placed; a shared head's edge of its colour. | APP-GAM-015, APP-UX-014, APP-ACC-001 |
+| `test/widgets/ink_test.dart` (new) | With the real fonts: the table of glyph ink (`faceInk`) agrees with what Flutter draws, within 1.5 px at 100 px; a letter's ink is in the middle of its disc within 1 px, seven letters at five sizes; on a drawn grid (4 pixels to one) a placed disc's middle is its square's within 0.5 px; the ink of the first and last numbers is the same distance from the border on all four sides within 1 px, at two sizes; the game's crosses are dark, in `boardInk`; a glyph the table does not know is centred by its box. | APP-GAM-015, APP-UX-010 |
+| `test/screens/notes_test.dart` (new) | On the case screen: a long press crosses an empty square and the grid draws it thin in `boardInk`; a second uncrosses; a tap places at once on a crossed square and the cross goes; a square with a piece takes none; Start again (Clear) empties both. | APP-GAM-017 |
+| `test/engine/session_test.dart` (added to) | `toggleNote`: crosses and uncrosses; not on a table, outside the case or under a piece; the game's crosses do not read it; a placement (by `place` and by `tap`) takes the square and drops the cross; the set handed out cannot be changed; `clear` empties it; a solved board takes none. | APP-GAM-017 |
+| `test/services/sounds_test.dart` (added to) | The audio context: Android usage "game" (not the ringtone stream), content "sonification", no focus taken; iOS "ambient"; the effects got ready at start include place, right, wrong; getting ready where there is no audio plugin is silence. | APP-UX-011 |
+| `test/screens/magnifier_test.dart` (changed) | The only badge given to a card is the cross; the grid draws no badge for a right piece and draws the art's cross for a wrong one. | APP-GAM-015 |
+| `test/screens/edges_test.dart`, `restart_test.dart` (changed) | "Next case" and "Generate another" are one button the width of the solved card; no "Back to the list"; the back arrow leaves. | APP-UX-012, GEN-037 |
+| `test/screens/view_round_shots_test.dart` (new) | Pictures only, with `RUBY_SHOTS`: each story in faces and letters with two right pieces, one wrong and a player's cross, the grid and the cards of those not placed; the solved card in the cat story. | - |
+
+Not tested by machine: whether the edges read on every floor on a phone, the sound on a
+real phone (MT-30), the feel of the long press (MT-32).
+
+### Evening of 2026-12-01: the hint round (the hint agent)
+
+| File | What it checks | Requirement |
+|---|---|---|
+| `test/engine/hint_reach_test.dart` (new) | Every shipped case solved by logic with one solution; hint walks from 12065 partial boards reach one square with no repeated sentence; crossing and group-fills-lines sentences checked against the solver; the owner's Parasol and Birdsong walks. | GEN-014, GEN-010, GEN-026, APP-GAM-006 |
+| `test/gen/mount_test.dart` (new) | The diving board's fixed end: `mountEnd`, the owner's case, a board across the pool refused, 300 drawn Hotel scenes. | GEN-050 |
+| `test/widgets/anchors_test.dart` (new) | A board fixed at the bottom or right is drawn mirrored (the owner's problem 33 case); top, left, right, both ends. | GEN-050 |
+| `test/screens/hint_bar_test.dart` (added to) | Previous restores the marks; the bar's layout. | APP-GAM-006 |
+
+### Evening of 2026-12-01: the view round, later items
+
+| File | What it checks | Requirement |
+|---|---|---|
+| `test/widgets/art_test.dart` (changed) | A thing to find is its drawing with heads, a silent letter disc without, and its drawing again on a printed map (`drawnThing`); its letter is its id, `V`. | APP-UX-008, GEN-043 |
+| `test/widgets/object_card_test.dart` (changed) | The card's sentence is the owner's wording with the object's name ("the sofa", "the adjacent sofa square"), and only for objects one can be on. | APP-UX-004 |

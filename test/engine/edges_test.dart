@@ -162,11 +162,33 @@ victim V Vera f
       );
       expect(
         say(LogicStep(Technique.lastInLine, person: 1, line: (0, false, 2))),
-        startsWith('**Column C** must hold someone'),
+        startsWith('**Column 3** must hold someone'),
+      );
+      // In one line, the line named; crossing, the squares named
+      // (2026-12-01, the owner's problem 26).
+      expect(
+        say(
+          LogicStep(
+            Technique.intersection,
+            person: 2,
+            line: (0, true, 2),
+            removed: const <(int, int)>[(0, 9)],
+          ),
+        ),
+        'Every square left for **Cora** is in **row 3**, so nobody else can '
+        'be in that row.',
       );
       expect(
-        say(LogicStep(Technique.intersection, person: 2)),
-        contains('Every square left for **Cora** is in one line'),
+        say(
+          LogicStep(
+            Technique.intersection,
+            person: 2,
+            removed: <(int, int)>[(0, c.cells[5].index)],
+          ),
+        ),
+        'Every square left for **Cora** is in the same row or column as '
+        '**column ${c.cells[5].col + 1}, row ${c.cells[5].row + 1}**, so '
+        'nobody else can be there.',
       );
       expect(say(LogicStep(Technique.subset)), contains('rows or columns'));
       expect(
@@ -179,7 +201,8 @@ victim V Vera f
       );
       expect(
         say(LogicStep(Technique.single, person: 0, placed: at(c, 2, 1))),
-        '**Anna** is on **A2**, so **row 2** and **column A** are taken.',
+        '**Anna** is on **column 1, row 2**, so **row 2** and **column 1** '
+        'are taken.',
       );
       expect(
         say(LogicStep(Technique.clue, person: 0, clue: 0)),
@@ -199,31 +222,52 @@ victim V Vera f
     test('the victim rule is told in the words of the mode', () {
       final step = LogicStep(Technique.counting, clue: victimRule);
       expect(describeStep(c, step), contains('murderer'));
-      expect(describeStep(c, step, mode: Mode.cat), contains('kitten'));
+      expect(describeStep(c, step, mode: Mode.cat), contains('mouse'));
       expect(
         describeStep(c, step, mode: Mode.cat),
         isNot(contains('murderer')),
       );
     });
 
-    test('a hint for the victim, and for a suspect with a harder step', () {
-      final victim = describeHint(c, c.victim, const <LogicStep>[]);
-      expect(victim.first, 'Look at **Eva**.');
-      expect(victim[1], contains('**one** square is left for her'));
-      expect(victim.last, contains('Tap the hint again'));
-
-      final ben = describeHint(c, 1, <LogicStep>[
-        // Seen on the grid already: not repeated in the hint.
-        LogicStep(Technique.single, person: 0, placed: at(c, 2, 1)),
-        LogicStep(Technique.lastInLine, person: 1, line: (0, true, 0)),
-        LogicStep(Technique.lastInLine, person: 1, line: (0, true, 0)),
-      ], square: at(c, 1, 4));
-      expect(ben, <String>[
-        'Look at **Ben**.',
+    test('the sentences of a hint: for the victim, for a harder step, and '
+        'a square by its column and row', () {
+      expect(
+        words.hintOneLeft(c, c.victim, Mode.detective),
+        'One square is left for **Eva**.',
+      );
+      expect(
+        words.hintTakeOff(c, c.victim, Mode.detective),
+        'Take **Eva** off this square and place her elsewhere.',
+      );
+      expect(
+        words.hintTakeOff(c, 1, Mode.detective),
+        'Take **Ben** off this square and place him elsewhere.',
+      );
+      expect(
+        describeStep(
+          c,
+          LogicStep(Technique.lastInLine, person: 1, line: (0, true, 0)),
+        ),
         '**Row 1** must hold someone, and only **Ben** can still be there.',
-        'His statements and the crossed-out squares leave **one** square.',
-        '**Ben** was on **D1**.',
-      ]);
+      );
+      expect(
+        describeStep(
+          c,
+          LogicStep(Technique.lastInLine, person: 1, line: (0, false, 3)),
+        ),
+        '**Column 4** must hold someone, and only **Ben** can still be '
+        'there.',
+      );
+      // APP-GAM-014: the column first, both numbers.
+      expect(words.square(c, at(c, 1, 4)), 'column 4, row 1');
+      expect(
+        describeStep(
+          c,
+          LogicStep(Technique.single, person: 1, placed: at(c, 1, 4)),
+        ),
+        '**Ben** is on **column 4, row 1**, so **row 1** and **column 4** '
+        'are taken.',
+      );
     });
 
     test('the solved line and the rules sheet in both modes', () {
@@ -238,9 +282,9 @@ victim V Vera f
       );
       expect(
         describeSolved(solved, pos, Mode.cat),
-        contains('hiding the kitten'),
+        contains('found the mouse'),
       );
-      expect(describeVictim(solved, Mode.cat), contains('missing kitten'));
+      expect(describeVictim(solved, Mode.cat), contains('hidden mouse'));
       for (final mode in Mode.values) {
         final steps = howToPlay(mode);
         expect(steps, hasLength(3));
@@ -249,7 +293,7 @@ victim V Vera f
         expect(steps[2], startsWith('**Find.**'));
       }
       expect(howToPlay(Mode.cat).join(), isNot(contains('murderer')));
-      expect(howToPlay().join(), isNot(contains('kitten')));
+      expect(howToPlay().join(), isNot(contains('mouse')));
     });
   });
 

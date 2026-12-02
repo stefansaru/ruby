@@ -1,0 +1,43 @@
+Create ONE square pixel-art image of ONE MAGNIFYING GLASS for the game described below.
+
+ABOUT THE GAME
+
+These sprites are for "Detective Sudoku", a cosy murder-mystery logic puzzle for phones. The screen shows a small map seen from above: a grid of square cells divided into named areas (Kitchen, Garden, Pond...) by thick walls. Objects stand on some cells. The player reads short clues ("She was beside a table", "He was on a chair") and places one suspect token per row and column until only one square is left for the victim; whoever shared the victim's area is the murderer. The mood is a board game on a rainy afternoon: warm, tidy, friendly. Nothing is shown of the crime itself.
+
+In the game one cell is drawn 30-56 pixels wide, so everything must read instantly at that size, and the player must be able to tell at a glance WHICH object is on a cell, because the clues name objects.
+
+ART STYLE
+
+- Crisp, low-resolution retro RPG pixel art, like a classic 16-bit game.
+- Crisp square pixels, a dark 1-2 pixel outline, a limited warm palette, subtle pixel shading only.
+- No anti-aliasing, no blur, no gradients, no painterly rendering, no smooth vector edges, no 3D, no photorealism.
+- Hand-made look: simple shapes, a few well-chosen details, the same outline weight and the same light direction (from the top left) on every drawing.
+- Cosy and family-friendly: no blood, no weapons, no bodies, nothing frightening.
+
+WHAT THIS IS FOR
+
+When a puzzle is nearly solved, a detective's magnifying glass pops up over one square of the map, and the thing that was looked for is seen THROUGH its lens: a face, a wallet, a lost star. The game lays this drawing on top of the map. So the LENS MUST BE EMPTY: there is no glass in it at all, only the rim, and what is under it shows through. On a white image an empty lens cannot be told from a white one, so the inside of the lens is filled with ONE FLAT LIME GREEN (#7FD858), which is removed afterwards by its colour.
+
+WHAT TO DRAW
+
+A classic detective's MAGNIFYING GLASS seen FLAT FROM THE FRONT, lying in the plane of the image (not tilted in space, no perspective):
+- THE RIM: a perfect ROUND RING of BRASS (gold with a darker gold shade and a dark outline on its outer and its inner edge), of even thickness all the way round, about 5 units thick when the image is 100 units wide.
+- THE LENS: the round hole inside the rim. It is LARGE: its inner diameter is about 55 units, more than half the image. It is filled with ONE FLAT LIME GREEN (#7FD858) and NOTHING ELSE: no glass, no blue tint, no reflection, no shine across it, no highlight streak, no cross-hair, no picture. The only thing allowed is ONE thin short pale-cream GLINT ARC lying right against the inner edge of the rim at the top left, no thicker than the rim's outline.
+- THE HANDLE: a straight handle of DARK WOOD with a short brass collar where it meets the rim, pointing DOWN AND TO THE RIGHT at 45 degrees. It is about as long as the lens is wide and about a fifth as thick as it is long, with a rounded end.
+- PLACE: the middle of the lens is at about x = 35, y = 35 of the image (100 units wide and tall, measured from the top left), so the glass sits in the upper left and the handle runs towards the lower right corner and ends before it. The whole drawing has a clear white margin on all four sides.
+
+NO GREEN ANYWHERE ELSE: the lime green is inside the lens only. The rim, the collar and the handle use brass, gold, browns and the dark outline.
+
+ONE glass for every kind of puzzle: plain, no decoration, no ribbon, no paw print, no eye and no face behind it.
+
+IMAGE LAYOUT
+
+- ONE square image (aspect ratio 1:1) holding this ONE drawing and nothing else. No grid lines, no frame.
+- The background is plain solid WHITE (#FFFFFF); it is cut away afterwards. Draw NO floor and NO shadow. NO PURE WHITE inside the drawing, and a dark 1-2 pixel outline all the way round.
+- NO TEXT. No letters, no words, no numbers, no signature anywhere on the image: the game is in eight languages and writes every word itself.
+
+FINAL CHECK
+
+- One magnifying glass, flat, round brass rim, dark wooden handle to the lower right, white background.
+- The whole inside of the lens is one flat lime green, with no glass effect; that green is nowhere else.
+- The rim is a true circle of even thickness; the lens is more than half the image wide.

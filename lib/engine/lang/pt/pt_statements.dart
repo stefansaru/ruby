@@ -1,0 +1,484 @@
+/// Portuguese: the statements and the case rules. One fixed sentence per
+/// clue type, built from the same clue object the engine checks
+/// (`Clue.holds`), as en/en_statements.dart does for English.
+///
+/// What Portuguese needs that English does not:
+///
+/// - the gender of every object and area ("uma mesa", "um sofá", "na
+///   Cozinha", "no Jardim", "nas Dunas");
+/// - "nenhum" and "nenhuma" after "não" ("não estava ao lado de nenhuma
+///   mesa");
+/// - agreement with the speaker ("sozinho", "sozinha", "o único", "a
+///   única") and with whoever is counted ("outra pessoa", "outro homem");
+/// - a possessive that cannot be misread: Brazil says "na área dela",
+///   Portugal "na sua área", and of a group both say "na própria área".
+///
+/// Brazil is written here; Portugal overrides the few hooks of [PtCommon]
+/// (pt_pt.dart): "grelha" for "grade", "num" for "em um", the article
+/// before a person's name ("a Cora"), "na sua área".
+library;
+
+import '../../clue.dart';
+import '../../model.dart';
+import '../../story.dart';
+import '../base.dart';
+import '../words.dart';
+import 'pt_names.dart';
+
+/// Whose row, column, area or grid a phrase speaks of.
+enum Dono { ele, ela, grupo }
+
+/// The pieces every Portuguese sentence is made of.
+mixin PtCommon on WordingBase, PtNames {
+  /// "coluna 2, linha 3": the column first, as the owner ruled.
+  @override
+  String squareName(int col, int row) => 'coluna ${col + 1}, linha ${row + 1}';
+
+  // ---- what Portugal says differently (overridden in pt_pt.dart) ------
+
+  /// The word for a grid.
+  String get grade => 'grade';
+
+  /// "em outra" before a feminine noun; "noutra" in Portugal.
+  String get emOutra => 'em outra';
+
+  /// True where a person's name takes the article: "a Cora", "do Ben".
+  bool get artigoNoNome => false;
+
+  /// "em um" before [n] with "em" as a link to term [id]. Portugal joins
+  /// the two words ("num", "numa") and links the whole.
+  String emUmTerm(String id, N n) => '${term(id, 'em')} ${um(n)}';
+
+  /// "na área dela", "na própria área": [prepA] is the preposition joined
+  /// to the feminine article ("na", "da"), [noun] a feminine noun.
+  String seu(String prepA, String noun, Dono d) => switch (d) {
+    Dono.ele => '$prepA $noun dele',
+    Dono.ela => '$prepA $noun dela',
+    Dono.grupo => '$prepA própria $noun',
+  };
+
+  // ---- names ----------------------------------------------------------
+
+  /// The entry of [key], or the key itself as a masculine noun when the
+  /// tables do not know it.
+  N nounOf(NameKind kind, String key, [String? place]) =>
+      noun(kind, key, place) ?? (key, 'm');
+
+  N objectNoun(CaseDef c, int kind) =>
+      nounOf(NameKind.object, c.kinds[kind].name);
+
+  N areaNoun(CaseDef c, int a) =>
+      nounOf(NameKind.area, c.areas[a].name, c.setting);
+
+  String gridName(CaseDef c, int g) => name(NameKind.grid, c.grids[g].label);
+
+  /// What the case is about, as a noun: "carteira", feminine.
+  N findNoun(Find find) => nounOf(findKind(find), find.key);
+
+  /// "a carteira", "o novelo de lã".
+  String aCoisa(Find find) {
+    final n = findNoun(find);
+    return '${artigo(n)} ${n.$1}';
+  }
+
+  /// "na **Cozinha**", "nos **Bastidores**".
+  String emArea(CaseDef c, int a, {bool linked = false}) {
+    final n = areaNoun(c, a);
+    final em = contrair('em', artigo(n));
+    return '${linked ? term('in', em) : em} **${n.$1}**';
+  }
+
+  /// "uma **cadeira**" with the chair linked to its card; "nenhuma
+  /// **cadeira**" when [denied] (after "não").
+  String umObjeto(CaseDef c, int kind, {bool denied = false}) {
+    final n = objectNoun(c, kind);
+    return '${denied ? nenhum(n) : um(n)} '
+        '**${objectMark(c.kinds[kind], n.$1)}**';
+  }
+
+  /// "**Cora**", or "a **carteira**" for a silent piece that is a thing,
+  /// behind [prep] joined to the article: "de **Cora**", "da
+  /// **carteira**"; in Portugal "da **Cora**". [first] at the start of a
+  /// sentence. [bold] false for a second mention.
+  String quem(
+    CaseDef c,
+    int p,
+    Mode mode, {
+    String prep = '',
+    bool first = false,
+    bool bold = true,
+    Find? about,
+  }) {
+    final find = about ?? findOf(c, mode);
+    final String art;
+    final String word;
+    if (p != c.victim || find.named) {
+      final person = c.people[p];
+      art = artigoNoNome ? (person.gender == Gender.male ? 'o' : 'a') : '';
+      word = personName(person);
+    } else {
+      final n = findNoun(find);
+      art = artigo(n);
+      word = n.$1;
+    }
+    final lead = contrair(prep, art);
+    final marked = bold ? '**$word**' : word;
+    final out = lead.isEmpty ? marked : '$lead $marked';
+    return first ? capital(out) : out;
+  }
+
+  /// True when the story is the cats' (a Christmas case is told with its
+  /// own cast whatever the mode).
+  bool gatos(CaseDef c, Mode mode) => mode == Mode.cat && c.lost == null;
+
+  /// Who a statement counts, and whether the word is feminine (owner,
+  /// 2026-12-01):
+  ///
+  /// - the detective: "pessoa", "homens", "mulher";
+  /// - the cats: "animal", "machos", "fêmea". Not "gato": a count takes
+  ///   the mouse in as well, and it is no cat;
+  /// - Christmas: "amigo", "meninos", "menina". The cast has elves, a
+  ///   snowman and reindeer: "homem" and "mulher" are wrong for them. What
+  ///   is lost is a thing and no friend; the sentences that count it say
+  ///   so themselves ("Contando a estrela, ...").
+  (String, bool) gente(CaseDef c, Mode mode, Selector s, int count) {
+    final cats = gatos(c, mode);
+    final natal = c.lost != null;
+    final one = count == 1;
+    if (s.gender == Gender.male) {
+      if (natal) return (one ? 'menino' : 'meninos', false);
+      return cats
+          ? (one ? 'macho' : 'machos', false)
+          : (one ? 'homem' : 'homens', false);
+    }
+    if (s.gender == Gender.female) {
+      if (natal) return (one ? 'menina' : 'meninas', true);
+      return cats
+          ? (one ? 'fêmea' : 'fêmeas', true)
+          : (one ? 'mulher' : 'mulheres', true);
+    }
+    if (natal) return (one ? 'amigo' : 'amigos', false);
+    return cats
+        ? (one ? 'animal' : 'animais', false)
+        : (one ? 'pessoa' : 'pessoas', true);
+  }
+
+  /// "com **chapéu**", "sem **óculos**"; empty when [s] names no look.
+  /// [linked] makes "com" the link to the term "general".
+  String comLook(Selector s, {bool linked = false}) {
+    if (s.trait == null) return '';
+    final com = s.negate ? 'sem' : 'com';
+    return ' ${linked ? '**${term('general', com)}**' : com} '
+        '**${name(NameKind.trait, s.trait!)}**';
+  }
+}
+
+mixin PtStatements on WordingBase, PtNames, PtCommon {
+  static const N _canto = ('canto', 'm');
+  static const N _quadrado = ('quadrado', 'm');
+
+  /// A verb phrase for [t]: "estava na **Cozinha**". [d] is whose row,
+  /// area or grid it speaks of; [plural] for a plural subject; [neg]
+  /// denies it.
+  String phrase(
+    CaseDef c,
+    CellTest t,
+    Dono d, {
+    bool neg = false,
+    bool plural = false,
+  }) {
+    final estava = plural ? 'estavam' : 'estava';
+    final tinha = plural ? 'tinham' : 'tinha';
+    final conseguia = plural ? 'conseguiam' : 'conseguia';
+    final nao = neg ? '**não** ' : '';
+    // With two grids a row or column number means the speaker's own grid.
+    final ofGrid = c.grids.length > 1 ? ' ${seu('da', grade, d)}' : '';
+    switch (t) {
+      case Not(:final CellTest inner):
+        return phrase(c, inner, d, neg: !neg, plural: plural);
+      case InArea(:final Set<int> areas):
+        // "na Cozinha ou no Hall"; denied, "na Cozinha nem no Hall".
+        final where = <String>[
+          for (final int a in areas) emArea(c, a, linked: true),
+        ];
+        return '$nao$estava ${joined(where, neg ? 'nem' : 'ou')}';
+      case OnKind(:final int kind):
+        final n = objectNoun(c, kind);
+        final obj = '**${objectMark(c.kinds[kind], n.$1)}**';
+        return neg
+            ? '$nao$estava ${term('on', 'em')} ${nenhum(n)} $obj'
+            : '$estava ${emUmTerm('on', n)} $obj';
+      case BesideKind(:final int kind, :final int? exactly):
+        if (exactly == null) {
+          return '$nao$estava ${term('beside', 'ao lado de')} '
+              '${umObjeto(c, kind, denied: neg)}';
+        }
+        // "tinha uma mesa em exatamente 2 lados".
+        final sides = term('sides', exactly == 1 ? 'lado' : 'lados');
+        return '$nao$tinha ${umObjeto(c, kind)} em exatamente '
+            '**$exactly** $sides';
+      case FrontOf(:final bool door):
+        final n = nounOf(NameKind.opening, door ? 'door' : 'window');
+        return '$nao$estava ${term('front', 'em frente a')} '
+            '${neg ? nenhum(n) : um(n)} **${n.$1}**';
+      case InRow(:final row):
+        return '$nao$estava na **${term('rowcol', 'linha ${row + 1}')}**'
+            '$ofGrid';
+      case InCol(:final col):
+        return '$nao$estava na **${term('rowcol', 'coluna ${col + 1}')}**'
+            '$ofGrid';
+      case InGrid(:final grid):
+        return '$nao$estava na ${term('grid', grade)} '
+            '**${gridName(c, grid)}**';
+      case OnBorder():
+        return '$nao$estava na **${term('edge', 'borda')}** da $grade';
+      case GridCorner():
+        return '$nao$estava ${neg ? 'em nenhum' : emUm(_canto)} '
+            '**${term('corner', 'canto')}** da $grade';
+      case AreaCorner():
+        return '$nao$estava ${neg ? 'em nenhum' : emUm(_canto)} '
+            '**${term('areacorner', 'canto')}** ${seu('da', 'área', d)}';
+      case Sees(:final int kind):
+        return '$nao$conseguia **${term('see', 'ver')}** '
+            '${umObjeto(c, kind, denied: neg)}';
+      case LineHas(kind: final int k, :final bool row):
+        // "tinha uma mesa na linha dela"; denied, "não tinha nenhuma
+        // mesa na linha dela".
+        final line = '**${term('line', row ? 'linha' : 'coluna')}**';
+        return '$nao$tinha ${umObjeto(c, k, denied: neg)} '
+            '${seu('na', line, d)}';
+    }
+  }
+
+  /// "Todos os **homens**", "**Todos**", "Todas as pessoas **com**
+  /// **chapéu**": the start of a statement about a group.
+  String todos(CaseDef c, Mode mode, Selector s) {
+    final (String word, bool fem) = gente(c, mode, s, 2);
+    final all = fem ? 'Todas as' : 'Todos os';
+    if (s.gender != null) return '$all **${term('general', word)}**';
+    if (s.trait == null) return '**${term('general', 'Todos')}**';
+    return '$all $word${comLook(s, linked: true)}';
+  }
+
+  /// "Nenhum **homem**", "**Ninguém**", "Nenhuma pessoa **com**
+  /// **chapéu**": the start of a statement that denies something of every
+  /// one of a group.
+  String nenhumDeles(CaseDef c, Mode mode, Selector s) {
+    final (String word, bool fem) = gente(c, mode, s, 1);
+    final no = fem ? 'Nenhuma' : 'Nenhum';
+    if (s.gender != null) return '$no **${term('general', word)}**';
+    if (s.trait == null) return '**${term('general', 'Ninguém')}**';
+    return '$no $word${comLook(s, linked: true)}';
+  }
+
+  /// The sentence shown to the player for [clue], in the story of [mode].
+  ///
+  /// When the silent piece is a thing (a wallet, a star) and not somebody,
+  /// every statement that counts it says so, as English does: `Clue.holds`
+  /// counts the thing.
+  @override
+  String clue(CaseDef c, Clue clue, Mode mode, [Find? about]) =>
+      finish(sentence(c, clue, mode, about));
+
+  /// [clue] as a sentence, every term marked wherever it is said;
+  /// [finish] keeps the first mark of each.
+  String sentence(CaseDef c, Clue clue, Mode mode, Find? about) {
+    final find = about ?? findOf(c, mode);
+    // "a carteira", or null when the silent piece is somebody.
+    final thing = find.named ? null : aCoisa(find);
+    final thingDono = isFem(findNoun(find)) ? Dono.ela : Dono.ele;
+    String de(int p) => quem(c, p, mode, prep: 'de', about: find);
+    String que(int p) => 'que ${quem(c, p, mode, about: find)}';
+    final s = clue.subject;
+    final male = s != null && c.people[s].gender == Gender.male;
+    final ele = male ? 'Ele' : 'Ela';
+    final dele = male ? 'dele' : 'dela';
+    final dono = male ? Dono.ele : Dono.ela;
+    final sozinho = male ? 'sozinho' : 'sozinha';
+    final naArea = seu('na', 'área', dono);
+    String linhas(int n) => n == 1 ? '1 linha' : '$n linhas';
+    String colunas(int n) => n == 1 ? '1 coluna' : '$n colunas';
+    switch (clue) {
+      case Is(:final CellTest test):
+        return '$ele ${phrase(c, test, dono)}.';
+      case Rel(
+        :final int other,
+        :final RelKind kind,
+        :final int? a,
+        :final int? b,
+      ):
+        switch (kind) {
+          case RelKind.direction:
+            // One word for each way; "acima e à direita" is a term of its
+            // own ("both").
+            final both = a != 0 && b != 0;
+            final v =
+                '**${term(both ? 'both' : 'above', a == -1 ? 'acima' : 'abaixo')}**';
+            final side = b == -1 ? 'à esquerda' : 'à direita';
+            final h = both ? '**$side**' : '**${term('left', side)}**';
+            if (b == 0) {
+              return '$ele estava ${emUm(const ('linha', 'f'))} linha $v '
+                  '${de(other)}.';
+            }
+            if (a == 0) {
+              return '$ele estava ${emUm(const ('coluna', 'f'))} coluna $h '
+                  '${de(other)}.';
+            }
+            return '$ele estava $v e $h ${de(other)}.';
+          case RelKind.offset:
+            final rows = a == null
+                ? ''
+                : '**${term('exactly', '${linhas(a.abs())} ${a < 0 ? 'acima' : 'abaixo'}')}**';
+            final cols = b == null
+                ? ''
+                : '**${term('exactly', '${colunas(b.abs())} ${b < 0 ? 'à esquerda' : 'à direita'}')}**';
+            if (b == null) return '$ele estava exatamente $rows ${de(other)}.';
+            if (a == null) return '$ele estava exatamente $cols ${de(other)}.';
+            return '$ele estava exatamente $rows e $cols ${de(other)}.';
+          case RelKind.diagonal:
+            return '$ele estava na mesma '
+                '**${term('diagonal', 'diagonal')}** ${que(other)}.';
+          case RelKind.sameArea:
+            return '$ele estava na **${term('samearea', 'mesma área')}** '
+                '${que(other)}.';
+          case RelKind.notSameArea:
+            return '$ele **não** estava na '
+                '${term('samearea', 'mesma área')} ${que(other)}.';
+          case RelKind.sameGrid:
+            return '$ele estava na **${term('grid', 'mesma $grade')}** '
+                '${que(other)}.';
+          case RelKind.samePosition:
+            return '$ele estava na '
+                '**${term('position', 'mesma posição')}** ${que(other)}, '
+                '$emOutra $grade.';
+          case RelKind.distance:
+            final steps = a == 1 ? '1 passo' : '$a passos';
+            return '$ele estava a exatamente '
+                '**${term('steps', steps)}** ${de(other)} '
+                '(linhas mais colunas).';
+        }
+      case Alone():
+        final alone = '**${term('alone', sozinho)}**';
+        return thing == null
+            ? '$ele estava $alone $naArea.'
+            : '$ele estava $alone $naArea; $thing não estava lá.';
+      case AloneWith(:final List<int> others):
+        final gone = thing == null || others.contains(c.victim)
+            ? '.'
+            : '; $thing não estava lá.';
+        final names = <String>[
+          for (final int p in others) quem(c, p, mode, about: find),
+        ];
+        return '$ele estava **${term('alonewith', '$sozinho com')}** '
+            '${joined(names, 'e')} $naArea$gone';
+      case Others(who: final Selector sel, :final int count):
+        // Only "outras pessoas" counts the thing: it is no man and no
+        // woman.
+        if (thing != null && sel.gender == null && sel.trait == null) {
+          return count == 0
+              ? '$ele não estava com '
+                    '**${term('others', 'mais ninguém')}** $naArea; '
+                    '$thing não estava lá.'
+              : 'Contando $thing, ${ele.toLowerCase()} estava com '
+                    'exatamente **$count** '
+                    '${term('others', count == 1 ? 'outro' : 'outros')} '
+                    '$naArea.';
+        }
+        final (String word, bool fem) = gente(
+          c,
+          mode,
+          sel,
+          count == 0 ? 1 : count,
+        );
+        final look = comLook(sel);
+        if (count == 0) {
+          return '$ele **não** estava com ${fem ? 'nenhuma' : 'nenhum'} '
+              '${term('others', fem ? 'outra' : 'outro')} $word$look '
+              '$naArea.';
+        }
+        final outros = '${fem ? 'outra' : 'outro'}${count == 1 ? '' : 's'}';
+        return '$ele estava com exatamente **$count** '
+            '${term('others', outros)} $word$look $naArea.';
+      case OnlyOne(:final CellTest test):
+        final only =
+            '$ele era ${male ? 'o' : 'a'} '
+            '**${term('only', male ? 'único' : 'única')}** que '
+            '${phrase(c, test, Dono.grupo)}';
+        return thing == null
+            ? '$only.'
+            : '$only; $thing ${phrase(c, test, thingDono, neg: true)}.';
+      case AllOthers(:final CellTest test):
+        // Denied of everyone else is said with "ninguém": "Ninguém além
+        // dela estava na Cozinha".
+        if (test is Not) {
+          return '**${term('except', 'Ninguém além')}** $dele '
+              '${phrase(c, test.inner, Dono.grupo)}'
+              '${thing == null ? '' : ', nem $thing'}.';
+        }
+        return '**${term('except', 'Todos, menos')}** '
+            '${ele.toLowerCase()}, '
+            '${phrase(c, test, Dono.grupo, plural: true)}'
+            '${thing == null ? '' : ', e $thing também'}.';
+      case Count(:final CellTest test, :final int count):
+        final (String word, _) = gente(c, mode, const Selector.any(), count);
+        final they = thing == null
+            ? '${term('general', 'Exatamente')} **$count** $word'
+            : 'Contando $thing, ${term('general', 'exatamente')} **$count**';
+        return '$they ${phrase(c, test, Dono.grupo, plural: count != 1)}.';
+      case More(:final int more, :final int fewer):
+        final (String word, _) = gente(c, mode, const Selector.any(), 2);
+        return thing == null
+            ? 'Havia **${term('general', 'mais')}** $word '
+                  '${emArea(c, more)} do que ${emArea(c, fewer)}.'
+            : 'Contando $thing, havia **${term('general', 'mais')}** '
+                  '${emArea(c, more)} do que ${emArea(c, fewer)}.';
+      case Group(who: final Selector sel, :final CellTest test):
+        // "Every man was not in the Kitchen" is said with "nenhum".
+        if (test is Not) {
+          return '${nenhumDeles(c, mode, sel)} '
+              '${phrase(c, test.inner, Dono.grupo)}.';
+        }
+        return '${todos(c, mode, sel)} '
+            '${phrase(c, test, Dono.grupo, plural: true)}.';
+      case Negated(:final Clue inner):
+        return 'Isto é **falso**: ${sentence(c, inner, mode, about)}';
+    }
+  }
+
+  @override
+  String ruleLine(String rule) => 'Regra: $rule';
+
+  /// [mode] changes nothing here: the rule against touching says
+  /// "Ninguém", which is who every other sentence of this language names
+  /// in every story (the cats and the friends of Christmas too), and it
+  /// holds for the silent piece as well, which is no cat.
+  @override
+  List<String> rules(CaseDef c, Mode mode) {
+    final out = <String>[];
+    if (c.isFull) {
+      for (var g = 0; g < c.grids.length; g++) {
+        final grid = c.grids[g];
+        final where = c.grids.length > 1 ? ' da $grade ${gridName(c, g)}' : '';
+        final rows = grid.rows - grid.cols;
+        if (rows == 1) {
+          out.add('**1** linha$where fica vazia.');
+        } else if (rows > 1) {
+          out.add('**$rows** linhas$where ficam vazias.');
+        } else if (rows == -1) {
+          out.add('**1** coluna$where fica vazia.');
+        } else if (rows < -1) {
+          out.add('**${-rows}** colunas$where ficam vazias.');
+        }
+      }
+    }
+    if (c.noTouch) out.add(semVizinhos(full: true));
+    if (c.liar) out.add('Exatamente **uma** afirmação é **falsa**.');
+    return out;
+  }
+
+  /// "Ninguém estava em um quadrado vizinho ao de outro", and with [full]
+  /// "nem na diagonal". The same words in the rule and in a hint.
+  String semVizinhos({bool full = false}) =>
+      'Ninguém estava ${emUm(_quadrado)} quadrado vizinho ao de outro'
+      '${full ? ', **nem na diagonal**' : ''}.';
+}

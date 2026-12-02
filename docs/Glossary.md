@@ -1,6 +1,6 @@
 # Glossary
 
-Written 2026-11-24. The words used across the docs and the code, each with one meaning.
+Written 2026-11-24, checked against the code on 2026-12-01. The words used across the docs and the code, each with one meaning.
 Player-facing words are defined in `docs/GameRules.md` section 4; this file covers the words
 we use when building the game.
 
@@ -14,7 +14,7 @@ we use when building the game.
 | **grid** | A rectangle of squares with its own rows and columns. A case has one or two. |
 | **square** | One position of a grid. `Cell` in code. Players never see the word "cell". |
 | **missing square** | A position cut out of an irregular grid; written `---`. It does not exist. |
-| **row, column** | Rows are numbered from the top, columns lettered from the left. In code both count from 0. |
+| **row, column** | Rows are numbered from the top, columns from the left (lettered until 2026-12-01). In code both count from 0. |
 | **line** | A row or a column. |
 | **area** | A named, connected group of squares on one grid (Kitchen, Pond). The genre's older word is "room". |
 | **wall** | A side of a square that lies on the grid outline or between two areas. |
@@ -23,14 +23,18 @@ we use when building the game.
 | **object** | A thing drawn on one or more squares. |
 | **kind** | The type of an object (chair, tree). Rules and clues speak of kinds, never of one particular object. |
 | **sit / block** | The two sorts of kind: one a person can be on, one that makes its square unusable. |
-| **wide object** | An object drawn across two touching squares. |
-| **instance mark** | The third character of a square in the case text; ties the squares of one wide object together for drawing. |
+| **wide object**, **long object** | An object of more than one square: two or three in a line. A **cornered object** is three squares round a corner. It is one object: someone on it is on it and not beside it (GEN-047, 2026-12-01); for anyone else it counts square by square (GEN-046). `KindSpec.wide` in code. |
+| **shape** | The squares an object covers: one, two in a line, three in a line, three round a corner. `Shape` in code. One name can have a second shape (`KindSpec.also`: a fence straight or turned, owner, 2026-12-01); the generator chooses per object. |
+| **landmark** | An object an area has at most one of: a fireplace, a fountain, a vehicle (GEN-045, 2026-12-01). |
+| **instance mark** | The third character of a square in the case text; ties the squares of one long or cornered object together, for drawing and for the check of a shipped case. |
+| **head**, **letter** | The two ways the game shows a person, chosen in the menu, never both at once (2026-12-01): the head in a ring of the person's colour, or a disc of that colour with the letter. |
 | **setting** | The place a case happens in (Home, Beach...); supplies area names, kinds and art. |
 | **cast** | The people of a case. |
 | **suspect** | A person who is not the victim. |
 | **victim** | The one person who makes no statement. |
+| **silent piece** | The piece in the victim's place in any mode: the victim, the mouse or kitten, a wallet or another find, or what is lost at Christmas (`findOf`, `lib/engine/story.dart`). It has a gold ring on the grid. |
 | **murderer** | The one other person in the victim's area in the solution. |
-| **trait** | A visible feature of a person (hat, glasses) that a clue may name. |
+| **trait** | A visible feature of a person that a clue may name; the game calls them **looks**: hat, glasses, scarf in every mode (`allLooks`, 2026-12-01). |
 
 ## Clues
 
@@ -43,7 +47,7 @@ we use when building the game.
 | **test** | A yes/no question about one square ("is it in the Kitchen?"). `CellTest` in code. Most statements are a test on the speaker's square. |
 | **selector** | Which people a counting clue is about: anyone, men, women, people with or without a trait. |
 | **notation** | The compact form of a clue in the case text (`A is beside t`). |
-| **wording** | The sentence shown to the player, built from the clue object by `wording.dart`. |
+| **wording** | The sentence shown to the player, built from the clue object by the wording in use (`lib/engine/lang/`, asked through `lib/engine/wording.dart`; since 2026-12-01). |
 | **clue family** | A group of clue types the generator treats alike (area, beside, direction...), with the tier it first appears in and a draw weight. |
 
 ## Solving
@@ -65,13 +69,14 @@ we use when building the game.
 | **contradiction** | A state in which some person has no square left. |
 | **hardest technique** | The highest technique on the ladder among a case's steps; decides its tier. |
 | **score** | The sum of the weights of a case's steps. Recorded, not yet used. |
+| **hint walk** | A hint as the game tells it on its own grid: the squares one person can still be on and the steps that take them away (`hintWalk`, `lib/engine/hint_story.dart`, 2026-12-01). |
 
 ## Generating
 
 | Term | Meaning |
 |---|---|
-| **tier** | A difficulty level: tutorial, easy, normal, hard, expert. |
-| **pack** | All the shipped cases of one tier; one generated Dart file. |
+| **tier** | A difficulty level: tutorial, easy, normal, hard, expert, huge; the player sees tutorial as "Very easy" and huge as "Very hard". `Tier` in `lib/engine/tier.dart`. |
+| **pack** | All the shipped cases of one tier, one generated Dart file; and the Christmas pack, one file over all six levels. |
 | **campaign** | The plan of every pack: the list of slots. |
 | **slot** | One planned case: id, tier, setting, grid shapes, flags, seed and title index. `GenConfig` in code. |
 | **title index** | The number that picks a slot's title; every index gives a different title, so no pack repeats one. |
@@ -87,3 +92,18 @@ we use when building the game.
 | **sweep** (honest check) | Re-checking every stored case from its text alone: parses, one solution, solved by logic in its tier, every suspect speaks, no clue to spare, and the later pack rules (the full list is in `docs/Testing.md` section 3). `checkShipped`; run by `tool/check_cases.dart` and the data tests. |
 | **GEN register** | The machine-checked engine and generator requirements in `docs/requirements/gen/`; each is cited by a test. |
 | **probe** | Generating only the first few slots of each tier to read the funnel. |
+
+## Languages (added 2026-12-01)
+
+| Term | Meaning |
+|---|---|
+| **Wording** | A language as the game speaks it: a class implementing `Wording` (`lib/engine/lang/words.dart`), with one member for every thing the game says. English (UK) is `WordingEnGb`. |
+| **The wording in use** | `words`: the one wording every sentence comes from at a given moment (`lib/engine/lang/lang.dart`). |
+| **Key** (of a name) | The English name a case stores ("Kitchen", "long table", "Curious"). A language looks its own name up by it; the key never changes with the language. |
+| **Mark** | What a sentence carries besides its words: `**bold**`, and `[[term|words]]`, a link to a glossary term or an object written by the wording itself (`lib/engine/lang/marks.dart`). |
+| **Catalogue** | The one list of everything a wording must be able to say (`lib/engine/lang/catalogue.dart`). An entry is a **saying**; a statement's **kind** is what it says whatever its grammar, its **form** the shape within the kind (he or she, denied, one or many). |
+| **Stub** (of a language) | The file a language has before it is written: a `WordingTodo`, in the list of languages but not on the menu. None today: all eight languages are written (2026-12-01). |
+| **Ready** | `Wording.ready`: the language is complete and the menu offers it. |
+| **Review prompt** | The file written by `tool/write_review.dart` for a native reader: everything a language says beside its English. |
+| **Marked language** | The tests' own language: English with a mark before everything it says, used to prove that every text on a screen comes from the wording. |
+

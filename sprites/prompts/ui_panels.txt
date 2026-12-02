@@ -1,0 +1,52 @@
+Create ONE pixel-art sheet of eleven PANELS AND FRAMES for the game's interface for the game described below.
+
+ABOUT THE GAME
+
+These sprites are for "Detective Sudoku", a cosy murder-mystery logic puzzle for phones. The screen shows a small map seen from above: a grid of square cells divided into named areas (Kitchen, Garden, Pond...) by thick walls. Objects stand on some cells. The player reads short clues ("She was beside a table", "He was on a chair") and places one suspect token per row and column until only one square is left for the victim; whoever shared the victim's area is the murderer. The mood is a board game on a rainy afternoon: warm, tidy, friendly. Nothing is shown of the crime itself.
+
+In the game one cell is drawn 30-56 pixels wide, so everything must read instantly at that size, and the player must be able to tell at a glance WHICH object is on a cell, because the clues name objects.
+
+ART STYLE
+
+- Crisp, low-resolution retro RPG pixel art, like a classic 16-bit game.
+- Crisp square pixels, a dark 1-2 pixel outline, a limited warm palette, subtle pixel shading only.
+- No anti-aliasing, no blur, no gradients, no painterly rendering, no smooth vector edges, no 3D, no photorealism.
+- Hand-made look: simple shapes, a few well-chosen details, the same outline weight and the same light direction (from the top left) on every drawing.
+- Cosy and family-friendly: no blood, no weapons, no bodies, nothing frightening.
+
+WHAT THESE ARE FOR
+
+These are the backgrounds of the game's cards, buttons and bars. The game STRETCHES each of them to the size it needs: it keeps the border and the corners as they are drawn and stretches only the middle. So each panel is drawn as ONE SQUARE with:
+- a BORDER AND CORNERS that carry all the decoration, and are NARROW: no thicker than a tenth of the panel on any side;
+- a MIDDLE that is completely PLAIN: one flat colour from border to border, with no pattern, no shading, no lines, no picture and no fold. Anything drawn in the middle would be stretched and spoilt.
+
+Each panel is an exact SQUARE, centred in its cell and filling about 80% of the cell's shorter side; all are the same size. Sharp pixels, straight edges. A shadow, where one is asked for, is a FLAT darker strip that is part of the panel, never a soft or see-through shadow.
+
+COLOURS. The warm, limited palette of the game's objects: cream (near #F3E7CF) for anything light, never pure white; a dark warm brown-black (near #2B2320) for outlines; warm wood browns, brass gold (near #D9A441), a muted brick red (near #C8463C), a leaf green (near #5E9E4A), a soft teal-blue (near #4E8FA6). Flat fills with one darker tone for shading; no gradients, no glow, no soft shadow, no transparency.
+
+NO TEXT. No letters, no words, no numbers, no signature anywhere on the image: the game is in eight languages and writes every word itself.
+
+WHAT TO DRAW - 12 CELLS, LEFT TO RIGHT, ROW BY ROW
+
+(The words in capitals before each colon only say what the drawing means. Write NOTHING of them on the image.)
+
+Row 1: 1. CARD: a sheet of pale cream PAPER with a thin dark 2-pixel border, slightly rounded corners, and a flat darker strip 3 pixels wide along its bottom and right edge as its shadow; 2. CARD, SELECTED: the same paper card with a THICK border, 6 pixels, in brick red inside the dark outline; 3. CARD, DONE: the same paper card GREYED: pale warm grey paper, a thin grey-brown border, no red; 4. HINT NOTE: a pale YELLOW NOTE of paper with a thin dark border, its top-right corner folded over as a small dog-ear, and a small red PIN head in its top-LEFT corner, sitting on the border (in the corner, not in the middle of an edge: the edges are stretched).
+Row 2: 5. CERTIFICATE: a cream panel with a DOUBLE border, a dark outer line and a brass-gold inner line, and a small brass-gold ornament in each of the four corners; 6. BUTTON: a raised button, teal-blue, with a dark outline, rounded corners, a lighter strip along its top edge and a darker strip along its bottom edge; 7. BUTTON, PRESSED: the same button pushed in: a darker teal-blue, the darker strip along its TOP edge and the lighter one along its bottom; 8. TAB, SELECTED: a tab like the tab of a file folder, cream, with a dark border on its top and two sides, rounded top corners, and NO border along its bottom edge (it joins the page below).
+Row 3: 9. TAB, NOT SELECTED: the same tab in a darker sand colour, with a dark border on all four sides; 10. BOTTOM BAR: a strip of dark warm WOOD with a lighter line along its top edge and a dark outline: a wooden shelf seen from the front; 11. PAPER BACKGROUND, THE EXCEPTION ON THIS SHEET: a plain square of pale warm PAPER (near #EADFC8, clearly darker than white) with a very faint grain of slightly darker specks, and NO border, NO outline, NO corners, NO shadow: it is repeated side by side in all directions and must run on without a seam, so its four edges are plain paper like its middle; 12. leave this cell EMPTY (plain white).
+
+SHEET LAYOUT - ONE IMAGE, 4 COLUMNS x 3 ROWS
+
+- ONE image with the aspect ratio 4:3, divided into EXACTLY 4 columns x 3 rows = 12 cells OF EQUAL SIZE: every column has the same width and every row the same height.
+- With this aspect ratio every cell is exactly square.
+- Draw the cell borders as THIN 1-PIXEL SOLID BLACK LINES (#000000) between all cells and around the outside edge, so every cell is a closed box.
+- The background inside every cell is plain solid WHITE (#FFFFFF). It is cut away afterwards, so draw NO floor, NO grass, NO shadow and NO scenery behind anything.
+- NO PURE WHITE INSIDE A DRAWING: white is cut away by colour. Use cream, pale grey or pale blue instead, and give every drawing a dark 1-2 pixel outline all the way round.
+- No text, labels, numbers or arrows anywhere on the image.
+- One drawing per cell, centred. NOTHING touches a grid line.
+
+FINAL CHECK
+
+- 4 x 3 equal cells, thin black grid, white background, no pure white inside a drawing.
+- Every panel is a square with a narrow border and a completely plain flat middle.
+- The paper background has no border at all and is not white.
+- No words anywhere.

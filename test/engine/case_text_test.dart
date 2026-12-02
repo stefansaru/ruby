@@ -61,6 +61,31 @@ void main() {
     expect(writeCase(parseCase(writeCase(full))), writeCase(full));
   });
 
+  test('GEN-009 a kind code can be a digit: a place with more than '
+      'twenty-six kinds of object needs them', () {
+    // Since the evening of 2026-12-01 (home, cabin, workshop, village).
+    // The code and the instance mark are two places of a square, so the
+    // digit 1 can be both.
+    final text = starterCase
+        .replaceFirst('kind c sit chair', 'kind 1 sit chair')
+        .replaceFirst('G.. Gc. K.. Kt.', 'G.. G11 K.. Kt.')
+        .replaceFirst('P.. G.. K.. K..', 'P.. G11 K.. K..')
+        .replaceFirst('clue A is on c', 'clue A is on 1');
+    expect(text, isNot(starterCase));
+    final c = parseCase(text);
+    final chair = c.kinds.firstWhere((ObjectKind k) => k.name == 'chair');
+    expect(chair.code, '1');
+    expect(
+      c.cells.where((Cell x) => x.kind == c.kinds.indexOf(chair)),
+      hasLength(2),
+    );
+    expect(c.sameObject(5, 9), isTrue);
+    final written = writeCase(c);
+    expect(written, contains('kind 1 sit chair'));
+    expect(written, contains('clue A is on 1'));
+    expect(writeCase(parseCase(written)), written);
+  });
+
   group('GEN-006 the parser is the validator', () {
     test('unknown names are refused', () {
       expect(

@@ -30,11 +30,15 @@ environment:
 dependencies:
   flutter:
     sdk: flutter
+  # Material's own words (the Back tooltip) in the language of the game.
+  flutter_localizations:
+    sdk: flutter
 
   # The following adds the Cupertino Icons font to your application.
   # Use with the CupertinoIcons class for iOS style icons.
   cupertino_icons: ^1.0.8
   shared_preferences: ^2.5.6
+  audioplayers: ^6.8.1
 
 dev_dependencies:
   flutter_test:
@@ -57,6 +61,31 @@ flutter:
   # included with your application, so that you can use the icons in
   # the material Icons class.
   uses-material-design: true
+
+  # Cut from sprites/ by tool/cut_sheets.py; never edited by hand.
+  assets:
+    - assets/art/floors/
+    - assets/art/objects/
+    - assets/art/wide/
+    - assets/art/people/
+    - assets/art/cats/
+    - assets/art/christmas/
+    # Heads on one template and the looks laid over them (docs/Art.md
+    # section 12), since the evening of 2026-12-01.
+    - assets/art/people_heads/
+    - assets/art/cats_heads/
+    - assets/art/christmas_heads/
+    - assets/art/overlays/
+    # The licences of the four fonts below, shown on the Licences page.
+    - assets/licenses/
+    # The sound effects, dropped in by `py -3 tool/convert_sounds.py` from
+    # the owner's files in sounds/ (docs/features/Sound.md). The game plays
+    # the ones that are there and is silent for the rest.
+    - assets/sounds/
+    - assets/art/things/
+    # The art of the screens (icons, marks, panels, paper, stamps), cut
+    # on the night of 2026-12-01; switched into the screens in a later round.
+    - assets/art/ui/
 
   # To add assets to your application, add an assets section, like this:
   # assets:
@@ -88,3 +117,31 @@ flutter:
   #
   # For details regarding fonts from package dependencies,
   # see https://flutter.dev/to/font-from-package
+
+  # The four fonts of the game, each with one job; the player cannot
+  # change them (owner, 2026-12-01; APP-UX-009, lib/theme/faces.dart).
+  # All SIL Open Font License 1.1 (docs/Licences.md).
+  #
+  # VT323 is the text and Jersey 15 everything bold; from
+  # github.com/google/fonts (ofl/vt323, ofl/jersey15). Each has every
+  # letter of the eight languages (checked on the files, 2026-12-01).
+  fonts:
+    - family: VT323
+      fonts:
+        - asset: assets/fonts/VT323-Regular.ttf
+    - family: Jersey 15
+      fonts:
+        - asset: assets/fonts/Jersey15-Regular.ttf
+    # The names of the areas on the grid (owner, 2026-12-01: it fits
+    # better). A variable font: its width axis narrows a long name before
+    # the name is shrunk. From github.com/google/fonts (ofl/tiny5).
+    # Also the numbers round the grid.
+    - family: Tiny5
+      fonts:
+        - asset: assets/fonts/Tiny5.ttf
+    # The letters placed on the grid: lettered discs and the marks of a
+    # hint. The Square style of Geist Pixel, the one of its five that
+    # stays solid on a small disc. From github.com/vercel/geist-pixel-font.
+    - family: Geist Pixel
+      fonts:
+        - asset: assets/fonts/GeistPixel-Square.ttf

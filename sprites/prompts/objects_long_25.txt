@@ -1,0 +1,62 @@
+Create ONE pixel-art sheet of seven drawings of LARGE OBJECTS (FENCE, LONG BENCH, LONG SOFA and LOG PILE), each covering several squares of the map, for the game described below.
+
+ABOUT THE GAME
+
+These sprites are for "Detective Sudoku", a cosy murder-mystery logic puzzle for phones. The screen shows a small map seen from above: a grid of square cells divided into named areas (Kitchen, Garden, Pond...) by thick walls. Objects stand on some cells. The player reads short clues ("She was beside a table", "He was on a chair") and places one suspect token per row and column until only one square is left for the victim; whoever shared the victim's area is the murderer. The mood is a board game on a rainy afternoon: warm, tidy, friendly. Nothing is shown of the crime itself.
+
+In the game one cell is drawn 30-56 pixels wide, so everything must read instantly at that size, and the player must be able to tell at a glance WHICH object is on a cell, because the clues name objects.
+
+ART STYLE
+
+- Crisp, low-resolution retro RPG pixel art, like a classic 16-bit game.
+- Crisp square pixels, a dark 1-2 pixel outline, a limited warm palette, subtle pixel shading only.
+- No anti-aliasing, no blur, no gradients, no painterly rendering, no smooth vector edges, no 3D, no photorealism.
+- Hand-made look: simple shapes, a few well-chosen details, the same outline weight and the same light direction (from the top left) on every drawing.
+- Cosy and family-friendly: no blood, no weapons, no bodies, nothing frightening.
+
+WHAT THESE ARE FOR
+
+Most objects of the game fill one map cell. These are bigger: each covers TWO or THREE neighbouring cells. The game treats every cell of an object separately, so an object must be spread EVENLY over its cells: cut into squares, every square holds an equal part of it, no square is nearly empty, and each part still reads as part of that object when seen alone.
+
+HORIZONTAL AND VERTICAL ARE TWO DRAWINGS. An object can lie left to right in a room or run top to bottom. The game does NOT rotate pictures, so each direction is its own drawing. The VERTICAL drawing is the SAME object as the horizontal one, turned a quarter turn in the room and drawn again from the same camera, with the light still coming from the top left. It is NOT the horizontal picture rotated: anything seen from the front keeps a front face towards the bottom of the cell, and things lying on it stay upright.
+
+TWO VARIANTS. Each object is drawn in two variants, so that two rooms do not look the same. Both variants are the SAME KIND of thing, the same size and the same shape: the player must read the same word for both. They differ in colour and in one or two details, as listed.
+
+Attach `objects_long` and `objects_long_2`, the sheets already in the game, as references: they show these objects as they are in the game. Attach `objects_long_4` and `objects_long_9` too. THIS SHEET IS A SECOND TRY of some drawings of these objects. What went wrong the first time: the standing fence: it looks like a railway track or a ladder lying on the ground: two long rails with evenly spaced cross-pieces. the standing long bench: it reads as a tall slatted crate or a door standing on two legs, not as a bench running away from the viewer. the lying long sofa: it is twice as long as it is deep, not three times: over three squares it covers the middle one and half of each end one. the lying log pile: it is twice as long as it is high, not three times: over three squares it covers the middle one and half of each end one. Do not repeat that; follow the description of each object below exactly. Same pixel style, outline and colours as the drawings on the reference sheets.
+
+THE VIEW. Each object says how it is seen. FROM STRAIGHT ABOVE is a flat plan view, with no front and no side face. FROM THE FRONT AND ABOVE is the view of the game's furniture: mostly the top, and below it a low front face. Keep to the view given for the object in all its drawings. No cast shadow under anything, except the narrow ground shadow the fence asks for.
+
+THE OBJECTS
+
+- FENCE - THREE squares in a line. A wooden PICKET FENCE: a tight row of pointed pickets on two rails, with a square post at each end and at each third of its length. THE STANDING FENCE is the same picket fence as the lying one on the reference sheet, now RUNNING AWAY FROM THE VIEWER, from the bottom of the cell to the top. The camera is where it always is in this game: in front and a little above. So you look ALONG the fence, and it is STANDING UP on the ground. Draw: FOUR square POSTS with pointed caps, one behind the other up the cell (one at each end, one at each third), every post the same size (no perspective), each showing its cap and its FRONT FACE as a short upright stake; and between each two posts the row of pickets seen edge-on from above: ONE NARROW upright band, narrower than a post, made of small pointed picket tops packed close like beads on a string, with the rail as one dark line down its middle. Along the RIGHT side of the whole fence a narrow flat grey-brown SHADOW lies on the ground, which shows that the fence stands up. It must NOT look like a railway track or a ladder: there are NOT two long parallel rails, and there are NO evenly spaced cross-pieces or rungs lying flat between rails. A fence is thin: this drawing is as tall as three squares and may be much narrower than one square, which is right. Its ground shadow is part of the drawing and is the only shadow on the sheet. IT BLOCKS ITS SQUARES, nobody can be on it: draw it DARKER, solid and heavy, its whole top taken up, so that there is plainly no room to stand. Variant 1 has the colours of the one ALREADY DRAWN and shown on the reference sheet (dark brown wood). Variant 2: painted cream-white.
+- LONG BENCH - THREE squares in a line. A LONG wooden BENCH with no back, seen from above: slats running along its length, in three equal sections, one per cell, each plain and empty. THE STANDING BENCH is the same backless bench as the lying one on the reference sheet, now RUNNING AWAY FROM THE VIEWER, from the bottom of the cell to the top, seen from in front and a little above. Draw: a long NARROW SEAT of three or four slats that run the whole length, top to bottom, plain and flat, its three sections marked only by a thin seam line (NO raised cross-bars on the seat: those made it look like a crate or a door); at the NEAR end, at the bottom, the end face of the seat and TWO SHORT LEGS under it; and a short leg peeking out at the left and at the right at each third of its length. It is LOW: it lies along the ground like a plank on short legs and does not stand upright. The seat is light and free, so that a round token can be on each of its three squares. A PERSON CAN BE ON IT: draw it LIGHT, WARM, low and rounded, and give EACH of its squares a plain, flat, empty place in its middle, big enough to carry a round token. Variant 1 has the colours of the one ALREADY DRAWN and shown on the reference sheet (pale honey-coloured wood). Variant 2: park-green painted slats on dark iron ends.
+- LONG SOFA - THREE squares in a line. A LONG THREE-SEAT SOFA seen from the front and above: a low backrest, an armrest at each end and three flat plain seat cushions, one per cell. THE LYING SOFA must be LONG: exactly THREE TIMES as wide as it is deep, a wide low strip. Three seat cushions side by side, each as wide as the sofa is deep, one per square, with only a thin armrest at each end. The first try was only twice as wide as deep. A PERSON CAN BE ON IT: draw it LIGHT, WARM, low and rounded, and give EACH of its squares a plain, flat, empty place in its middle, big enough to carry a round token. Variant 1 has the colours of the one ALREADY DRAWN and shown on the reference sheet (mustard yellow). Variant 2: plum purple with cream piping.
+- LOG PILE - THREE squares in a line. A LOG PILE seen from the front and above: a long neat stack of cut firewood, the round ends of the logs showing, tall and solid. THE LYING LOG PILE must be LONG AND LOW: exactly THREE TIMES as long as it is high. A long low stack seen from the front, the round cut ends of the logs towards the viewer: about fifteen log ends in the bottom row and only two or three rows high, with the bark of the top logs showing above. The first try was only twice as long as high. IT BLOCKS ITS SQUARES, nobody can be on it: draw it DARKER, solid and heavy, its whole top taken up, so that there is plainly no room to stand. Variant 1 has the colours of the one ALREADY DRAWN and shown on the reference sheet (brown bark with pale ends). Variant 2: birch logs with cream-white bark and a little moss.
+
+WHAT TO DRAW - 9 CELLS, LEFT TO RIGHT, ROW BY ROW
+
+Row 1: 1. FENCE, VARIANT 1 (dark brown wood), VERTICAL: running top to bottom over three squares, a tall drawing THREE TIMES as tall as it is wide, filling the height of the cell; 2. FENCE, VARIANT 2 (painted cream-white), VERTICAL: running top to bottom over three squares, a tall drawing THREE TIMES as tall as it is wide, filling the height of the cell; 3. LONG BENCH, VARIANT 1 (pale honey-coloured wood), VERTICAL: running top to bottom over three squares, a tall drawing THREE TIMES as tall as it is wide, filling the height of the cell.
+Row 2: 4. LONG BENCH, VARIANT 2 (park-green painted slats on dark iron ends), VERTICAL: running top to bottom over three squares, a tall drawing THREE TIMES as tall as it is wide, filling the height of the cell; 5. LONG SOFA, VARIANT 2 (plum purple with cream piping), HORIZONTAL: lying left to right over three squares, a wide drawing THREE TIMES as wide as it is tall, filling the width of the cell; 6. LOG PILE, VARIANT 1 (brown bark with pale ends), HORIZONTAL: lying left to right over three squares, a wide drawing THREE TIMES as wide as it is tall, filling the width of the cell.
+Row 3: 7. LOG PILE, VARIANT 2 (birch logs with cream-white bark and a little moss), HORIZONTAL: lying left to right over three squares, a wide drawing THREE TIMES as wide as it is tall, filling the width of the cell; 8. leave this cell EMPTY (plain white); 9. leave this cell EMPTY (plain white).
+
+SHEET LAYOUT - ONE IMAGE, 3 COLUMNS x 3 ROWS
+
+- ONE image with the aspect ratio 1:1, divided into EXACTLY 3 columns x 3 rows = 9 cells OF EQUAL SIZE: every column has the same width and every row the same height.
+- With this aspect ratio every cell is exactly square.
+- Draw the cell borders as THIN 1-PIXEL SOLID BLACK LINES (#000000) between all cells and around the outside edge, so every cell is a closed box.
+- The background inside every cell is plain solid WHITE (#FFFFFF). It is cut away afterwards, so draw NO floor, NO grass, NO shadow and NO scenery behind anything.
+- NO PURE WHITE INSIDE A DRAWING: white is cut away by colour. Use cream, pale grey or pale blue instead, and give every drawing a dark 1-2 pixel outline all the way round.
+- No text, labels, numbers or arrows anywhere on the image.
+- The cells are all of ONE size, and each holds ONE drawing, centred. What matters is that EACH DRAWING HAS ITS TRUE SHAPE (a lying drawing of two squares is twice as wide as tall, a corner piece is as wide as it is tall) and that all drawings are at one scale; a drawing is never stretched to the shape of its cell. NOTHING touches a grid line.
+- A HORIZONTAL drawing is a wide strip across the middle of its cell, reaching almost from the left side to the right side; the cell stays white above and below it. A VERTICAL drawing is a tall strip down the middle of its cell, reaching almost from top to bottom; the cell stays white to its left and right.
+- An object of two squares is exactly TWICE as long as it is thick, one of three squares exactly THREE TIMES. Cut into squares, every square holds an equal part of it.
+- All drawings on the sheet are at ONE scale: a square of an object is the same size in every cell.
+
+FINAL CHECK
+
+- 3 x 3 equal cells, thin black grid, white background, no pure white inside a drawing.
+- Horizontal drawings are wide strips, vertical drawings tall strips, of the right length for two or three squares.
+- A vertical drawing is the object turned and drawn again, not the horizontal picture rotated.
+- Variant 2 is the same kind of object as variant 1 in other colours.
+- What a person can be on is light and has a free flat place on every square; what blocks is darker and full.
+- No text, labels, numbers or arrows.

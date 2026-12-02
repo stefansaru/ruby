@@ -1,0 +1,367 @@
+// The magnifying glass over the last square (APP-GAM-016): it pops in
+// after five seconds in which nobody touches the screen, only when the
+// session names a last square; any touch takes it away; putting the last
+// piece on that square lets it linger, pop out, and the piece then
+// pulses. Also the two places that take their drawing from the art of
+// the screens when there is one (`UiArt`).
+import 'dart:ui' as ui;
+
+import 'package:flutter/material.dart';
+import 'package:flutter_test/flutter_test.dart';
+import 'package:ruby/data/cases.dart';
+import 'package:ruby/engine/case_text.dart';
+import 'package:ruby/engine/model.dart';
+import 'package:ruby/engine/session.dart';
+import 'package:ruby/lessons/lessons.dart';
+import 'package:ruby/screens/case_screen.dart';
+import 'package:ruby/services/progress.dart';
+import 'package:ruby/services/store.dart';
+import 'package:ruby/widgets/art.dart';
+import 'package:ruby/widgets/case_grid.dart';
+import 'package:ruby/widgets/piece.dart';
+import 'package:ruby/widgets/ui_art.dart';
+
+import '../support/taps.dart';
+
+/// A small case whose people fill its one grid: the board leaves exactly
+/// one square for the last piece.
+(List<String>, CaseDef) _case() {
+  for (final pack in casePacks.values) {
+    for (final text in pack) {
+      final c = parseCase(text);
+      if (c.grids.length != 1 || c.grids.first.cols > 5 || c.liar) continue;
+      final s = CaseSession(c);
+      for (var p = 0; p < c.people.length; p++) {
+        if (p != c.victim) s.place(p, c.solution![p]);
+      }
+      if (s.lastSquare >= 0) return (<String>[text], c);
+    }
+  }
+  throw StateError('no such case');
+}
+
+Future<void> _open(
+  WidgetTester tester,
+  List<String> pack, {
+  bool reduced = false,
+}) async {
+  tester.view.physicalSize = const Size(400, 900);
+  tester.view.devicePixelRatio = 1;
+  addTearDown(tester.view.reset);
+  await tester.pumpWidget(
+    MaterialApp(
+      builder: (BuildContext context, Widget? child) => MediaQuery(
+        data: MediaQuery.of(context).copyWith(disableAnimations: reduced),
+        child: child!,
+      ),
+      home: CaseScreen(pack: pack, index: 0),
+    ),
+  );
+  await tester.pumpAndSettle();
+}
+
+CaseGrid _grid(WidgetTester tester) =>
+    tester.widget<CaseGrid>(find.byKey(const ValueKey<String>('grid-0')));
+
+Future<void> _place(WidgetTester tester, CaseDef c, int p, int cell) async {
+  final card = find.byKey(ValueKey<String>('person-${c.people[p].id}'));
+  await tester.ensureVisible(card);
+  await tester.pumpAndSettle();
+  await tester.tapAt(tester.getTopLeft(card) + const Offset(30, 30));
+  await tester.pump();
+  await tapSquare(tester, c, cell);
+  await tester.pump();
+}
+
+/// Everybody but the silent one on their square.
+Future<void> _allButLast(WidgetTester tester, CaseDef c) async {
+  for (var p = 0; p < c.people.length; p++) {
+    if (p != c.victim) await _place(tester, c, p, c.solution![p]);
+  }
+}
+
+const Duration _second = Duration(seconds: 1);
+
+void main() {
+  setUp(() => Progress.init(MemoryStore()));
+
+  testWidgets('APP-GAM-016 the glass pops in over the last square after '
+      'five seconds without a touch, not before, and a touch takes it away '
+      'and starts the wait again', (tester) async {
+    final (pack, c) = _case();
+    final last = c.solution![c.victim];
+    await _open(tester, pack);
+    // Nothing to show while more than one piece waits, however long.
+    await tester.pump(const Duration(seconds: 8));
+    expect(_grid(tester).glass, -1);
+
+    await _allButLast(tester, c);
+    expect(_grid(tester).glass, -1);
+    await tester.pump(const Duration(seconds: 4));
+    expect(_grid(tester).glass, -1, reason: 'four seconds are not five');
+    await tester.pump(const Duration(milliseconds: 1100));
+    expect(_grid(tester).glass, last);
+    // It pops: from nothing, past its size, to its size.
+    final pop = _grid(tester).glassPop!;
+    expect(pop.value, lessThan(0.5));
+    var most = 0.0;
+    for (var i = 0; i < 20; i++) {
+      await tester.pump(const Duration(milliseconds: 16));
+      if (pop.value > most) most = pop.value;
+    }
+    expect(most, greaterThan(1), reason: 'a little overshoot');
+    await tester.pumpAndSettle();
+    expect(pop.value, 1);
+
+    // Scrolling the cards is a touch: gone, and back five seconds later.
+    await tester.drag(find.byType(Scrollable).last, const Offset(0, -40));
+    await tester.pump();
+    expect(_grid(tester).glass, -1);
+    await tester.pump(const Duration(seconds: 4));
+    expect(_grid(tester).glass, -1);
+    await tester.pump(const Duration(milliseconds: 1100));
+    expect(_grid(tester).glass, last);
+    await tester.pumpAndSettle();
+
+    // A hint opens: the glass goes and stays away while the hint is open.
+    await tester.tap(find.byTooltip('Hint'));
+    await tester.pump();
+    expect(_grid(tester).glass, -1);
+    await tester.pump(const Duration(seconds: 7));
+    expect(_grid(tester).glass, -1);
+    await tester.tap(find.byKey(const ValueKey<String>('hint-close')));
+    await tester.pump();
+    await tester.pump(const Duration(milliseconds: 5100));
+    expect(_grid(tester).glass, last);
+    await tester.pumpAndSettle();
+    expect(tester.takeException(), isNull);
+  });
+
+  testWidgets('APP-GAM-016 with a mistake on the board the glass does not '
+      'appear', (tester) async {
+    final (pack, c) = _case();
+    final answer = c.solution!;
+    await _open(tester, pack);
+    // Two suspects on each other's squares, the rest right: one piece
+    // waits, but something is wrong.
+    for (var p = 0; p < c.people.length; p++) {
+      if (p == c.victim) continue;
+      await _place(tester, c, p, answer[p < 2 ? 1 - p : p]);
+    }
+    await tester.pump(const Duration(seconds: 12));
+    expect(_grid(tester).glass, -1);
+    await tester.pumpAndSettle();
+    expect(tester.takeException(), isNull);
+  });
+
+  testWidgets('APP-GAM-016 the last piece put on the square under the '
+      'glass: the glass lingers, pops out, and the piece pulses slowly, for '
+      'a while and not for ever', (tester) async {
+    final (pack, c) = _case();
+    final last = c.solution![c.victim];
+    await _open(tester, pack);
+    await _allButLast(tester, c);
+    await tester.pump(const Duration(milliseconds: 5100));
+    await tester.pumpAndSettle();
+    expect(_grid(tester).glass, last);
+    expect(_grid(tester).target, -1);
+
+    // The tap goes through the glass to the square: the selected piece,
+    // the last one, is placed, and the case is solved.
+    await tapSquare(tester, c, last);
+    await tester.pump();
+    expect(find.text('Case solved'), findsOneWidget);
+    // Still there for a moment.
+    expect(_grid(tester).glass, last);
+    expect(_grid(tester).glassPop!.value, 1);
+    await tester.pump(const Duration(milliseconds: 300));
+    expect(_grid(tester).glass, last);
+    // Then it shrinks away.
+    await tester.pump(const Duration(milliseconds: 200));
+    await tester.pump(const Duration(milliseconds: 100));
+    expect(_grid(tester).glassPop!.value, inExclusiveRange(0, 1));
+    await tester.pump(const Duration(milliseconds: 300));
+    expect(_grid(tester).glass, -1);
+    // And the found piece pulses: its size goes up and comes back, once
+    // in about 1.6 seconds.
+    expect(_grid(tester).target, c.victim);
+    expect(_grid(tester).steady, isFalse);
+    final pulse = _grid(tester).targetPulse!;
+    final seen = <double>[];
+    for (var i = 0; i < 16; i++) {
+      await tester.pump(const Duration(milliseconds: 100));
+      seen.add(pulse.value);
+    }
+    expect(
+      seen.reduce((double a, double b) => a > b ? a : b),
+      greaterThan(0.8),
+    );
+    expect(seen.toSet().length, greaterThan(8));
+    // It comes to rest by itself: the screen settles.
+    await tester.pumpAndSettle();
+    expect(_grid(tester).target, c.victim);
+    expect(tester.takeException(), isNull);
+  });
+
+  testWidgets('APP-GAM-016 solved without waiting for the glass: no glass, '
+      'and the last piece pulses all the same; Start again ends it', (
+    tester,
+  ) async {
+    final (pack, c) = _case();
+    await _open(tester, pack);
+    await _allButLast(tester, c);
+    await tapSquare(tester, c, c.solution![c.victim]);
+    await tester.pump();
+    expect(_grid(tester).glass, -1);
+    expect(_grid(tester).target, c.victim);
+    await tester.pump(_second);
+    await tester.tap(find.byTooltip('Start again'));
+    await tester.pump();
+    // Someone is on the board: Start again asks first (APP-GAM-005).
+    await tester.tap(find.byKey(const ValueKey<String>('restart-clear')));
+    await tester.pump();
+    expect(_grid(tester).target, -1);
+    await tester.pumpAndSettle();
+    await tester.pump(const Duration(seconds: 8));
+    expect(_grid(tester).glass, -1);
+  });
+
+  testWidgets('APP-GAM-016 with animations off the glass simply appears and '
+      'goes, and the found piece has a steady ring, no pulse', (tester) async {
+    final (pack, c) = _case();
+    final last = c.solution![c.victim];
+    await _open(tester, pack, reduced: true);
+    await _allButLast(tester, c);
+    await tester.pump(const Duration(milliseconds: 5100));
+    expect(_grid(tester).glass, last);
+    expect(_grid(tester).glassPop!.value, 1, reason: 'at once at full size');
+    await tapSquare(tester, c, last);
+    await tester.pump();
+    await tester.pump(const Duration(milliseconds: 500));
+    await tester.pump();
+    expect(_grid(tester).glass, -1);
+    expect(_grid(tester).target, c.victim);
+    expect(_grid(tester).steady, isTrue);
+    expect(_grid(tester).targetPulse!.isAnimating, isFalse);
+    await tester.pumpAndSettle();
+  });
+
+  testWidgets('APP-GAM-016 no glass while the walkthrough of a lesson '
+      'leads', (tester) async {
+    tester.view.physicalSize = const Size(400, 900);
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.reset);
+    await tester.pumpWidget(
+      MaterialApp(home: CaseScreen.lesson(lessons: lessons, index: 0)),
+    );
+    await tester.pumpAndSettle();
+    await tester.pump(const Duration(seconds: 12));
+    expect(_grid(tester).glass, -1);
+  });
+
+  testWidgets('the art of the screens is used where there is some: the '
+      'badge of a placed piece and the marks of a statement are drawings '
+      'when the art has them, and what the game draws when it has not', (
+    tester,
+  ) async {
+    addTearDown(() => Art.loaded.value = null);
+    final (pack, c) = _case();
+    // Without the art: icons before the statements, a badge drawn in code.
+    await _open(tester, pack);
+    await _place(tester, c, 0, c.solution![0]);
+    await tester.pumpAndSettle();
+    expect(find.byKey(const ValueKey<String>('mark-met')), findsNothing);
+    expect(find.byIcon(Icons.check_circle), findsWidgets);
+    PieceView piece() => tester.widget<PieceView>(
+      find.descendant(
+        of: find.byKey(ValueKey<String>('person-${c.people[0].id}')),
+        matching: find.byType(PieceView),
+      ),
+    );
+    expect(piece().badge, isNull);
+
+    // With substitute drawings under the names of `UiArt`.
+    late ui.Image tick;
+    late ui.Image cross;
+    late ui.Image open;
+    await tester.runAsync(() async {
+      Future<ui.Image> plain(Color colour) {
+        final recorder = ui.PictureRecorder();
+        Canvas(recorder)
+            .drawRect(const Rect.fromLTWH(0, 0, 8, 8), Paint()..color = colour);
+        return recorder.endRecording().toImage(8, 8);
+      }
+
+      tick = await plain(const Color(0xFF00FF00));
+      cross = await plain(const Color(0xFFFF0000));
+      open = await plain(const Color(0xFF888888));
+    });
+    Art.loaded.value = Art(<String, ui.Image>{
+      'ui/${UiArt.badgeRight}': tick,
+      'ui/${UiArt.badgeWrong}': cross,
+      'ui/${UiArt.markMet}': tick,
+      'ui/${UiArt.markBroken}': cross,
+      'ui/${UiArt.markOpen}': open,
+    });
+    await tester.pumpWidget(const SizedBox());
+    await _open(tester, pack);
+    await _place(tester, c, 0, c.solution![0]);
+    await tester.pumpAndSettle();
+    // The only badge is the cross of a wrong piece (owner, 2026-12-01: no
+    // green ticks on placed pieces).
+    expect(piece().badge, same(cross));
+    expect(find.byIcon(Icons.check_circle), findsNothing);
+    final met = find.byKey(const ValueKey<String>('mark-met'));
+    expect(met, findsWidgets);
+    expect(tester.widget<RawImage>(met.first).image, same(tick));
+    expect(find.byKey(const ValueKey<String>('mark-open')), findsWidgets);
+    final grid = find.descendant(
+      of: find.byKey(const ValueKey<String>('grid-0')),
+      matching: find.byType(CustomPaint),
+    );
+    bool drawn(ui.Image image) {
+      try {
+        expect(
+          grid,
+          paints..something(
+            (Symbol method, List<dynamic> arguments) =>
+                method == #drawImageRect && identical(arguments.first, image),
+          ),
+        );
+        return true;
+      } on TestFailure {
+        return false;
+      }
+    }
+
+    // Right: no badge on the grid.
+    expect(drawn(cross), isFalse);
+    expect(drawn(tick), isFalse);
+    // Lifted and put on a wrong square: the grid draws the cross image.
+    await tapSquare(tester, c, c.solution![0]);
+    await tester.pumpAndSettle();
+    final wrong = c.cells
+        .map((Cell x) => x.index)
+        .firstWhere(
+          (int x) =>
+              c.canOccupy(x) && x != c.solution![0] && c.cells[x].grid == 0,
+        );
+    await tapSquare(tester, c, wrong);
+    await tester.pumpAndSettle();
+    expect(drawn(cross), isTrue);
+    expect(tester.takeException(), isNull);
+  });
+
+  test('the names of the art of the screens are the files the art agent '
+      'cuts (docs/Art.md 12.10)', () {
+    expect(UiArt.badgeRight, 'mark_badge_tick');
+    expect(UiArt.badgeWrong, 'mark_badge_cross');
+    expect(UiArt.markMet, 'mark_check_tick');
+    expect(UiArt.markBroken, 'mark_check_cross');
+    expect(UiArt.markOpen, 'mark_check_open');
+    expect(UiArt.magnifier, 'magnifier');
+    // The glass: two squares wide, its lens at 0.35 of it, so its corner
+    // lies a fifth of a square outside the square it is over.
+    expect(UiArt.glassSide * UiArt.glassLens - 0.5, closeTo(0.2, 1e-9));
+  });
+}

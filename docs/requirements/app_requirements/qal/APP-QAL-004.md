@@ -24,7 +24,7 @@ Nothing built yet.
 None yet.
 
 ## Related Requirements
-- [APP-GAM-006](../../app_requirements/gam/APP-GAM-006.md) — Hint Ladder
+- [APP-GAM-006](../../app_requirements/gam/APP-GAM-006.md) — Hints on the Grid
 
 ## Related Docs
 - [Techniques.md](../../../Techniques.md)

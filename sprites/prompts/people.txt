@@ -1,0 +1,42 @@
+Create ONE pixel-art sheet of the PEOPLE TOKENS for the game described below.
+
+ABOUT THE GAME
+
+These sprites are for "Detective Sudoku", a cosy murder-mystery logic puzzle for phones. The screen shows a small map seen from above: a grid of square cells divided into named areas (Kitchen, Garden, Pond...) by thick walls. Objects stand on some cells. The player reads short clues ("She was beside a table", "He was on a chair") and places one suspect token per row and column until only one square is left for the victim; whoever shared the victim's area is the murderer. The mood is a board game on a rainy afternoon: warm, tidy, friendly. Nothing is shown of the crime itself.
+
+In the game one cell is drawn 30-56 pixels wide, so everything must read instantly at that size, and the player must be able to tell at a glance WHICH object is on a cell, because the clues name objects.
+
+ART STYLE
+
+- Crisp, low-resolution retro RPG pixel art, like a classic 16-bit game.
+- Crisp square pixels, a dark 1-2 pixel outline, a limited warm palette, subtle pixel shading only.
+- No anti-aliasing, no blur, no gradients, no painterly rendering, no smooth vector edges, no 3D, no photorealism.
+- Hand-made look: simple shapes, a few well-chosen details, the same outline weight and the same light direction (from the top left) on every drawing.
+- Cosy and family-friendly: no blood, no weapons, no bodies, nothing frightening.
+
+WHAT THESE ARE FOR
+
+Every suspect is a token on the map. A token carries NO colour of its own: draw every suspect token in the same neutral CREAM with a dark outline. THE LETTER: the game itself draws a round coloured spot with the suspect's LETTER over the LOWER HALF of each token. So the token carries NO letter, and also NO disc, medallion, badge, plate, button, pendant or name tag of any kind: its body is plain. The head, the face, the hair, the glasses and the hat lie entirely in the UPPER HALF of the token, so that the spot never covers them: give the token a large head that fills the upper half and a short, wide, PLAIN body that fills the lower half, with no detail that matters on it. What the token must show is only what clues can mention: whether it is a man or a woman, and whether it wears a HAT and/or GLASSES. Those must be readable at 30 pixels, so make the hat and the glasses large and dark. These are board-game pawns, not portraits: no detailed faces.
+
+WHAT TO DRAW - 12 CELLS, LEFT TO RIGHT, ROW BY ROW
+
+Row 1: 1. a WOMAN token: a round-headed pawn seen from above and slightly in front, shoulder-length hair, a simple dress shape; face left blank except two dot eyes; her body is plain, with nothing on it; 2. the same WOMAN wearing a wide-brimmed HAT; 3. the same WOMAN wearing round GLASSES; 4. the same WOMAN wearing the HAT and the GLASSES.
+Row 2: 5. a MAN token: the same pawn shape with short hair and a simple jacket shape; two dot eyes; the same plain body with nothing on it; 6. the same MAN wearing a flat-topped HAT; 7. the same MAN wearing round GLASSES; 8. the same MAN wearing the HAT and the GLASSES.
+Row 3: 9. the VICTIM marker: the same pawn as the others, STANDING UPRIGHT in exactly the same pose and size, but pale LILAC instead of cream, bald, with two small closed eyes (it has fainted; nothing gory). NO stars, NO halo, nothing floating above it, plain body. (The game turns it on its side itself.); 10. an UNKNOWN PERSON token: the pawn as a plain grey silhouette with a question mark shape cut out of its chest; 11. the CAUGHT reveal: the cream pawn with wide surprised eyes behind three dark vertical bars, as if seen through a jail window; 12. leave this cell EMPTY (plain white).
+
+SHEET LAYOUT - ONE IMAGE, 4 COLUMNS x 3 ROWS
+
+- ONE image divided into EXACTLY 4 columns x 3 rows = 12 equal SQUARE cells, each cell 192 x 192 pixels, so the whole image is 768 x 576.
+- Draw the cell borders as THIN 1-PIXEL SOLID BLACK LINES (#000000) between all cells and around the outside edge, so every cell is a closed box.
+- The background inside every cell is plain solid WHITE (#FFFFFF). It is cut away afterwards, so draw NO floor, NO grass, NO shadow and NO scenery behind anything.
+- NO PURE WHITE INSIDE A DRAWING: white is cut away by colour. Use cream, pale grey or pale blue instead, and give every drawing a dark 1-2 pixel outline all the way round.
+- No text, labels, numbers or arrows anywhere on the image.
+- Each token is centred in its cell and fills about 70% of it. All tokens are exactly the same size and stand on the same line; the eight suspect tokens differ ONLY in hair, hat and glasses.
+
+FINAL CHECK
+
+- 4 x 3 cells, thin black grid, white background, no pure white inside a token.
+- Man and woman tell apart at 30 pixels; so do hat / no hat and glasses / no glasses.
+- No letters, no numbers, no realistic faces.
+- No token has a disc, medallion or badge; every body is plain and every face is in the upper half of its token.
+- The victim stands upright like the others, lilac, eyes closed, no stars.

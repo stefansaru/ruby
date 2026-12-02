@@ -8,6 +8,7 @@ library;
 
 import 'clue.dart';
 import 'model.dart';
+import 'objects.dart';
 
 class CaseFormatException implements Exception {
   CaseFormatException(this.message, [this.line = 0]);
@@ -20,6 +21,14 @@ class CaseFormatException implements Exception {
 
 CaseDef parseCase(String text) => _Parser(text).parse();
 
+// Characters the format itself gives a meaning where a code stands, so a
+// code made of one could not be written back (2026-12-01, audit): `-` makes
+// `---` a missing square, `|` joins areas in `in K|G`, `.` is "no object",
+// `*` begins a general clue and `=` divides a solution entry.
+const Set<String> _areaSigns = <String>{'-', '|'};
+const Set<String> _kindSigns = <String>{'-', '.'};
+const Set<String> _personSigns = <String>{'*', '='};
+
 class _Parser {
   _Parser(String text) : lines = text.split('\n');
 
@@ -29,6 +38,7 @@ class _Parser {
   String id = '';
   String title = '';
   String setting = '';
+  String? lost;
   bool liar = false;
   bool noTouch = false;
   final List<GridDef> grids = <GridDef>[];
@@ -82,6 +92,12 @@ class _Parser {
         case 'setting':
           once('setting', setting.isEmpty);
           setting = rest;
+        case 'lost':
+          once('lost', lost == null);
+          if (!lostThings.contains(rest)) {
+            fail('lost is one of ${lostThings.join(', ')}');
+          }
+          lost = rest;
         case 'rule':
           if (rest == 'liar') {
             liar = true;
@@ -92,6 +108,9 @@ class _Parser {
           }
         case 'area':
           if (t.length < 3 || t[1].length != 1) fail('area <code> <name>');
+          if (_areaSigns.contains(t[1])) {
+            fail('"${t[1]}" cannot be an area code: it is part of the format');
+          }
           if (areas.any((AreaDef a) => a.code == t[1])) {
             fail('area ${t[1]} is defined twice');
           }
@@ -99,6 +118,9 @@ class _Parser {
         case 'kind':
           if (t.length < 4 || t[1].length != 1) {
             fail('kind <code> sit|block <name>');
+          }
+          if (_kindSigns.contains(t[1])) {
+            fail('"${t[1]}" cannot be a kind code: it is part of the format');
           }
           if (t[2] != 'sit' && t[2] != 'block') fail('kind is sit or block');
           if (kinds.any((ObjectKind k) => k.code == t[1])) {
@@ -122,6 +144,12 @@ class _Parser {
         case 'person' || 'victim':
           if (t.length < 4 || t.length > 5 || t[1].length != 1) {
             fail('${t[0]} <id> <name> m|f [traits]');
+          }
+          if (_personSigns.contains(t[1])) {
+            fail(
+              '"${t[1]}" cannot be a person\'s letter: it is part of the '
+              'format',
+            );
           }
           if (t[3] != 'm' && t[3] != 'f') fail('gender is m or f');
           if (people.any((Person p) => p.id == t[1])) {
@@ -168,7 +196,19 @@ class _Parser {
       fail('a case has exactly one victim');
     }
     if (people.length < 2) fail('a case needs the victim and a suspect');
+    // `?` is the letter of what is lost, and of nothing else: the rules
+    // read it as a thing (Person.isThing).
+    for (final p in people) {
+      if (p.isThing != (lost != null && p.isVictim)) {
+        fail(
+          lost == null || !p.isVictim
+              ? 'only what is lost has the letter $lostId'
+              : 'what is lost has the letter $lostId',
+        );
+      }
+    }
     _checkAreas();
+
     for (final (int n, List<String> t) in openLines) {
       lineNo = n;
       _opening(t);
@@ -208,6 +248,7 @@ class _Parser {
       extras: extras,
       liar: liar,
       noTouch: noTouch,
+      lost: lost,
       solution: solution,
     );
     if (people.length > c.capacity) {
@@ -240,6 +281,7 @@ class _Parser {
       fail('grid $name is defined twice');
     }
     final cellAt = <List<int>>[];
+    final before = cells.length;
     for (var r = 0; r < rows; r++) {
       lineNo = first + r + 1;
       final t = body[r].trim().split(RegExp(r'\s+'));
@@ -276,7 +318,20 @@ class _Parser {
       }
       cellAt.add(row);
     }
+    // Its rows and columns would count towards what the grids hold
+    // (CaseDef.capacity) with nowhere to stand.
+    if (cells.length == before) fail('grid $name has no square', first);
     grids.add(GridDef(name, rows, cols, cellAt));
+    // No object is larger than three squares (GEN-046).
+    for (final group in objectGroups(cells, grids)) {
+      if (group.length > 3) {
+        final x = cells[group.first];
+        fail(
+          'the ${kinds[x.kind].name} at row ${x.row + 1}, column '
+          '${x.col + 1} covers ${group.length} squares; three at most',
+        );
+      }
+    }
   }
 
   /// Every area is used, lies on one grid and is one connected piece.
@@ -681,6 +736,7 @@ String writeCase(CaseDef c) {
     ..writeln('case ${c.id}')
     ..writeln('title ${c.title}')
     ..writeln('setting ${c.setting}');
+  if (c.lost != null) b.writeln('lost ${c.lost}');
   if (c.liar) b.writeln('rule liar');
   if (c.noTouch) b.writeln('rule notouch');
   for (final a in c.areas) {

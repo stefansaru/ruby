@@ -1,0 +1,193 @@
+# Glossary: what the words mean, with pictures
+
+**Status: built 2026-11-27; the term "In", the linked object words and the list of objects
+added 2026-12-01. The explanations are proposed copy, not approved.**
+
+Every word of a statement that has one fixed meaning (`docs/GameRules.md`, section 4) has
+a term: a heading, a short explanation and, for most, a small picture. The same terms are
+shown in the game and printed in the books (`docs/features/Books.md`). In the game the
+page is called **Glossary** (owner, 2026-12-01; until then "What the words mean", which
+the books keep as a heading).
+
+## What the owner asked for
+
+2026-11-27:
+
+- "Beside", "above", "below", "left", "right" are explained by a small grid with the
+  squares lit, not by words alone.
+- The key words of a statement on the case page are links to these explanations.
+- A link is drawn **bold**, not blue and not underlined.
+
+2026-12-01:
+
+- The menu entry is called "Glossary", and the menu is the same on the case list and in a
+  case.
+- The word "in" of "in the Kitchen" is a link with its own explanation.
+- Object words (chair, rug, tree) can be tapped "just like the other keywords".
+
+## A picture cannot be wrong
+
+A term's picture is a tiny scene in the case text format (`docs/Levels.md`) with one clue
+whose speaker is A, plus where the other people stand. **The lit squares are not written
+down.** `TermPicture.of` asks the clue itself, through `Clue.holds`, on which free squares
+A could stand, leaving out the row and column of everyone shown. *Why:* a hand-drawn
+picture of "beside" that forgot the wall would teach the rule wrongly; this one changes
+when the rule changes.
+
+The red crosses are written down (`Term.no`): the squares a newcomer would wrongly count
+(the diagonal, the square across the wall). A test refuses a cross on a square the clue
+allows.
+
+People in these pictures are discs with a letter, also when the game shows heads: a
+picture is a diagram (2026-12-01). The letter is set in Geist Pixel like every letter on
+a grid, and the numbers round a picture's grid in Tiny5, small, on all four sides
+(APP-UX-009, APP-UX-010).
+
+**The pictures follow "Grid numbers" in the menu** (2026-12-01): with the switch off they
+have no numbers, like the game's own grid. The picture of "Row and column" always has
+them: it is the one that explains them. Its text reads "Columns and rows carry
+**numbers**, written round the grid: columns from the left, rows from the top. A square
+is named by both: **column 3, row 2**. ..." (proposed copy, TODO 128; until that day it
+spoke of letters along the top and square C2). "Same position" speaks of "the same column
+number and the same row number".
+
+The example statement under a picture is upright, not italic (2026-12-01): the pixel face
+has no italic, and a slant laid on it by the engine is hard to read (the agent's choice).
+
+## The terms
+
+Twenty-eight (27 until 2026-12-01; the list is `glossary` in `lib/engine/glossary.dart`):
+
+Row and column; in; on; beside; on exactly N sides; in front of; edge; corner of the grid;
+corner of an area; in the row, in the column; see; above, below; left, right; above and to
+the right; exactly N rows or columns; diagonal; steps; same area; alone; alone with;
+others in the area; the only one; two grids; same position; everyone except; statements
+about everyone; no touching; one liar. The last four have no picture.
+
+**In** (id `in`, added 2026-12-01) reads: "**In** an area means on any square of that
+area. The thick walls show where an area ends, and its name is written on its wall." Its
+picture is a Kitchen and a Garden with the Kitchen lit and two Garden squares next to the
+wall crossed.
+
+`{V}` in an explanation is "the victim", "the mouse" or "what is lost", and `{ones}` is
+"people", "cats" or "friends", by the story (`termText` in
+`lib/engine/lang/en/en_glossary.dart`).
+
+## Links
+
+`termsOfClue(clue)` lists the terms a clue uses, from the clue object and not from its
+sentence. **The wording that writes the sentence marks the words itself**
+(`lib/engine/lang/marks.dart`, since 2026-12-01):
+
+    She was [[beside|beside]] a **[[obj:block:table|table]]**.
+
+`[[id|words]]` is a link to the term `id`; a link is drawn bold, so "beside", "on", "in
+front of" and the "in" before "the Kitchen" become bold by being links. A term is linked
+once in a sentence, where it is first said. *Why marks and not a search:* until
+2026-12-01 `linkClue` found each term's words by an English regular expression; with
+eight languages every language says which of its own words is the link.
+
+An object's name is a link too. Its id is `obj:sit:chair` or `obj:block:table`, always
+with the English name (the key of the object, whatever the language), and `objectOfLink`
+reads the name and the kind back. The card then shows the name in the language in use.
+
+A term's title and explanation are the wording's (`termTitle`, `termText`); the scenes
+of the pictures are data and in no language; the sentence under a picture is the
+picture's clue said by the wording in use.
+
+**What stays plain bold:** the name of an area and the name of a person. An area is
+explained by the map itself, where its name is written.
+
+- **In the game** a tap on a linked word opens a sheet from the bottom (`showTerm`): the
+  term with its picture, or for an object its card (next section). The menu, on the case
+  list and in a case, has "Glossary" with all of them.
+- **Not while a lesson's walkthrough leads**: there a tap on a card must be the tap the
+  step waits for, and the menu is greyed.
+- **To judge on the phone:** a tap on a card selects that person; a tap that lands on a
+  linked word opens the sheet instead. With "in" and every object linked, more of a
+  statement is a link than before 2026-12-01. If that gets in the way, the alternative is
+  a small "?" on the card (TODO 101).
+- **In the books** the term words jump to the term's picture. The books have their own
+  page of objects per chapter and are unchanged.
+
+## Objects
+
+An object has no written term. Its card (`ObjectCard`) is made from the object itself:
+
+- its drawing (a plain box, light or dark, when it has none; every long and cornered
+  object is drawn since the night of 2026-12-01, `docs/Art.md` section 12);
+- its name;
+- "Someone can be on it." or "It fills its square: nobody can be there.";
+- for an object of more than one square, "It covers N squares.", or "It covers 2 or 3
+  squares." when the object comes in two sizes (a hedge); and, only when somebody can
+  be on it, "Someone on one of them is on it, not beside it." (since the night of
+  2026-12-01: a fence said it too, and nobody can be on a fence; TODO 134.
+  `objectSquareCounts` reads the sizes from the places; `objectCovers(squares, {most,
+  sit})`.
+  Until GEN-047 of 2026-12-01 it ended "Each square counts on its own."; proposed copy,
+  TODO 116).
+
+*Why made and not written:* the drawn places have 62 objects (counted 2026-12-01) and each says the same two
+things; a written entry per object could disagree with the place it stands in.
+
+The Glossary page lists, under the terms, a section **Objects**: every object of the
+places of the story being told (the twelve everyday places, or the four Christmas places
+in Christmas mode), each once, in alphabetical order.
+
+**How far this goes towards the object guide of APP-UX-004.** That requirement asks for "a
+guide to the case's objects showing which can be stood on and which block". Built: every
+object of the story's places has a card that says so, reachable from the menu in a case,
+and an object named in a statement is one tap away. Not built: a list of the objects *of
+the open case* or of its place. The page shows the objects of all places together, and an
+object of the case that no statement names is found only by scrolling that list.
+
+## Where
+
+`lib/engine/glossary.dart` (terms, pictures, links), `lib/widgets/term_picture.dart` (the
+drawing, the sheet, the object card, the page), `lib/widgets/clue_text.dart`
+(`ClueText.linked`), `lib/screens/app_menu.dart` (the menu entry), the words of the cards
+and the page's name as members of `Wording` (`lib/engine/lang/words.dart`: `objectSits`,
+`objectBlocks`, `objectCovers`, `objectsHeading`, `glossaryLabel`, `termTitle`,
+`termText`), English in `lib/engine/lang/en/`.
+
+## What checks it
+
+`test/data/glossary_test.dart`: every picture parses, lights a square, crosses out only
+refused squares, and is of its own term; the pictures of beside, above, left, on, in front
+of, see, alone and same position light exactly the squares the rules say; **every
+statement of every shipped case and lesson, in every story, links every term it uses**;
+no story word of another story in an explanation. `test/lang/languages_test.dart`
+proves the links again for every language: the marks of a statement name exactly
+`termsOfClue`, and only objects the clue speaks of. `test/widgets/glossary_test.dart`: the
+page draws every term in the three stories and, under them, the heading "Objects" with
+cards; a tap on "beside" in a case opens the term, and a tap on the object after it opens
+that object's card; an object word links to its object and "in" to its term, while the
+area's name stays plain.
+
+## Open
+
+- The copy of the 28 explanations and of the object cards (owner, TODO 112, 116 and 128).
+- A guide to the objects of the open case (APP-UX-004, see "Objects").
+- "Tap a statement to see the squares it allows" on the real map (TODO 17).
+
+## Additions of 2026-12-01, second round
+
+- **"Beside" says what a long object does** (GEN-047): its explanation gained the
+  sentence "Someone on a long object is on it, not beside it." Proposed copy (TODO 116).
+- **Looks at Christmas.** The term for statements about a group ("general": "with",
+  "without") links in Christmas sentences too ("Everyone **with** a **scarf**");
+  `test/data/glossary_test.dart` reads every statement of every shipped case in every
+  story (1100 cases that day).
+  "glasses" and "scarf" are plain bold words, as "hat" is: there is no term for a look.
+
+## Additions of 2026-12-01, third round
+
+- **Twenty-seven more object cards**, one for each long or cornered object of the plan of
+  that evening (`docs/Settings.md`). They had no drawing that evening and showed a plain
+  box; all are drawn since that night. A card always shows the object's first drawing,
+  lying across; the grid shows the drawing for the way the object lies (`Art.long`).
+- **Looks:** "hat", "glasses" and "scarf" are plain bold words in every mode now, and
+  Christmas statements count boys and girls where the others count men and women, or
+  males and females (owner, the evening of 2026-12-01; `docs/features/Modes.md`); the
+  term "general" links in them as before. The statements read are those of the 1200
+  cases.

@@ -1,4 +1,5 @@
-import 'package:flutter/foundation.dart';
+import 'dart:async';
+import 'dart:isolate';
 
 import '../engine/case_text.dart';
 import '../engine/tier.dart';
@@ -20,9 +21,20 @@ abstract final class RandomCases {
   /// is replaced by the next one. Throws a [StateError] when [tries]
   /// seeds in a row give nothing, so a tier that cannot be
   /// made is an error and not an endless wait.
-  static String make(Tier tier, int seed, {int tries = seedsTried}) {
+  ///
+  /// With [christmas] it is a Christmas case: its own places and cast,
+  /// and something lost.
+  static String make(
+    Tier tier,
+    int seed, {
+    int tries = seedsTried,
+    bool christmas = false,
+  }) {
     for (var s = seed; s < seed + tries; s++) {
-      final made = generateCase(randomConfig(tier, s)).result;
+      final config = christmas
+          ? randomChristmasConfig(tier, s)
+          : randomConfig(tier, s);
+      final made = generateCase(config).result;
       if (made == null) continue;
       final text = writeCase(made);
       if (checkShipped(text, tier) == null) return text;
@@ -30,13 +42,121 @@ abstract final class RandomCases {
     throw StateError('no ${tier.name} case in $tries seeds from $seed');
   }
 
+  /// How long one seed may take in the background before it is given up
+  /// and the next one is tried; null for no limit. Only "Very hard" has
+  /// one. *Why:* on a grid of ten and more most seeds give a case in
+  /// seconds, but an unlucky scene keeps the checks busy for many minutes
+  /// (measured 2026-12-01, docs/Levels.md), and nothing inside the
+  /// generator can end such a draw. The pack pins its seeds for the same
+  /// reason; a case made on request need not be the same on every phone,
+  /// so here a clock may decide. Replaceable for the tests.
+  static Duration? Function(Tier tier) seedLimit = (Tier tier) =>
+      tier == Tier.huge ? const Duration(seconds: 30) : null;
+
   /// [make] off the screen's thread, with a seed from the clock.
   /// Replaceable so widget tests need no second isolate.
   static Future<String> Function(Tier tier) inBackground = (Tier tier) =>
-      compute(_job, (
-        tier.index,
-        DateTime.now().microsecondsSinceEpoch & 0x3fffffff,
-      ));
+      _start(tier, christmas: false);
 
-  static String _job((int, int) job) => make(Tier.values[job.$1], job.$2);
+  /// The same for a Christmas case.
+  static Future<String> Function(Tier tier) christmasInBackground = (
+    Tier tier,
+  ) => _start(tier, christmas: true);
+
+  /// Gives up the case being made: its future ends with a [StateError].
+  /// A very hard case can take minutes (every tier has the button since
+  /// 2026-12-01), so the wait can be ended.
+  static void cancel() => _stop?.call();
+
+  static void Function()? _stop;
+
+  static Future<String> _start(Tier tier, {required bool christmas}) {
+    final limit = seedLimit(tier);
+    final seed = DateTime.now().microsecondsSinceEpoch & 0x3fffffff;
+    // Without a limit one isolate walks through the seeds itself. With
+    // one, each seed gets an isolate of its own, ended when its time is up.
+    return limit == null
+        ? _run(tier, seed, seedsTried, christmas: christmas)
+        : _watched(tier, seed, limit, christmas: christmas);
+  }
+
+  /// One seed after the other, each for [limit] at most.
+  static Future<String> _watched(
+    Tier tier,
+    int seed,
+    Duration limit, {
+    required bool christmas,
+  }) async {
+    for (var s = seed; s < seed + seedsTried; s++) {
+      try {
+        return await _run(tier, s, 1, christmas: christmas, limit: limit);
+      } on StateError catch (e) {
+        if (e.message == givenUp) rethrow;
+        // Out of time, or no case from this seed: the next one.
+      }
+    }
+    throw StateError('no ${tier.name} case in $seedsTried seeds from $seed');
+  }
+
+  static Future<String> _run(
+    Tier tier,
+    int seed,
+    int tries, {
+    required bool christmas,
+    Duration? limit,
+  }) async {
+    final done = Completer<String>();
+    final port = ReceivePort();
+    // Given up while the isolate is still being started: remembered, and
+    // acted on as soon as there is something to end.
+    var early = false;
+    _stop = () => early = true;
+    final isolate = await Isolate.spawn(
+      _job,
+      (port.sendPort, tier.index, seed, tries, christmas),
+      onError: port.sendPort,
+      onExit: port.sendPort,
+    );
+    Timer? clock;
+    void end() {
+      clock?.cancel();
+      port.close();
+      _stop = null;
+    }
+
+    void kill(String why) {
+      isolate.kill(priority: Isolate.immediate);
+      if (!done.isCompleted) done.completeError(StateError(why));
+      end();
+    }
+
+    _stop = () => kill(givenUp);
+    if (early) {
+      kill(givenUp);
+      return done.future;
+    }
+    if (limit != null) clock = Timer(limit, () => kill(outOfTime));
+    port.listen((Object? message) {
+      if (done.isCompleted) return;
+      if (message is String) {
+        done.complete(message);
+      } else {
+        // An error of the isolate, or its end without a case.
+        done.completeError(StateError('no case: $message'));
+      }
+      end();
+    });
+    return done.future;
+  }
+
+  /// The message of the error a cancelled wait ends with.
+  static const String givenUp = 'given up';
+
+  /// The message of the error a seed ends with when its time is up.
+  static const String outOfTime = 'out of time';
+
+  static void _job((SendPort, int, int, int, bool) job) => Isolate.exit(
+    job.$1,
+    make(Tier.values[job.$2], job.$3, tries: job.$4, christmas: job.$5),
+  );
 }

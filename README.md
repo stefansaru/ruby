@@ -1,14 +1,16 @@
-# Detective Sudoku
+# Detective Sudoku (working title)
 
-A cosy murder-mystery logic puzzle. Everyone stood somewhere on the grid, one person
+The name will change (TODO 49). A cosy murder-mystery logic puzzle. Everyone stood somewhere on the grid, one person
 per row and column. Each suspect tells you one thing. Work out where everybody was;
 whoever was alone with the victim did it. Codename **ruby**.
 
 ## Status
 
 The rules engine, the solvers, the generator, the case packs and a playable draft
-(placeholder shapes, saved ticks, free hint) are built and tested. The purchase,
-notes, art and release are not. [TODO.md](TODO.md) lists what is left.
+(the art, saved ticks, a free hint on the grid, eight languages of which six are
+unreviewed drafts) are built and tested. The purchase, notes, the sound files and
+release are not. [CLAUDE.md](CLAUDE.md) has the state in more detail;
+[TODO.md](TODO.md) lists what is left.
 
 ## Getting started
 

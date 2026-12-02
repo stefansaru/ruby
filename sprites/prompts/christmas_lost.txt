@@ -1,0 +1,43 @@
+Create ONE pixel-art sheet of six LOST THINGS for Christmas for the game described below.
+
+ABOUT THE GAME
+
+These sprites are for "Detective Sudoku", a cosy murder-mystery logic puzzle for phones. The screen shows a small map seen from above: a grid of square cells divided into named areas (Kitchen, Garden, Pond...) by thick walls. Objects stand on some cells. The player reads short clues ("She was beside a table", "He was on a chair") and places one suspect token per row and column until only one square is left for the victim; whoever shared the victim's area is the murderer. The mood is a board game on a rainy afternoon: warm, tidy, friendly. Nothing is shown of the crime itself.
+
+In the game one cell is drawn 30-56 pixels wide, so everything must read instantly at that size, and the player must be able to tell at a glance WHICH object is on a cell, because the clues name objects.
+
+ART STYLE
+
+- Crisp, low-resolution retro RPG pixel art, like a classic 16-bit game.
+- Crisp square pixels, a dark 1-2 pixel outline, a limited warm palette, subtle pixel shading only.
+- No anti-aliasing, no blur, no gradients, no painterly rendering, no smooth vector edges, no 3D, no photorealism.
+- Hand-made look: simple shapes, a few well-chosen details, the same outline weight and the same light direction (from the top left) on every drawing.
+- Cosy and family-friendly: no blood, no weapons, no bodies, nothing frightening.
+
+WHAT THESE ARE FOR
+
+THIS SHEET IS FOR THE GAME'S CHRISTMAS MODE. The same puzzle is told as a gentle Christmas story with no crime in it: something has gone missing at the North Pole (a reindeer, a present, a star, a sleigh bell) and the puzzle is to work out which of Santa's friends found it. Same pixel-art style, same outline and same light as the rest of the game, with a snowy, festive palette: deep red, pine green, cream, gold and soft snow blue.
+
+In each Christmas puzzle ONE thing has gone missing and lies hidden on the map; the puzzle is to find who was alone with it. Four lost things are already drawn (the reindeer, the present, the star and the sleigh bell in the bottom row of the `christmas_people` sheet - attach that sheet as a reference). These are SIX MORE, in exactly the same style, at the same scale and drawn the same way: one object alone, large in its cell, seen from the front and slightly from above.
+
+Each thing is drawn on one cell of the map, on snow, ice, straw, wood or carpet and sometimes on top of a chair or a rug, at the size of a pawn. It is an OBJECT, not a pawn: it has NO base, NO medallion, NO letter and NO face.
+
+WHAT TO DRAW - 6 CELLS, LEFT TO RIGHT, ROW BY ROW
+
+Row 1: 1. the lost MITTEN: one knitted mitten in bright BLUE with a cream cuff and a cream snowflake on its back, thumb to the side; 2. the lost CANDY CANE: one fat candy cane with RED and CREAM stripes, hooked at the top, with a small green bow on its stem; 3. the lost SNOW GLOBE: a round glass ball in PALE BLUE with a tiny green fir tree and a few snow dots inside, on a dark wooden base.
+Row 2: 4. the lost STOCKING: one Christmas stocking in GREEN with a cream fur cuff and a red heel and toe; 5. the lost WREATH: a round ring of DARK-GREEN fir twigs with red berries and one big red bow at the bottom; the middle of the ring is empty; 6. the lost TOY TRAIN: one small wooden toy locomotive seen from the side, RED with a yellow cab, a dark funnel and four dark wheels.
+
+SHEET LAYOUT - ONE IMAGE, 3 COLUMNS x 2 ROWS
+
+- ONE image divided into EXACTLY 3 columns x 2 rows = 6 equal SQUARE cells, each cell 192 x 192 pixels, so the whole image is 576 x 384.
+- Draw the cell borders as THIN 1-PIXEL SOLID BLACK LINES (#000000) between all cells and around the outside edge, so every cell is a closed box.
+- The background inside every cell is plain solid WHITE (#FFFFFF). It is cut away afterwards, so draw NO floor, NO grass, NO shadow and NO scenery behind anything.
+- NO PURE WHITE INSIDE A DRAWING: white is cut away by colour. Use cream, pale grey or pale blue instead, and give every drawing a dark 1-2 pixel outline all the way round.
+- No text, labels, numbers or arrows anywhere on the image.
+- Each drawing is centred in its cell and fills about 70% of it. Strong simple shapes and one main colour each, so that the six cannot be confused with each other, or with the four lost things already drawn, at 30 pixels.
+
+FINAL CHECK
+
+- 3 x 2 cells, thin black grid, white background, no pure white inside a drawing (snow, fur cuffs and stripes are cream or very pale blue).
+- Each drawing can be named at 30 pixels: a mitten, a candy cane, a snow globe, a stocking, a wreath, a toy train.
+- One object per cell; no hands, no people, no letters, no numbers.

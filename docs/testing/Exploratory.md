@@ -1,6 +1,6 @@
 # Exploratory testing
 
-Written 2026-11-25. The ordinary tests check the cases we thought of. This file is about
+Written 2026-11-25, revised 2026-12-01 (docs audit: W6, P3, numbered columns). The ordinary tests check the cases we thought of. This file is about
 finding the flaws we did not think of: the rules that are explored by tests that draw their
 own inputs, how to run them deeper, how to prove they can fail, and how a person explores
 the game by hand with the same rules in mind.
@@ -45,10 +45,10 @@ and column, half do not, so wrong boards are explored as much as right ones.
 | S4 | Mirroring twice gives the case back. | symmetry | 039 |
 | P1 | Nobody on a square that cannot hold a person; no two on one square. | play | 040 |
 | P2 | The clashes shown are exactly the people sharing a row or column (or touching). | play | 040 |
-| P3 | A square is crossed exactly when it is free, can hold a person and is in a taken row or column. | play | 040 |
+| P3 | A square is crossed exactly when it is free, can hold a person and is in the row or column of someone placed on their own square (a wrong piece crosses nothing out since 2026-12-01, APP-GAM-015). | play | 040 |
 | P4 | "Solved" exactly when the board is an answer for the oracle. | play | 040 |
 | P5 | No mark while the speaker is not placed; on a full board tick means true, cross means false. | play | 040 |
-| P6 | A tick or a cross on a part-filled board is final: no way of placing the others changes it. | play | 036 |
+| P6 | A cross on a part-filled board is final: no way of placing the others mends it. A tick is final for a statement about the speaker and the people it names; a statement about everybody else is ticked among the people placed and may turn into a cross (owner, 2026-12-01). | play | 036 |
 | P7 | A hint names a wrong placement first; otherwise an unplaced person on their true square, the victim last; nothing once solved. Hints alone finish any board. | play | 040, 026 |
 | P8 | The solver never rules out a true square from any correct board. | play | 013 |
 | W1 | A sentence names what its clue names. | words | 041 |
@@ -56,6 +56,7 @@ and column, half do not, so wrong boards are explored as much as right ones.
 | W3 | A sentence denies exactly when its clue is a denial. | words | 041 |
 | W4 | He/his for a man, she/her for a woman. | words | 041 |
 | W5 | Counts are the clue's; "more in A than in B" keeps its order. | words | 041 |
+| W6 | Every shipped sentence is read in three stories (detective, cats with the mouse, Christmas) with each story's own words for people, men and women; no story says another's words (2026-12-01). | words | 041 |
 | F1 | Damaged case text is refused with a `CaseFormatException` or is a case that writes and reads back unchanged. | fuzz | 006 |
 | F2 | An answer the parser accepts in damaged text is one the oracle accepts. | fuzz | 006 |
 | F3 | A case made on request passes the shipped check, the oracle, the slow search when small, and both mirrors. | fuzz | 037 |
@@ -69,7 +70,7 @@ changed the answer). *Why:* a comparison that never sees a "false" proves nothin
 ## 3. Running them
 
 ```
-flutter test test/explore                        quick: about 10 seconds, part of `flutter test`
+flutter test test/explore                        quick (about 10 seconds on 2026-11-25), part of `flutter test`
 RUBY_EXPLORE=20 flutter test test/explore        deep, bash
 $env:RUBY_EXPLORE=20; flutter test test/explore  deep, PowerShell
 ```
@@ -118,11 +119,14 @@ one charter per session (20 to 30 minutes), on a phone, and write what you find 
 **While playing anything, a finding is any moment where:**
 
 - a tick or a cross appears and you cannot say which placement caused it (P5, P6);
-- a tick turns into a cross, or back, without you moving the speaker or someone the
-  statement names (P6);
-- a square is crossed that is not in a taken row or column, or a free square in a taken
-  row is not crossed (P3);
-- two people share a row and neither is ringed, or someone is ringed for no reason (P2);
+- a cross turns back into a tick without anyone being lifted or moved, or a tick turns
+  into a cross without you placing or moving anyone the statement is about (P6; since
+  2026-12-01 placing someone else may turn the tick of "the only one", "alone" or a
+  count into a cross, by the owner's choice);
+- a square is crossed that is not in the row or column of someone placed right, or a
+  free square in such a row is not crossed (P3);
+- two people share a row or column and both pieces are green, or a piece is red on its
+  own square (P2; since 2026-12-01 a clash is shown by the red piece, not by a ring);
 - a hint tells you something you cannot check on the grid, names the victim while a
   suspect waits, or contradicts a statement (P7);
 - you can finish with every statement ticked and no "Case solved", or see "Case solved"
@@ -135,7 +139,7 @@ one charter per session (20 to 30 minutes), on a phone, and write what you find 
 | Charter | Explore | Looking for |
 |---|---|---|
 | The second answer | Solve a case by guessing instead of logic: place people wherever the statements allow, ignoring hints. | A full board with all ticks that is not accepted, or one accepted that differs from the hints' answer (M3, P4). |
-| The mirror reader | Pick ten statements with left, right, above, below or a column letter. Check each on the solved grid with a finger. | A direction or a letter that is off (S1, W2). |
+| The mirror reader | Pick ten statements with left, right, above, below or a column number. Check each on the solved grid with a finger. | A direction or a number that is off (S1, W2). |
 | The wall | Find statements with "beside", "see", "in front of" near a wall or a door. | Beside across a wall counted; a view through a wall without an opening; a door that counts from one side (M1). |
 | The liar | Play three liar cases with hints. | A hint that quotes the false statement as true; a case where two different statements could be the lie. |
 | Two floors | Play three two-grid cases. | A row, column or square named without its grid; a statement about the other grid's row. |
@@ -150,4 +154,6 @@ one charter per session (20 to 30 minutes), on a phone, and write what you find 
 - The look and comfort of the screen on real devices (ManualTestPlan part C).
 - The slow search on boards larger than 6 by 6: there uniqueness rests on the exact solver,
   which X1 checks against the slow search on small scenes for every clue form.
-- Translations: W1 to W5 read English only.
+- Translations: W1 to W6 read English only. The other languages are checked for
+  completeness and for leftover English by `test/lang/` (docs/testing/Tests.md), not
+  for meaning.

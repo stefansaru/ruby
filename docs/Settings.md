@@ -1,7 +1,7 @@
 # Settings
 
-Written 2026-11-24. A setting is the place a case happens in. It supplies the area names,
-the objects and (later) the art. The list lives in `lib/data/settings.dart`, hand-written;
+Written 2026-11-24. A setting is the place a case happens in. It supplies the area names
+and the objects, and through them what the art must draw. The list lives in `lib/data/settings.dart`, hand-written;
 the generator builds scenes from it and the art list in `docs/Art.md` is derived from it.
 This file mirrors that list. If the two differ, the code is right and this file is stale.
 
@@ -12,7 +12,7 @@ tree. Not "Foreman's Office", "Kopje" or "jerrycan".
 
 *Why:*
 
-- A clue is read many times while solving. "She was beside a shelf in the Hall" has to be
+- A clue is read many times while solving. "She was beside a bookcase in the Hall" has to be
   taken in at a glance.
 - Plain words translate cleanly, and the game is meant to be translated.
 - A plain word matches a plain picture. At phone size a "chair" tile is recognisable; a
@@ -38,17 +38,147 @@ or on the Path. A scene that makes no sense makes the clues about it feel arbitr
 
 | Column | Meaning |
 |---|---|
+| Must have (at least one of) | The objects of which one at least always stands in that area (GEN-048, 2026-12-01). A dash: the area asks for nothing. |
 | Objects that belong there | The only objects the generator may put in that area. |
 | Can be on it | Yes: a person can stand on its square ("on a chair"). No: it blocks its square; people stand beside it. |
-| Squares | 1, or 2 for a wide object. A wide object is drawn across two touching squares of one area when there is room, otherwise on one. |
+| Squares | The shape of the object, the same wherever it stands (GEN-046, 2026-12-01): 1; 2 in a line; 3 in a line; or 3 round a corner. A line lies across or down. A fence and a hedge have two shapes (below). |
 
-A scene does not use every object: each area gets at most two kinds from its own list.
-*Why:* a scene with many kinds of object is hard to read.
+**A room named after a thing shows that thing** (GEN-048, 2026-12-01). The owner saw an
+area labelled "Pines" that held only a berry bush: "This doesn't make sense to a player.
+If the room has a bush, it should be called a 'garden' or similar. But if it's called
+'Pines' then it should be a pine tree." The ruling: "Named-thing rooms hold that thing":
+such a room always shows at least one of that thing and nothing that contradicts its
+name. All 102 rooms were then read one by one (`output/room_audit_2026-12-01.md`; the
+owner approved every recommendation and its ten questions as recommended). 65 rooms have
+a "must have" set (`AreaSpec.must`; 66 until the Bank gave up its counter, below), 37 ask for nothing because their floor or their plain
+name says enough (Hall, Path, Sand, Lake), and 39 lists changed. What changed, in short:
+
+- **The Pines and the Pine Wood hold pine trees** and no leafy tree or berry bush; the
+  Rose Garden holds rose bushes, the Orchard apple trees, the Dunes dunes (and have the
+  sand floor), the Paint Room paint pots. A Bedroom, a Suite, a Sleeper and a ship's Cabin
+  always show a bed, a Garage a car, a Playground a swing, a slide or a seesaw.
+- **Nine objects are new**: pine tree, apple tree, rose bush, dune, duck, beach ball, paint
+  pot (they block), swim ring (a person can be on it), and the big rock of two squares.
+  None is a landmark. All nine were drawn and cut the same day (`objects_nature` and
+  `objects_long_28`, `docs/Art.md` sections 12.9 and 12.11).
+- **The Pool is water from wall to wall**, so it lists only what floats or stands in
+  water: air mattress, diving board, ladder, swim ring, beach ball. The sunbed stays on
+  the Sand of the Beach.
+- **The corner counter is drawn as a kitchen worktop** (a sink, frying pans) and left
+  the seven rooms that are not about food (Bank, Lobby, Shop, Gift Shop, Post Office,
+  Mail Room, Wrapping Room). The sack is drawn full of toys and left the Pantry, the
+  Stalls and the Hay Loft.
+- **The counter is a kitchen counter, the shelf a pantry shelf** (late on 2026-12-01,
+  `input/problem21`, `problem23`). The drawing of `counter` shows bread, coffee and a
+  till, `corner counter` a sink and pans, `shelf` jars, tins and a flour sack; the data had
+  them in the Bank, the Library, Halls and other rooms where they look wrong. The owner:
+  "Remove now, new drawings later". The counter and the corner counter now stand only
+  where food is made or served (the Kitchens, Cafes, the Canteen, the Dining Car, the
+  Galley, the Bar, the Bakery, the Inn and the Pantry); the shelf only in Kitchens, the
+  Bakery, the Pantry, the Shop, the Gift Shop and the Store Room. The counter left the Shop,
+  the Bank, the Gift Shop, the Mail Room, the Post Office and the Market; the shelf left
+  sixteen (the Bedroom, Bathroom, Hall and Garage at Home, the Bank, the Classroom, Library
+  and Hall of the School, Second Class and the Luggage Car, the Cabin's Bedroom and Hall,
+  the Toy Bench, Paint Room and Mail Room, the Tack Room): twenty rooms in all. The Bank, the school
+  Hall and the Cabin's Bedroom gained the bookcase; the Mail Room and the Post Office the
+  long table, to keep three long objects. The Bank asks for nothing now (its must was the
+  counter) and the Library for the bookcase. The School, the Train, the Stable and the
+  Workshop no longer list the object they lost from every room. When a service counter
+  and a library bookshelf are drawn (`docs/Art.md`), those rooms get them back.
+- **The snowy Christmas rooms have the pine tree** in place of the leafy summer `tree`
+  (Snowy Yard, Paddock, Snowy Lane, Pine Wood); no Christmas place lists `tree` now.
+- **The Hotel's "Room 1" and "Room 2" are the "Suite" and the "Attic"**: the old names
+  said nothing and read like row numbers in a clue.
+- **`fir tree` is shown as "Christmas tree"** in English (`enObjects` in
+  `lib/engine/lang/en/en_gb.dart`). The key in the data, in the case text and in the
+  file name (`fir_tree.png`) stays `fir tree`, so nothing stored changes. *Why:* with a
+  pine tree in the game a pine and a fir are the same thing to a child, and the drawing
+  is a decorated tree.
+- Objects put in a room only to make three long ones went: the picnic blanket from the
+  Cave and the Field, the canoe from the Rocks, the corner desk from the Engine, the log
+  pile from the Hay Loft.
+
+A must kind that is a landmark stands exactly once, so a Garage has one car and a Dino
+Room one skeleton in every case. The draw lays the must kind first; an area too small
+for any of its must kinds (a Bedroom of three squares cannot take a bed under the cap
+below) makes the whole scene be drawn again. The tutorial lessons are hand-written and
+are not held to this.
+
+A scene does not use every object: each area gets few kinds from its own list. *Why:* a
+scene with many kinds of object is hard to read. Since the evening of 2026-12-01 these
+are one long or cornered kind and one one-square kind where the area lists both, a third
+kind from ten squares and a fourth from twenty (`_kindsFor` in `lib/gen/gen_scene.dart`);
+until then any two. *Why:* every area now lists three or more long objects, and with any
+two kinds half of all objects came out long (GEN-046 has the numbers).
+
+**The code of an object** is one character, unique in its place: a lower-case letter, or
+a digit in the five places that list more than twenty-six kinds (Home, Hotel, Cabin,
+Workshop, Village; 2026-12-01). The most a place lists is thirty-four (Home, Cabin,
+Village) of the thirty-six codes there are. It is what a square of the case text holds
+(`docs/Levels.md`).
+
+**Long and cornered objects** (GEN-046, 2026-12-01). The owner asked for objects that span
+several squares, "height 1 and width 2, or vice-versa, perhaps L-shaped objects too, for
+more variety", and the same evening: "can you please ensure that each room type has
+several L-shaped, or multiline objects that can be used?" There are forty-six (the plan
+is `output/prompts/long_objects_plan.json`, drawn up on the art side, `docs/Art.md`
+section 12.6; the big rock came with the room audit), and every area of the sixteen
+places below lists at least three:
+
+| Objects | Can be on it | Squares |
+|---|---|---|
+| bed, car, boat, tractor, lifeboat, canoe, sofa, sleigh, rickshaw; picnic blanket, wagon, raft, air mattress, diving board, slide, seesaw | yes | 2 in a line |
+| long table, counter, bookcase, hedge (or 3 round a corner); wardrobe, clothes rack, piano, pool table, bathtub, display case, blackboard, trough, surfboard, big rock | no | 2 in a line |
+| long sofa, long bench; long rug, footbridge, fallen tree, bus | yes | 3 in a line |
+| fence (or 3 round a corner); log pile, ladder, volleyball net | no | 3 in a line |
+| corner sofa; corner bench | yes | 3 round a corner |
+| corner counter; corner desk, flower bed, reeds | no | 3 round a corner |
+
+An object lies whole inside one area. One that finds no room there is not drawn: the
+generator takes another of the area's kinds for that square, or nothing. No object covers
+more than three squares, and none takes a small area over (two squares from an area of
+four, three from an area of eight). The rules still read each square on its own
+(`docs/GameRules.md`, section 2).
+
+**One name, one meaning, one or more shapes** (GEN-046 as amended on 2026-12-01). The
+owner: "the generated vertical fences look like railroad tracks. In case of fences or
+bushes we should have an L-shape too i guess"; the ruling: "Same name, several shapes".
+A **fence** is three squares in a line or three round a corner; a **hedge** is two
+squares in a line or three round a corner (`KindSpec.also`). The generator chooses per
+object among the shapes that fit. A statement says "beside a fence" whichever it is, and
+a name is still to be on or blocks, and has the same shapes, in every place. The corner
+forms are drawn (`wide/fence_ne1.png` ..., `docs/Art.md` section 12.9); the straight
+drawing is never bent.
+
+**Every one of them is drawn** (since the night of 2026-12-01, `docs/Art.md` sections 12.6
+to 12.12): each way it lies, across, down or round a corner, has a drawing of its own in
+two variants, so the game turns nothing. The twenty-eight after each semicolon above were
+new that day. Without a drawing (a broken or partial bundle) the game shows an object as
+one joined shape with its name on it, light when someone can be on it and dark when it
+blocks.
+
+**A landmark stands once in an area** (GEN-045, 2026-12-01). Fireplace, stove, fountain,
+campfire, well, statue, skeleton, drum kit, kiosk, phone box, postbox, workbench, fir tree,
+washer, printer, server, screen, trophy; piano, pool table, bathtub, blackboard,
+footbridge, volleyball net, diving board, slide, seesaw (added with the long objects that
+evening); and every vehicle (car, tractor, sleigh, boat, canoe, lifeboat, rickshaw, wagon,
+bus) are in `landmarks` in `lib/data/settings.dart`. *Why:* the owner
+saw rooms with two fireplaces: "it rarely is the case when there are multiple such objects
+in the same room". Chairs, trees, rocks, tables and crates may repeat.
+
+**A diving board is fixed at the pool's edge** (GEN-050, the night of 2026-12-01). It
+lies with exactly one end on its area's edge (another area or the grid's outline beyond
+it) and the other end reaching into the area; the game draws its plate on the fixed end.
+`mountedKinds` in `lib/data/settings.dart` holds the kinds with such an end: only the
+diving board. *Why:* the owner saw a board whose plate stood in the middle of the pool:
+"It makes no sense". Every other long object was judged from its drawings and stands free
+(docs/Art.md section 12.17).
 
 When a case has two grids, the grids take the setting's two grid names.
 
-The tables below are written from `lib/data/settings.dart`; `test/data/mapping_test.dart`
-checks the list itself and every shipped case against it.
+The tables below are written from `lib/data/settings.dart` (last late on 2026-12-01,
+after the counters and shelves moved, by a script that reads the data); `test/data/mapping_test.dart` checks
+the list itself and every shipped case against it.
 
 ## Titles
 
@@ -63,91 +193,150 @@ case could be "The Muddy Matchbox".
 
 Title words: Teacup, Key, Slipper, Doorbell, Curtain, Saucepan, Cushion, Doormat, Armchair, Teapot, Photograph, Blanket.
 
-| Area | Indoor | Objects that belong there |
-|---|---|---|
-| Kitchen | yes | chair, table, shelf, plant |
-| Bedroom | yes | bed, rug, chair, shelf |
-| Bathroom | yes | rug, shelf, plant |
-| Living Room | yes | chair, rug, table, plant |
-| Hall | yes | rug, shelf, plant |
-| Garden | no | tree, plant, chair, table |
-| Garage | yes | car, shelf |
+| Area | Indoor | Must have (at least one of) | Objects that belong there |
+|---|---|---|---|
+| Kitchen | yes | counter, corner counter | chair, table, shelf, plant, long table, counter, corner counter, corner bench |
+| Bedroom | yes | bed | chair, bed, rug, bookcase, wardrobe, long rug, corner desk |
+| Bathroom | yes | bathtub | rug, plant, wardrobe, long rug, bathtub |
+| Living Room | yes | corner sofa, sofa, long sofa | chair, rug, table, plant, long table, bookcase, corner sofa, sofa, long sofa, long rug, piano |
+| Hall | yes | - | rug, plant, bookcase, long bench, wardrobe, long rug, clothes rack |
+| Garden | no | plant, tree, hedge, flower bed, rose bush, apple tree | chair, table, plant, tree, hedge, long bench, fence, picnic blanket, flower bed, rose bush, apple tree |
+| Garage | yes | car | car, log pile, ladder, crate, bin, paint pot |
 
 | Object | Code | Can be on it | Squares |
 |---|---|---|---|
 | chair | c | yes | 1 |
-| bed | b | yes | 2 |
+| bed | b | yes | 2 in a line |
 | rug | r | yes | 1 |
 | table | t | no | 1 |
 | shelf | s | no | 1 |
 | plant | p | no | 1 |
 | tree | e | no | 1 |
-| car | a | yes | 2 |
+| car | a | yes | 2 in a line |
+| long table | l | no | 2 in a line |
+| counter | k | no | 2 in a line |
+| corner counter | n | no | 3 round a corner |
+| bookcase | o | no | 2 in a line |
+| hedge | h | no | 2 in a line, or 3 round a corner |
+| corner sofa | f | yes | 3 round a corner |
+| sofa | d | yes | 2 in a line |
+| long sofa | g | yes | 3 in a line |
+| long bench | i | yes | 3 in a line |
+| fence | j | no | 3 in a line, or 3 round a corner |
+| wardrobe | w | no | 2 in a line |
+| long rug | u | yes | 3 in a line |
+| picnic blanket | m | yes | 2 in a line |
+| log pile | q | no | 3 in a line |
+| ladder | v | no | 3 in a line |
+| clothes rack | x | no | 2 in a line |
+| piano | y | no | 2 in a line |
+| bathtub | z | no | 2 in a line |
+| corner desk | 0 | no | 3 round a corner |
+| corner bench | 1 | yes | 3 round a corner |
+| flower bed | 2 | no | 3 round a corner |
+| rose bush | 3 | no | 1 |
+| apple tree | 4 | no | 1 |
+| crate | 5 | no | 1 |
+| bin | 6 | no | 1 |
+| paint pot | 7 | no | 1 |
 
 ### Beach — grids: North Beach, South Beach
 
 Title words: Sandcastle, Seashell, Sunhat, Lighthouse, Tide, Deckchair, Lifebelt, Flip-Flop, Bucket, Crab, Postcard, Parasol.
 
-| Area | Indoor | Objects that belong there |
-|---|---|---|
-| Sand | no | towel, sunbed, umbrella, palm |
-| Sea | no | boat, rock |
-| Pier | no | chair, table |
-| Cafe | yes | chair, table |
-| Dunes | no | towel, palm, rock |
-| Rocks | no | rock, towel |
+| Area | Indoor | Must have (at least one of) | Objects that belong there |
+|---|---|---|---|
+| Sand | no | - | towel, boat, sunbed, umbrella, palm, picnic blanket, volleyball net, surfboard, beach ball |
+| Sea | no | - | boat, rock, canoe, raft, surfboard, air mattress, beach ball, swim ring, big rock |
+| Pier | no | - | chair, table, fence, long bench, corner bench |
+| Cafe | yes | table, counter, long table, corner counter | chair, table, counter, long table, corner counter, corner bench |
+| Dunes | no | dune | towel, palm, rock, fence, picnic blanket, log pile, dune |
+| Rocks | no | rock, big rock | towel, rock, picnic blanket, log pile, big rock |
 
 | Object | Code | Can be on it | Squares |
 |---|---|---|---|
 | towel | w | yes | 1 |
-| boat | b | yes | 2 |
+| boat | b | yes | 2 in a line |
 | sunbed | d | yes | 1 |
 | umbrella | u | no | 1 |
 | palm | p | no | 1 |
 | rock | k | no | 1 |
 | chair | c | yes | 1 |
 | table | t | no | 1 |
+| counter | n | no | 2 in a line |
+| fence | f | no | 3 in a line, or 3 round a corner |
+| long bench | l | yes | 3 in a line |
+| canoe | a | yes | 2 in a line |
+| long table | o | no | 2 in a line |
+| corner counter | r | no | 3 round a corner |
+| picnic blanket | i | yes | 2 in a line |
+| log pile | g | no | 3 in a line |
+| raft | e | yes | 2 in a line |
+| volleyball net | v | no | 3 in a line |
+| surfboard | s | no | 2 in a line |
+| air mattress | m | yes | 2 in a line |
+| corner bench | h | yes | 3 round a corner |
+| beach ball | j | no | 1 |
+| swim ring | q | yes | 1 |
+| big rock | x | no | 2 in a line |
+| dune | y | no | 1 |
 
 ### Forest — grids: East Woods, West Woods
 
 Title words: Acorn, Mushroom, Owl, Trail, Fern, Pinecone, Moss, Birdhouse, Hollow, Footprint, Axe, Birdsong.
 
-| Area | Indoor | Objects that belong there |
-|---|---|---|
-| Clearing | no | log, rock, bush |
-| Pines | no | tree, bush, log, rock |
-| Lake | no | boat, rock |
-| Cabin | yes | chair, table, rug |
-| Path | no | log, rock, bush |
-| Cave | yes | rock, log |
+| Area | Indoor | Must have (at least one of) | Objects that belong there |
+|---|---|---|---|
+| Clearing | no | - | bush, rock, log, fence, picnic blanket, log pile, fallen tree |
+| Pines | no | pine tree | rock, log, fence, log pile, fallen tree, pine tree |
+| Lake | no | - | rock, boat, canoe, raft, footbridge, reeds, duck |
+| Cabin | yes | - | chair, table, rug, bed, long table, wardrobe, corner bench |
+| Path | no | - | bush, rock, log, fence, log pile, footbridge, fallen tree |
+| Cave | yes | rock, big rock | rock, log, log pile, ladder, big rock, campfire |
 
 | Object | Code | Can be on it | Squares |
 |---|---|---|---|
-| tree | e | no | 1 |
 | bush | u | no | 1 |
 | rock | k | no | 1 |
 | log | l | yes | 1 |
-| boat | b | yes | 2 |
+| boat | b | yes | 2 in a line |
 | chair | c | yes | 1 |
 | table | t | no | 1 |
 | rug | r | yes | 1 |
+| fence | f | no | 3 in a line, or 3 round a corner |
+| bed | d | yes | 2 in a line |
+| canoe | a | yes | 2 in a line |
+| long table | o | no | 2 in a line |
+| wardrobe | w | no | 2 in a line |
+| picnic blanket | p | yes | 2 in a line |
+| log pile | g | no | 3 in a line |
+| ladder | h | no | 3 in a line |
+| raft | i | yes | 2 in a line |
+| footbridge | j | yes | 3 in a line |
+| fallen tree | n | yes | 3 in a line |
+| corner bench | m | yes | 3 round a corner |
+| reeds | s | no | 3 round a corner |
+| pine tree | e | no | 1 |
+| duck | q | no | 1 |
+| big rock | v | no | 2 in a line |
+| campfire | x | no | 1 |
 
 ### City — grids: Old Town, New Town
 
 Title words: Taxi, Newspaper, Tram, Alley, Rooftop, Briefcase, Pigeon, Signpost, Receipt, Umbrella, Pavement, Clocktower.
 
-| Area | Indoor | Objects that belong there |
-|---|---|---|
-| Street | no | car, lamp, bin |
-| Shop | yes | shelf, table, bin |
-| Cafe | yes | table, chair, bin |
-| Square | no | bench, lamp, tree, bin |
-| Bank | yes | table, chair, shelf |
-| Park | no | bench, tree, bin, lamp |
+| Area | Indoor | Must have (at least one of) | Objects that belong there |
+|---|---|---|---|
+| Street | no | car, lamp, bus | car, lamp, bin, hedge, long bench, fence, bus |
+| Shop | yes | shelf, clothes rack, display case | shelf, table, bin, long bench, bookcase, clothes rack, display case |
+| Cafe | yes | table, counter, long table, corner counter | table, chair, bin, counter, long table, corner counter, corner bench |
+| Square | no | - | bench, lamp, tree, bin, hedge, long bench, bus, corner bench, flower bed |
+| Bank | yes | - | table, chair, long bench, bookcase, corner desk |
+| Park | no | tree, hedge, flower bed | bench, lamp, tree, bin, hedge, long bench, fence, picnic blanket, flower bed |
 
 | Object | Code | Can be on it | Squares |
 |---|---|---|---|
-| car | a | yes | 2 |
+| car | a | yes | 2 in a line |
 | bench | n | yes | 1 |
 | lamp | m | no | 1 |
 | tree | e | no | 1 |
@@ -155,163 +344,267 @@ Title words: Taxi, Newspaper, Tram, Alley, Rooftop, Briefcase, Pigeon, Signpost,
 | table | t | no | 1 |
 | chair | c | yes | 1 |
 | bin | i | no | 1 |
+| counter | k | no | 2 in a line |
+| hedge | h | no | 2 in a line, or 3 round a corner |
+| long bench | l | yes | 3 in a line |
+| long table | o | no | 2 in a line |
+| bookcase | b | no | 2 in a line |
+| fence | f | no | 3 in a line, or 3 round a corner |
+| corner counter | r | no | 3 round a corner |
+| picnic blanket | p | yes | 2 in a line |
+| clothes rack | d | no | 2 in a line |
+| display case | y | no | 2 in a line |
+| bus | u | yes | 3 in a line |
+| corner desk | g | no | 3 round a corner |
+| corner bench | j | yes | 3 round a corner |
+| flower bed | w | no | 3 round a corner |
 
 ### Farm — grids: Farmyard, Fields
 
 Title words: Scarecrow, Pitchfork, Rooster, Haystack, Milk Pail, Horseshoe, Wheelbarrow, Fence, Egg Basket, Weathervane, Gate, Harvest.
 
-| Area | Indoor | Objects that belong there |
-|---|---|---|
-| Barn | yes | hay bale, tractor, cow, pig |
-| Field | no | hay bale, tractor, cow |
-| Yard | no | tractor, pig, hay bale |
-| House | yes | chair, table, bed |
-| Pond | no | rock |
-| Orchard | no | tree, hay bale |
+| Area | Indoor | Must have (at least one of) | Objects that belong there |
+|---|---|---|---|
+| Barn | yes | hay bale, cow, pig, trough | hay bale, tractor, cow, pig, ladder, trough, wagon |
+| Field | no | - | hay bale, tractor, cow, fence, trough, wagon |
+| Yard | no | - | hay bale, tractor, pig, fence, log pile, trough, wagon |
+| House | yes | - | chair, table, bed, long table, sofa, wardrobe, corner bench |
+| Pond | no | - | rock, boat, raft, footbridge, reeds, duck |
+| Orchard | no | apple tree | hay bale, fence, picnic blanket, ladder, wagon, apple tree, crate |
 
 | Object | Code | Can be on it | Squares |
 |---|---|---|---|
 | hay bale | h | yes | 1 |
-| tractor | a | yes | 2 |
+| tractor | a | yes | 2 in a line |
 | cow | o | no | 1 |
 | pig | g | no | 1 |
-| tree | e | no | 1 |
 | chair | c | yes | 1 |
 | table | t | no | 1 |
-| bed | b | yes | 2 |
+| bed | b | yes | 2 in a line |
 | rock | k | no | 1 |
+| fence | f | no | 3 in a line, or 3 round a corner |
+| long table | l | no | 2 in a line |
+| boat | d | yes | 2 in a line |
+| sofa | s | yes | 2 in a line |
+| wardrobe | w | no | 2 in a line |
+| picnic blanket | p | yes | 2 in a line |
+| log pile | i | no | 3 in a line |
+| ladder | r | no | 3 in a line |
+| trough | u | no | 2 in a line |
+| wagon | n | yes | 2 in a line |
+| raft | j | yes | 2 in a line |
+| footbridge | m | yes | 3 in a line |
+| corner bench | q | yes | 3 round a corner |
+| reeds | v | no | 3 round a corner |
+| duck | e | no | 1 |
+| apple tree | x | no | 1 |
+| crate | y | no | 1 |
 
 ### School — grids: Ground Floor, First Floor
 
 Title words: Blackboard, Satchel, Ruler, Homework, Bell, Notebook, Chalk, Report Card, Lunchbox, Pencil, Register, Eraser.
 
-| Area | Indoor | Objects that belong there |
-|---|---|---|
-| Classroom | yes | desk, chair, shelf, bin |
-| Library | yes | shelf, table, chair, desk |
-| Gym | yes | mat, bench |
-| Hall | yes | bench, bin, shelf |
-| Canteen | yes | table, chair, bin |
-| Yard | no | bench, tree, bin |
+| Area | Indoor | Must have (at least one of) | Objects that belong there |
+|---|---|---|---|
+| Classroom | yes | desk, blackboard, corner desk | desk, chair, bin, bookcase, long table, long bench, blackboard, corner desk |
+| Library | yes | bookcase | desk, chair, table, bookcase, long table, long sofa, corner desk |
+| Gym | yes | mat, volleyball net | mat, bench, long bench, volleyball net, corner bench |
+| Hall | yes | - | bench, bin, bookcase, long bench, long rug, clothes rack, corner bench |
+| Canteen | yes | table, long table, counter | chair, table, bin, long table, long bench, counter, corner bench |
+| Yard | no | - | bench, tree, bin, hedge, long bench, fence, volleyball net, flower bed |
 
 | Object | Code | Can be on it | Squares |
 |---|---|---|---|
 | desk | d | no | 1 |
 | chair | c | yes | 1 |
-| shelf | s | no | 1 |
 | mat | m | yes | 1 |
 | bench | n | yes | 1 |
 | tree | e | no | 1 |
 | table | t | no | 1 |
 | bin | i | no | 1 |
+| bookcase | o | no | 2 in a line |
+| long table | l | no | 2 in a line |
+| hedge | h | no | 2 in a line, or 3 round a corner |
+| long bench | b | yes | 3 in a line |
+| counter | u | no | 2 in a line |
+| long sofa | g | yes | 3 in a line |
+| fence | f | no | 3 in a line, or 3 round a corner |
+| long rug | r | yes | 3 in a line |
+| clothes rack | a | no | 2 in a line |
+| blackboard | k | no | 2 in a line |
+| volleyball net | v | no | 3 in a line |
+| corner desk | j | no | 3 round a corner |
+| corner bench | p | yes | 3 round a corner |
+| flower bed | w | no | 3 round a corner |
 
 ### Train — grids: Front Cars, Rear Cars
 
 Title words: Ticket, Luggage, Whistle, Timetable, Platform, Lantern, Carriage, Compartment, Signal, Tunnel, Berth, Luggage Rack.
 
-| Area | Indoor | Objects that belong there |
-|---|---|---|
-| Engine | yes | seat, shelf |
-| First Class | yes | seat, table, rug, suitcase |
-| Second Class | yes | seat, shelf, suitcase |
-| Dining Car | yes | seat, table, rug |
-| Sleeper | yes | bed, rug, suitcase |
-| Luggage Car | yes | trunk, shelf, suitcase |
+| Area | Indoor | Must have (at least one of) | Objects that belong there |
+|---|---|---|---|
+| Engine | yes | stove | seat, long bench, log pile, ladder, stove, crate |
+| First Class | yes | seat, long sofa, sofa | seat, table, rug, suitcase, long sofa, sofa, long table, long rug |
+| Second Class | yes | seat, long bench, corner bench | seat, suitcase, long bench, long rug, corner bench |
+| Dining Car | yes | table, long table | seat, table, rug, counter, long table, corner counter, corner bench |
+| Sleeper | yes | bed | bed, rug, suitcase, wardrobe, long rug |
+| Luggage Car | yes | trunk, suitcase | trunk, suitcase, long bench, wardrobe, ladder, clothes rack |
 
 | Object | Code | Can be on it | Squares |
 |---|---|---|---|
 | seat | c | yes | 1 |
-| bed | b | yes | 2 |
+| bed | b | yes | 2 in a line |
 | table | t | no | 1 |
 | trunk | k | no | 1 |
 | rug | r | yes | 1 |
-| shelf | s | no | 1 |
 | suitcase | l | no | 1 |
+| long bench | n | yes | 3 in a line |
+| long sofa | o | yes | 3 in a line |
+| counter | u | no | 2 in a line |
+| sofa | f | yes | 2 in a line |
+| long table | g | no | 2 in a line |
+| corner counter | e | no | 3 round a corner |
+| wardrobe | w | no | 2 in a line |
+| long rug | a | yes | 3 in a line |
+| log pile | p | no | 3 in a line |
+| ladder | d | no | 3 in a line |
+| clothes rack | h | no | 2 in a line |
+| corner bench | j | yes | 3 round a corner |
+| stove | i | no | 1 |
+| crate | m | no | 1 |
 
 ### Ship — grids: Upper Deck, Lower Deck
 
 Title words: Anchor, Porthole, Compass, Logbook, Lifebuoy, Rope, Gangway, Chart, Hammock, Spyglass, Sail, Cargo.
 
-| Area | Indoor | Objects that belong there |
-|---|---|---|
-| Deck | no | chair, lifeboat, barrel, crate |
-| Bridge | yes | chair, table |
-| Cabin | yes | bed, rug, chair, table |
-| Galley | yes | table, barrel, chair |
-| Hold | yes | crate, barrel |
-| Bow | no | chair, barrel |
+| Area | Indoor | Must have (at least one of) | Objects that belong there |
+|---|---|---|---|
+| Deck | no | - | chair, crate, barrel, lifeboat, long bench, ladder, corner bench |
+| Bridge | yes | - | chair, table, long bench, long table, corner desk |
+| Cabin | yes | bed | chair, bed, table, rug, wardrobe, long rug, corner desk |
+| Galley | yes | counter, corner counter | chair, barrel, table, counter, long table, corner counter, corner bench |
+| Hold | yes | crate, barrel | crate, barrel, canoe, log pile, ladder |
+| Bow | no | - | chair, barrel, lifeboat, long bench, corner bench |
 
 | Object | Code | Can be on it | Squares |
 |---|---|---|---|
 | chair | c | yes | 1 |
-| bed | b | yes | 2 |
+| bed | b | yes | 2 in a line |
 | crate | k | no | 1 |
 | barrel | l | no | 1 |
-| lifeboat | a | yes | 2 |
+| lifeboat | a | yes | 2 in a line |
 | table | t | no | 1 |
 | rug | r | yes | 1 |
+| long bench | n | yes | 3 in a line |
+| counter | u | no | 2 in a line |
+| canoe | o | yes | 2 in a line |
+| long table | g | no | 2 in a line |
+| corner counter | e | no | 3 round a corner |
+| wardrobe | w | no | 2 in a line |
+| long rug | d | yes | 3 in a line |
+| log pile | p | no | 3 in a line |
+| ladder | f | no | 3 in a line |
+| corner desk | s | no | 3 round a corner |
+| corner bench | h | yes | 3 round a corner |
 
 ### Camp — grids: Lakeside, Hillside
 
 Title words: Marshmallow, Sleeping Bag, Torch, Rucksack, Tent Peg, Kettle, Flask, Songbook, Paddle, Guy Rope, Firewood, Billycan.
 
-| Area | Indoor | Objects that belong there |
-|---|---|---|
-| Fire Ring | no | campfire, log, rock, chair |
-| Tents | no | tent, chair |
-| Lake | no | canoe, rock |
-| Woods | no | tree, log, rock |
-| Field | no | tent, chair, table |
-| Kitchen | yes | table, chair |
+| Area | Indoor | Must have (at least one of) | Objects that belong there |
+|---|---|---|---|
+| Fire Ring | no | campfire | log, campfire, rock, chair, long bench, picnic blanket, log pile, fallen tree |
+| Tents | no | tent | tent, chair, picnic blanket, log pile, fallen tree |
+| Lake | no | - | canoe, rock, boat, raft, footbridge, reeds, duck, swim ring |
+| Woods | no | tree, pine tree | log, tree, rock, fence, log pile, fallen tree, pine tree |
+| Field | no | - | table, chair, long table, fence, picnic blanket, volleyball net |
+| Kitchen | yes | counter, corner counter | table, chair, long table, counter, corner counter, corner bench |
 
 | Object | Code | Can be on it | Squares |
 |---|---|---|---|
 | tent | n | yes | 1 |
 | log | l | yes | 1 |
-| canoe | b | yes | 2 |
+| canoe | b | yes | 2 in a line |
 | tree | e | no | 1 |
 | campfire | f | no | 1 |
 | rock | k | no | 1 |
 | table | t | no | 1 |
 | chair | c | yes | 1 |
+| long table | o | no | 2 in a line |
+| long bench | u | yes | 3 in a line |
+| boat | a | yes | 2 in a line |
+| counter | r | no | 2 in a line |
+| fence | d | no | 3 in a line, or 3 round a corner |
+| corner counter | g | no | 3 round a corner |
+| picnic blanket | p | yes | 2 in a line |
+| log pile | i | no | 3 in a line |
+| raft | h | yes | 2 in a line |
+| footbridge | j | yes | 3 in a line |
+| fallen tree | m | yes | 3 in a line |
+| volleyball net | v | no | 3 in a line |
+| corner bench | q | yes | 3 round a corner |
+| reeds | s | no | 3 round a corner |
+| duck | w | no | 1 |
+| swim ring | x | yes | 1 |
+| pine tree | y | no | 1 |
 
 ### Hotel — grids: Ground Floor, First Floor
 
 Title words: Room Key, Luggage Cart, Suite, Guestbook, Trolley, Towel, Minibar, Revolving Door, Elevator, Wake-Up Call, Pillow, Reservation.
 
-| Area | Indoor | Objects that belong there |
-|---|---|---|
-| Lobby | yes | sofa, desk, plant, chair |
-| Room 1 | yes | bed, chair, desk |
-| Room 2 | yes | bed, chair, desk |
-| Bar | yes | chair, table, sofa |
-| Pool | no | sunbed, plant |
-| Kitchen | yes | table, chair |
-| Garden | no | tree, plant, chair |
+| Area | Indoor | Must have (at least one of) | Objects that belong there |
+|---|---|---|---|
+| Lobby | yes | - | chair, sofa, plant, desk, corner sofa, long sofa, long rug, piano |
+| Suite | yes | bed | bed, chair, desk, wardrobe, long rug, corner desk |
+| Attic | yes | bed | bed, chair, sofa, desk, wardrobe, long rug |
+| Bar | yes | counter, corner counter | chair, sofa, table, counter, corner counter, long sofa, piano, pool table |
+| Pool | no | air mattress, diving board, swim ring | air mattress, diving board, swim ring, beach ball, ladder |
+| Kitchen | yes | counter, corner counter | chair, table, counter, corner counter, long table, corner bench |
+| Garden | no | plant, tree, hedge, flower bed, rose bush | chair, plant, tree, hedge, long bench, picnic blanket, flower bed, rose bush |
 
 | Object | Code | Can be on it | Squares |
 |---|---|---|---|
-| bed | b | yes | 2 |
+| bed | b | yes | 2 in a line |
 | chair | c | yes | 1 |
-| sofa | o | yes | 2 |
+| sofa | o | yes | 2 in a line |
 | table | t | no | 1 |
 | plant | p | no | 1 |
 | desk | d | no | 1 |
-| sunbed | u | yes | 1 |
 | tree | e | no | 1 |
+| counter | k | no | 2 in a line |
+| corner counter | r | no | 3 round a corner |
+| corner sofa | f | yes | 3 round a corner |
+| hedge | h | no | 2 in a line, or 3 round a corner |
+| long sofa | l | yes | 3 in a line |
+| long table | n | no | 2 in a line |
+| long bench | g | yes | 3 in a line |
+| wardrobe | w | no | 2 in a line |
+| long rug | a | yes | 3 in a line |
+| picnic blanket | i | yes | 2 in a line |
+| piano | j | no | 2 in a line |
+| pool table | m | no | 2 in a line |
+| air mattress | s | yes | 2 in a line |
+| diving board | v | yes | 2 in a line |
+| corner desk | q | no | 3 round a corner |
+| corner bench | x | yes | 3 round a corner |
+| flower bed | y | no | 3 round a corner |
+| swim ring | u | yes | 1 |
+| beach ball | z | no | 1 |
+| ladder | 0 | no | 3 in a line |
+| rose bush | 1 | no | 1 |
 
 ### Park — grids: North Park, South Park
 
 Title words: Picnic, Kite, Duck, Bandstand, Ice Cream, Squirrel, Frisbee, Watering Can, Birdbath, Sundial, Carousel, Balloon.
 
-| Area | Indoor | Objects that belong there |
-|---|---|---|
-| Lawn | no | tree, bench, bush |
-| Playground | no | swing, bench |
-| Pond | no | boat |
-| Path | no | bench, bush |
-| Rose Garden | no | bush, fountain, bench |
-| Cafe | yes | table, chair |
+| Area | Indoor | Must have (at least one of) | Objects that belong there |
+|---|---|---|---|
+| Lawn | no | - | bench, tree, bush, hedge, long bench, fence, picnic blanket, flower bed |
+| Playground | no | swing, slide, seesaw | bench, swing, long bench, fence, slide, seesaw |
+| Pond | no | - | boat, raft, footbridge, reeds, duck, rock |
+| Path | no | - | bench, bush, hedge, long bench, fence, footbridge, flower bed |
+| Rose Garden | no | rose bush | bench, fountain, hedge, long bench, corner bench, flower bed, rose bush |
+| Cafe | yes | table, counter, long table, corner counter | table, chair, counter, long table, corner counter, corner bench |
 
 | Object | Code | Can be on it | Squares |
 |---|---|---|---|
@@ -320,22 +613,39 @@ Title words: Picnic, Kite, Duck, Bandstand, Ice Cream, Squirrel, Frisbee, Wateri
 | bush | u | no | 1 |
 | fountain | f | no | 1 |
 | swing | w | yes | 1 |
-| boat | b | yes | 2 |
+| boat | b | yes | 2 in a line |
 | table | t | no | 1 |
 | chair | c | yes | 1 |
+| hedge | h | no | 2 in a line, or 3 round a corner |
+| long bench | l | yes | 3 in a line |
+| counter | k | no | 2 in a line |
+| long table | o | no | 2 in a line |
+| fence | a | no | 3 in a line, or 3 round a corner |
+| corner counter | r | no | 3 round a corner |
+| picnic blanket | p | yes | 2 in a line |
+| raft | d | yes | 2 in a line |
+| footbridge | i | yes | 3 in a line |
+| slide | s | yes | 2 in a line |
+| seesaw | g | yes | 2 in a line |
+| corner bench | j | yes | 3 round a corner |
+| flower bed | m | no | 3 round a corner |
+| reeds | q | no | 3 round a corner |
+| duck | v | no | 1 |
+| rock | x | no | 1 |
+| rose bush | y | no | 1 |
 
 ### Museum — grids: Ground Floor, First Floor
 
 Title words: Painting, Fossil, Mummy, Catalogue, Exhibit, Audio Guide, Portrait, Relic, Display Case, Ticket Stub, Mask, Sculpture.
 
-| Area | Indoor | Objects that belong there |
-|---|---|---|
-| Hall | yes | bench, statue, plant |
-| Gallery | yes | bench, vase, statue |
-| Dino Room | yes | skeleton, bench |
-| Gift Shop | yes | shelf, vase |
-| Cafe | yes | chair, table, plant |
-| Garden | no | bench, statue, plant |
+| Area | Indoor | Must have (at least one of) | Objects that belong there |
+|---|---|---|---|
+| Hall | yes | - | bench, statue, plant, long bench, long rug, display case, corner bench |
+| Gallery | yes | statue, vase, display case | bench, statue, vase, long bench, long rug, display case, corner bench |
+| Dino Room | yes | skeleton | bench, skeleton, long bench, display case, corner bench |
+| Gift Shop | yes | shelf, display case | vase, shelf, long bench, bookcase, display case |
+| Cafe | yes | table, counter, long table, corner counter | chair, table, plant, counter, long table, corner counter, corner bench |
+| Garden | no | plant, hedge, flower bed, rose bush | bench, statue, plant, long bench, hedge, fence, flower bed, rose bush |
 
 | Object | Code | Can be on it | Squares |
 |---|---|---|---|
@@ -347,23 +657,43 @@ Title words: Painting, Fossil, Mummy, Catalogue, Exhibit, Audio Guide, Portrait,
 | chair | c | yes | 1 |
 | table | t | no | 1 |
 | plant | p | no | 1 |
+| counter | k | no | 2 in a line |
+| long bench | l | yes | 3 in a line |
+| hedge | h | no | 2 in a line, or 3 round a corner |
+| bookcase | b | no | 2 in a line |
+| long table | g | no | 2 in a line |
+| fence | f | no | 3 in a line, or 3 round a corner |
+| corner counter | r | no | 3 round a corner |
+| long rug | a | yes | 3 in a line |
+| display case | d | no | 2 in a line |
+| corner bench | e | yes | 3 round a corner |
+| flower bed | w | no | 3 round a corner |
+| rose bush | i | no | 1 |
 
 ## Known rough edges (2026-11-24)
 
 - The areas of a two-grid case are dealt to the grids at random, so "Upstairs" can receive
   the Garden (TODO 7).
-- "Room 1" and "Room 2" break the one-word rule and sit next to row numbers in clues; they
-  are candidates for renaming (Suite, Attic).
+- Room names the audit of 2026-12-01 flags and the ruling does not settle: the ship's
+  Bridge (a child reads a bridge), Galley and Bow, the Cabin's Parlour, the Stable's Tack
+  Room, Paddock and Stalls ("stall" is also the Village's market stall), and the Camp's
+  Field, which shares the bare-soil floor of the Farm's Field
+  (`output/room_audit_2026-12-01.md`, "Flags"). For the owner.
 - An object that blocks must be a real obstacle. The Train's lamp was not, so it is a
   suitcase since 2026-11-25; the City's lamp is a lamp post and stays.
-- A Pond on the Farm only has a rock, and the Pier only a chair and a table: plain, but
-  nothing there is out of place. More objects mean more sprites.
+- Some areas keep objects that are a stretch, to have three long ones (2026-12-01,
+  `docs/Art.md` section 12.6): a log pile in the Garage and as driftwood on the Rocks and
+  the Dunes, a canoe in the Hold of the ship, a wardrobe in the Luggage Car. The room
+  audit of the same day passed these and removed the worse ones. For the owner to judge
+  on the phone (TODO 124).
 
 ## Adding a setting
 
 1. Add a `SettingDef` to `lib/data/settings.dart`: id, name, two grid names, at least six
-   areas (a two-grid case needs areas for both grids), and objects with unique one-letter
-   codes. Include at least three objects a person can be on (two-square ones count) and three
+   areas (a two-grid case needs areas for both grids), and objects with unique one-character
+   codes (letters first; a digit when the letters run out), three long or cornered ones
+   at least in every area, and for every area named after a thing its `must` set
+   (GEN-048). Include at least three objects a person can be on (two-square ones count) and three
    that block (the Museum has two to be on, bench and chair: the one exception,
    2026-11-25), and make
    sure both indoor and outdoor areas (if the setting has both) have objects that fit them.
@@ -373,3 +703,259 @@ Title words: Painting, Fossil, Mummy, Catalogue, Exhibit, Audio Guide, Portrait,
    the list (slot number modulo the number of settings), so **adding, removing or reordering
    a setting moves most slots to a different place and changes most cases**. That is
    acceptable before release and a content change after it.
+
+## The Christmas places (added 2026-11-26)
+
+Christmas mode (`docs/features/Modes.md`) has four places of its own in
+`lib/data/christmas.dart`, in a list apart from `settings`. Reason: the tier packs take
+their settings from that list by turn, so one more entry there would change every shipped
+case. The same rules hold as above: plain names, an object only in an area that lists it,
+and an object means the same (sit or block, and its shape) wherever it stands, the
+everyday places included (`test/data/christmas_test.dart`).
+
+| Place | Grids | Areas |
+|---|---|---|
+| Cabin | Downstairs, Upstairs | Parlour, Bedroom, Kitchen, Hall, Pantry, Porch, Snowy Yard |
+| Workshop | Toy Floor, Packing Floor | Toy Bench, Paint Room, Wrapping Room, Store Room, Mail Room, Break Room, Loading Bay |
+| Stable | Stalls, Paddock | Stalls, Hay Loft, Tack Room, Sleigh Shed, Paddock, Frozen Pond, Pine Wood |
+| Village | Upper Village, Lower Village | Market, Square, Bakery, Post Office, Ice Rink, Snowy Lane, Inn |
+
+Objects a person can be on: armchair, stool, sledge, sleigh (two squares), and from the
+everyday places bed, rug, chair, hay bale, log, bench. Objects that block: fireplace, fir
+tree (shown as "Christmas tree"), stove, sack, snow pile, lantern, workbench, ice hole,
+stall, and table, shelf, pine tree, crate, barrel, desk, postbox, paint pot. Since the evening of 2026-12-01 every area also lists three or more of the long and
+cornered objects of the table above, as the everyday places do. Christmas cases
+have no title nouns per place: a title names what was lost. Floors of the new areas are in
+`christmasFloorOfArea` in the same file.
+
+The tables below are written from `lib/data/christmas.dart` (2026-12-01).
+
+### Cabin — grids: Downstairs, Upstairs
+
+| Area | Indoor | Must have (at least one of) | Objects that belong there |
+|---|---|---|---|
+| Parlour | yes | - | armchair, rug, fireplace, fir tree, corner sofa, sofa, long sofa, long rug, piano |
+| Bedroom | yes | bed | bed, rug, chair, bookcase, wardrobe, long rug, corner desk |
+| Kitchen | yes | stove, counter, corner counter | chair, table, shelf, stove, long table, counter, corner counter, corner bench |
+| Hall | yes | - | rug, fir tree, bookcase, long bench, long rug, clothes rack |
+| Pantry | yes | shelf, crate, barrel | shelf, counter, wardrobe, ladder, crate, barrel |
+| Porch | no | - | chair, snow pile, lantern, long bench, log pile, corner bench |
+| Snowy Yard | no | - | snow pile, lantern, sleigh, fence, hedge, log pile, pine tree, sledge |
+
+| Object | Code | Can be on it | Squares |
+|---|---|---|---|
+| armchair | a | yes | 1 |
+| bed | b | yes | 2 in a line |
+| rug | r | yes | 1 |
+| chair | c | yes | 1 |
+| fireplace | f | no | 1 |
+| fir tree | x | no | 1 |
+| table | t | no | 1 |
+| shelf | s | no | 1 |
+| stove | o | no | 1 |
+| snow pile | n | no | 1 |
+| lantern | l | no | 1 |
+| sleigh | g | yes | 2 in a line |
+| corner sofa | u | yes | 3 round a corner |
+| long table | d | no | 2 in a line |
+| bookcase | h | no | 2 in a line |
+| fence | p | no | 3 in a line, or 3 round a corner |
+| sofa | i | yes | 2 in a line |
+| counter | j | no | 2 in a line |
+| hedge | m | no | 2 in a line, or 3 round a corner |
+| long sofa | q | yes | 3 in a line |
+| long bench | v | yes | 3 in a line |
+| corner counter | w | no | 3 round a corner |
+| wardrobe | y | no | 2 in a line |
+| long rug | z | yes | 3 in a line |
+| log pile | 0 | no | 3 in a line |
+| ladder | 1 | no | 3 in a line |
+| clothes rack | 2 | no | 2 in a line |
+| piano | 3 | no | 2 in a line |
+| corner desk | 4 | no | 3 round a corner |
+| corner bench | 5 | yes | 3 round a corner |
+| crate | e | no | 1 |
+| barrel | k | no | 1 |
+| pine tree | 6 | no | 1 |
+| sledge | 7 | yes | 1 |
+
+### Workshop — grids: Toy Floor, Packing Floor
+
+| Area | Indoor | Must have (at least one of) | Objects that belong there |
+|---|---|---|---|
+| Toy Bench | yes | workbench | workbench, stool, sack, long table, long bench, corner desk |
+| Paint Room | yes | paint pot | stool, long table, long bench, ladder, corner desk, paint pot |
+| Wrapping Room | yes | sack | stool, sack, table, rug, long table, long bench, long rug |
+| Store Room | yes | - | sack, shelf, crate, bookcase, wardrobe, ladder |
+| Mail Room | yes | postbox | sack, desk, chair, long table, long bench, corner desk, postbox |
+| Break Room | yes | - | rug, chair, armchair, fir tree, fireplace, long table, long bench, sofa, corner sofa, pool table |
+| Loading Bay | no | crate, sleigh, wagon | sack, crate, sleigh, snow pile, log pile, ladder, wagon |
+
+| Object | Code | Can be on it | Squares |
+|---|---|---|---|
+| workbench | w | no | 1 |
+| stool | u | yes | 1 |
+| sack | k | no | 1 |
+| shelf | s | no | 1 |
+| table | t | no | 1 |
+| rug | r | yes | 1 |
+| crate | q | no | 1 |
+| desk | d | no | 1 |
+| chair | c | yes | 1 |
+| armchair | a | yes | 1 |
+| fir tree | x | no | 1 |
+| fireplace | f | no | 1 |
+| sleigh | g | yes | 2 in a line |
+| snow pile | n | no | 1 |
+| long table | l | no | 2 in a line |
+| long bench | b | yes | 3 in a line |
+| sofa | e | yes | 2 in a line |
+| bookcase | h | no | 2 in a line |
+| corner sofa | i | yes | 3 round a corner |
+| wardrobe | m | no | 2 in a line |
+| long rug | p | yes | 3 in a line |
+| log pile | v | no | 3 in a line |
+| ladder | y | no | 3 in a line |
+| pool table | z | no | 2 in a line |
+| wagon | 0 | yes | 2 in a line |
+| corner desk | 1 | no | 3 round a corner |
+| paint pot | j | no | 1 |
+| postbox | 2 | no | 1 |
+
+### Stable — grids: Stalls, Paddock
+
+| Area | Indoor | Must have (at least one of) | Objects that belong there |
+|---|---|---|---|
+| Stalls | yes | hay bale, trough | hay bale, crate, fence, ladder, trough |
+| Hay Loft | yes | hay bale | hay bale, crate, long bench, ladder, corner bench |
+| Tack Room | yes | - | crate, stool, long bench, wardrobe, clothes rack, corner bench |
+| Sleigh Shed | yes | sleigh | crate, sack, stool, sleigh, log pile, ladder, wagon |
+| Paddock | no | fence, trough | hay bale, lantern, snow pile, fence, hedge, log pile, trough, wagon, pine tree |
+| Frozen Pond | no | ice hole, footbridge, reeds | sleigh, snow pile, ice hole, long bench, footbridge, reeds, sledge |
+| Pine Wood | no | pine tree | sleigh, snow pile, log, fence, log pile, fallen tree, pine tree |
+
+| Object | Code | Can be on it | Squares |
+|---|---|---|---|
+| hay bale | h | yes | 1 |
+| crate | q | no | 1 |
+| sack | k | no | 1 |
+| stool | u | yes | 1 |
+| sleigh | g | yes | 2 in a line |
+| lantern | l | no | 1 |
+| snow pile | n | no | 1 |
+| ice hole | i | no | 1 |
+| log | o | yes | 1 |
+| fence | f | no | 3 in a line, or 3 round a corner |
+| long bench | b | yes | 3 in a line |
+| hedge | d | no | 2 in a line, or 3 round a corner |
+| wardrobe | w | no | 2 in a line |
+| log pile | p | no | 3 in a line |
+| ladder | a | no | 3 in a line |
+| clothes rack | c | no | 2 in a line |
+| trough | t | no | 2 in a line |
+| wagon | j | yes | 2 in a line |
+| footbridge | r | yes | 3 in a line |
+| fallen tree | m | yes | 3 in a line |
+| corner bench | v | yes | 3 round a corner |
+| reeds | x | no | 3 round a corner |
+| pine tree | e | no | 1 |
+| sledge | y | yes | 1 |
+
+### Village — grids: Upper Village, Lower Village
+
+| Area | Indoor | Must have (at least one of) | Objects that belong there |
+|---|---|---|---|
+| Market | no | stall | stall, bench, lantern, crate, long table, long bench, wagon |
+| Square | no | - | bench, lantern, fir tree, sledge, sleigh, hedge, long bench, corner bench |
+| Bakery | yes | stove, counter, corner counter, display case | table, chair, shelf, stove, counter, long table, corner counter, display case, corner bench |
+| Post Office | yes | postbox | chair, desk, sack, long table, long bench, corner desk, postbox |
+| Ice Rink | no | - | sledge, snow pile, fence, long bench, corner bench |
+| Snowy Lane | no | - | lantern, sledge, snow pile, sleigh, fence, hedge, log pile, wagon, pine tree |
+| Inn | yes | - | table, armchair, fireplace, rug, counter, long table, corner sofa, long sofa, piano, pool table |
+
+| Object | Code | Can be on it | Squares |
+|---|---|---|---|
+| stall | y | no | 1 |
+| bench | m | yes | 1 |
+| lantern | l | no | 1 |
+| crate | q | no | 1 |
+| fir tree | x | no | 1 |
+| sledge | j | yes | 1 |
+| table | t | no | 1 |
+| chair | c | yes | 1 |
+| shelf | s | no | 1 |
+| stove | o | no | 1 |
+| desk | d | no | 1 |
+| sack | k | no | 1 |
+| snow pile | n | no | 1 |
+| sleigh | g | yes | 2 in a line |
+| armchair | a | yes | 1 |
+| fireplace | f | no | 1 |
+| rug | r | yes | 1 |
+| counter | u | no | 2 in a line |
+| fence | p | no | 3 in a line, or 3 round a corner |
+| long table | h | no | 2 in a line |
+| corner sofa | b | yes | 3 round a corner |
+| hedge | i | no | 2 in a line, or 3 round a corner |
+| long sofa | v | yes | 3 in a line |
+| long bench | w | yes | 3 in a line |
+| corner counter | z | no | 3 round a corner |
+| log pile | 0 | no | 3 in a line |
+| piano | 1 | no | 2 in a line |
+| pool table | 2 | no | 2 in a line |
+| display case | 3 | no | 2 in a line |
+| wagon | 4 | yes | 2 in a line |
+| corner desk | 5 | no | 3 round a corner |
+| corner bench | 6 | yes | 3 round a corner |
+| postbox | e | no | 1 |
+| pine tree | 7 | no | 1 |
+
+## The places that wait for their drawings (2026-11-27)
+
+The owner approved thirty-two places (2026-11-27). Sixteen are drawn and in the packs
+(twelve everyday, four Christmas). The other sixteen are written in
+`lib/data/more_settings.dart` (`moreSettings`), with their areas, objects and title words,
+and **are in no pack and on no screen yet**.
+
+*Why they are kept apart:* the packs are drawn from `settings` and `christmasSettings`, so
+adding a place to either list changes every case of every pack; and a place without
+drawings would reach a player as grey tiles with words on them. A place moves to its list
+when its drawings have arrived, and the packs are made again then, once.
+
+**One flag instead of seasons** (owner, 2026-11-27): `SettingDef.christmas` says a place
+belongs to Christmas mode and to no other. *Why:* the season was only ever going to be
+used to choose the places of Christmas mode. A Christmas place has no title words: its
+cases are named after what is lost.
+
+| | Places |
+|---|---|
+| Everyday, drawn | Home, Beach, Forest, City, Farm, School, Train, Ship, Camp, Hotel, Park, Museum |
+| Christmas, drawn | Cabin, Workshop, Stable, Village |
+| Everyday, waiting | IT Office, Police Station, E-sports Arena, Apartment Building, Paris Crossroads, Flower Market, Music Festival, Desert Oasis, Jungle, Cairo Bazaar, Indian Street, London |
+| Christmas, waiting | Winter Town, Winter City, Ski Slope, Frozen Lake |
+
+Their drawings are made: the three images they needed (`places_objects_1`,
+`places_objects_2`, `places_wide`) came back on 2026-12-01 and are cut (`docs/Art.md`
+section 12.4). They use no new floor and reuse the objects already drawn; the twenty-two
+new objects are beanbag, bunk, hammock (a person can be on these), server, printer, locker,
+screen, trophy, washer, bicycle, kiosk, cart, speaker, drum kit, cactus, well, camel,
+pillar, mannequin, phone box, postbox (these block), and the rickshaw (two squares). They
+are still in no pack: their areas do not yet follow the rules added on 2026-12-01 (no area
+lists three long or cornered objects, none has a "must have" set; the plan of
+`docs/Art.md` section 12.6 does not cover them), and moving them in makes every pack
+again. When they move is for the owner to say.
+
+Rules these places follow, beyond the ones above:
+
+- A real city is one generic street or square. Nothing in it is a trademark, a brand or a
+  named building. *Why:* a logo or a named shop is someone's property.
+- The Desert Oasis shares nothing with the desert map of the book of the genre (R2).
+- A place name may be more than one word ("IT Office"); in the case text the grid is then
+  written with underscores, as the names of two grids already are.
+
+`test/data/more_settings_test.dart` checks the data, that no shipped case uses one of
+these places, and that the generator makes a sound case in each.
+
+Others that could be swapped in: Venice canals, Tokyo street, castle, Wild West town, zoo,
+airport, hospital, theatre, restaurant kitchen, film studio, lighthouse, pirate island,
+space station, vineyard at harvest.

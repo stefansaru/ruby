@@ -1,0 +1,589 @@
+/// Portuguese (Brazil): the lessons. Keyed by the English line, exactly as
+/// tool/write_lessons.py has it, placeholders included. A test fails when
+/// a line is missing here or is no longer a line of the lessons.
+///
+/// The placeholders and their forms are explained at
+/// `PtUi.lessonWord` (pt_ui.dart): `{A:S}` is a name at the start of a
+/// sentence, `{A:de}` is "de Anna" ("da Anna" in Portugal), `{one:um}
+/// {one}` is "uma pessoa" or "um gato", `sozinh{A:e}` agrees with A.
+/// Never "ele" or "ela" for a placeholder: the same line is read with
+/// three casts.
+// dart format off
+// ignore_for_file: lines_longer_than_80_chars
+library;
+
+const Map<String, String> ptbrLessons = <String, String>{
+  // ---- lesson-01 ----
+  'The First Case':
+      'O primeiro caso',
+  'The goal, the grid, the cards, and placing everyone':
+      'O objetivo, a grade, as cartas e como colocar todo mundo',
+  'The scene':
+      'A cena',
+  "This is where it happened. Thick walls split the squares into **areas**. Each area's name hangs on a tab.":
+      'Foi aqui que tudo aconteceu. Paredes grossas dividem os quadrados em **áreas**. O nome de cada área fica em uma plaquinha.',
+  'The cards':
+      'As cartas',
+  'Everyone who was here has a card. What a card says is true, and it tells you where that {one} stood.':
+      'Cada um que estava aqui tem uma carta. O que a carta diz é verdade, e mostra onde {one:esse} {one} estava.',
+  'Your goal':
+      'Seu objetivo',
+  "Find everyone's square. Exactly one of them shared an area with {V}: that is {culprit}.":
+      'Descubra o quadrado de cada um. Exatamente um deles estava na mesma área que {V}: é {culprit:g}.',
+  '{A} was on a chair':
+      '{A:S} estava em uma cadeira',
+  '**On** an object means standing on the square that holds it. This scene has one chair, in the Kitchen.':
+      'Estar **em** um objeto quer dizer estar no quadrado onde ele fica. Esta cena tem uma cadeira só, na Cozinha.',
+  'Place {A}':
+      'Coloque {A}',
+  "{A}'s card has the thick border: the next square you tap is {A}'s. Tap the chair.":
+      'A carta {A:de} tem a moldura grossa: o próximo quadrado que você tocar será {A:de}. Toque na cadeira.',
+  'One in each row and column':
+      'Um em cada linha e coluna',
+  "No two share a row or a column. Nobody else can be in {A}'s row or column, so the game crosses those squares out.":
+      'Nunca há dois na mesma linha ou coluna. Mais ninguém pode ficar na linha ou na coluna {A:de}, por isso o jogo risca esses quadrados.',
+  'Squares have names':
+      'Os quadrados têm nome',
+  'Columns and rows have numbers: columns from the left, rows from the top. {A} is on **{sq:B2}**.':
+      'As colunas e as linhas têm números: as colunas a partir da esquerda, as linhas a partir de cima. {A:S} está na **{sq:B2}**.',
+  'Beside the tree':
+      'Ao lado da árvore',
+  '**Beside** means directly above, below, left or right, in the same area. Three squares are beside the tree.':
+      '**Ao lado** quer dizer logo acima, abaixo, à esquerda ou à direita, na mesma área. Três quadrados ficam ao lado da árvore.',
+  'Place {B}':
+      'Coloque {B}',
+  '{B} was beside a tree and in **row 1**. Only one of the three squares is in row 1.':
+      '{B:S} estava ao lado de uma árvore e na **linha 1**. Só um dos três quadrados fica na linha 1.',
+  'Place {C}':
+      'Coloque {C}',
+  '{C} was in the Hall, in column 3. The Hall has one square in column 3.':
+      '{C:S} estava no Hall, na coluna 3. O Hall tem um quadrado só na coluna 3.',
+  'The silent one':
+      'Quem não fala',
+  '{TheV} has no statement. Place everyone else first: {V} takes the square that is left.':
+      '{TheV} não tem nenhuma afirmação. Coloque primeiro todos os outros: {V} fica com o quadrado que sobrar.',
+  'The last square':
+      'O último quadrado',
+  'One row and one column are still free. They meet on one square.':
+      'Ainda há uma linha e uma coluna livres. Elas se cruzam em um quadrado.',
+  'Solved':
+      'Resolvido',
+  '{TheV} was in the Hall. So was {C}, and nobody else. {C} is {culprit}.':
+      '{TheV} estava no Hall. {C:S} também, e mais ninguém. {C:S} é {culprit}.',
+  // ---- lesson-02 ----
+  'The Controls':
+      'Os controles',
+  'Selecting, lifting, ticks and crosses, hints, start again':
+      'Selecionar, tirar, sinais de certo e xis, dicas, recomeçar',
+  'The buttons':
+      'Os botões',
+  'In this lesson you make a mistake on purpose, take it back, ask for a hint and start again.':
+      'Nesta lição você erra de propósito, desfaz o erro, pede uma dica e recomeça.',
+  'The selected card':
+      'A carta selecionada',
+  'The card with the thick border is **selected**: the next square you tap is theirs.':
+      'A carta com a moldura grossa está **selecionada**: o próximo quadrado que você tocar vai para ela.',
+  'Choose someone else':
+      'Escolha outra carta',
+  "You can place them in any order. Tap {C}'s card to select it.":
+      'Você pode colocar em qualquer ordem. Toque na carta {C:de} para selecioná-la.',
+  'And back':
+      'E de volta',
+  "Tap {A}'s card.":
+      'Toque na carta {A:de}.',
+  '{A} was on a towel':
+      '{A:S} estava em uma toalha',
+  'There is one towel. Tap its square.':
+      'Só há uma toalha. Toque no quadrado dela.',
+  'The tick':
+      'O sinal de certo',
+  '{A} turns green: the right square. The green tick says the statement fits. The game then selects the next {one}.':
+      '{A:S} fica verde: é o quadrado certo. O sinal de certo verde mostra que a afirmação combina. Depois o jogo seleciona {one:o} {one:proximo} {one}.',
+  'A mistake, on purpose':
+      'Um erro de propósito',
+  '{B} was in the Sea, in row 3. Put {B} in row 1 anyway: tap the lit square.':
+      '{B:S} estava no Mar, na linha 3. Mesmo assim, coloque {B} na linha 1: toque no quadrado iluminado.',
+  'The red cross':
+      'O xis vermelho',
+  '{B} turns red: the wrong square. It is in the Sea, so that statement has a tick. It is not in row 3, so that one has a red cross.':
+      '{B:S} fica vermelh{B:e}: é o quadrado errado. Fica no Mar, por isso essa afirmação tem um sinal de certo. Não fica na linha 3, por isso a outra tem um xis vermelho.',
+  'Take it back':
+      'Desfazer',
+  'Tap {B} on the grid to lift {B} off again.':
+      'Toque em {B} na grade para tirá-{B:lo} de lá.',
+  'The right square':
+      'O quadrado certo',
+  'The Sea has one square in row 3. Tap it.':
+      'O Mar tem um quadrado só na linha 3. Toque nele.',
+  'Stuck?':
+      'Sem ideias?',
+  'Tap the lamp for hints.':
+      'Toque na lâmpada para ver dicas.',
+  'The marks':
+      'As marcas',
+  'Every mark is a square where {C} can still be. The bar under the grid gives the reason. Tap the lamp again for the next reason.':
+      'Cada marca é um quadrado onde {C} ainda pode estar. A barra embaixo da grade explica o motivo. Toque na lâmpada de novo para ver o próximo motivo.',
+  'One mark is left, and it is green. Tap it.':
+      'Sobrou uma marca só, e ela é verde. Toque nela.',
+  'One more statement':
+      'Mais uma afirmação',
+  'The **+** on a card gives another true statement. No case needs them; they are there when you want a nudge. Tap it.':
+      'O **+** de uma carta dá mais uma afirmação verdadeira. Nenhum caso precisa delas; estão aí para quando você quiser uma ajudinha. Toque nele.',
+  'Start again':
+      'Recomeçar',
+  'The round arrow clears the board. Tap it.':
+      'A seta redonda limpa a grade. Toque nela.',
+  'Your turn':
+      'Sua vez',
+  'Solve this case on your own. {TheV} goes last, on the square that is left.':
+      'Resolva este caso por conta própria. {TheV} fica por último, no quadrado que sobrar.',
+  // ---- lesson-03 ----
+  'On and Beside':
+      'Em um objeto e ao lado',
+  'Objects you can be on, objects that block, and what beside means':
+      'Objetos onde se pode ficar, objetos que bloqueiam e o que quer dizer ao lado',
+  'Two kinds of objects':
+      'Dois tipos de objetos',
+  'Some objects can hold a {one}: a bed, a rug, a chair. Others block their square: a table, a shelf. Nobody stands there.':
+      'Em alguns objetos pode ficar {one:um} {one}: uma cama, um tapete, uma cadeira. Outros bloqueiam o quadrado: uma mesa, uma prateleira. Ali não fica ninguém.',
+  'A wide object':
+      'Um objeto grande',
+  'The bed covers two squares. Someone **on** the bed stands on one of them.':
+      'A cama ocupa dois quadrados. Quem está **na** cama está em um deles.',
+  '{A} was on the bed':
+      '{A:S} estava na cama',
+  'So {A} is on one of its two squares. Either way {A} is in row 1, and nobody else is. Leave {A} for now.':
+      'Então {A} está em um dos dois quadrados dela. De qualquer jeito, {A} está na linha 1, e mais ninguém está. Deixe {A} para depois.',
+  '{C} was on the rug':
+      '{C:S} estava no tapete',
+  'There is one rug. Tap it.':
+      'Só há um tapete. Toque nele.',
+  'Beside the table':
+      'Ao lado da mesa',
+  '{B} was **beside** a table: directly left, right, above or below it, in the same area. In the Kitchen that makes two squares.':
+      '{B:S} estava **ao lado** de uma mesa: logo à esquerda, à direita, acima ou abaixo dela, na mesma área. Na Cozinha, isso dá dois quadrados.',
+  'Not through a wall':
+      'Através da parede, não',
+  'These two squares touch the table too, but they are in other areas. A wall is in between: not beside.':
+      'Estes dois quadrados também encostam na mesa, mas ficam em outras áreas. Há uma parede no meio: não é ao lado.',
+  'Not at a corner':
+      'Na diagonal, não',
+  'These two touch the table only at a corner. Diagonals never count.':
+      'Estes dois só encostam na mesa por uma ponta. A diagonal nunca conta.',
+  '{C} already has row 3, so the square in row 3 is out.':
+      '{C:S} já tem a linha 3, por isso o quadrado da linha 3 está fora.',
+  'Now {A}':
+      'Agora {A}',
+  '{B} has column 2, so the right half of the bed is out.':
+      '{B:S} tem a coluna 2, por isso a metade direita da cama está fora.',
+  'One row and one column are left.':
+      'Sobram uma linha e uma coluna.',
+  '{TheV} was in the Living Room with {C} and nobody else. {C} is {culprit}.':
+      '{TheV} estava na Sala com {C} e mais ninguém. {C:S} é {culprit}.',
+  // ---- lesson-04 ----
+  'Rows and Columns':
+      'Linhas e colunas',
+  'Empty columns, a row that must hold someone, and clashes':
+      'Colunas vazias, uma linha que precisa ter alguém e conflitos',
+  'More columns than rows':
+      'Mais colunas do que linhas',
+  'Four rows, five columns, four {ones}. Every row holds exactly one of them and one column stays empty. The game says so above the statements.':
+      'Quatro linhas, cinco colunas, quatro {ones}. Cada linha tem exatamente {one:um} {one} e uma coluna fica vazia. O jogo avisa isso acima das afirmações.',
+  '{A} was beside a barrel':
+      '{A:S} estava ao lado de um barril',
+  'The square to its left is across a wall, so only the square above the barrel is beside it.':
+      'O quadrado à esquerda dele fica do outro lado de uma parede, por isso só o quadrado acima do barril está ao lado dele.',
+  'Tap {sq:E3}.':
+      'Toque na {sq:E3}.',
+  'A row with one free square':
+      'Uma linha com um só quadrado livre',
+  'Trees block row 1 except for one square. Every row holds someone, so someone is on that square, whoever it is.':
+      'As árvores bloqueiam a linha 1, menos um quadrado. Toda linha tem alguém, por isso alguém está nesse quadrado, seja quem for.',
+  'Who is it?':
+      'Quem é?',
+  'Whoever is in row 1 is the one {one} of column 3. {C} was in column 3. So it is {C}.':
+      'Quem está na linha 1 é {one:o} {one:unico} {one} da coluna 3. {C:S} estava na coluna 3. Então é {C}.',
+  'Tap {sq:C1}.':
+      'Toque na {sq:C1}.',
+  'A clash, on purpose':
+      'Um conflito de propósito',
+  '{B} was beside a crate: left of it, above it or right of it. Try the square above it.':
+      '{B:S} estava ao lado de um caixote: à esquerda, acima ou à direita dele. Experimente o quadrado acima dele.',
+  'Two in one row':
+      'Dois na mesma linha',
+  '{B} and {A} now share row 3. That cannot be: {B} turns red, the wrong square.':
+      '{B:S} e {A} agora estão na linha 3. Isso não pode ser: {B} fica vermelh{B:e}, é o quadrado errado.',
+  'Tap {B} to lift {B} off.':
+      'Toque em {B} para tirá-{B:lo} de lá.',
+  "Row 3 is {A}'s and column 3 is {C}'s. That leaves the square left of the crate.":
+      'A linha 3 é {A:de} e a coluna 3 é {C:de}. Sobra o quadrado à esquerda do caixote.',
+  'Row 2 is left. Columns 1, 3 and 5 are taken and a cow stands in column 4.':
+      'Sobra a linha 2. As colunas 1, 3 e 5 estão ocupadas e há uma vaca na coluna 4.',
+  '{TheV} was in the Field with {C}. {C} is {culprit}.':
+      '{TheV} estava no Campo com {C}. {C:S} é {culprit}.',
+  'A tip for later':
+      'Uma dica para depois',
+  'When stuck, look along rows and columns. One with a single free square must hold someone, even before you know who.':
+      'Sem ideias? Olhe as linhas e as colunas. Uma que só tem um quadrado livre precisa ter alguém, mesmo antes de você saber quem.',
+  // ---- lesson-05 ----
+  'Edges and Corners':
+      'Bordas e cantos',
+  'Corners, edges, doors and windows, and a grid with a piece missing':
+      'Cantos, bordas, portas e janelas, e uma grade com um pedaço faltando',
+  'A piece is missing':
+      'Falta um pedaço',
+  'This grid has no square at the top right. A missing square is not there at all: nobody stands on it.':
+      'Esta grade não tem o quadrado de cima, à direita. Um quadrado que falta não existe: ninguém fica nele.',
+  'In front of a window':
+      'Em frente a uma janela',
+  '**In front of** a window: the window is on one side of the square. The only window is on the right side of the lit square.':
+      '**Em frente a** uma janela: a janela fica em um dos lados do quadrado. A única janela fica no lado direito do quadrado iluminado.',
+  '{C} was in front of a window.':
+      '{C:S} estava em frente a uma janela.',
+  'In front of a door':
+      'Em frente a uma porta',
+  'A door sits on the wall between two squares. Both are in front of it.':
+      'Uma porta fica na parede entre dois quadrados. Os dois estão em frente a ela.',
+  '{B} was in front of a door, and in the Hall.':
+      '{B:S} estava em frente a uma porta, e no Hall.',
+  'Corners of the grid':
+      'Cantos da grade',
+  'A **corner** has the outline of the grid above or below it, and also left or right. The missing square makes two more, beside it.':
+      'Um **canto** tem o contorno da grade acima ou abaixo dele, e também à esquerda ou à direita. O quadrado que falta cria mais dois cantos, junto dele.',
+  '{A} was in a corner. Columns 1 and 5 are taken. One corner is left.':
+      '{A:S} estava em um canto. As colunas 1 e 5 estão ocupadas. Sobra um canto.',
+  'The edge':
+      'A borda',
+  'On the **edge** means at least one side of the square lies on the outline of the grid.':
+      'Na **borda** quer dizer que pelo menos um lado do quadrado fica no contorno da grade.',
+  'Corners of an area':
+      'Cantos de uma área',
+  'A corner of an **area** has a wall above or below, and a wall left or right. A wall is the outline or the border between two areas.':
+      'Um canto de uma **área** tem uma parede acima ou abaixo, e uma parede à esquerda ou à direita. Parede é o contorno ou a divisa entre duas áreas.',
+  'Place {D}':
+      'Coloque {D}',
+  '{D} was in a corner of the Garden, on the edge. That makes three squares, and two of them are in column 5, which is taken.':
+      '{D:S} estava em um canto do Jardim, na borda. Isso dá três quadrados, e dois deles ficam na coluna 5, que está ocupada.',
+  'Row 3 and column 2 are left.':
+      'Sobram a linha 3 e a coluna 2.',
+  '{TheV} was in the Hall with {B}. {B} is {culprit}.':
+      '{TheV} estava no Hall com {B}. {B:S} é {culprit}.',
+  // ---- lesson-06 ----
+  'Above, Below, Left, Right':
+      'Acima, abaixo, esquerda, direita',
+  'Above, below, left and right of someone, exact distances, diagonals':
+      'Acima, abaixo, à esquerda e à direita de alguém, distâncias exatas, diagonais',
+  'Comparing two':
+      'Comparar dois',
+  'These statements say where one {one} stood compared with another. Each word has one meaning.':
+      'Estas afirmações dizem onde {one:um} {one} estava em relação a {one:outro}. Cada palavra tem um só significado.',
+  'In a row above':
+      'Em uma linha acima',
+  '{B} was **in a row above** {D}: any higher row, in any column. It does not mean directly above.':
+      '{B:S} estava **em uma linha acima** {D:de}: qualquer linha mais para cima, em qualquer coluna. Não quer dizer logo acima.',
+  'Exactly 2 columns':
+      'Exatamente 2 colunas',
+  '**Exactly 2 columns to the left** of {A}: the column is fixed, the row is free.':
+      '**Exatamente 2 colunas à esquerda** {A:de}: a coluna é fixa, a linha é livre.',
+  'Same diagonal':
+      'Mesma diagonal',
+  'On the **same diagonal**: as many rows apart as columns apart.':
+      'Na **mesma diagonal**: a mesma distância em linhas e em colunas.',
+  'Start with {C}':
+      'Comece {C:por}',
+  '{C} was in a corner. {A} was one row below {C} and to the left of {C}. So {C} is not in the bottom row, nor in column 1.':
+      '{C:S} estava em um canto. {A:S} estava uma linha abaixo e à esquerda {C:de}. Então {C} não está na última linha, nem na coluna 1.',
+  'One corner is left.':
+      'Sobra um canto.',
+  "{A}'s row":
+      'A linha {A:de}',
+  'Exactly one row below {C}: {A} is in row 2.':
+      'Exatamente uma linha abaixo {C:de}: {A} está na linha 2.',
+  "{B}'s row":
+      'A linha {B:de}',
+  "{B} is 2 columns left of {A} and on {A}'s diagonal, so 2 rows away as well. No row lies 2 above row 2. {B} is in row 4.":
+      '{B:S} está 2 colunas à esquerda {A:de} e na mesma diagonal, então também a 2 linhas de distância. Duas linhas acima da linha 2 não existe nenhuma. {B:S} está na linha 4.',
+  "{D}'s row":
+      'A linha {D:de}',
+  '{D} was below {A}, and {B} was above {D}. Only row 5 is below row 4.':
+      '{D:S} estava abaixo {A:de}, e {B} estava acima {D:de}. Abaixo da linha 4 só há a linha 5.',
+  "{A}'s column":
+      'A coluna {A:de}',
+  "{B} is 2 columns to the left, {D} is to the right, and column 5 is {C}'s. That leaves columns 3 and 4 of row 2.":
+      '{B:S} está 2 colunas à esquerda, {D} está à direita, e a coluna 5 é {C:de}. Sobram as colunas 3 e 4 da linha 2.',
+  'From column 4, {D} would need column 5, which is taken.':
+      'Da coluna 4, {D} precisaria da coluna 5, que está ocupada.',
+  'Two columns left of {A}, in row 4.':
+      'Duas colunas à esquerda {A:de}, na linha 4.',
+  'Right of {A}, in row 5: column 4 or 5, and column 5 is taken.':
+      'À direita {A:de}, na linha 5: coluna 4 ou 5, e a coluna 5 está ocupada.',
+  '{TheV} was in the Square with {B}. {B} is {culprit}.':
+      '{TheV} estava na Praça com {B}. {B:S} é {culprit}.',
+  // ---- lesson-07 ----
+  'Not, Or, Only':
+      'Não, ou, só',
+  'Not, either-or, the only one, and an object in the same row':
+      'Não, um ou outro, o único, e um objeto na mesma linha',
+  'The only one':
+      'O único, a única',
+  '{B} was the **only** {one} on a chair. That is true of {B} and false of everybody else, {V} included.':
+      '{B:S} era {B:o} **{B:unico}** que estava em uma cadeira. Isso é verdade para {B} e falso para todos os outros, inclusive {V:para}.',
+  '{B} was **not** in the Garden. That rules out the chair in the Garden.':
+      '{B:S} **não** estava no Jardim. Isso descarta a cadeira do Jardim.',
+  'In the same row':
+      'Na mesma linha',
+  '{C} had a table **in the row**: somewhere in the same row, at any distance. Walls do not matter. The only table is in row 1.':
+      '{C:S} tinha uma mesa **na linha**: em algum lugar da mesma linha, a qualquer distância. As paredes não importam. A única mesa fica na linha 1.',
+  '{C} was **not** in the Living Room, and the table itself blocks its square.':
+      '{C:S} **não** estava na Sala, e a própria mesa bloqueia o quadrado dela.',
+  'One of two areas':
+      'Uma de duas áreas',
+  '{A} was in the Kitchen **or** the Garden. The statement does not say which. The other statements decide.':
+      '{A:S} estava na Cozinha **ou** no Jardim. A afirmação não diz em qual. As outras afirmações decidem.',
+  'The Kitchen?':
+      'A Cozinha?',
+  "One of these is in {C}'s column. The other is beside the table, and {A} was **not** beside a table.":
+      'Um destes fica na coluna {C:de}. O outro fica ao lado da mesa, e {A} **não** estava ao lado de nenhuma mesa.',
+  'So the Garden':
+      'Então, o Jardim',
+  "Column 1 is {C}'s. Row 3 and column 4 are {B}'s. The chair is out too: only {B} was on a chair.":
+      'A coluna 1 é {C:de}. A linha 3 e a coluna 4 são {B:de}. A cadeira também está fora: só {B} estava em uma cadeira.',
+  'One square of the Garden is left.':
+      'Sobra um quadrado do Jardim.',
+  'Row 2 and column 2 are left.':
+      'Sobram a linha 2 e a coluna 2.',
+  '{TheV} was in the Kitchen with {C}. {C} is {culprit}.':
+      '{TheV} estava na Cozinha com {C}. {C:S} é {culprit}.',
+  // ---- lesson-08 ----
+  'Company':
+      'Companhia',
+  'Alone, alone with, exactly one other, and how the silent one counts':
+      'Sozinho, sozinho com, exatamente um outro, e como conta quem não fala',
+  'These statements count who shared an area. Everyone counts, {V} too.':
+      'Estas afirmações contam quem estava na mesma área. Todos contam, {V} também.',
+  'Alone':
+      'Sozinho, sozinha',
+  '**Alone**: nobody else was in that area, not even {V}.':
+      '**Sozinho** ou **sozinha**: não havia mais ninguém nessa área, nem mesmo {V}.',
+  'Alone with':
+      'Sozinho com, sozinha com',
+  '**Alone with** {C}: the area held exactly those two.':
+      '**Sozinho com** {C} (ou **sozinha com** {C}): na área estavam exatamente os dois.',
+  'Exactly 1 other':
+      'Exatamente 1 {one:c_outro}',
+  '**Exactly 1 other**: count everyone in the area except the one speaking.':
+      '**Exatamente 1 {one:c_outro}**: conte todos os que estão na área, menos quem fala.',
+  '{D} gives a row and a column. They meet on one square.':
+      '{D:S} diz uma linha e uma coluna. Elas se cruzam em um quadrado.',
+  '{B} and {C} share an area':
+      '{B:S} e {C} na mesma área',
+  "{B} is in column 3 and {C} in column 1, in one area, in different rows, and row 3 is {D}'s. Only the Pool fits, on these two squares.":
+      '{B:S} está na coluna 3 e {C} na coluna 1, na mesma área, em linhas diferentes, e a linha 3 é {D:de}. Só a Piscina serve, nestes dois quadrados.',
+  'Column 3 of the Pool.':
+      'Coluna 3 da Piscina.',
+  "Column 1 of the Pool, not in {B}'s row.":
+      'Coluna 1 da Piscina, fora da linha {B:de}.',
+  '{A} was alone, in row 5':
+      '{A:S} estava sozinh{A:e}, na linha 5',
+  'Columns 1, 3 and 4 are taken. Column 5 is in the Terrace there, where {D} is: not alone. That leaves column 2.':
+      'As colunas 1, 3 e 4 estão ocupadas. Ali, a coluna 5 fica no Terraço, onde está {D}: não estaria sozinh{A:e}. Sobra a coluna 2.',
+  'Tap {sq:B5}.':
+      'Toque na {sq:B5}.',
+  'Row 4 and column 5 are left.':
+      'Sobram a linha 4 e a coluna 5.',
+  '{TheV} was in the Terrace with {D} only. {D} is {culprit}.':
+      '{TheV} estava no Terraço só com {D}. {D:S} é {culprit}.',
+  '{TheV} shares an area with exactly one {one}. So {V} is never in the area of someone who was alone, or alone with somebody else.':
+      '{TheV} divide a área com exatamente {one:um} {one}. Por isso {V} nunca está na área de quem estava sozinho, ou sozinho com outro.',
+  // ---- lesson-09 ----
+  'Hats, Glasses and Counting':
+      'Chapéus, óculos e contagens',
+  'Hats and glasses, {men} and {women}, and statements about everyone':
+      'Chapéus e óculos, {men} e {women}, e afirmações sobre todos',
+  'Hats and glasses':
+      'Chapéus e óculos',
+  'Some {ones} wear a hat or glasses. It shows on the token and on the card. It matters only when a statement names it.':
+      '{Ones:alguns} {ones} usam chapéu ou óculos. Isso aparece na peça e na carta. Só importa quando uma afirmação fala disso.',
+  'Statements about everyone':
+      'Afirmações sobre todos',
+  'The statements above the cards belong to nobody. They are true of the whole case.':
+      'As afirmações acima das cartas não são de ninguém. Valem para o caso inteiro.',
+  'Everyone with a hat':
+      'Todos com chapéu',
+  '{A} and {D} wear hats, so both were on the edge. {D} was in column 4: at its top or at its bottom.':
+      '{A:S} e {D} usam chapéu, por isso estavam na borda. {D:S} estava na coluna 4: no alto ou embaixo dela.',
+  '{B} is in column 5':
+      '{B:S} está na coluna 5',
+  '{B} was in the Bar. Column 4 belongs to {D}, so {B} is in column 5.':
+      '{B:S} estava no Bar. A coluna 4 é {D:de}, por isso {B} está na coluna 5.',
+  '{A}':
+      '{A:S}',
+  "{A} was in a corner, and column 5 is {B}'s. That leaves the corners of column 1.":
+      '{A:S} estava em um canto, e a coluna 5 é {B:de}. Sobram os cantos da coluna 1.',
+  'Column 2':
+      'Coluna 2',
+  'Columns 1, 3, 4 and 5 each have their {one}. So {V} is in column 2.':
+      'As colunas 1, 3, 4 e 5 já têm cada uma {one:o} {one:seu} {one}. Então {V} está na coluna 2.',
+  'Two on a chair':
+      'Dois em cadeiras',
+  'Exactly **2** {ones} were on a chair. {A} and {D} cannot reach one. So two of the three chairs were used: by {V} in the Lobby, by {B} in the Bar, by {C} in the Garden.':
+      'Exatamente **2** {ones:c} estavam em uma cadeira. {A:S} e {D} não alcançam nenhuma. Então duas das três cadeiras foram usadas: a do Saguão {V:por}, a do Bar {B:por}, a do Jardim {C:por}.',
+  'Suppose {V} is on the Lobby chair':
+      'E se {V} estiver na cadeira do Saguão?',
+  'Then one {one} shares the Lobby with {V}. Not {A}: {A} had no other {man} there, and {V} counts as a {man}. So it would be {C}.':
+      'Então {one:um} {one} divide o Saguão com {V}. Não é {A}: {A} não estava com nenhum outro {man} ali, e {V} conta como {man}. Então seria {C}.',
+  'That cannot be':
+      'Isso não pode ser',
+  "Then {C} is in the Lobby, not on the Garden chair, and {B} cannot be on the Bar chair, in {V}'s row. One chair in use, not two. So {V} is not on that chair.":
+      'Então {C} está no Saguão, não na cadeira do Jardim, e {B} não pode estar na cadeira do Bar, que fica na linha {V:de}. Uma cadeira usada, não duas. Logo, {V} não está nessa cadeira.',
+  'So the other two chairs are both used.':
+      'Então as outras duas cadeiras foram usadas.',
+  'The chair in the Garden.':
+      'A cadeira do Jardim.',
+  'Exactly 1 other {man}':
+      'Exatamente 1 outro {man}',
+  '{Men} count, {V} too. {D} is never in the Garden, so the {man} with {C} is {V}. An area with {V} holds two, so {A} is not there.':
+      '{Men:os} contam, {V} também. {D:S} nunca está no Jardim, por isso o {man} que está com {C} é {V}. Uma área com {V} tem dois, por isso {A} não está lá.',
+  'Not the bottom corner, which is in the Garden.':
+      'Não é o canto de baixo, que fica no Jardim.',
+  "The top of column 4 is in {A}'s row.":
+      'O alto da coluna 4 fica na linha {A:de}.',
+  'Column 2, and row 3 is the row left.':
+      'Coluna 2, e a linha que sobra é a 3.',
+  '{TheV} was in the Garden with {C}. {C} is {culprit}.':
+      '{TheV} estava no Jardim com {C}. {C:S} é {culprit}.',
+  // ---- lesson-10 ----
+  'Two Grids':
+      'Duas grades',
+  'Two grids, the same grid, the same position on another grid':
+      'Duas grades, a mesma grade, a mesma posição em outra grade',
+  'Two grids':
+      'Duas grades',
+  'This case has two grids. One {one} per row and column holds **inside each grid**. A row of the Cabin has nothing to do with a row of the Yard.':
+      'Este caso tem duas grades. {one:Um} {one} por linha e por coluna vale **dentro de cada grade**. Uma linha da Cabana não tem nada a ver com uma linha do Quintal.',
+  'Its own numbers':
+      'Números próprios',
+  'Each grid has its own rows and columns, numbered from 1, so a statement says which grid it means. Anyone can be on either grid.':
+      'Cada grade tem as suas linhas e colunas, numeradas a partir de 1, por isso a afirmação diz de qual grade fala. Qualquer um pode estar em qualquer uma das duas.',
+  '{A} was in the Kitchen, in a corner of the grid. The Kitchen has one.':
+      '{A:S} estava na Cozinha, em um canto da grade. A Cozinha tem um.',
+  "{B} was on the bed, in column 3 of the Cabin: row 1 or row 2. Row 1 there is {A}'s.":
+      '{B:S} estava na cama, na coluna 3 da Cabana: linha 1 ou linha 2. Ali, a linha 1 é {A:de}.',
+  'Same position':
+      'Mesma posição',
+  '**Same position**, on another grid: the same row and the same column. {B} is on {sq:1:C2}, so {D} is on {sq:2:C2}.':
+      '**Mesma posição**, em outra grade: a mesma linha e a mesma coluna. {B:S} está na {sq:1:C2}, então {D} está na {sq:2:C2}.',
+  'Tap {sq:2:C2}.':
+      'Toque na {sq:2:C2}.',
+  '{C} was on the **same grid** as {A}, in row 3. Columns 1 and 3 of the Cabin are taken.':
+      '{C:S} estava na **mesma grade** que {A}, na linha 3. As colunas 1 e 3 da Cabana estão ocupadas.',
+  'Place {E}':
+      'Coloque {E}',
+  "{E} was on the Yard grid, in column 2. Row 2 is {D}'s and a tree blocks row 3.":
+      '{E:S} estava na grade Quintal, na coluna 2. A linha 2 é {D:de} e uma árvore bloqueia a linha 3.',
+  'The Cabin is full: three rows, three {ones}. In the Yard, row 3 and column 1 are left.':
+      'A Cabana está cheia: três linhas, três {ones}. No Quintal, sobram a linha 3 e a coluna 1.',
+  '{TheV} was in the Garden with {E}. {D} was in the Shed, another area. {E} is {culprit}.':
+      '{TheV} estava no Jardim com {E}. {D:S} estava no Galpão, outra área. {E:S} é {culprit}.',
+  // ---- lesson-11 ----
+  'Looking and Steps':
+      'Ver e passos',
+  'Seeing an object, steps apart, an object on two sides, more in one area':
+      'Ver um objeto, passos de distância, um objeto em dois lados, mais em uma área',
+  '{D} was on a bench. There is one.':
+      '{D:S} estava em um banco. Só há um.',
+  'On exactly 2 sides':
+      'Em exatamente 2 lados',
+  '{C} had a tree on **exactly 2 sides**: two of the four squares around hold a tree, in the same area. Only one square has a tree above and a tree below.':
+      '{C:S} tinha uma árvore em **exatamente 2 lados**: dois dos quatro quadrados em volta têm uma árvore, na mesma área. Só um quadrado tem uma árvore acima e outra abaixo.',
+  'Tap {sq:E2}.':
+      'Toque na {sq:E2}.',
+  'Seeing':
+      'Ver',
+  'To **see** a fountain: look straight up, down, left or right. The first object met is a fountain. From these four squares it is.':
+      '**Ver** um chafariz: olhe em linha reta para cima, para baixo, para a esquerda ou para a direita. O primeiro objeto que aparece é um chafariz. Destes quatro quadrados, é.',
+  'What stops the view':
+      'O que barra a visão',
+  'A wall stops the view, unless it has a door or window there. Any object stops it too. {Ones} do not.':
+      'Uma parede barra a visão, a não ser que tenha uma porta ou uma janela ali. Qualquer objeto também barra. {Ones:os} {ones} não.',
+  'Where {A} was':
+      'Onde {A} estava',
+  "The fourth, in row 2, is in {C}'s row. {B} was **above** and to the right of {A}, so {A} is not in row 1 either.":
+      'O quarto, na linha 2, fica na linha {C:de}. {B:S} estava **acima** e à direita {A:de}, por isso {A} também não está na linha 1.',
+  'Tap {sq:B3}.':
+      'Toque na {sq:B3}.',
+  'Steps':
+      'Passos',
+  '**3 steps**: rows apart plus columns apart make 3. Above and to the right of {A}, that makes two squares.':
+      '**3 passos**: linhas de distância mais colunas de distância dão 3. Acima e à direita {A:de}, isso dá dois quadrados.',
+  "The one in row 2 is in {C}'s row.":
+      'O da linha 2 fica na linha {C:de}.',
+  'Row 5 and column 1 are left.':
+      'Sobram a linha 5 e a coluna 1.',
+  'More in one area':
+      'Mais em uma área',
+  'The statement about everyone checks out: 2 in the Park, 1 in the Square. Such a statement can also be the one that decides.':
+      'A afirmação sobre todos confere: 2 no Parque, 1 na Praça. Uma afirmação assim também pode ser a que decide.',
+  // ---- lesson-12 ----
+  'No Touching':
+      'Sem vizinhos',
+  'A case with its own rule: nobody next to anybody':
+      'Um caso com regra própria: ninguém vizinho de ninguém',
+  'A rule for this case':
+      'Uma regra para este caso',
+  'A case can have a rule of its own, shown above the statements. Here no two {ones} were next to each other, **not even diagonally**.':
+      'Um caso pode ter uma regra própria, mostrada acima das afirmações. Aqui ninguém estava em um quadrado vizinho ao de outro, **nem na diagonal**.',
+  '{D} and {A}':
+      '{D:S} e {A}',
+  '{D} was exactly 1 column to the right of {A}. So {A} is in a corner of column 1, not of column 5, and {D} is in column 2. The Station has one square there.':
+      '{D:S} estava exatamente 1 coluna à direita {A:de}. Então {A} está em um canto da coluna 1, não da coluna 5, e {D} está na coluna 2. A Estação tem um quadrado ali.',
+  'Tap {sq:B4}.':
+      'Toque na {sq:B4}.',
+  'Crossed out all round':
+      'Riscado em toda a volta',
+  'The game also crosses out every square that touches {D}, corners included.':
+      'O jogo também risca todos os quadrados vizinhos {D:de}, inclusive na diagonal.',
+  'The bottom corner touches {D} at a corner.':
+      'O canto de baixo é vizinho {D:de} na diagonal.',
+  "{B} was in the Park. Three of its squares touch {A}, and one more is in {A}'s row.":
+      '{B:S} estava no Parque. Três quadrados do Parque são vizinhos {A:de}, e mais um fica na linha {A:de}.',
+  "{C} was in the Road. Rows 1 and 2 are taken. In row 3, column 3 is {B}'s and column 4 touches {B}.":
+      '{C:S} estava na Estrada. As linhas 1 e 2 estão ocupadas. Na linha 3, a coluna 3 é {B:de} e a coluna 4 é vizinha {B:de}.',
+  'Row 5 and column 4 are left, and that square touches nobody.':
+      'Sobram a linha 5 e a coluna 4, e esse quadrado não é vizinho de ninguém.',
+  '{TheV} was in the Station with {D}. {D} is {culprit}.':
+      '{TheV} estava na Estação com {D}. {D:S} é {culprit}.',
+  // ---- lesson-13 ----
+  'One Liar':
+      'Um mentiroso',
+  'A case with its own rule: one statement is false':
+      'Um caso com regra própria: uma afirmação é falsa',
+  'One liar':
+      'Um mentiroso',
+  'The rule of this case: exactly **one** statement is false. All the others are true.':
+      'A regra deste caso: exatamente **uma** afirmação é falsa. Todas as outras são verdadeiras.',
+  'Two that cannot both be true':
+      'Duas que não podem ser verdade juntas',
+  '{A} says: in row 1, and on a chair. Row 1 has no chair. One of the two is the lie.':
+      '{A:S} diz: na linha 1, e em uma cadeira. A linha 1 não tem cadeira. Uma das duas é a mentira.',
+  'So the others are true':
+      'Então as outras são verdade',
+  "There is only one lie, and it is one of {A}'s. Everything {B} and {C} say is true.":
+      'Só há uma mentira, e ela é {A:de}. Tudo o que {B} e {C} dizem é verdade.',
+  'In the Hall, in a corner of the grid.':
+      'No Hall, em um canto da grade.',
+  'Beside a tree, in row 2.':
+      'Ao lado de uma árvore, na linha 2.',
+  'Which one is the lie?':
+      'Qual é a mentira?',
+  "The chairs: one is in {C}'s row and the other in {B}'s row. {A} was on neither. The chair is the lie.":
+      'As cadeiras: uma fica na linha {C:de} e a outra na linha {B:de}. {A:S} não estava em nenhuma. A cadeira é a mentira.',
+  'So row 1 is true. Columns 1 and 3 are taken and a tree blocks column 4.':
+      'Então a linha 1 é verdade. As colunas 1 e 3 estão ocupadas e uma árvore bloqueia a coluna 4.',
+  'Row 3 and column 4 are left.':
+      'Sobram a linha 3 e a coluna 4.',
+  'When you are stuck':
+      'Quando ficar difícil',
+  'Start with whoever has the fewest possible squares. Read every word again. Look along rows and columns. Or ask for a hint.':
+      'Comece por quem tem menos quadrados possíveis. Leia de novo cada palavra. Olhe as linhas e as colunas. Ou peça uma dica.',
+};

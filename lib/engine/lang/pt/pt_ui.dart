@@ -1,0 +1,383 @@
+/// Portuguese: every word of the screens that is not about one case, and
+/// the words a lesson's placeholders stand for. Brazil is written here
+/// (the player is "você"); Portugal overrides what it says differently
+/// (pt_pt.dart, where the player is "tu").
+library;
+
+import '../../model.dart';
+import '../../story.dart';
+import '../../tier.dart';
+import '../base.dart';
+import '../words.dart';
+import 'pt_lessons.dart';
+import 'pt_names.dart';
+import 'pt_statements.dart';
+import 'pt_story.dart';
+
+/// The forms a lesson placeholder can ask for that follow a gender:
+/// `{A:ele}` is "ele" or "ela", `{one:um}` is "um" or "uma".
+const Map<String, (String, String)> _gendered = <String, (String, String)>{
+  // The article, and the ending of an adjective ("sozinh{A:e}").
+  'o': ('o', 'a'),
+  'e': ('o', 'a'),
+  // The object pronoun ("para {B:pron} tirar").
+  'pron': ('o', 'a'),
+  // The same after an infinitive ("tirá-{B:lo}").
+  'lo': ('lo', 'la'),
+  'um': ('um', 'uma'),
+  'Um': ('Um', 'Uma'),
+  'esse': ('esse', 'essa'),
+  'proximo': ('próximo', 'próxima'),
+  'unico': ('único', 'única'),
+  'outro': ('outro', 'outra'),
+  'seu': ('seu', 'sua'),
+  'ele': ('ele', 'ela'),
+  'dele': ('dele', 'dela'),
+};
+
+/// The same for a plural: `{Ones:os}` is "Os" or "As".
+const Map<String, (String, String)> _genderedPlural =
+    <String, (String, String)>{
+      'os': ('os', 'as'),
+      'Os': ('Os', 'As'),
+      'alguns': ('alguns', 'algumas'),
+      'Alguns': ('Alguns', 'Algumas'),
+    };
+
+/// The prepositions a placeholder can stand behind: `{A:de}` is "de Anna"
+/// in Brazil and "da Anna" in Portugal, `{V:a}` is "à vítima".
+const Set<String> _preps = <String>{'de', 'em', 'a', 'por', 'para', 'com'};
+
+mixin PtUi on WordingBase, PtNames, PtCommon, PtStatements, PtStory, PtHints {
+  @override
+  String get appTitle => 'Detetive Sudoku';
+
+  /// The title of the case list in Christmas mode.
+  @override
+  String get christmasTitleBar => 'Casos de Natal';
+
+  /// The name of the tab that holds the lessons.
+  @override
+  String get lessonsLabel => 'Tutorial';
+
+  @override
+  String tierLabel(Tier tier) => switch (tier) {
+    Tier.tutorial => 'Muito fácil',
+    Tier.easy => 'Fácil',
+    Tier.normal => 'Médio',
+    Tier.hard => 'Difícil',
+    Tier.expert => 'Especialista',
+    Tier.huge => 'Muito difícil',
+  };
+
+  @override
+  String modeLabel(Mode mode) => switch (mode) {
+    Mode.detective => 'Modo detetive',
+    Mode.cat => 'Modo gato',
+    Mode.christmas => 'Modo Natal',
+  };
+
+  @override
+  String packLine(String place, String size, int people, Mode mode) {
+    // Who the list counts follows the story: "gatos" with the cats,
+    // "amigos" at Christmas. [people] counts the silent piece too, which
+    // is no cat and no friend: those two say one fewer.
+    final n = mode == Mode.detective ? people : people - 1;
+    final who = switch (mode) {
+      Mode.detective => n == 1 ? 'pessoa' : 'pessoas',
+      Mode.cat => n == 1 ? 'gato' : 'gatos',
+      Mode.christmas => n == 1 ? 'amigo' : 'amigos',
+    };
+    return '${name(NameKind.place, place)}  ·  $size  ·  $n $who';
+  }
+
+  @override
+  String get solvedMark => 'Resolvido';
+
+  @override
+  String get menuLabel => 'Menu';
+  @override
+  String get headsLabel => 'Rostos';
+  @override
+  String get lettersLabel => 'Letras';
+  @override
+  String get languageLabel => 'Idioma';
+  @override
+  String get gridNumbersLabel => 'Números da $grade';
+  @override
+  String get soundLabel => 'Som';
+  @override
+  String get licensesLabel => 'Licenças';
+
+  @override
+  String get randomLabel => 'Gerar um caso aleatório';
+  @override
+  String get randomMaking => 'Criando um caso…';
+  @override
+  String get randomMakingLong =>
+      'Criando um caso… isso pode levar alguns minutos';
+  @override
+  String get randomCancel => 'Cancelar';
+  @override
+  String get randomAnother => 'Gerar outro caso';
+
+  @override
+  String get noticeBlocked => 'Ninguém pode ficar aí.';
+  @override
+  String get noticeMisfit =>
+      'Todos estão colocados, mas alguma coisa ainda não combina.';
+  @override
+  String get noticeSolved => 'Este caso está resolvido.';
+  @override
+  String get noticeNoRandomCase =>
+      'Não foi possível criar um caso. Tente de novo.';
+
+  /// "No quadrado errado." needs no agreement and reads better than
+  /// "Mal colocado/colocada": kept for every piece.
+  @override
+  String noticeMisplaced(CaseDef c, int person, Mode mode) =>
+      'No quadrado errado.';
+
+  /// "Coloque-a", "Coloque-o": the pronoun of the piece, as in
+  /// `hintTakeOff`.
+  @override
+  String noticeFitsButWrong(CaseDef c, int person, Mode mode) =>
+      'Coloque-${pronome(c, person, mode)} em outro quadrado que atenda a '
+      'estas condições.';
+
+  @override
+  String get hintButton => 'Dica';
+  @override
+  String get restartButton => 'Recomeçar';
+  @override
+  String get restartAsk => 'Limpar a $grade?';
+  @override
+  String get restartClear => 'Limpar';
+  @override
+  String get restartCancel => 'Cancelar';
+  @override
+  String get closeButton => 'Fechar';
+  @override
+  String get zoomResetButton => 'Mostrar a $grade toda';
+  @override
+  String get moreButton => 'Mais uma afirmação';
+  @override
+  String get fitsMark => 'Combina';
+  @override
+  String get doesNotFitMark => 'Não combina';
+  @override
+  String get caseSolved => 'Caso resolvido';
+  @override
+  String get nextCase => 'Próximo caso';
+  @override
+  String get nextLesson => 'Próxima lição';
+  @override
+  String get backToList => 'Voltar para a lista';
+
+  @override
+  String get walkSkip => 'Pular';
+  @override
+  String get walkNext => 'Próximo';
+  @override
+  String get walkDone => 'Pronto';
+  @override
+  String get walkYourMove => 'Sua vez';
+
+  @override
+  String get glossaryLabel => 'Glossário';
+  @override
+  String get objectsHeading => 'Objetos';
+
+  /// The noun of the object whose card is read, or null for a key the
+  /// tables do not have: the card then says "objeto".
+  N? _cardNoun(String object) => noun(NameKind.object, object);
+
+  /// "ele", "ela", "eles", "elas" for [n], behind [prep] ("nele",
+  /// "dela").
+  String _ele(String prep, N n) =>
+      contrair(prep, '${isFem(n) ? 'ela' : 'ele'}${isPlural(n) ? 's' : ''}');
+
+  /// "Alguém pode estar nele." / "nela.": the card names the object just
+  /// above, so the pronoun of its noun is enough.
+  @override
+  String objectSits(String object) {
+    final n = _cardNoun(object);
+    return n == null
+        ? 'Alguém pode estar neste objeto.'
+        : 'Alguém pode estar ${_ele('em', n)}.';
+  }
+
+  @override
+  String objectBlocks(String object) {
+    final n = _cardNoun(object);
+    return '${n != null && isPlural(n) ? 'Ocupam' : 'Ocupa'} o quadrado '
+        'inteiro: ninguém pode ficar aí.';
+  }
+
+  @override
+  String objectCovers(
+    String object,
+    int squares, {
+    int? most,
+    bool sit = true,
+  }) {
+    final many = most == null || most == squares
+        ? '$squares'
+        : '$squares ou $most';
+    // "está no sofá, não ao lado dele", "está na rede, não ao lado dela".
+    final n = _cardNoun(object) ?? const ('objeto', 'm');
+    // The meaning of the owner's English of 2026-12-01: on one of the
+    // squares is "on" the object, not "beside" the square next to it.
+    return '${isPlural(n) ? 'Ocupam' : 'Ocupa'} $many quadrados.'
+        '${sit ? ' Quem está ${emUm(const ('quadrado', 'm'))} deles conta '
+                  'como estando ${contrair('em', artigo(n))} ${n.$1}, não ao '
+                  'lado do quadrado vizinho.' : ''}';
+  }
+
+  @override
+  Set<String> get sameAsEnglish => const <String>{
+    'Menu',
+    'Tutorial',
+    'Hall',
+    'Bar',
+    'Pub',
+    'Canal',
+    'Ghat',
+    'piano',
+    'Paris',
+    'Hotel',
+    'Diagonal',
+    'Suite',
+  };
+
+  // ---- lessons ------------------------------------------------------
+
+  /// The lesson table of this country.
+  Map<String, String> get lessonTable => ptbrLessons;
+
+  @override
+  String lessonString(String english, [String? lessonId]) =>
+      lessonEntry(lessonTable, english, lessonId) ?? english;
+
+  @override
+  Iterable<String> get lessonSources => lessonTable.keys;
+
+  /// [word] behind its article [art] ("", "o", "a") in [form]: null as it
+  /// stands inside a sentence, "S" at the start of one, a preposition
+  /// joined to the article ("de", "em", "a", "por", "para", "com"), or a
+  /// word that follows the gender ([_gendered]).
+  String? _piece(String? form, String art, String word, bool fem) {
+    if (form == null) return art.isEmpty ? word : '$art $word';
+    if (form == 'S') return art.isEmpty ? word : '${capital(art)} $word';
+    if (_preps.contains(form)) return '${contrair(form, art)} $word';
+    final g = _gendered[form];
+    return g == null ? null : (fem ? g.$2 : g.$1);
+  }
+
+  /// What a placeholder of a lesson stands for. The forms Portuguese
+  /// defines, after the colon:
+  ///
+  /// - for a person (`{A}`) and the silent one (`{V}`): `S` at the start
+  ///   of a sentence ("A Anna" in Portugal), `de`, `em`, `a`, `por`,
+  ///   `para`, `com` behind that preposition ("da vítima", "pelo Ben"),
+  ///   and the words that follow the gender: `o`, `e` (an ending), `pron`,
+  ///   `um`, `esse`, `proximo`, `unico`, `outro`, `seu`, `ele`, `dele`;
+  /// - for `{one}`: the same gender words ("{one:um} {one}" is "uma
+  ///   pessoa", "um gato" or "um amigo"); `c` and `c_outro` for whoever a
+  ///   statement counts ("pessoa", "outra pessoa"; among the cats
+  ///   "animal", "outro animal"; at Christmas "amigo", "outro amigo");
+  /// - for `{ones}`: `c`, `os`, `alguns`; for `{Ones}`: `os` ("As"),
+  ///   `alguns` ("Algumas");
+  /// - `{man}`, `{men}`, `{Men}`, `{women}`: whom a statement counts by
+  ///   "ele" and "ela": "homem", "homens", "Homens", "mulheres"; among the
+  ///   cats "macho", "machos", "Machos", "fêmeas"; at Christmas "menino",
+  ///   "meninos", "Meninos", "meninas". `{Men:os}` is "Os homens";
+  /// - for `{culprit}`: `g` for whoever it may be ("o assassino").
+  @override
+  String? lessonWord(String key, String? form, CaseDef c, Mode mode) {
+    final find = findOf(c, mode);
+    final christmas = c.lost != null;
+    final cats = mode == Mode.cat && !christmas;
+    // "gato" and "amigo" are masculine, "pessoa" feminine.
+    final masc = cats || christmas;
+    switch (key) {
+      case 'sq':
+        return lessonSquareWord(c, form);
+      case 'V':
+      case 'TheV':
+        // "a vítima" in the detective's story; the thing or the animal
+        // by its name in the others.
+        final n = find.named && !christmas && mode != Mode.cat
+            ? nounOf(NameKind.find, 'victim')
+            : findNoun(find);
+        return _piece(key == 'TheV' ? 'S' : form, artigo(n), n.$1, isFem(n));
+      case 'culprit':
+        final solution = c.solution;
+        final male =
+            form == 'g' ||
+            solution == null ||
+            c.murdererIn(solution) < 0 ||
+            c.people[c.murdererIn(solution)].gender == Gender.male;
+        if (form != null && form != 'g') return null;
+        if (christmas) return 'quem $achou ${aCoisa(find)}';
+        if (mode == Mode.cat) {
+          return '${male ? 'o gato' : 'a gata'} que $achou ${aCoisa(find)}';
+        }
+        return male ? 'o assassino' : 'a assassina';
+      case 'one':
+        switch (form) {
+          case null:
+            return christmas ? 'amigo' : (cats ? 'gato' : 'pessoa');
+          case 'c':
+            return christmas ? 'amigo' : (cats ? 'animal' : 'pessoa');
+          case 'c_outro':
+            return christmas
+                ? 'outro amigo'
+                : (cats ? 'outro animal' : 'outra pessoa');
+        }
+        final g = _gendered[form];
+        return g == null ? null : (masc ? g.$1 : g.$2);
+      case 'ones':
+        switch (form) {
+          case null:
+            return christmas ? 'amigos' : (cats ? 'gatos' : 'pessoas');
+          case 'c':
+            return christmas ? 'amigos' : (cats ? 'animais' : 'pessoas');
+        }
+        final g = _genderedPlural[form];
+        return g == null ? null : (masc ? g.$1 : g.$2);
+      case 'Ones':
+        switch (form) {
+          case null:
+            return christmas ? 'Amigos' : (cats ? 'Gatos' : 'Pessoas');
+          case 'os':
+            return masc ? 'Os' : 'As';
+          case 'alguns':
+            return masc ? 'Alguns' : 'Algumas';
+        }
+        return null;
+      case 'man':
+        if (form != null) return null;
+        return christmas ? 'menino' : (cats ? 'macho' : 'homem');
+      case 'men':
+        if (form != null) return null;
+        return christmas ? 'meninos' : (cats ? 'machos' : 'homens');
+      case 'Men':
+        final men = christmas ? 'meninos' : (cats ? 'machos' : 'homens');
+        if (form == 'os') return 'Os $men';
+        return form == null ? capital(men) : null;
+      case 'women':
+        if (form != null) return null;
+        return christmas ? 'meninas' : (cats ? 'fêmeas' : 'mulheres');
+    }
+    final person = lessonPersonOf(c, key);
+    if (person == null) return null;
+    final male = person.gender == Gender.male;
+    return _piece(
+      form,
+      artigoNoNome ? (male ? 'o' : 'a') : '',
+      personName(person),
+      !male,
+    );
+  }
+}

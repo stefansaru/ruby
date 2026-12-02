@@ -5,14 +5,18 @@ import 'package:ruby/data/cases.dart';
 import 'package:ruby/data/settings.dart';
 import 'package:ruby/engine/case_text.dart';
 import 'package:ruby/engine/clue.dart';
+import 'package:ruby/engine/lesson.dart';
 import 'package:ruby/engine/logic_solver.dart';
 import 'package:ruby/engine/model.dart';
+import 'package:ruby/engine/objects.dart';
 import 'package:ruby/engine/wording.dart';
 import 'package:ruby/gen/gen_campaign.dart';
 import 'package:ruby/gen/gen_case.dart';
 import 'package:ruby/gen/gen_check.dart';
+import 'package:ruby/gen/gen_clues.dart';
 import 'package:ruby/gen/gen_config.dart';
 import 'package:ruby/gen/gen_render.dart';
+import 'package:ruby/lessons/lessons.dart';
 
 void main() {
   test('there is a pack for every tier and a slot for every case', () {
@@ -29,7 +33,7 @@ void main() {
   for (final tier in Tier.values) {
     final pack = casePacks[tier.name]!;
 
-    test('GEN-010 GEN-013 GEN-014 GEN-015 GEN-019 GEN-020 '
+    test('APP-QAL-002 GEN-010 GEN-013 GEN-014 GEN-015 GEN-019 GEN-020 GEN-025 GEN-044 GEN-045 GEN-046 GEN-048 GEN-049 GEN-050 '
         'every ${tier.name} case passes the honest check', () {
       for (var i = 0; i < pack.length; i++) {
         expect(
@@ -55,20 +59,31 @@ void main() {
       }
     });
 
-    test('GEN-024 every ${tier.name} clue reads as a full sentence', () {
-      final compass = RegExp(r'\b(north|south|east|west)\b');
-      for (final text in pack) {
-        final c = parseCase(text);
-        for (final clue in c.clues) {
-          final s = describeClue(c, clue);
-          expect(s, endsWith('.'));
-          expect(s, isNot(contains('null')));
-          expect(s, isNot(contains('  ')));
-          expect(s.toLowerCase(), isNot(matches(compass)));
+    test(
+      'GEN-024 APP-UX-003 every ${tier.name} clue reads as a full sentence',
+      () {
+        final compass = RegExp(r'\b(north|south|east|west)\b');
+        for (final text in pack) {
+          final c = parseCase(text);
+          for (final clue in c.clues) {
+            final s = describeClue(c, clue);
+            expect(s, endsWith('.'));
+            expect(s, isNot(contains('null')));
+            expect(s, isNot(contains('  ')));
+            expect(s.toLowerCase(), isNot(matches(compass)));
+          }
+          // A case is about a victim or, in its turn, about a thing.
+          expect(
+            describeVictim(c),
+            contains(
+              findOf(c).key == 'victim'
+                  ? 'alone with the murderer'
+                  : 'person is in its area',
+            ),
+          );
         }
-        expect(describeVictim(c), contains('alone with the murderer'));
-      }
-    });
+      },
+    );
 
     test('GEN-021 no ${tier.name} statement mentions the victim', () {
       for (final text in pack) {
@@ -80,6 +95,67 @@ void main() {
       }
     });
   }
+
+  test('GEN-047 GEN-049 nobody on an object is said to be beside, see or have '
+      'in their line one of its kind, in any pack or lesson, and no liar '
+      'says so', () {
+    var statements = 0;
+    var liars = 0;
+    var beside = 0;
+    final texts = <String>[
+      for (final pack in casePacks.values) ...pack,
+      ...christmasPackCases,
+      for (final Lesson lesson in lessons) lesson.text,
+    ];
+    for (final text in texts) {
+      final c = parseCase(text);
+      final at = c.solution!;
+      if (c.liar) liars++;
+      for (final clue in <Clue>[...c.clues, ...c.extras]) {
+        statements++;
+        if (clue is Is && clue.test is BesideKind) beside++;
+        // Someone who is on a hay bale and "was beside a hay bale": true
+        // only through a second bale, which reads as the same one
+        // (input/problem20). Until 2026-12-01 the packs held 43 such.
+        expect(
+          besideOwnKind(c, at, clue),
+          isFalse,
+          reason: '${c.id}: ${describeClue(c, clue)}',
+        );
+      }
+    }
+    // The packs are full of "beside", and hold liar cases.
+    expect(texts.length, 1200 + lessons.length);
+    expect(statements, greaterThan(10000));
+    expect(beside, greaterThan(500));
+    expect(liars, greaterThan(0));
+  });
+
+  test('GEN-050 every diving board of every pack and lesson has one end on '
+      "its area's edge and the other over the water", () {
+    var boards = 0;
+    var mirrored = 0;
+    for (final text in <String>[
+      for (final pack in casePacks.values) ...pack,
+      ...christmasPackCases,
+      for (final Lesson lesson in lessons) lesson.text,
+    ]) {
+      final c = parseCase(text);
+      expect(looseMount(c), isNull, reason: c.id);
+      for (final group in objectsOf(c)) {
+        final kind = c.kinds[c.cells[group.first].kind].name;
+        if (!mountedKinds.contains(kind)) continue;
+        boards++;
+        final end = mountEndOf(c, group);
+        expect(end, isNotNull, reason: '${c.id} $kind');
+        if (end == 1) mirrored++;
+      }
+    }
+    // The hotel's pool asks for a board, a mattress or a ring: the packs
+    // hold boards, and some of them are fixed at their bottom or right end.
+    expect(boards, greaterThan(5));
+    expect(mirrored, greaterThan(0));
+  });
 
   test('GEN-015 each tier needs its own techniques and no harder ones', () {
     for (final tier in Tier.values) {

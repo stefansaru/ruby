@@ -1,10 +1,13 @@
 # Game rules
 
-Written 2026-11-24. This file is the authority on how Detective Sudoku behaves. The engine in
+Written 2026-11-24, checked against the code on 2026-12-01. This file is the authority on
+how the game (working title "Detective Sudoku", TODO 49) behaves. The engine in
 `lib/engine/` implements it; where the two ever disagree, that is a bug in one of them and
-gets fixed, not explained away. The sentences quoted here are produced by
-`lib/engine/wording.dart` from the same clue object the engine checks, so the text and the
-check cannot drift apart.
+gets fixed, not explained away. The sentences quoted here are the English (UK) ones,
+produced by `lib/engine/lang/en/en_statements.dart` (asked through
+`lib/engine/wording.dart`) from the same clue object the engine checks, so the text and the
+check cannot drift apart. Every other language says the same clue in its own words
+(`lib/engine/lang/`, since 2026-12-01).
 
 ## 1. The game in one paragraph
 
@@ -22,8 +25,36 @@ was in the same area as the victim, with nobody else there, is the murderer.
    hold a person only if the object is one you can be on (chair, bed, rug, boat). Objects
    that block (table, shelf, tree) leave their square unusable. Each setting says which is
    which (`docs/Settings.md`). Every kind of area can hold people, water included.
-3. **A wide object is still squares.** A bed or a car drawn across two squares is two usable
-   squares; a person on it stands on one of them.
+   An object is called by one name in every statement; the decorated tree of the
+   Christmas places, `fir tree` in the data, is read as "Christmas tree" (owner,
+   2026-12-01), and a "pine tree" and a "tree" are two other objects.
+3. **A long object is one object.** An object can cover two squares in a line (a bed, a
+   car, a counter), three in a line (a long sofa, a fence) or three round a corner (a
+   corner sofa, a corner counter), never more (GEN-046, 2026-12-01). **One name can
+   have more than one shape** (owner, 2026-12-01: "Same name, several shapes"): a fence
+   runs straight over three squares or turns a corner, a hedge covers two squares in a
+   line or three round a corner. "Beside a fence" means beside any square of a fence,
+   straight or bent; a name still means one thing everywhere (to be on, or blocks).
+   *Why:* straight fences alone, turned to stand, "look like railroad tracks" (owner).
+   A bed is two usable
+   squares and a person on it stands on one of them; each square of a counter is
+   blocked. **Someone on a long object is on it and is not beside it** (GEN-047,
+   2026-12-01): for them the other squares of that same object do not count for
+   "beside", for "see" and for "in his row". Another object of the same kind counts as
+   always, and for anyone not on it the object counts square by square: "a counter on
+   exactly 2 sides" counts squares. *Why:* the owner met a very easy case on 2026-12-01
+   where Adam "was beside a tractor" while he stood on that tractor; a reader takes
+   "beside" as "next to it, not on it", and the case looked contradictory. (That morning
+   this rule said "every statement reads each square on its own", which was simple and
+   wrong for the reader; `docs/History.md`.) Which squares make one object is read from
+   the instance marks (`lib/engine/objects.dart`).
+   **A case never says it of someone on that kind of object** (GEN-049, late on
+   2026-12-01): nobody on a hay bale "was beside a hay bale", "could see" one, had one "in
+   her row" or was beside one "on exactly 2 sides", though the rule above would make it
+   true through a second bale. Two objects of a kind may stand on touching squares.
+   *Why:* the owner met Cora on the lower of two hay bales in one column, "beside a hay
+   bale" through the upper one; on screen the two read as one stack, and the statement
+   as false. The rule itself is unchanged; the generator avoids the statement.
 4. **The victim makes no statement.** Nothing tells you directly where the victim was. The
    parser rejects a case in which the victim speaks. *Why:* finding the victim by elimination
    is the last step of every case and the reveal. The solver and the hints keep to that
@@ -54,22 +85,30 @@ was in the same area as the victim, with nobody else there, is the murderer.
 - **The cast must fit.** A case never has more people than its grids can hold (the shorter
   side of each grid, added up); the parser refuses one that does.
 - **Doors and windows sit on walls.** A wall is the outline of a grid or the border between
-  two areas. The parser refuses a door or window anywhere else.
+  two areas. The parser refuses a door or window anywhere else. A shipped case has a
+  door only where a building has one: one of the two areas is indoors and neither is
+  water (GEN-044, 2026-11-29; `docs/Settings.md` says which areas are indoors).
 
 ## 3. Coordinates
 
-Columns are lettered from the left (A, B, C...) and rows are numbered from the top (1, 2,
-3...). A square is written column then row: B3. Statements name a row or column outright:
-"She was in **column C**.", "He was in **row 2**."
+Columns are numbered from the left and rows from the top (1, 2, 3...), and the numbers
+are written round the grid on all four sides (APP-UX-010). The one word for a place on a
+grid is **square**. A square is named by its column, then its row: "column 2, row 3", and
+with two grids "column 2, row 3 (Upstairs)"; each language says it through
+`Wording.square` (APP-GAM-014). Statements name a row or column outright: "She was in
+**column 3**.", "He was in **row 2**."
 
 *Why:* competitors lose stars over "the right column" (which one?) and "row 3" on an
-unnumbered grid (counted from where?). Letters on one axis and numbers on the other mean a
-row can never be mistaken for a column.
+unnumbered grid (counted from where?). *Why numbers on both (owner, 2026-12-01):* "let's
+use numbers instead of letters for columns". Until then columns were lettered and a
+square was "B3", so that a row could never be mistaken for a column; with two numbers the
+words "column" and "row" do that work, which is why a square is never written "2, 3".
+(`B3` survives as a notation of the tools and of lesson keys: `CaseDef.cellLabel`.)
 
-On a two-grid case each grid has its own letters and numbers; "row 2" means row 2 of
+On a two-grid case each grid has its own numbers; "row 2" means row 2 of
 whichever grid the person is on, and the sentence says so: "She was in **row 2** of her
-grid.", "He was in **column C** of his grid." *Why:* a bare "row 2" with two grids on screen
-is the same ambiguity the letters and numbers were meant to remove.
+grid.", "He was in **column 3** of his grid." *Why:* a bare "row 2" with two grids on screen
+is the same ambiguity the numbers were meant to remove.
 
 ## 4. Words with one meaning
 
@@ -77,27 +116,28 @@ Each word below means exactly this, everywhere in the game.
 
 | Word | Meaning |
 |---|---|
-| **beside** an object | The object is directly above, below, left or right of the person's square **and in the same area**. Diagonals do not count. An object across a wall does not count. A person on a chair can be beside another chair. Being beside one does not rule out being beside more. |
+| **beside** an object | The object is directly above, below, left or right of the person's square **and in the same area**. Diagonals do not count. An object across a wall does not count. A person on a chair can be beside another chair. Someone on a long object is on it, not beside it: its other squares do not count for them (GEN-047). Being beside one does not rule out being beside more. |
+| **in** an area | The person's own square belongs to that area. The walls show where an area ends. |
 | **on** an object | The person's own square holds that object. Only objects you can be on. |
 | **in front of** a door or window | The door or window is on one side of the person's square. Both squares that share the door are in front of it. |
 | **edge** of the grid | The square has at least one side on the outline of its grid (including the outline around a cut corner). |
 | **corner of the grid** | The square has an outline side above or below it **and** an outline side left or right of it. On a plain rectangle these are the four corners; an irregular grid has more. |
 | **corner of an area** | Same, with walls: a wall above or below and a wall left or right. A wall is the outline of the grid or the border between two areas. |
-| **see** an object | Looking straight up, down, left or right from the person's square, the first object met is of that kind. Any object stops the view behind it. A wall stops the view unless it has a door or window at that point. The object on the person's own square does not count. People do not block the view. |
-| had an object **in his/her row** (column) | Some other square of the same row (column) of the same grid holds that object. Walls and distance do not matter. |
+| **see** an object | Looking straight up, down, left or right from the person's square, the first object met is of that kind. Any object stops the view behind it. A wall stops the view unless it has a door or window at that point. The object on the person's own square does not count, and for someone on a long object none of its squares does: the view passes over it (GEN-047). People do not block the view. |
+| had an object **in his/her row** (column) | Some other square of the same row (column) of the same grid holds that object. Walls and distance do not matter. The other squares of the long object the person is on do not count (GEN-047). |
 | **alone** | Nobody else was in the person's area, not even the victim. |
 | **alone with** X (and Y) | The person's area held exactly the person and the people named. |
-| exactly N **other** people / men / women / people with a hat | Counting everyone except the speaker, exactly N of that description were in the speaker's area. |
+| exactly N **other** people / men / women / people with a hat, with glasses, with a scarf | Counting everyone except the speaker, exactly N of that description were in the speaker's area. |
 | the **only** person who... | The statement is true of the speaker and false of everybody else, the victim included. |
 | **everyone except** him/her | The statement is true of everybody else and false of the speaker. |
 | in a row **above** / **below** X | On the same grid, in a row with a smaller / larger number than X. Any number of rows, any column. |
-| in a column to the **left** / **right** of X | On the same grid, in a column with an earlier / later letter than X. Any number of columns, any row. |
+| in a column to the **left** / **right** of X | On the same grid, in a column with a lower / higher number than X. Any number of columns, any row. |
 | **above and to the left** of X (and the other three pairs) | Both at once. Any distance on each axis; not necessarily on a diagonal. |
 | **exactly N rows above/below** X | On the same grid, row number differs by exactly N in that direction. The column is free. |
 | **exactly N columns to the left/right** of X | Likewise for columns; the row is free. |
 | same **diagonal** | On the same grid, as many rows apart as columns apart. |
 | N **steps** from X | On the same grid, rows apart plus columns apart equals N. |
-| **same position**, on another grid | Same row number and same column letter, on different grids. |
+| **same position**, on another grid | Same row number and same column number, on different grids. |
 | **same grid** | On the same grid. |
 
 Two people on the same grid are never in the same row or column, so no statement says so.
@@ -127,7 +167,7 @@ Any test can be turned round with `not` (`is not beside t`); the sentence then r
 | Not beside an object | `A is not beside t` | She was **not** beside a **table**. | normal | G |
 | Object on exactly N sides | `A is beside t x2` | She had a **table** on exactly **2** sides. | hard | G (sharpened) |
 | In a row | `A is row 2` | She was in **row 2**. | tutorial | G |
-| In a column | `A is col 3` | She was in **column C**. | tutorial | G |
+| In a column | `A is col 3` | She was in **column 3**. | tutorial | G |
 | Corner of the grid | `A is corner` | She was in a **corner** of the grid. | easy | G |
 | Edge of the grid | `A is border` | She was on the **edge** of the grid. | normal | G |
 | Not on the edge | `A is not border` | She was **not** on the **edge** of the grid. | normal | G |
@@ -142,6 +182,11 @@ The sentence lists the areas of an either-or clue in the order the clue is writt
 generator always writes them in the order the case defines its areas, whichever one is
 true, so the order tells the player nothing; a hand-written case must do the same. On a two-grid case the row and
 column sentences end "of her grid" / "of his grid" (section 3).
+
+"A **table** on exactly **2** sides" counts the neighbouring squares of the speaker's area
+that hold a table, not the tables. Since 2026-12-01 two such squares can belong to one
+cornered object: someone in the inner corner of a corner counter has a corner counter on
+exactly 2 sides (GEN-046).
 
 ### Statements about two people
 
@@ -195,9 +240,40 @@ The sentence starts "Every **man**", "Every **woman**", "Everyone **with** a **h
 
 ### Traits
 
-A person can carry traits (the generator uses `hat` and `glasses`) that the portrait shows.
-Traits matter only when a clue names them. *Why:* it gives counting clues something besides
-gender to count, and lets a general clue pick out a group.
+A person can carry traits, called **looks**, that the picture shows. Traits matter only
+when a clue names them. *Why:* it gives counting clues something besides gender to count,
+and lets a general clue pick out a group.
+
+| Kind of case | Looks (`allLooks`) | Sentences | Counts men and women |
+|---|---|---|---|
+| Everyday (detective, cats) | `hat`, `glasses`, `scarf` | "with a **hat**", "with **glasses**", "with a **scarf**" | yes |
+| Christmas | `hat`, `glasses`, `scarf` | the same | yes, by each character's "he" or "she" |
+
+**The same in every mode** (owner, the evening of 2026-12-01: "Hat, glasses and scarf in
+every mode"; "Own pack, same mechanics"). For some hours that day an everyday case had
+hats and glasses and a Christmas case glasses and scarves, and no Christmas statement
+counted men or women (`docs/History.md`). A word ending in "s" is said without an article
+("with glasses"), any other with one ("with a scarf"); "without" goes the same way. Looks
+are told from the hard tier up, in every kind of case.
+
+**Who is counted is named by the story** (owner, 2026-12-01): the detective's people are
+"person", "man" and "woman"; the cats "cat", "male" and "female"; the Christmas cast
+"friend", "boy" and "girl" ("She had exactly **1** other girl in her area."). With the
+cats and a mouse or kitten in the silent place, a count of anyone says no noun ("Exactly
+**3** were in the **Hall**."), because the mouse is counted and is no cat. The sentences
+in the tables above are the detective's.
+
+**What is lost at Christmas is a thing** (the piece with the letter `?`): a statement
+about men, women, or people with or without a look never counts it. Only a statement
+about anyone does, and it says so ("Counting the star, ...", GEN-043). *Why:* the case
+text gives every piece an `m` or an `f`, and "Every man was on the edge" must not count a
+star (2026-12-01, GEN-042).
+
+**An object whose name is a plural** takes "some" where the others take "a", and "any"
+after "not": "She was beside some **reeds**.", "He could **not** see any **reeds**.", "She
+had **no** reeds in her row." Today that is the reeds alone (`enPlurals` in
+`lib/engine/lang/en/en_statements.dart`, 2026-12-01; proposed copy, TODO 123). One clump
+of reeds is one object of three squares.
 
 ## 6. Case rules
 
@@ -205,7 +281,9 @@ A case rule changes the rules for one case. The game shows it above the statemen
 
 - **No touching** (`rule notouch`): "No two people were next to each other, **not even
   diagonally**." No two people on the same grid stand on squares that touch by a side or a
-  corner. *New here; borrowed from star-battle puzzles.* Expert tier.
+  corner. *New here; borrowed from star-battle puzzles.* Expert tier. With the cats and at
+  Christmas the sentence names nobody ("No two were next to each other, ..."): the rule
+  binds the mouse or the lost thing too.
 - **One liar** (`rule liar`): "Exactly **one** statement is **false**." Exactly one of the
   statements made by suspects is false; all the others are true. General clues and case
   rules are always true. A liar case needs at least two statements. *New here.* Expert tier.
@@ -221,7 +299,7 @@ We did not copy any published puzzle, name, sentence or drawing. What we changed
 | Genre habit | Here | Why |
 |---|---|---|
 | Compass words: "north of", "southeast of" | "in a row above", "above and to the right of" | Nobody has to learn which way north is on a phone screen. |
-| "second column", "last column", unlabelled grids | Lettered columns, numbered rows, named in the clue | Removes the most-reported ambiguity. |
+| "second column", "last column", unlabelled grids | Numbered columns and rows (lettered columns until 2026-12-01), named in the clue | Removes the most-reported ambiguity. |
 | "with two women" (and anyone else?) | "had exactly **2** other women in her area" | One reading only. |
 | "beside a shelf" on a wide grid drawn in perspective | Same meaning, plus a tap on the clue shows the squares it allows (UI, not built yet) | The player can check their reading. |
 | "There are six empty columns" as a clue | Stated by the game whenever the shape implies it | It is a fact about the grid, not something a suspect says. |
@@ -239,7 +317,9 @@ is built.
   rule "every grid is full or empty".
 - **Partly usable large objects.** A truck with a front and a back seat, a float with only
   its rear half usable. Design: per-square "can be on" flags for one drawn object, and clues
-  naming the part.
+  naming the part. Objects of two and three squares exist since 2026-12-01 (section 2,
+  rule 3), but every square of one object is alike: all can hold a person or none can.
+  Objects of more than three squares are refused by the parser.
 - **"Someone who..." clues.** "He was left of someone on a chair." Design: a relation whose
   other person is "anyone passing this test".
 - **Two-time-slot timeline.** The same scene at 9 pm and 10 pm, each person moving at most

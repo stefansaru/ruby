@@ -43,6 +43,7 @@ so that there is one list to keep right.
 | ⚠️ Partial | In force or partly built; the file says what is missing |
 | ❌ Pending | Not built |
 | ⛔ Retired | No longer a requirement; the file says why and what replaced it |
+| 🟡 Built | Built and checked where a machine can check it, waiting for what only the owner can give: a judgement on a phone, approved copy, or art. The file's status line says which (since 2026-12-01) |
 
 A status is a claim about the repository today. A requirement is not ✅ because the
 code was written; it is ✅ when its criteria are checked. This register was written
@@ -50,6 +51,18 @@ on 2026-11-24, before the app existed, so nearly everything is ❌ and that is c
 The statuses were revised the same day once the engine, the generator, the packs and
 the tests existed: what a test or tool proves is ✅, what is built on the engine side
 and waits for a screen is ⚠️, and each such file says what is still open.
+
+## Which APP requirements a test must cite
+
+Since 2026-12-01 an APP file whose behaviour a test can check carries the line
+`**Checked by tests:** yes`. A test cites it as it cites a GEN id: the id at the
+start of its name (`test('APP-GAM-015 a wrong piece ...'`), alone or after other ids.
+`test/requirements_test.dart` fails when a marked file is cited by no test, when a
+test cites an APP id whose file is not marked, when a retired id is cited, when a test
+names an id that does not exist, and when this index and a file give different status
+marks. *Why:* until then only GEN ids were held to their tests, and the APP files that
+had tests named them in prose that nothing checked (owner: "make sure that the
+architecture implements the requirements adequately", 2026-12-01).
 
 ## File format
 
@@ -87,26 +100,38 @@ Criteria* (checkboxes), *Implementation*, *Related Tests*, *Related Requirements
 | [APP-GAM-002](app_requirements/gam/APP-GAM-002.md) | Accusation and Win Check | Gameplay, Core | ⚠️ Partial |
 | [APP-GAM-003](app_requirements/gam/APP-GAM-003.md) | Notes per Suspect | Gameplay, Notes | ❌ Pending |
 | [APP-GAM-004](app_requirements/gam/APP-GAM-004.md) | Auto-Eliminate Toggle | Gameplay, Notes, Settings | ❌ Pending |
-| [APP-GAM-005](app_requirements/gam/APP-GAM-005.md) | Undo, Redo and Restart | Gameplay | ❌ Pending |
-| [APP-GAM-006](app_requirements/gam/APP-GAM-006.md) | Hint Ladder | Gameplay, Hints | ⚠️ Partial |
+| [APP-GAM-005](app_requirements/gam/APP-GAM-005.md) | Undo, Redo and Restart | Gameplay | ⚠️ Partial |
+| [APP-GAM-006](app_requirements/gam/APP-GAM-006.md) | Hints on the Grid (rewritten 2026-12-01; until then "Hint Ladder") | Gameplay, Hints | 🟡 Built, copy proposed |
 | [APP-GAM-007](app_requirements/gam/APP-GAM-007.md) | Hint Economy: One Coin Balance | Gameplay, Hints, Monetisation, Persistence | ⛔ Retired |
-| [APP-GAM-008](app_requirements/gam/APP-GAM-008.md) | Tutorial | Gameplay, Onboarding | ❌ Pending |
-| [APP-GAM-009](app_requirements/gam/APP-GAM-009.md) | Case Selection Without Gates | Gameplay, Progression | ❌ Pending |
+| [APP-GAM-008](app_requirements/gam/APP-GAM-008.md) | Tutorial | Gameplay, Onboarding | 🟡 Built, copy proposed |
+| [APP-GAM-009](app_requirements/gam/APP-GAM-009.md) | Case Selection Without Gates | Gameplay, Progression | ⚠️ Partial |
 | [APP-GAM-010](app_requirements/gam/APP-GAM-010.md) | Daily Case | Gameplay, Retention, v2 | ❌ Pending |
-| [APP-GAM-011](app_requirements/gam/APP-GAM-011.md) | Mistakes Are Not Punished | Gameplay, Tone | ❌ Pending |
+| [APP-GAM-011](app_requirements/gam/APP-GAM-011.md) | Mistakes Are Not Punished | Gameplay, Tone | ⚠️ Partial |
 | [APP-GAM-012](app_requirements/gam/APP-GAM-012.md) | Save and Resume a Case | Gameplay, Persistence | ❌ Pending |
+| [APP-GAM-013](app_requirements/gam/APP-GAM-013.md) | Three Tellings: Detective, Cats and a Mouse, Christmas | Gameplay, Copy | 🟡 Built, copy proposed |
+| [APP-GAM-014](app_requirements/gam/APP-GAM-014.md) | The Word Is "Square", and a Square Is "Column C, Row R" | Gameplay, Copy, Clarity | 🟡 Built, copy proposed |
+| [APP-GAM-015](app_requirements/gam/APP-GAM-015.md) | Right or Wrong Is Shown at Once | Gameplay, Feedback, Accessibility | 🟡 Built, not judged |
+| [APP-GAM-016](app_requirements/gam/APP-GAM-016.md) | The Magnifying Glass Finds the Last Square | Gameplay, Feedback, Motion | 🟡 Built, not judged |
+| [APP-GAM-017](app_requirements/gam/APP-GAM-017.md) | The Player's Own Crosses | Gameplay, Notes, Input | 🟡 Built, not judged |
 
 ### App — User experience
 
 | Id | Title | Tags | Status |
 |---|---|---|---|
-| [APP-UX-001](app_requirements/ux/APP-UX-001.md) | Lettered Columns and Numbered Rows | UX, Clarity, Grid | ⚠️ Partial |
+| [APP-UX-001](app_requirements/ux/APP-UX-001.md) | Labelled Columns and Rows (columns are numbers since 2026-12-01: superseded in that part by APP-UX-010) | UX, Clarity, Grid | ⚠️ Partial |
 | [APP-UX-002](app_requirements/ux/APP-UX-002.md) | Clue Preview | UX, Clarity | ❌ Pending |
 | [APP-UX-003](app_requirements/ux/APP-UX-003.md) | Plain, Exact Clue Wording | UX, Clarity, Content | ⚠️ Partial |
-| [APP-UX-004](app_requirements/ux/APP-UX-004.md) | Glossary and Object Guide in the Game | UX, Clarity, Help | ❌ Pending |
-| [APP-UX-005](app_requirements/ux/APP-UX-005.md) | A Line of Story | UX, Tone, Content | ❌ Pending |
+| [APP-UX-004](app_requirements/ux/APP-UX-004.md) | Glossary and Object Guide in the Game | UX, Clarity, Help | 🟡 Glossary and object cards built, copy proposed; no guide per case |
+| [APP-UX-005](app_requirements/ux/APP-UX-005.md) | A Line of Story | UX, Tone, Content | ⚠️ Partial |
 | [APP-UX-006](app_requirements/ux/APP-UX-006.md) | No Early Rating Prompt | UX, PlayerRespect | ❌ Pending |
-| [APP-UX-007](app_requirements/ux/APP-UX-007.md) | A Clue List You Can Work With | UX, Gameplay | ❌ Pending |
+| [APP-UX-007](app_requirements/ux/APP-UX-007.md) | A Clue List You Can Work With | UX, Gameplay | ⛔ Retired |
+| [APP-UX-008](app_requirements/ux/APP-UX-008.md) | Nothing Covers an Area Name, and a Person Is a Head or a Letter (retitled 2026-12-01) | UX, Art | 🟡 Built, not judged |
+| [APP-UX-009](app_requirements/ux/APP-UX-009.md) | Fixed Fonts, One Face per Job | UX, Look, Licences | 🟡 Built, not judged |
+| [APP-UX-010](app_requirements/ux/APP-UX-010.md) | Numbers Round the Grid | UX, Clarity, Grid, Settings | 🟡 Built, not judged |
+| [APP-UX-011](app_requirements/ux/APP-UX-011.md) | Sound Effects, Dropped In | UX, Sound, Settings | 🟡 Built with the owner's files, not yet heard on a phone |
+| [APP-UX-012](app_requirements/ux/APP-UX-012.md) | The Screens Drawn in the Game's Own Pixel Art | UX, Look, Art, Accessibility | 🟡 Built, not judged on a phone |
+| [APP-UX-013](app_requirements/ux/APP-UX-013.md) | Objects of One Kind Read as Two Things | UX, Look, Art | 🟡 Built, not judged on a phone |
+| [APP-UX-014](app_requirements/ux/APP-UX-014.md) | A Face Is Shown Whole, Without a Disc | UX, Look, Art, Accessibility | 🟡 Built, not judged on a phone |
 
 ### App — Purchase
 
@@ -142,7 +167,7 @@ The game carries no ads (owner ruling 2026-11-25). Replaced by APP-PAY-001.
 
 | Id | Title | Tags | Status |
 |---|---|---|---|
-| [APP-ACC-001](app_requirements/acc/APP-ACC-001.md) | Nothing by Colour Alone | Accessibility, Grid | ❌ Pending |
+| [APP-ACC-001](app_requirements/acc/APP-ACC-001.md) | Nothing by Colour Alone | Accessibility, Grid | ⚠️ Partial |
 | [APP-ACC-002](app_requirements/acc/APP-ACC-002.md) | Tap Targets and Text Size | Accessibility, Layout | ❌ Pending |
 | [APP-ACC-003](app_requirements/acc/APP-ACC-003.md) | Screen Reader Labels | Accessibility | ❌ Pending |
 
@@ -150,8 +175,9 @@ The game carries no ads (owner ruling 2026-11-25). Replaced by APP-PAY-001.
 
 | Id | Title | Tags | Status |
 |---|---|---|---|
-| [APP-L10N-001](app_requirements/l10n/APP-L10N-001.md) | All Player Text from Templates | Localisation, Engine, Content | ⚠️ Partial |
-| [APP-L10N-002](app_requirements/l10n/APP-L10N-002.md) | English First, A Language Only When Complete | Localisation, Release | ❌ Pending |
+| [APP-L10N-001](app_requirements/l10n/APP-L10N-001.md) | All Player Text from Templates | Localisation, Engine, Content | ✅ Done |
+| [APP-L10N-002](app_requirements/l10n/APP-L10N-002.md) | English First, A Language Only When Complete | Localisation, Release | ⚠️ Partial |
+| [APP-L10N-003](app_requirements/l10n/APP-L10N-003.md) | Every Name Translated and Reviewed | Localisation, Content | ⚠️ Partial |
 
 ### App — Assets and art
 
@@ -160,6 +186,7 @@ The game carries no ads (owner ruling 2026-11-25). Replaced by APP-PAY-001.
 | [APP-AST-001](app_requirements/ast/APP-AST-001.md) | Pixel Art from Tracked Sheets and Prompts | Assets, Art, Pipeline | ❌ Pending |
 | [APP-AST-002](app_requirements/ast/APP-AST-002.md) | Objects Read at a Glance | Assets, Art, Clarity | ❌ Pending |
 | [APP-AST-003](app_requirements/ast/APP-AST-003.md) | Portraits Are Cosmetic Unless a Clue Says Otherwise | Assets, Art, Rules | ❌ Pending |
+| [APP-AST-004](app_requirements/ast/APP-AST-004.md) | Floors Are Light, the Victim Lies Down, Tokens Leave Room for the Letter | Assets, Art | 🟡 Stopgaps |
 
 ### App — Quality
 

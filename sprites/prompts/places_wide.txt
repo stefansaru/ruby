@@ -1,0 +1,39 @@
+Create ONE pixel-art sheet of ONE LARGE OBJECT, an auto rickshaw, seen from straight above, for the game described below.
+
+ABOUT THE GAME
+
+These sprites are for "Detective Sudoku", a cosy murder-mystery logic puzzle for phones. The screen shows a small map seen from above: a grid of square cells divided into named areas (Kitchen, Garden, Pond...) by thick walls. Objects stand on some cells. The player reads short clues ("She was beside a table", "He was on a chair") and places one suspect token per row and column until only one square is left for the victim; whoever shared the victim's area is the murderer. The mood is a board game on a rainy afternoon: warm, tidy, friendly. Nothing is shown of the crime itself.
+
+In the game one cell is drawn 30-56 pixels wide, so everything must read instantly at that size, and the player must be able to tell at a glance WHICH object is on a cell, because the clues name objects.
+
+ART STYLE
+
+- Crisp, low-resolution retro RPG pixel art, like a classic 16-bit game.
+- Crisp square pixels, a dark 1-2 pixel outline, a limited warm palette, subtle pixel shading only.
+- No anti-aliasing, no blur, no gradients, no painterly rendering, no smooth vector edges, no 3D, no photorealism.
+- Hand-made look: simple shapes, a few well-chosen details, the same outline weight and the same light direction (from the top left) on every drawing.
+- Cosy and family-friendly: no blood, no weapons, no bodies, nothing frightening.
+
+WHAT THIS IS FOR
+
+THIS SHEET ADDS OBJECTS FOR NEW PLACES of the same game: an IT office, a police station, an e-sports arena, an apartment building, a Paris street corner, a flower market, a music festival, a desert oasis, a jungle, a Cairo bazaar, an Indian street and London. Same pixel-art style, same outline and same light as the sheets already made; attach those as style references. Nothing on this sheet shows a brand, a logo, a flag or any writing.
+
+The rickshaw covers TWO neighbouring map cells and a suspect token can be placed on either half, so it is twice as long as it is tall, spread evenly over both halves, and the middle of each half is simple and flat enough to carry a token. It is LIGHT, WARM and rounded, like every object a person can be on.
+
+IMPORTANT - STRICTLY FROM DIRECTLY ABOVE: the game turns this drawing by a quarter turn when the rickshaw lies top-to-bottom on the map. Draw a flat plan view, looking STRAIGHT DOWN: no front face, no side face, no cast shadow, shading that does not say where the light comes from. It must look right when the image is rotated 90 degrees.
+
+WHAT TO DRAW
+
+a three-wheeled AUTO RICKSHAW, yellow body with a green canvas roof, lying LEFT TO RIGHT with its front on the left. No driver, no passengers, no luggage: only the rickshaw.
+
+IMAGE LAYOUT
+
+- ONE image, TWICE AS WIDE AS IT IS TALL (768 x 384 pixels), holding this ONE drawing and nothing else. No grid lines, no frame.
+- The background is plain solid WHITE (#FFFFFF); it is cut away afterwards. Draw NO floor and NO shadow. NO PURE WHITE inside the drawing (use cream or pale grey), and a dark 1-2 pixel outline all the way round.
+- The rickshaw is centred and fills about 85% of the width, with a white margin on every side.
+- No text, labels or numbers.
+
+FINAL CHECK
+
+- One rickshaw, plan view from straight above, twice as long as tall, white background.
+- It still looks right turned on its side.

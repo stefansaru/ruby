@@ -1,0 +1,41 @@
+Create ONE pixel-art sheet of six THINGS TO FIND for the game described below.
+
+ABOUT THE GAME
+
+These sprites are for "Detective Sudoku", a cosy murder-mystery logic puzzle for phones. The screen shows a small map seen from above: a grid of square cells divided into named areas (Kitchen, Garden, Pond...) by thick walls. Objects stand on some cells. The player reads short clues ("She was beside a table", "He was on a chair") and places one suspect token per row and column until only one square is left for the victim; whoever shared the victim's area is the murderer. The mood is a board game on a rainy afternoon: warm, tidy, friendly. Nothing is shown of the crime itself.
+
+In the game one cell is drawn 30-56 pixels wide, so everything must read instantly at that size, and the player must be able to tell at a glance WHICH object is on a cell, because the clues name objects.
+
+ART STYLE
+
+- Crisp, low-resolution retro RPG pixel art, like a classic 16-bit game.
+- Crisp square pixels, a dark 1-2 pixel outline, a limited warm palette, subtle pixel shading only.
+- No anti-aliasing, no blur, no gradients, no painterly rendering, no smooth vector edges, no 3D, no photorealism.
+- Hand-made look: simple shapes, a few well-chosen details, the same outline weight and the same light direction (from the top left) on every drawing.
+- Cosy and family-friendly: no blood, no weapons, no bodies, nothing frightening.
+
+WHAT THESE ARE FOR
+
+Not every puzzle is about a victim. In some, one THING lies hidden on the map in the victim's place, and the puzzle is to find who was alone with it: who took the wallet or the necklace, who hid the gun. In the gentle telling with cats, the cats look for a lost kitten, a hidden fish or a lost ball of wool. Each thing is drawn on one cell, on top of a floor and sometimes on top of a chair or a rug, at the size of a pawn. It is an object (or a baby animal), NOT a pawn: it has NO medallion, NO letter and NO base.
+
+ONE EXCEPTION TO THE STYLE RULES: the second drawing is a small revolver, because some puzzles are about a hidden gun. Draw it as a tidy toy-like prop, as on the card of a family detective board game. Everything else about the style rules holds: no blood, nothing frightening.
+
+WHAT TO DRAW - 6 CELLS, LEFT TO RIGHT, ROW BY ROW
+
+Row 1: 1. a WALLET: a fat brown leather wallet, closed, with a brass clasp and the corner of a banknote peeking out; 2. a GUN: one small old-fashioned REVOLVER lying on its side, dark steel with a brown wooden grip, drawn like a harmless prop from a board game - nothing fired, no smoke, no bullets, nobody holding it; 3. a NECKLACE: a string of cream pearls laid in a neat loop, with one red jewel pendant at the bottom.
+Row 2: 4. a KITTEN: a very small fluffy cream-and-ginger kitten sitting down, big round head, big eyes, tiny ears, clearly a baby and half the size of a grown cat; 5. a FISH: one plump silver-blue fish lying on its side on a small cream plate, a simple round eye, friendly, not a skeleton; 6. a BALL OF WOOL: a round ball of bright red knitting wool with the wound strands showing and one loose end trailing to the side.
+
+SHEET LAYOUT - ONE IMAGE, 3 COLUMNS x 2 ROWS
+
+- ONE image divided into EXACTLY 3 columns x 2 rows = 6 equal SQUARE cells, each cell 192 x 192 pixels, so the whole image is 576 x 384.
+- Draw the cell borders as THIN 1-PIXEL SOLID BLACK LINES (#000000) between all cells and around the outside edge, so every cell is a closed box.
+- The background inside every cell is plain solid WHITE (#FFFFFF). It is cut away afterwards, so draw NO floor, NO grass, NO shadow and NO scenery behind anything.
+- NO PURE WHITE INSIDE A DRAWING: white is cut away by colour. Use cream, pale grey or pale blue instead, and give every drawing a dark 1-2 pixel outline all the way round.
+- No text, labels, numbers or arrows anywhere on the image.
+- Each drawing is centred in its cell and fills about 70% of it, seen from above and slightly in front, like the other objects of the game. Strong simple shapes and one main colour each, so the six cannot be confused at 30 pixels.
+
+FINAL CHECK
+
+- 3 x 2 cells, thin black grid, white background, no pure white inside a drawing (the pearls and the plate are cream).
+- Each drawing can be named at 30 pixels; the kitten is clearly a kitten, not a cat.
+- No medallions, no letters, no numbers, no hands.

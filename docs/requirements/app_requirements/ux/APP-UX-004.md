@@ -1,7 +1,8 @@
 # APP-UX-004 — Glossary and Object Guide in the Game
 
 **Tags:** UX, Clarity, Help
-**Status:** ❌ Pending (written 2026-11-24)
+**Status:** 🟡 Glossary built, copy proposed; objects have cards and a list, but there is no guide to the objects of the open case (written 2026-11-24, glossary 2026-11-27, objects 2026-12-01)
+**Checked by tests:** yes (a test whose name starts with the id; `test/requirements_test.dart`, 2026-12-01)
 **NORM Sources:** (derived; no normative register exists yet)
 
 ## Requirement
@@ -11,15 +12,21 @@ From any case the player can open a glossary of the words clues use (beside, alo
 The book the genre comes from needs a glossary page and an objects page; an app can put them one tap away. The market leader added an object catalogue after launch.
 
 ## Acceptance Criteria
-- [ ] Every term used by a clue template has a glossary entry
-- [ ] Every object in a setting appears in the guide with its kind
-- [ ] The glossary is reachable without leaving the case
+- [x] Every term used by a clue template has a glossary entry (checked by machine over every shipped statement)
+- [x] An entry shows a small grid with the allowed squares lit, computed from the rule (owner, 2026-11-27)
+- [x] The glossary is reachable without leaving the case: the key words of a statement are bold links to their entry (owner, 2026-11-27)
+- [x] The glossary is in the menu of the case screen as well as of the case list (2026-12-01)
+- [x] Every object of the places of the story being told has a card that says whether someone can be on it or it blocks, and how many squares it covers; the Glossary page lists them under the terms, and an object word in a statement opens its card (2026-12-01)
+- [ ] The guide shows the objects of the open case, or of its place (today: all places of the story in one alphabetical list; the books have it per chapter)
+- [ ] Every object's card has its drawing (the nine long and cornered objects show a plain box until their sheet is cut, TODO 111)
+- [ ] The copy is approved by the owner (TODO 101, 112)
 
 ## Implementation
-Nothing built yet.
+`lib/engine/glossary.dart` (`linkObjects`, `objectOfLink`), `lib/widgets/term_picture.dart` (`ObjectCard`, `showTerm`, `GlossaryScreen`), `ClueText.linked`, `lib/screens/app_menu.dart`. See `docs/features/Glossary.md`.
 
 ## Related Tests
-None yet.
+- `test/data/glossary_test.dart`
+- `test/widgets/glossary_test.dart`
 
 ## Related Requirements
 - [APP-AST-002](../../app_requirements/ast/APP-AST-002.md) — Objects Read at a Glance

@@ -19,6 +19,8 @@ import 'package:ruby/services/progress.dart';
 import 'package:ruby/services/random_case.dart';
 import 'package:ruby/services/store.dart';
 
+import '../support/explore.dart' show quickHugeSeeds;
+
 Iterable<CaseDef> shipped([int? perTier]) sync* {
   for (final tier in Tier.values) {
     final pack = casePacks[tier.name]!;
@@ -207,7 +209,7 @@ void main() {
       }
     });
 
-    test('GEN-036 a mark given early never changes while placements stay', () {
+    test('GEN-036 correct placements never show a cross', () {
       for (final c in shipped(12)) {
         if (c.liar) continue;
         final s = CaseSession(c);
@@ -243,7 +245,8 @@ void main() {
       }
     });
 
-    test('GEN-036 the victim with two companions is crossed at once', () {
+    test('GEN-036 the victim with one companion is ticked, with two '
+        'crossed at once', () {
       final c = shipped(1).first;
       final s = CaseSession(c);
       final pos = c.solution!;
@@ -256,7 +259,8 @@ void main() {
       s
         ..place(c.victim, inArea[0])
         ..place(0, inArea[1]);
-      expect(s.victimMark, ClueMark.open);
+      // Judged among the people placed (owner, 2026-12-01).
+      expect(s.victimMark, ClueMark.met);
       s.place(1, inArea[2]);
       expect(s.victimMark, ClueMark.broken);
     });
@@ -284,7 +288,11 @@ void main() {
       () {
         final shippedTitles = <String>{for (final c in shipped()) c.title};
         for (final tier in Tier.values) {
-          for (final seed in <int>[3, 1234567]) {
+          // Very hard: seeds known to be quick (test/support/explore.dart).
+          final seeds = tier == Tier.huge
+              ? quickHugeSeeds.take(2)
+              : <int>[3, 1234567];
+          for (final seed in seeds) {
             final text = RandomCases.make(tier, seed);
             expect(
               checkShipped(text, tier),

@@ -1,0 +1,80 @@
+Create ONE pixel-art sheet of the HEADS of ten MEN and of the VICTIM for the game described below.
+
+ABOUT THE GAME
+
+These sprites are for "Detective Sudoku", a cosy murder-mystery logic puzzle for phones. The screen shows a small map seen from above: a grid of square cells divided into named areas (Kitchen, Garden, Pond...) by thick walls. Objects stand on some cells. The player reads short clues ("She was beside a table", "He was on a chair") and places one suspect token per row and column until only one square is left for the victim; whoever shared the victim's area is the murderer. The mood is a board game on a rainy afternoon: warm, tidy, friendly. Nothing is shown of the crime itself.
+
+In the game one cell is drawn 30-56 pixels wide, so everything must read instantly at that size, and the player must be able to tell at a glance WHICH object is on a cell, because the clues name objects.
+
+ART STYLE
+
+- Crisp, low-resolution retro RPG pixel art, like a classic 16-bit game.
+- Crisp square pixels, a dark 1-2 pixel outline, a limited warm palette, subtle pixel shading only.
+- No anti-aliasing, no blur, no gradients, no painterly rendering, no smooth vector edges, no 3D, no photorealism.
+- Hand-made look: simple shapes, a few well-chosen details, the same outline weight and the same light direction (from the top left) on every drawing.
+- Cosy and family-friendly: no blood, no weapons, no bodies, nothing frightening.
+
+WHAT THESE ARE FOR
+
+On the map each suspect is shown small, as a HEAD on a pale cream disc inside a round DARK ring. The game draws the disc and the ring itself; these drawings are what goes inside. So a head must read on its own against a pale background: give it a dark outline all the way round, and no coloured outline, glow or halo.
+
+Every suspect of the game has a NAME, and each name has its OWN head, always the same one: the player tells Anna from Bea by her head alone, and no two people in a puzzle look alike. The game has 22 women and 22 men, on four sheets of heads; this sheet holds ten of the men, and the head of the victim.
+
+Attach the `people` sheet already in the game as a STYLE reference: the same crisp pixels, the same outline weight, the same simple round head with two dot eyes. But these are NOT cream pawns: each head has a real SKIN TONE and its own hair, as listed below. If other sheets of heads are already made, attach them too: every head on this sheet must also differ clearly from every head on those, and must be drawn at the same size and place.
+
+EVERY HEAD IS A DIFFERENT PERSON. They differ in SKIN TONE (four tones: pale, light tan, medium brown, dark brown), in HAIR COLOUR, in HAIR SHAPE, in age, in small marks (freckles, earrings, a moustache) and in the colour of the COLLAR. Draw each exactly as listed, and make the differences BIG: at 40 pixels a head is told by the outline of its hair and by two or three flat colours.
+
+WOMAN OR MAN MUST SHOW AT A GLANCE, because the clues count women and men. The rule on all four sheets: a WOMAN's hair falls at least to her jaw, or she wears earrings (or both); a MAN's ears are free, his hair never comes below his ears, and he never wears earrings.
+
+BARE HEADS. In the game a suspect may wear a hat, glasses, both or neither. Those are NOT drawn here: the game has one hat and one pair of glasses as separate pieces and lays them on these heads. So NO head has a hat, a cap, a headscarf or glasses. The hat will hide everything above the forehead and the glasses the eyes, so a head must STILL be told from the others below y = 34 on the chart: by its skin, by the hair at its sides, by its marks and by its collar.
+
+FACES: two dot eyes, a tiny simple mouth, at most a one-pixel nose; friendly and calm. A moustache or a short beard stays INSIDE the face circle and does not change the shape of the head. No large beards.
+
+THE COLLAR is the only thing below the chin: a small sliver of shirt collar in the colour listed, between y = 88 and y = 92, at most 40 units wide, centred. No neck, no shoulders.
+
+HEAD ONLY. Draw the head and the face, with its hair and ears. NO body, NO shoulders, NO neck, NO pedestal, NO pawn base: the drawing ends under the chin (with the collar sliver).
+
+NOTHING ELSE. NO letter, NO name, NO number, NO disc, NO ring, NO circle, NO frame, NO badge, NO guide lines, NO chart marks and NO background behind a head.
+
+SHOWN AT 40 PIXELS. In the game a head is about 40 pixels across, so use big simple shapes and very few details. Every head must be told from every other at that size, and women from men. These are board-game pieces, not portraits: no detailed faces.
+
+THE HEAD CHART - EVERY HEAD IN EXACTLY THE SAME PLACE AND SIZE
+
+This is the most important rule of this sheet. The game lays separately drawn pieces (a hat, a pair of glasses, a scarf) ON TOP of these heads, and one piece must fit every head. That only works if every head has the same size and sits at the same place in its cell, and its eyes are at the same two points.
+
+Think of every cell as a small chart, 100 units wide and 100 units tall: x runs from 0 at the cell's left edge to 100 at its right edge, y runs from 0 at its TOP edge to 100 at its bottom edge. All positions below are given on this chart, and they are THE SAME IN EVERY CELL.
+
+- The head FACES THE VIEWER STRAIGHT ON, upright, not tilted, not turned, and is centred left-right on x = 50.
+- THE FACE (the skin, fur, snow or biscuit itself, WITHOUT hair, ears, hat or beard) is roughly a CIRCLE 60 units across, centred at x = 50, y = 58. So the top of the skull is at y = 28, the chin at y = 88, and the sides of the face at x = 20 and x = 80.
+- THE EYES are two dots on the horizontal line y = 55: one at x = 37, one at x = 63. On every head, whoever it is.
+- Hair, ears and a character's own hat may rise above the skull, but not above y = 8, and may spread sideways, but not beyond x = 8 and x = 92.
+- NOTHING is drawn below y = 92: the drawing ends just under the chin.
+- If the cells were laid on top of each other, all the faces would cover each other exactly and all the eyes would fall on the same two points. Do NOT centre a head with a tall hat or big ears differently, and do NOT shrink it: the FACE stays where the chart puts it and the rest is added round it.
+
+WHAT TO DRAW - 12 CELLS, LEFT TO RIGHT, ROW BY ROW
+
+(The names and numbers only say which head goes in which cell. Write NOTHING on the image.)
+
+Row 1: 1. MAX, a man: medium brown skin; wavy CHESTNUT-BROWN hair, a little longer on top; a blue collar; 2. NED, a man: pale skin; thin GREY hair combed across the top, an older man; bushy grey eyebrows; a brown collar; 3. OTTO, a man: light tan skin; a completely BALD head; a big brown moustache; a teal collar; 4. PAUL, a man: dark brown skin; short GREY curls, an older man; a cream collar.
+Row 2: 5. REX, a man: pale skin; a GINGER-RED crew cut; a short red beard close along the jaw; a green collar; 6. SAM, a man: medium brown skin; a wavy BLACK quiff standing up at the front; a yellow collar; 7. TOM, a man: light tan skin; LIGHT-BROWN curls; long sideburns; a red collar; 8. URI, a man: dark brown skin; shaved sides and a short strip of BLACK hair along the top; a pink collar.
+Row 3: 9. WILL, a man: medium brown skin; wavy BLACK hair with a centre parting; a purple collar; 10. ZAK, a man: light tan skin; BLACK hair with a long fringe down over the forehead; a small black tuft of beard on the chin; a navy blue collar; 11. the VICTIM: a round head drawn like all the others, UPRIGHT and facing the viewer, but pale LILAC instead of a skin colour, BALD, with two small CLOSED eyes drawn as two short flat lines on the two eye points, and a small calm mouth (it has fainted; nothing gory). NO collar, NO stars, NO halo, nothing floating above it, and NOT lying down; 12. leave this cell EMPTY (plain white).
+
+SHEET LAYOUT - ONE IMAGE, 4 COLUMNS x 3 ROWS
+
+- ONE image divided into EXACTLY 4 columns x 3 rows = 12 equal SQUARE cells, each cell 192 x 192 pixels, so the whole image is 768 x 576.
+- Draw the cell borders as THIN 1-PIXEL SOLID BLACK LINES (#000000) between all cells and around the outside edge, so every cell is a closed box.
+- The background inside every cell is plain solid WHITE (#FFFFFF). It is cut away afterwards, so draw NO floor, NO grass, NO shadow and NO scenery behind anything.
+- NO PURE WHITE INSIDE A DRAWING: white is cut away by colour. Use cream, pale grey or pale blue instead, and give every drawing a dark 1-2 pixel outline all the way round.
+- No text, labels, numbers or arrows anywhere on the image.
+- The cells are exact SQUARES of one size, and each head sits in its cell exactly where the head chart says. NOTHING touches a grid line.
+- ALL HEADS ARE DRAWN AT THE SAME SCALE: the face circle is the same size in every cell.
+
+FINAL CHECK
+
+- 4 x 3 square cells, thin black grid, white background, no pure white inside a head.
+- Heads only: no body, no neck, no base. Facing the viewer, upright.
+- In every cell: the face is a circle 60 units across centred at (50, 58), the eyes are at (37, 55) and (63, 55), the chin is at y = 88, nothing is below y = 92.
+- No hat and no glasses; every man's ears are free, no earrings.
+- The victim is upright like the others, lilac, bald, eyes closed.
+- No letters, no names, no numbers, no discs, no rings, no guide lines.
+- No two heads on the sheet could be mistaken for each other at 40 pixels.

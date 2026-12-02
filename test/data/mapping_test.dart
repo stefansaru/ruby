@@ -3,8 +3,12 @@
 // every shipped case.
 import 'package:flutter_test/flutter_test.dart';
 import 'package:ruby/data/cases.dart';
+import 'package:ruby/data/christmas.dart';
 import 'package:ruby/data/settings.dart';
 import 'package:ruby/engine/case_text.dart';
+import 'package:ruby/engine/lang/en/en_gb.dart';
+import 'package:ruby/engine/lang/en/en_us.dart';
+import 'package:ruby/engine/lang/words.dart';
 import 'package:ruby/engine/logic_solver.dart';
 import 'package:ruby/engine/session.dart';
 import 'package:ruby/gen/gen_check.dart';
@@ -53,11 +57,19 @@ void main() {
 
     test('GEN-029 boats are on water, cars on roads, beds indoors', () {
       const water = <String>{'Lake', 'Sea', 'Pond'};
-      expect(water.containsAll(areasOf('boat')), isTrue);
-      expect(water.containsAll(areasOf('canoe')), isTrue);
-      expect(areasOf('lifeboat'), <String>{'Deck'});
+      // A boat may also lie pulled up on the Sand, a canoe on the Rocks or
+      // stowed in the Hold, a lifeboat at the Bow (the plan of the long
+      // objects, 2026-12-01); none is ever among trees or in a room.
+      expect(<String>{...water, 'Sand'}.containsAll(areasOf('boat')), isTrue);
+      expect(
+        <String>{...water, 'Rocks', 'Hold'}.containsAll(areasOf('canoe')),
+        isTrue,
+      );
+      expect(water.containsAll(areasOf('raft')), isTrue);
+      expect(areasOf('lifeboat'), <String>{'Deck', 'Bow'});
       expect(areasOf('car'), <String>{'Garage', 'Street'});
-      expect(areasOf('campfire'), <String>{'Fire Ring'});
+      // A campfire also burns in the Cave (the room audit, 2026-12-01).
+      expect(areasOf('campfire'), <String>{'Fire Ring', 'Cave'});
       expect(areasOf('swing'), <String>{'Playground'});
       expect(areasOf('skeleton'), <String>{'Dino Room'});
       // A lamp only blocks a square where it is a lamp post (input/problem5).
@@ -81,6 +93,88 @@ void main() {
           }
         }
       }
+    });
+
+    test('GEN-029 the kitchen counter stands only where food is made or '
+        'served, the pantry shelf only in pantries, shops and stores', () {
+      // input/problem21 and problem23 (2026-12-01): the drawings show a
+      // kitchen counter (bread, coffee, a till) and a pantry shelf (jars,
+      // tins); the owner: "Remove now, new drawings later". A Bank or a
+      // Library gets them back when their own drawings come.
+      const food = <String>{
+        'Kitchen', 'Cafe', 'Canteen', 'Dining Car', 'Galley', 'Bar', //
+        'Bakery', 'Inn', 'Pantry',
+      };
+      const stores = <String>{
+        'Kitchen', 'Bakery', 'Pantry', 'Shop', 'Gift Shop', 'Store Room', //
+      };
+      // The sixteen places of the packs; the waiting ones are another list.
+      Set<String> rooms(String name) => <String>{
+        for (final s in <SettingDef>[...settings, ...christmasSettings])
+          for (final k in s.kinds)
+            if (k.name == name)
+              for (final a in s.areas)
+                if (a.allows(k)) a.name,
+      };
+      expect(
+        food.containsAll(rooms('counter')),
+        isTrue,
+        reason: '${rooms('counter')}',
+      );
+      expect(
+        food.containsAll(rooms('corner counter')),
+        isTrue,
+        reason: '${rooms('corner counter')}',
+      );
+      expect(
+        stores.containsAll(rooms('shelf')),
+        isTrue,
+        reason: '${rooms('shelf')}',
+      );
+      for (final room in <String>['Bank', 'Library', 'Hall']) {
+        expect(rooms('counter'), isNot(contains(room)));
+        expect(rooms('shelf'), isNot(contains(room)));
+      }
+      // The rooms that lost the shelf and read as rooms with books.
+      expect(
+        rooms('bookcase'),
+        containsAll(<String>['Library', 'Hall', 'Bank']),
+      );
+    });
+
+    test('GEN-048 the names of the room audit: a Christmas tree, a Suite and '
+        'an Attic, and what an American reads', () {
+      const gb = WordingEnGb();
+      const us = WordingEnUs();
+      // The key stays "fir tree" (the case text, the data, fir_tree.png);
+      // a player reads "Christmas tree" (owner, 2026-12-01).
+      for (final w in <Wording>[gb, us]) {
+        expect(w.name(NameKind.object, 'fir tree'), 'Christmas tree');
+        expect(w.forms(NameKind.object, 'fir tree')['a'], 'a Christmas tree');
+        expect(w.name(NameKind.object, 'pine tree'), 'pine tree');
+        expect(w.forms(NameKind.object, 'apple tree')['a'], 'an apple tree');
+        expect(w.name(NameKind.area, 'Suite'), 'Suite');
+        expect(w.forms(NameKind.area, 'Attic')['in'], 'in the Attic');
+        for (final name in <String>[
+          'rose bush', 'dune', 'duck', 'beach ball', 'big rock', //
+        ]) {
+          expect(w.name(NameKind.object, name), name);
+        }
+      }
+      expect(gb.name(NameKind.object, 'swim ring'), 'swim ring');
+      expect(us.name(NameKind.object, 'swim ring'), 'swim ring');
+      expect(gb.name(NameKind.object, 'paint pot'), 'paint pot');
+      expect(us.name(NameKind.object, 'paint pot'), 'paint can');
+      // The Hotel's rooms are no longer numbered, and each has its floor.
+      final hotel = settings.firstWhere((SettingDef s) => s.id == 'hotel');
+      final rooms = hotel.areas.map((AreaSpec a) => a.name).toSet();
+      expect(rooms, containsAll(<String>['Suite', 'Attic']));
+      expect(rooms.any((String n) => n.startsWith('Room ')), isFalse);
+      expect(floorOf('Suite'), 'carpet');
+      expect(floorOf('Attic'), 'wood');
+      expect(floorOf('Room 1'), isNull);
+      // The Dunes are sand, not a green meadow.
+      expect(floorOf('Dunes'), 'sand');
     });
 
     test('GEN-029 the report from the phone: no boat in the Pines', () {

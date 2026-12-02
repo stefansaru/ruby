@@ -1,0 +1,451 @@
+/// Polish: every word of the screens that is not about one case, and the
+/// words a lesson's placeholders stand for.
+library;
+
+import '../../model.dart';
+import '../../story.dart';
+import '../../tier.dart';
+import '../base.dart';
+import '../words.dart';
+import 'pl_grammar.dart';
+import 'pl_lessons.dart';
+import 'pl_names.dart';
+import 'pl_objects.dart';
+import 'pl_people.dart';
+
+/// The words of a lesson that follow the gender of whoever they are said
+/// of: `{A:byl}` is "był" for Ben and "była" for Anna, `{V:byl}` follows
+/// the noun the silent one is called by ("ofiara była", "prezent był"),
+/// `{one:byl}` the noun of those who speak ("osoba była", "kot był").
+/// Masculine, feminine, neuter. The labels are plain letters because a
+/// placeholder holds no others.
+const Map<String, List<String>> plAgree = <String, List<String>>{
+  'byl': <String>['był', 'była', 'było'],
+  'stal': <String>['stał', 'stała', 'stało'],
+  'mial': <String>['miał', 'miała', 'miało'],
+  'widzial': <String>['widział', 'widziała', 'widziało'],
+  'mogl': <String>['mógł', 'mogła', 'mogło'],
+  'musial': <String>['musiał', 'musiała', 'musiało'],
+  'sam': <String>['sam', 'sama', 'samo'],
+  'jeden': <String>['jeden', 'jedna', 'jedno'],
+  'jedyny': <String>['jedyny', 'jedyna', 'jedyne'],
+  'jedynym': <String>['jedynym', 'jedyną', 'jedynym'],
+  'jednym': <String>['jednym', 'jedną', 'jednym'],
+  'ten': <String>['ten', 'ta', 'to'],
+  'tego': <String>['tego', 'tej', 'tego'],
+  'go': <String>['go', 'ją', 'je'],
+  'jego': <String>['jego', 'jej', 'jego'],
+  'niego': <String>['niego', 'niej', 'niego'],
+  'nim': <String>['nim', 'nią', 'nim'],
+  'on': <String>['on', 'ona', 'ono'],
+  'ktory': <String>['który', 'która', 'które'],
+  'kazdy': <String>['każdy', 'każda', 'każde'],
+  'kazdego': <String>['każdego', 'każdej', 'każdego'],
+  'nastepnego': <String>['następnego', 'następną', 'następne'],
+  'zielony': <String>['zielony', 'zielona', 'zielone'],
+  'czerwony': <String>['czerwony', 'czerwona', 'czerwone'],
+  'zajety': <String>['zajęty', 'zajęta', 'zajęte'],
+  'inny': <String>['inny', 'inna', 'inne'],
+  'innego': <String>['innego', 'innej', 'innego'],
+  'zadnego': <String>['żadnego', 'żadnej', 'żadnego'],
+  'ostatni': <String>['ostatni', 'ostatnia', 'ostatnie'],
+  'potrzebowalby': <String>[
+    'potrzebowałby',
+    'potrzebowałaby',
+    'potrzebowałoby',
+  ],
+  'stalby': <String>['stałby', 'stałaby', 'stałoby'],
+  'bylby': <String>['byłby', 'byłaby', 'byłoby'],
+};
+
+/// Those who speak, in the singular and the plural, in the six cases:
+/// `{one}`, `{one:gen}`, `{ones}`, `{ones:gen}`.
+const Map<Folk, (Noun, Noun)> plFolk = <Folk, (Noun, Noun)>{
+  Folk.people: (
+    Noun(G.f, 'osoba', 'osoby', 'osobie', 'osobę', 'osobą', 'osobie'),
+    Noun(G.pn, 'osoby', 'osób', 'osobom', 'osoby', 'osobami', 'osobach'),
+  ),
+  Folk.cats: (
+    Noun(G.m, 'kot', 'kota', 'kotu', 'kota', 'kotem', 'kocie'),
+    Noun(G.pn, 'koty', 'kotów', 'kotom', 'koty', 'kotami', 'kotach'),
+  ),
+  Folk.cast: (
+    Noun(G.f, 'postać', 'postaci', 'postaci', 'postać', 'postacią', 'postaci'),
+    Noun(
+      G.pn,
+      'postacie',
+      'postaci',
+      'postaciom',
+      'postacie',
+      'postaciami',
+      'postaciach',
+    ),
+  ),
+};
+
+Case? _caseOf(String? form) => switch (form) {
+  null || 'nom' => Case.nom,
+  'gen' => Case.gen,
+  'dat' => Case.dat,
+  'acc' => Case.acc,
+  'ins' => Case.ins,
+  'loc' => Case.loc,
+  _ => null,
+};
+
+mixin PlUi on WordingBase, PlNames {
+  @override
+  String get appTitle => 'Detektyw Sudoku';
+
+  /// The title of the case list in Christmas mode.
+  @override
+  String get christmasTitleBar => 'Świąteczne sprawy';
+
+  /// The name of the tab that holds the lessons.
+  @override
+  String get lessonsLabel => 'Samouczek';
+
+  /// A tier on its tab: the tiers are tiers of "sprawy".
+  @override
+  String tierLabel(Tier tier) => switch (tier) {
+    Tier.tutorial => 'Bardzo łatwe',
+    Tier.easy => 'Łatwe',
+    Tier.normal => 'Średnie',
+    Tier.hard => 'Trudne',
+    Tier.expert => 'Eksperckie',
+    Tier.huge => 'Bardzo trudne',
+  };
+
+  @override
+  String modeLabel(Mode mode) => switch (mode) {
+    Mode.detective => 'Tryb detektywa',
+    Mode.cat => 'Tryb kotów',
+    Mode.christmas => 'Tryb świąteczny',
+  };
+
+  /// [people] counts the silent piece too. With the detective that is
+  /// the victim, a person: "5 osób". With the cats and at Christmas it is
+  /// a mouse, a ball of wool or a star, so "5 kotów" would be one cat too
+  /// many: those lists count the tokens, "5 pionków" (2026-12-01).
+  @override
+  String packLine(String place, String size, int people, Mode mode) {
+    // The cats counted as cats, the Christmas cast as "postacie", as
+    // their statements count them; the silent piece is neither, so they
+    // are one fewer than [people] (2026-12-01, the owner's ruling for
+    // every language; until then "5 pionków", every piece on the grid).
+    final (Counted one, int n) = switch (mode) {
+      Mode.detective => (osoba, people),
+      Mode.cat => (kot, people - 1),
+      Mode.christmas => (postac, people - 1),
+    };
+    return '${name(NameKind.place, place)}  ·  $size  ·  $n ${one.after(n)}';
+  }
+
+  @override
+  String get solvedMark => 'Rozwiązana';
+
+  @override
+  String get menuLabel => 'Menu';
+  @override
+  String get headsLabel => 'Głowy';
+  @override
+  String get lettersLabel => 'Litery';
+  @override
+  String get languageLabel => 'Język';
+  @override
+  String get gridNumbersLabel => 'Numery planszy';
+  @override
+  String get soundLabel => 'Dźwięk';
+  @override
+  String get licensesLabel => 'Licencje';
+
+  @override
+  String get randomLabel => 'Wylosuj nową sprawę';
+  @override
+  String get randomMaking => 'Tworzę sprawę…';
+  @override
+  String get randomMakingLong => 'Tworzę sprawę… to może potrwać kilka minut';
+  @override
+  String get randomCancel => 'Anuluj';
+  @override
+  String get randomAnother => 'Wylosuj kolejną sprawę';
+
+  @override
+  String get noticeBlocked => 'Tu nikt nie może stanąć.';
+  @override
+  String get noticeMisfit =>
+      'Wszyscy są na planszy, ale coś jeszcze się nie zgadza.';
+  @override
+  String get noticeSolved => 'Ta sprawa jest rozwiązana.';
+  @override
+  String get noticeNoRandomCase =>
+      'Nie udało się stworzyć sprawy. Spróbuj jeszcze raz.';
+
+  @override
+  String noticeMisplaced(CaseDef c, int person, Mode mode) => 'To złe pole.';
+  @override
+  String noticeFitsButWrong(CaseDef c, int person, Mode mode) =>
+      'Wybierz inne pole, które spełnia te warunki.';
+
+  @override
+  String get hintButton => 'Podpowiedź';
+  @override
+  String get restartButton => 'Zacznij od nowa';
+  @override
+  String get restartAsk => 'Wyczyścić planszę?';
+  @override
+  String get restartClear => 'Wyczyść';
+  @override
+  String get restartCancel => 'Anuluj';
+  @override
+  String get closeButton => 'Zamknij';
+  @override
+  String get zoomResetButton => 'Pokaż całą planszę';
+  @override
+  String get moreButton => 'Jeszcze jedno zeznanie';
+  @override
+  String get fitsMark => 'Pasuje';
+  @override
+  String get doesNotFitMark => 'Nie pasuje';
+  @override
+  String get caseSolved => 'Sprawa rozwiązana';
+  @override
+  String get nextCase => 'Następna sprawa';
+  @override
+  String get nextLesson => 'Następna lekcja';
+  @override
+  String get backToList => 'Wróć do listy';
+
+  @override
+  String get walkSkip => 'Pomiń';
+  @override
+  String get walkNext => 'Dalej';
+  @override
+  String get walkDone => 'Gotowe';
+  @override
+  String get walkYourMove => 'Twój ruch';
+
+  @override
+  String get glossaryLabel => 'Słowniczek';
+  @override
+  String get objectsHeading => 'Obiekty';
+
+  /// The glossary's cards of objects. Since 2026-12-01 a card is told
+  /// which object it is of, so it names it and agrees with it: "Ktoś może
+  /// być na kanapie.", "Sanki zajmują 2 pola." An object the tables do
+  /// not know is "ten obiekt".
+  static const Thing _someObject = Thing(
+    G.m,
+    'ten obiekt',
+    'tego obiektu',
+    'ten obiekt',
+    'na',
+    'tym obiekcie',
+  );
+
+  bool _many(Thing o) => o.g == G.pv || o.g == G.pn;
+
+  /// "na kanapie", "w saniach"; "na tym obiekcie" for one with no such
+  /// form.
+  String _onIt(Thing o) =>
+      o.loc == null ? 'na tym obiekcie' : '${o.prep} ${o.loc}';
+
+  @override
+  String objectSits(String object) =>
+      'Ktoś może być ${_onIt(plObjects[object] ?? _someObject)}.';
+  @override
+  String objectBlocks(String object) {
+    final o = plObjects[object] ?? _someObject;
+    return '${capital(o.nom)} ${_many(o) ? 'wypełniają' : 'wypełnia'} swoje '
+        'pole: nikt nie może tam być.';
+  }
+
+  @override
+  String objectCovers(
+    String object,
+    int squares, {
+    int? most,
+    bool sit = true,
+  }) {
+    final o = plObjects[object] ?? _someObject;
+    final last = most == null || most == squares ? squares : most;
+    final many = last == squares ? '$squares' : '$squares lub $last';
+    // The meaning of the owner's English of 2026-12-01: on one of the
+    // squares is "on" the object, not "beside" the square next to it.
+    return '${capital(o.nom)} ${_many(o) ? 'zajmują' : 'zajmuje'} $many '
+        '${pola(last)}.'
+        '${sit ? ' Kto stoi na jednym z tych pól, jest „${_onIt(o)}”, a nie '
+                  '„obok” sąsiedniego pola.' : ''}';
+  }
+
+  /// Same as in English on purpose: Polish words that English has too.
+  /// "Menu" on the screen; the areas "Bank", "Park", "Bar", "Pub",
+  /// "Bistro" and "Ghat", the places "Hotel", "Park" and "Arena", and the
+  /// object "kiosk" are the Polish words.
+  @override
+  Set<String> get sameAsEnglish => const <String>{
+    'Menu',
+    'Bank',
+    'Park',
+    'Bar',
+    'Pub',
+    'Bistro',
+    'Ghat',
+    'Hotel',
+    'Arena',
+    'kiosk',
+  };
+
+  /// The Polish alphabet: a letter with a mark is a letter of its own,
+  /// right after the plain one ("ł" after "l", "ż" after "ź").
+  @override
+  Map<String, String> get sortLetters => const <String, String>{
+    'ą': 'a~',
+    'ć': 'c~',
+    'ę': 'e~',
+    'ł': 'l~',
+    'ń': 'n~',
+    'ó': 'o~',
+    'ś': 's~',
+    'ź': 'z~',
+    'ż': 'z~~',
+  };
+
+  // ---- lessons ------------------------------------------------------
+
+  @override
+  String lessonString(String english, [String? lessonId]) =>
+      lessonEntry(plLessons, english, lessonId) ?? english;
+
+  @override
+  Iterable<String> get lessonSources => plLessons.keys;
+
+  /// A word of [plAgree] for gender [g], or null when [form] is none.
+  /// A label with a capital gives the word a capital: `{B:Sam}`.
+  String? _agreed(String? form, G g) {
+    if (form == null || form.isEmpty) return null;
+    final lower = form[0].toLowerCase() + form.substring(1);
+    final row = plAgree[lower];
+    if (row == null) return null;
+    final word = row[g == G.f ? 1 : (g == G.n ? 2 : 0)];
+    return lower == form ? word : capital(word);
+  }
+
+  /// The men among those who speak, as the statements of the story call
+  /// them: `{one:man}` "mężczyzna", "samiec", "pan"; `{one:mangen}` after
+  /// "żadnego innego"; `{ones:men}` and `{Ones:men}` the plural; and the
+  /// women, `{ones:women}`: "kobiety", "samice", "panie".
+  String? _man(String? form, Folk folk) {
+    final man = genderOne(folk, Gender.male);
+    return switch (form) {
+      'man' => man.one,
+      'mangen' => man.oneGen,
+      'men' => man.few,
+      'women' => genderOne(folk, Gender.female).few,
+      _ => null,
+    };
+  }
+
+  /// What a placeholder stands for. A form is a case (`gen`, `dat`,
+  /// `acc`, `ins`, `loc`; none is the nominative) or a word of [plAgree].
+  ///
+  /// - `{A}`, `{A:gen}`: a name, declined; `{A:byl}`: "był" or "była".
+  /// - `{V}`, `{V:acc}`: "ofiara", "myszka", "gwiazdka" in a case;
+  ///   `{TheV}` the same with a capital; `{V:byl}` agrees with that noun.
+  /// - `{one}`, `{ones}`, `{Ones}`: "osoba", "kot", "postać" and their
+  ///   plurals in a case; `{one:jeden}` agrees with the noun.
+  /// - `{culprit}`: "morderca", "kot, który znalazł myszkę", "ten, kto
+  ///   znalazł gwiazdkę" (and `gen`, `ins`); `{culprit:is}` is said of
+  ///   the one the lesson's case finds, in that one's gender:
+  ///   "morderczyni", "kotka, która znalazła myszkę".
+  @override
+  String? lessonWord(String key, String? form, CaseDef c, Mode mode) {
+    final find = findOf(c, mode);
+    final folk = folkOf(c, mode);
+    // "ofiara" in the detective's story; the thing or the animal by its
+    // name in the others.
+    final silent = folk == Folk.people ? plFinds['victim']! : findNoun(find);
+    final kase = _caseOf(form);
+    switch (key) {
+      case 'sq':
+        return lessonSquareWord(c, form);
+      case 'V':
+        return kase != null ? silent.of(kase) : _agreed(form, silent.g);
+      case 'TheV':
+        final said = kase != null ? silent.of(kase) : _agreed(form, silent.g);
+        return said == null ? null : capital(said);
+      case 'culprit':
+        return _culprit(form, c, mode, folk, find);
+      case 'one':
+        final one = plFolk[folk]!.$1;
+        return kase != null
+            ? one.of(kase)
+            : (_man(form, folk) ?? _agreed(form, one.g));
+      case 'ones':
+        return kase == null ? _man(form, folk) : plFolk[folk]!.$2.of(kase);
+      case 'Ones':
+        final said = kase == null
+            ? _man(form, folk)
+            : plFolk[folk]!.$2.of(kase);
+        return said == null ? null : capital(said);
+      // Whom a statement counts by "on" and "ona" (lesson 9; owner,
+      // 2026-12-01): the words of `{one:man}` and `{ones:men}`.
+      case 'man':
+        return _man('man', folk);
+      case 'men':
+        return _man('men', folk);
+      case 'Men':
+        return capital(_man('men', folk)!);
+      case 'women':
+        return _man('women', folk);
+    }
+    final person = lessonPersonOf(c, key);
+    if (person == null) return null;
+    if (kase != null) return personIn(person, kase);
+    return _agreed(form, genderOf(person));
+  }
+
+  String? _culprit(String? form, CaseDef c, Mode mode, Folk folk, Find find) {
+    final what = findNoun(find).acc;
+    if (form == 'is') {
+      // The one this case finds: a man or a woman, a tom or a she-cat.
+      final pos = c.solution;
+      final who = pos == null ? -1 : c.murdererIn(pos);
+      final she = who >= 0 && c.people[who].gender == Gender.female;
+      return switch (folk) {
+        Folk.people => she ? 'morderczyni' : 'morderca',
+        Folk.cats =>
+          she ? 'kotka, która znalazła $what' : 'kot, który znalazł $what',
+        Folk.cast =>
+          she ? 'ta, która znalazła $what' : 'ten, kto znalazł $what',
+      };
+    }
+    final kase = _caseOf(form);
+    if (kase == null) return null;
+    switch (folk) {
+      case Folk.people:
+        return const Noun(
+          G.m,
+          'morderca',
+          'mordercy',
+          'mordercy',
+          'mordercę',
+          'mordercą',
+          'mordercy',
+        ).of(kase);
+      case Folk.cats:
+        return '${plFolk[Folk.cats]!.$1.of(kase)}, który znalazł $what';
+      case Folk.cast:
+        final ten = const Noun(
+          G.m,
+          'ten',
+          'tego',
+          'temu',
+          'tego',
+          'tym',
+          'tym',
+        ).of(kase);
+        return '$ten, kto znalazł $what';
+    }
+  }
+}

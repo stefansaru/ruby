@@ -3,6 +3,584 @@
 What is no longer true, and decisions that were reversed, newest first. The other
 docs describe the present; this one keeps the reasons from being lost.
 
+## 2026-12-01
+
+Newest first, by the round of the day. Quoted words are the owner's.
+
+### Evening of 2026-12-01: the hint round (problems 24 to 29; the hint agent)
+
+- The hint's crossing step no longer says "in one line" (1374 crossing steps in the
+  packs were told so, though the squares only crossed); a statement's steps for several
+  people are one step; the hint bar gains Previous and the owner's layout; a "must hold
+  someone" step is told after the steps that took everyone else out of the line ("The
+  Wrong Parasol" looked like a guess).
+
+### Evening of 2026-12-01: the view round (problems 24 to 32)
+
+- **The silent piece was its drawing in the letters view too** (a wallet, a kitten, a
+  star), and `?` when it had none. Ruling (problem 32): "Viola the lost kitten should be
+  depicted as "V" not as picture icon". Now a letter like everyone else in the letters
+  view: its id (`V`; `?` for what is lost at Christmas). The printed books keep the
+  drawing.
+- **The button for one more statement was a "+"**; ruling: "please use the lightbulb
+  instead of plus sign for the panels in the bottom half of the screen".
+- **The object card said "Someone on one of them is on it, not beside it."** Replaced by
+  the owner's words for the bed, with each object's name.
+
+- **A placed piece had a badge for right too**: a white tick on green at its lower
+  right (APP-GAM-015, morning). Ruling: "We should not show the green ticks on the
+  characters placed". The tick went; the cross on a wrong piece stayed (the agent's
+  decision, APP-ACC-001; TODO 167).
+- **A head stood in a disc**: a cream disc inside a ring, thin and dark while waiting,
+  thick green or red once placed, gold for the silent piece; a thing to find on a faint
+  tint of the person's colour. Ruling (problem 31): the whole face, no disc, no circle,
+  no white ground; right and wrong as "Outline hugging the face". Now APP-UX-014: the
+  ring of each meaning became an edge of the drawing's shape.
+- **A letter's disc on a card was of the person's colour**, and the letter was placed by
+  its text box, which in Geist Pixel puts capitals high; the disc stood 0.06 of a square
+  below the middle of its square (problem 30). Now: black on the cards, the ink centred,
+  the disc in the middle.
+- **The game's crosses were red** (`0xCCB3261E` with a pale edge). Ruling: "The x on the
+  map should be black, in the same colour as the border in case we change border
+  colours". Now `boardInk`, the one colour of walls, tabs and crosses.
+- **The numbers round the grid were placed by their text box**, at 0.46 of the margin
+  from the outer edge above and 0.5 below; Tiny5 draws its digits high in the box and
+  the wall reaches half its width into the margin, so the numbers under the grid nearly
+  touched its border (problem 24). Now their ink is the same distance from the border
+  on all four sides (APP-UX-010).
+- **The solved card had "Next case" (or "Generate another") and "Back to the list"**
+  side by side. Ruling (problem 31): one button across the card; the back arrow of the
+  bar leaves.
+- **Sound played on the ringtone stream on Android** (`respectSilence: true`, meant for
+  the iPhone's silent switch), so a phone on vibrate muted every effect; and in the
+  low-latency mode, a pool of four players given a new file on each play, which drops a
+  first play while the file loads; errors were swallowed. Now the media stream on
+  Android, ambient on iOS, one player per effect, failures logged in debug (APP-UX-011).
+
+### Late on 2026-12-01: ticks among the placed, two drawings of a kind
+
+- **GEN-036 said a statement waits for everyone it depends on** ("A statement is open
+  while its speaker is not placed and while it depends on someone not yet placed ...
+  statements that count people wait until everyone is placed"), and the explorer's P6
+  said "A tick or a cross on a part-filled board is final: no way of placing the others
+  changes it". So "She was the only person who was beside a chair." stayed an empty ring
+  with Cora placed (input/problem22.jpeg). Ruling: "Tick this kind of checks considering
+  only the characters placed on the grid. A tick can turn into a cross later". A tick of
+  a statement about everybody else is no longer final; crosses still are. The victim's
+  line followed: it was open until the board was full unless two shared the area; now it
+  is ticked with one companion.
+- **The variant of a long object was a hash** of the case's id and its first square
+  (`variantPick`, morning of 2026-12-01), so two beds side by side had the same drawing
+  about half the time, and one-square objects had one drawing. Ruling: "when having
+  multiple objects of the same kind in the same room, it is preferred to use both
+  variants" and "two objects of the same kind side by side ... drawn in different
+  variants so they read as two things". `variantsOf` replaces it (APP-UX-013).
+- **`tool/plant_bugs.py` planted "a tick before everyone it depends on is placed"** and
+  "counting statements ticked early": the first is now the rule for most forms. Replaced
+  by two bugs of the new rule.
+
+### Late on 2026-12-01: the owner's rulings by multiple choice
+
+- **APP-L10N-002 said a language is offered only after a fluent reader has reviewed
+  it** ("Another language is offered only when every template, name and UI string in
+  it is complete and reviewed by a fluent reader"; criterion "A language is offered
+  only after a fluent reader has reviewed it"). The build of that evening offered six
+  unreviewed drafts. Ruling "Keep them on the menu": they stay as drafts while the
+  owner tests; the review is required before a release, not before the menu.
+- **The Christmas cast's names in other languages were an open choice** (TODO 143:
+  English names, translated shown names, or letters per language). Ruling "Keep English
+  names (for now)": as built; to be asked again after the native review.
+- **APP-UX-007 asked for a tick that is the player's own mark and is saved** ("lets the
+  player tick a clue as used"; criterion "Ticking a clue is the player's own mark and is
+  saved"). GEN-036 (2026-11-25) made the mark follow the placements, and the file was
+  Partial with the contradiction named. Ruling "Automatic ticks": APP-UX-007 is retired;
+  the marks stay the game's (GEN-036).
+- **Start again cleared the board at once, without asking** (2026-11-25 to 2026-12-01),
+  though APP-GAM-005 asked for a confirmation. Ruling "Ask first": "Clear the board?"
+  with "Clear" and "Cancel".
+- **APP-GAM-002 asked for a submit step** ("When everyone is placed the player can
+  submit"; criterion "Submit is enabled only when everyone is placed"). The draft never
+  had one: the check ran on the last placement. Ruling "No submit": the automatic check
+  is the requirement; the submit step is retired.
+- **APP-GAM-009 asked for cases to open in order** ("A case opens when the one before
+  it in its pack is solved; the first case of every pack in the easy tier is open from
+  the start"; "Order gives a learning curve"; criterion "The unlock rule is shown to
+  the player"). Every case had been open since 2026-11-25. Ruling "All open": any order;
+  the purchase alone decides what is free.
+- **Polish kept "pan/pani" and "postać" at Christmas against the ruling of friend, boy
+  and girl** (TODO 145, open for the native reader). Ruling "Accept": they stay.
+- **A case made on request ended with "Back to the list" only** (a pack of one has no
+  next case). The owner asked for "Generate another" beside it.
+
+### Night of 2026-12-01: the diving board (problem 33)
+
+- Until then a diving board could lie anywhere in the pool and was always drawn
+  plate-first (left or top); 10 of 17 boards in the packs had no end on the edge or both,
+  5 were drawn the wrong way round. GEN-050 now keeps the plate on the pool's edge.
+
+### Late on 2026-12-01: problems 20 to 23
+
+- Until then the counter (drawn as a kitchen counter) stood in the Bank, Shop, Gift Shop,
+  Mail Room, Post Office and Market, and the shelf (drawn as a pantry shelf) in 16
+  non-food rooms including the Library and the Halls. The Bank had to show a counter
+  (GEN-048), and 66 rooms had a must set (now 65).
+- The packs could say "beside a hay bale" of someone on a hay bale, true only through a
+  second bale standing next to it (input/problem20); 43 such statements shipped in 40
+  cases. GEN-049 forbids them.
+- A statement about other people stayed open until everyone it depends on was placed
+  (GEN-036 as of 2026-11-25); it is now judged on the people placed (owner, 2026-12-01).
+
+### Late on 2026-12-01: the store listing rewritten
+
+- The store listing's full description (draft 1, 2026-11-24) promised "Columns have
+  letters and rows have numbers, so 'column C' is column C", "Tap any clue to see exactly
+  which squares it allows", notes for each suspect, and undo that keeps notes. None of
+  that matched the game: columns are numbered, and the clue preview, notes and undo are
+  not built. At the owner's request it was rewritten as draft 2 to describe the game as
+  built (docs/marketing/StoreListing_Draft.md); the screenshot plan follows it.
+
+### The night of 2026-12-01 (the shared wording layer after the translations; the screens in pixel art)
+
+- **(Night.) Everything round the board was stock Material** (APP-UX-012): a pink-tinted
+  bar from the seed colour, Material tabs and cards with rounded corners, filled
+  buttons, Material icons, a plain pale background, a solved card that was a tinted
+  card with a title. Since the sixth round the screens are drawn with the game's own
+  pixel art on paper; the Material drawing remains only as the fallback when a file is
+  missing. The "+" and the close buttons of the hint and the notices were 40 px
+  (compact density); they are 48. The notices took at most 30% of the height; a
+  solved case's take 42%, as the framed card with its stamp did not fit in a long
+  language.
+
+- **(Night.) Every story counted "people", "men" and "women".** The owner ruled that the
+  cats are cats, males and females and the Christmas cast friends, boys and girls, in
+  every language: "a penguin is no woman". The English copy changed with it (approved).
+  French had said "homme/femme/personne" at Christmas and Polish "kocur/kotka" for the
+  cats and "Żaden kot" in the rule against touching; Polish counted every piece of a case
+  in the list ("5 pionków").
+- **(Night.) A room had one name in every place.** "Cabin" was one word for a forest hut
+  and a ship's cabin, "Hall" for the hall of a home and of a museum; the translators
+  wrote compromises ("Cabane", "Caseta", "Alojamento", "Dormitor", "Kwatera"). Since that
+  night a language may name a room per place.
+- **(Night.) Translators shortened words to fit the buttons** ("Fim", "Al final"). The
+  buttons wrap now and the words are whole.
+- **(Night.) `letterSpot` was kept for the books**; it was used by nothing (the books are
+  drawn in Python) and is gone. **`drawnLostThings` was 9** while the toy drum was
+  already drawn; it is 10.
+
+- **(Docs audit.)** Architecture.md said that only English (UK) and English (US) were
+  built and that `wording.dart` held `describeHint` and the "How to play" words; by that
+  night all eight languages were written and offered, `describeHint` was removed, and
+  every sentence lived in `lib/engine/lang/`. Levels.md and Techniques.md named squares
+  with lettered columns (B2, D4, C4) in worked examples and proposed hints; they were
+  renamed to "column 2, row 2" (APP-GAM-014). Techniques.md placed `Tier` in
+  `lib/gen/gen_config.dart` (it moved to `lib/engine/tier.dart` on 2026-11-25) and left
+  out the Very hard tier. CLAUDE.md's "State" said the screens' art was not switched in
+  (TODO 139, closed that night) and that the books had not been made again since
+  2026-11-27 (they were made again on 2026-12-01); TODO items 44, 45, 115 said the six
+  languages were not built.
+
+- **(Night.) The Christmas cast wore drawn-in hats.** From the afternoon until late
+  that night the Christmas heads were cut from the whole figures, and five had a hat
+  drawn in (Santa's cap, the caps of Tinsel and Juniper, Frosty's top hat, Noel's tall
+  hat). The game cannot take a drawn hat off, so those five wore a hat in every case
+  (`CastMember.wears`; "Santa (hat)" even in an Easy case), and a statement about hats
+  counted them. The reindeer had no head and were lettered discs. The bare cast
+  (`heads_christmas_2`, TODO 121) was cut late that night: `wears` was emptied and the
+  Christmas pack made again.
+- **(Night.) Drawings that came last.** Until that night the toy drum showed as a dark
+  disc with "?" and `drawnLostThings` was 9; every victim had one head of its folder
+  (`people_heads/victim.png`, `cats_heads/victim.png`) until `heads_victims` and
+  `heads_mice`; the she-cats wore a pink bow until `heads_cats_3/4`; the overlays were
+  two hats, three glasses and one scarf; the 27 long and cornered objects of the
+  evening were plain boxes on their glossary cards.
+- **(Evening, for a few hours.) Christmas counted the cast as men and women** ("She had
+  exactly 2 other women in her area"), and the translators' guide kept "person", "man"
+  and "woman" for the cats, until the owner's ruling: person/man/woman,
+  cat/male/female, friend/boy/girl, in every language.
+- **(Night.) Mode entries inside a case.** Choosing Christmas inside an everyday case told
+  it as the detective story, and another mode inside a Christmas case changed only the
+  list; a lesson's menu had no mode entries. The entries that cannot apply are greyed
+  now (owner, 2026-12-01).
+- **(Night.) The zoom's "Show the whole grid" button** was a small round button in the
+  top left corner of the enlarged grid; once the margin became narrow (APP-UX-010) it
+  lay over the first square. It is in the case's bar.
+- **(Docs audit.) Art.md, Sound.md and Settings.md described the morning.** Art.md's
+  "State" said twelve images were asked for and not drawn, with prompts in
+  `output/prompts/new_2026-12-01.txt`, and the `places_*` sheets owed; its sections
+  12.8 and 12.9 listed 23 and 12 images "still awaited"; 12.10 said the `ui/` folder was
+  not listed in `pubspec.yaml` nor used. All was drawn, cut and in the game by the night
+  (`objects_long_24` superseded). Art.md section 5 described the letter on the pawn
+  (`letterSpot`, `letterSpotRadius` 0.19 in `lib/widgets/art.dart`, a spot of the
+  person's colour below the chin), used last by the books and removed that day. Its
+  floor table named "Room 1" and "Room 2" (the hotel's Suite and Attic) and put the
+  Dunes on meadow (sand in `lib/data/floors.dart`). Sound.md said no code played a
+  sound; the plumbing was built that day, with WAV (an iPhone plays no Ogg). Settings.md
+  said the nine room-audit objects, the fence and hedge corners and 28 objects of
+  several squares had no drawing, and that the waiting places needed three images.
+- **(Docs audit.)** Books.md said the game's sentences were English code in
+  `lib/engine/wording.dart` and that only English UK and US existed; an earlier run of the
+  books had the cat book say "the only person" of a cat (the final run counts cats).
+
+### The fifth round of 2026-12-01 (the magnifying glass, sound)
+
+- **The game was silent** and had no setting for sound. It has twenty-seven named
+  effects, a "Sound" switch and a player; the files are the owner's to make
+  (APP-UX-011).
+- **The button that shows the whole grid lay inside the grids' room**, top left, where
+  the wide margin of the lettered grid kept a corner free. With the narrow margin it
+  covered the first square; it is in the bar of the case while the grid is enlarged.
+- **"Step n of m", Next and Close stood in a row** in the bar of a hint; they are a
+  Wrap now, with "Last step" for a long hint, so that nothing runs out of the card.
+- **A solved board stood still.** The last piece pulses slowly for about a minute
+  (APP-GAM-016).
+
+### The night of 2026-12-01: rooms that show their thing
+
+Written by the app agent from the generator agent's note
+(`output/progress/round3_gen_2026-12-01.md`).
+
+- **A room only listed what may stand in it** (GEN-029), so a Playground could come out
+  as two benches, a Bedroom without a bed, and the Pines with a berry bush and no pine.
+  The owner: "If it's called 'Pines' then it should be a pine tree." Since that night a
+  room named after a thing shows at least one of it (GEN-048), and the packs were made
+  again.
+- **One object name had one shape** (GEN-046 as first written): a fence was three squares
+  in a line. A fence may now turn a corner and a hedge covers two squares or three.
+- **The hotel had "Room 1" and "Room 2"**: they are "Suite" and "Attic".
+- **The Christmas cast had hats and scarves drawn into their heads**
+  (`CastMember.wears`, "an interim"): the cast is cut bare and every look is laid on.
+- **The object card said "Someone on one of them is on it, not beside it." of every long
+  object**, a fence included, which nobody can be on; and gave one number of squares.
+- **A series of drawings of a look ended at the first missing number**: `hat_04` was
+  never used while `hat_03` was not drawn.
+- **The packs of the evening** are gone with their ids' contents: ticks saved on a phone
+  point at other cases.
+
+### Earlier that night (the owner's fourth round: fonts, numbers, right and wrong, hints on the grid)
+
+After the owner played the afternoon's build and sent `input/problem12` to `problem19`.
+Quoted words are the owner's. The requirements are APP-UX-009, APP-UX-010, APP-GAM-014,
+APP-GAM-015 and APP-GAM-006.
+
+- **The hint was a page of its own** (2026-11-29; `lib/screens/hint_screen.dart`,
+  `hintStory`, `HintStory`, `HintPanel`): "Look at Cora", then one card per step, each a
+  sentence over a small plain map with green squares, red crosses, rings, ghosts and
+  arrows, and the last step covered until "Show the square", which then said "Cora was on
+  B3". It is gone. The hint is told on the game's own grid, as marks that are taken away
+  one reason at a time: "the hint should progressively show on the map [...] the
+  remaining places where that character can be, by gradually removing from the available
+  options, using respective justifications"; "we should simply show the grid around the
+  boat, with letters 'C'". Nothing shows the square by a button: the last mark turns
+  green and the player taps it ([features/Hints.md](features/Hints.md)).
+- **A hint about a wrong placement said only "Cora was not on B3."** It says why (a
+  statement of theirs, a row or column that is taken, or the steps that rule the square
+  out) and then "Take Cora off this square and place her elsewhere": "we should tell in
+  the hint why the character is wrongly placed".
+- **Columns were lettered** (A from the left) and a square was written "B3"; a statement
+  said "in column B". Columns are numbered like rows, a square is "column 2, row 3"
+  (`Wording.square`) and a statement says "in column 2": "let's use numbers instead of
+  letters for columns". `colLabel` and `CaseDef.cellLabel` still give "B" and "B3", as a
+  notation of the tools, of error messages and of the keys of lesson steps that no player
+  reads. APP-UX-001 is superseded in that part by APP-UX-010.
+- **The grid had a margin of 0.6 of a square on the left and on the top**, with a large
+  bold letter over each column and a number beside each row. It has a margin of about a
+  fifth of a square (0.22, never under 10 logical pixels) on all four sides with small
+  numbers in Tiny5, and none at all when "Grid numbers" is off in the menu: "small
+  numbers all around the grid, closer to the grid so they don't use up too much space".
+  The grid widget was an `AspectRatio`; it sizes itself from `GridGeometry` now.
+- **The menu had a "Font" entry** (the afternoon of 2026-12-01): "Device default",
+  "Jersey 15" or "VT323", saved as `Progress.font`, with `themeFor(family)` and
+  `deviceFont`. It lasted some hours: "please let's remove the font configuration. The
+  font should be fixed." Text is VT323, bold is Jersey 15 at normal weight, letters on the
+  grid are Geist Pixel, area names and grid numbers Tiny5. A font saved by that build is
+  not read. The letters painted on the grid were named "Roboto"; only the maps of the
+  printed books still are (`paperFace`).
+- **Bold was a weight** (`FontWeight.bold` in `ClueText`, in the painters and on the
+  "Incorrectly placed." line). Neither pixel face has a bold weight; bold is the other
+  face, made in one place (`boldOf`, `lib/theme/faces.dart`). The example statement under
+  a glossary picture was italic; it is upright, because a slant laid on a pixel face by
+  the engine is hard to read (the agent's choice).
+- **On the grid a head had a thin dark ring, a shared head a ring of the person's colour,
+  the silent piece a gold ring, and a lettered disc the person's colour.** Once placed, a
+  piece is green or red, disc or ring, with a white outline and a tick or cross badge:
+  "if a character is correctly placed, it should be shown using green background. If
+  however it's incorrectly placed it should be shown using red background". The dark ring,
+  the person's colour and the gold ring are seen only while a piece waits, that is on the
+  card of somebody not placed (and in the books). The card of somebody placed shows the
+  same green or red (the agent's choice; APP-GAM-015).
+- **Two people in one row or column each got a red ring on the grid.** No ring marks a
+  clash any more: one of the two is wrong and is red already, and a green piece inside a
+  red ring said two things at once (the agent's decision). `CaseSession.conflicts` remains
+  in the engine.
+- **After any placement the next waiting person was selected and the list scrolled to
+  their card.** After a wrong placement the selection stays on that person and nothing
+  scrolls: "we shouldn't scroll automatically to the next available square". After a
+  right one, as before.
+- **Everybody placed crossed out their row and column.** Only people on their own square
+  do: a wrong piece crossed out squares that are in fact free (the agent's decision; it
+  gives nothing away that the red piece has not).
+- **Members of `Wording` removed:** `hint`, `hintStart`, `wrong`, `hintTitle`,
+  `hintLegend`, `hintShowSquare`, `hintStepLabel` (the hint page), `fontLabel`,
+  `fontDeviceLabel` (the font choice); with them `describeHint`, `describeHintStart`,
+  `describeWrong` of `wording.dart` and `WordingBase.squareLabel`. New ones are listed in
+  [process/AddingALanguage.md](process/AddingALanguage.md).
+- **`GridPicture` could draw ghosts, a lit line, arrows and rings** for the hint page.
+  It draws the glossary's pictures only and lost those.
+- **Lesson texts named squares as "D3" and columns by letter**, lesson 2's lamp opened the
+  hint page ("Tap the square the hint named."), and lesson 4 showed "a red ring". The
+  texts name a square through `{sq:D3}` or, more often, speak of "the lit square"; lesson
+  2 walks the hint on the grid; lesson 4 says the piece turns red.
+- **`Art` took the drawings of a look as `hat_01`, `hat_02`... up to the first number
+  missing.** A sheet came back with gaps (hats 01, 02, 04); the series is the files that
+  exist.
+
+### The late evening of 2026-12-01 (the owner's third round of rulings)
+
+The owner looked at the art that came back that day and ruled the modes alike. What the
+afternoon's entries below say about Christmas held for some hours.
+
+- **An everyday case had hats and glasses, a Christmas case glasses and scarves**
+  (`looksOf`). The three looks are the same in every mode: "Hat, glasses and scarf in
+  every mode" (`allLooks`).
+- **No Christmas statement counted men or women** (since 2026-11-26: "odd for a penguin
+  or a snowman"). They do now, by each character's "he" or "she": "Own pack, same
+  mechanics". What is lost is a thing and is counted by no such statement (GEN-042).
+- **The Christmas cast was eight and the pack had five levels, 500 cases, and no Very
+  hard** (a grid of side n needs n - 1 of the cast). Four reindeer joined, Dasher, Comet,
+  Blitzen and Vixen: twelve, six levels, 600 cases.
+- **A reindeer could be lost**; it was the first of the ten things. A toy drum took its
+  place ("Replace it"), at the end of the list. `lost_reindeer.png` stays on disk,
+  unused. There were fifty title adjectives; there are sixty.
+- **Mrs Claus always had glasses, Frosty and Pebble always a scarf** (`CastMember.wears`,
+  the afternoon's rule), because the whole figures show them so. The heads cut that
+  evening show neither; they show the hats of Santa, Tinsel, Juniper, Frosty and Noel,
+  and those five now always have a hat, until the bare cast is drawn.
+- **The lessons and the books lost only the first four things** (`firstLostThings`),
+  the ones with drawings. Nine are drawn now (`drawnLostThings`); only the toy drum is
+  kept out.
+- **A head was cut out of the upper part of the whole figure of a person's look**, so two
+  people of a case could share one, and its ring had the person's colour to tell them
+  apart; the victim's head was cut from the lying figure and turned upright; each of the
+  eight Christmas heads had its own place for the looks (`_faceOf`). Every person, cat
+  and character has a head file of their own on one chart (`docs/Art.md` section 12),
+  used whole, with a thin dark ring. The cut-out is only what the game falls back to
+  without a head file, and at Christmas it falls back to the letter.
+- **The victim was told by a black ring and its lilac head.** The owner: "the victim
+  should not be the purple dude, just use a regular person". The silent piece has a gold
+  ring in every mode and both views (the agent's choice, TODO 122).
+- **A look was one drawing per kind and group** (`overlays/people_hat`,
+  `cats_glasses`, `christmas_scarf`), and a cat's hat had a wider crown. A look is one
+  of a numbered series shared by all (`hat_01`, `hat_02`, ...), chosen by the person's
+  letter. The files under the older names are still in `assets/art/overlays/` and the
+  game no longer reads them.
+- **A long object was one drawing, lying left to right, turned by the game** for an
+  object that stands, and a corner piece was turned to its place. The game now looks for
+  a drawing of its own for each way an object lies, in one of two variants (`Art.long`),
+  and turns the first drawing only where that is missing, which today is every standing
+  object and three of the four ways of a corner piece.
+- **The tile floor was drawn three times smaller** (`denseFloors`), a stopgap for tiles
+  as large as a square of the game. It came back with small tiles; the set is empty.
+- **An area was furnished with any two kinds of its list.** With three or more long
+  objects in every area that made half of all objects long: one long kind and one
+  one-square kind now, more in large areas (GEN-046).
+- **Nine long and cornered objects, each in a few areas.** Forty-five, at least three
+  in every area; twenty-seven of them have no drawing yet.
+- **A kind of object had a one-letter code.** Four places have more than twenty-six
+  kinds and use digits too.
+- **The menu ended with "Glossary".** It has "Font" (the device's own, Jersey 15, VT323)
+  and "Licences" since that evening, and the names of the areas on the grid are set in
+  Tiny5. TODO 79 ("No special font for now", owner, 2026-11-25) is thereby overtaken.
+- **`themeFor` enlarged the text of a pixel font by scaling the sizes of a bare
+  `ThemeData`**, which has none: a debug build failed an assertion and a release build
+  enlarged nothing. Found by the first test of the font choice, the same evening, and
+  mended: the sizes come from the theme's typography.
+
+What `docs/Art.md` section 12 said on the morning of 2026-12-01 and no longer holds
+(moved here from its section 12.7, as its author asked):
+
+- The victim had one head for all four name pairs: upright, pale lilac, bald, eyes
+  closed. Replaced the same evening by eight ordinary people (12.1).
+- Every she-cat wore a pink bow under her chin and no tom-cat wore anything; that was
+  how a she-cat was told. Replaced by faces, because the scarf lies where the bow was
+  (12.1). The mouse was one head, on `heads_cats_2`.
+- The Christmas heads kept their own hats, and so there was no hat for Christmas: its
+  looks were glasses and scarf, and the scarf was Christmas only. Replaced by all three
+  looks in every telling and a bare cast of twelve (12.1, 12.2).
+- The pieces were six, one per kind and group: `people_hat`, `cats_hat` (a wider crown,
+  to hide two ears), `people_glasses`, `cats_glasses`, `christmas_glasses`,
+  `christmas_scarf`. Now numbered series shared by all (12.2).
+- The chart: eye line y 0.55, eyes 0.13 from the centre, face a circle 0.60 across
+  round (0.50, 0.58), glasses 0.46 wide with lenses of 0.20, hat brim on y 0.30 and 0.70
+  wide with its top at 0.08, scarf from y 0.82 to 0.96 and 0.60 wide.
+- Heads and pieces were to be DRAWN at the chart's places and the cutter kept each where
+  it was in its cell (`cell_tile`: the whole cell became the tile; white inside a lens
+  was cleared). What was off was to go into a table of offsets per head in
+  `lib/widgets/art.dart`. Replaced by moving everything onto the chart at cut time; no
+  such table is needed (12.2).
+- An object of several squares was one drawing, lying left to right, turned by the game
+  for the other direction (12.6).
+
+### The evening of 2026-12-01 (the wording layer)
+
+- **"Nothing of either plan is built"** (the entry above) was true until the evening:
+  the Language entry and the wording layer are built, in English (UK) and (US).
+- **German is no longer planned.** Reason: the owner's list of 2026-12-01, which names
+  eight languages and not German. The German column of the brief of 2026-11-27 is not
+  used; the books asked for in German (TODO 102) wait for the owner's word.
+- **The links of a statement were found by regular expressions** (`linkClue`,
+  `linkObjects`, and a `bold:` and a `plain:` pattern on each glossary term, until
+  2026-12-01). They searched the English sentence for the term's words, which no other
+  language could use. The wording now marks its own words (`[[term|words]]`,
+  `lib/engine/lang/marks.dart`). For English the links are the same ones, word for
+  word (compared on every statement of every shipped case).
+- **`lib/engine/wording.dart` held the English sentences** (until 2026-12-01). They are
+  in `lib/engine/lang/en/`; `wording.dart` forwards to the wording in use. `Mode`,
+  `Find` and `findOf` moved to `lib/engine/story.dart`.
+- **The glossary's titles and explanations were fields of `Term`**; they are the
+  wording's (`termTitle`, `termText`).
+- **A screen wrote some of its own words** ("Case solved", "Next case", "Skip",
+  "Hint", "Start again", the traits in a card's title, "5 people"). All are members of
+  `Wording` now.
+- **The title adjectives were private to the generator** (`_adjectives`,
+  `_christmasAdjectives` in `gen_scene.dart`). They are `titleAdjectives` and
+  `christmasTitleAdjectives` in `lib/data/title_words.dart`, in the same order.
+- **One brief for all languages** (2026-11-27), brought up to date by hand: replaced by
+  a prompt per language written by `tool/write_review.dart` from what the game says.
+- **The engine was one flat folder** and the architecture test allowed it only files
+  beside each other. It has `lang/` and its folders; the test follows a relative import
+  and requires it to stay under `lib/engine/`.
+
+### The afternoon of 2026-12-01 (the owner's second round of rulings)
+
+- **Expert held 36 cases and Very hard 60.** Each holds 100: 600 everyday cases in six
+  tiers. (TODO 65 asked whether expert should hold a hundred; the owner said yes.)
+- **The Christmas pack held 100 cases on four levels (24, 28, 28, 20) and had no
+  Expert**, "whose shapes need hats, glasses or a liar". It holds 500 on five levels of a
+  hundred, each with the shapes of the everyday level of its name, liar and no-touch
+  cases included. Still no Very hard: the cast is eight.
+- **Four things could be lost and twenty-five adjectives named the cases.** Ten things
+  and fifty adjectives: 500 different titles.
+- **No Christmas statement spoke of a look** (GEN-042 of 2026-11-26: "no statement
+  counts men, women, hats or glasses", and `GenConfig` refused traits with a lost
+  thing). The cast now wear glasses and scarves and the Hard and Expert levels tell of
+  them. Men, women and hats are still never counted there.
+- **Every statement read each square on its own**, so someone on one square of a tractor
+  was "beside a tractor", "saw" it and had it "in his row" (rule 3 of
+  `docs/GameRules.md`, rewritten that very morning to say so; the object card said "Each
+  square counts on its own."). The owner met such a case and found it contradictory. The
+  object someone is on is not beside them (GEN-047), and all seven packs were made again
+  because cases that rested on the old reading no longer parsed.
+- **A liar could say "beside a sofa" while on that sofa** (one expert case after
+  GEN-047): false only by the new rule. No lie is drawn about the kind of object the liar
+  is on.
+- **The card of anyone placed was greyed.** The card of someone on a wrong square is not
+  greyed and ends "Incorrectly placed." (owner). Until then nothing said a placement was
+  wrong before the last person was placed.
+- **Every head had a thick ring of the person's colour.** A head that is one person's own
+  has a thin dark ring; only a head several people share keeps the coloured one.
+- **The victim's head lay on its side**, cut as it is drawn. It is turned upright.
+- **A lettered disc showed no hat and no glasses**: in the letters view of that morning a
+  look could be read only in the card's title. A disc carries small marks.
+- **A head was looked up by the look of its figure** (`people_heads/woman_hat`). Each
+  person is to have a head of their own, drawn bare, by name (`people_heads/anna`), each
+  cat one of twelve by the person's letter, and the game lays the looks on.
+- **The phone waited on one seed for a Very hard case however long it took**, and a test
+  that drew such seeds ran for over forty minutes. A seed is given up after 30 seconds.
+- **`christmasTiers` was worked out from the plan and `randomChristmasConfig` drew only a
+  grid side.** The levels are a list, and a random Christmas case takes a shape of its
+  level like an everyday one.
+
+### The morning of 2026-12-01 (after the owner played the build of 2026-11-30)
+
+- **The random-case button was the last row of each list**, reached by scrolling past a
+  hundred cases, and was missing on the Tutorial tab and on Very hard. It is pinned under
+  every tab in every mode: "it should always be seen in the bottom row". On the Tutorial
+  tab it makes a Very easy case.
+- **The phone made no random Very hard case** (`RandomCases.canMake`), because one takes
+  up to two minutes on a desktop. It makes one now, says that it can take a few minutes
+  and offers "Cancel". The time on a phone has not been measured.
+- **The menu was on the case list only, and held "How to play" and "What the words
+  mean".** It is one menu on the list and in a case. "How to play" is gone from the app:
+  the menu "should not contain the How to play", and the Tutorial tab teaches the game.
+  The function `howToPlay` remains for the printed books. "What the words mean" is called
+  "Glossary" in the app; the books keep both headings.
+- **A pawn carried its letter on a spot on its chest, over a faint disc** (APP-UX-008 of
+  2026-11-26, itself the fix for a badge in the corner). "Showing both is hard to read":
+  a person is now a head in a ring of their colour, or a disc with their letter, as
+  chosen in the menu. `letterSpot` and the rules of `docs/Art.md` section 5 about the
+  letter on the pawn were then kept for the printed books; `letterSpot` was removed
+  that night (see the night's first section).
+- **The whole figure of a person stood on a square.** The screen shows the head. That
+  morning it was cut out of the whole figure; the head sheets arrived that evening.
+- **A floor was always drawn once per square.** The white and blue tile floor has one
+  tile per square, so "the square white-blue tiles are too big and make me confuse the
+  game tiles with the kitchen tiles". The tile floor is drawn three by three per square
+  until a floor with small tiles replaces it (that floor arrived the same evening,
+  TODO 111).
+- **The glossary had 27 terms and explained no "in".** It has 28.
+- **Only words with a written term were links in a statement; an object's name was plain
+  bold.** Object words open a card of the object ("just like the other keywords"). Area
+  names and people's names stay plain bold.
+- **"The guide to a case's objects is not in the game"** (`features/Glossary.md`,
+  APP-UX-004). Objects have cards and a list on the Glossary page since today; a guide to
+  the objects of the open case is still not built.
+- **The snowman was called Frost.** He is Frosty. The Christmas title adjective "Frosty"
+  became "Icy" so that no title reads as his (the agent's proposal, not yet approved).
+- **An area could hold two fireplaces**, or two of any object; seven Christmas cases had
+  two. "It rarely is the case when there are multiple such objects in the same room": a
+  landmark stands once in an area (GEN-045).
+- **An object covered one square, or two if it was a bed, a car, a sofa or a boat, and
+  only objects a person can be on were wide.** Objects now also cover three squares in a
+  line or round a corner, and blocking ones can be long too (GEN-046), "for more
+  variety".
+- **A wide object that found no room was put on one square**, and drawn whole on half its
+  size (TODO 69). The generator now draws another kind there, and `checkShipped` refuses
+  an object that has not its shape.
+- **The instance mark of a square was "for drawing only".** The check of a shipped case
+  reads it too, and the parser refuses an object of more than three squares. The format
+  itself did not change.
+- **Every case of the packs of 2026-11-29 is gone**: all seven packs were made again
+  under GEN-045 and GEN-046, so ticks saved on a phone point at other cases.
+- **The languages were to be English, French, German, Spanish and Romanian**
+  (2026-11-27), with one review brief for all. The owner's list of 2026-12-01 replaces
+  it: English (UK), English (US), French, Polish, Portuguese (Brazil), Portuguese
+  (Portugal), Romanian and Spanish, chosen in a "Language" entry of the menu, with a
+  review prompt per language. German leaves the plan; its first drafts in the brief of
+  2026-11-27 are not used. Nothing of either plan was built that morning (all eight
+  were written by the night)
+  ([features/Translation.md](features/Translation.md)).
+- **Christmas cases showed lettered discs and labelled tiles** (`features/Modes.md` and
+  MT-17.6 still said so). That was true only on the morning of 2026-11-26; the Christmas
+  art has been in the game since that evening. Corrected today.
+
+## 2026-11-29 — after the owner played normal-001 and a beach case
+
+- **A case could be told almost wholly by other people's rows and columns.** "In a row
+  above" and "exactly N rows above" counted as two clue families, so five such statements
+  in six passed the variety gate. They are one kind now and at most a third of a case
+  (GEN-025). Every pack was made again; no case is the one it was.
+- **A door could stand between any two areas**, so there were doors between the Rocks and
+  the Sea. A door needs an indoor area on one side and never opens onto water (GEN-044).
+- **The hint was a card of sentences on the case screen, in two taps.** It is a page of
+  pictured steps (`docs/features/Hints.md`). The card remained inside a lesson's
+  walkthrough until 2026-11-30, when lesson 2 was rewritten ("Stuck? Tap the lamp for
+  hints.") and the card was removed.
+
+## 2026-11-26 — after the first build with art
+
+- **Cat mode was a missing kitten that one cat was hiding.** It is cats finding a hidden
+  mouse; the cat "found" it (owner).
+- **A pawn's letter was on a badge in the corner of its square**, over a strong disc of
+  the person's colour. The letter is on the pawn's chest and the disc is a faint tint.
+- **Area names were painted before the people**, so a pawn could cover one. They are
+  painted last.
+- **The victim stood under three stars.** It lies on the floor, no stars.
+- **Floors could be any tone.** Every floor is light (mean brightness 115 or more); the
+  first forest floor, soil, metal and carpet were too dark.
+- **There were two modes on one set of cases.** Christmas mode adds a pack of its own.
+- **Every shipped victim had the letter V** (GEN-030). In a Christmas case what is lost
+  has the letter `?` (GEN-042).
+
 ## 2026-11-25 — the audit
 
 - **Area names were grey text straight on the floor**, hard to read over a colour. They
@@ -51,6 +629,13 @@ docs describe the present; this one keeps the reasons from being lost.
 - **The hint listed every step**, including the person's own statement, and could not be
   closed. It now names the person, adds only steps that cannot be read off the grid, and
   has a close button.
+- **The Christmas pack was one list of 48 cases with no random case** (2026-11-26,
+  morning). The owner asked the same day for the levels of the other modes: now 100 cases
+  under four tabs, ids `christmas-<level>-NNN`; the ticks of the first 48 are not carried
+  over (they were a day old).
+- **Every detective case was a murder and every cat case a mouse.** Since 2026-11-26 a
+  case takes its turn through four finds per mode (GEN-043). The Christmas hint line read
+  "so that area holds exactly two"; it now reads "holds the star and exactly one of them".
 - **Packs held 6, 48, 48, 48 and 36 cases.** Now 100, 100, 100, 100 and 36. Every case of
   the second build is gone again: all packs were regenerated.
 - **Progress was lost when the app closed.** It is saved on the device.
@@ -96,3 +681,11 @@ docs describe the present; this one keeps the reasons from being lost.
   usable large objects (vehicle seats), "someone who..." clues, and the later rules
   listed at the end of [GameRules.md](GameRules.md). They are in
   [../TODO.md](../TODO.md).
+
+## The tier called "Tutorial" (until 2026-11-26)
+
+The easiest tier of generated cases was shown as "Tutorial" and TODO 18 planned to guide
+its first cases with steps taken from the logic solver. The owner asked instead for a
+separate Tutorial of hand-written lessons, each showing one thing, and for the tier to be
+called "Very easy". The tier keeps its id `tutorial` in the code, the packs and the saved
+progress.

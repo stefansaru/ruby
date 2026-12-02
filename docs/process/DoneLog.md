@@ -1,6 +1,6 @@
 # Done Log
 
-Finished work, newest first. An item closed in `TODO.md` moves here with its
+Finished work, oldest first (by round, in the order the rounds landed). An item closed in `TODO.md` moves here with its
 number, the date and, once committed, the commit. `TODO.md` holds only
 outstanding work.
 
@@ -104,3 +104,559 @@ store release and the website page. They are in `TODO.md`.
   random player, sentences against clues, damaged text, random taps (GEN-038 to 041).
 - `tool/plant_bugs.py`: 32 planted bugs, all caught after three gaps were closed.
 - docs/testing/Exploratory.md: the rules explored, how to run deep, charters for a person.
+
+## First art in the game (2026-11-25)
+
+- Nine images from the owner in `sprites/`: floors, sit / indoor / outdoor objects, wide
+  objects, people, icon, store banner, TV banner (TODO 38 in part, 39, 77).
+- `tool/cut_sheets.py` cuts them into `assets/art/` (69 files) and the launcher icons.
+- `lib/widgets/art.dart` loads them; the grid draws floors, objects (wide ones turned when
+  upright), doors, windows and tokens with a letter badge; the cards show the token.
+- `lib/data/floors.dart` is the one copy of "which floor an area has"; the prompt writer
+  reads it.
+- Prompts: cats sheet, TV banner, one combined file; wide objects top-down only.
+
+## Art fixes after the first build with art, and Christmas mode (2026-11-26)
+
+- Area names painted last; letter on the pawn's chest; faint disc (APP-UX-008).
+- Cat mode is cats and a hidden mouse ("found the mouse").
+- Cutter stopgaps: four dark floors lightened, the victim laid down without stars
+  (APP-AST-004). Prompts for terrain, people and cats rewritten; `REDO` set.
+- Christmas mode (APP-GAM-013, GEN-042): `Mode.christmas`, `lost` line in the case format,
+  four places and a cast of eight in `lib/data/christmas.dart`, a generated pack of 48
+  cases, menu entry and its own list, four art prompts, the cutter knows the sheets.
+- `output/prompts/every_prompt.txt`: all fifteen prompts in one file.
+- Evening: the eight new sheets cut and in the game (cats and mouse in cat mode, the
+  Christmas cast, lost things, objects, sleigh and floors); `letterSpot` per token;
+  art tests widened to cats and Christmas (TODO 38, 91, 92).
+
+## Four finds per mode, Christmas levels (2026-11-26, later)
+
+- `Find`, `findOf`, `countsVictimAsSomebody` in `lib/engine/wording.dart`: detective cases
+  take turns through victim, wallet, gun, necklace; cat cases through mouse, kitten, fish,
+  ball of wool. The packs are unchanged; 48 cases stay with somebody (GEN-043).
+- Statements that count the silent piece name the thing; cards, hints and the solved line
+  follow the find. The same wording serves the Christmas things.
+- Christmas pack regenerated: 100 cases in four levels, level tabs, a random Christmas
+  case per level (`randomChristmasConfig`, `RandomCases.christmasInBackground`).
+- Art: `things` prompt (six drawings), the cutter knows the sheet, `Art.token` looks in
+  `things/`; a thing without a drawing is a disc with "?".
+- Tests: `test/engine/finds_test.dart`, Christmas levels and random case, two screen tests.
+
+## Things sheet in, the letter below the face (2026-11-26, night)
+
+- `sprites/things.png` from the owner, cut to `assets/art/things/`, listed in `pubspec.yaml`.
+- The letter spot: `letterSpotRadius` 0.17 (was 0.2), every `letterSpot` moved down so
+  its top is below the chin; the card avatar uses the same numbers.
+- Prompts: `plate_rule` asks for a large blank plate in the lower half of every pawn;
+  `people`, `cats` and `christmas_people` are in `REDO` and their prompts are drafts again.
+- Later the same night: two rounds of new token sheets had discs of differing sizes, so
+  the prompts ask for no disc at all (`letter_rule`) and for a standing victim; the cutter
+  lays a standing victim down by itself (`VICTIM_STANDS` is gone).
+- The sheets without a disc arrived (`input/new4`) and are cut; the victim is laid down by
+  the cutter; `letterSpotRadius` 0.19 and new `letterSpot` numbers.
+
+## Tutorial tab, Very easy (2026-11-26, night)
+
+- The easiest tier is labelled "Very easy" (`tierLabel`); its id, cases and ticks are unchanged.
+- Thirteen hand-written lessons (`tool/lessons.txt`, steps in `tool/write_lessons.py`,
+  written to `lib/lessons/lessons.dart`), 161 steps; `lib/engine/lesson.dart` holds the
+  model and `lessonProblems`; `lib/lessons/telling.dart` tells a lesson with the cast of
+  the mode.
+- `WalkthroughOverlay`: dimmed screen, holes, a card with Skip and Next or "Your move";
+  `CaseScreen.lesson`; the Tutorial tab first in every mode.
+- `findOf`: a lesson is about the first find of its mode. `tool/check_cases.dart` also
+  checks the lessons. Architecture test: `lib/lessons/` may import engine and data.
+- Tests: `test/data/lessons_test.dart`, `test/screens/lesson_test.dart`; older screen
+  tests open the "Very easy" tab first.
+
+## Glossary with pictures, linked words, the first books (2026-11-27)
+
+- `lib/engine/glossary.dart`: 27 terms; a picture is a tiny scene and its lit squares are
+  computed with `Clue.holds`; `termsOfClue`, `linkClue`, `linkedClue`.
+- `lib/widgets/term_picture.dart` (picture, sheet, page), `ClueText.linked`; the case
+  screen links the key words of every statement; menu entry "What the words mean".
+- `CaseGrid(onPaper: true)` for printed maps; the grid names its font.
+- Books: `lib/gen/gen_book.dart`, `tool/make_book_cases.dart`,
+  `test/book/book_test.dart`, `tool/make_book.py` (Word files, PDFs exported by Word,
+  promo squares). First full set written to `output/<stamp>/`.
+- The generator accepts sides up to 15 (`GenConfig`). Measured: 10x10 expert in 1 to 5
+  seconds, 12x12 in 20 to 60 seconds, 13x13 no case within 25 minutes.
+- Docs: `features/Glossary.md`, `features/Books.md`, `Settings.md` "Proposed places".
+
+## Very hard pack, sixteen more places, the translation brief (2026-11-27)
+
+- Tier `huge`, shown as "Very hard": 60 cases, 20 each of 10x10, 11x11 and 12x12
+  (`lib/data/cases_huge.dart`). No random case of it on the phone
+  (`RandomCases.canMake`). The five older packs and the Christmas pack are unchanged.
+- `lib/data/more_settings.dart`: sixteen places that wait for drawings, with
+  `SettingDef.christmas` in place of seasons; `allSettings`, `floorOf`. In no pack.
+  A place name may be several words (the grid is written with underscores).
+- Three art prompts for the twenty-two new objects (`tool/write_sprite_prompts.py`).
+- `tool/list_sentences.dart` and the brief for a translation reviewer
+  (`output/translation/translation_review_prompt.md`), `docs/features/Translation.md`.
+- A background study of why the generator does not reach 13x13 (`output/optimize/`).
+
+## Mixed statements, doors onto buildings, the hint as a page (2026-11-29)
+
+After the owner played normal-001 and a beach case on the phone (`input/problem7` to
+`problem9`).
+
+- GEN-025 rewritten: direction, offset, diagonal and distance are one kind of statement,
+  and at most a third of a case, rounded up (`Family.relative`, `relativeCap`,
+  `isRelative` in `lib/gen/gen_clues.dart`; the variety gate; `checkShipped`). The
+  chooser draws a kind the case already has less often. A suspect's extra statements add
+  one relative statement at most.
+- GEN-044, new: a door needs an indoor area on one side and never opens onto water
+  (`doorFits` in `lib/data/christmas.dart`, `_drawOpenings`, `misplacedDoor`).
+- Every pack made again under both rules; no case is the one it was, so ticks saved on a
+  phone point at other cases.
+- The hint is a page (`lib/screens/hint_screen.dart`) told from `hintStory`
+  (`lib/engine/hint_story.dart`): numbered steps, each a sentence over a small map with
+  green squares, red crosses, arrows, a lit line, ringed objects; the last step covered
+  until "Show the square". `GridPicture` and `GridPictureView` in
+  `lib/widgets/term_picture.dart` draw the glossary's pictures and these. Inside a
+  lesson's walkthrough the old two-tap card stays.
+- Tests: `test/engine/hint_story_test.dart`; GEN-025 and GEN-044 in
+  `test/gen/gen_test.dart`; the hint tests of `test/screens/play_test.dart` rewritten.
+
+## The pinned button, one menu, heads or letters, long objects (2026-12-01)
+
+After the owner played the build of 2026-11-30. What is no longer true is in
+`docs/History.md`, section 2026-12-01.
+
+- **Random case** on every tab: `_randomBar` in `lib/screens/home_screen.dart` pins
+  "Generate a random case" under the Tutorial tab (a Very easy case) and every tier, Very
+  hard included, in the three modes. `RandomCases.cancel` gives a wait up;
+  `RandomCases.canMake` is removed. Words: `randomLabel`, `randomMaking`,
+  `randomMakingLong`, `randomCancel`.
+- **One menu**, `lib/screens/app_menu.dart` (`AppMenu`), on the case list and in a case:
+  the three modes, Heads or Letters, Glossary. "How to play" is out of the app; "What the
+  words mean" is "Glossary". Changing the mode in a case tells it again at once; a lesson
+  offers no modes.
+- **Heads or letters** (`Progress.heads`, saved as `tokens`): `pieceOf`, `Piece` and
+  `Art.head` in `lib/widgets/art.dart`, `paintPiece` and `PieceView` in
+  `lib/widgets/piece.dart`. The head is cut out of the whole figure until the head sheets
+  exist. `letterSpot` is left to the books.
+- **Dense tile floor**: `denseFloors` and `Art.floorRepeat`; the grid draws the tile
+  floor three by three per square.
+- **Glossary**: the term "In" (28 terms); object words of a statement are links
+  (`linkObjects`, `objectOfLink`); `ObjectCard`, and a section "Objects" on the Glossary
+  page. TODO 69 closed by GEN-046 (below); APP-UX-004 moved on, not finished.
+- **GEN-045**, new: a landmark stands once in an area (`landmarks`, `KindSpec.once`).
+- **GEN-046**, new: long and cornered objects (`Shape`, `KindSpec.shape`, `_lies` in
+  `lib/gen/gen_scene.dart`, `lib/engine/objects.dart`, `misshapenObject`). Nine objects:
+  long table, counter, bookcase, hedge, long sofa, long bench, fence, corner sofa, corner
+  counter, in areas of the twelve everyday and the four Christmas places. The parser
+  refuses an object of more than three squares.
+- **Frost is Frosty**; the Christmas title adjective "Frosty" is "Icy".
+- **All seven packs made again** (496 cases in six tiers, 100 Christmas cases).
+- **Art** (`docs/Art.md` section 12): prompts for new images in
+  `output/prompts/new_2026-12-01.txt`; the cutter knows them. None is drawn. (Five
+  that morning; twelve by the evening: `heads_women_1`, `heads_women_2`, `heads_men_1`,
+  `heads_men_2`, `heads_cats_1`, `heads_cats_2`, `heads_christmas`, `overlays`,
+  `christmas_lost`, `objects_long`, `floor_tile`, `floor_festive_carpet`.)
+- **Tests**: the menu test and "the random case button is under every list" in
+  `test/screens/play_test.dart`; the wait and Cancel in `test/data/huge_test.dart`;
+  objects and "in" in `test/widgets/glossary_test.dart`; heads, letters and tiles in
+  `test/widgets/art_test.dart`; GEN-045 and GEN-046 in `test/gen/gen_test.dart` and
+  `test/data/packs_test.dart`; `test/screens/look_shots_test.dart` writes pictures of
+  the screens when `RUBY_SHOTS` is set.
+- **Docs**: every doc that spoke of these subjects; `Settings.md` tables written again
+  from the code, with the Christmas places for the first time; MT-18 in the manual plan.
+- **Planned and not built**: the "Language" menu entry and eight languages
+  (`docs/features/Translation.md`, TODO 115).
+
+## A hundred everywhere, five hundred at Christmas, looks, on is not beside (2026-12-01, afternoon)
+
+The owner's second round of rulings of the day. What is no longer true is in
+`docs/History.md`, "The afternoon of 2026-12-01".
+
+- **GEN-047** carried through: the object someone is on is not beside them, is not seen
+  by them and is not in their row. No liar says "beside" the kind of object they are on.
+  `test/data/packs_test.dart` reads every pack for it.
+- **Expert and Very hard: 100 cases each** (`_plan`: 34/22/22/22 and 34/33/33).
+  `_hugeReseed` searched again for 100 slots: 37 are moved on.
+- **Christmas: 500 cases on five levels** with the shapes of the everyday levels
+  (`christmasTiers`, `_christmasShapes`, `christmasCampaign`, `christmasSlot`,
+  `randomChristmasConfig`), **ten lost things** and **fifty adjectives** (500 different
+  titles), **looks**: glasses and scarves (`looksOf`, `_christmasPeople`,
+  `CastMember.wears`, `checkShipped`). GEN-042 rewritten.
+- **Looks drawn by the game**: `PieceLook`, `LookTemplate`, `paintLooks` and the marks on
+  lettered discs (`lib/widgets/art.dart`, `lib/widgets/piece.dart`). Stand-ins until the
+  `overlays` sheet is drawn.
+- **Very hard on request**: a seed is given up after 30 seconds
+  (`RandomCases.seedLimit`); `tool/try_slot.dart` also tries a Christmas slot and a
+  random seed.
+- **All seven packs made again**: 600 everyday cases in six tiers, 500 Christmas cases in
+  five. Measured: tutorial under 1 s, easy 2 s, normal 10 s, hard 6 s, expert 11 s,
+  christmas 20 s, huge 4 min 23 s. Counts in `output/progress/stats_2026-12-01.txt`: a
+  long or cornered object in 804 of the 1100 cases; a look counted in 30 of the
+  Christmas Hard cases and 27 of the Christmas Expert ones; no statement about men,
+  women or hats at Christmas; no area with two of a landmark; no case over a third
+  relative.
+- **Tests**: see `docs/testing/Tests.md`, "Added in the second round of 2026-12-01". The
+  whole suite ran in about forty seconds after the Very hard seeds of the tests were
+  pinned (it had been over forty minutes).
+- **Docs**: Levels, Modes, GameRules, both glossaries, GEN-042, GEN-047, APP-UX-008,
+  APP-ACC-001, Architecture, Tests, MT-19 in the manual plan, History, TODO 116 to 118.
+- **Not done**: no drawing of a head, a look or a new lost thing exists; the folders
+  `people_heads/`, `cats_heads/`, `christmas_heads/` and `overlays/` are not in
+  `pubspec.yaml` (a folder that does not exist cannot be listed); nothing of this round
+  has been seen on a phone.
+
+## The wording layer, English (UK) and (US), the Language menu (2026-12-01, evening)
+
+The owner's ruling of the day: eight languages chosen in the menu, everything
+translated, drafts by the agent, a review prompt per language. This round built the
+layer and the two Englishes, so that the other six can each be written in their own
+folder. `docs/features/Translation.md`, `docs/process/AddingALanguage.md`.
+
+- **The layer** (`lib/engine/lang/`): `Language`; `Wording`, one member per thing the
+  game says; `WordingBase`; the marks (`**bold**`, `[[term|words]]`); `words`, the
+  wording in use, and `setLanguage`; `catalogue()`, the list of everything a wording
+  must say (3,203 entries); `WordingTodo` and a stub for each of French, Polish,
+  Portuguese (two), Romanian, Spanish.
+- **English (UK)** moved from `wording.dart`, `glossary.dart` and the screens into
+  `lang/en/`, unchanged: every sentence, link, title, hint, glossary text and lesson
+  step of all 1113 cases and lessons was dumped before and after (94,064 lines) and the
+  two files are identical.
+- **English (US)**: the differences only (`en_us.dart`); TODO 119 lists them.
+- **Screens and widgets** hold no word: home, case, hint page, glossary, object cards,
+  walkthrough, menu, the names drawn on the grid.
+- **The Language entry** in the three-dots menu with a list of flag and name, the tick
+  on the one in use; the whole app changes at once; `Progress.language` saves it;
+  a fresh install takes the phone's language or English (US); `flutter_localizations`
+  for Flutter's own words.
+- **Glossary links** are marks written by the wording; the regular expressions are gone.
+- **Lessons**: a line is translated by a table keyed by its English; a placeholder may
+  ask for a form (`{V:acc}`).
+- **Titles**: `lib/data/title_words.dart`; a language builds a title from its parts.
+- **Tests** (`test/lang/`, `test/support/`): 37 more, about 12 seconds of work, no
+  longer on the clock (the files run side by side: the suite took 29 s before and
+  30 s after). See `docs/testing/Tests.md`.
+- **Tools**: `tool/write_review.dart`; `test/screens/language_shots_test.dart` writes
+  pictures of one language.
+- **Written to `output/translation/`**: `review_en-GB.md`, `review_en-GB_forms.md`,
+  `review_en-US.md`, `review_all.md`.
+- **No pack changed**: the dry run says "unchanged" for all seven.
+- **Not done**: the six languages; any review; a look on a phone; the books in another
+  language. The book export could not be compared before and after: the book cases in
+  `output/book/cases/` are of 2026-11-26 and no longer parse (TODO 114); the functions
+  it calls are covered by the dump.
+
+## The owner's third round of 2026-12-01 (late evening)
+
+Not committed. The progress note is `output/progress/round2_2026-12-01.md`.
+
+- **The new art is in the game.** `pubspec.yaml` lists the four new folders (TODO 118);
+  heads of one's own, used whole; looks from numbered series by the person's letter;
+  a drawing per way a long object lies, with variants, and the first drawing turned
+  where one is missing; the tile floor at its own size (`denseFloors` empty). Closes the
+  agent's part of TODO 111.
+- **The silent piece has a gold ring** in every mode and both views (the agent's
+  choice, TODO 122).
+- **The same looks and the same statements in every mode**: hat, glasses and scarf;
+  Christmas counts men and women; what is lost is a thing (`Person.isThing`). GEN-042
+  rewritten.
+- **Christmas: twelve in the cast, six levels, 600 cases, a toy drum for the reindeer,
+  sixty adjectives.** `wears` is the five hats drawn into today's heads.
+- **Long objects in every room.** The plan of 45 objects applied to the sixteen places:
+  27 new kinds, eleven new landmarks, digits as codes in four places, and a new way an
+  area chooses its kinds (GEN-045, GEN-046).
+- **All seven packs made again**, with 32 pinned seeds for Very hard and 26 for
+  Christmas Very hard: 1200 cases, all sound (`tool/check_cases.dart`).
+- **Fonts and licences** (built by the coordinator that evening): tests, `docs/Licences.md`,
+  and two faults in `themeFor` mended (the pixel fonts were not enlarged in a release
+  build; changing the font failed an assertion in a debug build).
+- **English**: "some reeds" for the one plural object; nothing new differs in American
+  English.
+- Tests 412 (348 that afternoon); pictures in `output/shots_r2/`.
+
+## The owner's fourth round of 2026-12-01 (night): fonts, numbers, right and wrong, hints on the grid
+
+Not committed. The progress note is `output/progress/app_round_2026-12-01.md`. Requirements
+written first: APP-UX-009, APP-UX-010, APP-GAM-014, APP-GAM-015, APP-GAM-006 rewritten.
+Nothing has been seen on a phone (TODO 127); the copy is proposed (TODO 128).
+
+- **A. The fonts are fixed.** `lib/theme/faces.dart` (the four faces by their job,
+  `boldOf`); `themeFor()` in `lib/main.dart`; `ClueText`; the painters. VT323 for text,
+  Jersey 15 for everything bold, Geist Pixel (Square) for letters on the grid, Tiny5 for
+  area names and grid numbers. The "Font" entry, `Progress.font`, `fontLabel`,
+  `fontDeviceLabel` and `deviceFont` are gone. Geist Pixel is declared in `pubspec.yaml`
+  and its licence is the fourth on the licence page (`fontLicenceFiles`). Closes TODO 126
+  as moot.
+- **B. The numbered grid.** Columns are numbers in every statement, hint, card, lesson
+  and glossary text; `Wording.square` and `WordingBase.squareName` ("column 2, row 3").
+  `GridGeometry` (`lib/widgets/case_grid.dart`) with a margin of 0.22 of a square on four
+  sides, small numbers in Tiny5, and none of either when `Progress.gridNumbers` is off
+  (menu entry "Grid numbers", key `grid_numbers`). `GridPicture.numbers` for the
+  glossary. The lessons: `{sq:D3}` (`lessonWord('sq', ...)`), about 75 lines retold in
+  `tool/write_lessons.py`, `lib/lessons/lessons.dart` written again (159 steps). A lesson
+  always shows its numbers.
+- **C. Right and wrong at once.** `Standing`, `standingGreen`, `standingRed` and the
+  badge in `lib/widgets/piece.dart`; the grid and the card pass `CaseSession.misplaced`.
+  `CaseSession.tap` keeps the selection after a wrong placement and the screen does not
+  scroll; `crossedOut` counts only people on their own squares; the ring for a clash is
+  gone. `Clash` and `CaseDef.clashOf` in `lib/engine/model.dart`.
+- **D. Hints on the game's own grid.** `lib/engine/hint_story.dart` rewritten as
+  `hintWalk` (`HintWalk`, `WalkStep`, `WalkCause`, `WrongReason`); nine members of
+  `Wording` for its sentences, seven of the hint page removed
+  (`lib/engine/lang/words.dart`, `en/en_story.dart`, `catalogue.dart`). `GridMarks` and
+  the marks layer of `case_grid.dart`; the lamp, `_hintBar`, `_marks` and the pulse in
+  `lib/screens/case_screen.dart`. `lib/screens/hint_screen.dart`,
+  `test/engine/hint_story_test.dart` and `test/screens/hint_shots_test.dart` deleted;
+  `GridPicture` lost what only the page used. Lesson 2 walks the hint (`Act.hintNext` in
+  `lib/engine/lesson.dart`). Closes TODO 107 as moot.
+- **Also:** `Art` takes the drawings of a look that exist, whatever their numbers
+  (`lib/widgets/art.dart`); the book test writes answer squares as "column 2, row 3"
+  (`test/book/book_test.dart`; the books themselves were not made again, TODO 131).
+- **Tests:** new `test/engine/hint_walk_test.dart`, `test/screens/hint_bar_test.dart`,
+  `numbers_test.dart`, `fonts_test.dart`, `test/widgets/standing_test.dart`,
+  `test/lessons/lesson_words_test.dart`, helpers `test/support/taps.dart`,
+  `lesson_play.dart`, `fonts.dart`; `menu_test.dart` and `lesson_test.dart` rewritten;
+  the wording, walk and shots tests follow. Pictures in `output/shots/app_round/`.
+- **Measured** on the packs as made again that night: 8540 hint walks over 1213 cases,
+  4.32 steps on average, 32 at most, one ended by the fallback step
+  (`christmas-expert-077`, a liar case the solver cannot go on from once three people
+  are placed; TODO 133). Before the remake: none, 4.37 on average, 34 at most.
+- **After the art and the packs came in the same night:** `Art` takes the drawings of a
+  look from the files that exist (`hat_01`, `hat_02`, `hat_04` is a series of three; it
+  used to end at the first gap), `test/widgets/standing_test.dart`; the object card says
+  "It covers 2 or 3 squares." for an object of two sizes and leaves out "Someone on one
+  of them is on it, not beside it." for one that blocks (`Wording.objectCovers(squares,
+  {most, sit})`, `test/widgets/object_card_test.dart`); the tick of a badge is two
+  lines, not a path, so that the tabs of the area names stay the only paths on a grid.
+- **Gates on the settled tree:** analyze clean; 441 tests pass; 1213 cases sound;
+  release APK built (not installed).
+
+## 2026-12-01 (night) — the generator's round 3: rooms that show their thing
+
+Written here by the app agent from the generator agent's note
+(`output/progress/round3_gen_2026-12-01.md`), which was not allowed to edit this file.
+
+- **GEN-048, new:** a room named after a thing shows at least one of it
+  (`AreaSpec.must` in `lib/data/settings.dart` and `christmas.dart`; `drawScene` lays a
+  must kind first; `checkShipped` refuses a bare room, `bareRoom`). 66 of the 102 areas
+  have a must set. All 102 rooms were read one by one and the owner approved the
+  recommendations (`output/room_audit_2026-12-01.md`).
+- **GEN-046, amended:** one object name may have more than one shape: a fence is straight
+  or turns a corner, a hedge covers two squares or three (`KindSpec.also`,
+  `objectSquareCounts`).
+- **Data:** nine new objects (pine tree, apple tree, rose bush, dune, duck, swim ring,
+  beach ball, paint pot, big rock); the hotel's "Room 1" and "Room 2" are "Suite" and
+  "Attic"; the Dunes lie on sand; the Christmas cast is cut bare (`CastMember.wears`
+  empty), every look is laid on by the game. English names: the key `fir tree` is shown
+  as "Christmas tree"; American English says "paint can" for the paint pot.
+- **Packs:** all seven made again (600 everyday and 600 Christmas cases, 13 lessons
+  unchanged); 0 of 4074 areas with a must set are bare; `check_cases`: all 1213 sound.
+  Ticks saved on a phone point at other cases again.
+- **Lessons:** exempt from GEN-048 and not refurnished (TODO 135).
+
+## 2026-12-01 — the fifth round: the magnifying glass, sound, a seam for the art of the screens
+
+- **APP-GAM-016, new: the magnifying glass.** `CaseSession.lastPiece` and `lastSquare`
+  say when (one piece waits, the others are right, the board leaves one square) and
+  where. `CaseScreen` waits five seconds without a touch (a `Listener` round the
+  screen), then the glass pops in; any touch takes it away; the last piece on that
+  square: it lingers 0.45 s, pops out, and the piece pulses (38 times, then rests).
+  Drawn by the grid (`_GridPainter._glass`), so it is enlarged with it; a glass of the
+  game's own to the geometry of the drawing to come (`UiArt`, docs/Art.md 12.10).
+  1180 of the 1213 cases show it; 33 leave several squares and do not.
+- **APP-UX-011, new: sound.** `lib/services/sounds.dart` (`Sfx`, `Sounds`,
+  `effectsOfTap`), the package `audioplayers` (MIT), `Progress.sound` and the menu
+  entry "Sound", the calls in the three screens, `tool/convert_sounds.py`
+  (`sounds/` to `assets/sounds/`, WAV mono 22 kHz, with ffmpeg). No file exists yet.
+- **A seam for the art of the screens:** `Art.ui_(name)` and `lib/widgets/ui_art.dart`;
+  used for the badge of a placed piece, the marks of a statement and the glass. The
+  places still to switch are TODO 139.
+- **Follow-ups:** the zoom's reset button is in the bar; a pinch with a hint open is
+  tested; "Last step" in the bar of a long hint; `test/screens/lesson_test.dart` was
+  never committed, so there is nothing to diff it against (TODO 141).
+- **For the translators:** `docs/process/AddingALanguage.md` has the full list of the
+  members of `Wording`, what the hint sentences ask of a grammar, and the commands as
+  tried on the stub `fr`.
+- **Tests:** `test/engine/last_square_test.dart`, `test/screens/magnifier_test.dart`,
+  `test/services/sounds_test.dart`, one more in `zoom_test.dart`. Pictures:
+  `output/shots/app_round/glass_*.png`.
+
+## 2026-12-01 (night) — the shared wording layer after the six translations
+
+Two agents in turn (the first was stopped by a usage limit; notes in
+`output/progress/layer_fixes_2026-12-01.md`).
+
+- **Room names with their place** (`name`/`forms` take `place`): Cabin, Hall, Path, Pond
+  and Yard said per place where a language needs it, in all six languages.
+- **Agreement and story** passed where the translators needed them: the person to
+  `noticeMisplaced`/`noticeFitsButWrong`, the object to `objectSits`/`objectBlocks`/
+  `objectCovers`, the mode to `rules` and `packLine`; a lesson's `teaches` line is
+  filled like its steps. `sortKey` for the glossary's order.
+- **The owner's ruling of the evening (approved, with its one English change)**: cats
+  counted as cat/male/female, Christmas as friend/boy/girl, in every language; a counted
+  mouse is no cat. English, French and Polish rewritten for it (Spanish, Portuguese and
+  Romanian had it); Polish cats "samiec/samica", "zwierzak" with the mouse; Polish
+  "pan/pani" and "postać" kept at Christmas (TODO 145).
+- **Layouts for long words**: the walkthrough card and the hint bar wrap; a long title
+  takes two lines in the app bar (`lib/widgets/bar_title.dart`).
+- **Loose ends**: art_test's `awaited` emptied (every drawing exists),
+  `- assets/art/ui/` in `pubspec.yaml`, `drawnLostThings` 10, `letterSpot` removed,
+  layer_test knows a stub by its class. TODO 132 closed.
+- **Review files**: "Forms most worth a native eye" at the top of each,
+  `review_pt-PT_differences.md`; all regenerated.
+- **For the owner**: TODO 142 (native review), 143 (cast names, options in
+  Translation.md), 144 (English copy found by the translators), 145, 146, 147 (books
+  again).
+- **Tests**: `test/lang/story_words_test.dart` (new), `test/screens/narrow_test.dart`
+  (new), the witness `test/explore/words_test.dart` reads the cats and Christmas (W6),
+  English expectations of `christmas_test.dart`, `lessons_test.dart` and
+  `finds_test.dart` moved to the ruling; a shot of the longest title per language in
+  `language_shots_test.dart`.
+
+## 2026-12-01 — the sixth round: the screens in the game's own pixel art
+
+The owner asked for "the UI elements ... in the same pixelated style"; the art was cut
+the same day (docs/Art.md 12.10). APP-UX-012.
+
+- **TODO 139 closed.** Every place it listed draws with the art: paper behind the list,
+  the case and the glossary; the wooden bar with drawn icons at the top of every
+  screen (the back arrow through the theme); drawn tabs; the random bar with a pixel
+  button and the dice; list rows ending in the solved seal or an arrow; the menu's
+  icons on a pale menu with a dark edge; the list of languages on a card; a person's
+  card as a panel (pale, red frame when selected, grey when done), its "+", the
+  "Incorrectly placed." warning; the statement marks at 20 px; the hint bar, the
+  notices and the lesson card as the pinned note with a pixel Next and a drawn
+  close; the solved card framed, with the rosette, the green stamp with the words
+  written in at its tilt, and the star burst played once (not with reduced motion);
+  the magnifier's lens clips the piece under it.
+- **The kit**: `lib/widgets/ui_art.dart` (`UiIcon`, `NineSlice`, `PaperBackground`,
+  `PixelButton`, `PixelAppBar`, `PixelTabBar`, `SolvedStamp`), `readPanels` and
+  `Art.panel` in `art.dart`. Every widget falls back to its Material drawing.
+- **Accessibility**: the "+" and the two close buttons had a compact density that
+  made them 40 px; now 48. Contrast of every text on every panel checked by a test.
+- **Tests**: `test/widgets/ui_art_test.dart` (new, 11), pictures in
+  `test/screens/ui_art_shots_test.dart` (new; `output/shots/ui_art/`); the tests
+  that found the bar's buttons by their Material icon find them by tooltip.
+
+## 2026-12-01 (night) — the docs audit
+
+Audit 1 of 4 (the owner asked: "please audit the docs to make sure they are still up to
+date and consistent"; ruling: fix all, report after). Notes in
+`output/progress/audit_docs_2026-12-01.md`.
+
+- **TODO items found done and marked closed:** 44 and 45 (the six languages and their
+  names, written as agent drafts; the review is 142), 90 (the `ui` art, with TODO 139),
+  95 ("person" wording, settled by the ruling of the evening), 114 and 147 (the books
+  made again on 2026-12-01), 121 (the thirty-one images, all cut). 41 and 105 point to
+  138 and 142. New: 151 to 153 (the books before a sale, a printed proof, the books' copy).
+- **CLAUDE.md "State"** rewritten from the code: the screens are drawn, the books were
+  made again, sound has no file, six languages are unreviewed.
+- The list "Waiting on the owner right now" is rewritten short; it and "Parked" are at
+  the end of TODO.md, after the items 133 onwards, which have a heading of their own.
+
+## 2026-12-01 (late) — the owner's rulings by multiple choice
+
+Eight rulings (progress note `output/progress/rulings_late_2026-12-01.md`); each is
+recorded with its date in the requirement it touches, and what stopped being true is in
+`docs/History.md`.
+
+- **Languages:** the six drafts stay on the menu while the owner tests; only reviewed
+  languages go into a release (APP-L10N-002 amended; TODO 119, 142, 115). Cast names
+  stay English for now (TODO 143 closed). Polish "pan/pani" and "postać" at Christmas
+  accepted (TODO 145 closed; Modes.md, Translation.md).
+- **Statement ticks:** automatic, as built (GEN-036); APP-UX-007 retired. Its case-wide
+  group is TODO 157.
+- **Start again asks first** (APP-GAM-005): "Clear the board?" with "Clear" and
+  "Cancel" on the drawn card (`askClearBoard`, `lib/screens/case_screen.dart`), not on
+  an empty board (`CaseSession.empty`), not inside a walkthrough step (lesson 2 stays
+  as it was). Three new wording members in all eight languages.
+- **No submit** (APP-GAM-002; TODO 67 closed). **All open** (APP-GAM-009): the unlock by
+  order retired; `test/screens/unlock_test.dart` opens every case of every pack.
+- **The sixteen waiting places**: prepared by another agent, added later (TODO 103).
+- **"Generate another"** on the solved card of a case made on request (owner's request
+  of the same night; GEN-037): another case of the same level and story replaces the
+  solved one, with the home button's wait, Cancel and notice. `Wording.randomAnother`
+  in all eight languages.
+- For the owner, from the robustness audit: TODO 156 (two decisions the case screen
+  makes itself).
+- **Tests:** `test/screens/restart_test.dart` (new, 11), `test/screens/unlock_test.dart`
+  (new, 2); `test/support/walk.dart` sees the question in every language and places
+  pieces by tapping the top of a card (a tap in the middle could land on a linked word
+  in a long language); `test/screens/play_test.dart` answers the question.
+
+## 2026-12-01 (late) — ticks among the placed, two drawings of a kind
+
+Two rulings of the owner (progress note `output/progress/app_ticks_variants_2026-12-01.md`).
+
+- **Ticks among the placed** (GEN-036 rewritten): `CaseSession.markOf` ticks a
+  statement about everybody else ("the only one", "everyone except", "alone", "alone
+  with", "others", counts, groups, "more in A than in B") when it holds among the people
+  placed; the tick can turn into a cross. Crosses only when no later placement can mend
+  them (a count passed or out of reach), so a correct board still shows none. A relation
+  and "alone with" wait for the people they name; a general statement for somebody it
+  speaks of. `victimMark` the same way. The hint walk and the magnifying glass do not
+  read marks (checked).
+- **Two drawings of a kind** (APP-UX-013, new): `variantsOf` in `lib/widgets/art.dart`;
+  objects drawn alike alternate in a room and never share a drawing where they touch.
+  `Art.object(kind, variant)` looks for `objects/<name>_2.png` (none cut yet; the art
+  agent writes their prompts). The glossary shows the first drawing; the books draw
+  their maps with `CaseGrid` and follow.
+- **Tests:** `session_test` (five new), `art_test` (two new, one gone), `play_test` P6,
+  `round3_test` (two changed); `tool/plant_bugs.py` two bugs rewritten.
+- **Docs:** GEN-036, APP-UX-013 and its row in Requirements.md, Screens.md, Hints.md,
+  Architecture.md, Exploratory.md, Tests.md, ManualTestPlan MT-29, History, TODO.
+
+## Problems 20 to 23 (2026-12-01, night)
+
+- GEN-049: no "beside / on N sides / sees / in her row" a kind said of someone standing on
+  that kind (problem 20); 43 shipped statements removed by remaking the packs.
+- Counters only in food rooms; shelves only in kitchens, pantries, shops and stores; the
+  bookcase in the Library, Bank and Halls (problems 21, 23; 20 rooms).
+- GEN-036 rewritten: ticks judged on the people placed; a tick may turn into a cross,
+  a cross is final (problem 22).
+- APP-UX-013: objects of a kind alternate their two drawings in a room; touching ones
+  never share one.
+- All seven packs and both Very hard seed tables made again (36 and 28 pinned); five
+  gates green.
+
+
+## The view round (2026-12-01, evening; problems 24 to 31)
+
+- **Pieces** (APP-GAM-015 amended, APP-UX-014 new): no tick on a right piece, a cross on
+  a wrong one; faces whole with an edge of green or red hugging their shape, white
+  outside it, the silent piece's gold kept; letters black on the cards, the disc in the
+  middle of its square and the letter's ink in the middle of the disc
+  (`lib/widgets/ink.dart`).
+- **Crosses** black, in `boardInk` with the walls; **the player's own crosses** by a long
+  press (APP-GAM-017, `CaseSession.notes`, `toggleNote`).
+- **Numbers round the grid** at an even distance from the border on all four sides
+  (APP-UX-010 amended).
+- **Solved card**: one button across it; "Back to the list" gone (APP-UX-012).
+- **Sound** (APP-UX-011): the media stream on Android (it was the ringtone stream, muted
+  on vibrate), ambient on iOS, one player per effect, failures logged in debug.
+- **TODO**: 138 updated; 163 (a look per mode), 164 (dune), 165 (keep a board in
+  progress), 166 (judge on the phone), 167 (cross badge or dashed edge) new.
+- **Tests**: `ink_test`, `notes_test`, `view_round_shots_test` new; `standing_test`
+  rewritten; `session_test`, `sounds_test` added to; `magnifier_test`, `edges_test`,
+  `restart_test` changed. Docs: History, Tests.md, ManualTestPlan MT-30 to MT-32,
+  Sound.md, Screens.md, Notes.md, the requirements and their index.
+
+## The hint round (2026-12-01, evening; the hint agent)
+
+- Problems 24 to 29: one step per statement, highlights, a true crossing sentence,
+  Previous, the Parasol dependency fix; new `test/engine/hint_reach_test.dart`; walks
+  4.76 steps on average, 32 at most, no fallback.
+
+## The view round, later items (2026-12-01, evening; problem 32 and two rulings)
+
+- The silent piece is a letter in the letters view (`V`; `?` at Christmas), its drawing
+  with faces and on printed maps (`pieceOf(drawnThing:)`, `pieceLetter` = the id).
+- The cards' "+" is the lightbulb (`UiArt.hint`).
+- The object card's sentence for objects of several squares one can be on: the owner's
+  English for the bed with each object's name; es, fr, pl, pt, ro the same meaning.
+
+## Problem 33 (2026-12-01, night)
+
+- GEN-050: only the diving board has a fixed end (Art.md 12.17); the generator, the pack
+  check and a mirrored drawing (`lib/widgets/anchors.dart`) keep its plate on the pool's
+  edge; 25 Hotel cases remade, Very hard seeds 70 -> 5 and 94 -> 4; gates green.
+

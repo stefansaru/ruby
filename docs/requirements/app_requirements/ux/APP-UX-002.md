@@ -23,7 +23,7 @@ None yet.
 
 ## Related Requirements
 - [APP-UX-003](../../app_requirements/ux/APP-UX-003.md) — Plain, Exact Clue Wording
-- [APP-GAM-006](../../app_requirements/gam/APP-GAM-006.md) — Hint Ladder
+- [APP-GAM-006](../../app_requirements/gam/APP-GAM-006.md) — Hints on the Grid
 
 ## Related Docs
 - [Hints.md](../../../features/Hints.md)

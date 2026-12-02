@@ -7,6 +7,7 @@ import 'package:ruby/data/settings.dart';
 import 'package:ruby/engine/atoms.dart';
 import 'package:ruby/engine/case_text.dart';
 import 'package:ruby/engine/clue.dart';
+import 'package:ruby/engine/hint_story.dart';
 import 'package:ruby/engine/logic_solver.dart';
 import 'package:ruby/engine/model.dart';
 import 'package:ruby/engine/openings.dart';
@@ -193,8 +194,44 @@ void main() {
       expect(() => s.select(99), throwsRangeError);
     });
 
+    test('a square that fits every statement of the card and is still '
+        'wrong is told apart', () {
+      // Owner, 2026-12-01: all ticks and a wrong square looked like done.
+      var found = 0;
+      for (final text in casePacks['easy']!.take(30)) {
+        final c = parseCase(text);
+        final answer = c.solution!;
+        for (var p = 0; p < c.people.length; p++) {
+          if (p == c.victim) continue;
+          final s = CaseSession(c);
+          // Nobody placed: nothing to say.
+          expect(s.fitsButMisplaced(p), isFalse);
+          s.place(p, answer[p]);
+          expect(s.fitsButMisplaced(p), isFalse, reason: 'the right square');
+          for (final cell in c.cells) {
+            final x = cell.index;
+            if (!c.canOccupy(x) || x == answer[p]) continue;
+            final t = CaseSession(c)..place(p, x);
+            final mine = t.statementsOf(p);
+            final allMet =
+                mine.isNotEmpty &&
+                mine.every((Clue k) => t.markOf(k) == ClueMark.met);
+            expect(t.fitsButMisplaced(p), allMet, reason: '${c.id} $p $x');
+            if (allMet) found++;
+          }
+        }
+        // The victim never gets the line.
+        final v = CaseSession(c)..place(c.victim, answer[0]);
+        expect(v.fitsButMisplaced(c.victim), isFalse);
+      }
+      expect(found, greaterThan(20));
+    });
+
     test('a card shows the statements, then as many extras as were opened', () {
-      final c = parseCase(casePacks['tutorial']!.first);
+      // The first very easy case whose first person has one more to say.
+      final c = casePacks['tutorial']!
+          .map(parseCase)
+          .firstWhere((CaseDef c) => c.extras.any((Clue x) => x.subject == 0));
       final s = CaseSession(c);
       final needed = c.clues.where((Clue x) => x.subject == 0).length;
       final extras = s.extrasOf(0).length;
@@ -261,15 +298,16 @@ void main() {
           final lie = h.lie!;
           final liar = c.people[c.clues[lie].subject!].name;
           final falsehood = describeClue(c, c.clues[lie]);
-          final lines = describeHint(c, h.person, h.because, lie: lie);
+          final lines = <String>[
+            for (final step in hintWalk(c, s.pos, h).steps) step.text,
+          ];
+          // The walk starts from which statement is false.
           expect(
-            lines,
-            contains("The false statement is **$liar**'s: $falsehood"),
+            lines.first,
+            endsWith("The false statement is **$liar**'s: $falsehood"),
           );
-          expect(lines, isNot(contains('**$liar** said: $falsehood')));
-          if (h.person == c.clues[lie].subject) {
-            expect(lines.join(), isNot(contains('statements and the crossed')));
-            expect(lines.join(), contains('With that and the crossed-out'));
+          for (final line in lines) {
+            expect(line, isNot(contains('**$liar** said: $falsehood')));
           }
           s.place(h.person, h.cell);
         }
@@ -295,7 +333,8 @@ void main() {
     test('a square is named with its grid', () {
       final grid = c.grids[1].label;
       expect(c.placeLabel(second), '${c.cellLabel(second)} ($grid)');
-      expect(describeWrong(c, 0, second), contains('($grid)'));
+      expect(words.square(c, second), endsWith(' ($grid)'));
+      expect(words.square(c, second), startsWith('column 1, row 1'));
       expect(
         describeStep(c, LogicStep(Technique.single, person: 0, placed: second)),
         allOf(contains('($grid)'), contains('there are taken')),
@@ -307,19 +346,13 @@ void main() {
         ),
         startsWith('**Row 1** of the $grid must hold someone'),
       );
-      expect(
-        describeHint(c, 0, const <LogicStep>[], square: second).last,
-        contains('($grid)'),
-      );
     });
 
     test('with one grid the square stands alone', () {
       final one = parseCase(starterCase);
       expect(one.placeLabel(at(one, 2, 2)), 'B2');
-      expect(
-        describeWrong(one, 0, at(one, 2, 2)),
-        '**Anna** was not on **B2**.',
-      );
+      expect(words.square(one, at(one, 2, 2)), 'column 2, row 2');
+      // The letters are the notation of tools and lesson keys only.
       expect(colLabel(0), 'A');
       expect(colLabel(25), 'Z');
     });
@@ -380,11 +413,11 @@ void main() {
             titleIndex: titleIndex,
           );
       expect(
-        () => make(grids: <(int, int)>[(12, 12), (3, 3)]),
+        () => make(grids: <(int, int)>[(15, 15), (3, 3)]),
         throwsA(
           isA<ArgumentError>()
               .having((ArgumentError e) => e.name, 'name', 'grids')
-              .having((ArgumentError e) => e.invalidValue, 'value', 15),
+              .having((ArgumentError e) => e.invalidValue, 'value', 18),
         ),
       );
       expect(

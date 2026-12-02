@@ -69,3 +69,17 @@ expert.
 On 2026-11-25 (audit) `RandomCases.make` began running `checkShipped` on each case it
 returns. Measured again the same way: tutorial 6 ms median (42 worst), easy 9 (70),
 normal 98 (461), hard 44 (1018), expert 122 (1081). The check costs nothing visible.
+
+## 2026-12-01, same machine: seven packs and the Very hard tier
+
+No new table here; the measurements of that day are written beside the rules they
+explain in `docs/Levels.md` (sections on the Very hard tier and the additions of
+2026-12-01). In short, from there: the seven packs (1200 cases) were made again in a few
+minutes, Very hard alone in 4 minutes 37 seconds and the Christmas pack in 2 minutes 33
+seconds, so the dry-run gate now takes minutes. A Very hard case made on request: of 80
+seeds on the desktop, 28 gave a case within a second, 51 within a minute and the rest ran
+past a minute; hence the 30-second limit per seed (`RandomCases.seedLimit` in
+`lib/services/random_case.dart`).
+
+Still not measured: anything on a phone (the hint, which runs on the device since
+2026-11-25; a random case of any tier; memory), and release-mode numbers.

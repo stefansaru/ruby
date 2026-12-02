@@ -1,0 +1,271 @@
+// A language that is English with a mark in front of everything it says.
+//
+// It is how the tests prove that every word on a screen comes from the
+// wording (APP-L10N-002): with this language in use, a text on screen
+// that does not start with the mark was written somewhere else.
+//
+// The getters below are every `String get` of lib/engine/lang/words.dart;
+// test/lang/layer_test.dart fails when one is missing here.
+import 'package:ruby/engine/clue.dart';
+import 'package:ruby/engine/lang/en/en_gb.dart';
+import 'package:ruby/engine/lang/lang.dart';
+import 'package:ruby/engine/logic_solver.dart';
+import 'package:ruby/engine/model.dart';
+import 'package:ruby/engine/story.dart';
+import 'package:ruby/engine/tier.dart';
+
+/// What every string of [MarkedWording] starts with.
+const String mark = '\u00A4';
+
+String _m(String s) => '$mark$s';
+
+/// The getters this file marks, by name: for the test that keeps it whole.
+const List<String> markedGetters = <String>[
+  'hintLastButton',
+  'hintPreviousButton',
+  'glossaryLabel',
+  'objectsHeading',
+  'appTitle',
+  'christmasTitleBar',
+  'lessonsLabel',
+  'solvedMark',
+  'menuLabel',
+  'headsLabel',
+  'lettersLabel',
+  'languageLabel',
+  'gridNumbersLabel',
+  'soundLabel',
+  'licensesLabel',
+  'randomLabel',
+  'randomMaking',
+  'randomMakingLong',
+  'randomCancel',
+  'randomAnother',
+  'noticeBlocked',
+  'noticeMisfit',
+  'noticeSolved',
+  'noticeNoRandomCase',
+  'hintButton',
+  'restartButton',
+  'restartAsk',
+  'restartClear',
+  'restartCancel',
+  'closeButton',
+  'zoomResetButton',
+  'moreButton',
+  'fitsMark',
+  'doesNotFitMark',
+  'caseSolved',
+  'nextCase',
+  'nextLesson',
+  'backToList',
+  'walkSkip',
+  'walkNext',
+  'walkDone',
+  'walkYourMove',
+];
+
+class MarkedWording extends WordingEnGb {
+  const MarkedWording();
+
+  /// It takes the place of a language that is not written yet, so that no
+  /// real one is hidden while it is in use.
+  @override
+  Language get language => Language.ro;
+
+  @override
+  bool get ready => true;
+
+  @override
+  String get glossaryLabel => _m(super.glossaryLabel);
+  @override
+  String get objectsHeading => _m(super.objectsHeading);
+  @override
+  String get appTitle => _m(super.appTitle);
+  @override
+  String get christmasTitleBar => _m(super.christmasTitleBar);
+  @override
+  String get lessonsLabel => _m(super.lessonsLabel);
+  @override
+  String get solvedMark => _m(super.solvedMark);
+  @override
+  String get menuLabel => _m(super.menuLabel);
+  @override
+  String get headsLabel => _m(super.headsLabel);
+  @override
+  String get lettersLabel => _m(super.lettersLabel);
+  @override
+  String get languageLabel => _m(super.languageLabel);
+  @override
+  String get gridNumbersLabel => _m(super.gridNumbersLabel);
+  @override
+  String get soundLabel => _m(super.soundLabel);
+  @override
+  String get hintLastButton => _m(super.hintLastButton);
+  @override
+  String get hintPreviousButton => _m(super.hintPreviousButton);
+  @override
+  String get licensesLabel => _m(super.licensesLabel);
+  @override
+  String get randomLabel => _m(super.randomLabel);
+  @override
+  String get randomMaking => _m(super.randomMaking);
+  @override
+  String get randomMakingLong => _m(super.randomMakingLong);
+  @override
+  String get randomCancel => _m(super.randomCancel);
+  @override
+  String get randomAnother => _m(super.randomAnother);
+  @override
+  String get noticeBlocked => _m(super.noticeBlocked);
+  @override
+  String get noticeMisfit => _m(super.noticeMisfit);
+  @override
+  String get noticeSolved => _m(super.noticeSolved);
+  @override
+  String get noticeNoRandomCase => _m(super.noticeNoRandomCase);
+  @override
+  String get hintButton => _m(super.hintButton);
+  @override
+  String get restartButton => _m(super.restartButton);
+  @override
+  String get restartAsk => _m(super.restartAsk);
+  @override
+  String get restartClear => _m(super.restartClear);
+  @override
+  String get restartCancel => _m(super.restartCancel);
+  @override
+  String get closeButton => _m(super.closeButton);
+  @override
+  String get zoomResetButton => _m(super.zoomResetButton);
+  @override
+  String get moreButton => _m(super.moreButton);
+  @override
+  String get fitsMark => _m(super.fitsMark);
+  @override
+  String get doesNotFitMark => _m(super.doesNotFitMark);
+  @override
+  String get caseSolved => _m(super.caseSolved);
+  @override
+  String get nextCase => _m(super.nextCase);
+  @override
+  String get nextLesson => _m(super.nextLesson);
+  @override
+  String get backToList => _m(super.backToList);
+  @override
+  String get walkSkip => _m(super.walkSkip);
+  @override
+  String get walkNext => _m(super.walkNext);
+  @override
+  String get walkDone => _m(super.walkDone);
+  @override
+  String get walkYourMove => _m(super.walkYourMove);
+  // ---- names ----
+  @override
+  String name(NameKind kind, String key, {String? place}) =>
+      _m(super.name(kind, key, place: place));
+  @override
+  String personName(Person person) => person.name;
+  @override
+  String caseTitle(String caseId, String stored) =>
+      _m(super.caseTitle(caseId, stored));
+
+  // ---- a case ----
+  @override
+  String clue(CaseDef c, Clue clue, Mode mode, [Find? about]) =>
+      _m(const WordingEnGb().clue(c, clue, mode, about));
+  @override
+  List<String> rules(CaseDef c, Mode mode) =>
+      const WordingEnGb().rules(c, mode).map(_m).toList();
+  @override
+  String ruleLine(String rule) => _m(super.ruleLine(rule));
+  @override
+  String victimLine(CaseDef c, Mode mode) =>
+      _m(const WordingEnGb().victimLine(c, mode));
+  @override
+  String solvedLine(CaseDef c, List<int> pos, Mode mode) =>
+      _m(const WordingEnGb().solvedLine(c, pos, mode));
+  @override
+  String pieceTitle(CaseDef c, int p, Mode mode) =>
+      _m(const WordingEnGb().pieceTitle(c, p, mode));
+  @override
+  String traitsNote(Iterable<String> traits) =>
+      traits.isEmpty ? '' : _m(const WordingEnGb().traitsNote(traits));
+  @override
+  List<String> howToPlay(Mode mode) =>
+      const WordingEnGb().howToPlay(mode).map(_m).toList();
+  @override
+  String square(CaseDef c, int cell) => const WordingEnGb().square(c, cell);
+
+  // ---- hints ----
+  @override
+  String step(CaseDef c, LogicStep s, Mode mode, int? lie) =>
+      _m(const WordingEnGb().step(c, s, mode, lie));
+  @override
+  String hintTaken(CaseDef c, int person, Mode mode) =>
+      _m(const WordingEnGb().hintTaken(c, person, mode));
+  @override
+  String hintOneLeft(CaseDef c, int person, Mode mode) =>
+      _m(const WordingEnGb().hintOneLeft(c, person, mode));
+  @override
+  String hintOnlyLeft(CaseDef c, int person, Mode mode) =>
+      _m(const WordingEnGb().hintOnlyLeft(c, person, mode));
+  @override
+  String hintWrongStatement(CaseDef c, int person, int clue, Mode mode) =>
+      _m(const WordingEnGb().hintWrongStatement(c, person, clue, mode));
+  @override
+  String hintWrongClash(
+    CaseDef c,
+    int person,
+    int other,
+    Clash clash,
+    Mode mode,
+  ) => _m(const WordingEnGb().hintWrongClash(c, person, other, clash, mode));
+  @override
+  String hintNotAmong(CaseDef c, int person, Mode mode) =>
+      _m(const WordingEnGb().hintNotAmong(c, person, mode));
+  @override
+  String hintTakeOff(CaseDef c, int person, Mode mode) =>
+      _m(const WordingEnGb().hintTakeOff(c, person, mode));
+  @override
+  String hintStepOf(int number, int of) => _m(super.hintStepOf(number, of));
+
+  // ---- the glossary ----
+  @override
+  String termTitle(String id) => _m(super.termTitle(id));
+  @override
+  String termText(String id, Mode mode) => _m(super.termText(id, mode));
+  @override
+  String objectSits(String object) => _m(super.objectSits(object));
+  @override
+  String objectBlocks(String object) => _m(super.objectBlocks(object));
+  @override
+  String objectCovers(
+    String object,
+    int squares, {
+    int? most,
+    bool sit = true,
+  }) => _m(super.objectCovers(object, squares, most: most, sit: sit));
+
+  // ---- the lessons ----
+  @override
+  String lessonString(String english, [String? lessonId]) => _m(english);
+  @override
+  String? lessonWord(String key, String? form, CaseDef c, Mode mode) =>
+      const WordingEnGb().lessonWord(key, form, c, mode);
+
+  // ---- screens ----
+  @override
+  String tierLabel(Tier tier) => _m(super.tierLabel(tier));
+  @override
+  String modeLabel(Mode mode) => _m(super.modeLabel(mode));
+  @override
+  String packLine(String place, String size, int people, Mode mode) =>
+      _m(const WordingEnGb().packLine(place, size, people, mode));
+  @override
+  String noticeMisplaced(CaseDef c, int person, Mode mode) =>
+      _m(super.noticeMisplaced(c, person, mode));
+  @override
+  String noticeFitsButWrong(CaseDef c, int person, Mode mode) =>
+      _m(super.noticeFitsButWrong(c, person, mode));
+}

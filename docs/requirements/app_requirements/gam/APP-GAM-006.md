@@ -1,30 +1,58 @@
-# APP-GAM-006 — Hint Ladder
+# APP-GAM-006 — Hints on the Grid
 
 **Tags:** Gameplay, Hints
-**Status:** ⚠️ Partial (2026-11-25)
+**Status:** 🟡 Built, copy proposed, not yet judged by the owner on a phone (rewritten 2026-12-01; until then "Hint Ladder", see docs/History.md)
+**Checked by tests:** yes (a test whose name starts with the id; `test/requirements_test.dart`, 2026-12-01)
 **NORM Sources:** (derived; no normative register exists yet)
 
 ## Requirement
-Three hints of rising value: show the squares a chosen suspect can still occupy; point to the person or line the next step concerns and name the technique; explain the next step in words and offer to place it. Each hint is the logical solver's next step from the current board. If the board is already wrong, the hint says what is wrong first. Hints are free: no price, no balance, no limit per day (2026-11-25; the coin economy of APP-GAM-007 is retired with the ads).
+A hint is told **on the game's own grid**, one reason at a time. There is no hint page.
+
+The lamp starts a walk about the next person the logic can place from the board as it stands. Every square where that person could still be carries a small mark with their letter. Each step gives one reason, as a sentence in a bar above the cards, and takes away the marks that reason rules out:
+
+1. first the person's **own statements** that speak of a square by itself, in the order of their card ("She was beside a boat" leaves the marks round the boat; "She was in column 2" leaves those in that column);
+2. then the rows and columns of the people already placed;
+3. then whatever else the solver needed, its own steps replayed, with the steps about another person that a step rests on.
+
+**One step per statement** (owner, 2026-12-01): a step takes away the squares of everyone the statement rules out, all at once, each as a small struck mark with that person's letter; a sentence is never shown in two steps in a row. A step that speaks of a line, an area or a square **lights it**: a row or column it names as a band, a crossing square or the square of a placed person as a lit square, an area with its outline, the objects it names ringed. Every sentence shown is true of what is drawn: "every square left for Cora is in one line" is said only when they are in one line, and names it; when they only cross, the step names the squares it rules out ("...in the same row or column as **column 4, row 2**"). A step that rests on others having left a row or column ("Row 1 must hold someone, and only Bea can still be there") is told after the steps that took each of them out of it.
+
+A step that would remove nothing is not told. The marks are **black while more than one square is left and green when one is left**. Nothing is placed for the player: they tap the green mark themselves.
+
+The lamp again, or "Next", shows the next step. The bar is laid out as the owner asked (2026-12-01): "Step n of m" on top; the sentence with "Last step" (on a long walk) and Close beside it; **Previous** and Next under it. Previous goes back one step with the marks exactly as they were; it is off on the first step, and Next is not there on the last. Placing or lifting anybody, starting again or leaving ends the walk; asking again starts a new one from the new board.
+
+If a piece stands on a wrong square the hint is about that piece: it says **why** it is wrong (a statement of theirs the square breaks, quoted; or the row or column of somebody placed right, or the no-touch rule; or, when the square fits their own statements, the steps that rule it out), and always ends "Take **Cora** off this square and place her elsewhere."
+
+The walk decides nothing by itself: every mark it removes is ruled out by a statement's own truth test or by a step of the logic solver (GEN-026). Hints are free: no price, no balance, no limit (2026-11-25).
 
 ## Why
-The well-reviewed newcomers all explain the step. A hint that only gives the answer teaches nothing and ends the puzzle.
+Owner, 2026-12-01, with screenshots `input/problem15` to `problem18`: "the hint should progressively show on the map depending on which character is next to be placed, the remaining places where that character can be, by gradually removing from the available options, using respective justifications. In the case of Cora [...] I think we should first indicate the tiles around the boat, and then highlight the column B, leaving only the single tile for Cora" / "we should simply show the grid around the boat, with letters 'C' indicating that there is a possibility to be beside the boat in the given square. The letter 'C' should have black background if it's more than one option." / "In case of a wrongly placed character, we should tell in the hint why the character is wrongly placed. We should then state remove it from that tile and place the character elsewhere". Ruled by question: on the game's own grid; when one square is left its mark turns green and the player taps it.
+
+Owner, 2026-12-01, with `input/problem24` to `problem29`: "steps 2 and 3 show the same sentence" (one statement told once per person) ruled "one step per statement: a step removes the squares for everyone that statement rules out, all at once, each mark with its letter"; "Every square left for Cora is in one line" with no line visible (and the two squares only crossed) ruled "highlight it", for every sentence that speaks of a line, area or square; "the walk needs a Previous button", with the layout above. The owner took "The Wrong Parasol" for a case that needs a guess: it does not (the logic solver finishes it; the walk had left out the step about the victim in column 5 that "only Bea can still be in row 1" rests on).
 
 ## Acceptance Criteria
-- [ ] The three hints exist and none has a price or a limit
-- [ ] A hint never reads the stored solution to decide what to say, except to detect a wrong board
-- [ ] The explanation names a technique from Techniques.md and a square by its coordinates
-- [ ] Place happens only when the player presses it
-- [ ] A hint can be reread until the board changes
+- [x] The walk of every hint of every shipped case and lesson only removes squares, removes none the person could be on, and ends on the square of the solution (`test/engine/hint_walk_test.dart`)
+- [x] Own statements come first, in card order
+- [x] A wrong placement gets a reason of one of the three kinds and the closing instruction
+- [x] Marks: one per square left, black, and green when one is left (`test/screens/hint_bar_test.dart`)
+- [x] The bar has the sentence, "Step n of m", Next and Close; a placement ends the walk
+- [x] One step per statement, everyone's struck marks with their letters; never the same sentence twice in a row, over every walk of every shipped case and from sampled boards (`test/engine/hint_walk_test.dart`, `test/engine/hint_reach_test.dart`, 2026-12-01)
+- [x] Lines, crossing squares, placed squares, areas lit; a crossing step says the truth (`test/engine/hint_reach_test.dart`)
+- [x] A row or column only one person can still be in is told after the steps that took the others out of it ("The Wrong Parasol", `test/engine/hint_reach_test.dart`)
+- [x] Previous, with the marks as they were; the layout of the bar (`test/screens/hint_bar_test.dart`)
+- [ ] The owner approves the new sentences of the crossing step and the word "Previous" (2026-12-01)
+- [x] Nothing is placed by a hint
+- [ ] The owner approves the sentences (TODO 128) and judges the walk on a phone (TODO 127)
+- [ ] The name of the technique in a step, and a hint about a person the player chooses (the old ladder's ideas; TODO 24, 25)
 
 ## Implementation
-A draft is built (2026-11-25), free: one hint button; the first tap says who to look at and gives any step that cannot be read off the grid, the second tap gives the square; the hint card has a close button; a wrong placement is named first (`CaseSession.hint`, `lib/engine/session.dart`). Missing: the three separate steps, "show squares", the technique's name in the hint, the Place button, approved hint sentences, and the reason a wrong placement is wrong. See [Hints.md](../../../features/Hints.md).
+`hintWalk` in `lib/engine/hint_story.dart` builds a `HintWalk` from `CaseSession.hint` (`lib/engine/session.dart`); the sentences are members of `Wording` (`lib/engine/lang/en/en_story.dart`). `CaseGrid.marks` in `lib/widgets/case_grid.dart` draws the marks and what a step lights; `_hintBar` in `lib/screens/case_screen.dart` is the bar. Lesson 2 teaches it (`Act.hint`, `Act.hintNext`).
 
 ## Related Tests
-`test/engine/session_test.dart` covers the session the draft hint comes from. No test cites this requirement.
+`test/engine/hint_walk_test.dart`, `test/engine/hint_reach_test.dart`, `test/screens/hint_bar_test.dart`, `test/screens/lesson_test.dart`, `test/lang/walk_test.dart`.
 
 ## Related Requirements
 - [APP-GAM-007](../../app_requirements/gam/APP-GAM-007.md) — Hint Economy: One Coin Balance (retired 2026-11-25)
+- [APP-GAM-015](../../app_requirements/gam/APP-GAM-015.md) — Right or Wrong Is Shown at Once
 - [APP-QAL-004](../../app_requirements/qal/APP-QAL-004.md) — A Hint Arrives Quickly
 
 ## Related Docs

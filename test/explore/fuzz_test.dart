@@ -164,7 +164,15 @@ void main() {
     final rnd = Random(37);
     for (final tier in Tier.values) {
       for (var n = 0; n < 3 * depth; n++) {
-        final text = RandomCases.make(tier, rnd.nextInt(1 << 30));
+        // A very hard case from a seed of its own can take many minutes
+        // (measured 2026-12-01: this test ran for over forty). The seeds
+        // below were measured to give one in a few seconds each; the game
+        // itself gives up a slow seed after half a minute
+        // (`RandomCases.seedLimit`).
+        final seed = tier == Tier.huge
+            ? quickHugeSeeds[n % quickHugeSeeds.length]
+            : rnd.nextInt(1 << 30);
+        final text = RandomCases.make(tier, seed, tries: 1);
         final what = '${tier.name} case\n$text';
         expect(checkShipped(text, tier), isNull, reason: what);
         final c = parseCase(text);
@@ -243,6 +251,20 @@ void main() {
           );
         } else if (roll < 75) {
           await tester.tap(find.byTooltip('Hint'));
+          await tester.pumpAndSettle();
+          // The hint is told on the grid: sometimes step on, sometimes
+          // close it, sometimes leave it open for the taps that follow.
+          expect(tester.takeException(), isNull, reason: '$tier hint $step');
+          final next = find.byKey(const ValueKey<String>('hint-next'));
+          final close = find.byKey(const ValueKey<String>('hint-close'));
+          final what = rnd.nextInt(3);
+          if (what == 0 && next.evaluate().isNotEmpty) {
+            await tester.tap(next, warnIfMissed: false);
+            await tester.pumpAndSettle();
+          } else if (what == 1 && close.evaluate().isNotEmpty) {
+            await tester.tap(close, warnIfMissed: false);
+            await tester.pumpAndSettle();
+          }
         } else if (roll < 85) {
           final card = find.byKey(
             ValueKey<String>(

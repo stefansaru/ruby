@@ -73,31 +73,40 @@ A statement about one person rules out every square where it would be false.
 A person has one square left. Place them, then rule out the rest of their row and column
 (on their grid) for everybody else.
 
-*Example.* Only one chair is still free for Anna, at B2. She goes there; nobody else can be
-in row 2 or column B.
+*Example.* Only one chair is still free for Anna, in column 2, row 2. She goes there;
+nobody else can be in row 2 or column 2.
 
-*Hint.* "Anna can only be at B2. Place her and cross out row 2 and column B."
+*Hint.* "Anna can only be in column 2, row 2. Place her and cross out row 2 and column 2."
 
 ### 3. Last in line (weight 2)
 
 A row or column that must hold someone has squares left for only one person. That person
 is in that line.
 
-*Example.* In column A, the shelf and the table block two squares and everyone but Cora has
-been ruled out of the other two. Cora is in column A.
+*Example.* In column 1, the shelf and the table block two squares and everyone but Cora has
+been ruled out of the other two. Cora is in column 1.
 
-*Hint.* "Someone has to be in column A, and only Cora still can be."
+*Hint.* "Someone has to be in column 1, and only Cora still can be."
 
 ### 4. Intersection (weight 3)
 
 Take the squares still open for one person. Any square that shares a row or column with
 *every one* of them cannot hold anybody else: wherever that person ends up, it is blocked.
 
-*Example.* Ben is on one of two rugs, at B2 or B5. Both are in column B, so nobody else is
-in column B. If the rugs were at B2 and E5 instead, the two "crossing" squares B5 and E2
-would be ruled out for everyone else.
+*Example.* Ben is on one of two rugs, in column 2, row 2 or column 2, row 5. Both are in
+column 2, so nobody else is in column 2. If the rugs were in column 2, row 2 and column 5,
+row 5 instead, the two "crossing" squares (column 2, row 5 and column 5, row 2) would be
+ruled out for everyone else.
 
-*Hint.* "Ben is at B2 or B5. Either way, column B is his."
+*Hint.* "Ben is in column 2, row 2 or row 5. Either way, column 2 is his."
+
+*In a hint walk* (2026-12-01, owner's problem 26): when the squares are in one line the
+step says "Every square left for **Ben** is in **column 2**, so nobody else can be in that
+column." and lights the column; when they only cross it says "Every square left for
+**Ben** is in the same row or column as **column 2, row 5** and **column 5, row 2**, so
+nobody else can be on those squares." and lights those squares. *Why:* "is in one line"
+was said of two squares that only crossed, and the player could not see which line. The
+solver records the line in `LogicStep.line` when there is one.
 
 ### 5. Pair (weight 3)
 
@@ -107,17 +116,18 @@ left that goes with it (and does not share its row or column).
 *Example.* "Dana was in a row above Eli." Eli can only be in rows 1 to 3, so Dana is in
 row 1 or 2. And since someone must be above Eli, Eli is not in row 1.
 
-*Hint.* "Look at Dana's statement about Eli: Dana at D4 would leave Eli nowhere to stand."
+*Hint.* "Look at Dana's statement about Eli: Dana in column 4, row 4 would leave Eli
+nowhere to stand."
 
 ### 6. Subset (weight 4)
 
 Two (or three) people whose open squares all lie in the same two (three) rows of one grid
 take those rows between them; nobody else can be in them. The same for columns.
 
-*Example.* Anna is on a chair and Ben on a rug; the chairs and rugs are all in columns A and
-B. Anna and Ben fill columns A and B in some order, so Cora is not in either.
+*Example.* Anna is on a chair and Ben on a rug; the chairs and rugs are all in columns 1 and
+2. Anna and Ben fill columns 1 and 2 in some order, so Cora is not in either.
 
-*Hint.* "Anna and Ben share columns A and B between them. Nobody else fits there."
+*Hint.* "Anna and Ben share columns 1 and 2 between them. Nobody else fits there."
 
 ### 7. Counting (weight 5)
 
@@ -140,10 +150,10 @@ was not there."
 Suppose a person is on one of their last two or three squares and follow the techniques
 above. If that ends in a contradiction, the square is ruled out.
 
-*Example.* Gus is at C4 or F4. If Gus were at C4, Hana would have to be in column F, which
-would leave nobody for row 6. So Gus is at F4.
+*Example.* Gus is in row 4, in column 3 or column 6. If Gus were in column 3, Hana would
+have to be in column 6, which would leave nobody for row 6. So Gus is in column 6, row 4.
 
-*Hint.* "Try Gus at C4 and see what happens to row 6."
+*Hint.* "Try Gus in column 3, row 4 and see what happens to row 6."
 
 ### 9. Liar split (weight 10)
 
@@ -151,20 +161,21 @@ Only in a case with the rule "exactly one statement is false". Take each stateme
 suppose it is the false one (and all the others true), and solve. The case is solved by
 logic when every supposition but one ends in a contradiction and that one solves.
 
-*Hint.* "Suppose Ben's statement is the false one. Then Anna and Cora both need B2."
+*Hint.* "Suppose Ben's statement is the false one. Then Anna and Cora both need column 2, row 2."
 
 ## Which tier needs what
 
 A case belongs to the tier whose range contains the hardest technique it needed (`Tier` in
-`lib/gen/gen_config.dart`).
+`lib/engine/tier.dart`, since 2026-11-25; `lib/gen/gen_config.dart` re-exports it).
 
 | Tier | Hardest technique needed is between |
 |---|---|
-| tutorial | clue and single |
+| tutorial ("Very easy") | clue and single |
 | easy | clue and single |
 | normal | last in line and pair |
 | hard | subset and counting |
 | expert | what if and liar split |
+| huge ("Very hard") | subset and liar split (owner, 2026-11-27: the tier about size, grids of 10 to 12; `docs/Levels.md` section 3) |
 
 Tutorial and easy have the same range on purpose (GEN-032, 2026-11-24): a tutorial case is a small easy case, and in both every step can be read off the grid: a statement, or the rows and columns of people already placed.
 
@@ -177,14 +188,21 @@ turns out easier is thrown away and drawn again.
 
 A hint is the next step the solver would take from the player's current placements: the
 solver accepts squares already decided (`fixed`) and continues from there. If the player's
-placements contradict the clues, the solver reports a contradiction instead of a step, and
-the hint becomes "something already placed is wrong". The step record exists today
+placements contradict the clues, the solver reports a contradiction instead of a step; the
+game then names the wrong piece, says why (`WrongReason`: one of its own statements, a clash
+with somebody placed right, or the steps of the walk) and asks for it to be taken off
+(`lib/engine/hint_story.dart`). The step record exists today
 (`LogicStep`: technique, person, clue index, square placed, the row or column of a
 "last in line" step (`line`), squares ruled out). Since 2026-11-25 `LogicResult` also has
 `lie`, the index of the false statement in a solved liar case.
 `dart run tool/show_case.dart <tier> <n> --answer` prints the steps of any shipped case. A
-draft hint exists (`CaseSession.hint`, `describeHint`); its sentences are `describeStep`,
-not the proposals above; the ladder is not built (`docs/features/Hints.md`, 2026-11-25).
+hint exists (`CaseSession.hint`, and since 2026-12-01 `hintWalk`, which tells it on the
+game's own grid step by step: the squares one person can still be on, each reason taking
+some away, in a bar on the case screen with "Step n of m"; there is no hint page since that
+day). Its sentences are `describeStep` and the `hint...` members of the wording, not the
+proposals above, and the technique is not named to the player
+(`docs/features/Hints.md`). The proposals above were written on 2026-11-24 with lettered
+columns; their squares were renamed to the game's "column 2, row 3" on 2026-12-01.
 
 ## Limits, stated honestly
 

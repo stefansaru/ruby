@@ -59,8 +59,14 @@ void main() {
         find.byKey(ValueKey<String>('person-${c.people[p].id}')),
       );
       await tester.pumpAndSettle();
-      await tester.tap(
-        find.byKey(ValueKey<String>('person-${c.people[p].id}')),
+      // On the token, not the middle of the card: a key word of a statement
+      // there is a link to the glossary, and where it falls depends on the
+      // case.
+      await tester.tapAt(
+        tester.getTopLeft(
+              find.byKey(ValueKey<String>('person-${c.people[p].id}')),
+            ) +
+            const Offset(30, 30),
       );
       await tester.pumpAndSettle();
       await tapCell(tester, c, c.solution![p]);
@@ -132,6 +138,13 @@ void main() {
     pos[0] = pos[1];
     pos[1] = swap;
     for (var p = 0; p < c.people.length; p++) {
+      // Chosen by their card: after a wrong placement the game does not
+      // move on to the next person by itself (APP-GAM-015).
+      final card = find.byKey(ValueKey<String>('person-${c.people[p].id}'));
+      await tester.ensureVisible(card);
+      await tester.pumpAndSettle();
+      await tester.tapAt(tester.getTopLeft(card) + const Offset(30, 30));
+      await tester.pumpAndSettle();
       await tapCell(tester, c, pos[p]);
     }
     expect(find.text(noticeMisfit), findsOneWidget);
@@ -139,9 +152,9 @@ void main() {
     expect(Progress.solved.value, isEmpty);
   });
 
-  testWidgets('"Next case" opens the next one, "Back to the list" leaves', (
-    tester,
-  ) async {
+  testWidgets('APP-UX-012 "Next case" is one button across the solved card '
+      'and opens the next one; there is no "Back to the list", the back '
+      'arrow leaves', (tester) async {
     screen(tester, const Size(360, 780));
     final pack = casePacks['tutorial']!.take(2).toList();
     await tester.pumpWidget(
@@ -163,13 +176,18 @@ void main() {
     final first = parseCase(pack[0]);
     final second = parseCase(pack[1]);
     await solve(tester, first);
+    // The width of the card, less its frame (owner, 2026-12-01, problem 31).
+    final next = find.byKey(const ValueKey<String>('solved-next'));
+    expect(tester.getSize(next).width, greaterThan(360 - 24 - 2 * 20 - 1));
+    expect(find.text('Back to the list'), findsNothing);
     await tester.tap(find.text('Next case'));
     await tester.pumpAndSettle();
     expect(find.text(second.title), findsOneWidget);
     await solve(tester, second);
     // The last case of a pack has nowhere to go on to.
     expect(find.text('Next case'), findsNothing);
-    await tester.tap(find.text('Back to the list'));
+    expect(find.text('Back to the list'), findsNothing);
+    await tester.pageBack();
     await tester.pumpAndSettle();
     expect(find.text('open'), findsOneWidget);
   });
@@ -215,7 +233,7 @@ void main() {
     await tapCell(tester, two, two.solution![0]);
     expect(
       find.textContaining(
-        '${two.people[0].name}  ·  ${two.placeLabel(two.solution![0])}',
+        '${two.people[0].name}  ·  ${words.square(two, two.solution![0])}',
       ),
       findsOneWidget,
     );
@@ -231,6 +249,10 @@ void main() {
       throw StateError('no case');
     };
     await tester.pumpWidget(const app.DetectiveSudokuApp());
+    await tester.pumpAndSettle();
+    // The lessons are the first tab; the cases start on the second.
+    await tester.tap(find.text('Very easy'));
+    await tester.pumpAndSettle();
     final button = find.byKey(const ValueKey<String>('random-tutorial'));
     await tester.scrollUntilVisible(
       button,
@@ -262,6 +284,49 @@ void main() {
     expect(c.solution, isNotNull);
   });
 
+  testWidgets('GEN-037 a seed that takes too long is given up for the next, '
+      'and the wait ends', (tester) async {
+    // Only "Very hard" has a limit in the game: half a minute a seed.
+    expect(RandomCases.seedLimit(Tier.huge), const Duration(seconds: 30));
+    for (final tier in Tier.values) {
+      if (tier != Tier.huge) expect(RandomCases.seedLimit(tier), isNull);
+    }
+    final normal = RandomCases.seedLimit;
+    addTearDown(() => RandomCases.seedLimit = normal);
+    // A generous limit: the first seed is in time and its case comes back.
+    RandomCases.seedLimit = (Tier tier) => const Duration(minutes: 5);
+    final text = await tester.runAsync(
+      () => RandomCases.inBackground(Tier.tutorial),
+    );
+    expect(isRandomId(parseCase(text!).id), isTrue);
+    // No time at all: every seed is given up, one after the other, and
+    // the wait ends with an error instead of going on for ever.
+    RandomCases.seedLimit = (Tier tier) => Duration.zero;
+    final error = await tester.runAsync(() async {
+      try {
+        await RandomCases.inBackground(Tier.tutorial);
+        return null;
+      } on StateError catch (e) {
+        return e.message;
+      }
+    });
+    expect(error, startsWith('no tutorial case in 40 seeds from '));
+    // Giving up by hand ends it at once, whatever the limit.
+    RandomCases.seedLimit = (Tier tier) => const Duration(minutes: 5);
+    final given = await tester.runAsync(() async {
+      final wait = RandomCases.inBackground(Tier.expert);
+      await Future<void>.delayed(Duration.zero);
+      RandomCases.cancel();
+      try {
+        await wait;
+        return null;
+      } on StateError catch (e) {
+        return e.message;
+      }
+    });
+    expect(given, RandomCases.givenUp);
+  });
+
   testWidgets('the app starts from what the device has saved', (tester) async {
     final first = readHeader(casePacks['tutorial']!.first);
     SharedPreferences.setMockInitialValues(<String, Object>{
@@ -269,7 +334,9 @@ void main() {
       'mode': 'cat',
     });
     await app.main();
-    await tester.pump();
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Very easy'));
+    await tester.pumpAndSettle();
     expect(find.text('Detective Sudoku'), findsOneWidget);
     expect(Progress.solved.value, <String>{first.id});
     expect(Progress.mode.value, Mode.cat);

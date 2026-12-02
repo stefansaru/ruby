@@ -11,6 +11,9 @@ import 'model.dart';
 /// Up to [limit] distinct solutions of [c]. A case is valid when the result
 /// has exactly one entry with `limit: 2`.
 List<List<int>> solveExact(CaseDef c, {int limit = 2}) {
+  if (limit < 1) {
+    throw ArgumentError.value(limit, 'limit', 'must be at least 1');
+  }
   final found = <List<int>>[];
   if (!c.liar) {
     _search(c, c.clues, limit, found);

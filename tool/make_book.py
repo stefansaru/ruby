@@ -1,0 +1,1397 @@
+"""Lays out the printed books (docs/features/Books.md).
+
+Input: output/book/, written by
+    dart run tool/make_book_cases.dart
+    RUBY_BOOK=output/book flutter test test/book/book_test.dart
+
+Output: output/<yyyymmdd_hhmmss>/ with
+    kdp_docx/  kdp_pdf/     paperback interiors, mirrored margins, no bleed
+    etsy_docx/ etsy_pdf/    downloads to print at home, even margins
+    etsy_promo_docx/ etsy_promo_pdf/   square pages for the shop listing
+each book in A4 and in US Letter. The PDFs are exported from the DOCX files
+by Word itself, so the two always show the same pages.
+
+    py -3 tool/make_book.py [--books detective,cat,christmas] [--sample N]
+                            [--sizes a4,letter] [--no-pdf]
+
+Every word of a puzzle comes from the engine through book.json; this file
+holds only the words of the book itself (titles, headings), all proposed
+copy for the owner to approve.
+"""
+
+import argparse
+import datetime
+import io
+import json
+import os
+import subprocess
+import sys
+
+from docx import Document
+from docx.enum.table import WD_CELL_VERTICAL_ALIGNMENT, WD_TABLE_ALIGNMENT
+from docx.enum.text import WD_ALIGN_PARAGRAPH, WD_BREAK
+from docx.oxml import OxmlElement
+from docx.oxml.ns import qn
+from docx.shared import Inches, Pt, RGBColor
+from PIL import Image, ImageDraw, ImageFont
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+SRC = os.path.join(ROOT, 'output', 'book')
+ART = os.path.join(ROOT, 'assets', 'art')
+
+# The faces of the books are the four of the game, each in the job it has
+# there (lib/theme/faces.dart; owner, 2026-12-01: "Use the game's pixel
+# fonts"). All four are under the SIL Open Font License 1.1 and ship in
+# assets/fonts with their licences in assets/licenses.
+FONTS = os.path.join(ROOT, 'assets', 'fonts')
+TEXT = 'VT323'            # all running text
+BOLD = 'Jersey 15'        # everything bold: a face, not a weight
+TEXT_FILE = os.path.join(FONTS, 'VT323-Regular.ttf')
+BOLD_FILE = os.path.join(FONTS, 'Jersey15-Regular.ttf')
+DISC_FILE = os.path.join(FONTS, 'GeistPixel-Square.ttf')  # a letter on a disc
+
+# VT323 is drawn small for its size: text is set this much larger than the
+# size a page asks for (the game's own factor is 1.3, `textFactor`; on paper
+# 1.25 was chosen by looking at pages, 2026-12-01).
+TEXT_FACTOR = 1.25
+# Jersey 15 beside VT323 at the same nominal size (`boldRatio`).
+BOLD_RATIO = 0.92
+# VT323 gives a space the full width of a letter; the game draws a space
+# 0.16 of the size narrower (`textWordGap`) and so do the books.
+WORD_GAP = 0.16
+
+# The words of the books themselves. Proposed copy (owner to approve); the
+# title is the game's working title and changes with it (TODO 49).
+BOOKS = {
+    'detective': {
+        'title': 'Detective Sudoku',
+        'sub': 'Murder mystery logic puzzles',
+        'who': 'suspects',
+        'line': 'Everyone says where they were. One of them was alone with '
+                'the victim.',
+        'colour': '1F3A5F', 'accent': 'E0A526',
+        'tips_last': 'The victim says nothing and goes last, on the only '
+                     'square left.',
+    },
+    'cat': {
+        'title': 'Detective Sudoku',
+        'sub': 'Cats and mouse logic puzzles',
+        'who': 'cats',
+        'line': 'Every cat says where it was. One of them found the mouse.',
+        'colour': 'B5541C', 'accent': 'FFD98A',
+        'tips_last': 'The mouse says nothing and goes last, on the only '
+                     'square left.',
+    },
+    'christmas': {
+        'title': 'Detective Sudoku',
+        'sub': 'Christmas logic puzzles',
+        'who': 'suspects',
+        'line': 'Something is lost on Christmas Eve. Everyone says where '
+                'they were. Who found it?',
+        'colour': '9B1B30', 'accent': 'F4E2B8',
+        'tips_last': 'What is lost says nothing and goes last, on the only '
+                     'square left.',
+    },
+}
+
+TIPS = [
+    'Use a pencil. Write a letter on a square when you are sure, and a '
+    'small cross on a square nobody can be on.',
+    'Start with the statements that leave few squares: on an object, a row '
+    'together with a column, a small area.',
+    'Everyone you place closes a row and a column. Cross them out at once.',
+    'A row or a column with one square left must take someone.',
+    'Read a statement again after each placement. One that said little at '
+    'first may now leave a single square.',
+    'Someone who was alone is never in the area you are looking for.',
+]
+
+SIZES = {'a4': (8.27, 11.69), 'letter': (8.5, 11.0)}
+
+# target: margins in inches (inside, outside, top, bottom), picture widths
+# in pixels (map, solved map, glossary picture), JPEG quality.
+TARGETS = {
+    'kdp': {'margins': (0.8, 0.55, 0.6, 0.7), 'mirror': True,
+            'px': (2200, 700, 640), 'q': 92},
+    'etsy': {'margins': (0.6, 0.6, 0.55, 0.65), 'mirror': False,
+             'px': (1150, 420, 420), 'q': 80},
+}
+
+
+# ----------------------------------------------------------------- pictures
+
+class Pictures:
+    """Prepared pictures of one target, kept on disk between pages."""
+
+    def __init__(self, work, target):
+        self.dir = os.path.join(work, target)
+        self.target = TARGETS[target]
+        os.makedirs(self.dir, exist_ok=True)
+        self.made = {}
+
+    def _save(self, image, name, jpeg=True):
+        path = os.path.join(self.dir, name + ('.jpg' if jpeg else '.png'))
+        os.makedirs(os.path.dirname(path), exist_ok=True)
+        if jpeg:
+            image.convert('RGB').save(path, quality=self.target['q'],
+                                      optimize=True)
+        else:
+            image.save(path, optimize=True)
+        return path
+
+    @staticmethod
+    def _flat(path):
+        image = Image.open(path).convert('RGBA')
+        white = Image.new('RGBA', image.size, 'white')
+        return Image.alpha_composite(white, image).convert('RGB')
+
+    def scaled(self, rel, kind):
+        """A picture of output/book at the width its kind gets."""
+        key = (rel, kind)
+        if key not in self.made:
+            width = self.target['px'][{'map': 0, 'solved': 1, 'term': 2}[kind]]
+            image = self._flat(os.path.join(SRC, rel))
+            if image.width > width:
+                image = image.resize(
+                    (width, round(image.height * width / image.width)),
+                    Image.LANCZOS)
+            self.made[key] = self._save(image, rel[:-4].replace('/', '_'))
+        return self.made[key]
+
+    def avatar(self, person):
+        """The picture on a person's card: what the game shows for them
+        (their head with their looks, drawn by the game's own painter in
+        test/book/book_test.dart), and at its lower right the letter the
+        reader writes on the map, on a disc of the person's colour as the
+        solved maps show it. A thing to find has no letter; whoever has no
+        drawing is already a lettered disc."""
+        key = ('avatar', person['face'], person['letter'], person['colour'],
+               person['hasLetter'], person['lettered'])
+        if key in self.made:
+            return self.made[key]
+        size = 480
+        face = Image.open(os.path.join(SRC, person['face'])).convert('RGBA')
+        image = Image.new('RGBA', (size, size), (255, 255, 255, 0))
+        if person['lettered'] or not person['hasLetter']:
+            face = face.resize((size, size), Image.LANCZOS)
+            image.alpha_composite(face)
+        else:
+            # The head a little smaller, so the letter has a corner.
+            side = round(size * 0.88)
+            face = face.resize((side, side), Image.LANCZOS)
+            image.alpha_composite(face)
+            colour = tuple(int(person['colour'][i:i + 2], 16)
+                           for i in (1, 3, 5))
+            r = size * 0.19
+            x = y = size - r - 2
+            draw = ImageDraw.Draw(image)
+            draw.ellipse((x - r, y - r, x + r, y + r), fill=colour + (255,),
+                         outline='white', width=8)
+            bold = ImageFont.truetype(DISC_FILE, round(r * 1.25))
+            draw.text((x, y), person['letter'], fill='white', font=bold,
+                      anchor='mm')
+        name = 'avatar_%d' % len(self.made)
+        self.made[key] = self._save(image, name, jpeg=False)
+        return self.made[key]
+
+    def thing(self, art):
+        key = ('thing', art)
+        if key not in self.made:
+            image = Image.open(os.path.join(ART, art + '.png')).convert('RGBA')
+            image.thumbnail((260, 260), Image.LANCZOS)
+            self.made[key] = self._save(image, 'thing_' + art.replace('/', '_'),
+                                        jpeg=False)
+        return self.made[key]
+
+
+# --------------------------------------------------------------- docx helpers
+
+def hex_rgb(value):
+    return RGBColor(int(value[0:2], 16), int(value[2:4], 16),
+                    int(value[4:6], 16))
+
+
+def tint(value, keep):
+    """A colour mixed with white: keep 0.15 is a pale wash."""
+    value = value.lstrip('#')
+    return ''.join('%02X' % round(255 - (255 - int(value[i:i + 2], 16)) * keep)
+                   for i in (0, 2, 4))
+
+
+def shade(cell, fill):
+    pr = cell._tc.get_or_add_tcPr()
+    shd = OxmlElement('w:shd')
+    shd.set(qn('w:val'), 'clear')
+    shd.set(qn('w:color'), 'auto')
+    shd.set(qn('w:fill'), fill)
+    pr.append(shd)
+
+
+def cell_margins(cell, top=60, bottom=60, left=90, right=90):
+    pr = cell._tc.get_or_add_tcPr()
+    mar = OxmlElement('w:tcMar')
+    for side, value in (('top', top), ('left', left), ('bottom', bottom),
+                        ('right', right)):
+        node = OxmlElement('w:' + side)
+        node.set(qn('w:w'), str(value))
+        node.set(qn('w:type'), 'dxa')
+        mar.append(node)
+    pr.append(mar)
+
+
+def cell_border(cell, colour='FFFFFF', size=0):
+    pr = cell._tc.get_or_add_tcPr()
+    borders = OxmlElement('w:tcBorders')
+    for side in ('top', 'left', 'bottom', 'right'):
+        node = OxmlElement('w:' + side)
+        node.set(qn('w:val'), 'single' if size else 'nil')
+        node.set(qn('w:sz'), str(size))
+        node.set(qn('w:color'), colour)
+        borders.append(node)
+    pr.append(borders)
+
+
+def plain_table(doc_or_cell, rows, cols, widths):
+    """A table with no lines, fixed columns, rows that do not split."""
+    table = doc_or_cell.add_table(rows=rows, cols=cols)
+    table.alignment = WD_TABLE_ALIGNMENT.CENTER
+    table.autofit = False
+    pr = table._tbl.tblPr
+    layout = OxmlElement('w:tblLayout')
+    layout.set(qn('w:type'), 'fixed')
+    pr.append(layout)
+    for row in table.rows:
+        tr = row._tr.get_or_add_trPr()
+        tr.append(OxmlElement('w:cantSplit'))
+        for i, cell in enumerate(row.cells):
+            cell.width = Inches(widths[i])
+            cell_border(cell)
+    return table
+
+
+def clear(cell):
+    """The empty first paragraph of a cell, tightened."""
+    p = cell.paragraphs[0]
+    tight(p)
+    return p
+
+
+def tight(p, before=0, after=0, line=None):
+    f = p.paragraph_format
+    f.space_before = Pt(before)
+    f.space_after = Pt(after)
+    if line:
+        f.line_spacing = line
+    return p
+
+
+def face(r, name):
+    """The one face of a run, for every script Word may think it is."""
+    fonts = r._element.get_or_add_rPr().get_or_add_rFonts()
+    for kind in ('w:ascii', 'w:hAnsi', 'w:eastAsia', 'w:cs'):
+        fonts.set(qn(kind), name)
+
+
+def run(p, text, size=10, bold=False, italic=False, colour=None):
+    """Text of the page. `bold` is the bold face at its own size, never a
+    weight; `italic` is accepted and not drawn, because a pixel face has no
+    italic and a slant laid on it is hard to read (as in the game)."""
+    points = size * TEXT_FACTOR * (BOLD_RATIO if bold else 1)
+    points = round(points * 2) / 2
+    first = None
+    # A space of the text face is drawn narrower: each run of spaces is a
+    # run of its own with its letters set closer.
+    pieces = [text] if bold or ' ' not in text else _split_spaces(text)
+    for piece in pieces:
+        r = p.add_run(piece)
+        face(r, BOLD if bold else TEXT)
+        r.font.size = Pt(points)
+        r.bold = False
+        r.italic = False
+        if colour:
+            r.font.color.rgb = hex_rgb(colour)
+        if not bold and piece.strip(' ') == '' and piece:
+            spacing = OxmlElement('w:spacing')
+            spacing.set(qn('w:val'), str(-round(points * WORD_GAP * 20)))
+            r._element.rPr.append(spacing)
+        first = first or r
+    if first is None:
+        first = p.add_run('')
+        face(first, BOLD if bold else TEXT)
+        first.font.size = Pt(points)
+        if colour:
+            first.font.color.rgb = hex_rgb(colour)
+    return first
+
+
+def _split_spaces(text):
+    out, word = [], ''
+    for ch in text:
+        if (ch == ' ') != (word[-1:] == ' ') and word:
+            out.append(word)
+            word = ''
+        word += ch
+    if word:
+        out.append(word)
+    return out
+
+
+# ------------------------------------------------------------ measuring text
+
+# Line heights of the two faces as Word sets them (single spacing), as a
+# share of the size in points: VT323 from its usWinAscent + usWinDescent
+# (1040 + 240 of 1000), Jersey 15 (1054 + 300 of 1350).
+TEXT_LINE = 1.28
+BOLD_LINE = 1.003
+_MEASURE = {}
+
+
+def _measure_font(bold):
+    if bold not in _MEASURE:
+        _MEASURE[bold] = ImageFont.truetype(BOLD_FILE if bold else TEXT_FILE,
+                                            200)
+    return _MEASURE[bold]
+
+
+def text_width(text, size, bold=False):
+    """Inches that `text` takes when run() sets it at nominal `size`."""
+    points = size * TEXT_FACTOR * (BOLD_RATIO if bold else 1)
+    width = _measure_font(bold).getlength(text) / 200 * points
+    if not bold:
+        width -= text.count(' ') * points * WORD_GAP
+    return width / 72
+
+
+def count_lines(pieces, size, width):
+    """How many lines a sentence of pieces ({'t', 'b', 'term'}, as in
+    book.json) takes in a box `width` inches wide: greedy, word by word, as
+    Word breaks a line. A piece that links to a word is bold."""
+    words = [[0.0, 0.0]]          # [width of the word, width of the space]
+    for piece in pieces:
+        bold = bool(piece.get('b') or piece.get('term'))
+        for i, part in enumerate(piece['t'].split(' ')):
+            if i > 0:
+                words[-1][1] = text_width(' ', size, bold)
+                words.append([0.0, 0.0])
+            words[-1][0] += text_width(part, size, bold)
+    lines, used = 1, 0.0
+    for i, (w, space) in enumerate(words):
+        if used and used + w > width:
+            lines += 1
+            used = 0.0
+        used += w + space
+    return lines
+
+
+def marked(p, text, size=10, italic=False, colour=None):
+    """Text with ** around its bold words."""
+    for i, part in enumerate(text.split('**')):
+        if part:
+            run(p, part, size, bold=i % 2 == 1, italic=italic, colour=colour)
+
+
+_bookmark_id = [100]
+
+
+def bookmark(p, name):
+    start = OxmlElement('w:bookmarkStart')
+    _bookmark_id[0] += 1
+    start.set(qn('w:id'), str(_bookmark_id[0]))
+    start.set(qn('w:name'), name)
+    end = OxmlElement('w:bookmarkEnd')
+    end.set(qn('w:id'), str(_bookmark_id[0]))
+    p._p.insert(0, start)
+    p._p.append(end)
+
+
+def link(p, anchor, text, size=10, bold=True, italic=False, colour=None):
+    """Words that jump to a bookmark. They look like the bold key words
+    around them: no underline and no blue (owner, 2026-11-26)."""
+    node = OxmlElement('w:hyperlink')
+    node.set(qn('w:anchor'), anchor)
+    node.set(qn('w:history'), '1')
+    before = len(p.runs)
+    run(p, text, size, bold=bold, italic=italic, colour=colour)
+    for r in p.runs[before:]:
+        p._p.remove(r._element)
+        node.append(r._element)
+    p._p.append(node)
+
+
+def spans(p, pieces, size, links):
+    for piece in pieces:
+        if piece['term'] and piece['term'] in links:
+            link(p, 'term_' + piece['term'], piece['t'], size)
+        else:
+            run(p, piece['t'], size, bold=piece['b'])
+
+
+def field(p, code, shown, size=10, bold=False, colour=None):
+    """A Word field (PAGE, PAGEREF): Word fills it in when it opens the file
+    to export the PDF."""
+    for kind, text in (('begin', None), (None, code), ('separate', None),
+                       (None, shown), ('end', None)):
+        r = run(p, '', size, bold=bold, colour=colour)
+        if kind:
+            char = OxmlElement('w:fldChar')
+            char.set(qn('w:fldCharType'), kind)
+            r._element.append(char)
+        elif text is code:
+            instr = OxmlElement('w:instrText')
+            instr.set(qn('xml:space'), 'preserve')
+            instr.text = ' %s ' % code
+            r._element.append(instr)
+        else:
+            r.text = text
+
+
+def hairline(p):
+    """An empty paragraph one point high: exact spacing, and a mark of one
+    point, so that the line does not grow to the size of the Normal face."""
+    tight(p)
+    p.paragraph_format.line_spacing = Pt(1)
+    p.paragraph_format.line_spacing_rule = 4      # WD_LINE_SPACING.EXACTLY
+    rpr = p._p.get_or_add_pPr().find(qn('w:rPr'))
+    if rpr is None:
+        rpr = OxmlElement('w:rPr')
+        p._p.get_or_add_pPr().append(rpr)
+    for tag in ('w:sz', 'w:szCs'):
+        node = OxmlElement(tag)
+        node.set(qn('w:val'), '2')
+        rpr.append(node)
+    return p
+
+
+def page_break(doc):
+    p = doc.add_paragraph()
+    tight(p)
+    p.add_run().add_break(WD_BREAK.PAGE)
+    return p
+
+
+def normal_face(style):
+    """The face of every paragraph that holds no words (an empty line, the
+    mark at the end of a picture), so that no face of Word's own gets into
+    a file. Its size stays 10 points: the gaps of the pages are built on
+    it."""
+    style.font.name = TEXT
+    fonts = style.element.get_or_add_rPr().get_or_add_rFonts()
+    for kind in ('w:ascii', 'w:hAnsi', 'w:eastAsia', 'w:cs'):
+        fonts.set(qn(kind), TEXT)
+    for theme in ('w:asciiTheme', 'w:hAnsiTheme', 'w:eastAsiaTheme',
+                  'w:cstheme'):
+        if fonts.get(qn(theme)) is not None:
+            del fonts.attrib[qn(theme)]
+    style.font.size = Pt(10)
+
+
+def picture(p, path, width):
+    p.add_run().add_picture(path, width=Inches(width))
+
+
+def squares_note(thing):
+    """What a chapter's page of objects says under an object that covers
+    more than one square (GEN-046). Proposed copy."""
+    squares = thing.get('squares') or [1]
+    if max(squares) == 1:
+        return ''
+    return '%s squares' % ' or '.join('%d' % n for n in sorted(squares))
+
+
+# -------------------------------------------------------------------- pages
+
+class Book:
+    def __init__(self, book, size, target, work, sample=None):
+        self.book = book
+        self.words = BOOKS[book]
+        self.size = size
+        self.target = target
+        self.data = json.load(io.open(os.path.join(SRC, book, 'book.json'),
+                                      encoding='utf-8'))
+        self.cases = self.data['cases']
+        if sample:
+            # Whole chapters, so that the sample reads like the book.
+            keep = []
+            for i in range(len(self.data['chapters'])):
+                keep += self.of_chapter(i)[:sample]
+            self.cases = keep
+        used = set()
+        for case in self.cases:
+            used.update(case['terms'])
+        self.terms = [t for t in self.data['terms']
+                      if t['id'] in used or t['id'] == 'rowcol']
+        self.links = {t['id'] for t in self.terms}
+        self.pictures = Pictures(work, target)
+        spec = TARGETS[target]
+        self.page_w, self.page_h = SIZES[size]
+        inside, outside, top, bottom = spec['margins']
+        self.w = self.page_w - inside - outside
+        self.h = self.page_h - top - bottom
+        self.doc = Document()
+        section = self.doc.sections[0]
+        section.page_width = Inches(self.page_w)
+        section.page_height = Inches(self.page_h)
+        section.left_margin = Inches(inside)
+        section.right_margin = Inches(outside)
+        section.top_margin = Inches(top)
+        section.bottom_margin = Inches(bottom)
+        section.footer_distance = Inches(0.3)
+        section.header_distance = Inches(0.3)
+        settings = self.doc.settings.element
+        if spec['mirror']:
+            settings.insert(0, OxmlElement('w:mirrorMargins'))
+        # Keep the pictures at the size they were made: Word would bring
+        # them down to 220 dots per inch on saving.
+        settings.append(OxmlElement('w:doNotAutoCompressPictures'))
+        style = self.doc.styles['Normal']
+        normal_face(style)
+        footer = section.footer.paragraphs[0]
+        footer.alignment = WD_ALIGN_PARAGRAPH.CENTER
+        field(footer, 'PAGE', '1', size=9, colour='666666')
+        self.number = {case['id']: i + 1 for i, case in enumerate(self.cases)}
+        self.first = True
+
+    def of_chapter(self, index):
+        """The cases of chapter [index] (from 0). By the chapter's number
+        and not by its place: the Christmas book visits each of its four
+        places three times."""
+        return [c for c in self.cases if c['chapter'] == index + 1]
+
+    def places(self):
+        return len({chapter['id'] for chapter in self.data['chapters']})
+
+    def undrawn(self):
+        """The objects of this book that have no drawing, and the cases
+        whose map shows one of them as a labelled shape. A book is not for
+        sale while this is not empty (docs/features/Books.md)."""
+        names, cases = set(), []
+        for case in self.cases:
+            chapter = self.data['chapters'][case['chapter'] - 1]
+            art = {o['name']: o['art'] for o in chapter['objects']}
+            missing = [k['name'] for k in case['kinds'] if not art.get(k['name'])]
+            if missing:
+                names.update(missing)
+                cases.append(case['id'])
+        return sorted(names), cases
+
+    # -- small pieces
+
+    def heading(self, text, size=22, anchor=None, after=8):
+        p = self.doc.add_paragraph()
+        tight(p, after=after)
+        run(p, text, size, bold=True, colour=self.words['colour'])
+        if anchor:
+            bookmark(p, anchor)
+        return p
+
+    def brand(self):
+        p = self.doc.add_paragraph()
+        tight(p, after=2)
+        run(p, self.words['title'].upper(), 8, bold=True, colour='999999')
+        return p
+
+    def new_page(self):
+        if self.first:
+            self.first = False
+        else:
+            page_break(self.doc)
+
+    # -- front matter
+
+    def title_page(self):
+        self.new_page()
+        doc = self.doc
+        for _ in range(3):
+            tight(doc.add_paragraph())
+        p = doc.add_paragraph()
+        p.alignment = WD_ALIGN_PARAGRAPH.CENTER
+        tight(p, after=4)
+        run(p, self.words['title'], 40, bold=True, colour=self.words['colour'])
+        p = doc.add_paragraph()
+        p.alignment = WD_ALIGN_PARAGRAPH.CENTER
+        tight(p, after=18)
+        run(p, self.words['sub'], 18, colour='444444')
+        # A map from the middle of the book as the picture of the title.
+        case = self.cases[len(self.cases) * 2 // 3]
+        p = doc.add_paragraph()
+        p.alignment = WD_ALIGN_PARAGRAPH.CENTER
+        tight(p, after=16)
+        picture(p, self.pictures.scaled(case['maps'][0], 'map'),
+                min(self.w * 0.72, 5.2))
+        p = doc.add_paragraph()
+        p.alignment = WD_ALIGN_PARAGRAPH.CENTER
+        tight(p, after=6)
+        sides = sorted({c['rows'] for c in self.cases})
+        run(p, '%d cases  \u00b7  %d places  \u00b7  from %d\u00d7%d to '
+            '%d\u00d7%d' % (len(self.cases), self.places(),
+                            sides[0], sides[0], sides[-1], sides[-1]),
+            13, bold=True)
+        p = doc.add_paragraph()
+        p.alignment = WD_ALIGN_PARAGRAPH.CENTER
+        run(p, self.words['line'], 11, italic=True, colour='444444')
+
+    def contents_page(self):
+        self.new_page()
+        self.brand()
+        self.heading('Contents')
+        rows = [('How to play', 'howto'), ('What the words mean', 'words')]
+        table = plain_table(self.doc, 0, 3, [0.5, self.w - 1.3, 0.8])
+
+        def line(left, text, anchor, bold=False):
+            cells = table.add_row().cells
+            for i, cell in enumerate(cells):
+                cell.width = Inches([0.5, self.w - 1.3, 0.8][i])
+                cell_border(cell)
+            run(clear(cells[0]), left, 11, colour='888888')
+            link(clear(cells[1]), anchor, text, 11, bold=bold)
+            p = clear(cells[2])
+            p.alignment = WD_ALIGN_PARAGRAPH.RIGHT
+            field(p, 'PAGEREF %s \\h' % anchor, '0', 11)
+
+        for text, anchor in rows:
+            line('', text, anchor)
+        for i, chapter in enumerate(self.data['chapters']):
+            mine = self.of_chapter(i)
+            levels = []
+            for c in mine:
+                if c['tier'] not in levels:
+                    levels.append(c['tier'])
+            line('%d' % (i + 1),
+                 '%s   (%s)' % (chapter['name'], ', '.join(levels).lower()),
+                 'chapter_%d' % (i + 1), bold=True)
+        line('', 'Solutions', 'solutions')
+
+    def howto_page(self):
+        self.new_page()
+        self.brand()
+        self.heading('How to play', anchor='howto')
+        p = self.doc.add_paragraph()
+        tight(p, after=10)
+        run(p, self.words['line'], 12, italic=True, colour='444444')
+        steps = self.data['howToPlay']
+        table = plain_table(self.doc, len(steps), 2, [0.5, self.w - 0.5])
+        for i, text in enumerate(steps):
+            cells = table.rows[i].cells
+            p = clear(cells[0])
+            run(p, '%d' % (i + 1), 20, bold=True, colour=self.words['colour'])
+            p = clear(cells[1])
+            tight(p, after=8, line=1.15)
+            marked(p, text, 11.5)
+        # The three pictures a newcomer needs first.
+        first = [t for t in self.terms if t['id'] in ('rowcol', 'on', 'beside')]
+        if first:
+            tight(self.doc.add_paragraph(), after=4)
+            self.term_table(first, 3, size=9.5, anchors=False)
+        self.heading('When you are stuck', 14, after=4)
+        for text in TIPS + [self.words['tips_last']]:
+            p = self.doc.add_paragraph()
+            tight(p, after=3, line=1.1)
+            p.paragraph_format.left_indent = Inches(0.2)
+            p.paragraph_format.first_line_indent = Inches(-0.2)
+            run(p, '\u2022  ' + text, 10.5)
+
+    def term_table(self, terms, cols, size=9, anchors=True):
+        width = self.w / cols
+        rows = (len(terms) + cols - 1) // cols
+        table = plain_table(self.doc, rows, cols, [width] * cols)
+        for i, term in enumerate(terms):
+            cell = table.rows[i // cols].cells[i % cols]
+            cell_margins(cell, top=70, bottom=110)
+            p = clear(cell)
+            p.alignment = WD_ALIGN_PARAGRAPH.CENTER
+            tight(p, after=2)
+            run(p, term['title'], size + 1.5, bold=True,
+                colour=self.words['colour'])
+            if anchors:
+                bookmark(p, 'term_' + term['id'])
+            if term['picture']:
+                p = cell.add_paragraph()
+                p.alignment = WD_ALIGN_PARAGRAPH.CENTER
+                tight(p, after=1)
+                # Nine to a page: on the shorter Letter page the picture
+                # gives way, so that the page stays one page (the first
+                # page of words ran over at KDP's Letter margins once the
+                # explanations grew, 2026-12-01).
+                tall = min(1.45, (self.h - 5.9) / 3) if cols == 3 else 1.45
+                picture(p, self.pictures.scaled(term['picture'], 'term'),
+                        min(width - 0.3, 2.3) if term['wide']
+                        else min(width - 0.5, tall))
+                p = cell.add_paragraph()
+                p.alignment = WD_ALIGN_PARAGRAPH.CENTER
+                tight(p, after=2)
+                marked(p, term['example'], size, italic=True)
+            p = cell.add_paragraph()
+            p.alignment = WD_ALIGN_PARAGRAPH.CENTER
+            tight(p, line=1.05)
+            marked(p, term['text'], size, colour='333333')
+
+    def words_pages(self):
+        per = 9
+        pages = [self.terms[i:i + per] for i in range(0, len(self.terms), per)]
+        for n, terms in enumerate(pages):
+            self.new_page()
+            self.brand()
+            self.heading('What the words mean',
+                         anchor='words' if n == 0 else None, after=2)
+            p = self.doc.add_paragraph()
+            tight(p, after=6)
+            run(p, 'A tinted square with a tick is a square the statement '
+                'allows. A red cross is a square that does not count. '
+                'A letter in a circle is someone already placed.', 9.5,
+                italic=True, colour='444444')
+            self.term_table(terms, 3)
+        return len(pages)
+
+    def notes_page(self):
+        self.new_page()
+        self.brand()
+        self.heading('Notes')
+
+    # -- chapters and cases
+
+    def chapter_spread(self, index, chapter, cases):
+        doc = self.doc
+        self.new_page()
+        self.brand()
+        for _ in range(4):
+            tight(doc.add_paragraph())
+        p = doc.add_paragraph()
+        tight(p)
+        run(p, 'Chapter %d' % (index + 1), 16, italic=True,
+            colour='888888')
+        self.heading(chapter['name'], 34, anchor='chapter_%d' % (index + 1),
+                     after=4)
+        levels = []
+        for c in cases:
+            if c['tier'] not in levels:
+                levels.append(c['tier'])
+        p = doc.add_paragraph()
+        tight(p, after=22)
+        run(p, ' \u00b7 '.join(levels).upper(), 10, bold=True, colour='B03A2E')
+        widths = [0.45, self.w - 2.25, 0.9, 0.9]
+        table = plain_table(doc, len(cases), 4, widths)
+        for i, case in enumerate(cases):
+            cells = table.rows[i].cells
+            n = self.number[case['id']]
+            run(clear(cells[0]), '%d' % n, 12, colour='888888')
+            link(clear(cells[1]), 'case_%d' % n, case['title'], 13)
+            run(clear(cells[2]), '%d\u00d7%d' % (case['rows'], case['cols']),
+                11, colour='666666')
+            p = clear(cells[3])
+            p.alignment = WD_ALIGN_PARAGRAPH.RIGHT
+            run(p, 'page ', 10, colour='666666')
+            field(p, 'PAGEREF case_%d \\h' % n, '0', 10, colour='666666')
+            for cell in cells:
+                cell_margins(cell, top=90, bottom=90)
+
+        # The facing page: what the maps of this place show.
+        self.new_page()
+        self.brand()
+        self.heading('What you will see on the map', 18, after=10)
+        for on, title, note in (
+                (True, 'You can be on these',
+                 'A statement may say someone was on one.'),
+                (False, 'Nobody can be on these',
+                 'They fill their square. You can be beside one.')):
+            things = [o for o in chapter['objects'] if o['on'] == on]
+            if not things:
+                continue
+            p = doc.add_paragraph()
+            tight(p, before=8, after=1)
+            run(p, title, 13, bold=True)
+            p = doc.add_paragraph()
+            tight(p, after=6)
+            run(p, note, 9.5, italic=True, colour='555555')
+            # A place has up to 34 objects since 2026-12-01: five or six
+            # to a row and each picture inside one box, so that the page
+            # stays one page and the chapter's cases stay on left pages.
+            cols = 5 if len(chapter['objects']) <= 26 else 6
+            box_w, box_h = min(self.w / cols - 0.2, 1.0), 0.5
+            rows = (len(things) + cols - 1) // cols
+            table = plain_table(doc, rows, cols, [self.w / cols] * cols)
+            for i, thing in enumerate(things):
+                cell = table.rows[i // cols].cells[i % cols]
+                cell_margins(cell, top=50, bottom=70, left=30, right=30)
+                p = clear(cell)
+                p.alignment = WD_ALIGN_PARAGRAPH.CENTER
+                if thing['art']:
+                    path = self.pictures.thing(thing['art'])
+                    with Image.open(path) as image:
+                        ratio = image.width / image.height
+                    picture(p, path, min(box_w, box_h * ratio))
+                    p = cell.add_paragraph()
+                    p.alignment = WD_ALIGN_PARAGRAPH.CENTER
+                    tight(p)
+                run(p, thing['name'], 9.5, bold=True)
+                note = squares_note(thing)
+                if note:
+                    p = cell.add_paragraph()
+                    p.alignment = WD_ALIGN_PARAGRAPH.CENTER
+                    tight(p)
+                    run(p, note, 8, italic=True, colour='555555')
+        p = doc.add_paragraph()
+        tight(p, before=14, after=2)
+        run(p, 'The areas', 13, bold=True)
+        p = doc.add_paragraph()
+        tight(p, line=1.2)
+        run(p, ', '.join(chapter['areas']) + '.', 11)
+        p = doc.add_paragraph()
+        tight(p, before=4)
+        run(p, 'Not every map has all of them. The name of an area is '
+            'written on it.', 9.5, italic=True, colour='555555')
+
+    # The sizes a case's cards may be set in, largest first, and the head
+    # that goes with each. Chosen by looking at pages of the PDF
+    # (2026-12-01): at 14 four people fill a page, and below 11 (14 points
+    # of VT323 once enlarged) a statement reads small on paper.
+    CARD_SIZES = (14, 13.5, 13, 12.5, 12, 11.5, 11, 10.5, 10)
+
+    @staticmethod
+    def card_face(size):
+        return round(0.62 + (size - 10) * 0.08, 2)
+
+    def notes_of(self, case):
+        return [[{'t': 'Rule: ' + r, 'b': False, 'term': None}]
+                for r in case['rules']] + case['general']
+
+    def left_height(self, case, size, face=None):
+        """Inches the left page of a case takes with its cards at `size`,
+        estimated from the faces' own measures (`count_lines`). It decides
+        the size, and `check_pdf` checks the result: a case that ran over
+        would push its map onto a left page."""
+        pt = 1 / 72
+        h = 8 * TEXT_FACTOR * BOLD_RATIO * BOLD_LINE * pt + 2 * pt   # brand
+        h += 20 * TEXT_FACTOR * BOLD_RATIO * BOLD_LINE * pt + 2 * pt  # title
+        h += 9 * TEXT_FACTOR * BOLD_RATIO * BOLD_LINE * pt + 8 * pt  # level
+        notes = self.notes_of(case)
+        if notes:
+            inner = self.w - 2 * 140 / 1440
+            for note in notes:
+                lines = count_lines(note, 10.5, inner)
+                h += lines * 10.5 * TEXT_FACTOR * TEXT_LINE * pt + 2 * pt
+            h += 2 * 90 / 1440 + 8 * pt
+        people = case['people']
+        face = face or self.card_face(size)
+        card = (self.w - 0.12) / 2
+        text_w = card - face - 0.35 - 40 / 1440
+        pad = 150 if len(people) <= 6 else 80
+        points = size * TEXT_FACTOR
+        heights = []
+        for person in people:
+            t = max((size + 1.5) * TEXT_FACTOR * BOLD_RATIO * BOLD_LINE,
+                    (size - 1) * TEXT_FACTOR * TEXT_LINE
+                    if person['traits'] else 0) * pt + 1 * pt
+            for said in person['says']:
+                lines = count_lines(said, size, text_w)
+                t += lines * points * TEXT_LINE * 1.05 * pt + 2 * pt
+            heights.append(max(t, face + 0.03) + 2 * pad / 1440 + 2 * pt)
+        for i in range(0, len(heights), 2):
+            h += max(heights[i:i + 2]) + 100 / 1440
+        return h
+
+    def card_size(self, case):
+        """The largest size whose page fits, with a tenth of the page kept
+        free for what the estimate does not see."""
+        for size in self.CARD_SIZES:
+            if self.left_height(case, size) <= self.h * 0.9:
+                return size
+        return self.CARD_SIZES[-1]
+
+    def case_spread(self, case):
+        doc = self.doc
+        n = self.number[case['id']]
+        # Left page: who says what.
+        self.new_page()
+        self.brand()
+        p = self.heading('%d   %s' % (n, case['title']), 20,
+                         anchor='case_%d' % n, after=2)
+        p = doc.add_paragraph()
+        tight(p, after=8)
+        run(p, '%s  \u00b7  %d\u00d7%d  \u00b7  %d %s' % (
+            case['tier'].upper(), case['rows'], case['cols'],
+            case['suspects'], self.words['who']), 9, bold=True,
+            colour='B03A2E')
+        notes = self.notes_of(case)
+        if notes:
+            table = plain_table(doc, 1, 1, [self.w])
+            cell = table.rows[0].cells[0]
+            shade(cell, 'FFF4D6')
+            cell_border(cell, 'E0A526', 8)
+            cell_margins(cell, 90, 90, 140, 140)
+            for i, note in enumerate(notes):
+                p = clear(cell) if i == 0 else cell.add_paragraph()
+                tight(p, after=2)
+                if note[0]['t'].startswith('Rule: '):
+                    marked(p, note[0]['t'], 10.5)
+                else:
+                    spans(p, note, 10.5, self.links)
+            tight(doc.add_paragraph(), after=2).paragraph_format.line_spacing \
+                = Pt(6)
+        people = case['people']
+        cols = 2
+        gap = 0.12
+        card = (self.w - gap) / cols
+        rows = (len(people) + cols - 1) // cols
+        # The largest size the page holds (2026-12-01; until then the size
+        # went by the number of people only, and nine people were set at
+        # 12.5 points with a third of the page empty).
+        size = self.card_size(case)
+        face = self.card_face(size)
+        table = plain_table(doc, rows, 3, [card, gap, card])
+        for i, person in enumerate(people):
+            cell = table.rows[i // cols].cells[(i % cols) * 2]
+            fill = 'EEEEEE' if person['victim'] else tint(person['colour'], 0.16)
+            edge = '999999' if person['victim'] else tint(person['colour'], 0.6)
+            shade(cell, fill)
+            cell_border(cell, edge, 8)
+            pad = 150 if len(people) <= 6 else 80
+            cell_margins(cell, pad, pad, 90, 80)
+            inner = plain_table(cell, 1, 2,
+                                [face + 0.12, card - face - 0.35])
+            # A cell starts with an empty paragraph: drop it, so the card
+            # is as tall as its words.
+            cell._tc.remove(cell.paragraphs[0]._p)
+            left, right = inner.rows[0].cells
+            left.vertical_alignment = WD_CELL_VERTICAL_ALIGNMENT.TOP
+            cell_margins(left, 0, 0, 0, 60)
+            cell_margins(right, 0, 0, 40, 0)
+            picture(clear(left), self.pictures.avatar(person), face)
+            p = clear(right)
+            tight(p, after=1)
+            run(p, person['name'], size + 1.5, bold=True)
+            if person['traits']:
+                run(p, '  (%s)' % ', '.join(person['traits']), size - 1,
+                    colour='555555')
+            for said in person['says']:
+                p = right.add_paragraph()
+                tight(p, after=2, line=1.05)
+                spans(p, said, size, self.links)
+            # A table must be followed by a paragraph inside a cell, and
+            # python-docx has already added one after the inner table: make
+            # it a point high. (Until 2026-12-01 a second one was added and
+            # both took a line: 0.3 inches under every row of cards.)
+            hairline(cell.paragraphs[-1])
+        self._row_gaps(table)
+
+        # Right page: the map.
+        self.new_page()
+        self.brand()
+        p = doc.add_paragraph()
+        tight(p, after=6)
+        run(p, '%d   %s' % (n, case['title']), 13, bold=True,
+            colour=self.words['colour'])
+        side = min(self.w, self.h - 2.9)
+        p = doc.add_paragraph()
+        p.alignment = WD_ALIGN_PARAGRAPH.CENTER
+        tight(p, after=10)
+        picture(p, self.pictures.scaled(case['maps'][0], 'map'), side)
+        p = doc.add_paragraph()
+        tight(p, before=6, after=10)
+        run(p, case['ask'] + '  ', 14, bold=True)
+        run(p, '.' * 46, 12, colour='888888')
+        for on, lead in ((True, 'You can be on: '),
+                         (False, 'Nobody can be on: ')):
+            names = [k['name'] for k in case['kinds'] if k['on'] == on]
+            if names:
+                p = doc.add_paragraph()
+                tight(p, after=2)
+                run(p, lead, 10, bold=True)
+                run(p, ', '.join(names) + '.', 10)
+        p = doc.add_paragraph()
+        tight(p, before=6)
+        run(p, 'One per row and per column. ', 9, colour='666666')
+        link(p, 'words', 'What the words mean', 9, colour='666666')
+        run(p, ': page ', 9, colour='666666')
+        field(p, 'PAGEREF words \\h', '0', 9, colour='666666')
+        run(p, '.   ', 9, colour='666666')
+        link(p, 'sol_%d' % n, 'Solution', 9, colour='666666')
+        run(p, ': page ', 9, colour='666666')
+        field(p, 'PAGEREF sol_%d \\h' % n, '0', 9, colour='666666')
+        run(p, '.', 9, colour='666666')
+
+    @staticmethod
+    def _row_gaps(table):
+        """A little room between the cards of a table."""
+        spacing = OxmlElement('w:tblCellSpacing')
+        spacing.set(qn('w:w'), '50')
+        spacing.set(qn('w:type'), 'dxa')
+        table._tbl.tblPr.append(spacing)
+
+    def solutions(self):
+        per, cols = 9, 3
+        width = self.w / cols
+        pages = [self.cases[i:i + per] for i in range(0, len(self.cases), per)]
+        for n, cases in enumerate(pages):
+            self.new_page()
+            self.brand()
+            self.heading('Solutions', anchor='solutions' if n == 0 else None,
+                         after=6)
+            rows = (len(cases) + cols - 1) // cols
+            table = plain_table(self.doc, rows, cols, [width] * cols)
+            for i, case in enumerate(cases):
+                k = self.number[case['id']]
+                cell = table.rows[i // cols].cells[i % cols]
+                cell_margins(cell, 40, 100, 60, 60)
+                p = clear(cell)
+                tight(p, after=2)
+                link(p, 'case_%d' % k, '%d  %s' % (k, case['title']), 9.5)
+                bookmark(p, 'sol_%d' % k)
+                p = cell.add_paragraph()
+                p.alignment = WD_ALIGN_PARAGRAPH.CENTER
+                tight(p, after=2)
+                picture(p, self.pictures.scaled(case['solved'][0], 'solved'),
+                        min(width - 0.25, (self.h - 1.6) / 3 - 0.75))
+                p = cell.add_paragraph()
+                tight(p, line=1.0)
+                marked(p, case['answer'], 8.5, colour='333333')
+        return len(pages)
+
+    # -- the whole book
+
+    def build(self, path):
+        self.title_page()                      # page 1
+        self.contents_page()                   # page 2
+        self.howto_page()                      # page 3
+        words = self.words_pages()             # from page 4
+        # A case is two facing pages, its statements on the left: the
+        # first chapter must open on an even page.
+        if words % 2 == 1:
+            self.notes_page()
+        for i, chapter in enumerate(self.data['chapters']):
+            mine = self.of_chapter(i)
+            if not mine:
+                continue
+            self.chapter_spread(i, chapter, mine)
+            for case in mine:
+                self.case_spread(case)
+        self.solutions()
+        self.doc.core_properties.title = '%s: %s' % (self.words['title'],
+                                                     self.words['sub'])
+        self.doc.core_properties.author = ''
+        self.doc.save(path)
+
+
+# ----------------------------------------------------------------------- pdf
+
+def export_pdfs(pairs):
+    """Has Word open each DOCX, fill in its page numbers, save it and
+    export the PDF from it."""
+    script = os.path.join(os.path.dirname(pairs[0][0]), '..', '_work',
+                          'export.ps1')
+    script = os.path.abspath(script)
+    lines = [
+        '$ErrorActionPreference = "Stop"',
+        '$word = New-Object -ComObject Word.Application',
+        '$word.Visible = $false',
+        '$word.DisplayAlerts = 0',
+        'try {',
+    ]
+    for docx, pdf in pairs:
+        lines += [
+            '  $doc = $word.Documents.Open("%s", $false, $false)' % docx,
+            '  $doc.Fields.Update() | Out-Null',
+            '  $doc.Fields.Update() | Out-Null',
+            '  $doc.Save()',
+            # 17 = PDF, optimised for print, the whole document, with the
+            # document's headings as bookmarks and fonts embedded.
+            '  $doc.ExportAsFixedFormat("%s", 17, $false, 0, 0, 0, 0, 0, '
+            '$true, $true, 0, $true, $true, $false)' % pdf,
+            '  $doc.Close(0)',
+            '  Write-Output "pdf %s"' % os.path.basename(pdf),
+        ]
+    lines += ['} finally { $word.Quit() }']
+    with io.open(script, 'w', encoding='utf-8-sig') as f:
+        f.write('\n'.join(lines))
+    subprocess.run(['powershell', '-NoProfile', '-ExecutionPolicy', 'Bypass',
+                    '-File', script], check=True)
+
+
+class GameFonts:
+    """Makes the two faces of the pages known to Windows while Word is at
+    work, and takes them away again. Word can only set and embed a face
+    Windows knows; the faces are files of the repository (assets/fonts) and
+    are not installed on the machine. Nothing is written to the registry
+    or to the fonts folder: the faces are gone after `with`, and at the
+    latest when the machine restarts."""
+
+    files = (TEXT_FILE, BOLD_FILE)
+
+    def __enter__(self):
+        import ctypes
+        self.gdi = ctypes.windll.gdi32
+        self.added = []
+        for path in self.files:
+            if not os.path.exists(path):
+                raise SystemExit('no font file ' + path)
+            if self.gdi.AddFontResourceW(path):
+                self.added.append(path)
+            else:
+                raise SystemExit('Windows did not take the font ' + path)
+        return self
+
+    def __exit__(self, *_):
+        for path in self.added:
+            self.gdi.RemoveFontResourceW(path)
+
+
+# What Word calls the faces inside a PDF.
+PDF_FACES = {'VT323-Regular', 'Jersey15-Regular', 'VT323', 'Jersey15'}
+
+
+def pdf_fonts(pdf):
+    """The faces of a PDF and those of them that are not embedded."""
+    import fitz
+    doc = fitz.open(pdf)
+    names, loose = set(), set()
+    for i in range(len(doc)):
+        for xref, ext, kind, name, ref, enc in doc.get_page_fonts(i):
+            names.add(name.split('+')[-1])
+            if ext == 'n/a':
+                loose.add(name)
+    return names, loose
+
+
+def check_pdf(pdf, book):
+    """Every case must open on a left (even) page with its map facing it."""
+    import fitz
+    doc = fitz.open(pdf)
+    texts = [page.get_text() for page in doc]
+    wrong = []
+    for case in book.cases:
+        n = book.number[case['id']]
+        head = '%d   %s' % (n, case['title'])
+        head = '%d %s' % (n, case['title'])
+        at = [i for i, t in enumerate(texts)
+              if head in ' '.join(t.split())
+              and ' %s' % book.words['who'] in t]
+        if len(at) != 1 or (at[0] + 1) % 2 == 1:
+            wrong.append('%s on page %s' % (head, [a + 1 for a in at]))
+    return len(doc), wrong
+
+
+# --------------------------------------------------------------------- promo
+
+def promo(book, etsy_pdf, out_docx, out_png, work):
+    """Square pictures for the shop listing, made from the pages of the
+    finished download."""
+    import fitz
+    words = BOOKS[book.book]
+    doc = fitz.open(etsy_pdf)
+    texts = [page.get_text() for page in doc]
+
+    def page(i, width=900):
+        pix = doc[i].get_pixmap(matrix=fitz.Matrix(width / doc[i].rect.width,
+                                                   width / doc[i].rect.width))
+        return Image.frombytes('RGB', (pix.width, pix.height), pix.samples)
+
+    def find(text, start=0):
+        for i in range(start, len(texts)):
+            if text in texts[i]:
+                return i
+        return 0
+
+    size = 2000
+    back = tuple(int(words['colour'][i:i + 2], 16) for i in (0, 2, 4))
+    gold = tuple(int(words['accent'][i:i + 2], 16) for i in (0, 2, 4))
+    big = ImageFont.truetype(BOLD_FILE, 150)
+    mid = ImageFont.truetype(BOLD_FILE, 92)
+    small = ImageFont.truetype(TEXT_FILE, 70)
+
+    def sheet(title, sub):
+        image = Image.new('RGB', (size, size), back)
+        draw = ImageDraw.Draw(image)
+        draw.rectangle((40, 40, size - 40, size - 40), outline=gold, width=5)
+        draw.text((size / 2, 150), title, fill='white', font=mid, anchor='mm')
+        draw.text((size / 2, size - 130), sub, fill=gold, font=small,
+                  anchor='mm')
+        return image, draw
+
+    def paste(image, picture, centre, width, turn=0):
+        picture = picture.resize(
+            (width, round(picture.height * width / picture.width)),
+            Image.LANCZOS).convert('RGBA')
+        edge = Image.new('RGBA', (picture.width + 8, picture.height + 8),
+                         (0, 0, 0, 70))
+        edge.paste(picture, (4, 4))
+        if turn:
+            edge = edge.rotate(turn, expand=True, resample=Image.BICUBIC)
+        image.paste(edge, (round(centre[0] - edge.width / 2),
+                           round(centre[1] - edge.height / 2)), edge)
+
+    middle = book.cases[len(book.cases) // 2]
+    spread = find('%d   %s' % (book.number[middle['id']], middle['title']))
+    hard = book.cases[-2]
+    late = find('%d   %s' % (book.number[hard['id']], hard['title']))
+    words_at = find('What the words mean', 3)
+    solutions = find('Solutions', len(texts) - 12)
+    sides = sorted({c['rows'] for c in book.cases})
+    out = []
+
+    # 1. The cover of the listing.
+    image, draw = sheet('', '%d cases  \u00b7  %d places  \u00b7  A4 and '
+                        'Letter' % (len(book.cases),
+                                    book.places()))
+    draw.text((size / 2, 190), words['title'], fill='white', font=big,
+              anchor='mm')
+    draw.text((size / 2, 320), words['sub'], fill=gold, font=mid, anchor='mm')
+    paste(image, page(late), (520, 1130), 760, turn=7)
+    paste(image, page(spread + 1), (1500, 1130), 760, turn=-7)
+    paste(image, page(spread), (1010, 1120), 800)
+    out.append(image)
+
+    # 2. A case is two pages.
+    image, _ = sheet('One page of statements, one page of map',
+                     'Read what everyone says. Work out where everyone was.')
+    paste(image, page(spread), (530, 1010), 880)
+    paste(image, page(spread + 1), (1470, 1010), 880)
+    out.append(image)
+
+    # 3. Learning it.
+    image, _ = sheet('Learn it in five minutes',
+                     'The rules on one page, every word with a picture.')
+    paste(image, page(find('How to play', 2)), (530, 1010), 880)
+    paste(image, page(words_at), (1470, 1010), 880)
+    out.append(image)
+
+    # 4. The words.
+    image, _ = sheet('Every word has one meaning',
+                     'Beside, above, alone: a small grid shows each of them.')
+    paste(image, page(words_at, 1300), (size / 2, 1010), 1180)
+    out.append(image)
+
+    # 5. The levels.
+    image, _ = sheet('From %d\u00d7%d to %d\u00d7%d' % (
+        sides[0], sides[0], sides[-1], sides[-1]),
+        'From very easy to the hardest, chapter by chapter.')
+    picks = [book.cases[i * (len(book.cases) - 1) // 3] for i in range(4)]
+    for i, case in enumerate(picks):
+        at = find('%d   %s' % (book.number[case['id']], case['title']))
+        paste(image, page(at + 1), (300 + i * 467, 1010), 440,
+              turn=(4, -3, 3, -4)[i])
+    out.append(image)
+
+    # 6. Solutions.
+    image, _ = sheet('Solutions included',
+                     'Every case has exactly one answer, checked by machine.')
+    paste(image, page(solutions, 1300), (size / 2, 1010), 1180)
+    out.append(image)
+
+    # 7. What is in the download.
+    image, draw = sheet('What you get', 'Print the pages you want, as often '
+                        'as you like.')
+    lines = [
+        '%d pages, full colour' % len(doc),
+        'PDF in A4 and PDF in US Letter',
+        '%d cases in %d chapters' % (len(book.cases),
+                                     len(book.data['chapters'])),
+        'How to play and a picture glossary',
+        'All solutions at the back',
+    ]
+    for i, text in enumerate(lines):
+        y = 520 + i * 210
+        draw.line((250, y, 285, y + 35, 345, y - 40), fill=gold, width=14,
+                  joint='curve')
+        draw.text((400, 520 + i * 210), text, fill='white', font=mid,
+                  anchor='lm')
+    out.append(image)
+
+    os.makedirs(out_png, exist_ok=True)
+    promo_doc = Document()
+    normal_face(promo_doc.styles['Normal'])
+    section = promo_doc.sections[0]
+    section.page_width = section.page_height = Inches(8)
+    for side in ('left', 'right', 'top', 'bottom'):
+        setattr(section, side + '_margin', Inches(0))
+    for i, image in enumerate(out):
+        path = os.path.join(out_png, '%s_%02d.jpg' % (book.book, i + 1))
+        image.save(path, quality=90)
+        p = promo_doc.add_paragraph()
+        tight(p)
+        p.paragraph_format.line_spacing = 1.0
+        picture(p, path, 8)
+    promo_doc.save(out_docx)
+    return len(out)
+
+
+def report_fonts(pdf):
+    """Prints the faces of a PDF; true when one is not the game's or is
+    not embedded (a book for sale carries only faces it may carry)."""
+    names, loose = pdf_fonts(pdf)
+    print('  fonts: %s' % (', '.join(sorted(names)) or 'none'))
+    strange = sorted(n for n in names if n not in PDF_FACES)
+    if strange:
+        print('  NOT A FACE OF THE GAME:', ', '.join(strange))
+    if loose:
+        print('  NOT EMBEDDED:', ', '.join(sorted(loose)))
+    return bool(strange or loose)
+
+
+# ---------------------------------------------------------------------- main
+
+def main():
+    parser = argparse.ArgumentParser()
+    parser.add_argument('--books', default='detective,cat,christmas')
+    parser.add_argument('--sizes', default='a4,letter')
+    parser.add_argument('--sample', type=int, default=None,
+                        help='cases per chapter, for a quick look')
+    parser.add_argument('--no-pdf', action='store_true')
+    args = parser.parse_args()
+    stamp = datetime.datetime.now().strftime('%Y%m%d_%H%M%S')
+    out = os.path.join(ROOT, 'output', stamp)
+    work = os.path.join(out, '_work')
+    for name in ('kdp_docx', 'kdp_pdf', 'etsy_docx', 'etsy_pdf',
+                 'etsy_promo_docx', 'etsy_promo_pdf', '_work'):
+        os.makedirs(os.path.join(out, name), exist_ok=True)
+    pairs = []
+    built = []
+    for name in args.books.split(','):
+        names, cases = Book(name, 'a4', 'etsy', work, args.sample).undrawn()
+        print('%s: %d maps show an object without a drawing%s' % (
+            name, len(cases), (': ' + ', '.join(names)) if names else ''),
+            flush=True)
+        for target in ('kdp', 'etsy'):
+            for size in args.sizes.split(','):
+                book = Book(name, size, target, work, args.sample)
+                base = '%s_en_%s' % (name, size)
+                docx = os.path.join(out, target + '_docx', base + '.docx')
+                pdf = os.path.join(out, target + '_pdf', base + '.pdf')
+                book.build(docx)
+                pairs.append((docx, pdf))
+                built.append((book, target, size, docx, pdf))
+                print('docx', target, base, flush=True)
+    if args.no_pdf:
+        return 0
+    with GameFonts():
+        export_pdfs(pairs)
+    failed = False
+    promos = []
+    for book, target, size, docx, pdf in built:
+        pages, wrong = check_pdf(pdf, book)
+        print('%s %s %s: %d pages, docx %.1f MB, pdf %.1f MB' % (
+            book.book, target, size, pages,
+            os.path.getsize(docx) / 1e6, os.path.getsize(pdf) / 1e6))
+        if target == 'kdp' and pages % 2 == 1:
+            print('  NOTE: odd page count; the printer adds a blank page')
+        for line in wrong[:5]:
+            print('  NOT ON A LEFT PAGE:', line)
+            failed = True
+        failed = report_fonts(pdf) or failed
+        if target == 'etsy' and size == args.sizes.split(',')[-1]:
+            docx2 = os.path.join(out, 'etsy_promo_docx',
+                                 '%s_en_promo.docx' % book.book)
+            n = promo(book, pdf, docx2,
+                      os.path.join(out, 'etsy_promo_pdf', 'images'), work)
+            promos.append((docx2, os.path.join(
+                out, 'etsy_promo_pdf', '%s_en_promo.pdf' % book.book)))
+            print('  promo: %d square pages' % n)
+    if promos:
+        with GameFonts():
+            export_pdfs(promos)
+        for _, pdf in promos:
+            failed = report_fonts(pdf) or failed
+    print('wrote', out)
+    return 1 if failed else 0
+
+
+if __name__ == '__main__':
+    sys.exit(main())

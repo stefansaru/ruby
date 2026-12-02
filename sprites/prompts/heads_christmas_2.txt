@@ -1,0 +1,74 @@
+Create ONE pixel-art sheet of the twelve HEADS of the Christmas cast, BARE for the game described below.
+
+ABOUT THE GAME
+
+These sprites are for "Detective Sudoku", a cosy murder-mystery logic puzzle for phones. The screen shows a small map seen from above: a grid of square cells divided into named areas (Kitchen, Garden, Pond...) by thick walls. Objects stand on some cells. The player reads short clues ("She was beside a table", "He was on a chair") and places one suspect token per row and column until only one square is left for the victim; whoever shared the victim's area is the murderer. The mood is a board game on a rainy afternoon: warm, tidy, friendly. Nothing is shown of the crime itself.
+
+In the game one cell is drawn 30-56 pixels wide, so everything must read instantly at that size, and the player must be able to tell at a glance WHICH object is on a cell, because the clues name objects.
+
+ART STYLE
+
+- Crisp, low-resolution retro RPG pixel art, like a classic 16-bit game.
+- Crisp square pixels, a dark 1-2 pixel outline, a limited warm palette, subtle pixel shading only.
+- No anti-aliasing, no blur, no gradients, no painterly rendering, no smooth vector edges, no 3D, no photorealism.
+- Hand-made look: simple shapes, a few well-chosen details, the same outline weight and the same light direction (from the top left) on every drawing.
+- Cosy and family-friendly: no blood, no weapons, no bodies, nothing frightening.
+
+WHAT THESE ARE FOR
+
+On the map each character is shown small, as a HEAD on a pale cream disc inside a round DARK ring. The game draws the disc and the ring itself; these drawings are what goes inside. So a head must read on its own against a pale background: give it a dark outline all the way round, and no coloured outline, glow or halo.
+
+THIS SHEET IS FOR THE GAME'S CHRISTMAS MODE. The same puzzle is told as a gentle Christmas story with no crime in it: something has gone missing at the North Pole (a reindeer, a present, a star, a sleigh bell) and the puzzle is to work out which of Santa's friends found it. Same pixel-art style, same outline and same light as the rest of the game, with a snowy, festive palette: deep red, pine green, cream, gold and soft snow blue.
+
+Eight of them are the SAME characters as on the `christmas_people` sheet already in the game and as on `heads_christmas`, the sheet of their heads made earlier - attach both as references. Each must stay recognisable as itself: the same face, colours and outline. But on those sheets most of them wear a hat, and this sheet draws all of them WITHOUT. Four more are new: four REINDEER, who join the cast. MATCH THE HEADS ALREADY MADE. Attach the sheets of heads already made as references (`heads_women_1`, `heads_women_2`, `heads_men_1`, `heads_men_2`, and for cats `heads_cats_1` and `heads_cats_2`). The new heads must look as if they came from the same sheets: the same chunky pixels (a head is about 45 pixels wide before it is enlarged), the same dark outline, the same flat shading with one darker tone, the same big simple face, and the SAME SIZE: a head fills about two thirds of its cell.
+
+NO HATS, NO GLASSES AND NO SCARVES - ON ANYBODY. This is the reason for this sheet. BARE HEADS. In the game a character may wear a HAT, GLASSES, a SCARF, any two of them or all three, and which of them changes from puzzle to puzzle. None of that is drawn here: the game has many hats, glasses and scarves as separate pieces and lays them on these heads. So NO head has a hat, a cap, a hood, a headband, glasses, a scarf, a bow, a collar with a bell, or anything else on top of the head, over the eyes or round the neck. A hat will hide everything above the forehead, glasses lie on the eyes and a scarf covers the neck. So Santa has NO red hat, the elves have NO pointed hats, the snowman has NO top hat and the nutcracker has NO tall hat, although the reference sheets show them. Each is known by what is left: its face, hair, beard, ears, nose or beak, and its colours, all drawn LARGE.
+
+THE REINDEER are friendly reindeer heads facing the viewer, drawn like the cat and mouse heads of the game: a soft muzzle, two dark eyes, two ears at the sides. Each has two SHORT ANTLERS, set WIDE, growing from the sides of the top of the skull and pointing up and outwards, small and simple (two or three prongs), so that a hat still fits between them. The four differ clearly in coat and nose as listed. NO reindeer has a red nose and none glows: brown, black or pink noses only. No harness, no bells, no collar.
+
+HEAD ONLY. Draw the head and the face, with its hair and ears. NO body, NO shoulders, NO pedestal, NO pawn base: the drawing ends under the chin.
+
+NOTHING ELSE. NO letter, NO name, NO number, NO disc, NO ring, NO circle, NO frame, NO badge, NO guide lines, NO chart marks and NO background behind a head.
+
+SHOWN AT 40 PIXELS. In the game a head is about 40 pixels across, so use big simple shapes and very few details. The twelve must tell apart by SHAPE and COLOUR at that size, and each of the first eight must still be known as itself without its hat. These are board-game pieces, not portraits: no detailed faces.
+
+THE HEAD CHART - EVERY HEAD IN EXACTLY THE SAME PLACE AND SIZE
+
+This is the most important rule of this sheet. The game lays separately drawn pieces (a hat, a pair of glasses, a scarf) ON TOP of these heads, and one piece must fit every head. That only works if every head has the same size and sits at the same place in its cell, and its eyes are at the same two points.
+
+Think of every cell as a small chart, 100 units wide and 100 units tall: x runs from 0 at the cell's left edge to 100 at its right edge, y runs from 0 at its TOP edge to 100 at its bottom edge. All positions below are given on this chart, and they are THE SAME IN EVERY CELL.
+
+- The head FACES THE VIEWER STRAIGHT ON, upright, not tilted, not turned, and is centred left-right on x = 50.
+- THE FACE (the skin, fur, snow or biscuit itself, WITHOUT hair, ears, hat or beard) is roughly a CIRCLE 58 units across, centred at x = 50, y = 53. So the top of the skull is at y = 24, the chin at y = 82, and the sides of the face at x = 21 and x = 79.
+- THE EYES are two dots on the horizontal line y = 56: one at x = 39, one at x = 61. On every head, whoever it is.
+- Hair, ears and a character's own hat may rise above the skull, but not above y = 4, and may spread sideways, but not beyond x = 6 and x = 94. Santa's beard is part of his face and is kept SHORT and round: it ends at y = 96. Antlers and elf ears stay inside the limits above.
+- NOTHING is drawn below y = 96: the drawing ends just under the chin.
+- If the cells were laid on top of each other, all the faces would cover each other exactly and all the eyes would fall on the same two points. Do NOT centre a head with a tall hat or big ears differently, and do NOT shrink it: the FACE stays where the chart puts it and the rest is added round it.
+
+WHAT TO DRAW - 12 CELLS, LEFT TO RIGHT, ROW BY ROW
+
+(The names and numbers only say which head goes in which cell. Write NOTHING on the image.)
+
+Row 1: 1. SANTA's head, WITHOUT his hat: thick white hair, a rosy face, a big white moustache and a short round white beard, and at the very bottom the edge of a red collar with cream fur trim; 2. MRS CLAUS's head: cream-white hair in a bun low at the back, with soft waves at the sides, a rosy face; no glasses; 3. the head of TINSEL, the boy ELF, WITHOUT his hat: big pointed ears, tousled short brown hair, rosy cheeks, a green collar edge; 4. the head of JUNIPER, the girl ELF, WITHOUT her hat: big pointed ears, brown hair in two short plaits with red ties, rosy cheeks, a red collar edge.
+Row 2: 5. the head of FROSTY, the SNOWMAN, WITHOUT his top hat: one pale-blue snowball, two coal-dot eyes, a carrot nose, a mouth of coal dots; no scarf; 6. the head of GINGER, the GINGERBREAD MAN: a round warm-brown biscuit head, two DARK raisin eyes, a cream icing smile, pink icing cheeks and a wavy cream icing line across the forehead; 7. the head of PEBBLE, the PENGUIN: a dark blue-black head with a cream face, two dark eyes, an orange beak; no scarf; 8. the head of NOEL, the toy NUTCRACKER soldier, WITHOUT his tall hat: cream hair at the sides and a low cream fringe, round painted red cheeks, a dark moustache, a square jaw with a painted mouth.
+Row 3: 9. DASHER, a REINDEER (he): mid-brown coat with a cream muzzle, a dark-brown nose, short antlers; 10. COMET, a REINDEER (he): DARK chocolate-brown coat with a white BLAZE down the middle of the face, a black nose, short antlers; 11. BLITZEN, a REINDEER (he): GREY-brown coat with a shaggy cream ruff of fur at the cheeks, a black nose, short antlers with one more prong; 12. VIXEN, a REINDEER (she): PALE FAWN coat with a cream muzzle, a pink nose, long eyelashes, short antlers.
+
+SHEET LAYOUT - ONE IMAGE, 4 COLUMNS x 3 ROWS
+
+- ONE image divided into EXACTLY 4 columns x 3 rows = 12 equal SQUARE cells, each cell 192 x 192 pixels, so the whole image is 768 x 576.
+- Draw the cell borders as THIN 1-PIXEL SOLID BLACK LINES (#000000) between all cells and around the outside edge, so every cell is a closed box.
+- The background inside every cell is plain solid WHITE (#FFFFFF). It is cut away afterwards, so draw NO floor, NO grass, NO shadow and NO scenery behind anything.
+- NO PURE WHITE INSIDE A DRAWING: white is cut away by colour. Use cream, pale grey or pale blue instead, and give every drawing a dark 1-2 pixel outline all the way round.
+- No text, labels, numbers or arrows anywhere on the image.
+- The cells are exact SQUARES of one size, and each head sits in its cell exactly where the head chart says. NOTHING touches a grid line.
+- ALL HEADS ARE DRAWN AT THE SAME SCALE: the face is the same size in every cell.
+
+FINAL CHECK
+
+- 4 x 3 square cells, thin black grid, white background, no pure white inside a head.
+- Heads only: no body, no base. Facing the viewer, upright.
+- In every cell: the eyes are at (39, 56) and (61, 56), 22 units apart; the chin is at y = 82; nothing is below y = 96.
+- No hat, no glasses, no scarf and nothing at the neck on any head.
+- Four reindeer with short wide-set antlers, no red nose.
+- No letters, no names, no numbers, no discs, no rings, no guide lines.
+- No two heads on the sheet could be mistaken for each other at 40 pixels.

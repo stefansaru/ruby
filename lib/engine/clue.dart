@@ -26,6 +26,8 @@ class OnKind extends CellTest {
 }
 
 /// Beside = directly above, below, left or right, and in the same area.
+/// The object someone is on is not beside them: the other squares of a
+/// bed do not count for whoever is on the bed (GEN-047).
 class BesideKind extends CellTest {
   const BesideKind(this.kind, {this.exactly});
   final int kind;
@@ -37,7 +39,8 @@ class BesideKind extends CellTest {
       final o = c.neighbor(cell, s);
       if (o >= 0 &&
           c.cells[o].area == c.cells[cell].area &&
-          c.cells[o].kind == kind) {
+          c.cells[o].kind == kind &&
+          !c.sameObject(cell, o)) {
         n++;
       }
     }
@@ -118,7 +121,8 @@ class AreaCorner extends CellTest {
 
 /// Could see an object of this kind: looking straight along the row or
 /// column, the first object met is of this kind. Walls stop the view unless
-/// they have a door or window; any object stops the view behind it.
+/// they have a door or window; any object stops the view behind it. The
+/// object someone is on is not seen and does not stop their view (GEN-047).
 class Sees extends CellTest {
   const Sees(this.kind);
   final int kind;
@@ -131,8 +135,10 @@ class Sees extends CellTest {
         if (next < 0) break;
         if (c.isWall(at, s) && c.openingAt(at, s) == null) break;
         final k = c.cells[next].kind;
-        if (k == kind) return true;
-        if (k >= 0) break;
+        if (k >= 0 && !c.sameObject(cell, next)) {
+          if (k == kind) return true;
+          break;
+        }
         at = next;
       }
     }
@@ -140,7 +146,8 @@ class Sees extends CellTest {
   }
 }
 
-/// An object of this kind is somewhere in the same row (or column).
+/// An object of this kind is somewhere in the same row (or column). The
+/// object someone is on does not count (GEN-047).
 class LineHas extends CellTest {
   const LineHas(this.kind, {required this.row});
   final int kind;
@@ -150,6 +157,7 @@ class LineHas extends CellTest {
     final me = c.cells[cell];
     for (final o in c.cells) {
       if (o.grid != me.grid || o.kind != kind || o.index == cell) continue;
+      if (c.sameObject(cell, o.index)) continue;
       if (row ? o.row == me.row : o.col == me.col) return true;
     }
     return false;
@@ -174,8 +182,13 @@ class Selector {
   final String? trait;
   final bool negate;
 
+  /// What is lost at Christmas is a thing ([Person.isThing]): it is no
+  /// man and no woman and wears nothing, so only "anyone" counts it
+  /// (2026-12-01, when Christmas statements began to count men and women).
   bool matches(Person p) {
+    if (p.isThing) return gender == null && trait == null;
     if (gender != null) return p.gender == gender;
+
     if (trait != null) return p.traits.contains(trait) != negate;
     return true;
   }

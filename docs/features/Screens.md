@@ -43,7 +43,8 @@ no size is fixed in pixels.
   case draw correctly at 1080p; text is readable up close, small from a sofa.
 - **The remote works for ordinary controls.** Down, down, OK opened a case from the list;
   on the case screen the D-pad reached the hint button and OK showed the hint, twice,
-  down to "Adam was on C2".
+  down to "Adam was on C2" (the hint wording and the lettered columns of that day;
+  both are gone, `docs/History.md`).
 - **No square can be reached**, as predicted: the grid takes no focus. A case cannot be
   played with the remote.
 - **There is no visible focus.** Nothing on screen shows which control the remote is on,
@@ -138,3 +139,127 @@ focus, the launcher entry and banner, larger type and safe margins.
 4. Only then the TV manifest, banner and layout.
 
 See TODO items 72 to 76.
+
+## Enlarging the grid: pinch to zoom and pan (2026-12-01)
+
+**What.** On the case screen the area that holds the grid (or both grids) can be enlarged
+with two fingers, from its normal size up to four times, and moved with one finger while
+it is enlarged. It is never smaller than its normal size. While it is enlarged a button
+stands in the case's bar, before the lamp (tooltip "Show the whole grid"); a tap on it
+glides back to the normal size.
+
+**Why.** Owner, 2026-12-01: "implement the pinch to zoom and pan around, just in case on
+smaller phones it can't be seen right". A 12 by 12 grid on a phone 320 wide has squares
+of about 24 points; heads, objects and the names of the areas get tiny.
+
+**How it behaves, and why each way** (all decided 2026-12-01):
+
+- **At the normal size nothing changed.** The layout is the one from before, and a drag
+  on the grid moves nothing. Reason: most cases on most phones need no zoom, and they
+  must not pay for it.
+- **Taps are untouched.** A tap places or lifts on the square seen under the finger, at
+  any size and place, with no wait. A drag or a pinch never places or lifts anybody.
+  Reason: placing people is the main move of the game.
+- **No double tap.** A double-tap recogniser makes every single tap wait about 300 ms to
+  see whether a second follows. Reason: the rule above; the button is the way back
+  instead.
+- **The button** is the way out for someone who does not know the gesture. It is in the
+  case's bar, where it covers no square (2026-12-01, night). Until then it lay in the
+  top left corner of the grid, over part of the first square once the margin became
+  narrow (APP-UX-010). `ZoomView` still draws that corner button itself when its
+  owner gives it no `onZoomed` (`lib/widgets/zoom_view.dart`); the case screen does.
+- **Cut at the edges.** The enlarged grid is clipped to the room the grids have at the
+  normal size, so it never covers the app bar or the cards, and it cannot be moved so far
+  that an edge of the grid comes inside that room.
+- **Two grids are one surface.** Both, with their names above them, are enlarged and
+  moved together. Reason: one thing to learn, and a person can be carried in the eye
+  from one grid to the other.
+- **Back to the whole grid by itself** when the case is solved (the whole answer is
+  seen), when another case opens, and when the phone is turned (what was in view is not
+  a place in the new layout).
+- **Locked in a walkthrough.** While a lesson's walkthrough is on screen the grid stays
+  at its normal size: the steps light squares by measuring where they are. After the
+  last step, or Skip, a lesson can be enlarged like any case.
+- **Nothing follows the zoom.** Choosing a card or asking for a hint does not move the
+  grid. Reason: kept simple until a phone shows it is needed.
+- **No words on screen about it.** No instruction is shown. Whether a one-time tip is
+  needed is the owner's to judge on a phone.
+
+**Where.** `lib/widgets/zoom_view.dart` (`ZoomView`, on Flutter's `InteractiveViewer`);
+`lib/screens/case_screen.dart` wraps the row of grids in it, turns it off while a step is
+on screen, shows the button in its bar while the grids are enlarged and calls `reset()`
+when the case is solved. The tooltip is
+`Wording.zoomResetButton`. Tests: `test/screens/zoom_test.dart`. Manual checks: MT-21.
+
+**Not known yet (zoom).** It has been run by the tests only, on no phone: how the pinch feels,
+whether four times is the right limit, and whether the button is found. A mouse wheel
+over the grid also enlarges it (Chromebook, desktop); keys and a TV remote do not.
+
+## The look: the game's own pixel art round the board (2026-12-01, night)
+
+Every screen is drawn with the pixel art of `assets/art/ui/` (APP-UX-012; which file
+where: docs/Art.md 12.10, "In the game"): paper behind it, a wooden bar at the top with
+drawn icons, drawn tabs, cards and notes as nine-slice panels, pixel buttons, a framed
+solved card with a stamp and a star burst. The Material widgets stay underneath (an
+`AppBar`, a `TabBar`, `IconButton`s, a `PopupMenuButton`), so sizes, focus, tooltips and
+semantics are Material's, and each drawing falls back to the Material look when its file
+is missing.
+
+- **Scale.** Panels and paper at a third of their pixels (one image pixel to one device
+  pixel on a 3x phone), sampled by nearest pixel; icons at 20 to 32 points, smoothed when
+  shrunk, as nearest pixel dropped lines of their outlines. Reason: chosen by looking at
+  pictures of a 360 and a 320 point wide phone.
+- **Touch.** Every icon button is at least 48 by 48; the "+" and the two close buttons,
+  which were compact (40), are not any more.
+- **Room.** While a case is solved its card may take 42% of the height instead of 30%:
+  the framed card with its stamp and two buttons did not fit in French. (Since the evening of
+  2026-12-01 it has one button, across the card.)
+- **Light only.** There is no dark theme, and the paper stays in the phone's dark mode.
+  Reason: no dark art exists, and the game never had a dark theme.
+
+**Not known yet.** Seen in rendered pictures only (`output/shots/ui_art/`), on no phone:
+the status bar over the wood, the feel of the pressed button, the burst's speed. Manual
+checks: MT-27.
+
+## The checklist and the drawings of the grid (2026-12-01, late)
+
+- **Ticks among the placed.** A statement about everybody else ("She was the only person
+  who was beside a chair.", "alone", "one other man", counts) is ticked as soon as it holds
+  for the people on the grid, and the tick turns into a cross if someone placed later
+  breaks it (GEN-036). Owner, on input/problem22.jpeg: "Tick this kind of checks
+  considering only the characters placed on the grid. A tick can turn into a cross later".
+  A relation ("in a row below Cora") stays an empty ring until the person it names is
+  placed; a general statement until somebody it speaks of is; a cross is final while the
+  people placed stay. The victim's line ("alone with one person") does the same.
+- **Two drawings of a kind.** Objects drawn alike (same kind, a long one lying the same
+  way) alternate between their two drawings within a room, and two that touch never share
+  one (APP-UX-013). One-square objects use `objects/<name>_2.png` once it is cut; the
+  glossary shows the first drawing. Owner: "two objects of the same kind side by side ...
+  drawn in different variants so they read as two things". Manual check: MT-29.
+
+## Pieces, crosses and the solved card (2026-12-01, evening)
+
+Owner's reports `input/problem24`..`31`.
+
+- **Faces whole** (APP-UX-014): in the heads view a person, a cat, the cast and a thing to
+  find are their own drawing, no disc and no ring. Placed, a thin green or red edge hugs
+  the shape, white outside it; the silent piece keeps a gold edge (inside the green or
+  red once placed); a head several people share has an edge of the person's colour.
+  Owner: "Outline hugging the face".
+- **No tick on a right piece; a cross on a wrong one** (APP-GAM-015). Owner: "We should
+  not show the green ticks on the characters placed". The cross stays so that "wrong" is
+  not told by red alone (APP-ACC-001; TODO 167).
+- **Letters**: black discs on the cards, green or red once placed; the disc in the middle
+  of its square and the ink of the letter in the middle of the disc (`lib/widgets/ink.dart`).
+- **Crosses in the board's black** (`boardInk`, `lib/theme/palette.dart`), one colour with
+  the walls and the area tabs, so that a theme for a mode (TODO 163) changes them
+  together. Owner: "in the same colour as the border in case we change border colours".
+- **The player's own crosses** (APP-GAM-017): a long press on an empty square puts a thin
+  black cross on it, a second takes it away; a tap is never delayed; a placement on it
+  takes the square; Start again clears them. Thinner and wider than the game's cross.
+- **Numbers at an even distance** (APP-UX-010): the ink of each number is as far from the
+  grid's border on all four sides.
+- **The solved card has one button across it**: "Next case", or "Generate another" for a
+  case made on request; "Back to the list" went, the bar's back arrow does it.
+
+Seen in pictures (`output/shots/view_round/`), on no phone. Manual checks: MT-31, MT-32.

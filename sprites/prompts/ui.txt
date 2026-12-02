@@ -1,0 +1,40 @@
+Create ONE pixel-art sheet of sixteen INTERFACE PIECES for the game described below.
+
+ABOUT THE GAME
+
+These sprites are for "Detective Sudoku", a cosy murder-mystery logic puzzle for phones. The screen shows a small map seen from above: a grid of square cells divided into named areas (Kitchen, Garden, Pond...) by thick walls. Objects stand on some cells. The player reads short clues ("She was beside a table", "He was on a chair") and places one suspect token per row and column until only one square is left for the victim; whoever shared the victim's area is the murderer. The mood is a board game on a rainy afternoon: warm, tidy, friendly. Nothing is shown of the crime itself.
+
+In the game one cell is drawn 30-56 pixels wide, so everything must read instantly at that size, and the player must be able to tell at a glance WHICH object is on a cell, because the clues name objects.
+
+ART STYLE
+
+- Crisp, low-resolution retro RPG pixel art, like a classic 16-bit game.
+- Crisp square pixels, a dark 1-2 pixel outline, a limited warm palette, subtle pixel shading only.
+- No anti-aliasing, no blur, no gradients, no painterly rendering, no smooth vector edges, no 3D, no photorealism.
+- Hand-made look: simple shapes, a few well-chosen details, the same outline weight and the same light direction (from the top left) on every drawing.
+- Cosy and family-friendly: no blood, no weapons, no bodies, nothing frightening.
+
+WHAT THESE ARE FOR
+
+The marks a player puts on the map while solving, and the buttons and badges around it. The marks (cells 1-4) are drawn over floors and objects, so they need a strong dark outline and flat bright colour. The look is a detective's desk: paper, brass, wood, a rubber stamp. Letters and numbers, including the A-H and 1-8 labels around the map, are drawn by the game's font, so draw NO letters or numbers on anything.
+
+WHAT TO DRAW - 16 CELLS, LEFT TO RIGHT, ROW BY ROW
+
+Row 1: 1. a red hand-drawn CROSS mark (an X, two brush strokes) - 'not here'; 2. a small solid CANDIDATE DOT, dark blue, with a lighter rim - 'maybe here'; 3. a green TICK mark - 'placed and sure'; 4. a red ring HIGHLIGHT: an empty circle outline that would sit around a cell.
+Row 2: 5. a HINT button face: a yellow light bulb on a round cream button; 6. a PLUS button face: a dark plus sign on a round cream button; 7. a CLOSE button face: a small dark X on a round grey button, clearly a button and not the red cross mark of cell 1; 8. an EMPTY CHECK BOX: a small cream square with a dark outline and nothing in it - 'not known yet'; the tick of cell 3 and the cross of cell 1 must fit inside it.
+Row 3: 9. a round red rubber STAMP mark reading as a ring with a tick in it (no letters) - 'case solved'; 10. a brass MAGNIFYING GLASS; 11. an UNDO arrow curling to the left; 12. an ERASER, pink with a blue band.
+Row 4: 13. a cream PAPER CARD panel with a torn bottom edge and a small pin at the top - the clue card; its centre is plain so text can be written on it and it can be stretched; 14. a rounded wooden BUTTON, plain, not pressed; 15. the same wooden BUTTON pressed in (darker, one pixel lower); 16. a small gold STAR.
+
+SHEET LAYOUT - ONE IMAGE, 4 COLUMNS x 4 ROWS
+
+- ONE image divided into EXACTLY 4 columns x 4 rows = 16 equal SQUARE cells, each cell 192 x 192 pixels, so the whole image is 768 x 768.
+- Draw the cell borders as THIN 1-PIXEL SOLID BLACK LINES (#000000) between all cells and around the outside edge, so every cell is a closed box.
+- The background inside every cell is plain solid WHITE (#FFFFFF). It is cut away afterwards, so draw NO floor, NO grass, NO shadow and NO scenery behind anything.
+- NO PURE WHITE INSIDE A DRAWING: white is cut away by colour. Use cream, pale grey or pale blue instead, and give every drawing a dark 1-2 pixel outline all the way round.
+- No text, labels, numbers or arrows anywhere on the image.
+- Each piece is centred in its cell and fills about 80% of it. NOTHING touches a grid line.
+
+FINAL CHECK
+
+- 4 x 4 cells, thin black grid, white background, no pure white inside a piece.
+- No letters or numbers anywhere.

@@ -1,0 +1,192 @@
+// Long words on a narrow phone (APP-L10N-002, 2026-12-01): in every
+// language the game offers, drawn in the game's own fonts,
+//
+// - the walkthrough card and the bar of a hint keep their buttons inside
+//   the card at 320 points of width (they wrap, or scale down), and
+// - the longest title of the packs can be read whole in the bar of its
+//   case at 360 points, with the buttons of the bar where they were.
+//
+// Before, translators shortened words to make them fit ("Fim" for "Last
+// step") and every long title was cut with "…".
+import 'package:flutter/material.dart';
+import 'package:flutter/rendering.dart';
+import 'package:flutter_test/flutter_test.dart';
+import 'package:ruby/data/cases.dart';
+import 'package:ruby/engine/case_text.dart';
+import 'package:ruby/engine/hint_story.dart';
+import 'package:ruby/engine/lang/lang.dart';
+import 'package:ruby/engine/session.dart';
+import 'package:ruby/main.dart';
+import 'package:ruby/screens/case_screen.dart';
+import 'package:ruby/services/progress.dart';
+import 'package:ruby/services/store.dart';
+import 'package:ruby/widgets/walkthrough.dart';
+
+import '../support/fonts.dart';
+import '../support/languages.dart';
+
+void _phone(WidgetTester tester, double width, double height) {
+  tester.view.physicalSize = Size(width, height);
+  tester.view.devicePixelRatio = 1;
+  addTearDown(tester.view.reset);
+}
+
+/// A small everyday case whose first hint is long enough for the "Last
+/// step" button (more than three steps to come).
+(List<String>, int) _longHint() {
+  for (final pack in casePacks.values) {
+    for (var i = 0; i < pack.length; i++) {
+      final c = parseCase(pack[i]);
+      if (c.grids.length != 1 || c.grids.first.cols > 6 || c.liar) continue;
+      final s = CaseSession(c);
+      if (hintWalk(c, s.pos, s.hint()!).steps.length >= 5) return (pack, i);
+    }
+  }
+  throw StateError('no case with a long first hint');
+}
+
+void main() {
+  setUp(() => Progress.init(MemoryStore()));
+  tearDown(dropTestWordings);
+
+  for (final language in languagesToTest()) {
+    final code = language.code;
+
+    testWidgets('[$code] the walkthrough card keeps its buttons inside the '
+        'card on a phone 320 wide', (tester) async {
+      await loadGameFonts(tester);
+      _phone(tester, 320, 640);
+      final w = speak(language);
+      Progress.language.value = language;
+      for (final (bool waits, bool last) in const <(bool, bool)>[
+        (true, false),
+        (false, false),
+        (false, true),
+      ]) {
+        await tester.pumpWidget(
+          MaterialApp(
+            theme: themeFor(),
+            home: Scaffold(
+              body: WalkthroughOverlay(
+                holes: const <Rect>[Rect.fromLTWH(20, 20, 60, 60)],
+                open: waits,
+                title: 'A title',
+                text: 'A text of a step.',
+                count: '13 / 13',
+                last: last,
+                onNext: waits ? null : () {},
+                onSkip: () {},
+              ),
+            ),
+          ),
+        );
+        final where = '$code ${waits ? 'your move' : (last ? 'done' : 'next')}';
+        expect(tester.takeException(), isNull, reason: where);
+        final card = tester.getRect(
+          find.byKey(const ValueKey<String>('walkthrough')),
+        );
+        for (final label in <String>[
+          w.walkSkip,
+          '13 / 13',
+          if (waits) w.walkYourMove else if (last) w.walkDone else w.walkNext,
+        ]) {
+          final rect = tester.getRect(find.text(label));
+          expect(rect.left, greaterThanOrEqualTo(card.left), reason: where);
+          expect(rect.right, lessThanOrEqualTo(card.right), reason: where);
+          expect(rect.width, greaterThan(0), reason: where);
+        }
+      }
+    });
+
+    testWidgets('[$code] the bar of a long hint keeps its count and its '
+        'buttons inside the card on a phone 320 wide', (tester) async {
+      await loadGameFonts(tester);
+      _phone(tester, 320, 640);
+      final w = speak(language);
+      Progress.language.value = language;
+      final (pack, index) = _longHint();
+      await tester.pumpWidget(
+        MaterialApp(
+          theme: themeFor(),
+          home: CaseScreen(pack: pack, index: index),
+        ),
+      );
+      await tester.pumpAndSettle();
+      expect(tester.takeException(), isNull, reason: code);
+      await tester.tap(find.byTooltip(w.hintButton));
+      await tester.pumpAndSettle();
+      expect(tester.takeException(), isNull, reason: code);
+      final bar = tester.getRect(
+        find.byKey(const ValueKey<String>('hint-bar')),
+      );
+      for (final key in <String>['hint-count', 'hint-last', 'hint-next']) {
+        final found = find.byKey(ValueKey<String>(key));
+        expect(found, findsOneWidget, reason: '$code $key');
+        final rect = tester.getRect(found);
+        expect(rect.left, greaterThanOrEqualTo(bar.left), reason: '$code $key');
+        expect(rect.right, lessThanOrEqualTo(bar.right), reason: '$code $key');
+      }
+      expect(find.text(w.hintLastButton), findsOneWidget);
+    });
+
+    testWidgets('[$code] the longest title of the packs is read whole in '
+        'the bar of its case on a phone 360 wide, and the buttons of the '
+        'bar stay', (tester) async {
+      await loadGameFonts(tester);
+      _phone(tester, 360, 760);
+      final w = speak(language);
+      Progress.language.value = language;
+      // The three longest titles, as this language says them.
+      final titles = <(String, List<String>, int)>[
+        for (final pack in <List<String>>[
+          ...casePacks.values,
+          christmasPackCases,
+        ])
+          for (var i = 0; i < pack.length; i++)
+            () {
+              final head = readHeader(pack[i]);
+              return (w.caseTitle(head.id, head.title), pack, i);
+            }(),
+      ]..sort((a, b) => b.$1.length.compareTo(a.$1.length));
+      for (final (String title, List<String> pack, int index) in titles.take(
+        3,
+      )) {
+        await tester.pumpWidget(
+          MaterialApp(
+            theme: themeFor(),
+            home: CaseScreen(
+              key: ValueKey<String>(title),
+              pack: pack,
+              index: index,
+            ),
+          ),
+        );
+        await tester.pumpAndSettle();
+        final where = '$code "$title"';
+        expect(tester.takeException(), isNull, reason: where);
+        final shown = find.descendant(
+          of: find.byType(AppBar),
+          matching: find.text(title),
+        );
+        expect(shown, findsOneWidget, reason: where);
+        final paragraph = tester.renderObject<RenderParagraph>(
+          find.descendant(of: shown, matching: find.byType(RichText)),
+        );
+        expect(paragraph.didExceedMaxLines, isFalse, reason: where);
+        // Readable: on one line or two, not scaled down to fit (the last
+        // resort of `BarTitle`).
+        expect(
+          find.ancestor(of: shown, matching: find.byType(FittedBox)),
+          findsNothing,
+          reason: where,
+        );
+        // The buttons of the bar are where they are for a short title.
+        final hint = tester.getRect(find.byTooltip(w.hintButton));
+        final menu = tester.getRect(find.byTooltip(w.restartButton));
+        expect(tester.getRect(shown).right, lessThanOrEqualTo(hint.left));
+        expect(menu.right, lessThanOrEqualTo(360));
+        expect(hint.width, greaterThanOrEqualTo(40), reason: where);
+      }
+    });
+  }
+}
