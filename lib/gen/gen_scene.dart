@@ -147,9 +147,9 @@ bool _shutIn(
 
 /// How many turns of title adjectives a mode's pack counts: sixty, one for
 /// each run of ten cases of its six levels. A noun with fewer fitting
-/// adjectives ([titleAdjectivesFor]) counts them round, so a title comes
-/// at most twice in a mode's pack, never twice in a level (GEN-033 as
-/// amended on 2026-12-03).
+/// adjectives ([titleAdjectivesFor]) counts them round, so a turn never
+/// gives a title twice in a level; [distinctTitles] then makes every
+/// title of the game different (GEN-033 as amended on 2026-12-03).
 const int christmasTitleCount = 60;
 
 /// "The Twinkling Star": a Christmas case is named after what it lost,
@@ -247,7 +247,7 @@ String titleWithArea(
 
 /// [cases] with titles that differ from each other and from [taken],
 /// which takes theirs in, in every language the game speaks (GEN-033 as
-/// amended on 2026-12-03: no title twice in a mode). [taken] holds
+/// amended on 2026-12-03: no title twice anywhere in the game). [taken] holds
 /// "language|title" readings. A case whose title is taken, or too long
 /// ([titleMostChars]), keeps its find and takes the next of its areas
 /// ([titleAreas], round from its own), then the next adjective that fits
@@ -262,7 +262,8 @@ List<CaseDef> distinctTitles(List<CaseDef> cases, Set<String> taken) =>
 /// two titles are the same when any language reads them alike ("in the
 /// Kitchen" and "in the Galley" are both "dans la Cuisine").
 List<String> _readings(String id, String title) => <String>[
-  for (final e in wordings.entries) '${e.key.name}|${e.value.caseTitle(id, title)}',
+  for (final e in wordings.entries)
+    '${e.key.name}|${e.value.caseTitle(id, title)}',
 ];
 
 /// The readings of the titles of [cases], every language, for [distinctTitles].

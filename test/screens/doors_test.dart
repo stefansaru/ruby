@@ -57,6 +57,19 @@ Future<void> _save(WidgetTester tester, String? dir, String name) async {
   });
 }
 
+/// Taps the tab [label], scrolled into view first (the row of tabs
+/// scrolls to the one on show).
+Future<void> _tapTab(WidgetTester tester, String label) async {
+  final tab = find.descendant(
+    of: find.byType(TabBar),
+    matching: find.text(label),
+  );
+  await tester.ensureVisible(tab.first);
+  await tester.pumpAndSettle();
+  await tester.tap(tab.first);
+  await tester.pumpAndSettle();
+}
+
 /// The look where [finder] is drawn.
 String _lookAt(WidgetTester tester, Finder finder) =>
     ModeLook.of(tester.element(finder)).name;
@@ -111,11 +124,16 @@ void main() {
         findsNWidgets(1 + tiersOf(mode).length),
         reason: mode.name,
       );
-      // The lessons first, told in the mode's telling.
+      // Easy first (owner, 2026-12-03); the lessons under their tab, told
+      // in the mode's telling.
+      final easy = readHeader(packsFor(mode)['easy']!.first);
+      expect(find.text(words.caseTitle(easy.id, easy.title)), findsOneWidget);
+      await _tapTab(tester, lessonsLabel);
+      await tester.pumpAndSettle();
       final lesson = readHeader(lessonsFor(mode).first.text);
       expect(find.byKey(ValueKey<String>(lesson.id)), findsOneWidget);
       // The cases of its own pack.
-      await tester.tap(find.text(tierLabel(Tier.tutorial)));
+      await _tapTab(tester, tierLabel(Tier.tutorial));
       await tester.pumpAndSettle();
       final first = readHeader(packsFor(mode)['tutorial']!.first);
       expect(find.text(words.caseTitle(first.id, first.title)), findsOneWidget);
@@ -154,7 +172,7 @@ void main() {
     for (final mode in HomeScreen.doors) {
       await openDoor(tester, mode);
       await _menuHasNoMode(tester, '${mode.name} list');
-      await tester.tap(find.text(tierLabel(Tier.tutorial)));
+      await _tapTab(tester, tierLabel(Tier.tutorial));
       await tester.pumpAndSettle();
       final first = readHeader(packsFor(mode)['tutorial']!.first);
       await tester.tap(find.text(words.caseTitle(first.id, first.title)));
@@ -179,6 +197,8 @@ void main() {
     await tester.pumpWidget(const DetectiveSudokuApp());
     await tester.pumpAndSettle();
     await openDoor(tester, Mode.cat);
+    await _tapTab(tester, lessonsLabel);
+    await tester.pumpAndSettle();
     // Solved behind the Cats door: a case and the first lesson.
     Progress.markSolved(easy.id);
     Progress.markSolved(lesson);
@@ -186,7 +206,7 @@ void main() {
     Finder tickIn(Finder row) =>
         find.descendant(of: row, matching: find.byIcon(Icons.check_circle));
     expect(tickIn(find.byKey(ValueKey<String>(lesson))), findsOneWidget);
-    await tester.tap(find.text(tierLabel(Tier.tutorial)));
+    await _tapTab(tester, tierLabel(Tier.tutorial));
     await tester.pumpAndSettle();
     expect(find.byIcon(Icons.check_circle), findsOneWidget);
     await tester.pageBack();
@@ -194,6 +214,8 @@ void main() {
 
     for (final mode in <Mode>[Mode.detective, Mode.christmas]) {
       await openDoor(tester, mode);
+      await _tapTab(tester, lessonsLabel);
+      await tester.pumpAndSettle();
       // The lesson is ticked here too.
       expect(
         tickIn(find.byKey(ValueKey<String>(lesson))),
@@ -201,12 +223,66 @@ void main() {
         reason: mode.name,
       );
       // The case is not.
-      await tester.tap(find.text(tierLabel(Tier.tutorial)));
+      await _tapTab(tester, tierLabel(Tier.tutorial));
       await tester.pumpAndSettle();
       expect(find.byIcon(Icons.check_circle), findsNothing, reason: mode.name);
       await tester.pageBack();
       await tester.pumpAndSettle();
     }
+  });
+
+  testWidgets('APP-UX-017 a list opens on Easy the first time, then on the '
+      'tab last shown in that mode, each mode its own', (tester) async {
+    _phone(tester, const Size(411, 914));
+    final store = MemoryStore();
+    Progress.init(store);
+    int shown() =>
+        DefaultTabController.of(tester.element(find.byType(TabBarView))).index;
+    int indexOf(Mode mode, Tier tier) => 1 + tiersOf(mode).indexOf(tier);
+    await tester.pumpWidget(const DetectiveSudokuApp());
+    await tester.pumpAndSettle();
+    // The first time: Easy in every mode, never Tutorial.
+    for (final mode in HomeScreen.doors) {
+      expect(Progress.lastTab(mode), isNull);
+      await openDoor(tester, mode);
+      expect(shown(), indexOf(mode, Tier.easy), reason: mode.name);
+      await tester.pageBack();
+      await tester.pumpAndSettle();
+    }
+    // Detective goes to Hard, Cats to Tutorial; Christmas is left on Easy.
+    await openDoor(tester, Mode.detective);
+    await _tapTab(tester, tierLabel(Tier.hard));
+    await tester.pumpAndSettle();
+    await tester.pageBack();
+    await tester.pumpAndSettle();
+    await openDoor(tester, Mode.cat);
+    await _tapTab(tester, lessonsLabel);
+    await tester.pumpAndSettle();
+    await tester.pageBack();
+    await tester.pumpAndSettle();
+    expect(Progress.lastTab(Mode.detective), Tier.hard.name);
+    expect(Progress.lastTab(Mode.cat), lessonsTab);
+    // Remembered per mode, and after a restart (the store is kept).
+    Progress.init(store);
+    await tester.pumpWidget(const SizedBox());
+    await tester.pumpWidget(const DetectiveSudokuApp());
+    await tester.pumpAndSettle();
+    for (final (Mode mode, int tab) in <(Mode, int)>[
+      (Mode.detective, indexOf(Mode.detective, Tier.hard)),
+      (Mode.cat, 0),
+      (Mode.christmas, indexOf(Mode.christmas, Tier.easy)),
+    ]) {
+      await openDoor(tester, mode);
+      expect(shown(), tab, reason: mode.name);
+      await tester.pageBack();
+      await tester.pumpAndSettle();
+    }
+    // A saved name no list has: Easy again.
+    Progress.setLastTab(Mode.detective, 'gone');
+    expect(
+      openingTab(Mode.detective, tiersOf(Mode.detective)),
+      indexOf(Mode.detective, Tier.easy),
+    );
   });
 
   testWidgets('APP-UX-017 at 360x780 and 411x914 the main page and each '
@@ -241,14 +317,26 @@ void main() {
           reason: '$size ${mode.name}: every head of the door is drawn',
         );
       }
+      // Twice as far apart as before 2026-12-03, all on the screen.
+      for (var i = 1; i < HomeScreen.doors.length; i++) {
+        expect(
+          tester.getRect(door(HomeScreen.doors[i])).top -
+              tester.getRect(door(HomeScreen.doors[i - 1])).bottom,
+          HomeScreen.doorGap,
+        );
+      }
       await _save(tester, dir, '${size}_0_main');
       for (final mode in HomeScreen.doors) {
         await openDoor(tester, mode);
         expect(tester.takeException(), isNull, reason: '$size ${mode.name}');
-        await _save(tester, dir, '${size}_${mode.name}_1_lessons');
-        await tester.tap(find.text(tierLabel(Tier.easy)).first);
-        await tester.pumpAndSettle();
+        // Opened on Easy (APP-UX-017, 2026-12-03).
         await _save(tester, dir, '${size}_${mode.name}_2_easy');
+        await _tapTab(tester, lessonsLabel);
+        await tester.pumpAndSettle();
+        await _save(tester, dir, '${size}_${mode.name}_1_lessons');
+        // Back on Easy, so that the next run opens there too.
+        await _tapTab(tester, tierLabel(Tier.easy));
+        await tester.pumpAndSettle();
         await tester.pageBack();
         await tester.pumpAndSettle();
       }

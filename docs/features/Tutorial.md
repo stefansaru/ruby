@@ -28,7 +28,7 @@ The owner photographed the instruction pages of a puzzle book of this genre
 (`input/tutorial`, not in git). From them come the **order of teaching** (one worked first
 case, then objects, then the words, then a second grid, then tips and "what if I am
 stuck") and the **list of things a newcomer asks**. No puzzle, name, sentence or drawing of
-the book is used: the thirteen cases, their people and every sentence are ours, and the
+the book is used: the fifteen cases, their people and every sentence are ours, and the
 words follow `docs/GameRules.md` (numbered columns and rows, "in a row above" instead of
 compass words, "on" for every object).
 
@@ -108,10 +108,13 @@ except" and "exact rows and columns", which the generator does not draw either.
 - **A step may be a mistake on purpose** (`wrong: true`): the player is told to put someone
   on a wrong square to see the red cross and the piece turn red, and a later step lifts
   them.
-- **The people of the lessons** (2026-12-03, tutorial audit A5): every lesson uses the
-  same few names, Anna, Bea, Cora and Dan for its first four (until then Amy, Bella or
-  Bree, Cleo or Cara, Dino or Dev in some lessons; renamed by the wording agent). *Why:*
-  the audit found look-alike faces in lessons 1, 6, 7 and 8 (Amy = Cass, Bella = Cleo).
+- **The people of the lessons** (2026-12-03, tutorial audit A5): the people whose faces
+  looked alike were renamed (Amy, Bella or Bree, Dino or Dev became Anna, Bea and Dan; a
+  Cleo became Cora), so that no two people of one lesson share a face; the other names
+  stay as `tool/lessons.txt` has them (Adam, Carl, Alma, Bruno, Abel, Beth, Ada, Bo,
+  Dana, Bill, Cass, Aron, Cleo, Alex, Cara, Cal, Dee, Eli, Ava, Cy, Hugo, Max, Leo, Otto
+  among them; owner, 2026-12-03, on the docs audit: "Docs follow the code"). *Why:* the
+  audit found look-alike faces in lessons 1, 6, 7 and 8 (Amy = Cass, Bella = Cleo).
 - **Words.** A step names people by their place in the case (`{A}`, `{B}`), the silent one
   as `{V}` ("the ruby", "the mouse", "the star") and who is looked for as `{culprit}`
   ("the thief"; until 2026-12-02 "the victim" and "the murderer", GEN-059);
@@ -235,8 +238,9 @@ number, because its steps say so (`findOf`).
   (`MediaQuery.disableAnimations`; the app has no setting of its own) nothing moves: the
   outline only thickens for 0.6 s.
 - A lesson starts with no extra statement open and saves none, because one step is the "+".
-- **The menu in a lesson** (2026-12-01) is the menu of a case with its three mode
-  entries greyed, and is greyed as a whole while the walkthrough leads. *Why:* a lesson is told in the story
+- **The menu in a lesson** (2026-12-01) is the menu of a case (which has no mode
+  entries since 2026-12-02, APP-UX-017), greyed as a whole while the walkthrough leads
+  (`AppMenu(enabled: ...)`). *Why:* a lesson is told in the story
   it was opened in, and a tap must be the one the step waits for.
 - **No random-case button under the Tutorial tab** (owner, 2026-12-03: "tutorial should
   not have a Generate random case"). It stays under every level's tab; while a case is

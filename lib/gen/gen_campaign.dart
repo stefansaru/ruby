@@ -95,86 +95,13 @@ GenConfig randomConfig(Tier tier, int seed) {
   );
 }
 
-/// The slots of the very hard pack whose own seed does not give a case in
-/// reasonable time, and how far their seed is moved on (found with
-/// `tool/try_slot.dart` under a time limit, 2026-11-27; found again on
-/// 2026-11-29, when the statement mix and the door rule changed every draw,
-/// and three times on 2026-12-01: when landmarks and long objects did, for
-/// the hundred slots after someone on an object stopped being beside it
-/// (GEN-047), that evening, when every area gained long objects and
-/// people scarves, and once more late that day, when rooms began to show
-/// what they are named after (GEN-048) and fences to turn corners, and
-/// once more that night, when nobody on an object was any longer said to be
-/// beside one of its kind (GEN-049) and the counters and shelves moved.
-/// The last full search gave each seed 40 seconds with eight at work at
-/// once (`output/progress/huge_reseed_p20_2026-12-01.txt`). Later that
-/// night the diving board was fixed at the pool's edge (GEN-050), which
-/// changes only Hotel scenes: the three Hotel slots after the one where
-/// the build stopped (70, 82, 94) were searched again the same way
-/// (`output/progress/huge_reseed_g50_2026-12-01.txt`); 70 moved from 2 to
-/// 5, 94 from 0 to 4, 82 stays. Searched again in full on 2026-12-02, when the
-/// misfits of the emulator sweep left their rooms and a pier came to touch
-/// water (GEN-051), the same way (`output/progress/huge_reseed_misfit_2026-12-02.txt`,
-/// 571 s), and in full once more the same day, when every misfit left its
-/// room (`huge_reseed_misfit2_2026-12-02.txt`, 460 s), and in full again that
-/// evening, after the map viewers' report (GEN-053 to GEN-058,
-/// `huge_reseed_mapsense_2026-12-02.txt`, 710 s, six at once), and in full
-/// once more late that day for the ruby round (the silent piece a thing,
-/// GEN-059; the extras rules, GEN-062 and GEN-063; the one free square of
-/// the logic solver; `huge_reseed_ruby_2026-12-02.txt`, 633 s, six at
-/// once). On 2026-12-03 the nine Home slots were searched again, the tool
-/// bench having come to the Garage (`huge_reseed_2026-12-03.txt`; the
-/// other slots keep theirs). The same evening, when the fence came to lie
-/// only across (GEN-046) and the stalagmites and the coal heap joined the
-/// Cave and the Engine, every slot of the ten places with a fence or a new
-/// kind was searched again (`huge_reseed_fence_2026-12-03.txt`, 84 slots,
-/// 615 s), and the Farm, Camp and Park slots once more when they got the
-/// hedge (`huge_reseed_hedge_2026-12-03.txt`, 214 s): 31 of the 100 slots
-/// are moved on. *Why pinned
-/// here:* on grids this large one unlucky scene can keep the checks busy
-/// for an hour, and a pack must rebuild the same on every machine, so a
-/// time limit cannot be part of the build itself.
-/// Searched again in full on the afternoon of 2026-12-03, when "had X in
-/// her column" came to mean she was not on one (GEN-066) and the trains
-/// lost their beds, sofas, rugs and long benches
-/// (`huge_reseed_line_2026-12-03.first.txt`, 40 seconds a seed, six at
-/// once), and again when the train's objects, the toboggan, the feed bin
-/// and the reception desk were drawn the same afternoon
-/// (`huge_reseed_line_2026-12-03.txt`, eight at once): 31 of the hundred
-/// are moved on.
-const Map<int, int> _hugeReseed = <int, int>{
-  8: 1,
-  15: 1,
-  36: 1,
-  40: 1,
-  41: 2,
-  43: 4,
-  45: 1,
-  58: 1,
-  67: 1,
-  69: 3,
-  70: 2,
-  72: 1,
-  76: 1,
-  77: 1,
-  78: 1,
-  80: 3,
-  81: 1,
-  82: 1,
-  83: 2,
-  85: 1,
-  86: 4,
-  88: 1,
-  90: 2,
-  91: 2,
-  92: 1,
-  93: 2,
-  94: 2,
-  95: 9,
-  96: 2,
-  97: 1,
-  99: 2,
-};
+/// No slot has a moved seed (2026-12-03, GEN-067). Until then the Very
+/// hard slots of each mode carried a table of seeds moved on by hand,
+/// searched with `tool/try_slot.dart` under a time limit whenever a rule
+/// changed (`_hugeReseed`, `_christmasReseed`, `_catReseed`; the history is
+/// in docs/History.md). Every draw is now bounded by a count of squares
+/// tried (`GenConfig.searchBudget`), so a slot never stalls on one unlucky
+/// scene and its own seed always serves.
 
 /// Every slot of [tier], in pack order. Settings rotate so each pack
 /// visits every place.
@@ -183,14 +110,7 @@ List<GenConfig> campaign(Tier tier) {
   for (final shape in _plan[tier]!) {
     for (var i = 0; i < shape.count; i++) {
       final number = out.length + 1;
-      out.add(
-        _slot(
-          tier,
-          shape,
-          number,
-          tier == Tier.huge ? _hugeReseed[number] ?? 0 : 0,
-        ),
-      );
+      out.add(_slot(tier, shape, number, 0));
     }
   }
   return out;
@@ -246,63 +166,6 @@ List<_Shape> _christmasShapes(Tier tier) {
   return _plan[tier]!;
 }
 
-/// The slots of the Christmas pack whose own seed does not give a case in
-/// reasonable time, by case id, and how far their seed is moved on: the
-/// same remedy as [_hugeReseed], for the same reason. Only "Very hard"
-/// slots need it: searched again that night of 2026-12-01 like the everyday
-/// ones (GEN-049 and the counters and shelves; 40 seconds a seed, eight at
-/// work at once, `output/progress/christmas_reseed_p20_2026-12-01.txt`),
-/// and in full again on 2026-12-02 when the misfits left their rooms and the
-/// Christmas Kitchen, Pantry and Workshop changed (GEN-029,
-/// `christmas_reseed_misfit_2026-12-02.txt`, 438 s), and once more the same
-/// day when every misfit left its room (`christmas_reseed_misfit2_2026-12-02.txt`,
-/// 249 s), and in full again that evening after the map viewers' report
-/// (`christmas_reseed_mapsense_2026-12-02.txt`, 478 s), and in full once
-/// more late that day for the ruby round, over the twelve places of
-/// GEN-061 (`christmas_reseed_ruby_2026-12-02.txt`, 389 s). On 2026-12-03
-/// the 58 slots of the seven places that got the drawn kinds (Workshop,
-/// Stable, Village, Winter City, Frozen Lake, Grandma's House, Winter Park)
-/// were searched again (`christmas_reseed_2026-12-03.txt`; the others keep
-/// theirs), and that evening the 92 slots of the eleven places with a fence
-/// or a new kind (`christmas_reseed_fence_2026-12-03.txt`, 587 s), then
-/// Winter Park's with its hedges (`christmas_reseed_hedge_2026-12-03.txt`):
-/// 34 of the hundred are moved on.
-/// Searched again in full on the afternoon of 2026-12-03, when "had X in
-/// her column" came to mean she was not on one (GEN-066) and the trains
-/// lost their beds, sofas, rugs and long benches
-/// (`christmas_reseed_line_2026-12-03.first.txt`, 40 seconds a seed, six at
-/// once), and again when the train's objects, the toboggan, the feed bin
-/// and the reception desk were drawn the same afternoon
-/// (`christmas_reseed_line_2026-12-03.txt`, eight at once): 25 of the hundred
-/// are moved on.
-const Map<String, int> _christmasReseed = <String, int>{
-  'christmas-huge-031': 1,
-  'christmas-huge-039': 3,
-  'christmas-huge-041': 2,
-  'christmas-huge-043': 1,
-  'christmas-huge-044': 1,
-  'christmas-huge-047': 2,
-  'christmas-huge-049': 1,
-  'christmas-huge-053': 3,
-  'christmas-huge-061': 1,
-  'christmas-huge-063': 1,
-  'christmas-huge-073': 1,
-  'christmas-huge-075': 7,
-  'christmas-huge-076': 1,
-  'christmas-huge-077': 6,
-  'christmas-huge-079': 3,
-  'christmas-huge-081': 2,
-  'christmas-huge-083': 3,
-  'christmas-huge-085': 2,
-  'christmas-huge-087': 1,
-  'christmas-huge-089': 1,
-  'christmas-huge-090': 3,
-  'christmas-huge-091': 1,
-  'christmas-huge-094': 1,
-  'christmas-huge-095': 2,
-  'christmas-huge-100': 1,
-};
-
 /// A fresh Christmas case of [tier] made on request, as [randomConfig]
 /// makes an everyday one: the shape, the place, what is lost and the title
 /// are drawn from [seed].
@@ -355,11 +218,7 @@ List<GenConfig> christmasCampaign() {
             tier: tier,
             setting: christmasSettings[slot % christmasSettings.length].id,
             grids: shape.grids,
-            seed:
-                900000 +
-                tier.index * 100000 +
-                number * 7919 +
-                (_christmasReseed[id] ?? 0),
+            seed: 900000 + tier.index * 100000 + number * 7919,
             titleIndex: slot ~/ things,
             irregular: shape.irregular,
             liar: shape.liar,
@@ -375,8 +234,7 @@ List<GenConfig> christmasCampaign() {
 }
 
 /// Slot [number] (from 1) of the Christmas level [tier] with its seed
-/// moved on by [reseed] instead of what the table says: what
-/// `tool/try_slot.dart` tries.
+/// moved on by [reseed]: what `tool/try_slot.dart` tries.
 GenConfig christmasSlot(Tier tier, int number, {required int reseed}) {
   final id = '$christmasPack-${tier.name}-${number.toString().padLeft(3, '0')}';
   final cfg = christmasCampaign().firstWhere(
@@ -392,7 +250,7 @@ GenConfig christmasSlot(Tier tier, int number, {required int reseed}) {
     tier: cfg.tier,
     setting: cfg.setting,
     grids: cfg.grids,
-    seed: cfg.seed - (_christmasReseed[id] ?? 0) + reseed,
+    seed: cfg.seed + reseed,
     titleIndex: cfg.titleIndex,
     irregular: cfg.irregular,
     liar: cfg.liar,
@@ -440,51 +298,6 @@ String _holding(List<SettingDef> places, int turn, _Shape shape) {
 /// ("cat-easy-003"; GEN-061).
 const String catPack = 'cat';
 
-/// The slots of the Cats pack whose own seed does not give a case in
-/// reasonable time, by case id, and how far their seed is moved on: the
-/// same remedy as [_hugeReseed], for the same reason, found the same way
-/// on 2026-12-02 (`output/progress/cat_reseed_ruby_2026-12-02.txt`, 441 s,
-/// six at once, 40 seconds a seed). On 2026-12-03 the 42 slots of the five
-/// places that got the drawn cat things (the Home, the Farm, the Apartment
-/// Building, the Cat Cafe with its Nap Room, the Rooftops) were searched
-/// again (`cat_reseed_2026-12-03.txt`; the others keep theirs), and that
-/// evening the 84 slots of the ten places with a fence or a new kind
-/// (`cat_reseed_fence_2026-12-03.txt`, 670 s), then the Farm's, the Park's
-/// and the Flower Market's with their hedges
-/// (`cat_reseed_hedge_2026-12-03.txt`): 29 of the hundred are moved on.
-/// Searched again in full on the afternoon of 2026-12-03, when "had X in
-/// her column" came to mean she was not on one (GEN-066) and the trains
-/// lost their beds, sofas, rugs and long benches
-/// (`cat_reseed_line_2026-12-03.txt`, 40 seconds a seed, six at once):
-/// 25 of the hundred are moved on.
-const Map<String, int> _catReseed = <String, int>{
-  'cat-huge-028': 1,
-  'cat-huge-038': 1,
-  'cat-huge-045': 2,
-  'cat-huge-048': 1,
-  'cat-huge-052': 2,
-  'cat-huge-053': 1,
-  'cat-huge-055': 1,
-  'cat-huge-065': 2,
-  'cat-huge-069': 2,
-  'cat-huge-070': 3,
-  'cat-huge-071': 2,
-  'cat-huge-072': 9,
-  'cat-huge-075': 4,
-  'cat-huge-076': 3,
-  'cat-huge-077': 1,
-  'cat-huge-078': 2,
-  'cat-huge-079': 6,
-  'cat-huge-080': 1,
-  'cat-huge-084': 2,
-  'cat-huge-086': 1,
-  'cat-huge-088': 4,
-  'cat-huge-090': 1,
-  'cat-huge-092': 5,
-  'cat-huge-096': 4,
-  'cat-huge-099': 2,
-};
-
 /// Slot [number] (from 1) of the Cats level [tier], its seed moved on by
 /// [reseed] (GEN-061). The Cats levels have the shapes of the Detective
 /// levels of the same name (owner, 2026-12-02: "each with its own cases",
@@ -521,9 +334,7 @@ List<GenConfig> catCampaign() => <GenConfig>[
       for (final shape in _plan[tier]!) {
         for (var i = 0; i < shape.count; i++) {
           final number = out.length + 1;
-          final id =
-              '$catPack-${tier.name}-${number.toString().padLeft(3, '0')}';
-          out.add(_catSlot(tier, shape, number, _catReseed[id] ?? 0));
+          out.add(_catSlot(tier, shape, number, 0));
         }
       }
       return out;
@@ -531,8 +342,7 @@ List<GenConfig> catCampaign() => <GenConfig>[
 ];
 
 /// Slot [number] (from 1) of the Cats level [tier] with its seed moved on
-/// by [reseed] instead of what the table says: what `tool/try_slot.dart`
-/// tries.
+/// by [reseed]: what `tool/try_slot.dart` tries.
 GenConfig catSlot(Tier tier, int number, {required int reseed}) {
   if (number < 1) throw RangeError.range(number, 1, null, 'number');
   var first = 1;

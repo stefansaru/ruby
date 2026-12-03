@@ -42,12 +42,12 @@ No tolerated red. A gate that fails is fixed, or the change is not committed.
   found out.
 - **The generator** (`test/gen/gen_test.dart`): the same seed gives the same case,
   bad configs are refused by field, the funnel narrows, statements never give the
-  murderer away.
+  thief away (the murderer until 2026-12-02, GEN-059).
 - **The shipped packs** (`test/data/packs_test.dart`): every case passes the honest
   check, is stored exactly as written, reads as plain sentences, belongs to its tier
   and is not solvable without its hardest technique.
 - **The later pack rules** (`test/data/mapping_test.dart`, `round3_test.dart`):
-  objects in their areas, the victim's name and turn, titles, doors and windows,
+  objects in their areas, the silent piece's name and turn, titles, doors and windows,
   extra statements, checklist marks, cases made on request.
 - **The draft screens** (`test/screens/play_test.dart`): the app opens, a case of
   each tier is played to the end, the menu, the checklist, the hint, cat mode.
@@ -69,24 +69,34 @@ It takes the stored text and trusts nothing the generator said:
    after a thing shows one (GEN-048); no statement says "beside / on N sides / sees /
    in her row" a kind of someone standing on that kind (GEN-049, 2026-12-01); a diving
    board has exactly one end on its area's edge (GEN-050, the night of 2026-12-01);
-3. the victim is listed last and has the id V and a name that begins with V (GEN-030);
+3. the case is in a place of its mode's pack (GEN-061); the silent piece is listed last,
+   has no look (GEN-059), and outside Christmas has the id V and a name that begins with V
+   (GEN-030); the title reads "The <adjective> <find> in the <area>", the area not the find's
+   (`titleFault`, GEN-033);
    in a Christmas case what is lost is listed last under its own id, everyone else is
    one of the cast, and no look is given or counted below Hard (GEN-042);
 4. every look anyone has is a look of the game (hat, glasses, scarf);
 5. every door stands where one fits (GEN-044) and every door and window is used by a
    clue (GEN-034);
-6. no statement, extras included, is repeated;
+6. no statement, extras included, is repeated, and no two people make the same statement
+   (GEN-063); every extra narrows its speaker's squares, never to one (`extraFault`,
+   GEN-062);
 7. at most a third of the statements place one person by another (GEN-025);
 8. every suspect says something;
-9. the exact solver finds exactly one solution, the stated one;
+9. the exact solver finds exactly one solution, the stated one, also with only the
+   statements on the cards (the extras taken away, `shownOnlyFault`, GEN-065);
 10. the logic solver finishes it and lands on the same answer;
-11. the hardest technique used lies in the tier's range;
-12. the victim is the last person the logic solver places (GEN-031);
+11. the hardest technique used lies in the tier's range, and the extras change no step of
+    the logic solver (GEN-065);
+12. the silent piece is the last the logic solver places (GEN-031);
 13. no clue can be removed without losing uniqueness (a suspect's only statement is
     exempt).
 
-This list is the complete one (checked against `checkShipped` on 2026-12-01; eleven
-steps on 2026-11-25); other docs name the check and point here, so the list is kept
+This list is the complete one (checked against `checkShipped` again by the docs audit of
+2026-12-03, which added GEN-059 and GEN-061 to GEN-065; on 2026-12-01 it was checked
+also; eleven steps on 2026-11-25). The map-sense checks of step 2 since 2026-12-02
+(`dryPier` GEN-051, `looseBridge`, `shutOutdoors`, `smallWater`, `crowdedKind`,
+`misplacedGrid` GEN-053 to GEN-057, `uprightFence` GEN-046) run in `checkShipped` too; other docs name the check and point here, so the list is kept
 true in one place.
 
 Reason for a second, independent check: the generator certifies its own output. If

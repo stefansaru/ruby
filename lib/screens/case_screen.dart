@@ -214,7 +214,8 @@ class _CaseScreenState extends State<CaseScreen> with TickerProviderStateMixin {
   int found = -1;
 
   /// The device asked for no animations when the case was solved: the
-  /// found piece has a steady ring instead of a pulse.
+  /// found piece lies still under the glass of the solved board, no pulse
+  /// (no ring since 2026-12-03, APP-GAM-016).
   bool steady = false;
 
   /// The grids are enlarged: the bar offers the way back.
@@ -266,9 +267,15 @@ class _CaseScreenState extends State<CaseScreen> with TickerProviderStateMixin {
     }
   }
 
-  /// Takes the glass away at once. Called inside or outside a `setState`.
+  /// Takes the glass away at once, because the player did something (a
+  /// tap, a scroll, the menu, the lamp, the walkthrough): it is heard
+  /// going, `magnifier_out` (owner, 2026-12-03: "Find a use for it";
+  /// APP-GAM-016, APP-UX-011). The glass that goes when its square is
+  /// filled and the case solved is not taken here: that one is heard as
+  /// the find. Called inside or outside a `setState`.
   void _hideGlass() {
     if (glassAt < 0) return;
+    Sounds.play(Sfx.magnifierOut);
     glassPop
       ..stop()
       ..value = 0;

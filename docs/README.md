@@ -46,7 +46,7 @@ projects' docs true):
 |---|---|
 | [features/Modes.md](features/Modes.md) | Detective, cat (cats and a mouse) and Christmas mode: the research, what changes, the proposed copy, what is open. Also the three-dots menu and heads or letters. |
 | [features/Screens.md](features/Screens.md) | Landscape, tablets, Google TV and other sizes: what works, what does not, what each needs. |
-| [features/Tutorial.md](features/Tutorial.md) | The Tutorial tab: the thirteen lessons, what each shows, how a lesson and its walkthrough steps are written and checked, the three tellings. |
+| [features/Tutorial.md](features/Tutorial.md) | The Tutorial tab: the fifteen lessons, what each shows, how a lesson and its walkthrough steps are written and checked, the three tellings. |
 | [features/Glossary.md](features/Glossary.md) | The glossary: the terms, their computed pictures, the linked words of a statement, the cards of objects. |
 | [features/Translation.md](features/Translation.md) | The eight languages: which are built, why a language is code, the wording layer, the catalogue of everything it must say, what checks a language, the review prompts. |
 | [features/Books.md](features/Books.md) | The printed and downloadable books: parts, cases, how they are made, the KDP and Etsy files, what is not done. |

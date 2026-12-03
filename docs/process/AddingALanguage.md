@@ -55,8 +55,9 @@ in every language. If you write a new language, write these from the start:
 - **A lesson's `teaches` line is filled like a step**: it may use placeholders.
 - **Who is counted, per story (owner, 2026-12-01).** Detective: person, man, woman.
   Cats: cat, male, female. Christmas: friend, boy, girl. With the cats and the mouse in
-  the silent place, wherever anyone is counted, no noun or a neutral one ("animal",
-  "zwierzak"): the mouse is counted and is no cat. New placeholders `{man}`, `{men}`,
+  the silent place, wherever anyone is counted, the mouse is counted and is no cat: since
+  2026-12-03 it is named, "Counting the mouse, ..." (the section above); until then no
+  noun or a neutral one ("animal", "zwierzak"). New placeholders `{man}`, `{men}`,
   `{Men}`, `{women}` (lesson 9). Put your words for man, woman and person, and for cat,
   in `test/lang/story_words_test.dart`.
 - **Long words are fine on buttons now**: the walkthrough card and the hint bar wrap,
@@ -143,7 +144,7 @@ The same holds for English: if an English sentence is wrong or awkward, list it.
 ## What you are translating
 
 A cosy logic puzzle. People stand on a grid, one per row and column; each says where
-they were; exactly one shared an area with the victim. The same cases are told as cats
+they were; exactly one shared an area with the stolen thing (the thief; the victim until 2026-12-02). The same cases are told as cats
 and a mouse, and at Christmas as a fixed cast looking for something lost. Read
 `docs/GameRules.md` sections 1 to 4 before writing a word: **every word of a statement
 has one exact meaning**, and your sentence must say that meaning and no other.
@@ -158,7 +159,7 @@ help; no gore, no slang.
 | `lib/engine/lang/xx/xx.dart` | Starts as a stub (the six are written). Becomes `class WordingXx extends WordingBase with ...`. Holds `language`, `ready`, and the terminology table as a comment at the top. |
 | `lib/engine/lang/xx/xx_names.dart` | Your noun type and the tables: objects, areas, grids, places, looks, finds, lost things, door and window, title nouns and adjectives. |
 | `lib/engine/lang/xx/xx_statements.dart` | `clue`, `rules`, `ruleLine`. |
-| `lib/engine/lang/xx/xx_story.dart` | `victimLine`, `solvedLine`, `pieceTitle`, `traitsNote`, `howToPlay`, and the hints: `step`, `hintTaken`, `hintOneLeft`, `hintOnlyLeft`, `hintWrongStatement`, `hintWrongClash`, `hintNotAmong`, `hintTakeOff`, `hintStepOf` (`hintLastButton` is a screen label). |
+| `lib/engine/lang/xx/xx_story.dart` | `silentLine`, `solvedLine`, `pieceTitle`, `traitsNote`, `howToPlay`, and the hints: `step`, `hintTaken`, `hintOneLeft`, `hintOnlyLeft`, `hintWrongStatement`, `hintWrongClash`, `hintNotAmong`, `hintTakeOff`, `hintStepOf` (`hintLastButton` is a screen label). |
 | `lib/engine/lang/xx/xx_ui.dart` | Every label, button and notice; `lessonWord`; `squareName` may live here or with the statements. |
 | `lib/engine/lang/xx/xx_glossary.dart` | `termTitle`, `termText`. |
 | `lib/engine/lang/xx/xx_lessons.dart` | The lesson table. |
@@ -187,7 +188,7 @@ square, row, column, grid, area, object; in (an area), on (an object), beside, i
 of, on exactly N sides, edge, corner (of the grid, of an area), in the row / in the
 column, see; above, below, left, right; exactly, diagonal, step; same area, alone,
 alone with, other(s), the only one, everyone except, more; statement, hint, case, rule;
-victim, murderer; person/people, man, woman; cat(s), male, female; friend(s), boy,
+thief, what was stolen, hidden or lost; person/people, man, woman; cat(s), male, female; friend(s), boy,
 girl.
 
 ### 1. Names (`xx_names.dart`)
@@ -281,9 +282,12 @@ What to get right:
 
 ### 3. The lines of a case and the hints (`xx_story.dart`)
 
-`victimLine`, `solvedLine` and `pieceTitle` for each of the eighteen things a case can
-be about: the victim; a wallet, a gun, a necklace; a mouse, a kitten, a fish, a ball of
-wool; the ten lost things (the toy drum among them, no reindeer). English says "stolen/took", "hidden/hid", "lost/found" per
+`silentLine` (`victimLine` until 2026-12-02), `solvedLine` and `pieceTitle` for each of
+the thirty things a case can be about (2026-12-03): the ten stolen things (ruby, wallet,
+necklace, crown, pocket watch, painting, gold coin, diamond ring, key, piggy bank); the ten
+cat finds (mouse, kitten, fish, ball of wool, toy bird, collar bell, feather toy, cat treat
+bag, sardine tin, sock); the ten lost things (the toy drum among them, no reindeer).
+English says "stolen/took", "hidden/found", "lost/found" per
 find (`Find.what` and `Find.did` in `lib/engine/story.dart`, which are English words);
 your table needs the same per `Find.key`, agreed in gender.
 
@@ -302,7 +306,7 @@ does not. `packLine` needs your plural of "people" for any number.
 
 ### 5. The glossary (`xx_glossary.dart`)
 
-Twenty-eight terms: a title and an explanation each, using the words of your
+Thirty terms (`lib/engine/glossary.dart`, counted 2026-12-03): a title and an explanation each, using the words of your
 terminology table and no others. `{V}` and `{ones}` in the English text are filled by
 `EnGlossary.termText`; do the same with your own forms.
 
@@ -311,7 +315,7 @@ terminology table and no others. `{V}` and `{ones}` in the English text are fill
     dart run tool/write_review.dart template xx
 
 writes `output/translation/lessons_xx.dart.txt`: a Dart map with every English line of
-the thirteen lessons as a key and an empty text. Save it as `xx_lessons.dart` and fill
+the fifteen lessons as a key and an empty text. Save it as `xx_lessons.dart` and fill
 it. Then:
 
 - `lessonString(english, lessonId)` returns `lessonEntry(table, english, lessonId) ??
@@ -328,7 +332,7 @@ names, `{V}` and `{TheV}` the silent one, `{culprit}`, `{one}`, `{ones}`, `{Ones
 `{sq:D3}` a square of the case (answer `lessonSquareWord(c, form)` for the key `sq`). You
 may ask for a form: `{V:acc}`, `{A:gen}`, `{ones:gen}`; `lessonWord(key, form, ...)`
 gets the part after the colon and you decide what your forms are. The same line is read
-in three stories (victim, mouse, lost star) and with two casts, so **never write "he" or
+in three stories (ruby, mouse, lost star) and with two casts, so **never write "he" or
 "she" for a placeholder**, and check each line in all three.
 
 A lesson names areas and objects of its case in the running text ("Tap the chair", "in
@@ -366,7 +370,7 @@ Before you call it done, all four gates:
     dart run tool/generate_cases.dart --dry-run
     dart run tool/check_cases.dart
 
-(The dry run takes about five minutes and must say "unchanged" seven times; a language
+(The dry run takes about five minutes and must say "unchanged" eight times (six levels, Cats, Christmas); a language
 cannot change a pack.)
 
 ## Looking at it
@@ -402,7 +406,7 @@ it is. These two files are also what the owner hands to the reviewer.
 - **Grammar exactly right in every generated form.** Not "mostly": a wrong ending in a
   table is a wrong ending in a thousand sentences.
 - The meaning of the English, no more and no less. "In a row above" is any higher row.
-  "Beside" is never diagonal. "Alone" excludes the victim too.
+  "Beside" is never diagonal. "Alone" excludes the find too.
 
 ## Your report
 
@@ -411,7 +415,7 @@ confirm (names, register: formal or informal address, the cats' selectors); anyt
 you could not say without a change outside your folder; English copy you found wrong;
 the state of the four gates with their last lines; and what you did not verify.
 
-## Every member of `Wording`, as it is now (2026-12-01, after the owner's fifth round)
+## Every member of `Wording`, as it is now (2026-12-01, after the owner's fifth round; `silentLine`, `hintPreviousButton`, `wrongSquare`, `vibrationLabel` and `randomAnother` added by the docs audit of 2026-12-03)
 
 The interface is `lib/engine/lang/words.dart`; this list is made from it, so that
 nothing is forgotten. A member with `(...)` takes arguments: read its comment there and
@@ -440,7 +444,7 @@ The analyser lists every member still missing as soon as your class no longer ex
 - `clue(...)`: The sentence of [clue] in case [c], told in [mode]; [about] tells it about that find whatever the case's turn is.
 - `rules(...)`: The case rules that go beyond the base rules, as sentences.
 - `ruleLine(...)`: A case rule as a line above the statements: "Rule: ...".
-- `victimLine(...)`: The line on the card of the silent piece.
+- `silentLine(...)`: The line on the card of the silent piece (`victimLine` until 2026-12-02, kept as an alias for now).
 - `solvedLine(...)`: The line shown when the case is solved; [pos] is the answer.
 - `pieceTitle(...)`: The name on the card of person [p]: the thing's own for a thing.
 - `traitsNote(...)`: What follows the name on a card for someone who wears [traits]: " (hat, glasses)".
@@ -454,10 +458,12 @@ The analyser lists every member still missing as soon as your class no longer ex
 - `hintOnlyLeft(...)`: The last step of a walk the solver's steps did not finish (rare: one walk of the shipped packs, `docs/features/Hints.md`): "Only this square is left for **Cora**.".
 - `hintWrongStatement(...)`: Why [person] is on a wrong square: statement [clue] of theirs (an index into the case's clues) is not true there.
 - `hintWrongClash(...)`: Why [person] is on a wrong square: [other], who is placed right, is in the same row or column, or touches them in a no-touch case.
+- `wrongSquare(...)`: The line on the card of a piece on a wrong square: "Wrong square: " and the first reason a hint would give, the square as the subject ("Wrong square: this square is not in row 3."; APP-GAM-015, 2026-12-03).
 - `hintNotAmong(...)`: After the steps that ruled the square out: "So this square is not one of those left for **Cora**.".
 - `hintTakeOff(...)`: What ends every hint about a wrong placement: "Take **Cora** off this square and place her elsewhere.".
 - `hintStepOf(...)`: "Step 2 of 5" in the bar of a hint.
 - `hintLastButton`: The button in the bar of a long hint that goes straight to its last step: "Last step".
+- `hintPreviousButton`: The button in the bar of a hint that goes back one step: "Previous" (2026-12-01, problem 27).
 
 **The glossary**
 
@@ -495,11 +501,13 @@ The analyser lists every member still missing as soon as your class no longer ex
 - `languageLabel`
 - `gridNumbersLabel`: The checked menu entry that shows or hides the numbers round the grid.
 - `soundLabel`: The checked menu entry that turns the sound effects on and off.
+- `vibrationLabel`: The checked menu entry next to Sound that turns the buzz on taps and placements on and off: "Vibration" (2026-12-03, APP-UX-018).
 - `licensesLabel`: The menu entry that opens the page of licences.
 - `randomLabel`
 - `randomMaking`
 - `randomMakingLong`
 - `randomCancel`
+- `randomAnother`: The button on the solved card of a case made on request that makes another of the same level and story (GEN-037).
 - `noticeBlocked`
 - `noticeMisfit`
 - `noticeSolved`

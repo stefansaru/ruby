@@ -79,7 +79,7 @@ flutter:
     # The licences of the four fonts below, shown on the Licences page.
     - assets/licenses/
     # The sound effects, dropped in by `py -3 tool/convert_sounds.py` from
-    # the owner's files in sounds/ (docs/features/Sound.md). The game plays
+    # the owner's files in sounds/ (docs/Sound.md). The game plays
     # the ones that are there and is silent for the rest.
     - assets/sounds/
     - assets/art/things/

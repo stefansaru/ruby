@@ -166,9 +166,7 @@ DoneLog. docs/strategy/Monetisation.md has the model and the evidence.
 90. [x] Done 2026-12-01: the screens are drawn with the `ui` art (APP-UX-012, the
     DoneLog's sixth round; TODO 139 closed) and cat mode shows cats' heads. What is
     left: 149 (art drawn and unused) and 150 (still Material).
-40. [ ] App icon and store feature graphic. **(owner)**
-41. [ ] Sounds: see 138 (the effects are listed and wired, the "Sound" switch is the
-    mute setting; what is left is the files and hearing them).
+40. [ ] App icon and store feature graphic. **(owner)** (The icon: item 225, 2026-12-03.)
 42. [ ] Decide what the store listing says about how the art is made. **(owner)**
 78. [ ] Android adaptive icon (foreground and background layers), the iOS icon set
     and a launch screen. The Android launcher icon is the accepted drawing
@@ -273,8 +271,6 @@ DoneLog. docs/strategy/Monetisation.md has the model and the evidence.
     desktop, never timed on a phone; the button says "a few minutes"). If it is slow,
     pre-generate a spare case per tier in the background. **(device)**
 65. [x] Expert pack size: 100 since 2026-12-01 (owner), as Very hard.
-66. [ ] Clue wording "in the Path" / "in the First Class" reads badly for some
-    areas; needs a preposition per area ("on the Path"). Player-facing copy.
 
 67. [x] Closed 2026-12-01 by the owner's ruling "No submit": the check runs by itself
     when the last person is placed, as built; APP-GAM-002's submit step is retired.
@@ -383,8 +379,12 @@ DoneLog. docs/strategy/Monetisation.md has the model and the evidence.
     no pack changes; (B) no "more in A than in B" statements from 13 people up; (C) from
     13 up, choosing statements by the logic solver; (D) a faster step of the logic solver.
     With all four a 13x13 took 4 to 38 s, a 14x14 11 to 56 s, a 15x15 10 to 157 s in the
-    study. None is applied: A and D touch the engine every pack rests on, C is a second
-    way of choosing statements **(owner: go ahead?)**. Also: a
+    study. Until 2026-12-03 none was applied; since then A is (`lib/engine/exact_solver.dart`,
+    same answers in the same order) with a per-draw search budget (GEN-067), and one step
+    of the logic solver (`_supported`) is faster with the same answers (owner, 2026-12-03:
+    "decrease level generation time"; docs/Performance.md). Not applied: B, C (a second
+    way of choosing statements) and the rest of D; 13x13 to 15x15 not tried again since
+    **(owner: go ahead?)**. Also: a
     look at a 12x12 map on a small phone, and whether the name "Very hard" after "Expert"
     reads in the right order **(owner)**.
 105. [ ] Translations: the review: see 142. (Since 2026-12-01 a review prompt is made
@@ -404,7 +404,8 @@ DoneLog. docs/strategy/Monetisation.md has the model and the evidence.
     - "Counting the star, exactly **1** was in the **Kitchen**." (no noun after the
       number when the case is about a thing)
     - "He was in the **Path**", "in the **Deck**", "in the **Sea**", "in the **Sand**":
-      "in the" before every area (item 66).
+      "in the" before every area (item 66; "on" for the areas of `enOnAreas`
+      since 2026-12-03, tutorial audit B8, DoneLog).
     - "**Everyone except** her, and the wallet too, was in the ..."; with a count,
       "Everyone **with** a **hat** was ..." but "Everyone **with** **glasses** was
       ...": fine, noted for translators.
@@ -558,10 +559,8 @@ DoneLog. docs/strategy/Monetisation.md has the model and the evidence.
       `lib/data/christmas.dart` remove every `wears:` (all twelve empty); (4) take the
       four reindeer out of `awaitedHeads` and `reindeer`-as-letters expectations out of
       `test/widgets/art_test.dart`, and change its list of who wears what to empty;
-      (5) search the Christmas Very hard seeds again (`reseed_r2.py` in the scratchpad
-      of 2026-12-01, kept as described in `output/progress/round2_2026-12-01.md`:
-      `tool/try_slot.dart christmas huge <n> <offset>`, 40 seconds a seed) and put the
-      table into `_christmasReseed`; (6) `dart run tool/generate_cases.dart
+      (5) search the Christmas Very hard seeds again (as it was then; since 2026-12-03
+      there is no seed table and no search by hand, GEN-067, docs/History.md); (6) `dart run tool/generate_cases.dart
       --only=christmas`; (7) gates; (8) GEN-042: delete the paragraph "What is seen is
       what the case says (an interim)", and the same in `docs/features/Modes.md`. The
       everyday packs do not change.
@@ -809,11 +808,6 @@ Items added after the sections above were full; numbered on from 133.
 140. [ ] **Copy to approve, second batch** (2026-12-01): the menu entry "Sound"; the
     button "Last step" in the bar of a long hint (shown while more than three steps
     are still to come; it goes straight to the last). **(owner)**
-141. [ ] **`test/screens/lesson_test.dart` has no committed version to compare with**:
-    it was never committed, and it was rebuilt from what the session had read of it
-    after it was emptied by mistake (2026-12-01). Its five tests of before are there
-    (every lesson in three stories, pictures, skip, a step that is read lets nothing
-    be tapped, the Tutorial tab) and two are new. Worth a read at the next commit.
 142. [ ] **Native review of the six translations** (2026-12-01). All eight languages are
     offered, and six of them (fr, es, pt-BR, pt-PT, ro, pl) are agent drafts that no
     native speaker has read. One review prompt per language, each opening with
@@ -943,10 +937,6 @@ Items added after the sections above were full; numbered on from 133.
     prompts (art agent, same night), the owner's images, the cut. Then MT-29.6 and 29.7.
     **(art agent, owner)**
 
-160. [ ] When a service counter and a library bookshelf are drawn (prompts in
-    output/prompts/all_prompts.txt, docs/Art.md 12.14), give them to the Bank (and its
-    must), Shop, Gift Shop, Post Office, Mail Room, Library and Halls (docs/Settings.md;
-    GEN-029); packs are made again. **(owner, then agent)**
 161. [ ] Apply the counter and shelf review of 2026-12-01 to the sixteen waiting places
     (shelf out of office Print Room, police Detectives, flats Flat 1/2, paris and london
     Bookshop, india Tailor, ski Rental Hut, frozenlake Boat House) when they join the
@@ -1044,13 +1034,6 @@ Items added after the sections above were full; numbered on from 133.
 177. [x] **Waiting places: the same misfits**: removed on 2026-12-02 (park bench and
     street bin indoors, jar shelf outside food rooms, gym mat outside, leafy tree in the
     snow now the pine tree, workbench in the Boat House, crate in the Server Room).
-181. [ ] **Rooms below the minimums, waiting for a drawing that fits** (2026-12-02; fewer
-    that evening, when the drawings of input/new14 filled the Dunes, Rocks, Hold, Pool,
-    Toy Bench, Paint Room and Gym): the Garage (tool bench), the Cave (stalagmites), the
-    Engine (coal heap), each drawn standing only and waiting for its lying drawing
-    (`objects_long_51`); the Hay Loft (two long kinds); the Frozen Pond (two) and the Ice
-    Rink (none) since the ice rule (GEN-058), waiting for something that belongs on ice.
-    A drawing or a relaxed minimum each. **(owner)** **(art)**
 182. [x] **The service counter lying**: drawn (input/new14) and put in the Bank (its
     must), the Shop, the Gift Shop, the Mail Room, the Post Office and the hotel Lobby;
     packs made again on the evening of 2026-12-02.
@@ -1138,7 +1121,7 @@ Items added after the sections above were full; numbered on from 133.
     column on a board that starts from placements (`_victimKnown`, `logic_solver.dart`);
     never from the empty board, so the packs are unchanged;
     `test/engine/partial_solve_test.dart`.
-192. [ ] **Draw the undo icon** (APP-GAM-005, APP-UX-012; 2026-12-02): the case bar's undo
+192. [ ] **Draw the undo icon** (APP-GAM-005, APP-UX-012; 2026-12-02; prompt written 2026-12-03 night in sheet `ui_icons_3`, prompt 3 of output/prompts/all_prompts.txt, drawing awaited): the case bar's undo
     arrow is drawn in code until then (`lib/widgets/pixel_undo.dart`, a stand-in, not
     final art); a file `assets/art/ui/icon_undo.png` (128 x 128, as the other icons) is
     picked up by its name with no code change. Prompt line, in the form of `UI_ICONS_1`
@@ -1198,11 +1181,6 @@ Items added after the sections above were full; numbered on from 133.
     192x128, same kit as panel_card: a detective's study door with a brass magnifier
     knocker; a cat-flap door with paw prints; a snowy wooden door with a wreath; no
     words, no finds." **(owner)** then **(art)**
-207. [ ] **The Cats door lists the cats' own pack** when DATA ships it: one line in
-    `packsFor` (`lib/services/packs.dart`, `Mode.cat => catPacks`) and the cat
-    generator behind `RandomCases.catInBackground` (`lib/services/random_case.dart`);
-    then the cat ticks of before (copied from the everyday ones, APP-UX-017) name cases
-    the door no longer lists and can be dropped. **(agent)**
 208. [ ] **Retire `christmasTitleBar`**: since the doors (2026-12-02) every list says its
     mode's name (`modeLabel`); the key is used by no screen. **(agent, ENGINE)**
 
@@ -1211,11 +1189,12 @@ Items added after the sections above were full; numbered on from 133.
 216. [ ] **Judge the tutorial's strip on a phone** (APP-GAM-008, owner's rulings of 2026-12-03 on input/problem40 to 45): the step in a strip under the top bar, the map at its size and the page scrolling what the step lights into view; Previous / Next / X like the hint's bar; "Your move" greyed on a step that waits (English "Your turn", owner 2026-12-03; the Romanian "Acum tu"); "Resume tutorial" / "Start tutorial" (English proposed; agent decision: resume at the step reached with that step's board). Pictures: `output/shots/tutorial_ui/`. **(owner)** **(device)**
 217. [ ] **Judge the placement pulse on a phone** (APP-GAM-015, 2026-12-03): twice on a right square then the list scrolls (0.7 s), once on a wrong one; with reduced motion no pulse and the list jumps; in a lesson the list is left to the step (agent decisions). **(owner)** **(device)**
 218. [ ] **Tutorial audit** (owner, 2026-12-03: "begin an audit using exploratory testing during which agents play every game tutorial, in every mode, and every language"; ruled "Render all, agents read; play a sample"): every step of the 15 lessons rendered in 3 modes x 8 languages (`output/tutorial_audit/renders/`), one reading agent per language, then the lessons played on an emulator in English and Romanian in one mode; findings proposed to the owner before any fix. Started 2026-12-03 after the tutorial fixes went green. Reading done the same day (`output/tutorial_audit/findings_*.md`, `proposals.md` with the owner's rulings); fixes made in the afternoon round of 2026-12-03 (item 219, closed: DoneLog); the full re-render after it showed 0 problems in 5728 pictures (`output/tutorial_audit/renders2/`). Left: the lessons played on an emulator in English and Romanian. **(agent)**
-220. [ ] **Judge the round of 2026-12-03 on a phone** (owner's rulings in `output/round_1203/decisions.md`; pictures in `output/shots/grid_1203/`, `output/round_1203/screens_shots/`, `output/shots/play_1203/`): the magnifying glass on a solved board (its size; its handle over a neighbour's head on small grids, e.g. lesson 1 over Anna); heads at 90% of the square hiding the object under them (a chair under a head is barely seen); the red corner X on every floor and the dark grey grid lines on dark floors; the lying bunk berth (about a fifth of each end square bare); the luggage rack and the dining table at 40 px; the height of the Christmas snow on the bar; the size of the detective's hat-and-glass mark; the tops repeated along the bars and the doors; the three buzzes (tick, light, strong) and their strength, with the phone's "touch feedback" setting on; "right" at 80%; the French narrow spaces (U+202F, U+2011 are in none of the four fonts: the phone draws its own). Then a ManualTestPlan line for APP-UX-018. **(owner)** **(device)**
+220. [ ] **Judge the round of 2026-12-03 on a phone** (owner's rulings in `output/round_1203/decisions.md`; pictures in `output/shots/grid_1203/`, `output/round_1203/screens_shots/`, `output/shots/play_1203/`): the magnifying glass on a solved board (its size; its handle over a neighbour's head on small grids, e.g. lesson 1 over Anna); heads at 90% of the square hiding the object under them (a chair under a head is barely seen); the red corner X on every floor and the dark grey grid lines on dark floors; the lying bunk berth (about a fifth of each end square bare); the luggage rack and the dining table at 40 px; the height of the Christmas snow on the bar; the size of the detective's hat-and-glass mark; the tops repeated along the bars and the doors; the three buzzes (tick, light, strong) and their strength, with the phone's "touch feedback" setting on; "right" at 80%; the French narrow spaces (U+202F, U+2011 are in none of the four fonts: the phone draws its own); and the night's round (APP-UX-015, APP-UX-017; pictures in `output/shots/modecolour_1203/`): the mode colours (carmine; caramel and peach; pine and berry), the bigger detective hat (0.9 of the band), the door gap (28 px) and "Easy, then remember" (the lists open on Easy, then on the tab last used). Note for the owner: the cats' bar is #935A33, darker than your #B8794A, because cream text on #B8794A has a contrast of 3.1, below 4.5; #B8794A is the bar's rim. Then a ManualTestPlan line for APP-UX-018. **(owner)** **(device)**
 221. [ ] **More train objects** (DATA, 2026-12-03): with the sofa, beds, rugs and long bench out of the trains (problems 52, 60), each train room has two long kinds, below the three of the rule (Engine: log pile, coal heap; First Class: clothes rack, seat with a table; Second Class: corner bench, seat with a table; Sleeper: bunk bed, wardrobe; Luggage Car: ladder, clothes rack; both trains). Owner, 2026-12-03: "add a few more". Prompts, then the kinds, then the packs made again. **(art)** then **(agent)**
-222. [ ] **Draw `icon_vibration`** (APP-UX-018, 2026-12-03): Material's vibration icon stands in on the menu until then. Prompt: a pixel-art phone with two short vibration marks each side, same style and size as `icon_sound_on` (128 px, dark outline). **(art)**
+222. [ ] **Draw `icon_vibration`** (APP-UX-018, 2026-12-03): Material's vibration icon stands in on the menu until then. The prompt is written (2026-12-03 night): sheet `ui_icons_3`, prompt 3 of output/prompts/all_prompts.txt, with `icon_vibration`, `icon_vibration_off` and `icon_undo` (TODO 192); the drawing is awaited. When it arrives: a `UiArt.vibrationOff` name and the menu swapping it in when the switch is off, as the Sound entry does. **(art, then agent)**
 223. [ ] **Spanish lesson 8's subtitle still says "pieza"** ("cómo cuenta la pieza que no habla", `lib/engine/lang/es/es_lessons.dart`), a word the lessons avoid (APP-GAM-008); needs another word (WORDS, 2026-12-03). **(agent)**
 224. [ ] **The store's "Many places" line** (`docs/marketing/StoreListing_Draft.md`) still names the everyday places of draft 2; since 2026-12-02 each mode has its own twelve places, and the packs of all three modes are in the app. Rewrite it (left over from item 212). **(owner)**
+225. [ ] **The new app icon** (owner, 2026-12-03: today's `sprites/icon_ruby.png` is too small to read from afar; chosen "Question mark + ruby dot", "Pixel art, warm brown"; item 40): the prompt is `output/prompts/icon_prompt.md`. The owner generates it (attach `assets/art/things/ruby.png`) and saves it as `input/icon_question.png` (1024 x 1024) **(owner)**; then an agent cuts the Android launcher sizes, the adaptive-icon layers and the iOS set from it (item 78) **(agent)**.
 
 ## Parked (do not start without an owner ruling)
 
@@ -1237,8 +1216,11 @@ rest. Every item named here says what is left.
 - Items 174 and 175 (2026-12-02): lesson 10's tip, lesson 2's hint steps on a small
   phone.
 - Item 194 (2026-12-02, the play screen round): judge it on the phone.
-- Item 220 (2026-12-03, the afternoon round): judge it on the phone; item 221, more
-  train objects.
+- Item 220 (2026-12-03, the afternoon and night rounds, now with the mode colours, the
+  hat, the door gap and the opening tab): judge it on the phone; item 221, more train
+  objects.
+- Item 225: generate the new app icon from `output/prompts/icon_prompt.md`, saved as
+  `input/icon_question.png`.
 - Item 138: the 27 sounds are in (2026-12-03); hear them on the phone (and check the
   ElevenLabs licence for a paid app).
 - Item 142: the native review, Romanian first; item 146 goes with it, and the cast

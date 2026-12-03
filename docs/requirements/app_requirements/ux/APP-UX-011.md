@@ -1,7 +1,7 @@
 # APP-UX-011 — Sound Effects, Dropped In
 
 **Tags:** UX, Sound, Settings
-**Status:** 🟡 Built with the owner's twenty-four files; not yet heard on a phone (written 2026-12-01; the stream fixed that evening)
+**Status:** 🟡 Built with the owner's twenty-seven files (all since 2026-12-03; twenty-four on 2026-12-01); not yet heard on a phone (written 2026-12-01; the stream fixed that evening)
 **Checked by tests:** yes (a test whose name starts with the id; `test/requirements_test.dart`, 2026-12-01)
 **NORM Sources:** (derived; no normative register exists yet)
 
@@ -15,6 +15,7 @@ The game has short sound effects in a "low-bitrate vintage computer style" and n
 - The three-dots menu has a checked entry **"Sound"**, on by default, saved (key `sound`). Off: nothing is asked of the player at all.
 - The phone's own silent mode and volume decide whether an effect is heard, as the platform has it; an effect does not stop the player's music.
 - A sound never holds the game up: playing returns at once, and a player that fails is silence.
+- **`magnifier_out`** (owner, 2026-12-03: "Find a use for it": it plays when the idle magnifying glass, after five idle seconds, hides again): heard when the player's act takes the waiting glass away (APP-GAM-016); not when the glass goes to the find of a solved case.
 - **Each effect has its own volume** (`Sfx.volume`, a share of its file's loudness, 1 unless said): **"right" plays at 0.8**, every other effect at 1 (owner, 2026-12-03, problem 64: "The 'right' sound at 80% of its loudness; only that one"). The volume is given to the player, never by encoding the file again, so that a new file the owner drops in keeps the same balance.
 - Each effect that answers a touch also names its buzz (APP-UX-018); the buzz comes with the sound off too.
 
@@ -31,12 +32,13 @@ Owner, 2026-12-01: sound effects "in a low-bitrate vintage computer style", the 
 - [x] The twenty-seven names, as the owner listed them (`test/services/sounds_test.dart`)
 - [x] A missing file is silent; sound off is silent; a failing player is silent
 - [x] Each thing the player does on the case screen is heard once, with a player that only writes down what it is asked (`test/services/sounds_test.dart`)
+- [x] `magnifier_out` plays when the idle magnifying glass (APP-GAM-016) hides again because the player acts, and not when the glass goes to the find (owner, 2026-12-03: "Find a use for it"; `test/screens/magnifier_test.dart`)
 - [x] The switch is in the menu, saved and restored
 - [x] "right" at 0.8 of its loudness, every other effect at 1 (`test/services/sounds_test.dart`, 2026-12-03)
 - [ ] "right" heard on a phone at its new loudness (TODO: next phone round)
 - [x] `audioplayers` is on the Licences page (it is in the build's licence registry: `NOTICES` of the release build names it)
 - [x] The audio context per platform: Android media stream (not the ringtone stream), iOS ambient; getting ready without audio is silence (`test/services/sounds_test.dart`, 2026-12-01)
-- [x] The files exist (`assets/sounds/`, twenty-four of twenty-seven: no `random_ready`, `zoom_in`, `zoom_out`)
+- [x] The files exist (`assets/sounds/`, all twenty-seven since 2026-12-03; `random_ready`, `zoom_in` and `zoom_out` were the last)
 - [ ] Heard on a phone at media volume with the phone on vibrate (ManualTestPlan MT-30); silent mode checked on an iPhone (TODO 138)
 - [ ] The owner decides whether sound is on at first start (docs/Sound.md)
 

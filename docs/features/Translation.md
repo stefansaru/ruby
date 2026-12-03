@@ -98,11 +98,12 @@ The members of `Wording`, by group:
 
 - **names:** `knows`, `name`, `forms` (every form of a name, for the review),
   `personName`, `caseTitle`, `square`;
-- **a case:** `clue` (a statement), `rules`, `ruleLine`, `victimLine`, `solvedLine`,
+- **a case:** `clue` (a statement), `rules`, `ruleLine`, `silentLine` (`victimLine` until 2026-12-02), `solvedLine`,
   `pieceTitle`, `traitsNote`, `howToPlay` (the books);
 - **hints** (the walk on the grid, 2026-12-01): `step`, `hintTaken`, `hintOneLeft`,
   `hintOnlyLeft`, `hintWrongStatement`, `hintWrongClash`, `hintNotAmong`, `hintTakeOff`,
-  `hintStepOf`, `hintLastButton`;
+  `hintStepOf`, `hintLastButton`, `hintPreviousButton`, `wrongSquare` (the line of a piece
+  on a wrong square, 2026-12-02);
 - **the glossary:** `termTitle`, `termText`, `glossaryLabel`, the words of an object's
   card;
 - **the lessons:** `lessonString` (a line of a lesson), `lessonWord` (what a placeholder
@@ -142,7 +143,7 @@ again). Each language says a key its own way:
 - English (UK) is the key itself. English (US) is a table of differences.
 
 **People's names are not translated.** A token on the grid shows the first letter of the
-name (Anna is A; the victim's name begins with V, GEN-030; the Christmas cast is S, M, T,
+name (Anna is A; the silent piece's letter is V, GEN-030; the Christmas cast is S, M, T,
 J, F, G, P, N, D, C, B, V). `personName` is the hook; a language may only change a name whose first
 letter stays, with one exception: Santa and Mrs Claus have their local names in every
 language since 2026-12-03 and keep S and M on the disc (see below). English (US) uses it
@@ -191,7 +192,7 @@ language's own business (`lessonWord`). English ignores them.
 clue type with every square test, plain and denied, said by a woman and by a man, with
 one, a few and five; with somebody and with a thing in the silent place; for the
 detective, the cats and Christmas; on one grid and on two. Then the card of the silent
-one, the solved line and the hint lines for each of the eighteen things a case can be
+one, the solved line and the hint lines for each of the thirty things a case can be
 about, every hint technique, the case rules, every word of the screens, the glossary and
 the lesson placeholders. 3,203 entries, of which 2,835 are statements of 76 kinds
 (counted 2026-12-01).

@@ -9,6 +9,9 @@ import 'package:flutter/rendering.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:ruby/data/cases.dart';
+import 'package:ruby/data/cats.dart';
+import 'package:ruby/data/christmas.dart';
+import 'package:ruby/data/settings.dart';
 import 'package:ruby/engine/case_text.dart';
 import 'package:ruby/engine/clue.dart';
 import 'package:ruby/engine/glossary.dart';
@@ -94,6 +97,70 @@ void main() {
       }
     },
   );
+
+  testWidgets('APP-UX-004 the objects of the glossary are those of the '
+      "places of the story told: the cats' own in Cats, the Christmas ones "
+      'in Christmas, the everyday ones in Detective (docs audit '
+      '2026-12-03, item 8)', (WidgetTester tester) async {
+    Set<String> names(List<SettingDef> places) => <String>{
+      for (final s in places)
+        for (final k in s.kinds) k.name,
+    };
+    final everyday = names(settings);
+    final cats = names(catSettings);
+    final christmas = names(christmasSettings);
+    expect(names(placesOfMode(Mode.detective)), everyday);
+    expect(names(placesOfMode(Mode.cat)), cats);
+    expect(names(placesOfMode(Mode.christmas)), christmas);
+    // Something only the cats' places have, and something only the
+    // everyday places have.
+    final catOnly = cats.difference(everyday).first;
+    final everydayOnly = everyday.difference(cats).first;
+
+    // Tall enough to build every term and every object at once.
+    tester.view.physicalSize = const Size(400, 120000);
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.reset);
+    final shots = Platform.environment['RUBY_SHOTS'];
+    if (shots != null) {
+      await tester.runAsync(Art.load);
+      await realLetters(tester);
+    }
+    for (final mode in Mode.values) {
+      final key = GlobalKey();
+      await tester.pumpWidget(
+        RepaintBoundary(
+          key: key,
+          child: MaterialApp(
+            theme: ThemeData(fontFamily: 'Roboto'),
+            home: GlossaryScreen(mode: mode, key: ValueKey(mode)),
+          ),
+        ),
+      );
+      await tester.pumpAndSettle();
+      if (shots != null) {
+        await tester.runAsync(() async {
+          final boundary =
+              key.currentContext!.findRenderObject()! as RenderRepaintBoundary;
+          final image = await boundary.toImage();
+          final bytes = await image.toByteData(format: ui.ImageByteFormat.png);
+          Directory(shots).createSync(recursive: true);
+          File('$shots/glossary_objects_${mode.name}.png')
+              .writeAsBytesSync(bytes!.buffer.asUint8List());
+        });
+      }
+      final own = names(placesOfMode(mode));
+      expect(find.byType(ObjectCard), findsNWidgets(own.length));
+      for (final name in <String>[catOnly, everydayOnly]) {
+        expect(
+          find.byKey(ValueKey<String>('object-$name')),
+          own.contains(name) ? findsOneWidget : findsNothing,
+          reason: '$mode $name',
+        );
+      }
+    }
+    expect(tester.takeException(), isNull);
+  });
 
   testWidgets('a tap on a linked word of a statement opens its term, and a '
       'tap beside it still selects the card', (WidgetTester tester) async {

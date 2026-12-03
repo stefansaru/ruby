@@ -17,7 +17,7 @@ A requirement nobody tests drifts from the code without anyone noticing; pushy e
 - [x] A machine-checked APP requirement is cited by name, and the test fails otherwise (2026-12-01)
 
 ## Implementation
-Built (2026-11-24). `test/requirements_test.dart` fails when a GEN file is cited by no test, when a test cites an id with no file, when a GEN file lacks its headings, or when the index misses an id. The APP requirements built so far (APP-QAL-001, APP-QAL-002) list their tests.
+Built (2026-11-24). `test/requirements_test.dart` fails when a GEN file is cited by no test, when a test cites an id with no file, when a GEN file lacks its headings, or when the index misses an id. The APP requirements list their tests under "Checked by tests" (APP-QAL-001 and APP-QAL-002 first; many since).
 
 ## Related Tests
 `test/requirements_test.dart`.

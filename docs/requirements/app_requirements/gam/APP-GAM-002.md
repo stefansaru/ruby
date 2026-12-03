@@ -8,7 +8,7 @@
 > Amended 2026-12-01 by the owner's ruling (multiple choice, "No submit"): there is no submit step. The check runs by itself when the last person is placed, as built since 2026-11-25. *Why:* every piece already shows at once whether it is right (APP-GAM-015), so a button between the last placement and the verdict would add a tap and tell the player nothing new; and a wrong full board costs nothing either way. The sentence and the criterion of before are in [History.md](../../../History.md).
 
 ## Requirement
-When everyone is placed, the game checks the board by itself. The engine checks the board against the rules and the clues. If it is right, the solved screen names the murderer and the area. If it is wrong, the game says so without revealing which placement is wrong; finding the fault is a hint.
+When everyone is placed, the game checks the board by itself. The engine checks the board against the rules and the clues. If it is right, the solved screen names the thief (or finder) and the area. If it is wrong, the game says so; every wrong piece already shows its corner X (APP-GAM-015) (owner, 2026-12-03, on the docs audit: "Docs follow the code").
 
 ## Why
 The engine is the only judge, so a case can never be 'correct' once and 'wrong' later. Revealing the wrong person for free would make the hint ladder pointless.
@@ -20,7 +20,7 @@ The engine is the only judge, so a case can never be 'correct' once and 'wrong' 
 - [x] A wrong answer costs nothing and loses nothing (a notice; nothing is taken off the board)
 
 ## Implementation
-Draft built (2026-11-25). There is no submit button, and by the owner's ruling of 2026-12-01 there will be none: when the last person is placed, `CaseSession.solved` (the engine's own check against the certified solution) is asked at once. A right board shows a "Case solved" card that names the murderer and the area, and the case is ticked in the list. A wrong board shows "Everyone is placed, but something does not fit yet." and does not say which placement is wrong. Missing: a proper solved screen, and the owner's approval of the wording (TODO 16).
+Draft built (2026-11-25). There is no submit button, and by the owner's ruling of 2026-12-01 there will be none: when the last person is placed, `CaseSession.solved` (the engine's own check against the certified solution) is asked at once. A right board shows a "Case solved" card that names the thief (or finder) and the area (the murderer until 2026-12-02, GEN-059), and the case is ticked in the list. A wrong board shows "Everyone is placed, but something does not fit yet." and does not say which placement is wrong. Missing: a proper solved screen, and the owner's approval of the wording (TODO 16).
 
 ## Related Tests
 `test/engine/session_test.dart` (GEN-003), `test/screens/play_test.dart`.

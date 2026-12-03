@@ -9,6 +9,8 @@ import '../data/settings.dart';
 import '../engine/model.dart';
 import '../engine/objects.dart';
 import '../engine/wording.dart' show Find, Mode;
+import '../theme/mode_look.dart';
+import '../theme/recolour.dart';
 
 /// The drawings of the game, decoded once and handed to the painters.
 ///
@@ -22,7 +24,11 @@ class Art {
     Map<String, PanelInsets> panels = const <String, PanelInsets>{},
     Map<String, Map<String, OrnamentSize>> ornaments =
         const <String, Map<String, OrnamentSize>>{},
-  }) : _images = Map<String, ui.Image>.unmodifiable(images),
+    Map<String, ui.Image> tinted = const <String, ui.Image>{},
+    Map<String, ui.Rect> boxes = const <String, ui.Rect>{},
+  }) : _tinted = Map<String, ui.Image>.unmodifiable(tinted),
+       _boxes = Map<String, ui.Rect>.unmodifiable(boxes),
+       _images = Map<String, ui.Image>.unmodifiable(images),
        _panels = Map<String, PanelInsets>.unmodifiable(panels),
        _ornaments = Map<String, Map<String, OrnamentSize>>.unmodifiable(
          ornaments,
@@ -40,6 +46,30 @@ class Art {
   /// `ornaments.json` beside them lists (docs/Art.md 12.16). A drawing in
   /// the folder that the file does not list (a rejected one) is never laid.
   final Map<String, Map<String, OrnamentSize>> _ornaments;
+
+  /// The panels of the kit recoloured for a mode (APP-UX-015; owner,
+  /// 2026-12-03): `panel_bar@cat` is `panel_bar` in the cats' colours,
+  /// `panel_bar@` in the detective's. Made by [load] from
+  /// [ModeLook.tints].
+  final Map<String, ui.Image> _tinted;
+
+  /// The opaque box of a drawing of the screens, by its name under `ui/`
+  /// (the detective's hat and glass): where its pixels are, in its own.
+  final Map<String, ui.Rect> _boxes;
+
+  /// The drawn part of the drawing [name] of the screens: the box of its
+  /// pixels at least half opaque, or null when it was not measured.
+  ui.Rect? opaqueBox(String name) => _boxes[name];
+
+  /// Which panel's face a panel's colours are measured from: a pressed
+  /// button's from the raised one, so that it stays darker in every mode.
+  static const Map<String, String> tintReference = <String, String>{
+    'panel_button_pressed': 'panel_button',
+  };
+
+  /// The panels with a rim lighter than their face (the bar's wooden
+  /// frame), measured half way down their top border.
+  static const Set<String> rimmed = <String>{'panel_bar'};
 
   /// Where the insets of the panels are written (docs/Art.md 12.10).
   static const String panelsFile = '${_root}ui/panels.json';
@@ -82,10 +112,98 @@ class Art {
         final frame = await codec.getNextFrame();
         images[path.substring(_root.length, path.length - 4)] = frame.image;
       }
-      loaded.value = Art(images, panels: panels, ornaments: ornaments);
+      final (tinted, boxes) = await _derive(images, panels);
+      loaded.value = Art(
+        images,
+        panels: panels,
+        ornaments: ornaments,
+        tinted: tinted,
+        boxes: boxes,
+      );
     } on Object catch (e) {
       debugPrint('the art could not be loaded: $e');
     }
+  }
+
+  /// What [load] makes from the drawings: the panels in each mode's
+  /// colours, and the opaque boxes of the looks' marks.
+  static Future<(Map<String, ui.Image>, Map<String, ui.Rect>)> _derive(
+    Map<String, ui.Image> images,
+    Map<String, PanelInsets> panels,
+  ) async {
+    final pixels = <String, (Uint8List, int, int)>{};
+    Future<(Uint8List, int, int)?> read(String name) async {
+      final known = pixels[name];
+      if (known != null) return known;
+      final image = images['ui/$name'];
+      if (image == null) return null;
+      final data = await image.toByteData(
+        format: ui.ImageByteFormat.rawStraightRgba,
+      );
+      if (data == null) return null;
+      return pixels[name] = (
+        data.buffer.asUint8List(),
+        image.width,
+        image.height,
+      );
+    }
+
+    int at((Uint8List, int, int) p, int x, int y) {
+      final (bytes, w, _) = p;
+      final i = (y * w + x) * 4;
+      return 0xFF000000 | (bytes[i] << 16) | (bytes[i + 1] << 8) | bytes[i + 2];
+    }
+
+    final tinted = <String, ui.Image>{};
+    for (final look in ModeLook.all) {
+      for (final MapEntry(key: name, value: tint) in look.tints.entries) {
+        final own = await read(name);
+        final ref = await read(tintReference[name] ?? name);
+        final insets = panels[name];
+        if (own == null || ref == null || insets == null) continue;
+        final (_, rw, rh) = ref;
+        final rim = rimmed.contains(name)
+            ? at(own, own.$2 ~/ 2, (insets.top / 2).floor())
+            : null;
+        final bytes = recolour(
+          own.$1,
+          face: at(ref, rw ~/ 2, rh ~/ 2),
+          faceTo: tint.face.toARGB32(),
+          rim: rim,
+          rimTo: tint.rim?.toARGB32(),
+        );
+        tinted['$name@${look.name}'] = await _imageOf(bytes, own.$2, own.$3);
+      }
+    }
+    final boxes = <String, ui.Rect>{};
+    for (final look in ModeLook.all) {
+      final mark = look.mark;
+      if (mark == null) continue;
+      final p = await read(mark);
+      if (p == null) continue;
+      final box = opaqueBoxOf(p.$1, p.$2, p.$3);
+      if (box != null) boxes[mark] = box;
+    }
+    return (tinted, boxes);
+  }
+
+  static Future<ui.Image> _imageOf(
+    Uint8List rgba,
+    int width,
+    int height,
+  ) async {
+    final buffer = await ui.ImmutableBuffer.fromUint8List(rgba);
+    final descriptor = ui.ImageDescriptor.raw(
+      buffer,
+      width: width,
+      height: height,
+      pixelFormat: ui.PixelFormat.rgba8888,
+    );
+    final codec = await descriptor.instantiateCodec();
+    final frame = await codec.getNextFrame();
+    descriptor.dispose();
+    buffer.dispose();
+    return frame.image;
   }
 
   int get count => _images.length;
@@ -117,9 +235,18 @@ class Art {
   ui.Image? uiOf(String name, String mode) =>
       (mode.isEmpty ? null : ui_('${name}_$mode')) ?? ui_(name);
 
-  /// The panel [name] as mode [mode] has it, as [uiOf] does for a drawing.
-  (ui.Image, PanelInsets)? panelOf(String name, String mode) =>
-      (mode.isEmpty ? null : panel('${name}_$mode')) ?? panel(name);
+  /// The panel [name] as mode [mode] has it, as [uiOf] does for a drawing:
+  /// its own drawing `<name>_<mode>` when there is one, else the kit's in
+  /// the mode's colours when the mode recolours it (APP-UX-015), else the
+  /// kit's.
+  (ui.Image, PanelInsets)? panelOf(String name, String mode) {
+    final own = mode.isEmpty ? null : panel('${name}_$mode');
+    if (own != null) return own;
+    final kit = panel(name);
+    final tinted = _tinted['$name@$mode'];
+    if (kit == null || tinted == null) return kit;
+    return (tinted, kit.$2);
+  }
 
   /// The ornament [name] of mode [mode] with its size, or null when it is
   /// not drawn or not listed in the mode's `ornaments.json`.
@@ -803,6 +930,31 @@ class PanelInsets {
 /// An entry without all four numbers (the paper, which is tiled) is left
 /// out, and a file that cannot be read gives none: the panels then fall
 /// back to what the game drew before, and the rest of the art still loads.
+/// The box of the pixels of [rgba] (straight RGBA, [width] by [height])
+/// that are at least half opaque, or null when none is.
+ui.Rect? opaqueBoxOf(Uint8List rgba, int width, int height) {
+  var left = width;
+  var top = height;
+  var right = -1;
+  var bottom = -1;
+  for (var y = 0; y < height; y++) {
+    for (var x = 0; x < width; x++) {
+      if (rgba[(y * width + x) * 4 + 3] < 128) continue;
+      if (x < left) left = x;
+      if (x > right) right = x;
+      if (y < top) top = y;
+      if (y > bottom) bottom = y;
+    }
+  }
+  if (right < 0) return null;
+  return ui.Rect.fromLTRB(
+    left.toDouble(),
+    top.toDouble(),
+    right + 1.0,
+    bottom + 1.0,
+  );
+}
+
 Map<String, PanelInsets> readPanels(String json) {
   final out = <String, PanelInsets>{};
   try {

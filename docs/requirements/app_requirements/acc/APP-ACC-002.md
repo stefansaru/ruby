@@ -16,7 +16,7 @@ A 9×9 grid on a 360 dp phone gives 40 dp squares before any margin; 'cumbersome
 - [ ] Clues remain readable at the largest system text size
 
 ## Implementation
-Nothing built yet.
+Partly built (docs audit, 2026-12-03): the grid zooms and pans (`lib/widgets/zoom_view.dart`) and the icon buttons of the bars are at least 48 px (APP-UX-012). Not checked: text at the largest system size, and every control at 48 dp.
 
 ## Related Tests
 None yet.

@@ -15,11 +15,11 @@ The interface of the game is drawn with its own pixel art (`assets/art/ui/`, doc
 | The bar's buttons: back, start again, undo, hint, menu, back to the whole grid | `icon_back`, `icon_restart`, `icon_undo` (not drawn yet: `PixelUndo` stands in, TODO 192), `icon_hint`, `icon_menu`, `icon_zoom_reset` |
 | The tabs of the case list | `panel_tab` (the others), `panel_tab_selected` (the one on show) |
 | The rows of a list: a solved case | `mark_solved`; a case not yet solved: `icon_next` |
-| The menu's entries | `icon_heads`, `icon_letters`, `icon_grid_numbers`, `icon_sound_on` / `icon_sound_off`, `icon_language`, `icon_glossary`, `icon_licences` |
+| The menu's entries | `icon_heads`, `icon_letters`, `icon_grid_numbers`, `icon_sound_on` / `icon_sound_off`, `icon_vibration` (not drawn yet; Material stands in, TODO 222), `icon_language`, `icon_glossary`, `icon_licences` |
 | The list of languages | `panel_card` |
-| A person's card | `panel_card`; selected `panel_card_selected`; placed on its own square `panel_card_done`; the button for one more statement `icon_hint`, the lightbulb (owner, 2026-12-01 evening: "please use the lightbulb instead of plus sign for the panels"; `icon_more` no longer used); the line "Incorrectly placed." `mark_wrong_place` |
+| A person's card | `panel_card`; selected `panel_card_selected`; placed on its own square `panel_card_done`; the button for one more statement `icon_hint`, the lightbulb (owner, 2026-12-01 evening: "please use the lightbulb instead of plus sign for the panels"; `icon_more` no longer used); the line "Wrong square: ..." ("Incorrectly placed." until 2026-12-02) `mark_wrong_place` |
 | A statement's mark | `mark_check_tick`, `mark_check_cross`, `mark_check_open`, at 20 px |
-| A wrong piece's badge | `mark_badge_cross` (APP-GAM-015; `mark_badge_tick` is no longer used since 2026-12-01, evening: the owner dropped the green ticks) |
+| A wrong piece's badge | none since 2026-12-03: the corner X is drawn in code (`paintWrongX`, APP-GAM-015); `mark_badge_cross` is no longer used, `mark_badge_tick` not since 2026-12-01, evening |
 | The bar of a hint, a notice, the card of a lesson's step | `panel_hint`; Next `panel_button` with `icon_next`; Close `icon_close` |
 | The primary buttons (Next, Next case, a random case) | `panel_button`, `panel_button_pressed` while pressed; a random case with `icon_dice` |
 | The solved case | one button across the card, "Next case" or "Generate another" (owner, 2026-12-01 evening, problem 31: "Back to the list" went, the bar's back arrow does it); `panel_solved`, `ribbon` by the stamp, `stamp_green` with the words "Case solved" written over it at the stamp's tilt, the star burst `burst_1` to `burst_4` once |
@@ -56,7 +56,7 @@ The fallback rule is the one the board's art has had since its first round (`Art
 - [ ] Judged on a phone by the owner (docs/testing/ManualTestPlan.md)
 
 ## Implementation
-`lib/widgets/ui_art.dart` (`UiArt` names and scale, `PixelAppBar` with its `leading`, `UiIcon`, `NineSlice`, `PaperBackground`, `PixelButton`, `PixelBar`, `PixelTabLabel`, `SolvedStamp`); `Art.panel` and the reading of `panels.json` in `lib/widgets/art.dart`; the screens in `lib/screens/` and `lib/widgets/walkthrough.dart`; the back arrow through `ActionIconThemeData` in `themeFor` (`lib/main.dart`); the undo stand-in `lib/widgets/pixel_undo.dart`.
+`lib/widgets/ui_art.dart` (`UiArt` names and scale, `PixelAppBar` with its `leading`, `UiIcon`, `NineSlice`, `PaperBackground`, `PixelButton`, `PixelTabBar`, `BarOrnaments`, `CornerOrnaments`, `SolvedStamp`); `Art.panel` and the reading of `panels.json` in `lib/widgets/art.dart`; the screens in `lib/screens/` and `lib/widgets/walkthrough.dart`; the back arrow through `ActionIconThemeData` in `themeFor` (`lib/screens/app_theme.dart`); the undo stand-in `lib/widgets/pixel_undo.dart`.
 
 ## Related Tests
 `test/widgets/ui_art_test.dart`; the pictures in `test/screens/look_shots_test.dart` and `test/screens/language_shots_test.dart`.

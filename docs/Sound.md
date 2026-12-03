@@ -1,8 +1,9 @@
 # Sound
 
 Sound effects for the game. Written on 2026-12-01. The game knows the 27
-effects and has a "Sound" switch (section 7); the owner's files for twenty-four
-of them are in `assets/sounds/` (2026-12-01). The owner heard nothing on the
+effects and has a "Sound" switch (section 7); the owner's files for all twenty-seven
+are in `assets/sounds/` (twenty-four on 2026-12-01, the last three on 2026-12-03,
+`docs/Art.md` 12.29). The owner heard nothing on the
 phone on vibrate; the cause was the stream, fixed that evening (section 7), and
 the fix has not been heard on a phone yet. This doc owns the list of effects, their style and the open points;
 the prompts are written by `tool/write_sprite_prompts.py` (`SFX`, `SFX_STYLE`)
@@ -52,7 +53,7 @@ project, which is the source folder.
 | `hint_step` | the hint shows its next reason | 0.2 | dry tick |
 | `hint_one_left` | the hint has one square left | 0.6 | four high notes running up |
 | `magnifier_pop` | the magnifying glass pops up | 0.4 | pop, chirp sliding up |
-| `magnifier_out` | the magnifying glass pops away | 0.4 | chirp sliding down, pop |
+| `magnifier_out` | the idle magnifying glass hides again | 0.4 | chirp sliding down, pop |
 | `target_found` | what was looked for is seen under the glass | 0.8 | three notes up, a major chord |
 | `case_solved` | a case is solved | 1.4 | six notes up, the last held |
 | `menu_open` | the menu opens | 0.3 | two quick notes up |
@@ -73,8 +74,8 @@ project, which is the source folder.
 
 When each plays is the proposal from the art side, written into the
 prompts. The game plays some of them at other moments (the three
-per-telling touches when that story is chosen in the menu, not when a case
-is solved): section 7 says when each is heard in the game.
+per-telling touches when the player goes through that story's door on the main page,
+not when a case is solved; the menu chose the story until 2026-12-02): section 7 says when each is heard in the game.
 
 ## 4. How the prompts are used
 
@@ -112,8 +113,9 @@ sound off.
 
 ## 7. In the game (written by the app agent, 2026-12-01)
 
-What is built, so that the sounds only need dropping in (APP-UX-011). Since 2026-12-01
-twenty-four of the twenty-seven files are in `assets/sounds/` (no `random_ready`, `zoom_in`, `zoom_out`).
+What is built, so that the sounds only need dropping in (APP-UX-011). Since 2026-12-03
+all twenty-seven files are in `assets/sounds/` (twenty-four since 2026-12-01; `random_ready`,
+`zoom_in` and `zoom_out` came last).
 
 - **The names** are the enum `Sfx` in `lib/services/sounds.dart`, each with the name of
   its file: the twenty-seven of the list above. A test holds the list to it.
@@ -133,27 +135,27 @@ twenty-four of the twenty-seven files are in `assets/sounds/` (no `random_ready`
   WAV because every platform plays it without a decoder (an iPhone plays no Ogg) and a
   short effect starts at once; a second is 44 KB. `sounds/` itself is not part of the
   build.
-- **When each is heard** (the session says what happened, the screen names its sound):
+- **When each is heard** (the session says what happened, the screen names its sound; the call sites checked by the docs audit of 2026-12-03, owner, 2026-12-03, on the docs audit: "Docs follow the code"):
 
   | Effect | When |
   |---|---|
-  | `tap` | A card is chosen. |
+  | `tap` | A card is chosen; each square a long-press stroke of crosses passes over. |
   | `place` | A piece is put on a square, right or wrong. |
   | `right`, `wrong` | With `place`: the piece is on its own square, or not. |
   | `lift` | A piece is taken off. |
   | `error_blocked` | A square nobody can stand on is tapped; a random case could not be made. |
   | `hint_open`, `hint_step`, `hint_one_left` | The lamp opens a hint; a further step; the step that leaves one green mark. |
-  | `magnifier_pop`, `magnifier_out` | The magnifying glass appears; it goes after the target is found. |
+  | `magnifier_pop`, `magnifier_out` | The magnifying glass appears; the idle glass (after five idle seconds) hides again because the player did something (owner, 2026-12-03, on the docs audit: "Find a use for it"; `_hideGlass` in case_screen.dart plays it on a tap, scroll, the menu, the lamp or the walkthrough; silent when the glass goes to the find, where `target_found` and `case_solved` are heard; the glass no longer pops out after the find since 2026-12-03, APP-GAM-016). |
   | `target_found` | The last piece is put on the square the glass was showing. |
   | `case_solved` | The placement that solves the case (in place of `right`). |
-  | `menu_open`, `menu_close` | The three-dots menu opens; it is put away without a choice. |
-  | `toggle_on`, `toggle_off` | Grid numbers, Sound, and Heads (on) or Letters (off). |
-  | `cat_meow`, `christmas_bell`, `detective_sting` | That story is chosen in the menu. |
+  | `menu_open`, `menu_close` | The three-dots menu opens; it is put away without a choice. Also the question "leave the lesson?" after Back, opening and closing. |
+  | `toggle_on`, `toggle_off` | Grid numbers, Sound, Vibration, and Heads (on) or Letters (off). |
+  | `cat_meow`, `christmas_bell`, `detective_sting` | The player goes through that story's door on the main page (`home_screen.dart`; owner, 2026-12-03, on the docs audit: "Docs follow the code"). |
   | `language_switch` | A language is chosen. |
-  | `button` | Start again; "+" for one more statement. |
+  | `button` | Start again; Undo; "+" for one more statement; the walkthrough's previous step and its X. |
   | `zoom_in`, `zoom_out` | The grid becomes larger than its normal size; it is back at it. |
   | `random_start`, `random_ready` | "Generate a random case" is pressed; the case is there. |
-  | `lesson_next` | A step of a lesson's walkthrough moves on. |
+  | `lesson_next` | A step of a lesson's walkthrough moves on; the walkthrough is opened again. |
 
 - **The switch** is "Sound" in the three-dots menu, on at first, saved (key `sound`).
   Whether it should be on at first start is the owner's question above: it is one word

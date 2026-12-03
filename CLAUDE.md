@@ -1,13 +1,15 @@
-# Detective Sudoku (working title; codename ruby)
+# Ruby Detective Sudoku (working title; codename ruby)
 
-A cosy murder-mystery logic puzzle for phones, in Flutter. People stand on a grid of
-areas, one per row and column; each suspect makes a statement; the murderer is the
-one person who was alone with the victim. No ads (owner ruling 2026-11-25): free to
-try, one purchase for the rest (docs/strategy/Monetisation.md). A "cat mode" tells the
-same cases as cats finding a hidden mouse, and a "Christmas mode" has its own pack
-where something is lost and one of a fixed cast found it. In every mode a case is about one
-of four finds: a victim, a wallet, a gun or a necklace; a mouse, a kitten, a fish or a ball
-of wool; at Christmas one of ten things is lost (docs/features/Modes.md, GEN-042, GEN-043).
+A cosy detective logic puzzle for phones, in Flutter, with no murder and no victim in it
+(owner ruling 2026-12-02, GEN-059: better for the rating and for children). People stand
+on a grid of areas, one per row and column; each person makes a statement; the thief is
+the one person alone in an area with the stolen thing. No ads (owner ruling 2026-11-25):
+free to try, one purchase for the rest (docs/strategy/Monetisation.md). Three modes, each
+behind its own door on the main page (APP-UX-017) and each with its own pack: Detective,
+where one of ten things was stolen (the ruby first); Cats, where one of ten things was
+hidden (the mouse first) and the one cat with it found it; and Christmas, where one of ten
+things is lost and one of a fixed cast of twelve found it (docs/features/Modes.md, GEN-042,
+GEN-059).
 
 **Read [docs/README.md](docs/README.md) first.** It says which doc owns which subject.
 [TODO.md](TODO.md) is the only list of outstanding work.
@@ -18,7 +20,8 @@ Built and tested (none of the builds after the hint-on-grid round of 2026-12-01 
 seen on a phone; the phone holds the build from before the languages; what each day
 changed, down to "lift her off" and "Sleigh bell", is in docs/process/DoneLog.md):
 
-- Docs, the rules engine, both solvers, the generator.
+- Docs, the rules engine, both solvers, the generator. A full regeneration takes about
+  90 s and needs no reseeding (2026-12-03: a count of squares per draw, GEN-067).
 - The case packs, 1800 cases: Detective (the ruby story: ten stolen things, the ruby
   first), Cats and Christmas, 600 each in six levels of a hundred (the easiest, id
   `tutorial`, shown as "Very easy"; the last, id `huge`, "Very hard", grids of 10 to 12);
@@ -39,7 +42,8 @@ changed, down to "lift her off" and "Sleigh bell", is in docs/process/DoneLog.md
   statement at a time (docs/features/Hints.md); statements as a tick/cross checklist with
   a lightbulb for one more; the win check; detective, cat and Christmas wording; the
   glossary (docs/features/Glossary.md); haptics with a "Vibration" switch, on by default
-  (APP-UX-018).
+  (APP-UX-018). Each mode has its own colours, made by recolouring the drawn panels
+  (APP-UX-015); the lists open on Easy, then on the tab last used (APP-UX-017).
 - The art: every object, floor, head, look and find is drawn and cut, the screens are in
   the game's pixel art with a drawn top per mode on the bars and doors (APP-UX-012,
   APP-UX-015; a few Material pieces remain, TODO 150, 222). Four fixed fonts (APP-UX-009,
@@ -62,7 +66,8 @@ Half built:
 Not built: the purchase and its gate, notes, the hint ladder beyond the hint on the
 grid, the daily case, a settings screen, release.
 
-The name "Detective Sudoku" is a working title that will change (TODO 49). Never
+The name "Ruby Detective Sudoku" (since 2026-12-02; before it "Detective Sudoku") is a
+working title that will change (TODO 49). Never
 describe an unbuilt part as working; `TODO.md` says what exists.
 
 ## The one architectural rule
@@ -76,7 +81,9 @@ describe an unbuilt part as working; `TODO.md` says what exists.
   the wording in use.
 - `lib/gen/` is the generator: no Flutter, no `dart:io`. One app file imports it,
   `lib/services/random_case.dart` (a case made on request); screens and widgets never do.
-- `lib/data/` holds `settings.dart`, `christmas.dart` and `more_settings.dart` (hand-written) and the generated packs.
+- `lib/data/` holds the hand-written `settings.dart`, `christmas.dart`, `cats.dart`,
+  `more_settings.dart`, `floors.dart`, `title_words.dart` and the index `cases.dart`, and
+  the generated packs `cases_*.dart`.
 - `lib/lessons/` holds the tutorial lessons (written by `tool/write_lessons.py` from
   `tool/lessons.txt`; never edit `lessons.dart` by hand) and their three tellings. It may
   import the engine and the data.
@@ -106,7 +113,8 @@ the change is not committed.
 
 - A case is text (format in [docs/Levels.md](docs/Levels.md)) plus its certified
   solution. `parseCase` is also the validator: a malformed case cannot be built.
-- Packs are generated Dart (`lib/data/cases_<tier>.dart`). Never edit them by hand;
+- Packs are generated Dart (`lib/data/cases_<tier>.dart`, `cases_cat.dart`,
+  `cases_christmas.dart`). Never edit them by hand;
   change the generator or `lib/gen/gen_campaign.dart` and regenerate.
 - A case ships only when it has exactly one solution, is solved by the logic solver
   without guessing, and its hardest technique fits its tier.

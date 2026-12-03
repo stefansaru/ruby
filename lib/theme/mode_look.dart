@@ -7,13 +7,20 @@
 /// pale-blue paper, holly and snow on the wooden top bar, fairy lights.
 /// Cats: cream paper with faint paw prints, a ginger accent, cats peeking
 /// over the bar and the hint note, paws across the solved card. Detective:
-/// unchanged.
+/// the kit, its bars and selected tab in carmine (2026-12-03).
 ///
 /// What never changes with the mode (owner, 2026-12-01): the grid's border
 /// and crosses (`boardInk`, they stay dark for reading), the fonts
 /// (APP-UX-009), the words. Ornaments go on the top bar and the top
 /// corners of the hint note and of the solved card only: never over the
 /// grid, a statement or a button; they take no touches and do not move.
+///
+/// The colours of the bars, the selected tab and the buttons (owner,
+/// 2026-12-03, problem 63: "The design colors should be adapted a bit to
+/// each mode"): Detective "Carmine bars, brown frames", Cats "Caramel and
+/// peach", Christmas "Pine green and berry red". The drawn panels are
+/// recoloured from the one kit when the art loads (`ModeLook.tints`;
+/// `lib/theme/recolour.dart`), never drawn again.
 ///
 /// Flutter only: the mode is named by its name in the engine (`cat`,
 /// `christmas`), which is also the name of its folder of drawings,
@@ -75,7 +82,53 @@ class ModeLook extends ThemeExtension<ModeLook> {
     this.topHides = const <OrnamentSpot>[],
     this.snow = false,
     this.solvedInCard = false,
+    this.bar,
+    this.barRim,
+    this.tabOn,
+    this.tabOnInk = cream,
+    this.button,
+    this.buttonInk = cream,
   });
+
+  /// The cream of the words on the bars (`UiArt.cream`).
+  static const Color cream = Color(0xFFF8EDD5);
+
+  /// The face of the bars (the top bar, the bar under a list, a door's
+  /// title band), or null for the brown of the drawing.
+  final Color? bar;
+
+  /// The bars' rim, the frame round their face: null keeps the drawn
+  /// brown wood (the detective's "brown frames").
+  final Color? barRim;
+
+  /// The face of the selected tab, or null for the drawing's cream; and
+  /// the colour of its word.
+  final Color? tabOn;
+  final Color tabOnInk;
+
+  /// The face of the buttons, or null for the drawing's blue; and the
+  /// colour of their words.
+  final Color? button;
+  final Color buttonInk;
+
+  /// The panels of the kit this look recolours, by their name: the face
+  /// colour and the rim's (null: the rim as drawn).
+  Map<String, ({Color face, Color? rim})> get tints =>
+      <String, ({Color face, Color? rim})>{
+        if (bar case final Color c) 'panel_bar': (face: c, rim: barRim),
+        if (tabOn case final Color c)
+          'panel_tab_selected': (face: c, rim: null),
+        if (button case final Color c) ...<String, ({Color face, Color? rim})>{
+          'panel_button': (face: c, rim: null),
+          'panel_button_pressed': (face: c, rim: null),
+        },
+      };
+
+  /// The hat and glass of the detective are laid this share of the band's
+  /// height, their drawn part (the opaque box of the file) and not the
+  /// file (owner, 2026-12-03, problem 63: "Detective hat too small"; about
+  /// as tall as the band).
+  static const double markHeight = 0.9;
 
   /// The solved card's two ornaments lie in the card instead of on its
   /// top corners: the left one beside the "Case solved" stamp, the right
@@ -152,6 +205,9 @@ class ModeLook extends ThemeExtension<ModeLook> {
     ground: Color(0xFFF2E6CF),
     top: 'top_detective',
     mark: 'top_detective_mark',
+    // "Carmine bars, brown frames" (owner, 2026-12-03).
+    bar: Color(0xFF960018),
+    tabOn: Color(0xFF960018),
   );
 
   /// Snow: a pale-blue paper, a winter-blue ink, an icy accent.
@@ -172,6 +228,11 @@ class ModeLook extends ThemeExtension<ModeLook> {
     top: 'top_christmas_snow',
     topHides: <OrnamentSpot>[OrnamentSpot.barStrip],
     snow: true,
+    // "Pine green and berry red", gold trims (owner, 2026-12-03).
+    bar: Color(0xFF1F5A3A),
+    barRim: Color(0xFFC9A227),
+    tabOn: Color(0xFFA3203A),
+    button: Color(0xFFA3203A),
   );
 
   /// Cream paper with paw prints, a warm brown ink, a ginger accent. The
@@ -195,6 +256,15 @@ class ModeLook extends ThemeExtension<ModeLook> {
     ],
     top: 'top_cat',
     solvedInCard: true,
+    // "Caramel and peach" (owner, 2026-12-03): the owner's caramel on the
+    // rim; the face darker, for 4.5:1 with the cream title (4.8; 3.1 on
+    // #B8794A). Peach and apricot carry the dark ink.
+    bar: Color(0xFF935A33),
+    barRim: Color(0xFFB8794A),
+    tabOn: Color(0xFFF7C59F),
+    tabOnInk: Color(0xFF3A2214),
+    button: Color(0xFFEFA56B),
+    buttonInk: Color(0xFF3A2214),
   );
 
   static const List<ModeLook> all = <ModeLook>[detective, cat, christmas];
@@ -233,6 +303,12 @@ class ModeLook extends ThemeExtension<ModeLook> {
     topHides: topHides,
     snow: snow,
     solvedInCard: solvedInCard,
+    bar: bar,
+    barRim: barRim,
+    tabOn: tabOn,
+    tabOnInk: tabOnInk,
+    button: button,
+    buttonInk: buttonInk,
   );
 
   /// No blend: pixel art is never half one mode and half another.

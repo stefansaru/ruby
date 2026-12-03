@@ -37,7 +37,7 @@ Owner, 2026-12-02, on the campaign sweep (`output/campaign_2026-12-02/sweep_repo
 - [x] Every step follows from what the walk has shown (GEN-052): 0 leaps over the campaign sweep's 47,248 walks (2026-12-02), a sample in the normal suite (`test/engine/hint_honest_test.dart`)
 - [x] A dead end names its contradiction; a group step names the group and its lines (2026-12-02)
 - [x] The owner approves the dead-end sentence, "that breaks her statement about **Bea**" and the group sentence in his simpler form (2026-12-02); never "dead end" in a player's sentence
-- [ ] "its area" / "the victim's area" (2026-12-02) approved
+- [ ] "its area" (2026-12-02; "the victim's area" is gone with the victim, GEN-059) approved
 - [x] The walk of every hint of every shipped case and lesson only removes squares, removes none the person could be on, and ends on the square of the solution (`test/engine/hint_walk_test.dart`)
 - [x] Own statements come first, in card order
 - [x] A wrong placement gets a reason of one of the three kinds and the closing instruction

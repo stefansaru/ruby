@@ -83,8 +83,8 @@ gives a buyer nothing new.
 | Book | Chapters | Cases | Levels |
 |---|---|---|---|
 | Detective | the 12 everyday places | 60 | 2 very easy chapters (4x4, one 5x5), 3 easy (5x5, 6x6), 3 normal (6x6, 7x7), 2 hard (7x7, 8x8), 2 expert (8x8, 9x9, one "no touching", one liar) |
-| Cats and mouse | the same places in another order | 60 | the same plan, other cases |
-| Christmas | the 4 Christmas places, each three times (12 chapters) | 60 | the detective book's plan case for case, 4x4 to 9x9 |
+| Cats and mouse | the cats' own twelve places (`catSettings`, since 2026-12-03) | 60 | the same plan, other cases |
+| Christmas | the 12 Christmas places, one per chapter (four, each three times, until 2026-12-03) | 60 | the detective book's plan case for case, 4x4 to 9x9 |
 
 **The Christmas book has the detective book's twelve chapters and levels** (owner,
 2026-12-01: "grow to 60 cases across all levels like the detective book"; until then it
@@ -254,13 +254,15 @@ Present", Ski Slope, one of the new Christmas places) on both pages, and the det
 book's last page of solutions ("Finn was the only person with the ruby in the Dino
 Room. Finn took the ruby."). Found:
 
-- **Three of the five detective finds in the book have no drawing** (ruby, crown,
-  pocket watch): their card and their solved map show a black disc with "V", 36 of 60
-  cases. The cat book's toy bird likewise (12 cases). The art waits (ART's prompts of
-  the ruby round); the books are not for sale anyway.
-- **A book uses five of the ten finds, not ten.** `findOf` takes its turn from the last
-  number of the case id, and a book case's id ends in its number inside its chapter (1
-  to 5): the detective book has 12 each of ruby, wallet, necklace, crown, pocket watch,
+- **Three of the five detective finds in the book had no drawing** (ruby, crown,
+  pocket watch): their card and their solved map showed a black disc with "V", 36 of 60
+  cases. The cat book's toy bird likewise (12 cases). *Since fixed:* all four are drawn
+  (`assets/art/things/`, checked by the docs audit of 2026-12-03).
+- **A book used five of the ten finds, not ten.** *Since fixed (2026-12-03, GEN-059):* a
+  book case's id ends in its number in the whole book (1 to 60, `bookCampaign` in
+  `lib/gen/gen_book.dart`), so every book has all ten finds six times each. Until then
+  `findOf` took its turn from the last number of the case id, and a book case's id ended
+  in its number inside its chapter (1 to 5): the detective book has 12 each of ruby, wallet, necklace, crown, pocket watch,
   and none of painting, gold coin, diamond ring, keys, piggy bank; the cat book likewise
   stops at the toy bird. The Christmas book names its lost thing itself and has all ten.
 - The necklace on the cards is still the drawing with a red jewel the owner asked to
@@ -469,7 +471,7 @@ squares, most of it Word.
   declare AI-made pictures and text, Etsy's rules on AI-made and machine-made listings,
   Etsy's file size limit. To be read on kdp.amazon.com and etsy.com before uploading.
 - **No printed proof.** Whether a 9x9 map reads on paper is judged on paper.
-- The books use the sixteen places that have art. More places: `docs/Settings.md`,
+- The books use the places of their mode's pack (twelve each, `bookSettings`; the sixteen of the first packs until 2026-12-02). More places: `docs/Settings.md`,
   "Proposed places".
 - A worked first case step by step on the "How to play" page, a black and white edition
   and blank grids to print are in the examples and not in the draft. A black and white

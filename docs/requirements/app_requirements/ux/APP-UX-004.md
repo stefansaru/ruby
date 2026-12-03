@@ -16,11 +16,11 @@ The book the genre comes from needs a glossary page and an objects page; an app 
 - [x] An entry shows a small grid with the allowed squares lit, computed from the rule (owner, 2026-11-27)
 - [x] The glossary is reachable without leaving the case: the key words of a statement are bold links to their entry (owner, 2026-11-27)
 - [x] The glossary is in the menu of the case screen as well as of the case list (2026-12-01)
-- [x] Every object of the places of the story being told has a card that says whether someone can be on it or it blocks, and how many squares it covers; the Glossary page lists them under the terms, and an object word in a statement opens its card (2026-12-01)
+- [x] Every object of the places of the story being told has a card that says whether someone can be on it or it blocks, and how many squares it covers; the Glossary page lists them under the terms, and an object word in a statement opens its card (2026-12-01); "the story being told" is the mode's own places: the everyday ones for Detective, the cats' twelve for Cats, the Christmas twelve for Christmas (`placesOfMode`; until 2026-12-03 Cats listed the everyday places' objects, docs audit 2026-12-03 item 8; `test/widgets/glossary_test.dart`)
 - [x] The plain words "area" and "grid" open cards of their own, with computed pictures, wherever a statement, the find's card, a hint or a lesson says them (owner, 2026-12-02, looking at "The Lost Axe": "wherever a statement, the find's card, a hint or a lesson says area or grid ... the word is tappable and opens a card"; approved copy in docs/features/Glossary.md). Lessons: their text carries the marks (tool/lessons.txt)
 - [x] An object's card opened from a case shows every drawing of that kind present on the grid, side by side, mirrored or not as drawn; from the Glossary page both drawings where both exist (owner, 2026-12-02, input/problem34: "when pressing over the name of an object, e.g. pig and there are two kinds of pigs depicted on the grid, both pig images should appear")
 - [ ] The guide shows the objects of the open case, or of its place (today: all places of the story in one alphabetical list; the books have it per chapter)
-- [ ] Every object's card has its drawing (the nine long and cornered objects show a plain box until their sheet is cut, TODO 111)
+- [ ] Every object's card has its drawing (the long and cornered objects are cut since TODO 111 closed; open until seen on a phone)
 - [ ] The copy is approved by the owner (TODO 101, 112)
 
 ## Implementation

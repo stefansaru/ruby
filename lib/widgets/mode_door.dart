@@ -70,13 +70,16 @@ class _ModeDoorState extends State<ModeDoor> {
       UiArt.panelBar,
       padding: EdgeInsets.zero,
       fallback: (context, child) =>
-          ColoredBox(color: ModeDoor.wood, child: child),
+          ColoredBox(color: look.bar ?? ModeDoor.wood, child: child),
       child: Column(
         mainAxisSize: MainAxisSize.min,
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: <Widget>[
           if (look.band > 0)
-            SizedBox(height: look.band, child: BarOrnaments(look: look)),
+            SizedBox(
+              height: look.band,
+              child: BarOrnaments(look: look),
+            ),
           SizedBox(
             height: ModeDoor.barHeight,
             child: Center(

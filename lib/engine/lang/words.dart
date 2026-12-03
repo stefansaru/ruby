@@ -361,10 +361,9 @@ abstract class Wording {
   /// a wrong square, in one line in every story (owner, 2026-12-02;
   /// APP-GAM-015): "Wrong square: " and the first reason a hint would
   /// give, [why]. A statement of theirs that is not true there is said
-  /// denied, of that square ("Wrong square: she was not beside a fence
-  /// there."), but only a statement about their own square (`Is`); a
-  /// clash names who is in the way ("Wrong square: Beth shares row 2
-  /// with Anna."); without a plain reason, "Wrong square." The person can
+  /// of that square ("Wrong square: this square is not in row 3."), but
+  /// only a statement about their own square (`Is`); a clash names who is
+  /// in the way ("Wrong square: Beth shares row 2 with Anna."); without a plain reason, "Wrong square." The person can
   /// be the silent piece (a stolen thing, a mouse, what is lost).
   String wrongSquare(CaseDef c, int person, WrongWhy why, Mode mode);
 

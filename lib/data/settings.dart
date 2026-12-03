@@ -253,7 +253,8 @@ const int kindsPerRoom = 2;
 /// furniture of the bank, not of the ice.
 const Set<String> onIce = <String>{
   'sledge', 'snow pile', 'ice hole', 'reeds', 'footbridge', //
-  // Awaited (GEN-064), drawn for the ice (places spec of 2026-12-02, X3).
+  // Drawn for the ice (places spec of 2026-12-02, X3), in play since
+  // 2026-12-03 (GEN-064).
   'toboggan', 'snow bank', 'ice sculpture', //
 };
 
@@ -308,7 +309,7 @@ const Set<String> landmarks = <String>{
   'wagon', 'bus', //
   // The places of the ruby round (2026-12-02): a town has one clock and a
   // slope one lift; the toboggan is a vehicle and the ice sculpture the
-  // rink's one carving (awaited, GEN-064).
+  // rink's one carving (in play since 2026-12-03, GEN-064).
   'clock', 'ski lift', 'toboggan', 'ice sculpture', //
 };
 

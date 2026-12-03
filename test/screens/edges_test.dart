@@ -345,14 +345,18 @@ void main() {
     ReadyCases.reset();
     await tester.pumpAndSettle();
     // The main page, whatever mode was saved (APP-UX-017); the tick of
-    // before, saved without a mode, is behind both everyday doors.
+    // before, saved without a mode, names a Detective case: it is behind
+    // the Detective door only (owner, 2026-12-03: "Drop the old ticks").
     expect(find.text(words.appTitle), findsOneWidget);
     expect(Progress.mode.value, Mode.detective);
     for (final mode in <Mode>[Mode.cat, Mode.detective]) {
       await openDoor(tester, mode);
       await tester.tap(find.text('Very easy'));
       await tester.pumpAndSettle();
-      expect(Progress.solved.value, <String>{first.id});
+      expect(
+        Progress.solved.value,
+        mode == Mode.detective ? <String>{first.id} : isEmpty,
+      );
       // Since 2026-12-02 the Cats door has cases of its own (GEN-061): the
       // old tick names a Detective case, so only that list shows it.
       expect(

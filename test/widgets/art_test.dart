@@ -375,9 +375,9 @@ void main() {
     });
   });
 
-  testWidgets('APP-AST-004 the victim lies on the floor', (
-    WidgetTester tester,
-  ) async {
+  testWidgets('APP-AST-004 the find lies on the floor: its figure, still in '
+      'the file named victim.png (no victim since 2026-12-02, GEN-059), is '
+      'wider than tall', (WidgetTester tester) async {
     await tester.runAsync(() async {
       // The drawn part of the token is wider than it is tall.
       final pixels = await pixelsOf('assets/art/people/victim.png');

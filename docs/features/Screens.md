@@ -230,7 +230,7 @@ checks: MT-27.
   considering only the characters placed on the grid. A tick can turn into a cross later".
   A relation ("in a row below Cora") stays an empty ring until the person it names is
   placed; a general statement until somebody it speaks of is; a cross is final while the
-  people placed stay. The victim's line ("alone with one person") does the same.
+  people placed stay. The silent piece's line ("Exactly one person is in its area.") does the same.
 - **Two drawings of a kind.** Objects drawn alike (same kind, a long one lying the same
   way) alternate between their two drawings within a room, and two that touch never share
   one (APP-UX-013). One-square objects use `objects/<name>_2.png` once it is cut; the
@@ -395,6 +395,18 @@ doors". The game opens on a main page instead of the case list:
   name on the bar, the back arrow to the main page, the Tutorial tab and the levels,
   the random-case button under every level's tab (not the Tutorial tab, owner,
   2026-12-03), all in the mode's look.
+- **The doors stand 28 pixels apart** (owner, 2026-12-03, problem 63: "Bigger gap
+  between Detective / Cat / Christmas modes buttons"; about double the 14 of before,
+  `HomeScreen.doorGap`); the three still fit 360 by 780 without scrolling.
+- **A list opens on Easy, then on the tab last shown** in that mode (owner, 2026-12-03:
+  "When entering a mode the easy tab should be selected by default. Currently it is
+  Tutorial"; ruling "Easy, then remember"; APP-UX-017): saved per mode
+  (`Progress.lastTab`, key `tab.<mode>`), Tutorial too when it was the last; never
+  Tutorial by default. Until that day a list opened on Tutorial, or on Very easy once
+  every lesson was ticked.
+- **Each door wears its mode's colours** (APP-UX-015, 2026-12-03): a carmine, caramel
+  or pine title band; the detective's hat and glass are as tall as the band (owner:
+  "Detective hat too small").
 
 Seen in pictures (`output/shots/doors/`, `test/screens/doors_test.dart` with
 RUBY_SHOTS) at 360x780 and 411x914, on no phone.

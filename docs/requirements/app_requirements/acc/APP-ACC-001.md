@@ -18,8 +18,8 @@ Roughly one man in twelve has a colour-vision difference, and coloured-room grid
 ## Implementation
 What is built (the night of 2026-12-01):
 
-- **People are told apart without colour.** In the heads view every person, cat and Christmas character has a head of their own (since the evening of 2026-12-01; APP-UX-008), so no ring colour tells two people apart. In the letters view each disc carries its letter; once placed all discs are green or red and the letter alone tells them apart.
-- **Right and wrong are never by colour alone** (APP-GAM-015): a placed piece carries a badge, a white tick on green or a white cross on red, on the grid and on the card, and the card of a wrong piece says "Incorrectly placed." (`test/widgets/standing_test.dart` reads the badge's shape and checks that white has a contrast above 4.5 on both colours).
+- **People are told apart without colour.** In the heads view every person, cat and Christmas character has a head of their own (since the evening of 2026-12-01; APP-UX-008), so no ring colour tells two people apart. In the letters view each disc carries its letter; once placed all discs are one neutral colour (`placedDisc`, owner 2026-12-03; green or red before) and the letter alone tells them apart.
+- **Right and wrong are never by colour alone** (APP-GAM-015): a wrong piece carries a small red X with a pale edge in its square's corner, on the grid and on the card, and the card of a wrong piece says "Wrong square: ..." (`paintWrongX`, owner 2026-12-03; until then a badge, a white tick on green or a white cross on red, and "Incorrectly placed."). `test/widgets/standing_test.dart` checks the X.
 - **The marks of a hint** (APP-GAM-006): black while several squares are left and green when one is, but the green mark is also the only one, and larger; a mark taken away is struck through, not only paler.
 - **Crosses and statement marks** differ in shape (a cross, a tick, an empty ring).
 

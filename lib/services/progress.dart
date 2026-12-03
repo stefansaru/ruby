@@ -44,9 +44,11 @@ abstract final class Progress {
 
   /// The ticks saved before progress was kept per mode (one list under
   /// `solved`), shared out (APP-UX-017): a lesson's to the lessons, a
-  /// Christmas case's to Christmas, an everyday case's to both Detective
-  /// and Cats, because the old list showed it ticked in both and the tick
-  /// did not say in which it was made.
+  /// Christmas case's to Christmas, a cat case's to Cats and an everyday
+  /// case's to Detective only. Until 2026-12-03 an everyday tick went to
+  /// Cats too (the old list showed it ticked in both); since the Cats
+  /// door lists the cats' own pack such a tick names a case that door
+  /// does not have (owner, 2026-12-03: "Drop the old ticks").
   static (Map<Mode, Set<String>>, Set<String>) splitOldTicks(
     Iterable<String> ids,
   ) {
@@ -60,13 +62,17 @@ abstract final class Progress {
         lessons.add(id);
       } else if (id.startsWith('christmas-')) {
         ticks[Mode.christmas]!.add(id);
+      } else if (isCatId(id)) {
+        ticks[Mode.cat]!.add(id);
       } else {
         ticks[Mode.detective]!.add(id);
-        ticks[Mode.cat]!.add(id);
       }
     }
     return (ticks, lessons);
   }
+
+  /// A case of the cats' own pack ("cat-easy-003").
+  static bool isCatId(String id) => id.startsWith('cat-');
 
   static Set<String> _ids(String? saved) => <String>{
     for (final id in (saved ?? '').split(','))
@@ -120,6 +126,14 @@ abstract final class Progress {
       for (final m in Mode.values) {
         _ticks[m] = _ids(store.read(_ticksKey(m)));
       }
+      // Cats keeps only the cats' own cases: an everyday tick copied in
+      // by the move of before (until 2026-12-03) is dropped, and saved so.
+      final cats = _ticks[Mode.cat]!;
+      final own = <String>{...cats.where(isCatId)};
+      if (own.length != cats.length) {
+        _ticks[Mode.cat] = own;
+        _save(_ticksKey(Mode.cat), own.join(','));
+      }
       _lessons = _ids(store.read(_lessonsKey));
     }
     // The game opens on the main page, in no mode's list.
@@ -161,6 +175,17 @@ abstract final class Progress {
   static void setMode(Mode value) {
     mode.value = value;
     solved.value = solvedIn(value);
+  }
+
+  /// The tab last shown in [m]'s list, by its name (a level's, or
+  /// `lessons`), or null before the first: the list opens on it (owner,
+  /// 2026-12-03: "Easy, then remember"; APP-UX-017). Saved per mode under
+  /// `tab.<mode>`, with the rest of the progress.
+  static String? lastTab(Mode m) => _store.read('tab.${m.name}');
+
+  static void setLastTab(Mode m, String tab) {
+    if (lastTab(m) == tab) return;
+    _save('tab.${m.name}', tab);
   }
 
   /// Switches the whole game to [value] at once. A language that is not

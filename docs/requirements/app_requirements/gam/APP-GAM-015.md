@@ -17,7 +17,7 @@ A piece that is placed shows at once, in every level, whether it stands on its s
 - The piece on the person's **card** shows what the grid shows once they are placed: bare (or on its neutral disc) when right; the X in the corner of the card's piece when wrong.
 - Not placed (the cards, the books): unchanged, see APP-UX-014 (a silent piece's gold edge, a shared head's colour).
 - **The card of somebody on a wrong square ends with one line** (2026-12-02), in every story: "Wrong square: " and the **first reason the hint gives** for that placement (`wrongWhy`, `lib/engine/wrong_square.dart`, which the hint asks too):
-  - a statement of theirs about their own square that is not true there, said denied with "there" after it: "Wrong square: she was not beside a fence there.";
+  - a statement of theirs about their own square that is not true there, said denied with "there" after it: "Wrong square: this square is not beside a fence." (the square as the subject since 2026-12-03, tutorial audit B6; "she was not beside a fence there" before);
   - somebody placed right in the same row or column, or touching in a no-touch case: "Wrong square: Beth shares row 2 with Anna.", "Wrong square: Beth shares column 3 with Anna.", "Wrong square: Beth is next to Anna.";
   - otherwise (a statement between two people, a liar case, or a square only the walk of a hint rules out): "Wrong square."
 
@@ -58,7 +58,7 @@ Amended 2026-12-03 (afternoon), owner, on `input/problem47.jpeg` (a solved case:
 - [x] Every drawn head is 90% of its square, on a floor and on an object (`test/widgets/standing_test.dart`, 2026-12-03); looked at in `output/shots/grid_1203/`
 - [ ] The owner finds the corner X readable on every floor on a phone
 - [x] The session decides: `CaseSession.misplaced`, `tap` and `crossedOut` (`test/engine/session_test.dart`)
-- [x] A right piece and a wrong piece are told apart in both views by the X of a wrong one, in both views, on the grid and on the card; a right one has no mark (`test/widgets/standing_test.dart`; `test/screens/magnifier_test.dart` looked for the badge drawing until 2026-12-03 and is the screens agent's to update)
+- [x] A right piece and a wrong piece are told apart in both views by the X of a wrong one, in both views, on the grid and on the card; a right one has no mark (`test/widgets/standing_test.dart`; `test/screens/magnifier_test.dart` checks that no badge is drawn since 2026-12-03)
 - [x] A disc stands in the middle of its square within 0.5 px, and the ink of its letter in the middle of the disc within 1 px at several sizes (`test/widgets/ink_test.dart`)
 - [x] The game's crosses are drawn in `boardInk`, the colour of the walls (`test/widgets/ink_test.dart`)
 - [x] A wrong placement keeps the selection and scrolls nothing (`test/engine/session_test.dart`, `test/screens/hint_bar_test.dart`)
@@ -67,7 +67,7 @@ Amended 2026-12-03 (afternoon), owner, on `input/problem47.jpeg` (a solved case:
 - [x] The line of a wrong square, word for word in English for each reason; its reason is the hint's on every wrong square of two cases; every language says it in every story (`test/engine/wrong_square_test.dart`); the card shows it (`test/screens/play_test.dart`)
 - [x] The exact sentences of each reason in English approved (owner, 2026-12-02: "approved as written"; the seven drafts wait on TODO 142)
 - [x] The sentence for a broken statement about others ("that breaks her statement about **Bea**") approved by the owner, 2026-12-02
-- [ ] The owner finds green, red and the badges readable on every floor and on a 12 by 12 grid (TODO 127)
+- [ ] The owner finds the corner X and the neutral disc readable on every floor and on a 12 by 12 grid (TODO 127; green, red and the badges until 2026-12-03)
 - [ ] A colour-blind palette is checked (TODO 20)
 
 ## Implementation

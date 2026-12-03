@@ -310,8 +310,9 @@ class CaseGrid extends StatelessWidget {
   /// Runs from 0 to 1 once per pulse of [target].
   final Animation<double>? targetPulse;
 
-  /// The device asks for no animations: [target] has a steady ring in
-  /// place of its pulse.
+  /// The device asks for no animations: [target] does not pulse; it lies
+  /// still under the glass of the solved board (no ring since 2026-12-03,
+  /// APP-GAM-016).
   final bool steady;
 
   /// The person just placed, who swells and settles [placedPulses] times

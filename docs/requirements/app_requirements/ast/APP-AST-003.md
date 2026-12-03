@@ -15,7 +15,7 @@ The source books state the same rule in their FAQ. A trait visible only in a sma
 - [ ] No case can be solved faster by studying the art
 
 ## Implementation
-Nothing built yet.
+Partly built (docs audit, 2026-12-03): a person's looks are written on the card as text (`words.traitsNote`, `lib/screens/case_screen.dart`) as well as drawn. Not checked: that no case is solved faster by studying the art.
 
 ## Related Tests
 None yet.

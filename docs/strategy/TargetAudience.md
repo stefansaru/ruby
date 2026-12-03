@@ -110,7 +110,7 @@ Needs simple place names and a bloodless tone. With no ads in the game, nothing
 from outside can appear on the screen. *Serves:* cosy tone, simple settings,
 content rating work (RiskAnalysis.md R4).
 
-**The cosy cat-puzzle buyer.** Likes the logic and avoids a murder theme, for
+**The cosy cat-puzzle buyer.** Likes the logic and avoids a crime theme (the game has had no murder since 2026-12-02, GEN-059), for
 themselves or for children: the buyer of printables such as a cat-themed set of
 50 "cosy cat logic mysteries" at $5.99 on Etsy (seen in a search snippet,
 2026-11-25). A cat mode exists as a wording switch

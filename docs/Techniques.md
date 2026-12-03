@@ -42,7 +42,7 @@ about what a clue means. The split is exact: the pieces together say what the cl
 | Exactly N others in the speaker's area | one *company piece* |
 | Exactly N people... | one *count piece* |
 | More people in A than in B | a *search piece* (no technique of its own; see Limits) |
-| The victim rule | a company piece: exactly one other person in the victim's area |
+| The silent-piece rule (`silentRule`, the victim rule until 2026-12-02) | a company piece: exactly one other person in the silent piece's area |
 | No touching | a pair piece "not touching" for every two people |
 
 *Why:* a handful of piece kinds means a handful of techniques, and a new clue type usually
@@ -179,16 +179,18 @@ take those rows between them; nobody else can be in them. The same for columns.
 For a count ("exactly 2 people were on a chair"): once enough people certainly qualify,
 nobody else can; once only just enough people still could, they all must.
 
-For company ("exactly 1 other woman in her area", and the victim rule): an area is ruled
+For company ("exactly 1 other woman in her area", and the silent-piece rule): an area is ruled
 out for the speaker when too many of the others are certainly there or too few still can
 be. Once the speaker's area is known, the same counting applies to the others.
 
-*Example.* The victim has two squares left, one in the Hall and one in the Garden. Two
-suspects are already placed in the Hall. The victim's area holds exactly two people, so the
-victim is not in the Hall.
+*Example.* The ruby has two squares left, one in the Hall and one in the Garden. Two
+suspects are already placed in the Hall. The ruby's area holds the ruby and exactly one
+person, so the ruby is not in the Hall.
 
-*Hint.* "The victim was alone with one person. The Hall already holds two, so the victim
-was not there."
+*Hint.* "Only one person took the ruby, so its area holds the ruby and exactly one person.
+The Hall already holds two, so the ruby was not there." (The first sentence is
+the reason `because` gives for `silentRule` in `lib/engine/lang/en/en_story.dart`,
+owner 2026-12-02.)
 
 ### 9. What if (weight 8)
 
@@ -224,7 +226,7 @@ A case belongs to the tier whose range contains the hardest technique it needed 
 
 Tutorial and easy have the same range on purpose (GEN-032, 2026-11-24): a tutorial case is a small easy case, and in both every step can be read off the grid: a statement, or the rows and columns of people already placed.
 
-**The victim is placed last** (GEN-031, 2026-11-24). The solver does not place the victim while a suspect is unplaced. *Why:* nothing is said about the victim, so a person finds the victim at the end; a path that places the victim early cannot be followed.
+**The silent piece is placed last** (GEN-031, 2026-11-24; the victim until 2026-12-02). The solver does not place the silent piece while a suspect is unplaced. *Why:* nothing is said about it, so a person finds it at the end; a path that places it early cannot be followed.
 
 **From normal up, each tier *requires* at least one step from its own range**; a case that
 turns out easier is thrown away and drawn again.

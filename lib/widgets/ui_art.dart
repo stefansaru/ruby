@@ -468,11 +468,16 @@ class _PixelButtonState extends State<PixelButton> {
       final enabled = widget.onPressed != null;
       final down = pressed && enabled;
       final icon = _icon(drawn: true);
+      // The words in the mode's button ink: cream with a dark shadow, or
+      // the cats' dark ink on apricot, with none (APP-UX-015).
+      final ink = ModeLook.of(context).buttonInk;
       final style = boldOf(Theme.of(context).textTheme.labelLarge).copyWith(
         fontSize: PixelButton.labelSize,
         height: 1,
-        color: UiArt.cream,
-        shadows: const <Shadow>[Shadow(offset: Offset(1, 1), color: UiArt.ink)],
+        color: ink,
+        shadows: ink == UiArt.cream
+            ? const <Shadow>[Shadow(offset: Offset(1, 1), color: UiArt.ink)]
+            : null,
       );
       final face = Row(
         mainAxisSize: MainAxisSize.min,
@@ -724,6 +729,7 @@ class BarOrnaments extends StatelessWidget {
               mark: top == null || look.mark == null
                   ? null
                   : art?.ui_(look.mark!),
+              markBox: look.mark == null ? null : art?.opaqueBox(look.mark!),
               snow: look.snow,
               snowFrom: snowFrom,
               above: above,
@@ -749,10 +755,20 @@ const double snowEdge = 50;
 /// The white of that snow, for the plain part above its edge.
 const Color snowWhite = Color(0xFFE6FBF7);
 
+/// Where the drawn part [box] of a look's mark (the detective's hat and
+/// glass) lies on a band of [band]'s size: [ModeLook.markHeight] of its
+/// height, in its middle (owner, 2026-12-03; APP-UX-015).
+Rect markRect(Size band, Rect box) {
+  final h = band.height * ModeLook.markHeight;
+  final w = box.width * h / box.height;
+  return Rect.fromLTWH((band.width - w) / 2, (band.height - h) / 2, w, h);
+}
+
 class _BarOrnamentPainter extends CustomPainter {
   const _BarOrnamentPainter({
     this.top,
     this.mark,
+    this.markBox,
     this.snow = false,
     this.snowFrom,
     this.above = 0,
@@ -764,6 +780,9 @@ class _BarOrnamentPainter extends CustomPainter {
 
   final ui.Image? top;
   final ui.Image? mark;
+
+  /// The drawn part of [mark] (its opaque box), or null for all of it.
+  final Rect? markBox;
   final bool snow;
   final ui.Image? snowFrom;
   final double above;
@@ -807,16 +826,12 @@ class _BarOrnamentPainter extends CustomPainter {
         : Offset.zero & size;
     if (top != null) {
       _repeat(canvas, top, topRect, paint);
-      // The detective's hat and glass, in the middle of the band.
+      // The detective's hat and glass, in the middle of the band: their
+      // drawn part nine tenths of its height (owner, 2026-12-03: "Detective
+      // hat too small"), not the whole file, which is mostly air.
       if (mark case final ui.Image m) {
-        final h = size.height;
-        final w = m.width * h / m.height;
-        canvas.drawImageRect(
-          m,
-          whole(m),
-          Rect.fromLTWH((size.width - w) / 2, 0, w, h),
-          paint,
-        );
+        final from = markBox ?? whole(m);
+        canvas.drawImageRect(m, from, markRect(size, from), paint);
       }
     } else if (snowFrom case final ui.Image from) {
       // Made of the strip's snow: plain white, then its scalloped edge
@@ -899,6 +914,7 @@ class _BarOrnamentPainter extends CustomPainter {
   bool shouldRepaint(_BarOrnamentPainter old) =>
       old.top != top ||
       old.mark != mark ||
+      old.markBox != markBox ||
       old.snow != snow ||
       old.snowFrom != snowFrom ||
       old.above != above ||
@@ -1072,8 +1088,13 @@ class _TabFace extends StatelessWidget {
                 label,
                 maxLines: 1,
                 softWrap: false,
-                style: boldOf(Theme.of(context).textTheme.titleSmall)
-                    .copyWith(color: ModeLook.of(context).ink),
+                // The selected tab in the mode's colour carries its own ink
+                // (cream on carmine, berry red; APP-UX-015).
+                style: boldOf(Theme.of(context).textTheme.titleSmall).copyWith(
+                  color: on && ModeLook.of(context).tabOn != null
+                      ? ModeLook.of(context).tabOnInk
+                      : ModeLook.of(context).ink,
+                ),
               ),
             ),
           ),

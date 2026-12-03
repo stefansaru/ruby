@@ -1179,4 +1179,112 @@ solution A=1:1:1 V=1:2:3
       }
     });
   });
+
+  group('GEN-067 generation is bounded and needs no hand-searched seed', () {
+    test('GEN-016 a profile is told the phases and the squares tried, and '
+        'changes nothing', () {
+      final cfg = campaign(Tier.expert).first;
+      final seen = _Phases();
+      final told = generateCase(cfg, profile: seen);
+      final plain = generateCase(cfg);
+      expect(writeCase(told.result!), writeCase(plain.result!));
+      expect(told.draws, plain.draws);
+      expect(
+        seen.calls.keys,
+        containsAll(<String>['scene', 'list', 'add', 'unique', 'logic']),
+      );
+      expect(seen.squares, isNotEmpty);
+      // The default of a profile that does not count squares.
+      _Bare().searched(5);
+    });
+
+    test('a budget or a search limit below one is refused', () {
+      expect(() => SearchBudget(0), throwsArgumentError);
+      expect(
+        () => campaign(Tier.hard).first.copyWith(searchBudget: 0),
+        throwsA(
+          isA<ArgumentError>().having(
+            (ArgumentError e) => e.name,
+            'name',
+            'searchBudget',
+          ),
+        ),
+      );
+    });
+
+    test('a spent budget stops the search, and its answer is not read', () {
+      final c = parseCase(casePacks['hard']!.first);
+      final open = c.copyWith(clues: c.clues.sublist(c.clues.length ~/ 2));
+      final budget = SearchBudget(5);
+      final found = solveExact(open, limit: 40, budget: budget);
+      expect(budget.spent, isTrue);
+      expect(budget.used, budget.limit + 1, reason: 'stops at once');
+      expect(found.length, lessThan(40));
+      // A budget large enough changes nothing.
+      final plenty = SearchBudget(1 << 30);
+      expect(
+        solveExact(open, limit: 40, budget: plenty).join('|'),
+        solveExact(open, limit: 40).join('|'),
+      );
+      expect(plenty.spent, isFalse);
+    });
+
+    test('a draw whose search runs out is given up, the same way every '
+        'time, and the slot goes on to the next draw', () {
+      final slot = campaign(Tier.hard).first;
+      final tight = slot.copyWith(searchBudget: 400, attempts: 60);
+      final a = generateCase(tight);
+      final b = generateCase(tight);
+      expect(a.draws, b.draws);
+      expect(a.funnel, b.funnel);
+      expect(
+        a.result == null ? null : writeCase(a.result!),
+        b.result == null ? null : writeCase(b.result!),
+      );
+      // Some drawn scenes got no further than choosing their statements.
+      expect(a.funnel[Gate.unique], lessThan(a.funnel[Gate.scene]!));
+      // With the budget of the packs the same slot makes its case.
+      expect(generateCase(slot).result, isNotNull);
+    });
+
+    test('no slot of any pack has its seed moved on', () {
+      for (final t in Tier.values) {
+        final slots = campaign(t);
+        for (var i = 0; i < slots.length; i++) {
+          expect(slots[i].seed, t.index * 100000 + (i + 1) * 7919);
+          expect(slots[i].searchBudget, drawSearchBudget);
+        }
+        var i = 0;
+        for (final x in christmasCampaign().where(
+          (GenConfig x) => x.tier == t,
+        )) {
+          i++;
+          expect(x.seed, 900000 + t.index * 100000 + i * 7919, reason: x.id);
+        }
+        i = 0;
+        for (final x in catCampaign().where((GenConfig x) => x.tier == t)) {
+          i++;
+          expect(x.seed, 2000000 + t.index * 100000 + i * 7919, reason: x.id);
+        }
+      }
+    });
+  });
+}
+
+class _Phases extends GenProfile {
+  final Map<String, int> calls = <String, int>{};
+  final List<int> squares = <int>[];
+  @override
+  T time<T>(String phase, T Function() run) {
+    calls[phase] = (calls[phase] ?? 0) + 1;
+    return run();
+  }
+
+  @override
+  void searched(int squares) => this.squares.add(squares);
+}
+
+class _Bare extends GenProfile {
+  @override
+  T time<T>(String phase, T Function() run) => run();
 }

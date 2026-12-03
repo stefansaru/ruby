@@ -280,6 +280,11 @@ void main() {
     await openDoor(tester, Progress.mode.value);
     expect(find.text('Tutorial'), findsOneWidget);
     expect(find.text('Very easy'), findsOneWidget);
+    // The list opens on Easy (owner, 2026-12-03; APP-UX-017).
+    await tester.ensureVisible(find.text('Tutorial'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Tutorial'));
+    await tester.pumpAndSettle();
     expect(find.text('The First Case'), findsOneWidget);
     expect(find.text(lessons.first.teaches), findsOneWidget);
     await tester.tap(find.text('The First Case'));

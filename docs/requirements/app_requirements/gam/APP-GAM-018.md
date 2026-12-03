@@ -11,7 +11,7 @@
 - **Made ahead in the background**, off the screen's thread (an isolate, `RandomCases`), so that the game never stutters.
 - **One at a time.** Never two cases are made at once. A request for a level that is not ready stops the case being made ahead, unless it is that very level, whose case the request then waits for; the making ahead goes on after it.
 - **Low priority.** It starts two seconds after the app starts and after each case is taken, and stops while the app is in the background (the isolate is ended); it goes on when the app is back.
-- **The story on show.** Only the levels of the list in use are made ahead: the everyday levels (detective and cats share them) or the Christmas ones, easiest first.
+- **The story on show.** Only the levels of the list in use are made ahead: the levels of the mode on show (`tiersOf(mode)`; the cats' cases made by `RandomCases.catInBackground`), easiest first.
 - **When none is ready** the button says that a case is being made, with its spinner and Cancel, as before (GEN-037); a cancel ends the case being made, whoever started it.
 - **Memory only.** A case made ahead is not saved: it is lost when the app is closed.
 - **The last case of a level** has no next case: its solved card offers **"Generate another"** instead of "Next case", exactly as a case made on request does, of the same level and in the story on screen, taking the case made ahead when there is one (owner, 2026-12-03, problem 65: "Instead of 'Next case' should be 'Generate another'"). In every level of every mode. The case opened is a case made on request, so its own card offers another again. *Why:* the end of a level was a dead end; the button that ends every case made on request is the natural way on.

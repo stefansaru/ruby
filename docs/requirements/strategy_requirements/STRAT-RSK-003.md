@@ -9,10 +9,10 @@ strategic_sources: [RiskAnalysis.md]
 **Status:** ❌ Pending (written 2026-11-24)
 
 ## Intent
-A murder theme can raise the content rating and collide with child-directed rules. Competitors sit at Everyone or Everyone 10+. The game carries no ads (owner ruling 2026-11-25), so ad inventory and ad content settings no longer come into it.
+A crime theme can raise the content rating and collide with child-directed rules. Since 2026-12-02 the game has no murder and no victim: a case is a theft, and the answer is the thief (GEN-059, owner: "this would help the rating, and make the book more child friendly") (owner, 2026-12-03, on the docs audit: "Docs follow the code"). Competitors sit at Everyone or Everyone 10+. The game carries no ads (owner ruling 2026-11-25), so ad inventory and ad content settings no longer come into it.
 
 ## Requirement
-The murder theme stays cosy: no blood, gore, bodies or weapons in use, in art or text. The content-rating questionnaire is answered truthfully and its result recorded. The audience declaration and age handling are settled before the purchase is built.
+The theft theme stays cosy: no blood, gore, bodies or weapons in use, in art or text. The content-rating questionnaire is answered truthfully and its result recorded. The audience declaration and age handling are settled before the purchase is built.
 
 ## Strategic Sources
 - [RiskAnalysis.md](../../strategy/RiskAnalysis.md)

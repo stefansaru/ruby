@@ -88,14 +88,15 @@ wall crossed.
 The grid's picture: Ben on column 2, row 2 and "She was on the edge of the grid." lit on
 the edge squares outside his row and column, two of them crossed; it shows the board and
 its one-per-row-and-column rule at once. The area's picture: three rooms of odd shapes,
-Ben in the Kitchen and the victim in the Garden, and "She had no other person in her
-area." lit on the Hall only, with a Garden square far from the victim crossed: everyone
+Ben in the Kitchen and the ruby in the Garden (the victim until 2026-12-02), and "She had
+**nobody** else in her area; the ruby was not there." lit on the Hall only, with a Garden
+square far from the ruby crossed: everyone
 inside the same walls shares the area, however far apart. "Same grid", "on the Upstairs
 grid", "on another grid" and, with two grids, "row 2 of her grid" open **Two grids**;
 "same area" keeps its own card. *Why two ids for the grid:* the two-grid card explains
 what only a two-grid case needs, and the owner asked to keep it for "same grid".
 
-`{V}` in an explanation is "the victim", "the mouse" or "what is lost", `{ones}` is
+`{V}` in an explanation is "what was stolen", "what was hidden" or "what is lost" ("the victim" and "the mouse" until 2026-12-02), `{ones}` is
 "people", "cats" or "friends" and `{one}` "person", "cat" or "friend", by the story (`termText` in
 `lib/engine/lang/en/en_glossary.dart`).
 
@@ -173,7 +174,7 @@ after the bookshelf and the kitchen worktop joined), and each says the same two
 things; a written entry per object could disagree with the place it stands in.
 
 The Glossary page lists, under the terms, a section **Objects**: every object of the
-places of the story being told (the twelve everyday places, or the four Christmas places
+places of the story being told (the twelve everyday places, or the twelve Christmas places
 in Christmas mode), each once, in alphabetical order.
 
 **How far this goes towards the object guide of APP-UX-004.** That requirement asks for "a

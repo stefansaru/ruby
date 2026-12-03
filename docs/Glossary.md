@@ -27,13 +27,12 @@ we use when building the game.
 | **shape** | The squares an object covers: one, two in a line, three in a line, three round a corner. `Shape` in code. One name can have a second shape (`KindSpec.also`: a fence straight or turned, owner, 2026-12-01); the generator chooses per object. |
 | **landmark** | An object an area has at most one of: a fireplace, a fountain, a vehicle (GEN-045, 2026-12-01). |
 | **instance mark** | The third character of a square in the case text; ties the squares of one long or cornered object together, for drawing and for the check of a shipped case. |
-| **head**, **letter** | The two ways the game shows a person, chosen in the menu, never both at once (2026-12-01): the head in a ring of the person's colour, or a disc of that colour with the letter. |
+| **head**, **letter** | The two ways the game shows a person, chosen in the menu, never both at once (2026-12-01): the head, whole, with no disc and no ring (APP-UX-014), or a disc with the letter: of the person's colour while waiting, black on the cards (`letterBlack`), one neutral colour once placed (`placedDisc`, owner 2026-12-03); see `lib/widgets/piece.dart`. |
 | **setting** | The place a case happens in (Home, Beach...); supplies area names, kinds and art. |
 | **cast** | The people of a case. |
-| **suspect** | A person who is not the victim. |
-| **victim** | The one person who makes no statement. |
-| **silent piece** | The piece in the victim's place in any mode: the victim, the mouse or kitten, a wallet or another find, or what is lost at Christmas (`findOf`, `lib/engine/story.dart`). It has a gold ring on the grid. |
-| **murderer** | The one other person in the victim's area in the solution. |
+| **suspect** | A person who is not the silent piece. |
+| **silent piece** | The one piece that makes no statement: what the case is about, in every mode one of ten stolen things (the ruby first), one of ten cat finds (the mouse first), or what is lost at Christmas (`findOf`, `lib/engine/story.dart`; GEN-059). Its case-text keyword is `silent`; until 2026-12-02 it was the **victim** (`victim`, still read). Drawn as itself it has nothing round it (owner, 2026-12-02); its lettered disc and the mouse's head have a gold edge while they wait on a card (`lib/widgets/piece.dart`). |
+| **thief** | The one person in the silent piece's area in the solution: who took it (Detective) or found it (Cats, Christmas). The **murderer** until 2026-12-02 (GEN-059). |
 | **trait** | A visible feature of a person that a clue may name; the game calls them **looks**: hat, glasses, scarf in every mode (`allLooks`, 2026-12-01). |
 
 ## Clues
@@ -76,7 +75,7 @@ we use when building the game.
 | Term | Meaning |
 |---|---|
 | **tier** | A difficulty level: tutorial, easy, normal, hard, expert, huge; the player sees tutorial as "Very easy" and huge as "Very hard". `Tier` in `lib/engine/tier.dart`. |
-| **pack** | All the shipped cases of one tier, one generated Dart file; and the Christmas pack, one file over all six levels. |
+| **pack** | All the shipped cases of one tier, one generated Dart file; and the Cats and Christmas packs, one file each over all six levels (`cases_cat.dart`, `cases_christmas.dart`). |
 | **campaign** | The plan of every pack: the list of slots. |
 | **slot** | One planned case: id, tier, setting, grid shapes, flags, seed and title index. `GenConfig` in code. |
 | **title index** | The number that picks a slot's title; every index gives a different title, so no pack repeats one. |

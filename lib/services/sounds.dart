@@ -15,7 +15,7 @@ export 'haptics.dart' show Buzz;
 /// low-bitrate vintage computer style", no music; APP-UX-011). Each plays
 /// the file `assets/sounds/<file>.<wav|mp3|ogg|m4a>` when the game ships
 /// one, and is silent otherwise: a sound is added by dropping its file in
-/// (docs/features/Sound.md).
+/// (docs/Sound.md).
 ///
 /// Each effect that answers a touch also names its [buzz] (APP-UX-018):
 /// the tick of a tap, the light buzz of a right placement, the strong one

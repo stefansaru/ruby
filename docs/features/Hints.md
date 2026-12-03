@@ -84,7 +84,8 @@ the player taps it.
 - **Nothing is placed for the player.** They tap the green mark themselves.
 - **What ends a hint:** placing or lifting anybody (if it is the hinted person on
   the hinted square the hint simply ends, and the piece is green), Start again,
-  Close, leaving the case, changing the story or the language in the menu.
+  Close, leaving the case, changing the language in the menu (the menu has no story since
+   2026-12-02, APP-UX-017).
   Asking again starts a new hint from the board as it is then, at its first
   step.
 - **Two grids:** the same marks are handed to both grids and each draws those
@@ -147,12 +148,13 @@ later place, when nothing told in between rests on what it showed the first time
   **column 4, row 1**, **Ben** would have no square left, so **Anna** cannot be
   there." (or "nobody could be in **row 3**", "**Ben** and **Cora** would have
   fewer rows or columns than there are of them", "what **Ben** said could not be
-  true", "what **Vera**'s card says could not be true"); the square, the line and
+  true", "what the **ruby**'s card says could not be true", the find named since 2026-12-02); the square, the line and
   the people it speaks of are lit or shown;
-- a group names its people and lines: "**Ben**, **Cora** and the **wallet** can
-  only be in **rows 4, 5 and 6**, as many as there are of them, so nobody else
-  can be in those rows.";
-- the victim's rule says "the victim's area" (or "its area"), not "that area",
+- a group names its people and lines: "**Ben**, **Cora** and the **wallet** fill
+  **rows 4, 5 and 6**, so nobody else can be there." (the owner's simpler sentence of
+  2026-12-02);
+- the find's rule says "its area" ("Only one person took the ruby, so its area holds the
+  ruby and exactly one person."; "the victim's area" until 2026-12-02), not "that area",
   which pointed at nothing when the area was not yet one the grid could light;
 - the areas of "more were in the Bridge than in the Cabin" and of the false
   statement of a liar case are lit.

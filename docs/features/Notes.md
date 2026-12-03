@@ -25,7 +25,7 @@ push the player back to paper.
 ## The model
 
 Every mark belongs to a layer. One layer is **Everyone**; there is one layer
-per person, the victim included.
+per person, the silent piece (the find) included.
 
 | Mark | On the Everyone layer | On a person's layer |
 |---|---|---|
@@ -67,7 +67,7 @@ their row and column, and removing the person removes exactly those crosses.
   places nobody, `docs/features/Hints.md`.)
 - **Undoing a placement keeps the notes** that were there before it.
 - A shortcut or an auto-elimination is one undo step, not one per square.
-- Restart clears the board and the notes after a confirmation, and can be undone.
+- Start again clears the board and the notes at once, with no question (APP-GAM-005, owner 2026-12-02: "No question, Undo is enough"; (owner, 2026-12-03, on the docs audit: "Docs follow the code")), and can be undone.
 
 Built on 2026-12-02 for what exists (pieces and the player's crosses): undo with no
 limit, a stroke of crosses as one step, the cross a placement took coming back with

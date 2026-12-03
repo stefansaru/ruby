@@ -16,6 +16,7 @@ come at all. Their prompts stay in the list with a "Second try" line.
 import sprite_prompts_rooms as rooms
 import sprite_prompts_round7 as round7  # input/new16 (2026-12-03, docs/Art.md 12.27)
 import sprite_prompts_round8 as round8  # problems 52-60 (2026-12-03, docs/Art.md 12.28)
+import sprite_prompts_round9 as round9  # more train objects (2026-12-03, docs/Art.md 12.31)
 import sprite_prompts_ruby as ruby
 
 # ---------------------------------------------------------------------------
@@ -155,9 +156,11 @@ def sheets():
 SHEETS = [LYING_SHEET, MORE_SHEET, LINE_SHEET, *round7.SHEETS]
 # The round of 2026-12-03 afternoon, FIRST in the list (owner: new prompts first).
 # The banner asked again, stricter, goes before them (owner, 2026-12-03).
-FIRST = [round7.BANNER_SHEET, *round8.SHEETS]
-FIRST_NEW = list(round8.SHEETS)  # what the "FOR THE OWNER" line calls this round
-FIRST_TEXT = round8.FIRST_TEXT
+# The train's second sheets (round 9, owner 2026-12-03 evening) go first: every
+# sheet of round 8 is in sprites/, so the line names round 9 only.
+FIRST = [round7.BANNER_SHEET, *round9.SHEETS, *round8.SHEETS]
+FIRST_NEW = [*round9.SHEETS, *round8.SHEETS]  # what the "FOR THE OWNER" line calls this round
+FIRST_TEXT = round9.FIRST_TEXT
 # Sheets no longer asked for (the fence's last try, refused on 2026-12-03):
 # the prompt writer leaves them out of the list.
 DROPPED = round7.DROPPED
@@ -301,7 +304,8 @@ def icon_prompt(p):
 
 def prompts(p):
     return {ICON_SHEET: icon_prompt(p), **round7.prompts(p),  # + the banner (12.27)
-            **round8.prompts(p)}  # the train, the ruby, the tops (12.28)
+            **round8.prompts(p),  # the train, the ruby, the tops (12.28)
+            **round9.prompts(p)}  # the train's trolley (12.31)
 
 
 def notes(p):
@@ -338,6 +342,7 @@ def notes(p):
             f"objects_long_58 (input/new15, 2026-12-02): {LINE_SOCKS}."),
         **round7.notes(p),
         **round8.notes(p),
+        **round9.notes(p),
     }
 
 
@@ -367,3 +372,4 @@ def setup(p):
     p.variants.NOT_CUT.update(NOT_CUT)
     round7.setup(p)
     round8.setup(p)
+    round9.setup(p)

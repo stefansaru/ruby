@@ -2,6 +2,7 @@ import 'dart:ui' as ui;
 
 import 'package:flutter/material.dart';
 
+import '../data/cats.dart';
 import '../data/christmas.dart';
 import '../data/settings.dart';
 import '../engine/glossary.dart';
@@ -670,6 +671,15 @@ Future<void> showTerm(
   );
 }
 
+/// The places a story of [mode] is told in, whose objects the glossary
+/// lists (APP-UX-004): the everyday places for Detective, the cats' twelve
+/// for Cats, the Christmas twelve for Christmas (GEN-061).
+List<SettingDef> placesOfMode(Mode mode) => switch (mode) {
+  Mode.detective => settings,
+  Mode.cat => catSettings,
+  Mode.christmas => christmasSettings,
+};
+
 /// Every term, one under the other.
 class GlossaryScreen extends StatelessWidget {
   const GlossaryScreen({
@@ -685,10 +695,11 @@ class GlossaryScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    // The objects of the places this story is told in, each once.
+    // The objects of the places this story is told in, each once: the
+    // cats' twelve places in Cats (docs audit 2026-12-03, item 8; until
+    // then Cats listed the everyday places' objects; APP-UX-004).
     final objects = <String, bool>{
-      for (final setting
-          in mode == Mode.christmas ? christmasSettings : settings)
+      for (final setting in placesOfMode(mode))
         for (final kind in setting.kinds) kind.name: kind.sit,
     };
     // In the order of the names as this language says them, by its own

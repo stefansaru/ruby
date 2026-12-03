@@ -7,6 +7,18 @@ import '../engine/tier.dart';
 
 export '../engine/tier.dart';
 
+/// How many squares the exact solver may try for one draw before the draw
+/// is given up (GEN-067). Measured on 2026-12-03 over the 80 000 draws of
+/// all eight packs (`tool/profile_gen.dart`, with the seeds moved on by
+/// hand as they then were): half the draws tried 150 squares or fewer, 99
+/// in a hundred under 25 000, the most 2.2 million (a Christmas Very hard
+/// draw, about ten seconds on the desktop). A budget of 300 000 was tried
+/// first: it gave up one Very hard draw in a hundred, most of which would
+/// have made a case, and the Very hard pack took more draws and more time.
+/// So the budget is no tool for speed, only a bound: four million, above
+/// every draw measured, about twenty seconds on the desktop at the most.
+const int drawSearchBudget = 4000000;
+
 class GenConfig {
   GenConfig({
     required this.id,
@@ -22,6 +34,7 @@ class GenConfig {
     this.lost,
     this.find,
     this.attempts = 1500,
+    this.searchBudget = drawSearchBudget,
   }) {
     if (id.isEmpty) throw ArgumentError.value(id, 'id', 'must not be empty');
     if (find != null && lost != null) {
@@ -59,6 +72,13 @@ class GenConfig {
         titleIndex,
         'titleIndex',
         'must not be negative',
+      );
+    }
+    if (searchBudget < 1) {
+      throw ArgumentError.value(
+        searchBudget,
+        'searchBudget',
+        'must be positive',
       );
     }
     if (attempts < 1) {
@@ -105,10 +125,46 @@ class GenConfig {
   /// How many scenes to try before giving up on this slot.
   final int attempts;
 
+  /// How many squares the exact solver may try for one draw, over every
+  /// search of it, before the draw is given up (GEN-067).
+  final int searchBudget;
+
+  /// This slot with another seed or budget; everything else the same.
+  GenConfig copyWith({int? seed, int? searchBudget, int? attempts}) =>
+      GenConfig(
+        id: id,
+        tier: tier,
+        setting: setting,
+        grids: grids,
+        seed: seed ?? this.seed,
+        titleIndex: titleIndex,
+        irregular: irregular,
+        liar: liar,
+        noTouch: noTouch,
+        traits: traits,
+        lost: lost,
+        find: find,
+        attempts: attempts ?? this.attempts,
+        searchBudget: searchBudget ?? this.searchBudget,
+      );
+
   /// One person per row and column: each grid holds as many people as its
   /// shorter side.
   int get people => grids.fold(
     0,
     (int sum, (int, int) g) => sum + (g.$1 < g.$2 ? g.$1 : g.$2),
   );
+}
+
+/// Told where a generation spends its work, phase by phase (2026-12-03,
+/// for `tool/profile_gen.dart`, which keeps the clocks: the generator has
+/// none, GEN-016). Opt-in: `generateCase` reports nothing unless it is
+/// handed one, and nothing it is told decides anything.
+abstract class GenProfile {
+  /// Runs [run] as part of [phase] and returns what it returns.
+  T time<T>(String phase, T Function() run);
+
+  /// The squares the exact solver tried while choosing the statements of
+  /// one draw ([GenConfig.searchBudget]).
+  void searched(int squares) {}
 }

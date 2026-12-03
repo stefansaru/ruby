@@ -41,7 +41,7 @@ or on the Path. A scene that makes no sense makes the clues about it feel arbitr
 | Must have (at least one of) | The objects of which one at least always stands in that area (GEN-048, 2026-12-01). A dash: the area asks for nothing. |
 | Objects that belong there | The only objects the generator may put in that area. |
 | Can be on it | Yes: a person can stand on its square ("on a chair"). No: it blocks its square; people stand beside it. |
-| Squares | The shape of the object, the same wherever it stands (GEN-046, 2026-12-01): 1; 2 in a line; 3 in a line; or 3 round a corner. A line lies across or down. A fence and a hedge have two shapes (below). |
+| Squares | The shape of the object, the same wherever it stands (GEN-046, 2026-12-01): 1; 2 in a line; 3 in a line; or 3 round a corner. A line lies across or down. A hedge has two shapes; a fence lies only across (GEN-046 as amended on 2026-12-03; below). |
 
 **A room named after a thing shows that thing** (GEN-048, 2026-12-01). The owner saw an
 area labelled "Pines" that held only a berry bush: "This doesn't make sense to a player.
@@ -125,7 +125,7 @@ name says enough (Hall, Path, Sand, Lake), and 39 lists changed. What changed, i
   Toy Bench and the Paint Room, the `rock pool` (two) on the Rocks, the `beach grass`
   (two) in the Dunes, the `lane rope` (three, floats) in the Pool and the `ball basket`
   (one square) in the Gym. All block but the haystack. The tool bench, the drying rack,
-  the coal heap and the stalagmites came standing only and are not kinds yet. Their names
+  the coal heap and the stalagmites came standing only; all four are kinds since their lying drawings (2026-12-02 and 2026-12-03, below). Their names
   in the other languages are agent drafts (TODO 183); in American English the rock pool
   is a "tide pool". The rooms' "must have" sets are as the owner approved them; only the
   Bank's is new (the service counter).
@@ -163,11 +163,11 @@ name says enough (Hall, Path, Sand, Lake), and 39 lists changed. What changed, i
   as they are: the second rock and big rock have a tuft of dry grass (in the Sea and the
   Cave too), the second duck is a white farm duck standing (on the water too).
 - **Rooms below the minimums, waiting for a drawing that fits** (2026-12-02, fewer that
-  evening and again on 2026-12-03): the Cave (stalagmites) and the Engine (a coal heap):
-  each came standing only and waits for its lying drawing; the Hay Loft has two long kinds
-  (the ladder and the haystack; the feed bin waits); the Ice Rink one, the snow bank, since
-  the ice rule (GEN-058; the toboggan and the ice sculpture wait). Each needs a drawing or
-  the owner's word to relax its minimum. The Garage got the tool bench and the Frozen Pond
+  evening and again on 2026-12-03): the Cave (stalagmites) and the Engine (a coal heap)
+  waited for their lying drawings; the Hay Loft (the feed bin) and the Ice Rink (the
+  toboggan and the ice sculpture, GEN-058) for theirs. All came on 2026-12-03 and none of
+  these rooms waits now; only the rooms of both trains are below the minimums (the Train
+  section, TODO 221). The Garage got the tool bench and the Frozen Pond
   the snow bank on 2026-12-03, both drawn lying on the night of 2026-12-02 (`docs/Art.md`
   12.25), and meet the minimums; the drying rack joined the Workshop's Paint Room, the room
   it was drawn for.
@@ -198,9 +198,10 @@ until then any two. *Why:* every area now lists three or more long objects, and 
 two kinds half of all objects came out long (GEN-046 has the numbers).
 
 **The code of an object** is one character, unique in its place: a lower-case letter, or
-a digit in the five places that list more than twenty-six kinds (Home, Hotel, Cabin,
-Workshop, Village; 2026-12-01). The most a place lists is thirty-four (Home, Cabin,
-Village) of the thirty-six codes there are. It is what a square of the case text holds
+a digit in the places that list more than twenty-six kinds (2026-12-01; counted
+2026-12-03: Home 35, Hotel 29, Cabin 35, Workshop 31, Stable 27, Village 36, and among the
+places of 2026-12-02 Grandma's House, the cats' Home and the Apartment Building 36 each).
+The most a place lists is thirty-six, all the codes there are. It is what a square of the case text holds
 (`docs/Levels.md`).
 
 **Long and cornered objects** (GEN-046, 2026-12-01). The owner asked for objects that span
@@ -216,7 +217,7 @@ places below lists at least three:
 | bed, car, boat, tractor, lifeboat, canoe, sofa, sleigh, rickshaw; picnic blanket, wagon, raft, air mattress, diving board, slide, seesaw | yes | 2 in a line |
 | long table, counter, bookcase, hedge (or 3 round a corner); wardrobe, clothes rack, piano, pool table, bathtub, display case, blackboard, trough, surfboard, big rock | no | 2 in a line |
 | long sofa, long bench; long rug, footbridge, fallen tree, bus | yes | 3 in a line |
-| fence (or 3 round a corner); log pile, ladder, volleyball net | no | 3 in a line |
+| fence (across only, since 2026-12-03); log pile, ladder, volleyball net | no | 3 in a line |
 | corner sofa; corner bench | yes | 3 round a corner |
 | corner counter; corner desk, flower bed, reeds | no | 3 round a corner |
 
@@ -233,8 +234,9 @@ four, three from an area of eight). The rules still read each square on its own
 **One name, one meaning, one or more shapes** (GEN-046 as amended on 2026-12-01). The
 owner: "the generated vertical fences look like railroad tracks. In case of fences or
 bushes we should have an L-shape too i guess"; the ruling: "Same name, several shapes".
-A **fence** is three squares in a line or three round a corner; a **hedge** is two
-squares in a line or three round a corner (`KindSpec.also`). The generator chooses per
+A **fence** was three squares in a line or three round a corner until 2026-12-03; since
+then it is three in a line lying across only (`acrossOnly` in `lib/data/settings.dart`;
+below). A **hedge** is two squares in a line or three round a corner (`KindSpec.also`). The generator chooses per
 object among the shapes that fit. A statement says "beside a fence" whichever it is, and
 a name is still to be on or blocks, and has the same shapes, in every place. The corner
 forms are drawn (`wide/fence_ne1.png` ..., `docs/Art.md` section 12.9); the straight
@@ -353,7 +355,7 @@ Title words: Teacup, Key, Slipper, Doorbell, Curtain, Saucepan, Cushion, Doormat
 | sofa | d | yes | 2 in a line |
 | long sofa | g | yes | 3 in a line |
 | long bench | i | yes | 3 in a line |
-| fence | j | no | 3 in a line, or 3 round a corner |
+| fence | j | no | 3 in a line, across only |
 | wardrobe | w | no | 2 in a line |
 | long rug | u | yes | 3 in a line |
 | picnic blanket | m | yes | 2 in a line |
@@ -397,7 +399,7 @@ Title words: Sandcastle, Seashell, Sunhat, Lighthouse, Tide, Deckchair, Lifebelt
 | chair | c | yes | 1 |
 | table | t | no | 1 |
 | counter | n | no | 2 in a line |
-| fence | f | no | 3 in a line, or 3 round a corner |
+| fence | f | no | 3 in a line, across only |
 | long bench | l | yes | 3 in a line |
 | canoe | a | yes | 2 in a line |
 | long table | o | no | 2 in a line |
@@ -426,7 +428,7 @@ Title words: Acorn, Mushroom, Owl, Trail, Fern, Pinecone, Moss, Birdhouse, Hollo
 | Lake | no | - | rock, boat, canoe, raft, footbridge, reeds, duck |
 | Cabin | yes | - | chair, table, rug, bed, long table, wardrobe, corner bench |
 | Path | no | - | bush, rock, log, fence, log pile, fallen tree |
-| Cave | yes | rock, big rock | rock, log, log pile, big rock, campfire |
+| Cave | yes | rock, big rock | rock, log, log pile, big rock, campfire, stalagmites |
 
 | Object | Code | Can be on it | Squares |
 |---|---|---|---|
@@ -437,7 +439,7 @@ Title words: Acorn, Mushroom, Owl, Trail, Fern, Pinecone, Moss, Birdhouse, Hollo
 | chair | c | yes | 1 |
 | table | t | no | 1 |
 | rug | r | yes | 1 |
-| fence | f | no | 3 in a line, or 3 round a corner |
+| fence | f | no | 3 in a line, across only |
 | bed | d | yes | 2 in a line |
 | canoe | a | yes | 2 in a line |
 | long table | o | no | 2 in a line |
@@ -453,6 +455,7 @@ Title words: Acorn, Mushroom, Owl, Trail, Fern, Pinecone, Moss, Birdhouse, Hollo
 | duck | q | no | 1 |
 | big rock | v | no | 2 in a line |
 | campfire | x | no | 1 |
+| stalagmites | y | no | 2 in a line |
 
 ### City — grids: Old Town, New Town
 
@@ -482,7 +485,7 @@ Title words: Taxi, Newspaper, Tram, Alley, Rooftop, Briefcase, Pigeon, Signpost,
 | long bench | l | yes | 3 in a line |
 | long table | o | no | 2 in a line |
 | bookcase | b | no | 2 in a line |
-| fence | f | no | 3 in a line, or 3 round a corner |
+| fence | f | no | 3 in a line, across only |
 | corner counter | r | no | 3 round a corner |
 | picnic blanket | p | yes | 2 in a line |
 | clothes rack | d | no | 2 in a line |
@@ -500,11 +503,11 @@ Title words: Scarecrow, Pitchfork, Rooster, Haystack, Milk Pail, Horseshoe, Whee
 | Area | Indoor | Must have (at least one of) | Objects that belong there |
 |---|---|---|---|
 | Barn | yes | hay bale, cow, pig, trough | hay bale, tractor, cow, pig, ladder, trough, wagon |
-| Field | no | - | hay bale, tractor, cow, fence, trough, wagon |
-| Yard | no | - | hay bale, tractor, pig, fence, log pile, trough, wagon |
+| Field | no | - | hay bale, tractor, cow, fence, trough, wagon, hedge |
+| Yard | no | - | hay bale, tractor, pig, fence, log pile, trough, wagon, hedge |
 | House | yes | - | chair, table, bed, long table, sofa, wardrobe, corner bench |
 | Pond | no | - | rock, boat, raft, footbridge, reeds, duck |
-| Orchard | no | apple tree | hay bale, fence, picnic blanket, ladder, wagon, apple tree, crate |
+| Orchard | no | apple tree | hay bale, fence, picnic blanket, ladder, wagon, apple tree, crate, hedge |
 
 | Object | Code | Can be on it | Squares |
 |---|---|---|---|
@@ -516,7 +519,7 @@ Title words: Scarecrow, Pitchfork, Rooster, Haystack, Milk Pail, Horseshoe, Whee
 | table | t | no | 1 |
 | bed | b | yes | 2 in a line |
 | rock | k | no | 1 |
-| fence | f | no | 3 in a line, or 3 round a corner |
+| fence | f | no | 3 in a line, across only |
 | long table | l | no | 2 in a line |
 | boat | d | yes | 2 in a line |
 | sofa | s | yes | 2 in a line |
@@ -533,6 +536,7 @@ Title words: Scarecrow, Pitchfork, Rooster, Haystack, Milk Pail, Horseshoe, Whee
 | duck | e | no | 1 |
 | apple tree | x | no | 1 |
 | crate | y | no | 1 |
+| hedge | z | no | 2 in a line, or 3 round a corner |
 
 ### School — grids: Ground Floor, First Floor
 
@@ -562,7 +566,7 @@ Title words: Blackboard, Satchel, Ruler, Homework, Bell, Notebook, Chalk, Report
 | long bench | b | yes | 3 in a line |
 | counter | u | no | 2 in a line |
 | long sofa | g | yes | 3 in a line |
-| fence | f | no | 3 in a line, or 3 round a corner |
+| fence | f | no | 3 in a line, across only |
 | long rug | r | yes | 3 in a line |
 | clothes rack | a | no | 2 in a line |
 | blackboard | k | no | 2 in a line |
@@ -623,6 +627,25 @@ long kinds: both trains' Engine (log pile, coal heap), First Class (clothes rack
 seats), Second Class (corner bench, paired seats), Sleeper (bunk berth, wardrobe) and
 Luggage Car (ladder, clothes rack).
 
+**Kinds that wait for their drawings** (owner, 2026-12-03 evening, by multiple choice: "add
+train objects so train rooms reach three long kinds (two squares or more) per room; prompts
+now, the rule waits for the drawings"). Prompts written (`docs/Art.md` 12.31); not in
+`lib/data/` until the drawings are accepted (GEN-064), then the packs are made again. The
+same in both trains:
+
+| Object | Room | Can be on it | Squares | Back |
+|---|---|---|---|---|
+| trunk stack (a row of stacked trunks) | Luggage Car | no | 2 in a line | the carriage wall |
+| mail sacks (a heap of mail sacks) | Luggage Car | yes | 2 in a line | none |
+| bar counter (a long bar with stools) | Dining Car | no | 2 in a line | the wall behind the bar |
+| serving trolley | Dining Car | no (the art side's choice; the owner gave one square only) | 1 | none |
+
+With them the Luggage Car reaches four long kinds (ladder, clothes rack, trunk stack, mail
+sacks). The Dining Car already lists four long or cornered kinds (counter, long table,
+corner counter, corner bench); the bar is a fifth there. Codes are
+given when the kinds join `lib/data/`. The Engine, First Class, Second Class and Sleeper
+stay below three long kinds; the owner's ruling named only these two rooms.
+
 ### Ship — grids: Upper Deck, Lower Deck
 
 Title words: Anchor, Porthole, Compass, Logbook, Lifebuoy, Rope, Gangway, Chart, Hammock, Spyglass, Sail, Cargo.
@@ -667,7 +690,7 @@ Title words: Marshmallow, Sleeping Bag, Torch, Rucksack, Tent Peg, Kettle, Flask
 | Tents | no | tent | tent, chair, picnic blanket, log pile, fallen tree |
 | Lake | no | - | canoe, rock, boat, raft, footbridge, reeds, duck, swim ring |
 | Woods | no | tree, pine tree | log, tree, rock, fence, log pile, fallen tree, pine tree |
-| Field | no | - | table, chair, long table, fence, picnic blanket, volleyball net |
+| Field | no | - | table, chair, long table, fence, picnic blanket, volleyball net, hedge |
 | Kitchen | yes | corner counter, kitchen worktop | table, chair, long table, corner counter, corner bench, kitchen worktop |
 
 | Object | Code | Can be on it | Squares |
@@ -683,7 +706,7 @@ Title words: Marshmallow, Sleeping Bag, Torch, Rucksack, Tent Peg, Kettle, Flask
 | long table | o | no | 2 in a line |
 | long bench | u | yes | 3 in a line |
 | boat | a | yes | 2 in a line |
-| fence | d | no | 3 in a line, or 3 round a corner |
+| fence | d | no | 3 in a line, across only |
 | corner counter | g | no | 3 round a corner |
 | picnic blanket | p | yes | 2 in a line |
 | log pile | i | no | 3 in a line |
@@ -691,6 +714,7 @@ Title words: Marshmallow, Sleeping Bag, Torch, Rucksack, Tent Peg, Kettle, Flask
 | footbridge | j | yes | 3 in a line |
 | fallen tree | m | yes | 3 in a line |
 | volleyball net | v | no | 3 in a line |
+| hedge | z | no | 2 in a line, or 3 round a corner |
 | corner bench | q | yes | 3 round a corner |
 | reeds | s | no | 3 round a corner |
 | duck | w | no | 1 |
@@ -751,7 +775,7 @@ Title words: Picnic, Kite, Duck, Bandstand, Ice Cream, Squirrel, Frisbee, Wateri
 | Area | Indoor | Must have (at least one of) | Objects that belong there |
 |---|---|---|---|
 | Lawn | no | - | bench, tree, bush, hedge, long bench, fence, picnic blanket, flower bed |
-| Playground | no | swing, slide, seesaw | bench, swing, long bench, fence, slide, seesaw |
+| Playground | no | swing, slide, seesaw | bench, swing, long bench, fence, slide, seesaw, hedge |
 | Pond | no | - | boat, raft, footbridge, reeds, duck, rock |
 | Path | no | - | bench, bush, hedge, long bench, fence, flower bed |
 | Rose Garden | no | rose bush | bench, fountain, hedge, long bench, corner bench, flower bed, rose bush |
@@ -771,7 +795,7 @@ Title words: Picnic, Kite, Duck, Bandstand, Ice Cream, Squirrel, Frisbee, Wateri
 | long bench | l | yes | 3 in a line |
 | counter | k | no | 2 in a line |
 | long table | o | no | 2 in a line |
-| fence | a | no | 3 in a line, or 3 round a corner |
+| fence | a | no | 3 in a line, across only |
 | corner counter | r | no | 3 round a corner |
 | picnic blanket | p | yes | 2 in a line |
 | raft | d | yes | 2 in a line |
@@ -812,7 +836,7 @@ Title words: Painting, Fossil, Mummy, Catalogue, Exhibit, Audio Guide, Portrait,
 | hedge | h | no | 2 in a line, or 3 round a corner |
 | bookcase | b | no | 2 in a line |
 | long table | g | no | 2 in a line |
-| fence | f | no | 3 in a line, or 3 round a corner |
+| fence | f | no | 3 in a line, across only |
 | corner counter | r | no | 3 round a corner |
 | long rug | a | yes | 3 in a line |
 | display case | d | no | 2 in a line |
@@ -853,8 +877,9 @@ Title words: Painting, Fossil, Mummy, Catalogue, Exhibit, Audio Guide, Portrait,
 
 ## The Christmas places (added 2026-11-26)
 
-Christmas mode (`docs/features/Modes.md`) has four places of its own in
-`lib/data/christmas.dart`, in a list apart from `settings`. Reason: the tier packs take
+Christmas mode (`docs/features/Modes.md`) has twelve places of its own in
+`lib/data/christmas.dart` (`christmasSettings`; four on 2026-11-26, the first four, tabled
+below; eight more since 2026-12-02, GEN-061), in a list apart from `settings`. Reason: the tier packs take
 their settings from that list by turn, so one more entry there would change every shipped
 case. The same rules hold as above: plain names, an object only in an area that lists it,
 and an object means the same (sit or block, and its shape) wherever it stands, the
@@ -867,7 +892,7 @@ everyday places included (`test/data/christmas_test.dart`).
 | Stable | Stalls, Paddock | Stalls, Hay Loft, Tack Room, Sleigh Shed, Paddock, Frozen Pond, Pine Wood |
 | Village | Upper Village, Lower Village | Market, Square, Bakery, Post Office, Ice Rink, Snowy Lane, Inn |
 
-Objects a person can be on: armchair, stool, sledge, sleigh (two squares), and from the
+Objects a person can be on: armchair, stool, sledge, sleigh and toboggan (two squares; the toboggan since 2026-12-03), and from the
 everyday places bed, rug, chair, hay bale, log, bench. Objects that block: fireplace, fir
 tree (shown as "Christmas tree"), stove, sack, snow pile, lantern, workbench, ice hole,
 stall, and table, shelf, pine tree, crate, barrel, desk, postbox, paint pot. Since the evening of 2026-12-01 every area also lists three or more of the long and
@@ -906,7 +931,7 @@ The tables below are written from `lib/data/christmas.dart` (the evening of 2026
 | corner sofa | u | yes | 3 round a corner |
 | long table | d | no | 2 in a line |
 | bookcase | h | no | 2 in a line |
-| fence | p | no | 3 in a line, or 3 round a corner |
+| fence | p | no | 3 in a line, across only |
 | sofa | i | yes | 2 in a line |
 | hedge | m | no | 2 in a line, or 3 round a corner |
 | long sofa | q | yes | 3 in a line |
@@ -977,8 +1002,8 @@ The tables below are written from `lib/data/christmas.dart` (the evening of 2026
 
 | Area | Indoor | Must have (at least one of) | Objects that belong there |
 |---|---|---|---|
-| Stalls | yes | hay bale, trough | hay bale, crate, fence, ladder, trough |
-| Hay Loft | yes | hay bale | hay bale, crate, ladder, haystack |
+| Stalls | yes | hay bale, trough | hay bale, crate, fence, ladder, trough, feed bin |
+| Hay Loft | yes | hay bale | hay bale, crate, ladder, haystack, feed bin |
 | Tack Room | yes | - | crate, stool, long bench, wardrobe, clothes rack, corner bench |
 | Sleigh Shed | yes | sleigh | crate, sack, stool, sleigh, log pile, ladder, wagon |
 | Paddock | no | fence, trough | hay bale, lantern, snow pile, fence, hedge, log pile, trough, wagon, pine tree |
@@ -996,9 +1021,10 @@ The tables below are written from `lib/data/christmas.dart` (the evening of 2026
 | snow pile | n | no | 1 |
 | ice hole | i | no | 1 |
 | log | o | yes | 1 |
-| fence | f | no | 3 in a line, or 3 round a corner |
+| fence | f | no | 3 in a line, across only |
 | long bench | b | yes | 3 in a line |
 | hedge | d | no | 2 in a line, or 3 round a corner |
+| feed bin | z | no | 2 in a line |
 | wardrobe | w | no | 2 in a line |
 | log pile | p | no | 3 in a line |
 | ladder | a | no | 3 in a line |
@@ -1022,9 +1048,9 @@ The tables below are written from `lib/data/christmas.dart` (the evening of 2026
 | Square | no | - | bench, lantern, fir tree, sledge, sleigh, hedge, long bench, corner bench |
 | Bakery | yes | stove, counter, corner counter, display case | table, chair, shelf, stove, counter, long table, corner counter, display case, corner bench |
 | Post Office | yes | postbox | chair, desk, sack, long bench, corner bench, postbox, service counter |
-| Ice Rink | no | - | sledge, snow pile, snow bank |
+| Ice Rink | no | - | sledge, snow pile, snow bank, ice sculpture, toboggan |
 | Snowy Lane | no | - | lantern, sledge, snow pile, sleigh, fence, hedge, log pile, wagon, pine tree |
-| Inn | yes | - | table, armchair, fireplace, rug, counter, long table, corner sofa, long sofa, piano, pool table |
+| Inn | yes | - | table, armchair, fireplace, rug, counter, long table, corner sofa, long sofa, piano |
 
 | Object | Code | Can be on it | Squares |
 |---|---|---|---|
@@ -1046,7 +1072,7 @@ The tables below are written from `lib/data/christmas.dart` (the evening of 2026
 | fireplace | f | no | 1 |
 | rug | r | yes | 1 |
 | counter | u | no | 2 in a line |
-| fence | p | no | 3 in a line, or 3 round a corner |
+| fence | p | no | 3 in a line, across only |
 | long table | h | no | 2 in a line |
 | corner sofa | b | yes | 3 round a corner |
 | hedge | i | no | 2 in a line, or 3 round a corner |
@@ -1055,7 +1081,8 @@ The tables below are written from `lib/data/christmas.dart` (the evening of 2026
 | corner counter | z | no | 3 round a corner |
 | log pile | 0 | no | 3 in a line |
 | piano | 1 | no | 2 in a line |
-| pool table | 2 | no | 2 in a line |
+| toboggan | 2 | yes | 2 in a line |
+| ice sculpture | 9 | no | 2 in a line |
 | display case | 3 | no | 2 in a line |
 | wagon | 4 | yes | 2 in a line |
 | corner bench | 6 | yes | 3 round a corner |
@@ -1100,7 +1127,8 @@ by `check_minimums.py`), approved as recommended (X1 to X6, C1 to C6, A1). GEN-0
   until their drawings exist"). A place lists its awaited kinds in `awaited` and each room
   their codes in `awaits`; the generator never reads them. Awaited since 2026-12-03: the
   toboggan, ice sculpture, feed bin, coal heap, cat tree and window seat (drawn standing
-  only) and the washing line (not drawn). A room that is nothing without them waits in
+  only) and the washing line (not drawn); all un-held the same day (below), and no data
+  file holds an `awaited` entry now. A room that is nothing without them waits in
   `awaitedAreas`: the Cat Cafe's Play Room (its cat tree) and the Rooftops' Roofs (the roof
   tiles, `catAwaitedFloorOfArea`, and the washing line; its chimney and skylight are
   drawn). When a drawing is cut, its kind moves to `kinds`, its codes from `awaits` to the
@@ -1116,8 +1144,8 @@ by `check_minimums.py`), approved as recommended (X1 to X6, C1 to C6, A1). GEN-0
   Ice Rink, the Skating Rink), the coal heap (both Engines), the stalagmites (the Cave),
   the cat tree and window seat (the cats' rooms that awaited them) and the washing line
   (the Back Yard, the Roofs); the Play Room and the Roofs (with the roof-tile floor) joined
-  their places. No room waits now; only the toboggan and the feed bin (drawn standing
-  only) wait as kinds.
+  their places. No room waited then; only the toboggan and the feed bin (drawn standing
+  only) waited as kinds, until that afternoon (next item).
 - **Below the minimums until a drawing comes** (three long or cornered kinds and two of
   one square): since the afternoon of 2026-12-03 only the rooms of both trains (their
   sofas, beds, rugs and long benches went; the Train section above). The Ice Rink, the
@@ -1144,8 +1172,9 @@ by `check_minimums.py`), approved as recommended (X1 to X6, C1 to C6, A1). GEN-0
 
 ## The places that wait for their drawings (2026-11-27)
 
-The owner approved thirty-two places (2026-11-27). Sixteen are drawn and in the packs
-(twelve everyday, four Christmas). The other sixteen are written in
+The owner approved thirty-two places (2026-11-27). On that day sixteen were drawn and in
+the packs (twelve everyday, four Christmas); since 2026-12-02 seven of the waiting ones are
+in the Cats and Christmas packs too (GEN-061; the mode lists above). The other nine are written in
 `lib/data/more_settings.dart` (`moreSettings`), with their areas, objects and title words,
 and **are in no pack and on no screen yet**.
 
@@ -1162,7 +1191,8 @@ cases are named after what is lost.
 | | Places |
 |---|---|
 | Everyday, drawn | Home, Beach, Forest, City, Farm, School, Train, Ship, Camp, Hotel, Park, Museum |
-| Christmas, drawn | Cabin, Workshop, Stable, Village |
+| Christmas, drawn | Cabin, Workshop, Stable, Village, Winter Town, Winter City, Ski Slope, Frozen Lake, Grandma's House, Snow Train, Winter Park, School (`christmasSettings`) |
+| Cats, drawn | `catSettings`: see "The places of each mode" above |
 | Everyday, waiting | IT Office, Police Station, E-sports Arena, Music Festival, Desert Oasis, Jungle, Cairo Bazaar, Indian Street, London |
 
 Since 2026-12-02 (GEN-061) the Apartment Building, Paris Crossroads and the Flower Market

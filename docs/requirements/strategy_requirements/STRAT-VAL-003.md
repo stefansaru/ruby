@@ -27,7 +27,7 @@ The game reuses the genre's mechanics and nothing else. No puzzle, character nam
 - [ ] A search of `lib/`, `assets/`, `tool/` and the store copy for the word 'Murdoku' finds nothing
 
 ## Evidence / Current State
-`input/` and `output/` are ignored in `.gitignore`. The search in the last criterion is not automated yet.
+`input/` and `output/` are ignored in `.gitignore`. Every shipped case is made by the generator from its slot's own seed in `lib/gen/gen_campaign.dart`; since 2026-12-03 no seed is moved on by hand (GEN-067: a count of squares per draw replaced the Very hard seed tables, so the packs rebuild without a search by hand; docs/History.md). The search in the last criterion is not automated yet.
 
 ## Related Requirements
 - [PROC-CNT-001](../process_requirements/PROC-CNT-001.md) — Cases Are Generated, Seeded and Never Hand-Edited

@@ -10,7 +10,7 @@
 A privacy policy that describes the app truthfully is published and linked from the app and the listing. The declared audience and the handling of younger players (including what a purchase by a child means under store policy) are decided and recorded before the purchase is built. The app carries no ads (owner ruling 2026-11-25), so there are no ad settings to decide.
 
 ## Why
-A murder theme and an in-app purchase both touch store policy; the family persona means the question cannot be skipped.
+A detective theme (a theft since 2026-12-02, GEN-059; a murder before) and an in-app purchase both touch store policy; the family persona means the question cannot be skipped.
 
 ## Acceptance Criteria
 - [ ] The policy exists at a public address and matches the build

@@ -9631,48 +9631,49 @@ case christmas-normal-075
 title The Twinkling Star in the Cafe
 setting winterpark
 lost star
-area A Frozen Pond
-area B Snowy Lawn
-area C Snowy Path
-area D Sledge Hill
-area E Cafe
+area A Cafe
+area B Sledge Hill
+area C Snowy Lawn
+area D Snowy Path
+area E Frozen Pond
 area F Playground
-kind q block reeds
-kind a block fence
-kind b block pine tree
-kind h block hedge
+kind t block table
 kind f sit sledge
-kind k block counter
-kind g sit seesaw
+kind h block hedge
 kind n sit bench
+kind b block pine tree
+kind p block lantern
+kind q block reeds
+kind w sit swing
 grid Winter_Park 7 7
-Ch3 Ch3 C.. C.. A.. A.. A..
-D.. D.. A.. A.. Aq1 Aq1 A..
-D.. Df. B.. B.. A.. Aq1 A..
-B.. Bb. B.. B.. A.. E.. E..
-B.. Ba2 Ba2 Ba2 B.. E.. Ek4
-Fn. F.. B.. Fg5 Fg5 E.. Ek4
-F.. F.. F.. F.. F.. F.. F..
+E.. E.. E.. E.. Fw. At. A..
+E.. E.. E.. Db. F.. B.. B..
+E.. Eq2 Eq2 Db. B.. Bh1 B..
+E.. Eq2 D.. D.. B.. Bh1 Bh1
+Cn. C.. D.. D.. D.. B.. Bf.
+C.. C.. D.. D.. D.. B.. B..
+C.. Cn. Dp. D.. D.. D.. B..
+person P Pebble f
+person F Frosty m
+person S Santa m
 person D Dasher m
-person M Mrs_Claus f
 person N Noel m
 person V Vixen f
-person S Santa m
-person T Tinsel m
 silent ? Star m
-clue D is in B
-clue M dir T 1 1
-clue M is beside g
-clue N is col 3
-clue V only beside q
-clue S is line row a
-clue T is line row b
-extra D is row 3
-extra N is border
-extra V is col 7
-extra S is line col q
-extra T is beside b
-solution D=1:3:4 M=1:7:5 N=1:1:3 V=1:2:7 S=1:5:6 T=1:4:1 ?=1:6:2
+clue P is line row h
+clue F is line row f
+clue S is row 1
+clue S is line col n
+clue D is in F
+clue N with F
+clue V only on n
+clue V offset P * -2
+extra P is row 4
+extra P is in D
+extra F is not border
+extra N is line row q
+extra N is beside h
+solution P=1:4:4 F=1:5:6 S=1:1:1 D=1:2:5 N=1:3:7 V=1:7:2 ?=1:6:3
 ''',
   '''
 case christmas-normal-076
@@ -9877,51 +9878,52 @@ case christmas-normal-080
 title The Cosy Stocking in the Post Office
 setting village
 lost stocking
-area A Post Office
-area B Inn
-area C Market
+area A Bakery
+area B Square
+area C Snowy Lane
 area D Ice Rink
-area E Square
-area F Snowy Lane
+area E Post Office
+area F Market
+kind u block counter
+kind 6 sit corner bench
+kind x block fir tree
+kind 4 sit wagon
+kind 9 block ice sculpture
+kind j sit sledge
+kind n block snow pile
 kind e block postbox
-kind 5 block service counter
-kind a sit armchair
 kind y block stall
 kind h block long table
-kind m sit bench
-kind 9 block ice sculpture
-kind l block lantern
 grid Village 7 7
-F.. F.. F.. A.. A51 A.. E..
-F.. F.. Fl. A.. A51 E.. E..
-D93 D.. A.. Ae. A.. El. E..
-D93 D.. C.. C.. E.. El. B..
-D.. D.. C.. C.. C.. C.. B..
-D.. C.. Cm. Ch2 C.. B.. Ba.
-D.. C.. C.. Ch2 Cy. Cy. B..
-person D Dasher m
-person C Comet m
-person M Mrs_Claus f
+A.. A.. A.. A.. A.. A.. A..
+A.. A62 A62 A.. A.. Au1 Au1
+Dj. D.. A62 A.. C43 C43 B..
+D94 D94 D.. A.. C.. C.. Bx.
+D.. D.. Dn. Dn. F.. F.. F..
+D.. D.. D.. D.. F.. Fy. F..
+D.. D.. Ee. E.. Fh5 Fh5 F..
 person T Tinsel m
-person B Blitzen m
+person M Mrs_Claus f
+person S Santa m
+person C Comet m
 person P Pebble f
+person N Noel m
 silent ? Stocking m
-clue D offset B -2 *
-clue D is beside h
-clue C only beside 5
-clue M is on a
-clue T is in E
-clue B alone
-clue P is border
-extra D is not border
-extra C is beside e
-extra T is line row l
-extra T only beside l
-extra B is row 7
-extra B is areacorner
-extra P is row 1
-extra P is in F
-solution D=1:5:4 C=1:3:5 M=1:6:7 T=1:2:6 B=1:7:1 P=1:1:2 ?=1:4:3
+clue T is not beside u
+clue M is line col j
+clue M is in D
+clue S dir T 0 -1
+clue S is beside e
+clue C with M
+clue P only beside 4
+clue N is row 5
+extra T is col 5
+extra T is line col 4
+extra C is line row 4
+extra C is line col 9
+extra N is in F
+extra N is areacorner
+solution T=1:1:5 M=1:6:1 S=1:7:4 C=1:3:2 P=1:4:6 N=1:5:7 ?=1:2:3
 ''',
   '''
 case christmas-normal-081
@@ -10239,50 +10241,53 @@ case christmas-normal-087
 title The Homemade Candy Cane in the Cafe
 setting winterpark
 lost candy_cane
-area A Sledge Hill
-area B Playground
+area A Frozen Pond
+area B Snowy Path
 area C Cafe
-area D Frozen Pond
-area E Snowy Path
-area F Snowy Lawn
-kind f sit sledge
-kind w sit swing
-kind t block table
-kind o block long table
+area D Snowy Lawn
+area E Playground
+area F Sledge Hill
 kind e block ice hole
-kind a block fence
-kind n sit bench
+kind m block snow bank
+kind q block reeds
+kind p block lantern
+kind k block counter
+kind d block snow pile
+kind g sit seesaw
+kind f sit sledge
 kind h block hedge
 grid Winter_Park 7 7
-C.. Co1 C.. C.. F.. F.. Fn.
-Ct. Co1 B.. F.. F.. F.. F..
-C.. C.. Bw. F.. F.. F.. Fn.
-C.. C.. B.. F.. F.. D.. D..
-E.. Fh4 Fh4 F.. F.. Fh3 D..
-E.. E.. E.. F.. A.. Fh3 De.
-Ea2 Ea2 Ea2 E.. Af. A.. A..
+Ck3 C.. C.. Eg4 Eg4 A.. A..
+Ck3 E.. E.. E.. A.. A.. A..
+C.. Dd. D.. E.. A.. Aq2 Aq2
+C.. D.. D.. Dd. A.. Aq2 A..
+F.. F.. F.. B.. Bp. A.. A..
+F.. Ff. F.. B.. B.. A.. Am1
+Fh5 Fh5 F.. Ae. A.. A.. Am1
+person P Pebble f
 person D Dasher m
-person C Comet m
-person V Vixen f
-person F Frosty m
+person G Ginger m
+person S Santa m
 person N Noel m
 person T Tinsel m
 silent ? Candy_cane m
-clue D dir N -1 -1
-clue C offset T -2 *
-clue C is col 4
-clue V is in E
-clue F is in D
-clue N is beside o
-clue T is line col n
-extra D is corner
-extra D is line row o
-extra C is line row h
-extra V is line col a
-extra V is beside a
-extra F is areacorner
-extra N is line col h
-solution D=1:1:1 C=1:5:4 V=1:6:3 F=1:4:6 N=1:3:2 T=1:7:7 ?=1:2:5
+clue P is line row m
+clue P alone
+clue D is not beside f
+clue G is line row e
+clue S dir N 0 -1
+clue S dir P 0 1
+clue N is col 3
+clue N with D
+clue T is line col d
+extra P is in F
+extra D is in E
+extra D is on g
+extra G is in A
+extra S is in D
+extra N is not border
+extra T is line row d
+solution P=1:6:1 D=1:1:5 G=1:7:6 S=1:4:2 N=1:2:3 T=1:3:4 ?=1:5:7
 ''',
   '''
 case christmas-normal-088
@@ -10640,50 +10645,52 @@ case christmas-normal-095
 title The Spare Mitten in the Chalet
 setting ski
 lost mitten
-area A Ski Lift
-area B Rental Hut
+area A Pine Forest
+area B Ski Lift
 area C Slope
-area D Pine Forest
-area E Sun Terrace
+area D Sun Terrace
+area E Summit
 area F Chalet
+kind j block pine tree
 kind m block ski lift
 kind p block ski rack
-kind j block pine tree
-kind q sit long bench
-kind a sit armchair
+kind l block lantern
+kind s sit sledge
+kind i sit chair
+kind 0 block rock
+kind t sit corner sofa
+kind r sit rug
 grid Ski_Slope 7 7
-C.. C.. C.. C.. Cj. B.. B..
-C.. Cj. C.. C.. B.. B.. B..
-F.. F.. Fa. A.. B.. B.. Bp1
-F.. F.. F.. A.. B.. B.. Bp1
-E.. Eq2 A.. A.. A.. A.. A..
-E.. Eq2 E.. A.. D.. Dj. D..
-E.. Eq2 E.. Am. D.. Dj. D..
-open Ski_Slope 5 6 N door
-open Ski_Slope 4 4 W door
-person V Vixen f
-person M Mrs_Claus f
-person P Pebble f
-person T Tinsel m
+F.. F.. F.. Fr. D.. Cs. C..
+F.. F.. F.. E.. D.. C.. C..
+F.. F.. Ft2 E0. Di. Cs. B..
+F.. Ft2 Ft2 E.. C.. C.. B..
+F.. F.. B.. B.. B.. B.. B..
+A.. F.. B.. B.. B.. B.. Bm.
+Aj. Fr. Bl. B.. B.. Bp1 Bp1
 person C Comet m
 person J Juniper f
+person M Mrs_Claus f
+person B Blitzen m
+person D Dasher m
+person T Tinsel m
 silent ? Mitten m
-clue V is line row q
-clue M offset V -1 *
-clue M is line col p
-clue P is not in C
-clue T is on a
-clue T with P
-clue C is front door
-clue J is col 2
-extra V is areacorner
-extra V is line col j
-extra M is in D
-extra P is line row p
-extra P is border
-extra C is col 6
-extra J is line row j
-solution V=1:7:5 M=1:6:7 P=1:4:1 T=1:3:3 C=1:5:6 J=1:1:2 ?=1:2:4
+clue C is col 6
+clue J dir D -1 0
+clue J is col 1
+clue M is beside s
+clue B only beside t
+clue D is on i
+clue T with B
+extra C is not border
+extra C is line col s
+extra J is in F
+extra M is areacorner
+extra B is line col t
+extra B is line col r
+extra T is line col l
+extra T only on t
+solution C=1:6:6 J=1:2:1 M=1:1:7 B=1:5:2 D=1:3:5 T=1:4:3 ?=1:7:4
 ''',
   '''
 case christmas-normal-096
@@ -10891,53 +10898,48 @@ case christmas-normal-100
 title The Wandering Toy Train in the Snowy Yard
 setting school_xmas
 lost toy_train
-area A Gym
+area A Snowy Yard
 area B Classroom
-area C Canteen
-area D Library
-area E Hall
-area F Snowy Yard
-kind v block volleyball net
-kind s block ball basket
-kind k block blackboard
-kind t block table
+area C Library
+area D Hall
+area E Gym
+area F Canteen
+kind b sit long bench
+kind n sit bench
+kind d block desk
 kind o block bookcase
-kind q block bookshelf
-kind i block bin
+kind w block piano
+kind m sit mat
+kind l block long table
+kind t block table
 grid School 7 7
-Do3 A.. A.. Av1 A.. A.. A..
-Do3 A.. A.. Av1 A.. A.. A..
-D.. D.. As. Av1 A.. A.. A..
-D.. B.. E.. E.. E.. A.. A..
-Bk2 Bk2 E.. Eq. Eq. F.. Fi.
-B.. B.. E.. C.. C.. F.. F..
-B.. B.. E.. Ct. C.. Fi. F..
-open School 1 2 W door
-open School 5 1 N door
-open School 5 5 E door
-open School 7 4 W door
+C.. C.. Cd. C.. C.. C.. C..
+C.. C.. C.. F.. Ft. E.. E..
+C.. C.. Co2 F.. F.. E.. Em.
+A.. C.. Co2 F.. F.. F.. D..
+A.. A.. F.. Fl4 Fl4 D.. D..
+Ab1 Ab1 Ab1 A.. F.. Dw3 Dw3
+An. A.. A.. A.. Bd. B.. B..
+person S Santa m
+person G Ginger m
 person T Tinsel m
-person N Noel m
+person V Vixen f
 person F Frosty m
 person C Comet m
-person B Blitzen m
-person S Santa m
 silent ? Toy_train m
-clue T is border
-clue N is front door
-clue F is in D
-clue C is not in A
-clue C is line col i
-clue B with N
-clue B is row 4
-clue S is line col s
-extra T is line row t
-extra N is line col k
-extra F is row 3
-extra C is line row i
-extra B is in A
-extra S only beside v
-solution T=1:7:5 N=1:1:2 F=1:3:1 C=1:5:6 B=1:4:7 S=1:2:3 ?=1:6:4
+clue S dir T 0 -1
+clue S with F
+clue G is line col b
+clue T only beside b
+clue V is line row b
+clue F is not in C
+clue C is on m
+extra S is in A
+extra G is beside d
+extra T is col 2
+extra F is col 4
+extra F is areacorner
+solution S=1:4:1 G=1:2:3 T=1:5:2 V=1:6:5 F=1:7:4 C=1:3:7 ?=1:1:6
 ''',
   '''
 case christmas-hard-001
@@ -11098,52 +11100,51 @@ case christmas-hard-004
 title The Snowy Mitten in the Square
 setting village
 lost mitten
-area A Snowy Lane
-area B Square
-area C Ice Rink
-area D Inn
-area E Post Office
-area F Bakery
-kind i block hedge
-kind j sit sledge
-kind m sit bench
-kind v sit long sofa
-kind a sit armchair
-kind h block long table
+area A Ice Rink
+area B Snowy Lane
+area C Square
+area D Market
+area E Bakery
+area F Post Office
+kind 8 block snow bank
+kind 4 sit wagon
+kind x block fir tree
+kind y block stall
+kind u block counter
 kind e block postbox
-kind o block stove
+kind 6 sit corner bench
+kind c sit chair
 grid Village 7 7
-C.. C.. C.. Cj. D.. B.. B..
-D.. Dv2 D.. D.. D.. D.. B..
-D.. Dv2 D.. D.. Dh3 Dh3 Bm.
-D.. Dv2 D.. A.. Ee. E.. E..
-D.. Da. D.. A.. A.. A.. A..
-D.. D.. A.. Aj. Ai1 Ai1 F..
-D.. D.. D.. A.. F.. Fo. F..
-person V Vixen f glasses
-person S Santa m
-person T Tinsel m glasses,scarf
-person N Noel m hat,glasses
+A.. A.. Dy. D.. F.. Fc. F..
+A81 A.. E.. D.. F.. F.. F..
+A81 A.. E.. E.. Eu4 F.. F..
+A.. A.. A.. E.. Eu4 F.. F..
+A82 A82 B.. B.. F65 F65 Fe.
+B.. B43 B43 C.. F65 C.. C..
+B.. C.. C.. C.. C.. Cx. C..
+person B Blitzen m hat
+person V Vixen f hat,glasses
+person N Noel m glasses
+person G Ginger m hat
 person M Mrs_Claus f
-person F Frosty m hat
+person C Comet m
 silent ? Mitten m
-clue V is beside o
-clue S offset V * 2
-clue T is line row j
-clue T alonewith N
-clue N is not on v
-clue M is not border
-clue M is line col o
-clue F offset T * -2
-clue F is row 3
-extra S is in B|F
-extra S is in B|D
-extra T is in A|D
-extra N is in A|B
-extra N is in A|F
-extra M is in A|E
-extra F is in D|F
-solution V=1:7:5 S=1:1:7 T=1:6:3 N=1:5:4 M=1:4:6 F=1:3:1 ?=1:2:2
+clue B dir C -1 1
+clue B is not beside e
+clue V is areacorner
+clue N others f 1
+clue N dir C 1 -1
+clue G only on c
+clue M is in E
+clue M is row 2
+clue C alonewith B G
+extra B is in C|F
+extra V is in A|B
+extra V is in B
+extra N is in B|F
+extra C is not border
+extra C only on 6
+solution B=1:3:7 V=1:7:1 N=1:6:2 G=1:1:6 M=1:2:3 C=1:5:5 ?=1:4:4
 ''',
   '''
 case christmas-hard-005
@@ -11295,55 +11296,55 @@ solution M=1:3:7 V=1:6:1 P=1:4:2 T=1:1:5 J=1:5:3 D=1:7:6 ?=1:2:4
 ''',
   '''
 case christmas-hard-008
-title The Wintry Wreath in the Jetty
+title The Wintry Wreath in the Shore
 setting frozenlake
 lost wreath
-area A Jetty
-area B Shore
-area C Warming Hut
-area D Fishing Hut
-area E Island
+area A Island
+area B Warming Hut
+area C Fishing Hut
+area D Jetty
+area E Shore
 area F Open Ice
-kind w block fence
-kind l block lantern
 kind g sit log
-kind n block snow pile
 kind f block fireplace
-kind o block stove
+kind u sit rug
+kind t sit stool
+kind l block lantern
+kind e sit sleigh
 kind i block ice hole
 kind p block snow bank
 grid Frozen_Lake 7 7
-C.. C.. Al. Aw1 Aw1 Aw1 A..
-C.. F.. F.. A.. A.. A.. A..
-Cf. F.. Fi. B.. B.. A.. A..
-F.. Fp2 Fp2 Bg. B.. En. E..
-F.. D.. B.. B.. B.. E.. E..
-D.. D.. B.. B.. Bn. E.. E..
-D.. D.. Do. B.. Bg. E.. En.
-person T Tinsel m scarf
-person J Juniper f glasses,scarf
-person D Dasher m
-person C Comet m glasses
-person M Mrs_Claus f
-person B Blitzen m
+C.. Ct. C.. Ct. B.. B.. B..
+C.. C.. C.. D.. B.. B.. Bf.
+C.. C.. C.. D.. D.. B.. Bu.
+C.. F.. D.. D.. Dl. D.. B..
+F.. F.. D.. D.. Dl. D.. B..
+F.. Fp2 F.. F.. A.. E.. E..
+F.. Fp2 Fi. F.. Ag. Ee1 Ee1
+person J Juniper f
+person V Vixen f glasses
+person G Ginger m
+person C Comet m
+person T Tinsel m hat,glasses,scarf
+person D Dasher m hat,scarf
 silent ? Wreath m
-clue T is in E
-clue T is not beside n
-clue J others f 1
-clue J only beside p
-clue D is in A|F
-clue C is col 4
-clue M is not on g
-clue B dir C -1 0
-clue * group scarf border
-extra D is line col n
-extra D is line row f
-extra C is in B|E
-extra C is not border
-extra M is line col o
-extra B is in C
-extra B is line row l
-solution T=1:5:7 J=1:4:1 D=1:3:6 C=1:6:4 M=1:2:3 B=1:1:2 ?=1:7:5
+clue J dir G 1 -1
+clue J only beside l
+clue V is line col u
+clue V is row 6
+clue G is in B|C
+clue C alonewith J
+clue T is line row l
+clue D is line row f
+clue D is beside t
+extra J is areacorner
+extra G is line row t
+extra G is line col e
+extra C is in D|F
+extra C is in D
+extra T is in C|F
+extra T is in B|F
+solution J=1:3:5 V=1:6:7 G=1:1:6 C=1:4:3 T=1:5:1 D=1:2:2 ?=1:7:4
 ''',
   '''
 case christmas-hard-009
@@ -11664,51 +11665,50 @@ case christmas-hard-015
 title The Wintry Snow Globe in the Paddock
 setting stable
 lost snow_globe
-area A Tack Room
-area B Paddock
-area C Sleigh Shed
-area D Frozen Pond
-area E Stalls
+area A Paddock
+area B Sleigh Shed
+area C Pine Wood
+area D Stalls
+area E Tack Room
 area F Hay Loft
-kind b sit long bench
 kind t block trough
 kind g sit sleigh
-kind i block ice hole
+kind j sit wagon
+kind u sit stool
+kind e block pine tree
+kind f block fence
 kind h sit hay bale
-kind s sit haystack
+kind q block crate
 grid Stable 7 7
-F.. F.. F.. F.. C.. Cg3 A..
-F.. Fh. F.. F.. C.. Cg3 Ab1
-Fs5 Fs5 Et4 Et4 C.. C.. Ab1
-B.. Bt2 E.. E.. C.. A.. Ab1
-B.. Bt2 E.. E.. A.. A.. A..
-D.. B.. Eh. E.. A.. A.. A..
-Di. E.. E.. E.. E.. A.. A..
-person C Comet m hat,glasses
-person D Dasher m glasses
-person T Tinsel m scarf
-person J Juniper f hat
-person M Mrs_Claus f hat
-person F Frosty m hat
+B.. B.. B.. B.. Bj3 Dh. D..
+C.. B.. B.. B.. Bj3 B.. D..
+C.. C.. B.. B.. B.. Bg2 Bu.
+E.. C.. Cf4 Cf4 Cf4 Bg2 C..
+Eq. C.. F.. Ce. C.. C.. C..
+C.. C.. F.. Fh. F.. C.. C..
+C.. At1 At1 A.. A.. C.. C..
+person G Ginger m scarf
+person N Noel m hat
+person T Tinsel m hat
+person P Pebble f hat,scarf
+person V Vixen f
+person D Dasher m hat
 silent ? Snow_globe m
-clue C is not on b
-clue D dir F 1 -1
-clue D is line row b
-clue D is in A
-clue T is line row s
-clue J is col 3
-clue J is beside h
-clue M is in D|F
-clue M is line row h
-clue F is line col b
-clue * group f not border
-extra C is border
-extra C is in C|D
-extra T is in C
-extra J is in C|E
-extra M is in F
-extra F is beside b
-solution C=1:6:1 D=1:4:6 T=1:3:5 J=1:5:3 M=1:2:4 F=1:1:7 ?=1:7:2
+clue G is on j
+clue N offset D 1 *
+clue N is line col q
+clue T offset P 3 *
+clue T is not border
+clue P only beside j
+clue V is beside t
+clue D with G
+extra N is in C|E
+extra T is in B|C
+extra P is line row j
+extra P is row 2
+extra D is line row u
+extra D is in B|D
+solution G=1:1:5 N=1:4:1 T=1:5:2 P=1:2:6 V=1:7:4 D=1:3:3 ?=1:6:7
 ''',
   '''
 case christmas-hard-016
@@ -11820,51 +11820,53 @@ case christmas-hard-018
 title The Shiny Toy Train in the Station Hall
 setting wintercity
 lost toy_train
-area A Skating Rink
+area A Rooftop Garden
 area B Station Hall
-area C Avenue
-area D Rooftop Garden
-area E Coffee House
-area F Bus Stop
+area C Skating Rink
+area D Coffee House
+area E Avenue
+area F Department Store
 kind n block snow pile
-kind h block service counter
-kind y block hedge
-kind g block pine tree
-kind f block fir tree
+kind q sit long bench
 kind d block table
-kind p sit bus
+kind l block lantern
+kind x block clothes rack
+kind u block mannequin
 grid Winter_City 7 7
-F.. F.. F.. F.. F.. F.. B..
-C.. F.. Fp4 Fp4 Fp4 F.. B..
-C.. Fn. D.. F.. F.. A.. B..
-C.. C.. D.. D.. A.. A.. Bh1
-Cy2 C.. C.. Dg. D.. An. Bh1
-Cy2 C.. Cy3 D.. D.. Dg. Ed.
-C.. C.. Cy3 Df. D.. E.. E..
-person M Mrs_Claus f hat
-person G Ginger m hat
-person B Blitzen m hat
-person D Dasher m
-person N Noel m glasses,scarf
-person S Santa m hat,scarf
+F.. F.. Fu. Fx2 F.. F.. F..
+B.. F.. Bq1 Fx2 F.. F.. F..
+B.. B.. Bq1 F.. Fu. D.. D..
+B.. B.. Bq1 A.. D.. Dd. D..
+Cn. A.. An. A.. D.. Dd. D..
+C.. A.. A.. A.. D.. D.. D..
+A.. An. A.. A.. A.. El. E..
+open Winter_City 4 4 N door
+open Winter_City 5 4 E door
+open Winter_City 6 7 S door
+person F Frosty m
+person M Mrs_Claus f scarf
+person G Ginger m
+person V Vixen f
+person T Tinsel m hat
+person C Comet m
 silent ? Toy_train m
-clue M is beside y
-clue G dir B 0 1
-clue B is line row f
-clue D others f 0
-clue D is col 2
-clue N is in C
-clue N is line col p
-clue S is not in B
-clue S is row 1
-extra M is line col y
-extra M is col 1
-extra G is line row n
-extra G is in B|F
-extra B is in D|E
-extra D is in E|F
-extra S is areacorner
-solution M=1:4:1 G=1:3:7 B=1:7:5 D=1:2:2 N=1:5:3 S=1:1:6 ?=1:6:4
+clue F is line col n
+clue M is front door
+clue M alone
+clue G with T
+clue V dir T -1 0
+clue V is beside n
+clue T is in A
+clue C is on q
+extra F is in B|F
+extra F is in F
+extra M is in D|F
+extra G is row 4
+extra G is in A|D
+extra V is in A|F
+extra T is areacorner
+extra T is border
+solution F=1:1:1 M=1:6:7 G=1:4:4 V=1:5:2 T=1:7:5 C=1:3:3 ?=1:2:6
 ''',
   '''
 case christmas-hard-019
@@ -12025,58 +12027,55 @@ solution G=1:7:1 S=1:2:5 B=1:3:2 J=1:6:4 F=1:4:3 N=1:5:7 ?=1:1:6
 ''',
   '''
 case christmas-hard-022
-title The Frozen Mitten in the Sleeper
+title The Frozen Mitten in the Second Class
 setting snowtrain
 lost mitten
-area A Sleeper
-area B Engine
+area A Engine
+area B Dining Car
 area C Second Class
-area D Luggage Car
-area E First Class
-area F Dining Car
-kind x sit bunk berth
+area D First Class
+area E Sleeper
+area F Luggage Car
 kind i block stove
-kind j sit corner bench
-kind y sit seat pair table
-kind k block trunk
-kind l block suitcase
+kind t block table
+kind c sit seat
 kind s block fir tree
-kind r block dining table
+kind x sit bunk berth
+kind l block suitcase
+kind k block trunk
+kind z block luggage rack
 grid Snow_Train 7 7
-A.. A.. A.. E.. E.. E.. E..
-Ax1 Ax1 A.. E.. E.. D.. Dk.
-C.. C.. C.. E.. E.. E.. El.
-C.. C.. C.. Es. E.. Ey5 Ey5
-C.. Cj2 E.. E.. Ey4 F.. B..
-Cj2 Cj2 C.. E.. Ey4 F.. B..
-Cy3 Cy3 E.. E.. F.. Fr. Bi.
-open Snow_Train 1 3 N window
-open Snow_Train 4 1 W window
-open Snow_Train 5 7 E window
-person G Ginger m scarf
-person J Juniper f hat,scarf
-person V Vixen f glasses,scarf
+C.. C.. D.. D.. F.. F.. Fz.
+Cc. Cc. D.. D.. F.. Fk. F..
+C.. Dc. D.. D.. Fk. F.. F..
+D.. D.. D.. Ds. F.. F.. F..
+D.. D.. Dc. E.. E.. E.. F..
+Bt. B.. Ai. El. E.. El. E..
+B.. A.. A.. E.. Ex1 Ex1 E..
+person J Juniper f
 person C Comet m
-person M Mrs_Claus f glasses,scarf
-person N Noel m glasses
+person G Ginger m
+person T Tinsel m
+person S Santa m
+person F Frosty m hat
 silent ? Mitten m
-clue G offset V * 2
-clue J is in E
-clue V is front window
-clue C is row 3
-clue M is beside j
-clue N alonewith J C
-clue N dir J -1 -1
-extra G is in F
-extra G only beside r
-extra J is line col k
-extra V is in A|B
-extra C is in D|E
-extra C is line col y
-extra M is line col j
-extra M is line row y
-extra N is in C|E
-solution G=1:7:5 J=1:4:7 V=1:1:3 C=1:3:6 M=1:5:1 N=1:2:4 ?=1:6:2
+clue J is areacorner
+clue C only beside t
+clue G with F
+clue T is in F
+clue T is not beside z
+clue S is line col z
+clue F is row 2
+clue * count 1 on x
+extra J is in E|F
+extra J is in D|E
+extra G is in C|D
+extra G is line col t
+extra T is col 5
+extra S is in A|F
+extra S is line row k
+extra F is in B|D
+solution J=1:5:4 C=1:6:2 G=1:4:1 T=1:1:5 S=1:3:7 F=1:2:3 ?=1:7:6
 ''',
   '''
 case christmas-hard-023
@@ -13483,59 +13482,61 @@ solution F=1:1:1 P=1:7:5 G=1:4:7 S=1:5:8 N=1:3:2 D=1:6:6 M=1:8:4 ?=1:2:3
 ''',
   '''
 case christmas-hard-047
-title The Missing Present in the Snowy Lawn
+title The Missing Present in the Playground
 setting winterpark
 lost present
-area A Playground
-area B Snowy Path
-area C Cafe
-area D Snowy Lawn
+area A Snowy Path
+area B Cafe
+area C Snowy Lawn
+area D Playground
 area E Frozen Pond
 area F Sledge Hill
-kind s sit slide
-kind w sit swing
-kind n sit bench
-kind h block hedge
+kind p block lantern
 kind o block long table
+kind c sit chair
+kind n sit bench
+kind s sit slide
 kind e block ice hole
 kind f sit sledge
-kind u sit toboggan
 grid Winter_Park 8 8
-A.. A.. A.. Aw. A.. F.. F.. F..
-Aw. A.. A.. A.. A.. F.. F.. F..
-A.. A.. A.. A.. A.. F.. F.. F..
-An. A.. As1 An. Ff. Fu5 F.. Ff.
-A.. A.. As1 A.. F.. Fu5 F.. F..
-B.. B.. A.. A.. F.. F.. E.. D..
-Bh2 B.. C.. C.. C.. E.. Ee. Dh4
-Bh2 C.. C.. C.. Co3 Co3 D.. Dh4
-person S Santa m hat,scarf
-person P Pebble f
-person B Blitzen m glasses
-person J Juniper f glasses,scarf
-person N Noel m hat,glasses
-person V Vixen f hat
-person G Ginger m
+B.. Bc. B.. Cn. D.. Dn. D.. Dn.
+B.. B.. B.. C.. D.. D.. D.. Ds2
+Bo1 Bo1 B.. C.. Cn. D.. D.. Ds2
+A.. B.. B.. C.. C.. D.. E.. E..
+Ap. B.. F.. F.. F.. D.. Ee. E..
+A.. Ap. F.. F.. F.. D.. E.. E..
+A.. A.. Ff. F.. F.. E.. Ee. E..
+A.. F.. F.. Ff. F.. E.. E.. E..
+person F Frosty m hat
+person T Tinsel m hat,scarf
+person G Ginger m scarf
+person C Comet m hat
+person N Noel m hat
+person S Santa m scarf
+person V Vixen f hat,scarf
 silent ? Present m
-clue S is line row s
-clue P is col 7
-clue B is on w
-clue J offset P 1 *
-clue N only on u
-clue V is in C|E
-clue V is not border
-clue G dir J 0 -1
-clue * group scarf beside f
-extra S is beside f
-extra S is line row u
-extra P is in F
-extra P is line row w
-extra J is in B|F
-extra J is line col h
-extra V is in C
-extra G is in B|C
-extra G only beside h
-solution S=1:5:5 P=1:2:7 B=1:1:4 J=1:3:8 N=1:4:6 V=1:7:3 G=1:6:1 ?=1:8:2
+clue F dir V -1 1
+clue F is in E|F
+clue T is not beside n
+clue G only beside e
+clue C with G
+clue C is row 4
+clue N is not on c
+clue S is col 6
+clue S others scarf 1
+clue V is line row p
+clue * count 0 on n
+extra F is in D|F
+extra T is in D|E
+extra T is in B|D
+extra G is line row f
+extra G is border
+extra C is line col n
+extra N is in A|B
+extra N is in B|E
+extra S is in C|D
+extra V is line col p
+solution F=1:5:4 T=1:2:5 G=1:8:7 C=1:4:8 N=1:1:3 S=1:3:6 V=1:6:1 ?=1:7:2
 ''',
   '''
 case christmas-hard-048
@@ -13653,65 +13654,64 @@ solution T=1:6:6 F=1:4:8 J=1:8:7 D=1:5:5 P=1:3:2 C=1:7:4 V=1:1:1 ?=1:2:3
 ''',
   '''
 case christmas-hard-050
-title The Homemade Mitten in the Loading Bay
+title The Homemade Mitten in the Break Room
 setting workshop
 lost mitten
-area A Paint Room
-area B Wrapping Room
-area C Toy Bench
-area D Loading Bay
-area E Store Room
-area F Mail Room
-area G Break Room
-kind j block paint pot
-kind k block sack
+area A Loading Bay
+area B Toy Bench
+area C Wrapping Room
+area D Break Room
+area E Mail Room
+area F Store Room
+area G Paint Room
+kind q block crate
 kind w block workbench
-kind o sit corner bench
-kind 0 sit wagon
-kind m block wardrobe
-kind s block shelf
+kind k block sack
+kind r sit rug
+kind z block pool table
+kind x block fir tree
+kind b sit long bench
 kind 2 block postbox
-kind 1 block service counter
-kind f block fireplace
+kind j block paint pot
 grid Workshop 8 8
-F.. F14 F14 F.. Bk. B.. C.. E..
-A.. F2. F.. B.. B.. Bk. C.. E..
-A.. A.. F.. B.. B.. C.. C.. E..
-A.. A.. F.. C.. Ck. C.. Em3 E..
-Aj. G.. G.. C.. C.. C.. Em3 Es.
-Aj. G.. Gf. Cw. C.. C.. Co1 E..
-A.. G.. G.. G.. C.. C.. Co1 Co1
-A.. D.. D.. D.. D.. D.. D02 D02
-person F Frosty m hat
+B.. E.. E.. E.. A.. Aq. F.. F..
+Bk. B.. E2. D.. D.. F.. F.. Fk.
+B.. B.. D.. D.. D.. Dx. Dz1 Dz1
+Bk. B.. D.. D.. D.. G.. Gj. G..
+B.. D.. D.. D.. D.. Ck. C.. C..
+B.. D.. D.. D.. D.. C.. C.. C..
+Bw. Db2 Db2 Db2 Ck. C.. C.. C..
+D.. D.. D.. D.. C.. C.. Cr. C..
+person S Santa m scarf
 person C Comet m
-person T Tinsel m
-person V Vixen f hat,glasses
-person M Mrs_Claus f glasses
-person D Dasher m glasses
+person J Juniper f hat,glasses
+person F Frosty m
+person M Mrs_Claus f glasses,scarf
 person N Noel m
+person T Tinsel m hat
 silent ? Mitten m
-clue F is line row s
-clue F is line col 2
-clue C is in C|G
-clue T is areacorner
-clue T alonewith C
-clue V offset C * 3
-clue V dir D -1 1
-clue M is not beside f
-clue D is in A|B
-clue N is in A|E
-clue * count 1 on 0
-extra C is line col k
-extra C is line row f
-extra T is in A|C
-extra V is line col s
-extra M is in C|D
-extra M is in D|G
-extra D is line row k
-extra D is not border
-extra N is in A
-extra N is col 1
-solution F=1:5:2 C=1:6:5 T=1:3:6 V=1:1:8 M=1:8:7 D=1:2:4 N=1:4:1 ?=1:7:3
+clue S alonewith C M
+clue C offset F 2 *
+clue C is border
+clue J dir T 0 -1
+clue J is areacorner
+clue F is line col k
+clue M is not border
+clue N is beside k
+clue N is row 1
+clue T is not on r
+clue * group scarf beside r
+extra S is in B|C
+extra S is in C|D
+extra C is in C
+extra J is in D|E
+extra F is line row k
+extra F is in D|F
+extra M is row 7
+extra M is line row b
+extra T is row 5
+extra T is in A|D
+solution S=1:8:6 C=1:6:8 J=1:3:3 F=1:4:5 M=1:7:7 N=1:1:1 T=1:5:4 ?=1:2:2
 ''',
   '''
 case christmas-hard-051
@@ -14700,55 +14700,56 @@ solution M=1:2:2 B=1:4:3 T=1:3:6 N=1:1:4 D=1:5:5 ?=1:6:8
 ''',
   '''
 case christmas-hard-069
-title The Little Candy Cane in the Bedroom
+title The Little Candy Cane in the Garage
 setting grandma
 lost candy_cane
-area A Bedroom
-area B Living Room
-area C Bathroom
-area D Garage
-area E Kitchen
-area F Snowy Garden
-kind b sit bed
+area A Living Room
+area B Garage
+area C Snowy Garden
+area D Hall
+area E Bathroom
+area F Kitchen
 kind d sit sofa
-kind m block fireplace
-kind z block bathtub
-kind p block plant
 kind a sit car
+kind 7 block paint pot
+kind 6 block bin
+kind 9 block tool bench
+kind 8 sit sledge
+kind q block bookshelf
+kind z block bathtub
 kind k block kitchen worktop
-kind 4 block snow pile
 grid Grandma's_House 6 8
-Da4 Da4 D.. D.. D.. D.. A.. Bd2
-C.. C.. Ab1 A.. A.. A.. A.. Bd2
-C.. Cp. Ab1 E.. E.. E.. B.. B..
-C.. C.. E.. Ek5 B.. B.. B.. B..
-C.. C.. Cz3 Ek5 B.. Bm. B.. B..
-C.. C.. Cz3 C.. B.. F4. F.. F..
-open Grandma's_House 2 6 N door
-open Grandma's_House 2 2 N door
-open Grandma's_House 2 3 W door
-open Grandma's_House 3 7 W door
-open Grandma's_House 5 7 S door
-person B Blitzen m
-person S Santa m glasses,scarf
-person M Mrs_Claus f hat
-person D Dasher m
-person F Frosty m
+B.. B6. B.. B6. D.. Dq. E.. E..
+B.. B.. Ba2 Ba2 C.. D.. Ez4 Ez4
+B.. B93 B93 B.. C8. C.. Fk5 Fk5
+B.. B.. B.. B.. C.. C.. Ad1 F..
+B.. B7. B7. B.. C.. A.. Ad1 F..
+B.. B.. B.. B.. C8. A.. A.. A..
+open Grandma's_House 1 4 E door
+open Grandma's_House 1 6 E door
+open Grandma's_House 3 4 E door
+open Grandma's_House 3 6 N door
+open Grandma's_House 3 6 E door
+open Grandma's_House 5 6 W door
+person J Juniper f
+person S Santa m hat
+person M Mrs_Claus f
+person T Tinsel m scarf
+person F Frosty m hat,glasses
 silent ? Candy_cane m
-clue B alone
-clue B is in C|E
-clue S is col 4
+clue J is line col 6
+clue S is col 1
+clue M dir S -1 0
+clue M offset J * 3
 clue M is front door
-clue M only beside m
-clue D offset B * -3
-clue F is in C
-clue F is line row b
-clue * count 1 on a
-extra B is in D|E
-extra S is border
-extra D only on a
-extra F is line row d
-solution B=1:3:5 S=1:6:4 M=1:5:7 D=1:1:2 F=1:2:1 ?=1:4:8
+clue T only beside z
+clue T is col 7
+clue F only beside 9
+extra J is line row 8
+extra J is row 6
+extra S is line row d
+extra F is row 2
+solution J=1:6:2 S=1:5:1 M=1:3:5 T=1:1:7 F=1:2:3 ?=1:4:6
 ''',
   '''
 case christmas-hard-070
@@ -14949,45 +14950,49 @@ case christmas-hard-074
 title The Secret Present in the Loading Bay
 setting workshop
 lost present
-area A Store Room
+area A Paint Room
 area B Mail Room
-area C Break Room
+area C Loading Bay
 area D Wrapping Room
-area E Loading Bay
-area F Toy Bench
-kind h block bookcase
-kind s block shelf
-kind k block sack
-kind q block crate
+area E Store Room
+area F Break Room
+kind j block paint pot
 kind 2 block postbox
-kind c sit chair
-kind w block workbench
+kind o sit corner bench
+kind 0 sit wagon
+kind k block sack
+kind s block shelf
+kind b sit long bench
+kind r sit rug
 grid Workshop 6 8
-D.. D.. D.. Cc. Cc. A.. Aq. A..
-D.. Dk. C.. C.. C.. A.. A.. As.
-Dk. E.. F.. C.. C.. Ah2 Ah2 Ak.
-Eq. E.. Fw. F.. A.. A.. A.. Ah1
-E.. Eq. B.. B.. A.. A.. A.. Ah1
-E.. E.. B2. B.. A.. A.. A.. A..
-person P Pebble f
+E.. E.. Es. C.. C.. C02 D.. Dk.
+F.. F.. F.. Aj. C.. C02 D.. D..
+F.. F.. F.. A.. A.. A.. A.. Aj.
+F.. F.. F.. F.. Bo1 B.. B.. A..
+F.. F.. Fr. F.. Bo1 Bo1 B.. B2.
+Fb3 Fb3 Fb3 B.. B.. B.. B.. B..
+person P Pebble f hat
+person D Dasher m glasses
+person S Santa m glasses
+person T Tinsel m
 person G Ginger m
-person T Tinsel m hat
-person S Santa m scarf
-person N Noel m hat
 silent ? Present m
-clue P is line col q
-clue P is in B|D
-clue G is line col k
-clue T dir N -1 -1
-clue S offset T * -3
-clue S is beside k x2
-clue N is col 6
-extra P is line row c
-extra G is in A
-extra T is in F
-extra N is line row q
-extra N is line row h
-solution P=1:1:2 G=1:6:8 T=1:4:4 S=1:2:1 N=1:5:6 ?=1:3:3
+clue P is line col j
+clue D offset P 1 *
+clue D notwith P
+clue D others any 1
+clue S is not on r
+clue T with S
+clue T only beside o
+clue G is col 3
+clue G is beside b
+clue * group glasses not border
+extra P is line col k
+extra P is in A|D
+extra S is row 4
+extra S is in B|C
+extra T is line col 0
+solution P=1:2:8 D=1:3:2 S=1:4:5 T=1:6:6 G=1:5:3 ?=1:1:7
 ''',
   '''
 case christmas-hard-075
@@ -15035,49 +15040,48 @@ solution B=1:1:7 N=1:4:2 M=1:5:6 J=1:2:3 P=1:6:4 ?=1:3:1
 ''',
   '''
 case christmas-hard-076
-title The Hidden Sleigh Bell in the Market
+title The Hidden Sleigh Bell in the Snowy Lane
 setting village
 lost bell
-area A Inn
-area B Ice Rink
-area C Snowy Lane
-area D Bakery
-area E Square
-area F Market
-kind a sit armchair
-kind 9 block ice sculpture
-kind j sit sledge
-kind o block stove
-kind h block long table
-kind x block fir tree
-kind l block lantern
+area A Ice Rink
+area B Market
+area C Post Office
+area D Square
+area E Inn
+area F Snowy Lane
+kind n block snow pile
 kind y block stall
-kind w sit long bench
+kind q block crate
+kind e block postbox
+kind d block desk
+kind i block hedge
+kind u block counter
+kind l block lantern
 grid Village 6 8
-E.. E.. E.. F.. F.. F.. F.. F..
-El. E.. E.. Fw3 Fw3 Fw3 Fy. F..
-E.. E.. Ex. F.. F.. B.. B.. B..
-E.. D.. D.. Dh2 B91 B91 B.. B..
-D.. D.. D.. Dh2 D.. Cj. C.. C..
-D.. D.. Do. Aa. A.. C.. C.. C..
-person S Santa m hat,scarf
-person V Vixen f hat,glasses,scarf
-person B Blitzen m glasses,scarf
-person J Juniper f
-person F Frosty m scarf
+C.. Ce. C.. E.. E.. B.. Fl. F..
+C.. C.. C.. Eu2 Eu2 B.. F.. F..
+C.. C.. C.. E.. A.. B.. F.. B..
+C.. C.. C.. E.. A.. B.. By. Bq.
+Cd. D.. D.. D.. An. B.. By. B..
+Cd. Di1 Di1 D.. D.. Bq. B.. B..
+person P Pebble f
+person F Frosty m
+person C Comet m glasses,scarf
+person M Mrs_Claus f glasses
+person B Blitzen m hat,scarf
 silent ? Bell m
-clue S offset F 2 *
-clue S is areacorner
-clue V is line row a
-clue V is in A|F
-clue B is line row x
-clue B is in C|E
-clue J is on j
-clue F is beside y
-clue F alone
-extra S is in B|D
-extra F is border
-solution S=1:4:2 V=1:6:5 B=1:3:1 J=1:5:6 F=1:2:8 ?=1:1:3
+clue P is line row d
+clue F is corner
+clue C is beside u
+clue M is col 2
+clue M is line row u
+clue B is beside e
+extra P is in D|F
+extra P is line col i
+extra F is in B|C
+extra C is col 4
+extra B is line row e
+solution P=1:5:3 F=1:6:8 C=1:3:4 M=1:2:2 B=1:1:1 ?=1:4:6
 ''',
   '''
 case christmas-hard-077
@@ -15180,45 +15184,46 @@ case christmas-hard-079
 title The Hidden Snow Globe in the Ski Lift
 setting ski
 lost snow_globe
-area A Summit
-area B Pine Forest
-area C Rental Hut
-area D Slope
-area E Ski Lift
-area F Chalet
-kind 0 block rock
-kind j block pine tree
-kind p block ski rack
-kind x block clothes rack
-kind s sit sledge
+area A Sun Terrace
+area B Ski Lift
+area C Pine Forest
+area D Chalet
+area E Slope
+area F Summit
+kind i sit chair
 kind m block ski lift
+kind j block pine tree
+kind u block long table
 kind n block snow pile
-kind r sit rug
+kind 1 block big rock
 grid Ski_Slope 6 8
-Bj. B.. Ds. D.. D.. Fr. F.. E..
-A0. A.. A.. D.. Ds. F.. F.. E..
-A.. A0. Cx2 D.. D.. F.. E.. E..
-C.. C.. Cx2 C.. C.. E.. Em. E..
-Cp1 Cp1 C.. C.. C.. E.. E.. E..
-C.. C.. C.. C.. C.. En. E.. En.
-person N Noel m hat,scarf
-person J Juniper f hat,scarf
-person D Dasher m
-person B Blitzen m hat,scarf
-person V Vixen f
+F.. F.. A.. E.. E.. En. D.. Du1
+F13 F13 A.. A.. F.. D.. D.. Du1
+F.. F.. Fn. Ai. F.. D.. D.. D..
+F12 F12 F.. F.. F.. B.. D.. D..
+F.. F.. F.. C.. Cj. B.. B.. Bm.
+F.. F.. C.. C.. C.. B.. B.. B..
+person M Mrs_Claus f
+person S Santa m glasses
+person P Pebble f
+person B Blitzen m scarf
+person N Noel m scarf
 silent ? Snow_globe m
-clue N is in A|C
-clue J is in B
-clue D is line row s
-clue D is in F
-clue B is line col j
-clue V only beside x
-clue V is col 4
-extra N is in C|F
-extra N is col 5
-extra D is row 2
-extra B is in C
-solution N=1:5:5 J=1:1:2 D=1:2:7 B=1:6:1 V=1:4:4 ?=1:3:6
+clue M with P
+clue S is row 4
+clue S is areacorner
+clue P dir N 0 -1
+clue P others m 2
+clue P only beside n
+clue B is beside u
+clue N is in D|F
+extra M is in B|F
+extra M is line col 1
+extra S is not border
+extra B is border
+extra N is in A|F
+extra N is line row m
+solution M=1:6:1 S=1:4:5 P=1:3:2 B=1:1:7 N=1:5:3 ?=1:2:6
 ''',
   '''
 case christmas-hard-080
@@ -15359,51 +15364,48 @@ solution J=1:5:3 F=1:4:5 B=1:2:7 P=1:6:8 N=1:3:4 ?=1:1:6
 ''',
   '''
 case christmas-hard-083
-title The Forgotten Present in the Playground
+title The Forgotten Present in the Sledge Hill
 setting winterpark
 lost present
-area A Snowy Lawn
-area B Playground
-area C Snowy Path
-area D Frozen Pond
-area E Cafe
+area A Frozen Pond
+area B Snowy Path
+area C Playground
+area D Cafe
+area E Snowy Lawn
 area F Sledge Hill
-kind h block hedge
-kind d block snow pile
-kind w sit swing
-kind b block pine tree
 kind e block ice hole
-kind o block long table
+kind h block hedge
+kind w sit swing
+kind r block corner counter
+kind c sit chair
+kind n sit bench
 kind f sit sledge
 grid Winter_Park 6 8
-C.. C.. Cb. C.. Cb. Eo2 Eo2 E..
-C.. F.. F.. C.. A.. A.. E.. Ah1
-B.. F.. F.. De. A.. A.. Ah1 Ah1
-Bw. F.. F.. D.. A.. A.. A.. A..
-B.. F.. D.. D.. A.. A.. A.. A..
-F.. Ff. Ff. De. A.. Ad. A.. Ad.
-person F Frosty m hat
-person J Juniper f hat,scarf
-person G Ginger m hat
-person S Santa m hat,scarf
-person V Vixen f hat,glasses
+B.. Bh1 A.. A.. A.. Dr2 Dr2 C..
+B.. Bh1 Ae. Ff. F.. Dr2 Cw. C..
+B.. B.. A.. F.. E.. D.. Dc. C..
+B.. E.. E.. E.. En. E.. D.. D..
+E.. E.. E.. E.. E.. E.. D.. D..
+Eh3 Eh3 E.. E.. E.. En. D.. D..
+person B Blitzen m
+person S Santa m hat,glasses
+person C Comet m hat
+person T Tinsel m glasses
+person J Juniper f glasses
 silent ? Present m
-clue F others hat 2
-clue F is row 5
-clue J dir G 1 1
-clue J is col 3
-clue J is line row h
-clue G alone
-clue S offset V * -1
-clue S only beside d
-clue V is line row e
-extra F is line col o
-extra G is in B|C
-extra G is in A|C
-extra S is border
-extra V is in A|B
-extra V is in A
-solution F=1:5:7 J=1:2:3 G=1:1:1 S=1:6:5 V=1:3:6 ?=1:4:2
+clue B dir C -1 0
+clue B is line col w
+clue S is row 5
+clue S is line col e
+clue C offset J * -2
+clue T is in A|F
+clue J is on f
+extra B is areacorner
+extra C is in E|F
+extra C is in E
+extra T is in A|C
+extra T is line row r
+solution B=1:3:7 S=1:5:3 C=1:4:2 T=1:1:5 J=1:2:4 ?=1:6:8
 ''',
   '''
 case christmas-hard-084
@@ -18709,75 +18711,77 @@ solution P=1:1:7 S=1:5:2 V=1:8:4 D=1:3:8 T=1:9:9 C=1:2:1 J=1:7:3 F=1:6:6 ?=1:4:5
 ''',
   '''
 case christmas-expert-037
-title The Little Toy Drum in the Snowy Park
+title The Little Toy Drum in the Town Hall
 setting wintertown
 lost toy_drum
-area A Snowy Park
-area B Town Hall
-area C Christmas Market
+area A Toy Shop
+area B Carol Hall
+area C Town Hall
 area D Clock Square
-area E Toy Shop
-area F Carol Hall
-area G Chocolate Shop
-kind k sit long bench
-kind p sit long rug
-kind s block stall
-kind u block clock
+area E Chocolate Shop
+area F Christmas Market
+area G Snowy Park
 kind y block display case
-kind o sit stool
-kind t block table
+kind k sit long bench
+kind h sit chair
+kind g block service counter
+kind f block fir tree
+kind u block clock
+kind w block hedge
+kind n block snow pile
 kind e block shelf
+kind s block stall
+kind j block pine tree
 grid Winter_Town 9 9
-A.. A.. A.. A.. Eo. E.. Ey3 Ey3 Et.
-A.. A.. A.. A.. A.. E.. E.. E.. E..
-Ak1 Ak1 Ak1 A.. E.. E.. E.. E.. E..
-Bp2 B.. C.. Cs. Eo. Et. E.. E.. F..
-Bp2 B.. C.. C.. E.. E.. F.. F.. F..
-Bp2 B.. C.. C.. G.. F.. Fk4 Fk4 Fk4
-B.. B.. C.. D.. G.. G.. G.. Gy5 Gy5
-B.. D.. D.. D.. D.. G.. G.. G.. Ge.
-B.. Du. D.. D.. D.. G.. G.. G.. G..
-open Winter_Town 6 2 E door
-open Winter_Town 5 5 S door
-open Winter_Town 6 4 E door
-open Winter_Town 8 1 E door
-open Winter_Town 8 5 N door
-open Winter_Town 8 1 W window
-person M Mrs_Claus f hat,scarf
-person N Noel m
-person T Tinsel m
-person S Santa m glasses
-person P Pebble f hat,glasses
-person C Comet m hat
-person F Frosty m
-person D Dasher m hat,scarf
+D.. Fs. F.. F.. E.. Ey6 Ey6 E.. E..
+Dn. Fs. F.. A.. Ee. E.. E.. Ee. E..
+D.. D.. F.. A.. E.. E.. Eh. E.. E..
+Dw5 Dw5 D.. Ay1 Ay1 G.. Gw7 E.. B..
+D.. D.. D.. D.. G.. G.. Gw7 G.. Bh.
+D.. C.. C.. D.. D.. G.. G.. B.. B..
+C.. C.. C.. D.. Du. G.. Gj. B.. B..
+Cg4 C.. C.. C.. C.. C.. Bk2 Bk2 Bk2
+Cg4 C.. C.. Cg3 Cg3 Cf. C.. B.. B..
+open Winter_Town 2 4 W door
+open Winter_Town 4 4 S door
+open Winter_Town 4 9 N door
+open Winter_Town 5 9 W door
+open Winter_Town 8 6 N door
+open Winter_Town 8 7 S door
+open Winter_Town 9 7 S window
+person T Tinsel m hat
+person G Ginger m scarf
+person F Frosty m hat,scarf
+person M Mrs_Claus f scarf
+person V Vixen f glasses
+person C Comet m
+person S Santa m hat
+person D Dasher m glasses
 silent ? Toy_drum m
-clue M is col 8
-clue M alonewith T S
-clue N offset F * -2
-clue T is in E|G
-clue S is line row k
-clue P alone
-clue P is areacorner
-clue C only beside k
-clue F is not sees e
-clue D is line row s
-clue * group hat not border
-clue * count 1 on o
-extra M is in A|E
-extra N is not sees t
-extra N is not sees p
-extra T is in C|E
-extra T is line row y
-extra S is sees t
-extra P is not sees s
-extra C is in C|F
-extra C is line col k
+clue T is sees g
+clue G is in G
+clue G is line row w
+clue F is line col e
+clue M is line col f
+clue M is beside f
+clue V is not beside n
+clue C dir D 1 -1
+clue C alonewith V
+clue S is row 2
+clue D is not sees h
+clue * more F B
+extra T is beside g
+extra T is line col w
+extra G is line col y
 extra F is not sees u
-extra F is in B|G
-extra D is not sees y
-extra D is line row p
-solution M=1:2:8 N=1:8:4 T=1:1:5 S=1:3:9 P=1:7:3 C=1:5:7 F=1:9:6 D=1:4:2 ?=1:6:1
+extra F is in B|E
+extra V is not sees w
+extra V is not border
+extra C is in D|E
+extra S is in E
+extra S is sees h
+extra D is beside s
+solution T=1:9:2 G=1:5:5 F=1:4:8 M=1:8:6 V=1:7:4 C=1:3:1 S=1:2:9 D=1:1:3 ?=1:6:7
 ''',
   '''
 case christmas-expert-038
@@ -18857,70 +18861,74 @@ case christmas-expert-039
 title The Old Star in the Summit
 setting ski
 lost star
-area A Summit
-area B Pine Forest
-area C Rental Hut
-area D Slope
+area A Chalet
+area B Summit
+area C Pine Forest
+area D Rental Hut
 area E Ski Lift
-area F Chalet
-area G Sun Terrace
+area F Sun Terrace
+area G Slope
+kind u block long table
+kind r sit rug
 kind q sit long bench
-kind l block lantern
+kind n block snow pile
 kind j block pine tree
 kind p block ski rack
-kind k sit fallen tree
 kind m block ski lift
-kind n block snow pile
-kind e block table
-kind y sit corner bench
-kind i sit chair
+kind l block lantern
+kind h block barrier
+kind s sit sledge
 grid Ski_Slope 9 9
-A.. A.. A.. G.. G.. G.. Gy4 Gy4 G..
-A.. A.. G.. Gl. G.. Gi. Gy4 G.. G..
-A.. A.. Gi. Gl. G.. G.. G.. D.. D..
-Aq1 A.. G.. G.. G.. G.. G.. D.. D..
-Aq1 A.. A.. G.. G.. G.. D.. D.. Fe.
-Aq1 Al. B.. B.. G.. Dk3 Dk3 Dk3 F..
-A.. Bj. B.. Bj. G.. Em. E.. F.. F..
-A.. C.. B.. C.. C.. E.. En. En. E..
-C.. C.. Cp2 Cp2 E.. E.. E.. E.. E..
-open Ski_Slope 8 3 S door
-open Ski_Slope 7 7 E door
-open Ski_Slope 8 5 E door
-open Ski_Slope 6 9 E window
-person N Noel m hat
-person T Tinsel m hat
-person F Frosty m glasses,scarf
-person P Pebble f scarf
+E.. E.. C.. C.. C.. G.. G.. G.. G..
+Em. E.. C.. C.. G.. G.. G.. G.. G..
+D.. C.. C.. Cj. Cj. G.. Gs. G.. G..
+D.. D.. D.. Gh4 Gh4 Gh4 G.. G.. G..
+D.. Dp3 Dp3 G.. G.. G.. G.. G.. Gn.
+A.. A.. A.. G.. Gj. B.. Gj. G.. G..
+Ar. A.. F.. F.. B.. Bq2 Bq2 Bq2 Gs.
+A.. A.. Fl. Bn. B.. B.. B.. B.. G..
+Au1 Au1 B.. B.. B.. B.. B.. Bn. B..
+open Ski_Slope 3 2 W door
+open Ski_Slope 4 3 E door
+open Ski_Slope 7 2 E door
+open Ski_Slope 9 2 E door
+open Ski_Slope 3 1 W window
+open Ski_Slope 8 1 W window
+person S Santa m glasses
+person M Mrs_Claus f
+person T Tinsel m hat,glasses
+person D Dasher m scarf
+person N Noel m
 person G Ginger m scarf
-person J Juniper f hat
-person D Dasher m hat,scarf
-person B Blitzen m scarf
+person J Juniper f scarf
+person B Blitzen m
 silent ? Star m
-clue N notwith J
-clue T dir B 0 1
-clue F offset N * 3
-clue P alonewith G
-clue P is areacorner
-clue G is in G
-clue G is not sees l
-clue J is row 8
-clue J is line col e
-clue D is line row q
-clue B only beside l
-clue B others any 2
-extra N is line row l
-extra N is in A|F
-extra T is not sees y
-extra T is not sees k
-extra F is not sees m
-extra F is line col j
-extra P is in C|G
-extra G is line col n
-extra D is in D|E
-extra D is line col y
-extra B is in A
-solution N=1:3:1 T=1:1:3 F=1:6:4 P=1:7:5 G=1:2:7 J=1:8:9 D=1:4:8 B=1:5:2 ?=1:9:6
+clue S is line col q
+clue M offset S 2 *
+clue M is not beside h
+clue T offset G 2 *
+clue D is sees n
+clue N is beside n
+clue N is not border
+clue G is in D|E
+clue G is col 2
+clue J others m 2
+clue J is row 1
+clue J is sees s
+clue B alonewith N
+clue * more B D
+extra S is beside s
+extra S is line row j
+extra M is in D|G
+extra T is in A|G
+extra T is not sees s
+extra D is col 9
+extra D is not sees j
+extra N is in A|B
+extra G is not sees m
+extra B is line row u
+extra B is line col n
+solution S=1:3:6 M=1:5:8 T=1:6:3 D=1:2:9 N=1:8:5 G=1:4:2 J=1:1:7 B=1:9:4 ?=1:7:1
 ''',
   '''
 case christmas-expert-040
@@ -18992,74 +19000,67 @@ solution G=1:2:8 S=1:6:1 F=1:8:2 N=1:7:6 D=1:3:7 B=1:1:9 C=1:5:5 J=1:4:4 ?=1:9:3
 ''',
   '''
 case christmas-expert-041
-title The Beloved Candy Cane in the Bedroom
+title The Beloved Candy Cane in the Garage
 setting grandma
 lost candy_cane
-area A Bedroom
+area A Kitchen
 area B Bathroom
-area C Kitchen
-area D Garage
-area E Snowy Garden
-area F Living Room
-area G Hall
-kind b sit bed
-kind r sit rug
-kind z block bathtub
+area C Living Room
+area D Hall
+area E Garage
+area F Snowy Garden
+area G Bedroom
 kind k block kitchen worktop
+kind t block table
+kind z block bathtub
+kind g sit long sofa
+kind i sit long bench
 kind a sit car
 kind 7 block paint pot
 kind h block hedge
-kind 3 block pine tree
-kind d sit sofa
-kind q block bookshelf
-kind x block clothes rack
+kind b sit bed
 grid Grandma's_House 9 9
-G.. G.. G.. G.. B.. Bz3 A.. A.. A..
-Gx9 G.. G.. Gq. B.. Bz3 A.. A.. Ar.
-Gx9 G.. Gq. B.. B.. A.. A.. A.. Ab1
-E.. E.. E.. B.. B.. A.. A.. A.. Ab1
-E.. Eh7 Eh7 Fd8 Fd8 A.. A.. A.. A..
-E.. E3. E.. D.. F.. Ab2 Ab2 A.. Ar.
-E.. Eh6 E.. D.. F.. Da5 C.. C.. C..
-E.. Eh6 E.. D.. D.. Da5 C.. Ck4 C..
-E.. E.. E.. D.. D7. D.. C.. Ck4 C..
-open Grandma's_House 4 4 S door
-open Grandma's_House 1 1 W window
-open Grandma's_House 8 9 E window
-open Grandma's_House 9 6 S window
-person M Mrs_Claus f
-person T Tinsel m
-person F Frosty m hat
-person P Pebble f hat,scarf
-person D Dasher m hat,scarf
-person V Vixen f glasses
-person B Blitzen m glasses,scarf
-person J Juniper f glasses,scarf
+F.. Fh6 F.. C.. C.. C.. G.. G.. G..
+F.. Fh6 E.. Cg3 Cg3 Cg3 G.. G.. G..
+F.. F.. E.. E.. C.. C.. Gb8 Gb8 D..
+E.. E.. E.. C.. C.. C.. G.. G.. D..
+E.. E.. E7. Ea5 C.. G.. Gb7 Gb7 D..
+E7. E.. E.. Ea5 B.. D.. D.. D.. D..
+B.. B.. B.. B.. B.. D.. D.. D.. D..
+B.. B.. A.. Bz2 Bz2 At. Di4 Di4 Di4
+A.. A.. A.. A.. At. A.. A.. Ak1 Ak1
+person T Tinsel m hat
+person J Juniper f hat,scarf
+person S Santa m hat
+person F Frosty m scarf
+person M Mrs_Claus f glasses
+person V Vixen f
+person D Dasher m
+person P Pebble f hat
 silent ? Candy_cane m
-clue M dir D 1 -1
-clue M is border
-clue T is line col x
-clue T is row 4
-clue F is line row q
-clue P is line col z
-clue D is areacorner
-clue V dir D 0 1
-clue V is not sees b
-clue B is in B|D
-clue B is not beside z
-clue J others f 1
-clue J is row 7
-clue * count 1 on a
-extra M is not sees q
-extra F is line row z
-extra F is not sees x
-extra P only on a
-extra D is in A|F
-extra D is in A|D
-extra V is line row d
-extra B is not sees 7
-extra J is line row a
-solution M=1:9:2 T=1:4:1 F=1:2:9 P=1:8:6 D=1:1:7 V=1:5:8 B=1:3:5 J=1:7:3 ?=1:6:4
+clue T is col 2
+clue J with D
+clue S is col 9
+clue F only beside z
+clue M is in E|G
+clue M alonewith T
+clue V is in C|G
+clue V is line row 7
+clue D offset V * -1
+clue P is on g
+clue P is line col t
+clue * more A C
+extra T is in E|F
+extra T is line row a
+extra J is not sees t
+extra J is not border
+extra S is sees i
+extra S is line row b
+extra M is in D|E
+extra V is in D|G
+extra D is in A|G
+extra D is in A|B
+solution T=1:6:2 J=1:8:3 S=1:3:9 F=1:7:4 M=1:4:1 V=1:5:7 D=1:9:6 P=1:2:5 ?=1:1:8
 ''',
   '''
 case christmas-expert-042
@@ -20043,65 +20044,72 @@ case christmas-expert-056
 title The Precious Present in the Classroom
 setting school_xmas
 lost present
-area A Snowy Yard
-area B Gym
-area C Hall
-area D Canteen
-area E Library
-area F Classroom
-kind z sit sledge
-kind f block fence
-kind n sit bench
-kind m sit mat
-kind b sit long bench
+area A Gym
+area B Hall
+area C Classroom
+area D Library
+area E Canteen
+area F Snowy Yard
+kind v block volleyball net
+kind s block ball basket
+kind p sit corner bench
 kind t block table
-kind l block long table
+kind w block piano
+kind d block desk
 kind o block bookcase
-kind j block corner desk
-kind q block bookshelf
+kind h block hedge
+kind z sit sledge
+kind x block pine tree
 grid School 9 9
-Cb2 C.. C.. C.. A.. Az. A.. A.. A..
-Cb2 C.. A.. A.. A.. A.. A.. A.. A..
-Cb2 C.. E.. Eo4 A.. Af1 Af1 Af1 A..
-C.. D.. E.. Eo4 A.. A.. A.. B.. B..
-D.. Dt. D.. A.. A.. F.. An. B.. B..
-D.. D.. F.. Az. F.. F.. B.. B.. Bm.
-D.. D.. F.. F.. Fj6 Fj6 Fq. F.. Fj5
-D.. D.. F.. F.. Fj6 F.. F.. Fj5 Fj5
-Dl3 Dl3 F.. F.. F.. F.. F.. F.. F..
-person V Vixen f hat,glasses,scarf
+B.. Bw3 Bw3 B.. Do4 Do4 D.. D.. D..
+B.. B.. Bt. Bp2 D.. D.. D.. E.. Et.
+C.. B.. Bp2 Bp2 Fx. F.. Fh6 Et. E..
+C.. Cd. B.. B.. F.. F.. Fh6 E.. E..
+B.. B.. B.. B.. Fx. F.. F.. Fh5 F..
+B.. B.. B.. B.. F.. F.. Fh5 Fh5 F..
+A.. A.. A.. A.. F.. F.. F.. F.. F..
+A.. A.. Av1 Av1 Av1 A.. Fz. F.. F..
+A.. A.. A.. As. A.. As. F.. F.. Fz.
+open School 4 8 W door
+open School 7 3 N door
+open School 1 9 E window
+open School 2 9 E window
+open School 9 6 S window
+person C Comet m hat,scarf
+person J Juniper f hat,scarf
 person D Dasher m glasses
-person F Frosty m
+person V Vixen f glasses
+person P Pebble f glasses,scarf
+person F Frosty m hat
 person G Ginger m
-person C Comet m
-person S Santa m hat
-person B Blitzen m
-person N Noel m
+person T Tinsel m
 silent ? Present m
-clue V is in A|D
-clue D dir G -1 -1
-clue D is line row o
-clue D only on b
-clue F alonewith N
-clue G is in A
-clue G is line col z
-clue C is in C
-clue S offset F 2 *
-clue B is in C|F
-clue B is line col m
-clue N is row 4
-extra V is not sees z
-extra V is line row j
-extra F is not sees f
-extra F is in B
-extra G is beside z
-extra C is line row z
-extra C is sees b
-extra S is not sees m
-extra S is not sees o
-extra N is in A|B
-extra N is line col f
-solution V=1:7:2 D=1:3:1 F=1:6:7 G=1:5:4 C=1:1:3 S=1:8:6 B=1:9:9 N=1:4:8 ?=1:2:5
+clue C others f 1
+clue C is in B|C
+clue C is not beside w
+clue J dir P 1 0
+clue J is line row x
+clue D is not sees v
+clue V only beside p
+clue P dir F 0 1
+clue F notwith T
+clue G is in B|D
+clue G is col 3
+clue T notwith D
+clue T is beside x
+clue * count 1 on z
+extra J is beside t
+extra D is col 2
+extra D is in A
+extra V is line col v
+extra V is line col s
+extra P is line col t
+extra P is in D|F
+extra F is not sees w
+extra F only beside v
+extra G is line col p
+extra T is col 6
+solution C=1:2:1 J=1:3:9 D=1:7:2 V=1:4:4 P=1:1:8 F=1:9:5 G=1:6:3 T=1:5:6 ?=1:8:7
 ''',
   '''
 case christmas-expert-057
@@ -20145,12 +20153,15 @@ person D Dasher m
 person M Mrs_Claus f
 silent ? Star m
 clue T is in B|C
+clue T is line row b
+clue T others any 1
+clue V dist D 6
 clue V is sees k
-clue G is beside m
+clue G alone
 clue J is in B
 clue J dist G 4
 clue J is in C|E
-clue D is row 5
+clue D is not beside c
 clue M is not border
 clue * more A C
 solution T=1:3:3 V=1:2:1 G=1:6:2 J=1:7:5 D=1:5:4 M=1:4:6 ?=1:1:7
@@ -20257,49 +20268,47 @@ title The Special Candy Cane in the Bakery
 setting village
 lost candy_cane
 rule liar
-area A Square
-area B Bakery
-area C Post Office
-area D Snowy Lane
-area E Market
+area A Bakery
+area B Square
+area C Inn
+area D Market
+area E Post Office
 area F Ice Rink
-kind l block lantern
 kind o block stove
-kind e block postbox
-kind 4 sit wagon
-kind j sit sledge
-kind n block snow pile
+kind x block fir tree
+kind h block long table
+kind t block table
 kind y block stall
-kind 9 block ice sculpture
-kind 8 block snow bank
+kind 4 sit wagon
+kind e block postbox
+kind 5 block service counter
+kind d block desk
+kind n block snow pile
 grid Village 7 7
-F.. F.. F83 F.. F.. D.. D..
-F.. Fn. F83 F.. F92 D.. D..
-F.. F.. F.. F.. F92 D.. D..
-B.. F.. F.. Dj. D41 D41 D..
-Bo. F.. C.. Ce. E.. D.. D..
-A.. Al. C.. E.. Ey. Dj. Dn.
-C.. C.. C.. E.. Ey. D.. D..
-open Village 5 1 E door
-open Village 5 3 W door
-open Village 5 4 N door
-person B Blitzen m
+F.. D42 D42 Dy. D.. D.. B..
+F.. F.. D.. D.. D.. Dy. B..
+Fn. F.. D.. D.. D.. B.. B..
+Fn. E53 E53 D.. C.. Bx. B..
+E.. Ee. Ed. E.. C.. Ct. B..
+E.. E.. E.. E.. C.. Ch1 C..
+E.. Ao. A.. C.. C.. Ch1 C..
 person T Tinsel m
-person V Vixen f
-person M Mrs_Claus f
-person S Santa m
-person P Pebble f
+person B Blitzen m
+person D Dasher m
+person J Juniper f
+person F Frosty m
+person C Comet m
 silent ? Candy_cane m
-clue B alonewith T
-clue T is line col n
-clue V is beside 9
-clue M is sees 8
-clue M is areacorner
-clue S is sees j
-clue P is in D
-clue P offset V * -1
-clue P is line row 8
-solution B=1:6:3 T=1:7:2 V=1:5:7 M=1:1:1 S=1:4:5 P=1:2:6 ?=1:3:4
+clue T dist F 5
+clue T is beside o
+clue B is in A|D
+clue D is line row h
+clue D alone
+clue J is beside h
+clue J is row 3
+clue F is not beside 4
+clue C is not border
+solution T=1:7:3 B=1:1:2 D=1:6:1 J=1:3:6 F=1:4:5 C=1:2:4 ?=1:5:7
 ''',
   '''
 case christmas-expert-061
@@ -20451,107 +20460,101 @@ solution V=1:6:1 J=1:3:6 M=1:4:7 F=1:7:5 G=1:1:4 S=1:5:3 ?=1:2:2
 ''',
   '''
 case christmas-expert-064
-title The Mysterious Toy Drum in the Shore
+title The Mysterious Toy Drum in the Island
 setting frozenlake
 lost toy_drum
 rule liar
-area A Island
-area B Fishing Hut
+area A Boat House
+area B Shore
 area C Open Ice
-area D Jetty
-area E Shore
-area F Warming Hut
-kind 3 block big rock
-kind q sit long bench
-kind c block crate
+area D Fishing Hut
+area E Warming Hut
+area F Island
+kind 0 sit canoe
+kind y block barrel
+kind g sit log
 kind i block ice hole
-kind d block pine tree
+kind p block snow bank
+kind a block table
 kind f block fireplace
+kind 3 block big rock
 grid Frozen_Lake 7 7
-A.. A.. A31 A31 A.. A.. D..
-A.. C.. C.. C.. C.. D.. D..
-B.. B.. B.. C.. Ci. D.. D..
-B.. B.. B.. Ci. D.. D.. D..
-B.. Bc. Bq2 Bq2 Bq2 D.. Dq3
-B.. B.. B.. Bc. Ed. D.. Dq3
-B.. B.. F.. Ff. E.. D.. Dq3
-open Frozen_Lake 2 1 S door
-open Frozen_Lake 5 5 E door
-open Frozen_Lake 6 3 S door
-person F Frosty m
+F33 F.. C.. C.. B.. Bg. B..
+F33 F.. C.. C.. Ci. B.. E..
+F.. F.. C.. Cp2 Ef. E.. E..
+F.. Da. D.. Cp2 A01 E.. E..
+D.. D.. Da. C.. A01 E.. A..
+D.. D.. A.. A.. Ay. A.. A..
+D.. D.. A.. A.. Ay. A.. A..
 person P Pebble f
-person S Santa m
+person T Tinsel m
+person N Noel m
+person V Vixen f
+person F Frosty m
 person D Dasher m
-person J Juniper f
-person M Mrs_Claus f
 silent ? Toy_drum m
-clue F dir S -1 0
-clue F is beside c
-clue P alonewith F J
-clue P is line col i
-clue S alone
-clue D is col 3
-clue J is in D
-clue J others any 2
-clue J is row 4
-clue M is not sees 3
-clue M is areacorner
-solution F=1:6:2 P=1:5:4 S=1:7:5 D=1:2:3 J=1:4:1 M=1:1:7 ?=1:3:6
+clue P alonewith D
+clue P is areacorner
+clue T is in B|C
+clue N is line col a
+clue V is not beside y
+clue F is beside 3
+clue F offset T -2 *
+clue F is line col 0
+clue D dist T 7
+clue * more A B
+solution P=1:5:7 T=1:3:3 N=1:6:2 V=1:4:1 F=1:1:5 D=1:7:6 ?=1:2:4
 ''',
   '''
 case christmas-expert-065
-title The Treasured Present in the Garage
+title The Treasured Present in the Bedroom
 setting grandma
 lost present
 rule liar
-area A Bathroom
+area A Hall
 area B Living Room
-area C Kitchen
-area D Snowy Garden
-area E Bedroom
-area F Garage
-kind z block bathtub
+area C Snowy Garden
+area D Kitchen
+area E Bathroom
+area F Bedroom
+kind q block bookshelf
 kind g sit long sofa
-kind k block kitchen worktop
 kind 3 block pine tree
+kind 4 block snow pile
+kind n block corner counter
+kind z block bathtub
 kind b sit bed
-kind a sit car
-kind 7 block paint pot
 grid Grandma's_House 7 7
-Eb4 Eb4 E.. E.. Ck3 Ck3 C..
-B.. E.. E.. C.. C.. C.. C..
-Bg2 B.. B.. C.. D3. D.. D..
-Bg2 B.. B.. C.. D.. D3. D..
-Bg2 F.. F.. F.. A.. A.. A..
-Fa5 Fa5 F7. F.. A.. Az1 Az1
-F.. F.. F.. F.. A.. A.. A..
-open Grandma's_House 3 4 E door
-open Grandma's_House 5 1 E door
-open Grandma's_House 4 4 S door
-open Grandma's_House 5 6 N door
+Bg1 B.. B.. B.. F.. F.. F..
+Bg1 B.. B.. B.. Fb4 Fb4 C..
+Bg1 B.. B.. B.. C.. C.. C3.
+D.. B.. E.. Ez3 Ez3 C.. C..
+Dn2 Dn2 D.. E.. C.. C4. A..
+D.. Dn2 D.. C.. C.. A.. A..
+D.. D.. D.. C.. Aq. A.. Aq.
+open Grandma's_House 2 7 W door
 open Grandma's_House 1 4 N window
-open Grandma's_House 1 6 N window
-open Grandma's_House 3 1 W window
-open Grandma's_House 7 1 W window
-person N Noel m
+open Grandma's_House 7 2 S window
 person G Ginger m
 person B Blitzen m
-person C Comet m
-person M Mrs_Claus f
 person S Santa m
+person P Pebble f
+person C Comet m
+person D Dasher m
 silent ? Present m
-clue N dist G 6
-clue N is col 5
-clue G dir M 0 -1
-clue B with G
-clue C others f 1
-clue M is in F
-clue M is in B|C
-clue M is front door
-clue S is col 3
-clue S is beside 7
-clue S is not sees g
-solution N=1:6:5 G=1:3:2 B=1:2:1 C=1:1:7 M=1:4:4 S=1:7:3 ?=1:5:6
+clue G is beside q
+clue B is in B|C
+clue B is line col 3
+clue S dir G -1 -1
+clue S is line row 3
+clue S is not on g
+clue P is row 7
+clue P is front window
+clue C is in A|F
+clue D notwith G
+clue D is sees 4
+clue * more C A
+solution G=1:5:4 B=1:2:7 S=1:3:3 P=1:7:2 C=1:1:5 D=1:4:6 ?=1:6:1
 ''',
   '''
 case christmas-expert-066
@@ -20862,50 +20865,48 @@ title The Peculiar Toy Train in the Square
 setting village
 lost toy_train
 rule liar
-area A Inn
-area B Post Office
-area C Square
-area D Snowy Lane
-area E Bakery
-area F Ice Rink
-kind b sit corner sofa
-kind e block postbox
-kind x block fir tree
-kind g sit sleigh
-kind n block snow pile
-kind o block stove
+area A Bakery
+area B Inn
+area C Snowy Lane
+area D Ice Rink
+area E Market
+area F Square
+kind 3 block display case
+kind h block long table
+kind l block lantern
+kind 2 sit toboggan
+kind y block stall
+kind 6 sit corner bench
+kind j sit sledge
 grid Village 7 7
-D.. D.. B.. F.. Fn. C.. C..
-D.. D.. B.. B.. C.. C.. C..
-D.. D.. Be. B.. E.. A.. Cx.
-D.. D.. B.. B.. E.. Ab1 Ab1
-D.. D.. B.. B.. E.. A.. Ab1
-Dn. D.. E.. Eo. E.. E.. A..
-Dg2 Dg2 Dn. E.. E.. A.. A..
-open Village 2 4 E door
-open Village 2 5 S door
-open Village 5 3 S door
-open Village 1 3 N window
-open Village 7 7 E window
-open Village 7 4 S window
+F.. F.. F.. D.. D.. D.. Cl.
+F.. F.. F.. D23 D23 D.. C..
+A.. A.. F.. F.. E.. E.. C..
+A.. A.. F.. F65 F65 E.. Eh4
+A.. A.. F.. F65 Fj. E.. Eh4
+A.. A31 Bh2 Bh2 F.. Ey. E..
+A.. A31 B.. B.. B.. E.. E..
+open Village 7 2 E door
+open Village 7 5 N door
+open Village 7 5 E door
+person N Noel m
+person T Tinsel m
+person F Frosty m
+person P Pebble f
 person G Ginger m
 person S Santa m
-person D Dasher m
-person V Vixen f
-person T Tinsel m
-person N Noel m
 silent ? Toy_train m
-clue G dir N 1 1
-clue G is line col b
-clue S is beside n
-clue D dir G -1 -1
-clue D is in A|C
-clue V is line col o
-clue V is row 7
-clue T is sees n
-clue T is row 6
-clue N is beside x
-solution G=1:3:6 S=1:5:1 D=1:2:5 V=1:7:4 T=1:6:2 N=1:1:3 ?=1:4:7
+clue N notwith P
+clue T is front door
+clue T is in E
+clue F is in C
+clue F is line row 2
+clue P is beside y
+clue G dir N -1 0
+clue G is sees 3
+clue S alone
+clue S is row 5
+solution N=1:6:1 T=1:7:6 F=1:2:7 P=1:1:4 G=1:4:2 S=1:5:3 ?=1:3:5
 ''',
   '''
 case christmas-expert-073
@@ -21283,69 +21284,60 @@ title The Beloved Stocking in the Gym
 setting school_xmas
 lost stocking
 rule notouch
-area A Gym
-area B Library
-area C Canteen
-area D Snowy Yard
-area E Hall
-area F Classroom
+area A Classroom
+area B Gym
+area C Snowy Yard
+area D Hall
+area E Canteen
+area F Library
+kind k block blackboard
 kind m sit mat
-kind o block bookcase
-kind c sit chair
-kind l block long table
-kind t block table
 kind z sit sledge
 kind p sit corner bench
-kind d block desk
-kind q block bookshelf
+kind c sit chair
+kind u block counter
+kind t block table
+kind o block bookcase
 grid School 8 8
-E.. Ep5 E.. C.. C.. C.. C.. C..
-E.. Ep5 Ep5 C.. C.. C.. C.. C..
-E.. E.. D.. C.. Ct. C.. Cl3 C..
-D.. Dz. D.. Dz. C.. C.. Cl3 C..
-F.. F.. F.. Fd. Cl4 Cl4 C.. C..
-F.. Fq. F.. A.. Am. A.. B.. Bo1
-Fd. F.. F.. B.. B.. Bc. B.. Bo1
-Bo2 Bo2 B.. B.. B.. B.. B.. B..
-open School 5 5 W door
-open School 6 4 N door
-open School 6 5 S door
-open School 6 6 N door
-open School 6 8 N door
-open School 7 4 W door
-open School 1 2 N window
-open School 1 7 N window
-open School 5 1 W window
-person G Ginger m
+F.. F.. F.. Fo5 A.. A.. Ak1 Ak1
+F.. Ft. F.. Fo5 F.. F.. A.. A..
+E.. F.. Eu3 E.. F.. F.. E.. E..
+E.. E.. Eu3 E.. E.. E.. Et. C..
+Eu4 Eu4 E.. E.. E.. E.. C.. C..
+D.. Dp2 Dp2 D.. D.. E.. Cz. Cz.
+D.. D.. Dp2 D.. D.. Bm. B.. B..
+D.. D.. D.. Dc. D.. B.. B.. B..
+open School 1 5 S door
+open School 5 7 N door
+open School 7 7 N door
+person T Tinsel m
 person F Frosty m
-person D Dasher m
-person V Vixen f
-person J Juniper f
-person M Mrs_Claus f
+person S Santa m
 person N Noel m
+person D Dasher m
+person B Blitzen m
+person P Pebble f
 silent ? Stocking m
-clue G dist J 6
-clue F is row 1
-clue D dir V -1 -1
-clue V only beside l
-clue J is beside o
-clue M is not sees m
-clue M is sees l
-clue N is line col q
-extra G is not sees o
-extra G is in F
-extra F is not sees l
-extra F is in C
-extra D is in D|E
-extra D is not sees z
-extra V is line col l
-extra V is line row l
-extra J is not sees c
-extra J is border
-extra M is row 2
-extra N is line col p
-extra N is line row d
-solution G=1:7:3 F=1:1:4 D=1:3:1 V=1:4:5 J=1:8:8 M=1:2:6 N=1:5:2 ?=1:6:7
+clue T alonewith N D
+clue T is front door
+clue F is in B|F
+clue S is line row c
+clue N is line col p
+clue D only beside t
+clue B dir D 1 1
+clue P is in E|F
+extra T is line row o
+extra F is in B|E
+extra F is not border
+extra S is in D|E
+extra S is not sees p
+extra N is in D|F
+extra N is in A|F
+extra D is row 3
+extra B is line col k
+extra B is in C|E
+extra P is row 5
+solution T=1:2:5 F=1:7:7 S=1:8:1 N=1:1:3 D=1:3:2 B=1:4:8 P=1:5:6 ?=1:6:4
 ''',
   '''
 case christmas-expert-081
@@ -22118,65 +22110,69 @@ setting cabin
 lost star
 rule notouch
 area A Kitchen
-area B Parlour
-area C Porch
+area B Snowy Yard
+area C Bedroom
 area D Pantry
-area E Hall
-area F Snowy Yard
-area G Bedroom
+area E Porch
+area F Hall
+area G Parlour
 kind o block stove
-kind i sit sofa
 kind c sit chair
-kind k block barrel
-kind x block fir tree
+kind m block hedge
 kind n block snow pile
-kind 7 sit sledge
-kind 6 block pine tree
-kind p block fence
 kind b sit bed
+kind e block crate
+kind h block bookcase
+kind x block fir tree
 grid Cabin 8 8
-E.. E.. F6. Fp2 Fp2 Fp2 F.. Fn.
-E.. E.. F.. Fn. F.. F.. F.. F..
-Ex. E.. F.. F.. F7. F.. F.. F..
-E.. F.. F.. F.. F.. F6. F.. F..
-F.. F.. F7. G.. A.. A.. D.. D..
-B.. B.. G.. G.. A.. Ao. D.. D..
-B.. Bi1 G.. Gb3 C.. Cc. Dk. D..
-B.. Bi1 G.. Gb3 C.. C.. Dk. D..
+D.. D.. Fh3 Fh3 F.. F.. Bn. B..
+De. D.. F.. F.. F.. C.. B.. B..
+D.. De. F.. C.. C.. C.. B.. B..
+E.. D.. E.. E.. Cb2 Cb2 C.. B..
+E.. E.. Ec. A.. Ac. Bm1 Bm1 B..
+E.. E.. E.. A.. Ao. A.. B.. B..
+E.. A.. A.. Ac. A.. A.. G.. G..
+Ec. A.. A.. A.. A.. G.. G.. Gx.
 open Cabin 2 2 E door
-open Cabin 5 3 S door
-open Cabin 5 6 N door
-open Cabin 5 6 E door
-open Cabin 7 2 E door
-open Cabin 1 2 N window
+open Cabin 1 7 W door
+open Cabin 3 4 W door
+open Cabin 2 7 W door
+open Cabin 4 3 N door
+open Cabin 8 2 W door
+open Cabin 5 5 N door
+open Cabin 6 8 S door
+open Cabin 7 6 S door
+person V Vixen f
+person S Santa m
+person F Frosty m
 person M Mrs_Claus f
 person J Juniper f
-person P Pebble f
 person B Blitzen m
-person S Santa m
-person D Dasher m
-person F Frosty m
+person N Noel m
 silent ? Star m
-clue M is not sees n
+clue V is line col e
+clue S is not beside o
+clue S is not sees c
+clue F is row 3
+clue M is in B|D
 clue J dir F -1 0
-clue J is in C|G
-clue P dist F 7
-clue P others f 1
-clue B only beside b
-clue S is not in A
-clue D is line col n
-clue D is sees 7
-clue F offset J * 1
-extra M is not sees o
-extra M is in D|E
-extra J is sees b
-extra P is in A|E
-extra B is line col 7
-extra S is in D
-extra S is sees k
-extra F is not sees x
-extra F is beside c
-solution M=1:1:2 J=1:5:4 P=1:4:1 B=1:8:3 S=1:6:7 D=1:3:8 F=1:7:5 ?=1:2:6
+clue J is not border
+clue B is in G
+clue N with F
+clue N is front door
+clue * count 1 on c
+extra V is sees c
+extra V is in E|F
+extra S is col 4
+extra F is not sees h
+extra F is in B
+extra M is in D|G
+extra M is line row n
+extra J is sees e
+extra B is sees x
+extra B is line row x
+extra N is not sees n
+solution V=1:5:1 S=1:7:4 F=1:3:7 M=1:1:2 J=1:2:5 B=1:8:6 N=1:6:8 ?=1:4:3
 ''',
   '''
 case christmas-expert-094
@@ -22638,153 +22634,151 @@ case christmas-huge-001
 title The Wonderful Present in the Kitchen
 setting grandma
 lost present
-area A Snowy Garden
-area B Bedroom
-area C Living Room
-area D Kitchen
-area E Bathroom
-area F Hall
-area G Garage
-kind 3 block pine tree
-kind b sit bed
-kind r sit rug
-kind d sit sofa
-kind n block corner counter
+area A Bathroom
+area B Living Room
+area C Garage
+area D Snowy Garden
+area E Kitchen
+area F Bedroom
+area G Hall
 kind z block bathtub
-kind w block wardrobe
-kind p block plant
+kind g sit long sofa
+kind r sit rug
 kind a sit car
 kind 5 block crate
-kind 6 block bin
-kind v block ladder
+kind 4 block snow pile
+kind j block fence
+kind n block corner counter
+kind c sit chair
+kind s block shelf
+kind b sit bed
+kind w block wardrobe
+kind p block plant
 grid Grandma's_House 10 10
-G.. G5. E.. E.. E.. Er. E.. E.. A3. A3.
-G.. E.. Ez4 Ez4 E.. E.. Ew5 Ew5 A.. A..
-G.. G.. G.. E.. Er. E.. E.. E.. A.. A..
-G.. Gv7 G.. G.. E.. B.. B.. E.. Bb1 B..
-G.. Gv7 G.. G.. E.. B.. B.. B.. Bb1 B..
-G.. Gv7 G.. G5. G6. Br. B.. B.. B.. B..
-Ga6 Ga6 G.. G.. G.. F.. F.. F.. D.. D..
-G.. G.. G.. C.. C.. C.. Fp. Fp. F.. D..
-G.. G.. G.. G.. C.. Cd2 C.. D.. Dn3 D..
-G.. G.. G6. G.. C.. Cd2 C.. Dn3 Dn3 D..
-open Grandma's_House 1 9 W door
-open Grandma's_House 4 9 W door
-open Grandma's_House 6 6 W door
-open Grandma's_House 6 10 S door
-open Grandma's_House 10 6 S window
-person P Pebble f
-person C Comet m
-person M Mrs_Claus f hat,scarf
-person D Dasher m hat
-person S Santa m scarf
-person F Frosty m hat,glasses
-person T Tinsel m glasses
-person B Blitzen m
-person J Juniper f hat
+C5. C.. C.. C.. C.. E.. E.. E.. E.. E..
+C.. C.. C5. C.. E.. E.. E.. E.. E.. En5
+C.. D.. Ca3 Ca3 E.. E.. Es. E.. En5 En5
+D.. D.. G.. C.. Gp. E.. En6 En6 E.. E..
+D.. D.. G.. G.. G.. Gw8 Ec. En6 Ec. E..
+D.. D.. G.. G.. G.. Gw8 E.. E.. Es. E..
+D.. D4. Gp. G.. A.. A.. A.. A.. E.. E..
+D.. D4. F.. F.. A.. Az1 Az1 A.. A.. B..
+D.. D.. F.. Fb7 Br. Bg2 Bg2 Bg2 B.. B..
+Dj4 Dj4 Dj4 Fb7 B.. B.. B.. B.. B.. B..
+open Grandma's_House 3 5 S door
+open Grandma's_House 7 6 N door
+open Grandma's_House 8 4 N door
+open Grandma's_House 8 5 W door
+open Grandma's_House 8 10 N door
+open Grandma's_House 10 5 W door
+open Grandma's_House 1 9 N window
+open Grandma's_House 10 10 S window
+person T Tinsel m hat
+person F Frosty m glasses
+person B Blitzen m glasses,scarf
+person G Ginger m hat,scarf
+person C Comet m scarf
+person D Dasher m glasses
+person V Vixen f hat,glasses
+person N Noel m glasses
+person M Mrs_Claus f
 silent ? Present m
-clue P is not sees b
-clue C with M
-clue C is line row z
-clue M dist P 9
-clue D is in C|E
-clue D is sees r
-clue S is line col z
-clue S only beside a
-clue F with P
-clue F is col 10
-clue T is beside d
-clue T is col 6
-clue B notwith P
-clue B others any 2
-clue J is sees 6
-extra P is in A|B
-extra P is line col 3
-extra C is in D|E
-extra M is not sees 3
-extra M is not sees w
-extra D is line col n
-extra F is in B|F
-extra B is beside v
-extra J is line col 5
-solution P=1:5:9 C=1:2:5 M=1:1:4 D=1:3:8 S=1:7:3 F=1:6:10 T=1:8:6 B=1:4:1 J=1:10:2 ?=1:9:7
+clue T dir M 1 1
+clue T is line row s
+clue F is beside n
+clue F is line row p
+clue B is line col r
+clue G dist M 8
+clue C notwith F
+clue D is in F|G
+clue D others any 1
+clue V is sees n
+clue V is row 3
+clue N is col 2
+clue N is beside j
+clue M is beside n x2
+extra T is not sees c
+extra F is not border
+extra B is not sees s
+extra B is not sees z
+extra G is not sees 4
+extra G is not sees p
+extra C is sees z
+extra C is in A|G
+extra D is not sees w
+extra M is line col g
+solution T=1:6:10 F=1:4:9 B=1:1:5 G=1:10:4 C=1:7:6 D=1:8:3 V=1:3:8 N=1:9:2 M=1:5:7 ?=1:2:1
 ''',
   '''
 case christmas-huge-002
 title The Treasured Star in the Luggage Car
 setting snowtrain
 lost star
-area A Second Class
-area B First Class
-area C Sleeper
-area D Engine
-area E Luggage Car
-area F Dining Car
+area A Engine
+area B Dining Car
+area C First Class
+area D Second Class
+area E Sleeper
+area F Luggage Car
+kind i block stove
+kind p block log pile
+kind q block coal heap
+kind t block table
+kind j sit corner bench
 kind c sit seat
 kind x sit bunk berth
 kind z block luggage rack
-kind l block suitcase
-kind w block wardrobe
-kind i block stove
-kind q block coal heap
-kind h block clothes rack
-kind v block sack
-kind r block dining table
+kind k block trunk
+kind d block ladder
 grid Snow_Train 10 10
-D.. Dc. D.. D.. Di. F.. F.. F.. B.. B..
-D.. D.. D.. Dq3 C.. C.. F.. F.. Fr. Bc.
-D.. D.. D.. Dq3 C.. C.. F.. F.. F.. Fc.
-D.. D.. D.. C.. C.. Cl. Cx1 C.. Fc. Fr.
-D.. D.. D.. C.. Cw2 Cw2 Cx1 C.. C.. C..
-D.. Cz. C.. C.. C.. C.. C.. C.. C.. C..
-E.. E.. Cz. Cl. E.. El. E.. E.. E.. Ev.
-E.. E.. E.. El. E.. E.. Ev. E.. Ac. A..
-Ez. E.. E.. E.. E.. E.. E.. E.. A.. A..
-E.. E.. E.. E.. E.. Ez. Eh4 Eh4 Ac. A..
-open Snow_Train 6 3 N door
-open Snow_Train 3 6 E door
-open Snow_Train 6 1 S door
-open Snow_Train 8 10 N door
-open Snow_Train 1 6 N window
-open Snow_Train 2 10 E window
-open Snow_Train 8 10 E window
-person J Juniper f
-person D Dasher m hat
-person B Blitzen m scarf
-person V Vixen f glasses
-person P Pebble f glasses
+A.. F.. F.. Fk. F.. F.. Fd6 Fd6 Fd6 F..
+A.. A.. Aq2 A.. E.. E.. F.. F.. F.. E..
+A.. A.. Aq2 A.. E.. E.. E.. E.. E.. Ez.
+A.. A.. A.. A.. E.. E.. E.. E.. Ez. E..
+A.. A.. A.. Ap1 A.. Ex5 Ex5 E.. E.. B..
+A.. A.. A.. Ap1 D.. D.. B.. E.. Bj3 Bj3
+A.. A.. A.. Ap1 D.. D.. B.. B.. Bt. Bj3
+A.. D.. D.. Ai. D.. D.. B.. B.. B.. B..
+Dj4 D.. D.. D.. D.. D.. B.. B.. B.. B..
+Dj4 Dj4 Dc. D.. C.. C.. Cc. C.. B.. Bt.
+open Snow_Train 10 5 S window
+person C Comet m glasses
+person V Vixen f scarf
+person N Noel m
+person G Ginger m
+person S Santa m
+person D Dasher m hat,scarf
 person M Mrs_Claus f hat,scarf
-person N Noel m hat,glasses
-person G Ginger m glasses
-person S Santa m hat
+person P Pebble f hat,scarf
+person J Juniper f hat,glasses
 silent ? Star m
-clue J is not sees w
-clue J is not beside x
-clue J is line row w
-clue D is in A|C
-clue D is row 8
-clue B is front door
-clue V is not on x
-clue P is on c
-clue M is in A|E
-clue M others m 2
-clue N dir V 0 -1
-clue N offset S 1 *
-clue G is not beside z
-clue S is sees c
-clue S is sees w
-clue * count 1 on c
-extra B is sees z
-extra B is in C|E
-extra V is not sees c
-extra V is not sees i
-extra P is in D|F
-extra P is border
-extra M is line col l
-extra N is not sees q
-extra G is in E
-extra G is not sees h
-solution J=1:5:9 D=1:8:10 B=1:7:1 V=1:6:8 P=1:1:2 M=1:9:6 N=1:4:7 G=1:10:4 S=1:3:5 ?=1:2:3
+clue C is in E
+clue V others hat 2
+clue N is col 3
+clue G dist J 4
+clue G is beside z
+clue S is row 3
+clue S only beside q
+clue D alonewith J
+clue D is sees t
+clue M is line col x
+clue M is row 7
+clue P dir D -1 -1
+clue J is not beside k
+clue * count 0 on j
+extra C is line col c
+extra C is sees z
+extra V is sees c
+extra V is in D|E
+extra N is not sees c
+extra N is not sees p
+extra G is not border
+extra D is line row j
+extra P is areacorner
+extra P is not sees t
+extra J is not sees k
+extra J is in B|F
+solution C=1:4:7 V=1:10:4 N=1:1:3 G=1:5:9 S=1:3:2 D=1:9:10 M=1:7:6 P=1:6:5 J=1:8:8 ?=1:2:1
 ''',
   '''
 case christmas-huge-003
@@ -22937,78 +22931,85 @@ solution F=1:10:4 G=1:3:9 D=1:4:1 P=1:8:7 J=1:9:5 M=1:7:3 N=1:2:6 V=1:5:2 S=1:6:
 ''',
   '''
 case christmas-huge-005
-title The Magic Candy Cane in the Pantry
+title The Magic Candy Cane in the Hall
 setting cabin
 lost candy_cane
-area A Pantry
-area B Parlour
+area A Bedroom
+area B Pantry
 area C Kitchen
-area D Bedroom
+area D Porch
 area E Snowy Yard
-area F Porch
-area G Hall
-kind s block shelf
-kind w block corner counter
-kind 3 block piano
-kind r sit rug
-kind d block long table
-kind 5 sit corner bench
-kind t block table
+area F Hall
+area G Parlour
 kind b sit bed
+kind c sit chair
+kind e block crate
+kind o block stove
+kind 0 block log pile
 kind n block snow pile
-kind 7 sit sledge
 kind l block lantern
+kind v sit long bench
+kind m block hedge
+kind z sit long rug
+kind x block fir tree
+kind 8 block bookshelf
+kind 3 block piano
+kind a sit armchair
 grid Cabin 10 10
-G.. G.. E7. E.. E.. E.. E.. A.. A.. Aw1
-G.. Gr. E.. E.. En. E7. A.. A.. Aw1 Aw1
-G.. G.. E.. En. E.. E.. A.. A.. As. A..
-G.. G.. G.. Gr. D.. D.. D.. A.. A.. A..
-D.. Dr. D.. D.. Db6 Db6 C.. F.. F.. F..
-Br. Db7 D.. D.. D.. C.. Cd4 Cd4 F.. F..
-B32 Db7 D.. C55 Ct. C.. Ct. C.. F.. Fl.
-B32 B.. C.. C55 C55 C.. C.. C.. C.. C..
-B.. B.. C.. C.. Cw3 Cw3 C.. C.. C.. C..
-B.. B.. B.. C.. Cw3 C.. C.. C.. C.. C..
-open Cabin 5 4 N door
-open Cabin 4 8 S door
-open Cabin 5 1 W window
-person C Comet m glasses
-person P Pebble f glasses
-person B Blitzen m
-person M Mrs_Claus f
-person S Santa m glasses
-person J Juniper f
-person G Ginger m hat
-person N Noel m
-person T Tinsel m scarf
+D.. Dv3 D.. A.. A.. A.. A.. A.. A.. A..
+D.. Dv3 D.. A.. A.. Dn. D.. Ab1 Ab1 Ac.
+D.. Dv3 D.. D.. D.. D.. D.. D.. Dl. D..
+G.. G.. D.. D.. D02 D02 D02 D.. D.. D..
+G.. G36 D.. F.. D.. D.. D.. D.. D.. Dn.
+G.. G36 Fx. F.. F.. F.. F.. Dl. D.. D..
+Ga. Ga. F.. F.. Fz5 Fz5 Fz5 F.. F.. E..
+G.. G.. G.. F.. F8. F.. F8. E.. E.. E..
+C.. C.. C.. F.. B.. B.. E.. E.. Em4 E..
+C.. Co. C.. F.. B.. B.. Be. Em4 Em4 E..
+open Cabin 5 3 E door
+open Cabin 6 3 W door
+open Cabin 9 3 E door
+open Cabin 7 1 W window
+open Cabin 10 1 W window
+open Cabin 10 4 S window
+person J Juniper f glasses
+person N Noel m hat
+person V Vixen f
+person T Tinsel m glasses,scarf
+person P Pebble f scarf
+person G Ginger m scarf
+person M Mrs_Claus f hat,scarf
+person D Dasher m
+person C Comet m hat
 silent ? Candy_cane m
-clue C is front door
-clue P dir M 0 1
-clue B only beside b
-clue M is in A|D
-clue M is areacorner
-clue S is in A|G
-clue S is not sees r
-clue J is col 3
-clue J is line row 5
-clue G is in A
-clue G is line row 7
-clue N is in C|E
-clue T is on 5
-clue * count 0 on r
-clue * count 0 on b
-extra C is line col d
-extra P is not sees 5
-extra P is in B|C
-extra B is line col n
-extra B is line row b
-extra M is not sees s
-extra S is in B|G
-extra G is border
-extra N is in C|D
-extra N is line col b
-extra T is beside t
-solution C=1:5:8 P=1:9:10 B=1:6:5 M=1:2:7 S=1:3:1 J=1:8:3 G=1:1:9 N=1:10:6 T=1:7:4 ?=1:4:2
+clue J is in E
+clue N dist M 8
+clue N others glasses 1
+clue N is line col 8
+clue V offset P 2 *
+clue T is sees 0
+clue P dir N 0 1
+clue P is line row v
+clue G is in A|B
+clue G is not beside b
+clue M is line col a
+clue D is col 7
+clue C with D
+clue * count 1 on a
+extra J is row 9
+extra J is beside m
+extra V is in C|D
+extra V is in D|F
+extra T is not border
+extra T is line col n
+extra P is in A|F
+extra G is sees c
+extra M is in B|G
+extra M is beside a
+extra D is in F
+extra C is in F|G
+extra C is not sees x
+solution J=1:9:8 N=1:3:5 V=1:4:3 T=1:5:6 P=1:2:9 G=1:1:10 M=1:8:2 D=1:6:7 C=1:10:4 ?=1:7:1
 ''',
   '''
 case christmas-huge-006
@@ -23531,70 +23532,76 @@ case christmas-huge-013
 title The Special Mitten in the Living Room
 setting grandma
 lost mitten
-area A Snowy Garden
-area B Bathroom
-area C Kitchen
+area A Bathroom
+area B Bedroom
+area C Snowy Garden
 area D Garage
-area E Hall
-area F Living Room
-area G Bedroom
-kind j block fence
-kind c sit chair
-kind 3 block pine tree
+area E Kitchen
+area F Hall
+area G Living Room
 kind z block bathtub
-kind k block kitchen worktop
+kind b sit bed
+kind r sit rug
+kind 8 sit sledge
 kind a sit car
 kind 7 block paint pot
-kind q block bookshelf
-kind f sit corner sofa
-kind t block table
-kind b sit bed
+kind 5 block crate
+kind k block kitchen worktop
+kind 1 sit corner bench
+kind p block plant
+kind w block wardrobe
+kind i sit long bench
+kind d sit sofa
 grid Grandma's_House 10 10
-D.. D.. D.. Da4 Da4 D.. D.. D.. F.. F..
-D.. D.. D.. D.. D.. D.. A.. A.. F.. F..
-D.. D7. D7. A.. A3. A.. A.. A.. F.. F..
-D.. A.. A3. A.. A.. A.. A.. F.. Ft. Ff5
-A.. A.. Ac. Aj1 Aj1 Aj1 A.. F.. Ff5 Ff5
-A.. A.. A.. A.. A.. A.. A.. G.. F.. F..
-C.. A.. A.. A.. Ac. A.. G.. G.. F.. Gb6
-Ck3 C.. E.. E.. Eq. A.. G.. G.. G.. Gb6
-Ck3 C.. C.. E.. Bz2 Bz2 G.. G.. G.. G..
-C.. C.. C.. E.. B.. B.. B.. B.. B.. Gc.
+G.. Gd9 A.. F.. Fp. F.. F.. Fw8 F.. F..
+G.. Gd9 Az1 F.. Fi7 Fi7 Fi7 Fw8 F.. F..
+G.. A.. Az1 Fw6 Fw6 F.. F.. Fp. E.. E..
+B.. Br. F.. F.. F.. F.. Ek4 Ek4 E.. E..
+B.. B.. F.. F.. F.. E.. E.. E.. E.. E..
+B.. B.. Bb2 F.. E.. E.. E.. E.. E.. E..
+B.. B.. Bb2 D.. D.. D.. E.. E.. E15 E15
+B.. B.. D.. D.. D5. D.. C8. E.. E15 E..
+D7. D7. D.. D.. D.. D.. C.. C8. C.. C..
+Da3 Da3 D.. D.. D.. D.. D.. C.. C.. C..
+open Grandma's_House 8 2 E door
+open Grandma's_House 7 5 N door
+open Grandma's_House 9 7 W door
+open Grandma's_House 2 10 E window
+open Grandma's_House 4 10 E window
+open Grandma's_House 10 1 W window
+person M Mrs_Claus f hat,glasses
+person G Ginger m hat
+person J Juniper f
+person F Frosty m hat,scarf
+person T Tinsel m hat,glasses,scarf
+person D Dasher m hat
+person B Blitzen m scarf
 person C Comet m hat
-person D Dasher m scarf
-person F Frosty m hat
-person B Blitzen m hat,glasses
-person G Ginger m
-person T Tinsel m glasses,scarf
-person V Vixen f hat
-person M Mrs_Claus f glasses
-person N Noel m scarf
+person N Noel m hat,scarf
 silent ? Mitten m
-clue C is col 2
-clue D dist M 8
-clue D alonewith C F
-clue F dist D 7
-clue B is beside k
-clue G alone
-clue G is line col c
-clue T is line row c
-clue T alonewith M
-clue V is row 2
-clue M is on f
-clue N others f 1
-extra C is not sees c
-extra C is not sees 3
-extra D is not sees a
-extra F is in A|D
-extra F is in A|G
-extra B is line col k
-extra G is line col q
-extra T is in E|F
-extra V is sees a
-extra M is border
-extra N is in D|E
-extra N is in B|D
-solution C=1:6:2 D=1:8:6 F=1:3:8 B=1:7:1 G=1:10:5 T=1:5:9 V=1:2:4 M=1:4:10 N=1:1:7 ?=1:9:3
+clue M dir F -1 -1
+clue M is line row b
+clue G is line col i
+clue J only beside 5
+clue F others scarf 1
+clue T dir D -1 1
+clue T is on i
+clue D is line row 7
+clue D is front door
+clue B is col 9
+clue C is sees r
+clue N is sees d
+extra M is in E
+extra G is line row a
+extra J is not sees 8
+extra J is line col w
+extra F is not sees w
+extra F is not sees 5
+extra T is not sees p
+extra B is not sees k
+extra B is sees 1
+extra C only beside r
+solution M=1:6:8 G=1:10:5 J=1:8:4 F=1:7:10 T=1:2:7 D=1:9:6 B=1:3:9 C=1:5:2 N=1:1:1 ?=1:4:3
 ''',
   '''
 case christmas-huge-014
@@ -24532,79 +24539,83 @@ solution S=1:5:10 J=1:3:6 N=1:2:2 T=1:1:5 V=1:7:8 C=1:10:7 D=1:9:9 F=1:8:1 P=1:6
 ''',
   '''
 case christmas-huge-026
-title The Lucky Wreath in the Luggage Car
+title The Lucky Wreath in the Second Class
 setting snowtrain
 lost wreath
-area A First Class
+area A Second Class
 area B Dining Car
 area C Sleeper
-area D Second Class
+area D Engine
 area E Luggage Car
-area F Engine
-kind c sit seat
-kind h block clothes rack
-kind s block fir tree
-kind g block long table
-kind x sit bunk berth
+area F First Class
+kind y sit seat pair table
 kind z block luggage rack
-kind j sit corner bench
+kind r block dining table
+kind e block corner counter
+kind x sit bunk berth
 kind l block suitcase
-kind k block trunk
+kind w block wardrobe
 kind i block stove
 kind q block coal heap
+kind t block table
 grid Snow_Train 10 10
-Bg2 Bg2 B.. B.. Ek. Ez. E.. Ez. E.. E..
-C.. Bc. B.. B.. B.. E.. E.. Eh5 Eh5 E..
-C.. Cz. C.. B.. B.. B.. E.. E.. E.. E..
-C.. C.. C.. D.. D.. D.. Eh6 Eh6 E.. E..
-C.. C.. C.. Cx3 Dz. D.. D.. Ek. E.. E..
-Ac. A.. A.. Cx3 Dz. Dc. Dj4 Dj4 E.. E..
-A.. A.. A.. Fq7 D.. D.. D.. Dj4 D.. Dl.
-A.. A.. As. Fq7 D.. D.. D.. D.. D.. Dl.
-A.. Ah1 Ah1 F.. D.. D.. D.. D.. D.. D..
-A.. Ac. A.. Fi. F.. F.. F.. F.. D.. Dc.
-open Snow_Train 3 5 S door
-open Snow_Train 5 4 E door
-open Snow_Train 9 7 S door
-open Snow_Train 6 1 W window
-open Snow_Train 10 8 S window
-person N Noel m
-person D Dasher m hat,glasses,scarf
-person J Juniper f hat,glasses,scarf
-person M Mrs_Claus f hat,scarf
-person B Blitzen m
-person S Santa m
-person T Tinsel m glasses
+Br. B.. B.. A.. A.. A.. A.. Ay1 Ay1 C..
+F.. B.. B.. B.. A.. A.. Az. C.. A.. C..
+F.. B.. Br. B.. B.. B.. Cw6 Cw6 C.. C..
+Ft. F.. B.. B.. B.. Be2 Be2 C.. Cx3 C..
+F.. F.. D.. Dq7 Di. Be2 Cz. C.. Cx3 C..
+F.. Fy8 D.. Dq7 D.. Cz. C.. C.. C.. C..
+F.. Fy8 D.. D.. D.. C.. C.. C.. C.. C..
+E.. E.. E.. E.. E.. C.. C.. C.. Cx4 Cx4
+E.. E.. E.. E.. Cw5 Cw5 C.. C.. C.. C..
+El. E.. E.. El. C.. C.. C.. C.. Cl. C..
+open Snow_Train 1 1 S door
+open Snow_Train 4 7 S door
+open Snow_Train 6 3 W door
+open Snow_Train 6 6 W door
+open Snow_Train 7 3 S door
+open Snow_Train 10 5 W door
+open Snow_Train 1 3 N window
+open Snow_Train 10 5 S window
+open Snow_Train 10 4 S window
+person J Juniper f glasses
+person M Mrs_Claus f hat,glasses
+person T Tinsel m hat,scarf
+person P Pebble f hat
+person F Frosty m hat,scarf
+person D Dasher m glasses
+person C Comet m hat,glasses,scarf
 person V Vixen f scarf
-person P Pebble f scarf
+person B Blitzen m
 silent ? Wreath m
-clue N dir B 1 1
-clue N only beside z
-clue N notwith T
-clue D is not sees z
-clue D is areacorner
-clue D is in A|E
-clue J is not in D
-clue M with J
-clue M is front window
-clue B is not beside l
-clue S dist D 13
-clue T dir J -1 0
-clue V is not sees j
-clue V is not beside h
-clue P is line col s
-clue * more A C
-extra J is in A|F
-extra J is in D|F
-extra B is in B|C
-extra B is sees z
-extra S is in E|F
-extra S is row 2
-extra T is beside h
-extra T is in D|E
-extra V is line col g
-extra P is in B|D
-solution N=1:5:6 D=1:6:1 J=1:9:4 M=1:10:8 B=1:3:5 S=1:2:10 T=1:4:9 V=1:7:2 P=1:1:3 ?=1:8:7
+clue J is in A|D
+clue M only beside z
+clue T dist C 13
+clue T alonewith P F
+clue P is not sees r
+clue F is col 6
+clue D is sees q
+clue D alone
+clue C only beside l
+clue V is beside q
+clue B is not sees w
+clue * more A B
+extra J is not sees i
+extra J is in A
+extra M is in A|F
+extra T is line row q
+extra P is in C
+extra P is sees w
+extra F is in C|E
+extra F is beside w
+extra D is not sees y
+extra C is line col l
+extra C is in D|E
+extra V is not sees z
+extra V is line row y
+extra B is in A|B
+extra B is line row r
+solution J=1:2:9 M=1:1:7 T=1:5:10 P=1:4:8 F=1:10:6 D=1:6:2 C=1:9:1 V=1:7:4 B=1:3:5 ?=1:8:3
 ''',
   '''
 case christmas-huge-027
@@ -24912,77 +24923,72 @@ case christmas-huge-031
 title The Lucky Mitten in the Hay Loft
 setting stable
 lost mitten
-area A Tack Room
-area B Sleigh Shed
-area C Paddock
-area D Pine Wood
-area E Stalls
-area F Hay Loft
-area G Frozen Pond
-kind b sit long bench
-kind u sit stool
+area A Sleigh Shed
+area B Tack Room
+area C Hay Loft
+area D Paddock
+area E Frozen Pond
+area F Stalls
+area G Pine Wood
 kind g sit sleigh
-kind t block trough
-kind l block lantern
-kind e block pine tree
-kind m sit fallen tree
+kind k block sack
+kind q block crate
 kind h sit hay bale
 kind a block ladder
 kind s sit haystack
 kind z block feed bin
-kind x block reeds
+kind f block fence
+kind n block snow pile
+kind i block ice hole
+kind y sit sledge
+kind e block pine tree
 grid Stable 10 10
-F.. Ab1 Ab1 Ab1 A.. Au. A.. G.. G.. G..
-F.. A.. A.. A.. A.. A.. A.. G.. G.. G..
-F.. F.. Fh. F.. F.. F.. C.. C.. G.. E..
-Fz8 Fz8 Fs7 F.. Fa5 F.. C.. C.. Gx9 Eh.
-F.. F.. Fs7 F.. Fa5 F.. C.. C.. Gx9 Gx9
-F.. F.. F.. F.. Fa5 F.. Ct3 Cl. C.. C..
-F.. F.. F.. Fs6 F.. Fh. Ct3 C.. C.. C..
-F.. B.. B.. Fs6 F.. D.. Dm4 Dm4 Dm4 D..
-Bg2 B.. F.. F.. F.. F.. D.. D.. D.. D..
-Bg2 B.. B.. B.. B.. F.. De. D.. D.. D..
-open Stable 5 7 W door
-open Stable 8 2 N door
-open Stable 8 6 S door
-open Stable 1 6 N window
-open Stable 4 10 E window
-open Stable 10 3 S window
-person M Mrs_Claus f hat,scarf
-person V Vixen f glasses
-person F Frosty m glasses
-person G Ginger m glasses
-person S Santa m hat
-person N Noel m hat
-person J Juniper f hat,glasses
-person T Tinsel m hat,scarf
+C.. C.. C.. Ca2 C.. Ch. Ch. C.. C.. C..
+Cs3 Cs3 Cz4 Ca2 C.. C.. C.. C.. C.. C..
+C.. C.. Cz4 Ca2 Ak. C.. C.. C.. E.. Ei.
+C.. C.. C.. C.. A.. E.. E.. E.. Ey. Ei.
+D.. Dn. C.. C.. A.. A.. E.. E.. E.. E..
+D.. D.. A.. A.. A.. Ey. E.. E.. E.. E..
+D.. D.. D.. Ag1 Ag1 A.. A.. A.. A.. E..
+D.. D.. D.. Ge. G.. B.. A.. A.. A.. E..
+Df5 Df5 Df5 G.. Ge. Bq. Ak. A.. A.. A..
+D.. D.. D.. G.. G.. B.. F.. Fh. F.. A..
+person B Blitzen m glasses,scarf
 person P Pebble f hat
+person S Santa m hat
+person V Vixen f hat,scarf
+person T Tinsel m scarf
+person G Ginger m hat,glasses
+person F Frosty m hat,glasses
+person J Juniper f scarf
+person N Noel m scarf
 silent ? Mitten m
-clue M is sees a
-clue M is on s
-clue V is not in G
-clue F dist M 9
-clue F is in C|F
-clue G offset V -2 *
-clue G is areacorner
-clue S with J
-clue N is corner
-clue J is line col b
-clue J is row 4
-clue T others f 3
-clue T is sees s
-clue P is line row a
-extra V is in C
-extra V is sees t
-extra F is not sees h
-extra G is in G
-extra S is not sees s
-extra S is not sees x
-extra N is in B|D
-extra T is col 5
-extra P is in F
-extra P is row 6
-solution M=1:5:3 V=1:3:7 F=1:7:10 G=1:1:8 S=1:9:6 N=1:10:1 J=1:4:4 T=1:8:5 P=1:6:2 ?=1:2:9
+clue B dist T 14
+clue P others glasses 1
+clue P is beside k
+clue S dist B 5
+clue S is col 8
+clue V only beside g
+clue T is not in G
+clue G offset F * -1
+clue G is beside s
+clue F is line col z
+clue J is line row y
+clue N is line col e
+clue N others f 1
+extra B is line row e
+extra B is line row f
+extra P is not sees g
+extra S is in E|F
+extra V is not sees k
+extra T is line row i
+extra T is line row z
+extra G is line row h
+extra F is not sees a
+extra F is not sees z
+extra J is line col a
+extra N is line col k
+solution B=1:9:9 P=1:8:7 S=1:5:8 V=1:7:6 T=1:3:1 G=1:1:2 F=1:10:3 J=1:4:4 N=1:2:5 ?=1:6:10
 ''',
   '''
 case christmas-huge-032
@@ -25068,78 +25074,80 @@ case christmas-huge-033
 title The Snowy Snow Globe in the Town Hall
 setting wintertown
 lost snow_globe
-area A Carol Hall
-area B Christmas Market
-area C Snowy Park
-area D Clock Square
-area E Chocolate Shop
-area F Toy Shop
-area G Town Hall
-kind k sit long bench
-kind h sit chair
+area A Christmas Market
+area B Chocolate Shop
+area C Carol Hall
+area D Toy Shop
+area E Snowy Park
+area F Town Hall
+area G Clock Square
 kind s block stall
-kind b sit bench
-kind d sit wagon
-kind n block snow pile
-kind u block clock
 kind z block counter
-kind t block table
-kind y block display case
-kind a block sack
+kind e block shelf
+kind k sit long bench
 kind f block fir tree
+kind y block display case
+kind w block hedge
+kind b sit bench
+kind j block pine tree
+kind h sit chair
+kind u block clock
+kind n block snow pile
 grid Winter_Town 10 10
-Gf. G.. G.. G.. A.. A.. A.. A.. B.. Bs.
-E.. E.. G.. G.. A.. A.. A.. A.. B.. B..
-E.. E.. E.. Ey4 A.. A.. A.. Ah. B.. B..
-Et. E.. E.. Ey4 E.. A.. A.. Ak1 B.. B..
-E.. E.. E.. E.. F.. A.. A.. Ak1 B.. Bb.
-E.. Et. Ez3 Ez3 F.. D.. D.. Ak1 B.. B..
-F.. Fy5 F.. F.. F.. Du. D.. Bd2 Bd2 B..
-Fa. Fy5 F.. F.. F.. D.. Cn. C.. B.. Bs.
-F.. F.. Fa. F.. F.. D.. C.. C.. Cn. C..
-F.. Fy6 Fy6 F.. F.. F.. C.. Cb. C.. C..
-open Winter_Town 1 1 W window
-open Winter_Town 5 1 W window
-open Winter_Town 10 3 S window
-person N Noel m hat,scarf
-person F Frosty m hat,glasses
+E.. E.. C.. C.. C.. B.. B.. D.. Dy3 Dy3
+E.. E.. E.. C.. C.. C.. B.. D.. D.. D..
+E.. E.. Ej. E.. Cf. C.. Bz1 Bz1 B.. B..
+Eb. E.. E.. E.. Ck2 C.. B.. B.. Be. B..
+E.. E.. Ew5 Ew5 Ck2 C.. As. As. A.. A..
+E.. Ek4 Ew5 C.. Ck2 F.. A.. G.. G.. G..
+E.. Ek4 E.. E.. F.. Fh. A.. Gk6 G.. G..
+Eb. Ek4 F.. F.. Fh. F.. A.. Gk6 G.. G..
+E.. E.. E.. F.. G.. G.. G.. Gk6 G.. Gu.
+E.. E.. G.. G.. G.. G.. G.. G.. Gf. Gn.
+open Winter_Town 1 7 E door
+open Winter_Town 5 7 N door
+open Winter_Town 5 7 W door
+open Winter_Town 7 4 S door
+open Winter_Town 8 6 S door
+open Winter_Town 1 8 N window
+person M Mrs_Claus f glasses
+person J Juniper f glasses,scarf
 person P Pebble f scarf
-person V Vixen f scarf
-person M Mrs_Claus f glasses,scarf
-person C Comet m glasses
-person D Dasher m hat
-person T Tinsel m
-person J Juniper f scarf
+person T Tinsel m glasses
+person F Frosty m scarf
+person B Blitzen m hat,scarf
+person S Santa m glasses
+person G Ginger m glasses
+person D Dasher m hat,glasses,scarf
 silent ? Snow_globe m
-clue N offset V * -3
-clue F is line row k
-clue F is areacorner
-clue P offset T * -1
-clue P is line row y
-clue V is line row t
-clue M alonewith N
-clue M is col 2
-clue C is in A|C
-clue D is not sees b
-clue T only beside u
-clue J is in B|D
-clue * more A F
-clue * group scarf not border
-extra N is col 4
-extra N is in E|F
-extra F is not sees u
-extra P is not sees k
-extra V is in A|F
-extra V is in A|E
-extra M is in F|G
-extra C is in C|E
-extra C is sees b
-extra D is in A
-extra D is sees h
-extra T is line col u
-extra J is in B|F
-extra J is not sees s
-solution N=1:7:4 F=1:6:1 P=1:3:5 V=1:4:7 M=1:9:2 C=1:10:10 D=1:1:8 T=1:8:6 J=1:2:9 ?=1:5:3
+clue M dir F 1 1
+clue M is line col k
+clue J is beside f
+clue P with F
+clue T is row 2
+clue F is in C|D
+clue F is beside k
+clue B alone
+clue S offset P * -2
+clue S others f 1
+clue G is sees h
+clue G is areacorner
+clue D is sees s
+clue * count 1 on b
+extra M is not sees h
+extra J is in A|G
+extra P is sees f
+extra P is line row w
+extra T is not sees z
+extra T is in E
+extra F is not sees s
+extra B is line col u
+extra B is in B|E
+extra S is in C|G
+extra G is line row b
+extra D is not sees f
+extra D is not border
+solution M=1:10:8 J=1:9:9 P=1:5:5 T=1:2:2 F=1:6:4 B=1:3:10 S=1:1:3 G=1:8:6 D=1:7:7 ?=1:4:1
 ''',
   '''
 case christmas-huge-034
@@ -25390,410 +25398,401 @@ case christmas-huge-037
 title The Wonderful Toy Drum in the Bedroom
 setting grandma
 lost toy_drum
-area A Bathroom
-area B Hall
-area C Living Room
-area D Snowy Garden
-area E Bedroom
-area F Garage
-area G Kitchen
+area A Hall
+area B Kitchen
+area C Bathroom
+area D Living Room
+area E Garage
+area F Bedroom
+area G Snowy Garden
+kind w block wardrobe
+kind n block corner counter
 kind z block bathtub
 kind p block plant
-kind w block wardrobe
-kind x block clothes rack
-kind q block bookshelf
 kind r sit rug
 kind g sit long sofa
+kind 2 block fir tree
 kind e sit armchair
-kind h block hedge
-kind b sit bed
 kind a sit car
-kind k block kitchen worktop
-kind t block table
+kind 9 block tool bench
+kind 7 block paint pot
+kind b sit bed
+kind c sit chair
+kind 4 block snow pile
 grid Grandma's_House 11 11
-Ce. C.. C.. C.. C.. C.. C.. C.. Bx4 Bx4 B..
-C.. C.. C.. C.. B.. B.. Bq. B.. B.. Bp. B..
-Cg5 C.. C.. C.. Bp. B.. B.. B.. Br. B.. B..
-Cg5 C.. C.. Ce. B.. B.. B.. B.. B.. B.. B..
-Cg5 C.. C.. C.. A.. A.. Ap. A.. A.. Aw2 Aw2
-C.. C.. C.. E.. Er. Aw3 Az1 Az1 A.. A.. A..
-E.. E.. E.. E.. E.. Aw3 Ap. G.. A.. A.. A..
-E.. Eb7 Eb7 E.. E.. A.. Gka G.. G.. A.. A..
-E.. E.. E.. E.. E.. F.. Gka G.. G.. Gt. A..
-Ew8 Ew8 E.. E.. D.. F.. G.. G.. G.. A.. A..
-D.. D.. Dh6 Dh6 D.. Fa9 Fa9 F.. F.. F.. F..
-open Grandma's_House 2 6 N door
-open Grandma's_House 6 1 S door
-open Grandma's_House 5 7 N door
-open Grandma's_House 7 9 S door
-open Grandma's_House 11 3 N door
-open Grandma's_House 7 1 W window
-person C Comet m glasses,scarf
-person D Dasher m hat
-person J Juniper f
+C.. C.. Cw4 D2. D.. D.. D.. G4. G.. G4. Bn2
+Cp. C.. Cw4 D.. D.. D.. D.. G.. G.. Bn2 Bn2
+C.. C.. C.. D.. D.. D.. De. G.. G.. B.. B..
+F.. C.. C.. C.. Dg6 D.. D.. A.. Gc. G.. B..
+F.. Cr. C.. D.. Dg6 D.. A.. Aw1 G.. E.. B..
+Fb9 Cz3 C.. C.. Dg6 D.. A.. Aw1 A.. E.. B..
+Fb9 Cz3 C.. C.. C.. C.. A.. A.. E.. E.. B..
+F.. F.. Fc. C.. C.. C.. A.. A.. Ea7 E.. E..
+F.. F.. Fc. C.. C.. C.. A.. E.. Ea7 E.. E..
+F.. F.. C.. C.. Cp. C.. C.. E.. E.. E.. E..
+F.. F.. Cw5 Cw5 Cr. C.. C.. E.. E98 E98 E7.
+open Grandma's_House 4 8 W door
+open Grandma's_House 9 7 S door
+open Grandma's_House 11 7 E door
+open Grandma's_House 11 6 S window
+open Grandma's_House 1 7 N window
+open Grandma's_House 11 11 S window
+person V Vixen f scarf
+person D Dasher m scarf
+person T Tinsel m scarf
 person F Frosty m
-person G Ginger m glasses,scarf
-person V Vixen f
-person M Mrs_Claus f glasses
-person S Santa m hat,glasses
-person N Noel m hat,glasses
-person B Blitzen m hat,glasses,scarf
+person C Comet m hat
+person G Ginger m
+person J Juniper f
+person M Mrs_Claus f
+person P Pebble f hat,scarf
+person S Santa m hat
 silent ? Toy_drum m
-clue C is sees k
-clue D is in A|G
-clue J is not sees k
-clue F is line col t
-clue F is beside r
-clue G dist N 13
-clue V is beside g
-clue M others f 1
-clue M is line row t
-clue M is beside b
-clue S is line row r
-clue S is front door
-clue N with V
-clue B is not sees p
-clue B only beside w
-extra C is line col z
-extra C is not sees t
-extra D is not sees w
-extra D is areacorner
-extra J is not sees e
-extra J is line col h
-extra G is not sees h
-extra G is sees a
-extra V is sees e
-extra N is not sees a
-extra N is in C|G
-extra B is in A|D
-solution C=1:10:7 D=1:5:5 J=1:7:4 F=1:3:10 G=1:11:11 V=1:4:2 M=1:9:3 S=1:6:1 N=1:1:8 B=1:8:6 ?=1:2:9
+clue V dist M 2
+clue D is sees n
+clue T alone
+clue T is in A|G
+clue F is not beside c
+clue C is sees 2
+clue G is line row c
+clue G is in B|G
+clue J only on g
+clue M is line col 4
+clue P with F
+clue P only beside b
+clue S is beside 2
+clue * more G A
+extra V is not sees r
+extra V is col 7
+extra D only beside n
+extra T is not sees 4
+extra F is not sees z
+extra F is not sees 2
+extra C is row 1
+extra C is not sees e
+extra J is line row w
+extra M is in B|E
+extra M is beside a
+solution V=1:10:7 D=1:3:10 T=1:5:9 F=1:11:2 C=1:1:6 G=1:4:11 J=1:6:5 M=1:9:8 P=1:8:1 S=1:2:4 ?=1:7:3
 ''',
   '''
 case christmas-huge-038
-title The Enchanted Present in the First Class
+title The Enchanted Present in the Engine
 setting snowtrain
 lost present
-area A Sleeper
+area A Second Class
 area B Dining Car
 area C First Class
 area D Luggage Car
 area E Engine
-area F Second Class
-kind x sit bunk berth
-kind t block table
-kind j sit corner bench
-kind s block fir tree
+area F Sleeper
 kind c sit seat
+kind r block dining table
+kind u block counter
+kind s block fir tree
+kind g block long table
 kind y sit seat pair table
-kind z block luggage rack
-kind h block clothes rack
-kind i block stove
-kind q block coal heap
-kind m block crate
+kind t block table
 kind l block suitcase
+kind d block ladder
+kind v block sack
+kind i block stove
+kind p block log pile
+kind x sit bunk berth
 grid Snow_Train 11 11
-A.. A.. Cz. Cs. C.. C.. C.. Cy4 Cy4 C.. C..
-Ax1 Ax1 A.. C.. C.. C.. C.. B.. B.. B.. B..
-A.. B.. B.. C.. C.. C.. B.. B.. Dz. Dz. D..
-Bt. B.. Bs. Bt. B.. B.. B.. B.. Bc. D.. D..
-Bj2 Bj2 Bc. B.. B.. F.. F.. F.. F.. D.. D..
-Bj2 B.. B.. B.. B.. Fl. F.. Fl. F.. D.. D..
-B.. B.. B.. B.. Fy9 Fy9 F.. D.. D.. D.. D..
-B.. Bj3 B.. B.. Fj8 Fj8 F.. F.. D.. Dh5 Dh5
-B.. Bj3 Bj3 F.. Fj8 F.. F.. F.. E.. E.. E..
-B.. B.. B.. F.. E.. E.. E.. E.. Em. E.. Eq7
-B.. B.. B.. E.. Eq6 Eq6 E.. E.. E.. Ei. Eq7
-open Snow_Train 1 2 E door
-open Snow_Train 3 1 S door
-open Snow_Train 4 9 E door
-open Snow_Train 10 5 W door
-open Snow_Train 9 1 W window
-open Snow_Train 7 11 E window
-person T Tinsel m hat
-person N Noel m hat
-person S Santa m
-person P Pebble f hat,glasses
-person F Frosty m glasses,scarf
-person V Vixen f
-person D Dasher m scarf
-person C Comet m hat
-person M Mrs_Claus f glasses,scarf
-person B Blitzen m glasses
+B.. B.. B.. B.. B.. Br. B.. E.. E.. D.. D..
+B.. Bg3 Bg3 Bu2 Bu2 B.. B.. E.. D.. D.. D..
+B.. Bs. B.. B.. B.. B.. E.. E.. D.. D.. D..
+B.. B.. B.. B.. B.. B.. B.. E.. D.. Dd6 D..
+B.. B.. Bu1 Bu1 B.. B.. E.. E.. D.. Dd6 Dl.
+Cy4 B.. B.. B.. B.. B.. Ep7 Ei. Dl. Dd6 D..
+Cy4 C.. Ct. B.. E.. E.. Ep7 E.. D.. Dv. D..
+C.. C.. C.. Br. E.. E.. Ep7 E.. E.. F.. F..
+C.. C.. C.. C.. E.. Fl. F.. Fx8 F.. Fl. F..
+C.. C.. C.. C.. F.. F.. F.. Fx8 F.. F.. F..
+C.. Cl. Cy5 Cy5 C.. F.. F.. F.. A.. Ac. F..
+open Snow_Train 10 4 E door
+open Snow_Train 1 8 N window
+open Snow_Train 6 1 W window
+person V Vixen f hat,glasses
+person B Blitzen m hat,scarf
+person M Mrs_Claus f hat
+person J Juniper f glasses,scarf
+person C Comet m hat,scarf
+person N Noel m
+person S Santa m hat,scarf
+person D Dasher m hat
+person F Frosty m hat
+person T Tinsel m
 silent ? Present m
-clue T dist P 5
-clue T is line row c
-clue N alonewith C
-clue S is beside i
-clue P is line row x
-clue P only beside s
-clue F diag N
-clue V is row 8
-clue D is beside z
-clue C is not sees y
-clue M others f 1
-clue B offset C * -2
-clue * group scarf border
-clue * count 0 on j
-extra T is sees t
-extra N is in D|F
-extra N is not sees m
-extra F is in B|C
-extra F is in B
-extra V is not sees c
-extra V is line row j
-extra C is not border
-extra C is in F
-extra M is not sees h
-extra M is not sees q
-extra B is sees j
-extra B is not sees s
-solution T=1:4:7 N=1:5:8 S=1:10:10 P=1:2:4 F=1:11:2 V=1:8:1 D=1:3:11 C=1:7:5 M=1:1:6 B=1:6:3 ?=1:9:9
+clue V is line row l
+clue V is beside i
+clue B is not sees g
+clue M alonewith S
+clue J dist F 8
+clue J is beside s
+clue C is row 1
+clue C is line col d
+clue N offset T -1 *
+clue S offset V * 1
+clue D alonewith V
+clue D dir N 0 -1
+clue F is sees x
+clue T is col 4
+extra B is not sees y
+extra B is not sees t
+extra M is line row y
+extra M is not sees d
+extra J is line row s
+extra N is in B|E
+extra N is in B
+extra S is beside l
+extra S is beside x
+extra D is not sees v
+extra F is line col g
+extra T is in A|B
+extra T is sees r
+solution V=1:5:8 B=1:4:1 M=1:11:7 J=1:3:3 C=1:1:10 N=1:6:6 S=1:9:9 D=1:8:5 F=1:10:2 T=1:7:4 ?=1:2:11
 ''',
   '''
 case christmas-huge-039
-title The Special Star in the Cafe
+title The Special Star in the Playground
 setting winterpark
 lost star
-area A Playground
-area B Snowy Lawn
-area C Frozen Pond
-area D Sledge Hill
-area E Cafe
-area F Snowy Path
-kind g sit seesaw
-kind w sit swing
-kind h block hedge
-kind b block pine tree
-kind a block fence
-kind q block reeds
+area A Frozen Pond
+area B Sledge Hill
+area C Snowy Path
+area D Cafe
+area E Snowy Lawn
+area F Playground
+kind e block ice hole
+kind m block snow bank
 kind f sit sledge
-kind v sit fallen tree
-kind r block corner counter
+kind b block pine tree
+kind k block counter
 kind c sit chair
-kind p block lantern
+kind t block table
+kind w sit swing
+kind n sit bench
+kind s sit slide
+kind a block fence
 grid Winter_Park 11 11
-E.. E.. E.. E.. F.. F.. F.. Fa8 Fa8 Fa8 F..
-E.. E.. E.. Fb. F.. F.. F.. F.. Fp. F.. F..
-Er7 E.. E.. E.. F.. F.. F.. F.. F.. F.. F..
-Er7 Er7 E.. Ah2 Fp. F.. F.. F.. Fa9 Fa9 Fa9
-C.. E.. Ec. Ah2 A.. Ag1 F.. F.. F.. F.. D..
-C.. C.. C.. A.. A.. Ag1 D.. D.. D.. D.. D..
-C.. Cq4 C.. A.. A.. A.. Df. Dv5 D.. D.. D..
-B.. Cq4 Cq4 A.. Aw. A.. D.. Dv5 D.. D.. Df.
-B.. B.. B.. B.. D.. D.. D.. Dv5 D.. D.. D..
-Ba3 Ba3 Ba3 Bb. D.. D.. D.. D.. Dh6 Dh6 D..
-B.. B.. B.. Bb. D.. D.. D.. D.. Dh6 D.. D..
-open Winter_Park 1 4 S door
-open Winter_Park 4 4 W door
-open Winter_Park 5 1 N door
-open Winter_Park 1 1 W window
-person S Santa m glasses,scarf
-person V Vixen f
-person N Noel m hat,glasses,scarf
-person D Dasher m
-person J Juniper f hat,glasses,scarf
-person G Ginger m
-person T Tinsel m hat,scarf
-person F Frosty m
-person P Pebble f hat,scarf
+Dc. D.. D.. D.. D.. Dk4 D.. Dc. C.. Cb. D..
+D.. F.. F.. F.. D.. Dk4 D.. Dt. D.. D.. D..
+F.. F.. F.. F.. Fn. D.. Dt. D.. Dk3 D.. D..
+F.. F.. F.. F.. F.. F.. E.. Eb. Dk3 A.. A..
+Fs5 Fs5 F.. Fn. F.. F.. E.. E.. D.. A.. A..
+F.. F.. Fw. F.. A.. Am2 E.. Eb. A.. A.. A..
+Fw. F.. F.. F.. A.. Am2 Af. A.. A.. A.. A..
+Fa6 Fa6 Fa6 F.. F.. A.. A.. Am1 Ae. A.. A..
+F.. F.. F.. F.. F.. A.. A.. Am1 A.. B.. Bf.
+F.. F.. F.. Af. A.. A.. A.. B.. Bf. B.. B..
+F.. F.. F.. A.. A.. A.. Ae. Bb. B.. B.. B..
+open Winter_Park 2 11 E window
+person D Dasher m hat
+person P Pebble f hat,glasses,scarf
 person M Mrs_Claus f
+person J Juniper f
+person C Comet m
+person S Santa m scarf
+person V Vixen f hat
+person F Frosty m hat,scarf
+person B Blitzen m
+person N Noel m hat,scarf
 silent ? Star m
-clue S others glasses 1
-clue S only beside c
-clue V dist M 8
-clue V others f 1
-clue N diag P
-clue D is col 8
-clue D is line row c
-clue J is line col p
-clue G is in A|D
-clue T is line row q
-clue T is sees h
-clue F dir G -1 0
-clue P with M
-clue P is not sees f
-clue M dir P 1 0
-clue M is row 9
-clue M is not beside v
-extra V is in E|F
-extra N is not sees v
-extra N is not sees h
-extra J is in F
-extra J is beside p
-extra G is beside h
-extra G is in D
-extra T is in B|D
-extra F is in B
-extra F is line row v
-extra P is not sees r
-solution S=1:4:3 V=1:2:7 N=1:1:4 D=1:5:8 J=1:3:5 G=1:10:11 T=1:7:10 F=1:8:1 P=1:6:9 M=1:9:6 ?=1:11:2
+clue D is row 2
+clue P is col 4
+clue M is line col e
+clue J is beside b
+clue J is line row f
+clue C alonewith P F
+clue C only on n
+clue S is col 11
+clue V is line col k
+clue F is not on c
+clue B is sees b
+clue N dir M -1 0
+clue N is in B
+clue * count 1 on w
+extra D is not sees s
+extra D is line col a
+extra P is not sees a
+extra P is not sees k
+extra M is line row b
+extra M is col 9
+extra S is line col f
+extra S is in A|D
+extra V is not sees e
+extra V is line row m
+extra F is in F
+extra F is not sees n
+extra B is line col t
+extra B is in A|E
+extra N is beside f
+solution D=1:2:1 P=1:7:4 M=1:11:9 J=1:10:8 C=1:3:5 S=1:5:11 V=1:8:6 F=1:6:3 B=1:4:7 N=1:9:10 ?=1:1:2
 ''',
   '''
 case christmas-huge-040
 title The Unlucky Sleigh Bell in the Hall
 setting school_xmas
 lost bell
-area A Gym
-area B Library
+area A Classroom
+area B Hall
 area C Canteen
-area D Classroom
-area E Hall
+area D Library
+area E Gym
 area F Snowy Yard
-kind v block volleyball net
-kind s block ball basket
+kind k block blackboard
 kind q block bookshelf
-kind o block bookcase
-kind t block table
-kind u block counter
-kind d block desk
-kind e block fir tree
-kind w block piano
 kind p sit corner bench
+kind e block fir tree
+kind u block counter
+kind t block table
+kind o block bookcase
+kind j block corner desk
+kind g sit long sofa
+kind v block volleyball net
 kind f block fence
+kind y block snow pile
 kind i block bin
-kind h block hedge
 grid School 11 11
-F.. Fh8 F.. F.. F.. F.. F.. F.. F.. Dd. D..
-F.. Fh8 Fh8 F.. F.. Fi. F.. F.. F.. F.. D..
-Ff7 Ff7 Ff7 F.. F.. F.. F.. Ep5 Ep5 Ew4 D..
-F.. F.. F.. F.. F.. F.. F.. E.. Ep5 Ew4 E..
-B.. F.. F.. Fi. F.. Cu3 C.. E.. E.. E.. E..
-B.. B.. Bt. A.. A.. Cu3 C.. C.. Ep6 Et. E..
-B.. B.. A.. A.. A.. A.. E.. Ep6 Ep6 E.. E..
-Bq. B.. B.. B.. Av1 A.. E.. E.. E.. E.. E..
-Bq. B.. B.. B.. Av1 As. Et. E.. E.. E.. E..
-B.. B.. B.. B.. Av1 E.. E.. E.. E.. E.. E..
-B.. Bo2 Bo2 B.. B.. B.. E.. E.. Ee. E.. E..
-open School 3 8 W door
-open School 3 11 S door
-open School 6 3 N door
-open School 6 5 E door
-open School 8 6 E door
-open School 11 6 N door
-person F Frosty m hat,scarf
-person P Pebble f hat
-person S Santa m glasses
-person C Comet m
-person M Mrs_Claus f hat
-person T Tinsel m hat,glasses,scarf
-person G Ginger m
-person D Dasher m
-person N Noel m
+D.. D.. D.. D.. D.. Fi. Ff8 Ff8 Ff8 F.. Fi.
+Do4 D.. Dt. D.. D.. D.. F.. F.. F.. F.. F..
+Do4 D.. D.. Dj5 D.. D.. Ff9 Ff9 Ff9 F.. F..
+D.. D.. Dj5 Dj5 D.. D.. F.. Fy. Fy. F.. F..
+D.. D.. Dg6 D.. D.. D.. F.. F.. F.. F.. F..
+D.. D.. Dg6 Aq. A.. Aq. B.. F.. Be. F.. B..
+D.. E.. Dg6 A.. A.. A.. B.. B.. B.. Bp2 B..
+D.. Ev7 E.. C.. Ct. Ak1 A.. B.. Bp2 Bp2 B..
+E.. Ev7 E.. C.. C.. Ak1 A.. A.. A.. B.. B..
+E.. Ev7 E.. Cu3 C.. C.. C.. C.. A.. B.. B..
+E.. E.. E.. Cu3 C.. C.. C.. C.. C.. B.. B..
+open School 4 6 E door
+open School 11 4 W door
+open School 11 10 W door
+open School 11 3 S window
+open School 11 5 S window
+person G Ginger m hat,scarf
 person V Vixen f
+person P Pebble f hat,glasses,scarf
+person C Comet m
+person B Blitzen m hat
+person N Noel m hat
+person J Juniper f
+person S Santa m glasses
+person D Dasher m hat,scarf
+person T Tinsel m scarf
 silent ? Bell m
-clue F dist S 8
-clue F others scarf 1
-clue P is front door
-clue S diag F
-clue C is in A
-clue C is col 3
-clue M is line row q
-clue M is areacorner
-clue T only beside q
-clue G is line col p
-clue D dir M 1 0
-clue D with N
-clue N dir V -1 0
-clue V others m 0
-clue * count 0 on p
-extra F is in B|D
-extra P is not sees t
-extra P is not sees v
-extra S is not sees e
-extra S is in D|F
-extra T is line col o
-extra G is line col e
-extra G is in C|E
-extra D is in E
-extra N is in B|E
-extra N is beside p
-extra V is not sees s
-extra V is in A|C
-solution F=1:6:1 P=1:3:11 S=1:2:5 C=1:7:3 M=1:8:4 T=1:9:2 G=1:10:9 D=1:11:10 N=1:4:8 V=1:5:7 ?=1:1:6
+clue G is in C
+clue V only beside j
+clue V is col 5
+clue P dist N 7
+clue P is line col e
+clue C is row 6
+clue B is sees v
+clue B is row 10
+clue N is line col i
+clue J dir N 1 0
+clue J is line col t
+clue S with V
+clue S is not sees t
+clue D is in A|C
+clue D is beside t
+clue T others any 3
+clue T is line row g
+extra G is sees u
+extra G is line col f
+extra P is not sees p
+extra C is not sees g
+extra C is in B|E
+extra N is not sees u
+extra N is not sees k
+extra J is in A|D
+extra S is not sees v
+extra T is not sees o
+solution G=1:11:8 V=1:3:5 P=1:9:9 C=1:6:7 B=1:10:1 N=1:4:11 J=1:7:3 S=1:1:2 D=1:8:4 T=1:5:6 ?=1:2:10
 ''',
   '''
 case christmas-huge-041
 title The Last Candy Cane in the Parlour
 setting cabin
 lost candy_cane
-area A Kitchen
-area B Bedroom
-area C Parlour
-area D Snowy Yard
-area E Hall
-area F Porch
-area G Pantry
+area A Hall
+area B Kitchen
+area C Bedroom
+area D Porch
+area E Pantry
+area F Snowy Yard
+area G Parlour
+kind 2 block clothes rack
 kind w block corner counter
-kind s block shelf
-kind c sit chair
 kind b sit bed
-kind r sit rug
-kind 4 block corner desk
-kind z sit long rug
-kind a sit armchair
-kind g sit sleigh
-kind n block snow pile
-kind v sit long bench
-kind 0 block log pile
+kind c sit chair
 kind y block wardrobe
+kind 4 block corner desk
+kind n block snow pile
+kind e block crate
+kind 6 block pine tree
+kind i sit sofa
 grid Cabin 11 11
-B.. B.. B.. B.. G.. G.. Gs. G.. Ez8 Ez8 Ez8
-B.. B.. B.. B.. G.. Gyb Gyb G.. E.. E.. E..
-B.. B.. B.. B.. B.. C.. D.. Dg7 Dg7 E.. E..
-B.. B.. B.. B.. B.. C.. C.. Ca. D.. F.. E..
-B.. B44 B44 B.. B.. Ca. C.. F.. F.. F.. F..
-B.. Bb2 B44 B.. B.. C.. Fv9 Fv9 Fv9 F.. Fn.
-B.. Bb2 B.. B.. F.. F.. F.. A.. A.. Ac. F..
-B.. B45 Br. F.. F.. F.. As. A.. A.. As. A..
-Bz6 B45 B45 F0a F0a F0a F.. F.. A.. Aw1 Aw1
-Bz6 Br. B.. B.. B.. B.. F.. F.. A.. A.. Aw1
-Bz6 B.. B.. B.. B.. Bb3 Bb3 Fn. A.. A.. A..
-open Cabin 1 4 E door
-open Cabin 3 8 N door
-open Cabin 4 11 W door
-open Cabin 1 8 N window
-open Cabin 10 11 E window
-person D Dasher m hat
+D.. D.. D.. D.. D.. A.. A.. A.. A.. A.. A..
+D.. D.. Dn. D.. D.. A21 A21 A.. A.. A22 A22
+Dn. D.. C.. C.. C46 B.. B.. B.. B.. A.. A..
+C.. Cc. Cy5 Cy5 C46 C46 Cc. B.. B.. B.. B..
+C.. C.. C.. C.. C.. C.. F.. Bw3 Bw3 E.. E..
+C.. C.. C.. C.. C.. C.. F.. F.. Bw3 E.. E..
+C.. C.. C.. C.. C.. F.. F.. F6. E.. E.. E..
+Cb7 C.. C.. C.. F.. F.. F.. Fn. F6. E.. Ee.
+Cb7 C.. C.. F.. F.. F.. F.. F.. F.. E.. E..
+C.. C.. Cb4 Cb4 Cy8 F.. Gia Gia Ew9 Ew9 E..
+C.. C.. C.. C.. Cy8 Fn. G.. G.. G.. Ew9 Ee.
+open Cabin 3 6 S door
+open Cabin 5 9 E door
+open Cabin 6 9 W door
+open Cabin 10 6 E door
+open Cabin 11 10 W door
+open Cabin 11 3 S window
+person G Ginger m hat
+person N Noel m glasses
+person V Vixen f scarf
 person J Juniper f
-person T Tinsel m glasses
-person N Noel m hat,glasses
+person B Blitzen m hat
+person P Pebble f glasses,scarf
+person C Comet m
+person M Mrs_Claus f hat
+person F Frosty m hat
 person S Santa m
-person F Frosty m scarf
-person P Pebble f
-person M Mrs_Claus f
-person C Comet m glasses
-person B Blitzen m
 silent ? Candy_cane m
-clue D offset B * 2
-clue D only beside w
-clue J alonewith B
-clue J is beside a
-clue T with F
-clue N is row 7
-clue S is line col s
-clue S is line row y
-clue F offset P 2 *
-clue F dir C 1 1
-clue F is sees 4
-clue P others m 1
-clue M is beside r
-clue M with N
-clue C is beside 4
-clue B is not border
-extra D is line row w
-extra J is line col a
-extra T is in A|B
-extra T is row 3
-extra N is in B|C
-extra N is line row b
-extra P is not sees w
-extra P is not sees n
-extra M is line col 4
-extra C is not sees b
-extra C is not sees r
-extra B is line col v
-extra B is line col y
-solution D=1:9:9 J=1:6:6 T=1:3:5 N=1:7:4 S=1:2:10 F=1:10:3 P=1:8:8 M=1:11:2 C=1:5:1 B=1:4:7 ?=1:1:11
+clue G is border
+clue N others any 2
+clue N is line col y
+clue V only beside b
+clue J dir P -1 1
+clue J is beside n
+clue J is row 2
+clue B is line row 6
+clue P alonewith V C
+clue P is on c
+clue C dist S 13
+clue C is row 10
+clue M is line row e
+clue F is not sees n
+clue S is in A|G
+extra G is in A|E
+extra G is in E
+extra N is not sees 4
+extra V is line col n
+extra V is not sees y
+extra B is in F
+extra B is sees n
+extra C is not sees e
+extra M is line col w
+extra M is in G
+extra F only beside 6
+extra F is areacorner
+extra S is in A
+extra S is sees 2
+solution G=1:5:11 N=1:9:5 V=1:7:1 J=1:2:4 B=1:8:6 P=1:4:2 C=1:10:3 M=1:11:9 F=1:6:8 S=1:1:7 ?=1:3:10
 ''',
   '''
 case christmas-huge-042
@@ -25880,172 +25879,170 @@ solution S=1:10:4 G=1:8:2 T=1:4:8 M=1:6:3 P=1:7:7 V=1:9:10 F=1:1:11 N=1:11:5 B=1
 ''',
   '''
 case christmas-huge-043
-title The Vanishing Stocking in the Stalls
+title The Vanishing Stocking in the Pine Wood
 setting stable
 lost stocking
-area A Pine Wood
+area A Frozen Pond
 area B Hay Loft
 area C Sleigh Shed
-area D Frozen Pond
+area D Stalls
 area E Tack Room
-area F Stalls
+area F Pine Wood
 area G Paddock
-kind e block pine tree
-kind h sit hay bale
-kind s sit haystack
-kind g sit sleigh
-kind k block sack
 kind x block reeds
-kind n block snow pile
-kind v sit corner bench
-kind q block crate
+kind i block ice hole
+kind y sit sledge
+kind h sit hay bale
+kind z block feed bin
+kind g sit sleigh
 kind u sit stool
-kind t block trough
-kind l block lantern
 kind p block log pile
+kind j sit wagon
+kind w block wardrobe
+kind q block crate
+kind v sit corner bench
+kind e block pine tree
+kind f block fence
 grid Stable 11 11
-Bh. B.. B.. Bs1 Bs1 B.. F.. F.. F.. F.. F..
-B.. B.. B.. B.. B.. B.. F.. Fq. F.. F.. F..
-Gt7 Gt7 G.. G.. Bh. B.. Ft5 Ft5 F.. F.. F..
-G.. G.. G.. G.. Fq. F.. F.. F.. E.. A.. Ae.
-G.. G.. G.. G.. G.. E.. E.. Eu. E.. A.. A..
-G.. G.. G.. Gp8 G.. G.. E.. E.. E.. E.. E..
-Dn. D.. Dx3 Gp8 G.. E.. E.. C.. C.. E.. E..
-D.. Dx3 Dx3 Gp8 G.. G.. C.. C.. C.. Eu. E..
-D.. D.. G.. G.. Gt6 Gl. C.. Ck. E.. E.. Ev4
-D.. D.. Ge. Ge. Gt6 G.. G.. Cg2 Cg2 Ev4 Ev4
-D.. D.. Gl. G.. G.. G.. G.. C.. C.. Eq. E..
-open Stable 2 4 S door
-open Stable 5 6 W door
-open Stable 7 9 E door
-open Stable 10 11 E window
+A.. A.. A.. A.. E.. E.. Ev8 E.. E.. E.. Eq.
+A.. A.. Ai. A.. A.. Ev8 Ev8 E.. E.. E.. Eu.
+A.. A.. Ax1 Ay. A.. B.. B.. E.. E.. E.. Eu.
+A.. Ax1 Ax1 Ai. Bh. B.. B.. E.. E.. E.. E..
+F.. Cu. A.. A.. Bz2 Bz2 B.. B.. E.. E.. E..
+F.. C.. C.. C.. C.. Dh. D.. B.. E.. E.. E..
+F.. C.. C.. C.. Cp4 C.. D.. C.. Ew6 Ew6 E..
+Fe. F.. C.. C.. Cp4 C.. C.. C.. E.. E.. E..
+F.. G.. G.. C.. Cp4 C.. C.. Cj5 E.. E.. E..
+F.. G.. G.. G.. Cg3 Cg3 C.. Cj5 C.. Eq. Ew7
+G.. G.. G.. Gf9 Gf9 Gf9 C.. C.. C.. E.. Ew7
+open Stable 2 5 E door
+open Stable 3 5 E door
+open Stable 7 8 W door
+open Stable 7 8 E door
+open Stable 11 7 S window
+person M Mrs_Claus f hat,glasses
+person P Pebble f hat,scarf
 person V Vixen f hat
-person P Pebble f hat
-person J Juniper f scarf
-person N Noel m hat,scarf
-person T Tinsel m
-person M Mrs_Claus f hat
-person G Ginger m glasses
-person F Frosty m glasses
+person C Comet m glasses
+person J Juniper f
 person B Blitzen m hat,glasses
-person C Comet m scarf
+person T Tinsel m
+person N Noel m glasses
+person F Frosty m
+person S Santa m scarf
 silent ? Stocking m
-clue V is front door
-clue P alone
-clue P is not sees x
-clue J only beside e
-clue N is line col k
-clue N is in F
-clue T is in E
-clue M others scarf 1
-clue M is row 8
-clue G is line row l
-clue F with M
-clue F is line row u
-clue B offset T * -2
-clue C is line row q
-clue * count 1 on u
-extra V is line col s
-extra V is line col e
-extra P is line row v
-extra J is sees t
-extra T is line row x
-extra T is not sees u
-extra M is not sees l
-extra G is not sees e
-extra G is sees v
-extra F is in C|E
-extra B is in B|E
-extra B is in A|B
-extra C is not sees h
-extra C is not sees s
-solution V=1:2:4 P=1:10:1 J=1:9:3 N=1:1:8 T=1:7:7 M=1:8:10 G=1:11:11 F=1:5:6 B=1:3:5 C=1:4:9 ?=1:6:2
+clue M is in D|F
+clue P dir M 0 -1
+clue V dist S 4
+clue C is line col f
+clue C is row 8
+clue J notwith F
+clue B is sees g
+clue T is on u
+clue T others any 3
+clue N is line col h
+clue F is in F
+clue F is row 7
+clue S is sees y
+clue * group glasses not border
+extra M is not sees w
+extra M is in B|D
+extra P is not sees u
+extra P is in A|F
+extra V is line col q
+extra V is sees w
+extra J is line col w
+extra J is not sees j
+extra B is line row g
+extra T is not sees q
+extra N is sees v
+extra N is line col p
+extra S is not sees i
+extra S is line col v
+solution M=1:6:6 P=1:1:3 V=1:4:10 C=1:8:4 J=1:11:9 B=1:10:8 T=1:5:2 N=1:2:5 F=1:7:1 S=1:3:7 ?=1:9:11
 ''',
   '''
 case christmas-huge-044
 title The Enchanted Wreath in the Inn
 setting village
 lost wreath
-area A Square
-area B Ice Rink
-area C Snowy Lane
+area A Ice Rink
+area B Square
+area C Inn
 area D Market
-area E Bakery
-area F Inn
-area G Post Office
-kind 6 sit corner bench
-kind x block fir tree
+area E Post Office
+area F Snowy Lane
+area G Bakery
 kind 8 block snow bank
-kind j sit sledge
 kind 2 sit toboggan
-kind y block stall
-kind m sit bench
-kind w sit long bench
+kind j sit sledge
+kind n block snow pile
+kind l block lantern
+kind f block fireplace
 kind h block long table
-kind z block corner counter
-kind c sit chair
-kind t block table
-kind a sit armchair
+kind y block stall
 kind e block postbox
 kind 5 block service counter
+kind k block sack
+kind i block hedge
+kind 7 block pine tree
+kind 3 block display case
 grid Village 11 11
-B.. B.. B.. B.. B.. Bj. C.. C.. C.. C.. C..
-B.. B.. B82 B82 B23 B23 B.. C.. Cj. C.. C..
-B.. B.. D.. D.. D.. D.. D.. C.. C.. Cj. C..
-B.. B.. D.. Dh5 Dh5 D.. D.. E.. E.. Ec. E..
-Dm. Dy. D.. D.. D.. D.. D.. E.. E.. E.. E..
-D.. D.. D.. D.. D.. D.. D.. Et. E.. Ez6 E..
-D.. D.. D.. D.. D.. D.. E.. E.. E.. Ez6 Ez6
-Dw4 Dw4 Dw4 A.. D.. D.. E.. E.. E.. Et. Ec.
-A.. A.. A61 A.. A.. Dy. E.. Fa. F.. F.. G..
-A.. A.. A61 A61 A.. D.. Fa. F.. G57 G.. G..
-A.. A.. Ax. A.. A.. A.. A.. G.. G57 Ge. G..
-open Village 9 7 E door
-open Village 10 8 E door
-open Village 11 7 N door
-open Village 11 7 E door
-open Village 6 11 E window
-person F Frosty m hat,glasses,scarf
-person B Blitzen m hat,scarf
-person P Pebble f hat,glasses,scarf
-person S Santa m hat
-person C Comet m hat,glasses
+B.. B.. Bl. B.. B.. F.. F.. Fi7 Fi7 F7. F..
+E.. Bl. C.. C.. C.. C.. Cf. Fi7 F.. F.. F..
+E.. B.. C.. C.. G38 G38 G.. F.. Fj. F.. F..
+Ek. E56 Ch4 G.. G.. G.. G.. F.. F.. D.. D..
+E.. E56 Ch4 G.. G.. G.. G.. F.. G39 Dy. D..
+E.. E.. Ee. G.. G.. G.. G.. G.. G39 G.. A..
+E.. E.. E.. A.. A.. A.. A.. A.. A.. A83 A83
+E.. E55 E55 A81 A.. A.. A.. A.. A.. An. A..
+E.. E.. E.. A81 A.. A.. A.. A22 A.. A.. A..
+A.. A.. A.. A.. A.. A.. A.. A22 A.. A.. A..
+A.. Aj. A.. A.. A.. A.. Aj. A.. An. A.. A..
+open Village 1 3 S door
+open Village 3 4 S door
+open Village 4 3 W door
+open Village 7 6 N door
 person T Tinsel m hat
-person V Vixen f hat
-person J Juniper f scarf
-person G Ginger m hat
-person N Noel m
+person V Vixen f hat,glasses
+person G Ginger m
+person D Dasher m hat,glasses
+person C Comet m
+person B Blitzen m glasses
+person N Noel m scarf
+person S Santa m glasses
+person J Juniper f hat
+person F Frosty m scarf
 silent ? Wreath m
-clue F dist P 12
-clue F is not sees 2
-clue B is row 4
-clue P dist J 3
-clue S offset F * -3
-clue S is beside y
-clue C offset S 1 *
-clue T only beside 6
-clue V is line col t
-clue V is areacorner
-clue J is in A
-clue G is beside c
-clue N others scarf 1
-clue N is line col y
-extra F is not sees z
-extra B is sees h
-extra B is not sees y
-extra P is not sees h
-extra P is not sees a
-extra S is not border
-extra C is not sees w
-extra C is not sees m
-extra T is line col h
-extra T is line row 5
-extra V is in C|G
-extra J is not sees 6
-extra J is not sees 5
-extra G is sees z
-extra N is in A|D
-solution F=1:2:5 B=1:4:7 P=1:10:1 S=1:6:2 C=1:7:9 T=1:11:4 V=1:3:8 J=1:9:3 G=1:5:10 N=1:8:6 ?=1:1:11
+clue T dist F 7
+clue V is line row 3
+clue G is in G
+clue D is line row l
+clue C dist V 6
+clue C is sees n
+clue C is row 7
+clue B is on j
+clue N is beside j
+clue S is sees k
+clue J with N
+clue J is beside i
+clue J others m 2
+clue F is line col 7
+extra T is not sees 7
+extra T is not sees y
+extra V is not sees j
+extra V is sees 3
+extra G is line row h
+extra G is beside 3
+extra D is not sees h
+extra D is not sees k
+extra B is not sees i
+extra N is line row j
+extra N is not sees n
+extra S is beside 5
+extra F is in A
+extra F is sees 2
+solution T=1:8:5 V=1:6:4 G=1:4:6 D=1:2:11 C=1:7:9 B=1:11:2 N=1:3:8 S=1:5:1 J=1:1:7 F=1:10:10 ?=1:9:3
 ''',
   '''
 case christmas-huge-045
@@ -26217,76 +26214,82 @@ title The Magic Present in the Sun Terrace
 setting ski
 lost present
 area A Pine Forest
-area B Rental Hut
-area C Summit
-area D Slope
-area E Sun Terrace
-area F Chalet
-area G Ski Lift
+area B Slope
+area C Rental Hut
+area D Sun Terrace
+area E Ski Lift
+area F Summit
+area G Chalet
 kind j block pine tree
-kind p block ski rack
-kind l block lantern
-kind d block fence
-kind k sit fallen tree
+kind g sit log
 kind n block snow pile
-kind y sit corner bench
-kind q sit long bench
-kind u block long table
-kind a sit armchair
+kind p block ski rack
+kind c block crate
+kind o sit stool
+kind x block clothes rack
+kind l block lantern
 kind m block ski lift
+kind 0 block rock
+kind v sit long rug
+kind t sit corner sofa
+kind f block fireplace
+kind a sit armchair
 grid Ski_Slope 11 11
-D.. D.. E.. E.. Eq6 E.. Ey4 E.. E.. E.. E..
-D.. E.. E.. E.. Eq6 Ey4 Ey4 E.. Ey5 Ey5 E..
-D.. Dk3 Dk3 Dk3 Eq6 E.. E.. E.. Ey5 E.. E..
-D.. D.. D.. D.. E.. E.. E.. El. E.. E.. E..
-Dn. G.. D.. Cl. E.. E.. E.. E.. E.. E.. E..
-G.. Gm. G.. C.. F.. Fu7 F.. F.. F.. E.. El.
-Gq8 Gq8 Gq8 C.. F.. Fu7 F.. F.. F.. E.. B..
-G.. G.. G.. C.. C.. C.. F.. F.. Fa. B.. B..
-G.. G.. Gn. C.. C.. Cd2 Cd2 Cd2 Bp1 Bp1 B..
-G.. G.. G.. C.. G.. A.. A.. A.. B.. B.. B..
-G.. G.. G.. G.. G.. Aj. A.. A.. Aj. B.. B..
+C.. C.. Co. C.. C.. C.. C.. C.. C.. C.. C..
+C.. C.. C.. C.. C.. C.. Co. C.. C.. C.. G..
+C.. C.. C.. C.. C.. C.. Cp2 C.. G.. G.. G..
+C.. C.. Cp1 Cp1 C.. Gv4 Cp2 G.. G.. G.. G..
+A.. Cx3 Cx3 Cc. G.. Gv4 G.. G.. G.. Gt5 Gt5
+A.. C.. C.. Cc. G.. Gv4 G.. G.. B.. B.. Gt5
+A.. A.. Aj. G.. G.. G.. Ga. G.. G.. B.. Bn.
+A.. Ag. A.. G.. D.. G.. G.. Gf. G.. Bn. B..
+A.. Aj. A.. D.. Dl. Ga. G.. E.. E.. Bj. B..
+A.. Ag. Fn. D.. F.. G.. G.. Em. E.. E.. B..
+F.. F.. F.. F.. F.. F0. F.. F.. F.. Fn. B..
+open Ski_Slope 5 1 N door
+open Ski_Slope 6 9 S door
+open Ski_Slope 9 8 N door
 person J Juniper f hat
-person F Frosty m glasses
-person D Dasher m scarf
-person S Santa m
-person G Ginger m hat,scarf
-person V Vixen f
-person C Comet m hat
-person N Noel m scarf
+person P Pebble f glasses
+person D Dasher m
 person B Blitzen m
-person T Tinsel m glasses
+person T Tinsel m
+person N Noel m hat
+person G Ginger m
+person F Frosty m scarf
+person V Vixen f glasses
+person S Santa m glasses
 silent ? Present m
-clue J is in D
-clue J is col 4
-clue F others hat 1
-clue D is in C|G
-clue S dir B -1 1
-clue S is on y
-clue S is line col j
-clue G is beside u
-clue V notwith F
-clue C is line col y
-clue C is row 1
-clue N alonewith V
-clue B dist V 5
-clue B is line row u
-clue B is col 7
-clue T is beside n
-clue * more F A
-clue * group scarf not border
-extra F is in A|E
-extra F only beside l
-extra D is in E|G
-extra D is row 9
-extra G is line row l
-extra V is in B|D
-extra V is in B|E
-extra N is not sees k
-extra N is in B
-extra T is line col n
-extra T is not sees q
-solution J=1:3:4 F=1:5:8 D=1:9:2 S=1:2:9 G=1:6:5 V=1:8:11 C=1:1:6 N=1:10:10 B=1:7:7 T=1:4:1 ?=1:11:3
+clue J is line row f
+clue P is line col p
+clue P is not beside n
+clue D only beside j
+clue B is not sees f
+clue T is not sees n
+clue N dir T 1 1
+clue N is line col j
+clue N dist B 4
+clue G others scarf 1
+clue G dir V -1 0
+clue F others hat 2
+clue F is line row x
+clue V only beside p
+clue S is col 7
+clue S only beside v
+extra J is in G
+extra J is sees f
+extra P is in D|F
+extra D is in A|C
+extra D is not sees g
+extra B is not sees j
+extra B is not sees v
+extra T is row 1
+extra T is line col x
+extra G is in E|G
+extra F is in C|G
+extra V is line row p
+extra V is not sees x
+solution J=1:8:6 P=1:11:4 D=1:9:1 B=1:7:9 T=1:1:2 N=1:4:10 G=1:2:11 F=1:5:8 V=1:3:3 S=1:6:7 ?=1:10:5
 ''',
   '''
 case christmas-huge-048
@@ -26373,79 +26376,85 @@ case christmas-huge-049
 title The Enchanted Sleigh Bell in the Bedroom
 setting grandma
 lost bell
-area A Snowy Garden
-area B Bathroom
-area C Hall
+area A Garage
+area B Bedroom
+area C Living Room
 area D Kitchen
-area E Living Room
-area F Garage
-area G Bedroom
-kind j block fence
-kind h block hedge
-kind 4 block snow pile
-kind z block bathtub
-kind r sit rug
-kind u sit long rug
-kind x block clothes rack
-kind n block corner counter
-kind t block table
-kind d sit sofa
+area E Hall
+area F Bathroom
+area G Snowy Garden
 kind a sit car
+kind 7 block paint pot
 kind 5 block crate
 kind b sit bed
+kind r sit rug
+kind d sit sofa
+kind 2 block fir tree
+kind n block corner counter
+kind c sit chair
+kind t block table
+kind i sit long bench
+kind o block bookcase
+kind q block bookshelf
+kind z block bathtub
+kind p block plant
+kind 8 sit sledge
 grid Grandma's_House 11 11
-A.. A.. G.. G.. Gbc Gbc G.. G.. G.. G.. C..
-A.. A.. A.. F.. F5. F5. G.. G.. C.. C.. C..
-Ah2 Ah2 A.. A.. F.. F.. Fab Fab C.. C.. Cx6
-A.. A.. A.. A.. F.. F.. C.. C.. C.. C.. Cx6
-A.. A.. A.. A.. F.. F.. F.. Cx7 Cx7 C.. E..
-A.. A.. A.. A4. A.. B.. B.. B.. E.. Eda Eda
-A.. A.. A.. A.. B.. B.. B.. B.. E.. Bz4 E..
-Ah3 Aj1 Aj1 Aj1 B.. B.. Br. B.. Bu5 Bz4 Br.
-Ah3 D.. Dn9 Dt. D.. B.. B.. D.. Bu5 D.. B..
-D.. Dn9 Dn9 D.. Dn8 D.. D.. D.. Bu5 D.. D..
-D.. D.. D.. D.. Dn8 Dn8 Dt. D.. D.. D.. D..
-person C Comet m
-person D Dasher m hat,scarf
-person G Ginger m scarf
-person M Mrs_Claus f
-person V Vixen f hat
-person T Tinsel m scarf
-person N Noel m hat
+Dn4 Dn4 A.. A.. A.. A.. A.. A.. C.. C.. C..
+Dc. Dn4 A.. A.. A.. A.. A.. C.. C.. C.. C..
+D.. D.. D.. A.. Aa1 Aa1 A.. C.. C.. C.. C..
+D.. D.. A.. A.. A5. A.. E.. C2. C.. Cd3 Cd3
+D.. D.. B.. A.. A.. A5. E.. E.. Ei5 C.. G8.
+D.. Dt. B.. A.. A7. A.. E.. Eo6 Ei5 G8. G..
+D.. D.. B.. A7. A.. Eo7 E.. Eo6 Ei5 G.. G..
+Br. B.. B.. B.. B.. Eo7 E.. E.. E.. E.. Eq.
+Fz8 F.. Bb2 Bb2 B.. E.. E.. E.. E.. E.. E..
+Fz8 F.. F.. F.. Fp. F.. E.. E.. E.. Eq. E..
+F.. F.. F.. F.. F.. F.. F.. Fp. E.. E.. E..
+open Grandma's_House 1 8 S door
+open Grandma's_House 5 10 S door
+open Grandma's_House 8 2 N door
+open Grandma's_House 2 1 W window
+person M Mrs_Claus f scarf
+person G Ginger m hat,glasses
+person V Vixen f
+person T Tinsel m
+person F Frosty m hat
+person D Dasher m
+person N Noel m glasses
 person P Pebble f
-person S Santa m
 person J Juniper f
+person B Blitzen m scarf
 silent ? Bell m
-clue C is line row 4
-clue C is not beside 4
-clue D is in G
-clue G is in B|F
-clue M is line col 4
-clue M dir J 1 -1
-clue V only beside u
-clue V alonewith G T
-clue T offset D * -1
-clue N is col 11
-clue P is not on b
-clue S is corner
-clue J is row 4
-clue * more C G
-clue * count 1 on a
-extra C is not sees r
-extra D is line col 5
-extra G is in B|G
-extra G is row 9
-extra M is beside n
-extra T is not sees a
-extra T is line col b
-extra N is not sees z
-extra N is sees x
-extra P is line col t
-extra P is not sees x
-extra S is line row n
-extra J is not sees j
-extra J is not border
-solution C=1:6:2 D=1:1:6 G=1:9:9 M=1:10:4 V=1:8:8 T=1:7:5 N=1:2:11 P=1:3:7 S=1:11:1 J=1:4:10 ?=1:5:3
+clue M is line row p
+clue G offset V -2 *
+clue G is line col r
+clue G is line row a
+clue V is areacorner
+clue T dir J -1 -1
+clue T is col 5
+clue F is sees o
+clue D is line col b
+clue D is border
+clue N dist J 12
+clue N only beside p
+clue P is on i
+clue J is not sees a
+clue B is beside o
+extra M is sees p
+extra M is line col a
+extra V is not sees b
+extra V is not sees t
+extra T is not sees p
+extra F is line col o
+extra F is row 9
+extra D is line row n
+extra N is line row z
+extra P is line row o
+extra J is not sees n
+extra J is not sees q
+extra B is sees q
+solution M=1:11:6 G=1:3:1 V=1:5:11 T=1:2:5 F=1:9:8 D=1:1:3 N=1:10:4 P=1:6:9 J=1:4:10 B=1:8:7 ?=1:7:2
 ''',
   '''
 case christmas-huge-050
@@ -26617,154 +26626,164 @@ case christmas-huge-052
 title The Midnight Stocking in the Hall
 setting school_xmas
 lost stocking
-area A Library
-area B Gym
-area C Canteen
-area D Hall
-area E Snowy Yard
+area A Hall
+area B Library
+area C Snowy Yard
+area D Gym
+area E Canteen
 area F Classroom
+kind b sit long bench
+kind c sit chair
+kind e block fir tree
+kind r sit long rug
+kind q block bookshelf
 kind o block bookcase
+kind z sit sledge
+kind n sit bench
+kind v block volleyball net
+kind s block ball basket
 kind m sit mat
 kind u block counter
-kind c sit chair
-kind p sit corner bench
-kind r sit long rug
-kind t block table
-kind q block bookshelf
-kind x block pine tree
-kind b sit long bench
+kind l block long table
 kind d block desk
 grid School 11 11
-B.. B.. Bm. B.. E.. E.. E.. F.. Fo8 F.. F..
-B.. Bm. B.. B.. E.. E.. Eb7 F.. Fo8 F.. F..
-A.. A.. A.. B.. E.. E.. Eb7 E.. E.. Fd. F..
-A.. Ao1 A.. D.. E.. E.. Eb7 E.. C.. C.. C..
-A.. Ao1 D.. D.. E.. E.. Ex. E.. C.. C.. C..
-A.. A.. D.. D.. D.. Cu2 Cu2 C.. Cp4 C.. Cu3
-D.. D.. D.. Dr6 Dr6 Dr6 C.. C.. Cp4 Cp4 Cu3
-Dt. D.. D.. D.. D.. D.. C.. C.. C.. C.. C..
-D.. Dr5 Dr5 Dr5 Dt. D.. C.. C.. C.. C.. C..
-D.. D.. D.. D.. D.. C.. C.. C.. C.. C.. C..
-D.. Dc. D.. Dq. Dc. C.. Cc. C.. C.. Cc. C..
-open School 2 4 E door
-open School 3 3 N door
-open School 1 2 N window
-person B Blitzen m hat,glasses
-person M Mrs_Claus f scarf
-person S Santa m
-person F Frosty m hat,glasses,scarf
-person N Noel m scarf
-person D Dasher m
-person V Vixen f hat
-person T Tinsel m glasses
+F.. Fd. F.. C.. Cn. E.. E.. E.. E.. E.. E..
+F.. F.. F.. C.. C.. E.. E.. E.. Eu6 E.. Eu8
+F.. F.. C.. C.. Cz. C.. E.. E.. Eu6 El7 Eu8
+Fd. C.. Cz. C.. D.. Ds. D.. E.. E.. El7 E..
+D.. Dv5 Dv5 Dv5 D.. D.. D.. D.. E.. E.. E..
+D.. D.. Ds. D.. D.. D.. Dm. Ac. A.. E.. A..
+B.. B.. B.. B.. B.. A.. A.. A.. A.. A.. A..
+B.. B.. B.. Bq. B.. A.. A.. Ab1 Ab1 Ab1 A..
+Bo4 Bo4 B.. Ab2 A.. A.. A.. A.. A.. A.. Ac.
+B.. Bq. B.. Ab2 A.. A.. A.. A.. A.. A.. A..
+B.. B.. A.. Ab2 Ar3 Ar3 Ar3 A.. A.. A.. Ae.
+open School 2 4 W door
+open School 3 6 E door
+open School 3 6 S door
+open School 5 1 N door
+open School 7 3 N door
+open School 6 1 W window
+open School 11 11 E window
+person V Vixen f glasses,scarf
+person N Noel m
+person S Santa m glasses,scarf
+person M Mrs_Claus f glasses,scarf
+person D Dasher m glasses
+person B Blitzen m hat
+person J Juniper f hat,glasses
+person G Ginger m scarf
 person C Comet m hat
-person J Juniper f
+person P Pebble f
 silent ? Stocking m
-clue B is in A|C
-clue B only on c
-clue M is line col r
-clue M is line row u
-clue S is front door
-clue F is sees m
-clue F is col 7
-clue N is sees u
-clue D dir V -1 -1
-clue D others f 2
-clue V is line col c
-clue T is beside m x2
-clue C is beside u
-clue J is not beside u
-extra M is in D
-extra S is line col m
-extra N is not border
-extra N is line col o
-extra D is sees r
-extra V is in D|F
-extra V is in A|D
-extra C is line col u
-extra C is not sees p
-extra J is in C
-extra J is line row t
-solution B=1:11:10 M=1:6:4 S=1:3:3 F=1:2:7 N=1:7:9 D=1:9:1 V=1:10:5 T=1:1:2 C=1:5:11 J=1:8:8 ?=1:4:6
+clue V is beside m
+clue N is sees c
+clue N is line col u
+clue S others glasses 1
+clue M only beside e
+clue D offset S * -1
+clue D offset J * -3
+clue B is row 7
+clue B is beside b
+clue J is row 10
+clue G is sees z
+clue C is row 5
+clue C is in C|E
+clue P dist M 8
+extra N is line row b
+extra S is in D|F
+extra S is in A|F
+extra D is not sees s
+extra J is not sees q
+extra J is not sees e
+extra G is line col z
+extra G is line row u
+extra C is sees u
+extra P is in B|C
+extra P is in B|D
+solution V=1:6:6 N=1:9:9 S=1:2:2 M=1:11:10 D=1:1:1 B=1:7:8 J=1:10:4 G=1:3:3 C=1:5:11 P=1:8:5 ?=1:4:7
 ''',
   '''
 case christmas-huge-053
-title The Magic Wreath in the Bedroom
+title The Magic Wreath in the Hall
 setting cabin
 lost wreath
-area A Snowy Yard
-area B Porch
+area A Porch
+area B Hall
 area C Pantry
-area D Kitchen
-area E Hall
-area F Bedroom
-area G Parlour
-kind 7 sit sledge
-kind 6 block pine tree
+area D Snowy Yard
+area E Bedroom
+area F Parlour
+area G Kitchen
+kind 5 sit corner bench
+kind c sit chair
+kind l block lantern
 kind n block snow pile
-kind v sit long bench
-kind e block crate
-kind y block wardrobe
-kind o block stove
-kind j block kitchen worktop
-kind d block long table
 kind x block fir tree
+kind s block shelf
 kind b sit bed
-kind r sit rug
+kind y block wardrobe
 kind 3 block piano
-kind q sit long sofa
+kind i sit sofa
+kind f block fireplace
+kind o block stove
 grid Cabin 11 11
-A.. A6. A7. An. G.. Gx. F.. F.. F.. Fr. F..
-A.. A.. A.. A.. Gq8 F.. F.. Fb5 Fb5 F.. F..
-A.. A.. A6. C.. Gq8 G.. G.. G.. G.. G.. Gr.
-A.. A.. C.. C.. Gq8 G.. Gr. G.. G.. G.. G..
-A.. A.. A.. C.. C.. G.. G.. Gq7 G36 G36 G..
-A.. A.. C.. Ce. C.. G.. G.. Gq7 G.. G.. G..
-A.. A7. Cy2 Cy2 C.. C.. G.. Gq7 G.. G.. G..
-A.. B.. B.. C.. G.. G.. G.. G.. G.. E.. E..
-B.. B.. Bv1 B.. D.. D.. D.. D.. E.. E.. Ex.
-B.. B.. Bv1 B.. D.. Dj3 Dj3 D.. D.. D.. E..
-B.. B.. Bv1 B.. D.. D.. Do. D.. Dd4 Dd4 D..
-person M Mrs_Claus f
-person P Pebble f glasses,scarf
-person G Ginger m glasses
+Go. A.. A.. A52 A.. A.. A.. A.. A.. A.. A..
+G.. G.. A52 A52 A.. A.. A.. A.. An. A.. An.
+Bx. G.. A.. A.. Al. A.. A.. A51 A.. A.. F..
+B.. G.. A.. A.. A.. A.. A51 A51 A.. A.. F..
+B.. A.. Ac. A.. A.. A.. A.. A.. F.. F.. F..
+A.. A.. A.. A.. A.. A.. Al. A.. F.. Ff. Fx.
+A.. A.. A.. A.. A.. F.. Fi6 F.. F.. F.. F..
+E.. E.. A.. A.. Ac. F.. Fi6 F.. F.. F.. F..
+E.. E.. E.. Eb3 A.. E.. F.. F.. F35 F35 F..
+E.. E.. E.. Eb3 E.. Ey4 C.. F.. F.. F.. F..
+E.. E.. E.. E.. E.. Ey4 C.. Cs. C.. Dl. D..
+open Cabin 3 1 N door
+open Cabin 8 3 W door
+open Cabin 10 7 E door
+open Cabin 11 10 N door
+open Cabin 11 1 S window
+person T Tinsel m
+person P Pebble f hat,scarf
+person V Vixen f
+person G Ginger m hat,glasses
+person B Blitzen m hat,glasses,scarf
 person C Comet m hat
-person S Santa m hat
-person N Noel m scarf
-person F Frosty m
-person J Juniper f hat,glasses
-person V Vixen f glasses
-person T Tinsel m hat
+person D Dasher m scarf
+person F Frosty m hat,glasses
+person M Mrs_Claus f glasses,scarf
+person N Noel m
 silent ? Wreath m
-clue M dist G 8
-clue P dist M 12
-clue P is on r
-clue G is not in F
-clue C only beside e
-clue S is in C|F
-clue N with J
-clue N is line row j
-clue F is in F
-clue J is in A|E
-clue V is line col q
-clue V is line row 7
-clue T dist F 5
-clue T is line col 7
-extra M is not sees 6
-extra M is beside d
-extra P is border
-extra G is in C|G
-extra G is line col o
-extra C is row 6
-extra S is in B|C
-extra S is sees y
-extra N is in D|E
-extra F is not border
-extra F is sees b
-extra J is row 9
-extra V is not sees b
-extra T is in A|B
-solution M=1:11:8 P=1:1:10 G=1:4:7 C=1:6:3 S=1:8:4 N=1:10:11 F=1:2:6 J=1:9:9 V=1:7:5 T=1:3:2 ?=1:5:1
+clue T others hat 2
+clue T is row 7
+clue P dist M 8
+clue P is row 6
+clue V with T
+clue V is line row n
+clue G with B
+clue B dist V 3
+clue C is line col 5
+clue D offset C * -2
+clue F is beside s
+clue M is sees l
+clue N is line row x
+clue N is in E|G
+clue * count 0 on c
+extra T is line row i
+extra P is sees 5
+extra V is not sees c
+extra G is line row c
+extra G is not sees x
+extra B is in F
+extra B is not sees f
+extra C is not sees n
+extra C is not sees s
+extra D is not sees 3
+extra D is not sees 5
+extra M is in A|D
+extra M is in A|B
+solution T=1:7:4 P=1:6:8 V=1:2:10 G=1:5:9 B=1:4:11 C=1:8:3 D=1:10:1 F=1:11:7 M=1:1:5 N=1:3:2 ?=1:9:6
 ''',
   '''
 case christmas-huge-054
@@ -27024,165 +27043,157 @@ case christmas-huge-057
 title The Lucky Star in the Town Hall
 setting wintertown
 lost star
-area A Clock Square
-area B Chocolate Shop
-area C Town Hall
-area D Toy Shop
-area E Christmas Market
-area F Snowy Park
-area G Carol Hall
+area A Town Hall
+area B Snowy Park
+area C Clock Square
+area D Christmas Market
+area E Chocolate Shop
+area F Carol Hall
+area G Toy Shop
+kind g block service counter
+kind r sit rug
+kind k sit long bench
 kind u block clock
-kind x sit sleigh
-kind l block lantern
-kind y block display case
-kind 0 sit corner bench
-kind z block counter
-kind h sit chair
-kind p sit long rug
-kind q block bookcase
-kind o sit stool
+kind w block hedge
+kind f block fir tree
+kind b sit bench
 kind s block stall
 kind m block long table
-kind j block pine tree
-kind k sit long bench
-kind f block fir tree
+kind y block display case
+kind a block sack
+kind o sit stool
 grid Winter_Town 11 11
-A.. A.. D.. D.. D.. D.. Dy9 Dy9 D.. Dq8 Dq8
-Al. A.. D.. Dp7 Dp7 Dp7 Do. D.. D.. D.. D..
-A.. A.. D.. D.. D.. D.. D.. D.. D.. D.. D..
-Ax1 Ax1 D.. D.. D.. D.. D.. B.. D.. B.. B..
-Au. A.. A.. Dy6 Dy6 D.. B.. By2 B.. B.. B..
-A.. A.. A.. Al. E.. Ema E.. By2 B.. B.. B04
-Ch. A.. A.. A.. E.. Ema E.. Es. Bz5 B04 B04
-C.. A.. A.. A.. A.. E.. E.. B.. Bz5 B.. By3
-G.. Gkb G.. E.. E.. E.. E.. B.. B.. B.. By3
-G.. Gkb G.. G.. Gf. E.. Es. B.. B.. B.. Fj.
-G.. Gkb G.. G.. G.. E.. B.. B.. B.. B.. F..
-open Winter_Town 4 8 W door
-open Winter_Town 5 6 S door
-open Winter_Town 8 8 N door
-open Winter_Town 6 1 S door
-open Winter_Town 8 2 S door
-open Winter_Town 9 5 S door
-open Winter_Town 11 7 S window
-open Winter_Town 8 1 W window
-person C Comet m
-person P Pebble f glasses
-person G Ginger m hat,scarf
-person B Blitzen m glasses
-person J Juniper f
-person V Vixen f
-person F Frosty m glasses
-person N Noel m hat,glasses
-person M Mrs_Claus f hat
-person T Tinsel m scarf
+C.. C.. B.. B.. B.. B.. E.. Ey5 Ey5 F.. F..
+C.. C.. Bk2 Bk2 Bk2 B.. Fk6 Fr. E.. F.. F..
+Cb. C.. B.. B.. B.. B.. Fk6 F.. F.. F.. F..
+C.. C.. C.. C.. B.. F.. Fk6 D.. D.. D.. D..
+C.. Cw3 Cw3 C.. C.. F.. D.. D.. D.. D.. D..
+C.. Cb. C.. Cf. G.. F.. Ga. Dm4 Ds. G.. G..
+Cu. C.. A.. A.. G.. G.. G.. Dm4 G.. G.. G..
+C.. A.. A.. G.. Go. Gga Gga G.. Gy7 Gy7 G..
+Ar. A.. Ag1 G.. G.. G.. G.. G.. G.. G.. G..
+A.. A.. Ag1 A.. Ga. G.. G.. G.. Gy8 G.. G..
+A.. A.. A.. A.. Gg9 Gg9 G.. G.. Gy8 G.. G..
+person P Pebble f scarf
+person D Dasher m glasses
+person T Tinsel m hat
+person J Juniper f scarf
+person B Blitzen m
+person G Ginger m
+person M Mrs_Claus f glasses
+person F Frosty m hat
+person N Noel m
+person V Vixen f hat
 silent ? Star m
-clue C is in D
-clue P offset C * 2
-clue P is line row s
-clue G is beside h
-clue B is on 0
-clue J is not sees y
-clue V dist F 7
-clue F is in A|G
-clue N is not beside f
-clue M is line col f
-clue M is beside y
-clue T others m 0
-clue T dist J 10
-clue * more E B
-extra C is not sees q
-extra C is not sees m
-extra P is in C|E
-extra B is row 7
-extra J is in C|D
-extra J is in D|F
-extra V is not sees j
-extra V is line col o
-extra F is in A|C
-extra F is not sees h
-extra N is in A|D
+clue P is line row a
+clue D offset P * -2
+clue T is col 5
+clue T only on k
+clue J only beside f
+clue B is not on k
+clue G is on r
+clue M others hat 1
+clue F is beside y
+clue F with D
+clue N is col 11
+clue V is in D
+clue * count 1 on b
+extra P is in A|G
+extra P is in E|G
+extra D is not sees f
+extra D is sees g
+extra B is in E
+extra M is in B|E
+extra M only beside k
+extra F is in D|G
 extra N is sees y
-extra T is not sees p
-solution C=1:1:4 P=1:10:6 G=1:8:1 B=1:7:10 J=1:3:9 V=1:9:7 F=1:6:3 N=1:2:8 M=1:4:5 T=1:11:11 ?=1:5:2
+extra V is row 4
+extra V is not border
+solution P=1:10:8 D=1:7:6 T=1:2:5 J=1:5:4 B=1:1:7 G=1:9:1 M=1:3:3 F=1:11:10 N=1:8:11 V=1:4:9 ?=1:6:2
 ''',
   '''
 case christmas-huge-058
 title The Magic Sleigh Bell in the Station Hall
 setting wintercity
 lost bell
-area A Department Store
+area A Bus Stop
 area B Station Hall
-area C Rooftop Garden
-area D Coffee House
-area E Avenue
-area F Skating Rink
-area G Bus Stop
-kind w block display case
-kind 4 block barrier
-kind h block service counter
-kind r block crate
-kind y block hedge
-kind b sit bench
-kind f block fir tree
-kind 0 sit corner bench
-kind d block table
-kind o sit stool
-kind e sit sleigh
-kind g block pine tree
-kind s sit sledge
+area C Avenue
+area D Department Store
+area E Coffee House
+area F Rooftop Garden
+area G Skating Rink
 kind p sit bus
-kind t block fence
+kind l block lantern
+kind 3 block trunk
+kind q sit long bench
+kind y block hedge
+kind x block clothes rack
+kind h block service counter
+kind a sit armchair
+kind z block counter
+kind f block fir tree
+kind m block ice sculpture
+kind n block snow pile
+kind s sit sledge
 grid Winter_City 11 11
-A.. A.. Aw1 Aw1 E.. E.. E.. E.. Eg. B.. B..
-Gp9 G.. A.. A.. Ee8 Ee8 E.. E.. E.. Bh4 B..
-Gp9 G.. G.. A.. Cb. C.. C.. C.. C.. Bh4 B..
-Gp9 G.. Gb. Gb. C.. C.. C.. C.. C.. B.. B..
-Gta Gta Gta G.. C.. C.. C.. C.. Cy5 B.. B..
-G.. G.. G.. C.. C.. Cb. C.. Cy5 Cy5 Cf. Bh3
-G.. G.. G.. C07 C07 C.. C.. C.. C.. Br. Bh3
-G.. G.. G.. G.. C07 C.. C.. C.. C.. B.. B..
-G.. G.. G.. Do. D.. D.. D.. Cy6 Cy6 B.. B..
-G.. G.. G.. D.. D.. Dd. D.. B.. B.. B.. Fs.
-G.. G.. G.. Dd. D.. D.. Do. B42 B42 B42 F..
+C.. C.. C.. C.. Cl. C.. Ez8 Ez8 E.. E.. E..
+C.. C.. C.. C.. Cl. Cy4 C.. C.. C.. C.. C..
+G.. Gs. Cq2 Cq2 Cq2 Cy4 C.. C.. C.. F.. Ff.
+G.. G.. C.. C.. C.. C.. Cy3 G.. G.. G.. F..
+Gs. G.. G.. G.. C.. Cy3 Cy3 Gn. G.. G.. G..
+D.. D.. G.. G.. G.. G.. G.. G.. G.. G.. G..
+D.. D.. D.. D.. D.. Gn. G.. G.. Al. Gm9 Gm9
+D.. Dx6 D.. D.. D.. A.. Ap1 A.. A.. A.. B3.
+D.. Dx6 D.. D.. D.. A.. Ap1 A.. A.. A.. B..
+D.. D.. Da. D.. Dh7 A.. Ap1 Al. A.. A.. B..
+D.. D.. Dx5 Dx5 Dh7 D.. A.. A.. A.. B.. B..
+open Winter_City 2 8 N door
+open Winter_City 7 3 N door
+open Winter_City 9 10 E door
+open Winter_City 8 11 N door
+open Winter_City 1 8 N window
+open Winter_City 11 6 S window
+open Winter_City 11 11 S window
+person C Comet m hat,glasses
+person T Tinsel m glasses,scarf
 person N Noel m
+person F Frosty m hat
+person S Santa m hat
+person G Ginger m glasses
+person J Juniper f hat,scarf
 person D Dasher m
-person F Frosty m hat,scarf
-person B Blitzen m glasses,scarf
-person C Comet m scarf
-person M Mrs_Claus f hat
-person V Vixen f hat
-person G Ginger m glasses,scarf
-person J Juniper f hat
-person S Santa m
+person V Vixen f
+person M Mrs_Claus f hat,glasses
 silent ? Bell m
-clue N is line row y
-clue D dist F 6
-clue D is col 2
-clue F is line col t
-clue F is on b
-clue B is in B|G
-clue C is in B|C
-clue C is line row d
-clue M dist V 12
-clue M with B
-clue V is not in B
-clue G is line col 0
-clue G only beside 0
-clue J dir C -1 0
-clue J is line col h
-clue S is beside g
-clue * count 0 on e
-extra N is not sees t
-extra N is line row t
-extra D is in D|G
-extra B is in E|G
-extra B is line col o
-extra M is in F|G
-extra V is line row r
-extra V is sees 0
-extra J is in B|D
-solution N=1:5:6 D=1:9:2 F=1:4:3 B=1:8:4 C=1:10:10 M=1:11:1 V=1:7:9 G=1:6:5 J=1:3:11 S=1:1:8 ?=1:2:7
+clue C is not in D
+clue T is col 4
+clue T alone
+clue N is beside n
+clue F is front door
+clue S notwith T
+clue G is sees p
+clue J offset C * 3
+clue J others m 1
+clue D is on s
+clue D is row 3
+clue V is sees a
+clue M only beside y
+clue M only beside l
+extra C is line col h
+extra C is in C|E
+extra T is in C|D
+extra N is line col y
+extra F is not sees z
+extra F is line col m
+extra S is not sees n
+extra S is in A|G
+extra G is line row 3
+extra G is not sees l
+extra J is not sees s
+extra V is not sees x
+extra V is in E|G
+solution C=1:4:5 T=1:10:4 N=1:7:7 F=1:9:11 S=1:5:1 G=1:8:10 J=1:2:8 D=1:3:2 V=1:6:3 M=1:1:6 ?=1:11:9
 ''',
   '''
 case christmas-huge-059
@@ -27349,84 +27360,87 @@ case christmas-huge-061
 title The Starlit Stocking in the Living Room
 setting grandma
 lost stocking
-area A Snowy Garden
-area B Bedroom
-area C Garage
+area A Garage
+area B Snowy Garden
+area C Bedroom
 area D Kitchen
-area E Bathroom
-area F Hall
+area E Hall
+area F Bathroom
 area G Living Room
-kind i sit long bench
-kind b sit bed
 kind a sit car
-kind 5 block crate
-kind k block kitchen worktop
-kind t block table
-kind s block shelf
+kind h block hedge
+kind 4 block snow pile
+kind 8 sit sledge
+kind b sit bed
 kind c sit chair
+kind n block corner counter
+kind s block shelf
+kind p block plant
+kind q block bookshelf
 kind z block bathtub
-kind r sit rug
-kind x block clothes rack
 kind d sit sofa
 kind e sit armchair
 grid Grandma's_House 11 11
-F.. Fr. F.. F.. F.. G.. Ge. G.. G.. G.. G..
-F.. F.. F.. F.. F.. G.. G.. Gr. G.. G.. G..
-F.. F.. F.. F.. G.. Gr. G.. G.. G.. G.. G..
-Fx6 Fr. F.. F.. D.. D.. Ge. G.. C.. G.. G..
-Fx6 F.. Fx7 F.. Dt. D.. Ds. Gd8 C5. C.. C..
-Bb2 Bb2 Fx7 F.. D.. D.. D.. Gd8 C.. C.. C..
-B.. B.. F.. D.. D.. Dt. D.. C5. C.. C.. E..
-A.. A.. Ai1 D.. D.. D.. D.. Ca3 Ez5 Ez5 E..
-A.. A.. Ai1 D.. D.. D.. D.. Ca3 E.. E.. E..
-A.. A.. Ai1 D.. Dk4 D.. C.. C.. E.. Er. E..
-A.. A.. A.. Dc. Dk4 C.. C.. C.. E.. E.. E..
+D.. D.. D.. D.. D.. D.. E.. Aa1 Aa1 A.. A..
+Dn5 Dn5 D.. D.. D.. E.. E.. E.. A.. A.. A..
+Dn5 D.. Dn6 C.. C.. E.. E.. E.. Ep. Eq. E..
+D.. Dn6 Dn6 Cb4 C.. C.. B.. Ep. B8. B.. B..
+D.. D.. D.. Cb4 C.. C.. B.. B.. B.. B.. B..
+D.. D.. D.. C.. C.. C.. B4. Bh3 Bh3 B.. B..
+Ds. F.. G.. G.. Ge. C.. B.. B.. B.. B.. B..
+F.. Fp. G.. G.. Gd8 Cc. B.. B8. B.. B.. B..
+Fz7 Fz7 G.. G.. Gd8 G.. B.. B.. Bh2 B.. B..
+F.. F.. G.. G.. G.. G.. G.. G.. Bh2 B.. B..
+F.. G.. Gd9 Gd9 G.. G.. G.. G.. G.. Ge. B..
+open Grandma's_House 1 6 S door
 open Grandma's_House 4 6 N door
-open Grandma's_House 5 5 W door
-open Grandma's_House 7 2 E door
-open Grandma's_House 10 7 N door
-open Grandma's_House 8 1 N door
-open Grandma's_House 2 1 W window
-person S Santa m
-person N Noel m hat
-person C Comet m glasses
-person P Pebble f hat,scarf
-person V Vixen f glasses,scarf
+open Grandma's_House 6 3 S door
+open Grandma's_House 10 10 S door
+open Grandma's_House 4 1 W window
+open Grandma's_House 1 7 N window
+open Grandma's_House 1 10 N window
+open Grandma's_House 8 1 W window
+open Grandma's_House 11 8 S window
+person V Vixen f hat,glasses
+person P Pebble f scarf
+person S Santa m hat,glasses
+person G Ginger m
 person F Frosty m
-person T Tinsel m hat,glasses
-person J Juniper f
+person D Dasher m hat,scarf
+person J Juniper f scarf
+person T Tinsel m hat
 person M Mrs_Claus f
-person D Dasher m scarf
+person B Blitzen m hat
 silent ? Stocking m
-clue S only beside b
-clue N is not sees t
-clue C dir T 1 1
-clue C is border
-clue P others hat 1
-clue V is line col a
-clue F is beside t
-clue T is line col c
-clue J is in C|G
-clue J is row 4
-clue M is line col i
-clue D alonewith C V
-clue D is row 2
-clue * more F C
-extra N is in D|E
-extra N is in E|G
-extra C is not sees 5
-extra P is not sees z
-extra P is line row 5
-extra V is line row x
-extra V only on d
-extra F is line col t
-extra F is not sees r
-extra T is in F|G
-extra T is line row e
-extra J is not sees d
-extra M is areacorner
-extra D is in D|G
-solution S=1:7:1 N=1:10:10 C=1:3:11 P=1:5:2 V=1:6:8 F=1:8:6 T=1:1:4 J=1:4:9 M=1:11:3 D=1:2:7 ?=1:9:5
+clue V is sees p
+clue V dir D -1 -1
+clue P dir F 1 1
+clue P is line col q
+clue S is on d
+clue G is not on e
+clue F is line row q
+clue F is line col 4
+clue D is in D|F
+clue J is in C|D
+clue J alone
+clue T is line col a
+clue T is row 7
+clue M is row 5
+clue B with S
+clue B is col 3
+clue * group glasses border
+clue * count 1 on 8
+extra V is line col n
+extra P is in B|G
+extra S is not sees n
+extra G is not sees s
+extra G is in B|F
+extra D is row 10
+extra J is line col e
+extra M is not sees 4
+extra M is line row b
+extra B is line col d
+solution V=1:8:1 P=1:6:10 S=1:11:4 G=1:4:9 F=1:3:7 D=1:10:2 J=1:1:5 T=1:7:8 M=1:5:11 B=1:9:3 ?=1:2:6
 ''',
   '''
 case christmas-huge-062
@@ -27514,77 +27528,81 @@ case christmas-huge-063
 title The Enchanted Toy Train in the Cafe
 setting winterpark
 lost toy_train
-area A Snowy Lawn
+area A Frozen Pond
 area B Cafe
-area C Frozen Pond
-area D Playground
-area E Snowy Path
-area F Sledge Hill
-kind h block hedge
-kind a block fence
-kind n sit bench
-kind t block table
-kind r block corner counter
+area C Sledge Hill
+area D Snowy Lawn
+area E Playground
+area F Snowy Path
+kind q block reeds
+kind m block snow bank
 kind e block ice hole
+kind k block counter
+kind t block table
+kind o block long table
 kind f sit sledge
+kind h block hedge
+kind b block pine tree
+kind a block fence
 kind w sit swing
+kind p block lantern
 grid Winter_Park 11 11
-E.. E.. En. F.. F.. B.. B.. B.. B.. B.. B..
-E.. E.. E.. Ff. F.. D.. B.. B.. Br3 Br3 A..
-E.. E.. E.. E.. Dw. D.. D.. B.. Bt. Br3 A..
-Eh5 Eh5 E.. E.. D.. D.. D.. D.. D.. B.. A..
-Eh5 E.. E.. E.. D.. D.. Dw. D.. A.. A.. Ah1
-En. E.. E.. E.. E.. E.. Dn. D.. A.. A.. Ah1
-E.. E.. C.. E.. E.. E.. E.. D.. A.. A.. A..
-E.. C.. C.. C.. E.. Eh4 Eh4 A.. A.. A.. An.
-C.. C.. Ce. C.. C.. C.. C.. A.. A.. A.. A..
-C.. C.. C.. Ce. C.. C.. C.. A.. Aa2 Aa2 Aa2
-C.. C.. C.. Cf. C.. Cf. C.. A.. A.. A.. A..
-open Winter_Park 3 8 S door
-open Winter_Park 3 11 W door
-person V Vixen f hat,glasses
-person T Tinsel m glasses
-person P Pebble f hat,glasses,scarf
-person S Santa m hat,scarf
-person B Blitzen m hat,glasses
-person G Ginger m
-person C Comet m
+F.. Fp. F.. Fp. E.. E.. E.. E.. E.. Ew. E..
+F.. F.. F.. F.. F.. F.. Ew. E.. E.. A.. A..
+Dh7 D.. D.. D.. F.. Fb. Cf. E.. E.. A.. Am3
+Dh7 D.. Da9 Da9 Da9 A.. C.. C.. C.. Aq4 Am3
+D.. D.. D.. D.. A.. A.. A.. Cf. C.. Aq4 Aq4
+Db. D.. Db. D.. D.. A.. Aq1 A.. A.. A.. A..
+D.. D.. D.. D.. Dh8 A.. Aq1 Aq1 A.. A.. Am2
+D.. D.. D.. B.. Dh8 Ae. A.. A.. A.. A.. Am2
+B.. Bo6 Bo6 B.. B.. B.. A.. A.. A.. A.. A..
+Bt. B.. B.. B.. Bk5 Bk5 A.. A.. A.. A.. A..
+B.. B.. B.. B.. B.. B.. Bt. A.. Ae. A.. A..
+open Winter_Park 8 4 E door
+open Winter_Park 9 7 W door
+open Winter_Park 11 4 S window
+person V Vixen f glasses
+person N Noel m hat
 person F Frosty m scarf
-person N Noel m scarf
-person D Dasher m glasses
+person G Ginger m
+person M Mrs_Claus f hat
+person S Santa m hat
+person J Juniper f glasses
+person T Tinsel m glasses,scarf
+person B Blitzen m
+person P Pebble f hat
 silent ? Toy_train m
-clue V is line col h
-clue V is beside w
-clue T others m 1
-clue T is sees n
-clue P others hat 1
-clue P is col 11
-clue S is not beside h
-clue S is line row n
-clue B is in D|E
-clue B is col 1
-clue G is in B|E
-clue C dir B -1 0
-clue C is areacorner
-clue C is in A|B
-clue F is line col n
-clue N is in E
-clue N is beside h
-clue D is sees e
-clue D is border
-clue * more C B
-extra V is line col w
-extra T is in A|D
-extra P is in A|C
-extra S is sees h
-extra B is line row r
-extra G is not sees h
-extra G is not sees r
-extra F is in C
-extra F is not border
-extra N is row 3
-extra D is line col e
-solution V=1:4:7 T=1:8:10 P=1:9:11 S=1:6:9 B=1:2:1 G=1:7:5 C=1:1:6 F=1:10:3 N=1:3:2 D=1:11:4 ?=1:5:8
+clue V notwith M
+clue N dist G 2
+clue F dir N 0 1
+clue F is line row a
+clue F is not beside f
+clue G others glasses 1
+clue M dir T 0 1
+clue S is col 2
+clue S is not sees b
+clue J is sees e
+clue T is beside p
+clue B dist G 13
+clue B is in E|F
+clue P only beside k
+clue P with V
+clue * group hat not border
+extra V is not sees q
+extra V is line col b
+extra N is in A|C
+extra N is line col k
+extra G is in A|B
+extra G is line row m
+extra M is not border
+extra M is not sees m
+extra S is line row f
+extra J is line row t
+extra J is line col q
+extra T is line col p
+extra B is sees p
+extra P is line col a
+solution V=1:10:3 N=1:7:6 F=1:4:9 G=1:8:7 M=1:6:10 S=1:3:2 J=1:11:11 T=1:2:4 B=1:1:1 P=1:9:5 ?=1:5:8
 ''',
   '''
 case christmas-huge-064
@@ -27677,84 +27695,87 @@ case christmas-huge-065
 title The Midnight Present in the Kitchen
 setting cabin
 lost present
-area A Kitchen
-area B Hall
+area A Parlour
+area B Kitchen
 area C Pantry
-area D Parlour
-area E Snowy Yard
+area D Porch
+area E Hall
 area F Bedroom
-area G Porch
-kind o block stove
-kind 5 sit corner bench
-kind t block table
-kind c sit chair
-kind h block bookcase
-kind r sit rug
-kind x block fir tree
-kind 2 block clothes rack
-kind e block crate
-kind w block corner counter
+area G Snowy Yard
+kind 3 block piano
 kind a sit armchair
-kind 7 sit sledge
+kind o block stove
+kind e block crate
+kind y block wardrobe
+kind k block barrel
+kind s block shelf
+kind c sit chair
+kind l block lantern
+kind v sit long bench
+kind 8 block bookshelf
 kind b sit bed
+kind z sit long rug
+kind g sit sleigh
+kind 7 sit sledge
 kind n block snow pile
+kind 6 block pine tree
 grid Cabin 11 11
-C.. C.. C.. C.. C.. C.. C.. F.. Fb7 Fb7 A..
-C.. Ce. Cw6 Cw6 C.. C.. F.. F.. A.. A.. A..
-E.. E7. Cw6 Ce. C.. C.. A.. A.. A.. A.. A..
-B.. Br. B.. B.. Ac. A.. A51 A.. A.. A.. A..
-B.. B.. B.. B.. At. A51 A51 A.. At. A.. Ac.
-B.. B.. Bh2 B.. B.. B.. A.. A.. A.. A.. A..
-B.. B.. Bh2 B.. B.. B.. B.. Ao. A.. D.. Da.
-B.. B.. Br. B.. B.. D.. D.. D.. Da. D.. D..
-B.. B.. B.. B.. B.. B.. G.. D.. Dx. D.. G..
-B24 B.. Bh3 Bh3 B.. B25 Gn. G.. D.. Gn. G..
-B24 Bx. B.. B.. B.. B25 G.. G.. G.. G.. G..
-open Cabin 1 7 E door
-open Cabin 2 10 N door
-open Cabin 2 2 S door
-open Cabin 4 5 W door
-open Cabin 9 6 N door
-open Cabin 1 1 N window
-open Cabin 3 11 E window
-open Cabin 7 11 E window
-person B Blitzen m glasses,scarf
-person P Pebble f
-person F Frosty m glasses
-person G Ginger m glasses
-person S Santa m glasses
-person T Tinsel m hat
-person V Vixen f
-person J Juniper f hat
+G.. G.. A.. Aa. A.. A.. A31 A31 A.. A.. A..
+G.. G.. A.. A.. D.. D.. D.. D.. F.. F.. E..
+G6. G.. G.. G7. D.. D.. Dc. Dl. F.. F.. E..
+G.. G.. Gn. Gg6 D.. D.. D.. D.. F.. F.. E..
+G7. G.. G.. Gg6 Dl. D.. D.. D.. Fb4 E.. E..
+G.. G.. G.. G.. D.. D.. D.. F.. Fb4 E.. Ev3
+Gn. G.. Cs. G.. B.. Bo. Dc. F.. F.. F.. Ev3
+Ce. C.. C.. C.. B.. F.. F.. F.. F.. F.. Ev3
+C.. Cy2 Cy2 C.. C.. Fc. F.. F.. Fz5 E.. E8.
+Ck. C.. C.. C.. C.. C.. F.. F.. Fz5 E.. E..
+C.. C.. C.. C.. Ce. Ck. F.. F.. Fz5 E.. E..
+open Cabin 2 3 W door
+open Cabin 2 4 E door
+open Cabin 3 8 E door
+open Cabin 3 11 W door
+open Cabin 8 4 N door
+open Cabin 7 6 N door
+open Cabin 8 5 S door
+open Cabin 10 6 E door
+open Cabin 1 9 N window
+person F Frosty m
+person G Ginger m scarf
+person D Dasher m hat
+person J Juniper f hat,scarf
 person N Noel m
-person M Mrs_Claus f
+person T Tinsel m hat,scarf
+person V Vixen f glasses
+person S Santa m hat,glasses,scarf
+person B Blitzen m
+person M Mrs_Claus f hat,glasses
 silent ? Present m
-clue B is line row r
-clue P offset T * 3
-clue F only on b
-clue G others m 1
-clue G is in B
-clue S dir V -1 -1
-clue T is row 6
-clue T is line col h
-clue V is beside c
-clue V is not sees 5
-clue J is beside r
-clue J is row 9
-clue N is beside e
-clue M is line row n
-clue * count 0 on r
-clue * more C A
-extra B is line row a
-extra B is in D|F
-extra P is not sees w
-extra P is not sees h
-extra G is row 4
-extra S is not sees 2
-extra S is in C
-extra N is not sees b
-extra M is sees x
-solution B=1:8:8 P=1:11:7 F=1:1:9 G=1:4:1 S=1:2:6 T=1:6:4 V=1:5:10 J=1:9:3 N=1:3:5 M=1:10:2 ?=1:7:11
+clue F dir V 1 -1
+clue G is beside g
+clue D is sees k
+clue D is line col o
+clue J others m 2
+clue J is col 9
+clue N is row 6
+clue T only beside c
+clue T is row 4
+clue V alone
+clue S offset J -1 *
+clue S is line col y
+clue B is line col l
+clue B is line row l
+clue M is beside k
+extra F is not sees 8
+extra F is not sees c
+extra G is not sees 6
+extra J only on z
+extra N is in C|F
+extra V is not sees a
+extra V is sees 3
+extra S is not sees g
+extra M is sees e
+solution F=1:2:10 G=1:5:3 D=1:10:6 J=1:9:9 N=1:6:8 T=1:4:7 V=1:1:11 S=1:8:2 B=1:3:5 M=1:11:1 ?=1:7:4
 ''',
   '''
 case christmas-huge-066
@@ -27931,87 +27952,93 @@ case christmas-huge-068
 title The Magic Mitten in the Snowy Lane
 setting village
 lost mitten
-area A Ice Rink
+area A Snowy Lane
 area B Post Office
-area C Inn
-area D Square
-area E Snowy Lane
-area F Market
-area G Bakery
-kind 9 block ice sculpture
-kind j sit sledge
+area C Market
+area D Bakery
+area E Inn
+area F Ice Rink
+area G Square
 kind n block snow pile
+kind g sit sleigh
+kind 7 block pine tree
 kind e block postbox
 kind 5 block service counter
-kind d block desk
-kind h block long table
-kind g sit sleigh
-kind x block fir tree
-kind i block hedge
-kind 4 sit wagon
+kind k block sack
 kind y block stall
+kind h block long table
+kind l block lantern
 kind q block crate
 kind 3 block display case
-kind c sit chair
+kind t block table
+kind b sit corner sofa
+kind a sit armchair
+kind 2 sit toboggan
+kind 8 block snow bank
+kind j sit sledge
+kind i block hedge
+kind m sit bench
 grid Village 12 12
-D.. D.. D.. Dj. Dx. D.. D.. D.. F.. F.. F.. F..
-D.. Di7 Di7 D.. Dj. D.. D.. D.. F.. F.. F.. F..
-D.. Dg5 D.. D.. D.. Di6 Di6 D.. F.. Fq. F.. Fy.
-C.. Dg5 D.. D.. D.. Fy. Fh9 F.. Fq. F.. F.. A..
-C.. Ch4 C.. C.. F.. F.. Fh9 F.. F.. An. A.. A..
-C.. Ch4 F.. Fha F.. F.. A.. Aj. A.. Aj. A91 A..
-G.. Gc. F.. Fha F.. B.. A.. A.. A.. A.. A91 A..
-G.. G.. F.. F.. F.. B.. A.. A.. An. A.. B.. A..
-G.. G.. G.. F.. B.. B.. B.. B.. B.. B.. B.. B52
-G3b G.. G.. G.. B.. B.. Be. B.. B.. B.. B.. B52
-G3b G.. B.. Bd. B.. E48 E.. B.. B.. B.. B.. B..
-Gc. G.. B.. Bd. B.. E48 E.. B.. B53 B53 B.. B..
-open Village 5 4 S door
-open Village 7 6 W door
-open Village 8 9 S door
-person M Mrs_Claus f
-person F Frosty m hat,glasses,scarf
+C.. Cy. Cq. C.. C.. C.. A.. A.. A.. Ag1 Ag1 A..
+C.. C.. C.. C.. C.. C.. C.. A7. A.. A.. An. A..
+C.. C.. Cl. C.. Cl. Ch3 Ch3 C.. A.. A.. A.. A..
+C.. C.. C.. C.. Cq. Cy. C.. A.. A.. A.. A.. A..
+G.. G.. G.. G.. G.. G.. B.. F.. F.. A7. A.. A..
+Gm. Gi8 G.. Be. B.. B52 B.. F26 F26 F.. A.. An.
+G.. Gi8 G.. B.. Bk. B52 B.. B.. F87 F87 F.. F..
+D.. D.. G.. B.. B.. B.. B.. F.. Fn. F.. F.. F..
+D.. Dt. Dt. D34 D34 F.. F.. Fn. F.. F.. F.. F..
+E.. E.. D.. D.. D.. D.. D.. F.. Fj. F.. F.. F..
+E.. Eb5 E.. E.. E.. D.. D.. D.. F.. F.. Fj. F..
+Eb5 Eb5 E.. Ea. E.. E.. Ea. E.. E.. F.. F.. F..
+open Village 8 1 N door
+open Village 8 4 S door
+open Village 10 3 W door
+open Village 12 9 N door
+open Village 8 1 W window
+open Village 12 3 S window
 person D Dasher m glasses
-person C Comet m
-person T Tinsel m hat,glasses,scarf
 person G Ginger m
+person P Pebble f hat
+person S Santa m
+person N Noel m hat,scarf
 person B Blitzen m
-person N Noel m scarf
-person S Santa m hat
-person P Pebble f hat,glasses
-person V Vixen f scarf
+person M Mrs_Claus f scarf
+person T Tinsel m
+person J Juniper f glasses,scarf
+person F Frosty m
+person V Vixen f glasses
 silent ? Mitten m
-clue M notwith B
-clue M others f 1
-clue F dir N 1 0
-clue D is beside 9
-clue D is not sees j
-clue C is row 3
-clue C only on g
-clue T dir G 0 1
-clue G is on c
-clue B is beside d
-clue N is line col x
-clue S is in A|D
-clue S is row 1
-clue P with C
-clue P dist T 5
-clue V only beside e
+clue D is beside n
+clue D is line col 7
+clue G offset M -2 *
+clue P is in C|D
+clue P is not sees t
+clue S is beside 7
+clue N is on m
+clue B is beside k
+clue M alonewith S V
+clue T is line row 7
+clue T alonewith G
+clue J only on b
+clue F is sees b
+clue F is areacorner
+clue V is line col 2
 clue V is line col j
-clue * count 1 on j
-extra M is sees j
-extra F is in B|G
-extra F is not sees h
-extra D is not sees n
-extra T is in B|F
-extra T is line col q
-extra B is areacorner
-extra B is line col i
-extra N is not sees i
-extra N is not sees g
-extra S is sees x
-extra P is not sees 3
-solution M=1:4:4 F=1:9:11 D=1:7:12 C=1:3:2 T=1:5:9 G=1:12:1 B=1:11:3 N=1:8:5 S=1:1:6 P=1:2:7 V=1:10:8 ?=1:6:10
+clue * group scarf border
+extra D is not sees 7
+extra G is not sees l
+extra G is not sees i
+extra P is in A|D
+extra S is sees n
+extra B is not sees 5
+extra M is in A|G
+extra M is in A|B
+extra T is in C|G
+extra J is col 2
+extra F is not border
+extra V is not sees g
+solution D=1:8:8 G=1:1:6 P=1:10:7 S=1:5:11 N=1:6:1 B=1:7:4 M=1:3:12 T=1:2:3 J=1:12:2 F=1:11:5 V=1:4:9 ?=1:9:10
 ''',
   '''
 case christmas-huge-069
@@ -28364,794 +28391,796 @@ title The Magic Toy Drum in the Living Room
 setting grandma
 lost toy_drum
 area A Kitchen
-area B Garage
-area C Snowy Garden
-area D Living Room
-area E Bedroom
-area F Bathroom
-area G Hall
+area B Hall
+area C Garage
+area D Bedroom
+area E Bathroom
+area F Living Room
+area G Snowy Garden
 kind k block kitchen worktop
-kind t block table
-kind p block plant
 kind l block long table
+kind c sit chair
+kind o block bookcase
+kind r sit rug
 kind a sit car
 kind 7 block paint pot
-kind i sit long bench
-kind 3 block pine tree
-kind c sit chair
-kind d sit sofa
+kind 5 block crate
+kind v block ladder
 kind b sit bed
-kind 0 block corner desk
-kind z block bathtub
-kind r sit rug
 kind w block wardrobe
-kind x block clothes rack
+kind z block bathtub
+kind f sit corner sofa
+kind 4 block snow pile
 grid Grandma's_House 12 12
-F.. F.. Fp. F.. G.. Gxa G.. Gr. G.. G.. G.. E..
-F.. F.. F.. Fw9 G.. Gxa G.. G.. G.. G.. E.. E..
-F.. F.. F.. Fw9 G.. G.. Gib Gib Gib G.. E.. E..
-F.. F.. F.. F.. Fp. G.. G.. E.. Gwc Gwc G.. E..
-Fz8 F.. F.. F.. Fr. G.. E.. E.. E07 G.. E.. E..
-Fz8 F.. F.. Fr. C.. C.. E.. E07 E07 E.. E.. E..
-C.. C.. Cc. C.. C.. C.. E.. Ba3 Ba3 B.. E.. Eb6
-C.. C.. C.. Ci4 Ci4 Ci4 E.. C.. B.. B.. B.. Eb6
-A.. A.. C.. C3. C.. C.. C.. C.. B.. B7. B.. D..
-A.. A.. A.. A.. Ak1 Ak1 A.. D.. Dt. B.. B.. D..
-A.. A.. A.. A.. Ap. A.. A.. D.. D.. D.. D.. Dd5
-A.. A.. A.. At. Al2 Al2 D.. D.. D.. D.. Dt. Dd5
-open Grandma's_House 4 8 E door
-open Grandma's_House 7 8 W door
-open Grandma's_House 10 5 N door
-open Grandma's_House 10 10 S door
-open Grandma's_House 9 12 N door
-person S Santa m
-person J Juniper f hat
-person P Pebble f scarf
+D.. D.. A.. Ac. A.. A.. A.. A.. A.. F.. F.. F..
+D.. D.. Ac. A.. Ak1 A.. A.. A.. A.. F.. F.. F..
+Db8 D.. D.. D.. Ak1 A.. Al2 Al2 A.. F.. F.. F..
+Db8 D.. D.. Dr. A.. C.. A.. A.. C.. F.. Ffb Ffb
+D.. D.. Db7 D.. C.. Ca4 C.. C.. C.. F.. F.. Ffb
+Dw9 Dw9 Db7 E.. E.. Ca4 Cv5 C.. Cv6 C.. F.. C..
+D.. Dr. E.. E.. E.. C5. Cv5 C.. Cv6 C.. C.. C..
+D.. D.. Eza Eza E.. E.. Cv5 C.. Cv6 C.. C.. C..
+D.. D.. D.. D.. E.. E.. C.. C.. C.. C.. C7. C..
+G.. G.. D.. G.. Er. C.. C7. B.. B.. C.. C.. C..
+Gc. G.. G4. G4. C.. C.. C.. Bo3 B.. B.. C.. C5.
+G.. G.. G.. G.. C.. Br. B.. Bo3 B.. B.. C.. C..
+open Grandma's_House 1 3 W door
+open Grandma's_House 2 9 E door
+open Grandma's_House 4 5 S door
+open Grandma's_House 6 10 E door
+open Grandma's_House 7 2 E door
+open Grandma's_House 7 6 W door
+open Grandma's_House 10 3 S door
+open Grandma's_House 10 5 W door
+open Grandma's_House 10 8 N door
+person V Vixen f scarf
+person T Tinsel m
+person G Ginger m
+person J Juniper f
+person B Blitzen m
+person S Santa m hat,glasses,scarf
 person D Dasher m
-person B Blitzen m glasses
-person T Tinsel m hat
-person V Vixen f hat,glasses,scarf
-person N Noel m hat,glasses
-person F Frosty m hat,glasses
-person C Comet m hat
-person M Mrs_Claus f glasses
+person C Comet m
+person F Frosty m hat,scarf
+person P Pebble f hat
+person M Mrs_Claus f hat,glasses
 silent ? Toy_drum m
-clue S is line col w
-clue S others m 1
-clue S is not sees a
-clue J only beside p
-clue P dir B -1 -1
-clue P notwith J
-clue D is in B|E
-clue B is on i
-clue T dist F 6
-clue V is beside 0 x2
-clue N is line row i
-clue N only beside i
-clue F with N
-clue F is col 10
-clue C dir M -1 0
-clue C is in C|E
-clue M others f 0
-clue * group scarf not border
-extra J is not sees w
-extra J is in A|G
-extra P is not sees r
-extra D is in B
-extra D is not sees 7
-extra B is in C|D
-extra B is line col r
-extra T is not sees c
-extra T is line col b
-extra N is in B|G
-extra F is in D|G
-extra C is in B|C
-extra M is not sees i
-extra M is in A|D
-solution S=1:7:9 J=1:11:4 P=1:4:2 D=1:10:11 B=1:8:5 T=1:6:12 V=1:5:8 N=1:3:6 F=1:2:10 C=1:9:3 M=1:12:7 ?=1:1:1
+clue V is line row c
+clue T dist G 4
+clue T is row 7
+clue T is not beside z
+clue G is in C|G
+clue J is in B
+clue B others f 0
+clue S with B
+clue S is sees r
+clue D is sees c
+clue C is beside o
+clue F dist J 8
+clue F is sees w
+clue P with C
+clue M is in A|F
+clue M is line col l
+extra V is not sees 5
+extra V is not sees o
+extra G is not sees k
+extra G is in A|C
+extra J is border
+extra J is not sees r
+extra B is not sees v
+extra B is in E|F
+extra S is beside z
+extra D is line col b
+extra D is beside c
+extra C is line row r
+extra F is not sees b
+extra P is in B|C
+extra P is not sees a
+extra M is line row b
+solution V=1:2:12 T=1:7:11 G=1:5:9 J=1:12:6 B=1:6:4 S=1:8:5 D=1:1:3 C=1:10:8 F=1:9:1 P=1:11:10 M=1:4:7 ?=1:3:2
 ''',
   '''
 case christmas-huge-074
-title The Last Present in the First Class
+title The Moonlit Present in the Second Class
 setting snowtrain
 lost present
-area A First Class
-area B Second Class
-area C Engine
-area D Sleeper
+area A Sleeper
+area B First Class
+area C Second Class
+area D Luggage Car
 area E Dining Car
-area F Luggage Car
-kind y sit seat pair table
-kind i block stove
-kind q block coal heap
-kind m block crate
-kind p block log pile
+area F Engine
 kind x sit bunk berth
-kind w block wardrobe
+kind c sit seat
+kind y sit seat pair table
 kind l block suitcase
+kind t block table
+kind j sit corner bench
+kind d block ladder
 kind z block luggage rack
 kind r block dining table
-kind k block trunk
-kind h block clothes rack
+kind i block stove
+kind p block log pile
 grid Snow_Train 12 12
-C.. C.. C.. C.. C.. C.. Ci. C.. C.. F.. F.. Fl.
-C.. C.. C.. C.. C.. C.. C.. C.. F.. F.. F.. F..
-C.. C.. C.. C.. C.. C.. E.. E.. Fhb F.. F.. Fk.
-C.. C.. Cp5 Cp5 Cp5 C.. E.. F.. Fhb F.. F.. F..
-Cm. C.. C.. C.. Cm. E.. Er. F.. F.. F.. F.. Fha
-C.. Cq3 D.. Cq4 Cq4 E.. D.. D.. D.. F.. F.. Fha
-C.. Cq3 D.. D.. Er. E.. D.. D.. Dl. D.. F.. A..
-C.. C.. D.. D.. D.. D.. D.. D.. D.. Dx6 Ay1 A..
-Dz. D.. D.. D.. Dz. D.. D.. D.. D.. Dx6 Ay1 A..
-D.. D.. D.. D.. D.. D.. D.. D.. D.. D.. B.. A..
-D.. D.. D.. Dw9 Dx8 Dw7 Dw7 Dl. D.. B.. B.. A..
-D.. D.. D.. Dw9 Dx8 D.. D.. D.. B.. B.. By2 By2
-open Snow_Train 1 9 E door
-open Snow_Train 4 7 E door
-open Snow_Train 7 12 N door
-open Snow_Train 1 5 N window
-open Snow_Train 5 12 E window
-open Snow_Train 12 3 S window
-person B Blitzen m glasses
-person J Juniper f hat,glasses,scarf
+D.. E.. E.. E.. Ax1 Ax1 A.. A.. Fp9 F.. B.. B..
+D.. Ej8 Ej8 Er. E.. E.. E.. Er. Fp9 F.. F.. B..
+Dd7 D.. Ej8 Et. E.. E.. F.. F.. Fp9 Fi. F.. B..
+Dd7 D.. E.. E.. E.. Fc. F.. F.. F.. Bc. Bt. B..
+Dd7 Dl. D.. D.. E.. F.. F.. F.. F.. B.. Bl. By2
+Dz. D.. D.. D.. D.. F.. F.. F.. F.. B.. B.. By2
+C.. C.. C.. C.. C.. Fc. B.. B.. B.. B.. B.. B..
+C.. C.. C.. C.. Cl. C.. B.. B.. B.. B.. B.. Bt.
+C.. C.. C.. Cj5 Cj5 Cy4 C.. B.. Bc. B.. B.. Bl.
+C.. Cj6 C.. C.. Cj5 Cy4 B.. B.. By3 B.. B.. B..
+C.. Cj6 Cj6 C.. C.. C.. C.. C.. By3 B.. B.. B..
+C.. C.. C.. C.. C.. C.. C.. C.. B.. B.. B.. B..
+open Snow_Train 1 5 S door
+open Snow_Train 4 11 N door
+open Snow_Train 8 6 N door
+open Snow_Train 1 6 N window
+open Snow_Train 1 10 N window
+open Snow_Train 6 12 E window
+open Snow_Train 8 1 W window
+person C Comet m scarf
+person S Santa m scarf
 person G Ginger m hat,scarf
-person F Frosty m
-person N Noel m hat
-person M Mrs_Claus f
-person D Dasher m
-person C Comet m
-person S Santa m
+person B Blitzen m glasses
+person T Tinsel m glasses
+person N Noel m hat,glasses
+person J Juniper f hat
+person V Vixen f hat
+person M Mrs_Claus f glasses
 person P Pebble f
-person V Vixen f scarf
+person F Frosty m scarf
 silent ? Present m
-clue B is line col q
-clue B is line row w
-clue J is row 2
-clue G dir F -1 1
-clue F is col 4
-clue N is beside l
-clue M offset P * 2
-clue M is in B|C
-clue D with P
-clue D is line col z
-clue C dir P 1 -1
-clue C is line row z
-clue S with J
-clue P with G
-clue V is sees y
-clue * group m not border
-extra B is row 11
+clue C is sees c
+clue S offset F -2 *
+clue S alonewith V F
+clue G is beside d
+clue B dir F -1 1
+clue B is beside l
+clue T is row 11
+clue N is col 11
+clue J is line row p
+clue V is not beside y
+clue M offset V * -2
+clue M is beside j
+clue P only beside c
+clue F is col 8
+clue * group hat not border
+clue * more F E
+extra C is not sees p
+extra C is not sees l
+extra S is col 4
+extra G is line col j
+extra B is line row d
+extra T is not sees y
+extra T is line row j
+extra N is in B|C
+extra N is line row c
+extra J is in A|F
 extra J is not sees i
-extra J is in A|C
-extra G is sees p
-extra G is not border
-extra F is not sees p
-extra F is not sees x
-extra N is not sees k
-extra N is in D|E
-extra M is in B
-extra D is not sees q
-extra C is in B|D
-extra S is sees m
-extra S is line row m
-extra P is in C|F
-extra P is in C|D
-extra V is in A|E
-solution B=1:11:2 J=1:2:1 G=1:4:6 F=1:7:4 N=1:6:9 M=1:12:10 D=1:3:5 C=1:9:7 S=1:5:3 P=1:1:8 V=1:8:12 ?=1:10:11
+extra V is not sees j
+extra V is sees l
+extra M is in A|E
+extra P is not sees t
+extra P is in E|F
+extra F is in C|D
+solution C=1:8:10 S=1:10:4 G=1:4:2 B=1:5:12 T=1:11:9 N=1:9:11 J=1:3:7 V=1:7:5 M=1:1:3 P=1:6:6 F=1:12:8 ?=1:2:1
 ''',
   '''
 case christmas-huge-075
-title The Enchanted Star in the Cafe
+title The Enchanted Star in the Playground
 setting winterpark
 lost star
-area A Playground
-area B Cafe
-area C Sledge Hill
-area D Frozen Pond
-area E Snowy Lawn
-area F Snowy Path
-kind w sit swing
-kind s sit slide
-kind n sit bench
-kind l sit long bench
-kind o block long table
-kind f sit sledge
+area A Snowy Lawn
+area B Sledge Hill
+area C Playground
+area D Snowy Path
+area E Cafe
+area F Frozen Pond
 kind h block hedge
-kind q block reeds
-kind e block ice hole
+kind f sit sledge
+kind u sit toboggan
 kind b block pine tree
 kind d block snow pile
-kind p block lantern
+kind s sit slide
+kind n sit bench
+kind k block counter
+kind c sit chair
+kind o block long table
+kind e block ice hole
+kind m block snow bank
+kind i sit footbridge
 grid Winter_Park 12 12
-A.. A.. A.. A.. C.. Ch6 Cf. B.. F.. F.. Fl9 F..
-A.. A.. A.. A.. C.. Ch6 C.. B.. F.. F.. Fl9 F..
-A.. A.. A.. Aw. As1 C.. C.. B.. B.. Fb. Fl9 F..
-A.. A.. A.. Al2 As1 C.. C.. C.. B.. F.. F.. F..
-A.. Al3 A.. Al2 A.. C.. C.. C.. B.. F.. F.. F..
-A.. Al3 A.. Al2 A.. C.. C.. C.. Bo4 F.. F.. F..
-A.. Al3 An. A.. A.. Ch5 Ch5 C.. Bo4 Fp. E.. E..
-A.. A.. A.. A.. A.. A.. A.. A.. B.. Fb. E.. E..
-D.. A.. A.. A.. A.. A.. A.. E.. E.. E.. E.. E..
-D.. D.. D.. An. A.. A.. E.. E.. El8 Eb. E.. E..
-D.. D.. Dq7 A.. A.. A.. Aw. E.. El8 E.. Eb. E..
-De. Dq7 Dq7 D.. A.. A.. A.. E.. El8 E.. Ed. E..
-open Winter_Park 7 9 W door
-open Winter_Park 8 8 E door
-open Winter_Park 1 8 N window
-person P Pebble f hat,glasses,scarf
-person J Juniper f
-person B Blitzen m hat,scarf
-person F Frosty m hat,scarf
-person C Comet m hat,scarf
-person M Mrs_Claus f scarf
-person V Vixen f hat
-person D Dasher m hat
-person N Noel m hat,scarf
-person T Tinsel m glasses,scarf
+F.. F.. F.. F.. F.. F.. E.. E.. E.. E.. E.. Eo7
+F.. Fm9 Fm9 F.. F.. F.. E.. E.. E.. E.. E.. Eo7
+F.. F.. F.. F.. Fe. F.. F.. E.. Ek6 Ek6 E.. E..
+F.. F.. F.. Fm8 Fm8 F.. F.. E.. E.. E.. E.. E..
+F.. F.. Ff. Ff. F.. F.. F.. Ec. C.. C.. E.. E..
+F.. Fe. F.. B.. Fia Fia Fia C.. C.. C.. C.. E..
+B.. B.. B.. B.. B.. F.. A.. C.. Ch4 Ch4 Cn. C..
+B.. B.. Bb. B.. A.. A.. A.. Cn. Ch4 C.. C.. C..
+Bf. B.. B.. B.. A.. A.. Ah1 C.. C.. C.. C.. C..
+B.. Bb. Bd. B.. B.. A.. Ah1 C.. C.. C.. C.. C..
+B.. B.. B.. Bu2 Bf. A.. D.. D.. C.. Ch5 Ch5 Cs3
+B.. B.. B.. Bu2 B.. D.. Db. D.. D.. C.. C.. Cs3
+person B Blitzen m scarf
+person V Vixen f glasses
+person D Dasher m glasses
+person N Noel m hat
+person T Tinsel m hat,glasses
+person F Frosty m hat
+person M Mrs_Claus f hat
+person P Pebble f hat
+person S Santa m hat
+person J Juniper f hat,glasses
 person G Ginger m
 silent ? Star m
-clue P is line row s
-clue P with C
+clue B dir D 1 -1
+clue B is line row d
+clue V is not sees s
+clue D is sees k
+clue D is not beside k
+clue N is beside b
+clue N is col 2
+clue T is sees m
+clue T dist P 6
+clue F others any 2
+clue M is row 9
+clue P is line col n
+clue S dir V -1 1
+clue S is in B|F
+clue J is col 4
 clue J is beside e
-clue B is line col p
-clue B others glasses 1
-clue F offset V * -3
-clue F with D
-clue F is not sees o
-clue C only beside w
-clue M is not sees l
-clue M is line col l
-clue V is in A|F
-clue V is sees l
-clue D is col 6
-clue N is in A|C
-clue T is row 4
-clue G is col 7
-extra P is not sees h
-extra B is in F
-extra C is line col n
-extra C is not sees s
-extra M is line col o
-extra V is line row o
-extra D is line row q
-extra N is line col s
-extra N is in A|E
-extra T is in C|F
-extra T is in D|F
-extra G is in A|B
-extra G is not sees w
-solution P=1:3:2 J=1:11:1 B=1:1:10 F=1:8:8 C=1:2:4 M=1:5:9 V=1:6:11 D=1:12:6 N=1:7:5 T=1:4:12 G=1:9:7 ?=1:10:3
+clue G alonewith B P
+clue G is not sees n
+clue * more D A
+clue * count 0 on s
+extra B is not sees u
+extra V is in C|D
+extra V is in A|D
+extra D is line row o
+extra N is not sees f
+extra T is line col b
+extra F is col 5
+extra F is in B
+extra M is not sees d
+extra M is in B|D
+extra P is line col c
+extra P is not sees o
+extra S is in A|F
+extra G is line row n
+solution B=1:10:9 V=1:12:6 D=1:1:10 N=1:11:2 T=1:5:3 F=1:7:5 M=1:9:1 P=1:6:8 S=1:4:7 J=1:3:4 G=1:8:12 ?=1:2:11
 ''',
   '''
 case christmas-huge-076
 title The Midnight Sleigh Bell in the Classroom
 setting school_xmas
 lost bell
-area A Gym
-area B Hall
-area C Snowy Yard
-area D Canteen
-area E Library
-area F Classroom
-kind m sit mat
-kind p sit corner bench
-kind s block ball basket
-kind c sit chair
-kind n sit bench
-kind l block long table
-kind q block bookshelf
-kind j block corner desk
+area A Hall
+area B Library
+area C Gym
+area D Classroom
+area E Snowy Yard
+area F Canteen
+kind o block bookcase
+kind e block fir tree
 kind t block table
+kind q block bookshelf
 kind d block desk
+kind c sit chair
+kind v block volleyball net
+kind m sit mat
+kind s block ball basket
+kind p sit corner bench
+kind x block pine tree
+kind h block hedge
+kind z sit sledge
 grid School 12 12
-E.. E.. Ed. E.. E.. E.. Et. E.. E.. Ej5 Ej5 Cn.
-E.. E.. E.. E.. E.. E.. E.. E.. Ed. Ej5 C.. C..
-E.. E.. E.. E.. F.. F.. Eq. E.. E.. E.. Cn. C..
-Eq. E.. E.. A.. Fd. E.. E.. E.. E.. C.. C.. C..
-Am. A.. A.. A.. A.. Ej6 Ej6 Et. C.. C.. C.. C..
-A.. A.. A.. A.. A.. E.. Ej6 E.. Dc. D.. Dc. D..
-A.. A.. A.. Ap1 A.. As. A.. E.. D.. D.. Dl4 Dl4
-A.. A.. A.. Ap1 Ap1 A.. A.. A.. D.. D.. D.. D..
-A.. A.. A.. A.. Am. A.. A.. B.. B.. Bc. D.. D..
-A.. A.. A.. A.. A.. A.. A.. B.. B.. B.. D.. D..
-Ap2 Ap2 A.. A.. As. A.. B.. Bp3 B.. B.. D.. D..
-Ap2 A.. A.. A.. A.. B.. Bp3 Bp3 Bc. B.. D.. D..
-person B Blitzen m hat,scarf
-person D Dasher m scarf
-person F Frosty m
-person J Juniper f
-person C Comet m hat,scarf
-person S Santa m hat,glasses,scarf
-person T Tinsel m scarf
-person N Noel m glasses,scarf
+D.. Dd. D.. D.. C.. C.. C.. C.. C.. C.. C.. Cm.
+D.. Dd. D.. C.. Cv4 Cv4 Cv4 C.. Cp5 Cp5 C.. C..
+D.. D.. D.. C.. C.. C.. Cp6 C.. C.. Cp5 C.. C..
+D.. D.. C.. C.. C.. Cp6 Cp6 C.. C.. C.. Cs. C..
+A.. A.. A.. C.. C.. Cm. C.. C.. C.. B.. Bd. Bc.
+A.. A.. A.. C.. E.. Cs. C.. C.. C.. B.. B.. B..
+A.. A.. Ao1 E.. E.. Eh7 B.. B.. Bo2 Bo2 B.. B..
+A.. Ae. Ao1 E.. Eh7 Eh7 B.. B.. B.. B.. B.. Bq.
+At. At. E.. E.. E.. E.. Bo3 Bo3 B.. B.. B.. B..
+A.. A.. E.. E.. E.. E.. Ex. B.. B.. B.. B.. B..
+F.. F.. E.. Ez. Ez. B.. B.. B.. B.. B.. Bc. B..
+F.. F.. Ft. Ft. E.. B.. B.. B.. Bq. B.. B.. Bd.
+open School 5 3 N door
+open School 8 3 S door
+open School 10 2 S door
+open School 11 3 S door
+open School 9 1 W window
+open School 12 1 S window
+person J Juniper f scarf
+person V Vixen f scarf
+person G Ginger m hat,glasses,scarf
+person P Pebble f hat
+person D Dasher m
+person T Tinsel m
+person N Noel m hat
 person M Mrs_Claus f
-person V Vixen f hat,scarf
-person G Ginger m scarf
+person F Frosty m glasses
+person C Comet m hat
+person B Blitzen m hat,glasses
 silent ? Bell m
-clue B is col 11
-clue D diag N
-clue D is col 7
-clue F dir J 1 -1
-clue F is in C|E
-clue J is in B|E
-clue C is line row j
-clue C is in A|B
-clue S dist T 5
-clue S others f 1
-clue T is beside p
-clue T is on m
-clue N others glasses 1
-clue N is not beside s
-clue M is line col p
-clue M is line row t
-clue M is beside d
-clue V only beside m
-clue G only beside l
-clue G is not border
-extra B is in A|C
-extra B is line row d
-extra D is not sees j
-extra F is in D|E
-extra J is sees q
-extra J is not sees t
-extra C is line row c
-extra S is not sees c
-extra N is in A|F
-extra V is line row m
-extra V is not sees s
-extra G is line row p
-solution B=1:2:11 D=1:11:7 F=1:4:8 J=1:3:9 C=1:6:3 S=1:8:1 T=1:9:5 N=1:10:6 M=1:1:4 V=1:5:2 G=1:7:10 ?=1:12:12
+clue J others m 0
+clue J is not beside h
+clue V is line col q
+clue G is beside s
+clue P is in C|F
+clue D is front door
+clue T is line col x
+clue T is sees o
+clue N only on c
+clue M only beside v
+clue M is areacorner
+clue F dir M 1 -1
+clue F is beside o
+clue C dir G 1 1
+clue C with B
+clue B is row 7
+extra J is in E
+extra V is col 9
+extra V is in C|D
+extra G is beside p
+extra G is line col p
+extra P is not sees v
+extra P is not sees s
+extra D is line col e
+extra F is in A|F
+extra C is in B
+extra B is not sees q
+extra B is not sees e
+solution J=1:10:6 V=1:2:9 G=1:4:10 P=1:3:4 D=1:11:2 T=1:8:7 N=1:5:12 M=1:1:5 F=1:6:3 C=1:9:11 B=1:7:8 ?=1:12:1
 ''',
   '''
 case christmas-huge-077
-title The Vanishing Mitten in the Parlour
+title The Vanishing Mitten in the Pantry
 setting cabin
 lost mitten
-area A Snowy Yard
-area B Bedroom
+area A Bedroom
+area B Hall
 area C Pantry
-area D Hall
-area E Parlour
+area D Kitchen
+area E Snowy Yard
 area F Porch
-area G Kitchen
-kind p block fence
+area G Parlour
+kind b sit bed
+kind c sit chair
+kind x block fir tree
+kind v sit long bench
+kind s block shelf
+kind o block stove
+kind w block corner counter
+kind g sit sleigh
+kind n block snow pile
 kind l block lantern
 kind 7 sit sledge
-kind g sit sleigh
-kind b sit bed
-kind h block bookcase
-kind z sit long rug
-kind c sit chair
-kind s block shelf
-kind y block wardrobe
+kind 5 sit corner bench
+kind i sit sofa
 kind r sit rug
-kind 3 block piano
-kind f block fireplace
-kind a sit armchair
-kind 0 block log pile
-kind j block kitchen worktop
 grid Cabin 12 12
-E.. E38 E.. E.. B.. B.. B.. B.. B.. B.. B.. Bb6
-E.. E38 Ea. Ef. Bc. B.. B.. Bb3 Bb3 B.. B.. Bb6
-F.. F.. E.. E.. Ea. B.. B.. B.. B.. B.. B.. B..
-F.. F09 E.. E.. E.. B.. Bh4 B.. B.. Bz5 B.. B..
-Fc. F09 Fl. E.. E.. B.. Bh4 B.. B.. Bz5 B.. A..
-F.. F09 F.. E.. E.. E.. Gs. G.. G.. Bz5 A.. A..
-F.. Fl. F.. F.. F.. E.. G.. G.. A.. A.. A.. A..
-F.. C.. F.. Cs. F.. G.. Gja G.. A.. Ap1 Ap1 Ap1
-C.. C.. C.. C.. F.. G.. Gja Al. A.. A7. A.. A..
-C.. C.. Cs. C.. F.. G.. A.. A.. Al. A.. A.. A..
-C.. C.. C.. F.. F.. F.. A.. A.. A.. A7. A.. A..
-Cy7 Cy7 Dr. D.. F.. Fc. A.. A.. A.. A.. Ag2 Ag2
-open Cabin 4 3 S door
-open Cabin 6 11 W door
-open Cabin 7 6 E door
-open Cabin 8 4 E door
-open Cabin 4 12 E window
-open Cabin 9 1 W window
-open Cabin 12 4 S window
-person N Noel m hat,scarf
-person V Vixen f
-person B Blitzen m hat,glasses,scarf
-person M Mrs_Claus f
-person T Tinsel m
-person D Dasher m
-person G Ginger m hat,glasses
-person S Santa m glasses,scarf
-person F Frosty m hat,glasses
-person J Juniper f glasses,scarf
-person P Pebble f glasses
+F.. F.. F.. F.. F56 F56 B.. B.. B.. B.. B.. Bx.
+F.. F.. F.. F.. F56 B.. B.. B.. B.. B.. B.. B..
+Fl. F.. Fl. F.. F.. B.. B.. B.. B.. B.. B.. E..
+F.. F.. F.. F.. F.. Bv3 Bv3 Bv3 B.. E.. E.. E..
+F.. F.. F.. A.. A.. A.. B.. B.. E.. E.. E.. El.
+A.. Ac. Ab1 A.. A.. A.. A.. E.. E.. En. G.. G..
+A.. A.. Ab1 Ac. A.. A.. E.. En. Eg5 E.. G.. G..
+D.. D.. A.. A.. A.. A.. E.. E.. Eg5 G.. G.. G..
+D.. Do. D.. A.. Ab2 A.. A.. E7. E.. E.. G.. G..
+Dc. D.. D.. A.. Ab2 A.. A.. E.. C.. Cs. G.. Gr.
+D.. D.. Dw4 A.. A.. A.. A.. C.. C.. C.. G.. Gi7
+D.. Dw4 Dw4 A.. A.. A.. A.. C.. Cs. C.. Gr. Gi7
+open Cabin 3 10 S door
+open Cabin 6 3 N door
+open Cabin 6 7 N door
+open Cabin 6 7 S door
+open Cabin 11 1 W window
+open Cabin 12 8 S window
+person D Dasher m scarf
+person F Frosty m
+person T Tinsel m hat,glasses
+person V Vixen f hat
+person B Blitzen m
+person J Juniper f hat,glasses
+person S Santa m
+person N Noel m hat,glasses,scarf
+person M Mrs_Claus f glasses
+person G Ginger m
+person C Comet m hat
 silent ? Mitten m
-clue N alonewith F J
-clue N is line row y
-clue V is not beside z
-clue V is row 4
-clue B only beside p
-clue M is beside j
-clue T dir J 0 1
-clue D is beside b
-clue D is line col z
-clue G is line col a
-clue G is in E
-clue S is beside h
-clue F dir J -1 -1
-clue F is not sees 0
-clue J dir T 0 -1
-clue P others f 1
-extra N is in B|F
-extra V is not sees l
-extra B is sees 7
-extra B is line row 7
-extra M is line row l
-extra T is not sees y
-extra T is in C|G
-extra G is line col c
-extra S is sees b
-extra F is not sees s
-extra J is not sees h
-extra J is not sees j
-extra P is in B|G
-extra P is not sees z
-solution N=1:12:6 V=1:4:12 B=1:9:11 M=1:7:7 T=1:10:4 D=1:2:10 G=1:6:5 S=1:5:8 F=1:3:1 J=1:8:3 P=1:1:9 ?=1:11:2
+clue D offset J * -1
+clue D is sees r
+clue F is line col w
+clue T is line row v
+clue V is line row g
+clue V is in C|D
+clue B with T
+clue B is front door
+clue J is not in A
+clue S offset D 2 *
+clue S is line row s
+clue N alonewith J
+clue N is not sees g
+clue M is row 2
+clue M is line col 7
+clue G is col 5
+clue C only beside s
+clue * count 0 on c
+extra D only beside r
+extra F is line col c
+extra F is not sees l
+extra T is in D|F
+extra T is not sees b
+extra B is not sees c
+extra J is line col i
+extra J is in E
+extra S is border
+extra N is line row 7
+extra G is line col 5
+extra G is not border
+extra C is line col s
+extra C is col 9
+solution D=1:10:11 F=1:7:2 T=1:4:4 V=1:8:1 B=1:5:3 J=1:3:12 S=1:12:6 N=1:9:10 M=1:2:8 G=1:6:5 C=1:11:9 ?=1:1:7
 ''',
   '''
 case christmas-huge-078
-title The Shiny Candy Cane in the Store Room
+title The Homemade Candy Cane in the Paint Room
 setting workshop
 lost candy_cane
 area A Wrapping Room
 area B Store Room
-area C Break Room
-area D Loading Bay
-area E Paint Room
+area C Toy Bench
+area D Paint Room
+area E Loading Bay
 area F Mail Room
-area G Toy Bench
+area G Break Room
 kind k block sack
-kind o sit corner bench
-kind t block table
-kind u sit stool
 kind y block ladder
-kind q block crate
-kind h block bookcase
-kind b sit long bench
-kind f block fireplace
-kind e sit sofa
-kind g sit sleigh
-kind j block paint pot
 kind w block workbench
+kind o sit corner bench
+kind b sit long bench
+kind u sit stool
+kind j block paint pot
+kind 0 sit wagon
+kind v block log pile
 kind 2 block postbox
+kind e sit sofa
+kind a sit armchair
 grid Workshop 12 12
-A.. A.. A.. A.. A.. D.. D.. D.. F2. F.. E.. E..
-A.. A.. At. A.. A.. D.. D.. Dq. D.. E.. E.. E..
-A.. A.. A.. Ao1 D.. D.. Dq. D.. D.. E.. E.. Ej.
-A.. A.. Ak. Ao1 Ao1 G.. D.. D.. Dg8 D.. D.. E..
-A.. A.. A.. Au. At. G.. G.. G.. Dg8 D.. D.. E..
-A.. C.. A.. A.. G.. Gk. Gb9 Gb9 Gb9 B.. B.. Ew.
-C.. Cb6 A.. A.. A.. Gw. G.. G.. G.. B.. B.. Ej.
-C.. Cb6 C.. A.. G.. G.. G.. G.. B.. B.. B.. B..
-C.. Cb6 C.. Ak. B.. G.. B.. G.. B.. B.. Bq. B..
-C.. C.. C.. B.. By2 B.. Bq. B.. By3 By3 By3 B..
-C.. Cf. Ce7 B.. By2 B.. Bk. B.. B.. B.. B.. B..
-C.. C.. Ce7 C.. By2 B.. B.. Bh4 Bh4 B.. Bh5 Bh5
-open Workshop 2 9 N door
-open Workshop 4 11 N door
-open Workshop 5 9 S door
-open Workshop 8 4 E door
-open Workshop 6 10 N door
-open Workshop 10 8 N door
-open Workshop 9 4 E door
-open Workshop 1 2 N window
-open Workshop 1 10 N window
-open Workshop 9 1 W window
-open Workshop 12 9 S window
-person S Santa m hat,scarf
-person D Dasher m glasses
-person N Noel m scarf
-person P Pebble f hat,scarf
-person G Ginger m
-person J Juniper f hat
-person V Vixen f glasses
+C.. C.. C.. C.. C.. C.. C.. C.. C.. C.. C.. B..
+C.. C.. C.. C.. Co2 Cu. Cb3 C.. C.. C.. C.. B..
+C.. C.. C.. C.. Co2 Co2 Cb3 C.. C.. C.. C.. B..
+C.. Cw. C.. C.. C.. C.. Cb3 A.. A.. Ak. B.. B..
+E.. E.. E.. C.. C.. Cu. E.. A.. A.. A.. B.. By1
+E.. E.. E.. C.. E.. E.. E.. D.. D.. A.. B.. By1
+E.. E.. E.. Ey8 E.. Ev6 E.. D.. A.. Ak. B.. By1
+E.. E.. E.. Ey8 E.. Ev6 E04 Dj. D.. Ev5 E.. E..
+E.. Ek. E.. Ey8 E.. Ev6 E04 Dj. E.. Ev5 Ey7 E..
+E.. E.. E.. G.. G.. E.. E.. E.. E.. Ev5 Ey7 E..
+F2. F.. Ge9 Ge9 G.. G.. G.. G.. E.. E.. Ey7 E..
+F.. F.. F.. G.. Ga. G.. G.. G.. E.. E.. Ek. E..
+open Workshop 5 6 S door
+open Workshop 4 10 N door
+open Workshop 5 8 S door
+open Workshop 8 9 S door
+open Workshop 10 8 S door
+open Workshop 10 1 S door
+open Workshop 11 2 E door
+open Workshop 12 6 S window
+person G Ginger m scarf
+person B Blitzen m hat
+person J Juniper f hat,scarf
 person M Mrs_Claus f
-person T Tinsel m hat,glasses
-person C Comet m
-person F Frosty m
+person N Noel m hat
+person V Vixen f hat,glasses
+person P Pebble f
+person F Frosty m glasses
+person T Tinsel m hat,scarf
+person D Dasher m hat,glasses
+person C Comet m hat
 silent ? Candy_cane m
-clue S dist D 10
-clue S is sees j
-clue D is col 8
-clue N is in C|G
-clue N is border
-clue P is not beside j
-clue G is in C
-clue J dir P 1 1
-clue J alonewith F
-clue J is sees g
-clue V is line row t
-clue V only beside t
-clue M is line row e
-clue T diag V
-clue C with M
-clue C is line row j
-clue F only beside b
-extra S is line col h
-extra D is sees q
-extra D is beside q
-extra N is not sees b
-extra P is not sees w
-extra P is not sees f
-extra G is not sees e
-extra G is col 2
-extra V is not sees k
-extra M is in B
-extra M is beside k
-extra T is in B|E
-extra T is sees y
-extra C is not sees u
-extra F is in A|G
-extra F is line col q
-solution S=1:4:12 D=1:10:8 N=1:12:3 P=1:3:5 G=1:9:2 J=1:6:9 V=1:2:4 M=1:11:6 T=1:8:10 C=1:7:11 F=1:5:7 ?=1:1:1
+clue G dir D 1 0
+clue G is col 1
+clue B is row 6
+clue J is col 5
+clue M is line col o
+clue M with G
+clue N is beside o
+clue N is row 3
+clue V is row 9
+clue P is beside 2
+clue F only beside y
+clue T diag J
+clue D offset J * 3
+clue D alonewith T
+clue C is not sees o
+extra G is in E|F
+extra B is not sees k
+extra B is not sees u
+extra J is not sees b
+extra J is in A|C
+extra M is in A|E
+extra V is not sees 2
+extra V is beside v
+extra F is not sees v
+extra F is in B|F
+extra T is in A|G
+extra T is in A|F
+extra D is line col j
+extra C is not sees e
+extra C is sees k
+solution G=1:8:1 B=1:6:3 J=1:1:5 M=1:10:6 N=1:3:4 V=1:9:7 P=1:11:2 F=1:7:11 T=1:5:9 D=1:4:8 C=1:12:10 ?=1:2:12
 ''',
   '''
 case christmas-huge-079
 title The Last Snow Globe in the Paddock
 setting stable
 lost snow_globe
-area A Frozen Pond
-area B Stalls
+area A Pine Wood
+area B Sleigh Shed
 area C Tack Room
-area D Pine Wood
-area E Hay Loft
-area F Sleigh Shed
+area D Hay Loft
+area E Frozen Pond
+area F Stalls
 area G Paddock
-kind x block reeds
-kind 0 block snow bank
-kind n block snow pile
-kind t block trough
-kind q block crate
-kind z block feed bin
-kind b sit long bench
-kind c block clothes rack
-kind u sit stool
 kind e block pine tree
-kind h sit hay bale
-kind s sit haystack
 kind g sit sleigh
-kind k block sack
-kind a block ladder
+kind w block wardrobe
+kind u sit stool
+kind q block crate
+kind b sit long bench
+kind h sit hay bale
+kind x block reeds
+kind i block ice hole
+kind n block snow pile
+kind f block fence
+kind l block lantern
+kind d block hedge
 grid Stable 12 12
-F.. F.. F.. F.. F.. Faa Faa Faa F.. Fk. E.. E..
-F.. F.. F.. Fq. F.. Fg9 Fg9 Fq. F.. E.. E.. E..
-F.. F.. F.. F.. F.. F.. F.. E.. Eh. E.. E.. E..
-F.. F.. F.. F.. G.. G.. F.. E.. E.. E.. E.. E..
-F.. F.. F.. G.. G.. Gtb Gtb A.. A.. Eh. E.. Es8
-F.. Fk. F.. F.. A.. A.. Ax1 A.. A.. A02 E.. Es8
-B.. B.. Bt4 B.. A.. Ax1 Ax1 A.. A.. A02 A.. A..
-B.. B.. Bt4 B.. B.. A.. A.. A.. An. A.. A.. A..
-B.. Bz5 B.. B.. B.. A.. A.. A.. A.. C.. C.. C..
-B.. Bz5 B.. Bq. Bq. A.. C.. C.. C.. C.. Cc7 C..
-B.. B.. B.. Ax3 Ax3 A.. C.. Cb6 Cb6 Cb6 Cc7 Cu.
-B.. B.. B.. Ax3 A.. D.. De. C.. C.. C.. Cu. C..
-person C Comet m hat,glasses
-person M Mrs_Claus f glasses,scarf
-person N Noel m scarf
-person J Juniper f glasses
-person T Tinsel m scarf
-person P Pebble f hat
-person D Dasher m glasses
-person G Ginger m hat
-person F Frosty m
-person B Blitzen m hat
-person V Vixen f
+Ae. A.. A.. En. E.. E.. Ei. E.. E.. E.. E.. E..
+A.. Bg1 B.. E.. E.. F.. Fq. E.. Ex6 E.. E.. E..
+B.. Bg1 B.. B.. F.. Fq. Fh. E.. Ex6 Ex6 E.. E..
+D.. Dh. B.. B.. Fh. F.. F.. E.. E.. Ei. En. E..
+D.. D.. D.. D.. F.. F.. F.. C.. C.. C.. C.. Cu.
+D.. G.. Dh. D.. G.. G.. G.. Cb5 Cb5 Cb5 C.. Cb4
+G.. G.. Gf7 Gf7 Gf7 G.. G.. C.. C.. C.. C.. Cb4
+G.. G.. G.. G.. G.. G.. G.. C.. C.. Cq. C.. Cb4
+G.. G.. G.. G.. C.. C.. C.. C.. C.. Cw2 Cw2 C..
+Gl. Gd8 Gd8 C.. C.. C.. C.. C.. C.. C.. Cu. Cq.
+G.. G.. Gl. C.. C.. C.. C.. C.. C.. C.. C.. C..
+G.. G.. C.. C.. C.. C.. C.. C.. C.. C.. Cw3 Cw3
+open Stable 1 2 S door
+open Stable 3 4 N door
+open Stable 4 4 E door
+open Stable 6 4 E door
+open Stable 5 4 E door
+open Stable 5 7 S door
+open Stable 5 12 N door
+person C Comet m scarf
+person F Frosty m hat
+person P Pebble f glasses
+person S Santa m scarf
+person N Noel m hat,scarf
+person M Mrs_Claus f glasses
+person D Dasher m glasses,scarf
+person T Tinsel m
+person V Vixen f hat,glasses
+person B Blitzen m
+person G Ginger m
 silent ? Snow_globe m
-clue C is border
-clue M others glasses 3
-clue N only on h
-clue J is beside a
-clue T is row 12
-clue P is line row h
-clue D is row 6
-clue G is on u
-clue F dist C 6
-clue F alone
-clue B offset D * 2
-clue B is line row t
-clue V is in A|B
-clue V is line col q
-extra C is in C|F
-extra C is not sees a
-extra M is in E|F
-extra M is in D|F
-extra J is line row a
-extra T is not sees u
-extra T is not sees z
-extra P is not sees t
-extra P is in B|E
-extra D is line row s
-extra D is in A|F
-extra F is in B|C
-extra B is not sees h
-extra V is in A|E
-solution C=1:2:1 M=1:4:3 N=1:5:10 J=1:1:9 T=1:12:5 P=1:3:11 D=1:6:4 G=1:11:12 F=1:7:2 B=1:8:6 V=1:9:8 ?=1:10:7
+clue C notwith F
+clue F dir S -1 -1
+clue F is not sees b
+clue P is line row x
+clue P is on h
+clue S is line row u
+clue N dist P 3
+clue M is col 12
+clue D is col 9
+clue T is sees h
+clue T is col 2
+clue V offset D 1 *
+clue V is sees d
+clue V others scarf 1
+clue B is in D|E
+clue B is areacorner
+clue G is in E|F
+clue G is beside q
+extra C is in A|G
+extra C is in F|G
+extra F is col 5
+extra S is in C|D
+extra S is not sees h
+extra N is line row e
+extra N is not sees u
+extra M is not sees i
+extra M is in A|C
+extra D is not sees q
+extra D is line col b
+extra B is front door
+extra G is col 6
+solution C=1:12:1 F=1:9:5 P=1:3:7 S=1:10:10 N=1:1:8 M=1:11:12 D=1:7:9 T=1:5:2 V=1:8:3 B=1:6:4 G=1:4:6 ?=1:2:11
 ''',
   '''
 case christmas-huge-080
-title The Starlit Stocking in the Square
+title The Starlit Stocking in the Post Office
 setting village
 lost stocking
-area A Snowy Lane
-area B Square
+area A Bakery
+area B Post Office
 area C Market
-area D Bakery
-area E Inn
-area F Post Office
-area G Ice Rink
-kind j sit sledge
-kind m sit bench
-kind y block stall
-kind w sit long bench
-kind q block crate
-kind l block lantern
+area D Square
+area E Snowy Lane
+area F Ice Rink
+area G Inn
 kind u block counter
-kind t block table
-kind v sit long sofa
 kind e block postbox
 kind 5 block service counter
+kind k block sack
+kind y block stall
+kind h block long table
+kind l block lantern
 kind 6 sit corner bench
-kind 8 block snow bank
+kind j sit sledge
+kind g sit sleigh
+kind n block snow pile
+kind 9 block ice sculpture
+kind 2 sit toboggan
 grid Village 12 12
-Bm. B.. E.. Ev4 E.. A.. A.. A.. Aj. G.. G.. G..
-B.. B.. E.. Ev4 E.. E.. A.. A.. G.. G.. G87 G..
-B.. B.. E.. Ev4 E.. D.. A.. Aj. G.. G.. G87 Gj.
-B.. Bm. F66 F.. F.. D.. G.. G.. G.. G.. G.. Gj.
-F55 F66 F66 F.. F.. D.. D.. D.. Du3 Du3 G.. C..
-F55 F.. F.. F.. F.. F.. D.. D.. D.. Dt. C.. C..
-F.. F.. F.. F.. Fe. F.. C.. C.. C.. C.. Cy. C..
-C.. C.. C.. C.. C.. Cq. C.. C.. C.. Cq. C.. C..
-C.. C.. C.. C.. C.. C.. C.. C.. Cw2 C.. C.. C..
-Cy. C.. C.. C.. C.. C.. C.. C.. Cw2 C.. Cw1 C..
-C.. C.. C.. C.. C.. C.. C.. C.. Cw2 C.. Cw1 C..
-C.. C.. C.. C.. C.. C.. C.. C.. Cl. C.. Cw1 Cl.
-open Village 3 5 S door
-open Village 4 2 E door
-open Village 6 7 W door
-open Village 7 8 N door
-open Village 8 3 N door
-open Village 7 1 W window
-person P Pebble f hat
-person S Santa m hat
-person C Comet m scarf
-person F Frosty m scarf
+Cl. Cy. C.. C.. D.. D.. D.. D.. B.. B.. B.. Be.
+C.. C.. C.. C.. D.. D.. D.. D.. B.. B.. B.. B..
+C.. C.. C.. C.. D.. D65 D65 D.. B.. B.. B.. B..
+C.. Cy. C.. C.. C.. D.. D65 Dj. B.. Bk. B.. Bk.
+C.. C.. C.. C.. C.. D.. D.. D.. D.. B.. B52 B52
+C.. C.. Ch3 Ch3 C.. Fj. F.. F.. F.. En. Eg6 E..
+C.. C.. F.. F.. F.. F.. F.. F.. F.. E.. Eg6 E..
+C.. F.. F.. F.. F.. F.. F.. F97 F.. E.. E.. E..
+C.. Fn. F.. F.. F28 F28 F.. F97 F.. E.. E.. En.
+Ch4 Ch4 F.. F.. F.. F.. F.. F.. Fn. E.. E.. G..
+F.. F.. F.. F.. F.. Fj. F.. F.. A.. G.. Gu9 G..
+F.. F.. F.. F.. F.. Au1 Au1 A.. A.. G.. Gu9 G..
+open Village 5 10 W door
+open Village 5 12 E window
+open Village 12 12 S window
+person F Frosty m hat,scarf
 person D Dasher m glasses
-person N Noel m glasses
-person M Mrs_Claus f hat,glasses
+person B Blitzen m
+person S Santa m glasses
+person C Comet m hat
 person T Tinsel m glasses
-person J Juniper f scarf
-person G Ginger m hat
-person V Vixen f hat
+person V Vixen f hat,glasses
+person M Mrs_Claus f glasses
+person N Noel m
+person P Pebble f hat,glasses
+person J Juniper f
 silent ? Stocking m
-clue P is beside y
-clue P is row 6
-clue S is line col u
-clue S only beside w
-clue C is not on v
-clue C is in E
-clue C is line row m
-clue F dir C 0 1
-clue F others hat 3
-clue F is not sees y
-clue D dir M -1 -1
-clue D is in A
-clue N is col 8
-clue M is sees 8
-clue T is in A|G
-clue T is line col w
-clue J only beside q
-clue G is not sees 5
-clue V is line row l
-clue * count 1 on 6
-extra S is not sees l
-extra D is row 2
-extra N is in C|D
-extra N is in A|C
-extra M only beside 8
-extra M is line col l
-extra T is not sees 8
-extra J is line col q
-extra J is line row w
-extra G only beside e
-extra V is not sees q
-extra V is line col y
-solution P=1:6:11 S=1:10:10 C=1:1:3 F=1:11:5 D=1:2:7 N=1:8:8 M=1:3:12 T=1:4:9 J=1:9:6 G=1:7:4 V=1:12:1 ?=1:5:2
+clue F is not sees k
+clue D is row 7
+clue B dist N 11
+clue B is line col 9
+clue S alonewith V
+clue C is line col j
+clue T is beside j
+clue V is not border
+clue V only beside k
+clue M is col 11
+clue M alone
+clue N is not beside l
+clue P alonewith F N
+clue P is row 8
+clue J is beside 2
+clue * more B A
+extra F is not sees 2
+extra F is line row h
+extra D is not sees j
+extra D is in C|F
+extra B is not sees 5
+extra S is line col k
+extra S is in B|F
+extra C is in D|E
+extra C is line row e
+extra T is in F
+extra T is not sees n
+extra V is line col n
+extra M is in A|E
+extra N is in B|C
+extra N is line row y
+extra P is line col h
+extra J is line row 2
+solution F=1:6:2 D=1:7:3 B=1:12:8 S=1:2:12 C=1:1:6 T=1:11:7 V=1:3:10 M=1:10:11 N=1:4:5 P=1:8:1 J=1:9:4 ?=1:5:9
 ''',
   '''
 case christmas-huge-081
 title The Last Toy Train in the Town Hall
 setting wintertown
 lost toy_train
-area A Christmas Market
-area B Toy Shop
-area C Chocolate Shop
-area D Snowy Park
-area E Carol Hall
-area F Town Hall
-area G Clock Square
-kind s block stall
-kind m block long table
-kind c block crate
+area A Clock Square
+area B Carol Hall
+area C Toy Shop
+area D Chocolate Shop
+area E Christmas Market
+area F Snowy Park
+area G Town Hall
+kind u block clock
+kind x sit sleigh
+kind l block lantern
+kind n block snow pile
+kind k sit long bench
+kind f block fir tree
+kind r sit rug
 kind y block display case
 kind a block sack
-kind g block service counter
-kind n block snow pile
-kind b sit bench
-kind k sit long bench
-kind 2 block piano
-kind f block fir tree
-kind q block bookcase
-kind p sit long rug
-kind u block clock
+kind t block table
+kind z block counter
+kind e block shelf
+kind s block stall
+kind i sit sledge
+kind h sit chair
 grid Winter_Town 12 12
-E.. Ek7 E.. E.. E28 E.. F.. Am2 A.. A.. Db. D..
-E.. Ek7 E.. E.. E28 Fgb Fgb Am2 A.. As. D.. D..
-E.. Ek7 E.. E.. F.. F.. F.. A.. A.. A.. Db. D..
-E.. E.. E.. Fpa Fpa Fpa F.. A.. A.. Ac. Dn. D..
-E.. E.. E.. F.. F.. A.. A.. A.. A.. A.. D.. D..
-By3 Ba. B.. B.. F.. Ff. A.. A.. A.. A.. D.. D..
-By3 B.. B.. Fgc Fgc Am1 Am1 As. A.. A.. Dn. D..
-B.. B.. B.. F.. F.. F.. F.. A.. A.. A.. Dk6 D..
-Bg4 Bg4 B.. C.. G.. F.. F.. F.. F.. D.. Dk6 D..
-B.. C.. C.. C.. G.. F.. F.. F.. F.. D.. Dk6 D..
-Cy5 C.. C.. C.. G.. G.. F.. F.. Fq9 D.. D.. D..
-Cy5 C.. C.. Gu. G.. G.. G.. F.. Fq9 D.. D.. D..
-open Winter_Town 6 3 N door
-open Winter_Town 9 4 N door
-open Winter_Town 9 4 E door
-open Winter_Town 10 1 W window
+E.. Es. Gk7 G.. Gh. G.. A.. A.. A.. A.. A.. A..
+G.. G.. Gk7 G.. G.. A.. A.. A.. A.. An. A.. A..
+G.. G.. Gk7 Gh. D.. A.. A.. Ax1 Ax1 A.. A.. A..
+G.. G.. G.. G.. D.. A.. A.. A.. A.. A.. Au. A..
+D.. D.. D.. D.. D.. A.. A.. A.. A.. A.. A.. A..
+D.. Dz6 Dz6 D.. Dt. F.. Fi. An. Al. A.. A.. Al.
+D.. D.. D.. B.. B.. B.. B.. A.. A.. A.. A.. A..
+De. D.. B.. B.. Bk2 B.. A.. A.. Ct. C.. Cy5 Cy5
+D.. D.. D.. B.. Bk2 B.. B.. C.. C.. C.. C.. C..
+D.. D.. D.. Bf. Bk2 B.. B.. B.. C.. Ca. C.. C..
+Dt. D.. D.. B.. Br. B.. B.. B.. B.. C.. Cy4 Cy4
+De. D.. Bk3 Bk3 Bk3 B.. B.. Br. C.. C.. Ca. C..
+open Winter_Town 1 1 S door
+open Winter_Town 6 5 E door
+open Winter_Town 7 10 S door
+open Winter_Town 12 10 S window
+person N Noel m hat,scarf
 person S Santa m hat
-person B Blitzen m
+person V Vixen f
+person J Juniper f
+person B Blitzen m hat,glasses
+person M Mrs_Claus f glasses
+person C Comet m hat
+person T Tinsel m
 person D Dasher m hat
-person G Ginger m scarf
-person N Noel m
-person C Comet m glasses
-person F Frosty m scarf
-person M Mrs_Claus f hat
-person J Juniper f hat,scarf
-person T Tinsel m glasses
-person V Vixen f glasses,scarf
+person G Ginger m hat
+person P Pebble f glasses,scarf
 silent ? Toy_train m
-clue S is line col g
-clue S others m 0
-clue S is front door
-clue B others m 1
-clue B is row 8
-clue D is beside k
-clue D is line col b
-clue G offset F * 3
-clue G others f 2
-clue N dir V 1 1
-clue N with J
-clue C is not sees a
-clue F is row 12
-clue M dist J 6
-clue M only beside c
-clue J is line col p
-clue T dist F 14
-clue V is border
-clue V is in A|F
-clue * more B E
-extra B is not sees c
-extra G is in A|D
-extra N is in A|E
-extra C is not sees n
-extra C is in B|C
-extra F is in C|G
-extra F is in B|G
-extra M is line col s
-extra J is in A|C
-extra J is not sees y
-extra T is line row g
-extra T is not sees m
-extra V is in B|F
-solution S=1:9:4 B=1:8:2 D=1:11:11 G=1:4:8 N=1:6:9 C=1:7:3 F=1:12:5 M=1:3:10 J=1:5:6 T=1:2:1 V=1:1:7 ?=1:10:12
+clue N others any 2
+clue N is line row l
+clue S is beside l
+clue V offset J -3 *
+clue J dist T 11
+clue J alonewith S D
+clue B is in E
+clue M is in B|C
+clue M is areacorner
+clue C is beside e
+clue T is not sees n
+clue D only beside x
+clue G only beside a
+clue P is in C|G
+clue P is line row a
+extra N is sees z
+extra S is not sees a
+extra S is not sees u
+extra V is in C|D
+extra V is col 5
+extra J is not sees s
+extra M is not sees r
+extra C is col 2
+extra T is row 3
+extra T is not sees k
+extra D is line row n
+extra G is line row f
+extra P is not sees y
+solution N=1:6:4 S=1:5:12 V=1:4:5 J=1:7:10 B=1:1:1 M=1:9:7 C=1:8:2 T=1:3:3 D=1:2:8 G=1:10:11 P=1:12:9 ?=1:11:6
 ''',
   '''
 case christmas-huge-082
@@ -29159,175 +29188,177 @@ title The Vanishing Toy Drum in the Avenue
 setting wintercity
 lost toy_drum
 area A Station Hall
-area B Coffee House
-area C Skating Rink
-area D Bus Stop
+area B Skating Rink
+area C Coffee House
+area D Department Store
 area E Avenue
-area F Department Store
-area G Rooftop Garden
+area F Rooftop Garden
+area G Bus Stop
 kind h block service counter
-kind 3 block trunk
-kind z block counter
-kind i sit chair
-kind v block stove
-kind j sit toboggan
+kind 2 block suitcase
+kind r block crate
 kind n block snow pile
-kind p sit bus
-kind q sit long bench
-kind l block lantern
-kind y block hedge
-kind g block pine tree
+kind s sit sledge
+kind z block counter
+kind d block table
+kind o sit stool
+kind i sit chair
 kind x block clothes rack
-kind c block sack
+kind u block mannequin
+kind l block lantern
+kind q sit long bench
+kind y block hedge
+kind p sit bus
 kind b sit bench
-kind 0 sit corner bench
 grid Winter_City 12 12
-F.. F.. F.. F.. F.. B.. B.. B.. B.. Bz2 Bz2 B..
-F.. F.. F.. F.. F.. Bz3 B.. B.. B.. Bi. B.. G..
-F.. F.. F.. Fx9 B.. Bz3 B.. Bv. B.. E.. G.. G..
-Fx8 F.. F.. Fx9 D.. C.. C.. C.. B.. E.. G.. G..
-Fx8 F.. Fc. Dl. D.. D.. C.. Cn. Cn. E.. G.. G..
-F.. F.. F.. Dl. D.. D.. Cj4 Cj4 C.. E.. G.. G..
-A.. A.. D.. D.. D.. D.. C.. C.. E.. Eg. G.. G..
-A3. A.. A.. D.. D.. D.. C.. E.. E.. Ey7 G.. G..
-A.. Ah1 A.. D.. Dp5 Dq6 D.. E.. E.. Ey7 E.. G..
-A.. Ah1 A3. D.. Dp5 Dq6 D.. D.. D.. E.. G0a G0a
-A.. A.. A.. D.. Dp5 Dq6 D.. D.. D.. Eg. E.. G0a
-A.. A.. A.. D.. Dn. D.. Dn. D.. D.. D.. El. Gb.
-open Winter_City 4 9 E door
-open Winter_City 7 2 N door
-person B Blitzen m hat
-person T Tinsel m hat
-person S Santa m scarf
-person D Dasher m hat,scarf
-person J Juniper f
-person F Frosty m hat,glasses,scarf
-person M Mrs_Claus f
-person V Vixen f glasses
-person N Noel m
-person G Ginger m hat,glasses
+B.. G.. G.. G.. G.. Gl. G.. Gn. G.. G.. Dx5 D..
+B.. G.. G.. Gb. G.. Gp9 Gn. G.. G.. Du. Dx5 D..
+B.. B.. G.. G.. G.. Gp9 Dx4 Dx4 D.. D.. D.. D..
+Bs. Bs. Bn. G.. Gb. Gp9 G.. D.. D.. Ci. D.. D..
+B.. B.. F.. G.. G.. G.. Co. D.. C.. Cz2 C.. C..
+B.. F.. F.. F.. G.. C.. Ci. Cz3 C.. Cz2 C.. C..
+E.. E.. F.. F.. F.. Cd. C.. Cz3 C.. C.. A2. A..
+E.. El. F.. F.. F.. F.. C.. C.. C.. Ah1 Ah1 A..
+F.. F.. F.. F.. F.. Fy8 C.. C.. C.. A2. A.. A..
+F.. F.. F.. F.. Fy8 Fy8 C.. F.. A.. A.. A.. A..
+Fq6 Fq6 Fq6 F.. F.. F.. F.. F.. A.. A.. A.. A..
+F.. F.. F.. F.. F.. Fq7 Fq7 Fq7 A.. A.. Ar. A..
+open Winter_City 5 7 E door
+open Winter_City 6 6 W door
+open Winter_City 12 9 W door
+person D Dasher m glasses
 person P Pebble f hat
+person V Vixen f hat
+person J Juniper f scarf
+person M Mrs_Claus f
+person C Comet m scarf
+person T Tinsel m hat,scarf
+person B Blitzen m scarf
+person N Noel m
+person F Frosty m hat,glasses
+person S Santa m glasses
 silent ? Toy_drum m
-clue B dist N 8
-clue T alonewith D
-clue T is sees 3
-clue S is in F|G
-clue S is line row c
-clue D is line col c
-clue J is sees h
-clue J is front door
-clue F others f 0
-clue M is sees q
-clue M is row 9
-clue V is line row y
-clue V is beside p
-clue N is beside z
-clue G only beside b
-clue P dist B 7
-extra B is in D|G
+clue D others f 0
+clue P dist D 8
+clue P is beside l
+clue V offset B * -1
+clue J alonewith P S
+clue J only beside n
+clue M is beside r
+clue C is sees r
+clue T is in D|G
+clue B is line row o
+clue N is not beside q
+clue F offset D * -2
+clue F is line row z
+clue F with D
+clue S is not on o
+clue * count 0 on q
+clue * group scarf not border
+extra D is not sees o
+extra D is line row l
+extra P is line col y
+extra V is in C|D
+extra V is in C|E
+extra J is line row u
+extra M is not sees q
+extra C is in A|D
+extra C is not border
+extra T is not sees p
+extra T is not sees l
 extra B is not sees b
-extra T is line col 3
-extra S is in B|G
-extra D is not sees x
-extra D is not sees h
-extra F is in E|F
-extra F is in A|E
-extra V is not sees l
+extra B is in D|F
 extra N is not sees i
-extra N is not sees v
-extra P is areacorner
-extra P is row 4
-solution B=1:7:4 T=1:10:1 S=1:5:11 D=1:12:3 J=1:6:2 F=1:3:10 M=1:9:7 V=1:8:5 N=1:1:6 G=1:11:12 P=1:4:8 ?=1:2:9
+extra N is not sees z
+extra S is in B|G
+extra S is in E|G
+solution D=1:8:4 P=1:1:5 V=1:10:7 J=1:2:6 M=1:12:12 C=1:11:11 T=1:4:9 B=1:5:8 N=1:9:1 F=1:6:2 S=1:3:3 ?=1:7:10
 ''',
   '''
 case christmas-huge-083
 title The Starlit Present in the Slope
 setting ski
 lost present
-area A Summit
-area B Pine Forest
-area C Slope
+area A Ski Lift
+area B Summit
+area C Sun Terrace
 area D Chalet
-area E Sun Terrace
-area F Rental Hut
-area G Ski Lift
-kind l block lantern
-kind q sit long bench
-kind 0 block rock
-kind j block pine tree
-kind k sit fallen tree
-kind g sit log
+area E Rental Hut
+area F Slope
+area G Pine Forest
+kind m block ski lift
 kind n block snow pile
+kind q sit long bench
+kind l block lantern
+kind y sit corner bench
 kind f block fireplace
-kind t sit corner sofa
-kind e block table
-kind u block long table
 kind p block ski rack
 kind c block crate
-kind m block ski lift
-kind h block barrier
+kind o sit stool
+kind w block service counter
+kind j block pine tree
+kind d block fence
+kind g sit log
 grid Ski_Slope 12 12
-D.. D.. De. D.. D.. Dt4 Dt4 De. A.. Al. Al. Aq1
-Du5 D.. D.. D.. D.. Dt4 A.. A.. A.. A.. A.. Aq1
-Du5 D.. D.. D.. Ep6 A.. A.. A.. A.. A.. A.. Aq1
-D.. D.. D.. D.. Ep6 E.. A.. A.. A.. A0. A.. A..
-D.. D.. Df. D.. E.. C.. C.. F.. A.. A.. F.. F..
-Gh8 Gh8 Gh8 G.. C.. C.. C.. F.. Fc. F.. F.. B..
-G.. G.. G.. G.. G.. C.. C.. C.. F.. F.. Fp7 B..
-Gpa G.. G.. G.. G.. C.. C.. C.. B.. Fc. Fp7 B..
-Gpa Gh9 Gh9 Gh9 Gl. C.. C.. Cn. B.. Bk2 Bk2 Bk2
-Gl. G.. G.. G.. G.. C.. Ck3 B.. B.. B.. B.. B..
-G.. G.. G.. G.. C.. C.. Ck3 Bg. Bj. Bj. B.. B..
-G.. G.. Gm. G.. G.. Cn. Ck3 B.. B.. B.. B.. B..
-open Ski_Slope 2 7 N door
-open Ski_Slope 5 9 W door
-open Ski_Slope 6 7 E door
-open Ski_Slope 8 12 W door
-open Ski_Slope 5 12 E window
-person C Comet m
-person D Dasher m hat,glasses,scarf
-person J Juniper f scarf
-person P Pebble f glasses
-person F Frosty m
-person N Noel m
+G.. G.. G.. G.. E.. E.. E.. B.. B.. Bl. B.. Fj.
+G.. G.. G.. E.. E.. E.. E.. E.. E.. B.. F.. F..
+G.. G.. G.. G.. Gj. Ec. E.. Eo. E.. E.. F.. E..
+G.. G.. Gd6 Gd6 Gd6 E.. G.. Eo. Ew5 Ew5 E.. E..
+G.. G.. G.. G.. G.. E.. G.. Ep4 Ep4 E.. E.. Ec.
+G.. G.. Gg. G.. G.. G.. G.. G.. E.. A.. A.. A..
+G.. G.. G.. Gj. G.. G.. C.. A.. A.. Al. A.. A..
+Gd7 Gd7 Gd7 Gg. G.. C.. C.. C.. A.. A.. A.. Aq1
+D.. G.. G.. C.. C.. C.. C.. A.. A.. A.. A.. Aq1
+Df. G.. C.. C.. Cl. Cy2 C.. A.. A.. Am. A.. Aq1
+G.. G.. C.. C.. C.. Cy2 Cy2 Cl. C.. A.. A.. A..
+C.. Cq3 Cq3 Cq3 C.. C.. C.. C.. C.. A.. A.. An.
+person F Frosty m glasses
+person C Comet m hat,glasses
 person V Vixen f glasses
-person M Mrs_Claus f hat,scarf
-person S Santa m
-person G Ginger m scarf
 person B Blitzen m hat,scarf
+person D Dasher m scarf
+person S Santa m hat
+person M Mrs_Claus f scarf
+person P Pebble f scarf
+person T Tinsel m glasses,scarf
+person G Ginger m scarf
+person N Noel m
 silent ? Present m
-clue C is col 6
-clue D others m 2
-clue D is line row k
-clue J is in A|C
-clue J is line row c
-clue P is areacorner
-clue F offset V * -3
-clue F only beside m
-clue N is beside f
-clue V is row 4
-clue M dist F 4
-clue S is sees 0
-clue S alonewith V G
-clue G is border
-clue B is beside h
-extra C is in D|G
-extra D is line col p
-extra J is line row p
-extra P is not sees t
-extra P is not sees m
-extra F is line row n
-extra N is not sees e
-extra V is in A|B
-extra V is not border
-extra M is beside l
-extra M is not sees p
-extra S is col 10
-extra G is not sees n
-extra G is in A
-extra B is line col m
-extra B is not sees l
-solution C=1:2:6 D=1:10:5 J=1:8:8 P=1:6:12 F=1:12:4 N=1:5:2 V=1:4:7 M=1:11:1 S=1:3:10 G=1:1:9 B=1:7:3 ?=1:9:11
+clue F only beside q
+clue C is line row g
+clue V dist C 11
+clue V is line col w
+clue B notwith N
+clue B is not beside l
+clue D is line row j
+clue S is line col q
+clue M dist F 14
+clue M is in B
+clue P is in A|E
+clue T dist V 11
+clue T with S
+clue G others f 0
+clue G is in E|F
+clue G is row 5
+clue N is not on g
+clue N is in F|G
+clue N is row 8
+clue * count 1 on y
+extra F is in A|B
+extra F is line col c
+extra C is sees d
+extra C is beside g
+extra V is not sees w
+extra B is line col y
+extra D is sees j
+extra D is line col d
+extra S is not sees n
+extra S is col 2
+extra M is areacorner
+extra P is beside m
+extra P is line col m
+extra T is not sees c
+solution F=1:11:12 C=1:6:4 V=1:12:9 B=1:2:7 D=1:3:1 S=1:4:2 M=1:1:8 P=1:9:10 T=1:7:3 G=1:5:11 N=1:8:5 ?=1:10:6
 ''',
   '''
 case christmas-huge-084
@@ -29424,535 +29455,527 @@ case christmas-huge-085
 title The Moonlit Sleigh Bell in the Bedroom
 setting grandma
 lost bell
-area A Bedroom
-area B Snowy Garden
-area C Kitchen
-area D Bathroom
-area E Hall
-area F Living Room
-area G Garage
-kind b sit bed
-kind c sit chair
-kind w block wardrobe
-kind r sit rug
-kind j block fence
-kind 8 sit sledge
-kind h block hedge
-kind n block corner counter
-kind p block plant
-kind z block bathtub
-kind q block bookshelf
+area A Living Room
+area B Bathroom
+area C Garage
+area D Bedroom
+area E Snowy Garden
+area F Hall
+area G Kitchen
 kind d sit sofa
+kind z block bathtub
+kind r sit rug
+kind u sit long rug
+kind p block plant
 kind a sit car
-kind v block ladder
+kind 7 block paint pot
 kind 5 block crate
+kind v block ladder
+kind b sit bed
+kind h block hedge
+kind 4 block snow pile
+kind o block bookcase
+kind k block kitchen worktop
+kind t block table
 grid Grandma's_House 12 12
-Gaa Gaa G.. G.. G.. C.. C.. C.. F.. F.. F.. F..
-G.. G.. G.. G.. G.. C.. C.. Cn6 C.. Fd9 Fd9 B8.
-G.. G.. G.. G5. G.. C.. Cn6 Cn6 C.. Cp. B.. B8.
-G.. Gvb G.. G.. G.. E.. E.. E.. E.. E.. B.. B..
-G.. Gvb G.. G.. G.. E.. Eq. Ew8 Ew8 E.. B.. B..
-G.. Gvb G.. G.. E.. E.. E.. E.. E.. Ep. B.. B..
-G.. G.. G.. G.. G.. Ep. E.. E.. A.. B.. B.. B..
-G5. G.. G.. A.. Ab1 Ab1 Ar. A.. A.. B.. B.. B..
-G.. G.. A.. A.. Aw3 A.. A.. A.. A.. Bj4 Bj4 Bj4
-Dr. Dz7 D.. D.. Aw3 A.. A.. A.. Ab2 Bh5 Bh5 B..
-D.. Dz7 D.. A.. A.. Ac. A.. A.. Ab2 A.. Bh5 B..
-D.. D.. D.. A.. A.. A.. A.. Ac. A.. A.. A.. B..
-open Grandma's_House 1 6 W door
-open Grandma's_House 2 9 E door
-open Grandma's_House 4 6 W door
-open Grandma's_House 12 8 S window
-person T Tinsel m
-person S Santa m hat
-person N Noel m
-person J Juniper f hat,scarf
-person D Dasher m glasses
+C.. B.. B.. Bu3 Bu3 Bu3 B.. B.. B.. B.. F.. F..
+C.. B.. B.. B.. B.. B.. B.. B.. B.. B.. F.. F..
+C.. Br. B.. Br. B.. Bz2 B.. B.. B.. B.. B.. Foa
+C.. B.. B.. B.. B.. Bz2 B.. B.. B.. B.. Bp. Foa
+C.. C7. C.. C.. B.. B.. Bu4 Bu4 Bu4 Bp. B.. F..
+C.. C.. C.. C.. C.. C.. Gt. Gkb B.. B.. G.. G..
+C.. C.. Ca5 Ca5 C.. C.. A.. Gkb G.. G.. G.. G..
+C.. C5. C.. Cv7 Cv7 Cv7 Ad1 D.. D.. D.. G.. G..
+C.. C.. C.. C.. C7. C.. Ad1 Db8 D.. D.. E.. G..
+C.. C.. C5. C.. C.. C.. A.. Db8 D.. D.. E.. E..
+C.. C.. C.. C.. C.. C.. C.. D.. E.. E4. Eh9 Eh9
+Cv6 Cv6 Cv6 C.. C.. C.. E.. E.. E.. E.. E.. Eh9
+open Grandma's_House 5 6 S door
+open Grandma's_House 5 12 S door
+open Grandma's_House 7 7 E door
+open Grandma's_House 8 8 N door
+open Grandma's_House 10 1 W window
+open Grandma's_House 8 12 E window
+person N Noel m glasses,scarf
 person B Blitzen m
-person P Pebble f hat
+person S Santa m glasses
+person J Juniper f glasses
+person D Dasher m hat
+person P Pebble f
+person C Comet m scarf
+person T Tinsel m scarf
 person G Ginger m hat
-person V Vixen f scarf
-person C Comet m
-person M Mrs_Claus f
+person F Frosty m
+person M Mrs_Claus f glasses,scarf
 silent ? Bell m
-clue T is col 10
-clue S dir B -1 -1
-clue S others f 1
-clue N dir J -1 1
-clue N is sees c
-clue J notwith V
-clue D is line col c
-clue B notwith S
-clue P alonewith D C
-clue P is sees q
-clue G dir B -1 1
-clue G is in A|F
-clue V with M
-clue C is not sees p
-clue M is beside r
-clue * group hat not border
-extra T is in B|E
-extra T is in B
-extra S is line row 8
-extra N is line row r
-extra J is line row j
-extra J is line col a
-extra D is line row v
-extra D is line col p
-extra B is not sees z
-extra B is not sees q
-extra P is beside q
-extra G is sees n
-extra V is line row z
-extra V is in A|D
-extra C is not border
-extra C is not sees r
-extra M is line col r
-solution T=1:7:10 S=1:3:3 N=1:8:8 J=1:9:2 D=1:5:6 B=1:12:5 P=1:6:7 G=1:2:11 V=1:10:4 C=1:4:9 M=1:11:1 ?=1:1:12
+clue N is not sees u
+clue B is sees p
+clue S is line row b
+clue J is line col 7
+clue D others f 1
+clue D is col 3
+clue P offset M 2 *
+clue P is line col o
+clue C is sees v
+clue C is line row o
+clue T is sees 5
+clue G is col 10
+clue G is sees u
+clue F offset D 1 *
+clue M dist F 9
+clue M is beside u
+clue * more A F
+extra N is in B|F
+extra N is in B|C
+extra B is sees z
+extra B is line row p
+extra S is not sees o
+extra S is in A|D
+extra J is not sees 5
+extra J is not border
+extra D is line col a
+extra P is line row k
+extra T is not sees 7
+extra T is beside 5
+extra F is in E|F
+extra F is in E
+extra M only beside z
+solution N=1:2:2 B=1:4:9 S=1:9:7 J=1:6:5 D=1:11:3 P=1:7:12 C=1:3:1 T=1:10:4 G=1:1:10 F=1:12:8 M=1:5:6 ?=1:8:11
 ''',
   '''
 case christmas-huge-086
 title The Midnight Mitten in the Engine
 setting snowtrain
 lost mitten
-area A Luggage Car
+area A Dining Car
 area B Sleeper
-area C Engine
-area D Second Class
-area E Dining Car
-area F First Class
-kind k block trunk
+area C Luggage Car
+area D Engine
+area E First Class
+area F Second Class
+kind t block table
 kind x sit bunk berth
-kind w block wardrobe
-kind l block suitcase
+kind k block trunk
+kind h block clothes rack
 kind i block stove
 kind q block coal heap
+kind p block log pile
 kind m block crate
 kind c sit seat
 kind y sit seat pair table
-kind r block dining table
-kind g block long table
-kind h block clothes rack
 kind z block luggage rack
-kind s block fir tree
+kind l block suitcase
 grid Snow_Train 12 12
-B.. Bw2 Bw2 B.. B.. B.. F.. F.. F.. C.. C.. C..
-B.. B.. B.. B.. B.. F.. Fc. F.. F.. C.. Cc. C..
-Bw4 Bw4 B.. B.. F.. Fha F.. Fc. C.. Cm. C.. C..
-Bx3 Bl. B.. F.. F.. Fha F.. F.. C.. C.. C.. C..
-Bx3 B.. B.. Fh9 Fz. F.. F.. F.. C.. C.. C.. C..
-B.. B.. Bx1 Fh9 Fz. F.. F.. F.. C.. C.. Cq6 C..
-B.. B.. Bx1 F.. F.. F.. Fs. C.. Cc. C.. Cq6 C..
-B.. B.. F.. F.. F.. F.. F.. F.. C.. C.. Cm. C..
-Ak. E.. E.. F.. F.. F.. F.. C.. C.. C.. C.. C..
-A.. Eg8 E.. E.. E.. E.. Ci. C.. C.. C.. C.. C..
-Dy7 Eg8 Er. Er. E.. E.. C.. C.. C.. C.. C.. C..
-Dy7 D.. D.. D.. C.. C.. C.. C.. C.. C.. Cq5 Cq5
-open Snow_Train 3 4 S door
-open Snow_Train 9 8 N door
-open Snow_Train 10 1 E door
-open Snow_Train 12 2 N door
-open Snow_Train 4 1 W window
-person N Noel m scarf
+F.. F.. F.. F.. F.. F.. F.. C.. C.. C.. Ch2 Ck.
+F.. F.. F.. F.. F.. F.. F.. C.. C.. C.. Ch2 C..
+F.. Fl. F.. Fz. Fy9 Fy9 Ch3 Ch3 C.. C.. C.. C..
+F.. F.. F.. F.. D.. D.. C.. Dm. D.. D.. D.. D..
+Fc. Fya F.. Dm. D.. D.. D.. D.. D.. Dq5 Dq5 E..
+F.. Fya F.. Dp7 Dp7 Dp7 D.. Di. D.. D.. D.. E..
+F.. F.. Dq4 Dq4 D.. D.. D.. D.. D.. D.. D.. Ec.
+D.. D.. D.. D.. D.. D.. D.. D.. D.. D.. D.. E..
+D.. D.. D.. D.. D.. D.. D.. D.. D.. D.. Ec. Eh8
+D.. B.. A.. At. D.. D.. D.. D.. D.. E.. E.. Eh8
+B.. B.. A.. A.. D.. D.. Dp6 Dp6 Dp6 E.. E.. E..
+B.. B.. Bx1 Bx1 D.. D.. D.. E.. E.. E.. E.. E..
+open Snow_Train 3 8 S door
+open Snow_Train 11 3 S door
+open Snow_Train 1 5 N window
+open Snow_Train 1 10 N window
+person B Blitzen m glasses
+person C Comet m
+person F Frosty m glasses
 person G Ginger m
-person M Mrs_Claus f hat,scarf
-person V Vixen f glasses,scarf
-person C Comet m hat,glasses
+person P Pebble f hat,glasses
 person J Juniper f
 person S Santa m
-person D Dasher m
-person P Pebble f hat,scarf
-person T Tinsel m glasses
-person B Blitzen m scarf
+person T Tinsel m hat,glasses
+person M Mrs_Claus f hat,scarf
+person N Noel m hat
+person V Vixen f hat
 silent ? Mitten m
-clue N offset J 3 *
-clue N only beside z
-clue G dir V 1 1
-clue G is line row m
-clue M is not sees r
+clue B with C
+clue C dist T 6
+clue C is line col c
+clue F is not border
+clue G is row 9
+clue P alonewith F
+clue P is beside h
+clue J is on x
+clue J is line col t
+clue S others hat 3
+clue S is line col h
+clue T is row 10
+clue T only beside p
+clue M dir N 1 1
+clue M is sees p
+clue N is beside y
+clue N is row 2
 clue V is border
-clue C is not in B
-clue J is sees h
-clue S others m 2
-clue S is beside c
-clue D is col 10
-clue D is line row l
-clue P is on y
-clue P is row 12
-clue T dist C 9
-clue T alonewith N J
-clue B alone
-clue B is line col w
-extra N is line row h
-extra G is in C|E
-extra M is not sees q
-extra M is not sees x
-extra V is in C
-extra V is line col q
-extra C is not sees m
-extra C is not sees k
-extra J is line row c
-extra J is not sees w
-extra S is line row q
-extra T is not sees g
-extra B is not sees y
-solution N=1:6:6 G=1:8:12 M=1:11:9 V=1:1:11 C=1:9:2 J=1:3:5 S=1:7:8 D=1:4:10 P=1:12:1 T=1:5:7 B=1:2:3 ?=1:10:4
+clue * count 1 on y
+extra B is col 5
+extra B is not sees q
+extra C is col 11
+extra F is not sees p
+extra F is line row z
+extra G is sees q
+extra G is line col x
+extra P is in C|D
+extra S is not sees k
+extra M is line row c
+extra V is in D|F
+extra V is areacorner
+solution B=1:11:5 C=1:7:11 F=1:3:9 G=1:9:3 P=1:1:10 J=1:12:4 S=1:4:12 T=1:10:8 M=1:5:7 N=1:2:6 V=1:8:1 ?=1:6:2
 ''',
   '''
 case christmas-huge-087
 title The Spare Candy Cane in the Cafe
 setting winterpark
 lost candy_cane
-area A Cafe
+area A Snowy Lawn
 area B Playground
-area C Sledge Hill
-area D Snowy Lawn
-area E Frozen Pond
-area F Snowy Path
-kind o block long table
-kind c sit chair
-kind r block corner counter
-kind g sit seesaw
-kind n sit bench
-kind f sit sledge
-kind a block fence
-kind d block snow pile
-kind h block hedge
-kind q block reeds
-kind e block ice hole
+area C Frozen Pond
+area D Cafe
+area E Snowy Path
+area F Sledge Hill
 kind l sit long bench
+kind n sit bench
 kind b block pine tree
+kind a block fence
+kind s sit slide
+kind q block reeds
+kind o block long table
+kind t block table
 kind p block lantern
+kind h block hedge
+kind f sit sledge
+kind u sit toboggan
 grid Winter_Park 12 12
-D.. Ac. A.. A.. A.. A.. A.. A.. A.. A.. A.. A..
-D.. D.. D.. Bn. B.. A.. A.. A.. A.. A.. A.. Ac.
-Dh6 Dh6 D.. B.. B.. B.. A.. A.. Ao1 A.. Ao2 A..
-B.. B.. B.. Bg4 Bg4 B.. A.. A.. Ao1 A.. Ao2 A..
-F.. F.. Fla B.. B.. Bn. B.. Ar3 Ar3 A.. C.. Cf.
-F.. F.. Fla F.. Fl9 B.. B.. A.. Ar3 A.. C.. C..
-F.. F.. Fla F.. Fl9 E.. A.. A.. A.. C.. C.. C..
-F.. F.. F.. F.. Fl9 E.. E.. C.. C.. C.. C.. C..
-F.. F.. Fp. F.. E.. E.. C.. Cd. C.. Ca5 Ca5 Ca5
-F.. F.. F.. E.. E.. Eq8 Eq8 Ee. E.. C.. C.. C..
-F.. F.. F.. E.. E.. Eq8 E.. Eq7 Eq7 E.. E.. E..
-F.. F.. Fb. E.. E.. E.. E.. E.. Eq7 E.. E.. E..
-open Winter_Park 1 3 S door
-open Winter_Park 4 11 S door
-open Winter_Park 7 7 S door
-person F Frosty m hat,glasses
-person D Dasher m
-person T Tinsel m hat
-person N Noel m
-person G Ginger m
-person S Santa m hat
-person B Blitzen m
-person P Pebble f hat
-person M Mrs_Claus f glasses,scarf
-person J Juniper f hat,glasses,scarf
-person V Vixen f hat
+E.. Eh8 E.. E.. Ep. E.. F.. F.. F.. F.. Ff. Fub
+E.. Eh8 Eh8 Ea7 Ea7 Ea7 E.. E.. F.. F.. F.. Fub
+E.. E.. E.. E.. E.. E.. E.. E.. F.. F.. Ff. F..
+E.. E.. Ea9 Ea9 Ea9 E.. C.. C.. F.. F.. F.. F..
+Ab. Eha E.. E.. Ep. E.. C.. C.. C.. Bs4 Bs4 B..
+A.. Eha E.. E.. A.. A.. A.. An. C.. Cq5 C.. B..
+A.. A.. E.. An. A.. A.. A.. A.. Al2 Cq5 Cq5 B..
+A.. A.. Ab. A.. A.. A.. A.. A.. Al2 C.. B.. B..
+A.. A.. A.. A.. A.. A.. A.. A.. Al2 B.. B.. Bn.
+Al1 A.. A.. A.. A.. A.. A.. A.. Bn. B.. D.. D..
+Al1 A.. Aa3 Aa3 Aa3 A.. A.. A.. A.. D.. D.. Do6
+Al1 A.. A.. A.. A.. A.. A.. A.. D.. Dt. D.. Do6
+person N Noel m hat
+person T Tinsel m scarf
+person F Frosty m glasses,scarf
+person B Blitzen m hat
+person M Mrs_Claus f hat
+person C Comet m
+person P Pebble f hat,glasses
+person G Ginger m hat,scarf
+person V Vixen f glasses
+person J Juniper f hat,glasses
+person D Dasher m scarf
 silent ? Candy_cane m
-clue F is col 10
-clue D is in C
-clue D dir V -1 -1
-clue T is line col n
-clue N dir F 1 0
-clue N is beside o
-clue G others hat 2
-clue G with M
-clue S is not border
-clue S is not beside p
-clue B dist T 9
-clue B is col 9
-clue P is not beside d
-clue M is line row h
-clue J dir P 1 0
-clue J is sees g
-clue V is in B|E
-extra F is not sees r
-extra F is not sees q
-extra D is sees d
-extra T is in A|E
-extra T is in D|E
-extra N is line col o
-extra G is not sees f
-extra S is in A|F
-extra B is in A|D
-extra P is not sees e
-extra P is not sees a
-extra M is not sees o
-extra M is in A|B
-extra J is line row n
-extra V is sees q
-extra V is line row b
-solution F=1:1:10 D=1:8:8 T=1:11:4 N=1:2:11 G=1:6:7 S=1:10:2 B=1:7:9 P=1:4:3 M=1:3:6 J=1:5:5 V=1:12:12 ?=1:9:1
+clue N is on l
+clue N is row 8
+clue T diag M
+clue F others hat 2
+clue B is col 4
+clue M others f 1
+clue C is beside a
+clue C is line col h
+clue P is not beside u
+clue P is line row u
+clue G others m 1
+clue G is in D
+clue V dir F -1 -1
+clue J notwith F
+clue J with D
+clue J is not beside l
+clue D is in A|D
+clue D is areacorner
+clue * group hat not border
+extra T is not sees n
+extra T is not sees l
+extra F is line row p
+extra F is col 6
+extra B is in B|E
+extra B is not sees p
+extra M is not sees f
+extra M is line col a
+extra C is in A|F
+extra P is in B|F
+extra G is line col s
+extra V is not sees o
+extra V is line col b
+extra D is line row n
+solution N=1:8:9 T=1:10:12 F=1:5:6 B=1:6:4 M=1:3:5 C=1:12:3 P=1:2:10 G=1:11:11 V=1:4:1 J=1:9:7 D=1:7:2 ?=1:1:8
 ''',
   '''
 case christmas-huge-088
-title The Last Snow Globe in the Canteen
+title The Last Snow Globe in the Hall
 setting school_xmas
 lost snow_globe
-area A Gym
-area B Canteen
-area C Classroom
-area D Snowy Yard
-area E Library
-area F Hall
-kind v block volleyball net
-kind t block table
-kind c sit chair
-kind d block desk
-kind i block bin
-kind h block hedge
-kind o block bookcase
-kind r sit long rug
+area A Hall
+area B Library
+area C Gym
+area D Canteen
+area E Snowy Yard
+area F Classroom
 kind e block fir tree
+kind w block piano
 kind b sit long bench
+kind o block bookcase
+kind d block desk
+kind v block volleyball net
+kind u block counter
+kind c sit chair
+kind t block table
+kind z sit sledge
+kind x block pine tree
+kind n sit bench
+kind j block corner desk
 grid School 12 12
-C.. C.. C.. A.. A.. A.. A.. A.. F.. Fr5 Fr5 Fr5
-Cd. C.. C.. A.. Av1 Av1 Av1 F.. F.. F.. F.. F..
-C.. Cd. C.. C.. D.. F.. F.. Fb7 F.. F.. Fr6 F..
-C.. C.. D.. D.. D.. D.. F.. Fb7 F.. F.. Fr6 F..
-Dh2 Dh2 D.. D.. D.. D.. Di. Fb7 F.. Fc. Fr6 F..
-B.. B.. D.. D.. D.. D.. D.. D.. Fc. F.. F.. F..
-B.. B.. Bc. Bt. Di. E.. E.. E.. E.. F.. Fe. F..
-B.. B.. B.. Ec. E.. E.. E.. E.. Et. F.. F.. F..
-B.. B.. E.. E.. E.. E.. E.. Ec. E.. F.. F.. F..
-B.. B.. E.. E.. E.. E.. E.. Ed. E.. Eo3 Eo3 E..
-Bt. E.. E.. E.. Et. E.. E.. E.. E.. E.. E.. Eo4
-B.. E.. E.. E.. E.. E.. Ed. E.. E.. E.. E.. Eo4
-open School 1 8 E door
-open School 4 1 S door
-open School 3 5 E door
-open School 12 2 S window
-person B Blitzen m hat
-person F Frosty m scarf
+C.. C.. D.. D.. D.. Dc. D.. D.. D.. Ez. E.. E..
+C.. Cv5 D.. D.. D.. D.. D.. D.. D.. E.. Ex. Ez.
+C.. Cv5 D.. D.. D.. D.. D.. D.. E.. E.. E.. E..
+C.. Cv5 C.. Dt. Du6 Du6 D.. Dc. E.. E.. E.. E..
+C.. C.. A.. D.. D.. Dt. D.. B.. En. E.. E.. Eb7
+C.. A.. Ab2 A.. Aw1 D.. D.. B.. E.. E.. E.. Eb7
+A.. A.. Ab2 A.. Aw1 A.. A.. B.. B.. E.. E.. Eb7
+A.. A.. Ab2 A.. A.. A.. Ae. B.. Bo3 E.. E.. E..
+F.. F.. F.. F.. A.. A.. B.. B.. Bo3 E.. E.. E..
+F.. Fj8 Fj8 F.. F.. Bd. B.. B.. B.. Ex. E.. E..
+Fe. Fj8 F.. F.. Bo4 Bo4 Bd. B.. B.. B.. B.. B..
+F.. F.. F.. F.. B.. B.. B.. B.. B.. B.. B.. B..
+open School 4 8 E door
+open School 7 6 N door
+open School 6 8 E door
+open School 7 7 E door
+open School 8 4 S door
+person T Tinsel m hat,glasses
+person V Vixen f
+person N Noel m scarf
+person G Ginger m scarf
+person D Dasher m
+person P Pebble f
+person J Juniper f hat
+person M Mrs_Claus f
+person F Frosty m
 person C Comet m
-person S Santa m glasses
-person T Tinsel m glasses,scarf
-person N Noel m hat
-person G Ginger m glasses
-person P Pebble f hat,glasses
-person D Dasher m hat
-person M Mrs_Claus f hat,glasses
-person V Vixen f hat
+person S Santa m
 silent ? Snow_globe m
-clue B is line row t
-clue F is in C|E
-clue F is col 12
-clue C dist D 5
-clue C is beside r
-clue C is not sees c
-clue S is line row i
-clue S alonewith M
-clue T dir C 1 0
-clue N notwith C
-clue N is col 7
-clue G is line col v
-clue G is row 4
-clue P dist F 11
-clue P is sees t
-clue D is not sees b
-clue M others m 1
-clue V is in A
-clue V is col 6
-extra B is not border
-extra B is not sees d
-extra S is in B
-extra T is in E|F
-extra T is line col c
-extra N is in E
-extra G is in D
-extra P is areacorner
-extra D is not sees t
-extra D is in C|F
-extra M is in A|B
-extra M is in B|E
-solution B=1:8:8 F=1:10:12 C=1:2:11 S=1:7:3 T=1:3:9 N=1:9:7 G=1:4:5 P=1:11:2 D=1:6:10 M=1:12:1 V=1:1:6 ?=1:5:4
+clue T dist C 5
+clue V is beside n
+clue N dir P -1 -1
+clue G is line row u
+clue D others any 1
+clue D is col 9
+clue P is row 6
+clue J offset D -3 *
+clue J is border
+clue M is col 3
+clue M alone
+clue F only beside c
+clue C is in A|B
+clue S is in F
+clue S is front door
+clue * group scarf beside v
+extra T is line row d
+extra T is sees j
+extra V is line row t
+extra N is row 1
+extra N is not sees c
+extra G is not sees u
+extra G is not sees z
+extra D is not sees b
+extra P is in D|E
+extra P is in A|E
+extra J is line col z
+extra M is not sees v
+extra F is line col c
+extra C is in B|D
+extra C is not sees w
+solution T=1:10:5 V=1:5:10 N=1:1:2 G=1:4:1 D=1:11:9 P=1:6:11 J=1:8:12 M=1:7:3 F=1:2:6 C=1:12:8 S=1:9:4 ?=1:3:7
 ''',
   '''
 case christmas-huge-089
-title The Last Stocking in the Parlour
+title The Last Stocking in the Pantry
 setting cabin
 lost stocking
-area A Pantry
-area B Snowy Yard
-area C Hall
-area D Porch
-area E Kitchen
-area F Parlour
-area G Bedroom
-kind s block shelf
-kind w block corner counter
-kind e block crate
-kind m block hedge
-kind l block lantern
-kind 7 sit sledge
-kind v sit long bench
-kind 8 block bookshelf
-kind h block bookcase
+area A Porch
+area B Kitchen
+area C Pantry
+area D Parlour
+area E Hall
+area F Bedroom
+area G Snowy Yard
 kind 0 block log pile
 kind c sit chair
-kind 3 block piano
-kind a sit armchair
+kind j block kitchen worktop
+kind o block stove
+kind d block long table
+kind k block barrel
+kind y block wardrobe
+kind s block shelf
+kind z sit long rug
 kind i sit sofa
-kind u sit corner sofa
+kind 8 block bookshelf
 kind b sit bed
+kind m block hedge
 grid Cabin 12 12
-Bm2 Bm2 Bl. B.. B.. Bm3 Dc. D.. D.. Dc. D.. D06
-B.. B.. B.. B.. B.. Bm3 B.. D.. D.. D.. D.. D06
-E.. E.. B.. B.. B.. B.. B.. D.. D.. D.. D.. D06
-E.. E.. E.. B.. B7. B.. B.. G.. Gbc Gbc G.. D..
-Ew7 Ew7 E.. Fa. F.. Fi9 Fa. F.. F.. G.. G.. Fua
-Ew7 E.. E.. F.. F.. Fi9 F.. F.. F.. F.. Fua Fua
-E.. E.. A.. F.. F.. F.. F.. F.. F38 F38 F.. F..
-A.. A.. A.. Ae. F.. F.. F.. F.. F.. C8. C.. C..
-A.. A.. A.. F.. F.. F.. F.. F.. C.. C.. C.. C..
-A.. As. A.. F.. F.. F.. C.. C.. Cv4 Cv4 Cv4 C..
-Aw1 Aw1 A.. F.. F.. C.. C.. C.. C.. C.. C.. C..
-Aw1 As. A.. Fib Fib F.. F.. C.. C.. C.. Ch5 Ch5
-open Cabin 4 4 S door
-open Cabin 7 3 W door
-open Cabin 8 4 E door
-open Cabin 8 12 N door
-open Cabin 6 12 E window
-open Cabin 12 10 S window
-person T Tinsel m hat,glasses
-person D Dasher m glasses,scarf
-person F Frosty m scarf
-person G Ginger m glasses
-person N Noel m
-person B Blitzen m hat
-person V Vixen f
-person P Pebble f glasses
-person C Comet m hat,glasses
-person M Mrs_Claus f hat,glasses
-person S Santa m
+Cy5 Cy5 C.. C.. D.. D.. D.. Dz6 Dz6 Dz6 D.. D..
+C.. C.. C.. Ck. C.. D.. D.. D.. D.. D.. D.. D..
+C.. C.. Cs. C.. C.. D.. D.. Dz8 Dz8 Dz8 D.. Di7
+C.. Cs. C.. C.. Ck. D.. D.. D.. D.. D.. D.. Di7
+A.. C.. C.. C.. C.. C.. D.. B.. B.. E8. E.. D..
+A.. A.. A.. C.. C.. C.. B.. B.. B.. B.. B.. B..
+A.. A.. A.. Ac. A01 A01 A01 B.. Bd3 Bd3 B.. B..
+A.. A.. A.. A.. A.. A.. Fba B.. Bj2 B.. Bj4 B..
+G.. G.. Gmc Gmc Ac. F.. Fba Fc. Bj2 B.. Bj4 Bo.
+G.. G.. G0b G0b G0b F.. F.. Fc. F.. F.. F.. B..
+G.. G.. G.. G.. G.. G.. G.. F.. F.. F.. F.. B..
+G.. G.. G.. G.. G.. G.. F.. F.. F.. Fb9 Fb9 B..
+open Cabin 6 12 N door
+open Cabin 6 7 W door
+open Cabin 12 12 W door
+open Cabin 1 2 N window
+open Cabin 3 12 E window
+open Cabin 12 9 S window
+person N Noel m glasses,scarf
+person F Frosty m glasses
+person B Blitzen m hat,scarf
+person P Pebble f hat,glasses
+person T Tinsel m hat
+person D Dasher m scarf
+person G Ginger m scarf
+person C Comet m
+person V Vixen f hat,scarf
+person M Mrs_Claus f glasses
+person J Juniper f
 silent ? Stocking m
-clue T dir B 0 -1
-clue D only beside 3
-clue D is row 6
-clue F is on v
-clue G is col 7
-clue N is line col 7
-clue N is not sees e
-clue B is line row u
-clue V is col 9
-clue P dist C 12
-clue P is line col s
-clue C is border
-clue M is line col i
-clue S with N
-clue S dir V 0 1
-clue * more G A
-extra T is not sees u
-extra T is in D|E
-extra F is not sees 8
-extra G is line row m
-extra N is in D|F
-extra B is line col l
-extra V is not sees 3
-extra V is not sees h
-extra P is not sees w
-extra C is line col a
-extra C is row 12
-extra M is not sees m
-extra M is in A|F
-extra S is not sees i
-solution T=1:3:1 D=1:6:10 F=1:10:11 G=1:1:7 N=1:9:5 B=1:5:3 V=1:4:9 P=1:2:2 C=1:12:4 M=1:8:6 S=1:7:12 ?=1:11:8
+clue N is row 3
+clue N is in C|E
+clue F is row 8
+clue B is line col 0
+clue B is line row y
+clue P is in A
+clue P is row 5
+clue T is line col z
+clue T is on b
+clue D others m 2
+clue D is col 5
+clue G is sees d
+clue C is beside s
+clue C is not beside k
+clue V alonewith F G
+clue M only beside 0
+clue M is line row c
+clue J is beside b
+clue * more F G
+extra N is not sees y
+extra F is in B
+extra F is not sees o
+extra B is in D|G
+extra D is not sees c
+extra G is beside j
+extra G only beside d
+extra C is line row i
+extra V is in A|B
+extra V is sees o
+extra J is line row b
+extra J is row 9
+solution N=1:3:4 F=1:8:8 B=1:1:7 P=1:5:1 T=1:12:10 D=1:6:5 G=1:7:11 C=1:4:3 V=1:11:12 M=1:10:2 J=1:9:6 ?=1:2:9
 ''',
   '''
 case christmas-huge-090
 title The Starlit Wreath in the Store Room
 setting workshop
 lost wreath
-area A Mail Room
-area B Break Room
-area C Store Room
-area D Toy Bench
-area E Wrapping Room
-area F Paint Room
-area G Loading Bay
-kind 2 block postbox
-kind d block desk
-kind e sit sofa
-kind a sit armchair
-kind x block fir tree
-kind b sit long bench
-kind m block wardrobe
-kind w block workbench
-kind k block sack
-kind t block table
-kind u sit stool
+area A Paint Room
+area B Store Room
+area C Mail Room
+area D Break Room
+area E Loading Bay
+area F Wrapping Room
+area G Toy Bench
 kind j block paint pot
-kind o sit corner bench
+kind 3 block work table
+kind y block ladder
+kind h block bookcase
+kind k block sack
 kind q block crate
+kind 2 block postbox
+kind b sit long bench
+kind f block fireplace
+kind c sit chair
 kind g sit sleigh
+kind w block workbench
+kind u sit stool
+kind o sit corner bench
 grid Workshop 12 12
-A.. A.. A.. G.. G.. G.. G.. C.. C.. C.. C.. C..
-A2. A.. G.. G.. G.. G.. G.. B.. C.. C.. Cm4 Cm4
-Ad. A.. Gq. G.. G.. G.. G.. B.. B.. B.. F.. F..
-A.. A.. Gg8 Gg8 B.. Bb3 B.. B.. B.. Fj. F.. F..
-A.. Ad. B.. Ba. B.. Bb3 Ba. B.. B.. F.. F.. F..
-A.. A.. B.. B.. Bx. Bb3 B.. B.. B.. F.. Fo7 Fo7
-Ek. Eb5 B.. Be2 B.. Be1 Be1 B.. B.. B.. F.. Fo7
-E.. Eb5 E.. Be2 E.. E.. B.. E.. E.. B.. B.. B..
-E.. Eb5 E.. E.. Eu. E.. Et. Ek. E.. E.. E.. Eu.
-E.. E.. E.. E.. E.. E.. E.. Et. E.. Eb6 Eb6 Eb6
-E.. E.. E.. E.. E.. E.. E.. E.. D.. D.. D.. D..
-E.. E.. E.. E.. E.. E.. E.. E.. Dw. D.. D.. D..
-open Workshop 3 2 E door
-open Workshop 1 8 W door
-open Workshop 3 9 N door
-open Workshop 4 7 N door
-open Workshop 2 11 S door
-open Workshop 6 2 E door
-open Workshop 2 1 W window
+A31 A.. Dc. D.. G.. G.. G.. G.. G.. G.. G.. G..
+A31 A.. A.. D.. G.. G.. Go9 Go9 G.. G.. G.. Gw.
+A.. A.. D.. Dc. D.. Db6 Go9 G.. G.. Gu. G.. Gu.
+A.. Aj. D.. D.. D.. Db6 D.. G.. D.. B.. B.. Bq.
+F.. Fk. D.. D.. D.. Db6 D.. D.. D.. B.. B.. B..
+F.. F.. D.. B.. D.. D.. Df. B.. B.. B.. B.. C..
+F.. F.. B.. B.. B.. B.. B.. B.. B.. B.. C2. C..
+F.. B.. B.. B.. Bk. B.. B.. B.. Bk. B.. Bq. C..
+Fk. B.. E.. B.. B.. B.. B.. B.. B.. B.. B.. C..
+B.. By5 E.. E.. E.. Eg7 Eg7 B.. B.. By2 By2 By2
+B.. By5 E.. Ey8 Ey8 Ey8 E.. B.. Bh3 B.. B.. B..
+B.. By5 E.. E.. E.. E.. E.. B.. Bh3 B.. Bh4 Bh4
+open Workshop 3 6 E door
+open Workshop 4 2 S door
+open Workshop 6 8 W door
+open Workshop 6 3 W door
+open Workshop 10 2 E door
+open Workshop 1 3 N window
 open Workshop 7 12 E window
-person C Comet m hat,scarf
-person P Pebble f scarf
-person N Noel m
-person S Santa m
-person F Frosty m hat,glasses,scarf
-person M Mrs_Claus f
-person D Dasher m hat
-person V Vixen f glasses,scarf
-person B Blitzen m
-person T Tinsel m
-person G Ginger m scarf
+person S Santa m hat
+person G Ginger m
+person T Tinsel m hat,scarf
+person C Comet m hat,glasses
+person F Frosty m
+person B Blitzen m hat
+person N Noel m hat,glasses,scarf
+person P Pebble f glasses
+person V Vixen f hat
+person J Juniper f hat
+person M Mrs_Claus f glasses
 silent ? Wreath m
-clue C only beside a
-clue C alonewith D V
-clue P is sees k
-clue P is beside b
-clue N is front door
-clue S is line row k
-clue S is sees b
-clue F is line row x
-clue M is col 9
-clue D is not sees e
-clue V is line col k
-clue B is line row b
-clue B is border
-clue T offset S * 3
-clue G is in B|G
-clue * count 0 on o
-extra C is row 5
-extra P is not sees u
-extra N is in G
-extra S is in E|G
-extra F is sees d
-extra M is not sees a
-extra M is not sees k
-extra D is not sees m
-extra D is not sees x
-extra V is not border
-extra V is in B|F
-extra B is line col b
-extra T is sees t
-extra T is col 6
-extra G is line col a
-extra G is not sees q
-solution C=1:5:5 P=1:8:1 N=1:1:7 S=1:9:3 F=1:6:2 M=1:11:9 D=1:3:10 V=1:7:8 B=1:4:12 T=1:10:6 G=1:2:4 ?=1:12:11
+clue S is line row c
+clue S is beside j
+clue G dir V -1 0
+clue T is sees h
+clue C others scarf 2
+clue C is sees f
+clue F offset G -2 *
+clue B is in C|D
+clue N is row 10
+clue P is on o
+clue V offset P * 3
+clue V is not border
+clue V with G
+clue J notwith V
+clue J is in B|G
+clue M only beside b
+clue M alone
+extra G is not sees c
+extra G is not sees g
+extra T is not sees y
+extra T is beside h
+extra C is in B|F
+extra F is not sees 2
+extra F is not sees u
+extra B is line col u
+extra B is line row k
+extra N is beside y
+extra N is in B|D
+extra P is line col g
+extra J is not sees b
+extra M is line col y
+solution S=1:3:2 G=1:9:4 T=1:12:8 C=1:6:11 F=1:7:3 B=1:8:12 N=1:10:9 P=1:2:7 V=1:11:10 J=1:1:6 M=1:5:5 ?=1:4:1
 ''',
   '''
 case christmas-huge-091
@@ -29960,711 +29983,722 @@ title The Midnight Toy Drum in the Hay Loft
 setting stable
 lost toy_drum
 area A Hay Loft
-area B Pine Wood
-area C Paddock
-area D Tack Room
-area E Sleigh Shed
-area F Stalls
-area G Frozen Pond
+area B Frozen Pond
+area C Tack Room
+area D Pine Wood
+area E Stalls
+area F Paddock
+area G Sleigh Shed
 kind h sit hay bale
-kind z block feed bin
+kind a block ladder
 kind s sit haystack
-kind q block crate
+kind z block feed bin
+kind x block reeds
+kind v sit corner bench
+kind u sit stool
 kind e block pine tree
-kind f block fence
 kind m sit fallen tree
 kind g sit sleigh
+kind q block crate
 kind t block trough
-kind v sit corner bench
-kind i block ice hole
+kind l block lantern
+kind p block log pile
+kind j sit wagon
 grid Stable 12 12
-E.. E.. Eg9 E.. A.. A.. A.. Aq. A.. A.. Az2 Az2
-E.. E.. Eg9 A.. A.. As3 A.. A.. A.. A.. Aq. A..
-E.. E.. E.. E.. A.. As3 A.. A.. A.. Ah. A.. A..
-E.. E.. E.. E.. E.. A.. A.. A.. A.. A.. A.. Bg6
-E.. E.. A.. A.. A.. A.. A.. A.. A.. A.. A.. Bg6
-E.. E.. E.. E.. F.. F.. Ah. A.. Az1 Az1 B.. B..
-C.. Eq. E.. Eq. F.. F.. F.. A.. B.. B.. B.. B..
-C.. C.. Dv8 F.. Fta Fta Fh. A.. Bm5 B.. Be. B..
-Ct7 C.. Dv8 Dv8 F.. F.. F.. F.. Bm5 B.. B.. B..
-Ct7 D.. D.. D.. D.. Fh. F.. B.. Bm5 B.. B.. B..
-C.. Gi. D.. D.. D.. F.. Ftb B.. Bf4 Bf4 Bf4 Be.
-G.. G.. D.. D.. D.. F.. Ftb B.. B.. B.. B.. B..
-open Stable 2 4 W door
-open Stable 5 5 S door
-open Stable 7 4 E door
-open Stable 10 1 E door
-open Stable 11 8 W door
-open Stable 11 3 W door
-open Stable 4 1 W window
-person C Comet m
-person D Dasher m
+F.. F.. F.. F.. F.. A.. A.. A.. A.. A.. A.. Ah.
+F.. F.. F.. Fpb Fpb Fpb A.. A.. A.. A.. A.. A..
+F.. F.. F.. Ft9 F.. Fta F.. A.. A.. Aa1 A.. Bx4
+F.. F.. Fl. Ft9 F.. Fta Fl. Az3 Az3 Aa1 Bx4 Bx4
+F.. C.. F.. F.. F.. F.. F.. F.. A.. Aa1 B.. B..
+Fjc Cu. C.. C.. E.. F.. A.. A.. A.. As2 As2 B..
+Fjc C.. Cv6 C.. E.. E.. E.. E.. A.. Ah. A.. B..
+C.. Cv6 Cv6 C.. E.. E.. Eh. E.. Eq. Eh. D.. B..
+C.. C.. C.. C.. D.. Dm7 D.. D.. D.. D.. D.. D..
+Cv5 Cv5 C.. C.. D.. Dm7 D.. D.. D.. D.. Dg8 Dg8
+C.. Cv5 C.. Ggd D.. Dm7 D.. D.. D.. D.. D.. D..
+G.. G.. G.. Ggd D.. D.. D.. D.. De. D.. De. D..
+open Stable 5 10 E door
+open Stable 8 1 N door
+open Stable 7 9 W door
+open Stable 7 11 S door
+open Stable 11 3 S door
+open Stable 11 5 W door
+open Stable 1 6 N window
+open Stable 10 1 W window
+open Stable 12 4 S window
+person M Mrs_Claus f
+person P Pebble f glasses
+person N Noel m
+person C Comet m hat
+person S Santa m hat
+person D Dasher m hat,scarf
+person B Blitzen m
+person F Frosty m scarf
+person T Tinsel m scarf
+person V Vixen f hat,glasses,scarf
 person G Ginger m
-person N Noel m glasses,scarf
-person M Mrs_Claus f scarf
-person J Juniper f glasses
-person F Frosty m glasses
-person V Vixen f glasses
-person T Tinsel m
-person P Pebble f hat,scarf
-person B Blitzen m hat,glasses
 silent ? Toy_drum m
-clue C offset D -3 *
-clue C is not beside g
-clue D dist G 9
-clue D is line row g
-clue D is col 4
-clue G others scarf 1
-clue G is col 9
-clue N with G
-clue M is beside t
-clue M is line row h
-clue M is in C
-clue J is sees q
-clue J is in A|F
-clue J notwith C
-clue F dir M -1 0
-clue F others hat 1
-clue V is line col s
-clue T is in A|D
-clue T is col 8
-clue T is not sees h
-clue P offset N 3 *
-clue P is line col e
-clue B is border
-extra C is line row s
-extra G is in A
-extra N is not sees g
-extra N is not sees m
-extra F is not sees s
-extra V is in E|F
-extra V is beside h
-extra P is in B|G
-extra B is in D|F
-extra B is line col t
-solution C=1:2:3 D=1:5:4 G=1:1:9 N=1:6:7 M=1:8:1 J=1:3:11 F=1:7:10 V=1:11:6 T=1:4:8 P=1:9:12 B=1:12:5 ?=1:10:2
+clue M offset B 1 *
+clue M dist V 10
+clue M others glasses 1
+clue P is col 3
+clue P is in F|G
+clue N dist D 16
+clue C is line col g
+clue C is beside e
+clue S is on h
+clue D is not beside l
+clue B only beside p
+clue F is sees u
+clue T is in A|F
+clue V is in F
+clue G is line col a
+extra P is not sees t
+extra N is not sees z
+extra N is in E|F
+extra S is not sees s
+extra S is sees q
+extra D is col 12
+extra D is not sees g
+extra B is line col p
+extra B is row 1
+extra F is line row u
+extra T is beside z
+extra T is line col e
+extra V is not sees j
+extra V is areacorner
+extra G is not sees a
+extra G is in A|D
+solution M=1:2:1 P=1:12:3 N=1:4:2 C=1:11:11 S=1:8:7 D=1:10:12 B=1:1:5 F=1:6:4 T=1:3:9 V=1:5:8 G=1:9:10 ?=1:7:6
 ''',
   '''
 case christmas-huge-092
 title The Last Present in the Inn
 setting village
 lost present
-area A Bakery
-area B Square
+area A Square
+area B Post Office
 area C Inn
 area D Snowy Lane
-area E Market
-area F Ice Rink
-area G Post Office
-kind o block stove
-kind g sit sleigh
+area E Ice Rink
+area F Bakery
+area G Market
+kind 6 sit corner bench
+kind m sit bench
 kind l block lantern
 kind j sit sledge
-kind b sit corner sofa
-kind r sit rug
-kind u block counter
-kind f block fireplace
-kind y block stall
-kind w sit long bench
-kind 2 sit toboggan
-kind n block snow pile
 kind e block postbox
-kind c sit chair
+kind 5 block service counter
+kind b sit corner sofa
+kind 0 block log pile
+kind 9 block ice sculpture
+kind n block snow pile
+kind u block counter
+kind o block stove
+kind h block long table
+kind y block stall
+kind q block crate
 grid Village 12 12
-F.. F.. F.. F.. C.. C.. C.. C.. Cb2 Cb2 C.. Cr.
-Fn. Fj. F.. C.. C.. C.. C.. C.. C.. Cb2 C.. C..
-F26 F26 F.. Ew5 E.. C.. C.. C.. C.. Cr. C.. C..
-F.. F.. F.. Ew5 Cb4 C.. C.. Cf. C.. C.. C.. C..
-F.. E.. E.. Ew5 Cb4 Cb4 C.. C.. C.. C.. Cu3 Cu3
-E.. E.. E.. E.. C.. C.. C.. C.. G.. G.. G.. G..
-E.. Ey. E.. Ey. C.. C.. C.. G.. G.. G.. G.. G..
-D.. D.. B.. B.. C.. A.. A.. Gc. Ge. G.. G.. G..
-Dl. Dl. B.. B.. A.. A.. G.. G.. G.. G.. G.. G..
-D.. Bj. B.. B.. B.. Ao. G.. G.. G.. G.. G.. Gw8
-Bl. B.. B.. B.. B.. G.. Gw7 Gw7 Gw7 G.. G.. Gw8
-B.. Bg1 Bg1 B.. B.. G.. G.. Gc. G.. G.. G.. Gw8
-open Village 2 4 W door
-open Village 4 5 N door
-open Village 8 4 E door
-open Village 8 6 N door
-open Village 9 6 E door
-open Village 9 5 S door
-open Village 10 12 E window
-person D Dasher m hat,glasses,scarf
-person V Vixen f
-person P Pebble f
-person T Tinsel m
-person C Comet m
-person S Santa m hat
-person B Blitzen m
-person M Mrs_Claus f hat
-person N Noel m
-person J Juniper f glasses
+B.. B.. B.. B.. Fo. F.. F.. E.. En. E.. Ej. E..
+B.. B.. B.. B52 F.. F.. F.. E.. E.. E.. E.. E..
+Be. B.. B.. B52 F.. F.. F.. E.. E.. C.. C.. C..
+B.. Fu6 F.. Fu8 F67 F.. F.. E95 E95 C.. Cb3 C..
+F.. Fu6 F.. Fu8 F67 F67 F.. Gy. G.. Cb3 Cb3 C..
+F.. F.. F.. F.. F.. F.. Fha Gy. G.. D.. D04 D..
+F.. F69 F.. F.. F.. F.. Fha Gq. G.. D.. D04 D..
+F.. F69 F69 F.. F.. F.. G.. G.. G.. D.. D04 D..
+F.. F.. F.. A.. F.. F.. Al. G.. Gq. G.. D.. D..
+F.. F.. F.. A.. A.. A.. A.. Am. G.. Aj. D.. D..
+F.. F.. F.. A.. A61 Al. A.. A.. A.. A.. D.. Dj.
+F.. Fhb Fhb A61 A61 A.. A.. A.. Am. A.. D.. D..
+open Village 2 8 W door
+open Village 5 7 E door
+open Village 5 10 W door
+open Village 10 4 W door
+open Village 1 1 N window
+open Village 12 1 S window
 person G Ginger m hat,scarf
+person C Comet m hat,glasses
+person J Juniper f
+person F Frosty m
+person B Blitzen m
+person D Dasher m hat
+person S Santa m hat,glasses,scarf
+person N Noel m glasses,scarf
+person M Mrs_Claus f scarf
+person P Pebble f hat
+person T Tinsel m scarf
 silent ? Present m
-clue D is line col b
-clue D is border
-clue V is col 11
-clue V is line row l
-clue P is col 4
-clue T offset M * 3
-clue C is front door
-clue S only on g
-clue S is line col 2
-clue B is line row o
-clue M alonewith D P
-clue N alone
-clue J is not sees c
-clue J is line row y
-clue G is beside 2
-clue * count 1 on w
-extra D is in C|E
-extra P is in C|F
-extra T is not sees j
-extra T is on w
-extra C is sees b
-extra C is in A|E
-extra B is sees w
-extra B is not sees e
-extra M is line row b
-extra M is not sees y
-extra N is line row e
-extra N is in A|C
-extra J is line col r
-extra G is not sees n
-extra G is line col l
-solution D=1:1:6 V=1:9:11 P=1:2:4 T=1:11:12 C=1:3:5 S=1:12:2 B=1:10:8 M=1:5:9 N=1:8:7 J=1:7:10 G=1:4:1 ?=1:6:3
+clue G dir D 1 -1
+clue G is line row 0
+clue G is sees h
+clue C only beside m
+clue J offset D * 3
+clue F is on b
+clue B is row 2
+clue D is not beside y
+clue S offset P -2 *
+clue S alonewith N
+clue S is line col u
+clue N is line col h
+clue M is beside q
+clue P is sees o
+clue T is areacorner
+extra C is not sees 6
+extra C is line row m
+extra J is line col n
+extra J is in E|G
+extra F is line col 0
+extra B is line col j
+extra B is not sees j
+extra D is line row h
+extra D is in C|F
+extra N is line row n
+extra N is in B|E
+extra M is col 8
+extra P is col 5
+extra P only beside u
+extra T is in F|G
+extra T is in F
+solution G=1:7:4 C=1:10:7 J=1:8:9 F=1:4:11 B=1:2:12 D=1:6:6 S=1:3:2 N=1:1:3 M=1:9:8 P=1:5:5 T=1:12:1 ?=1:11:10
 ''',
   '''
 case christmas-huge-093
 title The Vanishing Star in the Town Hall
 setting wintertown
 lost star
-area A Clock Square
-area B Toy Shop
+area A Town Hall
+area B Carol Hall
 area C Chocolate Shop
-area D Town Hall
-area E Christmas Market
-area F Snowy Park
-area G Carol Hall
-kind u block clock
-kind y block display case
-kind p sit long rug
-kind a block sack
-kind g block service counter
-kind h sit chair
+area D Toy Shop
+area E Snowy Park
+area F Clock Square
+area G Christmas Market
 kind k sit long bench
-kind r sit rug
+kind h sit chair
+kind y block display case
+kind e block shelf
+kind v block stove
+kind a block sack
+kind w block hedge
+kind i sit sledge
+kind u block clock
+kind x sit sleigh
+kind l block lantern
 kind s block stall
-kind n block snow pile
-kind j block pine tree
-kind b sit bench
+kind m block long table
+kind c block crate
 grid Winter_Town 12 12
-Fj. B.. B.. B.. B.. B.. B.. B.. C.. C.. Ch. C..
-F.. F.. Bg4 Bg4 B.. B.. Bp3 Bp3 Bp3 C.. Cy5 Cy5
-F.. F.. F.. F.. F.. Ba. By1 By1 B.. B.. C.. C..
-F.. Fn. F.. B.. B.. B.. B.. B.. B.. Bp2 B.. B..
-F.. Fn. A.. A.. A.. Au. B.. B.. B.. Bp2 B.. Ba.
-Fb. F.. F.. A.. G.. G.. B.. B.. B.. Bp2 B.. D..
-F.. Fb. G.. G.. Gk8 Gh. B.. B.. D.. Dk6 Dk6 Dk6
-F.. F.. G.. G.. Gk8 G.. G.. Dh. D.. D.. D.. Dh.
-F.. F.. Es. E.. Gk8 Gh. G.. D.. D.. D.. D.. Dr.
-F.. F.. E.. E.. G.. E.. E.. E.. D.. D.. D.. Dr.
-Fj. E.. E.. E.. E.. Es. E.. E.. D.. D.. D.. D..
-F.. E.. E.. E.. E.. Ek7 Ek7 Ek7 D.. D.. D.. D..
-open Winter_Town 3 10 E door
-open Winter_Town 5 5 N door
-open Winter_Town 6 11 E door
-open Winter_Town 6 3 S door
-open Winter_Town 7 7 W door
-open Winter_Town 9 4 E door
-open Winter_Town 11 9 W door
-person V Vixen f
-person B Blitzen m
-person T Tinsel m hat,glasses,scarf
-person J Juniper f hat,scarf
-person D Dasher m hat
-person N Noel m
-person S Santa m
-person G Ginger m
-person M Mrs_Claus f
-person C Comet m
-person F Frosty m
+Da. D.. D.. Dy4 Dy4 D.. F.. F.. B.. Bh. B.. B..
+D.. D.. D.. E.. E.. E.. F.. F.. F.. Fl. B.. B..
+D.. D.. E.. Ew5 E.. E.. F.. F.. F.. F.. Bk2 Bh.
+E.. E.. Ek6 Ew5 E.. F.. F.. F.. F.. B.. Bk2 B..
+G.. Gl. Ek6 E.. E.. F.. F.. F.. Fx7 B.. Bk2 B..
+G.. G.. Ek6 E.. E.. F.. Fl. F.. Fx7 C.. C.. Ce.
+G.. G.. Gc. Ei. G.. Fu. F.. F.. C.. C.. C.. C..
+G.. G.. G.. G.. G.. G.. C.. C.. Cv. C.. C.. C..
+G.. G.. G.. G.. G.. G.. G.. C.. Cy3 Cy3 C.. A..
+G.. G.. G.. Gc. G.. Gm8 Gm8 C.. Ce. C.. A.. A..
+G.. G.. Gm9 Gm9 G.. Gl. G.. G.. A.. A.. A.. A..
+G.. G.. G.. Gs. G.. G.. G.. G.. Gs. Ak1 Ak1 Ak1
+open Winter_Town 1 9 W door
+open Winter_Town 5 11 S door
+open Winter_Town 8 7 S door
+open Winter_Town 11 9 S door
+open Winter_Town 2 12 E window
+open Winter_Town 10 12 E window
+person V Vixen f hat
+person J Juniper f scarf
+person P Pebble f hat,glasses,scarf
+person M Mrs_Claus f hat
+person T Tinsel m hat,scarf
+person S Santa m hat
+person G Ginger m scarf
+person N Noel m hat,glasses
+person F Frosty m hat
+person D Dasher m hat,scarf
+person B Blitzen m scarf
 silent ? Star m
-clue V is areacorner
-clue B only beside j
-clue T is sees r
-clue T is line row k
-clue J is beside p
-clue J is line col p
-clue D dist C 8
-clue D is line col u
-clue N is in D|F
-clue S only beside g
-clue S is col 3
-clue G is beside a
-clue G is row 4
-clue M dist B 10
-clue M is in C|E
-clue C with J
-clue C is front door
-clue F is in B|C
-clue F is line row b
-clue * count 1 on h
-extra V is in A|G
-extra V is sees k
-extra B is sees b
-extra T is not sees k
-extra J is line row n
-extra D is on h
-extra N is not sees s
-extra N is in D|G
-extra M is line col b
-extra C is in B|D
-extra F is sees y
-solution V=1:10:5 B=1:2:1 T=1:9:8 J=1:5:9 D=1:7:6 N=1:8:11 S=1:1:3 G=1:4:12 M=1:11:2 C=1:3:10 F=1:6:7 ?=1:12:4
+clue V dir M 1 -1
+clue J is line row e
+clue J is line col m
+clue P is sees l
+clue M is in D|E
+clue M is line row l
+clue T is in B|D
+clue T is col 1
+clue S dir B 1 -1
+clue S is line col w
+clue G is row 1
+clue G is front door
+clue N is in C
+clue N is not beside v
+clue F only on x
+clue D dist P 11
+clue D only beside k
+clue B is areacorner
+clue B others f 3
+extra V is sees s
+extra V is in G
+extra J is in F|G
+extra P is beside l
+extra P is in D|G
+extra M is line col y
+extra S is in C|G
+extra N is sees y
+extra D is line col k
+extra B is not sees y
+solution V=1:12:2 J=1:10:3 P=1:11:7 M=1:2:5 T=1:3:1 S=1:9:4 G=1:1:8 N=1:7:10 F=1:6:9 D=1:5:12 B=1:8:6 ?=1:4:11
 ''',
   '''
 case christmas-huge-094
-title The Last Sleigh Bell in the Avenue
+title The Last Sleigh Bell in the Bus Stop
 setting wintercity
 lost bell
-area A Coffee House
-area B Department Store
-area C Rooftop Garden
-area D Bus Stop
-area E Skating Rink
+area A Rooftop Garden
+area B Coffee House
+area C Skating Rink
+area D Department Store
+area E Avenue
 area F Station Hall
-area G Avenue
-kind d block table
-kind z block counter
-kind i sit chair
-kind w block display case
-kind q sit long bench
-kind 0 sit corner bench
-kind g block pine tree
+area G Bus Stop
+kind n block snow pile
 kind y block hedge
-kind p sit bus
-kind b sit bench
-kind l block lantern
-kind j sit toboggan
+kind d block table
 kind k block snow bank
-kind h block service counter
+kind s sit sledge
+kind j sit toboggan
+kind x block clothes rack
+kind f block fir tree
+kind c block sack
 kind e sit sleigh
+kind l block lantern
+kind h block service counter
+kind 3 block trunk
+kind p sit bus
+kind t block fence
 grid Winter_City 12 12
-Ged Ged Gl. C.. Cq3 Cq3 Cq3 C.. C.. C.. Cy7 C..
-G.. G.. G.. Gl. G.. C.. Cg. C.. C.. C.. Cy7 Cy7
-G.. G.. Gg. Gg. C.. C.. C.. C.. C.. C.. C.. C..
-G.. G.. G.. Cq6 Cq6 Cq6 C.. C.. C.. C04 C04 C..
-G.. C.. C.. C.. C.. C.. C.. C.. C.. C04 C.. C..
-G.. Cy5 Cy5 C.. C.. C.. Cg. C.. C.. D.. D.. D..
-A.. Ad. C.. C.. C.. F.. B.. E.. E.. D.. D.. D..
-A.. A.. C.. C.. F.. F.. B.. E.. E.. D.. Dl. Dp8
-Az1 Az1 F.. F.. F.. F.. Bw2 E.. E.. D.. D.. Dp8
-A.. A.. A.. Fhc Fhc F.. Bw2 E.. E.. D.. D.. Dp8
-A.. Ai. A.. F.. F.. B.. B.. Ej9 Ej9 Db. D.. D..
-A.. A.. A.. Fhb Fhb B.. B.. Eka Eka E.. D.. D..
-open Winter_City 9 7 E door
-open Winter_City 11 6 N door
-open Winter_City 8 1 W window
-open Winter_City 12 5 S window
-person N Noel m glasses
-person T Tinsel m hat
-person B Blitzen m hat
-person F Frosty m
-person J Juniper f hat,glasses
-person S Santa m hat
+G.. F.. Fh7 F.. F.. F.. F3. F.. Bd. B.. E.. E..
+G.. F.. Fh7 F3. F.. El. E.. E.. E.. B.. Ee6 Ee6
+G.. Gp8 F.. F.. F.. E.. E.. E.. E.. E.. E.. El.
+G.. Gp8 G.. F.. E.. E.. E.. E.. C.. Cs. C.. C..
+G.. Gp8 G.. D.. D.. E.. Cn. C.. C.. Ck2 Ck2 C..
+Gt9 Gt9 Gt9 D.. C.. C.. C.. C.. C.. C.. C.. C..
+G.. G.. G.. D.. C.. C.. Cs. C.. C.. C.. C.. A..
+G.. G.. G.. D.. D.. Cn. Cj3 C.. C.. C.. A.. A..
+D.. Dx5 Dx5 D.. D.. D.. Cj3 C.. A.. A.. A.. A..
+D.. D.. D.. D.. Dc. D.. D.. A.. A.. A.. A.. A..
+D.. D.. D.. D.. D.. Df. D.. D.. Ay1 Ay1 A.. An.
+Dc. D.. D.. D.. Dx4 Dx4 D.. D.. A.. An. A.. A..
+open Winter_City 1 2 W door
+open Winter_City 1 9 W door
+open Winter_City 5 4 N door
+open Winter_City 5 5 N door
+open Winter_City 7 5 S door
+open Winter_City 10 8 S door
+open Winter_City 1 4 N window
+open Winter_City 12 1 W window
+person S Santa m glasses
 person C Comet m
-person M Mrs_Claus f
-person G Ginger m hat,glasses
-person D Dasher m glasses
 person V Vixen f
+person M Mrs_Claus f hat,scarf
+person F Frosty m glasses
+person N Noel m
+person P Pebble f hat,scarf
+person D Dasher m
+person B Blitzen m hat
+person G Ginger m
+person T Tinsel m
 silent ? Bell m
-clue N only beside h
-clue T dist D 5
-clue T is col 11
-clue B alonewith M D
-clue F is not sees e
-clue J with F
-clue J is row 4
-clue S dist M 7
-clue C is beside j
-clue C alone
-clue M is not border
-clue G alonewith N
-clue G is line row z
-clue D dir B 0 -1
-clue V is corner
-clue * group hat not border
-extra N is line col l
-extra T is in D|E
-extra B is not sees q
-extra B is not sees b
-extra F is not sees g
-extra F is line col i
-extra J is sees g
-extra S is in B|E
-extra S is in A|B
-extra M is in C|D
-extra M is not sees p
-extra G is not sees h
-extra D is not sees j
-extra D is not sees d
-extra V is in A|D
-solution N=1:11:4 T=1:7:11 B=1:2:10 F=1:1:2 J=1:4:3 S=1:8:7 C=1:10:9 M=1:3:5 G=1:9:6 D=1:5:8 V=1:12:1 ?=1:6:12
+clue S dir N -1 1
+clue C is beside f
+clue V notwith C
+clue M offset S * 1
+clue M is beside n
+clue F is not beside 3
+clue N is on j
+clue P dir F 1 0
+clue P is line row k
+clue D offset P * 1
+clue D with C
+clue B only beside s
+clue B notwith S
+clue G is sees s
+clue T others f 1
+clue T is beside c
+clue * group glasses not border
+clue * count 1 on e
+extra S is line row l
+extra S is not sees h
+extra C is line col x
+extra V is not sees 3
+extra V is in C|G
+extra M is areacorner
+extra F is not border
+extra F is in D|F
+extra P is in B|D
+extra D is not sees x
+extra B is line row p
+extra G is line col k
+extra G is row 7
+extra T is sees f
+solution S=1:2:11 C=1:10:6 V=1:6:8 M=1:12:12 F=1:3:3 N=1:9:7 P=1:5:4 D=1:8:5 B=1:4:9 G=1:7:10 T=1:11:1 ?=1:1:2
 ''',
   '''
 case christmas-huge-095
 title The Moonlit Mitten in the Summit
 setting ski
 lost mitten
-area A Sun Terrace
-area B Rental Hut
-area C Chalet
+area A Chalet
+area B Sun Terrace
+area C Rental Hut
 area D Pine Forest
 area E Summit
 area F Ski Lift
 area G Slope
-kind e block table
-kind p block ski rack
+kind f block fireplace
+kind v sit long rug
+kind r sit rug
 kind q sit long bench
+kind l block lantern
+kind p block ski rack
+kind e block table
+kind w block service counter
 kind o sit stool
 kind c block crate
-kind u block long table
-kind r sit rug
-kind f block fireplace
-kind a sit armchair
 kind j block pine tree
-kind n block snow pile
 kind d block fence
-kind g sit log
 kind 0 block rock
+kind 1 block big rock
 kind m block ski lift
 grid Ski_Slope 12 12
-A.. A.. Ap1 Aq2 A.. A.. A.. E.. E.. E.. E.. E..
-Ap3 A.. Ap1 Aq2 A.. A.. E0. E0. Gj. G.. Bc. B..
-Ap3 A.. Ae. Aq2 A.. A.. Ae. G.. Gj. G.. B.. Bp4
-A.. A.. F.. F.. A.. A.. A.. G.. B.. B.. B.. Bp4
-A.. F.. F.. F.. F.. A.. D.. D.. B.. B.. Bo. B..
-Fn. F.. Fm. Fn. C.. D.. D.. D.. D.. Dj. D.. B..
-C.. C.. Cu5 C.. C.. Cu6 D.. D.. D.. D.. Dj. D..
-C.. Cr. Cu5 C.. Cr. Cu6 D.. D.. Dn. D.. D.. Dg.
-C.. C.. C.. C.. C.. C.. D.. D.. D.. D.. Dn. D..
-C.. C.. C.. C.. C.. C.. Dg. Dd7 Dd7 Dd7 D.. D..
-C.. C.. C.. C.. C.. Ca. D.. D.. D.. D.. D.. D..
-C.. Ca. C.. Cf. C.. C.. D.. D.. D.. D.. D.. D..
-person S Santa m hat,glasses
-person M Mrs_Claus f hat
-person G Ginger m scarf
+D.. E.. E.. Ed8 Ed8 Ed8 E.. Be. B.. B.. B.. B..
+D.. E.. E.. E.. E0. E.. E.. Bp3 B.. B.. B.. Bl.
+Dj. E0. E.. E.. E1a E1a E.. Bp3 B.. B.. B.. B..
+D.. E.. E.. E.. E.. B.. Bl. B.. B.. B.. B.. B..
+D.. D.. E.. E.. E.. E.. Bq2 Bq2 Bq2 B.. B.. B..
+Dj. D.. E19 E19 E.. E.. Be. B.. B.. B.. B.. B..
+D.. G.. Gj. E.. E.. C.. Cc. C.. B.. C.. Cp4 Cp4
+D.. D.. G.. A.. Af. C.. Cp6 Cp6 C.. C.. C.. Cw5
+A.. Av1 A.. Ar. A.. C.. C.. C.. C.. C.. C.. Cw5
+A.. Av1 A.. A.. C.. C.. C.. C.. C.. C.. C.. C..
+A.. Av1 A.. Cw7 Cw7 C.. C.. C.. C.. C.. C.. C..
+Fm. F.. A.. A.. C.. C.. C.. Cc. Co. Co. C.. C..
+open Ski_Slope 12 3 W door
+person T Tinsel m hat
+person B Blitzen m
 person V Vixen f
-person T Tinsel m glasses
-person J Juniper f
-person C Comet m
-person N Noel m
-person F Frosty m hat,scarf
+person F Frosty m hat
 person D Dasher m scarf
-person B Blitzen m glasses
+person M Mrs_Claus f hat,glasses,scarf
+person S Santa m glasses
+person G Ginger m glasses,scarf
+person P Pebble f
+person J Juniper f scarf
+person C Comet m
 silent ? Mitten m
-clue S is line col f
-clue S is line row 0
-clue M others m 1
-clue M is row 11
-clue G is col 10
-clue V is not beside g
-clue T is row 7
-clue J only beside n
-clue C is beside q
-clue N is line row u
-clue F is on o
-clue D others scarf 1
-clue D only beside g
-clue B is in C
-clue * group f not border
-extra M is in B|C
-extra G is not sees o
-extra G is sees d
-extra V is not sees n
-extra V is not sees a
-extra T is line col d
-extra J is in A|F
-extra C is not sees e
-extra N is in D|E
-extra N is sees n
-extra D is line col e
-extra B is not sees r
-extra B is border
-solution S=1:2:4 M=1:11:3 G=1:12:10 V=1:3:6 T=1:7:8 J=1:6:2 C=1:1:5 N=1:8:12 F=1:5:11 D=1:9:7 B=1:10:1 ?=1:4:9
+clue T is sees q
+clue T is not sees l
+clue B only beside q
+clue V is row 2
+clue F dir V 0 1
+clue F notwith V
+clue D dist M 2
+clue D is in D|F
+clue M alone
+clue S is in G
+clue G is line col r
+clue P offset B -3 *
+clue P is beside e
+clue J is col 10
+clue C is in B
+clue C is line row e
+extra T is line row q
+extra B is not sees e
+extra B is sees l
+extra V is line col d
+extra F is in C|E
+extra D is not sees j
+extra M is not sees p
+extra M is in A|G
+extra G is beside 1
+extra G is line row j
+extra P is line col q
+extra J is in B|E
+extra J is not border
+extra C is line col p
+solution T=1:5:11 B=1:4:8 V=1:2:6 F=1:9:7 D=1:12:2 M=1:11:1 S=1:8:3 G=1:7:4 P=1:1:9 J=1:3:10 C=1:6:12 ?=1:10:5
 ''',
   '''
 case christmas-huge-096
-title The Spare Candy Cane in the Island
+title The Spare Candy Cane in the Warming Hut
 setting frozenlake
 lost candy_cane
-area A Boat House
-area B Warming Hut
-area C Fishing Hut
-area D Open Ice
+area A Shore
+area B Island
+area C Boat House
+area D Warming Hut
 area E Jetty
-area F Shore
-area G Island
+area F Fishing Hut
+area G Open Ice
+kind r block log pile
+kind g sit log
+kind n block snow pile
+kind 2 block rock
+kind z sit boat
 kind 0 sit canoe
+kind y block barrel
 kind f block fireplace
-kind v sit corner bench
+kind 4 sit corner sofa
+kind a block table
 kind c block crate
+kind l block lantern
+kind b sit bench
 kind q sit long bench
 kind o block stove
 kind i block ice hole
-kind k sit toboggan
-kind s sit sledge
 kind p block snow bank
-kind l block lantern
-kind n block snow pile
-kind 3 block big rock
-kind 2 block rock
+kind s sit sledge
 grid Frozen_Lake 12 12
-Bf. B.. E.. E.. E.. E.. E.. E.. E.. Ec. Ev7 E..
-B.. B.. B.. B.. E.. E.. El. E.. E.. Ev7 Ev7 E..
-F.. B.. B.. B.. E.. Eq8 Eq8 Eq8 E.. E.. E.. E..
-F.. F.. F.. Fn. E.. C.. E.. Ev9 Ev9 E.. E.. E..
-C.. C.. Cc. C.. C.. Cv2 E.. D.. Ev9 Ec. E.. A..
-C.. C.. C.. C.. Cv2 Cv2 C.. D.. D.. A.. A.. A01
-C.. C.. C.. Cv3 D.. D.. D.. D.. D.. A.. A.. A01
-C.. C.. Cv3 Cv3 Ds. D.. D.. Di. D.. G.. G.. G..
-C.. C.. C.. D.. D.. D.. D.. D.. G.. G.. G.. G..
-C.. C.. C.. C.. Dp6 Dp6 G2. G2. G.. G.. Gn. G..
-Cq4 Cq4 Cq4 Dk5 Dk5 Ds. G.. G.. G.. G.. G.. G..
-C.. Co. C.. D.. D.. Di. G.. G.. G.. G3a G3a Gn.
-open Frozen_Lake 2 4 E door
-open Frozen_Lake 3 2 W door
-open Frozen_Lake 9 3 E door
-open Frozen_Lake 7 10 W door
-open Frozen_Lake 6 12 E window
-person B Blitzen m hat,scarf
-person N Noel m
-person T Tinsel m hat,glasses
-person J Juniper f hat,glasses
-person P Pebble f glasses
-person M Mrs_Claus f scarf
-person C Comet m
-person D Dasher m scarf
-person F Frosty m
-person V Vixen f
+E.. Eb. E.. El. G.. F.. Fo. F.. F.. Fq7 Fq7 Fq7
+E.. Eb. E.. E.. Gi. G.. Fc. F.. F.. F.. F.. F..
+E.. Ec. E.. G.. Gs. G.. F.. F.. F.. F.. F.. F..
+E.. E.. E.. G.. G.. Gi. G.. G.. Gs. F.. Fc. F..
+E.. E.. E.. C.. C.. Gn. G.. G.. G.. G.. F.. F..
+E.. Ec. E.. C05 C05 G.. G.. Gp8 Gp8 G.. F.. F..
+D.. D.. C.. C.. C.. C.. C.. C.. A.. An. A.. A..
+Df. D.. D.. C.. C.. C.. C.. Cy. A.. Ar1 A.. A..
+D.. D.. Da. C.. C.. B.. B.. B.. A.. Ar1 A.. Ag.
+D.. D.. D.. Cz4 Cz4 B.. B.. B.. A.. Ar1 A.. Br2
+D46 D46 Da. B.. B.. B.. B.. B2. B.. Ag. A.. Br2
+D46 D.. D.. Br3 Br3 Br3 B.. B.. B.. B.. B.. Br2
+person T Tinsel m hat,glasses,scarf
+person V Vixen f hat,glasses,scarf
 person G Ginger m
+person N Noel m
+person B Blitzen m
+person C Comet m scarf
+person P Pebble f
+person M Mrs_Claus f glasses
+person F Frosty m hat,glasses
+person D Dasher m hat,scarf
+person S Santa m
 silent ? Candy_cane m
-clue B is beside n
-clue N is col 2
-clue N is sees l
-clue T is sees 3
-clue J offset P * 2
-clue J is line row i
-clue P is in E|F
-clue M is not in F
-clue C is beside i
-clue D is border
-clue D dir B 1 1
-clue F is on q
-clue F only beside l
-clue V is col 10
-clue V is sees 2
-clue G is line col q
-clue G is row 7
-clue * count 2 on v
-extra B is not sees 2
-extra B is not sees 3
-extra T is line row o
-extra T is line col v
-extra J is not sees v
-extra P is line row c
-extra P is sees c
-extra M is not sees p
+clue T is not beside i
+clue T is line col s
+clue T is border
+clue V is in A|E
+clue G is in A
+clue N is areacorner
+clue B dist C 16
+clue B is in F
+clue C dir S -1 1
+clue P dist C 7
+clue P is in C|F
+clue M is in D|F
+clue F only beside 0
+clue D is in D|E
+clue D is beside c
+clue S others scarf 1
+clue * count 2 on 4
+clue * group f not border
+extra V is line col c
+extra V is not sees c
+extra G is col 12
+extra G is line row r
+extra N is not sees a
+extra N is in C|G
+extra B is line col n
+extra C is not sees 2
+extra C is not sees 4
+extra P is not sees z
+extra M is line col 2
 extra M is not sees o
-extra C is sees k
-extra D is line col n
-extra G is sees v
-solution B=1:4:3 N=1:2:2 T=1:12:8 J=1:8:11 P=1:5:9 M=1:1:4 C=1:11:6 D=1:9:12 F=1:3:7 V=1:10:10 G=1:7:1 ?=1:6:5
+extra F is sees z
+extra D is not sees b
+extra S is in B|D
+extra S is on 4
+solution T=1:1:9 V=1:10:11 G=1:9:12 N=1:4:4 B=1:3:10 C=1:11:2 P=1:8:6 M=1:2:8 F=1:7:5 D=1:6:3 S=1:12:1 ?=1:5:7
 ''',
   '''
 case christmas-huge-097
 title The Last Snow Globe in the Bedroom
 setting grandma
 lost snow_globe
-area A Bathroom
-area B Hall
-area C Living Room
-area D Garage
-area E Kitchen
-area F Snowy Garden
-area G Bedroom
-kind z block bathtub
-kind r sit rug
-kind w block wardrobe
-kind x block clothes rack
-kind g sit long sofa
-kind a sit car
-kind n block corner counter
-kind p block plant
-kind l block long table
-kind t block table
-kind c sit chair
-kind 8 sit sledge
-kind 3 block pine tree
+area A Living Room
+area B Bedroom
+area C Bathroom
+area D Snowy Garden
+area E Hall
+area F Garage
+area G Kitchen
+kind d sit sofa
+kind e sit armchair
 kind b sit bed
+kind r sit rug
+kind z block bathtub
+kind w block wardrobe
+kind c sit chair
+kind o block bookcase
+kind q block bookshelf
+kind a sit car
+kind 6 block bin
+kind 7 block paint pot
+kind 5 block crate
+kind k block kitchen worktop
+kind t block table
+kind l block long table
+kind s block shelf
 grid Grandma's_House 12 12
-F.. F.. F.. Fc. F.. F8. F.. F.. Gc. G.. Gbb G..
-F.. F.. F.. F.. F.. F.. F.. F.. G.. G.. Gbb Gc.
-A.. F.. F3. F.. F3. F.. F.. F.. G.. G.. G.. G..
-A.. Aw2 Aw2 F.. F.. F.. F.. F.. G.. G.. G.. G..
-Ar. A.. A.. F.. F8. C.. F.. Fc. B.. B.. Bx5 Bx5
-A.. A.. A.. A.. A.. Cg6 C.. C.. B.. B.. B.. B..
-A.. A.. A.. C.. C.. Cg6 C.. E.. Bx4 Bx4 B.. B..
-A.. Az1 Az1 C.. C.. Cg6 E.. E.. E.. E.. Ep. E..
-A.. A.. A.. C.. C.. Cr. E.. E.. E.. E.. E.. Da7
-A.. A.. A.. C.. C.. El9 E.. E.. E.. En8 En8 Da7
-A.. Aw3 Aw3 A.. E.. El9 E.. E.. Ela Ela En8 D..
-Ar. A.. A.. E.. Et. Ep. E.. E.. Et. E.. D.. D..
-open Grandma's_House 5 6 E door
-open Grandma's_House 7 7 E door
-open Grandma's_House 6 9 W door
-open Grandma's_House 7 9 S door
-open Grandma's_House 11 4 E door
-open Grandma's_House 1 9 N window
-open Grandma's_House 12 1 S window
-person B Blitzen m scarf
-person S Santa m glasses
+F.. F.. F.. B.. B.. B.. B.. B.. B.. B.. B.. Br.
+F6. Fa9 Fa9 B.. B.. B.. Bb2 Bb2 B.. F7. F.. F..
+F7. F5. F.. F6. F.. F.. F5. F.. F.. F.. F.. F..
+F.. E.. E.. E.. E.. F.. F.. F.. F.. F.. D.. Dc.
+Eo5 Eo5 Ew8 Ew8 E.. E.. E.. F.. F.. G.. D.. D..
+Eq. E.. E.. E.. E.. Eo6 E.. E.. G.. G.. G.. D..
+E.. E.. E.. E.. E.. Eo6 E.. Gka G.. G.. Gs. D..
+A.. E.. E.. E.. E.. E.. E.. Gka G.. G.. G.. G..
+A.. Ae. Ew7 Ew7 E.. E.. E.. Gs. G.. Gt. G.. G..
+A.. A.. A.. E.. C.. C.. C.. C.. Cw4 G.. Glb Glb
+A.. A.. Ad1 C.. C.. C.. C.. C.. Cw4 G.. Gt. G..
+A.. A.. Ad1 C.. C.. C.. C.. Cz3 Cz3 Cr. Cr. G..
+open Grandma's_House 5 7 N door
+open Grandma's_House 6 12 W door
+open Grandma's_House 11 4 N door
+open Grandma's_House 5 1 W window
+person M Mrs_Claus f hat
+person N Noel m hat
 person D Dasher m
-person M Mrs_Claus f glasses
-person V Vixen f
-person N Noel m glasses
-person G Ginger m hat,glasses
-person J Juniper f hat,scarf
-person T Tinsel m
-person F Frosty m
+person T Tinsel m hat
+person V Vixen f hat,glasses,scarf
 person C Comet m scarf
+person G Ginger m hat
+person B Blitzen m glasses
+person S Santa m hat
+person J Juniper f hat,glasses
+person P Pebble f
 silent ? Snow_globe m
-clue B is line row r
-clue S is sees w
-clue D is sees r
-clue M dist D 2
-clue M is line row a
-clue V is col 8
-clue V is not beside c
-clue N is not sees c
-clue N is row 3
-clue G others any 3
-clue J with N
-clue J is row 1
-clue J is on b
-clue T only on r
-clue F is line col l
-clue F is front door
-clue C is beside l
-extra B is not sees g
-extra B is in D|E
-extra S is line row x
-extra S is not sees r
-extra D is in B|C
-extra D is row 9
-extra M is col 3
-extra V is sees c
-extra N is in E|G
-extra G is line row g
-extra G is in A|F
-extra T is in A|G
-extra F is in B|E
-extra C is not sees x
-extra C is not sees t
-solution B=1:12:12 S=1:7:2 D=1:9:4 M=1:10:3 V=1:2:8 N=1:3:10 G=1:6:5 J=1:1:11 T=1:5:1 F=1:8:9 C=1:11:7 ?=1:4:6
+clue M is on d
+clue N notwith G
+clue N is line row z
+clue D is front door
+clue T is sees o
+clue V others f 1
+clue V only beside l
+clue C alonewith S J
+clue C is line col w
+clue G is line row l
+clue B is line col z
+clue S is beside 5
+clue J only beside 6
+clue P is not sees t
+extra N is in C|G
+extra D is in A|E
+extra T is beside o
+extra T is not sees q
+extra V is line col l
+extra C is in A|F
+extra G is not border
+extra G is not sees z
+extra B is in B|G
+extra B is not sees s
+extra S is not sees a
+extra S is line row 6
+extra J is sees 5
+extra P is not sees k
+extra P is line col t
+solution M=1:11:3 N=1:12:10 D=1:5:7 T=1:7:5 V=1:9:12 C=1:4:9 G=1:10:4 B=1:1:8 S=1:3:6 J=1:2:2 P=1:6:11 ?=1:8:1
 ''',
   '''
 case christmas-huge-098
 title The Festive Stocking in the First Class
 setting snowtrain
 lost stocking
-area A Second Class
-area B Engine
-area C Sleeper
-area D Dining Car
-area E First Class
-area F Luggage Car
-kind c sit seat
-kind j sit corner bench
+area A Dining Car
+area B First Class
+area C Second Class
+area D Sleeper
+area E Luggage Car
+area F Engine
+kind r block dining table
+kind e block corner counter
 kind y sit seat pair table
+kind z block luggage rack
+kind s block fir tree
+kind l block suitcase
+kind j sit corner bench
+kind x sit bunk berth
+kind k block trunk
+kind h block clothes rack
 kind i block stove
 kind m block crate
-kind x sit bunk berth
-kind l block suitcase
-kind z block luggage rack
-kind w block wardrobe
-kind t block table
-kind u block counter
-kind s block fir tree
-kind h block clothes rack
 grid Snow_Train 12 12
-A.. A.. A.. A.. A.. Ac. A.. Bi. D.. D.. D.. Dt.
-A.. A.. Aj1 A.. Ay2 A.. A.. B.. D.. Du5 Du5 D..
-A.. A.. Aj1 Aj1 Ay2 A.. Bm. B.. Bm. D.. D.. D..
-A.. Ac. A.. A.. Fl. F.. B.. B.. B.. D.. D.. D..
-A.. Fh9 F.. F.. F.. F.. F.. B.. B.. D.. Dt. Dc.
-A.. Fh9 F.. F.. F.. F.. Fz. F.. B.. D.. D.. D..
-F.. Fl. E.. F.. Fz. F.. F.. D.. D.. D.. D.. Du6
-F.. E.. Ey8 F.. F.. F.. F.. D.. D.. D.. D.. Du6
-E.. E.. Ey8 Et. E.. E.. C.. C.. C.. D.. C.. C..
-E.. E.. E.. E.. Ez. Es. C.. Cw4 Cw4 C.. C.. C..
-E.. E.. E.. Ez. E.. Cz. Cx3 Cx3 C.. C.. C.. Cl.
-E.. E.. Ey7 Ey7 C.. Cz. C.. C.. C.. C.. C.. Cl.
-open Snow_Train 2 7 E door
-open Snow_Train 6 9 S door
-open Snow_Train 4 4 E door
-open Snow_Train 9 1 N door
-open Snow_Train 7 8 N door
-open Snow_Train 9 7 N door
-open Snow_Train 11 6 W door
-open Snow_Train 1 8 N window
-open Snow_Train 1 12 E window
-open Snow_Train 8 1 W window
-person V Vixen f
-person S Santa m scarf
-person T Tinsel m scarf
-person N Noel m
-person D Dasher m hat
-person P Pebble f
+D.. Dx8 Dx8 B.. B.. B.. B.. C.. Cy6 C.. C.. C..
+D.. D.. D.. B.. B.. Bl. B.. C.. Cy6 C.. Cz. C..
+D.. D.. B.. B.. B.. B.. B.. B.. Cj5 Cj5 C.. C..
+Dx7 D.. By2 By2 B.. Bs. By3 C.. C.. Cj5 C.. C..
+Dx7 D.. D.. B.. B.. B.. By3 C.. C.. C.. Cl. C..
+D.. D.. Bz. B.. B.. B.. B.. Bz. B.. Cy4 C.. Cz.
+D.. F.. B.. B.. B.. B.. B.. B.. Bl. Cy4 C.. C..
+F.. F.. B.. B.. B.. B.. B.. B.. B.. B.. C.. C..
+F.. F.. F.. Ae1 Ae1 A.. A.. B.. E.. E.. C.. C..
+Fm. F.. A.. Ae1 Ar. A.. B.. B.. B.. E.. E.. E..
+F.. F.. A.. A.. A.. A.. B.. B.. B.. Ek. E.. E..
+Fi. Fm. A.. A.. A.. A.. Ar. Eh9 Eh9 E.. E.. E..
+open Snow_Train 4 7 E door
+open Snow_Train 8 3 W door
+open Snow_Train 11 9 S door
+open Snow_Train 9 4 N door
+open Snow_Train 11 3 W door
+open Snow_Train 9 11 W door
+open Snow_Train 12 7 E door
+open Snow_Train 1 9 N window
+person G Ginger m scarf
+person P Pebble f hat,glasses
+person F Frosty m hat
 person J Juniper f scarf
-person B Blitzen m hat,glasses
-person F Frosty m scarf
-person G Ginger m hat
+person N Noel m scarf
+person D Dasher m glasses
 person M Mrs_Claus f glasses
+person S Santa m glasses
+person T Tinsel m hat,glasses
+person C Comet m
+person B Blitzen m scarf
 silent ? Stocking m
-clue V offset M * 1
-clue V is row 9
-clue S is sees y
-clue S is col 2
-clue T offset B * -1
-clue T is beside y
-clue N others scarf 1
-clue D is line row u
-clue P is beside i
-clue J dir G -1 -1
-clue J others m 0
-clue B is in D|F
-clue B is sees x
-clue F others m 1
-clue F is border
-clue G is line row c
-clue M is in B|F
+clue G is in A
+clue P dir C -1 -1
+clue F is line row m
+clue F alonewith B
+clue J is line col s
+clue J is row 7
+clue N is line row j
+clue N is in B|F
+clue D with S
+clue D is row 6
+clue M is front door
+clue S others f 2
+clue T only beside s
+clue C dist G 14
+clue B is in A|E
+clue B is not sees k
+clue * group hat not border
 clue * count 1 on y
-extra V is not sees u
-extra T is in A|B
-extra N is not sees h
-extra N is not sees i
-extra D is not sees l
-extra D is not sees m
-extra J is row 4
-extra F is line col t
-extra G is col 10
-extra G is sees t
-extra M is in E|F
-extra M is not border
-solution V=1:9:5 S=1:12:2 T=1:3:6 N=1:11:11 D=1:8:3 P=1:2:8 J=1:4:9 B=1:7:7 F=1:10:12 G=1:5:10 M=1:6:4 ?=1:1:1
+extra G is line col y
+extra G is line col e
+extra P is not sees h
+extra P is not sees m
+extra F is not sees e
+extra N is not sees s
+extra D is sees l
+extra M is line col z
+extra M is not sees j
+extra S is not sees x
+extra S is not sees i
+extra T is row 4
+extra C is in A|C
+extra C is beside z
+extra B is in D|E
+solution G=1:11:4 P=1:2:2 F=1:10:10 J=1:7:6 N=1:3:5 D=1:6:9 M=1:8:3 S=1:9:8 T=1:4:7 C=1:5:12 B=1:12:11 ?=1:1:1
 ''',
   '''
 case christmas-huge-099
@@ -30755,86 +30789,87 @@ title The Midnight Toy Train in the Canteen
 setting school_xmas
 lost toy_train
 area A Canteen
-area B Classroom
-area C Snowy Yard
-area D Hall
-area E Library
-area F Gym
-kind u block counter
-kind k block blackboard
-kind h block hedge
-kind n sit bench
-kind i block bin
+area B Library
+area C Hall
+area D Gym
+area E Snowy Yard
+area F Classroom
+kind l block long table
 kind b sit long bench
-kind o block bookcase
-kind c sit chair
-kind t block table
-kind d block desk
-kind m sit mat
 kind p sit corner bench
+kind c sit chair
+kind q block bookshelf
+kind d block desk
+kind r sit long rug
+kind t block table
+kind m sit mat
 kind s block ball basket
+kind v block volleyball net
+kind n sit bench
+kind j block corner desk
 grid School 12 12
-Do6 D.. D.. D.. D.. D.. C.. Cn. C.. C.. C.. C..
-Do6 D.. D.. D.. D.. Do5 Do5 C.. C.. C.. C.. C..
-D.. D.. D.. B.. B.. Ch3 Ch3 C.. C.. C.. Cb4 C..
-D.. D.. Dc. Bk2 Bk2 F.. F.. F.. F.. C.. Cb4 Ci.
-E.. E.. E.. B.. A.. F.. F.. Fs. F.. C.. Cb4 C..
-E.. Ec. E.. Et. Au1 Au1 F.. F.. F.. Fm. F.. F..
-E.. E.. E.. E.. A.. F.. F.. F.. F.. F.. F.. Fba
-E.. E.. E.. Ed. E.. F.. F.. F.. F.. Fs. F.. Fba
-E.. E.. E.. E.. Eo7 E.. F.. F.. F.. Fm. F.. Fba
-E.. E.. E.. E.. Eo7 E.. F.. F.. Fp9 F.. F.. F..
-E.. Eo8 Eo8 E.. Ec. F.. F.. F.. Fp9 Fp9 F.. F..
-Ed. E.. E.. Et. E.. F.. F.. F.. F.. F.. F.. F..
-open School 3 7 N door
-open School 3 5 E door
-open School 4 3 S door
-open School 4 5 E door
-open School 5 4 S door
-open School 1 1 W window
-open School 12 11 S window
-person M Mrs_Claus f scarf
-person S Santa m hat
+C.. C.. C.. C.. A.. A.. A.. Ac. D.. D.. D.. D..
+C.. C.. C.. C.. A.. Ap3 Ap3 A.. D.. D.. D.. D..
+Cc. C.. C.. C.. C.. Ap3 A.. D.. D.. D.. D.. Ds.
+C.. C.. Cr6 C.. A.. A.. A.. A.. Dv8 Ds. Dm. D..
+C.. C.. Cr6 C.. A.. A.. A.. D.. Dv8 D.. F.. F..
+C.. C.. Cr6 C.. C.. A.. A.. D.. Dv8 D.. F.. F..
+Ct. C.. Cp7 Cp7 A.. Ac. A.. A.. D.. D.. Fj9 Fj9
+Cc. Cp5 C.. Cp7 Ab2 Ab2 Ab2 A.. D.. Dm. F.. Fj9
+C.. Cp5 Cp5 C.. A.. A.. A.. Al1 D.. D.. D.. D..
+E.. E.. C.. E.. A.. A.. A.. Al1 D.. Bq. B.. B..
+E.. E.. E.. En. En. Al4 Al4 D.. D.. Bd. B.. B..
+E.. E.. E.. E.. A.. A.. D.. D.. B.. B.. B.. Bq.
+open School 3 7 E door
+open School 9 1 S door
+open School 10 5 W door
+open School 4 1 W window
+open School 11 12 E window
+person S Santa m
+person M Mrs_Claus f hat,glasses
+person J Juniper f
 person N Noel m hat
-person F Frosty m scarf
-person V Vixen f hat,glasses,scarf
-person C Comet m
+person G Ginger m hat,glasses
 person D Dasher m
-person T Tinsel m hat
-person G Ginger m
-person P Pebble f
-person B Blitzen m
+person B Blitzen m glasses
+person P Pebble f scarf
+person F Frosty m
+person C Comet m
+person T Tinsel m glasses
 silent ? Toy_train m
-clue M is col 7
-clue S is front window
-clue N alonewith D
-clue F is line row s
-clue V is row 9
-clue C is line row d
-clue D dir N -1 -1
-clue T is col 4
-clue T is beside c
-clue G is in B|F
-clue G with V
-clue G is line row u
-clue P is not sees h
-clue B only beside p
-clue * count 1 on n
-extra M is line row c
-extra M is not sees m
+clue S only beside t
+clue M is row 4
+clue J is beside m
+clue J offset P -1 *
+clue N alonewith M G
+clue G is row 12
+clue D others f 1
+clue B is line col s
+clue B is not beside s
+clue P is sees n
+clue F is front door
+clue C is in C
+clue C is line row r
+clue T diag M
+clue T others f 0
+clue * count 1 on c
+extra S is border
+extra M is in A|E
+extra M is line col b
+extra J is not border
 extra N is not sees s
-extra N is in B|D
-extra F is in A|F
-extra F is not sees p
-extra V is not sees d
-extra V is in F
+extra N is on c
+extra G is not sees q
+extra G is in A
+extra D is not sees c
+extra D is not sees b
+extra B is row 1
+extra P is beside n
+extra P is line col p
+extra F is sees p
+extra F is sees s
 extra C is not sees t
-extra C is in C|F
-extra D is in D|E
-extra D is not border
-extra P is in C
-extra P is line row o
-extra B is beside m
-solution M=1:4:7 S=1:12:11 N=1:3:3 F=1:5:5 V=1:9:12 C=1:8:6 D=1:2:2 T=1:11:4 G=1:6:9 P=1:1:8 B=1:10:10 ?=1:7:1
+extra T is not sees l
+solution S=1:6:1 M=1:4:7 J=1:9:10 N=1:7:6 G=1:12:5 D=1:2:9 B=1:1:12 P=1:10:4 F=1:3:8 C=1:5:2 T=1:8:11 ?=1:11:3
 ''',
 ];

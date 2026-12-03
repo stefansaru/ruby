@@ -92,6 +92,12 @@ void main() {
     await tester.pumpWidget(const DetectiveSudokuApp());
     await tester.pumpAndSettle();
     await openDoor(tester, Progress.mode.value);
+    seen += _check(tester, 'a list of cases');
+    // The list opens on Easy (owner, 2026-12-03; APP-UX-017).
+    await tester.ensureVisible(find.text('Tutorial'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Tutorial'));
+    await tester.pumpAndSettle();
     seen += _check(tester, 'the list of lessons');
 
     // The menu, the list of languages, the glossary.

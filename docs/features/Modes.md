@@ -14,7 +14,7 @@ was until that day; the tables of "What is built" and "What a case is about" are
 ones. Words approved by the owner the same day: the card, the solved line, the counting
 hint, How to play and the glossary's "what was stolen".
 
-**Status (2026-11-26): three modes built. Detective and cat mode are a wording switch on the same cases; Christmas mode has its own pack (100 cases in four levels then; 600 in six since the evening of 2026-12-01). The detective and the cats have four finds each, Christmas ten lost things (see "What a case is about"). All copy is proposed, not decided. Cat and Christmas art is in, and so are the six things (sheet `things`, 2026-11-26).**
+**Status (2026-11-26): three modes built. Detective and cat mode were a wording switch on the same cases until each mode got its own pack of 600 on 2026-12-02 (GEN-061, `catPacks`); Christmas mode has its own pack (100 cases in four levels then; 600 in six since the evening of 2026-12-01). The detective and the cats had four finds each then, ten each since 2026-12-02 (GEN-059), Christmas ten lost things (see "What a case is about"). All copy is proposed, not decided. Cat and Christmas art is in, and so are the six things (sheet `things`, 2026-11-26).**
 
 **2026-12-01:** the menu is the same on the case list and in a case, "How to play" left the app, people are shown as heads or as letters, and the snowman is Frosty (section "The menu, and heads or letters"). The same afternoon: the Christmas pack grew to five hundred cases in five levels with ten lost things, and the cast could wear glasses and scarves. **The same evening** the owner ruled the modes alike: a hat, glasses and a scarf in every mode, Christmas with the same statements as the others (he and she counted too, as boys and girls since the ruling below), a cast of twelve with four reindeer, a sixth Christmas level, a toy drum for the lost reindeer, a victim who is an ordinary person, and every person, cat and character with a head of their own (sections "Christmas mode" and "The menu, and heads or letters"; what the afternoon's text said is in `docs/History.md`). **Late that night** every drawing on order was cut, among them the bare Christmas cast with the reindeer, the toy drum, the eight victims and the eight mice; `CastMember.wears` was emptied and the Christmas pack made again. The same evening the owner ruled who a statement counts in each story, in every language: person, man, woman; cat, male, female; friend, boy, girl (section "Who is counted, in each story").
 
@@ -71,8 +71,8 @@ What they explain better than the murder books, and what we took:
 ## What is built
 
 `Mode { detective, cat, christmas }` in `lib/engine/story.dart` (exported by `lib/engine/wording.dart`). Detective and cat mode
-change **words and tokens only**: the same cases, clues, solvers and answers (GEN-004 is
-untouched). Since 2026-12-02 the mode is chosen by the three doors of the main page and
+changed **words and tokens only** until 2026-12-02: the same cases, clues, solvers and
+answers (GEN-004 is untouched); since then each mode has its own pack (GEN-061). Since 2026-12-02 the mode is chosen by the three doors of the main page and
 nowhere else, and progress is kept per mode (section "The three doors of the main page",
 APP-UX-017); until then it was chosen in the menu, on the case list or in a case, and
 saved. Christmas mode is described in its own section below.
@@ -84,9 +84,9 @@ that nothing happens to the mouse.
 | | Detective (owner, 2026-12-02) | Cat |
 |---|---|---|
 | Silent piece's card | The stolen ruby. Exactly one person is in its area. | The hidden mouse. Exactly one cat is in its area. |
-| Solved | Anna was the only person with the ruby in the Library. Anna took the ruby. | Ben was the only cat with Vera in the Hall. Ben found the mouse. |
+| Solved | Anna was the only person in the Library with the ruby. Anna took it. | Ben was the only cat in the Hall with the mouse. Ben found it. |
 | How to play, step 3 (books only since 2026-12-01) | Nothing is said about what was stolen: it is on the square that is left. The one person in the same area as it is the thief: they took it. | Nothing is said about the mouse, or whatever else is hidden or lost... The one cat in the same area found it. |
-| Hint, counting step | Only one person took the ruby, so its area holds the ruby and exactly one person. | One cat found the mouse, so its area holds exactly two. |
+| Hint, counting step | Only one person took the ruby, so its area holds the ruby and exactly one person. | Only one cat found the mouse, so its area holds the mouse and exactly one cat. |
 
 Until 2026-12-02 the detective's first find was a victim ("The victim. She was alone with
 the murderer."; "Ben is the murderer."); `docs/History.md`.
@@ -105,18 +105,19 @@ evening, approved):
 | one, many | person, people | cat, cats | friend, friends (Polish: postać, postacie; owner accepted 2026-12-01) |
 | he, she | man, woman (men, women) | male, female (males, females) | boy, girl (boys, girls) (Polish: pan, pani; panowie, panie; owner accepted 2026-12-01) |
 | Group | Every man was on the edge of the grid. | Every male with a hat was on the edge of the grid. | Every girl was in the Bakery. |
-| Count | Counting the ruby, exactly 2 were in the Kitchen. | Exactly 2 females were in the Kitchen. / Exactly 2 were in the Kitchen. | Counting the star, exactly 2 were in the Bakery. / Exactly 2 girls were in the Bakery. |
-| Only one | She was the only person on a rug. | She was the only cat on a rug. / She was the only one who was on a rug. | He was the only friend beside a sack. |
+| Count | Counting the ruby, exactly 2 were in the Kitchen. | Exactly 2 females were in the Kitchen. / Counting the mouse, exactly 2 were in the Kitchen. | Counting the star, exactly 2 were in the Bakery. / Exactly 2 girls were in the Bakery. |
+| Only one | She was the only person who was on a rug; the ruby was not on a rug. | She was the only cat who was on a rug; the mouse was not on a rug. | He was the only friend who was beside a sack; the star was not beside a sack. |
 | Others | He had exactly 2 other men in his area. | He had exactly 2 other males in his area. | He had exactly 2 other boys in his area. |
 | Case list | Home · 5x5 · 5 people | Home · 5x5 · 4 cats | Cabin · 5x5 · 4 friends |
 | No-touch rule | No two were next to each other. (Until 2026-12-02 "No two people": a ruby is no person.) | No two were next to each other. | No two were next to each other. |
 | Lesson 9 subtitle | men and women | males and females | boys and girls (written, but lesson 9 is not shown at Christmas: `docs/features/Tutorial.md`) |
 
 **The mouse is counted and is no cat.** With the cats and the mouse (or the kitten) in
-the silent place, a statement that counts anyone does not call them cats: English says no
-noun ("Exactly 2 were in the Kitchen.", "the only one who"), Portuguese and Romanian
-"animal", French "animal/animaux", Polish "zwierzak". A thing in the silent place (a
-fish, a ball of wool) is named where it is counted instead ("Counting the fish, ...").
+the silent place, a statement that counts anyone does not call them cats. Since
+2026-12-03 (tutorial audit B1, owner: "Cat cards say it") the mouse is named where it is
+counted, like every other find: "Counting the mouse, exactly 2 were in the Kitchen." Until
+then English said no noun ("Exactly 2 were in the Kitchen.", "the only one who"),
+Portuguese and Romanian "animal", French "animal/animaux", Polish "zwierzak".
 The case list counts cats and friends, one fewer than the pieces: the silent piece is
 neither. One language departs from the ruling, with the owner's leave: Polish says
 "pan/pani" (panowie, panie) and "postać" (postacie) for the Christmas cast instead of
@@ -153,9 +154,9 @@ Since 2026-12-02 (owner: ten things per mode, "All things in equal turn"; GEN-05
 
 | Story | Finds, in turn | Card of the silent piece | Solved line ends |
 |---|---|---|---|
-| Detective | ruby, wallet, necklace, crown, pocket watch, painting, gold coin, diamond ring, key, piggy bank | The stolen ruby. Exactly one person is in its area. | Anna took the ruby. |
-| Cats | mouse, kitten (both named), fish, ball of wool, toy bird, collar bell, feather toy, cat treat bag, sardine tin, sock | The hidden mouse. / The lost sock. Exactly one cat is in its area. | Ben found the sock. |
-| Christmas | present, star, sleigh bell, mitten, candy cane, snow globe, stocking, wreath, toy train, toy drum (the case says which) | The lost star. Exactly one of them is in its area. | Santa found the star. |
+| Detective | ruby, wallet, necklace, crown, pocket watch, painting, gold coin, diamond ring, key, piggy bank | The stolen ruby. Exactly one person is in its area. | Anna took it. |
+| Cats | mouse, kitten (both named), fish, ball of wool, toy bird, collar bell, feather toy, cat treat bag, sardine tin, sock | The hidden mouse. / The lost sock. Exactly one cat is in its area. | Ben found it. |
+| Christmas | present, star, sleigh bell, mitten, candy cane, snow globe, stocking, wreath, toy train, toy drum (the case says which) | The lost star. Exactly one friend is in its area. | Santa found it. |
 
 Until 2026-12-02 there were four finds per mode: a victim ("Ben is the murderer."), a
 wallet, a gun ("The hidden gun.", "Ben hid the gun.") and a necklace; a mouse, a kitten, a
@@ -168,8 +169,10 @@ the packs must not change (owner ruling), so the find cannot be written into the
 rule on the id gives the same answer every time and needs nothing saved. A random case
 takes its turn from its seed.
 
-**Somebody or something.** The mouse and the kitten keep the name on the card ("Vera") and
-their "he" or "she". Every other find is a *thing*: the card says "Ruby", no name of a
+**Somebody or something.** The mouse and the kitten kept the name on the card ("Vera")
+until 2026-12-03; since then the card is headed "Mouse" or "Kitten" and the sentences say
+"the mouse" (tutorial audit B1; `piece` and `pieceTitle` in
+`lib/engine/lang/en/`). Only the case text keeps their name and "he" or "she". Every other find is a *thing*: the card says "Ruby", no name of a
 person appears, and the hint says "One square is left for the ruby." To the rules all of
 them are things since 2026-12-02 (GEN-059): only a statement about anyone counts them,
 never one about men, women, males, females or a look. (Until then the victim, the mouse
@@ -235,15 +238,16 @@ what is lost changes from case to case; always in the menu, not only in December
   ("Christmas cases" until that day): Very easy, Easy, Normal,
   Hard, Expert, Very hard, after the Tutorial tab (owner, 2026-12-01: a hundred cases per
   level; five levels that afternoon, six since the cast is twelve). The random-case
-  button pinned under each tab makes a Christmas case of that level (on the Tutorial tab,
-  of the easiest level).
+  button pinned under each level's tab makes a Christmas case of that level (none under
+  the Tutorial tab since 2026-12-03).
 - **The pack**: 600 generated cases, 100 per level, with ids that say the level
   (`christmas-easy-003`). Each level has the shapes of the everyday level of the same
   name (`docs/Levels.md`): Hard has two-grid cases and cut corners, Expert has nine by
   nine, one liar and no touching, Very hard has ten, eleven and twelve by twelve. Same
   gates as every shipped case: one solution, solved by logic, level by hardest technique.
 - **Places** (`lib/data/christmas.dart`, described in `docs/Settings.md`): Cabin, Workshop,
-  Stable, Village. A list of their own, so the tier packs did not change.
+  Stable, Village, and eight more since 2026-12-02: twelve (`christmasSettings`, GEN-061).
+  A list of their own, so the tier packs did not change.
 - **Cast**, letter = first letter, twelve since the evening of 2026-12-01 (owner: "we can
   include reindeer so that the same cast count is in Christmas as elsewhere"): **S**anta,
   **M**rs Claus, **T**insel (an elf), **J**uniper (an elf), **F**rosty (a snowman; he
@@ -285,8 +289,8 @@ what is lost changes from case to case; always in the menu, not only in December
 
 | | Christmas (proposed copy) |
 |---|---|
-| Lost thing's card | The lost star. Exactly one of them is in its area. |
-| Solved | Santa was the only one with the star in the Stable. Santa found the star. |
+| Lost thing's card | The lost star. Exactly one friend is in its area. |
+| Solved | Santa was the only friend in the Stable with the star. Santa found it. |
 | How to play (books only since 2026-12-01) | Every friend says where they were... Nothing is said about what is lost: it is on the square that is left. The one friend in the same area found it. |
 | Hint, counting step | Only one friend found the star, so its area holds the star and exactly one friend. |
 
@@ -308,9 +312,9 @@ what is lost changes from case to case; always in the menu, not only in December
 **The menu.** The three dots open one menu, the same widget on the main page, a case
 list and in a case, where it stands after Hint and Start again
 (`lib/screens/app_menu.dart`). Its entries: Heads, Letters and the checked entry Grid
-numbers; the checked entry Sound; then Language (with the flag of the
-language in use), Glossary and Licences. Sound switches effects that do not exist yet:
-no sound file is in the game (`docs/Sound.md`).
+numbers; the checked entries Sound and Vibration (APP-UX-018); then Language (with the flag of the
+language in use), Glossary and Licences. All 27 sound files are in the game since
+2026-12-03 (`docs/Sound.md`).
 
 **Grid numbers** (owner, the night of 2026-12-01; APP-UX-010) shows or hides the numbers
 of the columns and rows round every grid; hidden, the grid has no margin and uses the
@@ -355,10 +359,10 @@ main menu page. We should therefore not allow the user to change the mode" elsew
   The page itself wears the Detective look: it is no mode's. *Why the kit and no drawing
   of its own:* no new art is needed; a drawn door can take its place later (TODO).
 - **A door opens its own list** (`ModeListScreen`): its name on the bar, the Tutorial tab
-  (the lessons told in its telling) and its levels; the random-case button under every
+  (the lessons told in its telling) and its levels; the random-case button under every level's
   tab; the back arrow goes to the main page. The cases behind each door come from
   `packsFor(mode)` (`lib/services/packs.dart`): Detective the everyday packs, Christmas
-  its own pack, the Cats the everyday cases told as cats until their own pack ships.
+  its own pack, the Cats their own pack (`catPacks`, since 2026-12-02).
 - **Progress per mode** (`lib/services/progress.dart`): the ticks of each mode's cases
   under `solved.detective`, `solved.cat`, `solved.christmas`; the lessons' ticks, which
   count behind every door, under `solved.lessons`. The extra statements opened in a case
@@ -373,6 +377,12 @@ main menu page. We should therefore not allow the user to change the mode" elsew
 **Heads or letters, never both.** Owner, 2026-12-01: "showing both is hard to read" (a
 pawn with its letter on a spot, since 2026-11-26). The choice is saved
 (`Progress.heads`, key `tokens`); heads is the default.
+
+*Since then (docs audit, 2026-12-03):* a head is drawn whole with no disc and no ring
+(owner, 2026-12-01, problem 31; APP-UX-014), and a placed piece is neither green nor red:
+no outline, a letter on one neutral disc, a wrong one with a small red X in its corner
+(owner, 2026-12-03, problem 47; APP-GAM-015; `lib/widgets/piece.dart`). The bullets below
+are the design as written on 2026-12-01.
 
 - **Heads:** the head of the person inside a ring, no letter, the same on the grid and
   on the card. **Every person has a head of their own** since the evening of 2026-12-01
@@ -390,7 +400,9 @@ pawn with its letter on a spot, since 2026-11-26). The choice is saved
   a tick or cross badge, on the grid and on the card. The thin dark ring and the gold
   ring described here are seen only while a piece waits, that is on the card of
   somebody not placed.
-- **The silent piece has a gold ring** (the agent's choice of 2026-12-01, TODO 122). The
+- **The silent piece has a gold ring** (the agent's choice of 2026-12-01, TODO 122). *Today
+  (docs audit, 2026-12-03; owner the same evening: "Docs follow the code"):* while a piece waits (on its card), the silent piece's lettered disc (letters view) and the mouse's head (heads view) have the gold edge; a thing to find drawn as itself (the ruby, a wallet, the star) has nothing round it, and no piece has any edge once placed (`pieceOf` in `lib/widgets/art.dart`, `paintPiece` in `lib/widgets/piece.dart`).
+  As written on 2026-12-01: The
   owner ruled that "the victim should not be the purple dude, just use a regular
   person", so a victim's head will look like anybody's and something else must say
   which piece makes no statement. It is a thicker ring of gold between two thin dark
@@ -444,9 +456,29 @@ night; 2026-12-02: "Start now", Christmas complete and the cats with what is dra
 | Top bar | as before | a band: a peeking cat in its middle | a band: snow, fairy lights, a holly sprig |
 | Hint note, top corners | none | a peeking cat on each (the tail stands in on the left if missing) | holly, left and right |
 | Solved card, top corners | none | a trail of paws (left) walking to paw prints (right) | snow with icicles |
+| Bars (top, random-case, door title) | carmine `#960018`, the brown wooden rim kept | caramel: face `#935A33`, rim `#B8794A` | pine `#1F5A3A`, gold rim `#C9A227` |
+| Selected tab | carmine, cream word | peach `#F7C59F`, dark ink | berry red `#A3203A`, cream word |
+| Buttons | the drawn blue | apricot `#EFA56B`, dark ink | berry red `#A3203A` |
 
+- **The colours of the bars, the selected tab and the buttons** (owner, 2026-12-03,
+  problem 63: "The design colors should be adapted a bit to each mode"; rulings
+  "Carmine bars, brown frames", "Caramel and peach", "Pine green and berry red"; rows
+  above). Made in code from the one drawn kit, not new art: when the art loads, each of
+  `panel_bar`, `panel_tab_selected`, `panel_button` and `panel_button_pressed` is
+  recoloured per mode (`ModeLook.tints`, `lib/theme/recolour.dart`, `Art.panelOf`): each
+  shade is moved onto the mode's colour in proportion to the drawing's own face, so the
+  light and dark steps of the pixel art stay; the dark outline is never touched; the
+  bar's rim (its frame) is left brown for the detective and turned to the mode's rim
+  colour for the others; a pressed button is measured against the raised one so it stays
+  darker. A drawn `<name>_<mode>` still wins. Contrast, measured: cream on carmine 7.8:1,
+  on the cats' caramel face 4.8, on pine 7.0, on berry red 6.4; the cats' dark ink on
+  peach 9.5, on apricot 7.2. *Why the cats' face is darker than the owner's "about
+  #B8794A":* cream on it is 3.1:1, under the 4.5 the owner asked for; the owner's caramel
+  is the rim. The main page's own bar is the Detective's; each door has its mode's.
 - **Unchanged in every mode**: the grid's border and crosses (`boardInk`; owner, Q9:
-  they stay dark for reading), the fonts, the words, the buttons and the wood.
+  they stay dark for reading), the fonts, the words, the cards' frames and the
+  unselected tabs. (Until 2026-12-03 the bars, the tabs and the buttons were the same
+  brown, cream and blue in every mode.)
 - **No ornament shows a find** (no yarn, no star, no bell...). Reason: the player looks
   for the find on the screen.
 - **Still**: nothing moves (owner, Q7).

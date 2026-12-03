@@ -790,6 +790,21 @@ class _Solver {
     return false;
   }
 
+  /// For each square, a number for its row and one for its column, unique
+  /// over the grids, and how many numbers there are.
+  late final (List<int>, List<int>, int) _lineKeys = () {
+    var side = 0;
+    for (final g in c.grids) {
+      if (g.rows > side) side = g.rows;
+      if (g.cols > side) side = g.cols;
+    }
+    return (
+      <int>[for (final x in c.cells) x.grid * side + x.row],
+      <int>[for (final x in c.cells) x.grid * side + x.col],
+      c.grids.length * side,
+    );
+  }();
+
   bool _supported(GenericAtom g, int person, int square) {
     for (final w in g.witnesses) {
       if (w[person] != square) continue;
@@ -805,6 +820,16 @@ class _Solver {
     ]..sort((int a, int b) => cand[a].length.compareTo(cand[b].length));
     final pos = List<int>.filled(n, -1);
     pos[person] = square;
+    // The rows and columns taken so far, so that a square is checked
+    // against them at once instead of against every placed person
+    // (2026-12-03: the same squares in the same order, so the same
+    // answer and the same budget spent; a "Very hard" pack spent most of
+    // its logic time here).
+    final lines = _lineKeys;
+    final rowTaken = List<bool>.filled(lines.$3, false);
+    final colTaken = List<bool>.filled(lines.$3, false);
+    rowTaken[lines.$1[square]] = true;
+    colTaken[lines.$2[square]] = true;
     var budget = 20000;
     var found = false;
     bool place(int depth) {
@@ -815,13 +840,16 @@ class _Solver {
         return true;
       }
       final p = order[depth];
-      next:
       for (final x in cand[p]) {
-        for (var q = 0; q < n; q++) {
-          if (pos[q] >= 0 && c.conflict(x, pos[q])) continue next;
-        }
+        final r = lines.$1[x];
+        final k = lines.$2[x];
+        if (rowTaken[r] || colTaken[k]) continue;
         pos[p] = x;
+        rowTaken[r] = true;
+        colTaken[k] = true;
         if (place(depth + 1)) return true;
+        rowTaken[r] = false;
+        colTaken[k] = false;
         pos[p] = -1;
       }
       return false;

@@ -1,12 +1,16 @@
 # Art
 
-What the game (working title "Detective Sudoku", to be renamed: TODO 49) needs
+What the game (working title "Ruby Detective Sudoku" since 2026-12-02, to be renamed: TODO 49) needs
 drawn, in what format, and how a drawing becomes an asset. Written 2026-11-24;
 every rule carries its reason.
 
-**State (2026-12-03): six images are owed** (`output/prompts/all_prompts.txt`):
-the train's own objects, the ruby like the icon's and the tops of the bars
-(12.28), the banner and three lying drawings asked again (12.27). What follows
+**State (2026-12-03, evening; checked by the docs audit):** everything asked up to 12.30
+is drawn, cut and accepted (the train's objects, the ruby like the icon's, the tops of
+the bars, the banner, the three lying drawings). Owed: the three prompts of round 9 in
+`output/prompts/all_prompts.txt`, `objects_long_66` and `objects_train_2` (12.31) and
+`ui_icons_3` (12.32), the sheet of the two interface icons `icon_vibration` (TODO 222) and
+`icon_undo` (TODO 192), for which Material's icon and `PixelUndo` stand in until it is
+cut (`lib/widgets/ui_art.dart`). What follows
 in this paragraph is the state of the night of 2026-12-01. Eighty-two
 sheets from the owner are in `sprites/` (section 6). `tool/cut_sheets.py` cuts
 all of them into `assets/art/` except the first interface sheet, `ui`, whose
@@ -2902,4 +2906,94 @@ a pale fringe along their outlines; left as they are for the owner.
   `reeds_{ne,nw,se,sw}{1,2}.png`: no cut writes over them. `reeds.png` and `reeds_ne1.png`
   are byte for byte the same.
 
-`all_prompts.txt` says "Nothing outstanding".
+`all_prompts.txt` said "Nothing outstanding" after this batch; since 12.31 it holds two
+prompts.
+
+### 12.31 More of the train's own objects: trunks, mail sacks, a bar, a trolley (2026-12-03)
+
+**Asked** (owner, 2026-12-03 evening, by multiple choice): "add train objects so train
+rooms reach three long kinds (two squares or more) per room; prompts now, the rule waits
+for the drawings". Chosen: for the Luggage Car "a row of stacked trunks (2 squares, blocks:
+cannot stand on it) and a heap of mail sacks (2 squares, can stand on it)"; for the Dining
+Car "a long bar counter with stools (2 squares, blocks) and a serving trolley (1 square)";
+the same objects in both trains (the Train and the Snow Train). Reason: since the sofa,
+beds, rugs and long bench left the trains (12.28) their rooms are below the minimum of three
+long kinds (`docs/Settings.md`, Train).
+
+**The sheets**, FIRST in `all_prompts.txt`, prompts in `tool/sprite_prompts_round9.py`
+(wired in by `sprite_prompts_round6.py` like round 8), the trolley cut by
+`tool/cut_sheets_round9.py` (wired in by `cut_sheets_ruby.py`), the long sheet by
+`cut_long_sheet` like every long sheet. Drafts in `output/prompts/` until each arrives;
+then the prompt is kept in `sprites/prompts/<sheet>.txt`.
+
+| # | Sheet | Grid, ratio | Cells | Attach | Cut to |
+|---|---|---|---|---|---|
+| 1 | `objects_long_66` | 4 x 3, 4:3, one object per row | trunk stack, mail sacks, bar counter: h1, v1, h2, v2 each | long_64, long_42, objects_indoor, objects_christmas_redraw, long_3 | `wide/trunk_stack_h1 ... _v2.png`, `wide/mail_sacks_...`, `wide/bar_counter_...`, and the base file from h1 |
+| 2 | `objects_train_2` | 2 x 1, 16:9 | serving trolley, two variants | objects_train_1, objects_indoor, objects_variants_1 | `objects/serving_trolley.png`, `_2` |
+
+**Footprints**: as the owner chose them; kind ids are the names with underscores. The
+trunk stack blocks: two stacks of two or three trunks, one per square, strapped together,
+its back the carriage wall (top when lying, left when standing, as the berth's: a backed
+kind, 12.23). The mail sacks are to be on: a low heap, light and flat in the middle of each
+square, no back. The bar counter blocks: the bar with two stools in front, one per square,
+its back the wall behind the bar (top lying, left standing), the stools at the front. The
+serving trolley is one square; the owner did not say whether it blocks, and it is drawn
+blocking (nobody stands on a trolley), for `lib/data/` to follow or overrule. Risks named
+in the prompts: the stack must not read as the single trunk or the luggage rack, the sacks
+not as the red Christmas sack, the bar not as the shop counter (a till, no stools), the
+trolley not as the dining table; no find of any mode on any of them; and, from the berths
+of input/new17, every lying drawing mostly seen from above and twice as long as tall.
+
+**Sheet option `even`** on `objects_long_66`: a made-up sheet of this layout, cut in a
+scratch folder, lost its grid to the standing drawings' outlines (columns 2 and 4 line up
+over three rows) and cut 12 of 12 with it.
+
+**Not yet in `lib/data/`** (owner: "the rule waits for the drawings"; GEN-064): the four
+kinds join both trains' Luggage Car and Dining Car when their drawings are accepted, and
+the packs are made again then. The plan (`long_objects_plan.json`) lists them already.
+
+Run with nothing delivered: the prompt writer exits 0, `all_prompts.txt` holds these two
+prompts; no file of `assets/`, `sprites/` or `lib/` changed. (Since 12.32 it holds three.)
+
+### 12.32 The vibration and undo icons: one sheet, `ui_icons_3` (2026-12-03)
+
+**Asked** (owner, 2026-12-03 evening): "The other small icons please add them to the
+all_prompts". The two interface icons that had no prompt: `icon_vibration`, for the
+"Vibration" switch next to Sound in the menu (APP-UX-018, TODO 222; Material's vibration
+icon stands in), and `icon_undo`, for the undo button of the case bar (APP-GAM-005, TODO
+192; `PixelUndo` stands in). Reason: both are the last Material or code-drawn icons of
+the bars and the menu (APP-UX-012).
+
+**The sheet**: prompt 3 of `all_prompts.txt`, after the two train sheets of 12.31 (the
+owner asked for it to be added to the list, not ahead of it); prompt in
+`tool/sprite_prompts_round9.py` (section 3, `ICONS`), cut by `cut_icons` in
+`tool/cut_sheets_round9.py`. Draft `output/prompts/ui_icons_3.txt` until it arrives.
+
+| # | Sheet | Grid, ratio | Cells | Attach | Cut to |
+|---|---|---|---|---|---|
+| 3 | `ui_icons_3` | 2 x 2, 1:1, the fourth cell empty | vibration on, vibration off, undo | ui_icons_1, ui_icons_2 | `ui/icon_vibration.png`, `ui/icon_vibration_off.png`, `ui/icon_undo.png`, 128 x 128 |
+
+**Drawn like the seventeen icons in the game**: cream fill, dark 2-pixel outline, one
+darker shade, about 70% of the cell, read at 24 px on paper and on wood; both icon sheets
+attached and to be matched. Reason: they sit beside them (vibration under sound in the
+menu, undo beside start again and back in the bar). The variants follow the partners:
+sound has on and off, so vibration has **on** (a phone upright, plain teal screen, two
+upright marks each side) and **off** (the same phone, no marks, the red bar of sound off);
+start again and back have one drawing each, so undo has one (TODO 192's hook: head
+pointing left at the upper left, the shaft curling down and back, never the circle of
+start again).
+
+**Names**: `icon_vibration` is the name `UiArt.vibration` loads now, so the ON drawing
+shows with no code change, as `icon_undo` does for `UiArt.undo`. `icon_vibration_off`
+waits for `lib/` to show it when the switch is off, as the sound entry swaps
+`icon_sound_on` and `icon_sound_off`; until then the menu's tick alone says off.
+
+**Cutter**: `cut_objects` on an even split (`even`: a phone's long straight sides must not
+pass for grid lines), the empty fourth cell skipped. Tried on a made-up 2 x 2 sheet in a
+scratch folder, with and without `even`: 3 of 3 cut, each 128 x 128, nothing written to
+`assets/` or `sprites/`.
+
+Run with nothing delivered: the prompt writer exits 0, `all_prompts.txt` holds three
+prompts ("FOR THE OWNER: 3 prompts"); `output/prompts/icon_prompt.md` (the app icon,
+kept apart by the owner's wish) untouched; no file of `assets/`, `sprites/` or `lib/`
+changed.

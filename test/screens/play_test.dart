@@ -150,7 +150,11 @@ void main() {
     await tester.pumpAndSettle();
     await openDoor(tester, Progress.mode.value);
     // Not on the Tutorial tab: "tutorial should not have a Generate random
-    // case".
+    // case". (The list opens on Easy since 2026-12-03, APP-UX-017.)
+    await tester.ensureVisible(find.text('Tutorial'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Tutorial'));
+    await tester.pumpAndSettle();
     expect(find.text('The First Case'), findsOneWidget);
     expect(find.byKey(const ValueKey<String>('random-tutorial')), findsNothing);
     expect(find.text(randomLabel), findsNothing);

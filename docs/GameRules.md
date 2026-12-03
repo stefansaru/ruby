@@ -139,7 +139,7 @@ Each word below means exactly this, everywhere in the game.
 | **corner of the grid** | The square has an outline side above or below it **and** an outline side left or right of it. On a plain rectangle these are the four corners; an irregular grid has more. |
 | **corner of an area** | Same, with walls: a wall above or below and a wall left or right. A wall is the outline of the grid or the border between two areas. |
 | **see** an object | Looking straight up, down, left or right from the person's square, the first object met is of that kind. Any object stops the view behind it. A wall stops the view unless it has a door or window at that point. The object on the person's own square does not count, and for someone on a long object none of its squares does: the view passes over it (GEN-047). People do not block the view. |
-| had an object **in his/her row** (column) | Some other square of the same row (column) of the same grid holds that object. Walls and distance do not matter. The other squares of the long object the person is on do not count (GEN-047). |
+| had an object **in his/her row** (column) | Some other square of the same row (column) of the same grid holds that object, and the person is not on one of that kind (GEN-066, owner 2026-12-03: "Not on it; say so"). Walls and distance do not matter. The other squares of the long object the person is on do not count (GEN-047). |
 | **alone** | Nobody else was in the person's area, not even the silent piece. |
 | **alone with** X (and Y) | The person's area held exactly the person and the people named. |
 | exactly N **other** people / men / women / people with a hat, with glasses, with a scarf | Counting everyone except the speaker, exactly N of that description were in the speaker's area. "Others" counts the silent piece; men, women and a look never do (GEN-059). |
@@ -228,14 +228,14 @@ for columns; `*` leaves an axis free and 0 is refused because it is impossible.
 
 | Clue | Notation | Sentence shown | Tier | Source |
 |---|---|---|---|---|
-| Alone | `A alone` | She was **alone** in her area. | normal | G |
-| Alone with | `A alonewith B C` | She was **alone with** **Ben** and **Cora** in her area. | hard | G |
-| Exactly N others | `A others any 2` | She had exactly **2** other people in her area. | hard | N (sharpened) |
+| Alone | `A alone` | She was **alone** in her area; the ruby was not there. | normal | G |
+| Alone with | `A alonewith B C` | She was **alone with** **Ben** and **Cora** in her area; the ruby was not there. | hard | G |
+| Exactly N others | `A others any 2` | Counting the ruby, she had exactly **2** others in her area. | hard | N (sharpened) |
 | Exactly N other men / women | `A others f 1` | She had exactly **1** other woman in her area. | hard | N (sharpened) |
 | No other man / woman | `A others m 0` | She had **no** other man in her area. | hard | G |
 | Exactly N others with a trait | `A others hat 1` | She had exactly **1** other person with a **hat** in her area. | hard | N |
-| The only one | `A only on c` | She was the **only** person who was on a **chair**. | normal | G |
-| Everyone except | `A allothers on c` | **Everyone except** her was on a **chair**. | - | G |
+| The only one | `A only on c` | She was the **only** person who was on a **chair**; the ruby was **not** on a **chair**. | normal | G |
+| Everyone except | `A allothers on c` | **Everyone except** her, and the ruby too, was on a **chair**. | - | G |
 
 The generator never gives a company statement to someone standing in the silent piece's
 area: it would name the thief outright (GEN-021). When the silent piece is a thing, the
@@ -246,8 +246,8 @@ sentences that count it name it (section 2, rule 7): "Counting the ruby, she had
 
 | Clue | Notation | Sentence shown | Tier | Source |
 |---|---|---|---|---|
-| Exactly N people | `* count 2 on c` | Exactly **2** people were on a **chair**. | hard | G |
-| More in one area | `* more K G` | **More** people were in the **Kitchen** than in the **Garden**. | expert | N |
+| Exactly N people | `* count 2 on c` | Counting the ruby, exactly **2** were on a **chair**. | hard | G |
+| More in one area | `* more K G` | Counting the ruby, **more** were in the **Kitchen** than in the **Garden**. | expert | N |
 | Everyone of a kind | `* group hat border` | Everyone **with** a **hat** was on the **edge** of the grid. | hard | G (by trait: N) |
 
 `group` takes who it is about (`m`, `f`, a trait such as `hat`, or `!hat` for people without
@@ -275,10 +275,11 @@ are told from the hard tier up, in every kind of case.
 
 **Who is counted is named by the story** (owner, 2026-12-01): the detective's people are
 "person", "man" and "woman"; the cats "cat", "male" and "female"; the Christmas cast
-"friend", "boy" and "girl" ("She had exactly **1** other girl in her area."). With the
-cats and a mouse or kitten in the silent place, a count of anyone says no noun ("Exactly
-**3** were in the **Hall**."), because the mouse is counted and is no cat. The sentences
-in the tables above are the detective's.
+"friend", "boy" and "girl" ("She had exactly **1** other girl in her area."). A count of
+anyone says no noun and names the find it counts, in every mode ("Counting the mouse,
+exactly **3** were in the **Hall**."), because the find is counted and is no person or
+cat (`EnStatements.sentence`, 2026-12-03). The sentences in the tables above are the
+detective's, about the ruby.
 
 **The silent piece is a thing** in every mode (GEN-059, 2026-12-02; at Christmas since
 2026-12-01, GEN-042): a statement about men, women, or people with or without a look never

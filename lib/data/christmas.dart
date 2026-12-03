@@ -9,10 +9,10 @@
 /// Village), the four winter places that waited for their drawings
 /// (re-audited against the rulings of 2026-12-02, places spec 2.4), and
 /// four Detective places in winter (Grandma's House, Snow Train, Winter
-/// Park, School). The kinds not drawn in every way they lie yet (the
-/// toboggan, the feed bin) wait in `awaited` and `awaits` (GEN-064); the
-/// snow bank, tool bench, drying rack, ice sculpture and coal heap are
-/// kinds since 2026-12-03.
+/// Park, School). The toboggan and the feed bin, drawn lying on
+/// 2026-12-03 (input/new17), are in play like the snow bank, tool bench,
+/// drying rack, ice sculpture and coal heap, kinds since that day
+/// (GEN-064).
 library;
 
 import 'cats.dart';
@@ -183,13 +183,7 @@ const List<SettingDef> christmasSettings = <SettingDef>[
     'Stable',
     <String>['Stalls', 'Paddock'],
     <AreaSpec>[
-      AreaSpec(
-        'Stalls',
-        'hqtfaz',
-        must: 'ht',
-        grid: 0,
-        namesGrid: true,
-      ),
+      AreaSpec('Stalls', 'hqtfaz', must: 'ht', grid: 0, namesGrid: true),
       AreaSpec('Hay Loft', 'hqasz', must: 'h'),
       AreaSpec('Tack Room', 'uqbcvw'),
       AreaSpec('Sleigh Shed', 'gqapjku', must: 'g'),

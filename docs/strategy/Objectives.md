@@ -18,7 +18,7 @@ what exists. Do not read a current count from this page: the case packs in
 | G6 | Hints that teach | Each hint names the technique and the square | APP-GAM-006 |
 | G7 | Quality gates | `flutter analyze` clean and `flutter test` green on every commit; generator dry-run reproduces the shipped packs | STRAT-OBJ-002, PROC-CMT-001 |
 | G8 | Readable on a small phone | Every object and token readable on a 360 dp wide screen; no meaning carried by colour alone | APP-ACC-001, APP-AST-002 |
-| G9 | Cleared to publish | Name and trademark check done; content rating confirmed for the murder theme | STRAT-RSK-001, STRAT-RSK-003 |
+| G9 | Cleared to publish | Name and trademark check done; content rating confirmed for the theft theme (a murder theme until 2026-12-02, GEN-059) | STRAT-RSK-001, STRAT-RSK-003 |
 
 ## v2 directions
 

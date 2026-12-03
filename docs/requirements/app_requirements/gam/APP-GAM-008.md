@@ -123,7 +123,7 @@ A newcomer has five minutes and will not read a rules page. Competitors that int
 - [x] **"Your turn", greyed** (owner, problem 42: "when you are needed to do
   something, the next button should show the 'Acum tu' [Your turn] and be grayed
   out"). On a step that waits for the player's move the Next button stands where it
-  always is, reads `walkYourMove` ("Your move" in English, "Acum tu" in Romanian) and
+  always is, reads `walkYourMove` ("Your turn" in English, "Acum tu" in Romanian) and
   is off until the move is made, which moves the step on as before.
 - [x] **Start or resume the tutorial** (owner: "In tutorial mode, if you close the
   tutorial you cannot reopen it, so it should be a 'start tutorial' button at the
@@ -174,7 +174,7 @@ A newcomer has five minutes and will not read a rules page. Competitors that int
 
 "How to play" was a sheet in the menu beside the Tutorial until 2026-12-01. The owner took it out of the app; the lessons are the one place the game is taught.
 
-Since the night of 2026-12-01 (159 steps): lesson 2 teaches the hint on the grid in three steps ("Stuck?" waits for the lamp, "The marks" for the next reason, "Place {C}" for the one green mark; `Act.hint`, `Act.hintNext`), a piece that turns green or red is part of lessons 2 and 4, columns are numbers in every text, a square is named through `{sq:D3}` (APP-GAM-014), and a lesson always shows the numbers round its grid (APP-UX-010). About 75 lines of copy were retold and wait for approval with the rest (TODO 99, 128).
+Since the night of 2026-12-01 (159 steps): lesson 2 teaches the hint on the grid in three steps ("Stuck?" waits for the lamp, "The marks" for the next reason, "Place {C}" for the one green mark; `Act.hint`, `Act.hintNext`), a piece that turns green or red is part of lessons 2 and 4 (since 2026-12-03 a wrong piece shows a corner X instead, APP-GAM-015), columns are numbers in every text, a square is named through `{sq:D3}` (APP-GAM-014), and a lesson always shows the numbers round its grid (APP-UX-010). About 75 lines of copy were retold and wait for approval with the rest (TODO 99, 128).
 
 ## Implementation
 `lib/engine/lesson.dart` (the model and `lessonProblems`), `lib/lessons/` (the lessons, written by `tool/write_lessons.py` from `tool/lessons.txt`, and their three tellings), `lib/widgets/walkthrough.dart` (the strip and the overlay), `CaseScreen.lesson`, `LessonPage` (`lib/screens/lesson_page.dart`, 2026-12-03), `CaseSession.snapshot` (Previous) and the Tutorial tab in `lib/screens/`. See `docs/features/Tutorial.md`.

@@ -1,8 +1,9 @@
 // The magnifying glass over the last square (APP-GAM-016): it pops in
 // after five seconds in which nobody touches the screen, only when the
-// session names a last square; any touch takes it away; putting the last
-// piece on that square lets it linger, pop out, and the piece then
-// pulses. Also the two places that take their drawing from the art of
+// session names a last square; any touch takes it away, heard as
+// magnifier_out; putting the last piece on that square lets it go at once
+// (the grid keeps a glass over the find of the solved board), and the
+// piece then pulses. Also the two places that take their drawing from the art of
 // the screens when there is one (`UiArt`).
 import 'dart:ui' as ui;
 
@@ -15,6 +16,7 @@ import 'package:ruby/engine/session.dart';
 import 'package:ruby/lessons/lessons.dart';
 import 'package:ruby/screens/case_screen.dart';
 import 'package:ruby/services/progress.dart';
+import 'package:ruby/services/sounds.dart';
 import 'package:ruby/services/store.dart';
 import 'package:ruby/widgets/art.dart';
 import 'package:ruby/widgets/case_grid.dart';
@@ -82,6 +84,18 @@ Future<void> _allButLast(WidgetTester tester, CaseDef c) async {
 
 const Duration _second = Duration(seconds: 1);
 
+/// A player that only writes down the effects it is asked for.
+class _Heard implements SoundPlayer {
+  final List<Sfx> effects = <Sfx>[];
+
+  @override
+  Future<void> play(String path, {double volume = 1}) async {
+    effects.add(
+      Sfx.values.firstWhere((Sfx s) => path == '${Sounds.folder}${s.file}.wav'),
+    );
+  }
+}
+
 void main() {
   setUp(() => Progress.init(MemoryStore()));
 
@@ -133,6 +147,66 @@ void main() {
     await tester.pump();
     await tester.pump(const Duration(milliseconds: 5100));
     expect(_grid(tester).glass, last);
+    await tester.pumpAndSettle();
+    expect(tester.takeException(), isNull);
+  });
+
+  testWidgets('APP-GAM-016 the glass the player sends away by acting is '
+      'heard going, magnifier_out (owner, 2026-12-03: "Find a use for it"); '
+      'the glass of the find is not', (tester) async {
+    final heard = _Heard();
+    Sounds.player = heard;
+    await Sounds.load(
+      assets: <String>[
+        for (final sfx in Sfx.values) '${Sounds.folder}${sfx.file}.wav',
+      ],
+    );
+    addTearDown(Sounds.reset);
+    final (pack, c) = _case();
+    final last = c.solution![c.silent];
+    await _open(tester, pack);
+    await _allButLast(tester, c);
+    expect(heard.effects, isNot(contains(Sfx.magnifierOut)));
+    await tester.pump(const Duration(milliseconds: 5100));
+    await tester.pumpAndSettle();
+    expect(_grid(tester).glass, last);
+    expect(heard.effects.last, Sfx.magnifierPop);
+
+    // Scrolling the cards: the glass goes, and is heard going, once.
+    heard.effects.clear();
+    await tester.drag(find.byType(Scrollable).last, const Offset(0, -40));
+    await tester.pump();
+    expect(_grid(tester).glass, -1);
+    expect(heard.effects, <Sfx>[Sfx.magnifierOut]);
+    // Nothing to send away: no sound for a touch without the glass.
+    heard.effects.clear();
+    await tester.drag(find.byType(Scrollable).last, const Offset(0, 40));
+    await tester.pump();
+    expect(heard.effects, isNot(contains(Sfx.magnifierOut)));
+
+    // The lamp sends it away too.
+    await tester.pump(const Duration(milliseconds: 5100));
+    await tester.pumpAndSettle();
+    expect(_grid(tester).glass, last);
+    heard.effects.clear();
+    await tester.tap(find.byTooltip('Hint'));
+    await tester.pump();
+    expect(_grid(tester).glass, -1);
+    expect(heard.effects, contains(Sfx.magnifierOut));
+    await tester.tap(find.byKey(const ValueKey<String>('hint-close')));
+    await tester.pump();
+
+    // The last piece put on the square under the glass: the glass of the
+    // wait goes without its sound; the find and the solved case are heard.
+    await tester.pump(const Duration(milliseconds: 5100));
+    await tester.pumpAndSettle();
+    expect(_grid(tester).glass, last);
+    heard.effects.clear();
+    await tapSquare(tester, c, last);
+    await tester.pump();
+    expect(_grid(tester).session.solved, isTrue);
+    expect(heard.effects, contains(Sfx.targetFound));
+    expect(heard.effects, isNot(contains(Sfx.magnifierOut)));
     await tester.pumpAndSettle();
     expect(tester.takeException(), isNull);
   });
@@ -220,7 +294,8 @@ void main() {
   });
 
   testWidgets('APP-GAM-016 with animations off the glass simply appears and '
-      'goes, and the found piece has a steady ring, no pulse', (tester) async {
+      'goes, and the found piece lies still under the glass of the solved '
+      'board: no pulse', (tester) async {
     final (pack, c) = _case();
     final last = c.solution![c.silent];
     await _open(tester, pack, reduced: true);
@@ -236,6 +311,9 @@ void main() {
     expect(_grid(tester).target, c.silent);
     expect(_grid(tester).steady, isTrue);
     expect(_grid(tester).targetPulse!.isAnimating, isFalse);
+    // The glass of the solved board is over the find (no ring since
+    // 2026-12-03; docs audit 2026-12-03, item 3).
+    expect(_grid(tester).session.solved, isTrue);
     await tester.pumpAndSettle();
   });
 

@@ -32,6 +32,11 @@ class HomeScreen extends StatelessWidget {
     Mode.christmas,
   ];
 
+  /// The room between two doors (owner, 2026-12-03, problem 63: "Bigger
+  /// gap between Detective / Cat / Christmas modes buttons"; about double
+  /// the 14 of before; APP-UX-017).
+  static const double doorGap = 28;
+
   /// The heads on each door, by the name of their drawing: a few of the
   /// cast the mode's cases are told with, never a find (APP-UX-015).
   static const Map<Mode, List<String>> doorHeads = <Mode, List<String>>{
@@ -81,25 +86,25 @@ class HomeScreen extends StatelessWidget {
               ),
               body: SafeArea(
                 child: Padding(
-                  padding: const EdgeInsets.fromLTRB(16, 8, 16, 12),
+                  padding: const EdgeInsets.fromLTRB(16, 15, 16, 19),
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.stretch,
                     children: <Widget>[
-                      for (final mode in doors)
+                      for (final (int i, Mode mode)
+                          in doors.indexed) ...<Widget>[
+                        if (i > 0) const SizedBox(height: doorGap),
                         Expanded(
-                          child: Padding(
-                            padding: const EdgeInsets.symmetric(vertical: 7),
-                            child: Theme(
-                              data: themeFor(lookFor(mode, art)),
-                              child: ModeDoor(
-                                key: ValueKey<String>('door-${mode.name}'),
-                                label: words.modeLabel(mode),
-                                heads: doorHeads[mode]!,
-                                onPressed: () => open(context, mode),
-                              ),
+                          child: Theme(
+                            data: themeFor(lookFor(mode, art)),
+                            child: ModeDoor(
+                              key: ValueKey<String>('door-${mode.name}'),
+                              label: words.modeLabel(mode),
+                              heads: doorHeads[mode]!,
+                              onPressed: () => open(context, mode),
                             ),
                           ),
                         ),
+                      ],
                     ],
                   ),
                 ),
@@ -189,9 +194,7 @@ class _ModeListScreenState extends State<ModeListScreen> {
     final packs = packsFor(mode);
     return DefaultTabController(
       length: tiers.length + 1,
-      // The lessons come first. Someone who has done them all starts on
-      // the easiest cases instead.
-      initialIndex: _lessonsDone(mode) ? 1 : 0,
+      initialIndex: openingTab(mode, tiers),
       // On paper, under the wooden bar and its tabs (APP-UX-012).
       child: PaperBackground(
         child: Scaffold(
@@ -207,12 +210,16 @@ class _ModeListScreenState extends State<ModeListScreen> {
               ],
             ),
           ),
-          body: TabBarView(
-            children: <Widget>[
-              _LessonList(lessons: lessonsFor(mode), mode: mode),
-              for (final tier in tiers)
-                _PackList(pack: packs[tier.name]!, mode: mode),
-            ],
+          body: _TabMemory(
+            mode: mode,
+            tiers: tiers,
+            child: TabBarView(
+              children: <Widget>[
+                _LessonList(lessons: lessonsFor(mode), mode: mode),
+                for (final tier in tiers)
+                  _PackList(pack: packs[tier.name]!, mode: mode),
+              ],
+            ),
           ),
           // Under every level's list (owner, 2026-12-01): it makes a case
           // of the tab on show. Not under the Tutorial tab (owner,
@@ -264,7 +271,9 @@ class _ModeListScreenState extends State<ModeListScreen> {
                           height: 18,
                           child: CircularProgressIndicator(
                             strokeWidth: 2,
-                            color: onWood ? UiArt.cream : null,
+                            color: onWood
+                                ? ModeLook.of(context).buttonInk
+                                : null,
                           ),
                         )
                       : null,
@@ -321,12 +330,70 @@ Widget _rowNumber(BuildContext context, int n) {
   );
 }
 
-/// Every lesson [mode] shows is ticked: a lesson ticked behind one door
-/// counts behind all (APP-UX-017).
-bool _lessonsDone(Mode mode) {
-  final solved = Progress.solvedIn(mode);
-  return lessonsFor(mode)
-      .every((Lesson l) => solved.contains(readHeader(l.text).id));
+/// The name the Tutorial tab is saved under; a level's tab is saved under
+/// the level's name.
+const String lessonsTab = 'lessons';
+
+/// The tab [mode]'s list opens on (owner, 2026-12-03: "Easy, then
+/// remember"; APP-UX-017): the one last shown in that mode, else Easy
+/// (else the first level); never Tutorial by default. Index 0 is the
+/// Tutorial tab, then [tiers] in order.
+int openingTab(Mode mode, List<Tier> tiers) {
+  final last = Progress.lastTab(mode);
+  if (last == lessonsTab) return 0;
+  final at = tiers.indexWhere((Tier t) => t.name == last);
+  if (at >= 0) return at + 1;
+  final easy = tiers.indexOf(Tier.easy);
+  return (easy < 0 ? 0 : easy) + 1;
+}
+
+/// Saves the tab on show in [mode] each time it changes, so that the list
+/// opens on it the next time ([openingTab]).
+class _TabMemory extends StatefulWidget {
+  const _TabMemory({
+    required this.mode,
+    required this.tiers,
+    required this.child,
+  });
+
+  final Mode mode;
+  final List<Tier> tiers;
+  final Widget child;
+
+  @override
+  State<_TabMemory> createState() => _TabMemoryState();
+}
+
+class _TabMemoryState extends State<_TabMemory> {
+  TabController? tabs;
+
+  void _changed() {
+    final t = tabs;
+    if (t == null || t.indexIsChanging) return;
+    final i = t.index;
+    Progress.setLastTab(
+      widget.mode,
+      i == 0 ? lessonsTab : widget.tiers[i - 1].name,
+    );
+  }
+
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    final now = DefaultTabController.of(context);
+    if (now == tabs) return;
+    tabs?.removeListener(_changed);
+    tabs = now..addListener(_changed);
+  }
+
+  @override
+  void dispose() {
+    tabs?.removeListener(_changed);
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) => widget.child;
 }
 
 /// The Tutorial tab: the lessons told in [mode], in order.

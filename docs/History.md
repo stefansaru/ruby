@@ -5,6 +5,89 @@ docs describe the present; this one keeps the reasons from being lost.
 
 ## 2026-12-03
 
+### 2026-12-03 night: mode colours, the hat, the door gap, the opening tab, the small icons (owner's rulings in `output/round_1203/decisions.md`, "Home page and mode colours"; problem 63)
+
+- Until 2026-12-03 the **lists opened on Tutorial** (Very easy once all lessons were
+  ticked); since then on Easy the first time, then on the tab last used, per mode
+  (APP-UX-017).
+- Until 2026-12-03 the **doors** of the home page stood 14 px apart; since then 28
+  (APP-UX-017).
+- Until 2026-12-03 the **bars, tabs and buttons** were the same brown, cream and blue in
+  every mode; since then each mode has its own colours, made by recolouring the drawn
+  panels in code: carmine in Detective, caramel and peach in Cats, pine and berry at
+  Christmas (APP-UX-015). The cats' bar is #935A33, not the owner's #B8794A, because cream
+  text on #B8794A has a contrast of 3.1, below 4.5; #B8794A is the bar's rim.
+- Until 2026-12-03 the **detective's hat** on the bar was drawn from its whole file (about
+  14 px of the 32 px band); since then its drawn part fills 0.9 of the band (APP-UX-015).
+- 2026-12-03: the prompt for the **vibration (on, off) and undo icons**, sheet
+  `ui_icons_3`, was added to `output/prompts/all_prompts.txt` after the train sheets
+  (owner: "The other small icons please add them to the all_prompts"; docs/Art.md 12.32).
+
+### 2026-12-03 evening: the generator's speed (owner: "a code robustness and algorithm optimization to hopefully decrease level generation time"; "Yes, new puzzles are fine")
+
+- Until 2026-12-03 the **Very hard levels of all three modes had tables of seeds moved on
+  by hand** (`_hugeReseed` 31, `_christmasReseed` 25, `_catReseed` 25 of a hundred, in
+  `lib/gen/gen_campaign.dart`), searched again with `tool/try_slot.dart` under a 40 s limit
+  whenever a rule changed; after the rule changes of that afternoon the Very hard level
+  stalled for over 36 minutes until its seeds were searched again. Replaced by a count of
+  squares per draw and per round of adding statements (GEN-067): a time limit cannot be
+  part of a build that must come out byte for byte the same (GEN-022), a count can. Every
+  slot now uses its own seed; `tool/try_slot.dart` still tries one slot with its seed
+  moved on, but nothing in the packs comes from it.
+- Until 2026-12-03 a **full build took 644 s** under the profiling conditions (eight packs
+  in eight processes at once, `tool/profile_gen.dart`), four fifths of it the exact solver
+  while statements were added; since then 111 s, and the real `dart run
+  tool/generate_cases.dart` 88 s (`docs/Performance.md`, 2026-12-03).
+- Until 2026-12-03 the **exact solver** was the plain search only; since then a faster
+  solver with the same answers in the same order (`lib/engine/exact_solver.dart`), the
+  plain one kept as `solveExactPlain` (fallback past 30 people, areas or filled lines, and
+  the tests' witness).
+- The packs were made again because the cap on a round of adding changes some choices:
+  cases changed (titles aside) tutorial 0, easy 0, normal 9, hard 16, expert 8, Very hard
+  50, Christmas 78, Cats 87; the guarantees are the same (GEN-010, GEN-014, GEN-015,
+  GEN-065, the map rules, unique titles).
+- From the afternoon of 2026-12-03 to that night `one_free_square_test` **skipped the
+  large Very hard boards** with statements left out (they were checked only as shipped),
+  because the full check ran over 50 minutes; since then every board is checked again,
+  bounded by a `SearchBudget` of 5 million squares, and the Cats pack too.
+- **The Cats glossary (APPFIX, audit item 8):** until 2026-12-03 the glossary showed the
+  Detective places' objects in Cats too, against its doc; since then each mode's own
+  places (`placesOfMode`, APP-UX-004). Until then too, an everyday tick of before was
+  copied into Cats; since then it stays with Detective only (owner: "Drop the old ticks";
+  APP-UX-017).
+
+### 2026-12-03 evening: the docs audit (owner's rulings in `output/round_1203/decisions.md`, "Evening, after the commit a7b26ca")
+
+The owner on the audit's questions: "Docs follow the code", except where said. What the
+docs said until then:
+
+- **APP-UX-008, APP-UX-014:** "The silent piece of the case (the victim, the mouse, the
+  thing to find) has a gold ring in every mode and both views, because a victim's head is
+  an ordinary person's." Since then: a gold edge while it waits on its lettered disc and on
+  the mouse's head; a thing drawn as itself has nothing round it (owner, 2026-12-02).
+- **APP-GAM-001:** "Placing two people in one row or column is allowed but marked as a
+  conflict", criterion "A row or column conflict is shown on both people", and
+  "`case_grid.dart` marks the clashing people". The owner: "Drop it from the spec": the
+  corner X and "Wrong square: Bea shares row 2 with Anna." say it.
+- **APP-GAM-002:** "If it is right, the solved screen names the murderer and the area. If
+  it is wrong, the game says so without revealing which placement is wrong; finding the
+  fault is a hint." Since 2026-12-01 every wrong piece shows at once (APP-GAM-015).
+- **APP-GAM-016:** criterion "Pop in with a little overshoot, linger, pop out, then the
+  pulse"; "the screen may still run that pop-out". The glass stays over the find since
+  2026-12-03.
+- **docs/features/Notes.md:** "Restart clears the board and the notes after a
+  confirmation". Start again asks nothing since 2026-12-02.
+- **docs/features/Tutorial.md:** "every lesson uses the same few names, Anna, Bea, Cora
+  and Dan for its first four". Only the look-alikes were renamed.
+- **docs/Sound.md:** the story sounds played "when that story is chosen in the menu";
+  `magnifier_out` "goes after the target is found" (no call site). The owner for
+  `magnifier_out`: "Find a use for it": when the idle glass hides again.
+- **GEN-033** did not say that `titleAreas` leaves out rooms of water; **GEN-046** gave no
+  exception for the train rooms (the rule waits for their drawings, TODO 221).
+- **RiskAnalysis R4, STRAT-RSK-003, APP-PRV-003, TargetAudience:** "a murder theme".
+- **TODO 207:** the old everyday ticks copied into Cats stayed; the owner: "Drop the old
+  ticks".
+
 ### 2026-12-03 afternoon and evening: the board, the bars, the words, the trains (owner's rulings in `output/round_1203/decisions.md`)
 
 - Until 2026-12-03 a **placed piece** had a green or red outline with white outside and

@@ -15,7 +15,7 @@ The audience plays for calm. Punishing a trial placement punishes the way a dedu
 - [ ] If time or hint use is shown at the end, it is information, not a score that locks anything
 
 ## Implementation
-Met by the draft as it stands, not by a check: a case has no lives, no mistake counter and no timer; a wrong piece turns red (APP-GAM-015) and stays until the player lifts it or a hint names it (APP-GAM-006); a full board that does not fit shows a notice (`noticeMisfit`) and takes nothing away. Nothing is shown at the end but the solved card. Status corrected by the architecture audit of 2026-12-01.
+Met by the draft as it stands, not by a check: a case has no lives, no mistake counter and no timer; a wrong piece gets a small red X in its square's corner (APP-GAM-015; it turned red until 2026-12-03) and stays until the player lifts it or a hint names it (APP-GAM-006); a full board that does not fit shows a notice (`noticeMisfit`) and takes nothing away. Nothing is shown at the end but the solved card. Status corrected by the architecture audit of 2026-12-01.
 
 ## Related Tests
 None yet.

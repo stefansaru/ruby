@@ -935,3 +935,123 @@ audit A to D, input/new17 and new18). TODO 219 closed; also 189, 210, 212 and 21
   ruby or mouse); the lost bell shown as "Sleigh bell" (`lib/engine/lang/base.dart`); the
   GameRules row for GEN-066; `ink_test` for the neutral letter disc.
 - New: TODO 220 to 224.
+
+## The docs audit (2026-12-03, docs)
+
+The owner's ruling of 2026-12-03: "Fix clear ones, ask on the rest". The docs were read
+against the code and the tests; the stale facts were corrected (the report, with what is
+left for the owner, is `output/doc_audit_2026-12-03.md`). Items of `TODO.md` found done
+and closed:
+
+- TODO 66: "in the Path" now reads "on the Path": `enOnAreas` and `areaPrep` in
+  `lib/engine/lang/en/en_statements.dart` (tutorial audit B8, owner 2026-12-03).
+- TODO 160: the service counter (Bank and its must, Shop, Gift Shop, Mail Room, Post
+  Office) and the library bookshelf (Library and its must, Halls) are in their rooms
+  (`lib/data/settings.dart`, `lib/data/christmas.dart`; TODO 182).
+- TODO 181: every room it named meets the minimums (Garage, Cave, Engine coal heap, Hay
+  Loft, Frozen Pond, Ice Rink; `test/data/mapping_test.dart`); the train rooms still
+  below them are TODO 221.
+- TODO 207, all but its tail: the Cats door lists the cats' own pack (`packsFor`,
+  `Mode.cat => catPacks`, `lib/services/packs.dart`) and random cat cases are made by
+  `RandomCases.catInBackground`. Dropping the old cat ticks stays as TODO 207.
+- TODO 41: its rest ("the files") is done, all 27 in `assets/sounds/`; hearing them is
+  TODO 138.
+- TODO 141: `test/screens/lesson_test.dart` has been committed since (94131a9, 645eb4f,
+  a7b26ca).
+
+## The old cat ticks, magnifier_out, the Cats glossary (2026-12-03, evening, APPFIX)
+
+- TODO 207 (owner, 2026-12-03: "Drop the old ticks"): `Progress.splitOldTicks` gives an
+  everyday tick of before to Detective only (a `cat-` tick to Cats), and at start Cats
+  keeps only the ticks of its own cases and saves them so (`lib/services/progress.dart`,
+  APP-UX-017; `test/services/progress_test.dart`).
+- `magnifier_out` has a use (owner, 2026-12-03: "Find a use for it"): it plays when the
+  idle magnifying glass hides because the player acts, not when it goes to the find
+  (`_hideGlass` in `lib/screens/case_screen.dart`; APP-GAM-016, APP-UX-011;
+  `test/screens/magnifier_test.dart`). Docs audit item 10.
+- The glossary's objects follow the mode's places: the cats' twelve in Cats
+  (`placesOfMode` in `lib/widgets/term_picture.dart`; APP-UX-004;
+  `test/widgets/glossary_test.dart`). Docs audit item 8.
+- The reduced-motion test of the glass no longer says "steady ring": the found piece
+  lies still under the glass of the solved board (`test/screens/magnifier_test.dart`;
+  the comments of `steady` in `case_screen.dart` and `case_grid.dart`). Docs audit item 3.
+- APP-AST-004 wording: the find lies on the floor (the file is still `people/victim.png`;
+  `test/widgets/art_test.dart` test renamed). The doc comment of `wrongSquare` in
+  `words.dart` quotes "Wrong square: this square is not in row 3."
+
+## The generator's speed (2026-12-03, evening, SPEED)
+
+The owner, 2026-12-03: "a code robustness and algorithm optimization to hopefully
+decrease level generation time"; asked whether the packs may change: "Yes, new puzzles are
+fine" (same guarantees). Notes and raw runs: `output/progress/speed_2026-12-03.md`,
+`output/progress/speed/`.
+
+- Exact solver with shadow and tables (`lib/engine/exact_solver.dart`): same solutions in
+  the same order as the plain search (all eight packs byte for byte before the other
+  changes); the plain search kept as `solveExactPlain` (fallback past 30 people, areas or
+  filled lines; the tests' witness). `test/engine/exact_solver_test.dart`.
+- Per-draw search budget (GEN-067, new): `SearchBudget`, 4 000 000 squares a draw by
+  default (`drawSearchBudget`), and `addRoundSearch`, 5 000 squares a round of adding; a
+  draw whose search runs out is given up and the next drawn. The seed tables
+  `_hugeReseed`, `_christmasReseed` and `_catReseed` are gone: every slot uses its own
+  seed.
+- `chooseClues` writes each statement's notation and key once per draw; the logic
+  solver's `_supported` keeps the rows and columns taken as flags (5386 solves compared
+  with the old solver: 0 differ, 28 s against 41 s).
+- Profiling hook: `GenProfile` passed to `generateCase` (no clock in `lib/gen`, GEN-016);
+  `tool/profile_gen.dart` holds the clocks.
+- `test/engine/one_free_square_test.dart` at full strength again: every board, the Cats
+  pack too, bounded by a `SearchBudget` of 5 million squares (4 to 18 s).
+- Full build 644 s -> 111 s under the profiling conditions; the real `dart run
+  tool/generate_cases.dart` 88 s (`docs/Performance.md`).
+- Packs regenerated: cases changed (titles aside) normal 9, hard 16, expert 8, Very hard
+  50, Christmas 78, Cats 87; tutorial and easy unchanged. Statements per case, extras,
+  solver steps and the technique mix as before.
+- Gates: analyze clean, 1014 tests passed, dry run unchanged, `check_cases` 1995 cases
+  sound, coverage of the core 99.05 %; campaign sweep passed (4858 soft findings of the
+  same kinds as before); map-sense counts ruled out stay 0.
+
+## Mode colours, the hat, the door gap, the opening tab (2026-12-03, night, MODECOLOUR)
+
+The owner, 2026-12-03 (problem 63; rulings in `output/round_1203/decisions.md`, "Home page
+and mode colours"). Notes: `output/progress/modecolour_2026-12-03.md`; pictures
+`output/shots/modecolour_1203/`.
+
+- Mode colours recoloured in code (carmine / caramel+peach / pine+berry), hat as tall as
+  the band, doors 28 apart, lists open on Easy then remember (APP-UX-015, APP-UX-017;
+  requirements, `docs/features/Modes.md` and `Screens.md` written first).
+- Colours: `ModeLook.bar/barRim/tabOn/tabOnInk/button/buttonInk/tints`
+  (`lib/theme/mode_look.dart`); `lib/theme/recolour.dart` (shade mapping, WCAG contrast);
+  `Art.load` makes the recoloured panels and `Art.panelOf` serves them
+  (`lib/widgets/art.dart`); the selected tab's word and the button's word per mode
+  (`lib/widgets/ui_art.dart`); the door's fallback colour.
+- Contrast measured: cream on carmine #960018 7.8; on the cats' caramel #935A33 4.8; on
+  pine #1F5A3A 7.0; on berry #A3203A 6.4; cat ink on peach #F7C59F 9.5, on apricot #EFA56B
+  7.2. **For the owner:** the cats' bar is #935A33, darker than your #B8794A, because cream
+  text on #B8794A has a contrast of 3.1, below the 4.5 needed; #B8794A is kept as the bar's
+  rim.
+- Hat: `Art.opaqueBox` and `markRect`: the drawn part of `top_detective_mark` at 0.9 of
+  the band.
+- Door gap: `HomeScreen.doorGap` 28 (was 14).
+- Opening tab: `openingTab`, `_TabMemory` (`lib/screens/home_screen.dart`),
+  `Progress.lastTab` / `setLastTab` (key `tab.<mode>`).
+- Tests: `test/widgets/mode_colours_test.dart` (new); `test/screens/doors_test.dart`
+  (lists open on Easy; the opening tab remembered; the door gap).
+- Left: the owner judges it on a phone (TODO 220).
+
+## The vibration and undo icon prompt (2026-12-03, night, ICONS)
+
+The owner: "The other small icons please add them to the all_prompts". Notes:
+`output/progress/icons_2026-12-03.md`.
+
+- `tool/sprite_prompts_round9.py`: section 3, sheet `ui_icons_3` (2 x 2, 1:1, fourth cell
+  empty): `icon_vibration` (an upright phone, plain teal screen, two upright marks each
+  side), `icon_vibration_off` (the same phone, no marks, the red bar of sound off) and
+  `icon_undo` (TODO 192's hook arrow, not the circle of start again); attach `ui_icons_1`
+  and `ui_icons_2`. In `SHEETS` after the two train sheets.
+- `tool/cut_sheets_round9.py`: `cut_icons` writes `assets/art/ui/icon_vibration.png`,
+  `icon_vibration_off.png` and `icon_undo.png` (128 x 128); tried on a made-up sheet, 3 of
+  3.
+- `output/prompts/all_prompts.txt` holds 3 prompts, the icons third;
+  `output/prompts/ui_icons_3.txt`; `docs/Art.md` 12.32. `icon_prompt.md` untouched.
+- Left: the drawing (TODO 192, 222).

@@ -335,13 +335,40 @@ Candidate? _drawLie(CaseDef c, List<int> pos, int liar, Random rnd) {
   return lies.isEmpty ? null : lies[rnd.nextInt(lies.length)];
 }
 
+/// The most squares one round of adding statements searches for the other
+/// placements that are left (2026-12-03, GEN-067). The round needs them
+/// only to choose the next statement, so when the search is cut short the
+/// ones found so far serve; the proof that one placement is left is the
+/// round that finds no other with its search complete, and dropping
+/// statements and the uniqueness gate search in full. Measured that day
+/// on the Very hard pack (one at a time with three others; seconds and
+/// draws): no cap 170 s and 534 draws, a cap of 500 000 squares 68 s,
+/// 100 000 46 s, 20 000 26 s, 5 000 24 s and 659 draws, 2 000 19 s and 698
+/// draws; the Christmas pack 207 s before, 36 s at 20 000, 34 s at 5 000.
+/// *Why it pays:* a round that must show fewer than forty placements are
+/// left searches the whole tree, and on a grid of twelve that tree was the
+/// time of the build.
+const int addRoundSearch = 5000;
+
 /// The clues for [scene], or null when no list makes it unique.
 /// The scene's stated solution is the one that stays.
-List<Candidate>? chooseClues(CaseDef scene, GenConfig cfg, Random rnd) {
+/// [profile], when given, is told where the time goes. With a [budget]
+/// the exact solver searches no further than it allows, and a list whose
+/// search ran out is given up: null (GEN-067).
+List<Candidate>? chooseClues(
+  CaseDef scene,
+  GenConfig cfg,
+  Random rnd, {
+  GenProfile? profile,
+  SearchBudget? budget,
+}) {
   final c = scene;
   final pos = c.solution!;
   final n = c.people.length;
-  final pool = listCandidates(c, pos, cfg.tier)..shuffle(rnd);
+  T timed<T>(String phase, T Function() f) =>
+      profile == null ? f() : profile.time(phase, f);
+  final pool = timed('list', () => listCandidates(c, pos, cfg.tier))
+    ..shuffle(rnd);
   final perPerson = cfg.tier.index >= Tier.hard.index ? 3 : 2;
   final chosen = <Candidate>[];
   final used = <String>{};
@@ -349,44 +376,59 @@ List<Candidate>? chooseClues(CaseDef scene, GenConfig cfg, Random rnd) {
   // people make the same statement (GEN-063).
   final said = <String, int?>{};
 
-  int speaks(int p) =>
-      chosen.where((Candidate x) => x.clue.subject == p).length;
+  // Worked out once per statement, and counted as statements are taken,
+  // instead of again for every statement in every round (2026-12-03: the
+  // same answers, a share of the time on the largest grids).
+  final notes = Map<Candidate, String>.identity();
+  final keys = Map<Candidate, String>.identity();
+  String note(Candidate x) => notes[x] ??= clueNotation(c, x.clue);
+  // As [statementKey], from the notation already written.
+  String key(Candidate x) => keys[x] ??= () {
+    final text = note(x);
+    return x.clue.subject == null
+        ? text
+        : text.substring(text.indexOf(' ') + 1);
+  }();
+  final spoken = List<int>.filled(n, 0);
+  final saidRowCol = List<bool>.filled(n, false);
+  final sortUses = <Family, int>{};
+  var general = 0;
+  var relatives = 0;
+
   bool allowed(Candidate x) {
-    if (used.contains(clueNotation(c, x.clue))) return false;
+    if (used.contains(note(x))) return false;
     final s = x.clue.subject;
-    final key = statementKey(c, x.clue);
-    if (said.containsKey(key) && said[key] != s) return false;
-    if (s == null) {
-      return chosen.where((Candidate y) => y.clue.subject == null).length < 2;
-    }
-    if (speaks(s) >= perPerson) return false;
+    final k = key(x);
+    if (said.containsKey(k) && said[k] != s) return false;
+    if (s == null) return general < 2;
+    if (spoken[s] >= perPerson) return false;
     // Few statements place one person by another (GEN-025). Every suspect
     // speaks, so a third of the suspects is within a third of the case
     // however many statements are dropped later.
-    if (x.family.relative &&
-        chosen.where((Candidate y) => y.family.relative).length >=
-            relativeCap(n - 1)) {
-      return false;
-    }
+    if (x.family.relative && relatives >= relativeCap(n - 1)) return false;
     // A row and a column together would simply name the square.
-    return x.family != Family.rowCol ||
-        !chosen.any(
-          (Candidate y) => y.clue.subject == s && y.family == Family.rowCol,
-        );
+    return x.family != Family.rowCol || !saidRowCol[s];
   }
 
   void take(Candidate x) {
     chosen.add(x);
-    used.add(clueNotation(c, x.clue));
-    said[statementKey(c, x.clue)] = x.clue.subject;
+    used.add(note(x));
+    said[key(x)] = x.clue.subject;
+    final s = x.clue.subject;
+    if (s == null) {
+      general++;
+    } else {
+      spoken[s]++;
+      if (x.family == Family.rowCol) saidRowCol[s] = true;
+    }
+    if (x.family.relative) relatives++;
+    sortUses[x.family.sort] = (sortUses[x.family.sort] ?? 0) + 1;
   }
 
   // A kind of statement the case already has is drawn less often, so the
   // statements come out mixed (GEN-025).
-  int weightOf(Candidate x) {
-    final uses = chosen.where((Candidate y) => y.family.sort == x.family.sort);
-    return x.family.weight * 6 ~/ (1 + uses.length);
-  }
+  int weightOf(Candidate x) =>
+      x.family.weight * 6 ~/ (1 + (sortUses[x.family.sort] ?? 0));
 
   Candidate? draw(List<Candidate> from, int Function(Candidate) weight) {
     var total = 0;
@@ -410,7 +452,7 @@ List<Candidate>? chooseClues(CaseDef scene, GenConfig cfg, Random rnd) {
   }
   // Everyone says one thing.
   for (var p = 0; p < n; p++) {
-    if (p == c.silent || speaks(p) > 0) continue;
+    if (p == c.silent || spoken[p] > 0) continue;
     final x = draw(
       pool.where((Candidate x) => x.clue.subject == p && allowed(x)).toList(),
       weightOf,
@@ -432,19 +474,64 @@ List<Candidate>? chooseClues(CaseDef scene, GenConfig cfg, Random rnd) {
 
   // Add the statement that rules out most of the other placements, until
   // none is left.
+  final indexOf = Map<Candidate, int>.identity();
+  for (var i = 0; i < pool.length; i++) {
+    indexOf[pool[i]] = i;
+  }
+  // Per statement of the pool that says where its speaker is, per square:
+  // 0 not asked yet, 1 it holds there, 2 it does not.
+  final verdicts = List<List<int>?>.filled(pool.length, null);
   for (var round = 0; round < 40; round++) {
-    final found = solveExact(withClues(chosen), limit: 40);
+    // Each round searches at most [addRoundSearch] squares, within what is
+    // left of the draw's budget (GEN-067).
+    final left = budget == null ? addRoundSearch : budget.limit - budget.used;
+    final cap = SearchBudget(max(1, min(addRoundSearch, left)));
+    final found = timed(
+      'add',
+      () => solveExact(withClues(chosen), limit: 40, budget: cap),
+    );
+    if (budget != null) {
+      budget.used += cap.used;
+      if (budget.spent) return null;
+    }
     final rivals = found.where((List<int> a) => !same(a)).toList();
-    if (found.length < 40 && found.length == rivals.length) {
+    if (cap.spent) {
+      // Cut short: the rivals found so far serve to choose the next
+      // statement; with none found it is not known whether one is left.
+      if (rivals.isEmpty) return null;
+    } else if (found.length < 40 && found.length == rivals.length) {
       return null; // The answer itself was ruled out.
     }
     if (rivals.isEmpty) break;
     if (round == 39) return null;
     final open = pool.where(allowed).toList();
-    final kills = <Candidate, int>{
-      for (final Candidate x in open)
-        x: rivals.where((List<int> a) => !x.clue.holds(c, a)).length,
-    };
+    final kills = timed('kills', () {
+      final out = Map<Candidate, int>.identity();
+      for (final x in open) {
+        final clue = x.clue;
+        var k = 0;
+        if (clue is Is) {
+          // What "is" says of a square does not change from round to
+          // round: each square is asked once per statement.
+          final row = verdicts[indexOf[x]!] ??= List<int>.filled(
+            c.cells.length,
+            0,
+          );
+          for (final a in rivals) {
+            final at = a[clue.subject];
+            var v = row[at];
+            if (v == 0) v = row[at] = clue.test.test(c, at) ? 1 : 2;
+            if (v == 2) k++;
+          }
+        } else {
+          for (final a in rivals) {
+            if (!clue.holds(c, a)) k++;
+          }
+        }
+        out[x] = k;
+      }
+      return out;
+    });
     final x = draw(open, (Candidate x) {
       final k = kills[x]!;
       return k * k * weightOf(x);
@@ -454,22 +541,29 @@ List<Candidate>? chooseClues(CaseDef scene, GenConfig cfg, Random rnd) {
   }
 
   // Drop what is not needed, keeping one statement per suspect.
+  int speaks(int p) =>
+      chosen.where((Candidate x) => x.clue.subject == p).length;
   for (final x in List<Candidate>.of(chosen)..shuffle(rnd)) {
     final s = x.clue.subject;
     if (s != null && speaks(s) <= 1) continue;
     final without = List<Candidate>.of(chosen)..remove(x);
-    final found = solveExact(withClues(without));
+    final found = timed(
+      'drop',
+      () => solveExact(withClues(without), budget: budget),
+    );
+    // Not known whether it is needed: the list is given up.
+    if (budget?.spent ?? false) return null;
     if (found.length == 1 && same(found.first)) chosen.remove(x);
   }
 
   // Suspects in order, general clues last.
   final ordered = List<Candidate>.of(chosen);
-  int key(Candidate x) => x.clue.subject ?? n;
+  int speaker(Candidate x) => x.clue.subject ?? n;
   final index = <Candidate, int>{
     for (var i = 0; i < ordered.length; i++) ordered[i]: i,
   };
   ordered.sort((Candidate a, Candidate b) {
-    final byPerson = key(a).compareTo(key(b));
+    final byPerson = speaker(a).compareTo(speaker(b));
     return byPerson != 0 ? byPerson : index[a]!.compareTo(index[b]!);
   });
   return ordered;

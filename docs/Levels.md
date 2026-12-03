@@ -33,7 +33,7 @@ Pr. P.. P.. K..
 person A Anna f
 person B Ben m
 person C Cora f
-victim D Dan m
+silent D Dan m
 clue A is on c
 clue B is beside t
 clue C is in P
@@ -44,8 +44,8 @@ solution A=1:2:2 B=1:1:4 C=1:3:1 D=1:4:3
 Anna is on the only chair (column 2, row 2). Ben is beside the table, in the Kitchen, and
 row 2 is Anna's, so he is in column 4, row 1 or row 3. Cora is in the Pond beside the
 tree: column 1, row 3 or column 2, row 4, and column 2 is Anna's, so column 1, row 3. That
-takes row 3, so Ben is in row 1. Dan, the victim, gets the last free row and column:
-column 3, row 4, in the Pond with Cora. Cora is the murderer. (The game names a square by
+takes row 3, so Ben is in row 1. Dan, the silent piece, gets the last free row and column:
+column 3, row 4, in the Pond with Cora. Cora is the thief (the murderer until 2026-12-02, GEN-059). (The game names a square by
 column and row since 2026-12-01, APP-GAM-014; the format itself numbers rows and columns
 in `open` and `solution` lines and never used letters.)
 
@@ -56,14 +56,14 @@ in `open` and `solution` lines and never used letters.)
 | `case` | `case <id>` | Required. |
 | `title` | `title <text>` | Shown to the player. |
 | `setting` | `setting <id>` | A setting id from `lib/data/settings.dart`; chooses the art. |
-| `lost` | `lost <thing>` | Optional, at most once. A Christmas case: what was lost, one of the ten words of `lostThings` in `lib/engine/model.dart` (`present`, `star`, `bell`, `mitten`, `candy_cane`, `snow_globe`, `stocking`, `wreath`, `toy_train`, `toy_drum`; one word, `_` for a space; `reindeer` was the first until the evening of 2026-12-01). It stands where the victim stands (GEN-042). The setting is then one of `lib/data/christmas.dart`. |
+| `lost` | `lost <thing>` | Optional, at most once. A Christmas case: what was lost, one of the ten words of `lostThings` in `lib/engine/model.dart` (`present`, `star`, `bell`, `mitten`, `candy_cane`, `snow_globe`, `stocking`, `wreath`, `toy_train`, `toy_drum`; one word, `_` for a space; `reindeer` was the first until the evening of 2026-12-01). It is the silent piece (GEN-042, GEN-059). The setting is then one of `lib/data/christmas.dart`. |
 | `rule` | `rule liar` or `rule notouch` | Case rules (`docs/GameRules.md` section 6). |
 | `area` | `area <code> <name>` | One-character code, then the name (may contain spaces). |
 | `kind` | `kind <code> sit\|block <name>` | An object kind. The code is one character: a lower-case letter, or a digit in a place that has more than twenty-six kinds (2026-12-01; the parser takes any character, and `.` would read as "no object"). `sit`: a person can be on it. `block`: it makes its square unusable. |
 | `grid` | `grid <name> <rows> <cols>` then one line per row | The name is one word; use `_` for a space (`Ground_Floor`). Sides are 1 to 26. Areas and kinds must be defined above the grid that uses them. |
 | `open` | `open <grid name> <row> <col> N\|E\|S\|W door\|window` | A door or window on that side of that square. Rows and columns count from 1. That side must be a wall: the outline of the grid or the border between two areas. |
 | `person` | `person <id> <name> m\|f [trait,trait]` | A suspect. One-character id. `_` in a name becomes a space. Traits are a comma-separated list with no spaces. Nothing may follow the traits. The parser takes any word; a shipped case has only the three looks of the game (`allLooks`: `hat`, `glasses`, `scarf`, the same in every mode since the evening of 2026-12-01; checked by `checkShipped`). |
-| `victim` | `victim <id> <name> m\|f [traits]` | Exactly one per case. Shipped cases: id V, listed last (GEN-030, checked by `checkShipped`, not the parser). In a case with a `lost` line the id is `?`, and nobody else of any case has that letter (GEN-042; the parser refuses both). The piece `?` is a thing: no statement about men, women or a look counts it. |
+| `silent` | `silent <id> <name> m\|f` | The keyword since 2026-12-02 (GEN-059); `victim`, the keyword before, is still read until every pack and lesson is written again. Exactly one per case. It has no look: the parser refuses traits on it (GEN-059). Shipped cases: id V, listed last (GEN-030, checked by `checkShipped`, not the parser). In a case with a `lost` line the id is `?`, and nobody else of any case has that letter (GEN-042; the parser refuses both). The piece `?` is a thing: no statement about men, women or a look counts it. |
 | `clue` | `clue <id> ...` or `clue * ...` | A statement by that person, or a general clue. The notation for every clue is in the catalogue in `docs/GameRules.md` section 5. |
 | `extra` | `extra <id> ...` | An extra statement by that person, in the same notation (GEN-035). True, never needed, shown only when the player asks. Needs a `solution` line to be checked against. |
 | `solution` | `solution <id>=<grid>:<row>:<col> ...` | The certified answer: every person, grid number (1 for the first grid), row and column from 1. |
@@ -99,7 +99,7 @@ Each with a message and the line number:
   person lettered `*` or `=` (2026-12-01, audit: each character already means something
   in the format, so the case could not be written back; docs/Architecture.md section 16);
 - an area with no squares, spread over two grids, or in more than one piece;
-- no `case` line, no grid, fewer than two people, or not exactly one victim;
+- no `case` line, no grid, fewer than two people, or not exactly one silent piece;
 - a lost thing whose letter is not `?`, or a `?` in a case that lost nothing (2026-12-01);
 - more people than the grids can hold (the shorter side of each grid, added up);
 - a door or window on a side that is not a wall;
@@ -109,12 +109,12 @@ Each with a message and the line number:
 - a clue that names an unknown person, area, kind or grid; a clue relating a person to
   themselves; "on" an object nobody can be on; a trait nobody has; a `dir` that is not
   -1, 0 or 1 or is 0 on both axes; an `offset` with no axis or with a 0;
-- a statement made by the victim;
+- a statement made by the silent piece;
 - `rule liar` with fewer than two statements;
-- an `extra` with no speaker, by the victim, false in the solution, or with no `solution`
+- an `extra` with no speaker, by the silent piece, false in the solution, or with no `solution`
   line (GEN-035, 2026-11-25);
 - an `open` or `solution` entry pointing outside a grid or at a missing square;
-- a solution that does not place everyone, or that breaks a placement rule, the victim
+- a solution that does not place everyone, or that breaks a placement rule, the silent-piece
   rule, a clue or the liar rule.
 
 What the parser does **not** check: that the case has only one solution, or that it can be
@@ -130,8 +130,8 @@ so a slot that keeps failing shows where.
 
 | # | Gate | Passes when | Why |
 |---|---|---|---|
-| 1 | scene | A scene was drawn with a placement that obeys the rules: areas of sensible size, one person per row and column on usable squares, the victim alone with one suspect. | Nothing else is worth checking on a scene with no valid answer. |
-| 2 | unique | A clue list was found and the exact solver finds exactly one placement, the intended one. | One solution is the first promise to the player. |
+| 1 | scene | A scene was drawn with a placement that obeys the rules: areas of sensible size, one person per row and column on usable squares, the silent piece alone with one suspect. | Nothing else is worth checking on a scene with no valid answer. |
+| 2 | unique | A clue list was found and the exact solver finds exactly one placement, the intended one, within the draw's search budget (GEN-067, 2026-12-03). | One solution is the first promise to the player. |
 | 3 | wellFormed | The case, written as text, parses, and writes back to the same text. | What ships is the text; the text must carry everything. |
 | 4 | logic | The logic solver finishes the parsed case. | No guessing is the second promise. |
 | 4a | shown only | Gates 2 and 4 hold with the extras taken away, in the same solver steps (GEN-065, 2026-12-03; `shownOnlyFault` in `checkShipped`). The extras are chosen after these gates and never read by the solvers, so this is a check, not a filter. | The owner asked whether a hint had used an extra the player had not opened (problem 57): a case is the puzzle on its cards. |
@@ -181,32 +181,44 @@ the same on every phone, so here a clock may decide, as it may not for a pack. N
 timed on a phone; if a phone is four times slower than the desktop, about half the seeds
 give a case inside the limit (other work ran on the desktop during the measurement).
 
-**Thirty-two of its hundred slots have a pinned seed** (`_hugeReseed` in
-`lib/gen/gen_campaign.dart`, on 2026-12-03; the history of the counts is in the
-additions below and in the table's own comment. Twenty-eight before the ruby round:
-searched in full again on 2026-12-02, when the misfits of the
-emulator sweep left their rooms and a pier came to touch water (GEN-051),
-`output/progress/huge_reseed_misfit_2026-12-02.txt`, 571 s, and once more that day when
-every misfit left its room, `huge_reseed_misfit2_2026-12-02.txt`, 460 s; thirty-seven before: the three Hotel slots after the one that stopped the build
-searched again later that night, when the diving board was fixed at the pool's edge
-(GEN-050): 70 and 94 moved, `output/progress/huge_reseed_g50_2026-12-01.txt`; thirty-six
-before that; searched once more that night of 2026-12-01, when GEN-049
-and the moved counters and shelves changed every draw; thirty-four late that evening,
-thirty-two earlier that evening, thirty-seven that afternoon), and thirteen of the
-hundred Christmas Very hard slots (`_christmasReseed`,
-`christmas_reseed_misfit2_2026-12-02.txt`, 249 s; thirty-one that morning, twenty-eight
-before, twenty-two before that). On
-grids this large one unlucky scene can keep the uniqueness check busy for an hour (in
-2026-11-27 slot 33 ran over twenty minutes on its own seed).
-`tool/try_slot.dart` was run for every slot under a limit of 40 seconds, eight at work
-at once, moving the seed on by one until a case came out; the offsets found are written
-down (`output/progress/huge_reseed_p20_2026-12-01.txt` and
-`christmas_reseed_p20_2026-12-01.txt`; both searches ran at once, 8 and 7 minutes). *Why written down and
-not a time limit in the build:* a pack must come out
-the same on every machine, and a time limit does not. The pack built in 4 minutes 37 seconds
-on 2026-12-01, which the dry-run gate pays every time.
-`output/optimize/REPORT.md` (2026-11-27) measures where the time goes and proposes an
-exact solver that would bring it down without changing a case.
+**No slot has a pinned seed** (2026-12-03, GEN-067; owner: "a code robustness and
+algorithm optimization to hopefully decrease level generation time", and on the packs:
+"Yes, new puzzles are fine"). Every draw may try at most `drawSearchBudget` squares in
+the exact solver, four million, over all the searches of that draw (`SearchBudget`,
+`GenConfig.searchBudget`); a draw that runs out is given up and the next one drawn.
+*Why a count and not a clock:* a pack must come out the same on every machine, and a
+count of squares does, so the bound can be part of the build. *Why four million:* over
+the 80 000 draws of all eight packs measured that day, half tried 150 squares or fewer,
+99 in a hundred under 25 000, the most 2.2 million (about ten seconds on the desktop);
+a budget of 300 000 was tried first and gave up one Very hard draw in a hundred, most of
+which would have made a case, so the Very hard pack took more draws and more time. The
+budget is a bound against a stall, not a tool for speed. Until that day the Very hard
+level of each mode had a table of seeds moved on by hand (`_hugeReseed`,
+`_christmasReseed`, `_catReseed`, 31, 25 and 25 of a hundred at the end), searched again
+with `tool/try_slot.dart` under a time limit whenever a rule changed, and the build
+stalled for over 36 minutes after the rule changes of that afternoon until they were
+(`docs/History.md`). `tool/try_slot.dart` still tries one slot with its seed moved on.
+
+**The exact solver** (`lib/engine/exact_solver.dart`, since 2026-12-03) is the one
+`output/optimize/REPORT.md` proposed on 2026-11-27: beside the squares that decide the
+order of the search it keeps a second, smaller set per person by stronger reasoning
+(rows and columns that must be filled, two-person pieces both ways, counts, the silent
+piece's rule), and skips what that set rules out, so it finds the same solutions in the
+same order as the plain search; and it keeps the meaning of each statement square by
+square per scene, between the calls of one draw. Up to seven people the plain search
+runs (`solveExactPlain`): on a small grid building the tables costs more than they save.
+A dry run with the new solver alone gave all eight packs byte for byte, and
+`test/engine/exact_solver_test.dart` holds the two to the same answers.
+
+**One round of adding statements searches at most 5 000 squares** (`addRoundSearch` in
+`lib/gen/gen_clues.dart`, 2026-12-03, GEN-067). The round wants the placements still
+left only to choose the next statement, so when its search is cut short the ones found
+so far serve; the proof that one placement is left is the round that finds no other with
+its search complete, and dropping statements and gate 2 search in full. *Why:* a round
+that must show that fewer than forty placements are left searches the whole tree, and
+on a grid of twelve that was the time of the build: without the cap the Very hard pack
+took 170 seconds on its own seeds, with it 24 (measured with smaller and larger caps,
+the note in `output/progress/speed_2026-12-03.md`).
 
 ## 4. Packs
 
@@ -214,11 +226,13 @@ The shipped cases live in generated Dart source, one file per tier:
 `lib/data/cases_<tier>.dart`, each a `const List<String>` named `<tier>Cases` whose entries
 are cases in the text format above, solution included, as plain `'''` strings. Each file
 starts with a header saying it is generated and must not be edited by hand. The hand-written
-index `lib/data/cases.dart` maps each tier name to its pack (`casePacks`).
+index `lib/data/cases.dart` maps each tier name to its pack (`casePacks`), and gives `catPacks`, `christmasPacks`, `catPackCases` and `christmasPackCases` for the other two modes.
 
-**What ships today** (counted 2026-12-01): six tier packs of 100 cases each (600), the
-Christmas pack of 600 in the same six levels (`lib/data/cases_christmas.dart`), and the 13
-tutorial lessons (`lib/lessons/lessons.dart`): 1213 cases in all. Every pack was made
+**What ships today** (counted 2026-12-03): the Detective six tier packs of 100 cases each
+(600), the Cats pack of 600 in the same six levels (`lib/data/cases_cat.dart`), the
+Christmas pack of 600 likewise (`lib/data/cases_christmas.dart`), and the 15 tutorial
+lessons (`lib/lessons/lessons.dart`): 1815 cases in all, 1800 in the packs. (On
+2026-12-01: 600, 600 Christmas and 13 lessons, 1213.) Every pack was made
 again on the night of 2026-12-01 (GEN-045 to GEN-049, and the counters and shelves moved);
 later that night the 25 Hotel cases that had held or tried a diving board were made again
 (GEN-050). Every pack was made again on 2026-12-02 (the misfits of the emulator sweep, GEN-051).
@@ -234,9 +248,12 @@ needed to start a case.
 settings rotate through the list in `lib/data/settings.dart`, so every pack visits every
 place. The seed is fixed by tier and slot number, and everything random in a draw comes
 from it, so the same slot always produces the same case. Each slot also carries a title
-index, and `titleFor` (`lib/gen/gen_scene.dart`) gives a different title for every index
-within a setting; no title word is in two settings (GEN-033), so no title is used twice
-across the packs.
+index; since 2026-12-03 a title reads "The <adjective> <find> in the <area>"
+(`titleTurn` in `lib/gen/gen_campaign.dart`, `findTitle` and `titleAdjectivesFor` in
+`lib/data/title_words.dart`, `titleWithArea` and `distinctTitles` in
+`lib/gen/gen_scene.dart`), and no title reads the same twice anywhere in the game
+(GEN-033; see the additions of 2026-12-03 below). Until then `titleFor` gave a different
+title per index within a setting.
 
 The shapes per tier (how many of each is in the file and changes there, not here):
 
@@ -273,6 +290,7 @@ dart run tool/check_cases.dart                 the honest sweep over every shipp
 dart run tool/show_case.dart easy 3            print a case as a player reads it
 dart run tool/show_case.dart easy 3 --answer   ... with the answer and the solving steps
 dart run tool/bench_gen.dart                   time a sample of slots from every tier
+dart run tool/profile_gen.dart --only=huge     where the time of a pack goes, phase by phase
 ```
 
 The sweep (`checkShipped` in `lib/gen/gen_check.dart`) starts from the stored text and
@@ -283,12 +301,12 @@ without losing uniqueness (a suspect's only statement always stays). It also ref
 misplaced object, an object that has none of the shapes of its name or lies across two
 areas, a second landmark in one area (`misshapenObject`, GEN-045 and GEN-046,
 2026-12-01), an area that shows none of what it must have (`bareRoom`, GEN-048,
-2026-12-01), a victim not
-listed last or not V, an unused door or window, a repeated
+2026-12-01), a silent piece not
+listed last, with a look, or (outside Christmas) not V with a name beginning with V, an unused door or window, a repeated
 statement, a statement that someone on an object was beside, saw or had in their line
 one of its kind (GEN-049, late on 2026-12-01), a diving board without exactly one end on
 its area's edge (`looseMount`, GEN-050, that night), a case that is not the same puzzle
-with its extras taken away (`shownOnlyFault`, GEN-065, 2026-12-03), and a victim not placed last; the complete list is in
+with its extras taken away (`shownOnlyFault`, GEN-065, 2026-12-03), and a silent piece not placed last; the complete list is in
 [Testing.md](Testing.md) section 3 (2026-11-25). The same function runs
 over every case in `test/data/packs_test.dart`. *Why a second check after the gates:* the
 gates judge a case while it is being made; the sweep judges what was actually written to
@@ -341,10 +359,10 @@ the packs with the change that caused them.
   of that day below.
 - `dart run tool/generate_cases.dart --only=christmas` rebuilds it; the dry run and
   `tool/check_cases.dart` cover it, each case held to its slot's level.
-- In a Christmas case the victim line is `victim ? <Thing> m`, listed last, and the
+- In a Christmas case the silent line is `silent ? <Thing> m` (`victim` until 2026-12-02), listed last, and the
   suspects are the cast under their own letters (GEN-042 replaces GEN-030's "V" there).
   `<Thing>` is the word of the `lost` line with a capital and `_` kept as the format
-  writes a space in a name: `victim ? Candy_cane m`.
+  writes a space in a name: `silent ? Candy_cane m`.
 
 ## Additions of 2026-12-01
 
@@ -368,7 +386,8 @@ the packs with the change that caused them.
 - **Expert and Very hard hold a hundred cases each** (owner; 36 and 60 before). Expert
   keeps its proportions, Very hard a third of each size. Every tier pack now holds a
   hundred: 600 everyday cases. A tier can hold `_titlesPerTier` times the number of
-  places (120) before a title would repeat; `titleRound` refuses more.
+  places (120) before a title would repeat; `titleRound` refuses more. (Both are gone
+  since the titles of 2026-12-03, GEN-033; see the additions of that day.)
 - **The Christmas pack holds five hundred cases in five levels**, a hundred each: Very
   easy, Easy, Normal, Hard, Expert (owner). **No Very hard:** a grid of side n holds n
   pieces, what is lost and n - 1 of the cast of eight, so nine by nine is the largest.
@@ -392,11 +411,13 @@ the packs with the change that caused them.
   pack larger than that). Each run of ten slots loses each thing once under one
   adjective. The six new things have no drawing yet and show as a dark disc with "?"
   (`docs/Art.md` section 12). The lessons and the books keep to the first four
-  (`firstLostThings`), which are drawn.
+  (`firstLostThings`), which are drawn. (Since replaced by `drawnLostThings`, all ten, in
+  `lib/engine/model.dart`.)
 - **No Christmas slot needed a pinned seed.** The whole pack builds in about half a
   minute (measured 2026-12-01: 12 046 draws, 20 seconds), nine by nine and looks
-  included. `_christmasReseed` is there, empty, should one turn slow; `tool/try_slot.dart
-  christmas <level> <number> <offset>` tries a slot.
+  included. (`_christmasReseed` was kept empty then; it and the other seed tables are gone
+  since 2026-12-03, GEN-067.) `tool/try_slot.dart christmas <level> <number> <offset>`
+  tries a slot.
 - **A liar never says "beside" the kind of object they stand on** (GEN-047): the lie
   would be false only because one's own object is not beside one.
 - **All seven packs were made again** for GEN-047 and the new plans. Counted on
@@ -649,6 +670,31 @@ things are drawn (`drawnLostThings` is 10 in `lib/engine/model.dart`).
   The Very hard seeds of every place whose draws changed were searched again, six at once,
   40 seconds a seed (`*_reseed_fence_2026-12-03.txt`, 615, 670 and 587 s; then
   `*_reseed_hedge_2026-12-03.txt` for the places that got the hedge): 31 Detective, 29
-  Cats and 34 Christmas slots of a hundred are moved on. The packs are built in one run
+  Cats and 34 Christmas slots of a hundred are moved on (after the search again the same
+  afternoon, `*_reseed_line_2026-12-03.txt`: 31, 25 and 25, the counts that were in
+  `lib/gen/gen_campaign.dart` until the seed tables went that evening, GEN-067). The packs are built in one run
   (`dart run tool/generate_cases.dart`), so that each Detective level sees the titles of
   the levels before it; `--only=<level>` reads them from the shipped packs.
+
+## Additions of 2026-12-03, night (speed and robustness, GEN-067)
+
+- **Owner**: "a code robustness and algorithm optimization to hopefully decrease level
+  generation time"; on the packs: "Yes, new puzzles are fine", every case keeping its
+  guarantees. Measured with `tool/profile_gen.dart` (eight packs at once, other work on
+  the machine): before, 644 seconds in all, four fifths of every large pack in the exact
+  solver while statements were added; the Very hard pack 170 s with its seeds moved on
+  by hand. The whole build (`dart run tool/generate_cases.dart`, one process) now takes
+  about a minute and a half: Very easy under a second, Easy 1 s, Normal 3 s, Hard 1 s,
+  Expert 4 s, Very hard 19 s, Christmas 28 s, Cats 26 s
+  (`output/progress/speed/regen.txt`).
+- **What changed**: the exact solver with its shadow and tables (section 3); a count of
+  squares per draw and per round of adding instead of seed tables (section 3); the
+  statements' notation written once per draw; the logic solver's witness search for "more
+  in A than in B" keeps the rows and columns taken as flags (the same steps: 5 386
+  solves compared, none differ).
+- **Every pack was made again.** Very easy and Easy came out the same; 9 Normal, 16 Hard,
+  8 Expert, 50 Very hard, 78 Christmas and 87 Cats cases changed (titles aside;
+  `output/progress/speed/changed.txt`). The mix of techniques and the number of
+  statements stayed as they were (`output/progress/speed/quality.txt`: Very hard 15.7
+  statements a case, was 15.5; 57 need a what-if, was 55). Ticks saved on a phone for a
+  changed case point at another case. The books were made again.

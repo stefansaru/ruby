@@ -6,7 +6,16 @@
 **NORM Sources:** (derived; no normative register exists yet)
 
 ## Requirement
-Christmas mode and cat mode each have a look of their own, laid over the one drawn kit of the screens (APP-UX-012); Detective mode keeps the kit as it is.
+Christmas mode and cat mode each have a look of their own, laid over the one drawn kit of the screens (APP-UX-012); Detective mode keeps the kit as it is but for the colours of its bars and selected tab (below, 2026-12-03).
+
+- **The colours of each mode** (owner, 2026-12-03, problem 63: "The design colors should be adapted a bit to each mode"; rulings of the same night, multiple choice):
+  - **Detective, "Carmine bars, brown frames"**: the face of the top bar, of the bar under a list (the random-case bar), of a door's title band and of the selected tab is carmine `#960018`; the bar's wooden rim, the unselected tabs, the cards' frames, the plaid band and the buttons keep their brown, gold and blue.
+  - **Cats, "Caramel and peach"**: the bars caramel, their face `#935A33` and their rim `#B8794A` (the owner's "about #B8794A"); the selected tab peach `#F7C59F` and the buttons apricot `#EFA56B`, both with the cats' dark ink; the cream paper with paw prints kept.
+  - **Christmas, "Pine green and berry red"**: the bars deep pine `#1F5A3A` with a gold rim `#C9A227`; the buttons and the selected tab berry red `#A3203A`; the pale snowy-blue paper kept.
+  - **Made in code from the one drawn kit**, not new art: each panel (`panel_bar`, `panel_tab_selected`, `panel_button`, `panel_button_pressed`) is recoloured when the art loads by mapping its shades onto the mode's colour so that every light and dark step of the drawing stays (its dark outline untouched; a pressed button stays darker than a raised one). A drawing `<name>_<mode>` of the kit, when one is ever made, still wins.
+  - **Contrast**: the cream title text and icons on every bar, and the text on every selected tab and button, keep at least 4.5:1 (measured 2026-12-03: cream on carmine 7.8, on the cats' caramel face 4.8, on pine 7.0, on berry red 6.4; the cats' dark ink on peach 9.5 and on apricot 7.2). *Why the cats' bar face is darker than the owner's #B8794A:* cream on #B8794A is only 3.1:1; the owner's caramel is kept on the rim.
+  - **Each door of the main page shows its own mode's colours** (APP-UX-017); the main page's own bar is the Detective's.
+- **The detective's hat and glass are as tall as the band** (owner, 2026-12-03, problem 63: "Detective hat too small"; ruling: "about as tall as the band, as the cat peeking over the roof tiles is"), on the top bar and on the door alike: the drawn part of `top_detective_mark.png` (its opaque box, which fills less than half the file's height) is laid at nine tenths of the band's height, centred in it. *Why:* the whole file was fitted to the band, so the hat showed at about 14 of the band's 32 pixels.
 
 - **Christmas**: snowy pale-blue paper; snow, fairy lights and a holly sprig on a band of the wooden top bar; holly on the top corners of the hint note, snow with icicles on the top corners of the solved card; a winter-blue ink; an icy accent (the number discs of the lists).
 - **Cats**: cream paper with faint paw prints; a ginger accent; a warm brown ink; a peeking cat on a band of the bar and one over each top corner of the hint note (the ginger tail stands in for the left one if its drawing is missing); on the solved card, the trail of paws to the right of the "Case solved" stamp and the paw prints under the card's button, both inside the card (owner, 2026-12-03, problem 63: "Yes, the paw prints": "the top-left paw prints sit to the right of the 'Case solved' stamp; the top-right ones sit below the button (after 'Next case')"; `ModeLook.solvedInCard`). *Why:* on the card's two top corners they crowded its top edge; in the card they lie in room it already has (beside the stamp) or a line of its own under the button. The card then leaves no room at its top for ornaments. (The peeking cats and the trail were cut on 2026-12-02; before that the bar had no band and the tail held the note's left corner.)
@@ -53,14 +62,18 @@ The agent's decisions (2026-12-02, by looking at pictures at phone size): the ba
 - [x] The corner ornaments' first opaque row lies on the panel's top edge and their outer side on its side, on the hint note, a notice and the solved card, in every mode (`test/widgets/mode_look_test.dart`, 2026-12-03)
 - [x] Christmas: snow, not wood, above the garland, the phone's icons dark over it; a top strip, when present, is repeated along the band with the cats' peeking cat over it and the detective's hat and glass in its middle; Detective gets a band only with its drawing (`test/widgets/mode_look_test.dart`, 2026-12-03)
 - [x] Cats: the trail beside the stamp, the prints under the button, in the card, the card adding no room at its top; the other modes keep their corners (`test/widgets/mode_look_test.dart`, 2026-12-03)
+- [x] Each mode's bar, selected tab and buttons are recoloured from the drawn kit as ruled above, keeping the drawing's light and dark steps, a pressed button darker than a raised one; the text on them keeps 4.5:1 (`test/widgets/mode_colours_test.dart`, 2026-12-03)
+- [x] The hat and glass are drawn at nine tenths of the band's height, on the bar and on a door (`test/widgets/mode_colours_test.dart`, 2026-12-03)
+- [x] Seen in pictures of the main page, a case list and a case in each mode at 360x780 (`output/shots/modecolour_1203/`, 2026-12-03)
 - [ ] The three top drawings made (art agent's prompts) and seen on a phone
 - [ ] Judged on a phone by the owner (docs/testing/ManualTestPlan.md MT-36)
 
 ## Implementation
+The colours (2026-12-03): `ModeLook.bar`, `barRim`, `tabOn`, `tabOnInk`, `button`, `buttonInk` and `tints`; `recolour`, `contrast` in `lib/theme/recolour.dart`; the recoloured panels made in `Art.load` and taken by `Art.panelOf`; the hat's drawn box `Art.opaqueBox` and `markRect` (`lib/widgets/ui_art.dart`); the selected tab's word and the button's word in `PixelTabBar` and `PixelButton`.
 `ModeLook` (a `ThemeExtension`) and `withLook` in `lib/theme/mode_look.dart`; `lookFor`, `ornamentAt`, `BarOrnaments`, `CornerOrnaments` and the mode-aware `PixelAppBar`, `NineSlice`, `PaperBackground`, `UiIcon`, `PixelButton`, `PixelTabBar` in `lib/widgets/ui_art.dart`; `Art.ornament`, `Art.paperOf`, `Art.panelOf`, `Art.uiOf`, `readOrnaments` in `lib/widgets/art.dart`; `themeFor(look)` in `lib/screens/app_theme.dart` and the app listening to the mode and the art in `lib/main.dart`; each door of the main page and each mode's list in its own look (`HomeScreen`, `ModeListScreen`, APP-UX-017); the corners in `lib/screens/case_screen.dart` (`_hintBar`, `_messageCard`, `_solvedCard`; a case told in another mode than the menu's wraps itself in its own look).
 
 ## Related Tests
-`test/widgets/mode_look_test.dart`; `test/screens/mode_look_screens_test.dart` (and its pictures).
+`test/widgets/mode_look_test.dart`; `test/widgets/mode_colours_test.dart` (the colours and the hat, 2026-12-03); `test/screens/mode_look_screens_test.dart` (and its pictures).
 
 ## Related Requirements
 - [APP-UX-012](APP-UX-012.md) — The Screens Drawn in the Game's Own Pixel Art

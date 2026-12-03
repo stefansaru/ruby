@@ -2,6 +2,8 @@ import 'dart:io';
 
 import 'package:flutter_test/flutter_test.dart';
 import 'package:ruby/data/cases.dart';
+import 'package:ruby/data/cats.dart';
+import 'package:ruby/data/christmas.dart';
 import 'package:ruby/data/settings.dart';
 import 'package:ruby/engine/case_text.dart';
 import 'package:ruby/engine/clue.dart';
@@ -28,6 +30,57 @@ void main() {
         hasLength(campaign(tier).length),
         reason: tier.name,
       );
+    }
+  });
+
+  // Every pack of every mode as one set (docs audit, 2026-12-03: until then
+  // only the Detective slots were checked).
+  test('GEN-028 slot ids, seeds and shipped titles are unique across the '
+      'Detective, Christmas and Cats packs, and every level visits every '
+      'place of its mode', () {
+    final slots = <GenConfig>[
+      for (final t in Tier.values) ...campaign(t),
+      ...christmasCampaign(),
+      ...catCampaign(),
+    ];
+    expect(slots, hasLength(1800));
+    final ids = <String>{};
+    final seeds = <int>{};
+    for (final cfg in slots) {
+      expect(ids.add(cfg.id), isTrue, reason: 'id ${cfg.id} twice');
+      expect(seeds.add(cfg.seed), isTrue, reason: 'seed of ${cfg.id} twice');
+    }
+    final shipped = <String>[
+      for (final t in Tier.values) ...casePacks[t.name]!,
+      ...christmasPackCases,
+      ...catPackCases,
+    ];
+    expect(shipped, hasLength(slots.length));
+    final caseIds = <String>{};
+    final titles = <String>{};
+    for (final text in shipped) {
+      final h = readHeader(text);
+      expect(caseIds.add(h.id), isTrue, reason: 'case ${h.id} twice');
+      expect(titles.add(h.title), isTrue, reason: 'title "${h.title}" twice');
+    }
+    expect(caseIds, ids);
+    final places = <String, Set<String>>{
+      christmasPack: <String>{for (final s in christmasSettings) s.id},
+      catPack: <String>{for (final s in catSettings) s.id},
+      '': <String>{for (final s in settings) s.id},
+    };
+    for (final t in Tier.values.skip(1)) {
+      for (final (mode, level) in <(String, List<GenConfig>)>[
+        ('', campaign(t)),
+        (christmasPack, christmasCampaign().where((c) => c.tier == t).toList()),
+        (catPack, catCampaign().where((c) => c.tier == t).toList()),
+      ]) {
+        expect(
+          <String>{for (final cfg in level) cfg.setting},
+          places[mode],
+          reason: '${mode.isEmpty ? 'detective' : mode} ${t.name}',
+        );
+      }
     }
   });
 

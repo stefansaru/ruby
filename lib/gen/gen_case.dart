@@ -56,18 +56,33 @@ class GenOutcome {
   final int draws;
 }
 
+T _timed<T>(GenProfile? profile, String phase, T Function() f) =>
+    profile == null ? f() : profile.time(phase, f);
+
 /// Same config, same case: everything random comes from [GenConfig.seed].
-GenOutcome generateCase(GenConfig cfg) {
+/// [profile], when given, is told where the time goes.
+GenOutcome generateCase(GenConfig cfg, {GenProfile? profile}) {
   final rnd = Random(cfg.seed);
   final funnel = <Gate, int>{for (final Gate g in Gate.values) g: 0};
   void pass(Gate g) => funnel[g] = funnel[g]! + 1;
 
   for (var draw = 1; draw <= cfg.attempts; draw++) {
-    final scene = drawScene(cfg, rnd);
+    final scene = _timed(profile, 'scene', () => drawScene(cfg, rnd));
     if (scene == null) continue;
     pass(Gate.scene);
 
-    final chosen = chooseClues(scene, cfg, rnd);
+    // A count of squares tried, never a clock: a draw whose search runs
+    // out is given up on every machine alike, and the next one is drawn
+    // (GEN-067).
+    final budget = SearchBudget(cfg.searchBudget);
+    final chosen = chooseClues(
+      scene,
+      cfg,
+      rnd,
+      profile: profile,
+      budget: budget,
+    );
+    profile?.searched(budget.used);
     if (chosen == null) continue;
     final clues = <Clue>[for (final Candidate x in chosen) x.clue];
     final c = scene.copyWith(
@@ -76,18 +91,24 @@ GenOutcome generateCase(GenConfig cfg) {
       // No door or window that no clue speaks of (GEN-034).
       openings: usedOpenings(scene, clues),
     );
-    final found = solveExact(c);
-    if (found.length != 1 || c.check(found.first) != null) continue;
+    final found = _timed(
+      profile,
+      'unique',
+      () => solveExact(c, budget: budget),
+    );
+    if (budget.spent || found.length != 1 || c.check(found.first) != null) {
+      continue;
+    }
     pass(Gate.unique);
 
     final text = writeCase(c);
     // What was written must read back as the same case. A text the parser
     // refuses here is a fault in the writer, so it is not caught.
-    final back = parseCase(text);
+    final back = _timed(profile, 'text', () => parseCase(text));
     if (writeCase(back) != text) continue;
     pass(Gate.wellFormed);
 
-    final grade = solveLogic(back);
+    final grade = _timed(profile, 'logic', () => solveLogic(back));
     if (!grade.solved) continue;
     pass(Gate.logic);
 
@@ -117,14 +138,17 @@ GenOutcome generateCase(GenConfig cfg) {
     // statements they must not make the case harder for the logic solver
     // (GEN-035, GEN-039): the last are let go until they do not (no random
     // call; hard-068 of 2026-12-02 needed a what-if with all of them).
-    final extras = chooseExtras(back, cfg, rnd);
-    while (extras.isNotEmpty &&
-        solveLogic(back.copyWith(clues: <Clue>[...back.clues, ...extras]))
-                .hardest
-                .index >
-            hardest.index) {
-      extras.removeLast();
-    }
+    final extras = _timed(profile, 'extras', () {
+      final extras = chooseExtras(back, cfg, rnd);
+      while (extras.isNotEmpty &&
+          solveLogic(back.copyWith(clues: <Clue>[...back.clues, ...extras]))
+                  .hardest
+                  .index >
+              hardest.index) {
+        extras.removeLast();
+      }
+      return extras;
+    });
     final full = parseCase(writeCase(back.copyWith(extras: extras)));
     return GenOutcome(full, grade, funnel, draw, <Family>[
       for (final Candidate x in chosen) x.family,

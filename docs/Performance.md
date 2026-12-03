@@ -83,3 +83,49 @@ past a minute; hence the 30-second limit per seed (`RandomCases.seedLimit` in
 
 Still not measured: anything on a phone (the hint, which runs on the device since
 2026-11-25; a random case of any tier; memory), and release-mode numbers.
+
+## 2026-12-03, same machine: the generator made fast (GEN-067)
+
+Owner, 2026-12-03: "a code robustness and algorithm optimization to hopefully decrease
+level generation time"; "Yes, new puzzles are fine". Notes and raw runs:
+`output/progress/speed_2026-12-03.md` and `output/progress/speed/`.
+
+How it was measured: `dart run tool/profile_gen.dart --only=<pack> --verbose`, the eight
+packs at once in eight processes while other agents' tests ran too, so the times are
+noisy; the same conditions before and after. "Worst slot" is the slowest single case.
+
+| Pack | Draws before / after | Time before / after | Worst slot before / after |
+|---|---|---|---|
+| tutorial | 4946 / 4946 | 1.2 / 1.2 s | 0.2 / 0.2 s |
+| easy | 8367 / 8367 | 2.5 / 2.6 s | 0.1 / 0.2 s |
+| normal | 6361 / 6552 | 8.7 / 6.1 s | 0.6 / 0.4 s |
+| hard | 932 / 969 | 5.9 / 3.6 s | 0.4 / 0.2 s |
+| expert | 713 / 700 | 40.2 / 6.1 s | 22.5 / 0.6 s |
+| huge (Very hard) | 341 / 659 | 170.0 / 24.7 s | 14.0 / 3.2 s |
+| christmas | 20643 / 21195 | 207.2 / 33.9 s | 18.6 / 3.2 s |
+| cat | 21383 / 21096 | 208.2 / 33.1 s | 27.7 / 1.2 s |
+| all | | 644 / 111 s | |
+
+Before, the exact solver while statements were added was four fifths of the time of every
+large pack (expert 79 %, huge 84 %, christmas 79 %, cat 81 %), and the Very hard levels ran
+on seeds moved on by hand; after, on their own seeds. Scene drawing, listing statements,
+writing and parsing cost almost nothing.
+
+The real build, `dart run tool/generate_cases.dart` in one process: 88 s in all (huge
+19 s, christmas 28 s, cat 26 s). The dry-run gate: 2 min 25 s with the test suite running
+beside it.
+
+The cap on a round of adding (`addRoundSearch`), tried on huge: none 170 s (534 draws),
+500 000 68 s, 100 000 46 s, 20 000 26 s, 5 000 24 s (659 draws), 2 000 19 s (698 draws);
+christmas: 20 000 36 s, 5 000 34 s. Chosen: 5 000. A per-draw budget of 300 000 squares
+was tried and rejected: it gave up 1 % of Very hard draws, most of which would have made a
+case, so Very hard took 600 draws instead of 341 and longer; the default of 4 000 000
+(`drawSearchBudget`) is only a bound against stalls.
+
+Inside the logic solver (the 100 Very hard cases): 5.3 s, of which the witness search of
+"more people in A than in B" 3.3 s. The faster `_supported` gives the same answers: 5386
+solves compared, 0 differ, 28 s against 41 s.
+
+`test/engine/one_free_square_test.dart` at full strength (every board, bounded by 5
+million squares): 4 to 18 s, against 50 minutes and more before the size skip of that
+afternoon.
