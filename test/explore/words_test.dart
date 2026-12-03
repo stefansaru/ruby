@@ -14,10 +14,13 @@
 //   W5  Counts are the clue's counts, and "more in A than in B" keeps
 //       its order.
 //   W6  Each story counts its own folk (owner, 2026-12-01): people, men
-//       and women for the detective; with the cats and the mouse no noun
-//       where anyone is counted (the mouse is counted and is no cat), and
-//       males and females; at Christmas friends, boys and girls, and the
-//       lost thing named wherever anyone is counted.
+//       and women for the detective; cats, males and females with the
+//       cats; at Christmas friends, boys and girls; and the silent thing
+//       (the ruby, the mouse, what is lost) named wherever anyone is
+//       counted: "Counting the mouse, ..." (owner, 2026-12-03: "Cat cards
+//       say it"; until then a cat statement left out the noun).
+//   W7  "had a rug in his column" adds ", but was not on it" for an
+//       object one can be on (owner, 2026-12-03, problem 54).
 import 'package:flutter_test/flutter_test.dart';
 import 'package:ruby/data/cases.dart';
 import 'package:ruby/engine/tier.dart';
@@ -36,6 +39,7 @@ class Story {
     required this.woman,
     required this.women,
     this.thing = false,
+    this.thingName,
   });
 
   final String name;
@@ -53,6 +57,9 @@ class Story {
   /// is counted ("Counting the star, ...", "Counting the ruby, ...").
   final bool thing;
 
+  /// The silent thing's name; null for what is lost, which the case says.
+  final String? thingName;
+
   // Told about the ruby, a thing, since 2026-12-02 (GEN-059).
   static const Story detective = Story(
     'detective',
@@ -63,15 +70,18 @@ class Story {
     woman: 'woman',
     women: 'women',
     thing: true,
+    thingName: 'ruby',
   );
   static const Story cats = Story(
     'cats, the mouse',
-    one: null,
-    ones: null,
+    one: 'cat',
+    ones: 'cats',
     man: 'male',
     men: 'males',
     woman: 'female',
     women: 'females',
+    thing: true,
+    thingName: 'mouse',
   );
   static const Story christmas = Story(
     'Christmas',
@@ -110,8 +120,16 @@ class Names {
           // The decorated tree is `fir tree` in the text and is read as
           // "Christmas tree" (owner, 2026-12-01); the witness keeps its
           // own copy of that one name.
+          // The plant is a "potted plant" (owner, 2026-12-03, problem 49).
           final name = t.sublist(3).join(' ');
-          kind[t[1]] = name == 'fir tree' ? 'Christmas tree' : name;
+          kind[t[1]] = switch (name) {
+            'fir tree' => 'Christmas tree',
+            'plant' => 'potted plant',
+            'bunk berth' => 'bunk bed',
+            'seat pair table' => 'seat with a table',
+            _ => name,
+          };
+          if (t[2] == 'sit') sit.add(t[1]);
         case 'grid':
           grids.add(t[1].replaceAll('_', ' '));
         case 'person' || 'silent' || 'victim':
@@ -129,6 +147,9 @@ class Names {
   String? lost;
   final Map<String, String> area = <String, String>{};
   final Map<String, String> kind = <String, String>{};
+
+  /// The codes of the objects one can be on.
+  final Set<String> sit = <String>{};
   final Map<String, String> person = <String, String>{};
   final Map<String, bool> male = <String, bool>{};
   final List<String> grids = <String>[];
@@ -187,7 +208,9 @@ String _an(String noun, {bool denied = false}) {
       return (<String>['see ${_an(n.kind[t[1]]!, denied: denied)}'], false);
     case 'line':
       final line = t[1] == 'row' ? ' row' : ' column';
-      return (<String>[n.kind[t[2]]!, line], false);
+      // W7: not on the one in the line.
+      final notOn = n.sit.contains(t[2]) && !denied;
+      return (<String>[n.kind[t[2]]!, line, if (notOn) ', but w'], false);
   }
   throw StateError('no words known for "${t.join(' ')}"');
 }
@@ -204,17 +227,19 @@ List<String> faults(
   final out = <String>[];
   // "the star": what is lost, named where anyone is counted (W6); "the
   // ruby", what the detective's classic telling is about (GEN-059).
-  final thing = !story.thing
-      ? null
-      : (n.lost != null ? 'the ${n.lost}' : 'the ruby');
+  final thing = !story.thing ? null : 'the ${story.thingName ?? n.lost}';
   // What a statement adds of the lost thing ("; the star was not there",
   // ", and the star too,") is a clause of its own: the rest is read as
   // for the detective (finds_test.dart reads the clause).
-  final sentence = thing == null
-      ? said
-      : said
-            .replaceAll(RegExp('; $thing [^.]*'), '')
-            .replaceAll(', and $thing too,', '');
+  // W7's ", but was not on it" is read by the line test, and is no
+  // denial of the statement.
+  final sentence =
+      (thing == null
+              ? said
+              : said
+                    .replaceAll(RegExp('; $thing [^.]*'), '')
+                    .replaceAll(', and $thing too,', ''))
+          .replaceAll(RegExp(', but (was|were) not on (it|them)'), ', but w');
   void must(String phrase) {
     if (!sentence.contains(phrase)) out.add('lacks "$phrase"');
   }
@@ -261,22 +286,22 @@ List<String> faults(
         final count = int.parse(t[2]);
         if (thing != null) {
           must('Counting $thing, exactly $count ');
-        } else if (story.one == null) {
-          must('Exactly $count ${count == 1 ? 'was' : 'were'} ');
         } else {
           must('Exactly $count ${count == 1 ? story.one : story.ones}');
         }
         test(t.sublist(3));
       case 'more':
         // The order is the meaning.
-        final rest = 'in the ${n.area[t[2]]} than in the ${n.area[t[3]]}';
-        must(
-          thing != null
-              ? 'Counting $thing, more were $rest'
-              : story.ones == null
-              ? 'More were $rest'
-              : 'More ${story.ones} were $rest',
+        // "on the Terrace" where one is on an area (2026-12-03).
+        final rest = RegExp(
+          '(in|on) the ${n.area[t[2]]} than (in|on) the ${n.area[t[3]]}',
         );
+        final lead = thing != null
+            ? 'Counting $thing, more were '
+            : 'More ${story.ones} were ';
+        if (!RegExp(RegExp.escape(lead) + rest.pattern).hasMatch(sentence)) {
+          out.add('lacks "$lead${rest.pattern}"');
+        }
       case 'group':
         must(switch (t[2]) {
           'm' => 'Every ${story.man}',
@@ -314,7 +339,7 @@ List<String> faults(
     case 'is':
       test(t.sublist(2));
     case 'only':
-      must('the only ${story.one ?? 'one'} who');
+      must('the only ${story.one} who');
       test(t.sublist(2));
     case 'allothers':
       test(t.sublist(2));
@@ -398,13 +423,12 @@ List<String> faults(
       final count = int.parse(t[3]);
       final one = count <= 1;
       final gendered = t[2] == 'm' || t[2] == 'f';
-      // Anyone, when the mouse or the lost thing may be among them, has
-      // no noun: "had exactly 2 others", "had nobody else".
-      final bare =
-          !gendered && (story.one == null || (thing != null && t[2] == 'any'));
+      // Anyone, when the thing may be among them, has no noun: "had
+      // exactly 2 others", "had nobody else".
+      final bare = !gendered && thing != null && t[2] == 'any';
       if (bare) {
         must(count == 0 ? 'had nobody else' : 'had exactly $count other');
-        if (thing != null && count > 0) must('Counting $thing, ');
+        if (count > 0) must('Counting $thing, ');
       } else {
         must(count == 0 ? 'had no other' : 'had exactly $count other');
         must(switch (t[2]) {
@@ -606,13 +630,29 @@ silent V Vera f
       'She had no other man in her area.',
       ok: false,
     );
-    story(Story.cats, '* count 2 on c', 'Exactly 2 were on a chair.');
+    story(
+      Story.cats,
+      '* count 2 on c',
+      'Counting the mouse, exactly 2 were on a chair.',
+    );
     story(
       Story.cats,
       '* count 2 on c',
       'Exactly 2 cats were on a chair.',
       ok: false,
     );
+    story(
+      Story.cats,
+      'A is line row c',
+      'She had a chair in her row, but was not on it.',
+    );
+    story(
+      Story.cats,
+      'A is line row c',
+      'She had a chair in her row.',
+      ok: false,
+    );
+    story(Story.cats, 'A is line row t', 'She had a table in her row.');
     story(Story.cats, '* group f on c', 'Every female was on a chair.');
     story(Story.christmas, '* group m on c', 'Every boy was on a chair.');
     story(

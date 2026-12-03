@@ -1,0 +1,43 @@
+Create ONE pixel-art sheet of eight THINGS TO FIND for the game described below.
+
+ABOUT THE GAME
+
+These sprites are for "Ruby Detective Sudoku", a cosy mystery logic puzzle for phones. The screen shows a small map seen from above: a grid of square cells divided into named areas (Kitchen, Garden, Pond...) by thick walls. Objects stand on some cells. The player reads short clues ("She was beside a table", "He was on a chair") and places one token per row and column until only one square is left for the stolen ruby; whoever shared its area is the thief. The mood is a board game on a rainy afternoon: warm, tidy, friendly. Nothing is shown of the theft itself.
+
+In the game one cell is drawn 30-56 pixels wide, so everything must read instantly at that size, and the player must be able to tell at a glance WHICH object is on a cell, because the clues name objects.
+
+ART STYLE
+
+- Crisp, low-resolution retro RPG pixel art, like a classic 16-bit game.
+- Crisp square pixels, a dark 1-2 pixel outline, a limited warm palette, subtle pixel shading only.
+- No anti-aliasing, no blur, no gradients, no painterly rendering, no smooth vector edges, no 3D, no photorealism.
+- Hand-made look: simple shapes, a few well-chosen details, the same outline weight and the same light direction (from the top left) on every drawing.
+- Cosy and family-friendly: no blood, no weapons, no bodies, nothing frightening.
+
+WHAT THESE ARE FOR
+
+In every puzzle one THING lies hidden on the map, and the puzzle is to find who was alone with it: who took the ruby, the crown or the painting. Each thing is drawn on one cell, on top of a floor and sometimes on top of a chair or a rug, at the size of a pawn. It is an object, NOT a pawn: it has NO medallion, NO letter and NO base.
+
+MATCH THE THINGS ALREADY DRAWN. Attach `things` (a wallet, a pearl necklace, a kitten, a fish on a plate, a ball of wool; its revolver is retired, do not draw one): the same chunky pixels, the same dark outline, the same flat shading, the same light from the top left and the same size in the cell as those. The ruby is the one red GEM of the game: nothing else on this sheet has a red stone or a red jewel.
+
+WHAT TO DRAW - 8 CELLS, LEFT TO RIGHT, ROW BY ROW
+
+Row 1: 1. a RUBY: ONE large cut red gemstone, cushion cut, seen a little from above, bright crimson facets in three or four shades of red, two small cream glints on its top facets and a thin dark outline; no setting, no ring, no chain. It is the star of the game: the boldest, clearest drawing on the sheet; 2. a CROWN: a small gold crown with five points, each ending in a round gold ball, a band set with BLUE and GREEN stones; NO red stone, no velvet cap; 3. a POCKET WATCH: a round SILVER pocket watch lying flat, a big cream face with black hands and small tick marks (no numbers), the winding crown at the top and a SHORT silver chain curled beside it; 4. a PAINTING: a small landscape painting (a green hill, a blue sky, one tree) in a THICK carved GOLD frame, seen straight on and leaning back a little.
+Row 2: 5. a GOLD COIN: ONE big gold coin tilted towards the viewer, a raised rim and an embossed OAK LEAF in the middle; a coin, not a medal: no ribbon, no hands, no chain; 6. a DIAMOND RING: a SILVER ring standing up on its band, one big sparkling PALE-BLUE diamond on top (pale blue and cream facets, never pure white), seen from the front and a little above; NO red anywhere; 7. a KEY: ONE large ornate OLD KEY lying flat, of brass, with a looped bow of curly scrollwork, a long round shank and a notched bit; ONE key only, no ring, no bunch, no tag; 8. a PIGGY BANK: a round PINK china piggy bank standing on four short legs, side view facing right, a coin slot on its back, a curly tail and a friendly face.
+
+SHEET LAYOUT - ONE IMAGE, 4 COLUMNS x 2 ROWS
+
+- ONE image with the aspect ratio 16:9, divided into EXACTLY 4 columns x 2 rows = 8 cells OF EQUAL SIZE: every column has the same width and every row the same height.
+- With this aspect ratio a cell is NOT exactly square: it is a little taller than it is wide. That is fine and expected. What matters is that the grid lines are straight and all cells are the same size. NEVER stretch or squash a drawing to fit its cell: every drawing keeps its true proportions and is centred in its cell, with white left over above and below it or at its sides.
+- Draw the cell borders as THIN 1-PIXEL SOLID BLACK LINES (#000000) between all cells and around the outside edge, so every cell is a closed box.
+- The background inside every cell is plain solid WHITE (#FFFFFF). It is cut away afterwards, so draw NO floor, NO grass, NO shadow and NO scenery behind anything.
+- NO PURE WHITE INSIDE A DRAWING: white is cut away by colour. Use cream, pale grey or pale blue instead, and give every drawing a dark 1-2 pixel outline all the way round.
+- No text, labels, numbers or arrows anywhere on the image.
+- Each drawing is centred in its cell and fills about 70% of its width, seen from above and slightly in front, like the other objects of the game. Strong simple shapes and one main colour each, so that no two can be confused at 30 pixels.
+
+FINAL CHECK
+
+- 4 x 2 cells, thin black grid, white background, no pure white inside a drawing (pearls, faces and glints are cream).
+- Each drawing can be named at 30 pixels.
+- The ruby is the only red thing; the gold coin is not a watch; the ring is plainly a ring.
+- No medallions, no letters, no numbers, no hands, no people.

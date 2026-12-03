@@ -15,13 +15,17 @@
 ///   room for doubt: "Ningún hombre estaba en la Cocina."; and "Everyone
 ///   except her was not ..." is "Nadie excepto ella estaba ...".
 /// - Who is counted is named by the story (owner, 2026-12-01): personas,
-///   hombres, mujeres; gatos, machos, hembras; at Christmas amigos,
-///   chicos, chicas. The silent piece is counted too, so with the cats
-///   and a mouse or a kitten in the silent place a sentence about anyone
-///   has no noun ("Exactamente 3 estaban ...", "exactamente 2 más con
-///   sombrero"): the mouse is no "gato". "El único que" / "la única que"
-///   has no noun with the cats and at Christmas: "la única amiga" would
-///   be the only one among the girls.
+///   hombres, mujeres; gatos, gatos machos, gatas (owner, 2026-12-03,
+///   D3: "machos" and "hembras" read like a zoo); at Christmas amigos,
+///   chicos, chicas. "El único que" / "la única que" has no noun with the
+///   cats and at Christmas: "la única amiga" would be the only one among
+///   the girls.
+/// - The silent piece is a thing to every sentence, the mouse and the
+///   kitten too (tutorial audit B1, owner 2026-12-03: "Cat cards say
+///   it"): "el **ratón**", never the silent piece's name, and a statement
+///   that counts anyone says "Contando el ratón, ..." as it does for the
+///   ruby. Until then a cat sentence about anyone had no noun
+///   ("Exactamente 3 estaban ...").
 library;
 
 import '../../clue.dart';
@@ -104,10 +108,11 @@ mixin EsCommon on WordingBase, EsNames {
   String worn(String trait, {required bool without}) =>
       '${without ? 'sin' : 'con'} **${name(NameKind.trait, trait)}**';
 
-  /// "**Ben**", or "la **cartera**" for a silent piece that is a thing.
-  /// [first] at the start of a sentence: "La **cartera**". [de] after
-  /// "de": "de **Ben**", "del **collar**". [a] as the one something is
-  /// done to: "a **Ben**", "la **cartera**".
+  /// "**Ben**", or "la **cartera**", "el **ratón**" for the silent piece
+  /// (the mouse too since 2026-12-03, tutorial audit B1). [first] at the
+  /// start of a sentence: "La **cartera**". [de] after "de": "de
+  /// **Ben**", "del **collar**". [a] as the one something is done to: "a
+  /// **Ben**", "la **cartera**", "al **ratón**".
   String piece(
     CaseDef c,
     int p,
@@ -116,12 +121,13 @@ mixin EsCommon on WordingBase, EsNames {
     bool de = false,
     bool a = false,
   }) {
-    final find = findOf(c, mode);
-    if (p != c.silent || find.named) {
+    if (p != c.silent) {
       final who = '**${personName(c.people[p])}**';
       return de ? 'de $who' : (a ? 'a $who' : who);
     }
-    final n = findWords(find).noun;
+    final f = findWords(findOf(c, mode));
+    final n = f.noun;
+    if (a && f.animal) return '${n.al} **${n.word}**';
     final art = de ? n.del : n.el;
     return '${first ? capital(art) : art} **${n.word}**';
   }
@@ -129,29 +135,38 @@ mixin EsCommon on WordingBase, EsNames {
 
 mixin EsStatements on WordingBase, EsNames, EsCommon {
   /// A verb phrase for [t], for a subject it is not told: "estaba en la
-  /// **Cocina**". [plural] for "estaban"; [neg] denies it.
+  /// **Cocina**". [plural] for "estaban"; [neg] denies it. [now] says it
+  /// of a square, in the present ("está en la **Cocina**", "**no**
+  /// tiene ninguna **silla**"): the subject is "esta casilla" (tutorial
+  /// audit B6, owner 2026-12-03).
   String phrase(
     CaseDef c,
     CellTest t, {
     bool neg = false,
     bool plural = false,
+    bool now = false,
   }) {
     final n = plural ? 'n' : '';
     final no = neg ? '**no** ' : '';
-    final was = '${no}estaba$n';
-    final had = '${no}tenía$n';
+    final was = '$no${now ? 'está' : 'estaba'}$n';
+    final had = '$no${now ? 'tiene' : 'tenía'}$n';
     // With two grids a row or column number means the speaker's own grid.
     final ofGrid = c.grids.length > 1
         ? ' de su ${term('twogrids', 'tablero')}'
         : '';
     switch (t) {
       case Not(:final CellTest inner):
-        return phrase(c, inner, neg: !neg, plural: plural);
+        return phrase(c, inner, neg: !neg, plural: plural, now: now);
       case InArea(:final Set<int> areas):
         // "en la Cocina", "en la Cocina o en el Pasillo"; denied, "no
         // estaba en la Cocina ni en el Pasillo".
         return '$was ${<String>[for (final int a in areas) inArea(c, a, linked: true)].join(neg ? ' ni ' : ' o ')}';
       case OnKind(:final int kind):
+        // Of a square: "tiene una **silla**", "**no** tiene ninguna
+        // **silla**".
+        if (now) {
+          return '$had ${aObject(c, kind, denied: neg, bare: true)}';
+        }
         return '$was ${term('on', 'sobre')} ${aObject(c, kind, denied: neg)}';
       case BesideKind(:final int kind, :final int? exactly):
         if (exactly == null) {
@@ -183,43 +198,55 @@ mixin EsStatements on WordingBase, EsNames, EsCommon {
         return '$was en una **${term('areacorner', 'esquina')}** de su '
             '${term('area', 'zona')}';
       case Sees(:final int kind):
+        // Of a square: "**no** tiene **vista** a ninguna **fuente**".
+        if (now) {
+          return '$had **${term('see', 'vista')}** a '
+              '${aObject(c, kind, denied: neg)}';
+        }
         return '${no}podía$n **${term('see', 'ver')}** '
             '${aObject(c, kind, denied: neg, bare: true)}';
       case LineHas(kind: final int k, :final bool row):
         // "tenía una mesa en su fila"; "no tenía ninguna mesa en su fila".
+        // One can be on a rug: the rug someone is on is not counted
+        // (GEN-047), and the sentence says so (owner, 2026-12-03, problem
+        // 54): "Tenía una alfombra en su columna, **sin** estar sobre
+        // ella." ("sin estar", not "pero no estaba": it reads right
+        // after "Ningún hombre" and "Nadie excepto él" too.)
         final line = term('line', row ? 'fila' : 'columna');
+        final notOn = c.kinds[k].canOccupy && !neg && !now
+            ? ', **sin** estar sobre ${_ello(objectOf(c, k))}'
+            : '';
         return '$had ${aObject(c, k, denied: neg, bare: true)} '
-            'en su **$line**';
+            'en su **$line**$notOn';
     }
   }
 
+  /// "él", "ella", "ellos", "ellas": the pronoun of noun [n].
+  String _ello(EsNoun n) =>
+      n.plural ? (n.fem ? 'ellas' : 'ellos') : (n.fem ? 'ella' : 'él');
+
   /// Who a statement counts, by the story: the noun for one and for
   /// several, and whether it is feminine ("ninguna persona", "ningún
-  /// gato"). For anyone at all: "persona", "gato", "amigo"; empty with
-  /// the cats when the silent piece is somebody ([named]: a mouse, a
-  /// kitten), which the sentence counts and "gato" would leave out.
-  (String one, String many, bool fem) counted(
-    Selector s,
-    EsCast cast, {
-    bool named = false,
-  }) {
+  /// gato"). For anyone at all: "persona", "gato", "amigo". A statement
+  /// that counts the mouse too says "Contando el ratón" and no noun.
+  (String one, String many, bool fem) counted(Selector s, EsCast cast) {
     if (s.gender == Gender.male) {
       return switch (cast) {
         EsCast.people => ('hombre', 'hombres', false),
-        EsCast.cats => ('macho', 'machos', false),
+        EsCast.cats => ('gato macho', 'gatos machos', false),
         EsCast.christmas => ('chico', 'chicos', false),
       };
     }
     if (s.gender == Gender.female) {
       return switch (cast) {
         EsCast.people => ('mujer', 'mujeres', true),
-        EsCast.cats => ('hembra', 'hembras', true),
+        EsCast.cats => ('gata', 'gatas', true),
         EsCast.christmas => ('chica', 'chicas', true),
       };
     }
     return switch (cast) {
       EsCast.people => ('persona', 'personas', true),
-      EsCast.cats => named ? ('', '', false) : ('gato', 'gatos', false),
+      EsCast.cats => ('gato', 'gatos', false),
       EsCast.christmas => ('amigo', 'amigos', false),
     };
   }
@@ -254,9 +281,9 @@ mixin EsStatements on WordingBase, EsNames, EsCommon {
 
   /// The sentence shown to the player for [clue], in the story of [mode].
   ///
-  /// When the silent piece is a thing (a wallet, a star) and not
-  /// somebody, every statement that counts it says so, as English does:
-  /// `Clue.holds` counts the thing.
+  /// The silent piece is a thing (a wallet, a star, the mouse since
+  /// 2026-12-03): every statement that counts it says so, as English
+  /// does, because `Clue.holds` counts it.
   @override
   String clue(CaseDef c, Clue clue, Mode mode, [Find? about]) =>
       finish(sentence(c, clue, mode, about));
@@ -266,14 +293,15 @@ mixin EsStatements on WordingBase, EsNames, EsCommon {
   String sentence(CaseDef c, Clue clue, Mode mode, Find? about) {
     final find = about ?? findOf(c, mode);
     final cast = castOf(c, mode);
-    // "la cartera", or null when the silent piece is somebody.
-    final thingNoun = find.named ? null : findWords(find).noun;
-    final thing = thingNoun?.withEl;
+    // "la cartera", "el ratón": the silent piece is a thing to every
+    // sentence (GEN-059; the mouse too since 2026-12-03).
+    final thingNoun = findWords(find).noun;
+    final thing = thingNoun.withEl;
     const was = 'estaba';
     // "**Ben**", "la **cartera**"; after "de": "de **Ben**", "del
     // **collar**".
     String named(int p, {bool de = false}) {
-      if (thingNoun != null && p == c.silent) {
+      if (p == c.silent) {
         return '${de ? thingNoun.del : thingNoun.el} **${thingNoun.word}**';
       }
       final who = '**${personName(c.people[p])}**';
@@ -341,38 +369,32 @@ mixin EsStatements on WordingBase, EsNames, EsCommon {
         }
       case Alone():
         final alone = '**${term('alone', female ? 'sola' : 'solo')}**';
-        return thing == null
-            ? 'Estaba $alone en su $zona.'
-            : 'Estaba $alone en su $zona; $thing no $was allí.';
+        return 'Estaba $alone en su $zona; $thing no $was allí.';
       case AloneWith(:final List<int> others):
-        final gone = thing == null || others.contains(c.silent)
-            ? '.'
-            : '; $thing no $was allí.';
+        final gone = others.contains(c.silent) ? '.' : '; $thing no $was allí.';
         return 'Estaba **${term('alonewith', 'a solas con')}** '
             '${joined(others.map(named).toList(), 'y')} en su $zona$gone';
       case Others(who: final Selector sel, :final int count):
         final more = term('others', 'más');
         // Only "anyone at all" counts the thing: it is no man and no
         // woman.
-        if (thing != null && sel.gender == null && sel.trait == null) {
+        if (sel.gender == null && sel.trait == null) {
           return count == 0
               ? 'En su $zona no había **nadie** $more; $thing tampoco '
                     '$was allí.'
               : 'Contando $thing, en su $zona había exactamente **$count** '
                     '$more.';
         }
-        final (one, many, fem) = counted(sel, cast, named: find.named);
+        final (one, many, fem) = counted(sel, cast);
         final wears = sel.trait == null
             ? ''
             : ' ${worn(sel.trait!, without: sel.negate)}';
         if (count == 0) {
-          return one.isEmpty || (sel.trait == null && sel.gender == null)
-              ? 'En su $zona no había **nadie** $more$wears.'
-              : 'En su $zona no había **${fem ? 'ninguna' : 'ningún'}** '
-                    '$one $more$wears.';
+          return 'En su $zona no había **${fem ? 'ninguna' : 'ningún'}** '
+              '$one $more$wears.';
         }
-        final noun = one.isEmpty ? '' : '${count == 1 ? one : many} ';
-        return 'En su $zona había exactamente **$count** $noun$more$wears.';
+        final noun = count == 1 ? one : many;
+        return 'En su $zona había exactamente **$count** $noun $more$wears.';
       case OnlyOne(:final CellTest test):
         final unique = '**${term('only', female ? 'única' : 'único')}**';
         final only = switch (cast) {
@@ -381,48 +403,28 @@ mixin EsStatements on WordingBase, EsNames, EsCommon {
                 '${phrase(c, test)}',
           _ => 'Era ${female ? 'la' : 'el'} $unique que ${phrase(c, test)}',
         };
-        return thing == null
-            ? '$only.'
-            : '$only; $thing ${phrase(c, test, neg: true)}.';
+        return '$only; $thing ${phrase(c, test, neg: true)}.';
       case AllOthers(:final CellTest test):
         // "Everyone except her was not in the Kitchen" is "Nobody except
         // her was in the Kitchen".
         if (test case Not(:final CellTest inner)) {
           return '**${term('except', 'Nadie excepto')}** $el '
-              '${phrase(c, inner)}'
-              '${thing == null ? '' : ', y $thing tampoco'}.';
+              '${phrase(c, inner)}, y $thing tampoco.';
         }
-        return '**${term('except', 'Todos excepto')}** $el'
-            '${thing == null ? '' : ', y también $thing,'} '
-            '${phrase(c, test, plural: true)}.';
+        return '**${term('except', 'Todos excepto')}** $el, y también '
+            '$thing, ${phrase(c, test, plural: true)}.';
       case Count(:final CellTest test, :final int count):
         // "Exactly 0 people were ..." is "Nobody was ...".
         if (count == 0 && test is! Not) {
-          final none = '**${term('general', 'Nadie')}** ${phrase(c, test)}';
-          return thing == null ? '$none.' : '$none, y $thing tampoco.';
+          return '**${term('general', 'Nadie')}** ${phrase(c, test)}, y '
+              '$thing tampoco.';
         }
-        final (one, many, _) = counted(
-          const Selector.any(),
-          cast,
-          named: find.named,
-        );
-        final noun = one.isEmpty ? '' : ' ${count == 1 ? one : many}';
-        final they = thing == null
-            ? '${term('general', 'Exactamente')} **$count**$noun'
-            : 'Contando $thing, ${term('general', 'exactamente')} **$count**';
+        final they =
+            'Contando $thing, ${term('general', 'exactamente')} **$count**';
         return '$they ${phrase(c, test, plural: count != 1)}.';
       case More(:final int more, :final int fewer):
-        final (_, many, _) = counted(
-          const Selector.any(),
-          cast,
-          named: find.named,
-        );
-        return thing == null
-            ? 'Había **${term('general', 'más')}**'
-                  '${many.isEmpty ? '' : ' $many'} '
-                  '${inArea(c, more)} que ${inArea(c, fewer)}.'
-            : 'Contando $thing, había **${term('general', 'más')}** '
-                  '${inArea(c, more)} que ${inArea(c, fewer)}.';
+        return 'Contando $thing, había **${term('general', 'más')}** '
+            '${inArea(c, more)} que ${inArea(c, fewer)}.';
       case Group(who: final Selector sel, :final CellTest test):
         // "Every man was not in the Kitchen" is "No man was in the
         // Kitchen".

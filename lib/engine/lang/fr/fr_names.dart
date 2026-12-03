@@ -17,19 +17,37 @@ import '../words.dart';
 // Typography and elision
 // ---------------------------------------------------------------------
 
-/// French typography: the apostrophe is the typographic one, and a
-/// no-break space (U+00A0) stands before ":", ";", "?" and "!" and inside
-/// the guillemets. Every font of the game has these glyphs (checked on the
-/// files, 2026-12-01); the narrow no-break space U+202F is in none of
-/// them, so it is not used.
+/// French typography: the apostrophe is the typographic one; a narrow
+/// no-break space (U+202F) stands before ":", ";", "?" and "!", and a
+/// no-break space (U+00A0) inside the guillemets; a number is tied to the
+/// word before it ("ligne 3", "exactement **2**") and to the word after
+/// it ("3 pas"); "Rez-de-chaussée" takes no-break hyphens (U+2011).
+///
+/// 2026-12-03 (tutorial audit A6, findings_fr.md): the French reader saw
+/// "la ligne / 1." and "à 3 / pas." split over two lines, the space before
+/// ":" drawn as wide as two, and "(Rez-de- / chaussée)" broken on a card.
+/// None of the four fonts has U+202F or U+2011 (checked on the files,
+/// 2026-12-03): the phone draws those two from its own font. Until
+/// 2026-12-03 a plain no-break space stood before ":" for that reason; to
+/// be seen on a phone (TODO 142).
 String frTypo(String s) => s
     .replaceAll("'", '’')
-    .replaceAll(' :', ' :')
-    .replaceAll(' ;', ' ;')
-    .replaceAll(' ?', ' ?')
-    .replaceAll(' !', ' !')
-    .replaceAll('« ', '« ')
-    .replaceAll(' »', ' »');
+    .replaceAll(' :', '\u202F:')
+    .replaceAll(' ;', '\u202F;')
+    .replaceAll(' ?', '\u202F?')
+    .replaceAll(' !', '\u202F!')
+    .replaceAll('« ', '«\u00A0')
+    .replaceAll(' »', '\u00A0»')
+    .replaceAll('ez-de-chauss', 'ez\u2011de\u2011chauss')
+    .replaceAll(_beforeNumber, '\u00A0')
+    .replaceAll(_afterNumber, '\u00A0');
+
+/// A space before a number, bold or not: "ligne 3", "exactement **2**".
+final RegExp _beforeNumber = RegExp(r' (?=(\*\*)?\d)');
+
+/// A space between a number and the word after it: "3 pas", "**2**
+/// autres".
+final RegExp _afterNumber = RegExp(r'(?<=\d(\*\*)?) (?=[a-zA-Zà-ÿœ])');
 
 const String _vowels = 'aeiouàâäéèêëîïôöùûüœæ';
 
@@ -46,6 +64,23 @@ bool frElides(String word, {bool aspirated = false}) {
 /// "de " or "d'" before [word].
 String frDe(String word, {bool aspirated = false}) =>
     frElides(word, aspirated: aspirated) ? "d'" : 'de ';
+
+/// The Christmas cast said in French (owner, 2026-12-03): the name each
+/// is called by in a French home, tied by a no-break space so that it is
+/// never split over two lines.
+const Map<String, String> frCast = <String, String>{
+  'Santa': 'Père Noël',
+  'Mrs Claus': 'Mère Noël',
+};
+
+/// "de " before a name, "d'" before one with a vowel; "du Père Noël" and
+/// "de la Mère Noël", who are said with their article after "de"
+/// (2026-12-03).
+String frDeName(String name) => name.startsWith('Père')
+    ? 'du '
+    : name.startsWith('Mère')
+    ? 'de la '
+    : frDe(name);
 
 /// "que " or "qu'" before [word].
 String frQue(String word, {bool aspirated = false}) =>
@@ -184,7 +219,9 @@ const Map<String, FrNoun> frObjects = <String, FrNoun>{
   'rug': FrNoun('tapis', _m),
   'table': FrNoun('table', _f),
   'shelf': FrNoun('étagère', _f),
-  'plant': FrNoun('plante', _f),
+  // "Plante en pot" since 2026-12-03 (problem 49, owner: a fir tree is a
+  // plant too).
+  'plant': FrNoun('plante en pot', _f),
   'tree': FrNoun('arbre', _m),
   'car': FrNoun('voiture', _f),
   'long table': FrNoun('longue table', _f),
@@ -252,6 +289,26 @@ const Map<String, FrNoun> frObjects = <String, FrNoun>{
   'beach grass': FrNoun("touffe d'oyat", _f),
   'lane rope': FrNoun("ligne d'eau", _f),
   'ball basket': FrNoun('chariot à ballons', _m),
+  // The kinds drawn on the night of 2026-12-02, in the packs since
+  // 2026-12-03: agent drafts (TODO 142, 183).
+  'tool bench': FrNoun('banc à outils', _m),
+  'drying rack': FrNoun('séchoir à jouets', _m),
+  'snow bank': FrNoun('congère', _f),
+  'food bowl': FrNoun('gamelle', _f),
+  'cat bed': FrNoun('panier pour chat', _m),
+  'scratching post': FrNoun('griffoir', _m),
+  'cardboard box': FrNoun('carton', _m),
+  'cat tunnel': FrNoun('tunnel pour chat', _m),
+  'chimney': FrNoun('conduit de cheminée', _m),
+  'skylight': FrNoun('lucarne', _f),
+  // Drawn in every way they lie on 2026-12-03 (docs/Art.md 12.27), in
+  // the packs since: agent drafts (TODO 142).
+  'ice sculpture': FrNoun('sculpture de glace', _f),
+  'coal heap': FrNoun('tas de charbon', _m),
+  'stalagmites': FrNoun('stalagmites', _fp),
+  'cat tree': FrNoun('arbre à chat', _m),
+  'window seat': FrNoun('banquette de fenêtre', _f),
+  'washing line': FrNoun('corde à linge', _f),
   'bus': FrNoun('bus', _m),
   'hay bale': FrNoun('botte de foin', _f),
   'tractor': FrNoun('tracteur', _m),
@@ -298,6 +355,16 @@ const Map<String, FrNoun> frObjects = <String, FrNoun>{
   'beanbag': FrNoun('pouf', _m),
   'printer': FrNoun('imprimante', _f),
   'bunk': FrNoun('couchette', _f),
+  // The kinds DATA put in the packs on the evening of 2026-12-03: agent
+  // drafts (TODO 142). The snow toboggan is "luge en bois": "toboggan" is
+  // the playground slide's word and "luge" the sledge's.
+  'bunk berth': FrNoun('lit superposé', _m),
+  'seat pair table': FrNoun('siège à tablette', _m),
+  'luggage rack': FrNoun('porte-bagages', _m),
+  'dining table': FrNoun('table de repas', _f),
+  'reception desk': FrNoun("comptoir d'accueil", _m),
+  'feed bin': FrNoun('coffre à grain', _m),
+  'toboggan': FrNoun('luge en bois', _f),
   'locker': FrNoun('casier', _m),
   'trophy': FrNoun('trophée', _m),
   'speaker': FrNoun('enceinte', _f),
@@ -333,7 +400,9 @@ const Map<String, FrArea> frAreas = <String, FrArea>{
   'Bedroom': FrArea('Chambre', _f),
   'Bathroom': FrArea('Salle de bain', _f),
   'Living Room': FrArea('Salon', _m),
-  'Hall': FrArea('Hall', _m, 'dans', true),
+  // "Entrée" since 2026-12-03 (owner): the Lobby keeps "Hall", and two
+  // areas no longer read the same.
+  'Hall': FrArea('Entrée', _f),
   'Garden': FrArea('Jardin', _m),
   'Garage': FrArea('Garage', _m),
   'Sand': FrArea('Sable', _m, 'sur'),
@@ -439,7 +508,8 @@ const Map<String, FrArea> frAreas = <String, FrArea>{
   'Backstage': FrArea('Coulisses', _fp),
   'Practice Room': FrArea('Entraînement', _m, 'à'),
   'Snack Bar': FrArea('Snack', _m, 'à'),
-  'Entrance': FrArea('Entrée', _f, 'à'),
+  // "Sas d'entrée" since 2026-12-03: "Entrée" is the Hall's (owner).
+  'Entrance': FrArea("Sas d'entrée", _m),
   'Commentary Box': FrArea('Cabine', _f),
   'Stairwell': FrArea('Escalier', _m),
   'Flat 1': FrArea('Appartement 1', _m),
@@ -541,6 +611,9 @@ const Map<String, FrArea> frAreas = <String, FrArea>{
   'Fire Escape': FrArea('Escalier de secours', _m, 'sur'),
   'Pine Forest': FrArea('Forêt de pins', _f),
   'Reading Nook': FrArea('Coin lecture', _m),
+  'Nap Room': FrArea('Salle de sieste', _f),
+  'Play Room': FrArea('Salle de jeux', _f),
+  'Roofs': FrArea('Toits', _mp, 'sur'),
   'Sledge Hill': FrArea('Pente de luge', _f, 'sur'),
   'Snowy Garden': FrArea('Jardin enneigé', _m),
   'Snowy Lawn': FrArea('Pelouse enneigée', _f, 'sur'),
@@ -691,11 +764,7 @@ const Map<String, FrFind> frFinds = <String, FrFind>{
     'a trouvé',
   ),
   'feather_toy': FrFind(FrNoun('jouet à plumes', _m), 'caché', 'a trouvé'),
-  'treat_bag': FrFind(
-    FrNoun('sachet de friandises', _m),
-    'caché',
-    'a trouvé',
-  ),
+  'treat_bag': FrFind(FrNoun('sachet de friandises', _m), 'caché', 'a trouvé'),
   'sardine_tin': FrFind(FrNoun('boîte de sardines', _f), 'cachée', 'a trouvé'),
   'sock': FrFind(FrNoun('chaussette', _f), 'perdue', 'a trouvé'),
 };
@@ -1096,7 +1165,7 @@ const Map<String, FrNoun> frTitleNouns = <String, FrNoun>{
   'Double-Decker': FrNoun('Bus à étage', _m),
   'Crumpet': FrNoun('Crumpet', _m),
   'Raincoat': FrNoun('Imperméable', _m),
-  'Pocket Watch': FrNoun('Montre à gousset', _f),
+  'Pocket Watch': FrNoun('Montre', _f),
   'Guardsman': FrNoun('Garde royal', _m),
   'Telephone': FrNoun('Téléphone', _m),
   'Scone': FrNoun('Scone', _m),
@@ -1116,16 +1185,26 @@ const Map<String, FrNoun> frTitleNouns = <String, FrNoun>{
   // Petit Train", "Le Train doré").
   'Toy Train': FrNoun('Train', _m),
   'Toy Drum': FrNoun('Tambour', _m),
+  // What is stolen: a Detective title names it since 2026-12-03 ("The
+  // Sparkling Ruby"; GEN-033; agent drafts, TODO 142). Key, Pocket
+  // Watch and Painting are above.
+  'Ruby': FrNoun('Rubis', _m),
+  'Wallet': FrNoun('Portefeuille', _m),
+  'Necklace': FrNoun('Collier', _m),
+  'Crown': FrNoun('Couronne', _f),
+  'Gold Coin': FrNoun("Pièce d'or", _f),
+  'Diamond Ring': FrNoun('Bague', _f),
+  'Piggy Bank': FrNoun('Tirelire', _f),
   // What the cats find: a Cats title names it ("The Sleepy Mouse";
   // 2026-12-02, draft, TODO 142). Short, as a title has its own adjective.
   'Mouse': FrNoun('Souris', _f),
   'Kitten': FrNoun('Chaton', _m),
   'Fish': FrNoun('Poisson', _m),
   'Ball of Wool': FrNoun('Pelote', _f),
-  'Toy Bird': FrNoun('Oiseau en peluche', _m),
+  'Toy Bird': FrNoun('Oiseau-jouet', _m),
   'Collar Bell': FrNoun('Clochette', _f),
   'Feather Toy': FrNoun('Jouet à plumes', _m),
-  'Cat Treat Bag': FrNoun('Sachet de friandises', _m),
+  'Cat Treat Bag': FrNoun('Friandise', _f),
   'Sardine Tin': FrNoun('Boîte de sardines', _f),
   'Sock': FrNoun('Chaussette', _f),
 };
@@ -1148,9 +1227,11 @@ mixin FrCommon on WordingBase {
   }
 
   /// "colonne 2, ligne 3": the column first, as in English (APP-GAM-014).
-  /// It stands after "la case" in a sentence and alone on a card.
+  /// It stands after "la case" in a sentence and alone on a card. Each
+  /// number is tied to its word (2026-12-03, as [frTypo] does): a lesson
+  /// puts the square into its line after the typography.
   @override
-  String squareName(int col, int row) => 'colonne ${col + 1}, ligne ${row + 1}';
+  String squareName(int col, int row) => 'colonne ${col + 1}, ligne ${row + 1}';
 
   /// The grid [g] of case [c]: "Étage".
   String gridName(CaseDef c, int g) => name(NameKind.grid, c.grids[g].label);
@@ -1171,9 +1252,11 @@ mixin FrCommon on WordingBase {
   String nobodyNear(CaseDef c, Mode mode, {bool first = true}) =>
       first ? 'Aucun' : 'aucun';
 
-  /// True when person [p] is a thing in the silent place.
-  bool isThing(CaseDef c, int p, Mode mode) =>
-      p == c.silent && !findOf(c, mode).named;
+  /// True when person [p] is the silent piece, said as a thing: "la
+  /// souris" as "le rubis" (tutorial audit B1, owner 2026-12-03; until
+  /// then the mouse and the kitten were called by the silent piece's
+  /// name, "Vera").
+  bool isThing(CaseDef c, int p, Mode mode) => p == c.silent;
 
   /// True when the piece is spoken of in the feminine: a woman, a female
   /// cat, or a thing whose noun is feminine.
@@ -1194,7 +1277,7 @@ mixin FrCommon on WordingBase {
   String pieceDe(CaseDef c, int p, Mode mode) {
     if (!isThing(c, p, mode)) {
       final who = personName(c.people[p]);
-      return '${frDe(who)}**$who**';
+      return '${frDeName(who)}**$who**';
     }
     final noun = findEntry(findOf(c, mode)).noun;
     return '${noun.du}**${noun.word}**';
@@ -1203,6 +1286,11 @@ mixin FrCommon on WordingBase {
   /// The lost thing a Christmas case puts in the silent place has a name
   /// in the list of people ("Star"): it is said in French ("Étoile").
   /// Everybody else keeps their name, and so their letter.
+  ///
+  /// Santa and Mrs Claus are "Père Noël" and "Mère Noël", each tied by a
+  /// no-break space (owner, 2026-12-03, decisions.md; until then they kept
+  /// their English names). [Person.name] stays English: the heads are
+  /// found by it, and the disc letters (S, M) are the person's id.
   @override
   String personName(Person person) {
     if (person.isSilent && person.id == lostId) {
@@ -1210,7 +1298,7 @@ mixin FrCommon on WordingBase {
       final found = frLost[key];
       if (found != null) return frTypo(capital(found.noun.word));
     }
-    return person.name;
+    return frCast[person.name] ?? person.name;
   }
 }
 
@@ -1351,5 +1439,12 @@ mixin FrNames on WordingBase, FrCommon {
         ? 'La '
         : 'Le ';
     return frTypo('$article$rest');
+  }
+
+  /// "Le Rubis étrange dans la Boulangerie" (GEN-033; draft, TODO 142).
+  @override
+  String titleIn(String title, String area) {
+    final a = frAreas[area];
+    return a == null ? '$title ($area)' : '$title ${a.inWord}';
   }
 }

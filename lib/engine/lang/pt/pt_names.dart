@@ -84,7 +84,9 @@ const Map<String, N> brObjects = <String, N>{
   'rug': ('tapete', 'm'),
   'table': ('mesa', 'f'),
   'shelf': ('prateleira', 'f'),
-  'plant': ('planta', 'f'),
+  // A potted plant since 2026-12-03 (owner, problem 49: the fir tree is a
+  // plant too; the same in every language). Draft, TODO 142.
+  'plant': ('planta em vaso', 'f'),
   'tree': ('árvore', 'f'),
   'car': ('carro', 'm'),
   'long table': ('mesa comprida', 'f'),
@@ -152,6 +154,36 @@ const Map<String, N> brObjects = <String, N>{
   'beach grass': ('capim de duna', 'm'),
   'lane rope': ('corda de raia', 'f'),
   'ball basket': ('carrinho de bolas', 'm'),
+  // The kinds drawn on the night of 2026-12-02, in the packs since
+  // 2026-12-03: agent drafts (TODO 142, 183).
+  'tool bench': ('bancada de ferramentas', 'f'),
+  'drying rack': ('secador de brinquedos', 'm'),
+  'snow bank': ('banco de neve', 'm'),
+  'food bowl': ('tigela de comida', 'f'),
+  'cat bed': ('caminha de gato', 'f'),
+  'scratching post': ('arranhador', 'm'),
+  'cardboard box': ('caixa de papelão', 'f'),
+  'cat tunnel': ('túnel para gatos', 'm'),
+  'chimney': ('chaminé', 'f'),
+  'skylight': ('claraboia', 'f'),
+  // Drawn in every way they lie on 2026-12-03 (docs/Art.md 12.27), in
+  // the packs since: agent drafts (TODO 142).
+  'ice sculpture': ('escultura de gelo', 'f'),
+  'coal heap': ('monte de carvão', 'm'),
+  'stalagmites': ('estalagmites', 'fp'),
+  'cat tree': ('árvore para gatos', 'f'),
+  'window seat': ('banco de janela', 'm'),
+  'washing line': ('varal', 'm'),
+  // The kinds DATA put in the packs on the evening of 2026-12-03 (the
+  // train's own objects, problems 52 and 60, and three more): agent
+  // drafts (TODO 142).
+  'bunk berth': ('leito', 'm'),
+  'seat pair table': ('banco com mesinha', 'm'),
+  'luggage rack': ('bagageiro', 'm'),
+  'dining table': ('mesa de jantar', 'f'),
+  'reception desk': ('balcão de recepção', 'm'),
+  'feed bin': ('caixa de ração', 'f'),
+  'toboggan': ('tobogã', 'm'),
   'bus': ('ônibus', 'm'),
   'hay bale': ('fardo de feno', 'm'),
   'tractor': ('trator', 'm'),
@@ -242,7 +274,10 @@ const Map<String, N> brAreas = <String, N>{
   // ("hall de entrada"). A school's hall is where everybody gathers and a
   // museum's is the large room one comes into: each has its own word
   // since a name is asked for with its place (2026-12-01).
-  'Hall': ('Hall', 'm'),
+  // "Entrada" since 2026-12-03 (owner, 2026-12-03: "Hall" was the one
+  // English area name), kept apart from the Lobby's "Saguão" (pt-PT
+  // "Átrio").
+  'Hall': ('Entrada', 'f'),
   'school|Hall': ('Salão', 'm'),
   'museum|Hall': ('Saguão', 'm'),
   'Garden': ('Jardim', 'm'),
@@ -476,6 +511,9 @@ const Map<String, N> brAreas = <String, N>{
   'Fire Escape': ('Escada de Incêndio', 'f'),
   'Pine Forest': ('Pinhal', 'm'),
   'Reading Nook': ('Cantinho de Leitura', 'm'),
+  'Nap Room': ('Sala da Sesta', 'f'),
+  'Play Room': ('Sala de Brincar', 'f'),
+  'Roofs': ('Telhados', 'mp'),
   'Sledge Hill': ('Ladeira dos Trenós', 'f'),
   'Snowy Garden': ('Jardim Nevado', 'm'),
   'Snowy Lawn': ('Gramado Nevado', 'm'),
@@ -628,6 +666,9 @@ const Map<String, N> brFinds = <String, N>{
 const Map<String, N> brLost = <String, N>{
   'present': ('presente', 'm'),
   'star': ('estrela', 'f'),
+  // The lost sleigh bell is "guizo"; the school "Bell" of a title is
+  // "sino" (brTitleNouns). Two words on purpose, easy to mix up (tutorial
+  // audit, Christmas L13, 2026-12-03).
   'bell': ('guizo', 'm'),
   'mitten': ('luva', 'f'),
   'candy_cane': ('bengala doce', 'f'),
@@ -713,6 +754,7 @@ const Map<String, N> brTitleNouns = <String, N>{
   'Satchel': ('pasta', 'f'),
   'Ruler': ('régua', 'f'),
   'Homework': ('dever de casa', 'm'),
+  // The school bell; the lost sleigh bell is "guizo" (brLost).
   'Bell': ('sino', 'm'),
   'Notebook': ('caderno', 'm'),
   'Chalk': ('giz', 'm'),
@@ -947,7 +989,7 @@ const Map<String, N> brTitleNouns = <String, N>{
   'Double-Decker': ('ônibus de dois andares', 'm'),
   'Crumpet': ('pãozinho', 'm'),
   'Raincoat': ('capa de chuva', 'f'),
-  'Pocket Watch': ('relógio de bolso', 'm'),
+  'Pocket Watch': ('relógio', 'm'),
   'Guardsman': ('guarda real', 'm'),
   'Telephone': ('telefone', 'm'),
   'Scone': ('bolinho', 'm'),
@@ -960,21 +1002,31 @@ const Map<String, N> brTitleNouns = <String, N>{
   'Star': ('estrela', 'f'),
   'Sleigh Bell': ('guizo', 'm'),
   'Mitten': ('luva', 'f'),
-  'Candy Cane': ('bengala doce', 'f'),
+  'Candy Cane': ('bengalinha', 'f'),
   'Snow Globe': ('globo de neve', 'm'),
   'Stocking': ('meia de Natal', 'f'),
-  'Toy Train': ('trem de brinquedo', 'm'),
-  'Toy Drum': ('tambor de brinquedo', 'm'),
+  'Toy Train': ('trenzinho', 'm'),
+  'Toy Drum': ('tamborzinho', 'm'),
+  // What is stolen: a Detective title names it since 2026-12-03 ("The
+  // Sparkling Ruby"; GEN-033; agent drafts, TODO 142). Key, Pocket
+  // Watch and Painting are above.
+  'Ruby': ('rubi', 'm'),
+  'Wallet': ('carteira', 'f'),
+  'Necklace': ('colar', 'm'),
+  'Crown': ('coroa', 'f'),
+  'Gold Coin': ('moeda de ouro', 'f'),
+  'Diamond Ring': ('anel', 'm'),
+  'Piggy Bank': ('cofrinho', 'm'),
   // What the cats find: a Cats title names it ("The Sleepy Mouse";
   // 2026-12-02, draft, TODO 142).
   'Mouse': ('ratinho', 'm'),
   'Kitten': ('gatinho', 'm'),
   'Fish': ('peixe', 'm'),
   'Ball of Wool': ('novelo de lã', 'm'),
-  'Toy Bird': ('passarinho de brinquedo', 'm'),
-  'Collar Bell': ('sininho da coleira', 'm'),
-  'Feather Toy': ('brinquedo de penas', 'm'),
-  'Cat Treat Bag': ('saquinho de petiscos', 'm'),
+  'Toy Bird': ('passarinho', 'm'),
+  'Collar Bell': ('sininho', 'm'),
+  'Feather Toy': ('penacho', 'm'),
+  'Cat Treat Bag': ('petisco', 'm'),
   'Sardine Tin': ('lata de sardinha', 'f'),
   'Sock': ('meia', 'f'),
 };
@@ -1181,4 +1233,12 @@ mixin PtNames on WordingBase {
     if (n == null || a == null) return 'The $adjective $noun';
     return titleOf(n, a);
   }
+  /// "O rubi curioso na Padaria" (GEN-033; draft, TODO 142).
+  @override
+  String titleIn(String title, String area) {
+    final n = noun(NameKind.area, area);
+    if (n == null) return '$title ($area)';
+    return '$title ${contrair('em', artigo(n))} ${n.$1}';
+  }
+
 }

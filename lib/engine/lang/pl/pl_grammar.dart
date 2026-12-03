@@ -84,6 +84,20 @@ String zPrep(String word) {
   return vowels.contains(rest[0]) ? 'z' : 'ze';
 }
 
+/// A one-letter word (w, z, i, a, o, u) standing alone, perhaps closed by
+/// a bold or link mark, and the space after it.
+final RegExp _oneLetter = RegExp(
+  r'(?<![\p{L}\p{N}])([aiouwzAIOUWZ])((?:\*\*|\]\])*) ',
+  unicode: true,
+);
+
+/// [s] with every one-letter word tied to the next by a no-break space
+/// (U+00A0): Polish typography leaves no "w", "z", "i", "a", "o" or "u"
+/// at the end of a line (tutorial audit, Polish reader, 2026-12-03;
+/// A6). Said of lessons, statements and hints.
+String plTie(String s) =>
+    s.replaceAllMapped(_oneLetter, (Match m) => '${m.group(1)}${m.group(2)} ');
+
 /// A noun with its six cases and its gender: what the game is about (a
 /// wallet, a mouse, a star).
 class Noun {
@@ -206,7 +220,9 @@ const Counted kot = Counted(G.m, 'kot', 'kota', 'kota', 'koty', 'kotów');
 /// silent place: the rules count it too and it is no cat, but it is a
 /// "zwierzak" (2026-12-01, the owner's ruling that a counted mouse is not
 /// called a cat; Portuguese and Romanian say "animal"). Declined as
-/// "kot".
+/// "kot". Since 2026-12-03 the statement also says that it counts the
+/// mouse: "Licząc też myszkę, dokładnie 3 zwierzaki były w holu."
+/// (tutorial audit B1/B2, owner: "Cat cards say it").
 const Counted zwierzak = Counted(
   G.m,
   'zwierzak',
@@ -240,26 +256,28 @@ const Counted kobieta = Counted(
   'kobiety',
   'kobiet',
 );
-// The males and the females of the cats' story: "samiec" and "samica",
-// the words for any animal (2026-12-01; until then "kocur" and "kotka").
-// A statement about the males counts the mouse when it is one, and a
-// mouse is no "kocur"; the other languages say "male" and "female" too
-// (macho, mâle, mascul).
-const Counted samiec = Counted(
+// The males and the females of the cats' story: "kocur" and "kotka"
+// (owner, 2026-12-03: softer words, tom / she-cat style; tutorial audit
+// D3). From 2026-12-01 to 2026-12-03 they were "samiec" and "samica",
+// chosen because a statement about the males then counted the mouse;
+// since 2026-12-02 a statement about a sex never counts it (GEN-059), so
+// "kocur" is true of everyone it counts. Before 2026-12-01 they were
+// "kocur" and "kotka" too.
+const Counted kocur = Counted(
   G.m,
-  'samiec',
-  'samca',
-  'samca',
-  'samce',
-  'samców',
+  'kocur',
+  'kocura',
+  'kocura',
+  'kocury',
+  'kocurów',
 );
-const Counted samica = Counted(
+const Counted kotka = Counted(
   G.f,
-  'samica',
-  'samicy',
-  'samicę',
-  'samice',
-  'samic',
+  'kotka',
+  'kotki',
+  'kotkę',
+  'kotki',
+  'kotek',
 );
 const Counted pan = Counted(
   G.m,

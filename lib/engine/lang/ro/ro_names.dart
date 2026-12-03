@@ -19,6 +19,7 @@
 // ignore_for_file: lines_longer_than_80_chars
 library;
 
+import '../../model.dart';
 import '../base.dart';
 import '../words.dart';
 import 'ro_titles.dart';
@@ -80,7 +81,9 @@ const Map<String, RoNoun> roObjects = <String, RoNoun>{
   'rug': RoNoun('n', 'covor', 'covorul'),
   'table': RoNoun('f', 'masă', 'masa'),
   'shelf': RoNoun('n', 'raft', 'raftul'),
-  'plant': RoNoun('f', 'plantă', 'planta'),
+  // "Potted plant" in every language (owner, 2026-12-03, problem 49: the
+  // fir tree is a plant too).
+  'plant': RoNoun('f', 'plantă de ghiveci', 'planta de ghiveci'),
   'tree': RoNoun('m', 'copac', 'copacul'),
   'car': RoNoun('f', 'mașină', 'mașina'),
   'long table': RoNoun('f', 'masă lungă', 'masa lungă'),
@@ -148,6 +151,26 @@ const Map<String, RoNoun> roObjects = <String, RoNoun>{
   'beach grass': RoNoun('f', 'iarbă de dune', 'iarba de dune'),
   'lane rope': RoNoun('f', 'frânghie de culoar', 'frânghia de culoar'),
   'ball basket': RoNoun('n', 'coș de mingi', 'coșul de mingi'),
+  // The kinds drawn on the night of 2026-12-02, in the packs since
+  // 2026-12-03: agent drafts (TODO 142, 183).
+  'tool bench': RoNoun('n', 'banc de scule', 'bancul de scule'),
+  'drying rack': RoNoun('n', 'uscător de jucării', 'uscătorul de jucării'),
+  'snow bank': RoNoun('n', 'mal de zăpadă', 'malul de zăpadă'),
+  'food bowl': RoNoun('n', 'castron', 'castronul'),
+  'cat bed': RoNoun('n', 'culcuș de pisică', 'culcușul de pisică'),
+  'scratching post': RoNoun('m', 'stâlp de zgâriat', 'stâlpul de zgâriat'),
+  'cardboard box': RoNoun('f', 'cutie de carton', 'cutia de carton'),
+  'cat tunnel': RoNoun('n', 'tunel pentru pisici', 'tunelul pentru pisici'),
+  'chimney': RoNoun('n', 'horn', 'hornul'),
+  'skylight': RoNoun('f', 'lucarnă', 'lucarna'),
+  // Drawn in every way they lie on 2026-12-03 (docs/Art.md 12.27), in
+  // the packs since: agent drafts (TODO 142).
+  'ice sculpture': RoNoun('f', 'sculptură de gheață', 'sculptura de gheață'),
+  'coal heap': RoNoun('f', 'grămadă de cărbune', 'grămada de cărbune'),
+  'stalagmites': RoNoun('n', 'grup de stalagmite', 'grupul de stalagmite'),
+  'cat tree': RoNoun('m', 'copac pentru pisici', 'copacul pentru pisici'),
+  'window seat': RoNoun('f', 'banchetă la fereastră', 'bancheta la fereastră'),
+  'washing line': RoNoun('f', 'frânghie de rufe', 'frânghia de rufe'),
   'bus': RoNoun('n', 'autobuz', 'autobuzul'),
   'hay bale': RoNoun('n', 'balot de fân', 'balotul de fân'),
   'tractor': RoNoun('n', 'tractor', 'tractorul'),
@@ -209,6 +232,16 @@ const Map<String, RoNoun> roObjects = <String, RoNoun>{
   'rickshaw': RoNoun('f', 'ricșă', 'ricșa'),
   'mannequin': RoNoun('n', 'manechin', 'manechinul'),
   'phone box': RoNoun('f', 'cabină telefonică', 'cabina telefonică'),
+  // 2026-12-03, DATA's new kinds (draft, TODO 142). Not "pat suprapus"
+  // (the bunk), "sanie" (the sleigh) or "săniuță" (the sledge): no two
+  // objects read the same.
+  'bunk berth': RoNoun('f', 'cușetă', 'cușeta'),
+  'seat pair table': RoNoun('f', 'banchetă cu măsuță', 'bancheta cu măsuță'),
+  'luggage rack': RoNoun('n', 'raft de bagaje', 'raftul de bagaje'),
+  'dining table': RoNoun('f', 'masă de restaurant', 'masa de restaurant'),
+  'reception desk': RoNoun('n', 'birou de recepție', 'biroul de recepție'),
+  'feed bin': RoNoun('f', 'ladă cu nutreț', 'lada cu nutreț'),
+  'toboggan': RoNoun('f', 'sanie de lemn', 'sania de lemn'),
   // 2026-12-02, the new places' objects (draft, TODO 142).
   'barrier': RoNoun('f', 'barieră', 'bariera'),
   'basket': RoNoun('m', 'coș', 'coșul'),
@@ -489,6 +522,9 @@ const Map<String, RoArea> roAreas = <String, RoArea>{
   'Fire Escape': RoArea('Scară exterioară', 'pe', 'scara exterioară'),
   'Pine Forest': RoArea('Pini', 'printre', 'pini'),
   'Reading Nook': RoArea('Lectură', 'în', 'lectură', 'colțul de'),
+  'Nap Room': RoArea('Somn', 'în', 'somn', 'camera de'),
+  'Play Room': RoArea('Joacă', 'în', 'joacă', 'camera de'),
+  'Roofs': RoArea('Acoperișuri', 'pe', 'acoperișuri'),
   'Sledge Hill': RoArea('Săniuș', 'pe', 'dealul de săniuș'),
   'Snowy Garden': RoArea('Grădină', 'în', 'grădina înzăpezită'),
   'Snowy Lawn': RoArea('Peluză', 'pe', 'peluza înzăpezită'),
@@ -647,6 +683,13 @@ const Map<String, RoThing> roLost = <String, RoThing>{
   'toy_drum': RoThing(RoNoun('f', 'tobiță', 'tobița'), 'tobiței', 'tobiță', 'pierdută', 'a găsit'),
 };
 
+/// The Christmas cast whose names are Romanian (owner, 2026-12-03). Their
+/// genitives are in `RoUi.ofName`: "lui Moș Crăciun", "Mamei Crăciun".
+const Map<String, String> roCast = <String, String>{
+  'Santa': 'Moș Crăciun',
+  'Mrs Claus': 'Mama Crăciun',
+};
+
 // ---------------------------------------------------------------------
 // The mixin
 // ---------------------------------------------------------------------
@@ -654,6 +697,12 @@ const Map<String, RoThing> roLost = <String, RoThing>{
 mixin RoNames on WordingBase {
   /// [s] with a small first letter.
   String small(String s) => s.isEmpty ? s : s[0].toLowerCase() + s.substring(1);
+
+  /// Santa and Mrs Claus by their Romanian names (owner, 2026-12-03:
+  /// local in every language). `Person.name` stays English, since the
+  /// heads are found by it, and the discs keep S and M.
+  @override
+  String personName(Person person) => roCast[person.name] ?? person.name;
 
   @override
   bool knows(NameKind kind, String key) => switch (kind) {
@@ -755,4 +804,13 @@ mixin RoNames on WordingBase {
     if (a == null || n == null) return 'The $adjective $noun';
     return a.title(n, small);
   }
+  /// "Rubinul ciudat în brutărie" (GEN-033; draft, TODO 142).
+  @override
+  String titleIn(String title, String area) {
+    final a = roAreas[area];
+    if (a == null) return '$title ($area)';
+    final between = a.between.isEmpty ? '' : '${a.between} ';
+    return '$title ${a.prep} $between${a.bold}';
+  }
+
 }

@@ -57,7 +57,8 @@
 ///   thief             voleur, voleuse
 ///   person, people    personne, personnes
 ///   man, woman        homme, femme
-///   cat(s)            chat(s); a male cat "mâle", a female cat "femelle"
+///   cat(s)            chat(s); a male cat "matou", a female cat "chatte"
+///                     (owner, 2026-12-03; "mâle", "femelle" until then)
 ///   next to (the no-touch rule)   sur une case voisine
 ///   wall, outline     mur, contour
 ///   card, token       carte, pion
@@ -73,7 +74,9 @@
 /// all ages use: polite, and right for a child and for a grandparent.
 ///
 /// Typography (fr_names.dart, `frTypo`): the typographic apostrophe, a
-/// no-break space before ":", ";", "?" and "!" and inside « ».
+/// narrow no-break space before ":", ";", "?" and "!", a no-break space
+/// inside « », a number tied to its words, "Rez-de-chaussée" never split
+/// (2026-12-03, tutorial audit A6).
 library;
 
 import '../base.dart';

@@ -86,7 +86,7 @@ void main() {
         'wood', 'carpet', 'stone', 'concrete', 'cobble', 'deck', 'metal', //
         'grass', 'meadow', 'soil', 'forest', 'sand', 'rock', 'path', //
         'water', 'tile', 'snow', 'snowy_forest', 'snowy_path', 'ice', //
-        'straw', 'festive_carpet', //
+        'straw', 'festive_carpet', 'roof_tiles', //
       };
       for (final s in <SettingDef>[...catSettings, ...christmasSettings]) {
         for (final a in s.areas) {
@@ -124,14 +124,16 @@ void main() {
     });
 
     test('GEN-061 a Cats case is named after its find, the ten in equal turn, '
-        'and no two titles of the pack are the same', () {
-      final titles = <String>{};
+        'and no two titles of a level are the same', () {
       final perLevel = <String, Map<String, int>>{};
       for (final text in catPackCases) {
         final c = parseCase(text);
         final find = findOf(c, Mode.cat);
-        expect(c.title, endsWith(' ${findTitleNoun(find.name)}'), reason: c.id);
-        expect(titles.add(c.title), isTrue, reason: c.title);
+        expect(
+          c.title,
+          contains(' ${findTitleNoun(find.name)} in the '),
+          reason: c.id,
+        );
         final level = c.id.split('-')[1];
         (perLevel[level] ??= <String, int>{}).update(
           find.key,
@@ -146,6 +148,16 @@ void main() {
       expect(findTitleNoun('ball of wool'), 'Ball of Wool');
       expect(findTitleNoun('cat treat bag'), 'Cat Treat Bag');
       expect(catTitleAdjectives.toSet(), hasLength(catTitleAdjectives.length));
+      // No title twice in the pack, each names its find with an adjective
+      // that fits it and an area (GEN-033 as amended on 2026-12-03).
+      final titles = <String>{};
+      for (final pack in catPacks.values) {
+        for (final text in pack) {
+          final c = parseCase(text);
+          expect(titleFault(c), isNull, reason: c.id);
+          expect(titles.add(c.title), isTrue, reason: c.title);
+        }
+      }
     });
 
     test('GEN-061 the honest check refuses a Cats case in a Detective-only '
@@ -155,7 +167,7 @@ void main() {
       final title = readHeader(text).title;
       expect(
         checkShipped(
-          text.replaceFirst('title $title', 'title The Odd Sock'),
+          text.replaceFirst('title $title', 'title The Sleepy Sock'),
           Tier.tutorial,
         ),
         contains('does not name'),
@@ -178,11 +190,29 @@ void main() {
     test('GEN-061 a place that cannot hold two grids gives its turn to the '
         'next', () {
       final cafe = catSettings.firstWhere((SettingDef s) => s.id == 'catcafe');
-      expect(holdsShape(cafe, const <(int, int)>[(4, 4), (4, 4)]), isFalse);
-      expect(holdsShape(cafe, const <(int, int)>[(8, 8)]), isTrue);
-      final slot = catSlot(Tier.hard, 59, reseed: 0);
-      expect(slot.setting, 'rooftops');
-      for (final s in <SettingDef>[...settings, ...christmasSettings]) {
+      // While the Nap Room waited (until 2026-12-03) the Cat Cafe had two
+      // rooms upstairs, too few for a grid of four by four, and slot 59 of
+      // the hard level went to the Rooftops.
+      final before = SettingDef(
+        cafe.id,
+        cafe.name,
+        cafe.gridNames,
+        <AreaSpec>[
+          for (final a in cafe.areas)
+            if (a.name != 'Nap Room' && a.name != 'Play Room') a,
+        ],
+        cafe.kinds,
+        cafe.titles,
+      );
+      expect(holdsShape(before, const <(int, int)>[(4, 4), (4, 4)]), isFalse);
+      expect(holdsShape(before, const <(int, int)>[(8, 8)]), isTrue);
+      expect(catSlot(Tier.hard, 59, reseed: 0).setting, 'catcafe');
+      // Every place of every mode holds two grids today.
+      for (final s in <SettingDef>[
+        ...settings,
+        ...catSettings,
+        ...christmasSettings,
+      ]) {
         expect(
           holdsShape(s, const <(int, int)>[(4, 4), (4, 4)]),
           isTrue,
@@ -210,11 +240,21 @@ void main() {
   });
 
   group('GEN-064 what waits for its drawing', () {
-    const awaitedKinds = <String>{
-      'toboggan', 'snow bank', 'ice sculpture', 'feed bin', 'tool bench', //
-      'coal heap', 'cat tree', 'window seat', 'cat tunnel', 'skylight', //
-      'washing line', 'scratching post', 'cat bed', 'food bowl', //
-      'cardboard box', 'chimney', //
+    // None since the drawings of 2026-12-03 (input/new17).
+    const awaitedKinds = <String>{};
+    // Drawn on the night of 2026-12-02 (docs/Art.md 12.25) and kinds since
+    // 2026-12-03: in no place's `awaited` any more.
+    const drawnSince = <String>{
+      'snow bank', 'tool bench', 'cat tunnel', 'skylight', //
+      'scratching post', 'cat bed', 'food bowl', 'cardboard box', 'chimney', //
+      // And of 2026-12-03 (docs/Art.md 12.27).
+      'ice sculpture', 'coal heap', 'stalagmites', 'cat tree', //
+      'window seat', 'washing line', //
+      // And of the afternoon of 2026-12-03 (input/new17): the train's own
+      // (owner, problems 52 and 60), the toboggan, the feed bin and the
+      // hotel's reception desk.
+      'bunk berth', 'seat pair table', 'luggage rack', 'dining table', //
+      'toboggan', 'feed bin', 'reception desk', //
     };
 
     test('GEN-064 the awaited kinds have codes of their own and are listed '
@@ -247,7 +287,7 @@ void main() {
       expect(seen, awaitedKinds);
       // Their shapes and meanings, as the art plan of 2026-12-02 has them.
       KindSpec spec(String name) => allSettings
-          .expand((SettingDef s) => s.awaited)
+          .expand((SettingDef s) => <KindSpec>[...s.awaited, ...s.kinds])
           .firstWhere((KindSpec k) => k.name == name);
       for (final name in <String>['window seat', 'toboggan', 'cat bed']) {
         expect(spec(name).sit, isTrue, reason: name);
@@ -257,23 +297,71 @@ void main() {
       for (final name in <String>['toboggan', 'snow bank', 'ice sculpture']) {
         expect(onIce, contains(name));
       }
+      for (final name in drawnSince) {
+        expect(objectShapes(name), isNotEmpty, reason: name);
+      }
     });
 
-    test('GEN-064 the rooms that wait are the Play Room, the Nap Room and '
-        'the Roofs', () {
-      expect(
-        <String>{
-          for (final s in allSettings)
-            for (final a in s.awaitedAreas) '${s.id} ${a.name}',
-        },
-        <String>{'catcafe Play Room', 'catcafe Nap Room', 'rooftops Roofs'},
-      );
-      for (final s in allSettings) {
-        final names = <String>{for (final a in s.areas) a.name};
-        for (final a in s.awaitedAreas) {
-          expect(names, isNot(contains(a.name)), reason: s.id);
+    test('GEN-064 the train kinds have the footprints ART drew, and the two '
+        'with a back turn it to the wall', () {
+      // Owner, 2026-12-03, problems 52 and 60; drawn the same day.
+      final train = findSetting('train')!;
+      final snow = findSetting('snowtrain')!;
+      KindSpec kind(SettingDef s, String name) =>
+          s.kinds.firstWhere((KindSpec k) => k.name == name);
+      for (final s in <SettingDef>[train, snow]) {
+        for (final k in trainKinds) {
+          expect(kind(s, k.name), same(k), reason: '${s.id} ${k.name}');
         }
       }
+      KindSpec own(String name) =>
+          trainKinds.firstWhere((KindSpec k) => k.name == name);
+      expect(own('bunk berth').sit, isTrue);
+      expect(own('bunk berth').shape, Shape.two);
+      expect(own('seat pair table').sit, isTrue);
+      expect(own('seat pair table').shape, Shape.two);
+      expect(own('luggage rack').sit, isFalse);
+      expect(own('luggage rack').shape, Shape.one);
+      expect(own('dining table').sit, isFalse);
+      expect(own('dining table').shape, Shape.one);
+      expect(
+        backedKinds,
+        containsAll(<String>['bunk berth', 'seat pair table']),
+      );
+      // The Sleeper sleeps on its berths; nothing a train lists is a sofa,
+      // a bed, a rug or a long bench.
+      for (final s in <SettingDef>[train, snow]) {
+        final sleeper = s.areas.firstWhere((AreaSpec a) => a.name == 'Sleeper');
+        expect(sleeper.needs(kind(s, 'bunk berth')), isTrue);
+        for (final a in s.areas) {
+          for (final k in s.kinds.where(a.allows)) {
+            expect(
+              <String>{
+                'sofa', 'long sofa', 'bed', 'rug', 'long rug', 'long bench', //
+              },
+              isNot(contains(k.name)),
+              reason: '${s.id} ${a.name}',
+            );
+          }
+        }
+      }
+      // The Lobby's reception desk in place of the service counter.
+      final lobby = findSetting('hotel')!.areas
+          .firstWhere((AreaSpec a) => a.name == 'Lobby');
+      expect(
+        lobby.allows(kind(findSetting('hotel')!, 'reception desk')),
+        isTrue,
+      );
+    });
+
+    test('GEN-064 no room waits any more', () {
+      // The Nap Room, the Play Room and the Roofs joined their places on
+      // 2026-12-03; the trains' Sleepers waited that afternoon for their
+      // bunk berths, drawn the same day (input/new17).
+      expect(<String>{
+        for (final s in allSettings)
+          for (final a in s.awaitedAreas) '${s.id} ${a.name}',
+      }, isEmpty);
     });
 
     test('GEN-064 no pack holds an awaited kind or a room that waits', () {

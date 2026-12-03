@@ -46,12 +46,15 @@ void main() {
       'page', (tester) async {
     final entries = (await tester.runAsync(() => fontLicences().toList()))!;
     expect(entries, hasLength(4));
-    expect(<String>[for (final e in entries) e.packages.single], <String>[
-      'VT323 (font)',
-      'Jersey 15 (font)',
-      'Tiny5 (font)',
-      'Geist Pixel (font)',
-    ]);
+    expect(
+      <String>[for (final e in entries) e.packages.single],
+      <String>[
+        'VT323 (font)',
+        'Jersey 15 (font)',
+        'Tiny5 (font)',
+        'Geist Pixel (font)',
+      ],
+    );
     for (final entry in entries) {
       final text = entry.paragraphs
           .map((LicenseParagraph p) => p.text)

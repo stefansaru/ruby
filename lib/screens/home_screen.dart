@@ -56,9 +56,9 @@ class HomeScreen extends StatelessWidget {
   static Future<void> open(BuildContext context, Mode mode) {
     Progress.setMode(mode);
     Sounds.play(effectOfMode(mode));
-    return Navigator.of(context).push(
-      MaterialPageRoute<void>(builder: (_) => ModeListScreen(mode: mode)),
-    );
+    return Navigator.of(
+      context,
+    ).push(MaterialPageRoute<void>(builder: (_) => ModeListScreen(mode: mode)));
   }
 
   @override
@@ -178,7 +178,10 @@ class _ModeListScreenState extends State<ModeListScreen> {
       // In the mode's look, whatever the app's theme is at that moment.
       final look = lookFor(mode, Art.loaded.value);
       if (ModeLook.of(context) == look) return _tabs(context);
-      return Theme(data: themeFor(look), child: Builder(builder: _tabs));
+      return Theme(
+        data: themeFor(look),
+        child: Builder(builder: _tabs),
+      );
     },
   );
 
@@ -211,17 +214,25 @@ class _ModeListScreenState extends State<ModeListScreen> {
                 _PackList(pack: packs[tier.name]!, mode: mode),
             ],
           ),
-          // Always on screen, under every list (owner, 2026-12-01): it
-          // makes a case of the tab on show; on the Tutorial tab, a very
-          // easy one.
+          // Under every level's list (owner, 2026-12-01): it makes a case
+          // of the tab on show. Not under the Tutorial tab (owner,
+          // 2026-12-03: "tutorial should not have a Generate random
+          // case"; APP-GAM-008), unless a case is being made: its Cancel
+          // stays in reach.
           bottomNavigationBar: Builder(
             builder: (context) {
               final tabs = DefaultTabController.of(context);
               return ListenableBuilder(
                 listenable: tabs,
-                builder: (context, _) => _randomBar(
-                  tabs.index == 0 ? Tier.tutorial : tiers[tabs.index - 1],
-                ),
+                builder: (context, _) {
+                  final made = making;
+                  if (tabs.index == 0) {
+                    return made == null
+                        ? const SizedBox.shrink()
+                        : _randomBar(made);
+                  }
+                  return _randomBar(tiers[tabs.index - 1]);
+                },
               );
             },
           ),
@@ -341,7 +352,11 @@ class _LessonList extends StatelessWidget {
             leading: _rowNumber(context, i + 1),
             title: Text(words.caseTitle(c.id, c.title)),
             subtitle: Text(
-              lessonText(lessons[i].teaches, lessonCase(lessons[i], mode), mode),
+              lessonText(
+                lessons[i].teaches,
+                lessonCase(lessons[i], mode),
+                mode,
+              ),
             ),
             trailing: _rowEnd(solved: solved.contains(c.id)),
             onTap: () => Navigator.of(context).push(

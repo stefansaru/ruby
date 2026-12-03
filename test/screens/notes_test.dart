@@ -45,20 +45,28 @@ void main() {
     await tester.longPressAt(squareCentre(tester, c, spare));
     await tester.pumpAndSettle();
     expect(session().notes, <int>{spare});
-    // Drawn: lines in the board's black, thinner than the game's.
+    // Drawn: lines in the board's black, as wide as the game's own crosses
+    // (owner, 2026-12-03, problem 50: "look like the game's other X's"),
+    // 5 % of a square.
     final grid = find.descendant(
       of: find.byKey(const ValueKey<String>('grid-0')),
       matching: find.byType(CustomPaint),
     );
+    final shown = tester.widget<CaseGrid>(
+      find.byKey(const ValueKey<String>('grid-0')),
+    );
+    final cell = GridGeometry(
+      c.grids[0],
+      tester.getSize(find.byKey(const ValueKey<String>('grid-0'))),
+      numbers: shown.numbers,
+    ).cell;
     expect(
       grid,
       paints..something(
         (Symbol method, List<dynamic> arguments) =>
             method == #drawLine &&
             (arguments[2] as Paint).color.toARGB32() == boardInk.toARGB32() &&
-            // Thinner than a wall (9 % of a square) and than the game's
-            // cross (5 %): a square here is under 100 pixels.
-            (arguments[2] as Paint).strokeWidth < 3,
+            ((arguments[2] as Paint).strokeWidth - cell * 0.05).abs() < 0.01,
       ),
     );
     await tester.longPressAt(squareCentre(tester, c, spare));

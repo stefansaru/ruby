@@ -12,51 +12,52 @@ of wool; at Christmas one of ten things is lost (docs/features/Modes.md, GEN-042
 **Read [docs/README.md](docs/README.md) first.** It says which doc owns which subject.
 [TODO.md](TODO.md) is the only list of outstanding work.
 
-## State (2026-12-01, checked by the docs audit)
+## State (2026-12-03, after the afternoon and evening round)
 
-Built and tested (none of the 2026-12-01 builds after the hint-on-grid round has been
-seen on a phone; the phone holds the build from before the languages):
+Built and tested (none of the builds after the hint-on-grid round of 2026-12-01 has been
+seen on a phone; the phone holds the build from before the languages; what each day
+changed, down to "lift her off" and "Sleigh bell", is in docs/process/DoneLog.md):
 
 - Docs, the rules engine, both solvers, the generator.
-- The case packs, 1213 cases: 600 everyday cases in six tiers of a hundred (the
-  easiest, id `tutorial`, shown as "Very easy"; the last, id `huge`, "Very hard", grids
-  of 10 to 12), 600 Christmas cases in the same six levels with a fixed cast of twelve,
-  and the thirteen lessons. The same statements and looks (hat, glasses, scarf) in every
-  mode (GEN-042). Made again on the night of 2026-12-01 (GEN-045 to GEN-048: landmarks
-  once, objects of two or three squares, "on" is not "beside", rooms show their thing).
-- A playable draft: the case list with saved ticks and a "Generate a random case"
-  button under every tab; the Tutorial tab of thirteen lessons with a skippable
-  walkthrough (docs/features/Tutorial.md); one three-dots menu on the list and in a
-  case (`lib/screens/app_menu.dart`: mode, heads or letters, Grid numbers, Sound,
-  Language, Glossary, Licences; "How to play" is in the books only); people as whole
-  faces with no disc (APP-UX-014) or as letters on discs, the silent piece edged in gold;
-  a placed piece outlined (faces) or filled (letters) green or red at once, a wrong one
-  with a small cross (APP-GAM-015); the player's own crosses by long press
-  (APP-GAM-017); columns and rows numbered, a square named "column 2, row 3"
-  (APP-UX-010, APP-GAM-014); the magnifying glass after five idle seconds
-  (APP-GAM-016); a free hint told on the game's own grid one statement at a time, with
-  Previous and Next (no hint page; docs/features/Hints.md); statements as a tick/cross
-  checklist with a lightbulb on each card for one more; the win check; detective, cat and Christmas wording; the glossary with a
-  computed picture per word and a card per object (docs/features/Glossary.md).
-- The art: every object, floor, head, look and lost thing is drawn and cut, and the
-  screens themselves are drawn in the game's pixel art (APP-UX-012; a few Material
-  pieces remain, TODO 150). Four fixed fonts, each with one job (APP-UX-009,
+- The case packs, 1800 cases: Detective (the ruby story: ten stolen things, the ruby
+  first), Cats and Christmas, 600 each in six levels of a hundred (the easiest, id
+  `tutorial`, shown as "Very easy"; the last, id `huge`, "Very hard", grids of 10 to 12);
+  plus the fifteen lessons. Every case is one puzzle with only the statements on its
+  cards (GEN-065); "had X in her column" is false on an X (GEN-066); no title reads the
+  same twice anywhere in the game, in any language (GEN-033). All made again on
+  2026-12-03.
+- A playable draft: a main page with three mode doors (APP-UX-017), each with its case
+  list, saved ticks and a "Generate a random case" button under every level tab, and
+  "Generate another" on the last case of a level; the Tutorial tab of fifteen lessons with
+  a walkthrough in a strip under the top bar (docs/features/Tutorial.md); one three-dots
+  menu (`lib/screens/app_menu.dart`: heads or letters, Grid numbers, Sound, Vibration,
+  Language, Glossary, Licences); people as bare heads at 90% of the square (APP-UX-014)
+  or as letters on one neutral disc, a wrong piece with a red corner X (APP-GAM-015); the
+  player's crosses by long press, drawn as the game's (APP-GAM-017); columns and rows
+  numbered (APP-UX-010, APP-GAM-014); the magnifying glass after five idle seconds and
+  over the find on a solved board (APP-GAM-016); a free hint told on the grid one
+  statement at a time (docs/features/Hints.md); statements as a tick/cross checklist with
+  a lightbulb for one more; the win check; detective, cat and Christmas wording; the
+  glossary (docs/features/Glossary.md); haptics with a "Vibration" switch, on by default
+  (APP-UX-018).
+- The art: every object, floor, head, look and find is drawn and cut, the screens are in
+  the game's pixel art with a drawn top per mode on the bars and doors (APP-UX-012,
+  APP-UX-015; a few Material pieces remain, TODO 150, 222). Four fixed fonts (APP-UX-009,
   docs/Licences.md).
-- Eight languages offered on the menu through the wording layer (`lib/engine/lang/`,
+- Eight languages on the menu through the wording layer (`lib/engine/lang/`,
   docs/features/Translation.md): English (UK), the source, and English (US); French,
   Polish, Portuguese (Brazil and Portugal), Romanian and Spanish are agent drafts that
   NO native speaker has read (TODO 142).
 
 Half built:
 
-- Sound: twenty-seven effects and a "Sound" switch (APP-UX-011, docs/Sound.md), on the
-  media stream since 2026-12-01; 24 sound files exist, `random_ready`, `zoom_in` and
-  `zoom_out` are missing (TODO 138); not yet heard on a phone.
-- Three printable books from the same engine (docs/features/Books.md,
-  `tool/make_book.py`), made again on 2026-12-01; output only and NOT for sale: no
+- Sound: twenty-seven effects, all 27 files in `assets/sounds/` since 2026-12-03, and a
+  "Sound" switch (APP-UX-011, docs/Sound.md); not yet heard on a phone (TODO 138).
+- Three printable books from the same engine, 60 cases each (docs/features/Books.md,
+  `tool/make_book.py`), made again on 2026-12-03; output only and NOT for sale: no
   copyright page, cover or final title.
-- Sixteen more places written as data, in no pack until they are drawn
-  (`lib/data/more_settings.dart`, docs/Settings.md).
+- Nine more places written as data and drawn, in no pack until their areas follow the
+  map rules and the owner says when (`lib/data/more_settings.dart`, docs/Settings.md).
 
 Not built: the purchase and its gate, notes, the hint ladder beyond the hint on the
 grid, the daily case, a settings screen, release.

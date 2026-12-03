@@ -175,7 +175,10 @@ String lostName(String thing) =>
 const String lostId = '?';
 
 /// The name the lost thing goes by in the list of people: "Star",
-/// "Candy cane".
+/// "Candy cane", "Bell". It is the thing's key with a capital: the art
+/// (`christmasTokenName`) and every language find the thing by it, so what
+/// a player reads ("Sleigh bell", tutorial audit B8) is the wording's to
+/// say (`Wording.personName`), not this name's.
 String lostPersonName(String lost) =>
     lost[0].toUpperCase() + lost.substring(1).replaceAll('_', ' ');
 

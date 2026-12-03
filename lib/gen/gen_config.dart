@@ -77,7 +77,8 @@ class GenConfig {
   final List<(int, int)> grids;
   final int seed;
 
-  /// Which title the case gets (see `titleFor`); distinct per slot.
+  /// Which of the adjectives that fit the find the title takes
+  /// (`findTitle`, GEN-033); distinct within a level.
   final int titleIndex;
 
   /// Cut squares out of the corners.
@@ -96,7 +97,9 @@ class GenConfig {
 
   /// A Cats case: the English name of its find ("ball of wool"), which its
   /// title names (GEN-061). The find itself is the case's by its number
-  /// (`findOf`); this only says it in the title. Null in every other mode.
+  /// (`findOf`); this only says it in the title. Null for a Christmas case
+  /// (its title names [lost]) and for a Detective one, whose title names
+  /// the stolen thing its id gives (`detectiveFindOfId`, GEN-033).
   final String? find;
 
   /// How many scenes to try before giving up on this slot.

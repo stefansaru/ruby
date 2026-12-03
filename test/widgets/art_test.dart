@@ -17,6 +17,7 @@ import 'package:ruby/engine/case_text.dart';
 import 'package:ruby/engine/model.dart';
 import 'package:ruby/engine/objects.dart';
 import 'package:ruby/engine/wording.dart';
+import 'package:ruby/lessons/telling.dart';
 import 'package:ruby/screens/case_screen.dart';
 import 'package:ruby/services/progress.dart';
 import 'package:ruby/services/store.dart';
@@ -644,6 +645,39 @@ void main() {
     expect(cat('M', Gender.male), same(cat('A', Gender.male)));
   });
 
+  test('APP-UX-008 cat heads that look alike never stand in one case: each '
+      'pair falls to one letter, and no cat lesson and no cat case shows '
+      'both (tutorial audit A5, 2026-12-03)', () {
+    for (final (woman, man) in Art.catLookAlikes) {
+      for (var i = 0; i < 12; i++) {
+        final id = String.fromCharCode(65 + i);
+        expect(
+          Art.catHeadNumber(id, Gender.female) == woman,
+          Art.catHeadNumber(id, Gender.male) == man,
+          reason: id,
+        );
+      }
+    }
+    final cases = <CaseDef>[
+      for (final lesson in lessonsFor(Mode.cat)) lessonCase(lesson, Mode.cat),
+      ...catPackCases.map(parseCase),
+    ];
+    for (final c in cases) {
+      final heads = <(bool, int)>{
+        for (final p in c.people)
+          if (!p.isSilent)
+            (p.gender == Gender.female, Art.catHeadNumber(p.id, p.gender)),
+      };
+      for (final (woman, man) in Art.catLookAlikes) {
+        expect(
+          heads.contains((true, woman)) && heads.contains((false, man)),
+          isFalse,
+          reason: c.id,
+        );
+      }
+    }
+  });
+
   testWidgets('GEN-042 the looks are laid over a head, the same three in '
       'every mode, and marked on a lettered disc', (WidgetTester tester) async {
     await tester.runAsync(Art.load);
@@ -1133,10 +1167,11 @@ void main() {
         await tester.pumpAndSettle();
       }
       expect(tester.takeException(), isNull, reason: entry.key);
-      // Area names are painted after the floors and the objects, and
-      // under the doors, the windows and the people (owner, 2026-12-02);
-      // their tabs are the only paths (an object's own squares are a
-      // clip, not a path drawn).
+      // Area names are painted on every grid (their tabs are the only
+      // paths drawn; an object's own squares are a clip). Their place in
+      // the order, over the people and under the doors and windows since
+      // 2026-12-03, is checked with the art in
+      // `test/widgets/board_order_test.dart`.
       for (var g = 0; g < c.grids.length; g++) {
         final calls = <Symbol>[];
         expect(
@@ -1150,12 +1185,6 @@ void main() {
           }),
         );
         expect(calls, contains(#drawPath), reason: entry.key);
-        // Somebody stands on every grid: drawn after the last tab.
-        expect(
-          calls.lastIndexOf(#drawImageRect),
-          greaterThan(calls.lastIndexOf(#drawPath)),
-          reason: entry.key,
-        );
       }
       if (shots != null) {
         await tester.runAsync(() async {

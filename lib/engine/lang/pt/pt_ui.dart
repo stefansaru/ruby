@@ -111,6 +111,8 @@ mixin PtUi on WordingBase, PtNames, PtCommon, PtStatements, PtStory, PtHints {
   @override
   String get soundLabel => 'Som';
   @override
+  String get vibrationLabel => 'Vibração';
+  @override
   String get licensesLabel => 'Licenças';
 
   @override
@@ -162,7 +164,15 @@ mixin PtUi on WordingBase, PtNames, PtCommon, PtStatements, PtStory, PtHints {
   String get backToList => 'Voltar para a lista';
 
   @override
-  String get walkSkip => 'Pular';
+  String get walkStart => 'Começar o tutorial';
+  @override
+  String get walkResume => 'Retomar o tutorial';
+  @override
+  String get lastLessonLine => 'Essa foi a última lição.';
+  @override
+  String get backToCases => 'Voltar para os casos';
+  @override
+  String get replayLesson => 'Repetir a lição';
   @override
   String get walkNext => 'Próximo';
   @override
@@ -234,7 +244,6 @@ mixin PtUi on WordingBase, PtNames, PtCommon, PtStatements, PtStory, PtHints {
     // The game's name is English in every language (owner, 2026-12-02).
     'Ruby Detective Sudoku',
     'Tutorial',
-    'Hall',
     'Bar',
     'Pub',
     'Canal',
@@ -278,15 +287,19 @@ mixin PtUi on WordingBase, PtNames, PtCommon, PtStatements, PtStory, PtHints {
   ///   `para`, `com` behind that preposition ("do rubi", "pelo Ben"),
   ///   and the words that follow the gender: `o`, `e` (an ending), `pron`,
   ///   `um`, `esse`, `proximo`, `unico`, `outro`, `seu`, `ele`, `dele`;
+  /// - for a person also `co`, `cunico`, `cone`: "a **única** pessoa",
+  ///   "o **único** gato", "a **única** gata", "a **única** amiga" as
+  ///   `{B:co} **{B:cunico}** {B:cone}`: the word of the story, agreed with
+  ///   the person (tutorial audit, 2026-12-03: "a Bella era o único gato"
+  ///   was wrong);
   /// - for `{one}`: the same gender words ("{one:um} {one}" is "uma
-  ///   pessoa", "um gato" or "um amigo"); `c` and `c_outro` for whoever a
-  ///   statement counts ("pessoa", "outra pessoa"; among the cats
-  ///   "animal", "outro animal"; at Christmas "amigo", "outro amigo");
-  /// - for `{ones}`: `c`, `os`, `alguns`; for `{Ones}`: `os` ("As"),
-  ///   `alguns` ("Algumas");
+  ///   pessoa", "um gato" or "um amigo");
+  /// - for `{ones}`: `os`, `alguns`; for `{Ones}`: `os` ("As"), `alguns`
+  ///   ("Algumas");
   /// - `{man}`, `{men}`, `{Men}`, `{women}`: whom a statement counts by
   ///   "ele" and "ela": "homem", "homens", "Homens", "mulheres"; among the
-  ///   cats "macho", "machos", "Machos", "fêmeas"; at Christmas "menino",
+  ///   cats "gato macho", "gatos machos", "Gatos machos", "gatas" (owner,
+  ///   2026-12-03: softer than "macho", "fêmea"); at Christmas "menino",
   ///   "meninos", "Meninos", "meninas". `{Men:os}` is "Os homens";
   /// - for `{culprit}`: `g` for whoever it may be ("o ladrão").
   @override
@@ -322,12 +335,6 @@ mixin PtUi on WordingBase, PtNames, PtCommon, PtStatements, PtStory, PtHints {
         switch (form) {
           case null:
             return christmas ? 'amigo' : (cats ? 'gato' : 'pessoa');
-          case 'c':
-            return christmas ? 'amigo' : (cats ? 'animal' : 'pessoa');
-          case 'c_outro':
-            return christmas
-                ? 'outro amigo'
-                : (cats ? 'outro animal' : 'outra pessoa');
         }
         final g = _gendered[form];
         return g == null ? null : (masc ? g.$1 : g.$2);
@@ -335,8 +342,6 @@ mixin PtUi on WordingBase, PtNames, PtCommon, PtStatements, PtStory, PtHints {
         switch (form) {
           case null:
             return christmas ? 'amigos' : (cats ? 'gatos' : 'pessoas');
-          case 'c':
-            return christmas ? 'amigos' : (cats ? 'animais' : 'pessoas');
         }
         final g = _genderedPlural[form];
         return g == null ? null : (masc ? g.$1 : g.$2);
@@ -352,21 +357,35 @@ mixin PtUi on WordingBase, PtNames, PtCommon, PtStatements, PtStory, PtHints {
         return null;
       case 'man':
         if (form != null) return null;
-        return christmas ? 'menino' : (cats ? 'macho' : 'homem');
+        return christmas ? 'menino' : (cats ? 'gato macho' : 'homem');
       case 'men':
         if (form != null) return null;
-        return christmas ? 'meninos' : (cats ? 'machos' : 'homens');
+        return christmas ? 'meninos' : (cats ? 'gatos machos' : 'homens');
       case 'Men':
-        final men = christmas ? 'meninos' : (cats ? 'machos' : 'homens');
+        final men = christmas
+            ? 'meninos'
+            : (cats ? 'gatos machos' : 'homens');
         if (form == 'os') return 'Os $men';
         return form == null ? capital(men) : null;
       case 'women':
         if (form != null) return null;
-        return christmas ? 'meninas' : (cats ? 'fêmeas' : 'mulheres');
+        return christmas ? 'meninas' : (cats ? 'gatas' : 'mulheres');
     }
     final person = lessonPersonOf(c, key);
     if (person == null) return null;
     final male = person.gender == Gender.male;
+    // "a única pessoa" whoever she or he is; "o único gato", "a única
+    // gata", "o único amigo", "a única amiga" by the person.
+    final fem = !masc || !male;
+    switch (form) {
+      case 'co':
+        return fem ? 'a' : 'o';
+      case 'cunico':
+        return fem ? 'única' : 'único';
+      case 'cone':
+        if (christmas) return male ? 'amigo' : 'amiga';
+        return cats ? (male ? 'gato' : 'gata') : 'pessoa';
+    }
     return _piece(
       form,
       artigoNoNome ? (male ? 'o' : 'a') : '',

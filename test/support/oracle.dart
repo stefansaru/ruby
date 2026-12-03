@@ -291,15 +291,18 @@ class Oracle {
         // "Some other square of the same row (column) of the same grid
         // holds that object. Walls and distance do not matter. The
         // object the person is on does not count."
+        // "And not on that object itself" (GEN-066, 2026-12-03).
         final row = t[1] == 'row';
-        return (Sq s) => squares.any(
-          (Sq o) =>
-              o != s &&
-              o.$1 == s.$1 &&
-              (row ? o.$2 == s.$2 : o.$3 == s.$3) &&
-              at(o)!.kind == t[2] &&
-              !_ownObject(s, o),
-        );
+        return (Sq s) =>
+            at(s)!.kind != t[2] &&
+            squares.any(
+              (Sq o) =>
+                  o != s &&
+                  o.$1 == s.$1 &&
+                  (row ? o.$2 == s.$2 : o.$3 == s.$3) &&
+                  at(o)!.kind == t[2] &&
+                  !_ownObject(s, o),
+            );
     }
     throw StateError('the oracle does not know the test "${t.join(' ')}"');
   }

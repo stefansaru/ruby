@@ -136,6 +136,7 @@ Criteria* (checkboxes), *Implementation*, *Related Tests*, *Related Requirements
 | [APP-UX-015](app_requirements/ux/APP-UX-015.md) | Each Mode Has Its Own Look | UX, Look, Art, Modes | 🟡 Built, not judged on a phone |
 | [APP-UX-016](app_requirements/ux/APP-UX-016.md) | An Object With a Back Turns It to the Nearer Wall | UX, Look, Art | 🟡 Built, not judged on a phone |
 | [APP-UX-017](app_requirements/ux/APP-UX-017.md) | Three Doors on the Main Page: Detective, Cats, Christmas | UX, Modes, Navigation, Progression | 🟡 Built, not judged on a phone |
+| [APP-UX-018](app_requirements/ux/APP-UX-018.md) | The Phone Buzzes on Taps and Placements | UX, Haptics, Settings | 🟡 Built, not felt on a phone |
 
 ### App — Purchase
 

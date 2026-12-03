@@ -5,9 +5,11 @@
 /// from the easiest level to the hardest, chapter by chapter.
 library;
 
+import '../data/cats.dart';
 import '../data/christmas.dart';
 import '../data/settings.dart';
 import '../engine/model.dart' show drawnLostThings, lostThings;
+import '../engine/story.dart' show catFinds;
 import 'gen_config.dart';
 
 /// The books: the id is the story it is told as.
@@ -84,20 +86,20 @@ List<_Slot> _everyday(int chapter) {
 const int bookChapters = 12;
 
 /// The place of every chapter of [book], in chapter order. The cat book
-/// visits the places in another order than the detective book, so the two
-/// do not open alike. The Christmas book has the same twelve chapters and
+/// visits the cats' twelve places (`catSettings`) in the order the Cats
+/// pack gives them turns (owner, 2026-12-03, TODO 215). The Christmas book has the same twelve chapters and
 /// levels as the detective book (owner, 2026-12-01: "Match the detective
-/// book") and four places, so it visits each place three times: once
-/// easy, once in the middle and once hard.
+/// book"); since 2026-12-02 it has twelve places (GEN-061), one a
+/// chapter.
 List<SettingDef> bookSettings(String book) {
   switch (book) {
     case 'detective':
       return settings;
+    // The cats' own places, as the Cats pack has them (owner, 2026-12-03,
+    // TODO 215; GEN-061): until then the cat book went round the Detective
+    // places in another order.
     case 'cat':
-      return <SettingDef>[
-        for (var i = 0; i < settings.length; i++)
-          settings[(i * 5 + 3) % settings.length],
-      ];
+      return catSettings;
     case 'christmas':
       return <SettingDef>[
         for (var i = 0; i < bookChapters; i++)
@@ -107,7 +109,12 @@ List<SettingDef> bookSettings(String book) {
   throw ArgumentError.value(book, 'book', 'one of ${books.join(', ')}');
 }
 
-/// Every slot of [book], in page order. Ids are `book-<book>-<chapter>-<n>`.
+/// Every slot of [book], in page order. Ids are `book-<book>-<chapter>-<n>`,
+/// where n is the case's number in the whole book (1 to 60), not in its
+/// chapter: `findOf` takes a case's find from the id's last number, so the
+/// book has all ten finds of its mode in equal turn, six times each (owner,
+/// 2026-12-02: "All things in equal turn"). Numbered within the chapter
+/// (1 to 5) a book had only five of them.
 List<GenConfig> bookCampaign(String book) {
   final places = bookSettings(book);
   final b = books.indexOf(book);
@@ -121,15 +128,18 @@ List<GenConfig> bookCampaign(String book) {
         GenConfig(
           id:
               'book-$book-${'${ch + 1}'.padLeft(2, '0')}-'
-              '${'${i + 1}'.padLeft(2, '0')}',
+              '${'${n + 1}'.padLeft(2, '0')}',
           tier: s.tier,
           setting: places[ch].id,
           grids: <(int, int)>[(s.side, s.side)],
           // No pack seed is this large (the packs stay below 1.4 million).
           seed: 5000000 + b * 1000000 + n * 7919,
+          // The title names the find with an adjective that fits it
+          // (GEN-033): each find six times, under six adjectives.
           titleIndex: book == 'christmas'
               ? n ~/ drawnLostThings
-              : 100 + b * 61 + n * 5 + i,
+              : n ~/ catFinds.length,
+          find: book == 'cat' ? catFinds[n % catFinds.length].name : null,
           liar: s.liar,
           noTouch: s.noTouch,
           traits: s.traits,

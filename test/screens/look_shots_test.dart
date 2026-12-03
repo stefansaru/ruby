@@ -93,7 +93,9 @@ void main() {
 
     for (final mode in Mode.values) {
       Progress.setMode(mode);
-      await tester.pumpWidget(app(ModeListScreen(mode: Progress.mode.value), 'home-${mode.name}'));
+      await tester.pumpWidget(
+        app(ModeListScreen(mode: Progress.mode.value), 'home-${mode.name}'),
+      );
       await tester.pumpAndSettle();
       await tester.tap(find.text('Easy'));
       await tester.pumpAndSettle();

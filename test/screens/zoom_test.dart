@@ -172,12 +172,7 @@ Finder _on(CaseDef c, int p, int cell) => find.descendant(
   matching: find.textContaining('  ·  ${words.square(c, cell)}'),
 );
 
-WalkthroughOverlay? _overlay(WidgetTester tester) {
-  final found = find.byType(WalkthroughOverlay);
-  return found.evaluate().isEmpty
-      ? null
-      : tester.widget<WalkthroughOverlay>(found);
-}
+Walkthrough? _overlay(WidgetTester tester) => walkthroughOf(tester);
 
 bool _oneGrid(CaseDef c) => c.grids.length == 1;
 
@@ -392,7 +387,7 @@ void main() {
   });
 
   testWidgets('a lesson cannot be enlarged while its walkthrough leads, '
-      'and can after Skip', (tester) async {
+      'and can after the X', (tester) async {
     tester.view.physicalSize = const Size(1080, 2340);
     tester.view.devicePixelRatio = 3;
     addTearDown(tester.view.reset);
@@ -424,7 +419,7 @@ void main() {
       await doLessonStep(tester);
     }
     final overlay = _overlay(tester)!;
-    expect(overlay.open, isTrue);
+    expect(overlay.overlay.open, isTrue);
     final hole =
         tester.getTopLeft(find.byType(WalkthroughOverlay)) +
         overlay.holes.single.center;
@@ -438,7 +433,7 @@ void main() {
     expect(at(), lesson.steps.indexOf(lesson.steps[at()]));
     expect(_overlay(tester)!.holes.single, overlay.holes.single);
 
-    await tester.tap(find.byKey(const ValueKey<String>('walkthrough-skip')));
+    await tester.tap(find.byKey(const ValueKey<String>('walkthrough-close')));
     await tester.pumpAndSettle();
     expect(_overlay(tester), isNull);
     expect(tester.widget<ZoomView>(_view).enabled, isTrue);

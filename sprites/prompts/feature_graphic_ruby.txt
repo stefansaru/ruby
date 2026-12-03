@@ -1,0 +1,28 @@
+Create ONE wide banner image for the store page of the game described below, in the aspect ratio 16:9 (it is cropped afterwards to 1024 x 500).
+
+ABOUT THE GAME
+
+These sprites are for "Ruby Detective Sudoku", a cosy mystery logic puzzle for phones. The screen shows a small map seen from above: a grid of square cells divided into named areas (Kitchen, Garden, Pond...) by thick walls. Objects stand on some cells. The player reads short clues ("She was beside a table", "He was on a chair") and places one token per row and column until only one square is left for the stolen ruby; whoever shared its area is the thief. The mood is a board game on a rainy afternoon: warm, tidy, friendly. Nothing is shown of the theft itself.
+
+In the game one cell is drawn 30-56 pixels wide, so everything must read instantly at that size, and the player must be able to tell at a glance WHICH object is on a cell, because the clues name objects.
+
+ART STYLE
+
+- Crisp, low-resolution retro RPG pixel art, like a classic 16-bit game.
+- Crisp square pixels, a dark 1-2 pixel outline, a limited warm palette, subtle pixel shading only.
+- No anti-aliasing, no blur, no gradients, no painterly rendering, no smooth vector edges, no 3D, no photorealism.
+- Hand-made look: simple shapes, a few well-chosen details, the same outline weight and the same light direction (from the top left) on every drawing.
+- Cosy and family-friendly: no blood, no weapons, no bodies, nothing frightening.
+
+WHAT TO DRAW
+
+THE SAME PICTURE AS THE BANNER IN USE, with ONE change. Attach `feature_graphic` (sprites/feature_graphic.png) and copy it: the deep-red cover on the LEFT third, left EMPTY for the game's name; on the right the map of four rooms on a wooden table (the checked kitchen, the wooden room with the bookshelf, the red carpet with the bed, the garden with two trees), its furniture and its cream pawns.
+
+THE CHANGE: the brass magnifying glass at the lower right now looks at a small cut RUBY, a crimson gem with two cream glints and a dark outline, lying on the floor of one cell in the garden, seen magnified through the glass. Everything else stays.
+
+RULES
+
+- ASPECT RATIO 16:9, filled edge to edge, no transparent pixels, no border.
+- The image is cropped to a WIDER strip: the top 7% and the bottom 7% are cut away. Nothing important there: the table and the red cover simply run on to the edges. The map, the lens and the ruby are well inside.
+- NO text, NO letters, NO numbers, no logos.
+- Cosy and inviting: a puzzle to settle into, not a crime scene.

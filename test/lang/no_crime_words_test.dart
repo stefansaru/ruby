@@ -54,14 +54,22 @@ void main() {
     for (final language in englishes) {
       final w = wordingOf(language);
       for (final s in catalogue()) {
-        scan(found, '${language.name} ${s.group} ${s.kind} ${s.form}', s.say(w));
+        scan(
+          found,
+          '${language.name} ${s.group} ${s.kind} ${s.form}',
+          s.say(w),
+        );
       }
       for (final mode in Mode.values) {
         for (final line in w.howToPlay(mode)) {
           scan(found, '${language.name} howToPlay ${mode.name}', line);
         }
         for (final term in glossary) {
-          scan(found, '${language.name} glossary ${term.id}', w.termTitle(term.id));
+          scan(
+            found,
+            '${language.name} glossary ${term.id}',
+            w.termTitle(term.id),
+          );
           scan(
             found,
             '${language.name} glossary ${term.id} ${mode.name}',
@@ -123,23 +131,25 @@ void main() {
     expect(found, isEmpty, reason: found.take(20).join('\n'));
   });
 
-  test('GEN-060 the words of the printed books (BOOKS in tool/make_book.py)',
-      () {
-    final source = File('tool/make_book.py').readAsStringSync();
-    final start = source.indexOf('\nBOOKS = {');
-    expect(start, greaterThanOrEqualTo(0));
-    final end = source.indexOf('\n}', start + 1);
-    final books = source.substring(start, end);
-    // The words are in single quotes, a long one in two pieces on two
-    // lines: each piece is read.
-    final strings = RegExp(
-      r"'([^'\\]*(?:\\.[^'\\]*)*)'",
-    ).allMatches(books).map((Match m) => m.group(1)!);
-    expect(strings, isNotEmpty);
-    final found = <String>[
-      for (final s in strings)
-        if (crimeIn(s).isNotEmpty) '${crimeIn(s).join(', ')}: $s',
-    ];
-    expect(found, isEmpty, reason: found.join('\n'));
-  });
+  test(
+    'GEN-060 the words of the printed books (BOOKS in tool/make_book.py)',
+    () {
+      final source = File('tool/make_book.py').readAsStringSync();
+      final start = source.indexOf('\nBOOKS = {');
+      expect(start, greaterThanOrEqualTo(0));
+      final end = source.indexOf('\n}', start + 1);
+      final books = source.substring(start, end);
+      // The words are in single quotes, a long one in two pieces on two
+      // lines: each piece is read.
+      final strings = RegExp(r"'([^'\\]*(?:\\.[^'\\]*)*)'")
+          .allMatches(books)
+          .map((Match m) => m.group(1)!);
+      expect(strings, isNotEmpty);
+      final found = <String>[
+        for (final s in strings)
+          if (crimeIn(s).isNotEmpty) '${crimeIn(s).join(', ')}: $s',
+      ];
+      expect(found, isEmpty, reason: found.join('\n'));
+    },
+  );
 }

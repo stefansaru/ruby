@@ -44,6 +44,12 @@ enum SpotKind {
   /// The card with a hint or a notice. (The card of a solved case was a
   /// spot too until 2026-12-02; a lesson's end is its own now: one card.)
   message,
+
+  /// The rule lines above the statements ("Rule: 1 column stays empty."),
+  /// and the statements about everyone, above the cards (owner, 2026-12-03,
+  /// problems 43 and 45: a step that speaks of them lights them).
+  rules,
+  general,
 }
 
 class Spot {
@@ -96,6 +102,16 @@ class Spot {
       grid = 0;
   const Spot.message()
     : kind = SpotKind.message,
+      squares = const <String>[],
+      name = '',
+      grid = 0;
+  const Spot.rules()
+    : kind = SpotKind.rules,
+      squares = const <String>[],
+      name = '',
+      grid = 0;
+  const Spot.general()
+    : kind = SpotKind.general,
       squares = const <String>[],
       name = '',
       grid = 0;
@@ -290,6 +306,13 @@ List<int>? spotSquares(CaseDef c, Spot spot) {
     case SpotKind.restart:
     case SpotKind.message:
       return const <int>[];
+    // Lit only when the case shows any: a rule line, a statement of nobody.
+    case SpotKind.rules:
+      return words.rules(c, Mode.detective).isEmpty ? null : const <int>[];
+    case SpotKind.general:
+      return c.clues.any((x) => x.subject == null)
+          ? const <int>[]
+          : null;
   }
   return <int>[
     for (final x in c.cells)

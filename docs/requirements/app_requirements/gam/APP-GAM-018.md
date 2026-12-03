@@ -14,6 +14,7 @@
 - **The story on show.** Only the levels of the list in use are made ahead: the everyday levels (detective and cats share them) or the Christmas ones, easiest first.
 - **When none is ready** the button says that a case is being made, with its spinner and Cancel, as before (GEN-037); a cancel ends the case being made, whoever started it.
 - **Memory only.** A case made ahead is not saved: it is lost when the app is closed.
+- **The last case of a level** has no next case: its solved card offers **"Generate another"** instead of "Next case", exactly as a case made on request does, of the same level and in the story on screen, taking the case made ahead when there is one (owner, 2026-12-03, problem 65: "Instead of 'Next case' should be 'Generate another'"). In every level of every mode. The case opened is a case made on request, so its own card offers another again. *Why:* the end of a level was a dead end; the button that ends every case made on request is the natural way on.
 - A case made ahead passes every check of a case made on request (GEN-037): it is made by the same function.
 
 ## Why
@@ -32,10 +33,11 @@ The "progress line" is the button's own line, "Making a case…" with a spinner,
 - [x] A request for another level stops the making ahead; a request for the level being made waits for that case and does not make a second (`test/services/ready_cases_test.dart`)
 - [x] Nothing is made while the app is in the background; a cancelled request ends as before; a level that gives no case is not tried over and over (`test/services/ready_cases_test.dart`)
 - [x] The button opens a ready case without the line that says one is being made, and shows that line when none is ready (`test/screens/ready_case_test.dart`)
+- [x] The last case of every level of every mode offers "Generate another" of its level and story, and no "Next case"; the one before it still offers "Next case"; a case made ahead is taken at once (`test/screens/restart_test.dart`, 2026-12-03)
 - [ ] The owner finds "Generate" instant on a phone after a minute of play, and the phone neither warm nor slow (TODO)
 
 ## Implementation
-`ReadyCases` in `lib/services/ready_cases.dart` (`start`, `pause`, `resume`, `take`, `make`); `RandomCases` in `lib/services/random_case.dart` (one job at a time, cancelled between two seeds too); `main` in `lib/main.dart` starts it and passes the app's lifecycle (`AppLifecycleListener`); `_makeRandom` in `lib/screens/home_screen.dart` and `_another` in `lib/screens/case_screen.dart` take a ready case first.
+`ReadyCases` in `lib/services/ready_cases.dart` (`start`, `pause`, `resume`, `take`, `make`); `RandomCases` in `lib/services/random_case.dart` (one job at a time, cancelled between two seeds too); `main` in `lib/main.dart` starts it and passes the app's lifecycle (`AppLifecycleListener`); `_makeRandom` in `lib/screens/home_screen.dart` and `_another` in `lib/screens/case_screen.dart` take a ready case first; `_levelOrder` in `case_screen.dart` finds the level of the last case of a pack (`packsFor`, `tiersOf`).
 
 ## Related Tests
 `test/services/ready_cases_test.dart`, `test/screens/ready_case_test.dart`, `test/screens/restart_test.dart` ("Generate another").

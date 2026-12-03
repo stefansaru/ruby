@@ -47,7 +47,9 @@
 ///   outline, wall     obrys planszy, ściana
 ///   in the row / in the column   w swoim rzędzie / w swojej kolumnie
 ///   see               widzieć (widział stół, nie widział stołu)
-///   above, below      wyżej, niżej (w rzędzie wyżej niż Anna)
+///   above, below      w wyższym / niższym rzędzie niż Anna (2026-12-03;
+///                     "w rzędzie wyżej" read as one row up); wyżej,
+///                     niżej when no row is said
 ///   left, right       na lewo, na prawo (w kolumnie na lewo od Anny)
 ///   exactly           dokładnie
 ///   diagonal          przekątna (na tej samej przekątnej); diagonally:
@@ -73,9 +75,13 @@
 ///                     ruby round; agent's draft, TODO 142)
 ///   person, people    osoba, osoby, osób
 ///   man, woman        mężczyzna, kobieta
-///   cat(s)            kot, koty, kotów; male and female: samiec, samica
-///                     (2026-12-01; were kocur, kotka); with the mouse in
-///                     the silent place, those counted: zwierzak
+///   cat(s)            kot, koty, kotów; male and female: kocur, kotka
+///                     (owner, 2026-12-03; samiec, samica from 2026-12-01
+///                     to 2026-12-03); with the mouse in
+///                     the silent place, those counted: zwierzak, and
+///                     the statement says so: "Licząc też myszkę, ..."
+///                     (2026-12-03); the mouse is "myszka", never named
+///   Santa, Mrs Claus  Mikołaj, Pani Mikołajowa (owner, 2026-12-03)
 ///   the cast of Christmas   postać, postacie; pan, pani
 ///   to tap, to place, to lift off   dotknij (+ genitive), postaw, zdejmij
 ///   card, token       karta, pionek

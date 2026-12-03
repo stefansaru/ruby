@@ -29,11 +29,12 @@ void main() {
 
   test('APP-GAM-015 the line of a wrong square, word for word, in English', () {
     final c = parseCase(starterCase);
-    // Anna said she was on a chair; the square is no chair.
+    // Anna said she was on a chair; the square is no chair. Said of the
+    // square since 2026-12-03 (GEN-041, audit B6).
     var s = CaseSession(c)..place(0, at(c, 1, 2));
     expect(
       noticeWrongSquare(c, s.pos, 0),
-      'Wrong square: she was not on a chair there.',
+      'Wrong square: this square has no chair.',
     );
     // Ben is beside the table, but in the row Anna stands in, right.
     s = CaseSession(c)
@@ -69,11 +70,11 @@ void main() {
     );
     expect(
       say(const Is(2, InArea(<int>{2}))),
-      'Wrong square: she was not in the Pond there.',
+      'Wrong square: this square is not in the Pond.',
     );
     expect(
       say(const Is(2, Not(InArea(<int>{2})))),
-      'Wrong square: she was in the Pond there.',
+      'Wrong square: this square is in the Pond.',
     );
     // A statement between two people has no plain denial: whose statement
     // it breaks, about whom (2026-12-02, TODO 186; until then the bare

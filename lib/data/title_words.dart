@@ -55,6 +55,122 @@ const List<String> catTitleAdjectives = <String>[
   'Unlucky', 'Twinkling', //
 ];
 
+/// Which adjectives fit which title noun (owner, 2026-12-03, problem46:
+/// "some titles don't make sense ... make sure they make sense to what is
+/// depicted"; ruling "Audit all titles"). Since then every title names the
+/// case's find, in every mode (the stolen thing, what the cats find, what
+/// is lost at Christmas), and its adjective is one that fits that thing:
+/// no "Broken Pillow", no "Sleepy Sock", no "Golden Gold Coin". Every word
+/// here is already one of [titleAdjectives] or [christmasTitleAdjectives],
+/// so every language has it. THE ORDER IS PART OF THE PACKS.
+///
+/// What fits any small thing one can lose, hide or take.
+const List<String> anyThingAdjectives = <String>[
+  'Missing', 'Lost', 'Hidden', 'Secret', 'Forgotten', 'Old', 'Little',
+  'Tiny', 'Curious', 'Mysterious', 'Peculiar', 'Precious', 'Treasured',
+  'Favourite', 'Beloved', 'Special', 'Wonderful', 'Lucky', 'Unlucky',
+  'Enchanted', 'Magic', 'Vanishing', 'Midnight', 'Moonlit', 'Starlit',
+  'Last', //
+];
+
+/// What fits an animal and not a thing: the mouse and the kitten.
+const List<String> animalAdjectives = <String>[
+  'Sleepy', 'Shy', 'Brave', 'Gentle', 'Cheerful', 'Jolly', 'Merry',
+  'Wandering', 'Runaway', 'Stray', 'Travelling', 'Quiet', 'Silent', 'Cosy',
+  'Smallest', //
+];
+
+/// The title nouns that are animals ([animalAdjectives]).
+const Set<String> titleAnimals = <String>{'Mouse', 'Kitten'};
+
+/// What fits one title noun besides [anyThingAdjectives]: a ruby sparkles,
+/// a key can be the spare one, a toy train runs away, a bell falls silent.
+const Map<String, List<String>> titleExtras = <String, List<String>>{
+  // Detective: what is stolen.
+  'Ruby': <String>['Stolen', 'Shiny', 'Sparkling', 'Glittering',
+    'Shimmering', 'Dazzling', 'Splendid'],
+  'Wallet': <String>['Stolen', 'Borrowed', 'Dusty'],
+  'Necklace': <String>['Stolen', 'Borrowed', 'Shiny', 'Sparkling',
+    'Glittering', 'Shimmering', 'Dazzling', 'Golden', 'Silver', 'Splendid',
+    'Charming'],
+  'Crown': <String>['Stolen', 'Borrowed', 'Shiny', 'Sparkling',
+    'Glittering', 'Shimmering', 'Dazzling', 'Golden', 'Silver', 'Splendid',
+    'Dusty'],
+  'Pocket Watch': <String>['Stolen', 'Borrowed', 'Shiny', 'Golden',
+    'Silver', 'Silent', 'Dusty', 'Charming'],
+  'Painting': <String>['Stolen', 'Borrowed', 'Dusty', 'Splendid',
+    'Charming'],
+  'Gold Coin': <String>['Stolen', 'Shiny', 'Glittering', 'Shimmering',
+    'Dusty', 'Spare'],
+  'Diamond Ring': <String>['Stolen', 'Borrowed', 'Shiny', 'Sparkling',
+    'Glittering', 'Shimmering', 'Dazzling', 'Splendid', 'Charming'],
+  'Key': <String>['Stolen', 'Borrowed', 'Spare', 'Shiny', 'Golden',
+    'Silver', 'Dusty'],
+  'Piggy Bank': <String>['Stolen', 'Borrowed', 'Shiny', 'Painted',
+    'Dusty', 'Charming'],
+  // Cats: the eight things (the mouse and the kitten are animals).
+  'Fish': <String>['Silver', 'Shiny', 'Shimmering'],
+  'Ball of Wool': <String>['Runaway', 'Cosy', 'Dusty', 'Borrowed'],
+  'Toy Bird': <String>['Painted', 'Dusty', 'Borrowed'],
+  'Collar Bell': <String>['Shiny', 'Golden', 'Silver', 'Twinkling',
+    'Silent', 'Quiet'],
+  'Feather Toy': <String>['Dusty', 'Borrowed'],
+  'Cat Treat Bag': <String>['Spare'],
+  'Sardine Tin': <String>['Shiny', 'Silver', 'Dusty', 'Spare'],
+  'Sock': <String>['Odd', 'Spare', 'Cosy', 'Dusty', 'Borrowed', 'Runaway'],
+  // Christmas: what is lost.
+  'Present': <String>['Festive', 'Surprise', 'Homemade', 'Shiny',
+    'Golden', 'Silver', 'Sparkling', 'Glittering'],
+  'Star': <String>['Festive', 'Twinkling', 'Sparkling', 'Glittering',
+    'Shimmering', 'Dazzling', 'Shiny', 'Golden', 'Silver', 'Bright',
+    'Wandering', 'Homemade'],
+  'Sleigh Bell': <String>['Festive', 'Shiny', 'Golden', 'Silver',
+    'Twinkling', 'Silent', 'Quiet', 'Jolly', 'Merry'],
+  'Mitten': <String>['Festive', 'Cosy', 'Odd', 'Spare', 'Snowy', 'Icy',
+    'Frozen', 'Wintry', 'Homemade', 'Borrowed'],
+  'Candy Cane': <String>['Festive', 'Shiny', 'Homemade', 'Spare'],
+  'Snow Globe': <String>['Festive', 'Snowy', 'Sparkling', 'Glittering',
+    'Shimmering', 'Twinkling', 'Wintry', 'Dusty', 'Shiny'],
+  'Stocking': <String>['Festive', 'Cosy', 'Homemade', 'Odd', 'Spare',
+    'Dusty', 'Borrowed'],
+  'Wreath': <String>['Festive', 'Snowy', 'Frozen', 'Icy', 'Wintry',
+    'Golden', 'Sparkling', 'Homemade', 'Dusty'],
+  'Toy Train': <String>['Festive', 'Runaway', 'Travelling', 'Wandering',
+    'Painted', 'Shiny', 'Golden', 'Silver', 'Dusty', 'Homemade',
+    'Borrowed'],
+  'Toy Drum': <String>['Festive', 'Painted', 'Shiny', 'Dusty', 'Homemade',
+    'Golden', 'Silent', 'Quiet', 'Jolly', 'Merry', 'Borrowed'],
+};
+
+/// What [anyThingAdjectives] word does not fit one title noun: an old fish
+/// reads as a fish gone off.
+const Map<String, Set<String>> titleDrops = <String, Set<String>>{
+  'Fish': <String>{'Old'},
+};
+
+/// The adjectives a title may give the title noun [noun] ("Ruby", "Ball
+/// of Wool", "Sleigh Bell"), in the order the packs take them: the words
+/// for any thing (for the mouse and the kitten the words of an animal
+/// too), then the noun's own. Empty for a noun that is no find.
+List<String> titleAdjectivesFor(String noun) {
+  final extras = titleExtras[noun];
+  if (extras == null && !titleAnimals.contains(noun)) return const <String>[];
+  final drops = titleDrops[noun] ?? const <String>{};
+  return <String>[
+    for (final a in anyThingAdjectives)
+      if (!drops.contains(a)) a,
+    if (titleAnimals.contains(noun)) ...animalAdjectives,
+    ...?extras,
+  ];
+}
+
+/// "The Sparkling Ruby": a title names its find [noun] (a title noun) with
+/// the adjective [index] of [titleAdjectivesFor] it, counted round.
+String findTitle(String noun, int index) {
+  final words = titleAdjectivesFor(noun);
+  return 'The ${words[index % words.length]} $noun';
+}
+
 /// What a Cats title calls the find whose English name is [name] ("ball
 /// of wool"): "Ball of Wool", "Cat Treat Bag".
 String findTitleNoun(String name) => name

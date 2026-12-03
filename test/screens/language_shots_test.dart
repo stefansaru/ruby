@@ -39,6 +39,7 @@ import 'package:ruby/widgets/term_picture.dart';
 
 import '../support/fonts.dart';
 import '../support/languages.dart';
+import '../support/lesson_play.dart';
 import '../support/taps.dart';
 
 final GlobalKey _boundary = GlobalKey();
@@ -173,7 +174,9 @@ void main() {
     await save('lesson_step_1');
     for (var i = 0; i < 4; i++) {
       final next = find.byKey(const ValueKey<String>('walkthrough-next'));
-      if (next.evaluate().isEmpty) break;
+      if (next.evaluate().isEmpty || walkthroughOf(tester)?.onNext == null) {
+        break;
+      }
       await tester.tap(next);
       await tester.pumpAndSettle();
     }
@@ -205,10 +208,7 @@ void main() {
 
       return said(b).length > said(a).length ? b : a;
     });
-    await show(
-      CaseScreen(pack: <String>[longest], index: 0),
-      'longest-title',
-    );
+    await show(CaseScreen(pack: <String>[longest], index: 0), 'longest-title');
     await save('case_longest_title');
     Progress.setMode(Mode.christmas);
     await show(ModeListScreen(mode: Progress.mode.value), 'christmas-home');

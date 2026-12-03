@@ -10,6 +10,7 @@ import '../../model.dart';
 import '../../story.dart';
 import '../../wrong_square.dart';
 import '../base.dart';
+import '../marks.dart';
 import '../words.dart';
 import 'es_names.dart';
 import 'es_statements.dart';
@@ -17,9 +18,10 @@ import 'es_statements.dart';
 mixin EsStory on WordingBase, EsNames, EsCommon {
   @override
   String pieceTitle(CaseDef c, int p, Mode mode) {
-    final find = findOf(c, mode);
-    if (p != c.silent || find.named) return personName(c.people[p]);
-    return capital(findWords(find).noun.word);
+    // The mouse's card is headed "Ratón", as the ruby's is "Rubí"
+    // (tutorial audit B1, owner 2026-12-03).
+    if (p != c.silent) return personName(c.people[p]);
+    return capital(findWords(findOf(c, mode)).noun.word);
   }
 
   @override
@@ -45,24 +47,31 @@ mixin EsStory on WordingBase, EsNames, EsCommon {
         "${term('area', 'zona')}.";
   }
 
-  /// "**Anna** era la única persona con el rubí en la Biblioteca. Anna se
-  /// llevó el rubí." (English of the owner, 2026-12-02; DRAFT, TODO 142.)
+  /// "**Cora** era la única gata en el **Vestíbulo** con el ratón. Cora
+  /// lo encontró." / "**Anna** era la única persona en la **Biblioteca**
+  /// con el rubí. Anna se lo llevó." (tutorial audit B1, owner
+  /// 2026-12-03: the area before the find, and "it" at the end; until
+  /// then "con Vera en el Vestíbulo. Cora encontró al ratón". DRAFT, TODO
+  /// 142.)
   @override
   String solvedLine(CaseDef c, List<int> pos, Mode mode) {
     final who = c.people[c.answerIn(pos)];
     final taker = personName(who);
-    final silent = personName(c.people[c.silent]);
     final where = inArea(c, c.cells[pos[c.silent]].area);
-    final find = findOf(c, mode);
     final female = who.gender == Gender.female;
     final only = switch (castOf(c, mode)) {
       EsCast.people => 'la única persona',
       EsCast.cats => female ? 'la única gata' : 'el único gato',
       EsCast.christmas => female ? 'la única amiga' : 'el único amigo',
     };
-    final f = findWords(find);
-    final with_ = find.named ? silent : f.noun.withEl;
-    return '**$taker** era $only con $with_ $where. $taker ${f.didIt}.';
+    final f = findWords(findOf(c, mode));
+    final n = f.noun;
+    // "lo", "la", "los", "las"; "se lo llevó", "lo encontró".
+    final it = n.plural ? (n.fem ? 'las' : 'los') : (n.fem ? 'la' : 'lo');
+    final did = f.did.startsWith('se ')
+        ? 'se $it ${f.did.substring(3)}'
+        : '$it ${f.did}';
+    return '**$taker** era $only $where con ${n.withEl}. $taker $did.';
   }
 
   @override
@@ -99,7 +108,7 @@ mixin EsStory on WordingBase, EsNames, EsCommon {
   }
 }
 
-mixin EsHints on WordingBase, EsNames, EsCommon, EsStory {
+mixin EsHints on WordingBase, EsNames, EsCommon, EsStatements, EsStory {
   @override
   String hintStepOf(int number, int of) => 'Paso $number de $of';
 
@@ -149,15 +158,20 @@ mixin EsHints on WordingBase, EsNames, EsCommon, EsStory {
 
   String _lower(String s) => s[0].toLowerCase() + s.substring(1);
 
-  /// "Casilla equivocada: allí no estaba junto a una **valla**." (owner,
-  /// 2026-12-02: one line in every story, the hint's first reason.)
+  /// "Casilla equivocada: esta casilla no está en la fila 3." (owner,
+  /// 2026-12-02: one line in every story, the hint's first reason; the
+  /// square as the subject, in the present, since 2026-12-03, tutorial
+  /// audit B6: "allí no estaba en la fila 3" was muddled.)
   @override
   String wrongSquare(CaseDef c, int person, WrongWhy why, Mode mode) {
     const head = 'Casilla equivocada';
     switch (why.reason) {
       case WrongReason.statement:
-        final said = denied(c, why.said!, mode);
-        if (said != null) return '$head: allí $said.';
+        final said = why.said!;
+        if (said is Is) {
+          final not = stripLinks(phrase(c, said.test, neg: true, now: true));
+          return '$head: esta casilla $not.';
+        }
         // A statement about others too ("sola", "la única", "debajo de
         // Bea") has no plain opposite: whose statement it breaks
         // (2026-12-02, TODO 186).
@@ -188,14 +202,12 @@ mixin EsHints on WordingBase, EsNames, EsCommon, EsStory {
 
   /// "Quita a **Cora** de esta casilla y colócala en otra."; a thing has
   /// no "a" and the pronoun of its noun: "Quita el **collar** ... y
-  /// colócalo en otra."
+  /// colócalo en otra."; the mouse "Quita al **ratón** ... y colócalo".
   @override
   String hintTakeOff(CaseDef c, int person, Mode mode) {
     final who = c.people[person];
-    final find = findOf(c, mode);
-    final thing = who.isSilent && !find.named;
-    final noun = findWords(find).noun;
-    final fem = thing ? noun.fem : who.gender == Gender.female;
+    final noun = findWords(findOf(c, mode)).noun;
+    final fem = who.isSilent ? noun.fem : who.gender == Gender.female;
     return 'Quita ${piece(c, person, mode, a: true)} de esta casilla y '
         'colóca${fem ? 'la' : 'lo'} en otra.';
   }
@@ -207,13 +219,11 @@ mixin EsHints on WordingBase, EsNames, EsCommon, EsStory {
     if (index == silentRule) {
       final find = findOf(c, mode);
       // "La zona del rubí", not "esa zona": said also when the area is
-      // not yet one the grid can light (2026-12-02, TODO 186).
+      // not yet one the grid can light (2026-12-02, TODO 186). The mouse
+      // the same since 2026-12-03: "Solo un gato encontró al ratón, así
+      // que en la zona del ratón están el ratón y exactamente un gato."
       final f = findWords(find);
       final zone = "la ${term('area', 'zona')} ${f.noun.withDel}";
-      if (find.named) {
-        return 'Un gato ${f.didIt}, así que en $zone hay exactamente '
-            '**dos**.';
-      }
       final (one, counted) = switch (castOf(c, mode)) {
         EsCast.people => ('Solo una persona', '**una** persona'),
         EsCast.cats => ('Solo un gato', '**un** gato'),

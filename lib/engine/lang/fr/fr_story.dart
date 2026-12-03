@@ -10,6 +10,7 @@ import '../../model.dart';
 import '../../story.dart';
 import '../../wrong_square.dart';
 import '../base.dart';
+import '../marks.dart';
 import '../words.dart';
 import 'fr_names.dart';
 import 'fr_statements.dart';
@@ -46,26 +47,39 @@ mixin FrStory on WordingBase, FrCommon, FrStatements {
     );
   }
 
-  /// « **Anna** était la seule personne avec le rubis dans la
-  /// Bibliothèque. Anna a pris le rubis. » (2026-12-02).
+  /// « **Anna** était la seule personne dans la **Bibliothèque** avec le
+  /// rubis. Anna l'a pris. », « **Cora** était la seule dans l'**Entrée**
+  /// avec la souris. Cora l'a trouvée. » (tutorial audit B1, owner
+  /// 2026-12-03: the area before the find, and the second sentence ends
+  /// on the find's pronoun; until then "la seule personne avec le rubis
+  /// dans la Bibliothèque. Anna a pris le rubis.", and with the cats "le
+  /// seul chat avec Vera", of a female cat too). A cat is "le seul" or
+  /// "la seule" with no noun, one form for both sexes (the sex words
+  /// "matou" and "chatte" are for the statements that count by sex).
+  /// Draft, TODO 142.
   @override
   String solvedLine(CaseDef c, List<int> pos, Mode mode) {
     final who = c.people[c.answerIn(pos)];
     final male = who.gender == Gender.male;
     final taker = personName(who);
-    final silent = personName(c.people[c.silent]);
-    final area = inAreaPlain(c, c.cells[pos[c.silent]].area);
-    final find = findOf(c, mode);
-    final f = findEntry(find);
+    final a = areaNoun(c, c.cells[pos[c.silent]].area);
+    final (prep, between) = a.inParts;
+    final f = findEntry(findOf(c, mode));
     final only = cats(c, mode)
-        ? 'le seul chat'
+        ? (male ? 'le seul' : 'la seule')
         : c.lost != null
         ? (male ? 'le seul ami' : 'la seule amie')
         : 'la seule personne';
-    final with_ = find.named ? silent : f.noun.theWord;
+    // "l'a pris", "l'a prise", "les a trouvés": the participle agrees with
+    // the pronoun that stands for the find.
+    final n = f.noun;
+    final it = n.plural ? 'les ' : "l'";
+    var did = f.did.startsWith('a ') ? f.did.substring(2) : f.did;
+    if (n.fem) did = '${did}e';
+    if (n.plural && !did.endsWith('s')) did = '${did}s';
     return frTypo(
-      '**$taker** était $only avec $with_ $area. '
-      '$taker ${f.did} ${f.noun.theWord}.',
+      '**$taker** était $only $prep$between**${a.word}** avec '
+      '${n.theWord}. $taker ${it}a $did.',
     );
   }
 
@@ -107,7 +121,7 @@ mixin FrStory on WordingBase, FrCommon, FrStatements {
 
 mixin FrHints on WordingBase, FrCommon, FrStatements, FrStory {
   @override
-  String hintStepOf(int number, int of) => 'Étape $number sur $of';
+  String hintStepOf(int number, int of) => frTypo('Étape $number sur $of');
 
   @override
   String get hintLastButton => 'Dernière étape';
@@ -156,7 +170,7 @@ mixin FrHints on WordingBase, FrCommon, FrStatements, FrStory {
     });
   }
 
-  /// « Mauvaise case : là, elle n'était pas à côté d'une **clôture**. »
+  /// « Mauvaise case : cette case n'est pas à côté d'une **clôture**. »
   /// (owner, 2026-12-02: one line in every story, the hint's first
   /// reason.)
   @override
@@ -164,8 +178,16 @@ mixin FrHints on WordingBase, FrCommon, FrStatements, FrStory {
     const head = 'Mauvaise case';
     switch (why.reason) {
       case WrongReason.statement:
-        final said = denied(c, why.said!, mode);
-        if (said != null) return frTypo('$head : là, $said.');
+        // « Mauvaise case : cette case n'est pas dans la ligne 3. »: the
+        // square is the subject, in the present (tutorial audit B6, owner
+        // 2026-12-03; until then « là, elle n'était pas dans la ligne 3 »).
+        final said = why.said!;
+        if (said is Is) {
+          final not = stripLinks(
+            phrase(c, said.test, neg: FrNeg.pas, now: true),
+          );
+          return frTypo('$head : cette case $not.');
+        }
         // A statement about others too ("seul", "le seul", "sous Bea") has
         // no plain opposite: whose statement it breaks (2026-12-02, TODO
         // 186).
@@ -219,12 +241,8 @@ mixin FrHints on WordingBase, FrCommon, FrStatements, FrStory {
       final f = findEntry(find);
       final it = f.noun.theWord;
       final zone = "la ${term('area', 'zone')} ${f.noun.du}${f.noun.word}";
-      if (find.named) {
-        return frTypo(
-          'Un seul chat ${f.did} $it, donc ils sont exactement **deux** dans '
-          '$zone.',
-        );
-      }
+      // The mouse as the other finds since 2026-12-03 (tutorial audit B1;
+      // until then "ils sont exactement deux dans la zone de la souris").
       final (String only, String one) = c.lost != null
           ? ('Un seul ami', '**un** ami')
           : mode == Mode.cat

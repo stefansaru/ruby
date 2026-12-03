@@ -136,6 +136,27 @@ void main() {
       // The "+" of somebody the case does not have lights nothing at all.
       expect(spotSquares(c, Spot.more('Z'.toUpperCase())), isNull);
     });
+
+    test('the rule lines and the statements about everyone are lit only '
+        'where the case shows them', () {
+      // ignore: prefer_const_constructors
+      final rules = Spot.rules();
+      // ignore: prefer_const_constructors
+      final general = Spot.general();
+      expect(rules.kind, SpotKind.rules);
+      expect(general.kind, SpotKind.general);
+      final byKey = {
+        for (final l in lessons) l.text.split('\n').first: parseCase(l.text),
+      };
+      // Lesson 4: four rows and five columns, a rule line; nobody's
+      // statements. Lesson 9: statements about everyone, a square grid.
+      final four = byKey['case lesson-04']!;
+      final nine = byKey['case lesson-09']!;
+      expect(spotSquares(four, rules), isEmpty);
+      expect(spotSquares(four, general), isNull);
+      expect(spotSquares(nine, rules), isNull);
+      expect(spotSquares(nine, general), isEmpty);
+    });
   });
 
   group('the glossary pictures refuse a scene that is written wrong', () {

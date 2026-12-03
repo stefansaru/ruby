@@ -50,8 +50,7 @@ void main() {
       );
       expect(
         <String>[
-          for (var i = 0; i < 10; i++)
-            findOf(parseCase(pack[i]), Mode.cat).key,
+          for (var i = 0; i < 10; i++) findOf(parseCase(pack[i]), Mode.cat).key,
         ],
         <String>[
           'mouse', 'kitten', 'fish', 'wool', 'toy_bird', //
@@ -71,11 +70,9 @@ void main() {
           }
           expect(count.keys, hasLength(10), reason: '${entry.key} $mode');
           if (entry.value.length == 100) {
-            expect(
-              count.values.toSet(),
-              <int>{10},
-              reason: '${entry.key} $mode',
-            );
+            expect(count.values.toSet(), <int>{
+              10,
+            }, reason: '${entry.key} $mode');
           }
         }
       }
@@ -222,7 +219,12 @@ void main() {
             card,
             'The ${find.what} ${find.name}. Exactly one $one is in its area.',
           );
-          expect(solved, endsWith('$taker ${find.did} the ${find.name}.'));
+          // Since 2026-12-03 (GEN-041, audit B1): "... in the Hall with
+          // the mouse. Cora found it."
+          expect(
+            solved,
+            endsWith('with the ${find.name}. $taker ${find.did} it.'),
+          );
           // The others keep their own names on their cards.
           expect(pieceTitle(c, 0, mode), c.people[0].name);
           final rule = plain(
@@ -239,14 +241,9 @@ void main() {
             words.hintNotAmong(c, v, mode),
           ].map(plain).toList();
           final wrong = plain(words.hintTakeOff(c, v, mode));
-          if (find.named) {
-            expect(pieceTitle(c, v, mode), silent);
-            expect(solved, contains('the only cat with $silent in'));
-            expect(hint.first, 'One square is left for $silent.');
-            expect(wrong, startsWith('Take $silent off this square'));
-            continue;
-          }
-          // A thing has no name of somebody anywhere.
+          // A thing has no name of somebody anywhere; nor, since
+          // 2026-12-03, the mouse and the kitten (GEN-041, audit B1).
+          expect(solved, isNot(contains(silent)));
           expect(
             pieceTitle(c, v, mode),
             find.name[0].toUpperCase() + find.name.substring(1),

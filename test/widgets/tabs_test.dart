@@ -83,8 +83,9 @@ void main() {
     expect(tabFontOf(large), closeTo(large.cell * 0.17, 1e-9));
   });
 
-  testWidgets('APP-UX-008 people, doors and windows are drawn over the '
-      'tabs; a tab over an object lets it show through', (tester) async {
+  testWidgets('APP-UX-008 the tabs are drawn over the people, and the doors '
+      'and windows over the tabs; a tab over an object lets it show '
+      'through', (tester) async {
     // Anna, Ben and Cora on their squares; the board has a door and a
     // window.
     final c = board(<String>[
@@ -102,10 +103,14 @@ void main() {
       for (final (method, args) in calls)
         if (method == #drawPath) (args[1] as Paint).color,
     ];
+    final firstTab = calls.indexWhere((x) => x.$1 == #drawPath);
     final lastTab = calls.lastIndexWhere((x) => x.$1 == #drawPath);
-    // Without the art: a person is a disc, a door or a window a line.
+    // Without the art: a person is a disc, a door or a window a line. The
+    // tabs come after every person (tutorial audit A3, owner, 2026-12-03:
+    // a piece never covers a name).
     final lastDisc = calls.lastIndexWhere((x) => x.$1 == #drawCircle);
-    expect(lastDisc, greaterThan(lastTab));
+    expect(lastDisc, greaterThan(0));
+    expect(firstTab, greaterThan(lastDisc));
     // The window on the outer wall (row 1) and the door: their lines come
     // after the tabs.
     final lines = <int>[

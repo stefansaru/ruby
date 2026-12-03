@@ -34,7 +34,7 @@ class _Heard implements SoundPlayer {
   final List<String> paths = <String>[];
 
   @override
-  Future<void> play(String path) async => paths.add(path);
+  Future<void> play(String path, {double volume = 1}) async => paths.add(path);
 }
 
 /// Plain drawings under the names of [ui]; those in [panels] get insets.
@@ -271,8 +271,16 @@ void main() {
     await tester.pumpWidget(const DetectiveSudokuApp());
     await tester.pumpAndSettle();
     await openDoor(tester, Progress.mode.value);
+    await tester.tap(find.text('Very easy'));
+    await tester.pumpAndSettle();
     await tester.tap(find.byKey(const ValueKey<String>('random-tutorial')));
     await tester.pump();
+    expect(find.text(randomMaking), findsOneWidget);
+    // Swiped back to the Tutorial tab while it is made: the bar stays,
+    // with its Cancel (owner, 2026-12-03: no random bar there otherwise).
+    await tester.tap(find.text('Tutorial'));
+    await tester.pump();
+    await tester.pump(const Duration(milliseconds: 400));
     expect(find.text(randomMaking), findsOneWidget);
     final cancel = tester.widget<TextButton>(
       find.byKey(const ValueKey<String>('random-cancel')),
@@ -284,6 +292,11 @@ void main() {
     waiting.completeError(StateError(RandomCases.givenUp));
     await tester.pump();
     await tester.pump();
+    // Given up on the Tutorial tab: the bar goes; under Very easy it is
+    // ready again.
+    expect(find.text(randomLabel), findsNothing);
+    await tester.tap(find.text('Very easy'));
+    await tester.pumpAndSettle();
     expect(find.text(randomLabel), findsOneWidget);
   });
 }

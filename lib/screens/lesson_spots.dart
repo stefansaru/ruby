@@ -1,0 +1,176 @@
+import 'package:flutter/material.dart';
+
+import '../engine/lesson.dart';
+import '../engine/model.dart';
+import '../engine/wording.dart';
+import '../widgets/case_grid.dart';
+import 'lesson_focus.dart';
+
+/// Where what a lesson's step speaks of is on the screen (APP-GAM-008):
+/// the squares, the cards, the buttons, the tags of the areas it names, in
+/// the coordinates of the whole screen ([screenKey]). The case screen
+/// gives its keys and how to read what changes; this measures.
+///
+/// Taken out of `case_screen.dart` on 2026-12-03 (the file reached 2000
+/// lines).
+class LessonSpots {
+  LessonSpots({
+    required this.screenKey,
+    required this.gridKeys,
+    required this.cardKeys,
+    required this.moreKeys,
+    required this.hintKey,
+    required this.restartKey,
+    required this.hintBarKey,
+    required this.cardsKey,
+    required this.messageKey,
+    required this.rulesKey,
+    required this.generalKey,
+    required this.caseOf,
+    required this.numbers,
+    required this.hintOpen,
+    required this.posOf,
+    required this.modeOf,
+  });
+
+  final GlobalKey screenKey;
+  final List<GlobalKey> gridKeys;
+  final List<GlobalKey> cardKeys;
+  final List<GlobalKey> moreKeys;
+  final GlobalKey hintKey;
+  final GlobalKey restartKey;
+  final GlobalKey hintBarKey;
+  final GlobalKey cardsKey;
+  final GlobalKey messageKey;
+  final GlobalKey rulesKey;
+  final GlobalKey generalKey;
+
+  /// The case, whether its grid shows its numbers, whether a hint is
+  /// open, where everyone is, and the story it is told in, as they are now.
+  final CaseDef Function() caseOf;
+  final bool Function() numbers;
+  final bool Function() hintOpen;
+  final List<int> Function() posOf;
+  final Mode Function() modeOf;
+
+  /// Where the widget of [key] is on the screen: one rect, or none.
+  List<Rect> rectOf(GlobalKey key) {
+    final screen = screenKey.currentContext?.findRenderObject();
+    final box = key.currentContext?.findRenderObject();
+    if (screen is! RenderBox || box is! RenderBox || !box.hasSize) {
+      return const <Rect>[];
+    }
+    return <Rect>[box.localToGlobal(Offset.zero, ancestor: screen) & box.size];
+  }
+
+  /// The squares [cells] on the screen.
+  List<Rect> cellRects(List<int> cells) {
+    final c = caseOf();
+    return <Rect>[
+      for (final cell in cells)
+        if (cell >= 0)
+          for (final box in rectOf(gridKeys[c.cells[cell].grid]))
+            GridGeometry(
+              c.grids[c.cells[cell].grid],
+              box.size,
+              numbers: numbers(),
+            ).rectOf(c.cells[cell].row, c.cells[cell].col).shift(box.topLeft),
+    ];
+  }
+
+  /// Where the lamp and Start again are, in the top bar: what is lit there
+  /// is not on the page that scrolls.
+  List<Rect> barRects() => <Rect>[
+    for (final key in <GlobalKey>[hintKey, restartKey]) ...rectOf(key),
+  ];
+
+  /// The whole map: every grid, as one rect, or null.
+  Rect? map() => unionOf(<Rect>[for (final k in gridKeys) ...rectOf(k)]);
+
+  /// The squares that hold the tags of the areas [now]'s title and text
+  /// name, as one rect (owner, 2026-12-03, audit A1), or null.
+  Rect? namedTags(LessonStep now) {
+    final c = caseOf();
+    final mode = modeOf();
+    final said =
+        '${lessonText(now.title, c, mode)} '
+        '${lessonText(now.text, c, mode)}';
+    final areas = namedAreas(
+      c,
+      said,
+      (int a) => words.name(NameKind.area, c.areas[a].name, place: c.setting),
+    );
+    return unionOf(<Rect>[
+      for (final a in areas) ...cellRects(areaTagCells(c, a)),
+    ]);
+  }
+
+  /// Everything [now] lights, wherever it is.
+  List<Rect> litWhole(LessonStep now) {
+    final screen = screenKey.currentContext?.findRenderObject();
+    if (screen is! RenderBox) return const <Rect>[];
+    final c = caseOf();
+    final one = rectOf;
+    final squares = cellRects;
+    final person = now.person.isEmpty ? -1 : lessonPerson(c, now.person);
+    switch (now.act) {
+      case Act.place:
+        final cell = lessonSquare(c, now.square);
+        // With a hint open the marks and the bar are part of the step:
+        // the whole grid and the bar stay lit, and the green mark says
+        // which square.
+        if (hintOpen() && cell >= 0) {
+          return <Rect>[
+            ...one(gridKeys[c.cells[cell].grid]),
+            ...one(hintBarKey),
+          ];
+        }
+        return squares(<int>[cell]);
+      case Act.hintNext:
+        return <Rect>[
+          ...one(hintKey),
+          for (final key in gridKeys) ...one(key),
+          ...one(hintBarKey),
+        ];
+      case Act.lift:
+        return squares(<int>[posOf()[person]]);
+      case Act.select:
+        return one(cardKeys[person]);
+      case Act.more:
+        return one(moreKeys[person]);
+      case Act.hint:
+        return one(hintKey);
+      case Act.restart:
+        return one(restartKey);
+      case Act.next:
+        break;
+    }
+    final spot = now.spot;
+    if (spot == null) return const <Rect>[];
+    switch (spot.kind) {
+      case SpotKind.grid:
+        return one(gridKeys[spot.grid]);
+      case SpotKind.squares:
+      case SpotKind.area:
+      case SpotKind.row:
+      case SpotKind.column:
+        return squares(spotSquares(c, spot) ?? const <int>[]);
+      case SpotKind.cards:
+        return one(cardsKey);
+      case SpotKind.card:
+        return one(cardKeys[lessonPerson(c, spot.name)]);
+      case SpotKind.more:
+        return one(moreKeys[lessonPerson(c, spot.name)]);
+      case SpotKind.hint:
+        return one(hintKey);
+      case SpotKind.restart:
+        return one(restartKey);
+      case SpotKind.message:
+        return one(messageKey);
+      case SpotKind.rules:
+        return one(rulesKey);
+      case SpotKind.general:
+        return one(generalKey);
+    }
+  }
+}

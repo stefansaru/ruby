@@ -250,6 +250,26 @@ class Art {
         _images['people/$name'];
   }
 
+  /// The number of the cat head (1 to 12) of a suspect lettered [id] of
+  /// [gender]: by the letter, round and round, a man's one further along
+  /// than a woman's ([catManShift]).
+  static int catHeadNumber(String id, Gender gender) {
+    final shift = gender == Gender.female ? 0 : catManShift;
+    return (id.codeUnitAt(0) - 65 + shift) % 12 + 1;
+  }
+
+  /// Cat heads that look alike, as (woman's number, man's number): woman_01
+  /// and man_02 (tutorial audit A5, 2026-12-03: in cat lesson 1 Anna and
+  /// Ben, in lesson 6 Anna and Bill, could not be told apart).
+  static const List<(int, int)> catLookAlikes = <(int, int)>[(1, 2)];
+
+  /// How much further along a man's cat head is taken than a woman's: so
+  /// that the man's head of each pair of [catLookAlikes] falls to the same
+  /// letter as the woman's, and a case, whose letters differ, never shows
+  /// both (the agent's decision, 2026-12-03: fixed by the letter, with no
+  /// need to know the rest of the case). A test checks every pair.
+  static const int catManShift = 1;
+
   /// The head of a person, or null when there is none to show (the caller
   /// then shows the letter).
   ///
@@ -273,8 +293,8 @@ class Art {
   Piece? head(Person person, [Mode mode = Mode.detective]) {
     final own = person.name.toLowerCase().replaceAll(' ', '_');
     // Suspects are lettered A, B, C... in the order of the name list: a
-    // cat is one of twelve of its sex, by that order.
-    final nth = '${(person.id.codeUnitAt(0) - 65) % 12 + 1}'.padLeft(2, '0');
+    // cat is one of twelve of its sex, by that order ([catHeadNumber]).
+    final nth = '${catHeadNumber(person.id, person.gender)}'.padLeft(2, '0');
     final sex = person.gender == Gender.female ? 'woman' : 'man';
     final heads = switch (mode) {
       Mode.christmas => <String>['christmas_heads/$own'],

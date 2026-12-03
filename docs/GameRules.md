@@ -188,7 +188,7 @@ Any test can be turned round with `not` (`is not beside t`); the sentence then r
 | Not on the edge | `A is not border` | She was **not** on the **edge** of the grid. | normal | G |
 | Corner of her area | `A is areacorner` | She was in a **corner** of her area. | normal | G |
 | In front of a door / window | `A is front door` | She was in front of a **door**. | normal | G |
-| Object in her row / column | `A is line row t` | She had a **table** in her **row**. | normal | G |
+| Object in her row / column, and she was not on one (GEN-066, owner 2026-12-03: "Not on it; say so") | `A is line row t` | She had a **table** in her **row**. / He had a **rug** in his **column**, but was not on it. | normal | G |
 | Can see an object | `A is sees t` | She could **see** a **table**. | expert | N |
 | Cannot see an object | `A is not sees t` | She could **not** **see** a **table**. | expert | N |
 | On a grid | `A is grid Upstairs` | She was on the **Upstairs** grid. | hard (two grids) | G |

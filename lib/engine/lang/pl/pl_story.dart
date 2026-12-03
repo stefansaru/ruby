@@ -42,9 +42,10 @@ mixin PlStory on WordingBase, PlNames {
 
   @override
   String pieceTitle(CaseDef c, int p, Mode mode) {
-    final find = findOf(c, mode);
-    if (p != c.silent || find.named) return personName(c.people[p]);
-    return capital(findNoun(find).nom);
+    // The mouse's card is headed "Myszka", as the ruby's is "Rubin"
+    // (tutorial audit B1, owner 2026-12-03).
+    if (p != c.silent) return personName(c.people[p]);
+    return capital(findNoun(findOf(c, mode)).nom);
   }
 
   @override
@@ -59,24 +60,41 @@ mixin PlStory on WordingBase, PlNames {
     final find = findOf(c, mode);
     final noun = findNoun(find);
     final one = oneOf(folkOf(c, mode));
-    return '**${capital(adjectiveFor(findWhat(find), noun.g))} '
-        '${noun.nom}.** W ${findWhose(noun.g)} '
-        "${term('area', 'obszarze')} jest "
-        'dokładnie ${one.jeden} ${one.one}.';
+    return plTie(
+      '**${capital(adjectiveFor(findWhat(find), noun.g))} '
+      '${noun.nom}.** W ${findWhose(noun.g)} '
+      "${term('area', 'obszarze')} jest "
+      'dokładnie ${one.jeden} ${one.one}.',
+    );
   }
 
+  /// "**Cora** była jedyną kotką w **holu** z myszką. Cora ją znalazła."
+  /// "**Anna** była jedyną osobą w **bibliotece** z rubinem. Anna go
+  /// zabrała." (tutorial audit B1, owner 2026-12-03: the area before the
+  /// find, and "it" for the find; until then "Tylko Cora była z Verą w
+  /// holu. Cora znalazła myszkę.") "Jedyny" agrees with the finder.
   @override
   String solvedLine(CaseDef c, List<int> pos, Mode mode) {
     final who = c.people[c.answerIn(pos)];
     final g = genderOf(who);
     final taker = personName(who);
-    final silent = personIn(c.people[c.silent], Case.ins);
     final where = inArea(c, c.cells[pos[c.silent]].area);
     final find = findOf(c, mode);
     final noun = findNoun(find);
-    final with_ = find.named ? silent : noun.ins;
-    return 'Tylko **$taker** ${byl(g)} ${zPrep(with_)} $with_ $where. '
-        '$taker ${findDid(find, g)} ${noun.acc}.';
+    final only = switch (folkOf(c, mode)) {
+      Folk.people => 'jedyną osobą',
+      Folk.cats => g == G.f ? 'jedyną kotką' : 'jedynym kotem',
+      Folk.cast => 'jedyną postacią',
+    };
+    final it = switch (noun.g) {
+      G.f => 'ją',
+      G.pv || G.pn => 'je',
+      _ => 'go',
+    };
+    return plTie(
+      '**$taker** ${byl(g)} $only $where ${zPrep(noun.ins)} ${noun.ins}. '
+      '$taker $it ${findDid(find, g)}.',
+    );
   }
 
   @override
@@ -147,8 +165,10 @@ mixin PlHints on WordingBase, PlNames, PlStatements, PlStory {
 
   @override
   String hintWrongStatement(CaseDef c, int person, int clue, Mode mode) =>
-      '${because(c, clue, mode, null)} To pole nie pasuje do tego '
-      'zeznania.';
+      plTie(
+        '${because(c, clue, mode, null)} To pole nie pasuje do tego '
+        'zeznania.',
+      );
 
   @override
   String hintWrongClash(
@@ -165,7 +185,7 @@ mixin PlHints on WordingBase, PlNames, PlStatements, PlStory {
       G.pn || G.pv => 'mogą',
       _ => 'może',
     };
-    return switch (clash) {
+    return plTie(switch (clash) {
       Clash.row =>
         '$there $is_ już w tym rzędzie, więc $who nie $can w nim być.',
       Clash.column =>
@@ -173,23 +193,30 @@ mixin PlHints on WordingBase, PlNames, PlStatements, PlStory {
       Clash.touch =>
         '$there $is_ na polu, które styka się z tym polem, a '
             '${noTouchWords(folkOf(c, mode), first: false)}.',
-    };
+    });
   }
 
-  /// "Złe pole: tam nie była obok **płotu**." (owner, 2026-12-02: one
-  /// line in every story, the hint's first reason.)
+  /// "Złe pole: to pole nie jest w rzędzie 3." (owner, 2026-12-02: one
+  /// line in every story, the hint's first reason; the square as the
+  /// subject since 2026-12-03, tutorial audit B6: "tam nie była w rzędzie
+  /// 3" read backwards.)
   @override
-  String wrongSquare(CaseDef c, int person, WrongWhy why, Mode mode) {
+  String wrongSquare(CaseDef c, int person, WrongWhy why, Mode mode) =>
+      plTie(_wrongSquare(c, person, why, mode));
+
+  String _wrongSquare(CaseDef c, int person, WrongWhy why, Mode mode) {
     const head = 'Złe pole';
     switch (why.reason) {
       case WrongReason.statement:
-        final said = denied(c, why.said!, mode);
-        if (said != null) return '$head: tam $said.';
+        final said = why.said!;
+        if (said is Is) {
+          return '$head: ${squareIs(c, said.test, neg: true)}.';
+        }
         // A statement about others too ("sama", "jedyna", "pod Beą") has
         // no plain opposite: whose statement it breaks (2026-12-02, TODO
         // 186).
         final whose = pieceGender(c, person, mode) == G.f ? 'jej' : 'jego';
-        final what = why.said;
+        final what = said;
         if (what is Rel) {
           return '$head: to przeczy $whose zeznaniu o '
               '${piece(c, what.other, mode, kase: Case.loc)}.';
@@ -221,8 +248,10 @@ mixin PlHints on WordingBase, PlNames, PlStatements, PlStory {
       G.f => 'ją',
       G.n || G.pv || G.pn => 'je',
     };
-    return 'Zdejmij ${piece(c, person, mode, kase: Case.acc)} z tego pola i '
-        'postaw $them gdzie indziej.';
+    return plTie(
+      'Zdejmij ${piece(c, person, mode, kase: Case.acc)} z tego pola i '
+      'postaw $them gdzie indziej.',
+    );
   }
 
   /// What a step that rests on statement or rule [index] says: the rule,
@@ -252,16 +281,19 @@ mixin PlHints on WordingBase, PlNames, PlStatements, PlStory {
       return 'Fałszywe jest zeznanie $whose: $text';
     }
     if (speaker == null) return 'Zeznanie o wszystkich: $text';
-    final said = switch (pieceGender(c, speaker, mode)) {
-      G.m => 'powiedział',
-      G.f => 'powiedziała',
-      G.n || G.pv || G.pn => 'powiedziało',
-    };
-    return '${piece(c, speaker, mode, first: true)} $said: $text';
+    // "Zeznanie Carla: był obok stołu." (Polish reader, 2026-12-03; until
+    // then "Carl powiedział: Był obok stołu."). A statement with a
+    // speaker never opens with a name, so the small letter is safe.
+    return 'Zeznanie ${piece(c, speaker, mode, kase: Case.gen)}: '
+        '${downFirst(text)}';
   }
 
+  /// A hint's step, its one-letter words tied ([plTie], 2026-12-03).
   @override
-  String step(CaseDef c, LogicStep s, Mode mode, int? lie) {
+  String step(CaseDef c, LogicStep s, Mode mode, int? lie) =>
+      plTie(_step(c, s, mode, lie));
+
+  String _step(CaseDef c, LogicStep s, Mode mode, int? lie) {
     // With two grids a row, a column or a square is named with its grid.
     final two = c.grids.length > 1;
     final p = s.person;

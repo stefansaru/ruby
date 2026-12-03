@@ -70,7 +70,46 @@ class ModeLook extends ThemeExtension<ModeLook> {
     required this.ground,
     this.slots = const <OrnamentSlot>[],
     this.band = 0,
+    this.top,
+    this.mark,
+    this.topHides = const <OrnamentSpot>[],
+    this.snow = false,
+    this.solvedInCard = false,
   });
+
+  /// The solved card's two ornaments lie in the card instead of on its
+  /// top corners: the left one beside the "Case solved" stamp, the right
+  /// one under the card's button (owner, 2026-12-03, problem 63, for the
+  /// cats' paw prints: "the top-left paw prints sit to the right of the
+  /// 'Case solved' stamp; the top-right ones sit below the button"). The
+  /// card then adds no room at its top for them.
+  final bool solvedInCard;
+
+  /// The drawing of the top of the bar (owner, 2026-12-03, problems 55
+  /// and 56: "Snow; roof tiles + cat; hat + glass"), by its name under
+  /// `assets/art/ui/`: a strip whose ends meet (tool/sprite_prompts_round8.py),
+  /// repeated whole along the band at its height. While it is not drawn
+  /// the band is as it was (and the detective has none).
+  final String? top;
+
+  /// A piece laid in the middle of the top, once both are drawn: the
+  /// detective's hat and magnifying glass. (The cats' peeking cat is the
+  /// bar ornament it always was, laid over the roof.)
+  final String? mark;
+
+  /// The bar ornaments the top takes the place of: Christmas's strip of
+  /// snow, which the snow replaces.
+  final List<OrnamentSpot> topHides;
+
+  /// Christmas: the top is snow, white above the garland, over the
+  /// phone's own bar too (whose icons then turn dark); without its drawing
+  /// it is made of the snow of the bar's strip, which it replaces.
+  final bool snow;
+
+  /// How far down the band the snow comes, as a share of the band: to just
+  /// under the garland's wire, so no wood shows above the garland (chosen
+  /// by looking at pictures, 2026-12-03).
+  static const double snowDepth = 0.4;
 
   /// The mode's name in the engine, '' for the detective, whose look is
   /// the kit as it is. A drawing `<file>_<name>` of the kit replaces
@@ -98,10 +137,11 @@ class ModeLook extends ThemeExtension<ModeLook> {
   /// lights to read as lights, low enough to leave the grid its room.
   static const double bandHeight = 32;
 
-  /// How tall a corner ornament is drawn, and how far it rises above the
-  /// corner of its card: the room left above the card for it, so that
-  /// the part on the card stays in the card's own border and never covers
-  /// its first line or its close button.
+  /// How tall a corner ornament is drawn, its top on the top edge of its
+  /// card's panel (owner, 2026-12-03: aligned to the panel's corners), and
+  /// the room added at the top of the card's content while one is drawn,
+  /// so that it never covers the card's first line or its close button.
+  /// (Until 2026-12-03 the ornament rose this far above the card instead.)
   static const double cornerSize = 30;
   static const double cornerRise = 14;
 
@@ -110,6 +150,8 @@ class ModeLook extends ThemeExtension<ModeLook> {
     ink: Color(0xFF2B1D14),
     accent: Color(0xFFD7B98D),
     ground: Color(0xFFF2E6CF),
+    top: 'top_detective',
+    mark: 'top_detective_mark',
   );
 
   /// Snow: a pale-blue paper, a winter-blue ink, an icy accent.
@@ -127,17 +169,18 @@ class ModeLook extends ThemeExtension<ModeLook> {
       OrnamentSlot(OrnamentSpot.solvedLeft, <String>['snow_left']),
       OrnamentSlot(OrnamentSpot.solvedRight, <String>['snow_right']),
     ],
+    top: 'top_christmas_snow',
+    topHides: <OrnamentSpot>[OrnamentSpot.barStrip],
+    snow: true,
   );
 
   /// Cream paper with paw prints, a warm brown ink, a ginger accent. The
   /// peeking cats (docs/Art.md 12.21, cut 2026-12-02): one over the bar,
   /// two over the hint note's corners (the tail stands in for the left one
-  /// when it is missing). The solved card: the trail of paws on its top
-  /// left walks towards the prints on its top right, a cat that walked
-  /// over the card (chosen by looking at pictures, 2026-12-02: a trail
-  /// along the top edge reads as one walk with the corner's prints and
-  /// keeps to the top corners the owner ruled; under the card it would
-  /// need room of its own between the card and the statements).
+  /// when it is missing). The solved card: the trail of paws beside the
+  /// "Case solved" stamp, the corner's prints under the button, in the
+  /// card (owner, 2026-12-03, problem 63; [solvedInCard]). Until
+  /// 2026-12-03 they lay along the card's top edge, on its two corners.
   static const ModeLook cat = ModeLook(
     name: 'cat',
     ink: Color(0xFF3A2214),
@@ -150,6 +193,8 @@ class ModeLook extends ThemeExtension<ModeLook> {
       OrnamentSlot(OrnamentSpot.solvedLeft, <String>['paw_trail']),
       OrnamentSlot(OrnamentSpot.solvedRight, <String>['paws_corner']),
     ],
+    top: 'top_cat',
+    solvedInCard: true,
   );
 
   static const List<ModeLook> all = <ModeLook>[detective, cat, christmas];
@@ -183,6 +228,11 @@ class ModeLook extends ThemeExtension<ModeLook> {
     ground: ground,
     slots: slots,
     band: band ?? this.band,
+    top: top,
+    mark: mark,
+    topHides: topHides,
+    snow: snow,
+    solvedInCard: solvedInCard,
   );
 
   /// No blend: pixel art is never half one mode and half another.

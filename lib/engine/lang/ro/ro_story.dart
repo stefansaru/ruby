@@ -12,6 +12,7 @@ import '../../model.dart';
 import '../../story.dart';
 import '../../wrong_square.dart';
 import '../base.dart';
+import '../marks.dart';
 import '../words.dart';
 import 'ro_names.dart';
 import 'ro_statements.dart';
@@ -23,11 +24,12 @@ mixin RoStory on WordingBase, RoNames, RoCommon {
       ? 'un prieten'
       : (cats(c, mode) ? 'o pisică' : 'o persoană');
 
+  /// The mouse's card is headed "Șoricel", as the ruby's is "Rubin"
+  /// (tutorial audit B1, owner 2026-12-03).
   @override
   String pieceTitle(CaseDef c, int p, Mode mode) {
-    final find = findOf(c, mode);
-    if (p != c.silent || find.named) return personName(c.people[p]);
-    return capital(thingOf(find).noun.sg);
+    if (p != c.silent) return personName(c.people[p]);
+    return capital(thingOf(findOf(c, mode)).noun.sg);
   }
 
   @override
@@ -48,23 +50,32 @@ mixin RoStory on WordingBase, RoNames, RoCommon {
         "aceeași ${term('area', 'zonă')}.";
   }
 
-  /// "**Anna** era singura persoană cu rubinul în bibliotecă. Anna a luat
-  /// rubinul." (the owner's English of 2026-12-02; agent draft, TODO 142).
+  /// "**Anna** a luat coroana din **piscină**.", "**Frosty** a găsit
+  /// cadoul în sala de **colinde**.": one simple sentence in every story
+  /// (owner, 2026-12-03, problem 48; until then two sentences, and
+  /// "singurul prieten cu cadoul" read as "friends with the present").
+  /// What was taken is taken FROM its area ("din", "de pe", "de la",
+  /// "dintre"); what was found is found IN it, as the owner wrote both.
   @override
   String solvedLine(CaseDef c, List<int> pos, Mode mode) {
     final taker = personName(c.people[c.answerIn(pos)]);
-    final silent = personName(c.people[c.silent]);
-    final area = inAreaPlain(c, c.cells[pos[c.silent]].area);
-    final find = findOf(c, mode);
-    final t = thingOf(find);
-    final with_ = find.named ? silent : t.noun.def;
-    // "singura persoană", "singura pisică", "singurul prieten".
-    final only = christmas(c)
-        ? 'singurul prieten'
-        : (cats(c, mode) ? 'singura pisică' : 'singura persoană');
-    return '**$taker** era $only cu $with_ $area. '
-        '$taker ${t.did} ${t.noun.def}.';
+    final t = thingOf(findOf(c, mode));
+    final area = areaOf(c, c.cells[pos[c.silent]].area);
+    final took = t.did == 'a luat';
+    final where = area.phrase(
+      (String p) => took ? (_from[p] ?? p) : p,
+    );
+    return '**$taker** ${t.did} ${t.noun.def} $where.';
   }
+
+  /// The preposition of an area turned to say "from": "din piscină", "de
+  /// pe terasă", "de la bar", "dintre pini".
+  static const Map<String, String> _from = <String, String>{
+    'în': 'din',
+    'pe': 'de pe',
+    'la': 'de la',
+    'printre': 'dintre',
+  };
 
   @override
   List<String> howToPlay(Mode mode) {
@@ -104,7 +115,7 @@ mixin RoStory on WordingBase, RoNames, RoCommon {
   }
 }
 
-mixin RoHints on WordingBase, RoNames, RoCommon, RoStory {
+mixin RoHints on WordingBase, RoNames, RoCommon, RoStatements, RoStory {
   @override
   String hintStepOf(int number, int of) => 'Pasul $number din $of';
 
@@ -153,15 +164,20 @@ mixin RoHints on WordingBase, RoNames, RoCommon, RoStory {
     };
   }
 
-  /// "Căsuță greșită: acolo nu era lângă un **gard**." (owner,
-  /// 2026-12-02: one line in every story, the hint's first reason.)
+  /// "Căsuță greșită: această căsuță nu este pe rândul 3." (owner,
+  /// 2026-12-02: one line in every story, the hint's first reason; the
+  /// square as the subject, in the present, since 2026-12-03, tutorial
+  /// audit B6: "acolo nu era pe rândul 3" read backwards.)
   @override
   String wrongSquare(CaseDef c, int person, WrongWhy why, Mode mode) {
     const head = 'Căsuță greșită';
     switch (why.reason) {
       case WrongReason.statement:
-        final said = denied(c, why.said!, mode);
-        if (said != null) return '$head: acolo $said.';
+        final said = why.said!;
+        if (said is Is) {
+          final not = stripLinks(phrase(c, said.test, neg: true, now: true));
+          return '$head: această căsuță $not.';
+        }
         // A statement about others too ("singură", "singura", "sub Bea")
         // has no plain opposite: whose statement it breaks (2026-12-02,
         // TODO 186). "Sa" serves him and her.
@@ -214,11 +230,9 @@ mixin RoHints on WordingBase, RoNames, RoCommon, RoStory {
       final find = findOf(c, mode);
       // "În zona rubinului", not "în zona aceea": said also when the area
       // is not yet one the grid can light (2026-12-02, TODO 186).
+      // The mouse the same as every find since 2026-12-03 (tutorial audit
+      // B1).
       final t = thingOf(find);
-      if (find.named) {
-        return 'O singură pisică ${t.did} ${t.noun.def}, deci în ${term('area', 'zona')} ${t.gen} '
-            'sunt exact **doi**: ${t.noun.def} și o pisică.';
-      }
       final (one, exactly) = christmas(c)
           ? ('Un singur prieten', '**un** prieten')
           : (cats(c, mode)

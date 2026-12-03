@@ -144,8 +144,9 @@ again). Each language says a key its own way:
 **People's names are not translated.** A token on the grid shows the first letter of the
 name (Anna is A; the victim's name begins with V, GEN-030; the Christmas cast is S, M, T,
 J, F, G, P, N, D, C, B, V). `personName` is the hook; a language may only change a name whose first
-letter stays. English (US) uses it once: "Mrs. Claus". Whether French players should
-read "Père Noël" (which would move Santa from S to P) is the owner's to decide.
+letter stays, with one exception: Santa and Mrs Claus have their local names in every
+language since 2026-12-03 and keep S and M on the disc (see below). English (US) uses it
+for "Mrs. Claus".
 
 ### Case titles
 
@@ -247,9 +248,15 @@ Written on the night of 2026-12-01 for all eight: `review_<code>.md` and
 The cats are counted as cat(s), male(s) and female(s), the Christmas cast as friend(s),
 boy(s) and girl(s), in every language, English included (the one English copy change of
 that evening, approved by the owner); the detective's story keeps person, man and woman.
-With the cats, where the hidden mouse is counted among "anyone", a statement does not
-call them cats: English says no noun ("Exactly 2 were in the Kitchen."), Portuguese and
-Romanian "animal", French "animal/animaux", Polish "zwierzak". Each language's words for
+With the cats, where the hidden mouse is counted among "anyone", a statement names it,
+as every other story names its thing (owner, 2026-12-03: "Cat cards say it"): "Counting
+the mouse, exactly 2 were in the Kitchen." The mouse and the kitten are "the mouse" and
+"the kitten" in every sentence and on their card, never the silent piece's name (tutorial
+audit B1). Until that day a statement left out the noun ("Exactly 2 were in the
+Kitchen."; Portuguese and Romanian "animal", French "animal/animaux", Polish
+"zwierzak"), and lessons 8 and 9 quoted a "Counting the mouse" no cat card said. A
+statement about a look or a sex never counts the mouse (GEN-059) and calls the cats
+cats. Each language's words for
 a man, a woman and a person, and for a cat, are listed in
 `test/lang/story_words_test.dart`, which reads every shipped statement, rule, card,
 lesson line and glossary text of the two stories. Polish says "pan/pani" and "postać"
@@ -258,9 +265,21 @@ at Christmas instead of boy/girl and friend: accepted by the owner's ruling of
 dziewczynka" reads as children, and Santa and Mrs Claus are not); its cats are
 "samiec/samica". The per-mode words are in `docs/features/Modes.md`.
 
-## The names of the Christmas cast (owner, 2026-12-01: English names for now)
+## The names of the Christmas cast (owner, 2026-12-03: Santa and Mrs Claus local)
 
-**Ruling of 2026-12-01** (multiple choice, "Keep English names (for now)"): every
+**Ruling of 2026-12-03** (multiple choice, "Local in every language", overriding the
+ruling below): Santa and Mrs Claus are said in each language's own words, option (b):
+fr Père Noël / Mère Noël; es Papá Noel / Mamá Noel; pt-BR Papai Noel / Mamãe Noel; pt-PT
+Pai Natal / Mãe Natal; ro Moș Crăciun / Mama Crăciun; pl Mikołaj / Pani Mikołajowa;
+en-GB Santa / Mrs Claus, en-US Santa / Mrs. Claus. The discs keep S and M. *Why:* in
+Brazil "Santa" reads as "a female saint", and French, Spanish and Portuguese children
+know their own names (tutorial audit D1). Each language does it in `personName`; the
+stored name, the head file and the letter (`person.id`) stay. `languages_test.dart`
+excepts the two from "the letter is the first letter of the name". The rest of the cast
+keeps its English names.
+
+**Ruling of 2026-12-01** (multiple choice, "Keep English names (for now)"; superseded
+for Santa and Mrs Claus on 2026-12-03): every
 language keeps "Santa", "Mrs Claus" and the rest of the cast in English, option (a)
 below, as built. *Why:* it costs nothing and keeps the letter on the grid the first
 letter of the name; the choice is to be revisited after the native review (TODO 142),
@@ -299,8 +318,8 @@ its German column is no longer needed.
 
 ## Open
 
-- The native review of the six drafts (TODO 142, with TODO 105); after it, the cast
-  names again (ruled "English names for now" on 2026-12-01).
+- The native review of the six drafts (TODO 142, with TODO 105); after it, the names of
+  the rest of the Christmas cast (Santa and Mrs Claus are local since 2026-12-03).
 - Romanian and Polish "Incorrectly placed." without agreement (TODO 146). (Polish
   "pan/pani" and "postać" at Christmas: accepted by the owner on 2026-12-01.)
 - **The owner's to decide** (TODO 119): the names in the list (each language's own
@@ -313,3 +332,32 @@ its German column is no longer needed.
 - Text drawn on the grid (area tabs, object tiles) goes through `words.name`, but no
   test reads a canvas: a translator looks at the pictures.
 - The books in each language (docs/features/Books.md): not planned yet.
+
+## Rulings of 2026-12-03 every language carries
+
+The English source changed on 2026-12-03 (GEN-041 as amended; tutorial audit B and the
+problems of that day); every language says the same:
+
+- The lesson lines of audit B (the list is in `output/round_1203/words/lesson_line_changes.md`
+  of that round), and each reader's own fixes (audit C, drafts).
+- "Wrong square: this square is not in row 3.": the square is the subject, in the
+  present (audit B6). English builds it with `phrase(..., now: true)`.
+- The solved line names the area before the find: "Cora was the only cat in the Hall with
+  the mouse. Cora found it." (audit B1). Romanian says one sentence: "Frosty a găsit
+  cadoul în sala de colinde." (owner, problem 48).
+- "He had a rug in his column, but was not on it." for an object one can be on (problem
+  54): the sentence says what `Clue.holds` tests (GEN-047).
+- The plant is a "potted plant" ("plantă de ghiveci", "plante en pot", "planta en
+  maceta", "planta em vaso", "roślina doniczkowa"; problem 49).
+- English says "on" for an area one is on ("on the Terrace", `enOnAreas`; audit B8).
+- Romanian: "mai sus / mai jos / mai la stânga / mai la dreapta decât X", without "pe un
+  rând" (problem 59).
+- Later that day (owner, by multiple choice): the end-card shape is approved in every
+  mode; Spanish "Arena" became "Playa"; French "Hall" became "Entrée" (the e-sports
+  arena's "Entrance" then "Sas d'entrée") and Portuguese "Hall" "Entrada", apart from the
+  Lobby; the cats' sexes are said softly, tom / she-cat style: kocur/kotka, gato
+  macho/gata, motan/pisică, matou/chatte, gato macho/gata (Romanian, owner: "Pisici
+  plural is acceptable to sometimes mean any cat": "exact 1 pisică cu pălărie" stays).
+  English keeps "male/female" (owner).
+- Three new words of the screens: `lastLessonLine` "That was the last lesson.",
+  `backToCases` "Back to the cases", `replayLesson` "Replay the lesson" (audit B7, A7).

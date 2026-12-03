@@ -4,9 +4,9 @@
 ///
 /// - `{V}`: the silent piece, "ce a fost furat", "ce a fost ascuns", "ce s-a
 ///   pierdut";
-/// - `{one}`: "o singură persoană", "un singur animal", "un singur
+/// - `{one}`: "o singură persoană", "o singură pisică", "un singur
 ///   prieten";
-/// - `{each}`: "câte o persoană", "câte un animal", "câte un prieten".
+/// - `{each}`: "câte o persoană", "câte o pisică", "câte un prieten".
 // dart format off
 // ignore_for_file: lines_longer_than_80_chars
 library;
@@ -98,23 +98,25 @@ roGlossary = <String, (String, String)>{
         'în spatele lui. Un perete oprește privirea, dacă nu are chiar '
         'acolo o ușă sau o fereastră.',
   ),
+  // "Mai sus decât", with no "pe un rând" (owner, 2026-12-03, problem
+  // 59: "pe un rând mai sus" read as "exactly one row up").
   'above': (
     'Mai sus, mai jos',
-    '**Pe un rând mai sus** înseamnă pe oricare rând aflat mai sus pe '
+    '**Mai sus** decât cineva înseamnă pe oricare rând aflat mai sus pe '
         'grilă, pe orice coloană. Nu trebuie să fie rândul imediat următor. '
         'La fel este și pentru **mai jos**.',
   ),
   'left': (
     'Mai la stânga, mai la dreapta',
-    '**Pe o coloană mai la stânga** înseamnă pe oricare coloană aflată mai '
+    '**Mai la stânga** decât cineva înseamnă pe oricare coloană aflată mai '
         'la stânga, pe orice rând. Nu trebuie să fie coloana imediat '
         'următoare. La fel este și pentru **mai la dreapta**.',
   ),
   'both': (
     'Mai sus și mai la dreapta',
-    'Amândouă deodată: pe un rând mai sus **și** pe o coloană mai la '
-        'dreapta. La orice distanță în fiecare direcție, nu doar pe '
-        'diagonală. La fel este și pentru celelalte trei perechi.',
+    'Amândouă deodată: mai sus **și** mai la dreapta. La orice distanță '
+        'în fiecare direcție, nu doar pe diagonală. La fel este și pentru '
+        'celelalte trei perechi.',
   ),
   'exactly': (
     'Exact N rânduri sau coloane',
@@ -208,14 +210,16 @@ mixin RoGlossary on WordingBase {
         Mode.cat => 'ce a fost ascuns',
         Mode.christmas => 'ce s-a pierdut',
       })
+      // The cats are "pisică" since 2026-12-03 ("animal" until then; the
+      // tutorial audit found it where the English says "cat").
       .replaceAll('{one}', switch (mode) {
         Mode.detective => 'o singură persoană',
-        Mode.cat => 'un singur animal',
+        Mode.cat => 'o singură pisică',
         Mode.christmas => 'un singur prieten',
       })
       .replaceAll('{each}', switch (mode) {
         Mode.detective => 'câte o persoană',
-        Mode.cat => 'câte un animal',
+        Mode.cat => 'câte o pisică',
         Mode.christmas => 'câte un prieten',
       });
 }

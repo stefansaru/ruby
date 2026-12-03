@@ -214,6 +214,14 @@ void main() {
         // Round 0: the case as shipped, from correct placements. Later
         // rounds: some statements left out, so it has many answers.
         var c = full;
+        // A "Very hard" grid with statements left out can have so many
+        // answers spread so thin that counting four hundred takes hours
+        // (one did with the packs of the afternoon of 2026-12-03): those
+        // are checked as shipped only.
+        if (round > 0 &&
+            full.grids.any((GridDef g) => g.rows * g.cols > 81)) {
+          continue;
+        }
         if (round > 0 && !full.liar && full.clues.length > 1) {
           final keep = <Clue>[
             for (final clue in full.clues)

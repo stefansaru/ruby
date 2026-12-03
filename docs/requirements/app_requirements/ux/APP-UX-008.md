@@ -1,12 +1,27 @@
 # APP-UX-008 — An Area Name Reads on Every Grid, and a Person Is a Head or a Letter
 
 **Tags:** UX, Art
-**Status:** 🟡 Built, not yet judged by the owner (written 2026-11-26, the second half rewritten 2026-12-01 and again that evening; the rings of a placed piece changed that night, APP-GAM-015; the first half rewritten 2026-12-02, and every tab see-through the same day)
+**Status:** 🟡 Built, not yet judged by the owner (written 2026-11-26, the second half rewritten 2026-12-01 and again that evening; the rings of a placed piece changed that night, APP-GAM-015; the first half rewritten 2026-12-02, and every tab see-through the same day; the order of the board, tabs over the people, 2026-12-03)
 **Checked by tests:** yes (a test whose name starts with the id; `test/requirements_test.dart`, 2026-12-01)
 **NORM Sources:** (derived; no normative register exists yet)
 
 ## Requirement
-**Area names (since 2026-12-02).** The name of an area is written on a tab hanging from its wall, drawn over the floors, the objects, the walls and the crosses, and **under the people, the doors and the windows**: a placed person, a door or a window is drawn over the tab.
+**The order of the board (since 2026-12-03).** A grid is drawn in this order, each over the one before:
+
+1. the numbers round the grid;
+2. the **floor tiles**;
+3. a **thin dark grey grid line** between the squares (`gridLineColor`, about a sixtieth of a square and never under one pixel), over the tiles, so that the squares show on every floor, pale ones (snow, ice, checks) too;
+4. the **thick walls**;
+5. the **objects** (reeds, beds, trees), over the grid lines and the walls;
+6. what a hint's step lights (its rows, columns, squares, areas and objects);
+7. the **crosses** (the game's and the player's), the **people and finds**, and the marks of a hint;
+8. the **magnifying glass** (APP-GAM-016);
+9. the **tabs with the area names**, over all of that, so that a name is never covered by a piece, a find, the glass or a lit outline;
+10. the doors and windows, on the walls, over the tabs (they are thin bars on the wall line and hide no letter).
+
+*Why:* owner, 2026-12-03, on `input/problem51.jpeg` (reeds cut by the faint lines of the squares, and no line to be seen on the snow): "Draw order: floor tiles; a thin dark grey grid line over the tiles; the thick walls; objects (reeds etc.); then heads and X's. Objects are drawn above the grid lines." The tabs over the pieces: the tutorial audit's A3 ("Area tags drawn above pieces, finds and lit outlines": the find over "Hall" at the end of lesson 1, over "Kitchen" at the end of lesson 14, outlines cutting "Lobby", "Market", "Living Room", Dee over "Station"), which the owner ruled "Apply all as proposed" on 2026-12-03. Where the glass and the doors go is the agent's decision of that day: the glass is a piece of the board like a head, so under the tabs; the doors stay over the tabs as the owner ruled on 2026-12-02.
+
+**Area names (since 2026-12-02; their place in the order since 2026-12-03).** The name of an area is written on a tab hanging from its wall, drawn over the floors, the objects, the walls, the crosses, **the people, the finds, the glass and what a hint lights**, and under the doors and the windows. (From 2026-12-02 to 2026-12-03 the people were drawn over the tab.)
 
 - **Every tab is see-through** (35% opaque), over an object and over a bare floor alike, so that what is under it shows (owner, 2026-12-02, problem 35). Its white name is edged all round in the colour of the walls (`tabNameEdge`: eight ways, under a pixel), so that every stroke has a dark side whatever floor shows through. A printed map can keep its tabs solid: `CaseGrid.solidTabs`, apart from `onPaper` (which also changes the faces), set by the books (the agent's decision, 2026-12-02: a thin edge is lost in print).
 - The name is never smaller than the **numbers round the grid** (`tabFontOf`: a sixth of a square, or the numbers' size when that is more; with the numbers off, the size they would have at their least). On a grid of ten by ten and more this is what sets it.
@@ -16,7 +31,7 @@ Until 2026-12-02 the names were drawn after everything else, so that nothing cov
 
 A person is shown as a head or as a letter, never both, and the same way on the grid and on the card. The player chooses in the menu; heads is the default and the choice is saved. Heads: the head inside a ring, with no letter. Every person, cat and Christmas character has a head of their own (since the evening of 2026-12-01), with a thin dark ring like the walls of the grid; somebody whose head is not drawn (the four reindeer today) is shown as their letter. The looks a statement can count (hat, glasses, scarf, the same in every mode) are seen in both views: laid over the head, or drawn into it, and as small white marks on a lettered disc. Letters: a disc of the person's colour with the letter. A thing to find (a wallet, a star) keeps its own drawing in both views. **The silent piece of the case** (the victim, the mouse, the thing to find) **has a gold ring** in every mode and both views, because a victim's head is an ordinary person's (owner, 2026-12-01) and nothing else would say which piece makes no statement. (Owner, 2026-12-01. Until then the requirement read "a pawn carries its letter": the whole pawn with the letter on a round spot on its body, over a faint tint; see docs/History.md.)
 
-**Since the night of 2026-12-01 the rings above are those of a piece that waits**, that is of the card of somebody not placed (and of the printed books). Once placed, on the grid and on the card, the ring of a head or of a thing, or the whole lettered disc, is green when the piece is on its square and red when it is not, with a thin white outline and a tick or cross badge ([APP-GAM-015](../../app_requirements/gam/APP-GAM-015.md)). The thin dark ring, the person's colour and the gold ring are not seen on the grid any more. *Why:* owner, 2026-12-01: "if a character is correctly placed, it should be shown using green background. If however it's incorrectly placed it should be shown using red background"; ruled by question: in heads view the ring.
+**Since the night of 2026-12-01 the rings above are those of a piece that waits**, that is of the card of somebody not placed (and of the printed books). Once placed, on the grid and on the card, the ring of a head or of a thing, or the whole lettered disc, is green when the piece is on its square and red when it is not, with a thin white outline and a tick or cross badge ([APP-GAM-015](../../app_requirements/gam/APP-GAM-015.md)). The thin dark ring, the person's colour and the gold ring are not seen on the grid any more. **Since 2026-12-03 a placed head has no ring or outline at all**, and a wrong one a small X in its square's corner; a placed letter is on one neutral disc, right or wrong, without the white outline, and a wrong one has the same corner X (APP-GAM-015; owner, problem 47 and "Neutral disc + corner X"). *Why:* owner, 2026-12-01: "if a character is correctly placed, it should be shown using green background. If however it's incorrectly placed it should be shown using red background"; ruled by question: in heads view the ring.
 
 ## Why
 Area names: owner, after the first build with art (input/problem6, 2026-11-26): the victim's pawn hid the name "Lake". Turned round by the owner, 2026-12-02, on the emulator's pictures (the Kitchen tab hid part of a door, L05_04; tabs covered a vase and a head, L02_03, L12_04; the text was tiny on 10x10 and larger): "ROOM TABS: placed people, doors and windows are drawn ABOVE the area-name tab; a tab lying over an object turns see-through (e.g. 35% opacity); on big grids (10x10 and larger) the tab keeps a minimum readable size (compute from the font, at least the size of the grid numbers) and the name is shortened (ellipsis) only if it would cover more than its square."
@@ -28,7 +43,8 @@ Every tab see-through: owner, 2026-12-02, on a farm case on the phone (`input/pr
 Heads or letters: owner, 2026-12-01: "showing both is hard to read". The dark ring: owner, the same evening: "We can use a dark circle around them, just like the grid border line color. This should make the characters easier to read." (Until then a head was cut from one of eight figures, two people could share it, and a ring of the person's colour told them apart: `docs/History.md`.) The gold ring is the agent's choice (TODO 122).
 
 ## Acceptance Criteria
-- [x] The name tab is painted after the floors and objects and before the doors, windows and people; every tab is 35% opaque (`test/widgets/tabs_test.dart`, `test/widgets/art_test.dart`; every tab since 2026-12-02)
+- [x] The board is drawn in the order above: floors, grid lines, walls, objects, lit squares, crosses, people, glass, tabs, doors and windows (`test/widgets/board_order_test.dart`, `test/widgets/tabs_test.dart`, 2026-12-03); looked at on the board of problem 51 and on the last steps of lessons 1 and 14 (`output/shots/grid_1203/`)
+- [x] Every tab is 35% opaque (`test/widgets/tabs_test.dart`; every tab since 2026-12-02)
 - [x] The white name stays readable on a see-through tab: edged all round in the walls' ink, which is more than 7:1 against white (`test/widgets/tabs_test.dart`); seen on a farm case of ten by ten (`output/shots/play_screen/1_bar_undo_off_farm_tabs.png`)
 - [x] The name is never smaller than the numbers (`test/widgets/tabs_test.dart`)
 - [ ] The owner finds the names readable on a 12 by 12 grid on a phone, and the see-through tabs clear (TODO 127)
@@ -42,9 +58,10 @@ Heads or letters: owner, 2026-12-01: "showing both is hard to read". The dark ri
 - [ ] The owner finds the gold ring, the looks and the marks on the discs readable (TODO 117, 122)
 - [ ] The owner finds heads, rings and letters readable on every floor (TODO 110)
 - [x] No two people of a case have the same head, so nothing is told by colour alone in the heads view (APP-ACC-001)
+- [x] No two cats of a case have heads that look alike (tutorial audit A5, ruled "Apply all as proposed" by the owner, 2026-12-03: woman_01 and man_02 made Anna and Ben one cat in cat lesson 1, Anna and Bill in lesson 6). A cat's head is still chosen by its letter, a man's one further along than a woman's (`Art.catHeadNumber`, `catManShift`), so that each pair in `Art.catLookAlikes` falls to one letter and never meets in a case (the agent's decision: it needs no knowledge of the rest of the case). Checked over every cat lesson and cat case (`test/widgets/art_test.dart`, 2026-12-03); a new pair of look-alikes is added to the list, and the test says whether the shift still parts them.
 
 ## Implementation
-`_GridPainter.paint` in `lib/widgets/case_grid.dart` calls `_areaNames` after the crosses and before `_openings` and the people; `tabFontOf`, `tabSeeThrough` and `tabNameEdge` there. `pieceOf` and `Art.head` in `lib/widgets/art.dart` say how a person is shown; `paintPiece` and `PieceView` in `lib/widgets/piece.dart` draw it on the grid and on the card; `Progress.heads` in `lib/services/progress.dart` keeps the choice; `AppMenu` in `lib/screens/app_menu.dart` offers it. `letterSpot` is used only by the printed books.
+`_GridPainter.paint` in `lib/widgets/case_grid.dart` draws the board in the order above (`_areaNames` after the people and the glass, before `_openings`; `gridLineColor` there); `tabFontOf`, `tabSeeThrough` and `tabNameEdge` there. `pieceOf` and `Art.head` in `lib/widgets/art.dart` say how a person is shown; `paintPiece` and `PieceView` in `lib/widgets/piece.dart` draw it on the grid and on the card; `Progress.heads` in `lib/services/progress.dart` keeps the choice; `AppMenu` in `lib/screens/app_menu.dart` offers it. `letterSpot` is used only by the printed books.
 
 ## Related Tests
 `test/widgets/tabs_test.dart` (the order, every tab see-through, the edge of the name, the least size), `test/widgets/art_test.dart` (people are drawn after the tabs; a person is a head or a letter), `test/screens/play_test.dart` (the menu switches to letters and back).

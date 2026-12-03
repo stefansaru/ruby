@@ -56,6 +56,12 @@ const Map<String, List<String>> plAgree = <String, List<String>>{
   ],
   'stalby': <String>['stałby', 'stałaby', 'stałoby'],
   'bylby': <String>['byłby', 'byłaby', 'byłoby'],
+  // 2026-12-03 (tutorial audit): "rubin zniknął", "myszka zniknęła";
+  // "Anna jest zaznaczona na zielono" (not "zmienia kolor": the person
+  // does not change colour); "żaden kot", "żadna osoba".
+  'zniknal': <String>['zniknął', 'zniknęła', 'zniknęło'],
+  'zaznaczony': <String>['zaznaczony', 'zaznaczona', 'zaznaczone'],
+  'zaden': <String>['żaden', 'żadna', 'żadne'],
 };
 
 /// Those who speak, in the singular and the plural, in the six cases:
@@ -159,6 +165,8 @@ mixin PlUi on WordingBase, PlNames {
   @override
   String get soundLabel => 'Dźwięk';
   @override
+  String get vibrationLabel => 'Wibracje';
+  @override
   String get licensesLabel => 'Licencje';
 
   @override
@@ -209,7 +217,15 @@ mixin PlUi on WordingBase, PlNames {
   String get backToList => 'Wróć do listy';
 
   @override
-  String get walkSkip => 'Pomiń';
+  String get walkStart => 'Rozpocznij samouczek';
+  @override
+  String get walkResume => 'Wznów samouczek';
+  @override
+  String get lastLessonLine => 'To była ostatnia lekcja.';
+  @override
+  String get backToCases => 'Wróć do spraw';
+  @override
+  String get replayLesson => 'Powtórz lekcję';
   @override
   String get walkNext => 'Dalej';
   @override
@@ -313,9 +329,13 @@ mixin PlUi on WordingBase, PlNames {
 
   // ---- lessons ------------------------------------------------------
 
+  /// A lesson line, its one-letter words tied to the next ([plTie];
+  /// Polish reader, 2026-12-03).
   @override
-  String lessonString(String english, [String? lessonId]) =>
-      lessonEntry(plLessons, english, lessonId) ?? english;
+  String lessonString(String english, [String? lessonId]) {
+    final said = lessonEntry(plLessons, english, lessonId);
+    return said == null ? english : plTie(said);
+  }
 
   @override
   Iterable<String> get lessonSources => plLessons.keys;
@@ -332,9 +352,9 @@ mixin PlUi on WordingBase, PlNames {
   }
 
   /// The men among those who speak, as the statements of the story call
-  /// them: `{one:man}` "mężczyzna", "samiec", "pan"; `{one:mangen}` after
+  /// them: `{one:man}` "mężczyzna", "kocur", "pan"; `{one:mangen}` after
   /// "żadnego innego"; `{ones:men}` and `{Ones:men}` the plural; and the
-  /// women, `{ones:women}`: "kobiety", "samice", "panie".
+  /// women, `{ones:women}`: "kobiety", "kotki", "panie" (cats owner, 2026-12-03).
   String? _man(String? form, Folk folk) {
     final man = genderOne(folk, Gender.male);
     return switch (form) {
@@ -376,6 +396,12 @@ mixin PlUi on WordingBase, PlNames {
         return said == null ? null : capital(said);
       case 'culprit':
         return _culprit(form, c, mode, folk, find);
+      case 'one' when form == 'licz' || form == 'liczinny':
+        // Those a statement counts, as the cards say them: "osoba",
+        // "zwierzak" with the mouse ([countedOf]); `{one:liczinny}` is
+        // its "inny" (cat lesson 8, Polish reader, 2026-12-03).
+        final counted = countedOf(c, mode, find);
+        return form == 'licz' ? counted.one : counted.other(1);
       case 'one':
         final one = plFolk[folk]!.$1;
         return kase != null

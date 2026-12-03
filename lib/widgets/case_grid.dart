@@ -176,6 +176,60 @@ class GridMarks {
   final int? spot;
 }
 
+/// The thin lines between the squares, over the floor tiles and under the
+/// walls and the objects: dark grey, so that they show on every floor,
+/// snow and ice too (owner, 2026-12-03, problem 51; APP-UX-008).
+const Color gridLineColor = Color(0xFF4A4A4A);
+
+/// How thick the lines between the squares are: a sixtieth of a square,
+/// never under one pixel.
+double gridLineWidth(double cell) => math.max(1, cell / 60);
+
+/// How large a drawn piece (a head, a thing to find) is: 90% of its
+/// square, on a bare floor and on an object alike (owner, 2026-12-03,
+/// problem 47). A letter's disc is 0.6 of the square.
+const double headShare = 0.9;
+const double discShare = 0.6;
+
+/// Which way the handle of the magnifying glass points from the square at
+/// [row], [col] of a grid of [rows] by [cols]: away from the nearest edge
+/// or corner (owner, 2026-12-03, problem 46; APP-GAM-016). Across: east
+/// (1) in the left half, west (-1) in the right half; down: south (1) in
+/// the top half, north (-1) in the bottom half. The very middle column or
+/// row, on a grid of an odd size, takes east or south: the way the drawing
+/// lies (the agent's decision).
+(int, int) glassWay(int row, int col, int rows, int cols) {
+  int away(int i, int n) => 2 * i + 1 > n ? -1 : 1;
+  return (away(col, cols), away(row, rows));
+}
+
+/// The middle of the lens of the glass over the square at [row], [col]:
+/// the middle of the square, moved inward where the ring would reach past
+/// the outer edge of the grid's outer wall, so that the whole glass is
+/// inside the board (APP-GAM-016, 2026-12-03).
+Offset glassCentre(GridGeometry g, int row, int col) {
+  final centre = g.rectOf(row, col).center;
+  final reach = g.cell * (UiArt.glassRing - _GridPainter.wallShare / 2);
+  final inside = Rect.fromLTWH(
+    g.margin,
+    g.margin,
+    g.grid.cols * g.cell,
+    g.grid.rows * g.cell,
+  ).deflate(reach);
+  return Offset(
+    centre.dx.clamp(inside.left, math.max(inside.left, inside.right)),
+    centre.dy.clamp(inside.top, math.max(inside.top, inside.bottom)),
+  );
+}
+
+/// How much larger a placed piece is drawn at [t] (0 to 1) of a run of
+/// [pulses] pulses: up to a sixth, back to nothing between pulses and at
+/// the end (owner, 2026-12-03; APP-GAM-015).
+double placeSwell(double t, int pulses) {
+  final s = math.sin(math.pi * pulses * t.clamp(0, 1));
+  return 0.17 * s * s;
+}
+
 /// One grid of a case. Reports taps on squares.
 ///
 /// With the art loaded ([Art.loaded]) a square shows its area's floor, its
@@ -192,7 +246,6 @@ class GridMarks {
 ///
 /// The widget is as large as its grid: it takes the largest square cells
 /// that fit the room it is given ([GridGeometry]).
-
 class CaseGrid extends StatelessWidget {
   const CaseGrid({
     required this.session,
@@ -210,6 +263,9 @@ class CaseGrid extends StatelessWidget {
     this.target = -1,
     this.targetPulse,
     this.steady = false,
+    this.placed = -1,
+    this.placedPulses = 2,
+    this.placedPulse,
     this.onLongPressCell,
     this.onLongPressMoveCell,
     this.onLongPressEnd,
@@ -257,6 +313,13 @@ class CaseGrid extends StatelessWidget {
   /// The device asks for no animations: [target] has a steady ring in
   /// place of its pulse.
   final bool steady;
+
+  /// The person just placed, who swells and settles [placedPulses] times
+  /// while [placedPulse] runs from 0 to 1 (owner, 2026-12-03; APP-GAM-015:
+  /// twice on their square, once on a wrong one). -1 for nobody.
+  final int placed;
+  final int placedPulses;
+  final Animation<double>? placedPulse;
 
   /// A map for a printed page: no crosses, nobody ringed as selected and
   /// no green or red, which are helps for someone playing on the screen.
@@ -346,6 +409,9 @@ class CaseGrid extends StatelessWidget {
                   target: onPaper ? -1 : target,
                   targetPulse: targetPulse,
                   steady: steady,
+                  placed: onPaper ? -1 : placed,
+                  placedPulses: placedPulses,
+                  placedPulse: placedPulse,
                   joined: joined,
                 ),
               ),
@@ -379,12 +445,20 @@ class _GridPainter extends CustomPainter {
     this.target = -1,
     this.targetPulse,
     this.steady = false,
+    this.placed = -1,
+    this.placedPulses = 2,
+    this.placedPulse,
     this.joined,
   }) : misplaced = <bool>[
          for (var p = 0; p < pos.length; p++) session.misplaced(p),
        ],
        super(
-         repaint: Listenable.merge(<Listenable?>[pulse, glassPop, targetPulse]),
+         repaint: Listenable.merge(<Listenable?>[
+           pulse,
+           glassPop,
+           targetPulse,
+           placedPulse,
+         ]),
        );
 
   final int glass;
@@ -392,6 +466,11 @@ class _GridPainter extends CustomPainter {
   final int target;
   final Animation<double>? targetPulse;
   final bool steady;
+
+  /// See [CaseGrid.placed].
+  final int placed;
+  final int placedPulses;
+  final Animation<double>? placedPulse;
 
   /// See [CaseGrid.joined].
   final Side? joined;
@@ -698,15 +777,16 @@ class _GridPainter extends CustomPainter {
   static const double wallShare = 0.09;
 
   /// A cross on square [index], in the ink of the board with a pale edge
-  /// that keeps it readable on a dark floor. The game's ([game]) is bold
-  /// and small, in the middle of the square; the player's is drawn as a
-  /// pencil would, thin and reaching further.
-  void _cross(Canvas canvas, int index, {required bool game}) {
+  /// that keeps it readable on a dark floor: bold and small, in the middle
+  /// of the square. The game's and the player's are the same (owner,
+  /// 2026-12-03, problem 50; until then the player's was thinner and
+  /// reached further).
+  void _cross(Canvas canvas, int index) {
     final x = session.c.cells[index];
     if (x.grid != gridIndex) return;
     final cell = g.cell;
-    final r = g.rectOf(x.row, x.col).deflate(cell * (game ? 0.36 : 0.3));
-    final width = cell * (game ? 0.05 : 0.028);
+    final r = g.rectOf(x.row, x.col).deflate(cell * 0.36);
+    final width = cell * 0.05;
     for (final colour in <Color>[
       if (art != null) const Color(0x99FFFFFF),
       _wallColor,
@@ -752,18 +832,23 @@ class _GridPainter extends CustomPainter {
     final cell = g.cell;
     final thin = Paint()
       ..style = PaintingStyle.stroke
-      ..strokeWidth = 1
-      ..color = Colors.black26;
+      ..strokeWidth = gridLineWidth(cell)
+      ..color = gridLineColor;
     final wall = Paint()
       ..style = PaintingStyle.stroke
       ..strokeWidth = cell * wallShare
       ..strokeCap = StrokeCap.square
       ..color = _wallColor;
 
+    // The order of the board (owner, 2026-12-03, problem 51; tutorial
+    // audit A3; APP-UX-008): numbers; floor tiles; thin grid lines; walls;
+    // objects; what a hint lights; crosses, people, a hint's marks; the
+    // glass; the tabs of the area names; doors and windows.
+
     // The numbers of the columns and rows, small, on all four sides.
     if (g.numbers) _numbers(canvas);
 
-    // Floors and objects.
+    // The floor tiles.
     for (final x in c.cells) {
       if (x.grid != gridIndex) continue;
       final rect = g.rectOf(x.row, x.col);
@@ -788,8 +873,23 @@ class _GridPainter extends CustomPainter {
           );
         }
       }
-      canvas.drawRect(rect, thin);
     }
+    // The thin dark grey lines between the squares, over every tile.
+    for (final x in c.cells) {
+      if (x.grid != gridIndex) continue;
+      canvas.drawRect(g.rectOf(x.row, x.col), thin);
+    }
+    // The thick walls, over the grid lines and under the objects.
+    for (final x in c.cells) {
+      if (x.grid != gridIndex) continue;
+      final rect = g.rectOf(x.row, x.col);
+      for (final side in Side.values) {
+        if (!c.isWall(x.index, side)) continue;
+        final (a, b) = _edge(rect, side);
+        canvas.drawLine(a, b, wall);
+      }
+    }
+    // The objects, over the grid lines and the walls.
     final names = <(String, Offset, Color)>[];
     for (final x in c.cells) {
       if (x.grid != gridIndex || x.kind < 0) continue;
@@ -859,43 +959,25 @@ class _GridPainter extends CustomPainter {
     }
 
     // What a hint's step speaks of: its rows and columns lit, its objects
-    // ringed. Under the walls, the crosses and the people.
+    // ringed. Over the objects and the walls, under the crosses, the
+    // people and the tabs (tutorial audit A3: an outline cut "Lobby").
     final marks = this.marks;
     if (marks != null) _lit(canvas, marks);
 
-    // Walls (the doors and windows go on them after the names).
-    for (final x in c.cells) {
-      if (x.grid != gridIndex) continue;
-      final rect = g.rectOf(x.row, x.col);
-      for (final side in Side.values) {
-        if (!c.isWall(x.index, side)) continue;
-        final (a, b) = _edge(rect, side);
-        canvas.drawLine(a, b, wall);
-      }
-    }
     // A cross on every empty square in the row or column of someone
     // already placed: nobody else can go there. In the ink of the board
     // (owner, 2026-12-01: black, "in the same colour as the border").
-    final crossed = crosses ? session.crossedOut : const <int>{};
-    for (final index in crossed) {
-      _cross(canvas, index, game: true);
-    }
-    // The player's own crosses (APP-GAM-017): thinner and wider than the
-    // game's, so the two are told apart; under a cross of the game's
-    // only the game's is drawn, which says the same.
+    // The player's own crosses (APP-GAM-017) are drawn the very same way
+    // (owner, 2026-12-03, problem 50); a square both cross has one.
     if (crosses) {
-      for (final index in notes) {
-        if (!crossed.contains(index)) _cross(canvas, index, game: false);
+      for (final index in <int>{...session.crossedOut, ...notes}) {
+        _cross(canvas, index);
       }
     }
 
-    // The names of the areas, over the floors, the objects, the walls
-    // and the crosses; under the doors, the windows and the people
-    // (owner, 2026-12-02).
-    _areaNames(canvas);
-
-    // Doors and windows on the walls, over the names.
-    _openings(canvas);
+    // Where the glass is, if it is: over the find of a solved board, else
+    // over the last square while it pops in or out.
+    final lens = _glassAt;
 
     // People.
     final find = findOf(c, mode);
@@ -916,65 +998,33 @@ class _GridPainter extends CustomPainter {
       );
       final drawn = piece.image != null;
       final square = g.rectOf(x.row, x.col);
-      // In the middle of its square, a disc as a head (owner, 2026-12-01,
-      // problem 30: the discs stood low).
+      // In the middle of its square (owner, 2026-12-01, problem 30: the
+      // discs stood low). A drawn piece is 90% of the square, on an object
+      // too (owner, 2026-12-03, problem 47).
       final centre = square.center;
-      // On an object a drawn piece is smaller, so the chair or the bed
-      // under it can still be seen.
-      final onObject = drawn && x.kind >= 0;
-      var radius = cell * (drawn ? (onObject ? 0.29 : 0.38) : 0.3);
-      if (p == target) {
-        if (steady) {
-          // No animations: a steady ring of gold says "found".
-          canvas.drawCircle(
-            centre,
-            radius + cell * 0.09,
-            Paint()
-              ..style = PaintingStyle.stroke
-              ..strokeWidth = cell * 0.06
-              ..color = silentGold,
-          );
-        } else {
-          // A slow, gentle pulse: up to a twelfth larger and back.
-          final t = targetPulse?.value ?? 0;
-          radius *= 1 + 0.08 * (0.5 - 0.5 * math.cos(t * 2 * math.pi));
-        }
+      var radius = cell * (drawn ? headShare : discShare) / 2;
+      // The found piece pulses slowly, up to a twelfth larger and back
+      // (with the device's animations off it does not: the glass says
+      // "found", APP-GAM-016).
+      if (p == target && !steady) {
+        final t = targetPulse?.value ?? 0;
+        radius *= 1 + 0.08 * (0.5 - 0.5 * math.cos(t * 2 * math.pi));
       }
-      // The selected piece: a second ring, white with a dark edge, so
-      // that it shows on every floor.
-      if (p == selected) {
-        canvas
-          ..drawCircle(
-            centre,
-            radius + cell * 0.07,
-            Paint()
-              ..style = PaintingStyle.stroke
-              ..strokeWidth = cell * 0.075
-              ..color = const Color(0xCC000000),
-          )
-          ..drawCircle(
-            centre,
-            radius + cell * 0.07,
-            Paint()
-              ..style = PaintingStyle.stroke
-              ..strokeWidth = cell * 0.045
-              ..color = Colors.white,
-          );
+      // Just placed: it swells by a sixth and settles, once per pulse.
+      if (p == placed) {
+        radius *= 1 + placeSwell(placedPulse?.value ?? 1, placedPulses);
       }
-      // Under the glass only what its lens shows: nothing of the piece (its
-      // badge, a square drawing) may run out under the rim (the art
-      // agent's pictures of 2026-12-01).
-      final underGlass =
-          pos[p] == glass && glass >= 0 && (glassPop?.value ?? 1) > 0.01;
+      // No ring round the selected piece (owner, 2026-12-03: nothing round
+      // a piece; the card of the selected person says who it is).
+      // Under the glass only what its ring holds: nothing of the piece may
+      // run out under the rim (the art agent's pictures of 2026-12-01).
+      final underGlass = lens != null && pos[p] == lens.$1;
       if (underGlass) {
         canvas
           ..save()
           ..clipPath(
             Path()..addOval(
-              Rect.fromCircle(
-                center: square.center,
-                radius: cell * UiArt.glassClear,
-              ),
+              Rect.fromCircle(center: lens.$2, radius: cell * UiArt.glassRing),
             ),
           );
       }
@@ -989,48 +1039,67 @@ class _GridPainter extends CustomPainter {
             ? Standing.waiting
             : (misplaced[p] ? Standing.wrong : Standing.right),
         face: _letters,
-        badge: art?.ui_(UiArt.badgeWrong),
+        square: square,
       );
       if (underGlass) canvas.restore();
     }
 
     if (marks != null) _marks(canvas, marks);
 
-    // But the magnifying glass, which is over everything for the moment
-    // it is there.
-    if (glass >= 0 && c.cells[glass].grid == gridIndex) _glass(canvas, size);
+    // The magnifying glass, over the pieces and under the tabs.
+    if (lens != null) _glass(canvas, lens.$1, lens.$2, lens.$3);
+
+    // The names of the areas, over everything above: a piece, a find, the
+    // glass or a lit outline never covers one (tutorial audit A3, owner
+    // 2026-12-03); under the doors and the windows (owner, 2026-12-02).
+    _areaNames(canvas);
+
+    // Doors and windows on the walls, over the names.
+    _openings(canvas);
   }
 
-  /// The magnifying glass over the last square (APP-GAM-016): a little
-  /// over one square across inside its ring, so that the square shows through its
-  /// lens, the handle to the lower right, or turned to where it stays
-  /// inside the grid. The drawing of the art when there is one
-  /// (`UiArt.magnifier`), else drawn here: a brass ring, a pale glint, a
-  /// dark handle.
-  void _glass(Canvas canvas, Size size) {
-    final scale = glassPop?.value ?? 1;
-    if (scale <= 0.01) return;
-    final cell = g.cell;
-    final x = session.c.cells[glass];
-    final centre = g.rectOf(x.row, x.col).center;
-    // The ring lies just outside the clear part of the lens, and the
-    // handle ends where the drawing's does (`UiArt`).
-    final lens = cell * (UiArt.glassClear + 0.07);
-    final reach = cell * 1.5;
-    // Which way the handle points: the first way that stays in the box.
-    var way = const Offset(1, 1);
-    final box = (Offset.zero & g.size).deflate(cell * 0.05);
-    for (final d in const <Offset>[
-      Offset(1, 1),
-      Offset(-1, 1),
-      Offset(1, -1),
-      Offset(-1, -1),
-    ]) {
-      if (box.contains(centre + d * (reach * 0.7071))) {
-        way = d;
-        break;
-      }
+  /// The square of the find of a solved board, or -1: the glass lies over
+  /// it for as long as the board is solved (owner, 2026-12-03, problem 46;
+  /// APP-GAM-016). The session says whether it is solved; the find is the
+  /// case's silent piece.
+  late final int solvedGlass = (onPaper || !session.complete || !session.solved)
+      ? -1
+      : pos[session.c.silent];
+
+  /// The glass to draw on this grid: its square, the middle of its lens,
+  /// and its size (0 to a little over 1). Null for none.
+  (int, Offset, double)? get _glassAt {
+    final int at;
+    final double scale;
+    if (solvedGlass >= 0) {
+      at = solvedGlass;
+      scale = 1;
+    } else {
+      at = glass;
+      scale = glassPop?.value ?? 1;
     }
+    if (at < 0 || scale <= 0.01) return null;
+    final x = session.c.cells[at];
+    if (x.grid != gridIndex) return null;
+    return (at, glassCentre(g, x.row, x.col), scale);
+  }
+
+  /// The magnifying glass over square [at] (APP-GAM-016), the middle of
+  /// its lens at [centre] ([glassCentre]), [scale] of its size: a little
+  /// over one square across inside its ring, so that the square shows
+  /// through its lens; the handle away from the nearest edge or corner
+  /// ([glassWay], owner, 2026-12-03). The drawing of the art when there is
+  /// one (`UiArt.magnifier`), else drawn here: a brass ring, a pale glint,
+  /// a dark handle.
+  void _glass(Canvas canvas, int at, Offset centre, double scale) {
+    final cell = g.cell;
+    final x = session.c.cells[at];
+    // The ring of the drawn glass ends where the drawing's does
+    // (`UiArt.glassRing`), less half its own width.
+    final lens = cell * (UiArt.glassRing - 0.085);
+    final reach = cell * 1.5;
+    final (dx, dy) = glassWay(x.row, x.col, g.grid.rows, g.grid.cols);
+    final way = Offset(dx.toDouble(), dy.toDouble());
     canvas
       ..save()
       ..translate(centre.dx, centre.dy)
@@ -1483,6 +1552,8 @@ class _GridPainter extends CustomPainter {
       old.glass != glass ||
       old.target != target ||
       old.steady != steady ||
+      old.placed != placed ||
+      old.placedPulses != placedPulses ||
       old.joined != joined ||
       old.solidTabs != solidTabs ||
       !_sameFlags(old.misplaced, misplaced) ||

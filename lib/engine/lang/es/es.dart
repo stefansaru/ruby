@@ -55,8 +55,10 @@
 /// | thief, stolen, took | ladrón / ladrona, robado, se llevó | 2026-12-02; DRAFT (TODO 142) |
 /// | what was stolen | lo que se robó | the glossary's word for the find |
 /// | person, people | persona, personas | |
-/// | man, woman | hombre, mujer | cats: macho, hembra; Christmas: chico, chica |
-/// | cat(s) | gato, gatos | no noun where the mouse is counted too |
+/// | man, woman | hombre, mujer | cats: gato macho, gata (owner, 2026-12-03); Christmas: chico, chica |
+/// | cat(s) | gato, gatos | "Contando el ratón, ..." where the mouse is counted too (2026-12-03) |
+/// | Santa, Mrs Claus | Papá Noel, Mamá Noel | owner, 2026-12-03; discs keep S and M |
+/// | potted plant | planta en maceta | 2026-12-03 (problem 49) |
 /// | (Christmas) one of them | amigo, amigos | everywhere (owner, 2026-12-01) |
 /// | card | tarjeta | |
 /// | token | ficha | |
@@ -66,7 +68,8 @@
 /// | ruled out | descartada | |
 /// | next to (no-touch rule) | en una casilla vecina a | |
 /// | it fits | encaja | |
-/// | tick, cross | marca verde, equis roja | |
+/// | tick, cross | visto verde, equis roja | "visto" since 2026-12-03: "marca" is the hint's mark |
+/// | mark (of a hint) | marca | |
 /// | to cross out | tachar | |
 /// | wears a hat | lleva sombrero | "con sombrero", "sin gafas" |
 library;

@@ -1,4 +1,5 @@
 import 'dart:async';
+import 'dart:math' as math;
 
 import 'package:flutter/material.dart';
 
@@ -12,6 +13,7 @@ import '../engine/session.dart';
 import '../engine/tier.dart';
 import '../engine/wording.dart';
 import '../lessons/telling.dart';
+import '../services/packs.dart';
 import '../services/progress.dart';
 import '../services/random_case.dart';
 import '../services/ready_cases.dart';
@@ -30,6 +32,12 @@ import '../widgets/ui_art.dart';
 import '../widgets/walkthrough.dart';
 import '../widgets/zoom_view.dart';
 import 'app_menu.dart';
+import 'ask_dialog.dart';
+import 'hint_bar.dart';
+import 'lesson_focus.dart';
+import 'lesson_page.dart';
+import 'lesson_spots.dart';
+import 'solved_card.dart';
 
 /// The level and the story of a case made on request.
 typedef RandomRequest = ({Tier tier, Mode mode});
@@ -71,6 +79,10 @@ class CaseScreen extends StatefulWidget {
   /// case and a lesson.
   final RandomRequest? random;
 
+  /// One pulse of a piece just placed (owner, 2026-12-03; APP-GAM-015):
+  /// twice on its square, once on a wrong one.
+  static const Duration placePulse = Duration(milliseconds: 350);
+
   @override
   State<CaseScreen> createState() => _CaseScreenState();
 }
@@ -102,8 +114,61 @@ class _CaseScreenState extends State<CaseScreen> with TickerProviderStateMixin {
   );
 
   /// The step of the walkthrough on screen; null when there is none, or
-  /// it has ended or been skipped.
+  /// it has ended or been closed.
   int? step;
+
+  /// The step the X closed the walkthrough on, or null when it was not
+  /// closed (it ended, or is on screen): "Resume tutorial" reopens it
+  /// there (owner, 2026-12-03; APP-GAM-008).
+  int? closedAt;
+
+  /// The page as it was when each step was entered: Previous and
+  /// "Resume tutorial" put it back (owner, 2026-12-03).
+  late final List<_StepState?> stepStates = List<_StepState?>.filled(
+    walkSteps.length,
+    null,
+  );
+
+  /// The strip of the step under the top bar, and the page that scrolls
+  /// under it while a walkthrough leads (owner, 2026-12-03: "Top bar
+  /// instead of card").
+  final GlobalKey stripKey = GlobalKey();
+  final GlobalKey lessonViewKey = GlobalKey();
+  final ScrollController lessonScroll = ScrollController();
+
+  /// Where the strip is, in the coordinates of the whole screen.
+  Rect? strip;
+
+  /// The most the strip may take on this step, when what the step lights
+  /// needs the room; null: 60% of the page.
+  double? stripCap;
+
+  /// The strip's words a little smaller on this step: what it lights
+  /// needs the room (first try; then [stripCap]).
+  bool stripCompact = false;
+
+  /// The least the strip keeps of its text when it gives up room: a line.
+  static const double oneLine = 26;
+
+  /// The least the strip takes when its text's room is not known.
+  static const double minStrip = 160;
+
+  /// The strip's state, which knows its text's room.
+  final GlobalKey<WalkthroughStripState> stripState =
+      GlobalKey<WalkthroughStripState>();
+
+  /// The piece just placed, which pulses (owner, 2026-12-03; APP-GAM-015),
+  /// or -1.
+  int placed = -1;
+
+  /// Twice for a piece on its square, once for one on a wrong square.
+  int placedPulses = 2;
+
+  /// One run of [placedPulses] pulses, 0 to 1.
+  late final AnimationController placedPulse = AnimationController(
+    vsync: this,
+    duration: CaseScreen.placePulse,
+  );
 
   /// What the step lights, in the coordinates of the whole screen.
   List<Rect> holes = const <Rect>[];
@@ -114,6 +179,11 @@ class _CaseScreenState extends State<CaseScreen> with TickerProviderStateMixin {
   final GlobalKey restartKey = GlobalKey();
   final GlobalKey messageKey = GlobalKey();
   final GlobalKey hintBarKey = GlobalKey();
+
+  /// The rule lines and the statements about everyone, above the cards:
+  /// what a lesson's step lights when it speaks of them (2026-12-03).
+  final GlobalKey rulesKey = GlobalKey();
+  final GlobalKey generalKey = GlobalKey();
 
   /// The hint being told on the grid, and which of its steps is shown;
   /// null when none is open (docs/features/Hints.md).
@@ -131,9 +201,6 @@ class _CaseScreenState extends State<CaseScreen> with TickerProviderStateMixin {
   /// How long nobody touches the screen before the magnifying glass
   /// shows the last square (owner, 2026-12-01; APP-GAM-016).
   static const Duration idleBeforeGlass = Duration(seconds: 5);
-
-  /// How long the glass stays over the piece it found before it goes.
-  static const Duration glassLingers = Duration(milliseconds: 450);
 
   /// How often the found piece pulses: about a minute of it, then it
   /// rests. (An animation without end would keep the phone drawing a
@@ -154,7 +221,6 @@ class _CaseScreenState extends State<CaseScreen> with TickerProviderStateMixin {
   bool zoomed = false;
 
   Timer? _idle;
-  Timer? _lingers;
 
   /// The glass popping in (forward) and out (reverse).
   late final AnimationController glassPop = AnimationController(
@@ -202,8 +268,6 @@ class _CaseScreenState extends State<CaseScreen> with TickerProviderStateMixin {
 
   /// Takes the glass away at once. Called inside or outside a `setState`.
   void _hideGlass() {
-    _lingers?.cancel();
-    _lingers = null;
     if (glassAt < 0) return;
     glassPop
       ..stop()
@@ -225,49 +289,31 @@ class _CaseScreenState extends State<CaseScreen> with TickerProviderStateMixin {
     });
   }
 
-  /// The last piece is on its square: the glass, if it was there, stays a
-  /// moment and pops out; then the piece pulses slowly.
+  /// The last piece is on its square: the grid keeps the glass over the
+  /// find (owner, 2026-12-03, problem 46; no pop-out), and the piece
+  /// pulses slowly.
   void _targetFound(int person) {
     final reduced = MediaQuery.disableAnimationsOf(context);
-    void pulse() {
-      if (!mounted) return;
-      setState(() {
-        glassAt = -1;
-        found = person;
-        steady = reduced;
-      });
-      if (reduced) return;
-      var done = 0;
-      void again(AnimationStatus status) {
-        if (status != AnimationStatus.completed) return;
-        if (++done < pulsesWhenFound && mounted) {
-          targetPulse.forward(from: 0);
-        } else {
-          targetPulse.removeStatusListener(again);
-        }
-      }
-
-      targetPulse
-        ..addStatusListener(again)
-        ..forward(from: 0);
-    }
-
-    if (glassAt < 0) {
-      pulse();
-      return;
-    }
-    _lingers?.cancel();
-    _lingers = Timer(glassLingers, () {
-      _lingers = null;
-      if (!mounted) return;
-      Sounds.play(Sfx.magnifierOut);
-      if (reduced) {
-        glassPop.value = 0;
-        pulse();
+    glassPop
+      ..stop()
+      ..value = 0;
+    glassAt = -1;
+    found = person;
+    steady = reduced;
+    if (reduced) return;
+    var done = 0;
+    void again(AnimationStatus status) {
+      if (status != AnimationStatus.completed) return;
+      if (++done < pulsesWhenFound && mounted) {
+        targetPulse.forward(from: 0);
       } else {
-        glassPop.reverse().whenComplete(pulse);
+        targetPulse.removeStatusListener(again);
       }
-    });
+    }
+
+    targetPulse
+      ..addStatusListener(again)
+      ..forward(from: 0);
   }
 
   /// The numbers round the grid: as the menu says, and always in a
@@ -298,6 +344,7 @@ class _CaseScreenState extends State<CaseScreen> with TickerProviderStateMixin {
   void initState() {
     super.initState();
     cardsScroll.addListener(_measure);
+    lessonScroll.addListener(_measure);
     Progress.mode.addListener(_retold);
     Progress.heads.addListener(_retold);
     Progress.gridNumbers.addListener(_retold);
@@ -315,11 +362,12 @@ class _CaseScreenState extends State<CaseScreen> with TickerProviderStateMixin {
     Progress.gridNumbers.removeListener(_retold);
     Progress.language.removeListener(_respoken);
     _idle?.cancel();
-    _lingers?.cancel();
     glassPop.dispose();
     targetPulse.dispose();
     pulse.dispose();
+    placedPulse.dispose();
     cardsScroll.dispose();
+    lessonScroll.dispose();
     tipsScroll.dispose();
     super.dispose();
   }
@@ -373,6 +421,9 @@ class _CaseScreenState extends State<CaseScreen> with TickerProviderStateMixin {
   void _enterStep() {
     final now = _step;
     if (now == null) return;
+    stepStates[step!] = _StepState(this);
+    stripCap = null;
+    stripCompact = false;
     final spot = now.spot;
     final letter = now.person.isNotEmpty
         ? now.person
@@ -383,14 +434,128 @@ class _CaseScreenState extends State<CaseScreen> with TickerProviderStateMixin {
     final person = letter.isEmpty ? -1 : lessonPerson(c, letter);
     // The step says whose square it is, so that person is the one placed.
     if (now.act == Act.place && person >= 0) session.select(person);
+    // Once laid out: the page under the strip scrolls what the step
+    // lights into view (owner, 2026-12-03).
     WidgetsBinding.instance.addPostFrameCallback((_) {
       if (!mounted) return;
-      final card = person < 0 ? null : cardKeys[person].currentContext;
-      if (card != null && card.mounted && now.act != Act.place) {
-        Scrollable.ensureVisible(card, alignment: 0.05);
+      if (lessonScroll.hasClients) {
+        _showLit();
+      } else {
+        // Side by side (a screen wider than high): the list brings the
+        // step's card into view, as before 2026-12-03.
+        final card = person < 0 ? null : cardKeys[person].currentContext;
+        if (card != null && card.mounted && now.act != Act.place) {
+          Scrollable.ensureVisible(card, alignment: 0.05);
+        }
       }
       _measure();
     });
+  }
+
+  /// Scrolls the page under the strip so that what the step lights is in
+  /// view below it: all of it when it fits, else its top (the whole list
+  /// of cards). What is lit in the top bar (the lamp, Start again) is
+  /// always in view.
+  void _showLit() {
+    final now = _step;
+    if (now == null) return;
+    final view = _viewRect();
+    if (view == null) return;
+    Rect? lit;
+    final bar = _barRects();
+    for (final rect in _lit(now, clip: false)) {
+      // In the top bar: nothing to scroll.
+      if (bar.contains(rect)) continue;
+      lit = lit == null ? rect : lit.expandToInclude(rect);
+    }
+    // With what is lit, the tags of the areas the text names and then the
+    // whole map, as far as they fit (owner, 2026-12-03, A1).
+    const margin = 8.0;
+    final want = focusOf(
+      lit: lit,
+      tags: spots.namedTags(now),
+      map: spots.map(),
+      room: view.height,
+    );
+    if (want == null) return;
+    lit ??= want;
+    // Too tall for the page under the strip (lesson 2's hint steps on a
+    // small phone light the map and the hint's bar): the strip gives up
+    // the room, down to its least, and its text scrolls inside it.
+    // (A lit thing may touch the strip's edge: 2 pixels, not 8.)
+    final over = lit.height + 4 - view.height;
+    final band = _stripRect();
+    final room =
+        stripState.currentState?.textRoom ?? (band?.height ?? 0) - minStrip;
+    // First the strip's words a little smaller; then, if still needed,
+    // the strip gives up room and its text scrolls (2026-12-03). Neither
+    // when nothing would make it fit (the list of all the cards).
+    if (over > 0.5 && band != null && !stripCompact && over <= room) {
+      setState(() => stripCompact = true);
+      WidgetsBinding.instance.addPostFrameCallback((_) {
+        if (!mounted) return;
+        _showLit();
+        _measure();
+      });
+      return;
+    }
+    // Only when giving up room makes it fit, and never for the list of
+    // all the cards, which may show its top: the strip keeps its text.
+    if (over > 0.5 &&
+        band != null &&
+        stripCap == null &&
+        now.spot?.kind != SpotKind.cards &&
+        over <= room - oneLine) {
+      setState(() => stripCap = band.height - over);
+      WidgetsBinding.instance.addPostFrameCallback((_) {
+        if (!mounted) return;
+        _showLit();
+        _measure();
+      });
+      return;
+    }
+    // What fits of the tags and the map with it, else what is lit.
+    final shown = want.height + 4 <= view.height ? want : lit;
+    double by;
+    if (shown.height + 2 * margin > view.height ||
+        shown.top < view.top + margin) {
+      by =
+          shown.top -
+          view.top -
+          math.min(margin, math.max(2, (view.height - shown.height) / 2));
+    } else if (shown.bottom > view.bottom - margin) {
+      by = shown.bottom - view.bottom + margin;
+    } else {
+      return;
+    }
+    final position = lessonScroll.position;
+    final to = (position.pixels + by).clamp(
+      position.minScrollExtent,
+      position.maxScrollExtent,
+    );
+    if ((to - position.pixels).abs() < 0.5) return;
+    if (MediaQuery.disableAnimationsOf(context)) {
+      lessonScroll.jumpTo(to);
+    } else {
+      unawaited(
+        lessonScroll.animateTo(
+          to,
+          duration: const Duration(milliseconds: 250),
+          curve: Curves.easeOut,
+        ),
+      );
+    }
+  }
+
+  /// The page under the strip, in the coordinates of the whole screen, or
+  /// null when no walkthrough is laid out.
+  Rect? _viewRect() {
+    final screen = screenKey.currentContext?.findRenderObject();
+    final view = lessonViewKey.currentContext?.findRenderObject();
+    if (screen is! RenderBox || view is! RenderBox || !view.hasSize) {
+      return null;
+    }
+    return view.localToGlobal(Offset.zero, ancestor: screen) & view.size;
   }
 
   /// The player did [act] (to [person]): the step moves on when that is
@@ -414,12 +579,75 @@ class _CaseScreenState extends State<CaseScreen> with TickerProviderStateMixin {
     setState(() {
       final next = step! + 1;
       step = next < walkSteps.length ? next : null;
+      walkEnded = step == null;
+      closedAt = null;
       holes = const <Rect>[];
       _enterStep();
     });
   }
 
-  void _skipSteps() => setState(() => step = null);
+  /// The step before, with the page as it was then: a move the step
+  /// waited for is taken back (owner, 2026-12-03; APP-GAM-008).
+  void _previousStep() {
+    final at = step;
+    if (at == null || at == 0) return;
+    Sounds.play(Sfx.button);
+    setState(() => _openStep(at - 1));
+  }
+
+  /// The X: the walkthrough closes, and the button at the bottom can
+  /// open it again (owner, 2026-12-03).
+  void _closeSteps() {
+    Sounds.play(Sfx.button);
+    setState(() {
+      closedAt = step;
+      step = null;
+      holes = const <Rect>[];
+    });
+  }
+
+  /// "Resume tutorial" or "Start tutorial": the walkthrough again, at the
+  /// step it was closed on, or from its first step, with the page as it
+  /// was then (the agent's decision, 2026-12-03).
+  void _reopenSteps() {
+    Sounds.play(Sfx.lessonNext);
+    _idle?.cancel();
+    _hideGlass();
+    setState(() {
+      _openStep(closedAt ?? 0);
+      closedAt = null;
+    });
+  }
+
+  /// Shows step [at] with the page as it was when it was first entered.
+  /// Called inside a `setState`.
+  void _openStep(int at) {
+    stepStates[at]?.restore(this);
+    step = at;
+    walkEnded = false;
+    holes = const <Rect>[];
+    _enterStep();
+  }
+
+  /// The label of the button that opens a closed walkthrough again.
+  /// "Replay the lesson" once the walkthrough ran to its end (owner,
+  /// 2026-12-03, A7).
+  String get _reopenLabel => (closedAt ?? 0) > 0
+      ? words.walkResume
+      : walkEnded
+      ? words.replayLesson
+      : words.walkStart;
+
+  /// The walkthrough ran to its last step's end (not closed by the X).
+  bool walkEnded = false;
+
+  /// The button is there once the walkthrough is closed or over, until
+  /// the lesson is solved.
+  bool get _canReopen =>
+      lesson != null &&
+      walkSteps.isNotEmpty &&
+      step == null &&
+      !(session.complete && session.solved);
 
   /// A tap missed what the step waits for: the lit place pulses and the
   /// card shakes, with no words (owner, 2026-12-02; APP-GAM-008).
@@ -450,97 +678,62 @@ class _CaseScreenState extends State<CaseScreen> with TickerProviderStateMixin {
           (found[i].topLeft - holes[i].topLeft).distance < 0.5 &&
           (found[i].bottomRight - holes[i].bottomRight).distance < 0.5;
     }
-    if (!same) setState(() => holes = found);
+    final band = _step == null ? null : _stripRect();
+    if (!same || band != strip) {
+      setState(() {
+        holes = found;
+        strip = band;
+      });
+    }
   }
 
-  List<Rect> _lit(LessonStep now) {
+  /// The strip of the step, in the coordinates of the whole screen.
+  Rect? _stripRect() {
     final screen = screenKey.currentContext?.findRenderObject();
-    if (screen is! RenderBox) return const <Rect>[];
-    Rect? of(GlobalKey key) {
-      final box = key.currentContext?.findRenderObject();
-      if (box is! RenderBox || !box.hasSize) return null;
-      return box.localToGlobal(Offset.zero, ancestor: screen) & box.size;
-    }
-
-    List<Rect> one(GlobalKey key) {
-      final rect = of(key);
-      return rect == null ? const <Rect>[] : <Rect>[rect];
-    }
-
-    List<Rect> squares(List<int> cells) {
-      final out = <Rect>[];
-      for (final cell in cells) {
-        if (cell < 0) continue;
-        final x = c.cells[cell];
-        final box = of(gridKeys[x.grid]);
-        if (box == null) continue;
-        final geometry = GridGeometry(
-          c.grids[x.grid],
-          box.size,
-          numbers: numbers,
-        );
-        out.add(geometry.rectOf(x.row, x.col).shift(box.topLeft));
-      }
-      return out;
-    }
-
-    final person = now.person.isEmpty ? -1 : lessonPerson(c, now.person);
-    switch (now.act) {
-      case Act.place:
-        final cell = lessonSquare(c, now.square);
-        // With a hint open the marks and the bar are part of the step:
-        // the whole grid and the bar stay lit, and the green mark says
-        // which square.
-        if (walk != null && cell >= 0) {
-          return <Rect>[
-            ...one(gridKeys[c.cells[cell].grid]),
-            ...one(hintBarKey),
-          ];
-        }
-        return squares(<int>[cell]);
-      case Act.hintNext:
-        return <Rect>[
-          ...one(hintKey),
-          for (final key in gridKeys) ...one(key),
-          ...one(hintBarKey),
-        ];
-      case Act.lift:
-        return squares(<int>[session.pos[person]]);
-      case Act.select:
-        return one(cardKeys[person]);
-      case Act.more:
-        return one(moreKeys[person]);
-      case Act.hint:
-        return one(hintKey);
-      case Act.restart:
-        return one(restartKey);
-      case Act.next:
-        break;
-    }
-    final spot = now.spot;
-    if (spot == null) return const <Rect>[];
-    switch (spot.kind) {
-      case SpotKind.grid:
-        return one(gridKeys[spot.grid]);
-      case SpotKind.squares:
-      case SpotKind.area:
-      case SpotKind.row:
-      case SpotKind.column:
-        return squares(spotSquares(c, spot) ?? const <int>[]);
-      case SpotKind.cards:
-        return one(cardsKey);
-      case SpotKind.card:
-        return one(cardKeys[lessonPerson(c, spot.name)]);
-      case SpotKind.more:
-        return one(moreKeys[lessonPerson(c, spot.name)]);
-      case SpotKind.hint:
-        return one(hintKey);
-      case SpotKind.restart:
-        return one(restartKey);
-      case SpotKind.message:
-        return one(messageKey);
-    }
+    final box = stripKey.currentContext?.findRenderObject();
+    if (screen is! RenderBox || box is! RenderBox || !box.hasSize) return null;
+    return box.localToGlobal(Offset.zero, ancestor: screen) & box.size;
   }
+
+  /// What [now] lights, in the coordinates of the whole screen. With
+  /// [clip], what lies on the page under the strip is lit as far as it is
+  /// seen there: never under the strip (owner, 2026-12-03).
+  List<Rect> _lit(LessonStep now, {bool clip = true}) {
+    final all = _litWhole(now);
+    final view = clip ? _viewRect() : null;
+    if (view == null) return all;
+    final bar = _barRects();
+    return <Rect>[
+      for (final rect in all)
+        if (bar.contains(rect))
+          rect
+        else if (rect.overlaps(view))
+          rect.intersect(view),
+    ];
+  }
+
+  /// Where what a step speaks of is on the screen (`LessonSpots`).
+  late final LessonSpots spots = LessonSpots(
+    screenKey: screenKey,
+    gridKeys: gridKeys,
+    cardKeys: cardKeys,
+    moreKeys: moreKeys,
+    hintKey: hintKey,
+    restartKey: restartKey,
+    hintBarKey: hintBarKey,
+    cardsKey: cardsKey,
+    messageKey: messageKey,
+    rulesKey: rulesKey,
+    generalKey: generalKey,
+    caseOf: () => c,
+    numbers: () => numbers,
+    hintOpen: () => walk != null,
+    posOf: () => session.pos,
+    modeOf: () => mode,
+  );
+
+  List<Rect> _barRects() => spots.barRects();
+  List<Rect> _litWhole(LessonStep now) => spots.litWhole(now);
 
   String? message;
 
@@ -555,7 +748,10 @@ class _CaseScreenState extends State<CaseScreen> with TickerProviderStateMixin {
   }
 
   /// Brings the selected person's card into view once the frame is built.
+  /// Not while a lesson's walkthrough leads: its steps scroll the page to
+  /// what they light, and two scrolls would fight (2026-12-03).
   void _showSelected() {
+    if (_step != null) return;
     final person = session.selected;
     WidgetsBinding.instance.addPostFrameCallback((_) {
       if (!mounted) return;
@@ -564,9 +760,45 @@ class _CaseScreenState extends State<CaseScreen> with TickerProviderStateMixin {
       Scrollable.ensureVisible(
         card,
         alignment: 0.05,
-        duration: const Duration(milliseconds: 250),
+        duration: MediaQuery.disableAnimationsOf(context)
+            ? Duration.zero
+            : const Duration(milliseconds: 250),
       );
     });
+  }
+
+  /// Counts the pulses of placed pieces: a pulse cut short by another
+  /// placement, an undo or a step put back scrolls nothing at its end.
+  int _placedRun = 0;
+
+  /// The piece just placed pulses: twice on its square, and then the list
+  /// shows the next person to place; once on a wrong square, and nothing
+  /// scrolls (owner, 2026-12-03; APP-GAM-015). With reduced motion nothing
+  /// pulses and the list goes to the next card at once. Called inside a
+  /// `setState`.
+  void _pulsePlaced(int person, {required bool right}) {
+    _stopPlaced();
+    final run = _placedRun;
+    if (MediaQuery.disableAnimationsOf(context)) {
+      if (right) _showSelected();
+      return;
+    }
+    placed = person;
+    placedPulses = right ? 2 : 1;
+    placedPulse.duration = CaseScreen.placePulse * placedPulses;
+    placedPulse.forward(from: 0).whenCompleteOrCancel(() {
+      if (!mounted || run != _placedRun) return;
+      setState(() => placed = -1);
+      if (right) _showSelected();
+    });
+  }
+
+  /// Ends the pulse of a placed piece, if one is running. Called inside or
+  /// outside a `setState`.
+  void _stopPlaced() {
+    _placedRun++;
+    placed = -1;
+    placedPulse.stop();
   }
 
   void _clearMessage() {
@@ -659,6 +891,7 @@ class _CaseScreenState extends State<CaseScreen> with TickerProviderStateMixin {
       found = -1;
       steady = false;
       session.undo();
+      _stopPlaced();
       _clearMessage();
       _endWalk();
       _showSelected();
@@ -696,10 +929,17 @@ class _CaseScreenState extends State<CaseScreen> with TickerProviderStateMixin {
         case TapOutcome.placed:
           // Whatever was placed, the hint was about the board before.
           _endWalk();
-          // On a wrong square the selection stays where it is and
-          // nothing scrolls: the player looks at the piece that turned
-          // red (owner, 2026-12-01; APP-GAM-015).
-          if (!session.misplaced(session.selected)) _showSelected();
+          // The piece pulses; on its square the list then shows the
+          // next person. On a wrong square the selection stays where it
+          // is and nothing scrolls: the player looks at the piece that
+          // turned red (owner, 2026-12-01 and 2026-12-03; APP-GAM-015).
+          // The move that solves the case has its own pulse.
+          final who = session.personAt(cell);
+          if (!(session.complete && session.solved)) {
+            _pulsePlaced(who, right: !session.misplaced(who));
+          } else {
+            _stopPlaced();
+          }
       }
       if (!session.complete) return;
       if (session.solved) {
@@ -805,35 +1045,7 @@ class _CaseScreenState extends State<CaseScreen> with TickerProviderStateMixin {
   /// What the open hint shows on the grids at its step, or null.
   GridMarks? get _marks {
     final open = walk;
-    if (open == null) return null;
-    final at = open.steps[walkAt];
-    final find = findOf(c, mode);
-    String letter(int p) => pieceLetter(c.people[p], find);
-    return GridMarks(
-      letter: letter(open.person),
-      left: at.left,
-      // The first reason starts from every free square: what it leaves
-      // is the picture, and a struck mark on all the others would bury
-      // it (owner: "simply show the grid around the boat").
-      removed: at.before.length == open.start.length
-          ? const <int>{}
-          : at.removed,
-      lines: at.lines,
-      objects: at.objects,
-      others: <String, Set<int>>{
-        for (final MapEntry<int, Set<int>>(key: q, value: squares)
-            in at.others.entries)
-          letter(q): squares,
-      },
-      gone: <String, Set<int>>{
-        for (final MapEntry<int, Set<int>>(key: q, value: squares)
-            in at.gone.entries)
-          letter(q): squares,
-      },
-      squares: at.squares,
-      areas: at.areas,
-      spot: at.spot,
-    );
+    return open == null ? null : hintMarks(c, open, walkAt, mode);
   }
 
   /// Start again: the board is cleared at once, with no question, and one
@@ -848,6 +1060,7 @@ class _CaseScreenState extends State<CaseScreen> with TickerProviderStateMixin {
       found = -1;
       steady = false;
       session.clear();
+      _stopPlaced();
       _clearMessage();
       _endWalk();
       _showSelected();
@@ -918,6 +1131,9 @@ class _CaseScreenState extends State<CaseScreen> with TickerProviderStateMixin {
                         target: found,
                         targetPulse: targetPulse,
                         steady: steady,
+                        placed: placed,
+                        placedPulses: placedPulses,
+                        placedPulse: placedPulse,
                         joined: !share
                             ? null
                             : (g == 0 ? Side.east : Side.west),
@@ -957,31 +1173,48 @@ class _CaseScreenState extends State<CaseScreen> with TickerProviderStateMixin {
         ],
       ),
     );
+    final listColumn = Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: <Widget>[
+        Column(
+          key: rulesKey,
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: <Widget>[
+            for (final rule in describeRules(c, mode))
+              Padding(
+                padding: const EdgeInsets.symmetric(vertical: 4, horizontal: 4),
+                child: ClueText(describeRuleLine(rule)),
+              ),
+          ],
+        ),
+        Column(
+          key: generalKey,
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: <Widget>[
+            for (final clue in c.clues)
+              if (clue.subject == null)
+                Padding(
+                  padding: const EdgeInsets.symmetric(
+                    vertical: 2,
+                    horizontal: 4,
+                  ),
+                  child: _statement(
+                    describeClue(c, clue, mode),
+                    session.markOf(clue),
+                    clue: clue,
+                  ),
+                ),
+          ],
+        ),
+        for (var p = 0; p < c.people.length; p++) _personCard(context, p),
+      ],
+    );
+    const listPadding = EdgeInsets.fromLTRB(12, 4, 12, 24);
     final list = SingleChildScrollView(
       key: cardsKey,
       controller: cardsScroll,
-      padding: const EdgeInsets.fromLTRB(12, 4, 12, 24),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.stretch,
-        children: <Widget>[
-          for (final rule in describeRules(c, mode))
-            Padding(
-              padding: const EdgeInsets.symmetric(vertical: 4, horizontal: 4),
-              child: ClueText(describeRuleLine(rule)),
-            ),
-          for (final clue in c.clues)
-            if (clue.subject == null)
-              Padding(
-                padding: const EdgeInsets.symmetric(vertical: 2, horizontal: 4),
-                child: _statement(
-                  describeClue(c, clue, mode),
-                  session.markOf(clue),
-                  clue: clue,
-                ),
-              ),
-          for (var p = 0; p < c.people.length; p++) _personCard(context, p),
-        ],
-      ),
+      padding: listPadding,
+      child: listColumn,
     );
 
     final cards = LayoutBuilder(
@@ -1124,9 +1357,40 @@ class _CaseScreenState extends State<CaseScreen> with TickerProviderStateMixin {
           AppMenu(story: mode, enabled: now == null),
         ],
       ),
+      // Once the walkthrough is closed or over: the way back into it, the
+      // width of the screen at the bottom (owner, 2026-12-03).
+      bottomNavigationBar: !_canReopen
+          ? null
+          : SafeArea(
+              child: Padding(
+                padding: const EdgeInsets.fromLTRB(12, 6, 12, 8),
+                child: SizedBox(
+                  width: double.infinity,
+                  child: PixelButton(
+                    key: const ValueKey<String>('walkthrough-reopen'),
+                    onPressed: _reopenSteps,
+                    label: _reopenLabel,
+                    tonal: true,
+                  ),
+                ),
+              ),
+            ),
       body: SafeArea(
         child: LayoutBuilder(
           builder: (context, box) {
+            if (now != null) {
+              return _lessonLayout(
+                context,
+                box,
+                now,
+                grids: grids,
+                cards: cards,
+                list: Padding(
+                  padding: listPadding,
+                  child: KeyedSubtree(key: cardsKey, child: listColumn),
+                ),
+              );
+            }
             if (box.maxWidth > box.maxHeight) {
               return Row(
                 children: <Widget>[
@@ -1178,15 +1442,10 @@ class _CaseScreenState extends State<CaseScreen> with TickerProviderStateMixin {
           Positioned.fill(
             child: WalkthroughOverlay(
               holes: holes,
+              clear: strip,
               open: now.act != Act.next,
-              title: lessonText(now.title, c, mode),
-              text: lessonText(now.text, c, mode),
-              count: '${step! + 1} / ${walkSteps.length}',
-              last: step! + 1 == walkSteps.length,
               missed: missed,
               onMiss: _miss,
-              onNext: now.act == Act.next ? _nextStep : null,
-              onSkip: _skipSteps,
             ),
           ),
       ],
@@ -1201,179 +1460,70 @@ class _CaseScreenState extends State<CaseScreen> with TickerProviderStateMixin {
     );
   }
 
-  /// The bar of a hint on the grid, laid out as the owner asked
-  /// (2026-12-01, problem 27):
-  ///
-  ///     Step n of m
-  ///     the sentence of the step      [Last step] [Close]
-  ///     [<- Previous] [-> Next]
-  ///
-  /// Previous is there but off on the first step; Next is not there on the
-  /// last. With the last step of a hint that leaves one square it also
-  /// says so; the player taps that square themselves.
-  Widget _hintBar(BuildContext context, {bool roomy = true}) {
-    final open = walk!;
-    final at = open.steps[walkAt];
-    final last = walkAt + 1 == open.steps.length;
-    final theme = Theme.of(context);
-    // A pinned note of the art (APP-UX-012), else the card of before;
-    // the mode's ornaments on its top corners (APP-UX-015).
-    return CornerOrnaments(
-      left: OrnamentSpot.noteLeft,
-      right: OrnamentSpot.noteRight,
-      child: NineSlice(
-        UiArt.panelHint,
-        key: hintBarKey,
-        padding: const EdgeInsets.fromLTRB(2, 8, 4, 2),
-        margin: const EdgeInsets.symmetric(vertical: 4),
-        fallback: (context, child) =>
-            Card(color: theme.colorScheme.secondaryContainer, child: child),
-        child: Padding(
-          padding: const EdgeInsets.fromLTRB(12, 8, 4, 6),
-          child: Column(
-            key: const ValueKey<String>('hint-bar'),
-            mainAxisSize: MainAxisSize.min,
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: <Widget>[
-              FittedBox(
-                fit: BoxFit.scaleDown,
-                child: Text(
-                  words.hintStepOf(walkAt + 1, open.steps.length),
-                  key: const ValueKey<String>('hint-count'),
-                  style: theme.textTheme.labelMedium,
-                ),
-              ),
-              _scrollsIf(
-                roomy,
-                Row(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: <Widget>[
-                    Expanded(
-                      child: Padding(
-                        padding: const EdgeInsets.only(top: 4, right: 4),
-                        child: Column(
-                          crossAxisAlignment: CrossAxisAlignment.start,
-                          children: <Widget>[
-                            ClueText(
-                              at.marked,
-                              onTerm: _onTerm,
-                              key: const ValueKey<String>('hint-text'),
-                            ),
-                            if (last && open.closing.isNotEmpty)
-                              Padding(
-                                padding: const EdgeInsets.only(top: 4),
-                                child: ClueText(
-                                  open.closing,
-                                  key: const ValueKey<String>('hint-closing'),
-                                ),
-                              ),
-                          ],
-                        ),
-                      ),
-                    ),
-                    // A long hint can be cut short: straight to what it
-                    // leaves. Not in a lesson, which walks step by step.
-                    if (_step == null && open.steps.length - walkAt > 3)
-                      ConstrainedBox(
-                        constraints: const BoxConstraints(maxWidth: 104),
-                        child: TextButton(
-                          key: const ValueKey<String>('hint-last'),
-                          onPressed: _lastHint,
-                          child: Text(
-                            words.hintLastButton,
-                            textAlign: TextAlign.center,
-                          ),
-                        ),
-                      ),
-                    IconButton(
-                      key: const ValueKey<String>('hint-close'),
-                      tooltip: words.closeButton,
-                      icon: const UiIcon(
-                        UiArt.close,
-                        fallback: Icons.close,
-                        size: 28,
-                      ),
-                      onPressed: _closeHint,
-                    ),
-                  ],
-                ),
-              ),
-              // A Wrap: on a narrow phone, or in a language with long
-              // words, Next goes under Previous instead of out of the card.
-              Padding(
-                padding: const EdgeInsets.only(top: 6),
-                child: Wrap(
-                  spacing: 12,
-                  runSpacing: 6,
-                  children: <Widget>[
-                    PixelButton(
-                      key: const ValueKey<String>('hint-previous'),
-                      onPressed: walkAt == 0 || _step != null
-                          ? null
-                          : _previousHint,
-                      label: words.hintPreviousButton,
-                      icon: UiArt.back,
-                      fallbackIcon: Icons.arrow_back,
-                      tonal: true,
-                    ),
-                    if (!last)
-                      PixelButton(
-                        key: const ValueKey<String>('hint-next'),
-                        onPressed: _nextHint,
-                        label: words.walkNext,
-                        icon: UiArt.next,
-                      ),
-                  ],
-                ),
-              ),
-            ],
-          ),
+  /// The page while a lesson's walkthrough leads (`LessonPage`,
+  /// lib/screens/lesson_page.dart; owner, 2026-12-03).
+  Widget _lessonLayout(
+    BuildContext context,
+    BoxConstraints box,
+    LessonStep now, {
+    required Widget grids,
+    required Widget cards,
+    required Widget list,
+  }) {
+    final at = step!;
+    final solved = session.complete && session.solved;
+    return LessonPage(
+      box: box,
+      stripMax: math.min(box.maxHeight * 0.6, stripCap ?? double.infinity),
+      strip: KeyedSubtree(
+        key: stripKey,
+        child: WalkthroughStrip(
+          key: stripState,
+          title: lessonText(now.title, c, mode),
+          text: lessonText(now.text, c, mode),
+          count: '${at + 1} / ${walkSteps.length}',
+          last: at + 1 == walkSteps.length,
+          missed: missed,
+          compact: stripCompact,
+          onNext: now.act == Act.next ? _nextStep : null,
+          onPrevious: at == 0 ? null : _previousStep,
+          onClose: _closeSteps,
         ),
       ),
+      viewKey: lessonViewKey,
+      scroll: lessonScroll,
+      grids: grids,
+      cards: cards,
+      list: list,
+      under: <Widget>[
+        if (walk != null) _hintBar(context, roomy: false),
+        // (The move that solves a lesson ends its walkthrough: no tips
+        // are shown here.)
+        if (solved && !_tipsShown) _solvedCard(context),
+        if (message != null) _messageCard(context),
+      ],
     );
   }
 
-  /// [child] in a share of what is left that scrolls when [scrolls], else
-  /// as it is (in a bar that scrolls as a whole).
-  static Widget _scrollsIf(bool scrolls, Widget child) =>
-      scrolls ? Flexible(child: SingleChildScrollView(child: child)) : child;
+  /// The bar of the open hint (`HintBar`, lib/screens/hint_bar.dart).
+  Widget _hintBar(BuildContext context, {bool roomy = true}) => HintBar(
+    walk: walk!,
+    at: walkAt,
+    barKey: hintBarKey,
+    roomy: roomy,
+    inLesson: _step != null,
+    onTerm: _onTerm,
+    onPrevious: _previousHint,
+    onNext: _nextHint,
+    onLast: _lastHint,
+    onClose: _closeHint,
+  );
 
   /// A notice, with a button to put it away.
-  Widget _messageCard(BuildContext context) => CornerOrnaments(
-    left: OrnamentSpot.noteLeft,
-    right: OrnamentSpot.noteRight,
-    child: NineSlice(
-      UiArt.panelHint,
-      key: messageKey,
-      padding: const EdgeInsets.fromLTRB(2, 8, 4, 2),
-      margin: const EdgeInsets.symmetric(vertical: 4),
-      fallback: (context, child) => Card(
-        color: Theme.of(context).colorScheme.secondaryContainer,
-        child: child,
-      ),
-      child: Padding(
-        padding: const EdgeInsets.fromLTRB(12, 4, 4, 8),
-        child: Row(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: <Widget>[
-            Expanded(
-              child: Padding(
-                padding: const EdgeInsets.only(top: 8),
-                child: ClueText(
-                  message!,
-                  key: const ValueKey<String>('message'),
-                ),
-              ),
-            ),
-            IconButton(
-              tooltip: words.closeButton,
-              icon: const UiIcon(UiArt.close, fallback: Icons.close, size: 24),
-              onPressed: () => setState(_clearMessage),
-            ),
-          ],
-        ),
-      ),
-    ),
+  Widget _messageCard(BuildContext context) => NoticeCard(
+    message!,
+    cardKey: messageKey,
+    onClose: () => setState(_clearMessage),
   );
 
   /// One line of a checklist: a tick when the placements fit the
@@ -1525,7 +1675,6 @@ class _CaseScreenState extends State<CaseScreen> with TickerProviderStateMixin {
                             : (session.misplaced(p)
                                   ? Standing.wrong
                                   : Standing.right),
-                        badge: art?.ui_(UiArt.badgeWrong),
                       );
                     },
                   ),
@@ -1672,225 +1821,112 @@ class _CaseScreenState extends State<CaseScreen> with TickerProviderStateMixin {
   bool get _tipsShown =>
       session.complete && session.solved && (lesson?.tips.isNotEmpty ?? false);
 
+  /// The level of this shipped case, told in the story on screen: the
+  /// level whose pack is the one played, looked for first in the story's
+  /// own packs; null for a pack of no level (a test's own).
+  RandomRequest? _levelOrder() {
+    final story = mode;
+    final text = widget.pack[widget.index];
+    for (final byText in <bool>[false, true]) {
+      for (final m in <Mode>[story, ...Mode.values.where((x) => x != story)]) {
+        final packs = packsFor(m);
+        for (final tier in tiersOf(m)) {
+          final pack = packs[tier.name]!;
+          if (byText ? pack.contains(text) : identical(pack, widget.pack)) {
+            return (tier: tier, mode: story);
+          }
+        }
+      }
+    }
+    return null;
+  }
+
   Widget _solvedCard(BuildContext context) {
     final lessons = widget.lessons;
     final order = widget.random;
-    final busy = making != null;
     final hasNext =
         widget.index + 1 <
         (lessons == null ? widget.pack.length : lessons.length);
-    // The framed card of the art with its stamp, rosette and star burst
-    // (APP-UX-012), else the card of before with the words as its title.
-    return CornerOrnaments(
-      left: OrnamentSpot.solvedLeft,
-      right: OrnamentSpot.solvedRight,
-      child: NineSlice(
-        UiArt.panelSolved,
-        key: solvedKey,
-        padding: const EdgeInsets.all(6),
-        margin: const EdgeInsets.symmetric(vertical: 4),
-        fallback: (context, child) => Card(
-          color: Theme.of(context).colorScheme.primaryContainer,
-          child: child,
-        ),
-        child: Padding(
-          padding: const EdgeInsets.all(14),
-          child: Column(
-            mainAxisSize: MainAxisSize.min,
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: <Widget>[
-              SolvedStamp(words.caseSolved),
-              const SizedBox(height: 4),
-              ClueText(describeSolved(c, c.solution!, mode)),
-              // A lesson's tips, in the card that ends it, above "Next
-              // lesson" (owner, 2026-12-02: one card at the end).
-              // They scroll, if they must, and the button stays in view.
-              if (_tipsShown)
-                Flexible(
-                  child: Scrollbar(
-                    controller: tipsScroll,
-                    thumbVisibility: true,
-                    child: SingleChildScrollView(
-                      controller: tipsScroll,
-                      child: Column(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        children: <Widget>[
-                          for (final tip in lesson!.tips)
-                            Padding(
-                              key: ValueKey<String>('solved-tip-${tip.title}'),
-                              padding: const EdgeInsets.only(top: 10),
-                              child: Column(
-                                crossAxisAlignment: CrossAxisAlignment.start,
-                                children: <Widget>[
-                                  Text(
-                                    lessonText(tip.title, c, mode),
-                                    style: Theme.of(context)
-                                        .textTheme
-                                        .titleSmall,
-                                  ),
-                                  const SizedBox(height: 2),
-                                  ClueText(
-                                    lessonText(tip.text, c, mode),
-                                    onTerm: _onTerm,
-                                  ),
-                                ],
-                              ),
-                            ),
-                        ],
+    // "Generate another": a case made on request, and the last case of a
+    // level, which has no next one (owner, 2026-12-03, problem 65: "Instead
+    // of 'Next case' should be 'Generate another'"); either takes the case
+    // made ahead (APP-GAM-018).
+    final another = order != null
+        ? (isRandomId(c.id) ? order : null)
+        : lessons == null && !hasNext
+        ? _levelOrder()
+        : null;
+    return SolvedCard(
+      cardKey: solvedKey,
+      text: describeSolved(c, c.solution!, mode),
+      tips: <(String, String)>[
+        if (_tipsShown)
+          for (final tip in lesson!.tips)
+            (lessonText(tip.title, c, mode), lessonText(tip.text, c, mode)),
+      ],
+      tipIds: <String>[
+        if (_tipsShown)
+          for (final tip in lesson!.tips) tip.title,
+      ],
+      tipsScroll: tipsScroll,
+      onTerm: _onTerm,
+      nextLabel: lessons == null ? words.nextCase : words.nextLesson,
+      onNext: !hasNext || order != null
+          ? null
+          : () => Navigator.of(context).pushReplacement(
+              MaterialPageRoute<void>(
+                builder: (_) => lessons == null
+                    ? CaseScreen(pack: widget.pack, index: widget.index + 1)
+                    : CaseScreen.lesson(
+                        lessons: lessons,
+                        index: widget.index + 1,
                       ),
-                    ),
-                  ),
-                ),
-              const SizedBox(height: 8),
-              // One button the width of the card: "Next case", or for a case
-              // made on request "Generate another". No "Back to the list":
-              // the back arrow of the bar does that (owner, 2026-12-01,
-              // problem 31; APP-UX-012).
-              Column(
-                crossAxisAlignment: CrossAxisAlignment.stretch,
-                children: <Widget>[
-                  if (hasNext && order == null)
-                    PixelButton(
-                      key: const ValueKey<String>('solved-next'),
-                      icon: UiArt.next,
-                      label: lessons == null
-                          ? words.nextCase
-                          : words.nextLesson,
-                      onPressed: () => Navigator.of(context).pushReplacement(
-                        MaterialPageRoute<void>(
-                          builder: (_) => lessons == null
-                              ? CaseScreen(
-                                  pack: widget.pack,
-                                  index: widget.index + 1,
-                                )
-                              : CaseScreen.lesson(
-                                  lessons: lessons,
-                                  index: widget.index + 1,
-                                ),
-                        ),
-                      ),
-                    ),
-                  // A case made on request has no next one: it offers
-                  // another like it instead.
-                  if (order != null && isRandomId(c.id))
-                    PixelButton(
-                      key: const ValueKey<String>('solved-another'),
-                      onPressed: busy ? null : () => _another(order),
-                      leading: busy
-                          ? const SizedBox(
-                              width: 18,
-                              height: 18,
-                              child: CircularProgressIndicator(strokeWidth: 2),
-                            )
-                          : null,
-                      icon: UiArt.dice,
-                      fallbackIcon: Icons.casino_outlined,
-                      label: !busy
-                          ? words.randomAnother
-                          : making == Tier.huge
-                          ? randomMakingLong
-                          : randomMaking,
-                    ),
-                  if (busy)
-                    Center(
-                      child: TextButton(
-                        key: const ValueKey<String>('solved-another-cancel'),
-                        onPressed: RandomCases.cancel,
-                        child: Text(randomCancel),
-                      ),
-                    ),
-                ],
               ),
-            ],
-          ),
-        ),
-      ),
+            ),
+      onAnother: another == null ? null : () => _another(another),
+      making: making,
+      // After the last lesson (owner, 2026-12-03, B7).
+      endLine: lessons != null && !hasNext ? words.lastLessonLine : null,
+      onBack: lessons != null && !hasNext
+          ? () => Navigator.of(context).maybePop()
+          : null,
     );
   }
 }
 
-/// "Leave the lesson? You will start it again from the beginning." with
-/// "Stay" and "Leave" (owner, 2026-12-02; APP-GAM-008): true when the
-/// player chose Leave. On the card of the art as the language list is
-/// drawn (APP-UX-012), else Material's dialog.
-Future<bool> askLeaveLesson(BuildContext context) => _ask(
-  context,
-  key: 'lesson-leave',
-  question: words.lessonLeaveAsk,
-  no: words.lessonStay,
-  yes: words.lessonLeave,
-);
+/// The page of a lesson as it was when one step of its walkthrough was
+/// entered: the board with its undo history, the hint on the grid, the
+/// extra statements shown and the notice. Previous and "Resume tutorial"
+/// put it back (owner, 2026-12-03; APP-GAM-008).
+class _StepState {
+  _StepState(_CaseScreenState s)
+    : board = s.session.snapshot(),
+      walk = s.walk,
+      walkAt = s.walkAt,
+      hintModeOf = s.hintModeOf,
+      extras = List<int>.of(s.extrasShown),
+      message = s.message;
 
-/// A small question with two answers, on the card of the art when there is
-/// one (APP-UX-012), else Material's dialog: true when the player chose
-/// [yes]. The dialog's key is `<key>-ask`; its buttons' keys are [noKey]
-/// and [yesKey], `<key>-no` and `<key>-yes` when not given.
-Future<bool> _ask(
-  BuildContext context, {
-  required String key,
-  required String question,
-  required String no,
-  required String yes,
-  String? noKey,
-  String? yesKey,
-}) async {
-  final answer = await showDialog<bool>(
-    context: context,
-    builder: (context) {
-      void answer(bool chosen) => Navigator.of(context).pop(chosen);
-      final drawn = hasPanel(UiArt.panelCard);
-      final cancel = TextButton(
-        key: ValueKey<String>(noKey ?? '$key-no'),
-        style: drawn
-            ? TextButton.styleFrom(foregroundColor: ModeLook.of(context).ink)
-            : null,
-        onPressed: () => answer(false),
-        child: Text(no),
-      );
-      final confirm = PixelButton(
-        key: ValueKey<String>(yesKey ?? '$key-yes'),
-        label: yes,
-        onPressed: () => answer(true),
-      );
-      final title = Text(question);
-      if (!drawn) {
-        return AlertDialog(
-          key: ValueKey<String>('$key-ask'),
-          title: title,
-          actions: <Widget>[cancel, confirm],
-        );
-      }
-      return Dialog(
-        key: ValueKey<String>('$key-ask'),
-        backgroundColor: Colors.transparent,
-        surfaceTintColor: Colors.transparent,
-        shadowColor: Colors.transparent,
-        elevation: 0,
-        child: NineSlice(
-          UiArt.panelCard,
-          extra: const EdgeInsets.fromLTRB(12, 12, 12, 8),
-          child: Column(
-            mainAxisSize: MainAxisSize.min,
-            crossAxisAlignment: CrossAxisAlignment.stretch,
-            children: <Widget>[
-              DefaultTextStyle(
-                style: Theme.of(context).textTheme.headlineSmall!
-                    .copyWith(color: ModeLook.of(context).ink),
-                child: title,
-              ),
-              const SizedBox(height: 16),
-              Wrap(
-                alignment: WrapAlignment.end,
-                crossAxisAlignment: WrapCrossAlignment.center,
-                spacing: 8,
-                runSpacing: 4,
-                children: <Widget>[cancel, confirm],
-              ),
-            ],
-          ),
-        ),
-      );
-    },
-  );
-  return answer ?? false;
+  final SessionSnapshot board;
+  final HintWalk? walk;
+  final int walkAt;
+  final Mode? hintModeOf;
+  final List<int> extras;
+  final String? message;
+
+  /// Called inside a `setState`.
+  void restore(_CaseScreenState s) {
+    s.session.restore(board);
+    s
+      ..walk = walk
+      ..walkAt = walkAt
+      ..hintModeOf = hintModeOf
+      ..message = message
+      ..found = -1
+      ..steady = false
+      .._stopPlaced();
+    s.extrasShown.setAll(0, extras);
+    s.targetPulse.stop();
+    s.pulse.stop();
+  }
 }

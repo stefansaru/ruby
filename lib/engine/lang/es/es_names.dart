@@ -146,6 +146,37 @@ const Map<String, EsNoun> esObjects = <String, EsNoun>{
   'beach grass': EsNoun.f('hierba de duna'),
   'lane rope': EsNoun.f('corchera'),
   'ball basket': EsNoun.m('carro de balones'),
+  // The kinds drawn on the night of 2026-12-02, in the packs since
+  // 2026-12-03: agent drafts (TODO 142, 183).
+  'tool bench': EsNoun.m('banco de herramientas'),
+  'drying rack': EsNoun.m('secadero de juguetes'),
+  'snow bank': EsNoun.m('banco de nieve'),
+  'food bowl': EsNoun.m('comedero'),
+  'cat bed': EsNoun.f('cama de gato'),
+  'scratching post': EsNoun.m('rascador'),
+  'cardboard box': EsNoun.f('caja de cartón'),
+  'cat tunnel': EsNoun.m('túnel para gatos'),
+  'chimney': EsNoun.f('chimenea de tejado'),
+  'skylight': EsNoun.f('claraboya'),
+  // Drawn in every way they lie on 2026-12-03 (docs/Art.md 12.27), in
+  // the packs since: agent drafts (TODO 142).
+  'ice sculpture': EsNoun.f('escultura de hielo'),
+  'coal heap': EsNoun.m('montón de carbón'),
+  'stalagmites': EsNoun.fp('estalagmitas'),
+  'cat tree': EsNoun.m('árbol para gatos'),
+  'window seat': EsNoun.m('banco de ventana'),
+  'washing line': EsNoun.m('tendedero'),
+  // Put into the packs on the evening of 2026-12-03 (new_kinds_brief):
+  // agent drafts (TODO 142). "litera de tren" and "trineo de madera"
+  // because "litera" (bunk), "trineo" (sleigh) and "tobogán" (slide)
+  // are taken.
+  'bunk berth': EsNoun.f('litera de tren'),
+  'seat pair table': EsNoun.m('asiento con mesita'),
+  'luggage rack': EsNoun.m('portaequipajes'),
+  'dining table': EsNoun.f('mesa de comedor'),
+  'reception desk': EsNoun.m('mostrador de recepción'),
+  'feed bin': EsNoun.m('cajón de pienso'),
+  'toboggan': EsNoun.m('trineo de madera'),
   'diving board': EsNoun.m('trampolín'),
   'drum kit': EsNoun.f('batería'),
   'duck': EsNoun.m('pato'),
@@ -184,7 +215,9 @@ const Map<String, EsNoun> esObjects = <String, EsNoun>{
   'pig': EsNoun.m('cerdo'),
   'pillar': EsNoun.m('pilar'),
   'pine tree': EsNoun.m('pino'),
-  'plant': EsNoun.f('planta'),
+  // "planta en maceta" since 2026-12-03 (owner, problem 49: the fir tree
+  // is a plant too; the same in every language).
+  'plant': EsNoun.f('planta en maceta'),
   'pool table': EsNoun.f('mesa de billar'),
   'postbox': EsNoun.m('buzón'),
   'printer': EsNoun.f('impresora'),
@@ -390,7 +423,9 @@ const Map<String, EsNoun> esAreas = <String, EsNoun>{
   'Rooftop Garden': EsNoun.f('Azotea'),
   'Rose Garden': EsNoun.f('Rosaleda'),
   'Ruins': EsNoun.fp('Ruinas'),
-  'Sand': EsNoun.f('Arena'),
+  // "Playa" since 2026-12-03 (owner, 2026-12-03, D2; tutorial audit:
+  // "Arena" reads as a stadium).
+  'Sand': EsNoun.f('Playa'),
   'Sea': EsNoun.m('Mar'),
   'Second Class': EsNoun.bare('Segunda clase', fem: true),
   'Server Room': EsNoun.f('Sala de servidores'),
@@ -456,6 +491,9 @@ const Map<String, EsNoun> esAreas = <String, EsNoun>{
   'Fire Escape': EsNoun.f('Escalera de incendios'),
   'Pine Forest': EsNoun.m('Pinar'),
   'Reading Nook': EsNoun.m('Rincón de lectura'),
+  'Nap Room': EsNoun.f('Sala de siesta'),
+  'Play Room': EsNoun.f('Sala de juegos'),
+  'Roofs': EsNoun.mp('Tejados'),
   'Sledge Hill': EsNoun.f('Cuesta de trineos'),
   'Snowy Garden': EsNoun.m('Jardín nevado'),
   'Snowy Lawn': EsNoun.m('Césped nevado'),
@@ -639,7 +677,9 @@ const Map<String, EsFind> esLost = <String, EsFind>{
   'candy_cane': EsFind(EsNoun.m('bastón de caramelo'), 'perdid', 'encontró'),
   'snow_globe': EsFind(EsNoun.f('bola de nieve'), 'perdid', 'encontró'),
   'stocking': EsFind(EsNoun.m('calcetín'), 'perdid', 'encontró'),
-  'wreath': EsFind(EsNoun.f('corona'), 'perdid', 'encontró'),
+  // "corona navideña" since 2026-12-03 (tutorial audit, Spanish reader:
+  // "la corona" alone reads as a crown).
+  'wreath': EsFind(EsNoun.f('corona navideña'), 'perdid', 'encontró'),
   'toy_train': EsFind(EsNoun.m('tren de juguete'), 'perdid', 'encontró'),
   'toy_drum': EsFind(EsNoun.m('tambor de juguete'), 'perdid', 'encontró'),
 };
@@ -772,10 +812,21 @@ mixin EsNames on WordingBase {
     return '${capital(n.el)} ${n.word} ${a.of(n)}';
   }
 
+  /// "El rubí curioso en la Panadería" (GEN-033; draft, TODO 142).
+  @override
+  String titleIn(String title, String area) {
+    final n = areaNoun(area);
+    return n.bare ? '$title en ${n.word}' : '$title en ${n.el} ${n.word}';
+  }
+
   /// What is lost at Christmas goes by its own name in the list of
-  /// people ("Star"); nobody else's name changes.
+  /// people ("Star"). Santa and Mrs Claus are Papá Noel and Mamá Noel
+  /// (owner, 2026-12-03, decisions.md); their disc letters stay S and M
+  /// (the letter is the person's id). Nobody else's name changes.
   @override
   String personName(Person person) {
+    if (person.name == 'Santa') return 'Papá Noel';
+    if (person.name == 'Mrs Claus') return 'Mamá Noel';
     if (!person.isLost) return person.name;
     final key = person.name.toLowerCase().replaceAll(' ', '_');
     final lost = esLost[key];

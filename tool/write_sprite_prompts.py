@@ -72,6 +72,7 @@ import sprite_prompts_variants as variants  # noqa: E402  (docs/Art.md 12.14)
 import sprite_prompts_ornaments as ornaments  # noqa: E402  (docs/Art.md 12.16)
 import sprite_prompts_rooms as rooms  # noqa: E402  (docs/Art.md 12.20)
 import sprite_prompts_ruby as ruby  # noqa: E402  (the ruby round, docs/Art.md 12.24)
+import sprite_prompts_round6 as round6  # noqa: E402  (input/new15, docs/Art.md 12.25)
 
 ROOT = Path(__file__).resolve().parent.parent
 SETTINGS = ROOT / "lib" / "data" / "settings.dart"
@@ -3707,6 +3708,7 @@ LONG_SHEETS[variants.TRAM_AGAIN] = variants.tram_again_sheet()  # new13 (12.19)
 LONG_SHEETS.update(rooms.sheets())  # the rooms left thin (12.20)
 LONG_SHEETS.update(ruby.long_sheets())  # the ruby round (12.24)
 variants.NOT_CUT.update(rooms.NOT_CUT)  # their lying drawings refused (12.21)
+round6.setup(sys.modules[__name__])  # input/new15: refused cells, second tries (12.25)
 LONG_IMPORTANT = len(LONG_DRAWN_SHEETS) + len(LONG_DRAWN_CORNERS)
 
 
@@ -4973,7 +4975,7 @@ LONG_AGAIN = [sheet for sheet, s in LONG_SHEETS.items()
               or sheet in LONG_SHEET_AGAIN or s.get("again") or s.get("short")]
 # ... then the vehicles drawn again, the most seen first.
 LONG_AGAIN += [sheet for sheet, s in LONG_SHEETS.items() if s.get("redraw")]
-NEW_SHEETS = [*ruby.SHEETS, *variants.REDRAW, variants.WORKTOP_SHEET, *ornaments.SHEETS, *UI_SHEETS, "overlays_4", "overlays_5", *LONG_AGAIN, "objects_nature", "objects_shelf",
+NEW_SHEETS = [*round6.FIRST, *round6.ruby_first(), *round6.SHEETS, *variants.REDRAW, variants.WORKTOP_SHEET, *ornaments.SHEETS, *UI_SHEETS, "overlays_4", "overlays_5", *LONG_AGAIN, "objects_nature", "objects_shelf",
               "heads_victims", "heads_cats_3", "heads_cats_4", "heads_mice",
               "heads_christmas_2", "christmas_lost_2",
               *[sheet for sheet in LONG_SHEETS
@@ -4984,8 +4986,9 @@ NEW_SHEETS = [*ruby.SHEETS, *variants.REDRAW, variants.WORKTOP_SHEET, *ornaments
               # The service counter, the bookshelf and the second variants
               # (12.14) before the places that wait; the steps again first
               # of those.
-              *variants.FIRST, *variants.RETRY, *rooms.SHEETS_ALL, *WAITING_ORDER]
-IMPORTANT = len(ruby.SHEETS) + len(variants.REDRAW) + 1 + len(ornaments.SHEETS) + len(UI_SHEETS) + 2 + len(LONG_AGAIN) + 2 + 6 + LONG_IMPORTANT
+              *variants.FIRST, *variants.RETRY, *rooms.SHEETS_ALL, *WAITING_ORDER,
+              *round6.LAST]  # the icon asked again, after the fence (12.25)
+IMPORTANT = len(round6.FIRST) + len(ruby.SHEETS) + len(round6.SHEETS) + len(variants.REDRAW) + 1 + len(ornaments.SHEETS) + len(UI_SHEETS) + 2 + len(LONG_AGAIN) + 2 + 6 + LONG_IMPORTANT
 
 # Every image that has a prompt, in the order to generate it.
 ORDER = ["objects_sit", "objects_indoor", "objects_outdoor", "people", "terrain",
@@ -5199,7 +5202,8 @@ def why_and_how():
     out.update(ornaments.notes(sys.modules[__name__]))
     out.update(rooms.notes(sys.modules[__name__]))
     out.update(ruby.notes(sys.modules[__name__]))
-    return out
+    out.update(round6.notes(sys.modules[__name__]))
+    return round6.amend_notes(out, sys.modules[__name__])
 
 
 README_HEAD = """Art prompts still to generate (written by tool/write_sprite_prompts.py)
@@ -5359,6 +5363,7 @@ def build_prompts():
         **{sheet: ornaments.ornaments_prompt(sheet, me) for sheet in ornaments.SHEETS},
         rooms.ONE_SHEET: rooms.one_prompt(me),
         **ruby.prompts(me),
+        **round6.prompts(me),  # the icon asked again (2026-12-03)
         **{sheet: variants.variants_prompt(sheet, me) for sheet in variants.VARIANT_SHEETS},
         **{sheet: long_sheet_prompt(sheet) for sheet in LONG_SHEETS
            if sheet not in LONG_SUPERSEDED},
@@ -5377,7 +5382,7 @@ def build_prompts():
 # Take a name out of this set when its new sheet has replaced the old one in
 # sprites/. (A sheet drawn again under a NEW name needs no entry here: see
 # `replaces` in HEAD_SHEETS.)
-REDO = set()
+REDO = set(round6.REDO)  # icon_ruby (owner, 2026-12-03)
 
 
 def is_accepted(name):
@@ -5418,7 +5423,7 @@ def main():
         print(f"{tag:8} {path}  ({len(text.split())} words)")
 
     # One file with every outstanding prompt, in the order to generate them.
-    todo = [n for n in ORDER if not is_accepted(n)]
+    todo = [n for n in ORDER if not is_accepted(n) and n not in round6.DROPPED]  # 12.27
     missing = set(prompts) - set(ORDER)
     if missing:
         sys.exit(f"ORDER does not list: {sorted(missing)}")
@@ -5440,9 +5445,10 @@ def main():
     orn = [n for n in todo if n in ornaments.SHEETS and n not in again]
     work = [n for n in todo if n == variants.WORKTOP_SHEET]
     thin = [n for n in todo if n in rooms.SHEETS_ALL and n not in again]
-    rubies = [n for n in todo if n in ruby.SHEETS]
+    rubies = [n for n in todo if n in ruby.SHEETS and n not in again]
+    first8 = [n for n in todo if n in round6.FIRST_NEW and n not in again]  # 2026-12-03 afternoon (12.28)
     rest = [n for n in todo if n not in redrawn + again + new_ui + waiting + firsts + dune
-            + orn + work + thin + rubies]
+            + orn + work + thin + rubies + first8]
 
     def numbers(names):
         at = [todo.index(n) + 1 for n in names]
@@ -5452,6 +5458,7 @@ def main():
 
     first = (
         f"FOR THE OWNER: {len(todo)} prompt{'' if len(todo) == 1 else 's'}. "
+        + (f"{numbers(first8)}: {round6.FIRST_TEXT} " if first8 else "")
         + (f"{numbers(rubies)}: the ruby round (owner, 2026-12-02): the stolen things, the "
            "necklace without red, the cat finds, the cat things and the roof tiles, the "
            "winter things, the Christmas objects that showed a lost thing, and the icon and "

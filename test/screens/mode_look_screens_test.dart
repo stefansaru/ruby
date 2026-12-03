@@ -37,6 +37,12 @@ final Finder _ornaments = find.byWidgetPredicate((Widget w) {
       (key.value == 'bar-ornaments' || key.value.startsWith('ornament-'));
 });
 
+/// The corner ornaments only.
+final Finder _corners = find.byWidgetPredicate((Widget w) {
+  final key = w.key;
+  return key is ValueKey<String> && key.value.startsWith('ornament-');
+});
+
 /// What no ornament may cover: the grid, every line of text (an icon is
 /// text too), every button.
 List<(String, Rect)> _covered(WidgetTester tester) => <(String, Rect)>[
@@ -222,11 +228,20 @@ void main() {
         await _save(tester, dir, '${shot}_4_solved');
         n += _checkOrnaments(tester, '$shot solved');
         seen[mode] = (seen[mode] ?? 0) + n;
+        // The detective has no corners, only the top of its bar (owner,
+        // 2026-12-03: "hat + glass").
+        if (mode == Mode.detective) {
+          expect(_corners, findsNothing, reason: shot);
+        }
       }
     }
-    // Detective has none; Christmas and the cats their bar and their four
-    // corners.
-    expect(seen[Mode.detective], 0);
+    // Detective has the top of its bar once it is drawn (APP-UX-015, owner
+    // 2026-12-03) and no corners; Christmas and the cats their bar and
+    // their four corners.
+    expect(
+      seen[Mode.detective],
+      Art.loaded.value?.ui_('top_detective') == null ? 0 : greaterThan(0),
+    );
     expect(seen[Mode.christmas], greaterThan(0));
     expect(seen[Mode.cat], greaterThan(0));
     await tester.pumpWidget(const SizedBox());

@@ -18,7 +18,14 @@ const Map<String, Thing> plObjects = <String, Thing>{
   'rug': Thing(G.m, 'dywan', 'dywanu', 'dywan', 'na', 'dywanie'),
   'table': Thing(G.m, 'stół', 'stołu', 'stół'),
   'shelf': Thing(G.m, 'regał', 'regału', 'regał'),
-  'plant': Thing(G.f, 'roślina', 'rośliny', 'roślinę'),
+  // "Roślina doniczkowa", a potted plant, in every language (problem 49,
+  // owner 2026-12-03: a fir tree is a plant too); until then "roślina".
+  'plant': Thing(
+    G.f,
+    'roślina doniczkowa',
+    'rośliny doniczkowej',
+    'roślinę doniczkową',
+  ),
   'tree': Thing(G.n, 'drzewo', 'drzewa', 'drzewo'),
   'car': Thing(G.n, 'auto', 'auta', 'auto', 'w', 'aucie'),
   'long table': Thing(G.m, 'długi stół', 'długiego stołu', 'długi stół'),
@@ -184,6 +191,127 @@ const Map<String, Thing> plObjects = <String, Thing>{
   'beach grass': Thing(G.f, 'trawa wydmowa', 'trawy wydmowej', 'trawę wydmową'),
   'lane rope': Thing(G.f, 'lina torowa', 'liny torowej', 'linę torową'),
   'ball basket': Thing(G.m, 'kosz na piłki', 'kosza na piłki', 'kosz na piłki'),
+  // The kinds drawn on the night of 2026-12-02, in the packs since
+  // 2026-12-03: agent drafts (TODO 142, 183).
+  'tool bench': Thing(
+    G.m,
+    'stół narzędziowy',
+    'stołu narzędziowego',
+    'stół narzędziowy',
+  ),
+  'drying rack': Thing(
+    G.f,
+    'suszarka na zabawki',
+    'suszarki na zabawki',
+    'suszarkę na zabawki',
+  ),
+  'snow bank': Thing(G.m, 'wał śnieżny', 'wału śnieżnego', 'wał śnieżny'),
+  'food bowl': Thing(G.f, 'miska', 'miski', 'miskę'),
+  'cat bed': Thing(
+    G.n,
+    'legowisko',
+    'legowiska',
+    'legowisko',
+    'na',
+    'legowisku',
+  ),
+  'scratching post': Thing(G.m, 'drapak', 'drapaka', 'drapak'),
+  'cardboard box': Thing(G.m, 'karton', 'kartonu', 'karton'),
+  'cat tunnel': Thing(
+    G.m,
+    'tunel dla kota',
+    'tunelu dla kota',
+    'tunel dla kota',
+  ),
+  'chimney': Thing(G.m, 'komin', 'komina', 'komin'),
+  'skylight': Thing(G.n, 'okno dachowe', 'okna dachowego', 'okno dachowe'),
+  // Drawn in every way they lie on 2026-12-03 (docs/Art.md 12.27), in
+  // the packs since: agent drafts (TODO 142).
+  'ice sculpture': Thing(
+    G.f,
+    'rzeźba lodowa',
+    'rzeźby lodowej',
+    'rzeźbę lodową',
+  ),
+  'coal heap': Thing(G.f, 'pryzma węgla', 'pryzmy węgla', 'pryzmę węgla'),
+  'stalagmites': Thing(
+    G.f,
+    'grupa stalagmitów',
+    'grupy stalagmitów',
+    'grupę stalagmitów',
+  ),
+  'cat tree': Thing(
+    G.n,
+    'drzewko dla kota',
+    'drzewka dla kota',
+    'drzewko dla kota',
+  ),
+  'window seat': Thing(
+    G.f,
+    'ławeczka przy oknie',
+    'ławeczki przy oknie',
+    'ławeczkę przy oknie',
+    'na',
+    'ławeczce przy oknie',
+  ),
+  'washing line': Thing(
+    G.m,
+    'sznur na pranie',
+    'sznura na pranie',
+    'sznur na pranie',
+  ),
+  // The kinds DATA put in the packs on the evening of 2026-12-03 (the
+  // train's own objects, problems 52 and 60; a reception desk, a feed
+  // bin, a toboggan): agent drafts (TODO 142). "Tobogan", not "sanki",
+  // which is the sledge of the same snowy places.
+  'bunk berth': Thing(
+    G.n,
+    'łóżko piętrowe',
+    'łóżka piętrowego',
+    'łóżko piętrowe',
+    'na',
+    'łóżku piętrowym',
+  ),
+  'seat pair table': Thing(
+    G.n,
+    'siedzenie ze stolikiem',
+    'siedzenia ze stolikiem',
+    'siedzenie ze stolikiem',
+    'na',
+    'siedzeniu ze stolikiem',
+  ),
+  'luggage rack': Thing(
+    G.f,
+    'półka na bagaż',
+    'półki na bagaż',
+    'półkę na bagaż',
+  ),
+  'dining table': Thing(
+    G.m,
+    'stół jadalny',
+    'stołu jadalnego',
+    'stół jadalny',
+  ),
+  'reception desk': Thing(
+    G.f,
+    'lada recepcyjna',
+    'lady recepcyjnej',
+    'ladę recepcyjną',
+  ),
+  'feed bin': Thing(
+    G.f,
+    'skrzynia z paszą',
+    'skrzyni z paszą',
+    'skrzynię z paszą',
+  ),
+  'toboggan': Thing(
+    G.m,
+    'tobogan',
+    'tobogana',
+    'tobogan',
+    'na',
+    'toboganie',
+  ),
   'bus': Thing(G.m, 'autobus', 'autobusu', 'autobus', 'w', 'autobusie'),
   'hay bale': Thing(
     G.f,
@@ -389,15 +517,7 @@ const Map<String, Noun> plFinds = <String, Noun>{
     'pierścionku z brylantem',
   ),
   // One old key (owner, 2026-12-02).
-  'key': Noun(
-    G.m,
-    'klucz',
-    'klucza',
-    'kluczowi',
-    'klucz',
-    'kluczem',
-    'kluczu',
-  ),
+  'key': Noun(G.m, 'klucz', 'klucza', 'kluczowi', 'klucz', 'kluczem', 'kluczu'),
   'piggy_bank': Noun(
     G.f,
     'skarbonka',

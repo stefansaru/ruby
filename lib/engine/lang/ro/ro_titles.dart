@@ -411,7 +411,7 @@ const Map<String, RoNoun> roTitleNouns = <String, RoNoun>{
   'Double-Decker': RoNoun('n', 'Autobuz cu etaj', 'Autobuzul cu etaj'),
   'Crumpet': RoNoun('f', 'Brioșă', 'Brioșa'),
   'Raincoat': RoNoun('f', 'Pelerină de ploaie', 'Pelerina de ploaie'),
-  'Pocket Watch': RoNoun('n', 'Ceas de buzunar', 'Ceasul de buzunar'),
+  'Pocket Watch': RoNoun('n', 'Ceas', 'Ceasul'),
   'Guardsman': RoNoun('m', 'Soldat de gardă', 'Soldatul de gardă'),
   'Telephone': RoNoun('n', 'Telefon', 'Telefonul'),
   'Scone': RoNoun('f', 'Chiflă', 'Chifla'),
@@ -429,16 +429,26 @@ const Map<String, RoNoun> roTitleNouns = <String, RoNoun>{
   'Stocking': RoNoun('m', 'Ciorap', 'Ciorapul'),
   'Toy Train': RoNoun('n', 'Trenuleț', 'Trenulețul'),
   'Toy Drum': RoNoun('f', 'Tobiță', 'Tobița'),
+  // What is stolen: a Detective title names it since 2026-12-03 ("The
+  // Sparkling Ruby"; GEN-033; agent drafts, TODO 142). Key, Pocket
+  // Watch and Painting are above.
+  'Ruby': RoNoun('n', 'Rubin', 'Rubinul'),
+  'Wallet': RoNoun('n', 'Portofel', 'Portofelul'),
+  'Necklace': RoNoun('n', 'Colier', 'Colierul'),
+  'Crown': RoNoun('f', 'Coroană', 'Coroana'),
+  'Gold Coin': RoNoun('f', 'Monedă de aur', 'Moneda de aur'),
+  'Diamond Ring': RoNoun('n', 'Inel', 'Inelul'),
+  'Piggy Bank': RoNoun('f', 'Pușculiță', 'Pușculița'),
   // what the cats find: a Cats title names it ("The Sleepy Mouse";
   // 2026-12-02, draft, TODO 142)
   'Mouse': RoNoun('m', 'Șoricel', 'Șoricelul'),
   'Kitten': RoNoun('m', 'Pisoi', 'Pisoiul'),
   'Fish': RoNoun('m', 'Pește', 'Peștele'),
   'Ball of Wool': RoNoun('n', 'Ghem de lână', 'Ghemul de lână'),
-  'Toy Bird': RoNoun('f', 'Păsărică de jucărie', 'Păsărica de jucărie'),
+  'Toy Bird': RoNoun('f', 'Păsărică', 'Păsărica'),
   'Collar Bell': RoNoun('m', 'Clopoțel de zgardă', 'Clopoțelul de zgardă'),
   'Feather Toy': RoNoun('f', 'Jucărie cu pene', 'Jucăria cu pene'),
-  'Cat Treat Bag': RoNoun('f', 'Punguță cu recompense', 'Punguța cu recompense'),
+  'Cat Treat Bag': RoNoun('f', 'Punguță', 'Punguța'),
   'Sardine Tin': RoNoun('f', 'Conservă de sardine', 'Conserva de sardine'),
   'Sock': RoNoun('f', 'Șosetă', 'Șoseta'),
 };

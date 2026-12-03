@@ -36,6 +36,7 @@ const List<String> markedGetters = <String>[
   'languageLabel',
   'gridNumbersLabel',
   'soundLabel',
+  'vibrationLabel',
   'licensesLabel',
   'randomLabel',
   'randomMaking',
@@ -58,10 +59,14 @@ const List<String> markedGetters = <String>[
   'nextCase',
   'nextLesson',
   'backToList',
-  'walkSkip',
   'walkNext',
   'walkDone',
   'walkYourMove',
+  'walkStart',
+  'walkResume',
+  'lastLessonLine',
+  'backToCases',
+  'replayLesson',
   'lessonLeaveAsk',
   'lessonLeave',
   'lessonStay',
@@ -102,6 +107,8 @@ class MarkedWording extends WordingEnGb {
   String get gridNumbersLabel => _m(super.gridNumbersLabel);
   @override
   String get soundLabel => _m(super.soundLabel);
+  @override
+  String get vibrationLabel => _m(super.vibrationLabel);
   @override
   String get hintLastButton => _m(super.hintLastButton);
   @override
@@ -151,13 +158,21 @@ class MarkedWording extends WordingEnGb {
   @override
   String get backToList => _m(super.backToList);
   @override
-  String get walkSkip => _m(super.walkSkip);
-  @override
   String get walkNext => _m(super.walkNext);
   @override
   String get walkDone => _m(super.walkDone);
   @override
   String get walkYourMove => _m(super.walkYourMove);
+  @override
+  String get walkStart => _m(super.walkStart);
+  @override
+  String get walkResume => _m(super.walkResume);
+  @override
+  String get lastLessonLine => _m(super.lastLessonLine);
+  @override
+  String get backToCases => _m(super.backToCases);
+  @override
+  String get replayLesson => _m(super.replayLesson);
   @override
   String get lessonLeaveAsk => _m(super.lessonLeaveAsk);
   @override

@@ -357,7 +357,11 @@ void _checkWalk(
     }
     for (var k = 0; k < c.kinds.length && s.cause != WalkCause.words; k++) {
       final name = c.kinds[k].name;
-      if (bolds.any((String b) => b == name || b.startsWith(name)) &&
+      // The name or its plural: a bold word that only begins with it is
+      // another thing ("seat pair table", "rock pool", "sleigh bell").
+      if (bolds.any(
+            (String b) => b == name || b == '${name}s' || b == '${name}es',
+          ) &&
           !c.cells.any(
             (Cell x) => x.kind == k && s.objects.contains(x.index),
           )) {
@@ -1027,6 +1031,21 @@ void _sweepCase(
         continue;
       }
       sw.walks++;
+      // GEN-065: a step cites a statement on a card or a rule, never an
+      // extra.
+      for (final st in walk.steps) {
+        final cited = st.clue;
+        if (cited != null && cited >= c.clues.length) {
+          sw.find(
+            'S1',
+            'hint step cites an extra',
+            c,
+            folder,
+            board: _board(c, s.pos),
+            text: _plain(st.text),
+          );
+        }
+      }
       _checkWalk(sw, c, folder, mode, s.pos, h, walk, '$name, first $k');
       if (!firstDone && k == 0) {
         firstDone = true;

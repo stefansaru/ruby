@@ -185,7 +185,7 @@ void main() {
     expect(find.text('Back to the list'), findsNothing);
     await tester.tap(find.text('Next case'));
     await tester.pumpAndSettle();
-    expect(find.text(second.title), findsOneWidget);
+    expect(find.text(words.caseTitle(second.id, second.title)), findsOneWidget);
     await solve(tester, second);
     // The last case of a pack has nowhere to go on to.
     expect(find.text('Next case'), findsNothing);

@@ -10,6 +10,7 @@ import 'dart:io';
 
 import 'package:ruby/data/cases.dart';
 import 'package:ruby/engine/lesson.dart';
+import 'package:ruby/gen/gen_book.dart';
 import 'package:ruby/gen/gen_campaign.dart';
 import 'package:ruby/gen/gen_check.dart';
 import 'package:ruby/gen/gen_config.dart';
@@ -67,6 +68,31 @@ void main() {
     stdout.writeln('  cat #${i + 1}: $wrong');
   }
   stdout.writeln('cat: ${catPackCases.length} cases');
+  // The books' cases, when tool/make_book_cases.dart has made them (they are
+  // in output/, not in git), each held to its slot's level (GEN-065).
+  for (final book in books) {
+    final file = File('output/book/cases/$book.txt');
+    if (!file.existsSync()) continue;
+    final slots = <String, Tier>{
+      for (final s in bookCampaign(book)) s.id: s.tier,
+    };
+    final texts = file
+        .readAsStringSync()
+        .split('\n====\n')
+        .where((String t) => t.trim().isNotEmpty);
+    for (final text in texts) {
+      total++;
+      final id = text.trimLeft().split('\n').first.substring(5).trim();
+      final tier = slots[id];
+      final wrong = tier == null
+          ? 'is no slot of the $book book'
+          : checkShipped(text, tier);
+      if (wrong == null) continue;
+      bad++;
+      stdout.writeln('  book $id: $wrong');
+    }
+    stdout.writeln('book $book: ${texts.length} cases');
+  }
   // The tutorial lessons: sound cases whose walkthrough steps fit them.
   for (var i = 0; i < lessons.length; i++) {
     total++;

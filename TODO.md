@@ -89,8 +89,9 @@ a phone. Next, in this order:
     The "How to play" sheet left the menu and the app on 2026-12-01 (owner); the
     lessons are the one place the game is taught. Copy: item 99.
 19. [ ] Case list. Draft done: a tab per tier, green ticks saved on the device, a
-    "Generate a random case" button pinned under every tab since 2026-12-01 (Tutorial
-    and Very hard too, with "Cancel" while it works). Left: group by setting, order
+    "Generate a random case" button pinned under every level's tab since 2026-12-01
+    (Very hard too, with "Cancel" while it works; not under the Tutorial tab since
+    2026-12-03, owner). Left: group by setting, order
     rules, the purchase gate (item 57), and what to do with ticks that point at other
     cases after the packs are made again (MT-18.16).
 20. [ ] Settings screen (auto-eliminate, colour-blind safe palette, large text). Sound,
@@ -802,7 +803,9 @@ Items added after the sections above were full; numbered on from 133.
     ringtone stream, muted on vibrate. Fixed (APP-UX-011): the media stream on
     Android, ambient on iOS; one player per effect in the ordinary mode, the moves'
     effects got ready at start; failures written to the debug log. Judge MT-30 on the
-    phone.
+    phone. Update 2026-12-03: all 27 files are in `assets/sounds/` (the last three,
+    `random_ready`, `zoom_in`, `zoom_out`, came in `input/new17`); "right" plays at 80%
+    (owner). Left: hearing them on the phone.
 140. [ ] **Copy to approve, second batch** (2026-12-01): the menu entry "Sound"; the
     button "Last step" in the bar of a long hint (shown while more than three steps
     are still to come; it goes straight to the last). **(owner)**
@@ -1114,10 +1117,6 @@ Items added after the sections above were full; numbered on from 133.
     the long bench and the standing fence redrawn (art, `docs/Art.md` 12.22), the area
     tabs (viewer 1 section 8), then about 60 cases played on emulators as a player (10
     per level, every mode, Christmas included). **(agent)**
-189. [ ] **The hotel's reception desk** (2026-12-02): until `reception_desk` is drawn
-    (`objects_long_53`) the Lobby uses the service counter; when cut, make it a kind of the
-    Lobby in place of the service counter and make the packs again. **(art)** then
-    **(agent)**
 190. [ ] **The lessons break two map rules** (2026-12-02): hand-written, not held to the
     generator's rules, they have a room with three of one kind (GEN-056) and a room on a
     grid its name contradicts (GEN-057); `dart run output/mapsense_measure.dart` names
@@ -1207,12 +1206,16 @@ Items added after the sections above were full; numbered on from 133.
 208. [ ] **Retire `christmasTitleBar`**: since the doors (2026-12-02) every list says its
     mode's name (`modeLabel`); the key is used by no screen. **(agent, ENGINE)**
 
-209. [ ] **Book finds**: a book uses 5 of its mode's 10 finds because `findOf` takes its turn from the case number within a chapter (1-5). Give book cases a running number, or let `gen_book` choose the find, so every book has all ten in equal turn (owner 2026-12-02 "All things in equal turn"); then remake the books. **(agent)**
-210. [ ] **Drawings still missing for the ruby round** (prompts in output/prompts/all_prompts.txt, 2026-12-02): ruby, crown, pocket watch, painting, gold coin, diamond ring, key, piggy bank, the cat finds, the necklace without its red jewel; until then a card and a map show a lettered disc. Held back from the packs until drawn: cat things, winter things (output/progress/ruby_data_2026-12-02.md). **(owner)** then **(art)**
 211. [ ] **Ruby Detective Sudoku everywhere** (2026-12-02): the app, books, store listing and reel scripts carry the name; the trademark and store check (TODO 49) still runs before any sale. **(owner)**
-212. [ ] **Open copy** (2026-12-02): store "A cosy, bloodless mystery" -> "A cosy, gentle mystery" (proposed); the Christmas book's "suspects" -> "friends"; the book running head "CAT" -> "CATS"; the store's "Many places" line names the old places. **(owner)**
-213. [ ] **Rooms below the minimum until drawn** (ruby round): Ice Rink, Skating Rink, Open Ice, both Frozen Ponds, Hay Loft, the Garages of Grandma's House and the cats' Home, the Snow Train's Engine; the Cat Cafe's Play Room and Nap Room and the Rooftops' Roofs are held back. **(art)** then **(agent)**
 214. [ ] **Full honesty run** (`RUBY_HONEST_ALL=1`, `RUBY_FREE_ALL=1`) never finished in the ruby round (stopped after 80 minutes); the samples and the campaign sweep (70,694 walks, 0 leaps) pass. Run it once on a quiet machine. **(agent)**
+216. [ ] **Judge the tutorial's strip on a phone** (APP-GAM-008, owner's rulings of 2026-12-03 on input/problem40 to 45): the step in a strip under the top bar, the map at its size and the page scrolling what the step lights into view; Previous / Next / X like the hint's bar; "Your move" greyed on a step that waits (English "Your turn", owner 2026-12-03; the Romanian "Acum tu"); "Resume tutorial" / "Start tutorial" (English proposed; agent decision: resume at the step reached with that step's board). Pictures: `output/shots/tutorial_ui/`. **(owner)** **(device)**
+217. [ ] **Judge the placement pulse on a phone** (APP-GAM-015, 2026-12-03): twice on a right square then the list scrolls (0.7 s), once on a wrong one; with reduced motion no pulse and the list jumps; in a lesson the list is left to the step (agent decisions). **(owner)** **(device)**
+218. [ ] **Tutorial audit** (owner, 2026-12-03: "begin an audit using exploratory testing during which agents play every game tutorial, in every mode, and every language"; ruled "Render all, agents read; play a sample"): every step of the 15 lessons rendered in 3 modes x 8 languages (`output/tutorial_audit/renders/`), one reading agent per language, then the lessons played on an emulator in English and Romanian in one mode; findings proposed to the owner before any fix. Started 2026-12-03 after the tutorial fixes went green. Reading done the same day (`output/tutorial_audit/findings_*.md`, `proposals.md` with the owner's rulings); fixes made in the afternoon round of 2026-12-03 (item 219, closed: DoneLog); the full re-render after it showed 0 problems in 5728 pictures (`output/tutorial_audit/renders2/`). Left: the lessons played on an emulator in English and Romanian. **(agent)**
+220. [ ] **Judge the round of 2026-12-03 on a phone** (owner's rulings in `output/round_1203/decisions.md`; pictures in `output/shots/grid_1203/`, `output/round_1203/screens_shots/`, `output/shots/play_1203/`): the magnifying glass on a solved board (its size; its handle over a neighbour's head on small grids, e.g. lesson 1 over Anna); heads at 90% of the square hiding the object under them (a chair under a head is barely seen); the red corner X on every floor and the dark grey grid lines on dark floors; the lying bunk berth (about a fifth of each end square bare); the luggage rack and the dining table at 40 px; the height of the Christmas snow on the bar; the size of the detective's hat-and-glass mark; the tops repeated along the bars and the doors; the three buzzes (tick, light, strong) and their strength, with the phone's "touch feedback" setting on; "right" at 80%; the French narrow spaces (U+202F, U+2011 are in none of the four fonts: the phone draws its own). Then a ManualTestPlan line for APP-UX-018. **(owner)** **(device)**
+221. [ ] **More train objects** (DATA, 2026-12-03): with the sofa, beds, rugs and long bench out of the trains (problems 52, 60), each train room has two long kinds, below the three of the rule (Engine: log pile, coal heap; First Class: clothes rack, seat with a table; Second Class: corner bench, seat with a table; Sleeper: bunk bed, wardrobe; Luggage Car: ladder, clothes rack; both trains). Owner, 2026-12-03: "add a few more". Prompts, then the kinds, then the packs made again. **(art)** then **(agent)**
+222. [ ] **Draw `icon_vibration`** (APP-UX-018, 2026-12-03): Material's vibration icon stands in on the menu until then. Prompt: a pixel-art phone with two short vibration marks each side, same style and size as `icon_sound_on` (128 px, dark outline). **(art)**
+223. [ ] **Spanish lesson 8's subtitle still says "pieza"** ("cómo cuenta la pieza que no habla", `lib/engine/lang/es/es_lessons.dart`), a word the lessons avoid (APP-GAM-008); needs another word (WORDS, 2026-12-03). **(agent)**
+224. [ ] **The store's "Many places" line** (`docs/marketing/StoreListing_Draft.md`) still names the everyday places of draft 2; since 2026-12-02 each mode has its own twelve places, and the packs of all three modes are in the app. Rewrite it (left over from item 212). **(owner)**
 
 ## Parked (do not start without an owner ruling)
 
@@ -1234,7 +1237,10 @@ rest. Every item named here says what is left.
 - Items 174 and 175 (2026-12-02): lesson 10's tip, lesson 2's hint steps on a small
   phone.
 - Item 194 (2026-12-02, the play screen round): judge it on the phone.
-- Item 138: generate the 27 sounds (and check the ElevenLabs licence for a paid app).
+- Item 220 (2026-12-03, the afternoon round): judge it on the phone; item 221, more
+  train objects.
+- Item 138: the 27 sounds are in (2026-12-03); hear them on the phone (and check the
+  ElevenLabs licence for a paid app).
 - Item 142: the native review, Romanian first; item 146 goes with it, and the cast
   names are asked again after it. (Ruled 2026-12-01: drafts stay on the menu until the
   release; cast names English for now, 143; Polish "pan/pani", 145.)

@@ -29,6 +29,12 @@ const Map<String, Back> drawnBacks = <String, Back>{
   'wide/bathtub_h2': Back.left,
   'wide/kitchen_worktop_v1': Back.left,
   'wide/kitchen_worktop_v2': Back.left,
+  // The train's, drawn on 2026-12-03 (input/new17): lying down, the
+  // carriage wall (the berth) or the window (the paired seats) at the left.
+  'wide/bunk_berth_v1': Back.left,
+  'wide/bunk_berth_v2': Back.left,
+  'wide/seat_pair_table_v1': Back.left,
+  'wide/seat_pair_table_v2': Back.left,
   'objects/bunk': Back.right,
   'objects/chair': Back.left,
   'objects/chair_2': Back.left,

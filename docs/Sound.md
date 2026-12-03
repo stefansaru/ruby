@@ -158,6 +158,14 @@ twenty-four of the twenty-seven files are in `assets/sounds/` (no `random_ready`
 - **The switch** is "Sound" in the three-dots menu, on at first, saved (key `sound`).
   Whether it should be on at first start is the owner's question above: it is one word
   in `Progress.init`.
+- **Each effect's volume** (`Sfx.volume`, a share of its file's loudness): `right` plays
+  at 0.8, every other effect at 1 (owner, 2026-12-03, problem 64: "The 'right' sound at
+  80% of its loudness; only that one"). The volume is given to the player, not encoded
+  into the file, so a file dropped in again keeps the balance (APP-UX-011).
+- **The buzz** (APP-UX-018, 2026-12-03): each effect that answers a touch names its buzz
+  (`Sfx.buzz`: a tick for a tap, light for `right` and `case_solved`, strong for `wrong`),
+  and `Sounds.play` gives it whatever the sound switch says; the "Vibration" switch,
+  under "Sound" in the menu, turns it off.
 - **The package** is `audioplayers` (MIT). Why this one: APP-UX-011.
 - **The stream** (since 2026-12-01, evening): on Android the **media stream**, at the
   media volume (usage "game", content "sonification", no audio focus, so the player's

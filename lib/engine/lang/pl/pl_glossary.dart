@@ -91,9 +91,11 @@ plGlossary = <String, (String, String)>{
   ),
   'above': (
     'Wyżej, niżej',
-    '**W rzędzie wyżej** znaczy: w dowolnym rzędzie położonym wyżej na '
+    // "W wyższym rzędzie" since 2026-12-03: "w rzędzie wyżej" read as
+    // exactly one row up (Polish reader).
+    '**W wyższym rzędzie** znaczy: w dowolnym rzędzie położonym wyżej na '
         'planszy, w dowolnej kolumnie. To nie musi być sąsiedni rząd. Z '
-        '**niżej** jest tak samo.',
+        '**niższym rzędem** jest tak samo.',
   ),
   'left': (
     'Na lewo, na prawo',

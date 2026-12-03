@@ -79,7 +79,8 @@ BOOKS = {
     },
     'cat': {
         'title': 'Ruby Detective Sudoku',
-        'mode': 'Cat',
+        # "Cats" in the running head (owner, 2026-12-03, TODO 212: "CAT").
+        'mode': 'Cats',
         'sub': 'Cats and mouse logic puzzles',
         'who': 'cats',
         'line': 'Every cat says where it was. One of them found the mouse.',
@@ -91,7 +92,8 @@ BOOKS = {
         'title': 'Ruby Detective Sudoku',
         'mode': 'Christmas',
         'sub': 'Christmas logic puzzles',
-        'who': 'suspects',
+        # The cast are friends, not suspects (owner, 2026-12-03, TODO 212).
+        'who': 'friends',
         'line': 'Something is lost on Christmas Eve. Everyone says where '
                 'they were. Who found it?',
         'colour': '9B1B30', 'accent': 'F4E2B8',

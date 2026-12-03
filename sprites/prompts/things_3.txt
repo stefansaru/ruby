@@ -1,0 +1,43 @@
+Create ONE pixel-art sheet of eight THINGS TO FIND for the game described below.
+
+ABOUT THE GAME
+
+These sprites are for "Ruby Detective Sudoku", a cosy mystery logic puzzle for phones. The screen shows a small map seen from above: a grid of square cells divided into named areas (Kitchen, Garden, Pond...) by thick walls. Objects stand on some cells. The player reads short clues ("She was beside a table", "He was on a chair") and places one token per row and column until only one square is left for the stolen ruby; whoever shared its area is the thief. The mood is a board game on a rainy afternoon: warm, tidy, friendly. Nothing is shown of the theft itself.
+
+In the game one cell is drawn 30-56 pixels wide, so everything must read instantly at that size, and the player must be able to tell at a glance WHICH object is on a cell, because the clues name objects.
+
+ART STYLE
+
+- Crisp, low-resolution retro RPG pixel art, like a classic 16-bit game.
+- Crisp square pixels, a dark 1-2 pixel outline, a limited warm palette, subtle pixel shading only.
+- No anti-aliasing, no blur, no gradients, no painterly rendering, no smooth vector edges, no 3D, no photorealism.
+- Hand-made look: simple shapes, a few well-chosen details, the same outline weight and the same light direction (from the top left) on every drawing.
+- Cosy and family-friendly: no blood, no weapons, no bodies, nothing frightening.
+
+WHAT THESE ARE FOR
+
+In every puzzle one THING lies hidden on the map, and the puzzle is to find who was alone with it: who took the ruby, the crown or the painting. In the gentle telling with cats, the cats look for a lost toy or treat. Each thing is drawn on one cell, on top of a floor and sometimes on top of a chair or a rug, at the size of a pawn. It is an object, NOT a pawn: it has NO medallion, NO letter and NO base.
+
+MATCH THE THINGS ALREADY DRAWN. Attach `things` (a wallet, a pearl necklace, a kitten, a fish on a plate, a ball of wool; its revolver is retired, do not draw one): the same chunky pixels, the same dark outline, the same flat shading, the same light from the top left and the same size in the cell as those. Attach `things_2` too (a ruby, a crown, a pocket watch, a painting, a gold coin, a diamond ring, a key, a piggy bank) if it has been made. The ruby is the one red GEM of the game: nothing else on this sheet has a red stone or a red jewel.
+
+WHAT TO DRAW - 8 CELLS, LEFT TO RIGHT, ROW BY ROW
+
+Row 1: 1. a NECKLACE, DRAWN AGAIN: a string of cream PEARLS laid in a neat loop, with ONE small GOLD HEART LOCKET at the bottom. NO red jewel, NO red at all: the game has a red ruby of its own and the necklace must never be taken for it; 2. a TOY BIRD: a small soft toy bird for a cat, of yellow felt with a blue wing, an orange beak and stitched seams, sitting; plainly a toy, not a live bird; 3. a COLLAR BELL: a small BLUE cat collar lying in a loop with a brass buckle, and a round GOLD bell hanging from it; 4. a FEATHER TOY: a short honey-wood wand, a thin dark cord, and at its end a tuft of bright feathers in TEAL, PURPLE and YELLOW; the cord is thin and plain, never like wool or yarn.
+Row 2: 5. a CAT TREAT BAG: a small PURPLE paper bag standing up, its top folded open, a cream panel with a dark PAW PRINT on its front, a few small brown treat bits spilled beside it; NO fish pictured, no writing; 6. a SARDINE TIN: a flat rounded-rectangle tin seen from above and a little in front, CLOSED, silver-blue with a yellow band and a ring-pull on its lid; NO fish drawn on it or coming out of it (the game has a fish of its own); 7. a SOCK: ONE short ankle SOCK lying flat, cotton, with GREEN and cream stripes and a darker heel and toe; NOT a Christmas stocking (no fur cuff, no hanging loop), NOT knitted wool, no red; 8. the RUBY AGAIN, a second drawing to choose from: the same crimson gem in an OVAL cut, seen a little from above, with two small cream glints and a thin dark outline; no setting, no ring, no chain.
+
+SHEET LAYOUT - ONE IMAGE, 4 COLUMNS x 2 ROWS
+
+- ONE image with the aspect ratio 16:9, divided into EXACTLY 4 columns x 2 rows = 8 cells OF EQUAL SIZE: every column has the same width and every row the same height.
+- With this aspect ratio a cell is NOT exactly square: it is a little taller than it is wide. That is fine and expected. What matters is that the grid lines are straight and all cells are the same size. NEVER stretch or squash a drawing to fit its cell: every drawing keeps its true proportions and is centred in its cell, with white left over above and below it or at its sides.
+- Draw the cell borders as THIN 1-PIXEL SOLID BLACK LINES (#000000) between all cells and around the outside edge, so every cell is a closed box.
+- The background inside every cell is plain solid WHITE (#FFFFFF). It is cut away afterwards, so draw NO floor, NO grass, NO shadow and NO scenery behind anything.
+- NO PURE WHITE INSIDE A DRAWING: white is cut away by colour. Use cream, pale grey or pale blue instead, and give every drawing a dark 1-2 pixel outline all the way round.
+- No text, labels, numbers or arrows anywhere on the image.
+- Each drawing is centred in its cell and fills about 70% of its width, seen from above and slightly in front, like the other objects of the game. Strong simple shapes and one main colour each, so that no two can be confused at 30 pixels.
+
+FINAL CHECK
+
+- 4 x 2 cells, thin black grid, white background, no pure white inside a drawing (pearls, faces and glints are cream).
+- Each drawing can be named at 30 pixels.
+- The necklace has no red; the sardine tin and the treat bag show no fish; the sock is not a stocking; nothing looks like yarn or wool.
+- No medallions, no letters, no numbers, no hands, no people.

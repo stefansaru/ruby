@@ -12,12 +12,40 @@ import 'package:ruby/widgets/walkthrough.dart';
 
 import 'taps.dart';
 
-/// The walkthrough card on screen, or null when no step is.
-WalkthroughOverlay? walkthroughOf(WidgetTester tester) {
-  final found = find.byType(WalkthroughOverlay);
-  return found.evaluate().isEmpty
-      ? null
-      : tester.widget<WalkthroughOverlay>(found);
+/// A lesson's step on screen: its strip under the top bar (the words and
+/// the buttons) and the dim over the page (what it lights), since
+/// 2026-12-03 two widgets.
+class Walkthrough {
+  Walkthrough(this.strip, this.overlay);
+  final WalkthroughStrip strip;
+  final WalkthroughOverlay overlay;
+
+  String get title => strip.title;
+  String get text => strip.text;
+  String get count => strip.count;
+
+  /// Null while the step waits for a move.
+  VoidCallback? get onNext => strip.onNext;
+  VoidCallback? get onPrevious => strip.onPrevious;
+  bool get last => strip.last;
+  int get missed => strip.missed;
+
+  /// What the step lights, in the overlay's coordinates.
+  List<Rect> get holes => overlay.holes;
+
+  /// The strip, in the overlay's coordinates.
+  Rect? get clear => overlay.clear;
+}
+
+/// The step on screen, or null when no step is.
+Walkthrough? walkthroughOf(WidgetTester tester) {
+  final strip = find.byType(WalkthroughStrip);
+  final overlay = find.byType(WalkthroughOverlay);
+  if (strip.evaluate().isEmpty || overlay.evaluate().isEmpty) return null;
+  return Walkthrough(
+    tester.widget<WalkthroughStrip>(strip),
+    tester.widget<WalkthroughOverlay>(overlay),
+  );
 }
 
 /// The step of the lesson on screen, or null when its walkthrough is over.

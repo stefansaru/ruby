@@ -1,9 +1,11 @@
 import 'dart:math';
 
 import 'package:flutter_test/flutter_test.dart';
+import 'package:ruby/data/cases.dart';
 import 'package:ruby/data/cats.dart';
 import 'package:ruby/data/christmas.dart';
 import 'package:ruby/data/settings.dart';
+import 'package:ruby/data/title_words.dart';
 import 'package:ruby/engine/case_text.dart';
 import 'package:ruby/engine/clue.dart';
 import 'package:ruby/engine/exact_solver.dart';
@@ -308,9 +310,12 @@ void main() {
         }
       }
     }
-    // A fence runs straight or turns a corner, a hedge covers two squares
-    // in a line or three round a corner; nothing else has two shapes.
-    expect(objectShapes('fence'), <Shape>[Shape.three, Shape.ell]);
+    // A hedge covers two squares in a line or three round a corner;
+    // nothing else has two shapes. A fence runs straight, and only across
+    // (GEN-046 as amended on 2026-12-03; owner: "Hedge instead"): until
+    // then it turned corners too.
+    expect(objectShapes('fence'), <Shape>[Shape.three]);
+    expect(acrossOnly, <String>{'fence'});
     expect(objectShapes('hedge'), <Shape>[Shape.two, Shape.ell]);
     expect(
       <String>{
@@ -318,7 +323,7 @@ void main() {
           for (final k in s.kinds)
             if (k.also != null) k.name,
       },
-      <String>{'fence', 'hedge'},
+      <String>{'hedge'},
     );
     expect(objectSquareCounts('fence'), <int>[3]);
     expect(objectSquareCounts('hedge'), <int>[2, 3]);
@@ -328,7 +333,7 @@ void main() {
     expect(objectSquares('no such thing'), 1);
     // Both shapes of both are drawn (a corner hedge 5 times in these
     // scenes since the rooms changed on 2026-12-02; 6 or more before).
-    for (final name in <String>['fence', 'hedge']) {
+    for (final name in <String>['hedge']) {
       for (final shape in objectShapes(name)) {
         expect(
           bent[(name, shape)] ?? 0,
@@ -339,8 +344,8 @@ void main() {
     }
   });
 
-  test('GEN-046 a fence or a hedge is accepted straight and round a corner, '
-      'and in no other shape', () {
+  test('GEN-046 a fence is accepted straight, a hedge straight and round a '
+      'corner, and in no other shape', () {
     String scene(String rows) =>
         '''
 case x
@@ -362,8 +367,10 @@ solution A=1:1:1 V=1:2:4
       parseCase(scene('$garden\nH.. H.. H.. H..\nH.. H.. H.. H..')),
     );
     expect(wrong('G.. Gj1 Gj1 Gj1\nG.. G.. G.. G..'), isNull);
-    expect(wrong('G.. Gj1 Gj1 G..\nG.. Gj1 G.. G..'), isNull);
-    expect(wrong('G.. Gj1 Gj1 G..\nG.. G.. Gj1 G..'), isNull);
+    // Round a corner: a hedge's shape, and since 2026-12-03 no longer a
+    // fence's (GEN-046 as amended: "Hedge instead").
+    expect(wrong('G.. Gj1 Gj1 G..\nG.. Gj1 G.. G..'), contains('wrong shape'));
+    expect(wrong('G.. Gj1 Gj1 G..\nG.. G.. Gj1 G..'), contains('wrong shape'));
     expect(
       wrong('G.. Gj1 Gj1 G..\nG.. G.. G.. G..'),
       contains('covers 2 squares, not 3'),
@@ -426,8 +433,13 @@ solution A=1:1:1 V=1:2:4
     // The places of 2026-12-02 (GEN-061): 97 rooms more in the packs of the
     // three modes (the cats' own seven places and eight Christmas places),
     // 59 of them asking for their thing.
-    expect(areas, 199);
-    expect(asking, 125);
+    // The Cat Cafe's Nap Room joined on 2026-12-03 with its cat bed, which
+    // it asks for (GEN-064), and that evening the Play Room (its cat tree)
+    // and the Roofs (the chimney).
+    // The two Sleepers, which asked for their bed, ask for their bunk
+    // berths since the afternoon of 2026-12-03.
+    expect(areas, 202);
+    expect(asking, 128);
     // The report: a "Pines" that held only a berry bush.
     expect(must('forest', 'Pines'), <String>{'pine tree'});
     expect(kinds('forest', 'Pines'), isNot(contains('bush')));
@@ -604,10 +616,14 @@ solution A=1:4:1 C=1:2:4 V=1:3:2
     final caught = <Clue>[
       const Is(cora, BesideKind(bale)),
       const Is(cora, BesideKind(bale, exactly: 1)),
-      const Is(cora, LineHas(bale, row: false)),
       const Is(cora, Sees(bale)),
       const OnlyOne(cora, BesideKind(bale)),
     ];
+    // On a bale she has no bale in her column since 2026-12-03 (GEN-066:
+    // "not on it"), and the statement is still not made.
+    const column = Is(cora, LineHas(bale, row: false));
+    expect(column.holds(c, at), isFalse);
+    expect(besideOwnKind(c, at, column), isTrue);
     for (final clue in caught) {
       expect(clue.holds(c, at), isTrue, reason: clueNotation(c, clue));
       // ... and the statement is not made.
@@ -683,7 +699,8 @@ solution A=1:4:1 C=1:2:4 V=1:3:2
         // One name is to be on, or blocks, wherever it stands.
         expect(sit.putIfAbsent(k.name, () => k.sit), k.sit, reason: k.name);
         // Nothing is listed that no area has (or a room that waits for
-        // its drawing, GEN-064: the Cat Cafe's sofa is in the Nap Room).
+        // its drawing, GEN-064: the Cat Cafe's cat tunnel is in the Play
+        // Room).
         expect(
           <AreaSpec>[
             ...s.areas,
@@ -716,10 +733,16 @@ solution A=1:4:1 C=1:2:4 V=1:3:2
     ];
     expect(inPacks, hasLength(31));
     // Fewer since the evening of 2026-12-02: the new drawings filled most
-    // (input/new14); the Frozen Pond lost its bench to the ice rule
-    // (GEN-058), and the Ice Rink, which has none, is below.
+    // (input/new14), and the night's (docs/Art.md 12.25) the Garages, the
+    // Frozen Ponds and the Open Ice; the rinks have one, the snow bank
+    // (GEN-058).
     const waitingForLong = <String>{
-      'Garage', 'Cave', 'Engine', 'Hay Loft', 'Frozen Pond', 'Open Ice', //
+      // The train rooms without their sofas, beds, rugs and long benches
+      // (owner, 2026-12-03, problems 52 and 60), with the paired seats and
+      // the bunk berths drawn the same day: two long kinds at most; the
+      // Hay Loft and the rinks have three since the feed bin and the
+      // toboggan came.
+      'Engine', 'First Class', 'Second Class', 'Sleeper', 'Luggage Car', //
     };
     var areas = 0;
     for (final s in inPacks) {
@@ -735,17 +758,14 @@ solution A=1:4:1 C=1:2:4 V=1:3:2
         // Thirteen rooms keep fewer since the owner had every misfit removed
         // (2026-12-02); they wait for drawings that fit them, listed in
         // test/data/mapping_test.dart. Every room keeps one at least.
-        // Nothing long stands on the ice of the rink (GEN-058).
         expect(
           long.length,
-          a.name == 'Ice Rink' || a.name == 'Skating Rink'
-              ? isZero
-              : greaterThanOrEqualTo(waitingForLong.contains(a.name) ? 1 : 3),
+          greaterThanOrEqualTo(waitingForLong.contains(a.name) ? 1 : 3),
           reason: '${s.id} ${a.name}',
         );
       }
     }
-    expect(areas, 199);
+    expect(areas, 202);
     // What the plan marks as a landmark stands once in an area (GEN-045).
     for (final name in <String>[
       'piano', 'pool table', 'bathtub', 'blackboard', 'wagon', 'footbridge',
@@ -919,12 +939,47 @@ solution A=1:1:1 V=1:2:3
       expect(writeCase(scene), contains('---'));
     });
 
-    test('GEN-033 titles differ for every index and every setting', () {
-      final titles = <String>{
-        for (final s in settings)
-          for (var i = 0; i < titleCount; i++) titleFor(s, i),
-      };
-      expect(titles, hasLength(titleCount * settings.length));
+    test('GEN-033 a title names the find with an adjective that fits it, '
+        'and the ten turns of a level give ten titles', () {
+      // Owner, 2026-12-03 (problem46): "some titles don't make sense ...
+      // make sure they make sense to what is depicted".
+      expect(catTitle('ruby', 0), 'The Missing Ruby');
+      expect(catTitle('ball of wool', 0), 'The Missing Ball of Wool');
+      expect(christmasTitle('bell', 0), 'The Missing Sleigh Bell');
+      final nouns = <String>[
+        for (final f in detectiveFinds) findTitleNoun(f.name),
+        for (final f in catFinds) findTitleNoun(f.name),
+        for (final l in lostThings) lostTitleNoun(l),
+      ];
+      final known = <String>{...titleAdjectives, ...christmasTitleAdjectives};
+      for (final noun in nouns) {
+        final words = titleAdjectivesFor(noun);
+        expect(words.toSet(), hasLength(words.length), reason: noun);
+        // Ten cases of a find in a level: ten adjectives at least.
+        expect(words.length, greaterThanOrEqualTo(10), reason: noun);
+        // Every language already has every word.
+        expect(known, containsAll(words), reason: noun);
+        // What reads wrong is never offered.
+        for (final odd in <String>[
+          'Broken', 'Crooked', 'Wrong', 'Second', 'Third', 'Final', //
+        ]) {
+          expect(words, isNot(contains(odd)), reason: noun);
+        }
+        if (!titleAnimals.contains(noun)) {
+          for (final a in animalAdjectives) {
+            // Only the bells and the drum fall silent or quiet, only a
+            // ball of wool, a sock, a sleigh bell and the toy train and
+            // drum run away or are jolly.
+            if (titleExtras[noun]!.contains(a)) continue;
+            expect(words, isNot(contains(a)), reason: '$a $noun');
+          }
+        }
+      }
+      expect(titleAdjectivesFor('Pillow'), isEmpty);
+      expect(titleAdjectivesFor('Fish'), isNot(contains('Old')));
+      expect(titleAdjectivesFor('Gold Coin'), isNot(contains('Golden')));
+      expect(titleAdjectivesFor('Mouse'), contains('Sleepy'));
+      expect(titleAdjectivesFor('Sock'), isNot(contains('Sleepy')));
     });
 
     test('GEN-033 no title word belongs to two settings', () {
@@ -1067,32 +1122,54 @@ solution A=1:1:1 V=1:2:3
           total++;
           ids.add(cfg.id);
           seeds.add(cfg.seed);
-          titles.add('${cfg.setting} ${cfg.titleIndex}');
+          titles.add(
+            '${tier.name} ${cfg.titleIndex} ${cfg.id.substring(cfg.id.length - 1)}',
+          );
           expect(cfg.tier, tier);
           expect(cfg.id, startsWith('${tier.name}-'));
-          expect(cfg.titleIndex, lessThan(titleCount));
         }
       }
       expect(ids, hasLength(total));
       expect(seeds, hasLength(total));
+      // The find by the last digit, the adjective by the turn: no title
+      // twice in a level (GEN-033).
       expect(titles, hasLength(total));
     });
 
-    test('GEN-033 a tier too large for its share of titles is refused', () {
-      expect(titleRound(1), 0);
-      expect(titleRound(settings.length), 0);
-      expect(titleRound(settings.length + 1), 1);
-      expect(() => titleRound(10 * settings.length + 1), throwsStateError);
-      for (final tier in Tier.values) {
-        for (final cfg in campaign(tier)) {
-          // The shipped slots leave the rest of the titles to random cases.
-          expect(cfg.titleIndex, lessThan(Tier.values.length * 10));
-          expect(
-            randomConfig(tier, cfg.seed).titleIndex,
-            greaterThanOrEqualTo(Tier.values.length * 10),
-          );
-        }
+    test('GEN-033 a title already taken moves to another area, never the '
+        "find's own", () {
+      final c = parseCase(casePacks['easy']!.first);
+      final twice = distinctTitles(<CaseDef>[c, c, c], <String>{});
+      expect(twice.map((CaseDef x) => x.title).toSet(), hasLength(3));
+      for (final x in twice) {
+        expect(titleFault(x), isNull, reason: x.title);
       }
+      expect(twice.first.title, c.title);
+      final lesson = c.copyWith(title: 'The First Case');
+      expect(
+        distinctTitles(<CaseDef>[lesson, lesson], <String>{}),
+        hasLength(2),
+      );
+    });
+
+    test('GEN-033 the title turn moves on every ten cases of a level', () {
+      expect(titleTurn(0, 1), 0);
+      expect(titleTurn(0, 10), 0);
+      expect(titleTurn(0, 11), 1);
+      expect(titleTurn(5, 100), 59);
+      for (final tier in Tier.values) {
+        final titles = <String>{};
+        for (final cfg in campaign(tier)) {
+          final made = titleOf(cfg);
+          expect(titles.add(made), isTrue, reason: '${cfg.id} $made');
+        }
+        final cats = <String>{
+          for (final cfg in catCampaign().where((c) => c.tier == tier))
+            titleOf(cfg),
+        };
+        expect(cats, hasLength(100), reason: tier.name);
+      }
+      expect(titleOf(randomConfig(Tier.easy, 12)), startsWith('The '));
     });
 
     test('GEN-028 every pack beyond the tutorial visits every setting', () {

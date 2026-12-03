@@ -16,36 +16,40 @@ import 'ro_names.dart';
 import 'ro_statements.dart';
 
 /// The forms of a lesson's `{one}`, `{ones}` and `{Ones}` in the three
-/// stories: people (feminine "persoană"), the animals of the cats' story
-/// (neuter "animal") and the friends at Christmas (masculine "prieten").
-/// The key is what follows the colon in the placeholder; the empty key is
-/// the bare word.
-const Map<String, (String people, String animals, String friends)> _one =
+/// stories: people (feminine "persoană"), the cats (feminine "pisică";
+/// "animal" until 2026-12-03, when the tutorial audit found it where the
+/// English says "cat") and the friends at Christmas (masculine
+/// "prieten"). The key is what follows the colon in the placeholder; the
+/// empty key is the bare word.
+const Map<String, (String people, String cats, String friends)> _one =
     <String, (String, String, String)>{
-  '': ('persoană', 'animal', 'prieten'),
-  'o': ('o persoană', 'un animal', 'un prieten'),
-  'osingura': ('o singură persoană', 'un singur animal', 'un singur prieten'),
-  'acea': ('acea persoană', 'acel animal', 'acel prieten'),
-  'urm': ('următoarea persoană', 'următorul animal', 'următorul prieten'),
-  'singura': ('singura persoană', 'singurul animal', 'singurul prieten'),
-  'alta': ('alta', 'altul', 'altul'),
+  '': ('persoană', 'pisică', 'prieten'),
+  'o': ('o persoană', 'o pisică', 'un prieten'),
+  'osingura': ('o singură persoană', 'o singură pisică', 'un singur prieten'),
+  'acea': ('acea persoană', 'acea pisică', 'acel prieten'),
+  'urm': ('următoarea persoană', 'următoarea pisică', 'următorul prieten'),
+  'singura': ('singura persoană', 'singura pisică', 'singurul prieten'),
+  // After "nu": "Acolo nu poate fi nicio pisică." (2026-12-03.)
+  'nicio': ('nicio persoană', 'nicio pisică', 'niciun prieten'),
+  'alta': ('alta', 'alta', 'altul'),
   // Whom a statement counts by "he": "{man}" is the bare word.
-  'barbat': ('bărbat', 'mascul', 'băiat'),
-  'barbatul': ('bărbatul', 'masculul', 'băiatul'),
+  'barbat': ('bărbat', 'motan', 'băiat'),
+  'barbatul': ('bărbatul', 'motanul', 'băiatul'),
 };
 
-const Map<String, (String people, String animals, String friends)> _ones =
+const Map<String, (String people, String cats, String friends)> _ones =
     <String, (String, String, String)>{
-  '': ('persoane', 'animale', 'prieteni'),
-  'le': ('persoanele', 'animalele', 'prietenii'),
-  'celelalte': ('celelalte persoane', 'celelalte animale', 'ceilalți prieteni'),
-  'unele': ('unele persoane', 'unele animale', 'unii prieteni'),
-  'barbatii': ('bărbații', 'masculii', 'băieții'),
-  // "{men}" and "{women}": "bărbați și femei", "masculi și femele" of the
-  // cats (a mouse is counted too, and is no "motan"), "băieți și fete" at
-  // Christmas (owner, 2026-12-01).
-  'barbati': ('bărbați', 'masculi', 'băieți'),
-  'femei': ('femei', 'femele', 'fete'),
+  '': ('persoane', 'pisici', 'prieteni'),
+  'le': ('persoanele', 'pisicile', 'prietenii'),
+  'celelalte': ('celelalte persoane', 'celelalte pisici', 'ceilalți prieteni'),
+  'unele': ('unele persoane', 'unele pisici', 'unii prieteni'),
+  'barbatii': ('bărbații', 'motanii', 'băieții'),
+  // "{men}" and "{women}": "bărbați și femei"; "motani și pisici" of the
+  // cats (owner, 2026-12-03: softer than "masculi și femele", which they
+  // were from 2026-12-01); "băieți și fete" at Christmas (owner,
+  // 2026-12-01).
+  'barbati': ('bărbați', 'motani', 'băieți'),
+  'femei': ('femei', 'pisici', 'fete'),
 };
 
 mixin RoUi on WordingBase, RoNames, RoCommon {
@@ -107,6 +111,8 @@ mixin RoUi on WordingBase, RoNames, RoCommon {
   @override
   String get soundLabel => 'Sunet';
   @override
+  String get vibrationLabel => 'Vibrații';
+  @override
   String get licensesLabel => 'Licențe';
 
   @override
@@ -156,7 +162,15 @@ mixin RoUi on WordingBase, RoNames, RoCommon {
   String get backToList => 'Înapoi la listă';
 
   @override
-  String get walkSkip => 'Sari peste';
+  String get walkStart => 'Începe tutorialul';
+  @override
+  String get walkResume => 'Continuă tutorialul';
+  @override
+  String get lastLessonLine => 'Aceasta a fost ultima lecție.';
+  @override
+  String get backToCases => 'Înapoi la cazuri';
+  @override
+  String get replayLesson => 'Reia lecția';
   @override
   String get walkNext => 'Înainte';
   @override
@@ -255,17 +269,20 @@ mixin RoUi on WordingBase, RoNames, RoCommon {
   @override
   Iterable<String> get lessonSources => roLessons.keys;
 
-  /// The genitive of a name: "lui Ben", "Corei", "lui Mrs Claus". A
-  /// woman's name that ends in "a" is declined; any other name takes
-  /// "lui" in front.
+  /// The genitive of a name: "lui Ben", "Corei", "Beei", "lui Moș
+  /// Crăciun", "Mamei Crăciun". A woman's name that ends in "a" is
+  /// declined; any other name takes "lui" in front.
   String ofName(Person p) {
     final n = personName(p);
+    // Mrs Claus: the first word is declined (owner, 2026-12-03).
+    if (n == 'Mama Crăciun') return 'Mamei Crăciun';
     if (p.gender == Gender.male || !n.endsWith('a') || n.length < 3) {
       return 'lui $n';
     }
     final stem = n.substring(0, n.length - 1);
-    // "Bea": a name in "-ea" is left alone.
-    if (stem.endsWith('e')) return 'lui $n';
+    // "Bea", "Andreea": "Beei", "Andreei" (tutorial audit, 2026-12-03:
+    // "a lui Bea" stood out among "Annei", "Corei"; until then left
+    // alone).
     // "Monica", "Olga": "Monicăi", "Olgăi".
     if (stem.endsWith('c') || stem.endsWith('g')) return '$stemăi';
     return '${stem}ei';
@@ -329,10 +346,11 @@ mixin RoUi on WordingBase, RoNames, RoCommon {
           return '${female ? 'cea' : 'cel'} care a găsit ${silent.noun.def}';
         }
         if (mode == Mode.cat) {
-          // A tomcat is a "motan"; "pisica ce" and not "pisica care".
+          // A tomcat is a "motan"; "pisica care" (tutorial audit,
+          // 2026-12-03: "pisica ce" until then).
           return who == Gender.male
               ? 'motanul care a găsit ${silent.noun.def}'
-              : 'pisica ce a găsit ${silent.noun.def}';
+              : 'pisica care a găsit ${silent.noun.def}';
         }
         // "the thief" (owner, 2026-12-02; agent draft, TODO 142).
         return female ? 'hoața' : 'hoțul';

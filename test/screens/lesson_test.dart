@@ -45,7 +45,7 @@ Future<void> _open(WidgetTester tester, List<Lesson> shown, int index) async {
   await tester.pumpAndSettle();
 }
 
-WalkthroughOverlay? _overlay(WidgetTester tester) => walkthroughOf(tester);
+Walkthrough? _overlay(WidgetTester tester) => walkthroughOf(tester);
 
 /// Does what the step on screen asks for. Returns false when the
 /// walkthrough is over.
@@ -228,16 +228,19 @@ void main() {
     expect(grid.numbers, isTrue);
   });
 
-  testWidgets('a walkthrough can be skipped at any step and the case '
-      'played without it', (WidgetTester tester) async {
+  testWidgets('APP-GAM-008 a walkthrough can be closed with its X at any '
+      'step and the case played without it (owner, 2026-12-03)', (
+    WidgetTester tester,
+  ) async {
     Progress.setMode(Mode.detective);
     await _open(tester, lessons, 0);
     expect(find.byType(WalkthroughOverlay), findsOneWidget);
     expect(find.text('1 / ${lessons.first.walk.length}'), findsOneWidget);
     await _doStep(tester);
-    await tester.tap(find.byKey(const ValueKey<String>('walkthrough-skip')));
+    await tester.tap(find.byKey(const ValueKey<String>('walkthrough-close')));
     await tester.pumpAndSettle();
     expect(find.byType(WalkthroughOverlay), findsNothing);
+    expect(find.byType(WalkthroughStrip), findsNothing);
     // The board answers taps again.
     await tester.tap(find.byKey(const ValueKey<String>('person-C')));
     await tester.pumpAndSettle();

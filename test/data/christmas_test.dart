@@ -4,6 +4,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:ruby/data/cases.dart';
 import 'package:ruby/data/christmas.dart';
 import 'package:ruby/data/settings.dart';
+import 'package:ruby/data/title_words.dart';
 import 'package:ruby/engine/atoms.dart';
 import 'package:ruby/engine/case_text.dart';
 import 'package:ruby/engine/clue.dart';
@@ -107,7 +108,8 @@ void main() {
   });
 
   group('the Christmas pack', () {
-    test('GEN-042 has a case for every slot, sound for its level', () {
+    test('GEN-042 GEN-065 has a case for every slot, sound for its level '
+        '(with only its shown statements too)', () {
       expect(cases, hasLength(slots.length));
       expect(cases, hasLength(600));
       for (var i = 0; i < cases.length; i++) {
@@ -126,8 +128,13 @@ void main() {
       for (final c in cases) {
         expect(lostThings, contains(c.lost), reason: c.id);
         final words = lostName(c.lost!).split(' ');
-        expect(c.title.toLowerCase(), endsWith(words.last), reason: c.id);
+        expect(
+          c.title.toLowerCase(),
+          contains('${words.last} in the '),
+          reason: c.id,
+        );
         expect(titles.add(c.title), isTrue, reason: 'twice: ${c.title}');
+        expect(titleFault(c), isNull, reason: c.id);
         lostIn.putIfAbsent(c.setting, () => <String>{}).add(c.lost!);
         final lost = c.people[c.silent];
         expect(lost.id, lostId);
@@ -140,7 +147,9 @@ void main() {
       for (final things in lostIn.values) {
         expect(things, hasLength(lostThings.length));
       }
-      // Six hundred cases, six hundred titles (owner, 2026-12-01).
+      // Six hundred cases, no title twice in a level (GEN-033 as amended
+      // on 2026-12-03: the adjective fits what is lost, so a thing has
+      // fewer than sixty).
       expect(titles, hasLength(600));
       expect(lostThings, hasLength(10));
       expect(christmasTitleCount, 60);
@@ -155,7 +164,10 @@ void main() {
         final seen = <String>{};
         for (var i = 0; i < christmasTitleCount; i++) {
           final title = christmasTitle(thing, i);
-          expect(seen.add(title), isTrue, reason: title);
+          // The adjectives that fit the thing, counted round.
+          if (i < titleAdjectivesFor(lostTitleNoun(thing)).length) {
+            expect(seen.add(title), isTrue, reason: title);
+          }
           for (final m in christmasCast) {
             expect(title.split(' '), isNot(contains(m.name)), reason: title);
           }
@@ -444,7 +456,14 @@ void main() {
       for (final i in <int>[0, 109, 230, 347, 420, 460, 480, 499, 500]) {
         final made = generateCase(slots[i]).result;
         expect(made, isNotNull);
-        expect(writeCase(made!), christmasPackCases[i].trimLeft());
+        // The title as the build left it (`distinctTitles` may move it to
+        // another area or adjective, GEN-033).
+        final shipped = parseCase(christmasPackCases[i]);
+        expect(titleFault(shipped), isNull);
+        expect(
+          writeCase(made!.copyWith(title: shipped.title)),
+          christmasPackCases[i].trimLeft(),
+        );
       }
     });
 
@@ -621,11 +640,14 @@ void main() {
         final card = plain(describeSilent(c, Mode.christmas));
         final solved = plain(describeSolved(c, c.solution!, Mode.christmas));
         expect(card, startsWith('The lost $name.'));
-        expect(solved, endsWith('found the $name.'));
+        // "Blitzen was the only friend in the Bedroom with the present.
+        // Blitzen found it." (GEN-041 as amended on 2026-12-03, audit B1).
+        expect(solved, contains('with the $name. '));
+        expect(solved, endsWith('found it.'));
         final finder = c.people[c.answerIn(c.solution!)].name;
         expect(
           solved,
-          startsWith('$finder was the only friend with the $name'),
+          matches(RegExp('^$finder was the only friend (in|on) the ')),
         );
         // Every sentence that names what is lost names it in full, with
         // "the" (never "a snow globe", never the word of the case text).
@@ -684,7 +706,7 @@ void main() {
         );
         expect(
           christmasTitle(thing, 0),
-          'The Lost ${names[thing]!.split(' ').map((String w) => w[0].toUpperCase() + w.substring(1)).join(' ')}',
+          'The Missing ${names[thing]!.split(' ').map((String w) => w[0].toUpperCase() + w.substring(1)).join(' ')}',
         );
         for (final said in <String>[card, solved]) {
           for (final word in <String>['murder', 'victim', 'cat', 'mouse']) {

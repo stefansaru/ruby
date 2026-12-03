@@ -49,7 +49,7 @@ Conventions:
 | [GEN-030](GEN-030.md) | The silent piece is listed last and has the letter V |
 | [GEN-031](GEN-031.md) | The silent piece is placed last |
 | [GEN-032](GEN-032.md) | Tutorial and easy cases need no technique beyond clue and single |
-| [GEN-033](GEN-033.md) | A title belongs to its setting |
+| [GEN-033](GEN-033.md) | A title names the case's find with an adjective that fits it, and one of its areas |
 | [GEN-034](GEN-034.md) | No door or window unless a clue uses it |
 | [GEN-035](GEN-035.md) | Extra statements are true and never needed |
 | [GEN-036](GEN-036.md) | A statement's mark follows the placements |
@@ -81,3 +81,5 @@ Conventions:
 | [GEN-062](GEN-062.md) | An extra narrows its speaker's squares, never to one square |
 | [GEN-063](GEN-063.md) | No two people make the same statement |
 | [GEN-064](GEN-064.md) | A kind not drawn yet, and a room that needs one, wait outside the packs |
+| [GEN-065](GEN-065.md) | Every case is one puzzle with only the statements on its cards |
+| [GEN-066](GEN-066.md) | Who had an X in their row or column was not on an X |

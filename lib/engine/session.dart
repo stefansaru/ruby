@@ -83,6 +83,16 @@ class _Board {
   }
 }
 
+/// A board and its undo history, as [CaseSession.snapshot] took them.
+class SessionSnapshot {
+  SessionSnapshot._(this._board, this._history);
+  final _Board _board;
+  final List<_Board> _history;
+
+  /// Where everyone stood: person to square, -1 when not placed.
+  List<int> get pos => List<int>.unmodifiable(_board.pos);
+}
+
 class CaseSession {
   /// Throws an [ArgumentError] for a case without a certified solution of
   /// one square per person: a played case always has one, and [solved],
@@ -300,6 +310,29 @@ class CaseSession {
   void remove(int person) {
     RangeError.checkValidIndex(person, pos, 'person');
     _action(() => pos[person] = -1);
+  }
+
+  /// The board now, with its undo history: what [restore] puts back. A
+  /// lesson keeps one per step, so that its Previous button shows the step
+  /// before as it was (owner, 2026-12-03; APP-GAM-008).
+  SessionSnapshot snapshot() {
+    endNotes();
+    return SessionSnapshot._(_Board(this), List<_Board>.of(_history));
+  }
+
+  /// Puts back the board, the crosses, the selection and the undo history
+  /// of [snapshot]. The snapshot must be of this session's case.
+  void restore(SessionSnapshot snapshot) {
+    endNotes();
+    final board = snapshot._board;
+    pos.setAll(0, board.pos);
+    _notes
+      ..clear()
+      ..addAll(board.notes);
+    _selected = board.selected;
+    _history
+      ..clear()
+      ..addAll(snapshot._history);
   }
 
   /// Back to an empty board, the first suspect selected, and none of the

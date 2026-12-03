@@ -1,7 +1,7 @@
 # APP-GAM-017 — The Player's Own Crosses
 
 **Tags:** Gameplay, Notes, Input
-**Status:** 🟡 Built, not yet judged by the owner on a phone (written 2026-12-01; amended 2026-12-02: press and drag)
+**Status:** 🟡 Built, not yet judged by the owner on a phone (written 2026-12-01; amended 2026-12-02: press and drag; 2026-12-03: drawn as the game's crosses)
 **Checked by tests:** yes (a test whose name starts with the id; `test/requirements_test.dart`)
 **NORM Sources:** (derived; no normative register exists yet)
 
@@ -14,7 +14,7 @@ A **press held** on an empty square a person could stand on puts the player's ow
 - It is **only a note**: no rule reads it and it never blocks a placement. Putting a piece on a crossed square puts the piece there and the cross goes (and comes back with an undo).
 - **Start again** clears the player's crosses with the pieces. They live with the case while it is open, as the pieces do: neither is kept when the case is left (saving a board in progress is TODO 165, for both).
 - A solved board takes no cross; a lesson's walkthrough ignores the press (no step asks for it).
-- **Drawn** in the board's black (`boardInk`, the colour of the walls and of the game's crosses), **thinner and reaching further** than the game's cross, so that the player can tell their own from the game's. Where the game crosses the same square, only the game's is drawn: it says the same.
+- **Drawn exactly as the game's crosses** (owner, 2026-12-03, problem 50: "The X's placed by long press look like the game's other X's"): the same stroke, colour (`boardInk`, the colour of the walls) and size, by the same code (`_GridPainter._cross`). Where the game crosses the same square, one cross is drawn. Until 2026-12-03 the player's cross was thinner and reached further (docs/History.md).
 - The session holds them and decides what each square takes (`CaseSession.notes`, `startNotes`, `strokeNote`, `endNotes`, `toggleNote`); the grid draws them and reports where the finger is.
 
 ## Why
@@ -22,7 +22,7 @@ Owner, 2026-12-01: "long-press an empty square puts a black x (the player's note
 
 Owner, 2026-12-02: "press and hold for 'X' marking, you can drag to add 'x's". Ruling: press-and-hold on an empty square puts an x; keep the finger down and drag, and every empty square passed gets an x; if the first square already had an x, the drag erases instead. A long press on a cross with no drag still takes it away, as before. *Why erase by the first square* (the owner's ruling): one gesture both paints and cleans, with no mode to switch, as in the paper-and-pencil apps the genre's players know.
 
-Told apart from the game's crosses by weight (the agent's proposal, 2026-12-01, for the owner to confirm): the same black drawn the same way would leave the player unable to tell their note from the game's deduction. Alternatives offered: a pencil grey cross, or a cross with a small dot. Kept black because the owner asked for a black x.
+The same as the game's crosses: owner, 2026-12-03, on `input/problem50.jpeg` (thin long crosses of a drag beside the bold ones of the game): "The X's placed by long press look like the game's other X's." Until then they were told apart by weight (the agent's proposal of 2026-12-01, which the owner has now turned down).
 
 "Saved like placements": placements are not kept when a case is left (they never were), so the crosses follow them; keeping a board in progress is one item for both (the agent's reading, 2026-12-01).
 
@@ -32,6 +32,7 @@ Told apart from the game's crosses by weight (the agent's proposal, 2026-12-01, 
 - [x] On the screen: a press held and dragged crosses a row; begun on a cross it erases; a drag over a piece leaves it (`test/screens/undo_test.dart`)
 - [x] A long press on the grid crosses, a second takes it away, a tap still places at once, Start again clears (`test/screens/notes_test.dart`)
 - [x] Seen in pictures (`output/shots/view_round/`; the drag: `output/shots/play_screen/4_stroke_of_crosses.png`, `5_stroke_erased_two.png`)
+- [x] The player's cross draws the very same lines as the game's on the same square (`test/widgets/board_order_test.dart`, 2026-12-03)
 - [ ] Judged on a phone by the owner (docs/testing/ManualTestPlan.md MT-32, MT-38)
 
 ## Implementation

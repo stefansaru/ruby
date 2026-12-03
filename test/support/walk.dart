@@ -22,6 +22,7 @@ import 'package:ruby/widgets/case_grid.dart';
 import 'package:ruby/widgets/term_picture.dart';
 
 import 'doors.dart';
+import 'lesson_play.dart';
 import 'taps.dart';
 
 /// What the walk saw: every text, under the name of the place it was at.
@@ -242,19 +243,23 @@ Future<Seen> walkApp(WidgetTester tester) async {
   for (var i = 0; i < 3; i++) {
     look(tester, seen, 'lesson, step ${i + 1}');
     final next = find.byKey(const ValueKey<String>('walkthrough-next'));
-    if (next.evaluate().isEmpty) break;
+    if (next.evaluate().isEmpty || walkthroughOf(tester)?.onNext == null) {
+      break;
+    }
     await tester.tap(next);
     await tester.pumpAndSettle();
   }
   // A step that waits for the player's move says so.
   for (var i = 0; i < 8; i++) {
     final next = find.byKey(const ValueKey<String>('walkthrough-next'));
-    if (next.evaluate().isEmpty) break;
+    if (next.evaluate().isEmpty || walkthroughOf(tester)?.onNext == null) {
+      break;
+    }
     await tester.tap(next);
     await tester.pumpAndSettle();
   }
   look(tester, seen, 'lesson, a step that waits');
-  await tester.tap(find.byKey(const ValueKey<String>('walkthrough-skip')));
+  await tester.tap(find.byKey(const ValueKey<String>('walkthrough-close')));
   await tester.pumpAndSettle();
   await _lookAtCase(tester, seen, 'lesson', lesson);
   await _back(tester);

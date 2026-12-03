@@ -36,7 +36,9 @@ void main() {
     tester.view.devicePixelRatio = 3;
     addTearDown(tester.view.reset);
     await tester.pumpWidget(
-      MaterialApp(home: CaseScreen(pack: pack, index: index)),
+      MaterialApp(
+        home: CaseScreen(pack: pack, index: index),
+      ),
     );
     await tester.pumpAndSettle();
     CaseGrid grid(int g) =>

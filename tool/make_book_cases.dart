@@ -7,8 +7,10 @@
 import 'dart:io';
 
 import 'package:ruby/engine/case_text.dart';
+import 'package:ruby/engine/model.dart' show CaseDef;
 import 'package:ruby/gen/gen_book.dart';
 import 'package:ruby/gen/gen_case.dart';
+import 'package:ruby/gen/gen_scene.dart' show distinctTitles;
 
 void main(List<String> args) {
   final force = args.contains('--force');
@@ -35,7 +37,7 @@ void main(List<String> args) {
       continue;
     }
     final watch = Stopwatch()..start();
-    final texts = <String>[];
+    final made = <CaseDef>[];
     for (final cfg in bookCampaign(book)) {
       final out = generateCase(cfg);
       if (out.result == null) {
@@ -43,8 +45,15 @@ void main(List<String> args) {
         exitCode = 1;
         continue;
       }
-      texts.add(writeCase(out.result!).trimRight());
-      stdout.writeln('  ${cfg.id} ${out.result!.title}');
+      made.add(out.result!);
+    }
+    // No title twice in a book (GEN-033).
+    final texts = <String>[
+      for (final c in distinctTitles(made, <String>{}))
+        writeCase(c).trimRight(),
+    ];
+    for (final t in texts) {
+      stdout.writeln('  ${t.split('\n').take(2).join(' ')}');
     }
     file.writeAsStringSync('${texts.join('\n====\n')}\n');
     stdout.writeln(

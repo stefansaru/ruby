@@ -144,8 +144,9 @@ name says enough (Hall, Path, Sand, Lake), and 39 lists changed. What changed, i
     (GEN-058): the long bench, the corner bench and the fence left the Ice Rink, the long
     bench the Frozen Pond;
   - the **hotel's desk** was the school pupil's desk (an open exercise book, metal legs):
-    it left the Hotel. The Lobby has the service counter (a bell and an open ledger) for a
-    reception desk until one is drawn (`docs/Art.md` 12.22); the Suite has a plant and the
+    it left the Hotel. The Lobby had the service counter (a bell and an open ledger) for a
+    reception desk until one was drawn (`docs/Art.md` 12.22); since 2026-12-03 it has the
+    reception desk (`input/new17`, TODO 189); the Suite has a plant and the
     Attic a table in its place, to keep two kinds of one square;
   - the **Camp's Field is grass** (`placeFloorOfArea` in `lib/data/floors.dart`). Until
     then it shared the Farm's ploughed soil, which this file called intended; it holds
@@ -162,11 +163,14 @@ name says enough (Hall, Path, Sand, Lake), and 39 lists changed. What changed, i
   as they are: the second rock and big rock have a tuft of dry grass (in the Sea and the
   Cave too), the second duck is a white farm duck standing (on the water too).
 - **Rooms below the minimums, waiting for a drawing that fits** (2026-12-02, fewer that
-  evening): the Garage (a tool bench), the Cave (stalagmites), the Engine (a coal heap):
+  evening and again on 2026-12-03): the Cave (stalagmites) and the Engine (a coal heap):
   each came standing only and waits for its lying drawing; the Hay Loft has two long kinds
-  (the ladder and the haystack); the Frozen Pond two (the footbridge and the reeds) and the
-  Ice Rink none since the ice rule (GEN-058). Each needs a drawing or the owner's word to
-  relax its minimum.
+  (the ladder and the haystack; the feed bin waits); the Ice Rink one, the snow bank, since
+  the ice rule (GEN-058; the toboggan and the ice sculpture wait). Each needs a drawing or
+  the owner's word to relax its minimum. The Garage got the tool bench and the Frozen Pond
+  the snow bank on 2026-12-03, both drawn lying on the night of 2026-12-02 (`docs/Art.md`
+  12.25), and meet the minimums; the drying rack joined the Workshop's Paint Room, the room
+  it was drawn for.
 - **The snowy Christmas rooms have the pine tree** in place of the leafy summer `tree`
   (Snowy Yard, Paddock, Snowy Lane, Pine Wood); no Christmas place lists `tree` now.
 - **The Hotel's "Room 1" and "Room 2" are the "Suite" and the "Attic"**: the old names
@@ -304,10 +308,16 @@ the list itself and every shipped case against it.
 
 ## Titles
 
-**A case title is "The", an adjective and one of its setting's title words** ("The Last
-Ticket" on the Train). Each setting has twelve words and no word is in two settings
-(GEN-033, 2026-11-25). *Why:* titles used to come from one list for every place, so a train
-case could be "The Muddy Matchbox".
+**A case title names the case's find, with an adjective that fits it** ("The Sparkling
+Ruby", "The Sleepy Mouse", "The Twinkling Star"; GEN-033 as amended on 2026-12-03, owner,
+`input/problem46`: "make sure they make sense to what is depicted"; ruling "Audit all
+titles"). The adjectives per find are in `lib/data/title_words.dart`
+(`titleAdjectivesFor`). *Why:* a place's title word ("The Broken Pillow" in the Home) was
+on no map, and an adjective drawn from one list for every noun gave nonsense pairs.
+
+Each setting still has its twelve title words (`SettingDef.titles`, no word in two
+settings, 2026-11-25): no title uses them since 2026-12-03, and every language keeps
+their translations, so they can come back if the owner wants place words again.
 
 ## The settings
 
@@ -323,7 +333,7 @@ Title words: Teacup, Key, Slipper, Doorbell, Curtain, Saucepan, Cushion, Doormat
 | Living Room | yes | corner sofa, sofa, long sofa | chair, rug, table, plant, long table, bookcase, corner sofa, sofa, long sofa, long rug, piano |
 | Hall | yes | - | rug, plant, bookcase, long bench, wardrobe, long rug, clothes rack, bookshelf |
 | Garden | no | plant, tree, hedge, flower bed, rose bush, apple tree | chair, table, plant, tree, hedge, long bench, fence, picnic blanket, flower bed, rose bush, apple tree |
-| Garage | yes | car | car, ladder, crate, bin, paint pot |
+| Garage | yes | car | car, ladder, crate, bin, paint pot, tool bench |
 
 | Object | Code | Can be on it | Squares |
 |---|---|---|---|
@@ -361,6 +371,7 @@ Title words: Teacup, Key, Slipper, Doorbell, Curtain, Saucepan, Cushion, Doormat
 | paint pot | 7 | no | 1 |
 | kitchen worktop | k | no | 2 in a line |
 | bookshelf | q | no | 1 |
+| tool bench | 8 | no | 2 in a line |
 
 ### Beach — grids: North Beach, South Beach
 
@@ -568,35 +579,49 @@ Title words: Ticket, Luggage, Whistle, Timetable, Platform, Lantern, Carriage, C
 
 | Area | Indoor | Must have (at least one of) | Objects that belong there |
 |---|---|---|---|
-| Engine | yes | stove | seat, long bench, log pile, stove, crate |
-| First Class | yes | seat, long sofa, sofa | seat, table, rug, suitcase, long sofa, sofa, long rug |
-| Second Class | yes | seat, long bench, corner bench | seat, suitcase, long bench, long rug, corner bench |
-| Dining Car | yes | table, long table | seat, table, rug, counter, long table, corner counter, corner bench |
-| Sleeper | yes | bed | bed, rug, suitcase, wardrobe, long rug |
-| Luggage Car | yes | trunk, suitcase | trunk, suitcase, long bench, ladder, clothes rack |
+| Engine | yes | stove | seat, log pile, stove, crate, coal heap |
+| First Class | yes | seat, seat pair table | seat, table, suitcase, clothes rack, seat pair table, luggage rack |
+| Second Class | yes | seat, corner bench, seat pair table | seat, suitcase, corner bench, seat pair table, luggage rack |
+| Dining Car | yes | table, long table, dining table | seat, table, counter, long table, corner counter, corner bench, dining table |
+| Sleeper | yes | bunk berth | bunk berth, suitcase, wardrobe, luggage rack |
+| Luggage Car | yes | trunk, suitcase, luggage rack | trunk, suitcase, ladder, clothes rack, luggage rack |
 
 | Object | Code | Can be on it | Squares |
 |---|---|---|---|
 | seat | c | yes | 1 |
-| bed | b | yes | 2 in a line |
 | table | t | no | 1 |
 | trunk | k | no | 1 |
-| rug | r | yes | 1 |
 | suitcase | l | no | 1 |
-| long bench | n | yes | 3 in a line |
-| long sofa | o | yes | 3 in a line |
 | counter | u | no | 2 in a line |
-| sofa | f | yes | 2 in a line |
 | long table | g | no | 2 in a line |
 | corner counter | e | no | 3 round a corner |
 | wardrobe | w | no | 2 in a line |
-| long rug | a | yes | 3 in a line |
 | log pile | p | no | 3 in a line |
 | ladder | d | no | 3 in a line |
 | clothes rack | h | no | 2 in a line |
 | corner bench | j | yes | 3 round a corner |
 | stove | i | no | 1 |
 | crate | m | no | 1 |
+| coal heap | q | no | 2 in a line |
+| bunk berth | x | yes | 2 in a line |
+| seat pair table | y | yes | 2 in a line |
+| luggage rack | z | no | 1 |
+| dining table | r | no | 1 |
+
+**No sofa, double bed, rug or long wooden bench in a train** (owner, 2026-12-03,
+`input/problem52.jpeg`, `problem60.jpeg`): the bed, sofa, long sofa, rug, long rug and long
+bench left both trains (this one and the Snow Train), and First Class took the clothes rack
+(a coat rack). The train's own objects (`trainKinds` in `lib/data/settings.dart`, the same in
+both trains), written as prompts by agent ART, were drawn the same afternoon
+(`input/new17`): the bunk berth two squares like the bed, the paired seats two squares (a
+seat in each, a little table across the join), both to be on and both with a back
+(`backedKinds`: the berth's is the carriage wall, the seats' the window); the luggage rack
+and the dining table one square each, blocking. For a few hours the Sleeper waited for its
+berths outside the packs (GEN-064). The bunk berth's lying drawing is a little short (about
+a fifth of each end square bare), kept for the owner to judge. Below the minimum of three
+long kinds: both trains' Engine (log pile, coal heap), First Class (clothes rack, paired
+seats), Second Class (corner bench, paired seats), Sleeper (bunk berth, wardrobe) and
+Luggage Car (ladder, clothes rack).
 
 ### Ship — grids: Upper Deck, Lower Deck
 
@@ -679,7 +704,7 @@ Title words: Room Key, Luggage Cart, Suite, Guestbook, Trolley, Towel, Minibar, 
 
 | Area | Indoor | Must have (at least one of) | Objects that belong there |
 |---|---|---|---|
-| Lobby | yes | - | chair, sofa, plant, corner sofa, long sofa, long rug, piano, service counter |
+| Lobby | yes | - | chair, sofa, plant, corner sofa, long sofa, long rug, piano, reception desk |
 | Suite | yes | bed | bed, chair, plant, wardrobe, long rug, corner desk |
 | Attic | yes | bed | bed, chair, sofa, table, wardrobe, long rug |
 | Bar | yes | counter, corner counter | chair, sofa, table, counter, corner counter, long sofa, piano, pool table |
@@ -717,7 +742,7 @@ Title words: Room Key, Luggage Cart, Suite, Guestbook, Trolley, Towel, Minibar, 
 | rose bush | 1 | no | 1 |
 | kitchen worktop | 0 | no | 2 in a line |
 | lane rope | 2 | no | 3 in a line |
-| service counter | 3 | no | 2 in a line |
+| reception desk | 3 | no | 2 in a line |
 
 ### Park — grids: North Park, South Park
 
@@ -907,7 +932,7 @@ The tables below are written from `lib/data/christmas.dart` (the evening of 2026
 | Area | Indoor | Must have (at least one of) | Objects that belong there |
 |---|---|---|---|
 | Toy Bench | yes | workbench | workbench, stool, sack, long bench, corner bench, work table |
-| Paint Room | yes | paint pot | workbench, stool, long bench, corner bench, paint pot, work table |
+| Paint Room | yes | paint pot | workbench, stool, long bench, corner bench, paint pot, work table, drying rack |
 | Wrapping Room | yes | sack | stool, sack, table, rug, long bench, long rug, corner bench |
 | Store Room | yes | - | sack, shelf, crate, bookcase, wardrobe, ladder |
 | Mail Room | yes | postbox | sack, desk, chair, long bench, corner bench, postbox, service counter |
@@ -946,6 +971,7 @@ The tables below are written from `lib/data/christmas.dart` (the evening of 2026
 | postbox | 2 | no | 1 |
 | service counter | 1 | no | 2 in a line |
 | work table | 3 | no | 2 in a line |
+| drying rack | 4 | no | 2 in a line |
 
 ### Stable — grids: Stalls, Paddock
 
@@ -956,7 +982,7 @@ The tables below are written from `lib/data/christmas.dart` (the evening of 2026
 | Tack Room | yes | - | crate, stool, long bench, wardrobe, clothes rack, corner bench |
 | Sleigh Shed | yes | sleigh | crate, sack, stool, sleigh, log pile, ladder, wagon |
 | Paddock | no | fence, trough | hay bale, lantern, snow pile, fence, hedge, log pile, trough, wagon, pine tree |
-| Frozen Pond | no | ice hole, footbridge, reeds | snow pile, ice hole, footbridge, reeds, sledge |
+| Frozen Pond | no | ice hole, footbridge, reeds | snow pile, ice hole, footbridge, reeds, sledge, snow bank |
 | Pine Wood | no | pine tree | sleigh, snow pile, log, fence, log pile, fallen tree, pine tree |
 
 | Object | Code | Can be on it | Squares |
@@ -986,6 +1012,7 @@ The tables below are written from `lib/data/christmas.dart` (the evening of 2026
 | pine tree | e | no | 1 |
 | sledge | y | yes | 1 |
 | haystack | s | yes | 2 in a line |
+| snow bank | 0 | no | 2 in a line |
 
 ### Village — grids: Upper Village, Lower Village
 
@@ -995,7 +1022,7 @@ The tables below are written from `lib/data/christmas.dart` (the evening of 2026
 | Square | no | - | bench, lantern, fir tree, sledge, sleigh, hedge, long bench, corner bench |
 | Bakery | yes | stove, counter, corner counter, display case | table, chair, shelf, stove, counter, long table, corner counter, display case, corner bench |
 | Post Office | yes | postbox | chair, desk, sack, long bench, corner bench, postbox, service counter |
-| Ice Rink | no | - | sledge, snow pile |
+| Ice Rink | no | - | sledge, snow pile, snow bank |
 | Snowy Lane | no | - | lantern, sledge, snow pile, sleigh, fence, hedge, log pile, wagon, pine tree |
 | Inn | yes | - | table, armchair, fireplace, rug, counter, long table, corner sofa, long sofa, piano, pool table |
 
@@ -1035,6 +1062,7 @@ The tables below are written from `lib/data/christmas.dart` (the evening of 2026
 | postbox | e | no | 1 |
 | pine tree | 7 | no | 1 |
 | service counter | 5 | no | 2 in a line |
+| snow bank | 8 | no | 2 in a line |
 
 ## The places of each mode (2026-12-02)
 
@@ -1070,22 +1098,46 @@ by `check_minimums.py`), approved as recommended (X1 to X6, C1 to C6, A1). GEN-0
   for the ice kinds (36 codes a place).
 - **What is not drawn yet waits** (GEN-064; owner: the new kinds "must not enter packs
   until their drawings exist"). A place lists its awaited kinds in `awaited` and each room
-  their codes in `awaits`; the generator never reads them. Awaited: toboggan, snow bank,
-  ice sculpture, feed bin, tool bench, coal heap; cat tree, window seat, cat tunnel,
-  skylight, washing line, scratching post, cat bed, food bowl, cardboard box, chimney. A
-  room that is nothing without them waits in `awaitedAreas`: the Cat Cafe's Play Room (its
-  cat tree) and Nap Room (its cat bed), the Rooftops' Roofs (its chimney, and the roof
-  tiles, `catAwaitedFloorOfArea`). When a drawing is cut, its kind moves to `kinds`, its
-  codes from `awaits` to the rooms' kinds, and the packs are made again.
+  their codes in `awaits`; the generator never reads them. Awaited since 2026-12-03: the
+  toboggan, ice sculpture, feed bin, coal heap, cat tree and window seat (drawn standing
+  only) and the washing line (not drawn). A room that is nothing without them waits in
+  `awaitedAreas`: the Cat Cafe's Play Room (its cat tree) and the Rooftops' Roofs (the roof
+  tiles, `catAwaitedFloorOfArea`, and the washing line; its chimney and skylight are
+  drawn). When a drawing is cut, its kind moves to `kinds`, its codes from `awaits` to the
+  rooms' kinds, and the packs are made again.
+- **Un-held on 2026-12-03** (drawn in every way they lie on the night of 2026-12-02,
+  `docs/Art.md` 12.25): the scratching post, cat bed, food bowl, cardboard box and chimney
+  (one square) and the cat tunnel, skylight, snow bank and tool bench (long) joined the
+  rooms that awaited them; the Nap Room joined the Cat Cafe with its cat bed; the tool
+  bench also went to Detective's Home Garage and the drying rack to the Workshop's Paint
+  Room, the rooms they were drawn for (`tool/sprite_prompts_rooms.py`, `ROOMS`). The cats'
+  Garage, Grandma's Garage, both Frozen Ponds and the Open Ice now meet the minimums.
+- **Un-held on the evening of 2026-12-03** (`docs/Art.md` 12.27): the ice sculpture (the
+  Ice Rink, the Skating Rink), the coal heap (both Engines), the stalagmites (the Cave),
+  the cat tree and window seat (the cats' rooms that awaited them) and the washing line
+  (the Back Yard, the Roofs); the Play Room and the Roofs (with the roof-tile floor) joined
+  their places. No room waits now; only the toboggan and the feed bin (drawn standing
+  only) wait as kinds.
 - **Below the minimums until a drawing comes** (three long or cornered kinds and two of
-  one square), besides the rooms listed above: the Skating Rink (no long kind, like the
-  Ice Rink), the Open Ice and Winter Park's Frozen Pond (two long), Grandma's Garage and
-  the Snow Train's Engine (as in Detective), the cats' Garage (two long, one of one square:
-  the cardboard box and the tool bench wait).
+  one square): since the afternoon of 2026-12-03 only the rooms of both trains (their
+  sofas, beds, rugs and long benches went; the Train section above). The Ice Rink, the
+  Skating Rink and the Hay Loft meet them with the toboggan and the feed bin, drawn lying
+  that afternoon (`input/new17`), and the hotel Lobby shows the reception desk in place of
+  the service counter (TODO 189). No kind and no room waits now (GEN-064).
+- **The fence lies only across** (GEN-046 as amended on 2026-12-03; owner: "Hedge
+  instead"): its upright drawings read as poles and the last try failed, and its corner
+  drawings have such an upright arm. The hedge makes upright and cornered runs in the rooms
+  that list both. The owner, the same day: "Add the hedge there": the Farm's Field, Yard
+  and Orchard (both Farms), the Camp's Field, both Playgrounds (the Park's and Winter
+  Park's), the Sledge Hill and the Tulip Beds list the hedge since (the Farms and the Camp
+  as a new kind). Rooms with a fence where no hedge fits keep the fence lying across only:
+  the Pier, the Dunes, the Forest's rooms, the Woods, the Canal Side, the Alley, the
+  Stalls, the Pine Wood, the Bus Stop, the Ski Slope's rooms, the Jetty and the Shore.
 - **A place gives its turn when it cannot hold two grids** (`holdsShape` in
-  gen_campaign.dart): while the Play Room and the Nap Room wait, the Cat Cafe has only
-  the Reading Nook and the Hall upstairs, too few for a grid of four by four, so its turn
-  at a case of two grids goes to the next place.
+  gen_campaign.dart). Until 2026-12-03, while the Play Room and the Nap Room waited, the
+  Cat Cafe had only the Reading Nook and the Hall upstairs, too few for a grid of four by
+  four, so its turn at a case of two grids went to the next place; with the Nap Room every
+  place of every mode holds two grids.
 - A Cats place has no title words: a Cats case is named after its find ("The Sleepy
   Mouse", `catTitleAdjectives` in title_words.dart), as a Christmas case after what is
   lost.

@@ -16,6 +16,17 @@ shared files, made once by whoever adds the language, before a translator starts
 Below, `xx` is your language's folder (`fr`, `pl`, `pt`, `ro`, `es`) and `Xx` its class
 (`WordingFr`, `WordingPl`, `WordingPtBr`, `WordingPtPt`, `WordingRo`, `WordingEs`).
 
+## What changed on 2026-12-03 (the tutorial audit and the owner's problems)
+
+Write these from the start (Translation.md, "Rulings of 2026-12-03"): the silent piece is
+a thing to every sentence, the mouse included ("Counting the mouse, ..."; its card is
+"Mouse"); the solved line names the area, then the find ("the only cat in the Hall with
+the mouse. Cora found it."); "Wrong square: this square is not in row 3." with the square
+as the subject; "He had a rug in his column, but was not on it." for an object one can be
+on; the plant is a "potted plant"; Santa and Mrs Claus in your own words in `personName`;
+three new words of the screens (below). A reader of every language read the tutorial in
+pictures that day; their rows are in `output/tutorial_audit/findings_<lang>.md`.
+
 ## What changed after the six translations (later on the night of 2026-12-01)
 
 All five translators reported the same gaps; they were closed in the shared layer and
@@ -202,16 +213,19 @@ Rules for names:
   a square when there is no drawing (cut after seven letters). Prefer the short word.
   The painter shrinks a name that does not fit, down to unreadable.
 - **Every area needs its preposition**: "in the Kitchen", but "on the Deck", "at the
-  Bar", "on the Path". Keep it in the area's entry. English says "in the" for all of
-  them (a known flaw, TODO 66); do not copy the flaw.
+  Bar", "on the Path". Keep it in the area's entry. English says "on" for the areas of
+  `enOnAreas` since 2026-12-03 ("on the Terrace"); before that "in the" for all of them
+  (TODO 66).
 - Two objects, two areas or two grids of the same place may not get the same name; no
   two title nouns and no two title adjectives may either. A test names the pair.
 - **Floors:** "Ground Floor" and "First Floor" are the British ones (the American first
   floor is the British ground floor). Translate what is meant.
 - **People's names stay.** The letter on a token is the first letter of the name.
   `personName` is inherited (it returns the name); do not override it unless the first
-  letter stays the same. Do not rename the Christmas cast: say in your report if your
-  readers would expect another name ("Père Noël", "Moș Crăciun") and the owner decides.
+  letter stays the same. One exception (owner, 2026-12-03): Santa and Mrs Claus get your
+  language's own names in `personName` ("Père Noël", "Moș Crăciun"; the list is in
+  Translation.md), and their discs keep S and M. Do not rename the rest of the cast: say
+  in your report if your readers would expect another name and the owner decides.
 - **The lists grew on the evening of 2026-12-01**, after this guide was written; the
   command above prints them all. There are 27 more objects, every one of two or three
   squares (wardrobe, long rug, picnic blanket, log pile, ladder, clothes rack, piano,
@@ -504,14 +518,20 @@ The analyser lists every member still missing as soon as your class no longer ex
 - `nextCase`
 - `nextLesson`
 - `backToList`
-- `walkSkip`: The buttons of the walkthrough card.
-- `walkNext`
+- `walkNext`: The buttons of a lesson's walkthrough, a strip under the top bar (2026-12-03).
 - `walkDone`
-- `walkYourMove`
+- `walkYourMove`: Next while the step waits for a move, greyed (owner, 2026-12-03: "Acum tu").
+- `walkStart`: The full-width button under a lesson whose walkthrough is closed (2026-12-03).
+- `walkResume`: The same, when it was closed after its first step; it reopens there.
 - `lessonLeaveAsk`: What Back asks in a lesson (owner, 2026-12-02): "Leave the lesson? You
   will start it again from the beginning.", a title over two buttons.
 - `lessonLeave`: "Leave", the button that leaves.
 - `lessonStay`: "Stay", the button that stays.
+- `lastLessonLine`: "That was the last lesson.", on the solved card of the last lesson
+  (2026-12-03, tutorial audit B7).
+- `backToCases`: "Back to the cases", the button under that line.
+- `replayLesson`: "Replay the lesson", the lesson button once the lesson is finished (it
+  clears the board; audit A7).
 
 New in the fifth round: `soundLabel` ("Sound", a checked menu entry; keep it short) and
 `hintLastButton` ("Last step", a small button in the bar of a hint).

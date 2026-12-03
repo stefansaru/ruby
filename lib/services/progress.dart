@@ -128,6 +128,7 @@ abstract final class Progress {
     heads.value = store.read('tokens') != 'letters';
     gridNumbers.value = store.read('grid_numbers') != 'off';
     sound.value = store.read('sound') != 'off';
+    vibration.value = store.read('vibration') != 'off';
   }
 
   /// Saving must never break play: a failed write is dropped, and what
@@ -185,6 +186,15 @@ abstract final class Progress {
     _save('sound', value ? 'on' : 'off');
   }
 
+  /// The phone buzzes on taps and placements (owner, 2026-12-03:
+  /// "'Vibration' in the menu, on" by default, next to Sound; APP-UX-018).
+  static final ValueNotifier<bool> vibration = ValueNotifier<bool>(true);
+
+  static void setVibration({required bool value}) {
+    vibration.value = value;
+    _save('vibration', value ? 'on' : 'off');
+  }
+
   static void setGridNumbers({required bool value}) {
     gridNumbers.value = value;
     _save('grid_numbers', value ? 'on' : 'off');
@@ -200,9 +210,8 @@ abstract final class Progress {
   /// tell the everyday cases too; Detective keeps the keys of before, so
   /// what was opened before the doors stays with it, and a Christmas
   /// case's id is its own.
-  static String _extrasKey(String caseId) => mode.value == Mode.cat
-      ? 'extras.cat.$caseId'
-      : 'extras.$caseId';
+  static String _extrasKey(String caseId) =>
+      mode.value == Mode.cat ? 'extras.cat.$caseId' : 'extras.$caseId';
 
   /// How many extra statements each person of [caseId] has open in the
   /// mode in use: one number per person, never negative, whatever was

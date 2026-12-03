@@ -9,16 +9,19 @@
 ///   or "nicio" in place of "un" or "o": "**Nu** era lângă nicio
 ///   **masă**."
 /// - "Above" and its kin are comparisons, "mai sus decât **Cora**", so
-///   that a name never needs a genitive.
+///   that a name never needs a genitive. No "pe un rând" in front: "Era
+///   **mai sus** decât **Ben**." (owner, 2026-12-03, problem 59: "pe un
+///   rând mai sus" read as "exactly one row up").
 /// - Counted nouns follow a number written in digits, with "de" from 20
 ///   on: "exact **2** persoane", "exact **20** de persoane".
 /// - Who a statement counts depends on the story: people ("persoană",
-///   "bărbat", "femeie"); with the cats "mascul" and "femelă", and
-///   "animal" while a mouse or a kitten is in the silent place (it is
-///   counted too, and a mouse is no cat) but "pisică" when a thing is
-///   there; the friends at Christmas ("prieten", "băiat", "fată"). Owner's
-///   ruling of 2026-12-01. A sentence that counts a thing with everyone
-///   names nobody: "Toți", "Nimeni", "exact **2**, numărând și ...".
+///   "bărbat", "femeie"); with the cats "motan" and "pisică" by sex (owner, 2026-12-03; "mascul" and "femelă" until then), and "pisici" for cats counted by a look ("pisici" may mean any cat, owner 2026-12-03);
+///   the friends at Christmas ("prieten", "băiat", "fată"). Owner's ruling
+///   of 2026-12-01. The silent piece is a thing to every sentence, the
+///   mouse and the kitten too (owner, 2026-12-03, "Cat cards say it":
+///   until then a mouse was counted among "animale" and called by the
+///   silent piece's name). A sentence that counts the thing with everyone
+///   says so: "Numărând și **șoricelul**, exact **3** ...".
 // dart format off
 // ignore_for_file: lines_longer_than_80_chars
 library;
@@ -111,9 +114,9 @@ mixin RoCommon on WordingBase, RoNames {
       (findKind(find) == NameKind.lost ? roLost : roFinds)[find.key] ??
       RoThing(RoNoun('n', find.key, find.key), find.key, find.key, '', '');
 
-  /// True when [p] is the silent piece of [c] and a thing in this story.
-  bool isThing(CaseDef c, int p, Mode mode) =>
-      p == c.silent && !findOf(c, mode).named;
+  /// True when [p] is the silent piece of [c]: a thing in every story, the
+  /// mouse and the kitten too since 2026-12-03 (tutorial audit B1).
+  bool isThing(CaseDef c, int p, Mode mode) => p == c.silent;
 
   /// "**Ben**", or "**portofelul**" for a silent piece that is a thing.
   /// [first] at the start of a sentence: "**Portofelul**". [bare] after a
@@ -125,49 +128,58 @@ mixin RoCommon on WordingBase, RoNames {
     return '**${first ? capital(said) : said}**';
   }
 
-  /// Who a statement counts, in the story of [c] told in [mode]. [named]
-  /// is whether the silent piece is somebody (a mouse, a kitten): then the
-  /// cats' story counts "animale", because the mouse is counted and is no
-  /// cat; with a thing there it counts "pisici".
-  RoWho whoOf(CaseDef c, Mode mode, Selector s, {bool named = true}) {
+  /// Who a statement counts, in the story of [c] told in [mode]. The cats
+  /// are "motan" and "pisică" by sex (owner, 2026-12-03: softer words
+  /// than "mascul" and "femelă"). A look counts "pisici" too, which may
+  /// mean any cat: "exact **1** pisică cu **pălărie**", "Toate pisicile cu
+  /// **pălărie**" (owner, 2026-12-03: "Pisici plural is acceptable to
+  /// sometimes mean any cat"; for part of that day a look named no noun).
+  /// Until that day the cats were "animale" while a mouse was in the
+  /// silent place.
+  RoWho whoOf(CaseDef c, Mode mode, Selector s) {
     final xmas = christmas(c);
     final cat = cats(c, mode);
     if (s.gender == Gender.male) {
       if (xmas) return const RoWho('băiat', 'băieți', fem: false);
       return cat
-          ? const RoWho('mascul', 'masculi', fem: false)
+          ? const RoWho('motan', 'motani', fem: false)
           : const RoWho('bărbat', 'bărbați', fem: false);
     }
     if (s.gender == Gender.female) {
       if (xmas) return const RoWho('fată', 'fete', fem: true);
       return cat
-          ? const RoWho('femelă', 'femele', fem: true)
+          ? const RoWho('pisică', 'pisici', fem: true)
           : const RoWho('femeie', 'femei', fem: true);
     }
     final tail = s.trait == null
         ? ''
         : ' ${s.negate ? 'fără' : 'cu'} **${name(NameKind.trait, s.trait!)}**';
     if (xmas) return RoWho('prieten', 'prieteni', fem: false, tail: tail);
-    if (cat) {
-      return named
-          ? RoWho('animal', 'animale', fem: false, tail: tail)
-          : RoWho('pisică', 'pisici', fem: true, tail: tail);
-    }
+    if (cat) return RoWho('pisică', 'pisici', fem: true, tail: tail);
     return RoWho('persoană', 'persoane', fem: true, tail: tail);
   }
 }
 
 mixin RoStatements on WordingBase, RoNames, RoCommon {
   /// A verb phrase for [t]: "era în **bucătărie**". [plural] makes it
-  /// "erau" and the owner "lor"; [neg] denies it.
-  String phrase(CaseDef c, CellTest t, {bool neg = false, bool plural = false}) {
-    final was = plural ? 'erau' : 'era';
+  /// "erau" and the owner "lor"; [neg] denies it. [now] says it of a
+  /// square in the present, for "această căsuță" as the subject: "este pe
+  /// **rândul 3**", "**nu** are niciun **scaun**" (tutorial audit B6,
+  /// owner 2026-12-03).
+  String phrase(
+    CaseDef c,
+    CellTest t, {
+    bool neg = false,
+    bool plural = false,
+    bool now = false,
+  }) {
+    final was = now ? 'este' : (plural ? 'erau' : 'era');
     final be = neg ? '**nu** $was' : was;
-    final had = '${neg ? '**nu** ' : ''}${plural ? 'aveau' : 'avea'}';
+    final had = '${neg ? '**nu** ' : ''}${now ? 'are' : (plural ? 'aveau' : 'avea')}';
     final two = c.grids.length > 1;
     switch (t) {
       case Not(:final CellTest inner):
-        return phrase(c, inner, neg: !neg, plural: plural);
+        return phrase(c, inner, neg: !neg, plural: plural, now: now);
       case InArea(:final Set<int> areas):
         // Denied of several areas: "nu era nici în ..., nici în ...".
         if (neg && areas.length > 1) {
@@ -175,6 +187,8 @@ mixin RoStatements on WordingBase, RoNames, RoCommon {
         }
         return '$be ${joined(<String>[for (final int a in areas) inArea(c, a)], 'sau')}';
       case OnKind(:final int kind):
+        // Of a square: "are un **scaun**", "**nu** are niciun **scaun**".
+        if (now) return '$had ${anObject(c, kind, none: neg)}';
         return '$be ${term('on', 'pe')} ${anObject(c, kind, none: neg)}';
       case BesideKind(:final int kind, :final int? exactly):
         if (exactly == null) {
@@ -203,13 +217,25 @@ mixin RoStatements on WordingBase, RoNames, RoCommon {
         return '$be ${neg ? 'în niciun' : 'într-un'} **${term('areacorner', 'colț')}** '
             'al ${term('area', 'zonei')} ${plural ? 'lor' : 'sale'}';
       case Sees(:final int kind):
+        // Of a square: "**nu** are **vedere** spre nicio **fântână**".
+        if (now) {
+          return '$had **${term('see', 'vedere')}** spre '
+              '${anObject(c, kind, none: neg)}';
+        }
         return '${neg ? '**nu** ' : ''}${plural ? 'puteau' : 'putea'} '
             '**${term('see', 'vedea')}** ${anObject(c, kind, none: neg)}';
       case LineHas(kind: final int k, :final bool row):
         final line = row
             ? '**${term('line', 'rândul')}** ${plural ? 'lor' : 'său'}'
             : '**${term('line', 'coloana')}** ${plural ? 'lor' : 'sa'}';
-        return '$had ${anObject(c, k, none: neg)} pe $line';
+        // One can be on a rug: the rug someone is on is not counted
+        // (GEN-047), and the sentence says so (owner, 2026-12-03, problem
+        // 54): "Avea un covor pe coloana sa, dar nu era pe el."
+        final n = objectNoun(c, k);
+        final notOn = !neg && !now && c.kinds[k].canOccupy
+            ? ', dar **nu** ${plural ? 'erau' : 'era'} pe ${n.fem ? 'ea' : 'el'}'
+            : '';
+        return '$had ${anObject(c, k, none: neg)} pe $line$notOn';
     }
   }
 
@@ -223,10 +249,13 @@ mixin RoStatements on WordingBase, RoNames, RoCommon {
     final find = about ?? findOf(c, mode);
     final xmas = christmas(c);
     final cat = cats(c, mode);
-    // The thing in the silent place, or null when it is somebody.
-    final thing = find.named ? null : thingOf(find);
+    // The thing in the silent place: "rubinul", "șoricelul" (the mouse is
+    // a thing to the wording since 2026-12-03, tutorial audit B1: until
+    // then it was called by the silent piece's name, and a statement that
+    // counted it said "animale").
+    final thing = thingOf(find);
     const wasThere = 'era';
-    String named(int p, {bool bare = false}) => thing != null && p == c.silent
+    String named(int p, {bool bare = false}) => p == c.silent
         ? '**${bare ? thing.bare : thing.noun.def}**'
         : '**${personName(c.people[p])}**';
     final s = clue.subject;
@@ -261,8 +290,10 @@ mixin RoStatements on WordingBase, RoNames, RoCommon {
             final h = both
                 ? '**${b == -1 ? 'mai la stânga' : 'mai la dreapta'}**'
                 : '**${term('left', b == -1 ? 'mai la stânga' : 'mai la dreapta')}**';
-            if (b == 0) return 'Era pe un rând $v decât $o.';
-            if (a == 0) return 'Era pe o coloană $h decât $o.';
+            // "Era mai sus decât Ben.", with no "pe un rând" (owner,
+            // 2026-12-03, problem 59).
+            if (b == 0) return 'Era $v decât $o.';
+            if (a == 0) return 'Era $h decât $o.';
             return 'Era $v și $h decât $o.';
           case RelKind.offset:
             final rows = a == null
@@ -291,11 +322,9 @@ mixin RoStatements on WordingBase, RoNames, RoCommon {
         }
       case Alone():
         final alone = '**${term('alone', singur)}**';
-        return thing == null
-            ? 'Era $alone în ${term('area', 'zona')} sa.'
-            : 'Era $alone în ${term('area', 'zona')} sa; nici ${thing.noun.def} nu $wasThere acolo.';
+        return 'Era $alone în ${term('area', 'zona')} sa; nici ${thing.noun.def} nu $wasThere acolo.';
       case AloneWith(:final List<int> others):
-        final gone = thing == null || others.contains(c.silent)
+        final gone = others.contains(c.silent)
             ? '.'
             : '; nici ${thing.noun.def} nu $wasThere acolo.';
         return 'Era **${term('alonewith', '$singur cu')}** '
@@ -303,18 +332,17 @@ mixin RoStatements on WordingBase, RoNames, RoCommon {
       case Others(who: final Selector sel, :final int count):
         final was = term('others', count == 1 || count == 0 ? 'mai era' : 'mai erau');
         // Only "anyone" counts the thing: it is no man and no woman.
-        if (thing != null && sel.gender == null && sel.trait == null) {
+        if (sel.gender == null && sel.trait == null) {
           return count == 0
               ? 'În ${term('area', 'zona')} sa nu $was **nimeni**; nici ${thing.noun.def} nu $wasThere acolo.'
               : 'În ${term('area', 'zona')} sa $was exact **$count**, numărând și ${thing.noun.def}.';
         }
-        final who = whoOf(c, mode, sel, named: thing == null);
+        final who = whoOf(c, mode, sel);
         return count == 0
             ? 'În ${term('area', 'zona')} sa nu $was **${who.fem ? 'nicio' : 'niciun'}** ${who.one}${who.tail}.'
             : 'În ${term('area', 'zona')} sa $was exact ${counted(count, who.one, who.many)}${who.tail}.';
       case OnlyOne(:final CellTest test):
         final only = '**${term('only', 'Doar')}** $el ${phrase(c, test)}';
-        if (thing == null) return '$only.';
         final (CellTest inner, bool neg) = bare(test);
         return '$only; ${thing.noun.def} '
             '${phrase(c, inner, neg: !neg)}.';
@@ -322,45 +350,35 @@ mixin RoStatements on WordingBase, RoNames, RoCommon {
         final (CellTest inner, bool neg) = bare(test);
         if (neg) {
           // "Nimeni în afară de ea nu era ...": nobody but the speaker.
+          // "Pisici" may mean any cat (owner, 2026-12-03).
           final nobody = cat
-              ? (thing == null
-                    ? 'Niciun animal în afară de $el'
-                    : 'Nicio pisică în afară de $el')
+              ? 'Nicio pisică în afară de $el'
               : (xmas ? 'Niciun prieten în afară de $el' : 'Nimeni în afară de $el');
-          return '**${term('except', nobody)}**'
-              '${thing == null ? '' : ', nici ${thing.noun.def},'} '
+          return '**${term('except', nobody)}**, nici ${thing.noun.def}, '
               '${phrase(c, inner, neg: true)}.';
         }
         final all = cat
-            ? (thing == null
-                  ? 'Toate animalele în afară de $el'
-                  : 'Toate pisicile în afară de $el')
+            ? 'Toate pisicile în afară de $el'
             : (xmas ? 'Toți prietenii în afară de $el' : 'Toți în afară de $el');
-        return '**${term('except', all)}**'
-            '${thing == null ? '' : ', și ${thing.noun.def} la fel,'} '
+        return '**${term('except', all)}**, și ${thing.noun.def} la fel, '
             '${phrase(c, test, plural: true)}.';
       case Count(:final CellTest test, :final int count):
-        final who = whoOf(c, mode, const Selector.any());
-        final they = thing == null
-            ? '${term('general', 'Exact')} ${counted(count, who.one, who.many)}'
-            : 'Numărând și ${thing.noun.def}, ${term('general', 'exact')} **$count**';
+        final they = 'Numărând și ${thing.noun.def}, ${term('general', 'exact')} **$count**';
         return '$they ${phrase(c, test, plural: count != 1)}.';
       case More(:final int more, :final int fewer):
-        final who = whoOf(c, mode, const Selector.any());
-        return thing == null
-            ? '${upFirst(inAreaPlain(c, more))} erau '
-                  '**${term('general', who.fem || cat ? 'mai multe' : 'mai mulți')}** '
-                  '${who.many} decât ${inAreaPlain(c, fewer)}.'
-            : 'Numărând și ${thing.noun.def}, ${inAreaPlain(c, more)} erau '
-                  '**${term('general', 'mai mulți')}** decât '
-                  '${inAreaPlain(c, fewer)}.';
+        return 'Numărând și ${thing.noun.def}, ${inAreaPlain(c, more)} erau '
+            '**${term('general', 'mai mulți')}** decât '
+            '${inAreaPlain(c, fewer)}.';
       case Group(who: final Selector sel, :final CellTest test):
         final (CellTest inner, bool neg) = bare(test);
-        final who = whoOf(c, mode, sel, named: thing == null);
+        final who = whoOf(c, mode, sel);
         final generic = sel.gender == null && sel.trait == null;
-        // "Everyone" counts a thing in the silent place too (a fish, the
-        // lost star), which is no cat and no friend: then nobody is named.
-        final noun = generic ? (cat && thing == null) : (cat || xmas);
+        // "Everyone" counts the thing in the silent place too (a fish, the
+        // mouse, the lost star), which is no cat and no friend: then nobody
+        // is named. A look or a sex names the cats and the friends ("Toate
+        // pisicile cu **pălărie**": "pisici" may mean any cat, owner
+        // 2026-12-03).
+        final noun = !generic && (cat || xmas);
         // "cu **pălărie**" with the "cu" as the link.
         String tail() => ' **${term('general', sel.negate ? 'fără' : 'cu')}** '
             '**${name(NameKind.trait, sel.trait!)}**';
@@ -383,11 +401,11 @@ mixin RoStatements on WordingBase, RoNames, RoCommon {
           return 'Fiecare **${term('general', who.one)}** ${phrase(c, test)}.';
         }
         if (generic) {
-          return '**${term('general', noun ? 'Toate animalele' : 'Toți')}** '
+          return '**${term('general', 'Toți')}** '
               '${phrase(c, test, plural: true)}.';
         }
         final all = cat
-            ? (thing == null ? 'Toate animalele' : 'Toate pisicile')
+            ? 'Toate pisicile'
             : (xmas ? 'Toți prietenii' : 'Toți cei');
         return '$all${tail()} '
             '${phrase(c, test, plural: true)}.';

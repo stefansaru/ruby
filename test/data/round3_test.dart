@@ -3,7 +3,8 @@
 // request (GEN-037), checked on every shipped case.
 import 'package:flutter_test/flutter_test.dart';
 import 'package:ruby/data/cases.dart';
-import 'package:ruby/data/settings.dart';
+import 'package:ruby/data/settings.dart' show waterRooms;
+import 'package:ruby/data/title_words.dart';
 import 'package:ruby/engine/case_text.dart';
 import 'package:ruby/engine/clue.dart';
 import 'package:ruby/engine/exact_solver.dart';
@@ -38,20 +39,59 @@ void main() {
   });
 
   group('titles', () {
-    test('GEN-033 every title ends in a word of its own setting', () {
+    test('GEN-033 every title names the stolen thing with an adjective '
+        'that fits it and an area that is not its own, and no title comes '
+        'twice in the Detective packs', () {
+      // Owner, 2026-12-03 (problem46): "make sure they make sense to what
+      // is depicted"; then "Keep, but add a place word". Until then a
+      // title ended in a word of its setting.
       final titles = <String>{};
-      for (final c in shipped()) {
-        final setting = settings.firstWhere(
-          (SettingDef s) => s.id == c.setting,
-        );
-        expect(c.title, startsWith('The '), reason: c.id);
-        expect(
-          setting.titles.any((String noun) => c.title.endsWith(' $noun')),
-          isTrue,
-          reason: '${c.id}: "${c.title}" is not about the ${setting.name}',
-        );
-        expect(titles.add(c.title), isTrue, reason: 'repeated: ${c.title}');
+      for (final MapEntry(key: tier, value: pack) in casePacks.entries) {
+        for (final text in pack) {
+          final c = parseCase(text);
+          expect(titleFault(c), isNull, reason: c.id);
+          final noun = findTitleNoun(findOf(c).name);
+          expect(c.title, contains(' $noun in the '), reason: c.id);
+          // Never the area the stolen thing lies in: no answer given away.
+          final own = c.areas[c.cells[c.solution![c.silent]].area].name;
+          expect(c.title, isNot(endsWith(' in the $own')), reason: c.id);
+          // Nor a room of water ("in the Sea").
+          for (final w in waterRooms) {
+            expect(c.title, isNot(endsWith(' in the $w')), reason: c.id);
+          }
+          expect(titles.add(c.title), isTrue, reason: '$tier: ${c.title}');
+        }
       }
+      final first = parseCase(casePacks['easy']!.first);
+      String retitled(String title) => casePacks['easy']!.first.replaceFirst(
+        RegExp(r'^title .*$', multiLine: true),
+        'title $title',
+      );
+      final own = first.areas[first.cells[first.solution![first.silent]].area];
+      final head = first.title.substring(0, first.title.lastIndexOf(' in the '));
+      expect(
+        titleFault(parseCase(retitled('$head in the ${own.name}'))),
+        contains('names the area'),
+      );
+      expect(
+        titleFault(parseCase(retitled(head))),
+        contains('does not end in one of its areas'),
+      );
+      final odd = parseCase(
+        casePacks['easy']!.first.replaceFirst(
+          RegExp(r'^title .*$', multiLine: true),
+          'title The Broken Pillow',
+        ),
+      );
+      expect(titleFault(odd), contains('does not name'));
+      final sleepy = parseCase(
+        casePacks['easy']!.first.replaceFirst(
+          RegExp(r'^title .*$', multiLine: true),
+          'title The Sleepy ${findTitleNoun(findOf(first).name)} in the '
+          '${first.areas.first.name}',
+        ),
+      );
+      expect(titleFault(sleepy), contains('adjective'));
     });
   });
 
@@ -291,7 +331,6 @@ void main() {
     test(
       'GEN-037 a random case of every tier is as sound as a shipped one',
       () {
-        final shippedTitles = <String>{for (final c in shipped()) c.title};
         for (final tier in Tier.values) {
           // Very hard: seeds known to be quick (test/support/explore.dart).
           final seeds = tier == Tier.huge
@@ -306,7 +345,9 @@ void main() {
             );
             final c = parseCase(text);
             expect(c.id, startsWith('random-${tier.name}-'));
-            expect(shippedTitles, isNot(contains(c.title)));
+            // Named after its stolen thing, as a shipped case is; it may
+            // share a shipped case's title (GEN-033 as amended).
+            expect(titleFault(c), isNull, reason: c.title);
           }
         }
       },

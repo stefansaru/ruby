@@ -31,7 +31,19 @@ def replace_file(path, write):
             tmp.unlink()
 
 
+# Files the owner corrected by hand after they were cut: a cut never writes
+# over them (2026-12-03: the owner cleared white specks from wide/reeds.png,
+# then from all eight corner drawings; reeds.png is the base file, the same
+# bytes as reeds_ne1.png). To cut one again from its sheet, take it out of
+# this set.
+HAND_EDITED = {"assets/art/wide/reeds.png"} | {
+    f"assets/art/wide/reeds_{way}{n}.png" for way in ("ne", "nw", "se", "sw") for n in (1, 2)}
+
+
 def save_png(image, path):
+    if any(path.as_posix().endswith(name) for name in HAND_EDITED):
+        print(f"     {path.name}: kept as it is (edited by hand, HAND_EDITED)")
+        return
     replace_file(path, lambda tmp: image.save(tmp, format="PNG", optimize=True))
 
 

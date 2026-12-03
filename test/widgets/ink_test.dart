@@ -238,23 +238,27 @@ void main() {
       });
       final g = GridGeometry(c.grids.first, Size(width, width));
 
-      // The disc of the first person, green: its middle is the square's.
+      // The disc of the first person, in the one neutral colour of a placed
+      // letter (owner, 2026-12-03: "Neutral disc + corner X"): its middle is
+      // the square's. The search keeps off the square's edges, where the
+      // walls and the grid line are dark too.
       final x = c.cells[c.solution![0]];
       final square = g.rectOf(x.row, x.col);
-      final green = pixels.box(
+      final inner = square.deflate(square.width * 0.15);
+      final dark = pixels.box(
         (int r, int gr, int b, int a) =>
             a > 200 &&
-            (r - 0x13).abs() < 30 &&
-            (gr - 0x73).abs() < 30 &&
-            (b - 0x33).abs() < 30,
+            (r - 0x1A).abs() < 3 &&
+            (gr - 0x1A).abs() < 3 &&
+            (b - 0x1A).abs() < 3,
         Rect.fromLTRB(
-          square.left * scale,
-          square.top * scale,
-          square.right * scale,
-          square.bottom * scale,
+          inner.left * scale,
+          inner.top * scale,
+          inner.right * scale,
+          inner.bottom * scale,
         ),
       )!;
-      final disc = green.center / scale;
+      final disc = dark.center / scale;
       expect(
         (disc - square.center).distance,
         lessThanOrEqualTo(0.5),

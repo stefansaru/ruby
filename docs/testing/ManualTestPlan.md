@@ -567,3 +567,14 @@ Not run. APP-GAM-005, APP-GAM-017, APP-UX-008, APP-UX-012, APP-UX-014; pictures 
 | MT-39.5 | Lessons shared | Solve lesson 1 behind Christmas; open the Tutorial tab of the other doors. | Lesson 1 ticked behind all three. |
 | MT-39.6 | Update keeps progress | Install over the build before the doors, with ticks made. | Lessons, Christmas and everyday ticks are where they were; everyday ticks behind both Detective and Cats. |
 | MT-39.7 | The name | Look at the launcher. | The app is called "Ruby Detective Sudoku" (it may be cut short under the icon). |
+
+### MT-40: The tutorial's strip and the placement pulse (2026-12-03; APP-GAM-008, APP-GAM-015)
+
+| Id | What | Steps | Expected |
+|---|---|---|---|
+| MT-40.1 | The strip | Open lesson 2 in Romanian; go through its steps. | The step's title, count and X in a strip under the top bar, its text, then Previous and Next; the map as large as without the strip; on each step what is lit is seen whole below the strip (problem 40's tick on Adam's card, problem 43's map). |
+| MT-40.2 | Your move | Reach a step that waits (lesson 3, "Pune-l pe Bruno"). | Next reads "Acum tu" and is greyed; the move moves the step on. |
+| MT-40.3 | Previous | After a move, tap Previous. | The step before, with the piece taken off; the same move again goes on. Previous is greyed on step 1. |
+| MT-40.4 | Close and reopen | Tap the X on step 1; then on a later step, move a piece, tap the X, move another. | "Start tutorial" at the bottom, then "Continuă tutorialul" / "Resume tutorial": it reopens at that step with the board of that step. Gone once the lesson is solved. |
+| MT-40.5 | No random on Tutorial | Open the Tutorial tab, then Very easy. | No "Generate a random case" under the lessons; it is under Very easy and every level. |
+| MT-40.6 | Pulse | In a case, place a person on the right square, then one on a wrong square. | Right: the piece swells twice, then the list scrolls to the next card. Wrong: one swell, nothing scrolls. With the phone's "Remove animations": no swell, the list jumps. |

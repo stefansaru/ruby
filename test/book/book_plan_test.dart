@@ -9,17 +9,30 @@
 // without one of its cases fails a gate and not a print run.
 
 import 'package:flutter_test/flutter_test.dart';
+import 'package:ruby/data/cases.dart';
+import 'package:ruby/data/cats.dart';
 import 'package:ruby/data/christmas.dart';
 import 'package:ruby/data/settings.dart';
 import 'package:ruby/engine/case_text.dart';
 import 'package:ruby/engine/model.dart';
+import 'package:ruby/engine/wording.dart' show Mode, catFinds, detectiveFinds, findOf;
 import 'package:ruby/gen/gen_book.dart';
 import 'package:ruby/gen/gen_campaign.dart';
 import 'package:ruby/gen/gen_case.dart';
 import 'package:ruby/gen/gen_config.dart';
 
+/// The first case of the easiest pack, under the id [id]: `findOf` reads
+/// only the id and the `lost` line.
+CaseDef _idOnly(String id) => parseCase(
+  casePacks['tutorial']!.first.replaceFirst(
+    RegExp(r'^case \S+', multiLine: true),
+    'case $id',
+  ),
+);
+
 void main() {
-  test('a book has its chapters and cases in page order', () {
+  test('GEN-061 a book has its chapters and cases in page order, the cat '
+      "book in the cats' own places", () {
     expect(books, <String>['detective', 'cat', 'christmas']);
     for (final book in books) {
       final places = bookSettings(book);
@@ -49,9 +62,11 @@ void main() {
       }
     }
     expect(bookSettings('detective'), settings);
-    expect(bookSettings('cat').toSet(), settings.toSet());
-    expect(bookSettings('cat'), isNot(settings));
-    // Four places for twelve chapters: each place three times, in turn.
+    // The cat book visits the cats' own places, as the Cats pack does
+    // (owner, 2026-12-03, TODO 215; GEN-061).
+    expect(bookSettings('cat'), catSettings);
+    expect(bookSettings('cat'), hasLength(bookChapters));
+    // The Christmas places in turn: twelve since 2026-12-02 (GEN-061).
     for (var ch = 0; ch < bookChapters; ch++) {
       expect(
         bookSettings('christmas')[ch],
@@ -59,6 +74,34 @@ void main() {
       );
     }
     expect(() => bookSettings('dogs'), throwsArgumentError);
+  });
+
+  test('GEN-059 a book has all ten finds of its mode in equal turn', () {
+    // Owner, 2026-12-02: "All things in equal turn". `findOf` takes the
+    // find from the id's last number, which is the case's number in the
+    // whole book: numbered within a chapter (1 to 5), a book had only five
+    // of the ten (TODO 209). A Christmas case is about its `lost` line.
+    for (final book in <String>['detective', 'cat']) {
+      final finds = book == 'cat' ? catFinds : detectiveFinds;
+      final mode = book == 'cat' ? Mode.cat : Mode.detective;
+      final plan = bookCampaign(book);
+      final counts = <String, int>{};
+      for (var n = 0; n < plan.length; n++) {
+        final cfg = plan[n];
+        expect(cfg.id, endsWith('-${'${n + 1}'.padLeft(2, '0')}'));
+        expect(int.parse(cfg.id.split('-')[2]), n ~/ 5 + 1, reason: cfg.id);
+        final find = findOf(_idOnly(cfg.id), mode).name;
+        counts[find] = (counts[find] ?? 0) + 1;
+      }
+      expect(counts.keys.toSet(), <String>{for (final f in finds) f.name});
+      expect(counts.values.toSet(), <int>{plan.length ~/ finds.length});
+    }
+    final lost = <String, int>{};
+    for (final cfg in bookCampaign('christmas')) {
+      lost[cfg.lost!] = (lost[cfg.lost!] ?? 0) + 1;
+    }
+    expect(lost.length, drawnLostThings);
+    expect(lost.values.toSet(), <int>{60 ~/ drawnLostThings});
   });
 
   test('a book shares no seed with a pack or with another book', () {

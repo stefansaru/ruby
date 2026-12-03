@@ -1,0 +1,45 @@
+Create ONE pixel-art sheet of three long BANDS and one small DECORATION for the top bar of the game's screens, one band for each of its three modes, for the game described below.
+
+ABOUT THE GAME
+
+These sprites are for "Ruby Detective Sudoku", a cosy mystery logic puzzle for phones. The screen shows a small map seen from above: a grid of square cells divided into named areas (Kitchen, Garden, Pond...) by thick walls. Objects stand on some cells. The player reads short clues ("She was beside a table", "He was on a chair") and places one token per row and column until only one square is left for the stolen ruby; whoever shared its area is the thief. The mood is a board game on a rainy afternoon: warm, tidy, friendly. Nothing is shown of the theft itself.
+
+In the game one cell is drawn 30-56 pixels wide, so everything must read instantly at that size, and the player must be able to tell at a glance WHICH object is on a cell, because the clues name objects.
+
+ART STYLE
+
+- Crisp, low-resolution retro RPG pixel art, like a classic 16-bit game.
+- Crisp square pixels, a dark 1-2 pixel outline, a limited warm palette, subtle pixel shading only.
+- No anti-aliasing, no blur, no gradients, no painterly rendering, no smooth vector edges, no 3D, no photorealism.
+- Hand-made look: simple shapes, a few well-chosen details, the same outline weight and the same light direction (from the top left) on every drawing.
+- Cosy and family-friendly: no blood, no weapons, no bodies, nothing frightening.
+
+WHAT THESE ARE FOR
+
+The game's screens have a dark wooden bar at the top (attach `ui_panels`). In each of its three modes a decorative BAND runs along the top of that bar, and on the home page along the top of each mode's door: SNOW for Christmas (attach `ui_ornaments_christmas`: its fairy lights hang just below the snow), ROOF TILES for the cats (attach `ui_ornaments_cats_2`: a ginger cat peeks over them, already drawn), TWEED with a hat and a magnifying glass for the detective. A band is repeated side by side along the whole width of the screen, so its two ends must join. They do not move and cover no text or button.
+
+They must look as if drawn by the same hand as `ui_panels`: the same chunky square pixels, the same dark 1-2 pixel outline, flat shading with one darker tone, light from the top left; the warm limited palette of the game.
+
+NOTHING on this sheet may look like a thing a case is about: no present, star, bell, mitten, candy cane, snow globe, stocking, wreath, toy train or drum; no mouse, kitten, fish or ball of wool; no ruby, wallet, crown, key or coin. No text.
+
+WHAT TO DRAW - 4 CELLS, LEFT TO RIGHT, ROW BY ROW
+
+Row 1: 1. SNOW BAND, CHRISTMAS: a deep band of fresh SNOW lying along the top of a wooden beam, about THREE times as long as it is tall: its TOP edge perfectly STRAIGHT (it lies against the top of the screen), the snow THICK, soft and pale blue-white with cream lights and light-blue shading (never pure white), its LOWER edge gently lumpy with a few short ICICLES hanging from it; the snow fills the whole length, no wood showing above it; its LEFT END and its RIGHT END are cut STRAIGHT and match each other exactly, the same height and the same pattern, so that copies laid end to end run on without a break or a step; 2. ROOF TILES, CATS: a band of terracotta ROOF TILES seen from the front, the edge of a roof, about THREE times as long as it is tall: a straight dark ridge along its TOP, two rows of round-ended clay tiles overlapping like fish scales below it, its LOWER edge the scalloped ends of the last row; warm pale terracotta with darker joints, the colours of the roof-tile floor (attach `floor_roof_tiles`); NO cat, NO chimney on it (the game lays a peeking cat over it); its LEFT END and its RIGHT END are cut STRAIGHT and match each other exactly, the same height and the same pattern, so that copies laid end to end run on without a break or a step.
+Row 2: 3. TWEED BAND, DETECTIVE: a band of warm brown-and-cream TWEED cloth in a small even check, about THREE times as long as it is tall, edged top and bottom with a thin BRASS trim, quiet and low in contrast (the game's title is written near it); NO hat or glass on the band itself; its LEFT END and its RIGHT END are cut STRAIGHT and match each other exactly, the same height and the same pattern, so that copies laid end to end run on without a break or a step; 4. HAT AND GLASS, DETECTIVE: a dark brown detective's HAT (a fedora with a darker band, the hats of the detectives on the game's icon) lying a little tilted, and a brass MAGNIFYING GLASS with a dark wooden handle lying across its front, the lens showing a pale-blue glint; about twice as wide as it is tall, a straight bottom as if resting on the band; nothing else.
+
+SHEET LAYOUT - ONE IMAGE, 2 COLUMNS x 2 ROWS
+
+- ONE image with the aspect ratio 16:9, divided into EXACTLY 2 columns x 2 rows = 4 cells OF EQUAL SIZE: every column has the same width and every row the same height.
+- With this aspect ratio a cell is NOT square: it is wider than it is tall. That is fine and expected. NEVER stretch or squash a drawing to fit its cell: every drawing keeps its true proportions.
+- Draw the cell borders as THIN 1-PIXEL SOLID BLACK LINES (#000000) between all cells and around the outside edge, so every cell is a closed box.
+- The background inside every cell is plain solid WHITE (#FFFFFF). It is cut away afterwards, so draw NO floor, NO grass, NO shadow and NO scenery behind anything.
+- NO PURE WHITE INSIDE A DRAWING: white is cut away by colour. Use cream, pale grey or pale blue instead, and give every drawing a dark 1-2 pixel outline all the way round.
+- No text, labels, numbers or arrows anywhere on the image.
+- A BAND lies left to right across the middle of its cell, filling about 90% of the cell's width, with a white margin above, below and at both ends. NOTHING touches a grid line. The hat and glass are centred in their cell.
+
+FINAL CHECK
+
+- 2 x 2 equal cells, thin black grid, white background around every drawing.
+- Each band is about three times as long as tall, its ends cut straight and matching, so that copies run on.
+- The snow is thick and fills its band; the tiles have no cat; the tweed has no hat.
+- No pure white (snow is pale blue-white and cream); dark outlines; no text.

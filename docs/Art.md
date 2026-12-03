@@ -4,7 +4,10 @@ What the game (working title "Detective Sudoku", to be renamed: TODO 49) needs
 drawn, in what format, and how a drawing becomes an asset. Written 2026-11-24;
 every rule carries its reason.
 
-**State (2026-12-01, night): everything asked for is drawn and cut.** Eighty-two
+**State (2026-12-03): six images are owed** (`output/prompts/all_prompts.txt`):
+the train's own objects, the ruby like the icon's and the tops of the bars
+(12.28), the banner and three lying drawings asked again (12.27). What follows
+in this paragraph is the state of the night of 2026-12-01. Eighty-two
 sheets from the owner are in `sprites/` (section 6). `tool/cut_sheets.py` cuts
 all of them into `assets/art/` except the first interface sheet, `ui`, whose
 place the six `ui_*` sheets took (12.10). `output/prompts/all_prompts.txt` says
@@ -2628,3 +2631,275 @@ rewritten). Run on 2026-12-02 with none delivered: both scripts exit 0 and every
 `assets/`, `sprites/` and the launcher icons is byte for byte what it was. Not drawn again
 in this round: the TV banner (`tv_banner`, no detective under its lens), the retired gun
 and victim drawings (left on disk, spec 6).
+
+### 12.25 The batch of 2026-12-02 night (input/new15)
+
+**What came**: seventeen images for the eighteen prompts of 12.22 and 12.24 (the standing
+fence, `objects_long_54`, did not come). Each was matched to its sheet by looking, every
+cell looked at against its prompt and the rules of 12.19 to 12.24, then measured by the
+cutter in a dry run into a scratch folder. Every sheet came TRANSPARENT (no white, no
+black), with loose specks of noise in its empty cells. The accepted sheets were copied to
+`sprites/<sheet>.png` by `output/shots/art_round6/prep_round6.py` (atomic), which also
+makes the touch-ups listed below; contact sheets are beside it (`new15_things.png`,
+`new15_one_square.png`, `new15_long_accepted.png`, `new15_icon_banner.png`,
+`new15_refused.png`; made by `contact_round6.py`). Ratios are the cutter's.
+
+| Sheet | Verdict |
+|---|---|
+| `things_2` | Accepted, all eight. The crown's fifth stone was red (asked: blue and green only, the ruby is the one red gem): its red and blue channels were swapped in the `sprites/` copy, so it is blue like the first and third. |
+| `things_3` | Accepted, all eight: the necklace has no red (pearls, a gold heart), over the old one (`output/old/necklace_before.png`); the sardine tin and the treat bag show no fish; the sock is a plain striped sock. `ruby_2` (oval) is cut beside `ruby` (cushion) for the owner to choose; the game uses `ruby.png` (the owner chose it, 12.26). |
+| `objects_cats_1` | Accepted, all eight. The cat beds are light and open; the boxes are cardboard, not crates. |
+| `objects_cats_2` | Accepted, both chimneys. The smoke of the first is pale and partly lost to the white rule; it still reads as a chimney. |
+| `objects_christmas_redraw` | Accepted, all four, over the old (`output/old/<name>_before.png`): both fir trees end in a plain green tip, the workbench carries a hammer, a saw, a vice and a pot of nails, the sack is tied shut with nothing poking out. |
+| `objects_long_59` skylight | Accepted, all four (two panes; one pane propped open). Cut on an even split: its frames passed for grid lines. |
+| `objects_long_58` | Cat tunnel accepted, all four. **Washing line not cut**: socks hang on the line (a find of cat mode), the lying lines 2.4 and 1.9 instead of 3, the standing ones a post with the washing bunched over it (a coat stand). Asked again: `objects_long_62`. Cut on an even split (its grid lines were broken). |
+| `objects_long_57` | Cat tree and window seat standing accepted. **Lying not cut**: the cat tree a front view, 1.1; the window seat's window stands up above the seat, 1.3. Asked again: `objects_long_60`. |
+| `objects_long_55` | Snow bank accepted, all four; toboggan standing accepted (seen from above, curled front, light slats). **Toboggan lying not cut**: drawn from the side on two long runners, a sledge. Asked again: `objects_long_60`. |
+| `objects_long_56` | Ice sculpture and feed bin standing accepted. **Lying not cut**: the swan's neck and the dolphin stand high, 1.2 and 1.3; the feed bin a chest at a slant with its lid up, 1.1 and 1.4. The sheet came with no grid lines and the swan across the even split: lines were drawn in the empty stretches between the drawings (`sprites/` copy only). Asked again: `objects_long_60`, `_61`. |
+| `objects_long_44` tram lying (third try) | Accepted, both: a side view, red and cream, green and gold. The pantograph stood up again; what stood above the roof line over it was cleared in the `sprites/` copy (its base stays on the roof), so each tram is 2.6 times as long as tall. Over the refused files of 12.19 (`wide/tram_h1.png`, `tram_h2.png`, `tram.png`). Cut on an even split. |
+| `objects_long_51` lying second tries | Tool bench and drying rack accepted, all four (no red drips; the toys are red, blue, green, yellow). **Coal heap and stalagmites not cut** (third time): the shovel stands up, 1.4 and 1.3; tall columns, 1.4. Asked a third time: `objects_long_61`. |
+| `objects_long_52` long bench | Lying v1, v2 and standing v2 accepted, over the old (12.22). **Standing v1 not cut**: its seat is framed pale panels with knobs along its side, a cupboard door at game size; the old `long_bench_v1.png` (seen from above) stays until `objects_long_61` brings it. |
+| `icon_ruby` | Accepted: a ruby under the brass lens, readable at 48 px. The picture is redrawn, not copied (stone walls between the cells, the boards across the top), and both detectives stand on the TOP row, which a solved grid never allows; asked again for that (12.26). The launcher icons are cut from it at every density; the old ones are `output/old/ic_launcher_<density>_before.png`. |
+| `feature_graphic_ruby` | Accepted: the same banner with a ruby under the lens in the garden. Cropped about its middle to 1024 x 500 over `sprites/feature_graphic.png` (old: `output/old/feature_graphic_before.png`): the map stays whole, the book loses a sliver top and bottom. |
+| `floor_roof_tiles` | **Refused**: its top and bottom do not join (a straight break every copy) and one row of tiles is twice as tall as the others, so laid on every cell it reads as stripes. Asked again with a second-try line. |
+| `objects_long_53` reception desk | **Refused**: a board of room KEYS on the desk, and a key is a find of Detective mode (12.24: no drawing shows a find of its mode). Asked again with a rack of pigeon-holes instead. |
+
+**Now fully drawn**: the things ruby (and `ruby_2`), crown, pocket watch, painting, gold
+coin, diamond ring, key, piggy bank, necklace (redrawn), toy bird, collar bell, feather
+toy, cat treat bag, sardine tin, sock; the one-square scratching post, cat bed, food
+bowl, cardboard box, chimney (both variants each); the fir tree, workbench and sack
+redrawn; the long cat tunnel, skylight, snow bank, tram, tool bench, drying rack (h1,
+v1, h2, v2 and the base file). **Standing only**: cat tree, window seat, toboggan, ice
+sculpture, feed bin, coal heap, stalagmites. **Not drawn**: washing line, reception desk,
+the roof-tile floor. **Long bench**: new except its standing v1. **Fence**: standing
+drawings still the old poles. (That was the state after input/new15; 12.27 says what
+input/new16 changed.)
+
+**The standing fence** (owner: "the vertical fence is quite hard to generate by AI, can
+we try once more? if it doesn't work this time, maybe we can choose a different object
+altogether"): `objects_long_54` is now a LAST try on 2 x 2 cells, in two ways, one per
+row: row 1 the fence from straight above as on a map (post caps as small squares, the
+rails one narrow strip, the picket tips a dashed line along it); row 2 three short
+front views stacked, one per square, as the standing barrier of `objects_long_37` (which
+reads well). Row 1 is cut over `wide/fence_v1.png`, `fence_v2.png`, row 2 to
+`fence_va1.png`, `fence_va2.png`; the owner keeps the row that reads. If neither does,
+the fence (in no room a must; outdoor areas of Home, Beach, Forest, City, Farm, School,
+Camp, Park, Museum, ten Christmas places and five cat places) can be replaced by a kind
+that stands up well: the HEDGE (drawn, standing and corners), a LOW STONE WALL (a strip
+of stones reads the same from every side), a row of PLANTERS (the planter is drawn), or
+the BARRIER outdoors.
+
+### 12.26 The ruby chosen, the icon asked again (2026-12-03)
+
+**The ruby**: the owner chose `things/ruby.png`, the cut cushion gem of `things_2`, over
+`things/ruby_2.png`, the oval of `things_3`. The game already uses `ruby.png`; nothing
+changes. `ruby_2.png` stays on disk, in no list of the game. Reason: the owner's choice
+after seeing both (12.25).
+
+**The icon, asked again** (owner, 2026-12-03: the new icon "reads well", but the two
+detectives stand in the same ROW of the little map, which the game's first rule, one
+person per row and per column, never allows: "Ask again"). The prompt is
+`icon_prompt` of `tool/sprite_prompts_round6.py`, under the same sheet name `icon_ruby`
+(in `REDO` of the prompt writer, so it is listed although `sprites/icon_ruby.png`
+exists), attaching the accepted icon, last in `all_prompts.txt` (after the fence). It
+names every cell of the 3 x 3 map, rows and columns counted from the top left: detective
+B (glasses) stays on the boards of row 1, column 2; detective A moves down from row 1,
+column 1 to the grass of row 2, column 1; the ruby stays under the lens in row 3, column
+3. Reason for this layout: the thing takes the square that is left (docs/GameRules.md 1),
+so the ruby too needs a row and a column of its own; with the ruby in the corner, two
+rows below detective one is the ruby's row, and the centre and the other free middle
+cells are water or the tree. Moving one detective one cell is the smallest change to a
+picture the owner likes. The icon of 12.25 stayed in use until the new one came; it
+came on 2026-12-03 and is in use (12.27), the old `icon_ruby.png` copied to
+`output/old/icon_ruby_before.png` and the launcher icons cut again. Run with nothing
+delivered: the prompt writer exits 0, `all_prompts.txt` holds 7 prompts, and no file of
+`assets/`, `sprites/` or the launcher icons changed.
+
+**Code**: `tool/sprite_prompts_round6.py` holds the cells refused (`NOT_CUT`, merged
+into the list the cutter reads), the sheets cut on an even split, the second-try sheets
+`objects_long_60` (toboggan, cat tree, window seat, feed bin lying), `_61` (ice sculpture,
+coal heap, stalagmites lying, long bench v1 standing), `_62` (washing line), the fence's
+last try, the desk's new look and the "Second try" lines; `sprite_prompts_ruby.py`'s roof
+prompt takes a second-try sentence. `all_prompts.txt` holds six prompts. Both scripts
+exit 0.
+
+### 12.27 The batch of 2026-12-03 (input/new16)
+
+**What came**: eight images for the seven prompts of 12.26 (owner: "i've updated the
+icon and banners too"): the six sheets, the icon, and a new store banner. Each was matched
+to its prompt by looking, every cell looked at against its prompt and the rules of 12.19 to
+12.26, then measured by the cutter in a dry run into a scratch folder. The accepted images
+were copied to `sprites/<sheet>.png` by `output/shots/art_round7/prep_round7.py` (atomic;
+the files they replace kept in `output/old/`), which also makes the two touch-ups below;
+the prompts that made them are now the records in `sprites/prompts/`. Contact sheets are
+beside it, made by `contact_round7.py`: `new16_long.png` (each cut file, full and at 40 px
+a square), `new16_game_1/2/3.png` (at game size on a floor), `new16_roof.png`,
+`new16_icon_banner.png`, `new16_fence_refused.png`, `new16_refused.png`. Ratios are the
+cutter's, long side over short (its floor: 0.75 times the squares).
+
+| Image | Verdict |
+|---|---|
+| `objects_long_61` | Accepted, all seven: the ice sculptures lying (swan 2.2, dolphin 2.6), the coal heaps lying with the shovel flat on the coal (2.1, 2.0; the bucket of v2 small at one end), the stalagmites lying as a low ridge of short rounded columns (2.3, 2.1; v2's puddle is a separate small shape), and the standing long bench v1 (3.2): plain honey planks up the cell, backrest on the left, legs at the bottom, no panels and no knobs. It replaces the old seen-from-above `wide/long_bench_v1.png` (old copy `output/old/long_bench_v1_before.png`, 12.22). |
+| `objects_long_60` | Cat tree and window seat lying accepted (1.6 and 1.65: under the 2 asked, over the cutter's floor; at game size each reads at once, the cat tree with its hidey box and two platforms, the window seat as a cushioned bench with a strip of window behind). **Toboggan lying not cut** (third time): again a sledge from the side on curled runners with posts under it, so close to the one-square SLEDGE of Christmas mode that the two would be confused. **Feed bin lying not cut** (third time): again a chest with its lid standing open, 1.1. Asked again: `objects_long_63`. |
+| `objects_long_62` washing line | Accepted, all four: no socks (shirts, towels, a dress, a pillowcase); lying 3.6 and 3.2; standing 3.9 and 4.2. Standing v1 has the washing pegged at its middle and spread both ways down the line; standing v2 has it hanging off to the left of the line (asked: not to one side), but line, pegs and posts read at game size as a washing line, not a coat stand. |
+| `objects_long_53` reception desk | Standing v1 and v2 accepted (1.8, 1.9): the counter with bell, guest book and lamp at the bottom, the rack of pigeon-holes with letters behind it; no keys. **Lying not cut**: the rack of pigeon-holes stands up above the counter, so the desk is 1.3 times as long as tall, not 2. Asked again on `objects_long_63` with a flat tray of letters instead of the rack. No `wide/reception_desk.png` is written until a lying drawing comes (the cutter writes it from h1). |
+| `floor_roof_tiles` | Accepted, with one touch-up: pale (brightness 219), quiet, fish-scale tiles; the left and right edges join, but the top rows have tiles of other heights, so the image still did not join top to bottom. From row 768 down it repeats every 512 rows to within a few levels; the `sprites/` copy is one clean period (rows 1024 to 1536) laid four times, the same pixels, seamless both ways. Cut to `floors/roof_tiles.png`. At 40 px a cell shows about four tiles across: fine and even, a roof, not a board. |
+| `objects_long_54` fence, last try | **Refused, both rows; not in `sprites/`, not asked again.** Row 1 (from above) is a thin stick with a row of small knobs along one side: at game size a pole or a chain, not a fence. Row 2 is not three stacked front views but ONE short section stretched over the three squares (a post with knobs), on a broken grid. The standing fence stays the old poles (`wide/fence_v1.png`, `fence_v2.png`). |
+| `icon_ruby` (the icon asked again) | **Accepted**, over the icon of 12.25 (old: `output/old/icon_ruby_before.png`; the launcher icons of 12.25 are `output/old/ic_launcher_<density>_round6.png`). The rule holds: detective with glasses on row 1, column 2; detective without on row 2, column 1; the ruby under the lens on row 3, column 3: three rows, three columns. The picture is redrawn rather than copied: a dark navy ground instead of the red frame, the game's own HEADS (hat, glasses) instead of pawns, no stone walls, the tree moved to row 3, column 1 (row 2, column 3 is plain grass). At 48 px it reads better than the old one: a grid, two hatted faces, a big red gem under a brass lens. The lens reaches the bottom-right corner (asked: inside the middle 66%); the launcher icons are square, so nothing is lost, but a round mask would clip the lens rim and a corner of the gem. |
+| `feature_graphic_ruby` (the banner, updated by the owner) | **Accepted**, over the banner of 12.25 (old: `output/old/feature_graphic_ruby_before.png`, `feature_graphic_round6.png`): the same table, book and house map, now with the game's heads instead of pawns. It came 2048 x 1216, not 16:9; cropped to the 1000 rows of the map (rows 82 to 1082) in the `sprites/` copy, so that the cutter's 1024 x 500 keeps the whole map and the lens; the book loses a sliver top and bottom. **Note for the owner**: the banner's six heads break the rule the icon was redrawn for: in the kitchen two stand on one row, in the bedroom two more, and the left head of each room stands in one column. Asked again (owner's ruling below). |
+
+**Now fully drawn** (h1, v1, h2, v2 and the base file): ice sculpture, coal heap,
+stalagmites, cat tree, window seat, washing line, and the long bench all new (its old
+standing v1 replaced); the roof-tile floor (`floors/roof_tiles.png`). **Standing only**:
+toboggan, feed bin, reception desk (asked lying on `objects_long_63`). **Fence**: lying
+and corners only; its old standing files (poles) are not used, a hedge stands instead
+(owner's ruling below).
+
+**The owner's rulings on this batch (2026-12-03, through the coordinator).**
+- **Fence: "Hedge instead".** No standing (upright) fence drawing will be used: where a
+  fence would run up the map, the data puts a hedge (the data agent changes the rule in
+  `lib/data/`). The fence stays a lying object with its corner pieces; its old standing
+  files stay on disk, unused. No fence prompt is in the list (`DROPPED` in
+  `tool/sprite_prompts_round7.py`). Reason: three tries never gave an upright fence that
+  reads, and the hedge is drawn and reads well.
+- **Banner: "Ask again".** One prompt, `feature_graphic_ruby` at 16:9 as before
+  (`banner_prompt` in `tool/sprite_prompts_round7.py`, in `REDO`), attaching the accepted
+  banner: the same book, house map, heads and lens, but the map named as a 6 x 6 grid of
+  squares (each room 3 x 3) with five heads and the ruby on six rows and six columns, one
+  each: row 1 column 2, row 2 column 5, row 3 column 1, row 4 column 3, the ruby on row 5
+  column 6 under the lens, row 6 column 4. Reason: the game's first rule, as for the icon
+  (12.26). The banner of input/new16 stays in use until the new one is accepted; then take
+  the name out of `REDO`.
+
+**The standing fence: the options that were put to the owner** (before the ruling above).
+The last try failed, as the owner foresaw ("if it doesn't work this time, maybe we can
+choose a different object altogether"). The fence is in no room a must (12.25). What
+could stand in its place where a fence would run up the map:
+1. the HEDGE: drawn, standing and corners, reads well outdoors;
+2. a LOW STONE WALL: a strip of stones reads the same from every side (a new prompt);
+3. a row of PLANTERS: the planter is drawn;
+4. the BARRIER outdoors: its standing drawing (three stacked panels) reads well;
+5. keep the fence lying only: the data places it only across (left to right), never up.
+`new16_fence_refused.png` shows both refused rows beside the lying fence, the hedge and the
+barrier at game size, and a MOCK (`mock_fence_stacked_1/2.png`, three one-square pieces
+of the lying fence in use stacked, the way row 2 asked for): made from the owner's own
+pixels for the owner to look at, never cut into `assets/`.
+
+**Code**: `tool/sprite_prompts_round7.py` (wired in by `sprite_prompts_round6.py`) holds
+the cells refused (`NOT_CUT`, merged into the list the cutter reads), the third tries on
+`objects_long_63` (toboggan seen from straight above, feed bin with its lid closed,
+reception desk with a flat tray of letters; their looks change for the drafts only) and
+`DROPPED` (the fence sheet, left out of the list), and the banner asked again (`REDO`,
+which `round6.REDO` now takes: the icon came and is no longer in it). `all_prompts.txt`
+holds two prompts: the banner and `objects_long_63`. Both scripts exit 0; the files of `assets/`,
+`sprites/` and the launcher icons that changed are exactly those named above (checked by
+hash before and after).
+
+### 12.28 The train's own objects, the ruby like the icon's, the tops of the bars (2026-12-03)
+
+**Asked** (owner, 2026-12-03, `output/round_1203/decisions.md`): problems 52 and 60, "no
+sofa, double bed, rugs or long wooden bench in the train. New train objects (prompts for the
+owner): bunk berths (sleeper), paired seats with a little table, luggage rack / suitcase
+pile, dining car table"; problem 58, "The ruby looks like the icon's (the cut square gem)":
+"New prompt matching the icon"; problems 55 and 56, "Snow; roof tiles + cat; hat + glass":
+Christmas white snow above the garland (brown wood showed above it), cats a strip of roof
+tiles with a cat peeking, detective a band with a detective hat and a magnifying glass, and
+the doors of the home page the same tops. Reason for each: the owner's pictures of the game.
+
+**The sheets**, FIRST in `all_prompts.txt` (the owner asked for new prompts first), prompts
+in `tool/sprite_prompts_round8.py` (wired in by `sprite_prompts_round6.py`), cut by
+`tool/cut_sheets_round8.py` (wired in by `cut_sheets_ruby.py`; `objects_long_64` by
+`cut_long_sheet` like every long sheet):
+
+| # | Sheet | Grid, ratio | Cells | Attach | Cut to |
+|---|---|---|---|---|---|
+| 1 | `objects_long_64` | 4 x 2, 16:9 | bunk berth, seat pair table: h1, v1, h2, v2 each | long_18, long_42, objects_sit, objects_long | `wide/bunk_berth_h1 ... _v2.png`, `wide/seat_pair_table_...`, and the base file from h1 |
+| 2 | `objects_train_1` | 2 x 2, 1:1 | luggage rack, dining table, two variants each | objects_indoor, objects_sit, objects_variants_1 | `objects/luggage_rack.png`, `_2`, `objects/dining_table.png`, `_2` |
+| 3 | `things_ruby` | one, 1:1, on white | the ruby as the icon's gem | icon_ruby, feature_graphic_ruby, things_2 | OVER `things/ruby.png` (old kept in `output/old/ruby_before.png`) |
+| 4 | `ui_tops` | 2 x 2, 16:9 | snow band, roof-tile band, tweed band, hat and glass | ui_panels, ui_ornaments_christmas, ui_ornaments_cats_2, floor_roof_tiles, icon_ruby | `ui/top_christmas_snow.png`, `top_cat.png`, `top_detective.png` (strips, 384 wide), `top_detective_mark.png` (a piece, longer side 128) |
+
+**Footprints, the art side's proposal** (`lib/data/` decides; kind ids are the names with
+underscores): the bunk berth is two squares like the bed, a person can be on it, its back
+the carriage wall (top when lying, left when standing: a backed kind, 12.23); the facing
+seats are two squares, a seat in each square and the table across the join, a person can be
+on it, the window side its back like the berth's; the luggage rack and the dining table fill
+one square and block. Reason: the berth is a bed's length; a pair of seats with a table
+between them cannot be drawn readably in one square at 40 px; a rack and a table for two
+are one square of furniture. Risks named in the prompts: the rack must not read as the
+suitcase or the trunk (it is a brass rack with small cases in it), the dining table not as
+the plain table (a cloth and a lamp).
+
+**The ruby**: the gem of the icon and the banner is the classic cut-gem outline (flat top,
+widest a third of the way down, a point at the bottom), not the rounded cushion of
+`things_2` that the game shows; the prompt describes and attaches it. Reason: one gem
+everywhere (owner).
+
+**The tops**: strips repeated WHOLE along the band on top of the bar, as the fairy lights
+are (`lights.png`, 384 x 136, `ModeLook.bandHeight` 32): each cut to its drawing, 384 wide;
+the cutter prints how far its two ends differ (0 = they join), to be looked at repeated when
+it arrives. The snow is a deep band with a straight top, lying above the lights; the roof
+tiles carry no cat, because the peeking cat already drawn (`ornaments/cat/peek_bar.png`) is
+laid over them; the tweed band carries no hat, the hat and glass are one piece laid once in
+the middle of the band. Reason: a motif inside a repeated strip would repeat four or five
+times across a phone. The doors on the home page need no other size: a strip repeated fits
+any width.
+
+Run with nothing delivered: the prompt writer exits 0, `all_prompts.txt` holds six prompts
+(these four, then the banner and `objects_long_63`); the cutter run on made-up sheets in a
+scratch folder wrote every file named above at its size; no file of `assets/`, `sprites/`
+or the launcher icons changed.
+
+### 12.29 The batch of 2026-12-03 afternoon (input/new17)
+
+**What came**: the four images of 12.28, the toboggan, feed bin and reception desk lying
+(`objects_long_63`), a new store banner and three sounds. The image tool's file names do
+not say what is on them; each was matched by looking (`output/shots/art_round8/prep_round8.py`
+copies them to `sprites/<sheet>.png`, atomic, and cuts only these sheets). Contact sheets
+beside it (`contact_round8.py`): `new17_one_square.png`, `new17_train_long.png`,
+`new17_long_63.png` (each on grey and on a dark ground, to show a fringe) and
+`new17_strips.png` (each strip three times end to end on the bar's brown).
+
+| Image | Verdict |
+|---|---|
+| `things_ruby` | Accepted: the gem of the icon (flat top, widest a third of the way down, a point), over `things/ruby.png` (old: `output/old/ruby_before.png`). |
+| `objects_train_1` | Accepted, all four: brass and green racks packed with cases (not a suitcase, not a bookcase), tables for two with a cloth and a lamp. |
+| `objects_long_64` | Accepted, all eight. The facing seats read at once both ways. The standing berths read as a berth with its ladder. The **lying berths are short** (1.2 and 1.3 times as long as tall: a front view of both tiers): cut and in use, asked again on `objects_long_65`. |
+| `objects_long_63` | Accepted, all six; its two empty cells are what the prompt asked. The toboggan lying is seen from above at last; the feed bin lying has its lid closed (1.65); the reception desk lying (1.5) carries the tray of letters, no rack. |
+| `ui_tops` | Accepted, all four. The bands ran right across their cells: the cutter now keeps only the longest run of drawn rows (specks at the cell's edges doubled the box) and cuts each band at the column, in its last fifth, most like its first, so that it repeats on a whole tile or check. Ends differ by 2 (snow), 10 (tiles), 9 (tweed) of 255; repeated, no join shows. Sizes: snow 384 x 76, tiles 384 x 108, tweed 384 x 104, hat and glass 128 x 48. The snow sits on a thin brown beam line. |
+| banner | **Refused by the owner** ("Ask again, stricter prompt"): generic men in caps, not the game's heads; two pairs in one column; pocket watches on the table (a find). Not installed. Asked again FIRST in the list: a 5 x 5 grid drawn on the floor, Anna, Ben, Cora and Dan as the game's bare heads and the ruby, numbered, on five rows and five columns, said twice. |
+| sounds | `random_ready`, `zoom_in`, `zoom_out` converted to `assets/sounds/`; `--check` says 27 of 27. `tool/convert_sounds.py` read only effects written `name('file')` and missed those with arguments (`right('right', volume: 0.8, ...)`): fixed; the other 24 files came out byte for byte the same. |
+
+**Now fully drawn**: toboggan, feed bin, reception desk (h1, v1, h2, v2, base); bunk berth
+and seat pair table (all four ways, the berth's lying ones short); luggage rack, dining
+table (both variants).
+
+**The reeds by hand**: the owner cleared white specks from `wide/reeds.png`. That file is
+the base file, a copy of the first corner drawing `reeds_ne1.png`; the other seven corners
+(`nw1`, `se1`, `sw1`, `ne2`, `nw2`, `se2`, `sw2`) are separate drawings. `reeds_ne1.png`
+was made again from the edited file (old: `output/old/reeds_ne1_before.png`), and
+`HAND_EDITED` in `tool/cut_sheets_extra.py` keeps any cut from writing over the two.
+The other seven still show white specks between their stalks (most in `ne2` and `nw2`) and
+a pale fringe along their outlines; left as they are for the owner.
+
+### 12.30 The batch of 2026-12-03 evening (input/new18)
+
+- **`objects_long_65`, the lying bunk berths**: accepted, both. The upper berth's
+  mattress fills the drawing, the lower berth a strip below it, the ladder at the right
+  end; 1.6 times as long as tall (the first try 1.2 and 1.3), like the cat tree and the
+  window seat accepted at 1.6. Cut over `wide/bunk_berth_h1.png`, `_h2.png` and
+  `bunk_berth.png` (the short ones kept in `output/old/<name>_before.png`). Transparent,
+  no fringe on grey or dark.
+- **The store banner**: accepted (the coordinator, for the owner): the game's own heads
+  (Anna, Ben, Cora, Dan) and the ruby on a 6 x 6 floor grid, at row 1 column 2, row 2
+  column 6, row 3 column 1, row 4 column 4, the ruby at row 5 column 5: five rows and five
+  columns, one each; nothing else on the table. Copied to `sprites/feature_graphic_ruby.png`
+  and cropped about its middle to 1024 x 500 over `sprites/feature_graphic.png`, the file
+  `docs/marketing/StoreListing_Draft.md` names; the whole map and the lens stay, the
+  handle's end is cut. The banners they replace: `output/old/feature_graphic_ruby_round7.png`,
+  `feature_graphic_round7.png`. `REDO` is empty again.
+- **The reeds**: the owner cleared the specks from all eight corner drawings by hand.
+  `HAND_EDITED` (`tool/cut_sheets_extra.py`) now holds `wide/reeds.png` and all eight
+  `reeds_{ne,nw,se,sw}{1,2}.png`: no cut writes over them. `reeds.png` and `reeds_ne1.png`
+  are byte for byte the same.
+
+`all_prompts.txt` says "Nothing outstanding".

@@ -72,6 +72,8 @@ mixin EnUi on WordingBase, EnCommon {
   @override
   String get soundLabel => 'Sound';
   @override
+  String get vibrationLabel => 'Vibration';
+  @override
   String get licensesLabel => 'Licences';
 
   /// The button under every list of cases, and what it says while a case
@@ -124,13 +126,21 @@ mixin EnUi on WordingBase, EnCommon {
   String get backToList => 'Back to the list';
 
   @override
-  String get walkSkip => 'Skip';
+  String get walkStart => 'Start tutorial';
+  @override
+  String get walkResume => 'Resume tutorial';
+  @override
+  String get lastLessonLine => 'That was the last lesson.';
+  @override
+  String get backToCases => 'Back to the cases';
+  @override
+  String get replayLesson => 'Replay the lesson';
   @override
   String get walkNext => 'Next';
   @override
   String get walkDone => 'Done';
   @override
-  String get walkYourMove => 'Your move';
+  String get walkYourMove => 'Your turn';
   @override
   String get lessonLeaveAsk =>
       'Leave the lesson? You will start it again from the beginning.';
@@ -214,6 +224,13 @@ mixin EnUi on WordingBase, EnCommon {
         return woman(c, mode, plural: true);
     }
     final person = lessonPersonOf(c, key);
-    return person == null ? null : personForm(person, form);
+    if (person == null) return null;
+    // "lift her off", "lift him off", "lift it off" for the silent piece
+    // (owner, 2026-12-03: "lift her/him off", not "lift them off").
+    if (form == 'him') {
+      if (person.isSilent) return 'it';
+      return person.gender == Gender.male ? 'him' : 'her';
+    }
+    return personForm(person, form);
   }
 }

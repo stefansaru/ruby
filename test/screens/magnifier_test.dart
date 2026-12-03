@@ -155,8 +155,9 @@ void main() {
   });
 
   testWidgets('APP-GAM-016 the last piece put on the square under the '
-      'glass: the glass lingers, pops out, and the piece pulses slowly, for '
-      'a while and not for ever', (tester) async {
+      'glass: the screen lets the glass go without popping it out (the grid '
+      'keeps one over the find, problem 46) and the piece pulses slowly, '
+      'for a while and not for ever', (tester) async {
     final (pack, c) = _case();
     final last = c.solution![c.silent];
     await _open(tester, pack);
@@ -171,17 +172,11 @@ void main() {
     await tapSquare(tester, c, last);
     await tester.pump();
     expect(find.text('Case solved'), findsOneWidget);
-    // Still there for a moment.
-    expect(_grid(tester).glass, last);
-    expect(_grid(tester).glassPop!.value, 1);
-    await tester.pump(const Duration(milliseconds: 300));
-    expect(_grid(tester).glass, last);
-    // Then it shrinks away.
-    await tester.pump(const Duration(milliseconds: 200));
-    await tester.pump(const Duration(milliseconds: 100));
-    expect(_grid(tester).glassPop!.value, inExclusiveRange(0, 1));
-    await tester.pump(const Duration(milliseconds: 300));
+    // No linger and no pop-out (owner, 2026-12-03, problem 46): the
+    // waiting glass is gone at once; the grid lays its own over the find
+    // of the solved board.
     expect(_grid(tester).glass, -1);
+    expect(_grid(tester).session.solved, isTrue);
     // And the found piece pulses: its size goes up and comes back, once
     // in about 1.6 seconds.
     expect(_grid(tester).target, c.silent);
@@ -305,9 +300,9 @@ void main() {
     await _open(tester, pack);
     await _place(tester, c, 0, c.solution![0]);
     await tester.pumpAndSettle();
-    // The only badge is the cross of a wrong piece (owner, 2026-12-01: no
-    // green ticks on placed pieces).
-    expect(piece().badge, same(cross));
+    // No badge at all on a card's piece (owner, 2026-12-03, problem 47: a
+    // wrong piece has a small X in its corner, drawn, not a badge image).
+    expect(piece().badge, isNull);
     expect(find.byIcon(Icons.check_circle), findsNothing);
     final met = find.byKey(const ValueKey<String>('mark-met'));
     expect(met, findsWidgets);
@@ -335,7 +330,26 @@ void main() {
     // Right: no badge on the grid.
     expect(drawn(cross), isFalse);
     expect(drawn(tick), isFalse);
-    // Lifted and put on a wrong square: the grid draws the cross image.
+    bool redX() {
+      try {
+        expect(
+          grid,
+          paints..something(
+            (Symbol method, List<dynamic> arguments) =>
+                method == #drawLine &&
+                (arguments.last as Paint).color.toARGB32() ==
+                    standingRed.toARGB32(),
+          ),
+        );
+        return true;
+      } on TestFailure {
+        return false;
+      }
+    }
+
+    expect(redX(), isFalse);
+    // Lifted and put on a wrong square: the grid draws the small red X in
+    // the corner of its tile (`paintWrongX`), never the badge image.
     await tapSquare(tester, c, c.solution![0]);
     await tester.pumpAndSettle();
     final wrong = c.cells
@@ -346,7 +360,8 @@ void main() {
         );
     await tapSquare(tester, c, wrong);
     await tester.pumpAndSettle();
-    expect(drawn(cross), isTrue);
+    expect(redX(), isTrue);
+    expect(drawn(cross), isFalse);
     expect(tester.takeException(), isNull);
   });
 

@@ -6,7 +6,7 @@
 /// One row per name: genitive, dative, accusative, instrumental,
 /// locative. A name that is not in the table stays as it is in every
 /// case: that is right for the women's names that do not end in -a (Zoe,
-/// Faye, Jade, Vicky, Mrs Claus, Juniper), which Polish does not decline.
+/// Faye, Jade, Vicky, Juniper), which Polish does not decline.
 ///
 /// The rules followed: a woman's name in -a declines like "mama" (Anna,
 /// Anny, Annie, Annę, Anną); a man's name ending in a consonant like
@@ -15,8 +15,9 @@
 /// Bruno, Brunona) and declines plainly otherwise (Leo, Lea; Vito, Vita);
 /// a man's name in -i or -y declines like an adjective (Eli, Eliego;
 /// Frosty, Frosty'ego); a silent final -e takes an apostrophe (Vince,
-/// Vince'a); x becomes ks before -ie (Max, o Maksie). "Santa" declines
-/// like any man's name in -a (Kuba, Kuby): Santy, Sancie, Santę, Santą.
+/// Vince'a); x becomes ks before -ie (Max, o Maksie). Santa and Mrs
+/// Claus are said in Polish since 2026-12-03 ([plLocalNames]); until
+/// then "Santa" declined like Kuba (Santy, Santę) and "Mrs Claus" not.
 library;
 
 import '../../model.dart';
@@ -105,7 +106,7 @@ const Map<String, List<String>> plNames = <String, List<String>>{
   // too short and too foreign to take an ending): not declined.
 
   // ---- the Christmas cast ----
-  'Santa': <String>['Santy', 'Sancie', 'Santę', 'Santą', 'Sancie'],
+  // Santa and Mrs Claus: see [plLocalNames].
   'Tinsel': <String>['Tinsela', 'Tinselowi', 'Tinsela', 'Tinselem', 'Tinselu'],
   'Frosty': <String>[
     "Frosty'ego",
@@ -125,7 +126,33 @@ const Map<String, List<String>> plNames = <String, List<String>>{
     'Blitzenem',
     'Blitzenie',
   ],
-  // Mrs Claus, Juniper, Pebble, Vixen (she): not declined.
+  // Juniper, Pebble, Vixen (she): not declined.
+};
+
+/// The names Polish says in its own words, in the six cases (nominative,
+/// genitive, dative, accusative, instrumental, locative): Santa is
+/// "Mikołaj" and Mrs Claus "Pani Mikołajowa" (owner, 2026-12-03,
+/// decisions.md: local names in every language; until then "Santa", "Mrs
+/// Claus"). "Pani Mikołajowa" is tied by a no-break space, so a line
+/// never splits it (tutorial audit A6). Keyed by `Person.name`, which
+/// stays English: the heads are found by it.
+const Map<String, List<String>> plLocalNames = <String, List<String>>{
+  'Santa': <String>[
+    'Mikołaj',
+    'Mikołaja',
+    'Mikołajowi',
+    'Mikołaja',
+    'Mikołajem',
+    'Mikołaju',
+  ],
+  'Mrs Claus': <String>[
+    'Pani Mikołajowa',
+    'Pani Mikołajowej',
+    'Pani Mikołajowej',
+    'Panią Mikołajową',
+    'Panią Mikołajową',
+    'Pani Mikołajowej',
+  ],
 };
 
 /// [name] of a [male] or female person in [kase].
@@ -139,8 +166,11 @@ String declineName(String name, bool male, Case kase) {
 }
 
 /// The name of [person] in [kase].
-String personIn(Person person, Case kase) =>
-    declineName(person.name, person.gender == Gender.male, kase);
+String personIn(Person person, Case kase) {
+  final local = plLocalNames[person.name];
+  if (local != null) return local[kase.index];
+  return declineName(person.name, person.gender == Gender.male, kase);
+}
 
 /// The agreement a person's verbs take: "był" or "była".
 G genderOf(Person person) => person.gender == Gender.male ? G.m : G.f;

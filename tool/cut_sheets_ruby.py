@@ -29,6 +29,7 @@ Every file replaced is first copied to output/old/<name>_before.png, once
 """
 
 import cut_sheets_extra as extra
+import cut_sheets_round8 as round8  # 2026-12-03 afternoon (docs/Art.md 12.28)
 
 LAUNCHER = "android/app/src/main/res/mipmap-{density}/ic_launcher.png"
 
@@ -131,4 +132,6 @@ def cut_all(c):
     return {"ruby round: things to find": cut_things(c),
             "ruby round: cat things and the Christmas redraws": cut_one_square(c),
             "ruby round: roof tiles": cut_floor(c),
-            "ruby round: store banner": cut_feature(c)}
+            "ruby round: store banner": cut_feature(c),
+            # After the things: the ruby like the icon's goes over things_2's.
+            **round8.cut_all(c, keep_old)}

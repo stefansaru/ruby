@@ -11,6 +11,7 @@ import '../../model.dart';
 import '../../story.dart';
 import '../../wrong_square.dart';
 import '../base.dart';
+import '../marks.dart';
 import '../words.dart';
 import 'pt_names.dart';
 import 'pt_statements.dart';
@@ -64,6 +65,10 @@ mixin PtStory on WordingBase, PtNames, PtCommon {
   /// "achou" in Brazil, "encontrou" in Portugal.
   String get achou => 'achou';
 
+  /// "Cora o achou." in Brazil; Portugal puts the pronoun after the verb,
+  /// "A Cora encontrou-o." ([who] has done [verb] to [it], "o" or "a").
+  String fezIsso(String who, String verb, String it) => '$who $it $verb';
+
   /// "roubada", "escondido", "perdida": what happened to [find], agreed
   /// with its noun.
   String findWhat(Find find) {
@@ -86,9 +91,10 @@ mixin PtStory on WordingBase, PtNames, PtCommon {
 
   @override
   String pieceTitle(CaseDef c, int p, Mode mode) {
-    final find = findOf(c, mode);
-    if (p != c.silent || find.named) return personName(c.people[p]);
-    return capital(findNoun(find).$1);
+    // The mouse's card is headed "Ratinho", as the ruby's is "Rubi"
+    // (tutorial audit B1, owner 2026-12-03).
+    if (p != c.silent) return personName(c.people[p]);
+    return capital(findNoun(findOf(c, mode)).$1);
   }
 
   @override
@@ -96,16 +102,24 @@ mixin PtStory on WordingBase, PtNames, PtCommon {
       ? ''
       : ' (${traits.map((String t) => name(NameKind.trait, t)).join(', ')})';
 
-  /// "**O rubi roubado.** Exatamente uma pessoa está na mesma área."
+  /// "**O rubi roubado.** Exatamente uma pessoa estava na mesma área."
   /// (2026-12-02, after the owner's English; agent draft, TODO 142).
+  /// "estava" as every card says it, not "está" (tutorial audit pt-BR,
+  /// 2026-12-03).
   @override
   String silentLine(CaseDef c, Mode mode) {
     final find = findOf(c, mode);
     final (String um, String quem) = umDeles(c, mode);
     return '**${capital(aCoisa(find))} ${findWhat(find)}.** '
-        "Exatamente $um $quem está na mesma ${term('area', 'área')}.";
+        "Exatamente $um $quem estava na mesma ${term('area', 'área')}.";
   }
 
+  /// "**Cora** era a única gata na **Sala** com o ratinho. Cora o achou."
+  /// (tutorial audit B1, owner 2026-12-03: the area before the find, the
+  /// second sentence ends with the find's pronoun; until then "com Vera
+  /// na Sala. Cora achou o ratinho."). "a única pessoa", "o único gato",
+  /// "a única gata", "o único amigo", "a única amiga": the word agrees
+  /// with the finder.
   @override
   String solvedLine(CaseDef c, List<int> pos, Mode mode) {
     final who = c.answerIn(pos);
@@ -113,19 +127,15 @@ mixin PtStory on WordingBase, PtNames, PtCommon {
     final taker = quem(c, who, mode, first: true);
     final again = quem(c, who, mode, first: true, bold: false);
     final area = emArea(c, c.cells[pos[c.silent]].area);
-    final withWhom = quem(c, c.silent, mode, bold: false);
     final find = findOf(c, mode);
-    // "a única pessoa", "o único gato", "a única amiga": the thing or the
-    // mouse is named right after, so the noun leaves nobody out. The
-    // detective's "pessoa" since 2026-12-02, after the owner's English
-    // ("the only person with the ruby").
     final only = c.lost != null
         ? (male ? 'o único amigo' : 'a única amiga')
         : gatos(c, mode)
         ? (male ? 'o único gato' : 'a única gata')
         : 'a única pessoa';
-    return '$taker era $only com $withWhom $area. '
-        '$again ${findDid(find)} ${aCoisa(find)}.';
+    final it = artigo(findNoun(find));
+    return '$taker era $only $area com ${aCoisa(find)}. '
+        '${fezIsso(again, findDid(find), it)}.';
   }
 
   @override
@@ -222,16 +232,22 @@ mixin PtHints on WordingBase, PtNames, PtCommon, PtStatements, PtStory {
     };
   }
 
-  /// "Quadrado errado: ali ela não estava ao lado de uma **cerca**."
-  /// (owner, 2026-12-02: one line in every story, the hint's first
-  /// reason.)
+  /// "Quadrado errado: este quadrado não fica na linha 3." (owner,
+  /// 2026-12-02: one line in every story, the hint's first reason; the
+  /// square as the subject since 2026-12-03, tutorial audit B6: "ali ela
+  /// não estava na linha 3" read backwards.)
   @override
   String wrongSquare(CaseDef c, int person, WrongWhy why, Mode mode) {
     const head = 'Quadrado errado';
     switch (why.reason) {
       case WrongReason.statement:
-        final said = denied(c, why.said!, mode);
-        if (said != null) return '$head: ali $said.';
+        final said = why.said!;
+        if (said is Is) {
+          final not = stripLinks(
+            phrase(c, said.test, Dono.ele, neg: true, now: true),
+          );
+          return '$head: este quadrado $not.';
+        }
         // A statement about others too ("sozinha", "a única", "abaixo de
         // Bea") has no plain opposite: whose statement it breaks
         // (2026-12-02, TODO 186). Brazil "a afirmação dela", Portugal "a
@@ -268,8 +284,7 @@ mixin PtHints on WordingBase, PtNames, PtCommon, PtStatements, PtStory {
   /// cat and by the gender of the noun of a thing.
   String pronome(CaseDef c, int person, Mode mode) {
     final who = c.people[person];
-    final find = findOf(c, mode);
-    if (who.isSilent && !find.named) return artigo(findNoun(find));
+    if (who.isSilent) return artigo(findNoun(findOf(c, mode)));
     return who.gender == Gender.male ? 'o' : 'a';
   }
 
@@ -287,14 +302,11 @@ mixin PtHints on WordingBase, PtNames, PtCommon, PtStatements, PtStory {
       // "A área do rubi", not "essa área": said also when the area is
       // not yet one the grid can light (2026-12-02, TODO 186). "Só uma
       // pessoa pegou o rubi, por isso a área do rubi tem o rubi e
-      // exatamente uma pessoa." (after the owner's English, 2026-12-02).
+      // exatamente uma pessoa." (after the owner's English, 2026-12-02);
+      // the mouse the same since 2026-12-03 ("Só um gato achou o ratinho").
       final n = findNoun(find);
       final area =
           "a ${term('area', 'área')} ${contrair('de', artigo(n))} ${n.$1}";
-      if (find.named) {
-        return 'Um gato ${findDid(find)} ${aCoisa(find)}, por isso $area '
-            'tem exatamente **dois**.';
-      }
       final (String um, String quem) = umDeles(c, mode);
       return 'Só $um $quem ${findDid(find)} ${aCoisa(find)}, por isso $area '
           'tem ${aCoisa(find)} e exatamente **$um** $quem.';
@@ -312,7 +324,9 @@ mixin PtHints on WordingBase, PtNames, PtCommon, PtStatements, PtStory {
     }
     return speaker == null
         ? 'Afirmação: $text'
-        : '${quem(c, speaker, mode, first: true)} disse: $text';
+        // "A carta de Tinsel diz: ...": "Tinsel disse: Ele ..." read as
+        // about someone else (tutorial audit pt-BR, 2026-12-03).
+        : 'A carta ${quem(c, speaker, mode, prep: 'de')} diz: $text';
   }
 
   @override

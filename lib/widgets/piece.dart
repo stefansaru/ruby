@@ -35,21 +35,23 @@ const Color letterBlack = Color(0xFF1A1A1A);
 /// a picture in a book) a disc is of [colour] and a drawing has no
 /// outline, but for two: the silent piece of the case has a gold edge
 /// that hugs its shape (a gold ring on a disc), and a head several people
-/// share an edge of [colour] ([Piece.distinct]). Once placed, a disc is
-/// green or red inside a thin white outline, and a drawing has an
-/// outline of green or red hugging its shape, white outside that so that
-/// it shows on a lawn ("Outline hugging the face", the owner's choice of
-/// 2026-12-01); the silent piece keeps its gold inside the green or red.
-/// A thing to find is the exception (owner, 2026-12-02): no white and no
-/// gold round it, nothing while it waits and only the thin green or red
-/// once placed.
+/// share an edge of [colour] ([Piece.distinct]). A thing to find has
+/// nothing round it (owner, 2026-12-02).
 ///
-/// A piece on a wrong square has a badge at its lower right, a cross, so
-/// that "wrong" is said by a shape as well as by red (APP-ACC-001). A
-/// piece on its own square has none: the owner dropped the green ticks
-/// (2026-12-01: "We should not show the green ticks on the characters
-/// placed"); green alone says "right", and a piece without a cross is not
-/// wrong.
+/// Once placed (owner, 2026-12-03, problem 47: "No outlines at all"), a
+/// drawing is bare: no outline, no white, no gold, right or wrong. A
+/// letter keeps its disc, in one neutral colour ([placedDisc]) whether it
+/// is right or wrong, with no white outline (owner, 2026-12-03: "Neutral
+/// disc + corner X"; no green or red disc). A piece on a wrong square has a small X in the
+/// bottom-right corner of its [square] (its tile on the grid; the box of
+/// the card's piece), red with a pale edge and nothing behind it
+/// ([paintWrongX]): "wrong" said by a shape (APP-ACC-001). A piece on its
+/// own square has no mark (owner, 2026-12-01: no green ticks). [square]
+/// defaults to the square round the piece's circle.
+///
+/// [badge] is not drawn any more (2026-12-03: the drawing of the badge is a
+/// cross on a red disc, and the owner asked for nothing behind the X); it
+/// is kept until the screens stop passing it.
 ///
 /// The looks a statement can count are shown in both: laid over a bare
 /// head ([paintLooks]), and as small white marks on a lettered disc.
@@ -66,17 +68,9 @@ void paintPiece(
   Standing standing = Standing.waiting,
   String face = gridFace,
   ui.Image? badge,
+  Rect? square,
 }) {
   final placed = standing != Standing.waiting;
-  final told = standing == Standing.right ? standingGreen : standingRed;
-  if (placed && piece.image == null) {
-    // The outline of a disc: a little wider than the piece, under it.
-    canvas.drawCircle(
-      centre,
-      radius * 1.09,
-      Paint()..color = const Color(0xF2FFFFFF),
-    );
-  }
   _paintBody(
     canvas,
     centre,
@@ -85,25 +79,54 @@ void paintPiece(
     colour,
     letter,
     face,
-    placed ? told : null,
+    placed ? placedDisc : null,
   );
   if (standing != Standing.wrong) return;
-  // The cross as a drawing when the art has one (`UiArt.badgeWrong`),
-  // else drawn here.
-  if (badge == null) {
-    _paintBadge(canvas, centre, radius, told);
-    return;
-  }
-  canvas.drawImageRect(
-    badge,
-    Rect.fromLTWH(0, 0, badge.width.toDouble(), badge.height.toDouble()),
-    Rect.fromCircle(
-      center: centre + Offset(radius * 0.72, radius * 0.72),
-      radius: radius * 0.52,
-    ),
-    Paint()..filterQuality = FilterQuality.medium,
+  paintWrongX(
+    canvas,
+    square ?? Rect.fromCircle(center: centre, radius: radius),
   );
 }
+
+/// The small X of a piece on a wrong square, in the bottom-right corner of
+/// [square] (owner, 2026-12-03, problem 47): a quarter of the square, red
+/// over a pale edge so that it reads on every floor, nothing behind it.
+/// Lines, not a path: on the grid the only paths are the tabs of the area
+/// names, which the tests of the order rely on.
+void paintWrongX(Canvas canvas, Rect square) {
+  final side = square.shortestSide;
+  final inset = side * wrongXInset;
+  final size = side * wrongXShare;
+  final box = Rect.fromLTRB(
+    square.right - inset - size,
+    square.bottom - inset - size,
+    square.right - inset,
+    square.bottom - inset,
+  );
+  final width = side * 0.06;
+  for (final (Color colour, double w) in <(Color, double)>[
+    (const Color(0xE6FFFFFF), width * 2),
+    (standingRed, width),
+  ]) {
+    final line = Paint()
+      ..strokeWidth = w
+      ..strokeCap = StrokeCap.round
+      ..color = colour;
+    canvas
+      ..drawLine(box.topLeft, box.bottomRight, line)
+      ..drawLine(box.topRight, box.bottomLeft, line);
+  }
+}
+
+/// The X of a wrong piece: its size and its distance from the corner, as
+/// shares of the square.
+const double wrongXShare = 0.22;
+const double wrongXInset = 0.07;
+
+/// The disc of a placed letter, right or wrong alike: the black of a
+/// letter's disc on its card (owner, 2026-12-03: "Neutral disc + corner
+/// X"; until then green on its square and red on a wrong one).
+const Color placedDisc = letterBlack;
 
 void _paintBody(
   Canvas canvas,
@@ -113,6 +136,7 @@ void _paintBody(
   Color colour,
   String letter,
   String face,
+  // The disc of a placed letter; null while the piece waits.
   Color? told,
 ) {
   final image = piece.image;
@@ -156,27 +180,20 @@ void _paintBody(
   // with is its own shape (the alpha of the image), and so is its edge.
   final tile = Rect.fromCircle(center: centre, radius: radius);
   void figure(Canvas canvas) => _paintFigure(canvas, tile, piece, image);
-  // The bands of the edge, from the outside in: (colour, reach in pixels).
-  // Thin: the owner asked for "a thin green outline".
+  // The bands of the edge of a piece that waits, from the outside in:
+  // (colour, reach in pixels).
   final w = (radius * 0.07).clamp(1.5, 2.5);
-  // A thing to find (a necklace, a wallet, a ball of wool) has no white
-  // and no gold round it, and no edge at all while it waits: grown round
-  // a shape full of gaps (the pearls of a necklace) they filled the gaps
-  // with a blotchy ground (owner, 2026-12-02, problem 35: "background
-  // looks nasty"). Placed, it keeps the thin green or red that says right
-  // or wrong (APP-GAM-015). A head keeps its white: without it a thin
-  // green edge was lost on a lawn (2026-12-01; APP-UX-014).
+  // A thing to find (a necklace, a wallet, a ball of wool) has no edge at
+  // all: grown round a shape full of gaps (the pearls of a necklace) it
+  // filled the gaps with a blotchy ground (owner, 2026-12-02, problem 35).
+  // A placed piece has none either (owner, 2026-12-03, problem 47: "No
+  // outlines at all").
+  final bare = piece.thing || told != null;
   final bands = <(Color, double)>[
-    if (piece.thing) ...<(Color, double)>[
-      if (told != null) (told, w),
-    ] else if (told != null) ...<(Color, double)>[
-      (const Color(0xF2FFFFFF), w * (piece.silent ? 3.0 : 2.0)),
-      (told, w * (piece.silent ? 2.0 : 1.0)),
-      if (piece.silent) (silentGold, w),
-    ] else if (piece.silent) ...<(Color, double)>[
+    if (!bare && piece.silent) ...<(Color, double)>[
       (const Color(0xDD000000), w * 1.5),
       (silentGold, w),
-    ] else if (!piece.distinct)
+    ] else if (!bare && !piece.distinct)
       (colour, w * 1.2),
   ];
   for (final (Color c, double reach) in bands) {
@@ -276,30 +293,6 @@ void _edge(
 /// How much the shape of a drawing is thinned before its edge is grown
 /// ([_edge]), in logical pixels.
 const double _thin = 1.2;
-
-/// The badge of a piece on a wrong square, at its lower right: a white
-/// cross on red, inside a white edge. It says by its shape what the
-/// colour says.
-void _paintBadge(Canvas canvas, Offset centre, double radius, Color colour) {
-  final r = radius * 0.42;
-  final at = centre + Offset(radius * 0.72, radius * 0.72);
-  canvas
-    ..drawCircle(at, r * 1.22, Paint()..color = Colors.white)
-    ..drawCircle(at, r, Paint()..color = colour);
-  final line = Paint()
-    ..style = PaintingStyle.stroke
-    ..strokeWidth = r * 0.36
-    ..strokeCap = StrokeCap.round
-    ..strokeJoin = StrokeJoin.round
-    ..color = Colors.white;
-  // Two lines, not a path: on the grid the only paths are the tabs of the
-  // area names, which a test relies on to see that they are drawn last
-  // (`test/widgets/art_test.dart`).
-  final d = r * 0.42;
-  canvas
-    ..drawLine(at - Offset(d, d), at + Offset(d, d), line)
-    ..drawLine(at - Offset(d, -d), at + Offset(d, -d), line);
-}
 
 /// The ring of the silent piece (the ruby, the mouse, what is to be
 /// found): gold between two thin dark lines, so that it shows on a pale
@@ -594,14 +587,16 @@ class _PiecePainter extends CustomPainter {
   void paint(Canvas canvas, Size size) => paintPiece(
     canvas,
     size.center(Offset.zero),
-    // Room for the outline and the badge of a placed piece.
+    // A little room round the piece, as before (the outline is gone,
+    // 2026-12-03, but the cards keep their size).
     size.shortestSide / 2 / 1.1,
     piece,
     colour,
     letter,
     standing: standing,
     face: face,
-    badge: badge,
+    // The X of a wrong piece in the corner of the card's box.
+    square: Offset.zero & size,
   );
 
   @override

@@ -1,0 +1,47 @@
+Create ONE pixel-art sheet of 8 DRAWINGS OF OBJECTS THAT FILL ONE SQUARE (SCRATCHING POST, FOOD BOWL, CARDBOARD BOX, CAT BED) for the game described below.
+
+ABOUT THE GAME
+
+These sprites are for "Ruby Detective Sudoku", a cosy mystery logic puzzle for phones. The screen shows a small map seen from above: a grid of square cells divided into named areas (Kitchen, Garden, Pond...) by thick walls. Objects stand on some cells. The player reads short clues ("She was beside a table", "He was on a chair") and places one token per row and column until only one square is left for the stolen ruby; whoever shared its area is the thief. The mood is a board game on a rainy afternoon: warm, tidy, friendly. Nothing is shown of the theft itself.
+
+In the game one cell is drawn 30-56 pixels wide, so everything must read instantly at that size, and the player must be able to tell at a glance WHICH object is on a cell, because the clues name objects.
+
+ART STYLE
+
+- Crisp, low-resolution retro RPG pixel art, like a classic 16-bit game.
+- Crisp square pixels, a dark 1-2 pixel outline, a limited warm palette, subtle pixel shading only.
+- No anti-aliasing, no blur, no gradients, no painterly rendering, no smooth vector edges, no 3D, no photorealism.
+- Hand-made look: simple shapes, a few well-chosen details, the same outline weight and the same light direction (from the top left) on every drawing.
+- Cosy and family-friendly: no blood, no weapons, no bodies, nothing frightening.
+
+WHAT THESE ARE FOR
+
+Each of these fills ONE map cell and NOBODY can be on it: it blocks the square (a suspect can only be beside it). So each must read as tall, solid and in the way, filling its cell with a strong DARK silhouette. This is how the player tells them apart from chairs and rugs, which a token can be placed on. EXCEPT the cat bed: a token CAN be placed ON it, so draw it LIGHT, WARM, low and soft, with a plain flat empty middle and no tall part, as the chairs and rugs are drawn.
+
+These are NEW objects for the cats' places (a cat cafe, rooftops, homes where cats live). They stand beside the objects already drawn and must look as if they came from the same hand: attach `objects_sit`, `objects_indoor`, `objects_variants_1` for the chunky pixels, the dark outline, the flat shading, the light from the top left and the size of a drawing in its cell. Nothing on it shows a mouse, a kitten, a fish, a ball of wool or yarn, a toy bird, a bell, a feather toy, a bag of treats, a tin or a sock: those are what the cat puzzles are about.
+
+TWO VARIANTS. Where an object is drawn twice, the two drawings are the SAME KIND of thing, the same size, view and footprint, and the player must read the same word for both; they differ in colour and in the details listed.
+
+WHAT TO DRAW - 8 CELLS, LEFT TO RIGHT, ROW BY ROW
+
+Row 1: 1. SCRATCHING POST, VARIANT 1: a sturdy post wrapped in honey-brown ROPE on a square beige-carpeted base, a small round beige platform on top; tall and solid, no toy dangling; 2. SCRATCHING POST, VARIANT 2: the same post in paler rope on a GREY carpeted base with a cream square platform on top; 3. CAT BED, VARIANT 1: a ROUND plush cat bed seen from the front and above, low and soft, a cream cushion in the middle inside a warm brown rim; LIGHT and empty, nobody in it; 4. CAT BED, VARIANT 2: the same round plush bed in soft SAGE GREEN with a pale cream cushion; light and empty.
+Row 2: 5. FOOD BOWL, VARIANT 1: a raised honey-wood stand holding TWO bowls, one of small brown dry kibble, one of blue water; solid, a thing to stand beside; 6. FOOD BOWL, VARIANT 2: the same raised stand painted DARK GREEN holding two cream ceramic bowls, kibble and water; 7. CARDBOARD BOX, VARIANT 1: an open brown cardboard box, its four flaps standing up, a strip of pale tape on one flap; empty; NOT a wooden crate (no planks); 8. CARDBOARD BOX, VARIANT 2: the same open box a little PALER and wider, one flap bent down and slightly torn.
+
+SHEET LAYOUT - ONE IMAGE, 4 COLUMNS x 2 ROWS
+
+- ONE image with the aspect ratio 16:9, divided into EXACTLY 4 columns x 2 rows = 8 cells OF EQUAL SIZE: every column has the same width and every row the same height.
+- With this aspect ratio a cell is NOT exactly square: it is a little taller than it is wide. That is fine and expected. What matters is that the grid lines are straight and all cells are the same size. NEVER stretch or squash a drawing to fit its cell: every drawing keeps its true proportions and is centred in its cell, with white left over above and below it or at its sides.
+- Draw the cell borders as THIN 1-PIXEL SOLID BLACK LINES (#000000) between all cells and around the outside edge, so every cell is a closed box.
+- The background inside every cell is plain solid WHITE (#FFFFFF). It is cut away afterwards, so draw NO floor, NO grass, NO shadow and NO scenery behind anything.
+- NO PURE WHITE INSIDE A DRAWING: white is cut away by colour. Use cream, pale grey or pale blue instead, and give every drawing a dark 1-2 pixel outline all the way round.
+- No text, labels, numbers or arrows anywhere on the image.
+- Each drawing is centred in its cell and fills about 80% of its WIDTH, with a clear white margin on every side. NOTHING touches a grid line.
+- All drawings share one scale and one viewpoint: seen from the front and slightly above, as in a classic top-down RPG.
+
+FINAL CHECK
+
+- 4 x 2 equal cells, thin black grid, white background; no floor or roof drawn round anything.
+- Nothing on it shows a mouse, a kitten, a fish, a ball of wool or yarn, a toy bird, a bell, a feather toy, a bag of treats, a tin or a sock: those are what the cat puzzles are about.
+- What a person can be on is light, low and empty; what blocks is darker, tall and full.
+- No pure white inside anything (use cream); dark outlines everywhere; no text.
+- Each can be named at 40 pixels.

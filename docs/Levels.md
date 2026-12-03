@@ -134,6 +134,7 @@ so a slot that keeps failing shows where.
 | 2 | unique | A clue list was found and the exact solver finds exactly one placement, the intended one. | One solution is the first promise to the player. |
 | 3 | wellFormed | The case, written as text, parses, and writes back to the same text. | What ships is the text; the text must carry everything. |
 | 4 | logic | The logic solver finishes the parsed case. | No guessing is the second promise. |
+| 4a | shown only | Gates 2 and 4 hold with the extras taken away, in the same solver steps (GEN-065, 2026-12-03; `shownOnlyFault` in `checkShipped`). The extras are chosen after these gates and never read by the solvers, so this is a check, not a filter. | The owner asked whether a hint had used an extra the player had not opened (problem 57): a case is the puzzle on its cards. |
 | 5 | tier | The hardest technique needed lies in the requested tier's range. | "Easy" must be easy and "hard" must be hard. |
 | 6 | variety | The clues are of at least two kinds (three from normal up), no kind supplies more than six clues in ten, and at most a third, rounded up, place one person by another person's row, column, diagonal or distance. A kind is a clue family, except that those relative families are one kind (GEN-025, 2026-11-29). | A case that says the same sentence eight times is dull, and one told in "3 rows above Cora" alone is hard to follow (owner, 2026-11-29). |
 
@@ -180,8 +181,10 @@ the same on every phone, so here a clock may decide, as it may not for a pack. N
 timed on a phone; if a phone is four times slower than the desktop, about half the seeds
 give a case inside the limit (other work ran on the desktop during the measurement).
 
-**Twenty-eight of its hundred slots have a pinned seed** (`_hugeReseed` in
-`lib/gen/gen_campaign.dart`; searched in full again on 2026-12-02, when the misfits of the
+**Thirty-two of its hundred slots have a pinned seed** (`_hugeReseed` in
+`lib/gen/gen_campaign.dart`, on 2026-12-03; the history of the counts is in the
+additions below and in the table's own comment. Twenty-eight before the ruby round:
+searched in full again on 2026-12-02, when the misfits of the
 emulator sweep left their rooms and a pier came to touch water (GEN-051),
 `output/progress/huge_reseed_misfit_2026-12-02.txt`, 571 s, and once more that day when
 every misfit left its room, `huge_reseed_misfit2_2026-12-02.txt`, 460 s; thirty-seven before: the three Hotel slots after the one that stopped the build
@@ -284,7 +287,8 @@ areas, a second landmark in one area (`misshapenObject`, GEN-045 and GEN-046,
 listed last or not V, an unused door or window, a repeated
 statement, a statement that someone on an object was beside, saw or had in their line
 one of its kind (GEN-049, late on 2026-12-01), a diving board without exactly one end on
-its area's edge (`looseMount`, GEN-050, that night), and a victim not placed last; the complete list is in
+its area's edge (`looseMount`, GEN-050, that night), a case that is not the same puzzle
+with its extras taken away (`shownOnlyFault`, GEN-065, 2026-12-03), and a victim not placed last; the complete list is in
 [Testing.md](Testing.md) section 3 (2026-11-25). The same function runs
 over every case in `test/data/packs_test.dart`. *Why a second check after the gates:* the
 gates judge a case while it is being made; the sweep judges what was actually written to
@@ -609,3 +613,42 @@ things are drawn (`drawnLostThings` is 10 in `lib/engine/model.dart`).
   longer an extra. No two people make the same statement, on the card or in the extras.
   So a suspect may have fewer than three statements in all.
 
+## Additions of 2026-12-03 (the drawn kinds, the book finds)
+
+- **The kinds drawn on the night of 2026-12-02 are in the packs** (GEN-064,
+  `docs/Settings.md`): the scratching post, cat bed, food bowl, cardboard box, chimney,
+  cat tunnel, skylight, snow bank, tool bench and drying rack, and the Cat Cafe's Nap
+  Room. Only the places that got one were drawn again: 54 Detective cases (the Home,
+  nine a level: the tool bench in the Garage), 251 Cats cases (the Home, the Farm, the
+  Apartment Building, the Cat Cafe, the Rooftops; 42 have the Nap Room) and 343 Christmas
+  cases (the Workshop, the Stable, the Village, Winter City, the Frozen Lake, Grandma's
+  House, Winter Park); every other case is as it was. The Very hard seeds of those places
+  only were searched again, six at once, 40 seconds a seed
+  (`output/ruby_data/reseed_some.py`; `huge_reseed_2026-12-03.txt`, 9 slots, 122 s;
+  `cat_reseed_2026-12-03.txt`, 42 slots, 162 s; `christmas_reseed_2026-12-03.txt`, 58
+  slots, 346 s): 32, 21 and 30 of the hundred are moved on. *Why only those:* a slot's
+  scene is drawn from its own place alone, so a slot of an unchanged place makes the same
+  case on the same seed, and searching it again could only move it for the machine's
+  load. With the Nap Room every place of every mode holds two grids (`holdsShape`), so no
+  Cats slot gives its turn any more.
+- **A book has all ten finds in equal turn** (GEN-059; owner, 2026-12-02: "All things in
+  equal turn"): a book case's id ends in its number in the whole book,
+  `book-<book>-<chapter>-<n>` with n from 1 to 60 (`bookCampaign`), so `findOf` gives each
+  of the ten finds six times. Numbered within the chapter (1 to 5), as until then, a
+  book had only five of them. The seeds and the scenes are the same; only the ids, and
+  with them the finds, change.
+- **Titles name the find** (GEN-033 as amended; owner, `input/problem46`): "The
+  <adjective> <find>" in every mode, the adjective one that fits the find
+  (`titleAdjectivesFor`), its turn `titleTurn` (the level times ten, plus one every ten
+  cases), so no title comes twice in a level. The scenes are as they were (the title
+  takes no random call of the scene); every pack and the books were written again.
+- **The evening of 2026-12-03**: titles end "in the" one of the case's areas, never the
+  find's (`titleWithArea`), at most 42 characters in every language, and the build makes
+  every title of a mode different (`distinctTitles`, the Detective levels in order); the
+  fence lies only across (GEN-046); the round 7 kinds and the hedges joined their rooms.
+  The Very hard seeds of every place whose draws changed were searched again, six at once,
+  40 seconds a seed (`*_reseed_fence_2026-12-03.txt`, 615, 670 and 587 s; then
+  `*_reseed_hedge_2026-12-03.txt` for the places that got the hedge): 31 Detective, 29
+  Cats and 34 Christmas slots of a hundred are moved on. The packs are built in one run
+  (`dart run tool/generate_cases.dart`), so that each Detective level sees the titles of
+  the levels before it; `--only=<level>` reads them from the shipped packs.

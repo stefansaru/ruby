@@ -445,7 +445,11 @@ void main() {
 
     test('GEN-019 a statement that could be left out is reported', () {
       // Turning an extra into a clue gives a clue the case does not need.
-      final text = casePacks['tutorial']!.first;
+      // The first case with an extra (since 2026-12-03 tutorial-001 has
+      // none).
+      final text = casePacks['tutorial']!.firstWhere(
+        (String t) => t.contains('\nextra '),
+      );
       final padded = text.replaceFirst('\nextra ', '\nclue ');
       expect(padded, isNot(text));
       expect(checkShipped(padded, Tier.tutorial), contains('is not needed'));

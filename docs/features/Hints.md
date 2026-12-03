@@ -205,6 +205,14 @@ her elsewhere." The hint lifts nobody.
    *Why:* the game has no energy and no coins (Monetisation.md rules 3 and 8).
    If the owner later decides to sell something hint-like, this rule is
    reworded first.
+7. **A hint rests only on the statements on the cards, never on an extra**
+   (GEN-065, 2026-12-03): every step cites a shown statement or a rule, and
+   the hint and its walk are the same whether the player has opened every
+   lightbulb or none. *Why:* the owner met a hint citing Bea's "only she was
+   beside a rug" with Bea's card scrolled away, and asked whether it was an
+   extra the player had not asked for (`input/problem57.jpeg`,
+   `problem58.jpeg`); it was on her card, and now a test over every case of
+   every pack, the lessons and the books holds it.
 
 ### Where it is in the code
 

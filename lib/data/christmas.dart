@@ -9,9 +9,10 @@
 /// Village), the four winter places that waited for their drawings
 /// (re-audited against the rulings of 2026-12-02, places spec 2.4), and
 /// four Detective places in winter (Grandma's House, Snow Train, Winter
-/// Park, School). The kinds not drawn yet (toboggan, snow bank, ice
-/// sculpture, feed bin, tool bench, coal heap) wait in `awaited` and
-/// `awaits` (GEN-064).
+/// Park, School). The kinds not drawn in every way they lie yet (the
+/// toboggan, the feed bin) wait in `awaited` and `awaits` (GEN-064); the
+/// snow bank, tool bench, drying rack, ice sculpture and coal heap are
+/// kinds since 2026-12-03.
 library;
 
 import 'cats.dart';
@@ -102,7 +103,7 @@ const List<SettingDef> christmasSettings = <SettingDef>[
       KindSpec('u', 'corner sofa', sit: true, shape: Shape.ell),
       KindSpec('d', 'long table', sit: false, shape: Shape.two),
       KindSpec('h', 'bookcase', sit: false, shape: Shape.two),
-      KindSpec('p', 'fence', sit: false, shape: Shape.three, also: Shape.ell),
+      KindSpec('p', 'fence', sit: false, shape: Shape.three),
       KindSpec('i', 'sofa', sit: true, shape: Shape.two),
       KindSpec('m', 'hedge', sit: false, shape: Shape.two, also: Shape.ell),
       KindSpec('q', 'long sofa', sit: true, shape: Shape.three),
@@ -132,7 +133,7 @@ const List<SettingDef> christmasSettings = <SettingDef>[
     <String>['Toy Floor', 'Packing Floor'],
     <AreaSpec>[
       AreaSpec('Toy Bench', 'wukbo3', must: 'w', grid: 0),
-      AreaSpec('Paint Room', 'ubjwo3', must: 'j', grid: 0),
+      AreaSpec('Paint Room', 'ubjwo34', must: 'j', grid: 0),
       AreaSpec('Wrapping Room', 'tukrpbo', must: 'k', grid: 1),
       AreaSpec('Store Room', 'skqyhm'),
       AreaSpec('Mail Room', 'dcb2ko1', must: '2', grid: 1),
@@ -170,6 +171,9 @@ const List<SettingDef> christmasSettings = <SettingDef>[
       KindSpec('2', 'postbox', sit: false),
       KindSpec('1', 'service counter', sit: false, shape: Shape.two),
       KindSpec('3', 'work table', sit: false, shape: Shape.two),
+      // Drawn lying on 2026-12-02 night (docs/Art.md 12.25), for the Paint
+      // Room it was asked for.
+      KindSpec('4', 'drying rack', sit: false, shape: Shape.two),
     ],
     <String>[],
     christmas: true,
@@ -181,13 +185,12 @@ const List<SettingDef> christmasSettings = <SettingDef>[
     <AreaSpec>[
       AreaSpec(
         'Stalls',
-        'hqtfa',
+        'hqtfaz',
         must: 'ht',
-        awaits: 'z',
         grid: 0,
         namesGrid: true,
       ),
-      AreaSpec('Hay Loft', 'hqas', must: 'h', awaits: 'z'),
+      AreaSpec('Hay Loft', 'hqasz', must: 'h'),
       AreaSpec('Tack Room', 'uqbcvw'),
       AreaSpec('Sleigh Shed', 'gqapjku', must: 'g'),
       AreaSpec(
@@ -198,7 +201,7 @@ const List<SettingDef> christmasSettings = <SettingDef>[
         grid: 1,
         namesGrid: true,
       ),
-      AreaSpec('Frozen Pond', 'inrxy', must: 'ixr', awaits: '0', indoor: false),
+      AreaSpec('Frozen Pond', 'inrxy0', must: 'ixr', indoor: false),
       AreaSpec('Pine Wood', 'onfmpge', must: 'e', indoor: false),
     ],
     <KindSpec>[
@@ -211,7 +214,7 @@ const List<SettingDef> christmasSettings = <SettingDef>[
       KindSpec('n', 'snow pile', sit: false),
       KindSpec('i', 'ice hole', sit: false),
       KindSpec('o', 'log', sit: true),
-      KindSpec('f', 'fence', sit: false, shape: Shape.three, also: Shape.ell),
+      KindSpec('f', 'fence', sit: false, shape: Shape.three),
       KindSpec('b', 'long bench', sit: true, shape: Shape.three),
       KindSpec('d', 'hedge', sit: false, shape: Shape.two, also: Shape.ell),
       KindSpec('w', 'wardrobe', sit: false, shape: Shape.two),
@@ -227,13 +230,13 @@ const List<SettingDef> christmasSettings = <SettingDef>[
       KindSpec('e', 'pine tree', sit: false),
       KindSpec('y', 'sledge', sit: true),
       KindSpec('s', 'haystack', sit: true, shape: Shape.two),
+      // Drawn on 2026-12-02 night (docs/Art.md 12.25), out of `awaited`.
+      KindSpec('0', 'snow bank', sit: false, shape: Shape.two),
+      // Drawn lying on 2026-12-03 (input/new17), out of `awaited`.
+      KindSpec('z', 'feed bin', sit: false, shape: Shape.two),
     ],
     <String>[],
     christmas: true,
-    awaited: <KindSpec>[
-      KindSpec('z', 'feed bin', sit: false, shape: Shape.two),
-      KindSpec('0', 'snow bank', sit: false, shape: Shape.two),
-    ],
   ),
   SettingDef(
     'village',
@@ -244,7 +247,7 @@ const List<SettingDef> christmasSettings = <SettingDef>[
       AreaSpec('Square', 'xjlmw6ig', indoor: false),
       AreaSpec('Bakery', 'tcsouzh36', must: 'ouz3'),
       AreaSpec('Post Office', 'dckwe65', must: 'e'),
-      AreaSpec('Ice Rink', 'jn', awaits: '289', indoor: false),
+      AreaSpec('Ice Rink', 'jn892', indoor: false),
       AreaSpec('Snowy Lane', 'nlgpi047j', indoor: false),
       // The pool table left the Inn on 2026-12-02 to free a code for the
       // ice kinds (the places spec, 2.1: 36 codes a place at most).
@@ -269,7 +272,7 @@ const List<SettingDef> christmasSettings = <SettingDef>[
       KindSpec('f', 'fireplace', sit: false),
       KindSpec('r', 'rug', sit: true),
       KindSpec('u', 'counter', sit: false, shape: Shape.two),
-      KindSpec('p', 'fence', sit: false, shape: Shape.three, also: Shape.ell),
+      KindSpec('p', 'fence', sit: false, shape: Shape.three),
       KindSpec('h', 'long table', sit: false, shape: Shape.two),
       KindSpec('b', 'corner sofa', sit: true, shape: Shape.ell),
       KindSpec('i', 'hedge', sit: false, shape: Shape.two, also: Shape.ell),
@@ -284,14 +287,15 @@ const List<SettingDef> christmasSettings = <SettingDef>[
       KindSpec('e', 'postbox', sit: false),
       KindSpec('7', 'pine tree', sit: false),
       KindSpec('5', 'service counter', sit: false, shape: Shape.two),
+      // Drawn on 2026-12-02 night (docs/Art.md 12.25), out of `awaited`.
+      KindSpec('8', 'snow bank', sit: false, shape: Shape.two),
+      // Drawn in every way it lies on 2026-12-03 (docs/Art.md 12.27).
+      KindSpec('9', 'ice sculpture', sit: false, shape: Shape.two),
+      // Drawn lying on 2026-12-03 (input/new17), out of `awaited`.
+      KindSpec('2', 'toboggan', sit: true, shape: Shape.two),
     ],
     <String>[],
     christmas: true,
-    awaited: <KindSpec>[
-      KindSpec('2', 'toboggan', sit: true, shape: Shape.two),
-      KindSpec('8', 'snow bank', sit: false, shape: Shape.two),
-      KindSpec('9', 'ice sculpture', sit: false, shape: Shape.two),
-    ],
   ),
   SettingDef(
     'wintertown',
@@ -334,7 +338,7 @@ const List<SettingDef> christmasSettings = <SettingDef>[
       KindSpec('0', 'corner bench', sit: true, shape: Shape.ell),
       KindSpec('i', 'sledge', sit: true),
       KindSpec('j', 'pine tree', sit: false),
-      KindSpec('1', 'fence', sit: false, shape: Shape.three, also: Shape.ell),
+      KindSpec('1', 'fence', sit: false, shape: Shape.three),
       KindSpec('2', 'piano', sit: false, shape: Shape.two),
     ],
     <String>[],
@@ -345,7 +349,7 @@ const List<SettingDef> christmasSettings = <SettingDef>[
     'Winter City',
     <String>['Uptown', 'Downtown'],
     <AreaSpec>[
-      AreaSpec('Skating Rink', 'sn', awaits: 'jkm', indoor: false),
+      AreaSpec('Skating Rink', 'snkmj', indoor: false),
       AreaSpec('Bus Stop', 'blnpqt', must: 'p', indoor: false),
       AreaSpec('Department Store', 'facuwxh', must: 'wx'),
       AreaSpec('Avenue', 'elgyq', indoor: false),
@@ -360,7 +364,7 @@ const List<SettingDef> christmasSettings = <SettingDef>[
       KindSpec('l', 'lantern', sit: false),
       KindSpec('p', 'bus', sit: true, shape: Shape.three),
       KindSpec('q', 'long bench', sit: true, shape: Shape.three),
-      KindSpec('t', 'fence', sit: false, shape: Shape.three, also: Shape.ell),
+      KindSpec('t', 'fence', sit: false, shape: Shape.three),
       KindSpec('f', 'fir tree', sit: false),
       KindSpec('a', 'armchair', sit: true),
       KindSpec('c', 'sack', sit: false),
@@ -382,14 +386,15 @@ const List<SettingDef> christmasSettings = <SettingDef>[
       KindSpec('2', 'suitcase', sit: false),
       KindSpec('3', 'trunk', sit: false),
       KindSpec('4', 'barrier', sit: false, shape: Shape.three),
+      // Drawn on 2026-12-02 night (docs/Art.md 12.25), out of `awaited`.
+      KindSpec('k', 'snow bank', sit: false, shape: Shape.two),
+      // Drawn in every way it lies on 2026-12-03 (docs/Art.md 12.27).
+      KindSpec('m', 'ice sculpture', sit: false, shape: Shape.two),
+      // Drawn lying on 2026-12-03 (input/new17), out of `awaited`.
+      KindSpec('j', 'toboggan', sit: true, shape: Shape.two),
     ],
     <String>[],
     christmas: true,
-    awaited: <KindSpec>[
-      KindSpec('j', 'toboggan', sit: true, shape: Shape.two),
-      KindSpec('k', 'snow bank', sit: false, shape: Shape.two),
-      KindSpec('m', 'ice sculpture', sit: false, shape: Shape.two),
-    ],
   ),
   SettingDef(
     'ski',
@@ -408,7 +413,7 @@ const List<SettingDef> christmasSettings = <SettingDef>[
       KindSpec('s', 'sledge', sit: true),
       KindSpec('n', 'snow pile', sit: false),
       KindSpec('j', 'pine tree', sit: false),
-      KindSpec('d', 'fence', sit: false, shape: Shape.three, also: Shape.ell),
+      KindSpec('d', 'fence', sit: false, shape: Shape.three),
       KindSpec('h', 'barrier', sit: false, shape: Shape.three),
       KindSpec('k', 'fallen tree', sit: true, shape: Shape.three),
       KindSpec('b', 'bench', sit: true),
@@ -442,7 +447,7 @@ const List<SettingDef> christmasSettings = <SettingDef>[
     'Frozen Lake',
     <String>['North Shore', 'South Shore'],
     <AreaSpec>[
-      AreaSpec('Open Ice', 'isnhj', must: 'i', awaits: 'kp', indoor: false),
+      AreaSpec('Open Ice', 'isnhjpk', must: 'i', indoor: false),
       AreaSpec('Fishing Hut', 'tocaqrv'),
       AreaSpec('Jetty', 'blcqvw', indoor: false),
       AreaSpec('Shore', 'gndexrw', indoor: false),
@@ -465,7 +470,7 @@ const List<SettingDef> christmasSettings = <SettingDef>[
       KindSpec('v', 'corner bench', sit: true, shape: Shape.ell),
       KindSpec('b', 'bench', sit: true),
       KindSpec('l', 'lantern', sit: false),
-      KindSpec('w', 'fence', sit: false, shape: Shape.three, also: Shape.ell),
+      KindSpec('w', 'fence', sit: false, shape: Shape.three),
       KindSpec('g', 'log', sit: true),
       KindSpec('d', 'pine tree', sit: false),
       KindSpec('e', 'sleigh', sit: true, shape: Shape.two),
@@ -482,13 +487,13 @@ const List<SettingDef> christmasSettings = <SettingDef>[
       KindSpec('4', 'corner sofa', sit: true, shape: Shape.ell),
       KindSpec('5', 'long rug', sit: true, shape: Shape.three),
       KindSpec('6', 'long table', sit: false, shape: Shape.two),
+      // Drawn on 2026-12-02 night (docs/Art.md 12.25), out of `awaited`.
+      KindSpec('p', 'snow bank', sit: false, shape: Shape.two),
+      // Drawn lying on 2026-12-03 (input/new17), out of `awaited`.
+      KindSpec('k', 'toboggan', sit: true, shape: Shape.two),
     ],
     <String>[],
     christmas: true,
-    awaited: <KindSpec>[
-      KindSpec('k', 'toboggan', sit: true, shape: Shape.two),
-      KindSpec('p', 'snow bank', sit: false, shape: Shape.two),
-    ],
   ),
   SettingDef(
     'grandma',
@@ -501,7 +506,7 @@ const List<SettingDef> christmasSettings = <SettingDef>[
       AreaSpec('Living Room', 'erm2tlofdguy', must: 'fdg', grid: 0),
       AreaSpec('Hall', 'rpoiwuxq', grid: 1),
       AreaSpec('Snowy Garden', 'c348hij', indoor: false, grid: 0),
-      AreaSpec('Garage', 'av567', must: 'a', awaits: '9', grid: 0),
+      AreaSpec('Garage', 'av5679', must: 'a', grid: 0),
     ],
     <KindSpec>[
       KindSpec('c', 'chair', sit: true),
@@ -533,60 +538,56 @@ const List<SettingDef> christmasSettings = <SettingDef>[
       KindSpec('4', 'snow pile', sit: false),
       KindSpec('8', 'sledge', sit: true),
       KindSpec('h', 'hedge', sit: false, shape: Shape.two, also: Shape.ell),
-      KindSpec('j', 'fence', sit: false, shape: Shape.three, also: Shape.ell),
+      KindSpec('j', 'fence', sit: false, shape: Shape.three),
       KindSpec('a', 'car', sit: true, shape: Shape.two),
       KindSpec('v', 'ladder', sit: false, shape: Shape.three),
       KindSpec('5', 'crate', sit: false),
       KindSpec('6', 'bin', sit: false),
       KindSpec('7', 'paint pot', sit: false),
+      // Drawn lying on 2026-12-02 night (docs/Art.md 12.25).
+      KindSpec('9', 'tool bench', sit: false, shape: Shape.two),
     ],
     <String>[],
     christmas: true,
-    awaited: <KindSpec>[
-      KindSpec('9', 'tool bench', sit: false, shape: Shape.two),
-    ],
   ),
   SettingDef(
     'snowtrain',
     'Snow Train',
     <String>['Front Cars', 'Rear Cars'],
     <AreaSpec>[
-      AreaSpec('Engine', 'cnpim', must: 'i', awaits: 'q', grid: 0),
-      AreaSpec('First Class', 'ctrlsofa', must: 'cof'),
-      AreaSpec('Second Class', 'clnaj', must: 'cnj'),
-      AreaSpec('Dining Car', 'ctrsugej', must: 'tg'),
-      AreaSpec('Sleeper', 'brlwa', must: 'b'),
-      AreaSpec('Luggage Car', 'klvndh', must: 'klv'),
+      // No sofa, double bed, rug or long wooden bench in a train (owner,
+      // 2026-12-03, problems 52 and 60); as in the Train (settings.dart):
+      // the train's own objects, drawn the same day ([trainKinds]).
+      AreaSpec('Engine', 'cpimq', must: 'i', grid: 0),
+      AreaSpec('First Class', 'ctlshyz', must: 'cy'),
+      AreaSpec('Second Class', 'cljyz', must: 'cjy'),
+      AreaSpec('Dining Car', 'ctsugejr', must: 'tgr'),
+      AreaSpec('Sleeper', 'xlwz', must: 'x'),
+      AreaSpec('Luggage Car', 'klvdhz', must: 'klvz'),
     ],
     <KindSpec>[
       KindSpec('c', 'seat', sit: true),
-      KindSpec('n', 'long bench', sit: true, shape: Shape.three),
       KindSpec('p', 'log pile', sit: false, shape: Shape.three),
       KindSpec('i', 'stove', sit: false),
       KindSpec('m', 'crate', sit: false),
       KindSpec('t', 'table', sit: false),
-      KindSpec('r', 'rug', sit: true),
       KindSpec('l', 'suitcase', sit: false),
       KindSpec('s', 'fir tree', sit: false),
-      KindSpec('o', 'long sofa', sit: true, shape: Shape.three),
-      KindSpec('f', 'sofa', sit: true, shape: Shape.two),
-      KindSpec('a', 'long rug', sit: true, shape: Shape.three),
       KindSpec('j', 'corner bench', sit: true, shape: Shape.ell),
       KindSpec('u', 'counter', sit: false, shape: Shape.two),
       KindSpec('g', 'long table', sit: false, shape: Shape.two),
       KindSpec('e', 'corner counter', sit: false, shape: Shape.ell),
-      KindSpec('b', 'bed', sit: true, shape: Shape.two),
       KindSpec('w', 'wardrobe', sit: false, shape: Shape.two),
       KindSpec('k', 'trunk', sit: false),
       KindSpec('v', 'sack', sit: false),
       KindSpec('d', 'ladder', sit: false, shape: Shape.three),
       KindSpec('h', 'clothes rack', sit: false, shape: Shape.two),
+      // Drawn in every way it lies on 2026-12-03 (docs/Art.md 12.27).
+      KindSpec('q', 'coal heap', sit: false, shape: Shape.two),
+      ...trainKinds,
     ],
     <String>[],
     christmas: true,
-    awaited: <KindSpec>[
-      KindSpec('q', 'coal heap', sit: false, shape: Shape.two),
-    ],
   ),
   SettingDef(
     'winterpark',
@@ -594,10 +595,10 @@ const List<SettingDef> christmasSettings = <SettingDef>[
     <String>['North Park', 'South Park'],
     <AreaSpec>[
       AreaSpec('Snowy Lawn', 'nbdhla', indoor: false),
-      AreaSpec('Playground', 'nwlasg', must: 'wsg', indoor: false),
-      AreaSpec('Frozen Pond', 'deiqf', must: 'eiq', awaits: 'm', indoor: false),
+      AreaSpec('Playground', 'nwlasgh', must: 'wsg', indoor: false),
+      AreaSpec('Frozen Pond', 'deiqfm', must: 'eiq', indoor: false),
       AreaSpec('Snowy Path', 'npbhla', indoor: false),
-      AreaSpec('Sledge Hill', 'fdbavx', must: 'f', awaits: 'u', indoor: false),
+      AreaSpec('Sledge Hill', 'fdbavxhu', must: 'f', indoor: false),
       AreaSpec('Cafe', 'tckorj', must: 'tkor'),
     ],
     <KindSpec>[
@@ -606,7 +607,7 @@ const List<SettingDef> christmasSettings = <SettingDef>[
       KindSpec('d', 'snow pile', sit: false),
       KindSpec('h', 'hedge', sit: false, shape: Shape.two, also: Shape.ell),
       KindSpec('l', 'long bench', sit: true, shape: Shape.three),
-      KindSpec('a', 'fence', sit: false, shape: Shape.three, also: Shape.ell),
+      KindSpec('a', 'fence', sit: false, shape: Shape.three),
       KindSpec('w', 'swing', sit: true),
       KindSpec('s', 'slide', sit: true, shape: Shape.two),
       KindSpec('g', 'seesaw', sit: true, shape: Shape.two),
@@ -623,13 +624,13 @@ const List<SettingDef> christmasSettings = <SettingDef>[
       KindSpec('o', 'long table', sit: false, shape: Shape.two),
       KindSpec('r', 'corner counter', sit: false, shape: Shape.ell),
       KindSpec('j', 'corner bench', sit: true, shape: Shape.ell),
+      // Drawn on 2026-12-02 night (docs/Art.md 12.25), out of `awaited`.
+      KindSpec('m', 'snow bank', sit: false, shape: Shape.two),
+      // Drawn lying on 2026-12-03 (input/new17), out of `awaited`.
+      KindSpec('u', 'toboggan', sit: true, shape: Shape.two),
     ],
     <String>[],
     christmas: true,
-    awaited: <KindSpec>[
-      KindSpec('m', 'snow bank', sit: false, shape: Shape.two),
-      KindSpec('u', 'toboggan', sit: true, shape: Shape.two),
-    ],
   ),
   SettingDef(
     'school_xmas',
@@ -669,7 +670,7 @@ const List<SettingDef> christmasSettings = <SettingDef>[
       KindSpec('z', 'sledge', sit: true),
       KindSpec('i', 'bin', sit: false),
       KindSpec('h', 'hedge', sit: false, shape: Shape.two, also: Shape.ell),
-      KindSpec('f', 'fence', sit: false, shape: Shape.three, also: Shape.ell),
+      KindSpec('f', 'fence', sit: false, shape: Shape.three),
     ],
     <String>[],
     christmas: true,

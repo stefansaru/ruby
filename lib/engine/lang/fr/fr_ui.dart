@@ -25,10 +25,11 @@ const Map<String, (String, String, String)> _oneForms =
       'suivante': ('la personne suivante', 'le chat suivant', "l'ami suivant"),
       'UneSeule': ('Une seule personne', 'Un seul chat', 'Un seul ami'),
       'uneAutre': ('une autre', 'un autre', 'un autre'),
-      // Whom a statement counts as a man: "homme" of people, "mâle" of
-      // cats, "garçon" at Christmas (owner, 2026-12-01).
-      'homme': ('homme', 'mâle', 'garçon'),
-      'lHomme': ("l'homme", 'le mâle', 'le garçon'),
+      // Whom a statement counts as a man: "homme" of people, "matou" of
+      // cats (owner, 2026-12-03; "mâle" until then), "garçon" at
+      // Christmas (owner, 2026-12-01).
+      'homme': ('homme', 'matou', 'garçon'),
+      'lHomme': ("l'homme", 'le matou', 'le garçon'),
       // Whom the rule against touching speaks of. It binds the mouse too,
       // so with the cats it names no cat (2026-12-01).
       'personne': ('personne', 'aucun', 'personne'),
@@ -42,8 +43,8 @@ const Map<String, (String, String, String)> _onesForms =
       'les': ('les personnes', 'les chats', 'les amis'),
       'Les': ('Les personnes', 'Les chats', 'Les amis'),
       'Certaines': ('Certaines personnes', 'Certains chats', 'Certains amis'),
-      'hommes': ('hommes', 'mâles', 'garçons'),
-      'femmes': ('femmes', 'femelles', 'filles'),
+      'hommes': ('hommes', 'matous', 'garçons'),
+      'femmes': ('femmes', 'chattes', 'filles'),
     };
 
 mixin FrUi on WordingBase, FrCommon {
@@ -86,8 +87,10 @@ mixin FrUi on WordingBase, FrCommon {
       Mode.cat => ('chat', people - 1),
       Mode.christmas => ('ami', people - 1),
     };
-    return '${name(NameKind.place, place)}  ·  $size  ·  $n '
-        '${n > 1 ? '${one}s' : one}';
+    return frTypo(
+      '${name(NameKind.place, place)}  ·  $size  ·  $n '
+      '${n > 1 ? '${one}s' : one}',
+    );
   }
 
   @override
@@ -105,6 +108,8 @@ mixin FrUi on WordingBase, FrCommon {
   String get gridNumbersLabel => 'Numéros de la grille';
   @override
   String get soundLabel => 'Son';
+  @override
+  String get vibrationLabel => 'Vibration';
   @override
   String get licensesLabel => 'Licences';
 
@@ -157,7 +162,15 @@ mixin FrUi on WordingBase, FrCommon {
   String get backToList => 'Retour à la liste';
 
   @override
-  String get walkSkip => 'Passer';
+  String get walkStart => 'Commencer le tutoriel';
+  @override
+  String get walkResume => 'Reprendre le tutoriel';
+  @override
+  String get lastLessonLine => 'C’était la dernière leçon.';
+  @override
+  String get backToCases => 'Retour aux enquêtes';
+  @override
+  String get replayLesson => 'Rejouer la leçon';
   @override
   String get walkNext => 'Suivant';
   @override
@@ -223,10 +236,14 @@ mixin FrUi on WordingBase, FrCommon {
   @override
   Set<String> get sameAsEnglish => const <String>{
     'Ruby Detective Sudoku',
+    // The object, the same word in French (2026-12-03).
+    'stalagmites',
     'Menu',
     'Normal',
     'Expert',
     'Licences',
+    // The menu entry, the same word in French (2026-12-03, APP-UX-018).
+    'Vibration',
     'Hall',
     'Bar',
     'Suite',
@@ -280,7 +297,7 @@ mixin FrUi on WordingBase, FrCommon {
     final fem = person.gender == Gender.female;
     return switch (form) {
       null => who,
-      'de' => '${frDe(who)}$who',
+      'de' => '${frDeName(who)}$who',
       'que' => '${frQue(who)}$who',
       'e' => fem ? 'e' : '',
       'il' => fem ? 'elle' : 'il',
@@ -329,12 +346,14 @@ mixin FrUi on WordingBase, FrCommon {
           'de' => '${silent.du}${silent.word}',
           'a' => '${silent.au}${silent.word}',
           'e' => '${silent.fem ? 'e' : ''}${many ? 's' : ''}',
-          'il' => many
-              ? (silent.fem ? 'elles' : 'ils')
-              : (silent.fem ? 'elle' : 'il'),
-          'Il' => many
-              ? (silent.fem ? 'Elles' : 'Ils')
-              : (silent.fem ? 'Elle' : 'Il'),
+          'il' =>
+            many
+                ? (silent.fem ? 'elles' : 'ils')
+                : (silent.fem ? 'elle' : 'il'),
+          'Il' =>
+            many
+                ? (silent.fem ? 'Elles' : 'Ils')
+                : (silent.fem ? 'Elle' : 'Il'),
           'le' => many ? 'les' : (silent.fem ? 'la' : 'le'),
           _ => null,
         };

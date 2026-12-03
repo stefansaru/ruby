@@ -54,6 +54,9 @@ abstract final class UiArt {
   static const String soundOff = 'icon_sound_off';
   static const String soundOn = 'icon_sound_on';
 
+  /// Not drawn yet (2026-12-03): Material's vibration icon stands in.
+  static const String vibration = 'icon_vibration';
+
   /// Not drawn yet (2026-12-02): `PixelUndo` stands in.
   static const String undo = 'icon_undo';
   static const String zoomReset = 'icon_zoom_reset';
@@ -94,6 +97,14 @@ abstract final class UiArt {
   static const double glassSide = 2;
   static const double glassLens = 0.35;
   static const double glassClear = 0.55;
+
+  /// The outer edge of the drawing's ring, from the middle of its lens, and
+  /// how far its handle reaches across and down from there, in squares
+  /// (measured on `assets/art/ui/magnifier.png`, 2026-12-03: the ring ends
+  /// 85 pixels from the middle of the lens of a 256-pixel image that
+  /// stands for two squares; the handle ends at its far corner).
+  static const double glassRing = 0.665;
+  static const double glassHandle = 2 * (1 - glassLens);
 
   /// How large a panel's pixels are drawn: a third, so that a 192 pixel
   /// panel's border is about as thick on screen as a drawn pixel of the
@@ -600,22 +611,32 @@ class PixelAppBar extends StatelessWidget implements PreferredSizeWidget {
       // One panel under the band and the bar together, so that the wood
       // is one piece; the band under the phone's own bar.
       final top = MediaQuery.paddingOf(context).top;
-      return CustomPaint(
-        painter: _PanelPainter(image, insets),
-        child: Column(
-          mainAxisSize: MainAxisSize.min,
-          crossAxisAlignment: CrossAxisAlignment.stretch,
-          children: <Widget>[
-            SizedBox(height: top),
-            SizedBox(
-              height: band,
-              child: BarOrnaments(look: look!),
-            ),
-            SizedBox(
-              height: kToolbarHeight + (bottom?.preferredSize.height ?? 0),
-              child: bar,
-            ),
-          ],
+      final shown = look!;
+      // Christmas's snow lies under the phone's own bar: its icons turn
+      // dark there (owner, 2026-12-03: "white snow above the garland").
+      final snowy =
+          shown.snow &&
+          (topOf(art, shown) != null ||
+              ornamentAt(art, shown, OrnamentSpot.barStrip) != null);
+      return AnnotatedRegion<SystemUiOverlayStyle>(
+        value: snowy ? SystemUiOverlayStyle.dark : SystemUiOverlayStyle.light,
+        child: CustomPaint(
+          painter: _PanelPainter(image, insets),
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: <Widget>[
+              SizedBox(height: top),
+              SizedBox(
+                height: band,
+                child: BarOrnaments(look: shown, above: top),
+              ),
+              SizedBox(
+                height: kToolbarHeight + (bottom?.preferredSize.height ?? 0),
+                child: bar,
+              ),
+            ],
+          ),
         ),
       );
     },
@@ -641,10 +662,28 @@ class PixelAppBar extends StatelessWidget implements PreferredSizeWidget {
 /// carries it (`themeFor`); a missing ornament leaves its place empty.
 ModeLook lookFor(Mode mode, Art? art) {
   final look = ModeLook.named(mode.name);
-  final drawn = OrnamentSpot.values.any(
-    (OrnamentSpot s) => s.onBar && ornamentAt(art, look, s) != null,
-  );
+  final drawn =
+      topOf(art, look) != null ||
+      OrnamentSpot.values.any(
+        (OrnamentSpot s) => s.onBar && ornamentAt(art, look, s) != null,
+      );
   return look.copyWith(band: drawn ? ModeLook.bandHeight : 0);
+}
+
+/// The drawing of the top of [look]'s bar (`ui/top_cat` ...), or null
+/// while it is not drawn (owner, 2026-12-03; APP-UX-015).
+ui.Image? topOf(Art? art, ModeLook look) {
+  final name = look.top;
+  return name == null ? null : art?.ui_(name);
+}
+
+/// The ornament of the band at [spot], unless [look]'s top takes its place
+/// (Christmas's snow, the strip of snow).
+(ui.Image, OrnamentSize)? _bandAt(Art? art, ModeLook look, OrnamentSpot spot) {
+  if (look.topHides.contains(spot) && (topOf(art, look) != null || look.snow)) {
+    return null;
+  }
+  return ornamentAt(art, look, spot);
 }
 
 /// How large an ornament's pixels are drawn on the bar: a quarter, near
@@ -656,38 +695,99 @@ const double barOrnamentScale = 1 / 4;
 /// the art has them: the strip along it, the garland repeated along it,
 /// a piece at the left end and one in the middle. Still, untouchable and
 /// silent: a decoration, not a control (APP-UX-015).
+///
+/// Under them the top of the bar (owner, 2026-12-03, problems 55 and 56):
+/// the mode's top strip repeated along the band (the detective's hat and
+/// glass in its middle), or Christmas's snow, which also covers the
+/// [above] pixels over the band (the phone's own bar).
 class BarOrnaments extends StatelessWidget {
-  const BarOrnaments({required this.look, super.key});
+  const BarOrnaments({required this.look, this.above = 0, super.key});
 
   final ModeLook look;
+  final double above;
 
   @override
   Widget build(BuildContext context) => ValueListenableBuilder<Art?>(
     valueListenable: Art.loaded,
-    builder: (context, art, _) => IgnorePointer(
-      child: ExcludeSemantics(
-        child: CustomPaint(
-          key: const ValueKey<String>('bar-ornaments'),
-          painter: _BarOrnamentPainter(
-            strip: ornamentAt(art, look, OrnamentSpot.barStrip),
-            garland: ornamentAt(art, look, OrnamentSpot.barGarland),
-            left: ornamentAt(art, look, OrnamentSpot.barLeft),
-            middle: ornamentAt(art, look, OrnamentSpot.barMiddle),
+    builder: (context, art, _) {
+      final top = topOf(art, look);
+      // The snow of the strip, when Christmas's own drawing is missing.
+      final snowFrom = look.snow && top == null
+          ? ornamentAt(art, look, OrnamentSpot.barStrip)?.$1
+          : null;
+      return IgnorePointer(
+        child: ExcludeSemantics(
+          child: CustomPaint(
+            key: const ValueKey<String>('bar-ornaments'),
+            painter: _BarOrnamentPainter(
+              top: top,
+              mark: top == null || look.mark == null
+                  ? null
+                  : art?.ui_(look.mark!),
+              snow: look.snow,
+              snowFrom: snowFrom,
+              above: above,
+              strip: _bandAt(art, look, OrnamentSpot.barStrip),
+              garland: _bandAt(art, look, OrnamentSpot.barGarland),
+              left: _bandAt(art, look, OrnamentSpot.barLeft),
+              middle: _bandAt(art, look, OrnamentSpot.barMiddle),
+            ),
+            child: const SizedBox.expand(),
           ),
-          child: const SizedBox.expand(),
         ),
-      ),
-    ),
+      );
+    },
   );
 }
 
-class _BarOrnamentPainter extends CustomPainter {
-  const _BarOrnamentPainter({this.strip, this.garland, this.left, this.middle});
+/// The rows of `snow_cap` that are snow (its outline above and its log
+/// below left out; measured 2026-12-03): plain white from [snowPlain] down,
+/// its scalloped edge to [snowEdge], in pixels of the drawing.
+const double snowPlain = 12;
+const double snowEdge = 50;
 
+/// The white of that snow, for the plain part above its edge.
+const Color snowWhite = Color(0xFFE6FBF7);
+
+class _BarOrnamentPainter extends CustomPainter {
+  const _BarOrnamentPainter({
+    this.top,
+    this.mark,
+    this.snow = false,
+    this.snowFrom,
+    this.above = 0,
+    this.strip,
+    this.garland,
+    this.left,
+    this.middle,
+  });
+
+  final ui.Image? top;
+  final ui.Image? mark;
+  final bool snow;
+  final ui.Image? snowFrom;
+  final double above;
   final (ui.Image, OrnamentSize)? strip;
   final (ui.Image, OrnamentSize)? garland;
   final (ui.Image, OrnamentSize)? left;
   final (ui.Image, OrnamentSize)? middle;
+
+  /// The strip [image] repeated whole along [to] at its height: as many
+  /// as fit at about their size, a little wider or narrower so that they
+  /// meet its ends (as the garland).
+  static void _repeat(Canvas canvas, ui.Image image, Rect to, Paint paint) {
+    final w = image.width * to.height / image.height;
+    final n = math.max(1, (to.width / w).round());
+    final each = to.width / n;
+    for (var i = 0; i < n; i++) {
+      canvas.drawImageRect(
+        image,
+        Rect.fromLTWH(0, 0, image.width.toDouble(), image.height.toDouble()),
+        Rect.fromLTWH(to.left + i * each, to.top, each, to.height),
+        paint,
+      );
+    }
+  }
 
   @override
   void paint(Canvas canvas, Size size) {
@@ -695,6 +795,51 @@ class _BarOrnamentPainter extends CustomPainter {
     final paint = Paint()..filterQuality = UiArt.panelFilter;
     Rect whole(ui.Image image) =>
         Rect.fromLTWH(0, 0, image.width.toDouble(), image.height.toDouble());
+    final top = this.top;
+    // Nothing past the band's ends (the last whole piece of a strip).
+    canvas
+      ..save()
+      ..clipRect(Rect.fromLTRB(0, -above, size.width, size.height));
+    // Christmas: snow from the top of the phone's bar to under the
+    // garland's wire; the others: the band.
+    final topRect = snow
+        ? Rect.fromLTRB(0, -above, size.width, size.height * ModeLook.snowDepth)
+        : Offset.zero & size;
+    if (top != null) {
+      _repeat(canvas, top, topRect, paint);
+      // The detective's hat and glass, in the middle of the band.
+      if (mark case final ui.Image m) {
+        final h = size.height;
+        final w = m.width * h / m.height;
+        canvas.drawImageRect(
+          m,
+          whole(m),
+          Rect.fromLTWH((size.width - w) / 2, 0, w, h),
+          paint,
+        );
+      }
+    } else if (snowFrom case final ui.Image from) {
+      // Made of the strip's snow: plain white, then its scalloped edge
+      // repeated along the bottom at the band's scale.
+      const edge = (snowEdge - snowPlain) * s;
+      canvas.drawRect(
+        Rect.fromLTRB(0, topRect.top, size.width, topRect.bottom - edge + 1),
+        Paint()..color = snowWhite,
+      );
+      // The middle of the strip, whole pieces side by side.
+      const left = 96.0;
+      final right = from.width - 96.0;
+      final source = Rect.fromLTRB(left, snowPlain, right, snowEdge);
+      final w = source.width * s;
+      for (var x = 0.0; x < size.width; x += w) {
+        canvas.drawImageRect(
+          from,
+          source,
+          Rect.fromLTWH(x, topRect.bottom - edge, w, edge),
+          paint,
+        );
+      }
+    }
     final strip = this.strip;
     if (strip != null) {
       // Along the top of the band, its ends drawn, its middle stretched.
@@ -747,33 +892,45 @@ class _BarOrnamentPainter extends CustomPainter {
 
     piece(left, (double w) => 6);
     piece(middle, (double w) => (size.width - w) / 2);
+    canvas.restore();
   }
 
   @override
   bool shouldRepaint(_BarOrnamentPainter old) =>
+      old.top != top ||
+      old.mark != mark ||
+      old.snow != snow ||
+      old.snowFrom != snowFrom ||
+      old.above != above ||
       old.strip?.$1 != strip?.$1 ||
       old.garland?.$1 != garland?.$1 ||
       old.left?.$1 != left?.$1 ||
       old.middle?.$1 != middle?.$1;
 }
 
-/// [child], a card on a panel, with the mode's ornaments on its two top
-/// corners (APP-UX-015): the hint note's at [left] and [right], or the
-/// solved card's. Each is [ModeLook.cornerSize] tall, its corner on the
-/// card's corner, and rises [ModeLook.cornerRise] above it into room left
-/// above the card for it, so that what lies on the card stays in the
-/// card's border. Without a drawn ornament, [child] alone, as before.
+/// A card on a panel, made by [builder], with the mode's ornaments on its
+/// two top corners (APP-UX-015): the hint note's at [left] and [right], or
+/// the solved card's. Each is [ModeLook.cornerSize] tall, its top edge on
+/// the panel's top edge and its outer side on the panel's side (owner,
+/// 2026-12-03, problems 48 and 53: "align them to the panel's corners"):
+/// the panel starts [panelTop] below the top of what [builder] makes (the
+/// card's margin). [builder] is told how much room to add at the top of the
+/// card's content, [ModeLook.cornerRise] while an ornament is drawn, so
+/// that what lies on the card stays clear of it. Without a drawn ornament,
+/// the card alone with no room added, as before.
 class CornerOrnaments extends StatelessWidget {
   const CornerOrnaments({
     required this.left,
     required this.right,
-    required this.child,
+    required this.builder,
+    this.panelTop = 4,
     super.key,
   });
 
   final OrnamentSpot left;
   final OrnamentSpot right;
-  final Widget child;
+  final Widget Function(BuildContext context, double room) builder;
+  final double panelTop;
 
   @override
   Widget build(BuildContext context) => ValueListenableBuilder<Art?>(
@@ -782,7 +939,8 @@ class CornerOrnaments extends StatelessWidget {
       final look = ModeLook.of(context);
       final l = ornamentAt(art, look, left);
       final r = ornamentAt(art, look, right);
-      if (l == null && r == null) return child;
+      if (l == null && r == null) return builder(context, 0);
+      final child = builder(context, ModeLook.cornerRise);
       Widget piece((ui.Image, OrnamentSize) drawn, OrnamentSpot spot) {
         final (image, _) = drawn;
         const size = ModeLook.cornerSize;
@@ -802,13 +960,44 @@ class CornerOrnaments extends StatelessWidget {
       return Stack(
         clipBehavior: Clip.none,
         children: <Widget>[
-          Padding(
-            padding: const EdgeInsets.only(top: ModeLook.cornerRise),
-            child: child,
-          ),
-          if (l != null) Positioned(left: 0, top: 0, child: piece(l, left)),
-          if (r != null) Positioned(right: 0, top: 0, child: piece(r, right)),
+          child,
+          if (l != null)
+            Positioned(left: 0, top: panelTop, child: piece(l, left)),
+          if (r != null)
+            Positioned(right: 0, top: panelTop, child: piece(r, right)),
         ],
+      );
+    },
+  );
+}
+
+/// One of the mode's ornaments at [spot] laid in a card's content, as any
+/// other piece of it is ([ModeLook.solvedInCard]; owner, 2026-12-03,
+/// problem 63): [ModeLook.cornerSize] tall, no touch, nothing read out.
+/// Nothing at all when the mode has none drawn there.
+class CardOrnament extends StatelessWidget {
+  const CardOrnament(this.spot, {super.key});
+
+  final OrnamentSpot spot;
+
+  @override
+  Widget build(BuildContext context) => ValueListenableBuilder<Art?>(
+    valueListenable: Art.loaded,
+    builder: (context, art, _) {
+      final drawn = ornamentAt(art, ModeLook.of(context), spot);
+      if (drawn == null) return const SizedBox.shrink();
+      final (image, _) = drawn;
+      const size = ModeLook.cornerSize;
+      return IgnorePointer(
+        child: ExcludeSemantics(
+          child: RawImage(
+            key: ValueKey<String>('ornament-${spot.name}'),
+            image: image,
+            width: image.width * size / image.height,
+            height: size,
+            filterQuality: UiArt.iconFilter,
+          ),
+        ),
       );
     },
   );

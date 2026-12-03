@@ -336,6 +336,10 @@ abstract class Wording {
 
   /// The checked menu entry that turns the sound effects on and off.
   String get soundLabel;
+
+  /// The checked menu entry, next to [soundLabel], that turns the phone's
+  /// buzz on taps and placements on and off (owner, 2026-12-03; APP-UX-018).
+  String get vibrationLabel;
   String get licensesLabel;
 
   String get randomLabel;
@@ -383,11 +387,27 @@ abstract class Wording {
   String get nextLesson;
   String get backToList;
 
-  /// The buttons of the walkthrough card.
-  String get walkSkip;
+  /// The buttons of a lesson's walkthrough (since 2026-12-03 a strip under
+  /// the top bar, with Previous, Next and an X; APP-GAM-008). Next reads
+  /// [walkYourMove], off, while the step waits for a move.
   String get walkNext;
   String get walkDone;
   String get walkYourMove;
+
+  /// The full-width button under a lesson whose walkthrough was closed:
+  /// [walkResume] when it was closed after its first step (it reopens
+  /// there), else [walkStart] (owner, 2026-12-03; APP-GAM-008).
+  String get walkStart;
+  String get walkResume;
+
+  /// The end of the tutorial (owner, 2026-12-03; tutorial audit B7, A7;
+  /// APP-GAM-008): the line on the last lesson's solved card, "That was
+  /// the last lesson.", and its button, "Back to the cases"; and the
+  /// label of the lesson button once the lesson is finished, "Replay the
+  /// lesson" (it clears the board, so it is not "Start tutorial").
+  String get lastLessonLine;
+  String get backToCases;
+  String get replayLesson;
 
   /// Back in a lesson asks first (owner, 2026-12-02; APP-GAM-008): "Leave
   /// the lesson? You will start it again from the beginning.", and its

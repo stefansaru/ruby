@@ -253,10 +253,10 @@ victim V Vera f
         words.hintTakeOff(c, c.silent, Mode.detective),
         'Take the **ruby** off this square and place it elsewhere.',
       );
-      // The mouse keeps the name of the piece (GEN-059).
+      // The mouse is "the mouse" since 2026-12-03 (GEN-041, audit B1).
       expect(
         words.hintTakeOff(c, c.silent, Mode.cat),
-        'Take **Eva** off this square and place her elsewhere.',
+        'Take the **mouse** off this square and place it elsewhere.',
       );
       expect(
         words.hintTakeOff(c, 1, Mode.detective),
@@ -297,12 +297,12 @@ victim V Vera f
       final pos = solved.solution!;
       expect(
         describeSolved(solved, pos),
-        '**Dan** was the only person with the ruby in the **Hall**. Dan took '
-        'the ruby.',
+        '**Dan** was the only person in the **Hall** with the ruby. Dan took '
+        'it.',
       );
       expect(
         describeSolved(solved, pos, Mode.cat),
-        contains('found the mouse'),
+        contains('with the mouse. Dan found it.'),
       );
       expect(describeSilent(solved, Mode.cat), contains('hidden mouse'));
       for (final mode in Mode.values) {

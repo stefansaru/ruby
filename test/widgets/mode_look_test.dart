@@ -6,13 +6,15 @@
 import 'dart:math' as math;
 import 'dart:ui' as ui;
 
-import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/rendering.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:ruby/engine/model.dart';
 import 'package:ruby/engine/wording.dart';
 import 'package:ruby/main.dart';
 import 'package:ruby/screens/home_screen.dart';
+import 'package:ruby/screens/solved_card.dart';
 import 'package:ruby/services/progress.dart';
 import 'package:ruby/services/store.dart';
 import 'package:ruby/theme/mode_look.dart';
@@ -47,16 +49,60 @@ double _contrast(Color a, Color b) {
 /// A note with the mode's corner ornaments, in the theme of [look].
 Widget _note(ModeLook look) => MaterialApp(
   theme: themeFor(look),
-  home: const Scaffold(
+  home: Scaffold(
     body: Center(
       child: CornerOrnaments(
         left: OrnamentSpot.noteLeft,
         right: OrnamentSpot.noteRight,
-        child: SizedBox(width: 300, height: 100, child: Text('note')),
+        builder: (context, room) => Padding(
+          padding: const EdgeInsets.symmetric(vertical: 4),
+          child: SizedBox(
+            key: const ValueKey<String>('panel'),
+            width: 300,
+            height: 100,
+            child: Padding(
+              padding: EdgeInsets.only(top: room),
+              child: const Text('note'),
+            ),
+          ),
+        ),
       ),
     ),
   ),
 );
+
+/// A plain picture of [w] by [h] in [color].
+Future<ui.Image> _solid(WidgetTester tester, int w, int h, Color color) async {
+  late ui.Image image;
+  await tester.runAsync(() async {
+    final recorder = ui.PictureRecorder();
+    Canvas(recorder).drawRect(
+      Rect.fromLTWH(0, 0, w.toDouble(), h.toDouble()),
+      Paint()..color = color,
+    );
+    image = await recorder.endRecording().toImage(w, h);
+  });
+  return image;
+}
+
+/// The colour of the screen at [at], as drawn inside [boundary].
+Future<Color> _pixel(WidgetTester tester, GlobalKey boundary, Offset at) async {
+  late Color color;
+  await tester.runAsync(() async {
+    final box =
+        boundary.currentContext!.findRenderObject()! as RenderRepaintBoundary;
+    final image = await box.toImage();
+    final data = (await image.toByteData())!;
+    final i = (at.dy.floor() * image.width + at.dx.floor()) * 4;
+    color = Color.fromARGB(
+      data.getUint8(i + 3),
+      data.getUint8(i),
+      data.getUint8(i + 1),
+      data.getUint8(i + 2),
+    );
+  });
+  return color;
+}
 
 final Finder _anyOrnament = find.byWidgetPredicate((Widget w) {
   final key = w.key;
@@ -129,8 +175,8 @@ void main() {
         }
       }
     }
-    // The trail of paws, cut again (docs/Art.md 12.21), walks along the
-    // top left of the solved card, towards the prints on its top right.
+    // The trail of paws, cut again (docs/Art.md 12.21), beside the stamp of
+    // the solved card, the prints under its button (2026-12-03).
     expect(ModeLook.cat.namesAt(OrnamentSpot.solvedLeft), <String>[
       'paw_trail',
     ]);
@@ -205,11 +251,103 @@ void main() {
       expect(_anyOrnament, findsNWidgets(expected), reason: what);
       // The band of the bar is there only when a bar ornament is drawn.
       expect(lookFor(Mode.christmas, art).band, 0, reason: what);
-      // Room above the card only when an ornament rises into it.
+      // Room inside the card only when an ornament lies on its corner, and
+      // the ornament on the panel's corner: its top on the panel's top
+      // edge, its side on the panel's side (owner, 2026-12-03, problems 48
+      // and 53), not above the card.
       final top = tester.getTopLeft(find.byType(CornerOrnaments)).dy;
       final card = tester.getTopLeft(find.text('note')).dy;
-      expect(card - top, expected == 0 ? 0 : ModeLook.cornerRise, reason: what);
+      expect(
+        card - top,
+        4 + (expected == 0 ? 0 : ModeLook.cornerRise),
+        reason: what,
+      );
+      if (expected > 0) {
+        final panel = tester.getRect(
+          find.byKey(const ValueKey<String>('panel')),
+        );
+        final corner = tester.getRect(
+          find.byKey(const ValueKey<String>('ornament-noteLeft')),
+        );
+        expect(corner.top, panel.top, reason: what);
+        expect(corner.left, panel.left, reason: what);
+        expect(corner.height, ModeLook.cornerSize, reason: what);
+      }
     }
+    await tester.pumpWidget(const SizedBox());
+  });
+
+  testWidgets('APP-UX-015 Cats: the trail of paws lies right of the "Case '
+      'solved" stamp and the prints under the button, in the card; the other '
+      'modes keep their top corners (owner, 2026-12-03, problem 63)', (
+    tester,
+  ) async {
+    await tester.runAsync(Art.load);
+    final art = Art.loaded.value;
+    expect(ornamentAt(art, ModeLook.cat, OrnamentSpot.solvedLeft), isNotNull);
+    expect(ModeLook.cat.solvedInCard, isTrue);
+    expect(ModeLook.christmas.solvedInCard, isFalse);
+    expect(ModeLook.cat.copyWith(band: 3).solvedInCard, isTrue);
+    for (final (String size, Size logical) in <(String, Size)>[
+      ('360', const Size(360, 780)),
+      ('411', const Size(411, 914)),
+    ]) {
+      tester.view.physicalSize = logical * 3;
+      tester.view.devicePixelRatio = 3;
+      for (final mode in <Mode>[Mode.cat, Mode.christmas]) {
+        final where = '${mode.name} $size';
+        final scroll = ScrollController();
+        addTearDown(scroll.dispose);
+        final cardKey = GlobalKey();
+        await tester.pumpWidget(
+          MaterialApp(
+            key: ValueKey<String>(where),
+            theme: themeFor(lookFor(mode, art)),
+            home: Scaffold(
+              body: SingleChildScrollView(
+                child: SolvedCard(
+                  cardKey: cardKey,
+                  text: 'Bea was the only cat in the Kitchen with the mouse.',
+                  tipsScroll: scroll,
+                  nextLabel: 'Next case',
+                  onNext: () {},
+                ),
+              ),
+            ),
+          ),
+        );
+        await tester.pumpAndSettle();
+        final left = tester.getRect(
+          find.byKey(const ValueKey<String>('ornament-solvedLeft')),
+        );
+        final right = tester.getRect(
+          find.byKey(const ValueKey<String>('ornament-solvedRight')),
+        );
+        final stamp = tester.getRect(find.byType(SolvedStamp));
+        final button = tester.getRect(
+          find.byKey(const ValueKey<String>('solved-next')),
+        );
+        final card = tester.getRect(find.byKey(cardKey));
+        if (mode == Mode.cat) {
+          expect(find.byType(CornerOrnaments), findsNothing, reason: where);
+          // Right of the stamp, on its row, inside the card.
+          expect(left.left, greaterThanOrEqualTo(stamp.right), reason: where);
+          expect(left.top, greaterThanOrEqualTo(stamp.top), reason: where);
+          expect(left.bottom, lessThanOrEqualTo(stamp.bottom), reason: where);
+          expect(left.right, lessThan(card.right), reason: where);
+          // Under the button, at the card's right.
+          expect(right.top, greaterThanOrEqualTo(button.bottom), reason: where);
+          expect(right.bottom, lessThan(card.bottom), reason: where);
+          expect(right.right, closeTo(button.right, 1), reason: where);
+        } else {
+          // On the top corners, above the stamp.
+          expect(find.byType(CornerOrnaments), findsOneWidget, reason: where);
+          expect(left.bottom, lessThanOrEqualTo(stamp.top + 1), reason: where);
+          expect(right.top, lessThan(button.top), reason: where);
+        }
+      }
+    }
+    tester.view.reset();
     await tester.pumpWidget(const SizedBox());
   });
 
@@ -327,6 +465,164 @@ void main() {
     await tester.tap(find.byType(IconButton));
     expect(tapped, 1);
     await tester.pumpWidget(const SizedBox());
+  });
+
+  testWidgets('APP-UX-015 the tops of the bars (owner, 2026-12-03, problems '
+      '55 and 56): Christmas snow, not wood, above the garland with the '
+      "phone icons dark; a top strip runs along the band, the cats' "
+      "peeking cat over it, the detective's hat and glass in its middle; "
+      'the detective has a band only with its drawing', (tester) async {
+    const wood = Color(0xFF5B3A22);
+    const roof = Color(0xFFB03020);
+    const peek = Color(0xFF20B030);
+    final panel = await _solid(tester, 192, 192, wood);
+    final strip = await _solid(tester, 384, 93, wood);
+    final top = await _solid(tester, 512, 64, roof);
+    final cat = await _solid(tester, 128, 62, peek);
+    const ends = PanelInsets(left: 96, top: 0, right: 96, bottom: 0);
+    const insets = <String, PanelInsets>{
+      'panel_bar': PanelInsets(left: 19, top: 24, right: 19, bottom: 19),
+    };
+    final boundary = GlobalKey();
+    tester.view.physicalSize = const Size(400, 300);
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.reset);
+    Future<void> bar(ModeLook look, {double phone = 0}) => tester.pumpWidget(
+      RepaintBoundary(
+        key: boundary,
+        child: MaterialApp(
+          theme: themeFor(look),
+          home: MediaQuery(
+            data: MediaQueryData(
+              size: const Size(400, 300),
+              padding: EdgeInsets.only(top: phone),
+            ),
+            child: Scaffold(
+              appBar: PixelAppBar(look: look, title: const Text('T')),
+            ),
+          ),
+        ),
+      ),
+    );
+    SystemUiOverlayStyle? icons() => tester
+        .widgetList<AnnotatedRegion<SystemUiOverlayStyle>>(
+          find.byWidgetPredicate(
+            (Widget w) => w is AnnotatedRegion<SystemUiOverlayStyle>,
+          ),
+        )
+        .first
+        .value;
+
+    // Christmas without its drawing: the snow of the strip, over the
+    // phone's bar and down to the garland's wire; the strip's wood gone.
+    var art = Art(
+      <String, ui.Image>{
+        'ui/panel_bar': panel,
+        'ui/ornaments/christmas/snow_cap': strip,
+      },
+      panels: insets,
+      ornaments: const <String, Map<String, OrnamentSize>>{
+        'christmas': <String, OrnamentSize>{
+          'snow_cap': OrnamentSize(width: 384, height: 93, ends: ends),
+        },
+      },
+    );
+    Art.loaded.value = art;
+    var look = lookFor(Mode.christmas, art);
+    expect(look.band, ModeLook.bandHeight);
+    await bar(look, phone: 24);
+    expect(await _pixel(tester, boundary, const Offset(200, 4)), snowWhite);
+    expect(await _pixel(tester, boundary, const Offset(200, 26)), snowWhite);
+    expect(icons(), SystemUiOverlayStyle.dark);
+    // With its drawing, the drawing.
+    art = Art(<String, ui.Image>{
+      'ui/panel_bar': panel,
+      'ui/top_christmas_snow': top,
+    }, panels: insets);
+    Art.loaded.value = art;
+    look = lookFor(Mode.christmas, art);
+    expect(look.band, ModeLook.bandHeight);
+    await bar(look, phone: 24);
+    expect(await _pixel(tester, boundary, const Offset(200, 4)), roof);
+    expect(icons(), SystemUiOverlayStyle.dark);
+
+    // The cats: the roof along the band, the peeking cat over it in the
+    // middle; the phone's icons stay light over the wood.
+    art = Art(
+      <String, ui.Image>{
+        'ui/panel_bar': panel,
+        'ui/top_cat': top,
+        'ui/ornaments/cat/peek_bar': cat,
+      },
+      panels: insets,
+      ornaments: const <String, Map<String, OrnamentSize>>{
+        'cat': <String, OrnamentSize>{
+          'peek_bar': OrnamentSize(width: 128, height: 62),
+        },
+      },
+    );
+    Art.loaded.value = art;
+    look = lookFor(Mode.cat, art);
+    await bar(look, phone: 24);
+    for (final x in <double>[10, 100, 300, 390]) {
+      expect(await _pixel(tester, boundary, Offset(x, 24 + 28)), roof);
+    }
+    expect(await _pixel(tester, boundary, const Offset(200, 24 + 28)), peek);
+    expect(await _pixel(tester, boundary, const Offset(200, 4)), wood);
+    expect(icons(), SystemUiOverlayStyle.light);
+    // Without the roof, the peeking cat in the middle of the band.
+    art = Art(
+      <String, ui.Image>{
+        'ui/panel_bar': panel,
+        'ui/ornaments/cat/peek_bar': cat,
+      },
+      panels: insets,
+      ornaments: const <String, Map<String, OrnamentSize>>{
+        'cat': <String, OrnamentSize>{
+          'peek_bar': OrnamentSize(width: 128, height: 62),
+        },
+      },
+    );
+    Art.loaded.value = art;
+    await bar(lookFor(Mode.cat, art), phone: 24);
+    expect(await _pixel(tester, boundary, const Offset(200, 24 + 28)), peek);
+
+    // The detective: no band until its drawing exists.
+    expect(lookFor(Mode.detective, art).band, 0);
+    art = Art(<String, ui.Image>{
+      'ui/panel_bar': panel,
+      'ui/top_detective': top,
+    }, panels: insets);
+    Art.loaded.value = art;
+    look = lookFor(Mode.detective, art);
+    expect(look.band, ModeLook.bandHeight);
+    await bar(look);
+    expect(await _pixel(tester, boundary, const Offset(200, 16)), roof);
+    // Its hat and glass in the middle, once drawn.
+    art = Art(<String, ui.Image>{
+      'ui/panel_bar': panel,
+      'ui/top_detective': top,
+      'ui/top_detective_mark': cat,
+    }, panels: insets);
+    Art.loaded.value = art;
+    await bar(lookFor(Mode.detective, art));
+    expect(await _pixel(tester, boundary, const Offset(200, 16)), peek);
+    expect(await _pixel(tester, boundary, const Offset(20, 16)), roof);
+    await tester.pumpWidget(const SizedBox());
+  });
+
+  testWidgets('APP-UX-015 the tops of the bars are drawn from the cut art: '
+      'every mode has its strip and a band, the detective its hat and glass '
+      '(owner, 2026-12-03)', (tester) async {
+    await tester.runAsync(Art.load);
+    final art = Art.loaded.value!;
+    for (final mode in Mode.values) {
+      final look = ModeLook.named(mode.name);
+      expect(topOf(art, look), isNotNull, reason: mode.name);
+      expect(lookFor(mode, art).band, ModeLook.bandHeight, reason: mode.name);
+    }
+    expect(art.ui_(ModeLook.detective.mark!), isNotNull);
+    expect(ornamentAt(art, ModeLook.cat, OrnamentSpot.barMiddle), isNotNull);
   });
 
   testWidgets('APP-UX-015 the paper and the panels of a mode are its own '

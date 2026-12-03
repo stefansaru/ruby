@@ -141,14 +141,19 @@ void main() {
     expect(find.byType(GlossaryScreen), findsOneWidget);
   });
 
-  testWidgets('the random case button is under every list, the lessons '
-      'too', (tester) async {
+  testWidgets("APP-GAM-008 the random case button is under every level's "
+      'list and not under the Tutorial tab (owner, 2026-12-03)', (
+    WidgetTester tester,
+  ) async {
     tallPhone(tester);
     await tester.pumpWidget(const DetectiveSudokuApp());
     await tester.pumpAndSettle();
     await openDoor(tester, Progress.mode.value);
-    // On the Tutorial tab it makes a very easy case.
-    expect(find.byKey(const ValueKey<String>('random-tutorial')), findsOne);
+    // Not on the Tutorial tab: "tutorial should not have a Generate random
+    // case".
+    expect(find.text('The First Case'), findsOneWidget);
+    expect(find.byKey(const ValueKey<String>('random-tutorial')), findsNothing);
+    expect(find.text(randomLabel), findsNothing);
     for (final (label, tier) in <(String, String)>[
       ('Very easy', 'tutorial'),
       ('Easy', 'easy'),
@@ -208,7 +213,7 @@ void main() {
       await tapCell(tester, c, c.solution![p]);
     }
     expect(find.text('Case solved'), findsOneWidget);
-    expect(find.textContaining('found the $lost'), findsOneWidget);
+    expect(find.textContaining('with the $lost. '), findsOneWidget);
     expect(find.textContaining('murderer'), findsNothing);
     expect(find.textContaining('victim'), findsNothing);
     expect(Progress.solved.value, contains(c.id));
@@ -270,14 +275,15 @@ void main() {
       MaterialApp(home: CaseScreen(pack: pack, index: 1)),
     );
     expect(find.textContaining('The stolen wallet'), findsOneWidget);
-    expect(find.textContaining('Wallet'), findsOneWidget);
+    // Its piece and, since 2026-12-03 (GEN-033), its title "The ... Wallet".
+    expect(find.textContaining('Wallet'), findsNWidgets(2));
     expect(find.textContaining(c.people[c.silent].name), findsNothing);
     for (var p = 0; p < c.people.length; p++) {
       await tapPerson(tester, c.people[p].id);
       await tapCell(tester, c, c.solution![p]);
     }
     expect(find.text('Case solved'), findsOneWidget);
-    expect(find.textContaining('took the wallet'), findsOneWidget);
+    expect(find.textContaining('with the wallet. '), findsOneWidget);
     expect(find.textContaining('murderer'), findsNothing);
 
     Progress.setMode(Mode.cat);
@@ -572,7 +578,8 @@ void main() {
       // somebody took.
       final about = findOf(c);
       expect(
-        find.textContaining('${about.did} the ${about.name}'),
+        // "... with the ruby. Cora took it." (tutorial audit B1, 2026-12-03)
+        find.textContaining('with the ${about.name}. '),
         findsOneWidget,
       );
       expect(find.byIcon(Icons.cancel), findsNothing);
@@ -590,7 +597,7 @@ void main() {
       await tapCell(tester, c, c.solution![p]);
     }
     expect(find.text('Case solved'), findsOneWidget);
-    expect(find.textContaining('found the mouse'), findsOneWidget);
+    expect(find.textContaining('with the mouse. '), findsOneWidget);
     expect(find.textContaining('murderer'), findsNothing);
   });
 }

@@ -30,6 +30,10 @@ void main() {
     await tester.pumpWidget(const DetectiveSudokuApp());
     await tester.pumpAndSettle();
     await openDoor(tester, Mode.detective);
+    // The random case is made under the levels, not the Tutorial tab
+    // (owner, 2026-12-03).
+    await tester.tap(find.text('Very easy'));
+    await tester.pumpAndSettle();
   }
 
   testWidgets('APP-GAM-018 a case made ahead opens at once, without the '
@@ -46,7 +50,7 @@ void main() {
     await tester.pump(const Duration(seconds: 2));
     expect(ReadyCases.isReady(Tier.tutorial, mode: Mode.detective), isTrue);
     expect(made, 1);
-    // The Tutorial tab makes a very easy case.
+    // The Very easy tab makes a very easy case.
     await tester.tap(find.byKey(const ValueKey<String>('random-tutorial')));
     await tester.pump();
     expect(find.text(randomMaking), findsNothing);

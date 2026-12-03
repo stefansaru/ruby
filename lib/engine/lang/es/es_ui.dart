@@ -71,6 +71,8 @@ mixin EsUi on WordingBase, EsNames, EsCommon {
   @override
   String get soundLabel => 'Sonido';
   @override
+  String get vibrationLabel => 'Vibración';
+  @override
   String get licensesLabel => 'Licencias';
 
   @override
@@ -121,7 +123,15 @@ mixin EsUi on WordingBase, EsNames, EsCommon {
   String get backToList => 'Volver a la lista';
 
   @override
-  String get walkSkip => 'Saltar';
+  String get walkStart => 'Empezar el tutorial';
+  @override
+  String get walkResume => 'Seguir con el tutorial';
+  @override
+  String get lastLessonLine => 'Esa fue la última lección.';
+  @override
+  String get backToCases => 'Volver a los casos';
+  @override
+  String get replayLesson => 'Repetir la lección';
   @override
   String get walkNext => 'Siguiente';
   @override
@@ -243,7 +253,7 @@ mixin EsUi on WordingBase, EsNames, EsCommon {
   ///   agreeing with the one it is in this lesson ("la ladrona");
   /// - `{one}` and `{ones}` with the forms of [_one] and [_ones];
   /// - `{man}`, `{men}`, `{Men}`, `{women}`: "hombre", "hombres",
-  ///   "Hombres", "mujeres"; for cats "macho", "machos", "hembras"; at
+  ///   "Hombres", "mujeres"; for cats "gato macho", "gatos machos", "gatas"; at
   ///   Christmas "chico", "chicos", "chicas"; `{man:un}`, `{man:otro}`;
   /// - `{solo:A}` "solo" or "sola" and `{unico:B}` "la única persona" /
   ///   "el único" / "la única", agreeing with that person of the lesson;
@@ -305,7 +315,9 @@ mixin EsUi on WordingBase, EsNames, EsCommon {
         return _one(
           switch (cast) {
             EsCast.people => 'hombre',
-            EsCast.cats => 'macho',
+            // "gato macho", "gatas" (owner, 2026-12-03, D3), as the
+            // statements say.
+            EsCast.cats => 'gato macho',
             EsCast.christmas => 'chico',
           },
           false,
@@ -315,7 +327,7 @@ mixin EsUi on WordingBase, EsNames, EsCommon {
         final men = _ones(
           switch (cast) {
             EsCast.people => 'hombres',
-            EsCast.cats => 'machos',
+            EsCast.cats => 'gatos machos',
             EsCast.christmas => 'chicos',
           },
           false,
@@ -326,7 +338,7 @@ mixin EsUi on WordingBase, EsNames, EsCommon {
         return _ones(
           switch (cast) {
             EsCast.people => 'mujeres',
-            EsCast.cats => 'hembras',
+            EsCast.cats => 'gatas',
             EsCast.christmas => 'chicas',
           },
           true,

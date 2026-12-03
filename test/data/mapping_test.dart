@@ -48,8 +48,13 @@ void main() {
     test('GEN-029 every object belongs in at least one area', () {
       for (final s in settings) {
         for (final k in s.kinds) {
+          // Or a room that waits for its drawing (GEN-064): the trains'
+          // wardrobe is in their Sleeper.
           expect(
-            s.areas.any((AreaSpec a) => a.allows(k)),
+            <AreaSpec>[
+              ...s.areas,
+              ...s.awaitedAreas,
+            ].any((AreaSpec a) => a.allows(k)),
             isTrue,
             reason: '${s.id}: ${k.name} has no area',
           );
@@ -163,10 +168,11 @@ void main() {
       expect(rooms('bookcase'), isNot(contains('Bank')));
       // The service counter, drawn lying since the evening of 2026-12-02
       // (input/new14), stands where things are handed over a counter: the
-      // Bank shows one; and the hotel Lobby has it for a reception desk
-      // until one is drawn (its school desk left the Hotel).
+      // Bank shows one. The hotel Lobby had it for a reception desk until
+      // one was drawn (2026-12-03, input/new17; TODO 189).
+      expect(rooms('reception desk'), <String>{'Lobby'});
       expect(rooms('service counter'), <String>{
-        'Bank', 'Shop', 'Gift Shop', 'Mail Room', 'Post Office', 'Lobby', //
+        'Bank', 'Shop', 'Gift Shop', 'Mail Room', 'Post Office', //
         // The places of 2026-12-02, re-audited (places spec 2.4).
         'Bookshop', 'Department Store', 'Rental Hut', 'Station Hall', //
         'Town Hall', 'Toy Shop', //
@@ -241,19 +247,30 @@ void main() {
       // standing ones came) or for more; the Ice Rink and the Frozen Pond
       // lost their benches and fences (GEN-058).
       // The places of 2026-12-02 (GEN-061) add their copies of these and
-      // the rooms that wait for the ice kinds, the tool bench, the coal
-      // heap and the cardboard box (GEN-064).
+      // the rooms that wait for the ice kinds and the coal heap (GEN-064).
+      // The drawings of the night of 2026-12-02 (docs/Art.md 12.25) filled
+      // the three Garages (the tool bench, the cats' one the cardboard box
+      // too), both Frozen Ponds and the Open Ice (the snow bank); the rinks
+      // have the snow bank as their one long kind.
+      // The round of 2026-12-03 (docs/Art.md 12.27) filled the Caves and
+      // the Engines; the rinks have two long kinds (the snow bank, the ice
+      // sculpture; the toboggan waits) and the Hay Loft waits for the feed
+      // bin.
       const fewLong = <String>{
-        'home Garage', 'forest Cave', 'train Engine', 'stable Hay Loft', //
-        'stable Frozen Pond', 'village Ice Rink', //
-        'wintercity Skating Rink', 'frozenlake Open Ice', 'grandma Garage', //
-        'snowtrain Engine', 'winterpark Frozen Pond', 'home_cat Garage', //
+        // No sofa, double bed, rug or long wooden bench in a train (owner,
+        // 2026-12-03, problems 52 and 60): with the paired seats and the
+        // bunk berths (drawn the same day) First and Second Class and the
+        // Sleepers have two long kinds; the Luggage Cars keep the ladder and
+        // the clothes rack, the Engines the log pile and the coal heap. The
+        // Hay Loft and the rinks met the minimums with the feed bin and the
+        // toboggan.
+        'train Engine', 'train First Class', 'train Second Class',
+        'train Sleeper', 'train Luggage Car', 'snowtrain Engine',
+        'snowtrain First Class', 'snowtrain Second Class',
+        'snowtrain Sleeper', 'snowtrain Luggage Car', //
       };
-      const fewSingle = <String>{'home_cat Garage'};
-      // Nothing long belongs on the ice of a rink.
-      const nothingLong = <String>{
-        'village Ice Rink', 'wintercity Skating Rink', //
-      };
+      const fewSingle = <String>{};
+      const nothingLong = <String>{};
       final short = <String>{};
       for (final s in <SettingDef>[
         ...settings,
@@ -438,12 +455,19 @@ void main() {
       expect(rooms('beach grass'), <String>{'beach Dunes'});
       expect(rooms('lane rope'), <String>{'hotel Pool'});
       expect(rooms('ball basket'), <String>{'school Gym', 'school_xmas Gym'});
-      // Drawn standing only: not a kind until it lies too.
-      for (final name in <String>[
-        'tool bench', 'drying rack', 'coal heap', 'stalagmites', //
-      ]) {
-        expect(objectShapes(name), isEmpty, reason: name);
-      }
+      // Drawn lying on the night of 2026-12-02 (docs/Art.md 12.25), in the
+      // rooms they were asked for (tool/sprite_prompts_rooms.py, ROOMS).
+      expect(objectShapes('tool bench'), <Shape>[Shape.two]);
+      expect(objectShapes('drying rack'), <Shape>[Shape.two]);
+      expect(rooms('tool bench'), <String>{
+        'home Garage', 'grandma Garage', 'home_cat Garage', //
+      });
+      expect(rooms('drying rack'), <String>{'workshop Paint Room'});
+      // Drawn lying too on 2026-12-03 (docs/Art.md 12.27).
+      expect(rooms('coal heap'), <String>{
+        'train Engine', 'snowtrain Engine', //
+      });
+      expect(rooms('stalagmites'), <String>{'forest Cave'});
       const us = WordingEnUs();
       expect(us.name(NameKind.object, 'rock pool'), 'tide pool');
     });

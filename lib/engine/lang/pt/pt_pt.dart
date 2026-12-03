@@ -52,6 +52,15 @@ class WordingPtPt extends WordingPtBr {
   @override
   Adj? adjective(String key) => ptTitleAdjectives[key] ?? super.adjective(key);
 
+  /// Santa and Mrs Claus by Portugal's own names (owner, 2026-12-03): "o
+  /// Pai Natal", "a Mãe Natal". The disc keeps S and M.
+  @override
+  String personName(Person person) => switch (person.name) {
+    'Santa' => 'Pai Natal',
+    'Mrs Claus' => 'Mãe Natal',
+    _ => person.name,
+  };
+
   @override
   String emUm(N n) => isFem(n) ? 'numa' : 'num';
 
@@ -83,6 +92,10 @@ class WordingPtPt extends WordingPtBr {
 
   @override
   String get achou => 'encontrou';
+
+  /// "A Cora encontrou-o." (2026-12-03).
+  @override
+  String fezIsso(String who, String verb, String it) => '$who $verb-$it';
 
   @override
   String get precisaTer => 'tem de ter';
@@ -157,7 +170,15 @@ class WordingPtPt extends WordingPtBr {
   String get backToList => 'Voltar à lista';
 
   @override
-  String get walkSkip => 'Saltar';
+  String get walkStart => 'Começar o tutorial';
+  @override
+  String get walkResume => 'Retomar o tutorial';
+  @override
+  String get lastLessonLine => 'Esta foi a última lição.';
+  @override
+  String get backToCases => 'Voltar aos casos';
+  @override
+  String get replayLesson => 'Repetir a lição';
   @override
   String get walkNext => 'Seguinte';
   @override

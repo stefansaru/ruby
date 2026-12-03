@@ -33,7 +33,7 @@
 /// | corner | colț (al grilei, al zonei) | |
 /// | in the row / column | pe rândul său / pe coloana sa | |
 /// | see | a vedea ("putea vedea") | |
-/// | above, below | mai sus, mai jos (decât) | a comparison: no genitive of a name is needed |
+/// | above, below | mai sus, mai jos (decât) | a comparison: no genitive of a name is needed; never "pe un rând mai sus" (owner, 2026-12-03, problem 59) |
 /// | left, right | mai la stânga, mai la dreapta (decât) | |
 /// | exactly | exact | |
 /// | diagonal | diagonală | |
@@ -52,7 +52,7 @@
 /// | the silent piece (what was stolen) | ce a fost furat; "rubinul furat" | since 2026-12-02 (GEN-059); agent draft, TODO 142 |
 /// | thief | hoțul, hoața | "a luat" for what the thief did |
 /// | person, people | persoană, persoane; bărbat, femeie | |
-/// | cat(s) | pisică, pisici; counted by "he" and "she": mascul, femelă; counted with a mouse or a kitten in the silent place: animal | the mouse in the silent place is counted and is no cat, so "motan" would be wrong of it; owner's ruling of 2026-12-01 |
+/// | cat(s) | by sex: motan, motani (tom) and pisică, pisici (she-cat); counted by a look: pisică, pisici ("exact **1** pisică cu **pălărie**", "Toate pisicile cu **pălărie**"), which may mean any cat | owner, 2026-12-03: "Pisici plural is acceptable to sometimes mean any cat" ("mascul, femelă" from 2026-12-01 until then); the mouse is a thing the sentence names ("Numărând și **șoricelul**, ..."), not an "animal" counted with the cats (owner, 2026-12-03, "Cat cards say it") |
 /// | (Christmas) | prieten, prieteni; băiat, fată | |
 /// | to place | a pune ("pune-l", "pune-o") | |
 /// | to tap | a atinge | |

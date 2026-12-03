@@ -1,0 +1,36 @@
+Create ONE square pixel-art image of ONE FLOOR PATTERN for the game described below.
+
+ABOUT THE GAME
+
+These sprites are for "Ruby Detective Sudoku", a cosy mystery logic puzzle for phones. The screen shows a small map seen from above: a grid of square cells divided into named areas (Kitchen, Garden, Pond...) by thick walls. Objects stand on some cells. The player reads short clues ("She was beside a table", "He was on a chair") and places one token per row and column until only one square is left for the stolen ruby; whoever shared its area is the thief. The mood is a board game on a rainy afternoon: warm, tidy, friendly. Nothing is shown of the theft itself.
+
+In the game one cell is drawn 30-56 pixels wide, so everything must read instantly at that size, and the player must be able to tell at a glance WHICH object is on a cell, because the clues name objects.
+
+ART STYLE
+
+- Crisp, low-resolution retro RPG pixel art, like a classic 16-bit game.
+- Crisp square pixels, a dark 1-2 pixel outline, a limited warm palette, subtle pixel shading only.
+- No anti-aliasing, no blur, no gradients, no painterly rendering, no smooth vector edges, no 3D, no photorealism.
+- Hand-made look: simple shapes, a few well-chosen details, the same outline weight and the same light direction (from the top left) on every drawing.
+- Cosy and family-friendly: no blood, no weapons, no bodies, nothing frightening.
+
+WHAT THIS IS FOR
+
+Every cell of the map has a floor, drawn once on EVERY cell of a room, copy beside copy. This one is the ground of a new place, ROOFTOPS, where cats walk over the roofs of a town: the room is a ROOF. Chimneys, skylights and a washing line stand on it. Attach `terrain` and `floor_tile`: the floors already in the game, quiet and pale, which this one must sit beside.
+
+WHAT TO DRAW
+
+Terracotta ROOF TILES seen from directly above: rows of small rounded clay tiles overlapping like fish scales, EXACTLY 4 rows of 4 tiles, each row a little offset, in a PALE warm terracotta with slightly darker joints. Nothing else: no chimney, no moss patch, no gutter, no shadow. SECOND TRY. The first one did not join top to bottom and had one row of tiles twice as tall as the others. EVERY row the SAME height, EXACTLY 4 rows, and the bottom row's tiles overlap the top row's exactly as the rows overlap each other, so that a copy laid below it runs on without a line.
+
+RULES
+
+- LIGHT and LOW CONTRAST: a pale, dusty terracotta, about as light as pale sand with an orange tint; no dark joint, no strong outline. Cream pawns and dark-outlined objects stand on it and must be seen at a glance.
+- QUIET: it reads as one even surface, never as a second grid.
+- SEAMLESS: copies are laid side by side in all four directions and the pattern runs on without a break.
+- FILLED EDGE TO EDGE: no margin, border, frame, white or transparent pixels.
+- ONE square image, 1024 x 1024 pixels. No text.
+
+FINAL CHECK
+
+- Pale terracotta roof tiles, whole rows, no seam when tiled.
+- Squint at it: a pale, even roof, not a board.

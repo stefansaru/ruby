@@ -8,6 +8,10 @@
 /// {one}` is "uma pessoa" or "um gato", `sozinh{A:e}` agrees with A.
 /// Never "ele" or "ela" for a placeholder: the same line is read with
 /// three casts.
+///
+/// 2026-12-03: the lines follow the English changed by WORDS (tutorial
+/// audit B) and the rows of output/tutorial_audit/findings_ptbr.md (C).
+/// Agent drafts, not read by a native speaker (TODO 142).
 // dart format off
 // ignore_for_file: lines_longer_than_80_chars
 library;
@@ -20,11 +24,11 @@ const Map<String, String> ptbrLessons = <String, String>{
       'O objetivo, a grade, as cartas e como colocar todo mundo',
   'The scene':
       'A cena',
-  "This is where it happened. Thick walls split the squares into [[area|areas]]. Each area's name hangs on a tab.":
-      'Foi aqui que tudo aconteceu. Paredes grossas dividem os quadrados em [[area|áreas]]. O nome de cada área fica em uma plaquinha.',
+  "This is where {V} went missing. Thick walls split the squares into [[area|areas]]. Each area's name hangs on a tab.":
+      'Foi aqui que {V} sumiu. Paredes grossas dividem os quadrados em [[area|áreas]]. O nome de cada área fica em uma plaquinha.',
   'The cards':
       'As cartas',
-  'Everyone who was here has a card. What a card says is true, and it tells you where that {one} stood.':
+  'Everyone who was here has a card. What a card says is true, and it tells you where that {one} was.':
       'Cada um que estava aqui tem uma carta. O que a carta diz é verdade, e mostra onde {one:esse} {one} estava.',
   'Your goal':
       'Seu objetivo',
@@ -32,7 +36,7 @@ const Map<String, String> ptbrLessons = <String, String>{
       'Descubra o quadrado de cada um. Exatamente um deles estava na mesma [[area|área]] que {V}: é {culprit:g}.',
   '{A} was on a chair':
       '{A:S} estava em uma cadeira',
-  '**On** an object means standing on the square that holds it. This scene has one chair, in the Kitchen.':
+  '**On** an object means being on the square that holds it. This scene has one chair, in the Kitchen.':
       'Estar **em** um objeto quer dizer estar no quadrado onde ele fica. Esta cena tem uma cadeira só, na Cozinha.',
   'Place {A}':
       'Coloque {A}',
@@ -57,13 +61,13 @@ const Map<String, String> ptbrLessons = <String, String>{
   'Place {C}':
       'Coloque {C}',
   '{C} was in the Hall, in column 3. The Hall has one square in column 3.':
-      '{C:S} estava no Hall, na coluna 3. O Hall tem um quadrado só na coluna 3.',
+      '{C:S} estava na Entrada, na coluna 3. A Entrada tem um quadrado só na coluna 3.',
   'Nobody says where {V} was. Place everyone else first: {V} takes the square that is left.':
       'Ninguém diz onde {V} estava. Coloque primeiro todos os outros: {V} fica com o quadrado que sobrar.',
   'The last square':
       'O último quadrado',
-  'One row and one column are still free. They meet on one square.':
-      'Ainda há uma linha e uma coluna livres. Elas se cruzam em um quadrado.',
+  'Row 3 and column 1 are still free. They meet on one square.':
+      'A linha 3 e a coluna 1 ainda estão livres. Elas se cruzam em um quadrado.',
   // ---- lesson-02 ----
   'The Controls':
       'Os controles',
@@ -92,7 +96,7 @@ const Map<String, String> ptbrLessons = <String, String>{
   'The tick':
       'O sinal de certo',
   '{A} turns green: the right square. The green tick says the statement fits. The game then selects the next {one}.':
-      '{A:S} fica verde: é o quadrado certo. O sinal de certo verde mostra que a afirmação combina. Depois o jogo seleciona {one:o} {one:proximo} {one}.',
+      '{A:S} fica verde: é o quadrado certo. O sinal de certo verde mostra que a afirmação confere. Depois o jogo seleciona {one:o} {one:proximo} {one}.',
   'A mistake, on purpose':
       'Um erro de propósito',
   '{B} was in the Sea, in row 3. Put {B} in row 1 anyway: tap the lit square.':
@@ -100,35 +104,35 @@ const Map<String, String> ptbrLessons = <String, String>{
   'The red cross':
       'O xis vermelho',
   '{B} turns red: the wrong square. It is in the Sea, so that statement has a tick. It is not in row 3, so that one has a red cross.':
-      '{B:S} fica vermelh{B:e}: é o quadrado errado. Fica no Mar, por isso essa afirmação tem um sinal de certo. Não fica na linha 3, por isso a outra tem um xis vermelho.',
+      '{B:S} fica vermelh{B:e}: é o quadrado errado. Esse quadrado fica no Mar, por isso essa afirmação tem um sinal de certo. Mas não fica na linha 3, por isso a outra tem um xis vermelho.',
   'Take it back':
-      'Desfazer',
-  'Tap {B} on the [[grid|grid]] to lift {B} off again.':
+      'Tire de volta',
+  'Tap {B} on the [[grid|grid]] to lift {B:him} off again.':
       'Toque em {B} na [[grid|grade]] para tirá-{B:lo} de lá.',
   'The right square':
       'O quadrado certo',
   'The Sea has one square in row 3. Tap it.':
       'O Mar tem um quadrado só na linha 3. Toque nele.',
   'Stuck?':
-      'Sem ideias?',
-  'Tap the lamp for hints.':
-      'Toque na lâmpada para ver dicas.',
+      'Empacou?',
+  'Tap the lightbulb at the top for hints.':
+      'Toque na lâmpada lá em cima para ver dicas.',
   'The marks':
       'As marcas',
-  'A mark is a square left for {C}. The bar says why; the lamp goes on.':
-      'Uma marca é um quadrado que sobra para {C}. A barra diz por quê; a lâmpada continua.',
+  'A mark is a square left for {C}. The bar says why. Tap Next.':
+      'Uma marca é um quadrado que sobra para {C}. A caixa da dica, embaixo do mapa, diz por quê. Toque em Próximo.',
   'One green mark is left. Tap it.':
       'Sobrou uma marca verde. Toque nela.',
   'One more statement':
       'Mais uma afirmação',
-  'The **+** on a card gives another true statement. No case needs them; they are there when you want a nudge. Tap it.':
-      'O **+** de uma carta dá mais uma afirmação verdadeira. Nenhum caso precisa delas; estão aí para quando você quiser uma ajudinha. Toque nele.',
+  'The lightbulb on a card gives one more true statement. No case needs these extra statements; they are there when you want a little help. Tap it.':
+      'A lâmpada de uma carta dá mais uma afirmação verdadeira. Nenhum caso precisa dessas afirmações extras; estão aí para quando você quiser uma ajudinha. Toque nela.',
   'Start again':
       'Recomeçar',
   'The round arrow clears the board. Tap it.':
       'A seta redonda limpa a grade. Toque nela.',
-  'Your turn':
-      'Sua vez',
+  'On your own':
+      'Agora é com você',
   'Solve this case on your own. {TheV} goes last, on the square that is left.':
       'Resolva este caso por conta própria. {TheV} fica por último, no quadrado que sobrar.',
   // ---- lesson-03 ----
@@ -138,12 +142,12 @@ const Map<String, String> ptbrLessons = <String, String>{
       'Objetos onde se pode ficar, objetos que bloqueiam e o que quer dizer ao lado',
   'Two kinds of objects':
       'Dois tipos de objetos',
-  'Some objects can hold a {one}: a bed, a rug, a chair. Others block their square: a table, a shelf. Nobody stands there.':
-      'Em alguns objetos pode ficar {one:um} {one}: uma cama, um tapete, uma cadeira. Outros bloqueiam o quadrado: uma mesa, uma prateleira. Ali não fica ninguém.',
+  'Some objects can hold a {one}: a bed, a rug, a chair. Others block their square: a table, a shelf. No {one} can be there.':
+      'Em alguns objetos pode ficar {one:um} {one}: uma cama, um tapete, uma cadeira. Outros bloqueiam o quadrado: uma mesa, uma prateleira. Ninguém pode ficar ali.',
   'A wide object':
       'Um objeto grande',
-  'The bed covers two squares. Someone **on** the bed stands on one of them.':
-      'A cama ocupa dois quadrados. Quem está **na** cama está em um deles.',
+  'The bed covers two squares. Whoever is **on** the bed is on one of them.':
+      'A cama ocupa dois quadrados. Quem estava **em** uma cama está em um deles.',
   '{A} was on the bed':
       '{A:S} estava na cama',
   'So {A} is on one of its two squares. Either way {A} is in row 1, and nobody else is. Leave {A} for now.':
@@ -179,33 +183,37 @@ const Map<String, String> ptbrLessons = <String, String>{
       'Colunas vazias, uma linha que precisa ter alguém e conflitos',
   'More columns than rows':
       'Mais colunas do que linhas',
-  'Four rows, five columns, four {ones}. Every row holds exactly one of them and one column stays empty. The game says so above the statements.':
-      'Quatro linhas, cinco colunas, quatro {ones}. Cada linha tem exatamente {one:um} {one} e uma coluna fica vazia. O jogo avisa isso acima das afirmações.',
+  'Four rows, five columns, three {ones} and {V}. Every row holds exactly one of them, and one column stays empty.':
+      'Quatro linhas, cinco colunas, três {ones} e {V}. Cada linha tem exatamente um deles, e uma coluna fica vazia.',
+  'Above the statements':
+      'Acima das afirmações',
+  'The game tells you this here, above the statements.':
+      'O jogo diz isso aqui, acima das afirmações.',
   '{A} was beside a barrel':
       '{A:S} estava ao lado de um barril',
   'The square to its left is across a wall, so only the square above the barrel is beside it.':
-      'O quadrado à esquerda dele fica do outro lado de uma parede, por isso só o quadrado acima do barril está ao lado dele.',
+      'O quadrado à esquerda do barril fica do outro lado de uma parede, por isso só o quadrado acima do barril está ao lado dele.',
   'Tap {sq:E3}.':
       'Toque na {sq:E3}.',
   'A row with one free square':
       'Uma linha com um só quadrado livre',
-  'Trees and cows block row 1 except for one square. Every row holds someone, so someone is on that square, whoever it is.':
-      'As árvores e as vacas bloqueiam a linha 1, menos um quadrado. Toda linha tem alguém, por isso alguém está nesse quadrado, seja quem for.',
+  'Trees and cows block row 1 except for one square. Every row holds someone or {V}, so one of them is on that square.':
+      'As árvores e as vacas bloqueiam a linha 1, menos um quadrado. Toda linha tem alguém ou {V}, por isso um deles está nesse quadrado.',
   'Who is it?':
       'Quem é?',
-  'Whoever is in row 1 is the one {one} of column 3. {C} was in column 3. So it is {C}.':
-      'Quem está na linha 1 é {one:o} {one:unico} {one} da coluna 3. {C:S} estava na coluna 3. Então é {C}.',
+  'Whoever is in row 1 is the only one in column 3. {C} was in column 3, so it is {C}.':
+      'Quem está na linha 1 é o único na coluna 3. {C:S} estava na coluna 3, então é {C}.',
   'Tap {sq:C1}.':
       'Toque na {sq:C1}.',
   'A clash, on purpose':
       'Um conflito de propósito',
-  '{B} was beside a crate: left of it, above it or right of it. Try the square above it.':
-      '{B:S} estava ao lado de um caixote: à esquerda, acima ou à direita dele. Experimente o quadrado acima dele.',
+  '{B} was beside a crate: left of it, above it or right of it. The square above it is crossed out, but tap it anyway.':
+      '{B:S} estava ao lado de um caixote: à esquerda, acima ou à direita dele. O quadrado acima dele está riscado, mas toque nele mesmo assim.',
   'Two in one row':
       'Dois na mesma linha',
   '{B} and {A} now share row 3. That cannot be: {B} turns red, the wrong square.':
       '{B:S} e {A} agora estão na linha 3. Isso não pode ser: {B} fica vermelh{B:e}, é o quadrado errado.',
-  'Tap {B} to lift {B} off.':
+  'Tap {B} to lift {B:him} off.':
       'Toque em {B} para tirá-{B:lo} de lá.',
   "Row 3 is {A}'s and column 3 is {C}'s. That leaves the square left of the crate.":
       'A linha 3 é {A:de} e a coluna 3 é {C:de}. Sobra o quadrado à esquerda do caixote.',
@@ -214,14 +222,14 @@ const Map<String, String> ptbrLessons = <String, String>{
   'A tip for later':
       'Uma dica para depois',
   'When stuck, look along rows and columns. One with a single free square must hold someone, even before you know who.':
-      'Sem ideias? Olhe as linhas e as colunas. Uma que só tem um quadrado livre precisa ter alguém, mesmo antes de você saber quem.',
+      'Empacou? Olhe as linhas e as colunas. Uma que só tem um quadrado livre precisa ter alguém, mesmo antes de você saber quem.',
   // ---- lesson-05 ----
   'Edges and Corners':
       'Bordas e cantos',
-  'Corners, edges, doors and windows, and a grid with a piece missing':
-      'Cantos, bordas, portas e janelas, e uma grade com um pedaço faltando',
-  'A piece is missing':
-      'Falta um pedaço',
+  'Corners, edges, doors and windows, and a grid with a square missing':
+      'Cantos, bordas, portas e janelas, e uma grade com um quadrado faltando',
+  'A square is missing':
+      'Falta um quadrado',
   'This [[grid|grid]] has no square at the top right. A missing square is not there at all: nobody stands on it.':
       'Esta [[grid|grade]] não tem o quadrado de cima, à direita. Um quadrado que falta não existe: ninguém fica nele.',
   'In front of a window':
@@ -239,7 +247,7 @@ const Map<String, String> ptbrLessons = <String, String>{
   'On the **edge** means at least one side of the square lies on the outline of the [[grid|grid]].':
       'Na **borda** quer dizer que pelo menos um lado do quadrado fica no contorno da [[grid|grade]].',
   '{B} was in front of a door, and on the edge. Only one of the two squares is.':
-      '{B:S} estava em frente a uma porta, e na borda. Só um dos dois quadrados está.',
+      '{B:S} estava em frente a uma porta, e na borda. Só um dos dois quadrados fica na borda.',
   'Corners of the grid':
       'Cantos da grade',
   'A **corner** has the outline of the [[grid|grid]] above or below it, and also left or right. The missing square makes two more, beside it.':
@@ -263,7 +271,7 @@ const Map<String, String> ptbrLessons = <String, String>{
       'Acima, abaixo, à esquerda e à direita de alguém, distâncias exatas, diagonais',
   'Comparing two':
       'Comparar dois',
-  'These statements say where one {one} stood compared with another. Each word has one meaning.':
+  'These statements say where one {one} was compared with another. Each word has one meaning.':
       'Estas afirmações dizem onde {one:um} {one} estava em relação a {one:outro}. Cada palavra tem um só significado.',
   'In a row above':
       'Em uma linha acima',
@@ -281,8 +289,8 @@ const Map<String, String> ptbrLessons = <String, String>{
       'Comece {C:por}',
   '{C} was in a corner. {A} was one row below {C} and to the left of {C}. So {C} is not in the bottom row, nor in column 1.':
       '{C:S} estava em um canto. {A:S} estava uma linha abaixo e à esquerda {C:de}. Então {C} não está na última linha, nem na coluna 1.',
-  'One corner is left.':
-      'Sobra um canto.',
+  'Not the bottom row, not column 1: one corner is left.':
+      'Nem a última linha, nem a coluna 1: sobra um canto.',
   "{A}'s row":
       'A linha {A:de}',
   'Exactly one row below {C}: {A} is in row 2.':
@@ -290,7 +298,7 @@ const Map<String, String> ptbrLessons = <String, String>{
   "{B}'s row":
       'A linha {B:de}',
   "{B} is 2 columns left of {A} and on {A}'s diagonal, so 2 rows away as well. No row lies 2 above row 2. {B} is in row 4.":
-      '{B:S} está 2 colunas à esquerda {A:de} e na mesma diagonal, então também a 2 linhas de distância. Duas linhas acima da linha 2 não existe nenhuma. {B:S} está na linha 4.',
+      '{B:S} está 2 colunas à esquerda {A:de} e na mesma diagonal, então também a 2 linhas de distância. Não existe nenhuma linha duas acima da linha 2. {B:S} está na linha 4.',
   "{D}'s row":
       'A linha {D:de}',
   '{D} was below {A}, and {B} was above {D}. Only row 5 is below row 4.':
@@ -314,8 +322,8 @@ const Map<String, String> ptbrLessons = <String, String>{
       'Não, um ou outro, o único, e um objeto na mesma linha',
   'The only one':
       'O único, a única',
-  '{B} was the **only** {one} on a chair, and {V} was not on one either. That is true of {B} and false of everybody else.':
-      '{B:S} era {one:o} **{one:unico}** {one} em uma cadeira, e {V} também não estava em nenhuma. Isso é verdade para {B} e falso para todos os outros.',
+  '{B} was the **only** {one} on a chair: nobody else, not even {V}, was on one.':
+      '{B:S} era {B:co} **{B:cunico}** {B:cone} em uma cadeira: mais ninguém, nem mesmo {V}, estava em uma.',
   '{B} was **not** in the Garden. That rules out the chair in the Garden.':
       '{B:S} **não** estava no Jardim. Isso descarta a cadeira do Jardim.',
   'In the same row':
@@ -336,8 +344,8 @@ const Map<String, String> ptbrLessons = <String, String>{
       'Então, o Jardim',
   "Column 1 is {C}'s. Row 3 and column 4 are {B}'s. The chair is out too: only {B} was on a chair.":
       'A coluna 1 é {C:de}. A linha 3 e a coluna 4 são {B:de}. A cadeira também está fora: só {B} estava em uma cadeira.',
-  'One square of the Garden is left.':
-      'Sobra um quadrado do Jardim.',
+  'Without the chair, one square of the Garden is left.':
+      'Sem a cadeira, sobra um quadrado do Jardim.',
   'Row 2 and column 2 are left.':
       'Sobram a linha 2 e a coluna 2.',
   // ---- lesson-08 ----
@@ -356,9 +364,9 @@ const Map<String, String> ptbrLessons = <String, String>{
   '**Alone with** {C}: the [[area|area]] held exactly those two.':
       '**Sozinho com** {C} (ou **sozinha com** {C}): na [[area|área]] estavam exatamente os dois.',
   'Exactly 1 other':
-      'Exatamente 1 {one:c_outro}',
+      'Exatamente 1 outro',
   '**Exactly 1 other**: count everyone in the [[area|area]] except the one speaking, {V} included.':
-      '**Exatamente 1 {one:c_outro}**: conte todos os que estão na [[area|área]], menos quem fala, inclusive {V}.',
+      '**Exatamente 1 outro**: conte todos os que estão na [[area|área]], menos quem fala, inclusive {V}.',
   '{B} and {C} share an area':
       '{B:S} e {C} na mesma área',
   "{B} is in column 3 and {C} in column 1, in one [[area|area]], in different rows, and row 3 is {D}'s. Only the Pool fits, on these two squares.":
@@ -370,17 +378,17 @@ const Map<String, String> ptbrLessons = <String, String>{
   "{D}'s one other":
       'Quem estava {D:com}',
   '{B} and {C} were alone together, and {A} was alone. So the one other with {D} is {V}, in row 4 or row 5.':
-      '{B:S} e {C} estavam a sós, e {A} estava sozinh{A:e}. Então {V} estava {D:com}, na linha 4 ou na 5.',
+      '{B:S} estava sozinh{B:e} com {C}, e {A} estava sozinh{A:e}. Então {V} estava {D:com}, na linha 4 ou na 5.',
   'Where {D} was':
       'Onde {D} estava',
-  '{D} was in row 3. From the Lobby or the Restaurant, no free square of rows 4 and 5 is in the same [[area|area]]. From the Terrace, there is.':
-      '{D:S} estava na linha 3. No Saguão ou no Restaurante, nenhum quadrado livre das linhas 4 e 5 fica na mesma [[area|área]]. No Terraço, sim.',
-  'Tap the square in the Terrace.':
+  "{D} was in row 3. The Restaurant has no free square in rows 4 and 5, and the Lobby's only one is in {D}'s own column. The Terrace has one.":
+      '{D:S} estava na linha 3. O Restaurante não tem nenhum quadrado livre nas linhas 4 e 5, e o único do Saguão fica na própria coluna {D:de}. O Terraço tem um.',
+  'Tap the square on the Terrace.':
       'Toque no quadrado do Terraço.',
   'More in one area':
       'Mais em uma área',
-  'Counting {V}, **more** were in the Garden than in the Lobby. So someone was in the Garden. {TheV} is with {D}, so it is {A}.':
-      'Contando {V}, havia **mais** no Jardim do que no Saguão. Então alguém estava no Jardim. {TheV} estava {D:com}, então é {A}.',
+  'Counting {V}, **more** were in the Garden than in the Lobby. Nobody is left for the Lobby, so someone was in the Garden. {TheV} is with {D}, so it is {A}.':
+      'Contando {V}, havia **mais** no Jardim do que no Saguão. Não sobra ninguém para o Saguão, então alguém estava no Jardim. {TheV} estava {D:com}, então é {A}.',
   'In the Garden, columns 1, 3 and 4 are taken.':
       'No Jardim, as colunas 1, 3 e 4 estão ocupadas.',
   'Row 4 and column 5 are left.':
@@ -394,12 +402,12 @@ const Map<String, String> ptbrLessons = <String, String>{
       'Chapéus e óculos, {men} e {women}, e afirmações sobre todos',
   'Hats and glasses':
       'Chapéus e óculos',
-  'Some {ones} wear a hat or glasses. It shows on the token and on the card. It matters only when a statement names it.':
-      '{Ones:alguns} {ones} usam chapéu ou óculos. Isso aparece na peça e na carta. Só importa quando uma afirmação fala disso.',
+  'Some {ones} wear a hat or glasses. You see it on their portrait and on their card. It only matters when a statement talks about it.':
+      '{Ones:alguns} {ones} usam chapéu ou óculos. Isso aparece no retrato e na carta. Só importa quando uma afirmação fala disso.',
   'Statements about everyone':
       'Afirmações sobre todos',
-  'The statements above the cards belong to nobody. They are true of the whole case.':
-      'As afirmações acima das cartas não são de ninguém. Valem para o caso inteiro.',
+  'These statements are not said by anyone. They are true for everyone in the case.':
+      'Ninguém diz essas afirmações. Elas valem para todos no caso.',
   'Everyone with glasses':
       'Todos com óculos',
   'Only {B} wears glasses, so {B} was on a chair. {B} was in the Bar, and the Bar has one chair.':
@@ -414,8 +422,8 @@ const Map<String, String> ptbrLessons = <String, String>{
       '{D:S} estava na linha 5, por isso o canto de baixo está fora.',
   'Two on a chair':
       'Dois em cadeiras',
-  "Exactly **2** were on a chair, {V} counted too. {B} is on one. The Lobby chair is in {B}'s row, so someone was on the Garden chair.":
-      'Exatamente **2** estavam em uma cadeira, contando {V}. {B:S} está em uma. A cadeira do Saguão fica na linha {B:de}, por isso alguém estava na cadeira do Jardim.',
+  "Exactly **2** were on a chair, {V} counted too. {B} is on one. The Lobby chair is in {B}'s row, so someone, or {V}, was on the Garden chair.":
+      'Exatamente **2** estavam em uma cadeira, contando {V}. {B:S} está em uma. A cadeira do Saguão fica na linha {B:de}, por isso alguém, ou {V}, estava na cadeira do Jardim.',
   "The Garden chair is in column 3, and column 3 is {C}'s.":
       'A cadeira do Jardim fica na coluna 3, e a coluna 3 é {C:de}.',
   'Exactly 1 other {man}':
@@ -431,8 +439,8 @@ const Map<String, String> ptbrLessons = <String, String>{
       'Duas grades, a mesma grade, a mesma posição em outra grade',
   'Two grids':
       'Duas grades',
-  'This case has [[twogrids|two grids]]. One {one} per row and column holds **inside each grid**. A row Downstairs has nothing to do with a row Upstairs.':
-      'Este caso tem [[twogrids|duas grades]]. {one:Um} {one} por linha e por coluna vale **dentro de cada grade**. Uma linha do Andar de Baixo não tem nada a ver com uma linha do Andar de Cima.',
+  'This case has [[twogrids|two grids]]. The rule of one {one} per row and column holds **inside each grid**. A row Downstairs has nothing to do with a row Upstairs.':
+      'Este caso tem [[twogrids|duas grades]]. A regra de {one:um} {one} por linha e por coluna vale **dentro de cada grade**. Uma linha do Andar de Baixo não tem nada a ver com uma linha do Andar de Cima.',
   'Its own numbers':
       'Números próprios',
   'Each [[grid|grid]] has its own rows and columns, numbered from 1, so a statement says which grid it means. Anyone can be on either grid.':
@@ -440,7 +448,7 @@ const Map<String, String> ptbrLessons = <String, String>{
   '{A} was in the Kitchen, in a corner of the [[grid|grid]]. The Kitchen has one.':
       '{A:S} estava na Cozinha, em um canto da [[grid|grade]]. A Cozinha tem um.',
   "{B} was on the sofa, in column 3 Downstairs: row 1 or row 2. Row 1 there is {A}'s.":
-      '{B:S} estava no sofá, na coluna 3 do Andar de Baixo: linha 1 ou linha 2. Ali, a linha 1 é {A:de}.',
+      '{B:S} estava no sofá, na coluna 3 do Andar de Baixo: linha 1 ou linha 2. No Andar de Baixo, a linha 1 é {A:de}.',
   'Same position':
       'Mesma posição',
   '**Same position**, on [[twogrids|another grid]]: the same row and the same column. {B} is on {sq:1:C2}, so {D} is on {sq:2:C2}.':
@@ -451,14 +459,14 @@ const Map<String, String> ptbrLessons = <String, String>{
       '{C:S} estava na [[twogrids|mesma grade]] que {A}, na linha 3. As colunas 1 e 3 do Andar de Baixo estão ocupadas.',
   'Place {E}':
       'Coloque {E}',
-  "{E} was on the Upstairs [[grid|grid]], in column 2. Row 2 is {D}'s and a plant blocks row 3.":
-      '{E:S} estava na [[grid|grade]] do Andar de Cima, na coluna 2. A linha 2 é {D:de} e uma planta bloqueia a linha 3.',
+  "{E} was on the Upstairs [[grid|grid]], in column 2. Row 2 is {D}'s and a potted plant blocks row 3.":
+      '{E:S} estava na [[grid|grade]] do Andar de Cima, na coluna 2. A linha 2 é {D:de} e uma planta em vaso bloqueia a linha 3.',
   'Downstairs is full: three rows, three {ones}. Upstairs, row 3 and column 1 are left.':
       'O Andar de Baixo está cheio: três linhas, três {ones}. No Andar de Cima, sobram a linha 3 e a coluna 1.',
   'Another area':
       'Outra área',
   'Upstairs has two [[area|areas]]. {D} was in the Bedroom, so only {E} was with {V} in the Hall.':
-      'O Andar de Cima tem duas [[area|áreas]]. {D:S} estava no Quarto, então só {E} estava com {V} no Hall.',
+      'O Andar de Cima tem duas [[area|áreas]]. {D:S} estava no Quarto, então só {E} estava com {V} na Entrada.',
   // ---- lesson-11 ----
   'Looking and Steps':
       'Ver e passos',
@@ -475,11 +483,11 @@ const Map<String, String> ptbrLessons = <String, String>{
   'Seeing':
       'Ver',
   'To **see** a fountain: look straight up, down, left or right. The first object met is a fountain. From these two squares it is.':
-      '**Ver** um chafariz: olhe em linha reta para cima, para baixo, para a esquerda ou para a direita. O primeiro objeto que aparece é um chafariz. Destes dois quadrados, é.',
+      '**Ver** um chafariz: olhe em linha reta para cima, para baixo, para a esquerda ou para a direita. O primeiro objeto que aparece é um chafariz. Destes dois quadrados, o primeiro objeto é o chafariz.',
   'What stops the view':
       'O que barra a visão',
-  'A wall stops the view, unless it has a door or window there. Any object stops it too: from these two squares, a wall or a tree is in the way. {Ones} do not.':
-      'Uma parede barra a visão, a não ser que tenha uma porta ou uma janela ali. Qualquer objeto também barra: destes dois quadrados, há uma parede ou uma árvore no caminho. {Ones:os} {ones} não.',
+  'A wall stops the view, unless it has a door or window there. Any object stops it too: from these two squares, a wall or a tree hides the fountain. {Ones} do not.':
+      'Uma parede barra a visão, a não ser que tenha uma porta ou uma janela ali. Qualquer objeto também barra: destes dois quadrados, uma parede ou uma árvore esconde o chafariz. {Ones:os} {ones} não barram a visão.',
   'Where {A} was':
       'Onde {A} estava',
   '{B} was in a column to the **left** of {A}. Nothing is left of column 1, so {A} is in column 3.':
@@ -512,11 +520,11 @@ const Map<String, String> ptbrLessons = <String, String>{
   'Tap {sq:B4}.':
       'Toque na {sq:B4}.',
   'Crossed out all round':
-      'Riscado em toda a volta',
+      'Riscados ao redor',
   'The game also crosses out every square that touches {D}, corners included.':
       'O jogo também risca todos os quadrados vizinhos {D:de}, inclusive na diagonal.',
-  'The bottom corner touches {D} at a corner.':
-      'O canto de baixo é vizinho {D:de} na diagonal.',
+  'The bottom corner touches {D} diagonally, so {A} takes the top one.':
+      'O canto de baixo é vizinho {D:de} na diagonal, por isso {A} fica com o de cima.',
   "{B} was in the Park. Three of its squares touch {A}, and one more is in {A}'s row.":
       '{B:S} estava no Parque. Três quadrados do Parque são vizinhos {A:de}, e mais um fica na linha {A:de}.',
   "{C} was in the Road. Rows 1 and 2 are taken. In row 3, column 3 is {B}'s and column 4 touches {B}.":
@@ -533,7 +541,7 @@ const Map<String, String> ptbrLessons = <String, String>{
   'The rule of this case: exactly **one** statement is false. All the others are true.':
       'A regra deste caso: exatamente **uma** afirmação é falsa. Todas as outras são verdadeiras.',
   'Two that cannot both be true':
-      'Duas que não podem ser verdade juntas',
+      'Não podem ser ambas verdade',
   '{A} says: in row 1, and on a chair. Row 1 has no chair. One of the two is the lie.':
       '{A:S} diz: na linha 1, e em uma cadeira. A linha 1 não tem cadeira. Uma das duas é a mentira.',
   'So the others are true':
@@ -541,15 +549,15 @@ const Map<String, String> ptbrLessons = <String, String>{
   "There is only one lie, and it is one of {A}'s. Everything {B} and {C} say is true.":
       'Só há uma mentira, e ela é {A:de}. Tudo o que {B} e {C} dizem é verdade.',
   'In the Hall, in a corner of the [[grid|grid]].':
-      'No Hall, em um canto da [[grid|grade]].',
+      'Na Entrada, em um canto da [[grid|grade]].',
   'Beside a tree, in row 2.':
       'Ao lado de uma árvore, na linha 2.',
   'Which one is the lie?':
       'Qual é a mentira?',
-  "The chairs: one is in {C}'s row and the other in {B}'s row. {A} was on neither. The chair is the lie.":
-      'As cadeiras: uma fica na linha {C:de} e a outra na linha {B:de}. {A:S} não estava em nenhuma. A cadeira é a mentira.',
-  'So row 1 is true. Columns 1 and 3 are taken and a tree blocks column 4.':
-      'Então a linha 1 é verdade. As colunas 1 e 3 estão ocupadas e uma árvore bloqueia a coluna 4.',
+  "The chairs: one is in {C}'s row and the other in {B}'s row. {A} was on neither. So 'on a chair' is the lie.":
+      'As cadeiras: uma fica na linha {C:de} e a outra na linha {B:de}. {A:S} não estava em nenhuma. Então “em uma cadeira” é a mentira.',
+  "So {A}'s 'row 1' is true. Columns 1 and 3 are taken and a tree blocks column 4.":
+      'Então a “linha 1” {A:de} é verdade. As colunas 1 e 3 estão ocupadas e uma árvore bloqueia a coluna 4.',
   'Row 3 and column 4 are left.':
       'Sobram a linha 3 e a coluna 4.',
   'When you are stuck':
@@ -571,24 +579,24 @@ const Map<String, String> ptbrLessons = <String, String>{
       'Sejam quais forem os quadrados, {A} e {B} ocupam as colunas 1 e 2, uma coluna cada. Mais ninguém pode estar nessas duas colunas.',
   'Only one can reach row 4':
       'Só um chega à linha 4',
-  'Every row holds someone. In row 4, a plant and two trees leave two squares, both in columns 1 and 2. So it is {A} or {B}, and {B} has no rug there. It is {A}.':
-      'Toda linha tem alguém. Na linha 4, uma planta e duas árvores deixam dois quadrados, os dois nas colunas 1 e 2. Então é {A} ou {B}, e {B} não tem tapete ali. É {A}.',
+  'Every row holds someone. In row 4, a potted plant and two trees leave two squares, both in columns 1 and 2. So it is {A} or {B}, and {B} has no rug there. It is {A}.':
+      'Toda linha tem alguém. Na linha 4, uma planta em vaso e duas árvores deixam dois quadrados, os dois nas colunas 1 e 2. Então é {A} ou {B}, e {B} não tem tapete ali. É {A}.',
   'The chair in row 4.':
       'A cadeira da linha 4.',
   "Column 2 is {A}'s now. {B} takes the rug in column 1.":
       'Agora a coluna 2 é {A:de}. {B:S} fica com o tapete da coluna 1.',
   'One free square':
       'Um só quadrado livre',
-  'Row 2 must hold someone too. Columns 1 and 2, the table and the shelf leave one square. Someone stands there, even before you know who. So nobody else is in column 5.':
-      'A linha 2 também precisa ter alguém. As colunas 1 e 2, a mesa e a prateleira deixam um quadrado. Alguém está ali, mesmo antes de você saber quem. Então mais ninguém está na coluna 5.',
+  'Row 2 must hold someone too. Columns 1 and 2, the table and the shelf leave one square. Someone, or {V}, is there, even before you know which. So nobody else is in column 5.':
+      'A linha 2 também precisa ter alguém. As colunas 1 e 2, a mesa e a prateleira deixam um quadrado. Alguém, ou {V}, está ali, mesmo antes de você saber quem. Então mais ninguém está na coluna 5.',
   'Beside a tree':
       'Ao lado de uma árvore',
   "{D} was beside a tree. Four squares of the Garden are beside one. Row 3 is {B}'s, and column 5 is out.":
       '{D:S} estava ao lado de uma árvore. Quatro quadrados do Jardim ficam ao lado de uma. A linha 3 é {B:de}, e a coluna 5 está fora.',
   'One of the four is left.':
       'Sobra um dos quatro.',
-  '{C} and {V} take the free square of row 2 and the last square of row 1. That one is beside the table, and {C} was not beside a table.':
-      '{C:S} e {V} ficam com o quadrado livre da linha 2 e com o último quadrado da linha 1. Esse fica ao lado da mesa, e {C} não estava ao lado de nenhuma mesa.',
+  '{C} and {V} take the free square of row 2 and the square of row 1 in column 3. That one is beside the table, and {C} was not beside a table.':
+      '{C:S} e {V} ficam com o quadrado livre da linha 2 e com o quadrado da linha 1 na coluna 3. Esse fica ao lado da mesa, e {C} não estava ao lado de nenhuma mesa.',
   'Row 1 and column 3 are left.':
       'Sobram a linha 1 e a coluna 3.',
   'Rows and columns that are full':
@@ -597,9 +605,9 @@ const Map<String, String> ptbrLessons = <String, String>{
       'Se dois só podem estar nas mesmas duas colunas, essas colunas são deles. O mesmo vale para dois em duas linhas, ou três em três. Mais ninguém cabe ali.',
   // ---- lesson-15 (agent draft, 2026-12-02) ----
   'Crossing Squares':
-      'Quadrados cruzados',
+      'Quadrados de cruzamento',
   'Crossing squares: where nobody else can be':
-      'Quadrados cruzados: onde mais ninguém pode estar',
+      'Quadrados de cruzamento: onde mais ninguém pode estar',
   '{C} was on a rug. There is one.':
       '{C:S} estava em um tapete. Só há um.',
   'Two chairs':
@@ -607,9 +615,9 @@ const Map<String, String> ptbrLessons = <String, String>{
   '{A} was on a chair. The two chairs are in different rows and different columns.':
       '{A:S} estava em uma cadeira. As duas cadeiras ficam em linhas diferentes e em colunas diferentes.',
   'Crossing squares':
-      'Quadrados cruzados',
-  "Picture the chairs as two corners of a rectangle. The other two corners share a row or a column with both chairs. Whichever chair is {A}'s, nobody else can stand on them.":
-      'Imagine as cadeiras como dois cantos de um retângulo. Os outros dois cantos ficam na mesma linha ou coluna que cada cadeira. Seja qual for a cadeira {A:de}, mais ninguém pode ficar neles.',
+      'Quadrados de cruzamento',
+  "Picture the chairs as two corners of a rectangle. The other two corners share a row or a column with both chairs. Whichever chair is {A}'s, nobody else can be on them.":
+      'Imagine as cadeiras como dois cantos de um retângulo. Cada um dos outros dois cantos fica na linha de uma cadeira e na coluna da outra. Seja qual for a cadeira {A:de}, mais ninguém pode estar neles.',
   '{B} was on a sofa':
       '{B:S} estava em um sofá',
   "One sofa lies in row 1, the other in column 5. {C}'s column rules out one square of the first, so three squares are left for {B}.":
@@ -618,8 +626,12 @@ const Map<String, String> ptbrLessons = <String, String>{
       'Um quadrado alinhado com todos',
   'The top right corner is in row 1 and in column 5: it shares a line with all three squares left for {B}. Wherever {B} is, nobody else can be on that corner.':
       'O canto de cima, à direita, fica na linha 1 e na coluna 5: está alinhado com os três quadrados que sobram para {B}. Onde quer que {B} esteja, mais ninguém pode ficar nesse canto.',
-  '{D} was in a corner. A plant fills one, and the last two steps ruled out two more.':
-      '{D:S} estava em um canto. Uma planta ocupa um deles, e os dois últimos passos tiraram mais dois.',
+  '{D} was in a corner':
+      '{D:S} estava em um canto',
+  '{D} was in a corner. A potted plant fills one, and the two crossing squares you found are corners too.':
+      '{D:S} estava em um canto. Uma planta em vaso ocupa um deles, e os dois quadrados de cruzamento que você achou também são cantos.',
+  'Tap the corner that is left.':
+      'Toque no canto que sobra.',
   "The chair in row 5 is in {D}'s row.":
       'A cadeira da linha 5 está na linha {D:de}.',
   "Column 5 is {D}'s, so {B} is on the sofa in row 1, on the square that is left.":

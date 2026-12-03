@@ -14,7 +14,7 @@
 ///   rzędzie".
 /// - A denied statement about everyone is said with "nikt" and "żaden"
 ///   ("Nikt nie był w kuchni"), never "wszyscy nie byli".
-/// - Cats are counted as cats ("2 koty", "samiec", "samica") and the cast
+/// - Cats are counted as cats ("2 koty", "kocur", "kotka"; owner, 2026-12-03) and the cast
 ///   of Christmas as "postacie", "panowie" and "panie". The owner's
 ///   ruling of 2026-12-01 (friend, boy and girl at Christmas in every
 ///   language) was weighed against these and they were kept: "pan" and
@@ -43,6 +43,13 @@ final RegExp _lead = RegExp(r'^((?:\*\*|\[\[[^|\]]+\|)*)(.)');
 String upFirst(String marked) => marked.replaceFirstMapped(
   _lead,
   (Match m) => '${m.group(1)}${m.group(2)!.toUpperCase()}',
+);
+
+/// [marked] with a small first letter, whatever marks stand before it:
+/// a statement quoted after a colon ("Zeznanie Carla: był obok stołu").
+String downFirst(String marked) => marked.replaceFirstMapped(
+  _lead,
+  (Match m) => '${m.group(1)}${m.group(2)!.toLowerCase()}',
 );
 
 /// True when [t] is denied: an odd number of "not" round it.
@@ -107,11 +114,93 @@ mixin PlStatements on WordingBase, PlNames {
             '${object(kind, genitive: neg)}';
       case LineHas(kind: final int k, :final bool row):
         // "miał stół w swoim rzędzie", "nie miał stołu w swoim rzędzie".
+        // One can be on a rug: the rug someone is on is not counted
+        // (GEN-047), and the sentence says so (owner, 2026-12-03, problem
+        // 54): "Miał dywan w swojej kolumnie, ale nie był na nim."
         final line = row
             ? 'swoim **${term('line', 'rzędzie')}**'
             : 'swojej **${term('line', 'kolumnie')}**';
-        return '$have ${object(k, genitive: neg)} w $line';
+        final o = objectOf(c, k);
+        final notOn = !neg && c.kinds[k].canOccupy
+            ? ', ale **nie** ${byl(g)} ${o.prep ?? 'na'} ${onIt(o.g)}'
+            : '';
+        return '$have ${object(k, genitive: neg)} w $line$notOn';
     }
+  }
+
+  /// "nim", "niej", "nich": the object of gender [g] after "na" or "w".
+  String onIt(G g) => switch (g) {
+    G.f => 'niej',
+    G.pv || G.pn => 'nich',
+    _ => 'nim',
+  };
+
+  /// What a square is not, or is, for the test [t] of a statement about
+  /// the speaker's own square, with the square as the subject and in the
+  /// present: "to pole nie jest w **rzędzie 3**", "na tym polu nie ma
+  /// **krzesła**", "z tego pola nie widać **fontanny**" (tutorial audit
+  /// B6, owner 2026-12-03: "Wrong square: this square is not in row 3";
+  /// until then "tam nie była w rzędzie 3", which read backwards). [neg]
+  /// denies it; without links, as a hint says it.
+  String squareIs(CaseDef c, CellTest t, {bool neg = false}) {
+    final is_ = neg ? '**nie** jest' : 'jest';
+    final has = neg ? '**nie** ma' : 'ma';
+    final ofGrid = c.grids.length > 1 ? ' swojej planszy' : '';
+    String obj(int kind, {required bool genitive}) {
+      final o = objectOf(c, kind);
+      return '**${genitive ? o.gen : o.acc}**';
+    }
+
+    final String said;
+    switch (t) {
+      case Not(:final CellTest inner):
+        return squareIs(c, inner, neg: !neg);
+      case InArea(:final Set<int> areas):
+        said =
+            'to pole $is_ ${joined(<String>[for (final int a in areas) inArea(c, a)], neg ? 'ani' : 'albo')}';
+      case OnKind(:final int kind):
+        final o = objectOf(c, kind);
+        said = neg
+            ? 'na tym polu **nie** ma **${o.gen}**'
+            : 'na tym polu ${o.g == G.pn || o.g == G.pv ? 'są' : 'jest'} '
+                  '**${o.nom}**';
+      case BesideKind(:final int kind, :final int? exactly):
+        if (exactly == null) {
+          said = 'to pole $is_ obok ${obj(kind, genitive: true)}';
+        } else {
+          final sides = exactly == 1 ? 'strony' : 'stron';
+          said =
+              'to pole $has ${obj(kind, genitive: neg)} z dokładnie '
+              '**$exactly** $sides';
+        }
+      case FrontOf(:final bool door):
+        said =
+            'to pole $is_ przed **${plOpenings[door ? 'door' : 'window']!.$2}**';
+      case InRow(:final row):
+        said = 'to pole $is_ w **rzędzie ${row + 1}**$ofGrid';
+      case InCol(:final col):
+        said = 'to pole $is_ w **kolumnie ${col + 1}**$ofGrid';
+      case InGrid(:final grid):
+        said = 'to pole $is_ na planszy **${gridName(c, grid)}**';
+      case OnBorder():
+        said = 'to pole $is_ na **krawędzi** planszy';
+      case GridCorner():
+        said = 'to pole $is_ w **rogu** planszy';
+      case AreaCorner():
+        said = 'to pole $is_ w **rogu** swojego obszaru';
+      case Sees(:final int kind):
+        said =
+            'z tego pola ${neg ? '**nie** ' : ''}widać '
+            '${obj(kind, genitive: neg)}';
+      case LineHas(kind: final int k, :final bool row):
+        final line = row ? 'rzędzie' : 'kolumnie';
+        final o = objectOf(c, k);
+        said = neg
+            ? 'w $line tego pola **nie** ma **${o.gen}**'
+            : 'w $line tego pola ${o.g == G.pn || o.g == G.pv ? 'są' : 'jest'} '
+                  '**${o.nom}**';
+    }
+    return said;
   }
 
   /// "w **kapeluszu**", "bez **okularów**": what follows the noun of
@@ -160,7 +249,7 @@ mixin PlStatements on WordingBase, PlNames {
       );
     }
     if (folk == Folk.cats) {
-      // "Wszystkie koty", or "Wszystkie zwierzaki" with the mouse.
+      // "Wszystkie koty"; the mouse is named after them by the caller.
       return denied
           ? ('**${term('general', '${capital(one.zaden)} ${one.one}')}**', G.m)
           : ('**${term('general', 'Wszystkie ${one.few}')}**', G.pn);
@@ -172,26 +261,30 @@ mixin PlStatements on WordingBase, PlNames {
 
   /// The sentence shown to the player for [clue], in the story of [mode].
   ///
-  /// When the silent piece is a thing (a wallet, a star) and not
-  /// somebody, every statement that counts it says so, as English does:
-  /// `Clue.holds` counts it.
+  /// The silent piece is a thing (a wallet, a star, the mouse): every
+  /// statement that counts it says so, as English does: `Clue.holds`
+  /// counts it. One-letter words are tied to the next ([plTie]).
   @override
   String clue(CaseDef c, Clue clue, Mode mode, [Find? about]) =>
-      finish(sentence(c, clue, mode, about));
+      plTie(finish(sentence(c, clue, mode, about)));
 
   /// [clue] as a sentence, every term marked wherever it is said;
   /// [finish] keeps the first mark of each.
   String sentence(CaseDef c, Clue clue, Mode mode, Find? about) {
     final find = about ?? findOf(c, mode);
-    // The noun of the thing, or null when the silent piece is somebody.
-    final thing = find.named ? null : findNoun(find);
+    // The noun of the thing: the silent piece is a thing to every
+    // sentence, the mouse too since 2026-12-03 (tutorial audit B1; until
+    // then the mouse was named like a cat and counted without a word).
+    final thing = findNoun(find);
     final folk = folkOf(c, mode);
     final one = countedOf(c, mode, find);
-    // "Licząc portfel jak osobę, ": the thing counts like anyone.
-    final counting = thing == null
-        ? ''
+    // "Licząc portfel jak osobę, ": the thing counts like anyone. The
+    // mouse and the kitten are counted among "zwierzaki" ([countedOf]),
+    // which they are: "Licząc też myszkę, " (2026-12-03).
+    final counting = find.named
+        ? 'Licząc też ${thing.acc}, '
         : 'Licząc ${thing.acc} jak ${one.oneAcc}, ';
-    String named(int p, Case kase) => thing != null && p == c.silent
+    String named(int p, Case kase) => p == c.silent
         ? '**${thing.of(kase)}**'
         : '**${personIn(c.people[p], kase)}**';
     final s = clue.subject;
@@ -222,7 +315,14 @@ mixin PlStatements on WordingBase, PlNames {
             final h = both
                 ? '**${b == -1 ? 'lewo' : 'prawo'}**'
                 : '**${term('left', b == -1 ? 'lewo' : 'prawo')}**';
-            if (b == 0) return '$wasCap w rzędzie $v niż $oNom.';
+            // "w wyższym rzędzie niż Ben": any higher row. Until
+            // 2026-12-03 "w rzędzie wyżej", which reads as exactly one
+            // row up (tutorial audit, Polish reader).
+            if (b == 0) {
+              final row =
+                  '**${term('above', a == -1 ? 'wyższym rzędzie' : 'niższym rzędzie')}**';
+              return '$wasCap w $row niż $oNom.';
+            }
             if (a == 0) return '$wasCap w kolumnie na $h od $oGen.';
             return '$wasCap $v i na $h od $oGen.';
           case RelKind.offset:
@@ -257,11 +357,10 @@ mixin PlStatements on WordingBase, PlNames {
         }
       case Alone():
         final alone = '**${term('alone', sam(g))}**';
-        return thing == null
-            ? '$wasCap $alone w swoim ${term('area', 'obszarze')}.'
-            : '$wasCap $alone w swoim ${term('area', 'obszarze')}; ${thing.gen} tam nie było.';
+        return '$wasCap $alone w swoim ${term('area', 'obszarze')}; '
+            '${thing.gen} tam nie było.';
       case AloneWith(:final List<int> others):
-        final gone = thing == null || others.contains(c.silent)
+        final gone = others.contains(c.silent)
             ? '.'
             : '; ${thing.gen} tam nie było.';
         final company = <String>[
@@ -273,7 +372,7 @@ mixin PlStatements on WordingBase, PlNames {
       case Others(who: final Selector sel, :final int count):
         final plain = sel.gender == null && sel.trait == null;
         // Only "inne osoby" counts the thing: it is no man and no woman.
-        final lead = thing != null && plain ? counting : '';
+        final lead = plain ? counting : '';
         final who = counted(sel, folk, one);
         final look = sel.trait == null
             ? ''
@@ -281,8 +380,7 @@ mixin PlStatements on WordingBase, PlNames {
         if (count == 0) {
           if (plain) {
             return 'W $his ${term('area', 'obszarze')} **nie** było nikogo '
-                '${term('others', 'innego')}'
-                '${thing == null ? '.' : '; ${thing.gen} też tam nie było.'}';
+                '${term('others', 'innego')}; ${thing.gen} też tam nie było.';
           }
           final none = who.zadnegoInnego.split(' ');
           return 'W $his ${term('area', 'obszarze')} **nie** było ${none[0]} '
@@ -296,9 +394,7 @@ mixin PlStatements on WordingBase, PlNames {
         final only =
             '**${term('only', 'Tylko')}** ${male ? 'on' : 'ona'} '
             '${phrase(c, test, g)}';
-        return thing == null
-            ? '$only.'
-            : '$only; ${thing.nom} ${phrase(c, test, thing.g, neg: true)}.';
+        return '$only; ${thing.nom} ${phrase(c, test, thing.g, neg: true)}.';
       case AllOthers(:final CellTest test):
         if (isDenied(test)) {
           // "Nikt oprócz niej nie był w kuchni, portfel też nie."
@@ -306,15 +402,13 @@ mixin PlStatements on WordingBase, PlNames {
               ? '${capital(one.zaden)} ${one.one}'
               : 'Nikt';
           return '**${term('except', '$nobody oprócz')}** $him '
-              '${phrase(c, test, G.m)}'
-              '${thing == null ? '' : ', ${thing.nom} też nie'}.';
+              '${phrase(c, test, G.m)}, ${thing.nom} też nie.';
         }
         final (String all, G plural) = folk == Folk.cats
             ? ('Wszystkie ${one.few}', G.pn)
             : ('Wszyscy', G.pv);
-        return '**${term('except', '$all oprócz')}** $him'
-            '${thing == null ? '' : ', a także ${thing.nom},'} '
-            '${phrase(c, test, plural)}.';
+        return '**${term('except', '$all oprócz')}** $him, a także '
+            '${thing.nom}, ${phrase(c, test, plural)}.';
       case Count(:final CellTest test, :final int count):
         if (count == 0 && !isDenied(test)) {
           // "Nikt nie był na kłodzie, portfel też nie."
@@ -322,26 +416,36 @@ mixin PlStatements on WordingBase, PlNames {
               ? '${capital(one.zaden)} ${one.one}'
               : 'Nikt';
           return '**${term('general', nobody)}** '
-              '${phrase(c, test, G.m, neg: true)}'
-              '${thing == null ? '' : ', ${thing.nom} też nie'}.';
+              '${phrase(c, test, G.m, neg: true)}, ${thing.nom} też nie.';
         }
-        final exactly = term(
-          'general',
-          thing == null ? 'Dokładnie' : 'dokładnie',
-        );
+        final exactly = term('general', 'dokładnie');
         return '$counting$exactly **$count** ${one.after(count)} '
             '${phrase(c, test, one.verb(count))}.';
       case More(:final int more, :final int fewer):
-        final word = term('general', thing == null ? 'Więcej' : 'więcej');
+        final word = term('general', 'więcej');
         return '$counting**$word** ${one.many} było ${inArea(c, more)} '
             'niż ${inArea(c, fewer)}.';
       case Group(who: final Selector sel, :final CellTest test):
+        final denied = isDenied(test);
         final (String all, G agrees) = everyone(
           sel,
           folk,
-          denied: isDenied(test),
+          denied: denied,
           base: one,
         );
+        // "Wszystkie koty" leaves the fish out, and a statement about
+        // anyone counts it (GEN-059): it says so, as "Wszystkie koty
+        // oprócz niego, a także ryba" does (2026-12-03). "Wszystkie
+        // zwierzaki" of the mouse counts it already; "Wszyscy" and "Nikt"
+        // of the other stories speak of anyone.
+        if (folk == Folk.cats &&
+            !find.named &&
+            sel.gender == null &&
+            sel.trait == null) {
+          return denied
+              ? '$all ${phrase(c, test, agrees)}, ${thing.nom} też nie.'
+              : '$all, a także ${thing.nom}, ${phrase(c, test, agrees)}.';
+        }
         return '$all ${phrase(c, test, agrees)}.';
       case Negated(:final Clue inner):
         return 'To **fałsz**: ${sentence(c, inner, mode, about)}';
@@ -349,7 +453,7 @@ mixin PlStatements on WordingBase, PlNames {
   }
 
   @override
-  String ruleLine(String rule) => 'Zasada: $rule';
+  String ruleLine(String rule) => plTie('Zasada: $rule');
 
   @override
   List<String> rules(CaseDef c, Mode mode) {
@@ -377,6 +481,6 @@ mixin PlStatements on WordingBase, PlNames {
       out.add('${noTouchWords(folkOf(c, mode))}, **nawet na ukos**.');
     }
     if (c.liar) out.add('Dokładnie **jedno** zeznanie jest **fałszywe**.');
-    return out;
+    return <String>[for (final r in out) plTie(r)];
   }
 }

@@ -89,12 +89,11 @@ the headline is the owner's approved copy.
 > **Your language** *[needs: each language reviewed by a fluent reader (APP-L10N-002); list only reviewed ones]*
 > English, French, Spanish, Portuguese, Romanian and Polish.
 >
-> A cosy, bloodless mystery for anyone who likes sudoku, logic grids or a good
+> A cosy, gentle mystery for anyone who likes sudoku, logic grids or a good
 > whodunit.
 
-Open (2026-12-02): "bloodless" in the last line passes GEN-060's scan (it is not one
-of its words) but was written for a murder story; "A cosy, gentle mystery" is
-proposed, not yet asked. The "Many places" line names the everyday places of draft 2;
+"gentle" since 2026-12-03 (owner, TODO 212): "bloodless" was written for a murder
+story; the game has had no victim since 2026-12-02 (GEN-059). The "Many places" line names the everyday places of draft 2;
 since 2026-12-02 each mode has its own twelve (`output/places_per_mode/`), and the line
 is rewritten when those packs ship.
 

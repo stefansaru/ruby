@@ -1,0 +1,47 @@
+Create ONE pixel-art sheet of 4 DRAWINGS OF OBJECTS THAT FILL ONE SQUARE (FIR TREE, WORKBENCH, SACK) for the game described below.
+
+ABOUT THE GAME
+
+These sprites are for "Ruby Detective Sudoku", a cosy mystery logic puzzle for phones. The screen shows a small map seen from above: a grid of square cells divided into named areas (Kitchen, Garden, Pond...) by thick walls. Objects stand on some cells. The player reads short clues ("She was beside a table", "He was on a chair") and places one token per row and column until only one square is left for the stolen ruby; whoever shared its area is the thief. The mood is a board game on a rainy afternoon: warm, tidy, friendly. Nothing is shown of the theft itself.
+
+In the game one cell is drawn 30-56 pixels wide, so everything must read instantly at that size, and the player must be able to tell at a glance WHICH object is on a cell, because the clues name objects.
+
+ART STYLE
+
+- Crisp, low-resolution retro RPG pixel art, like a classic 16-bit game.
+- Crisp square pixels, a dark 1-2 pixel outline, a limited warm palette, subtle pixel shading only.
+- No anti-aliasing, no blur, no gradients, no painterly rendering, no smooth vector edges, no 3D, no photorealism.
+- Hand-made look: simple shapes, a few well-chosen details, the same outline weight and the same light direction (from the top left) on every drawing.
+- Cosy and family-friendly: no blood, no weapons, no bodies, nothing frightening.
+
+WHAT THESE ARE FOR
+
+Each of these fills ONE map cell and NOBODY can be on it: it blocks the square (a suspect can only be beside it). So each must read as tall, solid and in the way, filling its cell with a strong DARK silhouette. This is how the player tells them apart from chairs and rugs, which a token can be placed on.
+
+WHY THEY ARE DRAWN AGAIN. Attach `christmas_objects` (variant 1 of all three), `objects_variants_2` (the second fir tree) and `objects_variants_5` (the second workbench and sack): they show the fir tree, the workbench and the sack in the game today. The tree has a gold STAR on top, the workbench a red TOY TRAIN, the sack PRESENTS and a CANDY CANE: each is a thing a Christmas puzzle is about, and a player hunting for the lost star or train is misled. Copy those drawings exactly, the same colours, view and size, and take ONLY that away. NOTHING of a present, a star, a sleigh bell, a mitten, a candy cane, a snow globe, a stocking, a wreath, a toy train or a toy drum: those are what the Christmas puzzles are about, and the player looks for them on the map.
+
+TWO VARIANTS. Where an object is drawn twice, the two drawings are the SAME KIND of thing, the same size, view and footprint, and the player must read the same word for both; they differ in colour and in the details listed.
+
+WHAT TO DRAW - 4 CELLS, LEFT TO RIGHT, ROW BY ROW
+
+Row 1: 1. FIR TREE, VARIANT 1 (DRAWN AGAIN): the same decorated Christmas tree in a wooden tub with gold and red baubles and a gold garland, its top a plain POINTED green tip; NO star or anything else on top; 2. FIR TREE, VARIANT 2 (DRAWN AGAIN): the same tree with RED and SILVER baubles and a silver tinsel garland in a RED-PAINTED pot, its top a plain pointed green tip; NO star.
+Row 2: 3. WORKBENCH, VARIANT 1 (DRAWN AGAIN): the same heavy honey-wood workbench with TOOLS ONLY on it: a hammer, a saw, a small vice and a pot of nails; NO toy of any kind; 4. SACK, VARIANT 1 (DRAWN AGAIN): the same big bulging red sack, TIED SHUT at the top with a gold cord, nothing poking out of it.
+
+SHEET LAYOUT - ONE IMAGE, 2 COLUMNS x 2 ROWS
+
+- ONE image with the aspect ratio 1:1, divided into EXACTLY 2 columns x 2 rows = 4 cells OF EQUAL SIZE: every column has the same width and every row the same height.
+- With this aspect ratio every cell is exactly square.
+- Draw the cell borders as THIN 1-PIXEL SOLID BLACK LINES (#000000) between all cells and around the outside edge, so every cell is a closed box.
+- The background inside every cell is plain solid WHITE (#FFFFFF). It is cut away afterwards, so draw NO floor, NO grass, NO shadow and NO scenery behind anything.
+- NO PURE WHITE INSIDE A DRAWING: white is cut away by colour. Use cream, pale grey or pale blue instead, and give every drawing a dark 1-2 pixel outline all the way round.
+- No text, labels, numbers or arrows anywhere on the image.
+- Each drawing is centred in its cell and fills about 80% of its WIDTH, with a clear white margin on every side. NOTHING touches a grid line.
+- All drawings share one scale and one viewpoint: seen from the front and slightly above, as in a classic top-down RPG.
+
+FINAL CHECK
+
+- 2 x 2 equal cells, thin black grid, white background; no floor or roof drawn round anything.
+- NOTHING of a present, a star, a sleigh bell, a mitten, a candy cane, a snow globe, a stocking, a wreath, a toy train or a toy drum: those are what the Christmas puzzles are about, and the player looks for them on the map.
+- What a person can be on is light, low and empty; what blocks is darker, tall and full.
+- No pure white inside anything (use cream); dark outlines everywhere; no text.
+- Each can be named at 40 pixels.

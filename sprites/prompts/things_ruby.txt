@@ -1,0 +1,35 @@
+Create ONE square pixel-art image of ONE THING TO FIND for the game described below.
+
+ABOUT THE GAME
+
+These sprites are for "Ruby Detective Sudoku", a cosy mystery logic puzzle for phones. The screen shows a small map seen from above: a grid of square cells divided into named areas (Kitchen, Garden, Pond...) by thick walls. Objects stand on some cells. The player reads short clues ("She was beside a table", "He was on a chair") and places one token per row and column until only one square is left for the stolen ruby; whoever shared its area is the thief. The mood is a board game on a rainy afternoon: warm, tidy, friendly. Nothing is shown of the theft itself.
+
+In the game one cell is drawn 30-56 pixels wide, so everything must read instantly at that size, and the player must be able to tell at a glance WHICH object is on a cell, because the clues name objects.
+
+ART STYLE
+
+- Crisp, low-resolution retro RPG pixel art, like a classic 16-bit game.
+- Crisp square pixels, a dark 1-2 pixel outline, a limited warm palette, subtle pixel shading only.
+- No anti-aliasing, no blur, no gradients, no painterly rendering, no smooth vector edges, no 3D, no photorealism.
+- Hand-made look: simple shapes, a few well-chosen details, the same outline weight and the same light direction (from the top left) on every drawing.
+- Cosy and family-friendly: no blood, no weapons, no bodies, nothing frightening.
+
+WHAT THIS IS FOR
+
+In Detective mode the thing that was stolen is most often the RUBY of the game's name. It is drawn on one cell of the map at the size of a person's head, and on the cards of the statements. The ruby in the game today does not look like the ruby of the icon and the banner, and it must: one gem everywhere.
+
+WHAT TO DRAW
+
+ONE RUBY, the same gem as the one under the magnifying glass of the game's icon and store banner. Attach `icon_ruby` and `feature_graphic_ruby` and COPY THAT GEM: the classic cut-gem outline seen from the side, as a jewel is drawn on a sign: a FLAT top edge (the table), short slanting sides running OUT and down to the WIDEST line a third of the way down (the girdle), then long sides running IN to a single POINT at the bottom, the whole gem WIDER than it is tall (about 4 wide to 3 tall). Its facets are drawn as flat planes with straight edges: a row of small facets above the girdle, long triangular facets below it, in four or five shades of CRIMSON, the facets at the upper left the lightest (pinkish red), those at the lower right the darkest (deep wine red). ONE big four-pointed cream SPARKLE on an upper-left facet and one tiny sparkle at the right, as in the icon. A thick dark outline all round. No setting, no ring, no chain, no lens, no ground under it. NOT the rounded cushion-cut gem of `things_2` (the one in the game now, which looks like a red ball with facets), NOT an oval, NOT a heart, NOT a drop.
+
+MATCH THE THINGS ALREADY DRAWN. Attach `things_2` (a crown, a pocket watch, a gold coin...): the same chunky pixels, the same dark outline, the same light from the top left.
+
+RULES
+
+- ONE square image, 1:1, the gem centred and filling about 70% of its width.
+- The background is plain solid WHITE (#FFFFFF), no grid lines, no frame; it is cut away afterwards. NO pure white inside the gem: the sparkles are cream.
+- No text, no letters, no numbers.
+
+FINAL CHECK
+
+- Shrunk to 40 pixels it is the gem of the icon: flat top, widest a third of the way down, a point at the bottom, crimson, a cream sparkle at the upper left.

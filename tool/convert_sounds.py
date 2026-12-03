@@ -35,7 +35,8 @@ ENDINGS = (".wav", ".mp3", ".ogg", ".m4a", ".flac", ".aiff", ".aif")
 def effect_names():
     code = (ROOT / "lib" / "services" / "sounds.dart").read_text(encoding="utf-8")
     body = code.split("enum Sfx {", 1)[1].split("const Sfx(", 1)[0]
-    return re.findall(r"\w+\('([a-z_]+)'\)", body)
+    # An effect may carry arguments after its name ('right', volume: 0.8, ...).
+    return re.findall(r"\w+\(\s*'([a-z_]+)'", body)
 
 
 def main():

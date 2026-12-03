@@ -99,7 +99,10 @@ void main() {
       expect(Progress.mode.value, mode);
       final list = find.byType(ModeListScreen);
       expect(tester.widget<ModeListScreen>(list).mode, mode);
-      expect(_lookAt(tester, find.byType(TabBar)), ModeLook.named(mode.name).name);
+      expect(
+        _lookAt(tester, find.byType(TabBar)),
+        ModeLook.named(mode.name).name,
+      );
       // Its name on the bar, the Tutorial tab and its own levels.
       expect(find.text(words.modeLabel(mode)), findsOneWidget);
       expect(find.text(lessonsLabel), findsOneWidget);

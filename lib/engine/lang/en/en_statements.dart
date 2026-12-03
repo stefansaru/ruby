@@ -32,6 +32,16 @@ import '../words.dart';
 /// where the others take "a": "She was beside some reeds."
 const Set<String> enPlurals = <String>{'reeds'};
 
+/// The areas one is "on" and not "in": "on the **Terrace**" (tutorial
+/// audit B8, owner 2026-12-03: a per-area preposition). Keyed by the
+/// English (UK) name of the area, the key every case stores.
+const Set<String> enOnAreas = <String>{
+  'Terrace', 'Sun Terrace', 'Roof Terrace', 'Deck', 'Bridge', 'Bow', //
+  'Jetty', 'Pier', 'Island', 'Lawn', 'Snowy Lawn', 'Path', 'Snowy Path',
+  'Slope', 'Summit', 'Shore', 'Rocks', 'Porch', 'Open Ice', 'Frozen Pond',
+  'Sledge Hill', 'Ski Lift', 'Ice Rink', 'Skating Rink',
+};
+
 /// The pieces every English sentence is made of.
 
 mixin EnCommon on WordingBase {
@@ -43,6 +53,10 @@ mixin EnCommon on WordingBase {
   /// as every area is (English has one word for every place).
   String areaName(CaseDef c, int a) =>
       name(NameKind.area, c.areas[a].name, place: c.setting);
+
+  /// "in" or "on" before the area [a] of case [c] ([enOnAreas]).
+  String areaPrep(CaseDef c, int a) =>
+      enOnAreas.contains(c.areas[a].name) ? 'on' : 'in';
 
   /// "column 2, row 3": the column first, as the owner ruled
   /// (2026-12-01, APP-GAM-014).
@@ -110,49 +124,65 @@ mixin EnCommon on WordingBase {
       ? (plural ? 'females' : 'female')
       : (plural ? 'women' : 'woman');
 
-  /// True when those a statement counts cannot be called by their noun:
-  /// with the cats, when the silent piece is somebody ([Find.named]: the
-  /// mouse, the kitten). The rules count it like anyone else, and a mouse
-  /// is no cat, so "exactly 3 cats were in the Hall" would say less than
-  /// the rule checks. Such a sentence is said without the noun: "Exactly
-  /// 3 were in the Hall." (A thing in the silent place is named by its own
-  /// clause instead: "Counting the fish, ...".)
-  bool nounless(CaseDef c, Mode mode, Find find) =>
-      c.lost == null && mode == Mode.cat && find.named;
-
-  /// "**Ben**", or "the **wallet**" for a silent piece that is a thing.
-  /// [first] at the start of a sentence: "The **wallet**".
+  /// "**Ben**", or "the **wallet**" for the silent piece. [first] at the
+  /// start of a sentence: "The **wallet**".
+  ///
+  /// The mouse and the kitten are called "the mouse" too, not by the name
+  /// of the silent piece (tutorial audit B1, owner 2026-12-03: "Cora was
+  /// the only cat in the Hall with the mouse"); until then they were
+  /// "Vera", and a counting statement left out the noun ("Exactly 3 were
+  /// in the Hall") where now it says "Counting the mouse, ..." like the
+  /// other finds (owner, 2026-12-03: "Cat cards say it").
   String piece(CaseDef c, int p, Mode mode, {bool first = false}) {
-    final find = findOf(c, mode);
-    if (p != c.silent || find.named) return '**${personName(c.people[p])}**';
-    return '${first ? 'The' : 'the'} **${findName(find)}**';
+    if (p != c.silent) return '**${personName(c.people[p])}**';
+    return '${first ? 'The' : 'the'} **${findName(findOf(c, mode))}**';
   }
 }
 
 mixin EnStatements on WordingBase, EnCommon {
   /// A verb phrase for [t]: "was in the **Kitchen**". [his] is "his",
   /// "her", "their" or "its"; [plural] switches "was" to "were"; [neg]
-  /// denies it.
+  /// denies it. [now] says it of a square in the present ("is in the
+  /// **Kitchen**", "has **no** chair"): the subject is "this square"
+  /// (tutorial audit B6, owner 2026-12-03).
   String phrase(
     CaseDef c,
     CellTest t,
     String his, {
     bool neg = false,
     bool plural = false,
+    bool now = false,
   }) {
-    final was = plural ? 'were' : 'was';
+    final was = now ? 'is' : (plural ? 'were' : 'was');
     final be = neg ? '$was **not**' : was;
+    final had = now ? 'has' : 'had';
     // With two grids a row or column number means the speaker's own grid.
     final ofGrid = c.grids.length > 1
         ? ' of $his ${term('twogrids', 'grid')}'
         : '';
     switch (t) {
       case Not(:final CellTest inner):
-        return phrase(c, inner, his, neg: !neg, plural: plural);
+        return phrase(c, inner, his, neg: !neg, plural: plural, now: now);
       case InArea(:final Set<int> areas):
-        // "in the Kitchen", "in the Kitchen or the Hall".
-        return '$be ${term('in', 'in')} ${joined(<String>[for (final int a in areas) 'the **${areaName(c, a)}**'], 'or')}';
+        // "in the Kitchen", "in the Kitchen or the Hall", "in the Kitchen
+        // or on the Terrace": the word is said again only when it changes;
+        // the first opens its card.
+        final list = areas.toList();
+        String at(int i) {
+          final prep = areaPrep(c, list[i]);
+          final the = 'the **${areaName(c, list[i])}**';
+          if (i == 0) return '${term('in', prep)} $the';
+          return prep == areaPrep(c, list[i - 1]) ? the : '$prep $the';
+        }
+
+        return '$be ${joined(<String>[for (var i = 0; i < list.length; i++) at(i)], 'or')}';
       case OnKind(:final int kind):
+        // Of a square: "has a **chair**", "has **no** chair".
+        if (now) {
+          return neg
+              ? 'has **no** ${objectName(c, kind)}'
+              : 'has ${aObject(c, kind)}';
+        }
         return '$be ${term('on', 'on')} ${aObject(c, kind)}';
       case BesideKind(:final int kind, :final int? exactly):
         if (exactly == null) {
@@ -162,9 +192,10 @@ mixin EnStatements on WordingBase, EnCommon {
         // "had a table on exactly 2 sides".
         final sides = term('sides', exactly == 1 ? 'side' : 'sides');
         return neg
-            ? 'did **not** have ${aObject(c, kind, denied: true)} on exactly '
-                  '**$exactly** $sides'
-            : 'had ${aObject(c, kind)} on exactly **$exactly** $sides';
+            ? '${now ? 'does' : 'did'} **not** have '
+                  '${aObject(c, kind, denied: true)} on exactly **$exactly** '
+                  '$sides'
+            : '$had ${aObject(c, kind)} on exactly **$exactly** $sides';
       case FrontOf(:final bool door):
         return '$be ${term('front', 'in front of')} '
             '${a(name(NameKind.opening, door ? 'door' : 'window'))}';
@@ -185,14 +216,26 @@ mixin EnStatements on WordingBase, EnCommon {
         return '$be in a **${term('areacorner', 'corner')}** of $his '
             '${term('area', 'area')}';
       case Sees(:final int kind):
+        // Of a square: "has **no** view of a fountain".
+        if (now) {
+          return 'has ${neg ? '**no**' : 'a'} **${term('see', 'view')}** of '
+              '${aObject(c, kind, denied: neg)}';
+        }
         return 'could ${neg ? '**not** ' : ''}**${term('see', 'see')}** '
             '${aObject(c, kind, denied: neg)}';
       case LineHas(kind: final int k, :final bool row):
-        // "had a table in his row"; denied: "had no table in his row".
+        // "had a table in his row"; denied: "had no table in his row". One
+        // can be on a rug: the rug someone is on is not counted (GEN-047),
+        // and the sentence says so (owner, 2026-12-03, problem 54): "He had
+        // a rug in his column, but was not on it."
         final line = term('line', row ? 'row' : 'column');
-        return neg
-            ? 'had **no** ${objectName(c, k)} in $his **$line**'
-            : 'had ${aObject(c, k)} in $his **$line**';
+        if (neg) return '$had **no** ${objectName(c, k)} in $his **$line**';
+        final noun = objectName(c, k);
+        final it = enPlurals.contains(noun) ? 'them' : 'it';
+        final notOn = c.kinds[k].canOccupy && !now
+            ? ', but $was **not** on $it'
+            : '';
+        return '$had ${aObject(c, k)} in $his **$line**$notOn';
     }
   }
 
@@ -237,9 +280,10 @@ mixin EnStatements on WordingBase, EnCommon {
   /// [finish] keeps the first mark of each.
   String sentence(CaseDef c, Clue clue, Mode mode, Find? about) {
     final find = about ?? findOf(c, mode);
-    // "the wallet", or null when the silent piece is somebody.
-    final thing = find.named ? null : 'the ${findName(find)}';
-    String named(int p) => thing != null && p == c.silent
+    // "the wallet", "the mouse": the silent piece is a thing to every
+    // sentence (GEN-059; the mouse too since 2026-12-03, [piece]).
+    final thing = 'the ${findName(find)}';
+    String named(int p) => p == c.silent
         ? 'the **${findName(find)}**'
         : '**${personName(c.people[p])}**';
     final s = clue.subject;
@@ -305,37 +349,21 @@ mixin EnStatements on WordingBase, EnCommon {
         }
       case Alone():
         final alone = '**${term('alone', 'alone')}**';
-        return thing == null
-            ? '$he was $alone in $his $area.'
-            : '$he was $alone in $his $area; $thing was not there.';
+        return '$he was $alone in $his $area; $thing was not there.';
       case AloneWith(:final List<int> others):
-        final gone = thing == null || others.contains(c.silent)
+        final gone = others.contains(c.silent)
             ? '.'
             : '; $thing was not there.';
         return '$he was **${term('alonewith', 'alone with')}** '
             '${joined(others.map(named).toList(), 'and')} in $his $area$gone';
       case Others(who: final Selector sel, :final int count):
         // Only "other people" counts the thing: it is no man and no woman.
-        if (thing != null && sel.gender == null && sel.trait == null) {
+        if (sel.gender == null && sel.trait == null) {
           return count == 0
               ? '$he had **${term('others', 'nobody')}** else in $his $area; '
                     '$thing was not there.'
               : 'Counting $thing, ${he.toLowerCase()} had exactly **$count** '
                     '${term('others', count == 1 ? 'other' : 'others')} '
-                    'in $his $area.';
-        }
-        // With the cats and a mouse in the silent place, "others" and
-        // "nobody else" without "cats": the mouse is counted too.
-        if (nounless(c, mode, find) && sel.gender == null) {
-          final worn = sel.trait == null
-              ? ''
-              : ' ${sel.negate ? 'without' : 'with'} '
-                    '${this.worn(sel.trait!)}';
-          return count == 0
-              ? '$he had **${term('others', 'nobody')}** else$worn in $his '
-                    '$area.'
-              : '$he had exactly **$count** '
-                    '${term('others', count == 1 ? 'other' : 'others')}$worn '
                     'in $his $area.';
         }
         final other = term('others', 'other');
@@ -345,33 +373,20 @@ mixin EnStatements on WordingBase, EnCommon {
                   '${who(sel, count, c, mode)} in $his $area.';
       case OnlyOne(:final CellTest test):
         final only =
-            '$he was the **${term('only', 'only')}** '
-            '${nounless(c, mode, find) ? 'one' : one(c, mode)} who '
+            '$he was the **${term('only', 'only')}** ${one(c, mode)} who '
             '${phrase(c, test, 'their')}';
-        return thing == null
-            ? '$only.'
-            : '$only; $thing ${phrase(c, test, 'its', neg: true)}.';
+        return '$only; $thing ${phrase(c, test, 'its', neg: true)}.';
       case AllOthers(:final CellTest test):
-        return '**${term('except', 'Everyone except')}** $him'
-            '${thing == null ? '' : ', and $thing too,'} '
-            '${phrase(c, test, 'their')}.';
+        return '**${term('except', 'Everyone except')}** $him, and $thing '
+            'too, ${phrase(c, test, 'their')}.';
       case Count(:final CellTest test, :final int count):
-        final they = thing != null
-            ? 'Counting $thing, ${term('general', 'exactly')} **$count**'
-            : nounless(c, mode, find)
-            ? '${term('general', 'Exactly')} **$count**'
-            : '${term('general', 'Exactly')} **$count** '
-                  '${count == 1 ? one(c, mode) : ones(c, mode)}';
+        final they =
+            'Counting $thing, ${term('general', 'exactly')} **$count**';
         return '$they ${phrase(c, test, 'their', plural: count != 1)}.';
       case More(:final int more, :final int fewer):
-        return thing == null
-            ? '**${term('general', 'More')}**'
-                  '${nounless(c, mode, find) ? '' : ' ${ones(c, mode)}'} '
-                  'were in the **${areaName(c, more)}** '
-                  'than in the **${areaName(c, fewer)}**.'
-            : 'Counting $thing, **${term('general', 'more')}** were in the '
-                  '**${areaName(c, more)}** than in the '
-                  '**${areaName(c, fewer)}**.';
+        return 'Counting $thing, **${term('general', 'more')}** were '
+            '${areaPrep(c, more)} the **${areaName(c, more)}** than '
+            '${areaPrep(c, fewer)} the **${areaName(c, fewer)}**.';
       case Group(who: final Selector sel, :final CellTest test):
         return '${everyone(sel, c, mode)} ${phrase(c, test, 'their')}.';
       case Negated(:final Clue inner):

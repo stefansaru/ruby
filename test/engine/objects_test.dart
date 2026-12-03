@@ -108,8 +108,66 @@ void main() {
     expect(LineHas(kind('tractor'), row: true).test(c, at('A1')), isTrue);
   });
 
-  test('GEN-047 the second witness reads the rule the same way on every '
-      'square', () {
+  test('GEN-066 whoever is on a rug has no rug in their column, even with '
+      'another rug further along it', () {
+    // input/problem54 (2026-12-03): "Not on it; say so".
+    const rugs = '''
+case x
+title X
+setting home
+area A Hall
+area B Kitchen
+kind r sit rug
+kind c sit chair
+grid Home 3 3
+Ar. A.. B..
+Ar. Ac. B..
+A.. A.. Br.
+person A Anna f
+person B Bea f
+victim V Vince m
+clue A is in B
+clue B is in A
+solution A=1:3:3 B=1:1:2 V=1:2:1
+''';
+    final h = parseCase(rugs);
+    int sq(String s) => lessonSquare(h, s);
+    int k(String name) => h.kinds.indexWhere((ObjectKind o) => o.name == name);
+    final column = LineHas(k('rug'), row: false);
+    final row = LineHas(k('rug'), row: true);
+    // Two rugs in column A, A1 and A2: on either, no rug in the column.
+    expect(column.test(h, sq('A1')), isFalse);
+    expect(column.test(h, sq('A2')), isFalse);
+    // Below them, off the rugs: a rug in the column.
+    expect(column.test(h, sq('A3')), isTrue);
+    // Across the wall too: walls do not matter in a line. C3 is on a rug,
+    // so row 3 holds no rug for it; A3 has the rug on C3 in its row.
+    expect(row.test(h, sq('C3')), isFalse);
+    expect(row.test(h, sq('A3')), isTrue);
+    expect(row.test(h, sq('B1')), isTrue);
+    // The chair's own: on the chair, no chair in the row.
+    expect(LineHas(k('chair'), row: true).test(h, sq('B2')), isFalse);
+    expect(LineHas(k('chair'), row: true).test(h, sq('A2')), isTrue);
+    // The second witness agrees on every square.
+    final oracle = Oracle(rugs);
+    for (final (line, test) in <(String, CellTest)>[
+      ('line col r', column),
+      ('line row r', row),
+      ('line row c', LineHas(k('chair'), row: true)),
+    ]) {
+      final asked = oracle.squareTest(line.split(' '));
+      for (final x in h.cells) {
+        expect(
+          test.test(h, x.index),
+          asked((x.grid, x.row, x.col)),
+          reason: '$line at ${h.cellLabel(x.index)}',
+        );
+      }
+    }
+  });
+
+  test('GEN-047 GEN-066 the second witness reads the rule the same way on '
+      'every square', () {
     final oracle = Oracle(farm);
     for (final (line, test) in <(String, CellTest)>[
       ('beside a', BesideKind(kind('tractor'))),

@@ -10,7 +10,8 @@ import '../widgets/term_picture.dart';
 import '../widgets/ui_art.dart';
 
 /// The three-dots menu, the same on the main page, a list and in a case:
-/// heads or letters, the numbers round the grid, the sound, the language,
+/// heads or letters, the numbers round the grid, the sound, the vibration,
+/// the language,
 /// the glossary, the licences. No mode: the mode is chosen by the doors of
 /// the main page only (owner, 2026-12-02; APP-UX-017).
 class AppMenu extends StatelessWidget {
@@ -29,6 +30,7 @@ class AppMenu extends StatelessWidget {
       Progress.heads,
       Progress.gridNumbers,
       Progress.sound,
+      Progress.vibration,
       Progress.language,
       Art.loaded,
     ]),
@@ -74,6 +76,13 @@ class AppMenu extends StatelessWidget {
               if (!on) Sounds.play(Sfx.toggleOff);
               Progress.setSound(value: on);
               if (on) Sounds.play(Sfx.toggleOn);
+            case 'vibration':
+              // Felt when it comes on (the toggle's own tick); going off,
+              // nothing more buzzes.
+              Progress.setVibration(value: !Progress.vibration.value);
+              Sounds.play(
+                Progress.vibration.value ? Sfx.toggleOn : Sfx.toggleOff,
+              );
             case 'licenses':
               showLicensePage(
                 context: context,
@@ -154,6 +163,21 @@ class AppMenu extends StatelessWidget {
                 fallbackSize: 22,
               ),
               words.soundLabel,
+            ),
+          ),
+          // The phone's buzz on taps and placements, next to the sound
+          // (owner, 2026-12-03; APP-UX-018).
+          CheckedPopupMenuItem<String>(
+            value: 'vibration',
+            checked: Progress.vibration.value,
+            child: _Choice(
+              const UiIcon(
+                UiArt.vibration,
+                fallback: Icons.vibration,
+                size: size,
+                fallbackSize: 22,
+              ),
+              words.vibrationLabel,
             ),
           ),
           const PopupMenuDivider(),

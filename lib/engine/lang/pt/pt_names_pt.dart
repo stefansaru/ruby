@@ -30,6 +30,13 @@ const Map<String, N> ptObjects = <String, N>{
   // The new kinds of the evening of 2026-12-02: agent drafts (TODO 183).
   'cargo pallet': ('palete de carga', 'f'),
   'beach grass': ('erva de duna', 'f'),
+  'cardboard box': ('caixa de cartão', 'f'),
+  'washing line': ('estendal', 'm'),
+  // The new kinds of the evening of 2026-12-03: what Portugal says
+  // differently (agent drafts, TODO 142).
+  'bunk berth': ('beliche de comboio', 'm'),
+  'luggage rack': ('porta-bagagens', 'm'),
+  'reception desk': ('balcão de receção', 'm'),
   'lane rope': ('corda de pista', 'f'),
   'bus': ('autocarro', 'm'),
   'trough': ('manjedoura', 'f'),
@@ -150,7 +157,8 @@ const Map<String, N> ptFinds = <String, N>{
   'mouse': ('rato', 'm'),
   // 2026-12-02, agent draft (TODO 142): Portugal's words.
   'piggy_bank': ('mealheiro', 'm'),
-  'toy_bird': ('passarinho de brincar', 'm'),
+  // "de brinquedo", not "de brincar" (tutorial audit pt-PT, 2026-12-03).
+  'toy_bird': ('passarinho de brinquedo', 'm'),
   'collar_bell': ('guizo da coleira', 'm'),
   'treat_bag': ('saquinho de guloseimas', 'm'),
 };
@@ -158,11 +166,14 @@ const Map<String, N> ptFinds = <String, N>{
 const Map<String, N> ptLost = <String, N>{
   'present': ('prenda', 'f'),
   'wreath': ('grinalda', 'f'),
-  'toy_train': ('comboio de brincar', 'm'),
-  'toy_drum': ('tambor de brincar', 'm'),
+  // "de brinquedo", not "de brincar" (tutorial audit pt-PT, 2026-12-03).
+  'toy_train': ('comboio de brinquedo', 'm'),
+  'toy_drum': ('tambor de brinquedo', 'm'),
 };
 
 const Map<String, N> ptTitleNouns = <String, N>{
+  // What is stolen (2026-12-03, GEN-033; draft, TODO 142).
+  'Piggy Bank': ('mealheiro', 'm'),
   'Teacup': ('chávena', 'f'),
   'Saucepan': ('tacho', 'm'),
   'Blanket': ('manta', 'f'),
@@ -226,12 +237,12 @@ const Map<String, N> ptTitleNouns = <String, N>{
   'Raincoat': ('gabardina', 'f'),
   'Marmalade': ('doce de laranja', 'm'),
   'Present': ('prenda', 'f'),
-  'Toy Train': ('comboio de brincar', 'm'),
-  'Toy Drum': ('tambor de brincar', 'm'),
+  'Toy Train': ('comboio', 'm'),
+  'Toy Drum': ('tambor', 'm'),
   // 2026-12-02, the cats' finds (draft, TODO 142).
-  'Toy Bird': ('passarinho de brincar', 'm'),
-  'Collar Bell': ('guizo da coleira', 'm'),
-  'Cat Treat Bag': ('saquinho de guloseimas', 'm'),
+  'Toy Bird': ('passarinho', 'm'),
+  'Collar Bell': ('sininho', 'm'),
+  'Cat Treat Bag': ('guloseima', 'f'),
 };
 
 /// Portugal's table for [kind], or null when it has no difference there.

@@ -48,7 +48,8 @@
 ///   took (the ruby)        pegou                     levou
 ///   person, people         pessoa, pessoas           pessoa, pessoas
 ///   cat(s)                 gato(s), gata             gato(s), gata
-///   counted among cats     animal, macho, fêmea      animal, macho, fêmea
+///   counted among cats     gato, gato macho, gata    gato, gato macho, gata
+///   the Hall (an area)     Entrada                   Entrada
 ///   taken (a row)          ocupada                   ocupada
 ///   next to (no touching)  quadrado vizinho          quadrado vizinho
 ///   card                   carta                     carta
@@ -77,6 +78,7 @@
 ///   pt_lessons_pt.dart  the lesson lines Portugal reads differently
 library;
 
+import '../../model.dart';
 import '../base.dart';
 import '../language.dart';
 import 'pt_glossary.dart';
@@ -94,4 +96,16 @@ class WordingPtBr extends WordingBase
 
   @override
   bool get ready => true;
+
+  /// Santa and Mrs Claus by Brazil's own names (owner, 2026-12-03: "Local
+  /// in every language"; "Santa" alone reads as "a female saint"). Only
+  /// what is said changes: the head is found by [Person.name] and the
+  /// disc keeps S and M. He stays male and she female ("sozinho",
+  /// "sozinha").
+  @override
+  String personName(Person person) => switch (person.name) {
+    'Santa' => 'Papai Noel',
+    'Mrs Claus' => 'Mamãe Noel',
+    _ => person.name,
+  };
 }

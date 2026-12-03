@@ -16,10 +16,15 @@
 /// - "Everyone ... was not" is said "Aucun ... n'était", and "Everyone
 ///   except her was not" is "Personne sauf elle n'était": in French "tous
 ///   ... ne ... pas" reads as "not all", which is another meaning.
-/// - Cats are "chats", "mâles" and "femelles", and the Christmas cast
+/// - Cats are "chats", "matous" and "chattes" (owner, 2026-12-03; until
+///   then "mâles" and "femelles"), and the Christmas cast
 ///   "amis", "garçons" and "filles", never "personnes", "hommes" and
-///   "femmes" (owner, 2026-12-01, for every language). With a mouse in
-///   the silent place those counted are "animaux" ([FrStatements.folk]).
+///   "femmes" (owner, 2026-12-01, for every language). The mouse is said
+///   as a thing, like the ruby: "En comptant la souris, ..." (owner,
+///   2026-12-03; until then those counted were "animaux").
+/// - [FrStatements.phrase] with `now` says a fact of "cette case", in the
+///   present ("est dans la **Cuisine**", "n'a **pas** de chaise"): the
+///   wrong-square line (tutorial audit B6, 2026-12-03).
 library;
 
 import '../../clue.dart';
@@ -44,13 +49,21 @@ mixin FrStatements on WordingBase, FrCommon {
   // ---- verbs ----------------------------------------------------------
 
   /// "était", "n'étaient **pas**", "ne **pas** être": [verb] is "être" or
-  /// "avoir".
-  String _verb(String verb, FrNeg neg, bool plural, bool infinitive) {
+  /// "avoir". [now]: "est", "a", said of a square.
+  String _verb(
+    String verb,
+    FrNeg neg,
+    bool plural,
+    bool infinitive, {
+    bool now = false,
+  }) {
     final isBe = verb == 'être';
     if (infinitive) {
       return neg == FrNeg.none ? verb : 'ne **pas** $verb';
     }
-    final v = isBe
+    final v = now
+        ? (isBe ? 'est' : 'a')
+        : isBe
         ? (plural ? 'étaient' : 'était')
         : (plural ? 'avaient' : 'avait');
     return switch (neg) {
@@ -124,7 +137,9 @@ mixin FrStatements on WordingBase, FrCommon {
   // ---- one fact about one square ---------------------------------------
 
   /// A verb phrase for [t]: "était dans la **Cuisine**". [poss] is "sa" or
-  /// "leur" (zone, ligne, colonne and grille are all feminine).
+  /// "leur" (zone, ligne, colonne and grille are all feminine). [now] says
+  /// it of "cette case", in the present: "n'est **pas** dans la ligne 3",
+  /// "n'a **pas** de chaise" (tutorial audit B6, owner 2026-12-03).
   String phrase(
     CaseDef c,
     CellTest t, {
@@ -132,9 +147,10 @@ mixin FrStatements on WordingBase, FrCommon {
     bool plural = false,
     bool infinitive = false,
     String poss = 'sa',
+    bool now = false,
   }) {
-    final be = _verb('être', neg, plural, infinitive);
-    final have = _verb('avoir', neg, plural, infinitive);
+    final be = _verb('être', neg, plural, infinitive, now: now);
+    final have = _verb('avoir', neg, plural, infinitive, now: now);
     final denied = neg != FrNeg.none;
     // With two grids a row or column number means the speaker's own grid.
     final ofGrid = c.grids.length > 1
@@ -149,6 +165,7 @@ mixin FrStatements on WordingBase, FrCommon {
           plural: plural,
           infinitive: infinitive,
           poss: poss,
+          now: now,
         );
       case InArea(:final Set<int> areas):
         final places = <String>[for (final int a in areas) inArea(c, a)];
@@ -157,11 +174,15 @@ mixin FrStatements on WordingBase, FrCommon {
         if (neg == FrNeg.pas && places.length > 1) {
           final v = infinitive
               ? "n'être"
-              : _verb('être', FrNeg.bare, plural, false);
+              : _verb('être', FrNeg.bare, plural, false, now: now);
           return '$v ${places.map((String p) => '**ni** $p').join(' ')}';
         }
         return '$be ${joined(places, 'ou')}';
       case OnKind(:final int kind):
+        // Of a square: "a une **chaise**", "n'a **pas** de chaise".
+        if (now) {
+          return '$have ${denied ? deObject(c, kind) : aObject(c, kind)}';
+        }
         return '$be ${term('on', 'sur')} ${aObject(c, kind)}';
       case BesideKind(:final int kind, :final int? exactly):
         if (exactly == null) {
@@ -190,12 +211,27 @@ mixin FrStatements on WordingBase, FrCommon {
         return '$be dans un **${term('areacorner', 'coin')}** de $poss '
             '${term('area', 'zone')}';
       case Sees(:final int kind):
+        // Of a square: "a **vue** sur une fontaine", "n'a **pas** **vue**
+        // sur une fontaine".
+        if (now) {
+          return '$have **${term('see', 'vue')}** sur ${aObject(c, kind)}';
+        }
         return '${_see(neg, plural, infinitive)} '
             '${denied ? deObject(c, kind) : aObject(c, kind)}';
       case LineHas(kind: final int k, :final bool row):
+        // One can be on a rug: the rug someone is on is not counted
+        // (GEN-047), and the sentence says so (owner, 2026-12-03, problem
+        // 54): "Il avait un tapis dans sa colonne, mais n'était pas
+        // dessus." Not of a square, and not of an object that blocks.
         final line = term('line', row ? 'ligne' : 'colonne');
+        final notOn = !denied && !now && c.kinds[k].canOccupy
+            ? (infinitive
+                  ? ' sans être dessus'
+                  : ", mais ${_verb('être', FrNeg.pas, plural, false)} "
+                        'dessus')
+            : '';
         return '$have ${denied ? deObject(c, k) : aObject(c, k)} '
-            'dans $poss **$line**';
+            'dans $poss **$line**$notOn';
     }
   }
 
@@ -214,23 +250,21 @@ mixin FrStatements on WordingBase, FrCommon {
   // ---- who a statement counts -------------------------------------------
   //
   // Owner, 2026-12-01: people are "personnes", "hommes" and "femmes"; the
-  // cats "chats", "mâles" and "femelles"; the Christmas cast "amis",
-  // "garçons" and "filles". With the cats and a mouse (or a kitten) in the
-  // silent place, the rules count it too and it is no cat: those counted
-  // are then "animaux" (a mouse is one), as Portuguese and Romanian say.
+  // cats "chats", "matous" and "chattes" (owner, 2026-12-03: softer than
+  // "mâles" and "femelles"); the Christmas cast "amis",
+  // "garçons" and "filles". The mouse (or the kitten) in the silent place
+  // is counted by its own clause, "En comptant la souris, ...", like the
+  // ruby (owner, 2026-12-03, "Cat cards say it"; until then those counted
+  // with a mouse were "animaux").
 
   /// Who those counted are, in the story: (singular, plural, feminine).
   (String, String, bool) folk(CaseDef c, Mode mode, Find find) {
     if (c.lost != null) return ('ami', 'amis', false);
-    if (cats(c, mode)) {
-      return find.named
-          ? ('animal', 'animaux', false)
-          : ('chat', 'chats', false);
-    }
+    if (cats(c, mode)) return ('chat', 'chats', false);
     return ('personne', 'personnes', true);
   }
 
-  /// "homme", "mâle", "garçon" and their plurals; [fem] for the women.
+  /// "homme", "matou", "garçon" and their plurals; [fem] for the women.
   String gendered(
     CaseDef c,
     Mode mode, {
@@ -243,12 +277,12 @@ mixin FrStatements on WordingBase, FrCommon {
         ? (xmas
               ? ('fille', 'filles')
               : cat
-              ? ('femelle', 'femelles')
+              ? ('chatte', 'chattes')
               : ('femme', 'femmes'))
         : (xmas
               ? ('garçon', 'garçons')
               : cat
-              ? ('mâle', 'mâles')
+              ? ('matou', 'matous')
               : ('homme', 'hommes'));
     return many ? ones : one;
   }
@@ -325,20 +359,22 @@ mixin FrStatements on WordingBase, FrCommon {
   /// [finish] keeps the first mark of each.
   String sentence(CaseDef c, Clue clue, Mode mode, Find? about) {
     final find = about ?? findOf(c, mode);
-    // The noun of the thing in the silent place, or null for somebody.
-    final thing = find.named ? null : findEntry(find).noun;
-    // "le portefeuille", "l'étoile".
-    final theThing = thing?.theWord ?? '';
+    // The noun of what is in the silent place: a thing to every sentence,
+    // the mouse too since 2026-12-03 (tutorial audit B1, owner: "Cat cards
+    // say it"; until then a mouse was called by its name, "Vera").
+    final thing = findEntry(find).noun;
+    // "le portefeuille", "l'étoile", "la souris".
+    final theThing = thing.theWord;
     // A find whose noun is a plural would say "n'y étaient pas".
-    final etait = thing != null && thing.plural ? 'étaient' : 'était';
-    bool isIt(int p) => thing != null && p == c.silent;
+    final etait = thing.plural ? 'étaient' : 'était';
+    bool isIt(int p) => p == c.silent;
     String named(int p) => isIt(p)
-        ? '${thing!.le}**${thing.word}**'
+        ? '${thing.le}**${thing.word}**'
         : '**${personName(c.people[p])}**';
     String deNamed(int p) {
-      if (isIt(p)) return '${thing!.du}**${thing.word}**';
+      if (isIt(p)) return '${thing.du}**${thing.word}**';
       final n = personName(c.people[p]);
-      return '${frDe(n)}**$n**';
+      return '${frDeName(n)}**$n**';
     }
 
     String queNamed(int p) {
@@ -352,7 +388,6 @@ mixin FrStatements on WordingBase, FrCommon {
     final he = male ? 'Il' : 'Elle';
     final him = male ? 'lui' : 'elle';
     final alone = male ? 'seul' : 'seule';
-    final (String one, String ones, _) = folk(c, mode, find);
     String rows(int n) => '$n ${n == 1 ? 'ligne' : 'lignes'}';
     String cols(int n) => '$n ${n == 1 ? 'colonne' : 'colonnes'}';
     switch (clue) {
@@ -415,18 +450,16 @@ mixin FrStatements on WordingBase, FrCommon {
         }
       case Alone():
         final only = '**${term('alone', alone)}**';
-        return thing == null
-            ? '$he était $only dans sa ${term('area', 'zone')}.'
-            : "$he était $only dans sa ${term('area', 'zone')} ; $theThing n'y $etait pas.";
+        return "$he était $only dans sa ${term('area', 'zone')} ; $theThing n'y $etait pas.";
       case AloneWith(:final List<int> others):
-        final gone = thing == null || others.contains(c.silent)
+        final gone = others.contains(c.silent)
             ? '.'
             : " ; $theThing n'y $etait pas.";
         return '$he était **${term('alonewith', '$alone avec')}** '
             '${joined(others.map(named).toList(), 'et')} dans sa ${term('area', 'zone')}$gone';
       case Others(who: final Selector sel, :final int count):
         // Only "other people" counts the thing: it is no man and no woman.
-        if (thing != null && sel.gender == null && sel.trait == null) {
+        if (sel.gender == null && sel.trait == null) {
           return count == 0
               ? "$he n'était avec "
                     "**${term('others', "personne d'autre")}** dans sa ${term('area', 'zone')} ; "
@@ -454,7 +487,6 @@ mixin FrStatements on WordingBase, FrCommon {
         final only =
             '$he était **${term('only', male ? 'le seul' : 'la seule')}** à '
             '${phrase(c, test, infinitive: true)}';
-        if (thing == null) return '$only.';
         final (CellTest inner, bool denied) = _unwrap(test);
         return '$only ; $theThing '
             '${phrase(c, inner, neg: denied ? FrNeg.none : FrNeg.pas, plural: thing.plural, poss: thing.plural ? 'leur' : 'sa')}.';
@@ -462,30 +494,23 @@ mixin FrStatements on WordingBase, FrCommon {
         final (CellTest inner, bool denied) = _unwrap(test);
         if (denied) {
           return '**${term('except', 'Personne sauf')}** $him '
-              '${phrase(c, inner, neg: FrNeg.bare)}'
-              '${thing == null ? '' : ', et $theThing non plus'}.';
+              '${phrase(c, inner, neg: FrNeg.bare)}, et $theThing non plus.';
         }
-        return '**${term('except', 'Tous sauf')}** $him'
-            '${thing == null ? '' : ', et aussi $theThing,'} '
-            '${phrase(c, inner, plural: true, poss: 'leur')}.';
+        return '**${term('except', 'Tous sauf')}** $him, et aussi '
+            '$theThing, ${phrase(c, inner, plural: true, poss: 'leur')}.';
       case Count(:final CellTest test, :final int count):
         final many = count > 1;
-        final they = thing == null
-            ? '${term('general', 'Exactement')} **$count** '
-                  '${many ? ones : one}'
-            : 'En comptant $theThing, ${term('general', 'exactement')} '
-                  '**$count**';
-        return '$they '
+        return 'En comptant $theThing, ${term('general', 'exactement')} '
+            '**$count** '
             '${phrase(c, test, plural: many, poss: many ? 'leur' : 'sa')}.';
       case More(:final int more, :final int fewer):
         final there = inAreaPlain(c, more);
         final than = inAreaPlain(c, fewer);
-        final rest = '$there ${frQue(than)}$than.';
-        return thing == null
-            ? 'Il y avait **${term('general', 'plus')}** '
-                  '${frDe(ones)}$ones $rest'
-            : 'En comptant $theThing, il y en avait '
-                  '**${term('general', 'plus')}** $rest';
+        // "Il y avait plus de monde", not "il y en avait plus" (French
+        // reader, 2026-12-03, findings_fr.md).
+        return 'En comptant $theThing, il y avait '
+            '**${term('general', 'plus')}** de monde $there '
+            '${frQue(than)}$than.';
       case Group(who: final Selector sel, :final CellTest test):
         final (CellTest inner, bool denied) = _unwrap(test);
         if (denied) {

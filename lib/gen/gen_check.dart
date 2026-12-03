@@ -7,6 +7,7 @@ import '../data/cats.dart';
 import '../data/christmas.dart';
 import '../data/settings.dart';
 import '../data/title_words.dart';
+import '../engine/atoms.dart' show noTouchRule, silentRule;
 import '../engine/case_text.dart';
 import '../engine/clue.dart';
 import '../engine/exact_solver.dart';
@@ -18,6 +19,7 @@ import '../engine/story.dart';
 import 'gen_campaign.dart' show catPack, christmasPack;
 import 'gen_clues.dart';
 import 'gen_config.dart';
+import 'gen_scene.dart' show titleLength, titleMostCharsEver;
 
 /// Null when [text] is a sound case of [tier], otherwise what is wrong.
 String? checkShipped(String text, Tier tier) {
@@ -43,6 +45,7 @@ String? checkShipped(String text, Tier tier) {
       shutOutdoors(c) ??
       smallWater(c) ??
       crowdedKind(c) ??
+      uprightFence(c) ??
       misplacedGrid(c);
   if (misplaced != null) return misplaced;
   final silent = c.people[c.silent];
@@ -51,7 +54,7 @@ String? checkShipped(String text, Tier tier) {
   }
   // The find is a thing: it wears nothing (GEN-059).
   if (silent.traits.isNotEmpty) return 'the silent piece has a look';
-  final title = catTitleFault(c);
+  final title = titleFault(c);
   if (title != null) return title;
   final lost = c.lost;
   if (lost != null) {
@@ -141,21 +144,32 @@ String? checkShipped(String text, Tier tier) {
     }
   }
 
-  // Exactly one solution, and it is the certified one.
-  final found = solveExact(c);
-  if (found.length != 1) return 'has ${found.length} solutions, not one';
+  // Exactly one solution, and it is the certified one, with only the
+  // statements on the cards: the case with its extras taken away (GEN-065).
+  final bare = c.copyWith(extras: const <Clue>[]);
+  final found = solveExact(bare);
+  if (found.length != 1) {
+    return 'has ${found.length} solutions with only its shown statements, '
+        'not one';
+  }
   if (found.single.join(',') != answer.join(',')) {
     return 'the certified solution is not the one the solver finds';
   }
 
-  // Solved by logic alone, landing on the same answer, in the right tier.
-  final grade = solveLogic(c);
+  // Solved by logic alone, landing on the same answer, in the right tier,
+  // with only the shown statements; and the extras change no step of it.
+  final grade = solveLogic(bare);
   if (!grade.solved) return 'the logic solver cannot finish it';
   if (grade.pos.join(',') != answer.join(',')) {
     return 'the logic solver reaches a different answer';
   }
   if (!tier.accepts(grade.hardest)) {
     return 'needs ${grade.hardest.name}, outside the ${tier.name} tier';
+  }
+  final cites = _citesOnlyShown(c, grade.steps);
+  if (cites != null) return cites;
+  if (stepsKey(solveLogic(c).steps) != stepsKey(grade.steps)) {
+    return 'its extras change how the logic solver solves it';
   }
   final placements = <int>[
     for (final LogicStep s in grade.steps)
@@ -180,6 +194,62 @@ String? checkShipped(String text, Tier tier) {
   }
   return null;
 }
+
+/// Null when [c] is one puzzle with only the statements on its cards
+/// (GEN-065; owner, 2026-12-03, problem 57: "Check every case
+/// thoroughly"): with its extras taken away it has exactly one answer, the
+/// certified one, and the logic solver reaches it at a level [tier]
+/// accepts, in the very steps it takes with them, each citing a shown
+/// statement or a rule. Otherwise what is wrong.
+String? shownOnlyFault(CaseDef c, Tier tier) {
+  final answer = c.solution;
+  if (answer == null) return 'no certified solution';
+  final bare = c.copyWith(extras: const <Clue>[]);
+  final found = solveExact(bare);
+  if (found.length != 1) {
+    return 'has ${found.length} answers with only its shown statements';
+  }
+  if (found.single.join(',') != answer.join(',')) {
+    return 'with only its shown statements the answer is another one';
+  }
+  final alone = solveLogic(bare);
+  if (!alone.solved || alone.pos.join(',') != answer.join(',')) {
+    return 'the logic solver cannot finish it with only its shown statements';
+  }
+  if (!tier.accepts(alone.hardest)) {
+    return 'with only its shown statements it needs ${alone.hardest.name}';
+  }
+  final cites = _citesOnlyShown(c, alone.steps);
+  if (cites != null) return cites;
+  final withExtras = solveLogic(c);
+  if (stepsKey(withExtras.steps) != stepsKey(alone.steps)) {
+    return 'its extras change how the logic solver solves it';
+  }
+  return null;
+}
+
+/// Null when every step of [steps] cites a statement of [c]'s cards or a
+/// rule, never an extra (GEN-065); otherwise what is wrong.
+String? _citesOnlyShown(CaseDef c, List<LogicStep> steps) {
+  for (final s in steps) {
+    final cited = s.clue;
+    if (cited != null &&
+        cited != silentRule &&
+        cited != noTouchRule &&
+        (cited < 0 || cited >= c.clues.length)) {
+      return 'a step of the logic solver cites no shown statement ($cited)';
+    }
+  }
+  return null;
+}
+
+/// The steps of a solve as text, to tell two solves apart (GEN-065).
+String stepsKey(List<LogicStep> steps) => <String>[
+  for (final s in steps)
+    '${s.technique.name} ${s.person} ${s.clue} ${s.placed} '
+            '${s.removed.map(((int, int) r) => '${r.$1}:${r.$2}').join(' ')}'
+        .trim(),
+].join('\n');
 
 final RegExp _packId = RegExp(
   r'^(?:random-)?(?:(cat|christmas)-)?(?:tutorial|easy|normal|hard|expert|huge)-\d+$',
@@ -218,14 +288,74 @@ String? placeOfOtherMode(CaseDef c) {
       'its mode';
 }
 
-/// Null when a Cats case is named after its find (GEN-061: "The Sleepy
-/// Mouse", the find that is the case's by its number, `findOf`), or when
-/// [c] is no Cats case; otherwise what is wrong.
-String? catTitleFault(CaseDef c) {
-  if (modeOfId(c.id) != Mode.cat) return null;
-  final noun = findTitleNoun(findOf(c, Mode.cat).name);
-  final named = catTitleAdjectives.any((String a) => c.title == 'The $a $noun');
-  return named ? null : 'the title "${c.title}" does not name the $noun';
+/// The mode a case of a pack, of a book ("book-cat-03-12") or made on
+/// request is told in; null for a lesson or a test's case.
+Mode? titleModeOf(String id) {
+  final book = RegExp(r'^book-(\w+)-').firstMatch(id)?.group(1);
+  if (book != null) return Mode.values.where((m) => m.name == book).firstOrNull;
+  return modeOfId(id);
+}
+
+/// Null when the title of [c] names its find with an adjective that fits
+/// it, and one of its areas that is not the find's (GEN-033 as amended on
+/// 2026-12-03; owner, problem46: titles must "make sense to what is
+/// depicted"; then "Keep, but add a place word"): "The", an adjective, the
+/// find, "in the", an area. The find is its stolen thing, what the cats
+/// find (`findOf`) or what is lost; the adjective one of
+/// [titleAdjectivesFor] it; the area one of the case's, never the one its
+/// solution puts the find in. Otherwise what is wrong. A lesson and a case
+/// of no pack or book are not judged.
+String? titleFault(CaseDef c) {
+  final mode = titleModeOf(c.id);
+  if (mode == null) return null;
+  final lost = c.lost;
+  final noun = lost != null
+      ? lostTitleNoun(lost)
+      : findTitleNoun(findOf(c, mode).name);
+  final at = c.title.lastIndexOf(' in the ');
+  final head = at < 0 ? c.title : c.title.substring(0, at);
+  final area = at < 0 ? null : c.title.substring(at + 8);
+  final fits = titleAdjectivesFor(noun)
+      .any((String a) => head == 'The $a $noun');
+  if (!fits) {
+    return 'the title "${c.title}" does not name the $noun with an '
+        'adjective that fits it';
+  }
+  if (area == null || !c.areas.any((AreaDef a) => a.name == area)) {
+    return 'the title "${c.title}" does not end in one of its areas';
+  }
+  final solution = c.solution;
+  if (solution != null &&
+      c.areas[c.cells[solution[c.silent]].area].name == area) {
+    return 'the title "${c.title}" names the area the $noun is in';
+  }
+  // Read whole in the bar of a phone 360 wide, in every language.
+  final length = titleLength(c.id, c.title);
+  if (length > titleMostCharsEver) {
+    return 'the title "${c.title}" is $length characters long in a '
+        'language, more than $titleMostCharsEver';
+  }
+  return null;
+}
+
+/// Null when every object of a kind that lies only across ([acrossOnly]:
+/// the fence) lies across in [c], otherwise the first that does not
+/// (GEN-046 as amended on 2026-12-03; owner, of the upright fence: "Hedge
+/// instead"). An object stands up or turns a corner when one of its
+/// squares has another of the same object above or below it.
+String? uprightFence(CaseDef c) {
+  for (var x = 0; x < c.cells.length; x++) {
+    final k = c.cells[x].kind;
+    if (k < 0 || !acrossOnly.contains(c.kinds[k].name)) continue;
+    for (final side in <Side>[Side.north, Side.south]) {
+      final o = c.neighbor(x, side);
+      if (o >= 0 && c.sameObject(x, o)) {
+        return 'a ${c.kinds[k].name} stands up or turns a corner at '
+            '${c.cells[x].row + 1}:${c.cells[x].col + 1}';
+      }
+    }
+  }
+  return null;
 }
 
 /// Null when every door of [c] stands where one fits (GEN-044), otherwise

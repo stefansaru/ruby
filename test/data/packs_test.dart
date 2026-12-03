@@ -16,6 +16,7 @@ import 'package:ruby/gen/gen_check.dart';
 import 'package:ruby/gen/gen_clues.dart';
 import 'package:ruby/gen/gen_config.dart';
 import 'package:ruby/gen/gen_render.dart';
+import 'package:ruby/gen/gen_scene.dart' show distinctTitles, titleReadings;
 import 'package:ruby/lessons/lessons.dart';
 
 void main() {
@@ -43,24 +44,27 @@ void main() {
     }
   });
   for (final tier in Tier.values) {
-    test('GEN-061 GEN-062 GEN-063 every Cats ${tier.name} case passes the '
-        'honest check', () {
-      final pack = catPacks[tier.name]!;
-      expect(pack, hasLength(100));
-      for (var i = 0; i < pack.length; i++) {
-        expect(
-          checkShipped(pack[i], tier),
-          isNull,
-          reason: 'cat ${tier.name} #${i + 1}',
-        );
-      }
-    });
+    test(
+      'GEN-061 GEN-062 GEN-063 GEN-065 every Cats ${tier.name} case passes the '
+      'honest check',
+      () {
+        final pack = catPacks[tier.name]!;
+        expect(pack, hasLength(100));
+        for (var i = 0; i < pack.length; i++) {
+          expect(
+            checkShipped(pack[i], tier),
+            isNull,
+            reason: 'cat ${tier.name} #${i + 1}',
+          );
+        }
+      },
+    );
   }
 
   for (final tier in Tier.values) {
     final pack = casePacks[tier.name]!;
 
-    test('APP-QAL-002 GEN-010 GEN-013 GEN-014 GEN-015 GEN-019 GEN-020 GEN-025 GEN-044 GEN-045 GEN-046 GEN-048 GEN-049 GEN-050 GEN-051 GEN-053 GEN-054 GEN-055 GEN-056 GEN-057 '
+    test('APP-QAL-002 GEN-010 GEN-013 GEN-014 GEN-015 GEN-019 GEN-020 GEN-025 GEN-044 GEN-045 GEN-046 GEN-048 GEN-049 GEN-050 GEN-051 GEN-053 GEN-054 GEN-055 GEN-056 GEN-057 GEN-065 '
         'every ${tier.name} case passes the honest check', () {
       for (var i = 0; i < pack.length; i++) {
         expect(
@@ -97,7 +101,13 @@ void main() {
             expect(s, endsWith('.'));
             expect(s, isNot(contains('null')));
             expect(s, isNot(contains('  ')));
-            expect(s.toLowerCase(), isNot(matches(compass)));
+            // A grid may be named so ("North Park"); a statement never
+            // points that way.
+            var said = s.toLowerCase();
+            for (final g in c.grids) {
+              said = said.replaceAll(g.label.toLowerCase(), '');
+            }
+            expect(said, isNot(matches(compass)));
           }
           // A case is about a thing, in its turn (GEN-059).
           expect(describeSilent(c), contains('person is in its area'));
@@ -222,6 +232,28 @@ void main() {
     }
   });
 
+  test('GEN-033 no two titles of the game read the same in any language: '
+      'the lessons and every case of the three modes', () {
+    // Owner, 2026-12-03 (problem 61): "no two level names may be the same
+    // anywhere in the game", every mode and level; the books stay apart.
+    final seen = <String, String>{};
+    final twice = <String>[];
+    for (final text in <String>[
+      for (final l in lessons) l.text,
+      for (final p in casePacks.values) ...p,
+      ...christmasPackCases,
+      ...catPackCases,
+    ]) {
+      final c = parseCase(text);
+      for (final r in titleReadings(<CaseDef>[c])) {
+        final other = seen[r];
+        if (other != null) twice.add('${c.id} and $other: $r');
+        seen[r] = c.id;
+      }
+    }
+    expect(twice, isEmpty);
+  });
+
   test('GEN-022 pack files carry the generated header', () {
     for (final tier in Tier.values) {
       final file = File('lib/data/${packFileName(tier)}');
@@ -234,10 +266,13 @@ void main() {
 
   test('GEN-022 regenerating a pack reproduces the file byte for byte', () {
     // The two cheapest packs; `generate_cases.dart --dry-run` covers all.
+    // The titles as the build makes them differ across the mode
+    // (`distinctTitles`, GEN-033): the levels before take theirs first.
+    final taken = <String>{};
     for (final tier in <Tier>[Tier.tutorial, Tier.easy]) {
-      final cases = <CaseDef>[
+      final cases = distinctTitles(<CaseDef>[
         for (final cfg in campaign(tier)) generateCase(cfg).result!,
-      ];
+      ], taken);
       final onDisk = File('lib/data/${packFileName(tier)}')
           .readAsStringSync()
           .replaceAll('\r\n', '\n');

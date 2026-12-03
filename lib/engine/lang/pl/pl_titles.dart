@@ -414,7 +414,7 @@ const Map<String, (String, G)> plTitleNouns = <String, (String, G)>{
   'Double-Decker': ('autobus piętrowy', G.m),
   'Crumpet': ('racuszek', G.m),
   'Raincoat': ('płaszcz przeciwdeszczowy', G.m),
-  'Pocket Watch': ('zegarek kieszonkowy', G.m),
+  'Pocket Watch': ('zegarek', G.m),
   'Guardsman': ('gwardzista', G.m),
   'Telephone': ('telefon', G.m),
   'Scone': ('bułeczka', G.f),
@@ -432,6 +432,16 @@ const Map<String, (String, G)> plTitleNouns = <String, (String, G)>{
   'Stocking': ('skarpeta', G.f),
   'Toy Train': ('ciuchcia', G.f),
   'Toy Drum': ('bębenek', G.m),
+  // What is stolen: a Detective title names it since 2026-12-03 ("The
+  // Sparkling Ruby"; GEN-033; agent drafts, TODO 142). Key, Pocket
+  // Watch and Painting are above.
+  'Ruby': ('rubin', G.m),
+  'Wallet': ('portfel', G.m),
+  'Necklace': ('naszyjnik', G.m),
+  'Crown': ('korona', G.f),
+  'Gold Coin': ('złota moneta', G.f),
+  'Diamond Ring': ('pierścionek', G.m),
+  'Piggy Bank': ('skarbonka', G.f),
   // what the cats find: a Cats title names it ("The Sleepy Mouse";
   // 2026-12-02, draft, TODO 142)
   'Mouse': ('myszka', G.f),

@@ -179,7 +179,7 @@ of about 24 points; heads, objects and the names of the areas get tiny.
   a place in the new layout).
 - **Locked in a walkthrough.** While a lesson's walkthrough is on screen the grid stays
   at its normal size: the steps light squares by measuring where they are. After the
-  last step, or Skip, a lesson can be enlarged like any case.
+  last step, or the X, a lesson can be enlarged like any case.
 - **Nothing follows the zoom.** Choosing a card or asking for a hint does not move the
   grid. Reason: kept simple until a phone shows it is needed.
 - **No words on screen about it.** No instruction is shown. Whether a one-time tip is
@@ -239,7 +239,9 @@ checks: MT-27.
 
 ## Pieces, crosses and the solved card (2026-12-01, evening)
 
-Owner's reports `input/problem24`..`31`.
+Owner's reports `input/problem24`..`31`. The outlines of a placed piece, the badge of a
+wrong one and the thin crosses of the player below were replaced on 2026-12-03: see "The
+board round" further down.
 
 - **Faces whole** (APP-UX-014): in the heads view a person, a cat, the cast and a thing to
   find are their own drawing, no disc and no ring. Placed, a thin green or red edge hugs
@@ -272,8 +274,8 @@ Seen in pictures (`output/shots/view_round/`), on no phone. Manual checks: MT-31
 
 Owner's rulings on `output/explore_emulator_2026-12-01/report.md`.
 
-- **Tabs under the people** (APP-UX-008): people, doors and windows are drawn over the
-  tabs with the area names; every tab is 35% opaque (over an object only until the owner
+- **Tabs under the people** (APP-UX-008; the people went under the tabs on 2026-12-03,
+  see "The board round"): doors and windows are drawn over the tabs with the area names; every tab is 35% opaque (over an object only until the owner
   asked for all, 2026-12-02, problem 35), its white name edged all round; a name is never smaller
   than the grid's numbers, and is cut with an ellipsis only past its stretch of wall.
   Reason: the tabs hid a door, a vase and a head, and were too small to read on 10x10.
@@ -288,6 +290,14 @@ Owner's rulings on `output/explore_emulator_2026-12-01/report.md`.
 - **One line for a wrong square** (APP-GAM-015): "Wrong square: " and the hint's first
   reason.
 - **A random case is ready at once** (APP-GAM-018): made ahead in the background.
+- **A placed piece pulses** (APP-GAM-015, owner, 2026-12-03): twice on its square, then
+  the list scrolls to the next person's card; once on a wrong square, and nothing
+  scrolls. With reduced motion no pulse, and the list jumps to the next card. While a
+  lesson's walkthrough leads the list is left to the step.
+- **A lesson's step is a strip under the top bar** (APP-GAM-008, owner, 2026-12-03): the
+  map and the cards scroll as one page under it, each step bringing what it lights into
+  view; Previous, Next ("Your move", off, while it waits) and an X; once closed,
+  "Resume tutorial" or "Start tutorial" the width of the screen at the bottom.
 - **The list counts the same pieces in every story**: those who make a statement,
   never the find ("4 people", "4 cats", "4 friends" for one case). Reason: the list said
   "4 people" where the cats' said "3 cats", and counted a wallet as a person.
@@ -297,6 +307,33 @@ Owner's rulings on `output/explore_emulator_2026-12-01/report.md`.
 
 Seen in pictures (`output/shots/play_round/`, `test/screens/play_round_shots_test.dart`),
 on no phone.
+
+## The board round (2026-12-03, afternoon)
+
+Owner's rulings on `input/problem46`..`51` and the tutorial audit's A3
+(`output/round_1203/decisions.md`). Pictures: `output/shots/grid_1203/`
+(`test/widgets/grid_shots_test.dart`), on no phone.
+
+- **The order of the board** (APP-UX-008): floor tiles; a thin dark grey line between the
+  squares (`gridLineColor`), seen on snow and ice too; the thick walls; the objects, over
+  the lines and the walls; what a hint lights; crosses, people, finds and a hint's marks;
+  the magnifying glass; the tabs with the area names; the doors and windows. Owner
+  (problem 51): "floor tiles; a thin dark grey grid line over the tiles; the thick walls;
+  objects (reeds etc.); then heads and X's". The tabs over the pieces, the find and the
+  lit outlines: audit A3 (the find over "Hall" at the end of lesson 1).
+- **No outlines on a placed piece** (APP-GAM-015, APP-UX-014): a head or a find is its
+  drawing alone, right or wrong; a wrong one has a small red X in the bottom-right corner
+  of its square. A letter keeps its disc, one neutral colour whether right or wrong ("Neutral disc + corner
+  X"), with no white outline, and the same corner X when wrong. Every head
+  is 90% of its square, on an object too. No ring round the selected piece. Owner
+  (problem 47): "No outlines at all"; "90% of the square".
+- **The glass on the solved board** (APP-GAM-016): the magnifying glass lies over the
+  find, its lens ringing it and its handle away from the nearest edge or corner
+  (`glassWay`), the whole glass inside the board (`glassCentre`). Owner (problem 46):
+  "Lens over the find, handle inward". On a small grid the handle may lie over a
+  neighbour's head (lesson 1: over Anna); the tabs stay over the glass.
+- **The player's crosses are the game's** (APP-GAM-017): the same stroke, colour and size.
+  Owner (problem 50): "The X's placed by long press look like the game's other X's".
 
 ## The look of each mode (2026-12-02; APP-UX-015)
 
@@ -356,7 +393,8 @@ doors". The game opens on a main page instead of the case list:
   needed to ship; a drawn door can replace the kit later (TODO).
 - **Each door's list** (`ModeListScreen`) is the case list of before for one mode: its
   name on the bar, the back arrow to the main page, the Tutorial tab and the levels,
-  the random-case button under every tab, all in the mode's look.
+  the random-case button under every level's tab (not the Tutorial tab, owner,
+  2026-12-03), all in the mode's look.
 
 Seen in pictures (`output/shots/doors/`, `test/screens/doors_test.dart` with
 RUBY_SHOTS) at 360x780 and 411x914, on no phone.

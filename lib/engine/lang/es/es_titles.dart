@@ -354,6 +354,8 @@ const Map<String, EsNoun> esTitleNouns = <String, EsNoun>{
   'Daisy': EsNoun.f('margarita'),
   'Sunflower': EsNoun.m('girasol'),
   'Seed Packet': EsNoun.m('sobre de semillas'),
+  // "corona" in a title, as before (2026-12-03): "corona navideña" made the
+  // longest title too long for the bar (narrow_test). The card says it whole.
   'Wreath': EsNoun.f('corona'),
   'Flowerpot': EsNoun.f('maceta'),
   'Orchid': EsNoun.f('orquídea'),
@@ -430,7 +432,7 @@ const Map<String, EsNoun> esTitleNouns = <String, EsNoun>{
   'Double-Decker': EsNoun.m('autobús de dos pisos'),
   'Crumpet': EsNoun.m('panecillo'),
   'Raincoat': EsNoun.f('gabardina'),
-  'Pocket Watch': EsNoun.m('reloj de bolsillo'),
+  'Pocket Watch': EsNoun.m('reloj'),
   'Guardsman': EsNoun.m('guardia real'),
   'Telephone': EsNoun.m('teléfono'),
   'Scone': EsNoun.m('bollito'),
@@ -443,21 +445,31 @@ const Map<String, EsNoun> esTitleNouns = <String, EsNoun>{
   'Star': EsNoun.f('estrella'),
   'Sleigh Bell': EsNoun.m('cascabel'),
   'Mitten': EsNoun.f('manopla'),
-  'Candy Cane': EsNoun.m('bastón de caramelo'),
+  'Candy Cane': EsNoun.m('caramelo'),
   'Snow Globe': EsNoun.f('bola de nieve'),
   'Stocking': EsNoun.m('calcetín'),
-  'Toy Train': EsNoun.m('tren de juguete'),
-  'Toy Drum': EsNoun.m('tambor de juguete'),
+  'Toy Train': EsNoun.m('trenecito'),
+  'Toy Drum': EsNoun.m('tamborcito'),
+  // What is stolen: a Detective title names it since 2026-12-03 ("The
+  // Sparkling Ruby"; GEN-033; agent drafts, TODO 142). Key, Pocket
+  // Watch and Painting are above.
+  'Ruby': EsNoun.m('rubí'),
+  'Wallet': EsNoun.f('cartera'),
+  'Necklace': EsNoun.m('collar'),
+  'Crown': EsNoun.f('corona'),
+  'Gold Coin': EsNoun.f('moneda de oro'),
+  'Diamond Ring': EsNoun.m('anillo'),
+  'Piggy Bank': EsNoun.f('hucha'),
   // What the cats find: a Cats title names it ("The Sleepy Mouse";
   // 2026-12-02, draft, TODO 142).
   'Mouse': EsNoun.m('ratón'),
   'Kitten': EsNoun.m('gatito'),
   'Fish': EsNoun.m('pez'),
   'Ball of Wool': EsNoun.m('ovillo de lana'),
-  'Toy Bird': EsNoun.m('pájaro de juguete'),
-  'Collar Bell': EsNoun.m('cascabel del collar'),
-  'Feather Toy': EsNoun.m('juguete de plumas'),
-  'Cat Treat Bag': EsNoun.f('bolsa de premios'),
+  'Toy Bird': EsNoun.m('pajarito'),
+  'Collar Bell': EsNoun.f('campanilla'),
+  'Feather Toy': EsNoun.m('plumero'),
+  'Cat Treat Bag': EsNoun.f('golosina'),
   'Sardine Tin': EsNoun.f('lata de sardinas'),
   'Sock': EsNoun.m('calcetín'),
 };

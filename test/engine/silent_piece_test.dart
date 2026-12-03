@@ -153,8 +153,8 @@ void main() {
       final area = c.areas[c.cells[pos[c.silent]].area].name;
       expect(
         plain(describeSolved(c, pos)),
-        '$taker was the only person with the ruby in the $area. '
-        '$taker took the ruby.',
+        '$taker was the only person in the $area with the ruby. '
+        '$taker took it.',
       );
       expect(howToPlay().join(' '), contains('**what was stolen**'));
       expect(howToPlay().join(' '), contains('**thief**'));

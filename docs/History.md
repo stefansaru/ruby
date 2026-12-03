@@ -3,6 +3,76 @@
 What is no longer true, and decisions that were reversed, newest first. The other
 docs describe the present; this one keeps the reasons from being lost.
 
+## 2026-12-03
+
+### 2026-12-03 afternoon and evening: the board, the bars, the words, the trains (owner's rulings in `output/round_1203/decisions.md`)
+
+- Until 2026-12-03 a **placed piece** had a green or red outline with white outside and
+  gold inside, and a wrong one a red badge with a white cross; a placed letter's disc was
+  green on its square and red on a wrong one. Heads on objects were 0.58 of a square and
+  elsewhere 0.76. The selected piece had a white ring with a dark edge, and reduced motion
+  gave the found piece a steady gold ring. Since then pieces are bare, letters sit on one
+  neutral disc, a wrong piece has a small red X in its corner, and every head is 90% of
+  the square (problem 47, owner: "No outlines at all"; APP-GAM-015, APP-UX-014).
+- Until 2026-12-03 the **player's crosses** were thinner and longer than the game's; the
+  **grid lines** were black at 26% and one pixel, under the objects, with the walls drawn
+  after the objects; the **tabs** were under the people. Since then one cross style, a
+  dark grey grid line over the floors, and the board's order of APP-UX-008 (problems 50,
+  51, audit A3).
+- Until 2026-12-03 a **solved board** put a white disc round the find; since then the
+  magnifying glass rings it, its handle away from the nearest edge (problem 46,
+  APP-GAM-016).
+- Until 2026-12-03 a **male cat's head** had the number of its letter (A = 01), as a
+  female's still has, so Anna and Ben could look alike; since then a man's head is one
+  further along (audit A5).
+- From 2026-12-02 to 2026-12-03 the **corner ornaments** of the cards rose 14 px above
+  their card; since then they sit on the panel's corners (problems 48, 53). Until
+  2026-12-03 the Christmas band showed brown wood above the garland; since then snow
+  (problems 55, 56). From 2026-12-02 to 2026-12-03 the cats' paw prints sat on the solved
+  card's top corners; since then the trail is in the stamp's row and the prints under the
+  button (problem 63).
+- Until 2026-12-03 the **last case of a level** had no button on its solved card; since
+  then "Generate another" (problem 65, APP-GAM-018).
+- Until 2026-12-03 **cat statements** left out the noun ("Exactly 2 were in the
+  Kitchen.") and the mouse was called by the silent piece's name; since then "Counting the
+  mouse, ..." as in the other modes (owner: "Cat cards say it"). "Wrong square: she was not
+  in row 3 there." became "Wrong square: this square is not in row 3." Santa and Mrs Claus
+  stopped being English in every language. "plant" became "potted plant" (problem 49).
+- Until 2026-12-03 **"had X in her column"** meant "an X elsewhere in her column", true
+  for someone on one X with a second further along; since then it is false on any X, and
+  the sentence says "but was not on it" (problem 54, owner: "Not on it; say so"; GEN-066).
+- Until 2026-12-03 the **trains** had beds, sofas, rugs and long benches; removed
+  (problems 52, 60). The hotel Lobby used the service counter until the reception desk
+  was drawn the same day.
+- Until 2026-12-03 the game's **ruby** was drawn unlike the icon's; since then it is the
+  icon's cut square gem (problem 58, `docs/Art.md` 12.28).
+- Until 2026-12-03 **titles** were unique only within a mode; since then no two read the
+  same anywhere in the game, lessons included, in any language (problem 61, GEN-033).
+- Until 2026-12-03 the **cat book** visited the Detective places; since then the cats' own
+  (TODO 215, GEN-061). The store's "bloodless" became "gentle", the Christmas book's
+  "suspects" "friends", the running head "CAT" "CATS" (TODO 212).
+
+### 2026-12-03: the tutorial's strip (owner's rulings on input/problem40 to 45)
+
+- From 2026-12-02 to 2026-12-03 a lesson's step was a **card laid over the screen**, put in
+  a band of the screen that no lit place crossed (right under or over the lit part, else
+  the tallest band, its text scrolling when the band was short; before that, above or
+  below the holes by a fixed guess of 170 pixels). On the phone it still lay over the map
+  and the cards it spoke of (problems 40, 43, 45). Since 2026-12-03 the step is a strip
+  under the top bar and the page scrolls under it (APP-GAM-008).
+- Until 2026-12-03 the card had **Skip**, which ended the walkthrough for the visit with no
+  way back but leaving the lesson, no step back, and on a step that waited the words "Your
+  move" in place of the Next button. Since then: Previous, Next ("Your move", off, while it
+  waits), an X, and "Resume tutorial" / "Start tutorial" at the bottom. The key `walkSkip`
+  is gone from the wording in all eight languages.
+- From 2026-12-01 to 2026-12-03 the **random-case button was under the Tutorial tab too**,
+  making a Very easy case; the owner took it off that tab.
+- Until 2026-12-03 a **right placement scrolled the list at once** to the next person's
+  card, and nothing marked the piece placed; since then the piece pulses (twice when
+  right, once when wrong) and the list scrolls when the pulses end (APP-GAM-015; the
+  owner's ruling that this scroll, after a right placement only, overrides the "no
+  auto-scroll" of 2026-12-01).
+
 ## 2026-12-02
 
 ### 2026-12-02 night: the ruby round
@@ -884,3 +954,45 @@ progress.
   allow the user to change the mode"; "3 big doors". Since then the main page has three
   doors, the menu no mode, the mode is not saved, and the ticks are kept per mode
   (APP-UX-017). The list's titles were "Detective Sudoku" and "Christmas cases".
+
+## Held back until drawn, and book cases numbered by chapter (2026-12-02 to 2026-12-03)
+
+- From 2026-12-02 (GEN-064) sixteen kinds waited outside the packs in `awaited`: the
+  toboggan, snow bank, ice sculpture, feed bin, tool bench, coal heap, cat tree, window
+  seat, cat tunnel, skylight, washing line, scratching post, cat bed, food bowl, cardboard
+  box and chimney; the Cat Cafe's Nap Room waited in `awaitedAreas` with the Play Room and
+  the Roofs. While the Nap Room waited the Cat Cafe had two rooms upstairs, too few for a
+  grid of four by four, so its turn at a case of two grids went to the Rooftops
+  (`holdsShape`). The night of 2026-12-02 brought nine of the kinds drawn in every way
+  they lie (`docs/Art.md` 12.25); on 2026-12-03 they joined their rooms, the Nap Room its
+  place, the tool bench Detective's Home Garage and the drying rack the Workshop's Paint
+  Room, and the packs of the places concerned were made again. The cats' and Grandma's
+  Garages, both Frozen Ponds and the Open Ice were below the minimums until then.
+- Until 2026-12-03 a book case's id ended in its number within its chapter
+  (`book-detective-03-02`), and `findOf` takes the find from that number, so a book had
+  only the first five of its mode's ten finds. Since then the last number runs through
+  the whole book (1 to 60).
+
+## Titles from a place's words and one list of adjectives (2026-11-25 to 2026-12-03)
+
+- From 2026-11-25 (GEN-033) a Detective title was "The", one of 24 adjectives and one of
+  its setting's twelve title words ("The Last Ticket" on the Train), and no title came
+  twice across the shipped packs; Christmas and Cats titles took one of sixty adjectives
+  for every lost thing or find. The owner, 2026-12-03 (`input/problem46`): "some titles
+  don't make sense 'Perna stricata' [The Broken Pillow] ... make sure they make sense to
+  what is depicted in the map"; ruling "Audit all titles". The audit (`output/ruby_data/
+  title_audit_before.txt`): 592 Detective titles named a thing on no map, 8 more an
+  object with an adjective that did not fit it, 283 Cats and 267 Christmas titles an
+  adjective that did not fit their find ("The Sleepy Sock"). Since then every title names
+  the find with an adjective that fits it, and no title comes twice in a level.
+
+## Fences upright and round a corner (2026-12-01 to 2026-12-03)
+
+- From the evening of 2026-12-01 (GEN-046, owner: "Same name, several shapes") a fence
+  ran three squares in a line either way or turned a corner. Its upright drawings read as
+  a row of poles ("railroad tracks"), and so did the upright arm of its corner drawings;
+  the last try at drawing it upright failed (`docs/Art.md` 12.27). The owner, 2026-12-03:
+  "Hedge instead". Since then a fence lies only across.
+- Until the evening of 2026-12-03 a title was "The <adjective> <find>" alone, unique only
+  within a level; the owner: "Keep, but add a place word". Since then it ends "in the
+  <area>", an area of the map that is not the find's, and no title comes twice in a mode.

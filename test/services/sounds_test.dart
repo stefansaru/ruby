@@ -23,12 +23,16 @@ import '../support/taps.dart';
 class _Heard implements SoundPlayer {
   final List<String> paths = <String>[];
 
+  /// The volume of each play, in the order of [paths].
+  final List<double> volumes = <double>[];
+
   /// When set, playing fails: a phone without sound, a missing plugin.
   bool broken = false;
 
   @override
-  Future<void> play(String path) async {
+  Future<void> play(String path, {double volume = 1}) async {
     paths.add(path);
+    volumes.add(volume);
     if (broken) throw StateError('no audio');
   }
 }
@@ -128,6 +132,17 @@ void main() {
         isTrue,
         reason: name,
       );
+    }
+  });
+
+  test('APP-UX-011 "right" plays at 80% of its loudness, every other '
+      'effect at its own (owner, 2026-12-03, problem 64)', () {
+    for (final sfx in Sfx.values) {
+      Sounds.play(sfx);
+    }
+    expect(heard.paths, hasLength(Sfx.values.length));
+    for (final (int i, Sfx sfx) in Sfx.values.indexed) {
+      expect(heard.volumes[i], sfx == Sfx.right ? 0.8 : 1.0, reason: sfx.file);
     }
   });
 

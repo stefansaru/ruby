@@ -9,10 +9,9 @@
 /// and the Farm in a cat version, the three waiting everyday places the
 /// owner gave the cats (Flower Market, Paris Crossroads, Apartment Building,
 /// re-audited against the rulings of 2026-12-02), and two new ones, the
-/// Cat Cafe and the Rooftops. The cat things (a cat tree, a cat bed...) are
-/// not drawn yet, so they wait in `awaited` and `awaits` (GEN-064), and so
-/// do the rooms that are nothing without them (the Play Room, the Nap Room,
-/// the Roofs).
+/// Cat Cafe and the Rooftops. Every cat thing is drawn since 2026-12-03
+/// (docs/Art.md 12.25 and 12.27) and a kind of its places; the rooms that
+/// waited for them (the Nap Room, the Play Room, the Roofs) are rooms.
 library;
 
 import 'settings.dart';
@@ -25,19 +24,18 @@ const List<SettingDef> catPlaces = <SettingDef>[
     'Home',
     <String>['Downstairs', 'Upstairs'],
     <AreaSpec>[
-      AreaSpec('Kitchen', 'ctsln1k', must: 'nk', awaits: 'x', grid: 0),
-      AreaSpec('Bedroom', 'cbrowu0', must: 'b', awaits: '3', grid: 1),
+      AreaSpec('Kitchen', 'ctsln1kx', must: 'nk', grid: 0),
+      AreaSpec('Bedroom', 'cbrowu03', must: 'b', grid: 1),
       AreaSpec('Bathroom', 'rpwuz', must: 'z', grid: 1),
       AreaSpec(
         'Living Room',
-        'crtplofdguy',
+        'crtplofdguy467',
         must: 'fdg',
-        awaits: '467',
         grid: 0,
       ),
-      AreaSpec('Hall', 'rpoiwuq', awaits: '8', grid: 1),
+      AreaSpec('Hall', 'rpoiwuq8', grid: 1),
       AreaSpec('Garden', 'ctpehijm2', must: 'peh2', indoor: false, grid: 0),
-      AreaSpec('Garage', 'av5', must: 'a', awaits: '89', grid: 0),
+      AreaSpec('Garage', 'av589', must: 'a', grid: 0),
     ],
     <KindSpec>[
       KindSpec('c', 'chair', sit: true),
@@ -63,23 +61,23 @@ const List<SettingDef> catPlaces = <SettingDef>[
       KindSpec('q', 'bookshelf', sit: false),
       KindSpec('e', 'tree', sit: false),
       KindSpec('h', 'hedge', sit: false, shape: Shape.two, also: Shape.ell),
-      KindSpec('j', 'fence', sit: false, shape: Shape.three, also: Shape.ell),
+      KindSpec('j', 'fence', sit: false, shape: Shape.three),
       KindSpec('m', 'picnic blanket', sit: true, shape: Shape.two),
       KindSpec('2', 'flower bed', sit: false, shape: Shape.ell),
       KindSpec('a', 'car', sit: true, shape: Shape.two),
       KindSpec('v', 'ladder', sit: false, shape: Shape.three),
       KindSpec('5', 'crate', sit: false),
-    ],
-    <String>[],
-    awaited: <KindSpec>[
+      // Drawn on 2026-12-02 night (docs/Art.md 12.25), out of `awaited`.
       KindSpec('x', 'food bowl', sit: false),
       KindSpec('3', 'cat bed', sit: true),
       KindSpec('4', 'scratching post', sit: false),
-      KindSpec('6', 'cat tree', sit: false, shape: Shape.two),
-      KindSpec('7', 'window seat', sit: true, shape: Shape.two),
       KindSpec('8', 'cardboard box', sit: false),
       KindSpec('9', 'tool bench', sit: false, shape: Shape.two),
+      // Drawn in every way it lies on 2026-12-03 (docs/Art.md 12.27).
+      KindSpec('6', 'cat tree', sit: false, shape: Shape.two),
+      KindSpec('7', 'window seat', sit: true, shape: Shape.two),
     ],
+    <String>[],
   ),
   SettingDef(
     'farm_cat',
@@ -87,11 +85,11 @@ const List<SettingDef> catPlaces = <SettingDef>[
     <String>['Farmyard', 'Fields'],
     <AreaSpec>[
       AreaSpec('Barn', 'hzaogrun', must: 'hogu', grid: 0),
-      AreaSpec('Field', 'haofun', indoor: false, grid: 1, namesGrid: true),
-      AreaSpec('Yard', 'hagfiun', indoor: false, grid: 0, namesGrid: true),
-      AreaSpec('House', 'ctblswq', awaits: '012', grid: 0),
+      AreaSpec('Field', 'haofun3', indoor: false, grid: 1, namesGrid: true),
+      AreaSpec('Yard', 'hagfiun3', indoor: false, grid: 0, namesGrid: true),
+      AreaSpec('House', 'ctblswq012', grid: 0),
       AreaSpec('Pond', 'kdjmve', indoor: false, grid: 1),
-      AreaSpec('Orchard', 'hfprnxy', must: 'x', indoor: false, grid: 1),
+      AreaSpec('Orchard', 'hfprnxy3', must: 'x', indoor: false, grid: 1),
     ],
     <KindSpec>[
       KindSpec('h', 'hay bale', sit: true),
@@ -102,7 +100,7 @@ const List<SettingDef> catPlaces = <SettingDef>[
       KindSpec('r', 'ladder', sit: false, shape: Shape.three),
       KindSpec('u', 'trough', sit: false, shape: Shape.two),
       KindSpec('n', 'wagon', sit: true, shape: Shape.two),
-      KindSpec('f', 'fence', sit: false, shape: Shape.three, also: Shape.ell),
+      KindSpec('f', 'fence', sit: false, shape: Shape.three),
       KindSpec('i', 'log pile', sit: false, shape: Shape.three),
       KindSpec('c', 'chair', sit: true),
       KindSpec('t', 'table', sit: false),
@@ -120,13 +118,16 @@ const List<SettingDef> catPlaces = <SettingDef>[
       KindSpec('p', 'picnic blanket', sit: true, shape: Shape.two),
       KindSpec('x', 'apple tree', sit: false),
       KindSpec('y', 'crate', sit: false),
-    ],
-    <String>[],
-    awaited: <KindSpec>[
+      // Drawn on 2026-12-02 night (docs/Art.md 12.25), out of `awaited`.
       KindSpec('0', 'cat bed', sit: true),
       KindSpec('1', 'food bowl', sit: false),
+      // Drawn in every way it lies on 2026-12-03 (docs/Art.md 12.27).
       KindSpec('2', 'window seat', sit: true, shape: Shape.two),
+      // Owner, 2026-12-03: "Add the hedge there" (GEN-046: the fence lies
+      // only across, the hedge makes the upright and cornered runs).
+      KindSpec('3', 'hedge', sit: false, shape: Shape.two, also: Shape.ell),
     ],
+    <String>[],
   ),
   SettingDef(
     'flowers',
@@ -135,7 +136,7 @@ const List<SettingDef> catPlaces = <SettingDef>[
     <AreaSpec>[
       AreaSpec('Flower Rows', 'scaefgj', must: 'saf', indoor: false),
       AreaSpec('Greenhouse', 'ptofgk', must: 'pfg'),
-      AreaSpec('Tulip Beds', 'aegfnj', must: 'g', indoor: false),
+      AreaSpec('Tulip Beds', 'aegfnju', must: 'g', indoor: false),
       AreaSpec('Tea Garden', 'htmqrug', must: 'tq', indoor: false),
       AreaSpec('Potting Shed', 'copevfk', must: 'pf'),
       AreaSpec('Canal Side', 'blikfn', indoor: false),
@@ -153,7 +154,7 @@ const List<SettingDef> catPlaces = <SettingDef>[
       KindSpec('t', 'table', sit: false),
       KindSpec('o', 'stool', sit: true),
       KindSpec('k', 'long bench', sit: true, shape: Shape.three),
-      KindSpec('n', 'fence', sit: false, shape: Shape.three, also: Shape.ell),
+      KindSpec('n', 'fence', sit: false, shape: Shape.three),
       KindSpec('h', 'chair', sit: true),
       KindSpec('m', 'umbrella', sit: false),
       KindSpec('q', 'long table', sit: false, shape: Shape.two),
@@ -226,9 +227,9 @@ const List<SettingDef> catPlaces = <SettingDef>[
     <String>['Lower Floors', 'Upper Floors'],
     <AreaSpec>[
       AreaSpec('Stairwell', 'pbrfgj'),
-      AreaSpec('Living Room', 'stroqvf', must: 'soq', awaits: 'kmx'),
-      AreaSpec('Bedroom', 'ecpzf0v', must: 'e', awaits: 'y'),
-      AreaSpec('Laundry', 'w13gz', must: 'w', awaits: '2'),
+      AreaSpec('Living Room', 'stroqvfkmx', must: 'soq'),
+      AreaSpec('Bedroom', 'ecpzf0vy', must: 'e'),
+      AreaSpec('Laundry', 'w13gz2', must: 'w'),
       AreaSpec('Roof Terrace', 'ucp45g', indoor: false, grid: 1),
       AreaSpec('Courtyard', 'naib6g74', indoor: false, grid: 0),
       AreaSpec('Cellar', 'dlh89z', grid: 0),
@@ -265,26 +266,30 @@ const List<SettingDef> catPlaces = <SettingDef>[
       KindSpec('h', 'shelf', sit: false),
       KindSpec('8', 'ladder', sit: false, shape: Shape.three),
       KindSpec('9', 'log pile', sit: false, shape: Shape.three),
-    ],
-    <String>[],
-    awaited: <KindSpec>[
+      // Drawn on 2026-12-02 night (docs/Art.md 12.25), out of `awaited`.
       KindSpec('k', 'scratching post', sit: false),
-      KindSpec('m', 'cat tree', sit: false, shape: Shape.two),
-      KindSpec('x', 'window seat', sit: true, shape: Shape.two),
       KindSpec('y', 'cat bed', sit: true),
       KindSpec('2', 'cardboard box', sit: false),
+      // Drawn in every way it lies on 2026-12-03 (docs/Art.md 12.27).
+      KindSpec('m', 'cat tree', sit: false, shape: Shape.two),
+      KindSpec('x', 'window seat', sit: true, shape: Shape.two),
     ],
+    <String>[],
   ),
   SettingDef(
     'catcafe',
     'Cat Cafe',
     <String>['Downstairs', 'Upstairs'],
     <AreaSpec>[
-      AreaSpec('Cafe Room', 'abdef', must: 'bd', awaits: 'cg', grid: 0),
-      AreaSpec('Reading Nook', 'onrsqm', must: 'sr', awaits: 'g', grid: 1),
+      AreaSpec('Cafe Room', 'abdefcg', must: 'bd', grid: 0),
+      AreaSpec('Reading Nook', 'onrsqmg', must: 'sr', grid: 1),
       AreaSpec('Kitchen', 'abtuve', must: 'uv', grid: 0),
-      AreaSpec('Hall', 'nwxymr', awaits: 'i'),
+      AreaSpec('Hall', 'nwxymri'),
       AreaSpec('Garden', 'zw01y23', must: 'w013', indoor: false, grid: 0),
+      // Out of `awaitedAreas` with its cat bed (2026-12-03).
+      AreaSpec('Nap Room', 'nopqmjg', must: 'j', grid: 1),
+      // Out of `awaitedAreas` with its cat tree (2026-12-03).
+      AreaSpec('Play Room', 'mhijlk', must: 'k', grid: 1),
     ],
     <KindSpec>[
       KindSpec('a', 'chair', sit: true),
@@ -308,23 +313,19 @@ const List<SettingDef> catPlaces = <SettingDef>[
       KindSpec('z', 'bench', sit: true),
       KindSpec('0', 'tree', sit: false),
       KindSpec('1', 'hedge', sit: false, shape: Shape.two, also: Shape.ell),
-      KindSpec('2', 'fence', sit: false, shape: Shape.three, also: Shape.ell),
+      KindSpec('2', 'fence', sit: false, shape: Shape.three),
       KindSpec('3', 'flower bed', sit: false, shape: Shape.ell),
-    ],
-    <String>[],
-    awaited: <KindSpec>[
+      // Drawn on 2026-12-02 night (docs/Art.md 12.25), out of `awaited`.
       KindSpec('c', 'food bowl', sit: false),
-      KindSpec('g', 'window seat', sit: true, shape: Shape.two),
       KindSpec('h', 'scratching post', sit: false),
       KindSpec('i', 'cardboard box', sit: false),
       KindSpec('j', 'cat bed', sit: true),
-      KindSpec('k', 'cat tree', sit: false, shape: Shape.two),
       KindSpec('l', 'cat tunnel', sit: false, shape: Shape.three),
+      // Drawn in every way it lies on 2026-12-03 (docs/Art.md 12.27).
+      KindSpec('g', 'window seat', sit: true, shape: Shape.two),
+      KindSpec('k', 'cat tree', sit: false, shape: Shape.two),
     ],
-    awaitedAreas: <AreaSpec>[
-      AreaSpec('Play Room', 'm', must: 'k', awaits: 'hijkl', grid: 1),
-      AreaSpec('Nap Room', 'nopqm', must: 'j', awaits: 'jg', grid: 1),
-    ],
+    <String>[],
   ),
   SettingDef(
     'rooftops',
@@ -332,10 +333,13 @@ const List<SettingDef> catPlaces = <SettingDef>[
     <String>['Roofs', 'Street'],
     <AreaSpec>[
       AreaSpec('Fire Escape', 'bfegh', indoor: false, grid: 0),
-      AreaSpec('Attic', 'ijlmn', awaits: 'ko', grid: 0),
-      AreaSpec('Alley', 'pjqreg', awaits: 'k', indoor: false, grid: 1),
+      AreaSpec('Attic', 'ijlmnko', grid: 0),
+      AreaSpec('Alley', 'pjqregk', indoor: false, grid: 1),
       AreaSpec('Bakery', 'stuvwxy', must: 'wxy', grid: 1),
-      AreaSpec('Back Yard', 'pjfrhz', awaits: 'd', indoor: false, grid: 1),
+      // Out of `awaitedAreas` with its roof tiles and washing line
+      // (2026-12-03, docs/Art.md 12.27).
+      AreaSpec('Roofs', 'beacd', must: 'a', indoor: false, grid: 0),
+      AreaSpec('Back Yard', 'pjfrhzd', indoor: false, grid: 1),
     ],
     <KindSpec>[
       KindSpec('b', 'plant', sit: false),
@@ -350,7 +354,7 @@ const List<SettingDef> catPlaces = <SettingDef>[
       KindSpec('n', 'long rug', sit: true, shape: Shape.three),
       KindSpec('p', 'bin', sit: false),
       KindSpec('q', 'barrel', sit: false),
-      KindSpec('r', 'fence', sit: false, shape: Shape.three, also: Shape.ell),
+      KindSpec('r', 'fence', sit: false, shape: Shape.three),
       KindSpec('s', 'table', sit: false),
       KindSpec('t', 'chair', sit: true),
       KindSpec('u', 'shelf', sit: false),
@@ -359,18 +363,15 @@ const List<SettingDef> catPlaces = <SettingDef>[
       KindSpec('x', 'display case', sit: false, shape: Shape.two),
       KindSpec('y', 'corner counter', sit: false, shape: Shape.ell),
       KindSpec('z', 'hedge', sit: false, shape: Shape.two, also: Shape.ell),
-    ],
-    <String>[],
-    awaited: <KindSpec>[
+      // Drawn on 2026-12-02 night (docs/Art.md 12.25), out of `awaited`.
       KindSpec('a', 'chimney', sit: false),
       KindSpec('c', 'skylight', sit: false, shape: Shape.two),
-      KindSpec('d', 'washing line', sit: false, shape: Shape.three),
       KindSpec('k', 'cardboard box', sit: false),
+      // Drawn in every way it lies on 2026-12-03 (docs/Art.md 12.27).
+      KindSpec('d', 'washing line', sit: false, shape: Shape.three),
       KindSpec('o', 'window seat', sit: true, shape: Shape.two),
     ],
-    awaitedAreas: <AreaSpec>[
-      AreaSpec('Roofs', 'be', must: 'a', awaits: 'acd', indoor: false, grid: 0),
-    ],
+    <String>[],
   ),
 ];
 
@@ -415,12 +416,11 @@ const Map<String, String> catFloorOfArea = <String, String>{
   'Fire Escape': 'metal',
   'Alley': 'cobble',
   'Back Yard': 'concrete',
+  'Nap Room': 'carpet',
+  'Play Room': 'carpet',
+  'Roofs': 'roof_tiles',
 };
 
 /// The floors of the rooms that wait (`SettingDef.awaitedAreas`, GEN-064):
 /// the Roofs wait for their roof tiles too (places spec, 4.3).
-const Map<String, String> catAwaitedFloorOfArea = <String, String>{
-  'Play Room': 'carpet',
-  'Nap Room': 'carpet',
-  'Roofs': 'roof_tiles',
-};
+const Map<String, String> catAwaitedFloorOfArea = <String, String>{};

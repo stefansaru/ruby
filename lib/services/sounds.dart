@@ -6,53 +6,76 @@ import 'package:flutter/services.dart';
 
 import '../engine/session.dart' show TapOutcome;
 import '../engine/story.dart' show Mode;
+import 'haptics.dart';
 import 'progress.dart';
+
+export 'haptics.dart' show Buzz;
 
 /// The sound effects of the game (owner, 2026-12-01: short effects "in a
 /// low-bitrate vintage computer style", no music; APP-UX-011). Each plays
 /// the file `assets/sounds/<file>.<wav|mp3|ogg|m4a>` when the game ships
 /// one, and is silent otherwise: a sound is added by dropping its file in
 /// (docs/features/Sound.md).
+///
+/// Each effect that answers a touch also names its [buzz] (APP-UX-018):
+/// the tick of a tap, the light buzz of a right placement, the strong one
+/// of a wrong one. An effect that plays on its own (the glass appearing, a
+/// case made in the background) or along with another of the same touch
+/// (the placing, the target found) has none.
 enum Sfx {
-  tap('tap'),
+  tap('tap', buzz: Buzz.tick),
   place('place'),
-  lift('lift'),
-  right('right'),
-  wrong('wrong'),
-  hintOpen('hint_open'),
-  hintStep('hint_step'),
-  hintOneLeft('hint_one_left'),
+  lift('lift', buzz: Buzz.tick),
+
+  /// At 80% of its file's loudness (owner, 2026-12-03, problem 64: "the
+  /// 'right' sound at 80% of its loudness; only that one").
+  right('right', volume: 0.8, buzz: Buzz.light),
+  wrong('wrong', buzz: Buzz.strong),
+  hintOpen('hint_open', buzz: Buzz.tick),
+  hintStep('hint_step', buzz: Buzz.tick),
+  hintOneLeft('hint_one_left', buzz: Buzz.tick),
   magnifierPop('magnifier_pop'),
   magnifierOut('magnifier_out'),
   targetFound('target_found'),
-  caseSolved('case_solved'),
-  menuOpen('menu_open'),
-  menuClose('menu_close'),
-  button('button'),
-  toggleOn('toggle_on'),
-  toggleOff('toggle_off'),
-  zoomIn('zoom_in'),
-  zoomOut('zoom_out'),
-  randomStart('random_start'),
-  randomReady('random_ready'),
-  errorBlocked('error_blocked'),
-  lessonNext('lesson_next'),
-  languageSwitch('language_switch'),
-  catMeow('cat_meow'),
-  christmasBell('christmas_bell'),
-  detectiveSting('detective_sting');
 
-  const Sfx(this.file);
+  /// The last placement, which has no "right" of its own: its light buzz.
+  caseSolved('case_solved', buzz: Buzz.light),
+  menuOpen('menu_open', buzz: Buzz.tick),
+  menuClose('menu_close', buzz: Buzz.tick),
+  button('button', buzz: Buzz.tick),
+  toggleOn('toggle_on', buzz: Buzz.tick),
+  toggleOff('toggle_off', buzz: Buzz.tick),
+  zoomIn('zoom_in', buzz: Buzz.tick),
+  zoomOut('zoom_out', buzz: Buzz.tick),
+  randomStart('random_start', buzz: Buzz.tick),
+  randomReady('random_ready'),
+  errorBlocked('error_blocked', buzz: Buzz.tick),
+  lessonNext('lesson_next', buzz: Buzz.tick),
+  languageSwitch('language_switch', buzz: Buzz.tick),
+  catMeow('cat_meow', buzz: Buzz.tick),
+  christmasBell('christmas_bell', buzz: Buzz.tick),
+  detectiveSting('detective_sting', buzz: Buzz.tick);
+
+  const Sfx(this.file, {this.volume = 1, this.buzz});
 
   /// The name of the effect's file, without folder and ending.
   final String file;
+
+  /// How loud it plays, from 0 to 1 of its file's own loudness: a
+  /// per-effect volume, so that a file is never encoded again to be
+  /// quieter.
+  final double volume;
+
+  /// The buzz of the touch it answers, or null for none.
+  final Buzz? buzz;
 }
 
 /// What plays a sound file. The game's own is [AudioSounds]; a test puts
 /// one in that only writes down what it was asked for.
 abstract class SoundPlayer {
-  /// Plays the asset at [path] ("assets/sounds/place.wav") once.
-  Future<void> play(String path);
+  /// Plays the asset at [path] ("assets/sounds/place.wav") once, at
+  /// [volume] of its own loudness.
+  Future<void> play(String path, {double volume = 1});
 }
 
 /// How the game's effects meet the phone's sound (APP-UX-011).
@@ -137,11 +160,18 @@ class AudioSounds implements SoundPlayer {
     }
   }
 
+  /// The volume each player was last given; a new player plays at 1.
+  final Map<String, double> _volumes = <String, double>{};
+
   @override
-  Future<void> play(String path) async {
+  Future<void> play(String path, {double volume = 1}) async {
     final player = await _of(path);
     // From the start, also when it is still sounding from the last time.
     await player.stop();
+    if ((_volumes[path] ?? 1) != volume) {
+      await player.setVolume(volume);
+      _volumes[path] = volume;
+    }
     await player.resume();
   }
 }
@@ -201,14 +231,21 @@ abstract final class Sounds {
     };
   }
 
-  /// Plays [sfx], if sound is on and the game has a file for it. Returns
-  /// at once; the sound starts when the player is ready.
+  /// Plays [sfx], if sound is on and the game has a file for it, at its
+  /// own volume; and buzzes its buzz, if vibration is on, whatever the
+  /// sound (APP-UX-018). Returns at once; the sound starts when the player
+  /// is ready.
   static void play(Sfx sfx) {
+    if (sfx.buzz case final Buzz buzz) Haptics.feel(buzz);
     if (!Progress.sound.value) return;
     final path = _files?[sfx];
     if (path == null) return;
     try {
-      unawaited(player.play(path).catchError((Object e) => _failed(path, e)));
+      unawaited(
+        player
+            .play(path, volume: sfx.volume)
+            .catchError((Object e) => _failed(path, e)),
+      );
     } on Object catch (e) {
       // A player that cannot play (no audio device, a test without the
       // plugin) is silence, not an error.

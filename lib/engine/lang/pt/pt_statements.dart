@@ -99,10 +99,13 @@ mixin PtCommon on WordingBase, PtNames {
         '**${objectMark(c.kinds[kind], n.$1)}**';
   }
 
-  /// "**Cora**", or "a **carteira**" for a silent piece that is a thing,
-  /// behind [prep] joined to the article: "de **Cora**", "da
-  /// **carteira**"; in Portugal "da **Cora**". [first] at the start of a
-  /// sentence. [bold] false for a second mention.
+  /// "**Cora**", or "a **carteira**" for the silent piece, behind [prep]
+  /// joined to the article: "de **Cora**", "da **carteira**"; in Portugal
+  /// "da **Cora**". [first] at the start of a sentence. [bold] false for a
+  /// second mention.
+  ///
+  /// The mouse and the kitten are "o ratinho" too, not the name of the
+  /// silent piece (tutorial audit B1, owner 2026-12-03, as English).
   String quem(
     CaseDef c,
     int p,
@@ -115,7 +118,7 @@ mixin PtCommon on WordingBase, PtNames {
     final find = about ?? findOf(c, mode);
     final String art;
     final String word;
-    if (p != c.silent || find.named) {
+    if (p != c.silent) {
       final person = c.people[p];
       art = artigoNoNome ? (person.gender == Gender.male ? 'o' : 'a') : '';
       word = personName(person);
@@ -138,8 +141,11 @@ mixin PtCommon on WordingBase, PtNames {
   /// 2026-12-01):
   ///
   /// - the detective: "pessoa", "homens", "mulher";
-  /// - the cats: "animal", "machos", "fêmea". Not "gato": a count takes
-  ///   the mouse in as well, and it is no cat;
+  /// - the cats: "gato", "gatos machos", "gata" ("macho" and "fêmea" until
+  ///   the owner's ruling of 2026-12-03: softer words). Only a statement about a look
+  ///   or a sex calls them so, and it never counts the mouse; a statement
+  ///   that counts anyone says "Contando o ratinho, ..." (owner,
+  ///   2026-12-03: "Cat cards say it"; "animal" until then);
   /// - Christmas: "amigo", "meninos", "menina". The cast has elves, a
   ///   snowman and reindeer: "homem" and "mulher" are wrong for them. What
   ///   is lost is a thing and no friend; the sentences that count it say
@@ -151,18 +157,18 @@ mixin PtCommon on WordingBase, PtNames {
     if (s.gender == Gender.male) {
       if (natal) return (one ? 'menino' : 'meninos', false);
       return cats
-          ? (one ? 'macho' : 'machos', false)
+          ? (one ? 'gato macho' : 'gatos machos', false)
           : (one ? 'homem' : 'homens', false);
     }
     if (s.gender == Gender.female) {
       if (natal) return (one ? 'menina' : 'meninas', true);
       return cats
-          ? (one ? 'fêmea' : 'fêmeas', true)
+          ? (one ? 'gata' : 'gatas', true)
           : (one ? 'mulher' : 'mulheres', true);
     }
     if (natal) return (one ? 'amigo' : 'amigos', false);
     return cats
-        ? (one ? 'animal' : 'animais', false)
+        ? (one ? 'gato' : 'gatos', false)
         : (one ? 'pessoa' : 'pessoas', true);
   }
 
@@ -182,16 +188,19 @@ mixin PtStatements on WordingBase, PtNames, PtCommon {
 
   /// A verb phrase for [t]: "estava na **Cozinha**". [d] is whose row,
   /// area or grid it speaks of; [plural] for a plural subject; [neg]
-  /// denies it.
+  /// denies it. [now] says it of a square, in the present: "fica na
+  /// **Cozinha**", "**não** tem nenhuma **cadeira**" (the subject is "este
+  /// quadrado"; tutorial audit B6, owner 2026-12-03).
   String phrase(
     CaseDef c,
     CellTest t,
     Dono d, {
     bool neg = false,
     bool plural = false,
+    bool now = false,
   }) {
-    final estava = plural ? 'estavam' : 'estava';
-    final tinha = plural ? 'tinham' : 'tinha';
+    final estava = now ? 'fica' : (plural ? 'estavam' : 'estava');
+    final tinha = now ? 'tem' : (plural ? 'tinham' : 'tinha');
     final conseguia = plural ? 'conseguiam' : 'conseguia';
     final nao = neg ? '**não** ' : '';
     // With two grids a row or column number means the speaker's own grid.
@@ -200,9 +209,9 @@ mixin PtStatements on WordingBase, PtNames, PtCommon {
         : '';
     switch (t) {
       case Not(:final CellTest inner):
-        return phrase(c, inner, d, neg: !neg, plural: plural);
+        return phrase(c, inner, d, neg: !neg, plural: plural, now: now);
       case InArea(:final Set<int> areas):
-        // "na Cozinha ou no Hall"; denied, "na Cozinha nem no Hall".
+        // "na Cozinha ou na Entrada"; denied, "na Cozinha nem na Entrada".
         final where = <String>[
           for (final int a in areas) emArea(c, a, linked: true),
         ];
@@ -210,6 +219,9 @@ mixin PtStatements on WordingBase, PtNames, PtCommon {
       case OnKind(:final int kind):
         final n = objectNoun(c, kind);
         final obj = '**${objectMark(c.kinds[kind], n.$1)}**';
+        // Of a square: "tem uma **cadeira**", "**não** tem nenhuma
+        // **cadeira**".
+        if (now) return '$nao$tinha ${neg ? nenhum(n) : um(n)} $obj';
         return neg
             ? '$nao$estava ${term('on', 'em')} ${nenhum(n)} $obj'
             : '$estava ${emUmTerm('on', n)} $obj';
@@ -246,14 +258,30 @@ mixin PtStatements on WordingBase, PtNames, PtCommon {
             '**${term('areacorner', 'canto')}** '
             "${seu('da', term('area', 'área'), d)}";
       case Sees(:final int kind):
+        // Of a square: "tem **vista** para um chafariz".
+        if (now) {
+          return '$nao$tinha **${term('see', 'vista')}** para '
+              '${umObjeto(c, kind, denied: neg)}';
+        }
         return '$nao$conseguia **${term('see', 'ver')}** '
             '${umObjeto(c, kind, denied: neg)}';
       case LineHas(kind: final int k, :final bool row):
         // "tinha uma mesa na linha dela"; denied, "não tinha nenhuma
-        // mesa na linha dela".
+        // mesa na linha dela". One can be on a rug: the rug someone is on
+        // is not counted (GEN-047), and the sentence says so (owner,
+        // 2026-12-03, problem 54): "tinha um tapete na coluna dela, mas
+        // não estava nele". Not for an object that blocks (a table).
         final line = '**${term('line', row ? 'linha' : 'coluna')}**';
-        return '$nao$tinha ${umObjeto(c, k, denied: neg)} '
+        final had =
+            '$nao$tinha ${umObjeto(c, k, denied: neg)} '
             '${seu('na', line, d)}';
+        if (neg || now || !c.kinds[k].canOccupy) return had;
+        final n = objectNoun(c, k);
+        final nele = contrair(
+          'em',
+          '${isFem(n) ? 'ela' : 'ele'}${isPlural(n) ? 's' : ''}',
+        );
+        return '$had, mas **não** $estava $nele';
     }
   }
 
@@ -280,9 +308,10 @@ mixin PtStatements on WordingBase, PtNames, PtCommon {
 
   /// The sentence shown to the player for [clue], in the story of [mode].
   ///
-  /// When the silent piece is a thing (a wallet, a star) and not somebody,
-  /// every statement that counts it says so, as English does: `Clue.holds`
-  /// counts the thing.
+  /// The silent piece is a thing to every sentence (a wallet, a star, and
+  /// since 2026-12-03 the mouse too: "Contando o ratinho, ..."; owner,
+  /// "Cat cards say it"): every statement that counts it says so, as
+  /// English does, because `Clue.holds` counts it.
   @override
   String clue(CaseDef c, Clue clue, Mode mode, [Find? about]) =>
       finish(sentence(c, clue, mode, about));
@@ -291,8 +320,8 @@ mixin PtStatements on WordingBase, PtNames, PtCommon {
   /// [finish] keeps the first mark of each.
   String sentence(CaseDef c, Clue clue, Mode mode, Find? about) {
     final find = about ?? findOf(c, mode);
-    // "a carteira", or null when the silent piece is somebody.
-    final thing = find.named ? null : aCoisa(find);
+    // "a carteira", "o ratinho".
+    final thing = aCoisa(find);
     // A find whose noun is a plural would say "não estavam lá".
     final many = isPlural(findNoun(find));
     final thingDono = many
@@ -372,11 +401,9 @@ mixin PtStatements on WordingBase, PtNames, PtCommon {
         }
       case Alone():
         final alone = '**${term('alone', sozinho)}**';
-        return thing == null
-            ? '$ele estava $alone $naArea.'
-            : '$ele estava $alone $naArea; $thing não $estava lá.';
+        return '$ele estava $alone $naArea; $thing não $estava lá.';
       case AloneWith(:final List<int> others):
-        final gone = thing == null || others.contains(c.silent)
+        final gone = others.contains(c.silent)
             ? '.'
             : '; $thing não $estava lá.';
         final names = <String>[
@@ -386,8 +413,8 @@ mixin PtStatements on WordingBase, PtNames, PtCommon {
             '${joined(names, 'e')} $naArea$gone';
       case Others(who: final Selector sel, :final int count):
         // Only "outras pessoas" counts the thing: it is no man and no
-        // woman.
-        if (thing != null && sel.gender == null && sel.trait == null) {
+        // woman (and the mouse no cat with a hat).
+        if (sel.gender == null && sel.trait == null) {
           return count == 0
               ? '$ele não estava com '
                     '**${term('others', 'mais ninguém')}** $naArea; '
@@ -417,35 +444,27 @@ mixin PtStatements on WordingBase, PtNames, PtCommon {
             '$ele era ${male ? 'o' : 'a'} '
             '**${term('only', male ? 'único' : 'única')}** que '
             '${phrase(c, test, Dono.grupo)}';
-        return thing == null
-            ? '$only.'
-            : '$only; $thing '
-                  '${phrase(c, test, thingDono, neg: true, plural: many)}.';
+        return '$only; $thing '
+            '${phrase(c, test, thingDono, neg: true, plural: many)}.';
       case AllOthers(:final CellTest test):
         // Denied of everyone else is said with "ninguém": "Ninguém além
         // dela estava na Cozinha".
         if (test is Not) {
           return '**${term('except', 'Ninguém além')}** $dele '
               '${phrase(c, test.inner, Dono.grupo)}'
-              '${thing == null ? '' : ', nem $thing'}.';
+              ', nem $thing.';
         }
         return '**${term('except', 'Todos, menos')}** '
             '${ele.toLowerCase()}, '
             '${phrase(c, test, Dono.grupo, plural: true)}'
-            '${thing == null ? '' : ', e $thing também'}.';
+            ', e $thing também.';
       case Count(:final CellTest test, :final int count):
-        final (String word, _) = gente(c, mode, const Selector.any(), count);
-        final they = thing == null
-            ? '${term('general', 'Exatamente')} **$count** $word'
-            : 'Contando $thing, ${term('general', 'exatamente')} **$count**';
+        final they =
+            'Contando $thing, ${term('general', 'exatamente')} **$count**';
         return '$they ${phrase(c, test, Dono.grupo, plural: count != 1)}.';
       case More(:final int more, :final int fewer):
-        final (String word, _) = gente(c, mode, const Selector.any(), 2);
-        return thing == null
-            ? 'Havia **${term('general', 'mais')}** $word '
-                  '${emArea(c, more)} do que ${emArea(c, fewer)}.'
-            : 'Contando $thing, havia **${term('general', 'mais')}** '
-                  '${emArea(c, more)} do que ${emArea(c, fewer)}.';
+        return 'Contando $thing, havia **${term('general', 'mais')}** '
+            '${emArea(c, more)} do que ${emArea(c, fewer)}.';
       case Group(who: final Selector sel, :final CellTest test):
         // "Every man was not in the Kitchen" is said with "nenhum".
         if (test is Not) {

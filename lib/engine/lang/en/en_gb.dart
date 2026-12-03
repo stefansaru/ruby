@@ -36,8 +36,18 @@ String enFind(String key) {
 /// "fir tree" is shown as "Christmas tree" since 2026-12-01 (owner): with a
 /// "pine tree" in the game a pine and a fir are the same thing to a child,
 /// and the drawing is a decorated tree.
+///
+/// "plant" is a "potted plant" since 2026-12-03 (owner, problem 49: the fir
+/// tree is a plant too; the same in every language).
 const Map<String, String> enObjects = <String, String>{
   'fir tree': 'Christmas tree',
+  'plant': 'potted plant',
+  // The train's own kinds (2026-12-03, problems 52 and 60), as a player
+  // says them: a sleeper's bunk is a "bunk bed", and a pair of seats at a
+  // little table one "seat with a table" (singular, so "on a seat with a
+  // table" reads). Proposed copy.
+  'bunk berth': 'bunk bed',
+  'seat pair table': 'seat with a table',
 };
 
 /// Places (`NameKind.place`) whose name is not their id with a capital:
@@ -113,6 +123,11 @@ mixin EnNames on WordingBase, EnCommon {
   String titleFrom(String adjective, String noun) =>
       'The ${name(NameKind.titleAdjective, adjective)} '
       '${name(NameKind.titleNoun, noun)}';
+
+  @override
+  String titleIn(String title, String area) =>
+      '$title ${enOnAreas.contains(area) ? 'on' : 'in'} the '
+      '${name(NameKind.area, area)}';
 }
 
 class WordingEnGb extends WordingBase

@@ -29,6 +29,7 @@ import 'package:ruby/widgets/term_picture.dart';
 
 import '../support/fonts.dart';
 import '../support/languages.dart';
+import '../support/lesson_play.dart';
 import '../support/taps.dart';
 
 final GlobalKey _boundary = GlobalKey();
@@ -129,7 +130,9 @@ void main() {
       await save('06_lesson_step_1');
       for (var i = 0; i < 4; i++) {
         final next = find.byKey(const ValueKey<String>('walkthrough-next'));
-        if (next.evaluate().isEmpty) break;
+        if (next.evaluate().isEmpty || walkthroughOf(tester)?.onNext == null) {
+          break;
+        }
         await tester.tap(next);
         await tester.pumpAndSettle();
       }

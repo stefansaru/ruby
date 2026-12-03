@@ -15,8 +15,10 @@ import 'package:ruby/engine/wording.dart';
 import 'package:ruby/lessons/telling.dart';
 import 'package:ruby/main.dart';
 import 'package:ruby/screens/case_screen.dart';
+import 'package:ruby/services/packs.dart';
 import 'package:ruby/services/progress.dart';
 import 'package:ruby/services/random_case.dart';
+import 'package:ruby/services/ready_cases.dart';
 import 'package:ruby/services/store.dart';
 import 'package:ruby/widgets/case_grid.dart';
 
@@ -71,6 +73,39 @@ Future<void> _solve(WidgetTester tester, CaseDef c) async {
   for (var p = 0; p < c.people.length; p++) {
     await _place(tester, c, p, c.solution![p]);
   }
+}
+
+/// Case [index] of [pack], opened afresh.
+Future<CaseDef> _openAt(
+  WidgetTester tester,
+  List<String> pack,
+  int index,
+) async {
+  tester.view.physicalSize = const Size(1080, 2340);
+  tester.view.devicePixelRatio = 2.5;
+  addTearDown(tester.view.reset);
+  await tester.pumpWidget(
+    MaterialApp(
+      key: UniqueKey(),
+      theme: themeFor(),
+      home: CaseScreen(pack: pack, index: index),
+    ),
+  );
+  await tester.pumpAndSettle();
+  return parseCase(pack[index]);
+}
+
+/// Everybody but the last put in place by the session, the last by taps:
+/// the case is solved as a player solves it, in a moment.
+Future<void> _solveFast(WidgetTester tester, CaseDef c) async {
+  final session = tester
+      .widget<CaseGrid>(find.byKey(const ValueKey<String>('grid-0')))
+      .session;
+  final last = c.people.length - 1;
+  for (var p = 0; p < last; p++) {
+    session.place(p, c.solution![p]);
+  }
+  await _place(tester, c, last, c.solution![last]);
 }
 
 Future<void> _tapRestart(WidgetTester tester) async {
@@ -212,6 +247,95 @@ void main() {
     expect(asked, <Tier>[Tier.tutorial]);
     final now = tester.widget<CaseScreen>(find.byType(CaseScreen));
     expect(parseCase(now.pack.single).lost, isNotNull);
+  });
+
+  testWidgets('APP-GAM-018 the last case of every level of every mode offers '
+      '"Generate another" in place of "Next case", of its level and story '
+      '(owner, 2026-12-03, problem 65)', (tester) async {
+    final asked = <(Tier, Mode)>[];
+    addTearDown(ReadyCases.reset);
+    final made = <Mode, String>{
+      for (final m in Mode.values)
+        m: RandomCases.make(Tier.tutorial, 11, mode: m),
+    };
+    ReadyCases.maker = (Tier tier, {required Mode mode}) async {
+      asked.add((tier, mode));
+      return made[mode]!;
+    };
+    for (final mode in Mode.values) {
+      Progress.setMode(mode);
+      for (final tier in tiersOf(mode)) {
+        final pack = packsFor(mode)[tier.name]!;
+        final c = await _openAt(tester, pack, pack.length - 1);
+        await _solveFast(tester, c);
+        final where = '${mode.name} ${tier.name}';
+        expect(
+          find.byKey(const ValueKey<String>('solved-next')),
+          findsNothing,
+          reason: where,
+        );
+        expect(_another, findsOneWidget, reason: where);
+        expect(find.text(words.randomAnother), findsOneWidget, reason: where);
+        // A case that is not the last still goes on to the next one.
+        if (tier == Tier.easy) {
+          final d = await _openAt(tester, pack, pack.length - 2);
+          await _solveFast(tester, d);
+          expect(
+            find.byKey(const ValueKey<String>('solved-next')),
+            findsOneWidget,
+            reason: where,
+          );
+          expect(_another, findsNothing, reason: where);
+          await _openAt(tester, pack, pack.length - 1);
+          await _solveFast(tester, c);
+        }
+        await tester.ensureVisible(_another);
+        await tester.tap(_another);
+        await tester.pumpAndSettle();
+        expect(asked.last, (tier, mode), reason: where);
+        final now = tester.widget<CaseScreen>(find.byType(CaseScreen));
+        expect(now.random, (tier: tier, mode: mode), reason: where);
+        expect(now.pack.single, made[mode], reason: where);
+      }
+    }
+    expect(
+      asked,
+      hasLength(
+        Mode.values.fold<int>(0, (int n, Mode m) => n + tiersOf(m).length),
+      ),
+    );
+    Progress.setMode(Mode.detective);
+  });
+
+  testWidgets('APP-GAM-018 the last case of a level takes the case made '
+      'ahead, at once', (tester) async {
+    addTearDown(ReadyCases.reset);
+    final ahead = RandomCases.make(Tier.normal, 11);
+    var made = 0;
+    ReadyCases.maker = (Tier tier, {required Mode mode}) async {
+      made++;
+      return ahead;
+    };
+    ReadyCases.wanted = () => <(Tier, Mode)>[(Tier.normal, Mode.detective)];
+    ReadyCases.delay = Duration.zero;
+    ReadyCases.start();
+    await tester.pump(const Duration(milliseconds: 10));
+    await tester.pump(const Duration(milliseconds: 10));
+    expect(ReadyCases.isReady(Tier.normal, mode: Mode.detective), isTrue);
+    expect(made, 1);
+    final pack = casePacks['normal']!;
+    final c = await _openAt(tester, pack, pack.length - 1);
+    await _solveFast(tester, c);
+    await tester.ensureVisible(_another);
+    await tester.tap(_another);
+    await tester.pump();
+    // No line that says a case is being made: it was ready.
+    expect(find.text(randomMaking), findsNothing);
+    await tester.pumpAndSettle();
+    final now = tester.widget<CaseScreen>(find.byType(CaseScreen));
+    expect(now.pack.single, ahead);
+    expect(now.random, (tier: Tier.normal, mode: Mode.detective));
+    ReadyCases.reset();
   });
 
   testWidgets('GEN-037 the wait for another case can be ended, and a case '

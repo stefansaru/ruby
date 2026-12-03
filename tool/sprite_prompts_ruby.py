@@ -442,6 +442,7 @@ WINTER_LONG_SHEETS = ["objects_long_55", "objects_long_56"]
 # The roof-tile floor (places spec 4.3), one image, cut like floor_tile to
 # assets/art/floors/roof_tiles.png. Snowy cobble is skipped (spec A1).
 FLOOR_SHEET = "floor_roof_tiles"
+ROOF_AGAIN = ""  # what a second try adds (tool/sprite_prompts_round6.py, 12.25)
 
 
 def floor_prompt(p):
@@ -459,7 +460,8 @@ def floor_prompt(p):
         "Terracotta ROOF TILES seen from directly above: rows of small rounded clay tiles "
         "overlapping like fish scales, EXACTLY 4 rows of 4 tiles, each row a little offset, "
         "in a PALE warm terracotta with slightly darker joints. Nothing else: no chimney, no "
-        "moss patch, no gutter, no shadow.\n\n"
+        "moss patch, no gutter, no shadow."
+        + (f" {ROOF_AGAIN}" if ROOF_AGAIN else "") + "\n\n"
         "RULES\n\n"
         "- LIGHT and LOW CONTRAST: a pale, dusty terracotta, about as light as pale sand "
         "with an orange tint; no dark joint, no strong outline. Cream pawns and "

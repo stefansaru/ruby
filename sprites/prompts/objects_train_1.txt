@@ -1,0 +1,46 @@
+Create ONE pixel-art sheet of 4 DRAWINGS OF TRAIN OBJECTS THAT FILL ONE SQUARE (LUGGAGE RACK, DINING TABLE) for the game described below.
+
+ABOUT THE GAME
+
+These sprites are for "Ruby Detective Sudoku", a cosy mystery logic puzzle for phones. The screen shows a small map seen from above: a grid of square cells divided into named areas (Kitchen, Garden, Pond...) by thick walls. Objects stand on some cells. The player reads short clues ("She was beside a table", "He was on a chair") and places one token per row and column until only one square is left for the stolen ruby; whoever shared its area is the thief. The mood is a board game on a rainy afternoon: warm, tidy, friendly. Nothing is shown of the theft itself.
+
+In the game one cell is drawn 30-56 pixels wide, so everything must read instantly at that size, and the player must be able to tell at a glance WHICH object is on a cell, because the clues name objects.
+
+ART STYLE
+
+- Crisp, low-resolution retro RPG pixel art, like a classic 16-bit game.
+- Crisp square pixels, a dark 1-2 pixel outline, a limited warm palette, subtle pixel shading only.
+- No anti-aliasing, no blur, no gradients, no painterly rendering, no smooth vector edges, no 3D, no photorealism.
+- Hand-made look: simple shapes, a few well-chosen details, the same outline weight and the same light direction (from the top left) on every drawing.
+- Cosy and family-friendly: no blood, no weapons, no bodies, nothing frightening.
+
+WHAT THESE ARE FOR
+
+Each of these fills ONE map cell and NOBODY can be on it: it blocks the square (a suspect can only be beside it). So each must read as tall, solid and in the way, filling its cell with a strong DARK silhouette. This is how the player tells them apart from chairs and rugs, which a token can be placed on.
+
+These are NEW objects for the TRAIN: the luggage rack for its Luggage Car, the dining table for its Dining Car. They stand beside the objects already drawn and must look as if they came from the same hand: attach `objects_indoor`, `objects_sit`, `objects_variants_1` for the chunky pixels, the dark outline, the flat shading, the light from the top left and the size of a drawing in its cell. NOT a sofa, NOT a double bed, NOT a rug, NOT a long wooden bench: the owner took those out of the train.
+
+TWO VARIANTS. Each object is drawn twice; the two drawings are the SAME KIND of thing, the same size, view and footprint, and the player must read the same word for both; they differ in colour and in the details listed.
+
+WHAT TO DRAW - 4 CELLS, LEFT TO RIGHT, ROW BY ROW
+
+Row 1: 1. LUGGAGE RACK, VARIANT 1: a tall open RACK of brass rails and dark wooden shelves, three shelves high, each shelf PACKED with small cases of different shapes: a hatbox, a carpet bag, two small leather cases, a bundle with a strap; the brass rack itself is the main shape, the cases small inside it. Full, tall, dark: nobody can be on it. NOT a single suitcase, NOT a trunk (the game has both: attach `objects_indoor`), NOT a bookcase (no books); 2. LUGGAGE RACK, VARIANT 2: the same rack in dark green painted metal with pale wooden shelves, packed with a striped hatbox, a tan case, a blue case and a rolled blanket.
+Row 2: 3. DINING TABLE, VARIANT 1: a small table for TWO of a dining car, seen from the front and above: a CREAM tablecloth hanging down at the front, a small brass table LAMP with a RED fringed shade in the middle of its back edge, two plates with folded napkins, two glasses and a tiny vase with one flower; full and laid, nobody can be on it. NOT the plain wooden table of the game (that has no cloth and no lamp); 4. DINING TABLE, VARIANT 2: the same table with a PALE GREEN tablecloth, a brass lamp with a GREEN shade, two teacups and a small cake stand.
+
+SHEET LAYOUT - ONE IMAGE, 2 COLUMNS x 2 ROWS
+
+- ONE image with the aspect ratio 1:1, divided into EXACTLY 2 columns x 2 rows = 4 cells OF EQUAL SIZE: every column has the same width and every row the same height.
+- With this aspect ratio every cell is exactly square.
+- Draw the cell borders as THIN 1-PIXEL SOLID BLACK LINES (#000000) between all cells and around the outside edge, so every cell is a closed box.
+- The background inside every cell is plain solid WHITE (#FFFFFF). It is cut away afterwards, so draw NO floor, NO grass, NO shadow and NO scenery behind anything.
+- NO PURE WHITE INSIDE A DRAWING: white is cut away by colour. Use cream, pale grey or pale blue instead, and give every drawing a dark 1-2 pixel outline all the way round.
+- No text, labels, numbers or arrows anywhere on the image.
+- Each drawing is centred in its cell and fills about 80% of its WIDTH, with a clear white margin on every side. NOTHING touches a grid line.
+- All drawings share one scale and one viewpoint: seen from the front and slightly above, as in a classic top-down RPG.
+
+FINAL CHECK
+
+- 2 x 2 equal cells, thin black grid, white background; no floor drawn round anything.
+- The rack is not a suitcase, a trunk or a bookcase; the dining table is not the plain wooden table: a cloth and a lamp.
+- No pure white inside anything (use cream); dark outlines everywhere; no text.
+- Each can be named at 40 pixels.

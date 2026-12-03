@@ -94,7 +94,9 @@ void main() {
     for (var p = 0; p < big.people.length; p += 2) {
       await placeAt(big, p, big.solution![p]);
     }
-    await tester.tap(find.byKey(ValueKey<String>('person-${big.people[1].id}')));
+    await tester.tap(
+      find.byKey(ValueKey<String>('person-${big.people[1].id}')),
+    );
     await tester.pumpAndSettle();
     await save('01_12x12_tabs');
 

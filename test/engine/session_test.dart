@@ -30,6 +30,47 @@ void main() {
     expect(s.personAt(at(c, 1, 2)), -1);
   });
 
+  test('APP-GAM-008 a snapshot puts back the board, the crosses, the '
+      "selection and the undo history, for a lesson's Previous "
+      '(owner, 2026-12-03)', () {
+    final c = parseCase(starterCase);
+    final s = CaseSession(c);
+    final free = <int>[
+      for (final x in c.cells)
+        if (c.canOccupy(x.index)) x.index,
+    ];
+    final (one, two, three, four, five) =
+        (free[0], free[1], free[2], free[3], free[4]);
+    s.place(0, one);
+    s.toggleNote(two);
+    s.select(1);
+    final then = s.snapshot();
+    expect(then.pos, <int>[one, ...List<int>.filled(c.people.length - 1, -1)]);
+    // A stroke under way ends when a snapshot is taken.
+    expect(s.startNotes(three), isTrue);
+    final mid = s.snapshot();
+    expect(s.stroke, isNull);
+    s.restore(then);
+    s
+      ..place(1, four)
+      ..toggleNote(two)
+      ..select(2)
+      ..startNotes(five);
+    s.restore(then);
+    expect(s.stroke, isNull);
+    expect(s.pos, then.pos);
+    expect(s.notes, <int>{two});
+    expect(s.selected, 1);
+    // The history is as it was: two actions to take back, then none.
+    expect(s.undo(), isTrue);
+    expect(s.notes, isEmpty);
+    expect(s.undo(), isTrue);
+    expect(s.pos[0], -1);
+    expect(s.undo(), isFalse);
+    s.restore(mid);
+    expect(s.notes, <int>{two, three});
+  });
+
   test('APP-GAM-017 the player crosses a square and uncrosses it; a cross '
       'never blocks a placement, goes under one, and goes on Start again', () {
     final c = parseCase(starterCase);

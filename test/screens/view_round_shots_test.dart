@@ -114,7 +114,9 @@ void main() {
     // The solved card, in the cat story with faces.
     Progress.setMode(Mode.cat);
     Progress.setHeads(value: true);
-    await tester.pumpWidget(app(CaseScreen(pack: pack, index: index), 'solved'));
+    await tester.pumpWidget(
+      app(CaseScreen(pack: pack, index: index), 'solved'),
+    );
     await tester.pumpAndSettle();
     for (var p = 0; p < c.people.length; p++) {
       await _select(tester, c, p);

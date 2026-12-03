@@ -819,3 +819,119 @@ Two rulings of the owner (progress note `output/progress/app_ticks_variants_2026
 - BOOKS + STORE: books remade (output/20261202_225136/), store listing draft 3, reel scripts.
 - ART: 18 prompts (things, cat things, winter things, redraws, icon and banner).
 
+## The drawn kinds in the packs, the book finds (2026-12-03, DATA)
+
+- The kinds drawn on the night of 2026-12-02 out of `awaited` (GEN-064): scratching post,
+  cat bed, food bowl, cardboard box, chimney, cat tunnel, skylight, snow bank, tool bench;
+  the Cat Cafe's Nap Room out of `awaitedAreas`; the tool bench also in Detective's Home
+  Garage and the drying rack in the Workshop's Paint Room. Rooms that now meet the
+  minimums: the Garages of Home, Grandma's House and the cats' Home, the Stable's and Winter
+  Park's Frozen Ponds, the Open Ice. Still waiting: the Play Room, the Roofs, and below the
+  minimums the Ice Rink, Skating Rink, Hay Loft, the Snow Train's and Train's Engines, the
+  Cave (TODO 213).
+- Every pack whose places changed made again: 54 Detective cases (Home), 251 Cats, 343
+  Christmas; the Very hard seeds of those places searched again (32, 21 and 30 of the
+  hundred moved on). Names of the new kinds and the Nap Room in French, Spanish, Polish,
+  Portuguese and Romanian: agent drafts (TODO 142).
+- TODO 209 done: a book case's id ends in its number in the whole book, so every book has
+  all ten finds of its mode, six times each (`bookCampaign`; test in
+  `test/book/book_plan_test.dart`). The books' cases were made again
+  (`output/book/cases/`).
+- Gates green; campaign sweep over 1815 cases (70 649 walks): no guess, no leap
+  (`output/campaign_drawn_2026-12-03/sweep/summary.md`); map rules 0
+  (`output/mapsense_measure.dart`).
+- Titles audited (owner, problem46, "Audit all titles"; GEN-033 amended): every title
+  names its find (Detective: the stolen thing, by the id's number, as Cats) with an
+  adjective that fits it (`titleAdjectivesFor`, only words every language has); no title
+  twice in a level; `titleFault` in `checkShipped`. Before: 592 Detective titles named
+  nothing on the map, 8 more and 283 Cats and 267 Christmas had an adjective that did not
+  fit; after: 0 (`output/ruby_data/title_audit.dart`). Title nouns for the eight new
+  stolen things in five languages (drafts, TODO 142). Packs and books made again: the
+  same scenes, new titles.
+
+## The tutorial's strip and the placement pulse (2026-12-03, tutorial UI)
+
+The owner's rulings of 2026-12-03 on `input/problem40` to `45` (APP-GAM-008, APP-GAM-015):
+
+- A lesson's step is a strip under the top bar (`WalkthroughStrip`); the map keeps its size
+  and the map, hint bar, notices and cards scroll as one page under it, each step scrolling
+  what it lights into view; a lit thing is lit as far as it is seen, never under the strip.
+  `WalkthroughOverlay` is the dim alone, with the strip left clear.
+- Previous / Next / X with the hint bar's buttons; Next reads "Your move", off, while a step
+  waits; Previous puts the step before back as it was (`CaseSession.snapshot` /
+  `restore`, one per step), its move taken back.
+- The X closes the walkthrough; "Resume tutorial" (at the step reached, with that step's
+  board) or "Start tutorial" (from step 1) the width of the screen at the bottom; none on a
+  solved lesson. `walkSkip` gone; `walkStart` and `walkResume` in all eight languages
+  (English proposed, seven drafts, TODO 142).
+- No random-case bar under the Tutorial tab (it stays, with Cancel, while a case is made).
+- A placed piece pulses, in every case: twice when right, then the list scrolls to the next
+  card; once when wrong, nothing scrolls; reduced motion: no pulse, the list jumps; in a
+  lesson the list is left to the step.
+- `case_screen.dart` passed the 2000-line cap and was split, behaviour unchanged:
+  `hint_bar.dart` (HintBar, NoticeCard, hintMarks), `solved_card.dart`, `lesson_page.dart`,
+  `ask_dialog.dart` under `lib/screens/`.
+- New: TODO 216, 217 (judge on a phone). Pictures: `output/shots/tutorial_ui/`.
+- The evening's follow-up (owner's rulings of 2026-12-03): titles end "in the" an area of
+  the map that is not the find's ("Keep, but add a place word"), no title twice in a mode,
+  42 characters at most in every language (`titleMostChars`; long title nouns shortened
+  in five languages, drafts); the fence lies only across ("Hedge instead", GEN-046) and
+  the hedge joined the Farms' Field, Yard and Orchard, the Camp's Field, both Playgrounds,
+  the Sledge Hill and the Tulip Beds ("Add the hedge there"; TODO 213 closed); the round
+  7 drawings (`docs/Art.md` 12.27) un-held the ice sculpture, coal heap, stalagmites, cat
+  tree, window seat and washing line, the Play Room and the Roofs on their roof tiles.
+  Very hard seeds searched again for every place whose draws changed (31, 29 and 34 of
+  the hundred moved on); every pack and the books made again.
+
+## The afternoon and evening round (2026-12-03, GRID, SCREENS, WORDS, DATA, ART, PLAY)
+
+The owner's rulings: `output/round_1203/decisions.md` (problems 46 to 65, the tutorial
+audit A to D, input/new17 and new18). TODO 219 closed; also 189, 210, 212 and 215.
+
+- GRID: problems 46 (the magnifying glass over the find on a solved board, handle away
+  from the nearest edge, the whole glass inside the board), 47 (no outlines, the red
+  corner X, heads 90% of the square; letters on one neutral disc), 50 (one cross style),
+  51 (the board's order, dark grey grid lines), audit A3 (tabs over pieces, finds, glass
+  and lit outlines), A5 (cat heads that look alike never in one case). APP-GAM-015, 016,
+  017, APP-UX-008, 014. New tests: `glass_test`, `board_order_test`, `grid_shots_test`.
+- SCREENS: audit A1 (a lesson step lights, then tags, then the whole map, as far as they
+  fit: `lesson_focus.dart`), A4 (the tips box cut at a whole line, an arrow while more is
+  below), A7 and B7 (the last lesson's end line, back to the cases, replay); problems 48
+  and 53 (corner ornaments on the panel's corners), 55 and 56 (the top of each mode's bar
+  and doors: snow, roof tiles with a peeking cat, the detective's hat and glass);
+  `case_screen.dart` split again (`lesson_spots.dart`). Re-render of every lesson step:
+  5728 pictures, 0 problems (`output/tutorial_audit/renders2/`). APP-GAM-008, APP-UX-015,
+  017.
+- WORDS: audit B (all lesson lines), A2 and A5 in the lessons (one undrawn name per sex
+  at most), C (drafts in six folders); cat statements count the mouse; Santa and Mrs Claus
+  named in every language; "potted plant"; the new wrong-square forms; problems 48 and 59
+  (Romanian), 54 (the sentence "but was not on it"); the three end-of-tutorial keys; the
+  area and cat words of the later rulings (es "Playa", fr "Entrée", pt "Entrada", softer
+  male/female words); the four train kinds and the other new kinds named ("bunk bed",
+  "seat with a table", approved); `vibrationLabel` everywhere. Store "gentle", the
+  Christmas book's "friends", the running head "CATS" (TODO 212). GEN-041 amended.
+- DATA: GEN-065 (every case one puzzle with only its shown statements: `shownOnlyFault`
+  in `checkShipped`, `test/data/shown_only_test.dart`; problem 57 explained, its case
+  unique; problem 61 explained, unique, no guess) and GEN-066 ("had X in his column" false
+  on an X; `LineHas.test` and the oracle). Trains (problems 52, 60): no bed, sofa, rug or
+  long bench; the bunk berth, seat pair table, luggage rack and dining table in both
+  trains, the Sleeper back. Un-held: the toboggan (Ice Rink, Skating Rink, Open Ice,
+  Sledge Hill), the feed bin (Stalls, Hay Loft), the reception desk (the hotel Lobby, in
+  place of the service counter; TODO 189, 210). The cat book visits `catSettings` (TODO
+  215, GEN-061). No title twice in the game (GEN-033). The Very hard slots of the three
+  packs searched again; packs and books made again. The sweep's "object not lit" check
+  fixed (566 false findings to 0); 70,722 walks, none cites an extra.
+- ART: prompts of round 8 (`tool/sprite_prompts_round8.py`, `tool/cut_sheets_round8.py`);
+  cut and accepted: things_ruby (the icon's ruby, problem 58), objects_train_1,
+  objects_long_63, 64 and 65 (lying bunk berths 1.6), ui_tops, the banner
+  (`sprites/feature_graphic.png`, 1024 x 500); the toboggan, feed bin and reception desk
+  drawn; the last three sounds (27 of 27); the nine reeds files kept as the owner edited
+  them (`HAND_EDITED`, problem 62). `docs/Art.md` 12.28 to 12.30.
+- PLAY: problems 63 (the cats' paw prints inside the solved card), 64 ("right" at 80%),
+  65 (the last case of a level: "Generate another", APP-GAM-018); haptics (APP-UX-018,
+  `lib/services/haptics.dart`: tick, light, strong; a "Vibration" switch under "Sound",
+  on by default; no new package).
+- The coordinator: lessons 2 and 4 say "lift her off" / "lift him off" ("it" for the
+  ruby or mouse); the lost bell shown as "Sleigh bell" (`lib/engine/lang/base.dart`); the
+  GameRules row for GEN-066; `ink_test` for the neutral letter disc.
+- New: TODO 220 to 224.

@@ -52,8 +52,8 @@ void main() {
   for (final language in languagesToTest()) {
     final code = language.code;
 
-    testWidgets('[$code] the walkthrough card keeps its buttons inside the '
-        'card on a phone 320 wide', (tester) async {
+    testWidgets('[$code] the walkthrough strip keeps its buttons inside the '
+        'strip on a phone 320 wide', (tester) async {
       await loadGameFonts(tester);
       _phone(tester, 320, 640);
       final w = speak(language);
@@ -67,15 +67,14 @@ void main() {
           MaterialApp(
             theme: themeFor(),
             home: Scaffold(
-              body: WalkthroughOverlay(
-                holes: const <Rect>[Rect.fromLTWH(20, 20, 60, 60)],
-                open: waits,
+              body: WalkthroughStrip(
                 title: 'A title',
                 text: 'A text of a step.',
                 count: '13 / 13',
                 last: last,
                 onNext: waits ? null : () {},
-                onSkip: () {},
+                onPrevious: () {},
+                onClose: () {},
               ),
             ),
           ),
@@ -86,7 +85,7 @@ void main() {
           find.byKey(const ValueKey<String>('walkthrough')),
         );
         for (final label in <String>[
-          w.walkSkip,
+          w.hintPreviousButton,
           '13 / 13',
           if (waits) w.walkYourMove else if (last) w.walkDone else w.walkNext,
         ]) {

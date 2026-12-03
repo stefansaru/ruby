@@ -7,11 +7,10 @@ import 'dart:math';
 import '../data/cats.dart';
 import '../data/christmas.dart';
 import '../data/settings.dart';
-import '../data/title_words.dart' show catTitleAdjectives;
 import '../engine/model.dart' show lostThings, randomIdPrefix;
 import '../engine/story.dart' show Mode, catFinds;
 import 'gen_config.dart';
-import 'gen_scene.dart' show christmasTitleCount, titleCount;
+import 'gen_scene.dart' show christmasTitleCount;
 
 /// One kind of case inside a tier and how many of it to make.
 class _Shape {
@@ -68,22 +67,12 @@ const Map<Tier, List<_Shape>> _plan = <Tier, List<_Shape>>{
   ],
 };
 
-/// Title indexes each tier may use per setting; the rest are for
-/// [randomConfig].
-const int _titlesPerTier = 10;
-
-/// How many times the settings have all had a turn before slot [number].
-/// A tier larger than its share of titles would repeat one: refuse it.
-int titleRound(int number) {
-  final round = (number - 1) ~/ settings.length;
-  if (round >= _titlesPerTier) {
-    throw StateError(
-      'a tier holds at most ${_titlesPerTier * settings.length} cases '
-      'before titles repeat',
-    );
-  }
-  return round;
-}
+/// The title turn of slot [number] (from 1) of a level whose index is
+/// [level] (GEN-033 as amended on 2026-12-03): the ten finds take turns by
+/// the case's number, and the adjective moves on every ten cases, so no
+/// title comes twice in a level; the adjectives that fit a find
+/// (`titleAdjectivesFor`) are counted round.
+int titleTurn(int level, int number) => level * 10 + (number - 1) ~/ 10;
 
 /// A fresh case of [tier] made on request (GEN-037): a shape from the
 /// tier's plan, a setting and a title drawn from [seed]. Same seed, same
@@ -92,14 +81,13 @@ GenConfig randomConfig(Tier tier, int seed) {
   final rnd = Random(seed);
   final shapes = _plan[tier]!;
   final shape = shapes[rnd.nextInt(shapes.length)];
-  final reserved = Tier.values.length * _titlesPerTier;
   return GenConfig(
     id: '$randomIdPrefix${tier.name}-$seed',
     tier: tier,
     setting: settings[rnd.nextInt(settings.length)].id,
     grids: shape.grids,
     seed: seed,
-    titleIndex: reserved + rnd.nextInt(titleCount - reserved),
+    titleIndex: rnd.nextInt(christmasTitleCount),
     irregular: shape.irregular,
     liar: shape.liar,
     noTouch: shape.noTouch,
@@ -134,42 +122,58 @@ GenConfig randomConfig(Tier tier, int seed) {
 /// once more late that day for the ruby round (the silent piece a thing,
 /// GEN-059; the extras rules, GEN-062 and GEN-063; the one free square of
 /// the logic solver; `huge_reseed_ruby_2026-12-02.txt`, 633 s, six at
-/// once): 31 of the 100 slots are moved on. *Why pinned
+/// once). On 2026-12-03 the nine Home slots were searched again, the tool
+/// bench having come to the Garage (`huge_reseed_2026-12-03.txt`; the
+/// other slots keep theirs). The same evening, when the fence came to lie
+/// only across (GEN-046) and the stalagmites and the coal heap joined the
+/// Cave and the Engine, every slot of the ten places with a fence or a new
+/// kind was searched again (`huge_reseed_fence_2026-12-03.txt`, 84 slots,
+/// 615 s), and the Farm, Camp and Park slots once more when they got the
+/// hedge (`huge_reseed_hedge_2026-12-03.txt`, 214 s): 31 of the 100 slots
+/// are moved on. *Why pinned
 /// here:* on grids this large one unlucky scene can keep the checks busy
 /// for an hour, and a pack must rebuild the same on every machine, so a
 /// time limit cannot be part of the build itself.
+/// Searched again in full on the afternoon of 2026-12-03, when "had X in
+/// her column" came to mean she was not on one (GEN-066) and the trains
+/// lost their beds, sofas, rugs and long benches
+/// (`huge_reseed_line_2026-12-03.first.txt`, 40 seconds a seed, six at
+/// once), and again when the train's objects, the toboggan, the feed bin
+/// and the reception desk were drawn the same afternoon
+/// (`huge_reseed_line_2026-12-03.txt`, eight at once): 31 of the hundred
+/// are moved on.
 const Map<int, int> _hugeReseed = <int, int>{
-  21: 1,
-  26: 1,
+  8: 1,
+  15: 1,
   36: 1,
   40: 1,
-  51: 1,
-  57: 1,
+  41: 2,
+  43: 4,
+  45: 1,
   58: 1,
-  59: 2,
   67: 1,
-  68: 4,
-  69: 2,
-  71: 2,
+  69: 3,
+  70: 2,
   72: 1,
-  73: 2,
-  75: 2,
   76: 1,
-  78: 2,
+  77: 1,
+  78: 1,
+  80: 3,
   81: 1,
-  82: 3,
-  86: 1,
-  87: 2,
-  88: 4,
-  89: 3,
+  82: 1,
+  83: 2,
+  85: 1,
+  86: 4,
+  88: 1,
   90: 2,
-  91: 1,
-  92: 7,
-  93: 1,
+  91: 2,
+  92: 1,
+  93: 2,
   94: 2,
-  95: 3,
+  95: 9,
+  96: 2,
   97: 1,
-  99: 1,
+  99: 2,
 };
 
 /// Every slot of [tier], in pack order. Settings rotate so each pack
@@ -214,8 +218,8 @@ GenConfig _slot(Tier tier, _Shape shape, int number, int reseed) => GenConfig(
   grids: shape.grids,
   // Slots are 7919 apart, so a slot moved on a little meets no other.
   seed: tier.index * 100000 + number * 7919 + reseed,
-  // Unique within the slot's setting: the settings take turns.
-  titleIndex: tier.index * _titlesPerTier + titleRound(number),
+  // Names the stolen thing (GEN-033): unique within the level.
+  titleIndex: titleTurn(tier.index, number),
   irregular: shape.irregular,
   liar: shape.liar,
   noTouch: shape.noTouch,
@@ -255,33 +259,47 @@ List<_Shape> _christmasShapes(Tier tier) {
 /// 249 s), and in full again that evening after the map viewers' report
 /// (`christmas_reseed_mapsense_2026-12-02.txt`, 478 s), and in full once
 /// more late that day for the ruby round, over the twelve places of
-/// GEN-061 (`christmas_reseed_ruby_2026-12-02.txt`, 389 s): 25 of the
-/// hundred are moved on.
+/// GEN-061 (`christmas_reseed_ruby_2026-12-02.txt`, 389 s). On 2026-12-03
+/// the 58 slots of the seven places that got the drawn kinds (Workshop,
+/// Stable, Village, Winter City, Frozen Lake, Grandma's House, Winter Park)
+/// were searched again (`christmas_reseed_2026-12-03.txt`; the others keep
+/// theirs), and that evening the 92 slots of the eleven places with a fence
+/// or a new kind (`christmas_reseed_fence_2026-12-03.txt`, 587 s), then
+/// Winter Park's with its hedges (`christmas_reseed_hedge_2026-12-03.txt`):
+/// 34 of the hundred are moved on.
+/// Searched again in full on the afternoon of 2026-12-03, when "had X in
+/// her column" came to mean she was not on one (GEN-066) and the trains
+/// lost their beds, sofas, rugs and long benches
+/// (`christmas_reseed_line_2026-12-03.first.txt`, 40 seconds a seed, six at
+/// once), and again when the train's objects, the toboggan, the feed bin
+/// and the reception desk were drawn the same afternoon
+/// (`christmas_reseed_line_2026-12-03.txt`, eight at once): 25 of the hundred
+/// are moved on.
 const Map<String, int> _christmasReseed = <String, int>{
-  'christmas-huge-001': 1,
-  'christmas-huge-026': 2,
-  'christmas-huge-040': 2,
-  'christmas-huge-042': 1,
-  'christmas-huge-053': 2,
-  'christmas-huge-054': 3,
-  'christmas-huge-056': 1,
-  'christmas-huge-057': 1,
-  'christmas-huge-064': 1,
-  'christmas-huge-068': 1,
-  'christmas-huge-069': 2,
-  'christmas-huge-071': 2,
-  'christmas-huge-072': 2,
-  'christmas-huge-074': 1,
-  'christmas-huge-075': 4,
-  'christmas-huge-077': 1,
-  'christmas-huge-078': 2,
-  'christmas-huge-080': 4,
-  'christmas-huge-085': 1,
-  'christmas-huge-086': 1,
-  'christmas-huge-087': 3,
+  'christmas-huge-031': 1,
+  'christmas-huge-039': 3,
+  'christmas-huge-041': 2,
+  'christmas-huge-043': 1,
+  'christmas-huge-044': 1,
+  'christmas-huge-047': 2,
+  'christmas-huge-049': 1,
+  'christmas-huge-053': 3,
+  'christmas-huge-061': 1,
+  'christmas-huge-063': 1,
+  'christmas-huge-073': 1,
+  'christmas-huge-075': 7,
+  'christmas-huge-076': 1,
+  'christmas-huge-077': 6,
+  'christmas-huge-079': 3,
+  'christmas-huge-081': 2,
+  'christmas-huge-083': 3,
+  'christmas-huge-085': 2,
+  'christmas-huge-087': 1,
   'christmas-huge-089': 1,
-  'christmas-huge-091': 2,
+  'christmas-huge-090': 3,
+  'christmas-huge-091': 1,
   'christmas-huge-094': 1,
+  'christmas-huge-095': 2,
   'christmas-huge-100': 1,
 };
 
@@ -386,11 +404,12 @@ GenConfig christmasSlot(Tier tier, int number, {required int reseed}) {
 
 /// Whether a case of the shape [grids] can be drawn in [place] at all: in a
 /// case of two grids each grid takes some of the place's rooms, and a room
-/// named for one grid stands only there (GEN-057). The Cat Cafe has only
-/// the Reading Nook and the Hall upstairs while the Play Room and the Nap
-/// Room wait for their drawings (GEN-064), and a grid of four by four wants
-/// three rooms. The same sums as `drawScene`, for a grid without its
-/// corners cut.
+/// named for one grid stands only there (GEN-057). Until 2026-12-03 the
+/// Cat Cafe had only the Reading Nook and the Hall upstairs while the Play
+/// Room and the Nap Room waited for their drawings (GEN-064), and a grid of
+/// four by four wants three rooms; with the Nap Room every place of every
+/// mode holds two grids, and this stays for a room that waits. The same
+/// sums as `drawScene`, for a grid without its corners cut.
 bool holdsShape(SettingDef place, List<(int, int)> grids) {
   if (grids.length < 2) return true;
   final rooms = place.areas.length;
@@ -425,32 +444,45 @@ const String catPack = 'cat';
 /// reasonable time, by case id, and how far their seed is moved on: the
 /// same remedy as [_hugeReseed], for the same reason, found the same way
 /// on 2026-12-02 (`output/progress/cat_reseed_ruby_2026-12-02.txt`, 441 s,
-/// six at once, 40 seconds a seed): 24 of the hundred are moved on.
+/// six at once, 40 seconds a seed). On 2026-12-03 the 42 slots of the five
+/// places that got the drawn cat things (the Home, the Farm, the Apartment
+/// Building, the Cat Cafe with its Nap Room, the Rooftops) were searched
+/// again (`cat_reseed_2026-12-03.txt`; the others keep theirs), and that
+/// evening the 84 slots of the ten places with a fence or a new kind
+/// (`cat_reseed_fence_2026-12-03.txt`, 670 s), then the Farm's, the Park's
+/// and the Flower Market's with their hedges
+/// (`cat_reseed_hedge_2026-12-03.txt`): 29 of the hundred are moved on.
+/// Searched again in full on the afternoon of 2026-12-03, when "had X in
+/// her column" came to mean she was not on one (GEN-066) and the trains
+/// lost their beds, sofas, rugs and long benches
+/// (`cat_reseed_line_2026-12-03.txt`, 40 seconds a seed, six at once):
+/// 25 of the hundred are moved on.
 const Map<String, int> _catReseed = <String, int>{
-  'cat-huge-019': 1,
-  'cat-huge-037': 1,
+  'cat-huge-028': 1,
   'cat-huge-038': 1,
-  'cat-huge-040': 1,
-  'cat-huge-045': 1,
+  'cat-huge-045': 2,
   'cat-huge-048': 1,
-  'cat-huge-056': 1,
-  'cat-huge-063': 2,
-  'cat-huge-068': 1,
-  'cat-huge-070': 1,
-  'cat-huge-073': 1,
+  'cat-huge-052': 2,
+  'cat-huge-053': 1,
+  'cat-huge-055': 1,
+  'cat-huge-065': 2,
+  'cat-huge-069': 2,
+  'cat-huge-070': 3,
+  'cat-huge-071': 2,
+  'cat-huge-072': 9,
+  'cat-huge-075': 4,
+  'cat-huge-076': 3,
   'cat-huge-077': 1,
-  'cat-huge-079': 1,
-  'cat-huge-082': 2,
-  'cat-huge-083': 1,
-  'cat-huge-084': 1,
-  'cat-huge-085': 2,
-  'cat-huge-087': 2,
+  'cat-huge-078': 2,
+  'cat-huge-079': 6,
+  'cat-huge-080': 1,
+  'cat-huge-084': 2,
+  'cat-huge-086': 1,
   'cat-huge-088': 4,
-  'cat-huge-091': 1,
-  'cat-huge-094': 1,
-  'cat-huge-097': 3,
-  'cat-huge-098': 5,
-  'cat-huge-099': 4,
+  'cat-huge-090': 1,
+  'cat-huge-092': 5,
+  'cat-huge-096': 4,
+  'cat-huge-099': 2,
 };
 
 /// Slot [number] (from 1) of the Cats level [tier], its seed moved on by
@@ -458,18 +490,11 @@ const Map<String, int> _catReseed = <String, int>{
 /// levels of the same name (owner, 2026-12-02: "each with its own cases",
 /// "levels as today"). The twelve cat places take turns as the Detective
 /// ones do; the ten finds take theirs by the case's number (`findOf`), and
-/// the title names the find, with an adjective that moves on every ten
-/// cases, so that no two titles of the pack are the same.
+/// the title names the find, with an adjective that fits it and moves on
+/// every ten cases ([titleTurn]), so that no two titles of a level are the
+/// same.
 GenConfig _catSlot(Tier tier, _Shape shape, int number, int reseed) {
   final id = '$catPack-${tier.name}-${number.toString().padLeft(3, '0')}';
-  final turn = (tier.index * 100 + number - 1) ~/ catFinds.length;
-  if (turn >= catTitleAdjectives.length) {
-    throw StateError(
-      'the Cats pack holds at most '
-      '${catTitleAdjectives.length * catFinds.length} cases before titles '
-      'repeat',
-    );
-  }
   return GenConfig(
     id: id,
     tier: tier,
@@ -478,7 +503,7 @@ GenConfig _catSlot(Tier tier, _Shape shape, int number, int reseed) {
     // Slots are 7919 apart, as in the other packs, and the pack's seeds
     // start where no other pack's do.
     seed: 2000000 + tier.index * 100000 + number * 7919 + reseed,
-    titleIndex: turn,
+    titleIndex: titleTurn(tier.index, number),
     irregular: shape.irregular,
     liar: shape.liar,
     noTouch: shape.noTouch,
@@ -534,7 +559,7 @@ GenConfig randomCatConfig(Tier tier, int seed) {
     setting: _holding(catSettings, rnd.nextInt(catSettings.length), shape),
     grids: shape.grids,
     seed: seed,
-    titleIndex: rnd.nextInt(catTitleAdjectives.length),
+    titleIndex: rnd.nextInt(christmasTitleCount),
     irregular: shape.irregular,
     liar: shape.liar,
     noTouch: shape.noTouch,

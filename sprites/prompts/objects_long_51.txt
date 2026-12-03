@@ -1,0 +1,61 @@
+Create ONE pixel-art sheet of eight drawings of LARGE OBJECTS (TOOL BENCH, DRYING RACK, COAL HEAP and STALAGMITES), each covering several squares of the map, for the game described below.
+
+ABOUT THE GAME
+
+These sprites are for "Ruby Detective Sudoku", a cosy mystery logic puzzle for phones. The screen shows a small map seen from above: a grid of square cells divided into named areas (Kitchen, Garden, Pond...) by thick walls. Objects stand on some cells. The player reads short clues ("She was beside a table", "He was on a chair") and places one token per row and column until only one square is left for the stolen ruby; whoever shared its area is the thief. The mood is a board game on a rainy afternoon: warm, tidy, friendly. Nothing is shown of the theft itself.
+
+In the game one cell is drawn 30-56 pixels wide, so everything must read instantly at that size, and the player must be able to tell at a glance WHICH object is on a cell, because the clues name objects.
+
+ART STYLE
+
+- Crisp, low-resolution retro RPG pixel art, like a classic 16-bit game.
+- Crisp square pixels, a dark 1-2 pixel outline, a limited warm palette, subtle pixel shading only.
+- No anti-aliasing, no blur, no gradients, no painterly rendering, no smooth vector edges, no 3D, no photorealism.
+- Hand-made look: simple shapes, a few well-chosen details, the same outline weight and the same light direction (from the top left) on every drawing.
+- Cosy and family-friendly: no blood, no weapons, no bodies, nothing frightening.
+
+WHAT THESE ARE FOR
+
+Most objects of the game fill one map cell. These are bigger: each covers TWO or THREE neighbouring cells. The game treats every cell of an object separately, so an object must be spread EVENLY over its cells: cut into squares, every square holds an equal part of it, no square is nearly empty, and each part still reads as part of that object when seen alone.
+
+HORIZONTAL AND VERTICAL ARE TWO DRAWINGS. An object can lie left to right in a room or run top to bottom. The game does NOT rotate pictures, so each direction is its own drawing. The VERTICAL drawing is the SAME object as the horizontal one, turned a quarter turn in the room and drawn again from the same camera, with the light still coming from the top left. It is NOT the horizontal picture rotated: anything seen from the front keeps a front face towards the bottom of the cell, and things lying on it stay upright.
+
+TWO VARIANTS. Each object is drawn in two variants, so that two rooms do not look the same. Both variants are the SAME KIND of thing, the same size and the same shape: the player must read the same word for both. They differ in colour and in one or two details, as listed.
+
+THIS SHEET IS A SECOND TRY of the LYING drawings of four objects; their standing drawings came back well and are in the game. Attach `objects_long_46` (the tool bench), `objects_long_47` (the drying rack) and `objects_long_48` (the coal heap and the stalagmites), the sheets they came on: keep their colours, details and pixel style exactly, and change ONLY the view and the proportions. What went wrong the first time: every lying drawing was a FRONT VIEW of something tall, as tall as it is long: the tool bench, a front view of the whole bench with its legs and a tall pegboard, 1.1 times as long as it is tall, not 2; the drying rack, a front view of a tall rack of four shelves, 1.2 times as long as it is tall, not 2: it reads as a bookcase of toys; the coal heap, a deep bunker seen from the front with the shovel standing up out of it, 1.2 to 1.3 times as long as it is tall, not 2; the stalagmites, tall pointed columns as high as the drawing is long, 1.3 to 1.4 times as long as tall, not 2. Over two squares each filled little more than half its length. Seen FROM THE FRONT AND ABOVE like the piano and the pool table of `objects_long_18` and the kitchen worktop of `objects_long_42`: mostly the TOP seen from above, and below it a LOW front face; NO legs standing out below, NOTHING standing up above the top (the pegboard, the shovel and the tallest stone kept low), and the whole drawing exactly TWICE as wide as it is tall. Attach `objects_long_18` and `objects_long_42` for that view. Where an object below is called tall or high, that says nobody could step onto it, NOT that its drawing may be taller than half its length. The drying rack shows mostly its TOP shelf full of toys seen from above, and its paint drips are yellow, blue or green, never red (red drips read as blood).
+
+THE VIEW. Each object says how it is seen. FROM STRAIGHT ABOVE is a flat plan view, with no front and no side face. FROM THE FRONT AND ABOVE is the view of the game's furniture: mostly the top, and below it a low front face. Keep to the view given for the object in all its drawings. No cast shadow under anything.
+
+THE OBJECTS
+
+- TOOL BENCH - TWO squares in a line. A long TOOL BENCH of a garage seen FROM THE FRONT AND ABOVE: a heavy wooden workbench twice as long as it is deep, with a vice clamped at one end, and on its top a toolbox, a hammer, spanners, a tin of screws and a coil of rope, and a low pegboard of hanging tools along its back edge, so that no part of its top is free. NO food. It is NOT the toy workbench of Christmas (a toy train on a one-square bench): this is a plain grown-up garage bench. IT BLOCKS ITS SQUARES, nobody can be on it: draw it DARKER, solid and heavy, its whole top taken up, so that there is plainly no room to stand. Variant 1 has the colours of the one ALREADY DRAWN and shown on the reference sheet (honey wood with a red toolbox and a green pegboard). Variant 2: dark stained wood with a blue metal toolbox and a grey pegboard.
+- DRYING RACK - TWO squares in a line. A PAINT DRYING RACK seen FROM THE FRONT AND ABOVE: a wooden frame of slatted shelves twice as long as it is deep, every shelf full of freshly painted wooden toys (soldiers, small cars, spinning tops, ducks) set out to dry, with a few drips of paint on the frame; tall and full, so that nobody stands there. NOT a bookcase (no books), NOT a shelf of jars. IT BLOCKS ITS SQUARES, nobody can be on it: draw it DARKER, solid and heavy, its whole top taken up, so that there is plainly no room to stand. Variant 1 has the colours of the one ALREADY DRAWN and shown on the reference sheet (honey wood, the toys in red, blue and yellow). Variant 2: pale grey-painted wood, the toys in green, pink and white-cream.
+- COAL HEAP - TWO squares in a line. A COAL HEAP of a steam engine's cab seen FROM THE FRONT AND ABOVE: a long, high heap of shiny black coal lumps held in a low iron bunker with riveted sides, twice as long as it is deep, with a coal shovel stuck in it; the heap rises above the bunker so that plainly no one stands there. NOT a log pile (no wood), NOT a rock. IT BLOCKS ITS SQUARES, nobody can be on it: draw it DARKER, solid and heavy, its whole top taken up, so that there is plainly no room to stand. Variant 1 has the colours of the one ALREADY DRAWN and shown on the reference sheet (a dark grey iron bunker, a shovel with a honey-wood handle). Variant 2: a rust-red iron bunker with brass rivets, a shovel with a black handle and a bucket of coal beside it.
+- STALAGMITES - TWO squares in a line. A cluster of STALAGMITES on a cave floor seen FROM THE FRONT AND ABOVE: five or six pointed columns of stone rising from a shared rocky base, the tallest in the middle of each square, twice as long as it is deep; a strong dark outline and a darker shaded side. Stone, not ice: NOT icicles, NOT crystals, NOT a big boulder. IT BLOCKS ITS SQUARES, nobody can be on it: draw it DARKER, solid and heavy, its whole top taken up, so that there is plainly no room to stand. Variant 1 has the colours of the one ALREADY DRAWN and shown on the reference sheet (pale sandy-grey stone with darker bands). Variant 2: cool blue-grey stone, wet-looking, with a small puddle at its foot.
+
+WHAT TO DRAW - 8 CELLS, LEFT TO RIGHT, ROW BY ROW
+
+Row 1: 1. TOOL BENCH, VARIANT 1 (honey wood with a red toolbox and a green pegboard), HORIZONTAL: lying left to right over two squares, a wide drawing TWICE as wide as it is tall, filling the width of the cell; 2. TOOL BENCH, VARIANT 2 (dark stained wood with a blue metal toolbox and a grey pegboard), HORIZONTAL: lying left to right over two squares, a wide drawing TWICE as wide as it is tall, filling the width of the cell; 3. DRYING RACK, VARIANT 1 (honey wood, the toys in red, blue and yellow), HORIZONTAL: lying left to right over two squares, a wide drawing TWICE as wide as it is tall, filling the width of the cell; 4. DRYING RACK, VARIANT 2 (pale grey-painted wood, the toys in green, pink and white-cream), HORIZONTAL: lying left to right over two squares, a wide drawing TWICE as wide as it is tall, filling the width of the cell.
+Row 2: 5. COAL HEAP, VARIANT 1 (a dark grey iron bunker, a shovel with a honey-wood handle), HORIZONTAL: lying left to right over two squares, a wide drawing TWICE as wide as it is tall, filling the width of the cell; 6. COAL HEAP, VARIANT 2 (a rust-red iron bunker with brass rivets, a shovel with a black handle and a bucket of coal beside it), HORIZONTAL: lying left to right over two squares, a wide drawing TWICE as wide as it is tall, filling the width of the cell; 7. STALAGMITES, VARIANT 1 (pale sandy-grey stone with darker bands), HORIZONTAL: lying left to right over two squares, a wide drawing TWICE as wide as it is tall, filling the width of the cell; 8. STALAGMITES, VARIANT 2 (cool blue-grey stone, wet-looking, with a small puddle at its foot), HORIZONTAL: lying left to right over two squares, a wide drawing TWICE as wide as it is tall, filling the width of the cell.
+
+SHEET LAYOUT - ONE IMAGE, 4 COLUMNS x 2 ROWS
+
+- ONE image with the aspect ratio 16:9, divided into EXACTLY 4 columns x 2 rows = 8 cells OF EQUAL SIZE: every column has the same width and every row the same height.
+- With this aspect ratio a cell is NOT exactly square: it is a little taller than it is wide. That is fine and expected. What matters is that the grid lines are straight and all cells are the same size. NEVER stretch or squash a drawing to fit its cell: every drawing keeps its true proportions and is centred in its cell, with white left over above and below it or at its sides.
+- Draw the cell borders as THIN 1-PIXEL SOLID BLACK LINES (#000000) between all cells and around the outside edge, so every cell is a closed box.
+- The background inside every cell is plain solid WHITE (#FFFFFF). It is cut away afterwards, so draw NO floor, NO grass, NO shadow and NO scenery behind anything.
+- NO PURE WHITE INSIDE A DRAWING: white is cut away by colour. Use cream, pale grey or pale blue instead, and give every drawing a dark 1-2 pixel outline all the way round.
+- No text, labels, numbers or arrows anywhere on the image.
+- The cells are all of ONE size, and each holds ONE drawing, centred. What matters is that EACH DRAWING HAS ITS TRUE SHAPE (a lying drawing of two squares is twice as wide as tall, a corner piece is as wide as it is tall) and that all drawings are at one scale; a drawing is never stretched to the shape of its cell. NOTHING touches a grid line.
+- A HORIZONTAL drawing is a wide strip across the middle of its cell, reaching almost from the left side to the right side; the cell stays white above and below it. A VERTICAL drawing is a tall strip down the middle of its cell, reaching almost from top to bottom; the cell stays white to its left and right.
+- An object of two squares is exactly TWICE as long as it is thick, one of three squares exactly THREE TIMES. Cut into squares, every square holds an equal part of it.
+- All drawings on the sheet are at ONE scale: a square of an object is the same size in every cell.
+
+FINAL CHECK
+
+- 4 x 2 equal cells, thin black grid, white background, no pure white inside a drawing.
+- Horizontal drawings are wide strips, vertical drawings tall strips, of the right length for two or three squares.
+- A vertical drawing is the object turned and drawn again, not the horizontal picture rotated.
+- Variant 2 is the same kind of object as variant 1 in other colours.
+- What a person can be on is light and has a free flat place on every square; what blocks is darker and full.
+- No text, labels, numbers or arrows.

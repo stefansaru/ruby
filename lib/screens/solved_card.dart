@@ -1,0 +1,394 @@
+import 'dart:math' as math;
+
+import 'package:flutter/material.dart';
+import 'package:flutter/rendering.dart';
+
+import '../engine/tier.dart';
+import '../engine/wording.dart';
+import '../services/random_case.dart';
+import '../theme/faces.dart';
+import '../theme/mode_look.dart';
+import '../widgets/clue_text.dart';
+import '../widgets/ui_art.dart';
+
+/// The card of a solved case: the stamp, who it was, a lesson's tips
+/// (they scroll, and the button stays in view; owner, 2026-12-02: one card
+/// at the end), and one button the width of the card: "Next case" or
+/// "Next lesson", or for a case made on request "Generate another". After
+/// the last lesson: "That was the last lesson." and "Back to the cases"
+/// (owner, 2026-12-03, the tutorial audit B7).
+///
+/// Taken out of `case_screen.dart` on 2026-12-03 (the file passed 2000
+/// lines); it draws what the case screen gives it.
+class SolvedCard extends StatelessWidget {
+  const SolvedCard({
+    required this.cardKey,
+    required this.text,
+    required this.tipsScroll,
+    required this.nextLabel,
+    this.tips = const <(String, String)>[],
+    this.tipIds = const <String>[],
+    this.onTerm,
+    this.onNext,
+    this.onAnother,
+    this.making,
+    this.endLine,
+    this.onBack,
+    super.key,
+  });
+
+  /// The key of the card, which the screen measures.
+  final GlobalKey cardKey;
+
+  /// Who it was.
+  final String text;
+
+  /// A solved lesson's tips, (title, text), and the ids of their keys.
+  final List<(String, String)> tips;
+  final List<String> tipIds;
+  final ScrollController tipsScroll;
+  final ValueChanged<String>? onTerm;
+
+  /// "Next case" or "Next lesson"; no button when [onNext] is null.
+  final String nextLabel;
+  final VoidCallback? onNext;
+
+  /// "Generate another", for a case made on request; null for none.
+  final VoidCallback? onAnother;
+
+  /// The tier a case is being made for, or null.
+  final Tier? making;
+
+  /// The line under the tips of the last lesson ("That was the last
+  /// lesson."), and its button "Back to the cases"; null for none.
+  final String? endLine;
+  final VoidCallback? onBack;
+
+  @override
+  Widget build(BuildContext context) {
+    final busy = making != null;
+    final end = endLine;
+    // The cats' paw prints lie in the card: beside the stamp and under the
+    // button (owner, 2026-12-03, problem 63); the other modes' ornaments on
+    // its top corners (APP-UX-015).
+    final inCard = ModeLook.of(context).solvedInCard;
+    // The framed card of the art with its stamp, rosette and star burst
+    // (APP-UX-012), else the card of before with the words as its title.
+    Widget card(BuildContext context, double room) => NineSlice(
+      UiArt.panelSolved,
+      key: cardKey,
+      padding: const EdgeInsets.all(6),
+      extra: EdgeInsets.only(top: room),
+      margin: const EdgeInsets.symmetric(vertical: 4),
+      fallback: (context, child) => Card(
+        color: Theme.of(context).colorScheme.primaryContainer,
+        child: child,
+      ),
+      child: Padding(
+        padding: const EdgeInsets.all(14),
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: <Widget>[
+            if (inCard)
+              Row(
+                children: <Widget>[
+                  SolvedStamp(words.caseSolved),
+                  const Expanded(
+                    child: Center(
+                      child: FittedBox(
+                        fit: BoxFit.scaleDown,
+                        child: CardOrnament(OrnamentSpot.solvedLeft),
+                      ),
+                    ),
+                  ),
+                ],
+              )
+            else
+              SolvedStamp(words.caseSolved),
+            const SizedBox(height: 4),
+            ClueText(text),
+            // A lesson's tips, in the card that ends it, above "Next
+            // lesson" (owner, 2026-12-02: one card at the end).
+            // They scroll, if they must, and the button stays in view.
+            if (tips.isNotEmpty)
+              Flexible(
+                child: TipsBox(
+                  scroll: tipsScroll,
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: <Widget>[
+                      for (var i = 0; i < tips.length; i++)
+                        Padding(
+                          key: ValueKey<String>('solved-tip-${tipIds[i]}'),
+                          padding: const EdgeInsets.only(top: 10),
+                          child: Column(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: <Widget>[
+                              Text(
+                                tips[i].$1,
+                                style: Theme.of(context).textTheme.titleSmall,
+                              ),
+                              const SizedBox(height: 2),
+                              ClueText(tips[i].$2, onTerm: onTerm),
+                            ],
+                          ),
+                        ),
+                    ],
+                  ),
+                ),
+              ),
+            if (end != null)
+              Padding(
+                padding: const EdgeInsets.only(top: 10),
+                child: Text(
+                  end,
+                  key: const ValueKey<String>('solved-last-lesson'),
+                  style: boldOf(Theme.of(context).textTheme.bodyLarge),
+                ),
+              ),
+            const SizedBox(height: 8),
+            // One button the width of the card: "Next case", or for a case
+            // made on request "Generate another". No "Back to the list":
+            // the back arrow of the bar does that (owner, 2026-12-01,
+            // problem 31; APP-UX-012), but after the last lesson, which
+            // has no next one (owner, 2026-12-03, B7).
+            Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: <Widget>[
+                if (onNext != null)
+                  PixelButton(
+                    key: const ValueKey<String>('solved-next'),
+                    icon: UiArt.next,
+                    label: nextLabel,
+                    onPressed: onNext,
+                  ),
+                if (onBack != null)
+                  PixelButton(
+                    key: const ValueKey<String>('solved-back'),
+                    icon: UiArt.back,
+                    fallbackIcon: Icons.arrow_back,
+                    label: words.backToCases,
+                    onPressed: onBack,
+                  ),
+                // A case made on request has no next one: it offers
+                // another like it instead.
+                if (onAnother != null)
+                  PixelButton(
+                    key: const ValueKey<String>('solved-another'),
+                    onPressed: busy ? null : onAnother,
+                    leading: busy
+                        ? const SizedBox(
+                            width: 18,
+                            height: 18,
+                            child: CircularProgressIndicator(strokeWidth: 2),
+                          )
+                        : null,
+                    icon: UiArt.dice,
+                    fallbackIcon: Icons.casino_outlined,
+                    label: !busy
+                        ? words.randomAnother
+                        : making == Tier.huge
+                        ? randomMakingLong
+                        : randomMaking,
+                  ),
+                if (busy)
+                  Center(
+                    child: TextButton(
+                      key: const ValueKey<String>('solved-another-cancel'),
+                      onPressed: RandomCases.cancel,
+                      child: Text(randomCancel),
+                    ),
+                  ),
+              ],
+            ),
+            if (inCard)
+              const Padding(
+                padding: EdgeInsets.only(top: 6),
+                child: Align(
+                  alignment: Alignment.centerRight,
+                  child: CardOrnament(OrnamentSpot.solvedRight),
+                ),
+              ),
+          ],
+        ),
+      ),
+    );
+    if (inCard) return card(context, 0);
+    return CornerOrnaments(
+      left: OrnamentSpot.solvedLeft,
+      right: OrnamentSpot.solvedRight,
+      builder: card,
+    );
+  }
+}
+
+/// The tips of a solved lesson in the room the card leaves them (owner,
+/// 2026-12-03, the tutorial audit A4: "the tip fits or scrolls with a
+/// clear cue, never cut half a line"). When they do not fit, the box is
+/// made as high as the last whole line that fits, and under it an arrow
+/// points down while more is below; a tap on the arrow scrolls on. The
+/// scrollbar stays shown.
+class TipsBox extends StatefulWidget {
+  const TipsBox({required this.scroll, required this.child, super.key});
+
+  final ScrollController scroll;
+  final Widget child;
+
+  /// The height of the row of the arrow under the box.
+  static const double cueHeight = 26;
+
+  @override
+  State<TipsBox> createState() => _TipsBoxState();
+}
+
+class _TipsBoxState extends State<TipsBox> {
+  final GlobalKey content = GlobalKey();
+
+  /// The height the box is cut to, at a line's bottom, for the room
+  /// [forRoom]; null while everything fits.
+  double? fitted;
+  double? forRoom;
+
+  /// More is below what is seen.
+  bool more = false;
+
+  @override
+  void initState() {
+    super.initState();
+    widget.scroll.addListener(_moved);
+  }
+
+  @override
+  void didUpdateWidget(TipsBox old) {
+    super.didUpdateWidget(old);
+    if (old.scroll != widget.scroll) {
+      old.scroll.removeListener(_moved);
+      widget.scroll.addListener(_moved);
+    }
+  }
+
+  @override
+  void dispose() {
+    widget.scroll.removeListener(_moved);
+    super.dispose();
+  }
+
+  void _moved() {
+    if (!mounted || !widget.scroll.hasClients) return;
+    final p = widget.scroll.position;
+    final now = p.pixels < p.maxScrollExtent - 0.5;
+    if (now != more) setState(() => more = now);
+  }
+
+  /// The bottoms of the lines of text of the tips, from the top of their
+  /// content.
+  List<double> _lineBottoms() {
+    final box = content.currentContext?.findRenderObject();
+    if (box is! RenderBox || !box.hasSize) return const <double>[];
+    final out = <double>[];
+    void visit(RenderObject o) {
+      if (o is RenderParagraph && o.hasSize) {
+        final length = o.text.toPlainText().length;
+        for (final line in o.getBoxesForSelection(
+          TextSelection(baseOffset: 0, extentOffset: length),
+        )) {
+          out.add(o.localToGlobal(Offset(0, line.bottom), ancestor: box).dy);
+        }
+        return;
+      }
+      o.visitChildren(visit);
+    }
+
+    box.visitChildren(visit);
+    return out..sort();
+  }
+
+  /// Once laid out in [room]: cut the box at the last whole line.
+  void _fit(double room) {
+    if (!mounted) return;
+    final box = content.currentContext?.findRenderObject();
+    if (box is! RenderBox || !box.hasSize) return;
+    double? cut;
+    if (box.size.height > room + 0.5) {
+      final limit = room - TipsBox.cueHeight;
+      for (final bottom in _lineBottoms()) {
+        if (bottom + 2 <= limit) cut = bottom + 2;
+      }
+      cut = math.max(0, cut ?? limit).toDouble();
+    }
+    forRoom = room;
+    final wasMore = more;
+    final p = widget.scroll.hasClients ? widget.scroll.position : null;
+    more = cut != null && (p == null || p.pixels < box.size.height - cut - 0.5);
+    if (cut != fitted || more != wasMore) setState(() => fitted = cut);
+  }
+
+  @override
+  Widget build(BuildContext context) => LayoutBuilder(
+    builder: (context, box) {
+      final room = box.maxHeight;
+      if (room != forRoom) {
+        WidgetsBinding.instance.addPostFrameCallback((_) => _fit(room));
+      }
+      final cut = room.isFinite ? fitted : null;
+      final scroll = Scrollbar(
+        controller: widget.scroll,
+        thumbVisibility: true,
+        child: SingleChildScrollView(
+          controller: widget.scroll,
+          child: KeyedSubtree(key: content, child: widget.child),
+        ),
+      );
+      if (cut == null) return scroll;
+      return Column(
+        mainAxisSize: MainAxisSize.min,
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: <Widget>[
+          SizedBox(height: cut, child: scroll),
+          SizedBox(
+            height: TipsBox.cueHeight,
+            child: AnimatedOpacity(
+              opacity: more ? 1 : 0,
+              duration: const Duration(milliseconds: 150),
+              child: GestureDetector(
+                key: const ValueKey<String>('solved-tips-more'),
+                behavior: HitTestBehavior.opaque,
+                onTap: !more
+                    ? null
+                    : () {
+                        final p = widget.scroll.position;
+                        final to = (p.pixels + cut - 24).clamp(
+                          p.minScrollExtent,
+                          p.maxScrollExtent,
+                        );
+                        if (MediaQuery.disableAnimationsOf(context)) {
+                          widget.scroll.jumpTo(to);
+                        } else {
+                          widget.scroll.animateTo(
+                            to,
+                            duration: const Duration(milliseconds: 250),
+                            curve: Curves.easeOut,
+                          );
+                        }
+                      },
+                child: Center(
+                  child: RotatedBox(
+                    quarterTurns: 1,
+                    child: UiIcon(
+                      UiArt.next,
+                      fallback: Icons.arrow_forward,
+                      size: 22,
+                      fallbackSize: 22,
+                      color: ModeLook.of(context).ink,
+                    ),
+                  ),
+                ),
+              ),
+            ),
+          ),
+        ],
+      );
+    },
+  );
+}

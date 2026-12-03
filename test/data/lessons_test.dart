@@ -355,4 +355,45 @@ void main() {
       isNotEmpty,
     );
   });
+
+  // Owner, 2026-12-03 (input/problem43, problem45): a step that speaks of
+  // the rule line or of the statements about everyone lights them.
+  test('APP-GAM-008 the steps about the rule line and about the statements '
+      'of nobody light them', () {
+    LessonStep titled(int lesson, String title) =>
+        lessons[lesson - 1].steps.firstWhere((s) => s.title == title);
+    expect(titled(4, 'Above the statements').spot!.kind, SpotKind.rules);
+    expect(titled(9, 'Statements about everyone').spot!.kind, SpotKind.general);
+    expect(titled(12, 'A rule for this case').spot!.kind, SpotKind.rules);
+    expect(titled(13, 'One liar').spot!.kind, SpotKind.rules);
+    // Every step whose words point above the statements lights the rules.
+    for (final l in lessons) {
+      for (final s in l.walk) {
+        if (s.text.contains('above the statements')) {
+          expect(s.spot?.kind, SpotKind.rules, reason: s.title);
+        }
+      }
+    }
+  });
+
+  // The screen changed under the words (2026-12-01 to 2026-12-03): the "+"
+  // is a lightbulb (problem 41), a person is a portrait, not a token or a
+  // piece (problem 44), the walkthrough closes with an X, and Start again
+  // asks nothing. No English lesson line may name what is gone.
+  test('APP-GAM-008 no lesson line names a control or a look that is gone',
+      () {
+    final gone = RegExp(
+      r'\*\*\+\*\*|"\+"|\blamp\b|\btoken|\bpawn|\bpiece|\bdisc\b|\bring\b|'
+      r'\bcircle|\bSkip\b|Clear the board|victim|murder',
+      caseSensitive: false,
+    );
+    for (final l in lessons) {
+      for (final line in <String>[
+        l.teaches,
+        for (final s in l.steps) ...<String>[s.title, s.text],
+      ]) {
+        expect(gone.hasMatch(line), isFalse, reason: line);
+      }
+    }
+  });
 }

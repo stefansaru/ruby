@@ -67,7 +67,7 @@ K.. Kt. Lr. L..
 K.. K.. K.. L..
 person A Alma f
 person B Bruno m
-person C Clara f
+person C Cora f
 silent V Viktor m
 clue A is on b
 clue B is beside t
@@ -91,7 +91,7 @@ Y.. Y.. Y.. B.. B..
 Y.. Yk. Y.. Y.. Bl.
 person A Abel m
 person B Beth f
-person C Cleo f
+person C Cora f
 silent V Vito m
 clue A is beside l
 clue B is beside k
@@ -115,8 +115,8 @@ open Home 3 1 E door
 open Home 2 5 E window
 person A Ada f
 person B Bo m
-person C Cy m
-person D Dora f
+person C Carl m
+person D Dana f
 silent V Val f
 clue A is corner
 clue B is front door
@@ -139,10 +139,10 @@ P.. P.. P.. R.. R..
 Q.. Q.. Q.. R.. R..
 Q.. Q.. T.. T.. T..
 Q.. Q.. T.. T.. T..
-person A Amy f
+person A Anna f
 person B Bill m
 person C Cass f
-person D Dev m
+person D Dan m
 silent V Vik m
 clue A offset C 1 *
 clue A dir C 0 -1
@@ -168,7 +168,7 @@ K.. K.. Lr. L..
 G.. G.. L.. Lc.
 G.. Gc. G.. G..
 person A Aron m
-person B Bella f
+person B Bea f
 person C Cleo f
 silent V Vern m
 clue A is in K|G
@@ -194,9 +194,9 @@ Q.. Q.. Q.. T.. R..
 Q.. Q.. Q.. T.. T..
 S.. S.. S.. S.. T..
 person A Alex m
-person B Bree f
+person B Bea f
 person C Cara f
-person D Dino m
+person D Dan m
 silent V Vera f
 clue A alone
 clue B alonewith C
@@ -255,7 +255,7 @@ grid Upstairs 3 3
 H.. H.. Bb1
 H.. H.. Bb1
 H.. Hp. H..
-person A Ali m
+person A Adam m
 person B Bea f
 person C Cal m
 person D Dee f
@@ -289,7 +289,7 @@ M.. Me. M.. M.. M..
 person A Ava f
 person B Ben m
 person C Cy m
-person D Dot f
+person D Dana f
 silent V Vic m
 clue A is sees f
 clue B dist A 3
@@ -312,7 +312,7 @@ P.. P.. P.. R.. R..
 Q.. Q.. R.. R.. R..
 Q.. S.. S.. S.. S..
 Q.. Q.. S.. S.. S..
-person A Abe m
+person A Adam m
 person B Bea f
 person C Cal m
 person D Dee f
@@ -372,7 +372,7 @@ B.. Bc. Gp. Ge. Ge.
 B.. Br. G.. G.. G..
 person A Ada f
 person B Hugo m
-person C Cara f
+person C Cora f
 person D Max m
 silent V Vito m
 clue A is on c
@@ -400,7 +400,7 @@ B.. B.. Br. L.. L..
 B.. Bc. B.. G.. G..
 person A Alma f
 person B Leo m
-person C Clara f
+person C Cora f
 person D Otto m
 silent V Viktor m
 clue A is on c

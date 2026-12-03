@@ -77,8 +77,12 @@ abstract class WordingBase extends Wording {
     return cell < 0 ? null : square(c, cell);
   }
 
+  /// The lost bell of Christmas is shown as "Sleigh bell" (owner, 2026-12-03,
+  /// the tutorial audit B8). The data keeps "Bell": it is the key by which
+  /// the art (lost_bell.png) and the other languages' tables find the thing.
   @override
-  String personName(Person person) => person.name;
+  String personName(Person person) =>
+      person.isLost && person.name == 'Bell' ? 'Sleigh bell' : person.name;
 
   /// Statement [clue] of case [c] denied, as the middle of a sentence:
   /// its own sentence for the opposite ([negate]), without its full stop
@@ -144,16 +148,28 @@ abstract class WordingBase extends Wording {
   /// known ([knows]). English: "The Curious Coffee Mug".
   String titleFrom(String adjective, String noun);
 
+  /// [title] (made by [titleFrom]) followed by "in" the area [area] in this
+  /// language: "The Peculiar Ruby in the Bakery" (GEN-033 as amended on
+  /// 2026-12-03; owner: "Keep, but add a place word"). Called only when
+  /// the area is known ([knows]).
+  String titleIn(String title, String area);
+
   @override
   String caseTitle(String caseId, String stored) {
     if (isLessonId(caseId)) return lessonString(stored, caseId);
-    final parts = titleParts(stored);
+    // "The Peculiar Ruby in the Bakery": the area after the last " in the ".
+    final at = stored.lastIndexOf(' in the ');
+    final head = at < 0 ? stored : stored.substring(0, at);
+    final area = at < 0 ? null : stored.substring(at + 8);
+    final parts = titleParts(head);
     if (parts == null ||
         !knows(NameKind.titleAdjective, parts.$1) ||
-        !knows(NameKind.titleNoun, parts.$2)) {
+        !knows(NameKind.titleNoun, parts.$2) ||
+        (area != null && !knows(NameKind.area, area))) {
       return stored;
     }
-    return titleFrom(parts.$1, parts.$2);
+    final title = titleFrom(parts.$1, parts.$2);
+    return area == null ? title : titleIn(title, area);
   }
 
   // ---- lessons ------------------------------------------------------

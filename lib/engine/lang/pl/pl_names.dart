@@ -141,6 +141,13 @@ mixin PlNames on WordingBase {
     return '${capital(adjectiveFor(a, g))} $n';
   }
 
+  /// "Tajemniczy rubin w piekarni" (GEN-033; draft, TODO 142).
+  @override
+  String titleIn(String title, String area) {
+    final p = plAreas[area];
+    return p == null ? '$title ($area)' : '$title ${p.prep} ${p.where}';
+  }
+
   // ---- the pieces of a sentence -------------------------------------
 
   /// "kolumna 2, rząd 3": the column first (APP-GAM-014). It stands in
@@ -201,8 +208,9 @@ mixin PlNames on WordingBase {
       '${first ? 'Nikt' : 'nikt'} z nikim nie sąsiadował';
 
   /// One of those a statement of [c] counts: as [oneOf], but "zwierzak"
-  /// with the cats when [find] is somebody (the mouse, the kitten), who
-  /// is counted and is no cat.
+  /// with the cats when [find] is the mouse or the kitten, who is counted
+  /// and is no cat (2026-12-01; kept on 2026-12-03, when the statement
+  /// began to say "Licząc też myszkę, ...").
   Counted countedOf(CaseDef c, Mode mode, Find find) {
     final folk = folkOf(c, mode);
     return folk == Folk.cats && find.named ? zwierzak : oneOf(folk);
@@ -215,19 +223,21 @@ mixin PlNames on WordingBase {
     Folk.cast => postac,
   };
 
-  /// The men or the women among them: "mężczyzna" and "kobieta", "samiec"
-  /// and "samica", "pan" and "pani" (the snowman and the reindeer of
+  /// The men or the women among them: "mężczyzna" and "kobieta", "kocur"
+  /// and "kotka" (owner, 2026-12-03; were "samiec" and "samica"), "pan"
+  /// and "pani" (the snowman and the reindeer of
   /// Christmas are no "mężczyźni").
   Counted genderOne(Folk folk, Gender gender) => switch (folk) {
     Folk.people => gender == Gender.male ? mezczyzna : kobieta,
-    Folk.cats => gender == Gender.male ? samiec : samica,
+    Folk.cats => gender == Gender.male ? kocur : kotka,
     Folk.cast => gender == Gender.male ? pan : pani,
   };
 
   /// True when person [p] of [c] is a thing in the story of [mode]: the
-  /// silent piece of a case about a ruby or a star.
-  bool isThing(CaseDef c, int p, Mode mode) =>
-      p == c.silent && !findOf(c, mode).named;
+  /// silent piece, whatever the case is about. The mouse and the kitten
+  /// are things to the wording too since 2026-12-03 ("myszka", never the
+  /// name of the silent piece; tutorial audit B1, owner).
+  bool isThing(CaseDef c, int p, Mode mode) => p == c.silent;
 
   /// "jest", or "są" of a plural noun: the verb "to be" in the
   /// present for piece [p].
@@ -255,6 +265,12 @@ mixin PlNames on WordingBase {
   /// "she", or the gender of the thing's noun.
   G pieceGender(CaseDef c, int p, Mode mode) =>
       isThing(c, p, mode) ? findNoun(findOf(c, mode)).g : genderOf(c.people[p]);
+
+  /// Santa and Mrs Claus go by their Polish names, "Mikołaj" and "Pani
+  /// Mikołajowa" (owner, 2026-12-03, decisions.md); everybody else keeps
+  /// the name. `Person.name` and the disc letter (S, M) stay.
+  @override
+  String personName(Person person) => personIn(person, Case.nom);
 
   @override
   String personForm(Person person, String? form) {

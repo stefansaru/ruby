@@ -71,8 +71,15 @@ List<(String, RegExp)> foreignNames(Wording w, CaseDef c) {
   };
   return <(String, RegExp)>[
     for (final (NameKind kind, String key) in names)
+      // A key that is a word of a name said ("plant" of English "potted
+      // plant", 2026-12-03) is no English left over.
       if (name(kind, key) != key &&
-          !said.contains(key) &&
+          !said.any(
+            RegExp(
+              '(?<![\\p{L}])${RegExp.escape(key)}(?![\\p{L}])',
+              unicode: true,
+            ).hasMatch,
+          ) &&
           !w.sameAsEnglish.contains(key))
         (
           key,
@@ -209,8 +216,12 @@ void main() {
             'card title',
           );
           check(w.personName(c.people[p]), 'name');
-          // The letter on the grid is the first letter of the name.
-          if (!c.people[p].isLost) {
+          // The letter on the grid is the first letter of the name, but
+          // for Santa and Mrs Claus, who have their local names and keep
+          // S and M (owner, 2026-12-03: "Moș Crăciun" on the card, S on
+          // the disc).
+          if (!c.people[p].isLost &&
+              !<String>{'Santa', 'Mrs Claus'}.contains(c.people[p].name)) {
             expect(
               w.personName(c.people[p])[0],
               c.people[p].name[0],
@@ -479,9 +490,12 @@ void main() {
     test('[$code] no two titles of a pack read the same, and no title word '
         'stands for two', () {
       final w = speak(language);
+      // Each mode's cases (GEN-033 as amended on 2026-12-03: a title
+      // names its find and an area, and comes once in its mode).
       final packs = <String, List<String>>{
-        ...casePacks,
+        'detective': <String>[for (final p in casePacks.values) ...p],
         'christmas': christmasPackCases,
+        'cat': catPackCases,
       };
       packs.forEach((String pack, List<String> texts) {
         final seen = <String, String>{};

@@ -2,34 +2,261 @@ import 'dart:async';
 import 'dart:math' as math;
 
 import 'package:flutter/material.dart';
+import 'package:flutter/rendering.dart';
 
 import '../engine/wording.dart';
 import 'clue_text.dart';
 import 'ui_art.dart';
 
-/// One step of a lesson, laid over the case screen: everything is dimmed
-/// except the [holes], and a card says what to look at or what to do.
+/// How long one nudge lasts: the strip's shake and the holes' glow after
+/// a tap that missed what a waiting step lights (owner, 2026-12-02).
+const Duration walkNudge = Duration(milliseconds: 600);
+
+/// The text of a lesson's step and its buttons, in a strip under the top
+/// bar (owner, 2026-12-03: "Top bar instead of card"; APP-GAM-008). It is
+/// part of the page, not laid over it: the map and the cards keep their
+/// size under it and the page scrolls what the step lights into view.
 ///
-/// The idea is amethyst's walkthrough (a scrim with a cut-out and a card
-/// beside it, always skippable). The difference: when [open] is true a tap
-/// inside a hole reaches the game underneath, and the step waits for the
-/// player to make the move instead of offering Next (owner, 2026-11-26).
+///     Title                                  3 / 13
+///     the text of the step
+///     [<- Previous] [-> Next]                   [X]
 ///
-/// The card never lies over a hole (owner, 2026-12-02; APP-GAM-008): it is
-/// measured and put under the lit part or above it, whichever has room,
-/// else in a gap between the holes. A tap that misses what a waiting step
-/// lights makes the holes pulse and the card shake, with no words; with
-/// the device's reduced motion the outline only thickens for a moment.
-class WalkthroughOverlay extends StatefulWidget {
-  const WalkthroughOverlay({
-    required this.holes,
-    required this.open,
+/// The buttons are the hint bar's (owner: "the buttons of tutorial mode
+/// should be like the ones in the lightbulb hint"). On a step that waits
+/// for a move, Next reads "Your move" and is off (owner, problem 42).
+class WalkthroughStrip extends StatefulWidget {
+  const WalkthroughStrip({
     required this.title,
     required this.text,
     required this.count,
     required this.onNext,
-    required this.onSkip,
+    required this.onPrevious,
+    required this.onClose,
     this.last = false,
+    this.missed = 0,
+    this.compact = false,
+    super.key,
+  });
+
+  final String title;
+  final String text;
+
+  /// "3 / 13".
+  final String count;
+
+  /// Null while the step waits for the player's move: the button then
+  /// reads "Your move" and is off.
+  final VoidCallback? onNext;
+
+  /// Null on the first step.
+  final VoidCallback? onPrevious;
+
+  /// The X: closes the walkthrough.
+  final VoidCallback onClose;
+
+  /// The last step says Done.
+  final bool last;
+
+  /// How many taps have missed so far: each new one shakes the strip.
+  final int missed;
+
+  /// The title and the text a little smaller (86%), for a step whose lit
+  /// things need the room on a small phone (2026-12-03: the text of a
+  /// lesson's step does not scroll at 360 x 780 where it can be helped).
+  final bool compact;
+
+  /// How much smaller [compact] draws the words.
+  static const double compactScale = 0.86;
+
+  @override
+  State<WalkthroughStrip> createState() => WalkthroughStripState();
+}
+
+class WalkthroughStripState extends State<WalkthroughStrip>
+    with SingleTickerProviderStateMixin {
+  late final AnimationController _nudge = AnimationController(
+    vsync: this,
+    duration: walkNudge,
+  );
+
+  /// The text, when it has to scroll.
+  final ScrollController _text = ScrollController();
+
+  /// How tall the text's room is now: what the strip can give up, less a
+  /// line, when what a step lights needs the room.
+  double get textRoom =>
+      _text.hasClients ? _text.position.viewportDimension : 0;
+
+  /// How far the note is pushed sideways now: three swings that die away.
+  double get shake {
+    final t = _nudge.value;
+    return math.sin(t * math.pi * 6) * 8 * (1 - t);
+  }
+
+  @override
+  void didUpdateWidget(WalkthroughStrip oldWidget) {
+    super.didUpdateWidget(oldWidget);
+    if (widget.missed != oldWidget.missed &&
+        !MediaQuery.disableAnimationsOf(context)) {
+      _nudge.forward(from: 0);
+    }
+    // A new step starts with its text at the top.
+    if (widget.title != oldWidget.title || widget.text != oldWidget.text) {
+      if (_text.hasClients) _text.jumpTo(0);
+    }
+  }
+
+  @override
+  void dispose() {
+    _nudge.dispose();
+    _text.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    final waits = widget.onNext == null;
+    final media = MediaQuery.of(context);
+    Widget smaller(Widget child) => !widget.compact
+        ? child
+        : MediaQuery(
+            data: media.copyWith(
+              textScaler: TextScaler.linear(
+                media.textScaler.scale(1) * WalkthroughStrip.compactScale,
+              ),
+            ),
+            child: child,
+          );
+    return AnimatedBuilder(
+      animation: _nudge,
+      builder: (context, child) =>
+          Transform.translate(offset: Offset(shake, 0), child: child),
+      // The pinned note of the hint's bar (APP-UX-012), else a card.
+      child: NineSlice(
+        UiArt.panelHint,
+        key: const ValueKey<String>('walkthrough'),
+        padding: const EdgeInsets.fromLTRB(2, 8, 4, 2),
+        margin: const EdgeInsets.fromLTRB(8, 4, 8, 2),
+        fallback: (context, child) => Card(
+          margin: const EdgeInsets.fromLTRB(8, 4, 8, 2),
+          color: theme.colorScheme.secondaryContainer,
+          child: child,
+        ),
+        child: Padding(
+          padding: const EdgeInsets.fromLTRB(12, 2, 4, 6),
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: <Widget>[
+              Row(
+                children: <Widget>[
+                  Expanded(
+                    child: smaller(
+                      Text(widget.title, style: theme.textTheme.titleMedium),
+                    ),
+                  ),
+                  Padding(
+                    padding: const EdgeInsets.only(right: 8),
+                    child: Text(
+                      widget.count,
+                      key: const ValueKey<String>('walkthrough-count'),
+                      maxLines: 1,
+                      softWrap: false,
+                      style: theme.textTheme.labelMedium,
+                    ),
+                  ),
+                ],
+              ),
+              const SizedBox(height: 2),
+              // A long text scrolls inside the strip, which never takes
+              // more than its share of the page; the bar shows there is
+              // more.
+              Flexible(
+                child: Scrollbar(
+                  controller: _text,
+                  thumbVisibility: true,
+                  child: SingleChildScrollView(
+                    controller: _text,
+                    child: Padding(
+                      padding: const EdgeInsets.only(right: 10),
+                      child: smaller(ClueText(widget.text)),
+                    ),
+                  ),
+                ),
+              ),
+              // A Wrap, as in the hint's bar: on a narrow phone, or in a
+              // language with long words, Next goes under Previous instead
+              // of out of the strip. The X at the end, where Skip was: a
+              // row of its own above the text made the strip taller than a
+              // small phone can spare (2026-12-03).
+              Padding(
+                padding: const EdgeInsets.only(top: 6),
+                child: Row(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: <Widget>[
+                    Expanded(
+                      child: Wrap(
+                        spacing: 12,
+                        runSpacing: 6,
+                        children: <Widget>[
+                          PixelButton(
+                            key: const ValueKey<String>('walkthrough-previous'),
+                            onPressed: widget.onPrevious,
+                            label: words.hintPreviousButton,
+                            icon: UiArt.back,
+                            fallbackIcon: Icons.arrow_back,
+                            tonal: true,
+                          ),
+                          PixelButton(
+                            key: const ValueKey<String>('walkthrough-next'),
+                            onPressed: widget.onNext,
+                            label: waits
+                                ? words.walkYourMove
+                                : (widget.last
+                                      ? words.walkDone
+                                      : words.walkNext),
+                            icon: UiArt.next,
+                          ),
+                        ],
+                      ),
+                    ),
+                    IconButton(
+                      key: const ValueKey<String>('walkthrough-close'),
+                      tooltip: words.closeButton,
+                      icon: const UiIcon(
+                        UiArt.close,
+                        fallback: Icons.close,
+                        size: 28,
+                      ),
+                      onPressed: widget.onClose,
+                    ),
+                  ],
+                ),
+              ),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+/// The dim over the page while a lesson's step leads: everything is
+/// dimmed except the [holes], which have a white outline, and the strip
+/// ([clear]), which is neither dimmed nor outlined and takes its own taps.
+///
+/// The idea is amethyst's walkthrough (a scrim with a cut-out). When [open]
+/// is true a tap inside the holes reaches the game underneath: the step
+/// waits for the player to make the move (owner, 2026-11-26). A tap that
+/// misses what a waiting step lights makes the holes glow (and the strip
+/// shake); with the device's reduced motion the outline only thickens for
+/// a moment.
+class WalkthroughOverlay extends StatefulWidget {
+  const WalkthroughOverlay({
+    required this.holes,
+    required this.open,
+    this.clear,
     this.missed = 0,
     this.onMiss,
     super.key,
@@ -38,29 +265,21 @@ class WalkthroughOverlay extends StatefulWidget {
   /// What stays lit, in this widget's own coordinates.
   final List<Rect> holes;
 
+  /// The strip of the step, in this widget's coordinates: never dimmed,
+  /// and its buttons take their taps.
+  final Rect? clear;
+
   /// True: taps inside the holes go through to the game.
   final bool open;
-  final String title;
-  final String text;
 
-  /// "3 / 13".
-  final String count;
-
-  /// Null while the step waits for the player's move.
-  final VoidCallback? onNext;
-  final VoidCallback onSkip;
-
-  /// The last step says Done.
-  final bool last;
-
-  /// How many taps have missed so far: each new one pulses and shakes.
+  /// How many taps have missed so far: each new one makes the holes glow.
   final int missed;
 
   /// A tap outside the holes while the step waits for a move.
   final VoidCallback? onMiss;
 
   /// How long one nudge lasts.
-  static const Duration nudge = Duration(milliseconds: 600);
+  static const Duration nudge = walkNudge;
 
   @override
   State<WalkthroughOverlay> createState() => WalkthroughOverlayState();
@@ -73,18 +292,9 @@ class WalkthroughOverlayState extends State<WalkthroughOverlay>
     duration: WalkthroughOverlay.nudge,
   );
 
-  /// The card's text, when it has to scroll.
-  final ScrollController _text = ScrollController();
-
   /// With reduced motion: the outline is thick for a moment, nothing moves.
   bool flash = false;
   Timer? _flashTimer;
-
-  /// How far the card is pushed sideways now: three swings that die away.
-  double get shake {
-    final t = _nudge.value;
-    return math.sin(t * math.pi * 6) * 8 * (1 - t);
-  }
 
   /// How much the outline glows now, 0 to 1.
   double get glow => flash
@@ -110,297 +320,75 @@ class WalkthroughOverlayState extends State<WalkthroughOverlay>
   void dispose() {
     _flashTimer?.cancel();
     _nudge.dispose();
-    _text.dispose();
     super.dispose();
   }
 
   @override
-  Widget build(BuildContext context) => LayoutBuilder(
-    builder: (context, box) {
-      final size = box.biggest;
-      final holes = widget.holes;
-      Rect? lit;
-      for (final hole in holes) {
-        lit = lit == null ? hole : lit.expandToInclude(hole);
-      }
-      final bounds = lit?.inflate(4).intersect(Offset.zero & size);
-      final pad = MediaQuery.paddingOf(context);
-      final miss = widget.open && widget.onNext == null ? widget.onMiss : null;
-      return Material(
-        type: MaterialType.transparency,
-        child: Stack(
-          children: <Widget>[
-            // What swallows the taps: everything, or everything around
-            // the holes. While a step waits, a tap there is a miss.
-            if (!widget.open || bounds == null)
-              Positioned.fill(child: _Block(miss))
-            else ...<Widget>[
-              Positioned(
-                left: 0,
-                top: 0,
-                right: 0,
-                height: bounds.top,
-                child: _Block(miss),
-              ),
-              Positioned(
-                left: 0,
-                top: bounds.bottom,
-                right: 0,
-                bottom: 0,
-                child: _Block(miss),
-              ),
-              Positioned(
-                left: 0,
-                top: bounds.top,
-                width: bounds.left,
-                height: bounds.height,
-                child: _Block(miss),
-              ),
-              Positioned(
-                left: bounds.right,
-                top: bounds.top,
-                right: 0,
-                height: bounds.height,
-                child: _Block(miss),
-              ),
-            ],
-            Positioned.fill(
-              child: IgnorePointer(
-                child: AnimatedBuilder(
-                  animation: _nudge,
-                  builder: (context, _) =>
-                      CustomPaint(painter: _Scrim(holes, glow)),
-                ),
-              ),
-            ),
-            Positioned.fill(
-              child: CustomSingleChildLayout(
-                delegate: _CardSpot(holes, pad),
-                child: ConstrainedBox(
-                  constraints: const BoxConstraints(maxWidth: 460),
-                  child: AnimatedBuilder(
-                    animation: _nudge,
-                    builder: (context, child) => Transform.translate(
-                      offset: Offset(shake, 0),
-                      child: child,
-                    ),
-                    child: _card(context),
-                  ),
-                ),
-              ),
-            ),
-          ],
-        ),
-      );
-    },
-  );
-
-  Widget _card(BuildContext context) {
-    final theme = Theme.of(context);
-    // A pinned note of the art when there is one (APP-UX-012), else the
-    // card of before. The note's own borders make room for the pin and
-    // the folded corner; the text keeps the same room inside either.
-    return NineSlice(
-      UiArt.panelHint,
-      key: const ValueKey<String>('walkthrough'),
-      padding: const EdgeInsets.fromLTRB(4, 8, 4, 2),
-      fallback: (context, child) =>
-          Card(elevation: 6, margin: EdgeInsets.zero, child: child),
-      child: Padding(
-        // Tight at top and bottom: on a 360 x 780 screen the two steps of
-        // lesson 2 that light the lamp, the grid and the hint's bar leave
-        // little room (2026-12-02, TODO 175).
-        padding: const EdgeInsets.fromLTRB(14, 8, 8, 2),
-        child: Column(
-          mainAxisSize: MainAxisSize.min,
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: <Widget>[
-            Text(widget.title, style: theme.textTheme.titleMedium),
-            const SizedBox(height: 4),
-            // When the only room left beside the holes is short, the card
-            // is too: its text scrolls rather than cover what is lit.
-            // (On a 360 x 780 screen, two steps of lesson 2 that light the
-            // lamp, the grid and the hint's bar at once; 2026-12-02.) The
-            // bar shows that there is more.
-            Flexible(
-              child: Scrollbar(
-                controller: _text,
-                thumbVisibility: true,
-                child: SingleChildScrollView(
-                  controller: _text,
-                  child: Padding(
-                    padding: const EdgeInsets.only(right: 10),
-                    child: ClueText(widget.text),
-                  ),
-                ),
-              ),
-            ),
-            // A Wrap, as in the bar of a hint: in a language with long
-            // words, or on a narrow phone, the count and the button go
-            // under "Skip" instead of out of the card (2026-12-01). Each
-            // half scales down if it alone is wider than the card.
-            SizedBox(
-              width: double.infinity,
-              child: Wrap(
-                alignment: WrapAlignment.spaceBetween,
-                crossAxisAlignment: WrapCrossAlignment.center,
-                children: <Widget>[
-                  FittedBox(
-                    fit: BoxFit.scaleDown,
-                    child: TextButton(
-                      key: const ValueKey<String>('walkthrough-skip'),
-                      onPressed: widget.onSkip,
-                      child: Text(words.walkSkip),
-                    ),
-                  ),
-                  FittedBox(
-                    fit: BoxFit.scaleDown,
-                    child: Row(
-                      mainAxisSize: MainAxisSize.min,
-                      children: <Widget>[
-                        Text(
-                          widget.count,
-                          maxLines: 1,
-                          softWrap: false,
-                          style: theme.textTheme.labelMedium,
-                        ),
-                        const SizedBox(width: 8),
-                        if (widget.onNext == null)
-                          Padding(
-                            padding: const EdgeInsets.symmetric(
-                              horizontal: 12,
-                              vertical: 10,
-                            ),
-                            child: Text(
-                              words.walkYourMove,
-                              style: theme.textTheme.labelLarge?.copyWith(
-                                color: theme.colorScheme.primary,
-                              ),
-                            ),
-                          )
-                        else
-                          PixelButton(
-                            key: const ValueKey<String>('walkthrough-next'),
-                            onPressed: widget.onNext,
-                            label: widget.last
-                                ? words.walkDone
-                                : words.walkNext,
-                          ),
-                      ],
-                    ),
-                  ),
-                ],
-              ),
-            ),
-          ],
-        ),
-      ),
-    );
-  }
-}
-
-/// Takes the taps that must not reach the game.
-class _Block extends StatelessWidget {
-  const _Block(this.onTap);
-
-  /// What a tap here does: a nudge while the step waits, else nothing.
-  final VoidCallback? onTap;
-
-  @override
-  Widget build(BuildContext context) => GestureDetector(
-    behavior: HitTestBehavior.opaque,
-    onTap: onTap ?? () {},
-    child: const SizedBox.expand(),
-  );
-}
-
-/// Puts the card where it covers no hole (owner, 2026-12-02): in a band of
-/// the screen that no hole crosses. The band right under the lit part or
-/// right over it comes first (the larger first, as before); else any other
-/// band, the largest first. The card is never taller than the largest
-/// band: on a screen lit almost all over, its text scrolls instead.
-class _CardSpot extends SingleChildLayoutDelegate {
-  _CardSpot(this.holes, this.pad);
-
-  final List<Rect> holes;
-  final EdgeInsets pad;
-
-  /// Between the card and a hole.
-  static const double _gap = 10;
-
-  /// The bands of [size] that no hole crosses, from the top: (start, end).
-  List<(double, double)> _bands(Size size) {
-    final top = pad.top + 4;
-    final bottom = size.height - pad.bottom - 4;
-    final blocked = <(double, double)>[
-      for (final h in holes) (h.top - 4 - _gap, h.bottom + 4 + _gap),
-    ]..sort((a, b) => a.$1.compareTo(b.$1));
-    final bands = <(double, double)>[];
-    var from = top;
-    for (final (start, end) in blocked) {
-      if (start > from) bands.add((from, math.min(start, bottom)));
-      from = math.max(from, end);
+  Widget build(BuildContext context) {
+    final holes = widget.holes;
+    Rect? lit;
+    for (final hole in holes) {
+      lit = lit == null ? hole : lit.expandToInclude(hole);
     }
-    if (bottom > from) bands.add((from, bottom));
-    return <(double, double)>[
-      for (final b in bands)
-        if (b.$2 > b.$1) b,
+    final through = <Rect>[
+      if (widget.clear case final Rect clear) clear,
+      if (widget.open && lit != null) lit.inflate(4),
     ];
-  }
-
-  @override
-  BoxConstraints getConstraintsForChild(BoxConstraints constraints) {
-    final size = constraints.biggest;
-    var tallest = 0.0;
-    for (final (start, end) in _bands(size)) {
-      tallest = math.max(tallest, end - start);
-    }
-    return BoxConstraints(
-      maxWidth: math.max(0, size.width - 24),
-      maxHeight: holes.isEmpty ? size.height : math.max(tallest, 120),
-    );
-  }
-
-  @override
-  Offset getPositionForChild(Size size, Size child) {
-    final x = (size.width - child.width) / 2;
-    final bottom = size.height - pad.bottom - 4;
-    if (holes.isEmpty) {
-      return Offset(x, math.max(pad.top + 4, bottom - 28 - child.height));
-    }
-    var lit = holes.first;
-    for (final hole in holes.skip(1)) {
-      lit = lit.expandToInclude(hole);
-    }
-    final bands = _bands(size);
-    // The bands outside the lit part: above it, then below it.
-    final over = bands.where((b) => b.$2 <= lit.top).toList();
-    final under = bands.where((b) => b.$1 >= lit.bottom).toList();
-    final tries = <(double, double, bool)>[
-      // (start, end, true when the card hugs the band's bottom)
-      if (size.height - lit.bottom >= lit.top) ...<(double, double, bool)>[
-        if (under.isNotEmpty) (under.first.$1, under.first.$2, false),
-        if (over.isNotEmpty) (over.last.$1, over.last.$2, true),
-      ] else ...<(double, double, bool)>[
-        if (over.isNotEmpty) (over.last.$1, over.last.$2, true),
-        if (under.isNotEmpty) (under.first.$1, under.first.$2, false),
+    final miss = widget.open ? widget.onMiss : null;
+    return Stack(
+      children: <Widget>[
+        // What swallows the taps: everything but the strip and, while a
+        // step waits, what it lights. A tap there is a miss.
+        Positioned.fill(
+          child: _PassThrough(
+            through,
+            child: GestureDetector(
+              behavior: HitTestBehavior.opaque,
+              onTap: miss ?? () {},
+              child: const SizedBox.expand(),
+            ),
+          ),
+        ),
+        Positioned.fill(
+          child: IgnorePointer(
+            child: AnimatedBuilder(
+              animation: _nudge,
+              builder: (context, _) =>
+                  CustomPaint(painter: _Scrim(holes, widget.clear, glow)),
+            ),
+          ),
+        ),
       ],
-      for (final b
-          in bands.toList()
-            ..sort((a, b) => (b.$2 - b.$1).compareTo(a.$2 - a.$1)))
-        (b.$1, b.$2, false),
-    ];
-    for (final (start, end, low) in tries) {
-      if (end - start + 0.5 >= child.height) {
-        return Offset(x, low ? end - child.height : start);
-      }
-    }
-    return Offset(x, math.max(pad.top + 4, bottom - 8 - child.height));
+    );
   }
+}
+
+/// Lets the taps inside [rects] through to what is under it.
+class _PassThrough extends SingleChildRenderObjectWidget {
+  const _PassThrough(this.rects, {required super.child});
+
+  final List<Rect> rects;
 
   @override
-  bool shouldRelayout(_CardSpot old) =>
-      old.pad != pad || !_same(old.holes, holes);
+  _RenderPassThrough createRenderObject(BuildContext context) =>
+      _RenderPassThrough(rects);
+
+  @override
+  void updateRenderObject(BuildContext context, _RenderPassThrough render) {
+    render.rects = rects;
+  }
+}
+
+class _RenderPassThrough extends RenderProxyBox {
+  _RenderPassThrough(this.rects);
+
+  List<Rect> rects;
+
+  @override
+  bool hitTest(BoxHitTestResult result, {required Offset position}) {
+    if (rects.any((Rect r) => r.contains(position))) return false;
+    return super.hitTest(result, position: position);
+  }
 }
 
 bool _same(List<Rect> a, List<Rect> b) {
@@ -412,9 +400,10 @@ bool _same(List<Rect> a, List<Rect> b) {
 }
 
 class _Scrim extends CustomPainter {
-  _Scrim(this.holes, this.glow);
+  _Scrim(this.holes, this.clear, this.glow);
 
   final List<Rect> holes;
+  final Rect? clear;
 
   /// 0 at rest; up to 1 while a missed tap is answered: the outline
   /// swells and turns gold.
@@ -435,25 +424,26 @@ class _Scrim extends CustomPainter {
         ),
       );
     }
-    canvas
-      ..drawPath(
-        Path.combine(
-          PathOperation.difference,
-          Path()..addRect(Offset.zero & size),
-          lit,
-        ),
-        Paint()..color = const Color(0xA6000000),
-      )
-      ..drawPath(
-        lit,
-        Paint()
-          ..style = PaintingStyle.stroke
-          ..strokeWidth = 2.5 + 3 * glow
-          ..color = Color.lerp(Colors.white, const Color(0xFFFFC83D), glow)!,
-      );
+    var dim = Path.combine(
+      PathOperation.difference,
+      Path()..addRect(Offset.zero & size),
+      lit,
+    );
+    if (clear case final Rect strip) {
+      dim = Path.combine(PathOperation.difference, dim, Path()..addRect(strip));
+    }
+    canvas.drawPath(dim, Paint()..color = const Color(0xA6000000));
+    if (holes.isEmpty) return;
+    canvas.drawPath(
+      lit,
+      Paint()
+        ..style = PaintingStyle.stroke
+        ..strokeWidth = 2.5 + 3 * glow
+        ..color = Color.lerp(Colors.white, const Color(0xFFFFC83D), glow)!,
+    );
   }
 
   @override
   bool shouldRepaint(_Scrim old) =>
-      old.glow != glow || !_same(old.holes, holes);
+      old.glow != glow || old.clear != clear || !_same(old.holes, holes);
 }

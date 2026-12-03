@@ -15,7 +15,8 @@ so the packs and the saved ticks are too.
   different thing.
 - It covers every topic, mechanic and rule, the words of the glossary ("on", "beside"),
   tips and tricks, and the controls of the screen in the first lessons.
-- Walkthrough steps like amethyst's: they light one thing on the screen and can be skipped.
+- Walkthrough steps like amethyst's: they light one thing on the screen; the walkthrough
+  can be closed, and opened again (2026-12-03).
 - A step that asks for a move waits until the player makes it; a step that explains has
   a Next button.
 - The lessons are told with the cast of the chosen mode.
@@ -33,7 +34,8 @@ compass words, "on" for every object).
 
 The overlay is modelled on amethyst's walkthrough (a dimmed screen with a cut-out and a
 card beside it, a Skip button on every step). Amethyst's steps are only read; ours can wait
-for the move.
+for the move, and since 2026-12-03 ours say the step in a strip under the top bar with
+Previous, Next and an X (the owner's rulings of that day).
 
 ## The lessons
 
@@ -85,7 +87,10 @@ except" and "exact rows and columns", which the generator does not draw either.
   walkthrough: its card closes, and what is left to say is a **tip**
   (`tip(...)` in the script, `LessonStep.tip`), shown inside the solved card above one
   "Next lesson" button the width of the card. The tips scroll there if they must; the
-  button stays in view. There is no "Solved" step any more (the solved card says who,
+  button stays in view. Their box ends at the last whole line that fits, so no line is
+  cut in half, and while more is below an arrow under it points down (owner,
+  2026-12-03, audit A4). After the last lesson the card says "That was the last
+  lesson." and its button is "Back to the cases", back to the list (audit B7). There is no "Solved" step any more (the solved card says who,
   where and who did it). `lessonProblems` refuses a step after the solving move and a
   tip before it. *Why:* the lesson card lay on the solved card (L01_14) and the "tip
   for later" covered "Next lesson" (L08_13). Tips now: lesson 4 and 8 "A tip for
@@ -103,6 +108,10 @@ except" and "exact rows and columns", which the generator does not draw either.
 - **A step may be a mistake on purpose** (`wrong: true`): the player is told to put someone
   on a wrong square to see the red cross and the piece turn red, and a later step lifts
   them.
+- **The people of the lessons** (2026-12-03, tutorial audit A5): every lesson uses the
+  same few names, Anna, Bea, Cora and Dan for its first four (until then Amy, Bella or
+  Bree, Cleo or Cara, Dino or Dev in some lessons; renamed by the wording agent). *Why:*
+  the audit found look-alike faces in lessons 1, 6, 7 and 8 (Amy = Cass, Bella = Cleo).
 - **Words.** A step names people by their place in the case (`{A}`, `{B}`), the silent one
   as `{V}` ("the ruby", "the mouse", "the star") and who is looked for as `{culprit}`
   ("the thief"; until 2026-12-02 "the victim" and "the murderer", GEN-059);
@@ -164,35 +173,64 @@ number, because its steps say so (`findOf`).
 
 ## On the screen
 
-- `CaseScreen.lesson` plays a lesson. `WalkthroughOverlay` (`lib/widgets/walkthrough.dart`)
-  dims the screen and leaves holes over what the step lights.
-- **The card never covers a hole** (owner, 2026-12-02: "the lesson card must never cover
-  a spotted square/object"). The card is measured and put in a band of the screen no
-  hole crosses: right under the lit part or right over it, the larger room first, else
-  any other band, the tallest first. When no band is tall enough the card takes the
-  tallest and its text scrolls, with a scroll bar (2026-12-02: only lesson 2's two hint
-  steps, "The marks" and "Place {C}", on a 360 x 780 screen, where the lamp, the grid and
-  the hint's bar are lit together). Until 2026-12-02 the card went above or below the
-  holes by a fixed guess of 170 pixels, and lay over them when neither side had it.
-  *Why:* the barrel of lesson 4 was under the card while the card spoke of it (L04_02).
-  A step lights what it speaks of so that the rule can hold: lesson 4's barrel step
-  lights the barrel too.
+- `CaseScreen.lesson` plays a lesson. `WalkthroughStrip` (`lib/widgets/walkthrough.dart`)
+  says the step; `WalkthroughOverlay` dims the screen and leaves holes over what the step
+  lights.
+- **The step is a strip under the top bar** (owner, 2026-12-03: "Top bar instead of
+  card"; problems 40 and 43, where the floating card lay over the map and the cards it
+  spoke of). The strip is part of the page: the step's title and the count on one
+  line, its text, then Previous, Next and the X (where Skip was). Under it the map keeps the size it has
+  without the strip (58% of the page) and the cards theirs: the map, the hint's bar, the
+  notices and the cards scroll as one page, and each step scrolls it so that what it
+  lights is in view below the strip, all of it when it fits, else its top (the list of
+  all the cards). **What the step talks about stays in view** (owner, 2026-12-03, audit
+  A1): when the whole map fits under the strip together with what the step lights and
+  the tags of the areas its text names, the whole map is shown; otherwise the lit places
+  and those tags are; a step that lights nothing shows the whole map. Until then the
+  page scrolled only as far as the lit places, and whole rows went under the strip
+  (lesson 13 step 4 showed row 4 alone). A lit thing is lit as far as it is seen, never under the strip. The
+  strip grows to its text (up to 60% of the page); where what a step lights needs the
+  room (lesson 2's hint steps at 360 x 780) its words are drawn at 86%, and only if that
+  is not enough does it give up room and its text scroll. Today no step's text scrolls
+  at 360 x 780 or 411 x 914, in any story (`test/lessons/lesson_screen_test.dart`). On a screen
+  wider than high the map and the cards stay side by side under the strip (the map in
+  the room left). From 2026-12-02 to 2026-12-03 the step was a card laid over the
+  screen in a band no hole crossed (docs/History.md). A step lights what it speaks of:
+  lesson 4's barrel step lights the barrel too (L04_02).
 - While a step is read, nothing under the overlay can be tapped. While a step waits, only
   the lit square, card or button takes a tap. A step about the hint lights more than one
   thing (the lamp, the grid and the hint's bar, so that the marks and the sentence are
   not under the dimmed part); there the game itself lets through only the move the step
   waits for (2026-12-01). For a placement the game selects the person
   itself, so a tap on the lit square is always that person's.
-- **Skip** ends the walkthrough for this visit and leaves the case to the player. Opening
-  the lesson again starts the walkthrough again. There is no step back.
+- **Previous, Next and an X** (owner, 2026-12-03: "a previous/next button and a close
+  button x instead of skip", "like the ones in the lightbulb hint"): the hint bar's drawn
+  buttons. Previous (off on the first step) shows the step before with the page as it
+  was when that step began: the board, the crosses, the selection, the undo history, the
+  hint on the grid and its step, the extra statements and any notice
+  (`CaseSession.snapshot`, one per step). Going back over a step that waited takes its
+  move back. On a step that waits for a move, Next reads "Your move" ("Acum tu") and is
+  off until the move is made (owner, problem 42).
+- **The X closes the walkthrough; a button opens it again** (owner, 2026-12-03: "if you
+  close the tutorial you cannot reopen it, so it should be a 'start tutorial' button at
+  the bottom of the screen"). Once closed, the lesson has a full-width button at the
+  bottom: "Resume tutorial" when it was closed after its first step, which reopens at
+  that step with the board as it was when the step began (moves made since are put
+  back); "Start tutorial" when it was closed on its first step or had ended, which starts
+  at step 1 on an empty board; "Replay the lesson" when the walkthrough ran to its end
+  (owner, 2026-12-03, audit A7: "Start tutorial" there cleared a finished walkthrough's
+  board without saying so). None on a solved lesson. *The agent's decision:* the step
+  reached, because who closes by mistake wants to go on; that step's board, because its
+  words describe that board. Until 2026-12-03 "Skip" ended the walkthrough for the visit
+  with no way back but leaving the lesson.
 - **Back asks first** (owner, 2026-12-02): the phone's Back, or the bar's arrow once the
-  walkthrough is skipped (while it leads, the arrow is under the dimmed part), asks
+  walkthrough is closed (while it leads, the arrow is under the dimmed part), asks
   "Leave the lesson? You will start it again from the beginning." with Stay and Leave.
   Not on the first step with an empty board, and not once the lesson is solved: nothing
   would be lost. *Why:* Back left a lesson half done without a word (X_back).
 - **A tap off the lit square** (owner, 2026-12-02): while a step waits for a move, a tap
   anywhere the step does not light (or on another square, where the step lights the
-  whole grid) makes the lit place pulse in gold and the card shake for 0.6 s, with no
+  whole grid) makes the lit place pulse in gold and the strip shake for 0.6 s, with no
   words. A step that is read takes no nudge. With the device's reduced motion
   (`MediaQuery.disableAnimations`; the app has no setting of its own) nothing moves: the
   outline only thickens for 0.6 s.
@@ -200,9 +238,13 @@ number, because its steps say so (`findOf`).
 - **The menu in a lesson** (2026-12-01) is the menu of a case with its three mode
   entries greyed, and is greyed as a whole while the walkthrough leads. *Why:* a lesson is told in the story
   it was opened in, and a tap must be the one the step waits for.
-- **The random-case button is pinned under the Tutorial tab too** (owner, 2026-12-01: "it
-  should always be seen in the bottom row"). There it makes a Very easy case, the level
-  that follows the lessons.
+- **No random-case button under the Tutorial tab** (owner, 2026-12-03: "tutorial should
+  not have a Generate random case"). It stays under every level's tab; while a case is
+  being made the bar stays in sight on every tab, for its Cancel. From 2026-12-01 to
+  2026-12-03 it was under the Tutorial tab too, making a Very easy case.
+- **A placed piece pulses** in a lesson as in every case (APP-GAM-015, 2026-12-03); while
+  the walkthrough leads, the list does not scroll after it: the next step scrolls the page
+  to what it lights.
 - A solved lesson gets its tick like a case. Someone who has solved all the lessons of
   their story finds the list open on Very easy instead of Tutorial.
 
@@ -217,9 +259,17 @@ number, because its steps say so (`findOf`).
 - `test/lessons/lesson_words_test.dart` (2026-12-01): no step shows a square or a column
   by a letter in any story, `{sq:...}` is filled by the wording, and a step that names a
   square names one it lights or asks for.
-- `test/lessons/lesson_screen_test.dart` (2026-12-02): at 360 x 780 and 411 x 914, in
-  every story, the card of every step lies on the screen and over no lit place, and
-  every lit place is on the screen; a solved lesson shows no lesson card, its tips are
+- `test/lessons/lesson_screen_test.dart` (2026-12-02, 2026-12-03): at 360 x 780 and
+  411 x 914, in every story, for every step: the strip is under the top bar the width of
+  the screen, the map keeps its size, every lit place is on the screen and none is under
+  the strip, a lit square is seen whole, and a lit card or line is not cut by the strip
+  or the bottom; the tags of the areas a step names and the whole map are in view as far
+  as they fit after what is lit (2026-12-03, A1); the tips of every solved lesson are
+  seen line by whole line with the arrow when they scroll (A4); the last lesson's card
+  says so and goes back to the cases (B7); "Replay the lesson" (A7);
+  Previous, Next, the X and "Your move" greyed; Previous takes a move
+  back; the X, then "Start tutorial" and "Resume tutorial" with the board of the step
+  reached; a solved lesson shows no lesson card, its tips are
   in the solved card and "Next lesson" under them can be tapped at both edges without
   scrolling; Back asks, Stay stays, Leave leaves and the lesson starts again; a missed
   tap nudges (and with reduced motion nothing moves); the texts of lessons 9 and 11.
@@ -251,8 +301,9 @@ number, because its steps say so (`findOf`).
 
 ## Open
 
-- The copy of all 168 steps and tips (counted by `tool/write_lessons.py` after the
-  ruby round, 2026-12-02; 170 before it, 159 before the "Solved" steps went), the titles
+- The copy of all 170 steps and tips (counted in `lib/lessons/lessons.dart` after the
+  tutorial audit, 2026-12-03, when lesson 15 gained a step; 168 after the ruby round of
+  2026-12-02, 170 before it, 159 before the "Solved" steps went), the titles
   and the one-line summaries (owner, TODO 99). About 75 lines were retold on 2026-12-01
   for numbered columns, green and red pieces and the hint on the grid (TODO 128).
 - The words are also explained by the glossary since 2026-11-27, a tap away from any

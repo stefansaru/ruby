@@ -10,6 +10,7 @@ import '../../model.dart';
 import '../../story.dart';
 import '../../wrong_square.dart';
 import '../base.dart';
+import '../marks.dart';
 import '../words.dart';
 import 'en_statements.dart';
 
@@ -24,9 +25,10 @@ mixin EnStory on WordingBase, EnCommon {
 
   @override
   String pieceTitle(CaseDef c, int p, Mode mode) {
-    final find = findOf(c, mode);
-    if (p != c.silent || find.named) return personName(c.people[p]);
-    return capital(findName(find));
+    // The mouse's card is headed "Mouse", as the ruby's is "Ruby"
+    // (tutorial audit B1, owner 2026-12-03).
+    if (p != c.silent) return personName(c.people[p]);
+    return capital(findName(findOf(c, mode)));
   }
 
   @override
@@ -43,19 +45,18 @@ mixin EnStory on WordingBase, EnCommon {
         'Exactly one ${one(c, mode)} is in its ${term('area', 'area')}.';
   }
 
-  /// "**Anna** was the only person with the ruby in the **Library**. Anna
-  /// took the ruby." (owner, 2026-12-02).
+  /// "**Cora** was the only cat in the **Hall** with the mouse. Cora found
+  /// it." (tutorial audit B1, owner 2026-12-03; until then "the only cat
+  /// with Vera in the Hall. Cora found the mouse."). "on the **Terrace**"
+  /// for an area one is on ([enOnAreas]).
   @override
   String solvedLine(CaseDef c, List<int> pos, Mode mode) {
     final taker = personName(c.people[c.answerIn(pos)]);
-    final silent = personName(c.people[c.silent]);
-    final area = areaName(c, c.cells[pos[c.silent]].area);
+    final a = c.cells[pos[c.silent]].area;
     final find = findOf(c, mode);
-    // "the only cat with the mouse", "the only friend with the star".
-    final only = one(c, mode);
-    final with_ = find.named ? silent : 'the ${findName(find)}';
-    return '**$taker** was the only $only with $with_ in the **$area**. '
-        '$taker ${findDid(find)} the ${findName(find)}.';
+    return '**$taker** was the only ${one(c, mode)} ${areaPrep(c, a)} the '
+        '**${areaName(c, a)}** with the ${findName(find)}. '
+        '$taker ${findDid(find)} it.';
   }
 
   @override
@@ -93,7 +94,7 @@ mixin EnStory on WordingBase, EnCommon {
   }
 }
 
-mixin EnHints on WordingBase, EnCommon, EnStory {
+mixin EnHints on WordingBase, EnCommon, EnStatements, EnStory {
   @override
   String hintStepOf(int number, int of) => 'Step $number of $of';
 
@@ -139,16 +140,23 @@ mixin EnHints on WordingBase, EnCommon, EnStory {
     };
   }
 
-  /// "Wrong square: she was not beside a **fence** there.", "Wrong
-  /// square: **Beth** shares row 2 with **Anna**.", "Wrong square." (owner,
-  /// 2026-12-02: one line in every story, the hint's first reason).
+  /// "Wrong square: this square is not in row 3.", "Wrong square:
+  /// **Beth** shares row 2 with **Anna**.", "Wrong square." (owner,
+  /// 2026-12-02: one line in every story, the hint's first reason; the
+  /// square as the subject since 2026-12-03, tutorial audit B6: "she was
+  /// not in row 3 there" read backwards).
   @override
   String wrongSquare(CaseDef c, int person, WrongWhy why, Mode mode) {
     const head = 'Wrong square';
     switch (why.reason) {
       case WrongReason.statement:
-        final said = denied(c, why.said!, mode);
-        if (said != null) return '$head: $said there.';
+        final said = why.said!;
+        if (said is Is) {
+          final not = stripLinks(
+            phrase(c, said.test, 'its', neg: true, now: true),
+          );
+          return '$head: this square $not.';
+        }
         // A statement about others too ("alone", "the only one", "below
         // Bea") has no plain opposite: whose statement it breaks (2026-12-02,
         // TODO 186; the card's checklist crosses which one).
@@ -181,9 +189,7 @@ mixin EnHints on WordingBase, EnCommon, EnStory {
   @override
   String hintTakeOff(CaseDef c, int person, Mode mode) {
     final who = c.people[person];
-    final find = findOf(c, mode);
-    final thing = who.isSilent && !find.named;
-    final them = thing
+    final them = who.isSilent
         ? 'it'
         : (who.gender == Gender.male ? 'him' : 'her');
     return 'Take ${piece(c, person, mode)} off this square and place $them '
@@ -197,13 +203,9 @@ mixin EnHints on WordingBase, EnCommon, EnStory {
     if (index == silentRule) {
       final find = findOf(c, mode);
       // "Its area", not "that area": said also when the area is not yet
-      // one the grid can light (2026-12-02, TODO 186).
-      if (find.named) {
-        return 'One cat found the ${findName(find)}, so its '
-            "${term('area', 'area')} holds exactly **two**.";
-      }
-      // "Only one person took the ruby, so its area holds the ruby and
-      // exactly one person." (owner, 2026-12-02).
+      // one the grid can light (2026-12-02, TODO 186). "Only one person
+      // took the ruby, so its area holds the ruby and exactly one person."
+      // (owner, 2026-12-02); the mouse the same since 2026-12-03.
       final who = one(c, mode);
       return 'Only one $who ${findDid(find)} the ${findName(find)}, so its '
           "${term('area', 'area')} holds the ${findName(find)} and exactly "

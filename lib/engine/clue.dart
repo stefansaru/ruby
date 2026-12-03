@@ -146,8 +146,11 @@ class Sees extends CellTest {
   }
 }
 
-/// An object of this kind is somewhere in the same row (or column). The
-/// object someone is on does not count (GEN-047).
+/// An object of this kind is somewhere else in the same row (or column),
+/// and the person is not on one (GEN-066; owner, 2026-12-03, problem 54:
+/// "Not on it; say so"): whoever stands on a rug has no rug in their
+/// column, even with a second rug further along it. The object someone is
+/// on does not count either (GEN-047).
 class LineHas extends CellTest {
   const LineHas(this.kind, {required this.row});
   final int kind;
@@ -155,6 +158,7 @@ class LineHas extends CellTest {
   @override
   bool test(CaseDef c, int cell) {
     final me = c.cells[cell];
+    if (me.kind == kind) return false;
     for (final o in c.cells) {
       if (o.grid != me.grid || o.kind != kind || o.index == cell) continue;
       if (c.sameObject(cell, o.index)) continue;

@@ -1,0 +1,39 @@
+Create ONE square app icon, 1024 x 1024 pixels, for the game described below.
+
+ABOUT THE GAME
+
+These sprites are for "Ruby Detective Sudoku", a cosy mystery logic puzzle for phones. The screen shows a small map seen from above: a grid of square cells divided into named areas (Kitchen, Garden, Pond...) by thick walls. Objects stand on some cells. The player reads short clues ("She was beside a table", "He was on a chair") and places one token per row and column until only one square is left for the stolen ruby; whoever shared its area is the thief. The mood is a board game on a rainy afternoon: warm, tidy, friendly. Nothing is shown of the theft itself.
+
+In the game one cell is drawn 30-56 pixels wide, so everything must read instantly at that size, and the player must be able to tell at a glance WHICH object is on a cell, because the clues name objects.
+
+ART STYLE
+
+- Crisp, low-resolution retro RPG pixel art, like a classic 16-bit game.
+- Crisp square pixels, a dark 1-2 pixel outline, a limited warm palette, subtle pixel shading only.
+- No anti-aliasing, no blur, no gradients, no painterly rendering, no smooth vector edges, no 3D, no photorealism.
+- Hand-made look: simple shapes, a few well-chosen details, the same outline weight and the same light direction (from the top left) on every drawing.
+- Cosy and family-friendly: no blood, no weapons, no bodies, nothing frightening.
+
+WHAT TO DRAW
+
+THE SAME PICTURE AS THE ICON IN USE, with ONE change. Attach `icon_ruby` (sprites/icon_ruby.png, the icon the game has now) and copy it: the same warm deep-red background and frame, the same grey stone walls between the cells, the same colours, the same brass magnifying glass with the RUBY under its lens, the same chunky pixels, the same size of everything.
+
+THE MAP IS 3 x 3 CELLS. Number the rows 1 to 3 from the TOP and the columns 1 to 3 from the LEFT. Every cell, exactly:
+- Row 1: column 1 wooden boards, EMPTY (nobody stands here now); column 2 wooden boards with DETECTIVE B (cream pawn, dark hat, round glasses), exactly as in the icon in use; column 3 grass with the wooden chair.
+- Row 2: column 1 grass with DETECTIVE A (cream pawn, dark hat, NO glasses), standing in the middle of this cell; column 2 blue water, empty; column 3 grass with the round green tree.
+- Row 3: column 1 grass, empty; column 2 blue water, empty; column 3 grass with the RUBY lying on it (a small cut crimson gem with two cream glints and a dark outline), seen magnified through the brass lens, as in the icon in use.
+
+THE CHANGE, AND WHY: in the icon in use both detectives stand side by side on row 1. In this game two people NEVER share a row or a column. So DETECTIVE A moves from row 1, column 1 DOWN ONE CELL to the grass of row 2, column 1. Then detective B (row 1, column 2), detective A (row 2, column 1) and the ruby (row 3, column 3) are on three DIFFERENT rows AND three DIFFERENT columns: like a sudoku, each row and each column of the map holds exactly one of the three.
+
+RULES
+
+- Exactly TWO detectives and ONE ruby on the map. No third pawn, no second gem.
+- The lens covers ONLY the cell of row 3, column 3; it does not hide either detective.
+- Filled edge to edge, no transparent pixels, no border, no drop shadow.
+- Keep everything important inside the central 66% of the square: the icon is cropped to a circle or a rounded square on some phones.
+- NO text, NO letters, NO numbers (the row and column numbers above are for you, not drawn).
+
+FINAL CHECK
+
+- Row 1 has ONE detective (column 2), row 2 has ONE detective (column 1), row 3 has the ruby (column 3). Column 1 has ONE detective, column 2 ONE detective, column 3 the ruby. Nothing shares a row or a column.
+- It still reads at 48 x 48 pixels: a grid, two detectives, a magnifying glass over a red gem.
