@@ -83,6 +83,19 @@ Future<void> openCase(WidgetTester tester, Mode mode, String text) async {
 void main() {
   setUp(() => Progress.init(MemoryStore()));
 
+  test("APP-UX-022 the band behind a place strip is the mode's own light "
+      'page colour, as it is (owner, 2026-12-04: "use the other light color '
+      'available")', () {
+    for (final look in <ModeLook>[
+      ModeLook.detective,
+      ModeLook.cat,
+      ModeLook.christmas,
+    ]) {
+      expect(placeTopBackdrop(look), look.ground);
+      expect(look.ground.computeLuminance(), greaterThan(0.6));
+    }
+  });
+
   test('APP-UX-022 every place of the packs has its strip, but the refused '
       'ones: 768 pixels wide, 6:1 to 11:1, listed in place_tops.json', () {
     final table = jsonDecode(

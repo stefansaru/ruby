@@ -657,7 +657,7 @@ class PixelAppBar extends StatelessWidget implements PreferredSizeWidget {
                 height: band,
                 child: place == null
                     ? BarOrnaments(look: shown, above: top)
-                    : PlaceTopStrip(place),
+                    : PlaceTopStrip(place, backdrop: placeTopBackdrop(shown)),
               ),
               SizedBox(
                 height: kToolbarHeight + (bottom?.preferredSize.height ?? 0),
@@ -692,17 +692,30 @@ double placeTopHeight(ui.Image strip, double width) =>
 /// width on a phone); the bar's colour shows through it. Takes no touch
 /// (a tap falls through to the bar, which shows the title, APP-UX-022)
 /// and says nothing to a screen reader.
+/// The light band behind the strip of a place on [look]'s bar: the mode's
+/// own page colour, as it is (owner, 2026-12-04: "they should probably be
+/// added on top of a lighter background to be easier to see. Currently they
+/// are over too dark background with less contrast"; shown mixes of the bar
+/// colour towards the paper, then: "Just use from the palette the light
+/// color, don't brighten up things, just use the other light color
+/// available").
+Color placeTopBackdrop(ModeLook look) => look.ground;
+
 class PlaceTopStrip extends StatelessWidget {
-  const PlaceTopStrip(this.image, {super.key});
+  const PlaceTopStrip(this.image, {super.key, this.backdrop});
 
   final ui.Image image;
+
+  /// The light band painted under the strip, across the bar's width, with
+  /// a dark line where it meets the buttons' row; none: the bar shows.
+  final Color? backdrop;
 
   @override
   Widget build(BuildContext context) => IgnorePointer(
     child: ExcludeSemantics(
       child: CustomPaint(
         key: const ValueKey<String>('place-top'),
-        painter: _PlaceTopPainter(image),
+        painter: _PlaceTopPainter(image, backdrop),
         child: const SizedBox.expand(),
       ),
     ),
@@ -710,13 +723,21 @@ class PlaceTopStrip extends StatelessWidget {
 }
 
 class _PlaceTopPainter extends CustomPainter {
-  const _PlaceTopPainter(this.image);
+  const _PlaceTopPainter(this.image, this.backdrop);
 
   final ui.Image image;
+  final Color? backdrop;
 
   @override
   void paint(Canvas canvas, Size size) {
     final h = size.height;
+    if (backdrop case final Color light) {
+      canvas.drawRect(Offset.zero & size, Paint()..color = light);
+      canvas.drawRect(
+        Rect.fromLTWH(0, h - 2, size.width, 2),
+        Paint()..color = StyleColours.ink.withValues(alpha: 0.55),
+      );
+    }
     final w = math.min(size.width, image.width * h / image.height);
     canvas.drawImageRect(
       image,
@@ -727,7 +748,8 @@ class _PlaceTopPainter extends CustomPainter {
   }
 
   @override
-  bool shouldRepaint(_PlaceTopPainter old) => old.image != image;
+  bool shouldRepaint(_PlaceTopPainter old) =>
+      old.image != image || old.backdrop != backdrop;
 }
 
 /// The first drawn ornament of [look] at [spot], or null.
