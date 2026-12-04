@@ -1,0 +1,110 @@
+{
+  "beach": {
+    "width": 768,
+    "height": 86
+  },
+  "cabin": {
+    "width": 768,
+    "height": 96
+  },
+  "camp": {
+    "width": 768,
+    "height": 102
+  },
+  "catcafe": {
+    "width": 768,
+    "height": 101
+  },
+  "city": {
+    "width": 768,
+    "height": 103
+  },
+  "farm": {
+    "width": 768,
+    "height": 102
+  },
+  "farm_cat": {
+    "width": 768,
+    "height": 99
+  },
+  "flats": {
+    "width": 768,
+    "height": 102
+  },
+  "flowers": {
+    "width": 768,
+    "height": 98
+  },
+  "forest": {
+    "width": 768,
+    "height": 101
+  },
+  "frozenlake": {
+    "width": 768,
+    "height": 102
+  },
+  "home": {
+    "width": 768,
+    "height": 96
+  },
+  "home_cat": {
+    "width": 768,
+    "height": 91
+  },
+  "hotel": {
+    "width": 768,
+    "height": 104
+  },
+  "museum": {
+    "width": 768,
+    "height": 102
+  },
+  "paris": {
+    "width": 768,
+    "height": 90
+  },
+  "park": {
+    "width": 768,
+    "height": 101
+  },
+  "rooftops": {
+    "width": 768,
+    "height": 101
+  },
+  "school": {
+    "width": 768,
+    "height": 99
+  },
+  "ship": {
+    "width": 768,
+    "height": 75
+  },
+  "ski": {
+    "width": 768,
+    "height": 102
+  },
+  "stable": {
+    "width": 768,
+    "height": 90
+  },
+  "train": {
+    "width": 768,
+    "height": 97
+  },
+  "village": {
+    "width": 768,
+    "height": 103
+  },
+  "wintercity": {
+    "width": 768,
+    "height": 102
+  },
+  "wintertown": {
+    "width": 768,
+    "height": 101
+  },
+  "workshop": {
+    "width": 768,
+    "height": 92
+  }
+}

@@ -107,6 +107,8 @@ mixin EnUi on WordingBase, EnCommon {
   @override
   String get undoButton => 'Undo';
   @override
+  String get xModeButton => 'X mode';
+  @override
   String get closeButton => 'Close';
   @override
   String get zoomResetButton => 'Show the whole grid';
@@ -155,27 +157,58 @@ mixin EnUi on WordingBase, EnCommon {
   @override
   String get objectsHeading => 'Objects';
   @override
-  String objectSits(String object) => 'Someone can be on it.';
+  String objectSits(String object, {Mode mode = Mode.detective}) =>
+      // The cats' card (owner, 2026-12-04, "Approve all"): "in" for the
+      // kinds a cat is in (GEN-070, [enInKinds]).
+      mode == Mode.cat
+      ? 'A cat can be ${enInKinds.contains(object) ? 'in' : 'on'} it.'
+      : 'Someone can be on it.';
   @override
-  String objectBlocks(String object) =>
-      'It fills its square: nobody can be there.';
+  String objectBlocks(
+    String object, {
+    int squares = 1,
+    int? most,
+    Mode mode = Mode.detective,
+  }) {
+    // One sentence, the size in it (owner, 2026-12-04, problem 76).
+    final fills = most != null && most != squares
+        ? 'all its squares ($squares or $most)'
+        : switch (squares) {
+            1 => 'its square',
+            2 => 'both its squares',
+            _ => 'all $squares of its squares',
+          };
+    final nobody = mode == Mode.cat ? 'no cat' : 'nobody';
+    return 'It fills $fills: $nobody can be there.';
+  }
+
   @override
   String objectCovers(
     String object,
     int squares, {
     int? most,
     bool sit = true,
+    Mode mode = Mode.detective,
   }) {
     final many = most == null || most == squares
         ? '$squares'
         : '$squares or $most';
+    final it = name(NameKind.object, object);
+    if (!sit) return 'It covers $many squares.';
+    if (mode == Mode.cat) {
+      // The owner's wording for the cats (2026-12-04, "Approve all").
+      final on = enInKinds.contains(object) ? 'in' : 'on';
+      final other = squares == 2 && (most == null || most == 2)
+          ? 'other square'
+          : 'other squares';
+      return 'It covers $many squares. If a cat is on one of the squares, it '
+          'is "$on" the $it, not "beside" the $it\'s $other.';
+    }
     // The owner's wording of 2026-12-01 for the bed, with each object's
     // own name.
-    final it = name(NameKind.object, object);
-    return 'It covers $many squares.'
-        '${sit ? ' If someone is standing on one of the squares, it is '
-                  'considered "on" the $it, not "beside" the adjacent $it '
-                  'square.' : ''}';
+    return 'It covers $many squares. If someone is standing on one of the '
+        'squares, it is considered "on" the $it, not "beside" the adjacent '
+        '$it square.';
   }
 
   // ---- lessons ------------------------------------------------------

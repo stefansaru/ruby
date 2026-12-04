@@ -35,11 +35,13 @@ const Map<String, Place> plAreas = <String, Place>{
   'Sea': Place('Morze', 'w', 'morzu'),
   'Pier': Place('Molo', 'na', 'molo'),
   'Cafe': Place('Kawiarnia', 'w', 'kawiarni'),
-  'Dunes': Place('Wydmy', 'na', 'wydmach'),
-  'Rocks': Place('Skały', 'na', 'skałach'),
+  // Problem 80 (2026-12-04): no area shares a word with an object of its
+  // place (agent draft, TODO 142).
+  'Dunes': Place('Pagórki', 'na', 'pagórkach'),
+  'Rocks': Place('Brzeg', 'na', 'brzegu'),
   // forest
   'Clearing': Place('Polana', 'na', 'polanie'),
-  'Pines': Place('Sosny', 'wśród', 'sosen'),
+  'Pines': Place('Bór', 'w', 'borze'),
   'Lake': Place('Jezioro', 'na', 'jeziorze'),
   // A hut in the forest ("chata"), a room on the ship ("kajuta"). Until
   // 2026-12-01 both were "kwatera", the one word not wrong in either.
@@ -82,7 +84,7 @@ const Map<String, Place> plAreas = <String, Place>{
   'Bow': Place('Dziób', 'na', 'dziobie'),
   // camp
   'Fire Ring': Place('Palenisko', 'przy', 'palenisku'),
-  'Tents': Place('Namioty', 'wśród', 'namiotów'),
+  'Tents': Place('Obozowisko', 'na', 'obozowisku'),
   'Woods': Place('Las', 'w', 'lesie'),
   // hotel
   'Lobby': Place('Hol', 'w', 'holu'),
@@ -93,7 +95,7 @@ const Map<String, Place> plAreas = <String, Place>{
   // park
   'Lawn': Place('Trawnik', 'na', 'trawniku'),
   'Playground': Place('Plac zabaw', 'na', 'placu zabaw'),
-  'Rose Garden': Place('Ogród róż', 'w', 'ogrodzie róż'),
+  'Rose Garden': Place('Ogród', 'w', 'ogrodzie'),
   // museum
   'Gallery': Place('Galeria', 'w', 'galerii'),
   'Dino Room': Place('Dinozaury', 'wśród', 'dinozaurów'),
@@ -108,7 +110,7 @@ const Map<String, Place> plAreas = <String, Place>{
   'Paint Room': Place('Malarnia', 'w', 'malarni'),
   'Wrapping Room': Place('Pakowalnia', 'w', 'pakowalni'),
   'Store Room': Place('Magazyn', 'w', 'magazynie'),
-  'Mail Room': Place('Poczta', 'na', 'poczcie'),
+  'Mail Room': Place('Sortownia', 'w', 'sortowni'),
   'Break Room': Place('Świetlica', 'w', 'świetlicy'),
   'Loading Bay': Place('Rampa', 'na', 'rampie'),
   // stable
@@ -124,7 +126,7 @@ const Map<String, Place> plAreas = <String, Place>{
   'Bakery': Place('Piekarnia', 'w', 'piekarni'),
   'Post Office': Place('Poczta', 'na', 'poczcie'),
   'Ice Rink': Place('Lodowisko', 'na', 'lodowisku'),
-  'Snowy Lane': Place('Śnieżna uliczka', 'na', 'śnieżnej uliczce'),
+  'Snowy Lane': Place('Uliczka', 'na', 'uliczce'),
   'Inn': Place('Gospoda', 'w', 'gospodzie'),
   // office
   'Open Office': Place('Biuro', 'w', 'biurze'),
@@ -149,7 +151,7 @@ const Map<String, Place> plAreas = <String, Place>{
   'Entrance': Place('Wejście', 'przy', 'wejściu'),
   'Commentary Box': Place('Kabina', 'w', 'kabinie'),
   // flats
-  'Stairwell': Place('Schody', 'na', 'schodach'),
+  'Stairwell': Place('Podest', 'na', 'podeście'),
   'Flat 1': Place('Mieszkanie 1', 'w', 'mieszkaniu 1'),
   'Flat 2': Place('Mieszkanie 2', 'w', 'mieszkaniu 2'),
   'Laundry': Place('Pralnia', 'w', 'pralni'),
@@ -217,7 +219,7 @@ const Map<String, Place> plAreas = <String, Place>{
   // wintertown
   'Christmas Market': Place('Jarmark', 'na', 'jarmarku'),
   'Town Hall': Place('Ratusz', 'w', 'ratuszu'),
-  'Clock Square': Place('Plac z zegarem', 'na', 'placu z zegarem'),
+  'Clock Square': Place('Rynek', 'na', 'rynku'),
   'Toy Shop': Place('Sklep z zabawkami', 'w', 'sklepie z zabawkami'),
   'Chocolate Shop': Place('Czekoladziarnia', 'w', 'czekoladziarni'),
   'Snowy Park': Place('Śnieżny park', 'w', 'śnieżnym parku'),
@@ -232,7 +234,7 @@ const Map<String, Place> plAreas = <String, Place>{
   'Station Hall': Place('Dworzec', 'na', 'dworcu'),
   // ski
   'Slope': Place('Stok', 'na', 'stoku'),
-  'Ski Lift': Place('Wyciąg', 'przy', 'wyciągu'),
+  'Ski Lift': Place('Stacja', 'na', 'stacji'),
   'Chalet': Place('Schronisko', 'w', 'schronisku'),
   'Rental Hut': Place('Wypożyczalnia', 'w', 'wypożyczalni'),
   'Sun Terrace': Place('Taras', 'na', 'tarasie'),
@@ -257,7 +259,7 @@ const Map<String, Place> plAreas = <String, Place>{
   'Back Yard': Place('Podwórze', 'na', 'podwórzu'),
   'Cafe Room': Place('Sala kawiarni', 'w', 'sali kawiarni'),
   'Carol Hall': Place('Sala kolęd', 'w', 'sali kolęd'),
-  'Fire Escape': Place('Schody pożarowe', 'na', 'schodach pożarowych'),
+  'Fire Escape': Place('Wyjście', 'przy', 'wyjściu'),
   'Pine Forest': Place('Bór', 'w', 'borze'),
   'Reading Nook': Place('Kącik czytelniczy', 'w', 'kąciku czytelniczym'),
   'Nap Room': Place('Pokój drzemki', 'w', 'pokoju drzemki'),

@@ -4,7 +4,7 @@
   py -3 tool/convert_sounds.py --check    only say what is there and what is missing
 
 The owner makes the effects (docs/features/Sound.md has the list and the
-prompts are in output/prompts/sfx_prompts.txt) and saves them in sounds/ at
+prompts are in output/prompts/all_sfx_prompts.txt) and saves them in sounds/ at
 the root of the repository under the effect's name, in whatever format the
 generator gives: sounds/place.mp3, sounds/hint_open.wav ...
 

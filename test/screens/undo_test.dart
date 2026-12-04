@@ -1,10 +1,9 @@
-// The play screen's round of 2026-12-02 (owner): a press held and dragged
-// crosses every square it passes, or erases when it began on a cross
-// (APP-GAM-017); the undo arrow takes back placements, lifts, crosses, a
-// whole stroke at once and Start again, and is off when there is nothing
-// to take back (APP-GAM-005); the bar reads [back][start again] title
-// [undo][hint][menu] (APP-UX-012).
-import 'package:flutter/gestures.dart';
+// The play screen's round of 2026-12-02 (owner), as changed on 2026-12-04:
+// in X mode a drag crosses every square it passes, or erases when it began
+// on a cross (APP-GAM-017); the undo arrow takes back placements, lifts,
+// crosses, a whole stroke at once and Start again, and is off when there is
+// nothing to take back (APP-GAM-005); the bar reads back, start again, X,
+// undo, hint, menu at equal distances, with no title (APP-UX-012).
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:ruby/data/cases.dart';
@@ -12,6 +11,7 @@ import 'package:ruby/engine/case_text.dart';
 import 'package:ruby/engine/model.dart';
 import 'package:ruby/engine/session.dart';
 import 'package:ruby/engine/wording.dart';
+import 'package:ruby/screens/app_menu.dart';
 import 'package:ruby/screens/case_screen.dart';
 import 'package:ruby/services/progress.dart';
 import 'package:ruby/services/store.dart';
@@ -68,22 +68,17 @@ Future<void> _undo(WidgetTester tester) async {
   await tester.pumpAndSettle();
 }
 
-/// Holds a finger on [from] past a long press, drags it over [over] one
-/// square at a time and lifts it.
+/// Turns X mode on, drags a finger from [from] over [over] one square at a
+/// time, lifts it and turns X mode off again (owner, 2026-12-04).
 Future<void> _stroke(
   WidgetTester tester,
   CaseDef c,
   int from,
   List<int> over,
 ) async {
-  final finger = await tester.startGesture(squareCentre(tester, c, from));
-  await tester.pump(kLongPressTimeout + const Duration(milliseconds: 100));
-  for (final cell in over) {
-    await finger.moveTo(squareCentre(tester, c, cell));
-    await tester.pump();
-  }
-  await finger.up();
-  await tester.pumpAndSettle();
+  await setXMode(tester, on: true);
+  await dragCrosses(tester, c, from, over);
+  await setXMode(tester, on: false);
 }
 
 /// A row of the grid with at least [n] empty squares a person could
@@ -106,7 +101,7 @@ List<int> _freeRow(CaseDef c, int n) {
 void main() {
   setUp(() => Progress.init(MemoryStore()));
 
-  testWidgets('APP-GAM-017 a press held and dragged crosses every empty '
+  testWidgets('APP-GAM-017 in X mode a drag crosses every empty '
       'square it passes; begun on a cross it erases; a tap stays a tap', (
     tester,
   ) async {
@@ -185,32 +180,58 @@ void main() {
     expect(tester.takeException(), isNull);
   });
 
-  testWidgets('APP-UX-012 the bar reads back, start again, the title, then '
-      'undo, hint and the menu', (tester) async {
-    tester.view.physicalSize = const Size(360, 780);
-    tester.view.devicePixelRatio = 1;
-    addTearDown(tester.view.reset);
-    final (text, c) = _oneGrid();
-    await _open(tester, text);
-    final bar = find.byType(AppBar);
-    Rect of(Finder f) =>
-        tester.getRect(find.descendant(of: bar, matching: f).first);
-    final back = of(find.byType(BackButton));
-    final restart = of(find.byTooltip(words.restartButton));
-    final title = of(find.text(words.caseTitle(c.id, c.title)));
-    final undo = of(find.byTooltip(words.undoButton));
-    final hint = of(find.byTooltip(words.hintButton));
-    final menu = of(find.byTooltip(words.menuLabel));
-    expect(back.right, lessThanOrEqualTo(restart.left + 0.5));
-    expect(restart.right, lessThanOrEqualTo(title.left + 0.5));
-    expect(title.right, lessThanOrEqualTo(undo.left + 0.5));
-    expect(undo.right, lessThanOrEqualTo(hint.left + 0.5));
-    expect(hint.right, lessThanOrEqualTo(menu.left + 0.5));
-    expect(menu.right, lessThanOrEqualTo(360));
-    // All on one line, and each keeps its 48 pixels of touch.
-    for (final r in <Rect>[back, restart, undo, hint]) {
-      expect(r.center.dy, closeTo(hint.center.dy, 1));
-      expect(r.width, greaterThanOrEqualTo(40));
-    }
-  });
+  for (final width in <double>[360, 411]) {
+    testWidgets('APP-UX-012 the bar reads back, start again, X, undo, hint '
+        'and the menu at equal distances, with no title, ${width.toInt()} '
+        'wide (owner, 2026-12-04)', (tester) async {
+      tester.view.physicalSize = Size(width, 780);
+      tester.view.devicePixelRatio = 1;
+      addTearDown(tester.view.reset);
+      final (text, c) = _oneGrid();
+      await _open(tester, text);
+      final bar = find.byType(AppBar);
+      Rect of(Finder f) =>
+          tester.getRect(find.descendant(of: bar, matching: f).first);
+      // The whole button, its 48 pixels of touch, not its tooltip's box.
+      Rect button(String tip) => of(
+        find.ancestor(
+          of: find.byTooltip(tip),
+          matching: find.byType(IconButton),
+        ),
+      );
+      final buttons = <Rect>[
+        of(find.byType(BackButton)),
+        button(words.restartButton),
+        button(words.xModeButton),
+        button(words.undoButton),
+        button(words.hintButton),
+        of(find.byType(AppMenu)),
+      ];
+      // No title in the bar (it shows under it when the bar is tapped).
+      expect(
+        find.descendant(
+          of: bar,
+          matching: find.text(words.caseTitle(c.id, c.title)),
+        ),
+        findsNothing,
+      );
+      // In order, on one line, each with its 48 pixels of touch, and the
+      // same room between every two and at both ends.
+      final gaps = <double>[buttons.first.left];
+      for (var i = 0; i < buttons.length; i++) {
+        expect(buttons[i].center.dy, closeTo(buttons.first.center.dy, 1));
+        expect(
+          buttons[i].width,
+          greaterThanOrEqualTo(48),
+          reason: 'button $i',
+        );
+        if (i > 0) gaps.add(buttons[i].left - buttons[i - 1].right);
+      }
+      gaps.add(width - buttons.last.right);
+      for (final gap in gaps) {
+        expect(gap, greaterThan(0));
+        expect(gap, closeTo(gaps.first, 1));
+      }
+    });
+  }
 }

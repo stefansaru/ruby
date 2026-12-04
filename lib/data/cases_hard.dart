@@ -309,7 +309,7 @@ solution A=1:2:2 B=1:3:1 C=1:7:5 D=1:4:4 E=1:1:7 F=1:5:6 V=1:6:3
 ''',
   '''
 case hard-007
-title The Lost Gold Coin in the Engine
+title The Spare Gold Coin in the Second Class
 setting train
 area A Sleeper
 area B Second Class
@@ -362,49 +362,50 @@ title The Glittering Diamond Ring in the Galley
 setting ship
 area A Hold
 area B Deck
-area C Bow
-area D Galley
-area E Bridge
-area F Cabin
+area C Cabin
+area D Bridge
+area E Galley
+area F Bow
 kind k block crate
-kind j block cargo pallet
-kind c sit chair
-kind l block barrel
-kind i block kitchen worktop
-kind t block table
+kind p sit rope coil
 kind b sit bed
+kind r sit rug
+kind t block table
+kind i block kitchen worktop
+kind c sit chair
 grid Ship 7 7
-D.. E.. F.. F.. F.. F.. Fb3
-D.. Et. F.. F.. F.. F.. Fb3
-Di2 Di2 F.. F.. F.. Fc. B..
-D.. D.. C.. C.. B.. B.. B..
-D.. A.. A.. Cl. B.. B.. Bc.
-A.. Aj1 A.. Ak. A.. Bc. B..
-A.. Aj1 A.. A.. A.. A.. Ak.
-person A Adam m hat,scarf
-person B Ben m hat
-person C Cora f hat,scarf
-person D Dan m glasses
-person E Eli m glasses
-person F Faye f hat,glasses
-silent V Viola f
-clue A is in D
-clue A is row 1
-clue B only on c
-clue C dir F 1 0
-clue D is in C|D
-clue D is not beside l
-clue E others glasses 1
-clue E is not beside k
-clue F is line col i
-extra B is col 6
-extra C is line row c
-extra C is in B|D
-extra D is areacorner
-extra E is in A|D
-extra F is line col t
-extra F is in A|E
-solution A=1:1:1 B=1:3:6 C=1:6:7 D=1:4:3 E=1:7:5 F=1:5:2 V=1:2:4
+D.. Dt. B.. Bp. Cr. C.. C..
+E.. D.. B.. B.. C.. C.. C..
+E.. Dt. A.. A.. C.. C.. C..
+Ei2 D.. D.. Ak. Ak. C.. Cb1
+Ei2 E.. E.. A.. F.. F.. Cb1
+Et. E.. E.. E.. F.. Fc. C..
+E.. E.. E.. E.. F.. F.. Fc.
+person A Adam m scarf
+person B Bea f hat,glasses
+person C Cora f hat
+person D Dan m scarf
+person E Eva f scarf
+person F Finn m scarf
+silent V Vicky f
+clue A dir F -1 0
+clue A is corner
+clue B is beside b
+clue C is in D|F
+clue C offset F 2 *
+clue D notwith A
+clue D is line row k
+clue E is not beside i
+clue F is not beside k
+clue F is in A|B
+extra A is in C|D
+extra B is col 7
+extra C is in C|F
+extra D is in C
+extra E is in D|E
+extra E is in E
+extra F is col 3
+solution A=1:1:1 B=1:6:7 C=1:5:5 D=1:4:6 E=1:7:4 F=1:3:3 V=1:2:2
 ''',
   '''
 case hard-009
@@ -969,57 +970,50 @@ solution A=1:2:2 B=1:5:5 C=1:4:3 D=1:3:6 E=1:7:7 F=1:1:1 V=1:6:4
 ''',
   '''
 case hard-020
-title The Charming Piggy Bank in the Bridge
+title The Charming Piggy Bank in the Cabin
 setting ship
-area A Bridge
+area A Bow
 area B Galley
 area C Hold
-area D Bow
-area E Cabin
+area D Cabin
+area E Bridge
 area F Deck
 kind h sit corner bench
 kind i block kitchen worktop
-kind l block barrel
 kind c sit chair
+kind k block crate
 kind b sit bed
-kind t block table
-kind a sit lifeboat
+kind l block barrel
 grid Ship 7 7
-A.. A.. Dc. Dl. D.. D.. F..
-A.. A.. D.. D.. D.. Dl. F..
-A.. A.. D.. D.. B.. Fa4 Fa4
-A.. Ah1 Ah1 B.. Bi2 Cl. F..
-A.. Ah1 A.. Et. Bi2 C.. C..
-E.. E.. E.. E.. E.. C.. C..
-Eb3 Eb3 E.. E.. E.. Et. Cl.
-open Ship 1 2 E door
-open Ship 3 5 E door
-open Ship 4 5 E door
-open Ship 5 3 E door
-open Ship 6 6 W door
-person A Adam m
-person B Bea f
-person C Carl m scarf
-person D Dana f hat,glasses
-person E Eva f scarf
-person F Faye f hat,glasses,scarf
-silent V Vera f
-clue A is row 7
-clue B offset A * 3
-clue B is in B|F
-clue B others f 1
-clue C is in C|D
-clue C is line col c
-clue D is front door
-clue E is not beside h
-clue F with E
-clue F only on h
-extra A is line row b
-extra D is in E|F
-extra E is in A
-extra E is line col b
-extra F is col 2
-solution A=1:7:4 B=1:4:7 C=1:2:3 D=1:3:6 E=1:1:1 F=1:5:2 V=1:6:5
+F.. F.. F.. F.. F.. A.. A..
+Fl. C.. C.. Ah1 Ah1 A.. A..
+C.. Ck. Ck. E.. Ah1 A.. A..
+E.. E.. E.. E.. E.. B.. B..
+D.. Db3 Db3 E.. Ec. Bi2 Bi2
+D.. D.. E.. Eh4 B.. B.. B..
+D.. D.. Eh4 Eh4 Bc. B.. B..
+person A Anna f glasses
+person B Ben m scarf
+person C Cora f glasses
+person D Dana f
+person E Eli m hat
+person F Finn m scarf
+silent V Val m
+clue A offset D 3 *
+clue A only beside c
+clue B is in C|E
+clue C is in A
+clue C is line row l
+clue D notwith E
+clue E only on c
+clue F is col 2
+extra A is line row c
+extra B is in A|C
+extra C is on h
+extra D is line col i
+extra D is beside i
+extra F is in E|F
+solution A=1:7:6 B=1:3:1 C=1:2:4 D=1:4:7 E=1:5:5 F=1:1:2 V=1:6:3
 ''',
   '''
 case hard-021
@@ -1604,57 +1598,61 @@ solution A=1:8:6 B=1:4:5 C=1:1:2 D=1:5:7 E=1:3:1 F=1:2:3 G=1:7:4 V=1:6:8
 ''',
   '''
 case hard-032
-title The Forgotten Wallet in the Bow
+title The Forgotten Wallet in the Bridge
 setting ship
-area A Cabin
-area B Galley
+area A Galley
+area B Bow
 area C Deck
 area D Hold
 area E Bridge
-area F Bow
-kind b sit bed
+area F Cabin
 kind i block kitchen worktop
+kind n sit long bench
 kind l block barrel
-kind t block table
-kind a sit lifeboat
+kind p sit rope coil
+kind m block cargo net
+kind j block cargo pallet
+kind k block crate
 kind c sit chair
+kind b sit bed
 grid Ship 8 8
-B.. Bi2 B.. F.. F.. Fc. F.. F..
-B.. Bi2 D.. Fc. F.. F.. F.. Fa3
-B.. B.. D.. Dl. D.. F.. F.. Fa3
-Cl. C.. D.. D.. Dl. F.. F.. F..
-E.. D.. D.. D.. D.. F.. F.. F..
-E.. E.. E.. E.. D.. F.. A.. A..
-E.. E.. E.. E.. E.. A.. Ab1 Ab1
-E.. Et. Et. E.. E.. A.. A.. A..
-person A Anna f hat
-person B Ben m
-person C Carl m
-person D Dan m
-person E Eli m
-person F Finn m
-person G Gina f hat
-silent V Vlad m
-clue A is row 4
-clue B is beside a
-clue C others m 0
-clue C is line col c
-clue C is not beside b
-clue D is in E|F
-clue D is line row l
-clue E with A
-clue F is col 1
-clue G is line row i
-clue G offset E * 1
-clue G notwith D
-clue * group hat not border
-extra A is in B|D
-extra B is line col a
-extra D is line col b
-extra E is line col t
-extra E is in A|D
+Bn2 Bn2 Bn2 B.. B.. B.. B.. B..
+B.. B.. Bl. B.. B.. B.. B.. B..
+E.. E.. B.. B.. B.. D.. Bl. B..
+Ec. E.. D.. D.. Dj4 Dj4 Bp. F..
+E.. D.. D.. Dk. D.. Ai1 A.. F..
+D.. D.. D.. D.. D.. Ai1 A.. Fb5
+D.. Dl. D.. D.. D.. A.. C.. Fb5
+D.. Dm3 Dm3 Dm3 D.. A.. Cl. C..
+person A Adam m hat,glasses
+person B Ben m hat,scarf
+person C Cora f scarf
+person D Dana f
+person E Eva f scarf
+person F Faye f
+person G Gina f hat,scarf
+silent V Vicky f
+clue A diag E
+clue B offset E 3 *
+clue C is line col p
+clue C is not border
+clue D others m 0
+clue D only beside k
+clue E is in D|F
+clue F others f 2
+clue G is beside l
+clue G is in C|E
+extra A is row 3
+extra A is in A|E
+extra B is beside i
+extra B is line row b
+extra C is line row l
+extra D is line row k
+extra E is line col m
+extra E is line row p
+extra F is line row i
 extra F is in D|E
-solution A=1:4:4 B=1:1:8 C=1:8:6 D=1:3:7 E=1:5:2 F=1:6:1 G=1:2:3 V=1:7:5
+solution A=1:3:2 B=1:7:6 C=1:2:7 D=1:5:5 E=1:4:3 F=1:6:1 G=1:8:8 V=1:1:4
 ''',
   '''
 case hard-033
@@ -1773,7 +1771,7 @@ solution A=1:8:5 B=1:3:3 C=1:7:6 D=1:5:7 E=1:1:1 F=1:6:4 G=1:2:8 V=1:4:2
 ''',
   '''
 case hard-035
-title The Charming Pocket Watch in the Cafe
+title The Charming Pocket Watch in the Rose Garden
 setting park
 area A Playground
 area B Lawn
@@ -2285,53 +2283,63 @@ solution A=1:4:2 B=1:3:6 C=1:8:5 D=1:6:8 E=1:1:7 F=1:7:4 G=1:5:1 V=1:2:3
 case hard-044
 title The Silver Crown in the Galley
 setting ship
-area A Cabin
-area B Galley
-area C Deck
+area A Hold
+area B Deck
+area C Galley
 area D Bridge
-area E Hold
-area F Bow
-kind b sit bed
-kind i block kitchen worktop
-kind t block table
-kind c sit chair
-kind k block crate
+area E Bow
+area F Cabin
 kind l block barrel
-kind n sit long bench
+kind h sit corner bench
+kind i block kitchen worktop
+kind c sit chair
+kind s block corner desk
+kind b sit bed
 grid Ship 8 8
-C.. C.. C.. C.. Cc. D.. Dt. D..
-E.. E.. C.. Cc. D.. Dt. D.. D..
-E.. E.. E.. C.. B.. B.. Bt. B..
-Ek. E.. E.. C.. C.. B.. B.. Bi2
-El. Ek. C.. C.. Ck. F.. B.. Bi2
-E.. E.. F.. F.. Fn3 F.. A.. A..
-E.. F.. F.. Fc. Fn3 F.. Ab1 Ab1
-F.. F.. F.. Fc. Fn3 F.. A.. A..
+C.. C.. Cc. D.. D.. Bh1 B.. B..
+Ci2 C.. C.. Ds4 Ds4 Bh1 Bh1 B..
+Ci2 C.. C.. D.. Ds4 D.. B.. B..
+C.. C.. Ch3 D.. D.. D.. B.. B..
+C.. Ch3 Ch3 C.. Cc. A.. A.. A..
+C.. C.. C.. E.. E.. F.. F.. A..
+C.. C.. E.. Eh5 Eh5 Fb6 Fb6 Al.
+E.. E.. E.. E.. Eh5 F.. F.. F..
+open Ship 2 3 E door
+open Ship 3 7 W door
+open Ship 5 6 W door
+open Ship 5 7 N door
+open Ship 7 5 E door
 person A Adam m hat
-person B Bea f hat,glasses,scarf
-person C Carl m glasses
-person D Dan m
-person E Eva f glasses
-person F Faye f glasses
-person G Gus m hat
-silent V Vlad m
-clue A is in C
-clue A is col 1
-clue B is on b
-clue C offset B * -1
-clue D offset C * -2
-clue D is in F
-clue E is beside c
-clue F is line col c
-clue F is row 4
-clue G is in A|B
-extra C is line col b
-extra C is beside i
-extra D is not border
-extra E is in A|C
-extra E is line row c
-extra G is col 6
-solution A=1:1:1 B=1:7:8 C=1:5:7 D=1:6:5 E=1:2:3 F=1:4:4 G=1:3:6 V=1:8:2
+person B Bea f glasses,scarf
+person C Carl m
+person D Dana f hat,glasses
+person E Eli m
+person F Faye f
+person G Gina f
+silent V Victor m
+clue A is not in B
+clue B is in E
+clue C only beside s
+clue D offset G -1 *
+clue D is col 7
+clue E is line col h
+clue E is row 6
+clue F others glasses 1
+clue F is col 3
+clue G is front door
+clue G dir C 0 1
+clue * group glasses not border
+extra A is border
+extra A is in A|C
+extra B is on h
+extra B is line row b
+extra C is line col s
+extra C is not border
+extra D is in B|C
+extra E is in C
+extra F is line col c
+extra G is in A
+solution A=1:1:1 B=1:7:5 C=1:3:4 D=1:4:7 E=1:6:2 F=1:8:3 G=1:5:6 V=1:2:8
 ''',
   '''
 case hard-045
@@ -2963,56 +2971,54 @@ solution A=2:2:3 B=1:1:3 C=1:3:4 D=2:1:4 E=2:3:2 F=2:4:1 G=1:2:1 V=1:4:2
 case hard-056
 title The Forgotten Painting in the Cabin
 setting ship
-area A Bridge
-area B Bow
-area C Deck
-area D Cabin
+area A Bow
+area B Deck
+area C Bridge
+area D Galley
 area E Hold
-area F Galley
-kind c sit chair
+area F Cabin
 kind l block barrel
+kind t block table
+kind i block kitchen worktop
 kind k block crate
 kind b sit bed
-kind i block kitchen worktop
 grid Upper_Deck 4 4
-C.. C.. B.. B..
-C.. Ck. Bl. B..
-A.. Ac. B.. Bl.
-A.. A.. Ac. B..
+A.. Bl. B.. B..
+Al. A.. C.. Ct.
+Al. A.. C.. C..
+A.. A.. C.. C..
 grid Lower_Deck 4 4
-F.. F.. F.. F..
-F.. Fi2 Fi2 F..
-D.. E.. El. Db1
-D.. D.. D.. Db1
-person A Adam m
-person B Ben m
-person C Cora f
-person D Dana f
+E.. E.. Di1 Di1
+E.. E.. D.. D..
+E.. Ek. Fb2 Fb2
+E.. Ek. F.. F..
+person A Anna f
+person B Bea f
+person C Carl m
+person D Dan m
 person E Eva f
-person F Finn m
+person F Faye f
 person G Gus m
 silent V Vera f
-clue A is not beside c
-clue B is in A|F
-clue B offset G 1 *
-clue C samegrid G
-clue D with F
-clue E dir C 1 0
-clue F is beside l x2
-clue G is col 4
-clue * group m border
-extra A is in A|B
-extra A is in A|C
-extra B only beside i
-extra C is line col i
-extra C is line row b
-extra D is grid Upper_Deck
-extra D is in B|D
-extra E is in D|E
-extra E is in C|D
-extra G is in B|F
-extra G is line col b
-solution A=1:4:1 B=2:2:1 C=2:3:2 D=1:1:3 E=2:4:3 F=1:2:4 G=2:1:4 V=1:3:2
+clue A is in B
+clue B offset F * -2
+clue C others m 0
+clue D samepos G
+clue E is in B|C
+clue F others any 1
+clue F samepos E
+clue G with B
+extra B is in A|E
+extra B is in E|F
+extra C only beside b
+extra D is beside l
+extra D is in A|D
+extra E is in A|C
+extra E is row 3
+extra F only on b
+extra G is in E
+extra G is line col k
+solution A=1:1:4 B=2:1:1 C=2:4:4 D=1:2:2 E=1:3:3 F=2:3:3 G=2:2:2 V=1:4:1
 ''',
   '''
 case hard-057
@@ -3612,46 +3618,46 @@ solution A=1:1:4 B=2:1:2 C=2:3:4 D=1:4:1 E=1:2:3 F=2:2:1 G=1:3:2 V=2:4:3
 case hard-068
 title The Lost Diamond Ring in the Hold
 setting ship
-area A Galley
-area B Bow
-area C Hold
-area D Deck
-area E Bridge
-area F Cabin
+area A Hold
+area B Galley
+area C Bow
+area D Bridge
+area E Cabin
+area F Deck
+kind l block barrel
 kind i block kitchen worktop
 kind c sit chair
-kind l block barrel
-kind h sit corner bench
 kind t block table
 kind b sit bed
-kind r sit rug
+kind h sit corner bench
 grid Ship 6 8
-A.. A.. A.. F.. F.. F.. F.. F..
-A.. A.. Ai1 Fb3 Fb3 F.. F.. Fr.
-Dh2 A.. Ai1 Ac. F.. C.. C.. C..
-Dh2 Dh2 D.. F.. F.. Fr. Cl. C..
-D.. D.. D.. D.. B.. Bl. B.. C..
-D.. B.. B.. B.. B.. Bl. E.. Et.
-person A Anna f glasses
-person B Ben m scarf
-person C Cora f
-person D Dana f
-person E Eli m glasses,scarf
-silent V Vanda f
-clue A is on b
-clue A dir D 1 0
-clue B is in B|F
-clue C is border
-clue C is line row h
-clue D alonewith A B
-clue D is col 4
-clue E is not in D
-clue E is line col h
-extra B is line row l
-extra B is in C|F
-extra D is in E|F
-extra E is col 2
-solution A=1:2:5 B=1:4:6 C=1:3:8 D=1:1:4 E=1:6:2 V=1:5:7
+E.. E.. D.. D.. D.. A.. A.. Al.
+Eb3 Eb3 E.. D.. Dt. A.. A.. A..
+F.. F.. F.. C.. D.. Bi2 B.. Bi1
+F.. F.. Cc. C.. Dt. Bi2 B.. Bi1
+F.. Fh4 C.. C.. B.. B.. B.. B..
+Fh4 Fh4 C.. C.. Cc. B.. B.. B..
+person A Adam m glasses
+person B Ben m hat
+person C Cora f glasses
+person D Dan m hat,scarf
+person E Eva f hat,glasses,scarf
+silent V Val m
+clue A is not in C
+clue B dir D -1 -1
+clue B is beside l
+clue C offset D 3 *
+clue C only on h
+clue D is not on c
+clue E is in D|E
+extra A is in B|D
+extra A is in B|F
+extra C is col 2
+extra D is in A|D
+extra D is line row b
+extra E is line col c
+extra E is beside t
+solution A=1:6:6 B=1:1:7 C=1:5:2 D=1:2:8 E=1:3:5 V=1:4:1
 ''',
   '''
 case hard-069
@@ -4159,46 +4165,49 @@ solution A=1:1:6 B=1:5:8 C=1:6:4 D=1:3:3 E=1:2:2 V=1:4:5
 ''',
   '''
 case hard-080
-title The Old Piggy Bank in the Cabin
+title The Old Piggy Bank in the Deck
 setting ship
-area A Bow
+area A Galley
 area B Bridge
-area C Galley
-area D Cabin
-area E Hold
-area F Deck
+area C Cabin
+area D Bow
+area E Deck
+area F Hold
+kind e block corner counter
 kind c sit chair
-kind t block table
-kind i block kitchen worktop
 kind b sit bed
 kind r sit rug
-kind l block barrel
+kind h sit corner bench
+kind a block anchor winch
+kind k block crate
 grid Ship 6 8
-B.. B.. Fc. F.. D.. D.. D.. D..
-B.. Bt. Bt. F.. Fc. Dr. D.. D..
-E.. E.. B.. F.. D.. D.. D.. C..
-E.. El. B.. D.. Db2 Db2 D.. C..
-El. E.. B.. A.. D.. D.. C.. C..
-E.. E.. Ac. A.. D.. Dr. Ci1 Ci1
-person A Adam m hat
+Bc. B.. B.. B.. B.. A.. A.. A..
+C.. B.. Bc. B.. Ae1 A.. A.. E..
+C.. Cr. C.. B.. Ae1 Ae1 A.. E..
+C.. Cb2 Cb2 C.. D.. A.. A.. Ea.
+Fk. F.. F.. D.. D.. D.. Dh3 E..
+F.. D.. D.. D.. D.. Dh3 Dh3 D..
+person A Adam m
 person B Ben m
-person C Cora f hat,glasses
-person D Dana f glasses,scarf
-person E Eli m
-silent V Val m
-clue A is not in D
-clue A is col 5
-clue B is line row l
-clue B is col 3
-clue C is in A|C
-clue D only beside l
-clue E dir B 1 -1
-extra C is areacorner
-extra C is line col i
-extra D is border
-extra E is in E
-extra E is row 6
-solution A=1:2:5 B=1:5:3 C=1:3:8 D=1:4:1 E=1:6:2 V=1:1:4
+person C Cora f hat,scarf
+person D Dana f hat,scarf
+person E Eva f hat,scarf
+silent V Victor m
+clue A others m 0
+clue B is beside e x2
+clue C offset A 2 *
+clue C is col 3
+clue D is line row e
+clue E with C
+clue E is not on h
+clue * count 1 on c
+extra A is col 2
+extra A is in B|C
+extra C is in C|D
+extra D is in A|B
+extra D is in B
+extra E is in D
+solution A=1:4:2 B=1:2:6 C=1:6:3 D=1:3:4 E=1:5:5 V=1:1:1
 ''',
   '''
 case hard-081
@@ -4775,58 +4784,58 @@ solution A=1:1:5 B=1:8:3 C=1:5:8 D=1:3:7 E=1:7:4 F=1:4:1 G=1:6:2 V=1:2:6
 ''',
   '''
 case hard-092
-title The Peculiar Wallet in the Cabin
+title The Peculiar Wallet in the Bridge
 setting ship
-area A Bow
-area B Bridge
-area C Hold
-area D Cabin
-area E Deck
-area F Galley
-kind a sit lifeboat
-kind c sit chair
+area A Galley
+area B Hold
+area C Deck
+area D Bridge
+area E Bow
+area F Cabin
+kind e block corner counter
 kind k block crate
-kind j block cargo pallet
+kind l block barrel
+kind s block corner desk
+kind c sit chair
 kind b sit bed
-kind t block table
-kind n sit long bench
-kind i block kitchen worktop
 grid Ship 8 8
-A.. Aa1 Aa1 C.. Ck. C.. Dt. ---
-A.. A.. C.. C.. C.. Ck. D.. D..
-A.. A.. C.. C.. C.. C.. D.. D..
-E.. En4 E.. E.. C.. Cj2 D.. Db3
-Ek. En4 E.. E.. C.. Cj2 D.. Db3
-E.. En4 E.. E.. C.. C.. D.. D..
---- Fi5 Fi5 B.. B.. B.. D.. D..
---- --- F.. F.. B.. Bc. Bc. B..
-person A Adam m
-person B Ben m
+C.. C.. Cl. B.. B.. D.. --- ---
+Cl. C.. C.. B.. B.. D.. D.. ---
+C.. E.. E.. B.. Bk. Ds2 Ds2 D..
+E.. Ec. E.. B.. Bk. D.. Ds2 D..
+Ec. E.. E.. Bl. B.. D.. D.. D..
+A.. A.. A.. B.. B.. Dc. D.. D..
+A.. A.. A.. Ae1 F.. D.. D.. D..
+A.. A.. Ae1 Ae1 Fb3 Fb3 F.. ---
+open Ship 1 4 N window
+open Ship 8 7 S window
+person A Anna f
+person B Bea f
 person C Carl m
-person D Dana f
+person D Dan m
 person E Eli m
-person F Faye f
-person G Gina f
-silent V Vlad m
-clue A diag D
-clue A is row 4
-clue B only beside j
-clue C dir A -1 1
-clue D is col 4
-clue E dir F -1 1
-clue F is beside n
-clue F others f 1
-clue G is on c
-extra A is in D|E
-extra B is line col c
-extra C is line col b
-extra C is in D|F
-extra D is in E
-extra D is line row j
-extra E is in A|E
-extra E is line col n
-extra F is beside k
-solution A=1:4:3 B=1:3:6 C=1:2:8 D=1:5:4 E=1:1:2 F=1:6:1 G=1:8:7 V=1:7:5
+person F Finn m
+person G Gus m
+silent V Vera f
+clue A others m 0
+clue B offset G 1 *
+clue B is beside s
+clue C is line col e
+clue C is row 6
+clue D is in B|C
+clue D others m 1
+clue E is front window
+clue F is col 1
+clue G is line row k
+clue G offset A * -2
+clue * group f border
+extra A is line row l
+extra A is in D|F
+extra B is line row s
+extra D is in B|F
+extra F is in B|E
+extra G is in B|D
+solution A=1:1:6 B=1:4:8 C=1:6:3 D=1:2:5 E=1:8:7 F=1:5:1 G=1:3:4 V=1:7:2
 ''',
   '''
 case hard-093
@@ -5167,7 +5176,7 @@ solution A=1:8:8 B=1:5:6 C=1:3:5 D=1:7:3 E=1:2:2 F=1:4:1 G=1:6:4 V=1:1:7
 ''',
   '''
 case hard-099
-title The Little Key in the Clearing
+title The Little Key in the Path
 setting forest
 area A Cave
 area B Clearing

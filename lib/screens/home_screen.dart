@@ -1,3 +1,4 @@
+import 'dart:async';
 import 'dart:math' as math;
 
 import 'package:flutter/material.dart';
@@ -21,6 +22,7 @@ import '../widgets/ui_art.dart';
 import 'app_menu.dart';
 import 'app_theme.dart';
 import 'case_screen.dart';
+import 'splash_screen.dart';
 
 /// The main page (APP-UX-017; owner, 2026-12-02: "3 big doors"): the
 /// game's name, the menu, and a door for each mode, Detective, Cats and
@@ -45,20 +47,23 @@ class HomeScreen extends StatefulWidget {
   /// room the doors leave ("Spread to fill the screen"; [spread]).
   static const double doorGap = 28;
 
-  /// The page's room round the doors.
-  static const EdgeInsets margin = EdgeInsets.fromLTRB(16, 15, 16, 19);
+  /// The page's room at the sides of the doors; above and below, the
+  /// room is the first and last of the four equal gaps ([spread]).
+  static const EdgeInsets margin = EdgeInsets.symmetric(horizontal: 16);
 
   /// The height of each door and of each gap on a page [height] tall
   /// (owner, 2026-12-04, night: "there should be a even bigger gap between
   /// the Detective / Cats and christmas buttons" -> "Spread to fill the
   /// screen"; APP-UX-017): the doors at their own height and the rest in
   /// the gaps, equal; on a page too short for gaps of [doorGap], the doors
-  /// shrink instead. Never a scroll.
+  /// shrink instead. Never a scroll. Since 2026-12-04 (owner: "Please make 4
+  /// equidistant spaces distributing evenly the 3 buttons") the gaps are
+  /// four: above the first door, between the doors, below the last.
   static ({double door, double gap}) spread(double height) {
     final n = doors.length;
-    final gap = (height - n * ModeDoor.height) / (n - 1);
+    final gap = (height - n * ModeDoor.height) / (n + 1);
     if (gap >= doorGap) return (door: ModeDoor.height, gap: gap);
-    return (door: (height - (n - 1) * doorGap) / n, gap: doorGap);
+    return (door: (height - (n + 1) * doorGap) / n, gap: doorGap);
   }
 
   /// The seed of the doors' sides, chosen once per launch (APP-UX-020:
@@ -84,6 +89,10 @@ class HomeScreen extends StatefulWidget {
 
   /// The settle: a door runs a little past its place and comes back.
   static const Curve settle = Cubic(0.2, 0.9, 0.3, 1.12);
+
+  /// The most the doors wait for their art (APP-UX-021): it loads in about
+  /// a second on a phone; a load that hangs must not keep the page empty.
+  static const Duration artWait = Duration(seconds: 4);
 
   /// How far door [index] still is from its place, as a share of the
   /// screen's width (1 off the screen, 0 in place, a little below 0 in the
@@ -159,6 +168,60 @@ class _HomeScreenState extends State<HomeScreen>
   ];
   bool started = false;
 
+  /// The phone asks for no animations: the doors are simply there.
+  bool still = false;
+
+  /// The doors have begun to land (or are there, [still]).
+  bool begun = false;
+
+  /// The art took longer than [HomeScreen.artWait]: the doors land anyway.
+  bool waitedEnough = false;
+  Timer? _artCap;
+
+  /// The doors may show (owner, 2026-12-04, problem 71: "3 blank boxes";
+  /// APP-UX-021): no splash is up, and the art has loaded (or failed, or
+  /// was waited for long enough). Never a door without its drawings.
+  bool get ready =>
+      !SplashScreen.showing.value && (waitedEnough || !Art.loading.value);
+
+  @override
+  void initState() {
+    super.initState();
+    SplashScreen.showing.addListener(_changed);
+    Art.loading.addListener(_changed);
+    if (Art.loading.value) {
+      _artCap = Timer(HomeScreen.artWait, () {
+        waitedEnough = true;
+        _changed();
+      });
+    }
+  }
+
+  void _changed() {
+    if (!mounted) return;
+    setState(() {});
+    _land();
+  }
+
+  /// Lands the doors once, when they may show.
+  void _land() {
+    if (begun || !started || !ready) return;
+    begun = true;
+    _artCap?.cancel();
+    if (still) {
+      // Nothing lands: no pops.
+      popped = HomeScreen.doors.length;
+      landing.value = 1;
+      return;
+    }
+    // After the frame that shows the doors away: the page may be built in
+    // the app's warm-up frame, whose time is not the clock's the ticker
+    // would then count from.
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (mounted) landing.forward();
+    });
+  }
+
   /// The doors whose pop was heard.
   int popped = 0;
 
@@ -175,23 +238,17 @@ class _HomeScreenState extends State<HomeScreen>
     super.didChangeDependencies();
     if (started) return;
     started = true;
-    // Once per page, not again on the way back from a list (APP-UX-020).
-    if (stillAt(context)) {
-      // Nothing lands: no pops.
-      popped = HomeScreen.doors.length;
-      landing.value = 1;
-    } else {
-      // After the first frame, which shows the doors away: the page may be
-      // built in the app's warm-up frame, whose time is not the clock's
-      // the ticker would then count from.
-      WidgetsBinding.instance.addPostFrameCallback((_) {
-        if (mounted) landing.forward();
-      });
-    }
+    // Once per page, not again on the way back from a list (APP-UX-020);
+    // once the art and the splash allow (APP-UX-021).
+    still = stillAt(context);
+    _land();
   }
 
   @override
   void dispose() {
+    SplashScreen.showing.removeListener(_changed);
+    Art.loading.removeListener(_changed);
+    _artCap?.cancel();
     landing.dispose();
     super.dispose();
   }
@@ -229,9 +286,13 @@ class _HomeScreenState extends State<HomeScreen>
                 child: SafeArea(
                   child: Padding(
                     padding: HomeScreen.margin,
-                    child: LayoutBuilder(
-                      builder: (context, room) =>
-                          _doors(context, art, room.maxWidth, room.maxHeight),
+                    // Laid out all along, shown once they may (APP-UX-021).
+                    child: Offstage(
+                      offstage: !ready,
+                      child: LayoutBuilder(
+                        builder: (context, room) =>
+                            _doors(context, art, room.maxWidth, room.maxHeight),
+                      ),
                     ),
                   ),
                 ),
@@ -251,7 +312,7 @@ class _HomeScreenState extends State<HomeScreen>
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: <Widget>[
         for (final (int i, Mode mode) in HomeScreen.doors.indexed) ...<Widget>[
-          if (i > 0) SizedBox(height: at.gap),
+          SizedBox(height: at.gap),
           SizedBox(
             height: at.door,
             child: AnimatedBuilder(
@@ -278,6 +339,7 @@ class _HomeScreenState extends State<HomeScreen>
             ),
           ),
         ],
+        SizedBox(height: at.gap),
       ],
     );
   }

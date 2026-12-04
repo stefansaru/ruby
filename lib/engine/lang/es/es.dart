@@ -66,9 +66,9 @@
 /// | to place | colocar | |
 /// | taken (row) | ocupada | |
 /// | ruled out | descartada | |
-/// | next to (no-touch rule) | en una casilla vecina a | |
+/// | next to (no-touch rule) | en una casilla contigua a | "contigua" since 2026-12-04 (review): diagonals count, unlike "junto a" |
 /// | it fits | encaja | |
-/// | tick, cross | visto verde, equis roja | "visto" since 2026-12-03: "marca" is the hint's mark |
+/// | tick, cross | marca verde, equis roja | owner, 2026-12-04: "marca verde", always with its colour ("visto verde" 2026-12-03 to 12-04) |
 /// | mark (of a hint) | marca | |
 /// | to cross out | tachar | |
 /// | wears a hat | lleva sombrero | "con sombrero", "sin gafas" |

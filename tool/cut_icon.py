@@ -64,9 +64,13 @@ ANYDPI = """<?xml version="1.0" encoding="utf-8"?>
   </foreground>
 </adaptive-icon>
 """
+# "paper" is the launch screen's colour (APP-UX-021, 2026-12-04: the game's
+# paper, #EBDFC7); this file is written whole, so it must carry it too (a cut
+# that dropped it broke the release build on 2026-12-04).
 COLORS = f"""<?xml version="1.0" encoding="utf-8"?>
 <resources>
     <color name="ic_launcher_background">{BACKGROUND}</color>
+    <color name="paper">#EBDFC7</color>
 </resources>
 """
 

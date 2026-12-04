@@ -57,6 +57,64 @@ const Map<String, String> enObjects = <String, String>{
   // chair"); "control desk" and "control console" are their ids. Proposed
   // copy.
   'driver seat': "driver's seat",
+  // No object name inside another (owner, 2026-12-04, problems 73 and 77:
+  // "I think bookshelf and bookcase are ambiguous. Maybe use "small
+  // bookshelf" and "wide bookcase" or similar"; a statement about a "bush"
+  // was read as the rose bush). The plain bush is drawn with red berries.
+  'bookshelf': 'small bookshelf',
+  'bookcase': 'wide bookcase',
+  'bush': 'berry bush',
+  // The Ship's deck things (owner, 2026-12-04, problem 79): a coil of rope
+  // and an anchor winch, read as "rope" and "anchor"; the ids keep the
+  // drawings' names.
+  'rope coil': 'rope',
+  'anchor winch': 'anchor',
+  // Problem 80 (owner, 2026-12-04, "Rename the object"; "Approve all"): no
+  // object shares a word with an area of its place. The kitchen worktop
+  // stood in the Kitchen, the pool table at the Pool; the ski lift is
+  // drawn as a chair lift (owner: "the ski-lift object becomes a chair
+  // lift in every language").
+  'kitchen worktop': 'worktop',
+  'pool table': 'billiard table',
+  'ski lift': 'chairlift',
+};
+
+/// Areas (`NameKind.area`) whose name is not their key (problem 80;
+/// owner, 2026-12-04, "Approve all", the list in
+/// output/translation/area_renames_final_2026-12-04.md): no area shares a
+/// word with an object of its place ("in the Rose Garden" and "beside a
+/// rose bush"). The key stays what cases, floors and the other languages
+/// store; every key here belongs to one place of the packs.
+const Map<String, String> enAreas = <String, String>{
+  'Dunes': 'Hills',
+  'Rocks': 'Shore',
+  'Sledge Hill': 'Slope',
+  'Snowy Yard': 'Yard',
+  'Snowy Garden': 'Garden',
+  'Snowy Lane': 'Lane',
+  'Snowy Lawn': 'Lawn',
+  'Snowy Path': 'Path',
+  'Snowy Park': 'Park',
+  'Fire Ring': 'Fire Circle',
+  'Tents': 'Campsite',
+  'Potting Shed': 'Tool Shed',
+  'Tulip Beds': 'Tulips',
+  'Pines': 'Evergreens',
+  'Boat House': 'Shed',
+  'Open Ice': 'Lake',
+  'Rose Garden': 'Garden',
+  'Kiosk Corner': 'Pavement',
+  'Pine Forest': 'Woods',
+  'Ski Lift': 'Base Station',
+  'Dining Car': 'Restaurant',
+  'Luggage Car': 'Baggage Car',
+  'Hay Loft': 'Loft',
+  'Pine Wood': 'Woods',
+  'Sleigh Shed': 'Storehouse',
+  'Ice Rink': 'Skating Rink',
+  'Clock Square': 'Square',
+  'Paint Room': 'Art Room',
+  'Toy Bench': 'Toy Room',
 };
 
 /// Places (`NameKind.place`) whose name is not their id with a capital:
@@ -86,8 +144,8 @@ const Map<String, String> enPlaces = <String, String>{
   'india': 'Indian Street',
 };
 
-/// The names, in English: the key is the name, but for [enObjects] and
-/// [enPlaces].
+/// The names, in English: the key is the name, but for [enObjects],
+/// [enAreas] and [enPlaces].
 mixin EnNames on WordingBase, EnCommon {
   @override
   bool knows(NameKind kind, String key) => true;
@@ -99,6 +157,7 @@ mixin EnNames on WordingBase, EnCommon {
     NameKind.find => enFind(key),
     NameKind.lost => lostName(key),
     NameKind.object => enObjects[key] ?? key,
+    NameKind.area => enAreas[key] ?? key,
     _ => key,
   };
 

@@ -1,0 +1,564 @@
+/// WHERE A PLAYER READS EACH THING THE GAME SAYS, AND HOW MUCH FITS THERE.
+///
+/// The context of every entry of the catalogue ([catalogue]), of every
+/// kind of name ([NameKind]) and of every line of a lesson, for the review
+/// prompts (docs/features/Translation.md, "The review prompts", owner,
+/// 2026-12-04): a reviewer, a person or an AI chatbot, cannot judge a
+/// word without knowing whether it is a button, a tab or a sentence on a
+/// card. Plain data: a screen, a spot on it, and a limit.
+///
+/// The limits are for the narrowest phone the game supports, 360 dp wide
+/// (test/screens/narrow_test.dart draws the hint bar and the walkthrough
+/// at 320 and the longest title at 360): a number of characters that fits
+/// in the game's fonts, or "wraps freely" for running text. They are
+/// measured by eye from the layouts of lib/screens and lib/widgets
+/// (2026-12-04), not by a machine: a word at its limit is to be looked at
+/// on a phone.
+library;
+
+import 'catalogue.dart';
+import 'words.dart';
+
+/// Where a player reads a string: [screen] > [spot], and its [limit].
+class Where {
+  const Where(this.screen, this.spot, {this.chars, this.fit = _wraps});
+
+  /// "Case screen", "Main page", "Three-dots menu".
+  final String screen;
+
+  /// "hint strip > text of a hint step".
+  final String spot;
+
+  /// The most characters that fit, or null for running text.
+  final int? chars;
+
+  /// What happens to more: "wraps freely", "one line, shrinks beyond".
+  final String fit;
+
+  /// "Case screen > hint strip > text of a hint step".
+  String get place => '$screen > $spot';
+
+  /// "about 16 characters (one line, shrinks beyond)", or "wraps freely".
+  String get limit => chars == null ? fit : 'about $chars characters ($fit)';
+}
+
+const String _wraps = 'wraps freely';
+const String _oneLine = 'one line';
+const String _shrinks = 'one line, drawn smaller beyond';
+const String _twoLines = 'per line, two lines at most';
+const String _tooltip = 'shown on a long press and read aloud; wraps';
+const String _spoken = 'never shown: read aloud by a screen reader';
+const String _notShown = 'kept in the wording for later';
+
+// ---------------------------------------------------------------------
+// The words of the screens, by their getter
+// ---------------------------------------------------------------------
+
+/// The context of each word of the screens, under the name of its getter
+/// ([screenWords] keys, before any space or comma: "tierLabel easy" is
+/// `tierLabel`).
+const Map<String, Where> screenWordWhere = <String, Where>{
+  'appTitle': Where(
+    'Main page',
+    'top bar > the name of the game',
+    chars: 20,
+    fit: _twoLines,
+  ),
+  'christmasTitleBar': Where(
+    'Not shown at present',
+    _notShown,
+    fit: 'none yet',
+  ),
+  'lessonsLabel': Where(
+    'Case list',
+    'tab row under the top bar > first tab (the lessons)',
+    chars: 12,
+    fit: '7 tabs, the row scrolls',
+  ),
+  'tierLabel': Where(
+    'Case list',
+    'tab row under the top bar > a level tab ("Very easy" ... "Very hard")',
+    chars: 12,
+    fit: '7 tabs, the row scrolls',
+  ),
+  'modeLabel': Where(
+    'Main page',
+    "a door: its label (also the top bar of that mode's case list)",
+    chars: 16,
+    fit: _shrinks,
+  ),
+  'packLine': Where(
+    'Case list',
+    'a row > the grey line under the case title (place, grid size, how '
+        'many speak)',
+    chars: 40,
+    fit: 'one line looks best; wraps',
+  ),
+  'solvedMark': Where(
+    'Case list',
+    'a row > the seal of a solved case',
+    fit: _spoken,
+  ),
+  'menuLabel': Where(
+    'Every screen',
+    'top bar > the three-dots button',
+    fit: _tooltip,
+  ),
+  'headsLabel': Where(
+    'Three-dots menu',
+    'item: show people as heads',
+    chars: 18,
+    fit: _oneLine,
+  ),
+  'lettersLabel': Where(
+    'Three-dots menu',
+    'item: show people as letters',
+    chars: 18,
+    fit: _oneLine,
+  ),
+  'languageLabel': Where(
+    'Three-dots menu',
+    'item, and the title of the list of languages',
+    chars: 18,
+    fit: _oneLine,
+  ),
+  'gridNumbersLabel': Where(
+    'Three-dots menu',
+    'item: numbers round the grid on or off',
+    chars: 18,
+    fit: _oneLine,
+  ),
+  'soundLabel': Where(
+    'Three-dots menu',
+    'item: sound on or off',
+    chars: 18,
+    fit: _oneLine,
+  ),
+  'vibrationLabel': Where(
+    'Three-dots menu',
+    'item: vibration on or off',
+    chars: 18,
+    fit: _oneLine,
+  ),
+  'licensesLabel': Where(
+    'Three-dots menu',
+    'item: the licences of fonts and code',
+    chars: 18,
+    fit: _oneLine,
+  ),
+  'glossaryLabel': Where(
+    'Three-dots menu',
+    'item, and the top bar of the glossary',
+    chars: 18,
+    fit: _oneLine,
+  ),
+  'hintLastButton': Where(
+    'Case screen',
+    'hint strip > button that jumps to the last step',
+    chars: 24,
+    fit: 'a text link on its own line under the buttons',
+  ),
+  'hintPreviousButton': Where(
+    'Case screen',
+    'hint strip and lesson strip > button one step back',
+    chars: 12,
+    fit: 'a button beside "Next" at 320 dp',
+  ),
+  'hintStepOf': Where(
+    'Case screen',
+    'hint strip > the count of the steps',
+    chars: 20,
+    fit: 'at the top of the strip, beside the X',
+  ),
+  'randomLabel': Where(
+    'Case list',
+    'wooden bar at the bottom > the full-width button with a die',
+    chars: 26,
+    fit: _oneLine,
+  ),
+  'randomMaking': Where(
+    'Case list',
+    'bottom button while a case is being made (also on the solved card)',
+    chars: 22,
+    fit: 'one line, beside "Cancel"',
+  ),
+  'randomMakingLong': Where(
+    'Case list',
+    'bottom button while a very hard case is being made',
+    chars: 44,
+    fit: 'two lines, beside "Cancel"',
+  ),
+  'randomCancel': Where(
+    'Case list',
+    'small text button beside the bottom button while a case is made',
+    chars: 10,
+    fit: _oneLine,
+  ),
+  'randomAnother': Where(
+    'Case screen',
+    'solved card > full-width button under a case made on request',
+    chars: 26,
+    fit: _oneLine,
+  ),
+  'noticeBlocked': Where(
+    'Case screen',
+    'notice card under the grid, after a tap on a blocked square',
+  ),
+  'noticeMisfit': Where(
+    'Case screen',
+    'notice card under the grid, when everyone is placed but wrong',
+  ),
+  'noticeSolved': Where('Case screen', 'notice card under the grid'),
+  'noticeNoRandomCase': Where(
+    'Case list',
+    'message at the bottom of the screen (snack bar)',
+  ),
+  'hintButton': Where(
+    'Case screen',
+    'top bar > the lightbulb button',
+    fit: _tooltip,
+  ),
+  'restartButton': Where(
+    'Case screen',
+    'top bar > the start-again button',
+    fit: _tooltip,
+  ),
+  'undoButton': Where('Case screen', 'top bar > the undo arrow', fit: _tooltip),
+  'xModeButton': Where(
+    'Case screen',
+    'top bar > the X button (a pencil drawing an X), left of the undo arrow',
+    fit: _tooltip,
+  ),
+  'closeButton': Where(
+    'Case screen',
+    'hint strip and lesson strip > the X',
+    fit: _tooltip,
+  ),
+  'zoomResetButton': Where(
+    'Case screen',
+    'button over a zoomed grid',
+    fit: _tooltip,
+  ),
+  'moreButton': Where(
+    'Case screen',
+    "a person's card > the lightbulb that shows one more statement",
+    fit: _tooltip,
+  ),
+  'fitsMark': Where(
+    'Case screen',
+    'a statement > its green tick',
+    fit: _spoken,
+  ),
+  'doesNotFitMark': Where(
+    'Case screen',
+    'a statement > its red cross',
+    fit: _spoken,
+  ),
+  'caseSolved': Where(
+    'Case screen',
+    'solved card > the stamp at its top',
+    chars: 14,
+    fit: _shrinks,
+  ),
+  'nextCase': Where(
+    'Case screen',
+    'solved card > full-width button',
+    chars: 26,
+    fit: _oneLine,
+  ),
+  'nextLesson': Where(
+    'Lesson',
+    'solved card > full-width button',
+    chars: 26,
+    fit: _oneLine,
+  ),
+  'backToList': Where('Not shown at present', _notShown, fit: 'none yet'),
+  'walkNext': Where(
+    'Lesson',
+    'walkthrough strip under the top bar > button to the next step (also '
+        'in the hint strip)',
+    chars: 12,
+    fit: 'a button beside "Previous" and the X at 320 dp',
+  ),
+  'walkDone': Where(
+    'Lesson',
+    'walkthrough strip > button on the last step',
+    chars: 12,
+    fit: 'a button beside "Previous" and the X at 320 dp',
+  ),
+  'walkYourMove': Where(
+    'Lesson',
+    'walkthrough strip > label where "Next" stands while the player must '
+        'move',
+    chars: 12,
+    fit: 'a button beside "Previous" and the X at 320 dp',
+  ),
+  'walkStart': Where(
+    'Lesson',
+    'full-width button under a lesson whose walkthrough is closed',
+    chars: 26,
+    fit: _oneLine,
+  ),
+  'walkResume': Where(
+    'Lesson',
+    'full-width button under a lesson whose walkthrough was closed midway',
+    chars: 26,
+    fit: _oneLine,
+  ),
+  'lastLessonLine': Where(
+    'Lesson',
+    'solved card of the last lesson > a bold line above the button',
+  ),
+  'backToCases': Where(
+    'Lesson',
+    'solved card of the last lesson > full-width button',
+    chars: 26,
+    fit: _oneLine,
+  ),
+  'replayLesson': Where(
+    'Lesson',
+    'full-width button under a lesson whose walkthrough ran to its end',
+    chars: 26,
+    fit: _oneLine,
+  ),
+  'lessonLeaveAsk': Where(
+    'Lesson',
+    'question in a small dialog when the player goes back',
+  ),
+  'lessonLeave': Where(
+    'Lesson',
+    'leave dialog > button',
+    chars: 12,
+    fit: _oneLine,
+  ),
+  'lessonStay': Where(
+    'Lesson',
+    'leave dialog > button',
+    chars: 12,
+    fit: _oneLine,
+  ),
+  'objectsHeading': Where(
+    'Glossary',
+    'heading above the cards of the objects',
+    chars: 20,
+    fit: _oneLine,
+  ),
+  'objectSits': Where(
+    'Glossary',
+    'card of an object (also opened from the grid) > its line',
+  ),
+  'objectBlocks': Where(
+    'Glossary',
+    'card of an object (also opened from the grid) > its line',
+  ),
+  'objectCovers': Where(
+    'Glossary',
+    'card of a long object one can be on > the line on its size',
+  ),
+};
+
+/// The getter a key of [screenWords] is under: "tierLabel easy" and
+/// "packLine 2, cat" are `tierLabel` and `packLine`.
+String screenWordGetter(String key) => key.split(RegExp('[ ,]')).first;
+
+// ---------------------------------------------------------------------
+// The other groups of the catalogue
+// ---------------------------------------------------------------------
+
+const Where _statement = Where(
+  'Case screen',
+  "a person's card > their statement (one line of the checklist); also "
+      'under a picture of the glossary and quoted in hints',
+);
+
+const Where _hint = Where(
+  'Case screen',
+  'hint strip under the top bar > text of a hint step (the grid shows the '
+      'squares it speaks of)',
+);
+
+const Where _wrongHint = Where(
+  'Case screen',
+  'hint strip > explanation of a piece on a wrong square, step by step',
+);
+
+/// The lines of a case, by the start of their kind.
+const Map<String, Where> _caseWhere = <String, Where>{
+  'the card of the silent one': Where(
+    'Case screen',
+    'the card of the stolen, hidden or lost thing > its line',
+  ),
+  'the solved line': Where(
+    'Case screen',
+    'solved card > the line that names who it was',
+  ),
+  'the name on the card of the silent one': Where(
+    'Case screen',
+    'the card of the stolen, hidden or lost thing > its name, on top',
+    chars: 22,
+    fit: 'one line, with the square after it',
+  ),
+  'on a wrong square': Where(
+    'Case screen',
+    "a person's card > red line under the statements when the piece "
+        'stands on a wrong square',
+  ),
+  'the rules of a case': Where(
+    'Case screen',
+    'rules card above the statements, one rule a line',
+  ),
+  'what someone wears': Where(
+    'Case screen',
+    "a person's card > after the name, on top",
+    chars: 20,
+    fit: 'one line, with the name and the square',
+  ),
+  'how to play': Where(
+    'Printed book',
+    'the "How to play" page (the books are not for sale yet)',
+  ),
+};
+
+const Where _glossaryTitle = Where(
+  'Glossary',
+  'a card > its title (also the word a statement links to)',
+  chars: 22,
+  fit: _oneLine,
+);
+
+const Where _glossaryText = Where('Glossary', 'a card > its explanation');
+
+const Where _lessonWord = Where(
+  'Lesson',
+  'a word the game puts into a lesson line in place of a {bracket}',
+);
+
+/// Where the player reads [s], or null when nothing here says so (a
+/// test fails on that: every entry of the catalogue has its place).
+Where? whereOf(Saying s) {
+  switch (s.group) {
+    case 'statement':
+      return _statement;
+    case 'hint':
+      return s.kind.startsWith('a wrong placement') ? _wrongHint : _hint;
+    case 'case':
+      for (final e in _caseWhere.entries) {
+        if (s.kind.startsWith(e.key)) return e.value;
+      }
+      return null;
+    case 'screen':
+      return screenWordWhere[screenWordGetter(s.kind)];
+    case 'glossary':
+      return s.form == 'title' ? _glossaryTitle : _glossaryText;
+    case 'lesson':
+      return _lessonWord;
+  }
+  return null;
+}
+
+// ---------------------------------------------------------------------
+// Names, case titles and lesson lines
+// ---------------------------------------------------------------------
+
+/// Where a name of a [NameKind] stands on its own (in a sentence it
+/// wraps with the sentence).
+const Map<NameKind, Where> nameWhere = <NameKind, Where>{
+  NameKind.object: Where(
+    'Case screen',
+    'inside statements and hints; the title of its card in the glossary '
+        '(the grid shows its picture, not its name)',
+    chars: 22,
+    fit: 'as a card title; wraps in sentences',
+  ),
+  NameKind.area: Where(
+    'Case screen',
+    'grid > a tab on the wall of the area, in small letters; also in '
+        'statements',
+    chars: 12,
+    fit: 'on a small area a long name is squeezed, then cut with …',
+  ),
+  NameKind.place: Where(
+    'Case list',
+    'a row > the grey line under the title ("Museum · 6×6 · 5 people")',
+    chars: 16,
+    fit: 'with the size and count on one line',
+  ),
+  NameKind.grid: Where(
+    'Case screen',
+    'a label above each grid when a case has two',
+    chars: 20,
+    fit: _oneLine,
+  ),
+  NameKind.trait: Where(
+    'Case screen',
+    "a person's card > after the name, and in statements",
+    chars: 10,
+    fit: 'with the name on one line',
+  ),
+  NameKind.find: Where(
+    'Case screen',
+    'what a case is about: the card of the thing, statements, the solved '
+        'line',
+  ),
+  NameKind.lost: Where(
+    'Case screen',
+    'what a Christmas case is about: the card of the thing, statements, '
+        'the solved line',
+  ),
+  NameKind.opening: Where(
+    'Case screen',
+    'inside statements ("in front of a door") and the glossary',
+  ),
+  NameKind.titleAdjective: Where(
+    'Case list',
+    'a word of a case title (row title and top bar)',
+  ),
+  NameKind.titleNoun: Where(
+    'Case list',
+    'a word of a case title (row title and top bar)',
+  ),
+};
+
+/// A case title, in the list and in the top bar of its case.
+const Where caseTitleWhere = Where(
+  'Case list',
+  'a row > the case title; and the top bar of the case screen',
+  chars: 20,
+  fit: '$_twoLines in the top bar (narrow_test checks the longest)',
+);
+
+/// Where a line of a lesson is read; [what] is `LessonLine.what`: "title",
+/// "teaches", "step 3 title", "step 3 text".
+Where lessonLineWhere(String what) {
+  if (what == 'title') {
+    return const Where(
+      'Case list',
+      'Tutorial tab > a row > the lesson title; and the top bar of the lesson',
+      chars: 20,
+      fit: _twoLines,
+    );
+  }
+  if (what == 'teaches') {
+    return const Where(
+      'Case list',
+      'Tutorial tab > a row > the grey line under the lesson title',
+      // Two lines of about 30 (owner, 2026-12-04: the en-US review held
+      // lesson 2's 57 characters to a guessed 40; "Keep, fix the limit").
+      chars: 60,
+      fit: 'two lines',
+    );
+  }
+  if (what.endsWith('title')) {
+    return const Where(
+      'Lesson',
+      'walkthrough strip under the top bar > the bold title of a step',
+      chars: 30,
+      fit: 'one line looks best; wraps',
+    );
+  }
+  return const Where(
+    'Lesson',
+    'walkthrough strip under the top bar > the text of a step (the grid '
+        'lights what it speaks of)',
+  );
+}

@@ -1,7 +1,7 @@
 # APP-UX-012 — The Screens Drawn in the Game's Own Pixel Art
 
 **Tags:** UX, Look, Art, Accessibility
-**Status:** 🟡 Built, not judged on a phone (written 2026-12-01; the case bar's order and the undo arrow 2026-12-02)
+**Status:** 🟡 Built, not judged on a phone (written 2026-12-01; the case bar's order and the undo arrow 2026-12-02; no title, the X button and equal distances 2026-12-04)
 **Checked by tests:** yes (a test whose name starts with the id; `test/requirements_test.dart`, 2026-12-01)
 **NORM Sources:** (derived; no normative register exists yet)
 
@@ -12,7 +12,7 @@ The interface of the game is drawn with its own pixel art (`assets/art/ui/`, doc
 |---|---|
 | Behind every screen (case list, case, glossary) | `paper`, tiled at its own size, never stretched |
 | The bar at the top of every screen, and the bar under the case list | `panel_bar` |
-| The bar's buttons: back, start again, undo, hint, menu, back to the whole grid | `icon_back`, `icon_restart`, `icon_undo` (not drawn yet: `PixelUndo` stands in, TODO 192), `icon_hint`, `icon_menu`, `icon_zoom_reset` |
+| The bar's buttons: back, start again, X, undo, hint, menu, back to the whole grid | `icon_back`, `icon_restart`, `icon_x_mode` / `icon_x_mode_on` (not drawn yet: `XModeStandIn` stands in, TODO 236), `icon_undo` (`PixelUndo` stands in while the art is not loaded), `icon_hint`, `icon_menu`, `icon_zoom_reset` |
 | The tabs of the case list | `panel_tab` (the others), `panel_tab_selected` (the one on show) |
 | The rows of a list: a solved case | `mark_solved`; a case not yet solved: `icon_next` |
 | The menu's entries | `icon_heads`, `icon_letters`, `icon_grid_numbers`, `icon_sound_on` / `icon_sound_off`, `icon_vibration` (not drawn yet; Material stands in, TODO 222), `icon_language`, `icon_glossary`, `icon_licences` |
@@ -31,7 +31,7 @@ The interface of the game is drawn with its own pixel art (`assets/art/ui/`, doc
 - **Touch targets stay at least 48 by 48 logical pixels** for every icon button, the drawn ones included.
 - **Text on a panel or on paper is as readable as before**: dark text on the pale panels and paper, cream text on the dark bar, and every pairing has a contrast of at least 4.5:1 (3:1 for the large bold labels of a button), measured against the average of the panel's middle.
 - **The art follows the device's reduced-motion setting**: with animations off, the star burst does not play and the stamp is simply there.
-- **The case bar reads `[back][start again]` title `[undo][hint][menu]`** (owner, 2026-12-02: "reset button should be near the back button"); while the grids are enlarged, the way back to the whole of them comes before the undo arrow. The undo arrow is faint and takes no touch when there is nothing to take back (APP-GAM-005). Start again clears at once, with no question (owner, 2026-12-02: "No question, Undo is enough"); the card "Clear the board?" of 2026-12-01 is gone.
+- **The case bar has no title and reads back, start again, X, undo, hint, menu, at equal distances** (owner, 2026-12-04: "we should remove the title from the top menu, because it is already too crowded. the buttons should be distributed evenly at even distances"; the X button "to the left of the Undo", APP-GAM-017): the same room between every two buttons and at both ends of the bar (`CaseBar`, `lib/screens/case_bar.dart`). The title shows under the bar for a few seconds when the bar's top is tapped (APP-UX-022). While the grids are enlarged, the way back to the whole of them stands between start again and X, and the room is shared out again. The undo arrow is faint and takes no touch when there is nothing to take back (APP-GAM-005); so is the X button while a lesson's walkthrough leads. Start again clears at once, with no question (owner, 2026-12-02: "No question, Undo is enough"); the card "Clear the board?" of 2026-12-01 is gone. From 2026-12-02 to 2026-12-04 the bar read `[back][start again]` title `[undo][hint][menu]` (docs/History.md).
 - **Light only.** The game has no dark theme; paper and panels are the same in the phone's dark mode.
 
 ## Why
@@ -41,7 +41,7 @@ The fallback rule is the one the board's art has had since its first round (`Art
 
 **Light only**: the pixel art is drawn on cream paper; a dark version would need a second set of panels and paper that nobody has drawn, and the Material dark theme was never offered either (`themeFor` has no dark variant). Decided 2026-12-01; revisit if the owner asks for a night look.
 
-**The case bar's order**: owner, 2026-12-02, with the undo arrow (APP-GAM-005): Start again beside the back arrow; the order [back][reset] title ... [undo][hint][menu] was the coordinator's proposal under the ruling, kept by the agent because it puts the two buttons used most, undo and hint, under the right thumb, and the one that clears the board away from them. Until then: back, title, hint, start again, menu (docs/History.md). The title keeps its two lines on a phone 360 wide (`test/screens/narrow_test.dart`).
+**The case bar's order**: owner, 2026-12-04 (ruled by multiple choice): no title, back, start again, X, undo, hint, menu at equal distances; the bar had grown too crowded for a title once the X button came. It keeps the order of 2026-12-02 (Start again beside the back arrow, undo and hint under the right thumb), with X put left of undo. Until 2026-12-02: back, title, hint, start again, menu; until 2026-12-04: [back][reset] title ... [undo][hint][menu] (docs/History.md).
 
 **A stand-in drawn in code** for the undo arrow (the agent, 2026-12-02, as the coordinator directed): the kit has no undo icon and a turned `icon_restart` would read as Start again beside it; `PixelUndo` draws a hooked arrow pixel by pixel in the kit's cream with its dark outline until `icon_undo` is drawn. It is not final art (docs/Art.md).
 
@@ -52,7 +52,7 @@ The fallback rule is the one the board's art has had since its first round (`Art
 - [x] Icon buttons are at least 48 by 48
 - [x] Text on each panel and on paper meets the contrast above
 - [x] Every place above uses its file, seen in pictures (`output/shots/ui_art/`)
-- [x] The case bar reads back, start again, title, undo, hint, menu, each 48 pixels (`test/screens/undo_test.dart`; `output/shots/play_screen/`)
+- [x] The case bar reads back, start again, X, undo, hint, menu, each 48 pixels, at equal distances, with no title, 360 and 411 wide (`test/screens/undo_test.dart`, 2026-12-04; `output/shots/case_bar/`)
 - [ ] Judged on a phone by the owner (docs/testing/ManualTestPlan.md)
 
 ## Implementation

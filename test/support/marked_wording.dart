@@ -50,6 +50,7 @@ const List<String> markedGetters = <String>[
   'hintButton',
   'restartButton',
   'undoButton',
+  'xModeButton',
   'closeButton',
   'zoomResetButton',
   'moreButton',
@@ -139,6 +140,8 @@ class MarkedWording extends WordingEnGb {
   String get restartButton => _m(super.restartButton);
   @override
   String get undoButton => _m(super.undoButton);
+  @override
+  String get xModeButton => _m(super.xModeButton);
   @override
   String get closeButton => _m(super.closeButton);
   @override
@@ -268,16 +271,27 @@ class MarkedWording extends WordingEnGb {
   @override
   String termText(String id, Mode mode) => _m(super.termText(id, mode));
   @override
-  String objectSits(String object) => _m(super.objectSits(object));
+  String objectSits(String object, {Mode mode = Mode.detective}) =>
+      _m(super.objectSits(object, mode: mode));
   @override
-  String objectBlocks(String object) => _m(super.objectBlocks(object));
+  String objectBlocks(
+    String object, {
+    int squares = 1,
+    int? most,
+    Mode mode = Mode.detective,
+  }) => _m(
+    super.objectBlocks(object, squares: squares, most: most, mode: mode),
+  );
   @override
   String objectCovers(
     String object,
     int squares, {
     int? most,
     bool sit = true,
-  }) => _m(super.objectCovers(object, squares, most: most, sit: sit));
+    Mode mode = Mode.detective,
+  }) => _m(
+    super.objectCovers(object, squares, most: most, sit: sit, mode: mode),
+  );
 
   // ---- the lessons ----
   @override

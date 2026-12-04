@@ -1,0 +1,52 @@
+Create ONE pixel-art sheet of TWO BUTTON ICONS for the game's interface, the same drawing twice, at rest and pressed, for the game described below.
+
+ABOUT THE GAME
+
+These sprites are for "Ruby Detective Sudoku", a cosy mystery logic puzzle for phones. The screen shows a small map seen from above: a grid of square cells divided into named areas (Kitchen, Garden, Pond...) by thick walls. Objects stand on some cells. The player reads short clues ("She was beside a table", "He was on a chair") and places one token per row and column until only one square is left for the stolen ruby; whoever shared its area is the thief. The mood is a board game on a rainy afternoon: warm, tidy, friendly. Nothing is shown of the theft itself.
+
+In the game one cell is drawn 30-56 pixels wide, so everything must read instantly at that size, and the player must be able to tell at a glance WHICH object is on a cell, because the clues name objects.
+
+ART STYLE
+
+- Crisp, detailed pixel art at about 80 pixels per map square, clean hard edges, in the spirit of a classic 16-bit RPG.
+- Crisp square pixels, a dark 1-2 pixel outline, a limited warm palette, subtle pixel shading only.
+- No anti-aliasing, no blur, no gradients, no painterly rendering, no smooth vector edges, no 3D, no photorealism.
+- Hand-made look: simple shapes, a few well-chosen details, the same outline weight and the same light direction (from the top left) on every drawing.
+- Cosy and family-friendly: no blood, no weapons, no bodies, nothing frightening.
+
+WHAT THESE ARE FOR
+
+The game's buttons have small ICONS instead of words. Each icon is shown about 24 pixels wide, on a pale paper bar and also on a deep coloured bar (oxblood, caramel brown or pine green), so it must read on BOTH: a bold simple shape with LIGHT FILLS and a DARK 2-pixel OUTLINE all the way round. Nothing thin, nothing detailed.
+
+These two are for the new X BUTTON of the case screen: while it is ON, a tap on a square of the map puts the player's own CROSS there (a note that nobody stands on it) instead of a person; while it is OFF, a tap places a person as usual. So the icon is a PENCIL DRAWING AN X, and the two drawings must be told apart AT ONCE at 24 pixels: OFF quiet and cream, ON lit in gold and red.
+
+They join TWENTY ICONS ALREADY DRAWN and in the game. Attach `ui_icons_1`, `ui_icons_2`, `ui_icons_3` (the three sheets they came on) and MATCH THEM EXACTLY: the same chunky pixels, the same outline weight, the same cream, the same one darker shade, the same roundness of corners, each icon centred in its cell and filling about 70% of it. The pair is drawn like the game's other pairs: SOUND ON and OFF, VIBRATION ON and OFF (`ui_icons_2`, `ui_icons_3`) are the same object in the same place, only the marks and colours differ. No button shape, no disc and no square behind an icon.
+
+COLOURS. The warm, limited palette of the game's objects: cream (near #F3E7CF) for anything light, never pure white; a dark warm brown-black (near #2B2320) for outlines; warm wood browns, brass gold (near #D9A441), a muted brick red (near #C8463C), a leaf green (near #5E9E4A), a soft teal-blue (near #4E8FA6). Flat fills with one darker tone for shading; no gradients, no glow, no soft shadow, no transparency.
+
+NO TEXT. No letters, no words, no numbers, no signature anywhere on the image: the game is in eight languages and writes every word itself.
+
+WHAT TO DRAW - 2 CELLS, LEFT TO RIGHT
+
+(The words in capitals before each colon only say what the drawing means. Write NOTHING of them on the image.)
+
+Row 1: 1. X MODE OFF (the button not pressed): a short thick PENCIL lying DIAGONALLY, its blunt end with a small ERASER and a brass FERRULE at the UPPER RIGHT, its sharpened wooden cone and dark graphite TIP at the LOWER LEFT, the tip resting on the end of the last stroke of a bold X drawn just below and left of it: the X is two thick crossed strokes, about HALF the height of the icon, in the lower left of the cell, the pencil's tip touching the X's upper right end as if it had just drawn it. The pencil is the BIG shape (it reaches from the upper right corner area to the X); the X is smaller, so it must never read as the CLOSE icon (a big lone X in `ui_icons_1`). Colours QUIET, as the other icons at rest: the pencil's body CREAM with its one darker cream shade, the ferrule a muted brass, the eraser a dull pale pink-brown, the wooden cone pale tan; the X CREAM with the dark outline, like the icons' cream. No marks, no glow; 2. X MODE ON (the button pressed, the same drawing LIT): the SAME pencil and the SAME X, the same size and the same place, pixel for pixel the same shapes; only the colours are BRIGHT, as the hint's light bulb in `ui_icons_1` is lit: the pencil's body a warm GOLDEN YELLOW (the bulb's gold) with its darker gold shade, the ferrule bright brass, the eraser brick red (the red of the SOUND OFF bar), and the X BRICK RED with the dark outline; and THREE short thick straight cream MARKS fanning out from the pencil's tip towards the upper left, like the rays of the lit bulb, saying "it is drawing now". Nothing else changes.
+
+SHEET LAYOUT - ONE IMAGE, 2 COLUMNS x 1 ROW
+
+- ONE image with the aspect ratio 16:9, divided into EXACTLY 2 columns x 1 rows = 2 cells OF EQUAL SIZE: every column has the same width and every row the same height.
+- With this aspect ratio a cell is NOT exactly square: it is a little taller than it is wide. That is fine and expected. What matters is that the grid lines are straight and all cells are the same size. NEVER stretch or squash a drawing to fit its cell: every drawing keeps its true proportions and is centred in its cell, with white left over above and below it or at its sides.
+- Draw the cell borders as THIN 1-PIXEL SOLID BLACK LINES (#000000) between all cells and around the outside edge, so every cell is a closed box.
+- The background inside every cell is plain solid WHITE (#FFFFFF). It is cut away afterwards, so draw NO floor, NO grass, NO shadow and NO scenery behind anything.
+- NO PURE WHITE INSIDE A DRAWING: white is cut away by colour. Use cream, pale grey or pale blue instead, and give every drawing a dark 1-2 pixel outline all the way round.
+- No text, labels, numbers or arrows anywhere on the image.
+- One drawing per cell, centred. NOTHING touches a grid line.
+- (The X and the marks that the list asks for are drawings and are wanted. Nothing is written or labelled.)
+
+FINAL CHECK
+
+- 2 x 1 equal cells, thin black grid, white background, no pure white inside a drawing; two icons.
+- The two drawings have the SAME outline, pixel for pixel, but for the three marks of ON: laid one over the other, the pencil and the X match.
+- OFF is cream all over; ON has a golden pencil, a red X and three cream marks.
+- The pencil is the big shape; the X is smaller and touches its tip; it does not look like the lone X of CLOSE.
+- No words anywhere.

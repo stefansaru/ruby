@@ -83,10 +83,14 @@ mixin EnStory on WordingBase, EnCommon {
     final read =
         '**Read.** Every $who says where they were. Every statement is true '
         'unless the case says one is false.';
+    // The cats' own words (owner, 2026-12-04, "Approve all"; GEN-070).
+    final light = mode == Mode.cat
+        ? 'A dark object blocks its square; a cat can be on a light one. No '
+              'cat goes in the water.'
+        : 'A dark object blocks its square; a light one can be stood on.';
     final place =
         '**Place.** Put each $who on a square. There is **one** in every row '
-        'and every column, never two. A dark object blocks its square; a '
-        'light one can be stood on.';
+        'and every column, never two. $light';
     final find =
         '**Find.** Nothing is said about $last on the square that '
         'is left. $answer';
@@ -106,7 +110,8 @@ mixin EnHints on WordingBase, EnCommon, EnStatements, EnStory {
 
   @override
   String hintTaken(CaseDef c, int person, Mode mode) =>
-      'Not in a row or column that is already taken.';
+      '${piece(c, person, mode, first: true)} was not in a row or column that is '
+      'already taken.';
 
   @override
   String hintOneLeft(CaseDef c, int person, Mode mode) =>

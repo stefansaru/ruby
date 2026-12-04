@@ -12,10 +12,12 @@ import 'package:ruby/engine/tier.dart';
 import 'package:ruby/engine/wording.dart';
 import 'package:ruby/main.dart' as app;
 import 'package:ruby/screens/case_screen.dart';
+import 'package:ruby/screens/home_screen.dart';
 import 'package:ruby/services/progress.dart';
 import 'package:ruby/services/random_case.dart';
 import 'package:ruby/services/ready_cases.dart';
 import 'package:ruby/services/store.dart';
+import 'package:ruby/widgets/art.dart';
 import 'package:ruby/widgets/case_grid.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
@@ -185,6 +187,15 @@ void main() {
     expect(find.text('Back to the list'), findsNothing);
     await tester.tap(find.text('Next case'));
     await tester.pumpAndSettle();
+    // The title shows under the bar only on a tap since the owner's "Only
+    // on tap" (2026-12-04, `showTitleOnOpen` false).
+    {
+      final top = tester.getRect(
+        find.byKey(const ValueKey<String>('case-bar-top')),
+      );
+      await tester.tapAt(Offset(top.center.dx, top.top + 2));
+      await tester.pump();
+    }
     expect(find.text(words.caseTitle(second.id, second.title)), findsOneWidget);
     await solve(tester, second);
     // The last case of a pack has nowhere to go on to.
@@ -343,6 +354,10 @@ void main() {
     // The app makes cases ahead (APP-GAM-018); not here, where no
     // second isolate runs: test/services/ready_cases_test.dart.
     ReadyCases.reset();
+    // The art does not finish loading in a test's clock: the first frame
+    // and the doors wait for it, four seconds at most (APP-UX-021).
+    expect(Art.loading.value, isTrue);
+    await tester.pump(HomeScreen.artWait);
     await tester.pumpAndSettle();
     // The main page, whatever mode was saved (APP-UX-017); the tick of
     // before, saved without a mode, names a Detective case: it is behind

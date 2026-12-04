@@ -309,7 +309,7 @@ def prompts(p):
 
 
 def notes(p):
-    """sheet -> (why, ask for, second try) for all_prompts.txt."""
+    """sheet -> (why, ask for, second try) for all_art_prompts.txt."""
     lying = "; ".join(f"the {n}: {why}" for n, (why, _, _) in LYING.items())
     more = "; ".join(f"the {n}: {why}" for n, (why, _, _) in MORE.items())
     return {

@@ -59,6 +59,7 @@ in `open` and `solution` lines and never used letters.)
 | `lost` | `lost <thing>` | Optional, at most once. A Christmas case: what was lost, one of the ten words of `lostThings` in `lib/engine/model.dart` (`present`, `star`, `bell`, `mitten`, `candy_cane`, `snow_globe`, `stocking`, `wreath`, `toy_train`, `toy_drum`; one word, `_` for a space; `reindeer` was the first until the evening of 2026-12-01). It is the silent piece (GEN-042, GEN-059). The setting is then one of `lib/data/christmas.dart`. |
 | `rule` | `rule liar` or `rule notouch` | Case rules (`docs/GameRules.md` section 6). |
 | `area` | `area <code> <name>` | One-character code, then the name (may contain spaces). |
+| `closed` | `closed <code> [<code> ...]` | Optional. The areas whose bare floor holds no piece; an object in them one can be on still holds one (GEN-070, owner 2026-12-04). A Cats case closes its rooms of water (no cat swims, and the find is not in the water); no case of another mode has the line. `writeCase` writes it once, after the `area` lines. |
 | `kind` | `kind <code> sit\|block <name>` | An object kind. The code is one character: a lower-case letter, or a digit in a place that has more than twenty-six kinds (2026-12-01; the parser takes any character, and `.` would read as "no object"). `sit`: a person can be on it. `block`: it makes its square unusable. |
 | `grid` | `grid <name> <rows> <cols>` then one line per row | The name is one word; use `_` for a space (`Ground_Floor`). Sides are 1 to 26. Areas and kinds must be defined above the grid that uses them. |
 | `open` | `open <grid name> <row> <col> N\|E\|S\|W door\|window` | A door or window on that side of that square. Rows and columns count from 1. That side must be a wall: the outline of the grid or the border between two areas. |
@@ -104,6 +105,7 @@ Each with a message and the line number:
 - more people than the grids can hold (the shorter side of each grid, added up);
 - a door or window on a side that is not a wall;
 - a row or column number that exists on no grid (`row 99`);
+- a `closed` line with no area, an unknown area, or an area closed twice (GEN-070);
 - stray words after a clue that takes none (`alone again`, `with B C`) or after a
   person's traits;
 - a clue that names an unknown person, area, kind or grid; a clue relating a person to

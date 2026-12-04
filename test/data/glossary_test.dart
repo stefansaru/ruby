@@ -171,11 +171,11 @@ void main() {
     expect(termOf('grid').title, 'Grid');
     expect(
       termText(termOf('grid')),
-      'The whole board of squares. There is one person in each row and each '
-      'column. Some cases have two grids, each with its own rows and '
-      'columns.',
+      // Owner, 2026-12-04 (the Spanish review's note on the English).
+      'The whole board of squares. No two people share a row or a column. '
+      'Some cases have two grids, each with its own rows and columns.',
     );
-    expect(termText(termOf('grid'), Mode.cat), contains('one cat in each'));
+    expect(termText(termOf('grid'), Mode.cat), contains('No two cats share'));
     expect(termOf('twogrids').title, 'Two grids');
     String squares(String id) {
       final p = TermPicture.of(termOf(id))!;

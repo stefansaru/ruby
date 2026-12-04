@@ -219,6 +219,23 @@ def cells_of(im, is_line, cols, rows, name, share=0.5):
     return [[(x0, y0, x1, y1) for x0, x1 in xs] for y0, y1 in ys]
 
 
+def cells_by_row(im, is_line, cols, rows, name, share=0.5):
+    """The cells of a sheet whose rows are split each its own way
+    (objects_long_fine_4, input/new21, 2026-12-04: the lying air mattresses
+    came in wider cells than the standing ones, and row 2 was split evenly):
+    the rows from the lines near an even split (the mattresses' lower edges
+    line up and passed for a line), the columns of each row from the lines
+    of that row alone."""
+    grid = []
+    for _, y0, _, y1 in (r[0] for r in even_cells(im, 1, rows)):
+        band = im.crop((0, y0, im.size[0], y1))
+        xs = gaps(find_lines(band, is_line, share)[0], im.size[0])
+        if len(xs) != cols:
+            sys.exit(f"{name}: expected {cols} cells in a row, found {len(xs)}.")
+        grid.append([(x0, y0, x1, y1) for x0, x1 in xs])
+    return grid
+
+
 # ---------------------------------------------------------------------------
 # Sheets that come on BLACK (2026-12-01: the image tool returned every sheet
 # of that day on a solid black background with thin grey lines, not on white
@@ -1356,6 +1373,8 @@ def cut_long_sheet(sheet):
     # (Also a sheet marked "even": the kitchen worktop's standing outlines
     # line up across both rows and passed for grid lines, 2026-12-02.)
     grid = (even_cells(im, cols, rows) if spec.get("short") or spec.get("even")
+            else cells_by_row(im, is_black, cols, rows, sheet, spec.get("share", 0.5))
+            if spec.get("by_row")
             else cells_of(im, is_black, cols, rows, sheet, spec.get("share", 0.5)))
     done = 0
     for i, cell in enumerate(spec["cells"]):

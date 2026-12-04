@@ -99,10 +99,21 @@ String modeLabel(Mode mode) => words.modeLabel(mode);
 /// The glossary's page and its cards of objects (2026-12-01).
 String get glossaryLabel => words.glossaryLabel;
 String get objectsHeading => words.objectsHeading;
-String objectSits(String object) => words.objectSits(object);
-String objectBlocks(String object) => words.objectBlocks(object);
-String objectCovers(String object, int squares, {int? most, bool sit = true}) =>
-    words.objectCovers(object, squares, most: most, sit: sit);
+String objectSits(String object, {Mode mode = Mode.detective}) =>
+    words.objectSits(object, mode: mode);
+String objectBlocks(
+  String object, {
+  int squares = 1,
+  int? most,
+  Mode mode = Mode.detective,
+}) => words.objectBlocks(object, squares: squares, most: most, mode: mode);
+String objectCovers(
+  String object,
+  int squares, {
+  int? most,
+  bool sit = true,
+  Mode mode = Mode.detective,
+}) => words.objectCovers(object, squares, most: most, sit: sit, mode: mode);
 
 /// The button under every list of cases, and what it says while a case is
 /// being made.

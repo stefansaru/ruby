@@ -111,7 +111,9 @@ mixin FrStory on WordingBase, FrCommon, FrStatements {
     final place =
         '**Placez.** Mettez chaque $who sur une case. Il y en a **un** par '
         'ligne et par colonne, jamais deux. Un objet sombre bloque sa case ; '
-        'sur un objet clair, on peut se placer.';
+        '${mode == Mode.cat ? "un chat peut être sur un objet clair. Aucun "
+                  "chat ne va dans l'eau." : 'sur un objet clair, on peut se '
+                  'placer.'}';
     final find =
         "**Trouvez.** Rien n'est dit sur $last : sa place est la case qui "
         'reste. $answer';
@@ -130,8 +132,10 @@ mixin FrHints on WordingBase, FrCommon, FrStatements, FrStory {
   String get hintPreviousButton => 'Précédent';
 
   @override
-  String hintTaken(CaseDef c, int person, Mode mode) =>
-      'Pas dans une ligne ou une colonne déjà prise.';
+  String hintTaken(CaseDef c, int person, Mode mode) => frTypo(
+    "${piece(c, person, mode, first: true)} n'était pas dans une ligne "
+    'ou une colonne déjà prise.',
+  );
 
   @override
   String hintOneLeft(CaseDef c, int person, Mode mode) =>
@@ -230,8 +234,12 @@ mixin FrHints on WordingBase, FrCommon, FrStatements, FrStory {
     bool holds,
     Mode mode,
   ) {
-    final what =
-      phrase(c, test, neg: holds ? FrNeg.none : FrNeg.pas, now: true);
+    final what = phrase(
+      c,
+      test,
+      neg: holds ? FrNeg.none : FrNeg.pas,
+      now: true,
+    );
     return frTypo(
       'La case **${square(c, cell)}** $what, donc '
       '${piece(c, person, mode)} ne peut pas y être.',

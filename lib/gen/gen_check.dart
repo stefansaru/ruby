@@ -46,7 +46,8 @@ String? checkShipped(String text, Tier tier) {
       smallWater(c) ??
       crowdedKind(c) ??
       uprightFence(c) ??
-      misplacedGrid(c);
+      misplacedGrid(c) ??
+      catRuleFault(c);
   if (misplaced != null) return misplaced;
   final silent = c.people[c.silent];
   if (c.silent != c.people.length - 1) {
@@ -336,6 +337,64 @@ String? titleFault(CaseDef c) {
         'language, more than $titleMostCharsEver';
   }
   return null;
+}
+
+/// The fewest squares a piece can take that every row and column of a
+/// Cats case keeps (GEN-070).
+const int catLineMin = 2;
+
+/// The first row or column of [c] with fewer than [catLineMin] squares a
+/// piece can take, as "row 3 of Upstairs", or null when there is none
+/// (GEN-070).
+String? narrowLine(CaseDef c) {
+  for (var g = 0; g < c.grids.length; g++) {
+    final d = c.grids[g];
+    int free(Iterable<int> line) =>
+        line.where((int x) => x >= 0 && c.canOccupy(x)).length;
+    for (var r = 0; r < d.rows; r++) {
+      if (free(d.cellAt[r]) < catLineMin) return 'row ${r + 1} of ${d.name}';
+    }
+    for (var k = 0; k < d.cols; k++) {
+      if (free(<int>[for (final row in d.cellAt) row[k]]) < catLineMin) {
+        return 'column ${k + 1} of ${d.name}';
+      }
+    }
+  }
+  return null;
+}
+
+/// Null when [c] keeps the rule of its mode on what a piece can be on
+/// (GEN-070), otherwise what is wrong. A Cats case (of the pack, of a book,
+/// or made on request) takes every kind's "sit" or "block" from the cat
+/// table, closes its rooms of water and leaves no row or column with fewer
+/// than [catLineMin] squares a cat can take; a case of another mode closes
+/// nothing. A lesson or a test's case is not judged.
+String? catRuleFault(CaseDef c) {
+  final mode = titleModeOf(c.id);
+  if (mode == null) return null;
+  final cats = mode == Mode.cat;
+  for (final a in c.areas) {
+    final closed = cats && waterRooms.contains(a.name);
+    if (a.closed != closed) {
+      return closed
+          ? 'the ${a.name} is water and is not closed to the cats'
+          : 'the ${a.name} is closed in a ${mode.name} case';
+    }
+  }
+  if (!cats) return null;
+  for (final k in c.kinds) {
+    final sit = catCanBeOn[k.name];
+    if (sit == null) return 'the cat table has no row for "${k.name}"';
+    if (sit != k.canOccupy) {
+      return 'a cat can${sit ? '' : 'not'} be on a ${k.name}, and the case '
+          'says otherwise';
+    }
+  }
+  final line = narrowLine(c);
+  return line == null
+      ? null
+      : '$line has fewer than $catLineMin squares a cat '
+            'can take';
 }
 
 /// Null when every object of a kind that lies only across ([acrossOnly]:

@@ -58,6 +58,7 @@ class _Parser {
   final List<(int, List<String>)> clueLines = <(int, List<String>)>[];
   final List<(int, List<String>)> extraLines = <(int, List<String>)>[];
   final List<(int, List<String>)> openLines = <(int, List<String>)>[];
+  final List<(int, List<String>)> closedLines = <(int, List<String>)>[];
   (int, List<String>)? solutionLine;
 
   Never fail(String message, [int? line]) =>
@@ -147,6 +148,9 @@ class _Parser {
           i += rows;
         case 'open':
           openLines.add((lineNo, t));
+        // "closed W": the bare floor of area W holds no piece (GEN-070).
+        case 'closed':
+          closedLines.add((lineNo, t));
         case 'person' || _silentWord || _oldSilentWord:
           final silent = t[0] != 'person';
           if (t.length < 4 || t.length > 5 || t[1].length != 1) {
@@ -218,6 +222,15 @@ class _Parser {
       }
     }
     _checkAreas();
+    for (final (int n, List<String> t) in closedLines) {
+      lineNo = n;
+      if (t.length < 2) fail('closed <area>...');
+      for (final code in t.skip(1)) {
+        final a = _area(code);
+        if (areas[a].closed) fail('area $code is closed twice');
+        areas[a] = AreaDef(areas[a].code, areas[a].name, closed: true);
+      }
+    }
 
     for (final (int n, List<String> t) in openLines) {
       lineNo = n;
@@ -752,6 +765,11 @@ String writeCase(CaseDef c) {
   for (final a in c.areas) {
     b.writeln('area ${a.code} ${a.name}');
   }
+  final closed = <String>[
+    for (final a in c.areas)
+      if (a.closed) a.code,
+  ];
+  if (closed.isNotEmpty) b.writeln('closed ${closed.join(' ')}');
   for (final k in c.kinds) {
     b.writeln('kind ${k.code} ${k.canOccupy ? 'sit' : 'block'} ${k.name}');
   }

@@ -802,19 +802,29 @@ const List<SettingDef> settings = <SettingDef>[
     'Ship',
     <String>['Upper Deck', 'Lower Deck'],
     <AreaSpec>[
-      AreaSpec('Deck', 'calknh', indoor: false, grid: 0),
+      // No boat on a deck (owner, 2026-12-04, problem 79: "for the decks i
+      // think we shouldn't show boats ... like rope"; "Yes, no boat on any
+      // deck"): the lifeboat left the Deck and the Bow and the ship; the
+      // rope and the anchor (drawn on objects_deck, docs/Art.md 12.42, 12.43)
+      // stand there instead.
+      AreaSpec('Deck', 'clknhpa', indoor: false, grid: 0),
       AreaSpec('Bridge', 'ctsnh', grid: 0),
       AreaSpec('Cabin', 'brctwsd', must: 'b', grid: 1),
       AreaSpec('Galley', 'tlceghi', must: 'ei', grid: 1),
       AreaSpec('Hold', 'klfjm', must: 'kl', grid: 1),
-      AreaSpec('Bow', 'clnha', indoor: false, grid: 0),
+      AreaSpec('Bow', 'clnhpa', indoor: false, grid: 0),
     ],
     <KindSpec>[
       KindSpec('c', 'chair', sit: true),
       KindSpec('b', 'bed', sit: true, shape: Shape.two),
       KindSpec('k', 'crate', sit: false),
       KindSpec('l', 'barrel', sit: false),
-      KindSpec('a', 'lifeboat', sit: true, shape: Shape.two),
+      // A coil of rope lying flat (one can be on it) and an anchor winch
+      // (it blocks); players read them as "rope" and "anchor" (owner,
+      // 2026-12-04); the ids keep the drawings' names, `objects/rope_coil`
+      // and `objects/anchor_winch`.
+      KindSpec('p', 'rope coil', sit: true),
+      KindSpec('a', 'anchor winch', sit: false),
       KindSpec('t', 'table', sit: false),
       KindSpec('r', 'rug', sit: true),
       KindSpec('n', 'long bench', sit: true, shape: Shape.three),

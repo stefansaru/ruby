@@ -33,7 +33,7 @@ brGlossary = <String, (String, String)>{
   ),
   'sides': (
     'Em exatamente N lados',
-    'Conte os quadrados logo acima, abaixo, à esquerda e à direita, na mesma área, que têm o objeto. **Exatamente 2 lados** quer dizer dois deles: nem um, nem três.',
+    'Conte os quadrados logo acima, abaixo, à esquerda e à direita, na mesma área, que têm o objeto. **Exatamente 2 lados** quer dizer dois deles: nem mais, nem menos.',
   ),
   'front': (
     'Em frente a',
@@ -93,7 +93,7 @@ brGlossary = <String, (String, String)>{
   ),
   'alonewith': (
     'Sozinho com, sozinha com',
-    '**Sozinho com** alguém (ou **sozinha com** alguém) quer dizer que na área estão exatamente os dois e mais ninguém.',
+    '**Sozinho com** alguém (ou **sozinha com** alguém) quer dizer que na área estão quem fala e os nomeados, e mais ninguém.',
   ),
   'others': (
     'Outros na área',
@@ -111,7 +111,7 @@ brGlossary = <String, (String, String)>{
   ),
   'grid': (
     'Grade',
-    'O tabuleiro inteiro de quadrados. Em cada linha e em cada coluna fica só {um_dos}. Alguns casos têm duas grades, cada uma com as suas próprias linhas e colunas.',
+    'O tabuleiro inteiro de quadrados. Nunca há {dois} na mesma linha ou na mesma coluna. Alguns casos têm duas grades, cada uma com as suas próprias linhas e colunas.',
   ),
   'twogrids': (
     'Duas grades',
@@ -160,7 +160,7 @@ ptGlossary = <String, (String, String)>{
   ),
   'sides': (
     'Em exatamente N lados',
-    'Conta os quadrados logo acima, abaixo, à esquerda e à direita, na mesma área, que têm o objeto. **Exatamente 2 lados** quer dizer dois deles: nem um, nem três.',
+    'Conta os quadrados logo acima, abaixo, à esquerda e à direita, na mesma área, que têm o objeto. **Exatamente 2 lados** quer dizer dois deles: nem mais, nem menos.',
   ),
   'front': (
     'Em frente a',
@@ -204,7 +204,7 @@ ptGlossary = <String, (String, String)>{
   ),
   'grid': (
     'Grelha',
-    'O tabuleiro inteiro de quadrados. Em cada linha e em cada coluna fica só {um_dos}. Alguns casos têm duas grelhas, cada uma com as suas próprias linhas e colunas.',
+    'O tabuleiro inteiro de quadrados. Nunca há {dois} na mesma linha ou na mesma coluna. Alguns casos têm duas grelhas, cada uma com as suas próprias linhas e colunas.',
   ),
   'twogrids': (
     'Duas grelhas',
@@ -224,6 +224,21 @@ ptGlossary = <String, (String, String)>{
   ),
 };
 
+/// "On" told of the cats (owner, 2026-12-04, "Approve all"; GEN-070).
+/// Agent drafts (TODO 142): Brazil, and Portugal ("num").
+const String brOnCats =
+    'Estar **em** um objeto quer dizer estar no quadrado dele. Um gato pode '
+    'ficar em muitos objetos: uma cadeira, uma estante, uma árvore. Dentro de '
+    'uma caixa ou de um cesto também conta como estar no objeto. Outros, como '
+    'uma mesa, ocupam o quadrado inteiro e nenhum gato pode ficar ali. Nenhum '
+    'gato entra na água.';
+const String ptOnCats =
+    'Estar **num** objeto quer dizer estar no quadrado dele. Um gato pode '
+    'ficar em muitos objetos: uma cadeira, uma estante, uma árvore. Dentro de '
+    'uma caixa ou de um cesto também conta como estar no objeto. Outros, como '
+    'uma mesa, ocupam o quadrado inteiro e nenhum gato pode ficar ali. Nenhum '
+    'gato entra na água.';
+
 mixin PtGlossary on WordingBase {
   /// The entry of term [id] in this country.
   (String, String) glossaryEntry(String id) => brGlossary[id]!;
@@ -232,7 +247,8 @@ mixin PtGlossary on WordingBase {
   String termTitle(String id) => glossaryEntry(id).$1;
 
   @override
-  String termText(String id, Mode mode) => glossaryEntry(id).$2
+  String termText(String id, Mode mode) =>
+      (id == 'on' && mode == Mode.cat ? onCats : glossaryEntry(id).$2)
       .replaceAll('{V}', switch (mode) {
         // "what was stolen" (owner, 2026-12-02; GEN-059). Agent draft,
         // TODO 142.
@@ -249,5 +265,14 @@ mixin PtGlossary on WordingBase {
           Mode.christmas => 'um dos amigos',
         },
       )
-      .replaceAll('{um}', mode == Mode.detective ? 'uma' : 'um');
+      .replaceAll('{um}', mode == Mode.detective ? 'uma' : 'um')
+      .replaceAll('{dois}', switch (mode) {
+        Mode.detective => 'duas pessoas',
+        Mode.cat => 'dois gatos',
+        Mode.christmas => 'dois amigos',
+      });
+
+  /// "On" told of the cats (owner, 2026-12-04, "Approve all"; GEN-070).
+  /// Agent draft (TODO 142). Portugal says "num".
+  String get onCats => brOnCats;
 }

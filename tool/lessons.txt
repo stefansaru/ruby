@@ -6,7 +6,7 @@ area G Garden
 area H Hall
 kind c sit chair
 kind t block table
-kind e block tree
+kind e block rose bush
 grid Home 4 4
 K.. K.. G.. G..
 K.. Kc. G.. Ge.
@@ -27,7 +27,7 @@ case lesson-02
 title The Controls
 setting beach
 area S Sand
-area W Sea
+area W Dunes
 area C Cafe
 kind w sit towel
 kind p block palm
@@ -80,9 +80,9 @@ setting farm
 area F Field
 area B Barn
 area Y Yard
-kind e block tree
-kind k block crate
-kind l block barrel
+kind e block bush
+kind k block well
+kind l block pig
 kind o block cow
 grid Farm 4 5
 Fe. Fe. F.. Fo. Fo.
@@ -182,7 +182,7 @@ solution A=1:4:3 B=1:3:4 C=1:1:1 V=1:2:2
 case lesson-08
 title Company
 setting hotel
-area P Pool
+area P Bar
 area R Restaurant
 area Q Lobby
 area T Terrace
@@ -278,7 +278,7 @@ area P Park
 area Q Square
 area M Market
 kind f block fountain
-kind e block tree
+kind e block bin
 kind n sit bench
 grid City 5 5
 P.. Pf. P.. Q.. Qe.
@@ -333,7 +333,7 @@ area G Garden
 area H Hall
 kind c sit chair
 kind t block table
-kind e block tree
+kind e block rose bush
 grid Home 4 4
 K.. K.. G.. Ge.
 K.. Kc. G.. Ge.
@@ -360,7 +360,7 @@ area B Bedroom
 area G Garden
 kind c sit chair
 kind r sit rug
-kind e block tree
+kind e block rose bush
 kind t block table
 kind s block shelf
 kind p block plant

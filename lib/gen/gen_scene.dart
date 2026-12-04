@@ -4,6 +4,7 @@ library;
 
 import 'dart:math';
 
+import '../data/cats.dart' show catSits;
 import '../data/christmas.dart';
 import '../data/settings.dart';
 import '../data/title_words.dart';
@@ -11,7 +12,7 @@ import '../engine/clue.dart';
 import '../engine/lang/lang.dart' show wordings;
 import '../engine/model.dart';
 import '../engine/story.dart' show detectiveFinds;
-import 'gen_check.dart' show dryPier;
+import 'gen_check.dart' show dryPier, narrowLine;
 import 'gen_config.dart';
 
 const List<(String, String)> _names = <(String, String)>[
@@ -404,7 +405,15 @@ CaseDef? drawScene(GenConfig cfg, Random rnd) {
       areaOf[r][k] = first + a;
       final spec = areaPool[areaSpecs.length];
       areaSpecs.add(spec);
-      areas.add(AreaDef(String.fromCharCode(65 + areas.length), spec.name));
+      // The water of a Cats case is closed: no cat and no find on its bare
+      // floor (GEN-070). No random call: the other modes draw as before.
+      areas.add(
+        AreaDef(
+          String.fromCharCode(65 + areas.length),
+          spec.name,
+          closed: cfg.cats && waterRooms.contains(spec.name),
+        ),
+      );
     }
     var filled = wanted;
     while (filled < count) {
@@ -671,7 +680,8 @@ CaseDef? drawScene(GenConfig cfg, Random rnd) {
 
   final kinds = <ObjectKind>[
     for (final KindSpec k in usedKinds)
-      ObjectKind(k.code, k.name, canOccupy: k.sit),
+      // A Cats case reads the cat table (GEN-070), the others the people's.
+      ObjectKind(k.code, k.name, canOccupy: cfg.cats ? catSits(k) : k.sit),
   ];
 
   // Cast: suspects A, B, C... and, listed last, the silent piece with the
@@ -722,6 +732,11 @@ CaseDef? drawScene(GenConfig cfg, Random rnd) {
   // the Sea, or without it, or on the other grid, is drawn again. The test
   // makes no random call, so a scene that keeps the rule is drawn as before.
   if (dryPier(scene) != null) return null;
+  // In a Cats case every row and column keeps two squares a cat can take
+  // (GEN-070): a closed water room or a run of blocking objects could leave
+  // a line with none, which holds no case, or with one, which gives a cat
+  // away at once. No random call, as above.
+  if (cfg.cats && narrowLine(scene) != null) return null;
   final openings = _drawOpenings(scene, areaSpecs, rnd);
   final solution = _drawPlacement(scene, rnd);
   if (solution == null) return null;

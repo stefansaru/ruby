@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart' show rootBundle;
@@ -6,6 +8,7 @@ import 'package:flutter_localizations/flutter_localizations.dart';
 import 'engine/wording.dart';
 import 'screens/app_theme.dart';
 import 'screens/home_screen.dart';
+import 'screens/splash_screen.dart';
 import 'services/progress.dart';
 import 'services/ready_cases.dart';
 import 'services/sounds.dart';
@@ -40,7 +43,42 @@ Future<void> main() async {
   ReadyCases.start();
   // The binding keeps the listener for the life of the app.
   AppLifecycleListener(onPause: ReadyCases.pause, onResume: ReadyCases.resume);
+  // The title animation when its file is there, not with the phone's
+  // reduced motion (APP-UX-021); without it the phone's launch screen,
+  // paper and icon, stays until the art has loaded, so the page never
+  // shows its bar before its wood.
+  final still =
+      PlatformDispatcher.instance.accessibilityFeatures.disableAnimations;
+  SplashScreen.showing.value = !still && await hasSplash();
+  if (!SplashScreen.showing.value) holdFirstFrame(Art.loading);
   runApp(const DetectiveSudokuApp());
+}
+
+/// The most the first frame waits for the art (APP-UX-021).
+const Duration firstFrameWait = Duration(seconds: 4);
+
+/// Holds the app's first frame while [busy] is true, [most] at most: the
+/// phone's launch screen stays meanwhile. [defer] and [allow] are the
+/// binding's (a test counts them).
+void holdFirstFrame(
+  ValueListenable<bool> busy, {
+  Duration most = firstFrameWait,
+  void Function()? defer,
+  void Function()? allow,
+}) {
+  if (!busy.value) return;
+  (defer ?? WidgetsBinding.instance.deferFirstFrame)();
+  var held = true;
+  Timer? cap;
+  void check() {
+    if (!held || (busy.value && cap!.isActive)) return;
+    held = false;
+    cap?.cancel();
+    (allow ?? WidgetsBinding.instance.allowFirstFrame)();
+  }
+
+  cap = Timer(most, check);
+  busy.addListener(check);
 }
 
 /// The fonts that ship with the game and the file of each one's licence.
@@ -102,6 +140,8 @@ class DetectiveSudokuApp extends StatelessWidget {
       localizationsDelegates: GlobalMaterialLocalizations.delegates,
       theme: themeFor(lookFor(Progress.mode.value, Art.loaded.value)),
       home: const HomeScreen(),
+      // The splash, when there is one, over every screen (APP-UX-021).
+      builder: (context, child) => SplashOverlay(child: child!),
     ),
   );
 }

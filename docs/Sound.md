@@ -2,13 +2,13 @@
 
 Sound effects for the game. Written on 2026-12-01. The game knows 30
 effects (27, and since 2026-12-04 three for the motions of APP-UX-020, `door_land`,
-`board_land` and `sparkle`, whose files the owner has not made yet: silent until then) and has a "Sound" switch (section 7); the owner's files for all twenty-seven
+`board_land` and `sparkle`, whose files the owner made on 2026-12-04, `input/new23`, converted to `assets/sounds/` the same day) and has a "Sound" switch (section 7); the owner's files for all twenty-seven
 are in `assets/sounds/` (twenty-four on 2026-12-01, the last three on 2026-12-03,
 `docs/Art.md` 12.29). The owner heard nothing on the
 phone on vibrate; the cause was the stream, fixed that evening (section 7), and
 the fix has not been heard on a phone yet. This doc owns the list of effects, their style and the open points;
 the prompts are written by `tool/write_sprite_prompts.py` (`SFX`, `SFX_STYLE`)
-to `output/prompts/sfx_prompts.txt` on every run.
+to `output/prompts/all_sfx_prompts.txt` (only the effects with no file yet; owner, 2026-12-04) and `every_sfx_prompt.txt` (all of them) on every run.
 
 ## 1. The ruling
 
@@ -91,7 +91,7 @@ not when a case is solved; the menu chose the story until 2026-12-02): section 7
 
 ## 4. How the prompts are used
 
-`output/prompts/sfx_prompts.txt` says it for the owner: one effect per
+`output/prompts/all_sfx_prompts.txt` says it for the owner: one effect per
 prompt; the length set by hand to the seconds given (if the tool does not
 take a length that short, its shortest: the rest is silence and is cut off);
 prompt influence high; several tries, and the best kept; saved under the
@@ -169,7 +169,8 @@ all twenty-seven files are in `assets/sounds/` (twenty-four since 2026-12-01; `r
   | `random_start`, `random_ready` | "Generate a random case" is pressed; the case is there. |
   | `lesson_next` | A step of a lesson's walkthrough moves on; the walkthrough is opened again. |
   | `door_land` | Each door of the main page as it lands, the first time the page shows (APP-UX-020); not when a tap finished the landing, not with reduced motion. |
-  | `board_land`, `sparkle` | Not played yet: the board's drawing and the solved celebration are phase 2 of APP-UX-020. |
+  | `board_land` | As objects land while a new board is drawn (APP-UX-020), at most one pop per short gap (`CaseMotion`, `popGapMs`). |
+  | `sparkle` | Once, when the sparkles burst from the find of a solved case (APP-UX-020, `CaseMotion`). |
 
 - **The switch** is "Sound" in the three-dots menu, on at first, saved (key `sound`).
   Whether it should be on at first start is the owner's question above: it is one word

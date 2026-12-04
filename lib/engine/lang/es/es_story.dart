@@ -42,7 +42,14 @@ mixin EsStory on WordingBase, EsNames, EsCommon {
   @override
   String silentLine(CaseDef c, Mode mode) {
     final f = findWords(findOf(c, mode));
-    return '**${capital(f.noun.el)} ${f.noun.word} ${f.what}.** '
+    // "El cascabel perdido del collar", not "... del collar perdido",
+    // which reads as a lost collar (review, 2026-12-04).
+    final w = f.noun.word;
+    final cut = w.indexOf(' del ');
+    final named = w.startsWith('cascabel ') && cut > 0
+        ? '${w.substring(0, cut)} ${f.what}${w.substring(cut)}'
+        : '$w ${f.what}';
+    return '**${capital(f.noun.el)} $named.** '
         'Exactamente ${oneOfThem(castOf(c, mode))} está en su '
         "${term('area', 'zona')}.";
   }
@@ -58,11 +65,12 @@ mixin EsStory on WordingBase, EsNames, EsCommon {
     final who = c.people[c.answerIn(pos)];
     final taker = personName(who);
     final where = inArea(c, c.cells[pos[c.silent]].area);
-    final female = who.gender == Gender.female;
-    final only = switch (castOf(c, mode)) {
-      EsCast.people => 'la única persona',
-      EsCast.cats => female ? 'la única gata' : 'el único gato',
-      EsCast.christmas => female ? 'la única amiga' : 'el único amigo',
+    // "De todos los gatos, solo Anna ...": the same for a he and a she
+    // (review, 2026-12-04; "la única gata" read as the only female cat).
+    final all = switch (castOf(c, mode)) {
+      EsCast.people => 'De todas las personas',
+      EsCast.cats => 'De todos los gatos',
+      EsCast.christmas => 'De todos los amigos',
     };
     final f = findWords(findOf(c, mode));
     final n = f.noun;
@@ -71,7 +79,8 @@ mixin EsStory on WordingBase, EsNames, EsCommon {
     final did = f.did.startsWith('se ')
         ? 'se $it ${f.did.substring(3)}'
         : '$it ${f.did}';
-    return '**$taker** era $only $where con ${n.withEl}. $taker $did.';
+    return '$all, solo **$taker** estaba $where con ${n.withEl}. '
+        '$taker $did.';
   }
 
   @override
@@ -103,7 +112,9 @@ mixin EsStory on WordingBase, EsNames, EsCommon {
     final place =
         '**Coloca.** Pon a cada $who en una casilla. Hay **uno** en cada '
         'fila y en cada columna, nunca dos. Un objeto oscuro bloquea su '
-        'casilla; sobre uno claro sí se puede estar.';
+        '${mode == Mode.cat ? 'casilla; un gato puede estar sobre uno claro. '
+                  'Ningún gato entra en el agua.' : 'casilla; sobre uno claro sí '
+                  'se puede estar.'}';
     return <String>[read, place, '**Encuentra.** $last'];
   }
 }
@@ -120,7 +131,8 @@ mixin EsHints on WordingBase, EsNames, EsCommon, EsStatements, EsStory {
 
   @override
   String hintTaken(CaseDef c, int person, Mode mode) =>
-      'No puede estar en una fila o columna ya ocupada.';
+      '${piece(c, person, mode, first: true)} no estaba en una fila o columna '
+      'ya ocupada.';
 
   @override
   String hintOneLeft(CaseDef c, int person, Mode mode) =>
@@ -151,7 +163,7 @@ mixin EsHints on WordingBase, EsNames, EsCommon, EsStatements, EsStory {
       Clash.column =>
         '$there ya está en esta columna, así que $who no puede estar aquí.',
       Clash.touch =>
-        '$there está en una casilla vecina a esta, y '
+        '$there está en una casilla contigua a esta, y '
             '${_lower(noTouching(castOf(c, mode)))}.',
     };
   }
@@ -169,6 +181,8 @@ mixin EsHints on WordingBase, EsNames, EsCommon, EsStatements, EsStory {
       case WrongReason.statement:
         final said = why.said!;
         if (said is Is) {
+          final seen = _seeing(c, said.test, true);
+          if (seen != null) return '$head: desde aquí ${stripLinks(seen)}.';
           final not = stripLinks(phrase(c, said.test, neg: true, now: true));
           return '$head: esta casilla $not.';
         }
@@ -188,7 +202,7 @@ mixin EsHints on WordingBase, EsNames, EsCommon, EsStatements, EsStory {
         return switch (why.clash!) {
           Clash.row => '$head: $both están en la fila $n.',
           Clash.column => '$head: $both están en la columna $n.',
-          Clash.touch => '$head: $both se tocan.',
+          Clash.touch => '$head: $both están en casillas contiguas.',
         };
       case WrongReason.walk:
     }
@@ -211,9 +225,29 @@ mixin EsHints on WordingBase, EsNames, EsCommon, EsStatements, EsStory {
     bool holds,
     Mode mode,
   ) {
+    final seen = _seeing(c, test, !holds);
+    if (seen != null) {
+      return 'Desde la casilla **${square(c, cell)}** $seen, así que '
+          '${piece(c, person, mode)} no puede estar ahí.';
+    }
     final what = phrase(c, test, neg: !holds, now: true);
     return 'La casilla **${square(c, cell)}** $what, así que '
         '${piece(c, person, mode)} no puede estar ahí.';
+  }
+
+  /// "se puede [[see|ver]] una **mesa**", "**no** se puede ver ninguna
+  /// **mesa**": what a square sees, said from it (review, 2026-12-04: "tiene
+  /// vista a" read oddly). Null for a test that is not about seeing.
+  String? _seeing(CaseDef c, CellTest test, bool neg) {
+    var t = test;
+    var no = neg;
+    while (t is Not) {
+      no = !no;
+      t = t.inner;
+    }
+    if (t is! Sees) return null;
+    return '${no ? '**no** ' : ''}se puede **${term('see', 'ver')}** '
+        '${aObject(c, t.kind, denied: no, bare: true)}';
   }
 
   /// "La casilla **columna 5, fila 2** tiene ...: estar **encima** no es
@@ -221,8 +255,13 @@ mixin EsHints on WordingBase, EsNames, EsCommon, EsStatements, EsStory {
   @override
   String hintOnNotBeside(CaseDef c, int cell, int kind, Mode mode) {
     final what = stripLinks(phrase(c, OnKind(kind), now: true));
-    return 'La casilla **${square(c, cell)}** $what: estar **encima** no es '
-        'estar **junto a** él.';
+    // "estar sobre ella no es estar junto a ella": the pronoun agrees
+    // with the object (review, 2026-12-04).
+    final n = objectOf(c, kind);
+    final it = n.plural ? (n.fem ? 'ellas' : 'ellos') : (n.fem ? 'ella' : 'él');
+    final on = esInKinds.contains(c.kinds[kind].name) ? 'en' : 'sobre';
+    return 'La casilla **${square(c, cell)}** $what: estar **$on** $it no '
+        'es estar **junto a** $it.';
   }
 
   /// "Quita a **Cora** de esta casilla y colócala en otra."; a thing has
@@ -362,8 +401,15 @@ mixin EsHints on WordingBase, EsNames, EsCommon, EsStatements, EsStory {
           return '$who ocupan $lines$where, así que nadie más puede estar '
               'ahí.';
         }
-        return 'Algunos solo pueden estar en tantas filas o columnas como '
-            'son ellos, así que nadie más puede estar en esas líneas.';
+        final (some, many) = switch (castOf(c, mode)) {
+          EsCast.people => ('varias', 'personas'),
+          EsCast.cats => ('varios', 'gatos'),
+          EsCast.christmas => ('varios', 'amigos'),
+        };
+        // The review's sentence (2026-12-04).
+        return 'Si $some $many solo pueden estar en tantas filas o '
+            'columnas como $many hay en ese grupo, nadie más puede ocupar '
+            'esas filas o columnas.';
       case Technique.whatIf:
         // The square tried and what goes wrong there (2026-12-02, TODO 186).
         final dead = s.deadEnd;
@@ -406,7 +452,7 @@ mixin EsHints on WordingBase, EsNames, EsCommon, EsStatements, EsStory {
           return 'lo que dice la tarjeta '
               '${piece(c, c.silent, mode, de: true)} no podría ser cierto';
         }
-        if (i == noTouchRule) return 'habría dos en casillas vecinas';
+        if (i == noTouchRule) return 'habría dos en casillas contiguas';
         final speaker = c.clues[i].subject;
         return speaker == null
             ? 'la declaración no podría ser cierta'

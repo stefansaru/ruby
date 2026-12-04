@@ -20,8 +20,8 @@ plGlossary = <String, (String, String)>{
   ),
   'grid': (
     'Plansza',
-    'Cała plansza z polami. W każdym rzędzie i w każdej kolumnie jest '
-        '{jeden}. W niektórych sprawach są dwie plansze, każda z własnymi '
+    'Cała plansza z polami. W żadnym rzędzie ani w żadnej kolumnie nie ma '
+        '{dwoch}. W niektórych sprawach są dwie plansze, każda z własnymi '
         'rzędami i kolumnami.',
   ),
   'rowcol': (
@@ -55,7 +55,7 @@ plGlossary = <String, (String, String)>{
     'Z dokładnie N stron',
     'Policz pola tuż nad, tuż pod, tuż z lewej i tuż z prawej strony, w tym '
         'samym obszarze, na których jest ten obiekt. **Z dokładnie 2 '
-        'stron** znaczy: na dwóch z nich. Nie na jednym i nie na trzech.',
+        'stron** znaczy: na dwóch z nich. Ani więcej, ani mniej.',
   ),
   'front': (
     'Przed',
@@ -138,7 +138,7 @@ plGlossary = <String, (String, String)>{
   'alonewith': (
     'Sam z kimś',
     '**Sam z** kimś (albo **sama z** kimś) znaczy, że w obszarze są tylko '
-        'oni dwoje i nikt więcej.',
+        'mówiący i ci, których wymienia, i nikt więcej.',
   ),
   'others': (
     'Inni w obszarze',
@@ -189,12 +189,22 @@ plGlossary = <String, (String, String)>{
   ),
 };
 
+/// "On" told of the cats (owner, 2026-12-04, "Approve all"; GEN-070).
+/// Agent draft (TODO 142).
+const String plOnCats =
+    '**Na** obiekcie (albo **w** nim) znaczy: na jego polu. Kot może być na '
+    'wielu obiektach: na krześle, na biblioteczce, na drzewie. **W** pudle '
+    'albo w koszu liczy się tak samo jak na nich. Inne, jak stół, '
+    'wypełniają swoje pole i żaden kot nie może tam być. Żaden kot nie '
+    'wchodzi do wody.';
+
 mixin PlGlossary on WordingBase {
   @override
   String termTitle(String id) => plGlossary[id]?.$1 ?? id;
 
   @override
   String termText(String id, Mode mode) {
+    if (id == 'on' && mode == Mode.cat) return plOnCats;
     // nominative, genitive, accusative, locative of the silent piece.
     final v = switch (mode) {
       // "what was stolen" (owner, 2026-12-02); agent's draft (TODO 142).
@@ -226,6 +236,11 @@ mixin PlGlossary on WordingBase {
         .replaceAll('{jeden}', jeden)
         .replaceAll('{inny}', inny)
         .replaceAll('{raz}', raz)
-        .replaceAll('{dwa}', dwa);
+        .replaceAll('{dwa}', dwa)
+        .replaceAll('{dwoch}', switch (mode) {
+          Mode.detective => 'dwóch osób',
+          Mode.cat => 'dwóch kotów',
+          Mode.christmas => 'dwóch postaci',
+        });
   }
 }

@@ -92,7 +92,9 @@ const Map<String, N> brObjects = <String, N>{
   'long table': ('mesa comprida', 'f'),
   'counter': ('balcão', 'm'),
   'corner counter': ('balcão de canto', 'm'),
-  'bookcase': ('estante', 'f'),
+  // No name inside another (owner, 2026-12-04, problems 73 and 77: small
+  // bookshelf / wide bookcase, rose bush / berry bush; GEN-069). Agent draft.
+  'bookcase': ('estante larga', 'f'),
   'hedge': ('cerca viva', 'f'),
   'corner sofa': ('sofá de canto', 'm'),
   'sofa': ('sofá', 'm'),
@@ -130,7 +132,7 @@ const Map<String, N> brObjects = <String, N>{
   'swim ring': ('boia', 'f'),
   'big rock': ('rochedo', 'm'),
   'dune': ('duna', 'f'),
-  'bush': ('arbusto', 'm'),
+  'bush': ('arbusto de bagas', 'm'),
   'log': ('tronco', 'm'),
   'footbridge': ('ponte', 'f'),
   'fallen tree': ('árvore caída', 'f'),
@@ -143,7 +145,7 @@ const Map<String, N> brObjects = <String, N>{
   'lamp': ('luminária', 'f'),
   'display case': ('vitrine', 'f'),
   'service counter': ('guichê', 'm'),
-  'bookshelf': ('prateleira de livros', 'f'),
+  'bookshelf': ('estante pequena', 'f'),
   'kitchen worktop': ('bancada de cozinha', 'f'),
   // The new kinds of the evening of 2026-12-02: agent drafts (TODO 183).
   'cargo pallet': ('palete de carga', 'm'),
@@ -179,7 +181,8 @@ const Map<String, N> brObjects = <String, N>{
   // drafts (TODO 142).
   'bunk berth': ('leito', 'm'),
   'seat pair table': ('banco com mesinha', 'm'),
-  'luggage rack': ('bagageiro', 'm'),
+  // Problem 80 (2026-12-04): the Luggage Car is the "Bagageiro".
+  'luggage rack': ('suporte de malas', 'm'),
   'dining table': ('mesa de jantar', 'f'),
   'reception desk': ('balcão de recepção', 'm'),
   'feed bin': ('caixa de ração', 'f'),
@@ -211,6 +214,9 @@ const Map<String, N> brObjects = <String, N>{
   'stove': ('fogão', 'm'),
   'barrel': ('barril', 'm'),
   'lifeboat': ('bote salva-vidas', 'm'),
+  // The Ship's deck things (2026-12-04): agent draft (TODO 142).
+  'rope coil': ('corda', 'f'),
+  'anchor winch': ('âncora', 'f'),
   'tent': ('barraca', 'f'),
   'pool table': ('mesa de sinuca', 'f'),
   'diving board': ('trampolim', 'm'),
@@ -261,7 +267,8 @@ const Map<String, N> brObjects = <String, N>{
   'basket': ('cesto', 'm'),
   'clock': ('relógio de parede', 'm'),
   'planter': ('floreira', 'f'),
-  'ski lift': ('teleférico', 'm'),
+  // Drawn as a chair lift (owner, 2026-12-04).
+  'ski lift': ('teleférico de cadeiras', 'm'),
   'ski rack': ('suporte de esquis', 'm'),
   'steps': ('degraus', 'mp'),
 };
@@ -298,11 +305,13 @@ const Map<String, N> brAreas = <String, N>{
   'Sea': ('Mar', 'm'),
   'Pier': ('Píer', 'm'),
   'Cafe': ('Café', 'm'),
-  'Dunes': ('Dunas', 'fp'),
-  'Rocks': ('Rochas', 'fp'),
+  // Problem 80 (2026-12-04): no area shares a word with an object of its
+  // place (agent draft, TODO 142).
+  'Dunes': ('Morros', 'mp'),
+  'Rocks': ('Costa', 'f'),
   // Forest
   'Clearing': ('Clareira', 'f'),
-  'Pines': ('Pinheiros', 'mp'),
+  'Pines': ('Pinhal', 'm'),
   'Lake': ('Lago', 'm'),
   // A hut in the forest and a room on the ship: "cabana" and "cabine".
   // (Until 2026-12-01 a name came without its place and both were
@@ -315,7 +324,7 @@ const Map<String, N> brAreas = <String, N>{
   'Street': ('Rua', 'f'),
   'Shop': ('Loja', 'f'),
   'Square': ('Praça', 'f'),
-  'Bank': ('Banco', 'm'),
+  'Bank': ('Agência', 'f'),
   'Park': ('Parque', 'm'),
   // Farm
   'Barn': ('Celeiro', 'm'),
@@ -334,7 +343,7 @@ const Map<String, N> brAreas = <String, N>{
   'First Class': ('Primeira Classe', 'f'),
   'Second Class': ('Segunda Classe', 'f'),
   'Dining Car': ('Restaurante', 'm'),
-  'Sleeper': ('Vagão-leito', 'm'),
+  'Sleeper': ('Dormitório', 'm'),
   'Luggage Car': ('Bagageiro', 'm'),
   // Ship
   'Deck': ('Convés', 'm'),
@@ -343,8 +352,8 @@ const Map<String, N> brAreas = <String, N>{
   'Hold': ('Porão', 'm'),
   'Bow': ('Proa', 'f'),
   // Camp
-  'Fire Ring': ('Roda da Fogueira', 'f'),
-  'Tents': ('Barracas', 'fp'),
+  'Fire Ring': ('Área comum', 'f'),
+  'Tents': ('Clareira', 'f'),
   'Woods': ('Bosque', 'm'),
   // Hotel
   'Lobby': ('Saguão', 'm'),
@@ -355,7 +364,7 @@ const Map<String, N> brAreas = <String, N>{
   // Park
   'Lawn': ('Gramado', 'm'),
   'Playground': ('Parquinho', 'm'),
-  'Rose Garden': ('Roseiral', 'm'),
+  'Rose Garden': ('Jardim', 'm'),
   // Museum
   'Gallery': ('Galeria', 'f'),
   'Dino Room': ('Sala dos Dinos', 'f'),
@@ -364,9 +373,9 @@ const Map<String, N> brAreas = <String, N>{
   'Parlour': ('Saleta', 'f'),
   'Pantry': ('Despensa', 'f'),
   'Porch': ('Varanda', 'f'),
-  'Snowy Yard': ('Quintal Nevado', 'm'),
+  'Snowy Yard': ('Quintal', 'm'),
   // Workshop
-  'Toy Bench': ('Sala dos Brinquedos', 'f'),
+  'Toy Bench': ('Montagem', 'f'),
   'Paint Room': ('Sala de Pintura', 'f'),
   'Wrapping Room': ('Sala dos Embrulhos', 'f'),
   'Store Room': ('Depósito', 'm'),
@@ -377,16 +386,16 @@ const Map<String, N> brAreas = <String, N>{
   'Stalls': ('Baias', 'fp'),
   'Hay Loft': ('Palheiro', 'm'),
   'Tack Room': ('Selaria', 'f'),
-  'Sleigh Shed': ('Galpão do Trenó', 'm'),
-  'Paddock': ('Cercado', 'm'),
+  'Sleigh Shed': ('Depósito', 'm'),
+  'Paddock': ('Pasto', 'm'),
   'Frozen Pond': ('Lagoa Congelada', 'f'),
   'Pine Wood': ('Pinhal', 'm'),
   // Village
   'Market': ('Mercado', 'm'),
   'Bakery': ('Padaria', 'f'),
   'Post Office': ('Correio', 'm'),
-  'Ice Rink': ('Pista de Gelo', 'f'),
-  'Snowy Lane': ('Ruela Nevada', 'f'),
+  'Ice Rink': ('Rinque', 'm'),
+  'Snowy Lane': ('Ruela', 'f'),
   'Inn': ('Pousada', 'f'),
   // Office
   'Open Office': ('Escritório Aberto', 'm'),
@@ -411,7 +420,7 @@ const Map<String, N> brAreas = <String, N>{
   'Entrance': ('Entrada', 'f'),
   'Commentary Box': ('Cabine de Narração', 'f'),
   // Flats
-  'Stairwell': ('Escadas', 'fp'),
+  'Stairwell': ('Patamar', 'm'),
   'Flat 1': ('Apartamento 1', 'm'),
   'Flat 2': ('Apartamento 2', 'm'),
   'Laundry': ('Lavanderia', 'f'),
@@ -422,15 +431,15 @@ const Map<String, N> brAreas = <String, N>{
   'Boulevard': ('Bulevar', 'm'),
   'Bistro': ('Bistrô', 'm'),
   'Terrace': ('Terraço', 'm'),
-  'Kiosk Corner': ('Esquina do Quiosque', 'f'),
+  'Kiosk Corner': ('Calçada', 'f'),
   'Plaza': ('Praça', 'f'),
   'Bookshop': ('Livraria', 'f'),
   // Flower market
-  'Flower Rows': ('Fileiras de Flores', 'fp'),
+  'Flower Rows': ('Fileiras', 'fp'),
   'Greenhouse': ('Estufa', 'f'),
-  'Tulip Beds': ('Canteiros de Tulipas', 'mp'),
+  'Tulip Beds': ('Tulipas', 'fp'),
   'Tea Garden': ('Jardim de Chá', 'm'),
-  'Potting Shed': ('Galpão dos Vasos', 'm'),
+  'Potting Shed': ('Galpão', 'm'),
   'Canal Side': ('Beira do Canal', 'f'),
   'Canal': ('Canal', 'm'),
   // Festival
@@ -471,7 +480,7 @@ const Map<String, N> brAreas = <String, N>{
   'Ghat': ('Ghat', 'm'),
   // London
   'High Street': ('Rua Principal', 'f'),
-  'Bus Stop': ('Ponto de Ônibus', 'm'),
+  'Bus Stop': ('Ponto', 'm'),
   'Pub': ('Pub', 'm'),
   'Tea Room': ('Salão de Chá', 'm'),
   'Green': ('Gramado', 'm'),
@@ -479,10 +488,10 @@ const Map<String, N> brAreas = <String, N>{
   // Winter town
   'Christmas Market': ('Feira de Natal', 'f'),
   'Town Hall': ('Prefeitura', 'f'),
-  'Clock Square': ('Praça do Relógio', 'f'),
+  'Clock Square': ('Praça', 'f'),
   'Toy Shop': ('Loja de Brinquedos', 'f'),
   'Chocolate Shop': ('Chocolateria', 'f'),
-  'Snowy Park': ('Parque Nevado', 'm'),
+  'Snowy Park': ('Parque', 'm'),
   'Chapel': ('Capela', 'f'),
   // Winter city
   'Skating Rink': ('Pista de Patinação', 'f'),
@@ -494,18 +503,18 @@ const Map<String, N> brAreas = <String, N>{
   'Station Hall': ('Saguão da Estação', 'm'),
   // Ski slope
   'Slope': ('Pista', 'f'),
-  'Ski Lift': ('Teleférico', 'm'),
+  'Ski Lift': ('Embarque', 'm'),
   'Chalet': ('Chalé', 'm'),
   'Rental Hut': ('Cabana de Aluguel', 'f'),
   'Sun Terrace': ('Solário', 'm'),
   'Fir Forest': ('Floresta de Pinheiros', 'f'),
   'Summit': ('Topo', 'm'),
   // Frozen lake
-  'Open Ice': ('Gelo', 'm'),
+  'Open Ice': ('Lago', 'm'),
   'Fishing Hut': ('Cabana de Pesca', 'f'),
   'Jetty': ('Cais', 'm'),
   'Shore': ('Margem', 'f'),
-  'Boat House': ('Casa dos Barcos', 'f'),
+  'Boat House': ('Galpão', 'm'),
   'Island': ('Ilha', 'f'),
   'Warming Hut': ('Abrigo Aquecido', 'm'),
   // The lessons and the glossary's pictures
@@ -526,9 +535,9 @@ const Map<String, N> brAreas = <String, N>{
   'Play Room': ('Sala de Brincar', 'f'),
   'Roofs': ('Telhados', 'mp'),
   'Sledge Hill': ('Ladeira dos Trenós', 'f'),
-  'Snowy Garden': ('Jardim Nevado', 'm'),
-  'Snowy Lawn': ('Gramado Nevado', 'm'),
-  'Snowy Path': ('Trilha Nevada', 'f'),
+  'Snowy Garden': ('Jardim', 'm'),
+  'Snowy Lawn': ('Gramado', 'm'),
+  'Snowy Path': ('Trilha', 'f'),
 };
 
 // ---------------------------------------------------------------------
@@ -605,7 +614,7 @@ const Map<String, N> brGrids = <String, N>{
   'Toy Floor': ('Andar dos Brinquedos', 'm'),
   'Packing Floor': ('Andar dos Pacotes', 'm'),
   'Stalls': ('Baias', 'fp'),
-  'Paddock': ('Cercado', 'm'),
+  'Paddock': ('Pasto', 'm'),
   'Upper Village': ('Vila Alta', 'f'),
   'Lower Village': ('Vila Baixa', 'f'),
   'Arena Floor': ('Piso da Arena', 'm'),

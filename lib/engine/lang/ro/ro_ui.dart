@@ -143,6 +143,8 @@ mixin RoUi on WordingBase, RoNames, RoCommon {
   @override
   String get undoButton => 'Anulează';
   @override
+  String get xModeButton => 'Modul X';
+  @override
   String get closeButton => 'Închide';
   @override
   String get zoomResetButton => 'Arată toată grila';
@@ -196,32 +198,69 @@ mixin RoUi on WordingBase, RoNames, RoCommon {
   }
 
   @override
-  String objectSits(String object) {
+  String objectSits(String object, {Mode mode = Mode.detective}) {
     final it = _it(object);
+    if (mode == Mode.cat) {
+      // The cats' card (owner, 2026-12-04, "Approve all"): "în" for the
+      // kinds a cat is in ([roInKinds]). Agent draft (TODO 142).
+      final on = roInKinds.contains(object) ? 'în' : 'pe';
+      return it == null
+          ? 'O pisică poate sta $on acest obiect.'
+          : 'O pisică poate sta $on $it.';
+    }
     return it == null
         ? 'Pe acest obiect se poate sta.'
         : 'Se poate sta pe $it.';
   }
 
   @override
-  String objectBlocks(String object) => 'Ocupă toată căsuța: nimeni nu poate sta acolo.';
+  String objectBlocks(
+    String object, {
+    int squares = 1,
+    int? most,
+    Mode mode = Mode.detective,
+  }) {
+    // One sentence, the size in it (owner, 2026-12-04, problem 76).
+    final fills = most != null && most != squares
+        ? 'toate căsuțele sale ($squares sau $most)'
+        : switch (squares) {
+            1 => 'toată căsuța',
+            2 => 'ambele căsuțe',
+            // An object covers at most 3 squares: never "20 de".
+            _ => 'toate cele $squares căsuțe',
+          };
+    final nobody = mode == Mode.cat ? 'nicio pisică' : 'nimeni';
+    return 'Ocupă $fills: $nobody nu poate sta acolo.';
+  }
+
   @override
   String objectCovers(
     String object,
     int squares, {
     int? most,
     bool sit = true,
+    Mode mode = Mode.detective,
   }) {
     final many = most == null || most == squares
         ? '$squares'
         : '$squares sau $most';
     final it = _it(object);
+    if (!sit) return 'Acoperă $many căsuțe.';
+    if (mode == Mode.cat) {
+      // The owner's cat wording (2026-12-04, "Approve all"). Agent draft.
+      final prep = roInKinds.contains(object) ? 'în' : 'pe';
+      final on = it == null ? '$prep obiect' : '$prep $it';
+      final other = squares == 2 && (most == null || most == 2)
+          ? 'cealaltă căsuță'
+          : 'celelalte căsuțe';
+      return 'Acoperă $many căsuțe. Dacă o pisică este pe una dintre căsuțe, '
+          'este „$on”, nu „lângă” $other.';
+    }
     // The meaning of the owner's English of 2026-12-01: on one of the
     // squares is "on" the object, not "beside" the square next to it.
     final on = it == null ? 'pe obiect' : 'pe $it';
-    return 'Acoperă $many căsuțe.'
-        '${sit ? ' Dacă cineva stă pe una dintre căsuțe, se consideră că este '
-                  '„$on”, nu „lângă” căsuța vecină.' : ''}';
+    return 'Acoperă $many căsuțe. Dacă cineva stă pe una dintre căsuțe, se '
+        'consideră că este „$on”, nu „lângă” căsuța vecină.';
   }
 
   /// What reads as in English on purpose: the working title, and names

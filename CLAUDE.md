@@ -36,7 +36,7 @@ changed, down to "lift her off" and "Sleigh bell", is in docs/process/DoneLog.md
   menu (`lib/screens/app_menu.dart`: heads or letters, Grid numbers, Sound, Vibration,
   Language, Glossary, Licences); people as bare heads at 90% of the square (APP-UX-014)
   or as letters on one neutral disc, a wrong piece with a red corner X (APP-GAM-015); the
-  player's crosses by long press, drawn as the game's (APP-GAM-017); columns and rows
+  player's crosses in X mode (a pencil button left of Undo; since 2026-12-04 a long press opens the object's card), drawn as the game's (APP-GAM-017); columns and rows
   numbered (APP-UX-010, APP-GAM-014); the magnifying glass after five idle seconds and
   over the find on a solved board (APP-GAM-016); a free hint told on the grid one
   statement at a time (docs/features/Hints.md); statements as a tick/cross checklist with

@@ -12,6 +12,7 @@ import '../base.dart';
 import '../words.dart';
 import 'fr_lessons.dart';
 import 'fr_names.dart';
+import 'fr_statements.dart';
 
 /// The forms of `{one}` in a lesson: (people, cats).
 const Map<String, (String, String, String)> _oneForms =
@@ -143,6 +144,8 @@ mixin FrUi on WordingBase, FrCommon {
   @override
   String get undoButton => 'Annuler';
   @override
+  String get xModeButton => 'Mode X';
+  @override
   String get closeButton => 'Fermer';
   @override
   String get zoomResetButton => 'Voir toute la grille';
@@ -202,14 +205,33 @@ mixin FrUi on WordingBase, FrCommon {
   }
 
   @override
-  String objectSits(String object) => 'On peut être dessus.';
+  String objectSits(String object, {Mode mode = Mode.detective}) =>
+      // The cats' card (owner, 2026-12-04, "Approve all"): "dedans" for the
+      // kinds a cat is in ([frInKinds]). Agent draft (TODO 142).
+      mode == Mode.cat
+      ? 'Un chat peut être ${frInKinds.contains(object) ? 'dedans' : 'dessus'}.'
+      : 'On peut être dessus.';
   @override
-  String objectBlocks(String object) {
+  String objectBlocks(
+    String object, {
+    int squares = 1,
+    int? most,
+    Mode mode = Mode.detective,
+  }) {
     final (String it, bool plural) = _it(object);
+    // One sentence, the size in it (owner, 2026-12-04, problem 76).
+    final its = plural ? 'leurs' : 'ses';
+    final fills = most != null && most != squares
+        ? 'toutes $its cases ($squares ou $most)'
+        : switch (squares) {
+            1 => plural ? 'leur case' : 'sa case',
+            2 => '$its deux cases',
+            _ => '$its $squares cases',
+          };
+    final nobody = mode == Mode.cat ? 'aucun chat' : 'personne';
     return frTypo(
-      plural
-          ? '$it remplissent leur case : personne ne peut y être.'
-          : '$it remplit sa case : personne ne peut y être.',
+      '$it ${plural ? 'remplissent' : 'remplit'} $fills : $nobody ne peut '
+      'y être.',
     );
   }
 
@@ -219,17 +241,30 @@ mixin FrUi on WordingBase, FrCommon {
     int squares, {
     int? most,
     bool sit = true,
+    Mode mode = Mode.detective,
   }) {
     final many = most == null || most == squares
         ? '$squares'
         : '$squares ou $most';
     final (String it, bool plural) = _it(object);
+    final covers = '$it ${plural ? 'couvrent' : 'couvre'} $many cases.';
+    if (!sit) return frTypo(covers);
+    if (mode == Mode.cat) {
+      // The owner's cat wording (2026-12-04, "Approve all"). Agent draft.
+      final on = frInKinds.contains(object) ? 'dedans' : 'dessus';
+      final other = squares == 2 && (most == null || most == 2)
+          ? "de l'autre case"
+          : 'des autres cases';
+      return frTypo(
+        "$covers Si un chat est sur l'une de ces cases, il est « $on », pas "
+        '« à côté » $other.',
+      );
+    }
+    // The meaning of the owner's English of 2026-12-01: on one of the
+    // squares is "on" the object, not "beside" the square next to it.
     return frTypo(
-      '$it ${plural ? 'couvrent' : 'couvre'} $many cases.'
-      // The meaning of the owner's English of 2026-12-01: on one of the
-      // squares is "on" the object, not "beside" the square next to it.
-      "${sit ? " Si quelqu'un se tient sur l'une de ces cases, il est "
-                '« dessus », pas « à côté » de la case voisine.' : ''}",
+      "$covers Si quelqu'un se tient sur l'une de ces cases, il est "
+      '« dessus », pas « à côté » de la case voisine.',
     );
   }
 

@@ -35,6 +35,13 @@ import '../base.dart';
 import '../words.dart';
 import 'es_names.dart';
 
+/// The objects one is "en" and not "sobre": "en un **árbol**" (owner,
+/// 2026-12-04, GEN-070; English `enInKinds`). Only a cat can be on them,
+/// so only a Cats sentence says it. Agent draft (TODO 142).
+const Set<String> esInKinds = <String>{
+  'tree', 'apple tree', 'cardboard box', 'basket', 'cat tunnel', 'cat bed', //
+};
+
 /// Which story a sentence is told in: it decides who is counted.
 enum EsCast { people, cats, christmas }
 
@@ -72,7 +79,7 @@ mixin EsCommon on WordingBase, EsNames {
   /// in every story: the rule binds the silent piece too (the mouse, the
   /// lost star), so it names neither cats nor friends.
   String noTouching(EsCast cast) =>
-      'Nadie estaba en una casilla vecina a la de otro';
+      'Nadie estaba en una casilla contigua a la de otro';
 
   EsNoun objectOf(CaseDef c, int kind) => objectNoun(c.kinds[kind].name);
 
@@ -167,7 +174,8 @@ mixin EsStatements on WordingBase, EsNames, EsCommon {
         if (now) {
           return '$had ${aObject(c, kind, denied: neg, bare: true)}';
         }
-        return '$was ${term('on', 'sobre')} ${aObject(c, kind, denied: neg)}';
+        final on = esInKinds.contains(c.kinds[kind].name) ? 'en' : 'sobre';
+        return '$was ${term('on', on)} ${aObject(c, kind, denied: neg)}';
       case BesideKind(:final int kind, :final int? exactly):
         if (exactly == null) {
           return '$was ${term('beside', 'junto a')} '
@@ -214,7 +222,9 @@ mixin EsStatements on WordingBase, EsNames, EsCommon {
         // after "Ningún hombre" and "Nadie excepto él" too.)
         final line = term('line', row ? 'fila' : 'columna');
         final notOn = c.kinds[k].canOccupy && !neg && !now
-            ? ', **sin** estar sobre ${_ello(objectOf(c, k))}'
+            ? ', **sin** estar '
+                  '${esInKinds.contains(c.kinds[k].name) ? 'en' : 'sobre'} '
+                  '${_ello(objectOf(c, k))}'
             : '';
         return '$had ${aObject(c, k, denied: neg, bare: true)} '
             'en su **$line**$notOn';
@@ -380,7 +390,7 @@ mixin EsStatements on WordingBase, EsNames, EsCommon {
         // woman.
         if (sel.gender == null && sel.trait == null) {
           return count == 0
-              ? 'En su $zona no había **nadie** $more; $thing tampoco '
+              ? 'En su $zona no había **nadie $more**; $thing tampoco '
                     '$was allí.'
               : 'Contando $thing, en su $zona había exactamente **$count** '
                     '$more.';
@@ -401,7 +411,14 @@ mixin EsStatements on WordingBase, EsNames, EsCommon {
           EsCast.people =>
             'Era la **${term('only', 'única')}** persona que '
                 '${phrase(c, test)}',
-          _ => 'Era ${female ? 'la' : 'el'} $unique que ${phrase(c, test)}',
+          // "de todos los gatos": the only one of all, males too (review,
+          // 2026-12-04).
+          EsCast.cats =>
+            'Era ${female ? 'la' : 'el'} $unique de todos los gatos que '
+                '${phrase(c, test)}',
+          EsCast.christmas =>
+            'Era ${female ? 'la' : 'el'} $unique de todos los amigos que '
+                '${phrase(c, test)}',
         };
         return '$only; $thing ${phrase(c, test, neg: true)}.';
       case AllOthers(:final CellTest test):
@@ -409,7 +426,7 @@ mixin EsStatements on WordingBase, EsNames, EsCommon {
         // her was in the Kitchen".
         if (test case Not(:final CellTest inner)) {
           return '**${term('except', 'Nadie excepto')}** $el '
-              '${phrase(c, inner)}, y $thing tampoco.';
+              '${phrase(c, inner)}, y $thing **tampoco**.';
         }
         return '**${term('except', 'Todos excepto')}** $el, y también '
             '$thing, ${phrase(c, test, plural: true)}.';
@@ -417,7 +434,7 @@ mixin EsStatements on WordingBase, EsNames, EsCommon {
         // "Exactly 0 people were ..." is "Nobody was ...".
         if (count == 0 && test is! Not) {
           return '**${term('general', 'Nadie')}** ${phrase(c, test)}, y '
-              '$thing tampoco.';
+              '$thing **tampoco**.';
         }
         final they =
             'Contando $thing, ${term('general', 'exactamente')} **$count**';
@@ -463,6 +480,11 @@ mixin EsStatements on WordingBase, EsNames, EsCommon {
       out.add('${noTouching(castOf(c, mode))}, **ni siquiera en diagonal**.');
     }
     if (c.liar) out.add('Exactamente **una** declaración es **falsa**.');
+    // The closed water of a Cats case (GEN-070; owner, 2026-12-04,
+    // "Approve all"). Agent draft (TODO 142).
+    if (mode == Mode.cat && c.areas.any((AreaDef a) => a.closed)) {
+      out.add('Ningún gato entra en el agua.');
+    }
     return out;
   }
 }

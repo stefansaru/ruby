@@ -3,7 +3,7 @@ train's own objects (problems 52 and 60), the ruby drawn like the icon's
 (problem 58) and the tops of the bars of each mode (problems 55 and 56).
 Wired in by tool/sprite_prompts_round6.py (its setup calls this one's), so
 that tool/write_sprite_prompts.py, which has a line cap, barely changes;
-FIRST in all_prompts.txt (the owner asked for the new prompts first). Cut
+FIRST in all_art_prompts.txt (the owner asked for the new prompts first). Cut
 by tool/cut_sheets_round8.py. docs/Art.md 12.28.
 
 The owner's rulings (2026-12-03):
@@ -323,7 +323,7 @@ def prompts(p):
 
 
 def notes(p):
-    """sheet -> (why, ask for) for all_prompts.txt."""
+    """sheet -> (why, ask for) for all_art_prompts.txt."""
     return {
         BERTH_SHEET: (
             "The BUNK BERTH lying, again (both variants): its standing drawings and the "

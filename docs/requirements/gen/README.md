@@ -85,3 +85,5 @@ Conventions:
 | [GEN-066](GEN-066.md) | Who had an X in their row or column was not on an X |
 | [GEN-067](GEN-067.md) | Generation is bounded and needs no hand-searched seed |
 | [GEN-068](GEN-068.md) | A hint step says which square a statement about others takes, and why |
+| [GEN-069](GEN-069.md) | No two object names one could take for the other |
+| [GEN-070](GEN-070.md) | In Cats mode a cat is only on what a cat can be on, and never in the water |

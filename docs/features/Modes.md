@@ -94,6 +94,23 @@ the murderer."; "Ben is the murderer."); `docs/History.md`.
 Statements about one person's own square read the same in every mode ("She was in the
 Kitchen."). Who a statement COUNTS is said in the words of the story (next section).
 
+**Since 2026-12-04 Cats has rules of its own on where a piece can be** (GEN-070; owner:
+"for cats mode there should be a different rule on occupiable objects ... we need to
+rethink the mechanics a bit for the cat mode"; the proposal
+`output/cat_rules/proposal_2026-12-04.md` and its rulings). A Cats case takes "sit" or
+"block" from the cat table (`catCanBeOn`, `lib/data/cats.dart`: 50 kinds a cat can be
+on, trees, bookcases, boxes and fences among them; tables, desks and counters still
+block), and its rooms of water are closed: no cat and no find on the bare water, crossed
+on the grid from the start; a boat, a raft or a footbridge still holds a cat, a canoe
+does not (owner, 2026-12-04: "No canoe").
+The five Detective places the cats share keep their Detective data; only their Cats
+cases read the cat table. Six kinds are said "in" in Cats ("She was in a tree"). The
+glossary's list of objects in Cats reads the cat table. The lessons, one set for all
+three modes, use only objects that block or hold in every mode, and no lesson has water
+(lessons 01, 04, 11, 13, 14: rose bushes, bushes, a pig, a well, bins for the trees,
+crate and barrel; lesson 02's Sea is the Dunes, lesson 08's Pool the Bar). Detective and
+Christmas are unchanged: their people may still stand in the water (not ruled).
+
 ### Who is counted, in each story (owner, 2026-12-01, every language)
 
 Until the evening of 2026-12-01 every story said "person", "man" and "woman". The owner

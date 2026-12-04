@@ -212,7 +212,13 @@ void main() {
     expect(find.byKey(ValueKey<String>('object-${kind.name}')), findsOneWidget);
     expect(
       find.text(
-        kind.canOccupy ? objectSits(kind.name) : objectBlocks(kind.name),
+        kind.canOccupy
+            ? objectSits(kind.name)
+            : objectBlocks(
+                kind.name,
+                squares: objectSquareCounts(kind.name).first,
+                most: objectSquareCounts(kind.name).last,
+              ),
       ),
       findsOneWidget,
     );

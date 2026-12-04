@@ -145,6 +145,8 @@ mixin PtUi on WordingBase, PtNames, PtCommon, PtStatements, PtStory, PtHints {
   @override
   String get undoButton => 'Desfazer';
   @override
+  String get xModeButton => 'Modo X';
+  @override
   String get closeButton => 'Fechar';
   @override
   String get zoomResetButton => 'Mostrar a $grade toda';
@@ -204,18 +206,35 @@ mixin PtUi on WordingBase, PtNames, PtCommon, PtStatements, PtStory, PtHints {
   /// "Alguém pode estar nele." / "nela.": the card names the object just
   /// above, so the pronoun of its noun is enough.
   @override
-  String objectSits(String object) {
+  String objectSits(String object, {Mode mode = Mode.detective}) {
     final n = _cardNoun(object);
+    // The cats' card (owner, 2026-12-04, "Approve all"); "em" says both
+    // "on" and "in". Agent draft (TODO 142).
+    final who = mode == Mode.cat ? 'Um gato' : 'Alguém';
     return n == null
-        ? 'Alguém pode estar neste objeto.'
-        : 'Alguém pode estar ${_ele('em', n)}.';
+        ? '$who pode estar neste objeto.'
+        : '$who pode estar ${_ele('em', n)}.';
   }
 
   @override
-  String objectBlocks(String object) {
+  String objectBlocks(
+    String object, {
+    int squares = 1,
+    int? most,
+    Mode mode = Mode.detective,
+  }) {
     final n = _cardNoun(object);
-    return '${n != null && isPlural(n) ? 'Ocupam' : 'Ocupa'} o quadrado '
-        'inteiro: ninguém pode ficar aí.';
+    // One sentence, the size in it (owner, 2026-12-04, problem 76).
+    final fills = most != null && most != squares
+        ? 'todos os seus quadrados ($squares ou $most)'
+        : switch (squares) {
+            1 => 'o quadrado inteiro',
+            2 => 'os dois quadrados inteiros',
+            _ => 'os $squares quadrados inteiros',
+          };
+    final nobody = mode == Mode.cat ? 'nenhum gato' : 'ninguém';
+    return '${n != null && isPlural(n) ? 'Ocupam' : 'Ocupa'} $fills: '
+        '$nobody pode ficar aí.';
   }
 
   @override
@@ -224,18 +243,28 @@ mixin PtUi on WordingBase, PtNames, PtCommon, PtStatements, PtStory, PtHints {
     int squares, {
     int? most,
     bool sit = true,
+    Mode mode = Mode.detective,
   }) {
     final many = most == null || most == squares
         ? '$squares'
         : '$squares ou $most';
     // "está no sofá, não ao lado dele", "está na rede, não ao lado dela".
     final n = _cardNoun(object) ?? const ('objeto', 'm');
+    final covers = '${isPlural(n) ? 'Ocupam' : 'Ocupa'} $many quadrados.';
+    if (!sit) return covers;
+    final on = '${contrair('em', artigo(n))} ${n.$1}';
+    if (mode == Mode.cat) {
+      // The owner's cat wording (2026-12-04, "Approve all"). Agent draft.
+      final other = squares == 2 && (most == null || most == 2)
+          ? 'do outro quadrado'
+          : 'dos outros quadrados';
+      return '$covers Se um gato está ${emUm(const ('quadrado', 'm'))} '
+          'deles, está «$on», não «ao lado» $other.';
+    }
     // The meaning of the owner's English of 2026-12-01: on one of the
     // squares is "on" the object, not "beside" the square next to it.
-    return '${isPlural(n) ? 'Ocupam' : 'Ocupa'} $many quadrados.'
-        '${sit ? ' Quem está ${emUm(const ('quadrado', 'm'))} deles conta '
-                  'como estando ${contrair('em', artigo(n))} ${n.$1}, não ao '
-                  'lado do quadrado vizinho.' : ''}';
+    return '$covers Quem está ${emUm(const ('quadrado', 'm'))} deles conta '
+        'como estando $on, não ao lado do quadrado vizinho.';
   }
 
   @override

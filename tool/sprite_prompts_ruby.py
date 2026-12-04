@@ -537,7 +537,7 @@ def feature_prompt(p):
 
 
 # ---------------------------------------------------------------------------
-# The order of all_prompts.txt (the coordinator's, 2026-12-02): things,
+# The order of all_art_prompts.txt (the coordinator's, 2026-12-02): things,
 # cat finds, cat things, winter things, the redraws, the icon and banner.
 SHEETS = [THINGS_SHEET, FINDS_SHEET, CAT_ONE_SHEET, CHIMNEY_SHEET, *CAT_LONG_SHEETS,
           FLOOR_SHEET, *WINTER_LONG_SHEETS, REDRAW_SHEET, ICON_SHEET, FEATURE_SHEET]
@@ -553,7 +553,7 @@ def prompts(p):
 
 
 def notes(p):
-    """sheet -> (why, what to ask for and attach) for all_prompts.txt."""
+    """sheet -> (why, what to ask for and attach) for all_art_prompts.txt."""
     out = {
         THINGS_SHEET: (
             f"New: the stolen things of Detective mode ({OWNER_THINGS}): ruby, crown, pocket "

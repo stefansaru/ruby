@@ -47,7 +47,7 @@ in every language. If you write a new language, write these from the start:
 - **New parameters:** `noticeMisplaced(c, person, mode)` and
   `noticeFitsButWrong(c, person, mode)` (agree with the piece, or keep a neutral line if
   it reads better: Romanian and Polish did); `objectSits(object)`,
-  `objectBlocks(object)`, `objectCovers(object, squares, {most, sit})` (the object's
+  `objectBlocks(object, {squares, most})`, `objectCovers(object, squares, {most, sit})` (the object's
   English key, for "il/elle" or a plural-only noun); `rules(c, mode)` (with the cats and
   at Christmas the rule against touching names nobody: it binds the mouse and the lost
   thing too); `packLine(place, size, people, mode)` (cats and friends are one fewer than
@@ -85,7 +85,7 @@ Read this if you saw an earlier version of this guide or of `words.dart`.
   | Member | English |
   |---|---|
   | `hintStepOf(number, of)` | "Step 2 of 5" |
-  | `hintTaken(c, person, mode)` | "Not in a row or column that is already taken." |
+  | `hintTaken(c, person, mode)` | "**Bea** was not in a row or column that is already taken." |
   | `hintOneLeft(c, person, mode)` | "One square is left for **Cora**." ("for the **wallet**") |
   | `hintOnlyLeft(c, person, mode)` | "Only this square is left for **Cora**." |
   | `hintWrongStatement(c, person, clue, mode)` | "**Cora** said: She was beside a **boat**. This square does not fit that statement." (the first sentence is what `step` says of that statement) |
@@ -453,7 +453,7 @@ The analyser lists every member still missing as soon as your class no longer ex
 **Hints**
 
 - `step(...)`: One sentence saying what a solver step shows.
-- `hintTaken(...)`: The step of a hint's walk that takes away the squares in the rows and columns of the people already placed: "Not in a row or column that is already taken." [person] is whose marks are on the grid.
+- `hintTaken(...)`: The step of a hint's walk that takes away the squares in the rows and columns of the people already placed: "**Bea** was not in a row or column that is already taken." [person] is whose marks are on the grid.
 - `hintOneLeft(...)`: Said with the step that leaves one mark, which turns green: "One square is left for **Cora**.".
 - `hintOnlyLeft(...)`: The last step of a walk the solver's steps did not finish (rare: one walk of the shipped packs, `docs/features/Hints.md`): "Only this square is left for **Cora**.".
 - `hintWrongStatement(...)`: Why [person] is on a wrong square: statement [clue] of theirs (an index into the case's clues) is not true there.
@@ -472,8 +472,8 @@ The analyser lists every member still missing as soon as your class no longer ex
 - `glossaryLabel`
 - `objectsHeading`
 - `objectSits`
-- `objectBlocks`
-- `objectCovers(...)`: What the card of an object that covers more than one square says.
+- `objectBlocks(...)`: The one sentence of the card of an object that blocks, its size in it.
+- `objectCovers(...)`: What the card of an object that covers more than one square and that somebody can be on says.
 
 **The lessons**
 
@@ -572,7 +572,12 @@ agree; none is a table of strings.
   `square`, so `squareName` must read well after "is on".
 - `objectCovers(squares, {most, sit})`: "It covers 2 squares." / "It covers 2 or 3
   squares.", and the second sentence only when `sit` is true. Plural forms of "square"
-  for 2 and 3 are all it needs.
+  for 2 and 3 are all it needs. The card shows it only for an object somebody can be on.
+- `objectBlocks(object, {squares, most})` (2026-12-04, owner, problem 76: "should write
+  there "occupies both" in case of two, no need to write twice"): ONE sentence with the
+  size in it: 1 "It fills its square: nobody can be there.", 2 "It fills both its
+  squares: ...", 3 "It fills all 3 of its squares: ...", two sizes "It fills all its
+  squares (2 or 3): ...". Say "both" the way your language says it.
 
 ### Trying the commands on a stub (done for `fr`, 2026-12-01)
 

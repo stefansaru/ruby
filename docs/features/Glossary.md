@@ -158,10 +158,16 @@ An object has no written term. Its card (`ObjectCard`) is made from the object i
   `drawingsOfObject` in `lib/widgets/term_picture.dart`, which makes the grid's own
   choices). A plain box, light or dark, when there is none;
 - its name;
-- "Someone can be on it." or "It fills its square: nobody can be there.";
-- for an object of more than one square, "It covers N squares.", or "It covers 2 or 3
-  squares." when the object comes in two sizes (a hedge); and, only when somebody can
-  be on it, "Someone on one of them is on it, not beside it." (since the night of
+- "Someone can be on it." or, for one that blocks, ONE sentence with its size: "It
+  fills its square: nobody can be there.", "It fills both its squares: nobody can be
+  there.", "It fills all 3 of its squares: nobody can be there.", "It fills all its
+  squares (2 or 3): nobody can be there." (owner, 2026-12-04, `input/problem76.jpeg`:
+  "should write there "occupies both" in case of two, no need to write twice"; until
+  then "It fills its square: nobody can be there. It covers 2 squares.";
+  `objectBlocks(object, {squares, most})`);
+- for an object of more than one square that somebody can be on, "It covers N
+  squares.", or "It covers 2 or 3 squares." when the object comes in two sizes; and
+  "Someone on one of them is on it, not beside it." (since the night of
   2026-12-01: a fence said it too, and nobody can be on a fence; TODO 134.
   `objectSquareCounts` reads the sizes from the places; `objectCovers(squares, {most,
   sit})`.

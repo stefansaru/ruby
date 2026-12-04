@@ -10,6 +10,9 @@ square, "nobody is here", by a long press ([APP-GAM-017](../requirements/app_req
 owner's ruling); since 2026-12-02 a press held and dragged crosses every square it
 passes, or erases when it began on a cross, and an undo arrow takes back any action,
 a whole stroke at once ([APP-GAM-005](../requirements/app_requirements/gam/APP-GAM-005.md)).
+Since 2026-12-04 the cross is put in **X mode** (the X button left of the undo arrow: on,
+a tap crosses or uncrosses and a drag paints), and a long press opens the card of the
+object on the square instead (owner, 2026-12-04).
 It is the plain cross this design goes beyond; the notes about one person below are
 still not built.
 

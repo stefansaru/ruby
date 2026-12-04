@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The icon of the Android 12+ system splash: the foreground of the app
+     icon, inset so that the question mark and the ruby stay inside the
+     splash's circle (two thirds of the icon's side; APP-UX-021). -->
+<inset xmlns:android="http://schemas.android.com/apk/res/android"
+    android:drawable="@drawable/ic_launcher_foreground"
+    android:inset="17%" />

@@ -25,8 +25,8 @@ roGlossary = <String, (String, String)>{
   ),
   'grid': (
     'Grilă',
-    'Toată tabla de căsuțe. Pe fiecare rând și pe fiecare coloană este '
-        '{one}. Unele cazuri au două grile, fiecare cu rândurile și '
+    'Toată tabla de căsuțe. Nu sunt niciodată {two} pe același rând sau pe '
+        'aceeași coloană. Unele cazuri au două grile, fiecare cu rândurile și '
         'coloanele ei.',
   ),
   'rowcol': (
@@ -61,7 +61,7 @@ roGlossary = <String, (String, String)>{
     'Pe exact N laturi',
     'Numără căsuțele de chiar deasupra, de dedesubt, din stânga și din '
         'dreapta, din aceeași zonă, pe care se află obiectul. **Exact 2 '
-        'laturi** înseamnă două dintre ele: nu una, nu trei.',
+        'laturi** înseamnă două dintre ele: nici mai multe, nici mai puține.',
   ),
   'front': (
     'În fața',
@@ -146,8 +146,8 @@ roGlossary = <String, (String, String)>{
   ),
   'alonewith': (
     'Singur cu',
-    '**Singur cu** cineva înseamnă că în zonă sunt exact ei doi și nimeni '
-        'altcineva.',
+    '**Singur cu** cineva înseamnă că în zonă sunt doar cel care vorbește '
+        'și cei numiți, și nimeni altcineva.',
   ),
   'others': (
     'Cine mai era în zonă',
@@ -197,12 +197,22 @@ roGlossary = <String, (String, String)>{
   ),
 };
 
+/// "On" told of the cats (owner, 2026-12-04, "Approve all"; GEN-070).
+/// Agent draft (TODO 142).
+const String roOnCats =
+    '**Pe** un obiect înseamnă pe căsuța lui. O pisică poate sta pe multe '
+    'obiecte: un scaun, un dulap lat cu cărți, un copac. **În** copac, în '
+    'cutie sau în coș se socotește tot „pe” obiect. Altele, cum este o masă, '
+    'ocupă toată căsuța și nicio pisică nu poate sta acolo. Nicio pisică nu '
+    'intră în apă.';
+
 mixin RoGlossary on WordingBase {
   @override
   String termTitle(String id) => roGlossary[id]!.$1;
 
   @override
-  String termText(String id, Mode mode) => roGlossary[id]!.$2
+  String termText(String id, Mode mode) =>
+      (id == 'on' && mode == Mode.cat ? roOnCats : roGlossary[id]!.$2)
       .replaceAll('{V}', switch (mode) {
         // "what was stolen" (owner, 2026-12-02; agent draft, TODO 142).
         Mode.detective => 'ce a fost furat',
@@ -221,5 +231,10 @@ mixin RoGlossary on WordingBase {
         Mode.detective => 'câte o persoană',
         Mode.cat => 'câte o pisică',
         Mode.christmas => 'câte un prieten',
+      })
+      .replaceAll('{two}', switch (mode) {
+        Mode.detective => 'două persoane',
+        Mode.cat => 'două pisici',
+        Mode.christmas => 'doi prieteni',
       });
 }

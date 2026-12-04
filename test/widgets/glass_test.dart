@@ -1,12 +1,16 @@
 // The magnifying glass: its handle points away from the nearest edge or
 // corner, the whole glass stays inside the board, and a solved board
 // keeps it over the find (owner, 2026-12-03, problem 46; APP-GAM-016).
+import 'dart:io';
+import 'dart:math' as math;
+
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:ruby/engine/model.dart';
 import 'package:ruby/engine/session.dart';
 import 'package:ruby/widgets/art.dart';
 import 'package:ruby/widgets/case_grid.dart';
+import 'package:ruby/widgets/piece.dart';
 import 'package:ruby/widgets/ui_art.dart';
 
 import '../engine/fixtures.dart';
@@ -205,4 +209,166 @@ void main() {
     // Under the tabs (tutorial audit A3).
     expect(calls.indexWhere((x) => x.$1 == #drawPath), greaterThan(at));
   });
+
+  test('APP-GAM-016 the glass pulses against the find: smaller while the '
+      'find is larger, on one clock, both at rest at the ends of a pulse', () {
+    expect(findSwell(0), 1);
+    expect(glassBreath(0), 1);
+    expect(findSwell(1), closeTo(1, 1e-12));
+    expect(glassBreath(1), closeTo(1, 1e-12));
+    expect(findSwell(0.5), closeTo(1 + findPulse, 1e-12));
+    expect(glassBreath(0.5), closeTo(1 - glassPulse, 1e-12));
+    for (var i = 1; i <= 20; i++) {
+      final a = (i - 1) / 20;
+      final b = i / 20;
+      final grows = findSwell(b) > findSwell(a);
+      expect(glassBreath(b) < glassBreath(a), grows, reason: '$a to $b');
+    }
+  });
+
+  testWidgets('APP-GAM-016 every find of every mode fits inside the clear '
+      'lens by its visible drawing, at the top of its pulse with the glass '
+      'at the bottom of its own, in the middle and in a corner (owner, '
+      '2026-12-04, problem 75: the feather toy)', (tester) async {
+    await tester.runAsync(Art.load);
+    addTearDown(() => Art.loaded.value = null);
+    final art = Art.loaded.value!;
+    const grid = GridDef('Home', 5, 5, <List<int>>[]);
+    final g = GridGeometry(grid, const Size(360, 360));
+    var shrunk = 0;
+    var kept = 0;
+    for (final key in _findDrawings()) {
+      final image = art.drawing(key)!;
+      final box = art.figureBox(image);
+      expect(box, isNotNull, reason: key);
+      for (final (int r, int k) in <(int, int)>[(2, 2), (4, 4), (0, 2)]) {
+        final fit = glassFit(g, r, k);
+        final radius = findUnderLens(
+          cell: g.cell,
+          share: headShare,
+          reach: findReach(box, thing: true),
+          fit: fit,
+        );
+        // The visible box of the drawing, centred on the lens by
+        // [findShift], at the top of the pulse.
+        final top = radius * (1 + findPulse);
+        final side = 2 * top * thingShare;
+        final half = Size(box!.width * side / 2, box.height * side / 2);
+        final corner = math.sqrt(
+          half.width * half.width + half.height * half.height,
+        );
+        final lens = g.cell * UiArt.glassClear * fit * (1 - glassPulse);
+        expect(corner, lessThanOrEqualTo(lens + 1e-9), reason: '$key $r $k');
+        // Never larger than magnified.
+        expect(
+          radius,
+          lessThanOrEqualTo(g.cell * headShare / 2 * findMagnified + 1e-9),
+        );
+        if (r == 2 && k == 2) {
+          radius < g.cell * headShare / 2 * findMagnified - 1e-9
+              ? shrunk++
+              : kept++;
+        }
+        // The shift puts the middle of the visible box on the lens.
+        final drawn = Rect.fromCenter(
+          center: findShift(box, top),
+          width: side,
+          height: side,
+        );
+        final visible = Rect.fromLTRB(
+          drawn.left + box.left * side,
+          drawn.top + box.top * side,
+          drawn.left + box.right * side,
+          drawn.top + box.bottom * side,
+        );
+        expect(visible.center.dx, closeTo(0, 1e-9), reason: key);
+        expect(visible.center.dy, closeTo(0, 1e-9), reason: key);
+      }
+    }
+    // The feather toy is one that had to be made smaller.
+    expect(
+      findUnderLens(
+        cell: g.cell,
+        share: headShare,
+        reach: findReach(
+          art.figureBox(art.drawing('things/feather_toy')!),
+          thing: true,
+        ),
+        fit: 1,
+      ),
+      lessThan(g.cell * headShare / 2 * findMagnified),
+    );
+    expect(shrunk + kept, greaterThan(20), reason: 'every find looked at');
+    expect(shrunk, greaterThan(0));
+  });
+
+  testWidgets('APP-GAM-016 on the solved board, at the top of the pulse, '
+      'the glass is drawn smaller by glassPulse; with reduced motion '
+      '(steady) at its size', (tester) async {
+    await tester.runAsync(Art.load);
+    addTearDown(() => Art.loaded.value = null);
+    final magnifier = Art.loaded.value!.ui_(UiArt.magnifier);
+    final c = board(<String>[
+      'solution A=1:2:1 B=1:1:4 C=1:3:5 D=1:4:3 E=1:5:2',
+    ]);
+    final s = CaseSession(c);
+    for (var p = 0; p < c.people.length; p++) {
+      s.place(p, c.solution![p]);
+    }
+    expect(s.solved, isTrue);
+    final x = c.cells[c.solution![c.silent]];
+    final g = GridGeometry(c.grids.first, const Size(360, 360));
+    final fit = glassFit(g, x.row, x.col);
+    for (final steady in <bool>[false, true]) {
+      await tester.pumpWidget(
+        MaterialApp(
+          home: Scaffold(
+            body: SizedBox(
+              width: 360,
+              height: 360,
+              child: Align(
+                alignment: Alignment.topLeft,
+                child: CaseGrid(
+                  key: const ValueKey<String>('grid'),
+                  session: s,
+                  gridIndex: 0,
+                  onTapCell: (_) {},
+                  target: c.silent,
+                  targetPulse: const AlwaysStoppedAnimation<double>(0.5),
+                  steady: steady,
+                ),
+              ),
+            ),
+          ),
+        ),
+      );
+      // The scale just before the drawing of the glass.
+      final calls = _calls(tester);
+      final at = calls.indexWhere(
+        (x) => x.$1 == #drawImageRect && identical(x.$2.first, magnifier),
+      );
+      expect(at, greaterThan(0));
+      final scale = calls.sublist(0, at).lastWhere((x) => x.$1 == #scale);
+      final want = steady ? fit : fit * (1 - glassPulse);
+      expect(
+        (scale.$2[0] as double).abs(),
+        closeTo(want, 1e-9),
+        reason: 'steady $steady',
+      );
+    }
+  });
+}
+
+/// The drawings of the finds: the things and the Christmas lost ones.
+List<String> _findDrawings() {
+  final out = <String>[];
+  for (final dir in <String>['things', 'christmas']) {
+    for (final f in Directory('assets/art/$dir').listSync()) {
+      final file = f.uri.pathSegments.last;
+      if (!file.endsWith('.png')) continue;
+      final key = '$dir/${file.substring(0, file.length - 4)}';
+      if (Art.isFindDrawing(key)) out.add(key);
+    }
+  }
+  return out;
 }

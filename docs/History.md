@@ -5,6 +5,21 @@ docs describe the present; this one keeps the reasons from being lost.
 
 ## 2026-12-04
 
+### 2026-12-04 afternoon: the spotlight, the find in the lens, the way in (problems 71, 72, 75)
+
+- Until 2026-12-04 afternoon the **objects of an open object card** were ringed in orange
+  on the grid under the sheet's grey (problem 67, the same morning); since then they show
+  through the grey with no ring (owner, problem 72: "please remove the red border";
+  APP-UX-004). `withObjectLit` is gone.
+- Until 2026-12-04 afternoon the **find under the glass of a solved board** was drawn at
+  1.2 times its piece's size whatever its shape, and a tall one (the feather toy) ran out
+  under the ring; since then it is sized by its visible drawing to fit inside the lens, and
+  the glass pulses against it (owner, problem 75; APP-GAM-016).
+- Until 2026-12-04 afternoon the **doors** began to land on the first frame, before their
+  art was decoded ("3 blank boxes"), and the phone's launch screen was Flutter's white or
+  black; since then they wait for their art and any splash, and the launch screen is the
+  paper with the icon (owner, problem 71; APP-UX-021).
+
 ### 2026-12-04 night: the modern Engine, motion, the glass, hint explanations, long press, crowded drawings (owner's rulings in `output/round_1203/decisions.md`, "Sprite audit" to "Hint sentences and long press")
 
 - Until 2026-12-04 **both trains' Engines** had the stove, the log pile and the coal heap
@@ -1175,3 +1190,22 @@ progress.
 - Until the evening of 2026-12-03 a title was "The <adjective> <find>" alone, unique only
   within a level; the owner: "Keep, but add a place word". Since then it ends "in the
   <area>", an area of the map that is not the find's, and no title comes twice in a mode.
+
+## The long press crossed, and the title stood in the case bar (2026-12-01 to 2026-12-04)
+
+- From 2026-12-01 (APP-GAM-017) a long press on an empty square put the player's own
+  cross on it, and from 2026-12-02 the finger held and dragged crossed or erased every
+  square it passed. Earlier on 2026-12-04 a long press on an object that blocks opened
+  that object's card instead ("Long press opens the card", "Only blocking objects"),
+  and on a chair, a bed, a towel it still crossed. The owner, later on 2026-12-04: "when
+  longpressing on any cell of the grid we should describe what the object in that cell
+  is, if there is an object, if not then nothing should happen"; "we should have a
+  different way to add Xs perhaps an "X" mode that can be toggled on or off from the top
+  menu, to the left of the Undo". Since then a long press opens the card of any object
+  and does nothing elsewhere, and the crosses are put in X mode.
+- From 2026-12-02 the case bar read `[back][start again]` title `[undo][hint][menu]`,
+  the title whole on up to three lines (`BarTitle`). The owner, 2026-12-04: "we should
+  remove the title from the top menu, because it is already too crowded. the buttons
+  should be distributed evenly at even distances". Since then the bar has no title and
+  its six buttons stand at equal distances; the title shows under the bar when its top is
+  tapped (APP-UX-022). `BarTitle` is no longer used by the case screen.

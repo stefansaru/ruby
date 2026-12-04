@@ -218,6 +218,55 @@ is the review.
 
 ## The review prompts
 
+**The prompts with context (owner, 2026-12-04; for an AI chatbot first, a native
+reader later).** `dart run tool/write_review.dart prompts` writes
+`output/prompts/all_translation_review_prompts/`:
+
+- `00_context.md`, the primer, pasted first into a new chat with the English pictures
+  `images/01_main_page.png` ... `09_solved_card.png`: the game (three modes, the grid,
+  statements, hints, glossary, lessons), the audience and tone (cosy, a child of ten),
+  the rules (one meaning per word; keep `**bold**`, `[[id|word]]` and `{placeholders}`;
+  never exceed a string's limit), the one answer table (`| Key or English source |
+  Current | Corrected | Why |`, a verdict, terminology changes) and "I will now send one
+  language at a time".
+- `<code>.md` for en-US, fr, es, pl, pt-BR, pt-PT, ro (English (UK) is the source and has
+  none; en-US and pt-PT list only what differs from en-GB and pt-BR, pt-PT with the
+  Brazilian text beside it): a four-line reminder naming its pictures
+  `images/<code>/01_main_page.png` ... `04_menu.png`, then the translator's terminology,
+  the words of the screens, the names (place by place for the areas, the Christmas cast,
+  case titles), one statement of each kind, the forms most worth a native eye, the lines
+  of a case, the hints, the glossary, every lesson line and what the brackets become.
+- `README.md`, the order of use and the files to attach to each message.
+
+Every string comes with **where it is shown** (screen > spot: "Case screen > hint strip
+under the top bar > text of a hint step", "Main page > a door: its label"), **its limit**
+at 360 dp, the narrowest phone ("about 16 characters (one line, drawn smaller beyond)",
+or "wraps freely"), its English, its current text and a **real example** as a player
+sees it: a statement or a line of a case said about a shipped case, a lesson line with
+its brackets filled. A table whose rows share their place says it once above the table.
+*Why:* a reviewer cannot judge a word without knowing whether it is a button, a tab or a
+sentence, nor shorten one without its room (owner, 2026-12-04: "the translated strings
+in the given application context"; multiple choice: a chatbot first, one file per
+language and an index, screen, limit and real examples for every string; then a primer
+with rendered pictures, and pictures per language).
+
+The context is data, not written in the tool: `lib/engine/lang/where_seen.dart` (pure
+Dart) gives a `Where` (screen, spot, limit) to every entry of the catalogue
+(`whereOf`), every word of the screens (`screenWordWhere`, by getter), every kind of
+name (`nameWhere`), case titles and lesson lines; `test/lang/where_seen_test.dart` fails
+on an entry without one. The limits were read off the layouts of `lib/screens` and
+`lib/widgets` on 2026-12-04 (door label 30 px on one line, seven scrolling tabs, the
+hint strip's row at 320 dp, full-width buttons, the area tab that squeezes then cuts),
+not measured by a machine. A `Saying` that names only people and the case's thing
+carries `on` and `wants`: the same words about a real case, which
+`lib/services/review_prompts.dart` takes from the packs. The pictures are rendered by
+the test suite from the build, at 360 x 780 dp at 3x in the game's fonts and art:
+`RUBY_REVIEW_SHOTS=output/prompts/all_translation_review_prompts/images flutter test
+test/screens/review_shots_test.dart` (writes nothing without the variable). A language
+file is 200 to 270 KB, about 52k to 68k tokens: pasted whole into Claude or attached in
+ChatGPT. The earlier prompts below stay and still work.
+
+**The earlier prompts (2026-12-01).**
 `dart run tool/write_review.dart <code>` writes `output/translation/review_<code>.md`
 and `review_<code>_forms.md`; `all` writes them for every language on the menu and an
 index `review_all.md`. A prompt is a complete instruction for a native reader who knows
@@ -243,6 +292,21 @@ Written on the night of 2026-12-01 for all eight: `review_<code>.md` and
 `review_<code>_forms.md` for en-GB, fr, es, pt-BR, pt-PT, ro and pl,
 `review_pt-PT_differences.md`, `review_en-US.md`, and the index `review_all.md`.
 `output/` is not in git.
+
+**The first answer, en-US (AI review, 2026-12-04), and the owner's rulings on it:**
+
+- Lesson 2, "The red cross": "It is in the Sea" read as the person; now "That square is in
+  the Sea" in English, and in Spanish, French and Romanian, which had the same ambiguity
+  (Polish and Portuguese already said "that square"). Owner: "That square is...".
+- The long-object card keeps the owner's wording of 2026-12-01 (the reviewer proposed a
+  shorter one). Owner: "Keep the current wording".
+- Lesson 2's subtitle keeps its 57 characters: the line under a lesson title takes two
+  lines, so its review limit is about 60, not the guessed 40. Owner: "Keep, fix the
+  limit".
+- Not changed, by design, and now said in the primer's rule 5 so that no reviewer flags
+  them again: "next to" (the no-touching rule, diagonals included) differs from
+  "beside"; a cat thing is "hidden" or "lost", each its own; the flags are empty boxes
+  only in the test renders, which have no emoji font.
 
 ## Who is counted, in each story (owner, 2026-12-01)
 
@@ -362,3 +426,129 @@ problems of that day); every language says the same:
   English keeps "male/female" (owner).
 - Three new words of the screens: `lastLessonLine` "That was the last lesson.",
   `backToCases` "Back to the cases", `replayLesson` "Replay the lesson" (audit B7, A7).
+
+## Rulings of 2026-12-04 every language carries (problems 73 to 80, the Cats words, the Spanish review)
+
+- **No two object names one could take for the other** (GEN-069; owner, problems 73
+  and 77: "I think bookshelf and bookcase are ambiguous. Maybe use "small bookshelf" and
+  "wide bookcase" or similar"; in Romanian the rose bush was "trandafir" and the plain
+  bush "tufiș", and "the cat was beside a bush" was read as the rose bush). Ruling by
+  multiple choice, "Rename, all languages". The kinds keep their ids; only the names
+  change:
+
+  | Key | en | ro (owner) | es | fr | pl | pt-BR, pt-PT |
+  |---|---|---|---|---|---|---|
+  | bookshelf | small bookshelf | raft mic de cărți | estantería pequeña | petite bibliothèque | mała półka na książki | estante pequena |
+  | bookcase | wide bookcase | dulap lat cu cărți | estantería ancha | bibliothèque large | szeroka biblioteczka | estante larga |
+  | bush | berry bush | tufiș cu boabe | arbusto de bayas | buisson à baies | krzak z jagodami | arbusto de bagas |
+  | rose bush | rose bush | tufă de trandafiri | rosal | rosier | krzew róży | roseira |
+
+  The plain bush is drawn with red berries. All but English and Romanian are agent
+  drafts (TODO 142). *Why:* a statement means one kind (`Clue.holds` tests the kind), so
+  a name that also reads as another kind gives the player two answers.
+  `test/lang/object_names_test.dart` reads every pair of kinds of every place in every
+  language, word by word ("estante" is not inside "estantería"; "raft" is inside "raft
+  mic de cărți").
+- **Other alike pairs, waiting for the owner** (found by that test on 2026-12-04, not
+  renamed; `waitingForTheOwner` in the test). Most are one thing in two sizes or shapes,
+  in every language: table / long table, dining table, pool table, work table; sofa /
+  long sofa, corner sofa; bench / long bench, corner bench; counter / bar counter,
+  corner counter (and service counter, reception desk where they share a word); desk /
+  corner desk; rug / long rug; tree / fallen tree, cat tree (and apple tree, pine tree in
+  English); rock / big rock; seat / driver's seat, seat with a table. Others, not sizes:
+  English bed / cat bed, flower bed; log / log pile; rock / rock pool; table / seat with
+  a table. Romanian **shelf "raft" / bookshelf "raft mic de cărți"** (the owner's new
+  name holds the shelf's), basket "coș" / bin "coș de gunoi", crate "ladă" / feed bin
+  "ladă cu nutreț", fence "gard" / hedge "gard viu", sleigh "sanie" / toboggan "sanie de
+  lemn". Spanish bed / cat bed, cardboard box "caja de cartón" / crate "caja", bench
+  "banco" / snow bank, window seat, sledge "trineo pequeño" / sleigh "trineo" /
+  toboggan "trineo de madera", beach grass / dune. French basket "panier" / cat bed
+  "panier pour chat", sledge "luge" / toboggan "luge en bois". Polish bin "kosz" / ball
+  basket "kosz na piłki", crate "skrzynia" / feed bin "skrzynia z paszą", swing
+  "huśtawka" / seesaw "huśtawka wagowa", table "stół" / tool bench, workbench.
+  Portuguese bench "banco" / snow bank, window seat; fence "cerca" / hedge "cerca viva";
+  towel "toalha" / picnic blanket; vase "vaso" / potted plant "planta em vaso" (pt-BR);
+  pt-PT crate "caixote" / bin "caixote do lixo"; beach grass / dune.
+- **The card of a long object that blocks says one sentence** (owner, problem 76:
+  "should write there "occupies both" in case of two, no need to write twice"): "It
+  fills both its squares: nobody can be there.", "It fills all 3 of its squares: ...",
+  "It fills all its squares (2 or 3): ..." (`objectBlocks(object, {squares, most})`);
+  until then "It fills its square: nobody can be there. It covers 2 squares." Every
+  language drafted ("Ocupă ambele căsuțe", "Il remplit ses deux cases", "Ocupa sus dos
+  casillas", "wypełnia oba swoje pola", "Ocupa os dois quadrados inteiros"). The card
+  of a long object one can be on keeps the owner's wording of 2026-12-01.
+- **Romanian never says the bird in the diminutive** (owner, problem 74: "don't use bird
+  diminutive at all in Romanian, because this sounds vulgar"). The toy bird is "pasăre
+  de jucărie" ("pasărea de jucărie") everywhere, its title word included (until that day
+  the title word was the diminutive). `test/lang/ro_diminutive_test.dart` reads every
+  Romanian file, the catalogue, every name and every pack title. The longer title word
+  changes 15 titles of the cat pack (the 42-character limit): the pack waits to be made
+  again.
+- **The Cats words** (owner, 2026-12-04, "Approve all", on
+  `output/progress/cat_rules_2026-12-04.md`; GEN-070). In Cats mode only, Detective and
+  Christmas keep theirs, every language (the others agent drafts): the object card "A cat
+  can be on it." ("A cat can be in it." for the six kinds said "in"), "It fills its
+  square: no cat can be there." (and both, all 3, 2 or 3 the same way), "If a cat is on
+  one of the squares, it is "on" the sofa, not "beside" the sofa's other square." (other
+  squares for three); the glossary's **On** told of the cats; the books' "How to play"
+  Place line; and a case rule "No cat goes in the water." on a Cats case with closed
+  water (the proposal's "water card": no card of a water square exists, so the line is a
+  rule above the statements). `objectSits`, `objectBlocks` and `objectCovers` take a
+  `mode`. *Why:* a cat card that said "Someone can be on it" spoke of people.
+- **Four English changes, every language** (owner, 2026-12-04, on the Spanish review's
+  notes): the glossary's grid "No two {ones} share a row or a column." (it said one in
+  each row and column, wrong with empty rows); sides "no more and no fewer" (was "not
+  one, not three"); alone with "the area holds the speaker and the ones named, and nobody
+  else" (a statement can name two); lesson 9 "Nobody says these statements, and they are
+  always true. They are about everyone in the case together, not about one {one}." The
+  approved line said "one person"; `{one}` says "person", "cat" or "friend" by the story,
+  because the cats and the Christmas cast are never people (owner, 2026-12-01,
+  `story_words_test.dart`).
+- **The Spanish review** (`output/translation/review_answer_es_2026-12-04.md`; owner's
+  rulings by multiple choice the same day):
+  - Area names shortened **only where the tab cuts them** ("Only where it overflows"):
+    every Spanish tab of every shipped case was measured in the game's face at the
+    grid's size at 360 dp (the tab code of `case_grid.dart`, 2026-12-04). Shortened, the
+    reviewer's word, unique on its board: Salón (school Hall), 1.ª clase, 2.ª clase (both
+    trains: one key), Orilla, Flores, Café, Lectura, Siesta, Juegos (cat café), Cobertizo,
+    Caseta (Fishing Hut), Dinosaurios, Patio (Back Yard), Estanque (the stable's Frozen
+    Pond only), Monturas, Pista (Ice Rink), Gran almacén, Césped, Sendero, Villancicos,
+    Plaza, Parque, Descanso, Juguetes. Changed for meaning: Recreo (a school break) to
+    Juegos in both parks, Alquiler to Caseta, Sala de envolver to Envoltorios, Muelle de
+    carga to Zona de carga. A name for a section takes no article ("en Juegos"). Left
+    long: "Rincón del quiosco" (the short "Quiosco" is the kiosk's own name, problem 80).
+    Still cut on a one-square wall: Garaje, Muelle, Escalera and nine more (TODO 241).
+  - The tick is "marca verde" (owner), "next to" is "contigua"; the screen word "Numerar
+    tablero"; four place names, five object and lost-thing names, the review's
+    statements, case lines, hints, glossary titles and texts, the lesson subtitles over 60
+    characters and the lesson steps it named. Skipped, each listed in TODO 241: the
+    title word "perdido" for "Missing" (two titles alike), "Pista:" (the hint's word),
+    "macizo de flores" and "mesa de control" (alike names), "Quiosco", "Fogata" (owner:
+    leave).
+  - The reviewer's "the English uses friend in a detective statement": not so in the
+    game; the review prompt showed a Christmas pattern under a detective row
+    (`_pattern` in `lib/services/review_prompts.dart`, fixed: a row now takes a pattern
+    of its own story, or the real statement).
+- **Area names that read as an object of their place** (problem 80; owner, 2026-12-04,
+  "Rename areas + a test"): `test/lang/area_names_test.dart`; 256 pairs in eight
+  languages, first proposals in `output/translation/area_object_pairs_2026-12-04.md`
+  (TODO 240). Every pair the test finds stands in one of three lists (owner,
+  2026-12-04, "Three kinds", after the review `output/translation/area_review_2026-12-04.md`):
+  `waitingForTheOwner` (not ruled on yet; empty since the renames),
+  `approvedOverlaps` (related but clear: one language, place, area and object, with a
+  reason) and `differentWords` (a false match such as Romanian "mare", sea, and "mare",
+  big: the same scope, with a reason). Reason: the owner, "Never ignore a word globally
+  (snow, kitchen, bank)"; the four look-alikes the test used to skip everywhere
+  (drzemki/drzewo, stradă/strat, cantina/canto, canal/canard) are now scoped entries.
+  The kitchen keeps its name and the object is renamed (owner, 2026-12-04, "Rename the
+  object"); English "worktop", US "countertop", Romanian "blat"; Portuguese keeps
+  "bancada de cozinha" as an approved overlap, owner: "Keep both, allowed overlap", since
+  "bancada" alone is the tool bench). The list
+  `output/translation/area_renames_final_2026-12-04.md` was approved ("Approve all" for
+  English and Romanian, the other languages as drafts) and applied on 2026-12-04. English
+  shows an area through `enAreas` (en_gb.dart) and keeps the key the cases store. The test
+  reads two words as one when, without their accents, they share their first three
+  letters with short endings (owner, 2026-12-04, "Yes, widen the test and fix": "Pini" and
+  "pin", "Bărci" and "barcă" were missed at four letters); two short words that only begin
+  alike ("stop" and "stool") are false matches, listed. The ski lift is drawn as a chair
+  lift and is called one in every language (owner, same day).

@@ -202,6 +202,10 @@ void _paintBody(
   figure(canvas);
 }
 
+/// How much of the square round its circle the drawing of a thing to find
+/// takes, each way: a little inside it.
+const double thingShare = 0.92;
+
 /// A drawing of a piece: a thing to find a little inside [tile], a head
 /// filling it, turned upright, with its looks laid over it. A head cut
 /// out of a whole figure ([Piece.part]) is cut round: it would show the
@@ -220,8 +224,8 @@ void _paintFigure(Canvas canvas, Rect tile, Piece piece, ui.Image image) {
       whole,
       Rect.fromCenter(
         center: tile.center,
-        width: tile.width * 0.92,
-        height: tile.height * 0.92,
+        width: tile.width * thingShare,
+        height: tile.height * thingShare,
       ),
       picture,
     );

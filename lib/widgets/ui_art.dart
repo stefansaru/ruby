@@ -63,6 +63,13 @@ abstract final class UiArt {
   static const String undo = 'icon_undo';
   static const String zoomReset = 'icon_zoom_reset';
 
+  /// The case bar's X button, off and on (owner, 2026-12-04: "a pencil
+  /// drawing an X"; APP-GAM-017, docs/Art.md 12.41). Drawn and cut on
+  /// 2026-12-04 (input/new23, 12.43b); `XModeButton` keeps a stand-in for
+  /// when they are not loaded.
+  static const String xMode = 'icon_x_mode';
+  static const String xModeOn = 'icon_x_mode_on';
+
   /// The nine-slice panels; their insets are in `panels.json`.
   static const String panelBar = 'panel_bar';
   static const String panelButton = 'panel_button';
@@ -550,8 +557,16 @@ class PixelAppBar extends StatelessWidget implements PreferredSizeWidget {
     this.leading,
     this.leadingWidth,
     this.titleSpacing,
+    this.placeTop,
     super.key,
   });
+
+  /// The strip of the case's place (`ui/place_tops/<setting>`; owner,
+  /// 2026-12-04, "Case screen only, per place"; docs/Art.md 12.41): laid on
+  /// the band in place of the mode's top and ornaments, [look]'s band being
+  /// as tall as [placeTopHeight] makes it. Null everywhere but on the case
+  /// screen, and there while the place has no strip.
+  final ui.Image? placeTop;
 
   /// What stands at the left of the bar in place of the back arrow alone
   /// (the case bar: back, then Start again), and how wide it is.
@@ -620,9 +635,12 @@ class PixelAppBar extends StatelessWidget implements PreferredSizeWidget {
       // is one piece; the band under the phone's own bar.
       final top = MediaQuery.paddingOf(context).top;
       final shown = look!;
+      final place = placeTop;
       // Christmas's snow lies under the phone's own bar: its icons turn
       // dark there (owner, 2026-12-03: "white snow above the garland").
+      // Over a place's strip the phone's bar is the wood's.
       final snowy =
+          place == null &&
           shown.snow &&
           (topOf(art, shown) != null ||
               ornamentAt(art, shown, OrnamentSpot.barStrip) != null);
@@ -637,7 +655,9 @@ class PixelAppBar extends StatelessWidget implements PreferredSizeWidget {
               SizedBox(height: top),
               SizedBox(
                 height: band,
-                child: BarOrnaments(look: shown, above: top),
+                child: place == null
+                    ? BarOrnaments(look: shown, above: top)
+                    : PlaceTopStrip(place),
               ),
               SizedBox(
                 height: kToolbarHeight + (bottom?.preferredSize.height ?? 0),
@@ -649,6 +669,65 @@ class PixelAppBar extends StatelessWidget implements PreferredSizeWidget {
       );
     },
   );
+}
+
+/// The tallest a place's strip is drawn: on a wide screen it stands in the
+/// middle of the band at this height instead of growing with the width
+/// (the agent's choice, 2026-12-04: about 45 on a phone 360 wide is what
+/// the strips were drawn for, docs/Art.md 12.41).
+const double placeTopMax = 64;
+
+/// The strip of the place [setting] (`assets/art/ui/place_tops/<id>.png`),
+/// or null while it is not drawn (owner, 2026-12-04; APP-UX-022).
+ui.Image? placeTopOf(Art? art, String setting) =>
+    art?.ui_('place_tops/$setting');
+
+/// How tall [strip] is drawn across a screen [width] wide: once across the
+/// whole width at its own ratio, never stretched, at most [placeTopMax].
+double placeTopHeight(ui.Image strip, double width) =>
+    math.min(width * strip.height / strip.width, placeTopMax);
+
+/// A place's strip on the band of the case bar: drawn once at the band's
+/// height, as wide as its ratio makes it, in the middle (across the whole
+/// width on a phone); the bar's colour shows through it. Takes no touch
+/// (a tap falls through to the bar, which shows the title, APP-UX-022)
+/// and says nothing to a screen reader.
+class PlaceTopStrip extends StatelessWidget {
+  const PlaceTopStrip(this.image, {super.key});
+
+  final ui.Image image;
+
+  @override
+  Widget build(BuildContext context) => IgnorePointer(
+    child: ExcludeSemantics(
+      child: CustomPaint(
+        key: const ValueKey<String>('place-top'),
+        painter: _PlaceTopPainter(image),
+        child: const SizedBox.expand(),
+      ),
+    ),
+  );
+}
+
+class _PlaceTopPainter extends CustomPainter {
+  const _PlaceTopPainter(this.image);
+
+  final ui.Image image;
+
+  @override
+  void paint(Canvas canvas, Size size) {
+    final h = size.height;
+    final w = math.min(size.width, image.width * h / image.height);
+    canvas.drawImageRect(
+      image,
+      Rect.fromLTWH(0, 0, image.width.toDouble(), image.height.toDouble()),
+      Rect.fromLTWH((size.width - w) / 2, 0, w, h),
+      Paint()..filterQuality = UiArt.iconFilter,
+    );
+  }
+
+  @override
+  bool shouldRepaint(_PlaceTopPainter old) => old.image != image;
 }
 
 /// The first drawn ornament of [look] at [spot], or null.

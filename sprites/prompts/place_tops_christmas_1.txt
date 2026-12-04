@@ -1,0 +1,63 @@
+Create ONE pixel-art sheet of 4 long decorative STRIPS for the top of the game's case screen, one for each of 4 places of its CHRISTMAS mode, for the game described below.
+
+ABOUT THE GAME
+
+These sprites are for "Ruby Detective Sudoku", a cosy mystery logic puzzle for phones. The screen shows a small map seen from above: a grid of square cells divided into named areas (Kitchen, Garden, Pond...) by thick walls. Objects stand on some cells. The player reads short clues ("She was beside a table", "He was on a chair") and places one token per row and column until only one square is left for the stolen ruby; whoever shared its area is the thief. The mood is a board game on a rainy afternoon: warm, tidy, friendly. Nothing is shown of the theft itself.
+
+In the game one cell is drawn 30-56 pixels wide, so everything must read instantly at that size, and the player must be able to tell at a glance WHICH object is on a cell, because the clues name objects.
+
+ART STYLE
+
+- Crisp, detailed pixel art at about 80 pixels per map square, clean hard edges, in the spirit of a classic 16-bit RPG.
+- Crisp square pixels, a dark 1-2 pixel outline, a limited warm palette, subtle pixel shading only.
+- No anti-aliasing, no blur, no gradients, no painterly rendering, no smooth vector edges, no 3D, no photorealism.
+- Hand-made look: simple shapes, a few well-chosen details, the same outline weight and the same light direction (from the top left) on every drawing.
+- Cosy and family-friendly: no blood, no weapons, no bodies, nothing frightening.
+
+WHAT THESE ARE FOR
+
+Every case of the game happens in a PLACE (a home, a beach, a ship, a school...). While the player solves a case, a decorative STRIP runs across the top of the screen, along the top of the screen's coloured bar, and says at a glance WHERE the case is: a ship's rail and a life ring for the Ship, pine branches for the Forest. Tapping it shows the case's title, so it carries no words. It is drawn ONCE across the full width of a phone, so each strip is about EIGHT times as wide as it is tall and shows about 45 points tall on the phone: everything on it must be BIG and simple enough to read at that size. It does not move and covers no text or button.
+
+It lies on the bar, whose colour is a deep PINE green (#24503A), the colour of Christmas mode. Everything that is not drawn is cut away, and the bar shows through between the motifs. So light and middle tones with a dark outline read best; no large dark areas that would melt into the bar.
+
+Attach `ui_tops` and `ui_ornaments_christmas` and `ui_panels`: the strips of `ui_tops` (the snow band and the roof-tile band) already lie along the same bar, one per mode; these are their partners, one per place, and are drawn by the same hand: the same chunky square pixels, the same dark 1-2 pixel outline, flat shading with one darker tone, light from the top left. A strip is about 40 art pixels tall.
+
+HOW EVERY STRIP IS BUILT (the same for all, so that they belong together):
+- ONE continuous BASE runs the WHOLE length, from the left end to the right end (a rail, a fence, a shelf, a band of sand or snow, a garland: named for each strip below). Both its ends are cut STRAIGHT at the strip's two ends, as if it ran on past the edges of the screen.
+- On and around that base, THREE TO FIVE BIG MOTIFS that name the place, spread along the length with room between them, the tallest towards the two ends; never a crowd of small things (a small thing turns to speckle at phone size).
+- Seen from the FRONT, as a shelf is seen across a room, NOT from above like the map's objects. Nothing sticks out of the strip's rectangle.
+- ONLY the base and the motifs, each with its outline: no sky, no ground, no wall and no scenery filling the strip behind them, no frame round it.
+- No people, no faces, no animals: the game's people are drawn as heads, and in Cats mode the cats are the people, so a face on a strip would read as one of them.
+
+PALETTE OF THIS SHEET: SNOWY: thick pale blue-white SNOW (never pure white) on tops and edges, icicles, warm lit windows and lamps, pine green, berry red and gold; cold air, warm light.
+
+NOTHING on a strip may look like a thing a case is about, in ANY mode: no ruby or other gem, wallet, necklace, crown, pocket watch, painting or framed picture, coin, ring, key or piggy bank; no mouse, kitten, fish, ball of wool or knitting, toy bird or any bird, bell of any kind, feather, bag of treats, tin of sardines or sock; no present or parcel with a ribbon, star of any kind (no starfish, no star on a tree), mitten, candy cane, snow globe, stocking, wreath, toy train, any toy or drum. The player looks for the find on the screen, so a find drawn here would mislead.
+
+NO TEXT. No letters, no words, no numbers, no signature anywhere on the image: the game is in eight languages and writes every word itself.
+
+WHAT TO DRAW - 4 CELLS, ONE STRIP PER ROW, TOP TO BOTTOM
+
+(The place's name in capitals before each colon only says what the strip is for. Write NOTHING of it on the image.)
+
+Row 1: 1. CABIN: the EAVES of a LOG CABIN running the whole length, round logs seen end-on at both ends, thick SNOW lying on top and ICICLES hanging below; a warm lit LANTERN hanging from a hook, PINE SPRIGS with cones, and a stack of chopped FIREWOOD at one end.
+Row 2: 2. WORKSHOP: a dark wooden TOOL BEAM running the whole length with hanging TOOLS on pegs (a saw, a hammer, a mallet, a row of chisels), SPOOLS of red and green RIBBON on a rod, a lit warm LAMP; a frosted window corner with snow at one end (no toys of any kind, no parcels).
+Row 3: 3. STABLE: the top of a wooden STABLE DOOR and beam running the whole length with SNOW on its top; golden HAY hanging over the beam, a lucky HORSESHOE (no bell), a leather HARNESS on a peg, a warm LANTERN, and a pitchfork at one end (no animals).
+Row 4: 4. VILLAGE: the snowy ROOFTOPS of little village houses running the whole length, thick SNOW on every roof, CHIMNEYS with soft curls of smoke, small warm-lit WINDOWS, a church spire (no bell visible) and an old LAMP POST at one end.
+
+SHEET LAYOUT - ONE IMAGE, 1 COLUMN x 4 ROWS
+
+- ONE image with the aspect ratio 16:9, divided into EXACTLY 1 columns x 4 rows = 4 cells OF EQUAL SIZE: every column has the same width and every row the same height.
+- With this aspect ratio a cell is very WIDE and LOW, about seven times as wide as it is tall. That is wanted: each cell holds one long strip.
+- Draw the cell borders as THIN 1-PIXEL SOLID BLACK LINES (#000000) between all cells and around the outside edge, so every cell is a closed box.
+- The background inside every cell is plain solid WHITE (#FFFFFF). It is cut away afterwards, so draw NO floor, NO grass, NO shadow and NO scenery behind anything.
+- NO PURE WHITE INSIDE A DRAWING: white is cut away by colour. Use cream, pale grey or pale blue instead, and give every drawing a dark 1-2 pixel outline all the way round.
+- No text, labels, numbers or arrows anywhere on the image.
+- (A transparent background instead of the white is fine too; the grid lines stay.)
+- Each strip lies left to right across its cell, filling the cell's WIDTH but for a thin white margin at both ends, and about four fifths of its HEIGHT, with white above and below. NOTHING touches a grid line. One strip per row, never two.
+
+FINAL CHECK
+
+- 1 column x 4 rows of equal, very wide cells, a thin black line between every two rows and round the outside; one strip per row.
+- Every strip is about eight times as wide as tall, its base running from end to end, both ends cut straight.
+- Three to five big motifs per strip; each place can be named at a glance.
+- No people, faces or animals; nothing that looks like a find; no pure white; dark outlines; no text, letters or numbers anywhere (no signs, no labels).

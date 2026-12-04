@@ -11,6 +11,17 @@
 //                                              (one per language, for
 //                                              ChatGPT): a sample with a
 //                                              prompt for an AI reviewer
+//   dart run tool/write_review.dart prompts    output/prompts/
+//                                              all_translation_review_prompts/:
+//                                              00_context.md (the primer),
+//                                              <code>.md for each reviewed
+//                                              language and README.md (the
+//                                              order of use), every string
+//                                              with where it is shown, its
+//                                              limit and a real example
+//                                              (2026-12-04); the pictures
+//                                              are rendered by
+//                                              test/screens/review_shots_test.dart
 //   dart run tool/write_review.dart template <code>
 //                                              output/translation/lessons_<code>.dart.txt:
 //                                              the lesson table of a new
@@ -27,6 +38,7 @@
 import 'dart:io';
 
 import 'package:ruby/engine/lang/lang.dart';
+import 'package:ruby/services/review_prompts.dart';
 import 'package:ruby/services/translation.dart';
 
 const String _dir = 'output/translation';
@@ -100,6 +112,34 @@ String _comment(String path, String? from) {
   return out.join('\n');
 }
 
+/// The review prompts with context (2026-12-04): the primer, a file per
+/// reviewed language, the index.
+void _prompts() {
+  void write(String name, String text) {
+    final file = File('$reviewPromptsDir/$name')..createSync(recursive: true);
+    file.writeAsStringSync(text);
+    stdout.writeln(
+      'wrote ${file.path}: ${'\n'.allMatches(text).length} lines, '
+      '${(text.length / 1024).round()} KB, about '
+      '${(text.length / 4 / 1000).round()}k tokens',
+    );
+  }
+
+  write('00_context.md', reviewPrimer());
+  for (final language in reviewedLanguages) {
+    final terminology =
+        (_terminologyFiles[language] ?? const <(String, String?)>[])
+            .map(((String, String?) f) => _comment(f.$1, f.$2))
+            .where((String s) => s.isNotEmpty)
+            .join('\n\n');
+    write(
+      '${language.code}.md',
+      reviewLanguageFile(language, terminology: terminology),
+    );
+  }
+  write('README.md', reviewIndex());
+}
+
 /// The AI review: one file of all languages and one per language
 /// (docs/features/Translation.md).
 void _aiReview() {
@@ -133,6 +173,10 @@ void _aiReview() {
 
 void main(List<String> args) {
   final codes = Language.values.map((Language l) => l.code).join(', ');
+  if (args.length == 1 && args.single == 'prompts') {
+    _prompts();
+    return;
+  }
   if (args.length == 1 && args.single == 'ai') {
     _aiReview();
     return;
@@ -150,7 +194,7 @@ void main(List<String> args) {
   }
   if (args.length != 1) {
     stderr.writeln(
-      'usage: write_review <code> | all | ai | template <code>\n'
+      'usage: write_review <code> | all | ai | prompts | template <code>\n'
       'languages: $codes',
     );
     exitCode = 64;

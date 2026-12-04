@@ -445,7 +445,9 @@ const Map<String, RoNoun> roTitleNouns = <String, RoNoun>{
   'Kitten': RoNoun('m', 'Pisoi', 'Pisoiul'),
   'Fish': RoNoun('m', 'Pește', 'Peștele'),
   'Ball of Wool': RoNoun('n', 'Ghem de lână', 'Ghemul de lână'),
-  'Toy Bird': RoNoun('f', 'Păsărică', 'Păsărica'),
+  // Never the bird in the diminutive (owner, 2026-12-04, problem 74: "don't
+  // use bird diminutive at all in Romanian, because this sounds vulgar").
+  'Toy Bird': RoNoun('f', 'Pasăre de jucărie', 'Pasărea de jucărie'),
   'Collar Bell': RoNoun('m', 'Clopoțel de zgardă', 'Clopoțelul de zgardă'),
   'Feather Toy': RoNoun('f', 'Jucărie cu pene', 'Jucăria cu pene'),
   'Cat Treat Bag': RoNoun('f', 'Punguță', 'Punguța'),

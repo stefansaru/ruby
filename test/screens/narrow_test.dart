@@ -17,6 +17,7 @@ import 'package:ruby/engine/hint_story.dart';
 import 'package:ruby/engine/lang/lang.dart';
 import 'package:ruby/engine/session.dart';
 import 'package:ruby/main.dart';
+import 'package:ruby/screens/case_bar.dart';
 import 'package:ruby/screens/case_screen.dart';
 import 'package:ruby/services/progress.dart';
 import 'package:ruby/services/store.dart';
@@ -128,9 +129,11 @@ void main() {
       expect(find.text(w.hintLastButton), findsOneWidget);
     });
 
-    testWidgets('[$code] the longest title of the packs is read whole in '
-        'the bar of its case on a phone 360 wide, and the buttons of the '
-        'bar stay', (tester) async {
+    testWidgets('[$code] APP-UX-022 the longest title of the packs is read '
+        'whole under the bar of its case on a phone 360 wide (no longer in '
+        'the bar since 2026-12-04), and the buttons of the bar stay', (
+      tester,
+    ) async {
       await loadGameFonts(tester);
       _phone(tester, 360, 760);
       final w = speak(language);
@@ -160,11 +163,23 @@ void main() {
             ),
           ),
         );
-        await tester.pumpAndSettle();
+        // Shown under the bar when the bar's top is tapped (APP-UX-022;
+        // not as the case opens, owner 2026-12-04: "Only on tap").
+        await tester.pump();
         final where = '$code "$title"';
         expect(tester.takeException(), isNull, reason: where);
+        final top = tester.getRect(
+          find.byKey(const ValueKey<String>('case-bar-top')),
+        );
+        await tester.tapAt(Offset(top.center.dx, top.top + 2));
+        await tester.pump();
+        expect(
+          find.descendant(of: find.byType(AppBar), matching: find.text(title)),
+          findsNothing,
+          reason: where,
+        );
         final shown = find.descendant(
-          of: find.byType(AppBar),
+          of: find.byKey(const ValueKey<String>('title-toast')),
           matching: find.text(title),
         );
         expect(shown, findsOneWidget, reason: where);
@@ -172,19 +187,16 @@ void main() {
           find.descendant(of: shown, matching: find.byType(RichText)),
         );
         expect(paragraph.didExceedMaxLines, isFalse, reason: where);
-        // Readable: on one line or two, not scaled down to fit (the last
-        // resort of `BarTitle`).
-        expect(
-          find.ancestor(of: shown, matching: find.byType(FittedBox)),
-          findsNothing,
-          reason: where,
-        );
+        final toast = tester.getRect(shown);
+        expect(toast.left, greaterThanOrEqualTo(0), reason: where);
+        expect(toast.right, lessThanOrEqualTo(360), reason: where);
         // The buttons of the bar are where they are for a short title.
         final hint = tester.getRect(find.byTooltip(w.hintButton));
-        final menu = tester.getRect(find.byTooltip(w.restartButton));
-        expect(tester.getRect(shown).right, lessThanOrEqualTo(hint.left));
+        final menu = tester.getRect(find.byTooltip(w.menuLabel));
         expect(menu.right, lessThanOrEqualTo(360));
         expect(hint.width, greaterThanOrEqualTo(40), reason: where);
+        await tester.pump(titleToastFor);
+        await tester.pumpAndSettle();
       }
     });
   }

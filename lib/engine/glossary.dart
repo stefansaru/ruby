@@ -428,13 +428,16 @@ Set<int> objectSquares(CaseDef c, String id) {
 }
 
 /// The link of the object on square [cell] of [c], whose card a long press
-/// there opens, or null for a square with no object or with one a person
-/// can be on (APP-UX-004, owner 2026-12-04: "Long press opens the card",
-/// then "Only blocking objects": on a chair, a bed, a towel the long press
-/// still puts a cross, APP-GAM-017).
+/// there opens, or null for a square with no object (owner, 2026-12-04:
+/// "when longpressing on any cell of the grid we should describe what the
+/// object in that cell is, if there is an object, if not then nothing
+/// should happen"; APP-UX-004, APP-GAM-017). Any object, one a person can
+/// be on or one that blocks; a square of an object of several squares
+/// gives that object's link. From earlier the same day until this ruling
+/// only an object that blocks had one (docs/History.md).
 String? objectLinkAt(CaseDef c, int cell) {
   final kind = c.cells[cell].kind;
-  if (kind < 0 || c.kinds[kind].canOccupy) return null;
+  if (kind < 0) return null;
   return objectLinkOf(c.kinds[kind]);
 }
 

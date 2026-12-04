@@ -67,7 +67,7 @@ mixin EsUi on WordingBase, EsNames, EsCommon {
   @override
   String get languageLabel => 'Idioma';
   @override
-  String get gridNumbersLabel => 'Números del tablero';
+  String get gridNumbersLabel => 'Numerar tablero';
   @override
   String get soundLabel => 'Sonido';
   @override
@@ -103,6 +103,8 @@ mixin EsUi on WordingBase, EsNames, EsCommon {
   String get restartButton => 'Empezar de nuevo';
   @override
   String get undoButton => 'Deshacer';
+  @override
+  String get xModeButton => 'Modo X';
   @override
   String get closeButton => 'Cerrar';
   @override
@@ -155,10 +157,14 @@ mixin EsUi on WordingBase, EsNames, EsCommon {
   /// with the object's noun: "sobre él", "sobre ella", "sobre ellos". An
   /// object the table does not know is "este objeto".
   @override
-  String objectSits(String object) {
+  String objectSits(String object, {Mode mode = Mode.detective}) {
     final n = esObjects[object];
-    if (n == null) return 'Alguien puede estar sobre este objeto.';
-    return 'Alguien puede estar sobre ${_ello(n)}.';
+    // The cats' card (owner, 2026-12-04, "Approve all"): "en" for the
+    // kinds a cat is in ([esInKinds]). Agent draft (TODO 142).
+    final who = mode == Mode.cat ? 'Un gato' : 'Alguien';
+    final on = mode == Mode.cat && esInKinds.contains(object) ? 'en' : 'sobre';
+    if (n == null) return '$who puede estar $on este objeto.';
+    return '$who puede estar $on ${_ello(n)}.';
   }
 
   /// "él", "ella", "ellos", "ellas".
@@ -166,9 +172,26 @@ mixin EsUi on WordingBase, EsNames, EsCommon {
       n.plural ? (n.fem ? 'ellas' : 'ellos') : (n.fem ? 'ella' : 'él');
 
   @override
-  String objectBlocks(String object) =>
-      '${esObjects[object]?.plural ?? false ? 'Ocupan' : 'Ocupa'} su '
-      'casilla: ahí no puede estar nadie.';
+  String objectBlocks(
+    String object, {
+    int squares = 1,
+    int? most,
+    Mode mode = Mode.detective,
+  }) {
+    // One sentence, the size in it (owner, 2026-12-04, problem 76).
+    final fills = most != null && most != squares
+        ? 'todas sus casillas ($squares o $most)'
+        : switch (squares) {
+            1 => 'su casilla',
+            2 => 'sus dos casillas',
+            _ => 'sus $squares casillas',
+          };
+    final nobody = mode == Mode.cat
+        ? 'ahí no puede estar ningún gato'
+        : 'ahí no puede estar nadie';
+    return '${esObjects[object]?.plural ?? false ? 'Ocupan' : 'Ocupa'} '
+        '$fills: $nobody.';
+  }
 
   /// The second sentence names the object ("sobre la alfombra, no junto
   /// a ella"): "ella" alone would be taken for one of the squares.
@@ -178,20 +201,30 @@ mixin EsUi on WordingBase, EsNames, EsCommon {
     int squares, {
     int? most,
     bool sit = true,
+    Mode mode = Mode.detective,
   }) {
     final many = most == null || most == squares
         ? '$squares'
         : '$squares o $most';
     final n = esObjects[object];
     final covers = n != null && n.plural ? 'Ocupan' : 'Ocupa';
-    // The meaning of the owner's English of 2026-12-01: on one of the
-    // squares is "on" the object, not "beside" the square next to it.
     final the = n == null ? 'el objeto' : n.withEl;
     final ofThe = the.startsWith('el ') ? 'del ${the.substring(3)}' : 'de $the';
-    return '$covers $many casillas.'
-        '${sit ? ' Si alguien está en una de las casillas, se considera que '
-                  'está «sobre» $the, no «junto a» la casilla vecina '
-                  '$ofThe.' : ''}';
+    if (!sit) return '$covers $many casillas.';
+    if (mode == Mode.cat) {
+      // The owner's cat wording (2026-12-04, "Approve all"). Agent draft.
+      final on = esInKinds.contains(object) ? 'en' : 'sobre';
+      final other = squares == 2 && (most == null || most == 2)
+          ? 'la otra casilla'
+          : 'las otras casillas';
+      return '$covers $many casillas. Si un gato está en una de las '
+          'casillas, está «$on» $the, no «junto a» $other $ofThe.';
+    }
+    // The meaning of the owner's English of 2026-12-01: on one of the
+    // squares is "on" the object, not "beside" the square next to it.
+    return '$covers $many casillas. Si alguien está en una de las casillas, '
+        'se considera que está «sobre» $the, no «junto a» la casilla vecina '
+        '$ofThe.';
   }
 
   /// "ñ" is a letter of its own, after "n"; an accent does not count.

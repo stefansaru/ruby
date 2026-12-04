@@ -33,8 +33,10 @@ class Art {
         const <String, Map<String, OrnamentSize>>{},
     Map<String, ui.Image> tinted = const <String, ui.Image>{},
     Map<String, ui.Rect> boxes = const <String, ui.Rect>{},
+    Map<ui.Image, ui.Rect> figureBoxes = const <ui.Image, ui.Rect>{},
   }) : _tinted = Map<String, ui.Image>.unmodifiable(tinted),
        _boxes = Map<String, ui.Rect>.unmodifiable(boxes),
+       _figureBoxes = Map<ui.Image, ui.Rect>.unmodifiable(figureBoxes),
        _images = Map<String, ui.Image>.unmodifiable(images),
        _panels = Map<String, PanelInsets>.unmodifiable(panels),
        _ornaments = Map<String, Map<String, OrnamentSize>>.unmodifiable(
@@ -68,6 +70,21 @@ class Art {
   /// pixels at least half opaque, or null when it was not measured.
   ui.Rect? opaqueBox(String name) => _boxes[name];
 
+  /// The visible part of the drawings of the finds (`things/`, the
+  /// Christmas `lost_` ones), as shares of the image (0 to 1 each way):
+  /// the box of their pixels at least half opaque. Measured by [load].
+  final Map<ui.Image, ui.Rect> _figureBoxes;
+
+  /// The visible part of the find's drawing [image] as shares of its width
+  /// and height, or null when it was not measured (APP-GAM-016, owner
+  /// 2026-12-04, problem 75: the glass fits the find by what shows of it).
+  ui.Rect? figureBox(ui.Image image) => _figureBoxes[image];
+
+  /// Whether the drawing [key] (`things/feather_toy`) is a find's, whose
+  /// visible box [load] measures ([figureBox]).
+  static bool isFindDrawing(String key) =>
+      key.startsWith('things/') || key.startsWith('christmas/lost_');
+
   /// Which panel's face a panel's colours are measured from: a pressed
   /// button's from the raised one, so that it stays darker in every mode.
   static const Map<String, String> tintReference = <String, String>{
@@ -90,12 +107,18 @@ class Art {
   /// The loaded art, or null until [load] has finished.
   static final ValueNotifier<Art?> loaded = ValueNotifier<Art?>(null);
 
+  /// True while [load] is reading the drawings, from its first line to its
+  /// end, loaded or failed: the main page holds its doors back meanwhile
+  /// (owner, 2026-12-04, problem 71: "3 blank boxes"; APP-UX-021).
+  static final ValueNotifier<bool> loading = ValueNotifier<bool>(false);
+
   static const String _root = 'assets/art/';
 
   /// Reads every image under `assets/art/`. A failure leaves [loaded]
   /// as it was: the game goes on with placeholder shapes.
   static Future<void> load([AssetBundle? from]) async {
     final bundle = from ?? rootBundle;
+    loading.value = true;
     try {
       final manifest = await AssetManifest.loadFromAssetBundle(bundle);
       final images = <String, ui.Image>{};
@@ -126,10 +149,40 @@ class Art {
         ornaments: ornaments,
         tinted: tinted,
         boxes: boxes,
+        figureBoxes: await _figureBoxesOf(images),
       );
     } on Object catch (e) {
       debugPrint('the art could not be loaded: $e');
+    } finally {
+      loading.value = false;
     }
+  }
+
+  /// The visible boxes of the finds' drawings ([figureBox]).
+  static Future<Map<ui.Image, ui.Rect>> _figureBoxesOf(
+    Map<String, ui.Image> images,
+  ) async {
+    final out = <ui.Image, ui.Rect>{};
+    for (final MapEntry(key: key, value: image) in images.entries) {
+      if (!isFindDrawing(key)) continue;
+      final data = await image.toByteData(
+        format: ui.ImageByteFormat.rawStraightRgba,
+      );
+      if (data == null) continue;
+      final box = opaqueBoxOf(
+        data.buffer.asUint8List(),
+        image.width,
+        image.height,
+      );
+      if (box == null) continue;
+      out[image] = ui.Rect.fromLTRB(
+        box.left / image.width,
+        box.top / image.height,
+        box.right / image.width,
+        box.bottom / image.height,
+      );
+    }
+    return out;
   }
 
   /// What [load] makes from the drawings: the panels in each mode's

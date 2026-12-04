@@ -198,6 +198,8 @@ mixin PlUi on WordingBase, PlNames {
   @override
   String get undoButton => 'Cofnij';
   @override
+  String get xModeButton => 'Tryb X';
+  @override
   String get closeButton => 'Zamknij';
   @override
   String get zoomResetButton => 'Pokaż całą planszę';
@@ -265,13 +267,30 @@ mixin PlUi on WordingBase, PlNames {
       o.loc == null ? 'na tym obiekcie' : '${o.prep} ${o.loc}';
 
   @override
-  String objectSits(String object) =>
-      'Ktoś może być ${_onIt(plObjects[object] ?? _someObject)}.';
+  String objectSits(String object, {Mode mode = Mode.detective}) =>
+      // The cats' card (owner, 2026-12-04, "Approve all"); the preposition
+      // is the object's own ("w koszu", "na kanapie"). Agent draft.
+      '${mode == Mode.cat ? 'Kot' : 'Ktoś'} może być '
+      '${_onIt(plObjects[object] ?? _someObject)}.';
   @override
-  String objectBlocks(String object) {
+  String objectBlocks(
+    String object, {
+    int squares = 1,
+    int? most,
+    Mode mode = Mode.detective,
+  }) {
     final o = plObjects[object] ?? _someObject;
-    return '${capital(o.nom)} ${_many(o) ? 'wypełniają' : 'wypełnia'} swoje '
-        'pole: nikt nie może tam być.';
+    // One sentence, the size in it (owner, 2026-12-04, problem 76).
+    final fills = most != null && most != squares
+        ? 'wszystkie swoje pola ($squares lub $most)'
+        : switch (squares) {
+            1 => 'swoje pole',
+            2 => 'oba swoje pola',
+            _ => 'wszystkie swoje $squares ${pola(squares)}',
+          };
+    final nobody = mode == Mode.cat ? 'żaden kot' : 'nikt';
+    return '${capital(o.nom)} ${_many(o) ? 'wypełniają' : 'wypełnia'} '
+        '$fills: $nobody nie może tam być.';
   }
 
   @override
@@ -280,16 +299,25 @@ mixin PlUi on WordingBase, PlNames {
     int squares, {
     int? most,
     bool sit = true,
+    Mode mode = Mode.detective,
   }) {
     final o = plObjects[object] ?? _someObject;
     final last = most == null || most == squares ? squares : most;
     final many = last == squares ? '$squares' : '$squares lub $last';
+    final covers =
+        '${capital(o.nom)} ${_many(o) ? 'zajmują' : 'zajmuje'} $many '
+        '${pola(last)}.';
+    if (!sit) return covers;
+    if (mode == Mode.cat) {
+      // The owner's cat wording (2026-12-04, "Approve all"). Agent draft.
+      final other = last == 2 ? 'drugiego pola' : 'pozostałych pól';
+      return '$covers Jeśli kot jest na jednym z tych pól, jest '
+          '„${_onIt(o)}”, a nie „obok” $other.';
+    }
     // The meaning of the owner's English of 2026-12-01: on one of the
     // squares is "on" the object, not "beside" the square next to it.
-    return '${capital(o.nom)} ${_many(o) ? 'zajmują' : 'zajmuje'} $many '
-        '${pola(last)}.'
-        '${sit ? ' Kto stoi na jednym z tych pól, jest „${_onIt(o)}”, a nie '
-                  '„obok” sąsiedniego pola.' : ''}';
+    return '$covers Kto stoi na jednym z tych pól, jest „${_onIt(o)}”, a nie '
+        '„obok” sąsiedniego pola.';
   }
 
   /// Same as in English on purpose: Polish words that English has too.

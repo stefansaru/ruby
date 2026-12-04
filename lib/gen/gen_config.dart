@@ -122,6 +122,10 @@ class GenConfig {
   /// the stolen thing its id gives (`detectiveFindOfId`, GEN-033).
   final String? find;
 
+  /// A case of Cats mode: only a Cats case names its find in [find]. It
+  /// takes the cat table and keeps its cats out of the water (GEN-070).
+  bool get cats => find != null;
+
   /// How many scenes to try before giving up on this slot.
   final int attempts;
 

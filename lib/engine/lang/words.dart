@@ -179,8 +179,8 @@ abstract class Wording {
   String step(CaseDef c, LogicStep s, Mode mode, int? lie);
 
   /// The step of a hint's walk that takes away the squares in the rows
-  /// and columns of the people already placed: "Not in a row or column
-  /// that is already taken." [person] is whose marks are on the grid.
+  /// and columns of the people already placed: "**Bea** was not in a row or
+  /// column that is already taken." (owner, 2026-12-04, problem 70: the name too) [person] is whose marks are on the grid.
   String hintTaken(CaseDef c, int person, Mode mode);
 
   /// Said with the step that leaves one mark, which turns green: "One
@@ -264,16 +264,46 @@ abstract class Wording {
   /// it." for one that can be stood on, "It fills its square: nobody can
   /// be there." for one that blocks. [object] is the object's key (its
   /// English name, as [name] takes it), so that "it" can agree with the
-  /// noun: "il/elle", "él/ella", a plural-only noun.
-  String objectSits(String object);
-  String objectBlocks(String object);
+  /// noun: "il/elle", "él/ella", a plural-only noun. In [Mode.cat] the
+  /// card speaks of a cat (owner, 2026-12-04, "Approve all"): "A cat can be
+  /// on it.", "A cat can be in it." for the kinds said "in" (GEN-070).
+  String objectSits(String object, {Mode mode = Mode.detective});
 
-  /// What the card of an object that covers more than one square says.
-  /// [object] is its key, as in [objectSits]. [squares] is how many, and [most] the larger number when the object
-  /// comes in two sizes ("It covers 2 or 3 squares."). [sit] is whether
-  /// somebody can be on it: only then does the card add that someone on
-  /// one of its squares is on it and not beside it.
-  String objectCovers(String object, int squares, {int? most, bool sit = true});
+  /// The one sentence of the card of an object that blocks, its size
+  /// included: [squares] is how many squares it covers, and [most] the
+  /// larger number when it comes in two sizes. "It fills its square:
+  /// nobody can be there." for one square, "It fills both its squares:
+  /// ..." for two, "It fills all 3 of its squares: ..." for three, "It
+  /// fills all its squares (2 or 3): ..." for two sizes (owner,
+  /// 2026-12-04, problem 76: "should write there "occupies both" in case
+  /// of two, no need to write twice"). Such a card says no
+  /// [objectCovers]. In [Mode.cat]: "... no cat can be there." (owner,
+  /// 2026-12-04, "Approve all").
+  String objectBlocks(
+    String object, {
+    int squares = 1,
+    int? most,
+    Mode mode = Mode.detective,
+  });
+
+  /// What the card of an object that covers more than one square and that
+  /// somebody can be on says, after [objectSits]. [object] is its key, as
+  /// in [objectSits]. [squares] is how many, and [most] the larger number
+  /// when the object comes in two sizes ("It covers 2 or 3 squares.").
+  /// [sit] is whether somebody can be on it: only then does it add that
+  /// someone on one of its squares is on it and not beside it. An object
+  /// that blocks says its size in [objectBlocks] since 2026-12-04; `sit:
+  /// false` gives the bare count. In [Mode.cat] the second sentence speaks
+  /// of a cat: "If a cat is on one of the squares, it is "on" the sofa,
+  /// not "beside" the sofa's other square." ("in" for the kinds said "in";
+  /// owner, 2026-12-04, "Approve all").
+  String objectCovers(
+    String object,
+    int squares, {
+    int? most,
+    bool sit = true,
+    Mode mode = Mode.detective,
+  });
 
   // ------------------------------------------------------------------
   // The lessons
@@ -393,6 +423,10 @@ abstract class Wording {
 
   /// The undo arrow of the case bar (owner, 2026-12-02; APP-GAM-005).
   String get undoButton;
+
+  /// The X button of the case bar, left of the undo arrow: on, a tap puts
+  /// or takes away the player's cross (owner, 2026-12-04; APP-GAM-017).
+  String get xModeButton;
 
   String get closeButton;
 

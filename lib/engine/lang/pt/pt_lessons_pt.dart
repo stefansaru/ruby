@@ -68,12 +68,12 @@ const Map<String, String> ptptLessons = <String, String>{
       'O visto',
   '{A} turns green: the right square. The green tick says the statement fits. The game then selects the next {one}.':
       '{A:S} fica verde: é o quadrado certo. O visto verde mostra que a afirmação bate certo. Depois o jogo seleciona {one:o} {one:proximo} {one}.',
-  '{B} was in the Sea, in row 3. Put {B} in row 1 anyway: tap the lit square.':
-      '{B:S} estava no Mar, na linha 3. Mesmo assim, coloca {B} na linha 1: toca no quadrado iluminado.',
+  '{B} was in the Hills, in row 3. Put {B} in row 1 anyway: tap the lit square.':
+      '{B:S} estava nas Colinas, na linha 3. Mesmo assim, coloca {B} na linha 1: toca no quadrado iluminado.',
   'The red cross':
       'A cruz vermelha',
-  '{B} turns red: the wrong square. It is in the Sea, so that statement has a tick. It is not in row 3, so that one has a red cross.':
-      '{B:S} fica vermelh{B:e}: é o quadrado errado. Esse quadrado fica no Mar, por isso essa afirmação tem um visto. Mas não fica na linha 3, por isso a outra tem uma cruz vermelha.',
+  '{B} turns red: the wrong square. That square is in the Hills, so that statement has a tick. It is not in row 3, so that one has a red cross.':
+      '{B:S} fica vermelh{B:e}: é o quadrado errado. Esse quadrado fica nas Colinas, por isso essa afirmação tem um visto. Mas não fica na linha 3, por isso a outra tem uma cruz vermelha.',
   // Brazil says "Tire de volta" and "Empacou?" since 2026-12-03 (its
   // reader); Portugal keeps its words.
   'Take it back':
@@ -82,8 +82,8 @@ const Map<String, String> ptptLessons = <String, String>{
       'Sem ideias?',
   'Tap {B} on the [[grid|grid]] to lift {B:him} off again.':
       'Toca {B:em} na [[grid|grelha]] para {B:pron} tirar de lá.',
-  'The Sea has one square in row 3. Tap it.':
-      'O Mar só tem um quadrado na linha 3. Toca nele.',
+  'The Hills have one square in row 3. Tap it.':
+      'As Colinas só têm um quadrado na linha 3. Toca nele.',
   'Tap the lightbulb at the top for hints.':
       'Toca na lâmpada lá em cima para veres pistas.',
   'A mark is a square left for {C}. The bar says why. Tap Next.':
@@ -120,16 +120,16 @@ const Map<String, String> ptptLessons = <String, String>{
       'O jogo diz-te isso aqui, por cima das afirmações.',
   'Tap {sq:E3}.':
       'Toca na {sq:E3}.',
-  'The square to its left is across a wall, so only the square above the barrel is beside it.':
-      'O quadrado à esquerda do barril fica do outro lado de uma parede, por isso só o quadrado acima do barril lhe fica ao lado.',
-  'Trees and cows block row 1 except for one square. Every row holds someone or {V}, so one of them is on that square.':
-      'As árvores e as vacas bloqueiam a linha 1, menos um quadrado. Todas as linhas têm alguém ou {V}, por isso um deles está nesse quadrado.',
+  'The square to its left is across a wall, so only the square above the pig is beside it.':
+      'O quadrado à esquerda do porco fica do outro lado de uma parede, por isso só o quadrado acima do porco lhe fica ao lado.',
+  'Berry bushes and cows block row 1 except for one square. Every row holds someone or {V}, so one of them is on that square.':
+      'Os arbustos de bagas e as vacas bloqueiam a linha 1, menos um quadrado. Todas as linhas têm alguém ou {V}, por isso um deles está nesse quadrado.',
   'Whoever is in row 1 is the only one in column 3. {C} was in column 3, so it is {C}.':
       'Quem está na linha 1 é o único na coluna 3. {C:S} estava na coluna 3, por isso é {C}.',
   'Tap {sq:C1}.':
       'Toca na {sq:C1}.',
-  '{B} was beside a crate: left of it, above it or right of it. The square above it is crossed out, but tap it anyway.':
-      '{B:S} estava ao lado de um caixote: à esquerda, acima ou à direita dele. O quadrado acima dele está riscado, mas toca nele na mesma.',
+  '{B} was beside a well: left of it, above it or right of it. The square above it is crossed out, but tap it anyway.':
+      '{B:S} estava ao lado de um poço: à esquerda, acima ou à direita dele. O quadrado acima dele está riscado, mas toca nele na mesma.',
   '{B} and {A} now share row 3. That cannot be: {B} turns red, the wrong square.':
       '{B:S} e {A} estão agora na linha 3. Isso não pode ser: {B} fica vermelh{B:e}, é o quadrado errado.',
   'Tap {B} to lift {B:him} off.':
@@ -235,16 +235,16 @@ const Map<String, String> ptptLessons = <String, String>{
   // ---- lesson-11 ----
   '{D} was on a bench. There is one.':
       '{D:S} estava num banco. Só há um.',
-  '{C} had a tree on **exactly 2 sides**: two of the four squares around hold a tree, in the [[samearea|same area]]. Only one square has a tree above and a tree below.':
-      '{C:S} tinha uma árvore em **exatamente 2 lados**: dois dos quatro quadrados à volta têm uma árvore, na [[samearea|mesma área]]. Só um quadrado tem uma árvore acima e outra abaixo.',
+  '{C} had a bin on **exactly 2 sides**: two of the four squares around hold a bin, in the [[samearea|same area]]. Only one square has a bin above and a bin below.':
+      '{C:S} tinha um caixote do lixo em **exatamente 2 lados**: dois dos quatro quadrados à volta têm um caixote do lixo, na [[samearea|mesma área]]. Só um quadrado tem um caixote do lixo acima e outro abaixo.',
   'Tap {sq:E2}.':
       'Toca na {sq:E2}.',
   'To **see** a fountain: look straight up, down, left or right. The first object met is a fountain. From these two squares it is.':
       '**Ver** uma fonte: olha a direito para cima, para baixo, para a esquerda ou para a direita. O primeiro objeto que aparece é uma fonte. A partir destes dois quadrados, é uma fonte.',
   'What stops the view':
       'O que tapa a vista',
-  'A wall stops the view, unless it has a door or window there. Any object stops it too: from these two squares, a wall or a tree hides the fountain. {Ones} do not.':
-      'Uma parede tapa a vista, a não ser que tenha uma porta ou uma janela ali. Qualquer objeto também tapa: destes dois quadrados, uma parede ou uma árvore esconde a fonte. {Ones:os} {ones} não tapam a vista.',
+  'A wall stops the view, unless it has a door or window there. Any object stops it too: from these two squares, a wall or a bin hides the fountain. {Ones} do not.':
+      'Uma parede tapa a vista, a não ser que tenha uma porta ou uma janela ali. Qualquer objeto também tapa: destes dois quadrados, uma parede ou um caixote do lixo esconde a fonte. {Ones:os} {ones} não tapam a vista.',
   '{B} was in a column to the **left** of {A}. Nothing is left of column 1, so {A} is in column 3.':
       '{B:S} estava numa coluna à **esquerda** {A:de}. À esquerda da coluna 1 não há nada, por isso {A} está na coluna 3.',
   'Tap {sq:B3}.':
@@ -272,8 +272,8 @@ const Map<String, String> ptptLessons = <String, String>{
   // ---- lesson-14 (agent draft, 2026-12-02) ----
   '{A} was on a chair and {B} on a rug. All three chairs and both rugs are in columns 1 and 2.':
       '{A:S} estava numa cadeira e {B} num tapete. As três cadeiras e os dois tapetes ficam todos nas colunas 1 e 2.',
-  'Every row holds someone. In row 4, a potted plant and two trees leave two squares, both in columns 1 and 2. So it is {A} or {B}, and {B} has no rug there. It is {A}.':
-      'Todas as linhas têm alguém. Na linha 4, uma planta em vaso e duas árvores deixam dois quadrados, os dois nas colunas 1 e 2. Então é {A} ou {B}, e {B} não tem tapete ali. É {A}.',
+  'Every row holds someone. In row 4, a potted plant and two rose bushes leave two squares, both in columns 1 and 2. So it is {A} or {B}, and {B} has no rug there. It is {A}.':
+      'Todas as linhas têm alguém. Na linha 4, uma planta em vaso e duas roseiras deixam dois quadrados, os dois nas colunas 1 e 2. Então é {A} ou {B}, e {B} não tem tapete ali. É {A}.',
   'Row 2 must hold someone too. Columns 1 and 2, the table and the shelf leave one square. Someone, or {V}, is there, even before you know which. So nobody else is in column 5.':
       'A linha 2 também tem de ter alguém. As colunas 1 e 2, a mesa e a prateleira deixam um quadrado. Alguém, ou {V}, está ali, mesmo antes de saberes quem. Por isso mais ninguém está na coluna 5.',
   // ---- lesson-15 (agent draft, 2026-12-02) ----

@@ -34,6 +34,11 @@ class CaseMotion {
       targetPulse = AnimationController(
         vsync: vsync,
         duration: const Duration(milliseconds: 1600),
+      ),
+      objectSheet = AnimationController(
+        vsync: vsync,
+        duration: const Duration(milliseconds: 250),
+        reverseDuration: const Duration(milliseconds: 200),
       ) {
     boardIn
       ..duration = entrance.total
@@ -78,6 +83,11 @@ class CaseMotion {
 
   /// One slow pulse of the found piece.
   final AnimationController targetPulse;
+
+  /// The sheet of an object's card coming up and going (Material's
+  /// timings for a bottom sheet): the grey with the object's squares cut
+  /// out of it follows it (owner, 2026-12-04, problem 72; APP-UX-004).
+  final AnimationController objectSheet;
 
   /// Pops closer than this are one: when many objects land at once they
   /// are heard as a few, not a rattle.
@@ -153,6 +163,7 @@ class CaseMotion {
       glassPop,
       glassArrive,
       targetPulse,
+      objectSheet,
     ]) {
       c.dispose();
     }

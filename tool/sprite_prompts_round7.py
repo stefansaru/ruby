@@ -200,7 +200,7 @@ def prompts(p):
 
 
 def notes(p):
-    """sheet -> (why, ask for, second try) for all_prompts.txt."""
+    """sheet -> (why, ask for, second try) for all_art_prompts.txt."""
     why = "; ".join(f"the {n}: {w}" for n, (w, _, _) in LYING.items())
     return {BANNER_SHEET: (
         "The store banner again, stricter (owner, 2026-12-03, after input/new17): the "

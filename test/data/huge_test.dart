@@ -113,6 +113,15 @@ void main() {
     // (Until 2026-11-29 this looked for a "12" among the statements, which
     // held only while the last case happened to say one.)
     expect(find.byTooltip('Hint'), findsOneWidget);
+    // The title shows under the bar only on a tap since the owner's "Only
+    // on tap" (2026-12-04, `showTitleOnOpen` false).
+    {
+      final top = tester.getRect(
+        find.byKey(const ValueKey<String>('case-bar-top')),
+      );
+      await tester.tapAt(Offset(top.center.dx, top.top + 2));
+      await tester.pump();
+    }
     expect(find.text(last.title), findsOneWidget);
   });
 }

@@ -1,10 +1,10 @@
 import 'dart:async';
 import 'dart:math' as math;
 
+import 'package:flutter/gestures.dart' show DragStartBehavior;
 import 'package:flutter/material.dart';
 
 import '../engine/case_text.dart';
-import '../engine/clue.dart';
 import '../engine/glossary.dart';
 import '../engine/hint_story.dart';
 import '../engine/lesson.dart';
@@ -18,26 +18,25 @@ import '../services/progress.dart';
 import '../services/random_case.dart';
 import '../services/ready_cases.dart';
 import '../services/sounds.dart';
-import '../theme/faces.dart';
 import '../theme/mode_look.dart';
-import '../theme/palette.dart';
 import '../widgets/art.dart';
-import '../widgets/bar_title.dart';
 import '../widgets/case_grid.dart';
 import '../widgets/clue_text.dart';
-import '../widgets/piece.dart';
 import '../widgets/pixel_undo.dart';
+import '../widgets/spotlight.dart';
 import '../widgets/term_picture.dart';
 import '../widgets/ui_art.dart';
 import '../widgets/walkthrough.dart';
 import '../widgets/zoom_view.dart';
 import 'app_menu.dart';
 import 'ask_dialog.dart';
+import 'case_bar.dart';
 import 'case_motion.dart';
 import 'hint_bar.dart';
 import 'lesson_focus.dart';
 import 'lesson_page.dart';
 import 'lesson_spots.dart';
+import 'person_card.dart';
 import 'solved_card.dart';
 
 /// The level and the story of a case made on request.
@@ -229,6 +228,46 @@ class _CaseScreenState extends State<CaseScreen> with TickerProviderStateMixin {
   /// The grids are enlarged: the bar offers the way back.
   bool zoomed = false;
 
+  /// X mode (owner, 2026-12-04; APP-GAM-017): a tap on the grid puts or
+  /// takes away a cross and a drag paints them; off by itself once the
+  /// case is solved. [xWobbles] counts the crosses it changed: each makes
+  /// the X button wobble.
+  bool xMode = false;
+  int xWobbles = 0;
+
+  /// The case's title is shown under the bar (APP-UX-022), until [_title]
+  /// runs out.
+  bool titleShown = false;
+  Timer? _title;
+
+  /// Shows the title for [titleToastFor]. Called outside a `setState`, or
+  /// from `initState` with [now] false (no build to ask for yet).
+  void _showTitle({bool now = true}) {
+    _title?.cancel();
+    if (now) {
+      setState(() => titleShown = true);
+    } else {
+      titleShown = true;
+    }
+    _title = Timer(titleToastFor, _hideTitle);
+  }
+
+  void _hideTitle() {
+    _title?.cancel();
+    _title = null;
+    if (mounted && titleShown) setState(() => titleShown = false);
+  }
+
+  /// The X button: X mode on or off. Not while a walkthrough leads.
+  void _toggleX() {
+    if (_step != null) return;
+    Sounds.play(Sfx.button);
+    setState(() {
+      session.endNotes();
+      xMode = !xMode && !(session.complete && session.solved);
+    });
+  }
+
   Timer? _idle;
 
   /// How large the glass is as it starts to arrive: its size when the
@@ -375,6 +414,9 @@ class _CaseScreenState extends State<CaseScreen> with TickerProviderStateMixin {
       step = 0;
       _enterStep();
     }
+    // Once, as the case opens, so that the player learns where the title
+    // went (APP-UX-022). Not in a lesson: its strip is under the bar.
+    if (showTitleOnOpen && lesson == null) _showTitle(now: false);
   }
 
   @override
@@ -384,6 +426,7 @@ class _CaseScreenState extends State<CaseScreen> with TickerProviderStateMixin {
     Progress.gridNumbers.removeListener(_retold);
     Progress.language.removeListener(_respoken);
     _idle?.cancel();
+    _title?.cancel();
     pulse.dispose();
     placedPulse.dispose();
     motion.dispose();
@@ -867,33 +910,56 @@ class _CaseScreenState extends State<CaseScreen> with TickerProviderStateMixin {
       _miss();
       return;
     }
+    // X mode: the tap puts or takes away the player's cross, and places
+    // nobody (owner, 2026-12-04; APP-GAM-017).
+    if (xMode && now == null) {
+      var changed = false;
+      setState(() {
+        _clearMessage();
+        changed = session.toggleNote(cell);
+        if (changed) xWobbles++;
+      });
+      if (changed) Sounds.play(Sfx.tap);
+      return;
+    }
     _placeOrLift(cell);
     _did(Act.place);
     _did(Act.lift);
   }
 
-  /// A long press on a square starts a stroke of the player's own crosses
-  /// (APP-GAM-017; owner, 2026-12-02): it crosses the square, or takes
-  /// its cross away, and the finger moved on does the same to every
-  /// square it passes. The session says what each square takes. Not
-  /// while a walkthrough leads: no step asks for it.
-  ///
-  /// On a square of an object that blocks it opens that object's card
-  /// instead, with its kind ringed, and starts no stroke (owner,
-  /// 2026-12-04: "Long press opens the card", "Only blocking objects";
-  /// APP-UX-004). On a chair, a bed, a towel it crosses as before.
+  /// A long press on a square opens the card of the object on it, any
+  /// object, with every object of its kind lit (owner, 2026-12-04: "when
+  /// longpressing on any cell of the grid we should describe what the
+  /// object in that cell is, if there is an object, if not then nothing
+  /// should happen"; APP-UX-004). On a square with no object it does
+  /// nothing, except in X mode, where the press held is the start of a
+  /// stroke as a touch is ([_startStroke]): a slow drag paints too. Not
+  /// while a walkthrough leads: no step asks for it. Until 2026-12-04 a
+  /// long press put the player's cross (docs/History.md).
   void _noteCell(int cell) {
     if (_step != null) return;
     final object = objectLinkAt(c, cell);
     if (object != null) {
+      session.endNotes();
       setState(_clearMessage);
       unawaited(_showTerm(object));
       return;
     }
+    if (xMode) _startStroke(cell);
+  }
+
+  /// In X mode a finger put on [cell] and moved starts a stroke of the
+  /// player's own crosses (APP-GAM-017; owner, 2026-12-02): it crosses
+  /// the square, or takes its cross away, and the finger moved on does
+  /// the same to every square it passes. The session says what each
+  /// square takes.
+  void _startStroke(int cell) {
+    if (_step != null || !xMode) return;
     var changed = false;
     setState(() {
       _clearMessage();
       changed = session.startNotes(cell);
+      if (changed) xWobbles++;
     });
     if (changed) Sounds.play(Sfx.tap);
   }
@@ -902,7 +968,10 @@ class _CaseScreenState extends State<CaseScreen> with TickerProviderStateMixin {
   void _strokeCell(int cell) {
     if (session.stroke == null) return;
     var changed = false;
-    setState(() => changed = session.strokeNote(cell));
+    setState(() {
+      changed = session.strokeNote(cell);
+      if (changed) xWobbles++;
+    });
     if (changed) Sounds.play(Sfx.tap);
   }
 
@@ -910,6 +979,47 @@ class _CaseScreenState extends State<CaseScreen> with TickerProviderStateMixin {
   void _endStroke() {
     if (session.stroke == null) return;
     setState(session.endNotes);
+  }
+
+  /// Grid [g] with the drag of X mode round it: a finger moved from a
+  /// square paints crosses at once, with no press held first (owner,
+  /// 2026-12-04). Out of X mode it takes no drag.
+  Widget _xDrag(int g, Widget grid) {
+    final on = xMode && _step == null;
+    return Builder(
+      builder: (context) {
+        int at(Offset where) {
+          final box = context.findRenderObject();
+          if (box is! RenderBox || !box.hasSize) return -1;
+          return GridGeometry(
+            c.grids[g],
+            box.size,
+            numbers: numbers,
+          ).cellAt(where);
+        }
+
+        return GestureDetector(
+          key: ValueKey<String>('x-drag-$g'),
+          // The stroke starts on the square the finger came down on.
+          dragStartBehavior: DragStartBehavior.down,
+          onPanStart: !on
+              ? null
+              : (details) {
+                  final cell = at(details.localPosition);
+                  if (cell >= 0) _startStroke(cell);
+                },
+          onPanUpdate: !on
+              ? null
+              : (details) {
+                  final cell = at(details.localPosition);
+                  if (cell >= 0) _strokeCell(cell);
+                },
+          onPanEnd: !on ? null : (_) => _endStroke(),
+          onPanCancel: !on ? null : _endStroke,
+          child: grid,
+        );
+      },
+    );
   }
 
   /// The undo arrow (owner, 2026-12-02; APP-GAM-005): takes back the last
@@ -924,6 +1034,8 @@ class _CaseScreenState extends State<CaseScreen> with TickerProviderStateMixin {
       found = -1;
       steady = false;
       session.undo();
+      // An undo can put back the move that solved it: X mode goes.
+      if (session.complete && session.solved) xMode = false;
       _stopPlaced();
       _clearMessage();
       _endWalk();
@@ -978,6 +1090,8 @@ class _CaseScreenState extends State<CaseScreen> with TickerProviderStateMixin {
       if (session.solved) {
         // The whole grid is seen when the case is solved.
         zoomKey.currentState?.reset();
+        // X mode goes by itself (owner, 2026-12-04; APP-GAM-017).
+        xMode = false;
         _snapList();
         Progress.markSolved(c.id);
         // The piece that was placed last is the one that pulses.
@@ -1078,14 +1192,13 @@ class _CaseScreenState extends State<CaseScreen> with TickerProviderStateMixin {
   /// What the open hint shows on the grids at its step, or null.
   GridMarks? get _marks {
     final open = walk;
-    final hint = open == null ? null : hintMarks(c, open, walkAt, mode);
-    return withObjectLit(hint, objectLit);
+    return open == null ? null : hintMarks(c, open, walkAt, mode);
   }
 
   /// The squares of the objects whose card is up (APP-UX-004; owner,
-  /// 2026-12-04, problem 67: "the respective squares with the object
-  /// should be highlighted"): every object of that kind on the grid,
-  /// ringed while the card is open. Empty when no object's card is.
+  /// 2026-12-04, problems 67 and 72): every object of that kind on the
+  /// grid, seen through the grey while the card is open ([ObjectSpotlight]),
+  /// with no border. Empty when no object's card is.
   Set<int> objectLit = const <int>{};
 
   /// Start again: the board is cleared at once, with no question, and one
@@ -1154,34 +1267,37 @@ class _CaseScreenState extends State<CaseScreen> with TickerProviderStateMixin {
                   Flexible(
                     child: KeyedSubtree(
                       key: gridKeys[g],
-                      child: CaseGrid(
-                        key: ValueKey<String>('grid-$g'),
-                        session: session,
-                        gridIndex: g,
-                        onTapCell: _tapCell,
-                        onLongPressCell: _noteCell,
-                        onLongPressMoveCell: _strokeCell,
-                        onLongPressEnd: _endStroke,
-                        mode: mode,
-                        heads: Progress.heads.value,
-                        numbers: numbers,
-                        marks: marks,
-                        pulse: pulse,
-                        glass: glassAt,
-                        glassPop: motion.glassSize,
-                        glassArrive: motion.glassArriving,
-                        arriveFrom: arriveFrom,
-                        target: found,
-                        targetPulse: motion.targetPulse,
-                        steady: steady,
-                        placed: placed,
-                        placedPulses: placedPulses,
-                        placedPulse: placedPulse,
-                        boardIn: motion.boardIn,
-                        celebrate: motion.celebrate,
-                        joined: !share
-                            ? null
-                            : (g == 0 ? Side.east : Side.west),
+                      child: _xDrag(
+                        g,
+                        CaseGrid(
+                          key: ValueKey<String>('grid-$g'),
+                          session: session,
+                          gridIndex: g,
+                          onTapCell: _tapCell,
+                          onLongPressCell: _noteCell,
+                          onLongPressMoveCell: _strokeCell,
+                          onLongPressEnd: _endStroke,
+                          mode: mode,
+                          heads: Progress.heads.value,
+                          numbers: numbers,
+                          marks: marks,
+                          pulse: pulse,
+                          glass: glassAt,
+                          glassPop: motion.glassSize,
+                          glassArrive: motion.glassArriving,
+                          arriveFrom: arriveFrom,
+                          target: found,
+                          targetPulse: motion.targetPulse,
+                          steady: steady,
+                          placed: placed,
+                          placedPulses: placedPulses,
+                          placedPulse: placedPulse,
+                          boardIn: motion.boardIn,
+                          celebrate: motion.celebrate,
+                          joined: !share
+                              ? null
+                              : (g == 0 ? Side.east : Side.west),
+                        ),
                       ),
                     ),
                   ),
@@ -1243,10 +1359,11 @@ class _CaseScreenState extends State<CaseScreen> with TickerProviderStateMixin {
                     vertical: 2,
                     horizontal: 4,
                   ),
-                  child: _statement(
+                  child: StatementLine(
                     describeClue(c, clue, mode),
                     session.markOf(clue),
-                    clue: clue,
+                    spans: linkedClue(c, clue, mode),
+                    onTerm: _onTerm,
                   ),
                 ),
           ],
@@ -1276,14 +1393,17 @@ class _CaseScreenState extends State<CaseScreen> with TickerProviderStateMixin {
               // A solved lesson with tips takes what it needs, up to the
               // whole of the room under the grid: its tips are above
               // "Next lesson", which must be seen (owner, 2026-12-02).
+              // Never more than the room under the grid: a taller bar (a
+              // drawn mode top or place strip, 2026-12-04) leaves less.
               maxHeight: _tipsShown
                   ? box.maxHeight
-                  : MediaQuery.sizeOf(context).height *
-                        (session.complete && session.solved
-                            ? 0.42
-                            : walk != null
-                            ? 0.34
-                            : 0.3),
+                  : (MediaQuery.sizeOf(context).height *
+                            (session.complete && session.solved
+                                ? 0.42
+                                : walk != null
+                                ? 0.34
+                                : 0.3))
+                        .clamp(0.0, box.maxHeight),
             ),
             child: Column(
               mainAxisSize: MainAxisSize.min,
@@ -1328,36 +1448,39 @@ class _CaseScreenState extends State<CaseScreen> with TickerProviderStateMixin {
     // The icons of the bar: drawn when the art has them (APP-UX-012), at
     // 28 pixels on the dark wood; the buttons round them, their tooltips
     // and their 48 pixels of touch are Material's.
-    const barIcon = 28.0;
-    // The bar, as the owner laid it out (2026-12-02; APP-UX-012):
-    // [back][start again] title ... [undo][hint][menu]. Start again
-    // beside the back arrow, away from the hint and the undo arrow the
-    // thumb uses most.
+    const barIcon = barIconSize;
+    // The bar, as the owner laid it out (2026-12-04; APP-UX-012): no
+    // title, and back, start again, X, undo, hint, menu at equal
+    // distances (`CaseBar`). A tap on the rest of it shows the title.
     final back = ModalRoute.of(context)?.impliesAppBarDismissal ?? false;
-    final restart = IconButton(
-      key: restartKey,
-      tooltip: words.restartButton,
-      icon: const UiIcon(
-        UiArt.restart,
-        fallback: Icons.restart_alt,
-        size: barIcon,
-      ),
-      onPressed: _restart,
-    );
     final canUndo = session.canUndo && now == null;
+    // The strip of the case's place on top of the bar, in place of the
+    // mode's top (owner, 2026-12-04, "Case screen only, per place";
+    // docs/Art.md 12.41); the mode's top while the place has none.
+    final placeTop = placeTopOf(Art.loaded.value, c.setting);
+    final barLook = caseBarLook(
+      ModeLook.of(context),
+      placeTop,
+      MediaQuery.sizeOf(context).width,
+    );
     final screen = Scaffold(
       backgroundColor: Colors.transparent,
-      appBar: PixelAppBar(
-        look: ModeLook.of(context),
-        leading: Row(
-          mainAxisSize: MainAxisSize.min,
-          children: <Widget>[if (back) const BackButton(), restart],
-        ),
-        leadingWidth: back ? 96 : 48,
-        // Whole, on two lines when it is long: never cut with "…".
-        title: BarTitle(words.caseTitle(c.id, c.title)),
-        titleSpacing: 4,
-        actions: <Widget>[
+      appBar: CaseBar(
+        look: barLook,
+        placeTop: placeTop,
+        onTapTop: _showTitle,
+        buttons: <Widget>[
+          if (back) const BackButton(),
+          IconButton(
+            key: restartKey,
+            tooltip: words.restartButton,
+            icon: const UiIcon(
+              UiArt.restart,
+              fallback: Icons.restart_alt,
+              size: barIcon,
+            ),
+            onPressed: _restart,
+          ),
           // While the grids are enlarged: the way back to the whole of
           // them, here in the bar, where it covers no square.
           if (zoomed)
@@ -1371,6 +1494,12 @@ class _CaseScreenState extends State<CaseScreen> with TickerProviderStateMixin {
               ),
               onPressed: () => zoomKey.currentState?.reset(),
             ),
+          // Left of the undo arrow (owner, 2026-12-04; APP-GAM-017).
+          XModeButton(
+            on: xMode,
+            wobbles: xWobbles,
+            onPressed: now == null ? _toggleX : null,
+          ),
           // Faint and dead when there is nothing to take back.
           IconButton(
             key: const ValueKey<String>('undo'),
@@ -1486,6 +1615,17 @@ class _CaseScreenState extends State<CaseScreen> with TickerProviderStateMixin {
           // On paper, as every screen (APP-UX-012).
           child: PaperBackground(child: screen),
         ),
+        // The title, under the bar, for a few seconds (APP-UX-022).
+        if (titleShown && now == null)
+          Positioned(
+            top:
+                MediaQuery.paddingOf(context).top +
+                PixelAppBar(look: barLook).preferredSize.height +
+                6,
+            left: 16,
+            right: 16,
+            child: TitleToast(words.caseTitle(c.id, c.title)),
+          ),
         if (now != null)
           Positioned.fill(
             child: WalkthroughOverlay(
@@ -1494,6 +1634,15 @@ class _CaseScreenState extends State<CaseScreen> with TickerProviderStateMixin {
               open: now.act != Act.next,
               missed: missed,
               onMiss: _miss,
+            ),
+          ),
+        if (objectLit.isNotEmpty)
+          Positioned.fill(
+            child: ObjectSpotlight(
+              key: const ValueKey<String>('object-spotlight'),
+              lit: objectLit,
+              shown: motion.objectSheet,
+              holes: () => spots.cellRects(objectLit.toList()),
             ),
           ),
       ],
@@ -1585,249 +1734,46 @@ class _CaseScreenState extends State<CaseScreen> with TickerProviderStateMixin {
   /// lesson's walkthrough leads.
   ValueChanged<String>? get _onTerm => step != null ? null : _showTerm;
 
-  /// Opens the card of [id]; an object's card rings every object of its
-  /// kind on the grid while it is up (APP-UX-004, owner 2026-12-04).
+  /// Opens the card of [id]; an object's card lights every object of its
+  /// kind on the grid through its grey while it is up (APP-UX-004).
   Future<void> _showTerm(String id) async {
     final lit = objectSquares(c, id);
     if (lit.isNotEmpty) setState(() => objectLit = lit);
-    await showTerm(context, id, mode, numbers: numbers, c: c);
+    final sheet = lit.isEmpty ? null : motion.objectSheet;
+    await showTerm(context, id, mode, numbers: numbers, c: c, spotlight: sheet);
     if (!mounted || lit.isEmpty) return;
     setState(() => objectLit = const <int>{});
   }
 
-  Widget _statement(String text, ClueMark mark, {Clue? clue}) => Padding(
-    padding: const EdgeInsets.symmetric(vertical: 2),
-    child: Row(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: <Widget>[
-        Padding(
-          padding: const EdgeInsets.only(top: 1, right: 6),
-          // The drawn marks of the art when there are any (`UiArt.markMet`
-          // ...), at 20 pixels, where the empty ring still reads on pale
-          // paper; else the icons of before, at 18.
-          child: UiIcon(
-            switch (mark) {
-              ClueMark.met => UiArt.markMet,
-              ClueMark.broken => UiArt.markBroken,
-              ClueMark.open => UiArt.markOpen,
-            },
-            imageKey: ValueKey<String>('mark-${mark.name}'),
-            size: 20,
-            fallbackSize: 18,
-            fallback: switch (mark) {
-              ClueMark.met => Icons.check_circle,
-              ClueMark.broken => Icons.cancel,
-              ClueMark.open => Icons.radio_button_unchecked,
-            },
-            color: switch (mark) {
-              ClueMark.met => Colors.green,
-              ClueMark.broken => Colors.red,
-              ClueMark.open => Colors.black38,
-            },
-            semanticLabel: switch (mark) {
-              ClueMark.met => words.fitsMark,
-              ClueMark.broken => words.doesNotFitMark,
-              ClueMark.open => null,
-            },
-          ),
-        ),
-        Expanded(
-          child: clue == null
-              ? ClueText(text, onTerm: _onTerm)
-              : ClueText.linked(linkedClue(c, clue, mode), onTerm: _onTerm),
-        ),
-      ],
-    ),
+  /// A person's card (`PersonCard`, lib/screens/person_card.dart).
+  Widget _personCard(BuildContext context, int p) => PersonCard(
+    c: c,
+    session: session,
+    p: p,
+    mode: mode,
+    cardKey: cardKeys[p],
+    moreKey: moreKeys[p],
+    shown: extrasShown[p],
+    onTerm: _onTerm,
+    onSelect: () {
+      if (!_allowed(Act.select)) return;
+      Sounds.play(Sfx.tap);
+      setState(() {
+        session.select(p);
+        _clearMessage();
+      });
+      _did(Act.select);
+    },
+    onMore: () {
+      if (!_allowed(Act.more)) return;
+      Sounds.play(Sfx.button);
+      setState(() {
+        extrasShown[p]++;
+        if (lesson == null) Progress.setExtrasShown(c.id, extrasShown);
+      });
+      _did(Act.more, p);
+    },
   );
-
-  Widget _personCard(BuildContext context, int p) {
-    final person = c.people[p];
-    final placed = session.pos[p] >= 0;
-    final isSelected = p == session.selected;
-    final find = findOf(c, mode);
-    // A thing has no hat: only somebody shows what they wear.
-    final traits = person.traits.isEmpty || !(find.named || !person.isSilent)
-        ? ''
-        : words.traitsNote(person.traits);
-    final where = placed ? '  ·  ${words.square(c, session.pos[p])}' : '';
-    final done = placed && !session.misplaced(p);
-    // The card is a panel of the art when there is one (APP-UX-012): the
-    // pale card, a red frame when selected, grey when its person is on
-    // their square; else the Material card of before.
-    final panel = isSelected
-        ? UiArt.panelCardSelected
-        : (done ? UiArt.panelCardDone : UiArt.panelCard);
-    final drawn = hasPanel(panel);
-    return Opacity(
-      key: cardKeys[p],
-      // A placed person's card steps back; the ticks stay readable. Not
-      // when they are on a wrong square: that card is not done. The drawn
-      // card is already grey, so it steps back less.
-      opacity: done && !isSelected ? (drawn ? 0.8 : 0.55) : 1,
-      child: NineSlice(
-        panel,
-        key: ValueKey<String>('person-${person.id}'),
-        padding: EdgeInsets.zero,
-        margin: const EdgeInsets.symmetric(vertical: 3),
-        fallback: (context, child) => Card(
-          color: done ? Theme.of(context).colorScheme.surfaceDim : null,
-          shape: RoundedRectangleBorder(
-            borderRadius: BorderRadius.circular(12),
-            side: BorderSide(
-              width: isSelected ? 3 : 1,
-              color: isSelected
-                  ? Theme.of(context).colorScheme.primary
-                  : Colors.black26,
-            ),
-          ),
-          child: child,
-        ),
-        child: Material(
-          type: MaterialType.transparency,
-          child: InkWell(
-            borderRadius: BorderRadius.circular(drawn ? 4 : 12),
-            onTap: () {
-              if (!_allowed(Act.select)) return;
-              Sounds.play(Sfx.tap);
-              setState(() {
-                session.select(p);
-                _clearMessage();
-              });
-              _did(Act.select);
-            },
-            child: Padding(
-              // Inside the drawn card's frame, which is wider when selected.
-              padding: drawn
-                  ? const EdgeInsets.fromLTRB(12, 10, 6, 12)
-                  : const EdgeInsets.fromLTRB(10, 8, 4, 8),
-              child: Row(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: <Widget>[
-                  ValueListenableBuilder<Art?>(
-                    valueListenable: Art.loaded,
-                    builder: (context, art, _) {
-                      final piece = pieceOf(
-                        art,
-                        person,
-                        mode,
-                        find,
-                        heads: Progress.heads.value,
-                      );
-                      return PieceView(
-                        piece: piece,
-                        // A letter on a card is black, never of a person's
-                        // colour (owner, 2026-12-01); a head several people
-                        // share keeps its colour to be told apart.
-                        colour: piece.image == null
-                            ? letterBlack
-                            : personColor(p),
-                        letter: pieceLetter(person, find),
-                        size: cardPieceSize,
-                        // Once placed, the card shows what the grid shows:
-                        // green or red, and a cross when wrong
-                        // (APP-GAM-015).
-                        standing: !placed
-                            ? Standing.waiting
-                            : (session.misplaced(p)
-                                  ? Standing.wrong
-                                  : Standing.right),
-                      );
-                    },
-                  ),
-                  const SizedBox(width: 10),
-                  Expanded(
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: <Widget>[
-                        Text(
-                          '${pieceTitle(c, p, mode)}$traits$where',
-                          style: Theme.of(context).textTheme.titleSmall,
-                        ),
-                        if (person.isSilent)
-                          _statement(
-                            // With its links: "its area" opens the card
-                            // of an area (owner, 2026-12-02).
-                            words.silentLine(c, mode),
-                            session.silentMark,
-                          )
-                        else
-                          for (final clue in session.statementsOf(
-                            p,
-                            shown: extrasShown[p],
-                          ))
-                            _statement(
-                              describeClue(c, clue, mode),
-                              session.markOf(clue),
-                              clue: clue,
-                            ),
-                        // On a wrong square: said as the last line of the
-                        // list, with a cross.
-                        if (session.misplaced(p))
-                          Padding(
-                            key: ValueKey<String>('misplaced-${person.id}'),
-                            padding: const EdgeInsets.symmetric(vertical: 2),
-                            child: Row(
-                              crossAxisAlignment: CrossAxisAlignment.start,
-                              children: <Widget>[
-                                const Padding(
-                                  padding: EdgeInsets.only(top: 1, right: 6),
-                                  child: UiIcon(
-                                    UiArt.markWrongPlace,
-                                    fallback: Icons.cancel,
-                                    size: 20,
-                                    fallbackSize: 18,
-                                    color: Colors.red,
-                                  ),
-                                ),
-                                Expanded(
-                                  child: Text(
-                                    // One line in every story: "Wrong
-                                    // square: " and the hint's first
-                                    // reason (owner, 2026-12-02).
-                                    noticeWrongSquare(c, session.pos, p, mode),
-                                    style: boldOf(
-                                      Theme.of(context).textTheme.bodyMedium,
-                                    ),
-                                  ),
-                                ),
-                              ],
-                            ),
-                          ),
-                      ],
-                    ),
-                  ),
-                  if (extrasShown[p] < session.extrasOf(p).length)
-                    IconButton(
-                      key: moreKeys[p],
-                      tooltip: words.moreButton,
-                      // The lightbulb, as the bar's hint has (owner,
-                      // 2026-12-01: "please use the lightbulb instead of
-                      // plus sign for the panels"); same action, same words.
-                      icon: const UiIcon(
-                        UiArt.hint,
-                        fallback: Icons.lightbulb_outline,
-                        size: 26,
-                      ),
-                      onPressed: () {
-                        if (!_allowed(Act.more)) return;
-                        Sounds.play(Sfx.button);
-                        setState(() {
-                          extrasShown[p]++;
-                          if (lesson == null) {
-                            Progress.setExtrasShown(c.id, extrasShown);
-                          }
-                        });
-                        _did(Act.more, p);
-                      },
-                    ),
-                ],
-              ),
-            ),
-          ),
-        ),
-      ),
-    );
-  }
 
   /// The level a case like this one is being made for (the solved card's
   /// "Generate another"), or null.

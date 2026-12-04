@@ -140,7 +140,8 @@ class WordingPtPt extends WordingPtBr {
     final place =
         '**Coloca.** Põe cada $who num quadrado. Há **um** em cada linha e '
         'em cada coluna, nunca dois. Um objeto escuro bloqueia o quadrado; '
-        'num objeto claro pode-se ficar.';
+        '${mode == Mode.cat ? 'um gato pode ficar num objeto claro. Nenhum '
+                  'gato entra na água.' : 'num objeto claro pode-se ficar.'}';
     return <String>[read, place, find];
   }
 
@@ -193,6 +194,9 @@ class WordingPtPt extends WordingPtBr {
   @override
   (String, String) glossaryEntry(String id) =>
       ptGlossary[id] ?? super.glossaryEntry(id);
+
+  @override
+  String get onCats => ptOnCats;
 
   // ---- the lessons ----------------------------------------------------
 

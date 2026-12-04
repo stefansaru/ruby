@@ -387,6 +387,72 @@ final List<SettingDef> catSettings = <SettingDef>[
   ...catPlaces.skip(2),
 ];
 
+/// The cat table (GEN-070): for every kind that stands in a place of Cats
+/// mode, whether a cat can be on it. A Cats case takes its "sit" or "block"
+/// from here and not from `KindSpec.sit`, the people's table, which the
+/// Detective and Christmas cases keep (owner, 2026-12-04: "for cats mode
+/// there should be a different rule on occupiable objects. Cats can occupy
+/// very many objects e.g. tree, cat tree, bookcase maybe, etc.. but not
+/// swimmingpool or bathtub for instance"; the table of
+/// `output/cat_rules/proposal_2026-12-04.md` approved "As proposed").
+///
+/// The rule of thumb: a cat is on anything it would really climb, curl up
+/// on or in; never on water, an animal, something hot or moving, a thin
+/// thing with no top, or a table, desk or counter where people eat or work
+/// (a house rule, which also keeps enough squares blocked).
+const Map<String, bool> catCanBeOn = <String, bool>{
+  // People can be on it, a cat too.
+  'armchair': true, 'bed': true, 'bench': true, 'car': true, //
+  'cat bed': true, 'chair': true, 'corner bench': true, 'corner sofa': true,
+  'hay bale': true, 'long bench': true, 'long rug': true,
+  'long sofa': true, 'mat': true, 'picnic blanket': true, 'rug': true,
+  // The Ship's coil of rope (2026-12-04): a cat curls up on it.
+  'rope coil': true,
+  'seesaw': true, 'slide': true, 'sofa': true, 'steps': true, 'stool': true,
+  'sunbed': true, 'swing': true, 'towel': true, 'tractor': true,
+  'wagon': true, 'window seat': true,
+  // People can be on it, a cat not: it drives off.
+  'bus': false,
+  // It blocks for people; a cat climbs it, sleeps on top or curls up in it.
+  'apple tree': true, 'barrel': true, 'basket': true, 'big rock': true,
+  'bookcase': true, 'bookshelf': true, 'cardboard box': true,
+  'cargo pallet': true, 'cat tree': true, 'cat tunnel': true, 'crate': true,
+  'dune': true, 'fence': true, 'log pile': true, 'piano': true, 'rock': true,
+  'surfboard': true, 'tree': true, 'trunk': true, 'wardrobe': true,
+  // It blocks for people and for a cat.
+  'ball basket': false, 'bathtub': false, 'beach ball': false,
+  'beach grass': false, 'bicycle': false, 'bin': false, 'blackboard': false,
+  'bush': false, 'cargo net': false, 'cart': false, 'chimney': false,
+  'clothes rack': false, 'corner counter': false, 'corner desk': false,
+  'counter': false, 'cow': false, 'desk': false, 'display case': false,
+  'flower bed': false, 'food bowl': false, 'fountain': false, 'hedge': false,
+  'kiosk': false, 'kitchen worktop': false, 'ladder': false, 'lamp': false,
+  'long table': false, 'palm': false, 'pig': false, 'plant': false,
+  'planter': false, 'rock pool': false, 'rose bush': false,
+  'scratching post': false, 'service counter': false, 'shelf': false,
+  'skylight': false, 'stall': false, 'statue': false, 'table': false,
+  'tool bench': false, 'trough': false, 'umbrella': false,
+  'volleyball net': false, 'washer': false, 'washing line': false,
+  // The Ship's anchor winch (2026-12-04): iron and chain, nothing to curl
+  // up on.
+  'anchor winch': false,
+  // On the water (owner, 2026-12-04: "Boats and bridges allowed"): a cat
+  // may be on a boat, a raft or a footbridge; not in a canoe (owner,
+  // 2026-12-04: "No canoe": a narrow, tippy boat), not on an air mattress
+  // or a swim ring, which float on the water itself, nor on a duck or in
+  // the reeds.
+  'boat': true, 'footbridge': true, 'raft': true,
+  'canoe': false, 'air mattress': false, 'swim ring': false, 'duck': false,
+  'reeds': false,
+};
+
+/// Whether a cat can be on [kind] (GEN-070): the cat table, [catCanBeOn].
+/// Throws when a kind of a Cats place has no row in it, so a new kind
+/// cannot slip into the Cats pack with the people's rule.
+bool catSits(KindSpec kind) =>
+    catCanBeOn[kind.name] ??
+    (throw StateError('the cat table has no row for "${kind.name}"'));
+
 /// The floor of each room of [catPlaces] that floors.dart does not already
 /// have. The rooms of the waiting everyday places keep the floors they had
 /// in more_settings.dart.

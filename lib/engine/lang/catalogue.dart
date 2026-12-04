@@ -32,7 +32,16 @@ import '../wrong_square.dart';
 import 'words.dart';
 
 class Saying {
-  const Saying(this.group, this.kind, this.form, this.say, {this.c, this.clue});
+  const Saying(
+    this.group,
+    this.kind,
+    this.form,
+    this.say, {
+    this.c,
+    this.clue,
+    this.on,
+    this.wants,
+  });
 
   /// For a statement: the case and the clue it is the sentence of.
   final CaseDef? c;
@@ -49,6 +58,26 @@ class Saying {
 
   /// The words, in [Wording] w. A statement keeps its link marks.
   final String Function(Wording w) say;
+
+  /// The same words said about a real case (one the review prompts take
+  /// from the shipped packs, as [wants] asks), for an entry that names
+  /// only people and the case's thing: its filled example, as a player
+  /// sees it (docs/features/Translation.md, 2026-12-04). Null for an entry
+  /// whose words depend on the fixed case's squares and objects.
+  final String Function(Wording w, CaseDef real)? on;
+
+  /// The real case [on] is to be said about.
+  final Wants? wants;
+}
+
+/// The real case an entry's example is to be told about: a case of the
+/// story [mode], about the thing [find] (a find's key or a lost thing),
+/// with [grids] grids, when they are given.
+class Wants {
+  const Wants(this.mode, {this.find, this.grids});
+  final Mode mode;
+  final String? find;
+  final int? grids;
 }
 
 // ---------------------------------------------------------------------
@@ -481,6 +510,7 @@ Map<String, String Function(Wording)> get screenWords =>
       'hintButton': (Wording w) => w.hintButton,
       'restartButton': (Wording w) => w.restartButton,
       'undoButton': (Wording w) => w.undoButton,
+      'xModeButton': (Wording w) => w.xModeButton,
       'closeButton': (Wording w) => w.closeButton,
       'zoomResetButton': (Wording w) => w.zoomResetButton,
       'moreButton': (Wording w) => w.moreButton,
@@ -513,13 +543,37 @@ Map<String, String Function(Wording)> get screenWords =>
         for (final n in <int>[2, 3])
           'objectCovers $n, $o': (Wording w) => w.objectCovers(o, n),
         'objectCovers 2 or 3, $o': (Wording w) => w.objectCovers(o, 2, most: 3),
+        // One that blocks says its size in its one sentence (owner,
+        // 2026-12-04, problem 76).
         for (final n in <int>[2, 3])
-          'objectCovers $n, blocks, $o': (Wording w) =>
-              w.objectCovers(o, n, sit: false),
-        'objectCovers 2 or 3, blocks, $o': (Wording w) =>
-            w.objectCovers(o, 2, most: 3, sit: false),
+          'objectBlocks $n, $o': (Wording w) => w.objectBlocks(o, squares: n),
+        'objectBlocks 2 or 3, $o': (Wording w) =>
+            w.objectBlocks(o, squares: 2, most: 3),
+      },
+      // The cats' cards (owner, 2026-12-04, "Approve all"), with the kinds
+      // a cat is "in" (GEN-070).
+      for (final o in <String>[
+        ...catalogueObjects,
+        ...catalogueInObjects,
+      ]) ...<String, String Function(Wording)>{
+        'objectSits cat, $o': (Wording w) => w.objectSits(o, mode: Mode.cat),
+        'objectBlocks cat, $o': (Wording w) =>
+            w.objectBlocks(o, mode: Mode.cat),
+        'objectBlocks 2 cat, $o': (Wording w) =>
+            w.objectBlocks(o, squares: 2, mode: Mode.cat),
+        'objectBlocks 2 or 3 cat, $o': (Wording w) =>
+            w.objectBlocks(o, squares: 2, most: 3, mode: Mode.cat),
+        'objectCovers 2 cat, $o': (Wording w) =>
+            w.objectCovers(o, 2, mode: Mode.cat),
+        'objectCovers 3 cat, $o': (Wording w) =>
+            w.objectCovers(o, 3, mode: Mode.cat),
+        'objectCovers 2 or 3 cat, $o': (Wording w) =>
+            w.objectCovers(o, 2, most: 3, mode: Mode.cat),
       },
     };
+
+/// Kinds a cat is "in" (GEN-070), whose cat cards the catalogue reads too.
+const List<String> catalogueInObjects = <String>['tree', 'basket', 'cat bed'];
 
 /// The objects whose cards the catalogue reads ([Wording.objectSits]):
 /// chosen so that a language's "it" is asked for a masculine, a feminine
@@ -610,59 +664,73 @@ List<Saying> catalogue() {
       for (var p = 0; p < c.people.length; p++)
         if (p == 0) 0 else if (p == c.silent) 1 else 11 + p,
     ];
-    void add(String kind, String form, String Function(Wording) say) =>
-        out.add(Saying('case', kind, '$form${t.label}', say));
-    add(
-      'the card of the silent one',
-      '',
-      (Wording w) => w.silentLine(c, t.mode),
-    );
-    add('the solved line', '', (Wording w) => w.solvedLine(c, pos, t.mode));
+    // Each line said again about a real case of the same story and thing
+    // (the review prompts, 2026-12-04).
+    final wants = Wants(t.mode, find: findOf(c, t.mode).key);
+    void add(String kind, String Function(Wording, CaseDef, List<int>) say) =>
+        out.add(
+          Saying(
+            'case',
+            kind,
+            t.label,
+            (Wording w) => say(w, c, pos),
+            on: (Wording w, CaseDef r) => say(w, r, r.solution!),
+            wants: wants,
+          ),
+        );
+    add('the card of the silent one', (w, x, _) => w.silentLine(x, t.mode));
+    add('the solved line', (w, x, p) => w.solvedLine(x, p, t.mode));
     add(
       'the name on the card of the silent one',
-      '',
-      (Wording w) => w.pieceTitle(c, c.silent, t.mode),
+      (w, x, _) => w.pieceTitle(x, x.silent, t.mode),
     );
     add(
       'on a wrong square, the silent one',
-      '',
-      (Wording w) => w.wrongSquare(
-        c,
-        c.silent,
+      (w, x, _) => w.wrongSquare(
+        x,
+        x.silent,
         const WrongWhy.clash(0, Clash.row, line: 1),
         t.mode,
       ),
     );
-    void hint(String form, String Function(Wording) say) =>
-        out.add(Saying('hint', form, t.label, say));
+    void hint(String form, String Function(Wording, CaseDef) say) => out.add(
+      Saying(
+        'hint',
+        form,
+        t.label,
+        (Wording w) => say(w, c),
+        on: (Wording w, CaseDef r) => say(w, r),
+        wants: wants,
+      ),
+    );
     hint(
       'a step that rests on the rule of the silent one',
-      (Wording w) =>
-          w.step(c, LogicStep(Technique.clue, clue: silentRule), t.mode, null),
+      (w, x) =>
+          w.step(x, LogicStep(Technique.clue, clue: silentRule), t.mode, null),
     );
     hint(
       'one square is left, for the silent one',
-      (Wording w) => w.hintOneLeft(c, c.silent, t.mode),
+      (w, x) => w.hintOneLeft(x, x.silent, t.mode),
     );
     hint(
       'only this square is left, for the silent one',
-      (Wording w) => w.hintOnlyLeft(c, c.silent, t.mode),
+      (w, x) => w.hintOnlyLeft(x, x.silent, t.mode),
     );
     hint(
       'a wrong placement of the silent one: somebody is in the row',
-      (Wording w) => w.hintWrongClash(c, c.silent, 0, Clash.row, t.mode),
+      (w, x) => w.hintWrongClash(x, x.silent, 0, Clash.row, t.mode),
     );
     hint(
       'a wrong placement: the silent one is in the column',
-      (Wording w) => w.hintWrongClash(c, 0, c.silent, Clash.column, t.mode),
+      (w, x) => w.hintWrongClash(x, 0, x.silent, Clash.column, t.mode),
     );
     hint(
       'a wrong placement of the silent one: the steps ruled the square out',
-      (Wording w) => w.hintNotAmong(c, c.silent, t.mode),
+      (w, x) => w.hintNotAmong(x, x.silent, t.mode),
     );
     hint(
       'a wrong placement of the silent one: take it off',
-      (Wording w) => w.hintTakeOff(c, c.silent, t.mode),
+      (w, x) => w.hintTakeOff(x, x.silent, t.mode),
     );
   }
 
@@ -671,9 +739,22 @@ List<Saying> catalogue() {
     final c = _caseTellings().first.c;
     final d = two ? c : catalogueCase(two: false).copyWith(clues: c.clues);
     final grids = two ? 'two grids' : 'one grid';
-    void hint(String kind, String Function(Wording) say) =>
-        out.add(Saying('hint', kind, grids, say));
     const mode = Mode.detective;
+    final wants = Wants(mode, grids: two ? 2 : 1);
+    void hint(
+      String kind,
+      String Function(Wording) say, {
+      String Function(Wording, CaseDef)? on,
+    }) => out.add(
+      Saying(
+        'hint',
+        kind,
+        grids,
+        say,
+        on: on,
+        wants: on == null ? null : wants,
+      ),
+    );
     hint(
       'a step that rests on a statement',
       (Wording w) => w.step(d, LogicStep(Technique.clue, clue: 0), mode, null),
@@ -796,14 +877,17 @@ List<Saying> catalogue() {
       hint(
         'the rows and columns that are taken, $who',
         (Wording w) => w.hintTaken(d, person, mode),
+        on: (Wording w, CaseDef r) => w.hintTaken(r, person, mode),
       );
       hint(
         'one square is left, $who',
         (Wording w) => w.hintOneLeft(d, person, mode),
+        on: (Wording w, CaseDef r) => w.hintOneLeft(r, person, mode),
       );
       hint(
         'only this square is left, $who',
         (Wording w) => w.hintOnlyLeft(d, person, mode),
+        on: (Wording w, CaseDef r) => w.hintOnlyLeft(r, person, mode),
       );
       hint(
         'a wrong placement, $who: a statement does not fit the square',
@@ -813,15 +897,19 @@ List<Saying> catalogue() {
         hint(
           'a wrong placement, $who: ${clash.name}',
           (Wording w) => w.hintWrongClash(d, person, 1 - person, clash, mode),
+          on: (Wording w, CaseDef r) =>
+              w.hintWrongClash(r, person, 1 - person, clash, mode),
         );
       }
       hint(
         'a wrong placement, $who: the steps ruled the square out',
         (Wording w) => w.hintNotAmong(d, person, mode),
+        on: (Wording w, CaseDef r) => w.hintNotAmong(r, person, mode),
       );
       hint(
         'a wrong placement, $who: take them off',
         (Wording w) => w.hintTakeOff(d, person, mode),
+        on: (Wording w, CaseDef r) => w.hintTakeOff(r, person, mode),
       );
       // GEN-068 (2026-12-04): the square a statement about others takes.
       final tests = catalogueTests(two: two);
@@ -867,6 +955,10 @@ List<Saying> catalogue() {
             'on a wrong square: $kind',
             '$who; $label',
             (Wording w) => w.wrongSquare(c, person, why, mode),
+            on: why.clash == null || why.other == c.silent
+                ? null
+                : (Wording w, CaseDef r) => w.wrongSquare(r, person, why, mode),
+            wants: Wants(mode),
           ),
         );
       }
@@ -904,6 +996,24 @@ List<Saying> catalogue() {
         ),
       );
     }
+  }
+  // The closed water of a Cats case (GEN-070; owner, 2026-12-04).
+  {
+    final base = catalogueCase(two: false);
+    final c = base.copyWith(
+      areas: <AreaDef>[
+        AreaDef(base.areas.first.code, base.areas.first.name, closed: true),
+        ...base.areas.skip(1),
+      ],
+    );
+    out.add(
+      Saying(
+        'case',
+        'the rules of a case',
+        'water closed to the cats; cat',
+        (Wording w) => w.rules(c, Mode.cat).map(w.ruleLine).join('\n'),
+      ),
+    );
   }
   for (final text in <String>[_wideCase, _tallCase, _twoWideCase]) {
     final c = parseCase(text);

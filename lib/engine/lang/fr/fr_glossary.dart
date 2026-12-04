@@ -20,9 +20,9 @@ const Map<String, (String title, String text)> frGlossary =
       ),
       'grid': (
         'Grille',
-        'Tout le plateau de cases. Il y a {one} dans chaque ligne et dans '
-            'chaque colonne. Certaines enquêtes ont deux grilles, chacune '
-            'avec ses propres lignes et colonnes.',
+        'Tout le plateau de cases. Deux {ones} ne sont jamais dans la même '
+            'ligne ni dans la même colonne. Certaines enquêtes ont deux '
+            'grilles, chacune avec ses propres lignes et colonnes.',
       ),
       'rowcol': (
         'Ligne et colonne',
@@ -57,7 +57,7 @@ const Map<String, (String title, String text)> frGlossary =
         'Sur exactement N côtés',
         'Comptez les cases juste au-dessus, en dessous, à gauche et à droite, '
             "dans la même zone, qui contiennent l'objet. **Exactement 2 "
-            'côtés** veut dire deux de ces cases : ni une, ni trois.',
+            'côtés** veut dire deux de ces cases : ni plus, ni moins.',
       ),
       'front': (
         'Devant',
@@ -142,8 +142,8 @@ const Map<String, (String title, String text)> frGlossary =
       ),
       'alonewith': (
         'Seul avec',
-        "**Seul avec** quelqu'un veut dire que la zone contient exactement ces "
-            "deux-là et personne d'autre.",
+        "**Seul avec** quelqu'un veut dire que la zone contient celui qui "
+            "parle et ceux qu'il nomme, et personne d'autre.",
       ),
       'others': (
         'Les autres dans la zone',
@@ -196,13 +196,22 @@ const Map<String, (String title, String text)> frGlossary =
       ),
     };
 
+/// "On" told of the cats (owner, 2026-12-04, "Approve all"; GEN-070).
+/// Agent draft (TODO 142).
+const String frOnCats =
+    '**Sur** un objet veut dire sur sa case. Un chat peut être sur beaucoup '
+    "d'objets : une chaise, une bibliothèque, un arbre. **Dans** un arbre, un "
+    "carton ou un panier, c'est comme être dessus. D'autres, comme une "
+    'table, remplissent leur case et aucun chat ne peut y être. Aucun chat ne '
+    "va dans l'eau.";
+
 mixin FrGlossary on WordingBase {
   @override
   String termTitle(String id) => frTypo(frGlossary[id]?.$1 ?? id);
 
   @override
   String termText(String id, Mode mode) => frTypo(
-    (frGlossary[id]?.$2 ?? id)
+    (id == 'on' && mode == Mode.cat ? frOnCats : frGlossary[id]?.$2 ?? id)
         .replaceAll('{V}', switch (mode) {
           // "what was stolen" (2026-12-02, owner; GEN-059).
           Mode.detective => 'ce qui a été volé',

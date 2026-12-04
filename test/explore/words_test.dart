@@ -115,7 +115,42 @@ class Names {
       final t = line.trim().split(RegExp(r'\s+'));
       switch (t[0]) {
         case 'area':
-          area[t[1]] = t.sublist(2).join(' ');
+          // The areas English shows by another name than their key
+          // (owner, 2026-12-04, problem 80: "Approve all"); the witness
+          // keeps its own copy.
+          final key = t.sublist(2).join(' ');
+          area[t[1]] = switch (key) {
+            'Dunes' => 'Hills',
+            'Rocks' => 'Shore',
+            'Sledge Hill' => 'Slope',
+            'Snowy Yard' => 'Yard',
+            'Snowy Garden' => 'Garden',
+            'Snowy Lane' => 'Lane',
+            'Snowy Lawn' => 'Lawn',
+            'Snowy Path' => 'Path',
+            'Snowy Park' => 'Park',
+            'Fire Ring' => 'Fire Circle',
+            'Tents' => 'Campsite',
+            'Potting Shed' => 'Tool Shed',
+            'Tulip Beds' => 'Tulips',
+            'Pines' => 'Evergreens',
+            'Boat House' => 'Shed',
+            'Open Ice' => 'Lake',
+            'Rose Garden' => 'Garden',
+            'Kiosk Corner' => 'Pavement',
+            'Pine Forest' => 'Woods',
+            'Ski Lift' => 'Base Station',
+            'Dining Car' => 'Restaurant',
+            'Luggage Car' => 'Baggage Car',
+            'Hay Loft' => 'Loft',
+            'Pine Wood' => 'Woods',
+            'Sleigh Shed' => 'Storehouse',
+            'Ice Rink' => 'Skating Rink',
+            'Clock Square' => 'Square',
+            'Paint Room' => 'Art Room',
+            'Toy Bench' => 'Toy Room',
+            _ => key,
+          };
         case 'kind':
           // The decorated tree is `fir tree` in the text and is read as
           // "Christmas tree" (owner, 2026-12-01); the witness keeps its
@@ -132,6 +167,17 @@ class Names {
             'mail sacks' => 'mail bags',
             // The modern Engine's seat (2026-12-04, problem 66; copy to approve).
             'driver seat' => "driver's seat",
+            // No name inside another (owner, 2026-12-04, problems 73, 77).
+            'bookshelf' => 'small bookshelf',
+            'bookcase' => 'wide bookcase',
+            'bush' => 'berry bush',
+            // The Ship's deck things (owner, 2026-12-04, problem 79).
+            'rope coil' => 'rope',
+            'anchor winch' => 'anchor',
+            // Problem 80 (owner, 2026-12-04).
+            'kitchen worktop' => 'worktop',
+            'pool table' => 'billiard table',
+            'ski lift' => 'chairlift',
             _ => name,
           };
           if (t[2] == 'sit') sit.add(t[1]);

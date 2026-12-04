@@ -159,7 +159,7 @@ solution A=1:3:4 B=1:4:1 C=1:1:2 V=1:2:3
 ''',
   '''
 case tutorial-007
-title The Lost Gold Coin in the Second Class
+title The Missing Gold Coin in the Second Class
 setting train
 area A Dining Car
 area B Second Class
@@ -186,28 +186,28 @@ solution A=1:4:3 B=1:3:4 C=1:2:2 V=1:1:1
 ''',
   '''
 case tutorial-008
-title The Missing Diamond Ring in the Cabin
+title The Missing Diamond Ring in the Bow
 setting ship
-area A Galley
-area B Cabin
+area A Hold
+area B Galley
 area C Bow
+kind k block crate
 kind i block kitchen worktop
-kind b sit bed
-kind h sit corner bench
+kind a block anchor winch
 grid Ship 4 4
-A.. B.. Bb2 Bb2
-A.. B.. C.. C..
-Ai1 C.. C.. Ch3
-Ai1 C.. Ch3 Ch3
+Ca. C.. Ca. C..
+Ak. C.. A.. B..
+A.. A.. Ak. B..
+A.. A.. Bi1 Bi1
 person A Anna f
-person B Ben m
-person C Carl m
-silent V Vicky f
-clue A is on h
-clue A is row 3
-clue B is beside b
-clue C is in A
-solution A=1:3:4 B=1:1:2 C=1:2:1 V=1:4:3
+person B Bea f
+person C Cora f
+silent V Viola f
+clue A is in C
+clue B is beside i
+clue C is col 3
+extra A is beside a
+solution A=1:1:2 B=1:3:4 C=1:2:3 V=1:4:1
 ''',
   '''
 case tutorial-009
@@ -494,31 +494,28 @@ solution A=1:3:1 B=1:4:4 C=1:1:2 V=1:2:3
 ''',
   '''
 case tutorial-020
-title The Lost Piggy Bank in the Deck
+title The Lost Piggy Bank in the Bridge
 setting ship
-area A Bow
-area B Deck
-area C Galley
-kind l block barrel
+area A Deck
+area B Bridge
+area C Bow
+kind p sit rope coil
 kind c sit chair
-kind i block kitchen worktop
+kind l block barrel
 grid Ship 4 4
-C.. C.. C.. C..
-C.. C.. Ci1 Ci1
-Al. B.. Bc. Bc.
-A.. B.. B.. B..
+Bc. B.. B.. Cl.
+B.. A.. Cl. C..
+A.. A.. A.. C..
+Ap. A.. Ap. C..
 person A Adam m
-person B Bea f
+person B Ben m
 person C Cora f
-silent V Vicky f
-clue A is on c
-clue A is col 4
-clue B is in B
-clue C is row 2
-clue C is beside i
-extra B is beside c
-extra B is col 3
-solution A=1:3:4 B=1:4:3 C=1:2:2 V=1:1:1
+silent V Victor m
+clue A is beside l
+clue B is beside p
+clue B is row 3
+clue C is on c
+solution A=1:2:4 B=1:3:3 C=1:1:1 V=1:4:2
 ''',
   '''
 case tutorial-021
@@ -807,29 +804,29 @@ solution A=1:3:4 B=1:4:3 C=1:2:2 V=1:1:1
 ''',
   '''
 case tutorial-032
-title The Secret Wallet in the Hold
+title The Secret Wallet in the Deck
 setting ship
-area A Deck
-area B Cabin
-area C Hold
-kind k block crate
-kind b sit bed
+area A Bow
+area B Deck
+area C Cabin
+kind a block anchor winch
 kind l block barrel
+kind b sit bed
 grid Ship 4 4
-B.. Bb1 B.. A..
-B.. Bb1 B.. Ak.
-Cl. C.. C.. A..
-C.. Cl. A.. A..
-person A Anna f
-person B Ben m
+C.. C.. C.. Cb1
+C.. C.. C.. Cb1
+Bl. B.. A.. Aa.
+B.. A.. A.. Aa.
+person A Adam m
+person B Bea f
 person C Carl m
-silent V Viola f
-clue A is row 1
-clue A is on b
-clue B is in A
-clue C is beside k
-extra B is row 4
-solution A=1:1:2 B=1:4:3 C=1:3:4 V=1:2:1
+silent V Vanda f
+clue A is beside a
+clue B is row 2
+clue B is on b
+clue C is col 1
+clue C is beside l
+solution A=1:3:3 B=1:2:4 C=1:4:1 V=1:1:2
 ''',
   '''
 case tutorial-033
@@ -1119,28 +1116,29 @@ solution A=1:4:2 B=1:3:1 C=1:1:3 V=1:2:4
 ''',
   '''
 case tutorial-044
-title The Forgotten Crown in the Cabin
+title The Forgotten Crown in the Bridge
 setting ship
-area A Bridge
-area B Hold
-area C Cabin
-kind t block table
+area A Hold
+area B Cabin
+area C Bridge
 kind k block crate
 kind b sit bed
+kind t block table
 grid Ship 4 4
-A.. C.. Cb1 Cb1
-A.. A.. B.. C..
-A.. At. Bk. B..
-At. A.. B.. B..
+B.. B.. B.. B..
+Ct. B.. Bb1 Bb1
+Ct. C.. Ak. A..
+C.. C.. A.. A..
 person A Anna f
-person B Ben m
-person C Cora f
-silent V Victor m
-clue A is on b
+person B Bea f
+person C Carl m
+silent V Vanda f
+clue A is in C
+clue B is beside b
 clue B is row 2
-clue B is beside k
-clue C is col 1
-solution A=1:1:4 B=1:2:3 C=1:3:1 V=1:4:2
+clue C is beside k
+extra A is beside t
+solution A=1:4:1 B=1:2:2 C=1:3:4 V=1:1:3
 ''',
   '''
 case tutorial-045
@@ -1424,28 +1422,28 @@ solution A=1:2:3 B=1:4:4 C=1:3:1 V=1:1:2
 ''',
   '''
 case tutorial-056
-title The Old Painting in the Deck
+title The Old Painting in the Hold
 setting ship
-area A Hold
-area B Bow
-area C Deck
-kind l block barrel
-kind c sit chair
+area A Bridge
+area B Deck
+area C Hold
+kind t block table
 kind k block crate
 grid Ship 4 4
-B.. Bc. C.. C..
-Ck. C.. C.. C..
-Ck. A.. A.. A..
-C.. A.. A.. Al.
-person A Anna f
+C.. Ck. C.. At.
+C.. C.. Ck. A..
+C.. A.. A.. At.
+C.. Bk. B.. B..
+person A Adam m
 person B Bea f
-person C Cora f
-silent V Val m
-clue A is col 4
+person C Carl m
+silent V Viola f
+clue A is beside k
+clue B is row 4
 clue B is in C
-clue B is col 3
-clue C is beside c
-solution A=1:3:4 B=1:2:3 C=1:1:1 V=1:4:2
+clue C is col 4
+extra A is row 1
+solution A=1:1:3 B=1:4:1 C=1:2:4 V=1:3:2
 ''',
   '''
 case tutorial-057
@@ -1737,20 +1735,20 @@ kind c sit chair
 kind n sit long bench
 kind k block crate
 grid Ship 4 4
-Ac. A.. C.. C..
-A.. Ac. A.. Ck.
+Ac. A.. Ck. C..
+A.. Ac. A.. C..
 B.. B.. B.. B..
 Bn1 Bn1 Bn1 B..
 person A Adam m
-person B Ben m
-person C Cora f
+person B Bea f
+person C Carl m
 silent V Vlad m
-clue A is beside n
-clue A is row 4
-clue B is beside c
-clue C is in C
-extra B is row 2
-solution A=1:4:4 B=1:2:1 C=1:1:3 V=1:3:2
+clue A is on n
+clue A is col 3
+clue B is in C
+clue C is on c
+clue C is row 1
+solution A=1:4:3 B=1:2:4 C=1:1:1 V=1:3:2
 ''',
   '''
 case tutorial-069
@@ -2032,29 +2030,30 @@ solution A=1:4:3 B=1:2:1 C=1:3:4 V=1:1:2
 ''',
   '''
 case tutorial-080
-title The Tiny Piggy Bank in the Deck
+title The Tiny Piggy Bank in the Hold
 setting ship
-area A Galley
-area B Deck
-area C Cabin
+area A Deck
+area B Galley
+area C Hold
+kind c sit chair
 kind i block kitchen worktop
-kind l block barrel
-kind b sit bed
+kind k block crate
 grid Ship 4 4
-Cb2 Cb2 C.. C..
-C.. Ai1 A.. A..
-A.. Ai1 B.. B..
-A.. A.. B.. Bl.
+C.. Ck. B.. B..
+C.. B.. Bi1 Bi1
+C.. B.. Ac. A..
+C.. B.. A.. A..
 person A Anna f
-person B Ben m
+person B Bea f
 person C Cora f
-silent V Val m
-clue A is col 1
-clue A is in A
-clue B is on b
-clue C is col 3
-clue C is beside l
-solution A=1:3:1 B=1:1:2 C=1:4:3 V=1:2:4
+silent V Vanda f
+clue A is col 4
+clue A is beside c
+clue B is row 1
+clue C is in C
+clue C is row 2
+extra B is beside i
+solution A=1:3:4 B=1:1:3 C=1:2:1 V=1:4:2
 ''',
   '''
 case tutorial-081
@@ -2335,30 +2334,29 @@ solution A=1:3:4 B=1:1:3 C=1:4:1 V=1:2:2
 ''',
   '''
 case tutorial-092
-title The Mysterious Wallet in the Galley
+title The Mysterious Wallet in the Cabin
 setting ship
-area A Galley
-area B Bridge
-area C Bow
-kind i block kitchen worktop
-kind t block table
-kind a sit lifeboat
+area A Bow
+area B Deck
+area C Cabin
+kind c sit chair
+kind n sit long bench
+kind b sit bed
 grid Ship 4 4
-A.. A.. B.. B..
-A.. Ai1 Bt. C..
-A.. Ai1 C.. C..
-C.. C.. Ca2 Ca2
+B.. Bn1 A.. Ac.
+B.. Bn1 A.. Cb2
+B.. Bn1 C.. Cb2
+B.. B.. C.. C..
 person A Adam m
 person B Ben m
-person C Carl m
-silent V Val m
-clue A is in A
-clue B is in B
-clue C is col 4
-clue C is beside a
-extra A is col 1
-extra A is beside i
-solution A=1:2:1 B=1:1:3 C=1:3:4 V=1:4:2
+person C Cora f
+silent V Vlad m
+clue A is in C
+clue B is on b
+clue C is on n
+clue C is row 2
+extra A is col 3
+solution A=1:4:3 B=1:3:4 C=1:2:2 V=1:1:1
 ''',
   '''
 case tutorial-093

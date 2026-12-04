@@ -232,36 +232,36 @@ solution A=1:2:5 B=1:1:3 C=1:3:2 D=1:5:4 V=1:4:1
 ''',
   '''
 case easy-008
-title The Peculiar Diamond Ring in the Deck
+title The Peculiar Diamond Ring in the Bow
 setting ship
-area A Hold
-area B Galley
-area C Deck
-area D Bow
-kind k block crate
-kind i block kitchen worktop
+area A Bow
+area B Deck
+area C Galley
+area D Bridge
+kind h sit corner bench
 kind c sit chair
-kind l block barrel
+kind i block kitchen worktop
+kind t block table
 grid Ship 5 5
-Bi1 B.. Cc. C.. D..
-Bi1 B.. C.. D.. D..
-B.. B.. D.. D.. Dl.
-A.. A.. Ak. D.. D..
-A.. Ak. A.. D.. Dl.
+B.. B.. Bc. C.. C..
+D.. D.. Dt. C.. C..
+A.. A.. A.. C.. C..
+Ah1 A.. A.. C.. C..
+Ah1 Ah1 A.. Ci2 Ci2
 person A Adam m
-person B Bea f
+person B Ben m
 person C Carl m
-person D Dan m
-silent V Vera f
-clue A is beside l
-clue A is row 2
-clue B is beside k
-clue C is in B
-clue D is row 3
-clue D is beside i
-extra B is row 5
-extra C is col 2
-solution A=1:2:5 B=1:5:3 C=1:1:2 D=1:3:1 V=1:4:4
+person D Dana f
+silent V Viola f
+clue A is col 5
+clue A is beside i
+clue B is beside h
+clue B is col 3
+clue C is in A
+clue D is in B
+clue D is col 2
+extra C is row 3
+solution A=1:4:5 B=1:5:3 C=1:3:1 D=1:1:2 V=1:2:4
 ''',
   '''
 case easy-009
@@ -620,35 +620,35 @@ solution A=1:4:4 B=1:2:3 C=1:3:1 D=1:5:5 V=1:1:2
 ''',
   '''
 case easy-020
-title The Precious Piggy Bank in the Bridge
+title The Precious Piggy Bank in the Galley
 setting ship
-area A Hold
-area B Cabin
-area C Bridge
-area D Bow
+area A Galley
+area B Deck
+area C Bow
+area D Hold
+kind i block kitchen worktop
+kind p sit rope coil
 kind l block barrel
-kind b sit bed
-kind r sit rug
-kind t block table
 grid Ship 5 5
-C.. Ct. Al. A.. A..
-C.. C.. C.. D.. A..
-C.. C.. Ct. D.. D..
-B.. Br. B.. D.. Dl.
-B.. B.. B.. Bb1 Bb1
+A.. C.. C.. D.. Dl.
+A.. A.. Cl. D.. Dl.
+Ai1 B.. B.. B.. D..
+Ai1 B.. Bp. D.. D..
+B.. Bp. B.. D.. D..
 person A Anna f
-person B Bea f
+person B Ben m
 person C Cora f
-person D Dan m
+person D Dana f
 silent V Vera f
-clue A is in D
-clue A is row 2
+clue A is in A
 clue B is beside l
-clue C is col 2
-clue C is beside r
-clue D is corner
-extra D is row 1
-solution A=1:2:4 B=1:3:5 C=1:5:2 D=1:1:1 V=1:4:3
+clue B is row 2
+clue C is corner
+clue D is beside p
+clue D is col 3
+extra A is col 1
+extra C is row 5
+solution A=1:1:1 B=1:2:4 C=1:5:5 D=1:3:3 V=1:4:2
 ''',
   '''
 case easy-021
@@ -997,36 +997,33 @@ solution A=1:5:3 B=1:1:5 C=1:2:4 D=1:3:2 V=1:4:1
 ''',
   '''
 case easy-032
-title The Favourite Wallet in the Bow
+title The Favourite Wallet in the Cabin
 setting ship
-area A Deck
-area B Bridge
-area C Bow
-area D Cabin
-kind k block crate
-kind h sit corner bench
-kind l block barrel
+area A Cabin
+area B Galley
+area C Bridge
+area D Hold
 kind b sit bed
+kind i block kitchen worktop
+kind n sit long bench
+kind l block barrel
 grid Ship 5 5
-Cl. D.. D.. Ak. A..
-C.. Db2 Db2 Bh1 B..
-C.. D.. Bh1 Bh1 B..
-C.. C.. B.. B.. B..
-C.. Cl. B.. B.. B..
-person A Adam m
+D.. Dl. D.. B.. B..
+A.. D.. Dl. Bi2 Bi2
+A.. A.. C.. C.. Cn3
+Ab1 C.. C.. C.. Cn3
+Ab1 C.. C.. C.. Cn3
+person A Anna f
 person B Bea f
-person C Cora f
+person C Carl m
 person D Dana f
-silent V Vicky f
-clue A is beside l
-clue B is in C
-clue B is row 2
-clue C is in D
-clue D is corner
-extra C is beside b
-extra C is row 1
-extra D is row 5
-solution A=1:4:2 B=1:2:1 C=1:1:3 D=1:5:5 V=1:3:4
+silent V Vlad m
+clue A is on n
+clue A is row 5
+clue B is on b
+clue C is beside i
+clue D is beside l
+solution A=1:5:5 B=1:4:1 C=1:1:4 D=1:2:2 V=1:3:3
 ''',
   '''
 case easy-033
@@ -1381,32 +1378,33 @@ solution A=1:4:4 B=1:5:5 C=1:3:3 D=1:1:1 V=1:2:2
 case easy-044
 title The Beloved Crown in the Cabin
 setting ship
-area A Bow
-area B Hold
-area C Cabin
-area D Bridge
-kind c sit chair
+area A Hold
+area B Cabin
+area C Bridge
+area D Deck
+kind l block barrel
 kind k block crate
 kind b sit bed
+kind t block table
+kind p sit rope coil
 grid Ship 5 5
-B.. Bk. Dc. D.. D..
-B.. B.. D.. Dc. D..
-B.. Cb1 Cb1 C.. D..
-A.. C.. C.. C.. A..
-Ac. A.. Ac. A.. A..
+C.. Ct. Dp. A.. A..
+B.. C.. D.. Al. A..
+Bb1 B.. A.. Al. A..
+Bb1 B.. A.. A.. A..
+B.. B.. B.. A.. Ak.
 person A Anna f
 person B Ben m
 person C Cora f
 person D Dan m
-silent V Vicky f
-clue A is on b
-clue B is corner
-clue C is in A
-clue C is on c
-clue D is beside c
-clue D is row 4
-extra B is row 1
-solution A=1:3:2 B=1:1:5 C=1:5:3 D=1:4:1 V=1:2:4
+silent V Vanda f
+clue A is in B
+clue A is row 5
+clue B is row 3
+clue C is beside p
+clue D is in C
+extra B is beside l
+solution A=1:5:2 B=1:3:5 C=1:2:3 D=1:1:1 V=1:4:4
 ''',
   '''
 case easy-045
@@ -1791,41 +1789,40 @@ solution A=1:3:1 B=1:6:4 C=1:2:5 D=1:5:2 E=1:4:6 V=1:1:3
 ''',
   '''
 case easy-056
-title The Special Painting in the Hold
+title The Special Painting in the Deck
 setting ship
-area A Hold
+area A Bridge
 area B Deck
-area C Bridge
-area D Galley
+area C Galley
+area D Cabin
 area E Bow
-kind k block crate
-kind a sit lifeboat
-kind n sit long bench
-kind e block corner counter
 kind c sit chair
+kind h sit corner bench
+kind e block corner counter
+kind b sit bed
+kind r sit rug
+kind a block anchor winch
 grid Ship 6 6
-Ak. A.. A.. A.. C.. C..
-D.. D.. A.. Ak. C.. C..
-D.. D.. A.. Cn2 Cn2 Cn2
-De3 D.. B.. Ba1 C.. C..
-De3 De3 B.. Ba1 B.. B..
-E.. Ec. E.. B.. B.. B..
+Ac. Bh1 Bh1 B.. B.. B..
+Ac. A.. Bh1 B.. B.. B..
+A.. A.. E.. E.. Dr. D..
+A.. A.. Ce2 Ea. D.. D..
+C.. C.. Ce2 Ce2 Db3 D..
+C.. C.. C.. C.. Db3 D..
 person A Anna f
-person B Ben m
-person C Carl m
-person D Dan m
+person B Bea f
+person C Cora f
+person D Dana f
 person E Eva f
-silent V Vanda f
-clue A is in A
-clue B is in D
-clue C is col 1
-clue D is col 6
-clue D is on n
-clue E is row 6
-clue E is beside a
-extra A is col 3
-extra B is col 2
-solution A=1:1:3 B=1:4:2 C=1:2:1 D=1:3:6 E=1:6:4 V=1:5:5
+silent V Viola f
+clue A is col 2
+clue A is beside c
+clue B is col 3
+clue C is beside h
+clue D is beside b
+clue E is row 3
+clue E is beside r
+solution A=1:2:2 B=1:6:3 C=1:1:4 D=1:4:5 E=1:3:6 V=1:5:1
 ''',
   '''
 case easy-057
@@ -2208,7 +2205,7 @@ solution A=1:3:4 B=1:5:2 C=1:4:1 D=1:2:3 E=1:6:5 V=1:1:6
 ''',
   '''
 case easy-067
-title The Magic Gold Coin in the Sleeper
+title The Lucky Gold Coin in the Second Class
 setting train
 area A First Class
 area B Engine
@@ -2248,41 +2245,40 @@ solution A=1:3:2 B=1:5:6 C=1:1:3 D=1:6:5 E=1:4:4 V=1:2:1
 case easy-068
 title The Wonderful Diamond Ring in the Bow
 setting ship
-area A Deck
-area B Bow
-area C Galley
-area D Bridge
-area E Cabin
-kind a sit lifeboat
-kind h sit corner bench
-kind l block barrel
-kind e block corner counter
-kind c sit chair
+area A Cabin
+area B Galley
+area C Deck
+area D Hold
+area E Bow
 kind b sit bed
+kind i block kitchen worktop
+kind l block barrel
+kind n sit long bench
+kind k block crate
+kind p sit rope coil
 grid Ship 6 6
-A.. Aa1 B.. B.. B.. Bh2
-A.. Aa1 B.. B.. Bh2 Bh2
-A.. B.. B.. B.. B.. Bl.
-Eb4 Eb4 E.. C.. C.. C..
-E.. Dc. C.. C.. C.. Ce3
-D.. D.. D.. C.. Ce3 Ce3
+B.. E.. Dk. D.. A.. Ab1
+Bi2 E.. Dk. D.. A.. Ab1
+Bi2 E.. Ep. D.. D.. A..
+B.. B.. C.. C.. C.. C..
+B.. B.. B.. Cn3 Cn3 Cn3
+B.. B.. Bl. C.. C.. C..
 person A Anna f
-person B Bea f
-person C Cora f
+person B Ben m
+person C Carl m
 person D Dan m
-person E Eva f
-silent V Vince m
-clue A is in A
-clue A is row 3
-clue B is col 3
-clue B is in E
-clue C is beside e
-clue C is row 6
-clue D is in C
-clue E is corner
+person E Eli m
+silent V Vlad m
+clue A is beside p
+clue B is corner
+clue C is row 1
+clue C is on b
+clue D is beside n
+clue E is in D
+extra B is col 1
 extra D is col 5
-extra E is row 1
-solution A=1:3:1 B=1:4:3 C=1:6:4 D=1:5:5 E=1:1:6 V=1:2:2
+extra E is beside k
+solution A=1:3:2 B=1:6:1 C=1:1:6 D=1:4:5 E=1:2:4 V=1:5:3
 ''',
   '''
 case easy-069
@@ -2714,42 +2710,41 @@ solution A=1:6:6 B=1:1:5 C=1:4:3 D=1:2:1 E=1:3:2 V=1:5:4
 ''',
   '''
 case easy-080
-title The Lucky Piggy Bank in the Cabin
+title The Lucky Piggy Bank in the Deck
 setting ship
 area A Deck
-area B Bridge
-area C Bow
-area D Cabin
-area E Hold
-kind k block crate
+area B Hold
+area C Galley
+area D Bow
+area E Cabin
 kind c sit chair
-kind t block table
-kind h sit corner bench
+kind k block crate
+kind i block kitchen worktop
 kind l block barrel
 kind b sit bed
+kind t block table
 grid Ship 6 6
-A.. A.. A.. A.. B.. B..
-A.. A.. A.. Ac. C.. Bt.
-Ak. A.. A.. C.. Cl. C..
-D.. D.. Ak. C.. C.. C..
-D.. Db2 C.. C.. Ch1 E..
-D.. Db2 D.. Ch1 Ch1 El.
+E.. E.. E.. Dl. B.. B..
+E.. E.. Eb2 D.. B.. Bk.
+E.. E.. Eb2 D.. D.. B..
+Et. E.. Ci1 C.. D.. Bk.
+Et. C.. Ci1 D.. Dl. A..
+E.. C.. A.. A.. A.. Ac.
 person A Anna f
-person B Bea f
-person C Carl m
+person B Ben m
+person C Cora f
 person D Dana f
 person E Eva f
 silent V Victor m
-clue A is in E
-clue B is beside b
-clue C is in C
-clue D is beside k
-clue E is corner
-clue E is in D
-extra C is beside l
-extra C is col 5
-extra D is row 3
-solution A=1:5:6 B=1:4:2 C=1:2:5 D=1:3:3 E=1:6:1 V=1:1:4
+clue A is beside i
+clue B is in A
+clue C is row 2
+clue C is beside b
+clue D is in D
+clue E is row 5
+extra B is row 6
+extra D is col 5
+solution A=1:4:4 B=1:6:3 C=1:2:2 D=1:3:5 E=1:5:6 V=1:1:1
 ''',
   '''
 case easy-081
@@ -3179,40 +3174,40 @@ solution A=1:5:4 B=1:1:2 C=1:2:3 D=1:4:6 E=1:3:5 V=1:6:1
 case easy-092
 title The Enchanted Wallet in the Hold
 setting ship
-area A Bridge
-area B Deck
-area C Galley
-area D Hold
-area E Cabin
-kind c sit chair
-kind a sit lifeboat
-kind i block kitchen worktop
-kind l block barrel
+area A Cabin
+area B Bridge
+area C Bow
+area D Deck
+area E Hold
 kind b sit bed
+kind s block corner desk
+kind a block anchor winch
+kind p sit rope coil
+kind l block barrel
 grid Ship 6 6
-Bc. B.. B.. D.. Dl. E..
-B.. B.. B.. D.. D.. Eb3
-B.. B.. B.. B.. E.. Eb3
-B.. Ba1 E.. E.. E.. A..
-Bc. Ba1 C.. C.. C.. A..
-B.. Ci2 Ci2 C.. A.. Ac.
-person A Anna f
+E.. E.. El. C.. Ca. C..
+B.. B.. E.. E.. C.. Ab2
+B.. B.. A.. A.. A.. Ab2
+B.. A.. A.. Dp. A.. A..
+Bs3 Bs3 D.. Dp. A.. Ab1
+B.. Bs3 D.. D.. A.. Ab1
+person A Adam m
 person B Ben m
-person C Carl m
-person D Dana f
+person C Cora f
+person D Dan m
 person E Eva f
-silent V Val m
-clue A is in C
-clue A is row 6
-clue B is beside i
-clue C is in D
-clue D is in A
-clue E is beside c
-extra C is beside l
-extra D is col 6
-extra E is in B
+silent V Vicky f
+clue A is in A
+clue A is row 2
+clue B is beside a
+clue C is corner
+clue D is beside p
+clue E is in B
+extra B is row 1
+extra C is row 6
+extra D is row 5
 extra E is col 2
-solution A=1:6:4 B=1:5:3 C=1:2:5 D=1:4:6 E=1:1:2 V=1:3:1
+solution A=1:2:6 B=1:1:4 C=1:6:1 D=1:5:3 E=1:3:2 V=1:4:5
 ''',
   '''
 case easy-093
@@ -3294,7 +3289,7 @@ solution A=1:5:5 B=1:4:2 C=1:3:4 D=1:2:6 E=1:6:1 V=1:1:3
 ''',
   '''
 case easy-095
-title The Enchanted Pocket Watch in the Lawn
+title The Enchanted Pocket Watch in the Rose Garden
 setting park
 area A Path
 area B Cafe

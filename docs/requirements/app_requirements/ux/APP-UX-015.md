@@ -48,6 +48,7 @@ Christmas mode and cat mode each have a look of their own, laid over the one dra
   plain white); the cats keep the peeking cat on wood; Detective keeps the plain bar (no
   band). The same tops are on the doors of the main page (APP-UX-017), where there is no
   phone bar: the snow there covers the band's top. *Since 2026-12-04* the detective's top strip (the plaid, `top_detective.png`) is not laid: its band is the striped oxblood of "C Deep mode colour" (above), there once the hat and glass are drawn.
+- **On the case screen, the place's strip instead of the mode's top** (owner, 2026-12-04: "in cat mode, christmas mode and detective mode we should have a separate decoration at the top of the screen depending on which setting we are in, e.g. boat, jungle, school etc... The idea is to improve visual variety"; ruled "Case screen only, per place"; APP-UX-022, docs/Art.md 12.41, 12.43b): when the case's place has a strip, the case bar's band is as tall as the strip and holds it alone, over the whole width (no snow, roof, cat or garland of the mode there, and the phone's own bar over it keeps light icons); the case lists and the doors keep the mode's top. A place without a strip keeps the mode's top on the case screen too. *Why:* every case of a mode wore the same bar; a strip per place says where the case is at a glance.
 - **What never changes with the mode**: the grid's border and crosses (`boardInk`), the fonts (APP-UX-009), the words, the board's art (already per mode).
 - **No ornament shows a thing a case is about** (a Christmas lost thing; a mouse, kitten, fish or ball of wool).
 - **A missing file is no ornament**: a drawing absent, or present but not listed in its mode's `ornaments.json` (a rejected one), leaves its place empty and the card as before; the bar's band is there only when a bar ornament is drawn.
@@ -76,6 +77,7 @@ The agent's decisions (2026-12-02, by looking at pictures at phone size): the ba
 - [x] "C Deep mode colour" seen on the main page, a list and a case in each mode at 360x780, the detective's band striped with no plaid (`test/screens/design_shots_test.dart`, `output/shots/design_1204/final/`, 2026-12-04)
 - [x] Seen in pictures of the main page, a case list and a case in each mode at 360x780 (`output/shots/modecolour_1203/`, 2026-12-03)
 - [x] No band, hat, glass or stripe in Detective, on a case, its list or its door; the door's brass rule (`test/screens/motion_test.dart`, `test/widgets/mode_look_test.dart`, 2026-12-04)
+- [x] On the case screen, the place's strip in place of the mode's top when the place has one; the mode's top when not (`test/screens/place_tops_test.dart`, 2026-12-04)
 - [ ] The three top drawings made (art agent's prompts) and seen on a phone
 - [ ] Judged on a phone by the owner (docs/testing/ManualTestPlan.md MT-36)
 

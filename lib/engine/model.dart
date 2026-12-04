@@ -66,9 +66,16 @@ class ObjectKind {
 }
 
 class AreaDef {
-  const AreaDef(this.code, this.name);
+  const AreaDef(this.code, this.name, {this.closed = false});
   final String code;
   final String name;
+
+  /// No piece stands on the bare floor of this area; an object in it one
+  /// can be on still holds one (GEN-070; owner, 2026-12-04: "Boats and
+  /// bridges allowed"). The water of a Cats case: no cat swims, and the
+  /// find is not in the water either. The case text says it with a
+  /// `closed` line (docs/Levels.md).
+  final bool closed;
 }
 
 /// One usable square. Squares cut out of an irregular grid do not exist.
@@ -294,12 +301,13 @@ class CaseDef {
     List<int>? solution,
     String? id,
     String? title,
+    List<AreaDef>? areas,
   }) => CaseDef(
     id: id ?? this.id,
     title: title ?? this.title,
     setting: setting,
     grids: grids,
-    areas: areas,
+    areas: areas ?? this.areas,
     kinds: kinds,
     cells: cells,
     openings: openings ?? this.openings,
@@ -315,10 +323,17 @@ class CaseDef {
   /// The square on [side] of [cell], or -1 at the outline.
   int neighbor(int cell, Side side) => _neighbor[cell][side.index];
 
+  /// Whether a piece may stand on [cell]: bare floor of an area that is
+  /// not [AreaDef.closed], or an object one can be on (GEN-002, GEN-070).
   bool canOccupy(int cell) {
     final k = cells[cell].kind;
-    return k < 0 || kinds[k].canOccupy;
+    return k < 0 ? !areas[cells[cell].area].closed : kinds[k].canOccupy;
   }
+
+  /// Whether [cell] is bare floor of a closed area (GEN-070): the water of
+  /// a Cats case. The grid draws the game's cross on it from the start.
+  bool isClosed(int cell) =>
+      cells[cell].kind < 0 && areas[cells[cell].area].closed;
 
   /// True when two people could not both stand on these squares.
   bool conflict(int a, int b) {

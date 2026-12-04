@@ -39,6 +39,9 @@ dependencies:
   cupertino_icons: ^1.0.8
   shared_preferences: ^2.5.6
   audioplayers: ^6.8.1
+  # The title animation before the main page, when its file is there
+  # (APP-UX-021, 2026-12-04), as amethyst plays its splash.
+  video_player: ^2.11.1
 
 dev_dependencies:
   flutter_test:
@@ -90,6 +93,13 @@ flutter:
     # docs/Art.md 12.16): a folder of assets is not read into its folders.
     - assets/art/ui/ornaments/christmas/
     - assets/art/ui/ornaments/cat/
+    # The strip of each place on the case screen's bar (owner, 2026-12-04,
+    # "Case screen only, per place"; docs/Art.md 12.41, 12.43b).
+    - assets/art/ui/place_tops/
+    # The title animation, `splash.mp4`, made by the owner with Google Flow
+    # (APP-UX-021, output/prompts/splash_prompt.md). Played when it is
+    # there; without it the main page shows at once.
+    - assets/splash/
 
   # To add assets to your application, add an assets section, like this:
   # assets:

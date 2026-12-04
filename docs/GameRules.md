@@ -34,6 +34,18 @@ murder keyword anywhere, this would help the rating, and make the book more chil
    hold a person only if the object is one you can be on (chair, bed, rug, boat). Objects
    that block (table, shelf, tree) leave their square unusable. Each setting says which is
    which (`docs/Settings.md`). Every kind of area can hold people, water included.
+   **In Cats mode** (owner, 2026-12-04, GEN-070) the cats have a table of their own
+   (`catCanBeOn` in `lib/data/cats.dart`): a cat can be in a tree, on a bookcase, a
+   fence, a crate or in a box, not on a table, desk or counter, a bathtub, an animal or
+   a bus; and **no cat and no find is in the water**: the bare squares of the Sea, a Pond
+   or the Canal are closed and crossed from the start, while a boat, a raft or a
+   footbridge on the water still holds a cat (not a canoe: owner, 2026-12-04, "No
+   canoe"). Every row and column of a Cats case
+   keeps at least two squares a cat can take. *Why:* "Cats can occupy very many objects
+   e.g. tree, cat tree, bookcase maybe, etc.. but not swimmingpool or bathtub", and of a
+   cat solved onto a lake: "Dana appears to be in the water and that is not normal"
+   (owner). In Cats sentences six objects take "in" and not "on": "She was in a tree"
+   (tree, apple tree, cardboard box, basket, cat tunnel, cat bed); the meaning is "on".
    An object is called by one name in every statement; the decorated tree of the
    Christmas places, `fir tree` in the data, is read as "Christmas tree" (owner,
    2026-12-01), and a "pine tree" and a "tree" are two other objects.

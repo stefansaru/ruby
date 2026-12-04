@@ -55,7 +55,7 @@ Sheets (docs/Art.md section 6):
   tv_banner              1      the Android TV home-screen banner
 
 It also writes output/prompts/README.md (the order to generate in and what to
-check on each sheet) and output/prompts/all_prompts.txt (every outstanding
+check on each sheet) and output/prompts/all_art_prompts.txt (every outstanding
 prompt in that order in one file, for a tool that takes one file).
 
 Usage:  py -3 tool/write_sprite_prompts.py [--output output]
@@ -2980,7 +2980,7 @@ LONG_ADD = {
         "Cabin": ["wardrobe", "corner desk", "long rug"],
         "Galley": ["corner counter", "long table", "corner bench"],
         "Hold": ["ladder", "canoe"],
-        "Bow": ["long bench", "corner bench", "lifeboat"],
+        "Bow": ["long bench", "corner bench"],
     },
     "camp": {
         "Fire Ring": ["fallen tree", "log pile", "picnic blanket"],
@@ -3123,12 +3123,12 @@ def long_plan():
                         objects.append(name)
                 plan[place][area] = objects
                 used.update(objects)
-                if len(objects) < LONG_MIN:
+                if len(objects) < LONG_MIN and f"{place}/{area}" not in ruby.FEW_LONG:
                     problems.append(f"{place}/{area} has {len(objects)} objects of several "
                                     f"squares, fewer than {LONG_MIN}: {objects}")
     for name in LONG_OBJECTS:
         if (name not in used and name != "rickshaw" and name not in LONG_PROPOSED
-                and name not in WAITING_OBJECTS):
+                and name not in WAITING_OBJECTS and name not in ruby.RETIRED_KINDS):
             problems.append(f"{name!r} is in the catalogue but in no area of the plan")
     return plan, problems
 
@@ -4808,7 +4808,7 @@ def ui_sheet_prompt(sheet):
 # could add, perhaps in a low-bitrate vintage computer style"; she chose the
 # fuller set, about twenty effects and no music, and makes them with the
 # text-to-sound-effect tool of ElevenLabs). The prompts are written to
-# output/prompts/sfx_prompts.txt on every run; docs/Sound.md is the doc.
+# output/prompts/all_sfx_prompts.txt on every run; docs/Sound.md is the doc.
 #
 # ONE style for the whole set, said in every prompt, because the tool knows
 # nothing of the other effects: SFX_STYLE. And one family of pitches, so
@@ -4939,19 +4939,23 @@ FOR THE OWNER - how to use this file with the sound effect tool of ElevenLabs
 """
 
 
-def sfx_prompts_text():
+def sfx_prompts_text(owed=False):
+    """Every effect, or (owed; owner, 2026-12-04: "all_sfx_prompts to contain only the
+    outstanding ones") those with no file in sounds/ or assets/sounds/ yet."""
     names = [name for name, _, _, _ in SFX]
     if len(set(names)) != len(names):
         sys.exit("SFX names an effect twice")
-    lines = [SFX_INTRO, f"{len(SFX)} effects.\n"]
-    for i, (name, seconds, when, what) in enumerate(SFX, start=1):
+    have = {p.stem for d in ("sounds", "assets/sounds") for p in (ROOT / d).glob("*.*")}
+    todo = [s for s in SFX if not (owed and s[0] in have)]
+    lines = [SFX_INTRO, f"{len(todo)} effects" + (" still to make." if owed else ".") + "\n"]
+    for i, (name, seconds, when, what) in enumerate(todo, start=1):
         if not 0.2 <= seconds <= 1.5:
             sys.exit(f"sound {name}: {seconds} s is outside 0.2 to 1.5")
         lines.append(
             f"{'=' * 78}\n{i}. {name}   -   save as sounds/{name}.mp3 (or .wav)\n"
             f"Plays when: {when}\nDuration: {seconds:.1f} seconds\n"
             f"Prompt: {what} {SFX_STYLE[0].upper() + SFX_STYLE[1:]}.\n")
-    lines.append(f"{'=' * 78}\nEnd of list: {len(SFX)} sound effects, one per prompt.\n")
+    lines.append(f"{'=' * 78}\nEnd of list: {len(todo)} sound effects, one per prompt.\n")
     return "\n".join(lines)
 
 
@@ -5027,7 +5031,7 @@ HEADS_MADE = ("sprites/heads_women_1.png, heads_women_2.png, heads_men_1.png and
 def why_and_how():
     """sheet -> (why it is asked for, what image to ask for and what to
     attach), for the sheets of NEW_SHEETS. Both are for the owner: they
-    stand above the prompt in all_prompts.txt and are not part of it."""
+    stand above the prompt in all_art_prompts.txt and are not part of it."""
     out = {
         "heads_victims": (
             "New. The victims as ordinary people, one head per victim name; the lilac "
@@ -5225,7 +5229,7 @@ def why_and_how():
 
 README_HEAD = """Art prompts still to generate (written by tool/write_sprite_prompts.py)
 
-Each .txt here is one paste-ready prompt for one image; all_prompts.txt holds
+Each .txt here is one paste-ready prompt for one image; all_art_prompts.txt holds
 all of them in the order below, in one file: that is the file to give to the
 image tool. A sheet that has been accepted (sprites/<name>.png exists) no
 longer has a .txt here; the prompt that made it is in sprites/prompts/.
@@ -5233,7 +5237,8 @@ every_prompt.txt holds the prompt of every image that has one, accepted or
 not. long_objects_plan.json is the plan of the objects of several squares:
 which exist, and which belong in which area (docs/Art.md 12.6).
 
-sfx_prompts.txt is not for images: it holds the prompts of the sound effects
+all_sfx_prompts.txt is not for images: the sound effects still to make
+(every_sfx_prompt.txt: all of them)
 (docs/Sound.md).
 
 Still to generate, in this order:
@@ -5319,7 +5324,7 @@ def check(areas, kinds):
             problems.append(f"object {name!r}: wide={k['wide']} but it is on {sheet}")
         elif not k["wide"] and k["sit"] != (sheet == "objects_sit"):
             problems.append(f"object {name!r}: sit={k['sit']} but it is on {sheet}")
-    for name in sorted(set(placed) - set(kinds)):
+    for name in sorted(set(placed) - set(kinds) - set(ruby.RETIRED_KINDS)):
         problems.append(f"object {name!r} is on {placed[name]} but settings.dart no longer has it")
     if problems:
         sys.exit("write_sprite_prompts.py and lib/data/settings.dart disagree:\n  "
@@ -5509,7 +5514,7 @@ def main():
            + ("The stall (objects_stall) only if you say yes to Q1 of that audit. "
               if "objects_stall" in waiting else "") if waiting else "")
         + "Everything else of the earlier lists has arrived and is in the game. The sound "
-        "effects are a separate file, sfx_prompts.txt, for another tool.\n\n"
+        "effects are a separate file, all_sfx_prompts.txt, for another tool.\n\n"
         if all(n in NEW_SHEETS for n in todo) else "")
     first = ("THIS LIST IS COMPLETE AND REPLACES ALL EARLIER ONES: every image that is still "
              "missing is in it (also the sheets of an earlier list that failed to generate), "
@@ -5558,11 +5563,11 @@ def main():
         # Every sheet that has a prompt is in sprites/ (said first, so that an
         # empty list is not taken for a failed run).
         parts = ["Nothing outstanding: every image that has a prompt has arrived and is in "
-                 "sprites/. The sound effects are a separate file, sfx_prompts.txt."]
+                 "sprites/. The sound effects are a separate file, all_sfx_prompts.txt."]
     for i, n in enumerate(todo, start=1):
         parts.append(one(i, n, len(todo)))
     parts.append(f"{bar}\nEnd of list: {total} images in total, one per prompt.")
-    one_file = drafts_dir / "all_prompts.txt"
+    one_file = drafts_dir / "all_art_prompts.txt"  # was all_art_prompts.txt (owner, 2026-12-04)
     one_file.write_text("\n\n\n".join(parts) + "\n", encoding="utf-8")
     print(f"all      {one_file}  ({len(todo)} prompts, the first {urgent} important)")
 
@@ -5577,9 +5582,10 @@ def main():
 
     # The sound effect prompts (not images; one file, written on every run,
     # after the drafts folder was emptied).
-    sfx = drafts_dir / "sfx_prompts.txt"
-    sfx.write_text(sfx_prompts_text(), encoding="utf-8")
-    print(f"sounds   {sfx}  ({len(SFX)} effects)")
+    for sfx, owed in ((drafts_dir / "all_sfx_prompts.txt", True),
+                      (drafts_dir / "every_sfx_prompt.txt", False)):
+        sfx.write_text(sfx_prompts_text(owed), encoding="utf-8")
+        print(f"sounds   {sfx}")
 
     # The plan of the objects of several squares, for whoever changes lib/data/.
     plan = drafts_dir / "long_objects_plan.json"

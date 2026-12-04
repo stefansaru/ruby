@@ -112,7 +112,7 @@ Criteria* (checkboxes), *Implementation*, *Related Tests*, *Related Requirements
 | [APP-GAM-014](app_requirements/gam/APP-GAM-014.md) | The Word Is "Square", and a Square Is "Column C, Row R" | Gameplay, Copy, Clarity | 🟡 Built, copy proposed |
 | [APP-GAM-015](app_requirements/gam/APP-GAM-015.md) | Right or Wrong Is Shown at Once | Gameplay, Feedback, Accessibility | 🟡 Built, not judged |
 | [APP-GAM-016](app_requirements/gam/APP-GAM-016.md) | The Magnifying Glass Finds the Last Square | Gameplay, Feedback, Motion | 🟡 Built, not judged |
-| [APP-GAM-017](app_requirements/gam/APP-GAM-017.md) | The Player's Own Crosses | Gameplay, Notes, Input | 🟡 Built, not judged |
+| [APP-GAM-017](app_requirements/gam/APP-GAM-017.md) | The Player's Own Crosses, in X Mode | Gameplay, Notes, Input | 🟡 Built, not judged |
 | [APP-GAM-018](app_requirements/gam/APP-GAM-018.md) | A Random Case Is Ready at Once | Gameplay, Performance, Generator | 🟡 Built, not judged |
 
 ### App — User experience
@@ -139,6 +139,8 @@ Criteria* (checkboxes), *Implementation*, *Related Tests*, *Related Requirements
 | [APP-UX-018](app_requirements/ux/APP-UX-018.md) | The Phone Buzzes on Taps and Placements | UX, Haptics, Settings | 🟡 Built, not felt on a phone |
 | [APP-UX-019](app_requirements/ux/APP-UX-019.md) | One Pixel Size on the Grid: the Tiny Face on the Art's Pixel, Drawn Crisp | UX, Look, Art, Fonts | 🟡 Built, not judged on a phone |
 | [APP-UX-020](app_requirements/ux/APP-UX-020.md) | Motion: Short, Skippable, Still With Reduced Motion | UX, Motion, Sound, Accessibility | 🟡 Built, not judged on a phone |
+| [APP-UX-021](app_requirements/ux/APP-UX-021.md) | The Game Opens Without Blank Boxes: Launch Screen, Splash, Doors After Their Art | UX, Startup, Motion, Art | 🟡 Built without the video, not judged on a phone |
+| [APP-UX-022](app_requirements/ux/APP-UX-022.md) | The Case's Title Shows When the Bar's Top Is Tapped | UX, Clarity, Case screen | 🟡 Built, with 27 of the 31 place tops, not judged on a phone |
 
 ### App — Purchase
 

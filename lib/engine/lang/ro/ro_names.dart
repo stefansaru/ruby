@@ -89,7 +89,9 @@ const Map<String, RoNoun> roObjects = <String, RoNoun>{
   'long table': RoNoun('f', 'masă lungă', 'masa lungă'),
   'counter': RoNoun('f', 'tejghea', 'tejgheaua'),
   'corner counter': RoNoun('f', 'tejghea de colț', 'tejgheaua de colț'),
-  'bookcase': RoNoun('n', 'dulap cu cărți', 'dulapul cu cărți'),
+  // No name inside another (owner, 2026-12-04, problems 73 and 77: small
+  // bookshelf / wide bookcase, rose bush / berry bush; GEN-069). The owner's own Romanian words.
+  'bookcase': RoNoun('n', 'dulap lat cu cărți', 'dulapul lat cu cărți'),
   'hedge': RoNoun('n', 'gard viu', 'gardul viu'),
   'corner sofa': RoNoun('n', 'colțar', 'colțarul'),
   'sofa': RoNoun('f', 'canapea', 'canapeaua'),
@@ -107,7 +109,7 @@ const Map<String, RoNoun> roObjects = <String, RoNoun>{
   'corner desk': RoNoun('n', 'birou de colț', 'biroul de colț'),
   'corner bench': RoNoun('f', 'bancă de colț', 'banca de colț'),
   'flower bed': RoNoun('n', 'strat de flori', 'stratul de flori'),
-  'rose bush': RoNoun('m', 'trandafir', 'trandafirul'),
+  'rose bush': RoNoun('f', 'tufă de trandafiri', 'tufa de trandafiri'),
   'apple tree': RoNoun('m', 'măr', 'mărul'),
   'crate': RoNoun('f', 'ladă', 'lada'),
   'bin': RoNoun('n', 'coș de gunoi', 'coșul de gunoi'),
@@ -127,7 +129,7 @@ const Map<String, RoNoun> roObjects = <String, RoNoun>{
   'beach ball': RoNoun('f', 'minge de plajă', 'mingea de plajă'),
   'swim ring': RoNoun('m', 'colac de înot', 'colacul de înot'),
   'dune': RoNoun('f', 'dună', 'duna'),
-  'bush': RoNoun('n', 'tufiș', 'tufișul'),
+  'bush': RoNoun('n', 'tufiș cu boabe', 'tufișul cu boabe'),
   'log': RoNoun('m', 'buștean', 'bușteanul'),
   'footbridge': RoNoun('n', 'podeț', 'podețul'),
   'fallen tree': RoNoun('m', 'copac căzut', 'copacul căzut'),
@@ -140,8 +142,10 @@ const Map<String, RoNoun> roObjects = <String, RoNoun>{
   'lamp': RoNoun('f', 'lampă', 'lampa'),
   'display case': RoNoun('f', 'vitrină', 'vitrina'),
   'service counter': RoNoun('n', 'ghișeu', 'ghișeul'),
-  'bookshelf': RoNoun('n', 'raft de cărți', 'raftul de cărți'),
-  'kitchen worktop': RoNoun('n', 'blat de bucătărie', 'blatul de bucătărie'),
+  'bookshelf': RoNoun('n', 'raft mic de cărți', 'raftul mic de cărți'),
+  // Problem 80 (owner, 2026-12-04, "Rename the object"): the Kitchen keeps
+  // its name.
+  'kitchen worktop': RoNoun('n', 'blat', 'blatul'),
   // The new kinds of the evening of 2026-12-02: agent drafts (TODO 183).
   'cargo pallet': RoNoun('m', 'palet de marfă', 'paletul de marfă'),
   'cargo net': RoNoun('f', 'plasă de marfă', 'plasa de marfă'),
@@ -187,6 +191,9 @@ const Map<String, RoNoun> roObjects = <String, RoNoun>{
   'stove': RoNoun('f', 'sobă', 'soba'),
   'barrel': RoNoun('n', 'butoi', 'butoiul'),
   'lifeboat': RoNoun('f', 'barcă de salvare', 'barca de salvare'),
+  // The Ship's deck things (owner, 2026-12-04: "frânghie" / "ancoră").
+  'rope coil': RoNoun('f', 'frânghie', 'frânghia'),
+  'anchor winch': RoNoun('f', 'ancoră', 'ancora'),
   'tent': RoNoun('n', 'cort', 'cortul'),
   'pool table': RoNoun('f', 'masă de biliard', 'masa de biliard'),
   'diving board': RoNoun('f', 'trambulină', 'trambulina'),
@@ -257,8 +264,9 @@ const Map<String, RoNoun> roObjects = <String, RoNoun>{
   'basket': RoNoun('m', 'coș', 'coșul'),
   'clock': RoNoun('n', 'ceas de perete', 'ceasul de perete'),
   'planter': RoNoun('f', 'jardinieră', 'jardiniera'),
-  // Not "telescaun": that is the area "Ski Lift".
-  'ski lift': RoNoun('n', 'teleschi', 'teleschiul'),
+  // Drawn as a chair lift (owner, 2026-12-04: "Approve all"); the area
+  // "Ski Lift" is the Stație, so the name is free.
+  'ski lift': RoNoun('n', 'telescaun', 'telescaunul'),
   'ski rack': RoNoun('n', 'suport de schiuri', 'suportul de schiuri'),
   // A singular noun: the table has no plural ("scăriță", a short stair).
   'steps': RoNoun('f', 'scăriță', 'scărița'),
@@ -286,6 +294,13 @@ const Map<String, String> roTraits = <String, String>{
 // Areas
 // ---------------------------------------------------------------------
 
+// No area shares a word with an object of its place (problem 80; owner,
+// 2026-12-04, "Approve all"): Movile, Crâng, Agenție, Vagon-bufet, Popas,
+// Grădină (the Rose Garden), Montaj, Pădure (Pine Wood, Pine Forest),
+// Palier, Trotuar, Alei, Stație, Țărm, Hangar, Balcon and Pantă replaced
+// names that read as an object of the same place ("Trandafiri" and "tufă
+// de trandafiri", "Bancă" and "bancă"). Mare / bolovan mare and Fânar /
+// fân are listed in test/lang/area_names_test.dart.
 const Map<String, RoArea> roAreas = <String, RoArea>{
   // home
   'Kitchen': RoArea('Bucătărie', 'în', 'bucătărie'),
@@ -300,11 +315,11 @@ const Map<String, RoArea> roAreas = <String, RoArea>{
   'Sea': RoArea('Mare', 'în', 'mare'),
   'Pier': RoArea('Ponton', 'pe', 'ponton'),
   'Cafe': RoArea('Cafenea', 'în', 'cafenea'),
-  'Dunes': RoArea('Dune', 'pe', 'dune'),
+  'Dunes': RoArea('Movile', 'printre', 'movile'),
   'Rocks': RoArea('Stânci', 'pe', 'stânci'),
   // forest
   'Clearing': RoArea('Poiană', 'în', 'poiană'),
-  'Pines': RoArea('Pini', 'printre', 'pini'),
+  'Pines': RoArea('Crâng', 'în', 'crâng'),
   'Lake': RoArea('Lac', 'pe', 'lac'),
   // The forest's hut and the ship's cabin share this one key, and no
   // Romanian word is both ("cabană", "cabină"): both have a bed, so both
@@ -325,7 +340,7 @@ const Map<String, RoArea> roAreas = <String, RoArea>{
   'Street': RoArea('Stradă', 'pe', 'stradă'),
   'Shop': RoArea('Magazin', 'în', 'magazin'),
   'Square': RoArea('Piață', 'în', 'piață'),
-  'Bank': RoArea('Bancă', 'la', 'bancă'),
+  'Bank': RoArea('Agenție', 'în', 'agenție'),
   'Park': RoArea('Parc', 'în', 'parc'),
   // farm
   'Barn': RoArea('Hambar', 'în', 'hambar'),
@@ -343,7 +358,7 @@ const Map<String, RoArea> roAreas = <String, RoArea>{
   'Engine': RoArea('Locomotivă', 'în', 'locomotivă'),
   'First Class': RoArea('Clasa întâi', 'la', 'clasa întâi'),
   'Second Class': RoArea('Clasa a doua', 'la', 'clasa a doua'),
-  'Dining Car': RoArea('Vagon-restaurant', 'în', 'vagonul-restaurant'),
+  'Dining Car': RoArea('Vagon-bufet', 'în', 'vagonul-bufet'),
   'Sleeper': RoArea('Vagon de dormit', 'în', 'vagonul de dormit'),
   'Luggage Car': RoArea('Vagon de bagaje', 'în', 'vagonul de bagaje'),
   // ship
@@ -354,7 +369,7 @@ const Map<String, RoArea> roAreas = <String, RoArea>{
   'Bow': RoArea('Provă', 'la', 'provă'),
   // camp
   'Fire Ring': RoArea('Vatră', 'la', 'vatră'),
-  'Tents': RoArea('Corturi', 'la', 'corturi'),
+  'Tents': RoArea('Popas', 'la', 'popas'),
   'Woods': RoArea('Pădure', 'în', 'pădure'),
   // hotel
   'Lobby': RoArea('Foaier', 'în', 'foaier'),
@@ -365,7 +380,7 @@ const Map<String, RoArea> roAreas = <String, RoArea>{
   // park
   'Lawn': RoArea('Peluză', 'pe', 'peluză'),
   'Playground': RoArea('Loc de joacă', 'la', 'locul de joacă'),
-  'Rose Garden': RoArea('Trandafiri', 'printre', 'trandafiri'),
+  'Rose Garden': RoArea('Grădină', 'în', 'grădină'),
   // museum
   'Gallery': RoArea('Galerie', 'în', 'galerie'),
   'Dino Room': RoArea('Dinozauri', 'în', 'dinozauri', 'sala cu'),
@@ -376,7 +391,7 @@ const Map<String, RoArea> roAreas = <String, RoArea>{
   'Porch': RoArea('Verandă', 'pe', 'verandă'),
   'Snowy Yard': RoArea('Curte înzăpezită', 'în', 'curtea înzăpezită'),
   // workshop
-  'Toy Bench': RoArea('Jucării', 'la', 'jucării', 'masa cu'),
+  'Toy Bench': RoArea('Montaj', 'la', 'montaj'),
   'Paint Room': RoArea('Vopsitorie', 'în', 'vopsitorie'),
   'Wrapping Room': RoArea('Împachetare', 'la', 'împachetare'),
   'Store Room': RoArea('Magazie', 'în', 'magazie'),
@@ -390,7 +405,7 @@ const Map<String, RoArea> roAreas = <String, RoArea>{
   'Sleigh Shed': RoArea('Șopron', 'în', 'șopron'),
   'Paddock': RoArea('Țarc', 'în', 'țarc'),
   'Frozen Pond': RoArea('Iaz înghețat', 'pe', 'iazul înghețat'),
-  'Pine Wood': RoArea('Pădure de pini', 'în', 'pădurea de pini'),
+  'Pine Wood': RoArea('Pădure', 'în', 'pădure'),
   // village
   'Market': RoArea('Târg', 'la', 'târg'),
   'Bakery': RoArea('Brutărie', 'în', 'brutărie'),
@@ -421,7 +436,7 @@ const Map<String, RoArea> roAreas = <String, RoArea>{
   'Entrance': RoArea('Intrare', 'la', 'intrare'),
   'Commentary Box': RoArea('Comentatori', 'la', 'comentatori'),
   // flats
-  'Stairwell': RoArea('Casa scării', 'pe', 'casa scării'),
+  'Stairwell': RoArea('Palier', 'pe', 'palier'),
   'Flat 1': RoArea('Apartamentul 1', 'în', 'apartamentul 1'),
   'Flat 2': RoArea('Apartamentul 2', 'în', 'apartamentul 2'),
   'Laundry': RoArea('Spălătorie', 'în', 'spălătorie'),
@@ -432,11 +447,11 @@ const Map<String, RoArea> roAreas = <String, RoArea>{
   'Boulevard': RoArea('Bulevard', 'pe', 'bulevard'),
   'Bistro': RoArea('Bistro', 'în', 'bistro'),
   'Terrace': RoArea('Terasă', 'pe', 'terasă'),
-  'Kiosk Corner': RoArea('Chioșcuri', 'la', 'chioșcuri'),
+  'Kiosk Corner': RoArea('Trotuar', 'pe', 'trotuar'),
   'Plaza': RoArea('Piațetă', 'în', 'piațetă'),
   'Bookshop': RoArea('Librărie', 'în', 'librărie'),
   // flowers
-  'Flower Rows': RoArea('Flori', 'printre', 'flori'),
+  'Flower Rows': RoArea('Alei', 'pe', 'alei'),
   'Greenhouse': RoArea('Seră', 'în', 'seră'),
   'Tulip Beds': RoArea('Lalele', 'printre', 'lalele'),
   'Tea Garden': RoArea('Ceainărie', 'în', 'ceainărie'),
@@ -504,7 +519,7 @@ const Map<String, RoArea> roAreas = <String, RoArea>{
   'Station Hall': RoArea('Gară', 'în', 'gară'),
   // ski
   'Slope': RoArea('Pârtie', 'pe', 'pârtie'),
-  'Ski Lift': RoArea('Telescaun', 'la', 'telescaun'),
+  'Ski Lift': RoArea('Stație', 'la', 'stație'),
   'Chalet': RoArea('Cabană', 'în', 'cabană'),
   'Rental Hut': RoArea('Închirieri', 'la', 'închirieri'),
   'Sun Terrace': RoArea('Terasă', 'pe', 'terasă'),
@@ -514,8 +529,8 @@ const Map<String, RoArea> roAreas = <String, RoArea>{
   'Open Ice': RoArea('Gheață', 'pe', 'gheață'),
   'Fishing Hut': RoArea('Colibă', 'în', 'colibă'),
   'Jetty': RoArea('Debarcader', 'pe', 'debarcader'),
-  'Shore': RoArea('Mal', 'pe', 'mal'),
-  'Boat House': RoArea('Bărci', 'în', 'bărci', 'hangarul cu'),
+  'Shore': RoArea('Țărm', 'pe', 'țărm'),
+  'Boat House': RoArea('Hangar', 'în', 'hangar'),
   'Island': RoArea('Insulă', 'pe', 'insulă'),
   'Warming Hut': RoArea('Refugiu', 'în', 'refugiu'),
   // the lessons and the glossary's pictures
@@ -529,13 +544,13 @@ const Map<String, RoArea> roAreas = <String, RoArea>{
   'Back Yard': RoArea('Curte', 'în', 'spate', 'curtea din'),
   'Cafe Room': RoArea('Cafenea', 'în', 'cafenea', 'sala de'),
   'Carol Hall': RoArea('Colinde', 'în', 'colinde', 'sala de'),
-  'Fire Escape': RoArea('Scară exterioară', 'pe', 'scara exterioară'),
-  'Pine Forest': RoArea('Pini', 'printre', 'pini'),
+  'Fire Escape': RoArea('Balcon', 'pe', 'balcon'),
+  'Pine Forest': RoArea('Pădure', 'în', 'pădure'),
   'Reading Nook': RoArea('Lectură', 'în', 'lectură', 'colțul de'),
   'Nap Room': RoArea('Somn', 'în', 'somn', 'camera de'),
   'Play Room': RoArea('Joacă', 'în', 'joacă', 'camera de'),
   'Roofs': RoArea('Acoperișuri', 'pe', 'acoperișuri'),
-  'Sledge Hill': RoArea('Săniuș', 'pe', 'dealul de săniuș'),
+  'Sledge Hill': RoArea('Pantă', 'pe', 'pantă'),
   'Snowy Garden': RoArea('Grădină', 'în', 'grădina înzăpezită'),
   'Snowy Lawn': RoArea('Peluză', 'pe', 'peluza înzăpezită'),
   'Snowy Path': RoArea('Potecă', 'pe', 'poteca înzăpezită'),

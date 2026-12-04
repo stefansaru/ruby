@@ -582,3 +582,12 @@ Not a test: `output/pixel_try/render_test.dart` and `render_real_test.dart` (run
 `flutter test <file>`) draw a train case, a beach case, a Christmas case, a 12x12 grid and
 the main page at 411x914, with the trial art of `tool/pixel_pass.py` and with the real
 art; the pictures of 2026-12-04 are in `output/pixel_try/`.
+
+### 2026-12-04: names one could take for another, the card of a long object, the Romanian bird (problems 73 to 77)
+
+| File | Checks | Requirement |
+|---|---|---|
+| `test/lang/object_names_test.dart` (new) | The bookshelf and the bookcase, the bush and the rose bush, have names apart in every language; in every language no two kinds of one place (drawn or awaited, `allSettings`) have the same name or a name whose words stand in a row in the other's ("bush" in "rose bush"), but for the pairs found that day that wait for the owner (`waitingForTheOwner`); a pair that is no longer alike must leave that list. | GEN-069 |
+| `test/lang/ro_diminutive_test.dart` (new) | No Romanian file, no entry of the catalogue, no form of any name and no title of any shipped case in Romanian says the bird in the diminutive ("păsărică", "păsărea", "păsărele"...); "pasărea", "păsării" and "păsări" are not diminutives. | the owner's ruling of 2026-12-04 (problem 74) |
+| `test/widgets/object_card_test.dart` (changed) | An object that blocks says its size once, in its one sentence ("It fills both its squares: nobody can be there."), and no "It covers"; "It covers ..." only on the card of one somebody can be on. | APP-UX-004 |
+| `test/widgets/glossary_test.dart`, `test/explore/words_test.dart` (changed) | The card's line of a long object that blocks; the witness reads "small bookshelf", "wide bookcase", "berry bush". | APP-UX-004, GEN-041 |

@@ -33,6 +33,13 @@ import '../base.dart';
 import '../words.dart';
 import 'ro_names.dart';
 
+/// The objects one is "în" and not "pe": "într-un **copac**" (owner,
+/// 2026-12-04, GEN-070; English `enInKinds`). Only a cat can be on them,
+/// so only a Cats sentence says it. Agent draft (TODO 142).
+const Set<String> roInKinds = <String>{
+  'tree', 'apple tree', 'cardboard box', 'basket', 'cat tunnel', 'cat bed', //
+};
+
 /// Who a statement counts: the noun in the singular and the plural, and
 /// whether it is feminine.
 class RoWho {
@@ -189,6 +196,14 @@ mixin RoStatements on WordingBase, RoNames, RoCommon {
       case OnKind(:final int kind):
         // Of a square: "are un **scaun**", "**nu** are niciun **scaun**".
         if (now) return '$had ${anObject(c, kind, none: neg)}';
+        if (roInKinds.contains(c.kinds[kind].name)) {
+          // "în" and "un" make "într-un", "o" "într-o"; "în niciun".
+          final n = objectNoun(c, kind);
+          final noun = '**${objectMark(c.kinds[kind], n.sg)}**';
+          if (neg) return '$be ${term('on', 'în')} ${n.niciun} $noun';
+          final into = n.un == 'o' ? 'într-o' : 'într-un';
+          return '$be ${term('on', into)} $noun';
+        }
         return '$be ${term('on', 'pe')} ${anObject(c, kind, none: neg)}';
       case BesideKind(:final int kind, :final int? exactly):
         if (exactly == null) {
@@ -233,7 +248,9 @@ mixin RoStatements on WordingBase, RoNames, RoCommon {
         // 54): "Avea un covor pe coloana sa, dar nu era pe el."
         final n = objectNoun(c, k);
         final notOn = !neg && !now && c.kinds[k].canOccupy
-            ? ', dar **nu** ${plural ? 'erau' : 'era'} pe ${n.fem ? 'ea' : 'el'}'
+            ? ', dar **nu** ${plural ? 'erau' : 'era'} '
+                  '${roInKinds.contains(c.kinds[k].name) ? 'în' : 'pe'} '
+                  '${n.fem ? 'ea' : 'el'}'
             : '';
         return '$had ${anObject(c, k, none: neg)} pe $line$notOn';
     }
@@ -451,6 +468,11 @@ mixin RoStatements on WordingBase, RoNames, RoCommon {
       );
     }
     if (c.liar) out.add('Exact **o** afirmație este **falsă**.');
+    // The closed water of a Cats case (GEN-070; owner, 2026-12-04,
+    // "Approve all"). Agent draft (TODO 142).
+    if (mode == Mode.cat && c.areas.any((AreaDef a) => a.closed)) {
+      out.add('Nicio pisică nu intră în apă.');
+    }
     return out;
   }
 }

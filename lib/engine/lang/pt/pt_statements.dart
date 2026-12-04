@@ -506,6 +506,11 @@ mixin PtStatements on WordingBase, PtNames, PtCommon {
     }
     if (c.noTouch) out.add(semVizinhos(full: true));
     if (c.liar) out.add('Exatamente **uma** afirmação é **falsa**.');
+    // The closed water of a Cats case (GEN-070; owner, 2026-12-04,
+    // "Approve all"). Agent draft (TODO 142).
+    if (mode == Mode.cat && c.areas.any((AreaDef a) => a.closed)) {
+      out.add('Nenhum gato entra na água.');
+    }
     return out;
   }
 

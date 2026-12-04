@@ -41,7 +41,7 @@ esGlossary = <String, (String, String)>{
     'En exactamente N lados',
     'Cuenta las casillas que están justo encima, debajo, a la izquierda y '
         'a la derecha, en la misma zona, y que tienen ese objeto. '
-        '**Exactamente 2 lados** quiere decir dos de ellas: ni una ni tres.',
+        '**Exactamente 2 lados** quiere decir dos de ellas: ni más ni menos.',
   ),
   'front': (
     'Delante de',
@@ -67,7 +67,7 @@ esGlossary = <String, (String, String)>{
         'cuenta como pared.',
   ),
   'line': (
-    'En la fila, en la columna',
+    'En fila o columna',
     'Un objeto **en la fila** está en otra casilla de la misma fila. Las '
         'paredes y la distancia no importan. Con una columna es igual.',
   ),
@@ -85,20 +85,20 @@ esGlossary = <String, (String, String)>{
         'la fila de al lado. **Más abajo** funciona igual.',
   ),
   'left': (
-    'Más a la izquierda, más a la derecha',
+    'Izquierda y derecha',
     '**En una columna más a la izquierda** quiere decir en cualquier '
         'columna que esté más a la izquierda, en cualquier fila. No tiene '
         'que ser la columna de al lado. **Más a la derecha** funciona '
         'igual.',
   ),
   'both': (
-    'Más arriba y más a la derecha',
+    'Arriba y a la derecha',
     'Las dos cosas a la vez: una fila más arriba **y** una columna más a '
         'la derecha. A cualquier distancia en cada sentido, no solo en '
         'diagonal. Las otras tres parejas funcionan igual.',
   ),
   'exactly': (
-    'Exactamente N filas o columnas',
+    'Distancia exacta',
     '**Exactamente 2 filas más arriba** fija la distancia en filas y deja '
         'libre la columna. Con las columnas es al revés.',
   ),
@@ -116,9 +116,9 @@ esGlossary = <String, (String, String)>{
   'samearea': (
     'Misma zona',
     'Una **zona** es todo lo que queda dentro de las mismas paredes '
-        'gruesas; su nombre está escrito en ella. En la **misma zona** '
-        'quiere decir dentro de las mismas paredes, por muy lejos que '
-        'estén.',
+        'gruesas; su nombre está escrito en ella. Estar en la **misma '
+        'zona** significa estar dentro de las mismas paredes, por muy '
+        'lejos que estén.',
   ),
   'alone': (
     'Solo, sola',
@@ -127,17 +127,17 @@ esGlossary = <String, (String, String)>{
   ),
   'alonewith': (
     'A solas con',
-    '**A solas con** alguien quiere decir que en la zona están exactamente '
-        'los dos y nadie más.',
+    '**A solas con** alguien quiere decir que en la zona están quien habla '
+        'y los nombrados, y nadie más.',
   ),
   'others': (
     'Cuántos más en la zona',
     // DRAFT 2026-12-02 (TODO 142): {V} counts only when everyone is
     // counted, never by he or she or by a look (GEN-059).
-    'Cuenta a todos los demás que están en la zona de quien habla, también '
-        '{V}, pero solo cuando la frase cuenta a todos: nunca cuando cuenta '
-        'por él o ella, o por algo que se lleva puesto. **Exactamente 1 más** '
-        'quiere decir uno: ni dos ni ninguno.',
+    'Cuenta a todos los demás que están en la zona de quien habla. Incluye '
+        'también {V}, pero solo cuando la declaración cuenta a todos: nunca '
+        'cuando distingue entre {sexos} o cuenta a quienes llevan algo '
+        'puesto. **Exactamente 1 más** quiere decir uno: ni más ni menos.',
   ),
   'only': (
     'El único, la única',
@@ -145,15 +145,15 @@ esGlossary = <String, (String, String)>{
   ),
   'area': (
     'Zona',
-    'Una habitación o un espacio del mapa, dentro de paredes gruesas, con '
-        'su nombre en una etiqueta. Todos los que están en la misma zona la '
+    'Una habitación o un espacio del tablero, delimitado por paredes '
+        'gruesas, con su nombre en una etiqueta. Todos los que están en la misma zona la '
         'comparten.',
   ),
   'grid': (
     'Tablero',
-    'Todo el conjunto de casillas. Hay {un} en cada fila y en cada '
-        'columna. Algunos casos tienen dos tableros, cada uno con sus '
-        'propias filas y columnas.',
+    'Todo el conjunto de casillas. Nunca hay dos {unos} en la misma fila ni '
+        'en la misma columna. Algunos casos tienen dos tableros, cada uno con '
+        'sus propias filas y columnas.',
   ),
   'twogrids': (
     'Dos tableros',
@@ -173,13 +173,13 @@ esGlossary = <String, (String, String)>{
         'habla.',
   ),
   'general': (
-    'Declaraciones sobre todos',
-    'Una declaración que no es de nadie habla de todos y siempre es '
-        'verdadera. {TheV} cuenta como uno más.',
+    'Declaración general',
+    'Una declaración que no pertenece a {ningun} habla de todos y siempre '
+        'es verdadera. {TheV} cuenta como uno más.',
   ),
   'notouch': (
-    'Sin vecinos',
-    'Una regla que tienen algunos casos: nadie está en una casilla vecina '
+    'Sin casillas contiguas',
+    'Una regla que tienen algunos casos: nadie está en una casilla contigua '
         'a la de otro, **ni siquiera en diagonal**.',
   ),
   'liar': (
@@ -190,12 +190,22 @@ esGlossary = <String, (String, String)>{
   ),
 };
 
+/// "On" told of the cats (owner, 2026-12-04, "Approve all"; GEN-070).
+/// Agent draft (TODO 142).
+const String esOnCats =
+    '**Sobre** un objeto quiere decir en su casilla. Un gato puede estar '
+    'sobre muchos objetos: una silla, una estantería, un árbol. Estar **en** '
+    'un árbol, una caja o una cesta cuenta como estar sobre él. Otros, como '
+    'una mesa, ocupan su casilla y ahí no puede estar ningún gato. Ningún '
+    'gato entra en el agua.';
+
 mixin EsGlossary on WordingBase {
   @override
   String termTitle(String id) => esGlossary[id]!.$1;
 
   @override
   String termText(String id, Mode mode) {
+    if (id == 'on' && mode == Mode.cat) return esOnCats;
     final v = switch (mode) {
       // "what was stolen" (owner, 2026-12-02; DRAFT, TODO 142).
       Mode.detective => 'lo que se robó',
@@ -210,6 +220,21 @@ mixin EsGlossary on WordingBase {
     return esGlossary[id]!.$2
         .replaceAll('{V}', v)
         .replaceAll('{TheV}', capital(v))
-        .replaceAll('{un}', un);
+        .replaceAll('{un}', un)
+        .replaceAll('{sexos}', switch (mode) {
+          Mode.detective => 'hombres y mujeres',
+          Mode.cat => 'gatos machos y gatas',
+          Mode.christmas => 'chicos y chicas',
+        })
+        .replaceAll('{ningun}', switch (mode) {
+          Mode.detective => 'ninguna persona',
+          Mode.cat => 'ningún gato',
+          Mode.christmas => 'ningún amigo',
+        })
+        .replaceAll('{unos}', switch (mode) {
+          Mode.detective => 'personas',
+          Mode.cat => 'gatos',
+          Mode.christmas => 'amigos',
+        });
   }
 }

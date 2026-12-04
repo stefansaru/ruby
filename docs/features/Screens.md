@@ -257,12 +257,20 @@ board round" further down.
 - **Crosses in the board's black** (`boardInk`, `lib/theme/palette.dart`), one colour with
   the walls and the area tabs, so that a theme for a mode (TODO 163) changes them
   together. Owner: "in the same colour as the border in case we change border colours".
-- **The player's own crosses** (APP-GAM-017): a long press on an empty square puts a thin
-  black cross on it, a second takes it away; a tap is never delayed; a placement on it
-  takes the square; Start again clears them. Thinner and wider than the game's cross.
-  Since 2026-12-02 the finger held down can be dragged: every empty square it passes is
-  crossed, or, when the first square had a cross, every cross it passes goes; the whole
-  stroke is one step for Undo.
+- **The player's own crosses** (APP-GAM-017): since 2026-12-04 in **X mode**, turned on
+  and off by the X button left of the undo arrow (owner: "an "X" mode that can be toggled
+  on or off from the top menu, to the left of the Undo"). On, a tap on an empty square
+  crosses it and a second takes the cross away, and a drag crosses every empty square it
+  passes, or, when the first square had a cross, takes away every cross it passes; each
+  cross changed makes the button wobble (owner: "when drawing exes, the active button
+  wobbles so that it can be seen"; not with reduced motion); it stays on until turned
+  off, and goes by itself when the case is solved. Off, a tap places. A placement on a
+  cross takes the square; Start again clears them; a stroke or a tap is one step for
+  Undo. From 2026-12-01 to 2026-12-04 a long press put the cross (docs/History.md).
+- **A long press opens the object's card** (APP-UX-004, owner 2026-12-04: "when
+  longpressing on any cell of the grid we should describe what the object in that cell
+  is, if there is an object, if not then nothing should happen"): any object, one a person
+  can be on or one that blocks; nothing on a square with no object.
 - **Numbers at an even distance** (APP-UX-010): the ink of each number is as far from the
   grid's border on all four sides.
 - **The solved card has one button across it**: "Next case", or "Generate another" for a
@@ -361,10 +369,16 @@ still ornaments. Where they go, and why there:
   nothing to take back, on a solved board and while a lesson's walkthrough leads.
   Owner: "should have an undo button for this kind of situation, or when adding
   different characters and you want to undo".
-- **The case bar** (APP-UX-012): `[back][start again]` title `[undo][hint][menu]`. Owner:
-  "reset button should be near the back button". Start again clears at once, with no
-  question (owner, the same day: "No question, Undo is enough").
-- **Press and drag for crosses** (APP-GAM-017): above.
+- **The case bar** (APP-UX-012): since 2026-12-04 no title, and back, start again, X,
+  undo, hint, menu at equal distances (owner: "we should remove the title from the top
+  menu, because it is already too crowded. the buttons should be distributed evenly at
+  even distances"). The title shows under the bar for three seconds when the bar's top is
+  tapped (the place art when drawn, the mode's top until then; owner: "Tap the place
+  art"); not as a case opens (owner, 2026-12-04: "Only on tap"; APP-UX-022).
+  From 2026-12-02 to 2026-12-04: `[back][start again]` title `[undo][hint][menu]` (owner:
+  "reset button should be near the back button"). Start again clears at once, with no
+  question (owner, 2026-12-02: "No question, Undo is enough").
+- **Press and drag for crosses** (APP-GAM-017): above; since 2026-12-04 a drag in X mode.
 - **Every tab see-through** (APP-UX-008): above.
 - **No card cut under the solved card**: once the case is solved and its card has taken
   its room, a statement card cut by the top of the list is scrolled down whole into view

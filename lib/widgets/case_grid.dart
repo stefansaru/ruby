@@ -213,26 +213,6 @@ class GridMarks {
   final int? spot;
 }
 
-/// [marks] with the squares [objects] ringed too: the objects whose card
-/// is up (APP-UX-004, owner 2026-12-04, problem 67), over a hint's step
-/// or alone. [marks] itself when there are none.
-GridMarks? withObjectLit(GridMarks? marks, Set<int> objects) {
-  if (objects.isEmpty) return marks;
-  if (marks == null) return GridMarks(letter: '', objects: objects);
-  return GridMarks(
-    letter: marks.letter,
-    left: marks.left,
-    removed: marks.removed,
-    lines: marks.lines,
-    objects: <int>{...marks.objects, ...objects},
-    others: marks.others,
-    gone: marks.gone,
-    squares: marks.squares,
-    areas: marks.areas,
-    spot: marks.spot,
-  );
-}
-
 /// The thin lines between the squares, over the floor tiles and under the
 /// walls and the objects: dark grey, so that they show on every floor,
 /// snow and ice too (owner, 2026-12-03, problem 51; APP-UX-008).
@@ -305,6 +285,67 @@ const double findMagnified = 1.2;
 /// How large the glass is when it starts to arrive over a find it was not
 /// already over: a quarter of its size.
 const double glassArriveFrom = 0.25;
+
+/// The wave of one slow pulse of the found piece at [t] (0 to 1 of the
+/// pulse): 0 at rest, 1 at the top of the pulse, and back.
+double pulseWave(double t) => 0.5 - 0.5 * math.cos(t * 2 * math.pi);
+
+/// How much the found piece grows at the top of its pulse: a twelfth.
+const double findPulse = 0.08;
+
+/// How much the glass of the solved board shrinks at the top of the find's
+/// pulse (owner, 2026-12-04, problem 75: "the magnifying glass should be
+/// pulsating too in opposite direction from the object"; APP-GAM-016).
+const double glassPulse = 0.04;
+
+/// How large the found piece is at [t] of its pulse.
+double findSwell(double t) => 1 + findPulse * pulseWave(t);
+
+/// How large the glass of the solved board is at [t] of the find's pulse:
+/// smaller while the find is larger, on the same clock.
+double glassBreath(double t) => 1 - glassPulse * pulseWave(t);
+
+/// What is left of the clear lens round the find: its corners stay this
+/// far inside the lens, so that none touches the ring.
+const double lensMargin = 0.94;
+
+/// How far the visible drawing of a find reaches from its middle, as a
+/// share of the radius it is drawn at: half the diagonal of [box] (the
+/// visible part, in shares of the drawing, [Art.figureBox]) in the square
+/// a thing is drawn in ([thingShare]); a drawing not measured counts whole.
+/// A head or a lettered disc ([thing] false) is round: its radius.
+double findReach(Rect? box, {required bool thing}) {
+  if (!thing) return 1;
+  final b = box ?? const Rect.fromLTRB(0, 0, 1, 1);
+  return thingShare * math.sqrt(b.width * b.width + b.height * b.height);
+}
+
+/// The radius the find is drawn at under the lens of the solved board, at
+/// rest and arrived (owner, 2026-12-04, problem 75: "The feather toy
+/// doesn't fit inside the magnifying glass"; APP-GAM-016): magnified
+/// ([findMagnified]) as long as its visible drawing ([reach]), at the top
+/// of its pulse, stays inside the clear lens of the glass at the bottom of
+/// its own, [fit] of its size ([glassFit]); smaller when it would not.
+/// [share] is the piece's share of its square ([headShare], [discShare]).
+double findUnderLens({
+  required double cell,
+  required double share,
+  required double reach,
+  required double fit,
+}) {
+  final magnified = cell * share / 2 * findMagnified;
+  final room = cell * UiArt.glassClear * fit * (1 - glassPulse) * lensMargin;
+  return math.min(magnified, room / (reach * (1 + findPulse)));
+}
+
+/// How far a thing drawn at [radius] is moved so that the middle of its
+/// visible part ([box], shares of the drawing) is the middle of its
+/// circle: under the lens the find is centred by what shows of it.
+Offset findShift(Rect? box, double radius) {
+  if (box == null) return Offset.zero;
+  final side = 2 * radius * thingShare;
+  return (const Offset(0.5, 0.5) - box.center) * side;
+}
 
 /// How much larger a placed piece is drawn at [t] (0 to 1) of a run of
 /// [pulses] pulses: up to a sixth, back to nothing between pulses and at
@@ -1160,6 +1201,11 @@ class _GridPainter extends CustomPainter {
         _cross(canvas, index);
       }
     }
+    // The water of a Cats case holds no cat (GEN-070): its bare squares
+    // are crossed from the start, on paper too, as part of the case.
+    for (var x = 0; x < c.cells.length; x++) {
+      if (c.isClosed(x)) _cross(canvas, x);
+    }
 
     // Where the glass is, if it is: over the find of a solved board, else
     // over the last square while it pops in or out.
@@ -1187,30 +1233,40 @@ class _GridPainter extends CustomPainter {
       // In the middle of its square (owner, 2026-12-01, problem 30: the
       // discs stood low). A drawn piece is 90% of the square, on an object
       // too (owner, 2026-12-03, problem 47).
-      final centre = square.center;
-      var radius = cell * (drawn ? headShare : discShare) / 2;
+      var centre = square.center;
+      final share = drawn ? headShare : discShare;
+      var radius = cell * share / 2;
+      // Under the glass only what its ring holds: nothing of the piece may
+      // run out under the rim (the art agent's pictures of 2026-12-01).
+      final underGlass = lens != null && pos[p] == lens.$1;
+      // The find of a solved board lies magnified under the lens, sized by
+      // what shows of its drawing so that all of it stays inside the lens
+      // (owner, 2026-12-04, problem 75), and zooms out from twice that as
+      // the glass arrives (problem 68; APP-GAM-016).
+      final lensFind = underGlass && solvedGlass >= 0;
+      final box = lensFind && piece.thing ? art?.figureBox(piece.image!) : null;
+      if (lensFind) {
+        radius =
+            findUnderLens(
+              cell: cell,
+              share: share,
+              reach: findReach(box, thing: piece.thing),
+              fit: glassFit(g, x.row, x.col),
+            ) *
+            findZoom(glassArrive?.value ?? 1) /
+            findMagnified;
+      }
       // The found piece pulses slowly, up to a twelfth larger and back
       // (with the device's animations off it does not: the glass says
       // "found", APP-GAM-016).
-      if (p == target && !steady) {
-        final t = targetPulse?.value ?? 0;
-        radius *= 1 + 0.08 * (0.5 - 0.5 * math.cos(t * 2 * math.pi));
-      }
+      if (p == target && !steady) radius *= findSwell(targetPulse?.value ?? 0);
+      if (lensFind) centre += findShift(box, radius);
       // Just placed: it swells by a sixth and settles, once per pulse.
       if (p == placed) {
         radius *= 1 + placeSwell(placedPulse?.value ?? 1, placedPulses);
       }
       // No ring round the selected piece (owner, 2026-12-03: nothing round
       // a piece; the card of the selected person says who it is).
-      // Under the glass only what its ring holds: nothing of the piece may
-      // run out under the rim (the art agent's pictures of 2026-12-01).
-      final underGlass = lens != null && pos[p] == lens.$1;
-      // The find of a solved board lies magnified under the lens, and
-      // zooms out from twice its size as the glass arrives (owner,
-      // 2026-12-04, problem 68; APP-GAM-016).
-      if (underGlass && solvedGlass >= 0) {
-        radius *= findZoom(glassArrive?.value ?? 1);
-      }
       // Just placed (APP-UX-020, owner 2026-12-04: "Piece placement
       // bounce"): it drops in with a small bounce and a puff of dust; on a
       // wrong square it then shakes.
@@ -1304,7 +1360,10 @@ class _GridPainter extends CustomPainter {
     final double scale;
     if (solvedGlass >= 0) {
       at = solvedGlass;
-      scale = glassArriving(glassArrive?.value ?? 1, arriveFrom);
+      // It pulses against the find: smaller while the find is larger
+      // (owner, 2026-12-04, problem 75; APP-GAM-016), on its way in too.
+      final breath = steady ? 1.0 : glassBreath(targetPulse?.value ?? 0);
+      scale = glassArriving(glassArrive?.value ?? 1, arriveFrom) * breath;
     } else {
       at = glass;
       scale = glassPop?.value ?? 1;

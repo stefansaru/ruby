@@ -18,9 +18,10 @@ enGlossary = <String, (String, String)>{
   ),
   'grid': (
     'Grid',
-    'The whole board of squares. There is one {one} in each row and each '
-        'column. Some cases have two grids, each with its own rows and '
-        'columns.',
+    // Owner, 2026-12-04 (the Spanish review): "one in each row" was wrong
+    // with empty rows or columns.
+    'The whole board of squares. No two {ones} share a row or a column. '
+        'Some cases have two grids, each with its own rows and columns.',
   ),
   'rowcol': (
     'Row and column',
@@ -51,7 +52,7 @@ enGlossary = <String, (String, String)>{
     'On exactly N sides',
     'Count the squares directly above, below, left and right, in the same '
         'area, that hold the object. **Exactly 2 sides** means two of them: '
-        'not one, not three.',
+        'no more and no fewer.',
   ),
   'front': (
     'In front of',
@@ -127,8 +128,9 @@ enGlossary = <String, (String, String)>{
   ),
   'alonewith': (
     'Alone with',
-    '**Alone with** someone means the area holds exactly the two of them '
-        'and nobody else.',
+    // Owner, 2026-12-04: a statement can name two others.
+    '**Alone with** someone means the area holds the speaker and the ones '
+        'named, and nobody else.',
   ),
   'others': (
     'Others in the area',
@@ -175,27 +177,35 @@ enGlossary = <String, (String, String)>{
   ),
 };
 
+/// "On" told of the cats (owner, 2026-12-04, "Approve all"; GEN-070).
+const String enOnCats =
+    '**On** an object means on its square. A cat can be on many objects: a '
+    'chair, a bookcase, a tree. **In** a tree, a box or a basket counts as on '
+    'it. Others, like a table, fill their square and no cat can be there. No '
+    'cat goes in the water.';
+
 mixin EnGlossary on WordingBase {
   @override
   String termTitle(String id) => enGlossary[id]!.$1;
 
   @override
-  String termText(String id, Mode mode) => enGlossary[id]!.$2
-      .replaceAll('{V}', switch (mode) {
-        // Owner, 2026-12-02 ("the victim" until then; GEN-059).
-        Mode.detective => 'what was stolen',
-        // Owner, 2026-12-02 ("the mouse" until then).
-        Mode.cat => 'what was hidden',
-        Mode.christmas => 'what is lost',
-      })
-      .replaceAll('{ones}', switch (mode) {
-        Mode.detective => 'people',
-        Mode.cat => 'cats',
-        Mode.christmas => 'friends',
-      })
-      .replaceAll('{one}', switch (mode) {
-        Mode.detective => 'person',
-        Mode.cat => 'cat',
-        Mode.christmas => 'friend',
-      });
+  String termText(String id, Mode mode) =>
+      (id == 'on' && mode == Mode.cat ? enOnCats : enGlossary[id]!.$2)
+          .replaceAll('{V}', switch (mode) {
+            // Owner, 2026-12-02 ("the victim" until then; GEN-059).
+            Mode.detective => 'what was stolen',
+            // Owner, 2026-12-02 ("the mouse" until then).
+            Mode.cat => 'what was hidden',
+            Mode.christmas => 'what is lost',
+          })
+          .replaceAll('{ones}', switch (mode) {
+            Mode.detective => 'people',
+            Mode.cat => 'cats',
+            Mode.christmas => 'friends',
+          })
+          .replaceAll('{one}', switch (mode) {
+            Mode.detective => 'person',
+            Mode.cat => 'cat',
+            Mode.christmas => 'friend',
+          });
 }

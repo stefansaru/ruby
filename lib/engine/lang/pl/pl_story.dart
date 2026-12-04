@@ -133,7 +133,8 @@ mixin PlStory on WordingBase, PlNames {
     final place =
         '**Ustawiaj.** Postaw $who na polu. W każdym rzędzie i w każdej '
         'kolumnie jest **jeden**, $never. Ciemny obiekt blokuje swoje pole; '
-        'na jasnym można stanąć.';
+        '${mode == Mode.cat ? 'na jasnym kot może być. Żaden kot nie wchodzi '
+                  'do wody.' : 'na jasnym można stanąć.'}';
     final find =
         '**Szukaj.** Nikt nic nie mówi $last: szukaj tego na polu, które '
         'zostało. $answer';
@@ -153,7 +154,13 @@ mixin PlHints on WordingBase, PlNames, PlStatements, PlStory {
 
   @override
   String hintTaken(CaseDef c, int person, Mode mode) =>
-      'Nie w rzędzie ani w kolumnie, które są już zajęte.';
+      '${piece(c, person, mode)} nie '
+      '${switch (pieceGender(c, person, mode)) {
+        G.m => 'był',
+        G.f => 'była',
+        _ => 'było',
+      }} '
+      'w rzędzie ani w kolumnie, które są już zajęte.';
 
   @override
   String hintOneLeft(CaseDef c, int person, Mode mode) =>

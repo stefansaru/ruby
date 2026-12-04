@@ -414,7 +414,7 @@ def one_prompt(p):
 
 
 def notes(p):
-    """sheet -> (why, what to ask for and attach) for all_prompts.txt."""
+    """sheet -> (why, what to ask for and attach) for all_art_prompts.txt."""
     out = {}
     for sheet, pair in zip(SHEETS, PAIRS):
         rooms = "; ".join(

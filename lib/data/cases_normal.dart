@@ -253,7 +253,7 @@ solution A=1:2:5 B=1:3:1 C=1:5:2 D=1:4:4 E=1:1:3 V=1:6:6
 ''',
   '''
 case normal-007
-title The Magic Gold Coin in the Engine
+title The Magic Gold Coin in the Sleeper
 setting train
 area A Sleeper
 area B Engine
@@ -294,47 +294,45 @@ solution A=1:1:3 B=1:2:4 C=1:3:6 D=1:4:1 E=1:5:2 V=1:6:5
 ''',
   '''
 case normal-008
-title The Magic Diamond Ring in the Cabin
+title The Magic Diamond Ring in the Bow
 setting ship
-area A Galley
-area B Deck
-area C Hold
+area A Bow
+area B Hold
+area C Galley
 area D Cabin
-area E Bow
-kind i block kitchen worktop
+area E Deck
+kind a block anchor winch
+kind p sit rope coil
 kind k block crate
-kind b sit bed
+kind i block kitchen worktop
 kind l block barrel
+kind b sit bed
+kind r sit rug
 grid Ship 6 6
-C.. Ck. C.. A.. Ai1 Ai1
-C.. B.. B.. B.. B.. A..
-B.. B.. B.. D.. D.. Db2
-El. E.. Bk. B.. Bk. Db2
-E.. E.. B.. B.. D.. D..
-E.. El. B.. B.. B.. D..
-open Ship 1 4 S door
-open Ship 1 4 W door
-open Ship 2 6 S door
+Bk. B.. A.. A.. A.. Aa.
+B.. B.. A.. Ap. A.. C..
+D.. D.. A.. A.. Aa. C..
+D.. D.. Ea. E.. C.. C..
+D.. Dr. D.. Db2 Cl. C..
+Dr. D.. D.. Db2 Ci1 Ci1
 person A Anna f
 person B Ben m
 person C Cora f
-person D Dana f
-person E Eva f
-silent V Viola f
-clue A dir D -1 1
-clue A with D
+person D Dan m
+person E Eli m
+silent V Vanda f
+clue A with E
+clue B dir E 0 1
 clue B is not border
-clue B is line row k
-clue C is col 4
-clue D offset A 2 *
-clue E alone
-clue E is front door
-extra A is areacorner
-extra C is in B
+clue C is beside l
+clue D is line row r
+clue E only on p
+extra A is border
+extra A is line row a
+extra B is line col a
 extra D is in D
-extra D is line col i
-extra E is row 1
-solution A=1:3:6 B=1:4:2 C=1:2:4 D=1:5:5 E=1:1:3 V=1:6:1
+extra D only beside r
+solution A=1:1:3 B=1:4:5 C=1:5:6 D=1:6:2 E=1:2:4 V=1:3:1
 ''',
   '''
 case normal-009
@@ -796,44 +794,46 @@ solution A=1:4:3 B=1:3:5 C=1:6:4 D=1:1:2 E=1:2:1 V=1:5:6
 ''',
   '''
 case normal-020
-title The Vanishing Piggy Bank in the Deck
+title The Vanishing Piggy Bank in the Bridge
 setting ship
-area A Hold
-area B Cabin
-area C Galley
-area D Deck
-area E Bow
-kind l block barrel
-kind b sit bed
+area A Bow
+area B Galley
+area C Hold
+area D Cabin
+area E Bridge
+kind c sit chair
 kind e block corner counter
+kind t block table
 kind k block crate
-kind a sit lifeboat
+kind b sit bed
+kind s block corner desk
 grid Ship 6 6
-B.. B.. B.. Al. A.. A..
-Bb1 Bb1 E.. E.. Al. A..
-Dk. D.. E.. Ea3 Ea3 A..
-Dk. D.. E.. E.. E.. C..
-D.. C.. Ce2 Ce2 C.. C..
-D.. D.. C.. Ce2 C.. C..
+B.. B.. D.. Db2 E.. E..
+B.. B.. D.. Db2 Es3 E..
+Be1 Bt. D.. D.. Es3 Es3
+Be1 Be1 B.. Ck. E.. E..
+B.. B.. Ac. Ck. C.. C..
+B.. B.. A.. C.. C.. C..
+open Ship 1 2 N window
+open Ship 6 4 S window
 person A Anna f
-person B Ben m
+person B Bea f
 person C Cora f
 person D Dana f
-person E Eva f
-silent V Vicky f
-clue A is on b
-clue B is not in E
-clue B is col 3
-clue C offset A 1 *
-clue C is line col e
-clue D is line row l
-clue D offset B * 3
-clue E is border
-extra C is col 4
-extra D is in A
-extra E is in D
-extra E is line col k
-solution A=1:2:2 B=1:6:3 C=1:3:4 D=1:1:6 E=1:5:1 V=1:4:5
+person E Eli m
+silent V Viola f
+clue A dir B 1 0
+clue A is not border
+clue B dir A 0 1
+clue C is front window
+clue D is row 1
+clue D is beside s
+clue E with D
+extra A is line col t
+extra B is line row t
+extra E is row 4
+extra E is in E
+solution A=1:5:2 B=1:3:3 C=1:6:4 D=1:1:5 E=1:4:6 V=1:2:1
 ''',
   '''
 case normal-021
@@ -1292,43 +1292,44 @@ solution A=1:6:3 B=1:4:4 C=1:5:1 D=1:3:2 E=1:1:5 V=1:2:6
 case normal-032
 title The Starlit Wallet in the Bow
 setting ship
-area A Cabin
-area B Bridge
-area C Bow
+area A Bow
+area B Deck
+area C Galley
 area D Hold
-area E Galley
-kind b sit bed
-kind t block table
-kind a sit lifeboat
+area E Bridge
+kind a block anchor winch
+kind h sit corner bench
+kind i block kitchen worktop
 kind c sit chair
 kind l block barrel
-kind i block kitchen worktop
+kind m block cargo net
 grid Ship 6 6
-A.. Bt. B.. D.. D.. Dl.
-Ab1 B.. B.. Dl. D.. D..
-Ab1 B.. Ei3 Ei3 E.. E..
-A.. E.. E.. E.. E.. C..
-A.. A.. Ca2 E.. C.. C..
-C.. C.. Ca2 Cc. C.. C..
+D.. D.. Dm3 Dm3 Dm3 D..
+D.. D.. D.. D.. D.. D..
+B.. Bh1 E.. Dl. C.. D..
+Bh1 Bh1 E.. Ec. Cc. C..
+B.. B.. C.. C.. C.. A..
+B.. B.. Ci2 Ci2 C.. Aa.
 person A Adam m
-person B Bea f
-person C Carl m
+person B Ben m
+person C Cora f
 person D Dan m
-person E Eva f
-silent V Val m
-clue A dir C 1 1
-clue B is beside i
-clue C is not on b
-clue D offset A * 3
-clue D only beside l
-clue E is row 2
-extra A is beside a
-extra B is row 4
-extra C is line row a
-extra C is line col b
-extra D is line row t
-extra E is in B
-solution A=1:6:2 B=1:4:4 C=1:5:1 D=1:1:5 E=1:2:3 V=1:3:6
+person E Eli m
+silent V Vera f
+clue A is not beside i
+clue B is beside h
+clue B offset A -2 *
+clue C offset D * 1
+clue D is beside m
+clue E is in B
+extra A is beside c
+extra A is in C
+extra B is col 1
+extra C is col 4
+extra D is not border
+extra D is line col i
+extra E is line row a
+solution A=1:5:5 B=1:3:1 C=1:4:4 D=1:2:3 E=1:6:2 V=1:1:6
 ''',
   '''
 case normal-033
@@ -1538,7 +1539,7 @@ solution A=1:4:1 B=1:2:5 C=1:3:6 D=1:5:2 E=1:1:4 V=1:6:3
 ''',
   '''
 case normal-038
-title The Moonlit Diamond Ring in the Dunes
+title The Moonlit Diamond Ring in the Rocks
 setting beach
 area A Sand
 area B Sea
@@ -1746,7 +1747,7 @@ solution A=1:4:4 B=1:6:2 C=1:3:5 D=1:2:6 E=1:1:3 V=1:5:1
 ''',
   '''
 case normal-043
-title The Last Necklace in the Second Class
+title The Starlit Necklace in the Second Class
 setting train
 area A Engine
 area B Second Class
@@ -1793,42 +1794,45 @@ solution A=1:2:5 B=1:4:1 C=1:3:4 D=1:5:6 E=1:1:3 V=1:6:2
 case normal-044
 title The Starlit Crown in the Bow
 setting ship
-area A Deck
-area B Bridge
-area C Galley
+area A Galley
+area B Cabin
+area C Deck
 area D Bow
 area E Hold
-kind c sit chair
-kind s block corner desk
 kind i block kitchen worktop
+kind b sit bed
+kind p sit rope coil
+kind k block crate
 kind l block barrel
 grid Ship 6 6
-Ci2 C.. C.. E.. E.. E..
-Ci2 C.. A.. E.. El. B..
-D.. Dc. A.. B.. El. Bs1
-Ac. A.. A.. B.. Bs1 Bs1
-Ac. A.. B.. B.. B.. B..
-B.. B.. B.. B.. B.. B..
+B.. D.. Dl. D.. D.. Ai1
+B.. Bb2 B.. A.. A.. Ai1
+B.. Bb2 C.. C.. El. A..
+B.. B.. C.. C.. E.. E..
+C.. Cp. Ck. Cp. C.. E..
+Ck. C.. C.. C.. C.. El.
+open Ship 2 5 N door
+open Ship 2 4 S door
+open Ship 2 4 W door
 person A Anna f
-person B Ben m
-person C Cora f
-person D Dan m
+person B Bea f
+person C Carl m
+person D Dana f
 person E Eva f
 silent V Vlad m
-clue A dir C -1 1
-clue A is col 6
-clue B offset D 3 *
-clue C is in E
-clue D is not in E
-clue E is line col c
-clue E only beside c
-extra A is corner
-extra B is line col i
-extra C is col 4
-extra D is line row l
-extra D is line row s
-extra E is in A
-solution A=1:1:6 B=1:6:1 C=1:2:4 D=1:3:3 E=1:4:2 V=1:5:5
+clue A is beside i
+clue A is line row i
+clue B is front door
+clue C only beside k
+clue D dir C -1 1
+clue E only beside b
+extra B is line col p
+extra C is line row k
+extra C is line row l
+extra D is line row p
+extra D is line col l
+extra E is not border
+solution A=1:2:5 B=1:3:4 C=1:6:3 D=1:5:6 E=1:4:2 V=1:1:1
 ''',
   '''
 case normal-045
@@ -2322,49 +2326,50 @@ solution A=1:6:1 B=1:5:2 C=1:1:5 D=1:2:3 E=1:4:4 F=1:3:7 V=1:7:6
 case normal-056
 title The Last Painting in the Bridge
 setting ship
-area A Bow
-area B Galley
+area A Galley
+area B Bow
 area C Deck
-area D Hold
+area D Cabin
 area E Bridge
-area F Cabin
-kind h sit corner bench
+area F Hold
 kind i block kitchen worktop
+kind p sit rope coil
+kind n sit long bench
 kind l block barrel
-kind a sit lifeboat
-kind k block crate
-kind t block table
 kind b sit bed
+kind c sit chair
 grid Ship 7 7
-Dl. D.. A.. E.. Et. A.. C..
-D.. D.. A.. A.. A.. A.. Ca3
-Dk. D.. D.. Ah1 Ah1 C.. Ca3
-D.. Dl. D.. Ah1 F.. C.. Bl.
-F.. F.. F.. F.. Ft. Bi2 Bi2
-F.. F.. F.. Fb4 B.. B.. B..
-F.. F.. Ft. Fb4 B.. B.. B..
-open Ship 1 6 W door
-open Ship 4 1 S door
-open Ship 4 6 W door
+A.. F.. F.. F.. E.. E.. B..
+Ai1 A.. Fl. F.. E.. B.. B..
+Ai1 A.. F.. Fl. Ec. B.. B..
+A.. D.. Cl. Cl. E.. B.. B..
+D.. D.. C.. C.. B.. Bp. B..
+Db3 D.. C.. Bn2 Bn2 Bn2 B..
+Db3 C.. C.. B.. B.. Bp. B..
+open Ship 3 1 W window
+open Ship 1 3 N window
 person A Adam m
 person B Bea f
-person C Carl m
-person D Dan m
+person C Cora f
+person D Dana f
 person E Eli m
-person F Finn m
-silent V Val m
-clue A is line row l
-clue B offset D * 3
-clue B with A
-clue C only beside i
-clue D is front door
-clue E is beside a
-clue F is beside h
-extra A is line row t
-extra A is in A
-extra B is col 4
-extra D is line col k
-solution A=1:1:3 B=1:4:4 C=1:6:7 D=1:5:1 E=1:3:6 F=1:2:5 V=1:7:2
+person F Faye f
+silent V Vlad m
+clue A is beside n
+clue B is row 7
+clue C is line col b
+clue D only beside p
+clue E is front window
+clue F with A
+clue F is areacorner
+extra A is line row b
+extra B is in B
+extra B is line row p
+extra C is beside i
+extra D is line col n
+extra D is not border
+extra F is line row i
+solution A=1:6:7 B=1:7:4 C=1:4:1 D=1:5:5 E=1:1:3 F=1:2:6 V=1:3:2
 ''',
   '''
 case normal-057
@@ -2903,53 +2908,49 @@ solution A=1:1:2 B=1:4:1 C=1:6:6 D=1:5:5 E=1:3:3 F=1:2:7 V=1:7:4
 ''',
   '''
 case normal-068
-title The Stolen Diamond Ring in the Galley
+title The Stolen Diamond Ring in the Hold
 setting ship
-area A Hold
+area A Deck
 area B Galley
-area C Bow
+area C Bridge
 area D Cabin
-area E Bridge
-area F Deck
-kind l block barrel
-kind j block cargo pallet
-kind k block crate
-kind e block corner counter
-kind a sit lifeboat
-kind b sit bed
+area E Hold
+area F Bow
+kind h sit corner bench
+kind i block kitchen worktop
 kind c sit chair
+kind b sit bed
+kind k block crate
+kind a block anchor winch
+kind l block barrel
 grid Ship 7 7
-E.. Be2 Be2 C.. C.. C.. C..
-Ec. B.. Be2 B.. C.. C.. Cl.
-E.. B.. B.. B.. B.. Ca3 Ca3
-Fl. B.. D.. D.. C.. C.. C..
-F.. F.. Db4 Db4 Aj1 Aj1 C..
-F.. A.. A.. A.. A.. A.. A..
-A.. Ak. Al. A.. A.. Al. A..
-person A Adam m
+F.. F.. E.. E.. Ek. C.. Cc.
+Fa. Fl. E.. Ek. E.. Cc. C..
+F.. F.. E.. E.. A.. C.. C..
+F.. Fa. E.. A.. A.. D.. C..
+F.. F.. A.. A.. A.. D.. Db3
+Bi2 B.. A.. Ah1 Ah1 D.. Db3
+Bi2 B.. B.. B.. Ah1 D.. D..
+person A Anna f
 person B Ben m
-person C Cora f
-person D Dan m
+person C Carl m
+person D Dana f
 person E Eli m
 person F Finn m
-silent V Vanda f
-clue A offset D * 3
-clue A only beside l
-clue B dir A 0 1
-clue C is line col e
-clue D is in D
-clue D is line row j
-clue E is line row c
-clue F is line col j
-extra A is in A
-extra B is line row l
-extra B is line col l
-extra C is in B
-extra C is line col k
-extra E is beside e
-extra F is line row e
-extra F is border
-solution A=1:6:6 B=1:4:7 C=1:3:2 D=1:5:3 E=1:2:4 F=1:1:5 V=1:7:1
+silent V Vera f
+clue A with B
+clue B only beside i
+clue C is row 4
+clue D is line col h
+clue E offset B * 3
+clue E is beside h
+clue F is row 3
+clue F is beside c
+extra A is line row i
+extra A is border
+extra D is line row c
+extra E is row 5
+solution A=1:7:3 B=1:6:2 C=1:4:1 D=1:1:4 E=1:5:5 F=1:3:6 V=1:2:7
 ''',
   '''
 case normal-069
@@ -3500,53 +3501,52 @@ solution A=1:1:3 B=1:5:4 C=1:4:2 D=1:7:6 E=1:3:1 F=1:2:7 V=1:6:5
 ''',
   '''
 case normal-080
-title The Borrowed Piggy Bank in the Cabin
+title The Borrowed Piggy Bank in the Deck
 setting ship
 area A Bridge
-area B Cabin
-area C Hold
-area D Deck
-area E Galley
-area F Bow
+area B Bow
+area C Deck
+area D Cabin
+area E Hold
+area F Galley
 kind s block corner desk
+kind a block anchor winch
 kind b sit bed
+kind k block crate
+kind i block kitchen worktop
 kind l block barrel
-kind e block corner counter
-kind g block long table
 grid Ship 7 7
-B.. B.. C.. C.. E.. Ee3 Ee3
-Bb2 Bb2 C.. Cl. E.. E.. Ee3
-B.. B.. C.. C.. E.. E.. E..
-D.. D.. C.. Cl. E.. E.. E..
-Dl. D.. F.. Fl. F.. E.. E..
-D.. D.. A.. A.. A.. As1 Eg4
-Dl. A.. A.. A.. As1 As1 Eg4
-open Ship 1 2 E door
-open Ship 3 2 S door
-open Ship 6 4 N door
+A.. A.. C.. Ba. B.. B.. Ba.
+As1 As1 C.. C.. B.. F.. B..
+A.. As1 C.. Ca. F.. Fi3 Fi3
+A.. C.. C.. Ca. F.. F.. F..
+A.. A.. C.. E.. F.. D.. Fl.
+A.. E.. E.. Ek. F.. D.. D..
+E.. E.. E.. Ek. F.. Db2 Db2
 person A Anna f
-person B Bea f
+person B Ben m
 person C Carl m
 person D Dana f
 person E Eva f
 person F Faye f
-silent V Vince m
-clue A is line row g
-clue B offset E * -2
-clue B is row 5
-clue C is line row e
-clue D is in D
-clue E is not in E
-clue F is beside b
-clue F is front door
-extra A is beside s
-extra B is not border
-extra C is in E
-extra C is beside e
-extra D is col 1
-extra E is row 6
-extra E is in A
-solution A=1:7:4 B=1:5:3 C=1:2:6 D=1:4:1 E=1:6:5 F=1:1:2 V=1:3:7
+silent V Vicky f
+clue A is not in C
+clue B alone
+clue C only beside i
+clue D offset A * -2
+clue D is border
+clue E offset C * 2
+clue E is corner
+clue F is col 1
+extra A is not border
+extra A is areacorner
+extra B is in C
+extra B is line row s
+extra C is line row a
+extra D is line col s
+extra E is row 7
+extra F is in A
+solution A=1:5:4 B=1:2:3 C=1:3:5 D=1:1:2 E=1:7:7 F=1:4:1 V=1:6:6
 ''',
   '''
 case normal-081
@@ -4094,47 +4094,50 @@ case normal-092
 title The Missing Wallet in the Bridge
 setting ship
 area A Galley
-area B Cabin
-area C Bow
-area D Bridge
-area E Deck
-area F Hold
-kind i block kitchen worktop
-kind b sit bed
-kind s block corner desk
+area B Deck
+area C Hold
+area D Bow
+area E Bridge
+area F Cabin
+kind e block corner counter
+kind l block barrel
+kind k block crate
+kind f block ladder
 kind c sit chair
 kind t block table
-kind l block barrel
-kind m block cargo net
+kind b sit bed
+kind r sit rug
 grid Ship 7 7
-El. E.. E.. F.. Fl. Fl. F..
-F.. F.. Fm4 Fm4 Fm4 F.. F..
-F.. F.. F.. B.. Bb2 B.. B..
-F.. F.. B.. B.. Bb2 B.. B..
-Cc. C.. B.. Bs3 B.. B.. A..
-Dt. D.. Bs3 Bs3 B.. B.. Ai1
-D.. D.. B.. A.. A.. A.. Ai1
+F.. F.. Fb3 Fr. Et. E.. E..
+F.. F.. Fb3 F.. E.. Et. E..
+F.. F.. A.. A.. Bl. Bl. E..
+Dc. A.. A.. Ae1 B.. B.. B..
+D.. A.. Ae1 Ae1 Cf2 Cf2 Cf2
+C.. C.. C.. C.. C.. C.. C..
+C.. Ck. C.. C.. C.. Ck. C..
 person A Adam m
-person B Ben m
+person B Bea f
 person C Carl m
 person D Dana f
 person E Eli m
 person F Finn m
-silent V Vince m
-clue A offset D * 3
-clue A only on b
-clue B with E
-clue C is in D
-clue D is line row i
-clue E is beside l
-clue F is in F
-clue F is line col i
-extra B is line row b
-extra B is col 3
-extra C is beside t
-extra D is col 2
-extra E is beside m
-solution A=1:4:5 B=1:3:3 C=1:7:1 D=1:6:2 E=1:1:4 F=1:2:7 V=1:5:6
+silent V Val m
+clue A dir E -1 -1
+clue B with C
+clue C dir A 1 1
+clue C is beside t
+clue D is col 1
+clue E is beside e
+clue F only beside k
+extra A is beside b
+extra A is line col k
+extra B is in E
+extra B is border
+extra C is line col l
+extra D is in D
+extra E is line row e
+extra F is line col t
+solution A=1:1:2 B=1:3:7 C=1:2:5 D=1:5:1 E=1:4:3 F=1:6:6 V=1:7:4
 ''',
   '''
 case normal-093

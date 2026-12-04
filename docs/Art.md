@@ -6,7 +6,7 @@ every rule carries its reason.
 
 **State (2026-12-04):** everything asked up to 12.31 is drawn, cut and accepted (the
 train's second objects came on 2026-12-04, 12.33, with the new app icon, the question
-mark and ruby). The eleven prompts of `output/prompts/all_prompts.txt` came back the same
+mark and ruby). The eleven prompts of `output/prompts/all_art_prompts.txt` came back the same
 day (`input/new20`, 12.39): the icons, the Engine's desks, seats and console, the train
 drawings again and five of the seven finer redraws are cut; `objects_variants_7_fine`,
 `things_2_fine`, the air mattress and three drawings of `objects_long_fine_1` were refused
@@ -14,7 +14,7 @@ and their old files stay. What follows
 in this paragraph is the state of the night of 2026-12-01. Eighty-two
 sheets from the owner are in `sprites/` (section 6). `tool/cut_sheets.py` cuts
 all of them into `assets/art/` except the first interface sheet, `ui`, whose
-place the six `ui_*` sheets took (12.10). `output/prompts/all_prompts.txt` says
+place the six `ui_*` sheets took (12.10). `output/prompts/all_art_prompts.txt` says
 "Nothing outstanding", and the `awaited` sets of `test/widgets/art_test.dart`
 are empty. The screens are drawn with the interface art since 2026-12-01
 (APP-UX-012, `lib/widgets/ui_art.dart`); drawings not used yet are TODO 149,
@@ -546,7 +546,7 @@ TODO 42).
   prompt is a draft in `output/prompts/` while `sprites/prompts/<name>.txt` keeps the
   prompt that made the sheet in use.
 - **`output/prompts/every_prompt.txt`** holds the prompt of every image, accepted or not,
-  for making the whole set again in one go; `all_prompts.txt` holds only what is owed.
+  for making the whole set again in one go; `all_art_prompts.txt` holds only what is owed.
 - **Christmas assets**: tokens go to `assets/art/christmas/` (`santa.png`, `mrs_claus.png`,
   ..., `lost_star.png`); objects, the sleigh and floors go beside the others. When the
   first Christmas token is cut, `assets/art/christmas/` must be added to `pubspec.yaml`
@@ -587,7 +587,7 @@ evening (`input/new7/`): 12.9. Six sheets of interface art and the magnifying
 glass were then asked for: 12.10. Nine more sheets came back and the owner
 ruled that every vehicle is drawn again (12.11); the last fifteen images came
 back that night and are cut (12.12). Nothing is outstanding now:
-`output/prompts/all_prompts.txt`, the one file of what is still to generate,
+`output/prompts/all_art_prompts.txt`, the one file of what is still to generate,
 says "Nothing outstanding". Sound effects have a doc of their own,
 `docs/Sound.md`.
 
@@ -2028,7 +2028,7 @@ pin and dog-ear, as intended.
 
 **Still awaited after this batch: nothing.** Every image that had a prompt
 was in `sprites/` and cut. Since 12.13 the six sheets of the places that wait
-are asked for. The sound effects (`sfx_prompts.txt`) are a separate list.
+are asked for. The sound effects (`all_sfx_prompts.txt`) are a separate list.
 
 ### 12.13 The sixteen waiting places (2026-12-01)
 
@@ -3308,3 +3308,325 @@ fringe, at 60 and 110 pixels a square) and measured (art pixels a square on the 
   that the image tool copied the PIXEL SIZE of the attached old sheet: the finer models are
   attached FIRST and named as the pixel to copy, the old sheet only for the object; the
   long sheet spells out what a standing berth and standing seats look like.
+
+### 12.40 The batch of 2026-12-04 (input/new21): seven images for the eight prompts of all_art_prompts.txt
+
+The owner dropped seven sheets with generated names in `input/new21` (2026-12-04) for the
+eight prompts of `output/prompts/all_art_prompts.txt` (TODO 226). Each was matched to its
+prompt by looking at it (content and grid), copied to `sprites/<sheet>.png`, cut into a
+scratch folder first (`output/new21_check/cut_new21.py`, which also measures art pixels a
+square on the sheet, 12.37), every cut file looked at beside the one in use at 128, on a
+dark ground, and at 40 and 60 pixels a square (`output/new21_check/contact_*.png`), then
+cut for real by `tool/cut_sheets.py`: 51 files changed, each byte for byte the one looked
+at in the scratch cut; the hand-edited reeds and `wide/fallen_tree_v1.png` kept. The old
+files are in `output/old/` (`<folder>_<name>_before_simple.png`; the replaced air
+mattresses were kept as `_before_new20` by the last cut). No sheet had a white fringe or
+blobs (transparent sheets). **Not come: prompt 5, `objects_long_simple_4` (the corner
+desk)**; it stays first in the list.
+
+- **Accepted and cut:**
+  - `objects_simple_1`, all eleven (shelf, both luggage racks, both serving trolleys, both
+    ball baskets, both skeletons, drum kit, market stall): two or three big things each,
+    each object nameable at 40 pixels where the old ones were speckle; 101 to 130 art
+    pixels a square. Its long-necked skeleton (126) also replaces the coarse `skeleton_2`
+    that `objects_variants_7_fine` was to make finer, so that drawing is no longer asked
+    at finer pixels.
+  - `objects_long_simple_1` (counter, long table, kitchen worktop) and
+    `objects_long_simple_2` (work table, drying rack, tool bench), all 24: few big things,
+    readable at 40 where the old tops melted. Still short for their squares, as the cutter
+    warns, but a part in every square: the counter lying (1.45 times as long as thick,
+    the old 2.3 and 1.6) and the tool bench lying (1.44, the old 1.7); the drying rack
+    keeps five toys a shelf, each big and readable.
+  - From `objects_long_simple_3`, variant 1 of the corner counter (all four ways round; 64
+    to 65 art pixels a square, the same shape as before).
+  - From `objects_long_fine_4`, the four air mattresses: 70 to 89 art pixels a square,
+    against 42 to 44, with their ridges and pillow end.
+- **Refused, the old files kept:**
+  - `objects_variants_7_fine_2` and `things_2_fine_2`, a second time at the same pixel as
+    the drawings they were to replace (45 to 61 against 41 to 61; 47 to 61 against 42 to
+    68: blocks of 10 to 11 sheet pixels in cells 688 wide); `things_2_fine_2` also came
+    with no line between its rows and no frame (the cutter finds 4 x 1 cells), measured by
+    hand. The shapes were right this time (the painting lying wide, the key flat). Not put
+    in `sprites/`: kept in `output/new21_check/held/` and asked a third time under the same
+    names (`NEW21_REFUSED`).
+  - Variant 2 of the corner counter: its cooker rings are not in the corner square (the
+    first drawing has none, two pans instead; the second two more rings on an arm) and the
+    fourth has its top left quarter empty instead of the bottom left. Asked again alone on
+    `objects_long_simple_3_2` (2 x 2), variant 1 attached as the model.
+  - From `objects_long_fine_4`, the red seats standing (they read, but the window wall runs
+    from grid line to grid line and passed for a line: the cut lost the window) and both
+    bunk berths standing, a second time a bunk bed seen from the side. Asked again on
+    `objects_long_fine_5` (2 x 2). The berth's own description says "two narrow fold-down
+    berths one above the other" (right for the lying drawings); that sheet's prompt lends it
+    a standing look (`BERTH_STANDING`: one mattress seen from straight above, not two beds),
+    so the prompt no longer says both.
+- **How the sheets are cut** (`tool/sprite_prompts_round9.py` section 10): the sheets came
+  with cells of unequal width, the lying drawings in wide cells and the standing in narrow,
+  and on `objects_long_fine_4` row 1 split unequally and row 2 evenly. A new grid,
+  `cells_by_row` in `tool/cut_sheets.py` (spec `by_row`): the rows from the lines near an
+  even split (the mattresses' lower edges line up and passed for a line), the columns of
+  each row from that row's own lines; on `objects_long_simple_1` and `_2` with the line
+  share at 0.9, since the standing worktops' upstands and benches' pegboards are long
+  dark lines too (`NEW21_BY_ROW`). `objects_long_fine_5` is not in LONG_SHEETS: it is lent
+  for its prompt and its cut (`lent_third`, `cut_third` in `tool/cut_sheets_round9.py`),
+  as the simpler sheets are.
+- **Asked now** (`output/prompts/all_art_prompts.txt`, five prompts): 1
+  `objects_long_simple_4`; 2 `objects_variants_7_fine_2` (seven drawings, the skeleton left
+  out) and 3 `things_2_fine_2`, third tries that spell out the size of a block on the
+  sheet and ask for a closed box round every cell; 4 `objects_long_simple_3_2`; 5
+  `objects_long_fine_5`. If the third tries come back no finer, the next step is the
+  owner's: not attaching the coarse sheet at all (twice the image tool copied its pixel).
+
+### 12.41 The X button's icon and a top for every place (2026-12-04)
+
+**Asked** (owner, 2026-12-04): for the X button, "I think we need graphics for the new X
+button active or inactive. Maybe the icon should be a pencil drawing an X, to be more clear
+in the meaning." For the places, "in cat mode, christmas mode and detective mode we should
+have a separate decoration at the top of the screen depending on which setting we are in,
+e.g. boat, jungle, school etc... The idea is to improve visual variety"; ruled **"Case
+screen only, per place"**; the case's title is no longer in the bar and shows when the
+place's strip is tapped. Reason: every case of a mode wears the same bar today; a strip per
+place says where the case is at a glance and varies the screen from case to case.
+
+**The sheets**: prompts 6 to 14 of `output/prompts/all_art_prompts.txt`, after the five
+still owed of 12.40; prompts in `tool/sprite_prompts_round10.py`, joined to the list by
+section 11 of `tool/sprite_prompts_round9.py` (that file nears its cap, and
+`write_sprite_prompts.py` is at its cap).
+
+| # | Sheet | Grid, ratio | Cells | Attach | Cut to |
+|---|---|---|---|---|---|
+| 6 | `ui_icons_4` | 2 x 1, 16:9 | X mode off, X mode on | ui_icons_1, _2, _3 | `ui/icon_x_mode.png`, `ui/icon_x_mode_on.png`, 128 x 128 |
+| 7-9 | `place_tops_detective_1` to `_3` | 1 x 4, 16:9 | home, beach, forest, city; farm, school, train, ship; camp, hotel, park, museum | ui_tops, ui_panels | `ui/place_tops/<id>.png` |
+| 10-11 | `place_tops_cats_1`, `_2` | 1 x 4, 16:9, the last row of `_2` empty | home_cat, farm_cat, flowers, paris; flats, catcafe, rooftops | ui_tops, ui_ornaments_cats_2, ui_panels | `ui/place_tops/<id>.png` |
+| 12-14 | `place_tops_christmas_1` to `_3` | 1 x 4, 16:9 | cabin, workshop, stable, village; wintertown, wintercity, ski, frozenlake; grandma, snowtrain, winterpark, school_xmas | ui_tops, ui_ornaments_christmas, ui_panels | `ui/place_tops/<id>.png` |
+
+**The icon**: a pencil lying diagonally, its tip at the lower left touching the end of a
+smaller bold X; the pencil is the big shape so that it never reads as the lone X of
+`icon_close`. **Off** (`icon_x_mode`) cream like the icons at rest; **on**
+(`icon_x_mode_on`) the same outline lit as the hint's bulb is (golden pencil, brick-red X,
+three cream rays from the tip). Reason: the game's pairs (sound, vibration) are one object
+in one place with the marks and colours changed, and the two must be told apart at 24 px.
+Not a red bar for off: the button turns a way of tapping on and off; nothing is muted.
+
+**The places**: 31 strips, every SettingDef of `settings.dart` (12), `cats.dart` (7) and
+`christmas.dart` (12) once. The five Detective places the cats share as they are (park,
+city, school, ship, beach) are drawn once, on the Detective sheets, warm enough for the
+caramel bar too. Reason: one SettingDef, one top; the owner may ask for cat versions later.
+Palettes: Detective sober (browns, brass, muted greens), Cats cosy (cream, peach, honey),
+Christmas snowy (pale blue-white snow, warm lights, pine and berry). `check_places` in the
+prompt module stops the prompt writer when a place of those files has no strip (or a strip
+no place), so a place added to a pack asks for its top.
+
+**How a strip is drawn**: about eight times as wide as tall, drawn ONCE across the width of
+the case screen (about 45 dp tall on a 360 dp phone; the mode band is 32), not repeated as
+the mode tops are. Reason: its motifs (a life ring, an anchor) would repeat four times in a
+repeated strip (12.28). One continuous base (rail, fence, shelf, sand, snow, garland) from
+end to end, its ends cut straight as if it ran past the screen's edges; three to five big
+motifs on it, seen from the front; nothing behind them, so the bar's colour shows through;
+no people, faces or animals (the cats are the people of Cats mode), no find of any mode,
+no text. The prompt names each sheet's bar colour (oxblood, caramel, pine) so that the
+motifs are light and middle tones with a dark outline.
+
+**To cut when they come** (no cut code yet; agent): a place sheet is 1 column x 4 rows;
+rows split on the three horizontal lines, near an even split (`even`: a rail or a shelf is a
+long straight dark line and must not pass for a grid line); each row's drawing cleared of
+white or black ground and cropped to its drawing (alpha box); scaled to 768 pixels wide
+with nearest-neighbour, its height following its own ratio (no stretching); written to
+`assets/art/ui/place_tops/<setting id>.png` in the order of the table; an empty row (the
+fourth of `place_tops_cats_2`) skipped; the cutter prints each strip's ratio and warns
+outside 6:1 to 11:1, and writes `place_tops.json` (width, height per id). The icon sheet is
+cut as `ui_icons_3` is (`cut_objects`, folder `ui`, 2 x 1, `even`, 128 x 128). **Wiring**
+(agent, after the cut): the case screen lays its place's strip along the top of its bar,
+over the full width, in place of the mode's band there (the lists and doors keep the mode's
+top); a tap on it shows the case's title; no strip, no change. The X button swaps
+`icon_x_mode` and `icon_x_mode_on` with its state, as the menu swaps the sound icons.
+
+Run with nothing delivered: the prompt writer exits 0, `all_art_prompts.txt` holds 14
+prompts ("FOR THE OWNER: 14 prompts"), the five of 12.40 first; no file of `assets/`,
+`sprites/` or `lib/` changed. (Since 12.42 it holds 15.)
+
+### 12.42 No boat on the Ship's decks: a coil of rope and an anchor winch (2026-12-04)
+
+**Asked** (owner, 2026-12-04, problem 79, `input/problem79.jpeg`: a lifeboat drawn in the
+Ship's Bow, Romanian "Provă"): "for the decks i think we shouldn't show boats, maybe for
+"prova"/"pupa" in Romanian we could use different objects that normally stay on the deck,
+like rope". Ruled **"No boat; add deck things"**: the lifeboat leaves the Bow; two new deck
+objects for the Bow and the Deck, a **coil of rope** (one square, one can be on it) and an
+**anchor winch** (a windlass; one square, blocks). Reason: a whole boat standing on a ship's
+deck reads as a boat in the sea, not as a thing on board; rope and a winch are what a deck
+holds, and with them the open decks keep enough kinds without the lifeboat.
+
+**The sheet**: prompt 15 of `output/prompts/all_art_prompts.txt`, after the fourteen still
+owed of 12.40 and 12.41; prompt in `tool/sprite_prompts_round10.py` (section 3, `DECK`),
+joined to the list by that module's `SHEETS`, `prompts` and `notes`.
+
+| # | Sheet | Grid, ratio | Cells | Attach | Cut to |
+|---|---|---|---|---|---|
+| 15 | `objects_deck` | 2 x 2, 1:1 | rope coil v1, v2; anchor winch v1, v2 | objects_indoor (crate, barrel), objects_long_45 (cargo pallet, cargo net), objects_long_12 (ladder), objects_sit | `objects/rope_coil.png`, `_2`; `objects/anchor_winch.png`, `_2` |
+
+**Drawn as**: the rope coil a FLAT spiral of thick twisted hemp rope, its loose end lying
+out, light and low with a plain middle (an object to be on, 12.3); variant 2 cream rope
+with a blue marker strand. The winch a heavy iron drum between two side frames on a low
+base, a chain wound round it, a gear wheel and crank handles, dark and full (it blocks);
+variant 2 bottle green with a brass lever. Two variants each because every one-square
+object has two (`objectName`, `lib/widgets/art.dart`: variant 1 is `_2`). Risks named in
+the prompt: the coil must not read as the cats' BALL OF WOOL (the Ship is a place of Cats
+too: a flat spiral of thick rope, never a round ball of soft yarn), a rug or a basket; the
+winch not as the barrel, a cannon or the ship's wheel; no boat; no find of any mode. Kind
+ids `rope coil` and `anchor winch` (files with underscores), let pass by the prompt
+writer's check of `settings.dart` (`ruby.ONE_KINDS`) so that `lib/data/` may name them.
+
+**To cut when it comes** (agent): `cut_objects`, folder `objects`, 2 x 2, `even` (the
+winch's straight frames must not pass for grid lines), 128 x 128, as `objects_train_3`
+(`cut_engine` in `tool/cut_sheets_round9.py`); since 12.43 `cut_deck` there.
+
+**The data change, once drawn** (GEN-064: the data waits for the drawings; made on
+2026-12-04, 12.43): in the `ship` SettingDef of `lib/data/settings.dart` two new one-square
+kinds, the rope coil (`sit: true`) and the anchor winch (`sit: false`); the **Bow** allows
+the rope coil and the winch **instead of** the lifeboat; the **Deck** gains both (whether
+the lifeboat also leaves the Deck: the owner's words say "the decks"; to ask); names in
+every language (English to approve); `docs/Settings.md` Ship. The Ship cases of
+**Detective and Cats** are made again then (the Ship is in both packs), and the books.
+TODO 239.
+
+Run with nothing delivered: the prompt writer exits 0, `all_art_prompts.txt` holds 15
+prompts ("FOR THE OWNER: 15 prompts"), `objects_deck` last; no file of `assets/`,
+`sprites/` or `lib/` changed.
+
+**Rulings after the prompt (owner, 2026-12-04):** the lifeboat leaves the Deck too ("Yes, no boat on any deck"); the players read the two objects as "rope" and "anchor" (Romanian "frânghie" / "ancoră"), not "coil of rope" / "anchor winch"; the file names `rope_coil` and `anchor_winch` stay.
+
+### 12.43 The batch of 2026-12-04 (input/new23): the six object sheets
+
+The owner dropped fifteen images with generated names in `input/new23` (2026-12-04) for
+the fifteen prompts of `output/prompts/all_art_prompts.txt`; the icon and the eight place
+sheets are 12.43b. The six object sheets were matched by look (12.40's way): copied under
+their prompt names to a scratch `sprites/`, cut into a scratch folder and measured
+(`output/new23_objects/cut_new23.py`, art pixels a square on the sheet, 12.37), every file
+looked at beside the one in use at 128, on a dark ground and at 40 and 60 pixels a square
+(`output/new23_objects/contact_*.png`), then the accepted ones copied to `sprites/` and cut
+for real by `tool/cut_sheets.py`: 19 files, each byte for byte the one looked at; nothing
+else of `assets/art/` changed. Old files in `output/old/` (`things_<name>_before_fine.png`,
+`christmas_lost_toy_drum_before_fine.png`; the corner counter, seats and berths were kept by
+earlier cuts). No white fringe or blobs (transparent sheets).
+
+| Image | Prompt | Verdict |
+|---|---|---|
+| `Pixel_art_game_sprite_sheet_59daf860_2K.png` | 3 `things_2_fine_2` | accepted |
+| `Corner_counter_pixel_art_sheet_6ee0ea68_2K.png` | 4 `objects_long_simple_3_2` | accepted |
+| `Pixel_art_game_objects_sheet_aed2c3a4_2K.png` | 5 `objects_long_fine_5` | accepted |
+| `Create_pixel_art_ship_objects_b763bfa1_2K.png` | 15 `objects_deck` | accepted |
+| `Pixel_art_sheet_drawings_b0c717ac_2K.png` | 2 `objects_variants_7_fine_2` | refused |
+| `Corner_desk_pixel_art_sheet_6e91fd4c_2K.png` | 1 `objects_long_simple_4` | refused |
+
+- **Accepted and cut:**
+  - `things_2_fine_2`, the third try, all eight (crown, pocket watch, painting, gold coin,
+    diamond ring, key, piggy bank, the lost toy drum): 98 to 129 art pixels a square, against
+    42 to 68, blocks of about 5 sheet pixels; the grid closed this time. The key lies flat.
+    Noted, not refused: the painting is a framed landscape propped up at a slant, nearly as
+    tall as wide (the old one lies wide); it reads as a painting at 40 pixels.
+  - `objects_long_simple_3_2`, variant 2 of the corner counter, all four ways round: the
+    three cooker rings in the corner square, one pan on one arm, the loaf on its board on the
+    other, each empty quarter where asked; the same shape and view as variant 1. 48 art
+    pixels a square, coarser than variant 1 (64), but not seen to matter at 40 and 60.
+  - `objects_long_fine_5`, the red seats standing and both bunk berths standing: 102 to 120
+    art pixels a square (against 35 to 40), the berths at last one mattress seen from above,
+    pillow at the top, ladder at the foot; the window and carriage walls kept. Cut `even`
+    (`lent_third`): the window wall of the seats, a long dark line from the top of its cell,
+    passed for a grid line and the first cut lost it, as in input/new21.
+  - `objects_deck`, all four: two flat spirals of twisted rope (hemp; cream with a blue
+    strand), light, low, a plain middle, not a ball of wool; two dark iron winches on a red
+    base with a chain (the second green with a brass handle), not a barrel or a cannon. 97
+    to 103 art pixels a square. Cut by `cut_deck` (`tool/cut_sheets_round9.py`, 2 x 2,
+    `even`) to `objects/rope_coil.png`, `_2`, `objects/anchor_winch.png`, `_2`.
+- **Refused, the old files kept** (not in `sprites/`; in `output/new23_objects/held/`):
+  - `objects_variants_7_fine_2`, a third time at the same pixel (47 to 61 art pixels a
+    square, blocks of 10 to 11 sheet pixels, against 41 to 61). Asked a fourth time with
+    `things_2_fine_2`, which came right under the same words, attached first as the pixel to
+    copy (`NEW23_REFUSED_FINE`, section 12 of `tool/sprite_prompts_round9.py`). Not done
+    without the owner: leaving out the coarse `objects_variants_7` (12.40's next step).
+  - `objects_long_simple_4`, the corner desk (its first coming): all eight in a diagonal,
+    isometric view with slanting edges, not the game's view from the front and above; arms a
+    third of the square thick, so the L is not three equal squares (the cutter: a third of
+    the empty quarter drawn on in the two "top right empty" drawings, a wedge 1.6 times as
+    wide as tall); one drawing with two screens. Asked again with the accepted corner
+    counter (`objects_long_simple_3`) attached first as the model of shape and view
+    (`NEW23_DESK_REFUSED`, `NEW23_DESK_WORDS`).
+- **The data** (12.42; owner 2026-12-04, "Yes, no boat on any deck"): the `ship` SettingDef
+  has `rope coil` (code `p`, one can be on it) and `anchor winch` (code `a`, blocks); the Deck
+  and the Bow allow both; the lifeboat left both and the ship (its drawings stay;
+  `RETIRED_KINDS` lets the prompt writer pass it). English "rope" / "anchor", Romanian
+  "frânghie" / "ancoră" (owner); French "corde" / "ancre", Spanish "cuerda" / "el ancla",
+  Polish "lina" / "kotwica", Portuguese "corda" / "âncora" (agent drafts, TODO 142). The cat
+  table: a cat can be on the rope, not on the anchor. The Deck and the Bow keep two long kinds
+  (`fewLong` in `test/data/mapping_test.dart`, `FEW_LONG` in the prompt module). Packs made
+  again: 48 Detective cases (the 8 Ship cases of each level) and 47 of the 48 Ship cases of
+  Cats changed; Christmas unchanged; the books of Detective and Cats made again (5 cases each).
+
+Run with all this: the prompt writer exits 0 and `all_art_prompts.txt` holds 3 prompts: the
+corner desk (second try), `objects_variants_7_fine_2` (fourth try) and
+`place_tops_christmas_3` (12.43b).
+
+### 12.43b The batch of 2026-12-04 (input/new23), the X icon and the place tops
+
+The owner dropped fifteen images in `input/new23` (2026-12-04) for the fifteen prompts of
+`output/prompts/all_art_prompts.txt`. This part is prompts 6 to 14 (12.41); the object
+sheets (prompts 1 to 5 and 15) are another agent's (12.43). Each was matched to its prompt
+by looking at it (all nine came on a transparent ground with black grid lines), copied to
+`sprites/<sheet>.png`, cut into a scratch check first (`output/new23_check/check.py`:
+every strip laid on its bar colour at 360 dp, `strips_<mode>.png`), then cut for real by
+`tool/cut_sheets_round10.py`, run from `tool/cut_sheets.py` through `cut_sheets_ruby.py`.
+
+| Image in input/new23 | Sheet | Verdict |
+|---|---|---|
+| `Pixel_art_button_icons_384b38d8_2K` | `ui_icons_4` | accepted, both |
+| `Pixel_art_detective_game_strips_403b4f96_2K` | `place_tops_detective_1` | accepted, all four |
+| `Pixel_art_detective_game_strips_c1f35999_2K` | `place_tops_detective_2` | accepted, all four |
+| `Pixel_art_decorative_strips_sheet_cf25f0a8_2K` | `place_tops_detective_3` | accepted, all four |
+| `Pixel_art_game_strips_sheet_33342aaf_2K` | `place_tops_cats_1` | accepted, all four |
+| `Pixel_art_game_strips_86c1b477_2K` | `place_tops_cats_2` | accepted, three (the fourth row empty, as asked) |
+| `Christmas_pixel_art_strips_sheet_c677e193_2K` | `place_tops_christmas_1` | accepted, all four |
+| `Pixel_art_Christmas_strips_sheet_eecc9904_2K` | `place_tops_christmas_2` | accepted, all four |
+| `Christmas_pixel_art_strip_sheet_b9f6da10_2K` | `place_tops_christmas_3` | **refused whole** |
+
+- **The icon** (`ui/icon_x_mode.png`, `icon_x_mode_on.png`, 128 x 128, cut as
+  `ui_icons_3`): the pencil big, the X small at its tip, never the lone X of `icon_close`;
+  off cream, on a golden pencil, a brick-red X and three cream rays. Both read apart at 24
+  and 28 px on the oxblood bar (`output/new23_check/icons.png`). Each drawing is fitted to
+  its tile, so the lit one (rays included) stands a little smaller than the off one; not
+  seen to matter at 28 px.
+- **The strips accepted** (27, `ui/place_tops/<setting id>.png`, 768 px wide,
+  `place_tops.json`): ratios 7.39:1 (hotel) to 10.28:1 (ship), none outside 6:1 to 11:1;
+  no text, no people or animals, nothing that reads as a find of any mode, the base from
+  end to end. Noted, not refused: the Paris strip has no Eiffel Tower (the bistro awning,
+  the iron balcony and the croissant say "café street"); the cats' farm strip is two bands
+  (barn eaves over a fence) in one row; the hotel's burgundy valance is close to the oxblood
+  bar but its gold rail, fringe and tassels carry it; the cat café's wicker basket has cat
+  ears, as asked, and no face; the porthole of the Ship sits in a square brass plate (not a
+  pocket watch).
+- **Refused: `place_tops_christmas_3`** (grandma, snowtrain, winterpark, school_xmas): every
+  strip drawn on a painted band of dark green behind its motifs (the bar's colour copied as
+  a rectangle), and soft pale glow discs round the lamps; on the real pine bar the band
+  shows as a box of another green and the glows as pale blots (the prompt: "ONLY the base
+  and the motifs ... no frame", no gradients). Not put in `sprites/`: kept in
+  `output/new23_check/held/` and asked again under the same name (`TOPS_REFUSED` in
+  `tool/sprite_prompts_round10.py`, the "Second try" line). Until it comes those four
+  places keep the mode's top.
+- **How a place sheet is cut** (`tool/cut_sheets_round10.py`, the spec of 12.41): the rows
+  from the lines near an even split (`even_cells`), each row's drawing cropped to its alpha
+  box (8 px in from the lines), scaled to 768 wide nearest-neighbour at its own ratio, an
+  empty row (under 1% drawn) skipped, each ratio printed with a warning outside 6:1 to
+  11:1; a strip refused on a sheet otherwise taken goes in its `TOPS_REFUSED` and is not
+  cut.
+- **Wired** (APP-UX-022, APP-UX-015): the case screen lays its place's strip on top of its
+  bar, in place of the mode's top, over the whole width at the strip's own ratio
+  (`placeTopOf`, `placeTopHeight`, `PlaceTopStrip` in `lib/widgets/ui_art.dart`;
+  `caseBarLook` in `lib/screens/case_bar.dart`): 35 to 49 dp tall at 360 wide, 40 to 56 at
+  411, at most 64 (`placeTopMax`; a wider screen gets the strip centred at that height). It
+  lies in the band above the buttons' row and never on it; it takes no touch, so a tap on
+  it falls to the bar and shows the title. The lists and the doors keep the mode's top. The
+  X button draws the cut icons; `XModeStandIn` stays for when they are not loaded.
+  Pictures: `output/shots/place_tops/` (13 places, X off and on and the title, 360x780 and
+  411x914), contact sheets `output/shots/place_tops_contact_a.png` (off), `_b.png` (on).
+- **Run note**: the cut files vanished once from `assets/art/ui/` while another agent
+  worked in the tree (2026-12-04); cut again by `cut_sheets_round10.cut_all`. A full run
+  of `tool/cut_sheets.py` makes them again from `sprites/`.

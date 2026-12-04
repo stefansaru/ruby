@@ -167,7 +167,9 @@ mixin PtStory on WordingBase, PtNames, PtCommon {
     final place =
         '**Coloque.** Ponha cada $who em um quadrado. Há **um** em cada '
         'linha e em cada coluna, nunca dois. Um objeto escuro bloqueia o '
-        'quadrado; em um objeto claro dá para ficar.';
+        '${mode == Mode.cat ? 'quadrado; um gato pode ficar em um objeto '
+                  'claro. Nenhum gato entra na água.' : 'quadrado; em um objeto '
+                  'claro dá para ficar.'}';
     return <String>[read, place, find];
   }
 }
@@ -196,7 +198,8 @@ mixin PtHints on WordingBase, PtNames, PtCommon, PtStatements, PtStory {
 
   @override
   String hintTaken(CaseDef c, int person, Mode mode) =>
-      'Não pode ser ${emUm(_linha)} linha ou coluna já ocupada.';
+      '${quem(c, person, mode, first: true)} não estava ${emUm(_linha)} linha '
+      'ou coluna já ocupada.';
 
   @override
   String hintOneLeft(CaseDef c, int person, Mode mode) =>

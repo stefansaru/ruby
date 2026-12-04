@@ -33,6 +33,13 @@ import '../../story.dart';
 import '../base.dart';
 import 'fr_names.dart';
 
+/// The objects one is "dans" and not "sur": "dans un **arbre**" (owner,
+/// 2026-12-04, GEN-070; English `enInKinds`). Only a cat can be on them,
+/// so only a Cats sentence says it. Agent draft (TODO 142).
+const Set<String> frInKinds = <String>{
+  'tree', 'apple tree', 'cardboard box', 'basket', 'cat tunnel', 'cat bed', //
+};
+
 /// How a phrase is denied.
 enum FrNeg {
   /// Not denied: "était".
@@ -183,7 +190,8 @@ mixin FrStatements on WordingBase, FrCommon {
         if (now) {
           return '$have ${denied ? deObject(c, kind) : aObject(c, kind)}';
         }
-        return '$be ${term('on', 'sur')} ${aObject(c, kind)}';
+        final on = frInKinds.contains(c.kinds[kind].name) ? 'dans' : 'sur';
+        return '$be ${term('on', on)} ${aObject(c, kind)}';
       case BesideKind(:final int kind, :final int? exactly):
         if (exactly == null) {
           return '$be ${term('beside', 'à côté')} ${besideObject(c, kind)}';
@@ -224,11 +232,12 @@ mixin FrStatements on WordingBase, FrCommon {
         // 54): "Il avait un tapis dans sa colonne, mais n'était pas
         // dessus." Not of a square, and not of an object that blocks.
         final line = term('line', row ? 'ligne' : 'colonne');
+        final on = frInKinds.contains(c.kinds[k].name) ? 'dedans' : 'dessus';
         final notOn = !denied && !now && c.kinds[k].canOccupy
             ? (infinitive
-                  ? ' sans être dessus'
+                  ? ' sans être $on'
                   : ", mais ${_verb('être', FrNeg.pas, plural, false)} "
-                        'dessus')
+                        '$on')
             : '';
         return '$have ${denied ? deObject(c, k) : aObject(c, k)} '
             'dans $poss **$line**$notOn';
@@ -555,6 +564,11 @@ mixin FrStatements on WordingBase, FrCommon {
       );
     }
     if (c.liar) out.add('Exactement **une** déclaration est **fausse**.');
+    // The closed water of a Cats case (GEN-070; owner, 2026-12-04,
+    // "Approve all"). Agent draft (TODO 142).
+    if (mode == Mode.cat && c.areas.any((AreaDef a) => a.closed)) {
+      out.add("Aucun chat ne va dans l'eau.");
+    }
     return out.map(frTypo).toList();
   }
 }

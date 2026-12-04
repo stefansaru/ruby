@@ -279,6 +279,15 @@ void main() {
       MaterialApp(home: CaseScreen(pack: pack, index: 1)),
     );
     expect(find.textContaining('The stolen wallet'), findsOneWidget);
+    // The title shows under the bar only on a tap since the owner's "Only
+    // on tap" (2026-12-04, `showTitleOnOpen` false).
+    {
+      final top = tester.getRect(
+        find.byKey(const ValueKey<String>('case-bar-top')),
+      );
+      await tester.tapAt(Offset(top.center.dx, top.top + 2));
+      await tester.pump();
+    }
     // Its piece and, since 2026-12-03 (GEN-033), its title "The ... Wallet".
     expect(find.textContaining('Wallet'), findsNWidgets(2));
     expect(find.textContaining(c.people[c.silent].name), findsNothing);

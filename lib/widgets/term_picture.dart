@@ -528,7 +528,13 @@ List<ShownDrawing> drawingsOfObject(Art? art, String name, [CaseDef? c]) {
 
 /// One object: its drawings, its name, and whether someone can be on it.
 class ObjectCard extends StatelessWidget {
-  const ObjectCard({required this.name, required this.sit, this.c, super.key});
+  const ObjectCard({
+    required this.name,
+    required this.sit,
+    this.c,
+    this.mode = Mode.detective,
+    super.key,
+  });
 
   /// The English name of the object: its key, and the name of its
   /// drawing. The card shows the name in the language in use.
@@ -538,6 +544,10 @@ class ObjectCard extends StatelessWidget {
   /// The case whose grid the card is opened from: the card shows every
   /// drawing of the object that grid shows ([drawingsOfObject]).
   final CaseDef? c;
+
+  /// The story the card is told in: a Cats card speaks of a cat (owner,
+  /// 2026-12-04, "Approve all").
+  final Mode mode;
 
   @override
   Widget build(BuildContext context) {
@@ -554,9 +564,20 @@ class ObjectCard extends StatelessWidget {
           style: theme.textTheme.titleMedium,
         ),
         const SizedBox(height: 4),
-        Text(sit ? objectSits(name) : objectBlocks(name)),
-        if (squares > 1)
-          Text(objectCovers(name, sizes.first, most: squares, sit: sit)),
+        // An object that blocks says its size in its one sentence (owner,
+        // 2026-12-04, problem 76: "no need to write twice").
+        Text(
+          sit
+              ? objectSits(name, mode: mode)
+              : objectBlocks(
+                  name,
+                  squares: sizes.first,
+                  most: squares,
+                  mode: mode,
+                ),
+        ),
+        if (squares > 1 && sit)
+          Text(objectCovers(name, sizes.first, most: squares, mode: mode)),
       ],
     );
     return ValueListenableBuilder<Art?>(
@@ -650,18 +671,25 @@ class _DrawingPainter extends CustomPainter {
 /// Shows one term, or one object, over the game, as a sheet from the
 /// bottom. [c] is the case it is opened from: an object's card then shows
 /// the drawings its grid shows.
+///
+/// [spotlight]: the sheet's own clock, given by a screen that draws the
+/// grey behind the card itself, with holes (`ObjectSpotlight`, APP-UX-004):
+/// the sheet's barrier is then clear. Null: the usual grey barrier.
 Future<void> showTerm(
   BuildContext context,
   String id,
   Mode mode, {
   bool numbers = true,
   CaseDef? c,
+  AnimationController? spotlight,
 }) {
   final object = objectOfLink(id);
   return showModalBottomSheet<void>(
     context: context,
     showDragHandle: true,
     isScrollControlled: true,
+    transitionAnimationController: spotlight,
+    barrierColor: spotlight == null ? null : Colors.transparent,
     // The pale of the cards when the art is there (APP-UX-012).
     backgroundColor: hasPanel(UiArt.panelCard) ? UiArt.card : null,
     builder: (context) => SafeArea(
@@ -669,7 +697,12 @@ Future<void> showTerm(
         padding: const EdgeInsets.fromLTRB(20, 0, 20, 20),
         child: object == null
             ? TermCard(termOf(id), mode: mode, numbers: numbers)
-            : ObjectCard(name: object.name, sit: object.sit, c: c),
+            : ObjectCard(
+                name: object.name,
+                sit: object.sit,
+                c: c,
+                mode: mode,
+              ),
       ),
     ),
   );
@@ -704,7 +737,9 @@ class GlossaryScreen extends StatelessWidget {
     // then Cats listed the everyday places' objects; APP-UX-004).
     final objects = <String, bool>{
       for (final setting in placesOfMode(mode))
-        for (final kind in setting.kinds) kind.name: kind.sit,
+        // Cats read the cat table (GEN-070): a cat can be in a tree.
+        for (final kind in setting.kinds)
+          kind.name: mode == Mode.cat ? catSits(kind) : kind.sit,
     };
     // In the order of the names as this language says them, by its own
     // alphabet: "Árbol" among the As, not after "Vitrina" (2026-12-01).
@@ -737,7 +772,7 @@ class GlossaryScreen extends StatelessWidget {
               );
             }
             final name = names[i - glossary.length - 1];
-            return ObjectCard(name: name, sit: objects[name]!);
+            return ObjectCard(name: name, sit: objects[name]!, mode: mode);
           },
         ),
       ),

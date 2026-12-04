@@ -55,6 +55,9 @@ class Oracle {
           if (t[1] == 'notouch') noTouch = true;
         case 'kind':
           sit[t[1]] = t[2] == 'sit';
+        // "closed W": the bare floor of area W holds no piece (GEN-070).
+        case 'closed':
+          closed.addAll(t.sublist(1));
         case 'grid':
           final rows = int.parse(t[2]);
           final cols = int.parse(t[3]);
@@ -118,6 +121,9 @@ class Oracle {
   bool liar = false;
   bool noTouch = false;
   final Map<String, bool> sit = <String, bool>{};
+
+  /// The areas whose bare squares hold nobody: water in Cats (GEN-070).
+  final Set<String> closed = <String>{};
   final List<String> gridNames = <String>[];
   final List<List<List<OracleSquare?>>> grids = <List<List<OracleSquare?>>>[];
   final List<(Sq, Sq, bool)> openings = <(Sq, Sq, bool)>[];
@@ -153,11 +159,12 @@ class Oracle {
     }
   }
 
-  /// "A bare square can hold a person"; so can an object one can be on.
+  /// "A bare square can hold a person", unless its area is closed (GEN-070:
+  /// "no cat in the water"); so can an object one can be on.
   bool canHold(Sq s) {
     final x = at(s);
     if (x == null) return false;
-    return x.kind == null || sit[x.kind]!;
+    return x.kind == null ? !closed.contains(x.area) : sit[x.kind]!;
   }
 
   String area(Sq s) => at(s)!.area;

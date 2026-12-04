@@ -580,27 +580,12 @@ Map<String, List<String>> sharedAreaNames() {
   };
 }
 
-/// "Forms most worth a native eye": a short section at the top of a
-/// review prompt, chosen mechanically from the catalogue (2026-12-01): the
-/// shapes where an agent's translation is most likely to read wrong. A
-/// few of each: counts of nought, a thing counted as one of those who
-/// speak, the cats' and the Christmas words for those counted, a denied
-/// statement about everyone, the rule against touching, names in a case
-/// other than the nominative (Polish, Romanian), and the room names a
-/// language says differently from place to place.
-String worthANativeEye(Language language, {int each = 3}) {
-  final w = wordingOf(language);
-  const en = english;
-  final all = catalogue();
-  final out = StringBuffer()
-    ..writeln('## 0. Forms most worth a native eye\n')
-    ..writeln(
-      'Chosen by a program, not by a person: the kinds of sentence where '
-      'a translation is most often wrong. Read these first; each comes '
-      'again in its place below.\n',
-    );
+/// The kinds of line [worthANativeEye] picks for [language], each with
+/// its test on an entry of the catalogue; the review prompts of
+/// 2026-12-04 pick the same.
+Map<String, bool Function(Saying)> nativeEyePicks(Language language) {
   bool denied(CellTest t) => t is Not;
-  final picks = <String, bool Function(Saying)>{
+  return <String, bool Function(Saying)>{
     'Counts of nought': (Saying s) => switch (s.clue) {
       Others(:final int count) || Count(:final int count) => count == 0,
       _ => false,
@@ -642,6 +627,28 @@ String worthANativeEye(Language language, {int each = 3}) {
             _ => false,
           },
   };
+}
+
+/// "Forms most worth a native eye": a short section at the top of a
+/// review prompt, chosen mechanically from the catalogue (2026-12-01): the
+/// shapes where an agent's translation is most likely to read wrong. A
+/// few of each: counts of nought, a thing counted as one of those who
+/// speak, the cats' and the Christmas words for those counted, a denied
+/// statement about everyone, the rule against touching, names in a case
+/// other than the nominative (Polish, Romanian), and the room names a
+/// language says differently from place to place.
+String worthANativeEye(Language language, {int each = 3}) {
+  final w = wordingOf(language);
+  const en = english;
+  final all = catalogue();
+  final out = StringBuffer()
+    ..writeln('## 0. Forms most worth a native eye\n')
+    ..writeln(
+      'Chosen by a program, not by a person: the kinds of sentence where '
+      'a translation is most often wrong. Read these first; each comes '
+      'again in its place below.\n',
+    );
+  final picks = nativeEyePicks(language);
   for (final entry in picks.entries) {
     out.writeln('### ${entry.key}\n');
     final shapes = <String>{};

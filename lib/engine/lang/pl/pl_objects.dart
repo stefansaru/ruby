@@ -26,12 +26,21 @@ const Map<String, Thing> plObjects = <String, Thing>{
     'rośliny doniczkowej',
     'roślinę doniczkową',
   ),
-  'tree': Thing(G.n, 'drzewo', 'drzewa', 'drzewo'),
+  'tree': Thing(G.n, 'drzewo', 'drzewa', 'drzewo', 'na', 'drzewie'),
   'car': Thing(G.n, 'auto', 'auta', 'auto', 'w', 'aucie'),
   'long table': Thing(G.m, 'długi stół', 'długiego stołu', 'długi stół'),
   'counter': Thing(G.f, 'lada', 'lady', 'ladę'),
   'corner counter': Thing(G.f, 'narożna lada', 'narożnej lady', 'narożną ladę'),
-  'bookcase': Thing(G.f, 'biblioteczka', 'biblioteczki', 'biblioteczkę'),
+  // No name inside another (owner, 2026-12-04, problems 73 and 77: small
+  // bookshelf / wide bookcase, rose bush / berry bush; GEN-069). Agent draft.
+  'bookcase': Thing(
+    G.f,
+    'szeroka biblioteczka',
+    'szerokiej biblioteczki',
+    'szeroką biblioteczkę',
+    'na',
+    'szerokiej biblioteczce',
+  ),
   'hedge': Thing(G.m, 'żywopłot', 'żywopłotu', 'żywopłot'),
   'corner sofa': Thing(
     G.m,
@@ -58,8 +67,8 @@ const Map<String, Thing> plObjects = <String, Thing>{
     'na',
     'długiej ławce',
   ),
-  'fence': Thing(G.m, 'płot', 'płotu', 'płot'),
-  'wardrobe': Thing(G.f, 'szafa', 'szafy', 'szafę'),
+  'fence': Thing(G.m, 'płot', 'płotu', 'płot', 'na', 'płocie'),
+  'wardrobe': Thing(G.f, 'szafa', 'szafy', 'szafę', 'na', 'szafie'),
   'long rug': Thing(
     G.m,
     'długi dywan',
@@ -69,10 +78,17 @@ const Map<String, Thing> plObjects = <String, Thing>{
     'długim dywanie',
   ),
   'picnic blanket': Thing(G.m, 'koc', 'koca', 'koc', 'na', 'kocu'),
-  'log pile': Thing(G.m, 'stos drewna', 'stosu drewna', 'stos drewna'),
+  'log pile': Thing(
+    G.m,
+    'stos drewna',
+    'stosu drewna',
+    'stos drewna',
+    'na',
+    'stosie drewna',
+  ),
   'ladder': Thing(G.f, 'drabina', 'drabiny', 'drabinę'),
   'clothes rack': Thing(G.m, 'wieszak', 'wieszaka', 'wieszak'),
-  'piano': Thing(G.n, 'pianino', 'pianina', 'pianino'),
+  'piano': Thing(G.n, 'pianino', 'pianina', 'pianino', 'na', 'pianinie'),
   'bathtub': Thing(G.f, 'wanna', 'wanny', 'wannę'),
   'corner desk': Thing(
     G.n,
@@ -90,8 +106,8 @@ const Map<String, Thing> plObjects = <String, Thing>{
   ),
   'flower bed': Thing(G.m, 'klomb', 'klombu', 'klomb'),
   'rose bush': Thing(G.m, 'krzew róży', 'krzewu róży', 'krzew róży'),
-  'apple tree': Thing(G.f, 'jabłoń', 'jabłoni', 'jabłoń'),
-  'crate': Thing(G.f, 'skrzynia', 'skrzyni', 'skrzynię'),
+  'apple tree': Thing(G.f, 'jabłoń', 'jabłoni', 'jabłoń', 'na', 'jabłoni'),
+  'crate': Thing(G.f, 'skrzynia', 'skrzyni', 'skrzynię', 'na', 'skrzyni'),
   'bin': Thing(G.m, 'kosz', 'kosza', 'kosz'),
   'paint pot': Thing(G.f, 'puszka farby', 'puszki farby', 'puszkę farby'),
   'towel': Thing(G.m, 'ręcznik', 'ręcznika', 'ręcznik', 'na', 'ręczniku'),
@@ -99,7 +115,7 @@ const Map<String, Thing> plObjects = <String, Thing>{
   'sunbed': Thing(G.m, 'leżak', 'leżaka', 'leżak', 'na', 'leżaku'),
   'umbrella': Thing(G.m, 'parasol', 'parasola', 'parasol'),
   'palm': Thing(G.f, 'palma', 'palmy', 'palmę'),
-  'rock': Thing(G.m, 'kamień', 'kamienia', 'kamień'),
+  'rock': Thing(G.m, 'kamień', 'kamienia', 'kamień', 'na', 'kamieniu'),
   'canoe': Thing(G.m, 'kajak', 'kajaka', 'kajak', 'w', 'kajaku'),
   'raft': Thing(G.f, 'tratwa', 'tratwy', 'tratwę', 'na', 'tratwie'),
   'volleyball net': Thing(G.f, 'siatka', 'siatki', 'siatkę'),
@@ -108,6 +124,8 @@ const Map<String, Thing> plObjects = <String, Thing>{
     'deska surfingowa',
     'deski surfingowej',
     'deskę surfingową',
+    'na',
+    'desce surfingowej',
   ),
   'air mattress': Thing(
     G.m,
@@ -126,9 +144,14 @@ const Map<String, Thing> plObjects = <String, Thing>{
     'na',
     'dmuchanym kole',
   ),
-  'big rock': Thing(G.m, 'głaz', 'głazu', 'głaz'),
-  'dune': Thing(G.f, 'wydma', 'wydmy', 'wydmę'),
-  'bush': Thing(G.m, 'krzak', 'krzaka', 'krzak'),
+  'big rock': Thing(G.m, 'głaz', 'głazu', 'głaz', 'na', 'głazie'),
+  'dune': Thing(G.f, 'wydma', 'wydmy', 'wydmę', 'na', 'wydmie'),
+  'bush': Thing(
+    G.m,
+    'krzak z jagodami',
+    'krzaka z jagodami',
+    'krzak z jagodami',
+  ),
   'log': Thing(G.f, 'kłoda', 'kłody', 'kłodę', 'na', 'kłodzie'),
   'footbridge': Thing(G.f, 'kładka', 'kładki', 'kładkę', 'na', 'kładce'),
   'fallen tree': Thing(
@@ -150,9 +173,11 @@ const Map<String, Thing> plObjects = <String, Thing>{
   'service counter': Thing(G.n, 'okienko', 'okienka', 'okienko'),
   'bookshelf': Thing(
     G.f,
-    'półka na książki',
-    'półki na książki',
-    'półkę na książki',
+    'mała półka na książki',
+    'małej półki na książki',
+    'małą półkę na książki',
+    'na',
+    'małej półce na książki',
   ),
   'kitchen worktop': Thing(
     G.m,
@@ -166,6 +191,8 @@ const Map<String, Thing> plObjects = <String, Thing>{
     'paleta z ładunkiem',
     'palety z ładunkiem',
     'paletę z ładunkiem',
+    'na',
+    'palecie z ładunkiem',
   ),
   'cargo net': Thing(
     G.f,
@@ -212,19 +239,22 @@ const Map<String, Thing> plObjects = <String, Thing>{
     'legowisko',
     'legowiska',
     'legowisko',
-    'na',
+    'w',
     'legowisku',
   ),
   'scratching post': Thing(G.m, 'drapak', 'drapaka', 'drapak'),
-  'cardboard box': Thing(G.m, 'karton', 'kartonu', 'karton'),
+  'cardboard box': Thing(G.m, 'karton', 'kartonu', 'karton', 'w', 'kartonie'),
   'cat tunnel': Thing(
     G.m,
     'tunel dla kota',
     'tunelu dla kota',
     'tunel dla kota',
+    'w',
+    'tunelu dla kota',
   ),
   'chimney': Thing(G.m, 'komin', 'komina', 'komin'),
-  'skylight': Thing(G.n, 'okno dachowe', 'okna dachowego', 'okno dachowe'),
+  // Problem 80 (2026-12-04): not "okno dachowe" beside the Dachy.
+  'skylight': Thing(G.m, 'świetlik', 'świetlika', 'świetlik'),
   // Drawn in every way they lie on 2026-12-03 (docs/Art.md 12.27), in
   // the packs since: agent drafts (TODO 142).
   'ice sculpture': Thing(
@@ -245,6 +275,8 @@ const Map<String, Thing> plObjects = <String, Thing>{
     'drzewko dla kota',
     'drzewka dla kota',
     'drzewko dla kota',
+    'na',
+    'drzewku dla kota',
   ),
   'window seat': Thing(
     G.f,
@@ -358,11 +390,14 @@ const Map<String, Thing> plObjects = <String, Thing>{
   'mat': Thing(G.f, 'mata', 'maty', 'matę', 'na', 'macie'),
   'blackboard': Thing(G.f, 'tablica', 'tablicy', 'tablicę'),
   'seat': Thing(G.n, 'siedzenie', 'siedzenia', 'siedzenie', 'na', 'siedzeniu'),
-  'trunk': Thing(G.m, 'kufer', 'kufra', 'kufer'),
+  'trunk': Thing(G.m, 'kufer', 'kufra', 'kufer', 'na', 'kufrze'),
   'suitcase': Thing(G.f, 'walizka', 'walizki', 'walizkę'),
   'stove': Thing(G.m, 'piecyk', 'piecyka', 'piecyk'),
-  'barrel': Thing(G.f, 'beczka', 'beczki', 'beczkę'),
+  'barrel': Thing(G.f, 'beczka', 'beczki', 'beczkę', 'na', 'beczce'),
   'lifeboat': Thing(G.f, 'szalupa', 'szalupy', 'szalupę', 'w', 'szalupie'),
+  // The Ship's deck things (2026-12-04): agent draft (TODO 142).
+  'rope coil': Thing(G.f, 'lina', 'liny', 'linę', 'na', 'linie'),
+  'anchor winch': Thing(G.f, 'kotwica', 'kotwicy', 'kotwicę'),
   'tent': Thing(G.m, 'namiot', 'namiotu', 'namiot', 'w', 'namiocie'),
   'pool table': Thing(
     G.m,
@@ -456,11 +491,17 @@ const Map<String, Thing> plObjects = <String, Thing>{
   // can be stood on.
   'barrier': Thing(G.f, 'barierka', 'barierki', 'barierkę'),
   // Not "kosz": that is the bin.
-  'basket': Thing(G.m, 'koszyk', 'koszyka', 'koszyk'),
+  'basket': Thing(G.m, 'koszyk', 'koszyka', 'koszyk', 'w', 'koszyku'),
   'clock': Thing(G.m, 'zegar', 'zegara', 'zegar'),
   'planter': Thing(G.f, 'donica', 'donicy', 'donicę'),
   // Not "wyciąg": that is the area "Ski Lift".
-  'ski lift': Thing(G.m, 'orczyk', 'orczyka', 'orczyk'),
+  // Drawn as a chair lift (owner, 2026-12-04).
+  'ski lift': Thing(
+    G.m,
+    'wyciąg krzesełkowy',
+    'wyciągu krzesełkowego',
+    'wyciąg krzesełkowy',
+  ),
   'ski rack': Thing(
     G.m,
     'stojak na narty',

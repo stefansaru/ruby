@@ -296,8 +296,8 @@ void main() {
     expect(_pops(heard), 0);
   });
 
-  testWidgets('APP-UX-017 the doors spread to fill the page: equal gaps of '
-      'at least 28, the first at the top and the last at the foot; on a '
+  testWidgets('APP-UX-017 the doors spread to fill the page: four equal '
+      'gaps of at least 28, above, between and below the doors; on a '
       'short phone they shrink and nothing scrolls', (tester) async {
     for (final logical in <Size>[
       const Size(360, 780),
@@ -318,19 +318,21 @@ void main() {
       ];
       expect(gaps.first, closeTo(gaps.last, 0.01), reason: '$logical');
       expect(gaps.first, greaterThanOrEqualTo(HomeScreen.doorGap));
+      // Four equal gaps (owner, 2026-12-04: "Please make 4 equidistant
+      // spaces"): above the first door and below the last as between them.
       final body = tester.getRect(find.byType(LayoutBuilder).first);
-      expect(rects.first.top, closeTo(body.top, 0.01));
-      expect(rects.last.bottom, closeTo(body.bottom, 0.01));
+      expect(rects.first.top - body.top, closeTo(gaps.first, 0.01));
+      expect(body.bottom - rects.last.bottom, closeTo(gaps.first, 0.01));
       expect(rects.last.bottom, lessThanOrEqualTo(logical.height));
       if (logical.height >= 780) {
-        // The doors at their own height; the gap far over the 28 of before.
+        // The doors at their own height; the room shared by four gaps.
         expect(rects.first.height, ModeDoor.height, reason: '$logical');
-        expect(gaps.first, greaterThan(1.5 * HomeScreen.doorGap));
+        expect(gaps.first, greaterThan(HomeScreen.doorGap));
       } else {
         expect(rects.first.height, lessThan(ModeDoor.height));
       }
     }
-    expect(HomeScreen.spread(1000).gap, (1000 - 3 * ModeDoor.height) / 2);
+    expect(HomeScreen.spread(1000).gap, (1000 - 3 * ModeDoor.height) / 4);
     expect(HomeScreen.spread(300).gap, HomeScreen.doorGap);
   });
 

@@ -1248,3 +1248,199 @@ Notes: `output/progress/fix_2026-12-04.md`; pictures `output/shots/long_press_12
 - `wide/fallen_tree_v1.png` protected as hand-edited (`HAND_EDITED`,
   `tool/cut_sheets_extra.py`), beside the reeds, so no cut writes over it.
 - Left: the vibration judged on a phone (TODO 220).
+
+## input/new21: the simpler drawings cut, three tries refused (2026-12-04, NEW21)
+
+The owner's seven drawings for the eight prompts of `output/prompts/all_art_prompts.txt`
+(`input/new21`; `objects_long_simple_4`, the corner desk, did not come). Scratch cut,
+measures and contact sheets at 40 px a square: `output/new21_check/`; `docs/Art.md` 12.40.
+
+- Accepted and cut (51 files, the old ones in `output/old/`): `objects_simple_1` (eleven
+  one-square drawings), `objects_long_simple_1` and `_2` (counter, long table, kitchen
+  worktop, work table, drying rack, tool bench, both variants both ways), the corner counter
+  variant 1 of `objects_long_simple_3`, the four air mattresses of `objects_long_fine_4`
+  (70 to 89 art pixels a square, against 42 to 44).
+- Refused, the old files kept: `objects_variants_7_fine_2` and `things_2_fine_2` (no finer
+  a second time; held in `output/new21_check/held/`, asked a third time), the corner counter
+  variant 2 (rings not in the corner, one quarter wrong), the red seats and both bunk berths
+  standing (asked again on `objects_long_simple_3_2` and `objects_long_fine_5`).
+- `cells_by_row` in `tool/cut_sheets.py` (spec `by_row`) for sheets whose rows are split
+  each their own way; section 10 of `tool/sprite_prompts_round9.py` (`NEW21_BY_ROW`,
+  `NEW21_REFUSED`, `NEW21_LONG_REFUSED`, the two new sheets, a standing look for the bunk
+  berth's prompt); `cut_third` in `tool/cut_sheets_round9.py`. The finer redraw of
+  `skeleton_2` is no longer asked: the simpler one replaced it.
+- `all_art_prompts.txt` now holds five prompts (TODO 226).
+- Gates: analyze clean, 1067 tests passed, dry run unchanged, `check_cases` 1995 cases
+  sound, core coverage 99.04 %.
+
+## Translation review prompts with context (2026-12-04, TODO 142)
+
+The owner: "please provide all_translation_review_prompts that contains the translated
+strings in the given application context"; by multiple choice: for an AI chatbot first,
+one file per language and an index, the screen, the limit and real examples for every
+string, a primer pasted first with rendered pictures, pictures per language
+(docs/features/Translation.md, "The review prompts").
+
+- `lib/engine/lang/where_seen.dart`: a `Where` (screen > spot, limit at 360 dp) for every
+  catalogue entry, every word of the screens, every kind of name, case titles and lesson
+  lines; `test/lang/where_seen_test.dart`.
+- `Saying.on` and `Wants` in the catalogue: the lines of a case and the hints that name
+  only people and the case's thing are said again about a real shipped case.
+- `lib/services/review_prompts.dart`: the primer `00_context.md`, a file per reviewed
+  language (en-US and pt-PT as differences) and the index `README.md`;
+  `nativeEyePicks` taken out of `worthANativeEye` (`translation.dart`) to share it;
+  `test/services/review_prompts_test.dart`.
+- `tool/write_review.dart prompts` writes `output/prompts/all_translation_review_prompts/`;
+  `test/screens/review_shots_test.dart` renders its pictures when `RUBY_REVIEW_SHOTS` is
+  set (nine in English, four per language, all looked at). The hint that names the
+  person ("**Bea** was not in a row or column that is already taken.") is in them as
+  worded today.
+- The earlier prompts (`<code>`, `all`, `ai`) are kept.
+
+## The hint names the person, four equal gaps, the en-US review (2026-12-04)
+
+- Problem 70: the hint step of the taken rows and columns names the person: "**Bea** was
+  not in a row or column that is already taken." (owner: "containing the name too"), in
+  every language, Polish with the person's gender (docs/features/Hints.md).
+- The main page: four equal gaps, above the first door, between the doors and below the
+  last (owner: "4 equidistant spaces"; APP-UX-017; `HomeScreen.spread`).
+- The prompt files: `all_art_prompts.txt` (was `all_prompts.txt`), `all_sfx_prompts.txt`
+  with only the sounds still owed and `every_sfx_prompt.txt` with all of them.
+- The en-US review's rulings (docs/features/Translation.md): lesson 2 says "That square is
+  in the Sea"; the long-object card and lesson 2's subtitle kept; the primer says what is
+  chosen on purpose. Installed on the phone before the lesson change.
+
+## Names apart, one sentence for a long blocking object, no Romanian diminutive (2026-12-04, problems 73, 74, 76, 77)
+
+- Problems 73 and 77 (owner, by multiple choice: "Rename, all languages"): English
+  "small bookshelf", "wide bookcase", "berry bush" ("rose bush" stays); Romanian "raft
+  mic de cărți", "dulap lat cu cărți", "tufă de trandafiri", "tufiș cu boabe"; the other
+  languages agent drafts of the same idea (Spanish "estantería pequeña", "estantería
+  ancha", "arbusto de bayas"; French "petite bibliothèque", "bibliothèque large",
+  "buisson à baies"; Polish "mała półka na książki", "szeroka biblioteczka", "krzak z
+  jagodami"; Portuguese "estante pequena", "estante larga", "arbusto de bagas"). The
+  kinds keep their ids; no pack changed for it. New GEN-069 and
+  `test/lang/object_names_test.dart`; the other alike pairs it found wait for the owner
+  (`waitingForTheOwner`, docs/features/Translation.md).
+- Problem 76 (owner: "should write there "occupies both" in case of two, no need to
+  write twice"): the card of an object that blocks says one sentence with its size, "It
+  fills both its squares: nobody can be there." (`objectBlocks(object, {squares,
+  most})`, every language; `ObjectCard` no longer adds "It covers" for one that blocks).
+- Problem 74 (owner: "don't use bird diminutive at all in Romanian, because this sounds
+  vulgar"): the toy bird's title word is "Pasăre de jucărie", no longer the diminutive;
+  `test/lang/ro_diminutive_test.dart`. The longer Romanian title changes 15 titles of
+  the cat pack (the 42-character limit, GEN-033): the pack is NOT made again yet, so the
+  dry run of the generator reports `cases_cat.dart` as differing until it is.
+- The review prompts written again (`dart run tool/write_review.dart prompts`).
+
+## Cats have their own rules: the cat table, no cat in the water (2026-12-04, problems 76, 78; GEN-070)
+
+- Owner: "for cats mode there should be a different rule on occupiable objects. Cats can
+  occupy very many objects e.g. tree, cat tree, bookcase maybe, etc.. but not
+  swimmingpool or bathtub"; problem 78: "Dana appears to be in the water". Rulings on
+  `output/cat_rules/proposal_2026-12-04.md`: the table "As proposed", "Boats and
+  bridges allowed", "in" for six kinds, "Change the shared boards", Detective unchanged.
+- The cat table `catCanBeOn` (lib/data/cats.dart, 51 kinds a cat can be on, 51 not); a
+  Cats case reads it (`GenConfig.cats`, `drawScene`); its rooms of water are closed: a
+  `closed` line in the case text (`parseCase`, `writeCase`, docs/Levels.md),
+  `CaseDef.canOccupy` false on bare closed floor, `CaseDef.isClosed`; the oracle reads it;
+  the grid crosses closed squares from the start (`case_grid.dart`, one loop); the
+  glossary's object list reads the cat table in Cats (`term_picture.dart`, one line).
+  Every row and column of a Cats case keeps two squares a cat can take (`narrowLine`,
+  scene drawn again). `catRuleFault` in every shipped check. New GEN-070; Cats clauses in
+  GEN-002, 003, 031, 046, 047, 049, 053, 055, 066.
+- "In" for tree, apple tree, cardboard box, basket, cat tunnel, cat bed in every language
+  (`enInKinds`, `frInKinds` "dans/dedans", `esInKinds` "en", `roInKinds` "într-un";
+  Polish a preposition and locative for every kind a cat can be on; Portuguese "em").
+- The cat pack made again (600, 25 s): 0 cats or finds on bare water (150 cases had one
+  before), 112 pieces on a boat, raft or footbridge, 284 on a kind only a cat can be on
+  (50 in a tree); blocked squares 17.6 % (closed water 4.0 %). This also made the
+  Romanian toy-bird titles (TODO 234). Detective and Christmas packs unchanged.
+- The lessons, one set for three modes: rose bushes for the Home trees (01, 13, 14),
+  berry bushes, a pig and a well for the Farm's trees, barrel and crate (04), bins for the
+  City trees (11), the Dunes for lesson 02's Sea, the Bar for lesson 08's Pool; every
+  language's lesson lines moved with them (agent drafts).
+
+## The case bar without a title, X mode, the long press opens any object's card (2026-12-04)
+
+- The case bar has no title; back, start again, X, undo, hint, menu stand at equal
+  distances (`CaseBar`, `lib/screens/case_bar.dart`; APP-UX-012). The title shows under
+  the bar for three seconds when its top or a gap between buttons is tapped, and once as a
+  case opens (`showTitleOnOpen`, the agent's proposal; APP-UX-022).
+- X mode (APP-GAM-017): the X button left of undo, a Material stand-in (pencil and a
+  small X; on, on a golden disc) until `icon_x_mode` / `icon_x_mode_on` are cut (TODO
+  236). On, a tap crosses or uncrosses and a drag paints (erasing when it began on a
+  cross); each cross changed wobbles the button (not with reduced motion); it goes when
+  the case is solved, also by an Undo.
+- A long press opens the card of any object on its square (sittable or blocking) and
+  does nothing on a square with no object (APP-UX-004); it no longer crosses.
+- `PersonCard` and `StatementLine` moved to `lib/screens/person_card.dart` (the case
+  screen's 2000-line cap). New word `xModeButton` in every language ("X mode"; the
+  other languages agent drafts). No lesson taught the long-press cross: no lesson line
+  changed. Pictures: `output/shots/case_bar/`.
+
+## Cats words, no canoe, the Spanish review, problem 80's test (2026-12-04)
+
+- The canoe blocks for cats (owner, "No canoe"; `catCanBeOn`: 50 kinds a cat can be on,
+  52 not); GEN-070, GEN-053, GameRules, Modes, Settings.
+- The Cats wording, approved ("Approve all"), every language: object cards, the long
+  object's sentence, the glossary's On, the books' How to play, and the case rule "No cat
+  goes in the water." (Translation.md, rulings of 2026-12-04).
+- Four approved English changes in every language (grid, sides, alone with, lesson 9).
+- The Spanish review applied per the owner's rulings; tabs measured at 360 dp; what was
+  skipped is TODO 241. The review prompt's pattern of another story fixed.
+- `test/lang/area_names_test.dart` (problem 80) with 256 pairs waiting for the owner;
+  proposals in `output/translation/area_object_pairs_2026-12-04.md` (TODO 240).
+- Every pack made again: the cat pack 47 puzzles changed (the canoe) and 9 titles; titles
+  only elsewhere (Christmas 39, Detective 7: Spanish area names under GEN-033). The cat
+  book's cases made again. Review prompts written again.
+
+## The X icon and the place tops, input/new23 (2026-12-04)
+
+- Item 236 closed: `ui_icons_4` cut to `ui/icon_x_mode.png` and `icon_x_mode_on.png`; the
+  X button draws them (the stand-in stays for when they are not loaded).
+- Item 237, most of it: 27 of the 31 place strips accepted and cut to
+  `assets/art/ui/place_tops/` with `place_tops.json` by the new cutter
+  `tool/cut_sheets_round10.py`; the case screen lays its place's strip on top of its bar,
+  in place of the mode's top, over the whole width at its own ratio (at most 64 dp), above
+  the buttons; a tap on it shows the title (APP-UX-022). The lists and doors keep the
+  mode's top. `place_tops_christmas_3` refused (a painted green band, glows) and asked
+  again (prompt 14, "Second try"). docs/Art.md 12.43b; test
+  `test/screens/place_tops_test.dart`; pictures `output/shots/place_tops/`.
+
+## input/new23, the object sheets; rope and anchor on the Ship (2026-12-04)
+
+- Of the six object sheets of `input/new23` (docs/Art.md 12.43) four accepted and cut (19
+  files): `things_2_fine_2` (the Detective finds and the toy drum at 98 to 129 art pixels a
+  square, against 42 to 68), `objects_long_simple_3_2` (corner counter variant 2),
+  `objects_long_fine_5` (the seats and both berths standing; cut `even`) and `objects_deck`
+  (`cut_deck`, new in `tool/cut_sheets_round9.py`). Refused: `objects_variants_7_fine_2` (a
+  third time no finer; asked a fourth time with `things_2_fine_2` as the pixel model) and
+  `objects_long_simple_4` (the corner desk, diagonal view; asked again with the corner
+  counter as the model). Checks and contact sheets: `output/new23_objects/`.
+- Item 239 closed: the Ship's Deck and Bow hold `rope coil` and `anchor winch` ("rope",
+  "anchor"), the lifeboat is gone; names in every language, the cat table, docs/Settings.md.
+  Packs made again: 48 Detective cases (8 per level, all Ship) and 47 Cats cases changed,
+  Christmas unchanged; the Detective and Cats books made again (5 cases each). The prompt
+  writer lets the lifeboat's drawing pass (`RETIRED_KINDS`) and the two decks have two long
+  kinds (`FEW_LONG`, `fewLong`). `all_art_prompts.txt`: 3 prompts.
+
+## Problem 80 applied: area names apart from their objects (2026-12-04)
+
+- Item 240 closed. The owner approved the final list (2026-12-04, "Approve all" for
+  English and Romanian; Portuguese kitchen "Keep both, allowed overlap"; missed pairs "Yes,
+  widen the test and fix"): `output/translation/area_renames_final_2026-12-04.md`.
+- English shows its own area names through `enAreas` (en_gb.dart; the key every case
+  stores stays): Hills, Shore, Yard, Garden, Lane, Lawn, Path, Park, Fire Circle,
+  Campsite, Tool Shed, Tulips, Evergreens, Shed, Lake, Pavement (US Sidewalk), Woods, Base
+  Station, Restaurant, Baggage Car, Loft, Storehouse, Skating Rink, Square, Art Room, Toy
+  Room, Slope; US Sorting Room. Objects: worktop (US countertop), billiard table,
+  chairlift. `enOnAreas` gains the Kiosk Corner and the Tents, loses the Ski Lift.
+- Romanian, French, Polish, Portuguese and Spanish renamed in their own tables (gender,
+  number and prepositions with them); the ski lift is a chair lift in every language
+  (drawn so). The beach lesson says "the Hills" (and each language's word).
+- `test/lang/area_names_test.dart` reads stems of three letters and words without their
+  accents; `waitingForTheOwner` is empty; the approved overlaps and the false matches are
+  listed one by one with a reason.
+- Packs made again: only titles changed (87: Detective 10, Cats 21, Christmas 57, counted
+  against packs made from the same code before the renames); no puzzle changed.

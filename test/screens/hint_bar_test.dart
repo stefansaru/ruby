@@ -506,7 +506,13 @@ void main() {
         find.byKey(const ValueKey<String>('hint-last')),
       );
       expect(last.top, greaterThanOrEqualTo(visible.bottom - 1));
-      expect(last.left, greaterThan(prev.left));
+      // Beside the buttons when there is room, else on its own line under
+      // them (the bar's Wrap): never over or before Previous.
+      expect(
+        last.left > prev.left || last.top >= prev.bottom - 1,
+        isTrue,
+        reason: 'Last step $last, Previous $prev',
+      );
     }
 
     // Step on to the end, keeping what each step drew.

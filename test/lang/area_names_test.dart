@@ -1,0 +1,521 @@
+// Problem 80 (owner, 2026-12-04: "sometimes there is an ambiguity between
+// the area name and the main object in that area e.g. Chiosc/Chioscuri,
+// Trandafiri"; ruling "Rename areas + a test"): in every language no area
+// of a place shares a content word, or its plural or stem, with the name of
+// an object that place can hold. A statement says "in the Kiosk Corner" and
+// "beside a kiosk"; when the two names share a word a player can read one
+// for the other.
+//
+// Every pair found is in one of three lists (owner, 2026-12-04, "Three
+// kinds", after the review in output/translation/area_review_2026-12-04.md):
+// `waitingForTheOwner` (not ruled on yet; empty since the renames of
+// 2026-12-04, owner: "Approve all"),
+// `approvedOverlaps` (related but clear, with a reason) and `differentWords`
+// (a false match, with a reason). The last two name one language, place,
+// area and object each, never a word for the whole game ("never ignore a
+// word globally: snow, kitchen, bank"). A pair leaves its list when its
+// names change; a new pair fails the test until it is put in one.
+//
+// RUBY_AREA_PAIRS=<file> writes every pair found, with the names, per
+// language (the list for the owner is made from it).
+import 'dart:io';
+
+import 'package:flutter_test/flutter_test.dart';
+import 'package:ruby/data/cats.dart';
+import 'package:ruby/data/christmas.dart';
+import 'package:ruby/data/settings.dart';
+import 'package:ruby/engine/lang/base.dart' show plainLetters;
+import 'package:ruby/engine/lang/lang.dart';
+
+import '../support/languages.dart';
+
+/// The places of the packs: Detective, the cats' own, Christmas.
+final List<SettingDef> packPlaces = <SettingDef>[
+  ...settings,
+  ...catPlaces,
+  ...christmasSettings,
+];
+
+/// Words that carry no meaning of their own, per language code (the
+/// articles, the prepositions and "and").
+const Map<String, Set<String>> _small = <String, Set<String>>{
+  'en': <String>{
+    'the',
+    'a',
+    'an',
+    'of',
+    'and',
+    'with',
+    'in',
+    'on',
+    'for',
+    'to',
+  },
+  'es': <String>{
+    'el',
+    'la',
+    'los',
+    'las',
+    'de',
+    'del',
+    'con',
+    'en',
+    'al',
+    'para',
+    'y',
+    'un',
+    'una',
+    'a',
+  },
+  'fr': <String>{
+    'le',
+    'la',
+    'les',
+    'l',
+    'de',
+    'du',
+    'des',
+    'd',
+    'à',
+    'au',
+    'aux',
+    'en',
+    'pour',
+    'et',
+    'avec',
+    'un',
+    'une',
+    'sur',
+  },
+  'pl': <String>{'z', 'ze', 'w', 'we', 'na', 'do', 'i', 'o', 'dla', 'pod'},
+  'pt': <String>{
+    'o',
+    'a',
+    'os',
+    'as',
+    'de',
+    'do',
+    'da',
+    'dos',
+    'das',
+    'com',
+    'em',
+    'no',
+    'na',
+    'nos',
+    'nas',
+    'para',
+    'e',
+    'um',
+    'uma',
+  },
+  'ro': <String>{
+    'de',
+    'cu',
+    'la',
+    'din',
+    'pe',
+    'și',
+    'în',
+    'a',
+    'al',
+    'ale',
+    'pentru',
+    'o',
+    'un',
+  },
+};
+
+/// The content words of [name] in language [code]: lower case, split on
+/// anything that is not a letter or a digit, the small words left out.
+List<String> contentWords(String name, String code) {
+  final small = _small[code.split('-').first] ?? const <String>{};
+  return name
+      .toLowerCase()
+      .split(RegExp(r'[^\p{L}\p{N}]+', unicode: true))
+      .where((String w) => w.isNotEmpty && !small.contains(w))
+      .toList();
+}
+
+/// Whether [a] and [b] are one word, or one word in two forms: the same,
+/// or, read without their accents, the same first three letters or more
+/// with short endings ("kiosk" and "kiosku", "chioșc" and "chioșcuri",
+/// "pini" and "pin", "bărci" and "barcă", "flor" and "flores"). Three
+/// letters, not four, since 2026-12-04 (owner: "Yes, widen the test and
+/// fix"): "Pini" and "pin" were missed. Two short words that only begin
+/// alike ("stop" and "stool") are listed as [differentWords].
+bool sameWord(String a, String b) {
+  final x = _plain(a);
+  final y = _plain(b);
+  if (x == y) return true;
+  var p = 0;
+  while (p < x.length && p < y.length && x[p] == y[p]) {
+    p++;
+  }
+  final shorter = x.length < y.length ? x.length : y.length;
+  final longer = x.length < y.length ? y.length : x.length;
+  return p >= 3 && shorter - p <= 2 && longer - p <= 3;
+}
+
+/// [w] without its accents: "bărci" is "barci".
+String _plain(String w) =>
+    <String>[for (final c in w.split('')) plainLetters[c] ?? c].join();
+
+/// The pairs of [w] (language [code]) whose area and object share a word:
+/// "place|Area / object", each with the shared words.
+Map<String, String> areaObjectPairs(Wording w, String code) {
+  final found = <String, String>{};
+  for (final place in packPlaces) {
+    for (final area in place.areas) {
+      final shown = w.name(NameKind.area, area.name, place: place.id);
+      final aw = contentWords(shown, code);
+      for (final kind in place.kinds) {
+        final object = w.name(NameKind.object, kind.name);
+        final ow = contentWords(object, code);
+        final shared = <String>[
+          for (final x in aw)
+            if (ow.any((String y) => sameWord(x, y))) x,
+        ];
+        if (shared.isEmpty) continue;
+        found['${place.id}|${area.name} / ${kind.name}'] =
+            '"$shown" / "$object" (${shared.join(', ')})';
+      }
+    }
+  }
+  return found;
+}
+
+/// Pairs nobody has looked at yet, per language. Empty since the renames of
+/// 2026-12-04 (owner: "Approve all"); a new pair goes here only while the
+/// owner has not ruled on it.
+const Map<String, Set<String>> waitingForTheOwner = <String, Set<String>>{};
+
+/// Related but clear (kind B; owner, 2026-12-04: "Three kinds"): the area
+/// and the object share a word because one belongs to the other, and a
+/// player does not take one for the other. Per language, place, area and
+/// object, each with its reason; never a word for the whole game.
+const Map<String, Map<String, String>>
+approvedOverlaps = <String, Map<String, String>>{
+  'en-GB': <String, String>{
+    'flowers|Flower Rows / flower bed':
+        'the market rows of stalls; a flower bed is a planted bed',
+    'paris|Bookshop / bookshelf': 'a shop of books holds a small bookshelf',
+    'village|Post Office / postbox': 'the postbox belongs to the post office',
+    'wintercity|Bus Stop / bus':
+        'the bus stands at the bus stop; no shelter is drawn',
+    'wintertown|Christmas Market / fir tree':
+        'Christmas is the season, not a thing',
+  },
+  'en-US': <String, String>{
+    'flowers|Flower Rows / flower bed':
+        'the market rows of stalls; a flower bed is a planted bed',
+    'wintercity|Bus Stop / bus':
+        'the bus stands at the bus stop; no shelter is drawn',
+    'wintertown|Christmas Market / fir tree':
+        'Christmas is the season, not a thing',
+  },
+  'pl': <String, String>{
+    'flats|Laundry / washer':
+        'a laundry holds a washer; a drying room would be wrong',
+    'snowtrain|Luggage Car / luggage rack':
+        'luggage car and luggage rack; a freight car is wrong',
+    'train|Luggage Car / luggage rack':
+        'luggage car and luggage rack; a freight car is wrong',
+    'village|Post Office / postbox': 'the postbox belongs to the post office',
+  },
+  'pt-BR': <String, String>{
+    'cabin|Kitchen / kitchen worktop': 'kitchen and kitchen worktop; "bancada" alone is the tool bench (GEN-069)',
+    'camp|Kitchen / kitchen worktop': 'kitchen and kitchen worktop; "bancada" alone is the tool bench (GEN-069)',
+    'catcafe|Kitchen / kitchen worktop': 'kitchen and kitchen worktop; "bancada" alone is the tool bench (GEN-069)',
+    'grandma|Bathroom / bathtub': 'bathroom and bathtub; a lavabo has no bath',
+    'grandma|Kitchen / kitchen worktop': 'kitchen and kitchen worktop; "bancada" alone is the tool bench (GEN-069)',
+    'home_cat|Bathroom / bathtub': 'bathroom and bathtub; a lavabo has no bath',
+    'home_cat|Kitchen / kitchen worktop': 'kitchen and kitchen worktop; "bancada" alone is the tool bench (GEN-069)',
+    'home|Bathroom / bathtub': 'bathroom and bathtub; a lavabo has no bath',
+    'home|Kitchen / kitchen worktop': 'kitchen and kitchen worktop; "bancada" alone is the tool bench (GEN-069)',
+    'hotel|Kitchen / kitchen worktop': 'kitchen and kitchen worktop; "bancada" alone is the tool bench (GEN-069)',
+    'ship|Galley / kitchen worktop': 'kitchen and kitchen worktop; "bancada" alone is the tool bench (GEN-069)',
+    'village|Post Office / postbox': 'the postbox belongs to the post office',
+    'wintertown|Christmas Market / fir tree':
+        'Christmas is the season, not a thing',
+  },
+  'pt-PT': <String, String>{
+    'cabin|Kitchen / kitchen worktop': 'kitchen and kitchen worktop; "bancada" alone is the tool bench (GEN-069)',
+    'camp|Kitchen / kitchen worktop': 'kitchen and kitchen worktop; "bancada" alone is the tool bench (GEN-069)',
+    'catcafe|Kitchen / kitchen worktop': 'kitchen and kitchen worktop; "bancada" alone is the tool bench (GEN-069)',
+    'grandma|Kitchen / kitchen worktop': 'kitchen and kitchen worktop; "bancada" alone is the tool bench (GEN-069)',
+    'home_cat|Kitchen / kitchen worktop': 'kitchen and kitchen worktop; "bancada" alone is the tool bench (GEN-069)',
+    'home|Kitchen / kitchen worktop': 'kitchen and kitchen worktop; "bancada" alone is the tool bench (GEN-069)',
+    'hotel|Kitchen / kitchen worktop': 'kitchen and kitchen worktop; "bancada" alone is the tool bench (GEN-069)',
+    'ship|Galley / kitchen worktop': 'kitchen and kitchen worktop; "bancada" alone is the tool bench (GEN-069)',
+    'village|Post Office / postbox': 'the postbox belongs to the post office',
+  },
+  'ro': <String, String>{
+    'snowtrain|Luggage Car / luggage rack':
+        'luggage car and luggage rack; no other word, a freight car is wrong',
+    'stable|Hay Loft / hay bale':
+        'the hay loft holds the hay: fânar and fân, a room and a thing',
+    'stable|Hay Loft / haystack':
+        'the hay loft holds the hay: fânar and fân, a room and a thing',
+    'train|Luggage Car / luggage rack':
+        'luggage car and luggage rack; no other word, a freight car is wrong',
+    'village|Post Office / postbox': 'the postbox belongs to the post office',
+  },
+  'es': <String, String>{
+    'flowers|Tea Garden / planter':
+        'a tea garden holds planters: jardín and jardinera',
+    'grandma|Bathroom / bathtub':
+        'bathroom and bathtub: baño and bañera, a room and a thing',
+    'home_cat|Bathroom / bathtub':
+        'bathroom and bathtub: baño and bañera, a room and a thing',
+    'home|Bathroom / bathtub':
+        'bathroom and bathtub: baño and bañera, a room and a thing',
+  },
+};
+
+/// False matches (kind C; owner, 2026-12-04): the stem rule takes two
+/// words for one ("mare", sea, and "mare", big). Per language, place, area
+/// and object, each with its reason; never a word for the whole game
+/// (until 2026-12-04 four look-alikes were left out everywhere). Most are
+/// two short words that begin alike ("stop" and "stool"), found since the
+/// test also reads stems of three letters (owner, 2026-12-04).
+const Map<String, Map<String, String>>
+differentWords = <String, Map<String, String>>{
+  'en-GB': <String, String>{
+    'catcafe|Play Room / plant': '"play" and "plant": two words',
+    'flowers|Canal / canoe': '"canal" and "canoe": two words',
+    'flowers|Canal Side / canoe': '"canal" and "canoe": two words',
+    'paris|Plaza / plant': '"plaza" and "plant": two words',
+    'ski|Chalet / chair': '"chalet" and "chair": two words',
+    'wintercity|Bus Stop / stool': '"stop" and "stool": two words',
+    'wintercity|Bus Stop / stove': '"stop" and "stove": two words',
+    'wintercity|Department Store / stool': '"store" and "stool": two words',
+    'wintercity|Department Store / stove': '"store" and "stove": two words',
+    'workshop|Store Room / stool': '"store" and "stool": two words',
+  },
+  'en-US': <String, String>{
+    'catcafe|Play Room / plant': '"play" and "plant": two words',
+    'flowers|Canal / canoe': '"canal" and "canoe": two words',
+    'flowers|Canal Side / canoe': '"canal" and "canoe": two words',
+    'paris|Plaza / plant': '"plaza" and "plant": two words',
+    'ski|Chalet / chair': '"chalet" and "chair": two words',
+    'snowtrain|Luggage Car / serving trolley': '"car" and "cart": two words',
+    'train|Luggage Car / serving trolley': '"car" and "cart": two words',
+    'wintercity|Bus Stop / stool': '"stop" and "stool": two words',
+    'wintercity|Bus Stop / stove': '"stop" and "stove": two words',
+    'wintercity|Department Store / stool': '"store" and "stool": two words',
+    'wintercity|Department Store / stove': '"store" and "stove": two words',
+    'wintertown|Toy Shop / stool': '"store" and "stool": two words',
+    'wintertown|Toy Shop / stove': '"store" and "stove": two words',
+    'workshop|Store Room / stool': '"store" and "stool": two words',
+  },
+  'fr': <String, String>{
+    'camp|Field / chair': '"champ" and "chaise": two words',
+    'city|Bank / bench': '"banque" and "banc": two words',
+    'city|Bank / corner bench': '"banque" and "banc": two words',
+    'city|Bank / long bench': '"banque" and "banc": two words',
+    'farm_cat|Field / cat bed': '"champ" and "chat": two words',
+    'farm_cat|Field / chair': '"champ" and "chaise": two words',
+    'farm|Field / chair': '"champ" and "chaise": two words',
+    'flowers|Canal / canoe': '"canal" and "canoë": two words',
+    'flowers|Canal / duck': 'canal (canal) and canard (duck): two words',
+    'forest|Cave / big rock': '"grotte" and "gros": two words',
+    'paris|Plaza / plant': '"place" and "plante": two words',
+  },
+  'pl': <String, String>{
+    'catcafe|Nap Room / tree': 'drzemki (naps) and drzewo (tree): two words',
+    'frozenlake|Open Ice / boat': 'lód (ice) and łódka (boat): two words',
+    'ski|Slope / log pile': '"stok" and "stos": two words',
+    'ski|Slope / long table': '"stok" and "stół": two words',
+    'ski|Slope / ski rack': '"stok" and "stojak": two words',
+    'ski|Slope / stool': '"stok" and "stołek": two words',
+    'ski|Slope / table': '"stok" and "stół": two words',
+  },
+  'pt-BR': <String, String>{
+    'beach|Sea / rock pool': '"mar" and "maré": two words',
+    'farm_cat|Field / bed': '"campo" and "cama": two words',
+    'farm_cat|Yard / duck': '"pátio" and "pato": two words',
+    'farm|Field / bed': '"campo" and "cama": two words',
+    'farm|Yard / duck': '"pátio" and "pato": two words',
+    'flowers|Canal / canoe': '"canal" and "canoa": two words',
+    'flowers|Canal / corner bench': '"canal" and "canto": two words',
+    'flowers|Canal Side / canoe': '"canal" and "canoa": two words',
+    'flowers|Canal Side / corner bench': '"canal" and "canto": two words',
+    'frozenlake|Jetty / fallen tree': '"cais" and "caída": two words',
+    'school_xmas|Canteen / corner bench':
+        'cantina (canteen) and canto (corner): two words',
+    'school_xmas|Canteen / corner desk':
+        'cantina (canteen) and canto (corner): two words',
+    'school|Canteen / corner bench':
+        'cantina (canteen) and canto (corner): two words',
+    'school|Canteen / corner desk':
+        'cantina (canteen) and canto (corner): two words',
+  },
+  'pt-PT': <String, String>{
+    'beach|Sea / rock pool': '"mar" and "maré": two words',
+    'farm_cat|Field / bed': '"campo" and "cama": two words',
+    'farm_cat|Yard / duck': '"pátio" and "pato": two words',
+    'farm|Field / bed': '"campo" and "cama": two words',
+    'farm|Yard / duck': '"pátio" and "pato": two words',
+    'flowers|Canal / canoe': '"canal" and "canoa": two words',
+    'flowers|Canal / corner bench': '"canal" and "canto": two words',
+    'flowers|Canal Side / canoe': '"canal" and "canoa": two words',
+    'flowers|Canal Side / corner bench': '"canal" and "canto": two words',
+    'frozenlake|Jetty / fallen tree': '"cais" and "caída": two words',
+    'grandma|Bathroom / corner bench': '"banho" and "banco": two words',
+    'grandma|Bathroom / long bench': '"banho" and "banco": two words',
+    'home_cat|Bathroom / corner bench': '"banho" and "banco": two words',
+    'home_cat|Bathroom / long bench': '"banho" and "banco": two words',
+    'home_cat|Bathroom / window seat': '"banho" and "banco": two words',
+    'home|Bathroom / corner bench': '"banho" and "banco": two words',
+    'home|Bathroom / long bench': '"banho" and "banco": two words',
+    'museum|Garden / vase': '"jardim" and "jarra": two words',
+    'school_xmas|Canteen / corner bench':
+        'cantina (canteen) and canto (corner): two words',
+    'school_xmas|Canteen / corner desk':
+        'cantina (canteen) and canto (corner): two words',
+    'school|Canteen / corner bench':
+        'cantina (canteen) and canto (corner): two words',
+    'school|Canteen / corner desk':
+        'cantina (canteen) and canto (corner): two words',
+  },
+  'ro': <String, String>{
+    'beach|Sea / big rock':
+        'mare (sea) and mare (big, in bolovan mare): two words',
+    'city|Street / flower bed':
+        'stradă (street) and strat (bed of flowers): two words',
+    'flowers|Canal / canoe': '"canal" and "canoe": two words',
+    'frozenlake|Fishing Hut / corner bench': '"colibă" and "colț": two words',
+    'grandma|Garage / fence': '"garaj" and "gard": two words',
+    'grandma|Garage / hedge': '"garaj" and "gard": two words',
+    'home_cat|Garage / fence': '"garaj" and "gard": two words',
+    'home_cat|Garage / hedge': '"garaj" and "gard": two words',
+    'home|Garage / fence': '"garaj" and "gard": two words',
+    'home|Garage / hedge': '"garaj" and "gard": two words',
+    'village|Market / stall': '"târg" and "tarabă": two words',
+    'village|Square / piano': '"piață" and "pian": two words',
+    'wintercity|Station Hall / fence': '"gară" and "gard": two words',
+    'wintercity|Station Hall / hedge': '"gară" and "gard": two words',
+    'wintertown|Christmas Market / stall': '"târg" and "tarabă": two words',
+    'wintertown|Clock Square / piano': '"piața" and "pian": two words',
+  },
+  'es': <String, String>{
+    'camp|Field / tent':
+        'campo (field) and campaña (campaign, in tienda de campaña): two words',
+    'farm_cat|Field / bed': '"campo" and "cama": two words',
+    'farm_cat|Field / cat bed': '"campo" and "cama": two words',
+    'farm_cat|Yard / duck': '"patio" and "pato": two words',
+    'farm|Field / bed': '"campo" and "cama": two words',
+    'farm|Yard / duck': '"patio" and "pato": two words',
+    'flowers|Canal / canoe': '"canal" and "canoa": two words',
+    'forest|Path / bed': '"camino" and "cama": two words',
+    'grandma|Bathroom / corner bench': '"baño" and "banco": two words',
+    'grandma|Bathroom / long bench': '"baño" and "banco": two words',
+    'grandma|Bathroom / tool bench': '"baño" and "banco": two words',
+    'grandma|Kitchen / car': '"cocina" and "coche": two words',
+    'home_cat|Bathroom / corner bench': '"baño" and "banco": two words',
+    'home_cat|Bathroom / long bench': '"baño" and "banco": two words',
+    'home_cat|Bathroom / tool bench': '"baño" and "banco": two words',
+    'home_cat|Bathroom / window seat': '"baño" and "banco": two words',
+    'home_cat|Kitchen / car': '"cocina" and "coche": two words',
+    'home|Bathroom / corner bench': '"baño" and "banco": two words',
+    'home|Bathroom / long bench': '"baño" and "banco": two words',
+    'home|Bathroom / tool bench': '"baño" and "banco": two words',
+    'home|Kitchen / car': '"cocina" and "coche": two words',
+    'paris|Plaza / plant': '"plaza" and "planta": two words',
+  },
+};
+
+void main() {
+  tearDown(dropTestWordings);
+
+  test('the check sees a word shared in two forms', () {
+    expect(sameWord('chioșc', 'chioșcuri'), isTrue);
+    expect(sameWord('trandafiri', 'trandafir'), isTrue);
+    expect(sameWord('flores', 'flor'), isTrue);
+    expect(sameWord('kiosk', 'kiosk'), isTrue);
+    expect(sameWord('pini', 'pin'), isTrue);
+    expect(sameWord('bărci', 'barcă'), isTrue);
+    expect(sameWord('sala', 'mesa'), isFalse);
+    expect(sameWord('casa', 'casetería'), isFalse);
+    expect(contentWords('Rincón del quiosco', 'es'), <String>[
+      'rincón',
+      'quiosco',
+    ]);
+  });
+
+  test('a pair stands in one list at most, and every reason is written', () {
+    for (final language in languagesToTest()) {
+      final code = language.code;
+      final waiting = waitingForTheOwner[code] ?? const <String>{};
+      final approved = approvedOverlaps[code] ?? const <String, String>{};
+      final different = differentWords[code] ?? const <String, String>{};
+      expect(
+        waiting.intersection(approved.keys.toSet()),
+        isEmpty,
+        reason: '$code: waiting and approved',
+      );
+      expect(
+        waiting.intersection(different.keys.toSet()),
+        isEmpty,
+        reason: '$code: waiting and different',
+      );
+      expect(
+        approved.keys.toSet().intersection(different.keys.toSet()),
+        isEmpty,
+        reason: '$code: approved and different',
+      );
+      for (final e in <MapEntry<String, String>>[
+        ...approved.entries,
+        ...different.entries,
+      ]) {
+        expect(e.value.trim(), isNotEmpty, reason: '$code ${e.key}');
+      }
+    }
+  });
+
+  final dump = Platform.environment['RUBY_AREA_PAIRS'];
+  if (dump != null) {
+    test('the pairs, written for the owner', () {
+      final b = StringBuffer();
+      for (final language in languagesToTest()) {
+        final w = speak(language);
+        final pairs = areaObjectPairs(w, language.code);
+        final keys = pairs.keys.toList()..sort();
+        b.writeln('## ${language.code} (${keys.length})');
+        for (final k in keys) {
+          b.writeln('$k\t${pairs[k]}');
+        }
+      }
+      File(dump).writeAsStringSync(b.toString());
+    });
+  }
+
+  for (final language in languagesToTest()) {
+    test('[${language.code}] no area shares a word with an object of its '
+        'place', () {
+      final code = language.code;
+      final w = speak(language);
+      final pairs = areaObjectPairs(w, code);
+      final listed = <String>{
+        ...?waitingForTheOwner[code],
+        ...?approvedOverlaps[code]?.keys,
+        ...?differentWords[code]?.keys,
+      };
+      final fresh = pairs.keys.toSet().difference(listed).toList()..sort();
+      expect(
+        fresh,
+        isEmpty,
+        reason:
+            '$code: an area and an object of its place share a word; rename '
+            'one, or list the pair as an approved overlap or as different '
+            'words:\n${fresh.map((String p) => '$p: ${pairs[p]}').join('\n')}',
+      );
+      expect(
+        listed.difference(pairs.keys.toSet()),
+        isEmpty,
+        reason: '$code: no longer alike; take it off its list',
+      );
+    });
+  }
+}

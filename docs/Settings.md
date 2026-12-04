@@ -697,12 +697,12 @@ Title words: Anchor, Porthole, Compass, Logbook, Lifebuoy, Rope, Gangway, Chart,
 
 | Area | Indoor | Must have (at least one of) | Objects that belong there |
 |---|---|---|---|
-| Deck | no | - | chair, crate, barrel, lifeboat, long bench, corner bench |
+| Deck | no | - | chair, crate, barrel, long bench, corner bench, rope coil, anchor winch |
 | Bridge | yes | - | chair, table, long bench, corner desk, corner bench |
 | Cabin | yes | bed | chair, bed, table, rug, wardrobe, long rug, corner desk |
 | Galley | yes | corner counter, kitchen worktop | chair, barrel, table, long table, corner counter, corner bench, kitchen worktop |
 | Hold | yes | crate, barrel | crate, barrel, ladder, cargo pallet, cargo net |
-| Bow | no | - | chair, barrel, lifeboat, long bench, corner bench |
+| Bow | no | - | chair, barrel, long bench, corner bench, rope coil, anchor winch |
 
 | Object | Code | Can be on it | Squares |
 |---|---|---|---|
@@ -710,7 +710,8 @@ Title words: Anchor, Porthole, Compass, Logbook, Lifebuoy, Rope, Gangway, Chart,
 | bed | b | yes | 2 in a line |
 | crate | k | no | 1 |
 | barrel | l | no | 1 |
-| lifeboat | a | yes | 2 in a line |
+| rope coil | p | yes | 1 |
+| anchor winch | a | no | 1 |
 | table | t | no | 1 |
 | rug | r | yes | 1 |
 | long bench | n | yes | 3 in a line |
@@ -724,6 +725,14 @@ Title words: Anchor, Porthole, Compass, Logbook, Lifebuoy, Rope, Gangway, Chart,
 | kitchen worktop | i | no | 2 in a line |
 | cargo pallet | j | no | 2 in a line |
 | cargo net | m | no | 3 in a line |
+
+No boat on a ship's deck (owner, 2026-12-04, problem 79: "for the decks i think we
+shouldn't show boats ... like rope"; "Yes, no boat on any deck"): the lifeboat left the Deck
+and the Bow, and so the Ship; a coil of rope (one can be on it, a cat too) and an anchor winch
+(it blocks, a cat too) stand there instead, drawn on `objects_deck` (docs/Art.md 12.42,
+12.43). Players read them as "rope" and "anchor" (Romanian "frânghie", "ancoră"); the ids keep
+the drawings' names. The Deck and the Bow have two long kinds since (the long bench, the
+corner bench).
 
 ### Camp — grids: Lakeside, Hillside
 
@@ -1214,6 +1223,20 @@ by `check_minimums.py`), approved as recommended (X1 to X6, C1 to C6, A1). GEN-0
 - A Cats place has no title words: a Cats case is named after its find ("The Sleepy
   Mouse", `catTitleAdjectives` in title_words.dart), as a Christmas case after what is
   lost.
+- **What a cat can be on is the cat table** (GEN-070; owner, 2026-12-04: "Cats can
+  occupy very many objects e.g. tree, cat tree, bookcase maybe, etc.. but not
+  swimmingpool or bathtub"; the table of `output/cat_rules/proposal_2026-12-04.md`,
+  approved "As proposed"). `catCanBeOn` in cats.dart has a row for every kind of every
+  Cats place (a test holds it to that): 50 a cat can be on (every seat people have but
+  the bus; trees, apple trees, bookcases, bookshelves, wardrobes, the piano, fences,
+  crates, barrels, trunks, log piles, rocks, dunes, surfboards, cargo pallets, boxes,
+  baskets, the cat tree and cat tunnel; on the water a boat, raft or footbridge),
+  52 it cannot (tables, desks, counters and worktops as a house rule; animals; water
+  things; hot things; plants, hedges and flower beds; poles, nets, ropes and racks; the
+  bus, the air mattress, the swim ring and the canoe: owner, 2026-12-04, "No canoe"). `KindSpec.sit` stays the people's table, for
+  Detective and Christmas, in the five shared places too. The rooms of water of a Cats
+  case are closed (`closed` in the case text, docs/Levels.md). A new kind in a Cats place
+  needs its row, or the generator stops (`catSits`).
 
 ## The places that wait for their drawings (2026-11-27)
 

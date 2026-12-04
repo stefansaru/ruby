@@ -118,8 +118,9 @@ the player taps it.
    or column, an edge or corner, sees, has something in the row...). One step per
    statement: "**Cora** said: She was beside a **boat**." leaves the marks round
    the boat, "**Cora** said: She was in **column 2**." those in that column.
-3. **The rows and columns of the people already placed**, as one step: "Not in a
-   row or column that is already taken."
+3. **The rows and columns of the people already placed**, as one step that names the person: "**Bea** was not in a row or column that is
+   already taken." (owner, 2026-12-04, problem 70: the step said only "Not in a row or
+   column that is already taken." and did not say whose marks it took away.)
 4. **Whatever else the solver needed**: its own steps replayed in its order
    (statements about other people, a row that must hold someone, the other
    techniques of [Techniques.md](../Techniques.md)): the steps that rule out the

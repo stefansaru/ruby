@@ -53,7 +53,8 @@ const Map<String, N> ptObjects = <String, N>{
   'speaker': ('altifalante', 'm'),
   'tent': ('tenda', 'f'),
   'phone box': ('cabine telefónica', 'f'),
-  'ski lift': ('telesqui', 'm'),
+  // Drawn as a chair lift (owner, 2026-12-04).
+  'ski lift': ('telecadeira', 'f'),
   // The modern Engine (2026-12-04): agent draft (TODO 142).
   'control console': ('consola de comando', 'f'),
 };
@@ -69,7 +70,13 @@ const Map<String, N> ptAreas = <String, N>{
   'Pond': ('Lago', 'm'),
   'Sleeper': ('Carruagem-cama', 'f'),
   'Luggage Car': ('Furgão', 'm'),
-  'Tents': ('Tendas', 'fp'),
+  // Problem 80 (2026-12-04): no area shares a word with an object of its
+  // place (agent draft, TODO 142).
+  'Tents': ('Clareira', 'f'),
+  'Dunes': ('Colinas', 'fp'),
+  'Boat House': ('Barracão', 'm'),
+  'Kiosk Corner': ('Passeio', 'm'),
+  'Ice Rink': ('Patinagem', 'f'),
   'Lobby': ('Átrio', 'm'),
   'Suite': ('Suite', 'f'),
   'Lawn': ('Relvado', 'm'),
@@ -77,8 +84,8 @@ const Map<String, N> ptAreas = <String, N>{
   'Porch': ('Alpendre', 'm'),
   'Store Room': ('Armazém', 'm'),
   'Loading Bay': ('Cais de Carga', 'm'),
-  'Sleigh Shed': ('Barracão do Trenó', 'm'),
-  'Frozen Pond': ('Lago Gelado', 'm'),
+  'Sleigh Shed': ('Depósito', 'm'),
+  'Frozen Pond': ('Lagoa', 'f'),
   'Post Office': ('Correios', 'mp'),
   'Inn': ('Estalagem', 'f'),
   'Meeting Room': ('Sala de Reuniões', 'f'),
@@ -92,8 +99,8 @@ const Map<String, N> ptAreas = <String, N>{
   'Courtyard': ('Pátio Interior', 'm'),
   'Cellar': ('Cave', 'f'),
   'Terrace': ('Esplanada', 'f'),
-  'Tulip Beds': ('Canteiros de Túlipas', 'mp'),
-  'Potting Shed': ('Barracão dos Vasos', 'm'),
+  'Tulip Beds': ('Túlipas', 'fp'),
+  'Potting Shed': ('Barracão', 'm'),
   'Food Court': ('Zona de Restauração', 'f'),
   'Campsite': ('Parque de Campismo', 'm'),
   'Ticket Gate': ('Bilheteira', 'f'),
@@ -104,7 +111,7 @@ const Map<String, N> ptAreas = <String, N>{
   'Bus Stop': ('Paragem', 'f'),
   'Green': ('Relvado', 'm'),
   'Tube Station': ('Metro', 'm'),
-  'Christmas Market': ('Mercado de Natal', 'm'),
+  'Christmas Market': ('Mercado', 'm'),
   'Town Hall': ('Câmara Municipal', 'f'),
   'Chocolate Shop': ('Chocolataria', 'f'),
   'Skating Rink': ('Pista de Patinagem', 'f'),
@@ -118,8 +125,8 @@ const Map<String, N> ptAreas = <String, N>{
   'Summit': ('Cume', 'm'),
   'Shed': ('Barracão', 'm'),
   // 2026-12-02 (draft, TODO 142).
-  'Snowy Lawn': ('Relvado Nevado', 'm'),
-  'Snowy Path': ('Caminho Nevado', 'm'),
+  'Snowy Lawn': ('Relvado', 'm'),
+  'Snowy Path': ('Caminho', 'm'),
   'Sledge Hill': ('Encosta dos Trenós', 'f'),
 };
 

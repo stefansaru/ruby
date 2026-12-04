@@ -109,7 +109,9 @@ mixin RoStory on WordingBase, RoNames, RoCommon {
     final place =
         '**Pune pe grilă.** $each primește o căsuță. Pe fiecare rând și pe '
         'fiecare coloană este $one. Un obiect închis la culoare își blochează '
-        'căsuța; pe unul deschis la culoare se poate sta.';
+        'căsuța; ${mode == Mode.cat ? 'o pisică poate sta pe unul deschis la '
+                  'culoare. Nicio pisică nu intră în apă.' : 'pe unul deschis la '
+                  'culoare se poate sta.'}';
     final found = '**Găsește.** $last pe căsuța care rămâne. $answer';
     return <String>[read, place, found];
   }
@@ -127,7 +129,8 @@ mixin RoHints on WordingBase, RoNames, RoCommon, RoStatements, RoStory {
 
   @override
   String hintTaken(CaseDef c, int person, Mode mode) =>
-      'Nu pe rândurile și coloanele deja ocupate.';
+      '${piece(c, person, mode, first: true)} nu era pe un rând sau pe o '
+      'coloană deja ocupată.';
 
   @override
   String hintOneLeft(CaseDef c, int person, Mode mode) =>

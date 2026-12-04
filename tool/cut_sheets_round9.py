@@ -28,6 +28,16 @@ line cap (test/architecture_test.dart).
                 -> OVER the files each lists, the old ones kept in output/old/
                    (cut_simple; the long ones lent to cut_long_sheet)
 
+  sprites/objects_long_simple_3_2.png (2026-12-04, input/new21: variant 2 of the
+                corner counter asked again) -> cut_simple, like the others
+  sprites/objects_long_fine_5.png (2026-12-04, input/new21: the standing seats
+                and berths asked a third time) -> cut_third, the sheet lent to
+                cut_long_sheet (section 10 of tool/sprite_prompts_round9.py)
+
+  sprites/objects_deck.png (2026-12-04, input/new23, docs/Art.md 12.42 and
+                12.43) -> assets/art/objects/rope_coil.png, _2,
+                anchor_winch.png, _2 (cut_deck)
+
 A sheet that is not in sprites/ is skipped. New files only: nothing in use is
 written over, except by the finer redraws, which are asked to replace.
 """
@@ -150,10 +160,36 @@ def cut_simple(c):
     return done
 
 
+def cut_third(c):
+    """objects_long_fine_5 (input/new21, 2026-12-04: the standing seats and
+    berths asked again) -> OVER wide/seat_pair_table_v2.png and
+    wide/bunk_berth_v1.png, _v2.png. Not in LONG_SHEETS (its berth has a look
+    of its own for the prompt): lent to cut_long_sheet for the one cut. The
+    files it replaces were kept in output/old/ by the cut of input/new20."""
+    r = c.prompts.round6.round9
+    if not (c.SPRITES / f"{r.LONG_THIRD_SHEET}.png").exists():
+        return 0
+    with r.lent_third(c.prompts):
+        return c.cut_long_sheet(r.LONG_THIRD_SHEET)
+
+
+def cut_deck(c):
+    """objects_deck (owner, 2026-12-04, problem 79: "No boat; add deck things";
+    docs/Art.md 12.42) -> objects/rope_coil.png, _2 and objects/anchor_winch.png,
+    _2; 2 x 2 cells. `even`, as the Engine's sheet: the winch's straight side
+    frames must not pass for grid lines. New files only."""
+    r = c.prompts.round6.round9.round10
+    if not (c.SPRITES / f"{r.DECK_SHEET}.png").exists():
+        return 0
+    return c.cut_objects(r.DECK_SHEET, r.deck_files(), *r.DECK_GRID, even=True)
+
+
 def cut_all(c):
     """name -> count, for the report of cut_sheets.main."""
     return {"2026-12-03 evening: the serving trolley": cut_train(c),
             "2026-12-03 evening: the vibration and undo icons": cut_icons(c),
             "2026-12-04: the Engine's control desk and driver's seat": cut_engine(c),
             "2026-12-04: drawn again at finer pixels": cut_fine(c),
-            "2026-12-04: drawn again simpler": cut_simple(c)}
+            "2026-12-04: drawn again simpler": cut_simple(c),
+            "2026-12-04: the standing seats and berths, third try": cut_third(c),
+            "2026-12-04: the Ship's deck things": cut_deck(c)}

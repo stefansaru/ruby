@@ -801,7 +801,7 @@ def redraw_prompt(sheet, p):
 
 def notes(p):
     """sheet -> (why, what to ask for and attach), for the heading of each
-    prompt in all_prompts.txt."""
+    prompt in all_art_prompts.txt."""
     out = {SERVICE_SHEET: (
         "New (owner, 2026-12-01, problem 21): the counter of the game is a kitchen counter "
         "with food, and the bank, the shop, the post office, the mail room and the gift "

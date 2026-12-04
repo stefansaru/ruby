@@ -11,6 +11,7 @@ import 'package:ruby/data/settings.dart';
 import 'package:ruby/engine/case_text.dart';
 import 'package:ruby/engine/lang/lang.dart';
 import 'package:ruby/engine/model.dart';
+import 'package:ruby/engine/wording.dart' show objectBlocks;
 import 'package:ruby/widgets/art.dart';
 import 'package:ruby/widgets/term_picture.dart';
 
@@ -42,6 +43,31 @@ void main() {
     );
   });
 
+  // Owner, 2026-12-04 (input/problem76.jpeg): "should write there
+  // "occupies both" in case of two, no need to write twice".
+  test('an object that blocks says its size in its one sentence', () {
+    expect(
+      words.objectBlocks('table'),
+      'It fills its square: nobody can be there.',
+    );
+    expect(
+      words.objectBlocks('bookcase', squares: 2),
+      'It fills both its squares: nobody can be there.',
+    );
+    expect(
+      words.objectBlocks('fence', squares: 3),
+      'It fills all 3 of its squares: nobody can be there.',
+    );
+    expect(
+      words.objectBlocks('hedge', squares: 2, most: 3),
+      'It fills all its squares (2 or 3): nobody can be there.',
+    );
+    expect(
+      words.objectBlocks('hedge', squares: 3, most: 3),
+      'It fills all 3 of its squares: nobody can be there.',
+    );
+  });
+
   testWidgets(
     'APP-UX-004 the card of every long object of every place says its sizes, '
     'and "is on it" only when somebody can be',
@@ -66,10 +92,19 @@ void main() {
         );
         final sizes = objectSquareCounts(name);
         if (sizes.length > 1) twoSizes++;
-        final said = sizes.length > 1
+        // One that blocks says its size once, in its one sentence (owner,
+        // 2026-12-04, problem 76).
+        final said = !sit
+            ? objectBlocks(name, squares: sizes.first, most: sizes.last)
+            : sizes.length > 1
             ? 'It covers ${sizes.first} or ${sizes.last} squares.'
             : 'It covers ${sizes.single} squares.';
         expect(find.textContaining(said), findsOneWidget, reason: name);
+        expect(
+          find.textContaining('It covers'),
+          sit ? findsOneWidget : findsNothing,
+          reason: name,
+        );
         expect(
           find.textContaining('is considered "on" the '),
           sit ? findsOneWidget : findsNothing,

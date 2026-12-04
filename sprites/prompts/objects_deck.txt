@@ -1,0 +1,49 @@
+Create ONE pixel-art sheet of 4 DRAWINGS OF SHIP'S DECK OBJECTS THAT FILL ONE SQUARE (COIL OF ROPE, ANCHOR WINCH) for the game described below.
+
+ABOUT THE GAME
+
+These sprites are for "Ruby Detective Sudoku", a cosy mystery logic puzzle for phones. The screen shows a small map seen from above: a grid of square cells divided into named areas (Kitchen, Garden, Pond...) by thick walls. Objects stand on some cells. The player reads short clues ("She was beside a table", "He was on a chair") and places one token per row and column until only one square is left for the stolen ruby; whoever shared its area is the thief. The mood is a board game on a rainy afternoon: warm, tidy, friendly. Nothing is shown of the theft itself.
+
+In the game one cell is drawn 30-56 pixels wide, so everything must read instantly at that size, and the player must be able to tell at a glance WHICH object is on a cell, because the clues name objects.
+
+ART STYLE
+
+- Crisp, detailed pixel art at about 80 pixels per map square, clean hard edges, in the spirit of a classic 16-bit RPG.
+- Crisp square pixels, a dark 1-2 pixel outline, a limited warm palette, subtle pixel shading only.
+- No anti-aliasing, no blur, no gradients, no painterly rendering, no smooth vector edges, no 3D, no photorealism.
+- Hand-made look: simple shapes, a few well-chosen details, the same outline weight and the same light direction (from the top left) on every drawing.
+- Cosy and family-friendly: no blood, no weapons, no bodies, nothing frightening.
+
+WHAT THESE ARE FOR
+
+Each of these fills ONE map cell. The COIL OF ROPE is something a token can be placed ON ("She was on a coil of rope"): it must read as LOW, FLAT and LIGHT, with a plain middle that leaves room for the token. The ANCHOR WINCH blocks the square (a suspect can only be beside it): it must read as heavy, solid and in the way, with a strong DARK silhouette. Light and low for one, dark and full for the other: this is how the player tells them apart at a glance.
+
+These are NEW objects for the open decks of the SHIP, its Bow and its Deck (owner, 2026-12-04: "for the decks i think we shouldn't show boats, maybe for "prova"/"pupa" in Romanian we could use different objects that normally stay on the deck, like rope"; ruled "No boat; add deck things"). They take the place of the LIFEBOAT there: draw NO boat. They stand beside the ship's objects already drawn (the CRATE and BARREL of `objects_indoor`, the CARGO PALLET and CARGO NET of `objects_long_45`, the LADDER of `objects_long_12`) and must look as if they came from the same hand: attach `objects_indoor`, `objects_long_45`, `objects_long_12`, `objects_sit` for the chunky pixels, the dark outline, the flat shading, the light from the top left, the top-down three-quarter view and the size of a drawing in its cell (`objects_sit` for how light and low a thing to be ON looks). Few big shapes: each must be nameable at 40 pixels a square.
+
+NOTHING on these drawings may look like a thing a case is about, in ANY mode: no ruby or other gem, wallet, necklace, crown, pocket watch, painting or framed picture, coin, ring, key or piggy bank; no mouse, kitten, fish, ball of wool or knitting, toy bird or any bird, bell of any kind, feather, bag of treats, tin of sardines or sock; no present or parcel with a ribbon, star of any kind (no starfish, no star on a tree), mitten, candy cane, snow globe, stocking, wreath, toy train, any toy or drum. The player looks for the find on the screen, so a find drawn here would mislead.
+
+VARIANTS. Each object is drawn TWICE; the two drawings of one object are the SAME KIND of thing, the same size, view and footprint, and the player must read the same word for both; they differ in colour and in the details listed.
+
+WHAT TO DRAW - 4 CELLS, LEFT TO RIGHT, ROW BY ROW
+
+Row 1: 1. COIL OF ROPE, VARIANT 1: a thick ship's ROPE lying COILED FLAT on the deck, seen from above: three or four big round turns in a neat flat SPIRAL, each turn drawn wide enough to show the rope's twisted strands as a few slanting marks, the loose END of the rope lying out to one side and finished with a little whipped tip. LOW and FLAT, no part standing up; the middle of the spiral plain, a light place where someone could stand. Warm pale HEMP colour, honey-tan with one darker tan shade. NOT a ball of wool or yarn (it is a FLAT spiral lying on the deck, never a round ball; thick ROPE with a twisted strand pattern, never thin soft yarn; no knitting needles), NOT a snake, NOT a round rug or doormat, NOT a basket; 2. COIL OF ROPE, VARIANT 2: the same flat spiral of thick rope, the same size and view, drawn in a pale CREAM-WHITE rope (never pure white) with one blue-grey shade and a thin dark-blue marker strand running along it; its loose end lying out the other way.
+Row 2: 3. ANCHOR WINCH, VARIANT 1: the WINDLASS on a ship's bow that hauls up the anchor chain, seen from the front and above: a heavy black iron DRUM lying across between two solid iron SIDE FRAMES bolted to a low square base, a thick iron CHAIN wound round the drum, a short end of it hanging down in front and ending inside the drawing, a big toothed GEAR WHEEL on one side and two crank HANDLES. Heavy, dark and full, filling the square: nobody can be on it. Dark iron grey with a red-brown base and brass bolt heads. NOT a boat or any part of one (no lifeboat, no oars), NOT a cannon or anything like a weapon, NOT a barrel lying on its side (attach `objects_indoor`: the game's barrel), NOT the ship's steering wheel; 4. ANCHOR WINCH, VARIANT 2: the same windlass, the same size and view, painted deep bottle GREEN with a black drum and a black chain, its gear wheel on the other side, and a short brass lever instead of the crank handles.
+
+SHEET LAYOUT - ONE IMAGE, 2 COLUMNS x 2 ROWS
+
+- ONE image with the aspect ratio 1:1, divided into EXACTLY 2 columns x 2 rows = 4 cells OF EQUAL SIZE: every column has the same width and every row the same height.
+- With this aspect ratio every cell is exactly square.
+- Draw the cell borders as THIN 1-PIXEL SOLID BLACK LINES (#000000) between all cells and around the outside edge, so every cell is a closed box.
+- The background inside every cell is plain solid WHITE (#FFFFFF). It is cut away afterwards, so draw NO floor, NO grass, NO shadow and NO scenery behind anything.
+- NO PURE WHITE INSIDE A DRAWING: white is cut away by colour. Use cream, pale grey or pale blue instead, and give every drawing a dark 1-2 pixel outline all the way round.
+- No text, labels, numbers or arrows anywhere on the image.
+- Each drawing is centred in its cell and fills about 80% of the cell's WIDTH, with a clear white margin on every side. NOTHING touches a grid line (the winch's chain ends inside its cell).
+- All drawings share one scale and one viewpoint: seen from the front and slightly above, as in a classic top-down RPG.
+
+FINAL CHECK
+
+- 2 x 2 equal cells, thin black grid, white background; four drawings, the two coils in the top row, the two winches in the bottom row; no deck or floor drawn round anything.
+- The coils are flat spirals of thick twisted rope, light and low: not a ball of wool, not a rug.
+- The winches are dark, heavy iron drums with a chain: not a barrel, not a cannon.
+- No boat anywhere. No pure white inside anything (use cream); dark outlines everywhere; no text.
+- Each can be named at 40 pixels.

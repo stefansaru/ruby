@@ -39,7 +39,19 @@ const Set<String> enOnAreas = <String>{
   'Terrace', 'Sun Terrace', 'Roof Terrace', 'Deck', 'Bridge', 'Bow', //
   'Jetty', 'Pier', 'Island', 'Lawn', 'Snowy Lawn', 'Path', 'Snowy Path',
   'Slope', 'Summit', 'Shore', 'Rocks', 'Porch', 'Open Ice', 'Frozen Pond',
-  'Sledge Hill', 'Ski Lift', 'Ice Rink', 'Skating Rink',
+  'Sledge Hill', 'Ice Rink', 'Skating Rink',
+  // Problem 80 (2026-12-04): on the Pavement and on the Campsite; the
+  // Ski Lift, now the Base Station, is an area one is "in".
+  'Kiosk Corner', 'Tents',
+};
+
+/// The objects one is "in" and not "on": "She was in a **tree**" (owner,
+/// 2026-12-04, GEN-070: "Yes, these six"). Only a cat can be on these
+/// (the cat table, `catCanBeOn`; a cat bed stands only in places of Cats
+/// mode), so only a Cats sentence ever says it. Keyed by the English (UK)
+/// name of the kind, the key every case stores.
+const Set<String> enInKinds = <String>{
+  'tree', 'apple tree', 'cardboard box', 'basket', 'cat tunnel', 'cat bed', //
 };
 
 /// The pieces every English sentence is made of.
@@ -53,6 +65,10 @@ mixin EnCommon on WordingBase {
   /// as every area is (English has one word for every place).
   String areaName(CaseDef c, int a) =>
       name(NameKind.area, c.areas[a].name, place: c.setting);
+
+  /// "on" or "in" before the object [kind] of case [c] ([enInKinds]).
+  String objectPrep(CaseDef c, int kind) =>
+      enInKinds.contains(c.kinds[kind].name) ? 'in' : 'on';
 
   /// "in" or "on" before the area [a] of case [c] ([enOnAreas]).
   String areaPrep(CaseDef c, int a) =>
@@ -183,7 +199,7 @@ mixin EnStatements on WordingBase, EnCommon {
               ? 'has **no** ${objectName(c, kind)}'
               : 'has ${aObject(c, kind)}';
         }
-        return '$be ${term('on', 'on')} ${aObject(c, kind)}';
+        return '$be ${term('on', objectPrep(c, kind))} ${aObject(c, kind)}';
       case BesideKind(:final int kind, :final int? exactly):
         if (exactly == null) {
           return '$be ${term('beside', 'beside')} '
@@ -233,7 +249,7 @@ mixin EnStatements on WordingBase, EnCommon {
         final noun = objectName(c, k);
         final it = enPlurals.contains(noun) ? 'them' : 'it';
         final notOn = c.kinds[k].canOccupy && !now
-            ? ', but $was **not** on $it'
+            ? ', but $was **not** ${objectPrep(c, k)} $it'
             : '';
         return '$had ${aObject(c, k)} in $his **$line**$notOn';
     }
@@ -423,6 +439,11 @@ mixin EnStatements on WordingBase, EnCommon {
       out.add('No two were next to each other, **not even diagonally**.');
     }
     if (c.liar) out.add('Exactly **one** statement is **false**.');
+    // The closed water of a Cats case (GEN-070; owner, 2026-12-04, "Approve
+    // all").
+    if (mode == Mode.cat && c.areas.any((AreaDef a) => a.closed)) {
+      out.add('No cat goes in the water.');
+    }
     return out;
   }
 }

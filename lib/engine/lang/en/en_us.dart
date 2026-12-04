@@ -28,7 +28,8 @@ const Map<String, String> usObjects = <String, String>{
   'drum kit': 'drum set',
   // 2026-12-01, one of the room audit's new objects.
   'paint pot': 'paint can',
-  'kitchen worktop': 'kitchen countertop',
+  // Problem 80 (owner, 2026-12-04, "Rename the object").
+  'kitchen worktop': 'countertop',
   // 2026-12-02 evening, one of the new kinds: what an American calls it.
   'rock pool': 'tide pool',
   // 2026-12-04, one of the train's new kinds: an American pushes a cart.
@@ -48,6 +49,10 @@ const Map<String, String> usAreas = <String, String>{
   'Luggage Car': 'Baggage Car',
   'Loading Bay': 'Loading Dock',
   'Laundry': 'Laundry Room',
+  // Problem 80 (owner, 2026-12-04, "Approve all"): the British
+  // Pavement (enAreas), and the Mail Room beside a mailbox.
+  'Kiosk Corner': 'Sidewalk',
+  'Mail Room': 'Sorting Room',
 };
 
 /// Grids (`NameKind.grid`). The British ground floor is the American
@@ -111,12 +116,26 @@ const Map<String, String> usLessons = <String, String>{
       '{A} turns green: the right square. The green check mark says the '
       'statement fits. The game then selects the next {one}.',
   'The red cross': 'The red X',
-  '{B} turns red: the wrong square. It is in the Sea, so that statement '
+  '{B} turns red: the wrong square. That square is in the Hills, so that statement '
           'has a tick. It is not in row 3, so that one has a red cross.':
-      '{B} turns red: the wrong square. It is in the Sea, so that statement '
+      '{B} turns red: the wrong square. That square is in the Hills, so that statement '
       'has a check mark. It is not in row 3, so that one has a red X.',
   'Start again': 'Start over',
   'Crossed out all round': 'Crossed out all around',
+  // 2026-12-04: the City lesson's blocking object is a bin, which an
+  // American calls a trash can (usObjects), as the grid shows it.
+  '{C} had a bin on **exactly 2 sides**: two of the four squares around hold '
+          'a bin, in the [[samearea|same area]]. Only one square has a bin above '
+          'and a bin below.':
+      '{C} had a trash can on **exactly 2 sides**: two of the four squares '
+      'around hold a trash can, in the [[samearea|same area]]. Only one square '
+      'has a trash can above and a trash can below.',
+  'A wall stops the view, unless it has a door or window there. Any object '
+          'stops it too: from these two squares, a wall or a bin hides the '
+          'fountain. {Ones} do not.':
+      'A wall stops the view, unless it has a door or window there. Any object '
+      'stops it too: from these two squares, a wall or a trash can hides the '
+      'fountain. {Ones} do not.',
 };
 
 class WordingEnUs extends WordingEnGb {

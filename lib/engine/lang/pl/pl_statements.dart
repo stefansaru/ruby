@@ -481,6 +481,11 @@ mixin PlStatements on WordingBase, PlNames {
       out.add('${noTouchWords(folkOf(c, mode))}, **nawet na ukos**.');
     }
     if (c.liar) out.add('Dokładnie **jedno** zeznanie jest **fałszywe**.');
+    // The closed water of a Cats case (GEN-070; owner, 2026-12-04,
+    // "Approve all"). Agent draft (TODO 142).
+    if (mode == Mode.cat && c.areas.any((AreaDef a) => a.closed)) {
+      out.add('Żaden kot nie wchodzi do wody.');
+    }
     return <String>[for (final r in out) plTie(r)];
   }
 }

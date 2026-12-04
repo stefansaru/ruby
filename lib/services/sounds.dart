@@ -60,7 +60,7 @@ enum Sfx {
   /// need a new popping sound"): a door of the main page landing; an
   /// object landing on a new board (heard many times in a row, so quieter);
   /// the sparkles of a solved case. Silent until the owner drops their
-  /// files in (prompts in output/prompts/sfx_prompts.txt).
+  /// files in (prompts in output/prompts/all_sfx_prompts.txt).
   doorLand('door_land', volume: 0.7),
   boardLand('board_land', volume: 0.5),
   sparkle('sparkle');

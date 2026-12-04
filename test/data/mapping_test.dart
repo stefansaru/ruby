@@ -73,7 +73,12 @@ void main() {
         isTrue,
       );
       expect(water.containsAll(areasOf('raft')), isTrue);
-      expect(areasOf('lifeboat'), <String>{'Deck', 'Bow'});
+      // No boat on a ship's deck (owner, 2026-12-04, problem 79: "Yes, no
+      // boat on any deck"): the lifeboat is gone; a rope and an anchor stand
+      // on the open decks instead.
+      expect(areasOf('lifeboat'), isEmpty);
+      expect(areasOf('rope coil'), <String>{'Deck', 'Bow'});
+      expect(areasOf('anchor winch'), <String>{'Deck', 'Bow'});
       expect(areasOf('car'), <String>{'Garage', 'Street'});
       // A campfire also burns in the Cave (the room audit, 2026-12-01).
       expect(areasOf('campfire'), <String>{'Fire Ring', 'Cave'});
@@ -269,6 +274,11 @@ void main() {
         'train Sleeper', 'snowtrain Engine',
         'snowtrain First Class', 'snowtrain Second Class',
         'snowtrain Sleeper', //
+        // No boat on a ship's deck (owner, 2026-12-04, problem 79): the
+        // lifeboat left the Deck and the Bow, which keep the long bench and
+        // the corner bench as their long kinds; the rope and the anchor
+        // came as one-square things (docs/Art.md 12.42).
+        'ship Deck', 'ship Bow', //
       };
       const fewSingle = <String>{};
       const nothingLong = <String>{};
@@ -318,11 +328,10 @@ void main() {
         }
         const gb = WordingEnGb();
         const us = WordingEnUs();
-        expect(gb.name(NameKind.object, 'kitchen worktop'), 'kitchen worktop');
-        expect(
-          us.name(NameKind.object, 'kitchen worktop'),
-          'kitchen countertop',
-        );
+        // Problem 80 (owner, 2026-12-04, "Rename the object"): it stands in
+        // the Kitchen, so its name does not say "kitchen".
+        expect(gb.name(NameKind.object, 'kitchen worktop'), 'worktop');
+        expect(us.name(NameKind.object, 'kitchen worktop'), 'countertop');
         expect(
           gb.forms(NameKind.object, 'service counter')['a'],
           'a service counter',

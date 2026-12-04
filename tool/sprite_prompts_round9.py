@@ -3,7 +3,7 @@ train rooms are to reach three long kinds (two squares or more) per room.
 Prompts now; the rule, and the kinds in lib/data/, wait for the drawings
 (GEN-064). Wired in by tool/sprite_prompts_round6.py like round 8, so that
 tool/write_sprite_prompts.py, which has a line cap, does not change; FIRST
-in all_prompts.txt (the owner asked for the new prompts first). Cut by
+in all_art_prompts.txt (the owner asked for the new prompts first). Cut by
 tool/cut_sheets_round9.py (the one-square sheet) and by cut_long_sheet in
 cut_sheets.py (the long sheet, like every long sheet). docs/Art.md 12.31.
 
@@ -19,7 +19,7 @@ Train).
 
 Third, after the two train sheets: one sheet of the two interface icons that
 had no prompt, vibration (on and off) and undo (owner, 2026-12-03: "The other
-small icons please add them to the all_prompts"; docs/Art.md 12.32), cut by
+small icons please add them to the all_prompts" (now all_art_prompts.txt); docs/Art.md 12.32), cut by
 tool/cut_sheets_round9.py into assets/art/ui/.
 """
 
@@ -197,7 +197,7 @@ def one_prompt(p):
 
 # ---------------------------------------------------------------------------
 # 3. The two interface icons with no prompt yet (owner, 2026-12-03: "The other
-# small icons please add them to the all_prompts"): the vibration switch of
+# small icons please add them to the all_prompts" (now all_art_prompts.txt)): the vibration switch of
 # the menu (APP-UX-018, TODO 222; Material's icon stands in) and the undo
 # arrow of the case bar (APP-GAM-005, TODO 192; PixelUndo stands in). ONE
 # sheet, AFTER the two train sheets. Drawn like ui_icons_1 and ui_icons_2
@@ -478,7 +478,7 @@ def prompts(p):
 
 
 def notes(p):
-    """sheet -> (why, ask for) for all_prompts.txt."""
+    """sheet -> (why, ask for) for all_art_prompts.txt."""
     return {
         LONG_SHEET: (
             "New for the TRAIN, both trains (owner, 2026-12-03: three long kinds in every "
@@ -664,8 +664,12 @@ def _fine_look(p, sheet, name):
 
 def fine_one_prompt(p, sheet):
     current, models, (cols, rows), cells = FINE_ONE[sheet]
-    looks = [f"{name.replace('_', ' ').upper()} (cell {i} of `{current}`): "
-             + _fine_look(p, sheet, name) for i, (name, _, _) in enumerate(cells, 1)]
+    # A later try may ask fewer drawings (section 10): a drawing keeps the
+    # number of its cell on the attached sheet, that of the first try.
+    first = FINE_ONE[globals().get("FINE_AGAIN", {}).get(sheet, sheet)][3]
+    at = {name: i for i, (name, _, _) in enumerate(first, 1)}
+    looks = [f"{name.replace('_', ' ').upper()} (cell {at[name]} of `{current}`): "
+             + _fine_look(p, sheet, name) for name, _, _ in cells]
     looks += [None] * (cols * rows - len(looks))
     model = ticked(models)
     return (
@@ -1073,7 +1077,7 @@ _SIMPLE_TEXT = ("the drawings too CROWDED to read at phone size, drawn again sim
                "skeletons, the drum kit and the market stall; the shop counter, the long "
                "dining table and the kitchen worktop; the work table, the paint drying rack "
                "and the tool bench; the corner counter; the corner desk.")
-# The owner line of all_prompts.txt says what is outstanding: once every
+# The owner line of all_art_prompts.txt says what is outstanding: once every
 # earlier sheet of this round has arrived (input/new20, 2026-12-04), only these.
 _SPRITES = Path(__file__).resolve().parents[1] / "sprites"
 if all((_SPRITES / f"{s}.png").exists() for s in SHEETS if s not in SIMPLE_SHEETS):
@@ -1258,3 +1262,331 @@ def setup(p):  # noqa: F811
     spec = fine_long_sheet(LONG_AGAIN_SHEET)
     spec["reference"] = _retry_text(LONG_AGAIN_SHEET) + " " + spec["reference"] + LONG_AGAIN_EXTRA
     p.LONG_SHEETS[LONG_AGAIN_SHEET] = spec
+
+
+# ---------------------------------------------------------------------------
+# 10. input/new21 (2026-12-04, docs/Art.md 12.40): seven images for the eight
+# prompts of all_art_prompts.txt (objects_long_simple_4, the corner desk, did
+# not come). Each was matched to its prompt by looking at it, cut into a
+# scratch folder, measured and looked at beside the drawing in use at 40
+# pixels a square (output/new21_check/).
+#
+# Cutting. objects_long_simple_1 and _2 came with unequal columns (the lying
+# drawings in wide cells, the standing ones in narrow), and the upstands of
+# the standing worktops and benches pass for lines under an even split:
+# `by_row` with the line share at 0.9 (cut_sheets.cells_by_row: only a line
+# that runs the whole height of its row). objects_long_fine_4 came with row 1
+# split unequally and row 2 evenly: `by_row`.
+NEW21_BY_ROW = {"objects_long_simple_1": 0.9, "objects_long_simple_2": 0.9,
+                "objects_long_fine_4": 0.5}
+
+_simple_long_sheet_before_new21 = simple_long_sheet
+
+
+def simple_long_sheet(sheet):  # noqa: F811  (lent_long calls it by name)
+    spec = _simple_long_sheet_before_new21(sheet)
+    if sheet in NEW21_BY_ROW:
+        spec.update(even=False, by_row=True, share=NEW21_BY_ROW[sheet])
+    return spec
+
+
+# Refused whole, NOT in sprites/ (kept in output/new21_check/held/): asked
+# again under the same name, the "Second try" line saying both refusals.
+NEW21_REFUSED = {
+    "objects_variants_7_fine_2": "came back AGAIN at the same pixel as the drawings it was "
+                                 "to replace (45 to 61 art pixels a square, against 41 to "
+                                 "61)",
+    "things_2_fine_2": "came back AGAIN at the same pixel as the drawings it was to replace "
+                       "(47 to 61 art pixels a square, against 42 to 68), and its grid had "
+                       "no line between the two rows and no frame, so it cannot be cut",
+}
+# skeleton_2 is no longer asked at finer pixels: the simpler long-necked
+# skeleton of objects_simple_1 (126 art pixels a square) replaced it.
+FINE_ONE["objects_variants_7_fine_2"] = (
+    *FINE_ONE["objects_variants_7_fine"][:3],
+    [c for c in FINE_ONE["objects_variants_7_fine"][3] if c[0] != "skeleton"])
+
+# Refused cells of the sheets taken (cut_long_sheet reads variants.NOT_CUT).
+NEW21_LONG_REFUSED = {
+    **{("objects_long_simple_3", "corner counter", f"{w}2"): (
+        "variant 2 does not keep its cooker rings in the corner square (the first drawing "
+        "has none at all, two pans instead; the second has two more rings on an arm), and "
+        "the fourth has its TOP left quarter empty, not the bottom left") for w in CORNER},
+    ("objects_long_fine_4", "seat pair table", "v2"): (
+        "its window wall runs from the top grid line to the bottom one, touching both, and "
+        "passed for a grid line: the cut lost the window"),
+    **{("objects_long_fine_4", "bunk berth", w): (
+        "drawn AGAIN as a bunk bed seen from the SIDE, two beds one above the other with a "
+        "ladder, 1.2 times as tall as wide, touching the grid lines; not the berth's "
+        "mattress top seen from above running top to bottom") for w in ("v1", "v2")},
+}
+
+# The refused cells asked again, each on a sheet of its own.
+SIMPLE_AGAIN_SHEET = "objects_long_simple_3_2"
+SIMPLE_LONG[SIMPLE_AGAIN_SHEET] = (
+    ["places_wide", "objects_long_7", "objects_long_simple_3"], (2, 2),
+    [("corner counter", f"{w}2") for w in CORNER])
+SIMPLE_AGAIN_WORDS = (
+    "THIS IS A SECOND TRY of variant 2 only. On the first try (input/new21, 2026-12-04) "
+    "variant 1 came out right and is in the game (attach `objects_long_simple_3`: its top "
+    "row is the model of the shape, the view and the few big things), but variant 2 was "
+    "REFUSED: {why}. This time, in ALL FOUR drawings: the TWO black cooker rings sit in "
+    "the CORNER SQUARE, the one where the two arms meet, and nowhere else; ONE big pan on one "
+    "arm and ONE chopping board with a loaf on the other; and the empty quarter is exactly "
+    "where the list below says.")
+
+LONG_THIRD_SHEET = "objects_long_fine_5"
+FINE_LONG[LONG_THIRD_SHEET] = (
+    ["objects_long_64"], (2, 2),
+    [("seat pair table", "v2"), ("bunk berth", "v1"), ("bunk berth", "v2")])
+LONG_THIRD_WORDS = (
+    "THIS IS A THIRD TRY. The air mattresses of the second try (input/new21, 2026-12-04) are "
+    "in the game; these three were REFUSED: the red facing seats standing because {seat}; "
+    "the bunk berths standing because they were {berth}. That was the SECOND time the berth "
+    "came back as a bunk bed seen from the side. THE STANDING BUNK BERTH IS SEEN FROM "
+    "STRAIGHT ABOVE, like a single bed on a floor plan: a long narrow cream mattress running "
+    "from the top of the cell to the bottom, the pillow at the TOP end, the blanket over its "
+    "lower half, a strip of carriage wall along its LEFT side and a short brass ladder lying "
+    "flat at its bottom end. ONE mattress, not two; NO second bed below it; NO posts or "
+    "frame standing up; nothing seen from the side. Leave white round every drawing: "
+    "NOTHING touches a grid line, the carriage wall and the window included. The standing "
+    "RED SEATS as before: one seat at the top and one at the bottom facing each other, the "
+    "little table across the middle, the window along the LEFT edge INSIDE the cell.")
+# The berth's own look says "two narrow fold-down berths one above the other"
+# (right for the lying drawings, which show the lower berth's front face); for
+# a sheet of STANDING drawings only, it is lent this look, so that the prompt
+# does not say both. The sheet is therefore not in LONG_SHEETS (as the simpler
+# sheets of section 8): lent for its one prompt here and its one cut in
+# tool/cut_sheets_round9.py (cut_third).
+BERTH_STANDING = (
+    "a BUNK BERTH of a sleeper carriage, here only STANDING (running top to bottom) and so "
+    "seen FROM STRAIGHT ABOVE: only the upper berth shows, ONE long narrow mattress from the "
+    "top of the drawing to the bottom with a small pillow at the TOP end and a folded "
+    "blanket over its lower half, a little brass rail along its RIGHT edge, a strip of "
+    "carriage wall along its LEFT edge and a short brass ladder lying flat at the bottom "
+    "end; the mattress top LIGHT, flat and empty in each square. NOT a bunk bed seen from "
+    "the side, NOT two beds one above the other, NOT the single bed of the game (a wooden "
+    "bedstead with a quilt), " + NO_TRAIN)
+
+
+class lent_third:
+    """`with lent_third(p):` objects_long_fine_5 is in p.LONG_SHEETS and the
+    bunk berth has its standing look, for one prompt or one cut."""
+
+    def __init__(self, p):
+        self.p = p
+
+    def __enter__(self):
+        self.saved = self.p.LONG_OBJECTS["bunk berth"]
+        shape, sit, third, _, one, two = self.saved
+        self.p.LONG_OBJECTS["bunk berth"] = (shape, sit, third, BERTH_STANDING, one, two)
+        spec = fine_long_sheet(LONG_THIRD_SHEET)
+        spec["reference"] = (LONG_THIRD_WORDS.format(
+            seat=NEW21_LONG_REFUSED[("objects_long_fine_4", "seat pair table", "v2")],
+            berth=NEW21_LONG_REFUSED[("objects_long_fine_4", "bunk berth", "v1")])
+            + " " + spec["reference"])
+        # input/new23: the window wall of the red seats, a long dark line from the
+        # top of its cell nearly to the bottom, passed for a grid line and the cut
+        # lost it: lines only near an even split (the cells are equal).
+        spec["even"] = True
+        self.p.LONG_SHEETS[LONG_THIRD_SHEET] = spec
+        return self
+
+    def __exit__(self, *_):
+        self.p.LONG_SHEETS.pop(LONG_THIRD_SHEET, None)
+        self.p.LONG_OBJECTS["bunk berth"] = self.saved
+
+NEW21_SHEETS = [SIMPLE_AGAIN_SHEET, LONG_THIRD_SHEET]
+SHEETS += NEW21_SHEETS
+
+# What the owner line calls "the drawings too crowded": only what is still owed.
+_SIMPLE_WHAT = {
+    SIMPLE_ONE_SHEET: "the shelf, the train's luggage racks and serving trolleys, the ball "
+                      "baskets, the dinosaur skeletons, the drum kit and the market stall",
+    "objects_long_simple_1": "the shop counter, the long dining table and the kitchen worktop",
+    "objects_long_simple_2": "the work table, the paint drying rack and the tool bench",
+    "objects_long_simple_3": "the corner counter",
+    "objects_long_simple_4": "the corner desk",
+}
+_owed = [s for s in _SIMPLE_WHAT if not (_SPRITES / f"{s}.png").exists()]
+if _owed and FIRST_TEXT.startswith("The drawings too CROWDED"):
+    FIRST_TEXT = (
+        "The drawing" + ("s" if len(_owed) > 1 else "") + " too CROWDED to read at phone "
+        "size, drawn again simpler, with two or three big things on " + ("them" if len(_owed)
+        > 1 else "it") + " instead of many small ones (" + SIMPLE_OWNER
+        + "; output/crowded_1204/list.md): "
+        + "; ".join(_SIMPLE_WHAT[s] for s in _owed) + ".")
+
+
+def _new21_why(sheet):
+    if sheet == SIMPLE_AGAIN_SHEET:
+        return NEW21_LONG_REFUSED[("objects_long_simple_3", "corner counter", "ne2")]
+    return ("the red facing seats standing: "
+            + NEW21_LONG_REFUSED[("objects_long_fine_4", "seat pair table", "v2")]
+            + "; the bunk berths standing were "
+            + NEW21_LONG_REFUSED[("objects_long_fine_4", "bunk berth", "v1")])
+
+
+def _third_text(sheet):
+    old = FINE_AGAIN[sheet]
+    return (
+        "THIS IS A THIRD TRY. BOTH earlier tries were REFUSED: the first (input/new20) "
+        + FINE_REFUSED[old] + "; the second (input/new21) " + NEW21_REFUSED[sheet] + ". "
+        "Twice the image tool copied the PIXEL SIZE of the attached old sheet. This time: "
+        "take ONLY the object (shape, colours, details) from `" + FINE_ONE[sheet][0] + "`; "
+        "take the SIZE OF THE PIXELS from " + ticked(FINE_ONE[sheet][1]) + ", which are "
+        "attached FIRST. Count it: a one-square drawing is about 75 art pixels wide, so a "
+        "drawing about 600 image pixels wide is drawn with blocks of about 8 image pixels, "
+        "NOT 10 to 12 as on the earlier tries; the outline is ONE such block thick. Draw "
+        "the grid exactly as asked: a closed box round EVERY cell, a line between the rows "
+        "too.")
+
+
+_prompts_before_new21 = prompts
+_notes_before_new21 = notes
+_setup_before_new21 = setup
+
+
+def prompts(p):  # noqa: F811  (section 10: the third tries and the refused cells)
+    out = dict(_prompts_before_new21(p))
+    for sheet in NEW21_REFUSED:
+        out[sheet] = out[sheet].replace(_retry_text(sheet), _third_text(sheet), 1)
+    out[SIMPLE_AGAIN_SHEET] = out[SIMPLE_AGAIN_SHEET].replace(
+        "WHAT THESE ARE FOR\n\n", "WHAT THESE ARE FOR\n\n" + SIMPLE_AGAIN_WORDS.format(
+            why=_new21_why(SIMPLE_AGAIN_SHEET)) + "\n\n", 1)
+    with lent_third(p):
+        out[LONG_THIRD_SHEET] = p.long_sheet_prompt(LONG_THIRD_SHEET)
+    return out
+
+
+def notes(p):  # noqa: F811
+    out = _notes_before_new21(p)
+    for sheet, why in NEW21_REFUSED.items():
+        first, how, before = out[sheet]
+        out[sheet] = (first.replace("SECOND TRY", "THIRD TRY").replace(
+            "refused on 2026-12-04 (input/new20)", "refused twice on 2026-12-04 (input/new20 "
+            "and input/new21)"), how,
+            f"first try (input/new20): {before.rstrip('.')}; second try (input/new21): {why}.")
+    for sheet in NEW21_SHEETS:
+        cols, rows = (SIMPLE_LONG[sheet][1] if sheet == SIMPLE_AGAIN_SHEET
+                      else FINE_LONG[sheet][1])
+        cells = (SIMPLE_LONG[sheet][2] if sheet == SIMPLE_AGAIN_SHEET
+                 else FINE_LONG[sheet][2])
+        files = ", ".join(f"wide/{n.replace(' ', '_')}_{w}.png" for n, w in cells)
+        attach = (SIMPLE_LONG[sheet][0][2:] + SIMPLE_LONG[sheet][0][:2] + SIMPLE_MODELS
+                  if sheet == SIMPLE_AGAIN_SHEET else [*FINE_LONG_MODELS, *FINE_LONG[sheet][0]])
+        first = ("objects_long_simple_3, variant 2" if sheet == SIMPLE_AGAIN_SHEET
+                 else "objects_long_fine_4, the standing seats and berths")
+        out[sheet] = (
+            f"ASKED AGAIN: the refused drawings of {first} (input/new21, 2026-12-04). "
+            f"Cut OVER {files}.",
+            p.sheet_size(cols, rows) + "; attach FIRST sprites/"
+            + ", ".join(f"{a}.png" for a in attach),
+            _new21_why(sheet) + ".")
+    return out
+
+
+def setup(p):  # noqa: F811
+    _setup_before_new21(p)
+    p.variants.NOT_CUT.update(NEW21_LONG_REFUSED)
+    p.LONG_SHEETS[LONG_AGAIN_SHEET].update(by_row=True, share=NEW21_BY_ROW[LONG_AGAIN_SHEET])
+    # Section 7's setup put every FINE_LONG sheet in LONG_SHEETS; this one is
+    # lent instead (lent_third).
+    p.LONG_SHEETS.pop(LONG_THIRD_SHEET, None)
+
+
+# ---------------------------------------------------------------------------
+# 11. The X button's icon and a top for every place (owner, 2026-12-04;
+# docs/Art.md 12.41): the prompts are in tool/sprite_prompts_round10.py (this
+# file nears its cap); here they join the list, after the sheets above.
+import sprite_prompts_round10 as round10  # noqa: E402
+
+SHEETS += round10.SHEETS
+FIRST_TEXT += " " + round10.FIRST_TEXT
+_prompts_before_round10 = prompts
+_notes_before_round10 = notes
+
+
+def prompts(p):  # noqa: F811  (section 11)
+    return {**_prompts_before_round10(p), **round10.prompts(p)}
+
+
+def notes(p):  # noqa: F811
+    return {**_notes_before_round10(p), **round10.notes(p)}
+
+
+# ---------------------------------------------------------------------------
+# 12. input/new23 (2026-12-04, docs/Art.md 12.43): the object sheets of its
+# fifteen images (the icon and the place strips are another round). Accepted
+# and in sprites/: things_2_fine_2 (98 to 129 art pixels a square, against 42
+# to 68), objects_long_simple_3_2, objects_long_fine_5 (cut `even`, lent_third),
+# objects_deck. Refused, NOT in sprites/ (kept in output/new23_objects/held/):
+# objects_variants_7_fine_2 a third time, objects_long_simple_4 a first time.
+NEW23_REFUSED_FINE = {
+    "objects_variants_7_fine_2": "came back a THIRD time at the same pixel as the drawings "
+                                 "it was to replace (47 to 61 art pixels a square, blocks of "
+                                 "10 to 11 sheet pixels, against 41 to 61)",
+}
+# things_2_fine_2 came right on its third try under the same words: its sheet
+# is attached FIRST as the pixel to copy.
+NEW23_PIXEL_MODEL = "things_2_fine_2"
+NEW23_DESK_SHEET = "objects_long_simple_4"
+NEW23_DESK_REFUSED = (
+    "all eight drawings are in a DIAGONAL (isometric) view, the arms running slantwise "
+    "across the cell, not the game's view from the front and above with every edge "
+    "straight along the grid; the arms are about a third of the square thick, not half, "
+    "so the L does not fill three equal squares (the four ways round with the top right "
+    "empty are a flat wedge 1.6 times as wide as tall, a third of the empty quarter drawn "
+    "on); and one drawing has two screens")
+NEW23_DESK_WORDS = (
+    "THIS IS A SECOND TRY. The first try (input/new23, 2026-12-04) was REFUSED: {why}. "
+    "Attach `objects_long_simple_3` FIRST: its CORNER COUNTER is the model of the SHAPE and "
+    "the VIEW (seen from above with a low front face, every edge straight and parallel to "
+    "the cell's sides, never slanting). The corner desk is drawn the SAME WAY: a flat L of "
+    "three equal squares, each arm exactly HALF the square thick, its outer sides along the "
+    "cell's sides, a low front face of drawers along the lower edges only; on it ONE screen "
+    "with its keyboard, ONE desk lamp and ONE stack of books, ONE thing on each of the "
+    "three squares. Take the desk's colours and its drawers from `objects_long_13`.")
+
+
+def _fourth_text(sheet):
+    return (_third_text(sheet).replace("THIS IS A THIRD TRY. BOTH earlier tries were",
+                                       "THIS IS A FOURTH TRY. ALL THREE earlier tries were")
+            .replace(". Twice the image tool", "; the third (input/new23) "
+                     + NEW23_REFUSED_FINE[sheet] + ". Three times the image tool")
+            .replace("which are attached FIRST.", "which are attached FIRST, and above all "
+                     "from `" + NEW23_PIXEL_MODEL + "`, attached before them: drawn under "
+                     "these same words, it came back right (blocks of about 5 image pixels "
+                     "in cells of the same size) and is the pixel to copy."))
+
+
+_prompts_before_new23 = prompts
+_notes_before_new23 = notes
+
+
+def prompts(p):  # noqa: F811  (section 12: the fourth try and the desk's second)
+    out = dict(_prompts_before_new23(p))
+    for sheet in NEW23_REFUSED_FINE:
+        out[sheet] = out[sheet].replace(_third_text(sheet), _fourth_text(sheet), 1)
+    out[NEW23_DESK_SHEET] = out[NEW23_DESK_SHEET].replace(
+        "WHAT THESE ARE FOR\n\n", "WHAT THESE ARE FOR\n\n" + NEW23_DESK_WORDS.format(
+            why=NEW23_DESK_REFUSED) + "\n\n", 1)
+    return out
+
+
+def notes(p):  # noqa: F811
+    out = _notes_before_new23(p)
+    for sheet, why in NEW23_REFUSED_FINE.items():
+        first, how, before = out[sheet]
+        out[sheet] = (
+            first.replace("THIRD TRY", "FOURTH TRY").replace(
+                "refused twice on 2026-12-04 (input/new20 and input/new21)",
+                "refused three times on 2026-12-04 (input/new20, input/new21 and input/new23)"),
+            how.replace("attach FIRST sprites/", f"attach FIRST sprites/{NEW23_PIXEL_MODEL}.png, "),
+            f"{before.rstrip('.')}; third try (input/new23): {why}.")
+    first, how = out[NEW23_DESK_SHEET][:2]
+    out[NEW23_DESK_SHEET] = (
+        "SECOND TRY: " + first,
+        how.replace("attach sprites/", "attach FIRST sprites/objects_long_simple_3.png, "),
+        NEW23_DESK_REFUSED + ".")
+    return out
