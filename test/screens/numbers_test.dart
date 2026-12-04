@@ -47,9 +47,9 @@ void main() {
     ]) {
       final on = GridGeometry(grid, size);
       final off = GridGeometry(grid, size, numbers: false);
-      // About a fifth of a square, the same on every side.
-      expect(on.margin, closeTo(on.cell * GridGeometry.edge, 0.001));
-      expect(on.margin, lessThan(on.cell * 0.25));
+      // A quarter of a square (APP-UX-019), the same on every side.
+      expect(on.margin, closeTo(on.cell * on.edge, 0.001));
+      expect(on.margin, lessThanOrEqualTo(on.cell * 0.255 + 0.001));
       expect(on.size.width, closeTo(2 * on.margin + grid.cols * on.cell, 0.01));
       expect(
         on.size.height,

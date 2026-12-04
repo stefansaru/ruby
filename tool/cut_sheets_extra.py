@@ -36,7 +36,9 @@ def replace_file(path, write):
 # then from all eight corner drawings; reeds.png is the base file, the same
 # bytes as reeds_ne1.png). To cut one again from its sheet, take it out of
 # this set.
-HAND_EDITED = {"assets/art/wide/reeds.png"} | {
+# The owner's hand edits (2026-12-03): the reeds' white removed, and the
+# white patch at the foot of the standing fallen tree (2026-12-04).
+HAND_EDITED = {"assets/art/wide/reeds.png", "assets/art/wide/fallen_tree_v1.png"} | {
     f"assets/art/wide/reeds_{way}{n}.png" for way in ("ne", "nw", "se", "sw") for n in (1, 2)}
 
 

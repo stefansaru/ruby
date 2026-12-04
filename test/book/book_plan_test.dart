@@ -15,7 +15,8 @@ import 'package:ruby/data/christmas.dart';
 import 'package:ruby/data/settings.dart';
 import 'package:ruby/engine/case_text.dart';
 import 'package:ruby/engine/model.dart';
-import 'package:ruby/engine/wording.dart' show Mode, catFinds, detectiveFinds, findOf;
+import 'package:ruby/engine/wording.dart'
+    show Mode, catFinds, detectiveFinds, findOf;
 import 'package:ruby/gen/gen_book.dart';
 import 'package:ruby/gen/gen_campaign.dart';
 import 'package:ruby/gen/gen_case.dart';

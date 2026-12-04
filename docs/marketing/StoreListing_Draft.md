@@ -151,8 +151,10 @@ All from the real build. Caption text is a draft.
 | 6 | Cat mode and Christmas mode side by side | "Three stories, one puzzle." |
 | 7 | A large or two-grid case, zoomed | "Cases that grow with you." |
 
-Feature graphic and icon: `tool/write_sprite_prompts.py` writes their prompts
-(`output/prompts/icon.txt`, `feature_graphic.txt`); both are drawn (`sprites/icon.png`,
-`sprites/feature_graphic.png`; the launcher icon is the accepted drawing of
-2026-11-25, TODO 78), and the store's own icon and graphic are still TODO 40. See
-`docs/Art.md`.
+Feature graphic and icon: both are drawn. The icon since 2026-12-04 is the question mark
+over a ruby (`sprites/icon_question.png`; owner: "easier to see if it's small"); the
+store's 512 x 512 icon is `sprites/store_icon.png`, made by `tool/cut_icon.py` with the
+launcher icons (APP-AST-005). The banner is `sprites/feature_graphic.png` (1024 x 500).
+The earlier icons (`sprites/icon.png` of 2026-11-25, `sprites/icon_ruby.png` of
+2026-12-03) are history. Whether these are the final store art is TODO 40. See
+`docs/Art.md` 12.33.

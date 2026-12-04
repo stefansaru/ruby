@@ -238,10 +238,8 @@ void main() {
     // Detective has the top of its bar once it is drawn (APP-UX-015, owner
     // 2026-12-03) and no corners; Christmas and the cats their bar and
     // their four corners.
-    expect(
-      seen[Mode.detective],
-      Art.loaded.value?.ui_('top_detective') == null ? 0 : greaterThan(0),
-    );
+    // Since 2026-12-04 none at all ("Everywhere in Detective").
+    expect(seen[Mode.detective], 0);
     expect(seen[Mode.christmas], greaterThan(0));
     expect(seen[Mode.cat], greaterThan(0));
     await tester.pumpWidget(const SizedBox());

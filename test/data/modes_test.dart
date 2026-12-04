@@ -248,7 +248,9 @@ void main() {
       'snow bank', 'tool bench', 'cat tunnel', 'skylight', //
       'scratching post', 'cat bed', 'food bowl', 'cardboard box', 'chimney', //
       // And of 2026-12-03 (docs/Art.md 12.27).
-      'ice sculpture', 'coal heap', 'stalagmites', 'cat tree', //
+      // (The coal heap of that day left both Engines, and the packs, on
+      // 2026-12-04: problem 66, "Modern in both trains".)
+      'ice sculpture', 'stalagmites', 'cat tree', //
       'window seat', 'washing line', //
       // And of the afternoon of 2026-12-03 (input/new17): the train's own
       // (owner, problems 52 and 60), the toboggan, the feed bin and the
@@ -352,6 +354,46 @@ void main() {
         lobby.allows(kind(findSetting('hotel')!, 'reception desk')),
         isTrue,
       );
+    });
+
+    test('GEN-064 GEN-046 the modern Engine of both trains: a control desk '
+        'its must, a driver seat, a control console with its back to the '
+        'window; no stove, log pile or coal heap', () {
+      // Owner, 2026-12-04, problem 66: "the stove doesn't make sense to be
+      // inside the locomotive"; rulings "Control desk + driver seat",
+      // "Modern in both trains", "Long control console"; drawn the same
+      // day (input/new20).
+      KindSpec own(String name) =>
+          trainKinds.firstWhere((KindSpec k) => k.name == name);
+      expect(own('control desk').sit, isFalse);
+      expect(own('control desk').shape, Shape.one);
+      expect(own('driver seat').sit, isTrue);
+      expect(own('driver seat').shape, Shape.one);
+      expect(own('control console').sit, isFalse);
+      expect(own('control console').shape, Shape.two);
+      expect(backedKinds, contains('control console'));
+      expect(own('control console').mounted, isFalse);
+      for (final id in <String>['train', 'snowtrain']) {
+        final s = findSetting(id)!;
+        final names = <String>{for (final k in s.kinds) k.name};
+        expect(
+          names.intersection(<String>{'stove', 'log pile', 'coal heap'}),
+          isEmpty,
+          reason: id,
+        );
+        final engine = s.areas.firstWhere((AreaSpec a) => a.name == 'Engine');
+        final listed = <String>{
+          for (final k in s.kinds.where(engine.allows)) k.name,
+        };
+        expect(listed, <String>{
+          'seat', 'crate', 'control desk', 'driver seat', 'control console', //
+        }, reason: id);
+        final musts = <String>{
+          for (final k in s.kinds)
+            if (engine.needs(k)) k.name,
+        };
+        expect(musts, <String>{'control desk'}, reason: id);
+      }
     });
 
     test('GEN-064 no room waits any more', () {

@@ -260,14 +260,15 @@ void main() {
         // No sofa, double bed, rug or long wooden bench in a train (owner,
         // 2026-12-03, problems 52 and 60): with the paired seats and the
         // bunk berths (drawn the same day) First and Second Class and the
-        // Sleepers have two long kinds; the Luggage Cars keep the ladder and
-        // the clothes rack, the Engines the log pile and the coal heap. The
-        // Hay Loft and the rinks met the minimums with the feed bin and the
-        // toboggan.
+        // Sleepers have two long kinds, the Engines one, the control
+        // console (since 2026-12-04, problem 66: the log pile and the coal
+        // heap left them). The Luggage Cars have four since the trunk stack and
+        // the mail sacks came (2026-12-04, input/new19). The Hay Loft and
+        // the rinks met the minimums with the feed bin and the toboggan.
         'train Engine', 'train First Class', 'train Second Class',
-        'train Sleeper', 'train Luggage Car', 'snowtrain Engine',
+        'train Sleeper', 'snowtrain Engine',
         'snowtrain First Class', 'snowtrain Second Class',
-        'snowtrain Sleeper', 'snowtrain Luggage Car', //
+        'snowtrain Sleeper', //
       };
       const fewSingle = <String>{};
       const nothingLong = <String>{};
@@ -463,8 +464,11 @@ void main() {
         'home Garage', 'grandma Garage', 'home_cat Garage', //
       });
       expect(rooms('drying rack'), <String>{'workshop Paint Room'});
-      // Drawn lying too on 2026-12-03 (docs/Art.md 12.27).
-      expect(rooms('coal heap'), <String>{
+      // Drawn lying too on 2026-12-03 (docs/Art.md 12.27); out of both
+      // Engines, and so of every room, since 2026-12-04 (problem 66: "Modern
+      // in both trains"), the control console in its place.
+      expect(rooms('coal heap'), isEmpty);
+      expect(rooms('control console'), <String>{
         'train Engine', 'snowtrain Engine', //
       });
       expect(rooms('stalagmites'), <String>{'forest Cave'});

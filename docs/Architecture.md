@@ -361,7 +361,7 @@ APP-GAM-014, APP-GAM-015 and APP-GAM-006.
   a font family as a string or a weight other than normal;
   `test/screens/fonts_test.dart` reads the source and walks the screens.
 - **`GridGeometry` is the one place that knows where a square is**, and it takes
-  `numbers`: with them a margin of `edge` (0.22) of a square on all four sides, never
+  `numbers`: with them a margin of `edgeOf` the grid (0.255, or 0.31 from ten; APP-UX-019) of a square on all four sides, never
   under `minMargin` (10 logical pixels, so that a number can still be read on a grid of
   twelve on a phone); without them no margin. The painter, the taps, the lit squares of a
   walkthrough (`_lit` in `case_screen.dart`) and the tests all ask it. The grid widget

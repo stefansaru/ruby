@@ -207,7 +207,7 @@ void _paintBody(
 /// out of a whole figure ([Piece.part]) is cut round: it would show the
 /// square edges of the cut.
 void _paintFigure(Canvas canvas, Rect tile, Piece piece, ui.Image image) {
-  final picture = Paint()..filterQuality = FilterQuality.medium;
+  final picture = Paint()..filterQuality = artFilter;
   final whole = Rect.fromLTWH(
     0,
     0,
@@ -342,7 +342,7 @@ void paintLooks(Canvas canvas, Rect tile, List<PieceLook> looks) {
         image,
         Rect.fromLTWH(0, 0, image.width.toDouble(), image.height.toDouble()),
         tile,
-        Paint()..filterQuality = FilterQuality.medium,
+        Paint()..filterQuality = artFilter,
       );
       continue;
     }

@@ -48,6 +48,15 @@ const Map<String, String> enObjects = <String, String>{
   // table" reads). Proposed copy.
   'bunk berth': 'bunk bed',
   'seat pair table': 'seat with a table',
+  // The train's second objects (owner, 2026-12-04, by multiple choice:
+  // "pile of trunks" / "mail bags"). "mail bags" is a plural
+  // ([enPlurals]): "some mail bags".
+  'trunk stack': 'pile of trunks',
+  'mail sacks': 'mail bags',
+  // The modern Engine (owner, 2026-12-04, problem 66: "a train driver
+  // chair"); "control desk" and "control console" are their ids. Proposed
+  // copy.
+  'driver seat': "driver's seat",
 };
 
 /// Places (`NameKind.place`) whose name is not their id with a capital:

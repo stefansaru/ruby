@@ -365,6 +365,17 @@ const Map<String, FrNoun> frObjects = <String, FrNoun>{
   'reception desk': FrNoun("comptoir d'accueil", _m),
   'feed bin': FrNoun('coffre à grain', _m),
   'toboggan': FrNoun('luge en bois', _f),
+  // The train's second four, in the packs since 2026-12-04 (input/new19):
+  // agent drafts (TODO 142). "Desserte roulante", not "chariot", which is
+  // the wagon.
+  'trunk stack': FrNoun('pile de malles', _f),
+  'mail sacks': FrNoun('sacs postaux', _mp),
+  'bar counter': FrNoun('comptoir de bar', _m),
+  'serving trolley': FrNoun('desserte roulante', _f),
+  // The modern Engine (2026-12-04, problem 66): agent drafts (TODO 142).
+  'control desk': FrNoun('pupitre de commande', _m),
+  'driver seat': FrNoun('siège du conducteur', _m),
+  'control console': FrNoun('console de conduite', _f),
   'locker': FrNoun('casier', _m),
   'trophy': FrNoun('trophée', _m),
   'speaker': FrNoun('enceinte', _f),

@@ -641,8 +641,7 @@ String? _justify(
       final x = s.squares.first;
       final also = <String>[
         for (var q = 0; q < c.people.length; q++)
-          if (k[q].any((int y) => y != x && _inLine(c, l, y)))
-            c.people[q].name,
+          if (k[q].any((int y) => y != x && _inLine(c, l, y))) c.people[q].name,
       ];
       if (also.isNotEmpty) {
         return 'as told, ${also.join(', ')} could still be on another '

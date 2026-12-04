@@ -271,14 +271,7 @@ const Counted kocur = Counted(
   'kocury',
   'kocurów',
 );
-const Counted kotka = Counted(
-  G.f,
-  'kotka',
-  'kotki',
-  'kotkę',
-  'kotki',
-  'kotek',
-);
+const Counted kotka = Counted(G.f, 'kotka', 'kotki', 'kotkę', 'kotki', 'kotek');
 const Counted pan = Counted(
   G.m,
   'pan',

@@ -39,20 +39,41 @@ abstract class Buzzer {
 /// on iOS it is the long buzz of an alert, and the owner asked for a short
 /// one.
 ///
-/// The phone's own setting for touch vibration is the platform's to
-/// honour: with it off, Android gives none of these.
+/// On Android, since 2026-12-04, not `HapticFeedback` but the game's own
+/// channel ([androidChannel], MainActivity.kt), as amethyst does: the view's
+/// haptic feedback with FLAG_IGNORE_GLOBAL_SETTING (CLOCK_TICK, KEYBOARD_TAP,
+/// LONG_PRESS). `HapticFeedback` obeys the phone's "touch feedback" setting,
+/// off on many phones, where it gave nothing (owner, 2026-12-04: "vibration
+/// doesn't work. Please see how we did in amethyst"); the game's own
+/// "Vibration" switch is what decides now.
 class PlatformBuzzer implements Buzzer {
   const PlatformBuzzer();
 
-  @override
-  Future<void> buzz(Buzz buzz) => switch (buzz) {
-    Buzz.tick => HapticFeedback.selectionClick(),
-    Buzz.light => HapticFeedback.lightImpact(),
-    Buzz.strong =>
-      defaultTargetPlatform == TargetPlatform.iOS
-          ? HapticFeedback.heavyImpact()
-          : HapticFeedback.vibrate(),
+  /// The channel MainActivity.kt answers.
+  static const MethodChannel androidChannel = MethodChannel(
+    'com.jinisolutions.ruby/vibration',
+  );
+
+  /// The name each buzz has on [androidChannel].
+  static String wireName(Buzz buzz) => switch (buzz) {
+    Buzz.tick => 'tick',
+    Buzz.light => 'light',
+    Buzz.strong => 'strong',
   };
+
+  @override
+  Future<void> buzz(Buzz buzz) {
+    if (defaultTargetPlatform == TargetPlatform.android) {
+      return androidChannel.invokeMethod<Object?>('vibrate', <String, Object>{
+        'type': wireName(buzz),
+      });
+    }
+    return switch (buzz) {
+      Buzz.tick => HapticFeedback.selectionClick(),
+      Buzz.light => HapticFeedback.lightImpact(),
+      Buzz.strong => HapticFeedback.heavyImpact(),
+    };
+  }
 }
 
 /// The one place the game asks for a buzz. Static, like `Sounds`: one per

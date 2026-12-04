@@ -54,7 +54,16 @@ enum Sfx {
   languageSwitch('language_switch', buzz: Buzz.tick),
   catMeow('cat_meow', buzz: Buzz.tick),
   christmasBell('christmas_bell', buzz: Buzz.tick),
-  detectiveSting('detective_sting', buzz: Buzz.tick);
+  detectiveSting('detective_sting', buzz: Buzz.tick),
+
+  /// The motions of APP-UX-020 (owner, 2026-12-04, night: "maybe we would
+  /// need a new popping sound"): a door of the main page landing; an
+  /// object landing on a new board (heard many times in a row, so quieter);
+  /// the sparkles of a solved case. Silent until the owner drops their
+  /// files in (prompts in output/prompts/sfx_prompts.txt).
+  doorLand('door_land', volume: 0.7),
+  boardLand('board_land', volume: 0.5),
+  sparkle('sparkle');
 
   const Sfx(this.file, {this.volume = 1, this.buzz});
 

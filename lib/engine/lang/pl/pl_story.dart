@@ -241,6 +241,29 @@ mixin PlHints on WordingBase, PlNames, PlStatements, PlStory {
       'Czyli to pole nie jest jednym z tych, które zostały dla '
       '${piece(c, person, mode, kase: Case.gen)}.';
 
+  /// "**Kolumna 6, rząd 2**: to pole jest obok ..., więc **Anna** nie może
+  /// tam być." (GEN-068, 2026-12-04; agent draft.)
+  @override
+  String hintSquareOut(
+    CaseDef c,
+    int person,
+    int cell,
+    CellTest test,
+    bool holds,
+    Mode mode,
+  ) => plTie(
+    '**${capital(square(c, cell))}**: ${squareIs(c, test, neg: !holds)}, '
+    'więc ${piece(c, person, mode)} nie może tam być.',
+  );
+
+  /// "**Kolumna 5, rząd 2**: na tym polu jest ..., a być **na** czymś to
+  /// nie to samo, co być **obok**." (GEN-068, 2026-12-04; agent draft.)
+  @override
+  String hintOnNotBeside(CaseDef c, int cell, int kind, Mode mode) => plTie(
+    '**${capital(square(c, cell))}**: ${squareIs(c, OnKind(kind))}, a być '
+    '**na** czymś to nie to samo, co być **obok**.',
+  );
+
   @override
   String hintTakeOff(CaseDef c, int person, Mode mode) {
     final them = switch (pieceGender(c, person, mode)) {

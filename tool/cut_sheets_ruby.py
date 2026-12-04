@@ -89,7 +89,13 @@ def icon_source(c):
 
 def launcher_icons(c):
     """The Android launcher icons, written atomically; before the ruby icon
-    first writes over them, the old ones are kept in output/old/."""
+    first writes over them, the old ones are kept in output/old/. Since
+    2026-12-04 the question mark and ruby (sprites/icon_question.png) is the
+    app icon (APP-AST-005): tool/cut_icon.py makes every icon from it, and
+    the older drawings are not used."""
+    import cut_icon
+    if cut_icon.SOURCE.exists():
+        return cut_icon.make_all()
     from PIL import Image
     path = icon_source(c)
     if not path.exists():

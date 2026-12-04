@@ -137,6 +137,8 @@ Criteria* (checkboxes), *Implementation*, *Related Tests*, *Related Requirements
 | [APP-UX-016](app_requirements/ux/APP-UX-016.md) | An Object With a Back Turns It to the Nearer Wall | UX, Look, Art | 🟡 Built, not judged on a phone |
 | [APP-UX-017](app_requirements/ux/APP-UX-017.md) | Three Doors on the Main Page: Detective, Cats, Christmas | UX, Modes, Navigation, Progression | 🟡 Built, not judged on a phone |
 | [APP-UX-018](app_requirements/ux/APP-UX-018.md) | The Phone Buzzes on Taps and Placements | UX, Haptics, Settings | 🟡 Built, not felt on a phone |
+| [APP-UX-019](app_requirements/ux/APP-UX-019.md) | One Pixel Size on the Grid: the Tiny Face on the Art's Pixel, Drawn Crisp | UX, Look, Art, Fonts | 🟡 Built, not judged on a phone |
+| [APP-UX-020](app_requirements/ux/APP-UX-020.md) | Motion: Short, Skippable, Still With Reduced Motion | UX, Motion, Sound, Accessibility | 🟡 Built, not judged on a phone |
 
 ### App — Purchase
 
@@ -192,6 +194,7 @@ The game carries no ads (owner ruling 2026-11-25). Replaced by APP-PAY-001.
 | [APP-AST-002](app_requirements/ast/APP-AST-002.md) | Objects Read at a Glance | Assets, Art, Clarity | ❌ Pending |
 | [APP-AST-003](app_requirements/ast/APP-AST-003.md) | Portraits Are Cosmetic Unless a Clue Says Otherwise | Assets, Art, Rules | ❌ Pending |
 | [APP-AST-004](app_requirements/ast/APP-AST-004.md) | Floors Are Light, the Victim Lies Down, Tokens Leave Room for the Letter | Assets, Art | 🟡 Stopgaps |
+| [APP-AST-005](app_requirements/ast/APP-AST-005.md) | The App Icon Reads When Small: a Question Mark and a Ruby | Assets, Art, Store | 🟡 Built, not judged |
 
 ### App — Quality
 

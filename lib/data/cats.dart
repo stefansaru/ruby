@@ -27,12 +27,7 @@ const List<SettingDef> catPlaces = <SettingDef>[
       AreaSpec('Kitchen', 'ctsln1kx', must: 'nk', grid: 0),
       AreaSpec('Bedroom', 'cbrowu03', must: 'b', grid: 1),
       AreaSpec('Bathroom', 'rpwuz', must: 'z', grid: 1),
-      AreaSpec(
-        'Living Room',
-        'crtplofdguy467',
-        must: 'fdg',
-        grid: 0,
-      ),
+      AreaSpec('Living Room', 'crtplofdguy467', must: 'fdg', grid: 0),
       AreaSpec('Hall', 'rpoiwuq8', grid: 1),
       AreaSpec('Garden', 'ctpehijm2', must: 'peh2', indoor: false, grid: 0),
       AreaSpec('Garage', 'av589', must: 'a', grid: 0),

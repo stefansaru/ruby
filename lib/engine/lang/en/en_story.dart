@@ -186,6 +186,29 @@ mixin EnHints on WordingBase, EnCommon, EnStatements, EnStory {
       'So this square is not one of those left for '
       '${piece(c, person, mode)}.';
 
+  /// "**Column 6, row 2** is beside a **seat with a table**, so **Anna**
+  /// cannot be there." (GEN-068; approved by the owner 2026-12-04.)
+  @override
+  String hintSquareOut(
+    CaseDef c,
+    int person,
+    int cell,
+    CellTest test,
+    bool holds,
+    Mode mode,
+  ) {
+    final what = phrase(c, test, 'its', neg: !holds, now: true);
+    return '**${capital(square(c, cell))}** $what, so '
+        '${piece(c, person, mode)} cannot be there.';
+  }
+
+  /// "**Column 5, row 2** is on the **seat with a table**, and **on** is
+  /// not **beside**." (GEN-047, GEN-068; approved by the owner 2026-12-04.)
+  @override
+  String hintOnNotBeside(CaseDef c, int cell, int kind, Mode mode) =>
+      '**${capital(square(c, cell))}** is on the '
+      '**${objectName(c, kind)}**, and **on** is not **beside**.';
+
   @override
   String hintTakeOff(CaseDef c, int person, Mode mode) {
     final who = c.people[person];

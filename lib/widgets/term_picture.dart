@@ -268,7 +268,7 @@ class _PicturePainter extends CustomPainter {
         image,
         Rect.fromLTWH(0, 0, image.width.toDouble(), image.height.toDouble()),
         box,
-        Paint()..filterQuality = FilterQuality.medium,
+        Paint()..filterQuality = artFilter,
       );
       return;
     }
@@ -519,6 +519,10 @@ List<ShownDrawing> drawingsOfObject(Art? art, String name, [CaseDef? c]) {
   }
   add(plain(art.object(name)));
   add(plain(art.object(name, 1)));
+  // The third drawing of a kind drawn three times (TODO 228).
+  for (var v = 2; v < drawingsOfOne(name); v++) {
+    add(plain(art.object(name, v)));
+  }
   return out;
 }
 
@@ -634,7 +638,7 @@ class _DrawingPainter extends CustomPainter {
         image,
         Rect.fromLTWH(0, 0, image.width.toDouble(), image.height.toDouble()),
         Rect.fromCenter(center: Offset.zero, width: across, height: down),
-        Paint()..filterQuality = FilterQuality.medium,
+        Paint()..filterQuality = artFilter,
       )
       ..restore();
   }

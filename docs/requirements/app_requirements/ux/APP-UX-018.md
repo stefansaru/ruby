@@ -16,9 +16,9 @@ The phone answers the player's touch with a short buzz (owner, 2026-12-03, the e
 - Two buzzes asked for within 80 ms are one, the stronger.
 - **The buzz comes whatever the sound**: with "Sound" off the phone still buzzes.
 - **"Vibration"** is a checked entry of the three-dots menu right under "Sound", **on by default**, saved (key `vibration`) and restored as Sound is. Off: nothing is asked of the phone at all.
-- **No package**: Flutter's `HapticFeedback`. On Android the tick is `selectionClick` (the system's "texture tick"), the light one `lightImpact` ("click"), the strong one `HapticFeedback.vibrate()` ("heavy click", short): not `heavyImpact`, which Android plays as a "tick", weaker than the light one. On iOS the strong one is `heavyImpact`: `vibrate()` is the long alert buzz there.
-- The phone's own setting for touch vibration is the platform's to honour: with it off, Android gives no buzz.
+- **No package.** On Android, since 2026-12-04, the game's own channel `com.jinisolutions.ruby/vibration` (MainActivity.kt), as amethyst does: the view's haptic feedback with `FLAG_IGNORE_GLOBAL_SETTING`; the tick is `CLOCK_TICK`, the light one `KEYBOARD_TAP`, the strong one `LONG_PRESS` (short); the manifest asks for `VIBRATE`. Reason: the owner found no vibration on the phone (2026-12-04: "vibration doesn't work. Please see how we did in amethyst"); Flutter's `HapticFeedback`, used until then, obeys the phone's "touch feedback" setting, off on many phones. The game's "Vibration" switch is what decides now. On iOS: `HapticFeedback.selectionClick`, `lightImpact`, `heavyImpact` (`vibrate()` is the long alert buzz there).
 - A buzz never holds the game up, and a buzzer that fails is nothing.
+- **Its drawn icon says whether it is on**, as the Sound entry's does: `icon_vibration` (a phone with buzz lines) when on, `icon_vibration_off` (the phone struck through) when off; the tick says it too. Drawn and cut on 2026-12-04 (`input/new20`, sheet `ui_icons_3`, docs/Art.md 12.39); TODO 222: "a `UiArt.vibrationOff` name and the menu swapping it in when the switch is off, as the Sound entry does". Material's `vibration` and `mobile_off` icons stand in when the art is not loaded.
 
 ## Why
 Owner, 2026-12-03 (evening list): the game should be felt as well as heard; a wrong square felt harder than a right one, and never a long buzz. Flutter's own calls give the three levels without a new package and its licence; their Android effects were chosen by what each constant is on Android 10 and later.
@@ -30,10 +30,10 @@ Owner, 2026-12-03 (evening list): the game should be felt as well as heard; a wr
 - [x] "Vibration" in the menu right under "Sound", ticked at first, saved and restored
 - [x] The platform calls: selection click, light impact, and Android's heavy click or iOS's heavy impact
 - [ ] Felt on the owner's Pixel: the three levels told apart, the wrong one short (ManualTestPlan)
-- [ ] A drawn menu icon `icon_vibration` (Material's vibration icon stands in)
+- [x] A drawn menu icon, `icon_vibration` when on and `icon_vibration_off` when off (2026-12-04)
 
 ## Implementation
-`Buzz`, `Buzzer`, `PlatformBuzzer`, `Haptics` in `lib/services/haptics.dart`; `Sfx.buzz` and the call in `Sounds.play` (`lib/services/sounds.dart`); `Progress.vibration`; the entry in `lib/screens/app_menu.dart` (`Wording.vibrationLabel`, eight languages); `UiArt.vibration`.
+`Buzz`, `Buzzer`, `PlatformBuzzer`, `Haptics` in `lib/services/haptics.dart`; `Sfx.buzz` and the call in `Sounds.play` (`lib/services/sounds.dart`); `Progress.vibration`; the entry in `lib/screens/app_menu.dart` (`Wording.vibrationLabel`, eight languages); `UiArt.vibration`, `UiArt.vibrationOff`.
 
 ## Related Tests
 `test/services/haptics_test.dart`.

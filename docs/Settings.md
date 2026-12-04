@@ -583,12 +583,12 @@ Title words: Ticket, Luggage, Whistle, Timetable, Platform, Lantern, Carriage, C
 
 | Area | Indoor | Must have (at least one of) | Objects that belong there |
 |---|---|---|---|
-| Engine | yes | stove | seat, log pile, stove, crate, coal heap |
+| Engine | yes | control desk | seat, crate, control desk, driver seat, control console |
 | First Class | yes | seat, seat pair table | seat, table, suitcase, clothes rack, seat pair table, luggage rack |
 | Second Class | yes | seat, corner bench, seat pair table | seat, suitcase, corner bench, seat pair table, luggage rack |
-| Dining Car | yes | table, long table, dining table | seat, table, counter, long table, corner counter, corner bench, dining table |
+| Dining Car | yes | table, long table, dining table | seat, table, counter, long table, corner counter, corner bench, dining table, bar counter, serving trolley |
 | Sleeper | yes | bunk berth | bunk berth, suitcase, wardrobe, luggage rack |
-| Luggage Car | yes | trunk, suitcase, luggage rack | trunk, suitcase, ladder, clothes rack, luggage rack |
+| Luggage Car | yes | trunk, suitcase, luggage rack | trunk, suitcase, ladder, clothes rack, luggage rack, trunk stack, mail sacks |
 
 | Object | Code | Can be on it | Squares |
 |---|---|---|---|
@@ -600,17 +600,21 @@ Title words: Ticket, Luggage, Whistle, Timetable, Platform, Lantern, Carriage, C
 | long table | g | no | 2 in a line |
 | corner counter | e | no | 3 round a corner |
 | wardrobe | w | no | 2 in a line |
-| log pile | p | no | 3 in a line |
 | ladder | d | no | 3 in a line |
 | clothes rack | h | no | 2 in a line |
 | corner bench | j | yes | 3 round a corner |
-| stove | i | no | 1 |
 | crate | m | no | 1 |
-| coal heap | q | no | 2 in a line |
 | bunk berth | x | yes | 2 in a line |
 | seat pair table | y | yes | 2 in a line |
 | luggage rack | z | no | 1 |
 | dining table | r | no | 1 |
+| trunk stack | a | no | 2 in a line |
+| mail sacks | n | yes | 2 in a line |
+| bar counter | b | no | 2 in a line |
+| serving trolley | f | no | 1 |
+| control desk | i | no | 1 |
+| driver seat | p | yes | 1 |
+| control console | q | no | 2 in a line |
 
 **No sofa, double bed, rug or long wooden bench in a train** (owner, 2026-12-03,
 `input/problem52.jpeg`, `problem60.jpeg`): the bed, sofa, long sofa, rug, long rug and long
@@ -624,27 +628,68 @@ and the dining table one square each, blocking. For a few hours the Sleeper wait
 berths outside the packs (GEN-064). The bunk berth's lying drawing is a little short (about
 a fifth of each end square bare), kept for the owner to judge. Below the minimum of three
 long kinds: both trains' Engine (log pile, coal heap), First Class (clothes rack, paired
-seats), Second Class (corner bench, paired seats), Sleeper (bunk berth, wardrobe) and
-Luggage Car (ladder, clothes rack).
+seats), Second Class (corner bench, paired seats) and Sleeper (bunk berth, wardrobe).
+The Luggage Car was below it too (ladder, clothes rack) until 2026-12-04.
 
-**Kinds that wait for their drawings** (owner, 2026-12-03 evening, by multiple choice: "add
-train objects so train rooms reach three long kinds (two squares or more) per room; prompts
-now, the rule waits for the drawings"). Prompts written (`docs/Art.md` 12.31); not in
-`lib/data/` until the drawings are accepted (GEN-064), then the packs are made again. The
-same in both trains:
+**The train's second objects** (owner, 2026-12-03 evening, by multiple choice: "add train
+objects so train rooms reach three long kinds (two squares or more) per room; prompts now,
+the rule waits for the drawings"). Prompts written that evening (`docs/Art.md` 12.31);
+drawn and accepted on 2026-12-04 (`input/new19`, 12.33), they joined both trains the same
+day (`trainKinds`, codes a, n, b, f in both) and the packs were made again:
 
 | Object | Room | Can be on it | Squares | Back |
 |---|---|---|---|---|
-| trunk stack (a row of stacked trunks) | Luggage Car | no | 2 in a line | the carriage wall |
-| mail sacks (a heap of mail sacks) | Luggage Car | yes | 2 in a line | none |
-| bar counter (a long bar with stools) | Dining Car | no | 2 in a line | the wall behind the bar |
+| trunk stack, shown as "pile of trunks" | Luggage Car | no | 2 in a line | none drawn (the drawings are piles seen from the front corner) |
+| mail sacks, shown as "mail bags" (a plural: "some mail bags") | Luggage Car | yes | 2 in a line | none |
+| bar counter (a long bar with stools) | Dining Car | no | 2 in a line | the wall behind the bar (`backedKinds`) |
 | serving trolley | Dining Car | no (the art side's choice; the owner gave one square only) | 1 | none |
 
-With them the Luggage Car reaches four long kinds (ladder, clothes rack, trunk stack, mail
-sacks). The Dining Car already lists four long or cornered kinds (counter, long table,
-corner counter, corner bench); the bar is a fifth there. Codes are
-given when the kinds join `lib/data/`. The Engine, First Class, Second Class and Sleeper
-stay below three long kinds; the owner's ruling named only these two rooms.
+With them the Luggage Car has four long kinds (ladder, clothes rack, trunk stack, mail
+sacks). The Dining Car already listed four long or cornered kinds (counter, long table,
+corner counter, corner bench); the bar is a fifth there. The Engine, First Class, Second
+Class and Sleeper stay below three long kinds (two each); the owner's ruling named only
+these two rooms. Several of the new drawings are short for their two squares (trunk stack
+all four, mail sacks standing, bar lying: `docs/Art.md` 12.33); owner, 2026-12-04, by
+multiple choice: "Ask again" (sheet `objects_long_67`, 12.35); the short ones stay in use
+until it is accepted.
+
+**Names** (owner, 2026-12-04, by multiple choice: '"pile of trunks" / "mail bags"'): the
+kind ids stay `trunk stack` and `mail sacks` (the codes, the files and every case keep
+them); English shows "pile of trunks" and "mail bags" (`enObjects`; "mail bags" in
+`enPlurals`: "some mail bags", "any mail bags"); "bar counter" and "serving trolley" (US
+"serving cart") approved. The other languages follow: the mail bags are a plural where
+the language has one (es "sacas de correo", fr "sacs postaux", pl "worki pocztowe", pt
+"sacos de correio"; Romanian keeps "grămadă de saci poștali", its object names having no
+plural form), all agent drafts (TODO 142).
+
+**The Engine, modern** (owner, 2026-12-04, problem 66:
+"the stove doesn't make sense to be inside the locomotive ... modern locomotive controls in
+1 tile, several variants, display with joystick, some panel with buttons, a train driver
+chair"; rulings "Control desk + driver seat" and "Modern in both trains"). Prompts
+written that day (`docs/Art.md` 12.34, 12.35); drawn and accepted the same day
+(`input/new20`, sheets `objects_train_3` and `objects_long_68`, `docs/Art.md` 12.39), they
+joined BOTH trains (`trainKinds`, GEN-064): the stove, the coal heap and the log pile left
+the Engine and both trains (their codes i, p, q went to the three new kinds; the coal heap
+is in no place now); the control desk is the Engine's must (the Engine must show one); the
+driver's seat and the console joined it; the packs and books were made again. Names
+(proposed copy, waiting for the owner): English "control desk", "driver's seat" (`enObjects`;
+the id is `driver seat`), "control console"; drafts in the other languages (TODO 142).
+
+| Object | Room | Can be on it | Squares | Variants |
+|---|---|---|---|---|
+| control desk (a modern driver's desk) | Engine, its must | no | 1 | 3: screen and joystick; buttons and dials; levers and gauges |
+| driver seat (the driver's chair) | Engine | yes, like a seat | 1 | 2 |
+| control console (the driver's long console along the front window; its back the window, top lying, left standing) | Engine | no | 2 in a line | 2, lying and standing |
+
+The console (owner, 2026-12-04, by multiple choice: "Long control console"): with the log
+pile and the coal heap gone the Engine would keep no long kind, so a two-square console
+along the front window keeps one (sheet `objects_long_68`, `docs/Art.md` 12.35; a backed
+kind when it joins). With it the Engine has one long kind, still below the three of
+GEN-046: it stays in that rule's exception.
+
+The game draws all three control desks (`oneSquareDrawings` and `variantsOf` in
+`lib/widgets/art.dart`, APP-UX-013, since 2026-12-04): in an Engine they take the first,
+second and third drawing in turn, and touching ones differ.
 
 ### Ship — grids: Upper Deck, Lower Deck
 

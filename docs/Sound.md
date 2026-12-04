@@ -1,7 +1,8 @@
 # Sound
 
-Sound effects for the game. Written on 2026-12-01. The game knows the 27
-effects and has a "Sound" switch (section 7); the owner's files for all twenty-seven
+Sound effects for the game. Written on 2026-12-01. The game knows 30
+effects (27, and since 2026-12-04 three for the motions of APP-UX-020, `door_land`,
+`board_land` and `sparkle`, whose files the owner has not made yet: silent until then) and has a "Sound" switch (section 7); the owner's files for all twenty-seven
 are in `assets/sounds/` (twenty-four on 2026-12-01, the last three on 2026-12-03,
 `docs/Art.md` 12.29). The owner heard nothing on the
 phone on vibrate; the cause was the stream, fixed that evening (section 7), and
@@ -71,6 +72,17 @@ project, which is the source folder.
 | `cat_meow` | a case is solved in the cats' telling | 0.6 | one note bent up and down |
 | `christmas_bell` | a case is solved at Christmas | 0.9 | five high tinkles, twice |
 | `detective_sting` | a case is opened in the detective telling | 1.0 | two low notes, the second lower |
+| `door_land` | a door of the main page lands (three in a row) | 0.3 | soft low pop, tiny bounce |
+| `board_land` | an object lands on a new board (up to a dozen in a row) | 0.2 | tiny soft pop |
+| `sparkle` | sparkles burst from the find of a solved case | 0.7 | high shimmer scattered upwards |
+
+The last three (owner, 2026-12-04, night: "maybe we would need a new popping sound";
+APP-UX-020) are asked very soft and short because they come several at a time; the game
+plays `door_land` at 0.7 and `board_land` at 0.5 of their loudness (the agent's choice,
+2026-12-04), and `board_land` restarts rather than piles up when objects land close
+together (one player per effect). No "door opens" whoosh was added: going through a door
+already plays the mode's own touch (`detective_sting`, `cat_meow`, `christmas_bell`),
+and two sounds at once on one tap would blur both.
 
 When each plays is the proposal from the art side, written into the
 prompts. The game plays some of them at other moments (the three
@@ -156,6 +168,8 @@ all twenty-seven files are in `assets/sounds/` (twenty-four since 2026-12-01; `r
   | `zoom_in`, `zoom_out` | The grid becomes larger than its normal size; it is back at it. |
   | `random_start`, `random_ready` | "Generate a random case" is pressed; the case is there. |
   | `lesson_next` | A step of a lesson's walkthrough moves on; the walkthrough is opened again. |
+  | `door_land` | Each door of the main page as it lands, the first time the page shows (APP-UX-020); not when a tap finished the landing, not with reduced motion. |
+  | `board_land`, `sparkle` | Not played yet: the board's drawing and the solved celebration are phase 2 of APP-UX-020. |
 
 - **The switch** is "Sound" in the three-dots menu, on at first, saved (key `sound`).
   Whether it should be on at first start is the owner's question above: it is one word

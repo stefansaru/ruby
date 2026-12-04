@@ -10,6 +10,30 @@ import 'package:ruby/engine/model.dart';
 import 'package:ruby/engine/objects.dart';
 import 'package:ruby/widgets/art.dart';
 
+/// A train of four by four: three control desks apart in the Engine, three
+/// side by side in First Class (TODO 228: the desk has three drawings).
+const String threeDesks = '''
+case test-desks
+title The Three Desks
+setting train
+area E Engine
+area F First Class
+kind i block control desk
+grid Train 4 4
+Ei. E.. Ei. E..
+E.. E.. E.. Ei.
+Fi. Fi. Fi. F..
+F.. F.. F.. F..
+person A Anna f
+person B Ben m
+person E Eli m
+victim V Vera f
+clue A is in E
+clue B is row 2
+clue E is row 3
+solution A=1:1:2 B=1:2:1 E=1:3:4 V=1:4:3
+''';
+
 /// A home of four by four: two long benches lying across in the area
 /// [benches] is in ("Hall" indoors or "Garden" outdoors), three chairs side
 /// by side along the bottom in the other.
@@ -58,6 +82,20 @@ void main() {
     final v = variantsOf(c);
     // Until 2026-12-02 the third chair came between two of both drawings.
     expect(<int?>[v[at(4, 1)], v[at(4, 2)], v[at(4, 3)]], <int>[0, 1, 0]);
+  });
+
+  test('APP-UX-013 a one-square kind drawn three times takes all three in '
+      'a room, and touching ones still differ (TODO 228)', () {
+    expect(drawingsOfOne('control desk'), 3);
+    expect(drawingsOfOne('chair'), 2);
+    final c = parseCase(threeDesks);
+    int at(int r, int k) => c.grids.first.cellAt[r - 1][k - 1];
+    final v = variantsOf(c);
+    // Apart in the Engine: 0, 1, 2 in reading order.
+    expect(<int?>[v[at(1, 1)], v[at(1, 3)], v[at(2, 4)]], <int>[0, 1, 2]);
+    // Side by side in First Class: a chessboard from the first.
+    expect(<int?>[v[at(3, 1)], v[at(3, 2)], v[at(3, 3)]], <int>[0, 1, 0]);
+    expect(variantsOf(c), v);
   });
 
   test('APP-UX-013 in every shipped case no two touching objects drawn '

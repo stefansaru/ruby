@@ -65,22 +65,21 @@ Future<void> _pump(
 
 void main() {
   test('APP-UX-008 the names on the tabs are never smaller than the '
-      'numbers round the grid, and a sixth of a square when that is more', () {
-    // Twelve by twelve on a phone 360 points wide.
+      'numbers round the grid, and one Tiny pixel to an art pixel when that '
+      'is more (APP-UX-019)', () {
+    // Twelve by twelve on a phone 360 points wide: the least size.
     const big = GridDef('Home', 12, 12, <List<int>>[]);
     final small = GridGeometry(big, const Size(360, 360));
-    expect(
-      tabFontOf(small),
-      closeTo(small.margin * GridGeometry.numberShare, 1e-9),
-    );
-    expect(tabFontOf(small), greaterThan(small.cell * 0.17));
+    expect(tabFontOf(small), GridGeometry.leastNumber);
+    expect(tabFontOf(small), small.numberSize);
+    expect(tabFontOf(small), greaterThan(small.cell * tinyShare));
     // Numbers off: the least the numbers would be.
     final bare = GridGeometry(big, const Size(360, 360), numbers: false);
-    expect(tabFontOf(bare), GridGeometry.minMargin * GridGeometry.numberShare);
-    // Four by four on a tablet: a sixth of a square is more.
+    expect(tabFontOf(bare), GridGeometry.leastNumber);
+    // Four by four on a tablet: the pixel's size is more.
     const four = GridDef('Home', 4, 4, <List<int>>[]);
     final large = GridGeometry(four, const Size(800, 800), numbers: false);
-    expect(tabFontOf(large), closeTo(large.cell * 0.17, 1e-9));
+    expect(tabFontOf(large), closeTo(large.cell * tinyShare, 1e-9));
   });
 
   testWidgets('APP-UX-008 the tabs are drawn over the people, and the doors '

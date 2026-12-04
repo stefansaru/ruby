@@ -355,7 +355,8 @@ main menu page. We should therefore not allow the user to change the mode" elsew
   "Ruby Detective Sudoku", holds the menu, and shows three big doors one under the
   other: **Detective**, **Cats**, **Christmas**. Each door is drawn in its own mode's look
   (APP-UX-015): the bar's wood with the mode's band of ornaments and its name in cream,
-  then its paper with three heads of its cast (`ModeDoor`, `lib/widgets/mode_door.dart`).
+  then its paper with five heads of its cast (`ModeDoor`, `lib/widgets/mode_door.dart`; three until
+  2026-12-04, owner, problem 64: "we should show 5 characters on the buttons").
   The page itself wears the Detective look: it is no mode's. *Why the kit and no drawing
   of its own:* no new art is needed; a drawn door can take its place later (TODO).
 - **A door opens its own list** (`ModeListScreen`): its name on the bar, the Tutorial tab
@@ -453,13 +454,21 @@ night; 2026-12-02: "Start now", Christmas complete and the cats with what is dra
 | Paper | the cream paper | cream with faint paw prints | snowy pale blue |
 | Ink of text | as before | warm brown `#3A2214` | winter blue `#1C2838` |
 | Accent (number discs) | tan | ginger `#EDAE6E` | ice `#C6DAEA` |
-| Top bar | as before | a band: a peeking cat in its middle | a band: snow, fairy lights, a holly sprig |
+| Top bar | a band: the hat and glass on a quiet oxblood stripe (2026-12-04; the plaid strip from 2026-12-03) | a band: a peeking cat in its middle | a band: snow, fairy lights, a holly sprig |
 | Hint note, top corners | none | a peeking cat on each (the tail stands in on the left if missing) | holly, left and right |
 | Solved card, top corners | none | a trail of paws (left) walking to paw prints (right) | snow with icicles |
-| Bars (top, random-case, door title) | carmine `#960018`, the brown wooden rim kept | caramel: face `#935A33`, rim `#B8794A` | pine `#1F5A3A`, gold rim `#C9A227` |
-| Selected tab | carmine, cream word | peach `#F7C59F`, dark ink | berry red `#A3203A`, cream word |
-| Buttons | the drawn blue | apricot `#EFA56B`, dark ink | berry red `#A3203A` |
+| Bars (top, random-case, door title) | oxblood `#6B1A22`, the brown wooden rim; its band a quiet stripe `#731F28` under the hat (no plaid) | caramel-brown `#7A4A2A`, the brown rim | pine `#24503A`, the brown rim |
+| Selected tab | brass `#C9A45C`, dark ink | brass, dark ink | brass, dark ink |
+| Buttons | brass `#C9A45C`, dark ink | brass, dark ink | brass, dark ink |
+| Selected card's frame | `#8E2A35` | `#B0673A` | `#2F6B4C` |
 
+- **"C Deep mode colour"** (owner, 2026-12-04, problem 64: "I don't like the style, the
+  detective red is too bright, and the checkered pattern looks awful ... just want it to
+  look better"; chosen among three directions, APP-UX-015): the rows above. Each mode's
+  bars one deep muted colour, one shared brass on tabs and buttons, the selected card's red
+  frame in the mode's colour, no plaid. Contrast: cream on oxblood 10.1, caramel-brown
+  6.4, pine 7.9; ink on brass 6.9. The bullet below is how it was from 2026-12-03 to
+  2026-12-04.
 - **The colours of the bars, the selected tab and the buttons** (owner, 2026-12-03,
   problem 63: "The design colors should be adapted a bit to each mode"; rulings
   "Carmine bars, brown frames", "Caramel and peach", "Pine green and berry red"; rows

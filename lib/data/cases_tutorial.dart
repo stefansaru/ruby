@@ -159,29 +159,30 @@ solution A=1:3:4 B=1:4:1 C=1:1:2 V=1:2:3
 ''',
   '''
 case tutorial-007
-title The Hidden Gold Coin in the Luggage Car
+title The Lost Gold Coin in the Second Class
 setting train
-area A Luggage Car
-area B Sleeper
-area C Second Class
-kind z block luggage rack
-kind x sit bunk berth
+area A Dining Car
+area B Second Class
+area C First Class
+kind t block table
+kind b block bar counter
 kind c sit seat
+kind y sit seat pair table
 grid Train 4 4
-C.. B.. B.. Bx1
-C.. C.. Az. Bx1
-C.. C.. A.. A..
-Cc. Cc. C.. A..
-person A Anna f
-person B Ben m
+C.. C.. C.. B..
+Cy2 Cy2 C.. Bc.
+A.. Ab1 At. A..
+A.. Ab1 A.. A..
+person A Adam m
+person B Bea f
 person C Carl m
-silent V Val m
-clue A is col 2
-clue A is on c
-clue B is beside x
-clue C is in A
-extra C is row 3
-solution A=1:4:2 B=1:1:3 C=1:3:4 V=1:2:1
+silent V Victor m
+clue A is beside b
+clue A is col 3
+clue B is beside t
+clue C is on y
+clue C is col 2
+solution A=1:4:3 B=1:3:4 C=1:2:2 V=1:1:1
 ''',
   '''
 case tutorial-008
@@ -468,28 +469,28 @@ solution A=1:2:1 B=1:4:3 C=1:3:4 V=1:1:2
 ''',
   '''
 case tutorial-019
-title The Lost Key in the Dining Car
+title The Lost Key in the Engine
 setting train
-area A Sleeper
-area B First Class
-area C Dining Car
-kind x sit bunk berth
+area A First Class
+area B Sleeper
+area C Engine
 kind c sit seat
-kind g block long table
+kind x sit bunk berth
+kind i block control desk
 grid Train 4 4
-B.. Bc. C.. C..
-B.. B.. Cg2 Cg2
-A.. A.. A.. C..
-A.. A.. Ax1 Ax1
-person A Anna f
+Bx1 Bx1 B.. B..
+A.. C.. B.. B..
+Ac. C.. C.. Ci.
+Ac. A.. A.. C..
+person A Adam m
 person B Bea f
 person C Carl m
-silent V Victor m
-clue A is in B
-clue B is on c
-clue C is beside x
-extra A is row 2
-solution A=1:2:1 B=1:1:2 C=1:3:3 V=1:4:4
+silent V Val m
+clue A is on c
+clue B is in C
+clue B is row 4
+clue C is on x
+solution A=1:3:1 B=1:4:4 C=1:1:2 V=1:2:3
 ''',
   '''
 case tutorial-020
@@ -780,28 +781,29 @@ solution A=1:2:4 B=1:3:3 C=1:4:1 V=1:1:2
 ''',
   '''
 case tutorial-031
-title The Secret Ruby in the Luggage Car
+title The Secret Ruby in the Engine
 setting train
-area A Luggage Car
-area B Second Class
-area C Sleeper
-kind k block trunk
+area A First Class
+area B Luggage Car
+area C Engine
 kind c sit seat
-kind x sit bunk berth
+kind k block trunk
+kind i block control desk
 grid Train 4 4
-C.. C.. Cx1 C..
-C.. C.. Cx1 A..
-A.. A.. A.. A..
-A.. B.. Bc. Ak.
-person A Adam m
+A.. Ac. B.. Bk.
+A.. A.. Bk. B..
+A.. C.. Ci. B..
+A.. Ac. C.. B..
+person A Anna f
 person B Bea f
-person C Carl m
-silent V Vanda f
-clue A is on c
-clue B is beside x
-clue B is row 1
-clue C is beside k
-solution A=1:4:3 B=1:1:2 C=1:3:4 V=1:2:1
+person C Cora f
+silent V Val m
+clue A is in B
+clue B is beside i
+clue C is col 2
+clue C is beside c
+extra A is col 4
+solution A=1:3:4 B=1:4:3 C=1:2:2 V=1:1:1
 ''',
   '''
 case tutorial-032
@@ -1090,29 +1092,30 @@ solution A=1:2:1 B=1:4:2 C=1:1:4 V=1:3:3
 ''',
   '''
 case tutorial-043
-title The Forgotten Necklace in the Second Class
+title The Forgotten Necklace in the First Class
 setting train
 area A First Class
-area B Second Class
-area C Sleeper
+area B Dining Car
+area C Engine
 kind c sit seat
-kind x sit bunk berth
+kind t block table
+kind i block control desk
 grid Train 4 4
-C.. C.. B.. B..
-C.. C.. Bc. B..
-Cx1 Cx1 A.. Ac.
-C.. C.. A.. A..
-person A Adam m
-person B Ben m
+Ac. B.. B.. Bt.
+A.. A.. Bt. B..
+C.. C.. Ci. B..
+Ci. C.. C.. C..
+person A Anna f
+person B Bea f
 person C Cora f
-silent V Vlad m
-clue A is in B
-clue B is on x
-clue B is col 2
-clue C is beside c
-clue C is col 3
-extra A is col 4
-solution A=1:2:4 B=1:3:2 C=1:1:3 V=1:4:1
+silent V Vince m
+clue A is beside i
+clue B is col 1
+clue B is in C
+clue C is beside t
+clue C is row 1
+extra A is col 2
+solution A=1:4:2 B=1:3:1 C=1:1:3 V=1:2:4
 ''',
   '''
 case tutorial-044
@@ -1396,27 +1399,28 @@ solution A=1:1:4 B=1:4:2 C=1:3:1 V=1:2:3
 case tutorial-055
 title The Old Pocket Watch in the Engine
 setting train
-area A Dining Car
-area B First Class
-area C Engine
-kind r block dining table
+area A Engine
+area B Sleeper
+area C First Class
+kind i block control desk
+kind x sit bunk berth
+kind y sit seat pair table
 kind c sit seat
-kind i block stove
 grid Train 4 4
-A.. Ar. Bc. C..
-Ar. A.. B.. C..
-A.. A.. Ci. C..
-C.. C.. C.. C..
+B.. B.. Bx1 C..
+Ai. B.. Bx1 C..
+A.. C.. C.. Cy2
+A.. Cc. C.. Cy2
 person A Adam m
 person B Bea f
 person C Carl m
-silent V Vera f
-clue A is row 3
-clue A is in C
-clue B is beside i
-clue C is col 1
-extra C is in A
-solution A=1:3:4 B=1:4:3 C=1:1:1 V=1:2:2
+silent V Vlad m
+clue A is row 2
+clue A is on x
+clue B is on y
+clue B is row 4
+clue C is in A
+solution A=1:2:3 B=1:4:4 C=1:3:1 V=1:1:2
 ''',
   '''
 case tutorial-056
@@ -1697,29 +1701,30 @@ solution A=1:2:3 B=1:1:4 C=1:4:1 V=1:3:2
 ''',
   '''
 case tutorial-067
-title The Little Gold Coin in the Second Class
+title The Little Gold Coin in the Sleeper
 setting train
-area A Dining Car
-area B Engine
-area C Second Class
-kind r block dining table
-kind i block stove
+area A Luggage Car
+area B First Class
+area C Sleeper
+kind z block luggage rack
 kind c sit seat
-kind y sit seat pair table
+kind x sit bunk berth
 grid Train 4 4
-Cy1 Cy1 C.. Bi.
-Cc. C.. C.. B..
-A.. Ar. C.. C..
-A.. A.. A.. Ar.
+A.. Az. C.. C..
+A.. A.. Cx1 Cx1
+A.. B.. B.. B..
+A.. Bc. Bc. B..
 person A Anna f
 person B Bea f
 person C Carl m
-silent V Vlad m
-clue A is on y
-clue B is beside i
-clue C is beside r
-clue C is col 1
-solution A=1:1:2 B=1:2:4 C=1:3:1 V=1:4:3
+silent V Victor m
+clue A is col 1
+clue A is beside z
+clue B is on c
+clue B is col 3
+clue C is in C
+extra C is on x
+solution A=1:1:1 B=1:4:3 C=1:2:4 V=1:3:2
 ''',
   '''
 case tutorial-068
@@ -2000,29 +2005,30 @@ solution A=1:2:3 B=1:3:4 C=1:4:1 V=1:1:2
 ''',
   '''
 case tutorial-079
-title The Tiny Key in the Dining Car
+title The Tiny Key in the Engine
 setting train
-area A Dining Car
-area B Luggage Car
-area C First Class
-kind g block long table
-kind z block luggage rack
+area A Engine
+area B Sleeper
+area C Second Class
+kind i block control desk
+kind x sit bunk berth
 kind y sit seat pair table
 grid Train 4 4
-A.. A.. B.. C..
-Ag1 A.. Bz. C..
-Ag1 A.. Cy2 C..
-A.. C.. Cy2 C..
+Bx1 Bx1 Ai. A..
+B.. B.. C.. C..
+B.. B.. C.. Cy2
+B.. B.. C.. Cy2
 person A Adam m
 person B Bea f
-person C Carl m
+person C Cora f
 silent V Viola f
-clue A is on y
-clue B is in A
-clue B is row 4
-clue C is beside g
-extra C is col 2
-solution A=1:3:3 B=1:4:1 C=1:2:2 V=1:1:4
+clue A is in C
+clue B is col 1
+clue B is beside x
+clue C is on y
+clue C is row 3
+extra A is row 4
+solution A=1:4:3 B=1:2:1 C=1:3:4 V=1:1:2
 ''',
   '''
 case tutorial-080
@@ -2303,30 +2309,29 @@ solution A=1:1:1 B=1:3:4 C=1:4:2 V=1:2:3
 ''',
   '''
 case tutorial-091
-title The Mysterious Ruby in the Second Class
+title The Mysterious Ruby in the Dining Car
 setting train
-area A Engine
-area B Sleeper
-area C Second Class
-kind i block stove
-kind q block coal heap
-kind x sit bunk berth
-kind c sit seat
+area A Dining Car
+area B First Class
+area C Luggage Car
+kind t block table
+kind y sit seat pair table
+kind l block suitcase
 grid Train 4 4
-Cc. C.. B.. B..
-C.. C.. Bx2 Bx2
-A.. A.. A.. Ai.
-A.. A.. Aq1 Aq1
+B.. B.. By1 B..
+C.. B.. By1 B..
+Cl. Cl. C.. C..
+A.. At. C.. C..
 person A Adam m
-person B Bea f
-person C Carl m
+person B Ben m
+person C Cora f
 silent V Vanda f
-clue A is in B
-clue B is on x
-clue B is col 4
-clue C is beside q
-extra A is beside x
-solution A=1:1:3 B=1:2:4 C=1:4:2 V=1:3:1
+clue A is in C
+clue B is row 1
+clue B is on y
+clue C is beside t
+extra A is col 4
+solution A=1:3:4 B=1:1:3 C=1:4:1 V=1:2:2
 ''',
   '''
 case tutorial-092

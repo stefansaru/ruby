@@ -39,8 +39,7 @@ abstract final class ReadyCases {
 
   /// Makes one case: [RandomCases] by default, looked up at each call so a
   /// test that replaces `RandomCases.inBackground` is obeyed. Replaceable.
-  static Future<String> Function(Tier tier, {required Mode mode}) maker =
-      _make;
+  static Future<String> Function(Tier tier, {required Mode mode}) maker = _make;
 
   static Future<String> _make(Tier tier, {required Mode mode}) =>
       switch (mode) {

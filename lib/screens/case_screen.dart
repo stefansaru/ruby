@@ -33,6 +33,7 @@ import '../widgets/walkthrough.dart';
 import '../widgets/zoom_view.dart';
 import 'app_menu.dart';
 import 'ask_dialog.dart';
+import 'case_motion.dart';
 import 'hint_bar.dart';
 import 'lesson_focus.dart';
 import 'lesson_page.dart';
@@ -41,6 +42,13 @@ import 'solved_card.dart';
 
 /// The level and the story of a case made on request.
 typedef RandomRequest = ({Tier tier, Mode mode});
+
+/// The size of a person's head (or lettered disc) on their card under the
+/// grid, in logical pixels: 68, about 40% larger than the 48 it was
+/// (owner, 2026-12-04: "please also increase the head sizes of the
+/// portraits in the bottom half of the screen, they are currently too
+/// small"; APP-UX-014).
+const double cardPieceSize = 68;
 
 /// Plays one pack: shows case [index] and moves on to the next when asked.
 ///
@@ -223,23 +231,18 @@ class _CaseScreenState extends State<CaseScreen> with TickerProviderStateMixin {
 
   Timer? _idle;
 
-  /// The glass popping in (forward) and out (reverse).
-  late final AnimationController glassPop = AnimationController(
-    vsync: this,
-    duration: const Duration(milliseconds: 250),
-    reverseDuration: const Duration(milliseconds: 200),
-  );
-  late final Animation<double> glassSize = CurvedAnimation(
-    parent: glassPop,
-    curve: Curves.easeOutBack,
-    reverseCurve: Curves.easeIn,
-  );
+  /// How large the glass is as it starts to arrive: its size when the
+  /// idle glass was already over the square, else a quarter.
+  double arriveFrom = 1;
 
-  /// One slow pulse of the found piece.
-  late final AnimationController targetPulse = AnimationController(
-    vsync: this,
-    duration: const Duration(milliseconds: 1600),
-  );
+  /// What moves on the board, and its sounds (APP-UX-020).
+  late final CaseMotion motion = CaseMotion(this, c);
+
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    motion.start(still: MediaQuery.disableAnimationsOf(context));
+  }
 
   /// Starts the wait for the glass again, if there is a square it could
   /// show. Called after everything that changes the board or counts as
@@ -261,9 +264,9 @@ class _CaseScreenState extends State<CaseScreen> with TickerProviderStateMixin {
     setState(() => glassAt = at);
     Sounds.play(Sfx.magnifierPop);
     if (MediaQuery.disableAnimationsOf(context)) {
-      glassPop.value = 1;
+      motion.glassPop.value = 1;
     } else {
-      glassPop.forward(from: 0);
+      motion.glassPop.forward(from: 0);
     }
   }
 
@@ -276,7 +279,7 @@ class _CaseScreenState extends State<CaseScreen> with TickerProviderStateMixin {
   void _hideGlass() {
     if (glassAt < 0) return;
     Sounds.play(Sfx.magnifierOut);
-    glassPop
+    motion.glassPop
       ..stop()
       ..value = 0;
     if (mounted) setState(() => glassAt = -1);
@@ -301,24 +304,36 @@ class _CaseScreenState extends State<CaseScreen> with TickerProviderStateMixin {
   /// pulses slowly.
   void _targetFound(int person) {
     final reduced = MediaQuery.disableAnimationsOf(context);
-    glassPop
+    // The glass grows in from a quarter of its size, or stays at its size
+    // when the idle glass was already over the square, while the find
+    // zooms out inside it (APP-GAM-016, 2026-12-04).
+    arriveFrom = glassAt >= 0 && motion.glassPop.value > 0.5
+        ? 1
+        : glassArriveFrom;
+    if (reduced) {
+      motion.glassArrive.value = 1;
+    } else {
+      motion.glassArrive.forward(from: 0);
+    }
+    motion.glassPop
       ..stop()
       ..value = 0;
     glassAt = -1;
     found = person;
     steady = reduced;
     if (reduced) return;
+    motion.celebrateFind();
     var done = 0;
     void again(AnimationStatus status) {
       if (status != AnimationStatus.completed) return;
       if (++done < pulsesWhenFound && mounted) {
-        targetPulse.forward(from: 0);
+        motion.targetPulse.forward(from: 0);
       } else {
-        targetPulse.removeStatusListener(again);
+        motion.targetPulse.removeStatusListener(again);
       }
     }
 
-    targetPulse
+    motion.targetPulse
       ..addStatusListener(again)
       ..forward(from: 0);
   }
@@ -369,10 +384,9 @@ class _CaseScreenState extends State<CaseScreen> with TickerProviderStateMixin {
     Progress.gridNumbers.removeListener(_retold);
     Progress.language.removeListener(_respoken);
     _idle?.cancel();
-    glassPop.dispose();
-    targetPulse.dispose();
     pulse.dispose();
     placedPulse.dispose();
+    motion.dispose();
     cardsScroll.dispose();
     lessonScroll.dispose();
     tipsScroll.dispose();
@@ -863,8 +877,19 @@ class _CaseScreenState extends State<CaseScreen> with TickerProviderStateMixin {
   /// its cross away, and the finger moved on does the same to every
   /// square it passes. The session says what each square takes. Not
   /// while a walkthrough leads: no step asks for it.
+  ///
+  /// On a square of an object that blocks it opens that object's card
+  /// instead, with its kind ringed, and starts no stroke (owner,
+  /// 2026-12-04: "Long press opens the card", "Only blocking objects";
+  /// APP-UX-004). On a chair, a bed, a towel it crosses as before.
   void _noteCell(int cell) {
     if (_step != null) return;
+    final object = objectLinkAt(c, cell);
+    if (object != null) {
+      setState(_clearMessage);
+      unawaited(_showTerm(object));
+      return;
+    }
     var changed = false;
     setState(() {
       _clearMessage();
@@ -893,7 +918,8 @@ class _CaseScreenState extends State<CaseScreen> with TickerProviderStateMixin {
   void _undo() {
     if (_step != null || !session.canUndo) return;
     Sounds.play(Sfx.button);
-    targetPulse.stop();
+    motion.targetPulse.stop();
+    motion.forgetFind();
     setState(() {
       found = -1;
       steady = false;
@@ -1052,8 +1078,15 @@ class _CaseScreenState extends State<CaseScreen> with TickerProviderStateMixin {
   /// What the open hint shows on the grids at its step, or null.
   GridMarks? get _marks {
     final open = walk;
-    return open == null ? null : hintMarks(c, open, walkAt, mode);
+    final hint = open == null ? null : hintMarks(c, open, walkAt, mode);
+    return withObjectLit(hint, objectLit);
   }
+
+  /// The squares of the objects whose card is up (APP-UX-004; owner,
+  /// 2026-12-04, problem 67: "the respective squares with the object
+  /// should be highlighted"): every object of that kind on the grid,
+  /// ringed while the card is open. Empty when no object's card is.
+  Set<int> objectLit = const <int>{};
 
   /// Start again: the board is cleared at once, with no question, and one
   /// Undo brings it back (owner, 2026-12-02: "No question, Undo is
@@ -1062,7 +1095,8 @@ class _CaseScreenState extends State<CaseScreen> with TickerProviderStateMixin {
   void _restart() {
     if (!_allowed(Act.restart)) return;
     Sounds.play(Sfx.button);
-    targetPulse.stop();
+    motion.targetPulse.stop();
+    motion.forgetFind();
     setState(() {
       found = -1;
       steady = false;
@@ -1134,13 +1168,17 @@ class _CaseScreenState extends State<CaseScreen> with TickerProviderStateMixin {
                         marks: marks,
                         pulse: pulse,
                         glass: glassAt,
-                        glassPop: glassSize,
+                        glassPop: motion.glassSize,
+                        glassArrive: motion.glassArriving,
+                        arriveFrom: arriveFrom,
                         target: found,
-                        targetPulse: targetPulse,
+                        targetPulse: motion.targetPulse,
                         steady: steady,
                         placed: placed,
                         placedPulses: placedPulses,
                         placedPulse: placedPulse,
+                        boardIn: motion.boardIn,
+                        celebrate: motion.celebrate,
                         joined: !share
                             ? null
                             : (g == 0 ? Side.east : Side.west),
@@ -1438,7 +1476,10 @@ class _CaseScreenState extends State<CaseScreen> with TickerProviderStateMixin {
         // wait for the magnifying glass starts over.
         Listener(
           behavior: HitTestBehavior.translucent,
-          onPointerDown: (_) => _touched(),
+          onPointerDown: (_) {
+            _touched();
+            motion.finish();
+          },
           onPointerUp: (_) => _released(),
           onPointerCancel: (_) => _released(),
           onPointerSignal: (_) => _released(),
@@ -1542,9 +1583,17 @@ class _CaseScreenState extends State<CaseScreen> with TickerProviderStateMixin {
   /// Opens the card of a word of the glossary or of an object, with the
   /// drawings this grid shows of it (owner, 2026-12-02). Null while a
   /// lesson's walkthrough leads.
-  ValueChanged<String>? get _onTerm => step != null
-      ? null
-      : (String id) => showTerm(context, id, mode, numbers: numbers, c: c);
+  ValueChanged<String>? get _onTerm => step != null ? null : _showTerm;
+
+  /// Opens the card of [id]; an object's card rings every object of its
+  /// kind on the grid while it is up (APP-UX-004, owner 2026-12-04).
+  Future<void> _showTerm(String id) async {
+    final lit = objectSquares(c, id);
+    if (lit.isNotEmpty) setState(() => objectLit = lit);
+    await showTerm(context, id, mode, numbers: numbers, c: c);
+    if (!mounted || lit.isEmpty) return;
+    setState(() => objectLit = const <int>{});
+  }
 
   Widget _statement(String text, ClueMark mark, {Clue? clue}) => Padding(
     padding: const EdgeInsets.symmetric(vertical: 2),
@@ -1673,7 +1722,7 @@ class _CaseScreenState extends State<CaseScreen> with TickerProviderStateMixin {
                             ? letterBlack
                             : personColor(p),
                         letter: pieceLetter(person, find),
-                        size: 48,
+                        size: cardPieceSize,
                         // Once placed, the card shows what the grid shows:
                         // green or red, and a cross when wrong
                         // (APP-GAM-015).
@@ -1933,7 +1982,7 @@ class _StepState {
       ..steady = false
       .._stopPlaced();
     s.extrasShown.setAll(0, extras);
-    s.targetPulse.stop();
+    s.motion.targetPulse.stop();
     s.pulse.stop();
   }
 }

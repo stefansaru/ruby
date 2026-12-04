@@ -1,0 +1,52 @@
+Create ONE pixel-art sheet of THREE BUTTON ICONS for the game's interface for the game described below.
+
+ABOUT THE GAME
+
+These sprites are for "Ruby Detective Sudoku", a cosy mystery logic puzzle for phones. The screen shows a small map seen from above: a grid of square cells divided into named areas (Kitchen, Garden, Pond...) by thick walls. Objects stand on some cells. The player reads short clues ("She was beside a table", "He was on a chair") and places one token per row and column until only one square is left for the stolen ruby; whoever shared its area is the thief. The mood is a board game on a rainy afternoon: warm, tidy, friendly. Nothing is shown of the theft itself.
+
+In the game one cell is drawn 30-56 pixels wide, so everything must read instantly at that size, and the player must be able to tell at a glance WHICH object is on a cell, because the clues name objects.
+
+ART STYLE
+
+- Crisp, detailed pixel art at about 80 pixels per map square, clean hard edges, in the spirit of a classic 16-bit RPG.
+- Crisp square pixels, a dark 1-2 pixel outline, a limited warm palette, subtle pixel shading only.
+- No anti-aliasing, no blur, no gradients, no painterly rendering, no smooth vector edges, no 3D, no photorealism.
+- Hand-made look: simple shapes, a few well-chosen details, the same outline weight and the same light direction (from the top left) on every drawing.
+- Cosy and family-friendly: no blood, no weapons, no bodies, nothing frightening.
+
+WHAT THESE ARE FOR
+
+The game's buttons have small ICONS instead of words. Each icon is shown about 24 pixels wide, on a pale paper bar and also on a dark wooden bar, so it must read on BOTH: every icon is a bold simple shape with a LIGHT FILL (cream, or cream with one accent colour) and a DARK 2-pixel OUTLINE all the way round. Nothing thin, nothing detailed: if a part cannot be seen when the icon is 24 pixels wide, leave it out.
+
+These three join SEVENTEEN ICONS ALREADY DRAWN and in the game. Attach `ui_icons_1` and `ui_icons_2` (the two sheets they came on) and MATCH THEM EXACTLY: the same chunky pixels, the same outline weight, the same cream, the same one darker shade, the same roundness of corners, each icon centred in its cell and filling about 70% of it. The new ones are partners of old ones: VIBRATION ON and OFF sit next to SOUND ON and SOUND OFF (`ui_icons_2`) in the same menu, and UNDO sits next to START AGAIN and BACK (`ui_icons_1`) in the same bar. No button shape, no disc and no square behind an icon.
+
+COLOURS. The warm, limited palette of the game's objects: cream (near #F3E7CF) for anything light, never pure white; a dark warm brown-black (near #2B2320) for outlines; warm wood browns, brass gold (near #D9A441), a muted brick red (near #C8463C), a leaf green (near #5E9E4A), a soft teal-blue (near #4E8FA6). Flat fills with one darker tone for shading; no gradients, no glow, no soft shadow, no transparency.
+
+NO TEXT. No letters, no words, no numbers, no signature anywhere on the image: the game is in eight languages and writes every word itself.
+
+WHAT TO DRAW - 4 CELLS, LEFT TO RIGHT, ROW BY ROW
+
+(The words in capitals before each colon only say what the drawing means. Write NOTHING of them on the image.)
+
+Row 1: 1. VIBRATION ON: a MOBILE PHONE standing UPRIGHT, seen flat from the front: a tall rounded rectangle, cream body, a plain soft teal-blue SCREEN filling most of its front (nothing on the screen) and one small dark round button below it; on EACH side of the phone, left and right, TWO short thick straight VIBRATION MARKS standing upright beside its long sides, the inner one a little longer, as a comic draws something buzzing. The marks are cream with the dark outline, like the sound waves of SOUND ON; the phone and its marks together about as wide as they are tall; 2. VIBRATION OFF: the SAME PHONE, the same size and place, with NO vibration marks, and a thick brick-red diagonal BAR with a dark outline struck through it from the top left to the bottom right, exactly as the bar of SOUND OFF.
+Row 2: 3. UNDO: one thick ARROW that turns back on itself, a hook: its head pointing LEFT at the upper left, its shaft running right and curling down and round to the left below, like a U on its side; cream with the dark outline and the same shading as the BACK arrow; it must NOT look like the circular START AGAIN arrow (that one is almost a full circle; this one is half a turn with a long straight top); 4. leave this cell EMPTY (plain white).
+
+SHEET LAYOUT - ONE IMAGE, 2 COLUMNS x 2 ROWS
+
+- ONE image with the aspect ratio 1:1, divided into EXACTLY 2 columns x 2 rows = 4 cells OF EQUAL SIZE: every column has the same width and every row the same height.
+- With this aspect ratio every cell is exactly square.
+- Draw the cell borders as THIN 1-PIXEL SOLID BLACK LINES (#000000) between all cells and around the outside edge, so every cell is a closed box.
+- The background inside every cell is plain solid WHITE (#FFFFFF). It is cut away afterwards, so draw NO floor, NO grass, NO shadow and NO scenery behind anything.
+- NO PURE WHITE INSIDE A DRAWING: white is cut away by colour. Use cream, pale grey or pale blue instead, and give every drawing a dark 1-2 pixel outline all the way round.
+- No text, labels, numbers or arrows anywhere on the image.
+- One drawing per cell, centred. NOTHING touches a grid line. The fourth cell stays EMPTY.
+- (The arrow and the marks that the list asks for are drawings and are wanted. Nothing else is written or labelled.)
+
+FINAL CHECK
+
+- 2 x 2 equal cells, thin black grid, white background, no pure white inside a drawing; three icons and one empty cell.
+- Every icon is one bold shape with a cream fill and a dark outline, and can be named at 24 pixels; they look like the icons of `ui_icons_1` and `ui_icons_2`.
+- The phone's screen is plain: no apps, no picture, no letters, no numbers.
+- VIBRATION OFF is VIBRATION ON without its marks and with the red bar.
+- UNDO is a hook, not a circle.
+- No words anywhere.

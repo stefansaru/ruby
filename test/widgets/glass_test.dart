@@ -77,8 +77,10 @@ void main() {
     expect(glassWay(0, 5, 12, 6), (-1, 1));
   });
 
-  test('APP-GAM-016 the whole glass is inside the board on every square of '
-      'every grid from four to twelve, with and without numbers', () {
+  test('APP-GAM-016 the lens is centred on its square and the whole glass '
+      'is inside the board on every square of every grid from four to '
+      'twelve, with and without numbers; smaller at the edge, never '
+      'smaller than it must be', () {
     for (var rows = 4; rows <= 12; rows++) {
       for (var cols = 4; cols <= 12; cols++) {
         for (final numbers in <bool>[true, false]) {
@@ -94,22 +96,40 @@ void main() {
           for (var r = 0; r < rows; r++) {
             for (var k = 0; k < cols; k++) {
               final centre = glassCentre(g, r, k);
+              final fit = glassFit(g, r, k);
               final ring = Rect.fromCircle(
                 center: centre,
-                radius: g.cell * UiArt.glassRing,
+                radius: g.cell * UiArt.glassRing * fit,
               );
               final (dx, dy) = glassWay(r, k, rows, cols);
               final handle =
                   centre +
                   Offset(dx.toDouble(), dy.toDouble()) *
-                      (g.cell * UiArt.glassHandle);
+                      (g.cell * UiArt.glassHandle * fit);
               final where = '$rows x $cols at $r, $k';
               expect(board.contains(ring.topLeft), isTrue, reason: where);
               expect(board.contains(ring.bottomRight), isTrue, reason: where);
               expect(board.contains(handle), isTrue, reason: where);
-              // The lens still rings the find: its middle stays inside the
-              // find's square.
-              expect(g.rectOf(r, k).contains(centre), isTrue, reason: where);
+              // Centred on the find (owner, 2026-12-04: "please center the
+              // magnifying glass").
+              expect(centre, g.rectOf(r, k).center, reason: where);
+              // Full size away from the edge; at the edge just small
+              // enough: the ring touches the board's outer edge.
+              final edge = r == 0 || k == 0 || r == rows - 1 || k == cols - 1;
+              if (!edge) {
+                expect(fit, 1, reason: where);
+              } else {
+                expect(fit, lessThan(1), reason: where);
+                expect(fit, greaterThan(0.8), reason: where);
+              }
+              if (edge) {
+                final touches =
+                    (ring.left - board.left).abs() < 1e-3 ||
+                    (ring.right - board.right).abs() < 1e-3 ||
+                    (ring.top - board.top).abs() < 1e-3 ||
+                    (ring.bottom - board.bottom).abs() < 1e-3;
+                expect(touches, isTrue, reason: where);
+              }
             }
           }
         }
@@ -174,9 +194,12 @@ void main() {
     final centre = glassCentre(g, x.row, x.col);
     expect(translate.$2[0], closeTo(centre.dx, 1e-6));
     expect(translate.$2[1], closeTo(centre.dy, 1e-6));
-    // Bottom row, column 2 of 5: handle to the north-east.
-    expect(scale.$2[0], 1);
-    expect(scale.$2[1], -1);
+    // Bottom row, column 2 of 5: handle to the north-east; smaller, to
+    // stay inside the board with the lens centred (2026-12-04).
+    final fit = glassFit(g, x.row, x.col);
+    expect(fit, lessThan(1));
+    expect(scale.$2[0], closeTo(fit, 1e-9));
+    expect(scale.$2[1], closeTo(-fit, 1e-9));
     // No ring round any piece: with every head drawn, no circle at all.
     expect(calls.where((x) => x.$1 == #drawCircle), isEmpty);
     // Under the tabs (tutorial audit A3).

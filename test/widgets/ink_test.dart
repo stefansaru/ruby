@@ -18,6 +18,7 @@ import 'package:flutter/rendering.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:ruby/data/cases.dart';
 import 'package:ruby/engine/case_text.dart';
+import 'package:ruby/engine/model.dart';
 import 'package:ruby/engine/session.dart';
 import 'package:ruby/services/progress.dart';
 import 'package:ruby/services/store.dart';
@@ -186,11 +187,27 @@ void main() {
     await loadGameFonts(tester);
     Progress.init(MemoryStore());
     Art.loaded.value = null;
-    final text = casePacks['tutorial']!.firstWhere(
-      (String t) => parseCase(t).grids.length == 1,
-    );
-    final c = parseCase(text);
-    final session = CaseSession(c)..place(0, c.solution![0]);
+    // A person on a square no area's name hangs over: the square above is
+    // of its own area, so the square is not under the area's top wall,
+    // where its name hangs (the names are 8/34 of a square since
+    // 2026-12-04, APP-UX-019, and their dark edge reached into the first
+    // person's square). The first case of one grid that has one.
+    int? clear(CaseDef c) {
+      final grid0 = c.grids.first;
+      for (var p = 0; p < c.solution!.length; p++) {
+        final x = c.cells[c.solution![p]];
+        if (x.row == 0) continue;
+        final above = grid0.cellAt[x.row - 1][x.col];
+        if (above >= 0 && c.cells[above].area == x.area) return p;
+      }
+      return null;
+    }
+
+    final c = casePacks['tutorial']!
+        .map(parseCase)
+        .firstWhere((CaseDef c) => c.grids.length == 1 && clear(c) != null);
+    final who = clear(c)!;
+    final session = CaseSession(c)..place(who, c.solution![who]);
     final key = GlobalKey();
     for (final width in <double>[300, 560]) {
       tester.view.physicalSize = const Size(800, 800);
@@ -242,7 +259,7 @@ void main() {
       // letter (owner, 2026-12-03: "Neutral disc + corner X"): its middle is
       // the square's. The search keeps off the square's edges, where the
       // walls and the grid line are dark too.
-      final x = c.cells[c.solution![0]];
+      final x = c.cells[c.solution![who]];
       final square = g.rectOf(x.row, x.col);
       final inner = square.deflate(square.width * 0.15);
       final dark = pixels.box(

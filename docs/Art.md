@@ -4,13 +4,13 @@ What the game (working title "Ruby Detective Sudoku" since 2026-12-02, to be ren
 drawn, in what format, and how a drawing becomes an asset. Written 2026-11-24;
 every rule carries its reason.
 
-**State (2026-12-03, evening; checked by the docs audit):** everything asked up to 12.30
-is drawn, cut and accepted (the train's objects, the ruby like the icon's, the tops of
-the bars, the banner, the three lying drawings). Owed: the three prompts of round 9 in
-`output/prompts/all_prompts.txt`, `objects_long_66` and `objects_train_2` (12.31) and
-`ui_icons_3` (12.32), the sheet of the two interface icons `icon_vibration` (TODO 222) and
-`icon_undo` (TODO 192), for which Material's icon and `PixelUndo` stand in until it is
-cut (`lib/widgets/ui_art.dart`). What follows
+**State (2026-12-04):** everything asked up to 12.31 is drawn, cut and accepted (the
+train's second objects came on 2026-12-04, 12.33, with the new app icon, the question
+mark and ruby). The eleven prompts of `output/prompts/all_prompts.txt` came back the same
+day (`input/new20`, 12.39): the icons, the Engine's desks, seats and console, the train
+drawings again and five of the seven finer redraws are cut; `objects_variants_7_fine`,
+`things_2_fine`, the air mattress and three drawings of `objects_long_fine_1` were refused
+and their old files stay. What follows
 in this paragraph is the state of the night of 2026-12-01. Eighty-two
 sheets from the owner are in `sprites/` (section 6). `tool/cut_sheets.py` cuts
 all of them into `assets/art/` except the first interface sheet, `ui`, whose
@@ -280,7 +280,10 @@ are the fix for the genre's top complaint (ambiguous rows and columns), so
 they must be the sharpest thing on screen. The fonts are four fixed pixel
 faces (APP-UX-009, `lib/theme/faces.dart`, `docs/Licences.md`).
 
-**Store art:** the app icon (`icon`, 1024 x 1024) and the store banner
+**Store art:** the app icon (since 2026-12-04 `icon_question`, a question mark over a
+ruby, 1254 x 1254 on a transparent ground; `tool/cut_icon.py` makes every launcher, iOS,
+web and store icon from it, APP-AST-005, 12.33; before it `icon_ruby` and `icon`, kept
+as history) and the store banner
 (`feature_graphic`, 1024 x 500). Neither carries text; the name is added on
 the banner by hand, so it can change without a new drawing. A third, the
 television home-screen banner (`tv_banner`, 16:9, shown at 320 x 180), is
@@ -471,7 +474,9 @@ the prompt and the cut cannot disagree. It finds the grid lines (black on
 the object sheets, magenta on the floors), refuses a sheet whose cell count
 is wrong or whose white background was not removed, crops each object to
 its drawing and fits it in its tile, cuts all tokens with one shared box so
-they keep one size, and writes the Android launcher icons from `icon.png`.
+they keep one size, and writes the Android launcher icons from `icon.png` (since
+2026-12-04 it hands the icons to `tool/cut_icon.py`, which makes them from
+`icon_question.png`, 12.33).
 Until 2026-12-01 the owner removed the white background before dropping a
 sheet in; since then the cutter clears it itself, and a sheet may come
 either way (`without_white`, 12.8).
@@ -2951,6 +2956,7 @@ over three rows) and cut 12 of 12 with it.
 **Not yet in `lib/data/`** (owner: "the rule waits for the drawings"; GEN-064): the four
 kinds join both trains' Luggage Car and Dining Car when their drawings are accepted, and
 the packs are made again then. The plan (`long_objects_plan.json`) lists them already.
+(They came on 2026-12-04 and joined both trains: 12.33.)
 
 Run with nothing delivered: the prompt writer exits 0, `all_prompts.txt` holds these two
 prompts; no file of `assets/`, `sprites/` or `lib/` changed. (Since 12.32 it holds three.)
@@ -2997,3 +3003,308 @@ Run with nothing delivered: the prompt writer exits 0, `all_prompts.txt` holds t
 prompts ("FOR THE OWNER: 3 prompts"); `output/prompts/icon_prompt.md` (the app icon,
 kept apart by the owner's wish) untouched; no file of `assets/`, `sprites/` or `lib/`
 changed.
+
+### 12.33 The batch of 2026-12-04 (input/new19): the train's second objects, the new app icon
+
+**What came** (owner, 2026-12-04): three images. Each was matched by looking (the image
+tool's names say little): "Pixel_art_train_objects_sheet" is `objects_long_66` (trunk
+stack, mail sacks, bar counter, one per row, h1 v1 h2 v2), "Train_serving_trolley" is
+`objects_train_2` (two trolleys), "Pixel Question Mark and Ruby Gem" is the app icon.
+`output/shots/art_round9/prep_round9.py` copies them to `sprites/objects_long_66.png`,
+`objects_train_2.png` and `icon_question.png` (atomic) and cuts only these two sheets;
+`--dry DIR` cuts into a scratch folder first. Contact sheets beside it
+(`contact_round9.py`): `new19_long_a.png`, `new19_long_b.png` (each cut file on grey and
+on dark, its box outlined), `new19_game.png` (at 40 px a square on the wooden floor, the
+squares outlined). Both sheets came with a transparent ground and black grid lines; no
+white or black fringe shows on grey or dark; the glass domes and glasses are partly
+see-through, as drawn.
+
+**The long sheet's grid is not even**: its columns are 720, 480, 720 and 480 pixels wide
+(the lying cells wider), so the `even` option of 12.31 would have cut the lying drawings
+in two. It was taken off (`long_sheet()` in `tool/sprite_prompts_round9.py`): the sheet's
+own grid lines are found whole (12 of 12 cut).
+
+| Image | Verdict |
+|---|---|
+| `objects_train_2` | Accepted, both: a two-tier trolley on four wheels with a handle, brass and wood with a teapot, cups and a cake stand; green frame and pale trays with a copper pot, glasses and fruit. Not the dining table (no cloth, no lamp). Cut to `objects/serving_trolley.png`, `_2.png`. |
+| `objects_long_66` mail sacks | Accepted, all four. Lying (h1, h2) 2.3 times as long as tall: a low heap of canvas sacks, tags and a bundle of letters, filling both squares. **Standing (v1, v2) short**: 1.2 times as tall as wide, a pile, so about two fifths of each end square is bare. |
+| `objects_long_66` bar counter | Accepted, all four. Standing (v1, v2) 1.7: the bar up the left with its brass rail, two stools at the right (its back at the left: `drawnBacks`). **Lying (h1, h2) short**, 1.3: the bar is drawn from the front corner, a third of each end square bare; it reads at once as a bar with stools. |
+| `objects_long_66` trunk stack | Accepted, all four, **all short**, 1.3: two piles of strapped trunks seen from the front corner, a third of each end square bare (lying) or two fifths (standing). They read at once as trunks and not as the single trunk or the luggage rack. No side of them reads as a back, so the trunk stack is NOT a backed kind (the prompt asked for the carriage wall at the back; the drawing does not show one). |
+| the app icon | **Accepted** (owner: "there is the new app icon to use, similar to the icon of amethyst with a questionmark, easier to see if it's small"): a cream pixel question mark with a dark brown outline over a red cut gem, 1254 x 1254, transparent. In use (below). |
+
+**The short ones** are cut and in use, as the first lying berths were (12.29): each reads
+as its object at game size, and a square left partly bare is the floor showing. For the
+owner: ask again for trunk stacks lying and standing, mail sacks standing and the bar
+lying, drawn twice as long as thick, or keep them.
+
+**Now fully drawn** (h1, v1, h2, v2 and the base file): trunk stack, mail sacks, bar
+counter; the serving trolley (both variants). All four joined both trains on 2026-12-04
+(`trainKinds`, `docs/Settings.md` Train; GEN-064) and the packs were made again.
+
+**The app icon** (APP-AST-005; TODO 225). `tool/cut_icon.py` makes every icon from
+`sprites/icon_question.png` the way the sibling project amethyst has its own (its
+`flutter_launcher_icons` settings: `adaptive_icon_background "#FFFFFF"`, the foreground
+16% inset, `remove_alpha_ios`), without adding the package:
+- Android: `mipmap-<density>/ic_launcher.png` (48 dp, transparent, the drawing 88% of
+  the height) for Android 7 and older; the adaptive icon `mipmap-anydpi-v26/ic_launcher.xml`,
+  a white `@color/ic_launcher_background` (`values/colors.xml`) under
+  `drawable-<density>/ic_launcher_foreground.png` (108 dp), scaled so that its farthest
+  drawn pixel is 32 dp from the middle: inside the 66 dp circle every launcher mask keeps,
+  so neither the top of the mark nor the point of the gem is clipped. No round icon
+  (amethyst has none).
+- iOS: every size of `AppIcon.appiconset/Contents.json`, on white, no alpha.
+- Web: `Icon-192`, `Icon-512` (transparent), the two maskable ones (white, inside the 40%
+  safe circle) and `favicon.png`.
+- The Play Store icon, 512 x 512 on white, opaque: `sprites/store_icon.png`.
+Looked at: `output/shots/art_round9/icon_preview.png` (circle, rounded square, legacy and
+the safe circle drawn, at 192 and 48 px): at 48 px the question mark and the red gem read
+at once, which the little map of `icon_ruby` did not. White because amethyst's plate is
+white; the dark outline keeps the cream mark clear on it. `cut_icon` of
+`tool/cut_sheets.py` hands over to `cut_icon.py` whenever the source exists, so a full
+cut never brings the old icon back.
+
+**The old icon retired**: `sprites/icon_ruby.png` (12.26, 12.27) and `sprites/icon.png`
+stay as history; the launcher icons cut from `icon_ruby` are in
+`output/old/icon_ruby_launcher/` (Android, iOS, web).
+
+`all_prompts.txt` holds one prompt after this batch: `ui_icons_3` (12.32); since 12.34 two.
+
+### 12.34 The Engine, modern: a control desk and a driver's seat (2026-12-04)
+
+**Asked** (owner, 2026-12-04, problem 66, `output/round_1203/decisions.md`): "the stove
+doesn't make sense to be inside the locomotive ... modern locomotive controls in 1 tile,
+several variants, display with joystick, some panel with buttons, a train driver chair".
+Rulings: "Control desk + driver seat" (the control desk blocks, three variants: screen with
+joystick, buttons and dials, levers and gauges; the driver's seat can be stood on; the
+Engine must show the control desk) and "Modern in both trains" (the stove, the coal heap
+and the log pile leave both Engines). "Prompts now; the data changes when the drawings
+arrive" (`docs/Settings.md`, Train).
+
+**The sheet**: prompt 2 of `all_prompts.txt`, after `ui_icons_3`; prompt in
+`tool/sprite_prompts_round9.py` (section 4, `ENGINE`), cut by `cut_engine` in
+`tool/cut_sheets_round9.py`. Draft `output/prompts/objects_train_3.txt` until it arrives.
+
+| # | Sheet | Grid, ratio | Cells | Attach | Cut to |
+|---|---|---|---|---|---|
+| 2 | `objects_train_3` | 3 x 2, 4:3, the sixth cell empty | control desk v1 (screen and joystick), v2 (buttons and dials), v3 (levers and gauges); driver's seat v1, v2 | objects_train_1, objects_train_2, objects_sit, objects_indoor | `objects/control_desk.png`, `_2`, `_3`; `objects/driver_seat.png`, `_2` |
+
+**Drawn as**: a modern electric or diesel cab, never steam (no firebox, coal, boiler or
+shovel, named in every cell); the desk a low console with a sloping top, solid and
+blocking; the seat a padded chair with armrests on one pedestal, its back at the top, NOT
+the game's seat or chair and not an office chair on wheels. The screen shows no letters
+or numbers. Kind ids `control desk` and `driver seat` (files with underscores; the English
+name "driver's seat" is for the wording layer when the kind joins).
+
+**Three variants**: the game draws two of a one-square object (`objectName`,
+`lib/widgets/art.dart`: variant 1 is `_2`); `control_desk_3.png` is cut and waits for the
+app to show a third (a change in `lib/widgets/art.dart`, outside this round).
+
+**Cutter**: `cut_objects` on an even split (a console's straight edges must not pass for
+grid lines), the empty sixth cell skipped. Tried on a made-up 3 x 2 sheet in a scratch
+folder: 5 of 5 cut, 128 x 128, nothing written to `assets/` or `sprites/`.
+
+Run: the prompt writer exits 0, `all_prompts.txt` holds two prompts ("FOR THE OWNER: 2
+prompts"); no file of `assets/`, `sprites/` or `lib/` changed by this section.
+
+### 12.35 The owner's rulings on input/new19: names, the short drawings again, the Engine's console (2026-12-04)
+
+**Asked** (owner, 2026-12-04, by multiple choice; `output/round_1203/decisions.md`,
+"Problems 65 and 66"):
+- **Names**: '"pile of trunks" / "mail bags"'. The kind ids, codes and files stay
+  (`trunk stack`, `mail sacks`, `wide/trunk_stack_*`, `wide/mail_sacks_*`); English shows
+  the owner's names (`docs/Settings.md`, Train). The prompts below call them so.
+- **Short drawings**: "Ask again". Sheet `objects_long_67` (prompt 3 of `all_prompts.txt`),
+  4 x 2 on 16:9: the pile of trunks h1, v1, h2, v2; the mail bags v1, v2 (standing); the
+  bar counter h1, h2 (lying); each exactly twice as long as thick, attaching
+  `objects_long_66` (keep everything but the proportions), `objects_long_64` and
+  `objects_long_42` for the view. The pile of trunks is now asked as a LOW ROW of trunks
+  at most two high, not two tall piles (its description in `OBJECTS` changed; the prompt
+  kept in `sprites/prompts/objects_long_66.txt` is the record of the first one). Spec
+  `retry` and `replace`: `cut_long_sheet` writes over exactly those eight files and the
+  base files `trunk_stack.png` and `bar_counter.png` (from h1); nothing else of
+  `objects_long_66` is touched. The short ones are kept in
+  `output/old/<name>_short.png` (ten files). Not `even`: `objects_long_66` came with
+  unequal columns; if this sheet comes even and the standing outlines pass for grid lines,
+  set `even` (both behaviours measured on made-up sheets).
+- **The Engine**: "Long control console". Sheet `objects_long_68` (prompt 4), 2 x 2 on
+  1:1: the CONTROL CONSOLE (kind id `control console`, two squares, blocks), h1, v1, h2,
+  v2: a long low driver's desk along the front window, its sloping top covered with
+  screens, buttons, dials, a joystick and a lever, its back the window (top lying, left
+  standing), a modern cab with nothing of steam. New files `wide/control_console_h1 ...
+  _v2.png` and the base file. Data waits for the drawings (GEN-064, `docs/Settings.md`).
+- **Looks**: "Keep 15, fix the generator" (GEN-042; not art).
+
+Both new sheets cut on made-up sheets in a scratch folder: 8 of 8 (exactly the files
+named above and the two base files) and 4 of 4. `all_prompts.txt` holds four prompts
+("FOR THE OWNER: 4 prompts"; prompt 3 is marked as asked again); `every_prompt.txt`
+holds them too.
+
+### 12.36 One pixel size: the pass tried and not applied, the face on the art's pixel, crisp (2026-12-04)
+
+Problem 65 (owner, 2026-12-04: "The objects and UI elements are pixelated differently,
+can we choose the lowest resolution one, e.g. the first class facing chairs and then
+pixelate all the others to match"). Measured with `tool/pixel_pass.py measure` (the
+period of each drawing's colour edges): the first-class facing seats, the bunk berth and
+the lane rope have the coarsest pixel, a 34th of a square on screen; the objects are
+about 59 to a square, the floors 71, the finds 66, the faces 69; the screens' drawings
+about 1.1 logical pixels each.
+
+- **The pass redraws a drawing on one grid** (`python tool/pixel_pass.py run --dst DIR`):
+  34 art pixels to a square, faces 64 ("All but faces finer"), the screens' drawings at
+  the grid's pixel on a 40-pixel square. Ported from pushy's `prepare_sprites.py`
+  (`pixelate`); Lanczos, the drawing's own palette, dark ink kept, and one art pixel of
+  outline where the drawing is thicker than that, each chosen by looking. Files keep
+  their pixel sizes (the panels' insets stay valid). `check` tells whether every file is
+  flat blocks on its grid. Run it once on the originals: a second pass draws a second
+  outline.
+- **Not applied** (owner, 2026-12-04, "Don't apply", after `output/pixel_try/compare_*.png`
+  and `look/most_changed.png`): at 34 to a square drawings of many small parts turn to
+  mush (the dining counter, tables laid with dishes, the dinosaur skeletons, the ball
+  basket, the drum kit, the necklace's beads) and the floors lose their rivets and grain.
+  The trial copy is `output/pixel_try/art/`; `assets/art` is as it was. A drawing made
+  from now on can be asked for at the seats' pixel instead.
+- **What was done instead** (APP-UX-019): the Tiny face of the margin numbers and area
+  names is set so that its pixel is the seats' pixel, 8/34 of a square; and the grid's
+  drawings, the pieces and the icons are drawn with the nearest pixel ("Yes, crisp").
+
+### 12.37 The detail of a drawing: 80 art pixels a square, the coarse ones drawn again (2026-12-04)
+
+The owner, 2026-12-04: "please analyze the whole sprite set, and identify the ones that
+are lower resolution than the others? perhaps we could regenerate some of them to look
+better in slightly higher resolution rather than regenerating everything. See for example
+the table, one variant is higher res, another is lower res"; then "Could we try to
+determine what would be the optimal resolution to display in each tile? Then we could
+judge the images if they have lower or higher resolution, and simply redraw the ones that
+deviate too much"; and, on the result, "All seven sheets" and, of the prompts' style
+line, "Change it". The audit is `output/lowres_1204/list.md`.
+
+- **The target: about 80 art pixels across one map square, band 60 to 120**, for the
+  board's drawings, the faces and the finds alike. Why: a square is 27 to 61 dp (grids
+  of 6 to 12 on phones 360 and 411 dp wide), 70 to 210 device pixels, about 110 on the
+  middle grids; at 80 an art pixel is 1.2 to 1.6 device pixels there, crisp and with all
+  its detail shown. Above 120 it is under one device pixel on every grid of 8 and more
+  (the detail cannot show); the trial at 34 lost detail (12.36, "Don't apply"); 80 is the
+  median of the drawings in the game (board 79, faces 79, finds 86). This replaces the
+  last sentence of the "Not applied" point of 12.36 (a new drawing asked at the seats'
+  pixel): new sheets are asked at 80.
+- **How it is measured:** on the SHEET, not on the 128-pixel file, where the cutter's
+  shrink blurs it (`tool/pixel_pass.py measure` had the table pair backwards).
+  `output/lowres_1204/trace_cut.py` runs the cutter into a scratch folder and records
+  which sheet piece made each file and at what scale; 876 of 888 files come out the same
+  as those in use. Art pixels a square = 128 / (the sheet's pixel x the scale).
+- **What is coarse:** 48 drawings under 50 and 64 from 50 to 60, nearly all board
+  drawings; no face, figure, floor or overlay. Most visible: the train's facing seats and
+  standing berths (34 to 40), the lane rope (35), the haystack, the long bench, the air
+  mattress (39 to 46), the finds of `things_2` and the toy drum (42 to 59), and the second
+  variants of `objects_variants_1`, `_6` and `_7` (41 to 62), each about half the detail
+  of its first variant (the table 112, table_2 56).
+- **Drawn again: seven sheets** (tool/sprite_prompts_round9.py section 7), each the same
+  drawings at pixels half the size, cut over exactly the files they list:
+  `objects_variants_1_fine`, `objects_variants_7_fine`, `objects_variants_6_fine`,
+  `things_2_fine` (cut_sheets_round9.cut_fine, the old files kept in output/old/ as
+  `<folder>_<name>_before_fine.png`), `objects_long_fine_1` (the seats and the standing
+  berths), `_2` (lane rope, haystack), `_3` (air mattress, long bench) (cut_long_sheet,
+  `retry` and `replace`).
+- **Left as they are:** the second tier (hedges 47, the corner bench, the cat things,
+  the cat tunnel, objects_long_61, the standing sofas, tram and fence, 47 to 59) until
+  the owner asks; the drawings over 120 (the train's lying berths, trunks and bar, the
+  places' drum kit, phone box and bicycle, the cat heads), which look smooth but not out
+  of place.
+- **The style line of every prompt** (STYLE in tool/write_sprite_prompts.py) said
+  "low-resolution retro RPG pixel art" and sheets kept coming back at half the detail of
+  the rest; since 2026-12-04 it says "Crisp, detailed pixel art at about 80 pixels per
+  map square, clean hard edges, in the spirit of a classic 16-bit RPG".
+
+### 12.38 Crowded drawings: few big things on a top, not many small ones (2026-12-04)
+
+The owner, 2026-12-04: "some of the objects e.g. counters with things on it are way too
+detailed, perhaps we can lessen the details, maybe we should regenerate some of those, as
+they are too crowded". The audit is `output/crowded_1204/list.md`.
+
+- **The rule from now on: a drawing reads at 40 pixels a square.** Whatever stands on or
+  in an object is at most two or three things, each drawn BIG with its own outline and a
+  little bare surface round it (a till and one cake dome, not a till, jars, scales, cups
+  and a bread board). Why: a square is 27 dp on a 12 x 12 grid on a small phone, about 40
+  to 70 device pixels, and there a crowd of small things melts into speckle and the object
+  can no longer be named; the clues name objects. Detail of the object itself (planks,
+  stitching, the frame of a shelf) is not clutter and stays (12.37: about 80 art pixels a
+  square).
+- **This refines 12.3** ("a blocking object ... say[s] blocked by being dark and having
+  its whole top taken up", 2026-12-01), which the prompts carried as "so that no part of
+  its top is free" and which made the tops crowded: a blocking object's top is still taken
+  up, every square of it carrying one of the big things, but by few big things.
+- **How it was found:** every board drawing (530, base copies left out) measured for
+  clutter at phone size (`output/crowded_1204/clutter.py`: edges inside the drawing,
+  small patches of a colour foreign to the object, colour spread) and then LOOKED AT on
+  contact sheets at 40 pixels a square (`contact_rank_*.png`, `contact_kinds_*.png`,
+  `contact_phone_shortlist.png`): the measure puts regular textures (log piles, bamboo,
+  ladders, fences) as high as the crowded tops, so the eye decided.
+- **Drawn again simpler: five sheets** (tool/sprite_prompts_round9.py section 8, cut by
+  `cut_simple` in tool/cut_sheets_round9.py over exactly the files listed, the old ones
+  kept as `output/old/<folder>_<name>_before_simple.png`): `objects_simple_1` (shelf,
+  luggage racks, serving trolleys, ball baskets, both dinosaur skeletons, drum kit, market
+  stall), `objects_long_simple_1` (counter, long table, kitchen worktop),
+  `objects_long_simple_2` (work table, drying rack, tool bench), `objects_long_simple_3`
+  (corner counter), `objects_long_simple_4` (corner desk). Each asks for the same object,
+  colours and shape, with the two or three things it keeps named.
+- **Left as they are** (detailed but legible at 40 pixels): the bookcases and bookshelves
+  (the books are the object), clothes racks, ski racks, display cases, service and
+  reception counters, long desks, the bar counter, the trunks, the cargo pallets, the
+  flower beds, reeds and planters (a regular texture), the dining tables of the train, the
+  laundry basket, the desks.
+
+### 12.39 The batch of 2026-12-04 (input/new20): the eleven prompts of all_prompts.txt
+
+The owner dropped eleven sheets with generated names in `input/new20` (2026-12-04), one
+for each prompt of `output/prompts/all_prompts.txt` (TODO 226). Each was matched to its
+prompt by looking at it (not by its name), copied to `sprites/<sheet>.png`, cut into a
+scratch folder first, every cut file looked at (native size, on a dark ground for white
+fringe, at 60 and 110 pixels a square) and measured (art pixels a square on the sheet,
+`output/lowres_1204/blocks.py`, 12.37), then cut for real; the files replaced are kept in
+`output/old/` (`<folder>_<name>_before_fine.png` for the one-square redraws,
+`<name>_before_new20.png` for the long ones). Driver and contact sheets:
+`output/new20_check/`. No sheet had a white fringe or blobs (transparent sheets).
+
+- **Accepted and cut:** `ui_icons_3` (`icon_vibration`, `icon_vibration_off`, `icon_undo`:
+  TODO 192, 222); `objects_train_3` (the three control desks, about 85 a square, and the
+  two driver's seats, 88); `objects_long_68` (the control console, four drawings, 2.2 to
+  2.5 times as long as thick, its back the window: top lying, left standing); 
+  `objects_long_67` (the pile of trunks all four, the mail bags standing, the bar counter
+  lying: 1.6 to 2.1, 1.5 and 1.5 times as long as thick, against 1.2 to 1.3 before; 68 to
+  95 a square, against 155 to 203); `objects_variants_1_fine` (78 to 128 a square, against
+  45 to 62); `objects_variants_6_fine` (91 to 113, against 46 to 65); from
+  `objects_long_fine_1` the seats with a table lying (both) and standing (variant 1), 88 to
+  94 against 35 to 40; `objects_long_fine_2` (the lane rope 47 to 54 against 35, the
+  haystack 69 to 86 against 41 to 43); from `objects_long_fine_3` the long bench (44 to 72
+  against 39 to 51).
+- **Refused, the old files kept:** `objects_variants_7_fine` and `things_2_fine` came back
+  at the same pixel as the drawings they were to replace (40 to 59 and 46 to 57 a square,
+  against 41 to 61 and 42 to 68), and the painting and the key changed their shape; the
+  air mattress of `objects_long_fine_3` came back coarser (33 to 39 against 42 to 44) and
+  lost its ridges; from `objects_long_fine_1` the standing seats of variant 2 were drawn
+  lying, and both standing bunk berths are a lying bunk bed seen from the side, 1.2 times
+  as tall as wide.
+- **How the sheets were cut** (the cutter's line finder needs help on some): the cells of
+  `objects_long_67`, `_68` and `objects_long_fine_1` are equal and were split evenly
+  (`even`: the trunks' lids, the consoles' edges and the seat backs line up and passed for
+  grid lines); `objects_long_fine_3` came with unequal columns and was cut with the line
+  share at 0.9 (the bench rails passed for lines); `objects_long_fine_2` came with unequal
+  columns and was cut by its lines as it is.
+- Still short for their squares, as the cutter warns, but better than the drawings they
+  replace: the bar counter lying (1.5 with its stools), the mail bags standing (1.5), the
+  haystack standing (1.5, as before).
+- **In the cutter since the same day** (tool/sprite_prompts_round9.py section 9): the
+  grid settings (`NEW20_EVEN`, `NEW20_SHARE`) and the refusals (`FINE_REFUSED`, skipped by
+  `cut_fine`; `LONG_REFUSED` in `variants.NOT_CUT`). With all eleven sheets back in
+  `sprites/`, a full run of `tool/cut_sheets.py` into a scratch folder
+  (`output/new20_check/full_cut.py`) writes 898 files, 888 byte for byte those in
+  `assets/art/`; the others are the hand-edited reeds (the guard looks for the real path)
+  and `wide/fallen_tree_v1.png`, changed in the working tree on 2026-12-03 by someone
+  else (the cut equals the committed file).
+- **Asked again** (`output/prompts/all_prompts.txt`, prompts 6 to 8, after the five
+  simpler sheets of 12.38): `objects_variants_7_fine_2` and `things_2_fine_2` (cut by
+  `cut_fine` over the same files), `objects_long_fine_4` (the air mattress, the red seats
+  standing, both bunk berths standing). Each says first why the first try was refused and
+  that the image tool copied the PIXEL SIZE of the attached old sheet: the finer models are
+  attached FIRST and named as the pixel to copy, the old sheet only for the object; the
+  long sheet spells out what a standing berth and standing seats look like.

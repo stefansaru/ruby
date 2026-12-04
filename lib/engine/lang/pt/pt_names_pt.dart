@@ -54,6 +54,8 @@ const Map<String, N> ptObjects = <String, N>{
   'tent': ('tenda', 'f'),
   'phone box': ('cabine telefónica', 'f'),
   'ski lift': ('telesqui', 'm'),
+  // The modern Engine (2026-12-04): agent draft (TODO 142).
+  'control console': ('consola de comando', 'f'),
 };
 
 const Map<String, N> ptAreas = <String, N>{

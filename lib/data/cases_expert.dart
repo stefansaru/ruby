@@ -381,52 +381,52 @@ area E Sleeper
 area F Engine
 kind t block table
 kind e block corner counter
-kind g block long table
+kind u block counter
 kind l block suitcase
-kind h block clothes rack
-kind c sit seat
+kind a block trunk stack
+kind y sit seat pair table
 kind j sit corner bench
 kind x sit bunk berth
-kind i block stove
+kind i block control desk
 grid Train 8 8
-B.. D.. D.. Dj5 D.. D.. C.. Ch4
-B.. D.. Dj5 Dj5 D.. Dc. C.. Ch4
-Bl. B.. Bh3 At. A.. D.. C.. Cc.
-B.. B.. Bh3 A.. Ag2 A.. C.. C..
-B.. B.. A.. A.. Ag2 A.. A.. C..
+B.. D.. D.. D.. D.. D.. C.. C..
+B.. D.. D.. D.. Dj5 Dj5 C.. C..
+Bl. B.. Ba3 At. A.. Dj5 Cy4 C..
+B.. B.. Ba3 A.. At. A.. Cy4 C..
+B.. B.. A.. A.. A.. A.. A.. Cl.
 F.. F.. E.. A.. Ae1 Ae1 A.. A..
-F.. Fi. E.. Ex6 A.. Ae1 A.. At.
-F.. E.. E.. Ex6 A.. A.. A.. A..
-person A Anna f hat,scarf
-person B Bea f hat,glasses
-person C Carl m scarf
-person D Dan m hat
-person E Eva f
+F.. F.. E.. Ex6 Ae1 A.. A.. Au2
+Fi. E.. E.. Ex6 A.. A.. A.. Au2
+person A Adam m glasses,scarf
+person B Ben m
+person C Cora f
+person D Dan m hat,glasses,scarf
+person E Eli m hat,scarf
 person F Faye f glasses
 person G Gus m
-silent V Vince m
-clue A is in B|C
-clue A is areacorner
-clue B offset C * 3
-clue B is beside e
-clue C offset G * 1
-clue C others any 3
-clue D is not beside c
-clue D is col 8
-clue E is line row i
-clue F dir A 1 1
-clue G others hat 1
-extra A is sees l
-extra B is not sees t
-extra C is not sees h
-extra D is in C|E
-extra E is in A|E
-extra E is sees e
-extra F is not sees g
-extra F is in A|B
-extra G is in B|F
-extra G is not sees l
-solution A=1:1:1 B=1:8:6 C=1:5:3 D=1:3:8 E=1:7:5 F=1:6:4 G=1:4:2 V=1:2:7
+silent V Vicky f
+clue A is line col t
+clue B is not on x
+clue C notwith A
+clue C is not beside x
+clue D alone
+clue D offset C * -2
+clue E dir A -1 -1
+clue E only beside t
+clue F is in B|D
+clue G is line col l
+clue G is row 1
+clue * more B D
+extra A is in A|B
+extra A is beside e
+extra B is not sees y
+extra B is line row l
+extra C is line row e
+extra D is in B|F
+extra E is not sees e
+extra F is not sees j
+extra F is line row y
+solution A=1:8:5 B=1:5:6 C=1:6:3 D=1:7:1 E=1:4:4 F=1:3:2 G=1:1:8 V=1:2:7
 ''',
   '''
 case expert-008
@@ -1093,57 +1093,58 @@ solution A=1:8:7 B=1:7:3 C=1:3:2 D=1:4:5 E=1:5:6 F=1:1:8 G=1:6:1 V=1:2:4
 case expert-019
 title The Curious Key in the Dining Car
 setting train
-area A Dining Car
-area B First Class
-area C Sleeper
+area A First Class
+area B Dining Car
+area C Luggage Car
 area D Engine
-area E Luggage Car
+area E Sleeper
 area F Second Class
-kind r block dining table
-kind c sit seat
-kind h block clothes rack
-kind x sit bunk berth
-kind i block stove
-kind q block coal heap
-kind z block luggage rack
 kind y sit seat pair table
+kind t block table
+kind e block corner counter
+kind z block luggage rack
+kind h block clothes rack
+kind i block control desk
+kind q block control console
+kind c sit seat
+kind x sit bunk berth
+kind j sit corner bench
 kind l block suitcase
 grid Train 8 8
-Bc. B.. B.. F.. F.. Fc. F.. Fl.
-B.. B.. B.. F.. Fl. Fy4 F.. F..
-B.. Bh1 B.. F.. F.. Fy4 F.. Fc.
-B.. Bh1 B.. B.. F.. F.. A.. A..
-B.. E.. B.. D.. F.. A.. A.. Ar.
-E.. E.. Ez. Di. F.. Ar. A.. A..
-D.. D.. Dq3 Dq3 D.. D.. A.. Ac.
-D.. C.. C.. C.. Cx2 Cx2 C.. C..
-person A Adam m hat
-person B Ben m scarf
-person C Cora f hat
-person D Dana f scarf
-person E Eli m scarf
-person F Finn m
+B.. D.. D.. Dq4 Di. D.. D.. D..
+B.. B.. D.. Dq4 D.. Dc. D.. A..
+B.. Be2 Be2 B.. C.. C.. Cz. A..
+B.. B.. Be2 C.. C.. C.. C.. A..
+B.. Fl. F.. F.. C.. C.. Ch3 A..
+Bt. Fj6 Fj6 F.. C.. Cz. Ch3 Ay1
+F.. Fj6 F.. F.. E.. A.. A.. Ay1
+F.. Fz. F.. E.. Ex5 Ex5 A.. A..
+person A Anna f hat
+person B Ben m
+person C Cora f
+person D Dana f hat
+person E Eva f scarf
+person F Faye f
 person G Gina f
-silent V Victor m
-clue A is line col c
-clue B with F
-clue C dir D -1 -1
-clue D is beside y
-clue E only on y
-clue F offset E * 2
-clue F is not beside c
-clue G others m 1
-extra A is not sees c
-extra A is in B|D
-extra B is in A|E
-extra B is in A
-extra C is not sees r
-extra C is in B|F
-extra D is sees l
-extra F is line col l
-extra G is not sees l
-extra G is line row r
-solution A=1:8:1 B=1:6:7 C=1:1:2 D=1:3:5 E=1:2:6 F=1:7:8 G=1:5:4 V=1:4:3
+silent V Vicky f
+clue A is line row x
+clue A is not beside y
+clue B is line row i
+clue C is in F
+clue C alone
+clue D only on c
+clue E dist B 3
+clue F dist C 5
+clue F is beside y
+clue G is line row e
+extra A is in E|F
+extra B is line col e
+extra C is not sees z
+extra E is not sees x
+extra E is in B
+extra G is in A|C
+extra G is in C|F
+solution A=1:8:4 B=1:1:2 C=1:6:3 D=1:2:6 E=1:3:1 F=1:7:7 G=1:4:5 V=1:5:8
 ''',
   '''
 case expert-020
@@ -1790,64 +1791,61 @@ solution A=1:3:6 B=1:1:1 C=1:2:4 D=1:6:2 E=1:7:5 F=1:4:7 G=1:8:8 V=1:5:3
 case expert-031
 title The Peculiar Ruby in the Sleeper
 setting train
-area A Sleeper
-area B Engine
-area C Dining Car
-area D Second Class
-area E Luggage Car
-area F First Class
-kind x sit bunk berth
-kind z block luggage rack
-kind i block stove
-kind m block crate
-kind p block log pile
-kind r block dining table
-kind c sit seat
-kind k block trunk
+area A Luggage Car
+area B First Class
+area C Second Class
+area D Engine
+area E Dining Car
+area F Sleeper
+kind l block suitcase
 kind y sit seat pair table
+kind c sit seat
+kind i block control desk
+kind q block control console
 kind t block table
+kind u block counter
+kind x sit bunk berth
 grid Train 8 8
-F.. F.. Fy3 A.. A.. A.. Az. A..
-Ft. F.. Fy3 Ft. A.. A.. A.. A..
-F.. F.. B.. B.. Bm. B.. A.. Ax1
-F.. F.. F.. B.. B.. B.. A.. Ax1
-F.. F.. B.. B.. Bi. B.. Bm. B..
-Cr. Cr. C.. B.. Bp2 B.. B.. B..
-C.. C.. C.. B.. Bp2 B.. E.. E..
-D.. Dc. C.. B.. Bp2 Ek. E.. Ek.
-open Train 1 4 S door
-open Train 3 3 N door
-open Train 7 4 W door
-open Train 6 2 N door
-open Train 7 6 E door
-person A Adam m glasses
-person B Bea f scarf
+E.. E.. E.. E.. E.. E.. E.. C..
+E.. Eu5 Eu5 E.. E.. By1 By1 Cc.
+Et. A.. Al. C.. B.. B.. B.. C..
+D.. Dq3 C.. C.. C.. C.. Cy2 C..
+Di. Dq3 D.. C.. C.. C.. Cy2 F..
+D.. D.. Dq4 C.. C.. Cl. C.. F..
+D.. D.. Dq4 C.. C.. Cl. C.. Fx6
+D.. D.. D.. C.. Cc. F.. F.. Fx6
+open Train 1 3 N window
+open Train 3 8 E window
+open Train 6 8 E window
+person A Adam m scarf
+person B Bea f
 person C Cora f scarf
-person D Dan m glasses
-person E Eli m hat,scarf
-person F Faye f hat,glasses
-person G Gus m hat,scarf
-silent V Viola f
-clue A is not on c
-clue B is line row x
-clue C is line row z
-clue C is col 6
-clue D dist G 5
-clue D only beside p
-clue E others scarf 2
-clue F is in B|F
-clue F is front door
-clue G is beside c
-clue * group glasses not border
-extra A is row 7
-extra A is not sees k
-extra B is line row m
+person D Dan m hat
+person E Eva f hat
+person F Faye f glasses,scarf
+person G Gina f hat,glasses
+silent V Vanda f
+clue A is sees q
+clue B dist C 7
+clue C offset B * -3
+clue C with F
+clue C is in E|F
+clue D is beside l
+clue E is in A|E
+clue F is not sees u
+clue G dist F 7
+extra A only beside i
+extra B is not sees y
 extra B is not sees t
-extra D is line col t
-extra E is in A
-extra E is not sees z
-extra F is not sees y
-solution A=1:7:3 B=1:3:7 C=1:1:6 D=1:6:4 E=1:2:8 F=1:5:2 G=1:8:1 V=1:4:5
+extra D is in C
+extra D is line row x
+extra E is line col q
+extra E is col 2
+extra F is col 6
+extra F is not sees x
+extra G is line row i
+extra G is in D|F
+solution A=1:4:1 B=1:6:8 C=1:2:5 D=1:7:7 E=1:3:2 F=1:1:6 G=1:5:3 V=1:8:4
 ''',
   '''
 case expert-032
@@ -2573,66 +2571,65 @@ solution A=1:4:3 B=1:3:9 C=1:1:6 D=1:7:2 E=1:5:4 F=1:2:8 G=1:9:7 H=1:8:5 V=1:6:1
 ''',
   '''
 case expert-043
-title The Tiny Necklace in the First Class
+title The Tiny Necklace in the Luggage Car
 setting train
-area A First Class
-area B Dining Car
-area C Sleeper
-area D Second Class
-area E Luggage Car
-area F Engine
-kind c sit seat
-kind r block dining table
-kind u block counter
-kind x sit bunk berth
-kind z block luggage rack
+area A Second Class
+area B Engine
+area C Dining Car
+area D Luggage Car
+area E Sleeper
+area F First Class
 kind j sit corner bench
 kind l block suitcase
-kind h block clothes rack
-kind i block stove
-kind q block coal heap
-kind m block crate
+kind z block luggage rack
+kind i block control desk
+kind q block control console
+kind t block table
+kind c sit seat
+kind x sit bunk berth
+kind w block wardrobe
+kind y sit seat pair table
 grid Train 9 9
-C.. C.. Cz. Cz. Dj3 Dj3 A.. A.. Ac.
-C.. C.. C.. D.. Dj3 B.. B.. Bu1 E..
-Cx2 Cx2 C.. D.. D.. B.. B.. Bu1 E..
-C.. C.. C.. D.. D.. Br. B.. Eh4 E..
-F.. F.. F.. D.. D.. Fm. El. Eh4 E..
-F.. F.. F.. F.. Fq6 F.. Fi. E.. E..
-F.. F.. Fm. F.. Fq6 F.. F.. F.. F..
-F.. Fc. F.. F.. F.. F.. F.. F.. F..
-F.. F.. Fq5 Fq5 F.. F.. F.. Fc. F..
-person A Adam m
-person B Bea f glasses,scarf
-person C Cora f scarf
-person D Dana f glasses
-person E Eva f glasses
-person F Faye f hat,glasses
-person G Gus m hat,glasses
-person H Hana f hat
-silent V Vicky f
-clue A is line row m
-clue A is line col j
-clue B dist F 11
-clue B only on c
-clue C is not beside u
-clue D dist E 12
-clue D others any 2
-clue D is line col q
-clue E is in E|F
-clue F is in B|C
-clue G is beside q
-clue H is row 1
-extra B is in B|F
-extra C is not sees m
-extra C is not sees h
-extra E is line row c
-extra E is sees c
-extra F only beside x
-extra F is line col c
-extra G is line col r
-extra H is sees x
-solution A=1:5:5 B=1:9:8 C=1:7:7 D=1:2:3 E=1:8:9 F=1:4:2 G=1:6:6 H=1:1:1 V=1:3:4
+D.. Dz. D.. D.. Ex3 E.. E.. E.. E..
+D.. F.. D.. Dz. Ex3 E.. El. E.. E..
+D.. Fy5 F.. Fl. E.. E.. E.. E.. E..
+D.. Fy5 F.. F.. A.. E.. Ew4 E.. Ez.
+F.. F.. F.. F.. A.. Aj1 Ew4 E.. A..
+C.. C.. C.. C.. Aj1 Aj1 A.. A.. Az.
+C.. Cc. C.. C.. A.. A.. A.. A.. Al.
+C.. C.. C.. B.. Bi. Bi. B.. B.. B..
+C.. Ct. Ct. C.. B.. B.. Bq2 Bq2 B..
+person A Anna f glasses
+person B Bea f glasses
+person C Cora f
+person D Dan m
+person E Eva f hat,glasses,scarf
+person F Finn m
+person G Gina f hat
+person H Hana f
+silent V Vince m
+clue A offset C 1 *
+clue B is col 4
+clue B is border
+clue C others hat 1
+clue C is col 9
+clue D is line col w
+clue E only beside q
+clue F is in A|D
+clue G dist E 10
+clue H is beside y
+clue H is line row y
+clue * count 0 on j
+extra A is not sees y
+extra A is not sees w
+extra C is not sees i
+extra D is not sees l
+extra E is line row i
+extra F is in A
+extra F is not border
+extra G is not sees x
+extra G is in D|E
+solution A=1:3:1 B=1:9:4 C=1:2:9 D=1:6:7 E=1:8:8 F=1:7:6 G=1:1:5 H=1:4:3 V=1:5:2
 ''',
   '''
 case expert-044
@@ -3368,65 +3365,70 @@ solution A=1:3:1 B=1:4:7 C=1:8:5 D=1:1:4 E=1:9:3 F=1:6:9 G=1:7:2 H=1:2:6 V=1:5:8
 case expert-055
 title The Precious Pocket Watch in the Engine
 setting train
-area A First Class
+area A Dining Car
 area B Second Class
-area C Engine
-area D Sleeper
+area C Sleeper
+area D Engine
 area E Luggage Car
-area F Dining Car
-kind c sit seat
-kind y sit seat pair table
-kind l block suitcase
-kind t block table
-kind i block stove
-kind q block coal heap
-kind x sit bunk berth
-kind z block luggage rack
+area F First Class
 kind g block long table
+kind f block serving trolley
+kind j sit corner bench
+kind l block suitcase
+kind x sit bunk berth
+kind i block control desk
+kind c sit seat
+kind h block clothes rack
 grid Train 9 9
-A.. A.. A.. E.. Ez. E.. E.. B.. Bc.
-A.. Al. A.. A.. A.. E.. E.. E.. E..
-A.. A.. A.. A.. At. A.. Ay2 E.. E..
-A.. A.. Ac. Ay1 Ay1 At. Ay2 E.. El.
-A.. A.. A.. Fg5 Ac. Al. Ez. E.. E..
-Dx4 Dx4 A.. Fg5 A.. A.. A.. A.. C..
-D.. D.. F.. Ft. F.. F.. F.. C.. Ci.
-D.. F.. F.. F.. F.. F.. C.. C.. C..
-D.. F.. F.. F.. Fg6 Fg6 Cq3 Cq3 C..
+C.. C.. C.. D.. D.. D.. Di. D.. Di.
+C.. C.. C.. Cx5 Cx5 A.. D.. A.. Af.
+Cl. E.. C.. E.. A.. A.. A.. A.. A..
+B.. E.. El. E.. Ag1 A.. A.. A.. Ag2
+Bj4 B.. B.. B.. Ag1 A.. Af. B.. Ag2
+Bj4 Bj4 B.. Bl. B.. B.. B.. B.. A..
+B.. F.. Fh6 Fh6 F.. B.. B.. B.. A..
+F.. F.. F.. F.. F.. B.. B.. Bj3 A..
+F.. Fc. Fl. F.. Fc. F.. Bj3 Bj3 B..
+open Train 3 3 W door
+open Train 3 7 N door
+open Train 3 5 N door
+open Train 4 1 N door
+open Train 5 2 N door
+open Train 3 1 W window
+open Train 9 8 S window
 person A Adam m scarf
 person B Bea f hat,scarf
 person C Cora f
-person D Dan m
-person E Eli m
-person F Faye f
-person G Gus m
+person D Dana f
+person E Eva f hat,glasses
+person F Finn m hat
+person G Gina f
 person H Hana f scarf
-silent V Victor m
-clue A others any 3
-clue B others scarf 2
-clue B is line col x
-clue C offset E * -3
-clue C only beside z
-clue D is not on x
-clue E dist G 13
-clue F is in C|D
-clue G is line row t
-clue H only beside l
+silent V Viola f
+clue A is line row g
+clue B offset A * -1
+clue B is in C|E
+clue C is col 7
+clue D diag A
+clue D is sees g
+clue E others any 1
+clue E is front door
+clue F is in C
+clue F is col 1
+clue G is line row l
+clue H others m 1
+extra A is in A|B
 extra A is not sees l
-extra A is not sees t
-extra B is in A|D
-extra C is border
-extra D is line col y
-extra D is sees t
-extra E is not sees x
-extra E is in A|C
-extra F is sees i
-extra F is sees q
-extra G is row 3
-extra G is in A
-extra H is in A|B
-extra H is line col t
-solution A=1:6:3 B=1:4:2 C=1:1:6 D=1:9:4 E=1:8:9 F=1:7:8 G=1:3:1 H=1:5:5 V=1:2:7
+extra B is line row f
+extra C is in B
+extra C is sees j
+extra D is in A|F
+extra E is in B|E
+extra G is line col h
+extra G is in C|F
+extra H is not sees h
+extra H is in A|E
+solution A=1:4:6 B=1:2:5 C=1:6:7 D=1:7:9 E=1:5:2 F=1:1:1 G=1:9:4 H=1:3:8 V=1:8:3
 ''',
   '''
 case expert-056
@@ -3975,50 +3977,48 @@ solution A=1:4:1 B=1:1:4 C=1:2:7 D=1:6:5 E=1:5:2 F=1:7:6 V=1:3:3
 ''',
   '''
 case expert-067
-title The Beloved Gold Coin in the Second Class
+title The Beloved Gold Coin in the First Class
 setting train
 rule liar
-area A Luggage Car
-area B Dining Car
-area C Second Class
-area D First Class
-area E Engine
-area F Sleeper
-kind k block trunk
+area A Engine
+area B First Class
+area C Dining Car
+area D Sleeper
+area E Second Class
+area F Luggage Car
+kind i block control desk
+kind q block control console
+kind y sit seat pair table
 kind t block table
-kind u block counter
-kind j sit corner bench
-kind z block luggage rack
-kind c sit seat
-kind i block stove
-kind q block coal heap
 kind x sit bunk berth
+kind l block suitcase
+kind z block luggage rack
+kind k block trunk
 grid Train 7 7
-A.. Ak. A.. B.. B.. Bu1 Bt.
-F.. A.. A.. B.. B.. Bu1 B..
-F.. F.. F.. F.. E.. E.. E..
-F.. Fz. F.. Cj2 Cj2 Ei. E..
-Fx4 Fx4 C.. C.. Cj2 Eq3 D..
-C.. C.. C.. C.. C.. Eq3 D..
-C.. Cz. C.. C.. C.. E.. Dc.
-person A Anna f
+By2 B.. B.. Dl. D.. D.. Dx3
+By2 B.. B.. D.. D.. D.. Dx3
+B.. B.. B.. B.. B.. Bt. B..
+F.. Fk. A.. A.. A.. A.. Ai.
+C.. Aq1 Aq1 A.. A.. E.. E..
+C.. E.. Ez. E.. E.. E.. Ez.
+Ct. E.. Ey4 Ey4 E.. E.. E..
+person A Adam m
 person B Ben m
-person C Cora f
-person D Dana f
+person C Carl m
+person D Dan m
 person E Eli m
 person F Finn m
-silent V Vince m
-clue A is row 1
-clue A is corner
+silent V Vera f
+clue A dir C -1 -1
+clue A is in D
 clue B is beside i
-clue B is row 7
-clue C is line row u
-clue D alonewith E F
-clue E offset F 1 *
-clue E is line col x
+clue C is beside z
+clue C is row 3
+clue D is line row x
+clue D is line col l
+clue E only on y
 clue F notwith B
-clue * count 2 on j
-solution A=1:1:1 B=1:7:6 C=1:2:3 D=1:4:4 E=1:6:2 F=1:5:5 V=1:3:7
+solution A=1:1:5 B=1:4:6 C=1:3:7 D=1:2:4 E=1:7:3 F=1:5:1 V=1:6:2
 ''',
   '''
 case expert-068
@@ -4552,67 +4552,72 @@ solution A=1:3:5 B=1:5:2 C=1:2:1 D=1:7:4 E=1:1:6 F=1:6:7 V=1:4:3
 ''',
   '''
 case expert-079
-title The Beloved Key in the Engine
+title The Beloved Key in the First Class
 setting train
 rule notouch
-area A Dining Car
-area B First Class
-area C Engine
-area D Sleeper
-area E Luggage Car
+area A Sleeper
+area B Dining Car
+area C Luggage Car
+area D Engine
+area E First Class
 area F Second Class
-kind g block long table
-kind y sit seat pair table
-kind i block stove
-kind q block coal heap
-kind m block crate
 kind x sit bunk berth
-kind w block wardrobe
-kind z block luggage rack
-kind j sit corner bench
-kind l block suitcase
+kind g block long table
+kind r block dining table
+kind k block trunk
+kind h block clothes rack
+kind i block control desk
+kind q block control console
+kind c sit seat
+kind t block table
+kind y sit seat pair table
 grid Train 8 8
-F.. F.. Fl. F.. By2 By2 B.. B..
-D.. F.. F.. F.. F.. A.. B.. A..
-D.. Fj6 Fj6 F.. F.. A.. A.. A..
-D.. D.. Fj6 F.. Fl. F.. Ag1 Cq3
-D.. D.. Dx4 F.. F.. A.. Ag1 Cq3
-D.. Dw5 Dx4 F.. C.. C.. C.. C..
-D.. Dw5 D.. D.. Ci. C.. C.. C..
-D.. E.. Ez. E.. E.. E.. Cm. C..
-open Train 4 2 N door
-open Train 2 6 N door
-open Train 2 6 W door
-open Train 7 5 W door
-open Train 1 3 N window
+D.. Di. D.. D.. D.. D.. F.. F..
+D.. D.. Dq4 Dq4 Bg2 D.. D.. F..
+D.. D.. D.. B.. Bg2 D.. Dc. F..
+C.. D.. B.. B.. B.. D.. F.. Fy5
+C.. C.. Br. B.. E.. E.. E.. Fy5
+Ck. C.. B.. B.. Et. E.. Ec. F..
+C.. C.. B.. E.. E.. E.. Ax1 A..
+Ch3 Ch3 B.. B.. Ec. A.. Ax1 A..
+open Train 2 7 E door
+open Train 4 1 N door
+open Train 8 4 E door
+open Train 7 8 N door
+open Train 1 6 N window
 open Train 1 7 N window
-open Train 2 8 E window
-person A Adam m
+open Train 5 1 W window
+open Train 8 7 S window
+open Train 8 3 S window
+open Train 8 5 S window
+person A Anna f
 person B Bea f
-person C Cora f
+person C Carl m
 person D Dan m
-person E Eli m
+person E Eva f
 person F Faye f
-person G Gina f
-silent V Val m
-clue A is sees x
-clue B offset F * -3
-clue B is in C|E
-clue C is not beside l
-clue D is front door
-clue E is line col j
-clue F alonewith C
-clue G is sees g
-extra A is row 5
+person G Gus m
+silent V Vince m
+clue A is in B|C
+clue B is not sees y
+clue C dir E -1 0
+clue C is beside x
+clue D dir E -1 -1
+clue E with G
+clue F is in F
+clue G is line row y
+clue G is sees r
+extra A is not sees r
+extra A only beside k
 extra B is in A|E
-extra C is line col q
-extra C is in C|F
-extra D is line row l
-extra E is line col l
-extra E is not sees i
-extra F is not sees g
-extra F is not sees w
-solution A=1:5:1 B=1:8:2 C=1:7:8 D=1:1:6 E=1:2:3 F=1:6:5 G=1:3:7 V=1:4:4
+extra B is in C|E
+extra C is sees y
+extra D is in D
+extra D is line col h
+extra E is line col q
+extra E is line row x
+extra F is line col c
+solution A=1:6:2 B=1:5:5 C=1:7:8 D=1:2:1 E=1:8:4 F=1:1:7 G=1:4:3 V=1:3:6
 ''',
   '''
 case expert-080
@@ -5286,64 +5291,56 @@ case expert-091
 title The Wonderful Ruby in the Dining Car
 setting train
 rule notouch
-area A First Class
-area B Engine
-area C Second Class
-area D Luggage Car
-area E Dining Car
+area A Second Class
+area B Luggage Car
+area C Engine
+area D Dining Car
+area E First Class
 area F Sleeper
 kind c sit seat
-kind i block stove
-kind p block log pile
-kind y sit seat pair table
 kind z block luggage rack
-kind l block suitcase
-kind r block dining table
+kind h block clothes rack
+kind a block trunk stack
+kind i block control desk
+kind g block long table
 kind x sit bunk berth
 grid Train 8 8
-A.. A.. B.. B.. B.. B.. D.. D..
-Ac. A.. B.. Bp1 B.. Bc. D.. D..
-Cz. A.. B.. Bp1 Bc. B.. Dz. D..
-C.. Cy2 C.. Bp1 B.. B.. D.. Dz.
-C.. Cy2 Cl. C.. B.. Bi. D.. D..
-F.. C.. C.. C.. B.. E.. E.. Er.
-F.. F.. F.. C.. Ec. E.. E.. E..
-Fx3 Fx3 F.. F.. E.. E.. E.. Er.
-open Train 2 2 E door
-open Train 4 6 E door
-open Train 5 5 W door
-open Train 7 4 W door
-open Train 8 5 W door
-person A Anna f
-person B Bea f
-person C Carl m
+F.. F.. F.. D.. D.. D.. D.. Dg3
+F.. F.. F.. F.. E.. Ec. D.. Dg3
+Fz. F.. C.. Ci. E.. E.. Eh4 D..
+Fx5 F.. Ci. C.. E.. E.. Eh4 B..
+Fx5 F.. C.. B.. B.. E.. B.. B..
+A.. F.. C.. B.. B.. Ba2 B.. B..
+A.. A.. B.. B.. B.. Ba2 B.. B..
+Ac. A.. B.. B.. B.. Bz. Bh1 Bh1
+person A Adam m
+person B Ben m
+person C Cora f
 person D Dana f
 person E Eva f
 person F Finn m
-person G Gus m
-silent V Val m
-clue A alonewith G
-clue B is not beside p
-clue C is front door
-clue D is in D|E
-clue D is in A|D
-clue E dir D 0 1
-clue E alone
-clue F is on c
-clue G offset F * -3
-clue G is areacorner
-extra A is in A|C
-extra A is not sees c
-extra B is in A
-extra B is row 2
-extra C is not sees l
-extra C is in F
-extra D is not border
-extra E is in C|E
-extra F is in B|E
-extra F is in B
-extra G is sees y
-solution A=1:4:3 B=1:2:1 C=1:8:4 D=1:5:7 E=1:7:8 F=1:3:5 G=1:6:2 V=1:1:6
+person G Gina f
+silent V Vicky f
+clue A offset G -3 *
+clue B others any 2
+clue C is in C|D
+clue D is line row i
+clue D dist B 8
+clue E is line row a
+clue F is on x
+clue G is line col z
+extra A is line col i
+extra A is not sees g
+extra B is in B|F
+extra B is not sees a
+extra C is in A|C
+extra C is col 3
+extra D is not sees x
+extra E is not sees i
+extra E is in B|D
+extra G is in E|F
+extra G is in C|E
+solution A=1:2:4 B=1:1:2 C=1:6:3 D=1:3:8 E=1:7:7 F=1:4:1 G=1:5:6 V=1:8:5
 ''',
   '''
 case expert-092

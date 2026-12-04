@@ -11,6 +11,7 @@ import 'package:ruby/main.dart';
 import 'package:ruby/screens/case_screen.dart';
 import 'package:ruby/services/progress.dart';
 import 'package:ruby/services/store.dart';
+import 'package:ruby/widgets/motion.dart';
 
 import '../support/doors.dart';
 
@@ -40,7 +41,9 @@ Future<void> _everyCaseOpens(
     // Every row, built as the list builds it, answers a tap, whatever
     // has been solved (nothing, here).
     for (var i = 0; i < pack.length; i++) {
-      final row = rows.builder(context, i)! as ListTile;
+      // Inside the wrapper that slides it in (APP-UX-020).
+      final built = rows.builder(context, i)!;
+      final row = (built is SlideInRow ? built.child : built) as ListTile;
       expect(row.enabled, isTrue, reason: '${tier.name} $i');
       expect(row.onTap, isNotNull, reason: '${tier.name} $i');
     }

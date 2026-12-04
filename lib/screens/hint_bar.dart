@@ -8,21 +8,31 @@ import '../widgets/art.dart';
 import '../widgets/case_grid.dart';
 import '../widgets/clue_text.dart';
 import '../widgets/ui_art.dart';
+import 'solved_card.dart' show TipsBox;
 
 /// The bar of a hint on the grid, laid out as the owner asked
-/// (2026-12-01, problem 27):
+/// (2026-12-01, problem 27; Close in the corner 2026-12-04):
 ///
-///     Step n of m
-///     the sentence of the step      [Last step] [Close]
-///     [<- Previous] [-> Next]
+///     Step n of m                                [Close]
+///     the sentence of the step
+///     [<- Previous] [-> Next] [Last step]
 ///
 /// Previous is there but off on the first step; Next is not there on the
-/// last. With the last step of a hint that leaves one square it also
+/// last. In a lesson (Previous always off) the last step has no row of
+/// buttons at all (2026-12-04). With the last step of a hint that leaves one square it also
 /// says so; the player taps that square themselves.
+///
+/// The note grows with its sentence up to the share the case screen gives
+/// it; beyond that the sentence is cut at its last whole line and an arrow
+/// under it says that more is below, as the tips of a solved lesson do
+/// ([TipsBox]; coordinator, 2026-12-04, on the longer sentences of
+/// GEN-068: the sentence was cut in the middle of a line with no cue, and
+/// "Last step" stood in the middle of the text). "Last step" is in the row
+/// of the buttons.
 ///
 /// Taken out of `case_screen.dart` on 2026-12-03 (the file passed 2000
 /// lines); it draws what the case screen gives it.
-class HintBar extends StatelessWidget {
+class HintBar extends StatefulWidget {
   const HintBar({
     required this.walk,
     required this.at,
@@ -58,11 +68,58 @@ class HintBar extends StatelessWidget {
   final VoidCallback onClose;
 
   @override
+  State<HintBar> createState() => _HintBarState();
+}
+
+class _HintBarState extends State<HintBar> {
+  /// The scroll of the sentence of the step shown: a new one per step, so
+  /// that every step starts at its first line.
+  ScrollController scroll = ScrollController();
+
+  @override
+  void didUpdateWidget(HintBar old) {
+    super.didUpdateWidget(old);
+    if (old.at != widget.at || !identical(old.walk, widget.walk)) {
+      final gone = scroll;
+      scroll = ScrollController();
+      WidgetsBinding.instance.addPostFrameCallback((_) => gone.dispose());
+    }
+  }
+
+  @override
+  void dispose() {
+    scroll.dispose();
+    super.dispose();
+  }
+
+  @override
   Widget build(BuildContext context) {
-    final open = walk;
+    final open = widget.walk;
+    final at = widget.at;
     final now = open.steps[at];
     final last = at + 1 == open.steps.length;
     final theme = Theme.of(context);
+    final sentence = Padding(
+      padding: const EdgeInsets.only(right: 8),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: <Widget>[
+          ClueText(
+            now.marked,
+            onTerm: widget.onTerm,
+            key: const ValueKey<String>('hint-text'),
+          ),
+          if (last && open.closing.isNotEmpty)
+            Padding(
+              padding: const EdgeInsets.only(top: 4),
+              child: ClueText(
+                open.closing,
+                key: const ValueKey<String>('hint-closing'),
+              ),
+            ),
+        ],
+      ),
+    );
     // A pinned note of the art (APP-UX-012), else the card of before;
     // the mode's ornaments on its top corners (APP-UX-015).
     return CornerOrnaments(
@@ -70,119 +127,125 @@ class HintBar extends StatelessWidget {
       right: OrnamentSpot.noteRight,
       builder: (context, room) => NineSlice(
         UiArt.panelHint,
-        key: barKey,
+        key: widget.barKey,
         padding: const EdgeInsets.fromLTRB(2, 8, 4, 2),
         extra: EdgeInsets.only(top: room),
         margin: const EdgeInsets.symmetric(vertical: 4),
         fallback: (context, child) =>
             Card(color: theme.colorScheme.secondaryContainer, child: child),
         child: Padding(
-          padding: const EdgeInsets.fromLTRB(12, 8, 4, 6),
+          // No room above the row of Close: its 48 pixels of touch are taller
+          // than the count, and a lesson's page has no pixel to spare.
+          padding: const EdgeInsets.fromLTRB(12, 0, 4, 6),
           child: Column(
             key: const ValueKey<String>('hint-bar'),
             mainAxisSize: MainAxisSize.min,
             crossAxisAlignment: CrossAxisAlignment.start,
             children: <Widget>[
-              FittedBox(
-                fit: BoxFit.scaleDown,
-                child: Text(
-                  words.hintStepOf(at + 1, open.steps.length),
-                  key: const ValueKey<String>('hint-count'),
-                  style: theme.textTheme.labelMedium,
+              // "Step n of m" with Close in the note's top right corner,
+              // on the line of the count (owner, 2026-12-04, problems
+              // 69b-d: "move the "x" in the hint subwindow to be on the top
+              // right corner"); until then Close stood beside the sentence,
+              // lower than the corner. Just left of the mode's ornament in
+              // the corner, when one is drawn there (APP-UX-015).
+              Padding(
+                padding: EdgeInsetsDirectional.only(
+                  end: room > 0 ? ModeLook.cornerSize - 4 : 0,
                 ),
-              ),
-              _scrollsIf(
-                roomy,
-                Row(
-                  crossAxisAlignment: CrossAxisAlignment.start,
+                child: Row(
+                  crossAxisAlignment: CrossAxisAlignment.center,
                   children: <Widget>[
                     Expanded(
-                      child: Padding(
-                        padding: const EdgeInsets.only(top: 4, right: 4),
-                        child: Column(
-                          crossAxisAlignment: CrossAxisAlignment.start,
-                          children: <Widget>[
-                            ClueText(
-                              now.marked,
-                              onTerm: onTerm,
-                              key: const ValueKey<String>('hint-text'),
-                            ),
-                            if (last && open.closing.isNotEmpty)
-                              Padding(
-                                padding: const EdgeInsets.only(top: 4),
-                                child: ClueText(
-                                  open.closing,
-                                  key: const ValueKey<String>('hint-closing'),
-                                ),
-                              ),
-                          ],
-                        ),
-                      ),
-                    ),
-                    // A long hint can be cut short: straight to what it
-                    // leaves. Not in a lesson, which walks step by step.
-                    if (!inLesson && open.steps.length - at > 3)
-                      ConstrainedBox(
-                        constraints: const BoxConstraints(maxWidth: 104),
-                        child: TextButton(
-                          key: const ValueKey<String>('hint-last'),
-                          onPressed: onLast,
+                      child: Align(
+                        alignment: AlignmentDirectional.centerStart,
+                        child: FittedBox(
+                          fit: BoxFit.scaleDown,
                           child: Text(
-                            words.hintLastButton,
-                            textAlign: TextAlign.center,
+                            words.hintStepOf(at + 1, open.steps.length),
+                            key: const ValueKey<String>('hint-count'),
+                            style: theme.textTheme.labelMedium,
                           ),
                         ),
                       ),
+                    ),
                     IconButton(
                       key: const ValueKey<String>('hint-close'),
                       tooltip: words.closeButton,
+                      // 48 pixels of touch, as every icon button (APP-UX-012).
                       icon: const UiIcon(
                         UiArt.close,
                         fallback: Icons.close,
                         size: 28,
                       ),
-                      onPressed: onClose,
+                      onPressed: widget.onClose,
                     ),
                   ],
                 ),
               ),
+              // The sentence: whole when it fits, else cut at a whole line
+              // with the arrow under it (one box per step).
+              if (widget.roomy)
+                Flexible(
+                  child: TipsBox(
+                    key: ValueKey<int>(at),
+                    scroll: scroll,
+                    child: sentence,
+                  ),
+                )
+              else
+                sentence,
               // A Wrap: on a narrow phone, or in a language with long
               // words, Next goes under Previous instead of out of the card.
-              Padding(
-                padding: const EdgeInsets.only(top: 6),
-                child: Wrap(
-                  spacing: 12,
-                  runSpacing: 6,
-                  children: <Widget>[
-                    PixelButton(
-                      key: const ValueKey<String>('hint-previous'),
-                      onPressed: at == 0 || inLesson ? null : onPrevious,
-                      label: words.hintPreviousButton,
-                      icon: UiArt.back,
-                      fallbackIcon: Icons.arrow_back,
-                      tonal: true,
-                    ),
-                    if (!last)
+              // Left out on a lesson's last step, where nothing in it can
+              // be pressed (Previous is off in a lesson, Next is not there
+              // on the last step): 52 pixels of a lesson's page that A1
+              // needs on a small phone since Close took its own row
+              // (2026-12-04).
+              if (!(widget.inLesson && last))
+                Padding(
+                  padding: const EdgeInsets.only(top: 4),
+                  child: Wrap(
+                    spacing: 12,
+                    runSpacing: 6,
+                    crossAxisAlignment: WrapCrossAlignment.center,
+                    children: <Widget>[
                       PixelButton(
-                        key: const ValueKey<String>('hint-next'),
-                        onPressed: onNext,
-                        label: words.walkNext,
-                        icon: UiArt.next,
+                        key: const ValueKey<String>('hint-previous'),
+                        onPressed: at == 0 || widget.inLesson
+                            ? null
+                            : widget.onPrevious,
+                        label: words.hintPreviousButton,
+                        icon: UiArt.back,
+                        fallbackIcon: Icons.arrow_back,
+                        tonal: true,
                       ),
-                  ],
+                      if (!last)
+                        PixelButton(
+                          key: const ValueKey<String>('hint-next'),
+                          onPressed: widget.onNext,
+                          label: words.walkNext,
+                          icon: UiArt.next,
+                        ),
+                      // A long hint can be cut short: straight to what it
+                      // leaves. Not in a lesson, which walks step by step.
+                      if (!widget.inLesson && open.steps.length - at > 3)
+                        TextButton(
+                          key: const ValueKey<String>('hint-last'),
+                          onPressed: widget.onLast,
+                          child: Text(
+                            words.hintLastButton,
+                            textAlign: TextAlign.center,
+                          ),
+                        ),
+                    ],
+                  ),
                 ),
-              ),
             ],
           ),
         ),
       ),
     );
   }
-
-  /// [child] in a share of what is left that scrolls when [scrolls], else
-  /// as it is (in a bar that scrolls as a whole).
-  static Widget _scrollsIf(bool scrolls, Widget child) =>
-      scrolls ? Flexible(child: SingleChildScrollView(child: child)) : child;
 }
 
 /// A notice, with a button to put it away.

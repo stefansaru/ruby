@@ -168,6 +168,28 @@ An object has no written term. Its card (`ObjectCard`) is made from the object i
   Until GEN-047 of 2026-12-01 it ended "Each square counts on its own."; proposed copy,
   TODO 116).
 
+**The object lit on the grid** (owner, 2026-12-04, `input/problem67.jpeg`: "the respective
+squares with the object should be highlighted"; APP-UX-004). While the card of an object is
+up, opened from a case, every square of every object of that kind on the grid is ringed,
+in the hint's ring for an object a statement names. All of the kind, because a statement
+names a kind ("beside a counter"), not one counter. Over an open hint the rings are added
+to the step's; they go when the sheet goes. *Why the agent chose all of a kind:* a card
+opened from a statement's word has no one object to point at, and the card itself shows
+every drawing of the kind the grid has. A tap on an object on the grid itself still says
+"Nobody can stand there." and opens no card.
+
+**A long press on a blocking object opens its card** (owner, 2026-12-04, by multiple
+choice: "Long press opens the card", then "Only blocking objects": "a long press opens the
+card only on objects nobody can be on (counters, trees, tables); on a chair, bed, towel
+etc. the long press puts an X as before"; APP-UX-004). A long press on any square of an
+object that blocks opens that object's card with every object of its kind ringed, as from
+a statement's word. On bare floor and on an object a person can be on, the long press
+still starts a stroke of the player's crosses (APP-GAM-017); a stroke never starts on a
+blocking object. Not in a lesson's walkthrough. *Why:* the object is what the player is
+looking at, and a blocking square takes no cross, so the press was free there; a chair
+is a square where the player wants their cross. Which squares open a card: `objectLinkAt` in
+`lib/engine/glossary.dart`.
+
 *Why made and not written:* the drawn places have 88 objects in the twelve everyday places and 54 in the four
 Christmas places (counted in `lib/data/settings.dart` and `christmas.dart` on 2026-12-02,
 after the bookshelf and the kitchen worktop joined), and each says the same two

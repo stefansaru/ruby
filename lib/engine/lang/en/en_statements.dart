@@ -30,7 +30,7 @@ import '../words.dart';
 
 /// The objects whose English name is a plural. They take "some" and "any"
 /// where the others take "a": "She was beside some reeds."
-const Set<String> enPlurals = <String>{'reeds'};
+const Set<String> enPlurals = <String>{'reeds', 'mail bags'};
 
 /// The areas one is "on" and not "in": "on the **Terrace**" (tutorial
 /// audit B8, owner 2026-12-03: a per-area preposition). Keyed by the

@@ -288,6 +288,31 @@ mixin PtHints on WordingBase, PtNames, PtCommon, PtStatements, PtStory {
     return who.gender == Gender.male ? 'o' : 'a';
   }
 
+  /// "O quadrado **coluna 6, linha 2** fica ao lado de ..., então **Anna**
+  /// não pode estar lá." (GEN-068, 2026-12-04; agent draft.)
+  @override
+  String hintSquareOut(
+    CaseDef c,
+    int person,
+    int cell,
+    CellTest test,
+    bool holds,
+    Mode mode,
+  ) {
+    final what = phrase(c, test, Dono.ele, neg: !holds, now: true);
+    return 'O quadrado **${square(c, cell)}** $what, então '
+        '${quem(c, person, mode)} não pode estar lá.';
+  }
+
+  /// "O quadrado **coluna 5, linha 2** tem ...: estar **em cima** não é
+  /// estar **ao lado**." (GEN-068, 2026-12-04; agent draft.)
+  @override
+  String hintOnNotBeside(CaseDef c, int cell, int kind, Mode mode) {
+    final what = stripLinks(phrase(c, OnKind(kind), Dono.ele, now: true));
+    return 'O quadrado **${square(c, cell)}** $what: estar **em cima** não '
+        'é estar **ao lado**.';
+  }
+
   @override
   String hintTakeOff(CaseDef c, int person, Mode mode) =>
       'Tire ${quem(c, person, mode)} deste quadrado e '

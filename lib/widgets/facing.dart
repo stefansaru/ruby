@@ -35,6 +35,14 @@ const Map<String, Back> drawnBacks = <String, Back>{
   'wide/bunk_berth_v2': Back.left,
   'wide/seat_pair_table_v1': Back.left,
   'wide/seat_pair_table_v2': Back.left,
+  // Drawn on 2026-12-04 (input/new19): lying down, the bar at the left and
+  // its stools at the right.
+  'wide/bar_counter_v1': Back.left,
+  'wide/bar_counter_v2': Back.left,
+  // Drawn on 2026-12-04 (input/new20): standing, the front window at the
+  // left; lying, at the top.
+  'wide/control_console_v1': Back.left,
+  'wide/control_console_v2': Back.left,
   'objects/bunk': Back.right,
   'objects/chair': Back.left,
   'objects/chair_2': Back.left,

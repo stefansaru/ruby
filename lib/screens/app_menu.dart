@@ -166,14 +166,17 @@ class AppMenu extends StatelessWidget {
             ),
           ),
           // The phone's buzz on taps and placements, next to the sound
-          // (owner, 2026-12-03; APP-UX-018).
+          // (owner, 2026-12-03; APP-UX-018). The drawn icon says whether it
+          // is on, as the sound's does (2026-12-04).
           CheckedPopupMenuItem<String>(
             value: 'vibration',
             checked: Progress.vibration.value,
             child: _Choice(
-              const UiIcon(
-                UiArt.vibration,
-                fallback: Icons.vibration,
+              UiIcon(
+                Progress.vibration.value ? UiArt.vibration : UiArt.vibrationOff,
+                fallback: Progress.vibration.value
+                    ? Icons.vibration
+                    : Icons.mobile_off,
                 size: size,
                 fallbackSize: 22,
               ),

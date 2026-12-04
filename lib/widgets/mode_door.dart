@@ -43,8 +43,32 @@ class ModeDoor extends StatefulWidget {
   /// so that the cast reads at a glance.
   static const double headSize = 64;
 
+  /// The room between two heads. Five heads (owner, 2026-12-04) and their
+  /// gaps are shrunk together to the door's width when they do not fit.
+  static const double headGap = 6;
+
+  /// The top rim of the bar's panel, which lies in the door's band (24 of
+  /// its pixels at the panels' third).
+  static const double rimTop = 24 * UiArt.panelScale;
+
   /// The wood of the bar when its panel is not drawn.
   static const Color wood = Color(0xFF5B3A22);
+
+  /// The room above and below the row of heads on the door's paper.
+  static const double paperRoom = 16;
+
+  /// The height a door asks for (APP-UX-017, "Spread to fill the screen",
+  /// owner, 2026-12-04): its frame, a band (every door the same height,
+  /// whether its mode has a band or not), its bar, its heads with room
+  /// round them. The main page gives what is left to the gaps.
+  static const double height =
+      4 + 8 + ModeLook.bandHeight + barHeight + headSize + 2 * paperRoom;
+
+  /// A door with no band on its bar (the detective's, without its hat
+  /// since 2026-12-04, "Everywhere in Detective"; APP-UX-015) has a thin
+  /// brass rule this thick along the foot of its title, so that its top
+  /// does not look unfinished beside the roof and the snow.
+  static const double rule = 2;
 
   @override
   State<ModeDoor> createState() => _ModeDoorState();
@@ -78,7 +102,7 @@ class _ModeDoorState extends State<ModeDoor> {
           if (look.band > 0)
             SizedBox(
               height: look.band,
-              child: BarOrnaments(look: look),
+              child: BarOrnaments(look: look, rimTop: ModeDoor.rimTop),
             ),
           SizedBox(
             height: ModeDoor.barHeight,
@@ -92,6 +116,15 @@ class _ModeDoorState extends State<ModeDoor> {
               ),
             ),
           ),
+          if (look.band <= 0)
+            Padding(
+              key: const ValueKey<String>('door-rule'),
+              padding: const EdgeInsets.fromLTRB(14, 0, 14, 6),
+              child: Container(
+                height: ModeDoor.rule,
+                color: StyleColours.brass,
+              ),
+            ),
         ],
       ),
     );
@@ -107,13 +140,18 @@ class _ModeDoorState extends State<ModeDoor> {
             child: FittedBox(
               fit: BoxFit.scaleDown,
               child: Padding(
-                padding: const EdgeInsets.all(8),
+                padding: const EdgeInsets.symmetric(
+                  horizontal: 8,
+                  vertical: ModeDoor.paperRoom,
+                ),
                 child: Row(
                   mainAxisSize: MainAxisSize.min,
                   children: <Widget>[
                     for (final image in drawn)
                       Padding(
-                        padding: const EdgeInsets.symmetric(horizontal: 6),
+                        padding: const EdgeInsets.symmetric(
+                          horizontal: ModeDoor.headGap / 2,
+                        ),
                         child: RawImage(
                           image: image,
                           width: ModeDoor.headSize,

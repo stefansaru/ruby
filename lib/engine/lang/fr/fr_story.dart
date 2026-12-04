@@ -219,6 +219,36 @@ mixin FrHints on WordingBase, FrCommon, FrStatements, FrStory {
     '${piece(c, person, mode)}.',
   );
 
+  /// « La case **colonne 6, ligne 2** est à côté d'une ..., donc **Anna**
+  /// ne peut pas y être. » (GEN-068, 2026-12-04; agent draft.)
+  @override
+  String hintSquareOut(
+    CaseDef c,
+    int person,
+    int cell,
+    CellTest test,
+    bool holds,
+    Mode mode,
+  ) {
+    final what =
+      phrase(c, test, neg: holds ? FrNeg.none : FrNeg.pas, now: true);
+    return frTypo(
+      'La case **${square(c, cell)}** $what, donc '
+      '${piece(c, person, mode)} ne peut pas y être.',
+    );
+  }
+
+  /// « La case **colonne 5, ligne 2** a une ... : être dessus n'est pas
+  /// être à côté. » (GEN-068, 2026-12-04; agent draft.)
+  @override
+  String hintOnNotBeside(CaseDef c, int cell, int kind, Mode mode) {
+    final what = stripLinks(phrase(c, OnKind(kind), now: true));
+    return frTypo(
+      "La case **${square(c, cell)}** $what : être **dessus** n'est pas "
+      'être **à côté**.',
+    );
+  }
+
   @override
   String hintTakeOff(CaseDef c, int person, Mode mode) {
     final plural =

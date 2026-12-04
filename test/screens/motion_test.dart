@@ -1,0 +1,373 @@
+// The motions of phase 1 (owner, 2026-12-04, night; APP-UX-020): the
+// doors land, a door opens into its list, a list's rows slide in; and the
+// main page's doors spread to fill it (APP-UX-017), the detective without
+// its hat (APP-UX-015). Frames at 360x780 are written when RUBY_SHOTS names
+// a folder:
+//
+//   RUBY_SHOTS=output/shots/anim_1204 flutter test test/screens/motion_test.dart
+import 'dart:io';
+import 'dart:ui' as ui;
+
+import 'package:flutter/material.dart';
+import 'package:flutter/rendering.dart';
+import 'package:flutter_test/flutter_test.dart';
+import 'package:ruby/engine/tier.dart';
+import 'package:ruby/engine/wording.dart';
+import 'package:ruby/main.dart';
+import 'package:ruby/screens/home_screen.dart';
+import 'package:ruby/services/progress.dart';
+import 'package:ruby/services/sounds.dart';
+import 'package:ruby/services/store.dart';
+import 'package:ruby/widgets/art.dart';
+import 'package:ruby/widgets/door_route.dart';
+import 'package:ruby/widgets/mode_door.dart';
+import 'package:ruby/widgets/motion.dart';
+import 'package:ruby/widgets/ui_art.dart';
+
+import '../support/doors.dart';
+import '../support/fonts.dart';
+
+final GlobalKey _boundary = GlobalKey();
+final String? _dir = Platform.environment['RUBY_SHOTS'];
+
+class _Heard implements SoundPlayer {
+  final List<String> paths = <String>[];
+
+  @override
+  Future<void> play(String path, {double volume = 1}) async => paths.add(path);
+}
+
+void _phone(WidgetTester tester, Size logical, {bool still = false}) {
+  tester.view.physicalSize = logical * 3;
+  tester.view.devicePixelRatio = 3;
+  addTearDown(tester.view.reset);
+  if (still) {
+    tester.platformDispatcher.accessibilityFeaturesTestValue =
+        const FakeAccessibilityFeatures(disableAnimations: true);
+    addTearDown(tester.platformDispatcher.clearAccessibilityFeaturesTestValue);
+  }
+}
+
+Future<void> _save(WidgetTester tester, String name) async {
+  final dir = _dir;
+  if (dir == null) return;
+  await tester.runAsync(() async {
+    final boundary =
+        _boundary.currentContext!.findRenderObject()! as RenderRepaintBoundary;
+    final image = await boundary.toImage(pixelRatio: 3);
+    final bytes = await image.toByteData(format: ui.ImageByteFormat.png);
+    File('$dir/$name.png')
+      ..createSync(recursive: true)
+      ..writeAsBytesSync(bytes!.buffer.asUint8List());
+  });
+}
+
+Future<void> _app(WidgetTester tester, {bool art = false}) async {
+  if (art) {
+    await tester.runAsync(Art.load);
+    if (_dir != null) await loadGameFonts(tester);
+    addTearDown(() => Art.loaded.value = null);
+  }
+  await tester.pumpWidget(
+    RepaintBoundary(key: _boundary, child: const DetectiveSudokuApp()),
+  );
+}
+
+/// How far the door of [mode] is drawn from its place.
+Offset _doorShift(WidgetTester tester, Mode mode) => tester
+    .widget<PaintShift>(
+      find.ancestor(of: door(mode), matching: find.byType(PaintShift)).first,
+    )
+    .shift;
+
+/// How far each row of the list on show is drawn from its place.
+List<Offset> _rowShifts(WidgetTester tester) => <Offset>[
+  for (final e
+      in find
+          .descendant(
+            of: find.byType(SlideInRows),
+            matching: find.byType(PaintShift),
+          )
+          .evaluate())
+    (e.widget as PaintShift).shift,
+];
+
+/// The doors' pops heard so far.
+int _pops(_Heard heard) =>
+    heard.paths.where((String p) => p.contains('door_land')).length;
+
+void main() {
+  late _Heard heard;
+
+  setUp(() async {
+    Progress.init(MemoryStore());
+    heard = _Heard();
+    Sounds.player = heard;
+    await Sounds.load(
+      assets: <String>[
+        for (final sfx in Sfx.values) '${Sounds.folder}${sfx.file}.wav',
+      ],
+    );
+    HomeScreen.landingSeed = 7;
+  });
+
+  tearDown(Sounds.reset);
+
+  test('APP-UX-020 the timings are within the bounds: doors in by 1 s, '
+      'rows by 400 ms, a door opens in 400 ms at most', () {
+    expect(
+      HomeScreen.landingTotal,
+      lessThanOrEqualTo(const Duration(seconds: 1)),
+    );
+    expect(
+      DoorRoute.opening,
+      lessThanOrEqualTo(const Duration(milliseconds: 400)),
+    );
+    expect(
+      DoorRoute.closing,
+      lessThanOrEqualTo(const Duration(milliseconds: 400)),
+    );
+    expect(SlideInRows.total, const Duration(milliseconds: 400));
+    for (var i = 0; i < HomeScreen.doors.length; i++) {
+      expect(HomeScreen.landing(i, 0), 1, reason: 'door $i starts away');
+      expect(HomeScreen.landing(i, 1), closeTo(0, 1e-9), reason: 'door $i');
+      expect(HomeScreen.landedAt(i), lessThan(1));
+    }
+    // The settle: a door runs a little past its place, never far.
+    final least = <double>[
+      for (var t = 0.0; t <= 1; t += 0.01) HomeScreen.landing(2, t),
+    ].reduce((double a, double b) => a < b ? a : b);
+    expect(least, lessThan(0));
+    expect(least, greaterThan(-0.06));
+    // Every row in by the end; the first ones one after the other.
+    for (var i = 0; i < 40; i++) {
+      expect(SlideInRows.progress(i, 1), 1, reason: 'row $i');
+    }
+    expect(
+      SlideInRows.progress(0, 0.1),
+      greaterThan(SlideInRows.progress(1, 0.1)),
+    );
+    // The sides: fixed by the seed, both sides among many launches.
+    expect(HomeScreen.landingSides(7), HomeScreen.landingSides(7));
+    final seen = <int>{
+      for (var seed = 0; seed < 20; seed++) ...HomeScreen.landingSides(seed),
+    };
+    expect(seen, <int>{-1, 1});
+  });
+
+  testWidgets('APP-UX-020 the doors land from their sides, one after the '
+      'other, with a pop each, all in by 1 s; frames with RUBY_SHOTS', (
+    tester,
+  ) async {
+    _phone(tester, const Size(360, 780));
+    await _app(tester, art: true);
+    final sides = HomeScreen.landingSides(HomeScreen.landingSeed);
+    // The first frame: every door away, on its own side.
+    for (final (int i, Mode mode) in HomeScreen.doors.indexed) {
+      final dx = _doorShift(tester, mode).dx;
+      expect(dx.sign, sides[i], reason: mode.name);
+      expect(dx.abs(), greaterThanOrEqualTo(360), reason: mode.name);
+    }
+    await _save(tester, 'doors_0_start');
+    // The landing starts after the first frame; its clock with the next.
+    await tester.pump();
+    await tester.pump(const Duration(milliseconds: 300));
+    await _save(tester, 'doors_1_300ms');
+    await tester.pump(const Duration(milliseconds: 250));
+    await _save(tester, 'doors_2_550ms');
+    // The first door is in (or settling), the last still on its way.
+    expect(_doorShift(tester, Mode.detective).dx.abs(), lessThan(30));
+    expect(_doorShift(tester, Mode.christmas).dx.abs(), greaterThan(30));
+    await tester.pump(const Duration(milliseconds: 450));
+    await _save(tester, 'doors_3_end');
+    for (final mode in HomeScreen.doors) {
+      expect(_doorShift(tester, mode), Offset.zero, reason: mode.name);
+    }
+    expect(_pops(heard), HomeScreen.doors.length);
+    await tester.pumpAndSettle();
+    expect(_pops(heard), HomeScreen.doors.length, reason: 'once per page');
+  });
+
+  testWidgets('APP-UX-020 a tap during the landing finishes it and still '
+      'opens the door it touched, where the door will land', (tester) async {
+    _phone(tester, const Size(360, 780));
+    await _app(tester);
+    await tester.pump();
+    await tester.pump(const Duration(milliseconds: 50));
+    // The Christmas door is still off the screen, but touched in its place.
+    expect(_doorShift(tester, Mode.christmas).dx.abs(), greaterThan(300));
+    await tester.tap(door(Mode.christmas));
+    await tester.pump();
+    for (final mode in HomeScreen.doors) {
+      expect(_doorShift(tester, mode), Offset.zero, reason: mode.name);
+    }
+    expect(_pops(heard), 0, reason: 'nothing was seen landing');
+    await tester.pumpAndSettle();
+    expect(find.byType(ModeListScreen), findsOneWidget);
+    expect(Progress.mode.value, Mode.christmas);
+  });
+
+  testWidgets('APP-UX-020 a door opens into its list and Back closes it '
+      'into the door; the rows slide in by 400 ms, a tap finishes them; '
+      'frames with RUBY_SHOTS', (tester) async {
+    _phone(tester, const Size(360, 780));
+    await _app(tester, art: true);
+    await tester.pumpAndSettle();
+    final from = tester.getRect(door(Mode.cat));
+    await tester.tap(door(Mode.cat));
+    await tester.pump();
+    await tester.pump();
+    final route = ModalRoute.of(tester.element(find.byType(ModeListScreen)))!;
+    expect(route, isA<DoorRoute<void>>());
+    expect((route as DoorRoute<void>).from, from);
+    await _save(tester, 'open_0_start');
+    await tester.pump(const Duration(milliseconds: 100));
+    await _save(tester, 'open_1_100ms');
+    await tester.pump(const Duration(milliseconds: 100));
+    await _save(tester, 'open_2_200ms');
+    // The rows are on their way while the door opens.
+    expect(_rowShifts(tester).any((Offset o) => o.dx > 0), isTrue);
+    await tester.pump(const Duration(milliseconds: 120));
+    await _save(tester, 'open_3_320ms');
+    // A frame more: the rows' clock starts on the first frame the list
+    // is drawn.
+    await tester.pump(const Duration(milliseconds: 100));
+    // 400 ms: the door open, every row in.
+    expect(route.animation!.isCompleted, isTrue);
+    expect(_rowShifts(tester), everyElement(Offset.zero));
+    await tester.pumpAndSettle();
+    await _save(tester, 'open_4_end');
+
+    // Another tab: its rows slide in again; a tap finishes them and still
+    // goes where it went.
+    await tester.tap(find.text(tierLabel(Tier.tutorial)).first);
+    await tester.pump();
+    await tester.pump(const Duration(milliseconds: 330));
+    await _save(tester, 'rows_0_tab');
+    await tester.pump(const Duration(milliseconds: 40));
+    await _save(tester, 'rows_1_tab_40ms');
+    expect(_rowShifts(tester).any((Offset o) => o.dx > 0), isTrue);
+    final rows = find.descendant(
+      of: find.byType(SlideInRows),
+      matching: find.byType(ListTile),
+    );
+    await tester.tap(rows.at(1));
+    await tester.pump();
+    expect(_rowShifts(tester), everyElement(Offset.zero));
+    await tester.pumpAndSettle();
+    expect(find.byType(ModeListScreen), findsNothing, reason: 'a case opened');
+    await tester.pageBack();
+    await tester.pumpAndSettle();
+
+    // Back: the list closes into the door.
+    await tester.pageBack();
+    await tester.pump();
+    await tester.pump(const Duration(milliseconds: 140));
+    await _save(tester, 'close_0_140ms');
+    await tester.pumpAndSettle();
+    expect(find.byType(ModeListScreen), findsNothing);
+    await _save(tester, 'close_1_end');
+    // The doors did not land again.
+    for (final mode in HomeScreen.doors) {
+      expect(_doorShift(tester, mode), Offset.zero, reason: mode.name);
+    }
+  });
+
+  testWidgets('APP-UX-020 with reduced motion the doors, a door opening '
+      'and a list are at their end on the first frame, and no pop plays; '
+      'frames with RUBY_SHOTS', (tester) async {
+    _phone(tester, const Size(360, 780), still: true);
+    await _app(tester, art: true);
+    for (final mode in HomeScreen.doors) {
+      expect(_doorShift(tester, mode), Offset.zero, reason: mode.name);
+    }
+    await _save(tester, 'still_0_main');
+    await tester.tap(door(Mode.detective));
+    await tester.pump();
+    await tester.pump();
+    final route = ModalRoute.of(tester.element(find.byType(ModeListScreen)))!;
+    expect(route.animation!.isCompleted, isTrue);
+    expect(route.transitionDuration, Duration.zero);
+    // The rows in their places: none drawn away from it.
+    expect(find.byType(ListTile), findsWidgets);
+    expect(_rowShifts(tester), everyElement(Offset.zero));
+    await _save(tester, 'still_1_list');
+    await tester.pumpAndSettle();
+    expect(_pops(heard), 0);
+  });
+
+  testWidgets('APP-UX-017 the doors spread to fill the page: equal gaps of '
+      'at least 28, the first at the top and the last at the foot; on a '
+      'short phone they shrink and nothing scrolls', (tester) async {
+    for (final logical in <Size>[
+      const Size(360, 780),
+      const Size(411, 914),
+      const Size(360, 560),
+    ]) {
+      _phone(tester, logical);
+      Progress.init(MemoryStore());
+      await tester.pumpWidget(DetectiveSudokuApp(key: ValueKey<Size>(logical)));
+      await tester.pumpAndSettle();
+      expect(tester.takeException(), isNull, reason: '$logical');
+      final rects = <Rect>[
+        for (final mode in HomeScreen.doors) tester.getRect(door(mode)),
+      ];
+      final gaps = <double>[
+        for (var i = 1; i < rects.length; i++)
+          rects[i].top - rects[i - 1].bottom,
+      ];
+      expect(gaps.first, closeTo(gaps.last, 0.01), reason: '$logical');
+      expect(gaps.first, greaterThanOrEqualTo(HomeScreen.doorGap));
+      final body = tester.getRect(find.byType(LayoutBuilder).first);
+      expect(rects.first.top, closeTo(body.top, 0.01));
+      expect(rects.last.bottom, closeTo(body.bottom, 0.01));
+      expect(rects.last.bottom, lessThanOrEqualTo(logical.height));
+      if (logical.height >= 780) {
+        // The doors at their own height; the gap far over the 28 of before.
+        expect(rects.first.height, ModeDoor.height, reason: '$logical');
+        expect(gaps.first, greaterThan(1.5 * HomeScreen.doorGap));
+      } else {
+        expect(rects.first.height, lessThan(ModeDoor.height));
+      }
+    }
+    expect(HomeScreen.spread(1000).gap, (1000 - 3 * ModeDoor.height) / 2);
+    expect(HomeScreen.spread(300).gap, HomeScreen.doorGap);
+  });
+
+  testWidgets('APP-UX-015 no hat in Detective: no band on its list or its '
+      'door, the door has its brass rule; the others keep their tops', (
+    tester,
+  ) async {
+    _phone(tester, const Size(360, 780));
+    await _app(tester, art: true);
+    await tester.pumpAndSettle();
+    expect(lookFor(Mode.detective, Art.loaded.value).band, 0);
+    expect(lookFor(Mode.cat, Art.loaded.value).band, greaterThan(0));
+    expect(
+      find.descendant(
+        of: door(Mode.detective),
+        matching: find.byKey(const ValueKey<String>('door-rule')),
+      ),
+      findsOneWidget,
+    );
+    for (final mode in <Mode>[Mode.cat, Mode.christmas]) {
+      expect(
+        find.descendant(
+          of: door(mode),
+          matching: find.byKey(const ValueKey<String>('door-rule')),
+        ),
+        findsNothing,
+      );
+    }
+    // The main page's bar and the detective list's bar start straight.
+    final bar = tester.widget<PixelAppBar>(find.byType(PixelAppBar).first);
+    expect(bar.preferredSize.height, kToolbarHeight);
+    await openDoor(tester, Mode.detective);
+    final listBar = tester.widget<PixelAppBar>(find.byType(PixelAppBar).last);
+    expect(
+      listBar.preferredSize.height,
+      kToolbarHeight + listBar.bottom!.preferredSize.height,
+    );
+    await _save(tester, 'detective_list');
+  });
+}

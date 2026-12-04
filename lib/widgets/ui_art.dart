@@ -54,10 +54,12 @@ abstract final class UiArt {
   static const String soundOff = 'icon_sound_off';
   static const String soundOn = 'icon_sound_on';
 
-  /// Not drawn yet (2026-12-03): Material's vibration icon stands in.
+  /// The menu's vibration entry, on and off (APP-UX-018; drawn 2026-12-04).
   static const String vibration = 'icon_vibration';
+  static const String vibrationOff = 'icon_vibration_off';
 
-  /// Not drawn yet (2026-12-02): `PixelUndo` stands in.
+  /// The case bar's undo arrow (APP-GAM-005; drawn 2026-12-04); `PixelUndo`
+  /// stands in while the art is not loaded.
   static const String undo = 'icon_undo';
   static const String zoomReset = 'icon_zoom_reset';
 
@@ -121,11 +123,12 @@ abstract final class UiArt {
   /// edges stay hard at the scale above.
   static const FilterQuality panelFilter = FilterQuality.none;
 
-  /// How the icons and marks are sampled: they are drawn at sizes that are
-  /// not whole fractions of their 128 pixels (24, 28, 32 logical pixels),
-  /// where the nearest pixel drops lines of the outline; a smoothed
-  /// shrink keeps every line (decided by looking, 2026-12-01).
-  static const FilterQuality iconFilter = FilterQuality.medium;
+  /// How the icons and marks are sampled: the nearest pixel, like the
+  /// grid's drawings ([artFilter]; owner, 2026-12-04, problem 65: "Yes,
+  /// crisp"; APP-UX-019). From 2026-12-01 until then smoothed (medium):
+  /// they are drawn at sizes that are not whole fractions of their 128
+  /// pixels, where the nearest pixel can drop a line of the outline.
+  static const FilterQuality iconFilter = artFilter;
 
   /// The ink of text on the pale panels and on paper, and the cream of
   /// text and icons on the dark bar.
@@ -669,6 +672,11 @@ ModeLook lookFor(Mode mode, Art? art) {
   final look = ModeLook.named(mode.name);
   final drawn =
       topOf(art, look) != null ||
+      // A striped band of the bar's own face for the detective's hat (owner,
+      // 2026-12-04: "C Deep mode colour", no plaid).
+      (look.stripe != null &&
+          look.mark != null &&
+          art?.ui_(look.mark!) != null) ||
       OrnamentSpot.values.any(
         (OrnamentSpot s) => s.onBar && ornamentAt(art, look, s) != null,
       );
@@ -706,10 +714,19 @@ const double barOrnamentScale = 1 / 4;
 /// glass in its middle), or Christmas's snow, which also covers the
 /// [above] pixels over the band (the phone's own bar).
 class BarOrnaments extends StatelessWidget {
-  const BarOrnaments({required this.look, this.above = 0, super.key});
+  const BarOrnaments({
+    required this.look,
+    this.above = 0,
+    this.rimTop = 0,
+    super.key,
+  });
 
   final ModeLook look;
   final double above;
+
+  /// The panel's top rim inside the band (on a door, whose band is the top
+  /// of its panel): a stripe across the band starts under it.
+  final double rimTop;
 
   @override
   Widget build(BuildContext context) => ValueListenableBuilder<Art?>(
@@ -726,9 +743,11 @@ class BarOrnaments extends StatelessWidget {
             key: const ValueKey<String>('bar-ornaments'),
             painter: _BarOrnamentPainter(
               top: top,
-              mark: top == null || look.mark == null
+              mark: (top == null && look.stripe == null) || look.mark == null
                   ? null
                   : art?.ui_(look.mark!),
+              stripe: look.stripe,
+              rimTop: rimTop,
               markBox: look.mark == null ? null : art?.opaqueBox(look.mark!),
               snow: look.snow,
               snowFrom: snowFrom,
@@ -757,11 +776,25 @@ const Color snowWhite = Color(0xFFE6FBF7);
 
 /// Where the drawn part [box] of a look's mark (the detective's hat and
 /// glass) lies on a band of [band]'s size: [ModeLook.markHeight] of its
-/// height, in its middle (owner, 2026-12-03; APP-UX-015).
+/// height, in its middle across, standing on its foot and rising over its
+/// top (owner, 2026-12-04, problem 64: "the detective hat is still too
+/// small"; APP-UX-015).
 Rect markRect(Size band, Rect box) {
   final h = band.height * ModeLook.markHeight;
   final w = box.width * h / box.height;
-  return Rect.fromLTWH((band.width - w) / 2, (band.height - h) / 2, w, h);
+  return Rect.fromLTWH((band.width - w) / 2, band.height - h, w, h);
+}
+
+/// Where the peeking cat lies on a band of [band]'s size under the roof
+/// strip, its drawing being [size] (owner, 2026-12-04, problem 64:
+/// on the roof, not at its base): [ModeLook.peekHeight] of the band tall,
+/// in its middle across, its foot [ModeLook.ridge] of the band below its
+/// top, behind the ridge tiles, so that it peeks over the roof's top edge.
+Rect peekRect(Size band, Size size) {
+  final h = band.height * ModeLook.peekHeight;
+  final w = size.width * h / size.height;
+  final foot = band.height * ModeLook.ridge;
+  return Rect.fromLTWH((band.width - w) / 2, foot - h, w, h);
 }
 
 class _BarOrnamentPainter extends CustomPainter {
@@ -776,10 +809,22 @@ class _BarOrnamentPainter extends CustomPainter {
     this.garland,
     this.left,
     this.middle,
+    this.stripe,
+    this.rimTop = 0,
   });
 
   final ui.Image? top;
   final ui.Image? mark;
+
+  /// A quiet stripe across a band that has no drawn top, under the panel's
+  /// top rim [rimTop] (the detective's, owner, 2026-12-04: "C Deep mode
+  /// colour"), and the width of a stripe and of its gap.
+  final Color? stripe;
+  final double rimTop;
+  static const double stripeWidth = 4;
+
+  /// The panel's side rims, where no stripe goes.
+  static const double rimSide = 19 * UiArt.panelScale;
 
   /// The drawn part of [mark] (its opaque box), or null for all of it.
   final Rect? markBox;
@@ -815,20 +860,59 @@ class _BarOrnamentPainter extends CustomPainter {
     Rect whole(ui.Image image) =>
         Rect.fromLTWH(0, 0, image.width.toDouble(), image.height.toDouble());
     final top = this.top;
-    // Nothing past the band's ends (the last whole piece of a strip).
+    // Nothing past the band's ends (the last whole piece of a strip); over
+    // its top, the phone's own bar, or the room for what rises from it
+    // (the hat, the cat on the roof; owner, 2026-12-04).
     canvas
       ..save()
-      ..clipRect(Rect.fromLTRB(0, -above, size.width, size.height));
+      ..clipRect(
+        Rect.fromLTRB(
+          0,
+          -math.max(above, ModeLook.rise),
+          size.width,
+          size.height,
+        ),
+      );
     // Christmas: snow from the top of the phone's bar to under the
     // garland's wire; the others: the band.
     final topRect = snow
         ? Rect.fromLTRB(0, -above, size.width, size.height * ModeLook.snowDepth)
         : Offset.zero & size;
-    if (top != null) {
-      _repeat(canvas, top, topRect, paint);
+    // A quiet stripe, a step lighter than the bar, across a band that has
+    // no drawn top (owner, 2026-12-04: no plaid).
+    if (stripe case final Color c when top == null) {
+      final fill = Paint()..color = c;
+      for (var x = rimSide; x < size.width - rimSide; x += 2 * stripeWidth) {
+        canvas.drawRect(
+          Rect.fromLTRB(
+            x,
+            rimTop,
+            math.min(x + stripeWidth, size.width - rimSide),
+            size.height,
+          ),
+          fill,
+        );
+      }
+    }
+    // The cat on the roof: behind the ridge, so drawn before the roof,
+    // its foot under the ridge tiles (owner, 2026-12-04, problem 64).
+    final onRoof = top != null && !snow;
+    if (onRoof) {
+      if (middle case (final ui.Image image, _)) {
+        canvas.drawImageRect(
+          image,
+          whole(image),
+          peekRect(size, Size(image.width.toDouble(), image.height.toDouble())),
+          paint,
+        );
+      }
+    }
+    if (top != null) _repeat(canvas, top, topRect, paint);
+    if (top != null || mark != null) {
       // The detective's hat and glass, in the middle of the band: their
-      // drawn part nine tenths of its height (owner, 2026-12-03: "Detective
-      // hat too small"), not the whole file, which is mostly air.
+      // drawn part half as tall again as the band, standing on its foot
+      // (owner, 2026-12-04: "the detective hat is still too small"), not
+      // the whole file, which is mostly air.
       if (mark case final ui.Image m) {
         final from = markBox ?? whole(m);
         canvas.drawImageRect(m, from, markRect(size, from), paint);
@@ -906,7 +990,7 @@ class _BarOrnamentPainter extends CustomPainter {
     }
 
     piece(left, (double w) => 6);
-    piece(middle, (double w) => (size.width - w) / 2);
+    if (!onRoof) piece(middle, (double w) => (size.width - w) / 2);
     canvas.restore();
   }
 
@@ -915,6 +999,8 @@ class _BarOrnamentPainter extends CustomPainter {
       old.top != top ||
       old.mark != mark ||
       old.markBox != markBox ||
+      old.stripe != stripe ||
+      old.rimTop != rimTop ||
       old.snow != snow ||
       old.snowFrom != snowFrom ||
       old.above != above ||
@@ -1104,6 +1190,20 @@ class _TabFace extends StatelessWidget {
   }
 }
 
+/// The size of the solved stamp at [p] of its landing (APP-UX-020): it
+/// slams down from 1.8 times its size, faster and faster, to a little
+/// under it as it hits (at three quarters), and springs back to 1.
+double stampSlam(double p) {
+  const hit = 0.75;
+  if (p >= 1) return 1;
+  if (p < hit) {
+    final q = Curves.easeInCubic.transform(p / hit);
+    return 1.8 - (1.8 - 0.92) * q;
+  }
+  final q = (p - hit) / (1 - hit);
+  return 0.92 + 0.08 * Curves.easeOutBack.transform(q).clamp(0.0, 1.2);
+}
+
 /// The top of the solved card: the rosette and the green stamp with
 /// [text] written over it at the stamp's tilt. When it first shows, the
 /// stamp lands and the star burst plays once; with the device's animations
@@ -1192,8 +1292,10 @@ class _SolvedStampState extends State<SolvedStamp>
                   UiArt.stampLands.inMilliseconds /
                   play.duration!.inMilliseconds;
               final p = quiet ? 1.0 : math.min(1, t / lands).toDouble();
-              // Lands from a little larger, as a stamp pressed down.
-              final scale = 1 + 0.6 * (1 - Curves.easeOutCubic.transform(p));
+              // Slams down (owner, 2026-12-04, night: "Solved
+              // celebration"; APP-UX-020): from larger, faster and faster,
+              // a little past its size as it hits, and back.
+              final scale = stampSlam(p);
               final frame = _frame(t);
               final burst = frame < 0 ? null : art?.ui_(UiArt.burst[frame]);
               return SizedBox.fromSize(
@@ -1203,7 +1305,7 @@ class _SolvedStampState extends State<SolvedStamp>
                   alignment: Alignment.center,
                   children: <Widget>[
                     Opacity(
-                      opacity: p,
+                      opacity: math.min(1, p * 3),
                       child: Transform.scale(
                         scale: scale,
                         child: Stack(

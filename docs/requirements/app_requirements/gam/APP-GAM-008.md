@@ -154,6 +154,10 @@ A newcomer has five minutes and will not read a rules page. Competitors that int
   the strip: lesson 13 step 4 showed only row 4 while naming the Hall and a corner;
   lesson 2 step 8 hid Bea's red piece; lessons 1, 6, 7, 8, 9, 12, 15 likewise. Checked
   for every step of every lesson in every story at 360 x 780 and 411 x 914.
+  2026-12-04: when Close moved to its own row at the top of the hint bar (owner,
+  problem 69), lesson 2's "Place Carl" (map and bar lit) was cut by the bottom of a
+  360 x 780 screen by about 10 pixels; the bar of a lesson's last hint step now leaves
+  out its row of buttons, in which nothing can be pressed there (docs/features/Hints.md).
 - [x] **A4. The solved card's tips fit or scroll with a clear cue, never cut half a
   line.** When the tips do not fit, the box that shows them ends at the bottom of the
   last whole line that fits, and under it the drawn arrow points down while more is

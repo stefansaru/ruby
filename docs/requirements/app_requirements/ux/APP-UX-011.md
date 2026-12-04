@@ -18,6 +18,7 @@ The game has short sound effects in a "low-bitrate vintage computer style" and n
 - **`magnifier_out`** (owner, 2026-12-03: "Find a use for it": it plays when the idle magnifying glass, after five idle seconds, hides again): heard when the player's act takes the waiting glass away (APP-GAM-016); not when the glass goes to the find of a solved case.
 - **Each effect has its own volume** (`Sfx.volume`, a share of its file's loudness, 1 unless said): **"right" plays at 0.8**, every other effect at 1 (owner, 2026-12-03, problem 64: "The 'right' sound at 80% of its loudness; only that one"). The volume is given to the player, never by encoding the file again, so that a new file the owner drops in keeps the same balance.
 - Each effect that answers a touch also names its buzz (APP-UX-018); the buzz comes with the sound off too.
+- **Three more for the motions** (owner, 2026-12-04, night: "maybe we would need a new popping sound"; APP-UX-020): `door_land` (at 0.7), `board_land` (at 0.5) and `sparkle`, thirty in all; silent until the owner drops their files in (prompts 28 to 30 of `output/prompts/sfx_prompts.txt`).
 
 ## Why
 Owner, 2026-12-01: sound effects "in a low-bitrate vintage computer style", the fuller set, no music. The owner makes the files later (ElevenLabs, from the prompts in `output/prompts/sfx_prompts.txt`) and saves them in `sounds/` at the root of the repository; `py -3 tool/convert_sounds.py` turns them into the game's files. The plumbing is built first so that the sounds only need dropping in.
@@ -34,7 +35,8 @@ Owner, 2026-12-01: sound effects "in a low-bitrate vintage computer style", the 
 - [x] Each thing the player does on the case screen is heard once, with a player that only writes down what it is asked (`test/services/sounds_test.dart`)
 - [x] `magnifier_out` plays when the idle magnifying glass (APP-GAM-016) hides again because the player acts, and not when the glass goes to the find (owner, 2026-12-03: "Find a use for it"; `test/screens/magnifier_test.dart`)
 - [x] The switch is in the menu, saved and restored
-- [x] "right" at 0.8 of its loudness, every other effect at 1 (`test/services/sounds_test.dart`, 2026-12-03)
+- [x] "right" at 0.8 of its loudness, every other effect at 1 (`test/services/sounds_test.dart`, 2026-12-03); since 2026-12-04 the motions' `door_land` at 0.7 and `board_land` at 0.5
+- [ ] The files of `door_land`, `board_land` and `sparkle` (owner, from the prompts)
 - [ ] "right" heard on a phone at its new loudness (TODO: next phone round)
 - [x] `audioplayers` is on the Licences page (it is in the build's licence registry: `NOTICES` of the release build names it)
 - [x] The audio context per platform: Android media stream (not the ringtone stream), iOS ambient; getting ready without audio is silence (`test/services/sounds_test.dart`, 2026-12-01)

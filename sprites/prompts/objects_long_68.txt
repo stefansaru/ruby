@@ -1,0 +1,58 @@
+Create ONE pixel-art sheet of four drawings of LARGE OBJECTS (CONTROL CONSOLE), each covering several squares of the map, for the game described below.
+
+ABOUT THE GAME
+
+These sprites are for "Ruby Detective Sudoku", a cosy mystery logic puzzle for phones. The screen shows a small map seen from above: a grid of square cells divided into named areas (Kitchen, Garden, Pond...) by thick walls. Objects stand on some cells. The player reads short clues ("She was beside a table", "He was on a chair") and places one token per row and column until only one square is left for the stolen ruby; whoever shared its area is the thief. The mood is a board game on a rainy afternoon: warm, tidy, friendly. Nothing is shown of the theft itself.
+
+In the game one cell is drawn 30-56 pixels wide, so everything must read instantly at that size, and the player must be able to tell at a glance WHICH object is on a cell, because the clues name objects.
+
+ART STYLE
+
+- Crisp, detailed pixel art at about 80 pixels per map square, clean hard edges, in the spirit of a classic 16-bit RPG.
+- Crisp square pixels, a dark 1-2 pixel outline, a limited warm palette, subtle pixel shading only.
+- No anti-aliasing, no blur, no gradients, no painterly rendering, no smooth vector edges, no 3D, no photorealism.
+- Hand-made look: simple shapes, a few well-chosen details, the same outline weight and the same light direction (from the top left) on every drawing.
+- Cosy and family-friendly: no blood, no weapons, no bodies, nothing frightening.
+
+WHAT THESE ARE FOR
+
+Most objects of the game fill one map cell. These are bigger: each covers TWO or THREE neighbouring cells. The game treats every cell of an object separately, so an object must be spread EVENLY over its cells: cut into squares, every square holds an equal part of it, no square is nearly empty, and each part still reads as part of that object when seen alone.
+
+HORIZONTAL AND VERTICAL ARE TWO DRAWINGS. An object can lie left to right in a room or run top to bottom. The game does NOT rotate pictures, so each direction is its own drawing. The VERTICAL drawing is the SAME object as the horizontal one, turned a quarter turn in the room and drawn again from the same camera, with the light still coming from the top left. It is NOT the horizontal picture rotated: anything seen from the front keeps a front face towards the bottom of the cell, and things lying on it stay upright.
+
+TWO VARIANTS. Each object is drawn in two variants, so that two rooms do not look the same. Both variants are the SAME KIND of thing, the same size and the same shape: the player must read the same word for both. They differ in colour and in one or two details, as listed.
+
+The object on this sheet is NEW, for the ENGINE of the train, a MODERN locomotive cab (owner, 2026-12-04: "the stove doesn't make sense to be inside the locomotive ... modern locomotive controls in 1 tile, several variants, display with joystick, some panel with buttons, a train driver chair"; and, of this object, owner, 2026-12-04: "Long control console"). It stands beside the train objects already drawn and must look as if it came from the same hand. Attach `objects_long_66` (the train's trunks, mail bags and bar) and `objects_long_42` (a kitchen worktop): THAT is the view wanted, the top seen from above with a low front face below it, the same chunky pixels, dark outline, flat shading, light from the top left and size of a square. Attach `objects_train_3` if it is made (the one-square control desks): this is their long brother along the window.
+
+THE VIEW. Each object says how it is seen. FROM STRAIGHT ABOVE is a flat plan view, with no front and no side face. FROM THE FRONT AND ABOVE is the view of the game's furniture: mostly the top, and below it a low front face. Keep to the view given for the object in all its drawings. No cast shadow under anything.
+
+THE OBJECTS
+
+- CONTROL CONSOLE - TWO squares in a line. The long DRIVER'S CONSOLE of a modern electric or diesel locomotive cab, seen FROM THE FRONT AND ABOVE like the kitchen worktop of `objects_long_42`: a long low desk running along the cab's front window, its sloping top seen from above and covered end to end with controls (two small dark screens with simple bright lines, rows of round coloured buttons, a few dials, a short joystick and a lever), a low plain front face below it. LYING, it is seen mostly from ABOVE: the tops fill the drawing and the front faces are a LOW strip below them; NOTHING stands up above the top, and the whole lying drawing is exactly TWICE as wide as it is tall (a front view of a tall pile is wrong: it leaves the ends of its squares bare). Its BACK is the front window: along the TOP edge when it lies left to right, along the LEFT edge when it runs top to bottom; the controls face the room. It blocks: nobody can be on it. NOT a steam engine's boiler or firebox (no coal, no pipes with steam), NOT an office desk with a keyboard, NOT the shop counter; no letters or numbers on any screen. NOTHING on it may look like a thing a case is about: no present or parcel with a ribbon, star, bell, mitten, candy cane, snow globe, stocking, wreath, toy train or drum; no mouse, kitten, fish or ball of wool; no ruby, wallet, crown, key, coin or pocket watch. NOT a sofa, NOT a double bed, NOT a rug, NOT a long wooden bench: the owner took those out of the train. IT BLOCKS ITS SQUARES, nobody can be on it: draw it DARKER, solid and heavy, its whole top taken up, so that there is plainly no room to stand. Variant 1: light grey with a dark grey top, blue screens, red and green buttons. Variant 2: dark blue-grey with a black top, green screens, yellow and red buttons.
+
+WHAT TO DRAW - 4 CELLS, LEFT TO RIGHT, ROW BY ROW
+
+Row 1: 1. CONTROL CONSOLE, VARIANT 1 (light grey with a dark grey top, blue screens, red and green buttons), HORIZONTAL: lying left to right over two squares, a wide drawing TWICE as wide as it is tall, filling the width of the cell; 2. CONTROL CONSOLE, VARIANT 1 (light grey with a dark grey top, blue screens, red and green buttons), VERTICAL: running top to bottom over two squares, a tall drawing TWICE as tall as it is wide, filling the height of the cell.
+Row 2: 3. CONTROL CONSOLE, VARIANT 2 (dark blue-grey with a black top, green screens, yellow and red buttons), HORIZONTAL: lying left to right over two squares, a wide drawing TWICE as wide as it is tall, filling the width of the cell; 4. CONTROL CONSOLE, VARIANT 2 (dark blue-grey with a black top, green screens, yellow and red buttons), VERTICAL: running top to bottom over two squares, a tall drawing TWICE as tall as it is wide, filling the height of the cell.
+
+SHEET LAYOUT - ONE IMAGE, 2 COLUMNS x 2 ROWS
+
+- ONE image with the aspect ratio 1:1, divided into EXACTLY 2 columns x 2 rows = 4 cells OF EQUAL SIZE: every column has the same width and every row the same height.
+- With this aspect ratio every cell is exactly square.
+- Draw the cell borders as THIN 1-PIXEL SOLID BLACK LINES (#000000) between all cells and around the outside edge, so every cell is a closed box.
+- The background inside every cell is plain solid WHITE (#FFFFFF). It is cut away afterwards, so draw NO floor, NO grass, NO shadow and NO scenery behind anything.
+- NO PURE WHITE INSIDE A DRAWING: white is cut away by colour. Use cream, pale grey or pale blue instead, and give every drawing a dark 1-2 pixel outline all the way round.
+- No text, labels, numbers or arrows anywhere on the image.
+- The cells are all of ONE size, and each holds ONE drawing, centred. What matters is that EACH DRAWING HAS ITS TRUE SHAPE (a lying drawing of two squares is twice as wide as tall, a corner piece is as wide as it is tall) and that all drawings are at one scale; a drawing is never stretched to the shape of its cell. NOTHING touches a grid line.
+- A HORIZONTAL drawing is a wide strip across the middle of its cell, reaching almost from the left side to the right side; the cell stays white above and below it. A VERTICAL drawing is a tall strip down the middle of its cell, reaching almost from top to bottom; the cell stays white to its left and right.
+- An object of two squares is exactly TWICE as long as it is thick, one of three squares exactly THREE TIMES. Cut into squares, every square holds an equal part of it.
+- All drawings on the sheet are at ONE scale: a square of an object is the same size in every cell.
+
+FINAL CHECK
+
+- 2 x 2 equal cells, thin black grid, white background, no pure white inside a drawing.
+- Horizontal drawings are wide strips, vertical drawings tall strips, of the right length for two or three squares.
+- A vertical drawing is the object turned and drawn again, not the horizontal picture rotated.
+- Variant 2 is the same kind of object as variant 1 in other colours.
+- What a person can be on is light and has a free flat place on every square; what blocks is darker and full.
+- No text, labels, numbers or arrows.

@@ -226,8 +226,11 @@ GAME = (
     "objects."
 )
 
+# The first line: "low-resolution retro" until 2026-12-04, when sheets kept coming back
+# at half the detail of the rest (owner: "Change it"; output/lowres_1204/list.md).
 STYLE = (
-    "- Crisp, low-resolution retro RPG pixel art, like a classic 16-bit game.\n"
+    "- Crisp, detailed pixel art at about 80 pixels per map square, clean hard edges, "
+    "in the spirit of a classic 16-bit RPG.\n"
     "- Crisp square pixels, a dark 1-2 pixel outline, a limited warm palette, subtle pixel shading only.\n"
     "- No anti-aliasing, no blur, no gradients, no painterly rendering, no smooth vector edges, no 3D, "
     "no photorealism.\n"
@@ -4897,6 +4900,20 @@ SFX = [
     ("detective_sting", 1.0, "a case is opened in the detective telling",
      "Two mysterious low notes, the second a little lower than the first, slow, with a "
      "slight vibrato, curious rather than scary."),
+    # The motions (owner, 2026-12-04, night: "maybe we would need a new
+    # popping sound"; APP-UX-020). Heard several in a row, so very soft and
+    # very short; played quieter still by the game (Sfx.volume).
+    ("door_land", 0.3, "a door of the main page lands in its place (three in a row, "
+     "one after the other)",
+     "One soft round low pop with a tiny bounce, a muffled thump of a small wooden "
+     "panel landing, pitch dropping slightly, very gentle."),
+    ("board_land", 0.2, "an object lands on its square while a new board is drawn "
+     "(up to a dozen in a row, quickly)",
+     "One tiny very soft pop, a single small bubble pop at a mid pitch, extremely "
+     "short and quiet, round, no click, no tail."),
+    ("sparkle", 0.7, "sparkles burst from the find when a case is solved",
+     "A light magical sparkle: a quick shimmer of five or six very high tiny notes "
+     "scattered upwards and fading, airy and twinkling, soft."),
 ]
 
 SFX_INTRO = """SOUND EFFECT PROMPTS (written by tool/write_sprite_prompts.py; docs/Sound.md)

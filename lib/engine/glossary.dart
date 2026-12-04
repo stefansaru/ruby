@@ -414,6 +414,30 @@ clue A samepos B''',
   return (name: rest.substring(at + 1), sit: rest.substring(0, at) == 'sit');
 }
 
+/// The squares of every object on the grids of [c] of the kind behind link
+/// [id] (APP-UX-004, owner 2026-12-04: the object whose card is up is
+/// ringed on the grid). Empty for a term's id, and for an object [c] does
+/// not have.
+Set<int> objectSquares(CaseDef c, String id) {
+  final object = objectOfLink(id);
+  if (object == null) return const <int>{};
+  return <int>{
+    for (final x in c.cells)
+      if (x.kind >= 0 && c.kinds[x.kind].name == object.name) x.index,
+  };
+}
+
+/// The link of the object on square [cell] of [c], whose card a long press
+/// there opens, or null for a square with no object or with one a person
+/// can be on (APP-UX-004, owner 2026-12-04: "Long press opens the card",
+/// then "Only blocking objects": on a chair, a bed, a towel the long press
+/// still puts a cross, APP-GAM-017).
+String? objectLinkAt(CaseDef c, int cell) {
+  final kind = c.cells[cell].kind;
+  if (kind < 0 || c.kinds[kind].canOccupy) return null;
+  return objectLinkOf(c.kinds[kind]);
+}
+
 /// The term with [id]; throws when there is none.
 Term termOf(String id) => glossary.firstWhere((Term t) => t.id == id);
 

@@ -77,6 +77,23 @@ class WalkStep {
     technique: technique,
   );
 
+  /// This step saying [text] instead (GEN-068: the squares it takes named).
+  WalkStep withText(String text) => WalkStep(
+    text: text,
+    cause: cause,
+    before: before,
+    removed: removed,
+    clue: clue,
+    lines: lines,
+    objects: objects,
+    others: others,
+    gone: gone,
+    squares: squares,
+    areas: areas,
+    spot: spot,
+    technique: technique,
+  );
+
   /// The sentence, with `**bold**` marks and its links to the glossary
   /// (`[[area|area]]`, marks.dart): what the hint bar shows, cut by
   /// `spansOf` (owner, 2026-12-02: "area" in a hint opens its card).
@@ -724,9 +741,53 @@ class _Walk {
       cell: cell ?? stopAt!,
       wrong: false,
       start: start,
-      steps: _oncePerSentence(out),
+      steps: <WalkStep>[for (final s in _oncePerSentence(out)) _explain(s)],
       closing: cell == null ? '' : words.hintOneLeft(c, p, mode),
     );
+  }
+
+  /// [s] with the squares it takes from [p] named and said why, when it
+  /// cites a statement about others, and with a square on an object of
+  /// the kind a "beside" statement speaks of said to be on it (GEN-068,
+  /// owner 2026-12-04, problem 69: "i do not understand how anna is
+  /// supposed to be there based only from the hints"). Added after the
+  /// steps are told, so that two steps of one statement are still one.
+  WalkStep _explain(WalkStep s) {
+    final i = s.clue;
+    if (i == null || i < 0 || i == lie) return s;
+    if (s.cause != WalkCause.solver && s.cause != WalkCause.ownStatement) {
+      return s;
+    }
+    final clue = c.clues[i];
+    if (clue is Negated) return s;
+    final test = _testOf(clue);
+    if (test == null) return s;
+    final extra = <String>[];
+    // The statement's own sentence is the reason for a statement about the
+    // person's own square; one about others needs the square said.
+    if (s.cause == WalkCause.solver &&
+        clue is! Is &&
+        s.removed.isNotEmpty &&
+        s.removed.length <= _namedAtMost) {
+      for (final x in s.removed.toList()..sort()) {
+        extra.add(words.hintSquareOut(c, p, x, test, test.test(c, x), mode));
+      }
+    }
+    final kind = _besideOf(test);
+    if (kind != null) {
+      final beside = BesideKind(kind);
+      final on = <int>[
+        for (final x in s.before.toList()..sort())
+          if (c.cells[x].kind == kind && !beside.test(c, x)) x,
+      ];
+      if (on.isNotEmpty && on.length <= _onAtMost) {
+        for (final x in on) {
+          extra.add(words.hintOnNotBeside(c, x, kind, mode));
+        }
+      }
+    }
+    if (extra.isEmpty) return s;
+    return s.withText('${s.marked} ${extra.join(' ')}');
   }
 
   /// The squares of people other than [p], and not placed, that [run]
@@ -788,6 +849,20 @@ List<WalkStep> _oncePerSentence(List<WalkStep> steps) {
   }
   return out;
 }
+
+/// The most squares a step names one by one (GEN-068): beyond that the
+/// struck marks say it better than a list.
+const _namedAtMost = 3;
+
+/// The most squares on an object a step says are not beside it (GEN-068).
+const _onAtMost = 2;
+
+/// The kind a test says "beside" of (plain, not "on exactly n sides").
+int? _besideOf(CellTest test) => switch (test) {
+  Not(:final CellTest inner) => _besideOf(inner),
+  BesideKind(:final int kind, exactly: null) => kind,
+  _ => null,
+};
 
 /// The test about a square a statement makes, when it makes one.
 CellTest? _testOf(Clue clue) => switch (clue) {

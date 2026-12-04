@@ -31,7 +31,8 @@ After a **wrong** placement the selection stays on the person just placed and th
 - a piece placed on its square swells and settles **twice** (0.7 s in all), and when the pulses end the list of cards scrolls to the card of the next person to place;
 - a piece placed on a wrong square swells and settles **once** (0.35 s); nothing scrolls;
 - the move that solves the case has the solved board's own slow pulse instead;
-- with the device's reduced motion (`MediaQuery.disableAnimations`) nothing swells, and after a right placement the list jumps to the next card at once (the agent's decision: the scroll is how the player finds the next person, not an ornament, so it stays; only its movement goes);
+- **it drops in** (owner, 2026-12-04, night: "Piece placement bounce"; APP-UX-020): during its first pulse the piece falls from a third of a square above, bounces a little and puffs dust from its foot; a piece on a wrong square then shakes. The pulses above are unchanged;
+- with the device's reduced motion (`MediaQuery.disableAnimations`) nothing swells, drops or shakes, and after a right placement the list jumps to the next card at once (the agent's decision: the scroll is how the player finds the next person, not an ornament, so it stays; only its movement goes);
 - while a lesson's walkthrough leads, the piece pulses but the list does not scroll: the step that follows scrolls the page to what it lights, and two scrolls at once would fight (the agent's decision).
 
 The crosses on squares nobody can use any more come **only from people who are placed right**: a wrong piece would cross out a row and a column that are in fact free.

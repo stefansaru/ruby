@@ -977,6 +977,58 @@ void main() {
     expect(both.object('barrel', 1), isNull);
   });
 
+  testWidgets('APP-UX-013 a one-square object drawn three times shows its '
+      'third drawing for variant 2 (TODO 228)', (WidgetTester tester) async {
+    await tester.runAsync(Art.load);
+    final art = Art.loaded.value!;
+    // The control desk of the modern Engine (2026-12-04): three drawings,
+    // all three different and all three shown.
+    final desks = <ui.Image?>[
+      for (var v = 0; v < 3; v++) art.object('control desk', v),
+    ];
+    expect(desks, everyElement(isNotNull));
+    expect(desks.toSet().length, 3);
+    expect(art.objectName('control desk', 2), 'objects/control_desk_3');
+    // Stand-ins: a kind with a third drawing, and one with two.
+    final one = art.object('chair')!;
+    final two = art.object('stool')!;
+    final three = art.object('table')!;
+    final some = Art(<String, ui.Image>{
+      'objects/hay_bale': one,
+      'objects/hay_bale_2': two,
+      'objects/hay_bale_3': three,
+      'objects/crate': one,
+      'objects/crate_2': two,
+    });
+    expect(some.object('hay bale', 2), same(three));
+    expect(some.object('hay bale', 1), same(two));
+    expect(some.object('crate', 2), same(one));
+    expect(some.object('crate', 3), same(two));
+  });
+
+  test('APP-UX-013 the kinds drawn three times are those with a third '
+      'drawing in the art (TODO 228)', () {
+    final third = <String>{
+      for (final f in Directory('assets/art/objects').listSync())
+        if (f.path.endsWith('_3.png'))
+          f.uri.pathSegments.last.replaceAll('_3.png', ''),
+    };
+    expect(third, <String>{
+      for (final k in oneSquareDrawings.keys) k.replaceAll(' ', '_'),
+    });
+    for (final k in oneSquareDrawings.keys) {
+      for (var n = 1; n <= oneSquareDrawings[k]!; n++) {
+        final file = n == 1 ? k : '${k}_$n';
+        expect(
+          File('assets/art/objects/${file.replaceAll(' ', '_')}.png')
+              .existsSync(),
+          isTrue,
+          reason: file,
+        );
+      }
+    }
+  });
+
   testWidgets('GEN-043 GEN-059 a thing is its own drawing or none, never '
       'the mouse; the mouse is lettered', (WidgetTester tester) async {
     await tester.runAsync(Art.load);

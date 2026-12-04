@@ -173,6 +173,14 @@ class Candidate {
   final Family family;
 }
 
+/// Whether [clue] counts people by a look: "the others with a hat", "every
+/// one with glasses" (GEN-042).
+bool countsLook(Clue clue) => switch (clue) {
+  Others(:final Selector who) ||
+  Group(:final Selector who) => who.trait != null,
+  _ => false,
+};
+
 /// Every statement that is true in [pos] and allowed in [tier].
 List<Candidate> listCandidates(CaseDef c, List<int> pos, Tier tier) {
   final out = <Candidate>[];
@@ -425,10 +433,21 @@ List<Candidate>? chooseClues(
     sortUses[x.family.sort] = (sortUses[x.family.sort] ?? 0) + 1;
   }
 
+  // At Christmas, from Hard on, a statement that counts a look (a hat,
+  // glasses, a scarf) is drawn twice as often (GEN-042; owner, 2026-12-04:
+  // "Keep 15, fix the generator", when a remake drew 13 such cases of the
+  // hundred in Christmas Expert). The silent piece wears nothing (GEN-059),
+  // so the cast tells of looks less than the everyday people do.
+  final boostLooks = cfg.lost != null && cfg.tier.index >= Tier.hard.index;
+  int lookBoost(Candidate x) => boostLooks && countsLook(x.clue) ? 2 : 1;
+
   // A kind of statement the case already has is drawn less often, so the
   // statements come out mixed (GEN-025).
   int weightOf(Candidate x) =>
-      x.family.weight * 6 ~/ (1 + (sortUses[x.family.sort] ?? 0));
+      x.family.weight *
+      6 *
+      lookBoost(x) ~/
+      (1 + (sortUses[x.family.sort] ?? 0));
 
   Candidate? draw(List<Candidate> from, int Function(Candidate) weight) {
     var total = 0;

@@ -7,7 +7,7 @@
 /// pale-blue paper, holly and snow on the wooden top bar, fairy lights.
 /// Cats: cream paper with faint paw prints, a ginger accent, cats peeking
 /// over the bar and the hint note, paws across the solved card. Detective:
-/// the kit, its bars and selected tab in carmine (2026-12-03).
+/// the kit, its bars oxblood, no ornament (no hat since 2026-12-04).
 ///
 /// What never changes with the mode (owner, 2026-12-01): the grid's border
 /// and crosses (`boardInk`, they stay dark for reading), the fonts
@@ -15,10 +15,10 @@
 /// corners of the hint note and of the solved card only: never over the
 /// grid, a statement or a button; they take no touches and do not move.
 ///
-/// The colours of the bars, the selected tab and the buttons (owner,
-/// 2026-12-03, problem 63: "The design colors should be adapted a bit to
-/// each mode"): Detective "Carmine bars, brown frames", Cats "Caramel and
-/// peach", Christmas "Pine green and berry red". The drawn panels are
+/// The colours of the bars, the selected tab, the buttons and the selected
+/// card's frame: "C Deep mode colour" (owner, 2026-12-04, problem 64;
+/// [StyleColours]), after "Carmine / Caramel and peach / Pine green and
+/// berry red" of 2026-12-03. The drawn panels are
 /// recoloured from the one kit when the art loads (`ModeLook.tints`;
 /// `lib/theme/recolour.dart`), never drawn again.
 ///
@@ -67,6 +67,27 @@ class OrnamentSlot {
   final List<String> names;
 }
 
+/// The colours of "C Deep mode colour" (owner, 2026-12-04, problem 64: "I
+/// don't like the style, the detective red is too bright, and the checkered
+/// pattern looks awful ... just want it to look better"; chosen from three
+/// directions, output/progress/design_2026-12-04.md): each mode's bars one
+/// deep, muted colour, one shared brass on the selected tab and the buttons
+/// with the dark ink, the selected card's frame the mode's colour a step
+/// brighter. Contrast: cream on oxblood 10.1, on caramel 6.4, on pine 7.9;
+/// ink on brass 6.9.
+abstract final class StyleColours {
+  static const Color ink = Color(0xFF2B1D14);
+  static const Color brass = Color(0xFFC9A45C);
+
+  static const Color oxblood = Color(0xFF6B1A22);
+  static const Color oxbloodStripe = Color(0xFF731F28);
+  static const Color oxbloodSelected = Color(0xFF8E2A35);
+  static const Color caramel = Color(0xFF7A4A2A);
+  static const Color caramelSelected = Color(0xFFB0673A);
+  static const Color pine = Color(0xFF24503A);
+  static const Color pineSelected = Color(0xFF2F6B4C);
+}
+
 /// The look of one mode, as a theme extension: `ModeLook.of(context)`.
 @immutable
 class ModeLook extends ThemeExtension<ModeLook> {
@@ -88,6 +109,8 @@ class ModeLook extends ThemeExtension<ModeLook> {
     this.tabOnInk = cream,
     this.button,
     this.buttonInk = cream,
+    this.stripe,
+    this.selected,
   });
 
   /// The cream of the words on the bars (`UiArt.cream`).
@@ -126,9 +149,41 @@ class ModeLook extends ThemeExtension<ModeLook> {
 
   /// The hat and glass of the detective are laid this share of the band's
   /// height, their drawn part (the opaque box of the file) and not the
-  /// file (owner, 2026-12-03, problem 63: "Detective hat too small"; about
-  /// as tall as the band).
-  static const double markHeight = 0.9;
+  /// file, standing on the band's foot and rising over its top (owner,
+  /// 2026-12-04, problem 64: "the detective hat is still too small"; 0.9,
+  /// centred in the band, from 2026-12-03: "Detective hat too small").
+  static const double markHeight = 1.5;
+
+  /// The cat on the roof (owner, 2026-12-04, problem 64: "the cat is still
+  /// not on the roof, rather on the base of the roof"): with the roof
+  /// drawn, the peeking cat's foot lies this share of the band below its
+  /// top, behind the ridge tiles, and the cat is [peekHeight] of the band
+  /// tall, rising over the band. Measured on `top_cat.png` (2026-12-04):
+  /// its ridge, the row of capping tiles, is the top eighth of the strip.
+  static const double ridge = 0.12;
+  static const double peekHeight = 0.7;
+
+  /// How far over the band's top what rises from it (the hat, the cat)
+  /// may be drawn: over the phone's own bar, or the door's frame.
+  static const double rise = 24;
+
+  /// A band without a drawn top strip (the detective's, since the plaid
+  /// went: owner, 2026-12-04, problem 64, "the checkered pattern looks
+  /// awful"; "C Deep mode colour") is the bar's own face with a quiet
+  /// stripe of this colour across it, a step lighter than the face; null
+  /// for no such band.
+  final Color? stripe;
+
+  /// The frame of the selected statement card, or null for the drawing's
+  /// bright red ("C Deep mode colour", 2026-12-04: the mode's colour a step
+  /// brighter than its bars, so the selection still reads).
+  final Color? selected;
+
+  /// The panels of the kit whose coloured frame (not their face) this look
+  /// recolours, by their name.
+  Map<String, Color> get frames => <String, Color>{
+    if (selected case final Color c) 'panel_card_selected': c,
+  };
 
   /// The solved card's two ornaments lie in the card instead of on its
   /// top corners: the left one beside the "Case solved" stamp, the right
@@ -203,11 +258,19 @@ class ModeLook extends ThemeExtension<ModeLook> {
     ink: Color(0xFF2B1D14),
     accent: Color(0xFFD7B98D),
     ground: Color(0xFFF2E6CF),
-    top: 'top_detective',
-    mark: 'top_detective_mark',
-    // "Carmine bars, brown frames" (owner, 2026-12-03).
-    bar: Color(0xFF960018),
-    tabOn: Color(0xFF960018),
+    // No hat and glass, no band, no stripe: "Everywhere in Detective"
+    // (owner, 2026-12-04, night: "we should ditch the hat+magnifying glass
+    // completely for the Detective mode"; APP-UX-015). Its bars start
+    // straight with the oxblood. (The hat on a striped band from 2026-12-03
+    // to 12-04: `mark: 'top_detective_mark'`, `stripe: oxbloodStripe`.)
+    // "C Deep mode colour" (owner, 2026-12-04): oxblood bars, brass tabs
+    // and buttons with the dark ink. (Carmine #960018 from 2026-12-03.)
+    bar: StyleColours.oxblood,
+    tabOn: StyleColours.brass,
+    tabOnInk: StyleColours.ink,
+    button: StyleColours.brass,
+    buttonInk: StyleColours.ink,
+    selected: StyleColours.oxbloodSelected,
   );
 
   /// Snow: a pale-blue paper, a winter-blue ink, an icy accent.
@@ -228,11 +291,15 @@ class ModeLook extends ThemeExtension<ModeLook> {
     top: 'top_christmas_snow',
     topHides: <OrnamentSpot>[OrnamentSpot.barStrip],
     snow: true,
-    // "Pine green and berry red", gold trims (owner, 2026-12-03).
-    bar: Color(0xFF1F5A3A),
-    barRim: Color(0xFFC9A227),
-    tabOn: Color(0xFFA3203A),
-    button: Color(0xFFA3203A),
+    // "C Deep mode colour" (owner, 2026-12-04): deep pine bars in the
+    // brown frames, brass tabs and buttons. ("Pine green and berry red"
+    // with gold rims from 2026-12-03.)
+    bar: StyleColours.pine,
+    tabOn: StyleColours.brass,
+    tabOnInk: StyleColours.ink,
+    button: StyleColours.brass,
+    buttonInk: StyleColours.ink,
+    selected: StyleColours.pineSelected,
   );
 
   /// Cream paper with paw prints, a warm brown ink, a ginger accent. The
@@ -256,15 +323,15 @@ class ModeLook extends ThemeExtension<ModeLook> {
     ],
     top: 'top_cat',
     solvedInCard: true,
-    // "Caramel and peach" (owner, 2026-12-03): the owner's caramel on the
-    // rim; the face darker, for 4.5:1 with the cream title (4.8; 3.1 on
-    // #B8794A). Peach and apricot carry the dark ink.
-    bar: Color(0xFF935A33),
-    barRim: Color(0xFFB8794A),
-    tabOn: Color(0xFFF7C59F),
-    tabOnInk: Color(0xFF3A2214),
-    button: Color(0xFFEFA56B),
-    buttonInk: Color(0xFF3A2214),
+    // "C Deep mode colour" (owner, 2026-12-04): deep caramel-brown bars
+    // in the brown frames, brass tabs and buttons. ("Caramel and peach"
+    // from 2026-12-03.)
+    bar: StyleColours.caramel,
+    tabOn: StyleColours.brass,
+    tabOnInk: StyleColours.ink,
+    button: StyleColours.brass,
+    buttonInk: StyleColours.ink,
+    selected: StyleColours.caramelSelected,
   );
 
   static const List<ModeLook> all = <ModeLook>[detective, cat, christmas];
@@ -309,6 +376,8 @@ class ModeLook extends ThemeExtension<ModeLook> {
     tabOnInk: tabOnInk,
     button: button,
     buttonInk: buttonInk,
+    stripe: stripe,
+    selected: selected,
   );
 
   /// No blend: pixel art is never half one mode and half another.
@@ -318,10 +387,13 @@ class ModeLook extends ThemeExtension<ModeLook> {
 
   @override
   bool operator ==(Object other) =>
-      other is ModeLook && other.name == name && other.band == band;
+      other is ModeLook &&
+      other.name == name &&
+      other.band == band &&
+      other.bar == bar;
 
   @override
-  int get hashCode => Object.hash(name, band);
+  int get hashCode => Object.hash(name, band, bar);
 }
 
 /// [base] in [look]: the look carried as the theme's extension, and its

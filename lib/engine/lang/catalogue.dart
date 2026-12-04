@@ -823,6 +823,24 @@ List<Saying> catalogue() {
         'a wrong placement, $who: take them off',
         (Wording w) => w.hintTakeOff(d, person, mode),
       );
+      // GEN-068 (2026-12-04): the square a statement about others takes.
+      final tests = catalogueTests(two: two);
+      for (var n = 0; n < tests.length; n++) {
+        final test = tests[n];
+        for (final holds in <bool>[true, false]) {
+          hint(
+            'a square taken by a statement about others, $who: '
+            '${n + 1}, ${_testKind(test)}${holds ? '' : ', not so'}',
+            (Wording w) => w.hintSquareOut(d, person, 7, test, holds, mode),
+          );
+        }
+      }
+    }
+    for (final kind in <int>[0, 1]) {
+      hint(
+        'a square on an object is not beside it, kind $kind',
+        (Wording w) => w.hintOnNotBeside(d, 7, kind, mode),
+      );
     }
   }
 

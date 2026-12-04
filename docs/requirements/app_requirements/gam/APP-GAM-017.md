@@ -1,13 +1,14 @@
 # APP-GAM-017 — The Player's Own Crosses
 
 **Tags:** Gameplay, Notes, Input
-**Status:** 🟡 Built, not yet judged by the owner on a phone (written 2026-12-01; amended 2026-12-02: press and drag; 2026-12-03: drawn as the game's crosses)
+**Status:** 🟡 Built, not yet judged by the owner on a phone (written 2026-12-01; amended 2026-12-02: press and drag; 2026-12-03: drawn as the game's crosses; 2026-12-04: a long press on a blocking object opens its card)
 **Checked by tests:** yes (a test whose name starts with the id; `test/requirements_test.dart`)
 **NORM Sources:** (derived; no normative register exists yet)
 
 ## Requirement
 A **press held** on an empty square a person could stand on puts the player's own **cross** on it: their note that nobody goes there. **Keeping the finger down and dragging** crosses every empty square it passes. When the first square **already had a cross**, the press takes it away and the drag **erases** every cross it passes instead (owner, 2026-12-02).
 
+- **A long press on a blocking object opens the object's card instead** (owner, 2026-12-04, by multiple choice: "Long press opens the card", then "Only blocking objects": "a long press opens the card only on objects nobody can be on (counters, trees, tables); on a chair, bed, towel etc. the long press puts an X as before"; APP-UX-004): a press held on a square nobody can be on because of its object puts no cross (it never could) and starts no stroke; the drag that follows it paints nothing. On a chair, a bed, a towel the long press crosses and strokes exactly as before.
 - **Taps stay instant**: a tap ends before a press is long, and places or lifts as before.
 - A stroke (press, drag, lift) is **one action for Undo**; so is a single press without a drag (APP-GAM-005).
 - A painting stroke passes over squares that take no cross (a piece, a table, a tree); an erasing stroke leaves empty squares empty. A press on a square that takes no cross starts nothing.
@@ -33,6 +34,7 @@ The same as the game's crosses: owner, 2026-12-03, on `input/problem50.jpeg` (th
 - [x] A long press on the grid crosses, a second takes it away, a tap still places at once, Start again clears (`test/screens/notes_test.dart`)
 - [x] Seen in pictures (`output/shots/view_round/`; the drag: `output/shots/play_screen/4_stroke_of_crosses.png`, `5_stroke_erased_two.png`)
 - [x] The player's cross draws the very same lines as the game's on the same square (`test/widgets/board_order_test.dart`, 2026-12-03)
+- [x] A long press on a blocking object opens its card with its kind ringed, puts no cross, and a drag from it paints nothing; a long press on a chair or on bare floor still crosses, with no card (`test/screens/notes_test.dart`, 2026-12-04)
 - [ ] Judged on a phone by the owner (docs/testing/ManualTestPlan.md MT-32, MT-38)
 
 ## Implementation

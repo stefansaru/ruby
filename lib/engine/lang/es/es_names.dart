@@ -177,6 +177,16 @@ const Map<String, EsNoun> esObjects = <String, EsNoun>{
   'reception desk': EsNoun.m('mostrador de recepción'),
   'feed bin': EsNoun.m('cajón de pienso'),
   'toboggan': EsNoun.m('trineo de madera'),
+  // The train's second four, in the packs since 2026-12-04 (input/new19):
+  // agent drafts (TODO 142).
+  'trunk stack': EsNoun.f('pila de baúles'),
+  'mail sacks': EsNoun.fp('sacas de correo'),
+  'bar counter': EsNoun.f('barra de bar'),
+  'serving trolley': EsNoun.m('carrito de servicio'),
+  // The modern Engine (2026-12-04, problem 66): agent drafts (TODO 142).
+  'control desk': EsNoun.m('pupitre de mando'),
+  'driver seat': EsNoun.m('asiento del maquinista'),
+  'control console': EsNoun.f('consola de mando'),
   'diving board': EsNoun.m('trampolín'),
   'drum kit': EsNoun.f('batería'),
   'duck': EsNoun.m('pato'),

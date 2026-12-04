@@ -200,36 +200,35 @@ solution A=1:3:2 B=1:2:5 C=1:4:3 D=1:5:1 V=1:1:4
 ''',
   '''
 case easy-007
-title The Beloved Gold Coin in the First Class
+title The Peculiar Gold Coin in the Second Class
 setting train
-area A Dining Car
-area B Sleeper
+area A Luggage Car
+area B Second Class
 area C First Class
-area D Luggage Car
-kind r block dining table
-kind x sit bunk berth
-kind l block suitcase
-kind y sit seat pair table
+area D Dining Car
+kind z block luggage rack
+kind j sit corner bench
+kind c sit seat
+kind g block long table
 grid Train 5 5
-C.. A.. D.. B.. Bl.
-Cy2 A.. D.. D.. B..
-Cy2 A.. Dl. B.. B..
-C.. Ar. B.. B.. B..
-C.. A.. B.. Bx1 Bx1
-person A Anna f
-person B Bea f
+Cc. C.. C.. D.. D..
+C.. Cc. D.. D.. D..
+A.. A.. Az. Dg2 Dg2
+A.. B.. B.. B.. Bj1
+B.. B.. B.. Bj1 Bj1
+person A Adam m
+person B Ben m
 person C Cora f
-person D Dana f
-silent V Vera f
-clue A is corner
-clue B is row 5
-clue B is beside x
-clue C is in D
-clue D is in A
-extra A is in C
-extra C is row 2
-extra D is beside r
-solution A=1:1:1 B=1:5:3 C=1:2:4 D=1:3:2 V=1:4:5
+person D Dan m
+silent V Vince m
+clue A is in D
+clue B is in C
+clue B is col 3
+clue C is beside z
+clue D is on j
+clue D is col 4
+extra A is col 5
+solution A=1:2:5 B=1:1:3 C=1:3:2 D=1:5:4 V=1:4:1
 ''',
   '''
 case easy-008
@@ -588,37 +587,36 @@ solution A=1:4:2 B=1:3:1 C=1:1:3 D=1:5:5 V=1:2:4
 ''',
   '''
 case easy-019
-title The Precious Key in the Engine
+title The Precious Key in the First Class
 setting train
-area A Sleeper
-area B Second Class
-area C Engine
-area D Luggage Car
+area A Luggage Car
+area B Sleeper
+area C Second Class
+area D First Class
+kind l block suitcase
 kind x sit bunk berth
-kind j sit corner bench
-kind i block stove
+kind c sit seat
 kind z block luggage rack
 grid Train 5 5
-Dz. A.. Ax1 A.. C..
-D.. A.. Ax1 C.. Ci.
-B.. B.. C.. C.. C..
-B.. Bj2 Bj2 B.. C..
-B.. B.. Bj2 B.. B..
-person A Anna f
+C.. C.. Cc. C.. Cc.
+C.. C.. C.. Cz. C..
+A.. B.. Bx1 Bx1 C..
+Al. A.. B.. B.. D..
+Al. A.. A.. D.. Dc.
+person A Adam m
 person B Ben m
-person C Carl m
+person C Cora f
 person D Dana f
-silent V Viola f
-clue A is in C
-clue B is beside i
-clue B is row 3
+silent V Vlad m
+clue A is in B
+clue A is col 4
+clue B is beside z
 clue C is in A
-clue D is on j
-clue D is row 5
-extra A is col 4
-extra C is beside x
-extra C is col 2
-solution A=1:2:4 B=1:3:5 C=1:1:2 D=1:5:3 V=1:4:1
+clue C is col 1
+clue D is in D
+extra B is row 2
+extra D is col 5
+solution A=1:4:4 B=1:2:3 C=1:3:1 D=1:5:5 V=1:1:2
 ''',
   '''
 case easy-020
@@ -969,32 +967,33 @@ solution A=1:2:2 B=1:4:1 C=1:5:3 D=1:1:4 V=1:3:5
 case easy-031
 title The Favourite Ruby in the Second Class
 setting train
-area A Dining Car
-area B Luggage Car
+area A Luggage Car
+area B Dining Car
 area C Second Class
-area D Engine
-kind g block long table
-kind c sit seat
+area D First Class
 kind z block luggage rack
+kind t block table
 kind y sit seat pair table
-kind i block stove
+kind c sit seat
+kind h block clothes rack
 grid Train 5 5
-A.. B.. B.. B.. Bz.
-A.. A.. A.. B.. B..
-Ag1 Ac. Cy2 B.. Bz.
-Ag1 A.. Cy2 C.. D..
-A.. A.. C.. C.. Di.
-person A Anna f
+C.. C.. D.. D.. D..
+Cy1 A.. Az. D.. Dh2
+Cy1 C.. D.. D.. Dh2
+B.. B.. D.. D.. Dc.
+B.. B.. B.. Bt. Bt.
+person A Adam m
 person B Ben m
 person C Carl m
-person D Dana f
-silent V Victor m
-clue A is on c
-clue B is beside z
+person D Dan m
+silent V Vlad m
+clue A is beside t
+clue B is row 1
+clue B is beside h
+clue C is row 2
 clue C is in D
 clue D is beside y
-extra B is col 4
-solution A=1:3:2 B=1:1:4 C=1:4:5 D=1:5:3 V=1:2:1
+solution A=1:5:3 B=1:1:5 C=1:2:4 D=1:3:2 V=1:4:1
 ''',
   '''
 case easy-032
@@ -1347,34 +1346,36 @@ solution A=1:5:5 B=1:4:4 C=1:2:2 D=1:3:3 V=1:1:1
 ''',
   '''
 case easy-043
-title The Beloved Necklace in the Engine
+title The Beloved Necklace in the Dining Car
 setting train
-area A Luggage Car
-area B Engine
-area C Dining Car
+area A Dining Car
+area B Luggage Car
+area C Engine
 area D First Class
-kind k block trunk
-kind i block stove
-kind g block long table
+kind r block dining table
+kind l block suitcase
+kind i block control desk
+kind q block control console
 kind c sit seat
+kind h block clothes rack
 grid Train 5 5
-A.. A.. A.. A.. C..
-A.. Ak. Ak. C.. C..
-B.. B.. A.. Cc. C..
-Bi. Cg1 Cg1 C.. C..
-D.. Dc. Cc. C.. C..
-person A Adam m
+Dc. D.. Cq1 Cq1 C..
+D.. D.. C.. C.. Ci.
+Dh2 Dh2 C.. C.. C..
+D.. D.. D.. B.. B..
+A.. Ar. A.. Bl. B..
+person A Anna f
 person B Bea f
 person C Cora f
 person D Dana f
-silent V Vicky f
-clue A is beside g
-clue B is in D
-clue C is in A
-clue C is row 2
-clue D is beside k
-clue D is row 1
-solution A=1:4:4 B=1:5:2 C=1:2:1 D=1:1:3 V=1:3:5
+silent V Vlad m
+clue A is in B
+clue B is corner
+clue C is row 3
+clue D is on c
+extra A is beside l
+extra B is row 5
+solution A=1:4:4 B=1:5:5 C=1:3:3 D=1:1:1 V=1:2:2
 ''',
   '''
 case easy-044
@@ -1752,41 +1753,41 @@ solution A=1:2:4 B=1:5:3 C=1:1:6 D=1:4:2 E=1:6:5 V=1:3:1
 ''',
   '''
 case easy-055
-title The Special Pocket Watch in the Engine
+title The Special Pocket Watch in the Sleeper
 setting train
 area A Second Class
 area B Engine
-area C Sleeper
-area D Luggage Car
-area E First Class
-kind c sit seat
-kind i block stove
-kind x sit bunk berth
-kind z block luggage rack
-kind l block suitcase
+area C First Class
+area D Sleeper
+area E Luggage Car
 kind y sit seat pair table
+kind i block control desk
+kind c sit seat
+kind x sit bunk berth
+kind k block trunk
+kind a block trunk stack
 grid Train 6 6
-C.. Cz. C.. Ac. A.. A..
-C.. C.. C.. C.. A.. A..
-Cx1 Cx1 C.. C.. E.. E..
-Cz. C.. C.. Ey2 Ey2 E..
-C.. C.. C.. Bi. B.. B..
-Dl. D.. C.. B.. B.. B..
+E.. E.. E.. Ea3 B.. B..
+E.. Ek. E.. Ea3 B.. Bi.
+E.. E.. Ek. D.. D.. D..
+E.. C.. E.. D.. Dx2 Dx2
+Cc. C.. Cc. D.. Ay1 Ay1
+C.. C.. C.. A.. A.. A..
 person A Adam m
 person B Ben m
-person C Carl m
-person D Dan m
-person E Eva f
-silent V Viola f
-clue A is beside y
-clue B is col 5
-clue B is in B
-clue C is row 2
-clue C is beside x
-clue D is in A
-clue E is beside l
-extra D is row 1
-solution A=1:4:6 B=1:5:5 C=1:2:1 D=1:1:4 E=1:6:2 V=1:3:3
+person C Cora f
+person D Dana f
+person E Eli m
+silent V Vera f
+clue A is row 3
+clue B is in A
+clue C is beside i
+clue D is beside c
+clue E is on x
+clue E is col 6
+extra A is in E
+extra B is row 6
+solution A=1:3:1 B=1:6:4 C=1:2:5 D=1:5:2 E=1:4:6 V=1:1:3
 ''',
   '''
 case easy-056
@@ -2207,44 +2208,41 @@ solution A=1:3:4 B=1:5:2 C=1:4:1 D=1:2:3 E=1:6:5 V=1:1:6
 ''',
   '''
 case easy-067
-title The Magic Gold Coin in the Luggage Car
+title The Magic Gold Coin in the Sleeper
 setting train
-area A Luggage Car
+area A First Class
 area B Engine
-area C First Class
-area D Second Class
-area E Sleeper
-kind z block luggage rack
-kind i block stove
+area C Sleeper
+area D Dining Car
+area E Second Class
 kind y sit seat pair table
+kind l block suitcase
+kind i block control desk
+kind x sit bunk berth
 kind t block table
 kind c sit seat
-kind x sit bunk berth
-kind l block suitcase
 grid Train 6 6
-E.. Ez. E.. A.. Az. D..
-E.. E.. Ex2 Ex2 A.. Dc.
-E.. E.. E.. El. Cy1 D..
-E.. E.. E.. C.. Cy1 C..
-Ez. B.. B.. Ct. C.. C..
-B.. B.. B.. B.. Bi. C..
-person A Anna f
-person B Bea f
-person C Cora f
-person D Dana f
-person E Eli m
-silent V Victor m
-clue A is in B
-clue B is corner
+A.. A.. C.. C.. Cl. C..
+A.. Ay2 C.. C.. E.. E..
+A.. Ay2 C.. C.. E.. Ec.
+A.. Al. Cx3 Cx3 Dt. Bi.
+A.. A.. A.. Ay1 D.. B..
+A.. A.. A.. Ay1 D.. B..
+person A Adam m
+person B Ben m
+person C Carl m
+person D Dan m
+person E Eva f
+silent V Vlad m
+clue A is beside l
+clue B is beside i
 clue C is row 1
-clue C is beside x
-clue D is beside z
-clue E is beside l
+clue C is in C
+clue D is in D
+clue E is col 4
+clue E is on x
 extra A is col 2
-extra B is row 6
-extra D is in E
-extra D is col 1
-solution A=1:5:2 B=1:6:6 C=1:1:3 D=1:4:1 E=1:2:4 V=1:3:5
+solution A=1:3:2 B=1:5:6 C=1:1:3 D=1:6:5 E=1:4:4 V=1:2:1
 ''',
   '''
 case easy-068
@@ -2680,41 +2678,39 @@ solution A=1:2:5 B=1:3:4 C=1:4:1 D=1:6:6 E=1:1:3 V=1:5:2
 case easy-079
 title The Lucky Key in the Dining Car
 setting train
-area A Dining Car
-area B Engine
-area C Sleeper
-area D First Class
-area E Second Class
-kind t block table
-kind i block stove
-kind m block crate
-kind x sit bunk berth
+area A Luggage Car
+area B First Class
+area C Engine
+area D Sleeper
+area E Dining Car
 kind l block suitcase
 kind c sit seat
+kind h block clothes rack
+kind i block control desk
+kind x sit bunk berth
+kind g block long table
 grid Train 6 6
-B.. Bm. B.. B.. A.. A..
-Ec. B.. B.. Bi. A.. At.
-E.. B.. B.. B.. C.. A..
-E.. E.. E.. C.. C.. C..
-Dc. D.. Ec. C.. Cx1 Cx1
-D.. D.. E.. C.. Cl. C..
+E.. Eg3 E.. E.. D.. C..
+E.. Eg3 E.. E.. D.. C..
+B.. A.. Al. Bc. Dx2 C..
+B.. B.. B.. Bc. Dx2 Ci.
+Bh1 B.. B.. B.. B.. Ci.
+Bh1 B.. B.. B.. B.. C..
 person A Adam m
-person B Bea f
+person B Ben m
 person C Carl m
 person D Dan m
 person E Eli m
-silent V Vicky f
-clue A is beside t
-clue A is row 3
-clue B is col 2
-clue C is on x
-clue D is in E
-clue D is col 3
-clue E is beside l
-extra B is in B
-extra D is beside c
-extra E is row 6
-solution A=1:3:6 B=1:2:2 C=1:5:5 D=1:4:3 E=1:6:4 V=1:1:1
+silent V Viola f
+clue A is beside i
+clue B is in D
+clue B is row 1
+clue C is beside c
+clue C is col 3
+clue D is beside g
+clue E is in A
+extra D is row 2
+solution A=1:6:6 B=1:1:5 C=1:4:3 D=1:2:1 E=1:3:2 V=1:5:4
 ''',
   '''
 case easy-080
@@ -3142,40 +3138,42 @@ solution A=1:2:5 B=1:1:1 C=1:3:2 D=1:5:6 E=1:4:4 V=1:6:3
 ''',
   '''
 case easy-091
-title The Enchanted Ruby in the Luggage Car
+title The Enchanted Ruby in the Second Class
 setting train
-area A Sleeper
-area B Luggage Car
-area C Second Class
-area D First Class
-area E Dining Car
+area A Dining Car
+area B Sleeper
+area C Luggage Car
+area D Second Class
+area E First Class
+kind t block table
 kind x sit bunk berth
-kind l block suitcase
-kind h block clothes rack
+kind k block trunk
+kind d block ladder
 kind c sit seat
-kind r block dining table
+kind y sit seat pair table
 grid Train 6 6
-B.. B.. B.. B.. B.. B..
-Bh2 B.. B.. B.. B.. B..
-Bh2 B.. Bl. B.. Cc. Cc.
-Dc. B.. C.. C.. C.. C..
-D.. D.. C.. C.. A.. A..
-E.. E.. Er. Ax1 Ax1 A..
+A.. B.. Bx1 C.. C.. Cd2
+A.. B.. Bx1 C.. Ck. Cd2
+At. C.. C.. C.. C.. Cd2
+D.. D.. E.. C.. C.. C..
+Dc. E.. E.. E.. C.. C..
+E.. E.. Ey3 Ey3 Ck. C..
 person A Anna f
-person B Bea f
-person C Carl m
-person D Dana f
-person E Eli m
-silent V Victor m
-clue A is beside r
-clue B is col 1
-clue B is beside c
-clue C is on c
-clue D is corner
-clue E is beside l
-extra C is row 3
-extra D is in B
-solution A=1:6:2 B=1:5:1 C=1:3:5 D=1:1:6 E=1:2:3 V=1:4:4
+person B Ben m
+person C Cora f
+person D Dan m
+person E Eva f
+silent V Vera f
+clue A is beside y
+clue B is beside x
+clue B is row 1
+clue C is on x
+clue D is row 4
+clue D is beside d
+clue E is in C
+extra A is row 5
+extra E is row 3
+solution A=1:5:4 B=1:1:2 C=1:2:3 D=1:4:6 E=1:3:5 V=1:6:1
 ''',
   '''
 case easy-092

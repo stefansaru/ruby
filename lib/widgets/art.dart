@@ -12,6 +12,13 @@ import '../engine/wording.dart' show Find, Mode;
 import '../theme/mode_look.dart';
 import '../theme/recolour.dart';
 
+/// How the drawings of the grid, the pieces and their looks are sampled:
+/// the nearest pixel, so their pixels stay hard edged instead of smoothed
+/// (owner, 2026-12-04, problem 65: "Yes, crisp"; APP-UX-019). Medium
+/// (smoothed) until that day. The screens' icons follow (`UiArt.iconFilter`);
+/// the panels already did (`UiArt.panelFilter`).
+const ui.FilterQuality artFilter = ui.FilterQuality.none;
+
 /// The drawings of the game, decoded once and handed to the painters.
 ///
 /// Every look-up may answer null: a kind without a drawing, or art that
@@ -174,6 +181,19 @@ class Art {
         );
         tinted['$name@${look.name}'] = await _imageOf(bytes, own.$2, own.$3);
       }
+      // A panel whose frame is the coloured part (the selected card's
+      // red): its frame's hue, measured half way into its left border.
+      for (final MapEntry(key: name, value: to) in look.frames.entries) {
+        final own = await read(name);
+        final insets = panels[name];
+        if (own == null || insets == null) continue;
+        final bytes = recolourHue(
+          own.$1,
+          from: at(own, (insets.left / 2).floor(), own.$3 ~/ 2),
+          to: to.toARGB32(),
+        );
+        tinted['$name@${look.name}'] = await _imageOf(bytes, own.$2, own.$3);
+      }
     }
     final boxes = <String, ui.Rect>{};
     for (final look in ModeLook.all) {
@@ -287,10 +307,15 @@ class Art {
       _images[objectName(kind, variant)];
 
   /// The name of the drawing [object] shows for [kind] and [variant]:
-  /// `objects/<name>_2` for variant 1 where it is drawn, else
+  /// `objects/<name>_<variant + 1>` where it is drawn (`_2` for variant 1,
+  /// `_3` for variant 2, [oneSquareDrawings]), else, as before 2026-12-04,
+  /// `objects/<name>_2` for an odd variant where it is drawn, else
   /// `objects/<name>`. Which way it faces depends on it (APP-UX-016).
   String objectName(String kind, [int variant = 0]) {
     final name = 'objects/${artName(kind)}';
+    if (variant <= 0) return name;
+    final own = '${name}_${variant + 1}';
+    if (_images.containsKey(own)) return own;
     return variant.isOdd && _images.containsKey('${name}_2')
         ? '${name}_2'
         : name;
@@ -552,8 +577,20 @@ Lie lieOf(List<(int, int)> at) {
   return Lie.nw;
 }
 
+/// The one-square kinds drawn more than twice, and how many times
+/// (APP-UX-013; TODO 228): the control desk of the modern Engine has three
+/// drawings, `objects/control_desk.png`, `_2`, `_3` (owner, 2026-12-04,
+/// problem 66: "modern locomotive controls in 1 tile, several variants";
+/// drawn the same day, input/new20). Every other kind has two at most.
+const Map<String, int> oneSquareDrawings = <String, int>{'control desk': 3};
+
+/// How many drawings [variantsOf] shares out among the one-square objects
+/// of [kind]: two, or what [oneSquareDrawings] says.
+int drawingsOfOne(String kind) => oneSquareDrawings[kind] ?? 2;
+
 /// Which drawing every object of case [c] is shown with, by the object's
-/// first square: 0 for the first drawing, 1 for the second (APP-UX-013).
+/// first square: 0 for the first drawing, 1 for the second, 2 for the
+/// third of a kind drawn three times ([oneSquareDrawings]; APP-UX-013).
 ///
 /// Owner, 2026-12-01: "when having multiple objects of the same kind in
 /// the same room, it is preferred to use both variants of that object" and
@@ -586,6 +623,11 @@ Lie lieOf(List<(int, int)> at) {
 ///   the others follow it like the squares of a chessboard. Until then an
 ///   object between two earlier ones of both drawings had to repeat one
 ///   (chairs at (1, 1), (1, 3), then (1, 2)).
+///
+/// A one-square kind drawn three times (since 2026-12-04, TODO 228) takes
+/// 0, 1, 2, 0... in a room; a cluster of it is still a chessboard: the
+/// first takes what its room gives (v), its neighbours v + 1, theirs v, so
+/// touching ones still differ.
 Map<int, int> variantsOf(CaseDef c) {
   final out = <int, int>{};
   final last = <String, int>{};
@@ -614,14 +656,16 @@ Map<int, int> variantsOf(CaseDef c) {
         : '';
     final alike = '${first.kind} $way';
     final room = '${first.area} $alike';
-    var want = last.containsKey(room) ? 1 - last[room]! : 0;
+    final n = group.length == 1 ? drawingsOfOne(c.kinds[first.kind].name) : 2;
+    var want = last.containsKey(room) ? (last[room]! + 1) % n : 0;
     final earlier = drawnAlike.putIfAbsent(alike, () => <List<int>>[]);
     if (group.length == 1) {
       final head = cluster[first.index] ?? _cluster(c, first.index, cluster);
       if (head != first.index) {
         final h = c.cells[head];
         final odd = (h.row + h.col + first.row + first.col).isOdd;
-        want = odd ? 1 - clusterVariant[head]! : clusterVariant[head]!;
+        final v = clusterVariant[head]!;
+        want = odd ? (v + 1) % n : v;
       } else {
         clusterVariant[head] = want;
       }

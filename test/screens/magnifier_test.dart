@@ -317,6 +317,77 @@ void main() {
     await tester.pumpAndSettle();
   });
 
+  test('APP-GAM-016 as the glass arrives the find zooms out on the same '
+      'clock: from twice its size to 1.2, while the glass grows to its '
+      'size (owner, 2026-12-04, problem 68)', () {
+    expect(findZoom(0), 2);
+    expect(findZoom(1), findMagnified);
+    expect(glassArriving(0, glassArriveFrom), glassArriveFrom);
+    expect(glassArriving(1, glassArriveFrom), 1);
+    expect(glassArriving(0.5, 1), 1, reason: 'already there: it stays');
+    // On one clock: the glass only grows while the find only shrinks.
+    for (var i = 1; i <= 10; i++) {
+      final a = (i - 1) / 10;
+      final b = i / 10;
+      expect(
+        glassArriving(b, glassArriveFrom),
+        greaterThan(glassArriving(a, glassArriveFrom)),
+      );
+      expect(findZoom(b), lessThan(findZoom(a)));
+    }
+  });
+
+  testWidgets('APP-GAM-016 solved: the glass arrives slowly over the find, '
+      'about 1.4 seconds easing out, from a quarter of its size when it was '
+      'not there, at its size when it was', (tester) async {
+    final (pack, c) = _case();
+    final last = c.solution![c.silent];
+    await _open(tester, pack);
+    await _allButLast(tester, c);
+    await tapSquare(tester, c, last);
+    await tester.pump();
+    expect(_grid(tester).session.solved, isTrue);
+    expect(_grid(tester).arriveFrom, glassArriveFrom);
+    final arrive = _grid(tester).glassArrive!;
+    expect(arrive.value, lessThan(0.05));
+    await tester.pump(const Duration(milliseconds: 300));
+    final early = arrive.value;
+    expect(early, greaterThan(0.2));
+    expect(early, lessThan(0.9));
+    await tester.pump(const Duration(milliseconds: 700));
+    expect(arrive.value, greaterThan(early));
+    expect(arrive.value, lessThan(1));
+    await tester.pump(const Duration(milliseconds: 500));
+    expect(arrive.value, 1);
+    await tester.pumpAndSettle();
+
+    // With the idle glass already over the square it stays at its size.
+    await tester.tap(find.byTooltip('Start again'));
+    await tester.pumpAndSettle();
+    await _allButLast(tester, c);
+    await tester.pump(const Duration(milliseconds: 5100));
+    await tester.pumpAndSettle();
+    expect(_grid(tester).glass, last);
+    await tapSquare(tester, c, last);
+    await tester.pump();
+    expect(_grid(tester).arriveFrom, 1);
+    expect(_grid(tester).glassArrive!.value, lessThan(0.05));
+    await tester.pumpAndSettle();
+    expect(_grid(tester).glassArrive!.value, 1);
+  });
+
+  testWidgets('APP-GAM-016 with animations off the glass of the solved board '
+      'does not arrive: it is there at its size', (tester) async {
+    final (pack, c) = _case();
+    await _open(tester, pack, reduced: true);
+    await _allButLast(tester, c);
+    await tapSquare(tester, c, c.solution![c.silent]);
+    await tester.pump();
+    expect(_grid(tester).session.solved, isTrue);
+    expect(_grid(tester).glassArrive!.value, 1);
+    await tester.pumpAndSettle();
+  });
+
   testWidgets('APP-GAM-016 no glass while the walkthrough of a lesson '
       'leads', (tester) async {
     tester.view.physicalSize = const Size(400, 900);

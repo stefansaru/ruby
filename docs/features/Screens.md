@@ -395,18 +395,35 @@ doors". The game opens on a main page instead of the case list:
   name on the bar, the back arrow to the main page, the Tutorial tab and the levels,
   the random-case button under every level's tab (not the Tutorial tab, owner,
   2026-12-03), all in the mode's look.
-- **The doors stand 28 pixels apart** (owner, 2026-12-03, problem 63: "Bigger gap
-  between Detective / Cat / Christmas modes buttons"; about double the 14 of before,
-  `HomeScreen.doorGap`); the three still fit 360 by 780 without scrolling.
+- **The doors spread to fill the page** (owner, 2026-12-04, night: "there should be a
+  even bigger gap between the Detective / Cats and christmas buttons" -> "Spread to fill
+  the screen"; APP-UX-017): each door at its own height (`ModeDoor.height`, 194 pixels)
+  and the rest of the page in the two gaps, equal, never under 28 (54 at 360x780, 121 at
+  411x914); on a shorter phone the doors shrink and nothing scrolls (`HomeScreen.spread`).
+  (2026-12-03 to 12-04: 28 pixels between doors that shared the height, problem 63.)
+- **The doors land and open** (owner, 2026-12-04, night; APP-UX-020): when the page first
+  shows, each slides in from the left or the right (sides random, seeded once per launch),
+  180 ms apart, 600 ms each with a small settle, all in by 960 ms, a soft `door_land` pop
+  each; a tap finishes it and still opens the door it touched, which is touched where it
+  lands from the first frame. A door opens into its list: the list grows out of the door's
+  rectangle to the screen in 320 ms and shrinks back into it on Back (`DoorRoute`). The
+  list's rows slide in from the right, 40 ms apart, all in by 400 ms, when it opens and
+  on each change of tab (`SlideInRows`). With reduced motion all of it is simply there.
+- **No hat in Detective** (owner, 2026-12-04, night: "Everywhere in Detective";
+  APP-UX-015): the Detective door's bar has no band; a thin brass rule runs along the
+  foot of its title instead.
 - **A list opens on Easy, then on the tab last shown** in that mode (owner, 2026-12-03:
   "When entering a mode the easy tab should be selected by default. Currently it is
   Tutorial"; ruling "Easy, then remember"; APP-UX-017): saved per mode
   (`Progress.lastTab`, key `tab.<mode>`), Tutorial too when it was the last; never
   Tutorial by default. Until that day a list opened on Tutorial, or on Very easy once
   every lesson was ticked.
-- **Each door wears its mode's colours** (APP-UX-015, 2026-12-03): a carmine, caramel
-  or pine title band; the detective's hat and glass are as tall as the band (owner:
-  "Detective hat too small").
+- **Each door wears its mode's colours** (APP-UX-015; "C Deep mode colour" since
+  2026-12-04): an oxblood, caramel-brown or pine title band (carmine, caramel or pine from
+  2026-12-03); the detective's hat and glass (half as tall again as the band, owner,
+  2026-12-04, problem 64) are gone since that night (above), and the cats' cat peeks over
+  the roof's ridge ("the cat is still not on the roof"). Five heads per door since
+  2026-12-04 (APP-UX-017).
 
 Seen in pictures (`output/shots/doors/`, `test/screens/doors_test.dart` with
 RUBY_SHOTS) at 360x780 and 411x914, on no phone.

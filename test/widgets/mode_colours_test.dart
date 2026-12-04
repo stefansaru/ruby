@@ -41,32 +41,69 @@ void _near(int a, int b, String reason) {
 void main() {
   tearDown(() => Art.loaded.value = null);
 
-  test('APP-UX-015 each mode has the colours the owner ruled for its bars, '
-      'selected tab and buttons', () {
-    const d = ModeLook.detective;
-    expect(d.bar, const Color(0xFF960018));
-    expect(d.tabOn, const Color(0xFF960018));
-    expect(d.barRim, isNull, reason: 'brown frames');
-    expect(d.button, isNull, reason: 'the buttons keep the kit');
-    const c = ModeLook.cat;
-    expect(c.bar, const Color(0xFF935A33));
-    expect(c.barRim, const Color(0xFFB8794A));
-    expect(c.tabOn, const Color(0xFFF7C59F));
-    expect(c.button, const Color(0xFFEFA56B));
-    expect(c.tabOnInk, c.ink);
-    expect(c.buttonInk, c.ink);
-    const x = ModeLook.christmas;
-    expect(x.bar, const Color(0xFF1F5A3A));
-    expect(x.barRim, const Color(0xFFC9A227));
-    expect(x.tabOn, const Color(0xFFA3203A));
-    expect(x.button, const Color(0xFFA3203A));
+  test('APP-UX-015 each mode has the colours of "C Deep mode colour" (owner, '
+      '2026-12-04): deep muted bars, brass tabs and buttons, the selected '
+      "card's frame the mode's colour, no plaid", () {
+    expect(ModeLook.detective.bar, const Color(0xFF6B1A22), reason: 'oxblood');
+    expect(ModeLook.cat.bar, const Color(0xFF7A4A2A), reason: 'caramel');
+    expect(ModeLook.christmas.bar, const Color(0xFF24503A), reason: 'pine');
     for (final look in ModeLook.all) {
+      expect(look.barRim, isNull, reason: '${look.name}: brown frames');
+      expect(look.tabOn, StyleColours.brass, reason: look.name);
+      expect(look.button, StyleColours.brass, reason: look.name);
+      expect(look.tabOnInk, StyleColours.ink, reason: look.name);
+      expect(look.buttonInk, StyleColours.ink, reason: look.name);
+      expect(look.selected, isNotNull, reason: look.name);
+      expect(look.frames.keys, <String>['panel_card_selected']);
       expect(
         look.tints.keys,
-        containsAll(<String>['panel_bar', 'panel_tab_selected']),
+        containsAll(<String>[
+          'panel_bar',
+          'panel_tab_selected',
+          'panel_button',
+          'panel_button_pressed',
+        ]),
         reason: look.name,
       );
+      // Muted: no bar as saturated as the carmine of before (1.0).
+      expect(hslOfArgb(_argb(look.bar!)).s, lessThan(0.7), reason: look.name);
     }
+    // The detective: no band at all, no plaid, no stripe, no hat (owner,
+    // 2026-12-04, night: "Everywhere in Detective").
+    expect(ModeLook.detective.top, isNull);
+    expect(ModeLook.detective.stripe, isNull);
+    expect(ModeLook.detective.mark, isNull);
+    expect(ModeLook.cat.top, 'top_cat');
+    expect(ModeLook.christmas.top, 'top_christmas_snow');
+  });
+
+  test("APP-UX-015 a frame recoloured by its hue leaves the card's other "
+      'shades as drawn', () {
+    const red = 0xFFCA473C;
+    const cream = 0xFFF5E7CD;
+    const outline = 0xFF32231E;
+    final rgba = Uint8List.fromList(<int>[
+      for (final c in <int>[red, cream, outline]) ...<int>[
+        (c >> 16) & 0xFF,
+        (c >> 8) & 0xFF,
+        c & 0xFF,
+        255,
+      ],
+      0,
+      0,
+      0,
+      0,
+    ]);
+    final out = recolourHue(rgba, from: red, to: 0xFF2F6B4C);
+    int px(int i) =>
+        0xFF000000 |
+        (out[i * 4] << 16) |
+        (out[i * 4 + 1] << 8) |
+        out[i * 4 + 2];
+    expect(contrast(px(0), 0xFF2F6B4C), lessThan(1.05), reason: 'the frame');
+    expect(px(1), cream);
+    expect(px(2), outline);
+    expect(out[15], 0);
   });
 
   test('APP-UX-015 the words on every bar, selected tab and button keep a '
@@ -85,8 +122,6 @@ void main() {
         );
       }
     }
-    // Why the cats' face is darker than the owner's caramel.
-    expect(contrast(_argb(UiArt.cream), 0xFFB8794A), lessThan(4.5));
   });
 
   test('APP-UX-015 a recoloured shade keeps its step: darker stays darker, '
@@ -215,31 +250,38 @@ void main() {
         );
       }
     }
+    // The selected card's frame, red in the drawing, in each mode's colour.
+    for (final look in ModeLook.all) {
+      final kit = art.panel(UiArt.panelCardSelected)!;
+      final (image, insets) = art.panelOf(UiArt.panelCardSelected, look.name)!;
+      final x = (insets.left / 2).floor();
+      final y = image.height ~/ 2;
+      final before = _at(await _pixels(tester, kit.$1), x, y);
+      final after = _at(await _pixels(tester, image), x, y);
+      expect(hslOfArgb(before).s, greaterThan(0.4), reason: 'drawn red');
+      expect(
+        (hslOfArgb(after).h - hslOfArgb(_argb(look.selected!)).h).abs(),
+        lessThan(0.02),
+        reason: '${look.name}: the frame in its colour',
+      );
+    }
     // Without the art's own panels nothing is made, and nothing breaks.
     final bare = Art(const <String, ui.Image>{});
     expect(bare.panelOf(UiArt.panelBar, 'cat'), isNull);
     expect(bare.opaqueBox('top_detective_mark'), isNull);
   });
 
-  testWidgets('APP-UX-015 the hat and glass are drawn nine tenths of the '
-      'band tall, their drawn part and not the air round it', (tester) async {
-    await tester.runAsync(Art.load);
-    final art = Art.loaded.value!;
-    final mark = art.ui_(ModeLook.detective.mark!)!;
-    final box = art.opaqueBox(ModeLook.detective.mark!)!;
-    // The file is mostly air: its drawn part under half its height.
-    expect(box.height, lessThan(mark.height / 2));
+  test('APP-UX-015 a mark (the hat and glass until 2026-12-04, laid by no '
+      'mode since "Everywhere in Detective") stands on the foot of the band at '
+      'one and a half times its height, its drawn part only', () {
     const band = Size(360, ModeLook.bandHeight);
+    const box = Rect.fromLTWH(10, 40, 60, 30);
     final at = markRect(band, box);
-    expect(at.height, closeTo(ModeLook.bandHeight * 0.9, 0.01));
+    expect(at.height, closeTo(ModeLook.bandHeight * 1.5, 0.01));
     expect(at.center.dx, closeTo(band.width / 2, 0.01));
-    expect(at.center.dy, closeTo(band.height / 2, 0.01));
+    expect(at.bottom, closeTo(band.height, 0.01), reason: 'on its foot');
+    expect(-at.top, lessThanOrEqualTo(ModeLook.rise), reason: 'room above');
     expect(at.width / at.height, closeTo(box.width / box.height, 0.01));
-    // Before 2026-12-03 the whole file was fitted to the band.
-    expect(
-      at.height,
-      greaterThan(ModeLook.bandHeight * box.height / mark.height * 1.8),
-    );
     final rgba = Uint8List(4 * 4)..[2 * 4 + 3] = 255;
     expect(opaqueBoxOf(rgba, 2, 2), const Rect.fromLTRB(0, 1, 1, 2));
     expect(opaqueBoxOf(Uint8List(16), 2, 2), isNull);

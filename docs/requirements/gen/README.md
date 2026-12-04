@@ -84,3 +84,4 @@ Conventions:
 | [GEN-065](GEN-065.md) | Every case is one puzzle with only the statements on its cards |
 | [GEN-066](GEN-066.md) | Who had an X in their row or column was not on an X |
 | [GEN-067](GEN-067.md) | Generation is bounded and needs no hand-searched seed |
+| [GEN-068](GEN-068.md) | A hint step says which square a statement about others takes, and why |

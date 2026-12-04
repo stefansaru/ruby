@@ -362,9 +362,7 @@ mixin PtUi on WordingBase, PtNames, PtCommon, PtStatements, PtStory, PtHints {
         if (form != null) return null;
         return christmas ? 'meninos' : (cats ? 'gatos machos' : 'homens');
       case 'Men':
-        final men = christmas
-            ? 'meninos'
-            : (cats ? 'gatos machos' : 'homens');
+        final men = christmas ? 'meninos' : (cats ? 'gatos machos' : 'homens');
         if (form == 'os') return 'Os $men';
         return form == null ? capital(men) : null;
       case 'women':

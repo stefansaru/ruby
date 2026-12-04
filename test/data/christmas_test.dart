@@ -277,6 +277,9 @@ void main() {
       for (final level in levels) {
         // Fifteen at the least since the remake of 2026-12-02 (the silent
         // piece wears nothing, GEN-059, so fewer statements count a look).
+        // Kept at fifteen on 2026-12-04 (owner: "Keep 15, fix the
+        // generator"), when a remake drew 13 in Expert: the generator
+        // prefers a look statement a little more there (GEN-042).
         expect(told[level], greaterThanOrEqualTo(15), reason: level);
         expect(gender[level], greaterThan(10), reason: level);
       }

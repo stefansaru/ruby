@@ -27,23 +27,36 @@ void main() {
       final x = c.cells.indexWhere((Cell y) => c.cellLabel(y.index) == at);
       s.place(p, x);
     }
-    String sq(Iterable<int> xs) => [for (final x in xs) c.cellLabel(x)].join(',');
+    String sq(Iterable<int> xs) =>
+        [for (final x in xs) c.cellLabel(x)].join(',');
     final h = s.hint()!;
     final walk = hintWalk(c, s.pos, h, mode: mode);
     final b = StringBuffer()
-      ..writeln('${c.id} hint for ${c.people[h.person].name} -> ${c.cellLabel(h.cell)}')
-      ..writeln('answer: ${[for (var p = 0; p < c.people.length; p++) '${c.people[p].name}@${c.cellLabel(c.solution![p])}'].join(' ')}')
+      ..writeln(
+        '${c.id} hint for ${c.people[h.person].name} -> ${c.cellLabel(h.cell)}',
+      )
+      ..writeln(
+        'answer: ${[for (var p = 0; p < c.people.length; p++) '${c.people[p].name}@${c.cellLabel(c.solution![p])}'].join(' ')}',
+      )
       ..writeln('start: ${sq(walk.start)}');
     for (final (i, st) in walk.steps.indexed) {
       b
-        ..writeln('${i + 1}. [${st.cause.name}/${st.technique?.name}] ${st.text}')
+        ..writeln(
+          '${i + 1}. [${st.cause.name}/${st.technique?.name}] ${st.text}',
+        )
         ..writeln('   removed: ${sq(st.removed)}  left: ${sq(st.left)}');
-      st.gone.forEach((q, xs) => b.writeln('   gone ${c.people[q].name}: ${sq(xs)}'));
-      st.others.forEach((q, xs) => b.writeln('   shown ${c.people[q].name}: ${sq(xs)}'));
+      st.gone.forEach(
+        (q, xs) => b.writeln('   gone ${c.people[q].name}: ${sq(xs)}'),
+      );
+      st.others.forEach(
+        (q, xs) => b.writeln('   shown ${c.people[q].name}: ${sq(xs)}'),
+      );
     }
     b.writeln('solver steps before the placement:');
     for (final st in h.steps) {
-      b.writeln('   ${st.technique.name} p=${st.person == null ? '' : c.people[st.person!].name} clue=${st.clue} removed=${[for (final r in st.removed) '${c.people[r.$1].name}:${c.cellLabel(r.$2)}'].join(' ')}');
+      b.writeln(
+        '   ${st.technique.name} p=${st.person == null ? '' : c.people[st.person!].name} clue=${st.clue} removed=${[for (final r in st.removed) '${c.people[r.$1].name}:${c.cellLabel(r.$2)}'].join(' ')}',
+      );
     }
     // ignore: avoid_print
     print(b);

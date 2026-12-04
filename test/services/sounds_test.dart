@@ -59,8 +59,8 @@ void main() {
 
   tearDown(Sounds.reset);
 
-  test('APP-UX-011 the effects are the twenty-seven the owner listed, by '
-      'the names of their files', () {
+  test('APP-UX-011 APP-UX-020 the effects are the twenty-seven the owner '
+      'listed and the three of the motions, by the names of their files', () {
     expect(
       <String>[for (final s in Sfx.values) s.file],
       <String>[
@@ -70,6 +70,8 @@ void main() {
         'toggle_off', 'zoom_in', 'zoom_out', 'random_start', 'random_ready',
         'error_blocked', 'lesson_next', 'language_switch', 'cat_meow',
         'christmas_bell', 'detective_sting',
+        // The motions (owner, 2026-12-04, night; APP-UX-020).
+        'door_land', 'board_land', 'sparkle',
       ],
     );
     // The converter reads the names from the same file.
@@ -142,7 +144,15 @@ void main() {
     }
     expect(heard.paths, hasLength(Sfx.values.length));
     for (final (int i, Sfx sfx) in Sfx.values.indexed) {
-      expect(heard.volumes[i], sfx == Sfx.right ? 0.8 : 1.0, reason: sfx.file);
+      // The pops of the motions (APP-UX-020) are new effects with their
+      // own volume, quieter because they come several at a time.
+      final own = switch (sfx) {
+        Sfx.right => 0.8,
+        Sfx.doorLand => 0.7,
+        Sfx.boardLand => 0.5,
+        _ => 1.0,
+      };
+      expect(heard.volumes[i], own, reason: sfx.file);
     }
   });
 
@@ -204,7 +214,8 @@ void main() {
       return got;
     }
 
-    expect(since(), isEmpty);
+    // Opening, only the objects landing on the new board (APP-UX-020).
+    expect(since(), everyElement(Sfx.boardLand));
     await tapSquare(
       tester,
       c,
@@ -275,7 +286,9 @@ void main() {
         since(),
         p + 1 < c.people.length
             ? <Sfx>[Sfx.place, Sfx.right]
-            : <Sfx>[Sfx.place, Sfx.caseSolved],
+            // And the celebration's sparkle as the glass settles
+            // (APP-UX-020).
+            : <Sfx>[Sfx.place, Sfx.caseSolved, Sfx.sparkle],
       );
     }
     expect(tester.takeException(), isNull);

@@ -125,11 +125,7 @@ void checkBoard(Shipped s, CaseSession play, String trail) {
     );
     if (play.solved) {
       expect(play.silentMark, ClueMark.met, reason: trail);
-      expect(
-        c.people[play.answer].id,
-        s.oracle.answer(board),
-        reason: trail,
-      );
+      expect(c.people[play.answer].id, s.oracle.answer(board), reason: trail);
     }
   }
 

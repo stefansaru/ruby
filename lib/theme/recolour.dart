@@ -117,6 +117,34 @@ Uint8List recolour(
   return out;
 }
 
+/// [rgba] with only the shades of one hue recoloured: every pixel whose hue
+/// lies within [width] of [from]'s and whose saturation is at least [minS]
+/// moved from [from] onto [to] as [shadeOnto] does; the rest as drawn. For
+/// a panel whose coloured part is its frame, not its face (the red frame of
+/// the selected card, recoloured by the styles of 2026-12-04).
+Uint8List recolourHue(
+  Uint8List rgba, {
+  required int from,
+  required int to,
+  double width = 0.06,
+  double minS = 0.3,
+}) {
+  final out = Uint8List.fromList(rgba);
+  final a = hslOfArgb(from);
+  final b = hslOfArgb(to);
+  for (var i = 0; i + 3 < out.length; i += 4) {
+    if (out[i + 3] == 0) continue;
+    final px = hslOf(out[i], out[i + 1], out[i + 2]);
+    final d = (px.h - a.h).abs();
+    if (math.min(d, 1 - d) > width || px.s < minS) continue;
+    final (r, g, bl) = rgbOf(shadeOnto(px, a, b));
+    out[i] = r;
+    out[i + 1] = g;
+    out[i + 2] = bl;
+  }
+  return out;
+}
+
 /// The relative luminance of [c] (0xAARRGGBB), as WCAG 2 defines it.
 double luminance(int c) {
   double lin(int v) {

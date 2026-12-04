@@ -3,6 +3,102 @@
 What is no longer true, and decisions that were reversed, newest first. The other
 docs describe the present; this one keeps the reasons from being lost.
 
+## 2026-12-04
+
+### 2026-12-04 night: the modern Engine, motion, the glass, hint explanations, long press, crowded drawings (owner's rulings in `output/round_1203/decisions.md`, "Sprite audit" to "Hint sentences and long press")
+
+- Until 2026-12-04 **both trains' Engines** had the stove, the log pile and the coal heap
+  (the coal heap in every place); since then the control desk, the driver's seat and the
+  long control console (owner, problem 66: "Modern in both trains"); the codes i, p, q now
+  mean those three (GEN-064, docs/Settings.md).
+- Until 2026-12-04 a **one-square object** had at most two drawings (`variantsOf` 0/1);
+  since then three (`oneSquareDrawings`, APP-UX-013), for the control desk.
+- Until 2026-12-04 the **doors** of the home page shared the page's height with 28 px
+  gaps; since then they spread to fill the screen (owner: "an even bigger gap"; APP-UX-017).
+- Until 2026-12-04 the **detective's hat and glass on a striped band** were drawn on the
+  bar and the Detective door; since then nowhere in Detective (owner: "ditch the
+  hat+magnifying glass completely"; ruled "Everywhere in Detective"; APP-UX-015). A brass
+  rule stands on the Detective door instead; the file and its code are unused (TODO 232).
+- Until 2026-12-04 **nothing moved**: doors, lists and boards appeared at once. Since then
+  the motions of APP-UX-020 (short, a tap finishes them, none with reduced motion).
+- Until 2026-12-04 the **glass of APP-GAM-016** moved inward when the find was at an edge;
+  since then the lens stays centred on the find and the glass is drawn smaller there
+  (about 0.82 in a corner) (owner, problem 68).
+- Until 2026-12-04 the **hint's Close** stood beside the sentence; since then in the top
+  right corner of the note, on the "Step n of m" line (owner, problems 69b-d).
+- Until 2026-12-04 a **lesson's last hint step** showed a row with only a greyed Previous;
+  since then the row is left out there (the taller hint bar was cut by about 10 px on a
+  360x780 phone, APP-GAM-008 A1).
+- Until 2026-12-04 a **hint step** citing a statement about others gave no reason for the
+  person's squares it took away; since then it names each (one to three) and says why, and
+  a "beside" step names the squares that are on such an object, "on is not beside"
+  (GEN-068, problem 69). The first version of that sentence (the same day) stripped the
+  links from its phrase, so "grid" and "area" were not tappable in it; fixed the same day.
+- Until 2026-12-04 a **long press on an empty chair or towel** crossed it (APP-GAM-017);
+  since then a long press on any square holding an object opens that object's card with
+  all its squares ringed, and a drag of crosses never starts there (owner: "Long press
+  opens the card"; APP-UX-004). A tap still says "Nobody can stand there."
+- Until 2026-12-04 the **buzzes** went through Flutter's `HapticFeedback`, which obeys
+  the phone's "touch feedback" setting, off on many phones (owner: "vibration doesn't
+  work"); since then through the game's own Android channel
+  (`com.jinisolutions.ruby/vibration` in `MainActivity.kt`, amethyst's way: the view's
+  haptic feedback with FLAG_IGNORE_GLOBAL_SETTING; the VIBRATE permission), so the game's
+  "Vibration" switch decides (APP-UX-018).
+- Since 2026-12-04 `assets/art/wide/fallen_tree_v1.png` is **edited by hand** (changed in
+  the working tree on 2026-12-03 at 22:15; a fresh cut equals the committed file) and is
+  in `HAND_EDITED` (`tool/cut_sheets_extra.py`) beside the reeds, so no cut writes over it.
+- 2026-12-04: the **crowded drawings** found (a clutter measure and by eye at 40 px a
+  square: 51 drawings of 15 kinds) and five simpler sheets asked; the rule "a top holds two
+  or three big things" refines `docs/Art.md` 12.3's "whole top taken up" (12.38).
+- 2026-12-04: `tool/normalise_art.py` written and tried on a copy
+  (`output/normalise_try/`, 28.9 MB to 5.0 MB); `assets/` unchanged. The owner: "Yes, at
+  the end, as tried" (TODO 231). Choices then: own grid only under 60 art pixels a square
+  (the brief said 80; within 60 to 80 the 128 file cannot give the grid back), ball
+  baskets kept at 128, floors not colour-snapped, no zopfli.
+
+### 2026-12-04: the sprite audit, the pixel trial, the train's second objects, the new icon, "C Deep mode colour" (owner's rulings in `output/round_1203/decisions.md`, "Problem 64 and new19" to "Sprite audit")
+
+- Until 2026-12-04 the **STYLE line of every sprite prompt** (`tool/write_sprite_prompts.py`)
+  said "Crisp, low-resolution retro RPG pixel art, like a classic 16-bit game."; since the
+  lowres audit (owner: "Change it") it says "Crisp, detailed pixel art at about 80 pixels
+  per map square, clean hard edges, in the spirit of a classic 16-bit RPG." Accepted
+  prompts in `sprites/prompts/` are kept as they were (docs/Art.md 12.37).
+- 2026-12-04: `docs/Art.md` 12.36 said a new drawing could be asked at the facing seats'
+  pixel (34 art pixels a square); replaced the same day by 12.37: new sheets are asked at
+  80 a square (band 60 to 120). The pixel pass (`tool/pixel_pass.py`, every drawing shrunk
+  to 34 a square) was tried and not applied (owner: "Don't apply"); its trial copy stays
+  in `output/pixel_try/`. Its measure has the table pair backwards and is unreliable on
+  128-pixel files.
+- Until 2026-12-04 the **margin numbers** were 0.82 x max(0.22 of a square, 10 px) and the
+  **area names** max(0.17 of a square, the numbers), both finer than the art's pixel;
+  since then one Tiny pixel is one art pixel: 0.235 of a square for both, with an 8.2 px
+  floor on big grids (owner: "+38%, on the pixel grid"; APP-UX-019, APP-UX-008, 010).
+- Until 2026-12-04 **grid art, pieces and icons** were drawn with `FilterQuality.medium`
+  (smoothed); since then nearest-pixel (`artFilter`; owner: "Yes, crisp"; APP-UX-019).
+- Until 2026-12-04 the **heads on the statement cards** were 48 px; since then 68 (owner:
+  the portraits were "too small"; APP-UX-014).
+- Until 2026-12-04 the **app icon** was `icon_ruby` (a 3 x 3 map, two detectives, a ruby
+  under a lens; 2026-12-03), and before it `icon` (2026-11-25); the Android launcher had
+  only the legacy square icons, no adaptive icon. Since then the question mark and ruby
+  of `sprites/icon_question.png`, cut by `tool/cut_icon.py` (APP-AST-005). The old icons
+  are in `output/old/icon_ruby_launcher/`.
+- Until 2026-12-04 the **Luggage Cars** were among the rooms with fewer than three long
+  kinds; since then they have the pile of trunks and the mail bags too, and the Dining
+  Cars the bar counter and the serving trolley (docs/Art.md 12.33).
+- Until 2026-12-04 the **hat** on the detective's band was 0.9 of the band, centred; the
+  **cat** peeked from the band's foot; each **door** showed three heads. Since then the
+  hat is 1.5x the band, standing on its foot; the cat sits on the roof's ridge; five heads
+  per door (owner, problem 64; APP-UX-015, APP-UX-017).
+- Until 2026-12-04 the **mode colours** were those of 2026-12-03 (carmine bars and selected
+  tab, the plaid band and blue buttons in Detective; caramel #935A33 with rim #B8794A,
+  peach tab, apricot buttons for Cats; pine #1F5A3A with a gold rim, berry tab and buttons
+  at Christmas) and the selected statement card had a bright red frame. The owner: "the
+  detective red is too bright, and the checkered pattern looks awful". Three directions
+  were drawn (A warm wood and oxblood, B paper and ink, C deep mode colour); the owner
+  chose C: each mode one deep muted colour (oxblood, caramel-brown, pine), a quiet stripe
+  instead of the plaid, one brass for tabs and buttons, a muted selection frame
+  (APP-UX-015). A, B and their switch (`lib/theme/ui_style.dart`, RUBY_STYLE) were deleted.
+
 ## 2026-12-03
 
 ### 2026-12-03 night: mode colours, the hat, the door gap, the opening tab, the small icons (owner's rulings in `output/round_1203/decisions.md`, "Home page and mode colours"; problem 63)

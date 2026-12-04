@@ -212,6 +212,26 @@ abstract class Wording {
   /// one of those left for **Cora**."
   String hintNotAmong(CaseDef c, int person, Mode mode);
 
+  /// Why a step that cites a statement about others takes square [cell]
+  /// from [person] (GEN-068, 2026-12-04): what the square is by the
+  /// statement's [test] ([holds]: whether it holds there), then that the
+  /// person cannot be there. "**Column 6, row 2** is beside a **seat with
+  /// a table**, so **Anna** cannot be there."
+  String hintSquareOut(
+    CaseDef c,
+    int person,
+    int cell,
+    CellTest test,
+    bool holds,
+    Mode mode,
+  );
+
+  /// Square [cell] is on an object of [kind] and beside none: a statement
+  /// about being beside one does not count it (GEN-047, GEN-068).
+  /// "**Column 5, row 2** is on the **seat with a table**, and **on** is
+  /// not **beside**."
+  String hintOnNotBeside(CaseDef c, int cell, int kind, Mode mode);
+
   /// What ends every hint about a wrong placement: "Take **Cora** off
   /// this square and place her elsewhere."
   String hintTakeOff(CaseDef c, int person, Mode mode);

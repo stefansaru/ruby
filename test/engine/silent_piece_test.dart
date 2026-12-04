@@ -93,10 +93,7 @@ void main() {
     test('GEN-059 "no other woman" holds beside the silent piece; "nobody '
         'else" does not', () {
       // Dan and Eva share the Hall (boardPlacement); Eva is the silent piece.
-      final c = board(<String>[
-        'clue D others f 0',
-        'clue D others any 1',
-      ]);
+      final c = board(<String>['clue D others f 0', 'clue D others any 1']);
       final pos = boardPlacement(c);
       expect(c.clues[0].holds(c, pos), isTrue);
       expect(c.clues[1].holds(c, pos), isTrue);
@@ -108,11 +105,15 @@ void main() {
     test('GEN-059 the parser refuses a look on the silent piece and a '
         'second one, and reads the old keyword', () {
       expect(
-        () => parseCase(starterCase.replaceFirst('silent D Dan m', 'silent D Dan m hat')),
+        () => parseCase(
+          starterCase.replaceFirst('silent D Dan m', 'silent D Dan m hat'),
+        ),
         rejects('has no look'),
       );
       expect(
-        () => parseCase(starterCase.replaceFirst('person C Cora f', 'silent C Cora f')),
+        () => parseCase(
+          starterCase.replaceFirst('person C Cora f', 'silent C Cora f'),
+        ),
         rejects('exactly one silent piece'),
       );
       // TRANSITION: the keyword of the packs until they are made again.
@@ -124,7 +125,9 @@ void main() {
 
     test('GEN-059 the silent piece gives no statement', () {
       expect(
-        () => parseCase(starterCase.replaceFirst('clue A is on c', 'clue D is on c')),
+        () => parseCase(
+          starterCase.replaceFirst('clue A is on c', 'clue D is on c'),
+        ),
         rejects('the silent piece gives no statement'),
       );
     });
@@ -170,7 +173,10 @@ void main() {
         endsWith('; the key was not there.'),
       );
       // The glossary's words for the find (owner, 2026-12-02).
-      expect(words.termText('alone', Mode.detective), contains('what was stolen'));
+      expect(
+        words.termText('alone', Mode.detective),
+        contains('what was stolen'),
+      );
       expect(words.termText('alone', Mode.cat), contains('what was hidden'));
       expect(words.termText('alone', Mode.christmas), contains('what is lost'));
       // "Others" never counts the find by he, she or a look.
@@ -180,10 +186,11 @@ void main() {
         expect(wordingOf(language).appTitle, 'Ruby Detective Sudoku');
       }
       expect(words.appTitle, 'Ruby Detective Sudoku');
-      expect(
-        Mode.values.map(words.modeLabel),
-        <String>['Detective', 'Cats', 'Christmas'],
-      );
+      expect(Mode.values.map(words.modeLabel), <String>[
+        'Detective',
+        'Cats',
+        'Christmas',
+      ]);
     });
   });
 }

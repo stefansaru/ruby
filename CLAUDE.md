@@ -46,12 +46,16 @@ changed, down to "lift her off" and "Sleigh bell", is in docs/process/DoneLog.md
   (APP-UX-015); the lists open on Easy, then on the tab last used (APP-UX-017).
 - The art: every object, floor, head, look and find is drawn and cut, the screens are in
   the game's pixel art with a drawn top per mode on the bars and doors (APP-UX-012,
-  APP-UX-015; a few Material pieces remain, TODO 150, 222). Four fixed fonts (APP-UX-009,
+  APP-UX-015; a few Material pieces remain, TODO 150). Four fixed fonts (APP-UX-009,
   docs/Licences.md).
 - Eight languages on the menu through the wording layer (`lib/engine/lang/`,
   docs/features/Translation.md): English (UK), the source, and English (US); French,
   Polish, Portuguese (Brazil and Portugal), Romanian and Spanish are agent drafts that
   NO native speaker has read (TODO 142).
+- 2026-12-04: "C Deep mode colour" per mode (APP-UX-015); the question-mark app icon; the
+  Tiny font on the coarsest art pixel, drawing crisp (APP-UX-019). Art target 80 px a
+  square; eight sheets pending (TODO 226). Motion (APP-UX-020); a modern Engine in both
+  trains; vibration through the game's own Android channel; hint explanations (GEN-068).
 
 Half built:
 

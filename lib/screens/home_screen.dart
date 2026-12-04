@@ -1,3 +1,5 @@
+import 'dart:math' as math;
+
 import 'package:flutter/material.dart';
 
 import '../engine/case_text.dart';
@@ -12,7 +14,9 @@ import '../services/ready_cases.dart';
 import '../services/sounds.dart';
 import '../theme/mode_look.dart';
 import '../widgets/art.dart';
+import '../widgets/door_route.dart';
 import '../widgets/mode_door.dart';
+import '../widgets/motion.dart';
 import '../widgets/ui_art.dart';
 import 'app_menu.dart';
 import 'app_theme.dart';
@@ -22,7 +26,11 @@ import 'case_screen.dart';
 /// game's name, the menu, and a door for each mode, Detective, Cats and
 /// Christmas, each in its own look. A door opens its mode's list. The page
 /// itself wears the Detective look, the kit as it is: it is no mode's.
-class HomeScreen extends StatelessWidget {
+///
+/// The doors land when the page first shows (owner, 2026-12-04, night:
+/// "the 3 panels land gradually from left and right (randomly) in 1 sec";
+/// APP-UX-020) and a door opens into its list ([DoorRoute]).
+class HomeScreen extends StatefulWidget {
   const HomeScreen({super.key});
 
   /// The doors, top to bottom.
@@ -32,38 +40,168 @@ class HomeScreen extends StatelessWidget {
     Mode.christmas,
   ];
 
-  /// The room between two doors (owner, 2026-12-03, problem 63: "Bigger
-  /// gap between Detective / Cat / Christmas modes buttons"; about double
-  /// the 14 of before; APP-UX-017).
+  /// The least room between two doors (owner, 2026-12-03, problem 63:
+  /// "Bigger gap"; 28 since then). Since 2026-12-04 the gaps take all the
+  /// room the doors leave ("Spread to fill the screen"; [spread]).
   static const double doorGap = 28;
 
-  /// The heads on each door, by the name of their drawing: a few of the
-  /// cast the mode's cases are told with, never a find (APP-UX-015).
+  /// The page's room round the doors.
+  static const EdgeInsets margin = EdgeInsets.fromLTRB(16, 15, 16, 19);
+
+  /// The height of each door and of each gap on a page [height] tall
+  /// (owner, 2026-12-04, night: "there should be a even bigger gap between
+  /// the Detective / Cats and christmas buttons" -> "Spread to fill the
+  /// screen"; APP-UX-017): the doors at their own height and the rest in
+  /// the gaps, equal; on a page too short for gaps of [doorGap], the doors
+  /// shrink instead. Never a scroll.
+  static ({double door, double gap}) spread(double height) {
+    final n = doors.length;
+    final gap = (height - n * ModeDoor.height) / (n - 1);
+    if (gap >= doorGap) return (door: ModeDoor.height, gap: gap);
+    return (door: (height - (n - 1) * doorGap) / n, gap: doorGap);
+  }
+
+  /// The seed of the doors' sides, chosen once per launch (APP-UX-020:
+  /// "randomly"); a test sets it.
+  static int landingSeed = DateTime.now().microsecondsSinceEpoch;
+
+  /// The side each door comes in from, top to bottom: -1 the left, 1 the
+  /// right, from [seed].
+  static List<int> landingSides(int seed) {
+    final random = math.Random(seed);
+    return <int>[
+      for (final _ in doors)
+        if (random.nextBool()) 1 else -1,
+    ];
+  }
+
+  /// The doors' landing: each starts [landingGap] after the one above and
+  /// takes [landingEach]; all are in by [landingTotal] (owner: "in 1 sec").
+  static const Duration landingGap = Duration(milliseconds: 180);
+  static const Duration landingEach = Duration(milliseconds: 600);
+  static Duration get landingTotal =>
+      landingGap * (doors.length - 1) + landingEach;
+
+  /// The settle: a door runs a little past its place and comes back.
+  static const Curve settle = Cubic(0.2, 0.9, 0.3, 1.12);
+
+  /// How far door [index] still is from its place, as a share of the
+  /// screen's width (1 off the screen, 0 in place, a little below 0 in the
+  /// settle), [t] of [landingTotal] after the page showed.
+  static double landing(int index, double t) {
+    final ms = t * landingTotal.inMilliseconds;
+    final local =
+        ((ms - index * landingGap.inMilliseconds) / landingEach.inMilliseconds)
+            .clamp(0.0, 1.0);
+    return 1 - settle.transform(local);
+  }
+
+  /// When door [index] touches its place first, as a share of
+  /// [landingTotal]: its pop is heard then.
+  static double landedAt(int index) =>
+      (index * landingGap.inMilliseconds + 0.55 * landingEach.inMilliseconds) /
+      landingTotal.inMilliseconds;
+
+  /// The heads on each door, by the name of their drawing: five of the
+  /// cast the mode's cases are told with, never a find (APP-UX-015), each
+  /// unlike the others (owner, 2026-12-04, problem 64: "we should show 5
+  /// characters on the buttons"; APP-UX-017). Three until that day.
   static const Map<Mode, List<String>> doorHeads = <Mode, List<String>>{
     Mode.detective: <String>[
       'people_heads/anna',
       'people_heads/ben',
       'people_heads/cora',
+      'people_heads/hugo',
+      'people_heads/eva',
     ],
     Mode.cat: <String>[
       'cats_heads/woman_01',
       'cats_heads/man_03',
       'cats_heads/woman_06',
+      'cats_heads/woman_03',
+      'cats_heads/man_01',
     ],
     Mode.christmas: <String>[
-      'christmas_heads/santa',
+      'christmas_heads/juniper',
       'christmas_heads/mrs_claus',
+      'christmas_heads/santa',
       'christmas_heads/dasher',
+      'christmas_heads/frosty',
     ],
   };
 
-  /// Goes through the door of [mode]: its list, its ticks, its look.
-  static Future<void> open(BuildContext context, Mode mode) {
+  /// Goes through the door of [mode]: its list, its ticks, its look. The
+  /// list grows out of the door at [from] (APP-UX-020), when given.
+  static Future<void> open(BuildContext context, Mode mode, {Rect? from}) {
     Progress.setMode(mode);
     Sounds.play(effectOfMode(mode));
-    return Navigator.of(
-      context,
-    ).push(MaterialPageRoute<void>(builder: (_) => ModeListScreen(mode: mode)));
+    Widget list(BuildContext _) => ModeListScreen(mode: mode);
+    return Navigator.of(context).push(
+      from == null
+          ? MaterialPageRoute<void>(builder: list)
+          : DoorRoute<void>(builder: list, from: from, still: stillAt(context)),
+    );
+  }
+
+  @override
+  State<HomeScreen> createState() => _HomeScreenState();
+}
+
+class _HomeScreenState extends State<HomeScreen>
+    with SingleTickerProviderStateMixin {
+  late final AnimationController landing = AnimationController(
+    vsync: this,
+    duration: HomeScreen.landingTotal,
+  )..addListener(_pops);
+  late final List<int> sides = HomeScreen.landingSides(HomeScreen.landingSeed);
+  final List<GlobalKey> doorKeys = <GlobalKey>[
+    for (final _ in HomeScreen.doors) GlobalKey(),
+  ];
+  bool started = false;
+
+  /// The doors whose pop was heard.
+  int popped = 0;
+
+  void _pops() {
+    while (popped < HomeScreen.doors.length &&
+        landing.value >= HomeScreen.landedAt(popped)) {
+      popped++;
+      Sounds.play(Sfx.doorLand);
+    }
+  }
+
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    if (started) return;
+    started = true;
+    // Once per page, not again on the way back from a list (APP-UX-020).
+    if (stillAt(context)) {
+      // Nothing lands: no pops.
+      popped = HomeScreen.doors.length;
+      landing.value = 1;
+    } else {
+      // After the first frame, which shows the doors away: the page may be
+      // built in the app's warm-up frame, whose time is not the clock's
+      // the ticker would then count from.
+      WidgetsBinding.instance.addPostFrameCallback((_) {
+        if (mounted) landing.forward();
+      });
+    }
+  }
+
+  @override
+  void dispose() {
+    landing.dispose();
+    super.dispose();
+  }
+
+  void _open(BuildContext context, int i) {
+    final box = doorKeys[i].currentContext?.findRenderObject() as RenderBox?;
+    final from = box == null || !box.hasSize
+        ? null
+        : box.localToGlobal(Offset.zero) & box.size;
+    HomeScreen.open(context, HomeScreen.doors[i], from: from);
   }
 
   @override
@@ -84,28 +222,17 @@ class HomeScreen extends StatelessWidget {
                 title: Text(words.appTitle),
                 actions: const <Widget>[AppMenu(story: Mode.detective)],
               ),
-              body: SafeArea(
-                child: Padding(
-                  padding: const EdgeInsets.fromLTRB(16, 15, 16, 19),
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.stretch,
-                    children: <Widget>[
-                      for (final (int i, Mode mode)
-                          in doors.indexed) ...<Widget>[
-                        if (i > 0) const SizedBox(height: doorGap),
-                        Expanded(
-                          child: Theme(
-                            data: themeFor(lookFor(mode, art)),
-                            child: ModeDoor(
-                              key: ValueKey<String>('door-${mode.name}'),
-                              label: words.modeLabel(mode),
-                              heads: doorHeads[mode]!,
-                              onPressed: () => open(context, mode),
-                            ),
-                          ),
-                        ),
-                      ],
-                    ],
+              body: TapFinishes(
+                motion: landing,
+                // Nothing was seen landing: no pops.
+                onFinished: () => popped = HomeScreen.doors.length,
+                child: SafeArea(
+                  child: Padding(
+                    padding: HomeScreen.margin,
+                    child: LayoutBuilder(
+                      builder: (context, room) =>
+                          _doors(context, art, room.maxWidth, room.maxHeight),
+                    ),
                   ),
                 ),
               ),
@@ -115,6 +242,45 @@ class HomeScreen extends StatelessWidget {
       );
     },
   );
+
+  Widget _doors(BuildContext context, Art? art, double width, double height) {
+    final at = HomeScreen.spread(height);
+    // Off the screen: the page's width and its margin.
+    final away = width + HomeScreen.margin.horizontal;
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: <Widget>[
+        for (final (int i, Mode mode) in HomeScreen.doors.indexed) ...<Widget>[
+          if (i > 0) SizedBox(height: at.gap),
+          SizedBox(
+            height: at.door,
+            child: AnimatedBuilder(
+              animation: landing,
+              builder: (context, child) => PaintShift(
+                shift: Offset(
+                  sides[i] * away * HomeScreen.landing(i, landing.value),
+                  0,
+                ),
+                child: child,
+              ),
+              child: Theme(
+                data: themeFor(lookFor(mode, art)),
+                child: KeyedSubtree(
+                  key: doorKeys[i],
+                  child: ModeDoor(
+                    key: ValueKey<String>('door-${mode.name}'),
+                    label: words.modeLabel(mode),
+                    heads: HomeScreen.doorHeads[mode]!,
+                    onPressed: () => _open(context, i),
+                  ),
+                ),
+              ),
+            ),
+          ),
+        ],
+      ],
+    );
+  }
 }
 
 /// The list behind one door (APP-UX-017): the Tutorial tab and the levels
@@ -181,8 +347,10 @@ class _ModeListScreenState extends State<ModeListScreen> {
     listenable: Listenable.merge(<Listenable>[Progress.language, Art.loaded]),
     builder: (context, _) {
       // In the mode's look, whatever the app's theme is at that moment.
+      // Always wrapped, also when the app's theme is already this look (it
+      // becomes so while the door opens): a tree that changed shape would
+      // build the list again and its rows would slide in twice.
       final look = lookFor(mode, Art.loaded.value);
-      if (ModeLook.of(context) == look) return _tabs(context);
       return Theme(
         data: themeFor(look),
         child: Builder(builder: _tabs),
@@ -410,29 +578,35 @@ class _LessonList extends StatelessWidget {
     valueListenable: Progress.solved,
     builder: (context, _, _) {
       final solved = Progress.solvedIn(mode);
-      return ListView.builder(
-        itemCount: lessons.length,
-        itemBuilder: (context, i) {
-          final c = readHeader(lessons[i].text);
-          return ListTile(
-            key: ValueKey<String>(c.id),
-            leading: _rowNumber(context, i + 1),
-            title: Text(words.caseTitle(c.id, c.title)),
-            subtitle: Text(
-              lessonText(
-                lessons[i].teaches,
-                lessonCase(lessons[i], mode),
-                mode,
+      return SlideInRows(
+        child: ListView.builder(
+          itemCount: lessons.length,
+          itemBuilder: (context, i) {
+            final c = readHeader(lessons[i].text);
+            return SlideInRows.row(
+              i,
+              ListTile(
+                key: ValueKey<String>(c.id),
+                leading: _rowNumber(context, i + 1),
+                title: Text(words.caseTitle(c.id, c.title)),
+                subtitle: Text(
+                  lessonText(
+                    lessons[i].teaches,
+                    lessonCase(lessons[i], mode),
+                    mode,
+                  ),
+                ),
+                trailing: _rowEnd(solved: solved.contains(c.id)),
+                onTap: () => Navigator.of(context).push(
+                  MaterialPageRoute<void>(
+                    builder: (_) =>
+                        CaseScreen.lesson(lessons: lessons, index: i),
+                  ),
+                ),
               ),
-            ),
-            trailing: _rowEnd(solved: solved.contains(c.id)),
-            onTap: () => Navigator.of(context).push(
-              MaterialPageRoute<void>(
-                builder: (_) => CaseScreen.lesson(lessons: lessons, index: i),
-              ),
-            ),
-          );
-        },
+            );
+          },
+        ),
       );
     },
   );
@@ -450,26 +624,31 @@ class _PackList extends StatelessWidget {
     valueListenable: Progress.solved,
     builder: (context, _, _) {
       final solved = Progress.solvedIn(mode);
-      return ListView.builder(
-        itemCount: pack.length,
-        itemBuilder: (context, i) {
-          // Only the header is read here; the case is checked when opened.
-          final c = readHeader(pack[i]);
-          final size = c.sizes
-              .map(((int, int) g) => '${g.$1}x${g.$2}')
-              .join(' + ');
-          return ListTile(
-            leading: _rowNumber(context, i + 1),
-            title: Text(words.caseTitle(c.id, c.title)),
-            subtitle: Text(words.packLine(c.setting, size, c.people, mode)),
-            trailing: _rowEnd(solved: solved.contains(c.id)),
-            onTap: () => Navigator.of(context).push(
-              MaterialPageRoute<void>(
-                builder: (_) => CaseScreen(pack: pack, index: i),
+      return SlideInRows(
+        child: ListView.builder(
+          itemCount: pack.length,
+          itemBuilder: (context, i) {
+            // Only the header is read here; the case is checked when opened.
+            final c = readHeader(pack[i]);
+            final size = c.sizes
+                .map(((int, int) g) => '${g.$1}x${g.$2}')
+                .join(' + ');
+            return SlideInRows.row(
+              i,
+              ListTile(
+                leading: _rowNumber(context, i + 1),
+                title: Text(words.caseTitle(c.id, c.title)),
+                subtitle: Text(words.packLine(c.setting, size, c.people, mode)),
+                trailing: _rowEnd(solved: solved.contains(c.id)),
+                onTap: () => Navigator.of(context).push(
+                  MaterialPageRoute<void>(
+                    builder: (_) => CaseScreen(pack: pack, index: i),
+                  ),
+                ),
               ),
-            ),
-          );
-        },
+            );
+          },
+        ),
       );
     },
   );

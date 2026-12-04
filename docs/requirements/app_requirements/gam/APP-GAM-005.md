@@ -23,7 +23,7 @@ Owner, 2026-12-02, asked whether Start again should still ask "Clear the board?"
 - [x] Restart can be undone, and brings back the board, the crosses and the selection (`test/engine/session_test.dart`, `test/screens/undo_test.dart`)
 - [x] The undo arrow is off when there is nothing to take back (`test/screens/undo_test.dart`)
 - [ ] Redo (not asked for by the owner on 2026-12-02; open)
-- [ ] An undo icon drawn by the owner's artist (`icon_undo`, TODO 192); a stand-in drawn in code until then
+- [x] An undo icon drawn by the owner's artist (`icon_undo`, TODO 192): drawn and cut on 2026-12-04 (`input/new20`, sheet `ui_icons_3`); `PixelUndo` now only stands in when the art is not loaded
 - [ ] Judged on a phone by the owner (docs/testing/ManualTestPlan.md MT-38)
 
 ## Implementation
@@ -31,7 +31,7 @@ Owner, 2026-12-02, asked whether Start again should still ask "Clear the board?"
 
 *Not once solved* (the agent's decision, 2026-12-02): `canUndo` is false on a solved board, which no tap changes either; Start again still clears it, and that clear can be undone, which brings the solved board back.
 
-**The arrow** sits in the case bar between the title and the hint (APP-UX-012): `[back][start again] title [undo][hint][menu]`. Off (faint, 35 %, no touch) when `canUndo` is false, and while a lesson's walkthrough leads (no step asks for it). Tooltip `Wording.undoButton` ("Undo", approved by the owner 2026-12-02; drafts in the five other languages wait on native review, TODO 142). A tap also closes an open hint and any notice, as a placement does, and brings the selected card into view. Sound: `button`. Its icon is `icon_undo` when the art has one; until then `PixelUndo` (`lib/widgets/pixel_undo.dart`) draws a hooked arrow pixel by pixel in the kit's cream and dark outline, a stand-in and not final art.
+**The arrow** sits in the case bar between the title and the hint (APP-UX-012): `[back][start again] title [undo][hint][menu]`. Off (faint, 35 %, no touch) when `canUndo` is false, and while a lesson's walkthrough leads (no step asks for it). Tooltip `Wording.undoButton` ("Undo", approved by the owner 2026-12-02; drafts in the five other languages wait on native review, TODO 142). A tap also closes an open hint and any notice, as a placement does, and brings the selected card into view. Sound: `button`. Its icon is `icon_undo`, drawn by the owner's artist and cut on 2026-12-04 (`input/new20`, docs/Art.md 12.39); when the art is not loaded (the tests) `PixelUndo` (`lib/widgets/pixel_undo.dart`) draws a hooked arrow pixel by pixel in the kit's cream and dark outline, a stand-in and not final art.
 
 **Start again** stays where the owner put it on 2026-12-02: right of the back arrow. It clears the board **at once, with no question** (owner, 2026-12-02: "No question, Undo is enough"): one Undo brings it back. Sound: `button`. In a lesson it clears at the step that asks for it, as before.
 

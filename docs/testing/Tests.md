@@ -556,3 +556,29 @@ times each pack phase by phase (scene, list, add, kills, drop, unique, text, log
 extras) through the `GenProfile` hook of `generateCase`, writes nothing unless `--dump`
 is given, and is how the numbers of `docs/Performance.md` (2026-12-03) were taken. Two
 runs' `--dump` files compared with `cmp` show whether a change kept every case.
+
+### 2026-12-04: the new app icon, the train's second objects (ART)
+
+| File | Checks | Requirement |
+|---|---|---|
+| `test/app_icon_test.dart` (new) | Every Android density has its legacy icon (48 dp) and its adaptive foreground (108 dp, RGBA); the adaptive XML names the white background and the 16% inset; the foreground's drawn pixels all lie inside the 66 dp circle (and reach past 28 dp); every iOS icon has the size `Contents.json` gives and no alpha; the web icons and the favicon have their sizes. Reads the PNG files with `dart:io`'s zlib. | APP-AST-005 |
+| `test/gen/gen_test.dart`, `test/data/mapping_test.dart` (changed) | The Luggage Cars left the rooms allowed fewer than three long kinds (the trunk stack and the mail sacks). | GEN-046 |
+| `test/explore/words_test.dart` (changed) | "mail bags", like "reeds", takes "some" and "any". | GEN-041 |
+| `test/gen/look_weight_test.dart` (new) | Which statements count a look (`countsLook`): people with or without a hat, glasses or a scarf, and no other; the generator draws them twice as often at Christmas from Hard on. | GEN-042 |
+| `test/data/christmas_test.dart` (changed again) | The floor of 15 is back (owner, 2026-12-04: "Keep 15, fix the generator"). | GEN-042 |
+
+### 2026-12-04: one pixel size on the grid (problem 65, APP-UX-019)
+
+| File | Checks | Requirement |
+|---|---|---|
+| `test/widgets/pixel_size_test.dart` (new) | The Tiny face at 8/34 of a square, one of its pixels a 34th of a square (the art's pixel); numbers and names never smaller than before nor under 8.2, on the art's pixel above that, a third larger on a 6x6 grid; every number (five pixels tall, as wide as its digits, a pixel of air each side) fits its margin beside half the wall on grids of 4 to 12 at 336, 387 and 700 wide; the grid, the pieces and the icons drawn with `FilterQuality.none`, no `FilterQuality.medium` in their painters. | APP-UX-019 |
+| `test/widgets/tabs_test.dart` (changed) | The names' size is the numbers' (`tabFontOf` = `numberSizeOf`): 8.2 at least, 8/34 of a square when more. | APP-UX-008, APP-UX-019 |
+| `test/screens/numbers_test.dart` (changed) | The margin is `edgeOf` the grid (0.255 of a square, 0.31 from ten), no longer 0.22. | APP-UX-010, APP-UX-019 |
+| `test/widgets/ink_test.dart` (changed) | The disc measured is of a person on a square no area's name hangs over (the first tutorial case of one grid that has one): the larger names' dark edge reached into the first person's square. | APP-GAM-015, APP-UX-010 |
+| `test/screens/card_head_test.dart` (new) | The head on every card is `cardPieceSize`, 68 pixels, heads and letters alike, and the statements beside it keep more than 240 pixels at 360 wide (owner, 2026-12-04: the portraits "are currently too small"). | APP-UX-014 |
+| `test/screens/narrow_test.dart` (unchanged, passing again) | The longest French titles of the packs regenerated on 2026-12-04 include "Le Portefeuille malchanceux dans le Jardin", which two lines cannot hold at 360 wide: `BarTitle` now tries three lines (0.6 and 0.54 of the bar's size) before scaling down. | - |
+
+Not a test: `output/pixel_try/render_test.dart` and `render_real_test.dart` (run with
+`flutter test <file>`) draw a train case, a beach case, a Christmas case, a 12x12 grid and
+the main page at 411x914, with the trial art of `tool/pixel_pass.py` and with the real
+art; the pictures of 2026-12-04 are in `output/pixel_try/`.

@@ -286,11 +286,46 @@ const Map<String, Thing> plObjects = <String, Thing>{
     'półki na bagaż',
     'półkę na bagaż',
   ),
-  'dining table': Thing(
+  'dining table': Thing(G.m, 'stół jadalny', 'stołu jadalnego', 'stół jadalny'),
+  // The train's second four, in the packs since 2026-12-04 (input/new19):
+  // agent drafts (TODO 142). One can be on the mail sacks.
+  'trunk stack': Thing(G.m, 'stos kufrów', 'stosu kufrów', 'stos kufrów'),
+  'mail sacks': Thing(
+    G.pn,
+    'worki pocztowe',
+    'worków pocztowych',
+    'worki pocztowe',
+    'na',
+    'workach pocztowych',
+  ),
+  'bar counter': Thing(G.f, 'lada barowa', 'lady barowej', 'ladę barową'),
+  'serving trolley': Thing(
     G.m,
-    'stół jadalny',
-    'stołu jadalnego',
-    'stół jadalny',
+    'wózek kelnerski',
+    'wózka kelnerskiego',
+    'wózek kelnerski',
+  ),
+  // The modern Engine (2026-12-04, problem 66): agent drafts (TODO 142).
+  // One can be on the driver's seat.
+  'control desk': Thing(
+    G.m,
+    'pulpit sterowniczy',
+    'pulpitu sterowniczego',
+    'pulpit sterowniczy',
+  ),
+  'driver seat': Thing(
+    G.m,
+    'fotel maszynisty',
+    'fotela maszynisty',
+    'fotel maszynisty',
+    'na',
+    'fotelu maszynisty',
+  ),
+  'control console': Thing(
+    G.f,
+    'konsola sterownicza',
+    'konsoli sterowniczej',
+    'konsolę sterowniczą',
   ),
   'reception desk': Thing(
     G.f,
@@ -304,14 +339,7 @@ const Map<String, Thing> plObjects = <String, Thing>{
     'skrzyni z paszą',
     'skrzynię z paszą',
   ),
-  'toboggan': Thing(
-    G.m,
-    'tobogan',
-    'tobogana',
-    'tobogan',
-    'na',
-    'toboganie',
-  ),
+  'toboggan': Thing(G.m, 'tobogan', 'tobogana', 'tobogan', 'na', 'toboganie'),
   'bus': Thing(G.m, 'autobus', 'autobusu', 'autobus', 'w', 'autobusie'),
   'hay bale': Thing(
     G.f,

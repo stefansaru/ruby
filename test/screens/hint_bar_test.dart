@@ -81,6 +81,143 @@ String _textOf(WidgetTester tester, String key) => tester
 void main() {
   setUp(() => Progress.init(MemoryStore()));
 
+  for (final size in <Size>[const Size(360, 780), const Size(411, 914)]) {
+    testWidgets('APP-GAM-006 Close is in the top right corner of the hint '
+        'note, on the line of "Step n of m", the sentence to its left '
+        '(owner, 2026-12-04), at ${size.width.toInt()} by '
+        '${size.height.toInt()}', (tester) async {
+      final (pack, index, c) = _caseWith(
+        (CaseDef c) => !c.liar && _firstWalk(c).steps.length >= 2,
+      );
+      tester.view.physicalSize = size;
+      tester.view.devicePixelRatio = 1;
+      addTearDown(tester.view.reset);
+      await tester.pumpWidget(
+        MaterialApp(
+          home: CaseScreen(pack: pack, index: index),
+        ),
+      );
+      await tester.pumpAndSettle();
+      await tester.tap(find.byTooltip('Hint'));
+      await tester.pumpAndSettle();
+      final bar = tester.getRect(_bar);
+      final close = tester.getRect(_close);
+      final count = tester.getRect(
+        find.byKey(const ValueKey<String>('hint-count')),
+      );
+      final text = tester.getRect(
+        find.byKey(const ValueKey<String>('hint-text')),
+      );
+      // In the corner: its top at the top of the note, its right at the
+      // right, within the note's padding.
+      expect(close.top - bar.top, lessThan(8));
+      expect(bar.right - close.right, lessThan(12));
+      // On the line of the count, not lower.
+      expect((close.center.dy - count.center.dy).abs(), lessThan(4));
+      // The sentence is under it and to its left, never under the X.
+      expect(text.top, greaterThanOrEqualTo(close.bottom - 1));
+      expect(text.right, lessThanOrEqualTo(bar.right));
+    });
+  }
+
+  // The longest sentence a first hint says, over every pack (hard-065 on
+  // 2026-12-04: 514 characters, three squares named and two on a boat).
+  (List<String>, int, CaseDef)? longest;
+  (List<String>, int, CaseDef) longestFirst() {
+    if (longest != null) return longest!;
+    var most = -1;
+    for (final pack in casePacks.values) {
+      for (var i = 0; i < pack.length; i++) {
+        final c = parseCase(pack[i]);
+        final n = _firstWalk(c).steps.first.text.length;
+        if (n > most) {
+          most = n;
+          longest = (pack, i, c);
+        }
+      }
+    }
+    return longest!;
+  }
+
+  for (final size in <Size>[const Size(360, 780), const Size(411, 914)]) {
+    testWidgets('APP-GAM-006 the longest step: the note grows to its share, '
+        'the sentence is cut at a whole line with an arrow under it that '
+        'scrolls on, and "Last step" is in the row of the buttons '
+        '(2026-12-04), at ${size.width.toInt()} by ${size.height.toInt()}', (
+      tester,
+    ) async {
+      final (pack, index, c) = longestFirst();
+      tester.view.physicalSize = size;
+      tester.view.devicePixelRatio = 1;
+      addTearDown(tester.view.reset);
+      await tester.pumpWidget(
+        MaterialApp(
+          home: CaseScreen(pack: pack, index: index),
+        ),
+      );
+      await tester.pumpAndSettle();
+      await tester.tap(find.byTooltip('Hint'));
+      await tester.pumpAndSettle();
+      final bar = tester.getRect(_bar);
+      final cue = find.descendant(
+        of: _bar,
+        matching: find.byKey(const ValueKey<String>('solved-tips-more')),
+      );
+      expect(cue, findsOneWidget, reason: 'the sentence does not fit');
+      final arrow = tester.getRect(cue);
+      expect(
+        tester
+            .widget<AnimatedOpacity>(
+              find.ancestor(of: cue, matching: find.byType(AnimatedOpacity)),
+            )
+            .opacity,
+        1,
+      );
+      // The sentence's box ends at a whole line above the arrow.
+      final shown = tester.getRect(
+        find
+            .ancestor(
+              of: find.byKey(const ValueKey<String>('hint-text')),
+              matching: find.byType(Scrollable),
+            )
+            .first,
+      );
+      expect(shown.bottom, lessThanOrEqualTo(arrow.top + 0.5));
+      // The buttons stay inside the note, "Last step" with them, under
+      // the sentence.
+      final previous = tester.getRect(
+        find.byKey(const ValueKey<String>('hint-previous')),
+      );
+      expect(previous.top, greaterThanOrEqualTo(arrow.bottom - 0.5));
+      expect(previous.bottom, lessThanOrEqualTo(bar.bottom));
+      final lastButton = find.byKey(const ValueKey<String>('hint-last'));
+      if (lastButton.evaluate().isNotEmpty) {
+        expect(
+          tester.getRect(lastButton).top,
+          greaterThanOrEqualTo(arrow.bottom - 0.5),
+        );
+      }
+      // A tap on the arrow scrolls on; at the end the arrow goes.
+      for (var i = 0; i < 20; i++) {
+        final o = tester.widget<AnimatedOpacity>(
+          find.ancestor(of: cue, matching: find.byType(AnimatedOpacity)),
+        );
+        if (o.opacity == 0) break;
+        await tester.tap(cue);
+        await tester.pumpAndSettle();
+      }
+      expect(
+        tester
+            .widget<AnimatedOpacity>(
+              find.ancestor(of: cue, matching: find.byType(AnimatedOpacity)),
+            )
+            .opacity,
+        0,
+      );
+      expect(tester.takeException(), isNull);
+    });
+  }
+
   testWidgets('APP-GAM-006 the lamp puts marks on the grid and a bar above '
       'the cards; Next and the lamp step on; the marks are those of the '
       'step, black while several are left and one when one is', (tester) async {
@@ -320,7 +457,8 @@ void main() {
 
   testWidgets('APP-GAM-006 Previous goes back a step with its marks exactly '
       'as they were: off on the first step; the bar reads "Step n of m", '
-      'the sentence with Last step and Close, then Previous and Next; '
+      'Close in the corner, the sentence, then Previous, Next and Last '
+      'step; '
       'what a step takes from the others and the squares it speaks of are '
       'drawn', (tester) async {
     final (pack, index, c) = _caseWith(
@@ -338,28 +476,37 @@ void main() {
     expect(find.text(words.hintPreviousButton), findsOneWidget);
     bool on() => tester.widget<PixelButton>(previous).onPressed != null;
     expect(on(), isFalse);
-    // The layout the owner asked for: the count above the sentence, Last
-    // step and Close beside it, Previous and Next under it.
+    // The layout the owner asked for: the count above the sentence with
+    // Close beside it in the corner (2026-12-04), Previous, Next and Last
+    // step under it.
     final count = tester.getRect(
       find.byKey(const ValueKey<String>('hint-count')),
     );
     final text = tester.getRect(
       find.byKey(const ValueKey<String>('hint-text')),
     );
+    // What is seen of the sentence: its box, when it scrolls.
+    final box = find.ancestor(
+      of: find.byKey(const ValueKey<String>('hint-text')),
+      matching: find.byType(Scrollable),
+    );
+    final visible = box.evaluate().isEmpty
+        ? text
+        : tester.getRect(box.first).intersect(text);
     final close = tester.getRect(_close);
     final prev = tester.getRect(previous);
     final next = tester.getRect(_next);
     expect(count.bottom, lessThanOrEqualTo(text.top + 1));
-    expect(close.left, greaterThanOrEqualTo(text.right - 1));
+    expect(close.bottom, lessThanOrEqualTo(text.top + 1));
     expect(close.top, lessThan(prev.top));
-    expect(prev.top, greaterThanOrEqualTo(text.bottom - 1));
+    expect(prev.top, greaterThanOrEqualTo(visible.bottom - 1));
     expect(next.left, greaterThan(prev.left));
     if (walk.steps.length > 4) {
       final last = tester.getRect(
         find.byKey(const ValueKey<String>('hint-last')),
       );
-      expect(last.left, greaterThanOrEqualTo(text.right - 1));
-      expect(last.right, lessThanOrEqualTo(close.left + 1));
+      expect(last.top, greaterThanOrEqualTo(visible.bottom - 1));
+      expect(last.left, greaterThan(prev.left));
     }
 
     // Step on to the end, keeping what each step drew.

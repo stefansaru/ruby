@@ -39,8 +39,13 @@ void main() {
       for (final x in c.cells)
         if (c.canOccupy(x.index)) x.index,
     ];
-    final (one, two, three, four, five) =
-        (free[0], free[1], free[2], free[3], free[4]);
+    final (one, two, three, four, five) = (
+      free[0],
+      free[1],
+      free[2],
+      free[3],
+      free[4],
+    );
     s.place(0, one);
     s.toggleNote(two);
     s.select(1);

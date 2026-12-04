@@ -6,7 +6,7 @@
 **NORM Sources:** (derived; no normative register exists yet)
 
 ## Requirement
-Columns and rows are both **numbered**: column 1 is on the left, row 1 at the top. Every grid shows small numbers in the face Tiny5 on **all four sides**, close to the grid, in a margin of about a fifth of a square per side. On a case with two grids each grid has its own numbers.
+Columns and rows are both **numbered**: column 1 is on the left, row 1 at the top. Every grid shows small numbers in the face Tiny5 on **all four sides**, close to the grid, in a margin of about a quarter of a square per side (a fifth until 2026-12-04; their size and margin since then: APP-UX-019). On a case with two grids each grid has its own numbers.
 
 **Between two grids the row numbers are shown once** (2026-12-02): when the two grids of a case have the same number of rows and columns, they stand edge to edge (the left one at the right of its half, the right one at the left of its half) and the row numbers of the gap are drawn once, centred in it (by the left grid, on the edge of its box; the right grid draws none on its left). Two grids of different shapes keep their own numbers on both sides, as their rows do not line up. With the numbers off nothing is joined.
 
@@ -32,7 +32,7 @@ Owner, 2026-12-02, on the emulator's pictures (L10_01, "1 1" between the two gri
 Owner, 2026-12-01 (evening, `input/problem24.jpeg`): "please ensure that the numbers on the border of the grid appear at an even distance, roughly half the distance between left and the grid (or between right and the grid, or between top and the grid) so that the numbers under the bottom row appear at the same distance as the others. currently these are too close to the bottom border of the grid". The cause: the numbers were placed by their text box, and the wall is drawn across the grid's edge, half of it in the margin. Equal gaps on all four sides rather than every number centred in its margin (the agent's decision): beside the grid a centred "1" and a centred "12" would stand at two distances from the border.
 
 ## Acceptance Criteria
-- [x] Numbers on four sides in Tiny5; the margin is 0.22 of a square per side (`GridGeometry.edge`) and never under 10 logical pixels (`GridGeometry.minMargin`: on a grid of twelve by twelve on a phone a fifth of a square would not hold a number that can be read; the agent's addition)
+- [x] Numbers on four sides in Tiny5; the margin is 0.255 of a square per side, 0.31 on grids of ten and more (`GridGeometry.edgeOf`, APP-UX-019, 2026-12-04; 0.22 until then) and never under 10 logical pixels (`GridGeometry.minMargin`: on a grid of twelve by twelve on a phone a fifth of a square would not hold a number that can be read; the agent's addition)
 - [x] The switch is in the menu on the case list and in a case, saved and restored (`test/screens/numbers_test.dart`)
 - [x] Off: the margin is zero and a tap lands on the same square it is drawn on (`test/screens/numbers_test.dart`)
 - [x] A lesson shows numbers with the switch off

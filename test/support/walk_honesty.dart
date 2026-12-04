@@ -304,8 +304,7 @@ String? _justify(
       if (!_inLine(c, l, x)) return 'the square is not in the line';
       final also = <String>[
         for (var q = 0; q < c.people.length; q++)
-          if (k[q].any((int y) => y != x && _inLine(c, l, y)))
-            c.people[q].name,
+          if (k[q].any((int y) => y != x && _inLine(c, l, y))) c.people[q].name,
       ];
       if (also.isNotEmpty) {
         return 'as shown, ${also.join(', ')} could still be on another '

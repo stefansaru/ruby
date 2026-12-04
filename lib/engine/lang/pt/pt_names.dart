@@ -184,6 +184,17 @@ const Map<String, N> brObjects = <String, N>{
   'reception desk': ('balcão de recepção', 'm'),
   'feed bin': ('caixa de ração', 'f'),
   'toboggan': ('tobogã', 'm'),
+  // The train's second four, in the packs since 2026-12-04 (input/new19):
+  // agent drafts (TODO 142); the same in Portugal.
+  'trunk stack': ('pilha de baús', 'f'),
+  'mail sacks': ('sacos de correio', 'mp'),
+  'bar counter': ('balcão de bar', 'm'),
+  'serving trolley': ('carrinho de chá', 'm'),
+  // The modern Engine (2026-12-04, problem 66): agent drafts (TODO 142);
+  // Portugal says "consola" (pt_names_pt.dart).
+  'control desk': ('painel de comando', 'm'),
+  'driver seat': ('assento do maquinista', 'm'),
+  'control console': ('console de comando', 'm'),
   'bus': ('ônibus', 'm'),
   'hay bale': ('fardo de feno', 'm'),
   'tractor': ('trator', 'm'),

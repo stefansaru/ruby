@@ -46,8 +46,22 @@ the player taps it.
   larger when one is left.** A mark is smaller than a placed piece and has no
   badge, so that nobody takes one for the other.
 - **A bar pinned above the cards**, laid out as the owner asked (2026-12-01,
-  `input/problem27.jpeg`): "Step n of m" on top; the sentence, with "Last step"
-  (on a long walk) and **Close** beside it; **Previous** and **Next** under it.
+  `input/problem27.jpeg`): "Step n of m" on top, with **Close** in the note's top
+  right corner on the same line; the sentence; **Previous**, **Next** and "Last
+  step" (on a long walk) under it. The note grows with its sentence up to its
+  share of the screen; a longer sentence is cut at its last whole line with an
+  arrow under it that scrolls on (as the tips of a solved lesson, `TipsBox`;
+  2026-12-04, after the longer sentences of GEN-068 were cut mid-line with no cue
+  and "Last step" stood in the middle of the text). *Why the corner* (owner,
+  2026-12-04, `input/problem69b.jpeg` to `problem69d.jpeg`): "please also move the
+  "x" in the hint subwindow to be on the top right corner, it currently appears to
+  be slightly down, not exactly where it's supposed to be" (until then Close stood
+  beside the sentence, under the line of the count).
+  In a lesson, where Previous is always off and the last step has no Next, the
+  last step's bar has no row of buttons (2026-12-04). *Why:* Close's own row made
+  the bar taller, and on a 360 x 780 phone lesson 2's step "Place Carl" (the map
+  and the bar lit together) no longer fitted under the strip (APP-GAM-008, A1); a
+  row in which nothing can be pressed was the room to give back.
   Previous goes back one step with the marks exactly as they were (a step is a
   picture of its own, nothing is undone); it is there but off on the first step.
   The lamp again does what Next does. At the last step there is no Next, and the
@@ -157,7 +171,17 @@ later place, when nothing told in between rests on what it showed the first time
   ruby and exactly one person."; "the victim's area" until 2026-12-02), not "that area",
   which pointed at nothing when the area was not yet one the grid could light;
 - the areas of "more were in the Bridge than in the Cabin" and of the false
-  statement of a liar case are lit.
+  statement of a liar case are lit;
+- a step that cites a statement about others (the only one who, everyone else,
+  a count, a group) and takes one to three of the person's squares names each and
+  says why: "**Column 6, row 2** is beside a **seat with a table**, so **Anna**
+  cannot be there."; a step of a "beside" statement says of a square of the
+  person's that is on such an object (two at most): "**Column 5, row 2** is on the
+  **seat with a table**, and **on** is not **beside**." (owner, 2026-12-04,
+  problems 69a-d: "i do not understand how anna is supposed to be there based only
+  from the hints"; GEN-068; proposed copy). The grid is unchanged: the square
+  taken is a struck mark, the one left a mark (green when it is the last), and the
+  object ringed, which already tells them apart.
 
 ### A wrong placement
 

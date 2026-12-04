@@ -7,7 +7,9 @@ import 'package:flutter/material.dart';
 /// longer in most other languages ("Zepsuta fotografia rodzinna"); cut
 /// with "…" it could not be read on a narrow phone. So: on one line when
 /// it fits; otherwise on two lines in a smaller size, smaller again if it
-/// must; and scaled down as the last resort. It takes the room the bar
+/// must; then on three lines (2026-12-04: "Le Portefeuille malchanceux
+/// dans le Jardin" needs three on a phone 360 wide, its first two words
+/// being longer than the room); and scaled down as the last resort. It takes the room the bar
 /// gives its title and no more, so the buttons of the bar stay where they
 /// are.
 class BarTitle extends StatelessWidget {
@@ -17,6 +19,9 @@ class BarTitle extends StatelessWidget {
 
   /// The sizes tried for two lines, as shares of the bar's own size.
   static const List<double> _shares = <double>[0.82, 0.7, 0.6];
+
+  /// The sizes tried for three lines, when two do not hold it.
+  static const List<double> _threeShares = <double>[0.6, 0.54];
 
   @override
   Widget build(BuildContext context) {
@@ -44,6 +49,10 @@ class BarTitle extends StatelessWidget {
         for (final share in _shares) {
           final small = style.copyWith(fontSize: size * share, height: 1);
           if (fits(small, 2)) return Text(text, style: small, maxLines: 2);
+        }
+        for (final share in _threeShares) {
+          final small = style.copyWith(fontSize: size * share, height: 1);
+          if (fits(small, 3)) return Text(text, style: small, maxLines: 3);
         }
         return FittedBox(
           fit: BoxFit.scaleDown,

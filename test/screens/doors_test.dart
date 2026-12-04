@@ -316,15 +316,33 @@ void main() {
           findsNWidgets(HomeScreen.doorHeads[mode]!.length),
           reason: '$size ${mode.name}: every head of the door is drawn',
         );
+        // Five different heads, all inside the door (owner, 2026-12-04,
+        // problem 64: "we should show 5 characters on the buttons").
+        final heads = HomeScreen.doorHeads[mode]!;
+        expect(heads, hasLength(5), reason: mode.name);
+        expect(heads.toSet(), hasLength(5), reason: mode.name);
+        for (final e
+            in find
+                .descendant(of: door(mode), matching: find.byType(RawImage))
+                .evaluate()) {
+          final head = tester.getRect(find.byWidget(e.widget));
+          expect(
+            rect.inflate(0.5).contains(head.topLeft) &&
+                rect.inflate(0.5).contains(head.bottomRight),
+            isTrue,
+            reason: '$size ${mode.name}: a head leaves its door',
+          );
+        }
       }
-      // Twice as far apart as before 2026-12-03, all on the screen.
-      for (var i = 1; i < HomeScreen.doors.length; i++) {
-        expect(
+      // At least 28 apart (2026-12-03), and since 2026-12-04 spread to
+      // fill the page, the gaps equal ("Spread to fill the screen").
+      final gaps = <double>[
+        for (var i = 1; i < HomeScreen.doors.length; i++)
           tester.getRect(door(HomeScreen.doors[i])).top -
               tester.getRect(door(HomeScreen.doors[i - 1])).bottom,
-          HomeScreen.doorGap,
-        );
-      }
+      ];
+      expect(gaps.first, greaterThanOrEqualTo(HomeScreen.doorGap));
+      expect(gaps.last, closeTo(gaps.first, 0.01));
       await _save(tester, dir, '${size}_0_main');
       for (final mode in HomeScreen.doors) {
         await openDoor(tester, mode);

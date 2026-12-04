@@ -242,6 +242,16 @@ const Map<String, RoNoun> roObjects = <String, RoNoun>{
   'reception desk': RoNoun('n', 'birou de recepție', 'biroul de recepție'),
   'feed bin': RoNoun('f', 'ladă cu nutreț', 'lada cu nutreț'),
   'toboggan': RoNoun('f', 'sanie de lemn', 'sania de lemn'),
+  // The train's second four, in the packs since 2026-12-04 (input/new19):
+  // agent drafts (TODO 142).
+  'trunk stack': RoNoun('f', 'stivă de cufere', 'stiva de cufere'),
+  'mail sacks': RoNoun('f', 'grămadă de saci poștali', 'grămada de saci poștali'),
+  'bar counter': RoNoun('f', 'tejghea de bar', 'tejgheaua de bar'),
+  'serving trolley': RoNoun('n', 'cărucior de servire', 'căruciorul de servire'),
+  // The modern Engine (2026-12-04, problem 66): agent drafts (TODO 142).
+  'control desk': RoNoun('n', 'pupitru de comandă', 'pupitrul de comandă'),
+  'driver seat': RoNoun('n', 'scaun de mecanic', 'scaunul de mecanic'),
+  'control console': RoNoun('f', 'consolă de comandă', 'consola de comandă'),
   // 2026-12-02, the new places' objects (draft, TODO 142).
   'barrier': RoNoun('f', 'barieră', 'bariera'),
   'basket': RoNoun('m', 'coș', 'coșul'),

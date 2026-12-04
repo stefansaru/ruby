@@ -129,10 +129,9 @@ void main() {
       isFalse,
     );
     final without = parseCase(
-      text.replaceFirst('clue * more S Q\n', '').replaceAll(
-        RegExp('solution .*'),
-        '',
-      ),
+      text
+          .replaceFirst('clue * more S Q\n', '')
+          .replaceAll(RegExp('solution .*'), ''),
     );
     expect(solveExact(without).length, greaterThan(1));
   });
@@ -380,8 +379,7 @@ void main() {
   // is a lightbulb (problem 41), a person is a portrait, not a token or a
   // piece (problem 44), the walkthrough closes with an X, and Start again
   // asks nothing. No English lesson line may name what is gone.
-  test('APP-GAM-008 no lesson line names a control or a look that is gone',
-      () {
+  test('APP-GAM-008 no lesson line names a control or a look that is gone', () {
     final gone = RegExp(
       r'\*\*\+\*\*|"\+"|\blamp\b|\btoken|\bpawn|\bpiece|\bdisc\b|\bring\b|'
       r'\bcircle|\bSkip\b|Clear the board|victim|murder',

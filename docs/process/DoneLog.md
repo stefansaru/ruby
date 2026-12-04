@@ -1055,3 +1055,196 @@ The owner: "The other small icons please add them to the all_prompts". Notes:
 - `output/prompts/all_prompts.txt` holds 3 prompts, the icons third;
   `output/prompts/ui_icons_3.txt`; `docs/Art.md` 12.32. `icon_prompt.md` untouched.
 - Left: the drawing (TODO 192, 222).
+
+## Five heads, the hat, the cat on the ridge, "C Deep mode colour" (2026-12-04, DESIGN)
+
+The owner, 2026-12-04 (problem 64; rulings in `output/round_1203/decisions.md`, "Problem
+64 and new19"). Notes: `output/progress/design_2026-12-04.md`; pictures
+`output/shots/design_1204/` (`final/`, `compare_final.png`).
+
+- Five heads per door (`HomeScreen.doorHeads`, `ModeDoor.headGap`; APP-UX-017), the hat
+  1.5x the band standing on its foot (`ModeLook.markHeight`, `markRect`, `rise` 24), the
+  cat on the roof's ridge (`peekRect`, `ModeLook.ridge`, `peekHeight`; APP-UX-015).
+- Research and three style directions rendered side by side; the owner chose "C Deep mode
+  colour": oxblood / caramel-brown / pine bars, one brass for tabs and buttons, the
+  detective's quiet stripe instead of the plaid, the selected card's frame in the mode's
+  muted colour (`ModeLook.stripe`, `selected`, `frames`, `recolourHue`); A, B and the
+  style switch deleted. APP-UX-015 rewritten; `docs/features/Modes.md`, `Screens.md`.
+- Tests: `mode_colours_test`, `mode_look_test`, `doors_test`, `design_shots_test`.
+- Left: the owner judges it on a phone (TODO 220); the unused plaid file (TODO 229).
+
+## The new app icon and the train's second objects (2026-12-04, ART)
+
+The owner, 2026-12-04 (`input/new19`; follow-up rulings under "Problems 65 and 66").
+Notes: `output/progress/art_2026-12-04.md`; pictures `output/shots/art_round9/`.
+
+- **TODO 225 closed:** the new app icon (question mark and ruby, kept as
+  `sprites/icon_question.png`) on Android (legacy and adaptive, white background as in
+  amethyst), iOS, web and the 512 px store icon, cut by `tool/cut_icon.py` (APP-AST-005,
+  `test/app_icon_test.dart`, `docs/Art.md` 12.33). Seeing it on the phone moved to TODO 220.
+- The pile of trunks and the mail bags in both Luggage Cars, the bar counter and the
+  serving trolley in both Dining Cars (14 files; `trainKinds`, `backedKinds`); names in
+  every language (owner: "pile of trunks", "mail bags"; US "serving cart"); packs and
+  books made again (TODO 221).
+- The short drawings asked again (`objects_long_67`) and the Engine's new objects
+  prompted (`objects_train_3`: control desk x3, driver's seat x2; `objects_long_68`: the
+  long control console), with their cutters; `docs/Settings.md`, `docs/Art.md` 12.34 and
+  12.35, GEN-064 (TODO 226, 227).
+- "Keep 15, fix the generator": look statements drawn twice as often at Christmas from
+  Hard on (`countsLook`, `lookBoost`, GEN-042, `test/gen/look_weight_test.dart`); the
+  Christmas pack and the books made again.
+- Gates: analyze clean, 1026 tests passed, dry run unchanged, `check_cases` 1995 cases
+  sound, coverage of the core 99.14 %; campaign sweep passed (4794 soft findings).
+
+## One pixel size: crisp drawing, area names and numbers, bigger card heads (2026-12-04, PIXEL)
+
+The owner, 2026-12-04 (problem 65; rulings under "Problems 65 and 66" and "Pixel trial").
+Notes: `output/progress/pixel_2026-12-04.md`; pictures `output/pixel_try/`.
+
+- `tool/pixel_pass.py` (`measure`, `run`, `check`; after pushy's `pixelate`) tried on a
+  copy of every drawing (`output/pixel_try/art/`); the owner: "Don't apply".
+- Margin numbers and area names on the art's pixel, 0.235 of a square with an 8.2 px
+  floor (`numberSizeOf`, `tabFontOf`, `GridGeometry.edgeOf`, `lib/widgets/case_grid.dart`);
+  grid art, pieces and icons drawn nearest-pixel (`artFilter`); card heads 68 px
+  (`cardPieceSize`); long titles try three lines before scaling down. APP-UX-019 (new),
+  APP-UX-008, 010, 014 amended; `docs/Art.md` 12.36.
+- Tests: `test/widgets/pixel_size_test.dart`, `test/screens/card_head_test.dart` (new);
+  `tabs_test`, `numbers_test`, `ink_test`.
+- Left: judged on a phone (TODO 220); a third variant for one-square objects (TODO 228);
+  the glossary's pictures (TODO 230).
+
+## The sprite audit: 80 art pixels a square, seven sheets to draw again (2026-12-04, LOWRES)
+
+The owner, 2026-12-04 ("Sprite audit": "determine what would be the optimal resolution to
+display in each tile"; "All seven sheets"; "Change it"). Notes:
+`output/progress/lowres_2026-12-04.md`; `output/lowres_1204/list.md`, `measure.csv`.
+
+- Every drawing traced to the sheet piece it was cut from (876 of 888 byte for byte) and
+  its art pixel measured there; target 80 art pixels a square, band 60 to 120
+  (`docs/Art.md` 12.37).
+- Seven redraw sheets, 52 drawings (`tool/sprite_prompts_round9.py` section 7), in
+  `output/prompts/all_prompts.txt` (now 11 prompts); `cut_fine` in
+  `tool/cut_sheets_round9.py`, tried on made-up sheets; the STYLE line of every prompt
+  changed (docs/History.md).
+- Left: the drawings (TODO 226).
+
+## input/new20: the eleven sheets cut, the modern Engine (2026-12-04, NEW20)
+
+The owner's eleven drawings of the day's first list (`input/new20`). Notes:
+`output/progress/new20_2026-12-04.md`; contact sheets `output/new20_check/`.
+
+- **TODO 192, 222 closed:** `ui_icons_3` cut (`icon_undo`, `icon_vibration`,
+  `icon_vibration_off`); `UiArt.vibrationOff`, the menu swaps it in when the switch is off
+  (APP-UX-018, APP-GAM-005 amended; `haptics_test`).
+- Accepted and cut: `objects_train_3`, `objects_long_67` (TODO 221: the pile of trunks, the
+  mail bags standing, the bar counter lying), `objects_long_68`, `objects_variants_1_fine`,
+  `objects_variants_6_fine`, `objects_long_fine_1` (seat pair table h1, v1, h2),
+  `objects_long_fine_2`, `objects_long_fine_3` (long bench); the old files in
+  `output/old/`. Refused, the old files kept: `objects_variants_7_fine`, `things_2_fine`
+  (no finer), the air mattress, the seat pair table standing and both bunk berths standing;
+  asked again as prompts 6 to 8 (TODO 226). The cutter settings (`NEW20_EVEN`,
+  `NEW20_SHARE`, `FINE_REFUSED`, `NOT_CUT`) in `tool/sprite_prompts_round9.py` section 9;
+  a full scratch cut equals the files in use byte for byte (888) but for the hand-edited
+  reeds and `wide/fallen_tree_v1.png`.
+- **TODO 227 closed:** both Engines modern: control desk (i, the Engine's must, three
+  drawings), driver's seat (p, can be stood on), control console (q, two squares,
+  backed); stove, log pile and coal heap out of both trains; names in six languages
+  (English approved). GEN-046, GEN-064, `docs/Settings.md`, `docs/Art.md` 12.39.
+- **TODO 228 closed:** `oneSquareDrawings`; `variantsOf` and `objectName` know three
+  drawings (APP-UX-013).
+- Every pack and the books made again. Gates: analyze clean, 1036 tests passed, dry run
+  unchanged, `check_cases` 1995 cases sound, core coverage 99.13 %; campaign sweep 1815
+  cases, no guess or leap.
+
+## The crowded drawings (2026-12-04, CROWDED)
+
+The owner, 2026-12-04: "some of the objects e.g. counters with things on it are way too
+detailed ... too crowded". Notes: `output/progress/crowded_2026-12-04.md`;
+`output/crowded_1204/list.md`.
+
+- All 530 board drawings looked at at 40 px a square with a clutter measure: 51 drawings
+  of 15 kinds truly crowded.
+- Five simpler sheets (`objects_simple_1`, `objects_long_simple_1` to `_4`) in
+  `tool/sprite_prompts_round9.py` section 8, prompts 1 to 5 of `all_prompts.txt`;
+  `cut_simple` in `tool/cut_sheets_round9.py`, tried on made-up sheets; `docs/Art.md`
+  12.38.
+- Left: the drawings (TODO 226), the second tier (TODO 233).
+
+## The normalise tool, tried on a copy (2026-12-04, NORMALISE)
+
+The owner's idea of 2026-12-04 (each drawing at its own resolution, smaller files). Notes:
+`output/progress/normalise_2026-12-04.md`; pictures `output/normalise_try/`.
+
+- `tool/normalise_art.py` (`run`, `check`; `on_save`, `note_source`, `write_sizes` for the
+  cutters), tried on a snapshot of `assets/art`: 28.9 MB to 5.0 MB; no loader change
+  needed. `cutters.patch` and `loader.patch` written, not applied; `assets/` unchanged.
+- The owner: "Yes, at the end, as tried". Left: the run (TODO 231).
+
+## Problems 67, 68, 69: rings for an object's card, the centred glass, hint explanations (2026-12-04, P67)
+
+The owner's problems 67 to 69 (2026-12-04). Notes: `output/progress/p67_2026-12-04.md`;
+pictures `output/shots/p67/`.
+
+- GEN-068 (new): a hint step citing a statement about others names each of the person's
+  squares it takes (one to three) and says why; a "beside" step names the squares that are
+  on such an object, "on is not beside" (`_Walk._explain` in `lib/engine/hint_story.dart`,
+  `Wording.hintSquareOut`, `Wording.hintOnNotBeside` in all eight languages). English
+  approved by the owner; seven languages are drafts (TODO 142). Fixture normal-086 in
+  `test/engine/hint_why_test.dart`; sweep of all packs: 20,382 steps, 743 with a named
+  square, 272 with the on-note.
+- The hint's Close in the top right corner (`lib/screens/hint_bar.dart`;
+  `docs/features/Hints.md`).
+- Problem 67: while an object's card is up, every square of every object of that kind is
+  ringed (`objectSquares`, `withObjectLit`; APP-UX-004, `docs/features/Glossary.md`).
+- Problem 68: the glass centred on the find, smaller at an edge (`glassFit`), arriving in
+  1.4 s with the find zooming from 2.0 to 1.2 (APP-GAM-016).
+- Left: judged on a phone (TODO 220).
+
+## Motion: doors land, a door opens, rows slide, the board drawn, the solved celebration (2026-12-04, ANIM)
+
+The owner, 2026-12-04 night ("Spread to fill the screen", "Everywhere in Detective",
+"From the nearest edge", and the motions chosen). Notes: `output/progress/anim_2026-12-04.md`;
+frames `output/shots/anim_1204/`.
+
+- APP-UX-020 (new): motion is short, a tap finishes it, reduced motion shows none.
+  APP-UX-011, APP-UX-015, APP-UX-017 and APP-GAM-015 amended.
+- Phase 1: the doors spread to fill the screen and land from left and right (seeded,
+  in by 960 ms); a door opens into its list (`DoorRoute`, 320 ms); the rows slide in
+  (`lib/widgets/motion.dart`, `lib/widgets/door_route.dart`). No hat or glass in Detective;
+  a brass rule on its door.
+- Phase 2: the board drawn on a new case (floors and walls swept, objects flying from the
+  nearest edge with a squash, at most 1.8 s; `BoardEntrance` in
+  `lib/widgets/board_motion.dart`), the placement bounce and the wrong piece's shake, the
+  stamp's slam, the solved celebration (sparkles, snow or paw prints from the find;
+  `CaseMotion` in `lib/screens/case_motion.dart`).
+- Three sounds (`door_land`, `board_land`, `sparkle`) in `lib/services/sounds.dart`, their
+  prompts 28 to 30 of `output/prompts/sfx_prompts.txt`; `docs/Sound.md`,
+  `docs/features/Screens.md`.
+- Tests: `test/screens/motion_test.dart` (7), `test/screens/board_motion_test.dart` (9).
+- Left: the sounds (TODO 226), judged on a phone (TODO 220), the unused mark (TODO 232).
+
+## Two red tests, long press opens the card, the vibration (2026-12-04, FIX)
+
+Notes: `output/progress/fix_2026-12-04.md`; pictures `output/shots/long_press_1204/`.
+
+- `glossary_test` APP-UX-004: the GEN-068 sentence stripped the links from its phrase in
+  en, es, fr, pt and ro; the links kept (owner ruling 2026-12-02: area and grid tappable
+  wherever a hint says them).
+- `lesson_screen_test` A1 at 360x780: `HintBar` leaves out its row of buttons on a
+  lesson's last hint step (52 px saved); `docs/features/Hints.md`, APP-GAM-008.
+- Long press on a square that holds an object opens its card with its squares ringed
+  (`objectLinkAt` in `lib/engine/glossary.dart`, `_noteCell` in
+  `lib/screens/case_screen.dart`); no stroke starts there (APP-UX-004, APP-GAM-017,
+  `docs/features/Glossary.md`; `test/screens/notes_test.dart`).
+- GEN-068 copy approved, recorded in GEN-068 and `en_story.dart`.
+- Left: judged on a phone (TODO 220).
+
+## The vibration through the game's own channel; a hand-edited drawing kept (2026-12-04)
+
+- The buzzes through the game's own Android channel (`com.jinisolutions.ruby/vibration`
+  in `MainActivity.kt`, as amethyst does: haptic feedback with FLAG_IGNORE_GLOBAL_SETTING;
+  VIBRATE permission), so they work with the phone's "touch feedback" off (APP-UX-018;
+  owner: "vibration doesn't work").
+- `wide/fallen_tree_v1.png` protected as hand-edited (`HAND_EDITED`,
+  `tool/cut_sheets_extra.py`), beside the reeds, so no cut writes over it.
+- Left: the vibration judged on a phone (TODO 220).

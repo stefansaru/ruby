@@ -206,6 +206,31 @@ mixin RoHints on WordingBase, RoNames, RoCommon, RoStatements, RoStory {
       'Deci această căsuță nu este printre cele rămase pentru '
       '${piece(c, person, mode, bare: true)}.';
 
+  /// "Căsuța **coloana 6, rândul 2** este lângă ..., deci **Anna** nu
+  /// poate fi acolo." (GEN-068, 2026-12-04; agent draft.)
+  @override
+  String hintSquareOut(
+    CaseDef c,
+    int person,
+    int cell,
+    CellTest test,
+    bool holds,
+    Mode mode,
+  ) {
+    final what = phrase(c, test, neg: !holds, now: true);
+    return 'Căsuța **${square(c, cell)}** $what, deci '
+        '${piece(c, person, mode)} nu poate fi acolo.';
+  }
+
+  /// "Căsuța **coloana 5, rândul 2** are ...: a fi **pe** el nu înseamnă a
+  /// fi **lângă** el." (GEN-068, 2026-12-04; agent draft.)
+  @override
+  String hintOnNotBeside(CaseDef c, int cell, int kind, Mode mode) {
+    final what = stripLinks(phrase(c, OnKind(kind), now: true));
+    return 'Căsuța **${square(c, cell)}** $what: a fi **pe** el nu înseamnă '
+        'a fi **lângă** el.';
+  }
+
   @override
   String hintTakeOff(CaseDef c, int person, Mode mode) {
     final who = c.people[person];

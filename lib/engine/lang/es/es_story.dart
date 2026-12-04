@@ -200,6 +200,31 @@ mixin EsHints on WordingBase, EsNames, EsCommon, EsStatements, EsStory {
       'Así que esta casilla no es una de las que quedan para '
       '${piece(c, person, mode)}.';
 
+  /// "La casilla **columna 6, fila 2** está junto a ..., así que **Anna**
+  /// no puede estar ahí." (GEN-068, 2026-12-04; agent draft.)
+  @override
+  String hintSquareOut(
+    CaseDef c,
+    int person,
+    int cell,
+    CellTest test,
+    bool holds,
+    Mode mode,
+  ) {
+    final what = phrase(c, test, neg: !holds, now: true);
+    return 'La casilla **${square(c, cell)}** $what, así que '
+        '${piece(c, person, mode)} no puede estar ahí.';
+  }
+
+  /// "La casilla **columna 5, fila 2** tiene ...: estar **encima** no es
+  /// estar **junto a** él." (GEN-068, 2026-12-04; agent draft.)
+  @override
+  String hintOnNotBeside(CaseDef c, int cell, int kind, Mode mode) {
+    final what = stripLinks(phrase(c, OnKind(kind), now: true));
+    return 'La casilla **${square(c, cell)}** $what: estar **encima** no es '
+        'estar **junto a** él.';
+  }
+
   /// "Quita a **Cora** de esta casilla y colócala en otra."; a thing has
   /// no "a" and the pronoun of its noun: "Quita el **collar** ... y
   /// colócalo en otra."; the mouse "Quita al **ratón** ... y colócalo".

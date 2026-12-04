@@ -551,18 +551,19 @@ const List<SettingDef> christmasSettings = <SettingDef>[
     <AreaSpec>[
       // No sofa, double bed, rug or long wooden bench in a train (owner,
       // 2026-12-03, problems 52 and 60); as in the Train (settings.dart):
-      // the train's own objects, drawn the same day ([trainKinds]).
+      // the train's own objects, drawn the same day ([trainKinds]); the
+      // second four (trunk stack, mail sacks; bar counter, serving trolley)
+      // joined on 2026-12-04. The Engine modern since the same day
+      // (problem 66): control desk (its must), driver's seat, console.
       AreaSpec('Engine', 'cpimq', must: 'i', grid: 0),
       AreaSpec('First Class', 'ctlshyz', must: 'cy'),
       AreaSpec('Second Class', 'cljyz', must: 'cjy'),
-      AreaSpec('Dining Car', 'ctsugejr', must: 'tgr'),
+      AreaSpec('Dining Car', 'ctsugejrbf', must: 'tgr'),
       AreaSpec('Sleeper', 'xlwz', must: 'x'),
-      AreaSpec('Luggage Car', 'klvdhz', must: 'klvz'),
+      AreaSpec('Luggage Car', 'klvdhzan', must: 'klvz'),
     ],
     <KindSpec>[
       KindSpec('c', 'seat', sit: true),
-      KindSpec('p', 'log pile', sit: false, shape: Shape.three),
-      KindSpec('i', 'stove', sit: false),
       KindSpec('m', 'crate', sit: false),
       KindSpec('t', 'table', sit: false),
       KindSpec('l', 'suitcase', sit: false),
@@ -576,8 +577,6 @@ const List<SettingDef> christmasSettings = <SettingDef>[
       KindSpec('v', 'sack', sit: false),
       KindSpec('d', 'ladder', sit: false, shape: Shape.three),
       KindSpec('h', 'clothes rack', sit: false, shape: Shape.two),
-      // Drawn in every way it lies on 2026-12-03 (docs/Art.md 12.27).
-      KindSpec('q', 'coal heap', sit: false, shape: Shape.two),
       ...trainKinds,
     ],
     <String>[],

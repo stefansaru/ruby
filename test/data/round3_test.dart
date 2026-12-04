@@ -68,7 +68,10 @@ void main() {
         'title $title',
       );
       final own = first.areas[first.cells[first.solution![first.silent]].area];
-      final head = first.title.substring(0, first.title.lastIndexOf(' in the '));
+      final head = first.title.substring(
+        0,
+        first.title.lastIndexOf(' in the '),
+      );
       expect(
         titleFault(parseCase(retitled('$head in the ${own.name}'))),
         contains('names the area'),

@@ -470,8 +470,8 @@ void main() {
   testWidgets('APP-UX-015 the tops of the bars (owner, 2026-12-03, problems '
       '55 and 56): Christmas snow, not wood, above the garland with the '
       "phone icons dark; a top strip runs along the band, the cats' "
-      "peeking cat over it, the detective's hat and glass in its middle; "
-      'the detective has a band only with its drawing', (tester) async {
+      'peeking cat over it; the detective has no band, even with its hat and '
+      'glass drawn (2026-12-04)', (tester) async {
     const wood = Color(0xFF5B3A22);
     const roof = Color(0xFFB03020);
     const peek = Color(0xFF20B030);
@@ -564,11 +564,22 @@ void main() {
     Art.loaded.value = art;
     look = lookFor(Mode.cat, art);
     await bar(look, phone: 24);
-    for (final x in <double>[10, 100, 300, 390]) {
+    for (final x in <double>[10, 100, 200, 300, 390]) {
       expect(await _pixel(tester, boundary, Offset(x, 24 + 28)), roof);
     }
-    expect(await _pixel(tester, boundary, const Offset(200, 24 + 28)), peek);
-    expect(await _pixel(tester, boundary, const Offset(200, 4)), wood);
+    // On the roof (owner, 2026-12-04, problem 64): the cat peeks over the
+    // band's top edge, its foot behind the ridge, not at the band's foot.
+    final at = peekRect(
+      const Size(400, ModeLook.bandHeight),
+      const Size(128, 62),
+    );
+    expect(at.bottom, closeTo(ModeLook.bandHeight * ModeLook.ridge, 0.01));
+    expect(at.top, lessThan(0), reason: 'it rises over the band');
+    expect(-at.top, lessThanOrEqualTo(ModeLook.rise));
+    expect(await _pixel(tester, boundary, const Offset(200, 24 - 6)), peek);
+    expect(await _pixel(tester, boundary, const Offset(200, 24 + 2)), roof);
+    expect(await _pixel(tester, boundary, const Offset(10, 24 - 6)), wood);
+    expect(await _pixel(tester, boundary, const Offset(200, 2)), wood);
     expect(icons(), SystemUiOverlayStyle.light);
     // Without the roof, the peeking cat in the middle of the band.
     art = Art(
@@ -587,41 +598,51 @@ void main() {
     await bar(lookFor(Mode.cat, art), phone: 24);
     expect(await _pixel(tester, boundary, const Offset(200, 24 + 28)), peek);
 
-    // The detective: no band until its drawing exists.
+    // The detective: no band until its hat and glass are drawn; its plaid
+    // top is no longer laid (owner, 2026-12-04: "the checkered pattern
+    // looks awful"; "C Deep mode colour").
     expect(lookFor(Mode.detective, art).band, 0);
     art = Art(<String, ui.Image>{
       'ui/panel_bar': panel,
       'ui/top_detective': top,
     }, panels: insets);
     Art.loaded.value = art;
-    look = lookFor(Mode.detective, art);
-    expect(look.band, ModeLook.bandHeight);
-    await bar(look);
-    expect(await _pixel(tester, boundary, const Offset(200, 16)), roof);
-    // Its hat and glass in the middle, once drawn.
+    expect(lookFor(Mode.detective, art).band, 0, reason: 'no plaid');
+    // With the hat drawn too: still no band (owner, 2026-12-04, night:
+    // "we should ditch the hat+magnifying glass completely for the
+    // Detective mode", "Everywhere in Detective").
     art = Art(<String, ui.Image>{
       'ui/panel_bar': panel,
       'ui/top_detective': top,
       'ui/top_detective_mark': cat,
     }, panels: insets);
     Art.loaded.value = art;
-    await bar(lookFor(Mode.detective, art));
-    expect(await _pixel(tester, boundary, const Offset(200, 16)), peek);
-    expect(await _pixel(tester, boundary, const Offset(20, 16)), roof);
+    expect(lookFor(Mode.detective, art).band, 0, reason: 'no hat');
     await tester.pumpWidget(const SizedBox());
   });
 
   testWidgets('APP-UX-015 the tops of the bars are drawn from the cut art: '
       'every mode has its strip and a band, the detective its hat and glass '
-      '(owner, 2026-12-03)', (tester) async {
+      '(owner, 2026-12-03), the detective its stripe instead of the plaid '
+      '(2026-12-04)', (tester) async {
     await tester.runAsync(Art.load);
     final art = Art.loaded.value!;
     for (final mode in Mode.values) {
       final look = ModeLook.named(mode.name);
-      expect(topOf(art, look), isNotNull, reason: mode.name);
-      expect(lookFor(mode, art).band, ModeLook.bandHeight, reason: mode.name);
+      expect(
+        topOf(art, look),
+        mode == Mode.detective ? isNull : isNotNull,
+        reason: mode.name,
+      );
+      // The detective has no band since 2026-12-04 ("Everywhere in
+      // Detective").
+      expect(
+        lookFor(mode, art).band,
+        mode == Mode.detective ? 0 : ModeLook.bandHeight,
+        reason: mode.name,
+      );
     }
-    expect(art.ui_(ModeLook.detective.mark!), isNotNull);
+    expect(ModeLook.detective.mark, isNull);
     expect(ornamentAt(art, ModeLook.cat, OrnamentSpot.barMiddle), isNotNull);
   });
 

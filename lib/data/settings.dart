@@ -136,6 +136,14 @@ const Set<String> backedKinds = <String>{
   // The train's, drawn on 2026-12-03 (input/new17): the berth's back is
   // the carriage wall, the paired seats' the window.
   'bunk berth', 'seat pair table', //
+  // Drawn on 2026-12-04 (input/new19): the bar counter's back is the wall
+  // behind the bar, its stools at the front. Not the trunk stack: its
+  // drawings are piles seen from the front corner, with no side that
+  // reads as a back (docs/Art.md 12.33).
+  'bar counter', //
+  // Drawn on 2026-12-04 (input/new20): the control console's back is the
+  // locomotive's front window, at the top lying and at the left standing.
+  'control console', //
 };
 
 /// Long objects that only ever lie across, never up and down and never
@@ -321,11 +329,39 @@ const Set<String> landmarks = <String>{
 /// join: two squares, one can be on them, each with a back
 /// ([backedKinds]). The luggage rack and the dining car's table are one
 /// square each and block.
+///
+/// The second four (owner, 2026-12-03 evening, by multiple choice: "add
+/// train objects so train rooms reach three long kinds (two squares or
+/// more) per room"), drawn on 2026-12-04 (input/new19, docs/Art.md 12.33):
+/// for the Luggage Car a row of stacked trunks (two squares, blocks) and a
+/// heap of mail sacks (two squares, one can be on it); for the Dining Car
+/// a long bar counter with stools (two squares, blocks; its back the wall
+/// behind the bar, [backedKinds]) and a serving trolley (one square; it
+/// blocks, the art side's choice, as the owner gave only its size).
+///
+/// The modern Engine (owner, 2026-12-04, problem 66: "the stove doesn't
+/// make sense to be inside the locomotive ... modern locomotive controls in
+/// 1 tile, several variants, display with joystick, some panel with
+/// buttons, a train driver chair"; rulings "Control desk + driver seat",
+/// "Modern in both trains", "Long control console"), drawn the same day
+/// (input/new20, docs/Art.md 12.39): a control desk (one square, blocks,
+/// three drawings; the Engine's must), a driver's seat (one square, one
+/// can be on it) and a control console along the front window (two
+/// squares, blocks; its back the window, [backedKinds]). The stove, the
+/// log pile and the coal heap left both Engines, and both trains, then;
+/// their codes i, p and q went to these three.
 const List<KindSpec> trainKinds = <KindSpec>[
   KindSpec('x', 'bunk berth', sit: true, shape: Shape.two),
   KindSpec('y', 'seat pair table', sit: true, shape: Shape.two),
   KindSpec('z', 'luggage rack', sit: false),
   KindSpec('r', 'dining table', sit: false),
+  KindSpec('a', 'trunk stack', sit: false, shape: Shape.two),
+  KindSpec('n', 'mail sacks', sit: true, shape: Shape.two),
+  KindSpec('b', 'bar counter', sit: false, shape: Shape.two),
+  KindSpec('f', 'serving trolley', sit: false),
+  KindSpec('i', 'control desk', sit: false),
+  KindSpec('p', 'driver seat', sit: true),
+  KindSpec('q', 'control console', sit: false, shape: Shape.two),
 ];
 
 class SettingDef {
@@ -718,14 +754,18 @@ const List<SettingDef> settings = <SettingDef>[
     // No sofa, double bed, rug or long wooden bench in a train (owner,
     // 2026-12-03, problems 52 and 60): they went, and the train's own
     // objects came the same day ([trainKinds]). First Class keeps the
-    // clothes rack (a coat rack) as well.
+    // clothes rack (a coat rack) as well. The trunk stack and the mail
+    // sacks (Luggage Car), the bar counter and the serving trolley (Dining
+    // Car) joined on 2026-12-04 ([trainKinds]). The Engine is modern
+    // since the same day (problem 66): its control desk is its must, the
+    // stove, the log pile and the coal heap left it ([trainKinds]).
     <AreaSpec>[
       AreaSpec('Engine', 'cpimq', must: 'i', grid: 0),
       AreaSpec('First Class', 'ctlhyz', must: 'cy'),
       AreaSpec('Second Class', 'cljyz', must: 'cjy'),
-      AreaSpec('Dining Car', 'ctugejr', must: 'tgr'),
+      AreaSpec('Dining Car', 'ctugejrbf', must: 'tgr'),
       AreaSpec('Sleeper', 'xlwz', must: 'x'),
-      AreaSpec('Luggage Car', 'klhdz', must: 'klz'),
+      AreaSpec('Luggage Car', 'klhdzan', must: 'klz'),
     ],
     <KindSpec>[
       KindSpec('c', 'seat', sit: true),
@@ -736,14 +776,10 @@ const List<SettingDef> settings = <SettingDef>[
       KindSpec('g', 'long table', sit: false, shape: Shape.two),
       KindSpec('e', 'corner counter', sit: false, shape: Shape.ell),
       KindSpec('w', 'wardrobe', sit: false, shape: Shape.two),
-      KindSpec('p', 'log pile', sit: false, shape: Shape.three),
       KindSpec('d', 'ladder', sit: false, shape: Shape.three),
       KindSpec('h', 'clothes rack', sit: false, shape: Shape.two),
       KindSpec('j', 'corner bench', sit: true, shape: Shape.ell),
-      KindSpec('i', 'stove', sit: false),
       KindSpec('m', 'crate', sit: false),
-      // Drawn in every way it lies on 2026-12-03 (docs/Art.md 12.27).
-      KindSpec('q', 'coal heap', sit: false, shape: Shape.two),
       ...trainKinds,
     ],
     <String>[

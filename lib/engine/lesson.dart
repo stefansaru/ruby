@@ -310,9 +310,7 @@ List<int>? spotSquares(CaseDef c, Spot spot) {
     case SpotKind.rules:
       return words.rules(c, Mode.detective).isEmpty ? null : const <int>[];
     case SpotKind.general:
-      return c.clues.any((x) => x.subject == null)
-          ? const <int>[]
-          : null;
+      return c.clues.any((x) => x.subject == null) ? const <int>[] : null;
   }
   return <int>[
     for (final x in c.cells)

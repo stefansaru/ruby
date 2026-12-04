@@ -127,6 +127,11 @@ class Names {
             'plant' => 'potted plant',
             'bunk berth' => 'bunk bed',
             'seat pair table' => 'seat with a table',
+            // The owner's names of 2026-12-04.
+            'trunk stack' => 'pile of trunks',
+            'mail sacks' => 'mail bags',
+            // The modern Engine's seat (2026-12-04, problem 66; copy to approve).
+            'driver seat' => "driver's seat",
             _ => name,
           };
           if (t[2] == 'sit') sit.add(t[1]);
@@ -155,11 +160,13 @@ class Names {
   final List<String> grids = <String>[];
 }
 
-/// "a chair", "an armchair"; and for the one object whose name is a
-/// plural, "some reeds", or "any reeds" after "not" (2026-12-01). The
-/// witness keeps its own list of such names.
+/// "a chair", "an armchair"; and for the objects whose name is a plural,
+/// "some reeds", or "any reeds" after "not" (2026-12-01; the mail bags
+/// since 2026-12-04). The witness keeps its own list of such names.
 String _an(String noun, {bool denied = false}) {
-  if (noun == 'reeds') return '${denied ? 'any' : 'some'} $noun';
+  if (noun == 'reeds' || noun == 'mail bags') {
+    return '${denied ? 'any' : 'some'} $noun';
+  }
   return 'aeiou'.contains(noun[0]) ? 'an $noun' : 'a $noun';
 }
 

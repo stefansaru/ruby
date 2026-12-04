@@ -741,8 +741,9 @@ solution A=1:4:1 C=1:2:4 V=1:3:2
       // (owner, 2026-12-03, problems 52 and 60), with the paired seats and
       // the bunk berths drawn the same day: two long kinds at most; the
       // Hay Loft and the rinks have three since the feed bin and the
-      // toboggan came.
-      'Engine', 'First Class', 'Second Class', 'Sleeper', 'Luggage Car', //
+      // toboggan came. The Luggage Car has four since the trunk stack and
+      // the mail sacks came (2026-12-04, input/new19).
+      'Engine', 'First Class', 'Second Class', 'Sleeper', //
     };
     var areas = 0;
     for (final s in inPacks) {

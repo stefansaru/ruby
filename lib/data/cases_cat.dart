@@ -27111,7 +27111,7 @@ solution A=1:4:3 B=1:9:1 C=1:2:11 D=1:7:2 E=1:3:4 F=1:5:5 G=1:8:6 H=1:11:9 I=1:1
 ''',
   '''
 case cat-huge-070
-title The Last Sock in the Living Room
+title The Starlit Sock in the Living Room
 setting flats
 area A Living Room
 area B Bedroom

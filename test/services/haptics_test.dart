@@ -16,6 +16,7 @@ import 'package:ruby/services/haptics.dart';
 import 'package:ruby/services/progress.dart';
 import 'package:ruby/services/sounds.dart';
 import 'package:ruby/services/store.dart';
+import 'package:ruby/widgets/ui_art.dart';
 
 import '../support/taps.dart';
 
@@ -125,11 +126,10 @@ void main() {
     await Future<void>.delayed(Duration.zero);
   });
 
-  testWidgets('APP-UX-018 the phone is asked for its short system effects: '
-      'a selection click, a light impact, and for a wrong square the heavy '
-      'click (Android) or a heavy impact (iOS), never the long buzz of iOS', (
-    tester,
-  ) async {
+  testWidgets("APP-UX-018 Android asks the game's own vibration channel "
+      "(the phone's touch-feedback setting cannot silence it, as in "
+      'amethyst, 2026-12-04): tick, light, strong; iOS its short system '
+      'effects, never the long buzz', (tester) async {
     final calls = <String>[];
     tester.binding.defaultBinaryMessenger.setMockMethodCallHandler(
       SystemChannels.platform,
@@ -140,12 +140,23 @@ void main() {
         return null;
       },
     );
-    addTearDown(
-      () => tester.binding.defaultBinaryMessenger.setMockMethodCallHandler(
+    tester.binding.defaultBinaryMessenger.setMockMethodCallHandler(
+      PlatformBuzzer.androidChannel,
+      (MethodCall call) async {
+        calls.add('${call.method} ${(call.arguments as Map)['type']}');
+        return true;
+      },
+    );
+    addTearDown(() {
+      tester.binding.defaultBinaryMessenger.setMockMethodCallHandler(
         SystemChannels.platform,
         null,
-      ),
-    );
+      );
+      tester.binding.defaultBinaryMessenger.setMockMethodCallHandler(
+        PlatformBuzzer.androidChannel,
+        null,
+      );
+    });
     const real = PlatformBuzzer();
     for (final platform in <TargetPlatform>[
       TargetPlatform.android,
@@ -158,9 +169,9 @@ void main() {
     }
     debugDefaultTargetPlatformOverride = null;
     expect(calls, <String>[
-      'HapticFeedbackType.selectionClick',
-      'HapticFeedbackType.lightImpact',
-      'null', // HapticFeedback.vibrate(): Android's heavy click
+      'vibrate tick',
+      'vibrate light',
+      'vibrate strong',
       'HapticFeedbackType.selectionClick',
       'HapticFeedbackType.lightImpact',
       'HapticFeedbackType.heavyImpact',
@@ -221,6 +232,7 @@ void main() {
       matching: find.byType(CheckedPopupMenuItem<String>),
     );
     expect(tester.widget<CheckedPopupMenuItem<String>>(item).checked, isTrue);
+    expect(vibrationIcon(tester), UiArt.vibration);
     await tester.tap(find.text(words.vibrationLabel), warnIfMissed: false);
     await tester.pumpAndSettle();
     expect(Progress.vibration.value, isFalse);
@@ -229,9 +241,10 @@ void main() {
     await tapSquare(tester, c, wrong);
     expect(since(), isEmpty);
 
-    // On again: felt again.
+    // On again: felt again. Off, the menu showed the phone struck through.
     await tester.tap(find.byType(AppMenu));
     await tester.pumpAndSettle();
+    expect(vibrationIcon(tester), UiArt.vibrationOff);
     await tester.tap(find.text(words.vibrationLabel), warnIfMissed: false);
     await tester.pumpAndSettle();
     expect(Progress.vibration.value, isTrue);
@@ -239,6 +252,20 @@ void main() {
     expect(tester.takeException(), isNull);
   });
 }
+
+/// The name of the drawing the open menu shows beside "Vibration"
+/// (APP-UX-018: on and off, as the sound's, 2026-12-04).
+String vibrationIcon(WidgetTester tester) => tester
+    .widget<UiIcon>(
+      find.descendant(
+        of: find.ancestor(
+          of: find.text(words.vibrationLabel),
+          matching: find.byType(CheckedPopupMenuItem<String>),
+        ),
+        matching: find.byType(UiIcon),
+      ),
+    )
+    .name;
 
 class _Broken implements Buzzer {
   @override
