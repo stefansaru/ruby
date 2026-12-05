@@ -211,9 +211,13 @@ class _Scene {
   static final Object noTouchKey = Object();
 
   /// The key of the masks of the rules that keep people out of areas
-  /// (GEN-071), one per rule: a mask is kept per person, and the rule's
-  /// index is the same for the case wherever it is asked.
-  final Map<int, Object> barredKeys = <int, Object>{};
+  /// (GEN-071), one per piece of a rule: a mask is kept per person, and the
+  /// rule's index is the same for the case wherever it is asked. Since the
+  /// vehicles (2026-12-05) a rule gives a person several pieces (out of its
+  /// rooms, off each vehicle), told apart by their order, the same in every
+  /// `Atoms` of the case; one key per rule let the second piece read the
+  /// first one's mask, and the solver missed the vehicles.
+  final Map<(int, int), Object> barredKeys = <(int, int), Object>{};
 
   List<int> _where(bool Function(int x) test) {
     final m = List<int>.filled(w, 0);
@@ -334,12 +338,22 @@ class _Search {
     for (var p = 0; p < n; p++) {
       live.setRange(p * w, p * w + w, s.occupiable);
     }
+    // How many pieces of each rule each person has had so far.
+    final seen = <(int, int), int>{};
     for (final u in atoms.unary) {
-      // A rule's piece (GEN-071) is keyed by its rule, a clue's by the
-      // clue.
-      final key = u.clue < 0
-          ? s.barredKeys.putIfAbsent(u.clue, Object.new)
-          : clues[u.clue];
+      // A rule's piece (GEN-071) is keyed by its rule and its order among
+      // that rule's pieces for the person, a clue's by the clue.
+      final Object key;
+      if (u.clue < 0) {
+        final k = seen.update(
+          (u.clue, u.person),
+          (int v) => v + 1,
+          ifAbsent: () => 0,
+        );
+        key = s.barredKeys.putIfAbsent((u.clue, k), Object.new);
+      } else {
+        key = clues[u.clue];
+      }
       final m = s.testMask(key, u.person, u.test);
       final base = u.person * w;
       for (var i = 0; i < w; i++) {

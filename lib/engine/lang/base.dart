@@ -6,6 +6,7 @@ library;
 import '../clue.dart';
 import '../lesson_people.dart';
 import '../model.dart';
+import '../objects.dart';
 import '../story.dart';
 import 'marks.dart';
 import 'words.dart';
@@ -25,8 +26,109 @@ const Map<String, String> plainLetters = <String, String>{
   'ÿ': 'y', 'ź': 'z', 'ż': 'z',
 };
 
+/// How many objects of each kind each case has, worked out once a case.
+final Expando<List<int>> _objectCounts = Expando<List<int>>('objectCounts');
+
+/// How many objects of [kind] case [c] has: the drawn objects, each counted
+/// once however many squares it covers (`objectGroups`; GEN-074).
+int objectCount(CaseDef c, int kind) {
+  final counts = _objectCounts[c] ??= () {
+    final out = List<int>.filled(c.kinds.length, 0);
+    for (final group in objectsOf(c)) {
+      out[c.cells[group.first].kind]++;
+    }
+    return out;
+  }();
+  return kind < 0 || kind >= counts.length ? 0 : counts[kind];
+}
+
+/// One line of an object's card in one story (GEN-078; owner, 2026-12-05,
+/// "This mode only"): which it is is decided here, once for every
+/// language ([WordingBase.objectUseLines]); each language says it
+/// ([WordingBase.objectUse]).
+enum ObjectUse {
+  /// "People can be inside it." (a vehicle of one square).
+  inside1,
+
+  /// "People can be inside it, in the front or the back."
+  inside2,
+
+  /// "People can be inside it, in the front, the middle or the back."
+  inside3,
+
+  /// "People can only be on the seat at the back." (the tractor, V2).
+  tractorSeat,
+
+  /// "People can stand on it."
+  standOn,
+
+  /// "Nobody can be here."
+  nobody,
+
+  /// "Cats can sit on top of it." (a vehicle, a kind of [CaseDef.climb]).
+  catsOnTop,
+
+  /// "Cats can sit on it." (anything else a cat may be on).
+  catsOn,
+
+  /// "No cat can be here."
+  noCat,
+
+  /// "Reindeer and Frosty can't be here." (a vehicle at Christmas, V3).
+  reindeerFrosty,
+}
+
 abstract class WordingBase extends Wording {
   const WordingBase();
+
+  /// What line [use] of an object's card says in [mode]: "People" for the
+  /// detective, "Friends" at Christmas (GEN-078); [object] is its key, the
+  /// English (UK) name of its kind, for a pronoun that agrees with it.
+  String objectUse(ObjectUse use, Mode mode, String object);
+
+  @override
+  List<String> objectUseLines(CaseDef c, int kind, Mode mode) => <String>[
+    for (final use in objectUses(c, kind, mode))
+      objectUse(use, mode, c.kinds[kind].name),
+  ];
+
+  /// Which lines the card of object [kind] of [c] has in [mode] (GEN-078).
+  List<ObjectUse> objectUses(CaseDef c, int kind, Mode mode) {
+    final vehicle = isVehicle(c, kind);
+    if (mode == Mode.cat && c.lost == null) {
+      if (vehicle || c.climb.contains(kind)) {
+        return const <ObjectUse>[ObjectUse.catsOnTop];
+      }
+      final use = c.kinds[kind].canOccupy ? ObjectUse.catsOn : ObjectUse.noCat;
+      return <ObjectUse>[use];
+    }
+    if (!vehicle) {
+      final use = c.kinds[kind].canOccupy
+          ? ObjectUse.standOn
+          : ObjectUse.nobody;
+      return <ObjectUse>[use];
+    }
+    var squares = 1;
+    for (final group in objectsOf(c)) {
+      if (c.cells[group.first].kind == kind && group.length > squares) {
+        squares = group.length;
+      }
+    }
+    return <ObjectUse>[
+      if (c.kinds[kind].name == 'tractor')
+        ObjectUse.tractorSeat
+      else
+        switch (squares) {
+          1 => ObjectUse.inside1,
+          2 => ObjectUse.inside2,
+          _ => ObjectUse.inside3,
+        },
+      // A rule of the case keeps reindeer or Frosty off this kind (GEN-071
+      // as amended, GEN-078).
+      if (c.barred.any((Barred b) => b.kinds.contains(kind)))
+        ObjectUse.reindeerFrosty,
+    ];
+  }
 
   // ---- small tools --------------------------------------------------
 
@@ -53,6 +155,21 @@ abstract class WordingBase extends Wording {
     '$objectLink${kind.canOccupy ? 'sit' : 'block'}:${kind.name}',
     words,
   );
+
+  /// True when case [c] has exactly one object of [kind], an object that
+  /// covers two or three squares counted once: a sentence then names it
+  /// with the definite article, "on the **rug**", "pe **covor**" (GEN-074;
+  /// owner, 2026-12-05, problem 92: "If there is a single object shouldn't
+  /// say "a rug" but instead "the rug""). Two or more keep "a".
+  bool onlyOne(CaseDef c, int kind) => objectCount(c, kind) == 1;
+
+  /// True when somebody on object [kind] of [c], told in [mode], is IN it:
+  /// a person or a Christmas friend in a vehicle ("She was in the car.",
+  /// "Era în mașină."); a cat is on it ("She was on the car."). GEN-078;
+  /// owner, 2026-12-05: "cats can be both on ("pe") the "vehicles", while
+  /// people can be "inside" the vehicles".
+  bool insideVehicle(CaseDef c, int kind, Mode mode) =>
+      isVehicle(c, kind) && !(mode == Mode.cat && c.lost == null);
 
   /// A finished sentence: a term is linked where it is first said.
   String finish(String marked) => firstLinks(marked);

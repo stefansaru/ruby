@@ -33,27 +33,29 @@ solution A=1:2:3 B=1:4:2 C=1:1:1 V=1:3:4
 ''',
   '''
 case tutorial-002
-title The Missing Wallet in the Pier
+title The Missing Wallet in the Dunes
 setting beach
-area A Rocks
-area B Sea
-area C Pier
-kind x block big rock
-kind b sit boat
-kind 0 sit rope coil
+area A Pier
+area B Dunes
+area C Sea
+kind 3 sit deckchair
+kind y block dune
+kind e sit raft
 grid Beach 4 4
-A.. A.. Ax1 Ax1
-C.. C.. C0. A..
-B.. C.. B.. B..
-B.. Bb2 Bb2 B..
-person A Adam m
+A.. A.. A.. By.
+A.. A3. C.. B..
+A.. C.. C.. C..
+A3. C.. Ce1 Ce1
+person A Anna f
 person B Bea f
-person C Carl m
+person C Cora f
 silent V Vlad m
-clue A is on b
-clue B is row 1
-clue C is beside 0
-solution A=1:4:3 B=1:1:1 C=1:2:2 V=1:3:4
+clue A is beside e
+clue A is col 3
+clue B is on e
+clue C is beside 3
+clue C is col 1
+solution A=1:3:3 B=1:4:4 C=1:2:1 V=1:1:2
 ''',
   '''
 case tutorial-003
@@ -84,31 +86,30 @@ solution A=1:2:4 B=1:1:2 C=1:4:1 V=1:3:3
 ''',
   '''
 case tutorial-004
-title The Missing Crown in the Park
+title The Missing Crown in the Cafe
 setting city
-area A Park
+area A Cafe
 area B Street
-area C Square
-kind h block hedge
-kind m block lamp
-kind e block tree
+area C Shop
+kind t block table
+kind c sit chair
+kind a sit car
+kind s block shelf
 grid City 4 4
-Ah1 A.. B.. Bm.
-Ah1 A.. C.. B..
-A.. C.. C.. Ce.
-C.. C.. Ce. C..
-person A Anna f
-person B Bea f
-person C Cora f
-silent V Vera f
-clue A is in C
-clue B is beside h
-clue B is row 3
-clue C is in B
-clue C is col 4
-extra A is beside e
-extra A is row 4
-solution A=1:4:2 B=1:3:1 C=1:2:4 V=1:1:3
+A.. A.. C.. B..
+Ac. C.. Cs. B..
+At. A.. B.. Ba1
+A.. A.. B.. Ba1
+person A Adam m
+person B Ben m
+person C Carl m
+silent V Vanda f
+clue A is beside s
+clue B is in A
+clue C is row 4
+clue C is beside a
+extra B is row 1
+solution A=1:2:2 B=1:1:1 C=1:4:3 V=1:3:4
 ''',
   '''
 case tutorial-005
@@ -137,28 +138,30 @@ solution A=1:1:1 B=1:2:4 C=1:4:2 V=1:3:3
 ''',
   '''
 case tutorial-006
-title The Missing Painting in the Canteen
+title The Missing Painting in the Hall
 setting school
-area A Canteen
-area B Hall
-area C Yard
+area A Gym
+area B Library
+area C Hall
+kind m sit mat
+kind o block bookcase
 kind t block table
 kind c sit chair
-kind o block bookcase
-kind n sit bench
 grid School 4 4
-A.. A.. C.. C..
-At. Ac. C.. Cn.
-Bo1 Bo1 C.. C..
-B.. B.. C.. Cn.
+B.. Ct. Am. Am.
+B.. Cc. C.. A..
+B.. B.. A.. A..
+Bo1 Bo1 A.. A..
 person A Anna f
-person B Bea f
-person C Carl m
-silent V Vera f
-clue A is beside c
+person B Ben m
+person C Cora f
+silent V Vicky f
+clue A is on m
+clue A is col 3
 clue B is in B
-clue C is on n
-solution A=1:1:2 B=1:4:1 C=1:2:4 V=1:3:3
+clue C is on c
+extra B is row 3
+solution A=1:1:3 B=1:3:1 C=1:2:2 V=1:4:4
 ''',
   '''
 case tutorial-007
@@ -195,47 +198,45 @@ area B Cabin
 area C Bow
 kind i block kitchen worktop
 kind b sit bed
-kind h sit corner bench
+kind p sit rope coil
 grid Ship 4 4
 A.. B.. Bb2 Bb2
-A.. B.. C.. C..
-Ai1 C.. C.. Ch3
-Ai1 C.. Ch3 Ch3
+A.. B.. C.. Cp.
+Ai1 C.. C.. Cp.
+Ai1 C.. C.. C..
 person A Anna f
 person B Ben m
 person C Carl m
 silent V Vicky f
-clue A is on h
-clue A is row 3
+clue A is on p
 clue B is beside b
 clue C is in A
 solution A=1:3:4 B=1:1:2 C=1:2:1 V=1:4:3
 ''',
   '''
 case tutorial-009
-title The Missing Key in the Kitchen
+title The Missing Key in the Tents
 setting camp
-area A Fire Ring
-area B Tents
-area C Kitchen
-kind f block campfire
+area A Tents
+area B Kitchen
+area C Field
 kind n sit tent
 kind r block kitchen worktop
+kind p sit picnic blanket
 grid Camp 4 4
-Cr1 Bn. Bn. B..
-Cr1 B.. B.. B..
-C.. C.. A.. A..
-A.. Af. A.. A..
-person A Anna f
+Br1 A.. A.. A..
+Br1 C.. C.. An.
+B.. C.. C.. C..
+B.. Cp2 Cp2 C..
+person A Adam m
 person B Ben m
 person C Cora f
-silent V Vanda f
-clue A is on n
-clue A is col 3
-clue B is beside r
-clue C is in A
-extra C is row 4
-solution A=1:1:3 B=1:3:1 C=1:4:4 V=1:2:2
+silent V Vera f
+clue A is on p
+clue A is col 2
+clue B is in B
+clue C is beside n
+solution A=1:4:2 B=1:3:1 C=1:1:4 V=1:2:3
 ''',
   '''
 case tutorial-010
@@ -265,55 +266,56 @@ solution A=1:2:1 B=1:4:2 C=1:3:3 V=1:1:4
 ''',
   '''
 case tutorial-011
-title The Lost Ruby in the Path
+title The Lost Ruby in the Cafe
 setting park
-area A Playground
-area B Pond
-area C Path
-kind w sit swing
+area A Pond
+area B Playground
+area C Cafe
 kind d sit raft
-kind n sit bench
+kind g sit seesaw
+kind t block table
+kind c sit chair
 grid Park 4 4
-B.. B.. B.. B..
-B.. Bd1 Bd1 B..
-C.. Cn. C.. A..
-C.. Cn. A.. Aw.
+C.. Ct. C.. C..
+B.. Cc. C.. A..
+B.. Bg2 A.. Ad1
+B.. Bg2 A.. Ad1
 person A Adam m
-person B Ben m
-person C Carl m
-silent V Val m
-clue A is in C
-clue B is beside d
-clue B is row 1
-clue C is col 3
-clue C is beside w
-extra A is col 1
-solution A=1:3:1 B=1:1:2 C=1:4:3 V=1:2:4
+person B Bea f
+person C Cora f
+silent V Viola f
+clue A is beside t
+clue B is on g
+clue C is beside d
+clue C is row 4
+extra A is row 1
+solution A=1:1:1 B=1:3:2 C=1:4:3 V=1:2:4
 ''',
   '''
 case tutorial-012
 title The Lost Wallet in the Hall
 setting museum
 area A Hall
-area B Garden
-area C Gallery
-kind p block plant
+area B Cafe
+area C Dino Room
 kind u block statue
+kind t block table
+kind c sit chair
+kind o block skeleton
 grid Museum 4 4
-C.. Ap. A.. A..
-C.. C.. A.. Ap.
-C.. C.. Cu. A..
-C.. C.. Bp. B..
+C.. C.. A.. A..
+C.. Co. A.. Au.
+C.. B.. B.. A..
+B.. Bt. Bc. A..
 person A Adam m
-person B Ben m
+person B Bea f
 person C Carl m
-silent V Vlad m
-clue A is row 2
-clue A is beside p
-clue B is col 2
-clue C is in A
-clue C is row 3
-solution A=1:2:3 B=1:4:2 C=1:3:4 V=1:1:1
+silent V Viola f
+clue A is beside c
+clue B is in A
+clue C is col 2
+extra B is col 4
+solution A=1:3:3 B=1:4:4 C=1:1:2 V=1:2:1
 ''',
   '''
 case tutorial-013
@@ -344,28 +346,28 @@ solution A=1:4:4 B=1:3:2 C=1:2:1 V=1:1:3
 ''',
   '''
 case tutorial-014
-title The Lost Crown in the Sand
+title The Lost Crown in the Rocks
 setting beach
-area A Sea
-area B Sand
-area C Dunes
-kind a sit canoe
+area A Pier
+area B Rocks
+area C Sea
+kind 0 sit rope coil
+kind k block rock
 kind j block beach ball
-kind y block dune
 grid Beach 4 4
-C.. Cy. C.. C..
-B.. B.. A.. A..
-B.. Bj. A.. A..
-B.. Bj. Aa1 Aa1
-person A Adam m
+C.. C.. B.. B..
+C.. C.. Bk. B..
+Cj. A0. A.. A0.
+A.. A.. A.. A..
+person A Anna f
 person B Ben m
 person C Cora f
-silent V Victor m
-clue A is on a
-clue A is col 3
-clue B is beside y
-clue C is beside j
-solution A=1:4:3 B=1:1:1 C=1:2:2 V=1:3:4
+silent V Val m
+clue A is beside j
+clue B is beside k
+clue C is on 0
+clue C is col 2
+solution A=1:2:1 B=1:1:3 C=1:3:2 V=1:4:4
 ''',
   '''
 case tutorial-015
@@ -395,30 +397,29 @@ solution A=1:1:2 B=1:2:1 C=1:4:4 V=1:3:3
 ''',
   '''
 case tutorial-016
-title The Lost Painting in the Cafe
+title The Lost Painting in the Park
 setting city
 area A Cafe
 area B Park
-area C Bank
+area C Square
 kind t block table
 kind c sit chair
-kind h block hedge
-kind v block reception desk
+kind e block tree
+kind l sit long bench
 grid City 4 4
-B.. B.. Bh1 Cv2
-B.. Bh1 Bh1 Cv2
-B.. B.. C.. C..
-At. Ac. A.. C..
-person A Adam m
+C.. Cl1 Cl1 Cl1
+C.. C.. C.. C..
+B.. B.. Be. Ac.
+B.. B.. Be. At.
+person A Anna f
 person B Bea f
 person C Cora f
 silent V Vanda f
-clue A is in C
-clue B is col 2
-clue C is beside c
-extra A is row 3
-extra B is in B
-solution A=1:3:4 B=1:1:2 C=1:4:3 V=1:2:1
+clue A is row 2
+clue A is beside l
+clue B is beside e
+clue C is in A
+solution A=1:2:3 B=1:4:2 C=1:3:4 V=1:1:1
 ''',
   '''
 case tutorial-017
@@ -448,29 +449,28 @@ solution A=1:2:1 B=1:4:4 C=1:1:3 V=1:3:2
 ''',
   '''
 case tutorial-018
-title The Lost Diamond Ring in the Library
+title The Lost Diamond Ring in the Classroom
 setting school
 area A Library
-area B Gym
-area C Canteen
+area B Canteen
+area C Classroom
 kind q block bookshelf
-kind m sit mat
 kind l block long table
 kind c sit chair
+kind k block blackboard
 grid School 4 4
 B.. A.. A.. A..
-Bm. B.. A.. Aq.
-B.. B.. C.. Cl1
-B.. Bm. Cc. Cl1
-person A Anna f
-person B Bea f
+B.. A.. Aq. A..
+B.. Bc. Ck2 C..
+Bl1 Bl1 Ck2 C..
+person A Adam m
+person B Ben m
 person C Carl m
-silent V Val m
-clue A is beside q
-clue B is col 1
-clue B is on m
+silent V Vince m
+clue A is in C
+clue B is col 3
 clue C is beside c
-solution A=1:1:4 B=1:2:1 C=1:3:3 V=1:4:2
+solution A=1:4:4 B=1:1:3 C=1:3:1 V=1:2:2
 ''',
   '''
 case tutorial-019
@@ -501,58 +501,55 @@ solution A=1:2:4 B=1:1:2 C=1:4:1 V=1:3:3
 ''',
   '''
 case tutorial-020
-title The Lost Piggy Bank in the Deck
+title The Lost Piggy Bank in the Galley
 setting ship
-area A Bridge
-area B Cabin
-area C Deck
-kind t block table
-kind c sit chair
+area A Deck
+area B Galley
+area C Cabin
+kind y sit deckchair
+kind i block kitchen worktop
 kind b sit bed
 kind r sit rug
-kind p sit rope coil
 grid Ship 4 4
-C.. Cp. B.. B..
-C.. C.. B.. B..
-C.. Cp. Bb1 Bb1
-Ac. At. B.. Br.
+A.. Ay. Cb2 B..
+C.. C.. Cb2 B..
+C.. Cr. Bi1 B..
+C.. C.. Bi1 B..
 person A Anna f
-person B Bea f
+person B Ben m
 person C Cora f
-silent V Vince m
-clue A is on p
-clue B is on b
-clue B is col 3
-clue C is in A
-solution A=1:1:2 B=1:3:3 C=1:4:1 V=1:2:4
+silent V Vlad m
+clue A is on r
+clue B is row 4
+clue C is beside y
+solution A=1:3:2 B=1:4:4 C=1:1:1 V=1:2:3
 ''',
   '''
 case tutorial-021
-title The Hidden Ruby in the Field
+title The Hidden Ruby in the Tents
 setting camp
-area A Field
-area B Lake
-area C Fire Ring
-kind t block table
-kind c sit chair
-kind h sit raft
+area A Fire Ring
+area B Woods
+area C Tents
 kind f block campfire
+kind e block tree
+kind n sit tent
 grid Camp 4 4
-C.. C.. C.. C..
-Cf. C.. C.. C..
-B.. B.. B.. Ac.
-Bh1 Bh1 B.. At.
-person A Anna f
+Af. C.. C.. Cn.
+A.. Be. C.. Cn.
+B.. B.. B.. C..
+B.. Be. B.. C..
+person A Adam m
 person B Bea f
 person C Carl m
-silent V Vicky f
-clue A is in B
-clue B is col 3
-clue B is beside h
-clue C is col 2
-clue C is beside f
-extra A is row 3
-solution A=1:3:1 B=1:4:3 C=1:2:2 V=1:1:4
+silent V Viola f
+clue A is beside n
+clue B is row 4
+clue C is row 2
+clue C is on n
+extra A is col 3
+extra B is in B
+solution A=1:1:3 B=1:4:1 C=1:2:4 V=1:3:2
 ''',
   '''
 case tutorial-022
@@ -584,54 +581,53 @@ solution A=1:1:1 B=1:2:3 C=1:3:4 V=1:4:2
 case tutorial-023
 title The Hidden Necklace in the Rose Garden
 setting park
-area A Path
-area B Playground
-area C Rose Garden
-kind n sit bench
-kind s sit slide
+area A Rose Garden
+area B Lawn
+area C Playground
 kind y block rose bush
+kind p sit picnic blanket
+kind s sit slide
 grid Park 4 4
-Bs1 Bs1 B.. B..
-A.. A.. A.. A..
-An. An. C.. Cy.
-C.. Cy. C.. C..
+C.. C.. C.. A..
+C.. Cs2 Cs2 A..
+Bp1 B.. A.. A..
+Bp1 B.. A.. Ay.
 person A Anna f
 person B Bea f
 person C Carl m
-silent V Vicky f
-clue A is beside y
-clue B is on n
-clue B is col 1
-clue C is beside s
-extra A is row 4
-solution A=1:4:4 B=1:3:1 C=1:1:3 V=1:2:2
+silent V Vanda f
+clue A is in A
+clue B is col 2
+clue B is beside s
+clue C is row 3
+clue C is beside y
+extra A is col 3
+solution A=1:4:3 B=1:1:2 C=1:3:4 V=1:2:1
 ''',
   '''
 case tutorial-024
-title The Hidden Crown in the Cafe
+title The Hidden Crown in the Dino Room
 setting museum
-area A Cafe
-area B Gallery
-area C Hall
-kind t block table
-kind c sit chair
-kind u block statue
-kind e sit corner bench
+area A Dino Room
+area B Garden
+area C Gift Shop
+kind o block skeleton
+kind i block rose bush
+kind d block display case
 grid Museum 4 4
-At. Ac. B.. B..
-Ce1 A.. Bu. B..
-Ce1 Ce1 C.. B..
-C.. C.. C.. C..
+Cd1 C.. B.. B..
+Cd1 C.. Bi. A..
+C.. C.. A.. A..
+C.. A.. Ao. A..
 person A Anna f
 person B Ben m
 person C Cora f
 silent V Vera f
-clue A is beside c
+clue A is col 1
 clue B is in B
-clue C is beside e
-clue C is col 3
-extra B is row 1
-solution A=1:2:2 B=1:1:4 C=1:3:3 V=1:4:1
+clue C is row 3
+clue C is beside o
+solution A=1:4:1 B=1:1:4 C=1:3:3 V=1:2:2
 ''',
   '''
 case tutorial-025
@@ -661,30 +657,30 @@ solution A=1:3:4 B=1:1:2 C=1:4:1 V=1:2:3
 ''',
   '''
 case tutorial-026
-title The Hidden Painting in the Rocks
+title The Hidden Painting in the Dunes
 setting beach
-area A Dunes
-area B Rocks
-area C Sand
+area A Pier
+area B Sea
+area C Dunes
+kind 3 sit deckchair
+kind a sit canoe
+kind q sit swim ring
 kind y block dune
-kind i sit picnic blanket
-kind k block rock
-kind w sit towel
 grid Beach 4 4
-A.. A.. A.. Ai1
-Ay. A.. A.. Ai1
-C.. C.. C.. B..
-C.. Cw. B.. Bk.
+C.. C.. Ba1 B..
+Cy. A.. Ba1 B..
+A3. A.. B.. B..
+A.. A.. Bq. B..
 person A Adam m
-person B Ben m
+person B Bea f
 person C Cora f
-silent V Vanda f
-clue A is in C
-clue B is on w
-clue C is beside i
-clue C is row 2
-extra A is row 3
-solution A=1:3:1 B=1:4:2 C=1:2:3 V=1:1:4
+silent V Viola f
+clue A is beside a
+clue A is col 4
+clue B is in A
+clue B is row 2
+clue C is beside 3
+solution A=1:1:4 B=1:2:2 C=1:4:1 V=1:3:3
 ''',
   '''
 case tutorial-027
@@ -713,55 +709,54 @@ solution A=1:2:2 B=1:1:3 C=1:3:4 V=1:4:1
 ''',
   '''
 case tutorial-028
-title The Hidden Diamond Ring in the Cafe
+title The Hidden Diamond Ring in the Bank
 setting city
-area A Cafe
-area B Shop
-area C Square
-kind t block table
-kind c sit chair
-kind s block shelf
-kind i block bin
+area A Bank
+area B Square
+area C Street
+kind y block bank teller counter
+kind m block lamp
+kind a sit car
 grid City 4 4
-B.. B.. Bs. B..
-B.. C.. B.. Bs.
-Ci. C.. At. Ac.
-C.. Ci. C.. C..
-person A Anna f
-person B Ben m
+B.. B.. Bm. B..
+A.. A.. B.. C..
+Ay1 Ay1 A.. C..
+Ca2 Ca2 C.. C..
+person A Adam m
+person B Bea f
 person C Cora f
-silent V Vlad m
-clue A is beside i
-clue B is col 4
-clue B is in C
-clue C is row 1
-solution A=1:3:2 B=1:4:4 C=1:1:1 V=1:2:3
+silent V Viola f
+clue A is in B
+clue B is beside m
+clue B is col 2
+clue C is on a
+solution A=1:2:3 B=1:1:2 C=1:4:1 V=1:3:4
 ''',
   '''
 case tutorial-029
-title The Hidden Key in the Orchard
+title The Hidden Key in the House
 setting farm
-area A Orchard
+area A House
 area B Yard
-area C House
-kind x block apple tree
-kind h sit hay bale
-kind t block table
+area C Pond
 kind c sit chair
+kind g block pig
+kind u block trough
+kind d sit boat
 grid Farm 4 4
-B.. Bh. Bh. B..
-B.. B.. B.. Ct.
-A.. A.. Ax. Cc.
-A.. A.. Ax. C..
+B.. B.. B.. Bg.
+B.. B.. C.. Cd2
+Bu1 C.. C.. Cd2
+Bu1 Ac. A.. C..
 person A Adam m
-person B Ben m
+person B Bea f
 person C Cora f
-silent V Victor m
-clue A is row 2
-clue A is beside h
-clue B is beside x
-clue C is on c
-solution A=1:2:3 B=1:4:2 C=1:3:4 V=1:1:1
+silent V Vicky f
+clue A is beside u
+clue B is on c
+clue C is col 4
+extra C is on d
+solution A=1:2:1 B=1:4:2 C=1:3:4 V=1:1:3
 ''',
   '''
 case tutorial-030
@@ -816,56 +811,56 @@ solution A=1:4:2 B=1:1:3 C=1:2:1 V=1:3:4
 ''',
   '''
 case tutorial-032
-title The Secret Wallet in the Deck
+title The Secret Wallet in the Hold
 setting ship
-area A Bridge
-area B Cabin
-area C Deck
+area A Bow
+area B Hold
+area C Cabin
+kind a block anchor winch
+kind l block barrel
+kind b sit bed
 kind t block table
 kind c sit chair
-kind b sit bed
-kind r sit rug
-kind a block anchor winch
 grid Ship 4 4
-Bb1 B.. Ac. A..
-Bb1 B.. At. A..
-B.. B.. Ca. C..
-B.. Br. C.. C..
-person A Adam m
-person B Ben m
-person C Cora f
-silent V Vlad m
-clue A is in C
-clue B is on c
-clue C is col 2
-clue C is beside r
-extra A is col 4
-solution A=1:4:4 B=1:1:3 C=1:3:2 V=1:2:1
+B.. B.. Aa. A..
+Bl. B.. B.. A..
+C.. Cc. Ct. C..
+C.. C.. Cb1 Cb1
+person A Anna f
+person B Bea f
+person C Carl m
+silent V Vicky f
+clue A is on c
+clue B is in B
+clue C is beside l
+extra B is row 2
+solution A=1:3:2 B=1:2:3 C=1:1:1 V=1:4:4
 ''',
   '''
 case tutorial-033
-title The Secret Necklace in the Kitchen
+title The Secret Necklace in the Field
 setting camp
-area A Woods
-area B Kitchen
-area C Tents
-kind y block pine tree
-kind r block kitchen worktop
+area A Tents
+area B Field
+area C Fire Ring
 kind n sit tent
+kind p sit picnic blanket
+kind f block campfire
 grid Camp 4 4
-C.. C.. A.. Ay.
-C.. Cn. A.. A..
-C.. Cn. Br1 Br1
-C.. C.. B.. B..
-person A Adam m
-person B Ben m
-person C Cora f
-silent V Vlad m
-clue A is in B
+An. A.. A.. A..
+A.. An. A.. A..
+B.. Bp1 Cf. C..
+B.. Bp1 B.. C..
+person A Anna f
+person B Bea f
+person C Carl m
+silent V Viola f
+clue A is in C
 clue B is beside n
-clue B is row 1
-clue C is beside y
-solution A=1:4:3 B=1:1:2 C=1:2:4 V=1:3:1
+clue B is col 1
+clue C is on p
+clue C is row 4
+solution A=1:3:4 B=1:2:1 C=1:4:2 V=1:1:3
 ''',
   '''
 case tutorial-034
@@ -920,28 +915,30 @@ solution A=1:1:3 B=1:4:2 C=1:3:1 V=1:2:4
 ''',
   '''
 case tutorial-036
-title The Secret Painting in the Hall
+title The Secret Painting in the Gallery
 setting museum
-area A Dino Room
-area B Gallery
-area C Hall
-kind o block skeleton
+area A Hall
+area B Cafe
+area C Gallery
+kind d block display case
+kind t block table
+kind c sit chair
 kind u block statue
-kind p block plant
 grid Museum 4 4
-B.. C.. C.. A..
-Bu. C.. Cp. Ao.
-B.. C.. C.. A..
-B.. B.. B.. B..
-person A Adam m
+Cu. C.. C.. A..
+B.. B.. Ad1 A..
+Bc. B.. Ad1 A..
+Bt. B.. A.. A..
+person A Anna f
 person B Bea f
-person C Carl m
-silent V Viola f
-clue A is beside u
-clue B is row 2
-clue C is in C
-clue C is row 3
-solution A=1:1:1 B=1:2:2 C=1:3:3 V=1:4:4
+person C Cora f
+silent V Vlad m
+clue A is row 1
+clue A is in A
+clue B is on c
+clue C is row 2
+extra C is in B
+solution A=1:1:4 B=1:3:1 C=1:2:2 V=1:4:3
 ''',
   '''
 case tutorial-037
@@ -972,28 +969,30 @@ solution A=1:4:3 B=1:3:2 C=1:1:1 V=1:2:4
 ''',
   '''
 case tutorial-038
-title The Secret Diamond Ring in the Dunes
+title The Secret Diamond Ring in the Sand
 setting beach
 area A Sea
-area B Dunes
+area B Cafe
 area C Sand
-kind b sit boat
-kind y block dune
-kind s block surfboard
+kind m sit air mattress
+kind 2 block corner cafe counter
+kind d sit sunbed
 grid Beach 4 4
-C.. C.. Cs2 Cs2
-By. A.. C.. C..
-B.. A.. A.. Ab1
-B.. A.. A.. Ab1
+B.. B.. A.. A..
+B.. B.. Am1 A..
+B22 B22 Am1 A..
+B.. B22 C.. Cd.
 person A Anna f
 person B Bea f
-person C Carl m
-silent V Viola f
-clue A is in B
-clue A is row 4
-clue B is on b
-clue C is row 1
-solution A=1:4:1 B=1:3:4 C=1:1:2 V=1:2:3
+person C Cora f
+silent V Vicky f
+clue A is beside m
+clue A is row 1
+clue B is in B
+clue C is col 2
+extra B is beside 2
+extra B is col 1
+solution A=1:1:3 B=1:4:1 C=1:2:2 V=1:3:4
 ''',
   '''
 case tutorial-039
@@ -1023,82 +1022,83 @@ solution A=1:4:1 B=1:2:4 C=1:3:3 V=1:1:2
 ''',
   '''
 case tutorial-040
-title The Secret Piggy Bank in the Street
+title The Secret Piggy Bank in the Shop
 setting city
 area A Street
-area B Cafe
+area B Park
 area C Shop
 kind m block lamp
-kind o block long table
-kind c sit chair
-kind d block clothes rack
+kind e block tree
+kind s block shelf
 grid City 4 4
-A.. A.. C.. Cd2
-A.. Am. C.. Cd2
-Bc. Bo1 C.. C..
-B.. Bo1 C.. C..
+Be. B.. B.. B..
+B.. A.. Am. A..
+B.. Cs. A.. A..
+C.. C.. A.. Am.
 person A Adam m
 person B Bea f
 person C Carl m
-silent V Viola f
-clue A is in A
-clue B is col 2
-clue C is beside d
-extra A is beside m
-solution A=1:2:1 B=1:1:2 C=1:3:4 V=1:4:3
+silent V Vanda f
+clue A is beside e
+clue B is in C
+clue B is col 1
+clue C is col 3
+extra C is beside m
+solution A=1:1:2 B=1:4:1 C=1:3:3 V=1:2:4
 ''',
   '''
 case tutorial-041
-title The Forgotten Ruby in the Yard
+title The Forgotten Ruby in the House
 setting farm
-area A Barn
-area B Yard
-area C Pond
-kind h sit hay bale
+area A House
+area B Orchard
+area C Barn
+kind t block table
+kind c sit chair
+kind x block apple tree
+kind p sit picnic blanket
 kind u block trough
-kind d sit boat
 grid Farm 4 4
-Bu1 Bu1 B.. B..
-C.. C.. C.. C..
-Cd2 Cd2 Ah. C..
-C.. A.. A.. A..
+B.. B.. At. Ac.
+B.. B.. C.. C..
+B.. Bx. C.. C..
+Bp1 Bp1 Cu2 Cu2
 person A Adam m
-person B Bea f
-person C Carl m
-silent V Vicky f
-clue A is on d
-clue A is col 2
-clue B is row 1
-clue C is beside h
-solution A=1:3:2 B=1:1:4 C=1:4:3 V=1:2:1
+person B Ben m
+person C Cora f
+silent V Victor m
+clue A is in C
+clue B is beside x
+clue C is col 3
+clue C is beside u
+extra A is col 4
+extra B is col 2
+solution A=1:2:4 B=1:4:2 C=1:3:3 V=1:1:1
 ''',
   '''
 case tutorial-042
-title The Forgotten Wallet in the Canteen
+title The Forgotten Wallet in the Gym
 setting school
-area A Yard
-area B Canteen
-area C Gym
-kind n sit bench
-kind t block table
-kind c sit chair
+area A Gym
+area B Library
+area C Yard
 kind m sit mat
+kind q block bookshelf
+kind e block tree
 grid School 4 4
-An. Bt. Bc. Cm.
-A.. A.. C.. C..
-An. A.. C.. C..
-A.. C.. Cm. C..
+A.. A.. Am. A..
+B.. B.. A.. Am.
+B.. Bq. C.. C..
+B.. B.. C.. Ce.
 person A Adam m
-person B Bea f
+person B Ben m
 person C Carl m
-silent V Val m
-clue A is in C
-clue A is row 3
-clue B is col 2
-clue C is col 3
-clue C is on m
-extra B is in A
-solution A=1:3:4 B=1:2:2 C=1:4:3 V=1:1:1
+silent V Vera f
+clue A is on m
+clue B is beside q
+clue B is row 2
+clue C is col 4
+solution A=1:1:3 B=1:2:2 C=1:3:4 V=1:4:1
 ''',
   '''
 case tutorial-043
@@ -1129,52 +1129,52 @@ solution A=1:4:1 B=1:3:2 C=1:1:4 V=1:2:3
 case tutorial-044
 title The Forgotten Crown in the Bow
 setting ship
-area A Bridge
+area A Deck
 area B Hold
 area C Bow
-kind t block table
-kind c sit chair
-kind l block barrel
+kind p sit rope coil
+kind k block crate
+kind a block anchor winch
 grid Ship 4 4
-Bl. B.. B.. Bl.
-C.. C.. C.. B..
-Ac. A.. Cl. C..
-At. A.. C.. Cl.
-person A Adam m
+C.. Ca. C.. Bk.
+C.. C.. Ca. B..
+A.. Ap. C.. Ap.
+A.. A.. A.. A..
+person A Anna f
 person B Ben m
 person C Cora f
-silent V Vicky f
-clue A is col 4
+silent V Val m
+clue A is beside a
+clue A is row 2
 clue B is in C
-clue C is on c
-extra B is beside l
-extra B is col 3
-solution A=1:2:4 B=1:4:3 C=1:3:1 V=1:1:2
+clue B is col 1
+clue C is on p
+solution A=1:2:2 B=1:1:1 C=1:3:4 V=1:4:3
 ''',
   '''
 case tutorial-045
-title The Forgotten Pocket Watch in the Woods
+title The Forgotten Pocket Watch in the Tents
 setting camp
-area A Field
-area B Woods
-area C Fire Ring
-kind z block hedge
-kind c sit chair
-kind e block tree
-kind f block campfire
+area A Woods
+area B Lake
+area C Tents
+kind y block pine tree
+kind k block rock
+kind n sit tent
 grid Camp 4 4
-Ac. A.. A.. A..
-A.. Az1 Az1 A..
-B.. B.. Be. C..
-Cf. C.. C.. C..
-person A Adam m
-person B Bea f
+Bk. B.. C.. Cn.
+B.. B.. B.. C..
+B.. Ay. A.. A..
+A.. A.. Ay. A..
+person A Anna f
+person B Ben m
 person C Cora f
-silent V Viola f
-clue A is beside f
-clue B is in B
+silent V Vera f
+clue A is beside k
+clue B is beside y
+clue C is in C
 clue C is row 2
-solution A=1:4:2 B=1:3:1 C=1:2:4 V=1:1:3
+solution A=1:1:2 B=1:3:3 C=1:2:4 V=1:4:1
 ''',
   '''
 case tutorial-046
@@ -1230,29 +1230,29 @@ solution A=1:2:4 B=1:3:2 C=1:1:1 V=1:4:3
 ''',
   '''
 case tutorial-048
-title The Forgotten Diamond Ring in the Garden
+title The Forgotten Diamond Ring in the Gallery
 setting museum
-area A Dino Room
-area B Gift Shop
+area A Gift Shop
+area B Gallery
 area C Garden
-kind o block skeleton
 kind d block display case
-kind h block hedge
+kind v block vase
+kind p block plant
 grid Museum 4 4
-A.. A.. A.. B..
-Ao. A.. A.. Bd1
-C.. Ch2 B.. Bd1
-C.. Ch2 B.. B..
-person A Adam m
-person B Ben m
-person C Cora f
-silent V Vanda f
-clue A is in A
-clue B is beside o
-clue B is col 1
-clue C is row 3
-extra A is col 2
-solution A=1:2:2 B=1:1:1 C=1:3:3 V=1:4:4
+C.. Ad1 Ad1 A..
+C.. C.. A.. A..
+Cp. B.. A.. A..
+B.. Bv. B.. A..
+person A Anna f
+person B Bea f
+person C Carl m
+silent V Vince m
+clue A is in B
+clue B is col 3
+clue C is col 1
+clue C is beside v
+extra B is in A
+solution A=1:3:2 B=1:2:3 C=1:4:1 V=1:1:4
 ''',
   '''
 case tutorial-049
@@ -1283,30 +1283,30 @@ solution A=1:3:1 B=1:4:2 C=1:1:3 V=1:2:4
 ''',
   '''
 case tutorial-050
-title The Forgotten Piggy Bank in the Cafe
+title The Forgotten Piggy Bank in the Dunes
 setting beach
 area A Rocks
-area B Cafe
-area C Sand
-kind x block big rock
-kind o block long table
-kind c sit chair
-kind d sit sunbed
+area B Dunes
+area C Sea
+kind k block rock
+kind y block dune
+kind b sit boat
 grid Beach 4 4
-C.. Cd. C.. A..
-Bo2 A.. A.. A..
-Bo2 Bc. A.. A..
-B.. B.. Ax1 Ax1
+C.. A.. Ak. A..
+C.. C.. A.. A..
+C.. Cb1 B.. B..
+C.. Cb1 B.. By.
 person A Anna f
-person B Bea f
+person B Ben m
 person C Carl m
 silent V Vanda f
-clue A is in B
-clue B is col 3
-clue B is beside x
-clue C is beside d
-extra A is row 4
-solution A=1:4:2 B=1:3:3 C=1:1:1 V=1:2:4
+clue A is beside b
+clue A is row 4
+clue B is col 4
+clue B is beside k
+clue C is in A
+extra C is row 2
+solution A=1:4:1 B=1:1:4 C=1:2:3 V=1:3:2
 ''',
   '''
 case tutorial-051
@@ -1335,27 +1335,28 @@ solution A=1:4:4 B=1:3:1 C=1:1:2 V=1:2:3
 ''',
   '''
 case tutorial-052
-title The Old Wallet in the Park
+title The Old Wallet in the Street
 setting city
-area A Square
-area B Bank
-area C Park
-kind h block hedge
-kind v block reception desk
+area A Park
+area B Street
+area C Square
 kind e block tree
+kind m block lamp
+kind n sit bench
 grid City 4 4
-A.. Bv2 Bv2 B..
-Ah1 Ce. C.. B..
-Ah1 A.. C.. C..
-A.. A.. C.. C..
-person A Anna f
-person B Ben m
+Cn. C.. Bm. B..
+C.. C.. C.. B..
+Cn. C.. Bm. B..
+A.. Ae. A.. A..
+person A Adam m
+person B Bea f
 person C Cora f
-silent V Vera f
-clue A is row 3
+silent V Victor m
+clue A is beside m
 clue B is beside e
-clue C is in B
-solution A=1:3:2 B=1:2:3 C=1:1:4 V=1:4:1
+clue C is on n
+clue C is row 1
+solution A=1:3:4 B=1:4:3 C=1:1:1 V=1:2:2
 ''',
   '''
 case tutorial-053
@@ -1368,6 +1369,7 @@ kind t block table
 kind c sit chair
 kind x block apple tree
 kind a sit tractor
+seat a
 grid Farm 4 4
 C.. Ca1 Ca1 C..
 B.. Bx. C.. C..
@@ -1385,29 +1387,30 @@ solution A=1:4:4 B=1:3:2 C=1:1:1 V=1:2:3
 ''',
   '''
 case tutorial-054
-title The Old Crown in the Library
+title The Old Crown in the Yard
 setting school
-area A Gym
-area B Canteen
-area C Library
-kind m sit mat
-kind t block table
+area A Canteen
+area B Yard
+area C Classroom
+kind x block serving counter
+kind i block bin
+kind d block desk
 kind c sit chair
-kind o block bookcase
 grid School 4 4
-Am. A.. Am. A..
-C.. Co1 A.. A..
-C.. Co1 B.. Bc.
-C.. C.. C.. Bt.
+C.. C.. B.. B..
+Cd. C.. B.. Bi.
+Cc. A.. B.. Bi.
+Ax1 Ax1 A.. B..
 person A Anna f
-person B Ben m
+person B Bea f
 person C Carl m
-silent V Vlad m
-clue A is on m
-clue B is in C
-clue C is beside c
-extra B is beside o
-solution A=1:1:1 B=1:4:2 C=1:3:3 V=1:2:4
+silent V Viola f
+clue A is in B
+clue B is col 1
+clue C is beside i
+clue C is row 3
+extra A is col 4
+solution A=1:4:4 B=1:1:1 C=1:3:3 V=1:2:2
 ''',
   '''
 case tutorial-055
@@ -1439,53 +1442,51 @@ solution A=1:1:2 B=1:2:4 C=1:3:3 V=1:4:1
 case tutorial-056
 title The Old Painting in the Hold
 setting ship
-area A Bow
-area B Bridge
-area C Hold
-kind p sit rope coil
-kind c sit chair
+area A Bridge
+area B Hold
+area C Deck
+kind x block ship wheel
 kind k block crate
+kind y sit deckchair
 grid Ship 4 4
-Ck. C.. C.. C..
-Ap. A.. B.. C..
-A.. A.. B.. Bc.
-A.. A.. Ap. B..
-person A Anna f
-person B Bea f
-person C Carl m
-silent V Viola f
-clue A is row 2
-clue A is in B
-clue B is beside p
-clue C is beside k
-solution A=1:2:3 B=1:3:1 C=1:1:2 V=1:4:4
-''',
-  '''
-case tutorial-057
-title The Old Gold Coin in the Field
-setting camp
-area A Field
-area B Tents
-area C Kitchen
-kind t block table
-kind c sit chair
-kind n sit tent
-kind r block kitchen worktop
-grid Camp 4 4
-C.. C.. C.. C..
-B.. Cr1 Cr1 C..
-Bn. B.. At. Ac.
-B.. B.. A.. A..
-person A Anna f
+C.. B.. B.. Ax.
+C.. B.. B.. A..
+Cy. Bk. Ax. A..
+A.. A.. A.. A..
+person A Adam m
 person B Ben m
 person C Carl m
 silent V Vicky f
-clue A is beside n
-clue B is beside r
+clue A is beside k
+clue B is beside x
 clue B is col 4
-clue C is in A
-extra C is beside t
-solution A=1:3:2 B=1:2:4 C=1:4:3 V=1:1:1
+clue C is in C
+solution A=1:2:2 B=1:3:4 C=1:1:1 V=1:4:3
+''',
+  '''
+case tutorial-057
+title The Old Gold Coin in the Fire Ring
+setting camp
+area A Fire Ring
+area B Tents
+area C Kitchen
+kind f block campfire
+kind n sit tent
+kind r block kitchen worktop
+grid Camp 4 4
+B.. B.. B.. B..
+B.. Bn. C.. Af.
+Cr1 Cr1 C.. A..
+C.. C.. C.. C..
+person A Anna f
+person B Bea f
+person C Cora f
+silent V Val m
+clue A is on n
+clue B is row 3
+clue C is in C
+clue C is col 4
+solution A=1:2:2 B=1:3:3 C=1:4:4 V=1:1:1
 ''',
   '''
 case tutorial-058
@@ -1540,28 +1541,29 @@ solution A=1:2:2 B=1:1:3 C=1:4:1 V=1:3:4
 ''',
   '''
 case tutorial-060
-title The Old Piggy Bank in the Hall
+title The Old Piggy Bank in the Gift Shop
 setting museum
 area A Gift Shop
-area B Cafe
-area C Hall
+area B Hall
+area C Gallery
 kind d block display case
-kind k block counter
-kind p block plant
+kind l sit long bench
 grid Museum 4 4
-A.. A.. A.. Bk2
-A.. A.. B.. Bk2
-Ad1 Cp. C.. B..
-Ad1 B.. B.. B..
+B.. B.. B.. B..
+B.. Bl2 Bl2 Bl2
+A.. Ad1 C.. Cd3
+A.. Ad1 C.. Cd3
 person A Anna f
-person B Bea f
-person C Cora f
-silent V Vince m
-clue A is in A
-clue A is col 2
-clue B is beside k
-clue C is beside d
-solution A=1:1:2 B=1:3:4 C=1:2:1 V=1:4:3
+person B Ben m
+person C Carl m
+silent V Vicky f
+clue A is beside d
+clue B is row 4
+clue B is in A
+clue C is col 4
+clue C is on l
+extra A is in C
+solution A=1:3:3 B=1:4:1 C=1:2:4 V=1:1:2
 ''',
   '''
 case tutorial-061
@@ -1591,30 +1593,28 @@ solution A=1:2:4 B=1:3:2 C=1:4:1 V=1:1:3
 ''',
   '''
 case tutorial-062
-title The Little Wallet in the Cafe
+title The Little Wallet in the Pier
 setting beach
-area A Dunes
-area B Cafe
+area A Pier
+area B Sea
 area C Rocks
-kind y block dune
-kind t block table
-kind c sit chair
-kind k block rock
+kind 3 sit deckchair
+kind m sit air mattress
+kind x block big rock
 grid Beach 4 4
-A.. Ck. C.. C..
-Ay. A.. Bt. C..
-A.. A.. Bc. C..
-A.. A.. B.. Ck.
+Cx2 Cx2 C.. A..
+C.. C.. A.. A3.
+Bm1 B.. A.. A..
+Bm1 B.. B.. B..
 person A Adam m
 person B Bea f
-person C Carl m
-silent V Vicky f
-clue A is beside y
-clue B is beside k
-clue B is col 4
-clue C is in C
-extra C is row 1
-solution A=1:2:2 B=1:3:4 C=1:1:3 V=1:4:1
+person C Cora f
+silent V Val m
+clue A is in C
+clue B is row 3
+clue B is beside m
+clue C is on 3
+solution A=1:1:3 B=1:3:2 C=1:2:4 V=1:4:1
 ''',
   '''
 case tutorial-063
@@ -1642,28 +1642,29 @@ solution A=1:2:2 B=1:1:3 C=1:4:1 V=1:3:4
 ''',
   '''
 case tutorial-064
-title The Little Crown in the Park
+title The Little Crown in the Shop
 setting city
 area A Shop
 area B Park
-area C Cafe
-kind d block clothes rack
-kind h block hedge
-kind t block table
-kind c sit chair
+area C Street
+kind s block shelf
+kind e block tree
+kind m block lamp
 grid City 4 4
-C.. Ct. Cc. Bh2
-C.. C.. B.. Bh2
-C.. C.. A.. B..
-A.. Ad1 Ad1 B..
-person A Adam m
+B.. C.. C.. C..
+Be. B.. Cm. C..
+Be. B.. A.. A..
+B.. A.. A.. As.
+person A Anna f
 person B Ben m
-person C Carl m
+person C Cora f
 silent V Vlad m
-clue A is on c
-clue B is beside h
-clue C is in A
-solution A=1:1:3 B=1:3:4 C=1:4:1 V=1:2:2
+clue A is in B
+clue A is row 2
+clue B is row 3
+clue C is beside m
+extra B is in A
+solution A=1:2:2 B=1:3:4 C=1:1:3 V=1:4:1
 ''',
   '''
 case tutorial-065
@@ -1692,29 +1693,29 @@ solution A=1:2:2 B=1:3:4 C=1:1:1 V=1:4:3
 ''',
   '''
 case tutorial-066
-title The Little Painting in the Classroom
+title The Little Painting in the Gym
 setting school
 area A Gym
-area B Classroom
+area B Library
 area C Hall
 kind m sit mat
-kind d block desk
+kind q block bookshelf
+kind t block table
 kind c sit chair
-kind p sit corner bench
 grid School 4 4
-Am. A.. A.. Am.
-A.. C.. Cp1 Cp1
-Bd. C.. C.. Cp1
-Bc. B.. C.. C..
+A.. C.. C.. Bq.
+A.. A.. C.. B..
+A.. Am. Cc. Ct.
+Am. C.. C.. C..
 person A Adam m
 person B Bea f
 person C Cora f
-silent V Vanda f
-clue A is on c
-clue B is beside p
-clue B is row 3
-clue C is on m
-solution A=1:4:1 B=1:3:3 C=1:1:4 V=1:2:2
+silent V Vlad m
+clue A is col 4
+clue B is beside m
+clue C is in A
+clue C is row 1
+solution A=1:4:4 B=1:2:2 C=1:1:1 V=1:3:3
 ''',
   '''
 case tutorial-067
@@ -1745,53 +1746,54 @@ solution A=1:4:4 B=1:1:3 C=1:2:2 V=1:3:1
 case tutorial-068
 title The Little Diamond Ring in the Deck
 setting ship
-area A Cabin
+area A Bow
 area B Deck
 area C Galley
-kind b sit bed
-kind r sit rug
-kind a block anchor winch
+kind p sit rope coil
+kind k block crate
 kind i block kitchen worktop
 grid Ship 4 4
 A.. A.. A.. A..
-Ba. Ar. Ab1 Ab1
-B.. B.. C.. A..
-B.. Ci2 Ci2 C..
-person A Anna f
+A.. A.. Ap. Ap.
+B.. C.. Ci1 Ci1
+Bk. C.. C.. C..
+person A Adam m
 person B Bea f
-person C Carl m
-silent V Vanda f
-clue A is beside i
-clue B is col 1
-clue C is row 3
-clue C is in C
-solution A=1:4:4 B=1:1:1 C=1:3:3 V=1:2:2
+person C Cora f
+silent V Victor m
+clue A is row 3
+clue A is in C
+clue B is on p
+clue B is col 3
+clue C is beside i
+extra C is row 4
+solution A=1:3:2 B=1:2:3 C=1:4:4 V=1:1:1
 ''',
   '''
 case tutorial-069
-title The Little Key in the Woods
+title The Little Key in the Tents
 setting camp
-area A Lake
-area B Field
-area C Woods
+area A Tents
+area B Fire Ring
+area C Lake
+kind n sit tent
+kind f block campfire
 kind b sit canoe
-kind o block long table
-kind c sit chair
-kind e block tree
 grid Camp 4 4
-B.. B.. Bc. B..
-B.. Bo2 Bo2 B..
-A.. A.. Ab1 Ab1
-C.. Ce. C.. A..
-person A Adam m
+An. A.. C.. Cb1
+A.. B.. C.. Cb1
+A.. B.. B.. B..
+A.. Bf. B.. B..
+person A Anna f
 person B Bea f
 person C Carl m
-silent V Vicky f
-clue A is beside o
-clue A is col 1
-clue B is beside b
-clue C is in C
-solution A=1:2:1 B=1:3:2 C=1:4:3 V=1:1:4
+silent V Val m
+clue A is beside f
+clue A is row 4
+clue B is in C
+clue B is row 1
+clue C is beside n
+solution A=1:4:3 B=1:1:4 C=1:2:1 V=1:3:2
 ''',
   '''
 case tutorial-070
@@ -1848,28 +1850,29 @@ solution A=1:2:4 B=1:4:2 C=1:1:1 V=1:3:3
 ''',
   '''
 case tutorial-072
-title The Tiny Wallet in the Hall
+title The Tiny Wallet in the Garden
 setting museum
-area A Hall
-area B Gallery
-area C Garden
-kind u block statue
-kind v block vase
+area A Gift Shop
+area B Garden
+area C Hall
+kind d block display case
+kind h block hedge
 kind p block plant
 grid Museum 4 4
-C.. Cp. C.. A..
-C.. Cp. Au. A..
-C.. C.. A.. A..
-Bv. B.. B.. A..
+A.. A.. A.. C..
+A.. Ad1 Ad1 Cp.
+Bh2 Bh2 B.. C..
+B.. C.. C.. Cp.
 person A Anna f
 person B Bea f
-person C Cora f
-silent V Victor m
-clue A is beside v
-clue B is in C
-clue B is row 3
-clue C is row 2
-solution A=1:4:2 B=1:3:1 C=1:2:4 V=1:1:3
+person C Carl m
+silent V Vince m
+clue A is in A
+clue B is beside d
+clue B is col 3
+clue C is col 4
+extra A is col 1
+solution A=1:2:1 B=1:1:3 C=1:3:4 V=1:4:2
 ''',
   '''
 case tutorial-073
@@ -1948,28 +1951,28 @@ solution A=1:4:4 B=1:1:1 C=1:3:3 V=1:2:2
 ''',
   '''
 case tutorial-076
-title The Tiny Painting in the Park
+title The Tiny Painting in the Square
 setting city
-area A Bank
+area A Square
 area B Park
-area C Cafe
-kind v block reception desk
+area C Bank
+kind m block lamp
 kind e block tree
-kind k block counter
+kind y block bank teller counter
 grid City 4 4
-C.. C.. C.. A..
-Ck2 Ck2 C.. A..
-B.. B.. A.. A..
-Be. Av1 Av1 A..
-person A Adam m
-person B Bea f
+B.. Be. A.. Am.
+B.. B.. C.. C..
+B.. B.. C.. Cy1
+B.. Be. C.. Cy1
+person A Anna f
+person B Ben m
 person C Carl m
-silent V Vince m
-clue A is in C
-clue A is col 1
-clue B is beside v
+silent V Vicky f
+clue A is beside m
+clue B is in C
 clue C is col 2
-solution A=1:1:1 B=1:4:4 C=1:3:2 V=1:2:3
+extra B is beside y
+solution A=1:1:3 B=1:2:4 C=1:3:2 V=1:4:1
 ''',
   '''
 case tutorial-077
@@ -2048,54 +2051,56 @@ solution A=1:4:1 B=1:2:4 C=1:1:2 V=1:3:3
 ''',
   '''
 case tutorial-080
-title The Tiny Piggy Bank in the Galley
+title The Tiny Piggy Bank in the Hold
 setting ship
 area A Hold
-area B Galley
-area C Bridge
-kind k block crate
+area B Bridge
+area C Galley
+kind l block barrel
+kind x block ship wheel
 kind i block kitchen worktop
-kind t block table
-kind c sit chair
 grid Ship 4 4
-Bi1 Bi1 Ak. A..
-Ct. B.. A.. Ak.
-Cc. B.. A.. A..
-C.. C.. A.. A..
-person A Anna f
-person B Ben m
-person C Carl m
-silent V Vlad m
-clue A is col 3
-clue B is in B
-clue C is beside t
-solution A=1:4:3 B=1:2:2 C=1:3:1 V=1:1:4
+Ci1 C.. B.. B..
+Ci1 C.. Bx. B..
+C.. A.. Bx. B..
+C.. A.. A.. Al.
+person A Adam m
+person B Bea f
+person C Cora f
+silent V Viola f
+clue A is in C
+clue A is col 2
+clue B is row 4
+clue C is beside x
+clue C is row 1
+solution A=1:2:2 B=1:4:1 C=1:1:3 V=1:3:4
 ''',
   '''
 case tutorial-081
-title The Curious Ruby in the Field
+title The Curious Ruby in the Fire Ring
 setting camp
-area A Tents
-area B Lake
-area C Field
-kind n sit tent
-kind b sit canoe
-kind o block long table
-kind c sit chair
+area A Fire Ring
+area B Field
+area C Lake
+kind f block campfire
+kind p sit picnic blanket
+kind h sit raft
 grid Camp 4 4
-A.. A.. B.. Co2
-A.. An. Bb1 Co2
-An. A.. Bb1 Cc.
-A.. A.. B.. C..
+A.. Af. Bp1 Bp1
+A.. A.. B.. B..
+C.. Ch2 B.. B..
+C.. Ch2 B.. B..
 person A Adam m
-person B Ben m
+person B Bea f
 person C Carl m
-silent V Val m
-clue A is in C
-clue B is on n
-clue B is row 2
-clue C is on b
-solution A=1:4:4 B=1:2:2 C=1:3:3 V=1:1:1
+silent V Vicky f
+clue A is col 3
+clue A is on p
+clue B is beside h
+clue B is row 4
+clue C is in C
+extra C is on h
+solution A=1:1:3 B=1:4:1 C=1:3:2 V=1:2:4
 ''',
   '''
 case tutorial-082
@@ -2151,29 +2156,30 @@ solution A=1:1:1 B=1:2:2 C=1:3:4 V=1:4:3
 ''',
   '''
 case tutorial-084
-title The Curious Crown in the Gallery
+title The Curious Crown in the Cafe
 setting museum
-area A Gallery
-area B Hall
-area C Garden
-kind d block display case
-kind e sit corner bench
-kind i block rose bush
+area A Cafe
+area B Dino Room
+area C Gallery
+kind t block table
+kind c sit chair
+kind o block skeleton
+kind u block statue
 grid Museum 4 4
-Ad1 Ad1 A.. A..
-C.. B.. B.. Be2
-Ci. B.. Be2 Be2
-C.. C.. B.. B..
+B.. B.. Bo. B..
+Ac. B.. B.. C..
+At. C.. C.. Cu.
+A.. C.. C.. C..
 person A Adam m
 person B Ben m
 person C Cora f
-silent V Victor m
-clue A is beside i
-clue A is row 4
-clue B is beside d
-clue C is on e
-clue C is row 3
-solution A=1:4:1 B=1:1:3 C=1:3:4 V=1:2:2
+silent V Vicky f
+clue A is in B
+clue A is col 3
+clue B is beside u
+clue C is col 1
+extra B is col 4
+solution A=1:2:3 B=1:4:4 C=1:1:1 V=1:3:2
 ''',
   '''
 case tutorial-085
@@ -2204,27 +2210,28 @@ solution A=1:4:4 B=1:3:1 C=1:1:3 V=1:2:2
 case tutorial-086
 title The Curious Painting in the Cafe
 setting beach
-area A Cafe
-area B Dunes
-area C Sand
+area A Sand
+area B Cafe
+area C Sea
+kind u block umbrella
 kind o block long table
 kind c sit chair
-kind y block dune
-kind s block surfboard
+kind e sit raft
 grid Beach 4 4
-A.. A.. C.. Cs2
-Ac. B.. C.. Cs2
-Ao1 B.. B.. C..
-Ao1 B.. By. B..
-person A Adam m
+B.. B.. A.. Au.
+Bo1 Bo1 Bc. C..
+C.. C.. B.. C..
+C.. C.. Ce2 Ce2
+person A Anna f
 person B Bea f
 person C Cora f
-silent V Vicky f
-clue A is beside o
-clue B is in A
-clue C is col 3
-extra B is row 1
-solution A=1:2:1 B=1:1:2 C=1:3:3 V=1:4:4
+silent V Victor m
+clue A is in B
+clue B is beside o
+clue B is col 2
+clue C is beside e
+extra A is col 3
+solution A=1:2:3 B=1:1:2 C=1:3:4 V=1:4:1
 ''',
   '''
 case tutorial-087
@@ -2254,79 +2261,78 @@ solution A=1:3:1 B=1:2:2 C=1:1:3 V=1:4:4
 case tutorial-088
 title The Curious Diamond Ring in the Bank
 setting city
-area A Bank
-area B Square
-area C Cafe
-kind v block reception desk
+area A Street
+area B Bank
+area C Shop
 kind m block lamp
-kind r block corner counter
+kind y block bank teller counter
+kind d block clothes rack
 grid City 4 4
-C.. C.. Bm. A..
-C.. C.. B.. A..
-Cr2 Cr2 B.. Av1
-C.. Cr2 A.. Av1
-person A Anna f
+A.. A.. Am. By1
+A.. B.. B.. By1
+C.. C.. B.. C..
+C.. Cd2 Cd2 C..
+person A Adam m
 person B Bea f
 person C Cora f
-silent V Vanda f
-clue A is beside r
-clue A is col 2
-clue B is in A
-clue C is row 3
-extra B is col 4
-solution A=1:2:2 B=1:1:4 C=1:3:3 V=1:4:1
+silent V Vicky f
+clue A is in A
+clue B is beside y
+clue C is col 1
+clue C is beside d
+extra A is row 1
+solution A=1:1:2 B=1:2:3 C=1:4:1 V=1:3:4
 ''',
   '''
 case tutorial-089
-title The Curious Key in the Field
+title The Curious Key in the Yard
 setting farm
-area A Barn
-area B Pond
-area C Field
+area A Yard
+area B House
+area C Orchard
 kind h sit hay bale
-kind k block rock
-kind z block hedge
+kind b sit bed
+kind x block apple tree
 grid Farm 4 4
-Cz1 B.. B.. Bk.
-Cz1 A.. A.. B..
+Bb1 Bb1 B.. A..
+B.. B.. B.. A..
+C.. C.. Cx. A..
 C.. C.. A.. Ah.
-C.. C.. C.. A..
-person A Anna f
+person A Adam m
 person B Ben m
 person C Cora f
-silent V Victor m
-clue A is in C
-clue A is col 3
-clue B is beside z
-clue C is beside k
-solution A=1:4:3 B=1:3:1 C=1:2:4 V=1:1:2
+silent V Val m
+clue A is col 2
+clue A is beside b
+clue B is beside h
+clue C is row 3
+clue C is in A
+solution A=1:2:2 B=1:4:3 C=1:3:4 V=1:1:1
 ''',
   '''
 case tutorial-090
 title The Curious Piggy Bank in the Canteen
 setting school
-area A Yard
+area A Hall
 area B Canteen
 area C Library
-kind n sit bench
+kind q block bookshelf
 kind l block long table
 kind c sit chair
-kind q block bookshelf
 grid School 4 4
-A.. C.. Cq. C..
-An. Cq. C.. C..
-A.. C.. C.. B..
-A.. Bl1 Bl1 Bc.
+Cq. Cq. C.. C..
+A.. C.. C.. C..
+Aq. Bl1 B.. B..
+Bc. Bl1 B.. B..
 person A Anna f
 person B Bea f
 person C Carl m
-silent V Vera f
-clue A is in A
-clue A is row 3
-clue B is row 1
-clue C is on c
-extra B is in C
-solution A=1:3:1 B=1:1:2 C=1:4:4 V=1:2:3
+silent V Val m
+clue A is row 1
+clue B is on c
+clue C is beside l
+extra C is col 3
+solution A=1:1:4 B=1:4:1 C=1:3:3 V=1:2:2
 ''',
   '''
 case tutorial-091
@@ -2356,55 +2362,54 @@ solution A=1:1:3 B=1:2:4 C=1:3:1 V=1:4:2
 ''',
   '''
 case tutorial-092
-title The Mysterious Wallet in the Deck
+title The Mysterious Wallet in the Galley
 setting ship
-area A Deck
+area A Galley
 area B Bow
-area C Bridge
+area C Deck
+kind i block kitchen worktop
 kind p sit rope coil
-kind s block corner desk
-kind c sit chair
+kind l block barrel
 grid Ship 4 4
-C.. C.. C.. Cs1
-C.. Cc. Cs1 Cs1
-B.. B.. Ap. A..
-B.. Bp. A.. A..
-person A Adam m
-person B Ben m
+Bp. Ai1 Ai1 A..
+B.. Bp. B.. A..
+B.. Cl. C.. C..
+B.. C.. Cl. C..
+person A Anna f
+person B Bea f
 person C Carl m
-silent V Vanda f
-clue A is col 4
-clue B is in A
-clue B is on p
-clue C is beside c
-clue C is col 1
-solution A=1:4:4 B=1:3:3 C=1:2:1 V=1:1:2
+silent V Vince m
+clue A is row 4
+clue B is col 1
+clue B is beside p
+clue C is in A
+extra A is in C
+solution A=1:4:2 B=1:2:1 C=1:1:4 V=1:3:3
 ''',
   '''
 case tutorial-093
-title The Mysterious Necklace in the Fire Ring
+title The Mysterious Necklace in the Field
 setting camp
 area A Woods
-area B Lake
-area C Fire Ring
+area B Tents
+area C Field
 kind e block tree
-kind b sit canoe
-kind f block campfire
+kind n sit tent
+kind 0 sit camp chair
 grid Camp 4 4
-A.. B.. B.. B..
-A.. C.. Cf. B..
-Ae. C.. Bb1 Bb1
+C0. C.. B.. B..
 C.. C.. B.. B..
+Bn. Bn. B.. B..
+A.. A.. Ae. A..
 person A Anna f
-person B Bea f
-person C Cora f
-silent V Val m
-clue A is in C
-clue B is on b
-clue B is col 3
-clue C is beside f
-extra A is row 4
-solution A=1:4:1 B=1:3:3 C=1:2:2 V=1:1:4
+person B Ben m
+person C Carl m
+silent V Viola f
+clue A is row 2
+clue A is beside 0
+clue B is on n
+clue C is beside e
+solution A=1:2:1 B=1:3:2 C=1:4:4 V=1:1:3
 ''',
   '''
 case tutorial-094
@@ -2460,28 +2465,29 @@ solution A=1:1:3 B=1:3:2 C=1:4:1 V=1:2:4
 ''',
   '''
 case tutorial-096
-title The Mysterious Painting in the Garden
+title The Mysterious Painting in the Hall
 setting museum
-area A Cafe
-area B Garden
-area C Gallery
-kind g block long table
-kind c sit chair
-kind i block rose bush
-kind u block statue
+area A Hall
+area B Gift Shop
+area C Garden
+kind p block plant
+kind d block display case
 grid Museum 4 4
-C.. C.. C.. C..
-A.. Ac. C.. C..
-A.. Ag1 Ag1 C..
-B.. B.. Bi. Cu.
+Cp. A.. Ap. A..
+C.. A.. A.. A..
+Bd1 B.. B.. A..
+Bd1 B.. B.. Ap.
 person A Anna f
 person B Bea f
 person C Cora f
-silent V Vera f
-clue A is in B
-clue B is col 3
-clue C is on c
-solution A=1:4:1 B=1:1:3 C=1:2:2 V=1:3:4
+silent V Viola f
+clue A is in C
+clue B is beside p
+clue C is beside d
+clue C is row 3
+extra B is in A
+extra B is row 1
+solution A=1:2:1 B=1:1:4 C=1:3:2 V=1:4:3
 ''',
   '''
 case tutorial-097
@@ -2514,24 +2520,26 @@ title The Mysterious Diamond Ring in the Sand
 setting beach
 area A Sand
 area B Dunes
-area C Cafe
-kind s block surfboard
+area C Sea
+kind u block umbrella
 kind y block dune
-kind n block counter
+kind i sit picnic blanket
+kind x block big rock
 grid Beach 4 4
-C.. Cn2 Cn2 C..
-A.. A.. A.. A..
-B.. B.. As1 As1
-By. B.. B.. B..
-person A Adam m
+By. B.. B.. Bi1
+B.. B.. B.. Bi1
+A.. Au. A.. C..
+A.. C.. Cx2 Cx2
+person A Anna f
 person B Ben m
-person C Cora f
-silent V Vince m
-clue A is col 3
-clue B is beside n
-clue C is in A
-clue C is col 1
-solution A=1:4:3 B=1:1:4 C=1:2:1 V=1:3:2
+person C Carl m
+silent V Vicky f
+clue A is in A
+clue B is col 4
+clue B is beside x
+clue C is beside y
+extra A is col 1
+solution A=1:4:1 B=1:3:4 C=1:1:2 V=1:2:3
 ''',
   '''
 case tutorial-099
@@ -2561,27 +2569,27 @@ solution A=1:3:2 B=1:2:4 C=1:1:3 V=1:4:1
 ''',
   '''
 case tutorial-100
-title The Mysterious Piggy Bank in the Street
+title The Mysterious Piggy Bank in the Square
 setting city
-area A Cafe
-area B Park
-area C Street
-kind k block counter
+area A Bank
+area B Square
+area C Cafe
+kind y block bank teller counter
 kind e block tree
-kind m block lamp
+kind t block table
+kind c sit chair
 grid City 4 4
-B.. Be. B.. B..
-Be. B.. B.. B..
-A.. A.. Cm. C..
-Ak1 Ak1 C.. C..
-person A Adam m
-person B Ben m
-person C Cora f
-silent V Val m
-clue A is beside e
-clue A is row 2
-clue B is beside m
-clue C is in A
-solution A=1:2:2 B=1:4:3 C=1:3:1 V=1:1:4
+B.. C.. Cc. C..
+Be. B.. Ct. C..
+B.. A.. A.. C..
+A.. Ay1 Ay1 C..
+person A Anna f
+person B Bea f
+person C Carl m
+silent V Viola f
+clue A is col 2
+clue B is on c
+clue C is beside t
+solution A=1:3:2 B=1:1:3 C=1:2:4 V=1:4:1
 ''',
 ];

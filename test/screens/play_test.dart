@@ -97,9 +97,7 @@ void main() {
     await tester.pumpAndSettle();
     expect(find.byIcon(Icons.check_circle), findsNothing);
     expect(find.byIcon(Icons.chevron_right), findsNothing);
-    final row = tester.widget<ListTile>(
-      find.byKey(ValueKey<String>(first.id)),
-    );
+    final row = tester.widget<ListTile>(find.byKey(ValueKey<String>(first.id)));
     expect(row.trailing, isNull);
     Progress.markSolved(first.id);
     await tester.pump();
@@ -224,7 +222,7 @@ void main() {
       await tapCell(tester, c, c.solution![p]);
     }
     expect(find.text('Case solved'), findsOneWidget);
-    expect(find.textContaining('with the $lost. '), findsOneWidget);
+    expect(find.textContaining('found the $lost '), findsOneWidget);
     expect(find.textContaining('murderer'), findsNothing);
     expect(find.textContaining('victim'), findsNothing);
     expect(Progress.solved.value, contains(c.id));
@@ -305,7 +303,7 @@ void main() {
       await tapCell(tester, c, c.solution![p]);
     }
     expect(find.text('Case solved'), findsOneWidget);
-    expect(find.textContaining('with the wallet. '), findsOneWidget);
+    expect(find.textContaining('took the wallet '), findsOneWidget);
     expect(find.textContaining('murderer'), findsNothing);
 
     Progress.setMode(Mode.cat);
@@ -600,8 +598,8 @@ void main() {
       // somebody took.
       final about = findOf(c);
       expect(
-        // "... with the ruby. Cora took it." (tutorial audit B1, 2026-12-03)
-        find.textContaining('with the ${about.name}. '),
+        // "Cora took the ruby in the Hall." (GEN-075, 2026-12-05)
+        find.textContaining('${about.did} the ${about.name} '),
         findsOneWidget,
       );
       expect(find.byIcon(Icons.cancel), findsNothing);
@@ -619,7 +617,7 @@ void main() {
       await tapCell(tester, c, c.solution![p]);
     }
     expect(find.text('Case solved'), findsOneWidget);
-    expect(find.textContaining('with the mouse. '), findsOneWidget);
+    expect(find.textContaining('found the mouse '), findsOneWidget);
     expect(find.textContaining('murderer'), findsNothing);
   });
 }

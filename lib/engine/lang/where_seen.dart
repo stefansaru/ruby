@@ -87,6 +87,21 @@ const Map<String, Where> screenWordWhere = <String, Where>{
     chars: 16,
     fit: _shrinks,
   ),
+  'rulesMenuLabel': Where(
+    'Three-dots menu',
+    'item: opens the card of the rules of a mode',
+    chars: 20,
+    fit: _oneLine,
+  ),
+  'modeRules': Where(
+    'Rules card (from the three-dots menu)',
+    'one line per rule, each beside the head of whom it is about',
+  ),
+  'catsClimbRule': Where(
+    'Case screen',
+    'the rule lines behind the lightbulb of a Cats case where a cat may sit '
+        'on furniture; also a line of the cat rules card',
+  ),
   'packLine': Where(
     'Case list',
     'a row > the grey line under the case title (place, grid size, how '

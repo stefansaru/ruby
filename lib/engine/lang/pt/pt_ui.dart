@@ -5,6 +5,7 @@
 library;
 
 import '../../model.dart';
+import '../../objects.dart';
 import '../../story.dart';
 import '../../tier.dart';
 import '../base.dart';
@@ -80,6 +81,67 @@ mixin PtUi on WordingBase, PtNames, PtCommon, PtStatements, PtStory, PtHints {
     Mode.cat => 'Gatos',
     Mode.christmas => 'Natal',
   };
+
+  /// The menu's rules entries and their cards (APP-UX-028): agent draft of
+  /// the owner's English of 2026-12-05 (TODO 142). The mouse and "found"
+  /// are each variant's own ("ratinho achou", "rato encontrou").
+  @override
+  String rulesMenuLabel(Mode mode) => switch (mode) {
+    Mode.detective => 'Regras do detetive',
+    Mode.cat => 'Regras dos gatos',
+    Mode.christmas => 'Regras do Natal',
+  };
+
+  @override
+  List<(String, String)> modeRules(Mode mode) => switch (mode) {
+    Mode.detective => <(String, String)>[
+      ('Uma pessoa em cada linha e em cada coluna.', 'person'),
+      ('Ninguém fica sobre um móvel que ocupa um quadrado.', 'person'),
+      ('O ladrão era a única pessoa numa área com o rubi.', 'thing'),
+    ],
+    Mode.cat => <(String, String)>[
+      ('Um gato em cada linha e em cada coluna.', 'cat'),
+      (catsClimbRule(), 'cat'),
+      ('Os gatos não entram na água.', 'cat'),
+      (
+        'O gato sozinho numa área com o ${name(NameKind.find, 'mouse')} '
+            'o $achou.',
+        'mouse',
+      ),
+    ],
+    Mode.christmas => <(String, String)>[
+      ('Um amigo em cada linha e em cada coluna.', 'friend'),
+      ('As renas não entram em casas, lojas, salões nem veículos.', 'reindeer'),
+      ('Frosty nunca entra em lugares fechados nem em veículos.', 'frosty'),
+      ('O amigo sozinho numa área com a coisa perdida a $achou.', 'thing'),
+    ],
+  };
+
+  /// The lines of an object's card in one story (GEN-078): agent draft of
+  /// the owner's English of 2026-12-05 (TODO 142), the same in both
+  /// variants.
+  @override
+  String objectUse(ObjectUse use, Mode mode, String object) {
+    final who = mode == Mode.christmas ? 'Os amigos' : 'As pessoas';
+    return switch (use) {
+      ObjectUse.inside1 => '$who podem estar dentro.',
+      ObjectUse.inside2 => '$who podem estar dentro, à frente ou atrás.',
+      ObjectUse.inside3 =>
+        '$who podem estar dentro, à frente, no meio ou atrás.',
+      ObjectUse.tractorSeat => '$who só podem estar no banco de trás.',
+      ObjectUse.standOn => '$who podem ficar em cima.',
+      ObjectUse.nobody => 'Ninguém pode estar aqui.',
+      ObjectUse.catsOnTop => 'Os gatos podem ficar em cima.',
+      ObjectUse.catsOn => 'Os gatos podem ficar em cima.',
+      ObjectUse.noCat => 'Nenhum gato pode estar aqui.',
+      ObjectUse.reindeerFrosty => 'As renas e Frosty não podem estar aqui.',
+    };
+  }
+
+  /// Agent draft of the owner's English of 2026-12-05 (GEN-073; TODO 142).
+  @override
+  String catsClimbRule() =>
+      'Os gatos também podem ficar sobre mesas, prateleiras e outros móveis.';
 
   @override
   String packLine(String place, String size, int people, Mode mode) {
@@ -281,7 +343,11 @@ mixin PtUi on WordingBase, PtNames, PtCommon, PtStatements, PtStory, PtHints {
     // "está no sofá, não ao lado dele", "está na rede, não ao lado dela".
     final n = _cardNoun(object) ?? const ('objeto', 'm');
     final covers = '${isPlural(n) ? 'Ocupam' : 'Ocupa'} $many quadrados.';
-    if (!sit) return covers;
+    // People are in a vehicle, not on it: its card says only its size
+    // (GEN-078; the lines of `objectUseLines` say where they sit).
+    if (!sit || (mode != Mode.cat && vehicleKinds.contains(object))) {
+      return covers;
+    }
     final on = '${contrair('em', artigo(n))} ${n.$1}';
     if (mode == Mode.cat) {
       // The owner's cat wording (2026-12-04, "Approve all"). Agent draft.

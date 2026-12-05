@@ -3,6 +3,7 @@
 library;
 
 import '../../model.dart';
+import '../../objects.dart';
 import '../../story.dart';
 import '../../tier.dart';
 import '../base.dart';
@@ -42,6 +43,63 @@ mixin EnUi on WordingBase, EnCommon {
     Mode.cat => 'Cats',
     Mode.christmas => 'Christmas',
   };
+
+  /// The menu's rules entries and their cards (owner, 2026-12-05, problem
+  /// 87, approved; APP-UX-028).
+  @override
+  String rulesMenuLabel(Mode mode) => switch (mode) {
+    Mode.detective => 'Detective rules',
+    Mode.cat => 'Cat rules',
+    Mode.christmas => 'Christmas rules',
+  };
+
+  @override
+  List<(String, String)> modeRules(Mode mode) => switch (mode) {
+    Mode.detective => <(String, String)>[
+      ('One person in each row and column.', 'person'),
+      ('Nobody stands on furniture that fills a square.', 'person'),
+      ('The thief was the only person in an area with the ruby.', 'thing'),
+    ],
+    Mode.cat => <(String, String)>[
+      ('One cat in each row and column.', 'cat'),
+      (catsClimbRule(), 'cat'),
+      ("Cats don't go in the water.", 'cat'),
+      ('The cat alone in an area with the mouse found it.', 'mouse'),
+    ],
+    Mode.christmas => <(String, String)>[
+      ('One friend in each row and column.', 'friend'),
+      ('Reindeer stay out of houses, shops, halls and vehicles.', 'reindeer'),
+      ('Frosty never goes indoors or into vehicles.', 'frosty'),
+      ('The friend alone in an area with the lost thing found it.', 'thing'),
+    ],
+  };
+
+  /// The lines of an object's card, in one story (owner, 2026-12-05,
+  /// "This mode only", approved; GEN-078). "Cats can sit on it." and "No
+  /// cat can be here." follow the approved pattern for the objects the
+  /// owner's copy did not name.
+  @override
+  String objectUse(ObjectUse use, Mode mode, String object) {
+    final who = mode == Mode.christmas ? 'Friends' : 'People';
+    return switch (use) {
+      ObjectUse.inside1 => '$who can be inside it.',
+      ObjectUse.inside2 => '$who can be inside it, in the front or the back.',
+      ObjectUse.inside3 =>
+        '$who can be inside it, in the front, the middle or the back.',
+      ObjectUse.tractorSeat => '$who can only be on the seat at the back.',
+      ObjectUse.standOn => '$who can stand on it.',
+      ObjectUse.nobody => 'Nobody can be here.',
+      ObjectUse.catsOnTop => 'Cats can sit on top of it.',
+      ObjectUse.catsOn => 'Cats can sit on it.',
+      ObjectUse.noCat => 'No cat can be here.',
+      ObjectUse.reindeerFrosty => "Reindeer and Frosty can't be here.",
+    };
+  }
+
+  /// Approved by the owner on 2026-12-05 (GEN-073).
+  @override
+  String catsClimbRule() =>
+      'Cats can also sit on tables, shelves and other furniture.';
 
   @override
   String packLine(String place, String size, int people, Mode mode) {
@@ -226,7 +284,11 @@ mixin EnUi on WordingBase, EnCommon {
         ? '$squares'
         : '$squares or $most';
     final it = name(NameKind.object, object);
-    if (!sit) return 'It covers $many squares.';
+    // People are in a vehicle, not on it: its card says only its size
+    // (GEN-078; the lines of `objectUseLines` say where they sit).
+    if (!sit || (mode != Mode.cat && vehicleKinds.contains(object))) {
+      return 'It covers $many squares.';
+    }
     if (mode == Mode.cat) {
       // The owner's wording for the cats (2026-12-04, "Approve all").
       final on = enInKinds.contains(object) ? 'in' : 'on';

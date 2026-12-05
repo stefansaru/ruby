@@ -183,15 +183,16 @@ void main() {
       final name = c.kinds[rug].name;
       expect(
         say(OnlyOne(0, OnKind(rug))),
-        endsWith('; the ruby was not on ${_a(name)}.'),
+        // One car, and a person is in it (GEN-074, GEN-078).
+        endsWith('; the ruby was not in the $name.'),
       );
       expect(
         say(AllOthers(0, OnKind(rug))),
-        contains(', and the ruby too, was on'),
+        contains(', and the ruby too, was in the'),
       );
       expect(
         say(Count(OnKind(rug), 2)),
-        'Counting the ruby, exactly 2 were on ${_a(name)}.',
+        'Counting the ruby, exactly 2 were in the $name.',
       );
       expect(say(const More(0, 1)), startsWith('Counting the ruby, more'));
       expect(say(const Negated(Alone(0))), startsWith('This is false: '));
@@ -219,12 +220,10 @@ void main() {
             card,
             'The ${find.what} ${find.name}. Exactly one $one is in its area.',
           );
-          // Since 2026-12-03 (GEN-041, audit B1): "... in the Hall with
-          // the mouse. Cora found it."
-          expect(
-            solved,
-            endsWith('with the ${find.name}. $taker ${find.did} it.'),
-          );
+          // Since 2026-12-05 (GEN-075, problem 95): "Cora found the mouse
+          // in the Hall."; from 2026-12-03 "... in the Hall with the mouse.
+          // Cora found it."
+          expect(solved, startsWith('$taker ${find.did} the ${find.name} '));
           // The others keep their own names on their cards.
           expect(pieceTitle(c, 0, mode), c.people[0].name);
           final rule = plain(
@@ -263,8 +262,5 @@ void main() {
     });
   });
 }
-
-String _a(String noun) =>
-    '${'aeiou'.contains(noun[0].toLowerCase()) ? 'an' : 'a'} $noun';
 
 String _his(CaseDef c) => c.people[0].gender == Gender.male ? 'his' : 'her';

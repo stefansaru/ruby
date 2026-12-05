@@ -227,6 +227,10 @@ class _CaseScreenState extends State<CaseScreen> with TickerProviderStateMixin {
   /// The grids are enlarged: the bar offers the way back.
   bool zoomed = false;
 
+  /// Two fingers are changing the grid's size now: the bar's zoom button
+  /// pulses (APP-UX-031).
+  bool zooming = false;
+
   /// X mode (owner, 2026-12-04; APP-GAM-017): a tap on the grid puts or
   /// takes away a cross and a drag paints them; off by itself once the
   /// case is solved. [xWobbles] counts the crosses it changed: each makes
@@ -1332,6 +1336,9 @@ class _CaseScreenState extends State<CaseScreen> with TickerProviderStateMixin {
         Sounds.play(now ? Sfx.zoomIn : Sfx.zoomOut);
         setState(() => zoomed = now);
       },
+      onScaling: (bool now) {
+        if (mounted && now != zooming) setState(() => zooming = now);
+      },
       child: board,
     );
     // Messages stay pinned above the list so they are never scrolled away.
@@ -1485,6 +1492,23 @@ class _CaseScreenState extends State<CaseScreen> with TickerProviderStateMixin {
         look: barLook,
         placeTop: placeTop,
         onTapTop: _showTitle,
+        // While the grids are enlarged: the way back to the whole of them,
+        // in the bar, where it covers no square; in its middle, between X
+        // and undo, the others moving aside for it (owner, 2026-12-05;
+        // APP-UX-031).
+        middle: IconButton(
+          key: const ValueKey<String>('zoom-reset'),
+          tooltip: words.zoomResetButton,
+          icon: const UiIcon(
+            UiArt.zoomReset,
+            fallback: Icons.zoom_out_map,
+            size: barIcon,
+          ),
+          onPressed: () => zoomKey.currentState?.reset(),
+        ),
+        middleAt: back ? 3 : 2,
+        middleShown: zoomed,
+        middlePulsing: zooming,
         buttons: <Widget>[
           if (back) const BackButton(),
           IconButton(
@@ -1497,19 +1521,6 @@ class _CaseScreenState extends State<CaseScreen> with TickerProviderStateMixin {
             ),
             onPressed: _restart,
           ),
-          // While the grids are enlarged: the way back to the whole of
-          // them, here in the bar, where it covers no square.
-          if (zoomed)
-            IconButton(
-              key: const ValueKey<String>('zoom-reset'),
-              tooltip: words.zoomResetButton,
-              icon: const UiIcon(
-                UiArt.zoomReset,
-                fallback: Icons.zoom_out_map,
-                size: barIcon,
-              ),
-              onPressed: () => zoomKey.currentState?.reset(),
-            ),
           // Left of the undo arrow (owner, 2026-12-04; APP-GAM-017).
           XModeButton(
             on: xMode,

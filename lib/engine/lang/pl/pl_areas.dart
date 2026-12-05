@@ -168,7 +168,11 @@ const Map<String, Place> plAreas = <String, Place>{
   // flowers
   'Flower Rows': Place('Kwiaty', 'wśród', 'kwiatów'),
   'Greenhouse': Place('Szklarnia', 'w', 'szklarni'),
-  'Tulip Beds': Place('Tulipany', 'wśród', 'tulipanów'),
+  'Tulip Beds': Place(
+    'Ogród tulipanów',
+    'w',
+    'ogrodzie tulipanów',
+  ), // GEN-076, 2026-12-05
   'Tea Garden': Place('Herbaciarnia', 'w', 'herbaciarni'),
   'Potting Shed': Place('Szopa', 'w', 'szopie'),
   'Canal Side': Place('Nabrzeże', 'na', 'nabrzeżu'),

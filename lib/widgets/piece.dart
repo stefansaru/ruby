@@ -33,10 +33,11 @@ const Color letterBlack = Color(0xFF1A1A1A);
 ///
 /// While the piece is [Standing.waiting] (a card of somebody not placed,
 /// a picture in a book) a disc is of [colour] and a drawing has no
-/// outline, but for two: the silent piece of the case has a gold edge
-/// that hugs its shape (a gold ring on a disc), and a head several people
-/// share an edge of [colour] ([Piece.distinct]). A thing to find has
-/// nothing round it (owner, 2026-12-02).
+/// outline, but for one: a head several people share has an edge of
+/// [colour] ([Piece.distinct]). A thing to find has nothing round it
+/// (owner, 2026-12-02), and nor has the silent piece drawn as a head or
+/// a disc, the mouse or the kitten (owner, 2026-12-05, problem 90; until
+/// then a gold edge).
 ///
 /// Once placed (owner, 2026-12-03, problem 47: "No outlines at all"), a
 /// drawing is bare: no outline, no white, no gold, right or wrong. A
@@ -171,9 +172,9 @@ void _paintBody(
     );
     painter.dispose();
     if (marked) _paintMarks(canvas, centre, radius, piece.looks);
-    if (piece.silent && told == null) {
-      _silentRing(canvas, centre, radius, radius * 0.14);
-    }
+    // No gold ring round the silent piece's disc any more (owner,
+    // 2026-12-05, problem 90: "Don't draw borders around objects that
+    // are supposed to be found"; APP-UX-014).
     return;
   }
   // A drawing, whole, in the square round the circle: what it is drawn
@@ -187,14 +188,13 @@ void _paintBody(
   // all: grown round a shape full of gaps (the pearls of a necklace) it
   // filled the gaps with a blotchy ground (owner, 2026-12-02, problem 35).
   // A placed piece has none either (owner, 2026-12-03, problem 47: "No
-  // outlines at all").
-  final bare = piece.thing || told != null;
+  // outlines at all"). Nor has the silent piece drawn as a head, the
+  // mouse or the kitten (owner, 2026-12-05, problem 90: "Don't draw
+  // borders around objects that are supposed to be found. The mouse
+  // looks awful."; until then a gold edge with a dark line outside it).
+  final bare = piece.thing || piece.silent || told != null;
   final bands = <(Color, double)>[
-    if (!bare && piece.silent) ...<(Color, double)>[
-      (const Color(0xDD000000), w * 1.5),
-      (silentGold, w),
-    ] else if (!bare && !piece.distinct)
-      (colour, w * 1.2),
+    if (!bare && !piece.distinct) (colour, w * 1.2),
   ];
   for (final (Color c, double reach) in bands) {
     _edge(canvas, tile.inflate(reach * 2), c, reach, figure);
@@ -297,30 +297,6 @@ void _edge(
 /// How much the shape of a drawing is thinned before its edge is grown
 /// ([_edge]), in logical pixels.
 const double _thin = 1.2;
-
-/// The ring of the silent piece (the ruby, the mouse, what is to be
-/// found): gold between two thin dark lines, so that it shows on a pale
-/// floor and on a dark one. The agent's choice of 2026-12-01, for the
-/// owner to confirm (TODO 122).
-const Color silentGold = Color(0xFFF2B01E);
-
-void _silentRing(Canvas canvas, Offset centre, double radius, double width) {
-  final edge = Paint()
-    ..style = PaintingStyle.stroke
-    ..strokeWidth = width * 0.22
-    ..color = const Color(0xDD000000);
-  canvas
-    ..drawCircle(
-      centre,
-      radius - width / 2,
-      Paint()
-        ..style = PaintingStyle.stroke
-        ..strokeWidth = width
-        ..color = silentGold,
-    )
-    ..drawCircle(centre, radius - width * 0.11, edge)
-    ..drawCircle(centre, radius - width * 0.89, edge);
-}
 
 const Color _ink = Color(0xFF26222B);
 const Color _cream = Color(0xFFF5ECD7);
@@ -544,8 +520,17 @@ class PieceView extends StatelessWidget {
     this.standing = Standing.waiting,
     this.face = gridFace,
     this.badge,
+    this.shapeCentre,
     super.key,
   });
+
+  /// Where the drawn shape sits in the piece's picture, as shares of its
+  /// width and height (`ShapeCentres`), or null to draw the picture
+  /// centred. Given, the drawing is moved so that its shape is in the
+  /// middle of the box (owner, 2026-12-05, problem 91, ruling "Centre
+  /// all"; APP-UX-029). Only for a whole picture drawn upright: a head cut
+  /// out of a figure or turned is drawn as before.
+  final Offset? shapeCentre;
 
   /// The drawing of the badge of a placed piece, when the art has one.
   final ui.Image? badge;
@@ -565,8 +550,31 @@ class PieceView extends StatelessWidget {
   @override
   Widget build(BuildContext context) => CustomPaint(
     size: Size.square(size),
-    painter: _PiecePainter(piece, colour, letter, standing, face, badge),
+    painter: _PiecePainter(
+      piece,
+      colour,
+      letter,
+      standing,
+      face,
+      badge,
+      shapeCentre,
+    ),
   );
+}
+
+/// How far the centre of a piece is moved so that the drawn shape of its
+/// picture, centred at [shapeCentre] (shares of the picture), is in the
+/// middle of a piece of [radius]: zero for a letter, a head cut out of a
+/// figure, a turned head, or when [shapeCentre] is null.
+Offset shapeShift(Piece piece, double radius, Offset? shapeCentre) {
+  if (shapeCentre == null ||
+      piece.image == null ||
+      piece.part != null ||
+      piece.turns != 0) {
+    return Offset.zero;
+  }
+  final side = radius * 2 * (piece.thing ? thingShare : 1);
+  return (const Offset(0.5, 0.5) - shapeCentre) * side;
 }
 
 class _PiecePainter extends CustomPainter {
@@ -577,7 +585,10 @@ class _PiecePainter extends CustomPainter {
     this.standing,
     this.face,
     this.badge,
+    this.shapeCentre,
   );
+
+  final Offset? shapeCentre;
 
   final ui.Image? badge;
 
@@ -588,23 +599,28 @@ class _PiecePainter extends CustomPainter {
   final String face;
 
   @override
-  void paint(Canvas canvas, Size size) => paintPiece(
-    canvas,
-    size.center(Offset.zero),
+  void paint(Canvas canvas, Size size) {
     // A little room round the piece, as before (the outline is gone,
     // 2026-12-03, but the cards keep their size).
-    size.shortestSide / 2 / 1.1,
-    piece,
-    colour,
-    letter,
-    standing: standing,
-    face: face,
-    // The X of a wrong piece in the corner of the card's box.
-    square: Offset.zero & size,
-  );
+    final radius = size.shortestSide / 2 / 1.1;
+    paintPiece(
+      canvas,
+      // The shape of the drawing in the middle of the box (APP-UX-029).
+      size.center(Offset.zero) + shapeShift(piece, radius, shapeCentre),
+      radius,
+      piece,
+      colour,
+      letter,
+      standing: standing,
+      face: face,
+      // The X of a wrong piece in the corner of the card's box.
+      square: Offset.zero & size,
+    );
+  }
 
   @override
   bool shouldRepaint(_PiecePainter old) =>
+      old.shapeCentre != shapeCentre ||
       old.badge != badge ||
       old.piece.image != piece.image ||
       old.piece.part != piece.part ||

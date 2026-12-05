@@ -149,22 +149,8 @@ void main() {
         expect(_at(wrong, _between).a, lessThan(0.1));
       }
 
-      // While it waits the silent piece keeps its gold edge, and a head
-      // several people share an edge of the person's colour.
-      final silent = Piece.head(head, null, distinct: true, silent: true);
-      final waitingSilent = await _paint(silent, Standing.waiting);
-      expect(_near(_at(waitingSilent, _beyond(1.2)), silentGold), isTrue);
-      final silentLetter = await _paint(
-        const Piece.letter(silent: true),
-        Standing.waiting,
-      );
-      expect(
-        _near(
-          _at(silentLetter, _centre - const Offset(_radius * 0.93, 0)),
-          silentGold,
-        ),
-        isTrue,
-      );
+      // While it waits a head several people share has an edge of the
+      // person's colour (the silent piece has none: the next test).
       final shared = await _paint(Piece.head(head, null), Standing.waiting);
       expect(_near(_at(shared, _beyond(1.4)), personColor(1)), isTrue);
     });
@@ -184,6 +170,44 @@ void main() {
       for (final by in <double>[1.2, 2.5, 4.0, 6.0]) {
         expect(_at(waiting, out(by)).a, lessThan(0.1), reason: 'waiting $by');
         expect(_at(right, out(by)).a, lessThan(0.1), reason: 'placed $by');
+      }
+    });
+  });
+
+  testWidgets('APP-UX-014 the silent piece drawn as a head (the mouse, the '
+      'kitten) has no edge at all while it waits, nor its lettered disc a '
+      'ring: no gold, no dark line', (tester) async {
+    await tester.runAsync(() async {
+      const fur = Color(0xFF8899AA);
+      final mouse = await _round(fur);
+      for (final (String name, Piece piece) in <(String, Piece)>[
+        ('distinct', Piece.head(mouse, null, distinct: true, silent: true)),
+        ('shared', Piece.head(mouse, null, silent: true)),
+      ]) {
+        final waiting = await _paint(piece, Standing.waiting);
+        expect(_near(_at(waiting, _centre), fur), isTrue, reason: name);
+        for (final out in <double>[1.2, 1.4, 2.5, 4.0, 6.0]) {
+          expect(
+            _at(waiting, _beyond(out)).a,
+            lessThan(0.1),
+            reason: '$name $out',
+          );
+        }
+      }
+      // The lettered disc of the silent piece: its own colour to the rim.
+      final letter = await _paint(
+        const Piece.letter(silent: true),
+        Standing.waiting,
+      );
+      for (final share in <double>[0.85, 0.9, 0.95]) {
+        expect(
+          _near(
+            _at(letter, _centre - Offset(_radius * share, 0)),
+            personColor(1),
+          ),
+          isTrue,
+          reason: '$share',
+        );
       }
     });
   });

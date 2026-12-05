@@ -79,8 +79,9 @@ project, which is the source folder.
 The last three (owner, 2026-12-04, night: "maybe we would need a new popping sound";
 APP-UX-020) are asked very soft and short because they come several at a time; the game
 plays `door_land` at 0.7 and `board_land` at 0.5 of their loudness (the agent's choice,
-2026-12-04), and `board_land` restarts rather than piles up when objects land close
-together (one player per effect). No "door opens" whoosh was added: going through a door
+2026-12-04). Since 2026-12-05 (APP-UX-030, section 8) `board_land` is heard at most once
+every 250 ms and four times a board, each pop whole, and each door has its own whole pop;
+until then `board_land` restarted on its one player every 90 ms, cutting itself off. No "door opens" whoosh was added: going through a door
 already plays the mode's own touch (`detective_sting`, `cat_meow`, `christmas_bell`),
 and two sounds at once on one tap would blur both.
 
@@ -169,7 +170,7 @@ all twenty-seven files are in `assets/sounds/` (twenty-four since 2026-12-01; `r
   | `random_start`, `random_ready` | "Generate a random case" is pressed; the case is there. |
   | `lesson_next` | A step of a lesson's walkthrough moves on; the walkthrough is opened again. |
   | `door_land` | Each door of the main page as it lands, the first time the page shows (APP-UX-020); not when a tap finished the landing, not with reduced motion. |
-  | `board_land` | As objects land while a new board is drawn (APP-UX-020), at most one pop per short gap (`CaseMotion`, `popGapMs`). |
+  | `board_land` | As objects land while a new board is drawn (APP-UX-020), at most one pop every 250 ms and four a board (`CaseMotion`, `popGapMs`, `maxPops`; APP-UX-030, 2026-12-05; 90 ms and no cap until then). |
   | `sparkle` | Once, when the sparkles burst from the find of a solved case (APP-UX-020, `CaseMotion`). |
 
 - **The switch** is "Sound" in the three-dots menu, on at first, saved (key `sound`).
@@ -191,14 +192,49 @@ all twenty-seven files are in `assets/sounds/` (twenty-four since 2026-12-01; `r
   the game asked the package to "respect silence", which on Android is the notification
   ringtone stream: a phone on vibrate muted every effect, whatever its media volume. That
   was why the owner heard nothing "even at full volume" (the screenshots show vibrate).
-- **The players**: one per effect in the package's ordinary mode (MediaPlayer on
-  Android), given its file once and played again from the start; the effects of the
-  moves (tap, place, lift, right, wrong, button, error_blocked) are got ready at start.
-  Not the low-latency mode (SoundPool): it drops a play asked for while its file loads,
-  which was every first play, since a pool of four players was given a new file on each
-  play. Two effects still overlap (two players).
+- **The players**: in the package's ordinary mode (MediaPlayer on Android), each given
+  its file once; since 2026-12-05 a few per effect and never cut off (section 8). Not the
+  low-latency mode (SoundPool): it drops a play asked for while its file loads, which was
+  every first play, since a pool of four players was given a new file on each play.
 - **A failure** is silence for the player and a line in the debug log for a developer
   (`sound: <file>: <error>`, debug builds only); until 2026-12-01 it was swallowed.
 - **Not heard yet by the owner** (TODO 138): the plumbing and the audio context are
   tested (`test/services/sounds_test.dart`); hearing it on the phone on vibrate is
   ManualTestPlan MT-30.
+
+## 8. Clean sound (APP-UX-030, 2026-12-05)
+
+Owner, 2026-12-05: "The SFX sounds weird when the app starts like sounds appear to be
+mixed in an overlapping manner. The same happens when the board is being built ... We
+should ensure a clean start of the app, board, etc. wherever sounds are played, to sound
+clean." Ruling the same day, "Few clean pops". What the game does since that day, each
+with its reason:
+
+- **No effect cuts itself off.** Each effect has `Sfx.voices` players: `door_land` 3 (the
+  three doors land 180 ms apart and each pop rings 440 ms), `board_land` 2 (its pops come
+  250 ms apart at the closest and ring 354 ms), every other effect 1. A play takes a
+  player that has rung out; when none has, the play is dropped. Reason: until that day each
+  play did `stop()` then `resume()` on the one player of its effect, and `board_land`,
+  asked for every 90 ms, cut itself off at every pop: the stutter the owner heard. A seek
+  to the start cuts off just the same; a player in `ReleaseMode.stop` is back at its start
+  once rung out, so starting it again is one call, `resume()`.
+- **At most three effects at once**; one more is dropped. Reason: the busiest moment, the
+  last placement, is three (`place`, `target_found`, `case_solved`); more short chip
+  sounds than that are heard as noise.
+- **Never late.** The effects that play without a touch (`door_land`, `board_land`,
+  `sparkle`, `magnifier_pop`) are got ready first at start, then those of the moves. A
+  play whose player was not ready and would start more than 150 ms after it was asked for
+  is dropped. Reason: `door_land` was not got ready, so the three door pops waited for its
+  player and came out late and together.
+- **The board: few clean pops**: at most one every 250 ms and four a board
+  (`CaseMotion.popGapMs`, `maxPops`); the doors one pop each.
+- **Every file starts and ends at silence.** 26 of the 30 files started or ended on a
+  sample more than 1% of full scale from zero (`toggle_off` +0.565, `random_ready`
+  -0.424, `button` +0.405, `place` -0.381, `lift` +0.368, `toggle_on` +0.171, ...); the
+  speaker jumps to it at once, a click on top of the effect. `tool/clean_sounds.py` gave
+  each a half-cosine fade of 4 ms in and out (8 ms at an edge louder than a quarter of
+  full scale), nothing else changed (loudness, length, 22 050 Hz mono 16 bit); the
+  originals are in `output/sounds_original_2026-12-05/`. Run it again after
+  `tool/convert_sounds.py` brings a new file: it fades a new file and leaves a clean one
+  alone; `--check` prints each file's first and last sample. A test holds every file's
+  edges within 1% of full scale.

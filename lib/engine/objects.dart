@@ -8,6 +8,23 @@ library;
 
 import 'model.dart';
 
+/// The vehicles, by the English (UK) name of their kind (the key every case
+/// stores; the vehicle line of `landmarks` in lib/data/settings.dart and
+/// the toboggan). The one list the engine keeps of them (GEN-078; owner,
+/// 2026-12-05, "cats can be both on ("pe") the "vehicles", while people
+/// can be "inside" the vehicles"): a person or a Christmas friend on one
+/// is "in" it ("She was in the car.", "Era în mașină."), a cat "on" it
+/// ("She was on the car."), and the card of one says where in it one can
+/// be. The engine reads no data (GEN-023), so the names are here.
+const Set<String> vehicleKinds = <String>{
+  'car', 'bus', 'tractor', 'boat', 'canoe', 'lifeboat', 'rickshaw', //
+  'wagon', 'sleigh', 'toboggan',
+};
+
+/// True when object [kind] of case [c] is a vehicle ([vehicleKinds]).
+bool isVehicle(CaseDef c, int kind) =>
+    kind >= 0 && vehicleKinds.contains(c.kinds[kind].name);
+
 /// The squares of every object: one list per object, each in reading
 /// order, the lists in reading order of their first square. Squares of
 /// the same kind and instance that touch are one object; a square with

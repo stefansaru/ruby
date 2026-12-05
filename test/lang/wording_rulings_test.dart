@@ -59,14 +59,13 @@ void main() {
     );
   });
 
-  test('GEN-041 the solved line names the area, then the find, and the '
-      'mouse is "the mouse" on its card', () {
+  test('GEN-075 the solved line says who found the find and in which '
+      'area, and the mouse is "the mouse" on its card', () {
     final c = lesson(1);
     final line = plain(en.solvedLine(c, c.solution!, Mode.cat));
-    expect(
-      line,
-      'Cora was the only cat in the Hall with the mouse. Cora found it.',
-    );
+    // Owner, 2026-12-05, problem 95; until then "Cora was the only cat in
+    // the Hall with the mouse. Cora found it."
+    expect(line, 'Cora found the mouse in the Hall.');
     expect(en.pieceTitle(c, c.silent, Mode.cat), 'Mouse');
     expect(line, isNot(contains('Vera')));
   });
@@ -88,11 +87,12 @@ void main() {
     final bruno = c.people.indexWhere((Person p) => p.id == 'B');
     expect(
       plain(en.clue(c, Is(bruno, LineHas(rug, row: false)), Mode.detective)),
-      'He had a rug in his column, but was not on it.',
+      // Lesson 3 has one rug: "the rug" (GEN-074).
+      'He had the rug in his column, but was not on it.',
     );
     expect(
       plain(en.clue(c, Is(bruno, LineHas(table, row: true)), Mode.detective)),
-      'He had a table in his row.',
+      'He had the table in his row.',
     );
     expect(
       plain(
@@ -107,7 +107,7 @@ void main() {
     final plant = kindOf(c, 'plant');
     expect(
       plain(en.clue(c, Is(0, BesideKind(plant)), Mode.detective)),
-      'She was beside a potted plant.',
+      'She was beside the potted plant.',
     );
     final hotel = lesson(8);
     final terrace = hotel.areas.indexWhere((AreaDef a) => a.name == 'Terrace');

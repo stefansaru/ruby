@@ -77,14 +77,11 @@ void main() {
     }
 
     // The spotlight: a long object and a one-square one, cats and detective.
-    for (final (String name, Mode mode, List<String> pack) in <(
-      String,
-      Mode,
-      List<String>,
-    )>[
-      ('cat', Mode.cat, catPacks['normal']!),
-      ('detective', Mode.detective, casePacks['normal']!),
-    ]) {
+    for (final (String name, Mode mode, List<String> pack)
+        in <(String, Mode, List<String>)>[
+          ('cat', Mode.cat, catPacks['normal']!),
+          ('detective', Mode.detective, casePacks['normal']!),
+        ]) {
       Progress.setMode(mode);
       final text = pack.first;
       final c = parseCase(text);
@@ -113,8 +110,12 @@ void main() {
         in <(String, Mode, List<String>, String)>[
           ('feather', Mode.cat, catCases, 'Feather Toy'),
           ('fish', Mode.cat, catCases, ' Fish '),
-          ('key', Mode.detective, casePacks.values.expand((p) => p).toList(),
-              ' Key '),
+          (
+            'key',
+            Mode.detective,
+            casePacks.values.expand((p) => p).toList(),
+            ' Key ',
+          ),
         ]) {
       Progress.setMode(mode);
       final text = pack.firstWhere((String t) {

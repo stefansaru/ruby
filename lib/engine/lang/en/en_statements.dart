@@ -30,7 +30,11 @@ import '../words.dart';
 
 /// The objects whose English name is a plural. They take "some" and "any"
 /// where the others take "a": "She was beside some reeds."
-const Set<String> enPlurals = <String>{'reeds', 'mail bags'};
+const Set<String> enPlurals = <String>{
+  'reeds', 'mail bags', //
+  // The new26 objects (2026-12-05).
+  'larder shelves', 'bean sacks', 'spice sacks',
+};
 
 /// The areas one is "on" and not "in": "on the **Terrace**" (tutorial
 /// audit B8, owner 2026-12-03: a per-area preposition). Keyed by the
@@ -67,8 +71,10 @@ mixin EnCommon on WordingBase {
       name(NameKind.area, c.areas[a].name, place: c.setting);
 
   /// "on" or "in" before the object [kind] of case [c] ([enInKinds]).
-  String objectPrep(CaseDef c, int kind) =>
-      enInKinds.contains(c.kinds[kind].name) ? 'in' : 'on';
+  String objectPrep(CaseDef c, int kind, [Mode mode = Mode.detective]) =>
+      enInKinds.contains(c.kinds[kind].name) || insideVehicle(c, kind, mode)
+      ? 'in'
+      : 'on';
 
   /// "in" or "on" before the area [a] of case [c] ([enOnAreas]).
   String areaPrep(CaseDef c, int a) =>
@@ -96,10 +102,15 @@ mixin EnCommon on WordingBase {
   String a(String noun) => '${article(noun)} **$noun**';
 
   /// "a **chair**" with the chair linked to its card. [denied] after
-  /// "not": "could not see any reeds", where "some" would be wrong.
+  /// "not": "could not see any reeds", where "some" would be wrong. "the
+  /// **chair**" when the case has only one (GEN-074; owner, 2026-12-05).
   String aObject(CaseDef c, int kind, {bool denied = false}) {
     final noun = objectName(c, kind);
-    final a = denied && enPlurals.contains(noun) ? 'any' : article(noun);
+    final a = onlyOne(c, kind)
+        ? 'the'
+        : denied && enPlurals.contains(noun)
+        ? 'any'
+        : article(noun);
     return '$a **${objectMark(c.kinds[kind], noun)}**';
   }
 
@@ -168,6 +179,7 @@ mixin EnStatements on WordingBase, EnCommon {
     bool neg = false,
     bool plural = false,
     bool now = false,
+    Mode mode = Mode.detective,
   }) {
     final was = now ? 'is' : (plural ? 'were' : 'was');
     final be = neg ? '$was **not**' : was;
@@ -178,7 +190,15 @@ mixin EnStatements on WordingBase, EnCommon {
         : '';
     switch (t) {
       case Not(:final CellTest inner):
-        return phrase(c, inner, his, neg: !neg, plural: plural, now: now);
+        return phrase(
+          c,
+          inner,
+          his,
+          neg: !neg,
+          plural: plural,
+          now: now,
+          mode: mode,
+        );
       case InArea(:final Set<int> areas):
         // "in the Kitchen", "in the Kitchen or the Hall", "in the Kitchen
         // or on the Terrace": the word is said again only when it changes;
@@ -199,7 +219,7 @@ mixin EnStatements on WordingBase, EnCommon {
               ? 'has **no** ${objectName(c, kind)}'
               : 'has ${aObject(c, kind)}';
         }
-        return '$be ${term('on', objectPrep(c, kind))} ${aObject(c, kind)}';
+        return '$be ${term('on', objectPrep(c, kind, mode))} ${aObject(c, kind)}';
       case BesideKind(:final int kind, :final int? exactly):
         if (exactly == null) {
           return '$be ${term('beside', 'beside')} '
@@ -248,8 +268,8 @@ mixin EnStatements on WordingBase, EnCommon {
         if (neg) return '$had **no** ${objectName(c, k)} in $his **$line**';
         final noun = objectName(c, k);
         final it = enPlurals.contains(noun) ? 'them' : 'it';
-        final notOn = c.kinds[k].canOccupy && !now
-            ? ', but $was **not** ${objectPrep(c, k)} $it'
+        final notOn = c.canBeOnKind(k) && !now
+            ? ', but $was **not** ${objectPrep(c, k, mode)} $it'
             : '';
         return '$had ${aObject(c, k)} in $his **$line**$notOn';
     }
@@ -312,7 +332,7 @@ mixin EnStatements on WordingBase, EnCommon {
     String steps(int n, String unit) => '$n $unit${n == 1 ? '' : 's'}';
     switch (clue) {
       case Is(:final CellTest test):
-        return '$he ${phrase(c, test, his)}.';
+        return '$he ${phrase(c, test, his, mode: mode)}.';
       case Rel(
         :final int other,
         :final RelKind kind,
@@ -390,21 +410,21 @@ mixin EnStatements on WordingBase, EnCommon {
       case OnlyOne(:final CellTest test):
         final only =
             '$he was the **${term('only', 'only')}** ${one(c, mode)} who '
-            '${phrase(c, test, 'their')}';
-        return '$only; $thing ${phrase(c, test, 'its', neg: true)}.';
+            '${phrase(c, test, 'their', mode: mode)}';
+        return '$only; $thing ${phrase(c, test, 'its', neg: true, mode: mode)}.';
       case AllOthers(:final CellTest test):
         return '**${term('except', 'Everyone except')}** $him, and $thing '
-            'too, ${phrase(c, test, 'their')}.';
+            'too, ${phrase(c, test, 'their', mode: mode)}.';
       case Count(:final CellTest test, :final int count):
         final they =
             'Counting $thing, ${term('general', 'exactly')} **$count**';
-        return '$they ${phrase(c, test, 'their', plural: count != 1)}.';
+        return '$they ${phrase(c, test, 'their', plural: count != 1, mode: mode)}.';
       case More(:final int more, :final int fewer):
         return 'Counting $thing, **${term('general', 'more')}** were '
             '${areaPrep(c, more)} the **${areaName(c, more)}** than '
             '${areaPrep(c, fewer)} the **${areaName(c, fewer)}**.';
       case Group(who: final Selector sel, :final CellTest test):
-        return '${everyone(sel, c, mode)} ${phrase(c, test, 'their')}.';
+        return '${everyone(sel, c, mode)} ${phrase(c, test, 'their', mode: mode)}.';
       case Negated(:final Clue inner):
         return 'This is **false**: ${sentence(c, inner, mode, about)}';
     }
@@ -440,6 +460,9 @@ mixin EnStatements on WordingBase, EnCommon {
     // all"). Plain since 2026-12-05 (owner, problem 86: "instead of 'Regula:
     // Nicio pisica nu intra in apa' we should have simply 'Pisicile nu intra
     // in apa'"; "Cats don't go in the water." approved).
+    // A cat may sit on furniture that blocks a person (GEN-073; owner,
+    // 2026-12-05, approved).
+    if (mode == Mode.cat && c.climb.isNotEmpty) out.add(catsClimbRule());
     if (mode == Mode.cat && c.areas.any((AreaDef a) => a.closed)) {
       out.add("Cats don't go in the water.");
     }
@@ -450,13 +473,23 @@ mixin EnStatements on WordingBase, EnCommon {
     return out;
   }
 
+  /// What the outdoors rule adds when it keeps its people off vehicles
+  /// too (owner, 2026-12-05, "Merged into the rule"): "or into vehicles".
+  String vehiclesTail(Barred rule) =>
+      rule.kinds.isEmpty ? '' : ' or into vehicles';
+
   /// Approved by the owner on 2026-12-05 (GEN-071).
   @override
   String barredRule(CaseDef c, Barred rule, Mode mode) => switch (rule.rule) {
-    BarredRule.animals => 'Reindeer stay out of houses, shops and halls.',
+    // With the vehicles too when the rule names them (owner, 2026-12-05,
+    // "Merged into the rule", approved).
+    BarredRule.animals =>
+      rule.kinds.isEmpty
+          ? 'Reindeer stay out of houses, shops and halls.'
+          : 'Reindeer stay out of houses, shops, halls and vehicles.',
     BarredRule.outdoors => <String>[
       for (final p in rule.people)
-        '${personName(c.people[p])} never goes indoors.',
+        '${personName(c.people[p])} never goes indoors${vehiclesTail(rule)}.',
     ].join(' '),
   };
 
@@ -465,8 +498,7 @@ mixin EnStatements on WordingBase, EnCommon {
   String barredHere(CaseDef c, Barred rule, Mode mode) => switch (rule.rule) {
     BarredRule.animals => 'No reindeer can be here.',
     BarredRule.outdoors => <String>[
-      for (final p in rule.people)
-        '${personName(c.people[p])} cannot be here.',
+      for (final p in rule.people) '${personName(c.people[p])} cannot be here.',
     ].join(' '),
   };
 }

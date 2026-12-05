@@ -3843,3 +3843,97 @@ own, `objects_long_toys_1`, so that no sheet already written changes; in
   `settings.dart`; the Snow Train's Second Class and Dining Car are on the art plan's
   `FEW_LONG`; the waiting London Pub's plan has the bar counter (all three left behind by the
   room audit of 2026-12-05; before, `tool/write_sprite_prompts.py` stopped with "disagree").
+
+### 12.48 The UI icons again, all on one sheet, as bold pixel glyphs (2026-12-05)
+
+**Why** (owner, 2026-12-05: "Ui icons should be clear and easy to understand when seen from far
+away. They should have very few details and be more minimalistic. Regenerate ui icons all in
+one grid for visual consistency."; ruled "Bold pixel glyphs"): the icons came on four sheets
+over four days (`ui_icons_1` to `_4`; 12.10, 12.41), each with its own amount of
+detail; at 24 to 32 pixels on a phone the shading and small parts of the older ones turn to
+speckle. One sheet drawn at once gives one line weight and one size.
+
+**The prompt:** `ui_icons_bold` in `tool/sprite_prompts_round12.py` (joined at the end of
+`tool/sprite_prompts_round11.py`, so that `tool/write_sprite_prompts.py`, at its line cap,
+does not change); in `output/prompts/all_art_prompts.txt`.
+
+- **Every icon and mark the game shows, 28 on a 6 x 5 sheet** (aspect 6:5, square cells, the
+  last two empty): the 23 `icon_*` names of `UiArt` (`lib/widgets/ui_art.dart`), among them
+  `icon_about`, which is not drawn yet, and the five marks of the checklist and the list
+  (`mark_check_tick`, `_cross`, `_open`, `mark_wrong_place`, `mark_solved`). Left out: the
+  panels, paper, bars, tops, ornaments and place tops, the stamps, bursts and ribbon, the
+  magnifying glass (a picture laid on the grid, not a glyph), the badges (not drawn by the
+  game since 2026-12-03), the lock and the star (no screen shows them); fonts are not art.
+- **The style:** the same square-pixel art, each icon one thick cream shape with one dark
+  outline 2 to 3 art pixels thick, two colours and three at most (the green tick, the red
+  cross, bars and triangle, the gold medal), no shading, no small parts, every stroke at least
+  an eighth of the icon; readable at 24 x 24 from arm's length. The meanings are those of the
+  icons in use (the four old sheets are attached); each pair ON and OFF differs by one thing.
+- White background, thin black grid, no pure white inside an icon, as the earlier sheets.
+  No text but the letter A, the digits 1 2 3 and the i of About. No icon from another game,
+  app, icon set or book.
+- **Cut** (once it has come and the owner accepts it): over the files named in the prompt's
+  note. It came and was cut on 2026-12-05, on its own grid rather than at 128: see 12.49.
+
+### 12.49 The batch of 2026-12-05 (input/new26): the bold icons and the shop and room objects
+
+**Why:** the owner dropped the nine images for the prompts of 12.46 to 12.48 (2026-12-05) and
+ruled the same day: icons **"All 28"** (every icon of the sheet as it is), objects **"Cut all"**.
+Matched by look and cell layout, scratch-cut and looked at first, then cut for real by
+`output/new26_check/cut_new26.py` (`check` into `output/new26_check/art/`, `real` into
+`assets/art/`): it copies the sheets to `sprites/<prompt>.png` and to a folder holding only
+them, and runs `cut_long_sheet`, `cut_shops` and the new `cut_bold_icons`
+(`tool/cut_sheets_round10.py`, last of the icon cutters in a full run) through the cutters'
+hook (12.44). Hash of `assets/art/` before and after: 89 new files, the 27 icons and marks
+and `sizes.json` changed, nothing else; `tool/normalise_art.py check`: 1022 files, 0 wrong.
+
+| Image | Prompt | Cut to |
+|---|---|---|
+| `Pixel_art_button_icon_sheet_c43282ee_2K.png` | `ui_icons_bold` | the 28 `ui/icon_*` and `mark_*` of 12.48 (`icon_about` new) |
+| `Pixel_art_shop_counter_sheet_83b758b9_2K.png` | `objects_long_shops_1` | `wide/shop_counter`, `praline_counter`, `coffee_bar` (`_h1 _v1 _h2 _v2`) |
+| `Pixel_art_shop_objects_sheet_933d7a0a_2K.png` | `objects_shops_1` | `objects/chocolate_fountain`, `sweet_jar_shelf`, `coffee_sacks`, `cake_stand`, `toy_shelf`, `_2` |
+| `Create_pixel_art_toy_counter_7bb984c7_2K.png` | `objects_long_toys_1` | `wide/toy_counter_*` |
+| `Pixel_art_counter_sprite_sheet_fa4b4d62_2K.png` | `objects_long_rooms_1` | `wide/pastry_case`, `serving_counter`, `bank_teller_counter` |
+| `Pixel_art_object_sheet_523ead85_2K.png` | `objects_long_rooms_2` | `wide/vanity_unit`, `larder_shelves`, `wrapping_table` |
+| `Pixel_art_corner_cafe_counter_623a3753_2K.png` | `objects_long_rooms_3` | `wide/corner_cafe_counter_ne1 ... se2` (not `sw2`) |
+| `Pixel_art_room_objects_sheet_217c013c_2K.png` | `objects_rooms_1` | `objects/bread_oven`, `bread_rack`, `flower_stall`, `spice_sacks`, `safe`, `ship_wheel`, `_2` |
+| `Pixel_art_room_objects_sheet_baf98dd4_2K.png` and its `(1)` | `objects_rooms_2` | `objects/deckchair`, `camp_chair`, `saddle_rack`, `washstand`, `_2` |
+
+- **The icon sheet came 4:3, not the 6:5 asked for** (2400 x 1792): its cells are not square
+  and not even (368 to 414 sheet pixels wide, 352 to 356 high). Cut by the drawn lines, which
+  lie within 4 % of an even split (`even_cells`). Reason: an assumed square cell would cut
+  through the glyphs.
+- **The icons on their own grid**: each glyph is read back one stored pixel per art pixel
+  (`icon_on_grid`: the period of its colour edges, 9.4 sheet pixels; the phase; each art
+  pixel at its middle half; colours snapped to its flat ones), 26 to 38 art pixels long, set
+  in a square of its longer side and made a whole number of times larger with the nearest
+  pixel until it is 128 or more (128 to 155 pixels a side). Reason: the faint light fringe of
+  the cut-away white goes, the edges stay hard at every size (APP-UX-019); and not stored at
+  the bare grid (12.44's rule for the board) because an icon is drawn by `RawImage`, whose
+  default fit never draws an image larger than its file: a 32-pixel file in a 48 box would
+  draw at 32. The old icons are in `output/art_backup_2026-12-05_icons/`.
+- **The `(1)` image is not a duplicate**: it is the same size, transparent but for one
+  drawing, the washstand's variant 2, in the last cell, which the sheet left empty. It is
+  laid over the sheet. The sheet's right frame line runs down its top row only, too short to
+  pass for a grid line, so the even split put it inside the last cell (the camp chair's
+  variant 2 came with a black bar): the cutter clears the frame first.
+- **Two long sheets came with uneven columns** (the lying cells about 740 to 770 sheet pixels,
+  the standing ones 430 to 475): `even` cut the standing drawings with a grid line and a piece
+  of the next drawing in them. Their spec now takes the cells from the lines that run the
+  whole sheet (`UNEVEN_COLUMNS` of `tool/sprite_prompts_round11.py`: share 0.9, no counter
+  edge runs that far).
+- **Held back by the agent, for the owner to confirm** (`NEW26_HELD`, read as `NOT_CUT`): the
+  corner cafe counter's variant 2 sw is drawn as a U of four squares (58 % of the quarter that
+  must be empty drawn on); laid in the game it would lie over a square a person can stand on.
+- Noted, cut as ruled: most long counters are 1.2 to 1.5 times as long as deep (60 to 75 % of
+  their two squares, like the counters in use); the larder shelves lying are square (one of
+  two squares filled) and standing slanted; the pastry case standing is a tall glass cabinet,
+  near the display case; the deckchair and camp chair are drawn from the side; at 24 px the
+  globe reads as a melon (no level line), the digits of the grid numbers are faint and the
+  About ring's i is small.
+- Pictures: `output/new26_check/contact_icons.png` (old above new, 24 and 32 px on paper and
+  on a bar), `contact_objects.png`, `contact_long.png`, `contact_corner.png` (40 and 60 px a
+  square), `icons_native.png`.
+- **For lib/**: the kinds, their rooms and footprints in `output/new26_check/placement.md`
+  (lib/data/ is another agent's this round); `UiArt.about` already names `icon_about`, and the
+  menu's About entry now draws it (its doc comment still says "not drawn yet").

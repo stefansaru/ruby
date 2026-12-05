@@ -50,26 +50,30 @@ mixin RoStory on WordingBase, RoNames, RoCommon {
         "aceeași ${term('area', 'zonă')}.";
   }
 
-  /// "**Anna** a luat coroana din **piscină**.", "**Frosty** a găsit
-  /// cadoul în sala de **colinde**.": one simple sentence in every story
-  /// (owner, 2026-12-03, problem 48; until then two sentences, and
-  /// "singurul prieten cu cadoul" read as "friends with the present").
-  /// What was taken is taken FROM its area ("din", "de pe", "de la",
-  /// "dintre"); what was found is found IN it, as the owner wrote both.
+  /// "**Dana** a găsit pisoiul în **dormitor**, pe pat.", "**Ben** a luat
+  /// rubinul în **hol**, de pe covor.": who, the find, its area, and the
+  /// object on the find's square when there is one (GEN-075; owner,
+  /// 2026-12-05, problem 95: "X a gasit Y in Z pe/in Q", approved). What
+  /// was taken is taken FROM its object ("de pe covor"); the area is said
+  /// as everywhere else ("în hol"). From 2026-12-03 (problem 48) until that
+  /// day the area itself said "from" when the thing was taken: "**Anna** a
+  /// luat coroana din **piscină**."
   @override
   String solvedLine(CaseDef c, List<int> pos, Mode mode) {
     final taker = personName(c.people[c.answerIn(pos)]);
     final t = thingOf(findOf(c, mode));
-    final area = areaOf(c, c.cells[pos[c.silent]].area);
+    final at = c.cells[pos[c.silent]];
     final took = t.did == 'a luat';
-    final where = area.phrase(
-      (String p) => took ? (_from[p] ?? p) : p,
-    );
-    return '**$taker** ${t.did} ${t.noun.def} $where.';
+    var on = '';
+    if (at.kind >= 0) {
+      final prep = roInKinds.contains(c.kinds[at.kind].name) || insideVehicle(c, at.kind, mode) ? 'în' : 'pe';
+      on = ', ${took ? _from[prep] : prep} '
+          '${theObject(objectNoun(c, at.kind))}';
+    }
+    return '**$taker** ${t.did} ${t.noun.def} ${inAreaPlain(c, at.area)}$on.';
   }
 
-  /// The preposition of an area turned to say "from": "din piscină", "de
-  /// pe terasă", "de la bar", "dintre pini".
+  /// A preposition turned to say "from": "din copac", "de pe covor".
   static const Map<String, String> _from = <String, String>{
     'în': 'din',
     'pe': 'de pe',
@@ -178,7 +182,7 @@ mixin RoHints on WordingBase, RoNames, RoCommon, RoStatements, RoStory {
       case WrongReason.statement:
         final said = why.said!;
         if (said is Is) {
-          final not = stripLinks(phrase(c, said.test, neg: true, now: true));
+          final not = stripLinks(phrase(c, said.test, neg: true, now: true, mode: mode));
           return '$head: această căsuță $not.';
         }
         // A statement about others too ("singură", "singura", "sub Bea")
@@ -220,7 +224,7 @@ mixin RoHints on WordingBase, RoNames, RoCommon, RoStatements, RoStory {
     bool holds,
     Mode mode,
   ) {
-    final what = phrase(c, test, neg: !holds, now: true);
+    final what = phrase(c, test, neg: !holds, now: true, mode: mode);
     return 'Căsuța **${square(c, cell)}** $what, deci '
         '${piece(c, person, mode)} nu poate fi acolo.';
   }
@@ -229,7 +233,7 @@ mixin RoHints on WordingBase, RoNames, RoCommon, RoStatements, RoStory {
   /// fi **lângă** el." (GEN-068, 2026-12-04; agent draft.)
   @override
   String hintOnNotBeside(CaseDef c, int cell, int kind, Mode mode) {
-    final what = stripLinks(phrase(c, OnKind(kind), now: true));
+    final what = stripLinks(phrase(c, OnKind(kind), now: true, mode: mode));
     return 'Căsuța **${square(c, cell)}** $what: a fi **pe** el nu înseamnă '
         'a fi **lângă** el.';
   }

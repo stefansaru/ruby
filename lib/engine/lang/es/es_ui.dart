@@ -4,6 +4,7 @@
 library;
 
 import '../../model.dart';
+import '../../objects.dart';
 import '../../story.dart';
 import '../../tier.dart';
 import '../base.dart';
@@ -41,6 +42,63 @@ mixin EsUi on WordingBase, EsNames, EsCommon {
     Mode.cat => 'Gatos',
     Mode.christmas => 'Navidad',
   };
+
+  /// The menu's rules entries and their cards (APP-UX-028): agent draft of
+  /// the owner's English of 2026-12-05 (TODO 142).
+  @override
+  String rulesMenuLabel(Mode mode) => switch (mode) {
+    Mode.detective => 'Reglas del detective',
+    Mode.cat => 'Reglas de los gatos',
+    Mode.christmas => 'Reglas de Navidad',
+  };
+
+  @override
+  List<(String, String)> modeRules(Mode mode) => switch (mode) {
+    Mode.detective => <(String, String)>[
+      ('Una persona en cada fila y en cada columna.', 'person'),
+      ('Nadie se pone sobre un mueble que llena una casilla.', 'person'),
+      ('El ladrón era la única persona en una zona con el rubí.', 'thing'),
+    ],
+    Mode.cat => <(String, String)>[
+      ('Un gato en cada fila y en cada columna.', 'cat'),
+      (catsClimbRule(), 'cat'),
+      ('Los gatos no entran en el agua.', 'cat'),
+      ('El gato solo en una zona con el ratón lo encontró.', 'mouse'),
+    ],
+    Mode.christmas => <(String, String)>[
+      ('Un amigo en cada fila y en cada columna.', 'friend'),
+      (
+        'Los renos no entran en casas, tiendas, salas ni vehículos.',
+        'reindeer',
+      ),
+      ('Frosty nunca entra bajo techo ni en vehículos.', 'frosty'),
+      ('El amigo solo en una zona con la cosa perdida la encontró.', 'thing'),
+    ],
+  };
+
+  /// The lines of an object's card in one story (GEN-078): agent draft of
+  /// the owner's English of 2026-12-05 (TODO 142).
+  @override
+  String objectUse(ObjectUse use, Mode mode, String object) {
+    final who = mode == Mode.christmas ? 'Los amigos' : 'Las personas';
+    return switch (use) {
+      ObjectUse.inside1 => '$who pueden ir dentro.',
+      ObjectUse.inside2 => '$who pueden ir dentro, delante o detrás.',
+      ObjectUse.inside3 => '$who pueden ir dentro, delante, en medio o detrás.',
+      ObjectUse.tractorSeat => '$who solo pueden ir en el asiento de atrás.',
+      ObjectUse.standOn => '$who pueden ponerse encima.',
+      ObjectUse.nobody => 'Nadie puede estar aquí.',
+      ObjectUse.catsOnTop => 'Los gatos pueden sentarse encima.',
+      ObjectUse.catsOn => 'Los gatos pueden ponerse encima.',
+      ObjectUse.noCat => 'Ningún gato puede estar aquí.',
+      ObjectUse.reindeerFrosty => 'Los renos y Frosty no pueden estar aquí.',
+    };
+  }
+
+  /// Agent draft of the owner's English of 2026-12-05 (GEN-073; TODO 142).
+  @override
+  String catsClimbRule() =>
+      'Los gatos también pueden subirse a mesas, estantes y otros muebles.';
 
   @override
   String packLine(String place, String size, int people, Mode mode) {
@@ -240,7 +298,11 @@ mixin EsUi on WordingBase, EsNames, EsCommon {
     final covers = n != null && n.plural ? 'Ocupan' : 'Ocupa';
     final the = n == null ? 'el objeto' : n.withEl;
     final ofThe = the.startsWith('el ') ? 'del ${the.substring(3)}' : 'de $the';
-    if (!sit) return '$covers $many casillas.';
+    // People are in a vehicle, not on it: its card says only its size
+    // (GEN-078; the lines of `objectUseLines` say where they sit).
+    if (!sit || (mode != Mode.cat && vehicleKinds.contains(object))) {
+      return '$covers $many casillas.';
+    }
     if (mode == Mode.cat) {
       // The owner's cat wording (2026-12-04, "Approve all"). Agent draft.
       final on = esInKinds.contains(object) ? 'en' : 'sobre';

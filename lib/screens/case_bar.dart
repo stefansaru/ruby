@@ -61,16 +61,27 @@ class CaseBar extends StatelessWidget implements PreferredSizeWidget {
     required this.onTapTop,
     this.look,
     this.placeTop,
+    this.middle,
+    this.middleAt = 0,
+    this.middleShown = false,
+    this.middlePulsing = false,
     super.key,
   });
 
   final ui.Image? placeTop;
 
-  /// The buttons, left to right: Back, Start again, X, Undo, Hint, Menu (and,
-  /// while the grids are enlarged, the way back to the whole of them).
+  /// The buttons, left to right: Back, Start again, X, Undo, Hint, Menu.
   final List<Widget> buttons;
   final VoidCallback onTapTop;
   final ModeLook? look;
+
+  /// The button that comes into the middle of the bar while [middleShown]
+  /// (the way back to the whole grid while it is enlarged; APP-UX-031),
+  /// before the button at [middleAt]; it pulses while [middlePulsing].
+  final Widget? middle;
+  final int middleAt;
+  final bool middleShown;
+  final bool middlePulsing;
 
   PixelAppBar get _bar => PixelAppBar(
     look: look,
@@ -79,10 +90,13 @@ class CaseBar extends StatelessWidget implements PreferredSizeWidget {
     leading: const SizedBox.shrink(),
     leadingWidth: 0,
     titleSpacing: 0,
-    title: Row(
+    title: BarButtons(
       key: const ValueKey<String>('case-bar-buttons'),
-      mainAxisAlignment: MainAxisAlignment.spaceEvenly,
-      children: buttons,
+      buttons: buttons,
+      middle: middle,
+      middleAt: middleAt,
+      middleShown: middleShown,
+      middlePulsing: middlePulsing,
     ),
   );
 
@@ -97,6 +111,224 @@ class CaseBar extends StatelessWidget implements PreferredSizeWidget {
     onTap: onTapTop,
     child: _bar,
   );
+}
+
+/// The buttons of the case bar at equal distances, and the button that
+/// comes into their middle (owner, 2026-12-05: "the zoom in icon should
+/// appear in the middle of the icons in the top menu when we zoom in ...
+/// when it appears we should make like a small short simple animation of
+/// the other 6 icons moving to the sides to welcome the zoom icon which
+/// pulsates while you zoom in or out, when you zoom out completely this
+/// icon dissappears"; APP-UX-031).
+///
+/// [middle] comes in before the button at [middleAt] when [middleShown]
+/// turns true: in [showFor] the others slide from their even places
+/// without it to their even places with it, while it grows from nothing
+/// and fades in, in the gap they leave; the same backwards when it turns
+/// false, and then it leaves the tree. While [middlePulsing] it swells
+/// gently and back ([pulseFor] each way, [pulseScale] at most). With the
+/// phone's reduced motion (APP-UX-020) it is simply there or not, and does
+/// not pulse.
+class BarButtons extends StatefulWidget {
+  const BarButtons({
+    required this.buttons,
+    this.middle,
+    this.middleAt = 0,
+    this.middleShown = false,
+    this.middlePulsing = false,
+    super.key,
+  });
+
+  final List<Widget> buttons;
+  final Widget? middle;
+  final int middleAt;
+  final bool middleShown;
+  final bool middlePulsing;
+
+  /// How long the middle button takes to come in or go.
+  static const Duration showFor = Duration(milliseconds: 260);
+
+  /// Half a pulse: from its size to [pulseScale] of it, or back.
+  static const Duration pulseFor = Duration(milliseconds: 300);
+
+  /// How large a pulse makes it.
+  static const double pulseScale = 1.12;
+
+  @override
+  State<BarButtons> createState() => BarButtonsState();
+}
+
+class BarButtonsState extends State<BarButtons> with TickerProviderStateMixin {
+  /// 0: the middle button is out; 1: it is in. Exposed for the tests.
+  late final AnimationController show = AnimationController(
+    vsync: this,
+    duration: BarButtons.showFor,
+    value: widget.middleShown ? 1 : 0,
+  )..addStatusListener((_) => setState(() {}));
+
+  /// 0 to 1 and back while it pulses.
+  late final AnimationController pulse = AnimationController(
+    vsync: this,
+    duration: BarButtons.pulseFor,
+  );
+
+  late final Animation<double> _eased = CurvedAnimation(
+    parent: show,
+    curve: Curves.easeOutCubic,
+    reverseCurve: Curves.easeInCubic,
+  );
+
+  bool get _still => MediaQuery.disableAnimationsOf(context);
+
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    _follow();
+  }
+
+  @override
+  void didUpdateWidget(BarButtons oldWidget) {
+    super.didUpdateWidget(oldWidget);
+    _follow();
+  }
+
+  void _follow() {
+    final still = _still;
+    final target = widget.middleShown ? 1.0 : 0.0;
+    if (still) {
+      show.value = target;
+    } else if (widget.middleShown &&
+        show.status != AnimationStatus.forward &&
+        show.value < 1) {
+      show.forward();
+    } else if (!widget.middleShown &&
+        show.status != AnimationStatus.reverse &&
+        show.value > 0) {
+      show.reverse();
+    }
+    if (widget.middlePulsing && widget.middleShown && !still) {
+      if (!pulse.isAnimating) pulse.repeat(reverse: true);
+    } else if (pulse.isAnimating || pulse.value > 0) {
+      pulse
+        ..stop()
+        ..value = 0;
+    }
+  }
+
+  /// Whether it pulses now.
+  bool get pulsing => pulse.isAnimating;
+
+  @override
+  void dispose() {
+    show.dispose();
+    pulse.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final middle = widget.middle;
+    final inTree = middle != null && (widget.middleShown || show.value > 0);
+    // As tall as a button: the bar's title room lets its child pick its
+    // height.
+    return SizedBox(
+      height: kMinInteractiveDimension,
+      child: CustomMultiChildLayout(
+        delegate: _BarLayout(
+          count: widget.buttons.length,
+          middleAt: widget.middleAt,
+          shown: _eased,
+          withMiddle: inTree,
+        ),
+        children: <Widget>[
+          for (var i = 0; i < widget.buttons.length; i++)
+            LayoutId(id: i, child: widget.buttons[i]),
+          if (inTree)
+            LayoutId(
+              id: _BarLayout.middleId,
+              child: AnimatedBuilder(
+                animation: Listenable.merge(<Listenable>[_eased, pulse]),
+                builder: (context, child) {
+                  final t = _eased.value.clamp(0.0, 1.0);
+                  final swell = Curves.easeInOut.transform(pulse.value);
+                  return Opacity(
+                    opacity: t,
+                    child: Transform.scale(
+                      key: const ValueKey<String>('zoom-reset-scale'),
+                      scale: t * (1 + (BarButtons.pulseScale - 1) * swell),
+                      // Its touch is its whole button while it grows.
+                      transformHitTests: false,
+                      child: child,
+                    ),
+                  );
+                },
+                child: middle,
+              ),
+            ),
+        ],
+      ),
+    );
+  }
+}
+
+/// Lays the bar's buttons at equal distances: the space left by the
+/// buttons is shared out evenly before, between and after them, with the
+/// middle button and without it, and each button is where [shown] of the
+/// way between those two places takes it.
+class _BarLayout extends MultiChildLayoutDelegate {
+  _BarLayout({
+    required this.count,
+    required this.middleAt,
+    required this.shown,
+    required this.withMiddle,
+  }) : super(relayout: shown);
+
+  static const String middleId = 'middle';
+
+  final int count;
+  final int middleAt;
+  final Animation<double> shown;
+  final bool withMiddle;
+
+  @override
+  void performLayout(Size size) {
+    final loose = BoxConstraints.loose(size);
+    final sizes = <Size>[for (var i = 0; i < count; i++) layoutChild(i, loose)];
+    final middle = withMiddle ? layoutChild(middleId, loose) : Size.zero;
+    final total = sizes.fold<double>(0, (double s, Size b) => s + b.width);
+    // Without the middle button: count + 1 gaps.
+    final gapOut = (size.width - total) / (count + 1);
+    // With it: count + 2 gaps, and its own width.
+    final gapIn = (size.width - total - middle.width) / (count + 2);
+    final t = shown.value;
+    var xOut = gapOut;
+    var xIn = gapIn;
+    for (var i = 0; i < count; i++) {
+      if (i == middleAt) {
+        if (withMiddle) {
+          positionChild(
+            middleId,
+            Offset(xIn, (size.height - middle.height) / 2),
+          );
+        }
+        xIn += middle.width + gapIn;
+      }
+      final x = xOut + (xIn - xOut) * t;
+      positionChild(i, Offset(x, (size.height - sizes[i].height) / 2));
+      xOut += sizes[i].width + gapOut;
+      xIn += sizes[i].width + gapIn;
+    }
+    if (middleAt >= count && withMiddle) {
+      positionChild(middleId, Offset(xIn, (size.height - middle.height) / 2));
+    }
+  }
+
+  @override
+  bool shouldRelayout(_BarLayout old) =>
+      old.count != count ||
+      old.middleAt != middleAt ||
+      old.withMiddle != withMiddle ||
+      old.shown != shown;
 }
 
 /// The look of the case bar over a screen [width] wide: [look] with its

@@ -615,8 +615,8 @@ const Map<String, String> frLessons = <String, String>{
       "Cases croisées",
   'Crossing squares: where nobody else can be':
       "Les cases croisées : là où personne d'autre ne peut être",
-  '{C} was on a rug. There is one.':
-      "{C} était sur un tapis. Il y en a un seul.",
+  '{C} was on the rug. It is in the Bedroom, so {C} was in the Bedroom.':
+      '{C} était sur le tapis. Il est dans la Chambre, donc {C} était dans la Chambre.',
   'Two chairs':
       "Deux chaises",
   '{A} was on a chair. The two chairs are in different rows and different columns.':

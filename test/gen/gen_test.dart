@@ -439,7 +439,9 @@ solution A=1:1:1 V=1:2:4
     // The two Sleepers, which asked for their bed, ask for their bunk
     // berths since the afternoon of 2026-12-03.
     expect(areas, 202);
-    expect(asking, 128);
+    // The Ship's Bridge (its wheel) and the Stable's Tack Room (its saddle
+    // rack) ask since their drawings came (input/new26, 2026-12-05).
+    expect(asking, 130);
     // The report: a "Pines" that held only a berry bush.
     expect(must('forest', 'Pines'), <String>{'pine tree'});
     expect(kinds('forest', 'Pines'), isNot(contains('bush')));

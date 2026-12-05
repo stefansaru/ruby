@@ -49,6 +49,7 @@ String? checkShipped(String text, Tier tier) {
       misplacedGrid(c) ??
       catRuleFault(c) ??
       christmasRuleFault(c) ??
+      seatRuleFault(c) ??
       ungroupedHead(c);
   if (misplaced != null) return misplaced;
   final silent = c.people[c.silent];
@@ -372,8 +373,10 @@ String? narrowLine(CaseDef c) {
 /// (GEN-070), otherwise what is wrong. A Cats case (of the pack, of a book,
 /// or made on request) takes every kind's "sit" or "block" from the cat
 /// table, closes its rooms of water and leaves no row or column with fewer
-/// than [catLineMin] squares a cat can take; a case of another mode closes
-/// nothing. A lesson or a test's case is not judged.
+/// than [catLineMin] squares a cat can take; its furniture tops are
+/// written `block` and named on its `climb` line, and no other kind is
+/// (GEN-073). A case of another mode closes nothing and climbs nothing. A
+/// lesson or a test's case is not judged.
 String? catRuleFault(CaseDef c) {
   final mode = titleModeOf(c.id);
   if (mode == null) return null;
@@ -386,13 +389,23 @@ String? catRuleFault(CaseDef c) {
           : 'the ${a.name} is closed in a ${mode.name} case';
     }
   }
-  if (!cats) return null;
-  for (final k in c.kinds) {
-    final sit = catCanBeOn[k.name];
-    if (sit == null) return 'the cat table has no row for "${k.name}"';
-    if (sit != k.canOccupy) {
-      return 'a cat can${sit ? '' : 'not'} be on a ${k.name}, and the case '
+  if (!cats) {
+    // Only a cat climbs (GEN-073).
+    return c.climb.isEmpty ? null : 'a ${mode.name} case has a climb line';
+  }
+  for (var i = 0; i < c.kinds.length; i++) {
+    final k = c.kinds[i];
+    final on = catCanBeOn[k.name];
+    if (on == null) return 'the cat table has no row for "${k.name}"';
+    if (on != c.canBeOnKind(i)) {
+      return 'a cat can${on ? '' : 'not'} be on a ${k.name}, and the case '
           'says otherwise';
+    }
+    // A furniture top is written `block` and climbed (GEN-073).
+    final top = climbKinds.contains(k.name);
+    if (top != c.climb.contains(i)) {
+      return 'the ${k.name} is ${top ? '' : 'not '}a furniture top, and the '
+          'case says otherwise';
     }
   }
   final line = narrowLine(c);
@@ -410,15 +423,36 @@ String _barredText(CaseDef c, List<Barred> barred) => <String>[
       b.rule.name,
       b.people.map((int p) => c.people[p].id).join(),
       ...b.areas.map((int a) => c.areas[a].code),
+      if (b.kinds.isNotEmpty) 'off',
+      ...b.kinds.map((int k) => c.kinds[k].code),
     ].join(' '),
 ].join('; ');
+
+/// Null when [c] says which of its kinds hold a piece only on their seat
+/// as the data does (GEN-077), otherwise what is wrong: in a Detective or
+/// Christmas case every kind of [backSeatKinds] it has (the tractor) and
+/// no other; in a Cats case none, since a cat is on either square. A
+/// lesson or a test's case is not judged.
+String? seatRuleFault(CaseDef c) {
+  final mode = titleModeOf(c.id);
+  if (mode == null) return null;
+  for (var k = 0; k < c.kinds.length; k++) {
+    final want = mode != Mode.cat && backSeatKinds.contains(c.kinds[k].name);
+    if (want != c.seat.contains(k)) {
+      return 'the ${c.kinds[k].name} ${want ? 'has' : 'has no'} seat rule in '
+          'the data, and the case says otherwise';
+    }
+  }
+  return null;
+}
 
 /// Null when [c] keeps the rules of 2026-12-05 on where the Christmas cast
 /// may stand (GEN-071), otherwise what is wrong. A Christmas case (of the
 /// pack, of a book, or made on request) has exactly the rules its cast and
 /// its rooms call for ([christmasBarred]: the reindeer kept out of the
-/// rooms indoors not for animals, Frosty out of every room indoors); a case
-/// of another mode has none. A lesson or a test's case is not judged.
+/// rooms indoors not for animals, Frosty out of every room indoors, and
+/// both off every vehicle); a case of another mode has none. A lesson or a
+/// test's case is not judged.
 String? christmasRuleFault(CaseDef c) {
   final mode = titleModeOf(c.id);
   if (mode == null) return null;
@@ -431,7 +465,11 @@ String? christmasRuleFault(CaseDef c) {
     for (final a in c.areas)
       setting.areas.firstWhere((AreaSpec s) => s.name == a.name),
   ];
-  final want = _barredText(c, christmasBarred(c.people, specs));
+  final kinds = <KindSpec>[
+    for (final k in c.kinds)
+      setting.kinds.firstWhere((KindSpec s) => s.name == k.name),
+  ];
+  final want = _barredText(c, christmasBarred(c.people, specs, kinds));
   final have = _barredText(c, c.barred);
   return want == have
       ? null

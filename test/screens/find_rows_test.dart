@@ -52,8 +52,10 @@ void main() {
     }
     expect(findDrawing(catFinds.first, Mode.cat), 'cats/victim');
     expect(findDrawing(catFinds[7], Mode.cat), 'things/cat_treat_bag');
-    expect(findDrawing(lostFind('candy_cane'), Mode.christmas),
-        'christmas/lost_candy_cane');
+    expect(
+      findDrawing(lostFind('candy_cane'), Mode.christmas),
+      'christmas/lost_candy_cane',
+    );
     // A lesson told at Christmas without a lost thing keeps the ruby.
     expect(findDrawing(detectiveFinds.first, Mode.christmas), 'things/ruby');
   });
@@ -71,7 +73,10 @@ void main() {
       final solved = readHeader(pack[1]);
       Progress.markSolved(solved.id);
       await tester.pumpWidget(
-        MaterialApp(theme: themeFor(), home: ModeListScreen(mode: mode)),
+        MaterialApp(
+          theme: themeFor(),
+          home: ModeListScreen(mode: mode),
+        ),
       );
       await tester.pumpAndSettle();
       final name = findDrawing(findFor(solved.id, solved.lost, mode), mode);
@@ -85,7 +90,9 @@ void main() {
       expect(find.byIcon(Icons.check_circle), findsNothing);
       final first = readHeader(pack[0]);
       expect(
-        tester.widget<ListTile>(find.byKey(ValueKey<String>(first.id))).trailing,
+        tester
+            .widget<ListTile>(find.byKey(ValueKey<String>(first.id)))
+            .trailing,
         isNull,
       );
       for (final text in pack.take(3)) {

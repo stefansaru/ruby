@@ -76,4 +76,5 @@ projects' docs true):
 | [process/CommitChecklist.md](process/CommitChecklist.md) | What to run before a commit. |
 | [process/AddingALanguage.md](process/AddingALanguage.md) | The guide for a translator: which files, in what order, how to check, look at and review one language. |
 | [process/DoneLog.md](process/DoneLog.md) | Finished work, by date. |
+| [process/Building.md](process/Building.md) | Building on another computer (the Mac mini): what git holds, the release key. |
 | [History.md](History.md) | Decisions reversed and things no longer true. |

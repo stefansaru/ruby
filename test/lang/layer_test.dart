@@ -243,13 +243,14 @@ kind b block bin
 kind a sit armchair
 grid Ground_Floor 2 2
 C.. Cb.
-C.. C..
+Cb. C..
 grid First_Floor 2 2
 P.. Pa.
-P.. P..
+Pa. P..
 person A Anna f
 person B Ben m
 silent V Vera f''');
+      // Two of each: one alone is "the bin" (GEN-074).
       String say(Wording w, Clue clue) =>
           stripLinks(w.clue(c, clue, Mode.detective));
       expect(say(gb, const Is(0, BesideKind(0))), 'She was beside a **bin**.');
@@ -393,10 +394,11 @@ silent V Vera f''');
     }
     // The plain sentence is the marked one without its links.
     final c = parseCase(starterCase);
-    expect(describeClue(c, c.clues.first), 'She was on a **chair**.');
+    // The case has one chair: "the chair" (GEN-074, 2026-12-05).
+    expect(describeClue(c, c.clues.first), 'She was on the **chair**.');
     expect(
       words.clue(c, c.clues.first, Mode.detective),
-      'She was [[on|on]] a **[[obj:sit:chair|chair]]**.',
+      'She was [[on|on]] the **[[obj:sit:chair|chair]]**.',
     );
   });
 }

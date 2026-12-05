@@ -297,12 +297,12 @@ victim V Vera f
       final pos = solved.solution!;
       expect(
         describeSolved(solved, pos),
-        '**Dan** was the only person in the **Hall** with the ruby. Dan took '
-        'it.',
+        // GEN-075 (owner, 2026-12-05, problem 95).
+        '**Dan** took the ruby in the **Hall**.',
       );
       expect(
         describeSolved(solved, pos, Mode.cat),
-        contains('with the mouse. Dan found it.'),
+        '**Dan** found the mouse in the **Hall**.',
       );
       expect(describeSilent(solved, Mode.cat), contains('hidden mouse'));
       for (final mode in Mode.values) {

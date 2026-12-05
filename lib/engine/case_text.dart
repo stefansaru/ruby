@@ -61,6 +61,10 @@ class _Parser {
   final List<(int, List<String>)> closedLines = <(int, List<String>)>[];
   final List<(int, List<String>)> barredLines = <(int, List<String>)>[];
   final List<Barred> barred = <Barred>[];
+  (int, List<String>)? climbLine;
+  final Set<int> climb = <int>{};
+  (int, List<String>)? seatLine;
+  final Set<int> seat = <int>{};
   (int, List<String>)? solutionLine;
 
   Never fail(String message, [int? line]) =>
@@ -157,6 +161,15 @@ class _Parser {
         // F (GEN-071).
         case 'barred':
           barredLines.add((lineNo, t));
+        // "climb t d": a piece may stand on the tables and desks although
+        // they block (GEN-073).
+        case 'climb':
+          once('climb', climbLine == null);
+          climbLine = (lineNo, t);
+        // "seat a": people sit only at the back of a tractor (GEN-077).
+        case 'seat':
+          once('seat', seatLine == null);
+          seatLine = (lineNo, t);
         case 'person' || _silentWord || _oldSilentWord:
           final silent = t[0] != 'person';
           if (t.length < 4 || t.length > 5 || t[1].length != 1) {
@@ -242,6 +255,14 @@ class _Parser {
       lineNo = n;
       _barred(t);
     }
+    if (climbLine case (final int n, final List<String> t)) {
+      lineNo = n;
+      _climb(t);
+    }
+    if (seatLine case (final int n, final List<String> t)) {
+      lineNo = n;
+      _seat(t);
+    }
 
     for (final (int n, List<String> t) in openLines) {
       lineNo = n;
@@ -285,6 +306,8 @@ class _Parser {
       lost: lost,
       solution: solution,
       barred: barred,
+      climb: climb,
+      seat: seat,
     );
     if (people.length > c.capacity) {
       fail('${people.length} people cannot fit: the grids hold ${c.capacity}');
@@ -430,11 +453,13 @@ class _Parser {
     openings.add(opening);
   }
 
-  /// A `barred` line (GEN-071): `barred <rule> <ids> <area> [<area> ...]`,
-  /// where the ids are the letters of the people it keeps out, written
-  /// together ("DCV"), and the areas are those they are kept out of.
+  /// A `barred` line (GEN-071):
+  /// `barred <rule> <ids> <area> [<area> ...] [off <kind> ...]`, where the ids are the letters of the people it
+  /// keeps out, written together ("DCV"), the areas are those they are
+  /// kept out of, and the kinds after `off` those they are kept off (the
+  /// vehicles, since 2026-12-05). It names at least one area or kind.
   void _barred(List<String> t) {
-    if (t.length < 4) fail('barred <rule> <people> <area>...');
+    if (t.length < 4) fail('barred <rule> <people> <area>... [off <kind>...]');
     final rule = BarredRule.values
         .where((BarredRule r) => r.name == t[1])
         .firstOrNull;
@@ -450,12 +475,51 @@ class _Parser {
       who.add(p);
     }
     final where = <int>[];
+    final off = <int>[];
+    var onKinds = false;
     for (final code in t.skip(3)) {
+      if (code == 'off') {
+        if (onKinds) fail('"off" is given twice');
+        onKinds = true;
+        continue;
+      }
+      if (onKinds) {
+        final k = _kind(code);
+        if (off.contains(k)) fail('kind $code is named twice');
+        off.add(k);
+        continue;
+      }
       final a = _area(code);
       if (where.contains(a)) fail('area $code is named twice');
       where.add(a);
     }
-    barred.add(Barred(rule, who, where));
+    if (onKinds && off.isEmpty) fail('"off" names no kind');
+    if (where.isEmpty && off.isEmpty) fail('barred names no area and no kind');
+    barred.add(Barred(rule, who, where, off));
+  }
+
+  /// A `seat` line (GEN-077): `seat <kind> [<kind> ...]`, the codes of the
+  /// kinds whose objects hold a piece only on their seat at the back, each
+  /// a `sit` kind of the case, each named once.
+  void _seat(List<String> t) {
+    if (t.length < 2) fail('seat <kind>...');
+    for (final code in t.skip(1)) {
+      final k = _kind(code);
+      if (!kinds[k].canOccupy) fail('nobody sits on a ${kinds[k].name}');
+      if (!seat.add(k)) fail('kind $code is named twice');
+    }
+  }
+
+  /// A `climb` line (GEN-073): `climb <kind> [<kind> ...]`, the codes of
+  /// the kinds that block yet a piece may stand on, each a `block` kind of
+  /// the case, each named once.
+  void _climb(List<String> t) {
+    if (t.length < 2) fail('climb <kind>...');
+    for (final code in t.skip(1)) {
+      final k = _kind(code);
+      if (kinds[k].canOccupy) fail('a ${kinds[k].name} is sat on already');
+      if (!climb.add(k)) fail('kind $code is named twice');
+    }
   }
 
   int _person(String s) {
@@ -512,7 +576,10 @@ class _Parser {
       case 'on':
         need(2);
         final k = _kind(t[1]);
-        if (!kinds[k].canOccupy) fail('nobody can be on a ${kinds[k].name}');
+        // A kind of the `climb` line may be named (GEN-073).
+        if (!kinds[k].canOccupy && !climb.contains(k)) {
+          fail('nobody can be on a ${kinds[k].name}');
+        }
         return OnKind(k);
       case 'beside':
         if (t.length == 3 && t[2].startsWith('x')) {
@@ -826,6 +893,20 @@ String writeCase(CaseDef c) {
   for (final k in c.kinds) {
     b.writeln('kind ${k.code} ${k.canOccupy ? 'sit' : 'block'} ${k.name}');
   }
+  if (c.climb.isNotEmpty) {
+    final codes = <String>[
+      for (var k = 0; k < c.kinds.length; k++)
+        if (c.climb.contains(k)) c.kinds[k].code,
+    ];
+    b.writeln('climb ${codes.join(' ')}');
+  }
+  if (c.seat.isNotEmpty) {
+    final codes = <String>[
+      for (var k = 0; k < c.kinds.length; k++)
+        if (c.seat.contains(k)) c.kinds[k].code,
+    ];
+    b.writeln('seat ${codes.join(' ')}');
+  }
   for (final g in c.grids) {
     b.writeln('grid ${g.name} ${g.rows} ${g.cols}');
     for (final row in g.cellAt) {
@@ -859,9 +940,14 @@ String writeCase(CaseDef c) {
   }
   for (final r in c.barred) {
     b.writeln(
-      'barred ${r.rule.name} '
-      '${r.people.map((int p) => c.people[p].id).join()} '
-      '${r.areas.map((int a) => c.areas[a].code).join(' ')}',
+      <String>[
+        'barred',
+        r.rule.name,
+        r.people.map((int p) => c.people[p].id).join(),
+        ...r.areas.map((int a) => c.areas[a].code),
+        if (r.kinds.isNotEmpty) 'off',
+        ...r.kinds.map((int k) => c.kinds[k].code),
+      ].join(' '),
     );
   }
   for (final clue in c.clues) {

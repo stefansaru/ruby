@@ -59,27 +59,22 @@ mixin FrStory on WordingBase, FrCommon, FrStatements {
   /// Draft, TODO 142.
   @override
   String solvedLine(CaseDef c, List<int> pos, Mode mode) {
-    final who = c.people[c.answerIn(pos)];
-    final male = who.gender == Gender.male;
-    final taker = personName(who);
-    final a = areaNoun(c, c.cells[pos[c.silent]].area);
-    final (prep, between) = a.inParts;
+    // "**Dana** a trouvé le chaton dans la **Chambre**, sur le lit."
+    // (GEN-075; agent draft of the owner's English of 2026-12-05, TODO
+    // 142). Until that day "**Cora** était la seule ... avec la souris.
+    // Cora l'a trouvée."
+    final taker = personName(c.people[c.answerIn(pos)]);
+    final at = c.cells[pos[c.silent]];
     final f = findEntry(findOf(c, mode));
-    final only = cats(c, mode)
-        ? (male ? 'le seul' : 'la seule')
-        : c.lost != null
-        ? (male ? 'le seul ami' : 'la seule amie')
-        : 'la seule personne';
-    // "l'a pris", "l'a prise", "les a trouvés": the participle agrees with
-    // the pronoun that stands for the find.
-    final n = f.noun;
-    final it = n.plural ? 'les ' : "l'";
-    var did = f.did.startsWith('a ') ? f.did.substring(2) : f.did;
-    if (n.fem) did = '${did}e';
-    if (n.plural && !did.endsWith('s')) did = '${did}s';
+    var on = '';
+    if (at.kind >= 0) {
+      final inside =
+          frInKinds.contains(c.kinds[at.kind].name) ||
+          insideVehicle(c, at.kind, mode);
+      on = ', ${inside ? 'dans' : 'sur'} ${objectNoun(c, at.kind).theWord}';
+    }
     return frTypo(
-      '**$taker** était $only $prep$between**${a.word}** avec '
-      '${n.theWord}. $taker ${it}a $did.',
+      '**$taker** ${f.did} ${f.noun.theWord} ${inAreaPlain(c, at.area)}$on.',
     );
   }
 
@@ -188,7 +183,7 @@ mixin FrHints on WordingBase, FrCommon, FrStatements, FrStory {
         final said = why.said!;
         if (said is Is) {
           final not = stripLinks(
-            phrase(c, said.test, neg: FrNeg.pas, now: true),
+            phrase(c, said.test, neg: FrNeg.pas, now: true, mode: mode),
           );
           return frTypo('$head : cette case $not.');
         }
@@ -239,6 +234,7 @@ mixin FrHints on WordingBase, FrCommon, FrStatements, FrStory {
       test,
       neg: holds ? FrNeg.none : FrNeg.pas,
       now: true,
+      mode: mode,
     );
     return frTypo(
       'La case **${square(c, cell)}** $what, donc '
@@ -250,7 +246,7 @@ mixin FrHints on WordingBase, FrCommon, FrStatements, FrStory {
   /// être à côté. » (GEN-068, 2026-12-04; agent draft.)
   @override
   String hintOnNotBeside(CaseDef c, int cell, int kind, Mode mode) {
-    final what = stripLinks(phrase(c, OnKind(kind), now: true));
+    final what = stripLinks(phrase(c, OnKind(kind), now: true, mode: mode));
     return frTypo(
       "La case **${square(c, cell)}** $what : être **dessus** n'est pas "
       'être **à côté**.',

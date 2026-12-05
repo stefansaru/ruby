@@ -33,6 +33,11 @@ void main() {
             ? shipped(tier)
             : spread(shipped(tier), 30 * depth);
         for (final s in cases) {
+          // A case with a `seat` line is left out (2026-12-05, GEN-077): the
+          // tractor's seat is its right square lying and its top square
+          // standing, fixed to the drawing, so its mirror is another puzzle
+          // and the case text has no way to say a mirrored seat.
+          if (s.c.seat.isNotEmpty) continue;
           final text = mirrored(s.text, columns: columns);
           // S1: the mirror parses, so its stated answer obeys every clue.
           final m = parseCase(text);
@@ -76,11 +81,15 @@ void main() {
   test('GEN-039 S1 the mirror changes what it should', () {
     // A guard on the test itself: a mirror that changed nothing would
     // pass S1 without testing anything.
+    // Never a case with a `seat` line (GEN-077): its mirror is no case.
     final s = shipped(Tier.normal).firstWhere(
-      (Shipped x) => x.text.contains(' dir ') && x.text.contains(' col '),
-      orElse: () =>
-          shipped(Tier.normal)
-              .firstWhere((Shipped x) => x.text.contains(' dir ')),
+      (Shipped x) =>
+          x.c.seat.isEmpty &&
+          x.text.contains(' dir ') &&
+          x.text.contains(' col '),
+      orElse: () => shipped(
+        Tier.normal,
+      ).firstWhere((Shipped x) => x.c.seat.isEmpty && x.text.contains(' dir ')),
     );
     final across = parseCase(mirrored(s.text, columns: true));
     final down = parseCase(mirrored(s.text, columns: false));

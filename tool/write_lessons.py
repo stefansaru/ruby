@@ -320,7 +320,7 @@ LESSONS = [
         tip("Rows and columns that are full", "Two {ones} who can only be in the same two columns fill them between them. So do two in two rows, or three in three. Nobody else fits there."),
     ]),
     ("Crossing squares: where nobody else can be", True, [
-        place("Place {C}", "{C} was on a rug. There is one.", "C", "C4"),
+        place("Place {C}", "{C} was on the rug. It is in the Bedroom, so {C} was in the Bedroom.", "C", "C4"),
         say("Two chairs", "{A} was on a chair. The two chairs are in different rows and different columns.", sq("A2", "B5")),
         say("Crossing squares", "Picture the chairs as two corners of a rectangle. The other two corners share a row or a column with both chairs. Whichever chair is {A}'s, nobody else can be on them.",
             sq("A5", "B2")),

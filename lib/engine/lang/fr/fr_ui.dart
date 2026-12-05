@@ -6,6 +6,7 @@
 library;
 
 import '../../model.dart';
+import '../../objects.dart';
 import '../../story.dart';
 import '../../tier.dart';
 import '../base.dart';
@@ -77,6 +78,76 @@ mixin FrUi on WordingBase, FrCommon {
     Mode.cat => 'Chats',
     Mode.christmas => 'Noël',
   };
+
+  /// The menu's rules entries and their cards (APP-UX-028): agent draft of
+  /// the owner's English of 2026-12-05 (TODO 142).
+  @override
+  String rulesMenuLabel(Mode mode) => switch (mode) {
+    Mode.detective => 'Règles du détective',
+    Mode.cat => 'Règles des chats',
+    Mode.christmas => 'Règles de Noël',
+  };
+
+  @override
+  List<(String, String)> modeRules(Mode mode) => <(String, String)>[
+    for (final (line, about) in _modeRules(mode)) (frTypo(line), about),
+  ];
+
+  List<(String, String)> _modeRules(Mode mode) => switch (mode) {
+    Mode.detective => <(String, String)>[
+      ('Une personne par ligne et par colonne.', 'person'),
+      ('Personne ne se tient sur un meuble qui remplit une case.', 'person'),
+      (
+        'Le voleur était la seule personne dans une zone avec le rubis.',
+        'thing',
+      ),
+    ],
+    Mode.cat => <(String, String)>[
+      ('Un chat par ligne et par colonne.', 'cat'),
+      (catsClimbRule(), 'cat'),
+      ("Les chats ne vont pas dans l'eau.", 'cat'),
+      ("Le chat seul dans une zone avec la souris l'a trouvée.", 'mouse'),
+    ],
+    Mode.christmas => <(String, String)>[
+      ('Un ami par ligne et par colonne.', 'friend'),
+      (
+        "Les rennes n'entrent pas dans les maisons, les boutiques, les "
+            'salles et les véhicules.',
+        'reindeer',
+      ),
+      ("Frosty ne va jamais à l'intérieur ni dans les véhicules.", 'frosty'),
+      ("L'ami seul dans une zone avec l'objet perdu l'a trouvé.", 'thing'),
+    ],
+  };
+
+  /// The lines of an object's card in one story (GEN-078): agent draft of
+  /// the owner's English of 2026-12-05 (TODO 142).
+  @override
+  String objectUse(ObjectUse use, Mode mode, String object) {
+    final who = mode == Mode.christmas ? 'Les amis' : 'Les personnes';
+    return frTypo(switch (use) {
+      ObjectUse.inside1 => '$who peuvent être dedans.',
+      ObjectUse.inside2 =>
+        "$who peuvent être dedans, à l'avant ou à l'arrière.",
+      ObjectUse.inside3 =>
+        "$who peuvent être dedans, à l'avant, au milieu ou à l'arrière.",
+      ObjectUse.tractorSeat => '$who ne peuvent être que sur le siège arrière.',
+      ObjectUse.standOn => '$who peuvent se tenir dessus.',
+      ObjectUse.nobody => 'Personne ne peut être ici.',
+      ObjectUse.catsOnTop => "Les chats peuvent s'asseoir dessus.",
+      ObjectUse.catsOn => 'Les chats peuvent se mettre dessus.',
+      ObjectUse.noCat => 'Aucun chat ne peut être ici.',
+      ObjectUse.reindeerFrosty =>
+        'Les rennes et Frosty ne peuvent pas être ici.',
+    });
+  }
+
+  /// Agent draft of the owner's English of 2026-12-05 (GEN-073; TODO 142).
+  @override
+  String catsClimbRule() => frTypo(
+    "Les chats peuvent aussi s'asseoir sur les tables, les étagères et les "
+    'autres meubles.',
+  );
 
   @override
   String packLine(String place, String size, int people, Mode mode) {
@@ -280,7 +351,11 @@ mixin FrUi on WordingBase, FrCommon {
         : '$squares ou $most';
     final (String it, bool plural) = _it(object);
     final covers = '$it ${plural ? 'couvrent' : 'couvre'} $many cases.';
-    if (!sit) return frTypo(covers);
+    // People are in a vehicle, not on it: its card says only its size
+    // (GEN-078; the lines of `objectUseLines` say where they sit).
+    if (!sit || (mode != Mode.cat && vehicleKinds.contains(object))) {
+      return frTypo(covers);
+    }
     if (mode == Mode.cat) {
       // The owner's cat wording (2026-12-04, "Approve all"). Agent draft.
       final on = frInKinds.contains(object) ? 'dedans' : 'dessus';

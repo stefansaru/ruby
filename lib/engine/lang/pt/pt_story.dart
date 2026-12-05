@@ -8,6 +8,7 @@ import '../../atoms.dart';
 import '../../clue.dart';
 import '../../logic_solver.dart';
 import '../../model.dart';
+import '../../objects.dart';
 import '../../story.dart';
 import '../../wrong_square.dart';
 import '../base.dart';
@@ -114,28 +115,27 @@ mixin PtStory on WordingBase, PtNames, PtCommon {
         "Exatamente $um $quem estava na mesma ${term('area', 'área')}.";
   }
 
-  /// "**Cora** era a única gata na **Sala** com o ratinho. Cora o achou."
-  /// (tutorial audit B1, owner 2026-12-03: the area before the find, the
-  /// second sentence ends with the find's pronoun; until then "com Vera
-  /// na Sala. Cora achou o ratinho."). "a única pessoa", "o único gato",
-  /// "a única gata", "o único amigo", "a única amiga": the word agrees
-  /// with the finder.
+  /// "**Dana** achou o gatinho no **Quarto**, na cama.", "**Ben** pegou o
+  /// rubi na **Sala**, no tapete.": who, the find, its area and the object
+  /// on the find's square when there is one (GEN-075; agent draft of the
+  /// owner's English of 2026-12-05, TODO 142). A cat on a vehicle is "em
+  /// cima do carro" (GEN-078). Until that day "**Cora** era a única gata na
+  /// **Sala** com o ratinho. Cora o achou." (tutorial audit B1).
   @override
   String solvedLine(CaseDef c, List<int> pos, Mode mode) {
     final who = c.answerIn(pos);
-    final male = c.people[who].gender == Gender.male;
     final taker = quem(c, who, mode, first: true);
-    final again = quem(c, who, mode, first: true, bold: false);
-    final area = emArea(c, c.cells[pos[c.silent]].area);
+    final at = c.cells[pos[c.silent]];
     final find = findOf(c, mode);
-    final only = c.lost != null
-        ? (male ? 'o único amigo' : 'a única amiga')
-        : gatos(c, mode)
-        ? (male ? 'o único gato' : 'a única gata')
-        : 'a única pessoa';
-    final it = artigo(findNoun(find));
-    return '$taker era $only $area com ${aCoisa(find)}. '
-        '${fezIsso(again, findDid(find), it)}.';
+    var on = '';
+    if (at.kind >= 0) {
+      final n = objectNoun(c, at.kind);
+      on = isVehicle(c, at.kind) && !insideVehicle(c, at.kind, mode)
+          ? ', em cima ${contrair('de', artigo(n))} ${n.$1}'
+          : ', ${contrair('em', artigo(n))} ${n.$1}';
+    }
+    return '$taker ${findDid(find)} ${aCoisa(find)} '
+        '${emArea(c, at.area)}$on.';
   }
 
   @override
@@ -247,7 +247,7 @@ mixin PtHints on WordingBase, PtNames, PtCommon, PtStatements, PtStory {
         final said = why.said!;
         if (said is Is) {
           final not = stripLinks(
-            phrase(c, said.test, Dono.ele, neg: true, now: true),
+            phrase(c, said.test, Dono.ele, neg: true, now: true, mode: mode),
           );
           return '$head: este quadrado $not.';
         }
@@ -302,7 +302,7 @@ mixin PtHints on WordingBase, PtNames, PtCommon, PtStatements, PtStory {
     bool holds,
     Mode mode,
   ) {
-    final what = phrase(c, test, Dono.ele, neg: !holds, now: true);
+    final what = phrase(c, test, Dono.ele, neg: !holds, now: true, mode: mode);
     return 'O quadrado **${square(c, cell)}** $what, então '
         '${quem(c, person, mode)} não pode estar lá.';
   }
@@ -311,7 +311,9 @@ mixin PtHints on WordingBase, PtNames, PtCommon, PtStatements, PtStory {
   /// estar **ao lado**." (GEN-068, 2026-12-04; agent draft.)
   @override
   String hintOnNotBeside(CaseDef c, int cell, int kind, Mode mode) {
-    final what = stripLinks(phrase(c, OnKind(kind), Dono.ele, now: true));
+    final what = stripLinks(
+      phrase(c, OnKind(kind), Dono.ele, now: true, mode: mode),
+    );
     return 'O quadrado **${square(c, cell)}** $what: estar **em cima** não '
         'é estar **ao lado**.';
   }

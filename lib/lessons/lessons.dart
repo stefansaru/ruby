@@ -668,7 +668,7 @@ clue D is corner
 solution A=1:2:1 B=1:1:4 C=1:4:3 D=1:5:5 V=1:3:2
 ''',
     steps: <LessonStep>[
-      LessonStep.place('Place {C}', '{C} was on a rug. There is one.', 'C', 'C4'),
+      LessonStep.place('Place {C}', '{C} was on the rug. It is in the Bedroom, so {C} was in the Bedroom.', 'C', 'C4'),
       LessonStep.say('Two chairs', '{A} was on a chair. The two chairs are in different rows and different columns.', spot: Spot.squares(<String>['A2', 'B5'])),
       LessonStep.say('Crossing squares', "Picture the chairs as two corners of a rectangle. The other two corners share a row or a column with both chairs. Whichever chair is {A}'s, nobody else can be on them.", spot: Spot.squares(<String>['A5', 'B2'])),
       LessonStep.say('{B} was on a sofa', "One sofa lies in row 1, the other in column 5. {C}'s column rules out one square of the first, so three squares are left for {B}.", spot: Spot.squares(<String>['D1', 'E2', 'E3'])),

@@ -77,6 +77,21 @@ const Map<String, String> enObjects = <String, String>{
   'kitchen worktop': 'worktop',
   'pool table': 'billiard table',
   'ski lift': 'chairlift',
+  // The new26 objects (owner, 2026-12-05, "Approve renames"): no name
+  // shares a word with an area of its place or holds another object's
+  // name (problems 73 and 80); the ids keep the drawings' names.
+  'corner cafe counter': 'corner bar',
+  'bank teller counter': "cashier's desk",
+  'shop counter': 'cash desk',
+  'flower stall': 'bouquet stall',
+  'coffee bar': 'espresso bar',
+  'coffee sacks': 'bean sacks',
+  'chocolate fountain': 'cocoa fountain',
+  'toy counter': 'teddy counter',
+  'toy shelf': 'teddy rack', // owner, 2026-12-05: "teddy rack"
+  'wrapping table': 'parcel bench',
+  'camp chair': 'folding seat',
+  'sweet jar shelf': 'sweet jar rack',
 };
 
 /// Areas (`NameKind.area`) whose name is not their key (problem 80;
@@ -98,7 +113,10 @@ const Map<String, String> enAreas = <String, String>{
   'Fire Ring': 'Fire Circle',
   'Tents': 'Campsite',
   'Potting Shed': 'Tool Shed',
-  'Tulip Beds': 'Tulips',
+  // "in the Tulip Garden", not "among the tulips": the area is named as the
+  // garden the drawn flower beds stand in (owner, 2026-12-05, problems 88
+  // and 89; GEN-076). "Tulips" from 2026-12-04 until then.
+  'Tulip Beds': 'Tulip Garden',
   'Pines': 'Evergreens',
   'Boat House': 'Shed',
   'Open Ice': 'Lake',

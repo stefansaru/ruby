@@ -431,7 +431,7 @@ void main() {
     );
     expect(
       walk.steps.first.text,
-      startsWith('**Anna** said: She was on a **chair**. This square does'),
+      startsWith('**Anna** said: She was on the **chair**. This square does'),
     );
     expect(walk.steps.first.text, endsWith('not fit that statement.'));
     expect(walk.steps.first.objects, <int>{at(c, 2, 2)});

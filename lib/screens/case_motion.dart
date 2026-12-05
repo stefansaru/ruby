@@ -90,11 +90,18 @@ class CaseMotion {
   final AnimationController objectSheet;
 
   /// Pops closer than this are one: when many objects land at once they
-  /// are heard as a few, not a rattle.
-  static const double popGapMs = 90;
+  /// are heard as a few clean pops, each let ring out, not a rattle
+  /// (owner, 2026-12-05, "Few clean pops"; APP-UX-030). 90 ms until that
+  /// day, when each pop cut the last one off.
+  static const double popGapMs = 250;
 
-  /// The objects whose landing was heard, and when the last pop was.
+  /// At most this many pops per board (APP-UX-030).
+  static const int maxPops = 4;
+
+  /// The objects whose landing was seen, how many pops were heard, and
+  /// when the last pop was.
   int _landed = 0;
+  int _popped = 0;
   double _lastPop = double.negativeInfinity;
   bool _sparkled = true;
   bool _started = false;
@@ -117,8 +124,9 @@ class CaseMotion {
     var heard = false;
     while (_landed < entrance.count && ms >= entrance.landsAt(_landed)) {
       _landed++;
-      if (!heard && ms - _lastPop >= popGapMs) {
+      if (!heard && _popped < maxPops && ms - _lastPop >= popGapMs) {
         heard = true;
+        _popped++;
         _lastPop = ms;
         Sounds.play(Sfx.boardLand);
       }

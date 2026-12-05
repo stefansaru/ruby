@@ -482,6 +482,12 @@ Map<String, String Function(Wording)> get screenWords =>
         'tierLabel ${tier.name}': (Wording w) => w.tierLabel(tier),
       for (final mode in Mode.values)
         'modeLabel ${mode.name}': (Wording w) => w.modeLabel(mode),
+      for (final mode in Mode.values)
+        'rulesMenuLabel ${mode.name}': (Wording w) => w.rulesMenuLabel(mode),
+      for (final mode in Mode.values)
+        'modeRules ${mode.name}': (Wording w) =>
+            w.modeRules(mode).map(((String, String) r) => r.$1).join('\n'),
+      'catsClimbRule': (Wording w) => w.catsClimbRule(),
       for (final n in <int>[1, 2, 3, 5, 12])
         for (final mode in Mode.values)
           'packLine $n, ${mode.name}': (Wording w) =>

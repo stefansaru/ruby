@@ -61,11 +61,15 @@ enum Sfx {
   /// object landing on a new board (heard many times in a row, so quieter);
   /// the sparkles of a solved case. Silent until the owner drops their
   /// files in (prompts in output/prompts/all_sfx_prompts.txt).
-  doorLand('door_land', volume: 0.7),
-  boardLand('board_land', volume: 0.5),
+  ///
+  /// The three doors land 180 ms apart and each pop rings 440 ms: three
+  /// players, so that each is heard whole; the board's pops come 250 ms
+  /// apart at the closest and ring 354 ms: two (APP-UX-030).
+  doorLand('door_land', volume: 0.7, voices: 3),
+  boardLand('board_land', volume: 0.5, voices: 2),
   sparkle('sparkle');
 
-  const Sfx(this.file, {this.volume = 1, this.buzz});
+  const Sfx(this.file, {this.volume = 1, this.buzz, this.voices = 1});
 
   /// The name of the effect's file, without folder and ending.
   final String file;
@@ -77,6 +81,23 @@ enum Sfx {
 
   /// The buzz of the touch it answers, or null for none.
   final Buzz? buzz;
+
+  /// How many players the effect has: how many plays of it may ring at
+  /// once. A play asked for while all of them still ring is dropped,
+  /// never cutting one off (owner, 2026-12-05; APP-UX-030).
+  final int voices;
+
+  /// The effect whose file is at [path] ("assets/sounds/place.wav"), or
+  /// null.
+  static Sfx? ofPath(String path) {
+    final name = path.substring(path.lastIndexOf('/') + 1);
+    final dot = name.lastIndexOf('.');
+    final stem = dot < 0 ? name : name.substring(0, dot);
+    for (final sfx in values) {
+      if (sfx.file == stem) return sfx;
+    }
+    return null;
+  }
 }
 
 /// What plays a sound file. The game's own is [AudioSounds]; a test puts
@@ -109,79 +130,188 @@ AudioContext soundContext() => AudioContext(
   iOS: AudioContextIOS(category: AVAudioSessionCategory.ambient),
 );
 
-/// Plays effects with the `audioplayers` package: one player per effect,
-/// made and given its file when the effect is first asked for or when
-/// [warm] is called, and played again from the start each time after.
-///
-/// The package's ordinary mode (Android's MediaPlayer) and not its
-/// low-latency one (SoundPool): SoundPool drops a play asked for while it
-/// is still loading the file, which is every first play of an effect, and
-/// the game asked for a new file on each play of a pool of four. A short
-/// file of the game's is ready in well under a frame once given.
-class AudioSounds implements SoundPlayer {
-  // A future each: an effect asked for twice before its file is ready
-  // waits for the one player being made.
-  final Map<String, Future<AudioPlayer>> _players =
-      <String, Future<AudioPlayer>>{};
-  Future<void>? _context;
+/// One player of one effect's file. The game's own holds an
+/// [AudioPlayer]; a test puts in one that writes down when it started.
+abstract class Voice {
+  /// How long the file rings, when the player knows it.
+  Duration? get length;
 
-  Future<void> _global() => _context ??= AudioPlayer.global
+  /// Plays the file from its start at [volume] of its loudness. Asked only
+  /// of a voice that has rung out (APP-UX-030).
+  Future<void> start(double volume);
+}
+
+/// A voice of the `audioplayers` package, in its ordinary mode (Android's
+/// MediaPlayer) and not its low-latency one (SoundPool): SoundPool drops a
+/// play asked for while it is still loading the file, which was every first
+/// play of an effect. A short file of the game's is ready in well under a
+/// frame once given.
+class _AudioVoice implements Voice {
+  _AudioVoice(this._player, this.length);
+
+  final AudioPlayer _player;
+
+  @override
+  final Duration? length;
+
+  /// The volume last given; a new player plays at 1.
+  double _volume = 1;
+
+  static Future<void>? _context;
+
+  static Future<void> _global() => _context ??= AudioPlayer.global
       .setAudioContext(soundContext())
       .catchError((Object e) => _failed('audio context', e));
 
-  /// The player of [path], made and given its file once. One that failed
+  static Future<Voice> make(String path) async {
+    await _global();
+    final player = AudioPlayer();
+    await player.setAudioContext(soundContext());
+    // Stopped and back at its start when it has rung out, so the next
+    // play needs neither stop() nor seek(): one call, resume().
+    await player.setReleaseMode(ReleaseMode.stop);
+    // The package wants the path below `assets/`.
+    await player.setSource(AssetSource(path.substring('assets/'.length)));
+    return _AudioVoice(player, await player.getDuration());
+  }
+
+  @override
+  Future<void> start(double volume) async {
+    if (_volume != volume) {
+      await _player.setVolume(volume);
+      _volume = volume;
+    }
+    // Never stop() then resume() on a voice still ringing: that cut the
+    // board's pop off on itself every 90 ms (owner, 2026-12-05; APP-UX-030).
+    await _player.resume();
+  }
+}
+
+/// One player of an effect and until when it rings.
+class _Slot {
+  Future<Voice>? voice;
+
+  /// On the clock of [AudioSounds.now]: until then the slot is taken.
+  int until = 0;
+}
+
+/// Plays effects through a few players of the phone's, so that they sound
+/// clean (owner, 2026-12-05: "We should ensure a clean start of the app,
+/// board, etc. wherever sounds are played, to sound clean"; APP-UX-030):
+///
+/// - each effect has [Sfx.voices] players, made and given their file when
+///   the effect is first asked for or when [warm] is called; a play is
+///   given a player that has rung out, and is dropped when none has: an
+///   effect never cuts itself off;
+/// - at most [atOnce] effects ring at once; one more is dropped;
+/// - a play whose player was not ready, and that would start more than
+///   [lateMs] after it was asked for, is dropped: never heard late, bunched
+///   with the ones after it.
+class AudioSounds implements SoundPlayer {
+  /// [voice] makes the player of a file, the game's own when not given;
+  /// [now] is the clock in ms, a running stopwatch when not given. A test
+  /// gives both.
+  AudioSounds({Future<Voice> Function(String path)? voice, int Function()? now})
+    : _make = voice ?? _AudioVoice.make,
+      now = now ?? _stopwatch();
+
+  static int Function() _stopwatch() {
+    final watch = Stopwatch()..start();
+    return () => watch.elapsedMilliseconds;
+  }
+
+  final Future<Voice> Function(String path) _make;
+
+  /// The clock, in ms.
+  final int Function() now;
+
+  /// At most this many effects ring at once.
+  static const int atOnce = 3;
+
+  /// A play later than this is dropped.
+  static const int lateMs = 150;
+
+  /// Rung out a little after its length: the phone starts a sound some ms
+  /// after it is asked to, and a player asked to play while it still rings
+  /// does nothing (Android), so too short a margin would lose a play.
+  static const int marginMs = 60;
+
+  /// How long a play is taken to ring when its player cannot say.
+  static const int unknownMs = 1000;
+
+  final Map<String, List<_Slot>> _pools = <String, List<_Slot>>{};
+
+  List<_Slot> _pool(String path) => _pools[path] ??= <_Slot>[
+    for (var i = 0; i < (Sfx.ofPath(path)?.voices ?? 1); i++) _Slot(),
+  ];
+
+  /// The player of [slot], made and given its file once. One that failed
   /// is forgotten, so the next play tries again.
-  Future<AudioPlayer> _of(String path) {
-    final had = _players[path];
+  Future<Voice> _voice(String path, _Slot slot) {
+    final had = slot.voice;
     if (had != null) return had;
     final made = _make(path);
-    _players[path] = made;
+    slot.voice = made;
     unawaited(
       made.then<void>(
         (_) {},
         onError: (Object _) {
-          _players.remove(path);
+          if (identical(slot.voice, made)) slot.voice = null;
         },
       ),
     );
     return made;
   }
 
-  Future<AudioPlayer> _make(String path) async {
-    await _global();
-    final player = AudioPlayer();
-    await player.setAudioContext(soundContext());
-    await player.setReleaseMode(ReleaseMode.stop);
-    // The package wants the path below `assets/`.
-    await player.setSource(AssetSource(path.substring('assets/'.length)));
-    return player;
-  }
+  /// How many plays ring at [at].
+  int ringing(int at) =>
+      <_Slot>[for (final pool in _pools.values) ...pool]
+          .where((_Slot s) => s.until > at)
+          .length;
 
-  /// Gets every effect of [paths] ready, so that none waits for its file
-  /// the first time it plays.
+  /// Gets every player of the effects of [paths] ready, in that order, so
+  /// that none waits for its file the first time it plays.
   Future<void> warm(Iterable<String> paths) async {
     for (final path in paths) {
-      try {
-        await _of(path);
-      } on Object catch (e) {
-        _failed(path, e);
+      for (final slot in _pool(path)) {
+        try {
+          await _voice(path, slot);
+        } on Object catch (e) {
+          _failed(path, e);
+        }
       }
     }
   }
 
-  /// The volume each player was last given; a new player plays at 1.
-  final Map<String, double> _volumes = <String, double>{};
-
   @override
   Future<void> play(String path, {double volume = 1}) async {
-    final player = await _of(path);
-    // From the start, also when it is still sounding from the last time.
-    await player.stop();
-    if ((_volumes[path] ?? 1) != volume) {
-      await player.setVolume(volume);
-      _volumes[path] = volume;
+    final asked = now();
+    if (ringing(asked) >= atOnce) return;
+    _Slot? free;
+    for (final slot in _pool(path)) {
+      if (slot.until <= asked) {
+        free = slot;
+        break;
+      }
     }
-    await player.resume();
+    if (free == null) return;
+    // Taken at once, so that a play asked for while this one waits for
+    // its player neither takes the same slot nor makes a fourth sound.
+    free.until = asked + unknownMs;
+    final Voice voice;
+    try {
+      voice = await _voice(path, free);
+    } on Object {
+      free.until = 0;
+      rethrow;
+    }
+    final at = now();
+    if (at - asked > lateMs) {
+      free.until = 0;
+      return;
+    }
+    free.until = at + (voice.length?.inMilliseconds ?? unknownMs) + marginMs;
+    await voice.start(volume);
   }
 }
 
@@ -278,11 +408,18 @@ abstract final class Sounds {
     );
   }
 
-  /// The effects of every move, got ready at start ([warm]); the others
-  /// get ready on their first play, which then waits a moment for its
-  /// file but is not lost. Not all of them: each is a player of the
-  /// phone's, and a game does not need twenty-five open at its start.
+  /// The effects got ready at start ([warm]), in this order: first those
+  /// that play without a touch (the doors as the main page shows, the
+  /// board's pops, the sparkle and the glass: owner, 2026-12-05;
+  /// APP-UX-030), then those of every move. The others get ready on their
+  /// first play, which is dropped if its player is more than
+  /// [AudioSounds.lateMs] late. Not all of them: each is a player of the
+  /// phone's, and a game does not need thirty open at its start.
   static const Set<Sfx> warmed = <Sfx>{
+    Sfx.doorLand,
+    Sfx.boardLand,
+    Sfx.sparkle,
+    Sfx.magnifierPop,
     Sfx.tap,
     Sfx.place,
     Sfx.lift,

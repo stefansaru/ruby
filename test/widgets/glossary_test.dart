@@ -228,6 +228,12 @@ void main() {
     await tester.tapOnText(find.textRange.ofSubstring(kind.name).first);
     await tester.pumpAndSettle();
     expect(find.byKey(ValueKey<String>('object-${kind.name}')), findsOneWidget);
+    // Opened from a case, the card says who can be on it in this mode
+    // (owner, 2026-12-05, V4, "This mode only"; APP-UX-028), not the one
+    // sentence of the glossary's card.
+    for (final line in words.objectUseLines(c, beside.kind, Mode.detective)) {
+      expect(find.text(line), findsOneWidget);
+    }
     expect(
       find.text(
         kind.canOccupy
@@ -238,7 +244,7 @@ void main() {
                 most: objectSquareCounts(kind.name).last,
               ),
       ),
-      findsOneWidget,
+      findsNothing,
     );
     expect(tester.takeException(), isNull);
   });

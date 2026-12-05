@@ -277,8 +277,8 @@ const Map<String, String> ptptLessons = <String, String>{
   'Row 2 must hold someone too. Columns 1 and 2, the table and the shelf leave one square. Someone, or {V}, is there, even before you know which. So nobody else is in column 5.':
       'A linha 2 também tem de ter alguém. As colunas 1 e 2, a mesa e a prateleira deixam um quadrado. Alguém, ou {V}, está ali, mesmo antes de saberes quem. Por isso mais ninguém está na coluna 5.',
   // ---- lesson-15 (agent draft, 2026-12-02) ----
-  '{C} was on a rug. There is one.':
-      '{C:S} estava num tapete. Só há um.',
+  '{C} was on the rug. It is in the Bedroom, so {C} was in the Bedroom.':
+      '{C:S} estava no tapete. Ele fica no Quarto, por isso {C} estava no Quarto.',
   '{A} was on a chair. The two chairs are in different rows and different columns.':
       '{A:S} estava numa cadeira. As duas cadeiras ficam em linhas diferentes e em colunas diferentes.',
   "Picture the chairs as two corners of a rectangle. The other two corners share a row or a column with both chairs. Whichever chair is {A}'s, nobody else can be on them.":

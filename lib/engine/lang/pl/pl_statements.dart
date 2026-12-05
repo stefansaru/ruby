@@ -58,7 +58,13 @@ bool isDenied(CellTest t) => t is Not && !isDenied(t.inner);
 mixin PlStatements on WordingBase, PlNames {
   /// The verb and what follows for [t], for a subject of gender and
   /// number [g]: "był w **kuchni**", "**nie** widziała **stołu**".
-  String phrase(CaseDef c, CellTest t, G g, {bool neg = false}) {
+  String phrase(
+    CaseDef c,
+    CellTest t,
+    G g, {
+    bool neg = false,
+    Mode mode = Mode.detective,
+  }) {
     final be = neg ? '**nie** ${byl(g)}' : byl(g);
     final have = neg ? '**nie** ${mial(g)}' : mial(g);
     // With two grids a row or column number means the speaker's own grid.
@@ -74,13 +80,13 @@ mixin PlStatements on WordingBase, PlNames {
 
     switch (t) {
       case Not(:final CellTest inner):
-        return phrase(c, inner, g, neg: !neg);
+        return phrase(c, inner, g, neg: !neg, mode: mode);
       case InArea(:final Set<int> areas):
         // "w kuchni", "w kuchni albo w ogrodzie"; denied: "ani".
         return '$be ${joined(<String>[for (final int a in areas) '${term('in', areaOf(c, a).prep)} **${areaOf(c, a).where}**'], neg ? 'ani' : 'albo')}';
       case OnKind(:final int kind):
         final o = objectOf(c, kind);
-        return '$be ${term('on', o.prep ?? 'na')} '
+        return '$be ${term('on', onPrep(c, kind, mode))} '
             '**${objectMark(c.kinds[kind], o.loc ?? o.nom)}**';
       case BesideKind(:final int kind, :final int? exactly):
         if (exactly == null) {
@@ -121,8 +127,8 @@ mixin PlStatements on WordingBase, PlNames {
             ? 'swoim **${term('line', 'rzędzie')}**'
             : 'swojej **${term('line', 'kolumnie')}**';
         final o = objectOf(c, k);
-        final notOn = !neg && c.kinds[k].canOccupy
-            ? ', ale **nie** ${byl(g)} ${o.prep ?? 'na'} ${onIt(o.g)}'
+        final notOn = !neg && c.canBeOnKind(k)
+            ? ', ale **nie** ${byl(g)} ${onPrep(c, k, mode)} ${onIt(o.g)}'
             : '';
         return '$have ${object(k, genitive: neg)} w $line$notOn';
     }
@@ -296,7 +302,7 @@ mixin PlStatements on WordingBase, PlNames {
     final him = male ? 'niego' : 'niej';
     switch (clue) {
       case Is(:final CellTest test):
-        return '${upFirst(phrase(c, test, g))}.';
+        return '${upFirst(phrase(c, test, g, mode: mode))}.';
       case Rel(
         :final int other,
         :final RelKind kind,
@@ -393,8 +399,8 @@ mixin PlStatements on WordingBase, PlNames {
       case OnlyOne(:final CellTest test):
         final only =
             '**${term('only', 'Tylko')}** ${male ? 'on' : 'ona'} '
-            '${phrase(c, test, g)}';
-        return '$only; ${thing.nom} ${phrase(c, test, thing.g, neg: true)}.';
+            '${phrase(c, test, g, mode: mode)}';
+        return '$only; ${thing.nom} ${phrase(c, test, thing.g, neg: true, mode: mode)}.';
       case AllOthers(:final CellTest test):
         if (isDenied(test)) {
           // "Nikt oprócz niej nie był w kuchni, portfel też nie."
@@ -402,13 +408,13 @@ mixin PlStatements on WordingBase, PlNames {
               ? '${capital(one.zaden)} ${one.one}'
               : 'Nikt';
           return '**${term('except', '$nobody oprócz')}** $him '
-              '${phrase(c, test, G.m)}, ${thing.nom} też nie.';
+              '${phrase(c, test, G.m, mode: mode)}, ${thing.nom} też nie.';
         }
         final (String all, G plural) = folk == Folk.cats
             ? ('Wszystkie ${one.few}', G.pn)
             : ('Wszyscy', G.pv);
         return '**${term('except', '$all oprócz')}** $him, a także '
-            '${thing.nom}, ${phrase(c, test, plural)}.';
+            '${thing.nom}, ${phrase(c, test, plural, mode: mode)}.';
       case Count(:final CellTest test, :final int count):
         if (count == 0 && !isDenied(test)) {
           // "Nikt nie był na kłodzie, portfel też nie."
@@ -416,11 +422,11 @@ mixin PlStatements on WordingBase, PlNames {
               ? '${capital(one.zaden)} ${one.one}'
               : 'Nikt';
           return '**${term('general', nobody)}** '
-              '${phrase(c, test, G.m, neg: true)}, ${thing.nom} też nie.';
+              '${phrase(c, test, G.m, neg: true, mode: mode)}, ${thing.nom} też nie.';
         }
         final exactly = term('general', 'dokładnie');
         return '$counting$exactly **$count** ${one.after(count)} '
-            '${phrase(c, test, one.verb(count))}.';
+            '${phrase(c, test, one.verb(count), mode: mode)}.';
       case More(:final int more, :final int fewer):
         final word = term('general', 'więcej');
         return '$counting**$word** ${one.many} było ${inArea(c, more)} '
@@ -443,10 +449,10 @@ mixin PlStatements on WordingBase, PlNames {
             sel.gender == null &&
             sel.trait == null) {
           return denied
-              ? '$all ${phrase(c, test, agrees)}, ${thing.nom} też nie.'
-              : '$all, a także ${thing.nom}, ${phrase(c, test, agrees)}.';
+              ? '$all ${phrase(c, test, agrees, mode: mode)}, ${thing.nom} też nie.'
+              : '$all, a także ${thing.nom}, ${phrase(c, test, agrees, mode: mode)}.';
         }
-        return '$all ${phrase(c, test, agrees)}.';
+        return '$all ${phrase(c, test, agrees, mode: mode)}.';
       case Negated(:final Clue inner):
         return 'To **fałsz**: ${sentence(c, inner, mode, about)}';
     }
@@ -481,6 +487,8 @@ mixin PlStatements on WordingBase, PlNames {
     // The closed water of a Cats case (GEN-070; owner, 2026-12-04,
     // "Approve all"); plain, "Cats don't go in the water.", since
     // 2026-12-05 (owner, problem 86). Agent draft (TODO 142).
+    // A cat may sit on furniture that blocks a person (GEN-073, 2026-12-05).
+    if (mode == Mode.cat && c.climb.isNotEmpty) out.add(catsClimbRule());
     if (mode == Mode.cat && c.areas.any((AreaDef a) => a.closed)) {
       out.add('Koty nie wchodzą do wody.');
     }
@@ -492,27 +500,37 @@ mixin PlStatements on WordingBase, PlNames {
     return <String>[for (final r in out) plTie(r)];
   }
 
-  /// Agent draft (GEN-071, 2026-12-05; TODO 142).
-  @override
-  String barredRule(CaseDef c, Barred rule, Mode mode) => plTie(
-    switch (rule.rule) {
-      BarredRule.animals => 'Renifery nie wchodzą do domów, sklepów ani sal.',
-      BarredRule.outdoors => <String>[
-        for (final p in rule.people)
-          '${personName(c.people[p])} nigdy nie wchodzi do środka.',
-      ].join(' '),
-    },
-  );
+  /// What the outdoors rule adds when it keeps its people off vehicles
+  /// too (owner, 2026-12-05, "Merged into the rule"): "ani do pojazdów".
+  String vehiclesTail(Barred rule) =>
+      rule.kinds.isEmpty ? '' : ' ani do pojazdów';
 
   /// Agent draft (GEN-071, 2026-12-05; TODO 142).
   @override
-  String barredHere(CaseDef c, Barred rule, Mode mode) => plTie(
-    switch (rule.rule) {
-      BarredRule.animals => 'Żaden renifer nie może tu być.',
-      BarredRule.outdoors => <String>[
-        for (final p in rule.people)
-          '${personName(c.people[p])} nie może tu być.',
-      ].join(' '),
-    },
-  );
+  String barredRule(
+    CaseDef c,
+    Barred rule,
+    Mode mode,
+  ) => plTie(switch (rule.rule) {
+    // With the vehicles too when the rule names them (2026-12-05; draft).
+    BarredRule.animals =>
+      rule.kinds.isEmpty
+          ? 'Renifery nie wchodzą do domów, sklepów ani sal.'
+          : 'Renifery nie wchodzą do domów, sklepów, sal ani pojazdów.',
+    BarredRule.outdoors => <String>[
+      for (final p in rule.people)
+        '${personName(c.people[p])} nigdy nie wchodzi do środka${vehiclesTail(rule)}.',
+    ].join(' '),
+  });
+
+  /// Agent draft (GEN-071, 2026-12-05; TODO 142).
+  @override
+  String barredHere(CaseDef c, Barred rule, Mode mode) =>
+      plTie(switch (rule.rule) {
+        BarredRule.animals => 'Żaden renifer nie może tu być.',
+        BarredRule.outdoors => <String>[
+          for (final p in rule.people)
+            '${personName(c.people[p])} nie może tu być.',
+        ].join(' '),
+      });
 }

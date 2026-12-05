@@ -298,7 +298,10 @@ const List<SettingDef> moreSettings = <SettingDef>[
     ],
     <KindSpec>[
       KindSpec('s', 'stall', sit: false),
-      KindSpec('a', 'sack', sit: false),
+      // Drawn on 2026-12-05 (input/new26, docs/Art.md 12.49; room audit,
+      // owner, "Approve all"; the sheets "Cut all"):
+      // the spice sacks in place of Santa's red sack.
+      KindSpec('a', 'spice sacks', sit: false),
       KindSpec('b', 'barrel', sit: false),
       KindSpec('r', 'rug', sit: true),
       KindSpec('v', 'vase', sit: false),
@@ -335,9 +338,9 @@ const List<SettingDef> moreSettings = <SettingDef>[
     <String>['Old Town', 'New Town'],
     <AreaSpec>[
       AreaSpec('Main Road', 'rcl', indoor: false),
-      AreaSpec('Tea Stall', 'stb', indoor: false),
+      AreaSpec('Tea Stall', 'stbx', indoor: false),
       AreaSpec('Temple Steps', 'avp', indoor: false),
-      AreaSpec('Sweet Shop', 'hei'),
+      AreaSpec('Sweet Shop', 'heiy'),
       AreaSpec('Tailor', 'etm'),
       AreaSpec('Ghat', 'bld', indoor: false),
       AreaSpec('River', 'ok', indoor: false),
@@ -359,6 +362,10 @@ const List<SettingDef> moreSettings = <SettingDef>[
       KindSpec('d', 'cart', sit: false),
       KindSpec('o', 'boat', sit: true, shape: Shape.two),
       KindSpec('k', 'rock', sit: false),
+      // Drawn on 2026-12-05 (input/new26, docs/Art.md 12.49; room audit,
+      // owner, "Approve all"; the sheets "Cut all").
+      KindSpec('x', 'spice sacks', sit: false),
+      KindSpec('y', 'shop counter', sit: false, shape: Shape.two),
     ],
     <String>[
       'Bangle',
@@ -387,7 +394,7 @@ const List<SettingDef> moreSettings = <SettingDef>[
       AreaSpec('Tea Room', 'thn'),
       AreaSpec('Green', 'brue', indoor: false),
       AreaSpec('Tube Station', 'k'),
-      AreaSpec('Bookshop', 'mgdf'),
+      AreaSpec('Bookshop', 'mgdfv'),
     ],
     <KindSpec>[
       KindSpec('c', 'car', sit: true, shape: Shape.two),
@@ -410,6 +417,9 @@ const List<SettingDef> moreSettings = <SettingDef>[
       KindSpec('d', 'bookshelf', sit: false),
       KindSpec('f', 'service counter', sit: false, shape: Shape.two),
       KindSpec('j', 'bar counter', sit: false, shape: Shape.two),
+      // Drawn on 2026-12-05 (input/new26, docs/Art.md 12.49; room audit,
+      // owner, "Approve all"; the sheets "Cut all").
+      KindSpec('v', 'shop counter', sit: false, shape: Shape.two),
     ],
     <String>[
       'Bowler Hat',

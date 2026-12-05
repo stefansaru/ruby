@@ -163,15 +163,21 @@ void main() {
       // Since 2026-12-05 the drawn bar counter stands in the Bar and the
       // Inn, and the Dining Cars keep only it (room audit, owner "Approve
       // all"); the Chocolate Shop and the Coffee House lost the bread
-      // counter (owner, problems 82 to 84).
+      // counter (owner, problems 82 to 84). The Canteens took the serving
+      // counter in its place when it was drawn (input/new26, 2026-12-05).
       expect(rooms('counter'), <String>{
-        'Cafe', 'Canteen', 'Bakery', 'Bistro', 'Cafe Room', //
+        'Cafe', 'Bakery', 'Bistro', 'Cafe Room', //
       });
       expect(rooms('bar counter'), <String>{'Dining Car', 'Bar', 'Inn'});
+      // The Cabin's Pantry has the larder shelves in its place since they
+      // were drawn (input/new26, 2026-12-05); the Cafes the corner cafe
+      // counter.
       expect(
         rooms('corner counter'),
-        containsAll(<String>['Kitchen', 'Galley', 'Pantry']),
+        containsAll(<String>['Kitchen', 'Galley']),
       );
+      expect(rooms('corner counter'), isNot(contains('Cafe')));
+      expect(rooms('larder shelves'), <String>{'Pantry'});
       // The rooms that lost the shelf and read as rooms with books; the
       // Bank's bookcase was a misfit (2026-12-02); it waits for the service
       // counter, and every Kitchen and the Galley a kitchen worktop.
@@ -189,11 +195,13 @@ void main() {
         'Shop', 'Gift Shop', 'Mail Room', 'Post Office', //
         // The places of 2026-12-02, re-audited (places spec 2.4).
         'Bookshop', 'Department Store', 'Rental Hut', 'Station Hall', //
-        'Toy Shop', //
-        // In place of the bread counter until their own drawings come
-        // (owner, 2026-12-05, problems 82 to 84).
-        'Chocolate Shop', 'Coffee House', //
+        // The Toy Shop, the Chocolate Shop and the Coffee House had it until
+        // their own counters were drawn (input/new26, 2026-12-05): the toy
+        // counter, the praline counter and the coffee bar.
       });
+      expect(rooms('toy counter'), <String>{'Toy Shop'});
+      expect(rooms('praline counter'), <String>{'Chocolate Shop'});
+      expect(rooms('coffee bar'), <String>{'Coffee House'});
       expect(rooms('bookshelf'), containsAll(<String>['Library', 'Hall']));
       expect(rooms('kitchen worktop'), <String>{'Kitchen', 'Galley'});
     });

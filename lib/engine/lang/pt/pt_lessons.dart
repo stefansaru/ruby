@@ -608,8 +608,8 @@ const Map<String, String> ptbrLessons = <String, String>{
       'Quadrados de cruzamento',
   'Crossing squares: where nobody else can be':
       'Quadrados de cruzamento: onde mais ninguém pode estar',
-  '{C} was on a rug. There is one.':
-      '{C:S} estava em um tapete. Só há um.',
+  '{C} was on the rug. It is in the Bedroom, so {C} was in the Bedroom.':
+      '{C:S} estava no tapete. Ele fica no Quarto, então {C} estava no Quarto.',
   'Two chairs':
       'Duas cadeiras',
   '{A} was on a chair. The two chairs are in different rows and different columns.':

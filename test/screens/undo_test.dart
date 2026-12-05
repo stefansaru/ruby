@@ -220,11 +220,7 @@ void main() {
       final gaps = <double>[buttons.first.left];
       for (var i = 0; i < buttons.length; i++) {
         expect(buttons[i].center.dy, closeTo(buttons.first.center.dy, 1));
-        expect(
-          buttons[i].width,
-          greaterThanOrEqualTo(48),
-          reason: 'button $i',
-        );
+        expect(buttons[i].width, greaterThanOrEqualTo(48), reason: 'button $i');
         if (i > 0) gaps.add(buttons[i].left - buttons[i - 1].right);
       }
       gaps.add(width - buttons.last.right);

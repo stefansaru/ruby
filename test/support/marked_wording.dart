@@ -337,6 +337,15 @@ class MarkedWording extends WordingEnGb {
   @override
   String modeLabel(Mode mode) => _m(super.modeLabel(mode));
   @override
+  String rulesMenuLabel(Mode mode) => _m(super.rulesMenuLabel(mode));
+  @override
+  List<(String, String)> modeRules(Mode mode) => <(String, String)>[
+    for (final (line, about) in const WordingEnGb().modeRules(mode))
+      (_m(line), about),
+  ];
+  @override
+  String catsClimbRule() => _m(super.catsClimbRule());
+  @override
   String packLine(String place, String size, int people, Mode mode) =>
       _m(const WordingEnGb().packLine(place, size, people, mode));
   @override

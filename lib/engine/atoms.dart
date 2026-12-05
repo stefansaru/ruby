@@ -83,9 +83,16 @@ class Atoms {
     // piece about one person each, cited by the rule's own index.
     for (var i = 0; i < c.barred.length; i++) {
       final b = c.barred[i];
-      final out = Not(InArea(b.areas.toSet()));
+      // Off the vehicles too, one piece per kind (GEN-071 as amended on
+      // 2026-12-05).
+      final tests = <CellTest>[
+        if (b.areas.isNotEmpty) Not(InArea(b.areas.toSet())),
+        for (final k in b.kinds) Not(OnKind(k)),
+      ];
       for (final p in b.people) {
-        unary.add(UnaryAtom(p, out, barredRuleIndex(i)));
+        for (final out in tests) {
+          unary.add(UnaryAtom(p, out, barredRuleIndex(i)));
+        }
       }
     }
     if (c.noTouch) {

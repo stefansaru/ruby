@@ -2873,6 +2873,94 @@
    ],
    "sure": 0.62
   },
+  "objects/bread_oven.png": {
+   "before": [
+    128,
+    128
+   ],
+   "group": "board",
+   "how": "down",
+   "measured": 114.84770303164817,
+   "per_square": 80,
+   "phone_changed": 0.0009,
+   "phone_diff": 0.0168,
+   "rebuild_error": null,
+   "size": [
+    80,
+    80
+   ],
+   "squares": [
+    1,
+    1
+   ],
+   "sure": 0.48
+  },
+  "objects/bread_oven_2.png": {
+   "before": [
+    128,
+    128
+   ],
+   "group": "board",
+   "how": "down",
+   "measured": 115.71626111902256,
+   "per_square": 80,
+   "phone_changed": 0.0055,
+   "phone_diff": 0.023,
+   "rebuild_error": null,
+   "size": [
+    80,
+    80
+   ],
+   "squares": [
+    1,
+    1
+   ],
+   "sure": 0.49
+  },
+  "objects/bread_rack.png": {
+   "before": [
+    128,
+    128
+   ],
+   "group": "board",
+   "how": "down",
+   "measured": 125.47668859468901,
+   "per_square": 80,
+   "phone_changed": 0.0047,
+   "phone_diff": 0.0315,
+   "rebuild_error": null,
+   "size": [
+    80,
+    80
+   ],
+   "squares": [
+    1,
+    1
+   ],
+   "sure": 0.52
+  },
+  "objects/bread_rack_2.png": {
+   "before": [
+    128,
+    128
+   ],
+   "group": "board",
+   "how": "down",
+   "measured": 118.5575125258156,
+   "per_square": 80,
+   "phone_changed": 0.006,
+   "phone_diff": 0.0383,
+   "rebuild_error": null,
+   "size": [
+    80,
+    80
+   ],
+   "squares": [
+    1,
+    1
+   ],
+   "sure": 0.56
+  },
   "objects/bunk.png": {
    "before": [
     128,
@@ -2969,6 +3057,50 @@
    ],
    "sure": 0.51
   },
+  "objects/cake_stand.png": {
+   "before": [
+    128,
+    128
+   ],
+   "group": "board",
+   "how": "down",
+   "measured": 126.71400915788907,
+   "per_square": 80,
+   "phone_changed": 0.0059,
+   "phone_diff": 0.0205,
+   "rebuild_error": null,
+   "size": [
+    80,
+    80
+   ],
+   "squares": [
+    1,
+    1
+   ],
+   "sure": 0.52
+  },
+  "objects/cake_stand_2.png": {
+   "before": [
+    128,
+    128
+   ],
+   "group": "board",
+   "how": "down",
+   "measured": 125.96652300290668,
+   "per_square": 80,
+   "phone_changed": 0.0008,
+   "phone_diff": 0.0164,
+   "rebuild_error": null,
+   "size": [
+    80,
+    80
+   ],
+   "squares": [
+    1,
+    1
+   ],
+   "sure": 0.52
+  },
   "objects/camel.png": {
    "before": [
     128,
@@ -2992,6 +3124,50 @@
     1
    ],
    "sure": 0.46
+  },
+  "objects/camp_chair.png": {
+   "before": [
+    128,
+    128
+   ],
+   "group": "board",
+   "how": "down",
+   "measured": 127.15620567223024,
+   "per_square": 80,
+   "phone_changed": 0.0,
+   "phone_diff": 0.0139,
+   "rebuild_error": null,
+   "size": [
+    80,
+    80
+   ],
+   "squares": [
+    1,
+    1
+   ],
+   "sure": 0.62
+  },
+  "objects/camp_chair_2.png": {
+   "before": [
+    128,
+    128
+   ],
+   "group": "board",
+   "how": "down",
+   "measured": 134.91379109944043,
+   "per_square": 80,
+   "phone_changed": 0.0012,
+   "phone_diff": 0.0157,
+   "rebuild_error": null,
+   "size": [
+    80,
+    80
+   ],
+   "squares": [
+    1,
+    1
+   ],
+   "sure": 0.73
   },
   "objects/campfire.png": {
    "before": [
@@ -3258,6 +3434,50 @@
    ],
    "sure": 0.53
   },
+  "objects/chocolate_fountain.png": {
+   "before": [
+    128,
+    128
+   ],
+   "group": "board",
+   "how": "down",
+   "measured": 139.03273427606362,
+   "per_square": 80,
+   "phone_changed": 0.0009,
+   "phone_diff": 0.0139,
+   "rebuild_error": null,
+   "size": [
+    80,
+    80
+   ],
+   "squares": [
+    1,
+    1
+   ],
+   "sure": 0.48
+  },
+  "objects/chocolate_fountain_2.png": {
+   "before": [
+    128,
+    128
+   ],
+   "group": "board",
+   "how": "down",
+   "measured": 141.96692839971115,
+   "per_square": 80,
+   "phone_changed": 0.0017,
+   "phone_diff": 0.015,
+   "rebuild_error": null,
+   "size": [
+    80,
+    80
+   ],
+   "squares": [
+    1,
+    1
+   ],
+   "sure": 0.48
+  },
   "objects/clock.png": {
    "before": [
     128,
@@ -3281,6 +3501,50 @@
     1
    ],
    "sure": 0.72
+  },
+  "objects/coffee_sacks.png": {
+   "before": [
+    128,
+    128
+   ],
+   "group": "board",
+   "how": "down",
+   "measured": 98.2679768471909,
+   "per_square": 80,
+   "phone_changed": 0.0005,
+   "phone_diff": 0.0117,
+   "rebuild_error": null,
+   "size": [
+    80,
+    80
+   ],
+   "squares": [
+    1,
+    1
+   ],
+   "sure": 0.59
+  },
+  "objects/coffee_sacks_2.png": {
+   "before": [
+    128,
+    128
+   ],
+   "group": "board",
+   "how": "down",
+   "measured": 99.38224192033863,
+   "per_square": 80,
+   "phone_changed": 0.0007,
+   "phone_diff": 0.0129,
+   "rebuild_error": null,
+   "size": [
+    80,
+    80
+   ],
+   "squares": [
+    1,
+    1
+   ],
+   "sure": 0.6
   },
   "objects/control_desk.png": {
    "before": [
@@ -3450,6 +3714,50 @@
     1
    ],
    "sure": 0.38
+  },
+  "objects/deckchair.png": {
+   "before": [
+    128,
+    128
+   ],
+   "group": "board",
+   "how": "down",
+   "measured": 139.82300927888645,
+   "per_square": 80,
+   "phone_changed": 0.0007,
+   "phone_diff": 0.017,
+   "rebuild_error": null,
+   "size": [
+    80,
+    80
+   ],
+   "squares": [
+    1,
+    1
+   ],
+   "sure": 0.54
+  },
+  "objects/deckchair_2.png": {
+   "before": [
+    128,
+    128
+   ],
+   "group": "board",
+   "how": "down",
+   "measured": 140.56160013476887,
+   "per_square": 80,
+   "phone_changed": 0.002,
+   "phone_diff": 0.0195,
+   "rebuild_error": null,
+   "size": [
+    80,
+    80
+   ],
+   "squares": [
+    1,
+    1
+   ],
+   "sure": 0.55
   },
   "objects/desk.png": {
    "before": [
@@ -3836,6 +4144,50 @@
     1
    ],
    "sure": 0.59
+  },
+  "objects/flower_stall.png": {
+   "before": [
+    128,
+    128
+   ],
+   "group": "board",
+   "how": "down",
+   "measured": 110.1768493173319,
+   "per_square": 80,
+   "phone_changed": 0.0069,
+   "phone_diff": 0.028,
+   "rebuild_error": null,
+   "size": [
+    80,
+    80
+   ],
+   "squares": [
+    1,
+    1
+   ],
+   "sure": 0.57
+  },
+  "objects/flower_stall_2.png": {
+   "before": [
+    128,
+    128
+   ],
+   "group": "board",
+   "how": "down",
+   "measured": 107.9813916132017,
+   "per_square": 80,
+   "phone_changed": 0.0017,
+   "phone_diff": 0.0282,
+   "rebuild_error": null,
+   "size": [
+    80,
+    80
+   ],
+   "squares": [
+    1,
+    1
+   ],
+   "sure": 0.56
   },
   "objects/food_bowl.png": {
    "before": [
@@ -4969,6 +5321,94 @@
    ],
    "sure": 0.52
   },
+  "objects/saddle_rack.png": {
+   "before": [
+    128,
+    128
+   ],
+   "group": "board",
+   "how": "down",
+   "measured": 127.2855682026493,
+   "per_square": 80,
+   "phone_changed": 0.0013,
+   "phone_diff": 0.02,
+   "rebuild_error": null,
+   "size": [
+    80,
+    80
+   ],
+   "squares": [
+    1,
+    1
+   ],
+   "sure": 0.6
+  },
+  "objects/saddle_rack_2.png": {
+   "before": [
+    128,
+    128
+   ],
+   "group": "board",
+   "how": "down",
+   "measured": 122.73404598406368,
+   "per_square": 80,
+   "phone_changed": 0.0002,
+   "phone_diff": 0.0169,
+   "rebuild_error": null,
+   "size": [
+    80,
+    80
+   ],
+   "squares": [
+    1,
+    1
+   ],
+   "sure": 0.52
+  },
+  "objects/safe.png": {
+   "before": [
+    128,
+    128
+   ],
+   "group": "board",
+   "how": "down",
+   "measured": 86.82622701212549,
+   "per_square": 80,
+   "phone_changed": 0.0007,
+   "phone_diff": 0.0169,
+   "rebuild_error": null,
+   "size": [
+    80,
+    80
+   ],
+   "squares": [
+    1,
+    1
+   ],
+   "sure": 0.58
+  },
+  "objects/safe_2.png": {
+   "before": [
+    128,
+    128
+   ],
+   "group": "board",
+   "how": "down",
+   "measured": 91.62541155514225,
+   "per_square": 80,
+   "phone_changed": 0.0003,
+   "phone_diff": 0.0203,
+   "rebuild_error": null,
+   "size": [
+    80,
+    80
+   ],
+   "squares": [
+    1,
+    1
+   ],
+   "sure": 0.6
+  },
   "objects/scratching_post.png": {
    "before": [
     128,
@@ -5214,6 +5654,50 @@
    ],
    "sure": 0.55
   },
+  "objects/ship_wheel.png": {
+   "before": [
+    128,
+    128
+   ],
+   "group": "board",
+   "how": "down",
+   "measured": 110.54419070612404,
+   "per_square": 80,
+   "phone_changed": 0.0035,
+   "phone_diff": 0.0188,
+   "rebuild_error": null,
+   "size": [
+    80,
+    80
+   ],
+   "squares": [
+    1,
+    1
+   ],
+   "sure": 0.64
+  },
+  "objects/ship_wheel_2.png": {
+   "before": [
+    128,
+    128
+   ],
+   "group": "board",
+   "how": "down",
+   "measured": 107.9994033373507,
+   "per_square": 80,
+   "phone_changed": 0.0038,
+   "phone_diff": 0.021,
+   "rebuild_error": null,
+   "size": [
+    80,
+    80
+   ],
+   "squares": [
+    1,
+    1
+   ],
+   "sure": 0.58
+  },
   "objects/skeleton.png": {
    "before": [
     128,
@@ -5407,6 +5891,50 @@
     1
    ],
    "sure": 0.63
+  },
+  "objects/spice_sacks.png": {
+   "before": [
+    128,
+    128
+   ],
+   "group": "board",
+   "how": "down",
+   "measured": 106.7283095467829,
+   "per_square": 80,
+   "phone_changed": 0.0006,
+   "phone_diff": 0.0181,
+   "rebuild_error": null,
+   "size": [
+    80,
+    80
+   ],
+   "squares": [
+    1,
+    1
+   ],
+   "sure": 0.55
+  },
+  "objects/spice_sacks_2.png": {
+   "before": [
+    128,
+    128
+   ],
+   "group": "board",
+   "how": "down",
+   "measured": 105.88925987973678,
+   "per_square": 80,
+   "phone_changed": 0.0014,
+   "phone_diff": 0.0206,
+   "rebuild_error": null,
+   "size": [
+    80,
+    80
+   ],
+   "squares": [
+    1,
+    1
+   ],
+   "sure": 0.56
   },
   "objects/stall.png": {
    "before": [
@@ -5699,6 +6227,50 @@
    ],
    "sure": 0.4
   },
+  "objects/sweet_jar_shelf.png": {
+   "before": [
+    128,
+    128
+   ],
+   "group": "board",
+   "how": "down",
+   "measured": 138.39614123210973,
+   "per_square": 80,
+   "phone_changed": 0.0029,
+   "phone_diff": 0.0444,
+   "rebuild_error": null,
+   "size": [
+    80,
+    80
+   ],
+   "squares": [
+    1,
+    1
+   ],
+   "sure": 0.49
+  },
+  "objects/sweet_jar_shelf_2.png": {
+   "before": [
+    128,
+    128
+   ],
+   "group": "board",
+   "how": "down",
+   "measured": 136.05628374454136,
+   "per_square": 80,
+   "phone_changed": 0.0072,
+   "phone_diff": 0.0479,
+   "rebuild_error": null,
+   "size": [
+    80,
+    80
+   ],
+   "squares": [
+    1,
+    1
+   ],
+   "sure": 0.53
+  },
   "objects/swim_ring.png": {
    "before": [
     128,
@@ -5938,6 +6510,50 @@
    ],
    "sure": 0.38
   },
+  "objects/toy_shelf.png": {
+   "before": [
+    128,
+    128
+   ],
+   "group": "board",
+   "how": "down",
+   "measured": 103.77741480477924,
+   "per_square": 80,
+   "phone_changed": 0.0119,
+   "phone_diff": 0.038,
+   "rebuild_error": null,
+   "size": [
+    80,
+    80
+   ],
+   "squares": [
+    1,
+    1
+   ],
+   "sure": 0.53
+  },
+  "objects/toy_shelf_2.png": {
+   "before": [
+    128,
+    128
+   ],
+   "group": "board",
+   "how": "down",
+   "measured": 97.90495767959831,
+   "per_square": 80,
+   "phone_changed": 0.0307,
+   "phone_diff": 0.0472,
+   "rebuild_error": null,
+   "size": [
+    80,
+    80
+   ],
+   "squares": [
+    1,
+    1
+   ],
+   "sure": 0.54
+  },
   "objects/tree.png": {
    "before": [
     128,
@@ -6175,6 +6791,50 @@
     1
    ],
    "sure": 0.45
+  },
+  "objects/washstand.png": {
+   "before": [
+    128,
+    128
+   ],
+   "group": "board",
+   "how": "down",
+   "measured": 145.15000376033046,
+   "per_square": 80,
+   "phone_changed": 0.0052,
+   "phone_diff": 0.0195,
+   "rebuild_error": null,
+   "size": [
+    80,
+    80
+   ],
+   "squares": [
+    1,
+    1
+   ],
+   "sure": 0.56
+  },
+  "objects/washstand_2.png": {
+   "before": [
+    128,
+    128
+   ],
+   "group": "board",
+   "how": "down",
+   "measured": 147.81949334869927,
+   "per_square": 80,
+   "phone_changed": 0.0035,
+   "phone_diff": 0.0231,
+   "rebuild_error": null,
+   "size": [
+    80,
+    80
+   ],
+   "squares": [
+    1,
+    1
+   ],
+   "sure": 0.62
   },
   "objects/waterfall.png": {
    "before": [
@@ -11121,6 +11781,116 @@
    ],
    "sure": 0.79
   },
+  "wide/bank_teller_counter.png": {
+   "before": [
+    256,
+    128
+   ],
+   "group": "board",
+   "how": "down",
+   "measured": 120.50101298147948,
+   "per_square": 80,
+   "phone_changed": 0.0032,
+   "phone_diff": 0.0261,
+   "rebuild_error": null,
+   "size": [
+    160,
+    80
+   ],
+   "squares": [
+    2,
+    1
+   ],
+   "sure": 0.56
+  },
+  "wide/bank_teller_counter_h1.png": {
+   "before": [
+    256,
+    128
+   ],
+   "group": "board",
+   "how": "down",
+   "measured": 120.50101298147948,
+   "per_square": 80,
+   "phone_changed": 0.0032,
+   "phone_diff": 0.0261,
+   "rebuild_error": null,
+   "size": [
+    160,
+    80
+   ],
+   "squares": [
+    2,
+    1
+   ],
+   "sure": 0.56
+  },
+  "wide/bank_teller_counter_h2.png": {
+   "before": [
+    256,
+    128
+   ],
+   "group": "board",
+   "how": "down",
+   "measured": 127.59409099551847,
+   "per_square": 80,
+   "phone_changed": 0.0095,
+   "phone_diff": 0.03,
+   "rebuild_error": null,
+   "size": [
+    160,
+    80
+   ],
+   "squares": [
+    2,
+    1
+   ],
+   "sure": 0.54
+  },
+  "wide/bank_teller_counter_v1.png": {
+   "before": [
+    128,
+    256
+   ],
+   "group": "board",
+   "how": "down",
+   "measured": 84.17256463971792,
+   "per_square": 80,
+   "phone_changed": 0.011,
+   "phone_diff": 0.0283,
+   "rebuild_error": null,
+   "size": [
+    80,
+    160
+   ],
+   "squares": [
+    1,
+    2
+   ],
+   "sure": 0.59
+  },
+  "wide/bank_teller_counter_v2.png": {
+   "before": [
+    128,
+    256
+   ],
+   "group": "board",
+   "how": "down",
+   "measured": 85.19470377833403,
+   "per_square": 80,
+   "phone_changed": 0.0183,
+   "phone_diff": 0.0315,
+   "rebuild_error": null,
+   "size": [
+    80,
+    160
+   ],
+   "squares": [
+    1,
+    2
+   ],
+   "sure": 0.46
+  },
   "wide/bar_counter.png": {
    "before": [
     256,
@@ -13425,6 +14195,116 @@
    ],
    "sure": 0.44
   },
+  "wide/coffee_bar.png": {
+   "before": [
+    256,
+    128
+   ],
+   "group": "board",
+   "how": "down",
+   "measured": 141.31392208454557,
+   "per_square": 80,
+   "phone_changed": 0.0011,
+   "phone_diff": 0.0185,
+   "rebuild_error": null,
+   "size": [
+    160,
+    80
+   ],
+   "squares": [
+    2,
+    1
+   ],
+   "sure": 0.58
+  },
+  "wide/coffee_bar_h1.png": {
+   "before": [
+    256,
+    128
+   ],
+   "group": "board",
+   "how": "down",
+   "measured": 141.31392208454557,
+   "per_square": 80,
+   "phone_changed": 0.0011,
+   "phone_diff": 0.0185,
+   "rebuild_error": null,
+   "size": [
+    160,
+    80
+   ],
+   "squares": [
+    2,
+    1
+   ],
+   "sure": 0.58
+  },
+  "wide/coffee_bar_h2.png": {
+   "before": [
+    256,
+    128
+   ],
+   "group": "board",
+   "how": "down",
+   "measured": 141.56327449598683,
+   "per_square": 80,
+   "phone_changed": 0.0002,
+   "phone_diff": 0.0198,
+   "rebuild_error": null,
+   "size": [
+    160,
+    80
+   ],
+   "squares": [
+    2,
+    1
+   ],
+   "sure": 0.64
+  },
+  "wide/coffee_bar_v1.png": {
+   "before": [
+    128,
+    256
+   ],
+   "group": "board",
+   "how": "down",
+   "measured": 86.35538640658255,
+   "per_square": 80,
+   "phone_changed": 0.0069,
+   "phone_diff": 0.022,
+   "rebuild_error": null,
+   "size": [
+    80,
+    160
+   ],
+   "squares": [
+    1,
+    2
+   ],
+   "sure": 0.62
+  },
+  "wide/coffee_bar_v2.png": {
+   "before": [
+    128,
+    256
+   ],
+   "group": "board",
+   "how": "down",
+   "measured": 91.16295045367374,
+   "per_square": 80,
+   "phone_changed": 0.0036,
+   "phone_diff": 0.021,
+   "rebuild_error": null,
+   "size": [
+    80,
+    160
+   ],
+   "squares": [
+    1,
+    2
+   ],
+   "sure": 0.67
+  },
   "wide/control_console.png": {
    "before": [
     256,
@@ -13767,6 +14647,182 @@
     2
    ],
    "sure": 0.48
+  },
+  "wide/corner_cafe_counter.png": {
+   "before": [
+    256,
+    256
+   ],
+   "group": "board",
+   "how": "down",
+   "measured": 70.65567748782192,
+   "per_square": 80,
+   "phone_changed": 0.0215,
+   "phone_diff": 0.0209,
+   "rebuild_error": null,
+   "size": [
+    160,
+    160
+   ],
+   "squares": [
+    2,
+    2
+   ],
+   "sure": 0.61
+  },
+  "wide/corner_cafe_counter_ne1.png": {
+   "before": [
+    256,
+    256
+   ],
+   "group": "board",
+   "how": "down",
+   "measured": 70.65567748782192,
+   "per_square": 80,
+   "phone_changed": 0.0215,
+   "phone_diff": 0.0209,
+   "rebuild_error": null,
+   "size": [
+    160,
+    160
+   ],
+   "squares": [
+    2,
+    2
+   ],
+   "sure": 0.61
+  },
+  "wide/corner_cafe_counter_ne2.png": {
+   "before": [
+    256,
+    256
+   ],
+   "group": "board",
+   "how": "down",
+   "measured": 71.94592174696166,
+   "per_square": 80,
+   "phone_changed": 0.0049,
+   "phone_diff": 0.0185,
+   "rebuild_error": null,
+   "size": [
+    160,
+    160
+   ],
+   "squares": [
+    2,
+    2
+   ],
+   "sure": 0.62
+  },
+  "wide/corner_cafe_counter_nw1.png": {
+   "before": [
+    256,
+    256
+   ],
+   "group": "board",
+   "how": "down",
+   "measured": 70.30172930931798,
+   "per_square": 80,
+   "phone_changed": 0.009,
+   "phone_diff": 0.0169,
+   "rebuild_error": null,
+   "size": [
+    160,
+    160
+   ],
+   "squares": [
+    2,
+    2
+   ],
+   "sure": 0.61
+  },
+  "wide/corner_cafe_counter_nw2.png": {
+   "before": [
+    256,
+    256
+   ],
+   "group": "board",
+   "how": "down",
+   "measured": 70.22254455809485,
+   "per_square": 80,
+   "phone_changed": 0.0096,
+   "phone_diff": 0.0198,
+   "rebuild_error": null,
+   "size": [
+    160,
+    160
+   ],
+   "squares": [
+    2,
+    2
+   ],
+   "sure": 0.61
+  },
+  "wide/corner_cafe_counter_se1.png": {
+   "before": [
+    256,
+    256
+   ],
+   "group": "board",
+   "how": "down",
+   "measured": 74.95164302009009,
+   "per_square": 80,
+   "phone_changed": 0.0055,
+   "phone_diff": 0.0158,
+   "rebuild_error": null,
+   "size": [
+    160,
+    160
+   ],
+   "squares": [
+    2,
+    2
+   ],
+   "sure": 0.63
+  },
+  "wide/corner_cafe_counter_se2.png": {
+   "before": [
+    256,
+    256
+   ],
+   "group": "board",
+   "how": "down",
+   "measured": 73.85288137218824,
+   "per_square": 80,
+   "phone_changed": 0.0068,
+   "phone_diff": 0.0168,
+   "rebuild_error": null,
+   "size": [
+    160,
+    160
+   ],
+   "squares": [
+    2,
+    2
+   ],
+   "sure": 0.63
+  },
+  "wide/corner_cafe_counter_sw1.png": {
+   "before": [
+    256,
+    256
+   ],
+   "group": "board",
+   "how": "down",
+   "measured": 73.99893174460655,
+   "per_square": 80,
+   "phone_changed": 0.0067,
+   "phone_diff": 0.0168,
+   "rebuild_error": null,
+   "size": [
+    160,
+    160
+   ],
+   "squares": [
+    2,
+    2
+   ],
+   "sure": 0.64
   },
   "wide/corner_counter.png": {
    "before": [
@@ -16862,6 +17918,116 @@
    ],
    "sure": 0.46
   },
+  "wide/larder_shelves.png": {
+   "before": [
+    256,
+    128
+   ],
+   "group": "board",
+   "how": "down",
+   "measured": 186.93030833909046,
+   "per_square": 80,
+   "phone_changed": 0.0005,
+   "phone_diff": 0.0177,
+   "rebuild_error": null,
+   "size": [
+    160,
+    80
+   ],
+   "squares": [
+    2,
+    1
+   ],
+   "sure": 0.56
+  },
+  "wide/larder_shelves_h1.png": {
+   "before": [
+    256,
+    128
+   ],
+   "group": "board",
+   "how": "down",
+   "measured": 186.93030833909046,
+   "per_square": 80,
+   "phone_changed": 0.0005,
+   "phone_diff": 0.0177,
+   "rebuild_error": null,
+   "size": [
+    160,
+    80
+   ],
+   "squares": [
+    2,
+    1
+   ],
+   "sure": 0.56
+  },
+  "wide/larder_shelves_h2.png": {
+   "before": [
+    256,
+    128
+   ],
+   "group": "board",
+   "how": "down",
+   "measured": 186.62629943200085,
+   "per_square": 80,
+   "phone_changed": 0.0012,
+   "phone_diff": 0.0144,
+   "rebuild_error": null,
+   "size": [
+    160,
+    80
+   ],
+   "squares": [
+    2,
+    1
+   ],
+   "sure": 0.6
+  },
+  "wide/larder_shelves_v1.png": {
+   "before": [
+    128,
+    256
+   ],
+   "group": "board",
+   "how": "down",
+   "measured": 126.21873022395727,
+   "per_square": 80,
+   "phone_changed": 0.0021,
+   "phone_diff": 0.0207,
+   "rebuild_error": null,
+   "size": [
+    80,
+    160
+   ],
+   "squares": [
+    1,
+    2
+   ],
+   "sure": 0.55
+  },
+  "wide/larder_shelves_v2.png": {
+   "before": [
+    128,
+    256
+   ],
+   "group": "board",
+   "how": "down",
+   "measured": 114.19478211486397,
+   "per_square": 80,
+   "phone_changed": 0.0015,
+   "phone_diff": 0.0161,
+   "rebuild_error": null,
+   "size": [
+    80,
+    160
+   ],
+   "squares": [
+    1,
+    2
+   ],
+   "sure": 0.52
+  },
   "wide/lifeboat.png": {
    "before": [
     256,
@@ -17918,6 +19084,116 @@
    ],
    "sure": 0.68
   },
+  "wide/pastry_case.png": {
+   "before": [
+    256,
+    128
+   ],
+   "group": "board",
+   "how": "down",
+   "measured": 142.77734627195358,
+   "per_square": 80,
+   "phone_changed": 0.0096,
+   "phone_diff": 0.0279,
+   "rebuild_error": null,
+   "size": [
+    160,
+    80
+   ],
+   "squares": [
+    2,
+    1
+   ],
+   "sure": 0.59
+  },
+  "wide/pastry_case_h1.png": {
+   "before": [
+    256,
+    128
+   ],
+   "group": "board",
+   "how": "down",
+   "measured": 142.77734627195358,
+   "per_square": 80,
+   "phone_changed": 0.0096,
+   "phone_diff": 0.0279,
+   "rebuild_error": null,
+   "size": [
+    160,
+    80
+   ],
+   "squares": [
+    2,
+    1
+   ],
+   "sure": 0.59
+  },
+  "wide/pastry_case_h2.png": {
+   "before": [
+    256,
+    128
+   ],
+   "group": "board",
+   "how": "down",
+   "measured": 124.750290688017,
+   "per_square": 80,
+   "phone_changed": 0.0167,
+   "phone_diff": 0.0335,
+   "rebuild_error": null,
+   "size": [
+    160,
+    80
+   ],
+   "squares": [
+    2,
+    1
+   ],
+   "sure": 0.58
+  },
+  "wide/pastry_case_v1.png": {
+   "before": [
+    128,
+    256
+   ],
+   "group": "board",
+   "how": "down",
+   "measured": 92.74409582511868,
+   "per_square": 80,
+   "phone_changed": 0.0043,
+   "phone_diff": 0.0398,
+   "rebuild_error": null,
+   "size": [
+    80,
+    160
+   ],
+   "squares": [
+    1,
+    2
+   ],
+   "sure": 0.64
+  },
+  "wide/pastry_case_v2.png": {
+   "before": [
+    128,
+    256
+   ],
+   "group": "board",
+   "how": "down",
+   "measured": 89.85538305544286,
+   "per_square": 80,
+   "phone_changed": 0.002,
+   "phone_diff": 0.0354,
+   "rebuild_error": null,
+   "size": [
+    80,
+    160
+   ],
+   "squares": [
+    1,
+    2
+   ],
+   "sure": 0.59
+  },
   "wide/piano.png": {
    "before": [
     256,
@@ -18401,6 +19677,116 @@
     2
    ],
    "sure": 0.51
+  },
+  "wide/praline_counter.png": {
+   "before": [
+    256,
+    128
+   ],
+   "group": "board",
+   "how": "down",
+   "measured": 115.28798720376753,
+   "per_square": 80,
+   "phone_changed": 0.0006,
+   "phone_diff": 0.0285,
+   "rebuild_error": null,
+   "size": [
+    160,
+    80
+   ],
+   "squares": [
+    2,
+    1
+   ],
+   "sure": 0.59
+  },
+  "wide/praline_counter_h1.png": {
+   "before": [
+    256,
+    128
+   ],
+   "group": "board",
+   "how": "down",
+   "measured": 115.28798720376753,
+   "per_square": 80,
+   "phone_changed": 0.0006,
+   "phone_diff": 0.0285,
+   "rebuild_error": null,
+   "size": [
+    160,
+    80
+   ],
+   "squares": [
+    2,
+    1
+   ],
+   "sure": 0.59
+  },
+  "wide/praline_counter_h2.png": {
+   "before": [
+    256,
+    128
+   ],
+   "group": "board",
+   "how": "down",
+   "measured": 121.14957416650367,
+   "per_square": 80,
+   "phone_changed": 0.0083,
+   "phone_diff": 0.0331,
+   "rebuild_error": null,
+   "size": [
+    160,
+    80
+   ],
+   "squares": [
+    2,
+    1
+   ],
+   "sure": 0.6
+  },
+  "wide/praline_counter_v1.png": {
+   "before": [
+    128,
+    256
+   ],
+   "group": "board",
+   "how": "down",
+   "measured": 88.7290048089076,
+   "per_square": 80,
+   "phone_changed": 0.0021,
+   "phone_diff": 0.0303,
+   "rebuild_error": null,
+   "size": [
+    80,
+    160
+   ],
+   "squares": [
+    1,
+    2
+   ],
+   "sure": 0.65
+  },
+  "wide/praline_counter_v2.png": {
+   "before": [
+    128,
+    256
+   ],
+   "group": "board",
+   "how": "down",
+   "measured": 94.06759621860267,
+   "per_square": 80,
+   "phone_changed": 0.0245,
+   "phone_diff": 0.0462,
+   "rebuild_error": null,
+   "size": [
+    80,
+    160
+   ],
+   "squares": [
+    1,
+    2
+   ],
+   "sure": 0.62
   },
   "wide/raft.png": {
    "before": [
@@ -19470,6 +20856,226 @@
     2
    ],
    "sure": 0.58
+  },
+  "wide/serving_counter.png": {
+   "before": [
+    256,
+    128
+   ],
+   "group": "board",
+   "how": "down",
+   "measured": 128.86618314601097,
+   "per_square": 80,
+   "phone_changed": 0.0025,
+   "phone_diff": 0.0269,
+   "rebuild_error": null,
+   "size": [
+    160,
+    80
+   ],
+   "squares": [
+    2,
+    1
+   ],
+   "sure": 0.65
+  },
+  "wide/serving_counter_h1.png": {
+   "before": [
+    256,
+    128
+   ],
+   "group": "board",
+   "how": "down",
+   "measured": 128.86618314601097,
+   "per_square": 80,
+   "phone_changed": 0.0025,
+   "phone_diff": 0.0269,
+   "rebuild_error": null,
+   "size": [
+    160,
+    80
+   ],
+   "squares": [
+    2,
+    1
+   ],
+   "sure": 0.65
+  },
+  "wide/serving_counter_h2.png": {
+   "before": [
+    256,
+    128
+   ],
+   "group": "board",
+   "how": "down",
+   "measured": 134.92341676119634,
+   "per_square": 80,
+   "phone_changed": 0.0057,
+   "phone_diff": 0.0291,
+   "rebuild_error": null,
+   "size": [
+    160,
+    80
+   ],
+   "squares": [
+    2,
+    1
+   ],
+   "sure": 0.65
+  },
+  "wide/serving_counter_v1.png": {
+   "before": [
+    128,
+    256
+   ],
+   "group": "board",
+   "how": "down",
+   "measured": 96.74721161465531,
+   "per_square": 80,
+   "phone_changed": 0.0174,
+   "phone_diff": 0.0446,
+   "rebuild_error": null,
+   "size": [
+    80,
+    160
+   ],
+   "squares": [
+    1,
+    2
+   ],
+   "sure": 0.68
+  },
+  "wide/serving_counter_v2.png": {
+   "before": [
+    128,
+    256
+   ],
+   "group": "board",
+   "how": "down",
+   "measured": 97.87121955009795,
+   "per_square": 80,
+   "phone_changed": 0.0161,
+   "phone_diff": 0.0423,
+   "rebuild_error": null,
+   "size": [
+    80,
+    160
+   ],
+   "squares": [
+    1,
+    2
+   ],
+   "sure": 0.67
+  },
+  "wide/shop_counter.png": {
+   "before": [
+    256,
+    128
+   ],
+   "group": "board",
+   "how": "down",
+   "measured": 145.02574038966713,
+   "per_square": 80,
+   "phone_changed": 0.0004,
+   "phone_diff": 0.0194,
+   "rebuild_error": null,
+   "size": [
+    160,
+    80
+   ],
+   "squares": [
+    2,
+    1
+   ],
+   "sure": 0.56
+  },
+  "wide/shop_counter_h1.png": {
+   "before": [
+    256,
+    128
+   ],
+   "group": "board",
+   "how": "down",
+   "measured": 145.02574038966713,
+   "per_square": 80,
+   "phone_changed": 0.0004,
+   "phone_diff": 0.0194,
+   "rebuild_error": null,
+   "size": [
+    160,
+    80
+   ],
+   "squares": [
+    2,
+    1
+   ],
+   "sure": 0.56
+  },
+  "wide/shop_counter_h2.png": {
+   "before": [
+    256,
+    128
+   ],
+   "group": "board",
+   "how": "down",
+   "measured": 141.05079039700598,
+   "per_square": 80,
+   "phone_changed": 0.0004,
+   "phone_diff": 0.0207,
+   "rebuild_error": null,
+   "size": [
+    160,
+    80
+   ],
+   "squares": [
+    2,
+    1
+   ],
+   "sure": 0.57
+  },
+  "wide/shop_counter_v1.png": {
+   "before": [
+    128,
+    256
+   ],
+   "group": "board",
+   "how": "down",
+   "measured": 89.59773792785597,
+   "per_square": 80,
+   "phone_changed": 0.0018,
+   "phone_diff": 0.023,
+   "rebuild_error": null,
+   "size": [
+    80,
+    160
+   ],
+   "squares": [
+    1,
+    2
+   ],
+   "sure": 0.63
+  },
+  "wide/shop_counter_v2.png": {
+   "before": [
+    128,
+    256
+   ],
+   "group": "board",
+   "how": "down",
+   "measured": 93.58523684519844,
+   "per_square": 80,
+   "phone_changed": 0.0095,
+   "phone_diff": 0.028,
+   "rebuild_error": null,
+   "size": [
+    80,
+    160
+   ],
+   "squares": [
+    1,
+    2
+   ],
+   "sure": 0.61
   },
   "wide/ski_rack.png": {
    "before": [
@@ -20807,6 +22413,116 @@
    ],
    "sure": 0.6
   },
+  "wide/toy_counter.png": {
+   "before": [
+    256,
+    128
+   ],
+   "group": "board",
+   "how": "down",
+   "measured": 116.98364005313675,
+   "per_square": 80,
+   "phone_changed": 0.0027,
+   "phone_diff": 0.0248,
+   "rebuild_error": null,
+   "size": [
+    160,
+    80
+   ],
+   "squares": [
+    2,
+    1
+   ],
+   "sure": 0.3
+  },
+  "wide/toy_counter_h1.png": {
+   "before": [
+    256,
+    128
+   ],
+   "group": "board",
+   "how": "down",
+   "measured": 116.98364005313675,
+   "per_square": 80,
+   "phone_changed": 0.0027,
+   "phone_diff": 0.0248,
+   "rebuild_error": null,
+   "size": [
+    160,
+    80
+   ],
+   "squares": [
+    2,
+    1
+   ],
+   "sure": 0.3
+  },
+  "wide/toy_counter_h2.png": {
+   "before": [
+    256,
+    128
+   ],
+   "group": "board",
+   "how": "down",
+   "measured": 113.15287554788154,
+   "per_square": 80,
+   "phone_changed": 0.0087,
+   "phone_diff": 0.0354,
+   "rebuild_error": null,
+   "size": [
+    160,
+    80
+   ],
+   "squares": [
+    2,
+    1
+   ],
+   "sure": 0.28
+  },
+  "wide/toy_counter_v1.png": {
+   "before": [
+    128,
+    256
+   ],
+   "group": "board",
+   "how": "down",
+   "measured": 120.6850284467306,
+   "per_square": 80,
+   "phone_changed": 0.0043,
+   "phone_diff": 0.0224,
+   "rebuild_error": null,
+   "size": [
+    80,
+    160
+   ],
+   "squares": [
+    1,
+    2
+   ],
+   "sure": 0.33
+  },
+  "wide/toy_counter_v2.png": {
+   "before": [
+    128,
+    256
+   ],
+   "group": "board",
+   "how": "down",
+   "measured": 110.7885116591415,
+   "per_square": 80,
+   "phone_changed": 0.0154,
+   "phone_diff": 0.0292,
+   "rebuild_error": null,
+   "size": [
+    80,
+    160
+   ],
+   "squares": [
+    1,
+    2
+   ],
+   "sure": 0.36
+  },
   "wide/tractor.png": {
    "before": [
     256,
@@ -21295,6 +23011,116 @@
     2
    ],
    "sure": 0.44
+  },
+  "wide/vanity_unit.png": {
+   "before": [
+    256,
+    128
+   ],
+   "group": "board",
+   "how": "down",
+   "measured": 118.70707202292749,
+   "per_square": 80,
+   "phone_changed": 0.0079,
+   "phone_diff": 0.027,
+   "rebuild_error": null,
+   "size": [
+    160,
+    80
+   ],
+   "squares": [
+    2,
+    1
+   ],
+   "sure": 0.59
+  },
+  "wide/vanity_unit_h1.png": {
+   "before": [
+    256,
+    128
+   ],
+   "group": "board",
+   "how": "down",
+   "measured": 118.70707202292749,
+   "per_square": 80,
+   "phone_changed": 0.0079,
+   "phone_diff": 0.027,
+   "rebuild_error": null,
+   "size": [
+    160,
+    80
+   ],
+   "squares": [
+    2,
+    1
+   ],
+   "sure": 0.59
+  },
+  "wide/vanity_unit_h2.png": {
+   "before": [
+    256,
+    128
+   ],
+   "group": "board",
+   "how": "down",
+   "measured": 112.21252371916508,
+   "per_square": 80,
+   "phone_changed": 0.0028,
+   "phone_diff": 0.0194,
+   "rebuild_error": null,
+   "size": [
+    160,
+    80
+   ],
+   "squares": [
+    2,
+    1
+   ],
+   "sure": 0.57
+  },
+  "wide/vanity_unit_v1.png": {
+   "before": [
+    128,
+    256
+   ],
+   "group": "board",
+   "how": "down",
+   "measured": 91.4919657952655,
+   "per_square": 80,
+   "phone_changed": 0.027,
+   "phone_diff": 0.0306,
+   "rebuild_error": null,
+   "size": [
+    80,
+    160
+   ],
+   "squares": [
+    1,
+    2
+   ],
+   "sure": 0.57
+  },
+  "wide/vanity_unit_v2.png": {
+   "before": [
+    128,
+    256
+   ],
+   "group": "board",
+   "how": "down",
+   "measured": 88.45122615241296,
+   "per_square": 80,
+   "phone_changed": 0.0094,
+   "phone_diff": 0.0264,
+   "rebuild_error": null,
+   "size": [
+    80,
+    160
+   ],
+   "squares": [
+    1,
+    2
+   ],
+   "sure": 0.56
   },
   "wide/volleyball_net.png": {
    "before": [
@@ -22026,6 +23852,116 @@
     2
    ],
    "sure": 0.62
+  },
+  "wide/wrapping_table.png": {
+   "before": [
+    256,
+    128
+   ],
+   "group": "board",
+   "how": "down",
+   "measured": 130.57605172607484,
+   "per_square": 80,
+   "phone_changed": 0.0019,
+   "phone_diff": 0.0177,
+   "rebuild_error": null,
+   "size": [
+    160,
+    80
+   ],
+   "squares": [
+    2,
+    1
+   ],
+   "sure": 0.49
+  },
+  "wide/wrapping_table_h1.png": {
+   "before": [
+    256,
+    128
+   ],
+   "group": "board",
+   "how": "down",
+   "measured": 130.57605172607484,
+   "per_square": 80,
+   "phone_changed": 0.0019,
+   "phone_diff": 0.0177,
+   "rebuild_error": null,
+   "size": [
+    160,
+    80
+   ],
+   "squares": [
+    2,
+    1
+   ],
+   "sure": 0.49
+  },
+  "wide/wrapping_table_h2.png": {
+   "before": [
+    256,
+    128
+   ],
+   "group": "board",
+   "how": "down",
+   "measured": 119.686269530382,
+   "per_square": 80,
+   "phone_changed": 0.0003,
+   "phone_diff": 0.0142,
+   "rebuild_error": null,
+   "size": [
+    160,
+    80
+   ],
+   "squares": [
+    2,
+    1
+   ],
+   "sure": 0.49
+  },
+  "wide/wrapping_table_v1.png": {
+   "before": [
+    128,
+    256
+   ],
+   "group": "board",
+   "how": "down",
+   "measured": 92.8685039241601,
+   "per_square": 80,
+   "phone_changed": 0.0343,
+   "phone_diff": 0.0411,
+   "rebuild_error": null,
+   "size": [
+    80,
+    160
+   ],
+   "squares": [
+    1,
+    2
+   ],
+   "sure": 0.51
+  },
+  "wide/wrapping_table_v2.png": {
+   "before": [
+    128,
+    256
+   ],
+   "group": "board",
+   "how": "down",
+   "measured": 90.10124942695182,
+   "per_square": 80,
+   "phone_changed": 0.0068,
+   "phone_diff": 0.0331,
+   "rebuild_error": null,
+   "size": [
+    80,
+    160
+   ],
+   "squares": [
+    1,
+    2
+   ],
+   "sure": 0.47
   }
  },
  "keep_up_to": 84,

@@ -55,6 +55,11 @@ class CastMember {
     Stays.animalPlaces => !area.indoor || area.animals,
     Stays.outdoors => !area.indoor,
   };
+
+  /// Whether they may be on an object of [kind] (GEN-071 as amended on
+  /// 2026-12-05, "Never on any"): the reindeer and Frosty are on no
+  /// vehicle ([KindSpec.vehicle]), the sleigh and the toboggan included.
+  bool mayBeOn(KindSpec kind) => stays == Stays.anywhere || !kind.vehicle;
   final String id;
   final String name;
 
@@ -110,7 +115,7 @@ const List<SettingDef> christmasSettings = <SettingDef>[
       AreaSpec('Bedroom', 'brcyzh', must: 'b', grid: 1),
       AreaSpec('Kitchen', 'ctsodw5j', must: 'owj', grid: 0),
       AreaSpec('Hall', 'rxhz2v8'),
-      AreaSpec('Pantry', 'sw1yek', must: 'sek', grid: 0),
+      AreaSpec('Pantry', 's41yek', must: 'sek', grid: 0),
       AreaSpec('Porch', 'cnlv50', indoor: false, grid: 0),
       AreaSpec('Snowy Yard', 'nlgp0m67', indoor: false, grid: 0),
     ],
@@ -149,6 +154,10 @@ const List<SettingDef> christmasSettings = <SettingDef>[
       KindSpec('7', 'sledge', sit: true),
       KindSpec('j', 'kitchen worktop', sit: false, shape: Shape.two),
       KindSpec('8', 'bookshelf', sit: false),
+      // Drawn on 2026-12-05 (input/new26, docs/Art.md 12.49; room audit,
+      // owner, "Approve all"; the sheets "Cut all"):
+      // the Pantry's larder shelves in place of the kitchen corner counter.
+      KindSpec('4', 'larder shelves', sit: false, shape: Shape.two),
     ],
     <String>[],
     christmas: true,
@@ -160,7 +169,7 @@ const List<SettingDef> christmasSettings = <SettingDef>[
     <AreaSpec>[
       AreaSpec('Toy Bench', 'wukbo3', must: 'w', grid: 0),
       AreaSpec('Paint Room', 'ubjwo34', must: 'j', grid: 0),
-      AreaSpec('Wrapping Room', 'tukrpbo', must: 'k', grid: 1),
+      AreaSpec('Wrapping Room', 'tukrpbo6', must: '6', grid: 1),
       AreaSpec('Store Room', 'skqyhm'),
       // The mail sacks in place of Santa's toy sack (room audit, owner
       // 2026-12-05, "Approve all").
@@ -205,6 +214,10 @@ const List<SettingDef> christmasSettings = <SettingDef>[
       // Drawn for the trains' Luggage Car; in the Mail Room since
       // 2026-12-05 (room audit).
       KindSpec('5', 'mail sacks', sit: true, shape: Shape.two),
+      // Drawn on 2026-12-05 (input/new26, docs/Art.md 12.49; room audit,
+      // owner, "Approve all"; the sheets "Cut all"):
+      // the Wrapping Room's must.
+      KindSpec('6', 'wrapping table', sit: false, shape: Shape.two),
     ],
     <String>[],
     christmas: true,
@@ -224,8 +237,9 @@ const List<SettingDef> christmasSettings = <SettingDef>[
       ),
       AreaSpec('Hay Loft', 'hqasz', must: 'h', animals: true),
       // No shop rail of coats in the Tack Room (room audit, owner
-      // 2026-12-05; a saddle rack waits for its drawing).
-      AreaSpec('Tack Room', 'uqbvw', animals: true),
+      // 2026-12-05); the saddle rack its must since its drawing came the
+      // same day (input/new26).
+      AreaSpec('Tack Room', 'uqbvw0', must: '0', animals: true),
       AreaSpec('Sleigh Shed', 'gqapjku', must: 'g', animals: true),
       AreaSpec(
         'Paddock',
@@ -269,6 +283,10 @@ const List<SettingDef> christmasSettings = <SettingDef>[
       KindSpec('c', 'snow bank', sit: false, shape: Shape.two),
       // Drawn lying on 2026-12-03 (input/new17), out of `awaited`.
       KindSpec('z', 'feed bin', sit: false, shape: Shape.two),
+      // Drawn on 2026-12-05 (input/new26, docs/Art.md 12.49; room audit,
+      // owner, "Approve all"; the sheets "Cut all"):
+      // the Tack Room's must.
+      KindSpec('0', 'saddle rack', sit: false),
     ],
     <String>[],
     christmas: true,
@@ -280,11 +298,13 @@ const List<SettingDef> christmasSettings = <SettingDef>[
     <AreaSpec>[
       AreaSpec('Market', 'ymlq4hw', must: 'y', indoor: false),
       AreaSpec('Square', 'xjlmw6ig', indoor: false),
-      // The museum case left the Bakery (room audit, owner 2026-12-05; the
-      // stove stays its must until a bread oven is drawn); the Post Office
-      // has the mail sacks for Santa's toy sack, the Inn the bar counter
-      // for the bakery counter.
-      AreaSpec('Bakery', 'tcsouzh6', must: 'ouz'),
+      // The museum case left the Bakery (room audit, owner 2026-12-05);
+      // since their drawings came the same day (input/new26) the bread oven
+      // is its must in place of the stove, the pastry case in place of the
+      // long table and the kitchen corner counter, the bread rack in place
+      // of the pantry shelf. The Post Office has the mail sacks for Santa's
+      // toy sack, the Inn the bar counter for the bakery counter.
+      AreaSpec('Bakery', 'tcsouz6', must: 'ouz'),
       AreaSpec('Post Office', 'd3we65', must: 'e'),
       AreaSpec('Ice Rink', 'jn892', indoor: false),
       AreaSpec('Snowy Lane', 'nlgpi047j', indoor: false),
@@ -301,8 +321,10 @@ const List<SettingDef> christmasSettings = <SettingDef>[
       KindSpec('j', 'sledge', sit: true),
       KindSpec('t', 'table', sit: false),
       KindSpec('c', 'chair', sit: true),
-      KindSpec('s', 'shelf', sit: false),
-      KindSpec('o', 'stove', sit: false),
+      // Drawn on 2026-12-05 (input/new26), each with the code of what it
+      // replaced in the Bakery: the place's 36 codes are all in use.
+      KindSpec('s', 'bread rack', sit: false),
+      KindSpec('o', 'bread oven', sit: false),
       KindSpec('d', 'desk', sit: false),
       // Drawn for the trains; in the Inn since 2026-12-05 (room audit).
       KindSpec('k', 'bar counter', sit: false, shape: Shape.two),
@@ -318,7 +340,7 @@ const List<SettingDef> christmasSettings = <SettingDef>[
       KindSpec('i', 'hedge', sit: false, shape: Shape.two, also: Shape.ell),
       KindSpec('v', 'long sofa', sit: true, shape: Shape.three),
       KindSpec('w', 'long bench', sit: true, shape: Shape.three),
-      KindSpec('z', 'corner counter', sit: false, shape: Shape.ell),
+      KindSpec('z', 'pastry case', sit: false, shape: Shape.two),
       KindSpec('0', 'log pile', sit: false, shape: Shape.three),
       KindSpec('1', 'piano', sit: false, shape: Shape.two),
       // Drawn for the trains; in the Post Office since 2026-12-05.
@@ -351,14 +373,17 @@ const List<SettingDef> christmasSettings = <SettingDef>[
       // No museum display case in the Toy Shop (owner, 2026-12-05, problem
       // 85: "The museum display case for the toy store still doesn't make
       // sense"; ruled "Out now + toy counter"): the service counter is its
-      // must until the toy counter is drawn (TODO 244).
-      AreaSpec('Toy Shop', 'taogqp', must: 'g'),
+      // must until the toy counter is drawn (TODO 244). Since it came
+      // (input/new26, 2026-12-05) the toy counter is its must, with a toy
+      // shelf.
+      AreaSpec('Toy Shop', 'taovqpy', must: 'v'),
       // No old stove, museum case or bread counter in the Chocolate Shop
       // (owner, 2026-12-05, problems 82 to 84): the service counter (its
       // must), stools and a long rug, all drawn, until the shop's own
       // drawings come (praline counter, sweet-jar shelf, chocolate
-      // fountain; docs/Settings.md).
-      AreaSpec('Chocolate Shop', 'theog0p', must: 'g'),
+      // fountain; docs/Settings.md). They came the same day (input/new26):
+      // the praline counter is its must.
+      AreaSpec('Chocolate Shop', 'theoz0p45', must: 'z'),
       AreaSpec('Snowy Park', 'nibjkw1', indoor: false),
       AreaSpec('Carol Hall', 'hrfkp2', must: 'k'),
     ],
@@ -375,7 +400,6 @@ const List<SettingDef> christmasSettings = <SettingDef>[
       KindSpec('r', 'rug', sit: true),
       KindSpec('p', 'long rug', sit: true, shape: Shape.three),
       KindSpec('q', 'bookcase', sit: false, shape: Shape.two),
-      KindSpec('g', 'service counter', sit: false, shape: Shape.two),
       KindSpec('n', 'snow pile', sit: false),
       KindSpec('u', 'clock', sit: false),
       KindSpec('w', 'hedge', sit: false, shape: Shape.two, also: Shape.ell),
@@ -391,6 +415,14 @@ const List<SettingDef> christmasSettings = <SettingDef>[
       KindSpec('2', 'piano', sit: false, shape: Shape.two),
       // Drawn for the Lobby; in the Town Hall since 2026-12-05.
       KindSpec('3', 'reception desk', sit: false, shape: Shape.two),
+      // Drawn on 2026-12-05 (input/new26, docs/Art.md 12.49; room audit,
+      // owner, "Approve all"; the sheets "Cut all"):
+      // the shops' own objects.
+      KindSpec('v', 'toy counter', sit: false, shape: Shape.two),
+      KindSpec('y', 'toy shelf', sit: false),
+      KindSpec('z', 'praline counter', sit: false, shape: Shape.two),
+      KindSpec('4', 'sweet jar shelf', sit: false),
+      KindSpec('5', 'chocolate fountain', sit: false),
     ],
     <String>[],
     christmas: true,
@@ -411,7 +443,7 @@ const List<SettingDef> christmasSettings = <SettingDef>[
       // 2026-12-05, problem 83) until a coffee bar is drawn; the trunk
       // stack in place of the trunk, a look-alike of the suitcase (room
       // audit, owner 2026-12-05).
-      AreaSpec('Coffee House', 'diovh01', must: 'dh'),
+      AreaSpec('Coffee House', 'diovw01z3', must: 'dw'),
       AreaSpec('Rooftop Garden', 'nbfgy0q', indoor: false),
       AreaSpec('Station Hall', 'r25qh4'),
     ],
@@ -449,6 +481,13 @@ const List<SettingDef> christmasSettings = <SettingDef>[
       KindSpec('m', 'ice sculpture', sit: false, shape: Shape.two),
       // Drawn lying on 2026-12-03 (input/new17), out of `awaited`.
       KindSpec('j', 'toboggan', sit: true, shape: Shape.two),
+      // Drawn on 2026-12-05 (input/new26, docs/Art.md 12.49; room audit,
+      // owner, "Approve all"; the sheets "Cut all"):
+      // the Coffee House's coffee bar (its must, in place of the service
+      // counter), coffee sacks (one can be on them) and a cake stand.
+      KindSpec('w', 'coffee bar', sit: false, shape: Shape.two),
+      KindSpec('z', 'coffee sacks', sit: true),
+      KindSpec('3', 'cake stand', sit: false),
     ],
     <String>[],
     christmas: true,
@@ -652,7 +691,7 @@ const List<SettingDef> christmasSettings = <SettingDef>[
       AreaSpec('Frozen Pond', 'deiqfm', must: 'eiq', indoor: false),
       AreaSpec('Snowy Path', 'npbhla', indoor: false),
       AreaSpec('Sledge Hill', 'fdbavxhu', must: 'f', indoor: false),
-      AreaSpec('Cafe', 'tckorj', must: 'tkor'),
+      AreaSpec('Cafe', 'tckoyj', must: 'tkoy'),
     ],
     <KindSpec>[
       KindSpec('n', 'bench', sit: true),
@@ -675,12 +714,15 @@ const List<SettingDef> christmasSettings = <SettingDef>[
       KindSpec('c', 'chair', sit: true),
       KindSpec('k', 'counter', sit: false, shape: Shape.two),
       KindSpec('o', 'long table', sit: false, shape: Shape.two),
-      KindSpec('r', 'corner counter', sit: false, shape: Shape.ell),
       KindSpec('j', 'corner bench', sit: true, shape: Shape.ell),
       // Drawn on 2026-12-02 night (docs/Art.md 12.25), out of `awaited`.
       KindSpec('m', 'snow bank', sit: false, shape: Shape.two),
       // Drawn lying on 2026-12-03 (input/new17), out of `awaited`.
       KindSpec('u', 'toboggan', sit: true, shape: Shape.two),
+      // Drawn on 2026-12-05 (input/new26, docs/Art.md 12.49; room audit,
+      // owner, "Approve all"; the sheets "Cut all"):
+      // the Cafe's counter in place of the kitchen corner counter.
+      KindSpec('y', 'corner cafe counter', sit: false, shape: Shape.ell),
     ],
     <String>[],
     christmas: true,
@@ -716,7 +758,6 @@ const List<SettingDef> christmasSettings = <SettingDef>[
       KindSpec('a', 'clothes rack', sit: false, shape: Shape.two),
       KindSpec('w', 'piano', sit: false, shape: Shape.two),
       KindSpec('l', 'long table', sit: false, shape: Shape.two),
-      KindSpec('u', 'counter', sit: false, shape: Shape.two),
       KindSpec('n', 'bench', sit: true),
       KindSpec('x', 'pine tree', sit: false),
       KindSpec('y', 'snow pile', sit: false),
@@ -724,6 +765,10 @@ const List<SettingDef> christmasSettings = <SettingDef>[
       KindSpec('i', 'bin', sit: false),
       KindSpec('h', 'hedge', sit: false, shape: Shape.two, also: Shape.ell),
       KindSpec('f', 'fence', sit: false, shape: Shape.three),
+      // Drawn on 2026-12-05 (input/new26, docs/Art.md 12.49; room audit,
+      // owner, "Approve all"; the sheets "Cut all"):
+      // the Canteen's must in place of the bakery counter.
+      KindSpec('u', 'serving counter', sit: false, shape: Shape.two),
     ],
     <String>[],
     christmas: true,

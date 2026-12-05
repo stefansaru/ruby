@@ -600,8 +600,8 @@ const Map<String, String> esLessons = <String, String>{
       'Casillas de cruce',
   'Crossing squares: where nobody else can be':
       'Casillas de cruce: donde no puede estar nadie más',
-  '{C} was on a rug. There is one.':
-      '{C} estaba sobre una alfombra. Solo hay una.',
+  '{C} was on the rug. It is in the Bedroom, so {C} was in the Bedroom.':
+      '{C} estaba sobre la alfombra. Está en el Dormitorio, así que {C} estaba en el Dormitorio.',
   'Two chairs':
       'Dos sillas',
   '{A} was on a chair. The two chairs are in different rows and different columns.':

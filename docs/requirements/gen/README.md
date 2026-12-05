@@ -89,3 +89,9 @@ Conventions:
 | [GEN-070](GEN-070.md) | In Cats mode a cat is only on what a cat can be on, and never in the water |
 | [GEN-071](GEN-071.md) | In Christmas mode the reindeer stay out of people's buildings and Frosty never goes indoors |
 | [GEN-072](GEN-072.md) | Furniture comes in groups: a table with a chair, a desk with a chair, a sofa with a rug or an armchair |
+| [GEN-073](GEN-073.md) | In Cats mode a cat also sits on furniture tops that block for people |
+| [GEN-074](GEN-074.md) | The one object of its kind takes the definite article |
+| [GEN-075](GEN-075.md) | The solved line says who, the find, its area, and the object on the find's square |
+| [GEN-076](GEN-076.md) | An area named after a plant drawn in it reads as its garden |
+| [GEN-077](GEN-077.md) | People sit only at the back of a tractor; a cat is on either square |
+| [GEN-078](GEN-078.md) | A person is in a vehicle and a cat on it; the card of an object speaks of the mode in play |

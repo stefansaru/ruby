@@ -87,17 +87,28 @@ mixin EsCommon on WordingBase, EsNames {
   /// **silla**". A plural name has no "ningunos": it keeps "unos" after a
   /// preposition ("no estaba junto a unos **juncos**") and stands [bare]
   /// after a verb ("no podía ver **juncos**").
+  ///
+  /// "la **silla**" when the case has only one, denied or not (GEN-074;
+  /// owner, 2026-12-05; agent draft, TODO 142); [a] after "a", joined to
+  /// the article: "junto al **coche**". [have] after "tener": denied, it
+  /// keeps "ninguna", as the English keeps "has **no** rug".
   String aObject(
     CaseDef c,
     int kind, {
     bool denied = false,
     bool bare = false,
+    bool a = false,
+    bool have = false,
   }) {
     final n = objectOf(c, kind);
     final marked = '**${objectMark(c.kinds[kind], n.word)}**';
-    if (!denied) return '${n.un} $marked';
-    if (n.plural) return bare ? marked : '${n.un} $marked';
-    return '${n.ningun} $marked';
+    if (onlyOne(c, kind) && !(have && denied)) {
+      return '${a ? n.al : n.el} $marked';
+    }
+    final to = a ? 'a ' : '';
+    if (!denied) return '$to${n.un} $marked';
+    if (n.plural) return bare ? marked : '$to${n.un} $marked';
+    return '$to${n.ningun} $marked';
   }
 
   /// "en la **Cocina**", "en el **Aula**", "en **Primera clase**".
@@ -152,6 +163,7 @@ mixin EsStatements on WordingBase, EsNames, EsCommon {
     bool neg = false,
     bool plural = false,
     bool now = false,
+    Mode mode = Mode.detective,
   }) {
     final n = plural ? 'n' : '';
     final no = neg ? '**no** ' : '';
@@ -163,7 +175,14 @@ mixin EsStatements on WordingBase, EsNames, EsCommon {
         : '';
     switch (t) {
       case Not(:final CellTest inner):
-        return phrase(c, inner, neg: !neg, plural: plural, now: now);
+        return phrase(
+          c,
+          inner,
+          neg: !neg,
+          plural: plural,
+          now: now,
+          mode: mode,
+        );
       case InArea(:final Set<int> areas):
         // "en la Cocina", "en la Cocina o en el Pasillo"; denied, "no
         // estaba en la Cocina ni en el Pasillo".
@@ -172,14 +191,18 @@ mixin EsStatements on WordingBase, EsNames, EsCommon {
         // Of a square: "tiene una **silla**", "**no** tiene ninguna
         // **silla**".
         if (now) {
-          return '$had ${aObject(c, kind, denied: neg, bare: true)}';
+          return '$had ${aObject(c, kind, denied: neg, bare: true, have: true)}';
         }
-        final on = esInKinds.contains(c.kinds[kind].name) ? 'en' : 'sobre';
+        final on =
+            (esInKinds.contains(c.kinds[kind].name) ||
+                insideVehicle(c, kind, mode))
+            ? 'en'
+            : 'sobre';
         return '$was ${term('on', on)} ${aObject(c, kind, denied: neg)}';
       case BesideKind(:final int kind, :final int? exactly):
         if (exactly == null) {
-          return '$was ${term('beside', 'junto a')} '
-              '${aObject(c, kind, denied: neg)}';
+          return '$was ${term('beside', 'junto')} '
+              '${aObject(c, kind, denied: neg, a: true)}';
         }
         // "tenía una mesa en exactamente 2 lados".
         final sides = term('sides', exactly == 1 ? 'lado' : 'lados');
@@ -208,8 +231,8 @@ mixin EsStatements on WordingBase, EsNames, EsCommon {
       case Sees(:final int kind):
         // Of a square: "**no** tiene **vista** a ninguna **fuente**".
         if (now) {
-          return '$had **${term('see', 'vista')}** a '
-              '${aObject(c, kind, denied: neg)}';
+          return '$had **${term('see', 'vista')}** '
+              '${aObject(c, kind, denied: neg, a: true)}';
         }
         return '${no}podía$n **${term('see', 'ver')}** '
             '${aObject(c, kind, denied: neg, bare: true)}';
@@ -221,12 +244,12 @@ mixin EsStatements on WordingBase, EsNames, EsCommon {
         // ella." ("sin estar", not "pero no estaba": it reads right
         // after "Ningún hombre" and "Nadie excepto él" too.)
         final line = term('line', row ? 'fila' : 'columna');
-        final notOn = c.kinds[k].canOccupy && !neg && !now
+        final notOn = c.canBeOnKind(k) && !neg && !now
             ? ', **sin** estar '
-                  '${esInKinds.contains(c.kinds[k].name) ? 'en' : 'sobre'} '
+                  '${(esInKinds.contains(c.kinds[k].name) || insideVehicle(c, k, mode)) ? 'en' : 'sobre'} '
                   '${_ello(objectOf(c, k))}'
             : '';
-        return '$had ${aObject(c, k, denied: neg, bare: true)} '
+        return '$had ${aObject(c, k, denied: neg, bare: true, have: true)} '
             'en su **$line**$notOn';
     }
   }
@@ -326,7 +349,7 @@ mixin EsStatements on WordingBase, EsNames, EsCommon {
     String unit(int n, String one, String many) => '$n ${n == 1 ? one : many}';
     switch (clue) {
       case Is(:final CellTest test):
-        return '${cap(phrase(c, test))}.';
+        return '${cap(phrase(c, test, mode: mode))}.';
       case Rel(
         :final int other,
         :final RelKind kind,
@@ -410,35 +433,35 @@ mixin EsStatements on WordingBase, EsNames, EsCommon {
         final only = switch (cast) {
           EsCast.people =>
             'Era la **${term('only', 'única')}** persona que '
-                '${phrase(c, test)}',
+                '${phrase(c, test, mode: mode)}',
           // "de todos los gatos": the only one of all, males too (review,
           // 2026-12-04).
           EsCast.cats =>
             'Era ${female ? 'la' : 'el'} $unique de todos los gatos que '
-                '${phrase(c, test)}',
+                '${phrase(c, test, mode: mode)}',
           EsCast.christmas =>
             'Era ${female ? 'la' : 'el'} $unique de todos los amigos que '
-                '${phrase(c, test)}',
+                '${phrase(c, test, mode: mode)}',
         };
-        return '$only; $thing ${phrase(c, test, neg: true)}.';
+        return '$only; $thing ${phrase(c, test, neg: true, mode: mode)}.';
       case AllOthers(:final CellTest test):
         // "Everyone except her was not in the Kitchen" is "Nobody except
         // her was in the Kitchen".
         if (test case Not(:final CellTest inner)) {
           return '**${term('except', 'Nadie excepto')}** $el '
-              '${phrase(c, inner)}, y $thing **tampoco**.';
+              '${phrase(c, inner, mode: mode)}, y $thing **tampoco**.';
         }
         return '**${term('except', 'Todos excepto')}** $el, y también '
-            '$thing, ${phrase(c, test, plural: true)}.';
+            '$thing, ${phrase(c, test, plural: true, mode: mode)}.';
       case Count(:final CellTest test, :final int count):
         // "Exactly 0 people were ..." is "Nobody was ...".
         if (count == 0 && test is! Not) {
-          return '**${term('general', 'Nadie')}** ${phrase(c, test)}, y '
+          return '**${term('general', 'Nadie')}** ${phrase(c, test, mode: mode)}, y '
               '$thing **tampoco**.';
         }
         final they =
             'Contando $thing, ${term('general', 'exactamente')} **$count**';
-        return '$they ${phrase(c, test, plural: count != 1)}.';
+        return '$they ${phrase(c, test, plural: count != 1, mode: mode)}.';
       case More(:final int more, :final int fewer):
         return 'Contando $thing, había **${term('general', 'más')}** '
             '${inArea(c, more)} que ${inArea(c, fewer)}.';
@@ -446,9 +469,9 @@ mixin EsStatements on WordingBase, EsNames, EsCommon {
         // "Every man was not in the Kitchen" is "No man was in the
         // Kitchen".
         if (test case Not(:final CellTest inner)) {
-          return '${nobody(sel, cast)} ${phrase(c, inner)}.';
+          return '${nobody(sel, cast)} ${phrase(c, inner, mode: mode)}.';
         }
-        return '${everyone(sel, cast)} ${phrase(c, test, plural: true)}.';
+        return '${everyone(sel, cast)} ${phrase(c, test, plural: true, mode: mode)}.';
       case Negated(:final Clue inner):
         return 'Esto es **falso**: ${sentence(c, inner, mode, about)}';
     }
@@ -480,6 +503,8 @@ mixin EsStatements on WordingBase, EsNames, EsCommon {
     // The closed water of a Cats case (GEN-070; owner, 2026-12-04,
     // "Approve all"); plain, "Cats don't go in the water.", since
     // 2026-12-05 (owner, problem 86). Agent draft (TODO 142).
+    // A cat may sit on furniture that blocks a person (GEN-073, 2026-12-05).
+    if (mode == Mode.cat && c.climb.isNotEmpty) out.add(catsClimbRule());
     if (mode == Mode.cat && c.areas.any((AreaDef a) => a.closed)) {
       out.add('Los gatos no entran en el agua.');
     }
@@ -491,13 +516,22 @@ mixin EsStatements on WordingBase, EsNames, EsCommon {
     return out;
   }
 
+  /// What the outdoors rule adds when it keeps its people off vehicles
+  /// too (owner, 2026-12-05, "Merged into the rule"): "ni en vehículos".
+  String vehiclesTail(Barred rule) =>
+      rule.kinds.isEmpty ? '' : ' ni en vehículos';
+
   /// Agent draft (GEN-071, 2026-12-05; TODO 142).
   @override
   String barredRule(CaseDef c, Barred rule, Mode mode) => switch (rule.rule) {
-    BarredRule.animals => 'Los renos no entran en casas, tiendas ni salas.',
+    // With the vehicles too when the rule names them (2026-12-05; draft).
+    BarredRule.animals =>
+      rule.kinds.isEmpty
+          ? 'Los renos no entran en casas, tiendas ni salas.'
+          : 'Los renos no entran en casas, tiendas, salas ni vehículos.',
     BarredRule.outdoors => <String>[
       for (final p in rule.people)
-        '${personName(c.people[p])} nunca entra bajo techo.',
+        '${personName(c.people[p])} nunca entra bajo techo${vehiclesTail(rule)}.',
     ].join(' '),
   };
 

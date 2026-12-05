@@ -60,7 +60,9 @@ in `open` and `solution` lines and never used letters.)
 | `rule` | `rule liar` or `rule notouch` | Case rules (`docs/GameRules.md` section 6). |
 | `area` | `area <code> <name>` | One-character code, then the name (may contain spaces). |
 | `closed` | `closed <code> [<code> ...]` | Optional. The areas whose bare floor holds no piece; an object in them one can be on still holds one (GEN-070, owner 2026-12-04). A Cats case closes its rooms of water (no cat swims, and the find is not in the water); no case of another mode has the line. `writeCase` writes it once, after the `area` lines. |
-| `barred` | `barred <rule> <ids> <code> [<code> ...]` | Optional, at most one per rule. A rule that keeps some people out of some areas (GEN-071, owner 2026-12-05): `<rule>` is `animals` ("Reindeer stay out of houses, shops and halls.") or `outdoors` ("Frosty never goes indoors."), `<ids>` the letters of the people it keeps out, written together (`DCV`), then the areas they may not stand in. Only a Christmas case has it: the reindeer and Frosty of its cast, the rooms indoors not for animals or every room indoors; a rule that keeps nobody out of anything is not written. `writeCase` writes it after the people. *Why a line and not a rule worked out on reading:* the engine reads no place data (GEN-023), so a case text says all its rules itself, as with `closed`; `checkShipped` derives the rules from the data again and refuses a case whose lines differ. |
+| `barred` | `barred <rule> <ids> [<code> ...] [off <kind> ...]` | Optional, at most one per rule. A rule that keeps some people out of some areas (GEN-071, owner 2026-12-05): `<rule>` is `animals` ("Reindeer stay out of houses, shops and halls.") or `outdoors` ("Frosty never goes indoors."), `<ids>` the letters of the people it keeps out, written together (`DCV`), then the areas they may not stand in, then, after the word `off`, the kinds of object they may not be on: the vehicles (since the later evening of 2026-12-05, owner, "Never on any": reindeer and Frosty are on no car, bus, tractor, boat, canoe, lifeboat, rickshaw, wagon, sleigh or toboggan). It names at least one area or one kind. Only a Christmas case has it: the reindeer and Frosty of its cast, the rooms indoors not for animals or every room indoors, and the vehicles of the case; a rule that keeps nobody out of anything is not written. `writeCase` writes it after the people. *Why a line and not a rule worked out on reading:* the engine reads no place data (GEN-023), so a case text says all its rules itself, as with `closed`; `checkShipped` derives the rules from the data again and refuses a case whose lines differ. |
+| `climb` | `climb <kind> [<kind> ...]` | Optional, at most once. The `block` kinds a piece may still stand on (GEN-073, owner 2026-12-05, "Cats climb", "Furniture tops"): in a Cats case the furniture tops it has (tables, desks, counters, shelves, bookcases, wardrobes, chests, boxes, crates, stalls; `climbKinds` in `lib/data/settings.dart`), on which a cat or the find may be, though no person could. A `sit` kind, an unknown kind or a kind named twice is refused. No case of another mode has the line (`catRuleFault`). `writeCase` writes it after the `kind` lines. *Why `block` and a line, not `sit`:* the object stays furniture people cannot use, and the case says the cats' rule itself (the engine reads no data, GEN-023). |
+| `seat` | `seat <kind> [<kind> ...]` | Optional, at most once. The `sit` kinds whose objects hold a piece only on their seat at the back (GEN-077, owner 2026-12-05, "People seat, cats both"): the tractor (`backSeatKinds`). Lying across, the seat is the object's right square; standing, its top square (the drawings put the engine at the left and at the bottom and are never mirrored); the other square holds no piece. Every Detective and Christmas case with a tractor has it, no Cats case (a cat is on either square; `seatRuleFault`). `writeCase` writes it after the `climb` line. *Why a line:* which kind is a tractor is data, and the engine reads none (GEN-023). |
 | `kind` | `kind <code> sit\|block <name>` | An object kind. The code is one character: a lower-case letter, or a digit in a place that has more than twenty-six kinds (2026-12-01; the parser takes any character, and `.` would read as "no object"). `sit`: a person can be on it. `block`: it makes its square unusable. |
 | `grid` | `grid <name> <rows> <cols>` then one line per row | The name is one word; use `_` for a space (`Ground_Floor`). Sides are 1 to 26. Areas and kinds must be defined above the grid that uses them. |
 | `open` | `open <grid name> <row> <col> N\|E\|S\|W door\|window` | A door or window on that side of that square. Rows and columns count from 1. That side must be a wall: the outline of the grid or the border between two areas. |
@@ -107,13 +109,18 @@ Each with a message and the line number:
 - a door or window on a side that is not a wall;
 - a row or column number that exists on no grid (`row 99`);
 - a `closed` line with no area, an unknown area, or an area closed twice (GEN-070);
-- a `barred` line with no people or no area, an unknown rule, person or area, the silent
-  piece, a person or an area named twice, or a rule given twice (GEN-071); a stated
-  solution that puts somebody where a rule keeps them out;
+- a `barred` line with no people, or with no area and no kind, an unknown rule, person,
+  area or kind, the silent piece, a person, an area or a kind named twice, `off` twice or
+  with no kind after it, or a rule given twice (GEN-071); a stated solution that puts
+  somebody where a rule keeps them out or on a kind it keeps them off;
+- a `climb` line given twice, with no kind, an unknown kind, a `sit` kind or a kind named
+  twice (GEN-073, 2026-12-05);
+- a `seat` line given twice, with no kind, an unknown kind, a `block` kind or a kind named
+  twice (GEN-077, 2026-12-05); a stated solution with a piece on a tractor's engine;
 - stray words after a clue that takes none (`alone again`, `with B C`) or after a
   person's traits;
 - a clue that names an unknown person, area, kind or grid; a clue relating a person to
-  themselves; "on" an object nobody can be on; a trait nobody has; a `dir` that is not
+  themselves; "on" an object nobody can be on (a kind of the `climb` line can be, GEN-073); a trait nobody has; a `dir` that is not
   -1, 0 or 1 or is 0 on both axes; an `offset` with no axis or with a 0;
 - a statement made by the silent piece;
 - `rule liar` with fewer than two statements;

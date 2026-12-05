@@ -411,8 +411,8 @@ problems of that day); every language says the same:
 - "Wrong square: this square is not in row 3.": the square is the subject, in the
   present (audit B6). English builds it with `phrase(..., now: true)`.
 - The solved line names the area before the find: "Cora was the only cat in the Hall with
-  the mouse. Cora found it." (audit B1). Romanian says one sentence: "Frosty a găsit
-  cadoul în sala de colinde." (owner, problem 48).
+  the mouse. Cora found it." (audit B1; since 2026-12-05 one sentence, see below). Romanian
+  says one sentence: "Frosty a găsit cadoul în sala de colinde." (owner, problem 48).
 - "He had a rug in his column, but was not on it." for an object one can be on (problem
   54): the sentence says what `Clue.holds` tests (GEN-047).
 - The plant is a "potted plant" ("plantă de ghiveci", "plante en pot", "planta en
@@ -556,3 +556,41 @@ problems of that day); every language says the same:
   "pin", "Bărci" and "barcă" were missed at four letters); two short words that only begin
   alike ("stop" and "stool") are false matches, listed. The ski lift is drawn as a chair
   lift and is called one in every language (owner, same day).
+
+## The rulings of 2026-12-05 (owner, "Approve all")
+
+English and Romanian approved; French, Spanish, Portuguese and Polish are agent drafts
+(TODO 142). Every language says the same:
+
+- **The one object of its kind is "the"** (GEN-074, problem 92): "She was on the boat." /
+  "Era pe barcă." Each language asks `WordingBase.onlyOne(c, kind)`, which counts the drawn
+  objects of the case (a multi-square object once). Romanian takes the bare noun after "pe",
+  "în", "lângă", "spre" ("pe covor"), the articled noun where words follow it ("lângă masa
+  lungă") and after a verb ("putea vedea fântâna"); French "le", "du"; Spanish "el", "al";
+  Portuguese "no", "do"; Polish has no article. A denied possession keeps its "no"
+  ("niciun", "pas de", "ningún", "nenhum").
+- **The solved line** (GEN-075, problem 95): "**Dana** found the kitten in the **Bedroom**,
+  on the bed." / "**Dana** a găsit pisoiul în **dormitor**, pe pat."; "**Ben** took the ruby
+  in the **Hall**, on the rug." / "**Ben** a luat rubinul în **hol**, de pe covor."
+- **The Tulip Garden** (GEN-076, problems 88 and 89): "in the Tulip Garden" / "în grădina cu
+  lalele", never "among the tulips".
+- **Vehicles** (GEN-078): a person or a Christmas friend is in a vehicle, a cat on it; the
+  wording's `phrase` takes the mode (`phrase(..., mode: mode)`) and asks
+  `WordingBase.insideVehicle`. The card of an object says its lines for the mode in play
+  (`Wording.objectUseLines`; each language says each `ObjectUse`).
+- **The rules of each mode** for the menu (APP-UX-028): `rulesMenuLabel`, `modeRules` (a line
+  and whom it is about), and the cats' climbing line `catsClimbRule` (GEN-073), which a Cats
+  case with a `climb` line shows among its rules.
+- **Lesson 15** opens "{C} was on the rug. It is in the Bedroom, so {C} was in the Bedroom." /
+  "{C} era pe covor. Covorul este în dormitor, deci {C} era în dormitor." (problem 93).
+- **The new26 objects** (owner, 2026-12-05, "Approve renames"): the kind names of the room
+  audit shared a word with an area of their place or held another object's name, so
+  English shows twelve of them by another name (`enObjects`; the ids keep the drawings'
+  names, as problem 80 did): corner bar (corner cafe counter), cashier's desk (bank teller
+  counter), cash desk (shop counter; US "cash register"), bouquet stall (flower stall),
+  espresso bar (coffee bar), bean sacks (coffee sacks), cocoa fountain (chocolate
+  fountain), teddy counter (toy counter), teddy rack (toy shelf), parcel bench (wrapping
+  table), folding seat (camp chair), sweet jar rack (sweet jar shelf; US "candy jar
+  rack"). The toy shelf was "teddy shelf" in the first list, which still held "shelf";
+  the owner chose "teddy rack" the same day (2026-12-05). The other
+  languages' names are agent drafts chosen clear of the same rules (TODO 142).

@@ -23,8 +23,14 @@ class ZoomView extends StatefulWidget {
     required this.child,
     this.enabled = true,
     this.onZoomed,
+    this.onScaling,
     super.key,
   });
+
+  /// Told true while two fingers are changing the child's size, and false
+  /// when they stop: the case bar's zoom button pulses meanwhile (owner,
+  /// 2026-12-05; APP-UX-031).
+  final ValueChanged<bool>? onScaling;
 
   /// Told whenever the child becomes larger than its normal size, or is
   /// back at it. With this set the view shows no button of its own: the
@@ -159,8 +165,20 @@ class ZoomViewState extends State<ZoomView>
     _back.forward(from: 0);
   }
 
+  bool _scaling = false;
+
+  /// Whether two fingers are changing the size now ([ZoomView.onScaling]).
+  bool get scaling => _scaling;
+
+  void _setScaling(bool now) {
+    if (now == _scaling) return;
+    _scaling = now;
+    widget.onScaling?.call(now);
+  }
+
   /// A finger on the child ends a way back that is still running.
   void _touched(ScaleStartDetails details) {
+    _setScaling(false);
     if (!_back.isAnimating) return;
     _back.stop();
     _way = null;
@@ -178,6 +196,9 @@ class ZoomViewState extends State<ZoomView>
         // At the normal size there is nowhere to move to.
         panEnabled: widget.enabled && _zoomed,
         onInteractionStart: _touched,
+        onInteractionUpdate: (ScaleUpdateDetails d) =>
+            _setScaling(d.pointerCount >= 2 && (d.scale - 1).abs() > 0.001),
+        onInteractionEnd: (_) => _setScaling(false),
         child: KeyedSubtree(key: _childKey, child: widget.child),
       ),
       if (_zoomed && widget.onZoomed == null)

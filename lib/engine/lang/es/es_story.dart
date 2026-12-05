@@ -62,25 +62,23 @@ mixin EsStory on WordingBase, EsNames, EsCommon {
   /// 142.)
   @override
   String solvedLine(CaseDef c, List<int> pos, Mode mode) {
-    final who = c.people[c.answerIn(pos)];
-    final taker = personName(who);
-    final where = inArea(c, c.cells[pos[c.silent]].area);
-    // "De todos los gatos, solo Anna ...": the same for a he and a she
-    // (review, 2026-12-04; "la única gata" read as the only female cat).
-    final all = switch (castOf(c, mode)) {
-      EsCast.people => 'De todas las personas',
-      EsCast.cats => 'De todos los gatos',
-      EsCast.christmas => 'De todos los amigos',
-    };
+    // "**Dana** encontró al gatito en el **Dormitorio**, sobre la cama."
+    // (GEN-075; agent draft of the owner's English of 2026-12-05, TODO
+    // 142). Until that day "De todos los gatos, solo **Anna** estaba ...".
+    final taker = personName(c.people[c.answerIn(pos)]);
+    final at = c.cells[pos[c.silent]];
     final f = findWords(findOf(c, mode));
     final n = f.noun;
-    // "lo", "la", "los", "las"; "se lo llevó", "lo encontró".
-    final it = n.plural ? (n.fem ? 'las' : 'los') : (n.fem ? 'la' : 'lo');
-    final did = f.did.startsWith('se ')
-        ? 'se $it ${f.did.substring(3)}'
-        : '$it ${f.did}';
-    return '$all, solo **$taker** estaba $where con ${n.withEl}. '
-        '$taker $did.';
+    final what = '${f.animal ? n.al : n.el} ${n.word}';
+    var on = '';
+    if (at.kind >= 0) {
+      final o = objectOf(c, at.kind);
+      final inside =
+          esInKinds.contains(c.kinds[at.kind].name) ||
+          insideVehicle(c, at.kind, mode);
+      on = ', ${inside ? 'en' : 'sobre'} ${o.el} ${o.word}';
+    }
+    return '**$taker** ${f.did} $what ${inArea(c, at.area)}$on.';
   }
 
   @override
@@ -183,7 +181,9 @@ mixin EsHints on WordingBase, EsNames, EsCommon, EsStatements, EsStory {
         if (said is Is) {
           final seen = _seeing(c, said.test, true);
           if (seen != null) return '$head: desde aquí ${stripLinks(seen)}.';
-          final not = stripLinks(phrase(c, said.test, neg: true, now: true));
+          final not = stripLinks(
+            phrase(c, said.test, neg: true, now: true, mode: mode),
+          );
           return '$head: esta casilla $not.';
         }
         // A statement about others too ("sola", "la única", "debajo de
@@ -230,7 +230,7 @@ mixin EsHints on WordingBase, EsNames, EsCommon, EsStatements, EsStory {
       return 'Desde la casilla **${square(c, cell)}** $seen, así que '
           '${piece(c, person, mode)} no puede estar ahí.';
     }
-    final what = phrase(c, test, neg: !holds, now: true);
+    final what = phrase(c, test, neg: !holds, now: true, mode: mode);
     return 'La casilla **${square(c, cell)}** $what, así que '
         '${piece(c, person, mode)} no puede estar ahí.';
   }
@@ -254,12 +254,15 @@ mixin EsHints on WordingBase, EsNames, EsCommon, EsStatements, EsStory {
   /// estar **junto a** él." (GEN-068, 2026-12-04; agent draft.)
   @override
   String hintOnNotBeside(CaseDef c, int cell, int kind, Mode mode) {
-    final what = stripLinks(phrase(c, OnKind(kind), now: true));
+    final what = stripLinks(phrase(c, OnKind(kind), now: true, mode: mode));
     // "estar sobre ella no es estar junto a ella": the pronoun agrees
     // with the object (review, 2026-12-04).
     final n = objectOf(c, kind);
     final it = n.plural ? (n.fem ? 'ellas' : 'ellos') : (n.fem ? 'ella' : 'él');
-    final on = esInKinds.contains(c.kinds[kind].name) ? 'en' : 'sobre';
+    final on =
+        (esInKinds.contains(c.kinds[kind].name) || insideVehicle(c, kind, mode))
+        ? 'en'
+        : 'sobre';
     return 'La casilla **${square(c, cell)}** $what: estar **$on** $it no '
         'es estar **junto a** $it.';
   }

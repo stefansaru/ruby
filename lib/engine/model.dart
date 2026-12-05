@@ -98,8 +98,18 @@ enum BarredRule {
 /// like the no-touch rule, written in the case text as a `barred` line,
 /// read by both solvers (as a piece about one person, `Atoms`), by the
 /// hint (which names it) and by [CaseDef.check].
+///
+/// Since 2026-12-05 (later that evening) the same rule keeps them off the
+/// squares of [kinds] too: the vehicles (owner, by multiple choice, "Never
+/// on any": "Reindeer and snowmen can't be here"). The case text adds them
+/// after `off` on the `barred` line (docs/Levels.md).
 class Barred {
-  const Barred(this.rule, this.people, this.areas);
+  const Barred(
+    this.rule,
+    this.people,
+    this.areas, [
+    this.kinds = const <int>[],
+  ]);
   final BarredRule rule;
 
   /// The people it keeps out, by index, in the order of the case.
@@ -107,6 +117,10 @@ class Barred {
 
   /// The areas they are kept out of, by index, in order.
   final List<int> areas;
+
+  /// The kinds of object they are kept off, by index, in order: the
+  /// vehicles of a Christmas case (GEN-071 as amended on 2026-12-05).
+  final List<int> kinds;
 }
 
 /// The clue index a step of the solver gives the rule `c.barred[i]`
@@ -254,7 +268,10 @@ class CaseDef {
     this.lost,
     this.solution,
     this.barred = const <Barred>[],
-  }) {
+    Set<int> climb = const <int>{},
+    Set<int> seat = const <int>{},
+  }) : climb = Set<int>.unmodifiable(climb),
+       seat = Set<int>.unmodifiable(seat) {
     _neighbor = List<List<int>>.generate(cells.length, (int i) {
       final c = cells[i];
       final g = grids[c.grid];
@@ -302,6 +319,63 @@ class CaseDef {
   /// Frosty out of every area indoors. Empty in every other case.
   final List<Barred> barred;
 
+  /// The kinds, by index, that block yet a piece of this case may stand on
+  /// (GEN-073; owner, 2026-12-05: "we should have a rule for cats to stay
+  /// in places humans can't", ruled "Cats climb", "Furniture tops"): in a
+  /// Cats case the furniture tops present (tables, desks, counters,
+  /// shelves, bookcases, wardrobes, chests, boxes, crates, stalls), for the
+  /// cats and the find alike. The case text says it with a `climb` line
+  /// (docs/Levels.md). Empty in every Detective and Christmas case.
+  final Set<int> climb;
+
+  /// Whether a piece of this case may be on an object of kind [k]: a kind
+  /// one sits on, or a kind of [climb] (GEN-073).
+  bool canBeOnKind(int k) => kinds[k].canOccupy || climb.contains(k);
+
+  /// The kinds, by index, whose people stand only on the seat at the back
+  /// (GEN-077; owner, 2026-12-05: "Perhaps we should restrict the seating
+  /// to only the 'back seat' in case of the tractor", ruled "People seat,
+  /// cats both"): the tractor of a Detective or Christmas case. Of an
+  /// object of such a kind lying across, only its right square holds a
+  /// piece; standing, only its top square ([isSeatFront]). The drawings
+  /// put the engine at the left lying and at the bottom standing, and are
+  /// never mirrored. The case text says it with a `seat` line
+  /// (docs/Levels.md). Empty in every Cats case: a cat is on either square.
+  final Set<int> seat;
+
+  /// The squares of [seat] objects that are not their seat.
+  late final Set<int> _seatFront = () {
+    final out = <int>{};
+    if (seat.isEmpty) return out;
+    for (final group in objectGroups(cells, grids)) {
+      if (group.length < 2 || !seat.contains(cells[group.first].kind)) {
+        continue;
+      }
+      final rows = <int>{for (final x in group) cells[x].row};
+      final cols = <int>{for (final x in group) cells[x].col};
+      final int keep;
+      if (rows.length == 1) {
+        // Lying across: the seat is the right end.
+        keep = group.reduce(
+          (int a, int b) => cells[a].col > cells[b].col ? a : b,
+        );
+      } else if (cols.length == 1) {
+        // Standing: the seat is the top end.
+        keep = group.reduce(
+          (int a, int b) => cells[a].row < cells[b].row ? a : b,
+        );
+      } else {
+        continue;
+      }
+      out.addAll(group.where((int x) => x != keep));
+    }
+    return out;
+  }();
+
+  /// True when [cell] is a square of a [seat] object that is not its seat
+  /// (GEN-077): the tractor's engine. No piece stands there.
+  bool isSeatFront(int cell) => _seatFront.contains(cell);
+
   /// For each person, the areas a rule of [barred] keeps them out of.
   late final List<Set<int>> _barredAreas = () {
     final out = List<Set<int>>.generate(people.length, (_) => <int>{});
@@ -313,10 +387,36 @@ class CaseDef {
     return out;
   }();
 
+  /// For each person, the kinds a rule of [barred] keeps them off (GEN-071
+  /// as amended on 2026-12-05: the vehicles).
+  late final List<Set<int>> _barredKinds = () {
+    final out = List<Set<int>>.generate(people.length, (_) => <int>{});
+    for (final b in barred) {
+      for (final p in b.people) {
+        out[p].addAll(b.kinds);
+      }
+    }
+    return out;
+  }();
+
   /// True when a rule of the case keeps [person] out of the area of
-  /// [cell] (GEN-071).
+  /// [cell], or off the object on it (GEN-071).
   bool barredFrom(int person, int cell) =>
-      _barredAreas[person].contains(cells[cell].area);
+      _barredAreas[person].contains(cells[cell].area) ||
+      _barredKinds[person].contains(cells[cell].kind);
+
+  /// The rule of [barred] that keeps [person] off the object on [cell],
+  /// by index, or -1 when none does (GEN-071 as amended on 2026-12-05).
+  int barredKindRuleOf(int person, int cell) {
+    final k = cells[cell].kind;
+    if (k < 0) return -1;
+    for (var i = 0; i < barred.length; i++) {
+      if (barred[i].people.contains(person) && barred[i].kinds.contains(k)) {
+        return i;
+      }
+    }
+    return -1;
+  }
 
   /// The rule of [barred] that keeps [person] out of [area], by index,
   /// or -1 when none does.
@@ -381,6 +481,8 @@ class CaseDef {
     String? title,
     List<AreaDef>? areas,
     List<Barred>? barred,
+    Set<int>? climb,
+    Set<int>? seat,
   }) => CaseDef(
     id: id ?? this.id,
     title: title ?? this.title,
@@ -398,16 +500,21 @@ class CaseDef {
     lost: lost,
     solution: solution ?? this.solution,
     barred: barred ?? this.barred,
+    climb: climb ?? this.climb,
+    seat: seat ?? this.seat,
   );
 
   /// The square on [side] of [cell], or -1 at the outline.
   int neighbor(int cell, Side side) => _neighbor[cell][side.index];
 
   /// Whether a piece may stand on [cell]: bare floor of an area that is
-  /// not [AreaDef.closed], or an object one can be on (GEN-002, GEN-070).
+  /// not [AreaDef.closed], or an object one can be on (GEN-002, GEN-070),
+  /// which in a Cats case includes the furniture tops of [climb] (GEN-073);
+  /// of a [seat] object only its seat (GEN-077).
   bool canOccupy(int cell) {
     final k = cells[cell].kind;
-    return k < 0 ? !areas[cells[cell].area].closed : kinds[k].canOccupy;
+    if (k < 0) return !areas[cells[cell].area].closed;
+    return canBeOnKind(k) && !isSeatFront(cell);
   }
 
   /// Whether [cell] is bare floor of a closed area (GEN-070): the water of

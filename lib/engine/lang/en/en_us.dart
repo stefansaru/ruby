@@ -34,6 +34,10 @@ const Map<String, String> usObjects = <String, String>{
   'rock pool': 'tide pool',
   // 2026-12-04, one of the train's new kinds: an American pushes a cart.
   'serving trolley': 'serving cart',
+  // The new26 objects (2026-12-05).
+  'shop counter': 'cash register',
+  'vanity unit': 'vanity',
+  'sweet jar shelf': 'candy jar rack',
 };
 
 /// Areas (`NameKind.area`).

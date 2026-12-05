@@ -133,9 +133,7 @@ void main() {
     testWidgets('[$code] APP-UX-022 the longest line of the bar ("Case 100 · '
         'Very hard" and the like; the title until 2026-12-05) is read whole '
         'under the bar of its case on a phone 360 wide, and the buttons of '
-        'the bar stay', (
-      tester,
-    ) async {
+        'the bar stay', (tester) async {
       await loadGameFonts(tester);
       _phone(tester, 360, 760);
       final w = speak(language);

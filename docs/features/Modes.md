@@ -14,6 +14,40 @@ was until that day; the tables of "What is built" and "What a case is about" are
 ones. Words approved by the owner the same day: the card, the solved line, the counting
 hint, How to play and the glossary's "what was stolen".
 
+**2026-12-05, the wording rulings (owner, "Approve all"; English and Romanian approved, the
+other languages agent drafts, TODO 142).** The solved line is one sentence: who, the find,
+the area, and the object on the find's square when there is one, "Dana found the kitten in
+the Bedroom, on the bed." / "Dana a găsit pisoiul în dormitor, pe pat."; "Ben took the ruby
+in the Hall, on the rug." / "Ben a luat rubinul în hol, de pe covor." (GEN-075, problem 95;
+until then "Ben was the only cat in the Hall with the mouse. Ben found it."). An object that
+is the only one of its kind in a case is "the": "She was on the boat." / "Era pe barcă."
+(GEN-074, problem 92); the sentences in the tables below that say "a rug" are of a case with
+two rugs or more. A person or a Christmas friend is **in** a vehicle, a cat **on** it ("She
+was in the car." / "Era în mașină."; "She was on the car." / "Era pe mașină.", GEN-078). The
+Tulip Beds are "the Tulip Garden" / "grădina cu lalele" (GEN-076, problems 88 and 89). In a
+Cats case where a cat may sit on furniture the rules say "Cats can also sit on tables,
+shelves and other furniture." / "Pisicile pot sta și pe mese, rafturi și alte mobile."
+(GEN-073). The menu has the rules of each mode (APP-UX-028; `Wording.rulesMenuLabel`,
+`Wording.modeRules`):
+
+| Detective rules / Reguli: detectiv | Cat rules / Reguli: pisici | Christmas rules / Reguli: Crăciun |
+|---|---|---|
+| One person in each row and column. | One cat in each row and column. | One friend in each row and column. |
+| Nobody stands on furniture that fills a square. | Cats can also sit on tables, shelves and other furniture. | Reindeer stay out of houses, shops, halls and vehicles. |
+| The thief was the only person in an area with the ruby. | Cats don't go in the water. | Frosty never goes indoors or into vehicles. |
+| | The cat alone in an area with the mouse found it. | The friend alone in an area with the lost thing found it. |
+
+The Christmas lines are the case's rule lines merged with the vehicles (owner, 2026-12-05,
+"Merged into the rule"): "Renii nu intră în case, magazine, săli sau vehicule.", "Frosty nu
+intră niciodată înăuntru sau în vehicule."; a case with no vehicle says them as before. The
+Romanian of the other lines beyond the labels, the climbing line and the water is an agent
+draft. The card of an object says who can be on it in the mode in play only
+(GEN-078, `Wording.objectUseLines`): Detective car "People can be inside it, in the front or
+the back." (bus: "the front, the middle or the back"; tractor: "People can only be on the
+seat at the back."), a chair "People can stand on it.", a table "Nobody can be here."; Cats
+"Cats can sit on top of it." on a vehicle or a furniture top; Christmas "Friends can be
+inside it, in the front or the back." and "Reindeer and Frosty can't be here.".
+
 **Status (2026-11-26): three modes built. Detective and cat mode were a wording switch on the same cases until each mode got its own pack of 600 on 2026-12-02 (GEN-061, `catPacks`); Christmas mode has its own pack (100 cases in four levels then; 600 in six since the evening of 2026-12-01). The detective and the cats had four finds each then, ten each since 2026-12-02 (GEN-059), Christmas ten lost things (see "What a case is about"). All copy is proposed, not decided. Cat and Christmas art is in, and so are the six things (sheet `things`, 2026-11-26).**
 
 **2026-12-01:** the menu is the same on the case list and in a case, "How to play" left the app, people are shown as heads or as letters, and the snowman is Frosty (section "The menu, and heads or letters"). The same afternoon: the Christmas pack grew to five hundred cases in five levels with ten lost things, and the cast could wear glasses and scarves. **The same evening** the owner ruled the modes alike: a hat, glasses and a scarf in every mode, Christmas with the same statements as the others (he and she counted too, as boys and girls since the ruling below), a cast of twelve with four reindeer, a sixth Christmas level, a toy drum for the lost reindeer, a victim who is an ordinary person, and every person, cat and character with a head of their own (sections "Christmas mode" and "The menu, and heads or letters"; what the afternoon's text said is in `docs/History.md`). **Late that night** every drawing on order was cut, among them the bare Christmas cast with the reindeer, the toy drum, the eight victims and the eight mice; `CastMember.wears` was emptied and the Christmas pack made again. The same evening the owner ruled who a statement counts in each story, in every language: person, man, woman; cat, male, female; friend, boy, girl (section "Who is counted, in each story").
@@ -84,7 +118,7 @@ that nothing happens to the mouse.
 | | Detective (owner, 2026-12-02) | Cat |
 |---|---|---|
 | Silent piece's card | The stolen ruby. Exactly one person is in its area. | The hidden mouse. Exactly one cat is in its area. |
-| Solved | Anna was the only person in the Library with the ruby. Anna took it. | Ben was the only cat in the Hall with the mouse. Ben found it. |
+| Solved (since 2026-12-05, GEN-075) | Ben took the ruby in the Hall, on the rug. | Dana found the kitten in the Bedroom, on the bed. |
 | How to play, step 3 (books only since 2026-12-01) | Nothing is said about what was stolen: it is on the square that is left. The one person in the same area as it is the thief: they took it. | Nothing is said about the mouse, or whatever else is hidden or lost... The one cat in the same area found it. |
 | Hint, counting step | Only one person took the ruby, so its area holds the ruby and exactly one person. | Only one cat found the mouse, so its area holds the mouse and exactly one cat. |
 
@@ -325,7 +359,7 @@ what is lost changes from case to case; always in the menu, not only in December
 | | Christmas (proposed copy) |
 |---|---|
 | Lost thing's card | The lost star. Exactly one friend is in its area. |
-| Solved | Santa was the only friend in the Stable with the star. Santa found it. |
+| Solved (since 2026-12-05, GEN-075) | Santa found the star in the Stable. |
 | How to play (books only since 2026-12-01) | Every friend says where they were... Nothing is said about what is lost: it is on the square that is left. The one friend in the same area found it. |
 | Hint, counting step | Only one friend found the star, so its area holds the star and exactly one friend. |
 

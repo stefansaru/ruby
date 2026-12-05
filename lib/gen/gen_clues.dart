@@ -228,7 +228,8 @@ List<Candidate> listCandidates(CaseDef c, List<int> pos, Tier tier) {
       add(Family.notTest, Is(p, Not(InArea(<int>{a}))));
     }
     for (var k = 0; k < c.kinds.length; k++) {
-      if (c.kinds[k].canOccupy) {
+      // A furniture top of a Cats case too (GEN-073).
+      if (c.canBeOnKind(k)) {
         add(Family.on, Is(p, OnKind(k)));
         add(Family.notTest, Is(p, Not(OnKind(k))));
         add(Family.only, OnlyOne(p, OnKind(k)));
@@ -300,7 +301,7 @@ List<Candidate> listCandidates(CaseDef c, List<int> pos, Tier tier) {
 
   // General clues.
   for (var k = 0; k < c.kinds.length; k++) {
-    if (!c.kinds[k].canOccupy) continue;
+    if (!c.canBeOnKind(k)) continue;
     final on = pos.where((int x) => c.cells[x].kind == k).length;
     add(Family.count, Count(OnKind(k), on));
   }
@@ -316,7 +317,7 @@ List<Candidate> listCandidates(CaseDef c, List<int> pos, Tier tier) {
     add(Family.group, Group(who, const OnBorder()));
     add(Family.group, Group(who, const Not(OnBorder())));
     for (var k = 0; k < c.kinds.length; k++) {
-      if (c.kinds[k].canOccupy) add(Family.group, Group(who, OnKind(k)));
+      if (c.canBeOnKind(k)) add(Family.group, Group(who, OnKind(k)));
       add(Family.group, Group(who, BesideKind(k)));
     }
   }
@@ -331,7 +332,7 @@ Candidate? _drawLie(CaseDef c, List<int> pos, int liar, Random rnd) {
     for (var a = 0; a < c.areas.length; a++)
       if (a != cell.area) Candidate(Is(liar, InArea(<int>{a})), Family.area),
     for (var k = 0; k < c.kinds.length; k++) ...<Candidate>[
-      if (c.kinds[k].canOccupy && cell.kind != k)
+      if (c.canBeOnKind(k) && cell.kind != k)
         Candidate(Is(liar, OnKind(k)), Family.on),
       // Never "beside a sofa" from someone who is on a sofa: it would be
       // false only because the object one is on is not beside one

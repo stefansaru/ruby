@@ -143,8 +143,81 @@ def cut_shops(c):
     return done
 
 
+def icon_on_grid(c, piece):
+    """One bold glyph of ui_icons_bold read back on its own art grid (one
+    stored pixel per art pixel): the period of its colour edges (8 to 11
+    sheet pixels on the sheet of 2026-12-05), their phase, each art pixel
+    read at its middle half; colours snapped to the glyph's flat ones; hard
+    alpha. The faint light fringe the white background left round the
+    outline goes with it."""
+    import numpy as np
+    from PIL import Image
+    na = c.extra.normalise_art
+    pm = na.premul(piece)
+    px, py = na._edges(pm, 1), na._edges(pm, 0)
+
+    def strength(t):
+        return sum(abs((p * np.exp(2j * np.pi * np.arange(1, len(p) + 1) / t)).sum())
+                   / max(p.sum(), 1) for p in (px, py))
+
+    t = max(np.arange(8.0, 11.0, 0.02), key=strength)
+    ox, oy = na._origin(px, t), na._origin(py, t)
+    nx = int(np.ceil((piece.width - ox) / t)) + 1
+    ny = int(np.ceil((piece.height - oy) / t)) + 1
+    f = np.array([-0.25, 0.0, 0.25]) * t
+    cx = ox - t + (np.arange(nx) + 0.5) * t
+    cy = oy - t + (np.arange(ny) + 0.5) * t
+    xs = cx[None, :, None, None] + f[None, None, None, :]
+    ys = cy[:, None, None, None] + f[None, None, :, None]
+    xs, ys = np.broadcast_arrays(xs, ys)
+    out = na.from_premul(na.sample(pm, xs, ys, False).mean(axis=(2, 3)))
+    out = na.snap(out, na.palette(np.asarray(piece.convert("RGBA"))))
+    small = Image.fromarray(out, "RGBA")
+    return small.crop(small.getchannel("A").getbbox()), t
+
+
+def cut_bold_icons(c):
+    """ui_icons_bold (owner, 2026-12-05: "All 28"; docs/Art.md 12.48, 12.49)
+    -> ui/<name>.png over the icons and marks in use, icon_about new. The
+    cells from the drawn lines (`even`: the sheet came 4:3, not the 6:5
+    asked for, so the cells are not square and not even, 368 to 414 sheet
+    pixels wide; the lines lie within 4% of an even split). Each glyph on
+    its own art grid (`icon_on_grid`, 26 to 38 art pixels long), set in a
+    square of its longer side, centred, edge to edge as the 128 icons were
+    (2 pixels of 128 to spare), then made whole times larger with the
+    nearest pixel until it is 128 or more: the game draws an icon whole into
+    its box with the nearest pixel and never larger than the file
+    (RawImage, BoxFit.scaleDown), so a file smaller than its box would draw
+    small."""
+    from PIL import Image
+    r = c.prompts.round6.round9.round11.round12
+    im = c.load(r.SHEET)
+    if im is None:
+        return 0
+    c.must_be_cut_out(im, r.SHEET)
+    grid = c.even_cells(im, r.COLS, r.ROWS)
+    done = 0
+    for i, (name, _, _) in enumerate(r.ICONS):
+        box = c.drawing_box(im, grid[i // r.COLS][i % r.COLS])
+        if box is None:
+            print(f"     {r.SHEET}: cell {i + 1} ({name}) is empty; NOT cut")
+            continue
+        glyph, t = icon_on_grid(c, im.crop(box))
+        side = max(glyph.size)
+        square = Image.new("RGBA", (side, side), (0, 0, 0, 0))
+        square.alpha_composite(glyph, ((side - glyph.width) // 2, (side - glyph.height) // 2))
+        k = -(-c.TILE // side)
+        print(f"     {r.SHEET}: {name} {glyph.width} x {glyph.height} art pixels "
+              f"(a pixel {t:.2f} of the sheet), stored {side * k} ({k} x)")
+        c.save(square.resize((side * k, side * k), Image.NEAREST), "ui", name)
+        done += 1
+    return done
+
+
 def cut_all(c):
     """name -> count, for the report of cut_sheets.main."""
     return {"2026-12-04: the X button's icon": cut_x_icons(c),
             "2026-12-04: the place tops": cut_place_tops(c),
-            "2026-12-05: the shop and room objects of one square": cut_shops(c)}
+            "2026-12-05: the shop and room objects of one square": cut_shops(c),
+            # Last of the icons: over those of ui_icons_1 to _4 (12.49).
+            "2026-12-05: every UI icon and mark, bold": cut_bold_icons(c)}

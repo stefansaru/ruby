@@ -99,9 +99,17 @@ mixin FrStatements on WordingBase, FrCommon {
   String _markedObject(CaseDef c, int kind) =>
       '**${objectMark(c.kinds[kind], objectNoun(c, kind).word)}**';
 
-  /// "une **chaise**", "des **roseaux**".
-  String aObject(CaseDef c, int kind) =>
-      '${objectNoun(c, kind).un} ${_markedObject(c, kind)}';
+  /// "une **chaise**", "des **roseaux**"; "le **tapis**", "l'**arbre**"
+  /// when the case has only one (GEN-074; owner, 2026-12-05; agent draft,
+  /// TODO 142).
+  String aObject(CaseDef c, int kind) => onlyOne(c, kind)
+      ? '${objectNoun(c, kind).le}${_markedObject(c, kind)}'
+      : '${objectNoun(c, kind).un} ${_markedObject(c, kind)}';
+
+  /// After a negation that is not "avoir": "de **chaise**", but "le
+  /// **tapis**" when it is the only one ("ne voyait pas la fontaine").
+  String notObject(CaseDef c, int kind) =>
+      onlyOne(c, kind) ? aObject(c, kind) : deObject(c, kind);
 
   /// "de **chaise**", "d'**arbre**": after a negation.
   String deObject(CaseDef c, int kind) =>
@@ -111,6 +119,8 @@ mixin FrStatements on WordingBase, FrCommon {
   /// côté".
   String besideObject(CaseDef c, int kind) {
     final n = objectNoun(c, kind);
+    // "du **tapis**": the only one (GEN-074).
+    if (onlyOne(c, kind)) return '${n.du}${_markedObject(c, kind)}';
     return n.plural
         ? '${n.de}${_markedObject(c, kind)}'
         : "d'${aObject(c, kind)}";
@@ -155,6 +165,7 @@ mixin FrStatements on WordingBase, FrCommon {
     bool infinitive = false,
     String poss = 'sa',
     bool now = false,
+    Mode mode = Mode.detective,
   }) {
     final be = _verb('être', neg, plural, infinitive, now: now);
     final have = _verb('avoir', neg, plural, infinitive, now: now);
@@ -173,6 +184,7 @@ mixin FrStatements on WordingBase, FrCommon {
           infinitive: infinitive,
           poss: poss,
           now: now,
+          mode: mode,
         );
       case InArea(:final Set<int> areas):
         final places = <String>[for (final int a in areas) inArea(c, a)];
@@ -190,14 +202,18 @@ mixin FrStatements on WordingBase, FrCommon {
         if (now) {
           return '$have ${denied ? deObject(c, kind) : aObject(c, kind)}';
         }
-        final on = frInKinds.contains(c.kinds[kind].name) ? 'dans' : 'sur';
+        final on =
+            (frInKinds.contains(c.kinds[kind].name) ||
+                insideVehicle(c, kind, mode))
+            ? 'dans'
+            : 'sur';
         return '$be ${term('on', on)} ${aObject(c, kind)}';
       case BesideKind(:final int kind, :final int? exactly):
         if (exactly == null) {
           return '$be ${term('beside', 'à côté')} ${besideObject(c, kind)}';
         }
         final sides = term('sides', exactly == 1 ? 'côté' : 'côtés');
-        return '$have ${denied ? deObject(c, kind) : aObject(c, kind)} '
+        return '$have ${denied ? notObject(c, kind) : aObject(c, kind)} '
             'sur exactement **$exactly** $sides';
       case FrontOf(:final bool door):
         final n = frOpenings[door ? 'door' : 'window']!;
@@ -225,15 +241,18 @@ mixin FrStatements on WordingBase, FrCommon {
           return '$have **${term('see', 'vue')}** sur ${aObject(c, kind)}';
         }
         return '${_see(neg, plural, infinitive)} '
-            '${denied ? deObject(c, kind) : aObject(c, kind)}';
+            '${denied ? notObject(c, kind) : aObject(c, kind)}';
       case LineHas(kind: final int k, :final bool row):
         // One can be on a rug: the rug someone is on is not counted
         // (GEN-047), and the sentence says so (owner, 2026-12-03, problem
         // 54): "Il avait un tapis dans sa colonne, mais n'était pas
         // dessus." Not of a square, and not of an object that blocks.
         final line = term('line', row ? 'ligne' : 'colonne');
-        final on = frInKinds.contains(c.kinds[k].name) ? 'dedans' : 'dessus';
-        final notOn = !denied && !now && c.kinds[k].canOccupy
+        final on =
+            (frInKinds.contains(c.kinds[k].name) || insideVehicle(c, k, mode))
+            ? 'dedans'
+            : 'dessus';
+        final notOn = !denied && !now && c.canBeOnKind(k)
             ? (infinitive
                   ? ' sans être $on'
                   : ", mais ${_verb('être', FrNeg.pas, plural, false)} "
@@ -401,7 +420,7 @@ mixin FrStatements on WordingBase, FrCommon {
     String cols(int n) => '$n ${n == 1 ? 'colonne' : 'colonnes'}';
     switch (clue) {
       case Is(:final CellTest test):
-        return '$he ${phrase(c, test)}.';
+        return '$he ${phrase(c, test, mode: mode)}.';
       case Rel(
         :final int other,
         :final RelKind kind,
@@ -495,23 +514,23 @@ mixin FrStatements on WordingBase, FrCommon {
       case OnlyOne(:final CellTest test):
         final only =
             '$he était **${term('only', male ? 'le seul' : 'la seule')}** à '
-            '${phrase(c, test, infinitive: true)}';
+            '${phrase(c, test, infinitive: true, mode: mode)}';
         final (CellTest inner, bool denied) = _unwrap(test);
         return '$only ; $theThing '
-            '${phrase(c, inner, neg: denied ? FrNeg.none : FrNeg.pas, plural: thing.plural, poss: thing.plural ? 'leur' : 'sa')}.';
+            '${phrase(c, inner, neg: denied ? FrNeg.none : FrNeg.pas, plural: thing.plural, poss: thing.plural ? 'leur' : 'sa', mode: mode)}.';
       case AllOthers(:final CellTest test):
         final (CellTest inner, bool denied) = _unwrap(test);
         if (denied) {
           return '**${term('except', 'Personne sauf')}** $him '
-              '${phrase(c, inner, neg: FrNeg.bare)}, et $theThing non plus.';
+              '${phrase(c, inner, neg: FrNeg.bare, mode: mode)}, et $theThing non plus.';
         }
         return '**${term('except', 'Tous sauf')}** $him, et aussi '
-            '$theThing, ${phrase(c, inner, plural: true, poss: 'leur')}.';
+            '$theThing, ${phrase(c, inner, plural: true, poss: 'leur', mode: mode)}.';
       case Count(:final CellTest test, :final int count):
         final many = count > 1;
         return 'En comptant $theThing, ${term('general', 'exactement')} '
             '**$count** '
-            '${phrase(c, test, plural: many, poss: many ? 'leur' : 'sa')}.';
+            '${phrase(c, test, plural: many, poss: many ? 'leur' : 'sa', mode: mode)}.';
       case More(:final int more, :final int fewer):
         final there = inAreaPlain(c, more);
         final than = inAreaPlain(c, fewer);
@@ -524,11 +543,11 @@ mixin FrStatements on WordingBase, FrCommon {
         final (CellTest inner, bool denied) = _unwrap(test);
         if (denied) {
           return '${nobody(sel, c, mode, find)} '
-              '${phrase(c, inner, neg: FrNeg.bare)}.';
+              '${phrase(c, inner, neg: FrNeg.bare, mode: mode)}.';
         }
         final (String all, bool plural) = everyone(sel, c, mode, find);
         return '$all '
-            '${phrase(c, inner, plural: plural, poss: plural ? 'leur' : 'sa')}.';
+            '${phrase(c, inner, plural: plural, poss: plural ? 'leur' : 'sa', mode: mode)}.';
       case Negated(:final Clue inner):
         return "C'est **faux** : ${sentence(c, inner, mode, about)}";
     }
@@ -564,6 +583,8 @@ mixin FrStatements on WordingBase, FrCommon {
     // The closed water of a Cats case (GEN-070; owner, 2026-12-04,
     // "Approve all"); plain, "Cats don't go in the water.", since
     // 2026-12-05 (owner, problem 86). Agent draft (TODO 142).
+    // A cat may sit on furniture that blocks a person (GEN-073, 2026-12-05).
+    if (mode == Mode.cat && c.climb.isNotEmpty) out.add(catsClimbRule());
     if (mode == Mode.cat && c.areas.any((AreaDef a) => a.closed)) {
       out.add("Les chats ne vont pas dans l'eau.");
     }
@@ -575,29 +596,39 @@ mixin FrStatements on WordingBase, FrCommon {
     return out.map(frTypo).toList();
   }
 
-  /// Agent draft (GEN-071, 2026-12-05; TODO 142).
-  @override
-  String barredRule(CaseDef c, Barred rule, Mode mode) => frTypo(
-    switch (rule.rule) {
-      BarredRule.animals =>
-        "Les rennes n'entrent pas dans les maisons, les boutiques et les "
-            'salles.',
-      BarredRule.outdoors => <String>[
-        for (final p in rule.people)
-          "${personName(c.people[p])} ne va jamais à l'intérieur.",
-      ].join(' '),
-    },
-  );
+  /// What the outdoors rule adds when it keeps its people off vehicles
+  /// too (owner, 2026-12-05, "Merged into the rule"): "ni dans les véhicules".
+  String vehiclesTail(Barred rule) =>
+      rule.kinds.isEmpty ? '' : ' ni dans les véhicules';
 
   /// Agent draft (GEN-071, 2026-12-05; TODO 142).
   @override
-  String barredHere(CaseDef c, Barred rule, Mode mode) => frTypo(
-    switch (rule.rule) {
-      BarredRule.animals => 'Aucun renne ne peut être ici.',
-      BarredRule.outdoors => <String>[
-        for (final p in rule.people)
-          '${personName(c.people[p])} ne peut pas être ici.',
-      ].join(' '),
-    },
-  );
+  String barredRule(
+    CaseDef c,
+    Barred rule,
+    Mode mode,
+  ) => frTypo(switch (rule.rule) {
+    // With the vehicles too when the rule names them (2026-12-05; draft).
+    BarredRule.animals =>
+      rule.kinds.isEmpty
+          ? "Les rennes n'entrent pas dans les maisons, les boutiques et les "
+                'salles.'
+          : "Les rennes n'entrent pas dans les maisons, les boutiques, les "
+                'salles et les véhicules.',
+    BarredRule.outdoors => <String>[
+      for (final p in rule.people)
+        "${personName(c.people[p])} ne va jamais à l'intérieur${vehiclesTail(rule)}.",
+    ].join(' '),
+  });
+
+  /// Agent draft (GEN-071, 2026-12-05; TODO 142).
+  @override
+  String barredHere(CaseDef c, Barred rule, Mode mode) =>
+      frTypo(switch (rule.rule) {
+        BarredRule.animals => 'Aucun renne ne peut être ici.',
+        BarredRule.outdoors => <String>[
+          for (final p in rule.people)
+            '${personName(c.people[p])} ne peut pas être ici.',
+        ].join(' '),
+      });
 }

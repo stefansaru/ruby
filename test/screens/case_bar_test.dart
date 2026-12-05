@@ -94,7 +94,8 @@ void main() {
       'lesson its own title', () {
     final easy = parseCase(casePacks['easy']![11]);
     expect(caseBarLine(easy, 11, lesson: false), 'Case 12 · Easy');
-    final cat = parseCase(casePacks['huge']!.first).copyWith(id: 'cat-huge-041');
+    final cat = parseCase(casePacks['huge']!.first)
+        .copyWith(id: 'cat-huge-041');
     expect(caseBarLine(cat, 40, lesson: false), 'Case 41 · Very hard');
     final made = easy.copyWith(id: '${randomIdPrefix}christmas-hard-77');
     expect(caseBarLine(made, 0, lesson: false), 'Hard');

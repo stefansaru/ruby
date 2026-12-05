@@ -74,8 +74,9 @@ void main() {
     expect(tester.binding.transientCallbackCount, 0);
   });
 
-  testWidgets('APP-UX-021 the doors wait four seconds for the art at most',
-      (tester) async {
+  testWidgets('APP-UX-021 the doors wait four seconds for the art at most', (
+    tester,
+  ) async {
     Art.loading.value = true;
     await _home(tester);
     await tester.pump(HomeScreen.artWait - const Duration(milliseconds: 100));
@@ -135,7 +136,10 @@ void main() {
     // The hang itself (initialize never completing) needs a fake video
     // platform, which is not a dependency (as in amethyst).
     expect(SplashScreen.ceiling, greaterThan(const Duration(seconds: 6)));
-    expect(SplashScreen.ceiling, lessThanOrEqualTo(const Duration(seconds: 10)));
+    expect(
+      SplashScreen.ceiling,
+      lessThanOrEqualTo(const Duration(seconds: 10)),
+    );
   });
 
   test('APP-UX-021 the end of the video: within the slack of its end, or '
@@ -157,15 +161,19 @@ void main() {
     expect(SplashScreen.slack, lessThan(const Duration(milliseconds: 500)));
   });
 
-  test('APP-UX-021 the splash plays only when its file is in the bundle',
-      () async {
-    expect(await hasSplash(_Bundle(<String>[splashAsset])), isTrue);
-    expect(await hasSplash(_Bundle(<String>['assets/art/ui/paper.png'])),
-        isFalse);
-    expect(await hasSplash(_Bundle(null)), isFalse);
-    // The game's own bundle has none yet (the video is not made).
-    expect(await hasSplash(), isFalse);
-  });
+  test(
+    'APP-UX-021 the splash plays only when its file is in the bundle',
+    () async {
+      expect(await hasSplash(_Bundle(<String>[splashAsset])), isTrue);
+      expect(
+        await hasSplash(_Bundle(<String>['assets/art/ui/paper.png'])),
+        isFalse,
+      );
+      expect(await hasSplash(_Bundle(null)), isFalse);
+      // The game's own bundle has none yet (the video is not made).
+      expect(await hasSplash(), isFalse);
+    },
+  );
 
   testWidgets('APP-UX-021 the first frame waits for the art, four seconds at '
       'most', (tester) async {

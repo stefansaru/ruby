@@ -14,6 +14,7 @@ import '../theme/palette.dart';
 import '../widgets/art.dart';
 import '../widgets/clue_text.dart';
 import '../widgets/piece.dart';
+import '../widgets/shape_centre.dart';
 import '../widgets/ui_art.dart';
 import 'case_screen.dart' show cardPieceSize;
 
@@ -39,51 +40,109 @@ class StatementLine extends StatelessWidget {
   final ValueChanged<String>? onTerm;
 
   @override
-  Widget build(BuildContext context) => Padding(
-    padding: const EdgeInsets.symmetric(vertical: 2),
-    child: Row(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: <Widget>[
-        Padding(
-          padding: const EdgeInsets.only(top: 1, right: 6),
-          // The drawn marks of the art when there are any (`UiArt.markMet`
-          // ...), at 20 pixels, where the empty ring still reads on pale
-          // paper; else the icons of before, at 18.
-          child: UiIcon(
-            switch (mark) {
-              ClueMark.met => UiArt.markMet,
-              ClueMark.broken => UiArt.markBroken,
-              ClueMark.open => UiArt.markOpen,
-            },
-            imageKey: ValueKey<String>('mark-${mark.name}'),
-            size: 20,
-            fallbackSize: 18,
-            fallback: switch (mark) {
-              ClueMark.met => Icons.check_circle,
-              ClueMark.broken => Icons.cancel,
-              ClueMark.open => Icons.radio_button_unchecked,
-            },
-            color: switch (mark) {
-              ClueMark.met => Colors.green,
-              ClueMark.broken => Colors.red,
-              ClueMark.open => Colors.black38,
-            },
-            semanticLabel: switch (mark) {
-              ClueMark.met => words.fitsMark,
-              ClueMark.broken => words.doesNotFitMark,
-              ClueMark.open => null,
-            },
-          ),
-        ),
-        Expanded(
-          child: spans == null
-              ? ClueText(text, onTerm: onTerm)
-              : ClueText.linked(spans!, onTerm: onTerm),
-        ),
-      ],
+  Widget build(BuildContext context) => MarkedLine(
+    // The drawn marks of the art when there are any (`UiArt.markMet`
+    // ...), at 20 pixels, where the empty ring still reads on pale
+    // paper; else the icons of before, at 18.
+    mark: UiIcon(
+      switch (mark) {
+        ClueMark.met => UiArt.markMet,
+        ClueMark.broken => UiArt.markBroken,
+        ClueMark.open => UiArt.markOpen,
+      },
+      imageKey: ValueKey<String>('mark-${mark.name}'),
+      size: 20,
+      fallbackSize: 18,
+      fallback: switch (mark) {
+        ClueMark.met => Icons.check_circle,
+        ClueMark.broken => Icons.cancel,
+        ClueMark.open => Icons.radio_button_unchecked,
+      },
+      color: switch (mark) {
+        ClueMark.met => Colors.green,
+        ClueMark.broken => Colors.red,
+        ClueMark.open => Colors.black38,
+      },
+      semanticLabel: switch (mark) {
+        ClueMark.met => words.fitsMark,
+        ClueMark.broken => words.doesNotFitMark,
+        ClueMark.open => null,
+      },
     ),
+    child: spans == null
+        ? ClueText(text, onTerm: onTerm)
+        : ClueText.linked(spans!, onTerm: onTerm),
   );
 }
+
+/// A line of a list behind a small mark (a statement's tick, cross or
+/// ring, a rule's lightbulb, the cross of a wrong square): the mark in a
+/// box of [markSide] on the left, centred on the middle of the text's
+/// first line, whichever of the two is the taller (owner, 2026-12-05,
+/// problem 94: "Text in the panels should be slightly bigger and aligned
+/// with the circle"; APP-UX-029). Until then both were set at the top,
+/// and the text sat low beside its circle.
+class MarkedLine extends StatelessWidget {
+  const MarkedLine({required this.mark, required this.child, super.key});
+
+  final Widget mark;
+  final Widget child;
+
+  /// The side of the box of the mark, in logical pixels.
+  static const double markSide = 20;
+
+  /// The gap between the mark and the words.
+  static const double gap = 6;
+
+  @override
+  Widget build(BuildContext context) {
+    final line = lineHeightOf(context);
+    return Padding(
+      padding: const EdgeInsets.symmetric(vertical: 2),
+      child: Row(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: <Widget>[
+          Padding(
+            padding: EdgeInsets.only(
+              top: line > markSide ? (line - markSide) / 2 : 0,
+              right: gap,
+            ),
+            child: SizedBox.square(
+              dimension: markSide,
+              child: Center(child: mark),
+            ),
+          ),
+          Expanded(
+            child: Padding(
+              padding: EdgeInsets.only(
+                top: line < markSide ? (markSide - line) / 2 : 0,
+              ),
+              child: child,
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+/// The height of one line of the text style in use at [context], scaled
+/// as the text is.
+double lineHeightOf(BuildContext context) {
+  final painter = TextPainter(
+    text: TextSpan(text: 'Hg', style: DefaultTextStyle.of(context).style),
+    textDirection: TextDirection.ltr,
+    textScaler: MediaQuery.textScalerOf(context),
+  )..layout();
+  final height = painter.height;
+  painter.dispose();
+  return height;
+}
+
+/// How much larger the words on a person's card are than the body text
+/// of the screen (owner, 2026-12-05, problem 94, ruling "Centre all +
+/// 10%"; APP-UX-029).
+const double cardTextFactor = 1.1;
 
 /// One rule of the case above the statements: the game's lightbulb, small,
 /// on the left at the height of the first line, then the rule as a plain
@@ -100,25 +159,76 @@ class RuleLine extends StatelessWidget {
   static const Key bulbKey = ValueKey<String>('rule-bulb');
 
   @override
-  Widget build(BuildContext context) => Padding(
-    padding: const EdgeInsets.symmetric(vertical: 2),
-    child: Row(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: <Widget>[
-        const Padding(
-          padding: EdgeInsets.only(top: 1, right: 6),
-          child: UiIcon(
-            UiArt.hint,
-            imageKey: bulbKey,
-            size: 20,
-            fallbackSize: 18,
-            fallback: Icons.lightbulb_outline,
-          ),
-        ),
-        Expanded(child: ClueText(text)),
-      ],
+  Widget build(BuildContext context) => MarkedLine(
+    mark: const UiIcon(
+      UiArt.hint,
+      imageKey: bulbKey,
+      size: 20,
+      fallbackSize: 18,
+      fallback: Icons.lightbulb_outline,
     ),
+    child: ClueText(text),
   );
+}
+
+/// The size of the words of a card: the body text's, [cardTextFactor]
+/// larger.
+double cardBodySize(BuildContext context) =>
+    (Theme.of(context).textTheme.bodyMedium?.fontSize ?? 14) * cardTextFactor;
+
+TextStyle? _larger(TextStyle? style) {
+  final size = style?.fontSize;
+  return size == null
+      ? style
+      : style!.copyWith(fontSize: size * cardTextFactor);
+}
+
+/// The piece on a card, its drawn shape in the middle of its box: the
+/// centre of the shape of a head is measured once per picture
+/// ([ShapeCentres]), and until it is known the picture is drawn centred
+/// (owner, 2026-12-05, problem 91; APP-UX-029).
+class CardPiece extends StatefulWidget {
+  const CardPiece({
+    required this.piece,
+    required this.colour,
+    required this.letter,
+    required this.size,
+    required this.standing,
+    super.key,
+  });
+
+  final Piece piece;
+  final Color colour;
+  final String letter;
+  final double size;
+  final Standing standing;
+
+  @override
+  State<CardPiece> createState() => _CardPieceState();
+}
+
+class _CardPieceState extends State<CardPiece> {
+  @override
+  Widget build(BuildContext context) {
+    final image = widget.piece.image;
+    Offset? centre;
+    if (image != null) {
+      centre = ShapeCentres.of(image);
+      if (centre == null) {
+        ShapeCentres.measure(image).then((_) {
+          if (mounted) setState(() {});
+        });
+      }
+    }
+    return PieceView(
+      piece: widget.piece,
+      colour: widget.colour,
+      letter: widget.letter,
+      size: widget.size,
+      standing: widget.standing,
+      shapeCentre: centre,
+    );
+  }
 }
 
 /// The card of person [p]: their piece, name, square and statements, the
@@ -206,8 +316,10 @@ class PersonCard extends StatelessWidget {
               padding: drawn
                   ? const EdgeInsets.fromLTRB(12, 10, 6, 12)
                   : const EdgeInsets.fromLTRB(10, 8, 4, 8),
+              // The head and the words centred on each other (owner,
+              // 2026-12-05, problem 91: "Cora and Ben are not centered
+              // vertically in their panel"; APP-UX-029).
               child: Row(
-                crossAxisAlignment: CrossAxisAlignment.start,
                 children: <Widget>[
                   ValueListenableBuilder<Art?>(
                     valueListenable: Art.loaded,
@@ -219,7 +331,7 @@ class PersonCard extends StatelessWidget {
                         find,
                         heads: Progress.heads.value,
                       );
-                      return PieceView(
+                      return CardPiece(
                         piece: piece,
                         // A letter on a card is black, never of a person's
                         // colour (owner, 2026-12-01); a head several people
@@ -242,66 +354,62 @@ class PersonCard extends StatelessWidget {
                   ),
                   const SizedBox(width: 10),
                   Expanded(
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: <Widget>[
-                        Text(
-                          '${pieceTitle(c, p, mode)}$traits$where',
-                          style: Theme.of(context).textTheme.titleSmall,
-                        ),
-                        if (person.isSilent)
-                          StatementLine(
-                            // With its links: "its area" opens the card
-                            // of an area (owner, 2026-12-02).
-                            words.silentLine(c, mode),
-                            session.silentMark,
-                            onTerm: onTerm,
-                          )
-                        else
-                          for (final clue in session.statementsOf(
-                            p,
-                            shown: shown,
-                          ))
-                            StatementLine(
-                              describeClue(c, clue, mode),
-                              session.markOf(clue),
-                              spans: linkedClue(c, clue, mode),
-                              onTerm: onTerm,
-                            ),
-                        // On a wrong square: said as the last line of the
-                        // list, with a cross.
-                        if (session.misplaced(p))
-                          Padding(
-                            key: ValueKey<String>('misplaced-${person.id}'),
-                            padding: const EdgeInsets.symmetric(vertical: 2),
-                            child: Row(
-                              crossAxisAlignment: CrossAxisAlignment.start,
-                              children: <Widget>[
-                                const Padding(
-                                  padding: EdgeInsets.only(top: 1, right: 6),
-                                  child: UiIcon(
-                                    UiArt.markWrongPlace,
-                                    fallback: Icons.cancel,
-                                    size: 20,
-                                    fallbackSize: 18,
-                                    color: Colors.red,
-                                  ),
-                                ),
-                                Expanded(
-                                  child: Text(
-                                    // One line in every story: "Wrong
-                                    // square: " and the hint's first
-                                    // reason (owner, 2026-12-02).
-                                    noticeWrongSquare(c, session.pos, p, mode),
-                                    style: boldOf(
-                                      Theme.of(context).textTheme.bodyMedium,
-                                    ),
-                                  ),
-                                ),
-                              ],
+                    child: DefaultTextStyle.merge(
+                      style: TextStyle(fontSize: cardBodySize(context)),
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: <Widget>[
+                          Text(
+                            '${pieceTitle(c, p, mode)}$traits$where',
+                            style: _larger(
+                              Theme.of(context).textTheme.titleSmall,
                             ),
                           ),
-                      ],
+                          if (person.isSilent)
+                            StatementLine(
+                              // With its links: "its area" opens the card
+                              // of an area (owner, 2026-12-02).
+                              words.silentLine(c, mode),
+                              session.silentMark,
+                              onTerm: onTerm,
+                            )
+                          else
+                            for (final clue in session.statementsOf(
+                              p,
+                              shown: shown,
+                            ))
+                              StatementLine(
+                                describeClue(c, clue, mode),
+                                session.markOf(clue),
+                                spans: linkedClue(c, clue, mode),
+                                onTerm: onTerm,
+                              ),
+                          // On a wrong square: said as the last line of the
+                          // list, with a cross.
+                          if (session.misplaced(p))
+                            MarkedLine(
+                              key: ValueKey<String>('misplaced-${person.id}'),
+                              mark: const UiIcon(
+                                UiArt.markWrongPlace,
+                                fallback: Icons.cancel,
+                                size: 20,
+                                fallbackSize: 18,
+                                color: Colors.red,
+                              ),
+                              child: Text(
+                                // One line in every story: "Wrong square: "
+                                // and the hint's first reason (owner,
+                                // 2026-12-02).
+                                noticeWrongSquare(c, session.pos, p, mode),
+                                style: boldOf(
+                                  _larger(
+                                    Theme.of(context).textTheme.bodyMedium,
+                                  ),
+                                ),
+                              ),
+                            ),
+                        ],
+                      ),
                     ),
                   ),
                   if (shown < session.extrasOf(p).length)

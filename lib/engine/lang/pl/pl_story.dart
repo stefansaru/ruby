@@ -7,6 +7,7 @@ import '../../atoms.dart';
 import '../../clue.dart';
 import '../../logic_solver.dart';
 import '../../model.dart';
+import '../../objects.dart';
 import '../../story.dart';
 import '../../wrong_square.dart';
 import '../base.dart';
@@ -75,25 +76,24 @@ mixin PlStory on WordingBase, PlNames {
   /// holu. Cora znalazła myszkę.") "Jedyny" agrees with the finder.
   @override
   String solvedLine(CaseDef c, List<int> pos, Mode mode) {
+    // "**Dana** znalazła kotka w **sypialni**, na łóżku." (GEN-075; agent
+    // draft of the owner's English of 2026-12-05, TODO 142). Until that
+    // day "**Cora** była jedyną kotką ... z myszką. Cora ją znalazła."
     final who = c.people[c.answerIn(pos)];
     final g = genderOf(who);
-    final taker = personName(who);
-    final where = inArea(c, c.cells[pos[c.silent]].area);
+    final at = c.cells[pos[c.silent]];
     final find = findOf(c, mode);
-    final noun = findNoun(find);
-    final only = switch (folkOf(c, mode)) {
-      Folk.people => 'jedyną osobą',
-      Folk.cats => g == G.f ? 'jedyną kotką' : 'jedynym kotem',
-      Folk.cast => 'jedyną postacią',
-    };
-    final it = switch (noun.g) {
-      G.f => 'ją',
-      G.pv || G.pn => 'je',
-      _ => 'go',
-    };
+    var on = '';
+    final loc = at.kind < 0 ? null : objectOf(c, at.kind).loc;
+    if (loc != null) {
+      final inside = isVehicle(c, at.kind)
+          ? insideVehicle(c, at.kind, mode)
+          : objectOf(c, at.kind).prep == 'w';
+      on = ', ${inside ? 'w' : 'na'} $loc';
+    }
     return plTie(
-      '**$taker** ${byl(g)} $only $where ${zPrep(noun.ins)} ${noun.ins}. '
-      '$taker $it ${findDid(find, g)}.',
+      '**${personName(who)}** ${findDid(find, g)} ${findNoun(find).acc} '
+      '${inArea(c, at.area)}$on.',
     );
   }
 

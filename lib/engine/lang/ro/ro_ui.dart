@@ -7,6 +7,7 @@
 library;
 
 import '../../model.dart';
+import '../../objects.dart';
 import '../../story.dart';
 import '../../tier.dart';
 import '../base.dart';
@@ -80,6 +81,66 @@ mixin RoUi on WordingBase, RoNames, RoCommon {
     Mode.cat => 'Pisici',
     Mode.christmas => 'Crăciun',
   };
+
+  /// The menu's rules entries (owner, 2026-12-05, approved; APP-UX-028).
+  @override
+  String rulesMenuLabel(Mode mode) => switch (mode) {
+    Mode.detective => 'Reguli: detectiv',
+    Mode.cat => 'Reguli: pisici',
+    Mode.christmas => 'Reguli: Crăciun',
+  };
+
+  /// The rules cards (APP-UX-028). The climbing rule, the water and the
+  /// reindeer lines are the case's own; the others are an agent draft of
+  /// the approved English (2026-12-05; TODO 142).
+  @override
+  List<(String, String)> modeRules(Mode mode) => switch (mode) {
+    Mode.detective => <(String, String)>[
+      ('O persoană pe fiecare rând și pe fiecare coloană.', 'person'),
+      ('Nimeni nu stă pe mobila care umple o căsuță.', 'person'),
+      ('Hoțul era singura persoană dintr-o zonă cu rubinul.', 'thing'),
+    ],
+    Mode.cat => <(String, String)>[
+      ('O pisică pe fiecare rând și pe fiecare coloană.', 'cat'),
+      (catsClimbRule(), 'cat'),
+      ('Pisicile nu intră în apă.', 'cat'),
+      ('Singura pisică dintr-o zonă cu șoricelul l-a găsit.', 'mouse'),
+    ],
+    Mode.christmas => <(String, String)>[
+      ('Un prieten pe fiecare rând și pe fiecare coloană.', 'friend'),
+      ('Renii nu intră în case, magazine, săli sau vehicule.', 'reindeer'),
+      ('Frosty nu intră niciodată înăuntru sau în vehicule.', 'frosty'),
+      ('Singurul prieten dintr-o zonă cu lucrul pierdut l-a găsit.', 'thing'),
+    ],
+  };
+
+  /// The lines of an object's card, in one story (GEN-078). The owner's
+  /// approved Romanian of 2026-12-05 for the car, the cats and the
+  /// reindeer; the others an agent draft in the same pattern (TODO 142).
+  /// "în ea" for a feminine noun ("mașină"), "în el" for the others.
+  @override
+  String objectUse(ObjectUse use, Mode mode, String object) {
+    final who = mode == Mode.christmas ? 'Prietenii' : 'Oamenii';
+    final it = (roObjects[object]?.fem ?? false) ? 'ea' : 'el';
+    return switch (use) {
+      ObjectUse.inside1 => '$who pot fi în $it.',
+      ObjectUse.inside2 => '$who pot fi în $it, în față sau în spate.',
+      ObjectUse.inside3 =>
+        '$who pot fi în $it, în față, la mijloc sau în spate.',
+      ObjectUse.tractorSeat => '$who pot sta doar pe scaunul din spate.',
+      ObjectUse.standOn => '$who pot sta pe $it.',
+      ObjectUse.nobody => 'Nimeni nu poate fi aici.',
+      ObjectUse.catsOnTop => 'Pisicile pot sta deasupra.',
+      ObjectUse.catsOn => 'Pisicile pot sta pe $it.',
+      ObjectUse.noCat => 'Nicio pisică nu poate fi aici.',
+      ObjectUse.reindeerFrosty => 'Renii și Frosty nu pot fi aici.',
+    };
+  }
+
+  /// Approved by the owner on 2026-12-05 (GEN-073).
+  @override
+  String catsClimbRule() =>
+      'Pisicile pot sta și pe mese, rafturi și alte mobile.';
 
   /// "5 personaje" for the detective; "4 pisici" and "4 prieteni" in the
   /// other stories (owner, 2026-12-01). [people] counts the silent piece
@@ -274,7 +335,9 @@ mixin RoUi on WordingBase, RoNames, RoCommon {
         ? '$squares'
         : '$squares sau $most';
     final it = _it(object);
-    if (!sit) return 'Acoperă $many căsuțe.';
+    // People are in a vehicle, not on it: its card says only its size
+    // (GEN-078; the lines of `objectUseLines` say where they sit).
+    if (!sit || (mode != Mode.cat && vehicleKinds.contains(object))) return 'Acoperă $many căsuțe.';
     if (mode == Mode.cat) {
       // The owner's cat wording (2026-12-04, "Approve all"). Agent draft.
       final prep = roInKinds.contains(object) ? 'în' : 'pe';

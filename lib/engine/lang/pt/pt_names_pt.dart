@@ -13,6 +13,12 @@ import '../words.dart';
 import 'pt_names.dart';
 
 const Map<String, N> ptObjects = <String, N>{
+  // The objects of input/new26 (owner's room audit, "Approve all",
+  // 2026-12-05): agent drafts (TODO 142).
+  'vanity unit': ('móvel de lavatório', 'm'),
+  'camp chair': ('poltrona desdobrável', 'f'),
+  'washstand': ('lavatório de pé', 'm'),
+  'coffee bar': ('balcão de café expresso', 'm'),
   'hedge': ('sebe', 'f'),
   'wardrobe': ('roupeiro', 'm'),
   'clothes rack': ('bengaleiro', 'm'),
@@ -99,7 +105,7 @@ const Map<String, N> ptAreas = <String, N>{
   'Courtyard': ('Pátio Interior', 'm'),
   'Cellar': ('Cave', 'f'),
   'Terrace': ('Esplanada', 'f'),
-  'Tulip Beds': ('Túlipas', 'fp'),
+  'Tulip Beds': ('Jardim de Túlipas', 'm'), // GEN-076, 2026-12-05
   'Potting Shed': ('Barracão', 'm'),
   'Food Court': ('Zona de Restauração', 'f'),
   'Campsite': ('Parque de Campismo', 'm'),

@@ -111,8 +111,24 @@ class Story {
 /// What the case text says the codes stand for, read without the engine.
 class Names {
   Names(String text) {
+    final seen = <String>{};
     for (final line in text.split('\n')) {
       final t = line.trim().split(RegExp(r'\s+'));
+      // A row of a grid: "Kc. Ld1 B..", an area, a kind and an instance per
+      // square. The witness counts the objects of each kind itself: the
+      // squares of one instance are one object, "." is an object alone
+      // (GEN-074: one alone is "the chair").
+      if (grids.isNotEmpty &&
+          !_keywords.contains(t[0]) &&
+          t.every((String x) => x.length == 3)) {
+        for (final x in t) {
+          if (x[1] == '.') continue;
+          if (x[2] == '.' || seen.add('${grids.length}|${x[1]}|${x[2]}')) {
+            objects[x[1]] = (objects[x[1]] ?? 0) + 1;
+          }
+        }
+        continue;
+      }
       switch (t[0]) {
         case 'area':
           // The areas English shows by another name than their key
@@ -132,7 +148,7 @@ class Names {
             'Fire Ring' => 'Fire Circle',
             'Tents' => 'Campsite',
             'Potting Shed' => 'Tool Shed',
-            'Tulip Beds' => 'Tulips',
+            'Tulip Beds' => 'Tulip Garden',
             'Pines' => 'Evergreens',
             'Boat House' => 'Shed',
             'Open Ice' => 'Lake',
@@ -177,6 +193,19 @@ class Names {
             // Problem 80 (owner, 2026-12-04).
             'kitchen worktop' => 'worktop',
             'pool table' => 'billiard table',
+            // The new26 objects (owner, 2026-12-05, "Approve renames").
+            'corner cafe counter' => 'corner bar',
+            'bank teller counter' => "cashier's desk",
+            'shop counter' => 'cash desk',
+            'flower stall' => 'bouquet stall',
+            'coffee bar' => 'espresso bar',
+            'coffee sacks' => 'bean sacks',
+            'chocolate fountain' => 'cocoa fountain',
+            'toy counter' => 'teddy counter',
+            'toy shelf' => 'teddy rack',
+            'wrapping table' => 'parcel bench',
+            'camp chair' => 'folding seat',
+            'sweet jar shelf' => 'sweet jar rack',
             'ski lift' => 'chairlift',
             _ => name,
           };
@@ -195,6 +224,24 @@ class Names {
       }
     }
   }
+  static const Set<String> _keywords = <String>{
+    'case', 'title', 'setting', 'area', 'kind', 'grid', 'person', 'silent',
+    'victim', 'clue', 'extra', 'lost', 'liar', 'notouch', 'solution', //
+    'closed', 'barred', 'climb', 'open', 'rule', 'seat',
+  };
+
+  /// How many objects of each kind code the grids hold.
+  final Map<String, int> objects = <String, int>{};
+
+  /// True when the sentences are the cats': a cat is on a vehicle, a
+  /// person in it (GEN-078).
+  bool cats = false;
+
+  /// "the chair" when the case has one, else "a chair" (GEN-074).
+  String an(String code, {bool denied = false}) => objects[code] == 1
+      ? 'the ${kind[code]}'
+      : _an(kind[code]!, denied: denied);
+
   String? lost;
   final Map<String, String> area = <String, String>{};
   final Map<String, String> kind = <String, String>{};
@@ -206,11 +253,19 @@ class Names {
   final List<String> grids = <String>[];
 }
 
+/// The vehicles, the witness's own list (GEN-078, owner 2026-12-05).
+const Set<String> _vehicles = <String>{
+  'car', 'bus', 'tractor', 'boat', 'canoe', 'lifeboat', 'rickshaw', //
+  'wagon', 'sleigh', 'toboggan',
+};
+
 /// "a chair", "an armchair"; and for the objects whose name is a plural,
 /// "some reeds", or "any reeds" after "not" (2026-12-01; the mail bags
 /// since 2026-12-04). The witness keeps its own list of such names.
 String _an(String noun, {bool denied = false}) {
-  if (noun == 'reeds' || noun == 'mail bags') {
+  if (const <String>{
+    'reeds', 'mail bags', 'larder shelves', 'bean sacks', 'spice sacks', //
+  }.contains(noun)) {
     return '${denied ? 'any' : 'some'} $noun';
   }
   return 'aeiou'.contains(noun[0]) ? 'an $noun' : 'a $noun';
@@ -230,7 +285,9 @@ String _an(String noun, {bool denied = false}) {
         false,
       );
     case 'on':
-      return (<String>['on ${_an(n.kind[t[1]]!)}'], false);
+      // A person or a friend is in a vehicle, a cat on it (GEN-078).
+      final inside = _vehicles.contains(n.kind[t[1]]) && !n.cats;
+      return (<String>['${inside ? 'in' : 'on'} ${n.an(t[1])}'], false);
     case 'beside':
       if (t.length == 3) {
         final sides = int.parse(t[2].substring(1));
@@ -242,7 +299,7 @@ String _an(String noun, {bool denied = false}) {
           false,
         );
       }
-      return (<String>['beside ${_an(n.kind[t[1]]!, denied: denied)}'], false);
+      return (<String>['beside ${n.an(t[1], denied: denied)}'], false);
     case 'front':
       return (<String>['in front of a ${t[1]}'], false);
     case 'row':
@@ -258,7 +315,7 @@ String _an(String noun, {bool denied = false}) {
     case 'areacorner':
       return (<String>['in a corner of', 'area'], false);
     case 'sees':
-      return (<String>['see ${_an(n.kind[t[1]]!, denied: denied)}'], false);
+      return (<String>['see ${n.an(t[1], denied: denied)}'], false);
     case 'line':
       final line = t[1] == 'row' ? ' row' : ' column';
       // W7: not on the one in the line.
@@ -292,7 +349,10 @@ List<String> faults(
               : said
                     .replaceAll(RegExp('; $thing [^.]*'), '')
                     .replaceAll(', and $thing too,', ''))
-          .replaceAll(RegExp(', but (was|were) not on (it|them)'), ', but w');
+          .replaceAll(
+            RegExp(', but (was|were) not (on|in) (it|them)'),
+            ', but w',
+          );
   void must(String phrase) {
     if (!sentence.contains(phrase)) out.add('lacks "$phrase"');
   }
@@ -563,7 +623,7 @@ void _readAll(
   final kinds = <String>{};
   var read = 0;
   for (final s in cases) {
-    final names = Names(s.text);
+    final names = Names(s.text)..cats = story == Story.cats;
     final clues = <(String, String)>[
       for (var i = 0; i < s.c.clues.length; i++)
         (s.oracle.clueLines[i], describeClue(s.c, s.c.clues[i], mode, about)),

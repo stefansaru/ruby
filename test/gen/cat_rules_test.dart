@@ -22,18 +22,20 @@ import 'package:ruby/gen/gen_scene.dart';
 import '../support/oracle.dart';
 
 /// A small Cats case on the Farm: a Field with a tree and a table, a Pond
-/// with a boat, the Pond closed.
+/// with a boat, the Pond closed, the table a furniture top a cat climbs
+/// (GEN-073).
 String farm({
   String id = 'cat-easy-001',
   String closed = 'closed P',
   String tree = 'sit',
+  String climb = 'climb t',
   String rows =
       'A.. A.. P.. P..\nAe. A.. Pb1 Pb1\nA.. At. P.. A..\nA.. A.. A.. A..',
   String solution = '',
 }) =>
     'case $id\ntitle The Sleepy Mouse in the Field\nsetting farm_cat\n'
     'area A Field\narea P Pond\n$closed\n'
-    'kind b sit boat\nkind e $tree tree\nkind t block table\n'
+    'kind b sit boat\nkind e $tree tree\nkind t block table\n$climb\n'
     'grid Farm 4 4\n$rows\n'
     'person A Anna f\nperson B Ben m\nperson C Cora f\nsilent V Vera f\n'
     '$solution\n';
@@ -55,9 +57,10 @@ void main() {
       // The boat in the Pond.
       expect(c.canOccupy(at(c, 2, 3)), isTrue);
       expect(c.isClosed(at(c, 2, 3)), isFalse);
-      // A tree a cat can be on; a table it cannot.
+      // A tree a cat can be on; a table only by the climb line (GEN-073).
       expect(c.canOccupy(at(c, 2, 1)), isTrue);
-      expect(c.canOccupy(at(c, 3, 2)), isFalse);
+      expect(c.canOccupy(at(c, 3, 2)), isTrue);
+      expect(parseCase(farm(climb: '')).canOccupy(at(c, 3, 2)), isFalse);
       expect(c.isClosed(at(c, 3, 2)), isFalse);
       expect(c.canOccupy(at(c, 1, 1)), isTrue);
     });
@@ -114,20 +117,22 @@ void main() {
     });
 
     test('GEN-070 a cat can be on a tree, a bookcase, a boat; not on a '
-        'bathtub, a table or a bus', () {
+        'bathtub or a trough', () {
       for (final yes in <String>[
         'tree', 'cat tree', 'bookcase', 'cardboard box', 'boat', 'raft', //
         'footbridge', 'chair', 'bed',
+        // Since 2026-12-05 (GEN-073 and the vehicles ruling).
+        'table', 'counter', 'bus',
       ]) {
         expect(catCanBeOn[yes], isTrue, reason: yes);
       }
       for (final no in <String>[
-        'bathtub', 'table', 'bus', 'trough', 'duck', 'swim ring', 'counter', //
+        'bathtub', 'trough', 'duck', 'swim ring', //
         'canoe', // owner, 2026-12-04: "No canoe"
       ]) {
         expect(catCanBeOn[no], isFalse, reason: no);
       }
-      expect(catCanBeOn.values.where((bool b) => b).length, 50);
+      expect(catCanBeOn.values.where((bool b) => b).length, 74);
       expect(
         () => catSits(const KindSpec('?', 'unheard of', sit: true)),
         throwsStateError,
@@ -161,8 +166,14 @@ void main() {
       for (final a in c.areas) {
         expect(a.closed, waterRooms.contains(a.name), reason: a.name);
       }
-      for (final k in c.kinds) {
-        expect(k.canOccupy, catCanBeOn[k.name], reason: k.name);
+      for (var i = 0; i < c.kinds.length; i++) {
+        final k = c.kinds[i];
+        expect(c.canBeOnKind(i), catCanBeOn[k.name], reason: k.name);
+        // A furniture top is written block and climbed (GEN-073).
+        expect(
+          k.canOccupy,
+          catCanBeOn[k.name]! && !climbKinds.contains(k.name),
+        );
       }
       expect(narrowLine(c), isNull);
       for (final x in c.solution!) {
@@ -289,15 +300,16 @@ void main() {
       final en = wordings[Language.enGb]!;
       expect(
         plain(en.clue(c, Is(b, OnKind(tree)), Mode.cat)),
-        'He was in a tree.',
+        // The farm has one tree: "the tree" (GEN-074).
+        'He was in the tree.',
       );
       expect(
         plain(en.clue(c, Is(b, OnKind(boat)), Mode.cat)),
-        'He was on a boat.',
+        'He was on the boat.',
       );
       expect(
         plain(en.clue(c, Is(b, LineHas(tree, row: true)), Mode.cat)),
-        'He had a tree in his row, but was not in it.',
+        'He had the tree in his row, but was not in it.',
       );
     });
 
@@ -306,16 +318,17 @@ void main() {
         for (final l in Language.values)
           l: plain(wordings[l]!.clue(c, Is(b, OnKind(tree)), Mode.cat)),
       };
-      expect(said[Language.enUs], 'He was in a tree.');
-      expect(said[Language.fr], contains('dans un'));
-      expect(said[Language.es], contains(' en un'));
-      expect(said[Language.ro], contains('într-un'));
+      // One tree: the definite article (GEN-074).
+      expect(said[Language.enUs], 'He was in the tree.');
+      expect(said[Language.fr], contains('dans l’'));
+      expect(said[Language.es], contains(' en el'));
+      expect(said[Language.ro], contains('în copac'));
       expect(said[Language.pl], contains('na drzewie'));
       // Denied, and of a line.
       final ro = wordings[Language.ro]!;
       expect(
         plain(ro.clue(c, Is(b, Not(OnKind(tree))), Mode.cat)),
-        contains('în niciun'),
+        'Nu era în copac.',
       );
       for (final l in Language.values) {
         final line = plain(

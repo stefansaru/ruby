@@ -319,6 +319,57 @@ Frozen Lake's Boat House and the Snow Train's Luggage Car. Who stays where is
 `outdoors` ("Never indoors"). *Why data, not names in code:* a room or a member added
 later says it once, where it is defined.
 
+**Furniture tops, vehicles, the tractor's seat** (owner, 2026-12-05, the evening).
+`climbKinds` in `lib/data/settings.dart` (`KindSpec.climb`) names the furniture tops a cat
+sits on although they block for people (GEN-073, "Cats climb", "Furniture tops": "we
+should have a rule for cats to stay in places humans can't"): table, long table, dining
+table, work table, pool table, tool bench, workbench, desk, corner desk, reception desk,
+control desk, counter, corner counter, service counter, bar counter, kitchen worktop,
+shelf, bookshelf, bookcase, wardrobe, trunk, trunk stack, cardboard box, crate, stall,
+and (owner, the same evening: "Washing machine, Locker, Display case, Kiosk") washer,
+locker, display case, kiosk.
+Only a Cats case reads it (its `climb` line). `vehicleKinds` (`KindSpec.vehicle`) names
+the vehicles no reindeer and no Frosty are on (GEN-071, "Never on any"): car, bus,
+tractor, boat, canoe, lifeboat, rickshaw, wagon, sleigh, toboggan. `backSeatKinds`
+(`KindSpec.backSeat`) the vehicles whose people sit only at the back (GEN-077, "People
+seat, cats both"): the tractor. *Why names, like `landmarks`:* a name means the same in
+every place, and a place added later needs no flag of its own.
+
+**The new shop and room objects in their rooms** (owner, 2026-12-05: the sheets of
+input/new26 "Cut all", docs/Art.md 12.49; the rooms of the approved room audit, "Approve
+all", `output/audit_1205/objects_by_area.md`, and docs/Art.md 12.46 and 12.47, as listed in
+`output/new26_check/placement.md`). *Why:* the general counter, display case, stove, shelf
+and dining chair stood in rooms they do not fit, so the rooms did not read as themselves.
+
+| Place (mode) | Room | Now |
+|---|---|---|
+| Home (D) | Bathroom | vanity unit in place of the wardrobe (no washstand: the place's 36 codes are all in use) |
+| Beach (D, C) | Cafe; Sand, Pier | corner cafe counter (must) in place of the corner counter; deckchair |
+| City (D, C) | Cafe; Bank | corner cafe counter (must) in place of the corner counter; bank teller counter (must) and safe, the reception desk kept |
+| School (D, C) | Canteen | serving counter (must) in place of the counter |
+| Ship (D, C) | Bridge; Deck, Bow | ship wheel (must); deckchair |
+| Camp (D) | Fire Ring; Tents, Field | camp chair; camp chair in place of the dining chair |
+| Park (D, C) | Cafe | corner cafe counter (must) in place of the corner counter |
+| Museum (D) | Gift Shop; Cafe | shop counter; corner cafe counter (must) in place of the corner counter |
+| Cabin (X) | Pantry | larder shelves in place of the corner counter |
+| Workshop (X) | Wrapping Room | wrapping table (its must) |
+| Stable (X) | Tack Room | saddle rack (its must) |
+| Village (X) | Bakery | bread oven (must) in place of the stove, pastry case (must) in place of the long table and the corner counter, bread rack in place of the shelf; each takes the code of what it replaced (36 in use) |
+| Winter Town (X) | Toy Shop; Chocolate Shop | toy counter (must) in place of the service counter, toy shelf; praline counter (must) in place of the service counter, sweet jar shelf, chocolate fountain |
+| Winter City (X) | Coffee House | coffee bar (must) in place of the service counter, coffee sacks (one can be on them), cake stand |
+| Winter Park (X) | Cafe | corner cafe counter (must) in place of the corner counter |
+| School (X) | Canteen | serving counter (must) in place of the counter |
+| Flower Market (C) | Flower Rows; Tulip Beds | flower stall (must) in place of the fruit stall; flower stall |
+| Paris (C) | Bakery; Bookshop | pastry case in place of the long table, bread rack in place of the shelf, bread oven; shop counter |
+| Cat Cafe (C) | Cafe Room | corner cafe counter |
+| Rooftops (C) | Bakery | pastry case in place of the long table, bread rack in place of the shelf |
+| Cairo, Indian Street, London (waiting) | Spice Lane; Tea Stall, Sweet Shop; Bookshop | spice sacks in place of the sack; spice sacks, shop counter; shop counter |
+
+Not placed: the washstand (the three Bathrooms' places, Home, the cats' Home and Grandma's
+House, have no code left; Grandma's House and the cats' Home not the vanity unit either).
+In Cats the counters, the safe and the flower stall are furniture tops (GEN-073), the
+deckchair a seat; the ship wheel, bread oven and bread rack block a cat.
+
 **Furniture groups** (GEN-072; owner, 2026-12-05, problem 81: three tables in the Cafe; "I
 would like the room to be more visually varied and more naturally looking"; ruling
 "Furniture groups"). `furnitureGroups` in `lib/data/settings.dart`: a table or a long
@@ -1344,7 +1395,15 @@ by `check_minimums.py`), approved as recommended (X1 to X6, C1 to C6, A1). GEN-0
   bus, the air mattress, the swim ring and the canoe: owner, 2026-12-04, "No canoe"). `KindSpec.sit` stays the people's table, for
   Detective and Christmas, in the five shared places too. The rooms of water of a Cats
   case are closed (`closed` in the case text, docs/Levels.md). A new kind in a Cats place
-  needs its row, or the generator stops (`catSits`).
+  needs its row, or the generator stops (`catSits`). The counts above are those of
+  2026-12-04. Since 2026-12-05 (GEN-073, "Cats climb", "Furniture tops") the tables,
+  desks, counters, worktops, shelves, the stall and the tool bench are furniture tops a cat
+  sits on, and the bus a cat seat (the vehicles ruling, V1); the same evening the washer,
+  the display case and the kiosk too (owner: "Washing machine, Locker, Display case,
+  Kiosk"; the locker is in no Cats place): 66 a cat can be on, 38 it cannot. With the
+  new shop and room objects of that evening (input/new26): 74 and 41. A furniture top (`climbKinds`) is written `block` in a Cats case and named on
+  its `climb` line (`catKind`), the bookcase, bookshelf, wardrobe, trunk, box and crate
+  included, which were written `sit` until then.
 
 ## The places that wait for their drawings (2026-11-27)
 

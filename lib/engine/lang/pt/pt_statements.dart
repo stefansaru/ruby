@@ -20,6 +20,7 @@ library;
 
 import '../../clue.dart';
 import '../../model.dart';
+import '../../objects.dart';
 import '../../story.dart';
 import '../base.dart';
 import '../words.dart';
@@ -93,10 +94,24 @@ mixin PtCommon on WordingBase, PtNames {
 
   /// "uma **cadeira**" with the chair linked to its card; "nenhuma
   /// **cadeira**" when [denied] (after "não").
-  String umObjeto(CaseDef c, int kind, {bool denied = false}) {
+  ///
+  /// "a **cadeira**" when the case has only one (GEN-074; owner,
+  /// 2026-12-05), [denied] or not, with [de] the "de" before it joined to
+  /// the article: "do **carro**" (agent draft, TODO 142). Without one, "de
+  /// uma **cadeira**".
+  String umObjeto(
+    CaseDef c,
+    int kind, {
+    bool denied = false,
+    bool de = false,
+    bool have = false,
+  }) {
     final n = objectNoun(c, kind);
-    return '${denied ? nenhum(n) : um(n)} '
-        '**${objectMark(c.kinds[kind], n.$1)}**';
+    final obj = '**${objectMark(c.kinds[kind], n.$1)}**';
+    if (onlyOne(c, kind) && !(have && denied)) {
+      return '${contrair(de ? 'de' : '', artigo(n))} $obj';
+    }
+    return '${de ? 'de ' : ''}${denied ? nenhum(n) : um(n)} $obj';
   }
 
   /// "**Cora**", or "a **carteira**" for the silent piece, behind [prep]
@@ -198,6 +213,7 @@ mixin PtStatements on WordingBase, PtNames, PtCommon {
     bool neg = false,
     bool plural = false,
     bool now = false,
+    Mode mode = Mode.detective,
   }) {
     final estava = now ? 'fica' : (plural ? 'estavam' : 'estava');
     final tinha = now ? 'tem' : (plural ? 'tinham' : 'tinha');
@@ -209,7 +225,15 @@ mixin PtStatements on WordingBase, PtNames, PtCommon {
         : '';
     switch (t) {
       case Not(:final CellTest inner):
-        return phrase(c, inner, d, neg: !neg, plural: plural, now: now);
+        return phrase(
+          c,
+          inner,
+          d,
+          neg: !neg,
+          plural: plural,
+          now: now,
+          mode: mode,
+        );
       case InArea(:final Set<int> areas):
         // "na Cozinha ou na Entrada"; denied, "na Cozinha nem na Entrada".
         final where = <String>[
@@ -221,11 +245,28 @@ mixin PtStatements on WordingBase, PtNames, PtCommon {
         final obj = '**${objectMark(c.kinds[kind], n.$1)}**';
         // Of a square: "tem uma **cadeira**", "**não** tem nenhuma
         // **cadeira**".
-        if (now) return '$nao$tinha ${neg ? nenhum(n) : um(n)} $obj';
+        if (now) {
+          return '$nao$tinha ${umObjeto(c, kind, denied: neg, have: true)}';
+        }
+        // A cat is on top of a vehicle, "em cima do carro"; a person is in
+        // it, "no carro" (GEN-078; agent draft, TODO 142).
+        if (isVehicle(c, kind) && !insideVehicle(c, kind, mode)) {
+          return '$nao$estava ${term('on', 'em cima')} '
+              '${umObjeto(c, kind, denied: neg, de: true)}';
+        }
+        // The one of its kind: "no **tapete**" (GEN-074).
+        if (onlyOne(c, kind)) {
+          return '$nao$estava ${term('on', contrair('em', artigo(n)))} $obj';
+        }
         return neg
             ? '$nao$estava ${term('on', 'em')} ${nenhum(n)} $obj'
             : '$estava ${emUmTerm('on', n)} $obj';
       case BesideKind(:final int kind, :final int? exactly):
+        if (exactly == null && onlyOne(c, kind)) {
+          // "ao lado do **carro**" (GEN-074).
+          return '$nao$estava ${term('beside', 'ao lado')} '
+              '${umObjeto(c, kind, de: true)}';
+        }
         if (exactly == null) {
           return '$nao$estava ${term('beside', 'ao lado de')} '
               '${umObjeto(c, kind, denied: neg)}';
@@ -273,9 +314,9 @@ mixin PtStatements on WordingBase, PtNames, PtCommon {
         // não estava nele". Not for an object that blocks (a table).
         final line = '**${term('line', row ? 'linha' : 'coluna')}**';
         final had =
-            '$nao$tinha ${umObjeto(c, k, denied: neg)} '
+            '$nao$tinha ${umObjeto(c, k, denied: neg, have: true)} '
             '${seu('na', line, d)}';
-        if (neg || now || !c.kinds[k].canOccupy) return had;
+        if (neg || now || !c.canBeOnKind(k)) return had;
         final n = objectNoun(c, k);
         final nele = contrair(
           'em',
@@ -342,7 +383,7 @@ mixin PtStatements on WordingBase, PtNames, PtCommon {
     String colunas(int n) => n == 1 ? '1 coluna' : '$n colunas';
     switch (clue) {
       case Is(:final CellTest test):
-        return '$ele ${phrase(c, test, dono)}.';
+        return '$ele ${phrase(c, test, dono, mode: mode)}.';
       case Rel(
         :final int other,
         :final RelKind kind,
@@ -443,25 +484,25 @@ mixin PtStatements on WordingBase, PtNames, PtCommon {
         final only =
             '$ele era ${male ? 'o' : 'a'} '
             '**${term('only', male ? 'único' : 'única')}** que '
-            '${phrase(c, test, Dono.grupo)}';
+            '${phrase(c, test, Dono.grupo, mode: mode)}';
         return '$only; $thing '
-            '${phrase(c, test, thingDono, neg: true, plural: many)}.';
+            '${phrase(c, test, thingDono, neg: true, plural: many, mode: mode)}.';
       case AllOthers(:final CellTest test):
         // Denied of everyone else is said with "ninguém": "Ninguém além
         // dela estava na Cozinha".
         if (test is Not) {
           return '**${term('except', 'Ninguém além')}** $dele '
-              '${phrase(c, test.inner, Dono.grupo)}'
+              '${phrase(c, test.inner, Dono.grupo, mode: mode)}'
               ', nem $thing.';
         }
         return '**${term('except', 'Todos, menos')}** '
             '${ele.toLowerCase()}, '
-            '${phrase(c, test, Dono.grupo, plural: true)}'
+            '${phrase(c, test, Dono.grupo, plural: true, mode: mode)}'
             ', e $thing também.';
       case Count(:final CellTest test, :final int count):
         final they =
             'Contando $thing, ${term('general', 'exatamente')} **$count**';
-        return '$they ${phrase(c, test, Dono.grupo, plural: count != 1)}.';
+        return '$they ${phrase(c, test, Dono.grupo, plural: count != 1, mode: mode)}.';
       case More(:final int more, :final int fewer):
         return 'Contando $thing, havia **${term('general', 'mais')}** '
             '${emArea(c, more)} do que ${emArea(c, fewer)}.';
@@ -469,10 +510,10 @@ mixin PtStatements on WordingBase, PtNames, PtCommon {
         // "Every man was not in the Kitchen" is said with "nenhum".
         if (test is Not) {
           return '${nenhumDeles(c, mode, sel)} '
-              '${phrase(c, test.inner, Dono.grupo)}.';
+              '${phrase(c, test.inner, Dono.grupo, mode: mode)}.';
         }
         return '${todos(c, mode, sel)} '
-            '${phrase(c, test, Dono.grupo, plural: true)}.';
+            '${phrase(c, test, Dono.grupo, plural: true, mode: mode)}.';
       case Negated(:final Clue inner):
         return 'Isto é **falso**: ${sentence(c, inner, mode, about)}';
     }
@@ -506,6 +547,8 @@ mixin PtStatements on WordingBase, PtNames, PtCommon {
     // The closed water of a Cats case (GEN-070; owner, 2026-12-04,
     // "Approve all"); plain, "Cats don't go in the water.", since
     // 2026-12-05 (owner, problem 86). Agent draft (TODO 142).
+    // A cat may sit on furniture that blocks a person (GEN-073, 2026-12-05).
+    if (mode == Mode.cat && c.climb.isNotEmpty) out.add(catsClimbRule());
     if (mode == Mode.cat && c.areas.any((AreaDef a) => a.closed)) {
       out.add('Os gatos não entram na água.');
     }
@@ -517,13 +560,22 @@ mixin PtStatements on WordingBase, PtNames, PtCommon {
     return out;
   }
 
+  /// What the outdoors rule adds when it keeps its people off vehicles
+  /// too (owner, 2026-12-05, "Merged into the rule"): "nem em veículos".
+  String vehiclesTail(Barred rule) =>
+      rule.kinds.isEmpty ? '' : ' nem em veículos';
+
   /// Agent draft (GEN-071, 2026-12-05; TODO 142).
   @override
   String barredRule(CaseDef c, Barred rule, Mode mode) => switch (rule.rule) {
-    BarredRule.animals => 'As renas não entram em casas, lojas nem salões.',
+    // With the vehicles too when the rule names them (2026-12-05; draft).
+    BarredRule.animals =>
+      rule.kinds.isEmpty
+          ? 'As renas não entram em casas, lojas nem salões.'
+          : 'As renas não entram em casas, lojas, salões nem veículos.',
     BarredRule.outdoors => <String>[
       for (final p in rule.people)
-        '${personName(c.people[p])} nunca entra em lugares fechados.',
+        '${personName(c.people[p])} nunca entra em lugares fechados${vehiclesTail(rule)}.',
     ].join(' '),
   };
 

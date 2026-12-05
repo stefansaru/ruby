@@ -60,3 +60,8 @@ my_reports/
 
 # Original generated image sheets (209 MB): kept out of git, owner 2026-12-02; the cut images are in assets/
 /sprites/*.png
+
+# The release key and its passwords never go into git (owner, 2026-12-05).
+/android/key.properties
+*.jks
+*.keystore

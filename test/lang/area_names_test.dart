@@ -186,8 +186,9 @@ Map<String, String> areaObjectPairs(Wording w, String code) {
 }
 
 /// Pairs nobody has looked at yet, per language. Empty since the renames of
-/// 2026-12-04 (owner: "Approve all"); a new pair goes here only while the
-/// owner has not ruled on it.
+/// 2026-12-04 (owner: "Approve all") and of the new26 objects on 2026-12-05
+/// ("Approve renames"); a new pair goes here only while the owner has not
+/// ruled on it.
 const Map<String, Set<String>> waitingForTheOwner = <String, Set<String>>{};
 
 /// Related but clear (kind B; owner, 2026-12-04: "Three kinds"): the area
@@ -286,6 +287,9 @@ approvedOverlaps = <String, Map<String, String>>{
   'es': <String, String>{
     'hotel|Bar / bar counter':
         'a bar has a bar counter (room audit, owner 2026-12-05)',
+    'flowers|Tulip Beds / planter':
+        'the garden holds the planters; the area is named as the garden '
+        '(GEN-076, 2026-12-05; agent draft, TODO 142)',
     'village|Post Office / mail sacks':
         'mail sacks belong to the post office (room audit, 2026-12-05)',
     'workshop|Mail Room / mail sacks':
@@ -344,6 +348,8 @@ differentWords = <String, Map<String, String>>{
   },
   'fr': <String, String>{
     'camp|Field / chair': '"champ" and "chaise": two words',
+    'wintercity|Department Store / coffee sacks':
+        '"grand" and "grains": two words',
     'city|Bank / bench': '"banque" and "banc": two words',
     'city|Bank / corner bench': '"banque" and "banc": two words',
     'city|Bank / long bench': '"banque" and "banc": two words',

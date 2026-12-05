@@ -643,14 +643,13 @@ void main() {
         final card = plain(describeSilent(c, Mode.christmas));
         final solved = plain(describeSolved(c, c.solution!, Mode.christmas));
         expect(card, startsWith('The lost $name.'));
-        // "Blitzen was the only friend in the Bedroom with the present.
-        // Blitzen found it." (GEN-041 as amended on 2026-12-03, audit B1).
-        expect(solved, contains('with the $name. '));
-        expect(solved, endsWith('found it.'));
+        // "Blitzen found the present in the Bedroom." (GEN-075, owner
+        // 2026-12-05, problem 95; until then "Blitzen was the only friend
+        // in the Bedroom with the present. Blitzen found it.").
         final finder = c.people[c.answerIn(c.solution!)].name;
         expect(
           solved,
-          matches(RegExp('^$finder was the only friend (in|on) the ')),
+          matches(RegExp('^$finder found the $name (in|on) the ')),
         );
         // Every sentence that names what is lost names it in full, with
         // "the" (never "a snow globe", never the word of the case text).

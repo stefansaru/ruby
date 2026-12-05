@@ -597,9 +597,30 @@ def long_spec(sheet):
     # `even`: a counter's long straight edges must not pass for grid lines
     # (the kitchen worktop's did, 2026-12-02; simple_long_sheet of round 9).
     cols, rows = _long_grid(names, batch)
-    return dict(cols=cols, rows=rows, names=list(names), drawn=False,
+    spec = dict(cols=cols, rows=rows, names=list(names), drawn=False,
                 service=True, even=True, reference=long_reference(batch, corner),
                 cells=long_cells(sheet))
+    if sheet in UNEVEN_COLUMNS:
+        # Cells from the drawn lines that run the whole sheet (share 0.9):
+        # no counter's edge runs that far.
+        spec.update(even=False, share=0.9)
+    return spec
+
+
+# The sheets that came (input/new26, 2026-12-05) with the lying columns
+# wider than the standing ones (742, 458, 722, 475 sheet pixels; 770, 430,
+# 767, 426), far from an even split: `even` cut the standing drawings with a
+# grid line and a piece of the next drawing in them (docs/Art.md 12.49).
+UNEVEN_COLUMNS = {"objects_long_shops_1", "objects_long_rooms_1"}
+
+# Held back by the agent from the owner's "Cut all" (2026-12-05; docs/Art.md
+# 12.49), for the owner to confirm: the drawing is a U, not an L.
+NEW26_HELD = {
+    ("objects_long_rooms_3", "corner cafe counter", "sw2"): (
+        "drawn as a U of four squares, not an L of three: its counter runs along the "
+        "bottom of the quarter that must stay empty (58% of it drawn on), so it would "
+        "lie over a square a person can stand on"),
+}
 
 
 def one_prompt(p, sheet):
@@ -739,4 +760,26 @@ def setup(p):
         p.LONG_PROPOSED.extend(b["long"])  # in no area of the packs yet: lib/data/ decides
     for sheet in LONG_SHEETS:
         p.LONG_SHEETS[sheet] = long_spec(sheet)
+    p.variants.NOT_CUT.update(NEW26_HELD)
     p.ruby.ONE_KINDS.extend(kinds())  # the check of settings.dart lets them pass
+
+
+# ---------------------------------------------------------------------------
+# The UI icons again, all on one sheet as bold pixel glyphs (owner, 2026-12-05,
+# "Bold pixel glyphs"; docs/Art.md 12.48): tool/sprite_prompts_round12.py,
+# joined here as this file is joined in round 9, so write_sprite_prompts.py
+# (at its line cap) does not change.
+import sprite_prompts_round12 as round12  # noqa: E402
+
+SHEETS += round12.SHEETS
+FIRST_TEXT += " " + round12.FIRST_TEXT
+_prompts_before_round12 = prompts
+_notes_before_round12 = notes
+
+
+def prompts(p):  # noqa: F811
+    return {**_prompts_before_round12(p), **round12.prompts(p)}
+
+
+def notes(p):  # noqa: F811
+    return {**_notes_before_round12(p), **round12.notes(p)}

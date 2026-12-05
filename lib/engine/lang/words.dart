@@ -322,6 +322,19 @@ abstract class Wording {
     Mode mode = Mode.detective,
   });
 
+  /// The lines of the card of object [kind] of case [c] (its long press)
+  /// for the story [mode] only (owner, 2026-12-05, ruling "This mode
+  /// only", approved copy; GEN-078): who can be on it or in it, and where.
+  /// Detective: "People can be inside it, in the front or the back." (a
+  /// vehicle of two squares; "the front, the middle or the back" of three),
+  /// "People can only be on the seat at the back." (the tractor), "People
+  /// can stand on it." (one sits on it), "Nobody can be here." (it
+  /// blocks). Cats: "Cats can sit on top of it." for a vehicle and a kind
+  /// of [CaseDef.climb]. Christmas: as the detective's with "Friends", and
+  /// "Reindeer and Frosty can't be here." on a vehicle a rule of the case
+  /// keeps them off ([Barred.kinds]).
+  List<String> objectUseLines(CaseDef c, int kind, Mode mode);
+
   // ------------------------------------------------------------------
   // The lessons
   // ------------------------------------------------------------------
@@ -375,6 +388,26 @@ abstract class Wording {
   String get lessonsLabel;
   String tierLabel(Tier tier);
   String modeLabel(Mode mode);
+
+  /// The menu entry that opens the rules of [mode] (owner, 2026-12-05,
+  /// problem 87, "Three menu entries"; APP-UX-028): "Detective rules",
+  /// "Cat rules", "Christmas rules"; Romanian "Reguli: detectiv".
+  String rulesMenuLabel(Mode mode);
+
+  /// The rules of [mode] as the card of [rulesMenuLabel] shows them, one
+  /// line per rule, each with whom it is about: 'person', 'cat', 'mouse',
+  /// 'reindeer', 'frosty', 'friend' or 'thing' (the view draws that head
+  /// beside the line). Approved English of 2026-12-05 (APP-UX-028):
+  /// "One person in each row and column.", "Nobody stands on furniture
+  /// that fills a square.", "The thief was the only person in an area with
+  /// the ruby."; the cats' and Christmas lines likewise.
+  List<(String, String)> modeRules(Mode mode);
+
+  /// The rule line of a Cats case in which a cat may sit on furniture that
+  /// blocks (GEN-073; owner, 2026-12-05, approved): "Cats can also sit on
+  /// tables, shelves and other furniture." [rules] gives it in such a case
+  /// and [modeRules] for the cats.
+  String catsClimbRule();
 
   /// The line under a case in the list: "Home  ·  5x5  ·  5 people".
   /// [place] is the setting's id, [size] is "5x5" or "4x4 + 4x4". [people]

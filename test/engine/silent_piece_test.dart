@@ -156,8 +156,13 @@ void main() {
       final area = c.areas[c.cells[pos[c.silent]].area].name;
       expect(
         plain(describeSolved(c, pos)),
-        '$taker was the only person in the $area with the ruby. '
-        '$taker took it.',
+        // GEN-075 (owner, 2026-12-05): who, the find, the area, and the
+        // object on its square when there is one.
+        matches(
+          RegExp(
+            '^$taker took the ruby in the $area(, (on|in) the [a-z ]+)?\\.\$',
+          ),
+        ),
       );
       expect(howToPlay().join(' '), contains('**what was stolen**'));
       expect(howToPlay().join(' '), contains('**thief**'));

@@ -3,6 +3,7 @@
 library;
 
 import '../../model.dart';
+import '../../objects.dart';
 import '../../story.dart';
 import '../../tier.dart';
 import '../base.dart';
@@ -133,6 +134,71 @@ mixin PlUi on WordingBase, PlNames {
     Mode.christmas => 'Święta',
   };
 
+  /// The menu's rules entries and their cards (APP-UX-028): agent draft of
+  /// the owner's English of 2026-12-05 (TODO 142).
+  @override
+  String rulesMenuLabel(Mode mode) => switch (mode) {
+    Mode.detective => 'Zasady: detektyw',
+    Mode.cat => 'Zasady: koty',
+    Mode.christmas => 'Zasady: święta',
+  };
+
+  @override
+  List<(String, String)> modeRules(Mode mode) => <(String, String)>[
+    for (final (line, about) in switch (mode) {
+      Mode.detective => <(String, String)>[
+        ('Jedna osoba w każdym rzędzie i w każdej kolumnie.', 'person'),
+        ('Nikt nie stoi na meblu, który zajmuje całe pole.', 'person'),
+        ('Złodziej był jedyną osobą w obszarze z rubinem.', 'thing'),
+      ],
+      Mode.cat => <(String, String)>[
+        ('Jeden kot w każdym rzędzie i w każdej kolumnie.', 'cat'),
+        (catsClimbRule(), 'cat'),
+        ('Koty nie wchodzą do wody.', 'cat'),
+        ('Kot, który był sam w obszarze z myszką, ją znalazł.', 'mouse'),
+      ],
+      Mode.christmas => <(String, String)>[
+        ('Jeden przyjaciel w każdym rzędzie i w każdej kolumnie.', 'friend'),
+        (
+          'Renifery nie wchodzą do domów, sklepów, sal ani pojazdów.',
+          'reindeer',
+        ),
+        ('Frosty nigdy nie wchodzi do środka ani do pojazdów.', 'frosty'),
+        (
+          'Przyjaciel, który był sam w obszarze z zagubioną rzeczą, ją '
+              'znalazł.',
+          'thing',
+        ),
+      ],
+    })
+      (plTie(line), about),
+  ];
+
+  /// The lines of an object's card in one story (GEN-078): agent draft of
+  /// the owner's English of 2026-12-05 (TODO 142).
+  @override
+  String objectUse(ObjectUse use, Mode mode, String object) {
+    final who = mode == Mode.christmas ? 'Przyjaciele' : 'Ludzie';
+    return plTie(switch (use) {
+      ObjectUse.inside1 => '$who mogą być w środku.',
+      ObjectUse.inside2 => '$who mogą być w środku, z przodu lub z tyłu.',
+      ObjectUse.inside3 =>
+        '$who mogą być w środku, z przodu, pośrodku lub z tyłu.',
+      ObjectUse.tractorSeat => '$who mogą siedzieć tylko na tylnym siedzeniu.',
+      ObjectUse.standOn => '$who mogą na tym stać.',
+      ObjectUse.nobody => 'Nikt nie może tu być.',
+      ObjectUse.catsOnTop => 'Koty mogą siedzieć na górze.',
+      ObjectUse.catsOn => 'Koty mogą na tym siedzieć.',
+      ObjectUse.noCat => 'Żaden kot nie może tu być.',
+      ObjectUse.reindeerFrosty => 'Renifery i Frosty nie mogą tu być.',
+    });
+  }
+
+  /// Agent draft of the owner's English of 2026-12-05 (GEN-073; TODO 142).
+  @override
+  String catsClimbRule() =>
+      plTie('Koty mogą też siedzieć na stołach, półkach i innych meblach.');
+
   /// [people] counts the silent piece too: a ruby, a mouse or a star, no
   /// one who speaks, so every list says one fewer (2026-12-01, 2026-12-02).
   @override
@@ -195,9 +261,8 @@ mixin PlUi on WordingBase, PlNames {
   @override
   String get licencesNothing => 'Nic nie znaleziono.';
   @override
-  String caseLine(int? number, Tier tier) => number == null
-      ? tierLabel(tier)
-      : 'Sprawa $number · ${tierLabel(tier)}';
+  String caseLine(int? number, Tier tier) =>
+      number == null ? tierLabel(tier) : 'Sprawa $number · ${tierLabel(tier)}';
 
   @override
   String get randomLabel => 'Wylosuj nową sprawę';
@@ -337,7 +402,11 @@ mixin PlUi on WordingBase, PlNames {
     final covers =
         '${capital(o.nom)} ${_many(o) ? 'zajmują' : 'zajmuje'} $many '
         '${pola(last)}.';
-    if (!sit) return covers;
+    // People are in a vehicle, not on it: its card says only its size
+    // (GEN-078; the lines of `objectUseLines` say where they sit).
+    if (!sit || (mode != Mode.cat && vehicleKinds.contains(object))) {
+      return covers;
+    }
     if (mode == Mode.cat) {
       // The owner's cat wording (2026-12-04, "Approve all"). Agent draft.
       final other = last == 2 ? 'drugiego pola' : 'pozostałych pól';

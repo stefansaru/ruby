@@ -1,0 +1,391 @@
+// The wording rulings of 2026-12-05 (owner, problems 88, 92, 95 and the
+// vehicles, "Approve all"): the one object of its kind is "the" (GEN-074),
+// the solved line (GEN-075), the Tulip Garden (GEN-076), a person in a
+// vehicle and a cat on it, and the object's card per mode (GEN-078); and
+// the rules of each mode for the menu (APP-UX-028) with the cats' climbing
+// line (GEN-073).
+import 'package:flutter_test/flutter_test.dart';
+import 'package:ruby/data/cases.dart';
+import 'package:ruby/engine/case_text.dart';
+import 'package:ruby/engine/clue.dart';
+import 'package:ruby/engine/lang/base.dart';
+import 'package:ruby/engine/lang/lang.dart';
+import 'package:ruby/engine/model.dart';
+import 'package:ruby/engine/objects.dart';
+import 'package:ruby/engine/story.dart';
+
+/// Two chairs, one rug, one sofa of two squares, one car of two squares.
+const String _home = '''
+case test-the
+title The Quiet Kitchen
+setting home
+area K Kitchen
+area G Garden
+kind c sit chair
+kind r sit rug
+kind s sit sofa
+kind b sit car
+kind t block table
+grid Home 4 4
+Kc. Kc. Kr. G..
+Ks1 Ks1 K.. Gb1
+K.. Kt. K.. Gb1
+K.. K.. K.. G..
+person A Anna f
+person B Ben m
+person C Cora f
+silent D Dan m
+clue A is on c
+''';
+
+/// The Flower Market's Tulip Beds.
+const String _flowers = '''
+case test-tulips
+title The Quiet Tulips
+setting flowers
+area T Tulip Beds
+area R Flower Rows
+kind g block flower bed
+grid Market 3 3
+Tg. T.. R..
+T.. T.. R..
+T.. R.. R..
+person A Anna f
+person B Ben m
+silent D Dan m
+clue A is in T
+''';
+
+String plain(String s) => stripLinks(s).replaceAll('**', '');
+
+void main() {
+  final c = parseCase(_home);
+  int kind(String name) => c.kinds.indexWhere((ObjectKind k) => k.name == name);
+  final chair = kind('chair');
+  final rug = kind('rug');
+  final sofa = kind('sofa');
+  final car = kind('car');
+  final table = kind('table');
+  const anna = 0;
+  const ben = 1;
+  final en = wordings[Language.enGb]!;
+  final ro = wordings[Language.ro]!;
+  String say(Wording w, Clue clue, [Mode mode = Mode.detective]) =>
+      plain(w.clue(c, clue, mode));
+
+  group('GEN-074 the one object of its kind', () {
+    test('GEN-074 a multi-square object counts once; two chairs are two', () {
+      expect(objectCount(c, chair), 2);
+      expect(objectCount(c, rug), 1);
+      expect(objectCount(c, sofa), 1);
+      expect(objectCount(c, car), 1);
+      expect(objectCount(c, -1), 0);
+    });
+
+    test('GEN-074 English says "the" for the one, "a" for two or more', () {
+      expect(say(en, Is(anna, OnKind(rug))), 'She was on the rug.');
+      expect(say(en, Is(anna, OnKind(chair))), 'She was on a chair.');
+      expect(say(en, Is(anna, BesideKind(sofa))), 'She was beside the sofa.');
+      expect(
+        say(en, Is(anna, Not(BesideKind(rug)))),
+        'She was not beside the rug.',
+      );
+      expect(say(en, Is(anna, Sees(table))), 'She could see the table.');
+      // A denied possession keeps its "no".
+      expect(
+        say(en, Is(ben, Not(LineHas(rug, row: true)))),
+        'He had no rug in his row.',
+      );
+      expect(
+        say(en, Is(ben, LineHas(rug, row: false))),
+        'He had the rug in his column, but was not on it.',
+      );
+    });
+
+    test('GEN-074 Romanian: the bare noun after a preposition, the articled '
+        'one after a verb', () {
+      expect(say(ro, Is(anna, OnKind(rug))), 'Era pe covor.');
+      expect(say(ro, Is(anna, OnKind(chair))), 'Era pe un scaun.');
+      expect(say(ro, Is(anna, BesideKind(sofa))), 'Era lângă canapea.');
+      expect(say(ro, Is(anna, Not(BesideKind(rug)))), 'Nu era lângă covor.');
+      expect(say(ro, Is(anna, Sees(table))), 'Putea vedea masa.');
+      expect(
+        say(ro, Is(ben, Not(LineHas(rug, row: true)))),
+        'Nu avea niciun covor pe rândul său.',
+      );
+    });
+
+    test('GEN-074 the other languages take their article for the one', () {
+      expect(
+        say(wordings[Language.fr]!, Is(anna, OnKind(rug))),
+        contains('sur le tapis'),
+      );
+      expect(
+        say(wordings[Language.es]!, Is(anna, BesideKind(rug))),
+        contains('junto a la alfombra'),
+      );
+      expect(
+        say(wordings[Language.ptBr]!, Is(anna, BesideKind(rug))),
+        contains('ao lado do tapete'),
+      );
+      expect(
+        say(wordings[Language.ptBr]!, Is(anna, OnKind(rug))),
+        contains('no tapete'),
+      );
+      for (final w in wordings.values) {
+        expect(say(w, Is(anna, OnKind(rug))), isNotEmpty);
+      }
+    });
+  });
+
+  group('GEN-075 the solved line', () {
+    // Anna alone with Dan's thing in the Kitchen; Ben and Cora in the
+    // Garden. Square indexes are in reading order (4 by 4).
+    final onRug = <int>[4, 11, 15, 2];
+    final onFloor = <int>[4, 11, 15, 6];
+
+    test('GEN-075 who, the find, the area, and the object on its square', () {
+      for (final mode in <Mode>[Mode.detective, Mode.cat]) {
+        final f = findOf(c, mode);
+        expect(
+          en.solvedLine(c, onRug, mode),
+          '**Anna** ${f.did} the ${f.name} in the **Kitchen**, on the rug.',
+        );
+        expect(
+          en.solvedLine(c, onFloor, mode),
+          '**Anna** ${f.did} the ${f.name} in the **Kitchen**.',
+        );
+      }
+    });
+
+    test('GEN-075 Romanian: "de pe covor" for a theft, "pe covor" for a '
+        'find', () {
+      final took = ro.solvedLine(c, onRug, Mode.detective);
+      expect(took, startsWith('**Anna** a luat '));
+      expect(took, endsWith(' în **bucătărie**, de pe covor.'));
+      final found = ro.solvedLine(c, onRug, Mode.cat);
+      expect(found, startsWith('**Anna** a găsit '));
+      expect(found, endsWith(' în **bucătărie**, pe covor.'));
+      expect(
+        ro.solvedLine(c, onFloor, Mode.cat),
+        endsWith(' în **bucătărie**.'),
+      );
+      for (final w in wordings.values) {
+        final line = plain(w.solvedLine(c, onRug, Mode.cat));
+        expect(line, contains('Anna'));
+        expect(line.split('. ').length, 1, reason: line);
+      }
+    });
+  });
+
+  group('GEN-076 the Tulip Garden', () {
+    final t = parseCase(_flowers);
+    test('GEN-076 the area is named as the garden, never among the tulips', () {
+      expect(
+        plain(en.clue(t, t.clues.first, Mode.cat)),
+        'She was in the Tulip Garden.',
+      );
+      expect(
+        plain(ro.clue(t, t.clues.first, Mode.cat)),
+        'Era în grădina cu lalele.',
+      );
+      expect(en.name(NameKind.area, 'Tulip Beds'), 'Tulip Garden');
+      expect(ro.name(NameKind.area, 'Tulip Beds'), 'Lalele');
+      for (final w in wordings.values) {
+        final said = plain(w.clue(t, t.clues.first, Mode.cat)).toLowerCase();
+        for (final among in <String>[
+          'among',
+          'printre',
+          'parmi',
+          'entre',
+          'wśród',
+        ]) {
+          expect(said, isNot(contains(among)), reason: said);
+        }
+      }
+    });
+  });
+
+  group('GEN-078 vehicles', () {
+    test('GEN-078 the vehicles are one list in the engine', () {
+      expect(
+        vehicleKinds,
+        containsAll(<String>[
+          'car',
+          'bus',
+          'tractor',
+          'boat',
+          'canoe',
+          'lifeboat',
+          'rickshaw',
+          'wagon',
+          'sleigh',
+          'toboggan',
+        ]),
+      );
+      expect(isVehicle(c, car), isTrue);
+      expect(isVehicle(c, rug), isFalse);
+      expect(isVehicle(c, -1), isFalse);
+    });
+
+    test('GEN-078 a person is in the car, a cat on it', () {
+      expect(say(en, Is(ben, OnKind(car))), 'He was in the car.');
+      expect(say(en, Is(ben, OnKind(car)), Mode.cat), 'He was on the car.');
+      expect(say(ro, Is(ben, OnKind(car))), 'Era în mașină.');
+      expect(say(ro, Is(ben, OnKind(car)), Mode.cat), 'Era pe mașină.');
+      expect(
+        say(en, Is(ben, LineHas(car, row: false))),
+        'He had the car in his column, but was not in it.',
+      );
+      // Ben alone with the thing in the Garden, on a square of the car.
+      final inCar = <int>[4, 11, 0, 7];
+      expect(
+        en.solvedLine(c, inCar, Mode.detective),
+        endsWith(' in the **Garden**, in the car.'),
+      );
+      expect(en.solvedLine(c, inCar, Mode.cat), endsWith(', on the car.'));
+      expect(
+        ro.solvedLine(c, inCar, Mode.detective),
+        endsWith(', din mașină.'),
+      );
+    });
+
+    test('GEN-078 the card of an object speaks of the mode in play', () {
+      expect(en.objectUseLines(c, car, Mode.detective), <String>[
+        'People can be inside it, in the front or the back.',
+      ]);
+      expect(en.objectUseLines(c, chair, Mode.detective), <String>[
+        'People can stand on it.',
+      ]);
+      expect(en.objectUseLines(c, table, Mode.detective), <String>[
+        'Nobody can be here.',
+      ]);
+      expect(en.objectUseLines(c, car, Mode.cat), <String>[
+        'Cats can sit on top of it.',
+      ]);
+      expect(ro.objectUseLines(c, car, Mode.detective), <String>[
+        'Oamenii pot fi în ea, în față sau în spate.',
+      ]);
+      expect(ro.objectUseLines(c, car, Mode.cat), <String>[
+        'Pisicile pot sta deasupra.',
+      ]);
+      for (final w in wordings.values) {
+        for (final mode in Mode.values) {
+          for (var k = 0; k < c.kinds.length; k++) {
+            expect(w.objectUseLines(c, k, mode), isNotEmpty);
+          }
+        }
+      }
+    });
+  });
+
+  test('GEN-078 the reindeer and Frosty kept off vehicles: the rule line '
+      'says so, and so does the card of the vehicle', () {
+    var seen = 0;
+    for (final text in christmasPackCases) {
+      final x = parseCase(text);
+      for (final b in x.barred) {
+        if (b.kinds.isEmpty) continue;
+        seen++;
+        final line = en.barredRule(x, b, Mode.christmas);
+        final roLine = ro.barredRule(x, b, Mode.christmas);
+        if (b.rule == BarredRule.animals) {
+          expect(
+            line,
+            'Reindeer stay out of houses, shops, halls and vehicles.',
+          );
+          expect(
+            roLine,
+            'Renii nu intră în case, magazine, săli sau vehicule.',
+          );
+        } else {
+          expect(line, endsWith(' never goes indoors or into vehicles.'));
+          expect(
+            roLine,
+            endsWith(' nu intră niciodată înăuntru sau în vehicule.'),
+          );
+        }
+        for (final k in b.kinds) {
+          expect(
+            en.objectUseLines(x, k, Mode.christmas),
+            contains("Reindeer and Frosty can't be here."),
+          );
+          expect(
+            ro.objectUseLines(x, k, Mode.christmas),
+            contains('Renii și Frosty nu pot fi aici.'),
+          );
+        }
+        for (final w in wordings.values) {
+          expect(w.barredRule(x, b, Mode.christmas), isNotEmpty);
+        }
+      }
+      if (seen > 40) break;
+    }
+    expect(seen, greaterThan(0));
+    // A rule with no vehicle says the line as before.
+    const none = Barred(BarredRule.animals, <int>[0], <int>[0]);
+    expect(
+      en.barredRule(c, none, Mode.christmas),
+      'Reindeer stay out of houses, shops and halls.',
+    );
+    expect(
+      en.modeRules(Mode.christmas)[1].$1,
+      'Reindeer stay out of houses, shops, halls and vehicles.',
+    );
+    expect(
+      ro.modeRules(Mode.christmas)[2].$1,
+      'Frosty nu intră niciodată înăuntru sau în vehicule.',
+    );
+  });
+
+  test('GEN-073 the cats climbing rule, and the rules of each mode for the '
+      'menu (APP-UX-028)', () {
+    expect(
+      en.catsClimbRule(),
+      'Cats can also sit on tables, shelves and other furniture.',
+    );
+    expect(
+      ro.catsClimbRule(),
+      'Pisicile pot sta și pe mese, rafturi și alte mobile.',
+    );
+    expect(Mode.values.map(en.rulesMenuLabel), <String>[
+      'Detective rules',
+      'Cat rules',
+      'Christmas rules',
+    ]);
+    expect(Mode.values.map(ro.rulesMenuLabel), <String>[
+      'Reguli: detectiv',
+      'Reguli: pisici',
+      'Reguli: Crăciun',
+    ]);
+    expect(en.modeRules(Mode.cat), <(String, String)>[
+      ('One cat in each row and column.', 'cat'),
+      ('Cats can also sit on tables, shelves and other furniture.', 'cat'),
+      ("Cats don't go in the water.", 'cat'),
+      ('The cat alone in an area with the mouse found it.', 'mouse'),
+    ]);
+    const about = <String>{
+      'person', 'cat', 'mouse', 'reindeer', 'frosty', 'friend', 'thing', //
+    };
+    for (final w in wordings.values) {
+      for (final mode in Mode.values) {
+        final lines = w.modeRules(mode);
+        expect(lines, hasLength(en.modeRules(mode).length));
+        for (final (line, who) in lines) {
+          expect(line, isNotEmpty);
+          expect(about, contains(who));
+        }
+      }
+    }
+    // A Cats case says the rule only when it has a kind to climb.
+    expect(en.rules(c, Mode.cat), isNot(contains(en.catsClimbRule())));
+    final climbing = parseCase(
+      _home.replaceFirst('clue A is on c', 'clue A is on c\nclimb t'),
+    );
+    expect(en.rules(climbing, Mode.cat), contains(en.catsClimbRule()));
+    expect(
+      en.rules(climbing, Mode.detective),
+      isNot(contains(en.catsClimbRule())),
+    );
+  });
+}

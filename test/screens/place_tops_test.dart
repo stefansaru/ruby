@@ -220,8 +220,10 @@ void main() {
       expect(bar.band, look.band);
       expect(
         PixelAppBar(look: bar).preferredSize.height,
-        moreOrLessEquals(PixelAppBar(look: look).preferredSize.height,
-            epsilon: 0.01),
+        moreOrLessEquals(
+          PixelAppBar(look: look).preferredSize.height,
+          epsilon: 0.01,
+        ),
       );
     });
   });

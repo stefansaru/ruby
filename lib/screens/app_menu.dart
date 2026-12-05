@@ -10,10 +10,11 @@ import '../widgets/term_picture.dart';
 import '../widgets/ui_art.dart';
 import 'about_card.dart';
 import 'licences_screen.dart';
+import 'rules_card.dart';
 
 /// The three-dots menu, the same on the main page, a list and in a case:
 /// heads or letters, the numbers round the grid, the sound, the vibration,
-/// the language,
+/// the language, the rules of each mode (APP-UX-028),
 /// the glossary, the licences, About. No mode: the mode is chosen by the doors of
 /// the main page only (owner, 2026-12-02; APP-UX-017).
 class AppMenu extends StatelessWidget {
@@ -100,6 +101,10 @@ class AppMenu extends StatelessWidget {
             case 'letters':
               Progress.setHeads(value: false);
               Sounds.play(Sfx.toggleOff);
+            default:
+              for (final m in Mode.values) {
+                if (choice == 'rules-${m.name}') showRules(context, m);
+              }
           }
         },
         itemBuilder: (context) => <PopupMenuEntry<String>>[
@@ -206,6 +211,24 @@ class AppMenu extends StatelessWidget {
               after: hasUi(UiArt.language) ? _flag() : null,
             ),
           ),
+          // The rules of each mode, each on its own card (owner,
+          // 2026-12-05, problem 87, "Three menu entries"; APP-UX-028),
+          // before the glossary. The lightbulb of the rule lines of a case
+          // (APP-UX-027) is their icon.
+          for (final m in Mode.values)
+            PopupMenuItem<String>(
+              key: ValueKey<String>('menu-rules-${m.name}'),
+              value: 'rules-${m.name}',
+              child: _Choice(
+                const UiIcon(
+                  UiArt.hint,
+                  fallback: Icons.lightbulb_outline,
+                  size: size,
+                  fallbackSize: 22,
+                ),
+                words.rulesMenuLabel(m),
+              ),
+            ),
           PopupMenuItem<String>(
             value: 'glossary',
             child: hasUi(UiArt.glossary)

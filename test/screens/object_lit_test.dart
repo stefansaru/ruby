@@ -21,7 +21,9 @@ import '../support/taps.dart';
 CaseGrid _grid(WidgetTester tester) =>
     tester.widget<CaseGrid>(find.byKey(const ValueKey<String>('grid-0')));
 
-final Finder _spotlight = find.byKey(const ValueKey<String>('object-spotlight'));
+final Finder _spotlight = find.byKey(
+  const ValueKey<String>('object-spotlight'),
+);
 
 void main() {
   setUp(() => Progress.init(MemoryStore()));

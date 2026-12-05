@@ -4,7 +4,7 @@ library;
 
 import 'dart:math';
 
-import '../data/cats.dart' show catSits;
+import '../data/cats.dart' show catKind;
 import '../data/christmas.dart';
 import '../data/settings.dart';
 import '../data/title_words.dart';
@@ -738,8 +738,20 @@ CaseDef? drawScene(GenConfig cfg, Random rnd) {
   final kinds = <ObjectKind>[
     for (final KindSpec k in usedKinds)
       // A Cats case reads the cat table (GEN-070), the others the people's.
-      ObjectKind(k.code, k.name, canOccupy: cfg.cats ? catSits(k) : k.sit),
+      ObjectKind(k.code, k.name, canOccupy: cfg.cats ? catKind(k).sit : k.sit),
   ];
+  // The furniture tops a cat climbs (GEN-073): Cats only.
+  final climb = <int>{
+    if (cfg.cats)
+      for (var i = 0; i < usedKinds.length; i++)
+        if (catKind(usedKinds[i]).climb) i,
+  };
+  // The tractor's people sit at the back (GEN-077): not in Cats.
+  final seat = <int>{
+    if (!cfg.cats)
+      for (var i = 0; i < usedKinds.length; i++)
+        if (usedKinds[i].backSeat) i,
+  };
 
   // Cast: suspects A, B, C... and, listed last, the silent piece with the
   // letter V (GEN-030). The silent piece is a thing to the rules and has
@@ -786,7 +798,9 @@ CaseDef? drawScene(GenConfig cfg, Random rnd) {
     lost: lost,
     barred: lost == null
         ? const <Barred>[]
-        : christmasBarred(people, areaSpecs),
+        : christmasBarred(people, areaSpecs, usedKinds),
+    climb: climb,
+    seat: seat,
   );
   // A pier touches water (GEN-051): a scene whose Pier came out away from
   // the Sea, or without it, or on the other grid, is drawn again. The test
@@ -815,6 +829,8 @@ CaseDef? drawScene(GenConfig cfg, Random rnd) {
     lost: lost,
     solution: solution,
     barred: scene.barred,
+    climb: climb,
+    seat: seat,
   );
 }
 
@@ -823,8 +839,15 @@ CaseDef? drawScene(GenConfig cfg, Random rnd) {
 /// (GEN-071; owner, 2026-12-05): the reindeer out of every room indoors
 /// that is not for animals, Frosty out of every room indoors. A rule that
 /// keeps nobody out of anything, because none of its cast is in the case
-/// or every room is open to them, is not written.
-List<Barred> christmasBarred(List<Person> people, List<AreaSpec> areas) {
+/// or every room is open to them, is not written. Since the later evening
+/// of 2026-12-05 the same rules keep them off every vehicle of [kinds] (by
+/// index, as the case lists them; "Never on any"), so a rule that keeps
+/// them out of no room is still written when there is a vehicle.
+List<Barred> christmasBarred(
+  List<Person> people,
+  List<AreaSpec> areas, [
+  List<KindSpec> kinds = const <KindSpec>[],
+]) {
   final out = <Barred>[];
   for (final (rule, stays) in const <(BarredRule, Stays)>[
     (BarredRule.animals, Stays.animalPlaces),
@@ -840,7 +863,13 @@ List<Barred> christmasBarred(List<Person> people, List<AreaSpec> areas) {
       for (var a = 0; a < areas.length; a++)
         if (!member.mayBeIn(areas[a])) a,
     ];
-    if (where.isNotEmpty) out.add(Barred(rule, who, where));
+    final off = <int>[
+      for (var k = 0; k < kinds.length; k++)
+        if (!member.mayBeOn(kinds[k])) k,
+    ];
+    if (where.isNotEmpty || off.isNotEmpty) {
+      out.add(Barred(rule, who, where, off));
+    }
   }
   return out;
 }

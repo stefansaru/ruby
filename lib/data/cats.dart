@@ -129,16 +129,15 @@ const List<SettingDef> catPlaces = <SettingDef>[
     'Flower Market',
     <String>['Old Market', 'New Market'],
     <AreaSpec>[
-      AreaSpec('Flower Rows', 'scaefgj', must: 'saf', indoor: false),
+      AreaSpec('Flower Rows', '2caefgj', must: '2af', indoor: false),
       AreaSpec('Greenhouse', 'ptofgk', must: 'pfg'),
-      AreaSpec('Tulip Beds', 'aegfnju', must: 'g', indoor: false),
+      AreaSpec('Tulip Beds', 'aegfnju2', must: 'g', indoor: false),
       AreaSpec('Tea Garden', 'htmqrug', must: 'tq', indoor: false),
       AreaSpec('Potting Shed', 'copevfk', must: 'pf'),
       AreaSpec('Canal Side', 'blikfn', indoor: false),
       AreaSpec('Canal', 'dwxyz01', indoor: false),
     ],
     <KindSpec>[
-      KindSpec('s', 'stall', sit: false),
       KindSpec('c', 'crate', sit: false),
       KindSpec('a', 'cart', sit: false),
       KindSpec('e', 'basket', sit: false),
@@ -166,6 +165,10 @@ const List<SettingDef> catPlaces = <SettingDef>[
       KindSpec('z', 'raft', sit: true, shape: Shape.two),
       KindSpec('0', 'reeds', sit: false, shape: Shape.ell),
       KindSpec('1', 'footbridge', sit: true, shape: Shape.three),
+      // Drawn on 2026-12-05 (input/new26, docs/Art.md 12.49; room audit,
+      // owner, "Approve all"; the sheets "Cut all"):
+      // the flower stall, the Flower Rows' must in place of the fruit stall.
+      KindSpec('2', 'flower stall', sit: false),
     ],
     <String>[],
   ),
@@ -177,13 +180,15 @@ const List<SettingDef> catPlaces = <SettingDef>[
       AreaSpec('Boulevard', 'cltmno', must: 'cmt', indoor: false),
       // The long table in place of the museum display case (owner,
       // 2026-12-05, problem 85, "Out now + toy counter") until the pastry
-      // case is drawn (TODO 244).
-      AreaSpec('Bakery', 'ashqvxy', must: 'vx'),
+      // case was drawn the same day (input/new26): now the pastry case in
+      // place of the long table, the bread rack in place of the pantry
+      // shelf, and a bread oven.
+      AreaSpec('Bakery', 'a5hqvxw4', must: 'vx'),
       AreaSpec('Bistro', 'ahpyvz', must: 'ay'),
       AreaSpec('Terrace', 'hau0zn', indoor: false),
       AreaSpec('Kiosk Corner', 'kbino1', must: 'k', indoor: false),
       AreaSpec('Plaza', 'fbenz1', indoor: false),
-      AreaSpec('Bookshop', 'drg2j3', must: '2d'),
+      AreaSpec('Bookshop', 'drg2j36', must: '2d'),
     ],
     <KindSpec>[
       KindSpec('c', 'car', sit: true, shape: Shape.two),
@@ -193,7 +198,6 @@ const List<SettingDef> catPlaces = <SettingDef>[
       KindSpec('n', 'long bench', sit: true, shape: Shape.three),
       KindSpec('o', 'hedge', sit: false, shape: Shape.two, also: Shape.ell),
       KindSpec('a', 'table', sit: false),
-      KindSpec('s', 'shelf', sit: false),
       KindSpec('h', 'chair', sit: true),
       KindSpec('q', 'basket', sit: false),
       KindSpec('v', 'counter', sit: false, shape: Shape.two),
@@ -215,6 +219,14 @@ const List<SettingDef> catPlaces = <SettingDef>[
       KindSpec('2', 'bookcase', sit: false, shape: Shape.two),
       KindSpec('j', 'service counter', sit: false, shape: Shape.two),
       KindSpec('3', 'long rug', sit: true, shape: Shape.three),
+      // Drawn on 2026-12-05 (input/new26, docs/Art.md 12.49; room audit,
+      // owner, "Approve all"; the sheets "Cut all"):
+      // the Bakery's pastry case, bread oven and bread rack, the Bookshop's
+      // shop counter.
+      KindSpec('w', 'pastry case', sit: false, shape: Shape.two),
+      KindSpec('4', 'bread oven', sit: false),
+      KindSpec('5', 'bread rack', sit: false),
+      KindSpec('6', 'shop counter', sit: false, shape: Shape.two),
     ],
     <String>[],
   ),
@@ -278,7 +290,7 @@ const List<SettingDef> catPlaces = <SettingDef>[
     'Cat Cafe',
     <String>['Downstairs', 'Upstairs'],
     <AreaSpec>[
-      AreaSpec('Cafe Room', 'abdefcg', must: 'bd', grid: 0),
+      AreaSpec('Cafe Room', 'abdefcg4', must: 'bd', grid: 0),
       AreaSpec('Reading Nook', 'onrsqmg', must: 'sr', grid: 1),
       AreaSpec('Kitchen', 'abtuve', must: 'uv', grid: 0),
       AreaSpec('Hall', 'nwxymri'),
@@ -321,6 +333,9 @@ const List<SettingDef> catPlaces = <SettingDef>[
       // Drawn in every way it lies on 2026-12-03 (docs/Art.md 12.27).
       KindSpec('g', 'window seat', sit: true, shape: Shape.two),
       KindSpec('k', 'cat tree', sit: false, shape: Shape.two),
+      // Drawn on 2026-12-05 (input/new26, docs/Art.md 12.49; room audit,
+      // owner, "Approve all"; the sheets "Cut all").
+      KindSpec('4', 'corner cafe counter', sit: false, shape: Shape.ell),
     ],
     <String>[],
   ),
@@ -334,7 +349,9 @@ const List<SettingDef> catPlaces = <SettingDef>[
       AreaSpec('Alley', 'pjqregk', indoor: false, grid: 1),
       // A long table in place of the museum display case (owner,
       // 2026-12-05, problem 85, "Out now + toy counter") until the pastry
-      // case is drawn (TODO 244).
+      // case was drawn the same day (input/new26): now the pastry case in
+      // place of the long table, the bread rack in place of the pantry
+      // shelf.
       AreaSpec('Bakery', 'stuvwxy', must: 'wy', grid: 1),
       // Out of `awaitedAreas` with its roof tiles and washing line
       // (2026-12-03, docs/Art.md 12.27).
@@ -357,11 +374,8 @@ const List<SettingDef> catPlaces = <SettingDef>[
       KindSpec('r', 'fence', sit: false, shape: Shape.three),
       KindSpec('s', 'table', sit: false),
       KindSpec('t', 'chair', sit: true),
-      KindSpec('u', 'shelf', sit: false),
       KindSpec('v', 'basket', sit: false),
       KindSpec('w', 'counter', sit: false, shape: Shape.two),
-      // The long table took the letter of the display case (2026-12-05).
-      KindSpec('x', 'long table', sit: false, shape: Shape.two),
       KindSpec('y', 'corner counter', sit: false, shape: Shape.ell),
       KindSpec('z', 'hedge', sit: false, shape: Shape.two, also: Shape.ell),
       // Drawn on 2026-12-02 night (docs/Art.md 12.25), out of `awaited`.
@@ -371,6 +385,12 @@ const List<SettingDef> catPlaces = <SettingDef>[
       // Drawn in every way it lies on 2026-12-03 (docs/Art.md 12.27).
       KindSpec('d', 'washing line', sit: false, shape: Shape.three),
       KindSpec('o', 'window seat', sit: true, shape: Shape.two),
+      // Drawn on 2026-12-05 (input/new26, docs/Art.md 12.49; room audit,
+      // owner, "Approve all"; the sheets "Cut all"):
+      // the Bakery's pastry case and bread rack.
+      // With the letters of the long table and the shelf they replaced.
+      KindSpec('x', 'pastry case', sit: false, shape: Shape.two),
+      KindSpec('u', 'bread rack', sit: false),
     ],
     <String>[],
   ),
@@ -403,9 +423,10 @@ final List<SettingDef> catSettings = <SettingDef>[
 /// `output/cat_rules/proposal_2026-12-04.md` approved "As proposed").
 ///
 /// The rule of thumb: a cat is on anything it would really climb, curl up
-/// on or in; never on water, an animal, something hot or moving, a thin
-/// thing with no top, or a table, desk or counter where people eat or work
-/// (a house rule, which also keeps enough squares blocked).
+/// on or in; never on water, an animal, something hot or moving, or a thin
+/// thing with no top. Until 2026-12-05 never on a table, desk or counter
+/// where people eat or work either (a house rule); since then those are
+/// furniture tops a cat climbs (GEN-073, [catKind]).
 const Map<String, bool> catCanBeOn = <String, bool>{
   // People can be on it, a cat too.
   'armchair': true, 'bed': true, 'bench': true, 'car': true, //
@@ -417,34 +438,56 @@ const Map<String, bool> catCanBeOn = <String, bool>{
   'seesaw': true, 'slide': true, 'sofa': true, 'steps': true, 'stool': true,
   'sunbed': true, 'swing': true, 'towel': true, 'tractor': true,
   'wagon': true, 'window seat': true,
-  // People can be on it, a cat not: it drives off.
-  'bus': false,
+  // The bus: a cat sits on top of it since the later evening of 2026-12-05
+  // (owner: "cats can be both on ('pe') the 'vehicles'"; ruling V1, which
+  // replaced "never vehicles"); until then it drove off and blocked a cat.
+  'bus': true,
   // It blocks for people; a cat climbs it, sleeps on top or curls up in it.
   'apple tree': true, 'barrel': true, 'basket': true, 'big rock': true,
-  'bookcase': true, 'bookshelf': true, 'cardboard box': true,
-  'cargo pallet': true, 'cat tree': true, 'cat tunnel': true, 'crate': true,
+  'cargo pallet': true, 'cat tree': true, 'cat tunnel': true,
   'dune': true, 'fence': true, 'log pile': true, 'piano': true, 'rock': true,
-  'surfboard': true, 'tree': true, 'trunk': true, 'wardrobe': true,
+  'surfboard': true, 'tree': true,
+  // Furniture tops (GEN-073; owner, 2026-12-05, "Cats climb", "Furniture
+  // tops"): they block for people, a cat sits on top. A Cats case writes
+  // them `block` and lists them on its `climb` line (`climbKinds` in
+  // settings.dart). The bookcase, bookshelf, cardboard box, crate, trunk
+  // and wardrobe were plain cat seats from 2026-12-04; the tables, desks,
+  // counters, shelves, the stall and the tool bench blocked a cat too
+  // until 2026-12-05 (the house rule of GEN-070, which this ruling ends).
+  'bookcase': true, 'bookshelf': true, 'cardboard box': true, 'crate': true,
+  'trunk': true, 'wardrobe': true, //
+  'corner counter': true, 'corner desk': true, 'counter': true, 'desk': true,
+  'kitchen worktop': true, 'long table': true, 'reception desk': true,
+  'service counter': true, 'shelf': true, 'stall': true, 'table': true,
+  'tool bench': true,
+  // Added the same evening (owner, 2026-12-05: "Washing machine, Locker,
+  // Display case, Kiosk"); the locker stands in no Cats place.
+  'display case': true, 'kiosk': true, 'washer': true,
+  // The new shop and room objects (input/new26, placed on 2026-12-05;
+  // the coordinator's ruling of the same evening): counters, the safe and
+  // the flower stall are furniture tops; the deckchair a seat; the ship's
+  // wheel and the bread oven block a cat (not furniture tops), and so
+  // does the bread rack (not named in the ruling: an agent's reading).
+  'bank teller counter': true, 'corner cafe counter': true,
+  'flower stall': true, 'pastry case': true, 'safe': true,
+  'serving counter': true, 'shop counter': true, 'deckchair': true,
+  'bread oven': false, 'bread rack': false, 'ship wheel': false,
   // It blocks for people and for a cat.
   'ball basket': false, 'bathtub': false, 'beach ball': false,
   'beach grass': false, 'bicycle': false, 'bin': false, 'blackboard': false,
   'bush': false, 'cargo net': false, 'cart': false, 'chimney': false,
-  'clothes rack': false, 'corner counter': false, 'corner desk': false,
-  'counter': false, 'cow': false, 'desk': false, 'display case': false,
+  'clothes rack': false, 'cow': false,
   'flower bed': false, 'food bowl': false, 'fountain': false, 'hedge': false,
-  'kiosk': false, 'kitchen worktop': false, 'ladder': false, 'lamp': false,
-  'long table': false, 'palm': false, 'pig': false, 'plant': false,
+  'ladder': false, 'lamp': false,
+  'palm': false, 'pig': false, 'plant': false,
   'planter': false, 'rock pool': false, 'rose bush': false,
-  'scratching post': false, 'service counter': false, 'shelf': false,
-  'skylight': false, 'stall': false, 'statue': false, 'table': false,
-  'tool bench': false, 'trough': false, 'umbrella': false,
-  'volleyball net': false, 'washer': false, 'washing line': false,
+  'scratching post': false,
+  'skylight': false, 'statue': false,
+  'trough': false, 'umbrella': false,
+  'volleyball net': false, 'washing line': false,
   // The Ship's anchor winch (2026-12-04): iron and chain, nothing to curl
   // up on.
   'anchor winch': false,
-  // The City Bank's reception desk (room audit, 2026-12-05): a counter
-  // where people work, the house rule of desks and counters.
-  'reception desk': false,
   // On the water (owner, 2026-12-04: "Boats and bridges allowed"): a cat
   // may be on a boat, a raft or a footbridge; not in a canoe (owner,
   // 2026-12-04: "No canoe": a narrow, tippy boat), not on an air mattress
@@ -461,6 +504,18 @@ const Map<String, bool> catCanBeOn = <String, bool>{
 bool catSits(KindSpec kind) =>
     catCanBeOn[kind.name] ??
     (throw StateError('the cat table has no row for "${kind.name}"'));
+
+/// How a Cats case writes [kind] (GEN-070, GEN-073): `sit` when a cat can
+/// be on it and it is not a furniture top ([KindSpec.climb]); a furniture
+/// top is written `block`, as for people, and goes on the case's `climb`
+/// line (`CaseDef.climb`).
+({bool sit, bool climb}) catKind(KindSpec kind) {
+  final on = catSits(kind);
+  if (kind.climb && !on) {
+    throw StateError('the furniture top "${kind.name}" blocks a cat');
+  }
+  return (sit: on && !kind.climb, climb: kind.climb);
+}
 
 /// The floor of each room of [catPlaces] that floors.dart does not already
 /// have. The rooms of the waiting everyday places keep the floors they had

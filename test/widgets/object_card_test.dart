@@ -70,7 +70,7 @@ void main() {
 
   testWidgets(
     'APP-UX-004 the card of every long object of every place says its sizes, '
-    'and "is on it" only when somebody can be',
+    'and "is on it" only when somebody can be and it is not a vehicle',
     (tester) async {
       // By what they are: every kind that covers more than one square.
       final long = <String, bool>{
@@ -105,9 +105,11 @@ void main() {
           sit ? findsOneWidget : findsNothing,
           reason: name,
         );
+        // People are "in" a vehicle, not "on" it (owner, 2026-12-05;
+        // GEN-078): a vehicle's card says its size alone.
         expect(
           find.textContaining('is considered "on" the '),
-          sit ? findsOneWidget : findsNothing,
+          sit && !vehicleKinds.contains(name) ? findsOneWidget : findsNothing,
           reason: name,
         );
       }

@@ -610,8 +610,8 @@ const Map<String, String> plLessons = <String, String>{
       'Skrzyżowania',
   'Crossing squares: where nobody else can be':
       'Pola na skrzyżowaniu: tam nie może być nikt inny',
-  '{C} was on a rug. There is one.':
-      '{C} {C:byl} na dywanie. Dywan jest tylko jeden.',
+  '{C} was on the rug. It is in the Bedroom, so {C} was in the Bedroom.':
+      '{C} {C:byl} na dywanie. Dywan jest w sypialni, więc {C} {C:byl} w sypialni.',
   'Two chairs':
       'Dwa krzesła',
   '{A} was on a chair. The two chairs are in different rows and different columns.':

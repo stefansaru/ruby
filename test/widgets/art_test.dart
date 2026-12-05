@@ -163,7 +163,9 @@ void main() {
     final pubspec = File('pubspec.yaml').readAsStringSync();
     // Folders only: assets/art/sizes.json, the manifest of tool/normalise_art.py
     // (2026-12-05), is the tools' and is not shipped.
-    for (final folder in Directory('assets/art').listSync().whereType<Directory>()) {
+    for (final folder in Directory(
+      'assets/art',
+    ).listSync().whereType<Directory>()) {
       final name = folder.uri.pathSegments.lastWhere((String s) => s != '');
       expect(pubspec, contains('- assets/art/$name/'), reason: name);
     }
@@ -1271,8 +1273,17 @@ void main() {
     // square, a long one two or three squares by one.
     await tester.runAsync(() async {
       for (final folder in <String>[
-        'objects', 'wide', 'floors', 'things', 'people', 'cats', 'christmas',
-        'people_heads', 'cats_heads', 'christmas_heads', 'overlays',
+        'objects',
+        'wide',
+        'floors',
+        'things',
+        'people',
+        'cats',
+        'christmas',
+        'people_heads',
+        'cats_heads',
+        'christmas_heads',
+        'overlays',
       ]) {
         for (final f in Directory('assets/art/$folder').listSync()) {
           if (!f.path.endsWith('.png')) continue;
@@ -1281,8 +1292,11 @@ void main() {
           final side = math.min(w, h);
           final long = math.max(w, h);
           expect(long % side, 0, reason: '${f.path}: $w x $h');
-          expect(long ~/ side, folder == 'wide' ? inInclusiveRange(1, 3) : 1,
-              reason: '${f.path}: $w x $h');
+          expect(
+            long ~/ side,
+            folder == 'wide' ? inInclusiveRange(1, 3) : 1,
+            reason: '${f.path}: $w x $h',
+          );
           // A square file under wide/ is an L of 2 x 2 squares (docs/Art.md
           // section 7): two squares to a side (2026-12-05, the run).
           final squares = folder == 'wide' && w == h ? 2 : 1;

@@ -5,6 +5,7 @@
 library;
 
 import '../../model.dart';
+import '../../objects.dart';
 import '../../story.dart';
 import '../base.dart';
 import '../words.dart';
@@ -161,13 +162,22 @@ mixin PlNames on WordingBase {
   Thing objectOf(CaseDef c, int kind) {
     final key = c.kinds[kind].name;
     return plObjects[key] ??
-        Thing(G.m, key, key, key, c.kinds[kind].canOccupy ? 'na' : null, key);
+        Thing(G.m, key, key, key, c.canBeOnKind(kind) ? 'na' : null, key);
   }
 
   /// The area [a] of case [c].
   Place areaOf(CaseDef c, int a) {
     final key = c.areas[a].name;
     return placed(plAreas, key, c.setting) ?? Place(key, 'w', key);
+  }
+
+  /// "na" or "w" before object [kind] of [c]: the object's own word, but
+  /// a vehicle is "w" for a person or a Christmas friend and "na" for a cat
+  /// (GEN-078; owner, 2026-12-05; agent draft, TODO 142). Polish has no
+  /// article, so the one object of its kind needs nothing (GEN-074).
+  String onPrep(CaseDef c, int kind, Mode mode) {
+    if (isVehicle(c, kind)) return insideVehicle(c, kind, mode) ? 'w' : 'na';
+    return objectOf(c, kind).prep ?? 'na';
   }
 
   /// "w **kuchni**", "na **pokładzie**": in area [a], with no link.

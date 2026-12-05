@@ -556,6 +556,15 @@ class ObjectCard extends StatelessWidget {
     final sizes = objectSquareCounts(name);
     final squares = sizes.last;
     final shown = words.name(NameKind.object, name);
+    // Opened from a case: who can be on it in the mode being played, and
+    // only that mode (owner, 2026-12-05, V4, "This mode only"; APP-UX-028):
+    // "People can be inside it, in the front or the back.", "Cats can sit
+    // on top of it.". They take the place of the one sentence of before,
+    // which could not say a cat's furniture top or a vehicle's seats.
+    final kind = c?.kinds.indexWhere((ObjectKind k) => k.name == name) ?? -1;
+    final uses = kind < 0
+        ? const <String>[]
+        : words.objectUseLines(c!, kind, mode);
     final text = Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: <Widget>[
@@ -564,18 +573,22 @@ class ObjectCard extends StatelessWidget {
           style: theme.textTheme.titleMedium,
         ),
         const SizedBox(height: 4),
-        // An object that blocks says its size in its one sentence (owner,
-        // 2026-12-04, problem 76: "no need to write twice").
-        Text(
-          sit
-              ? objectSits(name, mode: mode)
-              : objectBlocks(
-                  name,
-                  squares: sizes.first,
-                  most: squares,
-                  mode: mode,
-                ),
-        ),
+        if (uses.isNotEmpty)
+          for (var i = 0; i < uses.length; i++)
+            Text(uses[i], key: ValueKey<String>('object-$name-use-$i'))
+        else
+          // An object that blocks says its size in its one sentence (owner,
+          // 2026-12-04, problem 76: "no need to write twice").
+          Text(
+            sit
+                ? objectSits(name, mode: mode)
+                : objectBlocks(
+                    name,
+                    squares: sizes.first,
+                    most: squares,
+                    mode: mode,
+                  ),
+          ),
         if (squares > 1 && sit)
           Text(objectCovers(name, sizes.first, most: squares, mode: mode)),
       ],
@@ -697,12 +710,7 @@ Future<void> showTerm(
         padding: const EdgeInsets.fromLTRB(20, 0, 20, 20),
         child: object == null
             ? TermCard(termOf(id), mode: mode, numbers: numbers)
-            : ObjectCard(
-                name: object.name,
-                sit: object.sit,
-                c: c,
-                mode: mode,
-              ),
+            : ObjectCard(name: object.name, sit: object.sit, c: c, mode: mode),
       ),
     ),
   );
@@ -742,7 +750,7 @@ class GlossaryScreen extends StatelessWidget {
           kind.name: mode == Mode.cat ? catSits(kind) : kind.sit,
     };
     // In the order of the names as this language says them, by its own
-    // alphabet: "Árbol" among the As, not after "Vitrina" (2026-12-01).
+    // alphabet: "Ãrbol" among the As, not after "Vitrina" (2026-12-01).
     final sortKeys = <String, String>{
       for (final key in objects.keys)
         key: words.sortKey(words.name(NameKind.object, key)),

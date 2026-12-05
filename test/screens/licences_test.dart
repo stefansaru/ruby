@@ -66,12 +66,15 @@ void main() {
   test('APP-UX-024 one row per package, in the order of the names, an entry '
       'of several packages in each, two of one package together', () {
     final all = licencesOf(_entries);
-    expect(<String>[for (final l in all) l.name], <String>[
-      'audioplayers',
-      'shared_preferences',
-      'shared_preferences_android',
-      'VT323 (font)',
-    ]);
+    expect(
+      <String>[for (final l in all) l.name],
+      <String>[
+        'audioplayers',
+        'shared_preferences',
+        'shared_preferences_android',
+        'VT323 (font)',
+      ],
+    );
     expect(all.first.texts, hasLength(2));
     expect(all.first.text, contains('A second notice'));
   });

@@ -94,10 +94,28 @@ mixin RoCommon on WordingBase, RoNames {
 
   /// "un **scaun**", "o **masă**"; [none] after "nu": "niciun **scaun**",
   /// "nicio **masă**". The name leads to the object's card.
-  String anObject(CaseDef c, int kind, {bool none = false}) {
+  ///
+  /// When the case has only one object of [kind] (GEN-074; owner,
+  /// 2026-12-05, problem 92: "In romanian "pe un covor" should be "pe
+  /// covor""), the object itself, and [none] says nothing more: after a
+  /// preposition ([prep]: "pe", "lângă", "spre") the bare noun, "pe
+  /// **covor**", "lângă **masă**", but the articled one when words follow
+  /// it, "lângă **masa lungă**"; as the object of a verb ([prep] false:
+  /// "are", "avea", "vedea") the articled noun, "putea vedea **fântâna**".
+  /// [have] for "are" and "avea": denied, they keep "niciun", as the
+  /// English keeps "has **no** rug".
+  String anObject(CaseDef c, int kind, {bool none = false, bool prep = true, bool have = false}) {
     final n = objectNoun(c, kind);
+    if (onlyOne(c, kind) && !(have && none)) return '**${objectMark(c.kinds[kind], theObject(n, prep: prep))}**';
     return '${none ? n.niciun : n.un} **${objectMark(c.kinds[kind], n.sg)}**';
   }
+
+  /// The one object [n] of its kind (GEN-074): after a preposition the
+  /// bare noun when it stands alone ("pe covor"), the articled noun when
+  /// words follow it ("pe masa lungă") and as the object of a verb
+  /// ("are covorul").
+  String theObject(RoNoun n, {bool prep = true}) =>
+      prep && !n.sg.contains(' ') ? n.sg : n.def;
 
   RoArea areaOf(CaseDef c, int a) {
     final key = c.areas[a].name;
@@ -179,6 +197,7 @@ mixin RoStatements on WordingBase, RoNames, RoCommon {
     bool neg = false,
     bool plural = false,
     bool now = false,
+    Mode mode = Mode.detective,
   }) {
     final was = now ? 'este' : (plural ? 'erau' : 'era');
     final be = neg ? '**nu** $was' : was;
@@ -186,7 +205,7 @@ mixin RoStatements on WordingBase, RoNames, RoCommon {
     final two = c.grids.length > 1;
     switch (t) {
       case Not(:final CellTest inner):
-        return phrase(c, inner, neg: !neg, plural: plural, now: now);
+        return phrase(c, inner, neg: !neg, plural: plural, now: now, mode: mode);
       case InArea(:final Set<int> areas):
         // Denied of several areas: "nu era nici în ..., nici în ...".
         if (neg && areas.length > 1) {
@@ -195,11 +214,12 @@ mixin RoStatements on WordingBase, RoNames, RoCommon {
         return '$be ${joined(<String>[for (final int a in areas) inArea(c, a)], 'sau')}';
       case OnKind(:final int kind):
         // Of a square: "are un **scaun**", "**nu** are niciun **scaun**".
-        if (now) return '$had ${anObject(c, kind, none: neg)}';
-        if (roInKinds.contains(c.kinds[kind].name)) {
+        if (now) return '$had ${anObject(c, kind, none: neg, prep: false, have: true)}';
+        if (roInKinds.contains(c.kinds[kind].name) || insideVehicle(c, kind, mode)) {
           // "în" and "un" make "într-un", "o" "într-o"; "în niciun".
           final n = objectNoun(c, kind);
-          final noun = '**${objectMark(c.kinds[kind], n.sg)}**';
+          final noun = '**${objectMark(c.kinds[kind], onlyOne(c, kind) ? theObject(n) : n.sg)}**';
+          if (onlyOne(c, kind)) return '$be ${term('on', 'în')} $noun';
           if (neg) return '$be ${term('on', 'în')} ${n.niciun} $noun';
           final into = n.un == 'o' ? 'într-o' : 'într-un';
           return '$be ${term('on', into)} $noun';
@@ -211,7 +231,9 @@ mixin RoStatements on WordingBase, RoNames, RoCommon {
         }
         // "avea câte un copac pe exact 2 laturi".
         final n = objectNoun(c, kind);
-        final a = '${exactly == 1 ? '' : 'câte '}${n.un} **${objectMark(c.kinds[kind], n.sg)}**';
+        final a = onlyOne(c, kind)
+            ? anObject(c, kind, prep: false)
+            : '${exactly == 1 ? '' : 'câte '}${n.un} **${objectMark(c.kinds[kind], n.sg)}**';
         return '$had $a pe exact **$exactly** ${term('sides', exactly == 1 ? 'latură' : 'laturi')}';
       case FrontOf(:final bool door):
         final o = roOpenings[door ? 'door' : 'window']!;
@@ -238,7 +260,7 @@ mixin RoStatements on WordingBase, RoNames, RoCommon {
               '${anObject(c, kind, none: neg)}';
         }
         return '${neg ? '**nu** ' : ''}${plural ? 'puteau' : 'putea'} '
-            '**${term('see', 'vedea')}** ${anObject(c, kind, none: neg)}';
+            '**${term('see', 'vedea')}** ${anObject(c, kind, none: neg, prep: false)}';
       case LineHas(kind: final int k, :final bool row):
         final line = row
             ? '**${term('line', 'rândul')}** ${plural ? 'lor' : 'său'}'
@@ -247,12 +269,12 @@ mixin RoStatements on WordingBase, RoNames, RoCommon {
         // (GEN-047), and the sentence says so (owner, 2026-12-03, problem
         // 54): "Avea un covor pe coloana sa, dar nu era pe el."
         final n = objectNoun(c, k);
-        final notOn = !neg && !now && c.kinds[k].canOccupy
+        final notOn = !neg && !now && c.canBeOnKind(k)
             ? ', dar **nu** ${plural ? 'erau' : 'era'} '
-                  '${roInKinds.contains(c.kinds[k].name) ? 'în' : 'pe'} '
+                  '${roInKinds.contains(c.kinds[k].name) || insideVehicle(c, k, mode) ? 'în' : 'pe'} '
                   '${n.fem ? 'ea' : 'el'}'
             : '';
-        return '$had ${anObject(c, k, none: neg)} pe $line$notOn';
+        return '$had ${anObject(c, k, none: neg, prep: false, have: true)} pe $line$notOn';
     }
   }
 
@@ -292,7 +314,7 @@ mixin RoStatements on WordingBase, RoNames, RoCommon {
 
     switch (clue) {
       case Is(:final CellTest test):
-        return '${upFirst(phrase(c, test))}.';
+        return '${upFirst(phrase(c, test, mode: mode))}.';
       case Rel(
         :final int other,
         :final RelKind kind,
@@ -359,10 +381,10 @@ mixin RoStatements on WordingBase, RoNames, RoCommon {
             ? 'În ${term('area', 'zona')} sa nu $was **${who.fem ? 'nicio' : 'niciun'}** ${who.one}${who.tail}.'
             : 'În ${term('area', 'zona')} sa $was exact ${counted(count, who.one, who.many)}${who.tail}.';
       case OnlyOne(:final CellTest test):
-        final only = '**${term('only', 'Doar')}** $el ${phrase(c, test)}';
+        final only = '**${term('only', 'Doar')}** $el ${phrase(c, test, mode: mode)}';
         final (CellTest inner, bool neg) = bare(test);
         return '$only; ${thing.noun.def} '
-            '${phrase(c, inner, neg: !neg)}.';
+            '${phrase(c, inner, neg: !neg, mode: mode)}.';
       case AllOthers(:final CellTest test):
         final (CellTest inner, bool neg) = bare(test);
         if (neg) {
@@ -372,16 +394,16 @@ mixin RoStatements on WordingBase, RoNames, RoCommon {
               ? 'Nicio pisică în afară de $el'
               : (xmas ? 'Niciun prieten în afară de $el' : 'Nimeni în afară de $el');
           return '**${term('except', nobody)}**, nici ${thing.noun.def}, '
-              '${phrase(c, inner, neg: true)}.';
+              '${phrase(c, inner, neg: true, mode: mode)}.';
         }
         final all = cat
             ? 'Toate pisicile în afară de $el'
             : (xmas ? 'Toți prietenii în afară de $el' : 'Toți în afară de $el');
         return '**${term('except', all)}**, și ${thing.noun.def} la fel, '
-            '${phrase(c, test, plural: true)}.';
+            '${phrase(c, test, plural: true, mode: mode)}.';
       case Count(:final CellTest test, :final int count):
         final they = 'Numărând și ${thing.noun.def}, ${term('general', 'exact')} **$count**';
-        return '$they ${phrase(c, test, plural: count != 1)}.';
+        return '$they ${phrase(c, test, plural: count != 1, mode: mode)}.';
       case More(:final int more, :final int fewer):
         return 'Numărând și ${thing.noun.def}, ${inAreaPlain(c, more)} erau '
             '**${term('general', 'mai mulți')}** decât '
@@ -412,20 +434,20 @@ mixin RoStatements on WordingBase, RoNames, RoCommon {
           } else {
             nobody = '$no ${who.one}${tail()}';
           }
-          return '$nobody ${phrase(c, inner, neg: true)}.';
+          return '$nobody ${phrase(c, inner, neg: true, mode: mode)}.';
         }
         if (sel.gender != null) {
-          return 'Fiecare **${term('general', who.one)}** ${phrase(c, test)}.';
+          return 'Fiecare **${term('general', who.one)}** ${phrase(c, test, mode: mode)}.';
         }
         if (generic) {
           return '**${term('general', 'Toți')}** '
-              '${phrase(c, test, plural: true)}.';
+              '${phrase(c, test, plural: true, mode: mode)}.';
         }
         final all = cat
             ? 'Toate pisicile'
             : (xmas ? 'Toți prietenii' : 'Toți cei');
         return '$all${tail()} '
-            '${phrase(c, test, plural: true)}.';
+            '${phrase(c, test, plural: true, mode: mode)}.';
       case Negated(:final Clue inner):
         return 'Este **fals**: ${sentence(c, inner, mode, about)}';
     }
@@ -468,6 +490,8 @@ mixin RoStatements on WordingBase, RoNames, RoCommon {
     // The closed water of a Cats case (GEN-070; owner, 2026-12-04,
     // "Approve all"); plain, "Cats don't go in the water.", since
     // 2026-12-05 (owner, problem 86). Agent draft (TODO 142).
+    // A cat may sit on furniture that blocks a person (GEN-073, 2026-12-05).
+    if (mode == Mode.cat && c.climb.isNotEmpty) out.add(catsClimbRule());
     if (mode == Mode.cat && c.areas.any((AreaDef a) => a.closed)) {
       out.add('Pisicile nu intră în apă.');
     }
@@ -479,13 +503,21 @@ mixin RoStatements on WordingBase, RoNames, RoCommon {
     return out;
   }
 
+  /// What the outdoors rule adds when it keeps its people off vehicles
+  /// too (owner, 2026-12-05, "Merged into the rule"): "sau în vehicule".
+  String vehiclesTail(Barred rule) => rule.kinds.isEmpty ? '' : ' sau în vehicule';
+
   /// Agent draft (GEN-071, 2026-12-05; TODO 142).
   @override
   String barredRule(CaseDef c, Barred rule, Mode mode) => switch (rule.rule) {
-    BarredRule.animals => 'Renii nu intră în case, magazine sau săli.',
+    // With the vehicles too when the rule names them (owner, 2026-12-05,
+    // "Merged into the rule", approved).
+    BarredRule.animals => rule.kinds.isEmpty
+        ? 'Renii nu intră în case, magazine sau săli.'
+        : 'Renii nu intră în case, magazine, săli sau vehicule.',
     BarredRule.outdoors => <String>[
       for (final p in rule.people)
-        '${personName(c.people[p])} nu intră niciodată înăuntru.',
+        '${personName(c.people[p])} nu intră niciodată înăuntru${vehiclesTail(rule)}.',
     ].join(' '),
   };
 

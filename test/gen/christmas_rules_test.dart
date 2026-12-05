@@ -273,6 +273,157 @@ void main() {
     });
   });
 
+  group('GEN-071 the vehicles (2026-12-05, "Never on any")', () {
+    // The cabin with a sleigh (s) in the Snowy Yard at row 3, column 1.
+    String sleigh({String barred = 'barred animals B A C off s'}) =>
+        cabin(barred: barred)
+            .replaceFirst(
+              'kind f block fireplace',
+              'kind f block fireplace\nkind s sit sleigh',
+            )
+            .replaceFirst('\nB.. Bl. C.. C..', '\nBs. Bl. C.. C..');
+
+    test('GEN-071 a barred line keeps its people off its kinds too, and '
+        'nobody else', () {
+      final c = parseCase(sleigh());
+      final s = c.kinds.indexWhere((ObjectKind k) => k.name == 'sleigh');
+      expect(c.barred.single.kinds, <int>[s]);
+      expect(c.barredFrom(0, at(c, 3, 1)), isTrue);
+      expect(c.canStand(0, at(c, 3, 1)), isFalse);
+      expect(c.canStand(1, at(c, 3, 1)), isTrue);
+      expect(c.barredKindRuleOf(0, at(c, 3, 1)), 0);
+      expect(c.barredKindRuleOf(1, at(c, 3, 1)), -1);
+      expect(c.barredKindRuleOf(0, at(c, 1, 1)), -1);
+      // A rule with no room, only a vehicle.
+      final only = parseCase(sleigh(barred: 'barred animals B off s'));
+      expect(only.barred.single.areas, isEmpty);
+      expect(only.barredFrom(0, at(only, 3, 1)), isTrue);
+      expect(only.barredFrom(0, at(only, 1, 2)), isFalse);
+    });
+
+    test('GEN-071 the off part is written back and read again the same', () {
+      final text = writeCase(parseCase(sleigh()));
+      expect(text, contains('\nbarred animals B A C off s\n'));
+      expect(writeCase(parseCase(text)), text);
+      final only = writeCase(
+        parseCase(sleigh(barred: 'barred animals B off s')),
+      );
+      expect(only, contains('\nbarred animals B off s\n'));
+      expect(writeCase(parseCase(only)), only);
+    });
+
+    test('GEN-071 the parser refuses an off part that makes no sense', () {
+      for (final bad in <String>[
+        'barred animals B A off',
+        'barred animals B off',
+        'barred animals B A off z',
+        'barred animals B A off s s',
+        'barred animals B A off s off s',
+      ]) {
+        expect(
+          () => parseCase(sleigh(barred: bad)),
+          throwsA(isA<CaseFormatException>()),
+          reason: bad,
+        );
+      }
+    });
+
+    test('GEN-071 a stated solution with a reindeer on the sleigh is wrong; '
+        'the second witness agrees', () {
+      const onSleigh = 'solution B=1:3:1 J=1:1:3 M=1:2:4 ?=1:4:2';
+      expect(
+        () => parseCase(sleigh().replaceFirst(RegExp('solution .*'), onSleigh)),
+        throwsA(
+          isA<CaseFormatException>().having(
+            (CaseFormatException e) => e.message,
+            'message',
+            contains('a rule keeps them out'),
+          ),
+        ),
+      );
+      final o = Oracle(sleigh());
+      final pos = <String, Sq>{...o.solution!, 'B': (0, 2, 0)};
+      expect(o.rulesBroken(pos), contains('a rule keeps them off'));
+    });
+
+    test('GEN-071 the rule is one piece per kind, cited by the rule', () {
+      final c = parseCase(sleigh());
+      final pieces = Atoms(
+        c,
+        c.clues,
+      ).unary.where((UnaryAtom u) => u.clue == barredRuleIndex(0));
+      expect(pieces, hasLength(2));
+      expect(pieces.every((UnaryAtom u) => u.person == 0), isTrue);
+      for (final pos in solveExact(c, limit: 20)) {
+        expect(c.barredFrom(0, pos[0]), isFalse);
+      }
+    });
+
+    test('GEN-071 the vehicles of the data, and the cast kept off them', () {
+      expect(vehicleKinds, <String>{
+        'car', 'bus', 'tractor', 'boat', 'canoe', 'lifeboat', 'rickshaw', //
+        'wagon', 'sleigh', 'toboggan',
+      });
+      const sleighKind = KindSpec('s', 'sleigh', sit: true);
+      const chair = KindSpec('c', 'chair', sit: true);
+      for (final m in christmasCast) {
+        expect(
+          m.mayBeOn(sleighKind),
+          m.stays == Stays.anywhere,
+          reason: m.name,
+        );
+        expect(m.mayBeOn(chair), isTrue, reason: m.name);
+      }
+      Person cast(String id) {
+        final m = christmasCast.firstWhere((CastMember m) => m.id == id);
+        return Person(
+          id: m.id,
+          name: m.name,
+          gender: m.male ? Gender.male : Gender.female,
+        );
+      }
+
+      const lost = Person(
+        id: '?',
+        name: 'Star',
+        gender: Gender.male,
+        isSilent: true,
+      );
+      final people = <Person>[cast('D'), cast('S'), cast('F'), lost];
+      const yard = <AreaSpec>[AreaSpec('Square', 'x', indoor: false)];
+      // Outdoors only, but a sleigh: both rules are written, with no room.
+      final rules = christmasBarred(people, yard, <KindSpec>[
+        chair,
+        sleighKind,
+      ]);
+      expect(rules, hasLength(2));
+      for (final r in rules) {
+        expect(r.areas, isEmpty);
+        expect(r.kinds, <int>[1]);
+      }
+      expect(christmasBarred(people, yard, <KindSpec>[chair]), isEmpty);
+    });
+
+    test('GEN-071 no reindeer and no Frosty is on a vehicle in the Christmas '
+        'pack, and the pack says the rule where there is one', () {
+      var off = 0;
+      for (final c in christmasPack()) {
+        expect(christmasRuleFault(c), isNull, reason: c.id);
+        if (c.barred.any((Barred b) => b.kinds.isNotEmpty)) off++;
+        for (final b in c.barred) {
+          for (final p in b.people) {
+            expect(
+              b.kinds.contains(c.cells[c.solution![p]].kind),
+              isFalse,
+              reason: c.id,
+            );
+          }
+        }
+      }
+      expect(off, greaterThan(100));
+    });
+  });
+
   group('GEN-071 the data and the packs', () {
     test('GEN-071 the rooms for animals are the seven of the ruling, all '
         'indoors in Christmas places', () {

@@ -126,7 +126,77 @@ class KindSpec {
   /// ([backedKinds], APP-UX-016). A matter of drawing only: the generator
   /// never asks.
   bool get backed => backedKinds.contains(name);
+
+  /// A furniture top a cat may stand on although it blocks for people
+  /// ([climbKinds], GEN-073). Only a Cats case reads it.
+  bool get climb => climbKinds.contains(name);
+
+  /// A vehicle ([vehicleKinds]): no reindeer and no Frosty on it (GEN-071).
+  bool get vehicle => vehicleKinds.contains(name);
+
+  /// People stand only on its seat at the back ([backSeatKinds], GEN-077).
+  /// A Cats case never reads it.
+  bool get backSeat => backSeatKinds.contains(name);
 }
+
+/// The vehicles (owner, 2026-12-05, section V of the evening's round:
+/// "car, bus, tractor, boat, canoe, lifeboat, rickshaw, wagon, sleigh,
+/// toboggan", the vehicle line of [landmarks] and the toboggan). In a
+/// Christmas case the reindeer and Frosty are never on one, by the rule
+/// that keeps them out of people's rooms (GEN-071 as amended that evening:
+/// "Never on any"; "Reindeer and snowmen can't be here").
+const Set<String> vehicleKinds = <String>{
+  'car', 'bus', 'tractor', 'boat', 'canoe', 'lifeboat', 'rickshaw', 'wagon',
+  'sleigh', 'toboggan', //
+};
+
+/// The vehicles whose people sit only at the back (GEN-077; owner,
+/// 2026-12-05: "For tractors i am not sure, as people can only stay in the
+/// square with chair. Perhaps we should restrict the seating to only the
+/// 'back seat' in case of the tractor", ruled "People seat, cats both").
+/// The drawings put the tractor's engine at the left lying across and at
+/// the bottom standing, so the seat is the right square or the top one.
+const Set<String> backSeatKinds = <String>{'tractor'};
+
+/// The furniture tops (GEN-073; owner, 2026-12-05: "we should have a rule
+/// for cats to stay in places humans can't", ruled "Cats climb",
+/// "Furniture tops": tables, desks, counters, shelves, bookcases,
+/// wardrobes, chests, boxes, crates, stalls; never stoves, ovens,
+/// fireplaces, water, plants, trees or vehicles). Each blocks a square for
+/// people; in a Cats case a cat, and the find, may stand on it, and the
+/// case lists it on its `climb` line. A name, so it means the same in
+/// every place, like [landmarks]. Detective and Christmas never read it.
+/// The washer, the locker, the display case and the kiosk were added the
+/// same evening (owner, 2026-12-05, asked which other blocking objects cats
+/// may sit on: "Washing machine, Locker, Display case, Kiosk").
+const Set<String> climbKinds = <String>{
+  // Tables.
+  'table', 'long table', 'dining table', 'work table', 'pool table', //
+  'tool bench', 'workbench', //
+  // Desks.
+  'desk', 'corner desk', 'reception desk', 'control desk', //
+  // Counters.
+  'counter', 'corner counter', 'service counter', 'bar counter', //
+  'kitchen worktop', //
+  // Shelves and bookcases.
+  'shelf', 'bookshelf', 'bookcase', //
+  // Wardrobes, chests, boxes, crates.
+  'wardrobe', 'trunk', 'trunk stack', 'cardboard box', 'crate', //
+  // Stalls.
+  'stall', //
+  // The owner's four more (2026-12-05).
+  'washer', 'locker', 'display case', 'kiosk', //
+  // The new shop and room objects (input/new26, drawn and placed on
+  // 2026-12-05; the coordinator's ruling of the same evening): their
+  // counters and tables, shelves, the safe (a box) and the flower stall.
+  // Not the chocolate fountain, bread oven, ship wheel, saddle rack, spice
+  // sacks or cake stand.
+  'shop counter', 'praline counter', 'coffee bar', 'toy counter', //
+  'pastry case', 'serving counter', 'bank teller counter', 'vanity unit', //
+  'wrapping table', 'corner cafe counter', //
+  'larder shelves', 'sweet jar shelf', 'toy shelf', //
+  'safe', 'flower stall', //
+};
 
 /// Objects with a back that the grid turns to the nearer wall of their
 /// area, by mirroring their drawing left to right (APP-UX-016; owner,
@@ -448,7 +518,7 @@ const List<SettingDef> settings = <SettingDef>[
     <AreaSpec>[
       AreaSpec('Kitchen', 'ctspln1k', must: 'nk', grid: 0),
       AreaSpec('Bedroom', 'brcowu0', must: 'b', grid: 1),
-      AreaSpec('Bathroom', 'rpzuw', must: 'z', grid: 1),
+      AreaSpec('Bathroom', 'rpzu9', must: 'z', grid: 1),
       AreaSpec('Living Room', 'crtplofdgyu', must: 'dfg', grid: 0),
       AreaSpec('Hall', 'rpouwxiq', grid: 1),
       AreaSpec('Garden', 'epcth2mji34', must: 'e43ph2', indoor: false, grid: 0),
@@ -492,6 +562,11 @@ const List<SettingDef> settings = <SettingDef>[
       // Drawn lying on 2026-12-02 night (docs/Art.md 12.25), for the Garage
       // it was asked for (docs/Settings.md, "Rooms below the minimums").
       KindSpec('8', 'tool bench', sit: false, shape: Shape.two),
+      // Drawn on 2026-12-05 (input/new26, docs/Art.md 12.49; room audit,
+      // owner, "Approve all"; the sheets "Cut all"):
+      // the Bathroom's long kind in place of the wardrobe. The washstand has
+      // no code left here (36 in use).
+      KindSpec('9', 'vanity unit', sit: false, shape: Shape.two),
     ],
     <String>[
       'Teacup',
@@ -513,13 +588,13 @@ const List<SettingDef> settings = <SettingDef>[
     'Beach',
     <String>['North Beach', 'South Beach'],
     <AreaSpec>[
-      AreaSpec('Sand', 'wdupisvj', indoor: false),
+      AreaSpec('Sand', 'wdupisvj3', indoor: false),
       AreaSpec('Sea', 'bkeamsqjx', indoor: false),
       // The indoor dining chair and side table left the Pier for the rope
       // coil and the barrel drawn for the Ship (room audit, owner
       // 2026-12-05, "Approve all").
-      AreaSpec('Pier', '01lhf', indoor: false),
-      AreaSpec('Cafe', 'ctnroh', must: 'tonr'),
+      AreaSpec('Pier', '01lhf3', indoor: false),
+      AreaSpec('Cafe', 'ctno2h', must: 'ton2'),
       AreaSpec('Dunes', 'wpkfiyz', must: 'y', indoor: false),
       AreaSpec('Rocks', 'kwixg', must: 'kx', indoor: false),
     ],
@@ -537,7 +612,6 @@ const List<SettingDef> settings = <SettingDef>[
       KindSpec('l', 'long bench', sit: true, shape: Shape.three),
       KindSpec('a', 'canoe', sit: true, shape: Shape.two),
       KindSpec('o', 'long table', sit: false, shape: Shape.two),
-      KindSpec('r', 'corner counter', sit: false, shape: Shape.ell),
       KindSpec('i', 'picnic blanket', sit: true, shape: Shape.two),
       KindSpec('e', 'raft', sit: true, shape: Shape.two),
       KindSpec('v', 'volleyball net', sit: false, shape: Shape.three),
@@ -553,6 +627,12 @@ const List<SettingDef> settings = <SettingDef>[
       // The Ship's drawings, on the Pier since 2026-12-05 (room audit).
       KindSpec('0', 'rope coil', sit: true),
       KindSpec('1', 'barrel', sit: false),
+      // Drawn on 2026-12-05 (input/new26, docs/Art.md 12.49; room audit,
+      // owner, "Approve all"; the sheets "Cut all"):
+      // the Cafe's counter in place of the kitchen corner counter, and a
+      // deckchair on the Sand and the Pier.
+      KindSpec('2', 'corner cafe counter', sit: false, shape: Shape.ell),
+      KindSpec('3', 'deckchair', sit: true),
     ],
     <String>[
       'Sandcastle',
@@ -631,13 +711,14 @@ const List<SettingDef> settings = <SettingDef>[
       AreaSpec('Street', 'amilufh', must: 'aum', indoor: false),
       // No park bench in a shop; the Bank's must is the reception desk,
       // not the post-office counter (room audit, owner 2026-12-05,
-      // "Approve all"). No museum display case in the Shop (owner,
+      // "Approve all"), and since its drawing came the same day the bank
+      // teller counter, with a safe (input/new26, "Cut all"). No museum display case in the Shop (owner,
       // 2026-12-05, problem 85, "Out now + toy counter": the display case
       // stays in museum rooms only); it keeps three long kinds.
       AreaSpec('Shop', 'stbdq', must: 'sd'),
-      AreaSpec('Cafe', 'tckroj', must: 'tokr'),
+      AreaSpec('Cafe', 'tckxoj', must: 'tokx'),
       AreaSpec('Square', 'nmeihlwju', indoor: false),
-      AreaSpec('Bank', 'tclgv', must: 'v'),
+      AreaSpec('Bank', 'tclgvyz', must: 'y'),
       AreaSpec('Park', 'neimhlwpf', must: 'ehw', indoor: false),
     ],
     <KindSpec>[
@@ -655,7 +736,6 @@ const List<SettingDef> settings = <SettingDef>[
       KindSpec('o', 'long table', sit: false, shape: Shape.two),
       KindSpec('b', 'bookcase', sit: false, shape: Shape.two),
       KindSpec('f', 'fence', sit: false, shape: Shape.three),
-      KindSpec('r', 'corner counter', sit: false, shape: Shape.ell),
       KindSpec('p', 'picnic blanket', sit: true, shape: Shape.two),
       KindSpec('d', 'clothes rack', sit: false, shape: Shape.two),
       KindSpec('u', 'bus', sit: true, shape: Shape.three),
@@ -665,6 +745,13 @@ const List<SettingDef> settings = <SettingDef>[
       KindSpec('q', 'service counter', sit: false, shape: Shape.two),
       // Drawn for the Lobby (2026-12-03); in the Bank since 2026-12-05.
       KindSpec('v', 'reception desk', sit: false, shape: Shape.two),
+      // Drawn on 2026-12-05 (input/new26, docs/Art.md 12.49; room audit,
+      // owner, "Approve all"; the sheets "Cut all"):
+      // the Cafe's counter in place of the kitchen corner counter; the Bank's
+      // teller counter (its must) and its safe.
+      KindSpec('x', 'corner cafe counter', sit: false, shape: Shape.ell),
+      KindSpec('y', 'bank teller counter', sit: false, shape: Shape.two),
+      KindSpec('z', 'safe', sit: false),
     ],
     <String>[
       'Taxi',
@@ -747,7 +834,7 @@ const List<SettingDef> settings = <SettingDef>[
       AreaSpec('Library', 'tcdojgq', must: 'oq', grid: 1),
       AreaSpec('Gym', 'mbpvs', must: 'mv', grid: 0),
       AreaSpec('Hall', 'ctbarpoq'),
-      AreaSpec('Canteen', 'tclupb', must: 'tlu', grid: 0),
+      AreaSpec('Canteen', 'tclxpb', must: 'tlx', grid: 0),
       AreaSpec('Yard', 'neihbfwv', indoor: false, grid: 0),
     ],
     <KindSpec>[
@@ -762,7 +849,6 @@ const List<SettingDef> settings = <SettingDef>[
       KindSpec('l', 'long table', sit: false, shape: Shape.two),
       KindSpec('h', 'hedge', sit: false, shape: Shape.two, also: Shape.ell),
       KindSpec('b', 'long bench', sit: true, shape: Shape.three),
-      KindSpec('u', 'counter', sit: false, shape: Shape.two),
       KindSpec('g', 'long sofa', sit: true, shape: Shape.three),
       KindSpec('f', 'fence', sit: false, shape: Shape.three),
       KindSpec('r', 'long rug', sit: true, shape: Shape.three),
@@ -774,6 +860,10 @@ const List<SettingDef> settings = <SettingDef>[
       KindSpec('w', 'flower bed', sit: false, shape: Shape.ell),
       KindSpec('q', 'bookshelf', sit: false),
       KindSpec('s', 'ball basket', sit: false),
+      // Drawn on 2026-12-05 (input/new26, docs/Art.md 12.49; room audit,
+      // owner, "Approve all"; the sheets "Cut all"):
+      // the Canteen's must in place of the bakery counter.
+      KindSpec('x', 'serving counter', sit: false, shape: Shape.two),
     ],
     <String>[
       'Blackboard',
@@ -851,13 +941,14 @@ const List<SettingDef> settings = <SettingDef>[
       // rope and the anchor (drawn on objects_deck, docs/Art.md 12.42, 12.43)
       // stand there instead.
       // No indoor dining chair on the open deck (room audit, owner
-      // 2026-12-05; a deckchair waits for its drawing).
-      AreaSpec('Deck', 'lknhpa', indoor: false, grid: 0),
-      AreaSpec('Bridge', 'ctsnh', grid: 0),
+      // 2026-12-05); a deckchair since its drawing came the same day
+      // (input/new26), and the ship's wheel as the Bridge's must.
+      AreaSpec('Deck', 'lknhpay', indoor: false, grid: 0),
+      AreaSpec('Bridge', 'ctsnhx', must: 'x', grid: 0),
       AreaSpec('Cabin', 'brctwsd', must: 'b', grid: 1),
       AreaSpec('Galley', 'tlceghi', must: 'ei', grid: 1),
       AreaSpec('Hold', 'klfjm', must: 'kl', grid: 1),
-      AreaSpec('Bow', 'lnhpa', indoor: false, grid: 0),
+      AreaSpec('Bow', 'lnhpay', indoor: false, grid: 0),
     ],
     <KindSpec>[
       KindSpec('c', 'chair', sit: true),
@@ -883,6 +974,11 @@ const List<SettingDef> settings = <SettingDef>[
       KindSpec('i', 'kitchen worktop', sit: false, shape: Shape.two),
       KindSpec('j', 'cargo pallet', sit: false, shape: Shape.two),
       KindSpec('m', 'cargo net', sit: false, shape: Shape.three),
+      // Drawn on 2026-12-05 (input/new26, docs/Art.md 12.49; room audit,
+      // owner, "Approve all"; the sheets "Cut all"):
+      // the Bridge's wheel (its must) and a deckchair on the open decks.
+      KindSpec('x', 'ship wheel', sit: false),
+      KindSpec('y', 'deckchair', sit: true),
     ],
     <String>[
       'Anchor',
@@ -905,13 +1001,14 @@ const List<SettingDef> settings = <SettingDef>[
     <String>['Lakeside', 'Hillside'],
     <AreaSpec>[
       // No indoor dining chair at the campfire (room audit, owner
-      // 2026-12-05; the Tents and the Field keep theirs until a camp chair
-      // is drawn).
-      AreaSpec('Fire Ring', 'flkumip', must: 'f', indoor: false),
-      AreaSpec('Tents', 'ncpim', must: 'n', indoor: false),
+      // 2026-12-05); since the camp chair was drawn the same day
+      // (input/new26) it stands at the Fire Ring, and in the Tents and the
+      // Field in place of the dining chair.
+      AreaSpec('Fire Ring', 'flkumip0', must: 'f', indoor: false),
+      AreaSpec('Tents', 'n0pim', must: 'n', indoor: false),
       AreaSpec('Lake', 'bkahjswx', indoor: false, grid: 0, namesGrid: true),
       AreaSpec('Woods', 'elkmidy', must: 'ey', indoor: false),
-      AreaSpec('Field', 'ctopvdz', indoor: false),
+      AreaSpec('Field', '0topvdz', indoor: false),
       AreaSpec('Kitchen', 'tcogqr', must: 'gr'),
     ],
     <KindSpec>[
@@ -943,6 +1040,10 @@ const List<SettingDef> settings = <SettingDef>[
       // Owner, 2026-12-03: "Add the hedge there" (GEN-046: the fence lies
       // only across, the hedge makes the upright and cornered runs).
       KindSpec('z', 'hedge', sit: false, shape: Shape.two, also: Shape.ell),
+      // Drawn on 2026-12-05 (input/new26, docs/Art.md 12.49; room audit,
+      // owner, "Approve all"; the sheets "Cut all"):
+      // a camp chair in place of the indoor dining chair outdoors.
+      KindSpec('0', 'camp chair', sit: true),
     ],
     <String>[
       'Marshmallow',
@@ -1033,7 +1134,7 @@ const List<SettingDef> settings = <SettingDef>[
       AreaSpec('Pond', 'bdiqvx', indoor: false),
       AreaSpec('Path', 'nuhlam', indoor: false),
       AreaSpec('Rose Garden', 'fnhmljy', must: 'y', indoor: false),
-      AreaSpec('Cafe', 'tckroj', must: 'tokr'),
+      AreaSpec('Cafe', 'tckzoj', must: 'tokz'),
     ],
     <KindSpec>[
       KindSpec('n', 'bench', sit: true),
@@ -1049,7 +1150,6 @@ const List<SettingDef> settings = <SettingDef>[
       KindSpec('k', 'counter', sit: false, shape: Shape.two),
       KindSpec('o', 'long table', sit: false, shape: Shape.two),
       KindSpec('a', 'fence', sit: false, shape: Shape.three),
-      KindSpec('r', 'corner counter', sit: false, shape: Shape.ell),
       KindSpec('p', 'picnic blanket', sit: true, shape: Shape.two),
       KindSpec('d', 'raft', sit: true, shape: Shape.two),
       KindSpec('i', 'footbridge', sit: true, shape: Shape.three),
@@ -1061,6 +1161,10 @@ const List<SettingDef> settings = <SettingDef>[
       KindSpec('v', 'duck', sit: false),
       KindSpec('x', 'rock', sit: false),
       KindSpec('y', 'rose bush', sit: false),
+      // Drawn on 2026-12-05 (input/new26, docs/Art.md 12.49; room audit,
+      // owner, "Approve all"; the sheets "Cut all"):
+      // the Cafe's counter in place of the kitchen corner counter.
+      KindSpec('z', 'corner cafe counter', sit: false, shape: Shape.ell),
     ],
     <String>[
       'Picnic',
@@ -1085,8 +1189,8 @@ const List<SettingDef> settings = <SettingDef>[
       AreaSpec('Hall', 'uplead'),
       AreaSpec('Gallery', 'vuldea', must: 'uvd'),
       AreaSpec('Dino Room', 'odlep', must: 'o'),
-      AreaSpec('Gift Shop', 'vbdlpj', must: 'd', grid: 0),
-      AreaSpec('Cafe', 'ctpkrge', must: 'tgkr', grid: 0),
+      AreaSpec('Gift Shop', 'vbdlpjx', must: 'd', grid: 0),
+      AreaSpec('Cafe', 'ctpkyge', must: 'tgky', grid: 0),
       AreaSpec('Garden', 'nuphwlfi', must: 'iphw', indoor: false, grid: 0),
     ],
     <KindSpec>[
@@ -1103,13 +1207,18 @@ const List<SettingDef> settings = <SettingDef>[
       KindSpec('b', 'bookcase', sit: false, shape: Shape.two),
       KindSpec('g', 'long table', sit: false, shape: Shape.two),
       KindSpec('f', 'fence', sit: false, shape: Shape.three),
-      KindSpec('r', 'corner counter', sit: false, shape: Shape.ell),
       KindSpec('a', 'long rug', sit: true, shape: Shape.three),
       KindSpec('d', 'display case', sit: false, shape: Shape.two),
       KindSpec('e', 'corner bench', sit: true, shape: Shape.ell),
       KindSpec('w', 'flower bed', sit: false, shape: Shape.ell),
       KindSpec('i', 'rose bush', sit: false),
       KindSpec('j', 'service counter', sit: false, shape: Shape.two),
+      // Drawn on 2026-12-05 (input/new26, docs/Art.md 12.49; room audit,
+      // owner, "Approve all"; the sheets "Cut all"):
+      // the shop counter for a shop that is not a bakery, and the Cafe's
+      // counter in place of the kitchen corner counter.
+      KindSpec('x', 'shop counter', sit: false, shape: Shape.two),
+      KindSpec('y', 'corner cafe counter', sit: false, shape: Shape.ell),
     ],
     <String>[
       'Painting',

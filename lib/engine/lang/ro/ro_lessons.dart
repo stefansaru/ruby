@@ -606,8 +606,8 @@ const Map<String, String> roLessons = <String, String>{
       'Căsuțe încrucișate',
   'Crossing squares: where nobody else can be':
       'Căsuțe încrucișate: unde nu mai poate fi nimeni altcineva',
-  '{C} was on a rug. There is one.':
-      '{C} era pe un covor. Este unul singur.',
+  '{C} was on the rug. It is in the Bedroom, so {C} was in the Bedroom.':
+      '{C} era pe covor. Covorul este în dormitor, deci {C} era în dormitor.',
   'Two chairs':
       'Două scaune',
   '{A} was on a chair. The two chairs are in different rows and different columns.':

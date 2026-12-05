@@ -44,10 +44,24 @@ murder keyword anywhere, this would help the rating, and make the book more chil
    water of Cats, the room stays open to everybody else. *Why:* "I would like reindeer to
    not be inside people buildings/house/cafe but they can be inside barn, etc.. Similar to
    the snowman Frosty, which can't be inside the house at all." (owner).
+   Since the later evening of 2026-12-05 the reindeer and Frosty are also **on no
+   vehicle** (car, bus, tractor, boat, canoe, lifeboat, rickshaw, wagon, sleigh,
+   toboggan), by the same rules. *Why:* "Reindeer and snowmen can't be here." (owner,
+   ruled "Never on any").
+   **The tractor** (owner, 2026-12-05, GEN-077): a person stands on a tractor only on its
+   seat at the back, the right square of one lying across, the top square of one
+   standing; the engine square holds nobody. A cat is on either square. *Why:* "people
+   can only stay in the square with chair. Perhaps we should restrict the seating to
+   only the 'back seat' in case of the tractor" (owner, ruled "People seat, cats both").
    **In Cats mode** (owner, 2026-12-04, GEN-070) the cats have a table of their own
    (`catCanBeOn` in `lib/data/cats.dart`): a cat can be in a tree, on a bookcase, a
-   fence, a crate or in a box, not on a table, desk or counter, a bathtub, an animal or
-   a bus; and **no cat and no find is in the water**: the bare squares of the Sea, a Pond
+   fence, a crate or in a box, not on a bathtub or an animal; since 2026-12-05 (GEN-073,
+   "Cats climb", "Furniture tops") **a cat also sits on the furniture tops** that block
+   for people: tables, desks, counters, shelves, bookcases, wardrobes, chests, boxes,
+   crates and stalls (until then a table, desk or counter blocked a cat too), and on every
+   vehicle but the canoe (the bus blocked a cat until that evening). *Why:* "we should
+   have a rule for cats to stay in places humans can't" (owner). And **no cat and no
+   find is in the water**: the bare squares of the Sea, a Pond
    or the Canal are closed and crossed from the start, while a boat, a raft or a
    footbridge on the water still holds a cat (not a canoe: owner, 2026-12-04, "No
    canoe"). Every row and column of a Cats case
@@ -155,7 +169,7 @@ Each word below means exactly this, everywhere in the game.
 |---|---|
 | **beside** an object | The object is directly above, below, left or right of the person's square **and in the same area**. Diagonals do not count. An object across a wall does not count. A person on a chair can be beside another chair. Someone on a long object is on it, not beside it: its other squares do not count for them (GEN-047). Being beside one does not rule out being beside more. |
 | **in** an area | The person's own square belongs to that area. The walls show where an area ends. |
-| **on** an object | The person's own square holds that object. Only objects you can be on. |
+| **on** an object | The person's own square holds that object. Only objects you can be on. A person or a Christmas friend on a vehicle (car, bus, tractor, boat, canoe, lifeboat, rickshaw, wagon, sleigh, toboggan) is said to be **in** it, "She was in the car." / "Era în mașină."; a cat is **on** it, "She was on the car." (owner, 2026-12-05, GEN-078: people sit inside a vehicle, a cat on top). The meaning is the same. |
 | **in front of** a door or window | The door or window is on one side of the person's square. Both squares that share the door are in front of it. |
 | **edge** of the grid | The square has at least one side on the outline of its grid (including the outline around a cut corner). |
 | **corner of the grid** | The square has an outline side above or below it **and** an outline side left or right of it. On a plain rectangle these are the four corners; an irregular grid has more. |
@@ -178,6 +192,13 @@ Each word below means exactly this, everywhere in the game.
 | **same grid** | On the same grid. |
 
 Two people on the same grid are never in the same row or column, so no statement says so.
+
+**"a" or "the" (owner, 2026-12-05, problem 92; GEN-074).** A sentence names an object with
+"a" ("a **chair**", Romanian "un **scaun**") when the case has two or more of its kind, and
+with "the" when it has one ("She was on the **rug**.", "Era pe **covor**."; a bed of two
+squares is one): "a rug" when there is one sent the player looking for another. The
+sentences of the catalogue below are of a case with several of each. A denied possession
+keeps "no": "He had **no** rug in his row." The meaning never changes with the article.
 
 ## 5. The clue catalogue
 

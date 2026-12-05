@@ -45,18 +45,24 @@ mixin EnStory on WordingBase, EnCommon {
         'Exactly one ${one(c, mode)} is in its ${term('area', 'area')}.';
   }
 
+  /// "**Dana** found the kitten in the **Bedroom**, on the bed.", "**Ben**
+  /// took the ruby in the **Hall**, on the rug.": who, the find, its area,
+  /// and the object on the find's square when there is one (GEN-075;
+  /// owner, 2026-12-05, problem 95: "Instead of "Dana was the only ..."
+  /// Write simply "Dana found the kitten in the bedroom""). "on the
+  /// **Terrace**" for an area one is on ([enOnAreas]). Until that day
   /// "**Cora** was the only cat in the **Hall** with the mouse. Cora found
-  /// it." (tutorial audit B1, owner 2026-12-03; until then "the only cat
-  /// with Vera in the Hall. Cora found the mouse."). "on the **Terrace**"
-  /// for an area one is on ([enOnAreas]).
+  /// it." (tutorial audit B1, owner 2026-12-03).
   @override
   String solvedLine(CaseDef c, List<int> pos, Mode mode) {
     final taker = personName(c.people[c.answerIn(pos)]);
-    final a = c.cells[pos[c.silent]].area;
+    final at = c.cells[pos[c.silent]];
     final find = findOf(c, mode);
-    return '**$taker** was the only ${one(c, mode)} ${areaPrep(c, a)} the '
-        '**${areaName(c, a)}** with the ${findName(find)}. '
-        '$taker ${findDid(find)} it.';
+    final on = at.kind < 0
+        ? ''
+        : ', ${objectPrep(c, at.kind, mode)} the ${objectName(c, at.kind)}';
+    return '**$taker** ${findDid(find)} the ${findName(find)} '
+        '${areaPrep(c, at.area)} the **${areaName(c, at.area)}**$on.';
   }
 
   @override
@@ -158,7 +164,7 @@ mixin EnHints on WordingBase, EnCommon, EnStatements, EnStory {
         final said = why.said!;
         if (said is Is) {
           final not = stripLinks(
-            phrase(c, said.test, 'its', neg: true, now: true),
+            phrase(c, said.test, 'its', neg: true, now: true, mode: mode),
           );
           return '$head: this square $not.';
         }
@@ -202,7 +208,7 @@ mixin EnHints on WordingBase, EnCommon, EnStatements, EnStory {
     bool holds,
     Mode mode,
   ) {
-    final what = phrase(c, test, 'its', neg: !holds, now: true);
+    final what = phrase(c, test, 'its', neg: !holds, now: true, mode: mode);
     return '**${capital(square(c, cell))}** $what, so '
         '${piece(c, person, mode)} cannot be there.';
   }

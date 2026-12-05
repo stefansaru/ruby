@@ -60,10 +60,23 @@ class Oracle {
           closed.addAll(t.sublist(1));
         // "barred animals DC A F": D and C stand in neither A nor F
         // (GEN-071).
+        // Since 2026-12-05 the kinds after "off" are objects they are not
+        // on (the vehicles, GEN-071).
         case 'barred':
+          final off = t.indexOf('off');
+          final areas = off < 0 ? t.sublist(3) : t.sublist(3, off);
+          final kinds = off < 0 ? <String>[] : t.sublist(off + 1);
           for (final id in t[2].split('')) {
-            (barred[id] ??= <String>{}).addAll(t.sublist(3));
+            (barred[id] ??= <String>{}).addAll(areas);
+            (barredKinds[id] ??= <String>{}).addAll(kinds);
           }
+        // "climb t": a piece may be on a table though it blocks (GEN-073).
+        case 'climb':
+          climb.addAll(t.sublist(1));
+        // "seat a": only the back square of a tractor holds a piece
+        // (GEN-077).
+        case 'seat':
+          seat.addAll(t.sublist(1));
         case 'grid':
           final rows = int.parse(t[2]);
           final cols = int.parse(t[3]);
@@ -133,6 +146,18 @@ class Oracle {
 
   /// The areas a rule keeps each person out of, by letter (GEN-071).
   final Map<String, Set<String>> barred = <String, Set<String>>{};
+
+  /// The kinds of object a rule keeps each person off, by letter (GEN-071,
+  /// the vehicles).
+  final Map<String, Set<String>> barredKinds = <String, Set<String>>{};
+
+  /// The kinds that block yet hold a piece: a Cats case's furniture tops
+  /// (GEN-073).
+  final Set<String> climb = <String>{};
+
+  /// The kinds whose objects hold a piece on their back square only: the
+  /// tractor (GEN-077).
+  final Set<String> seat = <String>{};
   final List<String> gridNames = <String>[];
   final List<List<List<OracleSquare?>>> grids = <List<List<OracleSquare?>>>[];
   final List<(Sq, Sq, bool)> openings = <(Sq, Sq, bool)>[];
@@ -170,10 +195,27 @@ class Oracle {
 
   /// "A bare square can hold a person", unless its area is closed (GEN-070:
   /// "no cat in the water"); so can an object one can be on.
+  /// A furniture top of the `climb` line holds one too (GEN-073); of a
+  /// tractor only the seat at the back does: the right end of one lying
+  /// across, the top end of one standing (GEN-077).
   bool canHold(Sq s) {
     final x = at(s);
     if (x == null) return false;
-    return x.kind == null ? !closed.contains(x.area) : sit[x.kind]!;
+    if (x.kind == null) return !closed.contains(x.area);
+    if (!(sit[x.kind]! || climb.contains(x.kind))) return false;
+    return !seat.contains(x.kind) || _isSeat(s);
+  }
+
+  /// Whether [s] is the back square of its object: no square of the same
+  /// object lies to its right, and none above it.
+  bool _isSeat(Sq s) {
+    final x = at(s)!;
+    if (x.mark == '.') return true;
+    for (final d in const <(int, int)>[(0, 1), (-1, 0)]) {
+      final y = at(_next(s, d));
+      if (y != null && y.kind == x.kind && y.mark == x.mark) return false;
+    }
+    return true;
   }
 
   String area(Sq s) => at(s)!.area;
@@ -465,6 +507,10 @@ class Oracle {
       if (!canHold(pos[id]!)) return '$id is on a square nobody can be on';
       if (barred[id]?.contains(area(pos[id]!)) ?? false) {
         return '$id is in an area a rule keeps them out of';
+      }
+      final kind = at(pos[id]!)!.kind;
+      if (kind != null && (barredKinds[id]?.contains(kind) ?? false)) {
+        return '$id is on an object a rule keeps them off';
       }
     }
     for (var i = 0; i < ids.length; i++) {
