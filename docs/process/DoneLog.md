@@ -1511,3 +1511,8 @@ The owner, 2026-12-05: "yes, run the normalise now" (before the last sheets of T
   for the long desk's name (docs/Settings.md, TODO 244).
 - Every pack made again (all eight files) and the three books' cases; lesson 10 at
   Christmas puts Frosty indoors (TODO 243, owner).
+- Later the same day (TODO 243 a, c): "Tap a room's name": a tap on a barred room's name
+  shows its lines in the notice card, nothing new drawn on the grid; the tabs' layout
+  shared by the painter and the tap (`areaTabs`, `areaTabAt`). APP-UX-026. "Swap Frosty
+  out": the Christmas telling of a lesson casts nobody a rule would keep out of a room;
+  lesson 10 has Ginger in the Hall. Pictures `output/round_1205/rules/`.

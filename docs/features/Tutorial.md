@@ -164,6 +164,14 @@ order, with the Christmas cast (Santa first) and puts something lost in the sile
 (present, star, sleigh bell, mitten and the other drawn things, in turn; a reindeer was the first until the evening of 2026-12-01, when reindeer joined the cast); the scene, the statements and the answer
 stay the same. The scenes are everyday ones (a kitchen, a beach) in all three tellings.
 
+Since 2026-12-05 the Christmas telling passes over Frosty and the four reindeer, the
+members a rule of GEN-071 keeps out of rooms: a lesson has no `barred` line, and its
+scenes are indoors as often as not. The cast of a lesson is Santa, Mrs Claus, Tinsel,
+Juniper, Ginger, Pebble and Noel, in that order. *Why:* owner, 2026-12-05, "Swap Frosty
+out": lesson 10, the only lesson with five speakers, put Frosty in the Home's Hall,
+indoors; Ginger stands there since. No other lesson cast Frosty or a reindeer (checked
+the same day over all fifteen).
+
 Lesson 9 is about men, women, hats and glasses and is left out at Christmas
 (`atChristmas: false`, `lessonsFor` in `lib/lessons/telling.dart`), so the Christmas tab
 has fourteen lessons (twelve until lessons 14 and 15 came, 2026-12-02). The reason it was left out, that no Christmas statement spoke of

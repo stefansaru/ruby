@@ -1,4 +1,5 @@
 import 'package:flutter_test/flutter_test.dart';
+import 'package:ruby/data/christmas.dart';
 import 'package:ruby/engine/case_text.dart';
 import 'package:ruby/engine/exact_solver.dart';
 import 'package:ruby/engine/lesson.dart';
@@ -232,6 +233,28 @@ void main() {
       }
     },
   );
+
+  test('GEN-071 a lesson told at Christmas casts nobody a rule would keep '
+      'out of a room: no reindeer, no Frosty (owner, 2026-12-05, "Swap '
+      'Frosty out")', () {
+    final anywhere = <String>{
+      for (final m in christmasCast)
+        if (m.stays == Stays.anywhere) m.id,
+    };
+    for (final lesson in lessonsFor(Mode.christmas)) {
+      final c = lessonCase(lesson, Mode.christmas);
+      expect(c.barred, isEmpty, reason: c.id);
+      for (final p in c.people) {
+        if (p.isSilent) continue;
+        expect(anywhere, contains(p.id), reason: '${c.id}: ${p.name}');
+      }
+    }
+    // Lesson 10: Frosty stood in the Home's Hall, indoors; Ginger since.
+    final ten = lessonCase(lessons[9], Mode.christmas);
+    final e = ten.people.indexWhere((Person p) => p.name == 'Ginger');
+    expect(e, 4);
+    expect(ten.areas[ten.cells[ten.solution![e]].area].name, 'Hall');
+  });
 
   test('the words of a step follow the story', () {
     final lesson = lessons.first;

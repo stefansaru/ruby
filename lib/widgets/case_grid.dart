@@ -11,6 +11,7 @@ import '../engine/wording.dart' show Mode, NameKind, Wording, findOf, words;
 import '../theme/faces.dart';
 import '../theme/palette.dart';
 import 'anchors.dart';
+import 'area_tabs.dart';
 import 'art.dart';
 import 'board_motion.dart';
 import 'facing.dart';
@@ -18,7 +19,9 @@ import 'ink.dart';
 import 'piece.dart';
 import 'ui_art.dart';
 
-// The motions of the board, for the screen that runs them (APP-UX-020).
+// The tabs of the area names, for a test that taps one (APP-UX-026), and
+// the motions of the board, for the screen that runs them (APP-UX-020).
+export 'area_tabs.dart';
 export 'board_motion.dart';
 
 /// Walls, the tabs that carry the area names on them and the crosses: the
@@ -396,6 +399,7 @@ class CaseGrid extends StatelessWidget {
     this.onLongPressCell,
     this.onLongPressMoveCell,
     this.onLongPressEnd,
+    this.onTapAreaName,
     this.joined,
     this.boardIn,
     this.celebrate,
@@ -432,6 +436,12 @@ class CaseGrid extends StatelessWidget {
   /// The finger of a long press came up, or the press was given up: the
   /// stroke is over.
   final VoidCallback? onLongPressEnd;
+
+  /// A tap on the tab of an area's name ([areaTabAt]), with the area: true
+  /// when the screen took it (APP-UX-026: the rules that keep somebody out
+  /// of the room), false to let it fall to the square under the tab. Null:
+  /// every tap is a tap on a square.
+  final bool Function(int area)? onTapAreaName;
 
   /// The square the magnifying glass is over, or -1 (APP-GAM-016). The
   /// screen says when; the session says which square.
@@ -510,7 +520,15 @@ class CaseGrid extends StatelessWidget {
           size: geometry.size,
           child: GestureDetector(
             onTapUp: (details) {
-              final cell = geometry.cellAt(details.localPosition);
+              final at = details.localPosition;
+              // A tap on an area's name goes to the screen first; a name
+              // it has nothing to say of is the square under it, as
+              // before (APP-UX-026).
+              if (onTapAreaName != null && !onPaper) {
+                final area = areaTabAt(session.c, geometry, tinyFace, at);
+                if (area >= 0 && onTapAreaName!(area)) return;
+              }
+              final cell = geometry.cellAt(at);
               if (cell >= 0) onTapCell(cell);
             },
             onLongPressStart: onLongPressCell == null
@@ -1710,106 +1728,19 @@ class _GridPainter extends CustomPainter {
   /// with an ellipsis only when, set as narrow as the face allows, it is
   /// longer than the squares of its stretch of wall.
   void _areaNames(Canvas canvas) {
-    final c = session.c;
-    final grid = g.grid;
-    final cell = g.cell;
-    final font = tabFontOf(g);
-    for (var a = 0; a < c.areas.length; a++) {
-      bool mine(int r, int k) =>
-          r >= 0 &&
-          k >= 0 &&
-          r < grid.rows &&
-          k < grid.cols &&
-          grid.cellAt[r][k] >= 0 &&
-          c.cells[grid.cellAt[r][k]].area == a;
-      // (row, column, length) of the longest run along a wall.
-      var across = (0, 0, 0);
-      var down = (0, 0, 0);
-      for (var r = 0; r < grid.rows; r++) {
-        var run = 0;
-        for (var k = 0; k < grid.cols; k++) {
-          run = mine(r, k) && !mine(r - 1, k) ? run + 1 : 0;
-          if (run > across.$3) across = (r, k - run + 1, run);
-        }
-      }
-      for (var k = 0; k < grid.cols; k++) {
-        var run = 0;
-        for (var r = 0; r < grid.rows; r++) {
-          run = mine(r, k) && !mine(r, k - 1) ? run + 1 : 0;
-          if (run > down.$3) down = (r - run + 1, k, run);
-        }
-      }
-      if (across.$3 == 0) continue; // The area is on another grid.
-      final name = words.name(NameKind.area, c.areas[a].name, place: c.setting);
-      // The name in the pixel face made for small sizes, [width] per cent
-      // as wide as it is drawn by default; cut to [most] pixels with an
-      // ellipsis when given.
-      TextPainter written(double width, {double? most}) => TextPainter(
-        text: TextSpan(
-          text: name,
-          style: TextStyle(
-            fontFamily: _small,
-            fontSize: font,
-            height: 1,
-            fontVariations: <FontVariation>[
-              FontVariation('wdth', width),
-              const FontVariation('wght', 500),
-            ],
-            // The tab is the colour of the wall; the name stands out on it.
-            color: Colors.white,
-            // Edged all round in the wall's colour, so that it reads on a
-            // tab that lets the floor and any object show through.
-            shadows: tabNameEdge,
-          ),
-        ),
-        textDirection: TextDirection.ltr,
-        maxLines: 1,
-        ellipsis: most == null ? null : '…',
-      )..layout(maxWidth: most ?? double.infinity);
-      var painter = written(100);
-      // The name sits on a tab that hangs from the wall: as wide as the
-      // name at the wall, cut slanted at its far end. Its size follows the
-      // name's, as it did at a sixth of a square.
-      final height = font / 0.17 * 0.2;
-      final pad = font / 0.17 * 0.07;
-      final slant = height * 0.7;
-      // The room for the name on a stretch of [squares]: its squares less
-      // the padding (the slanted end may reach a little past them).
-      double room(int squares) => squares * cell - 2 * pad;
-      // Turn the name only when it does not fit across and fits better down.
-      final turned = painter.width > room(across.$3) && down.$3 > across.$3;
-      final space = room(turned ? down.$3 : across.$3);
-      // A name too long for its wall is first set narrower (the face has
-      // a width of its own for that), and only then cut.
-      var narrow = 100.0;
-      if (painter.width > space) {
-        narrow = (100 * space / painter.width).clamp(60.0, 100.0);
-        painter.dispose();
-        painter = written(narrow);
-      }
-      if (painter.width > space) {
-        painter.dispose();
-        painter = written(narrow, most: math.max(space, font));
-      }
-      final width = painter.width + 2 * pad;
+    for (final tab in areaTabs(session.c, g, _small)) {
+      final painter = tab.written();
       canvas.save();
       // Move to where the tab meets the wall, x running along the wall.
-      if (turned) {
-        final top = g.rectOf(down.$1, down.$2);
-        canvas
-          ..translate(top.left, top.top + down.$3 * cell)
-          ..rotate(-1.5707963267948966);
-      } else {
-        final first = g.rectOf(across.$1, across.$2);
-        canvas.translate(first.left, first.top);
-      }
+      canvas.translate(tab.at.dx, tab.at.dy);
+      if (tab.turned) canvas.rotate(-1.5707963267948966);
       canvas
         ..drawPath(
           Path()
             ..moveTo(0, 0)
-            ..lineTo(width + slant, 0)
-            ..lineTo(width, height)
-            ..lineTo(0, height)
+            ..lineTo(tab.width + tab.slant, 0)
+            ..lineTo(tab.width, tab.height)
+            ..lineTo(0, tab.height)
             ..close(),
           // A printed map keeps its tabs solid: thin edges of a letter
           // are lost in print (the agent's decision, 2026-12-02).
@@ -1818,7 +1749,7 @@ class _GridPainter extends CustomPainter {
                 ? _wallColor
                 : _wallColor.withValues(alpha: tabSeeThrough),
         )
-        ..translate(pad, (height - painter.height) / 2);
+        ..translate(tab.pad, (tab.height - painter.height) / 2);
       painter
         ..paint(canvas, Offset.zero)
         ..dispose();

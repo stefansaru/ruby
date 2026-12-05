@@ -927,6 +927,21 @@ class _CaseScreenState extends State<CaseScreen> with TickerProviderStateMixin {
     _did(Act.lift);
   }
 
+  /// A tap on the name of area [area] on the grid: when a rule of the case
+  /// keeps somebody out of that room, a note says so, "No reindeer can be
+  /// here." and/or "Frosty cannot be here." (owner, 2026-12-05, "Tap a
+  /// room's name"; APP-UX-026, GEN-071). True when the tap was taken; a
+  /// room no rule speaks of, and every room while a walkthrough leads,
+  /// leaves the tap to the square under the name.
+  bool _tapAreaName(int area) {
+    if (_step != null) return false;
+    final lines = barredHereLines(c, area, mode);
+    if (lines.isEmpty) return false;
+    Sounds.play(Sfx.tap);
+    setState(() => message = lines.join('\n'));
+    return true;
+  }
+
   /// A long press on a square opens the card of the object on it, any
   /// object, with every object of its kind lit (owner, 2026-12-04: "when
   /// longpressing on any cell of the grid we should describe what the
@@ -1277,6 +1292,7 @@ class _CaseScreenState extends State<CaseScreen> with TickerProviderStateMixin {
                           onLongPressCell: _noteCell,
                           onLongPressMoveCell: _strokeCell,
                           onLongPressEnd: _endStroke,
+                          onTapAreaName: _tapAreaName,
                           mode: mode,
                           heads: Progress.heads.value,
                           numbers: numbers,
