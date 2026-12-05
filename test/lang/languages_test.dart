@@ -23,12 +23,7 @@ import 'package:ruby/engine/model.dart';
 import 'package:ruby/engine/session.dart';
 import 'package:ruby/engine/story.dart';
 import 'package:ruby/engine/wording.dart'
-    show
-        describeRuleLine,
-        describeRules,
-        describeSilent,
-        describeSolved,
-        pieceTitle;
+    show describeRules, describeSilent, describeSolved, pieceTitle;
 import 'package:ruby/lessons/lessons.dart';
 import 'package:ruby/lessons/telling.dart';
 import 'package:ruby/services/translation.dart';
@@ -207,7 +202,7 @@ void main() {
         check(describeSilent(c, mode), 'card of the silent one');
         check(describeSolved(c, c.solution!, mode), 'solved line');
         for (final rule in describeRules(c)) {
-          check(describeRuleLine(rule), 'rule');
+          check(rule, 'rule');
         }
         for (var p = 0; p < c.people.length; p++) {
           check(

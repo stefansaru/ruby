@@ -196,8 +196,8 @@ const String esOnCats =
     '**Sobre** un objeto quiere decir en su casilla. Un gato puede estar '
     'sobre muchos objetos: una silla, una estantería, un árbol. Estar **en** '
     'un árbol, una caja o una cesta cuenta como estar sobre él. Otros, como '
-    'una mesa, ocupan su casilla y ahí no puede estar ningún gato. Ningún '
-    'gato entra en el agua.';
+    'una mesa, ocupan su casilla y ahí no puede estar ningún gato. Los '
+    'gatos no entran en el agua.';
 
 mixin EsGlossary on WordingBase {
   @override

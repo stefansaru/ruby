@@ -1516,3 +1516,16 @@ The owner, 2026-12-05: "yes, run the normalise now" (before the last sheets of T
   shared by the painter and the tap (`areaTabs`, `areaTabAt`). APP-UX-026. "Swap Frosty
   out": the Christmas telling of a lesson casts nobody a rule would keep out of a room;
   lesson 10 has Ginger in the Hall. Pictures `output/round_1205/rules/`.
+- Later still (problem 86): the rules of a case are plain sentences behind the game's
+  lightbulb, no "Rule:" in any language (`Wording.ruleLine` removed; `RuleLine` in
+  `lib/screens/person_card.dart`); the cats' water "Cats don't go in the water." (Romanian
+  "Pisicile nu intră în apă."; the other five languages the same plain form), also in the
+  glossary's On and the books' How to play; the books set a rule behind the same bulb.
+  APP-UX-027 (new), GEN-070 and GEN-071 amended; `test/screens/rule_line_test.dart`;
+  pictures `output/round_1205/rules2/`.
+- Problem 85, "Out now + toy counter": the museum display case left the City Shop, the
+  Paris and Rooftops Bakeries, the Toy Shop and the Department Store (long table, long
+  table, service counter as must, long sofa in their places; docs/Settings.md); 259 of the
+  1800 cases changed, the books' cases made again; the toy counter prompted
+  (`objects_long_toys_1`, docs/Art.md 12.47), and the prompt writer brought back to a
+  clean exit.

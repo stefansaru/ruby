@@ -631,8 +631,10 @@ const List<SettingDef> settings = <SettingDef>[
       AreaSpec('Street', 'amilufh', must: 'aum', indoor: false),
       // No park bench in a shop; the Bank's must is the reception desk,
       // not the post-office counter (room audit, owner 2026-12-05,
-      // "Approve all").
-      AreaSpec('Shop', 'stbdyq', must: 'syd'),
+      // "Approve all"). No museum display case in the Shop (owner,
+      // 2026-12-05, problem 85, "Out now + toy counter": the display case
+      // stays in museum rooms only); it keeps three long kinds.
+      AreaSpec('Shop', 'stbdq', must: 'sd'),
       AreaSpec('Cafe', 'tckroj', must: 'tokr'),
       AreaSpec('Square', 'nmeihlwju', indoor: false),
       AreaSpec('Bank', 'tclgv', must: 'v'),
@@ -656,7 +658,6 @@ const List<SettingDef> settings = <SettingDef>[
       KindSpec('r', 'corner counter', sit: false, shape: Shape.ell),
       KindSpec('p', 'picnic blanket', sit: true, shape: Shape.two),
       KindSpec('d', 'clothes rack', sit: false, shape: Shape.two),
-      KindSpec('y', 'display case', sit: false, shape: Shape.two),
       KindSpec('u', 'bus', sit: true, shape: Shape.three),
       KindSpec('g', 'corner desk', sit: false, shape: Shape.ell),
       KindSpec('j', 'corner bench', sit: true, shape: Shape.ell),

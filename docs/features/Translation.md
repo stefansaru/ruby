@@ -98,7 +98,7 @@ The members of `Wording`, by group:
 
 - **names:** `knows`, `name`, `forms` (every form of a name, for the review),
   `personName`, `caseTitle`, `square`;
-- **a case:** `clue` (a statement), `rules`, `ruleLine`, `silentLine` (`victimLine` until 2026-12-02), `solvedLine`,
+- **a case:** `clue` (a statement), `rules` (plain sentences, shown behind a lightbulb; `ruleLine`, which put "Rule: " before each, was removed on 2026-12-05, owner, problem 86, APP-UX-027), `silentLine` (`victimLine` until 2026-12-02), `solvedLine`,
   `pieceTitle`, `traitsNote`, `howToPlay` (the books);
 - **hints** (the walk on the grid, 2026-12-01): `step`, `hintTaken`, `hintOneLeft`,
   `hintOnlyLeft`, `hintWrongStatement`, `hintWrongClash`, `hintNotAmong`, `hintTakeOff`,
@@ -494,7 +494,8 @@ problems of that day); every language says the same:
   square: no cat can be there." (and both, all 3, 2 or 3 the same way), "If a cat is on
   one of the squares, it is "on" the sofa, not "beside" the sofa's other square." (other
   squares for three); the glossary's **On** told of the cats; the books' "How to play"
-  Place line; and a case rule "No cat goes in the water." on a Cats case with closed
+  Place line; and a case rule "Cats don't go in the water." (until 2026-12-05 "No cat goes in
+  the water.": owner, problem 86, the rules made plain in every language) on a Cats case with closed
   water (the proposal's "water card": no card of a water square exists, so the line is a
   rule above the statements). `objectSits`, `objectBlocks` and `objectCovers` take a
   `mode`. *Why:* a cat card that said "Someone can be on it" spoke of people.

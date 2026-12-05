@@ -1212,3 +1212,21 @@ progress.
   should be distributed evenly at even distances". Since then the bar has no title and
   its six buttons stand at equal distances; the title shows under the bar when its top is
   tapped (APP-UX-022). `BarTitle` is no longer used by the case screen.
+
+## "Rule:" before a case rule, and the display case in the shops (until 2026-12-05)
+
+- Until 2026-12-05 every rule of a case above its statements read "Rule: ..." in English
+  and the same word in each language ("Regulă:", "Règle :", "Regla:", "Zasada:",
+  "Regra:"), through `Wording.ruleLine`; the cats' water read "No cat goes in the water."
+  (Romanian "Nicio pisică nu intră în apă."), and the books set "Rule: " before each. The
+  owner, 2026-12-05, problem 86: "please simplify the rules text in all languages instead
+  of 'Regula: Nicio pisica nu intra in apa' we should have simply 'Pisicile nu intra in
+  apa', same goes for the other rules. We should have a lightbulb before the rule text, to
+  the left of it". Since then a rule is a plain sentence behind the game's lightbulb
+  (APP-UX-027), "Cats don't go in the water.", and `ruleLine` is gone.
+- Until 2026-12-05 the museum display case (a vase and a crown on velvet) stood in the City
+  Shop, the Paris and Rooftops Bakeries (a must), the Winter Town Toy Shop (its must; it
+  kept it after problem 84, which named only the Chocolate Shop's) and the Winter City
+  Department Store (a must). The owner, 2026-12-05, problem 85: "The museum display case
+  for the toy store still doesn't make sense"; ruled "Out now + toy counter". Since then it
+  stands in the Museum only (docs/Settings.md, "The display case leaves the shops").

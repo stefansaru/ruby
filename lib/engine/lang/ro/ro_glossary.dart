@@ -203,7 +203,7 @@ const String roOnCats =
     '**Pe** un obiect înseamnă pe căsuța lui. O pisică poate sta pe multe '
     'obiecte: un scaun, un dulap lat cu cărți, un copac. **În** copac, în '
     'cutie sau în coș se socotește tot „pe” obiect. Altele, cum este o masă, '
-    'ocupă toată căsuța și nicio pisică nu poate sta acolo. Nicio pisică nu '
+    'ocupă toată căsuța și nicio pisică nu poate sta acolo. Pisicile nu '
     'intră în apă.';
 
 mixin RoGlossary on WordingBase {

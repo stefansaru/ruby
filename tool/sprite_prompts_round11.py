@@ -40,6 +40,17 @@ import sprite_prompts_round10 as round10
 # things, the cats' hidden things): nothing may look like one (places spec 2.2).
 NO_FIND = round10.NO_FIND.replace("on a strip", "on these drawings")
 PIXEL_TARGET = 80  # art pixels across one square (docs/Art.md 12.37, 12.44)
+# The trunk left the Detective trains' Luggage Car in the room audit (owner,
+# 2026-12-05, "Approve all": the trunk stack carries the look); its drawing
+# stays on objects_indoor for the cats' Rooftops, so the check of
+# settings.dart lets it pass (it stopped the writer until 2026-12-05).
+round10.ruby.RETIRED_KINDS.append("trunk")
+# The room audit took the wooden corner bench out of the Snow Train's Second
+# Class and the bread counter and kitchen L out of its Dining Car (owner,
+# 2026-12-05, "Approve all"): this plan of the art side counts two long kinds
+# there; the trains wait for drawings (TODO 221, 244), lib/data/ checks its
+# own rooms (test/data/mapping_test.dart).
+round10.ruby.FEW_LONG += ["snowtrain/Second Class", "snowtrain/Dining Car"]
 
 SHOPS_OWNER = (
     "owner, 2026-12-05, problems 82 to 84: \"chocolate shop has a counter with bread which "
@@ -403,6 +414,43 @@ AUDIT_ROOMS = {
     "washstand": "the Bathrooms (Home, the cats' Home, Grandma's House)",
 }
 
+# ---------------------------------------------------------------------------
+# The toy counter (owner, 2026-12-05, problem 85: "The museum display case for
+# the toy store still doesn't make sense"; ruled "Out now + toy counter"): the
+# display case left the Toy Shop (and every room that is not a museum's) at
+# once; the Toy Shop's counter is the service counter until this is drawn
+# (docs/Art.md 12.47, docs/Settings.md). A batch of its own: the shops batch
+# is a sheet already written.
+TOYS_OWNER = (
+    "owner, 2026-12-05, problem 85: \"The museum display case for the toy store still "
+    "doesn't make sense\"; ruled \"Out now + toy counter\"")
+TOYS_LONG = {
+    "toy counter": (
+        "two", False, False,
+        "a TOY COUNTER of a toy shop, seen FROM THE FRONT AND ABOVE like the kitchen worktop "
+        "of `objects_long_42`: a solid WOODEN shop counter twice as long as it is deep, a plain "
+        "flat top seen from above, a low panelled front face below it. On its top only THREE "
+        "BIG things, each with bare top round it: a wooden TILL (a cash register with a few "
+        "round keys and a little drawer) at one end; in the middle a short stack of TWO plain "
+        "closed cardboard TOY BOXES with lids, each printed with ONE simple shape (a circle or "
+        "a square) and nothing else; at the other end a little pile of THREE plain wooden "
+        "building BLOCKS (cubes, one red, one blue, one yellow, no letters). Nothing else. NO "
+        "toy itself is shown: NO toy train, NO drum, NO teddy, doll, rocking horse or any "
+        "face, NO ball, NO kite, NO soldier. The boxes are plain cardboard, NOT presents: NO "
+        "ribbon, NO bow, NO wrapping paper, NO gift tag, NO window showing a toy. NO star, NO "
+        "bell, NO candy cane, NO stocking, NO bauble, NO crown, NO gem. " + NOT_DISPLAY
+        + " (no glass anywhere); " + NOT_COUNTER + "; " + NOT_SERVICE + ". NOT the shop "
+        "counter asked for on its own sheet (a till and a stack of paper bags only): this one "
+        "has the boxes and the blocks. No "
+        "letters or numbers on the till or the boxes. The closed boxes and the plain blocks "
+        "are the ONLY toy things here, and they may be: the rule below against any toy "
+        "means a toy that is SHOWN (a train, a drum, a teddy, a doll, a ball), which could "
+        "be a thing to find. " + NO_FIND,
+        "honey-coloured wood with a red painted front panel, a brass till, red and blue boxes",
+        "pale wood with a sky-blue painted front panel, a cream till, green and yellow boxes"),
+}
+TOYS_LONG_ADD = {("wintertown", "Toy Shop"): ["toy counter"]}
+
 # One batch per ruling. Each lists its sheets EXPLICITLY (long: groups of up
 # to three straight objects, 4 x 3, or one corner object, 4 x 2; one-square:
 # groups of up to six objects, two variants side by side, 4 x 2 or 4 x 3), so
@@ -431,6 +479,14 @@ BATCHES = [
                       ["vanity unit", "larder shelves", "wrapping table"],
                       ["corner cafe counter"]],
          one=AUDIT_ONE, long_add=AUDIT_LONG_ADD, rooms=AUDIT_ROOMS),
+    dict(tag="toys", owner=TOYS_OWNER,
+         what="the Toy Shop of Winter Town (Christmas mode), in place of the museum display "
+              "case",
+         title="TOY SHOP OBJECTS",
+         specific="a toy shop by its boxed toys and blocks",
+         check="no glass display case, nothing that looks like a toy to find or a present",
+         long=TOYS_LONG, long_groups=[["toy counter"]],
+         one=[], long_add=TOYS_LONG_ADD, rooms={}, art="12.47"),
 ]
 ONE_COLS = 4
 CORNER_WAYS = ("ne", "nw", "se", "sw")
@@ -524,12 +580,24 @@ def long_reference(batch, corner):
         + pixel_words(LONG_MODELS, False))
 
 
+def _long_grid(names, batch):
+    """cols, rows of a long sheet: 4 x 2 for a corner object, 4 x 1 a row for
+    straight ones, but 2 x 2 for ONE straight object (h1 v1 / h2 v2; the
+    writer has no 4 x 1 sheet; the toy counter, 2026-12-05)."""
+    if _is_corner(names, batch):
+        return 4, 2
+    if len(names) == 1:
+        return 2, 2
+    return 4, len(names)
+
+
 def long_spec(sheet):
     batch, names = LONG_SHEETS[sheet]
     corner = _is_corner(names, batch)
     # `even`: a counter's long straight edges must not pass for grid lines
     # (the kitchen worktop's did, 2026-12-02; simple_long_sheet of round 9).
-    return dict(cols=4, rows=2 if corner else len(names), names=list(names), drawn=False,
+    cols, rows = _long_grid(names, batch)
+    return dict(cols=cols, rows=rows, names=list(names), drawn=False,
                 service=True, even=True, reference=long_reference(batch, corner),
                 cells=long_cells(sheet))
 
@@ -615,8 +683,8 @@ def notes(p):
             + ("; THREE squares round a corner, all four ways round" if corner
                else "; two squares each, lying and standing")
             + ", two variants, all blocking. Cut to " + files[0] + " ... "
-            + files[-1].split("/")[-1].replace(".png", "") + " (docs/Art.md 12.46).",
-            p.sheet_size(4, 2 if corner else len(names)) + "; attach FIRST sprites/"
+            + files[-1].split("/")[-1].replace(".png", "") + f" (docs/Art.md {batch.get('art', '12.46')}).",
+            p.sheet_size(*_long_grid(names, batch)) + "; attach FIRST sprites/"
             + ", ".join(f"{a}.png" for a in [*LONG_MODELS, *(
                 ["objects_long_simple_3"] if corner else []), *LONG_ATTACH]))
     for sheet, (batch, cells, cols, rows) in ONE_SHEETS.items():
@@ -628,7 +696,7 @@ def notes(p):
                 f"{batch['rooms'].get(n, 'its rooms')}" for n in objects)
             + "; one square each, two variants. Cut to "
             + ", ".join(f"objects/{n.replace(' ', '_')}.png, _2" for n in objects)
-            + " (docs/Art.md 12.46).",
+            + f" (docs/Art.md {batch.get('art', '12.46')}).",
             p.sheet_size(cols, rows) + "; attach FIRST sprites/"
             + ", ".join(f"{a}.png" for a in [*ONE_MODELS, *ONE_ATTACH]))
     return out
@@ -644,7 +712,8 @@ FIRST_TEXT = (
     "the canteen's serving counter, the bank teller counter, the vanity unit, the larder "
     "shelves, the wrapping table, the corner cafe counter, the bread oven, the bread rack, "
     "the flower stall, the spice sacks, the safe, the ship's wheel, the deckchair, the camp "
-    "chair, the saddle rack and the washstand.")
+    "chair, the saddle rack and the washstand. Then the Toy Shop's TOY COUNTER (owner, "
+    "2026-12-05, problem 85: \"Out now + toy counter\"), in place of the museum display case.")
 
 
 def kinds():
@@ -657,6 +726,12 @@ def kinds():
 
 def setup(p):
     """Wire the long objects into the prompt writer `p` (write_sprite_prompts)."""
+    # The room audit gave the waiting London Pub the bar counter (owner,
+    # 2026-12-05, "Approve all"; docs/Settings.md): the art side's plan of
+    # the places that wait follows (it stopped the writer until 2026-12-05).
+    pub = p.WAITING_LONG.get("london", {}).get("Pub")
+    if pub is not None and "bar counter" not in pub:
+        pub.append("bar counter")
     for b in BATCHES:
         for (place, area), names in b["long_add"].items():
             p.LONG_ADD.setdefault(place, {}).setdefault(area, []).extend(names)

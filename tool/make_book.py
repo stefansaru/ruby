@@ -961,7 +961,9 @@ class Book:
         return round(0.62 + (size - 10) * 0.08, 2)
 
     def notes_of(self, case):
-        return [[{'t': 'Rule: ' + r, 'b': False, 'term': None}]
+        # A rule is a plain sentence behind the game's lightbulb, no
+        # "Rule:" (owner, 2026-12-05, problem 86; APP-UX-027).
+        return [[{'t': r, 'b': False, 'term': None, 'rule': True}]
                 for r in case['rules']] + case['general']
 
     def left_height(self, case, size, face=None, last=0.0):
@@ -1067,7 +1069,11 @@ class Book:
             for i, note in enumerate(notes):
                 p = clear(cell) if i == 0 else cell.add_paragraph()
                 tight(p, after=2)
-                if note[0]['t'].startswith('Rule: '):
+                if note[0].get('rule'):
+                    p.add_run().add_picture(
+                        os.path.join(ART, 'ui', 'icon_hint.png'),
+                        height=Pt(10.5))
+                    run(p, ' ', 10.5)
                     marked(p, note[0]['t'], 10.5)
                 else:
                     spans(p, note, 10.5, self.links)

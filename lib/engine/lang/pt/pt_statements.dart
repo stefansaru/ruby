@@ -478,9 +478,6 @@ mixin PtStatements on WordingBase, PtNames, PtCommon {
     }
   }
 
-  @override
-  String ruleLine(String rule) => 'Regra: $rule';
-
   /// [mode] changes nothing here: the rule against touching says
   /// "Ninguém", which is who every other sentence of this language names
   /// in every story (the cats and the friends of Christmas too), and it
@@ -507,9 +504,10 @@ mixin PtStatements on WordingBase, PtNames, PtCommon {
     if (c.noTouch) out.add(semVizinhos(full: true));
     if (c.liar) out.add('Exatamente **uma** afirmação é **falsa**.');
     // The closed water of a Cats case (GEN-070; owner, 2026-12-04,
-    // "Approve all"). Agent draft (TODO 142).
+    // "Approve all"); plain, "Cats don't go in the water.", since
+    // 2026-12-05 (owner, problem 86). Agent draft (TODO 142).
     if (mode == Mode.cat && c.areas.any((AreaDef a) => a.closed)) {
-      out.add('Nenhum gato entra na água.');
+      out.add('Os gatos não entram na água.');
     }
     // Who is kept out of which areas (GEN-071; owner, 2026-12-05). Agent
     // draft (TODO 142), the same in Brazil and Portugal.

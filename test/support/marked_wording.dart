@@ -229,8 +229,6 @@ class MarkedWording extends WordingEnGb {
   List<String> rules(CaseDef c, Mode mode) =>
       const WordingEnGb().rules(c, mode).map(_m).toList();
   @override
-  String ruleLine(String rule) => _m(super.ruleLine(rule));
-  @override
   String barredRule(CaseDef c, Barred rule, Mode mode) =>
       _m(const WordingEnGb().barredRule(c, rule, mode));
   @override

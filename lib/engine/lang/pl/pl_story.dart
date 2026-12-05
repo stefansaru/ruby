@@ -133,7 +133,7 @@ mixin PlStory on WordingBase, PlNames {
     final place =
         '**Ustawiaj.** Postaw $who na polu. W każdym rzędzie i w każdej '
         'kolumnie jest **jeden**, $never. Ciemny obiekt blokuje swoje pole; '
-        '${mode == Mode.cat ? 'na jasnym kot może być. Żaden kot nie wchodzi '
+        '${mode == Mode.cat ? 'na jasnym kot może być. Koty nie wchodzą '
                   'do wody.' : 'na jasnym można stanąć.'}';
     final find =
         '**Szukaj.** Nikt nic nie mówi $last: szukaj tego na polu, które '

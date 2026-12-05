@@ -230,14 +230,14 @@ const String brOnCats =
     'Estar **em** um objeto quer dizer estar no quadrado dele. Um gato pode '
     'ficar em muitos objetos: uma cadeira, uma estante, uma árvore. Dentro de '
     'uma caixa ou de um cesto também conta como estar no objeto. Outros, como '
-    'uma mesa, ocupam o quadrado inteiro e nenhum gato pode ficar ali. Nenhum '
-    'gato entra na água.';
+    'uma mesa, ocupam o quadrado inteiro e nenhum gato pode ficar ali. Os '
+    'gatos não entram na água.';
 const String ptOnCats =
     'Estar **num** objeto quer dizer estar no quadrado dele. Um gato pode '
     'ficar em muitos objetos: uma cadeira, uma estante, uma árvore. Dentro de '
     'uma caixa ou de um cesto também conta como estar no objeto. Outros, como '
-    'uma mesa, ocupam o quadrado inteiro e nenhum gato pode ficar ali. Nenhum '
-    'gato entra na água.';
+    'uma mesa, ocupam o quadrado inteiro e nenhum gato pode ficar ali. Os '
+    'gatos não entram na água.';
 
 mixin PtGlossary on WordingBase {
   /// The entry of term [id] in this country.

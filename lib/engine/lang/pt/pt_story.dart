@@ -168,7 +168,7 @@ mixin PtStory on WordingBase, PtNames, PtCommon {
         '**Coloque.** Ponha cada $who em um quadrado. Há **um** em cada '
         'linha e em cada coluna, nunca dois. Um objeto escuro bloqueia o '
         '${mode == Mode.cat ? 'quadrado; um gato pode ficar em um objeto '
-                  'claro. Nenhum gato entra na água.' : 'quadrado; em um objeto '
+                  'claro. Os gatos não entram na água.' : 'quadrado; em um objeto '
                   'claro dá para ficar.'}';
     return <String>[read, place, find];
   }

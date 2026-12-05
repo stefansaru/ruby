@@ -83,29 +83,29 @@ solution A=1:1:4 B=1:2:2 C=1:4:1 V=1:3:3
 ''',
   '''
 case cat-tutorial-004
-title The Missing Ball of Wool in the Square
+title The Missing Ball of Wool in the Cafe
 setting city
-area A Park
-area B Square
+area A Cafe
+area B Park
 area C Street
-kind e sit tree
+kind o block long table
+kind c sit chair
 kind h block hedge
 kind a sit car
 grid City 4 4
-A.. Ae. A.. B..
-C.. C.. B.. B..
-Ca2 Ca2 C.. Bh1
-C.. C.. B.. Bh1
+B.. B.. Bh2 Bh2
+Ac. A.. Ca3 Ca3
+Ao1 C.. C.. C..
+Ao1 C.. C.. C..
 person A Anna f
 person B Bea f
-person C Cora f
-silent V Vince m
-clue A is col 1
-clue A is beside e
+person C Carl m
+silent V Victor m
+clue A is in A
 clue B is col 4
-clue C is beside a
-clue C is col 2
-solution A=1:1:1 B=1:2:4 C=1:4:2 V=1:3:3
+clue B is beside a
+clue C is beside h
+solution A=1:2:1 B=1:3:4 C=1:1:2 V=1:4:3
 ''',
   '''
 case cat-tutorial-005
@@ -395,28 +395,28 @@ solution A=1:2:2 B=1:4:1 C=1:3:4 V=1:1:3
 ''',
   '''
 case cat-tutorial-016
-title The Lost Collar Bell in the Park
+title The Lost Collar Bell in the Square
 setting city
-area A Street
-area B Cafe
+area A Square
+area B Street
 area C Park
+kind i block bin
 kind m block lamp
-kind k block counter
-kind c sit chair
-kind e sit tree
+kind h block hedge
 grid City 4 4
-Ce. B.. B.. Bc.
-C.. B.. Bk1 Bk1
-C.. A.. A.. B..
-A.. Am. A.. B..
-person A Anna f
-person B Bea f
-person C Cora f
-silent V Vicky f
-clue A is beside e
-clue B is on c
-clue C is col 2
-solution A=1:2:1 B=1:1:4 C=1:3:2 V=1:4:3
+Bm. B.. Bm. B..
+C.. B.. B.. B..
+C.. Ch1 B.. Ai.
+C.. Ch1 A.. A..
+person A Adam m
+person B Ben m
+person C Carl m
+silent V Val m
+clue A is beside h
+clue B is beside m
+clue B is col 4
+clue C is in A
+solution A=1:3:1 B=1:1:4 C=1:4:3 V=1:2:2
 ''',
   '''
 case cat-tutorial-017
@@ -1014,31 +1014,30 @@ solution A=1:3:2 B=1:1:4 C=1:4:1 V=1:2:3
 ''',
   '''
 case cat-tutorial-040
-title The Secret Sock in the Cafe
+title The Secret Sock in the Shop
 setting city
-area A Park
-area B Bank
-area C Cafe
+area A Square
+area B Shop
+area C Park
+kind i block bin
+kind s block shelf
 kind e sit tree
-kind v block reception desk
-kind o block long table
-kind c sit chair
 grid City 4 4
-B.. B.. C.. Co2
-B.. C.. Cc. Co2
-Bv1 B.. A.. A..
-Bv1 B.. A.. Ae.
+C.. C.. C.. C..
+Ce. C.. A.. Ce.
+Bs. Ai. A.. A..
+B.. A.. Ai. A..
 person A Anna f
 person B Ben m
 person C Cora f
-silent V Viola f
-clue A is row 3
-clue A is beside e
-clue B is col 2
-clue B is beside c
-clue C is in B
-extra C is col 1
-solution A=1:3:4 B=1:2:2 C=1:1:1 V=1:4:3
+silent V Val m
+clue A is col 1
+clue A is on e
+clue B is beside e
+clue C is row 4
+extra B is row 1
+extra C is in A
+solution A=1:2:1 B=1:1:4 C=1:4:2 V=1:3:3
 ''',
   '''
 case cat-tutorial-041
@@ -1465,11 +1464,11 @@ area B Terrace
 area C Bakery
 kind k block kiosk
 kind u block umbrella
-kind w block display case
+kind v block counter
 grid Paris_Crossroads 4 4
 A.. A.. Bu. B..
-A.. Cw1 B.. C..
-Ak. Cw1 C.. C..
+A.. Cv1 B.. C..
+Ak. Cv1 C.. C..
 A.. A.. C.. C..
 person A Adam m
 person B Ben m
@@ -1642,27 +1641,27 @@ solution A=1:4:4 B=1:3:3 C=1:2:1 V=1:1:2
 case cat-tutorial-064
 title The Little Ball of Wool in the Park
 setting city
-area A Cafe
+area A Square
 area B Park
-area C Square
-kind o block long table
-kind c sit chair
+area C Street
+kind m block lamp
 kind e sit tree
-kind i block bin
+kind a sit car
 grid City 4 4
-A.. A.. C.. C..
-A.. Ao1 C.. Ci.
-A.. Ao1 Ac. B..
-B.. B.. Be. B..
+B.. Be. B.. B..
+A.. Be. B.. B..
+Am. C.. C.. C..
+C.. C.. Ca1 Ca1
 person A Anna f
 person B Bea f
 person C Carl m
-silent V Vanda f
+silent V Viola f
 clue A is in B
+clue A is col 4
+clue B is row 2
 clue B is on e
-clue C is col 2
-extra A is col 4
-solution A=1:3:4 B=1:4:3 C=1:1:2 V=1:2:1
+clue C is col 1
+solution A=1:1:4 B=1:2:2 C=1:4:1 V=1:3:3
 ''',
   '''
 case cat-tutorial-065
@@ -1770,29 +1769,28 @@ solution A=1:4:2 B=1:1:4 C=1:2:3 V=1:3:1
 ''',
   '''
 case cat-tutorial-069
-title The Little Sardine Tin in the Bistro
+title The Little Sardine Tin in the Terrace
 setting paris
-area A Bookshop
+area A Boulevard
 area B Kiosk Corner
-area C Bistro
-kind 2 sit bookcase
+area C Terrace
+kind c sit car
 kind k block kiosk
-kind a block table
 kind h sit chair
 grid Paris_Crossroads 4 4
-A21 A21 A.. Ca.
-Bk. A.. A.. Ch.
-B.. A.. A.. C..
-B.. C.. C.. C..
+B.. B.. A.. A..
+B.. Bk. A.. A..
+B.. B.. Ac1 Ac1
+C.. C.. C.. Ch.
 person A Anna f
-person B Ben m
+person B Bea f
 person C Carl m
 silent V Val m
-clue A is beside h
-clue B is row 2
-clue B is beside 2
-clue C is in B
-solution A=1:3:4 B=1:2:2 C=1:4:1 V=1:1:3
+clue A is row 2
+clue B is on h
+clue C is in A
+clue C is row 3
+solution A=1:2:1 B=1:4:4 C=1:3:3 V=1:1:2
 ''',
   '''
 case cat-tutorial-070
@@ -1848,29 +1846,29 @@ solution A=1:4:2 B=1:3:3 C=1:2:4 V=1:1:1
 ''',
   '''
 case cat-tutorial-072
-title The Tiny Kitten in the Roofs
+title The Tiny Kitten in the Attic
 setting rooftops
 area A Alley
-area B Roofs
-area C Fire Escape
-kind p block bin
-kind a block chimney
-kind e sit steps
+area B Fire Escape
+area C Attic
+kind q sit barrel
+kind f block bicycle
+kind j sit crate
 grid Rooftops 4 4
-Ba. B.. C.. Ap.
-Ba. B.. Ce1 A..
-B.. B.. Ce1 C..
-C.. C.. Ce1 C..
-person A Anna f
-person B Bea f
-person C Carl m
-silent V Vera f
-clue A is in B
-clue A is row 1
-clue B is beside e
-clue C is beside a
-extra B is row 4
-solution A=1:1:2 B=1:4:4 C=1:3:1 V=1:2:3
+Aq. C.. Cj. C..
+A.. A.. Aq. B..
+A.. A.. B.. B..
+A.. A.. Bf. B..
+person A Adam m
+person B Ben m
+person C Cora f
+silent V Vicky f
+clue A is on q
+clue B is row 4
+clue C is in B
+clue C is row 2
+extra B is in A
+solution A=1:1:1 B=1:4:2 C=1:2:4 V=1:3:3
 ''',
   '''
 case cat-tutorial-073
@@ -1954,29 +1952,28 @@ solution A=1:3:3 B=1:1:1 C=1:4:2 V=1:2:4
 ''',
   '''
 case cat-tutorial-076
-title The Tiny Collar Bell in the Shop
+title The Tiny Collar Bell in the Street
 setting city
-area A Park
-area B Shop
-area C Cafe
-kind e sit tree
+area A Shop
+area B Park
+area C Street
 kind d block clothes rack
-kind t block table
-kind c sit chair
+kind e sit tree
+kind a sit car
 grid City 4 4
-Ae. A.. B.. B..
-A.. A.. Bd1 Bd1
-A.. C.. C.. C..
-C.. Ct. Cc. C..
-person A Anna f
-person B Bea f
+Be. B.. A.. A..
+B.. B.. A.. A..
+Ca2 Ca2 C.. Ad1
+C.. C.. C.. Ad1
+person A Adam m
+person B Ben m
 person C Cora f
-silent V Vlad m
-clue A is row 4
-clue B is beside e
+silent V Vince m
+clue A is on a
+clue B is col 2
+clue B is beside a
 clue C is beside d
-clue C is col 3
-solution A=1:4:4 B=1:2:1 C=1:1:3 V=1:3:2
+solution A=1:3:1 B=1:4:2 C=1:2:4 V=1:1:3
 ''',
   '''
 case cat-tutorial-077
@@ -2082,30 +2079,31 @@ solution A=1:2:2 B=1:3:3 C=1:4:1 V=1:1:4
 ''',
   '''
 case cat-tutorial-081
-title The Curious Mouse in the Kiosk Corner
+title The Curious Mouse in the Boulevard
 setting paris
-area A Kiosk Corner
-area B Bistro
-area C Boulevard
-kind k block kiosk
+area A Boulevard
+area B Plaza
+area C Bistro
+kind t sit tree
+kind 1 block flower bed
 kind a block table
 kind h sit chair
-kind c sit car
 grid Paris_Crossroads 4 4
-A.. B.. Bh. Ba.
-A.. A.. C.. C..
-Ak. A.. C.. C..
-A.. C.. Cc1 Cc1
-person A Adam m
-person B Ben m
-person C Carl m
-silent V Vera f
-clue A is beside h
+Ca. Ch. A.. A..
+A.. A.. At. At.
+B.. B.. B.. B11
+B.. B.. B11 B11
+person A Anna f
+person B Bea f
+person C Cora f
+silent V Vlad m
+clue A is beside 1
 clue B is col 4
-clue B is on c
-clue C is beside k
-extra C is col 1
-solution A=1:1:2 B=1:4:4 C=1:2:1 V=1:3:3
+clue B is on t
+clue C is in A
+extra C is beside t
+extra C is col 3
+solution A=1:4:2 B=1:2:4 C=1:1:3 V=1:3:1
 ''',
   '''
 case cat-tutorial-082
@@ -2167,13 +2165,13 @@ setting rooftops
 area A Bakery
 area B Roofs
 area C Alley
-kind x block display case
+kind w block counter
 kind a block chimney
 kind p block bin
 grid Rooftops 4 4
 B.. Ba. B.. B..
-B.. B.. Ba. Ax1
-B.. Cp. C.. Ax1
+B.. B.. Ba. Aw1
+B.. Cp. C.. Aw1
 C.. C.. A.. A..
 person A Adam m
 person B Bea f
@@ -2265,27 +2263,29 @@ solution A=1:3:4 B=1:2:3 C=1:4:2 V=1:1:1
 ''',
   '''
 case cat-tutorial-088
-title The Curious Cat Treat Bag in the Park
+title The Curious Cat Treat Bag in the Cafe
 setting city
-area A Shop
-area B Park
-area C Street
-kind s block shelf
-kind e sit tree
-kind m block lamp
+area A Cafe
+area B Square
+area C Shop
+kind t block table
+kind c sit chair
+kind j sit corner bench
+kind d block clothes rack
 grid City 4 4
-B.. B.. A.. As.
-Be. A.. A.. C..
-B.. A.. C.. C..
-C.. Cm. Cm. C..
+B.. B.. At. Ac.
+B.. B.. C.. C..
+Bj1 B.. C.. C..
+Bj1 Bj1 Cd2 Cd2
 person A Anna f
-person B Bea f
+person B Ben m
 person C Carl m
-silent V Vera f
-clue A is beside s
-clue B is row 4
-clue C is on e
-solution A=1:1:3 B=1:4:4 C=1:2:1 V=1:3:2
+silent V Vince m
+clue A is on j
+clue A is col 2
+clue B is on c
+clue C is beside d
+solution A=1:4:2 B=1:1:4 C=1:3:3 V=1:2:1
 ''',
   '''
 case cat-tutorial-089
@@ -2396,30 +2396,30 @@ solution A=1:2:1 B=1:1:4 C=1:3:3 V=1:4:2
 ''',
   '''
 case cat-tutorial-093
-title The Peculiar Fish in the Bookshop
+title The Peculiar Fish in the Bistro
 setting paris
-area A Bakery
-area B Boulevard
-area C Bookshop
-kind w block display case
-kind t sit tree
-kind d sit bookshelf
+area A Bistro
+area B Bookshop
+area C Kiosk Corner
+kind y block long table
+kind h sit chair
+kind 2 sit bookcase
+kind k block kiosk
 grid Paris_Crossroads 4 4
-B.. B.. Cd. C..
-Bt. Bt. Aw1 Aw1
-B.. B.. A.. A..
-A.. A.. A.. A..
+B.. B.. Ah. Ay1
+B22 B22 A.. Ay1
+B.. Ck. C.. C..
+B.. C.. C.. C..
 person A Anna f
 person B Ben m
 person C Carl m
-silent V Vicky f
-clue A is beside w
-clue A is col 3
-clue B is beside t
-clue C is on t
-clue C is col 2
+silent V Viola f
+clue A is beside k
+clue B is in B
+clue C is on 2
+clue C is col 1
 extra B is row 1
-solution A=1:3:3 B=1:1:1 C=1:2:2 V=1:4:4
+solution A=1:3:3 B=1:1:2 C=1:2:1 V=1:4:4
 ''',
   '''
 case cat-tutorial-094
@@ -2473,29 +2473,29 @@ solution A=1:2:4 B=1:4:1 C=1:3:3 V=1:1:2
 ''',
   '''
 case cat-tutorial-096
-title The Precious Collar Bell in the Alley
+title The Mysterious Collar Bell in the Attic
 setting rooftops
-area A Bakery
-area B Fire Escape
-area C Alley
-kind x block display case
-kind t sit chair
-kind f block bicycle
-kind q sit barrel
+area A Attic
+area B Roofs
+area C Back Yard
+kind o sit window seat
+kind a block chimney
+kind c block skylight
+kind p block bin
 grid Rooftops 4 4
-B.. Bf. Cq. C..
-B.. A.. C.. C..
-B.. A.. At. Ax1
-A.. A.. A.. Ax1
+B.. B.. B.. C..
+B.. B.. Ba. Cp.
+Bc2 Bc2 A.. C..
+Ao1 Ao1 A.. A..
 person A Anna f
-person B Bea f
-person C Cora f
-silent V Vanda f
-clue A is beside f
-clue B is in C
-clue C is on t
-extra B is row 2
-solution A=1:1:1 B=1:2:4 C=1:3:3 V=1:4:2
+person B Ben m
+person C Carl m
+silent V Vlad m
+clue A is beside a
+clue B is row 3
+clue C is in A
+clue C is col 4
+solution A=1:2:2 B=1:3:3 C=1:4:4 V=1:1:1
 ''',
   '''
 case cat-tutorial-097
@@ -2577,28 +2577,30 @@ solution A=1:4:2 B=1:2:1 C=1:1:4 V=1:3:3
 ''',
   '''
 case cat-tutorial-100
-title The Mysterious Sock in the Street
+title The Mysterious Sock in the Park
 setting city
-area A Street
-area B Park
-area C Bank
-kind m block lamp
+area A Park
+area B Square
+area C Shop
 kind e sit tree
-kind v block reception desk
+kind n sit bench
+kind d block clothes rack
 grid City 4 4
-C.. C.. Be. B..
-C.. B.. B.. B..
-Cv1 B.. Be. B..
-Cv1 C.. Am. A..
+B.. B.. Bn. B..
+Bn. B.. B.. C..
+B.. A.. C.. Cd1
+A.. Ae. C.. Cd1
 person A Adam m
-person B Bea f
-person C Carl m
-silent V Victor m
-clue A is beside e
-clue A is row 1
-clue B is row 4
-clue C is beside v
-solution A=1:1:4 B=1:4:2 C=1:2:1 V=1:3:3
+person B Ben m
+person C Cora f
+silent V Vicky f
+clue A is beside d
+clue A is row 2
+clue B is beside n
+clue C is row 4
+clue C is beside e
+extra B is col 2
+solution A=1:2:4 B=1:1:2 C=1:4:1 V=1:3:3
 ''',
   '''
 case cat-easy-001
@@ -2701,36 +2703,35 @@ solution A=1:3:3 B=1:4:5 C=1:1:1 D=1:5:4 V=1:2:2
 ''',
   '''
 case cat-easy-004
-title The Peculiar Ball of Wool in the Street
+title The Peculiar Ball of Wool in the Square
 setting city
-area A Square
-area B Street
-area C Bank
+area A Bank
+area B Park
+area C Square
 area D Shop
-kind n sit bench
-kind a sit car
 kind v block reception desk
-kind y block display case
+kind e sit tree
+kind l sit long bench
+kind d block clothes rack
 kind t block table
 grid City 5 5
-D.. D.. D.. C.. C..
-D.. D.. Cv2 Cv2 C..
-Dt. D.. D.. Ba1 B..
-D.. D.. A.. Ba1 B..
-Dy3 Dy3 A.. A.. An.
+Av1 Be. D.. D.. Dd3
+Av1 B.. D.. D.. Dd3
+A.. B.. C.. C.. Dt.
+A.. A.. C.. C.. D..
+C.. Cl2 Cl2 Cl2 D..
 person A Adam m
 person B Ben m
-person C Cora f
+person C Carl m
 person D Dana f
 silent V Vlad m
-clue A is beside t
-clue A is row 2
-clue B is row 5
-clue C is in C
-clue D is on a
-clue D is row 3
-extra C is row 1
-solution A=1:2:1 B=1:5:3 C=1:1:5 D=1:3:4 V=1:4:2
+clue A is in A
+clue B is on l
+clue B is col 4
+clue C is col 5
+clue D is on e
+extra A is col 1
+solution A=1:3:1 B=1:5:4 C=1:4:5 D=1:1:2 V=1:2:3
 ''',
   '''
 case cat-easy-005
@@ -2866,34 +2867,33 @@ solution A=1:4:5 B=1:5:3 C=1:1:4 D=1:3:2 V=1:2:1
 case cat-easy-009
 title The Peculiar Sardine Tin in the Plaza
 setting paris
-area A Kiosk Corner
-area B Plaza
-area C Bistro
-area D Bakery
-kind k block kiosk
-kind o block hedge
+area A Plaza
+area B Terrace
+area C Kiosk Corner
+area D Bistro
 kind f block fountain
+kind 0 block planter
 kind a block table
 kind h sit chair
-kind w block display case
+kind k block kiosk
 grid Paris_Crossroads 5 5
-Dw2 Dw2 D.. D.. D..
-D.. D.. D.. D.. B..
-Ak. A.. Bf. B.. B..
-A.. A.. Ao1 Ao1 Ca.
-A.. A.. C.. C.. Ch.
-person A Anna f
+Af. C.. Ck. C.. C..
+A.. C.. C.. C.. C..
+A.. Da. Dh. D.. D..
+B.. B.. B.. B.. B..
+B01 B01 Bh. Ba. B..
+person A Adam m
 person B Bea f
 person C Carl m
-person D Dana f
-silent V Vanda f
-clue A is in A
-clue B is on h
-clue C is beside k
+person D Dan m
+silent V Vince m
+clue A is on h
+clue B is in C
+clue B is col 2
 clue C is row 3
-clue D is beside w
-extra A is row 4
-solution A=1:4:1 B=1:5:5 C=1:3:2 D=1:1:3 V=1:2:4
+clue C is in A
+clue D is corner
+solution A=1:5:3 B=1:2:2 C=1:3:1 D=1:1:5 V=1:4:4
 ''',
   '''
 case cat-easy-010
@@ -2960,35 +2960,34 @@ solution A=1:5:3 B=1:3:5 C=1:2:2 D=1:1:1 V=1:4:4
 ''',
   '''
 case cat-easy-012
-title The Precious Kitten in the Back Yard
+title The Precious Kitten in the Bakery
 setting rooftops
-area A Back Yard
+area A Attic
 area B Alley
-area C Attic
-area D Roofs
-kind f block bicycle
+area C Bakery
+area D Back Yard
+kind n sit long rug
+kind g block planter
 kind k sit cardboard box
-kind o sit window seat
-kind a block chimney
+kind w block counter
+kind p block bin
 grid Rooftops 5 5
-D.. D.. Da. D.. C..
-D.. Da. D.. D.. C..
-A.. D.. B.. D.. Co1
-A.. Bk. B.. Bk. Co1
-A.. A.. Af. B.. B..
+B.. B.. B.. A.. Cw3
+Bg2 Bg2 A.. A.. Cw3
+B.. D.. An1 A.. C..
+Bk. Dp. An1 A.. C..
+B.. D.. An1 A.. A..
 person A Adam m
 person B Bea f
-person C Carl m
-person D Dana f
-silent V Vera f
-clue A is in A
-clue A is row 3
-clue B is beside f
-clue C is on o
-clue D is row 1
-extra D is in D
-extra D is beside a
-solution A=1:3:1 B=1:5:2 C=1:4:5 D=1:1:4 V=1:2:3
+person C Cora f
+person D Dan m
+silent V Vicky f
+clue A is in C
+clue B is row 2
+clue C is beside k
+clue D is on n
+clue D is row 3
+solution A=1:4:5 B=1:2:4 C=1:5:1 D=1:3:3 V=1:1:2
 ''',
   '''
 case cat-easy-013
@@ -3481,36 +3480,36 @@ solution A=1:5:4 B=1:1:5 C=1:3:2 D=1:2:1 V=1:4:3
 ''',
   '''
 case cat-easy-028
-title The Treasured Cat Treat Bag in the Park
+title The Treasured Cat Treat Bag in the Square
 setting city
-area A Street
-area B Bank
-area C Square
-area D Park
+area A Shop
+area B Street
+area C Bank
+area D Square
+kind s block shelf
+kind q block service counter
 kind a sit car
-kind i block bin
 kind v block reception desk
-kind m block lamp
-kind e sit tree
+kind i block bin
 grid City 5 5
-A.. Aa1 D.. De. D..
-A.. Aa1 A.. A.. Cm.
-A.. A.. A.. C.. C..
-Ai. B.. B.. C.. Cm.
-B.. B.. B.. Bv2 Bv2
+A.. As. A.. As. A..
+Di. D.. A.. A.. A..
+D.. B.. C.. A.. A..
+B.. Ba2 C.. Cv3 Aq1
+B.. Ba2 B.. Cv3 Aq1
 person A Anna f
 person B Ben m
 person C Cora f
 person D Dan m
-silent V Vanda f
-clue A is beside m
-clue A is col 5
-clue B is in C
-clue C is beside a
-clue C is row 2
-clue D is beside v
-extra B is col 4
-solution A=1:3:5 B=1:4:4 C=1:2:1 D=1:5:3 V=1:1:2
+silent V Victor m
+clue A is in B
+clue B is beside a
+clue C is col 4
+clue D is col 1
+clue D is in D
+extra A is row 4
+extra B is row 5
+solution A=1:4:2 B=1:5:3 C=1:2:4 D=1:3:1 V=1:1:5
 ''',
   '''
 case cat-easy-029
@@ -3641,34 +3640,37 @@ solution A=1:4:2 B=1:2:3 C=1:3:5 D=1:1:4 V=1:5:1
 ''',
   '''
 case cat-easy-033
-title The Beloved Fish in the Bistro
+title The Beloved Fish in the Bookshop
 setting paris
-area A Bistro
-area B Bakery
-area C Kiosk Corner
-area D Terrace
+area A Boulevard
+area B Bookshop
+area C Plaza
+area D Bistro
+kind t sit tree
+kind c sit car
+kind d sit bookshelf
+kind e block statue
 kind y block long table
 kind h sit chair
-kind w block display case
-kind k block kiosk
-kind z sit corner bench
 grid Paris_Crossroads 5 5
-Ck. C.. C.. Ay1 A..
-B.. C.. C.. Ay1 Ah.
-Bw2 C.. D.. D.. D..
-Bw2 C.. Dz3 D.. D..
-B.. D.. Dz3 Dz3 D..
+A.. A.. A.. C.. C..
+A.. At. A.. C.. Ce.
+B.. Ac1 At. C.. C..
+Bd. Ac1 D.. D.. Dy2
+B.. A.. A.. Dh. Dy2
 person A Anna f
-person B Bea f
-person C Cora f
-person D Dana f
-silent V Vlad m
-clue A is beside w
+person B Ben m
+person C Carl m
+person D Dan m
+silent V Vicky f
+clue A is in B
+clue B is beside e
 clue B is row 3
-clue B is beside z
-clue C is beside k
-clue D is in A
-solution A=1:5:1 B=1:3:3 C=1:1:2 D=1:2:5 V=1:4:4
+clue C is in C
+clue C is row 1
+clue D is on c
+extra A is beside d
+solution A=1:5:1 B=1:3:5 C=1:1:4 D=1:4:2 V=1:2:3
 ''',
   '''
 case cat-easy-034
@@ -3735,35 +3737,40 @@ solution A=1:1:1 B=1:5:5 C=1:4:2 D=1:3:4 V=1:2:3
 ''',
   '''
 case cat-easy-036
-title The Favourite Collar Bell in the Attic
+title The Magic Collar Bell in the Roofs
 setting rooftops
 area A Fire Escape
-area B Attic
-area C Roofs
-area D Back Yard
-kind f block bicycle
-kind j sit crate
+area B Roofs
+area C Back Yard
+area D Bakery
+kind b block plant
 kind a block chimney
+kind j sit crate
+kind z block hedge
+kind w block counter
+kind s block table
+kind t sit chair
 grid Rooftops 5 5
-B.. Bj. Dj. D.. D..
-B.. B.. D.. D.. D..
-B.. A.. Af. D.. Dj.
-Af. A.. A.. A.. A..
-C.. Ca. C.. A.. A..
-person A Adam m
-person B Bea f
+D.. D.. C.. C.. C..
+D.. Dt. Ds. Cz1 Cz1
+Dw2 Dw2 D.. C.. C..
+A.. Ba. B.. C.. Cj.
+Ab. B.. B.. Ba. C..
+person A Anna f
+person B Ben m
 person C Cora f
-person D Dan m
-silent V Val m
-clue A is in B
-clue A is row 3
-clue B is corner
-clue C is on j
-clue C is col 3
-clue D is in D
+person D Dana f
+silent V Vanda f
+clue A is in C
+clue B is beside a
+clue C is beside t
+clue C is col 2
+clue D is beside j
+clue D is col 4
+extra A is col 5
+extra A is beside z
 extra B is row 5
-extra D is row 2
-solution A=1:3:1 B=1:5:5 C=1:1:3 D=1:2:4 V=1:4:2
+solution A=1:3:5 B=1:5:3 C=1:1:2 D=1:4:4 V=1:2:1
 ''',
   '''
 case cat-easy-037
@@ -3869,32 +3876,34 @@ solution A=1:1:1 B=1:2:5 C=1:4:4 D=1:3:2 V=1:5:3
 case cat-easy-040
 title The Favourite Sock in the Street
 setting city
-area A Street
-area B Shop
-area C Bank
-area D Cafe
-kind u block bus
-kind y block display case
-kind v block reception desk
-kind t block table
-kind c sit chair
+area A Shop
+area B Square
+area C Street
+area D Park
+kind d block clothes rack
+kind j sit corner bench
+kind m block lamp
+kind e sit tree
 grid City 5 5
-D.. D.. D.. D.. B..
-Dc. Dt. D.. A.. B..
-Au1 Au1 Au1 A.. B..
-A.. A.. A.. C.. By2
-Cv3 Cv3 C.. C.. By2
-person A Adam m
-person B Bea f
-person C Carl m
-person D Dana f
-silent V Vanda f
-clue A is in A
-clue B is beside y
-clue C is on c
-clue D is beside v
-extra A is row 4
-solution A=1:4:2 B=1:3:5 C=1:2:1 D=1:5:3 V=1:1:4
+C.. C.. D.. D.. D..
+C.. Cm. D.. D.. De.
+Bj2 B.. B.. A.. A..
+Bj2 Bj2 B.. Ad1 A..
+B.. B.. A.. Ad1 A..
+person A Anna f
+person B Ben m
+person C Cora f
+person D Dan m
+silent V Val m
+clue A is row 3
+clue A is beside d
+clue B is beside e
+clue C is col 1
+clue C is on j
+clue D is in B
+extra D is beside j
+extra D is col 2
+solution A=1:3:4 B=1:1:5 C=1:4:1 D=1:5:2 V=1:2:3
 ''',
   '''
 case cat-easy-041
@@ -4030,35 +4039,35 @@ solution A=1:1:3 B=1:2:2 C=1:3:4 D=1:5:5 V=1:4:1
 case cat-easy-045
 title The Beloved Toy Bird in the Kiosk Corner
 setting paris
-area A Bookshop
-area B Boulevard
+area A Terrace
+area B Bistro
 area C Kiosk Corner
-area D Bistro
-kind d sit bookshelf
-kind t sit tree
-kind k block kiosk
-kind i block bin
+area D Bookshop
 kind a block table
 kind h sit chair
+kind k block kiosk
+kind o block hedge
+kind d sit bookshelf
 grid Paris_Crossroads 5 5
-Dh. Da. D.. B.. Bt.
-Ad. A.. A.. A.. A..
-C.. C.. A.. A.. A..
-Ck. Ci. C.. Ad. A..
-C.. C.. C.. Ci. C..
+B.. B.. B.. B.. Bh.
+Dd. C.. C.. C.. Ba.
+D.. A.. Ck. C.. C..
+Aa. A.. A.. Co1 Co1
+Ah. A.. A.. C.. C..
 person A Adam m
-person B Ben m
-person C Cora f
-person D Dan m
+person B Bea f
+person C Carl m
+person D Dana f
 silent V Vera f
-clue A is beside k
-clue B is beside d
-clue B is col 4
-clue C is beside i
-clue D is corner
-extra C is col 3
-extra D is row 1
-solution A=1:5:1 B=1:3:4 C=1:4:3 D=1:1:5 V=1:2:2
+clue A is in B
+clue A is on h
+clue B is corner
+clue C is in C
+clue C is col 2
+clue D is beside o
+extra B is row 5
+extra D is row 3
+solution A=1:1:5 B=1:5:1 C=1:2:2 D=1:3:4 V=1:4:3
 ''',
   '''
 case cat-easy-046
@@ -4258,40 +4267,40 @@ solution A=1:3:2 B=1:1:3 C=1:4:1 D=1:5:6 E=1:6:4 V=1:2:5
 case cat-easy-052
 title The Special Kitten in the Street
 setting city
-area A Park
-area B Bank
-area C Cafe
-area D Street
+area A Cafe
+area B Street
+area C Square
+area D Bank
 area E Shop
-kind e sit tree
-kind v block reception desk
-kind k block counter
+kind t block table
 kind c sit chair
 kind m block lamp
+kind v block reception desk
 kind d block clothes rack
-kind t block table
-kind b sit bookcase
 grid City 6 6
-Ck2 Ck2 D.. B.. Bv1 Bv1
-C.. Cc. D.. Dm. B.. E..
-C.. C.. E.. E.. Et. E..
-C.. C.. E.. E.. E.. Et.
-C.. E.. E.. E.. Ed3 Ed3
-C.. E.. Eb4 Eb4 A.. Ae.
+D.. D.. B.. At. A.. A..
+Dt. Dc. B.. Ac. A.. C..
+D.. D.. Bm. C.. C.. C..
+D.. Dv1 Dv1 C.. Cm. C..
+D.. E.. E.. Et. E.. Cm.
+E.. E.. Ed2 Ed2 E.. E..
 person A Adam m
 person B Bea f
 person C Cora f
 person D Dana f
 person E Eli m
-silent V Vicky f
-clue A is beside e
-clue B is beside d
-clue C is row 2
-clue C is beside c
-clue D is row 4
-clue E is in D
+silent V Vince m
+clue A is row 1
+clue A is beside c
+clue B is on c
+clue C is beside t
+clue D is beside m
+clue E is col 3
+extra C is in D
+extra C is col 1
 extra D is in C
-solution A=1:6:5 B=1:5:4 C=1:2:1 D=1:4:2 E=1:1:3 V=1:3:6
+extra D is row 4
+solution A=1:1:2 B=1:2:4 C=1:3:1 D=1:4:6 E=1:5:3 V=1:6:5
 ''',
   '''
 case cat-easy-053
@@ -4451,42 +4460,42 @@ solution A=1:4:1 B=1:2:3 C=1:5:2 D=1:6:4 E=1:3:6 V=1:1:5
 ''',
   '''
 case cat-easy-057
-title The Special Feather Toy in the Bakery
+title The Special Feather Toy in the Bistro
 setting paris
-area A Terrace
-area B Bistro
+area A Bookshop
+area B Kiosk Corner
 area C Boulevard
-area D Bookshop
+area D Bistro
 area E Bakery
-kind 0 block planter
-kind a block table
+kind 2 sit bookcase
+kind k block kiosk
+kind m block bus
+kind y block long table
 kind h sit chair
-kind z sit corner bench
-kind c sit car
-kind d sit bookshelf
 kind v block counter
 grid Paris_Crossroads 6 6
-B.. B.. B.. B.. B.. Dd.
-C.. Bz2 B.. A.. A.. D..
-Cc3 Bz2 Bz2 A.. A.. A01
-Cc3 B.. Ba. A.. A.. A01
-C.. B.. Bh. B.. B.. B..
-C.. E.. E.. Ev4 Ev4 E..
+Dh. D.. A.. A21 B.. B..
+Dy3 D.. D.. A21 B.. B..
+Dy3 D.. A.. A.. B.. B..
+C.. C.. A.. B.. Bk. Ev4
+C.. C.. C.. E.. E.. Ev4
+Cm2 Cm2 Cm2 E.. E.. E..
 person A Anna f
-person B Ben m
+person B Bea f
 person C Carl m
 person D Dana f
-person E Eva f
+person E Eli m
 silent V Vera f
-clue A is beside z
-clue B is col 6
-clue C is beside c
-clue D is beside 0
-clue D is row 3
-clue E is in E
-clue E is col 2
-extra B is in D
-solution A=1:2:3 B=1:1:6 C=1:5:1 D=1:3:5 E=1:6:2 V=1:4:4
+clue A is beside y
+clue B is in A
+clue C is on h
+clue D is corner
+clue E is col 5
+clue E is beside k
+extra A is col 2
+extra B is col 3
+extra D is col 6
+solution A=1:2:2 B=1:4:3 C=1:1:1 D=1:6:6 E=1:3:5 V=1:5:4
 ''',
   '''
 case cat-easy-058
@@ -4572,41 +4581,42 @@ solution A=1:1:5 B=1:2:6 C=1:5:4 D=1:6:3 E=1:3:1 V=1:4:2
 ''',
   '''
 case cat-easy-060
-title The Special Sock in the Alley
+title The Special Sock in the Attic
 setting rooftops
-area A Fire Escape
-area B Attic
-area C Bakery
-area D Back Yard
-area E Alley
-kind g block planter
-kind m sit bookcase
+area A Attic
+area B Back Yard
+area C Fire Escape
+area D Roofs
+area E Bakery
+kind i sit trunk
+kind z block hedge
+kind b block plant
+kind a block chimney
+kind c block skylight
 kind w block counter
-kind u block shelf
-kind p block bin
-kind q sit barrel
 grid Rooftops 6 6
-Cw3 Cw3 C.. C.. C.. D..
-C.. Cu. C.. C.. D.. Dp.
-C.. C.. E.. Eq. D.. A..
-Bm2 B.. E.. Eq. A.. A..
-Bm2 B.. E.. E.. A.. Ag1
-B.. B.. E.. E.. A.. Ag1
-person A Adam m
+D.. D.. Da. Da. D.. D..
+D.. Dc2 Dc2 D.. D.. D..
+E.. E.. Ew3 C.. C.. D..
+E.. E.. Ew3 C.. Cb. A..
+B.. B.. E.. C.. C.. A..
+Bz1 Bz1 E.. C.. Cb. Ai.
+person A Anna f
 person B Bea f
-person C Carl m
-person D Dan m
+person C Cora f
+person D Dana f
 person E Eva f
-silent V Viola f
-clue A is on q
-clue B is row 1
-clue C is beside g
-clue D is in A
-clue D is row 5
+silent V Vince m
+clue A is beside a
+clue A is beside c
+clue B is col 3
+clue C is in A
+clue D is in C
 clue E is col 2
-extra B is in C
-extra E is in B
-solution A=1:3:4 B=1:1:3 C=1:4:6 D=1:5:5 E=1:6:2 V=1:2:1
+clue E is beside z
+extra D is beside b
+extra D is col 5
+solution A=1:2:4 B=1:6:3 C=1:4:6 D=1:3:5 E=1:5:2 V=1:1:1
 ''',
   '''
 case cat-easy-061
@@ -4725,43 +4735,42 @@ solution A=1:6:2 B=1:5:4 C=1:4:5 D=1:1:6 E=1:2:3 V=1:3:1
 ''',
   '''
 case cat-easy-064
-title The Wonderful Ball of Wool in the Cafe
+title The Wonderful Ball of Wool in the Park
 setting city
-area A Bank
-area B Park
-area C Street
-area D Cafe
+area A Cafe
+area B Bank
+area C Square
+area D Park
 area E Shop
-kind v block reception desk
+kind o block long table
 kind c sit chair
+kind v block reception desk
+kind h block hedge
 kind e sit tree
-kind a sit car
-kind i block bin
-kind t block table
-kind y block display case
 kind s block shelf
 grid City 6 6
-C.. C.. C.. C.. C.. Ci.
-C.. C.. Ca2 Ca2 E.. Es.
-Ac. A.. Dt. Dc. E.. E..
-B.. A.. A.. E.. E.. E..
-Be. A.. Av1 A.. E.. E..
-B.. B.. Av1 A.. Ey3 Ey3
-person A Anna f
-person B Bea f
-person C Carl m
-person D Dan m
+B.. B.. B.. B.. Ch3 C..
+Bv2 Bv2 B.. Ch3 Ch3 C..
+B.. B.. C.. C.. C.. De.
+B.. Bc. E.. Es. D.. D..
+A.. A.. A.. A.. A.. D..
+Ao1 Ao1 Ac. A.. A.. D..
+person A Adam m
+person B Ben m
+person C Cora f
+person D Dana f
 person E Eli m
-silent V Viola f
-clue A is beside s
-clue B is in C
-clue C is corner
-clue D is in A
-clue D is row 5
-clue E is beside v
+silent V Vince m
+clue A is beside v
+clue A is col 2
+clue B is in D
+clue C is in B
+clue D is on e
 clue E is row 6
-extra B is on a
-solution A=1:3:6 B=1:2:3 C=1:1:1 D=1:5:2 E=1:6:4 V=1:4:5
+extra B is row 4
+extra C is col 3
+extra E is in A
+solution A=1:1:2 B=1:4:5 C=1:2:3 D=1:3:6 E=1:6:4 V=1:5:1
 ''',
   '''
 case cat-easy-065
@@ -4920,41 +4929,43 @@ solution A=1:5:5 B=1:4:3 C=1:2:4 D=1:3:2 E=1:6:6 V=1:1:1
 ''',
   '''
 case cat-easy-069
-title The Magic Sardine Tin in the Plaza
+title The Enchanted Sardine Tin in the Bistro
 setting paris
-area A Bakery
-area B Plaza
-area C Kiosk Corner
-area D Bistro
-area E Bookshop
-kind x block corner counter
-kind b sit bench
-kind k block kiosk
+area A Boulevard
+area B Bookshop
+area C Bakery
+area D Plaza
+area E Bistro
+kind t sit tree
+kind d sit bookshelf
+kind r sit armchair
+kind v block counter
+kind e block statue
 kind y block long table
 kind h sit chair
-kind d sit bookshelf
 grid Paris_Crossroads 6 6
-A.. A.. Ax1 D.. D.. D..
-A.. Ax1 Ax1 D.. Dy2 Dh.
-Bb. B.. A.. D.. Dy2 C..
-B.. B.. A.. A.. C.. C..
-E.. E.. A.. C.. C.. C..
-Ed. E.. E.. C.. Ck. C..
-person A Anna f
-person B Bea f
+B.. B.. C.. C.. C.. C..
+Bd. B.. B.. Cv1 Cv1 C..
+B.. B.. B.. Ey2 D.. A..
+B.. B.. B.. Ey2 De. A..
+Bd. Br. E.. Eh. A.. At.
+Br. B.. A.. At. A.. A..
+person A Adam m
+person B Ben m
 person C Carl m
-person D Dana f
+person D Dan m
 person E Eva f
-silent V Vince m
-clue A is in E
-clue B is beside h
-clue C is beside x
-clue D is in A
-clue D is row 5
-clue E is col 5
-extra A is row 6
-extra E is in C
-solution A=1:6:2 B=1:1:6 C=1:2:1 D=1:5:3 E=1:4:5 V=1:3:4
+silent V Vanda f
+clue A is in A
+clue A is col 6
+clue B is beside e
+clue C is beside y
+clue D is in C
+clue E is row 4
+clue E is beside r
+extra A is beside t
+extra D is row 1
+solution A=1:6:6 B=1:3:5 C=1:5:4 D=1:1:3 E=1:4:2 V=1:2:1
 ''',
   '''
 case cat-easy-070
@@ -5191,41 +5202,43 @@ solution A=1:2:5 B=1:6:1 C=1:5:6 D=1:1:3 E=1:3:2 V=1:4:4
 ''',
   '''
 case cat-easy-076
-title The Lucky Collar Bell in the Shop
+title The Lucky Collar Bell in the Park
 setting city
-area A Square
+area A Shop
 area B Cafe
-area C Street
-area D Bank
-area E Shop
-kind u block bus
+area C Bank
+area D Square
+area E Park
+kind s block shelf
+kind r block corner counter
 kind t block table
 kind c sit chair
-kind m block lamp
 kind v block reception desk
-kind d block clothes rack
+kind i block bin
+kind e sit tree
 grid City 6 6
-E.. E.. D.. D.. D.. D..
-Ed3 Ed3 D.. D.. D.. Dc.
-C.. C.. D.. Dv2 Dv2 D..
-C.. Cm. B.. Bt. A.. Au1
-C.. Cm. C.. Bc. A.. Au1
-C.. C.. A.. A.. A.. Au1
+C.. C.. Cc. Ct. Bt. B..
+C.. Cv2 C.. B.. Bc. B..
+C.. Cv2 B.. B.. Br1 Br1
+C.. E.. E.. B.. Br1 As.
+E.. Ee. E.. B.. D.. A..
+Ee. E.. E.. B.. Di. A..
 person A Anna f
-person B Ben m
-person C Cora f
-person D Dana f
-person E Eva f
-silent V Vanda f
-clue A is in B
-clue B is row 2
-clue B is beside c
-clue C is on c
-clue D is in C
-clue E is row 3
-clue E is beside m
-extra D is col 1
-solution A=1:4:3 B=1:2:5 C=1:5:4 D=1:6:1 E=1:3:2 V=1:1:6
+person B Bea f
+person C Carl m
+person D Dan m
+person E Eli m
+silent V Vicky f
+clue A is beside v
+clue A is col 1
+clue B is beside r
+clue C is in E
+clue C is col 2
+clue D is in A
+clue E is beside i
+extra B is col 4
+extra C is beside e
+solution A=1:2:1 B=1:3:4 C=1:4:2 D=1:6:6 E=1:5:5 V=1:1:3
 ''',
   '''
 case cat-easy-077
@@ -5385,41 +5398,41 @@ solution A=1:3:5 B=1:4:1 C=1:6:3 D=1:1:4 E=1:5:2 V=1:2:6
 ''',
   '''
 case cat-easy-081
-title The Unlucky Mouse in the Terrace
+title The Unlucky Mouse in the Boulevard
 setting paris
-area A Bistro
+area A Bakery
 area B Plaza
-area C Terrace
-area D Bookshop
+area C Bookshop
+area D Bistro
 area E Boulevard
-kind a block table
-kind h sit chair
-kind e block statue
-kind b sit bench
+kind v block counter
+kind n sit long bench
 kind 2 sit bookcase
-kind c sit car
+kind y block long table
+kind h sit chair
+kind t sit tree
+kind l block lamp
 grid Paris_Crossroads 6 6
-Bb. B.. B.. B.. B.. D..
-B.. B.. B.. B.. D.. D..
-E.. Bb. B.. B.. Be. D21
-E.. Ec2 Ec2 E.. E.. D21
-A.. Ah. Aa. C.. Ch. D..
-A.. A.. C.. C.. C.. D..
-person A Anna f
+Bn2 Bn2 Bn2 B.. Dy4 Dy4
+B.. B.. B.. B.. Dh. C..
+B.. B.. B.. E.. D.. C..
+E.. E.. E.. E.. D.. C23
+E.. El. A.. Et. D.. C23
+Et. E.. Av1 Av1 A.. C..
+person A Adam m
 person B Bea f
 person C Cora f
 person D Dan m
 person E Eva f
-silent V Victor m
-clue A is corner
-clue B is col 1
-clue B is beside h
-clue C is on b
-clue D is col 3
-clue D is in C
-clue E is beside c
-extra A is row 1
-solution A=1:1:6 B=1:5:1 C=1:3:2 D=1:6:3 E=1:4:4 V=1:2:5
+silent V Vanda f
+clue A is in D
+clue B is corner
+clue C is col 1
+clue C is beside n
+clue D is beside v
+clue E is beside t
+extra B is row 6
+solution A=1:3:5 B=1:6:6 C=1:2:1 D=1:5:3 E=1:4:4 V=1:1:2
 ''',
   '''
 case cat-easy-082
@@ -5502,41 +5515,41 @@ solution A=1:6:4 B=1:3:1 C=1:4:5 D=1:2:6 E=1:5:2 V=1:1:3
 ''',
   '''
 case cat-easy-084
-title The Enchanted Ball of Wool in the Attic
+title The Enchanted Ball of Wool in the Roofs
 setting rooftops
-area A Fire Escape
-area B Back Yard
-area C Attic
-area D Alley
-area E Roofs
-kind b block plant
+area A Bakery
+area B Fire Escape
+area C Alley
+area D Roofs
+area E Back Yard
+kind w block counter
+kind u block shelf
+kind f block bicycle
 kind j sit crate
-kind e sit steps
 kind a block chimney
+kind d block washing line
 grid Rooftops 6 6
-Ea. E.. B.. B.. A.. Ab.
-E.. Bj. B.. A.. A.. C..
-Ea. B.. B.. A.. A.. C..
-E.. E.. E.. D.. Ab. Cj.
-E.. E.. D.. D.. D.. D..
-D.. D.. D.. De1 De1 De1
-person A Anna f
-person B Ben m
+Ed2 Da. D.. Da. C.. Bf.
+Ed2 D.. D.. C.. Cj. B..
+Ed2 E.. E.. Cj. C.. C..
+E.. E.. E.. E.. A.. C..
+E.. E.. E.. A.. A.. A..
+Ej. E.. Au. A.. Aw1 Aw1
+person A Adam m
+person B Bea f
 person C Carl m
 person D Dan m
 person E Eli m
-silent V Vince m
-clue A is beside j
-clue A is in C
-clue B is row 1
-clue B is in B
-clue C is in A
-clue D is beside e
-clue D is row 6
-clue E is beside a
-extra C is col 5
-extra E is col 1
-solution A=1:3:6 B=1:1:4 C=1:2:5 D=1:6:3 E=1:4:1 V=1:5:2
+silent V Vicky f
+clue A is on j
+clue B is beside d
+clue C is beside w
+clue C is col 5
+clue D is in C
+clue D is row 2
+clue E is in D
+extra E is beside a
+solution A=1:6:1 B=1:3:2 C=1:5:5 D=1:2:4 E=1:1:3 V=1:4:6
 ''',
   '''
 case cat-easy-085
@@ -5658,41 +5671,39 @@ solution A=1:4:6 B=1:6:2 C=1:1:3 D=1:2:1 E=1:3:5 V=1:5:4
 case cat-easy-088
 title The Unlucky Cat Treat Bag in the Square
 setting city
-area A Park
+area A Shop
 area B Square
-area C Bank
-area D Street
-area E Cafe
-kind h block hedge
-kind m block lamp
-kind n sit bench
+area C Street
+area D Bank
+area E Park
+kind s block shelf
+kind d block clothes rack
+kind e sit tree
+kind u block bus
 kind v block reception desk
-kind t block table
-kind c sit chair
-kind a sit car
 grid City 6 6
-D.. D.. Da3 D.. A.. A..
-B.. B.. Da3 A.. A.. A..
-B.. Bn. B.. A.. Ah1 A..
-Bn. B.. B.. A.. Ah1 A..
-C.. C.. Cv2 Am. E.. Ec.
-C.. C.. Cv2 Cc. Ct. Et.
-person A Adam m
-person B Ben m
+Be. B.. B.. B.. D.. D..
+C.. Cu2 D.. Dv3 D.. D..
+Ee. Cu2 D.. Dv3 D.. A..
+E.. Cu2 C.. A.. A.. Ad1
+C.. C.. C.. C.. A.. Ad1
+C.. C.. C.. As. A.. A..
+person A Anna f
+person B Bea f
 person C Carl m
 person D Dana f
 person E Eli m
-silent V Vanda f
-clue A is corner
-clue B is in B
-clue C is beside t
+silent V Vicky f
+clue A is in C
+clue B is beside s
+clue C is row 4
 clue D is col 1
-clue D is beside n
-clue E is in C
-extra A is row 1
-extra B is col 3
-extra E is row 5
-solution A=1:1:6 B=1:4:3 C=1:6:4 D=1:3:1 E=1:5:2 V=1:2:5
+clue D is beside u
+clue E is beside v
+extra A is col 2
+extra C is in A
+extra E is col 3
+solution A=1:5:2 B=1:6:5 C=1:4:4 D=1:2:1 E=1:3:3 V=1:1:6
 ''',
   '''
 case cat-easy-089
@@ -5853,42 +5864,41 @@ solution A=1:1:3 B=1:5:2 C=1:3:4 D=1:4:1 E=1:6:6 V=1:2:5
 ''',
   '''
 case cat-easy-093
-title The Magic Fish in the Bistro
+title The Magic Fish in the Bakery
 setting paris
 area A Bakery
-area B Terrace
-area C Kiosk Corner
-area D Bistro
-area E Plaza
+area B Bistro
+area C Bookshop
+area D Terrace
+area E Kiosk Corner
 kind v block counter
+kind y block long table
 kind h sit chair
-kind 0 block planter
-kind k block kiosk
+kind d sit bookshelf
 kind a block table
-kind n sit long bench
+kind k block kiosk
+kind b sit bench
 grid Paris_Crossroads 6 6
-B02 B02 A.. A.. A.. A..
-B.. B.. A.. A.. Av1 A..
-Da. B.. A.. Ah. Av1 Ah.
-Dh. E.. E.. E.. C.. C..
-D.. E.. E.. E.. C.. C..
-E.. En3 En3 En3 Ck. C..
+B.. B.. B.. B.. B.. C..
+Bh. By2 By2 B.. C.. C..
+A.. Eb. E.. E.. E.. Cd.
+Av1 Ek. E.. E.. D.. C..
+Av1 E.. E.. Dh. D.. D..
+A.. E.. Eb. Da. D.. D..
 person A Anna f
-person B Bea f
-person C Cora f
-person D Dana f
+person B Ben m
+person C Carl m
+person D Dan m
 person E Eva f
-silent V Vicky f
-clue A is in E
-clue A is col 3
+silent V Viola f
+clue A is in D
 clue B is beside k
-clue C is col 2
-clue C is on n
-clue D is in B
-clue E is corner
-extra D is beside 0
-extra E is col 6
-solution A=1:4:3 B=1:5:5 C=1:6:2 D=1:2:1 E=1:1:6 V=1:3:4
+clue C is in B
+clue C is col 5
+clue D is on h
+clue E is on d
+extra A is row 5
+solution A=1:5:4 B=1:4:3 C=1:1:5 D=1:2:1 E=1:3:6 V=1:6:2
 ''',
   '''
 case cat-easy-094
@@ -6130,39 +6140,40 @@ case cat-easy-100
 title The Enchanted Sock in the Street
 setting city
 area A Cafe
-area B Square
-area C Street
-area D Shop
-area E Park
+area B Street
+area C Park
+area D Square
+area E Shop
 kind t block table
 kind c sit chair
-kind h block hedge
-kind a sit car
 kind m block lamp
-kind s block shelf
 kind e sit tree
+kind p sit picnic blanket
+kind s block shelf
+kind b sit bookcase
 grid City 6 6
-Ds. D.. D.. E.. E.. E..
-C.. C.. B.. B.. At. Ee.
-C.. Ca2 Bh1 B.. Ac. A..
-Cm. Ca2 Bh1 B.. A.. At.
-C.. C.. C.. A.. A.. Ac.
-C.. Cm. C.. C.. A.. A..
+C.. C.. C.. Cp1 C.. At.
+Ce. C.. C.. Cp1 C.. Ac.
+C.. C.. C.. C.. Ce. E..
+Bm. B.. C.. E.. E.. E..
+D.. D.. E.. Et. E.. E..
+Dm. D.. Eb2 Eb2 E.. Es.
 person A Anna f
 person B Bea f
-person C Cora f
-person D Dana f
-person E Eli m
-silent V Victor m
-clue A is on a
-clue A is beside m
-clue B is row 2
-clue C is in C
-clue C is col 4
-clue D is in D
-clue E is on c
-clue E is col 6
-solution A=1:4:2 B=1:2:1 C=1:6:4 D=1:1:3 E=1:5:6 V=1:3:5
+person C Carl m
+person D Dan m
+person E Eva f
+silent V Vanda f
+clue A is beside e
+clue B is col 6
+clue C is on e
+clue D is beside p
+clue E is row 5
+clue E is beside m
+extra A is row 2
+extra B is in E
+extra D is row 1
+solution A=1:2:2 B=1:4:6 C=1:3:5 D=1:1:3 E=1:5:1 V=1:6:4
 ''',
   '''
 case cat-normal-001
@@ -6295,46 +6306,46 @@ solution A=1:3:1 B=1:1:6 C=1:2:3 D=1:5:4 E=1:6:5 V=1:4:2
 ''',
   '''
 case cat-normal-004
-title The Magic Ball of Wool in the Park
+title The Magic Ball of Wool in the Cafe
 setting city
-area A Square
+area A Shop
 area B Street
-area C Shop
-area D Park
-area E Bank
-kind i block bin
-kind m block lamp
-kind y block display case
+area C Square
+area D Cafe
+area E Park
 kind s block shelf
-kind e sit tree
-kind v block reception desk
+kind t block table
+kind m block lamp
 kind c sit chair
+kind w block flower bed
 grid City 6 6
-E.. E.. C.. C.. C.. A..
-E.. Ec. C.. Cy1 Cy1 Ai.
-Ev2 Ev2 E.. E.. C.. B..
-E.. E.. E.. B.. Cs. B..
-Ec. E.. E.. Bm. B.. Bm.
-E.. E.. D.. De. D.. D..
+Dt. Dc. D.. C.. C.. C..
+B.. Bm. Bm. C.. Cm. C..
+B.. B.. B.. A.. C.. Cm.
+A.. A.. A.. As. E.. Ew1
+At. A.. A.. E.. Ew1 Ew1
+As. A.. A.. E.. E.. E..
 person A Anna f
 person B Ben m
-person C Cora f
-person D Dan m
+person C Carl m
+person D Dana f
 person E Eva f
-silent V Vicky f
-clue A is on e
-clue B is not beside c
-clue C dir B 1 1
-clue C is in C
-clue D with C
-clue D offset C 1 *
-clue E is line row s
-extra B is areacorner
-extra B is line col v
-extra C is col 3
-extra D is col 5
-extra E is in B
-solution A=1:6:4 B=1:1:1 C=1:2:3 D=1:3:5 E=1:4:6 V=1:5:2
+silent V Vera f
+clue A offset E * -2
+clue A is col 2
+clue B is row 1
+clue C is not in C
+clue D offset C -1 *
+clue E is in C
+clue E alone
+extra A only beside t
+extra B is in D
+extra C is line col w
+extra C is areacorner
+extra D is border
+extra D is line row m
+extra E is line col s
+solution A=1:5:2 B=1:1:3 C=1:4:5 D=1:3:1 E=1:2:4 V=1:6:6
 ''',
   '''
 case cat-normal-005
@@ -6511,45 +6522,45 @@ solution A=1:3:6 B=1:5:2 C=1:2:3 D=1:6:1 E=1:4:4 V=1:1:5
 ''',
   '''
 case cat-normal-009
-title The Last Sardine Tin in the Plaza
+title The Magic Sardine Tin in the Plaza
 setting paris
 area A Plaza
 area B Kiosk Corner
-area C Bookshop
-area D Bistro
+area C Boulevard
+area D Terrace
 area E Bakery
-kind e block statue
+kind n sit long bench
 kind k block kiosk
-kind d sit bookshelf
-kind a block table
-kind h sit chair
-kind w block display case
+kind c sit car
+kind u block umbrella
 kind v block counter
 grid Paris_Crossroads 6 6
-Da. D.. D.. D.. Cd. C..
-Dh. D.. Ew1 D.. D.. C..
-D.. E.. Ew1 D.. B.. B..
-Ev2 E.. E.. B.. Bk. B..
-Ev2 E.. E.. Ae. A.. B..
-E.. E.. E.. A.. A.. A..
-open Paris_Crossroads 3 5 W door
+A.. A.. An1 An1 An1 A..
+C.. C.. A.. A.. A.. A..
+C.. Cc3 Cc3 A.. B.. B..
+E.. Du. D.. B.. B.. B..
+Ev4 Ev4 D.. B.. B.. Bk.
+E.. Bn2 Bn2 Bn2 B.. B..
 person A Adam m
-person B Bea f
+person B Ben m
 person C Carl m
-person D Dana f
-person E Eli m
-silent V Viola f
-clue A is on d
-clue B dir D 1 -1
-clue B is col 1
-clue C offset A * -2
-clue D is front door
-clue E only beside k
-extra B is line col h
-extra C is line row e
-extra C is in E
-extra E is row 4
-solution A=1:1:5 B=1:6:1 C=1:5:3 D=1:3:4 E=1:4:6 V=1:2:2
+person D Dan m
+person E Eva f
+silent V Vicky f
+clue A only beside c
+clue A is row 3
+clue B dir C 0 1
+clue C alone
+clue D only beside n
+clue D dir B 1 1
+clue E is line row u
+extra B is col 4
+extra B is in A
+extra C is areacorner
+extra C is line col n
+extra D is col 5
+extra E is border
+solution A=1:3:1 B=1:1:4 C=1:5:3 D=1:2:5 E=1:4:6 V=1:6:2
 ''',
   '''
 case cat-normal-010
@@ -6804,43 +6815,42 @@ solution A=1:3:1 B=1:2:4 C=1:5:5 D=1:4:6 E=1:1:3 V=1:6:2
 ''',
   '''
 case cat-normal-016
-title The Vanishing Collar Bell in the Park
+title The Vanishing Collar Bell in the Square
 setting city
-area A Square
-area B Bank
-area C Park
-area D Street
-area E Cafe
-kind u block bus
-kind v block reception desk
-kind t block table
-kind c sit chair
-kind e sit tree
+area A Street
+area B Cafe
+area C Bank
+area D Square
+area E Shop
 kind m block lamp
+kind o block long table
+kind c sit chair
+kind v block reception desk
+kind e sit tree
+kind s block shelf
 grid City 6 6
-A.. A.. A.. D.. B.. B..
-Au1 A.. A.. Dm. B.. B..
-Au1 A.. B.. Bc. B.. B..
-Au1 A.. C.. Bt. Bv2 Bv2
-Et. A.. C.. Ce. C.. C..
-Ec. E.. C.. C.. Ce. C..
+C.. De. D.. D.. D.. A..
+C.. Cv2 Es. D.. A.. Am.
+C.. Cv2 E.. E.. A.. Am.
+Bc. B.. E.. E.. A.. A..
+B.. B.. B.. B.. Bo1 B..
+B.. B.. B.. B.. Bo1 Bc.
 person A Anna f
 person B Ben m
-person C Cora f
+person C Carl m
 person D Dan m
 person E Eva f
-silent V Vera f
-clue A is on c
-clue B is beside e
-clue C is line col u
-clue D alone
-clue D is line row m
-clue E is not border
-extra B is line row t
-extra D is in A
-extra E is areacorner
-extra E is col 3
-solution A=1:3:4 B=1:5:5 C=1:6:1 D=1:2:2 E=1:4:3 V=1:1:6
+silent V Vlad m
+clue A dir C 1 -1
+clue A is not in B
+clue B only beside v
+clue C is line row s
+clue D is line col v
+clue D is row 5
+clue E is beside e
+extra A is areacorner
+extra C is not border
+solution A=1:4:4 B=1:3:1 C=1:2:5 D=1:5:2 E=1:1:3 V=1:6:6
 ''',
   '''
 case cat-normal-017
@@ -7016,44 +7026,44 @@ solution A=1:2:3 B=1:1:6 C=1:4:5 D=1:5:4 E=1:3:2 V=1:6:1
 case cat-normal-021
 title The Midnight Mouse in the Terrace
 setting paris
-area A Bakery
-area B Bistro
-area C Terrace
-area D Kiosk Corner
+area A Kiosk Corner
+area B Terrace
+area C Bistro
+area D Plaza
 area E Bookshop
-kind x block corner counter
-kind a block table
-kind h sit chair
-kind v block counter
-kind u block umbrella
 kind k block kiosk
+kind h sit chair
+kind a block table
+kind y block long table
+kind b sit bench
 kind d sit bookshelf
 grid Paris_Crossroads 6 6
-B.. B.. B.. B.. Bv2 Bv2
-B.. B.. B.. B.. Bh. Ba.
-D.. B.. B.. B.. Bh. Ba.
-D.. E.. A.. A.. Ax1 A..
-Dk. Ed. E.. Ax1 Ax1 A..
-D.. E.. A.. A.. C.. Cu.
-person A Adam m
+B.. B.. B.. Bh. D.. D..
+B.. B.. E.. D.. Db. D..
+C.. Bh. E.. Ed. E.. E..
+Ch. Cy1 Cy1 A.. A.. Ak.
+C.. C.. C.. A.. A.. A..
+C.. C.. C.. Ca. Ch. C..
+person A Anna f
 person B Bea f
-person C Carl m
-person D Dana f
+person C Cora f
+person D Dan m
 person E Eva f
-silent V Vicky f
-clue A alone
-clue B is line row x
-clue B is col 4
-clue C is col 2
+silent V Vera f
+clue A is in A
+clue B offset E * 2
+clue C with B
 clue D offset E -1 *
-clue D is not border
-clue E is beside a
-extra A is in D
-extra A is beside k
-extra C is line col d
-extra C is border
-extra D is line row h
-solution A=1:6:1 B=1:4:4 C=1:1:2 D=1:2:3 E=1:3:5 V=1:5:6
+clue D only beside d
+clue E is not in A
+extra A is line col d
+extra B is row 1
+extra B is line col y
+extra C is in B
+extra C is beside h
+extra E is on h
+extra E is in C
+solution A=1:5:4 B=1:1:3 C=1:2:2 D=1:3:5 E=1:4:1 V=1:6:6
 ''',
   '''
 case cat-normal-022
@@ -7310,45 +7320,47 @@ solution A=1:5:1 B=1:6:4 C=1:2:5 D=1:1:3 E=1:3:6 V=1:4:2
 ''',
   '''
 case cat-normal-028
-title The Midnight Cat Treat Bag in the Shop
+title The Midnight Cat Treat Bag in the Square
 setting city
-area A Square
-area B Bank
-area C Shop
-area D Park
-area E Cafe
-kind n sit bench
-kind v block reception desk
-kind c sit chair
-kind y block display case
+area A Shop
+area B Square
+area C Street
+area D Cafe
+area E Park
+kind s block shelf
+kind q block service counter
+kind m block lamp
+kind u block bus
 kind t block table
-kind e sit tree
-kind o block long table
+kind c sit chair
+kind w block flower bed
 grid City 6 6
-Bc. C.. C.. De. D.. D..
-B.. Cy2 Cy2 C.. D.. D..
-B.. B.. C.. C.. Ct. E..
-Bv1 Bv1 Bc. B.. E.. E..
-A.. B.. B.. E.. Eo3 Eo3
-A.. An. B.. E.. Ec. E..
-person A Anna f
-person B Ben m
+C.. C.. C.. C.. Dt. Dc.
+Cu2 Cu2 Cu2 C.. E.. E..
+A.. A.. A.. E.. E.. Ew3
+A.. A.. As. E.. Ew3 Ew3
+A.. Aq1 A.. B.. B.. B..
+A.. Aq1 A.. B.. Bm. B..
+open City 3 3 N door
+open City 3 3 E door
+person A Adam m
+person B Bea f
 person C Carl m
 person D Dan m
 person E Eva f
 silent V Vince m
-clue A only beside c
-clue B is line row t
-clue C with D
-clue D is on n
-clue E is corner
-extra A is in B
-extra A is not border
-extra B is line col y
-extra C is line row o
-extra C is line col c
-extra E is line col o
-solution A=1:4:4 B=1:3:3 C=1:5:1 D=1:6:2 E=1:1:6 V=1:2:5
+clue A dir E 1 -1
+clue B is front door
+clue C is beside m
+clue D offset A -3 *
+clue D is col 3
+clue E is col 5
+extra A is row 4
+extra A is in A
+extra C is line row m
+extra D is border
+extra E is in E
+solution A=1:4:2 B=1:3:4 C=1:6:6 D=1:1:3 E=1:2:5 V=1:5:1
 ''',
   '''
 case cat-normal-029
@@ -7518,46 +7530,43 @@ solution A=1:3:1 B=1:2:5 C=1:4:6 D=1:5:4 E=1:6:3 V=1:1:2
 case cat-normal-033
 title The Starlit Fish in the Bakery
 setting paris
-area A Plaza
-area B Boulevard
-area C Bakery
-area D Terrace
-area E Bookshop
-kind f block fountain
-kind c sit car
-kind t sit tree
+area A Terrace
+area B Bakery
+area C Plaza
+area D Bookshop
+area E Kiosk Corner
+kind n sit long bench
 kind x block corner counter
-kind a block table
+kind y block long table
 kind h sit chair
+kind b sit bench
 kind d sit bookshelf
+kind k block kiosk
 grid Paris_Crossroads 6 6
-B.. B.. B.. C.. C.. Ca.
-B.. C.. C.. C.. C.. Ch.
-B.. B.. B.. C.. Cx2 Cx2
-B.. B.. Bt. Bc1 Bc1 Cx2
-D.. Af. A.. A.. E.. E..
-D.. Dh. Da. Ed. E.. E..
-person A Anna f
+E.. C.. Cb. C.. A.. An1
+Ek. C.. By3 By3 Bh. An1
+B.. B.. B.. B.. A.. An1
+D.. B.. B.. Bx2 A.. A..
+Dd. B.. Bx2 Bx2 A.. A..
+D.. D.. B.. B.. A.. A..
+person A Adam m
 person B Bea f
 person C Cora f
-person D Dan m
+person D Dana f
 person E Eli m
-silent V Vlad m
-clue A is not border
-clue B only beside t
-clue C offset B * -3
-clue C is line row h
-clue D offset C 1 *
-clue E with C
-extra A is col 5
-extra A is line col c
-extra B is row 4
-extra C is border
-extra D is line col f
-extra D is line row x
-extra E is in B
-extra E is line col a
-solution A=1:5:5 B=1:4:4 C=1:2:1 D=1:3:2 E=1:1:3 V=1:6:6
+silent V Val m
+clue A is line row k
+clue B offset C * -2
+clue C is in A
+clue C is row 1
+clue D only beside d
+clue E only beside x
+extra A is line row h
+extra B is not border
+extra B is line col b
+extra E is line col y
+extra E is row 6
+solution A=1:2:2 B=1:3:3 C=1:1:5 D=1:4:1 E=1:6:4 V=1:5:6
 ''',
   '''
 case cat-normal-034
@@ -7655,13 +7664,13 @@ area E Alley
 kind a block chimney
 kind b block plant
 kind f block bicycle
-kind x block display case
+kind w block counter
 kind m sit bookcase
 kind q sit barrel
 grid Rooftops 6 6
 A.. A.. A.. A.. A.. A..
 Ab. Aa. A.. A.. Aa. A..
-C.. Cx1 Cx1 Bf. A.. B..
+C.. Cw1 Cw1 Bf. A.. B..
 C.. C.. C.. B.. B.. Bf.
 D.. D.. D.. D.. Dm2 D..
 Eq. E.. E.. D.. Dm2 D..
@@ -7678,7 +7687,7 @@ clue C offset B -3 *
 clue D only on m
 clue E is not in C
 extra A is line col q
-extra B is line col x
+extra B is line col w
 extra C is row 3
 extra C is border
 extra E is beside f
@@ -7813,44 +7822,47 @@ solution A=1:6:4 B=1:2:1 C=1:3:2 D=1:1:3 E=1:4:6 V=1:5:5
 case cat-normal-040
 title The Moonlit Sock in the Bank
 setting city
-area A Park
+area A Shop
 area B Bank
-area C Shop
+area C Street
 area D Square
-area E Cafe
-kind e sit tree
-kind n sit bench
+area E Park
+kind d block clothes rack
+kind s block shelf
 kind v block reception desk
-kind y block display case
-kind h block hedge
-kind t block table
-kind c sit chair
+kind a sit car
+kind w block flower bed
+kind e sit tree
 grid City 6 6
-B.. Bv1 D.. D.. Cy2 Cy2
-B.. Bv1 Dh3 Dh3 D.. C..
-B.. A.. D.. Dh3 D.. C..
-B.. A.. A.. D.. D.. C..
-Et. A.. A.. Ae. Ae. A..
-Ec. E.. An. A.. A.. An.
-open City 4 1 W window
-person A Adam m
-person B Bea f
-person C Cora f
+C.. C.. C.. D.. Dw4 D..
+Ca3 Ca3 E.. Dw4 Dw4 D..
+C.. C.. Ee. A.. D.. D..
+A.. As. A.. A.. B.. B..
+A.. A.. Ad1 Bv2 B.. B..
+A.. A.. Ad1 Bv2 B.. B..
+open City 3 4 E door
+open City 4 1 N door
+open City 4 6 N door
+person A Anna f
+person B Ben m
+person C Carl m
 person D Dan m
-person E Eva f
+person E Eli m
 silent V Vicky f
-clue A offset E * 1
-clue A only on n
-clue B offset E * -3
-clue C is front window
-clue D is beside n
-clue E is not beside n
-extra B is line row h
-extra B is not border
-extra D is line col h
-extra E is line col e
-extra E is beside h
-solution A=1:6:6 B=1:3:2 C=1:4:1 D=1:5:3 E=1:2:5 V=1:1:4
+clue A is not beside v
+clue B is beside v
+clue B is border
+clue C dir D 0 1
+clue D dir A -1 -1
+clue D is in A
+clue E is front door
+clue E only beside a
+extra A is col 6
+extra A is line row v
+extra C is areacorner
+extra C only beside w
+extra D is beside d
+solution A=1:5:6 B=1:6:5 C=1:1:4 D=1:4:3 E=1:3:1 V=1:2:2
 ''',
   '''
 case cat-normal-041
@@ -8024,46 +8036,44 @@ solution A=1:2:6 B=1:3:4 C=1:6:1 D=1:5:2 E=1:4:3 V=1:1:5
 ''',
   '''
 case cat-normal-045
-title The Last Toy Bird in the Bistro
+title The Last Toy Bird in the Terrace
 setting paris
-area A Boulevard
-area B Terrace
-area C Plaza
-area D Bookshop
-area E Bistro
-kind c sit car
-kind 0 block planter
-kind a block table
-kind h sit chair
+area A Plaza
+area B Kiosk Corner
+area C Bistro
+area D Terrace
+area E Boulevard
 kind e block statue
-kind d sit bookshelf
-kind p block plant
+kind k block kiosk
+kind y block long table
+kind h sit chair
+kind a block table
+kind t sit tree
+kind l block lamp
 grid Paris_Crossroads 6 6
-E.. E.. E.. C.. C.. B..
-E.. E.. Ea. Ep. Ce. B..
-E.. E.. Eh. B02 B02 B..
-E.. Ep. E.. B.. A.. A..
-B.. Dd. D.. B.. Ac1 A..
-B.. B.. Bh. Ba. Ac1 A..
-person A Adam m
+A.. A.. A.. Bk. B.. B..
+A.. A.. A.. B.. B.. D..
+E.. E.. Ae. A.. Da. Dh.
+E.. El. Et. E.. C.. Cy1
+E.. E.. Et. E.. Ch. Cy1
+E.. El. E.. E.. C.. C..
+person A Anna f
 person B Bea f
 person C Carl m
-person D Dan m
-person E Eli m
-silent V Val m
-clue A offset E 3 *
-clue B is line row a
-clue C dir D -1 -1
-clue D is col 3
-clue E only beside p
-extra A is line col 0
-extra A only on c
-extra B is in B
-extra C is in E
-extra C is areacorner
-extra D is line row c
-extra E is not border
-solution A=1:6:5 B=1:2:6 C=1:1:1 D=1:5:3 E=1:3:2 V=1:4:4
+person D Dana f
+person E Eva f
+silent V Vera f
+clue A is col 1
+clue B dir A 1 0
+clue B is beside a
+clue C is beside e
+clue D is row 4
+clue E is in C
+extra A is areacorner
+extra A is in A
+extra D is beside t
+extra E only beside h
+solution A=1:1:1 B=1:3:6 C=1:2:3 D=1:4:4 E=1:6:5 V=1:5:2
 ''',
   '''
 case cat-normal-046
@@ -8326,52 +8336,54 @@ solution A=1:4:3 B=1:1:7 C=1:3:1 D=1:5:4 E=1:7:2 F=1:2:5 V=1:6:6
 ''',
   '''
 case cat-normal-052
-title The Last Kitten in the Park
+title The Last Kitten in the Shop
 setting city
-area A Street
-area B Park
+area A Shop
+area B Street
 area C Bank
-area D Shop
-area E Cafe
-area F Square
-kind u block bus
-kind h block hedge
-kind v block reception desk
+area D Square
+area E Park
+area F Cafe
 kind s block shelf
-kind o block long table
-kind c sit chair
+kind b sit bookcase
 kind m block lamp
+kind v block reception desk
+kind n sit bench
+kind e sit tree
+kind f sit fence
+kind t block table
+kind c sit chair
 grid City 7 7
-B.. E.. E.. E.. C.. C.. C..
-B.. Bh2 E.. E.. C.. Cv4 Cv4
-Bh2 Bh2 B.. E.. C.. Au1 A..
-B.. B.. B.. E.. Ec. Au1 A..
-B.. Bh3 B.. F.. Eo5 Au1 A..
-B.. Bh3 B.. Fm. Eo5 A.. A..
-B.. B.. B.. Ds. D.. A.. A..
+Cv2 D.. D.. Dn. F.. F.. F..
+Cv2 D.. D.. F.. F.. F.. F..
+C.. Dn. D.. Fc. Ft. F.. F..
+C.. E.. Ef3 Ef3 Ef3 E.. E..
+Bm. E.. Ee. E.. E.. A.. A..
+B.. E.. Ee. E.. As. Ab1 A..
+B.. E.. E.. E.. A.. Ab1 A..
 person A Adam m
-person B Ben m
-person C Cora f
+person B Bea f
+person C Carl m
 person D Dan m
 person E Eli m
-person F Finn m
-silent V Val m
-clue A dir F -1 0
-clue A only beside m
-clue B is line row h
-clue C is row 3
+person F Faye f
+silent V Viola f
+clue A offset B * -1
+clue A is row 2
+clue B is line col s
+clue B is in F
 clue C alone
-clue D offset A * -2
-clue D is line row s
-clue E is in B
-clue F is beside u
-extra B is not border
-extra B is col 3
-extra C is areacorner
-extra D is line col h
-extra E is corner
-extra F is line row o
-solution A=1:5:4 B=1:2:3 C=1:3:5 D=1:7:2 E=1:1:1 F=1:6:6 V=1:4:7
+clue D dir C 1 0
+clue D is beside m
+clue E is beside f
+clue E is line col b
+clue F is line row n
+extra A is not border
+extra C is line row m
+extra C is in A
+extra F is in D
+extra F is line col f
+solution A=1:2:4 B=1:1:5 C=1:5:7 D=1:6:1 E=1:4:6 F=1:3:3 V=1:7:2
 ''',
   '''
 case cat-normal-053
@@ -8584,52 +8596,53 @@ solution A=1:5:4 B=1:2:1 C=1:3:7 D=1:4:5 E=1:1:6 F=1:6:3 V=1:7:2
 case cat-normal-057
 title The Last Feather Toy in the Kiosk Corner
 setting paris
-area A Bistro
-area B Bookshop
-area C Terrace
-area D Boulevard
-area E Plaza
-area F Kiosk Corner
+area A Plaza
+area B Boulevard
+area C Bistro
+area D Kiosk Corner
+area E Bookshop
+area F Terrace
+kind b sit bench
+kind z sit corner bench
+kind t sit tree
 kind y block long table
 kind h sit chair
-kind 2 sit bookcase
-kind d sit bookshelf
-kind t sit tree
-kind o block hedge
-kind f block fountain
 kind k block kiosk
+kind 2 sit bookcase
+kind u block umbrella
 grid Paris_Crossroads 7 7
-F.. Fo4 F.. F.. F.. E.. E..
-F.. Fo4 F.. F.. E.. E.. E..
-D.. Dt. Fk. F.. E.. Ef. A..
-D.. Do3 Do3 F.. Ah. Ay1 A..
-D.. D.. D.. Ch. B.. Ay1 A..
-B.. B.. B.. C.. Bd. A.. A..
-B.. B22 B22 B.. B.. B.. B..
+Dk. D.. B.. B.. B.. Bt. B..
+F.. Fu. F.. C.. C.. Ch. Bt.
+E.. E.. F.. F.. Cy2 Cy2 C..
+E.. E.. Fu. F.. A.. A.. C..
+E.. E23 E23 A.. A.. A.. A..
+E.. A.. A.. A.. Ab. A.. Az1
+A.. A.. A.. Ab. A.. Az1 Az1
 person A Adam m
-person B Ben m
+person B Bea f
 person C Carl m
-person D Dan m
-person E Eli m
+person D Dana f
+person E Eva f
 person F Faye f
-silent V Vlad m
-clue A is col 2
-clue B is line row t
-clue C dir A 1 1
-clue C is line col y
-clue D dir B -1 -1
-clue E is row 7
-clue F is col 4
-clue F alone
-extra A is beside o
+silent V Val m
+clue A offset C * 1
+clue A is col 4
+clue B is col 1
+clue C dir D -1 1
+clue C with E
+clue D with A
+clue E is line col b
+clue F is line row h
+extra A is in A
 extra B is areacorner
-extra B is border
-extra C is not border
-extra D is line row o
-extra D is line col d
-extra E is on 2
-extra F is in F
-solution A=1:5:2 B=1:3:7 C=1:6:6 D=1:2:5 E=1:7:3 F=1:1:4 V=1:4:1
+extra B is in E
+extra C is row 6
+extra D is line row b
+extra D is line row z
+extra E is line row u
+extra E is line col y
+extra F is border
+solution A=1:5:4 B=1:3:1 C=1:6:3 D=1:7:2 E=1:4:5 F=1:2:7 V=1:1:6
 ''',
   '''
 case cat-normal-058
@@ -8931,54 +8944,53 @@ solution A=1:6:4 B=1:4:5 C=1:3:3 D=1:5:2 E=1:2:6 F=1:7:1 V=1:1:7
 ''',
   '''
 case cat-normal-064
-title The Runaway Ball of Wool in the Cafe
+title The Runaway Ball of Wool in the Bank
 setting city
 area A Cafe
 area B Shop
 area C Street
-area D Square
-area E Bank
-area F Park
-kind r block corner counter
-kind s block shelf
-kind b sit bookcase
-kind m block lamp
-kind l sit long bench
-kind i block bin
-kind v block reception desk
+area D Bank
+area E Park
+area F Square
+kind k block counter
+kind t block table
 kind c sit chair
-kind w block flower bed
+kind s block shelf
+kind m block lamp
+kind v block reception desk
+kind e sit tree
+kind n sit bench
+kind u block bus
 grid City 7 7
-D.. B.. B.. Bs. B.. B.. B..
-Dl3 Bb2 Bb2 D.. F.. F.. F..
-Dl3 D.. D.. D.. Fw5 Fw5 F..
-Dl3 D.. D.. D.. Di. Fw5 F..
-D.. Ar1 A.. A.. E.. E.. E..
-D.. Ar1 Ar1 A.. E.. E.. Ev4
-C.. C.. Cm. A.. A.. Ec. Ev4
-open City 2 2 S door
-open City 4 5 S door
-open City 5 4 N door
-open City 5 6 N door
+F.. F.. F.. F.. Dv2 D.. C..
+Fn. F.. F.. Fu3 Dv2 D.. C..
+F.. F.. F.. Fu3 D.. C.. Cm.
+A.. F.. F.. Fu3 F.. Fn. F..
+A.. A.. A.. A.. A.. E.. Ee.
+Ak1 At. A.. A.. A.. Bs. B..
+Ak1 Ac. A.. A.. A.. B.. B..
 person A Anna f
-person B Ben m
-person C Carl m
+person B Bea f
+person C Cora f
 person D Dan m
-person E Eli m
-person F Faye f
-silent V Vlad m
-clue A is beside l
-clue B is beside r
-clue C only on b
-clue D offset E * -2
-clue D is front door
-clue E is on c
-clue F alone
-extra A is line col l
-extra D is line row w
-extra F is line row l
-extra F is row 3
-solution A=1:1:1 B=1:5:3 C=1:2:2 D=1:4:4 E=1:7:6 F=1:3:7 V=1:6:5
+person E Eva f
+person F Finn m
+silent V Vera f
+clue A is line col s
+clue A is line row v
+clue B offset F * -3
+clue B is in F
+clue C offset F -2 *
+clue C is not beside n
+clue D is corner
+clue E is beside n
+clue E is not border
+clue F is line row s
+extra B is line col k
+extra C is beside u
+extra D is line col e
+extra F is in A
+solution A=1:1:6 B=1:3:1 C=1:4:3 D=1:7:7 E=1:2:2 F=1:6:4 V=1:5:5
 ''',
   '''
 case cat-normal-065
@@ -9183,53 +9195,52 @@ solution A=1:4:3 B=1:3:6 C=1:7:4 D=1:2:7 E=1:1:5 F=1:5:2 V=1:6:1
 case cat-normal-069
 title The Shiny Sardine Tin in the Bistro
 setting paris
-area A Boulevard
-area B Bookshop
-area C Bakery
-area D Plaza
-area E Terrace
+area A Bookshop
+area B Bakery
+area C Terrace
+area D Kiosk Corner
+area E Boulevard
 area F Bistro
-kind t sit tree
-kind d sit bookshelf
+kind 2 sit bookcase
+kind g sit rug
+kind r sit armchair
 kind v block counter
-kind 1 block flower bed
-kind f block fountain
+kind h sit chair
 kind 0 block planter
 kind a block table
-kind h sit chair
+kind k block kiosk
+kind t sit tree
 kind y block long table
 grid Paris_Crossroads 7 7
-Cv1 Cv1 E.. E.. E03 E03 E..
-C.. C.. C.. E.. E.. Ea. E..
-C.. C.. D.. E.. E.. Eh. E..
-D.. D12 D.. Bd. B.. At. A..
-D12 D12 D.. F.. F.. At. A..
-D.. D.. Df. Fy4 Fy4 F.. A..
-D.. D.. D.. D.. Fh. F.. F..
+Ca. B.. B.. B.. B.. Et. E..
+Ch. B.. B.. Bh. B.. E.. Et.
+C.. Ch. Bv2 Bv2 D.. Dk. E..
+C03 C03 A.. A.. Ag. A.. A..
+C.. C.. A.. A.. A.. A.. Ar.
+C.. C.. Ar. Ag. A.. Fy4 Fh.
+C.. A.. A21 A21 A.. Fy4 F..
 person A Anna f
 person B Ben m
 person C Cora f
 person D Dana f
 person E Eva f
-person F Finn m
-silent V Vlad m
-clue A is line col v
-clue B is not beside y
-clue C dir A 0 1
-clue C only beside v
-clue D dir F -1 0
-clue D with F
-clue E only beside 0
-clue E with B
-clue F is beside t
-clue F is col 7
-extra A is in D
-extra A is beside 1
-extra B is line col 0
-extra B only beside h
-extra D is line col a
-extra E is line col y
-solution A=1:6:1 B=1:3:5 C=1:2:2 D=1:4:6 E=1:1:4 F=1:5:7 V=1:7:3
+person F Faye f
+silent V Viola f
+clue A is beside v
+clue B is beside r
+clue C is line col 2
+clue D only beside h
+clue E alone
+clue F is col 1
+extra B is line col t
+extra C is in A
+extra C is line col r
+extra D is areacorner
+extra E is line row k
+extra E is line row h
+extra F is line col h
+extra F is line row y
+solution A=1:2:4 B=1:5:6 C=1:4:3 D=1:7:7 E=1:3:5 F=1:6:1 V=1:1:2
 ''',
   '''
 case cat-normal-070
@@ -9533,50 +9544,51 @@ solution A=1:1:1 B=1:3:3 C=1:4:4 D=1:2:7 E=1:6:5 F=1:5:2 V=1:7:6
 ''',
   '''
 case cat-normal-076
-title The Golden Collar Bell in the Square
+title The Golden Collar Bell in the Shop
 setting city
-area A Cafe
-area B Shop
-area C Square
-area D Park
+area A Square
+area B Park
+area C Shop
+area D Cafe
 area E Bank
 area F Street
+kind i block bin
+kind w block flower bed
+kind d block clothes rack
+kind k block counter
 kind t block table
 kind c sit chair
-kind d block clothes rack
-kind w block flower bed
-kind u block bus
-kind h block hedge
 kind v block reception desk
-kind a sit car
+kind m block lamp
 grid City 7 7
-C.. C.. C.. C.. C.. F.. F..
-C.. C.. C.. C.. F.. F.. Fa6
-Cu3 C.. Cw2 C.. Ev5 Ev5 Fa6
-Cu3 Cw2 Cw2 E.. E.. E.. D..
-Cu3 B.. E.. E.. D.. D.. D..
-A.. B.. B.. Dh4 Dh4 D.. D..
-At. Ac. Bd1 Bd1 Dh4 D.. D..
+B.. B.. B.. Dt. Dc. D.. D..
+B.. B.. B.. Bw1 D.. Dk3 D..
+B.. B.. Bw1 Bw1 D.. Dk3 D..
+C.. C.. C.. C.. D.. Ev4 E..
+Cd2 A.. A.. A.. A.. Ev4 E..
+Cd2 A.. Ai. A.. F.. Fm. F..
+C.. Ai. A.. A.. F.. F.. F..
 person A Anna f
-person B Ben m
-person C Carl m
-person D Dan m
+person B Bea f
+person C Cora f
+person D Dana f
 person E Eli m
-person F Finn m
-silent V Vince m
-clue A is beside h
-clue B only beside w
-clue C is in F
-clue D only beside t
-clue E is row 5
-clue F is line row a
-clue F is line col d
-extra A is line row h
-extra B is line col w
-extra C only beside a
-extra E is in E
-extra F is col 4
-solution A=1:7:6 B=1:3:2 C=1:1:7 D=1:6:1 E=1:5:3 F=1:2:4 V=1:4:5
+person F Faye f
+silent V Viola f
+clue A with D
+clue B dir E 0 1
+clue B is in A
+clue C is in C
+clue D only beside w
+clue E is row 3
+clue F is line row m
+extra A is line row c
+extra A is in B
+extra B is line row d
+extra C is line col w
+extra E is areacorner
+extra F is in F
+solution A=1:1:2 B=1:5:5 C=1:4:4 D=1:2:3 E=1:3:1 F=1:6:7 V=1:7:6
 ''',
   '''
 case cat-normal-077
@@ -9778,52 +9790,53 @@ solution A=1:5:5 B=1:6:3 C=1:3:6 D=1:1:7 E=1:7:2 F=1:2:1 V=1:4:4
 ''',
   '''
 case cat-normal-081
-title The Brave Mouse in the Plaza
+title The Brave Mouse in the Terrace
 setting paris
-area A Bakery
-area B Kiosk Corner
-area C Plaza
-area D Bistro
-area E Terrace
-area F Bookshop
-kind v block counter
-kind k block kiosk
-kind f block fountain
-kind y block long table
+area A Bistro
+area B Bookshop
+area C Terrace
+area D Bakery
+area E Kiosk Corner
+area F Plaza
+kind a block table
 kind h sit chair
-kind p block plant
-kind u block umbrella
-kind d sit bookshelf
 kind 2 sit bookcase
+kind x block corner counter
+kind k block kiosk
+kind i block bin
+kind f block fountain
 grid Paris_Crossroads 7 7
-D.. D.. Fd. F.. F.. F.. F..
-D.. Dp. D.. F23 F23 F.. F..
-Dh. D.. Dy2 Av1 Av1 A.. F..
-D.. D.. Dy2 E.. A.. A.. C..
-D.. D.. Dh. Eu. E.. C.. C..
-E.. E.. E.. Eu. B.. C.. Cf.
-B.. B.. B.. B.. B.. Bk. C..
+A.. A.. A.. A.. A.. D.. Ch.
+Ah. A.. A.. Aa. A.. Dx2 C..
+Aa. A.. A.. Ah. Dx2 Dx2 D..
+Ei. E.. E.. D.. D.. D.. D..
+Ei. E.. E.. D.. F.. F.. Ff.
+E.. E.. E.. E.. F.. F.. B..
+E.. Ek. E.. E.. B.. B21 B21
+open Paris_Crossroads 3 2 S door
+open Paris_Crossroads 5 4 S door
+open Paris_Crossroads 4 7 S door
+open Paris_Crossroads 7 5 N door
 person A Adam m
 person B Bea f
 person C Carl m
 person D Dana f
 person E Eli m
 person F Finn m
-silent V Victor m
-clue A alone
-clue B is beside k
-clue C is beside u
-clue D offset C * -2
-clue D is row 2
-clue E is in D
-clue E is line row d
-clue F is in F
-extra A is areacorner
-extra A is line row h
-extra C is line row u
-extra D is line row 2
-extra F is line col f
-solution A=1:5:6 B=1:7:5 C=1:6:3 D=1:2:1 E=1:1:2 F=1:3:7 V=1:4:4
+silent V Vlad m
+clue A only beside f
+clue B only beside i
+clue C is front door
+clue D is not in A
+clue D is line row x
+clue E is beside x
+clue F is areacorner
+extra C is line col k
+extra E is line col x
+extra E is not border
+extra F is in E
+extra F is row 7
+solution A=1:5:6 B=1:6:1 C=1:3:2 D=1:2:7 E=1:4:5 F=1:7:4 V=1:1:3
 ''',
   '''
 case cat-normal-082
@@ -9924,48 +9937,51 @@ solution A=1:7:2 B=1:5:5 C=1:4:1 D=1:6:3 E=1:3:7 F=1:1:4 V=1:2:6
 case cat-normal-084
 title The Dusty Ball of Wool in the Attic
 setting rooftops
-area A Roofs
-area B Back Yard
-area C Bakery
-area D Attic
+area A Back Yard
+area B Alley
+area C Roofs
+area D Bakery
 area E Fire Escape
-area F Alley
-kind a block chimney
-kind p block bin
+area F Attic
 kind z block hedge
+kind k sit cardboard box
+kind a block chimney
 kind w block counter
-kind i sit trunk
+kind f block bicycle
 kind g block planter
-kind b block plant
 grid Rooftops 7 7
-A.. E.. Eb. E.. E.. Eg4 Eg4
-A.. E.. E.. Eb. E.. E.. E..
-A.. D.. E.. Bz1 Bz1 B.. E..
-Aa. Di. B.. B.. B.. B.. C..
-A.. A.. B.. Bp. B.. C.. C..
-A.. Aa. Bz2 B.. B.. Cw3 Cw3
-A.. B.. Bz2 F.. Fg5 Fg5 F..
-person A Anna f
-person B Bea f
-person C Cora f
+E.. E.. E.. E.. Eg3 Eg3 E..
+E.. E.. E.. E.. E.. E.. F..
+A.. E.. Ef. Ef. Fk. F.. F..
+A.. E.. Az1 C.. Ca. F.. F..
+A.. Az1 Az1 A.. D.. D.. F..
+Bk. B.. A.. A.. D.. D.. Fk.
+B.. B.. Bk. B.. B.. Dw2 Dw2
+person A Adam m
+person B Ben m
+person C Carl m
 person D Dan m
-person E Eva f
-person F Faye f
-silent V Vicky f
-clue A offset D * 2
-clue B is beside z
-clue C is beside w
-clue D is corner
-clue E is in C
-clue F is line col z
-clue F is in B
-extra A is line row z
-extra A is not border
-extra B is areacorner
+person E Eli m
+person F Finn m
+silent V Vince m
+clue A is in B
+clue B offset F 1 *
+clue B is row 5
+clue C is col 5
+clue D dir E 0 -1
+clue E is line col z
+clue E only on k
+clue F with B
+extra A is line row k
+extra A is beside k
+extra B is line col w
+extra C is line col k
+extra C is not border
 extra D is in A
-extra E is col 7
-extra F is line col p
-solution A=1:3:3 B=1:7:2 C=1:5:6 D=1:1:1 E=1:4:7 F=1:6:4 V=1:2:5
+extra D is areacorner
+extra F is in F
+extra F is row 4
+solution A=1:6:2 B=1:5:7 C=1:2:5 D=1:3:1 E=1:7:3 F=1:4:6 V=1:1:4
 ''',
   '''
 case cat-normal-085
@@ -10117,52 +10133,52 @@ solution A=1:5:6 B=1:3:7 C=1:6:3 D=1:2:4 E=1:1:5 F=1:4:1 V=1:7:2
 ''',
   '''
 case cat-normal-088
-title The Lost Cat Treat Bag in the Park
+title The Lost Cat Treat Bag in the Cafe
 setting city
-area A Square
-area B Bank
-area C Street
-area D Park
-area E Cafe
-area F Shop
-kind h block hedge
-kind i block bin
-kind v block reception desk
-kind t block table
-kind c sit chair
-kind a sit car
-kind m block lamp
+area A Park
+area B Shop
+area C Cafe
+area D Street
+area E Bank
+area F Square
+kind w block flower bed
 kind s block shelf
+kind d block clothes rack
+kind r block corner counter
+kind m block lamp
+kind v block reception desk
+kind i block bin
 grid City 7 7
-A.. A.. A.. A.. A.. Ai. A..
-Ah1 Ah1 A.. D.. D.. B.. B..
-C.. C.. C.. D.. B.. B.. B..
-C.. Ca3 D.. D.. D.. Bv2 Bv2
-C.. Ca3 Dh4 D.. F.. F.. Bt.
-Et. Ec. Dh4 Dh4 Fs. F.. Bc.
-E.. E.. Dm. D.. F.. Fs. B..
-person A Adam m
-person B Bea f
-person C Cora f
+Aw1 A.. A.. A.. C.. C.. C..
+Aw1 Aw1 A.. A.. E.. C.. Cr3
+Dm. D.. A.. Ev4 Ev4 Cr3 Cr3
+D.. D.. A.. E.. E.. C.. C..
+Dm. D.. A.. B.. E.. B.. C..
+D.. D.. A.. B.. B.. Bd2 Bd2
+D.. Fi. F.. B.. Bs. B.. B..
+person A Anna f
+person B Ben m
+person C Carl m
 person D Dana f
-person E Eva f
-person F Faye f
-silent V Vera f
-clue A offset D 1 *
-clue A is in F
-clue B dir C 0 1
-clue B is beside h
-clue C is not beside a
-clue C is line col c
-clue D only on c
-clue E is row 4
-clue F is not beside h
-clue F is line col m
-extra A is beside s
-extra B is col 4
-extra C is line col h
-extra E is line row a
-solution A=1:7:5 B=1:5:4 C=1:1:2 D=1:6:7 E=1:4:1 F=1:3:3 V=1:2:6
+person E Eli m
+person F Finn m
+silent V Vince m
+clue A only beside r
+clue B dir A -1 -1
+clue C with A
+clue D is beside s
+clue D is line col r
+clue E is in B
+clue F is line row w
+extra A is row 4
+extra B is beside m
+extra B is line col i
+extra C is line col v
+extra C is areacorner
+extra E is line row m
+extra F is in A
+extra F only beside w
+solution A=1:4:7 B=1:3:2 C=1:1:5 D=1:7:6 E=1:5:4 F=1:2:3 V=1:6:1
 ''',
   '''
 case cat-normal-089
@@ -10516,52 +10532,47 @@ solution A=1:1:2 B=1:5:3 C=1:2:6 D=1:7:4 E=1:3:5 F=1:4:7 V=1:6:1
 case cat-normal-096
 title The Twinkling Collar Bell in the Attic
 setting rooftops
-area A Bakery
-area B Attic
-area C Roofs
-area D Fire Escape
-area E Alley
-area F Back Yard
-kind x block display case
-kind l sit wardrobe
-kind j sit crate
-kind a block chimney
-kind b block plant
-kind f block bicycle
+area A Back Yard
+area B Bakery
+area C Alley
+area D Attic
+area E Roofs
+area F Fire Escape
+kind z block hedge
+kind w block counter
+kind g block planter
 kind q sit barrel
-kind r sit fence
+kind i sit trunk
+kind a block chimney
+kind f block bicycle
 grid Rooftops 7 7
-Fr3 Fr3 Fr3 B.. Bl2 Bl2 B..
-F.. F.. F.. B.. B.. Bj. B..
-F.. F.. F.. B.. B.. B.. Bj.
-F.. F.. F.. B.. E.. E.. Eq.
-C.. C.. C.. A.. A.. Df. D..
-C.. C.. Ca. A.. Ax1 Ax1 A..
-Ca. C.. Cb. Cb. C.. A.. A..
-open Rooftops 4 4 W door
-open Rooftops 5 4 N door
-open Rooftops 6 7 N door
-person A Anna f
+D.. D.. Di. F.. F.. B.. B..
+D.. Di. F.. Fg4 Fg4 F.. Bw2
+D.. D.. F.. Ff. A.. A.. Bw2
+C.. C.. C.. A.. A.. A.. B..
+Cg3 Cg3 C.. Cq. Az1 Az1 E..
+C.. C.. C.. Ea. Ea. E.. E..
+Cq. C.. C.. C.. E.. E.. E..
+person A Adam m
 person B Bea f
 person C Carl m
-person D Dan m
+person D Dana f
 person E Eva f
 person F Finn m
-silent V Vlad m
-clue A is front door
-clue B is line col b
-clue C with D
-clue D is on l
-clue E is in E
-clue E is col 5
-clue F only beside r
-extra A is col 7
-extra B is areacorner
-extra B is line row f
-extra C is line row j
-extra C is row 3
-extra F is line col a
-solution A=1:6:7 B=1:5:3 C=1:3:4 D=1:1:6 E=1:4:5 F=1:2:1 V=1:7:2
+silent V Vince m
+clue A is line col a
+clue B is not beside z
+clue B is col 6
+clue C is on i
+clue D only on q
+clue E only beside f
+clue F with A
+extra A is col 5
+extra A is areacorner
+extra B is line row i
+extra F is line row a
+extra F is border
+solution A=1:7:5 B=1:1:6 C=1:2:2 D=1:5:4 E=1:3:3 F=1:6:7 V=1:4:1
 ''',
   '''
 case cat-normal-097
@@ -10713,49 +10724,53 @@ solution A=1:1:5 B=1:5:4 C=1:3:7 D=1:6:2 E=1:2:1 F=1:4:3 V=1:7:6
 case cat-normal-100
 title The Dusty Sock in the Street
 setting city
-area A Bank
-area B Square
-area C Shop
+area A Cafe
+area B Shop
+area C Square
 area D Street
 area E Park
-area F Cafe
-kind v block reception desk
-kind h block hedge
-kind n sit bench
-kind s block shelf
-kind m block lamp
-kind a sit car
-kind w block flower bed
+area F Bank
 kind t block table
 kind c sit chair
+kind s block shelf
+kind m block lamp
+kind w block flower bed
+kind v block reception desk
 grid City 7 7
-D.. Da3 B.. Bh2 Bh2 C.. Cs.
-D.. Da3 D.. Dm. B.. B.. B..
-D.. D.. Av1 A.. B.. B.. B..
-F.. A.. Av1 B.. B.. B.. E..
-F.. F.. F.. Bn. E.. E.. E..
-F.. F.. Fc. E.. E.. Ew4 E..
-Fc. Ft. Ft. F.. Ew4 Ew4 E..
-person A Adam m
+Bs. B.. E.. Em. E.. C.. Cm.
+Bs. B.. E.. E.. E.. A.. C..
+B.. B.. E.. E.. A.. A.. Ac.
+B.. F.. E.. Ew1 Ew1 A.. At.
+F.. F.. F.. Ew1 E.. E.. A..
+F.. F.. Fc. F.. Fv2 E.. D..
+F.. F.. Ft. F.. Fv2 E.. Dm.
+open City 3 2 E door
+open City 3 5 N door
+open City 4 1 S door
+open City 5 7 S door
+person A Anna f
 person B Bea f
 person C Carl m
 person D Dana f
 person E Eli m
-person F Faye f
-silent V Vanda f
-clue A dir E -1 0
-clue A is in E
-clue B is col 6
-clue C is row 1
-clue D is beside m
-clue D only beside a
-clue E is beside c
-clue F only beside v
-extra A is line col w
-extra B is line row v
-extra C is line col t
-extra E is line row w
-solution A=1:5:5 B=1:4:6 C=1:1:2 D=1:2:3 E=1:6:1 F=1:3:4 V=1:7:7
+person F Finn m
+silent V Vince m
+clue A is row 1
+clue B dir C -1 0
+clue B is front door
+clue C only beside s
+clue D is in D
+clue E is line row m
+clue F is beside t
+extra A is beside m
+extra A is in E
+extra B is areacorner
+extra C is border
+extra E is line row t
+extra E is in F
+extra F is in A
+extra F is line row w
+solution A=1:1:3 B=1:2:5 C=1:3:1 D=1:6:7 E=1:7:4 F=1:4:6 V=1:5:2
 ''',
   '''
 case cat-hard-001
@@ -10911,49 +10926,52 @@ solution A=1:2:3 B=1:3:4 C=1:4:1 D=1:1:5 E=1:6:2 F=1:7:7 V=1:5:6
 case cat-hard-004
 title The Missing Ball of Wool in the Street
 setting city
-area A Bank
-area B Shop
-area C Park
-area D Square
-area E Cafe
-area F Street
-kind v block reception desk
-kind c sit chair
-kind d block clothes rack
-kind e sit tree
+area A Street
+area B Square
+area C Bank
+area D Shop
+area E Park
+area F Cafe
+kind m block lamp
 kind u block bus
+kind i block bin
+kind v block reception desk
 kind t block table
-kind a sit car
+kind c sit chair
+kind s block shelf
+kind e sit tree
+kind o block long table
 grid City 7 7
-A.. A.. A.. Du3 Du3 Du3 D..
-A.. A.. A.. D.. D.. D.. D..
-A.. Av1 Av1 Fa4 D.. F.. E..
-Ac. A.. F.. Fa4 F.. F.. E..
-A.. B.. B.. C.. Ce. C.. E..
-Bd2 B.. B.. C.. C.. Et. E..
-Bd2 B.. B.. B.. C.. Ec. E..
-person A Anna f hat
-person B Ben m hat
-person C Cora f hat
-person D Dan m
-person E Eva f glasses
-person F Faye f hat,glasses
-silent V Vicky f
-clue A is in B
-clue B is line row t
-clue B is line col a
-clue C is col 6
-clue D only beside d
-clue E is border
-clue F only beside c
-extra A is line col v
-extra A is not border
-extra C is in D|F
-extra C is line row a
-extra E is in D|E
-extra E is in B|D
-extra F only beside v
-solution A=1:5:3 B=1:6:4 C=1:4:6 D=1:7:2 E=1:1:7 F=1:3:1 V=1:2:5
+B.. B.. B.. B.. B.. E.. E..
+B.. Bi. B.. E.. Ee. E.. E..
+Bu1 Bu1 Bu1 B.. E.. Ee. E..
+B.. B.. B.. B.. F.. F.. A..
+C.. Ct. Cv2 D.. F.. F.. A..
+C.. Cc. Cv2 Ds. Fo3 Fc. A..
+C.. C.. C.. D.. Fo3 F.. Am.
+person A Adam m glasses
+person B Bea f
+person C Cora f hat,glasses,scarf
+person D Dan m hat,glasses
+person E Eva f hat
+person F Faye f hat
+silent V Vanda f
+clue A others hat 2
+clue B only beside c
+clue B is not border
+clue C dir A 1 1
+clue C is row 6
+clue D is not on e
+clue E is in A
+clue F is line col e
+extra A is in B|C
+extra A only beside i
+extra C is in C
+extra D is col 4
+extra D is in B|E
+extra F is line col o
+extra F is in B|F
+solution A=1:2:1 B=1:5:6 C=1:6:2 D=1:3:4 E=1:4:7 F=1:1:5 V=1:7:3
 ''',
   '''
 case cat-hard-005
@@ -11332,54 +11350,51 @@ solution A=1:6:3 B=1:1:5 C=1:7:4 D=1:5:6 E=1:4:2 F=1:2:7 V=1:3:1
 ''',
   '''
 case cat-hard-012
-title The Jolly Kitten in the Roofs
+title The Jolly Kitten in the Bakery
 setting rooftops
-area A Alley
-area B Fire Escape
-area C Bakery
+area A Roofs
+area B Bakery
+area C Attic
 area D Back Yard
-area E Roofs
-area F Attic
-kind e sit steps
-kind p block bin
-kind x block display case
-kind v sit basket
-kind j sit crate
+area E Alley
+area F Fire Escape
 kind a block chimney
-kind m sit bookcase
+kind c block skylight
+kind w block counter
+kind o sit window seat
+kind z block hedge
+kind k sit cardboard box
+kind f block bicycle
 grid Rooftops 7 7
-B.. B.. Be2 Be2 Be2 A.. Fm4
-B.. B.. B.. B.. B.. A.. Fm4
-B.. B.. Ap. A.. A.. A.. F..
-A.. A.. Ae1 Ae1 Ae1 F.. F..
-Dj. C.. C.. C.. Cx3 F.. F..
-D.. C.. C.. C.. Cx3 F.. E..
-C.. C.. C.. C.. Cv. Ea. E..
-person A Anna f scarf
-person B Bea f glasses
-person C Carl m scarf
-person D Dan m
-person E Eva f glasses
-person F Faye f hat,glasses
-silent V Vanda f
-clue A alone
-clue A offset C -3 *
-clue A only on e
-clue B is line col j
-clue C dir E 1 0
-clue D only on v
-clue D only beside x
-clue E is row 2
-clue F notwith E
-clue F is in E|F
-extra B is in B|D
-extra B is areacorner
-extra C is in A|E
-extra C is in A
-extra E is line row m
-extra E is not border
-extra F is in C|F
-solution A=1:1:4 B=1:6:1 C=1:4:2 D=1:7:5 E=1:2:6 F=1:3:7 V=1:5:3
+D.. D.. C.. C.. Co3 Co3 C..
+D.. Ff. F.. C.. E.. E.. E..
+Dz4 Dz4 D.. E.. Ek. B.. B..
+Dz4 D.. Ac1 A.. A.. A.. B..
+D.. D.. Ac1 A.. A.. Aa. Bw2
+D.. D.. A.. Aa. A.. A.. Bw2
+Dz5 Dz5 D.. A.. A.. B.. B..
+person A Anna f hat,glasses
+person B Bea f hat
+person C Cora f
+person D Dan m glasses,scarf
+person E Eva f
+person F Finn m hat
+silent V Victor m
+clue A is col 4
+clue B is line col w
+clue B others hat 1
+clue C offset B -2 *
+clue C is line row a
+clue D is col 2
+clue E is beside k
+clue F is areacorner
+extra A is in A|F
+extra A is beside c
+extra B is in A|B
+extra C is in D
+extra F is line col a
+extra F is in B
+solution A=1:4:4 B=1:7:7 C=1:5:1 D=1:1:2 E=1:2:5 F=1:3:6 V=1:6:3
 ''',
   '''
 case cat-hard-013
@@ -11532,56 +11547,57 @@ solution A=1:3:6 B=1:6:7 C=1:4:3 D=1:7:5 E=1:2:2 F=1:5:1 V=1:1:4
 ''',
   '''
 case cat-hard-016
-title The Quiet Collar Bell in the Shop
+title The Quiet Collar Bell in the Park
 setting city
-area A Bank
-area B Park
-area C Square
-area D Street
-area E Shop
-area F Cafe
-kind v block reception desk
+area A Square
+area B Bank
+area C Cafe
+area D Shop
+area E Street
+area F Park
 kind e sit tree
-kind i block bin
-kind m block lamp
-kind s block shelf
-kind r block corner counter
+kind v block reception desk
 kind t block table
 kind c sit chair
+kind d block clothes rack
+kind m block lamp
+kind i block bin
 grid City 7 7
-C.. C.. F.. Fr2 Fr2 F.. Dm.
-C.. C.. F.. Fr2 F.. F.. D..
-C.. C.. F.. F.. Fc. Ft. D..
-Ci. C.. F.. F.. F.. A.. Av1
-C.. Ci. F.. F.. A.. A.. Av1
-E.. E.. E.. E.. Be. B.. B..
-E.. Es. Es. E.. B.. Be. B..
-person A Anna f glasses
-person B Bea f hat
-person C Carl m
-person D Dan m scarf
-person E Eli m
+B.. B.. E.. Em. E.. E.. E..
+Bv1 B.. B.. D.. E.. E.. Ei.
+Bv1 B.. Bv2 D.. A.. Ae. Em.
+B.. B.. Bv2 D.. Dt. A.. E..
+D.. D.. D.. Dt. D.. A.. F..
+Dd3 Dd3 D.. Fe. F.. Fe. F..
+C.. Cc. Ct. F.. F.. F.. F..
+open City 2 3 N door
+open City 3 3 E door
+open City 2 4 E door
+open City 4 6 W door
+open City 7 3 E door
+person A Anna f hat,scarf
+person B Ben m
+person C Cora f hat,glasses
+person D Dan m hat,glasses,scarf
+person E Eli m hat,scarf
 person F Finn m
-silent V Vince m
-clue A notwith E
-clue A is beside s
-clue B is not border
-clue B is line row t
-clue C is not in F
-clue D offset A -1 *
-clue D is in A|E
-clue D is line col c
-clue E is col 1
-clue F dir E -1 0
-clue F others m 1
-extra A is line col s
-extra B is in F
-extra C is areacorner
-extra C is in B|C
-extra E is in A|C
-extra E is line row r
-extra F is in C
-solution A=1:6:3 B=1:3:4 C=1:7:7 D=1:5:5 E=1:2:1 F=1:1:2 V=1:4:6
+silent V Vicky f
+clue A is line row c
+clue B offset C * -1
+clue C others scarf 1
+clue D is col 3
+clue D only beside v
+clue E is in C|D
+clue E is front door
+clue F is row 1
+extra A is in D|F
+extra A is line col t
+extra B is line col e
+extra B is beside e
+extra C is line col m
+extra C is in E|F
+extra F is in B
+solution A=1:7:5 B=1:4:6 C=1:6:7 D=1:2:3 E=1:3:4 F=1:1:2 V=1:5:1
 ''',
   '''
 case cat-hard-017
@@ -11783,49 +11799,52 @@ solution A=1:1:2 B=1:6:6 C=1:5:4 D=1:2:7 E=1:3:3 F=1:4:1 V=1:7:5
 case cat-hard-021
 title The Merry Mouse in the Plaza
 setting paris
-area A Terrace
-area B Bakery
+area A Bakery
+area B Plaza
 area C Kiosk Corner
-area D Bookshop
-area E Plaza
-area F Bistro
+area D Boulevard
+area E Bistro
+area F Terrace
+kind v block counter
+kind q sit basket
+kind b sit bench
+kind k block kiosk
+kind o block hedge
+kind t sit tree
+kind c sit car
+kind y block long table
 kind h sit chair
 kind u block umbrella
-kind v block counter
-kind a block table
-kind k block kiosk
-kind d sit bookshelf
-kind e block statue
 grid Paris_Crossroads 7 7
-Au. A.. A.. Au. F.. F.. F..
-A.. A.. A.. A.. F.. F.. F..
-A.. A.. A.. Ah. Fh. F.. E..
-B.. A.. A.. Ah. Fa. Ee. E..
-B.. B.. B.. Bv1 C.. C.. E..
-B.. B.. B.. Bv1 C.. C.. E..
-B.. B.. Bh. Ba. Ck. D.. Dd.
+B.. B.. B.. E.. Ey4 Eh. C..
+Bb. B.. Bb. E.. Ey4 C.. C..
+F.. F.. F.. Fu. Co2 Co2 Ck.
+A.. A.. A.. C.. C.. C.. C..
+Aq. A.. A.. Av1 D.. Dc3 Dc3
+A.. A.. A.. Av1 D.. D.. D..
+A.. A.. A.. A.. D.. Dt. D..
 person A Anna f
-person B Bea f glasses
+person B Bea f scarf
 person C Cora f hat
-person D Dan m hat,scarf
-person E Eli m
-person F Faye f hat,glasses
-silent V Vlad m
-clue A is line row u
-clue B is beside k
-clue C dir A 1 -1
-clue C alonewith A
-clue D only on h
-clue D is row 3
-clue E is row 7
-clue E is beside h
-clue F is not border
-extra A is in D|F
-extra A is areacorner
-extra C is col 6
-extra F is in A|C
-extra F is in A
-solution A=1:1:7 B=1:6:5 C=1:2:6 D=1:3:4 E=1:7:2 F=1:4:3 V=1:5:1
+person D Dana f
+person E Eli m hat
+person F Faye f glasses
+silent V Viola f
+clue A alone
+clue B is beside y
+clue C is on b
+clue D dir C 0 1
+clue D is line row c
+clue E only beside k
+clue F dir D -1 -1
+clue F is col 1
+clue * count 0 on t
+extra A is in A|F
+extra A is in A|D
+extra B is row 1
+extra D is line row q
+extra F is in B|F
+solution A=1:7:2 B=1:1:4 C=1:2:3 D=1:5:5 E=1:4:7 F=1:3:1 V=1:6:6
 ''',
   '''
 case cat-hard-022
@@ -12152,59 +12171,60 @@ solution A=1:1:3 B=1:8:5 C=1:3:7 D=1:6:4 E=1:7:1 F=1:4:8 G=1:2:6 V=1:5:2
 ''',
   '''
 case cat-hard-028
-title The Old Cat Treat Bag in the Bank
+title The Old Cat Treat Bag in the Cafe
 setting city
-area A Bank
-area B Street
-area C Shop
-area D Square
-area E Park
+area A Shop
+area B Square
+area C Street
+area D Park
+area E Bank
 area F Cafe
-kind v block reception desk
-kind a sit car
-kind i block bin
-kind d block clothes rack
 kind s block shelf
-kind m block lamp
-kind h block hedge
+kind n sit bench
+kind u block bus
+kind i block bin
+kind w block flower bed
+kind v block reception desk
 kind t block table
 kind c sit chair
+kind k block counter
 grid City 8 8
-B.. B.. B.. Ba2 Ba2 F.. F.. F..
-Bi. B.. B.. C.. D.. F.. Fc. Ft.
-C.. C.. B.. C.. Dm. F.. F.. F..
-C.. C.. Cd3 C.. D.. F.. F.. F..
-C.. Cs. Cd3 C.. D.. F.. Fc. F..
-Av1 C.. E.. D.. Dm. F.. Ft. F..
-Av1 A.. E.. E.. E.. E.. Eh4 F..
-A.. A.. E.. E.. E.. E.. Eh4 Eh4
+Ev3 F.. F.. F.. F.. F.. F.. B..
+Ev3 Fk5 Fk5 F.. F.. F.. Bn. B..
+Et. E.. F.. F.. Fk4 As. A.. A..
+Ec. E.. E.. C.. Fk4 D.. D.. D..
+E.. E.. E.. C.. Ci. D.. D.. D..
+C.. C.. C.. Cu1 Ci. C.. D.. D..
+C.. C.. C.. Cu1 C.. C.. Dw2 Dw2
+C.. C.. C.. Cu1 C.. C.. D.. Dw2
 person A Anna f glasses,scarf
-person B Ben m
+person B Ben m hat,scarf
 person C Cora f
 person D Dana f hat
-person E Eli m scarf
+person E Eva f scarf
 person F Finn m
-person G Gina f hat
-silent V Vicky f
-clue A is col 7
-clue A is line row m
-clue B is beside c
-clue C is line col s
-clue D is row 5
-clue E offset B * -3
-clue E is line row h
-clue F is line col m
-clue G is in A
-clue * group m not border
-extra B is line row c
-extra B is not border
-extra C is in B
-extra D is line col t
-extra E is in A|E
-extra F is in D|E
-extra F is in A|D
-extra G is row 8
-solution A=1:3:7 B=1:2:6 C=1:1:2 D=1:5:8 E=1:7:3 F=1:4:5 G=1:8:1 V=1:6:4
+person G Gus m
+silent V Vanda f
+clue A is not beside u
+clue B is col 3
+clue C is beside i
+clue D with F
+clue E offset A 1 *
+clue F is on n
+clue G is line row k
+clue G is line col k
+clue * group hat border
+extra A is in C|F
+extra A is in A|C
+extra B is in C|E
+extra B is in C
+extra C is beside u
+extra D is in A|B
+extra D is in B
+extra E is line row u
+extra E is line row w
+extra G is in D|E
+solution A=1:6:6 B=1:8:3 C=1:5:4 D=1:1:8 E=1:7:5 F=1:2:7 G=1:3:2 V=1:4:1
 ''',
   '''
 case cat-hard-029
@@ -12441,61 +12461,59 @@ solution A=1:7:3 B=1:5:5 C=1:3:6 D=1:8:8 E=1:1:1 F=1:2:7 G=1:4:4 V=1:6:2
 case cat-hard-033
 title The Little Fish in the Bakery
 setting paris
-area A Kiosk Corner
-area B Terrace
-area C Boulevard
-area D Bistro
-area E Bakery
-area F Plaza
-area G Bookshop
-kind k block kiosk
-kind u block umbrella
-kind t sit tree
-kind y block long table
+area A Terrace
+area B Bakery
+area C Plaza
+area D Boulevard
+area E Bookshop
+area F Kiosk Corner
+area G Bistro
 kind h sit chair
-kind v block counter
-kind q sit basket
+kind x block corner counter
+kind s block shelf
 kind 1 block flower bed
-kind n sit long bench
-kind b sit bench
-kind d sit bookshelf
-kind j block service counter
-kind r sit armchair
+kind c sit car
+kind l block lamp
+kind 2 sit bookcase
+kind k block kiosk
+kind y block long table
 grid Paris_Crossroads 8 8
-F.. F.. D.. Dy1 E.. E.. E.. E..
-F.. F.. F.. Dy1 Dh. D.. E.. Eq.
-F13 F13 Fb. F.. F.. D.. Ev2 Ev2
-F.. F13 F.. F.. F.. D.. D.. D..
-F.. F.. F.. F.. Ak. A.. G.. G..
-Fn4 Fn4 Fn4 G.. G.. Gr. G.. G..
-C.. C.. G.. G.. Gd. Gj5 Gj5 G..
-C.. Ct. C.. B.. Bu. Gd. G.. G..
-person A Anna f scarf
-person B Bea f hat
-person C Cora f hat
-person D Dana f
-person E Eva f
-person F Faye f
-person G Gus m glasses
-silent V Victor m
-clue A is beside 1
-clue B is not beside k
-clue C dir G -1 -1
-clue C is line col j
-clue D others f 2
-clue D only beside y
-clue E is line row q
-clue F alonewith A
-clue F only beside b
-clue G is corner
-extra A is line col t
-extra B is line row d
-extra B is line row j
-extra C is in D
-extra E is areacorner
-extra F is line row 1
-extra G is in C|G
-solution A=1:5:2 B=1:7:1 C=1:4:7 D=1:1:3 E=1:2:6 F=1:3:4 G=1:8:8 V=1:6:5
+F.. F.. Fk. F.. D.. D.. D.. D..
+F.. F.. F.. F.. D.. D.. Dc3 Dc3
+E.. E.. F.. B.. B.. D.. D.. Dl.
+E.. Bs. B.. Bx1 Bx1 B.. D.. C..
+E24 Bh. B.. Bx1 B.. B.. B.. C..
+E24 B.. B.. A.. A.. A.. C.. C..
+Gy5 Gy5 A.. Ah. A.. C.. C.. C12
+G.. Gh. G.. Ah. A.. C.. C12 C12
+person A Anna f glasses
+person B Bea f
+person C Cora f hat,scarf
+person D Dan m glasses
+person E Eli m
+person F Faye f hat,scarf
+person G Gina f glasses,scarf
+silent V Vicky f
+clue A dir D 0 -1
+clue A is on h
+clue A others f 0
+clue B notwith D
+clue B is in F
+clue C is in B|E
+clue D is in F|G
+clue E is line col x
+clue F is row 4
+clue G is line col l
+clue * count 1 on c
+extra B is col 4
+extra C is in D|E
+extra C is areacorner
+extra D is beside h
+extra E is in A|F
+extra E is in A|B
+extra F is in C|D
+extra G is in D|F
+solution A=1:5:2 B=1:1:4 C=1:3:1 D=1:8:3 E=1:7:5 F=1:4:7 G=1:2:8 V=1:6:6
 ''',
   '''
 case cat-hard-034
@@ -12844,67 +12862,59 @@ solution A=1:8:3 B=1:1:2 C=1:3:4 D=1:7:7 E=1:4:6 F=1:2:8 G=1:6:5 V=1:5:1
 ''',
   '''
 case cat-hard-040
-title The Lost Sock in the Square
+title The Lost Sock in the Shop
 setting city
-area A Shop
+area A Park
 area B Street
 area C Cafe
-area D Park
-area E Square
-area F Bank
-kind d block clothes rack
-kind t block table
-kind s block shelf
-kind m block lamp
-kind c sit chair
+area D Shop
+area E Bank
+area F Square
 kind e sit tree
-kind j sit corner bench
+kind m block lamp
+kind t block table
+kind c sit chair
+kind s block shelf
 kind v block reception desk
+kind h block hedge
+kind i block bin
 grid City 8 8
-F.. F.. Fc. Ft. F.. B.. C.. Ct.
-Fv3 F.. F.. F.. F.. B.. D.. Cc.
-Fv3 F.. F.. F.. F.. B.. D.. D..
-F.. F.. F.. Fv4 Fv4 Bm. De. D..
-A.. A.. A.. A.. Bm. B.. D.. De.
-A.. A.. At. A.. E.. E.. Ej2 D..
-Ad1 Ad1 As. At. E.. E.. Ej2 Ej2
-A.. A.. A.. A.. A.. E.. E.. E..
-open City 1 6 E door
-open City 3 6 W door
-open City 1 7 S door
-open City 5 2 N door
-open City 5 4 E door
-open City 7 4 E door
-person A Adam m glasses,scarf
-person B Ben m hat,glasses
-person C Cora f glasses
-person D Dan m hat
+Ae. Ae. A.. A.. A.. A.. F.. F..
+A.. F.. Fh3 Fh3 A.. Fi. F.. F..
+F.. F.. C.. Fi. F.. F.. Fh2 Fh2
+Cc. C.. C.. F.. F.. D.. Fh2 F..
+Ct. C.. Cc. C.. C.. D.. D.. F..
+C.. C.. Ct. E.. E.. D.. Ds. D..
+C.. C.. E.. Ev1 E.. D.. B.. B..
+C.. E.. E.. Ev1 E.. D.. Ds. Bm.
+person A Adam m hat,scarf
+person B Ben m hat
+person C Cora f
+person D Dana f scarf
 person E Eli m
-person F Faye f hat
-person G Gina f
-silent V Vera f
-clue A with E
-clue A is row 4
-clue B is beside t
-clue B is border
-clue C alonewith D
-clue D is front door
-clue E others any 1
-clue F is line col v
-clue G is in D|E
-clue G is line row c
-clue * count 1 on c
-extra A is in B|F
-extra B is in A|C
-extra C is in B|E
-extra C is beside j
-extra D is areacorner
-extra D is line col m
-extra E is in D|F
-extra E is in E|F
-extra F is in A|D
-extra F is line row m
-solution A=1:4:2 B=1:8:4 C=1:6:6 D=1:7:5 E=1:1:3 F=1:5:1 G=1:2:7 V=1:3:8
+person F Finn m
+person G Gina f hat,glasses
+silent V Val m
+clue A is not beside h
+clue B is in B
+clue C notwith G
+clue C is in C
+clue D only beside s
+clue E is in B|C
+clue E offset C * -2
+clue F is beside h
+clue F is not beside i
+clue G is line row s
+clue G is line col c
+clue * count 1 on e
+extra A is in A
+extra A only on e
+extra C is beside c
+extra D is line col i
+extra E is in C|E
+extra F is line col h
+extra G is line row m
+solution A=1:1:1 B=1:7:7 C=1:5:4 D=1:6:6 E=1:4:2 F=1:2:8 G=1:8:3 V=1:3:5
 ''',
   '''
 case cat-hard-041
@@ -13145,68 +13155,61 @@ solution A=1:4:2 B=1:5:5 C=1:2:7 D=1:8:3 E=1:7:4 F=1:6:8 G=1:1:6 V=1:3:1
 case cat-hard-045
 title The Old Toy Bird in the Bistro
 setting paris
-area A Bistro
-area B Kiosk Corner
-area C Bookshop
-area D Bakery
-area E Boulevard
-area F Terrace
-area G Plaza
+area A Boulevard
+area B Bookshop
+area C Bakery
+area D Bistro
+area E Terrace
+area F Plaza
+area G Kiosk Corner
+kind t sit tree
+kind d sit bookshelf
+kind r sit armchair
+kind v block counter
 kind a block table
 kind h sit chair
-kind v block counter
+kind u block umbrella
+kind f block fountain
+kind e block statue
 kind k block kiosk
-kind d sit bookshelf
-kind w block display case
-kind t sit tree
-kind z sit corner bench
-kind b sit bench
+kind 1 block flower bed
 grid Paris_Crossroads 8 8
-Cd. C.. Et. E.. B.. B.. A.. A..
-Dh. D.. E.. B.. Bk. A.. A.. A..
-Da. D.. A.. Av1 Aa. Ah. A.. A..
-Dw2 Dw2 D.. Av1 A.. A.. A.. A..
-D.. D.. D.. A.. A.. A.. F.. F..
-Gb. D.. D.. F.. F.. F.. F.. Fh.
-G.. F.. F.. F.. Fz3 Fz3 Fh. F..
-G.. F.. F.. F.. Fz3 F.. F.. F..
-open Paris_Crossroads 1 2 S door
-open Paris_Crossroads 1 2 E door
-open Paris_Crossroads 2 6 W door
-open Paris_Crossroads 3 3 S door
-open Paris_Crossroads 5 6 S door
-open Paris_Crossroads 6 2 W door
-open Paris_Crossroads 6 3 E door
-person A Adam m glasses,scarf
-person B Bea f glasses
-person C Carl m hat
-person D Dan m scarf
-person E Eva f glasses
+F.. F.. F.. B.. B.. B.. B.. B..
+F.. F.. Ff. Bd. B.. Bd. B.. Br.
+F.. F.. Cv1 C.. B.. B.. G.. Br.
+F.. F.. Cv1 C.. B.. B.. G.. E..
+Fe. D.. D.. C.. G.. G.. G.. Eu.
+D.. D.. A.. G.. G.. Gk. G12 E..
+Dh. D.. A.. G.. G.. G12 G12 E..
+Da. At. A.. G.. G.. G.. G.. Eu.
+person A Anna f glasses,scarf
+person B Bea f glasses,scarf
+person C Carl m glasses,scarf
+person D Dana f glasses
+person E Eli m
 person F Faye f scarf
-person G Gus m glasses
-silent V Val m
-clue A diag F
-clue A is in B
-clue B is in C|F
-clue C is line col h
-clue D is col 2
-clue D with F
-clue D is front door
-clue E dir F 1 0
-clue E dir B -1 1
-clue E is col 8
-clue F others glasses 1
-clue G is border
-clue G is not on h
-extra A is line row d
-extra B only on z
-extra B is col 5
-extra C is in A|C
-extra C is in A|F
-extra F is line col t
-extra F is in B|D
-extra G is in D|F
-solution A=1:1:6 B=1:8:5 C=1:3:7 D=1:6:2 E=1:7:8 F=1:4:3 G=1:5:1 V=1:2:4
+person G Gina f hat,scarf
+silent V Vanda f
+clue A is border
+clue B dir C 1 0
+clue B is line col d
+clue C is line row v
+clue C is not border
+clue D is in D|E
+clue E dir D 0 -1
+clue E is col 5
+clue E only beside 1
+clue F is beside k
+clue F alonewith E
+clue G is line col f
+extra A is col 7
+extra B is col 4
+extra C is line row r
+extra D is in C|E
+extra D is line row 1
+extra G is in A|C
+extra G is areacorner
+solution A=1:1:7 B=1:4:4 C=1:3:2 D=1:6:8 E=1:7:5 F=1:5:6 G=1:8:3 V=1:2:1
 ''',
   '''
 case cat-hard-046
@@ -13334,60 +13337,60 @@ solution A=1:1:8 B=1:7:5 C=1:6:4 D=1:4:1 E=1:5:6 F=1:8:2 G=1:3:3 V=1:2:7
 ''',
   '''
 case cat-hard-048
-title The Tiny Cat Treat Bag in the Roofs
+title The Tiny Cat Treat Bag in the Bakery
 setting rooftops
 area A Roofs
-area B Back Yard
-area C Alley
-area D Attic
-area E Bakery
-area F Fire Escape
+area B Fire Escape
+area C Back Yard
+area D Alley
+area E Attic
+area F Bakery
 kind a block chimney
-kind f block bicycle
-kind e sit steps
-kind p block bin
-kind q sit barrel
-kind m sit bookcase
-kind x block display case
-kind v sit basket
-kind b block plant
+kind h sit long bench
+kind j sit crate
 kind g block planter
+kind k sit cardboard box
+kind p block bin
+kind m sit bookcase
+kind w block counter
+kind x block long table
+kind t sit chair
 grid Rooftops 8 8
-C.. C.. C.. C.. F.. F.. F.. F..
-C.. Cq. C.. C.. F.. F.. F.. F..
-C.. Cp. C.. Cq. Fg4 Fg4 Fb. F..
-Ce1 C.. C.. C.. C.. F.. Fb. F..
-Ce1 Cp. C.. Ex3 Ex3 E.. F.. F..
-Ce1 C.. A.. E.. E.. Bf. B.. B..
-Aa. A.. A.. E.. E.. Bf. D.. D..
-A.. E.. E.. E.. Ev. B.. Dm2 Dm2
-person A Adam m hat,scarf
-person B Bea f hat
+C.. C.. B.. Bh1 Bh1 Bh1 B.. B..
+C.. Cj. A.. Aa. B.. B.. B.. Dg2
+F.. F.. F.. A.. A.. D.. B.. Dg2
+F.. Fx6 F.. F.. F.. D.. D.. Dk.
+Ft. Fx6 F.. D.. D.. Dp. Dk. D..
+Fw5 F.. F.. D.. D.. D.. D.. D..
+Fw5 D.. D.. D.. Dg3 Dg3 E.. E..
+F.. D.. D.. D.. D.. D.. Em4 Em4
+person A Adam m scarf
+person B Bea f hat,glasses
 person C Cora f
-person D Dana f glasses
-person E Eli m
-person F Faye f scarf
-person G Gina f hat,glasses
-silent V Vanda f
-clue A is row 3
-clue B is beside m
-clue C is line row b
-clue C is not beside e
-clue D dir C 0 1
-clue D is not border
-clue E is line col e
-clue F others m 0
-clue F is line row q
-clue G is line col x
-clue * count 1 on q
-extra A is in C|E
-extra C is in C|D
-extra D only beside b
-extra E is in C
-extra F is in D|F
-extra G is in E
-extra G is line row e
-solution A=1:3:4 B=1:7:8 C=1:4:3 D=1:5:7 E=1:1:1 F=1:2:6 G=1:6:5 V=1:8:2
+person D Dana f hat
+person E Eli m scarf
+person F Faye f glasses
+person G Gina f
+silent V Victor m
+clue A is line row h
+clue A is col 7
+clue B is in B
+clue B dir C 0 -1
+clue C is in E|F
+clue D only beside w
+clue E is row 6
+clue F is line row g
+clue G others hat 1
+clue G is row 3
+extra B is line row a
+extra C is in C|E
+extra C is line col g
+extra D is beside x
+extra E is in B|F
+extra F is in C|D
+extra F is in D
+extra G is in F
+solution A=1:1:7 B=1:2:5 C=1:8:8 D=1:5:1 E=1:6:3 F=1:7:4 G=1:3:2 V=1:4:6
 ''',
   '''
 case cat-hard-049
@@ -13568,57 +13571,53 @@ solution A=1:1:3 B=2:4:3 C=2:2:1 D=2:3:4 E=1:2:4 F=1:3:2 G=1:4:1 V=2:1:2
 case cat-hard-052
 title The Stray Kitten in the Park
 setting city
-area A Cafe
-area B Square
+area A Street
+area B Bank
 area C Park
-area D Bank
-area E Shop
-area F Street
-kind t block table
+area D Cafe
+area E Square
+area F Shop
+kind a sit car
+kind v block reception desk
+kind h block hedge
+kind o block long table
 kind c sit chair
 kind e sit tree
-kind v block reception desk
-kind y block display case
-kind m block lamp
+kind s block shelf
 grid Old_Town 4 4
-Ce. C.. C.. A..
-C.. Ce. Ac. At.
-C.. B.. Be. B..
-Be. B.. B.. B..
+Ch3 Ch3 C.. C..
+Bv2 Bv2 C.. Aa1
+B.. B.. A.. Aa1
+A.. A.. A.. A..
 grid New_Town 4 4
-E.. Ey2 Ey2 E..
-D.. D.. E.. E..
-D.. D.. D.. Dv1
-D.. Fm. F.. Dv1
+E.. E.. Ee. F..
+E.. Do4 Fs. F..
+D.. Do4 F.. Fs.
+D.. Dc. D.. F..
 person A Adam m
 person B Ben m
-person C Cora f
-person D Dan m
-person E Eva f
-person F Faye f
-person G Gus m
-silent V Vlad m
-clue A is in B|D
-clue A others f 0
-clue B alonewith E
-clue C notwith A
-clue D is in C|F
-clue D samepos C
-clue E is line row e
-clue E is line row t
-clue F dir G 0 -1
-clue G dir D -1 0
-extra A is not border
-extra B is in B|C
-extra B is in C
-extra C is beside e
-extra C is in A|B
-extra D is col 3
-extra F is in A|E
-extra F is in B|E
-extra G is in E
-extra G is line col v
-solution A=2:3:2 B=1:1:2 C=1:4:3 D=2:4:3 E=1:2:1 F=2:1:1 G=2:2:4 V=1:3:4
+person C Carl m
+person D Dana f
+person E Eli m
+person F Finn m
+person G Gina f
+silent V Viola f
+clue A is in A|B
+clue B dir A 0 1
+clue C is on c
+clue D dir B 1 -1
+clue E is row 1
+clue F is line col e
+clue G offset A * 1
+clue G is in B
+extra A is line col v
+extra A is border
+extra B is in C|F
+extra B is in A|C
+extra D is line row v
+extra E is corner
+extra E is line row e
+solution A=1:4:1 B=1:1:4 C=2:4:2 D=1:2:3 E=2:1:1 F=2:3:3 G=1:3:2 V=2:2:4
 ''',
   '''
 case cat-hard-053
@@ -13854,15 +13853,15 @@ area F Terrace
 kind y block long table
 kind h sit chair
 kind f block fountain
-kind w block display case
+kind v block counter
 kind k block kiosk
 kind c sit car
 kind u block umbrella
 grid Left_Bank 4 4
 Bf. B.. A.. A..
 C.. B.. B.. Ah.
-C.. Cw2 A.. Ay1
-C.. Cw2 A.. Ay1
+C.. Cv2 A.. Ay1
+C.. Cv2 A.. Ay1
 grid Right_Bank 4 4
 E.. E.. Ec3 Ec3
 D.. F.. F.. E..
@@ -14014,7 +14013,7 @@ kind b block plant
 kind a block chimney
 kind l sit wardrobe
 kind p block bin
-kind x block display case
+kind w block counter
 kind k sit cardboard box
 grid Roofs 4 4
 A.. A.. A.. Ab.
@@ -14025,7 +14024,7 @@ grid Street 4 4
 D.. Dp. D.. D..
 D.. D.. Dp. E..
 F.. E.. E.. E..
-F.. Fk. Ex2 Ex2
+F.. Fk. Ew2 Ew2
 person A Adam m
 person B Ben m
 person C Carl m
@@ -14036,7 +14035,7 @@ person G Gina f
 silent V Vanda f
 clue A is on k
 clue B is col 2
-clue C is beside x
+clue C is beside w
 clue D others f 0
 clue E offset C * -3
 clue F is in A|E
@@ -14223,57 +14222,55 @@ solution A=1:1:1 B=2:4:2 C=1:4:3 D=2:3:4 E=2:2:3 F=1:3:4 G=1:2:2 V=2:1:1
 case cat-hard-064
 title The Little Ball of Wool in the Bank
 setting city
-area A Bank
-area B Shop
-area C Street
-area D Cafe
-area E Park
-area F Square
-kind v block reception desk
-kind s block shelf
-kind m block lamp
+area A Street
+area B Cafe
+area C Square
+area D Bank
+area E Shop
+area F Park
+kind a sit car
 kind o block long table
 kind c sit chair
-kind h block hedge
-kind n sit bench
+kind i block bin
+kind v block reception desk
+kind s block shelf
+kind e sit tree
 grid Old_Town 4 4
-C.. C.. C.. C..
-Cm. C.. Cm. C..
-B.. Bs. B.. A..
-A.. A.. Av1 Av1
+Ci. B.. A.. A..
+C.. Bc. A.. A..
+C.. Bo2 A.. Aa1
+B.. Bo2 B.. Aa1
 grid New_Town 4 4
-E.. Eh3 Eh3 F..
-E.. E.. F.. F..
-E.. F.. F.. Fn.
-D.. Dc. Do2 Do2
-open Old_Town 3 4 N door
-open New_Town 4 1 N door
-open New_Town 4 4 N door
+Fe. Es. E.. E..
+F.. Fe. D.. D..
+F.. F.. D.. D..
+F.. Dv3 Dv3 D..
 person A Adam m
 person B Bea f
 person C Carl m
 person D Dana f
-person E Eli m
-person F Finn m
-person G Gina f
-silent V Vlad m
-clue A is on c
-clue B is in C|D
-clue C diag F
-clue C only beside v
-clue D is line col o
-clue D is corner
-clue E others f 1
-clue E dir C 0 -1
-clue F others m 0
-clue G is front door
-extra B is grid Old_Town
-extra B is beside m
-extra E is in B|C
-extra F is in B|E
-extra F is in B|D
-extra G is col 1
-solution A=2:4:2 B=1:2:4 C=1:4:2 D=2:1:4 E=1:1:1 F=1:3:3 G=2:3:1 V=2:2:3
+person E Eva f
+person F Faye f
+person G Gus m
+silent V Vince m
+clue A others m 1
+clue B is line col s
+clue C dir B 1 0
+clue C with D
+clue D is border
+clue E offset F 1 *
+clue F only beside i
+clue G is not beside c
+extra A is areacorner
+extra A is in B|C
+extra C is in D|E
+extra D is in D|F
+extra D is in D
+extra E is in A|E
+extra E is in A|B
+extra G is line row a
+extra G only beside o
+solution A=1:1:2 B=2:2:2 C=2:3:3 D=2:4:4 E=1:3:4 F=1:2:1 G=1:4:3 V=2:1:1
 ''',
   '''
 case cat-hard-065
@@ -14486,50 +14483,46 @@ solution A=1:3:1 B=1:4:2 C=1:1:5 D=1:2:8 E=1:6:6 V=1:5:7
 case cat-hard-069
 title The Little Sardine Tin in the Bookshop
 setting paris
-area A Bistro
-area B Kiosk Corner
-area C Bookshop
-area D Plaza
-area E Terrace
-area F Boulevard
-kind y block long table
-kind h sit chair
-kind k block kiosk
-kind 1 block flower bed
+area A Terrace
+area B Bookshop
+area C Bakery
+area D Boulevard
+area E Plaza
+area F Kiosk Corner
+kind n sit long bench
+kind 2 sit bookcase
+kind v block counter
+kind c sit car
 kind b sit bench
-kind d sit bookshelf
-kind u block umbrella
-kind t sit tree
+kind k block kiosk
 grid Paris_Crossroads 6 8
-Cd. Cd. C.. C.. C.. Ay1 A.. A..
-D.. Db. C.. B.. B.. Ay1 Ah. A..
-F.. B.. B.. B.. B.. A.. A.. A..
-Ft. Bb. B.. B.. B.. A.. A.. A..
-F.. F.. B.. B12 Bk. A.. Eu. E..
-F.. Ft. B12 B12 B.. B.. E.. E..
+Fk. F.. E.. En5 E.. E.. E.. E..
+F.. F.. D.. En5 E.. E.. A.. A..
+F.. F.. Dc4 En5 E.. E.. A.. A..
+D.. D.. Dc4 D.. E.. Eb. A.. A..
+B.. B22 D.. Cv3 C.. An1 An1 An1
+B.. B22 C.. Cv3 C.. C.. A.. A..
 person A Anna f glasses
 person B Ben m
-person C Carl m scarf
+person C Cora f glasses
 person D Dan m
-person E Eva f hat,glasses
-silent V Vicky f
-clue A is not beside k
-clue B offset C * 3
-clue B with A
-clue C is line row u
-clue D is row 6
-clue E offset D * 3
-clue * group f border
-clue * count 2 on t
-extra A is in A|B
-extra A is in A
-extra B is row 3
-extra C is in B|E
-extra D is areacorner
-extra D is in E|F
-extra E is in A|C
-extra E is in C
-solution A=1:2:8 B=1:3:6 C=1:5:3 D=1:6:2 E=1:1:5 V=1:4:1
+person E Eva f glasses,scarf
+silent V Victor m
+clue A dir C -1 1
+clue A is not border
+clue A is row 2
+clue B is col 7
+clue C is line row n
+clue C is beside v
+clue D is in B|D
+clue D is in B|C
+clue D is not beside 2
+clue E only beside n
+extra B is in A|C
+extra B is line col n
+extra E is in A|B
+extra E is col 8
+solution A=1:2:6 B=1:3:7 C=1:5:5 D=1:6:2 E=1:4:8 V=1:1:4
 ''',
   '''
 case cat-hard-070
@@ -14623,46 +14616,44 @@ solution A=1:1:2 B=1:3:3 C=1:4:7 D=1:6:6 E=1:5:4 V=1:2:5
 case cat-hard-072
 title The Quiet Kitten in the Roofs
 setting rooftops
-area A Fire Escape
-area B Back Yard
-area C Attic
-area D Bakery
-area E Alley
-area F Roofs
-kind g block planter
-kind f block bicycle
-kind p block bin
-kind m sit bookcase
-kind y block corner counter
+area A Alley
+area B Roofs
+area C Fire Escape
+area D Attic
+area E Bakery
+area F Back Yard
+kind q sit barrel
 kind a block chimney
-kind e sit steps
+kind b block plant
+kind o sit window seat
+kind j sit crate
+kind y block corner counter
 grid Rooftops 6 8
-F.. F.. Fe5 Fe5 Fe5 Fa. F.. F..
-B.. F.. F.. F.. Eg4 Eg4 E.. F..
-Bp. B.. B.. F.. A.. A.. E.. A..
-D.. D.. D.. D.. A.. A.. A.. Ag1
-C.. Cm2 C.. Dy3 Dy3 A.. Af. Ag1
-C.. Cm2 C.. C.. Dy3 D.. A.. A..
-person A Adam m hat
-person B Ben m glasses
+D.. D.. Fj. F.. F.. F.. F.. E..
+D.. Do1 B.. F.. C.. F.. Fj. E..
+D.. Do1 Ba. B.. C.. E.. E.. Ey2
+Dj. B.. Ba. B.. Cb. C.. Ey2 Ey2
+D.. B.. B.. Bb. B.. B.. B.. E..
+B.. B.. Aq. A.. A.. Bb. E.. E..
+person A Anna f hat,scarf
+person B Ben m glasses,scarf
 person C Cora f hat
-person D Dana f glasses,scarf
-person E Eva f hat,scarf
-silent V Vicky f
-clue A is col 3
-clue B is in C|E
-clue C offset E -3 *
-clue C is in B|E
-clue D is in A|C
-clue D is in B|C
-clue E is beside f
-clue * count 0 on m
-extra A is in F
-extra B is in A|E
-extra C is line row g
-extra D is line col e
-extra E is line row m
-solution A=1:1:3 B=1:3:7 C=1:2:1 D=1:6:4 E=1:5:6 V=1:4:5
+person D Dana f hat,glasses
+person E Eva f
+silent V Vanda f
+clue A only beside b
+clue B is in E|F
+clue B alone
+clue C is on j
+clue D only on o
+clue D is row 2
+clue E is line col y
+clue E others f 1
+extra A is row 4
+extra B is in D|E
+extra C is in C|F
+extra E is areacorner
+solution A=1:4:4 B=1:6:8 C=1:1:3 D=1:2:2 E=1:5:7 V=1:3:1
 ''',
   '''
 case cat-hard-073
@@ -14806,49 +14797,45 @@ solution A=1:5:1 B=1:3:3 C=1:2:5 D=1:1:7 E=1:4:6 V=1:6:8
 ''',
   '''
 case cat-hard-076
-title The Old Collar Bell in the Shop
+title The Old Collar Bell in the Square
 setting city
 area A Park
-area B Square
-area C Cafe
-area D Shop
-area E Street
-area F Bank
+area B Street
+area C Bank
+area D Cafe
+area E Square
+area F Shop
 kind e sit tree
-kind o block long table
-kind c sit chair
-kind d block clothes rack
-kind m block lamp
 kind u block bus
-kind l sit long bench
+kind m block lamp
 kind v block reception desk
+kind t block table
+kind c sit chair
+kind k block counter
+kind s block shelf
+kind d block clothes rack
 grid City 6 8
-F.. A.. Ae. E.. E.. El4 E.. Em.
-F.. Fv5 Dd2 E.. E.. El4 E.. E..
-F.. Fv5 Dd2 D.. E.. El4 E.. E..
-C.. C.. D.. Eu3 Eu3 Eu3 E.. E..
-Co1 Cc. C.. C.. E.. B.. Be. B..
-Co1 C.. C.. C.. E.. Em. E.. B..
-person A Adam m hat,scarf
-person B Ben m scarf
-person C Cora f scarf
-person D Dana f hat
-person E Eva f
+D.. D.. Dk3 B.. Bm. B.. B.. B..
+D.. F.. Dk3 F.. Bu1 Bu1 Bu1 B..
+F.. F.. F.. Fd4 Ae. A.. B.. B..
+F.. F.. F.. Fd4 C.. C.. C.. B..
+F.. Fs. C.. Ct. Cc. C.. C.. Cv2
+F.. F.. C.. Ee. E.. C.. C.. Cv2
+person A Anna f
+person B Ben m hat,scarf
+person C Carl m scarf
+person D Dana f
+person E Eli m glasses
 silent V Val m
-clue A is line row m
-clue A is line col c
-clue B is in B|F
-clue C is line row d
-clue C only beside d
-clue D is corner
-clue E offset D 1 *
-clue * count 0 on e
-clue * count 1 on l
-extra B is in B|C
-extra B is row 5
-extra E is in A|E
-extra E is in E
-solution A=1:6:2 B=1:5:8 C=1:3:4 D=1:1:1 E=1:2:6 V=1:4:7
+clue A offset D * -1
+clue A only beside t
+clue B is beside v
+clue C is beside e
+clue D is in E|F
+clue E is col 1
+extra D only beside d
+extra E is in D
+solution A=1:5:3 B=1:6:7 C=1:3:6 D=1:2:4 E=1:1:1 V=1:4:2
 ''',
   '''
 case cat-hard-077
@@ -15049,52 +15036,50 @@ solution A=1:1:3 B=1:4:7 C=1:3:8 D=1:5:1 E=1:6:2 V=1:2:4
 ''',
   '''
 case cat-hard-081
-title The Silent Mouse in the Plaza
+title The Silent Mouse in the Terrace
 setting paris
-area A Bakery
-area B Bookshop
-area C Boulevard
-area D Bistro
-area E Kiosk Corner
-area F Plaza
-kind v block counter
-kind d sit bookshelf
-kind r sit armchair
+area A Terrace
+area B Plaza
+area C Kiosk Corner
+area D Boulevard
+area E Bistro
+area F Bookshop
+kind h sit chair
+kind f block fountain
+kind k block kiosk
+kind o block hedge
+kind c sit car
+kind m block bus
+kind l block lamp
 kind t sit tree
 kind y block long table
-kind h sit chair
-kind k block kiosk
-kind z sit corner bench
-kind b sit bench
+kind d sit bookshelf
 grid Paris_Crossroads 6 8
-Ek. E.. E.. E.. A.. Av1 A.. A..
-D.. D.. D.. B.. A.. Av1 A.. C..
-Dh. D.. F.. B.. B.. B.. B.. C..
-Dy2 Dy2 F.. Fb. B.. B.. C.. Ct.
-F.. F.. F.. Fz3 B.. Br. Bd. C..
-F.. F.. Fz3 Fz3 B.. Bd. B.. C..
-person A Anna f hat,scarf
-person B Ben m hat,scarf
-person C Cora f hat,glasses
+Fd. F.. D.. D.. Eh. Ey4 E.. E..
+D.. Dc2 D.. D.. D.. Ey4 E.. E..
+D.. Dc2 D.. Dl. D.. D.. C.. B..
+Dt. D.. D.. D.. Co1 C.. C.. Bf.
+Dm3 Dm3 Dm3 D.. Co1 Ck. C.. B..
+D.. D.. A.. A.. A.. Ah. C.. C..
+person A Adam m
+person B Bea f
+person C Cora f glasses
 person D Dan m
 person E Eli m hat
-silent V Vicky f
-clue A is col 1
-clue B offset C * 1
-clue C is line col v
-clue D dir A -1 0
-clue D is in F
-clue D is line col y
-clue E with C
-clue * group scarf border
-extra A is in E|F
-extra B is in A|D
-extra B is row 1
-extra C is not border
-extra C is line col r
-extra E is line row h
-extra E is in B|C
-solution A=1:6:1 B=1:1:7 C=1:4:6 D=1:5:2 E=1:3:4 V=1:2:5
+silent V Vlad m
+clue A notwith E
+clue B is beside l
+clue B with A
+clue C only beside t
+clue D is beside y
+clue D is line row c
+clue E dir B 0 -1
+extra A is in D
+extra A is line row o
+extra B is line row l
+extra E is row 6
+extra E is in A|F
+solution A=1:5:4 B=1:3:5 C=1:4:2 D=1:2:7 E=1:6:3 V=1:1:8
 ''',
   '''
 case cat-hard-082
@@ -15189,51 +15174,49 @@ solution A=1:1:3 B=1:3:5 C=1:6:2 D=1:4:7 E=1:5:8 V=1:2:4
 ''',
   '''
 case cat-hard-084
-title The Curious Ball of Wool in the Bakery
+title The Curious Ball of Wool in the Roofs
 setting rooftops
-area A Back Yard
-area B Attic
-area C Bakery
-area D Alley
-area E Fire Escape
-area F Roofs
+area A Roofs
+area B Bakery
+area C Alley
+area D Back Yard
+area E Attic
+area F Fire Escape
+kind a block chimney
+kind y block corner counter
+kind e sit steps
+kind k sit cardboard box
+kind p block bin
 kind z block hedge
 kind f block bicycle
-kind i sit trunk
-kind w block counter
-kind q sit barrel
-kind j sit crate
-kind b block plant
-kind a block chimney
 grid Rooftops 6 8
-B.. B.. Bi. A.. Af. F.. F.. Fa.
-E.. E.. Dq. Az1 Az1 A.. F.. Fa.
-E.. Dj. Dj. A.. A.. A.. A.. F..
-Eb. Eb. D.. D.. D.. A.. A.. C..
-E.. D.. D.. D.. A.. A.. C.. C..
-D.. D.. Dq. D.. C.. C.. Cw2 Cw2
-person A Anna f
-person B Bea f hat,glasses
-person C Cora f
-person D Dan m
-person E Eli m
-silent V Vera f
-clue A is row 6
-clue A is beside q
-clue B dir E -1 0
-clue B is in C|D
-clue C dir D 1 1
-clue C is beside z
-clue D others f 1
-clue E is in A|F
-clue * count 0 on q
-extra B is in C
-extra C is line row a
-extra D is in A|C
-extra D is in A|B
-extra E is in A
-extra E is row 5
-solution A=1:6:2 B=1:4:8 C=1:2:6 D=1:1:4 E=1:5:5 V=1:3:3
+B.. B.. D.. D.. F.. F.. F.. Ff.
+B.. B.. D.. Dz3 Dz3 C.. C.. C..
+B.. D.. D.. C.. C.. C.. A.. Aa.
+B.. B.. B.. C.. C.. Cp. A.. A..
+By1 By1 Ce2 Ce2 Ce2 A.. A.. A..
+By1 C.. Ck. C.. E.. Ek. Aa. A..
+person A Anna f scarf
+person B Bea f hat
+person C Cora f hat,scarf
+person D Dana f
+person E Eva f hat,glasses
+silent V Viola f
+clue A is in A|C
+clue B dir D 1 1
+clue C others f 1
+clue C offset B -1 *
+clue C is line col z
+clue D only beside y
+clue D is border
+clue E is col 8
+clue * count 0 on k
+extra A is beside a
+extra A is line row a
+extra B is in E|F
+extra B is in E
+extra E is areacorner
+solution A=1:3:7 B=1:6:5 C=1:5:4 D=1:4:1 E=1:2:8 V=1:1:2
 ''',
   '''
 case cat-hard-085
@@ -15410,54 +15393,60 @@ solution A=1:6:4 B=1:1:3 C=1:8:7 D=1:7:8 E=1:2:1 F=1:5:6 G=1:4:5 V=1:3:2
 case cat-hard-088
 title The Precious Cat Treat Bag in the Cafe
 setting city
-area A Square
-area B Street
-area C Park
-area D Bank
-area E Shop
-area F Cafe
-kind j sit corner bench
-kind n sit bench
-kind u block bus
-kind e sit tree
-kind v block reception desk
-kind d block clothes rack
+area A Cafe
+area B Bank
+area C Shop
+area D Square
+area E Park
+area F Street
 kind t block table
 kind c sit chair
+kind v block reception desk
+kind s block shelf
+kind q block service counter
+kind u block bus
+kind e sit tree
+kind a sit car
+kind h block hedge
+kind i block bin
 grid City 8 8
-D.. D.. Ed4 Ed4 F.. Ft. Fc. ---
-Dv3 D.. E.. E.. F.. Et. F.. C..
-Dv3 E.. E.. E.. E.. E.. E.. Ce.
-E.. E.. Ed5 Et. A.. A.. A.. C..
-E.. E.. Ed5 E.. A.. A.. A.. A..
-B.. B.. E.. Aj1 Aj1 A.. A.. A..
-B.. B.. B.. B.. Aj1 A.. A.. A..
---- B.. B.. Bu2 Bu2 Bu2 An. An.
+Du3 D.. Fa4 Fa4 F.. F.. --- ---
+Du3 D.. C.. F.. F.. F.. F.. ---
+Du3 D.. Cq2 C.. F.. F.. F.. F..
+D.. D.. Cq2 C.. At. F.. F.. Ee.
+Bv1 B.. Cs. C.. Ac. F.. Fi. E..
+Bv1 B.. C.. C.. A.. F.. Fh5 F..
+Bc. B.. C.. C.. A.. Fh5 Fh5 F..
+B.. B.. C.. C.. A.. F.. F.. ---
 person A Anna f
 person B Bea f
-person C Carl m
+person C Cora f
 person D Dan m
 person E Eli m
 person F Faye f
 person G Gus m
-silent V Vince m
-clue A is beside u
-clue B is in B|E
-clue C diag G
-clue C with B
-clue D dir C 1 1
-clue D is line row d
-clue E notwith D
-clue E is on n
-clue F is line col j
-clue G is in A|F
-extra B is line row v
-extra B is line row e
-extra C is in C|E
-extra D is line row t
-extra F is in C|F
-extra G is col 6
-solution A=1:7:4 B=1:3:2 C=1:2:3 D=1:4:8 E=1:8:7 F=1:1:5 G=1:5:6 V=1:6:1
+silent V Vanda f
+clue A is row 7
+clue B dir E 1 0
+clue C is in A
+clue C offset A * 1
+clue D only beside h
+clue D is line col e
+clue E is in D
+clue F is not beside u
+clue F is line col c
+clue G is border
+extra A is in C|F
+extra A is line col a
+extra B is in F
+extra B is line row t
+extra C is line row v
+extra E is beside u
+extra E is line row u
+extra F is in B|F
+extra G is in A|F
+extra G is line col h
+solution A=1:7:4 B=1:4:7 C=1:5:5 D=1:6:8 E=1:3:2 F=1:8:1 G=1:1:6 V=1:2:3
 ''',
   '''
 case cat-hard-089
@@ -15696,60 +15685,57 @@ solution A=1:3:5 B=1:7:8 C=1:1:7 D=1:6:1 E=1:5:2 F=1:8:4 G=1:4:3 V=1:2:6
 case cat-hard-093
 title The Treasured Fish in the Bakery
 setting paris
-area A Terrace
+area A Plaza
 area B Bakery
-area C Bistro
-area D Bookshop
-area E Kiosk Corner
-area F Boulevard
-area G Plaza
-kind 0 block planter
+area C Kiosk Corner
+area D Boulevard
+area E Bistro
+area F Bookshop
+area G Terrace
+kind 1 block flower bed
 kind x block corner counter
-kind h sit chair
-kind a block table
-kind d sit bookshelf
 kind k block kiosk
-kind o block hedge
-kind c sit car
-kind n sit long bench
+kind m block bus
+kind y block long table
+kind h sit chair
+kind d sit bookshelf
 grid Paris_Crossroads 8 8
-Fc5 Fc5 F.. F.. E.. B.. B.. B..
-F.. Eo4 Eo4 E.. E.. B.. B.. Bh.
-E.. Ek. E.. E.. Bx3 Bx3 B.. B..
-E.. E.. E.. C.. Ch. Bx3 B.. B..
-E.. Dd. D.. D.. Ca. B.. Bx2 Bx2
-A01 D.. G.. G.. G.. B.. Bx2 B..
-A01 A.. Gn6 Gn6 Gn6 B.. B.. ---
---- A.. G.. G.. G.. G.. --- ---
+D.. D.. C.. C.. C.. C.. --- ---
+D.. D.. D.. B.. B.. Ck. C.. ---
+Dm3 Dm3 Dm3 B.. B.. C.. A.. A..
+D.. D.. Bx2 Bx2 B.. A.. A11 A11
+Eh. Ey4 Ey4 Bx2 B.. A.. A11 A..
+E.. E.. E.. E.. G.. G.. Gh. G..
+Fd. F.. F.. G.. G.. G.. G.. G..
+F.. F.. Fd. G.. G.. G.. Gh. ---
 person A Adam m
-person B Bea f
-person C Cora f
+person B Ben m
+person C Carl m
 person D Dan m
-person E Eli m
+person E Eva f
 person F Finn m
-person G Gus m
-silent V Vicky f
-clue A only beside n
-clue B is not beside k
-clue C is in F|G
-clue C offset E * -1
-clue D dir E -1 0
-clue D is beside x
-clue D is border
-clue E is line col n
-clue F is in C|E
-clue F dir A -1 1
-clue G is row 6
-extra A is col 4
-extra B is in B
-extra B is corner
-extra C only on c
-extra E is line row x
-extra E is in D|E
-extra F is in E
-extra G is in B|G
-extra G is in B|D
-solution A=1:8:4 B=1:7:7 C=1:1:2 D=1:4:8 E=1:5:3 F=1:2:5 G=1:6:6 V=1:3:1
+person G Gina f
+silent V Viola f
+clue A is row 3
+clue B is border
+clue B is col 5
+clue C is line row d
+clue D is col 7
+clue E is in B|D
+clue F is corner
+clue G alonewith F
+extra A is beside 1
+extra C is line col m
+extra C is areacorner
+extra D is in D|G
+extra D only on h
+extra E is line row k
+extra E is in B|F
+extra F is in C|D
+extra F is line col h
+extra G is in D|E
+extra G is in A|D
+solution A=1:3:8 B=1:8:5 C=1:7:3 D=1:6:7 E=1:2:4 F=1:1:1 G=1:4:2 V=1:5:6
 ''',
   '''
 case cat-hard-094
@@ -16111,50 +16097,46 @@ area F Cafe
 kind e sit tree
 kind w block flower bed
 kind i block bin
-kind s block shelf
-kind b sit bookcase
-kind a sit car
+kind d block clothes rack
+kind m block lamp
 kind v block reception desk
-kind t block table
+kind o block long table
 kind c sit chair
 grid City 8 8
-Da3 D.. D.. D.. B.. B.. B.. B..
-Da3 D.. Di. D.. B.. B.. B.. Be.
-D.. D.. D.. B.. B.. B.. B.. F..
-D.. E.. E.. E.. B.. B.. Bi. F..
-D.. Ev4 Ev4 C.. C.. B.. B.. F..
-D.. C.. Cb2 C.. C.. B.. Ft. Fc.
---- Cs. Cb2 C.. B.. Bw1 Bw1 ---
+D.. D.. D.. D.. B.. B.. B.. B..
+D.. Dm. D.. D.. B.. B.. B.. Be.
+D.. D.. D.. B.. B.. B.. B.. Fc.
+D.. E.. E.. E.. B.. B.. Bi. Fo4
+Dm. Ev3 Ev3 C.. C.. B.. B.. Fo4
+D.. C.. C.. C.. C.. B.. F.. F..
+--- Cd2 Cd2 C.. B.. Bw1 Bw1 ---
 --- --- A.. Ae. B.. Bw1 --- ---
-open City 6 8 E window
-open City 7 2 W window
 person A Adam m
 person B Ben m
-person C Cora f
-person D Dan m
-person E Eli m
+person C Carl m
+person D Dana f
+person E Eva f
 person F Finn m
 person G Gina f
-silent V Vlad m
-clue A is col 2
-clue B is line row s
-clue B is areacorner
-clue C dir F -1 0
-clue C is front window
-clue D is border
-clue D is line row e
-clue E is row 3
-clue F others f 1
-clue G is beside i
-extra A is in C|E
-extra D is in A|D
-extra E is in A|B
-extra E is line col w
-extra F only beside w
-extra F is line row w
-extra G is in B
-extra G is line col i
-solution A=1:4:2 B=1:7:4 C=1:6:8 D=1:2:1 E=1:3:6 F=1:8:5 G=1:5:7 V=1:1:3
+silent V Vanda f
+clue A is not border
+clue B is beside w
+clue C only beside i
+clue D only beside m
+clue E offset D -3 *
+clue F is col 3
+clue G is in E
+extra A is in A|B
+extra A is line col w
+extra B is line row w
+extra C is line col i
+extra D is line col m
+extra D is border
+extra E is in D|F
+extra E is in E|F
+extra F is line row e
+extra G only beside v
+solution A=1:2:6 B=1:7:5 C=1:5:7 D=1:6:1 E=1:3:8 F=1:8:3 G=1:4:2 V=1:1:4
 ''',
   '''
 case cat-expert-001
@@ -16340,59 +16322,61 @@ solution A=1:5:5 B=1:1:7 C=1:3:6 D=1:2:8 E=1:8:3 F=1:4:2 G=1:7:4 V=1:6:1
 ''',
   '''
 case cat-expert-004
-title The Peculiar Ball of Wool in the Cafe
+title The Peculiar Ball of Wool in the Street
 setting city
-area A Street
+area A Square
 area B Bank
 area C Park
 area D Cafe
-area E Square
-area F Shop
-kind u block bus
-kind h block hedge
+area E Shop
+area F Street
+kind e sit tree
 kind v block reception desk
-kind t block table
+kind g block corner desk
 kind c sit chair
-kind m block lamp
-kind j sit corner bench
+kind h block hedge
+kind k block counter
 kind s block shelf
+kind m block lamp
 grid City 8 8
-C.. Ch4 C.. A.. A.. A.. A.. A..
-C.. Ch4 C.. A.. A.. A.. A.. A..
-D.. Fs. A.. A.. A.. A.. Bv3 Bv3
-D.. F.. A.. A.. E.. B.. B.. B..
-Dc. A.. Ah2 Ah2 E.. B.. B.. B..
-Dt. Au1 Au1 Au1 E.. Ej5 Ej5 E..
-E.. E.. E.. Em. E.. Ej5 E.. E..
-E.. Em. E.. E.. E.. E.. E.. E..
-person A Anna f
-person B Ben m
-person C Carl m
+Dk4 D.. D.. E.. E.. E.. E.. A..
+Dk4 D.. D.. Es. Es. E.. A.. Ae.
+D.. D.. Fm. F.. F.. A.. A.. A..
+Dc. D.. C.. F.. F.. B.. Ae. B..
+C.. C.. Ch3 Bg2 Bg2 Bc. B.. B..
+C.. Ch3 Ch3 Bg2 Bv1 Bv1 B.. B..
+C.. C.. Bc. B.. B.. B.. B.. B..
+C.. C.. B.. B.. B.. B.. B.. B..
+person A Anna f glasses,scarf
+person B Ben m scarf
+person C Cora f glasses
 person D Dana f scarf
-person E Eli m
-person F Finn m scarf
-person G Gina f hat
-silent V Vera f
-clue A is corner
-clue B dir F 1 -1
-clue C is in A|C
-clue D is col 7
-clue E is line col j
-clue F diag C
-clue F with G
-clue F others m 0
-clue G dist E 4
-clue G is col 4
-extra A is in B|E
-extra B is not sees u
-extra B is in D|E
-extra C is in C|E
-extra C is border
-extra D is not sees j
-extra D is in A|E
-extra E is row 4
+person E Eli m hat,scarf
+person F Faye f hat,scarf
+person G Gina f
+silent V Vicky f
+clue A only beside s
+clue B is in A|F
+clue C is line row h
+clue C is not beside h
+clue D others hat 1
+clue D dir E -1 0
+clue E is in C
+clue F is beside v
+clue G dir C -1 1
+clue G is col 7
+clue * more A F
+extra A is line col s
+extra B is line row m
+extra B is not sees m
+extra C is not sees c
+extra D is not sees e
+extra E is sees h
+extra E is areacorner
+extra F is not sees g
+extra F is row 7
 extra G is in A|D
-solution A=1:8:1 B=1:7:2 C=1:1:3 D=1:6:7 E=1:4:6 F=1:3:5 G=1:2:4 V=1:5:8
+solution A=1:1:4 B=1:3:6 C=1:5:1 D=1:4:3 E=1:8:2 F=1:7:5 G=1:2:7 V=1:6:8
 ''',
   '''
 case cat-expert-005
@@ -16632,63 +16616,62 @@ solution A=1:7:1 B=1:2:7 C=1:3:8 D=1:8:4 E=1:1:2 F=1:5:3 G=1:6:6 V=1:4:5
 case cat-expert-009
 title The Peculiar Sardine Tin in the Bistro
 setting paris
-area A Bistro
+area A Plaza
 area B Bakery
 area C Kiosk Corner
 area D Bookshop
 area E Boulevard
-area F Plaza
+area F Bistro
 area G Terrace
-kind y block long table
+kind e block statue
+kind x block corner counter
 kind h sit chair
-kind w block display case
-kind q sit basket
 kind k block kiosk
 kind 2 sit bookcase
-kind t sit tree
-kind c sit car
-kind f block fountain
-kind b sit bench
-kind u block umbrella
+kind m block bus
+kind a block table
+kind z sit corner bench
 grid Paris_Crossroads 8 8
-D.. D.. D.. F.. F.. F.. F.. F..
-D23 D23 D.. Fb. Fb. Ff. F.. F..
-Gu. G.. G.. B.. Bq. B.. B.. F..
-G.. G.. Gu. B.. B.. B.. Bq. B..
-E.. E.. E.. Ay1 Ay1 Bw2 Bw2 B..
-E.. E.. Et. Ah. A.. B.. B.. C..
-E.. E.. E.. A.. A.. C.. C.. C..
-Ec4 Ec4 E.. Et. A.. Ck. C.. C..
-open Paris_Crossroads 7 4 W door
-open Paris_Crossroads 5 8 E window
-person A Anna f hat,scarf
-person B Ben m scarf
-person C Cora f
-person D Dana f hat,glasses
-person E Eva f hat,scarf
-person F Faye f hat,scarf
-person G Gina f scarf
-silent V Vince m
+A.. Ae. D.. D.. D.. D.. Gz5 G..
+A.. C.. D23 D.. D22 D22 Gz5 Gz5
+Ck. C.. D23 D.. G.. G.. G.. G..
+C.. C.. D.. D.. Fh. Fa. F.. F..
+C.. C.. E.. E.. Bx1 Bx1 B.. F..
+C.. C.. E.. E.. E.. Bx1 B.. B..
+E.. E.. E.. E.. B.. B.. B.. B..
+Em4 Em4 Em4 E.. Bh. B.. B.. B..
+open Paris_Crossroads 2 6 S door
+open Paris_Crossroads 7 5 W door
+person A Anna f hat,glasses,scarf
+person B Bea f scarf
+person C Cora f glasses
+person D Dana f
+person E Eli m hat
+person F Faye f scarf
+person G Gina f
+silent V Vanda f
+clue A offset F * 1
 clue A is areacorner
-clue A is not sees t
-clue B is on 2
-clue C only beside q
-clue C dir D 1 0
-clue D others any 1
-clue E offset A 1 *
-clue E alonewith C
-clue F is line col y
-clue F is in C|F
-clue G is row 8
-clue * more C A
-extra A is line row y
-extra C is line col b
+clue B is line row x
+clue C with E
+clue C is border
+clue D with B
+clue D is col 2
+clue E is front door
+clue F is not in E
+clue G dist F 6
+clue G only on z
+clue * count 1 on 2
+extra A is col 4
+extra B is in A|C
+extra B is sees k
+extra C is in B|C
 extra D is not sees k
-extra D is not sees h
-extra E is in B|D
-extra F is line col t
-extra G is in B|C
-solution A=1:5:1 B=1:2:2 C=1:4:5 D=1:3:8 E=1:6:6 F=1:1:4 G=1:8:7 V=1:7:3
+extra E is row 7
+extra F is not sees 2
+extra F is row 3
+extra G is line row 2
+solution A=1:5:4 B=1:6:1 C=1:8:7 D=1:4:2 E=1:7:5 F=1:3:3 G=1:2:8 V=1:1:6
 ''',
   '''
 case cat-expert-010
@@ -16819,58 +16802,58 @@ solution A=1:8:3 B=1:3:6 C=1:7:8 D=1:2:7 E=1:5:1 F=1:4:5 G=1:1:2 V=1:6:4
 case cat-expert-012
 title The Missing Kitten in the Bakery
 setting rooftops
-area A Back Yard
-area B Alley
-area C Bakery
-area D Fire Escape
-area E Roofs
-area F Attic
-kind f block bicycle
-kind j sit crate
-kind y block corner counter
+area A Alley
+area B Roofs
+area C Fire Escape
+area D Attic
+area E Back Yard
+area F Bakery
+kind k sit cardboard box
 kind a block chimney
 kind d block washing line
-kind c block skylight
-kind l sit wardrobe
+kind b block plant
 kind i sit trunk
+kind z block hedge
+kind j sit crate
+kind w block counter
+kind x block long table
+kind t sit chair
+kind s block table
 grid Rooftops 8 8
-Af. A.. A.. E.. E.. E.. E.. E..
-B.. Bj. E.. Ed2 Ed2 Ed2 E.. E..
-B.. E.. E.. E.. Ec3 Ec3 E.. Ea.
-B.. B.. E.. E.. E.. E.. Ea. E..
-C.. C.. C.. C.. F.. F.. F.. F..
-C.. Cy1 C.. F.. F.. F.. F.. F..
-Cy1 Cy1 Fj. Fl4 Fl4 F.. F.. Fi.
-F.. F.. Fi. F.. Df. D.. F.. Fj.
-person A Anna f hat,glasses
-person B Bea f hat,glasses
-person C Carl m scarf
-person D Dana f hat
-person E Eli m hat
-person F Faye f hat,scarf
+D.. Ak. C.. C.. Cb. C.. E.. E..
+Di. A.. A.. E.. E.. E.. E.. E..
+D.. A.. A.. E.. Ej. E.. Ez2 Ez2
+F.. Fw3 Fw3 F.. F.. F.. F.. Ft.
+B.. B.. F.. F.. F.. F.. F.. Fx4
+B.. B.. Ba. Fw5 Fw5 Fs. Ft. Fx4
+B.. B.. B.. B.. B.. F.. F.. F..
+B.. B.. Bd1 Bd1 Bd1 F.. F.. F..
+person A Adam m glasses
+person B Bea f
+person C Carl m glasses
+person D Dan m hat,glasses
+person E Eva f
+person F Finn m scarf
 person G Gus m
-silent V Vera f
-clue A dir D 1 1
-clue A is in C
-clue B offset D 3 *
-clue B is line col l
-clue C is beside a
-clue D dir C -1 0
-clue E is line row d
-clue F is row 8
-clue G is beside j
-clue * count 2 on i
-extra A is row 5
-extra B is not sees d
-extra C is beside c
-extra D is not sees i
-extra D is not sees j
-extra E is in B
-extra F is in A|F
-extra F is line row j
-extra G is in F
-extra G is line row y
-solution A=1:5:4 B=1:6:5 C=1:4:6 D=1:3:1 E=1:2:2 F=1:8:3 G=1:7:8 V=1:1:7
+silent V Val m
+clue A offset D 2 *
+clue B dir D 1 1
+clue C is in D|F
+clue C is line col b
+clue D is col 3
+clue E is line col i
+clue E is line row a
+clue F is line row x
+clue F is beside w
+clue G only beside t
+extra A is not sees i
+extra A only beside j
+extra B is line col t
+extra B is in A|E
+extra D is not sees a
+extra D is in C|F
+extra G is not sees x
+solution A=1:3:6 B=1:2:8 C=1:4:5 D=1:1:3 E=1:6:1 F=1:5:4 G=1:7:7 V=1:8:2
 ''',
   '''
 case cat-expert-013
@@ -17059,59 +17042,66 @@ solution A=1:1:2 B=1:6:7 C=1:2:8 D=1:4:1 E=1:8:3 F=1:3:4 G=1:5:5 V=1:7:6
 ''',
   '''
 case cat-expert-016
-title The Mysterious Collar Bell in the Park
+title The Mysterious Collar Bell in the Shop
 setting city
-area A Square
-area B Bank
+area A Shop
+area B Square
 area C Street
 area D Park
 area E Cafe
-area F Shop
-kind n sit bench
-kind v block reception desk
-kind m block lamp
-kind h block hedge
+area F Bank
+kind d block clothes rack
 kind e sit tree
-kind r block corner counter
-kind y block display case
-kind t block table
+kind u block bus
+kind i block bin
+kind h block hedge
+kind o block long table
+kind c sit chair
+kind v block reception desk
 grid City 8 8
-E.. Er4 E.. E.. B.. B.. B.. B..
-Er4 Er4 E.. E.. Bv1 Bv1 B.. B..
-E.. E.. E.. E.. E.. E.. F.. F..
-Cm. C.. C.. Ch2 Ch2 F.. F.. F..
-C.. C.. A.. A.. F.. F.. F.. Ft.
-Cm. C.. A.. A.. D.. F.. Fy5 F..
-C.. C.. A.. An. De. D.. Fy5 D..
-C.. A.. An. D.. D.. D.. Dh3 Dh3
-person A Anna f
+C.. Fv6 F.. F.. F.. F.. Be. B..
+C.. Fv6 F.. F.. F.. Fc. B.. Be.
+C.. C.. Cu2 A.. A.. A.. B.. E..
+C.. C.. Cu2 Ad1 Ad1 A.. A.. E..
+C.. C.. Cu2 C.. A.. A.. Eo5 E..
+C.. C.. D.. D.. Dh4 D.. Eo5 Ec.
+Ci. D.. D.. D.. Dh4 D.. E.. E..
+D.. Dh3 Dh3 D.. D.. D.. E.. E..
+open City 2 7 W door
+open City 3 7 E door
+open City 4 4 S door
+open City 4 7 N door
+open City 6 6 E door
+open City 1 6 N window
+open City 6 8 E window
+person A Adam m
 person B Bea f glasses,scarf
-person C Carl m
-person D Dan m hat
+person C Cora f hat
+person D Dana f hat,glasses
 person E Eli m
-person F Finn m
-person G Gus m glasses
+person F Finn m hat
+person G Gus m hat,glasses,scarf
 silent V Viola f
-clue A dist D 6
-clue A with G
-clue B is in C|D
-clue C dist G 4
-clue C is col 4
-clue D is not beside h
-clue E is col 5
-clue E is in C|F
-clue F is beside m
-clue G is in D|E
-extra A is not sees n
-extra B is not sees e
-extra B is not sees m
-extra C is areacorner
-extra D is not sees h
-extra D is in A|F
-extra F is line row m
-extra G is in A|E
-extra G is line col v
-solution A=1:2:3 B=1:7:8 C=1:1:4 D=1:4:7 E=1:5:5 F=1:6:2 G=1:3:6 V=1:8:1
+clue A dist F 7
+clue B notwith D
+clue C is beside e
+clue C is col 7
+clue D only beside c
+clue E is line row u
+clue F is line col i
+clue F alonewith B
+clue G others m 0
+clue G is sees d
+clue G offset B * 3
+extra A is not sees u
+extra A is beside h
+extra B is in C|F
+extra B is line col h
+extra D is line row e
+extra E is not sees e
+extra E is in D|E
+extra F is sees i
+solution A=1:8:4 B=1:6:2 C=1:2:7 D=1:1:6 E=1:3:8 F=1:4:1 G=1:5:5 V=1:7:3
 ''',
   '''
 case cat-expert-017
@@ -17358,67 +17348,62 @@ solution A=1:4:4 B=1:7:7 C=1:6:5 D=1:1:8 E=1:2:3 F=1:8:1 G=1:3:6 V=1:5:2
 case cat-expert-021
 title The Lost Mouse in the Kiosk Corner
 setting paris
-area A Bakery
-area B Kiosk Corner
-area C Boulevard
+area A Kiosk Corner
+area B Boulevard
+area C Terrace
 area D Plaza
-area E Terrace
-area F Bistro
+area E Bistro
+area F Bakery
 area G Bookshop
-kind v block counter
 kind k block kiosk
-kind 1 block flower bed
 kind c sit car
-kind f block fountain
-kind a block table
-kind h sit chair
+kind t sit tree
+kind l block lamp
+kind u block umbrella
+kind b sit bench
 kind y block long table
-kind 2 sit bookcase
-kind r sit armchair
+kind h sit chair
+kind p block plant
+kind x block corner counter
+kind d sit bookshelf
 grid Paris_Crossroads 8 8
-D.. D.. Bk. B12 B12 B.. B.. B..
-D.. Df. B.. B.. B12 B.. B.. B..
-D.. D.. B.. B.. C.. Cc3 Cc3 B..
-F.. F.. F.. G.. G.. C.. C.. C..
-F.. A.. A.. Gr. G.. G.. G.. G25
-Fy4 A.. A.. G.. G.. G.. G.. G25
-Fy4 Fh. Av1 G.. G.. E.. G.. Gr.
-F.. F.. Av1 G.. G.. E.. Eh. Ea.
-open Paris_Crossroads 3 2 S door
-open Paris_Crossroads 3 3 S door
-open Paris_Crossroads 5 2 N door
-open Paris_Crossroads 7 3 E door
-open Paris_Crossroads 8 6 W door
-open Paris_Crossroads 8 3 S window
-person A Adam m
-person B Ben m
-person C Carl m glasses
-person D Dan m scarf
-person E Eva f
-person F Finn m scarf
+Gd. E.. Ey2 Eh. E.. E.. E.. E..
+Gd. E.. Ey2 Eh. E.. E.. D.. D..
+G.. G.. B.. E.. E.. E.. Ep. D..
+G.. G.. B.. B.. B.. E.. D.. Db.
+G.. B.. B.. Bt. F.. C.. Cu. C..
+G.. B.. Bc1 Bc1 Fx3 C.. C.. Cu.
+B.. B.. Bl. F.. Fx3 Fx3 A.. A..
+B.. F.. F.. F.. F.. A.. Ak. A..
+person A Anna f hat
+person B Bea f hat
+person C Carl m hat,glasses
+person D Dan m
+person E Eli m hat
+person F Finn m glasses
 person G Gina f
-silent V Viola f
-clue A is in A
-clue A offset D 1 *
-clue A is not sees v
-clue B dir G -1 0
-clue B offset F * 3
-clue C is line row f
-clue D is beside r
-clue E is front door
-clue E is in A|F
-clue F with D
-clue G is in B|G
-extra B is line col h
-extra C is in B|F
-extra C is not sees k
-extra D is line row 2
+silent V Vicky f
+clue A diag C
+clue B is beside b
+clue C alonewith B
+clue D with A
+clue E is line row t
+clue F is row 7
+clue G alonewith E
+clue G is line col l
+clue * count 0 on h
+extra A is not sees c
+extra A is in E
+extra C is not sees x
+extra C is in B|D
+extra D is not sees l
+extra D is not sees h
 extra E is in C|F
-extra F is in A|G
-extra F is not sees f
-extra G is not sees h
-extra G is col 8
-solution A=1:6:2 B=1:1:7 C=1:2:6 D=1:5:5 E=1:4:3 F=1:7:4 G=1:3:8 V=1:8:1
+extra E is line col x
+extra F is in B|F
+extra F is in B|G
+extra G is line col c
+solution A=1:1:6 B=1:4:7 C=1:3:8 D=1:2:2 E=1:5:5 F=1:7:1 G=1:8:3 V=1:6:4
 ''',
   '''
 case cat-expert-022
@@ -17785,60 +17770,64 @@ solution A=1:1:6 B=1:7:5 C=1:5:8 D=1:4:7 E=1:3:1 F=1:8:3 G=1:6:2 V=1:2:4
 case cat-expert-028
 title The Special Cat Treat Bag in the Bank
 setting city
-area A Shop
-area B Cafe
-area C Bank
+area A Square
+area B Park
+area C Shop
 area D Street
-area E Park
-area F Square
-kind s block shelf
-kind o block long table
-kind c sit chair
-kind v block reception desk
-kind u block bus
-kind m block lamp
-kind w block flower bed
+area E Cafe
+area F Bank
+kind l sit long bench
+kind i block bin
+kind n sit bench
 kind e sit tree
+kind d block clothes rack
+kind t block table
+kind m block lamp
+kind u block bus
+kind k block counter
+kind v block reception desk
+kind c sit chair
 grid City 8 8
-Bo1 F.. F.. F.. F.. E.. E.. E..
-Bo1 F.. Fe. F.. F.. E.. Em. E..
-Bc. F.. Fm. Fm. E.. Ew4 Ew4 E..
-B.. B.. F.. F.. F.. Ew4 E.. D..
-B.. B.. D.. D.. D.. D.. Dm. D..
-C.. C.. C.. C.. Du3 D.. Dm. D..
-C.. C.. C.. D.. Du3 D.. D.. As.
-Cv2 Cv2 D.. D.. Du3 A.. A.. A..
-open City 5 2 E door
-open City 5 1 W window
-person A Anna f glasses,scarf
-person B Bea f hat,scarf
-person C Cora f glasses
-person D Dan m scarf
-person E Eli m hat
-person F Finn m hat,glasses
-person G Gina f hat
-silent V Vicky f
-clue A is line col c
-clue A is beside v
-clue B offset D * 3
-clue B is not beside m
-clue C diag A
-clue C alonewith A
-clue D is in D|E
-clue E is sees e
-clue F is beside m
-clue G dir B 1 1
-extra B is not sees o
-extra C is in A|C
-extra D is in A|D
-extra D is not sees u
-extra E is not sees m
-extra E is line row m
-extra F is not sees w
-extra F is in D|F
-extra G is row 8
-extra G is in A
-solution A=1:7:1 B=1:1:6 C=1:6:2 D=1:5:3 E=1:2:5 F=1:4:4 G=1:8:7 V=1:3:8
+Be. D.. F.. F.. F.. F.. F.. F..
+B.. D.. Fc. D.. Fv5 Fv5 F.. A..
+B.. D.. Dm. Dm. D.. An. A.. An.
+D.. D.. D.. D.. D.. Ai. A.. A..
+Du3 Du3 Du3 C.. D.. A.. Al1 A..
+D.. D.. C.. C.. Ct. A.. Al1 A..
+E.. E.. E.. C.. Cd2 A.. Al1 A..
+Ek4 Ek4 E.. C.. Cd2 C.. A.. A..
+open City 5 4 W door
+open City 6 3 S door
+open City 8 2 S window
+open City 8 6 S window
+person A Adam m
+person B Bea f hat,glasses
+person C Cora f hat,glasses
+person D Dana f glasses,scarf
+person E Eva f scarf
+person F Faye f
+person G Gus m glasses
+silent V Vince m
+clue A is corner
+clue B with A
+clue C is on l
+clue D dist C 9
+clue E is not sees k
+clue F is row 5
+clue F alonewith E
+clue G is in C
+clue * more D C
+extra A is col 8
+extra B is not sees c
+extra B is not sees l
+extra D is not sees m
+extra D is row 3
+extra E is sees u
+extra E is in D
+extra F is not sees i
+extra G only beside d
+extra G is areacorner
+solution A=1:1:8 B=1:2:3 C=1:6:7 D=1:3:1 E=1:4:2 F=1:5:5 G=1:8:4 V=1:7:6
 ''',
   '''
 case cat-expert-029
@@ -18083,66 +18072,67 @@ solution A=1:4:6 B=1:1:3 C=1:6:4 D=1:7:5 E=1:2:1 F=1:8:8 G=1:3:2 V=1:5:7
 ''',
   '''
 case cat-expert-033
-title The Wonderful Fish in the Kiosk Corner
+title The Wonderful Fish in the Plaza
 setting paris
-area A Plaza
-area B Kiosk Corner
-area C Bakery
+area A Kiosk Corner
+area B Bistro
+area C Plaza
 area D Boulevard
-area E Bistro
-area F Bookshop
-area G Terrace
-kind f block fountain
-kind 1 block flower bed
-kind e block statue
+area E Terrace
+area F Bakery
+area G Bookshop
 kind k block kiosk
-kind n sit long bench
-kind x block corner counter
 kind a block table
 kind h sit chair
-kind t sit tree
-kind y block long table
-kind d sit bookshelf
-kind z sit corner bench
+kind v block counter
+kind e block statue
+kind c sit car
+kind l block lamp
+kind u block umbrella
+kind 2 sit bookcase
 grid Paris_Crossroads 8 8
-E.. C.. C.. D.. Dt. A.. A.. A..
-E.. Ey4 Cx3 Cx3 Af. A11 A11 A..
-Eh. Ey4 C.. Cx3 C.. C.. A11 A..
-F.. B.. B.. C.. C.. A.. A.. Ae.
-F.. B.. Bn2 Ch. C.. C.. A.. A..
-Fd. B.. Bn2 Ca. G.. G.. G.. Gz5
-B.. B.. Bn2 B.. Bk. B.. Gz5 Gz5
-B.. B.. B.. B.. B.. G.. G.. G..
-person A Anna f
-person B Ben m hat,scarf
-person C Cora f
-person D Dana f glasses
-person E Eva f hat
-person F Faye f hat
-person G Gus m hat
+G.. G.. G.. Ba. Bh. B.. B.. B..
+G.. G24 B.. B.. B.. B.. B.. B..
+G.. G24 B.. B.. B.. Bv1 Bv1 Bh.
+F.. F.. B.. B.. B.. B.. B.. Ba.
+Fv3 Fv3 F.. B.. C.. C.. C.. D..
+A.. Ak. E.. E.. E.. Ce. C.. D..
+A.. Eu. E.. E.. E.. Dc2 Dc2 D..
+A.. E.. E.. E.. Eu. D.. D.. Dl.
+open Paris_Crossroads 3 3 W door
+open Paris_Crossroads 4 3 W door
+open Paris_Crossroads 4 8 S door
+open Paris_Crossroads 1 2 N window
+open Paris_Crossroads 4 1 W window
+person A Adam m scarf
+person B Bea f glasses,scarf
+person C Cora f hat
+person D Dan m
+person E Eva f
+person F Finn m hat
+person G Gus m hat,glasses
 silent V Vlad m
-clue A offset C * 2
-clue B is not beside x
-clue C dir G 1 0
-clue D is line row d
-clue E is beside h
-clue F offset B -3 *
-clue F is line col e
-clue G is col 3
-clue G is in B|D
-clue * count 1 on z
-extra A is in C|G
-extra A is not sees a
-extra B is not sees y
-extra B is not sees x
-extra C is not sees h
-extra C is not sees e
-extra D is in E|G
-extra D is line row z
-extra E is line col h
-extra F is not sees z
-extra G is not sees n
-solution A=1:3:6 B=1:4:2 C=1:8:4 D=1:6:5 E=1:2:1 F=1:1:8 G=1:5:3 V=1:7:7
+clue A is beside v
+clue B dir G -1 1
+clue C dist D 7
+clue C alonewith A B
+clue D is sees k
+clue E is line row l
+clue F is line col a
+clue G is sees v
+clue * group scarf beside a
+extra A is not sees h
+extra A is in B
+extra B is in B|D
+extra B is col 5
+extra C is line row 2
+extra E is not sees l
+extra E is in E
+extra F is not sees v
+extra F is in D
+extra G is not sees 2
+extra G is in B|G
+solution A=1:4:7 B=1:1:5 C=1:2:4 D=1:6:1 E=1:8:3 F=1:5:8 G=1:3:2 V=1:7:6
 ''',
   '''
 case cat-expert-034
@@ -18272,65 +18262,70 @@ solution A=1:9:7 B=1:7:9 C=1:2:6 D=1:8:3 E=1:6:8 F=1:5:4 G=1:3:1 H=1:1:2 V=1:4:5
 ''',
   '''
 case cat-expert-036
-title The Precious Collar Bell in the Attic
+title The Precious Collar Bell in the Alley
 setting rooftops
-area A Alley
-area B Attic
-area C Back Yard
-area D Fire Escape
-area E Bakery
-area F Roofs
-kind g block planter
-kind p block bin
-kind q sit barrel
-kind k sit cardboard box
-kind l sit wardrobe
+area A Attic
+area B Fire Escape
+area C Bakery
+area D Roofs
+area E Back Yard
+area F Alley
+kind m sit bookcase
 kind j sit crate
 kind f block bicycle
-kind x block display case
+kind w block counter
 kind a block chimney
-kind e sit steps
+kind r sit fence
+kind z block hedge
+kind p block bin
+kind q sit barrel
 grid Rooftops 9 9
-D.. D.. Df. D.. F.. F.. Fa. F.. Fe5
-D.. D.. F.. F.. F.. F.. F.. F.. Fe5
-D.. D.. F.. F.. F.. F.. F.. F.. Fe5
-Dg3 Dg3 Fa. F.. F.. F.. F.. B.. B..
-E.. Ex4 Ex4 A.. B.. B.. B.. B.. B..
-E.. A.. A.. Ak. B.. B.. Bj. B.. B..
-E.. A.. A.. A.. A.. A.. Ag1 B.. Bl2
-E.. Aq. A.. A.. Ap. A.. Ag1 B.. Bl2
-A.. Aq. A.. A.. C.. Cj. C.. Cj. C..
-person A Anna f scarf
-person B Bea f
-person C Carl m hat,scarf
-person D Dana f scarf
-person E Eli m
-person F Finn m glasses,scarf
-person G Gus m hat
-person H Hugo m
-silent V Viola f
-clue A only on e
-clue B is in E
-clue B is row 7
-clue C is line col p
-clue D is beside j
-clue E is beside g
-clue F is in C|F
-clue F is line row g
-clue G offset C -3 *
-clue H with D
-extra A is not sees a
-extra C is not sees e
-extra C is sees j
-extra D is in B|F
-extra E is not sees p
-extra E is in C|D
-extra F is line col j
-extra G is not sees f
-extra G is line row k
-extra H is line row l
-extra H is line row p
-solution A=1:2:9 B=1:7:1 C=1:9:5 D=1:5:7 E=1:3:2 F=1:4:6 G=1:6:3 H=1:8:8 V=1:1:4
+Am1 Am1 A.. F.. F.. F.. F.. Fq. F..
+A.. A.. Aj. A.. F.. Fr5 Fr5 Fr5 F..
+A.. A.. F.. F.. F.. F.. F.. E.. F..
+A.. Aj. F.. Fq. F.. F.. Ep. E.. E..
+D.. D.. D.. Da. D.. E.. E.. E.. E..
+D.. D.. Da. E.. D.. E.. E.. E.. E..
+C.. C.. B.. Er3 Er3 Er3 Ez4 Ez4 E..
+Cw2 Cw2 B.. Bf. E.. E.. Ez4 E.. E..
+C.. C.. B.. B.. E.. E.. E.. E.. E..
+open Rooftops 4 1 S door
+open Rooftops 3 1 W window
+open Rooftops 9 2 S window
+person A Anna f
+person B Ben m
+person C Cora f scarf
+person D Dana f hat
+person E Eva f scarf
+person F Faye f
+person G Gus m hat,glasses
+person H Hana f glasses
+silent V Vlad m
+clue A notwith E
+clue A is beside r
+clue B is not sees z
+clue C with G
+clue D is col 1
+clue E dir A -1 0
+clue F is beside a
+clue G dist C 5
+clue G is on q
+clue G with A
+clue H alone
+clue H is in C
+clue * count 1 on r
+extra A is in F
+extra B is in E
+extra B is border
+extra C is in E|F
+extra C is in D|F
+extra D is areacorner
+extra D is line row a
+extra E only beside m
+extra E only beside j
+extra F is row 5
+extra H is line row r
+solution A=1:3:6 B=1:9:9 C=1:2:7 D=1:6:1 E=1:1:3 F=1:5:5 G=1:4:4 H=1:7:2 V=1:8:8
 ''',
   '''
 case cat-expert-037
@@ -18530,71 +18525,68 @@ solution A=1:2:6 B=1:1:3 C=1:3:9 D=1:4:8 E=1:9:4 F=1:8:7 G=1:6:2 H=1:5:5 V=1:7:1
 ''',
   '''
 case cat-expert-040
-title The Precious Sock in the Square
+title The Precious Sock in the Shop
 setting city
-area A Park
-area B Shop
+area A Cafe
+area B Street
 area C Square
 area D Bank
-area E Street
-area F Cafe
-kind e sit tree
-kind y block display case
-kind t block table
-kind l sit long bench
-kind v block reception desk
-kind m block lamp
-kind h block hedge
-kind i block bin
+area E Park
+area F Shop
 kind k block counter
 kind c sit chair
+kind m block lamp
+kind h block hedge
+kind e sit tree
+kind v block reception desk
+kind t block table
+kind f sit fence
+kind d block clothes rack
 grid City 9 9
-E.. Eh5 C.. C.. C.. C.. C.. C.. C..
-Eh5 Eh5 C.. Cl2 C.. C.. C.. C.. Cl3
-E.. E.. E.. Cl2 C.. C.. C.. C.. Cl3
-E.. E.. E.. Cl2 Ae. C.. C.. Ce. Cl3
-E.. Ei. Em. E.. A.. C.. C.. C.. C..
-E.. E.. E.. E.. E.. B.. Bt. C.. C..
-Ft. F.. F.. E.. B.. B.. B.. B.. By1
-Fc. F.. Fk6 F.. B.. B.. Dv4 B.. By1
-F.. F.. Fk6 F.. F.. D.. Dv4 D.. D..
-open City 7 9 N door
-open City 8 6 S door
-open City 8 5 S door
-open City 9 6 W door
-open City 8 9 E window
-person A Adam m scarf
-person B Ben m
-person C Carl m hat,glasses
-person D Dana f hat,glasses
-person E Eva f
-person F Finn m hat
+A.. A.. A.. D.. D.. D.. Bh2 B.. B..
+A.. Ak1 Dt. D.. D.. B.. Bh2 Bm. B..
+A.. Ak1 Dc. D.. Dv3 F.. Fd6 B.. B..
+A.. D.. D.. D.. Dv3 F.. Fd6 F.. F..
+A.. D.. D.. D.. D.. F.. F.. F.. Fd7
+Ac. A.. Ef5 Ef5 Ef5 E.. F.. F.. Fd7
+C.. C.. E.. E.. E.. E.. Em. E.. E..
+C.. C.. Ce. E.. E.. E.. E.. E.. E..
+C.. C.. E.. E.. E.. E.. E.. Eh4 Eh4
+open City 1 3 S door
+open City 5 5 E door
+open City 5 5 S door
+open City 1 4 N window
+person A Anna f
+person B Bea f
+person C Carl m hat
+person D Dana f glasses
+person E Eva f glasses
+person F Finn m hat,scarf
 person G Gus m hat,scarf
 person H Hugo m hat
-silent V Vicky f
-clue A is sees k
-clue B others m 2
-clue B is sees l
-clue C is not sees e
-clue D only beside l
-clue E is line col v
-clue F others m 1
-clue G offset F * -1
-clue G is beside i
-clue H dist G 3
-extra A only beside c
-extra B is line row l
-extra C is not sees i
-extra C is line col e
-extra D is line col y
-extra E is not sees l
-extra E is not border
-extra F is in E
-extra F is row 6
-extra G is line col i
-extra H is not sees t
-extra H is not sees c
-solution A=1:9:1 B=1:2:6 C=1:1:5 D=1:5:9 E=1:7:7 F=1:6:3 G=1:4:2 H=1:3:4 V=1:8:8
+silent V Vera f
+clue A is line row h
+clue B is border
+clue C notwith A
+clue D is line col v
+clue E is sees t
+clue F is in A|E
+clue F is row 4
+clue G is in B
+clue G dir E 1 1
+clue G is sees h
+clue H is sees e
+clue * more C F
+extra A is not sees t
+extra A is in E|F
+extra B is line col h
+extra B is line col d
+extra C is line col f
+extra C is in D|F
+extra D is not border
+extra D is front door
+extra E is line col e
+solution A=1:9:7 B=1:7:9 C=1:5:4 D=1:6:5 E=1:1:3 F=1:4:1 G=1:2:6 H=1:8:2 V=1:3:8
 ''',
   '''
 case cat-expert-041
@@ -19066,67 +19058,69 @@ solution A=1:1:7 B=1:6:8 C=1:7:4 D=1:5:5 E=1:2:2 F=1:4:6 G=1:9:1 H=1:3:9 V=1:8:3
 case cat-expert-048
 title The Lucky Cat Treat Bag in the Roofs
 setting rooftops
-area A Bakery
-area B Fire Escape
+area A Attic
+area B Roofs
 area C Back Yard
-area D Attic
-area E Roofs
+area D Bakery
+area E Fire Escape
 area F Alley
-kind x block display case
-kind s block table
-kind t sit chair
-kind h sit long bench
-kind f block bicycle
 kind l sit wardrobe
-kind m sit bookcase
-kind k sit cardboard box
 kind a block chimney
+kind r sit fence
+kind j sit crate
+kind w block counter
+kind t sit chair
+kind x block long table
+kind u block shelf
+kind h sit long bench
 kind g block planter
 grid Rooftops 9 9
-F.. D.. D.. Dm4 D.. D.. D.. D.. D..
-Fg5 Fg5 D.. Dm4 Dk. Dl3 Dl3 D.. D..
-F.. D.. Dk. D.. D.. D.. D.. D.. A..
-D.. D.. D.. D.. C.. A.. A.. As. A..
-C.. C.. C.. C.. C.. C.. A.. At. A..
-C.. Cf. C.. C.. C.. E.. E.. A.. Ax1
-B.. B.. C.. Cf. C.. E.. Ea. A.. Ax1
-B.. B.. B.. B.. C.. Bf. B.. B.. B..
-B.. B.. B.. Bh2 Bh2 Bh2 B.. B.. B..
-open Rooftops 1 2 S door
-open Rooftops 4 6 W door
-open Rooftops 6 8 W door
-open Rooftops 7 9 E window
-person A Adam m
-person B Ben m glasses,scarf
-person C Carl m hat,glasses
-person D Dana f
-person E Eva f scarf
-person F Finn m glasses
-person G Gina f glasses
-person H Hana f hat,scarf
-silent V Viola f
-clue A dir D 0 -1
-clue A alonewith D
-clue A is line row x
-clue B is corner
-clue C is beside a
-clue C is line col a
-clue D is line row t
-clue E dir A 0 1
-clue E is row 1
-clue F is in C|F
-clue G is not sees m
-clue H is sees k
-clue H is beside m
-extra B is line col x
-extra D is not sees t
-extra D is not sees f
-extra E is line row m
-extra F is in F
-extra G is col 2
-extra G is not sees h
-extra H is beside k
-solution A=1:7:5 B=1:9:9 C=1:6:7 D=1:5:6 E=1:1:8 F=1:3:1 G=1:4:2 H=1:2:3 V=1:8:4
+Dw4 D.. D.. D.. D.. D.. F.. F.. Fg8
+Dw4 D.. D.. Du. Dx5 Ba. Ba. B.. Fg8
+D.. D.. D.. Dt. Dx5 D.. B.. B.. E..
+D.. D.. D.. Dw6 Dw6 Du. B.. B.. E..
+D.. D.. D.. Dt. A.. A.. Eh7 Eh7 Eh7
+D.. D.. D.. A.. A.. A.. E.. E.. E..
+C.. Cr3 Cr3 Cr3 C.. A.. A.. Al2 E..
+C.. Cj. C.. C.. C.. A.. A.. Al2 E..
+C.. C.. C.. C.. C.. Al1 Al1 A.. E..
+open Rooftops 2 6 N door
+open Rooftops 6 4 W door
+open Rooftops 7 3 N door
+open Rooftops 1 4 N window
+person A Adam m hat,scarf
+person B Ben m
+person C Cora f
+person D Dana f hat,glasses
+person E Eva f hat,scarf
+person F Faye f hat
+person G Gus m glasses
+person H Hana f hat,glasses
+silent V Vince m
+clue A is line row r
+clue A offset B * 1
+clue B is in B
+clue C is areacorner
+clue D is sees t
+clue E is line col h
+clue F is beside w
+clue F is not sees u
+clue G is in D|F
+clue H is line row t
+clue * more E C
+extra A is not sees r
+extra B is beside a
+extra C is not sees a
+extra C is not sees w
+extra D is line col j
+extra E is in E|F
+extra E is beside h
+extra F is not sees t
+extra G only beside u
+extra G is line row w
+extra H is in A|E
+extra H is row 5
+solution A=1:7:9 B=1:2:8 C=1:9:1 D=1:3:2 E=1:6:7 F=1:4:3 G=1:1:4 H=1:5:5 V=1:8:6
 ''',
   '''
 case cat-expert-049
@@ -19329,67 +19323,69 @@ solution A=1:4:3 B=1:5:2 C=1:9:9 D=1:8:8 E=1:3:6 F=1:7:7 G=1:2:1 H=1:1:5 V=1:6:4
 case cat-expert-052
 title The Forgotten Kitten in the Shop
 setting city
-area A Street
-area B Cafe
-area C Shop
-area D Square
+area A Shop
+area B Street
+area C Square
+area D Cafe
 area E Park
 area F Bank
-kind a sit car
-kind i block bin
-kind k block counter
-kind c sit chair
-kind d block clothes rack
-kind t block table
-kind y block display case
+kind s block shelf
+kind b sit bookcase
 kind m block lamp
-kind h block hedge
+kind a sit car
+kind w block flower bed
 kind e sit tree
+kind i block bin
+kind o block long table
+kind c sit chair
 kind v block reception desk
 grid City 9 9
-E.. E.. E.. D.. D.. F.. F.. F.. Fv6
-Eh5 Eh5 E.. E.. D.. D.. D.. Fc. Fv6
-Eh5 E.. D.. Dm. Dm. D.. F.. Ft. F..
-E.. E.. Ai. A.. A.. Cd3 C.. C.. F..
-Ee. E.. E.. A.. A.. Cd3 C.. Ct. C..
-E.. A.. A.. A.. C.. C.. C.. C.. C..
-A.. Aa1 Aa1 A.. C.. C.. Cy4 Cy4 C..
-A.. A.. Ai. B.. Bc. Bk2 Bk2 B.. B..
-A.. A.. B.. B.. B.. B.. B.. Bc. B..
-open City 4 8 N door
-open City 8 9 E window
-person A Adam m glasses
-person B Bea f
-person C Cora f glasses
-person D Dan m glasses
-person E Eva f hat
-person F Finn m hat
-person G Gus m hat,scarf
-person H Hana f
-silent V Vlad m
-clue A is areacorner
-clue B is beside a
-clue C offset A * 1
-clue C with E
-clue D is line col a
-clue D is line row t
-clue E others m 0
-clue F only on e
-clue G is in D
-clue G is not beside m
-clue H is not sees v
-clue H is on c
-clue * more E D
-extra A is in C|E
-extra A is in B|C
-extra B is not sees i
-extra B is row 6
-extra C is col 6
-extra D is line col h
-extra E is not sees k
-extra E is line row i
-extra G is not border
-solution A=1:7:5 B=1:6:3 C=1:1:6 D=1:3:2 E=1:4:9 F=1:5:1 G=1:2:7 H=1:9:8 V=1:8:4
+E.. E.. A.. A.. F.. F.. F.. Fv6 Fv6
+E.. E.. E.. A.. A.. F.. F.. Fc. F..
+E.. Ew5 A.. A.. A.. F.. F.. F.. B..
+Ew5 Ew5 Ab1 Ab1 A.. F.. F.. B.. B..
+E.. Ce. As. A.. A.. Fc. B.. B.. B..
+C.. C.. C.. C.. B.. B.. Ba2 Ba2 Bm.
+C.. C.. Ci. C.. B.. B.. B.. B.. B..
+C.. Cw3 Cw3 C.. B.. B.. Dc. D.. D..
+C.. Cw3 C.. C.. B.. Bm. Do4 Do4 D..
+open City 3 5 E door
+open City 5 3 W door
+open City 7 7 S door
+open City 9 9 E window
+person A Adam m hat,glasses
+person B Ben m glasses
+person C Carl m hat
+person D Dan m hat,scarf
+person E Eli m hat
+person F Finn m glasses
+person G Gina f hat
+person H Hugo m hat
+silent V Vera f
+clue A is in D|E
+clue B others m 1
+clue C dist A 3
+clue C is line row w
+clue D is beside s
+clue E dist F 9
+clue E is beside w
+clue F alonewith C
+clue G is row 1
+clue H is in A|E
+clue H is not sees b
+clue * count 2 on c
+extra A is not sees c
+extra A is in B|D
+extra B is not sees w
+extra B is col 4
+extra C is not sees o
+extra E is in C|F
+extra F is not sees s
+extra F is row 5
+extra G is in E|F
+extra G is in F
+extra H is sees w
+solution A=1:8:7 B=1:6:4 C=1:9:5 D=1:4:3 E=1:7:2 F=1:5:9 G=1:1:6 H=1:3:1 V=1:2:8
 ''',
   '''
 case cat-expert-053
@@ -19816,7 +19812,7 @@ area C Roofs
 area D Fire Escape
 area E Alley
 area F Attic
-kind x block display case
+kind w block counter
 kind j sit crate
 kind a block chimney
 kind f block bicycle
@@ -19824,8 +19820,8 @@ kind k sit cardboard box
 kind n sit long rug
 kind o sit window seat
 grid Rooftops 7 7
-Ek. Ax1 Df. D.. C.. C.. Ca.
-E.. Ax1 D.. D.. F.. F.. F..
+Ek. Aw1 Df. D.. C.. C.. Ca.
+E.. Aw1 D.. D.. F.. F.. F..
 Ek. A.. D.. F.. F.. F.. F..
 E.. A.. A.. F.. Fo3 Fo3 F..
 E.. E.. B.. B.. F.. F.. F..
@@ -19999,50 +19995,53 @@ solution A=1:3:7 B=1:4:5 C=1:6:4 D=1:1:2 E=1:2:1 F=1:7:6 V=1:5:3
 ''',
   '''
 case cat-expert-064
-title The Wonderful Ball of Wool in the Shop
+title The Wonderful Ball of Wool in the Cafe
 setting city
 rule liar
 area A Cafe
-area B Park
-area C Shop
-area D Square
-area E Street
-area F Bank
+area B Shop
+area C Square
+area D Park
+area E Bank
+area F Street
 kind t block table
 kind c sit chair
-kind w block flower bed
-kind i block bin
-kind y block display case
-kind a sit car
+kind d block clothes rack
+kind s block shelf
+kind n sit bench
+kind h block hedge
 kind v block reception desk
+kind a sit car
 grid City 7 7
-B.. B.. B.. B.. Fv4 F.. Fc.
-B.. B.. B.. F.. Fv4 F.. Ft.
-B.. F.. F.. F.. F.. C.. C..
-B.. B.. D.. F.. F.. Fc. Cy2
-B.. Bw1 D.. F.. F.. C.. Cy2
-Bw1 Bw1 Di. D.. E.. E.. Ea3
-Bi. A.. A.. Ac. At. E.. Ea3
-open City 5 7 S door
-open City 6 5 N door
-open City 7 2 N door
-open City 7 4 S window
-person A Adam m
+C.. C.. Cn. D.. Dh2 D.. D..
+C.. C.. D.. D.. Dh2 D.. D..
+C.. E.. E.. D.. D.. Dh3 B..
+E.. E.. Ev4 B.. D.. Dh3 B..
+Ec. Et. Ev4 B.. Bs. Bd1 Bd1
+F.. E.. F.. B.. B.. Ac. A..
+F.. Fa5 Fa5 B.. B.. At. A..
+open City 3 1 E door
+open City 4 4 W door
+open City 6 4 W door
+open City 7 7 S window
+person A Anna f
 person B Bea f
 person C Carl m
 person D Dan m
-person E Eva f
+person E Eli m
 person F Finn m
-silent V Vince m
-clue A is line col v
-clue B is not beside i
-clue C dist E 6
-clue D is in E
-clue D is col 1
-clue E is sees c
-clue F is beside c
-clue F alonewith C
-solution A=1:6:5 B=1:3:7 C=1:2:4 D=1:5:1 E=1:7:3 F=1:1:6 V=1:4:2
+silent V Vlad m
+clue A is in F
+clue A is col 2
+clue B is not sees d
+clue C is sees h
+clue C is col 6
+clue D is line row n
+clue D is in B|C
+clue E is sees s
+clue F is beside s
+clue F is in E
+solution A=1:7:2 B=1:6:7 C=1:2:6 D=1:1:1 E=1:5:4 F=1:3:3 V=1:4:5
 ''',
   '''
 case cat-expert-065
@@ -20252,53 +20251,52 @@ solution A=1:2:2 B=1:1:6 C=1:3:1 D=1:4:4 E=1:6:5 F=1:7:3 V=1:5:7
 ''',
   '''
 case cat-expert-069
-title The Enchanted Sardine Tin in the Bistro
+title The Magic Sardine Tin in the Bistro
 setting paris
 rule liar
-area A Plaza
+area A Kiosk Corner
 area B Bakery
-area C Boulevard
-area D Kiosk Corner
-area E Bookshop
-area F Bistro
-kind 1 block flower bed
-kind w block display case
-kind q sit basket
-kind c sit car
+area C Bookshop
+area D Boulevard
+area E Bistro
+area F Terrace
 kind k block kiosk
-kind d sit bookshelf
-kind a block table
+kind v block counter
+kind s block shelf
+kind 2 sit bookcase
+kind m block bus
+kind y block long table
 kind h sit chair
 grid Paris_Crossroads 7 7
-F.. B.. Bw2 E.. E.. Ed. D..
-Fa. B.. Bw2 E.. A.. A.. Dk.
-Fh. F.. B.. Bq. A.. A.. D..
-F.. B.. B.. Cc3 Cc3 A.. D..
-F.. F.. B.. B.. C.. A11 A11
-F.. F.. F.. C.. C.. A.. A11
-F.. Fa. Fh. C.. A.. A.. A..
-open Paris_Crossroads 2 2 S door
-open Paris_Crossroads 2 6 N door
-open Paris_Crossroads 5 4 N door
+B.. B.. Bv1 Bv1 Bs. D.. D..
+B.. B.. B.. B.. B.. Dm3 D..
+B.. B.. Bs. B.. D.. Dm3 D..
+C22 C22 C.. Ey4 D.. Dm3 D..
+C.. C.. C.. Ey4 Eh. F.. F..
+C.. A.. A.. E.. F.. Fh. F..
+A.. Ak. A.. Fh. F.. F.. F..
+open Paris_Crossroads 3 2 S door
+open Paris_Crossroads 6 3 E door
 open Paris_Crossroads 1 5 N window
 person A Adam m
 person B Ben m
-person C Carl m
-person D Dan m
+person C Cora f
+person D Dana f
 person E Eva f
-person F Faye f
-silent V Val m
-clue A is beside a
-clue A is sees d
-clue B offset C -3 *
-clue B is in E|F
-clue B is not beside d
-clue C is line col a
-clue D is row 5
-clue D is border
-clue E is in A|C
-clue F alonewith A
-solution A=1:2:6 B=1:1:4 C=1:4:2 D=1:5:1 E=1:6:5 F=1:7:7 V=1:3:3
+person F Finn m
+silent V Vince m
+clue A dist C 6
+clue A is row 1
+clue B is beside k
+clue B is line col k
+clue C is beside y
+clue C is in B|E
+clue D is in D|F
+clue E is not sees s
+clue F is col 5
+clue F offset E 1 *
+clue * count 1 on h
+solution A=1:1:6 B=1:6:2 C=1:2:1 D=1:7:7 E=1:4:3 F=1:5:5 V=1:3:4
 ''',
   '''
 case cat-expert-070
@@ -20595,7 +20593,7 @@ area D Cafe
 area E Park
 area F Street
 kind i block bin
-kind y block display case
+kind d block clothes rack
 kind v block reception desk
 kind k block counter
 kind e sit tree
@@ -20606,8 +20604,8 @@ Cv2 C.. E.. E.. E.. F.. Fm.
 Cv2 E.. E.. E.. Ef4 Ef4 Ef4
 C.. D.. D.. E.. E.. E.. E..
 D.. D.. D.. B.. E.. E.. E..
-D.. D.. B.. By1 Ee. E.. E..
-Dk3 Dk3 B.. By1 E.. A.. E..
+D.. D.. B.. Bd1 Ee. E.. E..
+Dk3 Dk3 B.. Bd1 E.. A.. E..
 D.. D.. B.. B.. A.. A.. Ai.
 person A Anna f
 person B Bea f
@@ -20849,7 +20847,7 @@ solution A=1:6:6 B=1:2:5 C=1:1:2 D=1:8:7 E=1:3:8 F=1:7:3 G=1:5:1 V=1:4:4
 ''',
   '''
 case cat-expert-081
-title The Tiny Mouse in the Boulevard
+title The Tiny Mouse in the Kiosk Corner
 setting paris
 rule notouch
 area A Kiosk Corner
@@ -20868,13 +20866,12 @@ kind y block long table
 kind h sit chair
 kind t sit tree
 kind v block counter
-kind x block corner counter
 kind d sit bookshelf
 grid Paris_Crossroads 8 8
 D.. Et. E.. C.. Cu. C.. F.. F..
-Dh. E.. F.. C.. F.. Fv3 F.. F..
-Dy2 Fx4 Fx4 F.. F.. Fv3 F.. F..
-Dy2 Fx4 F.. F.. F.. F.. F.. F..
+Dh. E.. F.. C.. F.. Fv3 F.. Fh.
+Dy2 Fv4 F.. F.. F.. Fv3 F.. F..
+Dy2 Fv4 F.. F.. F.. F.. F.. F..
 G.. Gd. G.. Ak. Ai. F.. A.. A..
 B.. B.. A.. A.. A11 A11 A.. A..
 B.. Bb. A.. A.. A11 A.. A.. A..
@@ -20891,24 +20888,25 @@ person E Eva f
 person F Finn m
 person G Gina f
 silent V Vlad m
-clue A is in B|E
-clue B is line row y
-clue C offset E 3 *
-clue C is not sees i
-clue D is beside u
-clue E is not border
-clue F is line row b
-clue F is line col x
-clue G notwith B
-clue G is not in A
-extra A is in B|F
-extra A is col 1
-extra B is line col i
-extra C is not sees u
-extra E is not sees k
-extra E is sees v
-extra G is not sees b
-solution A=1:8:1 B=1:4:5 C=1:6:8 D=1:1:6 E=1:3:7 F=1:7:3 G=1:5:2 V=1:2:4
+clue A is beside 1
+clue B is not beside b
+clue C is in B
+clue D dir B 1 0
+clue D only beside v
+clue E is sees t
+clue F is border
+clue G is line row 1
+extra A is row 7
+extra B is not sees d
+extra B is not sees h
+extra C is not sees b
+extra C is col 1
+extra D is line row y
+extra F is not sees i
+extra F is not sees 1
+extra G is in A
+extra G is col 3
+solution A=1:7:6 B=1:1:4 C=1:8:1 D=1:3:7 E=1:2:2 F=1:5:8 G=1:6:3 V=1:4:5
 ''',
   '''
 case cat-expert-082
@@ -21037,68 +21035,63 @@ solution A=1:2:4 B=1:5:5 C=1:6:1 D=1:4:2 E=1:7:6 F=1:1:8 G=1:8:3 V=1:3:7
 ''',
   '''
 case cat-expert-084
-title The Enchanted Ball of Wool in the Roofs
+title The Enchanted Ball of Wool in the Attic
 setting rooftops
 rule notouch
-area A Alley
-area B Bakery
-area C Attic
-area D Roofs
+area A Roofs
+area B Attic
+area C Back Yard
+area D Alley
 area E Fire Escape
-area F Back Yard
-kind g block planter
-kind j sit crate
-kind w block counter
-kind v sit basket
+area F Bakery
+kind a block chimney
 kind o sit window seat
 kind i sit trunk
+kind j sit crate
+kind f block bicycle
 kind k sit cardboard box
-kind a block chimney
-kind b block plant
+kind g block planter
+kind w block counter
+kind t sit chair
 grid Rooftops 8 8
-F.. F.. Fj. Co3 Co3 Ck. C.. C..
-F.. F.. C.. C.. C.. C.. C.. C..
-B.. B.. C.. Ci. C.. C.. C.. C..
-B.. B.. B.. E.. Eg4 Eg4 C.. Da.
-Bv. B.. E.. E.. Eb. E.. D.. Da.
-Bw2 Bw2 B.. E.. E.. E.. D.. D..
-B.. B.. A.. Eb. A.. Aj. A.. A..
-B.. B.. Ag1 Ag1 A.. A.. A.. A..
-open Rooftops 2 3 W door
-open Rooftops 3 2 E door
-open Rooftops 4 7 W door
-open Rooftops 4 7 S door
-open Rooftops 4 3 E door
-open Rooftops 3 8 E window
+F.. Fw3 Fw3 F.. C.. C.. Cj. A..
+F.. F.. F.. Ft. C.. C.. Cf. Aa.
+F.. F.. F.. F.. C.. C.. C.. A..
+F.. F.. E.. E.. E.. C.. C.. C..
+F.. Ft. Eg2 E.. E.. D.. Cj. C..
+E.. Ef. Eg2 Ef. E.. D.. Dk. B..
+E.. E.. B.. E.. D.. Dk. D.. B..
+Bi. B.. B.. Bo1 Bo1 B.. B.. B..
+open Rooftops 2 5 W door
+open Rooftops 4 3 W door
+open Rooftops 6 8 N door
 person A Anna f
-person B Ben m
-person C Carl m
+person B Bea f
+person C Cora f
 person D Dan m
 person E Eli m
 person F Faye f
 person G Gus m
-silent V Vicky f
-clue A notwith G
-clue B is sees g
-clue C offset D -2 *
-clue D is beside i
-clue E is in B|E
-clue E is line row w
-clue F offset A * 3
-clue F others m 2
-clue G is line row g
-clue G is in B|F
-extra A is not sees j
-extra A is line col i
-extra B is in A|B
-extra B is in A|E
-extra C is in C|F
-extra C is in C|D
-extra D is row 3
-extra E is in C|E
-extra F is row 2
-extra G is border
-solution A=1:5:4 B=1:8:8 C=1:1:5 D=1:3:3 E=1:6:6 F=1:2:7 G=1:4:1 V=1:7:2
+silent V Val m
+clue A is in E
+clue A is not sees f
+clue B is in A|B
+clue C is line row j
+clue D offset B * -3
+clue D is in B|E
+clue E only beside w
+clue F dist E 7
+clue G only beside o
+extra A is not sees g
+extra B is in B|C
+extra B is col 8
+extra C is sees j
+extra C is beside j
+extra D is in D|E
+extra E is line col t
+extra F is not sees o
+extra F is in C
+solution A=1:7:1 B=1:6:8 C=1:1:6 D=1:5:5 E=1:2:2 F=1:4:7 G=1:8:3 V=1:3:4
 ''',
   '''
 case cat-expert-085
@@ -21281,66 +21274,67 @@ solution A=1:1:7 B=1:6:8 C=1:5:4 D=1:8:5 E=1:7:2 F=1:2:3 G=1:4:6 V=1:3:1
 ''',
   '''
 case cat-expert-088
-title The Vanishing Cat Treat Bag in the Cafe
+title The Vanishing Cat Treat Bag in the Park
 setting city
 rule notouch
-area A Square
+area A Street
 area B Cafe
-area C Park
-area D Street
-area E Shop
-area F Bank
-kind i block bin
+area C Shop
+area D Bank
+area E Park
+area F Square
+kind a sit car
 kind o block long table
 kind c sit chair
-kind h block hedge
-kind u block bus
-kind y block display case
-kind v block reception desk
+kind d block clothes rack
 kind t block table
+kind v block reception desk
+kind e sit tree
+kind i block bin
+kind h block hedge
 grid City 8 8
-Ai. D.. D.. D.. D.. D.. B.. B..
-A.. A.. D.. D.. D.. Di. B.. B..
-Ey5 E.. D.. Du4 Du4 Du4 B.. B..
-Ey5 C.. Ch3 C.. Bc. B.. B.. B..
-E.. C.. Ch3 C.. Bo1 Fc. Ft. F..
-E.. E.. C.. C.. Bo1 F.. Fv6 Fv6
-E.. C.. C.. C.. F.. F.. F.. Fc.
-E.. C.. C.. Ch2 Ch2 C.. F.. F..
-open City 3 7 W door
-open City 7 4 E door
-open City 4 1 W window
-open City 8 8 S window
-person A Anna f
-person B Ben m
+E.. E.. Ee. Ee. D.. D.. D.. Dc.
+Ei. E.. B.. Dv4 Dv4 D.. D.. D..
+E.. E.. Bo2 B.. B.. D.. D.. D..
+E.. E.. Bo2 Bc. B.. B.. D.. D..
+E.. C.. B.. C.. C.. B.. D.. F..
+E.. C.. C.. C.. C.. C.. D.. F..
+Ei. E.. E.. Cd3 Cd3 Ct. Fh5 F..
+Aa1 Aa1 A.. A.. F.. Fh5 Fh5 F..
+open City 6 7 E door
+open City 6 2 W door
+open City 6 6 E door
+open City 7 6 S door
+open City 8 4 N door
+person A Adam m
+person B Bea f
 person C Cora f
-person D Dana f
-person E Eli m
+person D Dan m
+person E Eva f
 person F Finn m
-person G Gus m
-silent V Victor m
-clue A dist C 5
-clue A is line col o
-clue A is beside i
-clue B offset D * -1
-clue B is in B
-clue C is not sees v
-clue D is col 8
-clue D is not sees c
-clue D is in A|B
-clue E notwith G
-clue F others f 0
-clue G offset E 2 *
-clue G is in C|E
+person G Gina f
+silent V Vince m
+clue A is not beside e
+clue B dir A 0 -1
+clue B is not sees v
+clue C is in C|E
+clue D is line row d
+clue D is not sees h
+clue E dir A -1 0
+clue E is col 4
+clue F is in A|E
+clue F alone
+clue G dist D 7
+clue G is line row e
+extra A is not sees t
+extra A is not sees a
 extra B is row 4
-extra C is not sees t
-extra C is line col u
-extra E is line row u
-extra E is in B|D
-extra F is not sees h
-extra F is in C|F
-extra G only beside y
-solution A=1:2:5 B=1:4:7 C=1:6:4 D=1:1:8 E=1:3:3 F=1:7:6 G=1:5:1 V=1:8:2
+extra C is not sees e
+extra C is in B|C
+extra E is beside o
+extra F is areacorner
+extra G is in E|F
+solution A=1:6:8 B=1:4:7 C=1:5:5 D=1:7:3 E=1:3:4 F=1:8:1 G=1:1:2 V=1:2:6
 ''',
   '''
 case cat-expert-089
@@ -21798,7 +21792,7 @@ kind i sit trunk
 kind h sit long bench
 kind p block bin
 kind f block bicycle
-kind x block display case
+kind w block counter
 kind s block table
 kind t sit chair
 kind a block chimney
@@ -21810,7 +21804,7 @@ Bh2 Bh2 Bh2 C.. C.. A.. A.. Aj.
 B.. B.. B.. Cp. A.. A.. A.. A..
 F.. F.. Fa. E.. Et. E.. E.. E..
 F.. Fc4 F.. F.. Es. E.. E.. E..
-F.. Fc4 Fa. Ex3 Ex3 E.. E.. E..
+F.. Fc4 Fa. Ew3 Ew3 E.. E.. E..
 F.. F.. F.. Es. Et. E.. E.. E..
 person A Anna f
 person B Ben m
@@ -21827,7 +21821,7 @@ clue D dir C -1 -1
 clue E is beside p
 clue F is col 1
 clue G is line col s
-clue G is beside x
+clue G is beside w
 clue * count 1 on h
 extra B is not sees a
 extra B is in E|F
@@ -22032,57 +22026,63 @@ case cat-expert-100
 title The Lucky Sock in the Street
 setting city
 rule notouch
-area A Cafe
+area A Park
 area B Square
-area C Street
-area D Shop
-area E Park
+area C Shop
+area D Street
+area E Cafe
 area F Bank
+kind h block hedge
+kind i block bin
+kind s block shelf
+kind q block service counter
+kind m block lamp
+kind r block corner counter
+kind v block reception desk
 kind t block table
 kind c sit chair
-kind r block corner counter
-kind h block hedge
-kind m block lamp
-kind y block display case
-kind s block shelf
-kind e sit tree
-kind v block reception desk
 grid City 8 8
-Fc. F.. F.. F.. Ee. E.. B.. B..
-Ft. F.. F.. F.. D.. Bh2 Bh2 B..
-Fv4 Fv4 F.. D.. D.. Dy3 Dy3 B..
-C.. C.. Ds. D.. At. Ac. A.. Ar1
-C.. C.. Ds. D.. At. Ac. Ar1 Ar1
-C.. C.. D.. A.. A.. A.. A.. A..
-C.. Cm. D.. A.. A.. A.. A.. A..
-Cm. D.. D.. A.. A.. A.. A.. A..
+B.. D.. D.. D.. D.. D.. D.. D..
+Bi. B.. B.. D.. Dm. D.. Di. Ai.
+Ft. E.. E.. Er3 E.. Dm. A.. A..
+Fc. E.. E.. Er3 Er3 A.. A.. A..
+F.. F.. E.. E.. E.. Ah1 Ah1 A..
+F.. Fv4 E.. E.. C.. C.. A.. A..
+F.. Fv4 C.. Cs. Cq2 Cq2 C.. A..
+F.. F.. C.. C.. Cs. C.. C.. C..
+open City 2 3 S door
+open City 2 4 S door
+open City 4 2 S door
+open City 5 6 S door
+open City 8 1 S window
 person A Anna f
-person B Ben m
+person B Bea f
 person C Cora f
 person D Dan m
-person E Eva f
-person F Faye f
-person G Gus m
-silent V Val m
-clue A is in D
-clue B diag F
-clue B is col 2
-clue C is beside v
-clue D is not beside y
-clue E is line row t
-clue F is not border
-clue G is beside c
-extra A is line col e
-extra B is in C|D
-extra D is not sees t
-extra D is in A|D
-extra E is sees c
-extra E is beside r
-extra F is in A
-extra F is not sees r
-extra G is not sees v
-extra G is col 6
-solution A=1:2:5 B=1:5:2 C=1:3:3 D=1:8:8 E=1:4:7 F=1:7:4 G=1:6:6 V=1:1:1
+person E Eli m
+person F Finn m
+person G Gina f
+silent V Vera f
+clue A is not in B
+clue B dist F 5
+clue C only beside t
+clue D is beside i
+clue D others f 1
+clue E is line col i
+clue F alonewith G
+clue G is sees q
+extra A is in D
+extra A is not sees i
+extra B is sees r
+extra B is not sees m
+extra D is in B|D
+extra E is in A|F
+extra E is not sees t
+extra F is line row v
+extra F is beside q
+extra G is areacorner
+extra G is line col h
+solution A=1:1:4 B=1:3:3 C=1:4:1 D=1:2:6 E=1:5:8 F=1:6:5 G=1:7:7 V=1:8:2
 ''',
   '''
 case cat-huge-001
@@ -22318,7 +22318,6 @@ kind t block table
 kind c sit chair
 kind d block clothes rack
 kind s block shelf
-kind n sit bench
 kind e sit tree
 kind r block corner counter
 grid City 10 10
@@ -22327,11 +22326,17 @@ C.. Cs. A.. A.. A.. A.. A.. A.. A.. A..
 C.. C.. Ee. Ai. A.. A.. A.. A.. A.. A..
 C.. C.. E.. Ai. A.. A.. Aa2 A.. A.. A..
 C.. C.. Cd4 A.. A.. A.. Aa2 A.. A.. A..
-C.. Cs. Cd4 D.. D.. Dn. B.. B.. B.. B..
+C.. C.. Cd4 Di. D.. D.. B.. B.. B.. B..
 C.. F.. C.. F.. F.. B.. B.. Bt. Bc. B..
 Ft. Fc. F.. Fr5 F.. F.. Bt. B.. Bv3 Bv3
 F.. F.. Fr5 Fr5 F.. F.. Bc. B.. B.. B..
 F.. F.. F.. F.. B.. B.. B.. B.. B.. B..
+open City 2 3 W door
+open City 5 3 N door
+open City 5 8 S door
+open City 6 5 S door
+open City 8 7 W door
+open City 10 3 S window
 person A Anna f hat,glasses
 person B Bea f hat
 person C Carl m scarf
@@ -22343,30 +22348,28 @@ person H Hugo m hat
 person I Ivan m hat,glasses,scarf
 silent V Viola f
 clue A is beside i
-clue A is row 5
-clue B dist E 5
-clue B is in A|D
-clue C dist F 5
-clue C is line col t
-clue D is col 10
+clue A is sees a
+clue B is in D
+clue C notwith F
+clue D is sees i
+clue E is not in F
 clue E only beside c
-clue F is not beside n
-clue G notwith H
-clue G is row 7
-clue G is line col u
-clue H with D
-clue I only beside u
-clue I is row 1
-extra B is not sees i
-extra C is not sees t
-extra D is sees u
-extra D is line row i
-extra E is not sees r
-extra E is not sees v
-extra F is in B|F
-extra F is beside t
-extra H is not sees d
-extra H is not sees c
+clue F is row 8
+clue F dir C 1 1
+clue G offset E -2 *
+clue G is sees v
+clue H is not sees i
+clue H is col 5
+clue I is line row u
+extra C is in C|E
+extra C is not sees d
+extra D is in A|B
+extra D is not sees s
+extra E is line col t
+extra F is not sees v
+extra G is not sees c
+extra H is not sees t
+extra I is in A|D
 solution A=1:5:4 B=1:6:6 C=1:4:1 D=1:3:10 E=1:9:8 F=1:8:2 G=1:7:9 H=1:2:5 I=1:1:7 V=1:10:3
 ''',
   '''
@@ -22662,7 +22665,7 @@ solution A=1:10:1 B=1:6:10 C=1:7:7 D=1:3:6 E=1:9:9 F=1:2:4 G=1:5:2 H=1:8:5 I=1:1
 ''',
   '''
 case cat-huge-009
-title The Magic Sardine Tin in the Bistro
+title The Last Sardine Tin in the Bistro
 setting paris
 area A Bookshop
 area B Bistro
@@ -23189,74 +23192,71 @@ case cat-huge-016
 title The Enchanted Collar Bell in the Shop
 setting city
 area A Square
-area B Cafe
-area C Street
-area D Shop
-area E Park
-area F Bank
-kind l sit long bench
-kind m block lamp
-kind r block corner counter
-kind c sit chair
-kind u block bus
-kind d block clothes rack
-kind q block service counter
-kind e sit tree
-kind f sit fence
+area B Bank
+area C Park
+area D Cafe
+area E Street
+area F Shop
+kind h block hedge
 kind v block reception desk
+kind e sit tree
+kind t block table
+kind c sit chair
+kind k block counter
+kind j sit corner bench
+kind m block lamp
+kind s block shelf
+kind q block service counter
+kind d block clothes rack
 grid City 10 10
-B.. B.. B.. Br3 B.. B.. B.. Br2 Br2 B..
-B.. B.. Br3 Br3 B.. B.. B.. B.. Br2 B..
-B.. B.. B.. B.. Bc. B.. B.. B.. B.. Bc.
-C.. D.. D.. B.. B.. B.. B.. E.. E.. E..
-C.. Dq6 Dq6 B.. B.. B.. B.. Ee. E.. E..
-Cu4 D.. D.. D.. D.. D.. E.. Ef7 Ef7 Ef7
-Cu4 Dd5 Dd5 D.. D.. D.. Fv8 E.. E.. F..
-Cu4 C.. D.. D.. D.. D.. Fv8 F.. F.. F..
-C.. C.. D.. D.. D.. A.. A.. A.. F.. F..
-C.. C.. Al1 Al1 Al1 A.. A.. Am. A.. A..
-open City 3 2 S door
-open City 5 1 E door
-open City 6 6 E door
-open City 9 8 N door
-open City 1 8 N window
-open City 8 10 E window
-person A Anna f
-person B Bea f glasses
-person C Cora f
-person D Dana f
-person E Eli m hat,scarf
-person F Faye f hat,glasses
-person G Gina f
-person H Hugo m hat,glasses
-person I Ida f glasses
-silent V Vera f
-clue A is not sees q
-clue B is not sees r
-clue B dir C -1 0
-clue C dir G -1 1
-clue C is in F
-clue C is line col m
-clue D others any 2
-clue D is beside r
-clue E is line col v
-clue F with A
-clue F only beside q
-clue G is line col r
-clue H is beside f
-clue I is in B|C
-clue I is col 4
-clue * group m border
-extra A is line row u
-extra A is not sees m
-extra B is not sees c
-extra D is beside c
-extra E is not sees f
-extra E is in B
-extra F is sees f
-extra G is on l
-extra H is line row e
-solution A=1:7:6 B=1:4:1 C=1:8:8 D=1:2:5 E=1:1:7 F=1:6:2 G=1:10:3 H=1:5:10 I=1:3:4 V=1:9:9
+B.. B.. B.. Bv3 B.. B.. A.. Ah1 Ah1 A..
+Bv2 Bv2 B.. Bv3 B.. B.. B.. F.. Ah1 A..
+F.. B.. B.. B.. F.. Fd8 Fq7 Fq7 A.. A..
+F.. F.. F.. F.. F.. Fd8 F.. Fs. E.. E..
+Fs. F.. F.. D.. D.. D.. F.. Em. E.. E..
+F.. F.. F.. D.. Dj6 D.. D.. E.. E.. Em.
+F.. F.. F.. Dj6 Dj6 D.. D.. Dt. E.. E..
+D.. D.. D.. D.. Dk4 D.. D.. Dc. Ce. E..
+D.. D.. D.. D.. Dk4 D.. Dc. D.. C.. C..
+Dk5 Dk5 D.. D.. D.. D.. D.. C.. C.. C..
+open City 3 3 S door
+open City 10 8 N door
+open City 1 1 N window
+open City 7 1 W window
+open City 10 5 S window
+person A Anna f hat,glasses
+person B Ben m hat
+person C Carl m scarf
+person D Dan m hat,glasses
+person E Eli m hat
+person F Finn m hat,glasses
+person G Gus m hat,glasses
+person H Hana f hat,glasses
+person I Ivan m scarf
+silent V Vince m
+clue A is front door
+clue B is line row q
+clue C is beside q
+clue D is sees v
+clue D is row 1
+clue E dist A 3
+clue F offset H 1 *
+clue F is in A|D
+clue G dist B 10
+clue G others f 1
+clue H is sees j
+clue H is areacorner
+clue I is line col s
+extra A is sees c
+extra B is in A
+extra D is line col k
+extra E is in C
+extra E is not sees e
+extra F is in D|E
+extra G is not sees q
+extra I is not sees t
+extra I is in A|F
+solution A=1:10:8 B=1:3:10 C=1:4:7 D=1:1:2 E=1:8:9 F=1:6:5 G=1:9:6 H=1:5:4 I=1:7:1 V=1:2:3
 ''',
   '''
 case cat-huge-017
@@ -23555,74 +23555,80 @@ setting paris
 area A Plaza
 area B Bistro
 area C Kiosk Corner
-area D Bookshop
-area E Bakery
+area D Bakery
+area E Bookshop
 area F Boulevard
 area G Terrace
 kind n sit long bench
 kind f block fountain
+kind b sit bench
 kind a block table
 kind h sit chair
 kind y block long table
 kind k block kiosk
-kind 1 block flower bed
-kind b sit bench
+kind o block hedge
+kind v block counter
 kind d sit bookshelf
-kind w block display case
-kind q sit basket
+kind c sit car
 kind t sit tree
 grid Paris_Crossroads 10 10
-C14 C.. Ck. C.. C.. C.. C.. C.. E.. Eq.
-C14 C14 C.. E.. E.. Ew5 C.. Cb. E.. Eh.
-C.. C.. C.. C.. C.. Ew5 E.. E.. E.. E..
-C13 C13 C.. C.. C.. E.. Eh. G.. G.. B..
-C13 A.. A.. A.. A.. Ga. G.. G.. G.. B..
-A.. A.. A.. A.. A.. Gh. G.. G.. G.. B..
-Af. An1 An1 An1 A.. Gh. B.. B.. Bh. Ba.
-A.. A.. A.. A.. A.. Ga. B.. Dd. D.. D..
-A.. F.. Ft. A.. B.. By2 B.. Dd. D.. D..
-F.. F.. F.. Ft. Bh. By2 B.. D.. D.. D..
-open Paris_Crossroads 4 10 N door
-open Paris_Crossroads 1 10 N window
-person A Adam m scarf
-person B Ben m hat,scarf
+F.. F.. C.. C.. C.. C.. C.. C.. C.. C..
+F.. F.. F.. C.. C.. Cb. Cn3 C.. C.. C..
+F.. Fc6 F.. Ft. C.. C.. Cn3 C.. Co4 C..
+F.. Fc6 Dv5 D.. D.. Ck. Cn3 Cb. Co4 An1
+F.. Ft. Dv5 D.. G.. G.. A.. A.. A.. An1
+B.. B.. B.. D.. G.. Gn7 G.. A.. A.. An1
+B.. B.. B.. G.. G.. Gn7 G.. A.. Ab. A..
+B.. Bh. B.. B.. G.. Gn7 Gh. A.. Af. Ed.
+Bh. By2 G.. G.. G.. G.. Ga. A.. A.. E..
+Ba. By2 G.. G.. G.. G.. G.. E.. Ed. E..
+open Paris_Crossroads 4 6 W door
+open Paris_Crossroads 4 3 W door
+open Paris_Crossroads 6 1 N door
+open Paris_Crossroads 6 3 N door
+open Paris_Crossroads 8 3 S door
+open Paris_Crossroads 10 1 S window
+person A Anna f scarf
+person B Bea f glasses
 person C Carl m
-person D Dan m glasses
-person E Eva f scarf
-person F Faye f hat
-person G Gus m hat
-person H Hugo m hat,scarf
-person I Ida f hat,scarf
-silent V Vlad m
-clue A is beside a
-clue B is line row d
-clue C is corner
-clue D is sees w
-clue E is sees t
-clue F others m 0
-clue G is line col y
-clue G is in C|G
-clue H is beside n
-clue I diag H
-clue I others hat 2
-clue * group f not border
-clue * count 1 on b
-extra A is in B|D
-extra B is line col t
-extra B is col 4
-extra C is in E|F
-extra D is beside h
-extra D only beside w
-extra E only beside t
-extra F is in G
-extra F is line row 1
-extra H is line row h
-extra I is not sees a
-solution A=1:6:10 B=1:8:4 C=1:10:1 D=1:3:7 E=1:9:2 F=1:4:9 G=1:1:6 H=1:7:5 I=1:5:3 V=1:2:8
+person D Dana f hat,glasses
+person E Eli m
+person F Finn m glasses
+person G Gus m glasses
+person H Hugo m scarf
+person I Ivan m
+silent V Vanda f
+clue A dist E 11
+clue B is row 2
+clue B with H
+clue C is not on n
+clue D is in F|G
+clue D others m 2
+clue E is sees h
+clue F is line row d
+clue F is col 5
+clue G is line row y
+clue H only beside c
+clue I others f 1
+clue I is beside b
+clue I is line col f
+clue * count 3 on n
+extra A is not sees a
+extra A is not sees c
+extra B is not sees b
+extra C is not sees d
+extra C is in C
+extra D is in C|G
+extra E is not sees n
+extra E is beside h
+extra G is sees a
+extra G is in A|G
+extra H is col 2
+solution A=1:4:10 B=1:2:1 C=1:1:8 D=1:7:6 E=1:8:3 F=1:10:5 G=1:9:4 H=1:5:2 I=1:6:9 V=1:3:7
 ''',
   '''
 case cat-huge-022
-title The Precious Kitten in the Laundry
+title The Precious Kitten in the Courtyard
 setting flats
 area A Laundry
 area B Bedroom
@@ -24076,76 +24082,78 @@ solution A=1:9:8 B=1:10:9 C=1:4:5 D=1:6:10 E=1:5:6 F=1:8:3 G=1:3:2 H=1:1:4 I=1:2
 ''',
   '''
 case cat-huge-028
-title The Last Cat Treat Bag in the Cafe
+title The Last Cat Treat Bag in the Bank
 setting city
 area A Square
-area B Bank
+area B Street
 area C Cafe
 area D Park
 area E Shop
-area F Street
+area F Bank
+kind u block bus
+kind i block bin
+kind a sit car
 kind l sit long bench
-kind e sit tree
-kind v block reception desk
+kind o block long table
 kind c sit chair
 kind t block table
+kind j sit corner bench
 kind h block hedge
-kind p sit picnic blanket
-kind i block bin
-kind y block display case
+kind n sit bench
 kind d block clothes rack
-kind a sit car
+kind s block shelf
+kind v block reception desk
 grid City 10 10
-F.. F.. B.. B.. B.. B.. Bc. Bv2 Ed8 Ed8
-Faa Faa F.. B.. B.. B.. Bc. Bv2 B.. E..
-F.. F.. F.. B.. B.. B.. E.. Ey7 E.. E..
-D.. Dh3 Dh3 E.. E.. Et. E.. Ey7 E.. A..
-Dp5 D.. D.. E.. E.. E.. E.. Al1 Al1 Al1
-Dp5 D.. Cc. Ct. E.. E.. E.. A.. A.. A..
-D.. D.. D.. D.. Ed9 Ed9 E.. A.. A.. A..
-Dh6 Dh6 D.. D.. E.. A.. A.. A.. A.. A..
-D.. Di. D.. D.. D.. A.. A.. A.. A.. A..
-D.. D.. D.. Dp4 Dp4 Ae. A.. A.. Ae. A..
-open City 1 3 S door
-open City 3 4 S door
-open City 1 4 N window
-person A Adam m glasses,scarf
-person B Bea f
-person C Carl m
-person D Dana f
-person E Eva f hat,glasses
-person F Finn m hat,scarf
-person G Gina f
-person H Hana f hat
-person I Ivan m scarf
-silent V Vicky f
-clue A is line col c
-clue B dir E 0 1
-clue B others m 0
-clue B is not sees i
-clue C is row 3
-clue D is not beside i
-clue E is line row d
-clue F is col 6
-clue F alonewith G
-clue G offset A 1 *
-clue H is beside y
-clue I is in B
-clue I is line col h
-clue * group hat not border
-extra A is not sees c
-extra A is in E
-extra C is in B|E
-extra C is in C|E
-extra D is in D|F
-extra D is in A|D
-extra E is not sees l
-extra E is not sees p
-extra F is in A|F
-extra G is line row t
-extra G is in A
-extra H is line col d
-solution A=1:5:7 B=1:8:4 C=1:3:10 D=1:10:1 E=1:7:2 F=1:9:6 G=1:6:8 H=1:4:9 I=1:1:3 V=1:2:5
+Fv9 Fv9 B.. Bl3 Bl3 Bl3 B.. B.. E.. E..
+F.. F.. Ba2 Ba2 B.. B.. B.. B.. E.. E..
+F.. F.. B.. B.. B.. B.. B.. E.. E.. E..
+F.. F.. F.. B.. B.. D.. D.. E.. Es. Et.
+Fv8 F.. F.. B.. D.. D.. Ed7 Ed7 E.. Ai.
+Fv8 C.. F.. Dh6 Dh6 E.. E.. E.. Et. A..
+Cc. Ct. D.. D.. D.. E.. Es. E.. A.. A..
+Cc. Co4 Dn. C.. D.. C.. Cj5 A.. A.. Au1
+C.. Co4 C.. C.. C.. Cj5 Cj5 A.. A.. Au1
+C.. C.. C.. C.. C.. C.. C.. A.. A.. Au1
+open City 3 3 S door
+open City 6 2 W door
+open City 7 3 N door
+open City 2 10 E window
+person A Adam m
+person B Ben m glasses
+person C Cora f
+person D Dana f scarf
+person E Eva f hat,scarf
+person F Faye f hat,glasses
+person G Gus m glasses,scarf
+person H Hugo m
+person I Ida f hat,glasses
+silent V Viola f
+clue A is not border
+clue B only beside h
+clue C alonewith E I
+clue D offset F * 1
+clue D is row 9
+clue E is line row i
+clue F with B
+clue F is line col a
+clue G is in B
+clue G is not sees l
+clue H is in C|F
+clue I is front window
+clue * count 0 on l
+extra A is not sees d
+extra A is not sees h
+extra B is col 5
+extra C is not sees n
+extra C is not sees s
+extra D is in B|C
+extra E is not sees v
+extra E is not sees a
+extra F is sees a
+extra G is row 3
+extra H is not sees t
+extra H is sees c
+solution A=1:4:2 B=1:7:5 C=1:6:6 D=1:9:4 E=1:5:9 F=1:8:3 G=1:3:7 H=1:10:1 I=1:2:10 V=1:1:8
 ''',
   '''
 case cat-huge-029
@@ -24441,77 +24449,74 @@ case cat-huge-033
 title The Silver Fish in the Boulevard
 setting paris
 area A Plaza
-area B Boulevard
-area C Bakery
-area D Bistro
+area B Kiosk Corner
+area C Bistro
+area D Terrace
 area E Bookshop
-area F Kiosk Corner
-area G Terrace
-kind 1 block flower bed
-kind b sit bench
-kind m block bus
-kind l block lamp
-kind w block display case
-kind y block long table
-kind h sit chair
-kind p block plant
-kind d sit bookshelf
-kind j block service counter
+area F Boulevard
+area G Bakery
+kind e block statue
 kind k block kiosk
-kind o block hedge
+kind a block table
+kind h sit chair
 kind 0 block planter
+kind n sit long bench
+kind d sit bookshelf
+kind g sit rug
+kind t sit tree
+kind o block hedge
+kind x block corner counter
 grid Paris_Crossroads 10 10
-B.. B.. B.. B.. B.. B.. A.. A.. A.. A..
-Bm2 Bm2 Bm2 B.. Ed. A.. A.. A.. A11 A..
-Cw3 Bl. B.. B.. Ej5 A.. A.. Ab. A11 A11
-Cw3 B.. B.. B.. Ej5 E.. E.. E.. E.. E..
-C.. B.. B.. E.. E.. E.. E.. E.. E.. Ed.
-C.. B.. G.. E.. D.. E.. E.. E.. E.. E..
-G.. G.. G.. D.. Dp. E.. F.. F.. F.. E..
-G.. G.. G.. D.. D.. D.. F.. F.. F.. F..
-G07 G07 D.. Dy4 D.. D.. D.. F.. F.. F..
-D.. D.. Dh. Dy4 D.. D.. Fk. F.. Fo6 Fo6
-open Paris_Crossroads 2 4 E door
-open Paris_Crossroads 6 1 S door
-open Paris_Crossroads 6 4 W door
-open Paris_Crossroads 10 1 N door
-person A Anna f scarf
-person B Ben m hat
-person C Carl m
+A.. F.. Ft. C.. C.. C.. D.. D.. D.. Dn4
+Ae. F.. F.. C.. Ca. Dh. D.. D.. D.. Dn4
+A.. A.. Ft. F.. Ch. D.. D.. D.. D.. Dn4
+A.. F.. F.. F.. D01 Dn3 Dn3 Dn3 D.. D..
+A.. Fo5 F.. F.. D01 D.. D.. Dh. D.. D..
+A.. Fo5 D.. D.. D.. D.. D.. D.. D.. D..
+E.. Ed. E.. D.. D.. D.. D.. D.. D.. D..
+Ed. E.. E.. Gx6 G.. D.. D.. D.. D02 D02
+B.. E.. E.. Gx6 Gx6 D.. D.. Gh. Ga. G..
+Bk. Eg. E.. G.. G.. G.. G.. G.. G.. G..
+open Paris_Crossroads 3 5 S door
+open Paris_Crossroads 6 3 S door
+open Paris_Crossroads 7 2 N door
+open Paris_Crossroads 10 3 E door
+open Paris_Crossroads 9 1 E door
+open Paris_Crossroads 10 8 S window
+person A Adam m
+person B Bea f hat
+person C Cora f hat
 person D Dan m
 person E Eli m hat
-person F Faye f glasses
-person G Gina f hat,glasses
-person H Hana f hat
+person F Faye f hat
+person G Gus m
+person H Hugo m hat,scarf
 person I Ivan m hat,glasses
-silent V Val m
-clue A is line row 1
-clue A is line col k
-clue B dist I 5
-clue B is in F|G
-clue C is row 6
-clue D is sees l
-clue D is row 4
-clue E is beside 1
-clue F offset G -2 *
-clue F is in C|D
-clue G is in D|G
-clue H dist A 9
-clue I is line row l
-clue * count 0 on d
-extra B is line col m
-extra C is in B|E
-extra C is in D|E
-extra E is not sees b
-extra E is border
+silent V Vlad m
+clue A offset C 1 *
+clue A is beside h
+clue B is beside x
+clue C dist G 11
+clue D is in D|G
+clue E is front door
+clue F is areacorner
+clue G is in B
+clue H is sees o
+clue I is on d
+clue * count 1 on n
+extra A is sees 0
+extra B is line col h
+extra C is line row n
+extra C is in D
+extra D is in D|E
+extra D is sees h
+extra E is not sees g
+extra E is in C|D
+extra F is not sees t
 extra F is not sees 0
-extra G is in A|D
-extra G is sees h
-extra H is not sees h
-extra H is in D
-extra I is not sees 1
-extra I is not sees m
-solution A=1:2:7 B=1:7:3 C=1:6:10 D=1:4:2 E=1:1:9 F=1:8:6 G=1:10:1 H=1:9:5 I=1:3:4 V=1:5:8
+extra H is in F|G
+extra H is row 5
+solution A=1:4:8 B=1:8:5 C=1:3:6 D=1:2:9 E=1:6:3 F=1:1:7 G=1:9:1 H=1:5:4 I=1:7:2 V=1:10:10
 ''',
   '''
 case cat-huge-034
@@ -24678,80 +24683,81 @@ solution A=1:4:5 B=1:3:3 C=1:7:10 D=1:6:8 E=1:5:11 F=1:1:6 G=1:9:7 H=1:8:9 I=1:1
 case cat-huge-036
 title The Vanishing Collar Bell in the Attic
 setting rooftops
-area A Fire Escape
-area B Bakery
-area C Attic
+area A Back Yard
+area B Alley
+area C Fire Escape
 area D Roofs
-area E Back Yard
-area F Alley
-kind e sit steps
-kind g block planter
-kind b block plant
-kind x block display case
-kind t sit chair
-kind u block shelf
-kind v sit basket
-kind o sit window seat
-kind a block chimney
+area E Bakery
+area F Attic
 kind j sit crate
-kind f block bicycle
 kind k sit cardboard box
+kind h sit long bench
+kind f block bicycle
+kind a block chimney
+kind c block skylight
+kind e sit steps
+kind b block plant
+kind y block corner counter
+kind l sit wardrobe
+kind i sit trunk
+kind n sit long rug
 grid Rooftops 11 11
-B.. B.. B.. B.. B.. Bv. Bx4 Bx4 B.. B.. B..
-B.. B.. B.. B.. B.. B.. B.. B.. B.. D.. D..
-Bu. B.. B.. B.. B.. B.. B.. Bx3 B.. D.. Da.
-B.. B.. B.. B.. Bv. Bu. B.. Bx3 D.. De6 D..
-B.. B.. Bt. B.. B.. B.. B.. C.. C.. De6 D..
-A.. Ae1 Ab. B.. B.. B.. Co5 C.. D.. De6 D..
-A.. Ae1 A.. Bt. B.. B.. Co5 C.. D.. Da. D..
-A.. Ae1 A.. B.. B.. B.. C.. E.. E.. E.. Ef.
-A.. A.. A.. F.. F.. Fg7 F.. E.. E.. E.. Ej.
-Ag2 Ag2 A.. F.. F.. Fg7 Fk. E.. E.. E.. Ej.
-A.. A.. A.. A.. A.. F.. E.. Ef. E.. E.. E..
-open Rooftops 1 11 S door
-open Rooftops 4 1 W window
-person A Adam m hat,glasses
-person B Bea f glasses
-person C Carl m
+F.. F.. Fn8 Fn8 Fn8 F.. F.. B.. B.. A.. A..
+F.. Fl9 Fl9 Fi. F.. F.. F.. B.. B.. Aj. A..
+F.. F.. F.. F.. F.. F.. F.. B.. Bk. A.. Aj.
+F.. Fl7 F.. F.. F.. F.. F.. C.. C.. C.. A..
+F.. Fl7 F.. F.. D.. F.. F.. C.. Ch2 C.. A..
+D.. D.. D.. Dc3 Dc3 C.. C.. C.. Ch2 C.. C..
+Da. D.. D.. D.. D.. D.. C.. C.. Ch2 C.. C..
+D.. D.. D.. D.. D.. D.. Cf. C.. C.. C.. C..
+D.. D.. Da. De4 D.. E.. E.. Ch1 Ch1 Ch1 C..
+D.. D.. Db. De4 D.. E.. Ey6 Ey6 E.. E.. E..
+Dc5 Dc5 D.. De4 E.. E.. Ey6 E.. E.. E.. E..
+open Rooftops 1 8 W door
+open Rooftops 10 5 S door
+open Rooftops 10 11 E window
+person A Anna f hat,glasses
+person B Bea f scarf
+person C Carl m hat,glasses
 person D Dan m
-person E Eli m glasses
-person F Finn m
-person G Gina f hat
+person E Eli m
+person F Faye f hat,scarf
+person G Gina f
 person H Hugo m scarf
-person I Ida f
-person J Jade f
-silent V Vera f
-clue A is line col o
-clue B is sees b
-clue C dir J 1 1
-clue C is row 2
-clue C alone
-clue D is areacorner
-clue E is line row b
-clue E is line col f
-clue F is beside x
-clue G dist E 7
-clue G offset I * -1
-clue H is row 10
-clue I is row 7
-clue J notwith B
-clue * count 0 on j
-clue * count 0 on v
-extra A is line row u
-extra B is col 3
-extra B is not sees g
-extra D is sees u
-extra D is not sees v
-extra F is not border
-extra F is not sees u
-extra G is in A|F
-extra H is not sees b
-extra H is beside j
-extra I is in B|D
-extra I is line col v
-extra J is not sees t
-extra J is not sees x
-solution A=1:4:7 B=1:8:3 C=1:2:11 D=1:5:1 E=1:6:8 F=1:3:9 G=1:9:4 H=1:10:10 I=1:7:5 J=1:1:2 V=1:11:6
+person I Ida f hat
+person J Jade f hat,scarf
+silent V Victor m
+clue A is sees e
+clue B offset C * 2
+clue B is row 7
+clue C offset J 3 *
+clue D is not sees l
+clue D is col 6
+clue E is on j
+clue F dir H -1 1
+clue F is in C|E
+clue F is not beside h
+clue G is line col b
+clue G others glasses 2
+clue H alone
+clue I is in E|F
+clue J is in B|C
+clue * more F C
+clue * count 1 on k
+extra A is not sees b
+extra A is not sees a
+extra B is sees a
+extra C is not sees n
+extra C is in D
+extra D is line row h
+extra G is in B|D
+extra H is in D|E
+extra H is not border
+extra I is sees l
+extra I is beside l
+extra J is in B|F
+extra J is row 3
+solution A=1:10:5 B=1:7:4 C=1:6:2 D=1:5:6 E=1:2:10 F=1:8:11 G=1:11:3 H=1:9:7 I=1:4:1 J=1:3:9 V=1:1:8
 ''',
   '''
 case cat-huge-037
@@ -24990,84 +24996,80 @@ solution A=1:8:6 B=1:1:9 C=1:7:3 D=1:9:4 E=1:11:8 F=1:3:7 G=1:2:10 H=1:6:11 I=1:
 ''',
   '''
 case cat-huge-040
-title The Vanishing Sock in the Square
+title The Vanishing Sock in the Shop
 setting city
-area A Bank
-area B Cafe
-area C Square
-area D Shop
+area A Shop
+area B Bank
+area C Cafe
+area D Square
 area E Street
 area F Park
-kind v block reception desk
-kind t block table
-kind c sit chair
-kind o block long table
-kind j sit corner bench
-kind m block lamp
-kind d block clothes rack
 kind s block shelf
-kind b sit bookcase
-kind a sit car
+kind q block service counter
+kind v block reception desk
+kind k block counter
+kind c sit chair
+kind m block lamp
 kind e sit tree
-kind w block flower bed
+kind u block bus
 kind n sit bench
+kind i block bin
+kind a sit car
+kind w block flower bed
+kind f sit fence
 grid City 11 11
-D.. Ds. D.. Dd6 D.. D.. D.. F.. F.. F.. F..
-D.. D.. D.. Dd6 D.. Dt. D.. F.. F.. F.. F..
-D.. D.. Ds. Ea8 Ea8 E.. F.. F.. F.. F.. F..
-Db7 Db7 D.. E.. Fw9 F.. Fn. F.. B.. B.. B..
-D.. D.. D.. F.. Fw9 Fw9 Fe. F.. B.. B.. B..
-F.. Fe. F.. F.. C.. Cm. C.. Bc. Bt. B.. B..
-F.. A.. A.. A.. C.. A.. Bj5 Bj5 Bo3 Bo3 B..
-A.. A.. A.. Ac. At. Av1 Av1 Bj5 B.. Bc. B..
-A.. A.. A.. A.. A.. A.. A.. B.. B.. Bj4 B..
-A.. A.. A.. At. Av2 A.. A.. B.. Bj4 Bj4 B..
-A.. A.. A.. Ac. Av2 A.. A.. B.. B.. B.. B..
-open City 4 3 E door
-open City 4 9 W door
-person A Adam m glasses
-person B Ben m scarf
-person C Cora f scarf
-person D Dana f hat
-person E Eli m
-person F Faye f
-person G Gina f glasses
-person H Hana f
-person I Ida f scarf
-person J Jack m
+F.. F.. F.. B.. Bv2 Bv2 B.. C.. C.. C.. Cc.
+F.. Ff7 Ff7 Ff7 F.. B.. B.. C.. C.. Ck3 Ck3
+F.. F.. Fw8 F.. F.. F.. B.. E.. C.. C.. C..
+F.. Fw8 Fw8 F.. F.. F.. F.. E.. C.. E.. E..
+F.. Fe. F.. F.. F.. Fe. F.. E.. Ea5 E.. Ei.
+F.. Fw6 F.. D.. F.. F.. E.. E.. Ea5 E.. E..
+Fw6 Fw6 D.. D.. Dn. E.. E.. E.. E.. Em. E..
+Dm. Du4 Du4 Du4 D.. E.. Em. A.. A.. E.. E..
+D.. De. Dn. D.. D.. E.. A.. A.. Aq1 A.. A..
+D.. De. D.. D.. D.. Dm. D.. A.. Aq1 A.. A..
+D.. D.. D.. D.. D.. D.. D.. A.. A.. A.. As.
+open City 1 7 E door
+open City 3 7 E door
+person A Anna f hat
+person B Bea f hat,glasses
+person C Cora f glasses
+person D Dan m
+person E Eva f
+person F Finn m glasses
+person G Gus m hat
+person H Hugo m scarf
+person I Ida f hat,glasses
+person J Jack m hat,scarf
 silent V Vince m
-clue A dir C 0 1
-clue B is sees t
-clue B dist J 11
-clue C others f 0
-clue D is line row w
-clue D is in A|B
-clue D dist A 9
-clue E is in D|E
-clue E is line col b
-clue E is line col s
-clue F is col 7
-clue G is line col c
-clue H is not in C
-clue I dir F 0 1
-clue I is row 8
-clue J is row 2
-clue J alonewith F G
-clue * group scarf not border
-extra A is not sees d
-extra A is not sees s
-extra B is sees v
-extra C is not sees c
-extra C is in A|C
-extra F is not border
-extra F is not sees v
-extra G is not sees t
-extra G is areacorner
-extra H is not sees b
-extra H is not sees a
-extra I is sees c
-extra J is in C|F
-solution A=1:10:6 B=1:9:5 C=1:7:3 D=1:5:10 E=1:3:2 F=1:4:7 G=1:6:4 H=1:11:11 I=1:8:8 J=1:2:9 V=1:1:1
+clue A others scarf 2
+clue A is line col f
+clue B is front door
+clue C is line row w
+clue D offset I 1 *
+clue D is col 10
+clue E is col 6
+clue F alonewith C
+clue F is border
+clue G dist E 3
+clue G is beside v
+clue H only on n
+clue I is line row m
+clue J is on e
+extra A is in A|D
+extra B is not sees c
+extra C is not sees f
+extra C is sees w
+extra D is sees q
+extra E is in B|F
+extra E is not sees w
+extra F is line col w
+extra G is line row c
+extra I is not sees m
+extra I is in A|E
+extra J is not sees n
+extra J is line col u
+solution A=1:11:3 B=1:3:8 C=1:4:7 D=1:9:10 E=1:2:6 F=1:5:1 G=1:1:4 H=1:7:5 I=1:8:9 J=1:10:2 V=1:6:11
 ''',
   '''
 case cat-huge-041
@@ -25632,71 +25634,77 @@ solution A=1:7:3 B=1:6:8 C=1:2:11 D=1:10:4 E=1:1:6 F=1:3:5 G=1:11:1 H=1:4:10 I=1
 case cat-huge-048
 title The Missing Cat Treat Bag in the Bakery
 setting rooftops
-area A Bakery
+area A Roofs
 area B Fire Escape
-area C Roofs
+area C Alley
 area D Attic
-area E Alley
-area F Back Yard
-kind w block counter
-kind f block bicycle
+area E Back Yard
+area F Bakery
 kind a block chimney
-kind e sit steps
-kind l sit wardrobe
-kind p block bin
-kind r sit fence
+kind g block planter
 kind q sit barrel
+kind k sit cardboard box
+kind n sit long rug
+kind f block bicycle
+kind r sit fence
+kind z block hedge
+kind y block corner counter
+kind t sit chair
+kind v sit basket
 grid Rooftops 11 11
-C.. C.. C.. C.. E.. E.. Eq. Ep. E.. A.. A..
-C.. C.. C.. C.. E.. E.. E.. E.. E.. A.. A..
-Ce4 Ce4 Ce4 C.. Eq. E.. Er6 Er6 Er6 E.. A..
-C.. C.. C.. C.. E.. E.. E.. E.. E.. E.. A..
-C.. Ce3 Ca. Ca. C.. E.. E.. E.. E.. Aw2 Aw2
-C.. Ce3 C.. C.. F.. F.. E.. Ep. Aw1 A.. A..
-F.. Ce3 C.. F.. F.. F.. E.. A.. Aw1 B.. B..
-F.. Fr7 Fr7 Fr7 F.. F.. F.. A.. A.. B.. B..
-F.. Fp. F.. F.. F.. Fr8 Fr8 Fr8 B.. B.. Bf.
-F.. F.. F.. F.. F.. F.. D.. D.. Dl5 Bf. B..
-F.. Fp. F.. F.. F.. F.. D.. D.. Dl5 B.. B..
-person A Adam m
-person B Ben m glasses
-person C Cora f scarf
-person D Dan m hat,glasses,scarf
-person E Eva f hat,glasses
-person F Finn m hat,scarf
-person G Gus m hat,glasses,scarf
-person H Hana f scarf
-person I Ivan m
-person J Jack m hat,scarf
+E.. D.. D.. D.. D.. D.. D.. D.. D.. D.. D..
+E.. D.. D.. D.. D.. Dn5 Dn5 Dn5 D.. D.. D..
+E.. E.. Er7 Er7 Er7 D.. D.. D.. Dn4 Dn4 Dn4
+E.. E.. E.. E.. E.. D.. D.. D.. D.. F.. F..
+E.. Er6 Er6 Er6 C.. C.. C.. Cq. C.. F.. Ft.
+E.. E.. E.. B.. C.. C.. Ck. C.. C.. F.. F..
+E.. Ef. E.. Bg1 C.. C.. C.. C.. F.. F.. F..
+E.. E.. E.. Bg1 C.. Cg3 Cg3 F.. F.. Fv. F..
+Ef. Ez8 B.. B.. C.. C.. Ft. F.. Fv. Fy9 Fy9
+E.. Ez8 B.. Cg2 Cg2 C.. Cq. F.. F.. Aa. Fy9
+E.. E.. E.. E.. C.. C.. F.. F.. F.. A.. A..
+person A Anna f hat,scarf
+person B Bea f
+person C Carl m glasses
+person D Dana f glasses,scarf
+person E Eva f hat,scarf
+person F Faye f hat
+person G Gus m
+person H Hugo m glasses
+person I Ivan m hat
+person J Jade f glasses
 silent V Val m
-clue A dist G 8
-clue A is col 6
-clue B offset A * 1
-clue C is not border
-clue D is beside l
-clue E is not on e
-clue F others m 3
-clue G offset B * -3
-clue G is beside r
-clue H is row 2
-clue I alonewith E
-clue I is line col a
-clue J is row 5
-clue * count 1 on q
-extra A is in D|E
-extra B is in E
-extra B is sees p
-extra C is in B|D
-extra C is in A|B
-extra E is not sees q
-extra E is not sees p
-extra F is not sees e
-extra F is in E|F
-extra G is in F
-extra H is in A
-extra I is line row w
-extra J is sees r
-solution A=1:3:6 B=1:1:7 C=1:8:10 D=1:11:8 E=1:6:1 F=1:4:5 G=1:9:4 H=1:2:11 I=1:7:3 J=1:5:9 V=1:10:2
+clue A is not beside v
+clue B dir A 0 1
+clue B is not beside n
+clue B with I
+clue C is col 5
+clue D is row 1
+clue E is row 7
+clue F dist D 18
+clue F is not in E
+clue F is not beside a
+clue G is line row v
+clue G is col 8
+clue H others m 0
+clue H is line row q
+clue I is beside n
+clue I is line col t
+clue J dir D 1 -1
+clue J only beside z
+clue * more F C
+extra A is line col g
+extra A is in B
+extra C is line col r
+extra C is in D|E
+extra D is in C|D
+extra D is not sees n
+extra E is in E|F
+extra E is in C|F
+extra H is in A|C
+extra I is line col q
+extra J is beside f
+solution A=1:9:4 B=1:4:6 C=1:2:5 D=1:1:3 E=1:7:10 F=1:11:11 G=1:8:8 H=1:5:9 I=1:3:7 J=1:10:1 V=1:6:2
 ''',
   '''
 case cat-huge-049
@@ -25936,77 +25944,86 @@ solution A=1:11:3 B=1:10:5 C=1:7:8 D=1:3:2 E=1:9:4 F=1:8:9 G=1:5:11 H=1:2:10 I=1
 ''',
   '''
 case cat-huge-052
-title The Beloved Kitten in the Shop
+title The Beloved Kitten in the Park
 setting city
-area A Park
-area B Square
-area C Street
-area D Shop
+area A Shop
+area B Bank
+area C Park
+area D Street
 area E Cafe
-area F Bank
-kind w block flower bed
-kind e sit tree
-kind m block lamp
-kind h block hedge
-kind s block shelf
-kind y block display case
+area F Square
+kind d block clothes rack
 kind b sit bookcase
 kind t block table
-kind r block corner counter
+kind q block service counter
 kind v block reception desk
+kind l sit long bench
 kind c sit chair
 kind g block corner desk
+kind e sit tree
+kind m block lamp
+kind a sit car
+kind i block bin
+kind w block flower bed
 grid City 11 11
-Ch2 Ch2 C.. C.. C.. Er6 Er6 F.. F.. F.. F..
-C.. Cm. C.. C.. E.. Er6 E.. F.. Fc. F.. F..
-C.. D.. C.. Dy4 Dy4 E.. E.. E.. Fv7 Fv7 F..
-D.. D.. D.. Db5 Db5 E.. E.. E.. F.. F.. F..
-D.. D.. D.. D.. D.. E.. E.. E.. E.. F.. F..
-D.. D.. Dy3 Dy3 Ds. D.. D.. F.. Fc. F.. F..
-D.. D.. Ds. D.. D.. Dt. D.. F.. Fg9 Fg9 F..
-A.. A.. D.. D.. D.. D.. F.. F.. F.. Fg9 F..
-A.. A.. A.. Aw1 D.. D.. D.. F.. F.. Fv8 F..
-A.. A.. Aw1 Aw1 D.. D.. D.. F.. F.. Fv8 F..
-A.. A.. B.. Be. D.. D.. Dt. F.. F.. F.. F..
-person A Adam m glasses,scarf
-person B Bea f
-person C Carl m
-person D Dan m hat
-person E Eli m hat,glasses
-person F Faye f
-person G Gina f hat,scarf
-person H Hugo m hat
-person I Ida f scarf
-person J Jack m
-silent V Vlad m
-clue A is row 9
-clue A is border
-clue B others hat 2
-clue C is in C|D
-clue D others any 2
-clue E only beside g
-clue F dist C 14
-clue F is in C|E
-clue G dir C 1 -1
-clue H is on b
-clue I is row 8
-clue J is line col r
-clue J is areacorner
-clue * count 0 on c
-extra B is line row s
-extra B is not sees g
-extra C only beside t
-extra C is col 7
-extra D is in B|F
-extra D is line col v
-extra E is line row y
-extra F is in C|F
-extra G is not sees e
-extra G is line row e
-extra I is in D
-extra I is not sees t
-extra J is in E|F
-solution A=1:9:11 B=1:7:2 C=1:10:7 D=1:1:9 E=1:6:10 F=1:2:1 G=1:11:5 H=1:4:4 I=1:8:3 J=1:5:6 V=1:3:8
+A.. At. A.. A.. A.. A.. A.. Aq3 Aq3 F.. F..
+Ab2 Ab2 A.. A.. A.. A.. A.. F.. F.. F.. F..
+C.. A.. A.. A.. A.. Ad1 Ad1 F.. F.. F.. Fwb
+C.. A.. A.. A.. A.. A.. B.. B.. F.. Fwb Fwb
+C.. A.. A.. Ad5 Ad5 A.. B.. B.. Bg9 Fm. F..
+Ce. Et. Dm. D.. Aq4 Aq4 B.. Bc. Bg9 Bg9 B..
+E.. Ec. D.. D.. Di. At. B.. B.. B.. B.. B..
+E.. D.. D.. D.. D.. B.. B.. B.. B.. B.. B..
+D.. Dm. D.. D.. D.. Bl7 Bl7 Bl7 Bv6 Bv6 Bl8
+D.. D.. Daa D.. D.. Bt. Bc. B.. B.. B.. Bl8
+D.. Di. Daa D.. D.. D.. B.. B.. B.. B.. Bl8
+open City 3 7 S door
+open City 6 11 N door
+open City 5 2 S door
+open City 6 1 S door
+open City 7 3 W door
+open City 10 6 S door
+person A Adam m
+person B Ben m
+person C Carl m hat,scarf
+person D Dan m hat,glasses
+person E Eva f
+person F Finn m scarf
+person G Gina f hat
+person H Hana f hat
+person I Ivan m hat
+person J Jade f hat,scarf
+silent V Vanda f
+clue A only beside a
+clue B is line col m
+clue B is not beside g
+clue C only beside v
+clue D only beside w
+clue E dir J -1 1
+clue E is row 1
+clue F is beside c
+clue G dist E 9
+clue G alone
+clue H is not sees q
+clue I others m 3
+clue I is line row d
+clue J others f 2
+clue * more F C
+extra A is line row a
+extra A is line row c
+extra B is sees l
+extra C is not sees l
+extra C is not sees g
+extra D is line row w
+extra E is sees t
+extra F is sees d
+extra G is not sees a
+extra H is not sees t
+extra H is line row b
+extra I is not border
+extra J is in A|D
+extra J is not sees i
+solution A=1:10:2 B=1:11:10 C=1:9:11 D=1:4:9 E=1:1:4 F=1:6:7 G=1:7:1 H=1:2:6 I=1:5:8 J=1:3:3 V=1:8:5
 ''',
   '''
 case cat-huge-053
@@ -26319,76 +26336,85 @@ solution A=1:2:8 B=1:4:11 C=1:1:1 D=1:3:2 E=1:9:7 F=1:6:4 G=1:11:3 H=1:8:10 I=1:
 case cat-huge-057
 title The Borrowed Feather Toy in the Plaza
 setting paris
-area A Kiosk Corner
-area B Plaza
-area C Bistro
-area D Boulevard
-area E Bakery
-area F Terrace
-area G Bookshop
-kind k block kiosk
-kind 1 block flower bed
-kind n sit long bench
-kind b sit bench
+area A Boulevard
+area B Bistro
+area C Bakery
+area D Plaza
+area E Kiosk Corner
+area F Bookshop
+area G Terrace
+kind c sit car
+kind l block lamp
 kind y block long table
 kind h sit chair
-kind a block table
-kind m block bus
 kind v block counter
-kind q sit basket
-kind s block shelf
-kind 0 block planter
+kind a block table
+kind 1 block flower bed
+kind e block statue
+kind f block fountain
+kind z sit corner bench
+kind k block kiosk
+kind n sit long bench
+kind b sit bench
+kind o block hedge
 kind d sit bookshelf
+kind 0 block planter
 grid Paris_Crossroads 11 11
-A.. A.. A.. A11 A11 A.. Ab. A.. G.. Gd. G..
-A.. A.. An2 A11 A.. A.. A.. Ak. G.. B.. Bb.
-Ca. Ch. An2 A.. A.. A.. A.. A.. A.. F.. B..
-C.. C.. An2 A.. A.. A.. A.. A.. A.. F06 F06
-C.. C.. C.. A.. A.. Ab. A.. A.. A.. F.. F..
-C.. Ch. C.. A.. A.. A.. A.. A.. A.. F.. F..
-C.. Cy3 E.. E.. E.. E.. E.. Es. E.. F.. F..
-C.. Cy3 E.. E.. E.. E.. Es. E.. E.. Ev5 F..
-C.. C.. D.. Dm4 E.. E.. E.. E.. Eq. Ev5 E..
-D.. D.. D.. Dm4 E.. E.. Ea. E.. E.. E.. E..
-D.. D.. D.. Dm4 E.. E.. Eh. E.. E.. E.. Eq.
-person A Anna f hat,scarf
-person B Bea f hat,scarf
-person C Cora f
-person D Dan m hat,glasses
-person E Eli m glasses
+E.. E.. E.. E.. D16 D16 D.. D.. D.. D.. D..
+Ek. E.. E.. E.. D16 D.. D.. D.. D.. D.. D..
+E.. Eb. E.. E.. D.. D.. D.. D.. D.. D.. D14
+E.. En8 En8 En8 Df. D.. D.. De. D.. D14 D14
+E.. E.. E.. E.. D.. D.. D.. Dz5 D.. D.. D..
+Eb. E.. E.. Eo9 Eo9 D.. D.. Dz5 Dz5 D.. D..
+E.. En7 En7 En7 E.. D.. D.. D.. D.. D.. D..
+E.. E.. E.. E.. E.. A.. A.. Ac1 D.. D.. G..
+E.. C.. C.. Cv3 F.. A.. A.. Ac1 G0a G0a G..
+C.. Ch. C.. Cv3 F.. A.. A.. A.. Al. Bh. G..
+C.. Ca. F.. F.. Fd. B.. B.. B.. By2 By2 G..
+open Paris_Crossroads 9 3 N door
+open Paris_Crossroads 10 6 W door
+open Paris_Crossroads 10 9 E door
+person A Anna f scarf
+person B Bea f hat
+person C Carl m hat
+person D Dan m
+person E Eva f glasses
 person F Finn m hat
-person G Gina f hat,glasses,scarf
-person H Hugo m hat
+person G Gina f hat,glasses
+person H Hugo m
 person I Ivan m hat,scarf
-person J Jade f glasses
-silent V Vera f
-clue A offset E -1 *
-clue B is beside 0
-clue C is line row y
-clue D is not beside y
-clue E dist J 4
-clue F is in C|E
-clue G only beside y
-clue H only beside b
-clue H is line col a
-clue I is on b
-clue J offset D * -1
-clue J is col 4
-extra A is line col s
-extra A is in E
-extra B is line col d
-extra C is areacorner
-extra C is in D|E
-extra D is not sees a
-extra D is not sees q
-extra E is not sees k
-extra E is not sees m
-extra F is not sees s
-extra F is in B|C
-extra G is line col y
-extra I is line row 1
-extra J is not sees 1
-solution A=1:9:8 B=1:3:10 C=1:7:9 D=1:11:5 E=1:10:6 F=1:4:1 G=1:6:2 H=1:5:7 I=1:2:11 J=1:8:4 V=1:1:3
+person J Jade f hat
+silent V Viola f
+clue A offset H 2 *
+clue A only beside n
+clue B is in D
+clue C dist D 6
+clue C is line col l
+clue D is sees f
+clue E is sees l
+clue F is line row f
+clue F is sees o
+clue G is on n
+clue G is col 3
+clue H with D
+clue I dist B 12
+clue J is col 6
+clue * count 1 on c
+extra A is not sees b
+extra B is not sees e
+extra B is row 2
+extra C is line col z
+extra D is not sees z
+extra D is line col 1
+extra E is line row h
+extra E is in A|B
+extra H is sees z
+extra H is not sees f
+extra I is col 1
+extra I is not sees o
+extra J is not sees c
+extra J is in B|D
+solution A=1:8:2 B=1:2:10 C=1:1:9 D=1:3:5 E=1:10:7 F=1:4:4 G=1:7:3 H=1:6:11 I=1:5:1 J=1:11:6 V=1:9:8
 ''',
   '''
 case cat-huge-058
@@ -26553,78 +26579,82 @@ solution A=1:6:7 B=1:8:5 C=1:5:2 D=1:11:9 E=1:9:3 F=1:7:10 G=1:4:11 H=1:2:4 I=1:
 case cat-huge-060
 title The Last Sock in the Roofs
 setting rooftops
-area A Roofs
-area B Back Yard
-area C Attic
+area A Alley
+area B Bakery
+area C Roofs
 area D Fire Escape
-area E Bakery
-area F Alley
-kind a block chimney
-kind e sit steps
-kind p block bin
-kind z block hedge
-kind m sit bookcase
-kind h sit long bench
-kind b block plant
-kind x block display case
-kind v sit basket
+area E Back Yard
+area F Attic
+kind j sit crate
+kind w block counter
+kind s block table
+kind t sit chair
 kind u block shelf
-kind k sit cardboard box
+kind a block chimney
+kind d block washing line
+kind e sit steps
+kind b block plant
+kind f block bicycle
+kind h sit long bench
+kind n sit long rug
+kind i sit trunk
 grid Rooftops 11 11
-D.. D.. D.. D.. D.. Fk. F.. F.. F.. F.. F..
-D.. D.. D.. D.. D.. D.. Fe9 Fe9 Fe9 F.. F..
-D.. Db. D.. D.. D.. F.. F.. F.. F.. F.. F..
-D.. D.. D.. D.. C.. C.. Fp. Fp. F.. A.. F..
-D.. De5 De5 De5 C.. C.. C.. A.. A.. A.. A..
-D.. Dh6 Dh6 Dh6 Cm4 Cm4 A.. Ae1 A.. A.. A..
-E.. Ev. E.. E.. A.. A.. A.. Ae1 A.. A.. A..
-B.. B.. B.. Ev. A.. A.. A.. Ae1 Aa. A.. A..
-B.. B.. B.. Ex8 Ex8 E.. E.. A.. Ae2 Ae2 Ae2
-B.. B.. B.. B.. E.. E.. E.. Ex7 E.. E.. E..
-Bp. Bz3 Bz3 Bp. E.. E.. E.. Ex7 E.. E.. Eu.
-open Rooftops 4 6 E door
-open Rooftops 5 8 W door
-open Rooftops 11 9 S window
-person A Adam m scarf
-person B Ben m hat
-person C Carl m hat,glasses,scarf
+B.. B.. Bu. B.. B.. B.. C.. C.. C.. Ca. C..
+B.. B.. B.. B.. B.. B.. B.. C.. Cd3 Cd3 Cd3
+Bs. Bt. B.. B.. B.. Aj. A.. D.. C.. C.. C..
+B.. B.. B.. B.. B.. A.. A.. D.. D.. C.. C..
+B.. B.. Bw1 Bu. Bw2 Aj. A.. D.. Db. F.. F..
+B.. B.. Bw1 B.. Bw2 D.. D.. D.. D.. F.. Fi.
+E.. B.. B.. Bt. B.. D.. D.. D.. F.. F.. F..
+E.. E.. E.. Ed5 E.. De4 De4 De4 Fn7 Fn7 Fn7
+E.. E.. E.. Ed5 E.. Eh6 Db. D.. F.. F.. F..
+E.. E.. E.. Ed5 E.. Eh6 E.. Ej. F.. F.. F..
+E.. E.. E.. Ef. E.. Eh6 E.. E.. F.. F.. F..
+open Rooftops 2 7 N door
+open Rooftops 4 10 S door
+open Rooftops 8 8 E door
+open Rooftops 9 11 E window
+person A Anna f hat,glasses
+person B Bea f
+person C Cora f glasses
 person D Dana f
-person E Eva f
-person F Faye f hat
-person G Gus m
-person H Hugo m glasses
-person I Ivan m scarf
-person J Jack m
-silent V Vlad m
-clue A is on k
-clue B only beside b
-clue C is areacorner
-clue C with D
-clue D is in B|E
-clue E is row 2
-clue E is line col v
-clue F is beside x
-clue F is not sees u
-clue G dist A 7
-clue H alonewith G J
-clue H is front door
-clue I is beside e
-clue J is not border
-clue * group glasses not border
-extra B is line col h
-extra B is line col b
-extra C is in B|C
-extra D is not sees z
-extra D is sees p
-extra F is line col p
-extra G is col 5
-extra G is in A
-extra H is line row e
-extra I is line col e
-extra I is not sees b
-extra J is not sees m
-extra J is in A|B
-solution A=1:1:6 B=1:4:2 C=1:8:3 D=1:9:1 E=1:2:4 F=1:11:7 G=1:7:5 H=1:5:8 I=1:3:9 J=1:6:10 V=1:10:11
+person E Eli m hat
+person F Finn m
+person G Gus m hat,glasses,scarf
+person H Hugo m hat
+person I Ida f
+person J Jack m hat
+silent V Vicky f
+clue A is sees b
+clue B notwith J
+clue B only beside s
+clue C dir I -1 -1
+clue C is beside u
+clue D is corner
+clue E is sees d
+clue E is not beside d
+clue F offset D * -3
+clue F is row 4
+clue G notwith H
+clue H is beside j
+clue I is row 10
+clue I is line col u
+clue J is row 3
+extra A is line col b
+extra A is areacorner
+extra B is col 1
+extra C is line col t
+extra D is not sees s
+extra D is in C|F
+extra E is in A|F
+extra F is not sees w
+extra G is row 7
+extra G is in B|F
+extra H is in A|B
+extra H is col 7
+extra J is in A|C
+extra J is in A|E
+solution A=1:6:9 B=1:2:1 C=1:1:2 D=1:11:11 E=1:8:10 F=1:4:8 G=1:7:4 H=1:5:7 I=1:10:3 J=1:3:6 V=1:9:5
 ''',
   '''
 case cat-huge-061
@@ -26864,83 +26894,79 @@ solution A=1:3:4 B=1:9:11 C=1:7:10 D=1:6:8 E=1:8:3 F=1:4:6 G=1:1:7 H=1:2:2 I=1:1
 ''',
   '''
 case cat-huge-064
-title The Runaway Ball of Wool in the Bank
+title The Runaway Ball of Wool in the Cafe
 setting city
-area A Park
-area B Street
-area C Shop
-area D Cafe
-area E Bank
-area F Square
-kind h block hedge
-kind l sit long bench
+area A Square
+area B Park
+area C Cafe
+area D Street
+area E Shop
+area F Bank
 kind e sit tree
-kind m block lamp
-kind s block shelf
-kind q block service counter
-kind t block table
-kind r block corner counter
-kind c sit chair
-kind v block reception desk
-kind n sit bench
 kind w block flower bed
+kind h block hedge
+kind n sit bench
+kind k block counter
+kind o block long table
+kind c sit chair
+kind t block table
+kind j sit corner bench
+kind m block lamp
+kind d block clothes rack
+kind v block reception desk
 grid City 11 11
-Al2 A.. A.. A.. A.. B.. B.. F.. F.. F.. Fn.
-Al2 A.. A.. Ae. B.. B.. B.. Bm. F.. F.. F..
-Al2 A.. A.. A.. B.. F.. F.. F.. F.. F.. F..
-A.. A.. A.. A.. Bm. B.. Fw7 Fw7 F.. F.. F..
-A.. Ae. A.. A.. A.. A.. Fw7 D.. F.. Fn. F..
-A.. A.. Ah1 Ah1 Fw8 Fw8 F.. D.. Dt. Dc. D..
-Ec. Ec. E.. A.. A.. Fw8 F.. Dr4 Dr4 D.. D..
-E.. E.. E.. E.. Ev5 C.. C.. C.. Dr4 D.. D..
-E.. E.. E.. E.. Ev5 C.. C.. C.. D.. D.. D..
-E.. E.. E.. E.. E.. C.. C.. C.. Cs. Ct. D..
-E.. E.. Ev6 Ev6 E.. Cq3 Cq3 Cs. C.. C.. D..
-open City 8 6 N door
-open City 10 10 N door
-open City 11 4 S window
-person A Anna f
-person B Ben m
+B.. B.. Bh4 F.. F.. F.. Fva Fva C.. C.. C..
+Be. B.. Bh4 C.. C.. C.. Cc. C.. C.. Cc. Ct.
+Bn. B.. B.. C.. C.. C.. Co7 C.. C.. C.. C..
+B.. B.. B.. B.. B.. C.. Co7 C.. C.. Ck6 Ck6
+B.. B.. B.. B.. B.. C.. C.. C.. C.. C.. C..
+B.. B.. B.. B.. Bn. C.. Cj8 Cj8 C.. C.. A..
+B.. B.. B.. B.. B.. Ck5 Ck5 Cj8 A.. A.. A..
+B.. B.. Bh3 Bh3 D.. Dm. Dm. D.. Aw1 A.. A..
+B.. B.. B.. Be. D.. D.. D.. D.. Aw1 Aw1 A..
+E.. E.. Ed9 B.. B.. A.. Aw2 A.. A.. Ae. A..
+E.. E.. Ed9 B.. A.. Aw2 Aw2 A.. Ae. A.. A..
+open City 1 11 N window
+person A Anna f hat,scarf
+person B Bea f
 person C Carl m hat,glasses,scarf
-person D Dana f
-person E Eva f
-person F Faye f
-person G Gina f hat
-person H Hana f
-person I Ida f
-person J Jack m scarf
+person D Dan m
+person E Eva f hat,glasses,scarf
+person F Finn m hat
+person G Gina f glasses
+person H Hugo m glasses
+person I Ida f glasses
+person J Jade f hat,glasses,scarf
 silent V Vanda f
-clue A is in B|E
-clue A is col 7
-clue B others scarf 1
-clue C dist H 11
-clue C is beside l
-clue D is beside c
-clue E is line col m
-clue F dist J 4
-clue G dir C 0 -1
-clue H alonewith J
-clue I is line col r
-clue I is not beside n
-clue J is not sees s
-clue * more B E
-extra B is in A|B
-extra B only beside h
-extra C is line col e
-extra D is line col c
-extra D is not border
-extra E is not sees w
-extra E is in B|C
-extra F is in A|E
-extra F only beside v
-extra G is not sees v
-extra G is not sees e
-extra H is in C
-extra H is row 8
-extra I is in F
-extra J is line col w
-extra J is not sees m
-solution A=1:1:7 B=1:5:4 C=1:3:2 D=1:7:10 E=1:2:5 F=1:10:3 G=1:6:1 H=1:8:8 I=1:4:9 J=1:9:6 V=1:11:11
+clue A is line row v
+clue B others m 2
+clue B is line col c
+clue C is sees c
+clue D is sees e
+clue D is beside h
+clue E is row 10
+clue F is line col h
+clue G is row 7
+clue G is border
+clue H is line col e
+clue I offset J * 3
+clue I is beside k
+clue J dist I 5
+clue J is not beside k
+clue J is not sees o
+extra A is in B|C
+extra A is in A|B
+extra B is col 7
+extra C is row 2
+extra C is not sees t
+extra E is line col w
+extra E is line col k
+extra F is in B|E
+extra F is line row d
+extra H is not sees n
+extra H is line row k
+extra I is sees o
+solution A=1:1:2 B=1:6:7 C=1:2:5 D=1:9:3 E=1:10:6 F=1:11:4 G=1:7:1 H=1:4:9 I=1:3:11 J=1:5:8 V=1:8:10
 ''',
   '''
 case cat-huge-065
@@ -27268,94 +27294,88 @@ solution A=1:12:6 B=1:3:12 C=1:9:9 D=1:2:4 E=1:10:5 F=1:7:3 G=1:6:11 H=1:8:7 I=1
 ''',
   '''
 case cat-huge-069
-title The Silver Sardine Tin in the Bistro
+title The Silver Sardine Tin in the Plaza
 setting paris
-area A Kiosk Corner
-area B Bookshop
-area C Bistro
-area D Boulevard
+area A Bistro
+area B Boulevard
+area C Plaza
+area D Bookshop
 area E Bakery
 area F Terrace
-area G Plaza
-kind k block kiosk
-kind o block hedge
-kind 1 block flower bed
-kind i block bin
-kind d sit bookshelf
-kind a block table
+area G Kiosk Corner
+kind y block long table
 kind h sit chair
-kind v block counter
 kind t sit tree
 kind c sit car
-kind l block lamp
-kind x block corner counter
-kind s block shelf
-kind q sit basket
-kind z sit corner bench
 kind n sit long bench
 kind b sit bench
+kind d sit bookshelf
+kind j block service counter
+kind r sit armchair
+kind 2 sit bookcase
+kind x block corner counter
+kind k block kiosk
+kind o block hedge
+kind i block bin
 grid Paris_Crossroads 12 12
-C.. Cv3 G.. G.. G.. E.. Es. E.. Ex5 E.. E.. Es.
-Ch. Cv3 C.. C.. G.. E.. E.. Ex5 Ex5 E.. Eq. E..
-C.. C.. C.. C.. Gb. C.. C.. Eq. E.. E.. E.. E..
-Bd. B.. B.. Ch. Ca. C.. C.. C.. Eh. Ea. E.. E..
-B.. Bd. B.. C.. C.. C.. C.. E.. E.. E.. Ak. A..
-F.. Fn8 Fn8 Fn8 Fz7 F.. C.. A.. A.. A.. A.. A..
-F.. F.. F.. F.. Fz7 Fz7 F.. Ai. A.. A12 Ao1 Ao1
-F.. F.. F.. F.. F.. F.. F.. Dl. D.. A12 A12 A..
-Fh. F.. F.. Fh. F.. Fz6 D.. Dt. D.. A.. A.. A..
-F.. F.. F.. F.. Fz6 Fz6 D.. Dc4 Dc4 D.. A.. A..
-F.. F.. F.. F.. F.. F.. D.. D.. D.. D.. D.. D..
-F.. F.. F.. F.. F.. F.. Dt. D.. Dl. D.. D.. D..
-open Paris_Crossroads 5 1 S door
-open Paris_Crossroads 5 11 W door
-open Paris_Crossroads 6 8 W door
-open Paris_Crossroads 3 1 W window
-open Paris_Crossroads 1 6 N window
-person A Anna f hat
-person B Ben m hat,glasses
-person C Cora f hat,glasses
-person D Dan m scarf
-person E Eli m
-person F Faye f
-person G Gus m
-person H Hana f hat,glasses
-person I Ivan m glasses
-person J Jade f glasses,scarf
-person K Kira f glasses,scarf
-silent V Vince m
-clue A is not sees s
-clue B alonewith A
-clue B is border
-clue C is row 11
-clue D is line col v
-clue D is row 10
-clue E alonewith G
-clue F alone
-clue G is on b
-clue H is not beside h
-clue I dir K -1 -1
-clue I is line col a
-clue J is row 9
-clue J is beside h
-clue K is row 5
-clue * more G A
-clue * count 0 on z
-extra A is in D|E
-extra A is sees l
-extra B is not sees 1
-extra C is in C|F
-extra C is not sees h
-extra E is not sees v
-extra E is in F|G
-extra F is not sees x
-extra F is not sees t
-extra H is in F
-extra H is line row z
-extra I is not sees k
-extra J is sees n
-extra K is line col s
-solution A=1:8:9 B=1:12:8 C=1:11:6 D=1:10:2 E=1:1:4 F=1:6:7 G=1:3:5 H=1:7:1 I=1:2:10 J=1:9:3 K=1:5:12 V=1:4:11
+G.. G.. G.. Gi. Gob G.. Gk. G.. D28 Dd. D.. Dj5
+G.. G.. G.. G.. Gob D.. Dj7 D.. D28 D.. D.. Dj5
+G.. G.. Goc G.. Fh. F.. Dj7 D.. D.. D.. D.. D..
+G.. G.. Goc F.. F.. Fh. D26 D26 D.. D.. E.. E..
+G.. G.. Cb. C.. C.. C.. D.. D.. Dd. D.. E.. E..
+Gi. B.. C.. Cb. C.. C.. Dr. D.. D.. D.. E.. E..
+Gb. B.. Bc2 B.. B.. C.. D.. D.. D.. Dr. E.. E..
+B.. B.. Bc2 B.. B.. B.. D.. D.. D.. Eh. Eya Eya
+Bn3 B.. Bn4 Bn4 Bn4 B.. B.. D.. E.. E.. E.. E..
+Bn3 B.. B.. B.. Bt. B.. E.. E.. Ex9 Ex9 A.. A..
+Bn3 B.. B.. B.. B.. B.. B.. E.. Ex9 E.. A.. A..
+B.. B.. B.. B.. B.. Bt. B.. B.. E.. Ah. Ay1 Ay1
+open Paris_Crossroads 2 7 N door
+open Paris_Crossroads 5 10 E door
+open Paris_Crossroads 7 6 E door
+open Paris_Crossroads 11 11 W door
+open Paris_Crossroads 12 11 S window
+person A Anna f glasses
+person B Bea f hat,glasses,scarf
+person C Cora f
+person D Dan m glasses
+person E Eva f
+person F Finn m hat,glasses
+person G Gus m scarf
+person H Hana f hat
+person I Ivan m hat
+person J Jade f hat
+person K Karl m scarf
+silent V Vlad m
+clue A alonewith K
+clue B dist J 8
+clue B is beside y
+clue C offset G -2 *
+clue C only on r
+clue D is sees d
+clue D is col 11
+clue E offset H * -2
+clue F is on 2
+clue G is beside c
+clue H is not beside n
+clue H is sees t
+clue I is in B|F
+clue J only on d
+clue K is row 2
+clue K only beside o
+clue * count 0 on n
+extra A is line row h
+extra A is sees i
+extra B is in A|F
+extra E is in A|B
+extra E is in B|C
+extra F is not sees r
+extra F is not border
+extra G is line row y
+extra H is line col h
+extra I is not sees h
+extra I is line row n
+solution A=1:3:1 B=1:12:10 C=1:6:7 D=1:1:11 E=1:7:3 F=1:4:8 G=1:8:2 H=1:11:5 I=1:9:6 J=1:5:9 K=1:2:4 V=1:10:12
 ''',
   '''
 case cat-huge-070
@@ -27546,85 +27566,85 @@ solution A=1:1:12 B=1:9:8 C=1:11:3 D=1:8:11 E=1:6:2 F=1:3:9 G=1:4:7 H=1:7:6 I=1:
 case cat-huge-072
 title The Wonderful Kitten in the Roofs
 setting rooftops
-area A Attic
-area B Alley
-area C Back Yard
-area D Fire Escape
+area A Alley
+area B Fire Escape
+area C Bakery
+area D Back Yard
 area E Roofs
-area F Bakery
-kind o sit window seat
-kind m sit bookcase
-kind e sit steps
-kind j sit crate
+area F Attic
+kind r sit fence
+kind q sit barrel
+kind p block bin
 kind g block planter
 kind f block bicycle
-kind h sit long bench
-kind b block plant
-kind a block chimney
-kind d block washing line
-kind w block counter
-kind u block shelf
+kind y block corner counter
 kind t sit chair
+kind s block table
+kind z block hedge
+kind a block chimney
+kind e sit steps
+kind c block skylight
+kind l sit wardrobe
+kind o sit window seat
+kind k sit cardboard box
 grid Rooftops 12 12
-D.. De9 De9 De9 C.. C.. C.. C.. A.. A.. A.. A..
-D.. D.. D.. D.. F.. Cf. F.. Fu. F.. A.. Am2 A..
-D.. D.. D.. D.. F.. F.. Ft. F.. A.. A.. Am2 Ao3
-D.. Dg7 Dg7 D.. F.. Fwc F.. F.. A.. A.. A.. Ao3
-D.. D.. Db. D.. D.. Fwc F.. F.. Fu. A.. A.. A..
-Dg8 Dg8 D.. D.. D.. F.. F.. F.. F.. Ao1 Ao1 A..
-D.. D.. Dh6 Dh6 Dh6 D.. D.. F.. F.. A.. A.. A..
-B.. B.. B.. D.. D.. D.. D.. D.. E.. A.. A.. E..
-B.. B.. B.. B.. B.. Db. D.. D.. E.. E.. E.. E..
-B.. B.. B.. B.. B.. D.. D.. D.. E.. E.. E.. E..
-B.. B.. B.. Bg5 Bg5 Ea. Eeb Eeb Eeb Ea. E.. E..
-B.. Be4 Be4 Be4 Bj. Eda Eda Eda E.. E.. E.. E..
-open Rooftops 1 9 W door
-open Rooftops 8 9 N door
-person A Adam m glasses
-person B Ben m hat,glasses
-person C Carl m
-person D Dana f hat,glasses
-person E Eva f scarf
-person F Faye f
-person G Gus m hat,glasses,scarf
-person H Hana f hat,glasses
-person I Ivan m
+E.. E.. E.. E.. Ee7 Ee7 Ee7 E.. D.. Dz5 Dz5 D..
+C.. Cy4 E.. E.. E.. E.. E.. Ea. D.. D.. D.. Dp.
+Cy4 Cy4 E.. E.. E.. E.. Ec9 Ea. D.. D.. D.. D..
+C.. C.. C.. C.. E.. E.. Ec9 E.. Dr6 Dr6 Dr6 D..
+Cy3 C.. C.. C.. E.. E.. E.. Ec8 Ec8 D.. D.. D..
+Cy3 Cy3 C.. Ct. Ct. E.. C.. C.. D.. D.. D.. D..
+C.. C.. C.. C.. Cs. C.. C.. C.. D.. D.. Dp. D..
+F.. F.. F.. C.. C.. C.. C.. C.. A.. A.. A.. D..
+F.. Fob Fob F.. C.. C.. B.. Bf. Ar1 Ar1 Ar1 A..
+F.. F.. Fla F.. Fk. Bg2 B.. B.. A.. Ap. A.. A..
+F.. F.. Fla F.. F.. Bg2 B.. B.. A.. A.. A.. A..
+F.. F.. F.. F.. F.. B.. B.. B.. A.. Aq. Aq. A..
+open Rooftops 12 6 W door
+open Rooftops 10 1 W window
+person A Adam m hat,scarf
+person B Ben m scarf
+person C Cora f scarf
+person D Dan m hat
+person E Eli m
+person F Finn m
+person G Gina f glasses
+person H Hana f hat
+person I Ida f hat,glasses,scarf
 person J Jade f scarf
 person K Kira f
-silent V Val m
-clue A dir H -1 1
-clue A is areacorner
-clue A is col 10
-clue B is border
-clue B is col 2
-clue C is on e
-clue C is sees u
-clue D offset F -2 *
-clue D is line row b
-clue E others any 3
-clue F is in C|F
-clue G is beside e
-clue H others scarf 2
-clue I is line row g
-clue J is beside u
-clue K alonewith C
-clue K is col 12
-clue * count 0 on m
-extra D is sees e
-extra E is in D|E
-extra E is in D|F
-extra F is line col d
-extra F is not sees f
-extra G is line row e
-extra G is line col g
-extra H is sees b
-extra H is not sees h
-extra I is not sees b
-extra I is beside w
-extra J is not sees w
-extra J only beside t
-extra K is not sees a
-solution A=1:8:10 B=1:12:2 C=1:11:9 D=1:5:4 E=1:3:3 F=1:7:8 G=1:1:1 H=1:10:6 I=1:4:5 J=1:2:7 K=1:9:12 V=1:6:11
+silent V Vince m
+clue A offset C -2 *
+clue B is col 4
+clue C dir H -1 0
+clue D only on q
+clue E is beside p
+clue E is line row e
+clue F is line col s
+clue F is row 3
+clue G is row 11
+clue G is not border
+clue H is not beside r
+clue I with G
+clue J is sees q
+clue K is beside y
+clue * more A D
+extra A is not sees k
+extra A is in B|E
+extra B is in D|E
+extra B is not sees e
+extra C is in E|F
+extra C is in E
+extra G is in A|F
+extra H only on r
+extra H is in A|C
+extra I is not sees r
+extra I is not sees c
+extra J is line col p
+extra J is line col q
+extra K is line col o
+extra K is not sees s
+solution A=1:4:8 B=1:2:4 C=1:6:6 D=1:12:10 E=1:1:12 F=1:3:5 G=1:11:3 H=1:9:9 I=1:8:1 J=1:10:11 K=1:5:2 V=1:7:7
 ''',
   '''
 case cat-huge-073
@@ -27894,91 +27914,88 @@ solution A=1:3:6 B=1:7:3 C=1:10:9 D=1:12:10 E=1:9:1 F=1:11:5 G=1:1:11 H=1:4:4 I=
 ''',
   '''
 case cat-huge-076
-title The Last Collar Bell in the Shop
+title The Last Collar Bell in the Square
 setting city
 area A Cafe
-area B Park
-area C Street
-area D Square
+area B Shop
+area C Square
+area D Street
 area E Bank
-area F Shop
+area F Park
 kind r block corner counter
-kind h block hedge
-kind l sit long bench
-kind i block bin
-kind m block lamp
-kind u block bus
-kind a sit car
-kind v block reception desk
 kind c sit chair
-kind t block table
+kind j sit corner bench
 kind d block clothes rack
-kind q block service counter
+kind s block shelf
+kind n sit bench
+kind m block lamp
+kind h block hedge
+kind f sit fence
+kind u block bus
+kind v block reception desk
 grid City 12 12
-E.. E.. E.. E.. E.. F.. F.. F.. F.. Fda Fda F..
-E.. E.. E.. E.. E.. F.. F.. F.. F.. F.. Fqb F..
-E.. E.. E.. E.. E.. F.. F.. F.. C.. F.. Fqb F..
-E.. Ev8 E.. Ec. Et. E.. F.. C.. Ci. C.. C.. C..
-E.. Ev8 E.. E.. E.. E.. E.. C.. C.. C.. C.. Ci.
-E.. E.. E.. E.. E.. E.. E.. C.. C.. Cu5 C.. C..
-E.. Ev9 Ev9 E.. E.. E.. Ec. B.. C.. Cu5 C.. C..
-E.. E.. E.. E.. E.. Bm. B.. B.. Bh3 Cu5 Ca6 Ca6
-E.. E.. A.. E.. Bl4 Bl4 Bl4 B.. Bh3 C.. C.. C..
-D.. Dh7 A.. A.. B.. Bi. B.. B.. B.. B.. C.. C..
-D.. Dh7 Ar1 Ar1 Bh2 B.. B.. B.. B.. B.. C.. C..
-A.. A.. Ar1 A.. Bh2 B.. B.. B.. B.. B.. B.. B..
-open City 5 7 N door
-open City 5 8 W door
-open City 9 5 N door
-open City 12 1 N door
-open City 1 1 W window
-person A Adam m hat,scarf
-person B Ben m hat,scarf
-person C Carl m glasses
-person D Dan m
-person E Eva f
-person F Faye f
-person G Gina f scarf
-person H Hugo m
-person I Ida f
-person J Jade f glasses,scarf
-person K Karl m
-silent V Vanda f
-clue A offset G -1 *
-clue A others hat 1
-clue A notwith I
-clue B dir G 1 0
-clue B is border
-clue B is sees v
-clue C dist J 8
-clue C is not sees v
-clue D is in B
-clue D is line col d
-clue E with G
-clue E is col 8
-clue E is areacorner
-clue F is col 11
-clue F is not beside u
-clue G is not beside q
-clue H others scarf 2
-clue H is line col r
-clue I is line row i
-clue I is sees i
-clue J is not sees c
-clue K only beside i
-clue * count 0 on a
-extra C is in D|E
-extra D is line col u
-extra F is in C|D
-extra G is in B|F
-extra G is sees c
-extra H is line row h
-extra I is line col i
-extra J is row 12
-extra J is in A|D
-extra K is in B|D
-extra K is sees h
-solution A=1:1:5 B=1:5:1 C=1:6:4 D=1:11:10 E=1:3:8 F=1:4:11 G=1:2:7 H=1:8:3 I=1:10:9 J=1:12:2 K=1:9:6 V=1:7:12
+Aj2 Aj2 A.. A.. A.. A.. Fha Fha F.. F.. F.. F..
+Aj2 Ac. Ac. A.. A.. A.. D.. D.. F.. F.. F.. F..
+A.. A.. A.. A.. A.. D.. D.. E.. E.. F.. F.. C..
+A.. A.. A.. Ar1 Ar1 D.. E.. E.. E.. E.. Cn. C..
+A.. A.. A.. A.. Ar1 D.. D.. E.. E.. Cn. C.. B..
+D.. D.. Du8 Du8 Du8 D.. D.. E.. E.. C.. B.. Bs.
+Dh5 D.. Df7 Df7 Df7 D.. D.. Ev9 Ec. C.. B.. B..
+Dh5 Dh5 D.. D.. D.. D.. D.. Ev9 E.. E.. Bd3 B..
+D.. D.. D.. D.. D.. D.. D.. Ec. E.. E.. Bd3 B..
+D.. D.. D.. Dh4 D.. D.. Dm. D.. D.. D.. B.. B..
+D.. D.. Dm. Dh4 D.. D.. D.. D.. D.. D.. B.. B..
+D.. Df6 Df6 Df6 D.. D.. D.. D.. D.. D.. B.. B..
+open City 1 6 E door
+open City 2 6 E door
+open City 4 6 E door
+open City 3 9 E door
+open City 5 10 N door
+open City 11 11 W door
+person A Anna f hat
+person B Bea f hat
+person C Carl m scarf
+person D Dana f hat,scarf
+person E Eli m
+person F Faye f glasses,scarf
+person G Gus m hat
+person H Hana f
+person I Ida f glasses,scarf
+person J Jack m glasses
+person K Kira f
+silent V Vince m
+clue A offset I * -2
+clue B is col 5
+clue B is beside u
+clue C others m 1
+clue D only beside d
+clue D is row 8
+clue E others hat 3
+clue E is beside m
+clue F dir C 1 0
+clue F is line row c
+clue F is areacorner
+clue G is front door
+clue G others glasses 1
+clue H is line row h
+clue I is sees c
+clue J is row 4
+clue K only beside c
+extra A is in D
+extra A is line col m
+extra C is not sees d
+extra C is line col f
+extra E is line col c
+extra G is in A|D
+extra H is in D|F
+extra H is not sees f
+extra I is not sees h
+extra I is in E|F
+extra J is in A|E
+extra J is line col j
+extra K is not sees v
+extra K is not sees r
+solution A=1:9:7 B=1:7:5 C=1:1:4 D=1:8:12 E=1:12:3 F=1:2:8 G=1:11:10 H=1:10:6 I=1:5:9 J=1:4:1 K=1:3:2 V=1:6:11
 ''',
   '''
 case cat-huge-077
@@ -28320,88 +28337,94 @@ solution A=1:11:9 B=1:1:7 C=1:8:1 D=1:12:12 E=1:5:11 F=1:4:10 G=1:3:5 H=1:9:2 I=
 ''',
   '''
 case cat-huge-081
-title The Lucky Mouse in the Bistro
+title The Lucky Mouse in the Bookshop
 setting paris
 area A Kiosk Corner
 area B Plaza
-area C Bookshop
+area C Bakery
 area D Boulevard
 area E Bistro
-area F Bakery
+area F Bookshop
 area G Terrace
 kind k block kiosk
-kind o block hedge
-kind n sit long bench
 kind 1 block flower bed
 kind b sit bench
-kind e block statue
-kind 2 sit bookcase
-kind c sit car
-kind l block lamp
-kind y block long table
-kind h sit chair
+kind n sit long bench
+kind x block corner counter
+kind s block shelf
+kind q sit basket
 kind v block counter
+kind t sit tree
+kind l block lamp
 kind a block table
+kind h sit chair
 kind z sit corner bench
+kind 2 sit bookcase
+kind g sit rug
+kind 0 block planter
 kind u block umbrella
 grid Paris_Crossroads 12 12
-Do7 D.. Dn6 D.. D.. D.. G.. G.. C.. C.. C24 C24
-Do7 D.. Dn6 D.. D.. D.. G.. G.. Gzb E.. E.. E..
-D.. D.. Dn6 D.. D.. Dl. Gh. Gzb Gzb E.. E.. Ey9
-D.. D.. Do8 D.. Gu. G.. G.. G.. G.. G.. Eh. Ey9
-D.. Dc5 Do8 D.. D.. G.. G.. F.. F.. E.. E.. E..
-D.. Dc5 D.. D.. D.. G.. G.. F.. F.. Fh. F.. F..
-D.. D.. D.. D.. D.. G.. F.. Fva Fva Fa. F.. B..
-D.. D.. D.. D.. B.. B.. F.. B.. B.. B.. B.. B..
-D.. D.. D.. D.. B.. B.. B.. B13 B.. B.. B.. B..
-B.. B.. Dl. D.. B.. B.. B.. B13 B13 B.. B.. B..
-Bb. B.. B.. B.. B.. A.. A.. A.. A.. A.. B.. B..
-B.. Bb. Bn2 Bn2 Bn2 A.. A.. Ao1 Ao1 Ak. Be. B..
-person A Adam m hat
-person B Ben m glasses,scarf
-person C Carl m glasses
-person D Dan m hat,glasses
-person E Eva f hat,scarf
-person F Finn m
-person G Gina f
-person H Hugo m glasses
-person I Ida f hat,glasses
-person J Jack m hat
-person K Kira f hat,scarf
-silent V Vicky f
-clue A is row 6
-clue B alonewith F H
-clue B is border
-clue C is beside o
-clue C is line row e
-clue D dir B -1 -1
-clue D dist H 8
-clue D is line row v
-clue E is on z
-clue F dist C 4
-clue G is row 5
-clue H is line col k
-clue I is in D|E
-clue I is row 1
-clue J is line col n
-clue K others any 3
-clue K is line row n
-clue * more E F
+A.. A.. A.. A.. A.. A.. A.. A.. A.. B13 B13 B..
+Ak. A.. A.. A.. A.. A.. A11 A.. A.. B13 B.. B..
+C.. A.. Ab. A.. Ab. A11 A11 F.. F29 F.. F.. B..
+C.. C.. E.. E.. An2 An2 An2 F.. F29 F.. F28 B..
+C.. C.. E.. Eh. E.. E.. Ez6 F.. F.. F.. F28 F..
+C.. C.. C.. E.. E.. Ez6 Ez6 F.. F.. F.. Fg. F..
+C.. Cv5 Cv5 E.. Ev7 Ev7 Eh. E.. E.. D.. D.. D..
+C.. C.. C.. C.. Cq. E.. Ea. E.. E.. D.. D.. D..
+C.. C.. C.. G.. G.. G.. E.. E.. Dt. D.. Dl. D..
+C.. C.. Cx4 G.. Gu. Gh. G.. G.. D.. Dt. D.. G0a
+C.. Cx4 Cx4 G.. G.. G.. G.. G.. G.. G.. Gu. G0a
+C.. C.. C.. Cs. G.. G.. G.. G.. G.. G.. Gh. G..
+open Paris_Crossroads 2 1 S door
+open Paris_Crossroads 2 11 S door
+open Paris_Crossroads 4 7 S door
+open Paris_Crossroads 4 2 E door
+open Paris_Crossroads 7 10 N door
+open Paris_Crossroads 9 7 W door
+person A Anna f
+person B Bea f hat
+person C Carl m
+person D Dan m
+person E Eli m scarf
+person F Finn m glasses
+person G Gus m hat
+person H Hana f hat,glasses
+person I Ida f hat
+person J Jade f glasses
+person K Kira f hat,glasses
+silent V Vanda f
+clue A is line row s
+clue A others f 1
+clue B others any 1
+clue B is not sees h
+clue C is beside x x2
+clue D dir G -1 -1
+clue E is line row t
+clue F is row 8
+clue G only beside 1
+clue G is sees 2
+clue H offset A * 1
+clue H is line row z
+clue I is beside b
+clue J is line col h
+clue J is row 5
+clue J is not sees z
+clue K alonewith F
+clue K is not border
 extra A is in F|G
-extra A is in G
-extra B is not sees 2
-extra E is col 9
-extra F is sees n
-extra F is in B|G
-extra G is not sees c
-extra G is sees h
-extra H is not sees 1
-extra H is in A|B
-extra I is not sees l
-extra J is not sees b
-extra J is in C|D
-extra K is not sees z
-solution A=1:6:6 B=1:9:12 C=1:12:7 D=1:7:3 E=1:2:9 F=1:10:5 G=1:5:11 H=1:8:10 I=1:1:2 J=1:4:4 K=1:3:1 V=1:11:8
+extra B is line col q
+extra D is in A|E
+extra D is not sees a
+extra E is in A|C
+extra E is not sees v
+extra F is not sees t
+extra F is not sees l
+extra H is in C|F
+extra I is line row 2
+extra I is line row 1
+extra K is sees t
+solution A=1:12:8 B=1:11:5 C=1:10:2 D=1:1:6 E=1:9:1 F=1:8:12 G=1:2:11 H=1:6:9 I=1:3:4 J=1:5:7 K=1:7:10 V=1:4:3
 ''',
   '''
 case cat-huge-082
@@ -28577,84 +28600,88 @@ solution A=1:7:8 B=1:1:1 C=1:5:4 D=1:10:3 E=1:3:10 F=1:11:7 G=1:2:6 H=1:6:2 I=1:
 ''',
   '''
 case cat-huge-084
-title The Borrowed Ball of Wool in the Roofs
+title The Borrowed Ball of Wool in the Attic
 setting rooftops
-area A Alley
-area B Attic
-area C Back Yard
-area D Roofs
-area E Bakery
+area A Bakery
+area B Roofs
+area C Alley
+area D Back Yard
+area E Attic
 area F Fire Escape
-kind e sit steps
-kind q sit barrel
-kind k sit cardboard box
-kind j sit crate
-kind m sit bookcase
-kind z block hedge
-kind h sit long bench
-kind a block chimney
-kind d block washing line
-kind c block skylight
-kind b block plant
 kind w block counter
-kind f block bicycle
+kind v sit basket
+kind a block chimney
+kind e sit steps
+kind b block plant
+kind c block skylight
+kind j sit crate
+kind r sit fence
+kind z block hedge
+kind n sit long rug
+kind k sit cardboard box
+kind i sit trunk
+kind h sit long bench
 grid Rooftops 12 12
-Aq. A.. A.. A.. D.. D.. D.. D.. D.. D.. D.. D..
-A.. A.. A.. A.. Da. D.. D.. D.. D.. D.. D.. D..
-Aq. A.. A.. A.. D.. Db. D.. D.. D.. D.. D.. Dd9
-Ff. Ae1 Ae1 Ae1 Dd7 Dd7 Dd7 D.. D.. D.. D.. Dd9
-F.. A.. A.. A.. D.. D.. D.. D.. D.. D.. D.. Dd9
-F.. Ak. A.. A.. D.. D.. Da. D.. Db. D.. D.. B..
-F.. A.. A.. A.. D.. D.. D.. D.. D.. D.. B.. Bm3
-F.. F.. F.. Ff. D.. D.. Dc8 Dc8 B.. B.. B.. Bm3
-C.. C.. C.. C.. C.. C.. D.. B.. B.. B.. B.. B..
-C.. C.. C.. C.. C.. C.. B.. B.. Bm2 Bj. B.. B..
-C.. C.. C.. C.. Cj. Cz6 Cz6 C.. Bm2 E.. E.. Ewa
-Cj. C.. Cz4 Cz4 C.. Ch5 Ch5 Ch5 Bj. E.. E.. Ewa
-open Rooftops 7 11 W door
-open Rooftops 12 9 S window
-open Rooftops 12 10 S window
-person A Adam m glasses
-person B Ben m glasses
-person C Carl m glasses
-person D Dana f hat
-person E Eva f
-person F Faye f
+Cj. C.. F.. F.. F.. Fhb Fhb Fhb F.. D.. D.. Dz8
+Ek. C.. F.. F.. F.. F.. Dr7 Dr7 Dr7 D.. D.. Dz8
+E.. C.. Cj. C.. F.. D.. D.. D.. Dz9 D.. D.. D..
+E.. E.. C.. C.. Dj. D.. D.. D.. Dz9 D.. D.. D..
+E.. E.. E.. D.. D.. Dj. B.. B.. Bc5 B.. A.. A..
+E.. Ej. Ek. D.. D.. D.. B.. Bb. Bc5 B.. A.. A..
+E.. E.. E.. B.. B.. D.. B.. B.. B.. Bc6 B.. A..
+E.. Ej. Ei. B.. Be4 Be4 Be4 B.. B.. Bc6 A.. Aw2
+E.. Ena B.. B.. B.. B.. B.. B.. B.. B.. A.. Aw2
+E.. Ena E.. B.. B.. B.. B.. Be3 A.. Av. A.. A..
+Ei. Ena E.. B.. B.. Ba. B.. Be3 B.. B.. Aw1 Aw1
+E.. E.. E.. B.. B.. B.. Ba. Be3 Bb. B.. A.. A..
+open Rooftops 7 12 W door
+open Rooftops 6 1 W window
+open Rooftops 6 12 E window
+person A Anna f glasses
+person B Ben m scarf
+person C Cora f hat
+person D Dan m
+person E Eli m
+person F Faye f scarf
 person G Gus m
-person H Hugo m hat,glasses
-person I Ida f hat
-person J Jack m hat,glasses
-person K Kira f hat,glasses
-silent V Victor m
-clue A dist J 5
-clue A is sees e
-clue B is sees f
-clue C only on m
-clue C is line row c
-clue D offset E * -1
-clue E is areacorner
-clue F is sees z
-clue G is row 6
-clue G is line col c
-clue H dist K 13
-clue I with E
-clue I is row 2
-clue J is row 3
-clue K only beside h
-extra A is not sees q
-extra B is beside f
-extra D is not sees w
-extra D is not sees e
-extra E is line col z
-extra E is not sees m
-extra F is col 4
-extra F is line row j
-extra H is line row f
-extra H is in C|D
-extra I is not sees d
-extra J is not sees a
-extra J is beside e
-solution A=1:7:3 B=1:5:1 C=1:8:12 D=1:1:6 E=1:9:7 F=1:11:4 G=1:6:8 H=1:4:10 I=1:2:9 J=1:3:2 K=1:12:5 V=1:10:11
+person H Hugo m hat
+person I Ivan m glasses
+person J Jack m
+person K Karl m
+silent V Vanda f
+clue A dist H 8
+clue A is not sees v
+clue A is beside w
+clue B others m 1
+clue B is line col k
+clue C only beside b
+clue D offset H * -2
+clue D is not sees j
+clue E is col 8
+clue E is line row j
+clue F is col 10
+clue F is not sees z
+clue G is line row e
+clue H notwith G
+clue I dir F 1 -1
+clue I is in A|E
+clue I is row 9
+clue J is beside j
+clue J is on k
+clue K is in A|B
+extra B is not sees h
+extra C is line col r
+extra C is not sees c
+extra D is col 4
+extra E is in D|F
+extra F is in B|E
+extra G is sees w
+extra G is col 11
+extra H is not sees n
+extra H is not sees k
+extra K is in B
+extra K is sees e
+solution A=1:12:12 B=1:1:1 C=1:11:9 D=1:4:4 E=1:3:8 F=1:5:10 G=1:8:11 H=1:10:6 I=1:9:2 J=1:6:3 K=1:7:5 V=1:2:7
 ''',
   '''
 case cat-huge-085
@@ -28913,88 +28940,83 @@ solution A=1:12:10 B=1:1:4 C=1:2:1 D=1:6:3 E=1:10:5 F=1:5:8 G=1:4:9 H=1:3:11 I=1
 case cat-huge-088
 title The Forgotten Cat Treat Bag in the Cafe
 setting city
-area A Cafe
-area B Square
-area C Park
+area A Park
+area B Bank
+area C Shop
 area D Street
-area E Bank
-area F Shop
-kind o block long table
-kind c sit chair
-kind h block hedge
-kind w block flower bed
+area E Square
+area F Cafe
 kind e sit tree
+kind p sit picnic blanket
 kind m block lamp
-kind l sit long bench
-kind i block bin
 kind v block reception desk
 kind t block table
-kind y block display case
+kind c sit chair
+kind s block shelf
+kind q block service counter
+kind a sit car
+kind h block hedge
+kind k block counter
 grid City 12 12
-F.. F.. F.. F.. F.. E.. E.. E.. E.. E.. E.. E..
-Fy9 Fy9 F.. Ft. F.. A.. A.. E.. E.. Et. E.. E..
-F.. F.. F.. F.. A.. A.. A.. A.. E.. Ec. E.. E..
-C.. F.. F.. A.. A.. Ao1 Ao1 A.. E.. E.. E.. E..
-C.. Ft. B.. B.. B.. B.. Ac. A.. E.. El7 E.. E..
-C.. C.. C.. C.. B.. Bh2 E.. E.. E.. El7 E.. E..
-C.. C.. Cw3 C.. Bh2 Bh2 E.. E.. E.. El7 E.. E..
-C.. C.. Cw3 Cw3 C.. C.. C.. C.. E.. Ev8 E.. E..
-C.. Ce. C.. C.. Cw4 Cw4 D.. C.. C.. Ev8 E.. Ev6
-C.. C.. C.. D.. Cw4 Di. D.. D.. D.. D.. E.. Ev6
-D.. Dm. Di. D.. D.. Dm. D.. Dl5 Dl5 Dl5 D.. E..
-D.. D.. D.. D.. D.. D.. D.. D.. D.. D.. D.. E..
-open City 4 8 E door
-open City 4 4 W door
-open City 5 7 W door
-open City 6 6 E door
-open City 10 10 N door
-open City 1 1 W window
-open City 1 12 E window
-person A Adam m glasses
-person B Ben m hat
-person C Carl m hat
-person D Dan m hat
-person E Eli m scarf
-person F Finn m hat
-person G Gina f scarf
-person H Hugo m hat,glasses
-person I Ida f hat,scarf
-person J Jack m hat,scarf
-person K Kira f
-silent V Viola f
-clue A dir D 1 -1
-clue B is in E
-clue C is in C|D
-clue D with K
-clue D is not border
-clue E is front door
-clue F only beside l
-clue F is line row c
-clue G is line row w
-clue G alone
-clue G is not sees e
-clue H dir C 1 -1
-clue H is line col h
-clue I dir F 0 -1
-clue I is sees h
-clue J offset I * 1
-clue K is line row m
-extra A is not sees i
-extra A is not sees o
-extra B is not sees v
-extra B is not sees t
-extra C is in D|E
-extra C is not sees l
-extra D is in B|E
-extra E is not sees c
-extra E is in D|F
-extra H is not sees m
-extra I is sees l
-extra J is sees t
-extra J is in A|E
-extra K is line row l
-extra K is border
-solution A=1:10:4 B=1:1:6 C=1:9:7 D=1:7:10 E=1:4:3 F=1:5:11 G=1:8:1 H=1:12:5 I=1:6:8 J=1:2:9 K=1:11:12 V=1:3:2
+B.. B.. B.. B.. F.. F.. F.. F.. F.. Fk6 F.. F..
+Bv2 Bt. Bc. D.. D.. F.. F.. F.. F.. Fk6 F.. F..
+Bv2 B.. B.. D.. D.. D.. D.. F.. F.. F.. F.. F..
+B.. B.. B.. D.. D.. D.. D.. D.. F.. F.. F.. F..
+Ct. Bt. Bc. Dm. D.. D.. Dh5 D.. F.. F.. F.. F..
+C.. C.. D.. D.. D.. Dm. Dh5 Am. F.. Fk7 Fk7 F..
+C.. C.. D.. D.. D.. A.. A.. Ae. Fc. F.. F.. F..
+C.. Ct. Da4 D.. D.. A.. A.. A.. A.. Fc. F.. F..
+C.. Cq3 Da4 D.. D.. Ae. A.. A.. A.. Ft. F.. F..
+C.. Cq3 C.. C.. C.. Ee. A.. A.. A.. A.. Ap1 Ap1
+Cs. C.. C.. C.. C.. E.. E.. E.. A.. A.. Am. A..
+Cs. C.. C.. C.. C.. C.. C.. E.. E.. Ee. E.. E..
+open City 1 4 E door
+open City 3 7 E door
+open City 12 7 N door
+person A Adam m hat,glasses
+person B Bea f hat,scarf
+person C Cora f hat,glasses
+person D Dan m
+person E Eli m hat,scarf
+person F Finn m
+person G Gus m glasses,scarf
+person H Hugo m glasses
+person I Ivan m
+person J Jack m
+person K Karl m scarf
+silent V Vlad m
+clue A is line row a
+clue A is line col m
+clue B is areacorner
+clue C is sees c
+clue D offset B * -1
+clue D is beside a
+clue D is line row e
+clue E is in C|E
+clue F dir J 1 0
+clue F is sees k
+clue G only beside s
+clue H is beside q
+clue I is in A|C
+clue J others any 1
+clue J is col 6
+clue K is line col t
+clue K is row 4
+extra A is in A|D
+extra B is not sees m
+extra B is not sees p
+extra C is in C|F
+extra C is line row t
+extra E is in D|E
+extra E is sees e
+extra F is row 5
+extra G is line col q
+extra H is not sees t
+extra I is line row m
+extra I is in C
+extra J is sees m
+extra K is not sees v
+solution A=1:8:8 B=1:1:5 C=1:2:9 D=1:9:4 E=1:12:12 F=1:5:11 G=1:11:2 H=1:10:3 I=1:6:1 J=1:3:6 K=1:4:10 V=1:7:7
 ''',
   '''
 case cat-huge-089
@@ -29323,92 +29345,94 @@ solution A=1:1:2 B=1:3:6 C=1:11:12 D=1:12:1 E=1:8:9 F=1:7:5 G=1:10:10 H=1:5:8 I=
 ''',
   '''
 case cat-huge-093
-title The Secret Fish in the Boulevard
+title The Secret Fish in the Bookshop
 setting paris
-area A Bistro
-area B Plaza
-area C Bookshop
-area D Kiosk Corner
-area E Terrace
-area F Boulevard
-area G Bakery
-kind y block long table
-kind h sit chair
-kind z sit corner bench
-kind p block plant
-kind e block statue
+area A Plaza
+area B Bistro
+area C Kiosk Corner
+area D Bookshop
+area E Bakery
+area F Terrace
+area G Boulevard
 kind n sit long bench
-kind d sit bookshelf
-kind j block service counter
-kind g sit rug
+kind e block statue
+kind 1 block flower bed
+kind a block table
+kind h sit chair
+kind v block counter
 kind k block kiosk
-kind o block hedge
-kind i block bin
-kind 0 block planter
-kind u block umbrella
-kind c sit car
+kind 2 sit bookcase
 kind x block corner counter
-kind s block shelf
+kind y block long table
+kind z sit corner bench
+kind c sit car
 grid Paris_Crossroads 12 12
-Ay1 Ay1 A.. A.. A.. A.. A.. A.. E.. E.. E.. E..
-Ah. A.. A.. A.. A.. Az2 A.. G.. G.. E.. E.. E09
-B.. A.. Ap. A.. A.. Az2 Az2 A.. G.. E.. E.. E09
-B.. B.. A.. A.. Ay3 Ay3 Ah. A.. G.. G.. E.. Eu.
-B.. B.. A.. Be. A.. A.. A.. A.. G.. G.. Gxc Gxc
-B.. B.. B.. B.. C.. Cd. A.. Cj5 Gs. G.. Gxc D..
-B.. B.. B.. C.. Cd. C.. C.. Cj5 G.. Di. D.. D..
-F.. B.. Bn4 Bn4 Bn4 C.. Cg. C.. Do7 Do7 D.. D..
-F.. Fca Fca F.. C.. Cj6 C.. C.. Do7 D.. D.. D..
-Fnb Fnb Fnb F.. F.. Cj6 C.. C.. D.. D.. D.. D..
-F.. F.. F.. F.. F.. F.. C.. C.. D.. D.. D.. D..
-F.. F.. F.. F.. F.. F.. C.. Cg. Do8 Do8 Dk. D..
-open Paris_Crossroads 1 8 E door
-open Paris_Crossroads 4 4 S door
-open Paris_Crossroads 8 5 E door
-open Paris_Crossroads 7 8 E door
-open Paris_Crossroads 6 12 W door
-person A Anna f glasses
-person B Bea f
-person C Cora f hat
-person D Dana f
-person E Eli m hat,glasses,scarf
-person F Finn m glasses
-person G Gina f hat,scarf
-person H Hana f hat,glasses
-person I Ivan m hat
-person J Jade f
-person K Karl m hat,glasses,scarf
-silent V Vlad m
-clue A is line col z
-clue B is areacorner
-clue C only beside k
-clue D is row 10
-clue E is sees s
-clue E is line row u
-clue F with C
-clue G is line row c
-clue G alonewith D
-clue H is in B|D
-clue I offset G * -3
-clue I is line row j
-clue J is row 1
-clue J is in E|G
-clue K is on n
-clue * group hat not border
-extra A is in F
-extra B is border
-extra B is not sees x
-extra D is in C|D
-extra D is not sees k
-extra F is line col x
-extra F is line row i
-extra G is in C
-extra H is in B|E
-extra H is col 2
-extra I is not sees d
-extra J is line col o
-extra K is in A|B
-solution A=1:12:6 B=1:2:1 C=1:11:11 D=1:10:8 E=1:4:9 F=1:7:12 G=1:9:7 H=1:5:2 I=1:6:4 J=1:1:10 K=1:8:3 V=1:3:5
+B.. B.. A.. A.. A.. A13 An1 An1 An1 A.. A.. A..
+B.. B.. B.. A.. A.. A13 A13 A.. A.. A.. Ae. A..
+B.. B.. B.. A.. A.. A.. A.. A.. F.. F.. A.. A..
+B.. B.. B.. A.. A.. A12 A12 A.. F.. Fz9 Fz9 A..
+B.. B.. A.. A.. A.. A.. A12 A.. F.. Fz9 F.. F..
+Bv4 B.. B.. F.. F.. A.. F.. F.. F.. F.. F.. Fh.
+Bv4 B.. B.. F.. F.. F.. F.. F.. F.. F.. F.. Fh.
+B.. B.. Bv5 Bv5 E.. F.. F.. F.. E.. E.. D.. Fa.
+B.. B.. B.. B.. E.. E.. E.. E.. E.. E.. D.. D26
+B.. B.. B.. B.. E.. E.. Eh. E.. E.. D.. D.. D26
+B.. Bh. Ba. G.. Gca Ey8 Ey8 Ex7 C.. C.. C.. C..
+B.. Bh. Ba. G.. Gca G.. Ex7 Ex7 C.. C.. C.. Ck.
+open Paris_Crossroads 5 3 N door
+open Paris_Crossroads 10 4 E door
+open Paris_Crossroads 8 9 N door
+open Paris_Crossroads 10 10 N door
+open Paris_Crossroads 11 3 E door
+open Paris_Crossroads 10 5 S door
+open Paris_Crossroads 11 9 N door
+open Paris_Crossroads 11 10 N door
+open Paris_Crossroads 9 12 E window
+person A Anna f glasses,scarf
+person B Ben m
+person C Cora f
+person D Dan m
+person E Eva f hat
+person F Finn m
+person G Gus m
+person H Hana f glasses,scarf
+person I Ida f
+person J Jack m hat
+person K Kira f
+silent V Vera f
+clue A is col 8
+clue B diag D
+clue C is in A|G
+clue D is row 3
+clue E dir H 1 0
+clue F is line row z
+clue F alonewith A B
+clue G dir K 1 1
+clue G is front door
+clue H dir B 1 1
+clue H is not in F
+clue I only beside y
+clue J others hat 1
+clue J is areacorner
+clue K is sees z
+clue * more C D
+extra A is not sees x
+extra A is sees 1
+extra B is not sees y
+extra B is not sees n
+extra C is line row x
+extra C is line row c
+extra D is not sees 1
+extra D is not sees z
+extra E is in B
+extra E is row 9
+extra F is in A|F
+extra G is not sees v
+extra H is in C|E
+extra J is line row v
+extra K is not sees h
+extra K is line col n
+solution A=1:2:8 B=1:1:4 C=1:12:6 D=1:3:2 E=1:9:1 F=1:4:12 G=1:11:10 H=1:8:5 I=1:10:7 J=1:6:3 K=1:5:9 V=1:7:11
 ''',
   '''
 case cat-huge-094
@@ -29949,82 +29973,81 @@ solution A=1:6:11 B=1:10:7 C=1:12:1 D=1:3:9 E=1:4:5 F=1:8:12 G=1:2:8 H=1:7:2 I=1
 case cat-huge-100
 title The Spare Sock in the Street
 setting city
-area A Cafe
-area B Bank
-area C Street
+area A Street
+area B Cafe
+area C Shop
 area D Park
-area E Square
-area F Shop
+area E Bank
+area F Square
+kind u block bus
+kind m block lamp
 kind o block long table
 kind c sit chair
-kind k block counter
-kind v block reception desk
-kind a sit car
-kind i block bin
-kind w block flower bed
-kind m block lamp
-kind h block hedge
+kind r block corner counter
+kind j sit corner bench
 kind s block shelf
-kind q block service counter
-kind y block display case
-kind t block table
+kind w block flower bed
+kind n sit bench
+kind v block reception desk
+kind g block corner desk
+kind l sit long bench
+kind i block bin
 grid City 12 12
-A.. Ao1 A.. A.. A.. A.. A.. A.. A.. B.. B.. B..
-Ac. Ao1 A.. F.. A.. A.. A.. A.. B.. Bc. B.. B..
-A.. A.. C.. Ft. A.. A.. A.. A.. Bv4 Bv4 Bc. B..
-C.. C.. C.. F.. F.. Ac. A.. A.. B.. B.. B.. B..
-C.. Ca5 C.. F.. F.. Ak2 Ak2 A.. B.. B.. B.. B..
-C.. Ca5 C.. F.. F.. Fs. F.. F.. B.. B.. B.. Bv3
-C.. Ci. C.. F.. F.. F.. F.. Fqa B.. B.. B.. Bv3
-C.. C.. Ci. F.. Fs. Fy9 F.. Fqa B.. B.. B.. B..
-C.. C.. Di. F.. F.. Fy9 F.. F.. B.. B.. B.. B..
-D.. D.. D.. F.. Fq8 Fq8 E.. E.. E.. B.. B.. B..
-Dw6 D.. D.. D.. D.. E.. Eh7 Eh7 E.. E.. E.. B..
-Dw6 Dw6 D.. D.. D.. E.. Em. E.. E.. E.. Em. E..
-open City 8 3 E door
-open City 7 9 W door
-person A Anna f glasses
-person B Bea f hat,glasses
+E.. E.. E.. E.. E.. E.. E.. E.. E.. A.. A.. A..
+E.. E.. E.. E.. E.. E.. E.. E.. E.. A.. A.. A..
+E.. E.. E.. E.. E.. Ev6 Ev6 E.. E.. Am. Au1 A..
+E.. E.. E.. E.. E.. E.. E.. E.. E.. A.. Au1 A..
+B.. E.. E.. B.. E.. Eg8 Eg8 E.. E.. A.. Au1 A..
+B.. B.. B.. B.. E.. Eg8 Ec. E.. El9 El9 El9 E..
+B.. B.. B.. B.. E.. E.. E.. Ec. E.. E.. Cs. C..
+Bo2 B.. Bj4 Bj4 B.. E.. E.. E.. E.. E.. Ev7 C..
+Bo2 Bc. B.. Bj4 B.. E.. Dw5 E.. E.. E.. Ev7 C..
+B.. B.. B.. B.. B.. Dw5 Dw5 D.. D.. D.. D.. D..
+B.. Br3 Br3 B.. Bc. F.. D.. D.. D.. D.. Dn. Dn.
+B.. Br3 B.. B.. Fi. F.. D.. D.. D.. D.. D.. D..
+person A Adam m scarf
+person B Ben m glasses,scarf
 person C Carl m glasses
-person D Dan m
-person E Eli m glasses
-person F Faye f scarf
-person G Gina f scarf
-person H Hugo m hat,scarf
-person I Ida f hat,glasses
-person J Jade f
-person K Kira f glasses,scarf
-silent V Val m
-clue A is in D
-clue B notwith J
-clue C is row 9
-clue D is beside v
-clue E is col 11
-clue F is line row k
-clue F alone
-clue G with A
-clue G is line col i
-clue H only beside q
-clue H is not sees s
-clue I is line row o
-clue I is line col h
-clue J only beside c
-clue J is row 2
-clue K is beside t
-clue * group scarf not border
-clue * count 0 on a
-extra A is line row q
-extra A is not sees i
-extra B is in C|E
-extra B is col 6
-extra C is not sees t
-extra C is in B|C
-extra D is border
-extra E is line row s
+person D Dana f hat,scarf
+person E Eli m hat,scarf
+person F Faye f
+person G Gus m glasses
+person H Hugo m
+person I Ivan m
+person J Jade f hat,scarf
+person K Karl m
+silent V Viola f
+clue A others scarf 3
+clue A is beside l
+clue B offset A * 2
+clue B only beside u
+clue C is line col l
+clue C is row 11
+clue D offset B * -3
+clue E offset G 2 *
+clue E is border
+clue F is beside g
+clue G notwith J
+clue H is beside c
+clue H is row 8
+clue I notwith H
+clue J is col 4
+clue K diag I
+clue K is in A|D
+extra A is sees c
+extra B is sees m
+extra D is line col g
+extra D is not sees n
+extra E is line row u
 extra F is not sees v
-extra G is in A|D
-extra H is line col m
-extra I is sees o
-solution A=1:10:1 B=1:12:6 C=1:9:10 D=1:8:12 E=1:6:11 F=1:5:3 G=1:11:2 H=1:7:7 I=1:1:8 J=1:2:9 K=1:4:4 V=1:3:5
+extra F is col 5
+extra G is in A
+extra G is row 1
+extra I is sees g
+extra I is line row j
+extra J is line col j
+extra J is not sees r
+extra K is line row i
+solution A=1:6:8 B=1:4:10 C=1:11:11 D=1:7:7 E=1:3:1 F=1:5:5 G=1:1:12 H=1:8:2 I=1:9:6 J=1:2:4 K=1:12:9 V=1:10:3
 ''',
 ];

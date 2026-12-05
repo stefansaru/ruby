@@ -338,8 +338,8 @@ stand, toy shelf: prompted by the art side), they hold kinds already drawn:
   service counter, its must (was: table, chair, shelf, stove, counter, display case,
   corner bench; must counter or display case);
 - the **Coffee House**: the service counter for the counter, must table or service counter;
-- the **Toy Shop** keeps its display case (owner: problem 84 named only the Chocolate
-  Shop's).
+- the **Toy Shop** lost its display case too, later the same day (problem 85, below;
+  until then it kept it: problem 84 named only the Chocolate Shop's, docs/History.md).
 
 Winter Town lost its stove and counter kinds, Winter City its counter (no room listed
 them). Both rooms keep three long kinds and two of one square.
@@ -389,6 +389,33 @@ desk reads too like the desk beside it (GEN-069) until those desks are the long 
 (drawn, `wide/long_desk`, not yet named in any language); the **Open Office**,
 **Detectives** and the Arena's **Stage**, **Practice Room** and **Commentary Box** wait for
 the long desk too.
+
+**The display case leaves the shops** (owner, 2026-12-05, problem 85: "The museum display
+case for the toy store still doesn't make sense"; ruled "Out now + toy counter"). The
+display case is drawn as a museum case, a vase and a crown on velvet (`objects_long_19`),
+so it stays only in the Museum's rooms (Hall, Gallery, Dino Room and the museum's own Gift
+Shop, where a case of replicas reads as the museum's) and left every other room at once,
+in all three modes, each room keeping three long kinds with drawings it already has:
+
+| Mode | Place, room | Was | Now (long kinds) | Must |
+|---|---|---|---|---|
+| Detective and Cats (the City is shared) | City **Shop** | shelf, table, bookcase, clothes rack, display case, service counter | bookcase, clothes rack, service counter | shelf or clothes rack (was: or the display case) |
+| Cats | Paris **Bakery** | counter, display case, corner counter | counter, corner counter, **long table** (with its chair, GEN-072) | counter or corner counter |
+| Cats | Rooftops **Bakery** | counter, display case, corner counter | counter, corner counter, **long table** (a new kind of the Rooftops, drawn, with the display case's letter `x`) | counter or corner counter |
+| Christmas | Winter Town **Toy Shop** | display case (its must), service counter, bookcase, long rug | service counter, bookcase, long rug | service counter (was: the display case) |
+| Christmas | Winter City **Department Store** | display case, clothes rack, service counter | clothes rack, service counter, **long sofa** (with its armchair, GEN-072) | clothes rack or service counter (was: display case or clothes rack) |
+
+The City, the Paris, the Rooftops, Winter Town and Winter City lost their display case
+kind (no room lists it). The Village Bakery had lost it in the room audit. *Why a long
+table in the bakeries:* a table where bread and cake are laid out and eaten is the one
+drawn long kind a bakery has; the pastry case replaces it when drawn. *Why the long sofa in
+the Department Store:* a seat for shoppers, which the armchair already beside it in the
+room's list makes a corner (GEN-072). No room waits for the display case's sake: every room
+had a drawn kind that fits. The **toy counter** (two squares, a wooden counter with a till,
+closed toy boxes and blocks; docs/Art.md 12.47) is prompted; when it comes it becomes the
+Toy Shop's must in place of the service counter (TODO 244). Measured on the packs made
+again: cases with a display case 157 before, 41 after, all of the Museum (Detective packs);
+259 of the 1800 cases changed (Detective 55, Cats 115, Christmas 89).
 
 ## Titles
 
@@ -546,7 +573,7 @@ Title words: Taxi, Newspaper, Tram, Alley, Rooftop, Briefcase, Pigeon, Signpost,
 | Area | Indoor | Must have (at least one of) | Objects that belong there |
 |---|---|---|---|
 | Street | no | car, lamp, bus | car, lamp, bin, hedge, long bench, fence, bus |
-| Shop | yes | shelf, clothes rack, display case | shelf, table, long bench, bookcase, clothes rack, display case, service counter |
+| Shop | yes | shelf, clothes rack | shelf, table, bookcase, clothes rack, service counter |
 | Cafe | yes | table, counter, long table, corner counter | table, chair, counter, long table, corner counter, corner bench |
 | Square | no | - | bench, lamp, tree, bin, hedge, long bench, bus, corner bench, flower bed |
 | Bank | yes | service counter | table, chair, long bench, corner desk, service counter |
@@ -571,7 +598,6 @@ Title words: Taxi, Newspaper, Tram, Alley, Rooftop, Briefcase, Pigeon, Signpost,
 | corner counter | r | no | 3 round a corner |
 | picnic blanket | p | yes | 2 in a line |
 | clothes rack | d | no | 2 in a line |
-| display case | y | no | 2 in a line |
 | bus | u | yes | 3 in a line |
 | corner desk | g | no | 3 round a corner |
 | corner bench | j | yes | 3 round a corner |

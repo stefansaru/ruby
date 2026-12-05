@@ -202,8 +202,8 @@ const String frOnCats =
     '**Sur** un objet veut dire sur sa case. Un chat peut être sur beaucoup '
     "d'objets : une chaise, une bibliothèque, un arbre. **Dans** un arbre, un "
     "carton ou un panier, c'est comme être dessus. D'autres, comme une "
-    'table, remplissent leur case et aucun chat ne peut y être. Aucun chat ne '
-    "va dans l'eau.";
+    'table, remplissent leur case et aucun chat ne peut y être. Les chats ne '
+    "vont pas dans l'eau.";
 
 mixin FrGlossary on WordingBase {
   @override

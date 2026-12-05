@@ -113,7 +113,7 @@ mixin EsStory on WordingBase, EsNames, EsCommon {
         '**Coloca.** Pon a cada $who en una casilla. Hay **uno** en cada '
         'fila y en cada columna, nunca dos. Un objeto oscuro bloquea su '
         '${mode == Mode.cat ? 'casilla; un gato puede estar sobre uno claro. '
-                  'Ningún gato entra en el agua.' : 'casilla; sobre uno claro sí '
+                  'Los gatos no entran en el agua.' : 'casilla; sobre uno claro sí '
                   'se puede estar.'}';
     return <String>[read, place, '**Encuentra.** $last'];
   }

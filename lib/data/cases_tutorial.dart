@@ -84,28 +84,31 @@ solution A=1:2:4 B=1:1:2 C=1:4:1 V=1:3:3
 ''',
   '''
 case tutorial-004
-title The Missing Crown in the Bank
+title The Missing Crown in the Park
 setting city
-area A Shop
-area B Cafe
-area C Bank
-kind y block display case
-kind o block long table
-kind c sit chair
-kind v block reception desk
+area A Park
+area B Street
+area C Square
+kind h block hedge
+kind m block lamp
+kind e block tree
 grid City 4 4
-B.. B.. Bc. B..
-Ay1 A.. Bo2 Bo2
-Ay1 A.. C.. C..
-A.. A.. Cv3 Cv3
+Ah1 A.. B.. Bm.
+Ah1 A.. C.. B..
+A.. C.. C.. Ce.
+C.. C.. Ce. C..
 person A Anna f
 person B Bea f
 person C Cora f
-silent V Victor m
-clue A is col 1
-clue B is beside v
-clue C is on c
-solution A=1:4:1 B=1:3:4 C=1:1:3 V=1:2:2
+silent V Vera f
+clue A is in C
+clue B is beside h
+clue B is row 3
+clue C is in B
+clue C is col 4
+extra A is beside e
+extra A is row 4
+solution A=1:4:2 B=1:3:1 C=1:2:4 V=1:1:3
 ''',
   '''
 case tutorial-005
@@ -392,30 +395,30 @@ solution A=1:1:2 B=1:2:1 C=1:4:4 V=1:3:3
 ''',
   '''
 case tutorial-016
-title The Lost Painting in the Square
+title The Lost Painting in the Cafe
 setting city
 area A Cafe
-area B Bank
-area C Square
-kind o block long table
+area B Park
+area C Bank
+kind t block table
 kind c sit chair
+kind h block hedge
 kind v block reception desk
-kind n sit bench
 grid City 4 4
-C.. C.. Cn. A..
-C.. Cn. C.. Ac.
-B.. Bv2 Bv2 Ao1
-B.. B.. B.. Ao1
-person A Anna f
-person B Ben m
-person C Carl m
-silent V Val m
-clue A is in B
-clue A is col 2
-clue B is on c
-clue C is col 3
-extra C is in C
-solution A=1:4:2 B=1:2:4 C=1:1:3 V=1:3:1
+B.. B.. Bh1 Cv2
+B.. Bh1 Bh1 Cv2
+B.. B.. C.. C..
+At. Ac. A.. C..
+person A Adam m
+person B Bea f
+person C Cora f
+silent V Vanda f
+clue A is in C
+clue B is col 2
+clue C is beside c
+extra A is row 3
+extra B is in B
+solution A=1:3:4 B=1:1:2 C=1:4:3 V=1:2:1
 ''',
   '''
 case tutorial-017
@@ -710,29 +713,29 @@ solution A=1:2:2 B=1:1:3 C=1:3:4 V=1:4:1
 ''',
   '''
 case tutorial-028
-title The Hidden Diamond Ring in the Park
+title The Hidden Diamond Ring in the Cafe
 setting city
-area A Park
-area B Cafe
-area C Street
-kind h block hedge
-kind o block long table
+area A Cafe
+area B Shop
+area C Square
+kind t block table
 kind c sit chair
-kind a sit car
+kind s block shelf
+kind i block bin
 grid City 4 4
-A.. A.. Ah1 Ah1
-Ca3 C.. C.. Bo2
-Ca3 C.. B.. Bo2
-C.. C.. B.. Bc.
-person A Adam m
+B.. B.. Bs. B..
+B.. C.. B.. Bs.
+Ci. C.. At. Ac.
+C.. Ci. C.. C..
+person A Anna f
 person B Ben m
 person C Cora f
-silent V Vicky f
-clue A is beside a
-clue A is row 2
-clue B is on c
+silent V Vlad m
+clue A is beside i
+clue B is col 4
+clue B is in C
 clue C is row 1
-solution A=1:2:2 B=1:4:4 C=1:1:1 V=1:3:3
+solution A=1:3:2 B=1:4:4 C=1:1:1 V=1:2:3
 ''',
   '''
 case tutorial-029
@@ -1020,28 +1023,29 @@ solution A=1:4:1 B=1:2:4 C=1:3:3 V=1:1:2
 ''',
   '''
 case tutorial-040
-title The Secret Piggy Bank in the Shop
+title The Secret Piggy Bank in the Street
 setting city
-area A Park
-area B Shop
-area C Street
-kind h block hedge
-kind y block display case
-kind a sit car
+area A Street
+area B Cafe
+area C Shop
+kind m block lamp
+kind o block long table
+kind c sit chair
+kind d block clothes rack
 grid City 4 4
-B.. B.. A.. Ah1
-B.. B.. A.. Ah1
-By2 By2 C.. C..
-Ca3 Ca3 C.. C..
-person A Anna f
+A.. A.. C.. Cd2
+A.. Am. C.. Cd2
+Bc. Bo1 C.. C..
+B.. Bo1 C.. C..
+person A Adam m
 person B Bea f
-person C Cora f
-silent V Victor m
-clue A is on a
-clue B is beside y
+person C Carl m
+silent V Viola f
+clue A is in A
 clue B is col 2
-clue C is in A
-solution A=1:4:1 B=1:2:2 C=1:1:3 V=1:3:4
+clue C is beside d
+extra A is beside m
+solution A=1:2:1 B=1:1:2 C=1:3:4 V=1:4:3
 ''',
   '''
 case tutorial-041
@@ -1331,30 +1335,27 @@ solution A=1:4:4 B=1:3:1 C=1:1:2 V=1:2:3
 ''',
   '''
 case tutorial-052
-title The Old Wallet in the Square
+title The Old Wallet in the Park
 setting city
 area A Square
-area B Cafe
-area C Street
+area B Bank
+area C Park
+kind h block hedge
+kind v block reception desk
 kind e block tree
-kind t block table
-kind c sit chair
-kind m block lamp
 grid City 4 4
-Cm. C.. Cm. C..
-Bt. C.. C.. C..
-Bc. C.. A.. A..
-A.. Ae. A.. Ae.
-person A Adam m
-person B Bea f
+A.. Bv2 Bv2 B..
+Ah1 Ce. C.. B..
+Ah1 A.. C.. C..
+A.. A.. C.. C..
+person A Anna f
+person B Ben m
 person C Cora f
-silent V Vince m
-clue A is beside m
-clue A is col 4
-clue B is on c
-clue C is in A
-extra C is row 4
-solution A=1:1:4 B=1:3:1 C=1:4:3 V=1:2:2
+silent V Vera f
+clue A is row 3
+clue B is beside e
+clue C is in B
+solution A=1:3:2 B=1:2:3 C=1:1:4 V=1:4:1
 ''',
   '''
 case tutorial-053
@@ -1641,29 +1642,28 @@ solution A=1:2:2 B=1:1:3 C=1:4:1 V=1:3:4
 ''',
   '''
 case tutorial-064
-title The Little Crown in the Cafe
+title The Little Crown in the Park
 setting city
 area A Shop
-area B Cafe
-area C Bank
-kind s block shelf
-kind o block long table
+area B Park
+area C Cafe
+kind d block clothes rack
+kind h block hedge
+kind t block table
 kind c sit chair
-kind v block reception desk
 grid City 4 4
-B.. B.. B.. Bo1
-Cv2 C.. Bc. Bo1
-Cv2 C.. A.. B..
-C.. C.. As. A..
-person A Anna f
+C.. Ct. Cc. Bh2
+C.. C.. B.. Bh2
+C.. C.. A.. B..
+A.. Ad1 Ad1 B..
+person A Adam m
 person B Ben m
-person C Cora f
-silent V Vera f
-clue A is in B
-clue B is beside c
-clue C is row 2
-extra A is beside o
-solution A=1:3:4 B=1:1:3 C=1:2:2 V=1:4:1
+person C Carl m
+silent V Vlad m
+clue A is on c
+clue B is beside h
+clue C is in A
+solution A=1:1:3 B=1:3:4 C=1:4:1 V=1:2:2
 ''',
   '''
 case tutorial-065
@@ -1948,29 +1948,28 @@ solution A=1:4:4 B=1:1:1 C=1:3:3 V=1:2:2
 ''',
   '''
 case tutorial-076
-title The Tiny Painting in the Cafe
+title The Tiny Painting in the Park
 setting city
-area A Square
-area B Bank
+area A Bank
+area B Park
 area C Cafe
-kind e block tree
 kind v block reception desk
-kind o block long table
-kind c sit chair
+kind e block tree
+kind k block counter
 grid City 4 4
-A.. A.. A.. A..
-Ae. A.. Bv1 A..
-Ae. B.. Bv1 B..
-Co2 Co2 Cc. C..
-person A Anna f
+C.. C.. C.. A..
+Ck2 Ck2 C.. A..
+B.. B.. A.. A..
+Be. Av1 Av1 A..
+person A Adam m
 person B Bea f
-person C Cora f
-silent V Viola f
-clue A is in B
-clue B is in C
-clue C is row 2
-clue C is beside e
-solution A=1:3:4 B=1:4:3 C=1:2:2 V=1:1:1
+person C Carl m
+silent V Vince m
+clue A is in C
+clue A is col 1
+clue B is beside v
+clue C is col 2
+solution A=1:1:1 B=1:4:4 C=1:3:2 V=1:2:3
 ''',
   '''
 case tutorial-077
@@ -2253,30 +2252,29 @@ solution A=1:3:1 B=1:2:2 C=1:1:3 V=1:4:4
 ''',
   '''
 case tutorial-088
-title The Curious Diamond Ring in the Cafe
+title The Curious Diamond Ring in the Bank
 setting city
-area A Street
-area B Cafe
-area C Park
+area A Bank
+area B Square
+area C Cafe
+kind v block reception desk
 kind m block lamp
-kind t block table
-kind c sit chair
-kind w block flower bed
+kind r block corner counter
 grid City 4 4
-C.. C.. C.. Cw1
-C.. C.. Cw1 Cw1
-Am. Bc. B.. B..
-A.. Bt. B.. B..
+C.. C.. Bm. A..
+C.. C.. B.. A..
+Cr2 Cr2 B.. Av1
+C.. Cr2 A.. Av1
 person A Anna f
 person B Bea f
 person C Cora f
-silent V Val m
-clue A is beside t
-clue B is in B
-clue C is row 2
-clue C is beside w
+silent V Vanda f
+clue A is beside r
+clue A is col 2
+clue B is in A
+clue C is row 3
 extra B is col 4
-solution A=1:4:3 B=1:3:4 C=1:2:2 V=1:1:1
+solution A=1:2:2 B=1:1:4 C=1:3:3 V=1:4:1
 ''',
   '''
 case tutorial-089
@@ -2565,26 +2563,25 @@ solution A=1:3:2 B=1:2:4 C=1:1:3 V=1:4:1
 case tutorial-100
 title The Mysterious Piggy Bank in the Street
 setting city
-area A Bank
-area B Street
-area C Square
-kind v block reception desk
+area A Cafe
+area B Park
+area C Street
+kind k block counter
+kind e block tree
 kind m block lamp
-kind u sit bus
 grid City 4 4
-B.. Bm. C.. C..
-B.. B.. Cu2 C..
-Av1 Av1 Cu2 C..
-A.. A.. Cu2 C..
-person A Anna f
-person B Bea f
-person C Carl m
-silent V Vicky f
-clue A is beside m
-clue B is in B
-clue B is col 2
-clue C is on u
-clue C is row 3
-solution A=1:1:1 B=1:2:2 C=1:3:3 V=1:4:4
+B.. Be. B.. B..
+Be. B.. B.. B..
+A.. A.. Cm. C..
+Ak1 Ak1 C.. C..
+person A Adam m
+person B Ben m
+person C Cora f
+silent V Val m
+clue A is beside e
+clue A is row 2
+clue B is beside m
+clue C is in A
+solution A=1:2:2 B=1:4:3 C=1:3:1 V=1:1:4
 ''',
 ];

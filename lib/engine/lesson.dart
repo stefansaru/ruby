@@ -45,7 +45,8 @@ enum SpotKind {
   /// spot too until 2026-12-02; a lesson's end is its own now: one card.)
   message,
 
-  /// The rule lines above the statements ("Rule: 1 column stays empty."),
+  /// The rule lines above the statements ("1 column stays empty.", behind a
+  /// lightbulb since 2026-12-05),
   /// and the statements about everyone, above the cards (owner, 2026-12-03,
   /// problems 43 and 45: a step that speaks of them lights them).
   rules,

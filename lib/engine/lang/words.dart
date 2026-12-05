@@ -146,11 +146,12 @@ abstract class Wording {
   /// story of [mode]. The rule that no two were next to each other binds
   /// the silent piece too (the mouse, the lost star), so with the cats and
   /// at Christmas it names nobody: "No two were next to each other", not
-  /// "no two cats".
+  /// "no two cats". Each is a plain sentence, shown as it is behind the
+  /// game's lightbulb: no "Rule:" before it (owner, 2026-12-05, problem 86:
+  /// "instead of 'Regula: Nicio pisica nu intra in apa' we should have
+  /// simply 'Pisicile nu intra in apa'"; APP-UX-027). Until that day a
+  /// `ruleLine` put "Rule: " before each.
   List<String> rules(CaseDef c, Mode mode);
-
-  /// A case rule as a line above the statements: "Rule: ...".
-  String ruleLine(String rule);
 
   /// The sentence of a rule that keeps some of the cast out of some areas
   /// (GEN-071; owner, 2026-12-05, approved English): "Reindeer stay out of

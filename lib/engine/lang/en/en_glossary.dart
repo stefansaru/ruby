@@ -181,8 +181,8 @@ enGlossary = <String, (String, String)>{
 const String enOnCats =
     '**On** an object means on its square. A cat can be on many objects: a '
     'chair, a bookcase, a tree. **In** a tree, a box or a basket counts as on '
-    'it. Others, like a table, fill their square and no cat can be there. No '
-    'cat goes in the water.';
+    'it. Others, like a table, fill their square and no cat can be there. '
+    "Cats don't go in the water.";
 
 mixin EnGlossary on WordingBase {
   @override

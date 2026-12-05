@@ -19,6 +19,7 @@ import 'package:ruby/screens/case_screen.dart';
 import 'package:ruby/services/progress.dart';
 import 'package:ruby/services/store.dart';
 import 'package:ruby/widgets/art.dart';
+import 'package:ruby/widgets/clue_text.dart';
 import 'package:ruby/widgets/term_picture.dart';
 
 import 'glossary_test.dart' show realLetters;
@@ -123,7 +124,18 @@ void main() {
     );
     await tester.ensureVisible(alone.first);
     await tester.pumpAndSettle();
-    final word = find.textRange.ofSubstring('area').first;
+    // The "area" of that statement, not the first "area" of the list,
+    // which may be off the screen (2026-12-05: the packs made again put
+    // another statement with the word first).
+    final word = find.textRange
+        .ofSubstring(
+          'area',
+          descendentOf: find.ancestor(
+            of: alone.first,
+            matching: find.byType(ClueText),
+          ),
+        )
+        .first;
     await tester.tapOnText(word);
     await tester.pumpAndSettle();
     expect(find.byKey(const ValueKey<String>('term-area')), findsOneWidget);

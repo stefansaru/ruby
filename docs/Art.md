@@ -3809,3 +3809,37 @@ Both are in `tool/sprite_prompts_round11.py`, wired in by section 14 of
   (`even`, an empty cell skipped). New files only.
 - More objects (a later audit) go in a new entry of `BATCHES` with its own sheets, never into
   a sheet that has arrived (the module's docstring).
+
+### 12.47 The toy counter (2026-12-05)
+
+**Why** (owner, 2026-12-05, problem 85: "The museum display case for the toy store still
+doesn't make sense"; ruled "Out now + toy counter"): the display case is drawn as a museum
+case, a vase and a crown on velvet (`objects_long_19`), so it left the Toy Shop and every
+other room that is not a museum's at once, in all three modes (docs/Settings.md, "The display
+case leaves the shops"). The Toy Shop's counter is the service counter until this drawing
+comes; then the toy counter is its own kind and its must (TODO 244).
+
+**The prompt:** batch `toys` of `tool/sprite_prompts_round11.py` (`TOYS_LONG`), a sheet of its
+own, `objects_long_toys_1`, so that no sheet already written changes; in
+`output/prompts/all_art_prompts.txt`.
+
+| Sheet | Object | Squares, footprint | Cut to |
+|---|---|---|---|
+| `objects_long_toys_1` | toy counter: a wooden shop counter with a till, two closed toy boxes (one plain shape each) and three plain wooden blocks | 2, block | `wide/toy_counter_h1`, `_v1`, `_h2`, `_v2` |
+
+- **2 x 2 cells** (h1 v1 / h2 v2, aspect 1:1): the writer has no 4 x 1 sheet, and a sheet of
+  one straight object is laid out this way (`_long_grid`); the cutter reads the grid from the
+  sheet's spec.
+- **Nothing that looks like a find.** The boxes are closed plain cardboard, not presents (no
+  ribbon, bow, paper or tag); no toy is shown (no train, drum, teddy, doll, ball: Christmas
+  finds include toys, the toy train, the drum, presents, stars, stockings); the full
+  forbidden-finds list (`NO_FIND`) follows, with a line saying the closed boxes and the plain
+  blocks are the only toy things allowed. Told apart from the display case, the counter, the
+  service counter and the plain shop counter of `objects_long_shops_1`.
+- Two variants: honey wood with a red front and a brass till; pale wood with a sky-blue front
+  and a cream till.
+- The same run brought the writer back to a clean exit: the trunk (out of the Detective trains
+  since the room audit, drawn for the cats' Rooftops) is let pass as retired from
+  `settings.dart`; the Snow Train's Second Class and Dining Car are on the art plan's
+  `FEW_LONG`; the waiting London Pub's plan has the bar counter (all three left behind by the
+  room audit of 2026-12-05; before, `tool/write_sprite_prompts.py` stopped with "disagree").

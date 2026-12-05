@@ -111,8 +111,8 @@ mixin FrStory on WordingBase, FrCommon, FrStatements {
     final place =
         '**Placez.** Mettez chaque $who sur une case. Il y en a **un** par '
         'ligne et par colonne, jamais deux. Un objet sombre bloque sa case ; '
-        '${mode == Mode.cat ? "un chat peut être sur un objet clair. Aucun "
-                  "chat ne va dans l'eau." : 'sur un objet clair, on peut se '
+        '${mode == Mode.cat ? "un chat peut être sur un objet clair. Les "
+                  "chats ne vont pas dans l'eau." : 'sur un objet clair, on peut se '
                   'placer.'}';
     final find =
         "**Trouvez.** Rien n'est dit sur $last : sa place est la case qui "

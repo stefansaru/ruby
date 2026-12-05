@@ -145,6 +145,7 @@ Criteria* (checkboxes), *Implementation*, *Related Tests*, *Related Requirements
 | [APP-UX-024](app_requirements/ux/APP-UX-024.md) | The Licences Page: the Game's Own, With a Search | UX, Menu, Licences | 🟡 Built, not judged on a phone |
 | [APP-UX-025](app_requirements/ux/APP-UX-025.md) | No Case Titles: the Number, and the Find Once Solved | UX, Lists, Progression, Books | 🟡 Built, not judged on a phone |
 | [APP-UX-026](app_requirements/ux/APP-UX-026.md) | A Tap on a Room's Name Says Who Cannot Be There | UX, Clarity, Grid, Modes | 🟡 Built, not judged on a phone |
+| [APP-UX-027](app_requirements/ux/APP-UX-027.md) | A Case's Rules Are Plain Sentences Behind a Lightbulb | UX, Clarity, Copy, Case screen, Modes | 🟡 Built, not judged on a phone |
 
 ### App — Purchase
 

@@ -455,9 +455,6 @@ mixin EsStatements on WordingBase, EsNames, EsCommon {
   }
 
   @override
-  String ruleLine(String rule) => 'Regla: $rule';
-
-  @override
   List<String> rules(CaseDef c, Mode mode) {
     final out = <String>[];
     if (c.isFull) {
@@ -481,9 +478,10 @@ mixin EsStatements on WordingBase, EsNames, EsCommon {
     }
     if (c.liar) out.add('Exactamente **una** declaración es **falsa**.');
     // The closed water of a Cats case (GEN-070; owner, 2026-12-04,
-    // "Approve all"). Agent draft (TODO 142).
+    // "Approve all"); plain, "Cats don't go in the water.", since
+    // 2026-12-05 (owner, problem 86). Agent draft (TODO 142).
     if (mode == Mode.cat && c.areas.any((AreaDef a) => a.closed)) {
-      out.add('Ningún gato entra en el agua.');
+      out.add('Los gatos no entran en el agua.');
     }
     // Who is kept out of which areas (GEN-071; owner, 2026-12-05). Agent
     // draft (TODO 142).

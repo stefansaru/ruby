@@ -195,8 +195,8 @@ const String plOnCats =
     '**Na** obiekcie (albo **w** nim) znaczy: na jego polu. Kot może być na '
     'wielu obiektach: na krześle, na biblioteczce, na drzewie. **W** pudle '
     'albo w koszu liczy się tak samo jak na nich. Inne, jak stół, '
-    'wypełniają swoje pole i żaden kot nie może tam być. Żaden kot nie '
-    'wchodzi do wody.';
+    'wypełniają swoje pole i żaden kot nie może tam być. Koty nie '
+    'wchodzą do wody.';
 
 mixin PlGlossary on WordingBase {
   @override

@@ -85,6 +85,42 @@ class StatementLine extends StatelessWidget {
   );
 }
 
+/// One rule of the case above the statements: the game's lightbulb, small,
+/// on the left at the height of the first line, then the rule as a plain
+/// sentence (owner, 2026-12-05, problem 86: "We should have a lightbulb
+/// before the rule text, to the left of it"; APP-UX-027). The bulb takes
+/// the place and size of a statement's mark, so rules and statements start
+/// their words on one edge.
+class RuleLine extends StatelessWidget {
+  const RuleLine(this.text, {super.key});
+
+  final String text;
+
+  /// The key of the bulb's drawing, so a test can find it.
+  static const Key bulbKey = ValueKey<String>('rule-bulb');
+
+  @override
+  Widget build(BuildContext context) => Padding(
+    padding: const EdgeInsets.symmetric(vertical: 2),
+    child: Row(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: <Widget>[
+        const Padding(
+          padding: EdgeInsets.only(top: 1, right: 6),
+          child: UiIcon(
+            UiArt.hint,
+            imageKey: bulbKey,
+            size: 20,
+            fallbackSize: 18,
+            fallback: Icons.lightbulb_outline,
+          ),
+        ),
+        Expanded(child: ClueText(text)),
+      ],
+    ),
+  );
+}
+
 /// The card of person [p]: their piece, name, square and statements, the
 /// lightbulb for one more ([onMore]); a tap selects them ([onSelect]).
 class PersonCard extends StatelessWidget {

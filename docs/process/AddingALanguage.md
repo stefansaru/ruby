@@ -158,7 +158,7 @@ help; no gore, no slang.
 |---|---|
 | `lib/engine/lang/xx/xx.dart` | Starts as a stub (the six are written). Becomes `class WordingXx extends WordingBase with ...`. Holds `language`, `ready`, and the terminology table as a comment at the top. |
 | `lib/engine/lang/xx/xx_names.dart` | Your noun type and the tables: objects, areas, grids, places, looks, finds, lost things, door and window, title nouns and adjectives. |
-| `lib/engine/lang/xx/xx_statements.dart` | `clue`, `rules`, `ruleLine`. |
+| `lib/engine/lang/xx/xx_statements.dart` | `clue`, `rules`. |
 | `lib/engine/lang/xx/xx_story.dart` | `silentLine`, `solvedLine`, `pieceTitle`, `traitsNote`, `howToPlay`, and the hints: `step`, `hintTaken`, `hintOneLeft`, `hintOnlyLeft`, `hintWrongStatement`, `hintWrongClash`, `hintNotAmong`, `hintTakeOff`, `hintStepOf` (`hintLastButton` is a screen label). |
 | `lib/engine/lang/xx/xx_ui.dart` | Every label, button and notice; `lessonWord`; `squareName` may live here or with the statements. |
 | `lib/engine/lang/xx/xx_glossary.dart` | `termTitle`, `termText`. |
@@ -442,8 +442,7 @@ The analyser lists every member still missing as soon as your class no longer ex
 **Statements and the lines of a case**
 
 - `clue(...)`: The sentence of [clue] in case [c], told in [mode]; [about] tells it about that find whatever the case's turn is.
-- `rules(...)`: The case rules that go beyond the base rules, as sentences.
-- `ruleLine(...)`: A case rule as a line above the statements: "Rule: ...".
+- `rules(...)`: The case rules that go beyond the base rules, as plain sentences: the screen sets each behind a lightbulb, so no word like "Rule:" goes before it (owner, 2026-12-05, problem 86; APP-UX-027).
 - `silentLine(...)`: The line on the card of the silent piece (`victimLine` until 2026-12-02, kept as an alias for now).
 - `solvedLine(...)`: The line shown when the case is solved; [pos] is the answer.
 - `pieceTitle(...)`: The name on the card of person [p]: the thing's own for a thing.

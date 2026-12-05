@@ -348,7 +348,11 @@ const List<SettingDef> christmasSettings = <SettingDef>[
       // audit, owner 2026-12-05, "Approve all").
       AreaSpec('Town Hall', 'hfrpqk3'),
       AreaSpec('Clock Square', 'fblnukwx', must: 'u', indoor: false),
-      AreaSpec('Toy Shop', 'taoygqp', must: 'y'),
+      // No museum display case in the Toy Shop (owner, 2026-12-05, problem
+      // 85: "The museum display case for the toy store still doesn't make
+      // sense"; ruled "Out now + toy counter"): the service counter is its
+      // must until the toy counter is drawn (TODO 244).
+      AreaSpec('Toy Shop', 'taogqp', must: 'g'),
       // No old stove, museum case or bread counter in the Chocolate Shop
       // (owner, 2026-12-05, problems 82 to 84): the service counter (its
       // must), stools and a long rug, all drawn, until the shop's own
@@ -379,7 +383,6 @@ const List<SettingDef> christmasSettings = <SettingDef>[
       KindSpec('t', 'table', sit: false),
       KindSpec('a', 'sack', sit: false),
       KindSpec('o', 'stool', sit: true),
-      KindSpec('y', 'display case', sit: false, shape: Shape.two),
       KindSpec('e', 'shelf', sit: false),
       KindSpec('0', 'corner bench', sit: true, shape: Shape.ell),
       KindSpec('i', 'sledge', sit: true),
@@ -399,7 +402,10 @@ const List<SettingDef> christmasSettings = <SettingDef>[
     <AreaSpec>[
       AreaSpec('Skating Rink', 'snkmj', indoor: false),
       AreaSpec('Bus Stop', 'blnpqt', must: 'p', indoor: false),
-      AreaSpec('Department Store', 'facuwxh', must: 'wx'),
+      // The long sofa (with its armchair, GEN-072) in place of the museum
+      // display case, and the service counter a must with the clothes rack
+      // (owner, 2026-12-05, problem 85, "Out now + toy counter").
+      AreaSpec('Department Store', 'facux1h', must: 'xh'),
       AreaSpec('Avenue', 'elgyq', indoor: false),
       // The service counter in place of the bread counter (owner,
       // 2026-12-05, problem 83) until a coffee bar is drawn; the trunk
@@ -421,7 +427,6 @@ const List<SettingDef> christmasSettings = <SettingDef>[
       KindSpec('a', 'armchair', sit: true),
       KindSpec('c', 'sack', sit: false),
       KindSpec('u', 'mannequin', sit: false),
-      KindSpec('w', 'display case', sit: false, shape: Shape.two),
       KindSpec('x', 'clothes rack', sit: false, shape: Shape.two),
       KindSpec('h', 'service counter', sit: false, shape: Shape.two),
       KindSpec('e', 'sleigh', sit: true, shape: Shape.two),

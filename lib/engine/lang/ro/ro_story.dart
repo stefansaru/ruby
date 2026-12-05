@@ -110,7 +110,7 @@ mixin RoStory on WordingBase, RoNames, RoCommon {
         '**Pune pe grilă.** $each primește o căsuță. Pe fiecare rând și pe '
         'fiecare coloană este $one. Un obiect închis la culoare își blochează '
         'căsuța; ${mode == Mode.cat ? 'o pisică poate sta pe unul deschis la '
-                  'culoare. Nicio pisică nu intră în apă.' : 'pe unul deschis la '
+                  'culoare. Pisicile nu intră în apă.' : 'pe unul deschis la '
                   'culoare se poate sta.'}';
     final found = '**Găsește.** $last pe căsuța care rămâne. $answer';
     return <String>[read, place, found];

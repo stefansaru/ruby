@@ -212,7 +212,9 @@ void main() {
       'are all shown', (tester) async {
     final liar = await open(tester, 'expert', (CaseDef c) => c.liar);
     expect(liar.liar, isTrue);
-    expect(find.textContaining('Rule: Exactly one statement'), findsOneWidget);
+    // A plain sentence behind the lightbulb, no "Rule:" (APP-UX-027).
+    expect(find.textContaining('Exactly one statement'), findsOneWidget);
+    expect(find.textContaining('Rule:'), findsNothing);
     await tester.pumpWidget(const SizedBox());
 
     final general = await open(

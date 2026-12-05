@@ -175,7 +175,10 @@ const List<SettingDef> catPlaces = <SettingDef>[
     <String>['Left Bank', 'Right Bank'],
     <AreaSpec>[
       AreaSpec('Boulevard', 'cltmno', must: 'cmt', indoor: false),
-      AreaSpec('Bakery', 'ashqvwx', must: 'vwx'),
+      // The long table in place of the museum display case (owner,
+      // 2026-12-05, problem 85, "Out now + toy counter") until the pastry
+      // case is drawn (TODO 244).
+      AreaSpec('Bakery', 'ashqvxy', must: 'vx'),
       AreaSpec('Bistro', 'ahpyvz', must: 'ay'),
       AreaSpec('Terrace', 'hau0zn', indoor: false),
       AreaSpec('Kiosk Corner', 'kbino1', must: 'k', indoor: false),
@@ -194,7 +197,6 @@ const List<SettingDef> catPlaces = <SettingDef>[
       KindSpec('h', 'chair', sit: true),
       KindSpec('q', 'basket', sit: false),
       KindSpec('v', 'counter', sit: false, shape: Shape.two),
-      KindSpec('w', 'display case', sit: false, shape: Shape.two),
       KindSpec('x', 'corner counter', sit: false, shape: Shape.ell),
       KindSpec('p', 'plant', sit: false),
       KindSpec('y', 'long table', sit: false, shape: Shape.two),
@@ -330,7 +332,10 @@ const List<SettingDef> catPlaces = <SettingDef>[
       AreaSpec('Fire Escape', 'bfegh', indoor: false, grid: 0),
       AreaSpec('Attic', 'ijlmnko', grid: 0),
       AreaSpec('Alley', 'pjqregk', indoor: false, grid: 1),
-      AreaSpec('Bakery', 'stuvwxy', must: 'wxy', grid: 1),
+      // A long table in place of the museum display case (owner,
+      // 2026-12-05, problem 85, "Out now + toy counter") until the pastry
+      // case is drawn (TODO 244).
+      AreaSpec('Bakery', 'stuvwxy', must: 'wy', grid: 1),
       // Out of `awaitedAreas` with its roof tiles and washing line
       // (2026-12-03, docs/Art.md 12.27).
       AreaSpec('Roofs', 'beacd', must: 'a', indoor: false, grid: 0),
@@ -355,7 +360,8 @@ const List<SettingDef> catPlaces = <SettingDef>[
       KindSpec('u', 'shelf', sit: false),
       KindSpec('v', 'basket', sit: false),
       KindSpec('w', 'counter', sit: false, shape: Shape.two),
-      KindSpec('x', 'display case', sit: false, shape: Shape.two),
+      // The long table took the letter of the display case (2026-12-05).
+      KindSpec('x', 'long table', sit: false, shape: Shape.two),
       KindSpec('y', 'corner counter', sit: false, shape: Shape.ell),
       KindSpec('z', 'hedge', sit: false, shape: Shape.two, also: Shape.ell),
       // Drawn on 2026-12-02 night (docs/Art.md 12.25), out of `awaited`.

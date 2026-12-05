@@ -411,9 +411,6 @@ mixin EnStatements on WordingBase, EnCommon {
   }
 
   @override
-  String ruleLine(String rule) => 'Rule: $rule';
-
-  @override
   List<String> rules(CaseDef c, Mode mode) {
     final out = <String>[];
     if (c.isFull) {
@@ -440,9 +437,11 @@ mixin EnStatements on WordingBase, EnCommon {
     }
     if (c.liar) out.add('Exactly **one** statement is **false**.');
     // The closed water of a Cats case (GEN-070; owner, 2026-12-04, "Approve
-    // all").
+    // all"). Plain since 2026-12-05 (owner, problem 86: "instead of 'Regula:
+    // Nicio pisica nu intra in apa' we should have simply 'Pisicile nu intra
+    // in apa'"; "Cats don't go in the water." approved).
     if (mode == Mode.cat && c.areas.any((AreaDef a) => a.closed)) {
-      out.add('No cat goes in the water.');
+      out.add("Cats don't go in the water.");
     }
     // Who is kept out of which areas (GEN-071; owner, 2026-12-05).
     for (final b in c.barred) {

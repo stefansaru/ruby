@@ -432,9 +432,6 @@ mixin RoStatements on WordingBase, RoNames, RoCommon {
   }
 
   @override
-  String ruleLine(String rule) => 'Regulă: $rule';
-
-  @override
   List<String> rules(CaseDef c, Mode mode) {
     final out = <String>[];
     if (c.isFull) {
@@ -469,9 +466,10 @@ mixin RoStatements on WordingBase, RoNames, RoCommon {
     }
     if (c.liar) out.add('Exact **o** afirmație este **falsă**.');
     // The closed water of a Cats case (GEN-070; owner, 2026-12-04,
-    // "Approve all"). Agent draft (TODO 142).
+    // "Approve all"); plain, "Cats don't go in the water.", since
+    // 2026-12-05 (owner, problem 86). Agent draft (TODO 142).
     if (mode == Mode.cat && c.areas.any((AreaDef a) => a.closed)) {
-      out.add('Nicio pisică nu intră în apă.');
+      out.add('Pisicile nu intră în apă.');
     }
     // Who is kept out of which areas (GEN-071; owner, 2026-12-05). Agent
     // draft (TODO 142).

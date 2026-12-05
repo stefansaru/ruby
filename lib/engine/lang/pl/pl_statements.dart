@@ -453,9 +453,6 @@ mixin PlStatements on WordingBase, PlNames {
   }
 
   @override
-  String ruleLine(String rule) => plTie('Zasada: $rule');
-
-  @override
   List<String> rules(CaseDef c, Mode mode) {
     final out = <String>[];
     if (c.isFull) {
@@ -482,9 +479,10 @@ mixin PlStatements on WordingBase, PlNames {
     }
     if (c.liar) out.add('Dokładnie **jedno** zeznanie jest **fałszywe**.');
     // The closed water of a Cats case (GEN-070; owner, 2026-12-04,
-    // "Approve all"). Agent draft (TODO 142).
+    // "Approve all"); plain, "Cats don't go in the water.", since
+    // 2026-12-05 (owner, problem 86). Agent draft (TODO 142).
     if (mode == Mode.cat && c.areas.any((AreaDef a) => a.closed)) {
-      out.add('Żaden kot nie wchodzi do wody.');
+      out.add('Koty nie wchodzą do wody.');
     }
     // Who is kept out of which areas (GEN-071; owner, 2026-12-05). Agent
     // draft (TODO 142).

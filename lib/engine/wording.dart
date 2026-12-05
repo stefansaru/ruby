@@ -122,9 +122,6 @@ String get randomMaking => words.randomMaking;
 String get randomMakingLong => words.randomMakingLong;
 String get randomCancel => words.randomCancel;
 
-/// A case rule as a line above the statements.
-String describeRuleLine(String rule) => words.ruleLine(rule);
-
 /// The case rules that go beyond the base rules, as sentences.
 List<String> describeRules(CaseDef c, [Mode mode = Mode.detective]) =>
     words.rules(c, mode);

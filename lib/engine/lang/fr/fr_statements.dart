@@ -537,9 +537,6 @@ mixin FrStatements on WordingBase, FrCommon {
   // ---- case rules ---------------------------------------------------------
 
   @override
-  String ruleLine(String rule) => frTypo('Règle : $rule');
-
-  @override
   List<String> rules(CaseDef c, Mode mode) {
     final out = <String>[];
     if (c.isFull) {
@@ -565,9 +562,10 @@ mixin FrStatements on WordingBase, FrCommon {
     }
     if (c.liar) out.add('Exactement **une** déclaration est **fausse**.');
     // The closed water of a Cats case (GEN-070; owner, 2026-12-04,
-    // "Approve all"). Agent draft (TODO 142).
+    // "Approve all"); plain, "Cats don't go in the water.", since
+    // 2026-12-05 (owner, problem 86). Agent draft (TODO 142).
     if (mode == Mode.cat && c.areas.any((AreaDef a) => a.closed)) {
-      out.add("Aucun chat ne va dans l'eau.");
+      out.add("Les chats ne vont pas dans l'eau.");
     }
     // Who is kept out of which areas (GEN-071; owner, 2026-12-05). Agent
     // draft (TODO 142).

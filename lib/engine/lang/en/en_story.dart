@@ -85,8 +85,8 @@ mixin EnStory on WordingBase, EnCommon {
         'unless the case says one is false.';
     // The cats' own words (owner, 2026-12-04, "Approve all"; GEN-070).
     final light = mode == Mode.cat
-        ? 'A dark object blocks its square; a cat can be on a light one. No '
-              'cat goes in the water.'
+        ? 'A dark object blocks its square; a cat can be on a light one. '
+              "Cats don't go in the water."
         : 'A dark object blocks its square; a light one can be stood on.';
     final place =
         '**Place.** Put each $who on a square. There is **one** in every row '

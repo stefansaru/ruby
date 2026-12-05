@@ -21,7 +21,6 @@ import '../services/sounds.dart';
 import '../theme/mode_look.dart';
 import '../widgets/art.dart';
 import '../widgets/case_grid.dart';
-import '../widgets/clue_text.dart';
 import '../widgets/pixel_undo.dart';
 import '../widgets/spotlight.dart';
 import '../widgets/term_picture.dart';
@@ -1359,8 +1358,9 @@ class _CaseScreenState extends State<CaseScreen> with TickerProviderStateMixin {
           children: <Widget>[
             for (final rule in describeRules(c, mode))
               Padding(
-                padding: const EdgeInsets.symmetric(vertical: 4, horizontal: 4),
-                child: ClueText(describeRuleLine(rule)),
+                padding: const EdgeInsets.symmetric(vertical: 2, horizontal: 4),
+                // Behind the lightbulb, no "Rule:" (APP-UX-027).
+                child: RuleLine(rule),
               ),
           ],
         ),

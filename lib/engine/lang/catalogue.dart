@@ -1004,7 +1004,7 @@ List<Saying> catalogue() {
           'case',
           'the rules of a case',
           '${two ? 'two grids' : 'one grid'}; ${mode.name}',
-          (Wording w) => w.rules(c, mode).map(w.ruleLine).join('\n'),
+          (Wording w) => w.rules(c, mode).join('\n'),
         ),
       );
     }
@@ -1023,7 +1023,7 @@ List<Saying> catalogue() {
         'case',
         'the rules of a case',
         'water closed to the cats; cat',
-        (Wording w) => w.rules(c, Mode.cat).map(w.ruleLine).join('\n'),
+        (Wording w) => w.rules(c, Mode.cat).join('\n'),
       ),
     );
   }
@@ -1042,8 +1042,7 @@ List<Saying> catalogue() {
           'case',
           'the rules of a case',
           'reindeer and Frosty kept out; christmas',
-          (Wording w) =>
-              w.rules(c, Mode.christmas).map(w.ruleLine).join('\n'),
+          (Wording w) => w.rules(c, Mode.christmas).join('\n'),
         ),
       )
       ..add(
@@ -1064,7 +1063,7 @@ List<Saying> catalogue() {
         'case',
         'the rules of a case',
         'empty rows or columns, ${c.id}',
-        (Wording w) => w.rules(c, Mode.detective).map(w.ruleLine).join('\n'),
+        (Wording w) => w.rules(c, Mode.detective).join('\n'),
       ),
     );
   }
