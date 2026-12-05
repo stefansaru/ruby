@@ -1,0 +1,55 @@
+Create ONE pixel-art sheet of 10 DRAWINGS OF SHOP OBJECTS THAT FILL ONE SQUARE (CHOCOLATE FOUNTAIN, SWEET JAR SHELF, COFFEE SACKS, CAKE STAND, TOY SHELF) for the game described below.
+
+ABOUT THE GAME
+
+These sprites are for "Ruby Detective Sudoku", a cosy mystery logic puzzle for phones. The screen shows a small map seen from above: a grid of square cells divided into named areas (Kitchen, Garden, Pond...) by thick walls. Objects stand on some cells. The player reads short clues ("She was beside a table", "He was on a chair") and places one token per row and column until only one square is left for the stolen ruby; whoever shared its area is the thief. The mood is a board game on a rainy afternoon: warm, tidy, friendly. Nothing is shown of the theft itself.
+
+In the game one cell is drawn 30-56 pixels wide, so everything must read instantly at that size, and the player must be able to tell at a glance WHICH object is on a cell, because the clues name objects.
+
+ART STYLE
+
+- Crisp, detailed pixel art at about 80 pixels per map square, clean hard edges, in the spirit of a classic 16-bit RPG.
+- Crisp square pixels, a dark 1-2 pixel outline, a limited warm palette, subtle pixel shading only.
+- No anti-aliasing, no blur, no gradients, no painterly rendering, no smooth vector edges, no 3D, no photorealism.
+- Hand-made look: simple shapes, a few well-chosen details, the same outline weight and the same light direction (from the top left) on every drawing.
+- Cosy and family-friendly: no blood, no weapons, no bodies, nothing frightening.
+
+WHAT THESE ARE FOR
+
+Each of these fills ONE map cell. The COFFEE SACKS is something a token can be placed ON ("She was on the coffee sacks"): LOW, LIGHT and soft, with a plain flat middle that leaves room for the token. The CHOCOLATE FOUNTAIN, the SWEET JAR SHELF, the CAKE STAND, the TOY SHELF BLOCK their square (a suspect can only be beside them): solid, full and in the way, with a strong silhouette. Light and low for one kind, full and solid for the other: this is how the player tells them apart at a glance.
+
+These are NEW objects for the shops of Winter Town and Winter City (the Toy Shop, the Chocolate Shop, the Coffee House) and every shop that is not a bakery (owner, 2026-12-05, problems 82 to 84: "chocolate shop has a counter with bread which doesn't make sense ... coffee house has a counter with bread ... there are two display cases in the toy store and in the chocolate shop. There is also an old stove in the chocolate shop ... we should use specific objects"; ruled "New shop objects"). Each is a SPECIFIC object of its place, so that the place reads as itself: a chocolate shop by its chocolates, a coffee house by its coffee and cake, a toy shop by its boxes. They stand beside the objects already drawn and must look as if they came from the same hand: attach `objects_deck`, `objects_variants_7_fine_2`, `objects_simple_1`, `objects_indoor`, `objects_christmas_redraw`, `objects_long_67` for the chunky pixels, the dark outline, the flat shading, the light from the top left, the view from the front and above and the size of a drawing in its cell, and for the objects these must NOT look like (the game's plain shelf and market stall on `objects_simple_1`, its stove on `objects_indoor`, its red sack on `objects_christmas_redraw`, the train's mail sacks on `objects_long_67`).
+
+PIXEL SIZE: about 80 art pixels across each square an object covers, so a one-square drawing is about 75 art pixels wide; in a cell about 600 image pixels wide that is blocks of about 8 image pixels, the same as on `objects_deck` and `objects_variants_7_fine_2`, attached FIRST: they show the size of pixel, the outline and the calm amount of detail wanted. Crisp square pixel art, a dark outline ONE pixel thick, flat shading: NOT smoother, NOT painted, NO anti-aliasing. FEW BIG things on each object, each with its own clear outline: at 40 pixels a square every drawing must still be named at a glance; a crowd of small things turns to speckle.
+
+NOTHING on these drawings may look like a thing a case is about, in ANY mode: no ruby or other gem, wallet, necklace, crown, pocket watch, painting or framed picture, coin, ring, key or piggy bank; no mouse, kitten, fish, ball of wool or knitting, toy bird or any bird, bell of any kind, feather, bag of treats, tin of sardines or sock; no present or parcel with a ribbon, star of any kind (no starfish, no star on a tree), mitten, candy cane, snow globe, stocking, wreath, toy train, any toy or drum. The player looks for the find on the screen, so a find drawn here would mislead.
+
+VARIANTS. Each object is drawn TWICE, side by side; the two drawings of one object are the SAME KIND of thing, the same size, view and footprint, and the player must read the same word for both; they differ in colour and in the details listed.
+
+WHAT TO DRAW - 12 CELLS, LEFT TO RIGHT, ROW BY ROW
+
+(The words in capitals before each colon only say what the drawing is. Write NOTHING of them on the image.)
+
+Row 1: 1. CHOCOLATE FOUNTAIN, VARIANT 1: a CHOCOLATE FOUNTAIN of a chocolate shop on a short round dark-wooden stand, seen from the front and above: a wide round BOWL of melted brown chocolate at the bottom, a central column with TWO smaller round tiers above it, and thick smooth curtains of brown chocolate flowing over the edge of every tier; a small plate of three big pink and white MARSHMALLOWS at its foot. A silver fountain with DARK chocolate. Tall, solid and in the way: nobody can be on it. NOT a water fountain of a park (no water, no stone, no blue): it pours thick brown chocolate. NO strawberries or red fruit; 2. CHOCOLATE FOUNTAIN, VARIANT 2: the same fountain, the same size and view, GOLDEN with creamy MILK chocolate, on a round stand under a pink cloth, the marshmallows on a cream plate; 3. SWEET-JAR SHELF, VARIANT 1: a tall wooden SHELF of a sweet or chocolate shop seen from the front and slightly above, three shelves, and on each shelf TWO BIG round-shouldered GLASS JARS with lids, each jar full of round sweets of ONE colour (pink, lemon yellow, mint green, orange, lilac, cream), the sweets drawn as a few big round dots, not speckle. Honey-coloured wood. Full and in the way: nobody can be on it. NOT the plain shelf of the game (on `objects_simple_1`: a box, a jam jar, a cloth). Round sweets only: NO candy canes or striped sticks, NO lollipops, NO star shapes, NO sweets that sparkle like a red gem, NO sugar mice, NO gold-foil coins; no labels or letters on the jars; 4. SWEET-JAR SHELF, VARIANT 2: the same shelf and six jars, the same size and view, the shelf painted pale blue, the jars with brass lids and sweets in other colours (red-brown toffees, white mints, purple, peach).
+Row 2: 5. COFFEE-BEAN SACKS, VARIANT 1: two plump rough BURLAP sacks of coffee beans lying FLAT side by side on the floor of a coffee house, seen from the front and above, tied at the neck with cord, a plain dark stripe across each (no letters, no stencil), and a small heap of brown coffee BEANS spilled at one corner. LOW and SOFT: in its middle a plain, flat, light place where someone could sit (one can be on it). Warm tan burlap. NOT the red Christmas sack (on `objects_christmas_redraw`), NOT the canvas mail sacks of the train (on `objects_long_67`), NOT a cushion; no sack stands up taller than the others; 6. COFFEE-BEAN SACKS, VARIANT 2: the same two flat sacks, the same size and view, in paler grey-beige jute with a dark-green stripe, the spilled beans at the other corner; 7. CAKE STAND, VARIANT 1: a small round coffee-house TABLE with a cream lace cloth, seen from the front and above, and on it a tall TWO-TIER CAKE STAND: on the big lower tier ONE big round layered CAKE with cream between the layers and pale icing on top, a slice cut out of it, on the small upper tier THREE big cupcakes. Pink and cream. Full and in the way: nobody can be on it. NOT the cake dome of the counter, NOT a wedding cake of many tiers. NO candles, NO star, NO bell, NO candy cane, NO cherries or red fruit on the cake; 8. CAKE STAND, VARIANT 2: the same table and stand, the same size and view, a mint-green stand on a dark wooden table, a dark CHOCOLATE cake with a cream swirl on top, three lemon cupcakes.
+Row 3: 9. TOY SHELF, VARIANT 1: a wooden SHELF of a toy shop seen from the front and slightly above, three shelves, each with TWO or THREE BIG closed cardboard BOXES standing on it, red, blue and yellow, each box with only ONE simple shape printed on its front (a circle, a square or a triangle), and on the bottom shelf a row of three plain wooden building BLOCKS (cubes, no letters). Honey-coloured wood. Full and in the way: nobody can be on it. NO toy itself is shown: NO toy train, NO drum, NO teddy or doll or any face, NO ball, NO star; the boxes are plain cardboard with lids, NOT presents: NO ribbon, NO bow, NO wrapping paper, NO window showing a toy; no letters; 10. TOY SHELF, VARIANT 2: the same shelf, boxes and blocks, the same size and view, the shelf painted white with a pale-green edge, the boxes green, orange and lilac; 11. leave this cell EMPTY (plain white); 12. leave this cell EMPTY (plain white).
+
+SHEET LAYOUT - ONE IMAGE, 4 COLUMNS x 3 ROWS
+
+- ONE image with the aspect ratio 4:3, divided into EXACTLY 4 columns x 3 rows = 12 cells OF EQUAL SIZE: every column has the same width and every row the same height.
+- With this aspect ratio every cell is exactly square.
+- Draw the cell borders as THIN 1-PIXEL SOLID BLACK LINES (#000000) between all cells and around the outside edge, so every cell is a closed box.
+- The background inside every cell is plain solid WHITE (#FFFFFF). It is cut away afterwards, so draw NO floor, NO grass, NO shadow and NO scenery behind anything.
+- NO PURE WHITE INSIDE A DRAWING: white is cut away by colour. Use cream, pale grey or pale blue instead, and give every drawing a dark 1-2 pixel outline all the way round.
+- No text, labels, numbers or arrows anywhere on the image.
+- Each drawing is centred in its cell and fills about 80% of the cell's WIDTH, with a clear white margin on every side. NOTHING touches a grid line.
+- All drawings share one scale and one viewpoint: seen from the front and slightly above, as in a classic top-down RPG.
+- The last 2 cells stay EMPTY (plain white).
+
+FINAL CHECK
+
+- 4 x 3 equal cells, thin black grid, white background; 10 drawings, the two variants of each object side by side, the last 2 cells empty; no floor drawn round anything.
+- Each object is plainly ITSELF and of its place: no bread anywhere, no glass display case, no plain shelf.
+- Nothing looks like a thing to find: no star, bell, candy cane, present with a ribbon, toy train, drum, crown, gem, coin, key, mouse or fish.
+- No pure white inside anything (use cream); dark outlines everywhere; no text.
+- Each can be named at 40 pixels.

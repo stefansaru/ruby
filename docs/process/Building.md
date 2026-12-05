@@ -26,7 +26,28 @@ computer.
   `android/app/build.gradle.kts`. Without that file a release build falls back to the debug
   key, and the phone refuses it as an update.
 
-## On the Mac
+## On the Mac: the iPhone build
+
+The Mac mini is for the iPhone build (owner, 2026-12-05: "the mac mini would be used to make
+an iphone build"). An iPhone app is not signed with the Android release key above: Xcode
+signs it with the owner's Apple account. The project is ready for it: `ios/` exists, the
+bundle id is `com.jinisolutions.ruby`, sound plays through `audioplayers` with an iOS
+"ambient" context (APP-UX-011) and the buzzes use iOS's own haptics (`lib/services/haptics.dart`
+calls the Android channel only on Android). Nothing has been built or run on an iPhone yet.
+
+1. Install Xcode from the App Store, open it once (it installs its tools), then install
+   Flutter (the same stable version as the PC: `flutter --version`) and CocoaPods
+   (`brew install cocoapods`); run `flutter doctor` until Xcode is green.
+2. `git clone` the repository, `flutter pub get`, then `cd ios && pod install`.
+3. Open `ios/Runner.xcworkspace` in Xcode, Runner > Signing & Capabilities: tick
+   "Automatically manage signing" and choose the Team of the owner's Apple ID.
+   - A free Apple ID installs on the owner's own iPhone, connected by cable, for 7 days at a
+     time.
+   - The Apple Developer Program (paid, yearly) is needed for TestFlight and the App Store.
+4. The iPhone: Developer Mode on (Settings > Privacy & Security), connected and trusted;
+   then `flutter run --release` (or `flutter build ios --release` and run from Xcode).
+
+## On the Mac: an Android build too (only if wanted)
 
 1. Install Flutter (the same stable version as the PC: `flutter --version`) and Android
    Studio (it brings the Android SDK and Java); run `flutter doctor` until Android is green.

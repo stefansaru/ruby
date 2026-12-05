@@ -214,10 +214,35 @@ def cut_bold_icons(c):
     return done
 
 
+def cut_cafe_sw2(c):
+    """objects_long_rooms_3_sw2 (owner, 2026-12-05: "Ask again"; docs/Art.md
+    12.49): one drawing, no grid, over wide/corner_cafe_counter_sw2.png,
+    fitted into 2 x 2 squares as cut_long_sheet fits a corner piece; a
+    warning when the south-west quarter, which must stay empty, is drawn on."""
+    r = c.prompts.round6.round9.round11.round12
+    im = c.load(r.AGAIN_SHEET)
+    if im is None:
+        return 0
+    c.must_be_cut_out(im, r.AGAIN_SHEET)
+    box = c.drawing_box(im, (0, 0, im.width, im.height))
+    if box is None:
+        print(f"     {r.AGAIN_SHEET}: empty; NOT cut")
+        return 0
+    tile = c.fit(c.without_ground_shadow(im.crop(box), r.AGAIN_SHEET), 2 * c.TILE, 2 * c.TILE)
+    x, y = c.EMPTY_QUARTER["sw"]
+    quarter = tile.crop((x, y, x + c.TILE, y + c.TILE)).getchannel("A")
+    filled = sum(a > 40 for a in quarter.getdata()) / (c.TILE * c.TILE)
+    if filled > 0.1:
+        print(f"     {r.AGAIN_SHEET}: {filled:.0%} of the quarter that must be empty is drawn on")
+    c.save(tile, "wide", "corner_cafe_counter_sw2")
+    return 1
+
+
 def cut_all(c):
     """name -> count, for the report of cut_sheets.main."""
     return {"2026-12-04: the X button's icon": cut_x_icons(c),
             "2026-12-04: the place tops": cut_place_tops(c),
             "2026-12-05: the shop and room objects of one square": cut_shops(c),
+            "2026-12-05: the corner cafe counter, variant 2 sw, again": cut_cafe_sw2(c),
             # Last of the icons: over those of ui_icons_1 to _4 (12.49).
             "2026-12-05: every UI icon and mark, bold": cut_bold_icons(c)}

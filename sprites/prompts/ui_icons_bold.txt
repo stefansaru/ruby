@@ -1,0 +1,51 @@
+Create ONE pixel-art sheet of ALL 28 BUTTON ICONS AND MARKS of the game's interface, in one style, for the game described below.
+
+ABOUT THE GAME
+
+These sprites are for "Ruby Detective Sudoku", a cosy mystery logic puzzle for phones. The screen shows a small map seen from above: a grid of square cells divided into named areas (Kitchen, Garden, Pond...) by thick walls. Objects stand on some cells. The player reads short clues ("She was beside a table", "He was on a chair") and places one token per row and column until only one square is left for the stolen ruby; whoever shared its area is the thief. The mood is a board game on a rainy afternoon: warm, tidy, friendly. Nothing is shown of the theft itself.
+
+In the game one cell is drawn 30-56 pixels wide, so everything must read instantly at that size, and the player must be able to tell at a glance WHICH object is on a cell, because the clues name objects.
+
+ART STYLE
+
+- Crisp, detailed pixel art at about 80 pixels per map square, clean hard edges, in the spirit of a classic 16-bit RPG.
+- Crisp square pixels, a dark 1-2 pixel outline, a limited warm palette, subtle pixel shading only.
+- No anti-aliasing, no blur, no gradients, no painterly rendering, no smooth vector edges, no 3D, no photorealism.
+- Hand-made look: simple shapes, a few well-chosen details, the same outline weight and the same light direction (from the top left) on every drawing.
+- Cosy and family-friendly: no blood, no weapons, no bodies, nothing frightening.
+
+WHAT THESE ARE FOR
+
+The icons of the game's buttons, its three-dots menu and the marks beside its statements, ALL redrawn together on ONE sheet so that they match (owner, 2026-12-05: "Ui icons should be clear and easy to understand when seen from far away. They should have very few details and be more minimalistic. Regenerate ui icons all in one grid for visual consistency."; ruled "Bold pixel glyphs"). They are drawn small on a phone, 24 to 32 pixels, on cream paper and on dark wood bars: the player must know each at a glance from arm's length.
+
+STYLE: BOLD PIXEL GLYPHS. The same chunky square-pixel art as the game (attach `ui_icons_1`, `ui_icons_2`, `ui_icons_3` and `ui_icons_4`: the icons in use, whose MEANINGS these keep), but each icon is now ONE THICK SIMPLE SHAPE, like a road sign: a CREAM (near #F3E7CF) shape with ONE dark warm brown-black outline (near #2B2320) 2 to 3 art pixels thick all the way round. TWO colours per icon, THREE at most: only where the meaning needs it, one flat accent (leaf green #5E9E4A for the tick, brick red #C8463C for the cross, the struck-through bars, the X of cross mode on and the triangle, brass gold #D9A441 for the medal). NO shading, NO highlights, NO gradients, NO texture, NO small details: every stroke at least as thick as an eighth of the icon. Each icon must read from arm's length at 24 x 24 pixels on a phone: if a part would vanish at that size, leave it out. All icons share one weight of line, one outline and one size: each fills about 70% of its cell, centred.
+
+NO TEXT. No words, no numbers, no signature: the game is in eight languages and writes every word itself. The three exceptions are named in their cells (the letter A, the digits 1 2 3, the i of ABOUT).
+
+Original drawings only: no icon, glyph or picture taken from another game, app, icon set or book (in particular nothing from the Murdoku books or any other puzzle book), and no puzzle, logo or brand.
+
+WHAT TO DRAW - 30 CELLS, LEFT TO RIGHT, ROW BY ROW
+
+(The words in capitals before each colon only say what the icon means. Write NOTHING of them on the image.)
+
+Row 1: 1. BACK: one thick ARROW pointing LEFT: a short shaft and a big head; 2. MENU: THREE big round DOTS one above the other; 3. HINT: a LIGHT BULB: a round bulb on a short square base, two short rays above it, no filament drawn; 4. UNDO: one thick CURVED ARROW turning back to the LEFT, like a hook, its head at the left; 5. START AGAIN: one thick CIRCULAR ARROW, three quarters of a ring, its head turning clockwise; 6. WHOLE MAP: FOUR thick CORNER BRACKETS forming a square, nothing inside.
+Row 2: 7. CROSS MODE, OFF: a thick short PENCIL lying diagonally, tip at the lower left, and a small bold X under its tip; the X is SMALLER than the pencil; 8. CROSS MODE, ON: the SAME pencil and X, the same shapes, the ONE difference: the X is filled BRICK RED instead of cream; 9. NEXT: one thick ARROW pointing RIGHT: a short shaft and a big head; 10. CLOSE: a big bold X of two thick bars with square ends; 11. ONE MORE: a thick PLUS sign inside a thick RING; 12. RANDOM: one DIE seen flat from the front, a rounded square with FIVE big dark dots on its face.
+Row 3: 13. SHOW FACES: a round FACE: a circle with two dot eyes and a short smile line, nothing else; 14. SHOW LETTERS: a round DISC with one bold capital letter A cut out of it (this one letter is wanted); 15. NUMBERS ON THE MAP: a small GRID of 3 x 3 squares with the digits 1 2 3 along its left side (these three digits are wanted); 16. SOUND ON: a LOUDSPEAKER pointing right with TWO thick curved waves; 17. SOUND OFF: the SAME loudspeaker with NO waves and one thick diagonal BAR across it; 18. VIBRATION ON: a PHONE standing upright, a plain rounded rectangle with a thick frame, and two short thick WAVE marks on each side.
+Row 4: 19. VIBRATION OFF: the SAME phone with NO wave marks and one thick diagonal BAR across it; 20. LANGUAGE: a GLOBE: a circle with one upright oval and one level line through its middle; 21. GLOSSARY: an OPEN BOOK seen from the front: two pages and a spine, two short lines on each page, no letters; 22. LICENCES: a SCROLL: a sheet rolled at top and bottom, two short lines on it, no letters, no seal; 23. ABOUT: a thick lower-case i in a thick RING: a dot above a short bar (this one letter-shape is wanted); 24. FITS: a bold TICK alone, LEAF GREEN, no ring.
+Row 5: 25. DOES NOT FIT: a bold X alone, BRICK RED, no ring; 26. NOT YET: an EMPTY thick RING, cream inside, nothing in it; 27. NOT HERE: a TRIANGLE point up, BRICK RED, with a thick cream exclamation mark (a bar and a dot) in it; 28. SOLVED: a round MEDAL, BRASS GOLD, with a bold dark TICK on it, no ribbon; 29. leave this cell EMPTY (plain white); 30. leave this cell EMPTY (plain white).
+
+SHEET LAYOUT - ONE IMAGE, 6 COLUMNS x 5 ROWS
+
+- ONE image with the aspect ratio 6:5, divided into EXACTLY 6 columns x 5 rows = 30 cells OF EQUAL SIZE; with this ratio every cell is exactly square.
+- Draw the cell borders as THIN 1-PIXEL SOLID BLACK LINES (#000000) between all cells and around the outside edge, so every cell is a closed box.
+- The background inside every cell is plain solid WHITE (#FFFFFF). It is cut away afterwards, so draw NO ground, NO button, NO disc and NO shadow behind an icon.
+- NO PURE WHITE INSIDE AN ICON: white is cut away by colour; the light colour is cream.
+- Nothing touches a grid line.
+- The last 2 cells stay EMPTY (plain white).
+
+FINAL CHECK
+
+- 6 x 5 equal square cells, thin black grid, white background, 28 icons in the order above, the last 2 cells empty.
+- Every icon is cream with one dark outline, two colours, three at most; the same line weight and size in every cell.
+- Shrunk to 24 x 24 pixels, every icon is still plainly itself; the ON and OFF pairs differ by one clear thing (the waves, the bar, the red X).
+- No text but the letter A, the digits 1 2 3 and the i.

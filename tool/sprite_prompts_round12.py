@@ -157,18 +157,92 @@ def prompt(p):
         "- No text but the letter A, the digits 1 2 3 and the i.\n")
 
 
-SHEETS = [SHEET]
+# ---------------------------------------------------------------------------
+# The corner cafe counter, variant 2, south-west, asked again (owner,
+# 2026-12-05: "Ask again"; docs/Art.md 12.49). On objects_long_rooms_3
+# (input/new26) it came as a U of four squares, not an L of three, and was
+# held back (NEW26_HELD of tool/sprite_prompts_round11.py). One drawing on an
+# image of its own, cut over wide/corner_cafe_counter_sw2.png by
+# cut_cafe_sw2 of tool/cut_sheets_round10.py.
+AGAIN_SHEET = "objects_long_rooms_3_sw2"
+AGAIN_OWNER = ("owner, 2026-12-05: \"Ask again\", on the corner cafe counter's variant 2 facing "
+               "south-west, which came back as a U (input/new26)")
+AGAIN_TEXT = ("ONE drawing asked again: the corner cafe counter, variant 2, its south-west "
+              "drawing (" + AGAIN_OWNER + ").")
+
+
+def again_prompt(p):
+    return (
+        p.head("ONE drawing: an L-shaped CAFE COUNTER (variant 2, its south-west drawing),")
+        + "WHAT THIS IS FOR\n\n"
+        "THIS IS A SECOND TRY of ONE drawing (" + AGAIN_OWNER + "). The other seven "
+        "drawings of this counter are in the game: attach `objects_long_rooms_3` FIRST. Its "
+        "TOP-RIGHT drawing (variant 1, facing south-west) is the MODEL of the shape, the view "
+        "and the three things; its BOTTOM ROW (variant 2) is the model of the colours. The "
+        "bottom-right drawing of that sheet is the one that came back WRONG: it is a U of FOUR "
+        "squares, its counter running along the bottom of the lower-left quarter, which must "
+        "stay EMPTY. Do NOT draw that U.\n\n"
+        "The counter stands on a map of square cells. It covers THREE squares of a 2 x 2 "
+        "block, in an L: the TOP-LEFT, the TOP-RIGHT and the BOTTOM-RIGHT square. The "
+        "BOTTOM-LEFT quarter of the image is EMPTY: plain white, nothing drawn in it, not a "
+        "panel, not a corner, not a shadow; a person stands there in the game.\n\n"
+        "WHAT TO DRAW\n\n"
+        "- The SHAPE, exactly as the variant-1 drawing facing south-west: one arm runs left "
+        "to right across the whole TOP half (the top-left and top-right squares), the other "
+        "arm runs from the top-right corner DOWN the whole RIGHT half (the top-right and "
+        "bottom-right squares). Each arm is as thick as in the model (about half a "
+        "square), seen FROM THE FRONT AND ABOVE: a flat top seen from above, and below the top a low "
+        "FRONT FACE of panels, showing under the top arm (along its lower edge, in the "
+        "top-left square) and at the lower end of the right arm. Every edge straight along "
+        "the image's sides; only the outer lower corner of the right arm's end cut short at "
+        "a slant, as in the model.\n"
+        "- The COLOURS of variant 2: a CREAM-WHITE MARBLE top with a few faint grey-beige "
+        "veins, a MINT-GREEN panelled front face with darker green panel lines, a dark "
+        "outline one pixel thick round everything.\n"
+        "- On the top, only THREE BIG things, as on the model: a short cluster of big CREAM "
+        "CUPS stacked two high at the LEFT end of the top arm (top-left square); a boxy "
+        "COPPER ESPRESSO MACHINE with two small cups under its spouts in the CORNER (the "
+        "top-right square); a pale aqua GLASS CAKE DOME over one round cake at the LOWER end "
+        "of the right arm (bottom-right square). Nothing else.\n"
+        "- " + NOT_KITCHEN_AGAIN + "\n\n"
+        "IMAGE LAYOUT - ONE IMAGE, ONE DRAWING\n\n"
+        "- A SQUARE image (1:1), WHITE background, NO grid, NO frame, NO border line.\n"
+        "- The L fills the image edge to edge with only a thin white margin, so that the "
+        "image is the 2 x 2 block: the top arm along the top edge, the right arm along the "
+        "right edge, the bottom-left quarter white.\n"
+        "- No floor, no ground shadow, no text, no pure white inside the drawing (use "
+        "cream).\n\n"
+        "FINAL CHECK\n\n"
+        "- An L of THREE squares, NOT a U, NOT a C: the bottom-left quarter is empty white.\n"
+        "- The same shape and view as the variant-1 drawing facing south-west; the marble top "
+        "and mint-green front of variant 2.\n"
+        "- Cups top-left, copper espresso machine top-right, cake dome bottom-right.\n")
+
+
+NOT_KITCHEN_AGAIN = ("NOT a kitchen: NO hob, NO cooking rings, NO sink; NO bread, NO till. "
+                     "Nothing that looks like a thing to find: no star, bell, candy cane, "
+                     "present with a ribbon, toy train, drum, crown, gem, coin, key, mouse or "
+                     "fish.")
+
+SHEETS = [SHEET, AGAIN_SHEET]
 FIRST_TEXT = ("Then the UI icons again, all on one sheet as bold pixel glyphs (owner, "
               "2026-12-05: \"Bold pixel glyphs\").")
 
 
 def prompts(p):
-    return {SHEET: prompt(p)}
+    return {SHEET: prompt(p), AGAIN_SHEET: again_prompt(p)}
 
 
 def notes(p):
     """sheet -> (why, ask for) for all_art_prompts.txt."""
-    return {SHEET: (
+    return {AGAIN_SHEET: (
+        f"Second try ({AGAIN_OWNER}): the one drawing held back from objects_long_rooms_3, "
+        "an L of three squares in a 2 x 2 block, the bottom-left quarter empty. Cut OVER "
+        "wide/corner_cafe_counter_sw2.png (docs/Art.md 12.49).",
+        "a 1:1 image, one drawing, no grid; attach FIRST sprites/objects_long_rooms_3.png "
+        "(its top-right drawing is the shape, its bottom row the colours), then "
+        "objects_long_simple_3.png"),
+        SHEET: (
         f"New ({OWNER}): every UI icon and mark the game shows, {len(ICONS)} on one {COLS} x "
         f"{ROWS} sheet, in one bolder, simpler style. Cut, once accepted, over "
         + ", ".join(f"ui/{name}.png" for name, _, _ in ICONS)

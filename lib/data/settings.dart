@@ -194,6 +194,9 @@ const Set<String> climbKinds = <String>{
   'shop counter', 'praline counter', 'coffee bar', 'toy counter', //
   'pastry case', 'serving counter', 'bank teller counter', 'vanity unit', //
   'wrapping table', 'corner cafe counter', //
+  // The washstand, a wash table with a bowl and jug, a table top (owner,
+  // 2026-12-05, with "Swap out small props").
+  'washstand', //
   'larder shelves', 'sweet jar shelf', 'toy shelf', //
   'safe', 'flower stall', //
 };
@@ -518,11 +521,14 @@ const List<SettingDef> settings = <SettingDef>[
     <AreaSpec>[
       AreaSpec('Kitchen', 'ctspln1k', must: 'nk', grid: 0),
       AreaSpec('Bedroom', 'brcowu0', must: 'b', grid: 1),
-      AreaSpec('Bathroom', 'rpzu9', must: 'z', grid: 1),
+      AreaSpec('Bathroom', 'rpzu96', must: 'z', grid: 1),
       AreaSpec('Living Room', 'crtplofdgyu', must: 'dfg', grid: 0),
       AreaSpec('Hall', 'rpouwxiq', grid: 1),
       AreaSpec('Garden', 'epcth2mji34', must: 'e43ph2', indoor: false, grid: 0),
-      AreaSpec('Garage', 'av5678', must: 'a', grid: 0),
+      // The bin and the paint pot left the Garage to free two codes for the
+      // Bathroom (owner, 2026-12-05, "Swap out small props"); the cardboard
+      // box keeps its two kinds of one square.
+      AreaSpec('Garage', 'av578', must: 'a', grid: 0),
     ],
     <KindSpec>[
       KindSpec('c', 'chair', sit: true),
@@ -555,8 +561,11 @@ const List<SettingDef> settings = <SettingDef>[
       KindSpec('3', 'rose bush', sit: false),
       KindSpec('4', 'apple tree', sit: false),
       KindSpec('5', 'crate', sit: false),
-      KindSpec('6', 'bin', sit: false),
-      KindSpec('7', 'paint pot', sit: false),
+      // The codes of the bin and the paint pot since 2026-12-05 (owner,
+      // "Swap out small props"): the Bathroom's washstand, and a cardboard
+      // box for the Garage.
+      KindSpec('6', 'washstand', sit: false),
+      KindSpec('7', 'cardboard box', sit: false),
       KindSpec('k', 'kitchen worktop', sit: false, shape: Shape.two),
       KindSpec('q', 'bookshelf', sit: false),
       // Drawn lying on 2026-12-02 night (docs/Art.md 12.25), for the Garage
@@ -564,8 +573,7 @@ const List<SettingDef> settings = <SettingDef>[
       KindSpec('8', 'tool bench', sit: false, shape: Shape.two),
       // Drawn on 2026-12-05 (input/new26, docs/Art.md 12.49; room audit,
       // owner, "Approve all"; the sheets "Cut all"):
-      // the Bathroom's long kind in place of the wardrobe. The washstand has
-      // no code left here (36 in use).
+      // the Bathroom's long kind in place of the wardrobe.
       KindSpec('9', 'vanity unit', sit: false, shape: Shape.two),
     ],
     <String>[
@@ -709,16 +717,19 @@ const List<SettingDef> settings = <SettingDef>[
     <String>['Old Town', 'New Town'],
     <AreaSpec>[
       AreaSpec('Street', 'amilufh', must: 'aum', indoor: false),
-      // No park bench in a shop; the Bank's must is the reception desk,
+      // No park bench in a shop; the Bank's must was the reception desk,
       // not the post-office counter (room audit, owner 2026-12-05,
       // "Approve all"), and since its drawing came the same day the bank
-      // teller counter, with a safe (input/new26, "Cut all"). No museum display case in the Shop (owner,
-      // 2026-12-05, problem 85, "Out now + toy counter": the display case
-      // stays in museum rooms only); it keeps three long kinds.
+      // teller counter, with a safe (input/new26, "Cut all"). No museum
+      // display case in the Shop (owner, 2026-12-05, problem 85, "Out now
+      // + toy counter": the display case stays in museum rooms only); it
+      // keeps three long kinds.
       AreaSpec('Shop', 'stbdq', must: 'sd'),
       AreaSpec('Cafe', 'tckxoj', must: 'tokx'),
       AreaSpec('Square', 'nmeihlwju', indoor: false),
-      AreaSpec('Bank', 'tclgvyz', must: 'y'),
+      // The reception desk left the Bank for the teller counter (owner,
+      // 2026-12-05, "Remove the desk").
+      AreaSpec('Bank', 'tclgyz', must: 'y'),
       AreaSpec('Park', 'neimhlwpf', must: 'ehw', indoor: false),
     ],
     <KindSpec>[
@@ -743,8 +754,8 @@ const List<SettingDef> settings = <SettingDef>[
       KindSpec('j', 'corner bench', sit: true, shape: Shape.ell),
       KindSpec('w', 'flower bed', sit: false, shape: Shape.ell),
       KindSpec('q', 'service counter', sit: false, shape: Shape.two),
-      // Drawn for the Lobby (2026-12-03); in the Bank since 2026-12-05.
-      KindSpec('v', 'reception desk', sit: false, shape: Shape.two),
+      // The reception desk was here for the Bank from the room audit to the
+      // same evening of 2026-12-05 ("Remove the desk").
       // Drawn on 2026-12-05 (input/new26, docs/Art.md 12.49; room audit,
       // owner, "Approve all"; the sheets "Cut all"):
       // the Cafe's counter in place of the kitchen corner counter; the Bank's

@@ -403,7 +403,7 @@ const Map<String, FrNoun> frObjects = <String, FrNoun>{
   'deckchair': FrNoun('fauteuil de plage', _m),
   'camp chair': FrNoun('fauteuil pliant', _m),
   'saddle rack': FrNoun('râtelier à harnais', _m),
-  'washstand': FrNoun('table de toilette', _f),
+  'washstand': FrNoun('cuvette sur pied', _f),
   'serving trolley': FrNoun('desserte roulante', _f),
   // The modern Engine (2026-12-04, problem 66): agent drafts (TODO 142).
   'control desk': FrNoun('pupitre de commande', _m),

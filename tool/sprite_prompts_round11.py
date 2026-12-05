@@ -34,6 +34,8 @@ tool/cut_sheets_round10.py to objects/<name>.png and <name>_2.png. New files
 only.
 """
 
+from pathlib import Path
+
 import sprite_prompts_round10 as round10
 
 # The finds of the three modes (lib/engine/model.dart lostThings, the stolen
@@ -753,6 +755,13 @@ def setup(p):
     pub = p.WAITING_LONG.get("london", {}).get("Pub")
     if pub is not None and "bar counter" not in pub:
         pub.append("bar counter")
+    # The data side put the shop counter (drawn 2026-12-05, docs/Art.md
+    # 12.49) in two shops of the places that wait: the plan follows (it
+    # stopped the writer's last step on 2026-12-05).
+    for place, area in (("india", "Sweet Shop"), ("london", "Bookshop")):
+        room = p.WAITING_LONG.get(place, {}).get(area)
+        if room is not None and "shop counter" not in room:
+            room.append("shop counter")
     for b in BATCHES:
         for (place, area), names in b["long_add"].items():
             p.LONG_ADD.setdefault(place, {}).setdefault(area, []).extend(names)
@@ -771,8 +780,14 @@ def setup(p):
 # (at its line cap) does not change.
 import sprite_prompts_round12 as round12  # noqa: E402
 
+# Once every sheet of rounds 11 and 12 but the one drawing asked again has
+# arrived, the owner line names only that drawing (2026-12-05).
+if all((Path(__file__).resolve().parents[1] / "sprites" / f"{s}.png").exists()
+       for s in [*SHEETS, round12.SHEET]):
+    FIRST_TEXT = round12.AGAIN_TEXT
+else:
+    FIRST_TEXT += " " + round12.FIRST_TEXT + " Then " + round12.AGAIN_TEXT
 SHEETS += round12.SHEETS
-FIRST_TEXT += " " + round12.FIRST_TEXT
 _prompts_before_round12 = prompts
 _notes_before_round12 = notes
 

@@ -190,7 +190,9 @@ void main() {
       // The Bank and the Town Hall have it since the room audit of
       // 2026-12-05 (owner, "Approve all"): the service counter is a
       // post-office counter with parcels.
-      expect(rooms('reception desk'), <String>{'Lobby', 'Bank', 'Town Hall'});
+      // The Bank's left it for the bank teller counter the same evening
+      // (owner, 2026-12-05, "Remove the desk").
+      expect(rooms('reception desk'), <String>{'Lobby', 'Town Hall'});
       expect(rooms('service counter'), <String>{
         'Shop', 'Gift Shop', 'Mail Room', 'Post Office', //
         // The places of 2026-12-02, re-audited (places spec 2.4).

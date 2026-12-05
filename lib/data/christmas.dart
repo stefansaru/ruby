@@ -598,11 +598,15 @@ const List<SettingDef> christmasSettings = <SettingDef>[
     <AreaSpec>[
       AreaSpec('Kitchen', 'ctspln1k', must: 'nk', grid: 0),
       AreaSpec('Bedroom', 'cbrowu0', must: 'b', grid: 1),
-      AreaSpec('Bathroom', 'rpwuz', must: 'z', grid: 1),
+      // The vanity unit in place of the wardrobe and a washstand (input/new26;
+      // room audit, owner 2026-12-05), with the codes the bin and the paint
+      // pot left (owner, 2026-12-05, "Swap out small props"); a sledge keeps
+      // the Garage's two kinds of one square.
+      AreaSpec('Bathroom', 'rp7uz6', must: 'z', grid: 1),
       AreaSpec('Living Room', 'erm2tlofdguy', must: 'fdg', grid: 0),
       AreaSpec('Hall', 'rpoiwuxq', grid: 1),
       AreaSpec('Snowy Garden', 'c348hij', indoor: false, grid: 0),
-      AreaSpec('Garage', 'av5679', must: 'a', grid: 0, animals: true),
+      AreaSpec('Garage', 'av589', must: 'a', grid: 0, animals: true),
     ],
     <KindSpec>[
       KindSpec('c', 'chair', sit: true),
@@ -638,8 +642,10 @@ const List<SettingDef> christmasSettings = <SettingDef>[
       KindSpec('a', 'car', sit: true, shape: Shape.two),
       KindSpec('v', 'ladder', sit: false, shape: Shape.three),
       KindSpec('5', 'crate', sit: false),
-      KindSpec('6', 'bin', sit: false),
-      KindSpec('7', 'paint pot', sit: false),
+      // The codes of the bin and the paint pot since 2026-12-05 (owner,
+      // "Swap out small props").
+      KindSpec('6', 'washstand', sit: false),
+      KindSpec('7', 'vanity unit', sit: false, shape: Shape.two),
       // Drawn lying on 2026-12-02 night (docs/Art.md 12.25).
       KindSpec('9', 'tool bench', sit: false, shape: Shape.two),
     ],

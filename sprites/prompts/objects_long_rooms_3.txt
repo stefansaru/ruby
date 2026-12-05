@@ -1,0 +1,57 @@
+Create ONE pixel-art sheet of eight drawings of LARGE OBJECTS (CORNER CAFE COUNTER), each covering several squares of the map, for the game described below.
+
+ABOUT THE GAME
+
+These sprites are for "Ruby Detective Sudoku", a cosy mystery logic puzzle for phones. The screen shows a small map seen from above: a grid of square cells divided into named areas (Kitchen, Garden, Pond...) by thick walls. Objects stand on some cells. The player reads short clues ("She was beside a table", "He was on a chair") and places one token per row and column until only one square is left for the stolen ruby; whoever shared its area is the thief. The mood is a board game on a rainy afternoon: warm, tidy, friendly. Nothing is shown of the theft itself.
+
+In the game one cell is drawn 30-56 pixels wide, so everything must read instantly at that size, and the player must be able to tell at a glance WHICH object is on a cell, because the clues name objects.
+
+ART STYLE
+
+- Crisp, detailed pixel art at about 80 pixels per map square, clean hard edges, in the spirit of a classic 16-bit RPG.
+- Crisp square pixels, a dark 1-2 pixel outline, a limited warm palette, subtle pixel shading only.
+- No anti-aliasing, no blur, no gradients, no painterly rendering, no smooth vector edges, no 3D, no photorealism.
+- Hand-made look: simple shapes, a few well-chosen details, the same outline weight and the same light direction (from the top left) on every drawing.
+- Cosy and family-friendly: no blood, no weapons, no bodies, nothing frightening.
+
+WHAT THESE ARE FOR
+
+Most objects of the game fill one map cell. These are bigger: each covers TWO or THREE neighbouring cells. The game treats every cell of an object separately, so an object must be spread EVENLY over its cells: cut into squares, every square holds an equal part of it, no square is nearly empty, and each part still reads as part of that object when seen alone.
+
+FOUR WAYS ROUND. A corner piece covers three squares of a 2 x 2 block and leaves one quarter empty, and it can stand four ways round in a room: with the empty quarter at the top right, top left, bottom right or bottom left. The game does NOT rotate pictures, so EACH way round is its own drawing. All four show the SAME object, turned in the room and drawn again from the same camera, with the light still coming from the top left. They are NOT one picture rotated or mirrored: what was the back stays the back, and anything seen from the front keeps its front towards the bottom of the cell.
+
+TWO VARIANTS. Each object is drawn in two variants, so that two rooms do not look the same. Both variants are the SAME KIND of thing, the same size and the same shape: the player must read the same word for both. They differ in colour and in one or two details, as listed.
+
+The objects on this sheet are NEW, for rooms of all three modes that lack a thing of their own (the bakeries, the cafes, the canteens, the bank, the bathrooms, the pantry, the workshop's wrapping room, the flower market, the ship, the camp, the stable) (owner, 2026-12-05: "Approve all" on the room audit of every area of the three modes (output/audit_1205/objects_by_area.md: "we should use specific objects", ruled "Yes, all modes")). Each is a SPECIFIC object of its room, so that the room reads as itself; none may look like the general counters already in the game. They stand beside the objects already drawn and must look as if they came from the same hand. Attach `objects_long_simple_3` (the game's L-shaped CORNER COUNTER, all four ways round): THAT is the shape, the view and the four ways round wanted. Attach `objects_long_simple_1` (the game's COUNTER: a till and a LOAF; a cake dome and a coffee machine), `objects_long_40` (its SERVICE COUNTER), `objects_long_19` (its DISPLAY CASE) and `objects_long_67` (the dining car's BAR COUNTER with stools): the new objects must NOT look like those. PIXEL SIZE: about 80 art pixels across each square an object covers, so a lying two-square drawing is about 160 art pixels long, the same as on `objects_long_22` and `objects_long_60`, attached FIRST: they show the size of pixel, the outline and the calm amount of detail wanted. Crisp square pixel art, a dark outline ONE pixel thick, flat shading: NOT smoother, NOT painted, NO anti-aliasing. FEW BIG things on each object, each with its own clear outline: at 40 pixels a square every drawing must still be named at a glance; a crowd of small things turns to speckle.
+
+THE VIEW. Each object says how it is seen. FROM STRAIGHT ABOVE is a flat plan view, with no front and no side face. FROM THE FRONT AND ABOVE is the view of the game's furniture: mostly the top, and below it a low front face. Keep to the view given for the object in all its drawings. No cast shadow under anything.
+
+THE OBJECTS
+
+- CORNER CAFE COUNTER - THREE squares round a corner (an L). An L-shaped CAFE COUNTER of a cafe, seen FROM THE FRONT AND ABOVE like the CORNER COUNTER of `objects_long_simple_3` (the same L, each arm HALF the square thick, a low front face of panels below the top), but a counter where cake and coffee are SERVED: on its three squares only THREE BIG things, a glass CAKE DOME over a round cake on one arm, a COFFEE MACHINE in the corner square, and a short stack of big CUPS on the other arm. NOT a kitchen: NO hob, NO cooking rings, NO sink, NO bread or loaf, NO till. NOTHING on these drawings may look like a thing a case is about, in ANY mode: no ruby or other gem, wallet, necklace, crown, pocket watch, painting or framed picture, coin, ring, key or piggy bank; no mouse, kitten, fish, ball of wool or knitting, toy bird or any bird, bell of any kind, feather, bag of treats, tin of sardines or sock; no present or parcel with a ribbon, star of any kind (no starfish, no star on a tree), mitten, candy cane, snow globe, stocking, wreath, toy train, any toy or drum. The player looks for the find on the screen, so a find drawn here would mislead.. IT BLOCKS ITS SQUARES, nobody can be on it: draw it DARKER, solid and heavy, its whole top taken up, so that there is plainly no room to stand. Variant 1: a pale wooden top on a dark-blue cabinet, a chrome coffee machine. Variant 2: a cream marble top on a mint-green cabinet, a copper coffee machine.
+
+WHAT TO DRAW - 8 CELLS, LEFT TO RIGHT, ROW BY ROW
+
+Row 1: 1. CORNER CAFE COUNTER, VARIANT 1 (a pale wooden top on a dark-blue cabinet, a chrome coffee machine), CORNER PIECE with the TOP RIGHT quarter of the cell EMPTY: the L fills the other three quarters; 2. CORNER CAFE COUNTER, VARIANT 1 (a pale wooden top on a dark-blue cabinet, a chrome coffee machine), CORNER PIECE with the TOP LEFT quarter of the cell EMPTY: the L fills the other three quarters; 3. CORNER CAFE COUNTER, VARIANT 1 (a pale wooden top on a dark-blue cabinet, a chrome coffee machine), CORNER PIECE with the BOTTOM RIGHT quarter of the cell EMPTY: the L fills the other three quarters; 4. CORNER CAFE COUNTER, VARIANT 1 (a pale wooden top on a dark-blue cabinet, a chrome coffee machine), CORNER PIECE with the BOTTOM LEFT quarter of the cell EMPTY: the L fills the other three quarters.
+Row 2: 5. CORNER CAFE COUNTER, VARIANT 2 (a cream marble top on a mint-green cabinet, a copper coffee machine), CORNER PIECE with the TOP RIGHT quarter of the cell EMPTY: the L fills the other three quarters; 6. CORNER CAFE COUNTER, VARIANT 2 (a cream marble top on a mint-green cabinet, a copper coffee machine), CORNER PIECE with the TOP LEFT quarter of the cell EMPTY: the L fills the other three quarters; 7. CORNER CAFE COUNTER, VARIANT 2 (a cream marble top on a mint-green cabinet, a copper coffee machine), CORNER PIECE with the BOTTOM RIGHT quarter of the cell EMPTY: the L fills the other three quarters; 8. CORNER CAFE COUNTER, VARIANT 2 (a cream marble top on a mint-green cabinet, a copper coffee machine), CORNER PIECE with the BOTTOM LEFT quarter of the cell EMPTY: the L fills the other three quarters.
+
+SHEET LAYOUT - ONE IMAGE, 4 COLUMNS x 2 ROWS
+
+- ONE image with the aspect ratio 16:9, divided into EXACTLY 4 columns x 2 rows = 8 cells OF EQUAL SIZE: every column has the same width and every row the same height.
+- With this aspect ratio a cell is NOT exactly square: it is a little taller than it is wide. That is fine and expected. What matters is that the grid lines are straight and all cells are the same size. NEVER stretch or squash a drawing to fit its cell: every drawing keeps its true proportions and is centred in its cell, with white left over above and below it or at its sides.
+- Draw the cell borders as THIN 1-PIXEL SOLID BLACK LINES (#000000) between all cells and around the outside edge, so every cell is a closed box.
+- The background inside every cell is plain solid WHITE (#FFFFFF). It is cut away afterwards, so draw NO floor, NO grass, NO shadow and NO scenery behind anything.
+- NO PURE WHITE INSIDE A DRAWING: white is cut away by colour. Use cream, pale grey or pale blue instead, and give every drawing a dark 1-2 pixel outline all the way round.
+- No text, labels, numbers or arrows anywhere on the image.
+- The cells are all of ONE size, and each holds ONE drawing, centred. What matters is that EACH DRAWING HAS ITS TRUE SHAPE (a lying drawing of two squares is twice as wide as tall, a corner piece is as wide as it is tall) and that all drawings are at one scale; a drawing is never stretched to the shape of its cell. NOTHING touches a grid line.
+- A CORNER PIECE is drawn inside a SQUARE, as wide as the cell's shorter side and centred in the cell. Think of that square as 2 x 2 quarters; the L covers three of them and both its arms are exactly HALF THE SQUARE thick, so the object is three equal squares. The fourth quarter, the one named in the list, stays plain white. The outer sides of the L reach almost to the cell's sides, with a small margin.
+- All drawings on the sheet are at ONE scale: a square of an object is the same size in every cell.
+
+FINAL CHECK
+
+- 4 x 2 equal cells, thin black grid, white background, no pure white inside a drawing.
+- Each corner piece has its empty quarter where the list says, and arms half the cell thick.
+- The four ways round are four drawings of one object, not one picture turned.
+- Variant 2 is the same kind of object as variant 1 in other colours.
+- What a person can be on is light and has a free flat place on every square; what blocks is darker and full.
+- No text, labels, numbers or arrows.

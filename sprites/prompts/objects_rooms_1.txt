@@ -1,0 +1,54 @@
+Create ONE pixel-art sheet of 12 DRAWINGS OF ROOM OBJECTS THAT FILL ONE SQUARE (BREAD OVEN, BREAD RACK, FLOWER STALL, SPICE SACKS, SAFE, SHIP WHEEL) for the game described below.
+
+ABOUT THE GAME
+
+These sprites are for "Ruby Detective Sudoku", a cosy mystery logic puzzle for phones. The screen shows a small map seen from above: a grid of square cells divided into named areas (Kitchen, Garden, Pond...) by thick walls. Objects stand on some cells. The player reads short clues ("She was beside a table", "He was on a chair") and places one token per row and column until only one square is left for the stolen ruby; whoever shared its area is the thief. The mood is a board game on a rainy afternoon: warm, tidy, friendly. Nothing is shown of the theft itself.
+
+In the game one cell is drawn 30-56 pixels wide, so everything must read instantly at that size, and the player must be able to tell at a glance WHICH object is on a cell, because the clues name objects.
+
+ART STYLE
+
+- Crisp, detailed pixel art at about 80 pixels per map square, clean hard edges, in the spirit of a classic 16-bit RPG.
+- Crisp square pixels, a dark 1-2 pixel outline, a limited warm palette, subtle pixel shading only.
+- No anti-aliasing, no blur, no gradients, no painterly rendering, no smooth vector edges, no 3D, no photorealism.
+- Hand-made look: simple shapes, a few well-chosen details, the same outline weight and the same light direction (from the top left) on every drawing.
+- Cosy and family-friendly: no blood, no weapons, no bodies, nothing frightening.
+
+WHAT THESE ARE FOR
+
+Each of these fills ONE map cell. The BREAD OVEN, the BREAD RACK, the FLOWER STALL, the SPICE SACKS, the SAFE, the SHIP WHEEL BLOCK their square (a suspect can only be beside them): solid, full and in the way, with a strong silhouette.
+
+These are NEW objects for rooms of all three modes that lack a thing of their own (the bakeries, the cafes, the canteens, the bank, the bathrooms, the pantry, the workshop's wrapping room, the flower market, the ship, the camp, the stable) (owner, 2026-12-05: "Approve all" on the room audit of every area of the three modes (output/audit_1205/objects_by_area.md: "we should use specific objects", ruled "Yes, all modes")). Each is a SPECIFIC object of its place, so that the place reads as itself: a bakery by its oven and bread, a bank by its safe, a ship's bridge by its wheel. They stand beside the objects already drawn and must look as if they came from the same hand: attach `objects_deck`, `objects_variants_7_fine_2`, `objects_simple_1`, `objects_indoor`, `objects_christmas_redraw`, `objects_long_67` for the chunky pixels, the dark outline, the flat shading, the light from the top left, the view from the front and above and the size of a drawing in its cell, and for the objects these must NOT look like (the game's plain shelf and market stall on `objects_simple_1`, its stove on `objects_indoor`, its red sack on `objects_christmas_redraw`, the train's mail sacks on `objects_long_67`).
+
+PIXEL SIZE: about 80 art pixels across each square an object covers, so a one-square drawing is about 75 art pixels wide; in a cell about 600 image pixels wide that is blocks of about 8 image pixels, the same as on `objects_deck` and `objects_variants_7_fine_2`, attached FIRST: they show the size of pixel, the outline and the calm amount of detail wanted. Crisp square pixel art, a dark outline ONE pixel thick, flat shading: NOT smoother, NOT painted, NO anti-aliasing. FEW BIG things on each object, each with its own clear outline: at 40 pixels a square every drawing must still be named at a glance; a crowd of small things turns to speckle.
+
+NOTHING on these drawings may look like a thing a case is about, in ANY mode: no ruby or other gem, wallet, necklace, crown, pocket watch, painting or framed picture, coin, ring, key or piggy bank; no mouse, kitten, fish, ball of wool or knitting, toy bird or any bird, bell of any kind, feather, bag of treats, tin of sardines or sock; no present or parcel with a ribbon, star of any kind (no starfish, no star on a tree), mitten, candy cane, snow globe, stocking, wreath, toy train, any toy or drum. The player looks for the find on the screen, so a find drawn here would mislead.
+
+VARIANTS. Each object is drawn TWICE, side by side; the two drawings of one object are the SAME KIND of thing, the same size, view and footprint, and the player must read the same word for both; they differ in colour and in the details listed.
+
+WHAT TO DRAW - 12 CELLS, LEFT TO RIGHT, ROW BY ROW
+
+(The words in capitals before each colon only say what the drawing is. Write NOTHING of them on the image.)
+
+Row 1: 1. BREAD OVEN, VARIANT 1: a brick BREAD OVEN of a bakery seen from the front and above: a squat dome of red-brown bricks on a square base, a round black arched mouth with a warm orange glow inside, and a wooden PEEL (a long flat paddle) leaning on it carrying TWO big round loaves. Solid and in the way: nobody can be on it. NOT the old iron stove of the game (on `objects_indoor`), NOT a fireplace of a sitting room (no mantel, no stockings); 2. BREAD OVEN, VARIANT 2: the same oven, the same size and view, whitewashed cream bricks with a dark iron door half open, the peel carrying a long baguette; 3. BREAD RACK, VARIANT 1: a tall wooden BREAD RACK of a bakery seen from the front and slightly above, three slatted shelves, on each TWO or THREE BIG loaves (round loaves, a plaited loaf), and a basket of tall BAGUETTES standing upright at its side. Full and in the way: nobody can be on it. NOT the plain shelf of the game, NOT a bookcase; 4. BREAD RACK, VARIANT 2: the same rack, the same size and view, painted pale blue, with dark rye loaves and rolls, the baguettes on the other side.
+Row 2: 5. FLOWER STALL, VARIANT 1: a small FLOWER STALL of a flower market seen from the front and above: a wooden stand under a striped pink-and-cream AWNING, and in front of it THREE big zinc BUCKETS of cut flowers (red tulips, yellow daffodils, pink roses), each bunch a big clear shape. Full and in the way: nobody can be on it. NOT the market stall of the game (on `objects_simple_1`: crates of fruit). NO bell-shaped flowers, NO star-shaped flowers, NO birds or butterflies; 6. FLOWER STALL, VARIANT 2: the same stall, the same size and view, a green-and-cream awning, buckets of purple irises, white daisies and orange tulips; 7. SPICE SACKS, VARIANT 1: THREE open BURLAP sacks of a spice market standing close together, seen from the front and above, their tops rolled down and each FULL to the brim with a heap of ground SPICE of one colour: deep orange, golden yellow, rusty red; a small brass scoop stuck in one. Full and in the way: nobody can be on it. NOT the coffee-bean sacks (those lie flat and closed), NOT the red Christmas sack. No letters on the sacks; NO red that sparkles like a gem; 8. SPICE SACKS, VARIANT 2: the same three open sacks, the same size and view, paler jute, the spices green, brown and saffron yellow, the scoop in another sack.
+Row 3: 9. SAFE, VARIANT 1: a heavy iron SAFE of a bank seen from the front and above: a squat dark-green iron box on short feet, its thick door CLOSED with a big round combination DIAL and a brass handle, brass rivets at its corners. Heavy and dark: nobody can be on it. The door is SHUT: NO coins, NO gold, NO banknotes, NO jewels, NO key seen. No numbers on the dial (plain ticks); 10. SAFE, VARIANT 2: the same safe, the same size and view, black iron with gold lining round the door and a silver dial and handle; 11. SHIP'S WHEEL, VARIANT 1: a ship's wooden HELM on its stand, seen from the front and slightly above: a big round wooden wheel with eight spokes ending in turned handles, a brass hub in the middle, standing upright on a short wooden pedestal on a low base. Solid and in the way: nobody can be on it. NOT a cart wheel, NOT a car's steering wheel, NOT a star (the spokes end in round handles, the rim is a full circle); 12. SHIP'S WHEEL, VARIANT 2: the same helm, the same size and view, dark mahogany with brass rings on the handles, on a white-painted pedestal.
+
+SHEET LAYOUT - ONE IMAGE, 4 COLUMNS x 3 ROWS
+
+- ONE image with the aspect ratio 4:3, divided into EXACTLY 4 columns x 3 rows = 12 cells OF EQUAL SIZE: every column has the same width and every row the same height.
+- With this aspect ratio every cell is exactly square.
+- Draw the cell borders as THIN 1-PIXEL SOLID BLACK LINES (#000000) between all cells and around the outside edge, so every cell is a closed box.
+- The background inside every cell is plain solid WHITE (#FFFFFF). It is cut away afterwards, so draw NO floor, NO grass, NO shadow and NO scenery behind anything.
+- NO PURE WHITE INSIDE A DRAWING: white is cut away by colour. Use cream, pale grey or pale blue instead, and give every drawing a dark 1-2 pixel outline all the way round.
+- No text, labels, numbers or arrows anywhere on the image.
+- Each drawing is centred in its cell and fills about 80% of the cell's WIDTH, with a clear white margin on every side. NOTHING touches a grid line.
+- All drawings share one scale and one viewpoint: seen from the front and slightly above, as in a classic top-down RPG.
+
+FINAL CHECK
+
+- 4 x 3 equal cells, thin black grid, white background; 12 drawings, the two variants of each object side by side; no floor drawn round anything.
+- Each object is plainly ITSELF and of its place: none looks like an object already in the game named on it.
+- Nothing looks like a thing to find: no star, bell, candy cane, present with a ribbon, toy train, drum, crown, gem, coin, key, mouse or fish.
+- No pure white inside anything (use cream); dark outlines everywhere; no text.
+- Each can be named at 40 pixels.

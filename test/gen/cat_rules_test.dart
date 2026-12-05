@@ -132,7 +132,7 @@ void main() {
       ]) {
         expect(catCanBeOn[no], isFalse, reason: no);
       }
-      expect(catCanBeOn.values.where((bool b) => b).length, 74);
+      expect(catCanBeOn.values.where((bool b) => b).length, 76);
       expect(
         () => catSits(const KindSpec('?', 'unheard of', sit: true)),
         throwsStateError,

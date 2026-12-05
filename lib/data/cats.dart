@@ -26,11 +26,17 @@ const List<SettingDef> catPlaces = <SettingDef>[
     <AreaSpec>[
       AreaSpec('Kitchen', 'ctsln1kx', must: 'nk', grid: 0),
       AreaSpec('Bedroom', 'cbrowu03', must: 'b', grid: 1),
-      AreaSpec('Bathroom', 'rpwuz', must: 'z', grid: 1),
+      // The vanity unit in place of the wardrobe (input/new26; room audit,
+      // owner 2026-12-05), with the code the ladder left (owner,
+      // 2026-12-05, "Swap out small props"). The washstand has no code: one
+      // more would have to go.
+      AreaSpec('Bathroom', 'rpvuz', must: 'z', grid: 1),
       AreaSpec('Living Room', 'crtplofdguy467', must: 'fdg', grid: 0),
       AreaSpec('Hall', 'rpoiwuq8', grid: 1),
       AreaSpec('Garden', 'ctpehijm2', must: 'peh2', indoor: false, grid: 0),
-      AreaSpec('Garage', 'av589', must: 'a', grid: 0),
+      // Without the ladder (2026-12-05) a cat tree keeps the Garage's three
+      // long kinds (a long bench left a slot of the Cats pack with no case).
+      AreaSpec('Garage', 'a5896', must: 'a', grid: 0),
     ],
     <KindSpec>[
       KindSpec('c', 'chair', sit: true),
@@ -60,7 +66,8 @@ const List<SettingDef> catPlaces = <SettingDef>[
       KindSpec('m', 'picnic blanket', sit: true, shape: Shape.two),
       KindSpec('2', 'flower bed', sit: false, shape: Shape.ell),
       KindSpec('a', 'car', sit: true, shape: Shape.two),
-      KindSpec('v', 'ladder', sit: false, shape: Shape.three),
+      // The ladder's code since 2026-12-05 ("Swap out small props").
+      KindSpec('v', 'vanity unit', sit: false, shape: Shape.two),
       KindSpec('5', 'crate', sit: false),
       // Drawn on 2026-12-02 night (docs/Art.md 12.25), out of `awaited`.
       KindSpec('x', 'food bowl', sit: false),
@@ -472,6 +479,9 @@ const Map<String, bool> catCanBeOn = <String, bool>{
   'flower stall': true, 'pastry case': true, 'safe': true,
   'serving counter': true, 'shop counter': true, 'deckchair': true,
   'bread oven': false, 'bread rack': false, 'ship wheel': false,
+  // The cats' Home Bathroom's vanity unit, and the washstand, a table top
+  // (owner, 2026-12-05, "Swap out small props").
+  'vanity unit': true, 'washstand': true,
   // It blocks for people and for a cat.
   'ball basket': false, 'bathtub': false, 'beach ball': false,
   'beach grass': false, 'bicycle': false, 'bin': false, 'blackboard': false,

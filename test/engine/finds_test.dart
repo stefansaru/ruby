@@ -7,8 +7,10 @@ import 'package:ruby/data/cases.dart';
 import 'package:ruby/engine/atoms.dart';
 import 'package:ruby/engine/case_text.dart';
 import 'package:ruby/engine/clue.dart';
+import 'package:ruby/engine/lang/base.dart' show objectCount;
 import 'package:ruby/engine/logic_solver.dart';
 import 'package:ruby/engine/model.dart';
+import 'package:ruby/engine/objects.dart' show isVehicle;
 import 'package:ruby/engine/wording.dart';
 
 String plain(String s) => s.replaceAll('**', '');
@@ -148,13 +150,21 @@ void main() {
 
     test('GEN-043 each kind of counting statement has its own words', () {
       // Hand-made clues on a real scene, told about the ruby.
+      // A case with one vehicle alone of its kind, which a person is "in"
+      // (GEN-074, GEN-078): picked by content, as the packs move.
+      bool oneVehicle(CaseDef c, int k) =>
+          c.kinds[k].canOccupy && isVehicle(c, k) && objectCount(c, k) == 1;
       final c = all.firstWhere(
         (CaseDef c) =>
             findOf(c).key == 'ruby' &&
             c.people.length > 4 &&
-            c.kinds.any((ObjectKind k) => k.canOccupy),
+            List<int>.generate(c.kinds.length, (k) => k)
+                .any((int k) => oneVehicle(c, k)),
       );
-      final rug = c.kinds.indexWhere((ObjectKind k) => k.canOccupy);
+      final rug = List<int>.generate(
+        c.kinds.length,
+        (k) => k,
+      ).firstWhere((int k) => oneVehicle(c, k));
       String say(Clue clue) => plain(describeClue(c, clue));
       expect(say(const Alone(0)), endsWith('area; the ruby was not there.'));
       expect(

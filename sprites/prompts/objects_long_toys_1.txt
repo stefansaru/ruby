@@ -1,0 +1,58 @@
+Create ONE pixel-art sheet of four drawings of LARGE OBJECTS (TOY COUNTER), each covering several squares of the map, for the game described below.
+
+ABOUT THE GAME
+
+These sprites are for "Ruby Detective Sudoku", a cosy mystery logic puzzle for phones. The screen shows a small map seen from above: a grid of square cells divided into named areas (Kitchen, Garden, Pond...) by thick walls. Objects stand on some cells. The player reads short clues ("She was beside a table", "He was on a chair") and places one token per row and column until only one square is left for the stolen ruby; whoever shared its area is the thief. The mood is a board game on a rainy afternoon: warm, tidy, friendly. Nothing is shown of the theft itself.
+
+In the game one cell is drawn 30-56 pixels wide, so everything must read instantly at that size, and the player must be able to tell at a glance WHICH object is on a cell, because the clues name objects.
+
+ART STYLE
+
+- Crisp, detailed pixel art at about 80 pixels per map square, clean hard edges, in the spirit of a classic 16-bit RPG.
+- Crisp square pixels, a dark 1-2 pixel outline, a limited warm palette, subtle pixel shading only.
+- No anti-aliasing, no blur, no gradients, no painterly rendering, no smooth vector edges, no 3D, no photorealism.
+- Hand-made look: simple shapes, a few well-chosen details, the same outline weight and the same light direction (from the top left) on every drawing.
+- Cosy and family-friendly: no blood, no weapons, no bodies, nothing frightening.
+
+WHAT THESE ARE FOR
+
+Most objects of the game fill one map cell. These are bigger: each covers TWO or THREE neighbouring cells. The game treats every cell of an object separately, so an object must be spread EVENLY over its cells: cut into squares, every square holds an equal part of it, no square is nearly empty, and each part still reads as part of that object when seen alone.
+
+HORIZONTAL AND VERTICAL ARE TWO DRAWINGS. An object can lie left to right in a room or run top to bottom. The game does NOT rotate pictures, so each direction is its own drawing. The VERTICAL drawing is the SAME object as the horizontal one, turned a quarter turn in the room and drawn again from the same camera, with the light still coming from the top left. It is NOT the horizontal picture rotated: anything seen from the front keeps a front face towards the bottom of the cell, and things lying on it stay upright.
+
+TWO VARIANTS. Each object is drawn in two variants, so that two rooms do not look the same. Both variants are the SAME KIND of thing, the same size and the same shape: the player must read the same word for both. They differ in colour and in one or two details, as listed.
+
+The objects on this sheet are NEW, for the Toy Shop of Winter Town (Christmas mode), in place of the museum display case (owner, 2026-12-05, problem 85: "The museum display case for the toy store still doesn't make sense"; ruled "Out now + toy counter"). Each is a SPECIFIC object of its room, so that the room reads as itself; none may look like the general counters already in the game. They stand beside the objects already drawn and must look as if they came from the same hand. Attach `objects_long_42` (a kitchen worktop): THAT is the view wanted, the top seen from above with a low front face below it, the light from the top left. Attach `objects_long_simple_1` (the game's COUNTER: a till and a LOAF; a cake dome and a coffee machine), `objects_long_40` (its SERVICE COUNTER), `objects_long_19` (its DISPLAY CASE) and `objects_long_67` (the dining car's BAR COUNTER with stools): the new objects must NOT look like those. PIXEL SIZE: about 80 art pixels across each square an object covers, so a lying two-square drawing is about 160 art pixels long, the same as on `objects_long_22` and `objects_long_60`, attached FIRST: they show the size of pixel, the outline and the calm amount of detail wanted. Crisp square pixel art, a dark outline ONE pixel thick, flat shading: NOT smoother, NOT painted, NO anti-aliasing. FEW BIG things on each object, each with its own clear outline: at 40 pixels a square every drawing must still be named at a glance; a crowd of small things turns to speckle.
+
+THE VIEW. Each object says how it is seen. FROM STRAIGHT ABOVE is a flat plan view, with no front and no side face. FROM THE FRONT AND ABOVE is the view of the game's furniture: mostly the top, and below it a low front face. Keep to the view given for the object in all its drawings. No cast shadow under anything.
+
+THE OBJECTS
+
+- TOY COUNTER - TWO squares in a line. A TOY COUNTER of a toy shop, seen FROM THE FRONT AND ABOVE like the kitchen worktop of `objects_long_42`: a solid WOODEN shop counter twice as long as it is deep, a plain flat top seen from above, a low panelled front face below it. On its top only THREE BIG things, each with bare top round it: a wooden TILL (a cash register with a few round keys and a little drawer) at one end; in the middle a short stack of TWO plain closed cardboard TOY BOXES with lids, each printed with ONE simple shape (a circle or a square) and nothing else; at the other end a little pile of THREE plain wooden building BLOCKS (cubes, one red, one blue, one yellow, no letters). Nothing else. NO toy itself is shown: NO toy train, NO drum, NO teddy, doll, rocking horse or any face, NO ball, NO kite, NO soldier. The boxes are plain cardboard, NOT presents: NO ribbon, NO bow, NO wrapping paper, NO gift tag, NO window showing a toy. NO star, NO bell, NO candy cane, NO stocking, NO bauble, NO crown, NO gem. NOT the DISPLAY CASE of the game (a tall glass box on a wooden base with treasures inside, on `objects_long_19`) (no glass anywhere); NOT the COUNTER of the game (on `objects_long_simple_1`: a brass till and a loaf on a bread board; a cake dome and a coffee machine); NOT the SERVICE COUNTER of the game (on `objects_long_40`: a bell, a ledger, papers and a glass screen). NOT the shop counter asked for on its own sheet (a till and a stack of paper bags only): this one has the boxes and the blocks. No letters or numbers on the till or the boxes. The closed boxes and the plain blocks are the ONLY toy things here, and they may be: the rule below against any toy means a toy that is SHOWN (a train, a drum, a teddy, a doll, a ball), which could be a thing to find. NOTHING on these drawings may look like a thing a case is about, in ANY mode: no ruby or other gem, wallet, necklace, crown, pocket watch, painting or framed picture, coin, ring, key or piggy bank; no mouse, kitten, fish, ball of wool or knitting, toy bird or any bird, bell of any kind, feather, bag of treats, tin of sardines or sock; no present or parcel with a ribbon, star of any kind (no starfish, no star on a tree), mitten, candy cane, snow globe, stocking, wreath, toy train, any toy or drum. The player looks for the find on the screen, so a find drawn here would mislead.. IT BLOCKS ITS SQUARES, nobody can be on it: draw it DARKER, solid and heavy, its whole top taken up, so that there is plainly no room to stand. Variant 1: honey-coloured wood with a red painted front panel, a brass till, red and blue boxes. Variant 2: pale wood with a sky-blue painted front panel, a cream till, green and yellow boxes.
+
+WHAT TO DRAW - 4 CELLS, LEFT TO RIGHT, ROW BY ROW
+
+Row 1: 1. TOY COUNTER, VARIANT 1 (honey-coloured wood with a red painted front panel, a brass till, red and blue boxes), HORIZONTAL: lying left to right over two squares, a wide drawing TWICE as wide as it is tall, filling the width of the cell; 2. TOY COUNTER, VARIANT 1 (honey-coloured wood with a red painted front panel, a brass till, red and blue boxes), VERTICAL: running top to bottom over two squares, a tall drawing TWICE as tall as it is wide, filling the height of the cell.
+Row 2: 3. TOY COUNTER, VARIANT 2 (pale wood with a sky-blue painted front panel, a cream till, green and yellow boxes), HORIZONTAL: lying left to right over two squares, a wide drawing TWICE as wide as it is tall, filling the width of the cell; 4. TOY COUNTER, VARIANT 2 (pale wood with a sky-blue painted front panel, a cream till, green and yellow boxes), VERTICAL: running top to bottom over two squares, a tall drawing TWICE as tall as it is wide, filling the height of the cell.
+
+SHEET LAYOUT - ONE IMAGE, 2 COLUMNS x 2 ROWS
+
+- ONE image with the aspect ratio 1:1, divided into EXACTLY 2 columns x 2 rows = 4 cells OF EQUAL SIZE: every column has the same width and every row the same height.
+- With this aspect ratio every cell is exactly square.
+- Draw the cell borders as THIN 1-PIXEL SOLID BLACK LINES (#000000) between all cells and around the outside edge, so every cell is a closed box.
+- The background inside every cell is plain solid WHITE (#FFFFFF). It is cut away afterwards, so draw NO floor, NO grass, NO shadow and NO scenery behind anything.
+- NO PURE WHITE INSIDE A DRAWING: white is cut away by colour. Use cream, pale grey or pale blue instead, and give every drawing a dark 1-2 pixel outline all the way round.
+- No text, labels, numbers or arrows anywhere on the image.
+- The cells are all of ONE size, and each holds ONE drawing, centred. What matters is that EACH DRAWING HAS ITS TRUE SHAPE (a lying drawing of two squares is twice as wide as tall, a corner piece is as wide as it is tall) and that all drawings are at one scale; a drawing is never stretched to the shape of its cell. NOTHING touches a grid line.
+- A HORIZONTAL drawing is a wide strip across the middle of its cell, reaching almost from the left side to the right side; the cell stays white above and below it. A VERTICAL drawing is a tall strip down the middle of its cell, reaching almost from top to bottom; the cell stays white to its left and right.
+- An object of two squares is exactly TWICE as long as it is thick, one of three squares exactly THREE TIMES. Cut into squares, every square holds an equal part of it.
+- All drawings on the sheet are at ONE scale: a square of an object is the same size in every cell.
+
+FINAL CHECK
+
+- 2 x 2 equal cells, thin black grid, white background, no pure white inside a drawing.
+- Horizontal drawings are wide strips, vertical drawings tall strips, of the right length for two or three squares.
+- A vertical drawing is the object turned and drawn again, not the horizontal picture rotated.
+- Variant 2 is the same kind of object as variant 1 in other colours.
+- What a person can be on is light and has a free flat place on every square; what blocks is darker and full.
+- No text, labels, numbers or arrows.

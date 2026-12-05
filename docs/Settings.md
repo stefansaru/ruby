@@ -343,9 +343,9 @@ and dining chair stood in rooms they do not fit, so the rooms did not read as th
 
 | Place (mode) | Room | Now |
 |---|---|---|
-| Home (D) | Bathroom | vanity unit in place of the wardrobe (no washstand: the place's 36 codes are all in use) |
+| Home (D) | Bathroom | vanity unit in place of the wardrobe; washstand (see below) |
 | Beach (D, C) | Cafe; Sand, Pier | corner cafe counter (must) in place of the corner counter; deckchair |
-| City (D, C) | Cafe; Bank | corner cafe counter (must) in place of the corner counter; bank teller counter (must) and safe, the reception desk kept |
+| City (D, C) | Cafe; Bank | corner cafe counter (must) in place of the corner counter; bank teller counter (must) and safe; the reception desk left (see below) |
 | School (D, C) | Canteen | serving counter (must) in place of the counter |
 | Ship (D, C) | Bridge; Deck, Bow | ship wheel (must); deckchair |
 | Camp (D) | Fire Ring; Tents, Field | camp chair; camp chair in place of the dining chair |
@@ -365,10 +365,22 @@ and dining chair stood in rooms they do not fit, so the rooms did not read as th
 | Rooftops (C) | Bakery | pastry case in place of the long table, bread rack in place of the shelf |
 | Cairo, Indian Street, London (waiting) | Spice Lane; Tea Stall, Sweet Shop; Bookshop | spice sacks in place of the sack; spice sacks, shop counter; shop counter |
 
-Not placed: the washstand (the three Bathrooms' places, Home, the cats' Home and Grandma's
-House, have no code left; Grandma's House and the cats' Home not the vanity unit either).
 In Cats the counters, the safe and the flower stall are furniture tops (GEN-073), the
-deckchair a seat; the ship wheel, bread oven and bread rack block a cat.
+deckchair a seat; the ship wheel, bread oven and bread rack block a cat (the bread rack:
+owner, 2026-12-05, cats stay off it).
+
+**The Bathrooms and the Bank, later the same evening** (owner, 2026-12-05). *Why:* the
+three places of the Bathrooms used all 36 kind codes, so the washstand had no room, and
+the Bank had two desks. "Swap out small props": the bin and the paint pot left the Home
+and Grandma's House, the ladder the cats' Home (each stood only in its Garage); the Home's
+Bathroom has the washstand, Grandma's the vanity unit (in place of the wardrobe) and the
+washstand, the cats' the vanity unit (in place of the wardrobe). The cats' Home has no
+washstand: the ladder freed one code and the vanity unit took it (TODO 246). The Garages
+keep their minimums (GEN-046): the Home's takes a cardboard box, Grandma's a sledge, the
+cats' a cat tree (a long bench there left a slot of the Cats pack with no case). The
+washstand, a wash table with a bowl and jug, is a furniture top a cat may sit on
+(GEN-073). "Remove the desk": the reception desk left the City Bank; the bank teller
+counter is its must.
 
 **Furniture groups** (GEN-072; owner, 2026-12-05, problem 81: three tables in the Cafe; "I
 would like the room to be more visually varied and more naturally looking"; ruling
@@ -1401,7 +1413,8 @@ by `check_minimums.py`), approved as recommended (X1 to X6, C1 to C6, A1). GEN-0
   sits on, and the bus a cat seat (the vehicles ruling, V1); the same evening the washer,
   the display case and the kiosk too (owner: "Washing machine, Locker, Display case,
   Kiosk"; the locker is in no Cats place): 66 a cat can be on, 38 it cannot. With the
-  new shop and room objects of that evening (input/new26): 74 and 41. A furniture top (`climbKinds`) is written `block` in a Cats case and named on
+  new shop and room objects of that evening (input/new26): 74 and 41; with the vanity
+  unit and the washstand ("Swap out small props") 76 and 41. A furniture top (`climbKinds`) is written `block` in a Cats case and named on
   its `climb` line (`catKind`), the bookcase, bookshelf, wardrobe, trunk, box and crate
   included, which were written `sit` until then.
 

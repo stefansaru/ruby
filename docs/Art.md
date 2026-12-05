@@ -3925,6 +3925,21 @@ and `sizes.json` changed, nothing else; `tool/normalise_art.py check`: 1022 file
 - **Held back by the agent, for the owner to confirm** (`NEW26_HELD`, read as `NOT_CUT`): the
   corner cafe counter's variant 2 sw is drawn as a U of four squares (58 % of the quarter that
   must be empty drawn on); laid in the game it would lie over a square a person can stand on.
+  **Asked again** (owner, 2026-12-05: "Ask again"; reason: the one drawing variant 2 lacks):
+  `objects_long_rooms_3_sw2` in `tool/sprite_prompts_round12.py`, prompt 1 of
+  `output/prompts/all_art_prompts.txt`: ONE drawing on a 1:1 image, no grid, the L of
+  `_sw1` (the top-right drawing of `objects_long_rooms_3`: the top arm across the top half,
+  the right arm down the right half, the bottom-left quarter empty) in the colours of the
+  variant-2 row (cream-white marble top, mint-green panelled front), cups top-left, the copper
+  espresso machine in the corner square, the cake dome bottom-right. When it comes it is cut
+  over `wide/corner_cafe_counter_sw2.png` by `cut_cafe_sw2` (`tool/cut_sheets_round10.py`),
+  which warns if the south-west quarter is drawn on. The same day the art plan of the places
+  that wait took the shop counter that the data side put in India's Sweet Shop and London's
+  Bookshop (the prompt writer stopped at its last step without it).
+  **Cut 2026-12-05** from `input/new27` (`Pixel_art_café_counter_sheet_916ea79a_2K.png`,
+  kept as `sprites/objects_long_rooms_3_sw2.png`): an L of three squares, the south-west
+  quarter empty (no warning), 160 x 160 like `_sw1`; looked at beside `_sw1`
+  (`output/new26_check/sw_pair.png`). Variant 2 now has all four corners.
 - Noted, cut as ruled: most long counters are 1.2 to 1.5 times as long as deep (60 to 75 % of
   their two squares, like the counters in use); the larder shelves lying are square (one of
   two squares filled) and standing slanted; the pastry case standing is a tall glass cabinet,
