@@ -299,6 +299,10 @@ mixin PlHints on WordingBase, PlNames, PlStatements, PlStory {
           '${noun.acc}, więc w ${term('area', 'obszarze')} ${noun.gen} $are '
           '${noun.nom} i dokładnie **${one.jeden}** ${one.one}.';
     }
+    // A rule that keeps people out of areas says itself (GEN-071).
+    if (barredOfIndex(index) >= 0) {
+      return barredRule(c, c.barred[barredOfIndex(index)], mode);
+    }
     if (index == noTouchRule) return '${noTouchWords(folkOf(c, mode))}.';
     final what = c.clues[index];
     // The statement keeps its links, as in English (2026-12-02).

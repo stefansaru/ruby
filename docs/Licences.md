@@ -3,7 +3,9 @@
 Written 2026-12-01. The owner asked for "a listing of licenses for every thing we used
 that is in a permissive license". This file is that listing for a reader of the
 repository; the player reads the same in the game, under the menu entry "Licences"
-("Licenses" in American English), which opens Flutter's licence page.
+("Licenses" in American English), which opens the game's own licence page with a search
+(since 2026-12-05, APP-UX-024; Flutter's licence page until then). It reads the same
+registry Flutter's page did.
 
 **Rule: whatever ships in the game and was not made for it is listed here and on the
 licence page, with its licence text.** *Why:* the licences below ask for exactly that (the
@@ -52,6 +54,8 @@ the page cannot fall behind the build. The direct ones (2026-12-01):
 | `flutter`, `flutter_localizations` (the Flutter SDK, with the Dart SDK, the engine and Skia or Impeller under it) | Everything on screen; Material's own words in the game's language | BSD 3-Clause, and those of the engine's own third parties, all on the page |
 | `audioplayers` (and its platform packages) | Plays the sound effects (APP-UX-011) | MIT |
 | `shared_preferences` (and its platform packages) | Saved ticks and lessons, heads or letters, grid numbers, sound, vibration, language, the statements shown per case (the mode is not saved; `lib/services/progress.dart`, checked 2026-12-03) | BSD 3-Clause |
+| `package_info_plus` (and its platform packages) | The version and build on the About card (APP-UX-023, 2026-12-05) | BSD 3-Clause |
+| `url_launcher` (and its platform packages) | Opens jini.solutions in the browser from the About card (APP-UX-023, 2026-12-05) | BSD 3-Clause |
 | `cupertino_icons` | Listed by the project template; the game uses no icon from it | MIT |
 | Material Icons (the icon font Flutter bundles, `uses-material-design: true`) | The fallback for the drawn icons of the app bar and the menu (`lib/widgets/ui_art.dart` draws a Material icon where a drawing is missing), and a few icons the pixel screens have not replaced (TODO 150) | Apache 2.0 |
 

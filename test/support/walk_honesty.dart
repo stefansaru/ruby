@@ -259,6 +259,11 @@ String? _justify(
     final i = s.clue;
     if (i == null) return null;
     if (i == noTouchRule) return Atoms(c, const <Clue>[]);
+    // A rule that keeps people out of areas (GEN-071): its own pieces.
+    if (barredOfIndex(i) >= 0) {
+      return Atoms(c, const <Clue>[])
+        ..unary.retainWhere((UnaryAtom u) => u.clue == i);
+    }
     return i < 0 ? null : Atoms(c, <Clue>[clues[i]], rules: false);
   }
 

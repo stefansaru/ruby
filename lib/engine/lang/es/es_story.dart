@@ -296,6 +296,10 @@ mixin EsHints on WordingBase, EsNames, EsCommon, EsStatements, EsStory {
       return '$one ${f.didIt}, así que en $zone están ${f.noun.withEl} '
           'y exactamente $counted.';
     }
+    // A rule that keeps people out of areas says itself (GEN-071).
+    if (barredOfIndex(index) >= 0) {
+      return barredRule(c, c.barred[barredOfIndex(index)], mode);
+    }
     if (index == noTouchRule) return '${noTouching(castOf(c, mode))}.';
     final what = c.clues[index];
     // The statement keeps its links, as in English (2026-12-02).

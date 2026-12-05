@@ -146,6 +146,54 @@ const Map<String, Where> screenWordWhere = <String, Where>{
     chars: 18,
     fit: _oneLine,
   ),
+  'aboutLabel': Where(
+    'Three-dots menu',
+    'item, and the heading of the About card',
+    chars: 18,
+    fit: _oneLine,
+  ),
+  'aboutVersion': Where(
+    'About card',
+    'the version and build under the name of the game',
+    chars: 30,
+    fit: _wraps,
+  ),
+  'aboutStudio': Where('About card', 'the line on the studio that made it'),
+  'licencesThanks': Where('Licences page', 'the thanks at the top'),
+  'licencesSearchHint': Where(
+    'Licences page',
+    'the hint inside the empty search box',
+    chars: 26,
+    fit: _oneLine,
+  ),
+  'licencesTitleTick': Where(
+    'Licences page',
+    'a tick under the search box: search the package names',
+    chars: 14,
+    fit: 'three ticks share a row at 360 dp; wraps',
+  ),
+  'licencesContentTick': Where(
+    'Licences page',
+    'a tick under the search box: search the licence texts',
+    chars: 14,
+    fit: 'three ticks share a row at 360 dp; wraps',
+  ),
+  'licencesCaseTick': Where(
+    'Licences page',
+    'a tick under the search box: tell capitals from small letters',
+    chars: 22,
+    fit: 'three ticks share a row at 360 dp; wraps',
+  ),
+  'licencesNothing': Where(
+    'Licences page',
+    'said in place of the list when nothing matches the search',
+  ),
+  'caseLine': Where(
+    'Case screen',
+    'under the top bar when it is tapped: the case number and its level',
+    chars: 24,
+    fit: _twoLines,
+  ),
   'glossaryLabel': Where(
     'Three-dots menu',
     'item, and the top bar of the glossary',
@@ -407,6 +455,11 @@ const Map<String, Where> _caseWhere = <String, Where>{
     'Case screen',
     'rules card above the statements, one rule a line',
   ),
+  // GEN-071 (2026-12-05): not drawn yet (TODO 243); where it will be.
+  "an area's card": Where(
+    'Case screen',
+    "an area's card, under its name (to come: TODO 243)",
+  ),
   'what someone wears': Where(
     'Case screen',
     "a person's card > after the name, on top",
@@ -519,12 +572,14 @@ const Map<NameKind, Where> nameWhere = <NameKind, Where>{
   ),
 };
 
-/// A case title, in the list and in the top bar of its case.
+/// A case title. Not shown since 2026-12-05 (owner: "please remove the
+/// level titles"; APP-UX-025): kept in the packs and the wording, and
+/// reviewed in case a screen shows it again.
 const Where caseTitleWhere = Where(
   'Case list',
-  'a row > the case title; and the top bar of the case screen',
+  'the case title (not shown on any screen since 2026-12-05)',
   chars: 20,
-  fit: '$_twoLines in the top bar (narrow_test checks the longest)',
+  fit: _notShown,
 );
 
 /// Where a line of a lesson is read; [what] is `LessonLine.what`: "title",

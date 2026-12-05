@@ -24,6 +24,10 @@ const List<SettingDef> moreSettings = <SettingDef>[
       AreaSpec('Meeting Room', 'tcsp'),
       AreaSpec('Server Room', 'e'),
       AreaSpec('Kitchen', 'tchpb'),
+      // Waits: the room audit of 2026-12-05 swaps the school desk and the
+      // post-office counter for the reception desk, which reads too like
+      // the desk of the Open Office (GEN-069) until that desk is the long
+      // desk, drawn and not yet named (docs/Settings.md).
       AreaSpec('Reception', 'odpf'),
       AreaSpec('Lounge', 'aoup'),
       AreaSpec('Print Room', 'i'),
@@ -63,6 +67,7 @@ const List<SettingDef> moreSettings = <SettingDef>[
     'Police Station',
     <String>['Ground Floor', 'First Floor'],
     <AreaSpec>[
+      // Waits, as the IT Office's Reception (room audit, 2026-12-05).
       AreaSpec('Front Desk', 'dcpb'),
       AreaSpec('Detectives', 'dc'),
       AreaSpec('Cells', 'u'),
@@ -377,7 +382,8 @@ const List<SettingDef> moreSettings = <SettingDef>[
     <AreaSpec>[
       AreaSpec('High Street', 'clp', indoor: false),
       AreaSpec('Bus Stop', 'bio', indoor: false),
-      AreaSpec('Pub', 'thsa'),
+      // A pub has a bar (room audit, owner 2026-12-05).
+      AreaSpec('Pub', 'thsaj'),
       AreaSpec('Tea Room', 'thn'),
       AreaSpec('Green', 'brue', indoor: false),
       AreaSpec('Tube Station', 'k'),
@@ -403,6 +409,7 @@ const List<SettingDef> moreSettings = <SettingDef>[
       KindSpec('g', 'rug', sit: true),
       KindSpec('d', 'bookshelf', sit: false),
       KindSpec('f', 'service counter', sit: false, shape: Shape.two),
+      KindSpec('j', 'bar counter', sit: false, shape: Shape.two),
     ],
     <String>[
       'Bowler Hat',

@@ -490,7 +490,9 @@ CaseDef? drawScene(GenConfig cfg, Random rnd) {
       final held = <KindSpec, int>{};
 
       // Lays one [kind] with its first square at (r, k) when it may stand
-      // there; false when it may not.
+      // there; false when it may not. A kind that heads a furniture group
+      // ([furnitureGroups], GEN-072) is laid only with one of its partners
+      // the room lists on a free square beside it.
       bool lay(KindSpec kind, int r, int k) {
         if (kindAt[r][k] >= 0) return false;
         if (kind.once && standing.contains(kind)) return false;
@@ -592,6 +594,47 @@ CaseDef? drawScene(GenConfig cfg, Random rnd) {
           }
           if (!found) return false;
         }
+        // The partner of a group's head (GEN-072): a kind of one square the
+        // room lists, that may stand here once more, on a free square of
+        // the room beside the head.
+        KindSpec? partner;
+        (int, int)? partnerAt;
+        final partners = <KindSpec>[
+          for (final name in furnitureGroups[kind.name] ?? const <String>[])
+            ...listed.where(
+              (KindSpec p) =>
+                  p.name == name &&
+                  !p.wide &&
+                  !(p.once && standing.contains(p)) &&
+                  (held[p] ?? 0) < kindsPerRoom,
+            ),
+        ];
+        final anyPartner = (furnitureGroups[kind.name] ?? const <String>[]).any(
+          (String name) => listed.any((KindSpec p) => p.name == name),
+        );
+        if (anyPartner) {
+          final body = <(int, int)>[
+            (r, k),
+            for (final (dr, dc) in rest) (r + dr, k + dc),
+          ];
+          final beside = <(int, int)>[
+            for (final (br, bk) in body)
+              for (final (dr, dc) in const <(int, int)>[
+                (-1, 0),
+                (0, 1),
+                (1, 0),
+                (0, -1),
+              ])
+                if (free((br + dr - r, bk + dc - k)) &&
+                    !body.contains((br + dr, bk + dc)))
+                  (br + dr, bk + dc),
+          ];
+          // A room that lists a partner but has none left to give, or no
+          // square for it: the head is not laid (owner: prefer no table).
+          if (partners.isEmpty || beside.isEmpty) return false;
+          partner = partners[rnd.nextInt(partners.length)];
+          partnerAt = beside[rnd.nextInt(beside.length)];
+        }
         var index = usedKinds.indexOf(kind);
         if (index < 0) {
           index = usedKinds.length;
@@ -609,6 +652,17 @@ CaseDef? drawScene(GenConfig cfg, Random rnd) {
             instanceAt[r + dr][k + dc] = tag;
             placed++;
           }
+        }
+        if (partner != null && partnerAt != null) {
+          var p = usedKinds.indexOf(partner);
+          if (p < 0) {
+            p = usedKinds.length;
+            usedKinds.add(partner);
+          }
+          kindAt[partnerAt.$1][partnerAt.$2] = p;
+          placed++;
+          standing.add(partner);
+          held[partner] = (held[partner] ?? 0) + 1;
         }
         return true;
       }
@@ -628,6 +682,9 @@ CaseDef? drawScene(GenConfig cfg, Random rnd) {
         }
         if (shown != null) break;
       }
+      // A must kind that heads a furniture group is laid with its partner
+      // too (GEN-072); a room with no square for both is drawn again, as
+      // one with no room for its bed (GEN-048).
       if (shown == null && spec.must.isNotEmpty) return null;
 
       final fits = _kindsFor(listed, shown, mine.length);
@@ -690,7 +747,7 @@ CaseDef? drawScene(GenConfig cfg, Random rnd) {
   final n = cfg.people;
   final lost = cfg.lost;
   final people = lost != null
-      ? _christmasPeople(lost, n, rnd, looks: cfg.traits)
+      ? _christmasPeople(lost, n, rnd, looks: cfg.traits, areas: areaSpecs)
       : <Person>[];
   final silentName = lost != null
       ? _silentNames.first
@@ -727,6 +784,9 @@ CaseDef? drawScene(GenConfig cfg, Random rnd) {
     clues: const <Clue>[],
     noTouch: cfg.noTouch,
     lost: lost,
+    barred: lost == null
+        ? const <Barred>[]
+        : christmasBarred(people, areaSpecs),
   );
   // A pier touches water (GEN-051): a scene whose Pier came out away from
   // the Sea, or without it, or on the other grid, is drawn again. The test
@@ -754,8 +814,41 @@ CaseDef? drawScene(GenConfig cfg, Random rnd) {
     noTouch: cfg.noTouch,
     lost: lost,
     solution: solution,
+    barred: scene.barred,
   );
 }
+
+/// The rules of a Christmas case with [people] in rooms [areas] (by index,
+/// as the case lists them) that keep some of the cast out of some rooms
+/// (GEN-071; owner, 2026-12-05): the reindeer out of every room indoors
+/// that is not for animals, Frosty out of every room indoors. A rule that
+/// keeps nobody out of anything, because none of its cast is in the case
+/// or every room is open to them, is not written.
+List<Barred> christmasBarred(List<Person> people, List<AreaSpec> areas) {
+  final out = <Barred>[];
+  for (final (rule, stays) in const <(BarredRule, Stays)>[
+    (BarredRule.animals, Stays.animalPlaces),
+    (BarredRule.outdoors, Stays.outdoors),
+  ]) {
+    final who = <int>[
+      for (var p = 0; p < people.length; p++)
+        if (castOf(people[p])?.stays == stays) p,
+    ];
+    if (who.isEmpty) continue;
+    final member = castOf(people[who.first])!;
+    final where = <int>[
+      for (var a = 0; a < areas.length; a++)
+        if (!member.mayBeIn(areas[a])) a,
+    ];
+    if (where.isNotEmpty) out.add(Barred(rule, who, where));
+  }
+  return out;
+}
+
+/// The member of the Christmas cast [p] is, or null for what is lost.
+CastMember? castOf(Person p) => p.isSilent
+    ? null
+    : christmasCast.where((CastMember m) => m.id == p.id).firstOrNull;
 
 /// The looks of one person in a case whose shape gives looks: a hat for
 /// four in ten, glasses for three in ten, a scarf for three in ten, each
@@ -777,11 +870,15 @@ Set<String> _drawLooks(Random rnd) {
 /// everyday people are ([_drawLooks], GEN-042): drawn anew for every
 /// case, so Santa has glasses in one and none in the next. Whoever is
 /// drawn with a look ([CastMember.wears]) always has it.
+///
+/// A member no room of [areas] is open to (Frosty in the Snow Train, where
+/// every room is indoors; GEN-071) is passed over for the next.
 List<Person> _christmasPeople(
   String lost,
   int n,
   Random rnd, {
   required bool looks,
+  required List<AreaSpec> areas,
 }) {
   final cast = List<CastMember>.of(christmasCast)..shuffle(rnd);
   Person member(CastMember m) {
@@ -800,7 +897,9 @@ List<Person> _christmasPeople(
   }
 
   return <Person>[
-    for (final CastMember m in cast.take(n - 1)) member(m),
+    for (final CastMember m
+        in cast.where((CastMember m) => areas.any(m.mayBeIn)).take(n - 1))
+      member(m),
 
     Person(
       id: lostId,
@@ -841,6 +940,47 @@ List<Opening> _drawOpenings(CaseDef c, List<AreaSpec> specs, Random rnd) {
   ];
 }
 
+/// Gives the people of [pos] its squares again so that nobody stands in a
+/// room a rule keeps them out of (GEN-071): each keeps their square when
+/// they may, and the others are matched to the squares left (augmenting
+/// paths, people and squares in order). False when no such match exists;
+/// [pos] is then left as it was.
+bool _seatBarred(CaseDef c, List<int> pos) {
+  final n = pos.length;
+  if (<int>[
+    for (var p = 0; p < n; p++)
+      if (c.barredFrom(p, pos[p])) p,
+  ].isEmpty) {
+    return true;
+  }
+  final squares = List<int>.of(pos);
+  // owner[s]: the person on squares[s]; mine[p]: the square of p.
+  final owner = List<int>.filled(n, -1);
+  final mine = List<int>.filled(n, -1);
+  bool seat(int p, List<bool> seen) {
+    // Their own square first, then the others in order.
+    for (var k = -1; k < n; k++) {
+      final s = k < 0 ? p : k;
+      if (k == p || seen[s] || c.barredFrom(p, squares[s])) continue;
+      seen[s] = true;
+      if (owner[s] < 0 || seat(owner[s], seen)) {
+        owner[s] = p;
+        mine[p] = s;
+        return true;
+      }
+    }
+    return false;
+  }
+
+  for (var p = 0; p < n; p++) {
+    if (!seat(p, List<bool>.filled(n, false))) return false;
+  }
+  for (var p = 0; p < n; p++) {
+    pos[p] = squares[mine[p]];
+  }
+  return true;
+}
+
 /// One person per row and column on squares that can hold a person, the
 /// silent piece alone with exactly one suspect.
 List<int>? _drawPlacement(CaseDef c, Random rnd) {
@@ -878,6 +1018,10 @@ List<int>? _drawPlacement(CaseDef c, Random rnd) {
       }
     }
     if (!ok) return null; // No placement fits this scene at all.
+    // Somebody a rule keeps out of the room of their square (GEN-071)
+    // changes square with somebody else, without a random call, or the
+    // squares are drawn again. A case with no such rule draws as before.
+    if (c.barred.isNotEmpty && !_seatBarred(c, pos)) continue;
     if (c.answerIn(pos) < 0) continue;
     if (c.noTouch) {
       var touch = false;

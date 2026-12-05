@@ -114,6 +114,38 @@ mixin FrUi on WordingBase, FrCommon {
   @override
   String get licensesLabel => 'Licences';
 
+  /// The About card and the licences page (2026-12-05, agent drafts of the
+  /// owner's English; APP-UX-023, APP-UX-024).
+  @override
+  String get aboutLabel => 'À propos';
+  @override
+  String aboutVersion(String version, String build) =>
+      'Version $version (compilation $build)';
+  @override
+  String get aboutStudio => frTypo(
+    "Jini Solutions est un petit studio indépendant d'applications basé à "
+    'Bucarest, en Roumanie.',
+  );
+  @override
+  String get licencesThanks => frTypo(
+    'Ce jeu repose sur les épaules des logiciels libres. Nous remercions '
+    'toutes celles et tous ceux qui les créent et les entretiennent.',
+  );
+  @override
+  String get licencesSearchHint => 'Rechercher une licence';
+  @override
+  String get licencesTitleTick => 'Titre';
+  @override
+  String get licencesContentTick => 'Contenu';
+  @override
+  String get licencesCaseTick => 'Respecter la casse';
+  @override
+  String get licencesNothing => 'Aucun résultat.';
+  @override
+  String caseLine(int? number, Tier tier) => number == null
+      ? tierLabel(tier)
+      : frTypo('Enquête $number · ${tierLabel(tier)}');
+
   @override
   String get randomLabel => 'Créer une enquête au hasard';
   @override

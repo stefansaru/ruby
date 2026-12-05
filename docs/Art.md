@@ -389,8 +389,11 @@ Format rules, all taken from pushy with their reasons:
   far the cells drift.
 - **A wide object's two halves share one slot with no line between them.**
   Reason: a line through the middle invites the model to draw two objects.
-- **Assets are cut at 128 px per square** (section 7 says why not pushy's
-  four sizes).
+- **Assets are cut at 128 px per square, then stored at their own resolution**
+  (section 7 says why not pushy's four sizes). Since 2026-12-05 every drawing of the
+  board, the faces, figures, finds and looks is written at about 80 pixels a square, or
+  on its own coarser grid (12.44): the cutter still fits a piece into 128, and
+  `tool/normalise_art.py` (called by `save_png`) brings it down as it is written.
 
 ## 7. Asset tree
 
@@ -398,26 +401,28 @@ Format rules, all taken from pushy with their reasons:
 sprites/                  accepted sheets, <name>.png        (tracked)
 sprites/prompts/          the prompt of each accepted sheet  (tracked)
 assets/art/
-  floors/<floor>.png      128 x 128, opaque
-  objects/<kind>.png      128 x 128, also door.png and window.png
+  sizes.json              each drawing's squares, pixels a square and how it was
+                          made (tool/normalise_art.py; not shipped, 12.44)
+  floors/<floor>.png      N x N, opaque (N: the drawing's pixels a square, 12.44)
+  objects/<kind>.png      N x N, also door.png and window.png
   wide/<kind>.png         the first drawing of an object of several squares:
-                          256 x 128 lying left to right, 384 x 128 for three
-                          squares, 256 x 256 for an L (top-right quarter empty)
+                          2N x N lying left to right, 3N x N for three
+                          squares, 2N x 2N for an L (top-right quarter empty)
   wide/<kind>_h1.png, _h2 lying, variants 1 and 2 (h1 is <kind>.png again)
-  wide/<kind>_v1.png, _v2 standing: 128 x 256 or 128 x 384
+  wide/<kind>_v1.png, _v2 standing: N x 2N or N x 3N
   wide/<kind>_ne1.png, _nw1, _se1, _sw1, _ne2 ...
-                          an L each way round, 256 x 256; the letters name the
+                          an L each way round, 2N x 2N; the letters name the
                           EMPTY quarter (ne = top right). Section 12.6
-  people/<token>.png      128 x 128, all tokens cut with one box
+  people/<token>.png      N x N, all tokens cut with one box
   cats/, christmas/       the same for the cats and the Christmas cast
-  things/<find>.png       128 x 128
+  things/<find>.png       N x N
   ui/                     the interface: icons, marks, panels, paper,
                           the magnifying glass, panels.json (12.10)
   christmas/lost_<thing>.png
-                          128 x 128, what is lost: four from christmas_people
+                          N x N, what is lost: four from christmas_people
                           (lost_reindeer.png is no longer used), six from
                           christmas_lost, lost_toy_drum from christmas_lost_2
-  people_heads/<name>.png 128 x 128: anna.png ... zak.png (the 44 names in
+  people_heads/<name>.png N x N: anna.png ... zak.png (the 44 names in
                           lower case), vera.png ... val.png (the eight
                           victims), victim.png (the lilac head, retired). Every head is moved onto the head chart
                           by its eyes when it is cut (section 12.4)
@@ -427,7 +432,7 @@ assets/art/
   christmas_heads/<name>.png
                           santa.png ... noel.png, dasher, comet, blitzen,
                           vixen; the same
-  overlays/<piece>.png    128 x 128, transparent, each where it lies on a head
+  overlays/<piece>.png    N x N, transparent, each where it lies on a head
                           of the chart: hat_01 ... hat_10, glasses_01 ...
                           glasses_09, scarf_01 ... scarf_07 (all drawn; see
                           12.9). The six
@@ -445,6 +450,15 @@ atlases at 24, 32, 40 and 48 px; dropped because a square is 30 to 170 real
 pixels across the phones and tablets the game runs on, and one sharp source
 scaled down with filtering looked right at all of them in the first build.
 Revisit if the owner finds the art soft on the phone.
+
+**Each drawing at its own resolution** (since 2026-12-05, 12.44): the sizes above are
+in N pixels a square, N = 80 for most drawings (the faces, figures, overlays, floors and
+the finer board drawings) and 16 to 59 for the coarse ones, kept on their own grid; the
+ball baskets stay at 128. Reason: the owner's "decrease sprite size" (2026-12-04, "Yes,
+at the end, as tried"): 128 pixels held no more detail than the drawing's own pixel, and
+the art took 31 MB. The game draws every drawing whole into its square with the nearest
+pixel (APP-UX-019), so it needs no size of its own. `ui/` keeps its sizes (only
+recompressed).
 
 ## 8. Pipeline
 
@@ -3630,3 +3644,168 @@ every strip laid on its bar colour at 360 dp, `strips_<mode>.png`), then cut for
 - **Run note**: the cut files vanished once from `assets/art/ui/` while another agent
   worked in the tree (2026-12-04); cut again by `cut_sheets_round10.cut_all`. A full run
   of `tool/cut_sheets.py` makes them again from `sprites/`.
+
+### 12.44 Each drawing at its own resolution: the normalise run (2026-12-05)
+
+The owner, 2026-12-04: "decrease sprite size" (each drawing at its own resolution); on the
+trial (`output/normalise_try/`), "Yes, at the end, as tried"; 2026-12-05: "yes, run the
+normalise now", before the last sheets of TODO 226 are cut, so that the cutters' hook
+matters: a later cut comes out at its own size.
+
+- **Run on `assets/art`** by `tool/normalise_art.py run` from the backup
+  `output/art_backup_2026-12-05/` (the 128-a-square files), then `check` (934 files, 0
+  wrong). 31.0 MB to 7.2 MB (77 % smaller): board art 24.3 to 3.1 MB, faces 1.29 to 0.22,
+  figures 0.47 to 0.08, finds 0.66 to 0.09, floors 0.41 to 0.13, overlays 0.16 to 0.03,
+  `ui/` 3.76 to 3.49 (lossless only, `place_tops/` among them). Settings as tried:
+  - a drawing under 60 art pixels a square is stored on its own grid (16 to 59 a square;
+    145 board drawings and 6 finds); the rest at 80 a square. Reason: between 60 and 84
+    the 128 file cannot give the grid back (the wood floor lost its seams, the glasses
+    came out jagged, trial of 2026-12-04);
+  - the ball baskets kept at 128 (`KEEP`): their wire mesh aliases at 80 into a tangle;
+  - floors not snapped to their colours: their straws and seams are not flat colours;
+  - no zopfli: ten times slower, no smaller; oxipng (`pyoxipng`) at level 6;
+  - the hand-edited reeds and `wide/fallen_tree_v1.png` (`HAND_EDITED`) brought down
+    from their files as they are.
+  - The measure of each drawing's pixel is `output/lowres_1204/measure.csv` (taken on the
+    sheets); a file cut again since it (96, by bytes against the trial's snapshot) is
+    measured on itself.
+- **`assets/art/sizes.json`**: each file's squares, pixels a square, how it was made and
+  how close it is to the 128 file. Not shipped (pubspec lists only the folders).
+- **The cutters' hook**: `save_png` in `tool/cut_sheets_extra.py` calls
+  `normalise_art.on_save` for every file of the board, the faces, figures, finds and looks
+  (not `ui/`, not files outside `assets/art`); `fit`, `on_chart` and `cut_floors` in
+  `tool/cut_sheets.py` note the piece's pixel on the sheet (`note_source`) before it is
+  shrunk; `main` merges what it wrote into `sizes.json`. The other cutters
+  (`cut_sheets_round8`, `_round9`, `_round10`, `_ruby`) write through `save_png` and so
+  get the hook; their own writes are `ui/` drawings (icons, panels, place tops) or files
+  outside `assets/art` (launcher icons, the store banner). `tool/cut_icon.py` is not
+  board art.
+- **The game is unchanged**: every painter draws the whole image into its rectangle with
+  the nearest pixel (APP-UX-019). `test/widgets/art_test.dart` checks the shapes (a square
+  per square, an L of 2 x 2 under `wide/`, 16 to 128 a square).
+- **Pictures** (411 x 914 at 2.625, before left or above): `output/normalise_run_2026-12-05/`
+  `compare_*.png`, `crop_*.png` (the grid at 1:1), `zoom_train_wood.png`. At phone size
+  the two are hard to tell apart. Seen worse at 2x: the wood floor's plank seams fainter
+  (as in the trial), and the second-class seat's cushion seams gone
+  (`wide/seat_pair_table_v1.png`, own grid at 56); the owner to judge on the phone
+  (TODO 220).
+
+### 12.45 The batch of 2026-12-05 (input/new24): three images for the three prompts
+
+The owner dropped three images in `input/new24` (2026-12-05) for the three prompts of
+`output/prompts/all_art_prompts.txt`, matched by look. Rulings by question the same day.
+
+| Image | Prompt | Verdict |
+|---|---|---|
+| `Pixel_art_corner_desk_sheet_4d363ae9_2K.png` | 1 `objects_long_simple_4` | oak row accepted, cream row refused |
+| `Pixel_art_objects_sheet_c0500b95_2K.png` | 2 `objects_variants_7_fine_2` | refused |
+| `Pixel_art_Christmas_strips_a608bcf3_2K.png` | 3 `place_tops_christmas_3` | refused |
+
+- **The corner desk** (owner: "Cut oak, re-ask cream"): the oak row is drawn as asked
+  this time, from the front and above with every edge straight, one screen, one lamp and
+  one stack of books; its upright arm is about a third of the square thick (the flat arm
+  half), taken as it is. Cut over `wide/corner_desk.png` and `corner_desk_*1.png` (80 a
+  square, through the cutters' hook of 12.44) via a scratch cut
+  (`output/new24_check/cut_new24.py`, looked at in `desk_old_new.png` and at 40 pixels a
+  square in `desk_old_new_40px.png`), the old files kept in `output/old/`. The cream row
+  is refused (two drawings slanted, one with two screens, two with none: `NOT_CUT`,
+  section 13 of `tool/sprite_prompts_round9.py`) and asked again on a 2 x 2 sheet of its
+  own, `objects_long_simple_4_2`, with the oak row as the model.
+- **objects_variants_7_fine_2** (owner: "Refuse both, re-ask"): a sheet of OTHER objects
+  came back (control desks and pilot seats in a slanted view). Asked a fifth time, saying
+  to draw only the seven drawings named.
+- **place_tops_christmas_3** (same ruling): four generic garlands came back, none of the
+  four places, with stars, stockings, a wreath and figures with faces, all on the
+  forbidden list. Asked a third time (`TOPS_REFUSED_AGAIN`,
+  `tool/sprite_prompts_round10.py`).
+- The two refused sheets are kept in `output/new24_check/held/`; `sprites/` holds only
+  `objects_long_simple_4.png`.
+
+### 12.46 The batch of 2026-12-05 (input/new25), and new shop and room objects
+
+**input/new25.** The owner dropped three images (2026-12-05) for the three prompts of
+12.45 and accepted all three the same day. Matched by look, scratch-cut and looked at first
+(`output/new25_check/cut_new25.py`, `fine_old_new.png`, `desk_oak_cream.png`,
+`tops_on_bar.png`), then copied to `sprites/<prompt>.png` and cut for real by
+`output/new25_check/cut_real.py`: it points the cutter at a folder holding only these three
+sheets, so that no other sheet is cut again, runs `cut_fine`, `cut_simple`
+(`tool/cut_sheets_round9.py`) and `cut_place_tops` (`tool/cut_sheets_round10.py`) through the
+cutters' hook (12.44), and merges the 11 board files into `assets/art/sizes.json` as
+`cut_sheets.main` does. A hash of every file of `assets/art/` before and after: exactly the
+15 files below and the two tables changed, nothing else; `py -3 tool/normalise_art.py check
+--src assets/art`: 934 files, 0 wrong. A full run of `tool/cut_sheets.py` makes the same
+files from `sprites/`.
+
+| Image | Prompt | Cut to |
+|---|---|---|
+| `Pixel_art_sheet_creation_356bf1c1_2K.png` | `objects_variants_7_fine_2` (fifth try) | `objects/cow_2`, `pig_2`, `duck_2`, `swim_ring_2`, `beach_ball_2`, `swing_2`, `umbrella_2`: 91 to 127 art pixels a square on the sheet (against 41 to 61), stored at 80 |
+| `Christmas_pixel_art_strips_sheet_0a01d5c1_2K.png` | `place_tops_christmas_3` (third try) | `ui/place_tops/grandma` (7.69:1), `snowtrain` (6.64:1), `winterpark` (8.08:1), `school_xmas` (7.89:1), 768 wide; `place_tops.json` |
+| `Pixel_art_corner_desk_sheet_ff34d23f_2K.png` | `objects_long_simple_4_2` (third try, cream only) | `wide/corner_desk_ne2`, `nw2`, `se2`, `sw2`: 47 to 48 art pixels a square, stored on their own grid (12.44) |
+
+- Old files in `output/old/` (`objects_<name>_2_before_fine.png`,
+  `wide_corner_desk_<w>2_before_simple.png`). The refusals of the earlier rounds name the
+  earlier sheets (`FINE_REFUSED`; `NEW24_LONG_REFUSED` of `objects_long_simple_4`;
+  `TOPS_REFUSED` of the cutter is empty), so none stopped these cuts (section 14 of
+  `tool/sprite_prompts_round9.py`).
+- Noted, not refused (owner: "Accept it"): the cream desk is coarser than the oak one (47
+  against 80 a square) and its screen is edge-on in three of the four drawings; the Snow
+  Train strip is the tallest (116 of 768) with a solid red carriage side.
+- Pictures: `output/new25_check/contact_objects_40.png` (old above new, 40 and 60 a square,
+  grass and sand), `contact_desk_40.png` (oak, old cream, new cream), `contact_tops_360.png`
+  (on the pine bar at 360 dp); the game's screens at 411 x 914
+  (`output/new25_check/render_test.dart`, `shots/`, composed in `shots_tops.png`,
+  `shots_desks.png`, `shots_objects_a.png`, `_b.png`): the four strips lie on the case bar;
+  the brown cow (`cow_2`) shows beside the first cow on a farm. No rendered case happened to
+  draw the cream desk; it is seen in the contact sheet only.
+- **For lib/ and test/** (not this round's to change): `test/screens/place_tops_test.dart`
+  still lists grandma, snowtrain, winterpark and school_xmas as refused (no strip) and uses
+  grandma as the place without a strip; with the strips cut, that test fails until it is
+  brought up to date (no place of the packs is now without a strip).
+
+**New shop objects** (owner, 2026-12-05, problems 82 to 84: "chocolate shop has a counter with
+bread which doesn't make sense ... coffee house has a counter with bread ... there are two
+display cases in the toy store and in the chocolate shop. There is also an old stove in the
+chocolate shop ... we should use specific objects"; ruled "New shop objects"). Reason: the
+general counter (a till and a loaf; a cake dome and a coffee machine) and the display case
+stood in every shop, so the shops did not read as themselves.
+
+**New room objects** (owner, 2026-12-05: "Approve all" on the room audit,
+`output/audit_1205/objects_by_area.md`, its table "New objects to draw (one list)"; the audit
+itself under the ruling "Yes, all modes"). Reason: the same, room by room in all three modes;
+the audit also found the display case holding a crown (a find of Detective mode), so every
+new prompt carries the full forbidden-finds list of 12.41 (`NO_FIND`).
+
+Both are in `tool/sprite_prompts_round11.py`, wired in by section 14 of
+`tool/sprite_prompts_round9.py`; seven prompts in `output/prompts/all_art_prompts.txt`:
+
+| Sheet | Objects | Squares, footprint | Cut to |
+|---|---|---|---|
+| `objects_long_shops_1` | shop counter (a till and paper bags, no bread), praline counter, coffee bar (espresso machine and grinder) | 2, block | `wide/<name>_h1 ... _v2` |
+| `objects_long_rooms_1` | pastry case, serving counter (canteens), bank teller counter | 2, block | `wide/<name>_h1 ... _v2` |
+| `objects_long_rooms_2` | vanity unit, larder shelves, wrapping table (nothing wrapped: a present is a find) | 2, block | `wide/<name>_h1 ... _v2` |
+| `objects_long_rooms_3` | corner cafe counter (cake dome, coffee machine, cups; no hob, no sink) | 3 round a corner, block | `wide/corner_cafe_counter_ne1 ... sw2` |
+| `objects_shops_1` | chocolate fountain, sweet-jar shelf, coffee-bean sacks (one can be on them), cake stand, toy shelf (boxes only, no toy) | 1 | `objects/<name>.png`, `_2` |
+| `objects_rooms_1` | bread oven, bread rack, flower stall, spice sacks, safe (shut), ship's wheel (`ship_wheel`) | 1, block | `objects/<name>.png`, `_2` |
+| `objects_rooms_2` | deckchair, camp chair (one can be on them), saddle rack, washstand | 1 | `objects/<name>.png`, `_2` |
+
+- House style of the earlier object prompts: two variants each, the view from the front and
+  above, about 80 art pixels a square (`objects_long_22`, `_60` attached first for the long
+  sheets; `objects_deck`, `objects_variants_7_fine_2` for the one-square ones), few big
+  things, and each object told apart from the general one it replaces (the counter, the
+  service counter, the display case, the bar counter, the plain shelf, the stove, the red
+  sack, the mail sacks), all attached as what NOT to draw.
+- The spice sacks are on the room sheet, not beside the coffee-bean sacks (the audit allowed
+  either): there they fill the sheet's twelve cells, and each sheet's Why line names one
+  ruling. Their footprints differ too (the coffee sacks lie flat and can be sat on, the
+  spice sacks stand open and block).
+- The coffee-bean sacks' "one can be on them" is the art side's choice (the owner named no
+  footprint), as for the serving trolley (12.31): lib/data/ follows or overrules.
+- The data waits for the drawings (GEN-064). The long kinds are proposed for their rooms in
+  `long_objects_plan.json` (`LONG_ADD` of the module: the Toy Shop the shop counter, the
+  Chocolate Shop the praline counter, the Coffee House the coffee bar; the audit's rooms for
+  the rest); the one-square kinds' rooms are in each sheet's Why line.
+- Cutting: the long sheets are `LONG_SHEETS` entries (`service`, `even`) cut by
+  `cut_long_sheet`; the one-square sheets by `cut_shops` in `tool/cut_sheets_round10.py`
+  (`even`, an empty cell skipped). New files only.
+- More objects (a later audit) go in a new entry of `BATCHES` with its own sheets, never into
+  a sheet that has arrived (the module's docstring).

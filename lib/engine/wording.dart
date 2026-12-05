@@ -148,3 +148,15 @@ String markedStep(
   Mode mode = Mode.detective,
   int? lie,
 }) => words.step(c, s, mode, lie);
+
+/// What the card of area [area] of [c] says of the people a rule keeps out
+/// of it (GEN-071): "No reindeer can be here.", "Frosty cannot be here.";
+/// empty when no rule keeps anybody out.
+List<String> barredHereLines(
+  CaseDef c,
+  int area, [
+  Mode mode = Mode.detective,
+]) => <String>[
+  for (final b in c.barred)
+    if (b.areas.contains(area)) words.barredHere(c, b, mode),
+];

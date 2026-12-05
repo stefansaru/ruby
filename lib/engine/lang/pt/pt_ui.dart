@@ -115,6 +115,36 @@ mixin PtUi on WordingBase, PtNames, PtCommon, PtStatements, PtStory, PtHints {
   @override
   String get licensesLabel => 'Licenças';
 
+  /// The About card and the licences page (2026-12-05, agent drafts of the
+  /// owner's English; APP-UX-023, APP-UX-024). Brazil's words; Portugal's
+  /// own where they differ (pt_pt.dart).
+  @override
+  String get aboutLabel => 'Sobre';
+  @override
+  String aboutVersion(String version, String build) =>
+      'Versão $version (compilação $build)';
+  @override
+  String get aboutStudio =>
+      'A Jini Solutions é um pequeno estúdio independente de aplicativos em '
+      'Bucareste, Romênia.';
+  @override
+  String get licencesThanks =>
+      'Este jogo se apoia nos ombros do software de código aberto. '
+      'Agradecemos a todos que o criam e o mantêm.';
+  @override
+  String get licencesSearchHint => 'Pesquisar licenças';
+  @override
+  String get licencesTitleTick => 'Título';
+  @override
+  String get licencesContentTick => 'Conteúdo';
+  @override
+  String get licencesCaseTick => 'Diferenciar maiúsculas';
+  @override
+  String get licencesNothing => 'Nada encontrado.';
+  @override
+  String caseLine(int? number, Tier tier) =>
+      number == null ? tierLabel(tier) : 'Caso $number · ${tierLabel(tier)}';
+
   @override
   String get randomLabel => 'Gerar um caso aleatório';
   @override

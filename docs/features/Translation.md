@@ -151,7 +151,10 @@ for "Mrs. Claus".
 
 ### Case titles
 
-A pack holds "The Curious Armchair": "The", one adjective, a noun. `caseTitle` cuts it
+No screen shows a case's title since 2026-12-05 (owner: "please remove the level titles,
+they are nonsense anyway"; APP-UX-025): the case list shows the number and the find, the
+case bar "Case 12 · Easy" (`caseLine`). The titles stay in the packs and the wording,
+and the review prompts still list them; a lesson's title is still shown. A pack holds "The Curious Armchair": "The", one adjective, a noun. `caseTitle` cuts it
 (`WordingBase.titleParts`) and builds the title from the language's own words
 (`titleFrom`), falling back to the stored title when a part is unknown. The adjectives
 are in `lib/data/title_words.dart` (moved out of the generator on 2026-12-01, order

@@ -196,7 +196,9 @@ void main() {
       await tester.tapAt(Offset(top.center.dx, top.top + 2));
       await tester.pump();
     }
-    expect(find.text(words.caseTitle(second.id, second.title)), findsOneWidget);
+    // The second case's number and level (APP-UX-022 since 2026-12-05).
+    expect(find.text(words.caseLine(2, Tier.tutorial)), findsOneWidget);
+    expect(second.id, endsWith('-002'));
     await solve(tester, second);
     // The last case of a pack has nowhere to go on to.
     expect(find.text('Next case'), findsNothing);

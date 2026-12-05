@@ -60,6 +60,7 @@ in `open` and `solution` lines and never used letters.)
 | `rule` | `rule liar` or `rule notouch` | Case rules (`docs/GameRules.md` section 6). |
 | `area` | `area <code> <name>` | One-character code, then the name (may contain spaces). |
 | `closed` | `closed <code> [<code> ...]` | Optional. The areas whose bare floor holds no piece; an object in them one can be on still holds one (GEN-070, owner 2026-12-04). A Cats case closes its rooms of water (no cat swims, and the find is not in the water); no case of another mode has the line. `writeCase` writes it once, after the `area` lines. |
+| `barred` | `barred <rule> <ids> <code> [<code> ...]` | Optional, at most one per rule. A rule that keeps some people out of some areas (GEN-071, owner 2026-12-05): `<rule>` is `animals` ("Reindeer stay out of houses, shops and halls.") or `outdoors` ("Frosty never goes indoors."), `<ids>` the letters of the people it keeps out, written together (`DCV`), then the areas they may not stand in. Only a Christmas case has it: the reindeer and Frosty of its cast, the rooms indoors not for animals or every room indoors; a rule that keeps nobody out of anything is not written. `writeCase` writes it after the people. *Why a line and not a rule worked out on reading:* the engine reads no place data (GEN-023), so a case text says all its rules itself, as with `closed`; `checkShipped` derives the rules from the data again and refuses a case whose lines differ. |
 | `kind` | `kind <code> sit\|block <name>` | An object kind. The code is one character: a lower-case letter, or a digit in a place that has more than twenty-six kinds (2026-12-01; the parser takes any character, and `.` would read as "no object"). `sit`: a person can be on it. `block`: it makes its square unusable. |
 | `grid` | `grid <name> <rows> <cols>` then one line per row | The name is one word; use `_` for a space (`Ground_Floor`). Sides are 1 to 26. Areas and kinds must be defined above the grid that uses them. |
 | `open` | `open <grid name> <row> <col> N\|E\|S\|W door\|window` | A door or window on that side of that square. Rows and columns count from 1. That side must be a wall: the outline of the grid or the border between two areas. |
@@ -106,6 +107,9 @@ Each with a message and the line number:
 - a door or window on a side that is not a wall;
 - a row or column number that exists on no grid (`row 99`);
 - a `closed` line with no area, an unknown area, or an area closed twice (GEN-070);
+- a `barred` line with no people or no area, an unknown rule, person or area, the silent
+  piece, a person or an area named twice, or a rule given twice (GEN-071); a stated
+  solution that puts somebody where a rule keeps them out;
 - stray words after a clue that takes none (`alone again`, `with B C`) or after a
   person's traits;
 - a clue that names an unknown person, area, kind or grid; a clue relating a person to
@@ -332,7 +336,9 @@ the packs with the change that caused them.
   only between two areas of which one at least is indoors, and never onto water
   (GEN-044, 2026-11-29: a door between the rocks and the sea makes no sense). A window
   is on the outer wall of an indoor area.
-- **Titles** come from the setting (GEN-033, `docs/Settings.md`).
+- **Titles** come from the setting (GEN-033, `docs/Settings.md`). Since 2026-12-05 no
+  screen and no book shows them (owner: "please remove the level titles"; APP-UX-025);
+  the generator still makes them and the packs keep them.
 - **Cases made on request.** `randomConfig(tier, seed)` describes a slot outside the packs;
   `lib/services/random_case.dart` builds it on the device with the same `generateCase`
   (GEN-037). Such a case has an id beginning `random-`, is not stored and gets no tick.

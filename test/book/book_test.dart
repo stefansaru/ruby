@@ -251,7 +251,8 @@ void main() {
         cases.add(<String, Object?>{
           'id': c.id,
           'chapter': chapter,
-          'title': c.title,
+          // No title: the titles left the books on 2026-12-05 (owner;
+          // APP-UX-025).
           'setting': setting.id,
           'tier': tierLabel(tierOfBookCase(c.id, book)),
           'rows': c.grids.first.rows,

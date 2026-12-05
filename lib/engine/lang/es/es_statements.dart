@@ -485,6 +485,31 @@ mixin EsStatements on WordingBase, EsNames, EsCommon {
     if (mode == Mode.cat && c.areas.any((AreaDef a) => a.closed)) {
       out.add('Ningún gato entra en el agua.');
     }
+    // Who is kept out of which areas (GEN-071; owner, 2026-12-05). Agent
+    // draft (TODO 142).
+    for (final b in c.barred) {
+      out.add(barredRule(c, b, mode));
+    }
     return out;
   }
+
+  /// Agent draft (GEN-071, 2026-12-05; TODO 142).
+  @override
+  String barredRule(CaseDef c, Barred rule, Mode mode) => switch (rule.rule) {
+    BarredRule.animals => 'Los renos no entran en casas, tiendas ni salas.',
+    BarredRule.outdoors => <String>[
+      for (final p in rule.people)
+        '${personName(c.people[p])} nunca entra bajo techo.',
+    ].join(' '),
+  };
+
+  /// Agent draft (GEN-071, 2026-12-05; TODO 142).
+  @override
+  String barredHere(CaseDef c, Barred rule, Mode mode) => switch (rule.rule) {
+    BarredRule.animals => 'Ningún reno puede estar aquí.',
+    BarredRule.outdoors => <String>[
+      for (final p in rule.people)
+        '${personName(c.people[p])} no puede estar aquí.',
+    ].join(' '),
+  };
 }

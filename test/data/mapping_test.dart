@@ -77,7 +77,9 @@ void main() {
       // boat on any deck"): the lifeboat is gone; a rope and an anchor stand
       // on the open decks instead.
       expect(areasOf('lifeboat'), isEmpty);
-      expect(areasOf('rope coil'), <String>{'Deck', 'Bow'});
+      // The Pier has the rope coil and the barrel for an indoor chair and
+      // table since the room audit (owner, 2026-12-05, "Approve all").
+      expect(areasOf('rope coil'), <String>{'Deck', 'Bow', 'Pier'});
       expect(areasOf('anchor winch'), <String>{'Deck', 'Bow'});
       expect(areasOf('car'), <String>{'Garage', 'Street'});
       // A campfire also burns in the Cave (the room audit, 2026-12-01).
@@ -158,10 +160,14 @@ void main() {
       // The counter's drawing has a till: a shop or cafe counter, not a
       // kitchen worktop (owner, 2026-12-02). Kitchens, the Galley and the
       // Pantry keep the corner counter (a sink and pans).
+      // Since 2026-12-05 the drawn bar counter stands in the Bar and the
+      // Inn, and the Dining Cars keep only it (room audit, owner "Approve
+      // all"); the Chocolate Shop and the Coffee House lost the bread
+      // counter (owner, problems 82 to 84).
       expect(rooms('counter'), <String>{
-        'Cafe', 'Canteen', 'Dining Car', 'Bar', 'Bakery', 'Inn', //
-        'Chocolate Shop', 'Coffee House', 'Bistro', 'Cafe Room', //
+        'Cafe', 'Canteen', 'Bakery', 'Bistro', 'Cafe Room', //
       });
+      expect(rooms('bar counter'), <String>{'Dining Car', 'Bar', 'Inn'});
       expect(
         rooms('corner counter'),
         containsAll(<String>['Kitchen', 'Galley', 'Pantry']),
@@ -175,12 +181,18 @@ void main() {
       // (input/new14), stands where things are handed over a counter: the
       // Bank shows one. The hotel Lobby had it for a reception desk until
       // one was drawn (2026-12-03, input/new17; TODO 189).
-      expect(rooms('reception desk'), <String>{'Lobby'});
+      // The Bank and the Town Hall have it since the room audit of
+      // 2026-12-05 (owner, "Approve all"): the service counter is a
+      // post-office counter with parcels.
+      expect(rooms('reception desk'), <String>{'Lobby', 'Bank', 'Town Hall'});
       expect(rooms('service counter'), <String>{
-        'Bank', 'Shop', 'Gift Shop', 'Mail Room', 'Post Office', //
+        'Shop', 'Gift Shop', 'Mail Room', 'Post Office', //
         // The places of 2026-12-02, re-audited (places spec 2.4).
         'Bookshop', 'Department Store', 'Rental Hut', 'Station Hall', //
-        'Town Hall', 'Toy Shop', //
+        'Toy Shop', //
+        // In place of the bread counter until their own drawings come
+        // (owner, 2026-12-05, problems 82 to 84).
+        'Chocolate Shop', 'Coffee House', //
       });
       expect(rooms('bookshelf'), containsAll(<String>['Library', 'Hall']));
       expect(rooms('kitchen worktop'), <String>{'Kitchen', 'Galley'});

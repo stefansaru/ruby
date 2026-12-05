@@ -78,14 +78,16 @@ void main() {
     expect(find.text('Very easy'), findsOneWidget);
     expect(find.text('Expert'), findsOneWidget);
     final first = parseCase(casePacks['tutorial']!.first);
-    await tester.tap(find.text(first.title));
+    await tester.tap(find.byKey(ValueKey<String>(first.id)));
     await tester.pumpAndSettle();
     expect(find.byType(CaseGrid), findsOneWidget);
     // The silent piece's card: a thing was stolen (GEN-059).
     expect(find.textContaining('The stolen '), findsOneWidget);
   });
 
-  testWidgets('a solved case shows a green tick in the list', (tester) async {
+  testWidgets('APP-UX-025 a solved case shows its find in the list, the '
+      'green tick only while the art is not loaded; an unsolved one nothing '
+      'at its end', (tester) async {
     final first = parseCase(casePacks['tutorial']!.first);
     await tester.pumpWidget(const DetectiveSudokuApp());
     await tester.pumpAndSettle();
@@ -94,6 +96,11 @@ void main() {
     await tester.tap(find.text('Very easy'));
     await tester.pumpAndSettle();
     expect(find.byIcon(Icons.check_circle), findsNothing);
+    expect(find.byIcon(Icons.chevron_right), findsNothing);
+    final row = tester.widget<ListTile>(
+      find.byKey(ValueKey<String>(first.id)),
+    );
+    expect(row.trailing, isNull);
     Progress.markSolved(first.id);
     await tester.pump();
     final tick = tester.widget<Icon>(find.byIcon(Icons.check_circle));
@@ -124,7 +131,7 @@ void main() {
     expect(Progress.mode.value, Mode.cat);
     // The Cats door has its own cases since 2026-12-02 (GEN-061).
     final first = parseCase(catPacks['tutorial']!.first);
-    await tester.tap(find.text(first.title));
+    await tester.tap(find.byKey(ValueKey<String>(first.id)));
     await tester.pumpAndSettle();
     expect(find.textContaining('The hidden mouse'), findsOneWidget);
     expect(find.textContaining('murderer'), findsNothing);
@@ -208,7 +215,7 @@ void main() {
     await tester.pumpAndSettle();
 
     final c = parseCase(christmasPackCases.first);
-    await tester.tap(find.text(c.title));
+    await tester.tap(find.byKey(ValueKey<String>(c.id)));
     await tester.pumpAndSettle();
     final lost = lostName(c.lost!);
     expect(find.textContaining('The lost $lost'), findsOneWidget);
@@ -288,8 +295,10 @@ void main() {
       await tester.tapAt(Offset(top.center.dx, top.top + 2));
       await tester.pump();
     }
-    // Its piece and, since 2026-12-03 (GEN-033), its title "The ... Wallet".
-    expect(find.textContaining('Wallet'), findsNWidgets(2));
+    // Its piece; the bar's line says its number and level, no title since
+    // 2026-12-05 (owner; APP-UX-025).
+    expect(find.textContaining('Wallet'), findsOneWidget);
+    expect(find.text('Case 2 · Very easy'), findsOneWidget);
     expect(find.textContaining(c.people[c.silent].name), findsNothing);
     for (var p = 0; p < c.people.length; p++) {
       await tapPerson(tester, c.people[p].id);

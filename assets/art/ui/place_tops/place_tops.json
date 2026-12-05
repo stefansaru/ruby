@@ -43,6 +43,10 @@
     "width": 768,
     "height": 102
   },
+  "grandma": {
+    "width": 768,
+    "height": 100
+  },
   "home": {
     "width": 768,
     "height": 96
@@ -75,6 +79,10 @@
     "width": 768,
     "height": 99
   },
+  "school_xmas": {
+    "width": 768,
+    "height": 97
+  },
   "ship": {
     "width": 768,
     "height": 75
@@ -82,6 +90,10 @@
   "ski": {
     "width": 768,
     "height": 102
+  },
+  "snowtrain": {
+    "width": 768,
+    "height": 116
   },
   "stable": {
     "width": 768,
@@ -98,6 +110,10 @@
   "wintercity": {
     "width": 768,
     "height": 102
+  },
+  "winterpark": {
+    "width": 768,
+    "height": 95
   },
   "wintertown": {
     "width": 768,

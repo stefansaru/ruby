@@ -3,6 +3,7 @@
 //
 // Set RUBY_SHOTS to a folder to have the drawn cases saved there as PNGs.
 import 'dart:io';
+import 'dart:math' as math;
 import 'dart:ui' as ui;
 
 import 'package:flutter/material.dart';
@@ -160,7 +161,9 @@ void main() {
 
   test('pubspec.yaml ships every folder of drawings', () {
     final pubspec = File('pubspec.yaml').readAsStringSync();
-    for (final folder in Directory('assets/art').listSync()) {
+    // Folders only: assets/art/sizes.json, the manifest of tool/normalise_art.py
+    // (2026-12-05), is the tools' and is not shipped.
+    for (final folder in Directory('assets/art').listSync().whereType<Directory>()) {
       final name = folder.uri.pathSegments.lastWhere((String s) => s != '');
       expect(pubspec, contains('- assets/art/$name/'), reason: name);
     }
@@ -381,10 +384,13 @@ void main() {
     await tester.runAsync(() async {
       // The drawn part of the token is wider than it is tall.
       final pixels = await pixelsOf('assets/art/people/victim.png');
-      var (left, right, top, bottom) = (128, 0, 128, 0);
-      for (var i = 0; i < 128 * 128; i++) {
+      // A one-square drawing at its own resolution (80 a square since
+      // tool/normalise_art.py was run, 2026-12-05; 128 until then): square.
+      final side = math.sqrt(pixels.length ~/ 4).round();
+      var (left, right, top, bottom) = (side, 0, side, 0);
+      for (var i = 0; i < side * side; i++) {
         if (pixels[i * 4 + 3] < 40) continue;
-        final (x, y) = (i % 128, i ~/ 128);
+        final (x, y) = (i % side, i ~/ side);
         if (x < left) left = x;
         if (x > right) right = x;
         if (y < top) top = y;
@@ -446,8 +452,10 @@ void main() {
         expect(head.distinct, isTrue);
         expect(head.silent, isFalse);
         expect(head.turns, 0);
-        expect(head.image!.width, 128);
-        expect(head.image!.height, 128);
+        // One square at its own resolution (tool/normalise_art.py), drawn
+        // whole into the piece's tile whatever its pixels.
+        expect(head.image!.width, head.image!.height);
+        expect(head.image!.width, inInclusiveRange(16, 128));
         // Letters: no picture at all.
         expect(pieceOf(art, anna, mode, ruby, heads: false).image, isNull);
         // Without art a head cannot be shown: the letter is.
@@ -1250,6 +1258,39 @@ void main() {
         });
       }
     }
+  });
+
+  testWidgets('APP-UX-019 every drawing of the grid is stored at its own '
+      'resolution: whole squares of one pixel size, 16 to 128 a square', (
+    WidgetTester tester,
+  ) async {
+    // tool/normalise_art.py (owner, 2026-12-04: "decrease sprite size"):
+    // a drawing finer than 80 art pixels a square is brought to 80, a
+    // coarser one is kept on its own grid; the game draws each whole into
+    // its rectangle, so only the shape matters: a one-square drawing is
+    // square, a long one two or three squares by one.
+    await tester.runAsync(() async {
+      for (final folder in <String>[
+        'objects', 'wide', 'floors', 'things', 'people', 'cats', 'christmas',
+        'people_heads', 'cats_heads', 'christmas_heads', 'overlays',
+      ]) {
+        for (final f in Directory('assets/art/$folder').listSync()) {
+          if (!f.path.endsWith('.png')) continue;
+          final image = await imageOf(f.path);
+          final (w, h) = (image.width, image.height);
+          final side = math.min(w, h);
+          final long = math.max(w, h);
+          expect(long % side, 0, reason: '${f.path}: $w x $h');
+          expect(long ~/ side, folder == 'wide' ? inInclusiveRange(1, 3) : 1,
+              reason: '${f.path}: $w x $h');
+          // A square file under wide/ is an L of 2 x 2 squares (docs/Art.md
+          // section 7): two squares to a side (2026-12-05, the run).
+          final squares = folder == 'wide' && w == h ? 2 : 1;
+          expect(side % squares, 0, reason: '${f.path}: $w x $h');
+          expect(side ~/ squares, inInclusiveRange(16, 128), reason: f.path);
+        }
+      }
+    });
   });
 }
 

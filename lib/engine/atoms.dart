@@ -79,6 +79,15 @@ class Atoms {
     if (!rules) return;
     final n = c.people.length;
     others.add(OthersAtom(c.silent, _allBut(c.silent), 1, silentRule));
+    // The rules that keep some people out of some areas (GEN-071): a
+    // piece about one person each, cited by the rule's own index.
+    for (var i = 0; i < c.barred.length; i++) {
+      final b = c.barred[i];
+      final out = Not(InArea(b.areas.toSet()));
+      for (final p in b.people) {
+        unary.add(UnaryAtom(p, out, barredRuleIndex(i)));
+      }
+    }
     if (c.noTouch) {
       for (var p = 0; p < n; p++) {
         for (var q = p + 1; q < n; q++) {

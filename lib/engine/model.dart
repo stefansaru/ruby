@@ -78,6 +78,46 @@ class AreaDef {
   final bool closed;
 }
 
+/// What a rule that keeps some of the cast out of some areas says
+/// (GEN-071; owner, 2026-12-05: "I would like reindeer to not be inside
+/// people buildings/house/cafe but they can be inside barn, etc.. Similar
+/// to the snowman Frosty, which can't be inside the house at all.").
+/// The case text names it by [name] (docs/Levels.md); the wording says it.
+enum BarredRule {
+  /// Animals stay out of the buildings of people: out of every area
+  /// indoors but a barn, a shed, a garage, a boat house or a luggage car
+  /// ("Reindeer stay out of houses, shops and halls.").
+  animals,
+
+  /// Never indoors ("Frosty never goes indoors.").
+  outdoors,
+}
+
+/// A rule of a case that keeps [people] out of [areas] (GEN-071): no one
+/// of them stands on any square of those areas. It is a rule of the case
+/// like the no-touch rule, written in the case text as a `barred` line,
+/// read by both solvers (as a piece about one person, `Atoms`), by the
+/// hint (which names it) and by [CaseDef.check].
+class Barred {
+  const Barred(this.rule, this.people, this.areas);
+  final BarredRule rule;
+
+  /// The people it keeps out, by index, in the order of the case.
+  final List<int> people;
+
+  /// The areas they are kept out of, by index, in order.
+  final List<int> areas;
+}
+
+/// The clue index a step of the solver gives the rule `c.barred[i]`
+/// (GEN-071): -3 for the first, -4 for the second. The two rules that
+/// are not clues have -1 and -2 (`silentRule`, `noTouchRule`).
+int barredRuleIndex(int i) => -3 - i;
+
+/// The rule of `c.barred` a clue index [index] stands for, or -1 when
+/// it stands for none ([barredRuleIndex]).
+int barredOfIndex(int index) => index <= -3 ? -3 - index : -1;
+
 /// One usable square. Squares cut out of an irregular grid do not exist.
 class Cell {
   const Cell({
@@ -213,6 +253,7 @@ class CaseDef {
     this.noTouch = false,
     this.lost,
     this.solution,
+    this.barred = const <Barred>[],
   }) {
     _neighbor = List<List<int>>.generate(cells.length, (int i) {
       final c = cells[i];
@@ -255,6 +296,43 @@ class CaseDef {
 
   /// Person index to cell index.
   final List<int>? solution;
+
+  /// The rules that keep some people out of some areas (GEN-071): in a
+  /// Christmas case, the reindeer out of the buildings of people and
+  /// Frosty out of every area indoors. Empty in every other case.
+  final List<Barred> barred;
+
+  /// For each person, the areas a rule of [barred] keeps them out of.
+  late final List<Set<int>> _barredAreas = () {
+    final out = List<Set<int>>.generate(people.length, (_) => <int>{});
+    for (final b in barred) {
+      for (final p in b.people) {
+        out[p].addAll(b.areas);
+      }
+    }
+    return out;
+  }();
+
+  /// True when a rule of the case keeps [person] out of the area of
+  /// [cell] (GEN-071).
+  bool barredFrom(int person, int cell) =>
+      _barredAreas[person].contains(cells[cell].area);
+
+  /// The rule of [barred] that keeps [person] out of [area], by index,
+  /// or -1 when none does.
+  int barredRuleOf(int person, int area) {
+    for (var i = 0; i < barred.length; i++) {
+      if (barred[i].people.contains(person) && barred[i].areas.contains(area)) {
+        return i;
+      }
+    }
+    return -1;
+  }
+
+  /// Whether [person] may stand on [cell]: a square a piece can be on
+  /// ([canOccupy]) in an area no rule keeps them out of (GEN-071).
+  bool canStand(int person, int cell) =>
+      canOccupy(cell) && !barredFrom(person, cell);
 
   late final List<List<int>> _neighbor;
 
@@ -302,6 +380,7 @@ class CaseDef {
     String? id,
     String? title,
     List<AreaDef>? areas,
+    List<Barred>? barred,
   }) => CaseDef(
     id: id ?? this.id,
     title: title ?? this.title,
@@ -318,6 +397,7 @@ class CaseDef {
     noTouch: noTouch ?? this.noTouch,
     lost: lost,
     solution: solution ?? this.solution,
+    barred: barred ?? this.barred,
   );
 
   /// The square on [side] of [cell], or -1 at the outline.
@@ -405,6 +485,9 @@ class CaseDef {
     checkPlacement(pos);
     for (var p = 0; p < people.length; p++) {
       if (!canOccupy(pos[p])) return '${people[p].name} is on a blocked square';
+      if (barredFrom(p, pos[p])) {
+        return '${people[p].name} is in an area a rule keeps them out of';
+      }
       for (var q = 0; q < p; q++) {
         if (conflict(pos[p], pos[q])) {
           return '${people[p].name} and ${people[q].name} share a line';

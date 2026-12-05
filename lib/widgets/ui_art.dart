@@ -37,6 +37,9 @@ abstract final class UiArt {
   static const String magnifier = 'magnifier';
 
   /// The icons of the bars, the menu, the cards and the hint.
+  /// The About entry of the menu (APP-UX-023, 2026-12-05): not drawn yet,
+  /// so Material's "i" in a circle stands in.
+  static const String about = 'icon_about';
   static const String back = 'icon_back';
   static const String close = 'icon_close';
   static const String dice = 'icon_dice';

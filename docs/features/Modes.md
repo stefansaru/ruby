@@ -111,6 +111,24 @@ three modes, use only objects that block or hold in every mode, and no lesson ha
 crate and barrel; lesson 02's Sea is the Dunes, lesson 08's Pool the Bar). Detective and
 Christmas are unchanged: their people may still stand in the water (not ruled).
 
+**Since 2026-12-05 Christmas has rules of its own on where the cast may stand** (GEN-071;
+owner: "let's make christmas mode special too, like we did the cat mode ... I would like
+reindeer to not be inside people buildings/house/cafe but they can be inside barn, etc..
+Similar to the snowman Frosty, which can't be inside the house at all."). Rulings the same
+day: the reindeer "Animal places only" (outdoors always; indoors only in the rooms marked
+`AreaSpec.animals`: the Stable's Stalls, Hay Loft, Tack Room and Sleigh Shed, Grandma's
+Garage, the Boat House, the Luggage Car); Frosty "Never indoors"; shown as "Rule line +
+area mark". The rules are per person (`CastMember.stays`), written in the case text as
+`barred` lines (docs/Levels.md), and read by both solvers, the hint (a step that uses a
+rule says it) and the check of a case. The lines, approved in English: "Reindeer stay out
+of houses, shops and halls.", "Frosty never goes indoors."; an area's card: "No reindeer
+can be here." / "Frosty cannot be here." (`Wording.barredHere`, `barredHereLines`; the
+card itself and a mark on the grid are the screens' to draw, TODO). A Christmas case of
+the pack shows a rule in 522 of 600 cases (478 the reindeer's, 246 Frosty's; measured
+2026-12-05). Frosty is passed over
+for a scene where every room is indoors (the Snow Train). The lessons carry no rule:
+lesson 10, told at Christmas, puts Frosty in the Home's Hall (indoors; for the owner).
+
 ### Who is counted, in each story (owner, 2026-12-01, every language)
 
 Until the evening of 2026-12-01 every story said "person", "man" and "woman". The owner
@@ -330,7 +348,8 @@ what is lost changes from case to case; always in the menu, not only in December
 list and in a case, where it stands after Hint and Start again
 (`lib/screens/app_menu.dart`). Its entries: Heads, Letters and the checked entry Grid
 numbers; the checked entries Sound and Vibration (APP-UX-018); then Language (with the flag of the
-language in use), Glossary and Licences. All 27 sound files are in the game since
+language in use), Glossary, Licences and, since 2026-12-05, About (owner; APP-UX-023: a card with the
+game's name, its version and build, the studio's line and a link to jini.solutions). All 27 sound files are in the game since
 2026-12-03 (`docs/Sound.md`).
 
 **Grid numbers** (owner, the night of 2026-12-01; APP-UX-010) shows or hides the numbers
@@ -346,8 +365,11 @@ its wide spaces a little closer (`themeFor` in `lib/screens/app_theme.dart` (in 
 so a long area name is first set narrower and only then shrunk
 (`lib/widgets/case_grid.dart`). There is no "Font" entry: the choice between the device's
 font and two pixel fonts lasted from the evening to the night of 2026-12-01
-(`docs/History.md`). **Licences** opens Flutter's licence page, which lists every package
-in the build and the four fonts (`docs/Licences.md`).
+(`docs/History.md`). **Licences** opens the game's own licence page since 2026-12-05
+(owner: a search with the ticks Title, Content and Case sensitive, the thanks line, and
+without the game's name and "Powered by Flutter"; APP-UX-024), which lists every package
+in the build and the four fonts (`docs/Licences.md`). Until that day it opened Flutter's
+own page (`showLicensePage`).
 *Why the same in both places:* the owner asked for it. "How to play" is not in it: the
 menu "should not contain the How to play" (owner), and the Tutorial tab teaches the game.
 "Language" (built 2026-12-01, evening) opens a list of the languages on offer, each with

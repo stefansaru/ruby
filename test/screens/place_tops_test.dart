@@ -33,16 +33,11 @@ import 'package:ruby/widgets/ui_art.dart';
 import '../support/fonts.dart';
 import '../support/taps.dart';
 
-/// The strips refused on 2026-12-04 (input/new23, docs/Art.md 12.43b: the
-/// sheet place_tops_christmas_3 came with a green band painted behind its
-/// motifs and glows round its lamps) and asked again: their places keep the
-/// mode's top until a second try is cut.
-const Set<String> refused = <String>{
-  'grandma',
-  'snowtrain',
-  'winterpark',
-  'school_xmas',
-};
+/// Strips refused and asked again: their places keep the mode's top until a
+/// new try is cut. Empty since 2026-12-05: the third try of
+/// place_tops_christmas_3 (input/new25, docs/Art.md 12.46) gave grandma,
+/// snowtrain, winterpark and school_xmas their strips.
+const Set<String> refused = <String>{};
 
 /// Every place of the three packs once (the five the cats share are in
 /// [settings]).
@@ -188,7 +183,7 @@ void main() {
           expect(
             find.descendant(
               of: toast,
-              matching: find.text(words.caseTitle(c.id, c.title)),
+              matching: find.text(caseBarLine(c, 0, lesson: false)),
             ),
             findsOneWidget,
           );
@@ -216,22 +211,17 @@ void main() {
       tester.view.physicalSize = const Size(360, 780);
       tester.view.devicePixelRatio = 1;
       addTearDown(tester.view.reset);
-      await openCase(tester, Mode.christmas, caseIn(Mode.christmas, 'grandma'));
-      expect(placeTop, findsNothing);
-      expect(
-        find.byKey(const ValueKey<String>('bar-ornaments')),
-        findsOneWidget,
-      );
-      // The bar is as tall as the mode's band makes it.
+      // Since 2026-12-05 every place of the packs has its strip, so the
+      // fallback is checked on a place id that has none.
+      expect(placeTopOf(Art.loaded.value, 'no_such_place'), isNull);
       final look = lookFor(Mode.christmas, Art.loaded.value);
+      // No strip: the bar keeps the mode's own look, band and all.
+      final bar = caseBarLook(look, null, 360);
+      expect(bar.band, look.band);
       expect(
-        tester
-            .getRect(find.byKey(const ValueKey<String>('case-bar-top')))
-            .height,
-        moreOrLessEquals(
-          PixelAppBar(look: look).preferredSize.height,
-          epsilon: 0.01,
-        ),
+        PixelAppBar(look: bar).preferredSize.height,
+        moreOrLessEquals(PixelAppBar(look: look).preferredSize.height,
+            epsilon: 0.01),
       );
     });
   });

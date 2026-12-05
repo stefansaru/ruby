@@ -497,6 +497,18 @@ Map<String, String Function(Wording)> get screenWords =>
       'hintLastButton': (Wording w) => w.hintLastButton,
       'hintPreviousButton': (Wording w) => w.hintPreviousButton,
       'licensesLabel': (Wording w) => w.licensesLabel,
+      'aboutLabel': (Wording w) => w.aboutLabel,
+      'aboutVersion': (Wording w) => w.aboutVersion('1.0.0', '12'),
+      'aboutStudio': (Wording w) => w.aboutStudio,
+      'licencesThanks': (Wording w) => w.licencesThanks,
+      'licencesSearchHint': (Wording w) => w.licencesSearchHint,
+      'licencesTitleTick': (Wording w) => w.licencesTitleTick,
+      'licencesContentTick': (Wording w) => w.licencesContentTick,
+      'licencesCaseTick': (Wording w) => w.licencesCaseTick,
+      'licencesNothing': (Wording w) => w.licencesNothing,
+      'caseLine 12, easy': (Wording w) => w.caseLine(12, Tier.easy),
+      for (final tier in Tier.values)
+        'caseLine ${tier.name}': (Wording w) => w.caseLine(null, tier),
       'glossaryLabel': (Wording w) => w.glossaryLabel,
       'randomLabel': (Wording w) => w.randomLabel,
       'randomMaking': (Wording w) => w.randomMaking,
@@ -1014,6 +1026,36 @@ List<Saying> catalogue() {
         (Wording w) => w.rules(c, Mode.cat).map(w.ruleLine).join('\n'),
       ),
     );
+  }
+  // The rules that keep the reindeer and Frosty out of rooms indoors
+  // (GEN-071; owner, 2026-12-05), as rule lines and on an area's card.
+  {
+    final c = catalogueCase(two: false, lost: 'star').copyWith(
+      barred: const <Barred>[
+        Barred(BarredRule.animals, <int>[0], <int>[0]),
+        Barred(BarredRule.outdoors, <int>[1], <int>[0]),
+      ],
+    );
+    out
+      ..add(
+        Saying(
+          'case',
+          'the rules of a case',
+          'reindeer and Frosty kept out; christmas',
+          (Wording w) =>
+              w.rules(c, Mode.christmas).map(w.ruleLine).join('\n'),
+        ),
+      )
+      ..add(
+        Saying(
+          'case',
+          "an area's card",
+          'reindeer and Frosty kept out; christmas',
+          (Wording w) => <String>[
+            for (final b in c.barred) w.barredHere(c, b, Mode.christmas),
+          ].join('\n'),
+        ),
+      );
   }
   for (final text in <String>[_wideCase, _tallCase, _twoWideCase]) {
     final c = parseCase(text);

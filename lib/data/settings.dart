@@ -15,8 +15,17 @@ class AreaSpec {
     this.grid,
     this.namesGrid = false,
     this.awaits = '',
+    this.animals = false,
   });
   final String name;
+
+  /// A room indoors where an animal may be: a stall, a hay loft, a shed, a
+  /// garage, a boat house, a luggage car (GEN-071; owner, 2026-12-05:
+  /// "I would like reindeer to not be inside people buildings/house/cafe
+  /// but they can be inside barn, etc."; ruling "Animal places only").
+  /// The reindeer of a Christmas case may stand in it and outdoors, and
+  /// nowhere else. Read only where the cast has an animal (Christmas).
+  final bool animals;
 
   /// The codes of the kinds this area will list once they are drawn
   /// (GEN-064; owner, 2026-12-02: the new kinds "must not enter packs until
@@ -243,6 +252,28 @@ bool spansWater(
   if ((dr != 0) == (dk != 0)) return false;
   return land(r0 - dr, k0 - dk) && land(r1 + dr, k1 + dk);
 }
+
+/// Furniture that comes in groups (GEN-072; owner, 2026-12-05, problem 81:
+/// three tables in the Cafe; "I would like the room to be more visually
+/// varied and more naturally looking"; ruling "Furniture groups"): a
+/// table gets a chair or a stool beside it, a desk a chair, a sofa a rug
+/// or an armchair. The key is the kind that heads the group, the value the
+/// kinds of one square that may stand beside it, in order. Where a room
+/// lists the head and one of its partners, the head is laid only with a
+/// partner on a free square beside it (orthogonally, in the same room);
+/// with no room for one the head is not laid. A room that lists none of
+/// the partners lays the head as before. The long table, the corner desk
+/// and the long and corner sofas are the same furniture (agent reading of
+/// the ruling, 2026-12-05).
+const Map<String, List<String>> furnitureGroups = <String, List<String>>{
+  'table': <String>['chair', 'stool'],
+  'long table': <String>['chair', 'stool'],
+  'desk': <String>['chair'],
+  'corner desk': <String>['chair'],
+  'sofa': <String>['rug', 'armchair'],
+  'long sofa': <String>['rug', 'armchair'],
+  'corner sofa': <String>['rug', 'armchair'],
+};
 
 /// The smallest room of water there is (GEN-055; owner, 2026-12-02: "water
 /// rooms at least 4 squares"). A Pool or a Lake of two squares reads as a
@@ -484,7 +515,10 @@ const List<SettingDef> settings = <SettingDef>[
     <AreaSpec>[
       AreaSpec('Sand', 'wdupisvj', indoor: false),
       AreaSpec('Sea', 'bkeamsqjx', indoor: false),
-      AreaSpec('Pier', 'ctlhf', indoor: false),
+      // The indoor dining chair and side table left the Pier for the rope
+      // coil and the barrel drawn for the Ship (room audit, owner
+      // 2026-12-05, "Approve all").
+      AreaSpec('Pier', '01lhf', indoor: false),
       AreaSpec('Cafe', 'ctnroh', must: 'tonr'),
       AreaSpec('Dunes', 'wpkfiyz', must: 'y', indoor: false),
       AreaSpec('Rocks', 'kwixg', must: 'kx', indoor: false),
@@ -516,6 +550,9 @@ const List<SettingDef> settings = <SettingDef>[
       KindSpec('y', 'dune', sit: false),
       KindSpec('g', 'rock pool', sit: false, shape: Shape.two),
       KindSpec('z', 'beach grass', sit: false, shape: Shape.two),
+      // The Ship's drawings, on the Pier since 2026-12-05 (room audit).
+      KindSpec('0', 'rope coil', sit: true),
+      KindSpec('1', 'barrel', sit: false),
     ],
     <String>[
       'Sandcastle',
@@ -592,10 +629,13 @@ const List<SettingDef> settings = <SettingDef>[
     <String>['Old Town', 'New Town'],
     <AreaSpec>[
       AreaSpec('Street', 'amilufh', must: 'aum', indoor: false),
-      AreaSpec('Shop', 'stbdylq', must: 'syd'),
+      // No park bench in a shop; the Bank's must is the reception desk,
+      // not the post-office counter (room audit, owner 2026-12-05,
+      // "Approve all").
+      AreaSpec('Shop', 'stbdyq', must: 'syd'),
       AreaSpec('Cafe', 'tckroj', must: 'tokr'),
       AreaSpec('Square', 'nmeihlwju', indoor: false),
-      AreaSpec('Bank', 'tclgq', must: 'q'),
+      AreaSpec('Bank', 'tclgv', must: 'v'),
       AreaSpec('Park', 'neimhlwpf', must: 'ehw', indoor: false),
     ],
     <KindSpec>[
@@ -622,6 +662,8 @@ const List<SettingDef> settings = <SettingDef>[
       KindSpec('j', 'corner bench', sit: true, shape: Shape.ell),
       KindSpec('w', 'flower bed', sit: false, shape: Shape.ell),
       KindSpec('q', 'service counter', sit: false, shape: Shape.two),
+      // Drawn for the Lobby (2026-12-03); in the Bank since 2026-12-05.
+      KindSpec('v', 'reception desk', sit: false, shape: Shape.two),
     ],
     <String>[
       'Taxi',
@@ -760,26 +802,26 @@ const List<SettingDef> settings = <SettingDef>[
     // since the same day (problem 66): its control desk is its must, the
     // stove, the log pile and the coal heap left it ([trainKinds]).
     <AreaSpec>[
-      AreaSpec('Engine', 'cpimq', must: 'i', grid: 0),
+      // The room audit of 2026-12-05 (owner, "Approve all"): no crate in
+      // the modern cab; no wooden corner bench in any car (problems 52 and
+      // 60), the Dining Car without the bakery counter and the kitchen L
+      // and with the seat pair table; the Luggage Car without the coat
+      // rail and the trunk (the trunk stack carries the look).
+      AreaSpec('Engine', 'cpiq', must: 'i', grid: 0),
       AreaSpec('First Class', 'ctlhyz', must: 'cy'),
-      AreaSpec('Second Class', 'cljyz', must: 'cjy'),
-      AreaSpec('Dining Car', 'ctugejrbf', must: 'tgr'),
+      AreaSpec('Second Class', 'clyz', must: 'cy'),
+      AreaSpec('Dining Car', 'ctgyrbf', must: 'tgr'),
       AreaSpec('Sleeper', 'xlwz', must: 'x'),
-      AreaSpec('Luggage Car', 'klhdzan', must: 'klz'),
+      AreaSpec('Luggage Car', 'ldzan', must: 'lz'),
     ],
     <KindSpec>[
       KindSpec('c', 'seat', sit: true),
       KindSpec('t', 'table', sit: false),
-      KindSpec('k', 'trunk', sit: false),
       KindSpec('l', 'suitcase', sit: false),
-      KindSpec('u', 'counter', sit: false, shape: Shape.two),
       KindSpec('g', 'long table', sit: false, shape: Shape.two),
-      KindSpec('e', 'corner counter', sit: false, shape: Shape.ell),
       KindSpec('w', 'wardrobe', sit: false, shape: Shape.two),
       KindSpec('d', 'ladder', sit: false, shape: Shape.three),
       KindSpec('h', 'clothes rack', sit: false, shape: Shape.two),
-      KindSpec('j', 'corner bench', sit: true, shape: Shape.ell),
-      KindSpec('m', 'crate', sit: false),
       ...trainKinds,
     ],
     <String>[
@@ -807,12 +849,14 @@ const List<SettingDef> settings = <SettingDef>[
       // deck"): the lifeboat left the Deck and the Bow and the ship; the
       // rope and the anchor (drawn on objects_deck, docs/Art.md 12.42, 12.43)
       // stand there instead.
-      AreaSpec('Deck', 'clknhpa', indoor: false, grid: 0),
+      // No indoor dining chair on the open deck (room audit, owner
+      // 2026-12-05; a deckchair waits for its drawing).
+      AreaSpec('Deck', 'lknhpa', indoor: false, grid: 0),
       AreaSpec('Bridge', 'ctsnh', grid: 0),
       AreaSpec('Cabin', 'brctwsd', must: 'b', grid: 1),
       AreaSpec('Galley', 'tlceghi', must: 'ei', grid: 1),
       AreaSpec('Hold', 'klfjm', must: 'kl', grid: 1),
-      AreaSpec('Bow', 'clnhpa', indoor: false, grid: 0),
+      AreaSpec('Bow', 'lnhpa', indoor: false, grid: 0),
     ],
     <KindSpec>[
       KindSpec('c', 'chair', sit: true),
@@ -859,7 +903,10 @@ const List<SettingDef> settings = <SettingDef>[
     'Camp',
     <String>['Lakeside', 'Hillside'],
     <AreaSpec>[
-      AreaSpec('Fire Ring', 'flkcumip', must: 'f', indoor: false),
+      // No indoor dining chair at the campfire (room audit, owner
+      // 2026-12-05; the Tents and the Field keep theirs until a camp chair
+      // is drawn).
+      AreaSpec('Fire Ring', 'flkumip', must: 'f', indoor: false),
       AreaSpec('Tents', 'ncpim', must: 'n', indoor: false),
       AreaSpec('Lake', 'bkahjswx', indoor: false, grid: 0, namesGrid: true),
       AreaSpec('Woods', 'elkmidy', must: 'ey', indoor: false),
@@ -919,7 +966,9 @@ const List<SettingDef> settings = <SettingDef>[
       AreaSpec('Lobby', 'opcflja3', grid: 0),
       AreaSpec('Suite', 'bcpwqa', must: 'b', grid: 1),
       AreaSpec('Attic', 'bctwoa', must: 'b', grid: 1),
-      AreaSpec('Bar', 'ctokljmr', must: 'kr'),
+      // The bar counter in place of the bakery counter and the kitchen L
+      // (room audit, owner 2026-12-05, "Approve all").
+      AreaSpec('Bar', 'cto4ljm', must: '4'),
       AreaSpec('Pool', 'svuz2', must: 'svu', indoor: false, grid: 0),
       AreaSpec('Kitchen', 'tcrnx0', must: 'r0', grid: 0),
       AreaSpec('Garden', 'epchygi1', must: 'e1phy', indoor: false, grid: 0),
@@ -931,7 +980,6 @@ const List<SettingDef> settings = <SettingDef>[
       KindSpec('t', 'table', sit: false),
       KindSpec('p', 'plant', sit: false),
       KindSpec('e', 'tree', sit: false),
-      KindSpec('k', 'counter', sit: false, shape: Shape.two),
       KindSpec('r', 'corner counter', sit: false, shape: Shape.ell),
       KindSpec('f', 'corner sofa', sit: true, shape: Shape.ell),
       KindSpec('h', 'hedge', sit: false, shape: Shape.two, also: Shape.ell),
@@ -956,6 +1004,8 @@ const List<SettingDef> settings = <SettingDef>[
       // Drawn on 2026-12-03 (input/new17), in place of the service counter
       // the Lobby had until then (TODO 189).
       KindSpec('3', 'reception desk', sit: false, shape: Shape.two),
+      // Drawn for the Dining Car; in the Bar since 2026-12-05.
+      KindSpec('4', 'bar counter', sit: false, shape: Shape.two),
     ],
     <String>[
       'Room Key',

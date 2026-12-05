@@ -169,6 +169,36 @@ mixin PlUi on WordingBase, PlNames {
   @override
   String get licensesLabel => 'Licencje';
 
+  /// The About card and the licences page (2026-12-05, agent drafts of the
+  /// owner's English; APP-UX-023, APP-UX-024).
+  @override
+  String get aboutLabel => 'O grze';
+  @override
+  String aboutVersion(String version, String build) =>
+      'Wersja $version (kompilacja $build)';
+  @override
+  String get aboutStudio =>
+      'Jini Solutions to małe, niezależne studio aplikacji z Bukaresztu '
+      'w Rumunii.';
+  @override
+  String get licencesThanks =>
+      'Ta gra stoi na ramionach oprogramowania open source. Dziękujemy '
+      'wszystkim, którzy je tworzą i utrzymują.';
+  @override
+  String get licencesSearchHint => 'Szukaj licencji';
+  @override
+  String get licencesTitleTick => 'Tytuł';
+  @override
+  String get licencesContentTick => 'Treść';
+  @override
+  String get licencesCaseTick => 'Wielkość liter';
+  @override
+  String get licencesNothing => 'Nic nie znaleziono.';
+  @override
+  String caseLine(int? number, Tier tier) => number == null
+      ? tierLabel(tier)
+      : 'Sprawa $number · ${tierLabel(tier)}';
+
   @override
   String get randomLabel => 'Wylosuj nową sprawę';
   @override

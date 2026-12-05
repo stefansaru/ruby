@@ -1444,3 +1444,70 @@ string, a primer pasted first with rendered pictures, pictures per language
   listed one by one with a reason.
 - Packs made again: only titles changed (87: Detective 10, Cats 21, Christmas 57, counted
   against packs made from the same code before the renames); no puzzle changed.
+
+## The normalise run (2026-12-05, TODO 231)
+
+The owner, 2026-12-05: "yes, run the normalise now" (before the last sheets of TODO 226).
+`docs/Art.md` 12.44; log, table and pictures `output/normalise_run_2026-12-05/`.
+
+- `assets/art` backed up to `output/art_backup_2026-12-05/`, then `tool/normalise_art.py
+  run` on it as tried, and `check` (934 files, 0 wrong): 31.0 MB to 7.2 MB.
+- The cutters' hook in (`save_png` and `note_source` in `tool/cut_sheets_extra.py`;
+  `fit`, `on_chart`, `cut_floors` and `sizes.json` at the end of `main` in
+  `tool/cut_sheets.py`; `cutters.patch` applied by hand where `HAND_EDITED` had changed).
+- `loader.patch` applied: `PieceLook`'s doc comment, two tests of
+  `test/widgets/art_test.dart` no longer assume 128, a new APP-UX-019 shape test (an L
+  under `wide/` is 2 x 2 squares); the pubspec test reads folders only (`sizes.json`).
+- Gates green: analyze clean; 1154 tests; dry run unchanged; 1995 cases sound; core
+  coverage 99.11 %.
+
+## input/new24, the corner desk (2026-12-05)
+
+`docs/Art.md` 12.45. Owner's rulings: "Cut oak, re-ask cream"; "Refuse both, re-ask".
+
+- `objects_long_simple_4`: the oak corner desk cut over `wide/corner_desk.png` and
+  `corner_desk_*1.png`, simpler (one screen, one lamp, one stack of books); the cream row
+  refused and asked again as `objects_long_simple_4_2`.
+- `objects_variants_7_fine_2` (fifth try) and `place_tops_christmas_3` (third try)
+  refused and asked again; `output/prompts/all_art_prompts.txt` written again (3 prompts).
+
+## 2026-12-05: About, the licences page, no case titles
+
+- **About** (owner; APP-UX-023): the menu's last entry opens a paper card with the game's
+  name, the version and build from the app (`package_info_plus`), "Jini Solutions is a
+  small independent app studio in Bucharest, Romania." and jini.solutions, which opens
+  in the browser (`url_launcher`). `lib/screens/about_card.dart`.
+- **The licences page** (owner; APP-UX-024): the game's own, with the thanks line, a
+  search and the ticks Title, Content and Case sensitive, "Nothing found."; no game name
+  and no "Powered by Flutter". `lib/screens/licences_screen.dart`.
+- **No case titles** (owner; APP-UX-025): a level's row is its number and its line, and
+  once solved the drawing of its find in place of the seal; the case bar says "Case 12 ·
+  Easy" (APP-UX-022); the books head a case "Case 12" and their contents name its
+  place. The titles stay in the packs and the generator (GEN-033 unchanged); lessons
+  keep theirs.
+- The words in all eight languages (seven agent drafts). Pictures in
+  `output/round_1205/`.
+
+## Christmas rules, furniture groups, the shops and the room audit (2026-12-05, problems 81 to 84; GEN-071, GEN-072)
+
+- Owner: "let's make christmas mode special too, like we did the cat mode ... I would like
+  reindeer to not be inside people buildings/house/cafe but they can be inside barn,
+  etc.. Similar to the snowman Frosty, which can't be inside the house at all."; rulings
+  "Animal places only", "Never indoors", "Rule line + area mark", English lines approved.
+  Rooms for animals as data (`AreaSpec.animals`), who stays where (`CastMember.stays`);
+  per-person rules in the engine (`CaseDef.barred`, the `barred` line of the case text),
+  read by both solvers, the hint (a step that uses a rule says it), the check and the
+  second witness; the generator writes the rules from the data and seats the cast to
+  keep them. Before: 568 of 1176 reindeer and 177 of 315 Frostys stood indoors where
+  barred; after, none; 522 of 600 Christmas cases show a rule. GEN-071.
+- Furniture groups (problem 81, "Furniture groups"): a table or long table with a chair or
+  a stool beside it, a desk with a chair, a sofa with a rug or an armchair, where the
+  room lists them; heads with a partner from 4-8 % to 100 %, cafes with three tables from
+  17 to none. GEN-072.
+- The Chocolate Shop and the Coffee House without the stove, the museum case and the
+  bread counter (problems 82 to 84): drawn kinds until their own drawings come.
+- The room audit (`output/audit_1205/objects_by_area.md`, "Approve all"): 31 removals and
+  swaps and 3 additions in 24 rooms with drawn kinds; the rest waits for its drawing or
+  for the long desk's name (docs/Settings.md, TODO 244).
+- Every pack made again (all eight files) and the three books' cases; lesson 10 at
+  Christmas puts Frosty indoors (TODO 243, owner).

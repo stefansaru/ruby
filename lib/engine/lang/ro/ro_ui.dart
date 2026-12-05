@@ -115,6 +115,35 @@ mixin RoUi on WordingBase, RoNames, RoCommon {
   @override
   String get licensesLabel => 'Licențe';
 
+  /// The About card and the licences page (2026-12-05, agent drafts of the
+  /// owner's English; APP-UX-023, APP-UX-024).
+  @override
+  String get aboutLabel => 'Despre';
+  @override
+  String aboutVersion(String version, String build) =>
+      'Versiunea $version (compilarea $build)';
+  @override
+  String get aboutStudio =>
+      'Jini Solutions este un mic studio independent de aplicații din '
+      'București, România.';
+  @override
+  String get licencesThanks =>
+      'Acest joc stă pe umerii software-ului open-source. Le mulțumim '
+      'tuturor celor care îl construiesc și îl întrețin.';
+  @override
+  String get licencesSearchHint => 'Caută în licențe';
+  @override
+  String get licencesTitleTick => 'Titlu';
+  @override
+  String get licencesContentTick => 'Conținut';
+  @override
+  String get licencesCaseTick => 'Majuscule distincte';
+  @override
+  String get licencesNothing => 'Nu s-a găsit nimic.';
+  @override
+  String caseLine(int? number, Tier tier) =>
+      number == null ? tierLabel(tier) : 'Cazul $number · ${tierLabel(tier)}';
+
   @override
   String get randomLabel => 'Creează un caz la întâmplare';
   @override

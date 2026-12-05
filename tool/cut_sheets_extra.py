@@ -17,6 +17,8 @@ and passes itself in as `c` wherever a function needs its shared pieces
 import json
 import os
 
+import normalise_art  # the drawing at its own resolution (2026-12-05)
+
 
 def replace_file(path, write):
     """Call write(temporary path), then rename the temporary file over
@@ -46,7 +48,23 @@ def save_png(image, path):
     if any(path.as_posix().endswith(name) for name in HAND_EDITED):
         print(f"     {path.name}: kept as it is (edited by hand, HAND_EDITED)")
         return
+    # Every drawing of the board, the faces, the finds and the looks at its
+    # own resolution (owner, 2026-12-04 "decrease sprite size", run on
+    # assets/art 2026-12-05; tool/normalise_art.py): down to 80 art pixels a
+    # square when finer, on its own grid when coarser, so that a later cut
+    # does not bring a 128-a-square file back. The screens' drawings (ui/)
+    # and files outside assets/art come back as they are.
+    image = normalise_art.on_save(image, path, normalise_art.SIZES)
+    if normalise_art.handles(path):
+        replace_file(path, lambda tmp: tmp.write_bytes(normalise_art.png_bytes(image)))
+        return
     replace_file(path, lambda tmp: image.save(tmp, format="PNG", optimize=True))
+
+
+def note_source(piece, scale):
+    """Where a piece of a sheet is shrunk into its tile: its art pixel is
+    measured there for normalise_art.on_save."""
+    normalise_art.note_source(piece, scale)
 
 
 def write_text(path, text):

@@ -240,6 +240,15 @@ her elsewhere." The hint lifts nobody.
    extra the player had not asked for (`input/problem57.jpeg`,
    `problem58.jpeg`); it was on her card, and now a test over every case of
    every pack, the lessons and the books holds it.
+8. **A step that rests on a rule of the case says the rule** (GEN-071,
+   2026-12-05): a Christmas reindeer or Frosty ruled out of a room is told
+   "Reindeer stay out of houses, shops and halls." or "Frosty never goes
+   indoors."; it lights no room, since it names none
+   (the struck marks show what it takes away). The rule is a piece of the solver
+   like a statement about one person (cited by its own index, -3 and on), so a
+   wrong placement in a barred room is walked to that step. *Why:* the owner
+   asked for the rules to be shown; a hint that took squares away for a reason
+   it did not say would read as a guess.
 
 ### Where it is in the code
 

@@ -128,7 +128,23 @@ def cut_place_tops(c):
     return done
 
 
+def cut_shops(c):
+    """The one-square sheets of tool/sprite_prompts_round11.py (owner,
+    2026-12-05: "New shop objects" and the room audit's "Approve all";
+    docs/Art.md 12.46): objects_<tag>_<n> -> objects/<name>.png and _2.png,
+    4 x 2 or 4 x 3 cells, an empty cell skipped. `even`, as the deck things'
+    sheet: shelves and counters have long straight edges. New files only.
+    (Their long sheets are LONG_SHEETS entries, cut by cut_long_sheet.)"""
+    r = c.prompts.round6.round9.round11
+    done = 0
+    for sheet, (_, _, cols, rows) in r.ONE_SHEETS.items():
+        if (c.SPRITES / f"{sheet}.png").exists():
+            done += c.cut_objects(sheet, r.one_files(sheet), cols, rows, even=True)
+    return done
+
+
 def cut_all(c):
     """name -> count, for the report of cut_sheets.main."""
     return {"2026-12-04: the X button's icon": cut_x_icons(c),
-            "2026-12-04: the place tops": cut_place_tops(c)}
+            "2026-12-04: the place tops": cut_place_tops(c),
+            "2026-12-05: the shop and room objects of one square": cut_shops(c)}

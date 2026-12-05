@@ -290,6 +290,10 @@ mixin FrHints on WordingBase, FrCommon, FrStatements, FrStory {
         '$only ${f.did} $it, donc $zone contient $it et exactement $one.',
       );
     }
+    // A rule that keeps people out of areas says itself (GEN-071).
+    if (barredOfIndex(index) >= 0) {
+      return barredRule(c, c.barred[barredOfIndex(index)], mode);
+    }
     if (index == noTouchRule) {
       return frTypo(
         "${nobodyNear(c, mode)} n'était sur une case voisine d'un autre.",

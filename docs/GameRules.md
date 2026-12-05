@@ -34,6 +34,16 @@ murder keyword anywhere, this would help the rating, and make the book more chil
    hold a person only if the object is one you can be on (chair, bed, rug, boat). Objects
    that block (table, shelf, tree) leave their square unusable. Each setting says which is
    which (`docs/Settings.md`). Every kind of area can hold people, water included.
+   **In Christmas mode** (owner, 2026-12-05, GEN-071) the rules keep some of the cast
+   out of some rooms: **a reindeer** (Dasher, Comet, Blitzen, Vixen) stands outdoors or in
+   a room for animals only (the Stable's rooms, Grandma's Garage, the Boat House, the
+   Luggage Car), never in a house, shop, cafe, hall, school room or train coach; **Frosty**
+   stands outdoors only. A case shows the rule under its statements only where it keeps
+   somebody of its cast out of one of its rooms ("Reindeer stay out of houses, shops and
+   halls.", "Frosty never goes indoors."), and a hint that rests on it says it. Unlike the
+   water of Cats, the room stays open to everybody else. *Why:* "I would like reindeer to
+   not be inside people buildings/house/cafe but they can be inside barn, etc.. Similar to
+   the snowman Frosty, which can't be inside the house at all." (owner).
    **In Cats mode** (owner, 2026-12-04, GEN-070) the cats have a table of their own
    (`catCanBeOn` in `lib/data/cats.dart`): a cat can be in a tree, on a bookcase, a
    fence, a crate or in a box, not on a table, desk or counter, a bathtub, an animal or

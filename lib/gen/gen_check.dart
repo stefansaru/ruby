@@ -19,7 +19,7 @@ import '../engine/story.dart';
 import 'gen_campaign.dart' show catPack, christmasPack;
 import 'gen_clues.dart';
 import 'gen_config.dart';
-import 'gen_scene.dart' show titleLength, titleMostCharsEver;
+import 'gen_scene.dart' show christmasBarred, titleLength, titleMostCharsEver;
 
 /// Null when [text] is a sound case of [tier], otherwise what is wrong.
 String? checkShipped(String text, Tier tier) {
@@ -47,7 +47,9 @@ String? checkShipped(String text, Tier tier) {
       crowdedKind(c) ??
       uprightFence(c) ??
       misplacedGrid(c) ??
-      catRuleFault(c);
+      catRuleFault(c) ??
+      christmasRuleFault(c) ??
+      ungroupedHead(c);
   if (misplaced != null) return misplaced;
   final silent = c.people[c.silent];
   if (c.silent != c.people.length - 1) {
@@ -237,6 +239,9 @@ String? _citesOnlyShown(CaseDef c, List<LogicStep> steps) {
     if (cited != null &&
         cited != silentRule &&
         cited != noTouchRule &&
+        // A rule that keeps people out of areas (GEN-071).
+        !(barredOfIndex(cited) >= 0 &&
+            barredOfIndex(cited) < c.barred.length) &&
         (cited < 0 || cited >= c.clues.length)) {
       return 'a step of the logic solver cites no shown statement ($cited)';
     }
@@ -397,6 +402,42 @@ String? catRuleFault(CaseDef c) {
             'can take';
 }
 
+/// The rules a Christmas case writes in its text, as `writeCase` writes
+/// them, joined with "; ".
+String _barredText(CaseDef c, List<Barred> barred) => <String>[
+  for (final b in barred)
+    <String>[
+      b.rule.name,
+      b.people.map((int p) => c.people[p].id).join(),
+      ...b.areas.map((int a) => c.areas[a].code),
+    ].join(' '),
+].join('; ');
+
+/// Null when [c] keeps the rules of 2026-12-05 on where the Christmas cast
+/// may stand (GEN-071), otherwise what is wrong. A Christmas case (of the
+/// pack, of a book, or made on request) has exactly the rules its cast and
+/// its rooms call for ([christmasBarred]: the reindeer kept out of the
+/// rooms indoors not for animals, Frosty out of every room indoors); a case
+/// of another mode has none. A lesson or a test's case is not judged.
+String? christmasRuleFault(CaseDef c) {
+  final mode = titleModeOf(c.id);
+  if (mode == null) return null;
+  if (mode != Mode.christmas) {
+    return c.barred.isEmpty ? null : 'a ${mode.name} case keeps people out';
+  }
+  final setting = findSetting(c.setting);
+  if (setting == null) return 'no place ${c.setting}';
+  final specs = <AreaSpec>[
+    for (final a in c.areas)
+      setting.areas.firstWhere((AreaSpec s) => s.name == a.name),
+  ];
+  final want = _barredText(c, christmasBarred(c.people, specs));
+  final have = _barredText(c, c.barred);
+  return want == have
+      ? null
+      : 'its rules on who may stand where are "$have", not "$want"';
+}
+
 /// Null when every object of a kind that lies only across ([acrossOnly]:
 /// the fence) lies across in [c], otherwise the first that does not
 /// (GEN-046 as amended on 2026-12-03; owner, of the upright fence: "Hedge
@@ -526,6 +567,43 @@ List<AreaSpec?> _specsOf(CaseDef c, SettingDef setting) => <AreaSpec?>[
   for (final AreaDef a in c.areas)
     setting.areas.where((AreaSpec s) => s.name == a.name).firstOrNull,
 ];
+
+/// Null when every object of [c] that heads a furniture group
+/// ([furnitureGroups], GEN-072) in a room that lists one of its partners
+/// has a partner on a square beside it in the same room; otherwise the
+/// first that has none. A lesson is hand-written and not judged.
+String? ungroupedHead(CaseDef c) {
+  if (isLessonId(c.id)) return null;
+  final setting = findSetting(c.setting);
+  if (setting == null) return 'unknown setting ${c.setting}';
+  final specs = _specsOf(c, setting);
+  for (final group in objectsOf(c)) {
+    final first = c.cells[group.first];
+    final name = c.kinds[first.kind].name;
+    final spec = specs[first.area];
+    if (spec == null) continue;
+    final partners = <String>{
+      for (final p in furnitureGroups[name] ?? const <String>[])
+        if (setting.kinds.any((KindSpec k) => k.name == p && spec.allows(k))) p,
+    };
+    if (partners.isEmpty) continue;
+    final paired = group.any(
+      (int x) => Side.values.any((Side side) {
+        final n = c.neighbor(x, side);
+        if (n < 0 || group.contains(n)) return false;
+        final y = c.cells[n];
+        return y.area == first.area &&
+            y.kind >= 0 &&
+            partners.contains(c.kinds[y.kind].name);
+      }),
+    );
+    if (!paired) {
+      return 'the $name at ${c.cellLabel(first.index)} has no '
+          '${partners.join(' or ')} beside it';
+    }
+  }
+  return null;
+}
 
 /// Null when every footbridge of [c] ([bridgeKinds]) lies over a water
 /// room and reaches land at both ends (GEN-053, [spansWater]), otherwise

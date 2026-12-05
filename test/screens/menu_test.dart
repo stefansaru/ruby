@@ -10,6 +10,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:ruby/engine/wording.dart';
 import 'package:ruby/main.dart';
 import 'package:ruby/screens/app_menu.dart';
+import 'package:ruby/screens/licences_screen.dart';
 import 'package:ruby/services/progress.dart';
 import 'package:ruby/services/store.dart';
 import 'package:ruby/theme/faces.dart';
@@ -124,9 +125,13 @@ void main() {
     // the licences, which never settles in a test.
     await tester.pump();
     await tester.pump(const Duration(seconds: 1));
-    expect(find.byType(LicensePage), findsOneWidget);
-    final page = tester.widget<LicensePage>(find.byType(LicensePage));
-    expect(page.applicationName, words.appTitle);
+    // The game's own page since 2026-12-05 (APP-UX-024): not Flutter's,
+    // without the game's name and "Powered by Flutter".
+    expect(find.byType(LicensePage), findsNothing);
+    expect(find.byType(LicencesScreen), findsOneWidget);
+    expect(find.text(words.licencesThanks), findsOneWidget);
+    expect(find.text('Powered by Flutter'), findsNothing);
+    expect(find.text(words.appTitle), findsNothing);
     tester.state<NavigatorState>(find.byType(Navigator).first).pop();
     await tester.pump();
     await tester.pump(const Duration(seconds: 1));

@@ -569,6 +569,37 @@ mixin FrStatements on WordingBase, FrCommon {
     if (mode == Mode.cat && c.areas.any((AreaDef a) => a.closed)) {
       out.add("Aucun chat ne va dans l'eau.");
     }
+    // Who is kept out of which areas (GEN-071; owner, 2026-12-05). Agent
+    // draft (TODO 142).
+    for (final b in c.barred) {
+      out.add(barredRule(c, b, mode));
+    }
     return out.map(frTypo).toList();
   }
+
+  /// Agent draft (GEN-071, 2026-12-05; TODO 142).
+  @override
+  String barredRule(CaseDef c, Barred rule, Mode mode) => frTypo(
+    switch (rule.rule) {
+      BarredRule.animals =>
+        "Les rennes n'entrent pas dans les maisons, les boutiques et les "
+            'salles.',
+      BarredRule.outdoors => <String>[
+        for (final p in rule.people)
+          "${personName(c.people[p])} ne va jamais à l'intérieur.",
+      ].join(' '),
+    },
+  );
+
+  /// Agent draft (GEN-071, 2026-12-05; TODO 142).
+  @override
+  String barredHere(CaseDef c, Barred rule, Mode mode) => frTypo(
+    switch (rule.rule) {
+      BarredRule.animals => 'Aucun renne ne peut être ici.',
+      BarredRule.outdoors => <String>[
+        for (final p in rule.people)
+          '${personName(c.people[p])} ne peut pas être ici.',
+      ].join(' '),
+    },
+  );
 }

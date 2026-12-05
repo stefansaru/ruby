@@ -38,6 +38,14 @@ const List<String> markedGetters = <String>[
   'soundLabel',
   'vibrationLabel',
   'licensesLabel',
+  'aboutLabel',
+  'aboutStudio',
+  'licencesThanks',
+  'licencesSearchHint',
+  'licencesTitleTick',
+  'licencesContentTick',
+  'licencesCaseTick',
+  'licencesNothing',
   'randomLabel',
   'randomMaking',
   'randomMakingLong',
@@ -116,6 +124,27 @@ class MarkedWording extends WordingEnGb {
   String get hintPreviousButton => _m(super.hintPreviousButton);
   @override
   String get licensesLabel => _m(super.licensesLabel);
+  @override
+  String get aboutLabel => _m(super.aboutLabel);
+  @override
+  String get aboutStudio => _m(super.aboutStudio);
+  @override
+  String get licencesThanks => _m(super.licencesThanks);
+  @override
+  String get licencesSearchHint => _m(super.licencesSearchHint);
+  @override
+  String get licencesTitleTick => _m(super.licencesTitleTick);
+  @override
+  String get licencesContentTick => _m(super.licencesContentTick);
+  @override
+  String get licencesCaseTick => _m(super.licencesCaseTick);
+  @override
+  String get licencesNothing => _m(super.licencesNothing);
+  @override
+  String aboutVersion(String version, String build) =>
+      _m(super.aboutVersion(version, build));
+  @override
+  String caseLine(int? number, Tier tier) => _m(super.caseLine(number, tier));
   @override
   String get randomLabel => _m(super.randomLabel);
   @override
@@ -202,6 +231,12 @@ class MarkedWording extends WordingEnGb {
   @override
   String ruleLine(String rule) => _m(super.ruleLine(rule));
   @override
+  String barredRule(CaseDef c, Barred rule, Mode mode) =>
+      _m(const WordingEnGb().barredRule(c, rule, mode));
+  @override
+  String barredHere(CaseDef c, Barred rule, Mode mode) =>
+      _m(const WordingEnGb().barredHere(c, rule, mode));
+  @override
   String silentLine(CaseDef c, Mode mode) =>
       _m(const WordingEnGb().silentLine(c, mode));
   @override
@@ -279,9 +314,8 @@ class MarkedWording extends WordingEnGb {
     int squares = 1,
     int? most,
     Mode mode = Mode.detective,
-  }) => _m(
-    super.objectBlocks(object, squares: squares, most: most, mode: mode),
-  );
+  }) =>
+      _m(super.objectBlocks(object, squares: squares, most: most, mode: mode));
   @override
   String objectCovers(
     String object,
@@ -289,9 +323,8 @@ class MarkedWording extends WordingEnGb {
     int? most,
     bool sit = true,
     Mode mode = Mode.detective,
-  }) => _m(
-    super.objectCovers(object, squares, most: most, sit: sit, mode: mode),
-  );
+  }) =>
+      _m(super.objectCovers(object, squares, most: most, sit: sit, mode: mode));
 
   // ---- the lessons ----
   @override

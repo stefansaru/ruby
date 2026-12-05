@@ -403,8 +403,11 @@ solution S=1:1:1 M=2:1:2 T=2:2:1 ?=1:2:2
       sweep(s, <(int, int)>[(7, 7)], 6);
       sweep(s, <(int, int)>[(4, 4), (4, 4)], 6);
     }
+    // Sixty draws each since 2026-12-05: the furniture groups (GEN-072)
+    // draw more, and the thirty draws of before met no footbridge, which
+    // is rare (GEN-053).
     for (final id in <String>['forest', 'farm', 'camp', 'park', 'stable']) {
-      sweep(findSetting(id)!, <(int, int)>[(10, 10)], 30);
+      sweep(findSetting(id)!, <(int, int)>[(10, 10)], 60);
     }
     // The rules leave footbridges and outdoor rooms in the scenes.
     expect(bridges, greaterThan(0));

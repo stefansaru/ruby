@@ -24,6 +24,7 @@ import datetime
 import io
 import json
 import os
+import re
 import subprocess
 import sys
 
@@ -121,6 +122,19 @@ SIZES = {'a4': (21 / 2.54, 29.7 / 2.54), 'letter': (8.5, 11.0)}
 # Detective Sudoku · <mode name> · <place name>"). Proposed copy; the name
 # is the working title and changes with it (TODO 49).
 BRAND = 'Ruby Detective Sudoku'
+
+# What heads a case's pages and its solution, in place of its title: the
+# titles left the game and the books on 2026-12-05 (owner: "please remove
+# the level titles, they are nonsense anyway"; "The titles leave the books
+# too"; APP-UX-025). Proposed copy.
+def case_head(n):
+    return 'Case %d' % n
+
+
+def has_case_head(text, n):
+    """Whether [text] holds the head of case [n], and not of case n0."""
+    return re.search(r'(?<!\w)%s(?!\d)' % re.escape(case_head(n)),
+                     text) is not None
 
 CM = 1 / 2.54
 
@@ -869,7 +883,8 @@ class Book:
             cells = table.rows[i].cells
             n = self.number[case['id']]
             run(clear(cells[0]), '%d' % n, 12, colour='888888')
-            link(clear(cells[1]), 'case_%d' % n, case['title'], 13)
+            # The place, where the title was (2026-12-05, APP-UX-025).
+            link(clear(cells[1]), 'case_%d' % n, self.place_of(case), 13)
             run(clear(cells[2]), '%d\u00d7%d' % (case['rows'], case['cols']),
                 11, colour='666666')
             p = clear(cells[3])
@@ -1034,7 +1049,7 @@ class Book:
         # Left page: who says what.
         self.new_page()
         self.brand(place)
-        p = self.heading('%d   %s' % (n, case['title']), 20,
+        p = self.heading(case_head(n), 20,
                          anchor='case_%d' % n, after=2)
         p = doc.add_paragraph()
         tight(p, after=8)
@@ -1146,7 +1161,7 @@ class Book:
         self.brand(place)
         p = doc.add_paragraph()
         tight(p, after=6)
-        run(p, '%d   %s' % (n, case['title']), 13, bold=True,
+        run(p, case_head(n), 13, bold=True,
             colour=self.words['colour'])
         side = min(self.w, self.h - 2.9)
         p = doc.add_paragraph()
@@ -1202,7 +1217,7 @@ class Book:
                 cell_margins(cell, 40, 100, 60, 60)
                 p = clear(cell)
                 tight(p, after=2)
-                link(p, 'case_%d' % k, '%d  %s' % (k, case['title']), 9.5)
+                link(p, 'case_%d' % k, case_head(k), 9.5)
                 bookmark(p, 'sol_%d' % k)
                 p = cell.add_paragraph()
                 p.alignment = WD_ALIGN_PARAGRAPH.CENTER
@@ -1329,10 +1344,9 @@ def check_pdf(pdf, book):
     wrong = []
     for case in book.cases:
         n = book.number[case['id']]
-        head = '%d   %s' % (n, case['title'])
-        head = '%d %s' % (n, case['title'])
+        head = case_head(n)
         at = [i for i, t in enumerate(texts)
-              if head in ' '.join(t.split())
+              if has_case_head(' '.join(t.split()), n)
               and ' %s' % book.words['who'] in t]
         if len(at) != 1 or (at[0] + 1) % 2 == 1:
             wrong.append('%s on page %s' % (head, [a + 1 for a in at]))
@@ -1359,6 +1373,13 @@ def promo(book, etsy_pdf, out_docx, out_png, work):
     def find(text, start=0):
         for i in range(start, len(texts)):
             if text in texts[i]:
+                return i
+        return 0
+
+    def find_case(case):
+        n = book.number[case['id']]
+        for i, t in enumerate(texts):
+            if has_case_head(' '.join(t.split()), n):
                 return i
         return 0
 
@@ -1391,9 +1412,9 @@ def promo(book, etsy_pdf, out_docx, out_png, work):
                            round(centre[1] - edge.height / 2)), edge)
 
     middle = book.cases[len(book.cases) // 2]
-    spread = find('%d   %s' % (book.number[middle['id']], middle['title']))
+    spread = find_case(middle)
     hard = book.cases[-2]
-    late = find('%d   %s' % (book.number[hard['id']], hard['title']))
+    late = find_case(hard)
     words_at = find('What the words mean', 3)
     solutions = find('Solutions', len(texts) - 12)
     sides = sorted({c['rows'] for c in book.cases})
@@ -1437,7 +1458,7 @@ def promo(book, etsy_pdf, out_docx, out_png, work):
         'From very easy to the hardest, chapter by chapter.')
     picks = [book.cases[i * (len(book.cases) - 1) // 3] for i in range(4)]
     for i, case in enumerate(picks):
-        at = find('%d   %s' % (book.number[case['id']], case['title']))
+        at = find_case(case)
         paste(image, page(at + 1), (300 + i * 467, 1010), 440,
               turn=(4, -3, 3, -4)[i])
     out.append(image)

@@ -1590,3 +1590,126 @@ def notes(p):  # noqa: F811
         how.replace("attach sprites/", "attach FIRST sprites/objects_long_simple_3.png, "),
         NEW23_DESK_REFUSED + ".")
     return out
+
+
+# ---------------------------------------------------------------------------
+# 13. input/new24 (2026-12-05, docs/Art.md 12.45): three images for the three
+# prompts. objects_long_simple_4 (the corner desk, second try) is in sprites/:
+# its oak row came right (seen from the front and above, every edge straight,
+# one screen), cut over corner_desk_*1; its cream row is refused and asked
+# again on a sheet of its own (owner, 2026-12-05: "Cut oak, re-ask cream").
+# The sheet for objects_variants_7_fine_2 came back as other objects, and the
+# Christmas strips as other strips: both refused and asked again (owner,
+# 2026-12-05: "Refuse both, re-ask"; held in output/new24_check/held/).
+NEW24_DESK_REFUSED = (
+    "variant 2 (cream) came back wrong: two of its four drawings are slanted, a corner "
+    "cut off on a diagonal and the front faces drawn at an angle; one has a second screen "
+    "standing on its side arm; two have no screen at all")
+NEW24_LONG_REFUSED = {("objects_long_simple_4", "corner desk", f"{w}2"): NEW24_DESK_REFUSED
+                      for w in CORNER}
+DESK_AGAIN_SHEET = "objects_long_simple_4_2"
+SIMPLE_LONG[DESK_AGAIN_SHEET] = (
+    ["objects_long_13", "objects_long_simple_4"], (2, 2),
+    [("corner desk", f"{w}2") for w in CORNER])
+SHEETS += [DESK_AGAIN_SHEET]
+DESK_AGAIN_WORDS = (
+    "THIS IS A THIRD TRY, of variant 2 only. On the second try (input/new24, 2026-12-05) "
+    "variant 1, the oak desk, came out right and is in the game: attach `objects_long_simple_4` "
+    "FIRST, its TOP ROW is the model of the shape, the view and the three big things. "
+    "Variant 2 was REFUSED: {why}. This time draw the four cream drawings EXACTLY as the oak "
+    "row, the same L, the same view from the front and above with every edge straight along "
+    "the cell's sides and NO slanted or cut-off corner, the same low front face of drawers; "
+    "ONLY the colours change: a cream-white desk with a green lamp. On each, ONE screen with "
+    "its keyboard (never two, never none), ONE green desk lamp and ONE stack of books.")
+NEW24_REFUSED_FINE = {
+    "objects_variants_7_fine_2": "came back as a sheet of OTHER objects (control desks and "
+                                 "pilot seats in a slanted view), not the seven drawings "
+                                 "asked",
+}
+
+_prompts_before_new24 = prompts
+_notes_before_new24 = notes
+_setup_before_new24 = setup
+
+
+def _fifth_text(sheet):
+    return (_fourth_text(sheet).replace("THIS IS A FOURTH TRY. ALL THREE earlier tries were",
+                                        "THIS IS A FIFTH TRY. ALL FOUR earlier tries were")
+            .replace(". Three times the image tool", "; the fourth (input/new24) "
+                     + NEW24_REFUSED_FINE[sheet] + ". Three times the image tool")
+            + " Draw ONLY the seven drawings named below, the cow, the pig, the duck, the "
+              "swim ring, the beach ball, the swing and the umbrella: no other object.")
+
+
+def prompts(p):  # noqa: F811  (section 13: the cream desk again, the fifth try)
+    out = dict(_prompts_before_new24(p))
+    for sheet in NEW24_REFUSED_FINE:
+        out[sheet] = out[sheet].replace(_fourth_text(sheet), _fifth_text(sheet), 1)
+    out[DESK_AGAIN_SHEET] = out[DESK_AGAIN_SHEET].replace(
+        "WHAT THESE ARE FOR\n\n", "WHAT THESE ARE FOR\n\n" + DESK_AGAIN_WORDS.format(
+            why=NEW24_DESK_REFUSED) + "\n\n", 1)
+    return out
+
+
+def notes(p):  # noqa: F811
+    out = _notes_before_new24(p)
+    for sheet, why in NEW24_REFUSED_FINE.items():
+        first, how, before = out[sheet]
+        out[sheet] = (
+            first.replace("FOURTH TRY", "FIFTH TRY").replace(
+                "refused three times on 2026-12-04 (input/new20, input/new21 and input/new23)",
+                "refused four times (input/new20, input/new21, input/new23 on 2026-12-04 and "
+                "input/new24 on 2026-12-05)"),
+            how, f"{before.rstrip('.')}; fourth try (input/new24): {why}.")
+    cells = SIMPLE_LONG[DESK_AGAIN_SHEET][2]
+    files = ", ".join(f"wide/{n.replace(' ', '_')}_{w}.png" for n, w in cells)
+    out[DESK_AGAIN_SHEET] = (
+        "THIRD TRY of the corner desk, variant 2 only (input/new24, 2026-12-05: the oak row "
+        f"is in the game, the cream row refused). Cut OVER {files}.",
+        p.sheet_size(2, 2) + "; attach FIRST sprites/objects_long_simple_4.png, "
+        "objects_long_simple_3.png, objects_long_13.png, " + ", ".join(
+            f"{a}.png" for a in SIMPLE_MODELS),
+        NEW24_DESK_REFUSED + ".")
+    return out
+
+
+def setup(p):  # noqa: F811
+    _setup_before_new24(p)
+    p.variants.NOT_CUT.update(NEW24_LONG_REFUSED)
+
+
+# ---------------------------------------------------------------------------
+# 14. input/new25 (2026-12-05, docs/Art.md 12.46): all three accepted by the
+# owner and in sprites/: objects_variants_7_fine_2 (fifth try, about 100 art
+# pixels a square), place_tops_christmas_3 (third try) and
+# objects_long_simple_4_2 (the cream corner desk, "Accept it" although coarser,
+# about 47 a square, its screen edge-on in three). The refusals above name the
+# earlier sheets (FINE_REFUSED, NEW24_LONG_REFUSED of objects_long_simple_4),
+# so none of them stops these cuts.
+# Then the new shop objects (owner, 2026-12-05, problems 82 to 84: "New shop
+# objects"): their prompts are in tool/sprite_prompts_round11.py (this file
+# nears its cap); here they join the list. The owner line names only them once
+# every earlier sheet of this round has arrived.
+import sprite_prompts_round11 as round11  # noqa: E402
+
+if all((_SPRITES / f"{s}.png").exists() for s in SHEETS):
+    FIRST_TEXT = round11.FIRST_TEXT
+else:
+    FIRST_TEXT += " " + round11.FIRST_TEXT
+SHEETS += round11.SHEETS
+_prompts_before_round11 = prompts
+_notes_before_round11 = notes
+_setup_before_round11 = setup
+
+
+def prompts(p):  # noqa: F811  (section 14)
+    return {**_prompts_before_round11(p), **round11.prompts(p)}
+
+
+def notes(p):  # noqa: F811
+    return {**_notes_before_round11(p), **round11.notes(p)}
+
+
+def setup(p):  # noqa: F811
+    _setup_before_round11(p)
+    round11.setup(p)

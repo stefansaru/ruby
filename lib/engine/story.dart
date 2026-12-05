@@ -93,13 +93,19 @@ final RegExp _lastNumber = RegExp(r'(\d+)$');
 /// about the same thing, and a pack of a hundred has each of the ten ten
 /// times (GEN-043, GEN-059). No case falls back to somebody: no statement
 /// counts the silent piece as a man, a woman or a look (GEN-059).
-Find findOf(CaseDef c, [Mode mode = Mode.detective]) {
-  final lost = c.lost;
+Find findOf(CaseDef c, [Mode mode = Mode.detective]) =>
+    findFor(c.id, c.lost, mode);
+
+/// [findOf] from the case's id and its `lost` line alone, as the list of
+/// cases reads them from a case's header (`readHeader`): the list shows
+/// the find of a solved case in place of a title (owner, 2026-12-05;
+/// APP-UX-025).
+Find findFor(String id, String? lost, [Mode mode = Mode.detective]) {
   if (lost != null) return lostFind(lost);
   final finds = mode == Mode.cat ? catFinds : detectiveFinds;
   // A lesson speaks of "the ruby" and "the mouse" in its steps.
-  if (isLessonId(c.id)) return finds.first;
-  final digits = _lastNumber.firstMatch(c.id)?.group(1);
+  if (isLessonId(id)) return finds.first;
+  final digits = _lastNumber.firstMatch(id)?.group(1);
   final turn = ((digits == null ? 1 : int.tryParse(digits) ?? 1) - 1).abs();
   return finds[turn % finds.length];
 }

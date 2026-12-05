@@ -20,6 +20,19 @@ import 'floors.dart';
 import 'more_settings.dart';
 import 'settings.dart';
 
+/// Where one of the cast may stand (GEN-071; owner, 2026-12-05).
+enum Stays {
+  /// Anywhere a piece can be.
+  anywhere,
+
+  /// Outdoors, and indoors only in a room for animals ([AreaSpec.animals]):
+  /// the reindeer ("Animal places only").
+  animalPlaces,
+
+  /// Outdoors only: Frosty the snowman ("Never indoors").
+  outdoors,
+}
+
 /// One of the fixed cast. Their letter on the grid is [id], the first
 /// letter of the name; no two share one.
 class CastMember {
@@ -29,7 +42,19 @@ class CastMember {
     this.what, {
     required this.male,
     this.wears = const <String>{},
+    this.stays = Stays.anywhere,
   });
+
+  /// Where they may stand (GEN-071): the reindeer outdoors and in the
+  /// rooms for animals, Frosty outdoors only, the others anywhere.
+  final Stays stays;
+
+  /// Whether they may stand in [area] (GEN-071).
+  bool mayBeIn(AreaSpec area) => switch (stays) {
+    Stays.anywhere => true,
+    Stays.animalPlaces => !area.indoor || area.animals,
+    Stays.outdoors => !area.indoor,
+  };
   final String id;
   final String name;
 
@@ -63,14 +88,14 @@ const List<CastMember> christmasCast = <CastMember>[
   CastMember('M', 'Mrs Claus', 'mrs claus', male: false),
   CastMember('T', 'Tinsel', 'he-elf', male: true),
   CastMember('J', 'Juniper', 'she-elf', male: false),
-  CastMember('F', 'Frosty', 'snowman', male: true),
+  CastMember('F', 'Frosty', 'snowman', male: true, stays: Stays.outdoors),
   CastMember('G', 'Ginger', 'gingerbread man', male: true),
   CastMember('P', 'Pebble', 'penguin', male: false),
   CastMember('N', 'Noel', 'nutcracker', male: true),
-  CastMember('D', 'Dasher', 'reindeer', male: true),
-  CastMember('C', 'Comet', 'reindeer', male: true),
-  CastMember('B', 'Blitzen', 'reindeer', male: true),
-  CastMember('V', 'Vixen', 'reindeer', male: false),
+  CastMember('D', 'Dasher', 'reindeer', male: true, stays: Stays.animalPlaces),
+  CastMember('C', 'Comet', 'reindeer', male: true, stays: Stays.animalPlaces),
+  CastMember('B', 'Blitzen', 'reindeer', male: true, stays: Stays.animalPlaces),
+  CastMember('V', 'Vixen', 'reindeer', male: false, stays: Stays.animalPlaces),
 ];
 
 const List<SettingDef> christmasSettings = <SettingDef>[
@@ -80,7 +105,9 @@ const List<SettingDef> christmasSettings = <SettingDef>[
     <String>['Downstairs', 'Upstairs'],
     <AreaSpec>[
       AreaSpec('Parlour', 'afrxuiq3z'),
-      AreaSpec('Bedroom', 'brcyz4h', must: 'b', grid: 1),
+      // No office desk with a computer in a North Pole log cabin (room
+      // audit, owner 2026-12-05, "Approve all").
+      AreaSpec('Bedroom', 'brcyzh', must: 'b', grid: 1),
       AreaSpec('Kitchen', 'ctsodw5j', must: 'owj', grid: 0),
       AreaSpec('Hall', 'rxhz2v8'),
       AreaSpec('Pantry', 'sw1yek', must: 'sek', grid: 0),
@@ -115,7 +142,6 @@ const List<SettingDef> christmasSettings = <SettingDef>[
       KindSpec('1', 'ladder', sit: false, shape: Shape.three),
       KindSpec('2', 'clothes rack', sit: false, shape: Shape.two),
       KindSpec('3', 'piano', sit: false, shape: Shape.two),
-      KindSpec('4', 'corner desk', sit: false, shape: Shape.ell),
       KindSpec('5', 'corner bench', sit: true, shape: Shape.ell),
       KindSpec('e', 'crate', sit: false),
       KindSpec('k', 'barrel', sit: false),
@@ -136,7 +162,9 @@ const List<SettingDef> christmasSettings = <SettingDef>[
       AreaSpec('Paint Room', 'ubjwo34', must: 'j', grid: 0),
       AreaSpec('Wrapping Room', 'tukrpbo', must: 'k', grid: 1),
       AreaSpec('Store Room', 'skqyhm'),
-      AreaSpec('Mail Room', 'dcb2ko1', must: '2', grid: 1),
+      // The mail sacks in place of Santa's toy sack (room audit, owner
+      // 2026-12-05, "Approve all").
+      AreaSpec('Mail Room', 'dcb25o1', must: '2', grid: 1),
       AreaSpec('Break Room', 'acrxflbeiz'),
       AreaSpec('Loading Bay', 'gqn0yvk', must: 'g0q', indoor: false, grid: 1),
     ],
@@ -174,6 +202,9 @@ const List<SettingDef> christmasSettings = <SettingDef>[
       // Drawn lying on 2026-12-02 night (docs/Art.md 12.25), for the Paint
       // Room it was asked for.
       KindSpec('4', 'drying rack', sit: false, shape: Shape.two),
+      // Drawn for the trains' Luggage Car; in the Mail Room since
+      // 2026-12-05 (room audit).
+      KindSpec('5', 'mail sacks', sit: true, shape: Shape.two),
     ],
     <String>[],
     christmas: true,
@@ -183,10 +214,19 @@ const List<SettingDef> christmasSettings = <SettingDef>[
     'Stable',
     <String>['Stalls', 'Paddock'],
     <AreaSpec>[
-      AreaSpec('Stalls', 'hqtfaz', must: 'ht', grid: 0, namesGrid: true),
-      AreaSpec('Hay Loft', 'hqasz', must: 'h'),
-      AreaSpec('Tack Room', 'uqbcvw'),
-      AreaSpec('Sleigh Shed', 'gqapjku', must: 'g'),
+      AreaSpec(
+        'Stalls',
+        'hqtfaz',
+        must: 'ht',
+        grid: 0,
+        namesGrid: true,
+        animals: true,
+      ),
+      AreaSpec('Hay Loft', 'hqasz', must: 'h', animals: true),
+      // No shop rail of coats in the Tack Room (room audit, owner
+      // 2026-12-05; a saddle rack waits for its drawing).
+      AreaSpec('Tack Room', 'uqbvw', animals: true),
+      AreaSpec('Sleigh Shed', 'gqapjku', must: 'g', animals: true),
       AreaSpec(
         'Paddock',
         'nlftdpjeh',
@@ -195,7 +235,9 @@ const List<SettingDef> christmasSettings = <SettingDef>[
         grid: 1,
         namesGrid: true,
       ),
-      AreaSpec('Frozen Pond', 'inrxy0', must: 'ixr', indoor: false),
+      // The snow bank has the letter c since the clothes rack left the
+      // Tack Room (2026-12-05): a digit only where the letters run out.
+      AreaSpec('Frozen Pond', 'inrxyc', must: 'ixr', indoor: false),
       AreaSpec('Pine Wood', 'onfmpge', must: 'e', indoor: false),
     ],
     <KindSpec>[
@@ -214,7 +256,6 @@ const List<SettingDef> christmasSettings = <SettingDef>[
       KindSpec('w', 'wardrobe', sit: false, shape: Shape.two),
       KindSpec('p', 'log pile', sit: false, shape: Shape.three),
       KindSpec('a', 'ladder', sit: false, shape: Shape.three),
-      KindSpec('c', 'clothes rack', sit: false, shape: Shape.two),
       KindSpec('t', 'trough', sit: false, shape: Shape.two),
       KindSpec('j', 'wagon', sit: true, shape: Shape.two),
       KindSpec('r', 'footbridge', sit: true, shape: Shape.three),
@@ -225,7 +266,7 @@ const List<SettingDef> christmasSettings = <SettingDef>[
       KindSpec('y', 'sledge', sit: true),
       KindSpec('s', 'haystack', sit: true, shape: Shape.two),
       // Drawn on 2026-12-02 night (docs/Art.md 12.25), out of `awaited`.
-      KindSpec('0', 'snow bank', sit: false, shape: Shape.two),
+      KindSpec('c', 'snow bank', sit: false, shape: Shape.two),
       // Drawn lying on 2026-12-03 (input/new17), out of `awaited`.
       KindSpec('z', 'feed bin', sit: false, shape: Shape.two),
     ],
@@ -239,13 +280,17 @@ const List<SettingDef> christmasSettings = <SettingDef>[
     <AreaSpec>[
       AreaSpec('Market', 'ymlq4hw', must: 'y', indoor: false),
       AreaSpec('Square', 'xjlmw6ig', indoor: false),
-      AreaSpec('Bakery', 'tcsouzh36', must: 'ouz3'),
-      AreaSpec('Post Office', 'dckwe65', must: 'e'),
+      // The museum case left the Bakery (room audit, owner 2026-12-05; the
+      // stove stays its must until a bread oven is drawn); the Post Office
+      // has the mail sacks for Santa's toy sack, the Inn the bar counter
+      // for the bakery counter.
+      AreaSpec('Bakery', 'tcsouzh6', must: 'ouz'),
+      AreaSpec('Post Office', 'd3we65', must: 'e'),
       AreaSpec('Ice Rink', 'jn892', indoor: false),
       AreaSpec('Snowy Lane', 'nlgpi047j', indoor: false),
       // The pool table left the Inn on 2026-12-02 to free a code for the
       // ice kinds (the places spec, 2.1: 36 codes a place at most).
-      AreaSpec('Inn', 'afrthbv1u'),
+      AreaSpec('Inn', 'afrthbv1k'),
     ],
     <KindSpec>[
       KindSpec('y', 'stall', sit: false),
@@ -259,7 +304,8 @@ const List<SettingDef> christmasSettings = <SettingDef>[
       KindSpec('s', 'shelf', sit: false),
       KindSpec('o', 'stove', sit: false),
       KindSpec('d', 'desk', sit: false),
-      KindSpec('k', 'sack', sit: false),
+      // Drawn for the trains; in the Inn since 2026-12-05 (room audit).
+      KindSpec('k', 'bar counter', sit: false, shape: Shape.two),
       KindSpec('n', 'snow pile', sit: false),
       KindSpec('g', 'sleigh', sit: true, shape: Shape.two),
       KindSpec('a', 'armchair', sit: true),
@@ -275,7 +321,8 @@ const List<SettingDef> christmasSettings = <SettingDef>[
       KindSpec('z', 'corner counter', sit: false, shape: Shape.ell),
       KindSpec('0', 'log pile', sit: false, shape: Shape.three),
       KindSpec('1', 'piano', sit: false, shape: Shape.two),
-      KindSpec('3', 'display case', sit: false, shape: Shape.two),
+      // Drawn for the trains; in the Post Office since 2026-12-05.
+      KindSpec('3', 'mail sacks', sit: true, shape: Shape.two),
       KindSpec('4', 'wagon', sit: true, shape: Shape.two),
       KindSpec('6', 'corner bench', sit: true, shape: Shape.ell),
       KindSpec('e', 'postbox', sit: false),
@@ -297,10 +344,17 @@ const List<SettingDef> christmasSettings = <SettingDef>[
     <String>['Old Town', 'New Town'],
     <AreaSpec>[
       AreaSpec('Christmas Market', 'slcbdkm', must: 's', indoor: false),
-      AreaSpec('Town Hall', 'hfrpqkg'),
+      // The reception desk in place of the post-office counter (room
+      // audit, owner 2026-12-05, "Approve all").
+      AreaSpec('Town Hall', 'hfrpqk3'),
       AreaSpec('Clock Square', 'fblnukwx', must: 'u', indoor: false),
       AreaSpec('Toy Shop', 'taoygqp', must: 'y'),
-      AreaSpec('Chocolate Shop', 'thevzy0', must: 'zy'),
+      // No old stove, museum case or bread counter in the Chocolate Shop
+      // (owner, 2026-12-05, problems 82 to 84): the service counter (its
+      // must), stools and a long rug, all drawn, until the shop's own
+      // drawings come (praline counter, sweet-jar shelf, chocolate
+      // fountain; docs/Settings.md).
+      AreaSpec('Chocolate Shop', 'theog0p', must: 'g'),
       AreaSpec('Snowy Park', 'nibjkw1', indoor: false),
       AreaSpec('Carol Hall', 'hrfkp2', must: 'k'),
     ],
@@ -327,13 +381,13 @@ const List<SettingDef> christmasSettings = <SettingDef>[
       KindSpec('o', 'stool', sit: true),
       KindSpec('y', 'display case', sit: false, shape: Shape.two),
       KindSpec('e', 'shelf', sit: false),
-      KindSpec('v', 'stove', sit: false),
-      KindSpec('z', 'counter', sit: false, shape: Shape.two),
       KindSpec('0', 'corner bench', sit: true, shape: Shape.ell),
       KindSpec('i', 'sledge', sit: true),
       KindSpec('j', 'pine tree', sit: false),
       KindSpec('1', 'fence', sit: false, shape: Shape.three),
       KindSpec('2', 'piano', sit: false, shape: Shape.two),
+      // Drawn for the Lobby; in the Town Hall since 2026-12-05.
+      KindSpec('3', 'reception desk', sit: false, shape: Shape.two),
     ],
     <String>[],
     christmas: true,
@@ -347,9 +401,13 @@ const List<SettingDef> christmasSettings = <SettingDef>[
       AreaSpec('Bus Stop', 'blnpqt', must: 'p', indoor: false),
       AreaSpec('Department Store', 'facuwxh', must: 'wx'),
       AreaSpec('Avenue', 'elgyq', indoor: false),
-      AreaSpec('Coffee House', 'diovz01', must: 'dz'),
+      // The service counter in place of the bread counter (owner,
+      // 2026-12-05, problem 83) until a coffee bar is drawn; the trunk
+      // stack in place of the trunk, a look-alike of the suitcase (room
+      // audit, owner 2026-12-05).
+      AreaSpec('Coffee House', 'diovh01', must: 'dh'),
       AreaSpec('Rooftop Garden', 'nbfgy0q', indoor: false),
-      AreaSpec('Station Hall', 'r23qh4'),
+      AreaSpec('Station Hall', 'r25qh4'),
     ],
     <KindSpec>[
       KindSpec('s', 'sledge', sit: true),
@@ -373,12 +431,12 @@ const List<SettingDef> christmasSettings = <SettingDef>[
       KindSpec('i', 'chair', sit: true),
       KindSpec('o', 'stool', sit: true),
       KindSpec('v', 'stove', sit: false),
-      KindSpec('z', 'counter', sit: false, shape: Shape.two),
       KindSpec('0', 'corner bench', sit: true, shape: Shape.ell),
       KindSpec('1', 'long sofa', sit: true, shape: Shape.three),
       KindSpec('r', 'crate', sit: false),
       KindSpec('2', 'suitcase', sit: false),
-      KindSpec('3', 'trunk', sit: false),
+      // Drawn for the trains; in the Station Hall since 2026-12-05.
+      KindSpec('5', 'trunk stack', sit: false, shape: Shape.two),
       KindSpec('4', 'barrier', sit: false, shape: Shape.three),
       // Drawn on 2026-12-02 night (docs/Art.md 12.25), out of `awaited`.
       KindSpec('k', 'snow bank', sit: false, shape: Shape.two),
@@ -445,7 +503,7 @@ const List<SettingDef> christmasSettings = <SettingDef>[
       AreaSpec('Fishing Hut', 'tocaqrv'),
       AreaSpec('Jetty', 'blcqvw', indoor: false),
       AreaSpec('Shore', 'gndexrw', indoor: false),
-      AreaSpec('Boat House', 'cyz01', must: 'z0'),
+      AreaSpec('Boat House', 'cyz01', must: 'z0', animals: true),
       AreaSpec('Island', 'gnd2x3r', indoor: false),
       AreaSpec('Warming Hut', 'mfua456', must: 'f'),
     ],
@@ -500,7 +558,7 @@ const List<SettingDef> christmasSettings = <SettingDef>[
       AreaSpec('Living Room', 'erm2tlofdguy', must: 'fdg', grid: 0),
       AreaSpec('Hall', 'rpoiwuxq', grid: 1),
       AreaSpec('Snowy Garden', 'c348hij', indoor: false, grid: 0),
-      AreaSpec('Garage', 'av5679', must: 'a', grid: 0),
+      AreaSpec('Garage', 'av5679', must: 'a', grid: 0, animals: true),
     ],
     <KindSpec>[
       KindSpec('c', 'chair', sit: true),
@@ -555,25 +613,22 @@ const List<SettingDef> christmasSettings = <SettingDef>[
       // second four (trunk stack, mail sacks; bar counter, serving trolley)
       // joined on 2026-12-04. The Engine modern since the same day
       // (problem 66): control desk (its must), driver's seat, console.
-      AreaSpec('Engine', 'cpimq', must: 'i', grid: 0),
+      // The room audit of 2026-12-05 (owner, "Approve all"), as in the
+      // Train (settings.dart).
+      AreaSpec('Engine', 'cpiq', must: 'i', grid: 0),
       AreaSpec('First Class', 'ctlshyz', must: 'cy'),
-      AreaSpec('Second Class', 'cljyz', must: 'cjy'),
-      AreaSpec('Dining Car', 'ctsugejrbf', must: 'tgr'),
+      AreaSpec('Second Class', 'clyz', must: 'cy'),
+      AreaSpec('Dining Car', 'ctsgyrbf', must: 'tgr'),
       AreaSpec('Sleeper', 'xlwz', must: 'x'),
-      AreaSpec('Luggage Car', 'klvdhzan', must: 'klvz'),
+      AreaSpec('Luggage Car', 'lvdzan', must: 'lvz', animals: true),
     ],
     <KindSpec>[
       KindSpec('c', 'seat', sit: true),
-      KindSpec('m', 'crate', sit: false),
       KindSpec('t', 'table', sit: false),
       KindSpec('l', 'suitcase', sit: false),
       KindSpec('s', 'fir tree', sit: false),
-      KindSpec('j', 'corner bench', sit: true, shape: Shape.ell),
-      KindSpec('u', 'counter', sit: false, shape: Shape.two),
       KindSpec('g', 'long table', sit: false, shape: Shape.two),
-      KindSpec('e', 'corner counter', sit: false, shape: Shape.ell),
       KindSpec('w', 'wardrobe', sit: false, shape: Shape.two),
-      KindSpec('k', 'trunk', sit: false),
       KindSpec('v', 'sack', sit: false),
       KindSpec('d', 'ladder', sit: false, shape: Shape.three),
       KindSpec('h', 'clothes rack', sit: false, shape: Shape.two),

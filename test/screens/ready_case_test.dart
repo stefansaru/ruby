@@ -44,10 +44,12 @@ void main() {
       return RandomCases.make(tier, 7);
     };
     ReadyCases.wanted = () => <(Tier, Mode)>[(Tier.tutorial, Mode.detective)];
-    ReadyCases.delay = const Duration(seconds: 1);
+    // Long enough that the case screen settles before the next one is made
+    // (the screens of 2026-12-05 take longer than a second to settle).
+    ReadyCases.delay = const Duration(seconds: 30);
     ReadyCases.start();
     await openList(tester);
-    await tester.pump(const Duration(seconds: 2));
+    await tester.pump(const Duration(seconds: 31));
     expect(ReadyCases.isReady(Tier.tutorial, mode: Mode.detective), isTrue);
     expect(made, 1);
     // The Very easy tab makes a very easy case.
@@ -58,7 +60,7 @@ void main() {
     expect(find.byType(CaseGrid), findsOneWidget);
     expect(ReadyCases.isReady(Tier.tutorial, mode: Mode.detective), isFalse);
     // And the next one is made ahead while this one is played.
-    await tester.pump(const Duration(seconds: 2));
+    await tester.pump(const Duration(seconds: 31));
     expect(made, 2);
     ReadyCases.reset();
   });

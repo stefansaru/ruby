@@ -24,3 +24,16 @@ enum Tier {
   bool accepts(Technique t) =>
       t.index >= easiest.index && t.index <= hardest.index;
 }
+
+/// The level a case's [id] names ("easy-012", "cat-huge-041",
+/// "random-christmas-hard-77"), or null (a lesson, "lesson-03"). The case
+/// bar says it where the title was (owner, 2026-12-05: "Case 12 · Easy";
+/// APP-UX-022).
+Tier? tierInId(String id) {
+  for (final part in id.split('-')) {
+    for (final tier in Tier.values) {
+      if (tier.name == part) return tier;
+    }
+  }
+  return null;
+}

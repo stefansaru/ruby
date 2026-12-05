@@ -339,6 +339,10 @@ mixin PtHints on WordingBase, PtNames, PtCommon, PtStatements, PtStory {
       return 'Só $um $quem ${findDid(find)} ${aCoisa(find)}, por isso $area '
           'tem ${aCoisa(find)} e exatamente **$um** $quem.';
     }
+    // A rule that keeps people out of areas says itself (GEN-071).
+    if (barredOfIndex(index) >= 0) {
+      return barredRule(c, c.barred[barredOfIndex(index)], mode);
+    }
     if (index == noTouchRule) return semVizinhos();
     final what = c.clues[index];
     // The statement keeps its links, as in English (2026-12-02).

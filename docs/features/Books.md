@@ -210,7 +210,9 @@ with a back turned to the nearer wall (APP-UX-016), as the game does.
    lettered disc.
 4. **The running head** is "RUBY DETECTIVE SUDOKU · CAT · TRAIN": the name, the
    story (Detective, Cat, Christmas) and, on a chapter's and a case's pages, the place.
-   The case's number and title stay under it. The title page said "Detective Sudoku"
+   The case's number stays under it, "Case 12" (its title too until 2026-12-05, when
+   the titles left the game and the books, owner; APP-UX-025; the contents name the
+   case's place where its title was). The title page said "Detective Sudoku"
    until the ruby round of the same day (next section).
 
 ### The ruby round (2026-12-02)
@@ -267,7 +269,7 @@ Room. Finn took the ruby."). Found:
   stops at the toy bird. The Christmas book names its lost thing itself and has all ten.
 - The necklace on the cards is still the drawing with a red jewel the owner asked to
   have redrawn (it can be read as the ruby).
-- The Christmas book still calls its cast "suspects" under a case title while its
+- The Christmas book still calls its cast "suspects" under a case's head while its
   statements say "friend"; the running head says "CAT" while the main page says
   "Cats". Both are the books' own words, unchanged, for the owner.
 

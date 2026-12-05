@@ -436,6 +436,9 @@ const Map<String, bool> catCanBeOn = <String, bool>{
   // The Ship's anchor winch (2026-12-04): iron and chain, nothing to curl
   // up on.
   'anchor winch': false,
+  // The City Bank's reception desk (room audit, 2026-12-05): a counter
+  // where people work, the house rule of desks and counters.
+  'reception desk': false,
   // On the water (owner, 2026-12-04: "Boats and bridges allowed"): a cat
   // may be on a boat, a raft or a footbridge; not in a canoe (owner,
   // 2026-12-04: "No canoe": a narrow, tippy boat), not on an air mattress

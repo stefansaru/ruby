@@ -70,6 +70,9 @@ docs describe the present; this one keeps the reasons from being lost.
   the end, as tried" (TODO 231). Choices then: own grid only under 60 art pixels a square
   (the brief said 80; within 60 to 80 the 128 file cannot give the grid back), ball
   baskets kept at 128, floors not colour-snapped, no zopfli.
+- Until 2026-12-05 every drawing under `assets/art` (but `ui/`) was 128 pixels a square;
+  since the normalise run each is stored at its own resolution (docs/Art.md 12.44). The
+  128 files are in `output/art_backup_2026-12-05/`.
 
 ### 2026-12-04: the sprite audit, the pixel trial, the train's second objects, the new icon, "C Deep mode colour" (owner's rulings in `output/round_1203/decisions.md`, "Problem 64 and new19" to "Sprite audit")
 

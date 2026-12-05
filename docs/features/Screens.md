@@ -372,8 +372,9 @@ still ornaments. Where they go, and why there:
 - **The case bar** (APP-UX-012): since 2026-12-04 no title, and back, start again, X,
   undo, hint, menu at equal distances (owner: "we should remove the title from the top
   menu, because it is already too crowded. the buttons should be distributed evenly at
-  even distances"). The title shows under the bar for three seconds when the bar's top is
-  tapped (the place art when drawn, the mode's top until then; owner: "Tap the place
+  even distances"). The case's number and level ("Case 12 · Easy"; its title until
+  2026-12-05, owner: "please remove the level titles", APP-UX-025) show under the bar
+  for three seconds when the bar's top is tapped (the place art when drawn, the mode's top until then; owner: "Tap the place
   art"); not as a case opens (owner, 2026-12-04: "Only on tap"; APP-UX-022).
   From 2026-12-02 to 2026-12-04: `[back][start again]` title `[undo][hint][menu]` (owner:
   "reset button should be near the back button"). Start again clears at once, with no

@@ -71,7 +71,8 @@ void main() {
     await tester.tap(find.text('Very hard'));
     await tester.pumpAndSettle();
     final first = readHeader(casePacks['huge']!.first);
-    expect(find.text(first.title), findsOneWidget);
+    // Rows by their case: no titles since 2026-12-05 (APP-UX-025).
+    expect(find.byKey(ValueKey<String>(first.id)), findsOneWidget);
     // To the end of the list, however long its rows are in the game's
     // own font: a list builds its rows as it goes, so the end is reached
     // in steps.
@@ -90,7 +91,7 @@ void main() {
       await tester.pumpAndSettle();
     }
     final last = readHeader(casePacks['huge']!.last);
-    expect(find.text(last.title), findsOneWidget);
+    expect(find.byKey(ValueKey<String>(last.id)), findsOneWidget);
     // The button is under every list since 2026-12-01, this one too. A
     // very hard case takes minutes: the wait says so and can be ended.
     final waiting = Completer<String>();
@@ -108,7 +109,7 @@ void main() {
     // Given up by the player: no notice of a failure.
     expect(find.text(noticeNoRandomCase), findsNothing);
     // And the case opens.
-    await tester.tap(find.text(last.title));
+    await tester.tap(find.byKey(ValueKey<String>(last.id)));
     await tester.pumpAndSettle();
     // (Until 2026-11-29 this looked for a "12" among the statements, which
     // held only while the last case happened to say one.)
@@ -122,6 +123,10 @@ void main() {
       await tester.tapAt(Offset(top.center.dx, top.top + 2));
       await tester.pump();
     }
-    expect(find.text(last.title), findsOneWidget);
+    // Its number and level (APP-UX-022 since 2026-12-05).
+    expect(
+      find.text(words.caseLine(casePacks['huge']!.length, Tier.huge)),
+      findsOneWidget,
+    );
   });
 }

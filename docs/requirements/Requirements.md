@@ -140,7 +140,10 @@ Criteria* (checkboxes), *Implementation*, *Related Tests*, *Related Requirements
 | [APP-UX-019](app_requirements/ux/APP-UX-019.md) | One Pixel Size on the Grid: the Tiny Face on the Art's Pixel, Drawn Crisp | UX, Look, Art, Fonts | 🟡 Built, not judged on a phone |
 | [APP-UX-020](app_requirements/ux/APP-UX-020.md) | Motion: Short, Skippable, Still With Reduced Motion | UX, Motion, Sound, Accessibility | 🟡 Built, not judged on a phone |
 | [APP-UX-021](app_requirements/ux/APP-UX-021.md) | The Game Opens Without Blank Boxes: Launch Screen, Splash, Doors After Their Art | UX, Startup, Motion, Art | 🟡 Built without the video, not judged on a phone |
-| [APP-UX-022](app_requirements/ux/APP-UX-022.md) | The Case's Title Shows When the Bar's Top Is Tapped | UX, Clarity, Case screen | 🟡 Built, with 27 of the 31 place tops, not judged on a phone |
+| [APP-UX-022](app_requirements/ux/APP-UX-022.md) | The Case's Number and Level Show When the Bar's Top Is Tapped (Its Title Until 2026-12-05) | UX, Clarity, Case screen | 🟡 Built, with 27 of the 31 place tops, not judged on a phone |
+| [APP-UX-023](app_requirements/ux/APP-UX-023.md) | About: Who Made the Game, Its Version, a Link to the Studio | UX, Menu, Studio | 🟡 Built, not judged on a phone |
+| [APP-UX-024](app_requirements/ux/APP-UX-024.md) | The Licences Page: the Game's Own, With a Search | UX, Menu, Licences | 🟡 Built, not judged on a phone |
+| [APP-UX-025](app_requirements/ux/APP-UX-025.md) | No Case Titles: the Number, and the Find Once Solved | UX, Lists, Progression, Books | 🟡 Built, not judged on a phone |
 
 ### App — Purchase
 

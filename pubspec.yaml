@@ -42,6 +42,8 @@ dependencies:
   # The title animation before the main page, when its file is there
   # (APP-UX-021, 2026-12-04), as amethyst plays its splash.
   video_player: ^2.11.1
+  package_info_plus: ^10.2.2
+  url_launcher: ^6.3.3
 
 dev_dependencies:
   flutter_test:

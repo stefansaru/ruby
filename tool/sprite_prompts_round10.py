@@ -507,6 +507,15 @@ TOPS_REFUSED = {
         "GLOW discs round them; on the real bar the band shows as a box of another green and "
         "the glows as pale blots"),
 }
+# Refused again on 2026-12-05 (input/new24, docs/Art.md 12.45; owner: "Refuse
+# both, re-ask"; held in output/new24_check/held/): a third try.
+TOPS_REFUSED_AGAIN = {
+    "place_tops_christmas_3": (
+        "four generic Christmas garlands came back (a mantel garland with bows and baubles, "
+        "a curtain rod with stars and stockings, a snowy plank with a wreath, a paper "
+        "swag with nutcrackers and gingerbread men), none of the four places asked, and "
+        "with things the list forbids: stars, stockings, a wreath, and figures with faces"),
+}
 TOPS_RETRY = (
     "THIS IS A SECOND TRY. The first try (input/new23, 2026-12-04) was REFUSED: {why}. This "
     "time: NOTHING behind the motifs, no band, no strip of colour, no rectangle of the bar's "
@@ -524,8 +533,15 @@ def prompts(p):
            DECK_SHEET: deck_prompt(p)}
     for sheet, why in TOPS_REFUSED.items():
         head = "WHAT THESE ARE FOR\n\n"
-        out[sheet] = out[sheet].replace(
-            head, head + TOPS_RETRY.format(why=why) + "\n\n", 1)
+        retry = TOPS_RETRY.format(why=why)
+        if sheet in TOPS_REFUSED_AGAIN:
+            retry = retry.replace(
+                "THIS IS A SECOND TRY. The first try", "THIS IS A THIRD TRY. The first try"
+            ).replace(" This time:", " The second try (input/new24, 2026-12-05) was REFUSED "
+                      "too: " + TOPS_REFUSED_AGAIN[sheet] + ". Draw EXACTLY the four places "
+                      "listed below, each with its own base and motifs as written, and "
+                      "nothing of the forbidden list. This time:", 1)
+        out[sheet] = out[sheet].replace(head, head + retry + "\n\n", 1)
     return out
 
 
@@ -558,6 +574,13 @@ def notes(p):
         first, how = out[sheet]
         out[sheet] = ("SECOND TRY, refused on 2026-12-04 (input/new23). " + first, how,
                       f"first try (input/new23): {why}.")
+        if sheet in TOPS_REFUSED_AGAIN:
+            first, how, before = out[sheet]
+            out[sheet] = (first.replace("SECOND TRY, refused on 2026-12-04 (input/new23)",
+                                        "THIRD TRY, refused twice (input/new23 on 2026-12-04, "
+                                        "input/new24 on 2026-12-05)"), how,
+                          f"{before.rstrip('.')}; second try (input/new24): "
+                          f"{TOPS_REFUSED_AGAIN[sheet]}.")
     out[DECK_SHEET] = (
         f"New for the SHIP's Bow and Deck ({DECK_OWNER}): a COIL OF ROPE (one can be on it) "
         "and an ANCHOR WINCH (blocks), one square each, two variants, in place of the "

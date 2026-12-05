@@ -6,6 +6,8 @@ import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:ruby/data/cases.dart';
 import 'package:ruby/engine/case_text.dart';
+import 'package:ruby/engine/model.dart';
+import 'package:ruby/engine/tier.dart';
 import 'package:ruby/engine/wording.dart';
 import 'package:ruby/lessons/lessons.dart';
 import 'package:ruby/screens/case_bar.dart';
@@ -29,7 +31,10 @@ void main() {
     addTearDown(tester.view.reset);
     final text = casePacks['tutorial']!.first;
     final c = parseCase(text);
-    final title = words.caseTitle(c.id, c.title);
+    // Since 2026-12-05 the case's number and level, never its title
+    // (owner: "please remove the level titles"; APP-UX-025).
+    final title = words.caseLine(1, Tier.tutorial);
+    expect(title, 'Case 1 · Very easy');
     await tester.pumpWidget(
       MaterialApp(home: CaseScreen(pack: <String>[text], index: 0)),
     );
@@ -58,6 +63,7 @@ void main() {
       find.descendant(of: _toast, matching: find.text(title)),
       findsOneWidget,
     );
+    expect(find.text(words.caseTitle(c.id, c.title)), findsNothing);
     // Under the bar, not in it.
     expect(tester.getRect(_toast).top, greaterThanOrEqualTo(bar.bottom));
     await tester.pump(titleToastFor + const Duration(milliseconds: 100));
@@ -81,6 +87,30 @@ void main() {
     );
     await tester.pump(titleToastFor + const Duration(milliseconds: 100));
     expect(tester.takeException(), isNull);
+  });
+
+  test('APP-UX-022 APP-UX-025 the bar says "Case 12 · Easy" where the title '
+      'was (owner, 2026-12-05); a case made on request its level alone; a '
+      'lesson its own title', () {
+    final easy = parseCase(casePacks['easy']![11]);
+    expect(caseBarLine(easy, 11, lesson: false), 'Case 12 · Easy');
+    final cat = parseCase(casePacks['huge']!.first).copyWith(id: 'cat-huge-041');
+    expect(caseBarLine(cat, 40, lesson: false), 'Case 41 · Very hard');
+    final made = easy.copyWith(id: '${randomIdPrefix}christmas-hard-77');
+    expect(caseBarLine(made, 0, lesson: false), 'Hard');
+    final lesson = parseCase(lessons.first.text);
+    expect(
+      caseBarLine(lesson, 0, lesson: true),
+      words.caseTitle(lesson.id, lesson.title),
+    );
+    expect(tierInId('lesson-03'), isNull);
+    expect(tierInId('christmas-tutorial-002'), Tier.tutorial);
+    // An id without a level falls back to the title rather than say a
+    // wrong one.
+    expect(
+      caseBarLine(easy.copyWith(id: 'odd-1'), 0, lesson: false),
+      words.caseTitle('odd-1', easy.title),
+    );
   });
 
   testWidgets('APP-UX-022 a lesson does not show the title as it opens: its '

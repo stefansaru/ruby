@@ -171,6 +171,8 @@ class WordingEnUs extends WordingEnGb {
   String get restartButton => 'Start over';
   @override
   String get licensesLabel => 'Licenses';
+  @override
+  String get licencesSearchHint => 'Search licenses';
 
   @override
   Iterable<String> get lessonSources => usLessons.keys;

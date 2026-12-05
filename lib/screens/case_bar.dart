@@ -16,6 +16,8 @@ import 'dart:ui' as ui;
 
 import 'package:flutter/material.dart';
 
+import '../engine/model.dart' show CaseDef, isRandomId;
+import '../engine/tier.dart' show tierInId;
 import '../engine/wording.dart' show words;
 import '../theme/mode_look.dart';
 import '../widgets/ui_art.dart';
@@ -28,6 +30,18 @@ const bool showTitleOnOpen = false;
 
 /// How long the title stays once shown.
 const Duration titleToastFor = Duration(seconds: 3);
+
+/// What shows under the bar when its top is tapped (APP-UX-022): since
+/// 2026-12-05 (owner: "please remove the level titles, they are nonsense
+/// anyway"; ruled "Case 12 · Easy") the case's number in its list,
+/// [index] + 1, and its level; a case made on request its level alone, as
+/// it has no number in a list. A lesson keeps its title, which names what
+/// it teaches; so does a case whose id names no level.
+String caseBarLine(CaseDef c, int index, {required bool lesson}) {
+  final tier = tierInId(c.id);
+  if (lesson || tier == null) return words.caseTitle(c.id, c.title);
+  return words.caseLine(isRandomId(c.id) ? null : index + 1, tier);
+}
 
 /// The size of the bar's icons, on the dark wood (APP-UX-012).
 const double barIconSize = 28;
@@ -240,7 +254,8 @@ class XModeStandIn extends StatelessWidget {
   }
 }
 
-/// The case's title, shown for [titleToastFor] under the bar when the bar's
+/// The case's line ([caseBarLine]: "Case 12 · Easy", a lesson's title),
+/// shown for [titleToastFor] under the bar when the bar's
 /// top is tapped, and once when a case opens ([showTitleOnOpen];
 /// APP-UX-022). On the bar's own dark wood, in its cream, whole on up to
 /// three lines. It takes no touch: the squares of the grid under it stay

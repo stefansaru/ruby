@@ -117,7 +117,10 @@ abstract class Wording {
   /// the grid.
   String personName(Person person);
 
-  /// The title of a case. [stored] is the English title the pack holds:
+  /// The title of a case. Since 2026-12-05 a screen shows it only for a
+  /// lesson (owner: "please remove the level titles"; APP-UX-025); the
+  /// review prompts and the translation lists still read it.
+  /// [stored] is the English title the pack holds:
   /// "The Curious Armchair" ("The", an adjective, a noun), or a lesson's
   /// hand-written title. A part this language does not know falls back to
   /// [stored].
@@ -148,6 +151,19 @@ abstract class Wording {
 
   /// A case rule as a line above the statements: "Rule: ...".
   String ruleLine(String rule);
+
+  /// The sentence of a rule that keeps some of the cast out of some areas
+  /// (GEN-071; owner, 2026-12-05, approved English): "Reindeer stay out of
+  /// houses, shops and halls." ([BarredRule.animals]) and "Frosty never
+  /// goes indoors." ([BarredRule.outdoors], one sentence per person it
+  /// names). [rules] gives it as a line of the case, and a hint step that
+  /// rests on it says it.
+  String barredRule(CaseDef c, Barred rule, Mode mode);
+
+  /// What the card of an area [rule] keeps people out of says (GEN-071;
+  /// owner, 2026-12-05, approved English): "No reindeer can be here." /
+  /// "Frosty cannot be here."
+  String barredHere(CaseDef c, Barred rule, Mode mode);
 
   /// The line on the card of the silent piece: "**The stolen ruby.**
   /// Exactly one person is in its area." (owner, 2026-12-02).
@@ -391,6 +407,36 @@ abstract class Wording {
   /// buzz on taps and placements on and off (owner, 2026-12-03; APP-UX-018).
   String get vibrationLabel;
   String get licensesLabel;
+
+  /// The menu entry that opens the About card, and the card's heading
+  /// (owner, 2026-12-05; APP-UX-023).
+  String get aboutLabel;
+
+  /// The About card's line on the version: "Version 1.0.0 (build 12)".
+  /// [version] and [build] are read from the app as they are.
+  String aboutVersion(String version, String build);
+
+  /// The About card's line on the studio (owner, 2026-12-05, exactly):
+  /// "Jini Solutions is a small independent app studio in Bucharest,
+  /// Romania." The company and the place names stay as they are.
+  String get aboutStudio;
+
+  /// The licences page (owner, 2026-12-05; APP-UX-024): the thanks at its
+  /// top, the hint of its search box, its three ticks and what it says
+  /// when nothing matches.
+  String get licencesThanks;
+  String get licencesSearchHint;
+  String get licencesTitleTick;
+  String get licencesContentTick;
+  String get licencesCaseTick;
+  String get licencesNothing;
+
+  /// Under the case bar when its top is tapped, where the title was until
+  /// 2026-12-05 (owner: "please remove the level titles"; APP-UX-022): the
+  /// case's [number] in its list and the name of its level, "Case 12 ·
+  /// Easy"; a case made on request has no number, and says its level
+  /// alone ("Easy").
+  String caseLine(int? number, Tier tier);
 
   String get randomLabel;
   String get randomMaking;

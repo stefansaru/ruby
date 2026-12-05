@@ -75,6 +75,36 @@ mixin EsUi on WordingBase, EsNames, EsCommon {
   @override
   String get licensesLabel => 'Licencias';
 
+  /// The About card and the licences page (2026-12-05, agent drafts of the
+  /// owner's English; APP-UX-023, APP-UX-024).
+  @override
+  String get aboutLabel => 'Acerca de';
+  @override
+  String aboutVersion(String version, String build) =>
+      'Versión $version (compilación $build)';
+  @override
+  String get aboutStudio =>
+      'Jini Solutions es un pequeño estudio independiente de aplicaciones '
+      'en Bucarest, Rumanía.';
+  @override
+  String get licencesThanks =>
+      'Este juego se sostiene sobre los hombros del software de código '
+      'abierto. Damos las gracias a todas las personas que lo crean y lo '
+      'mantienen.';
+  @override
+  String get licencesSearchHint => 'Buscar licencias';
+  @override
+  String get licencesTitleTick => 'Título';
+  @override
+  String get licencesContentTick => 'Contenido';
+  @override
+  String get licencesCaseTick => 'Distinguir mayúsculas';
+  @override
+  String get licencesNothing => 'No se ha encontrado nada.';
+  @override
+  String caseLine(int? number, Tier tier) =>
+      number == null ? tierLabel(tier) : 'Caso $number · ${tierLabel(tier)}';
+
   @override
   String get randomLabel => 'Crear un caso al azar';
   @override

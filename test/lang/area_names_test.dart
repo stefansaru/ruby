@@ -197,6 +197,10 @@ const Map<String, Set<String>> waitingForTheOwner = <String, Set<String>>{};
 const Map<String, Map<String, String>>
 approvedOverlaps = <String, Map<String, String>>{
   'en-GB': <String, String>{
+    'hotel|Bar / bar counter':
+        'a bar has a bar counter (room audit, owner 2026-12-05)',
+    'workshop|Mail Room / mail sacks':
+        'mail sacks belong to the mail room (room audit, 2026-12-05)',
     'flowers|Flower Rows / flower bed':
         'the market rows of stalls; a flower bed is a planted bed',
     'paris|Bookshop / bookshelf': 'a shop of books holds a small bookshelf',
@@ -207,6 +211,8 @@ approvedOverlaps = <String, Map<String, String>>{
         'Christmas is the season, not a thing',
   },
   'en-US': <String, String>{
+    'hotel|Bar / bar counter':
+        'a bar has a bar counter (room audit, owner 2026-12-05)',
     'flowers|Flower Rows / flower bed':
         'the market rows of stalls; a flower bed is a planted bed',
     'wintercity|Bus Stop / bus':
@@ -215,6 +221,10 @@ approvedOverlaps = <String, Map<String, String>>{
         'Christmas is the season, not a thing',
   },
   'pl': <String, String>{
+    'hotel|Bar / bar counter':
+        'a bar has a bar counter (room audit, owner 2026-12-05)',
+    'village|Post Office / mail sacks':
+        'mail sacks belong to the post office (room audit, 2026-12-05)',
     'flats|Laundry / washer':
         'a laundry holds a washer; a drying room would be wrong',
     'snowtrain|Luggage Car / luggage rack':
@@ -224,6 +234,10 @@ approvedOverlaps = <String, Map<String, String>>{
     'village|Post Office / postbox': 'the postbox belongs to the post office',
   },
   'pt-BR': <String, String>{
+    'hotel|Bar / bar counter':
+        'a bar has a bar counter (room audit, owner 2026-12-05)',
+    'village|Post Office / mail sacks':
+        'mail sacks belong to the post office (room audit, 2026-12-05)',
     'cabin|Kitchen / kitchen worktop': 'kitchen and kitchen worktop; "bancada" alone is the tool bench (GEN-069)',
     'camp|Kitchen / kitchen worktop': 'kitchen and kitchen worktop; "bancada" alone is the tool bench (GEN-069)',
     'catcafe|Kitchen / kitchen worktop': 'kitchen and kitchen worktop; "bancada" alone is the tool bench (GEN-069)',
@@ -240,6 +254,10 @@ approvedOverlaps = <String, Map<String, String>>{
         'Christmas is the season, not a thing',
   },
   'pt-PT': <String, String>{
+    'hotel|Bar / bar counter':
+        'a bar has a bar counter (room audit, owner 2026-12-05)',
+    'village|Post Office / mail sacks':
+        'mail sacks belong to the post office (room audit, 2026-12-05)',
     'cabin|Kitchen / kitchen worktop': 'kitchen and kitchen worktop; "bancada" alone is the tool bench (GEN-069)',
     'camp|Kitchen / kitchen worktop': 'kitchen and kitchen worktop; "bancada" alone is the tool bench (GEN-069)',
     'catcafe|Kitchen / kitchen worktop': 'kitchen and kitchen worktop; "bancada" alone is the tool bench (GEN-069)',
@@ -251,6 +269,10 @@ approvedOverlaps = <String, Map<String, String>>{
     'village|Post Office / postbox': 'the postbox belongs to the post office',
   },
   'ro': <String, String>{
+    'hotel|Bar / bar counter':
+        'a bar has a bar counter (room audit, owner 2026-12-05)',
+    'village|Post Office / mail sacks':
+        'mail sacks belong to the post office (room audit, 2026-12-05)',
     'snowtrain|Luggage Car / luggage rack':
         'luggage car and luggage rack; no other word, a freight car is wrong',
     'stable|Hay Loft / hay bale':
@@ -262,6 +284,12 @@ approvedOverlaps = <String, Map<String, String>>{
     'village|Post Office / postbox': 'the postbox belongs to the post office',
   },
   'es': <String, String>{
+    'hotel|Bar / bar counter':
+        'a bar has a bar counter (room audit, owner 2026-12-05)',
+    'village|Post Office / mail sacks':
+        'mail sacks belong to the post office (room audit, 2026-12-05)',
+    'workshop|Mail Room / mail sacks':
+        'mail sacks belong to the mail room (room audit, 2026-12-05)',
     'flowers|Tea Garden / planter':
         'a tea garden holds planters: jardín and jardinera',
     'grandma|Bathroom / bathtub':
@@ -270,6 +298,12 @@ approvedOverlaps = <String, Map<String, String>>{
         'bathroom and bathtub: baño and bañera, a room and a thing',
     'home|Bathroom / bathtub':
         'bathroom and bathtub: baño and bañera, a room and a thing',
+  },
+  'fr': <String, String>{
+    'hotel|Bar / bar counter':
+        'a bar has a bar counter (room audit, owner 2026-12-05)',
+    'village|Post Office / mail sacks':
+        'mail sacks belong to the post office (room audit, 2026-12-05)',
   },
 };
 
@@ -306,7 +340,6 @@ differentWords = <String, Map<String, String>>{
     'wintercity|Department Store / stool': '"store" and "stool": two words',
     'wintercity|Department Store / stove': '"store" and "stove": two words',
     'wintertown|Toy Shop / stool': '"store" and "stool": two words',
-    'wintertown|Toy Shop / stove': '"store" and "stove": two words',
     'workshop|Store Room / stool': '"store" and "stool": two words',
   },
   'fr': <String, String>{

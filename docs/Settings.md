@@ -308,6 +308,88 @@ The tables below are written from `lib/data/settings.dart` (last on the evening 
 the data); `test/data/mapping_test.dart` checks
 the list itself and every shipped case against it.
 
+## The round of 2026-12-05: rooms for animals, furniture groups, shops, the room audit
+
+**Rooms for animals** (GEN-071; owner, 2026-12-05: "I would like reindeer to not be
+inside people buildings/house/cafe but they can be inside barn, etc."; ruling "Animal
+places only"). `AreaSpec.animals` marks the rooms indoors where a Christmas reindeer may
+stand: the Stable's Stalls, Hay Loft, Tack Room and Sleigh Shed, Grandma's Garage, the
+Frozen Lake's Boat House and the Snow Train's Luggage Car. Who stays where is
+`CastMember.stays` in `lib/data/christmas.dart`: the four reindeer `animalPlaces`, Frosty
+`outdoors` ("Never indoors"). *Why data, not names in code:* a room or a member added
+later says it once, where it is defined.
+
+**Furniture groups** (GEN-072; owner, 2026-12-05, problem 81: three tables in the Cafe; "I
+would like the room to be more visually varied and more naturally looking"; ruling
+"Furniture groups"). `furnitureGroups` in `lib/data/settings.dart`: a table or a long
+table gets a chair or a stool beside it, a desk or a corner desk a chair, a sofa, long
+sofa or corner sofa a rug or an armchair, each only where the room lists the partner. A
+head with no free square for a partner is not laid. Measured over the packs: heads with a
+partner beside them rose from 4 to 8 % to 100 %, cafes with three tables or more from 17
+to none, kinds per room in every pack (`output/round_1205/before.txt`, `after.txt`).
+
+**The shops of Winter Town and Winter City** (owner, 2026-12-05, problems 82 to 84: an old
+stove, a museum display case and a bread counter in the Chocolate Shop, a bread counter in
+the Coffee House; "we should use specific objects"). Until the shops' own drawings come
+(praline counter, sweet-jar shelf, chocolate fountain, coffee bar, coffee-bean sacks, cake
+stand, toy shelf: prompted by the art side), they hold kinds already drawn:
+
+- the **Chocolate Shop**: table, chair, stool, shelf, corner bench, long rug and the
+  service counter, its must (was: table, chair, shelf, stove, counter, display case,
+  corner bench; must counter or display case);
+- the **Coffee House**: the service counter for the counter, must table or service counter;
+- the **Toy Shop** keeps its display case (owner: problem 84 named only the Chocolate
+  Shop's).
+
+Winter Town lost its stove and counter kinds, Winter City its counter (no room listed
+them). Both rooms keep three long kinds and two of one square.
+
+**The room audit of 2026-12-05** (`output/audit_1205/objects_by_area.md`, owner "Approve
+all"). Applied the same day, with kinds already drawn, in all three modes (the five
+Detective places the cats share follow): 31 removals and swaps and 3 additions in 24 rooms:
+
+- Beach **Pier**: the indoor chair and side table out, the rope coil and the barrel of the
+  Ship in;
+- City **Shop**: the park bench out; **Bank**: the reception desk for the post-office
+  service counter, and its must;
+- Train and Snow Train: the wooden crate out of the **Engine**; the wooden corner bench
+  out of **Second Class** (must: seat or seat pair table) and the **Dining Car**, which
+  also lost the bread counter and the kitchen L and gained the seat pair table; the
+  **Luggage Car** without the coat rail and the trunk (the trunk stack carries the look);
+- Ship **Deck** and **Bow**, Camp **Fire Ring**: no indoor dining chair;
+- Hotel **Bar**: the bar counter for the bread counter and the kitchen L, and its must;
+- Cabin **Bedroom**: no office desk with a computer; Workshop **Mail Room** and Village
+  **Post Office**: the mail sacks for Santa's toy sack; Stable **Tack Room**: no coat
+  rail; Village **Bakery**: no museum case (its must is the stove and the counters until a
+  bread oven is drawn); Village **Inn**: the bar counter for the bread counter; Winter
+  Town **Town Hall**: the reception desk for the service counter; Winter City **Station
+  Hall**: the trunk stack for the trunk;
+- the waiting London **Pub** got the bar counter (in no pack).
+
+No new name was needed: the kinds moved in (rope coil, barrel, reception desk, bar counter,
+mail sacks, trunk stack, seat pair table) are named in every language already. The
+Stable's snow bank took the letter `c` the coat rail left (a digit only where the letters
+run out). The trains' rooms stay below the minimums (TODO 221).
+
+**Waiting for a drawing** (the owner's rule of 2026-12-05: a room the fix would take below
+its minimums, two kinds of one square and three long, or whose fix needs one of the
+seventeen new objects, keeps its old kind until that drawing comes): the three
+**Bathrooms** (Home, the cats' Home, Grandma's: the wardrobe, until a washstand and a
+vanity unit); the **Cafes** of the Beach, City, Park, Museum and Winter Park (the kitchen
+L, a corner cafe counter); the **Canteens** of both Schools (a serving counter); the
+Camp's **Tents** and **Field** (the chair, a camp chair); the Ship's **Bridge** (a ship's
+wheel); the City **Bank**'s safe; the **Flower Rows** (a flower stall); the Paris and
+Rooftops **Bakeries** and the Village Bakery's case (a pastry case) and stove (a bread
+oven); the Cabin **Pantry** (larder shelves); the Workshop **Store Room** and the Toy
+Shop (a toy shelf) and the **Wrapping Room** (a wrapping table); the **Tack Room** (a
+saddle rack); the Cairo **Spice Lane** and the India **Tea Stall** (spice sacks, a chai
+stall). Also waiting, for a name and not a drawing: the IT Office's **Reception** and the
+Police **Front Desk** keep the service counter and the school desk, because the reception
+desk reads too like the desk beside it (GEN-069) until those desks are the long desk
+(drawn, `wide/long_desk`, not yet named in any language); the **Open Office**,
+**Detectives** and the Arena's **Stage**, **Practice Room** and **Commentary Box** wait for
+the long desk too.
+
 ## Titles
 
 **A case title names the case's find, with an adjective that fits it** ("The Sparkling

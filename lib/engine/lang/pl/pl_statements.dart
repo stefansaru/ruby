@@ -486,6 +486,35 @@ mixin PlStatements on WordingBase, PlNames {
     if (mode == Mode.cat && c.areas.any((AreaDef a) => a.closed)) {
       out.add('Żaden kot nie wchodzi do wody.');
     }
+    // Who is kept out of which areas (GEN-071; owner, 2026-12-05). Agent
+    // draft (TODO 142).
+    for (final b in c.barred) {
+      out.add(barredRule(c, b, mode));
+    }
     return <String>[for (final r in out) plTie(r)];
   }
+
+  /// Agent draft (GEN-071, 2026-12-05; TODO 142).
+  @override
+  String barredRule(CaseDef c, Barred rule, Mode mode) => plTie(
+    switch (rule.rule) {
+      BarredRule.animals => 'Renifery nie wchodzą do domów, sklepów ani sal.',
+      BarredRule.outdoors => <String>[
+        for (final p in rule.people)
+          '${personName(c.people[p])} nigdy nie wchodzi do środka.',
+      ].join(' '),
+    },
+  );
+
+  /// Agent draft (GEN-071, 2026-12-05; TODO 142).
+  @override
+  String barredHere(CaseDef c, Barred rule, Mode mode) => plTie(
+    switch (rule.rule) {
+      BarredRule.animals => 'Żaden renifer nie może tu być.',
+      BarredRule.outdoors => <String>[
+        for (final p in rule.people)
+          '${personName(c.people[p])} nie może tu być.',
+      ].join(' '),
+    },
+  );
 }

@@ -127,7 +127,8 @@ void main() {
       // Easy first (owner, 2026-12-03); the lessons under their tab, told
       // in the mode's telling.
       final easy = readHeader(packsFor(mode)['easy']!.first);
-      expect(find.text(words.caseTitle(easy.id, easy.title)), findsOneWidget);
+      // No titles since 2026-12-05 (APP-UX-025): the row by its case.
+      expect(find.byKey(ValueKey<String>(easy.id)), findsOneWidget);
       await _tapTab(tester, lessonsLabel);
       await tester.pumpAndSettle();
       final lesson = readHeader(lessonsFor(mode).first.text);
@@ -136,7 +137,7 @@ void main() {
       await _tapTab(tester, tierLabel(Tier.tutorial));
       await tester.pumpAndSettle();
       final first = readHeader(packsFor(mode)['tutorial']!.first);
-      expect(find.text(words.caseTitle(first.id, first.title)), findsOneWidget);
+      expect(find.byKey(ValueKey<String>(first.id)), findsOneWidget);
       // Back to the main page.
       await tester.pageBack();
       await tester.pumpAndSettle();
@@ -175,7 +176,7 @@ void main() {
       await _tapTab(tester, tierLabel(Tier.tutorial));
       await tester.pumpAndSettle();
       final first = readHeader(packsFor(mode)['tutorial']!.first);
-      await tester.tap(find.text(words.caseTitle(first.id, first.title)));
+      await tester.tap(find.byKey(ValueKey<String>(first.id)));
       await tester.pumpAndSettle();
       expect(find.byType(CaseScreen), findsOneWidget);
       await _menuHasNoMode(tester, '${mode.name} case');

@@ -87,3 +87,5 @@ Conventions:
 | [GEN-068](GEN-068.md) | A hint step says which square a statement about others takes, and why |
 | [GEN-069](GEN-069.md) | No two object names one could take for the other |
 | [GEN-070](GEN-070.md) | In Cats mode a cat is only on what a cat can be on, and never in the water |
+| [GEN-071](GEN-071.md) | In Christmas mode the reindeer stay out of people's buildings and Frosty never goes indoors |
+| [GEN-072](GEN-072.md) | Furniture comes in groups: a table with a chair, a desk with a chair, a sofa with a rug or an armchair |

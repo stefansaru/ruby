@@ -8,11 +8,13 @@ import '../theme/mode_look.dart';
 import '../widgets/art.dart';
 import '../widgets/term_picture.dart';
 import '../widgets/ui_art.dart';
+import 'about_card.dart';
+import 'licences_screen.dart';
 
 /// The three-dots menu, the same on the main page, a list and in a case:
 /// heads or letters, the numbers round the grid, the sound, the vibration,
 /// the language,
-/// the glossary, the licences. No mode: the mode is chosen by the doors of
+/// the glossary, the licences, About. No mode: the mode is chosen by the doors of
 /// the main page only (owner, 2026-12-02; APP-UX-017).
 class AppMenu extends StatelessWidget {
   const AppMenu({this.story, this.enabled = true, super.key});
@@ -84,10 +86,14 @@ class AppMenu extends StatelessWidget {
                 Progress.vibration.value ? Sfx.toggleOn : Sfx.toggleOff,
               );
             case 'licenses':
-              showLicensePage(
-                context: context,
-                applicationName: words.appTitle,
+              // The game's own page, with a search (owner, 2026-12-05;
+              // APP-UX-024): Flutter's page headed the list with the
+              // game's name and "Powered by Flutter".
+              Navigator.of(context).push(
+                MaterialPageRoute<void>(builder: (_) => const LicencesScreen()),
               );
+            case 'about':
+              showAbout(context);
             case 'heads':
               Progress.setHeads(value: true);
               Sounds.play(Sfx.toggleOn);
@@ -217,6 +223,20 @@ class AppMenu extends StatelessWidget {
                     words.licensesLabel,
                   )
                 : Text(words.licensesLabel),
+          ),
+          // Last (owner, 2026-12-05: "an about button inside the settings
+          // three dots menu"; APP-UX-023).
+          PopupMenuItem<String>(
+            value: 'about',
+            child: _Choice(
+              const UiIcon(
+                UiArt.about,
+                fallback: Icons.info_outline,
+                size: size,
+                fallbackSize: 22,
+              ),
+              words.aboutLabel,
+            ),
           ),
         ],
       );

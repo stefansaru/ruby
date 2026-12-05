@@ -16,6 +16,7 @@ import 'package:ruby/engine/case_text.dart';
 import 'package:ruby/engine/hint_story.dart';
 import 'package:ruby/engine/lang/lang.dart';
 import 'package:ruby/engine/session.dart';
+import 'package:ruby/engine/tier.dart';
 import 'package:ruby/main.dart';
 import 'package:ruby/screens/case_bar.dart';
 import 'package:ruby/screens/case_screen.dart';
@@ -129,26 +130,30 @@ void main() {
       expect(find.text(w.hintLastButton), findsOneWidget);
     });
 
-    testWidgets('[$code] APP-UX-022 the longest title of the packs is read '
-        'whole under the bar of its case on a phone 360 wide (no longer in '
-        'the bar since 2026-12-04), and the buttons of the bar stay', (
+    testWidgets('[$code] APP-UX-022 the longest line of the bar ("Case 100 · '
+        'Very hard" and the like; the title until 2026-12-05) is read whole '
+        'under the bar of its case on a phone 360 wide, and the buttons of '
+        'the bar stay', (
       tester,
     ) async {
       await loadGameFonts(tester);
       _phone(tester, 360, 760);
       final w = speak(language);
       Progress.language.value = language;
-      // The three longest titles, as this language says them.
+      // The three longest lines, as this language says them: the last case
+      // of the longest levels' names.
       final titles = <(String, List<String>, int)>[
-        for (final pack in <List<String>>[
-          ...casePacks.values,
-          christmasPackCases,
-        ])
-          for (var i = 0; i < pack.length; i++)
-            () {
-              final head = readHeader(pack[i]);
-              return (w.caseTitle(head.id, head.title), pack, i);
-            }(),
+        for (final MapEntry<String, List<String>>(key: name, value: pack)
+            in casePacks.entries)
+          if (pack.isNotEmpty)
+            (
+              w.caseLine(
+                pack.length,
+                Tier.values.firstWhere((Tier t) => t.name == name),
+              ),
+              pack,
+              pack.length - 1,
+            ),
       ]..sort((a, b) => b.$1.length.compareTo(a.$1.length));
       for (final (String title, List<String> pack, int index) in titles.take(
         3,

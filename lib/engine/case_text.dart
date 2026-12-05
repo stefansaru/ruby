@@ -59,6 +59,8 @@ class _Parser {
   final List<(int, List<String>)> extraLines = <(int, List<String>)>[];
   final List<(int, List<String>)> openLines = <(int, List<String>)>[];
   final List<(int, List<String>)> closedLines = <(int, List<String>)>[];
+  final List<(int, List<String>)> barredLines = <(int, List<String>)>[];
+  final List<Barred> barred = <Barred>[];
   (int, List<String>)? solutionLine;
 
   Never fail(String message, [int? line]) =>
@@ -151,6 +153,10 @@ class _Parser {
         // "closed W": the bare floor of area W holds no piece (GEN-070).
         case 'closed':
           closedLines.add((lineNo, t));
+        // "barred animals DC A F": a rule keeps D and C out of areas A and
+        // F (GEN-071).
+        case 'barred':
+          barredLines.add((lineNo, t));
         case 'person' || _silentWord || _oldSilentWord:
           final silent = t[0] != 'person';
           if (t.length < 4 || t.length > 5 || t[1].length != 1) {
@@ -232,6 +238,11 @@ class _Parser {
       }
     }
 
+    for (final (int n, List<String> t) in barredLines) {
+      lineNo = n;
+      _barred(t);
+    }
+
     for (final (int n, List<String> t) in openLines) {
       lineNo = n;
       _opening(t);
@@ -273,6 +284,7 @@ class _Parser {
       noTouch: noTouch,
       lost: lost,
       solution: solution,
+      barred: barred,
     );
     if (people.length > c.capacity) {
       fail('${people.length} people cannot fit: the grids hold ${c.capacity}');
@@ -416,6 +428,34 @@ class _Parser {
       fail('two openings on the same side of one square');
     }
     openings.add(opening);
+  }
+
+  /// A `barred` line (GEN-071): `barred <rule> <ids> <area> [<area> ...]`,
+  /// where the ids are the letters of the people it keeps out, written
+  /// together ("DCV"), and the areas are those they are kept out of.
+  void _barred(List<String> t) {
+    if (t.length < 4) fail('barred <rule> <people> <area>...');
+    final rule = BarredRule.values
+        .where((BarredRule r) => r.name == t[1])
+        .firstOrNull;
+    if (rule == null) fail('unknown rule "${t[1]}"');
+    if (barred.any((Barred b) => b.rule == rule)) {
+      fail('the rule ${t[1]} is given twice');
+    }
+    final who = <int>[];
+    for (final id in t[2].split('')) {
+      final p = _person(id);
+      if (people[p].isSilent) fail('no rule keeps the silent piece out');
+      if (who.contains(p)) fail('person $id is named twice');
+      who.add(p);
+    }
+    final where = <int>[];
+    for (final code in t.skip(3)) {
+      final a = _area(code);
+      if (where.contains(a)) fail('area $code is named twice');
+      where.add(a);
+    }
+    barred.add(Barred(rule, who, where));
   }
 
   int _person(String s) {
@@ -634,10 +674,19 @@ class CaseHeader {
     required this.setting,
     required this.sizes,
     required this.people,
+    this.lost,
   });
   final String id;
+
+  /// Kept in the case text and the packs (GEN-033); no screen shows it
+  /// since 2026-12-05 (owner: "please remove the level titles";
+  /// APP-UX-025).
   final String title;
   final String setting;
+
+  /// What a Christmas case is about (`lost` line), else null: with [id],
+  /// what the list shows for a solved case (`findFor`, APP-UX-025).
+  final String? lost;
 
   /// (rows, columns) of each grid.
   final List<(int, int)> sizes;
@@ -650,6 +699,7 @@ CaseHeader readHeader(String text) {
   var id = '';
   var title = '';
   var setting = '';
+  String? lost;
   var people = 0;
   final sizes = <(int, int)>[];
   for (final raw in text.split('\n')) {
@@ -664,6 +714,8 @@ CaseHeader readHeader(String text) {
         title = rest;
       case 'setting':
         setting = rest;
+      case 'lost':
+        lost = rest;
       case 'grid':
         final t = rest.split(RegExp(r'\s+'));
         final rows = t.length == 3 ? int.tryParse(t[1]) : null;
@@ -679,6 +731,7 @@ CaseHeader readHeader(String text) {
     setting: setting,
     sizes: sizes,
     people: people,
+    lost: lost,
   );
 }
 
@@ -802,6 +855,13 @@ String writeCase(CaseDef c) {
       '${p.isSilent ? _silentWord : 'person'} ${p.id} '
       '${p.name.replaceAll(' ', '_')} '
       '${p.gender == Gender.male ? 'm' : 'f'}$traits',
+    );
+  }
+  for (final r in c.barred) {
+    b.writeln(
+      'barred ${r.rule.name} '
+      '${r.people.map((int p) => c.people[p].id).join()} '
+      '${r.areas.map((int a) => c.areas[a].code).join(' ')}',
     );
   }
   for (final clue in c.clues) {

@@ -48,9 +48,8 @@ Future<void> _everyCaseOpens(
       expect(row.onTap, isNotNull, reason: '${tier.name} $i');
     }
     // And the last one, which no order of play reaches first, opens.
-    final last = find.text(
-      words.caseTitle(readHeader(pack.last).id, readHeader(pack.last).title),
-    );
+    // The row by its case: no titles since 2026-12-05 (APP-UX-025).
+    final last = find.byKey(ValueKey<String>(readHeader(pack.last).id));
     await tester.scrollUntilVisible(
       last,
       2000,

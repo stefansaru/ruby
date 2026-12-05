@@ -386,7 +386,9 @@ void main() {
           for (final k in s.kinds.where(engine.allows)) k.name,
         };
         expect(listed, <String>{
-          'seat', 'crate', 'control desk', 'driver seat', 'control console', //
+          // No wooden crate in the modern cab (room audit, owner
+          // 2026-12-05).
+          'seat', 'control desk', 'driver seat', 'control console', //
         }, reason: id);
         final musts = <String>{
           for (final k in s.kinds)

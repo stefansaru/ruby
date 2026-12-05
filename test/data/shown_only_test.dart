@@ -104,6 +104,10 @@ String? hintsFault(CaseDef c, Mode mode, {bool whole = true}) {
       if (cited == null || cited == silentRule || cited == noTouchRule) {
         continue;
       }
+      // A rule that keeps people out of areas (GEN-071) is shown too.
+      if (barredOfIndex(cited) >= 0 && barredOfIndex(cited) < c.barred.length) {
+        continue;
+      }
       if (cited < 0 || cited >= c.clues.length) {
         return 'a step of the hint for ${c.people[h.person].name} cites '
             'no shown statement';

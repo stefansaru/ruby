@@ -1,0 +1,59 @@
+Create ONE pixel-art sheet of four drawings of LARGE OBJECTS (CORNER DESK), each covering several squares of the map, for the game described below.
+
+ABOUT THE GAME
+
+These sprites are for "Ruby Detective Sudoku", a cosy mystery logic puzzle for phones. The screen shows a small map seen from above: a grid of square cells divided into named areas (Kitchen, Garden, Pond...) by thick walls. Objects stand on some cells. The player reads short clues ("She was beside a table", "He was on a chair") and places one token per row and column until only one square is left for the stolen ruby; whoever shared its area is the thief. The mood is a board game on a rainy afternoon: warm, tidy, friendly. Nothing is shown of the theft itself.
+
+In the game one cell is drawn 30-56 pixels wide, so everything must read instantly at that size, and the player must be able to tell at a glance WHICH object is on a cell, because the clues name objects.
+
+ART STYLE
+
+- Crisp, detailed pixel art at about 80 pixels per map square, clean hard edges, in the spirit of a classic 16-bit RPG.
+- Crisp square pixels, a dark 1-2 pixel outline, a limited warm palette, subtle pixel shading only.
+- No anti-aliasing, no blur, no gradients, no painterly rendering, no smooth vector edges, no 3D, no photorealism.
+- Hand-made look: simple shapes, a few well-chosen details, the same outline weight and the same light direction (from the top left) on every drawing.
+- Cosy and family-friendly: no blood, no weapons, no bodies, nothing frightening.
+
+WHAT THESE ARE FOR
+
+THIS IS A THIRD TRY, of variant 2 only. On the second try (input/new24, 2026-12-05) variant 1, the oak desk, came out right and is in the game: attach `objects_long_simple_4` FIRST, its TOP ROW is the model of the shape, the view and the three big things. Variant 2 was REFUSED: variant 2 (cream) came back wrong: two of its four drawings are slanted, a corner cut off on a diagonal and the front faces drawn at an angle; one has a second screen standing on its side arm; two have no screen at all. This time draw the four cream drawings EXACTLY as the oak row, the same L, the same view from the front and above with every edge straight along the cell's sides and NO slanted or cut-off corner, the same low front face of drawers; ONLY the colours change: a cream-white desk with a green lamp. On each, ONE screen with its keyboard (never two, never none), ONE green desk lamp and ONE stack of books.
+
+Most objects of the game fill one map cell. These are bigger: each covers TWO or THREE neighbouring cells. The game treats every cell of an object separately, so an object must be spread EVENLY over its cells: cut into squares, every square holds an equal part of it, no square is nearly empty, and each part still reads as part of that object when seen alone.
+
+FOUR WAYS ROUND. A corner piece covers three squares of a 2 x 2 block and leaves one quarter empty, and it can stand four ways round in a room: with the empty quarter at the top right, top left, bottom right or bottom left. The game does NOT rotate pictures, so EACH way round is its own drawing. All four show the SAME object, turned in the room and drawn again from the same camera, with the light still coming from the top left. They are NOT one picture rotated or mirrored: what was the back stays the back, and anything seen from the front keeps its front towards the bottom of the cell.
+
+TWO VARIANTS. Each object is drawn in two variants, so that two rooms do not look the same. Both variants are the SAME KIND of thing, the same size and the same shape: the player must read the same word for both. They differ in colour and in one or two details, as listed.
+
+THIS SHEET DRAWS AGAIN, SIMPLER, drawings that are ALREADY IN THE GAME (owner, 2026-12-04: "some of the objects e.g. counters with things on it are way too detailed, perhaps we can lessen the details ... as they are too crowded"). Attach `objects_long_13` and `objects_long_simple_4`, the sheets they came on, and draw each drawing named below as the SAME object, the same colours and the same shape, but SIMPLER: big readable shapes, at most 2-3 objects on top (e.g. a till and one cake dome), no clutter of tiny items, readable at 40 pixels a square. In the game a map square is often only 40 pixels wide, and at that size the many small things on the attached drawings (jars, cups, crumbs, loose papers, small tools, thin stands) melt into a speckled noise in which the object can no longer be named. Keep the object itself exactly: its kind, its outline and proportions, its view, its colours, its frame, legs and front. Of what stands on it or in it, keep ONLY the two or three things named below, and draw each of them BIG, with its own clear dark outline and a little bare surface round it. Pixel size: about 80 pixels across each square the object covers, the same as on `objects_long_22` and `objects_long_60`, which also show the calm amount of detail wanted. Still crisp square pixel art with a dark outline and flat shading: NOT smoother, NOT painted, NO anti-aliasing. Every square of an object still carries one of the big things kept, so that it still reads as full and blocking; but full of FEW BIG things, not many small ones. Only the drawings listed below are asked; every other object is in the game and stays.
+
+THE VIEW. Each object says how it is seen. FROM STRAIGHT ABOVE is a flat plan view, with no front and no side face. FROM THE FRONT AND ABOVE is the view of the game's furniture: mostly the top, and below it a low front face. Keep to the view given for the object in all its drawings. No cast shadow under anything.
+
+THE OBJECTS
+
+- CORNER DESK - THREE squares round a corner (an L). An L-shaped CORNER DESK seen from the front and above, with a front face of drawers and panels below its top; on its arms only THREE BIG things: a screen with a keyboard, a desk lamp and ONE neat stack of books. No loose sheets of paper, no pens, no small things. IT BLOCKS ITS SQUARES, nobody can be on it: draw it DARKER, solid and heavy, its whole top taken up, so that there is plainly no room to stand. Variant 1 has the colours of the one ALREADY DRAWN and shown on the reference sheet (oak wood). Variant 2: a cream-white desk with a green lamp.
+
+WHAT TO DRAW - 4 CELLS, LEFT TO RIGHT, ROW BY ROW
+
+Row 1: 1. CORNER DESK, VARIANT 2 (a cream-white desk with a green lamp), CORNER PIECE with the TOP RIGHT quarter of the cell EMPTY: the L fills the other three quarters; 2. CORNER DESK, VARIANT 2 (a cream-white desk with a green lamp), CORNER PIECE with the TOP LEFT quarter of the cell EMPTY: the L fills the other three quarters.
+Row 2: 3. CORNER DESK, VARIANT 2 (a cream-white desk with a green lamp), CORNER PIECE with the BOTTOM RIGHT quarter of the cell EMPTY: the L fills the other three quarters; 4. CORNER DESK, VARIANT 2 (a cream-white desk with a green lamp), CORNER PIECE with the BOTTOM LEFT quarter of the cell EMPTY: the L fills the other three quarters.
+
+SHEET LAYOUT - ONE IMAGE, 2 COLUMNS x 2 ROWS
+
+- ONE image with the aspect ratio 1:1, divided into EXACTLY 2 columns x 2 rows = 4 cells OF EQUAL SIZE: every column has the same width and every row the same height.
+- With this aspect ratio every cell is exactly square.
+- Draw the cell borders as THIN 1-PIXEL SOLID BLACK LINES (#000000) between all cells and around the outside edge, so every cell is a closed box.
+- The background inside every cell is plain solid WHITE (#FFFFFF). It is cut away afterwards, so draw NO floor, NO grass, NO shadow and NO scenery behind anything.
+- NO PURE WHITE INSIDE A DRAWING: white is cut away by colour. Use cream, pale grey or pale blue instead, and give every drawing a dark 1-2 pixel outline all the way round.
+- No text, labels, numbers or arrows anywhere on the image.
+- The cells are all of ONE size, and each holds ONE drawing, centred. What matters is that EACH DRAWING HAS ITS TRUE SHAPE (a lying drawing of two squares is twice as wide as tall, a corner piece is as wide as it is tall) and that all drawings are at one scale; a drawing is never stretched to the shape of its cell. NOTHING touches a grid line.
+- A CORNER PIECE is drawn inside a SQUARE, as wide as the cell's shorter side and centred in the cell. Think of that square as 2 x 2 quarters; the L covers three of them and both its arms are exactly HALF THE SQUARE thick, so the object is three equal squares. The fourth quarter, the one named in the list, stays plain white. The outer sides of the L reach almost to the cell's sides, with a small margin.
+- All drawings on the sheet are at ONE scale: a square of an object is the same size in every cell.
+
+FINAL CHECK
+
+- 2 x 2 equal cells, thin black grid, white background, no pure white inside a drawing.
+- Each corner piece has its empty quarter where the list says, and arms half the cell thick.
+- The four ways round are four drawings of one object, not one picture turned.
+- Variant 2 is the same kind of object as variant 1 in other colours.
+- What a person can be on is light and has a free flat place on every square; what blocks is darker and full.
+- No text, labels, numbers or arrows.

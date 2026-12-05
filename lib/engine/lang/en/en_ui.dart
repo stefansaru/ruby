@@ -76,6 +76,38 @@ mixin EnUi on WordingBase, EnCommon {
   @override
   String get licensesLabel => 'Licences';
 
+  /// The About card (owner, 2026-12-05, approved copy; APP-UX-023).
+  @override
+  String get aboutLabel => 'About';
+  @override
+  String aboutVersion(String version, String build) =>
+      'Version $version (build $build)';
+  @override
+  String get aboutStudio =>
+      'Jini Solutions is a small independent app studio in Bucharest, '
+      'Romania.';
+
+  /// The licences page (owner, 2026-12-05, approved copy; APP-UX-024).
+  @override
+  String get licencesThanks =>
+      'This game stands on the shoulders of open-source software. We thank '
+      'everyone who builds and maintains it.';
+  @override
+  String get licencesSearchHint => 'Search licences';
+  @override
+  String get licencesTitleTick => 'Title';
+  @override
+  String get licencesContentTick => 'Content';
+  @override
+  String get licencesCaseTick => 'Case sensitive';
+  @override
+  String get licencesNothing => 'Nothing found.';
+
+  /// Where the title was (owner, 2026-12-05: "Case 12 · Easy").
+  @override
+  String caseLine(int? number, Tier tier) =>
+      number == null ? tierLabel(tier) : 'Case $number · ${tierLabel(tier)}';
+
   /// The button under every list of cases, and what it says while a case
   /// is being made. A very hard one can take minutes, so that wait says so.
   @override

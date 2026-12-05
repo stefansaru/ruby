@@ -239,6 +239,10 @@ mixin EnHints on WordingBase, EnCommon, EnStatements, EnStory {
           "${term('area', 'area')} holds the ${findName(find)} and exactly "
           '**one** $who.';
     }
+    // A rule that keeps people out of areas says itself (GEN-071).
+    if (barredOfIndex(index) >= 0) {
+      return barredRule(c, c.barred[barredOfIndex(index)], mode);
+    }
     if (index == noTouchRule) {
       // A ruby is no person: the rule names nobody (2026-12-02).
       return 'No two were next to each other.';

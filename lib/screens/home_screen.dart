@@ -533,18 +533,46 @@ class _ModeListScreenState extends State<ModeListScreen> {
   }
 }
 
-/// The end of a row of a list: the drawn seal of a solved case, or an
-/// arrow; without the art, the green tick and the chevron of before. 32
-/// pixels: smaller, the seal's tick is lost (docs/Art.md 12.10).
-Widget _rowEnd({required bool solved}) => solved
-    ? UiIcon(
-        UiArt.markSolved,
-        fallback: Icons.check_circle,
-        color: Colors.green,
-        size: 32,
-        semanticLabel: words.solvedMark,
-      )
-    : const UiIcon(UiArt.next, fallback: Icons.chevron_right, size: 20);
+/// The end of a row of a list (owner, 2026-12-05: "Instead of the medal
+/// with green tick, we should put the image of the actual object that was
+/// found in the level select windows"; APP-UX-025): a solved case shows
+/// the drawing of its find, [find] told in [mode] (the stolen thing, the
+/// cats' find, what was lost at Christmas); an unsolved one nothing. While
+/// the drawing is not loaded, the drawn seal of before (or the green tick).
+/// 40 pixels: the seal was 32, and a find is a whole figure.
+Widget? _rowEnd({required bool solved, required Find find, required Mode mode}) {
+  if (!solved) return null;
+  return ValueListenableBuilder<Art?>(
+    valueListenable: Art.loaded,
+    builder: (context, art, _) {
+      final name = findDrawing(find, mode);
+      final image = art?.drawing(name);
+      if (image == null) {
+        return UiIcon(
+          UiArt.markSolved,
+          fallback: Icons.check_circle,
+          color: Colors.green,
+          size: 32,
+          semanticLabel: words.solvedMark,
+        );
+      }
+      return Semantics(
+        label: words.solvedMark,
+        image: true,
+        child: RawImage(
+          key: ValueKey<String>('found-$name'),
+          image: image,
+          width: findRowSize,
+          height: findRowSize,
+          filterQuality: artFilter,
+        ),
+      );
+    },
+  );
+}
+
+/// The size of the find's drawing at the end of a solved row.
+const double findRowSize = 40;
 
 /// The number of a row: on paper a disc of the mode's accent (the tabs'
 /// tan; ginger for the cats, ice at Christmas; APP-UX-015) with its ink,
@@ -645,20 +673,21 @@ class _LessonList extends StatelessWidget {
           itemCount: lessons.length,
           itemBuilder: (context, i) {
             final c = readHeader(lessons[i].text);
+            final told = lessonCase(lessons[i], mode);
             return SlideInRows.row(
               i,
               ListTile(
                 key: ValueKey<String>(c.id),
                 leading: _rowNumber(context, i + 1),
+                // A lesson keeps its title: it names what the lesson
+                // teaches, and is no made-up case title (APP-UX-025).
                 title: Text(words.caseTitle(c.id, c.title)),
-                subtitle: Text(
-                  lessonText(
-                    lessons[i].teaches,
-                    lessonCase(lessons[i], mode),
-                    mode,
-                  ),
+                subtitle: Text(lessonText(lessons[i].teaches, told, mode)),
+                trailing: _rowEnd(
+                  solved: solved.contains(c.id),
+                  find: findOf(told, mode),
+                  mode: mode,
                 ),
-                trailing: _rowEnd(solved: solved.contains(c.id)),
                 onTap: () => Navigator.of(context).push(
                   MaterialPageRoute<void>(
                     builder: (_) =>
@@ -698,10 +727,27 @@ class _PackList extends StatelessWidget {
             return SlideInRows.row(
               i,
               ListTile(
+                key: ValueKey<String>(c.id),
+                // No title (owner, 2026-12-05: "please remove the level
+                // titles, they are nonsense anyway"; ruled "Number only";
+                // APP-UX-025): the number, the line under it, and the
+                // find once solved.
                 leading: _rowNumber(context, i + 1),
-                title: Text(words.caseTitle(c.id, c.title)),
-                subtitle: Text(words.packLine(c.setting, size, c.people, mode)),
-                trailing: _rowEnd(solved: solved.contains(c.id)),
+                // One line, as it was under the title, drawn a little
+                // smaller when a long place's name meets the find.
+                title: FittedBox(
+                  fit: BoxFit.scaleDown,
+                  alignment: AlignmentDirectional.centerStart,
+                  child: Text(
+                    words.packLine(c.setting, size, c.people, mode),
+                    maxLines: 1,
+                  ),
+                ),
+                trailing: _rowEnd(
+                  solved: solved.contains(c.id),
+                  find: findFor(c.id, c.lost, mode),
+                  mode: mode,
+                ),
                 onTap: () => Navigator.of(context).push(
                   MaterialPageRoute<void>(
                     builder: (_) => CaseScreen(pack: pack, index: i),

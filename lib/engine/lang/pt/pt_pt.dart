@@ -64,6 +64,19 @@ class WordingPtPt extends WordingPtBr {
   @override
   String emUm(N n) => isFem(n) ? 'numa' : 'num';
 
+  /// The About card and the licences page in Portugal's words (2026-12-05,
+  /// agent drafts; APP-UX-023, APP-UX-024).
+  @override
+  String get aboutStudio =>
+      'A Jini Solutions é um pequeno estúdio independente de aplicações em '
+      'Bucareste, Roménia.';
+  @override
+  String get licencesThanks =>
+      'Este jogo apoia-se nos ombros do software de código aberto. '
+      'Agradecemos a todos os que o criam e mantêm.';
+  @override
+  String get licencesCaseTick => 'Distinguir maiúsculas';
+
   // ---- statements -----------------------------------------------------
 
   @override

@@ -794,7 +794,9 @@ class PieceLook {
   const PieceLook(this.name, [this.image]);
   final String name;
 
-  /// 128 by 128, the look already in its place on the template
+  /// One square at its own resolution (80 by 80 since tool/normalise_art.py
+  /// was run, 2026-12-05; 128 by 128 until then; the painters draw any
+  /// size whole into the tile), the look already in its place on the template
   /// ([LookTemplate], docs/Art.md section 12.2); null when there is no
   /// drawing: the game then draws a stand-in.
   final ui.Image? image;
@@ -951,6 +953,20 @@ Piece pieceOf(
 /// first, is its own drawing (`things/<key>`), and while that is not drawn
 /// a lettered disc in the gold ring ([pieceOf]; agent, 2026-12-02).
 const Set<String> _letteredFinds = <String>{'mouse'};
+
+/// The name of the drawing of [find] as the list of cases shows it on a
+/// solved row (owner, 2026-12-05: "we should put the image of the actual
+/// object that was found in the level select windows"; APP-UX-025): what
+/// is lost at Christmas (`christmas/lost_<key>`), the cats' mouse its own
+/// figure (`cats/victim`), and every other find its drawing under
+/// `things/`.
+String findDrawing(Find find, Mode mode) {
+  if (mode == Mode.christmas && lostThings.contains(find.key)) {
+    return 'christmas/lost_${find.key}';
+  }
+  if (_letteredFinds.contains(find.key)) return 'cats/$silentFigure';
+  return 'things/${thingFile(find.key)}';
+}
 
 /// The file name, under `things/`, of the drawing of the find [key]: the
 /// key itself, but where the art was cut under another name.

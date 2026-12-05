@@ -1624,7 +1624,9 @@ class _CaseScreenState extends State<CaseScreen> with TickerProviderStateMixin {
                 6,
             left: 16,
             right: 16,
-            child: TitleToast(words.caseTitle(c.id, c.title)),
+            child: TitleToast(
+              caseBarLine(c, widget.index, lesson: lesson != null),
+            ),
           ),
         if (now != null)
           Positioned.fill(

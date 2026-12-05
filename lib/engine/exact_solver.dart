@@ -134,7 +134,8 @@ _Scene _sceneOf(CaseDef c) {
       identical(have.c.openings, c.openings) &&
       identical(have.c.kinds, c.kinds) &&
       identical(have.c.grids, c.grids) &&
-      identical(have.c.people, c.people)) {
+      identical(have.c.people, c.people) &&
+      identical(have.c.barred, c.barred)) {
     return have;
   }
   return _scenes[c.cells] = _Scene(c);
@@ -208,6 +209,11 @@ class _Scene {
       Map<Object, Map<int, List<List<int>?>>>.identity();
 
   static final Object noTouchKey = Object();
+
+  /// The key of the masks of the rules that keep people out of areas
+  /// (GEN-071), one per rule: a mask is kept per person, and the rule's
+  /// index is the same for the case wherever it is asked.
+  final Map<int, Object> barredKeys = <int, Object>{};
 
   List<int> _where(bool Function(int x) test) {
     final m = List<int>.filled(w, 0);
@@ -329,7 +335,12 @@ class _Search {
       live.setRange(p * w, p * w + w, s.occupiable);
     }
     for (final u in atoms.unary) {
-      final m = s.testMask(clues[u.clue], u.person, u.test);
+      // A rule's piece (GEN-071) is keyed by its rule, a clue's by the
+      // clue.
+      final key = u.clue < 0
+          ? s.barredKeys.putIfAbsent(u.clue, Object.new)
+          : clues[u.clue];
+      final m = s.testMask(key, u.person, u.test);
       final base = u.person * w;
       for (var i = 0; i < w; i++) {
         live[base + i] &= m[i];

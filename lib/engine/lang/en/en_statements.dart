@@ -444,6 +444,30 @@ mixin EnStatements on WordingBase, EnCommon {
     if (mode == Mode.cat && c.areas.any((AreaDef a) => a.closed)) {
       out.add('No cat goes in the water.');
     }
+    // Who is kept out of which areas (GEN-071; owner, 2026-12-05).
+    for (final b in c.barred) {
+      out.add(barredRule(c, b, mode));
+    }
     return out;
   }
+
+  /// Approved by the owner on 2026-12-05 (GEN-071).
+  @override
+  String barredRule(CaseDef c, Barred rule, Mode mode) => switch (rule.rule) {
+    BarredRule.animals => 'Reindeer stay out of houses, shops and halls.',
+    BarredRule.outdoors => <String>[
+      for (final p in rule.people)
+        '${personName(c.people[p])} never goes indoors.',
+    ].join(' '),
+  };
+
+  /// Approved by the owner on 2026-12-05 (GEN-071).
+  @override
+  String barredHere(CaseDef c, Barred rule, Mode mode) => switch (rule.rule) {
+    BarredRule.animals => 'No reindeer can be here.',
+    BarredRule.outdoors => <String>[
+      for (final p in rule.people)
+        '${personName(c.people[p])} cannot be here.',
+    ].join(' '),
+  };
 }

@@ -511,8 +511,33 @@ mixin PtStatements on WordingBase, PtNames, PtCommon {
     if (mode == Mode.cat && c.areas.any((AreaDef a) => a.closed)) {
       out.add('Nenhum gato entra na água.');
     }
+    // Who is kept out of which areas (GEN-071; owner, 2026-12-05). Agent
+    // draft (TODO 142), the same in Brazil and Portugal.
+    for (final b in c.barred) {
+      out.add(barredRule(c, b, mode));
+    }
     return out;
   }
+
+  /// Agent draft (GEN-071, 2026-12-05; TODO 142).
+  @override
+  String barredRule(CaseDef c, Barred rule, Mode mode) => switch (rule.rule) {
+    BarredRule.animals => 'As renas não entram em casas, lojas nem salões.',
+    BarredRule.outdoors => <String>[
+      for (final p in rule.people)
+        '${personName(c.people[p])} nunca entra em lugares fechados.',
+    ].join(' '),
+  };
+
+  /// Agent draft (GEN-071, 2026-12-05; TODO 142).
+  @override
+  String barredHere(CaseDef c, Barred rule, Mode mode) => switch (rule.rule) {
+    BarredRule.animals => 'Nenhuma rena pode estar aqui.',
+    BarredRule.outdoors => <String>[
+      for (final p in rule.people)
+        '${personName(c.people[p])} não pode estar aqui.',
+    ].join(' '),
+  };
 
   /// "Ninguém estava em um quadrado vizinho ao de outro", and with [full]
   /// "nem na diagonal". The same words in the rule and in a hint.

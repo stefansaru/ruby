@@ -269,6 +269,10 @@ mixin RoHints on WordingBase, RoNames, RoCommon, RoStatements, RoStory {
       return '$one ${t.did} ${t.noun.def}, deci în ${term('area', 'zona')} ${t.gen} sunt '
           '${t.noun.def} și exact $exactly.';
     }
+    // A rule that keeps people out of areas says itself (GEN-071).
+    if (barredOfIndex(index) >= 0) {
+      return barredRule(c, c.barred[barredOfIndex(index)], mode);
+    }
     if (index == noTouchRule) {
       return 'Nimeni nu era pe o căsuță vecină cu altcineva.';
     }

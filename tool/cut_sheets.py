@@ -487,6 +487,7 @@ def fit(piece, width, height, pad=2):
     scale = min((width - 2 * pad) / piece.width, (height - 2 * pad) / piece.height)
     size = (max(1, round(piece.width * scale)), max(1, round(piece.height * scale)))
     small = piece.resize(size, Image.LANCZOS)
+    extra.note_source(piece, scale)  # its art pixel, for save_png (2026-12-04)
     tile = Image.new("RGBA", (width, height), (0, 0, 0, 0))
     tile.alpha_composite(small, ((width - size[0]) // 2, (height - size[1]) // 2))
     return tile
@@ -745,6 +746,7 @@ def on_chart(piece, at, to, scale, what):
     of the tile). Says so when part of the drawing falls off the tile."""
     size = (max(1, round(piece.width * scale)), max(1, round(piece.height * scale)))
     small = piece.resize(size, Image.LANCZOS)
+    extra.note_source(piece, scale)  # its art pixel, for save_png (2026-12-04)
     x = round(to[0] * TILE - at[0] * scale)
     y = round(to[1] * TILE - at[1] * scale)
     lost = max(-x, -y, x + size[0] - TILE, y + size[1] - TILE)
@@ -1566,6 +1568,7 @@ def cut_floors(sheet="terrain", floors=None, cols=4, rows=4, quiet=False, alone=
         x0, y0, x1, y1 = grid[i // cols][i % cols]
         piece = im.crop((x0 + inset, y0 + inset, x1 - inset, y1 - inset))
         tile = piece.resize((TILE, TILE), Image.LANCZOS).convert("RGB")
+        extra.note_source(piece, TILE / piece.width)  # for save_png (2026-12-04)
         if alone:
             light = light_of(tile)
             bad = light < MIN_FLOOR_LIGHT
@@ -1963,6 +1966,8 @@ def main():
         print("cleared of a black background: " + ", ".join(sorted(ON_BLACK)))
     print(f"registration: {len(REGISTRATION)} heads and pieces measured, "
           f"{len(FAILED)} failed -> {write_registration()}")
+    print(f"own resolution: {len(extra.normalise_art.SIZES)} drawings -> "
+          f"{extra.normalise_art.write_sizes(ART)}")
     if FAILED:
         sys.exit("REGISTRATION FAILED (an anchor more than "
                  f"{LIMIT:.0%} of the tile off the head chart; these tiles were not "

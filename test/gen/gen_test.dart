@@ -820,8 +820,19 @@ solution A=1:4:1 C=1:2:4 V=1:3:2
           }
           if (long.isNotEmpty) withLong++;
           kinds.forEach((int area, Set<int> mine) {
+            // A partner laid with a head of its furniture group (a chair
+            // with a table, GEN-072, 2026-12-05) comes beyond the area's
+            // few kinds.
+            final names = <String>{for (final k in mine) scene.kinds[k].name};
+            final partners = <String>{
+              for (final head in names)
+                ...?furnitureGroups[head]?.where(names.contains),
+            };
             final most =
-                2 + (size[area]! >= 10 ? 1 : 0) + (size[area]! >= 20 ? 1 : 0);
+                2 +
+                (size[area]! >= 10 ? 1 : 0) +
+                (size[area]! >= 20 ? 1 : 0) +
+                partners.length;
             expect(mine.length, lessThanOrEqualTo(most));
           });
         }

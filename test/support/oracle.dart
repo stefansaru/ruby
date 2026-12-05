@@ -58,6 +58,12 @@ class Oracle {
         // "closed W": the bare floor of area W holds no piece (GEN-070).
         case 'closed':
           closed.addAll(t.sublist(1));
+        // "barred animals DC A F": D and C stand in neither A nor F
+        // (GEN-071).
+        case 'barred':
+          for (final id in t[2].split('')) {
+            (barred[id] ??= <String>{}).addAll(t.sublist(3));
+          }
         case 'grid':
           final rows = int.parse(t[2]);
           final cols = int.parse(t[3]);
@@ -124,6 +130,9 @@ class Oracle {
 
   /// The areas whose bare squares hold nobody: water in Cats (GEN-070).
   final Set<String> closed = <String>{};
+
+  /// The areas a rule keeps each person out of, by letter (GEN-071).
+  final Map<String, Set<String>> barred = <String, Set<String>>{};
   final List<String> gridNames = <String>[];
   final List<List<List<OracleSquare?>>> grids = <List<List<OracleSquare?>>>[];
   final List<(Sq, Sq, bool)> openings = <(Sq, Sq, bool)>[];
@@ -454,6 +463,9 @@ class Oracle {
     final ids = pos.keys.toList();
     for (final id in ids) {
       if (!canHold(pos[id]!)) return '$id is on a square nobody can be on';
+      if (barred[id]?.contains(area(pos[id]!)) ?? false) {
+        return '$id is in an area a rule keeps them out of';
+      }
     }
     for (var i = 0; i < ids.length; i++) {
       for (var j = 0; j < i; j++) {

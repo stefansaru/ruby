@@ -1,0 +1,402 @@
+// GEN-071: in Christmas mode the reindeer stay out of the buildings of
+// people (they may be outdoors and in the rooms for animals) and Frosty
+// never goes indoors. Owner, 2026-12-05: "I would like reindeer to not be
+// inside people buildings/house/cafe but they can be inside barn, etc..
+// Similar to the snowman Frosty, which can't be inside the house at all."
+import 'package:flutter_test/flutter_test.dart';
+import 'package:ruby/data/cases.dart';
+import 'package:ruby/data/christmas.dart';
+import 'package:ruby/data/settings.dart';
+import 'package:ruby/engine/atoms.dart';
+import 'package:ruby/engine/case_text.dart';
+import 'package:ruby/engine/exact_solver.dart';
+import 'package:ruby/engine/hint_story.dart';
+import 'package:ruby/engine/lang/lang.dart' show wordings;
+import 'package:ruby/engine/logic_solver.dart';
+import 'package:ruby/engine/model.dart';
+import 'package:ruby/engine/session.dart';
+import 'package:ruby/engine/wording.dart';
+import 'package:ruby/gen/gen_check.dart';
+import 'package:ruby/gen/gen_scene.dart';
+
+import '../support/oracle.dart';
+
+/// A small Christmas case in the Cabin: Blitzen, a reindeer, is kept out
+/// of the Parlour (A) and the Kitchen (C); the Snowy Yard (B) is open.
+String cabin({
+  String barred = 'barred animals B A C',
+  String solution = 'solution B=1:2:2 J=1:1:3 M=1:3:4 ?=1:4:1',
+}) =>
+    'case christmas-tutorial-001\n'
+    'title The Missing Present in the Snowy Yard\n'
+    'setting cabin\nlost present\n'
+    'area A Parlour\narea B Snowy Yard\narea C Kitchen\n'
+    'kind f block fireplace\nkind l block lantern\n'
+    'kind j block kitchen worktop\n'
+    'grid Cabin 4 4\n'
+    'B.. A.. A.. C..\nBl. B.. Af. C..\nB.. Bl. C.. C..\nC.. C.. Cj1 Cj1\n'
+    'person B Blitzen m\nperson J Juniper f\nperson M Mrs_Claus f\n'
+    'silent ? Present m\n'
+    '$barred\n'
+    'clue B is row 2\nclue J is in A\nclue M is beside j\n'
+    '$solution\n';
+
+int at(CaseDef c, int row, int col) => c.grids[0].cellAt[row - 1][col - 1];
+
+List<CaseDef> christmasPack() => <CaseDef>[
+  for (final text in christmasPackCases) parseCase(text),
+];
+
+void main() {
+  group('GEN-071 the case text', () {
+    test('GEN-071 a barred line keeps its people out of its areas, and '
+        'nobody else', () {
+      final c = parseCase(cabin());
+      expect(c.barred, hasLength(1));
+      expect(c.barred.single.rule, BarredRule.animals);
+      expect(c.barred.single.people, <int>[0]);
+      expect(c.barred.single.areas, <int>[0, 2]);
+      // Row 1, column 2 is the Parlour, row 1 column 1 the Snowy Yard.
+      expect(c.canStand(0, at(c, 1, 2)), isFalse);
+      expect(c.barredFrom(0, at(c, 1, 2)), isTrue);
+      expect(c.canStand(1, at(c, 1, 2)), isTrue);
+      expect(c.canStand(0, at(c, 1, 1)), isTrue);
+      // A blocked square is no one's, rule or not.
+      expect(c.canStand(1, at(c, 2, 1)), isFalse);
+      expect(c.barredRuleOf(0, 0), 0);
+      expect(c.barredRuleOf(1, 0), -1);
+      expect(c.barredRuleOf(0, 1), -1);
+    });
+
+    test('GEN-071 the barred line is written back and read again the '
+        'same; a case without one writes none', () {
+      final text = writeCase(parseCase(cabin()));
+      expect(text, contains('\nbarred animals B A C\n'));
+      expect(writeCase(parseCase(text)), text);
+      final two = cabin(barred: 'barred animals B A C\nbarred outdoors M A');
+      final c = parseCase(two);
+      expect(c.barred.map((Barred b) => b.rule), <BarredRule>[
+        BarredRule.animals,
+        BarredRule.outdoors,
+      ]);
+      expect(writeCase(c), contains('\nbarred outdoors M A\n'));
+      expect(
+        writeCase(parseCase(cabin(barred: ''))),
+        isNot(contains('barred')),
+      );
+    });
+
+    test('GEN-071 the parser refuses a barred line that makes no sense', () {
+      for (final bad in <String>[
+        'barred',
+        'barred animals',
+        'barred animals B',
+        'barred cows B A',
+        'barred animals Z A',
+        'barred animals ? A',
+        'barred animals BB A',
+        'barred animals B A A',
+        'barred animals B Z',
+        'barred animals B A\nbarred animals J C',
+      ]) {
+        expect(
+          () => parseCase(cabin(barred: bad)),
+          throwsA(isA<CaseFormatException>()),
+          reason: bad,
+        );
+      }
+    });
+
+    test('GEN-071 a stated solution that puts a reindeer where the rule '
+        'keeps it out is wrong', () {
+      // Blitzen in the Kitchen at row 2, column 4: his statement holds.
+      expect(
+        () => parseCase(
+          cabin(solution: 'solution B=1:2:4 J=1:1:3 M=1:3:2 ?=1:4:1'),
+        ),
+        throwsA(
+          isA<CaseFormatException>().having(
+            (CaseFormatException e) => e.message,
+            'message',
+            contains('a rule keeps them out'),
+          ),
+        ),
+      );
+    });
+
+    test('GEN-071 the second witness reads the barred line too', () {
+      final o = Oracle(cabin());
+      final c = parseCase(cabin());
+      final answers = o.everyAnswer(limit: 5);
+      expect(answers, hasLength(solveExact(c, limit: 5).length));
+      final kitchen = <String, Sq>{...o.solution!, 'B': (0, 1, 3)};
+      expect(o.rulesBroken(kitchen), contains('a rule keeps them out'));
+    });
+  });
+
+  group('GEN-071 the solvers and the hint', () {
+    test('GEN-071 the rule is a piece about one person, cited by its own '
+        'index', () {
+      final c = parseCase(cabin());
+      final rule = Atoms(
+        c,
+        c.clues,
+      ).unary.where((UnaryAtom u) => u.clue == barredRuleIndex(0));
+      expect(rule.map((UnaryAtom u) => u.person), <int>[0]);
+      expect(barredOfIndex(barredRuleIndex(0)), 0);
+      expect(barredOfIndex(barredRuleIndex(1)), 1);
+      expect(barredOfIndex(silentRule), -1);
+      expect(barredOfIndex(noTouchRule), -1);
+      expect(barredOfIndex(0), -1);
+      // Without the rules the clues' own pieces have none.
+      expect(
+        Atoms(c, c.clues, rules: false).unary.any((UnaryAtom u) => u.clue < 0),
+        isFalse,
+      );
+    });
+
+    test('GEN-071 both solvers keep the rule: what the brute-force solver '
+        'and the logic solver find never breaks it', () {
+      for (final c in christmasPack().take(120)) {
+        final found = solveExact(c, limit: 2);
+        expect(found, hasLength(1), reason: c.id);
+        final logic = solveLogic(c);
+        expect(logic.solved, isTrue, reason: c.id);
+        for (var p = 0; p < c.people.length; p++) {
+          expect(c.barredFrom(p, found.single[p]), isFalse, reason: c.id);
+          expect(c.barredFrom(p, logic.pos[p]), isFalse, reason: c.id);
+        }
+      }
+    });
+
+    test('GEN-071 the rule decides cases: without it some cases of the '
+        'pack have another answer', () {
+      var needed = 0;
+      for (final c in christmasPack()) {
+        if (c.barred.isEmpty) continue;
+        final free = c.copyWith(barred: const <Barred>[]);
+        if (solveExact(free, limit: 2).length > 1) needed++;
+      }
+      expect(needed, greaterThan(0));
+    });
+
+    test('GEN-071 a hint step that rests on the rule says it', () {
+      final c = parseCase(cabin());
+      final s = CaseSession(c);
+      // Blitzen in the Kitchen, row 2: his own statement holds there, so
+      // the rule is what rules the square out.
+      s.place(0, at(c, 2, 4));
+      final hint = s.hint()!;
+      expect(hint.wrong, isTrue);
+      final walk = hintWalk(c, s.pos, hint, mode: Mode.christmas);
+      final rule = walk.steps.where(
+        (WalkStep w) => w.clue == barredRuleIndex(0),
+      );
+      expect(rule, isNotEmpty);
+      expect(rule.first.text, 'Reindeer stay out of houses, shops and halls.');
+      // The sentence names no room, so it lights none (the campaign sweep:
+      // a lit area the hint does not name misleads); the struck marks show
+      // what it takes away.
+      expect(rule.first.areas, isEmpty);
+      expect(
+        describeStep(
+          c,
+          LogicStep(Technique.clue, clue: barredRuleIndex(0)),
+          mode: Mode.christmas,
+        ),
+        'Reindeer stay out of houses, shops and halls.',
+      );
+    });
+
+    test('GEN-071 the steps of every case of the pack cite only shown '
+        'statements and its rules', () {
+      var cited = 0;
+      for (final c in christmasPack()) {
+        for (final st in solveLogic(c).steps) {
+          final i = st.clue;
+          if (i == null || barredOfIndex(i) < 0) continue;
+          expect(barredOfIndex(i), lessThan(c.barred.length), reason: c.id);
+          cited++;
+        }
+      }
+      expect(cited, greaterThan(0));
+    });
+  });
+
+  group('GEN-071 the words', () {
+    test('GEN-071 the approved English lines', () {
+      final c = parseCase(
+        cabin(barred: 'barred animals B A C\nbarred outdoors M A'),
+      );
+      final en = wordings[Language.enGb]!;
+      expect(en.rules(c, Mode.christmas), <String>[
+        'Reindeer stay out of houses, shops and halls.',
+        'Mrs Claus never goes indoors.',
+      ]);
+      expect(barredHereLines(c, 0, Mode.christmas), <String>[
+        'No reindeer can be here.',
+        'Mrs Claus cannot be here.',
+      ]);
+      expect(barredHereLines(c, 1, Mode.christmas), isEmpty);
+      expect(barredHereLines(c, 2, Mode.christmas), <String>[
+        'No reindeer can be here.',
+      ]);
+      // No rule, no line.
+      expect(en.rules(parseCase(cabin(barred: '')), Mode.christmas), isEmpty);
+    });
+
+    test('GEN-071 every language says both rules and both card lines, its '
+        'own words with the name it gives Frosty', () {
+      final c = parseCase(
+        cabin(barred: 'barred animals B A C\nbarred outdoors M A'),
+      );
+      final en = wordings[Language.enGb]!;
+      for (final e in wordings.entries) {
+        final w = e.value;
+        for (final b in c.barred) {
+          final rule = w.barredRule(c, b, Mode.christmas);
+          final here = w.barredHere(c, b, Mode.christmas);
+          expect(rule, isNotEmpty, reason: e.key.name);
+          expect(here, isNotEmpty, reason: e.key.name);
+          expect(w.rules(c, Mode.christmas), contains(rule));
+          if (b.rule == BarredRule.outdoors) {
+            final name = w.personName(c.people[2]);
+            expect(rule, contains(name), reason: e.key.name);
+            expect(here, contains(name), reason: e.key.name);
+          }
+          if (e.key != Language.enGb && e.key != Language.enUs) {
+            expect(rule, isNot(en.barredRule(c, b, Mode.christmas)));
+            expect(here, isNot(en.barredHere(c, b, Mode.christmas)));
+          }
+        }
+      }
+    });
+  });
+
+  group('GEN-071 the data and the packs', () {
+    test('GEN-071 the rooms for animals are the seven of the ruling, all '
+        'indoors in Christmas places', () {
+      final rooms = <String>{
+        for (final s in christmasSettings)
+          for (final a in s.areas)
+            if (a.animals) '${s.id} ${a.name}',
+      };
+      expect(rooms, <String>{
+        'stable Stalls', 'stable Hay Loft', 'stable Tack Room', //
+        'stable Sleigh Shed', 'grandma Garage', 'frozenlake Boat House',
+        'snowtrain Luggage Car',
+      });
+      for (final s in christmasSettings) {
+        for (final a in s.areas.where((AreaSpec a) => a.animals)) {
+          expect(a.indoor, isTrue, reason: a.name);
+        }
+      }
+    });
+
+    test('GEN-071 the four reindeer stay in animal places, Frosty outdoors, '
+        'the others anywhere', () {
+      for (final m in christmasCast) {
+        expect(m.stays, switch (m.what) {
+          'reindeer' => Stays.animalPlaces,
+          'snowman' => Stays.outdoors,
+          _ => Stays.anywhere,
+        }, reason: m.name);
+      }
+      final reindeer = christmasCast.firstWhere((m) => m.name == 'Dasher');
+      final frosty = christmasCast.firstWhere((m) => m.name == 'Frosty');
+      const stalls = AreaSpec('Stalls', 'h', animals: true);
+      const inn = AreaSpec('Inn', 'a');
+      const yard = AreaSpec('Snowy Yard', 'n', indoor: false);
+      expect(reindeer.mayBeIn(stalls), isTrue);
+      expect(reindeer.mayBeIn(inn), isFalse);
+      expect(reindeer.mayBeIn(yard), isTrue);
+      expect(frosty.mayBeIn(stalls), isFalse);
+      expect(frosty.mayBeIn(inn), isFalse);
+      expect(frosty.mayBeIn(yard), isTrue);
+    });
+
+    test('GEN-071 the rules of a scene are those its cast and rooms call '
+        'for, and none when nothing is barred', () {
+      Person cast(String id) {
+        final m = christmasCast.firstWhere((CastMember m) => m.id == id);
+        return Person(
+          id: m.id,
+          name: m.name,
+          gender: m.male ? Gender.male : Gender.female,
+        );
+      }
+
+      const lost = Person(
+        id: '?',
+        name: 'Star',
+        gender: Gender.male,
+        isSilent: true,
+      );
+      const rooms = <AreaSpec>[
+        AreaSpec('Inn', 'a'),
+        AreaSpec('Stalls', 'h', animals: true),
+        AreaSpec('Square', 'x', indoor: false),
+      ];
+      final people = <Person>[cast('D'), cast('S'), cast('F'), cast('V'), lost];
+      final rules = christmasBarred(people, rooms);
+      expect(rules.map((Barred b) => b.rule), <BarredRule>[
+        BarredRule.animals,
+        BarredRule.outdoors,
+      ]);
+      expect(rules[0].people, <int>[0, 3]);
+      expect(rules[0].areas, <int>[0]);
+      expect(rules[1].people, <int>[2]);
+      expect(rules[1].areas, <int>[0, 1]);
+      // Outdoors only: nothing to keep anybody out of.
+      expect(christmasBarred(people, <AreaSpec>[rooms.last]), isEmpty);
+      // No reindeer and no Frosty: no rule.
+      expect(christmasBarred(<Person>[cast('S'), lost], rooms), isEmpty);
+    });
+
+    test('GEN-071 every case of the Christmas pack keeps the rules, says '
+        'them, and nobody stands where they are kept out', () {
+      var ruled = 0;
+      for (final c in christmasPack()) {
+        expect(christmasRuleFault(c), isNull, reason: c.id);
+        if (c.barred.isNotEmpty) ruled++;
+        for (var p = 0; p < c.people.length; p++) {
+          expect(c.barredFrom(p, c.solution![p]), isFalse, reason: c.id);
+        }
+      }
+      // Most cases have a reindeer or Frosty and a room indoors.
+      expect(ruled, greaterThan(christmasPackCases.length ~/ 2));
+    });
+
+    test('GEN-071 no case of another mode keeps anybody out', () {
+      for (final pack in <List<String>>[...casePacks.values, catPackCases]) {
+        for (final text in pack) {
+          expect(text, isNot(contains('\nbarred ')));
+        }
+      }
+      final c = parseCase(casePacks['easy']!.first);
+      expect(christmasRuleFault(c), isNull);
+      final wrong = parseCase(
+        cabin().replaceFirst('christmas-tutorial-001', 'tutorial-001'),
+      );
+      expect(christmasRuleFault(wrong), contains('keeps people out'));
+    });
+
+    test('GEN-071 a Christmas case in a place there is not is refused', () {
+      final c = parseCase(
+        cabin().replaceFirst('setting cabin', 'setting nowhere'),
+      );
+      expect(christmasRuleFault(c), contains('no place'));
+    });
+
+    test('GEN-071 the shipped check refuses a Christmas case whose rules '
+        'differ from the data', () {
+      final text = christmasPackCases.firstWhere(
+        (String t) => t.contains('\nbarred animals'),
+      );
+      final c = parseCase(text);
+      expect(christmasRuleFault(c), isNull);
+      final none = c.copyWith(barred: const <Barred>[]);
+      expect(christmasRuleFault(none), contains('rules on who may stand'));
+    });
+  });
+}

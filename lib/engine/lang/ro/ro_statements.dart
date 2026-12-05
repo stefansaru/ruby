@@ -473,6 +473,31 @@ mixin RoStatements on WordingBase, RoNames, RoCommon {
     if (mode == Mode.cat && c.areas.any((AreaDef a) => a.closed)) {
       out.add('Nicio pisică nu intră în apă.');
     }
+    // Who is kept out of which areas (GEN-071; owner, 2026-12-05). Agent
+    // draft (TODO 142).
+    for (final b in c.barred) {
+      out.add(barredRule(c, b, mode));
+    }
     return out;
   }
+
+  /// Agent draft (GEN-071, 2026-12-05; TODO 142).
+  @override
+  String barredRule(CaseDef c, Barred rule, Mode mode) => switch (rule.rule) {
+    BarredRule.animals => 'Renii nu intră în case, magazine sau săli.',
+    BarredRule.outdoors => <String>[
+      for (final p in rule.people)
+        '${personName(c.people[p])} nu intră niciodată înăuntru.',
+    ].join(' '),
+  };
+
+  /// Agent draft (GEN-071, 2026-12-05; TODO 142).
+  @override
+  String barredHere(CaseDef c, Barred rule, Mode mode) => switch (rule.rule) {
+    BarredRule.animals => 'Niciun ren nu poate fi aici.',
+    BarredRule.outdoors => <String>[
+      for (final p in rule.people)
+        '${personName(c.people[p])} nu poate fi aici.',
+    ].join(' '),
+  };
 }

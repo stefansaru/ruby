@@ -164,11 +164,22 @@ void main() {
 
   testWidgets('a tap on a linked word of a statement opens its term, and a '
       'tap beside it still selects the card', (WidgetTester tester) async {
-    // The first very easy case with someone beside something.
+    // The first very easy case with someone beside something whose name
+    // the player reads as the data has it (not "rope" for the rope coil;
+    // since 2026-12-05 a Pier has one).
     final pack = casePacks['tutorial']!;
     final index = pack.indexWhere((String text) {
       final c = parseCase(text);
-      return c.clues.any((Clue clue) => clue is Is && clue.test is BesideKind);
+      return c.clues.any(
+        (Clue clue) =>
+            clue is Is &&
+            clue.test is BesideKind &&
+            words.name(
+                  NameKind.object,
+                  c.kinds[(clue.test as BesideKind).kind].name,
+                ) ==
+                c.kinds[(clue.test as BesideKind).kind].name,
+      );
     });
     expect(index, greaterThanOrEqualTo(0));
     tester.view.physicalSize = const Size(1080, 2340);
@@ -203,7 +214,14 @@ void main() {
     final c = parseCase(pack[index]);
     final beside =
         (c.clues.firstWhere(
-              (Clue x) => x is Is && x.test is BesideKind,
+              (Clue x) =>
+                  x is Is &&
+                  x.test is BesideKind &&
+                  words.name(
+                        NameKind.object,
+                        c.kinds[(x.test as BesideKind).kind].name,
+                      ) ==
+                      c.kinds[(x.test as BesideKind).kind].name,
             ) as Is).test
             as BesideKind;
     final kind = c.kinds[beside.kind];
