@@ -1,0 +1,49 @@
+Create ONE pixel-art sheet of FOUR drawings of a slim LONG BENCH, for the game described below.
+
+ABOUT THE GAME
+
+These sprites are for "Ruby Detective Sudoku", a cosy mystery logic puzzle for phones. The screen shows a small map seen from above: a grid of square cells divided into named areas (Kitchen, Garden, Pond...) by thick walls. Objects stand on some cells. The player reads short clues ("She was beside a table", "He was on a chair") and places one token per row and column until only one square is left for the stolen ruby; whoever shared its area is the thief. The mood is a board game on a rainy afternoon: warm, tidy, friendly. Nothing is shown of the theft itself.
+
+In the game one cell is drawn 30-56 pixels wide, so everything must read instantly at that size, and the player must be able to tell at a glance WHICH object is on a cell, because the clues name objects.
+
+ART STYLE
+
+- Crisp, detailed pixel art at about 80 pixels per map square, clean hard edges, in the spirit of a classic 16-bit RPG.
+- Crisp square pixels, a dark 1-2 pixel outline, a limited warm palette, subtle pixel shading only.
+- No anti-aliasing, no blur, no gradients, no painterly rendering, no smooth vector edges, no 3D, no photorealism.
+- Hand-made look: simple shapes, a few well-chosen details, the same outline weight and the same light direction (from the top left) on every drawing.
+- Cosy and family-friendly: no blood, no weapons, no bodies, nothing frightening.
+
+WHAT THESE ARE FOR
+
+THE LONG BENCH DRAWN AGAIN, SLIMMER, THIRD TRY (owner, 2026-12-05, problem 99: "this other bench also appears too big and we should regenerate it"; owner, 2026-12-06, of the second try: "Redo everything", "slightly more narrow"). Attach `objects_long_bench_slim` FIRST: the second try. Keep its look and colours. Its STANDING benches (right column) are nearly right: make them a little thinner still. Its LYING benches (left column) are far too deep, about as deep as the old bench: draw them as THIN as the standing ones, turned on their side. Then attach `objects_long_fine_3`, the first bench in the game: FIRST: its BOTTOM ROW is the long bench in the game, lying and standing, in its two colours, which IS TOO BIG: lying it is a whole square deep (three times as long as tall), standing a whole square wide, a wide plank top that fills its squares like a table or a door. Keep its WOOD, its COLOURS, its backrest rail and its pixel style; make it HALF AS DEEP. Attach `objects_long_8` (the corner sofa) for the view of the game's furniture.
+
+THE OBJECT
+
+a SLIM LONG indoor wooden BENCH, a SEAT, seen FROM THE FRONT AND ABOVE like the furniture of the game. It is three squares long and only TWO FIFTHS OF A SQUARE deep, backrest and legs included: a narrow seat with a low backrest, like a bench along a corridor wall, so that the floor shows on both sides of it in the game. Three equal sections, one per square, each with a plain free stretch of seat where a round token lies. It must read at once as something to SIT on: NOT a table (a table has a wide bare top and no backrest), NOT a fence or a rail (the seat is the main shape), NOT a crate, a door or a cupboard. Fit for indoors: NO iron park-bench ends, NO grass.
+
+THE TWO VARIANTS
+
+- Variant 1 (row 1): PALE HONEY-COLOURED WOOD with a darker rail along the backrest.
+- Variant 2 (row 2): DARK WALNUT WOOD with a thin deep RED cushion pad along the seat.
+
+WHAT TO DRAW - FOUR CELLS, LEFT TO RIGHT, ROW BY ROW
+
+Row 1: 1. long bench, variant 1 (pale honey-coloured wood), LYING ACROSS the cell, three squares long: the low BACKREST (one rail on short posts) along its TOP edge, the narrow SEAT of planks below it running its whole length, short LEGS under the seat's front edge at each end and in the middle. The whole drawing, backrest and legs included, is SEVEN TIMES AS LONG AS IT IS TALL (two fifths of a square deep): as thin as the standing one; 2. long bench, variant 1 (pale honey-coloured wood), STANDING, running from the bottom of the cell to the top, three squares long: the seat planks running up the cell, the low BACKREST as a thin raised rail along its RIGHT side, the end of the seat and two short legs showing at the bottom. The whole drawing is SEVEN TIMES AS TALL AS IT IS WIDE (two fifths of a square wide).
+Row 2: 3. long bench, variant 2 (dark walnut wood), LYING ACROSS the cell, three squares long: the low BACKREST (one rail on short posts) along its TOP edge, the narrow SEAT of planks below it running its whole length, short LEGS under the seat's front edge at each end and in the middle. The whole drawing, backrest and legs included, is SEVEN TIMES AS LONG AS IT IS TALL (two fifths of a square deep): as thin as the standing one; 4. long bench, variant 2 (dark walnut wood), STANDING, running from the bottom of the cell to the top, three squares long: the seat planks running up the cell, the low BACKREST as a thin raised rail along its RIGHT side, the end of the seat and two short legs showing at the bottom. The whole drawing is SEVEN TIMES AS TALL AS IT IS WIDE (two fifths of a square wide).
+
+SHEET LAYOUT - ONE IMAGE, 2 COLUMNS x 2 ROWS
+
+- ONE image with the aspect ratio 1:1, divided into EXACTLY 2 columns x 2 rows = 4 cells OF EQUAL SIZE: every column has the same width and every row the same height.
+- With this aspect ratio every cell is exactly square.
+- Draw the cell borders as THIN 1-PIXEL SOLID BLACK LINES (#000000) between all cells and around the outside edge, so every cell is a closed box.
+- The background inside every cell is plain solid WHITE (#FFFFFF). It is cut away afterwards, so draw NO floor, NO grass, NO shadow and NO scenery behind anything.
+- NO PURE WHITE INSIDE A DRAWING: white is cut away by colour. Use cream, pale grey or pale blue instead, and give every drawing a dark 1-2 pixel outline all the way round.
+- No text, labels, numbers or arrows anywhere on the image.
+- A lying bench spans nearly the whole WIDTH of its cell and is centred, with plenty of white above and below it; a standing bench spans nearly the whole HEIGHT of its cell, with plenty of white left and right. Never stretched or thickened to fill the cell.
+
+FINAL CHECK
+
+- 2 x 2 equal square cells, thin black grid, white background, four drawings in the order above.
+- Lying: SEVEN times as long as tall, as thin as the standing one. Standing: seven times as tall as wide. The backrest, seat and legs all inside that slim shape.
+- Row 1 pale honey wood, row 2 dark walnut with a red cushion; it reads as a bench to sit on, not a table, a door or a fence.

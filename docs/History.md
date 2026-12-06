@@ -1290,3 +1290,15 @@ lines in every language:
   in one area, and how the silent one counts" (now "... more, and how {V} counts"); 11 "two
   of the four squares around" (now "above, below, left and right of that square"); 13 "a
   rose bush blocks column 4" (now "the square in column 4").
+
+## Blocking objects drawn darker (until 2026-12-06)
+
+Until the owner's ruling of 2026-12-06 ("As light as the rest", docs/Art.md 12.56),
+`docs/Art.md` section 1 said that an object that blocks "is drawn tall, dark and solid,
+filling its square", and the prompts asked every blocking object "draw it DARKER, solid and
+heavy" (long objects), "a strong DARK silhouette" (objects of one square, second variants,
+the train's control desk, the anchor winch: "Heavy, dark and full ... Light and low for one,
+dark and full for the other"), "what blocks is darker and full" (final checks), and the
+drafts README "objects that block look dark and full". Many came back near-black, deep
+maroon or dark walnut, and stood out in the map as dark blots; now a blocking object is
+solid and full in the same medium warm colours as the rest of the furniture.

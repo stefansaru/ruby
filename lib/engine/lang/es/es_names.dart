@@ -151,7 +151,7 @@ const Map<String, EsNoun> esObjects = <String, EsNoun>{
   // The kinds drawn on the night of 2026-12-02, in the packs since
   // 2026-12-03: agent drafts (TODO 142, 183).
   'tool bench': EsNoun.m('banco de herramientas'),
-  'drying rack': EsNoun.m('secadero de juguetes'),
+  'drying rack': EsNoun.m('estante de juguetes'),
   'snow bank': EsNoun.m('ventisquero'),
   'food bowl': EsNoun.m('comedero'),
   'cat bed': EsNoun.f('cama de gato'),

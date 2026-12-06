@@ -15,3 +15,18 @@ wide/window_seat_v2.png
 ui/icon_hint.png
 objects/cart.png
 objects/trophy.png
+# Cast shadows erased by the owner (2026-12-06, art audit: "most objects
+# don't have shadows"); the upright fences fence_v1/v2 keep theirs on purpose.
+wide/fence_ne1.png
+wide/fence_nw1.png
+wide/fence_se1.png
+wide/fence_sw1.png
+wide/fence_ne2.png
+wide/fence_nw2.png
+wide/fence_se2.png
+wide/fence_sw2.png
+wide/fallen_pillar.png
+wide/fallen_pillar_h1.png
+wide/fallen_pillar_h2.png
+wide/fallen_pillar_v1.png
+wide/fallen_pillar_v2.png

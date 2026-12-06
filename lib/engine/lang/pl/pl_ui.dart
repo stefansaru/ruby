@@ -198,10 +198,10 @@ mixin PlUi on WordingBase, PlNames {
     // Gemini review + agent, 2026-12-06; "Przyjaciele" until then).
     final who = mode == Mode.christmas ? 'Postacie' : 'Ludzie';
     return plTie(switch (use) {
-      ObjectUse.inside1 => '$who mogą być w środku.',
-      ObjectUse.inside2 => '$who mogą być w środku, z przodu lub z tyłu.',
+      ObjectUse.inside1 => '$who mogą być w środku lub na nim.',
+      ObjectUse.inside2 => '$who mogą być w środku lub na nim, z przodu lub z tyłu.',
       ObjectUse.inside3 =>
-        '$who mogą być w środku, z przodu, pośrodku lub z tyłu.',
+        '$who mogą być w środku lub na nim, z przodu, pośrodku lub z tyłu.',
       ObjectUse.tractorSeat => '$who mogą siedzieć tylko na tylnym siedzeniu.',
       ObjectUse.standOn => '$who mogą na tym stać.',
       ObjectUse.nobody => 'Nikt nie może tu być.',

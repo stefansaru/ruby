@@ -306,7 +306,8 @@ TOPS_SHEETS = tops_sheets()
 # ---------------------------------------------------------------------------
 # 3. Deck things for the Ship (owner, 2026-12-04, problem 79, input/problem79.jpeg:
 # a lifeboat drawn in the Bow). Kinds `rope coil` (one can be on it: light and
-# low) and `anchor winch` (blocks: dark and full), one square each, two
+# low) and `anchor winch` (blocks: full; "dark and full" until the owner's
+# "As light as the rest", 2026-12-06), one square each, two
 # variants (objects/<name>.png and _2.png, as every one-square object). The
 # Ship is a place of Detective and of Cats, so nothing may look like a find of
 # either: a coil of rope is the nearest thing to the cats' BALL OF WOOL.
@@ -338,7 +339,7 @@ DECK = [
      "iron SIDE FRAMES bolted to a low square base, a thick iron CHAIN wound round the drum, "
      "a short end of it hanging down in front and ending inside the drawing, a big toothed "
      "GEAR WHEEL on one side and two "
-     "crank HANDLES. Heavy, dark and full, filling the square: nobody can be on it. Dark "
+     "crank HANDLES. Heavy, solid and full, filling the square: nobody can be on it. Dark "
      "iron grey with a red-brown base and brass bolt heads. " + NOT_BOAT),
     ("anchor winch_2", False,
      "ANCHOR WINCH, VARIANT 2: the same windlass, the same size and view, painted deep "
@@ -376,7 +377,8 @@ def deck_prompt(p):
         "placed ON (\"She was on a coil of rope\"): it must read as LOW, FLAT and LIGHT, with "
         "a plain middle that leaves room for the token. The ANCHOR WINCH blocks the square (a "
         "suspect can only be beside it): it must read as heavy, solid and in the way, with a "
-        "strong DARK silhouette. Light and low for one, dark and full for the other: this is "
+        "strong silhouette, in medium colours, not dark. Low and flat for one, tall and full "
+        "for the other: this is "
         "how the player tells them apart at a glance.\n\n"
         f"These are NEW objects for the open decks of the SHIP, its Bow and its Deck "
         f"({DECK_OWNER}). They take the place of the LIFEBOAT there: draw NO boat. They stand "

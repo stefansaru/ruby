@@ -2675,7 +2675,7 @@ solution F=1:1:3 V=1:4:4 N=1:3:2 ?=1:2:1
 ''',
   '''
 case christmas-tutorial-098
-title The Mysterious Stocking in the Toy Bench
+title The Peculiar Stocking in the Toy Bench
 setting workshop
 lost stocking
 area A Toy Bench
@@ -6723,7 +6723,7 @@ solution P=1:6:1 G=1:3:5 T=1:2:3 N=1:5:4 C=1:1:2 ?=1:4:6
 ''',
   '''
 case christmas-normal-006
-title The Magic Snow Globe in the Toy Bench
+title The Magic Snow Globe in the Break Room
 setting workshop
 lost snow_globe
 area A Paint Room
@@ -7263,7 +7263,7 @@ solution M=1:5:1 V=1:6:6 C=1:1:2 D=1:4:3 G=1:3:5 ?=1:2:4
 ''',
   '''
 case christmas-normal-018
-title The Vanishing Toy Train in the Toy Bench
+title The Vanishing Toy Train in the Store Room
 setting workshop
 lost toy_train
 area A Loading Bay
@@ -12673,7 +12673,7 @@ solution D=1:6:3 T=1:5:7 S=1:2:1 B=1:7:2 G=1:4:5 P=1:1:6 ?=1:3:4
 ''',
   '''
 case christmas-hard-026
-title The Sparkling Wreath in the Toy Bench
+title The Sparkling Wreath in the Wrapping Room
 setting workshop
 lost wreath
 area A Wrapping Room
@@ -19092,7 +19092,7 @@ solution T=1:5:5 G=1:6:6 S=1:3:1 J=1:4:2 F=1:1:8 P=1:7:4 V=1:2:3 ?=1:8:7
 ''',
   '''
 case christmas-expert-034
-title The Peculiar Stocking in the Toy Bench
+title The Peculiar Stocking in the Loading Bay
 setting workshop
 lost stocking
 area A Loading Bay
@@ -20772,7 +20772,7 @@ solution M=1:5:6 D=1:3:2 F=1:6:1 C=1:2:5 B=1:1:4 S=1:4:7 ?=1:7:3
 ''',
   '''
 case christmas-expert-058
-title The Peculiar Sleigh Bell in the Toy Bench
+title The Peculiar Sleigh Bell in the Break Room
 setting workshop
 lost bell
 rule liar
@@ -30639,7 +30639,7 @@ solution J=1:12:10 V=1:3:11 F=1:11:1 P=1:4:5 G=1:2:6 T=1:9:7 N=1:1:8 D=1:10:3 B=
 ''',
   '''
 case christmas-huge-090
-title The Moonlit Wreath in the Toy Bench
+title The Moonlit Wreath in the Wrapping Room
 setting workshop
 lost wreath
 area A Toy Bench

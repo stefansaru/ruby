@@ -403,7 +403,9 @@ def variants_prompt(sheet, p):
         + "Objects marked ON IT are things a token can be placed on: like their first "
         "variant they stay low, flat, LIGHT and warm, with a plain flat middle that leaves "
         "room for a round token. Objects marked BLOCKS stay tall, solid and with a strong "
-        "DARK silhouette that fills the cell. The player tells the two groups apart by "
+        "silhouette that fills the cell, in medium warm colours no darker than their first "
+        "variant (owner, 2026-12-06: \"As light as the rest\"). The player tells the two "
+        "groups apart by "
         f"exactly this. No second variant shows {LOST_THINGS}: those are what the "
         "Christmas cases are about.\n\n"
         + ("" if len(names) == len(cells) else

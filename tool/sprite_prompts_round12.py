@@ -257,9 +257,16 @@ def notes(p):
 # problems 98 and 99; docs/Art.md 12.51): tool/sprite_prompts_round13.py,
 # joined here as this file is joined in round 11. AGAIN_TEXT ends the owner
 # line of round 11 in both of its forms, so the benches follow it there.
+from pathlib import Path  # noqa: E402
+
 import sprite_prompts_round13 as round13  # noqa: E402
 
-AGAIN_TEXT += " " + round13.FIRST_TEXT
+# Once the drawing asked again has arrived, the owner line names only what
+# round 13 (and the rounds joined to it) still asks (2026-12-06).
+if (Path(__file__).resolve().parents[1] / "sprites" / f"{AGAIN_SHEET}.png").exists():
+    AGAIN_TEXT = round13.FIRST_TEXT
+else:
+    AGAIN_TEXT += " " + round13.FIRST_TEXT
 SHEETS += round13.SHEETS
 _prompts_before_round13 = prompts
 _notes_before_round13 = notes

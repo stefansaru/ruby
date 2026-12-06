@@ -45,9 +45,13 @@ tools cut them into assets.
 - **Objects a person can be on must read differently from objects that
   block.** The first group (chair, rug, bed...) is drawn light, warm, low and
   rounded, with a flat middle that leaves room for a token. The second
-  (table, tree, shelf...) is drawn tall, dark and solid, filling its square.
+  (table, tree, shelf...) is drawn tall, solid and full, filling its square,
+  in the same medium warm colours as the rest of the furniture: never darker
+  (owner, 2026-12-06, by multiple choice: "As light as the rest"; 12.56).
   Reason: "can I put someone here?" is the first question about every square,
-  and the answer must not depend on memorising a list.
+  and the answer must not depend on memorising a list; and the drawings
+  asked "darker" came back near-black and stood out in the map as dark blots
+  (until 2026-12-06 this rule said "tall, dark and solid": docs/History.md).
 - **Wide objects span two squares**, left-right or top-bottom, and a person
   can be on either half. Since 2026-12-01 each way is its own drawing and the
   game turns nothing (12.6), and every vehicle and boat is to be seen from
@@ -186,7 +190,7 @@ until 2026-12-01:**
 
 Sheets are grouped by what an object does, not by setting. Reason: most
 objects are shared, so per-setting sheets would draw the chair eleven times in
-eleven slightly different ways, and the "light and low" against "dark and
+eleven slightly different ways, and the "light and low" against "solid and
 tall" rule of section 1 is easiest to hold when all of one group is on one
 page, drawn in one go.
 
@@ -4125,3 +4129,50 @@ behind along the bottom). **The long benches are still deep**: 0.75 to 0.79 of a
 it thinner": the drawings stay, and the game draws the long bench squeezed across to 0.45 of a
 square, its length unchanged (`drawnDepth`, `lib/widgets/case_grid.dart`; APP-UX-013); seen in
 `output/round_1206/facing_long_bench.png`. No further bench sheets are asked (TODO 249).
+
+### 12.56 The dark drawings drawn anew, lighter (2026-12-06)
+
+**Ruled** by the owner on 2026-12-06, by multiple choice: **"As light as the rest"**: a
+blocking object is no darker in tone than the other furniture (medium warm colours like the
+wardrobe, the shelf, the stool; no near-black, no deep maroon, no dark walnut), still solid and
+full; the rule "draw it DARKER, solid and heavy" / "a strong DARK silhouette" / "objects that
+block look dark and full" is dropped (section 1; the old wording in `docs/History.md`).
+**"Only the dark drawings"**: only the drawings measured dark are asked again. **"Fresh
+drawings"**: each is drawn anew from its description (same kind, size in squares, shape, view
+and variant, so the player reads the same word), not recoloured; the old sheet is attached for
+kind, view, size and pixel style only, never for its colours. Reason: the prompts asked every
+blocking object "darker", and many came back near-black, deep maroon or dark walnut; measured
+(mean brightness of the opaque pixels, 0 to 255; the median drawing of the game is about 108),
+the wide counters, desks and tables below were 51 to 111 where their other variants were
+83 to 178, and ten second drawings of one square 41 to 63 where their first drawings are 65 to
+114 (the anchor winch 52 and 38, both asked).
+
+The rule was changed the same day in every generator that carried it:
+`tool/write_sprite_prompts.py` (`BLOCK_RULE`, the Christmas and new-places objects, the long
+objects' "IT BLOCKS ITS SQUARES" line and final check, the drafts README), and
+`tool/sprite_prompts_variants.py`, `_ruby.py`, `_round9.py`, `_round10.py`. The records of
+accepted prompts in `sprites/prompts/` keep their words.
+
+The prompts (`tool/sprite_prompts_round14.py`, wired in at the end of `_round13.py`; first in
+`output/prompts/all_art_prompts.txt`, and on their own in
+`output/prompts_light/light_prompts.txt`):
+
+| Sheet | Grid | Cells | Cut over |
+|---|---|---|---|
+| `objects_light_1` | 4 x 4, 1:1 | coffee bar h1 v1 h2 v2; reception desk h1 v1 h2 v2; counter h1 v1, bar counter h1 v1; kitchen worktop h1 v1, shop counter h1 v1 | `wide/<name>_<way>.png`, and `wide/<name>.png` from h1 |
+| `objects_light_2` | 4 x 3, 4:3 | service counter h1 v1, bank teller counter h1 v1; display case h1 v1, praline counter h1 v1; long table h1 v1, two empty cells | the same |
+| `objects_light_3` | 4 x 3, 4:3 | crate_2, chair_2, bush_2, table_2; barrel_2, workbench_2, trunk_2, saddle_rack_2; stove_2, bookshelf_2, anchor_winch, anchor_winch_2 | `objects/<name>.png` |
+
+- All eleven wide objects are two squares long (`Shape.two`), so the two wide sheets keep one
+  scale; lying and standing are separate cells. Where only variant 1 is asked, the prompt names
+  variant 2 as it stays in the game, so that the new variant 1 differs from it.
+- The new looks carry nothing that is a find (12.41): no bell on the reception desk or the
+  service counter, no crown in the display case, no toy on the workbench. The backs stay where
+  the game expects them (`drawnBacks`): the bar counter's bar and the kitchen worktop's upstand
+  at the left standing, at the top lying; the chair's backrest at the left.
+- Cut by `cut_all` of round 14 (called from round 13's, so from
+  `tool/cut_sheets_round10.py`): even cells, specks and ground shadow cleared as in 12.51,
+  fitted into two squares or one; the files replaced are kept once in
+  `output/old/<name>_before_light.png`. The cutter warns when a cut drawing is still dark (mean
+  brightness of its opaque pixels below 95) and when a wide drawing is less than 1.7 times as
+  long as thick.

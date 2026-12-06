@@ -356,6 +356,13 @@ of meaning comes to the owner as one before/after table per language.
    server `llm-review`: approve. `/mcp` shows it connected.
 5. Check: ask the agent to "list the models"; it calls `list_models` for both.
 
+On another machine, or in a terminal that does not have the Windows variables, the keys can be
+loaded from `input/env.ps1` (PowerShell: `. .\input\env.ps1`) or `input/env.sh` (macOS, Linux,
+Git Bash: `source input/env.sh`). This was the owner's request on 2026-12-06, so the keys can be
+loaded on both Windows and macOS. These files live only in `input/`, which git ignores; they
+are never committed or copied anywhere else. The keys are still never written into the
+project's tracked files.
+
 **Set up on 2026-12-06:** both keys in the owner's user environment; the Gemini key on paid
 billing (on the free tier the strongest models had a quota of 0), the OpenAI account with
 prepaid credit (a spend limit alone is not credit: every call was refused until credit was

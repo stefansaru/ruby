@@ -166,7 +166,7 @@ class Names {
             'Ice Rink' => 'Skating Rink',
             'Clock Square' => 'Square',
             'Paint Room' => 'Art Room',
-            'Toy Bench' => 'Toy Room',
+            'Toy Bench' => 'Toy Workshop',
             _ => key,
           };
         case 'kind':
@@ -192,6 +192,8 @@ class Names {
             // The Ship's deck things (owner, 2026-12-04, problem 79).
             'rope coil' => 'rope',
             'anchor winch' => 'anchor',
+            // "Toy rack" (owner, 2026-12-06, TODO 261).
+            'drying rack' => 'toy rack',
             // Problem 80 (owner, 2026-12-04).
             'kitchen worktop' => 'worktop',
             'pool table' => 'billiard table',

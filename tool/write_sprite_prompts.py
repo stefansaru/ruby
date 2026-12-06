@@ -392,7 +392,7 @@ SIT_RULE = (
 BLOCK_RULE = (
     "Each of these fills ONE map cell and NOBODY can be on it: it blocks the square (a suspect can only "
     "be beside it). So each must read as tall, solid and in the way, filling its cell with a strong "
-    "DARK silhouette. This is how the player tells them apart from chairs and rugs, which a token "
+    "silhouette and a dark outline, in medium warm colours, never dark (owner, 2026-12-06: \"As light as the rest\"). This is how the player tells them apart from chairs and rugs, which a token "
     "can be placed on."
 )
 
@@ -807,7 +807,7 @@ def christmas_objects_prompt():
         + "Each of these fills ONE map cell. The FIRST THREE (armchair, stool, sledge) are things a "
         "character can be placed ON: draw them low, flat, LIGHT and warm, with a simple flat middle "
         "that leaves room for a token. The OTHER NINE block their square, nobody can be on them: "
-        "draw them tall, solid and with a strong DARK silhouette that fills the cell. The player "
+        "draw them tall, solid and with a strong silhouette that fills the cell, in medium warm colours, not dark. The player "
         "tells the two groups apart by exactly this.",
         CHRISTMAS_SHEET)
     return text
@@ -1058,7 +1058,7 @@ def more_objects_prompt(part):
             + "Each of these fills ONE map cell. The FIRST THREE (beanbag, bunk, hammock) are "
             "things a suspect token can be placed ON: draw them low, flat, LIGHT and warm, with a "
             "simple flat middle that leaves room for a token. The OTHER NINE block their square, "
-            "nobody can be on them: draw them tall, solid and with a strong DARK silhouette that "
+            "nobody can be on them: draw them tall and solid, in medium warm colours (not dark), with a strong silhouette that "
             "fills the cell. The player tells the two groups apart by exactly this.",
             MORE_SHEET_1)
     return objects_prompt(
@@ -3804,8 +3804,8 @@ def long_sheet_prompt(sheet):
         kind = ("A PERSON CAN BE ON IT: draw it LIGHT, WARM, low and rounded, and give "
                 "EACH of its squares a plain, flat, empty place in its middle, big enough "
                 "to carry a round token" if sit else
-                "IT BLOCKS ITS SQUARES, nobody can be on it: draw it DARKER, solid and "
-                "heavy, its whole top taken up, so that there is plainly no room to stand")
+                "IT BLOCKS ITS SQUARES, nobody can be on it: draw it solid and full, its whole top "
+                "taken up, so that there is plainly no room to stand; in medium warm colours, no darker than the rest of the furniture")
         first = (f"Variant 1 has the colours of the one ALREADY DRAWN and shown on the "
                  f"reference sheet ({one}). "
                  if second or short or s.get("retry") or (name in LONG_CORNER_TOO and corner)
@@ -3982,7 +3982,7 @@ def long_sheet_prompt(sheet):
            "turned and drawn again, not the horizontal picture rotated.\n")
         + "- Variant 2 is the same kind of object as variant 1 in other colours.\n"
         "- What a person can be on is light and has a free flat place on every square; "
-        "what blocks is darker and full.\n"
+        "what blocks is solid and full, and no darker than the rest.\n"
         "- No text, labels, numbers or arrows.\n"
     )
 
@@ -5262,8 +5262,8 @@ What to check before accepting a sheet:
   touching a line.
 - Shrink it so one cell is 40 pixels: is every drawing still nameable, and can
   no two be confused? (Clues name objects.)
-- Objects a person can be on look light and low; objects that block look dark
-  and full.
+- Objects a person can be on look light and low; objects that block look solid
+  and full, no darker than the rest (owner, 2026-12-06: "As light as the rest").
 - No pure white inside a drawing, no text anywhere, the same outline and light
   on every sheet.
 - Heads: bare (no hat, glasses, scarf, bow), facing the viewer, eyes open and

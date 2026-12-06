@@ -4,7 +4,8 @@ tool/sprite_prompts_round12.py (its SHEETS, prompts, notes), as round 12 is in
 round 11, so that tool/write_sprite_prompts.py, which has a line cap, does not
 change. Cut by cut_all below, called from cut_all of tool/cut_sheets_round10.py
 (c.prompts.round6.round9.round11.round12.round13); a sheet not in sprites/ is
-skipped.
+skipped. Round 14 (the dark drawings drawn lighter, 2026-12-06) is joined at
+the end of this file the same way.
 
 The owner, 2026-12-05, problem 98 (input/problem98.jpeg, the corner bench in a
 Sports Hall): "The bench is too big, and we should perhaps regenerate it". And
@@ -485,9 +486,41 @@ def cut_all(c):
             "2026-12-05: the hint's lightbulb, again": cut_hint_bulb(c)}
 
 
+# ---------------------------------------------------------------------------
+# The object drawings measured too dark, drawn anew and lighter (owner,
+# 2026-12-06: "As light as the rest", "Only the dark drawings", "Fresh
+# drawings"; docs/Art.md 12.56): tool/sprite_prompts_round14.py, joined here
+# as this file is joined in round 12. Once both bench sheets have arrived,
+# the owner line names only the new round.
+import sprite_prompts_round14 as round14  # noqa: E402
+
+BENCH_SHEETS = list(SHEETS)
+if all((ROOT / "sprites" / f"{s}.png").exists() for s in BENCH_SHEETS):
+    FIRST_TEXT = round14.FIRST_TEXT
+else:
+    FIRST_TEXT += " " + round14.FIRST_TEXT
+SHEETS += round14.SHEETS
+_prompts_before_round14 = prompts
+_notes_before_round14 = notes
+_cut_all_before_round14 = cut_all
+
+
+def prompts(p):  # noqa: F811
+    return {**_prompts_before_round14(p), **round14.prompts(p)}
+
+
+def notes(p):  # noqa: F811
+    return {**_notes_before_round14(p), **round14.notes(p)}
+
+
+def cut_all(c):  # noqa: F811
+    return {**_cut_all_before_round14(c), **round14.cut_all(c)}
+
+
 def main():
     """The two prompts, each with its heading, to output/prompts_1206/ (the
-    third try; the first two went to output/prompts_1205/)."""
+    third try; the first two went to output/prompts_1205/). The light round
+    writes its own: tool/sprite_prompts_round14.py."""
     sys.path.insert(0, str(Path(__file__).resolve().parent))
     import write_sprite_prompts as p
     out = ROOT / "output" / "prompts_1206"
@@ -496,10 +529,10 @@ def main():
     why = notes(p)
     bar = "=" * 78
     parts = []
-    for i, sheet in enumerate(SHEETS, start=1):
+    for i, sheet in enumerate(BENCH_SHEETS, start=1):
         ratio = CORNER_RATIO if sheet == CORNER_SHEET else LONG_RATIO
-        text = (f"{bar}\nPROMPT {i} OF {len(SHEETS)}  -  save as {sheet}.png\n"
-                f"Generate this ONE image now, by itself (image {i} of {len(SHEETS)}). "
+        text = (f"{bar}\nPROMPT {i} OF {len(BENCH_SHEETS)}  -  save as {sheet}.png\n"
+                f"Generate this ONE image now, by itself (image {i} of {len(BENCH_SHEETS)}). "
                 f"Aspect ratio: {ratio}. Save as {sheet}.png.\n"
                 f"Why: {why[sheet][0]}\nAsk for: {why[sheet][1]}\n{bar}\n\n"
                 + texts[sheet].rstrip() + "\n")
@@ -510,7 +543,7 @@ def main():
         "TO THE IMAGE TOOL: two SEPARATE jobs. Make the image for prompt 1 only, then the "
         "image for prompt 2 only. One prompt = one image.\n\n\n" + "\n\n\n".join(parts),
         encoding="utf-8")
-    for sheet in SHEETS:
+    for sheet in BENCH_SHEETS:
         print(f"wrote {out / (sheet + '.txt')}")
     print(f"wrote {both}")
 

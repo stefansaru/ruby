@@ -140,6 +140,8 @@ const Map<String, Set<String>> waitingForTheOwner = <String, Set<String>>{
     'seat / seat pair table',
     'sledge / toboggan',
     'table / work table',
+    // The toy rack, the owner's word (2026-12-06, TODO 261: "Allow, as in Romanian").
+    'drying rack / shelf',
   },
   'pl': <String>{
     'ball basket / bin',
@@ -165,6 +167,8 @@ const Map<String, Set<String>> waitingForTheOwner = <String, Set<String>>{
     'table / tool bench',
     'table / work table',
     'table / workbench',
+    // The toy rack, the owner's word (2026-12-06, TODO 261: "Allow, as in Romanian").
+    'drying rack / shelf',
   },
   'pt-BR': <String>{
     'bar counter / counter',
@@ -234,6 +238,11 @@ const Map<String, Set<String>> waitingForTheOwner = <String, Set<String>>{
     'seat / seat pair table',
     'sleigh / toboggan',
     'table / work table',
+    // The owner's own names, the overlap allowed (2026-12-06, TODO 261).
+    'bank teller counter / bench',
+    'bank teller counter / service counter',
+    'camp chair / chair',
+    'drying rack / shelf',
   },
   'es': <String>{
     'beach grass / dune',
@@ -258,6 +267,8 @@ const Map<String, Set<String>> waitingForTheOwner = <String, Set<String>>{
     'sledge / sleigh',
     'sleigh / toboggan',
     'table / work table',
+    // The toy rack, the owner's word (2026-12-06, TODO 261: "Allow, as in Romanian").
+    'drying rack / shelf',
   },
 };
 

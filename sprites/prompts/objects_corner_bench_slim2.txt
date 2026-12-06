@@ -1,0 +1,61 @@
+Create ONE pixel-art sheet of EIGHT drawings of a slim L-shaped CORNER BENCH, for the game described below.
+
+ABOUT THE GAME
+
+These sprites are for "Ruby Detective Sudoku", a cosy mystery logic puzzle for phones. The screen shows a small map seen from above: a grid of square cells divided into named areas (Kitchen, Garden, Pond...) by thick walls. Objects stand on some cells. The player reads short clues ("She was beside a table", "He was on a chair") and places one token per row and column until only one square is left for the stolen ruby; whoever shared its area is the thief. The mood is a board game on a rainy afternoon: warm, tidy, friendly. Nothing is shown of the theft itself.
+
+In the game one cell is drawn 30-56 pixels wide, so everything must read instantly at that size, and the player must be able to tell at a glance WHICH object is on a cell, because the clues name objects.
+
+ART STYLE
+
+- Crisp, detailed pixel art at about 80 pixels per map square, clean hard edges, in the spirit of a classic 16-bit RPG.
+- Crisp square pixels, a dark 1-2 pixel outline, a limited warm palette, subtle pixel shading only.
+- No anti-aliasing, no blur, no gradients, no painterly rendering, no smooth vector edges, no 3D, no photorealism.
+- Hand-made look: simple shapes, a few well-chosen details, the same outline weight and the same light direction (from the top left) on every drawing.
+- Cosy and family-friendly: no blood, no weapons, no bodies, nothing frightening.
+
+WHAT THESE ARE FOR
+
+THE CORNER BENCH DRAWN AGAIN, SLIMMER, THIRD TRY (owner, 2026-12-05, problem 98: "The bench is too big, and we should perhaps regenerate it"; owner, 2026-12-06, of the second try: "Redo the whole benches. Make them slightly more narrow"). Attach `objects_corner_bench_slim` FIRST: the second try, close to what is wanted. Keep its look and colours; its row 2 (teal) is right about the backrest. But its arms are still too deep (make each about a fifth narrower), and in its row 1 the first two drawings (top quarter empty) have the backrest along the LEFT or RIGHT edge only, with a seat front and legs along the BOTTOM edge: there too the backrest must run along the bottom edge, as in row 2. Then attach `objects_long_11`, the first bench in the game, FIRST: the corner bench in the game, in its two colours, which IS TOO BIG. Every arm of it fills its square edge to edge, its back stands as tall as a wardrobe, and in its top row (top quarter empty) the back runs along ONE outer side only, with a front face along the bottom, so that the seats face out of the L. Keep its WOOD, its COLOURS and its pixel style; do NOT keep its size or its shape. Attach `objects_long_8` (the corner sofa) for the VIEW and the way the back runs along both outer sides: the new bench is like that sofa, only slimmer still and of wood.
+
+In the game a bench of this kind now always has at least one of its two backs against a wall, so its backs are on the OUTER sides and it faces into the room.
+
+THE OBJECT
+
+a SLIM L-shaped wooden CORNER BENCH, the kind that stands against the two walls of a room's corner, seen FROM THE FRONT AND ABOVE exactly like the corner sofa of the reference sheet `objects_long_8`: you look down on a narrow seat and see a LOW BACKREST standing up behind it. It covers three squares of a 2 x 2 block in an L, but it is SLIM:
+- Each ARM is only TWO FIFTHS OF A SQUARE DEEP, backrest included: a fifth of the whole drawing's width. The backrest is about an eighth of a square thick, the seat the rest; short legs stand UNDER the seat, inside that depth, never outside it.
+- The backrest runs along the TWO OUTER EDGES of the L (the two edges away from the empty quarter), all the way along each, and the two backrests join in the outer corner. Along the inner side, towards the empty quarter, there is NO backrest: that is where one sits.
+- Where the backrest is at the BOTTOM of the drawing, you see it from behind: a low plain plank face with the seat just above it. Where it is at the TOP, you see its front face rising behind the seat. Where it runs down a SIDE, you see its top edge and its inner face.
+- The rest of each square is EMPTY WHITE: inside the L, between the arms, an empty white square more than ONE AND A HALF squares wide (four fifths of the drawing's width and height), touching the empty quarter. The floor of the game shows there.
+- Three plain free stretches of seat, one per square, where a round token lies in the game.
+It must read at once as a bench to sit on, in a corner: NOT a box, NOT a cupboard, NOT a tray or a picture frame, NOT a flat floor plan.
+
+THE TWO VARIANTS
+
+- Variant 1 (row 1): HONEY-COLOURED WOOD: plank seat, plank backrest with a darker top rail.
+- Variant 2 (row 2): painted TEAL wood with a thin STRIPED cushion (coral and cream stripes) along the seat.
+
+WHAT TO DRAW - EIGHT CELLS, LEFT TO RIGHT, ROW BY ROW
+
+In every cell the drawing is the 2 x 2 block: a SQUARE drawing, its L along two edges of that square, one quarter of it empty. (The quarter names say where the empty quarter is in the drawing; write nothing of them on the image.)
+
+Row 1: 1. corner bench, variant 1 (honey wood), its TOP-RIGHT quarter EMPTY: the L covers the TOP-LEFT, BOTTOM-LEFT and BOTTOM-RIGHT squares; the BACKREST runs along the WHOLE LEFT edge and the WHOLE BOTTOM edge of the drawing, the two meeting in its BOTTOM-LEFT corner; the slim seat lies just inside the backrest and faces the empty TOP-RIGHT quarter; 2. corner bench, variant 1 (honey wood), its TOP-LEFT quarter EMPTY: the L covers the TOP-RIGHT, BOTTOM-RIGHT and BOTTOM-LEFT squares; the BACKREST runs along the WHOLE RIGHT edge and the WHOLE BOTTOM edge of the drawing, the two meeting in its BOTTOM-RIGHT corner; the slim seat lies just inside the backrest and faces the empty TOP-LEFT quarter; 3. corner bench, variant 1 (honey wood), its BOTTOM-RIGHT quarter EMPTY: the L covers the TOP-LEFT, TOP-RIGHT and BOTTOM-LEFT squares; the BACKREST runs along the WHOLE LEFT edge and the WHOLE TOP edge of the drawing, the two meeting in its TOP-LEFT corner; the slim seat lies just inside the backrest and faces the empty BOTTOM-RIGHT quarter; 4. corner bench, variant 1 (honey wood), its BOTTOM-LEFT quarter EMPTY: the L covers the TOP-LEFT, TOP-RIGHT and BOTTOM-RIGHT squares; the BACKREST runs along the WHOLE RIGHT edge and the WHOLE TOP edge of the drawing, the two meeting in its TOP-RIGHT corner; the slim seat lies just inside the backrest and faces the empty BOTTOM-LEFT quarter.
+Row 2: 5. corner bench, variant 2 (teal, striped cushion), its TOP-RIGHT quarter EMPTY: the L covers the TOP-LEFT, BOTTOM-LEFT and BOTTOM-RIGHT squares; the BACKREST runs along the WHOLE LEFT edge and the WHOLE BOTTOM edge of the drawing, the two meeting in its BOTTOM-LEFT corner; the slim seat lies just inside the backrest and faces the empty TOP-RIGHT quarter; 6. corner bench, variant 2 (teal, striped cushion), its TOP-LEFT quarter EMPTY: the L covers the TOP-RIGHT, BOTTOM-RIGHT and BOTTOM-LEFT squares; the BACKREST runs along the WHOLE RIGHT edge and the WHOLE BOTTOM edge of the drawing, the two meeting in its BOTTOM-RIGHT corner; the slim seat lies just inside the backrest and faces the empty TOP-LEFT quarter; 7. corner bench, variant 2 (teal, striped cushion), its BOTTOM-RIGHT quarter EMPTY: the L covers the TOP-LEFT, TOP-RIGHT and BOTTOM-LEFT squares; the BACKREST runs along the WHOLE LEFT edge and the WHOLE TOP edge of the drawing, the two meeting in its TOP-LEFT corner; the slim seat lies just inside the backrest and faces the empty BOTTOM-RIGHT quarter; 8. corner bench, variant 2 (teal, striped cushion), its BOTTOM-LEFT quarter EMPTY: the L covers the TOP-LEFT, TOP-RIGHT and BOTTOM-RIGHT squares; the BACKREST runs along the WHOLE RIGHT edge and the WHOLE TOP edge of the drawing, the two meeting in its TOP-RIGHT corner; the slim seat lies just inside the backrest and faces the empty BOTTOM-LEFT quarter.
+
+SHEET LAYOUT - ONE IMAGE, 4 COLUMNS x 2 ROWS
+
+- ONE image with the aspect ratio 16:9, divided into EXACTLY 4 columns x 2 rows = 8 cells OF EQUAL SIZE: every column has the same width and every row the same height.
+- With this aspect ratio a cell is NOT exactly square: it is a little taller than it is wide. That is fine and expected. What matters is that the grid lines are straight and all cells are the same size. NEVER stretch or squash a drawing to fit its cell: every drawing keeps its true proportions and is centred in its cell, with white left over above and below it or at its sides.
+- Draw the cell borders as THIN 1-PIXEL SOLID BLACK LINES (#000000) between all cells and around the outside edge, so every cell is a closed box.
+- The background inside every cell is plain solid WHITE (#FFFFFF). It is cut away afterwards, so draw NO floor, NO grass, NO shadow and NO scenery behind anything.
+- NO PURE WHITE INSIDE A DRAWING: white is cut away by colour. Use cream, pale grey or pale blue instead, and give every drawing a dark 1-2 pixel outline all the way round.
+- No text, labels, numbers or arrows anywhere on the image.
+- Each drawing is SQUARE (the 2 x 2 block) and centred in its cell, with a thin white margin; it does not touch a grid line.
+
+FINAL CHECK
+
+- 4 x 2 equal cells, thin black grid, white background, 8 drawings in the order above.
+- Every arm is TWO FIFTHS OF A SQUARE deep; inside the L an empty white square more than one and a half squares wide; the empty quarter wholly white.
+- ALL EIGHT have the backrest along both outer edges: in the drawings with the TOP quarter empty, the bottom edge is a backrest seen from behind, never a seat front with legs.
+- The backrest runs along BOTH outer edges, the seat inside it, facing the empty quarter; no backrest on the inner side.
+- Row 1 honey wood, row 2 teal with a striped cushion; the four drawings of a row are the same bench turned, not mirrored copies with the back on the wrong side.

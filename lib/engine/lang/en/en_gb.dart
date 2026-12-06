@@ -63,6 +63,9 @@ const Map<String, String> enObjects = <String, String>{
   // was read as the rose bush). The plain bush is drawn with red berries.
   'bookshelf': 'small bookshelf',
   'bookcase': 'wide bookcase',
+  // The Paint Room's rack of painted toys (owner, 2026-12-06, TODO 261:
+  // "Toy rack" instead of "Drying rack"); the id keeps the drawing's name.
+  'drying rack': 'toy rack',
   'bush': 'berry bush',
   // The Ship's deck things (owner, 2026-12-04, problem 79): a coil of rope
   // and an anchor winch, read as "rope" and "anchor"; the ids keep the
@@ -148,7 +151,9 @@ const Map<String, String> enAreas = <String, String>{
   'Ice Rink': 'Skating Rink',
   'Clock Square': 'Square',
   'Paint Room': 'Art Room',
-  'Toy Bench': 'Toy Room',
+  // "Toy Workshop" with the "toy rack" (owner, 2026-12-06, TODO 261: the
+  // overlap allowed; "Toy Room" until then).
+  'Toy Bench': 'Toy Workshop',
   // The Flower Market's cobbled paths between the stalls (owner,
   // 2026-12-06, on the name review of that day); one is "on" them.
   'Flower Rows': 'Flower Paths',

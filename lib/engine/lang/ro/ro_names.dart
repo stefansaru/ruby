@@ -111,10 +111,9 @@ const Map<String, RoNoun> roObjects = <String, RoNoun>{
   'corner counter': RoNoun('f', 'tejghea de colț', 'tejgheaua de colț'),
   // No name inside another (owner, 2026-12-04, problems 73 and 77: small
   // bookshelf / wide bookcase, rose bush / berry bush; GEN-069). The owner's own Romanian words.
-  // The owner chose "bibliotecă lată" (2026-12-06, review walkthrough); not
-  // applied: it shares "bibliotecă" with the Library of both schools
-  // (test/lang/area_names_test.dart). Back to the owner.
-  'bookcase': RoNoun('n', 'dulap lat cu cărți', 'dulapul lat cu cărți'),
+  // "bibliotecă lată": the owner's word (2026-12-06, review walkthrough), the
+  // overlap with the schools' Library "Bibliotecă" allowed (TODO 261).
+  'bookcase': RoNoun('f', 'bibliotecă lată', 'biblioteca lată'),
   'hedge': RoNoun('n', 'gard viu', 'gardul viu'),
   'corner sofa': RoNoun('n', 'colțar', 'colțarul'),
   'sofa': RoNoun('f', 'canapea', 'canapeaua'),
@@ -184,9 +183,9 @@ const Map<String, RoNoun> roObjects = <String, RoNoun>{
   // The kinds drawn on the night of 2026-12-02, in the packs since
   // 2026-12-03: agent drafts (TODO 142, 183).
   'tool bench': RoNoun('n', 'banc de scule', 'bancul de scule'),
-  // The owner chose "raft de uscare" (2026-12-06, review walkthrough); not
-  // applied: GEN-069 refuses it beside the shelf "raft". Back to the owner.
-  'drying rack': RoNoun('n', 'uscător de jucării', 'uscătorul de jucării'),
+  // "raft de jucării" (toy rack): the owner's word (2026-12-06, TODO 261:
+  // "Toy rack" in every language), the overlap with the shelf "raft" allowed.
+  'drying rack': RoNoun('n', 'raft de jucării', 'raftul de jucării'),
   // Gemini review + agent, 2026-12-06 (was "mal de zăpadă").
   'snow bank': RoNoun('n', 'morman de zăpadă', 'mormanul de zăpadă'),
   'food bowl': RoNoun('n', 'castron', 'castronul'),
@@ -298,20 +297,18 @@ const Map<String, RoNoun> roObjects = <String, RoNoun>{
   // Gemini review + agent, 2026-12-06 (was "galantar cu prăjituri").
   'pastry case': RoNoun('f', 'vitrină cu prăjituri', 'vitrina cu prăjituri'),
   'serving counter': RoNoun('f', 'tejghea de servire', 'tejgheaua de servire'),
-  // The owner chose "ghișeu de bancă" (2026-12-06, review walkthrough); not
-  // applied: GEN-069 refuses it beside the bench "bancă" and the service
-  // counter "ghișeu", and it shares "bancă" with the Bank. Back to the owner.
-  'bank teller counter': RoNoun('f', 'casierie', 'casieria'),
+  // "ghișeu de bancă": the owner's word (2026-12-06, TODO 261), the overlap
+  // with the bench "bancă", the counter "ghișeu" and the Bank allowed.
+  'bank teller counter': RoNoun('n', 'ghișeu de bancă', 'ghișeul de bancă'),
   'vanity unit': RoNoun('n', 'dulap cu chiuvetă', 'dulapul cu chiuvetă'),
   'larder shelves': RoNoun('f', 'etajeră cu borcane', 'etajera cu borcane'),
   'wrapping table': RoNoun('n', 'banc de ambalat', 'bancul de ambalat'),
   'corner cafe counter': RoNoun('n', 'bar de colț', 'barul de colț'),
   'chocolate fountain': RoNoun('f', 'fântână de ciocolată', 'fântâna de ciocolată'),
   'sweet jar shelf': RoNoun('f', 'etajeră cu bomboane', 'etajera cu bomboane'),
-  // The owner chose "saci de cafea" (2026-12-06, review walkthrough); not
-  // applied: it shares "cafea" with the Coffee House "Cafenea" of Winter
-  // City (test/lang/area_names_test.dart). Back to the owner.
-  'coffee sacks': RoNoun('f', 'grămadă de saci cu boabe', 'grămada de saci cu boabe'),
+  // "saci de cafea": the owner's word (2026-12-06, TODO 261), the overlap
+  // with Winter City's "Cafenea" allowed.
+  'coffee sacks': RoNoun('pm', 'saci de cafea', 'sacii de cafea'),
   'cake stand': RoNoun('n', 'platou cu tort', 'platoul cu tort'),
   'toy shelf': RoNoun('f', 'etajeră cu ursuleți', 'etajera cu ursuleți'),
   'bread oven': RoNoun('n', 'cuptor de pâine', 'cuptorul de pâine'),
@@ -321,9 +318,9 @@ const Map<String, RoNoun> roObjects = <String, RoNoun>{
   'safe': RoNoun('n', 'seif', 'seiful'),
   'ship wheel': RoNoun('f', 'timonă', 'timona'),
   'deckchair': RoNoun('n', 'fotoliu de plajă', 'fotoliul de plajă'),
-  // The owner chose "scaun pliant" (2026-12-06, review walkthrough); not
-  // applied: GEN-069 refuses it beside the chair "scaun". Back to the owner.
-  'camp chair': RoNoun('n', 'fotoliu pliant', 'fotoliul pliant'),
+  // "scaun pliant": the owner's word (2026-12-06, TODO 261), the overlap
+  // with the chair "scaun" allowed.
+  'camp chair': RoNoun('n', 'scaun pliant', 'scaunul pliant'),
   'saddle rack': RoNoun('n', 'suport de șa', 'suportul de șa'),
   'washstand': RoNoun('n', 'lavoar', 'lavoarul'),
   'serving trolley': RoNoun('n', 'cărucior de servire', 'căruciorul de servire'),
@@ -491,7 +488,9 @@ const Map<String, RoArea> roAreas = <String, RoArea>{
   // "în curte" in sentences too: owner, 2026-12-06 (review walkthrough).
   'Snowy Yard': RoArea('Curte', 'în', 'curte'),
   // workshop
-  'Toy Bench': RoArea('Montaj', 'la', 'montaj'),
+  // "Atelier de jucării" (owner, 2026-12-06, TODO 261; "Montaj" until then),
+  // the overlap with the "raft de jucării" allowed.
+  'Toy Bench': RoArea('Atelier de jucării', 'în', 'atelier de jucării'),
   'Paint Room': RoArea('Vopsitorie', 'în', 'vopsitorie'),
   'Wrapping Room': RoArea('Împachetare', 'la', 'împachetare'),
   'Store Room': RoArea('Magazie', 'în', 'magazie'),

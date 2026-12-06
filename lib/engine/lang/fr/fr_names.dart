@@ -326,7 +326,7 @@ const Map<String, FrNoun> frObjects = <String, FrNoun>{
   // The kinds drawn on the night of 2026-12-02, in the packs since
   // 2026-12-03: agent drafts (TODO 142, 183).
   'tool bench': FrNoun('banc à outils', _m),
-  'drying rack': FrNoun('séchoir à jouets', _m),
+  'drying rack': FrNoun('étagère à jouets', _f),
   'snow bank': FrNoun('congère', _f),
   'food bowl': FrNoun('gamelle', _f),
   'cat bed': FrNoun('panier pour chat', _m),

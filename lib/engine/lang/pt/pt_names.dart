@@ -167,7 +167,7 @@ const Map<String, N> brObjects = <String, N>{
   // The kinds drawn on the night of 2026-12-02, in the packs since
   // 2026-12-03: agent drafts (TODO 142, 183).
   'tool bench': ('bancada de ferramentas', 'f'),
-  'drying rack': ('secador de brinquedos', 'm'),
+  'drying rack': ('estante de brinquedos', 'f'),
   // ChatGPT + Gemini (second opinion), 2026-12-06: "banco de neve" was a
   // calque.
   'snow bank': ('barranco de neve', 'm'),

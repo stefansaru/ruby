@@ -252,8 +252,8 @@ def one_prompt(sheet, p):
         f"- {cols} x {rows} equal cells, thin black grid, white background; no floor or "
         "roof drawn round anything.\n"
         + (f"- {NO_LOST}.\n" if redraw else f"- {NO_CAT_FIND}.\n")
-        + "- What a person can be on is light, low and empty; what blocks is darker, tall "
-        "and full.\n"
+        + "- What a person can be on is light, low and empty; what blocks is tall and full, "
+        "and no darker than the rest (owner, 2026-12-06: \"As light as the rest\").\n"
         "- No pure white inside anything (use cream); dark outlines everywhere; no text.\n"
         "- Each can be named at 40 pixels.\n")
 

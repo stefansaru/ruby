@@ -205,7 +205,11 @@ const String _streetLamp =
     '2026-12-06: "street lamp")';
 const String _gymMat =
     'the gym holds the gym mat (owner, 2026-12-06: "gym mat")';
-const Map<String, String> _namesOf20261206 = <String, String>{
+const String _toyRack =
+    'owner, 2026-12-06 (TODO 261): "Toy Workshop" / "Atelier de jucării" with '
+    'the toy rack, the overlap allowed';
+
+const Map<String, String> _namesOf20261206 =<String, String>{
   'city|Street / lamp': _streetLamp,
   'frozenlake|Open Ice / ice hole': _iceHole,
 };
@@ -232,6 +236,7 @@ approvedOverlaps = <String, Map<String, String>>{
         'the bus stands at the bus stop; no shelter is drawn',
     'wintertown|Christmas Market / fir tree':
         'Christmas is the season, not a thing',
+    'workshop|Toy Bench / drying rack': _toyRack,
   },
   'en-US': <String, String>{
     'hotel|Bar / bar counter':
@@ -245,6 +250,7 @@ approvedOverlaps = <String, Map<String, String>>{
         'the bus stands at the bus stop; no shelter is drawn',
     'wintertown|Christmas Market / fir tree':
         'Christmas is the season, not a thing',
+    'workshop|Toy Bench / drying rack': _toyRack,
   },
   'pl': <String, String>{
     'hotel|Bar / bar counter':
@@ -314,6 +320,12 @@ approvedOverlaps = <String, Map<String, String>>{
     'train|Luggage Car / luggage rack':
         'luggage car and luggage rack; no other word, a freight car is wrong',
     'village|Post Office / postbox': 'the postbox belongs to the post office',
+    // The owner's own names, the overlap allowed (2026-12-06, TODO 261).
+    'city|Bank / bank teller counter': 'owner, 2026-12-06: "ghișeu de bancă" in the Bancă',
+    'school_xmas|Library / bookcase': 'owner, 2026-12-06: "bibliotecă lată" in the Bibliotecă',
+    'school|Library / bookcase': 'owner, 2026-12-06: "bibliotecă lată" in the Bibliotecă',
+    'wintercity|Coffee House / coffee sacks': 'owner, 2026-12-06: "saci de cafea" in the Cafenea',
+    'workshop|Toy Bench / drying rack': _toyRack,
   },
   'es': <String, String>{
     'stable|Tack Room / saddle rack':

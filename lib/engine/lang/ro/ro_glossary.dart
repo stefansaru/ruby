@@ -224,7 +224,7 @@ roGlossary = <String, (String, String)>{
 /// Agent draft (TODO 142).
 const String roOnCats =
     '**Pe** un obiect înseamnă pe căsuța lui. O pisică poate sta pe multe '
-    'obiecte: un scaun, un dulap lat cu cărți, un copac. **În** copac, în '
+    'obiecte: un scaun, o bibliotecă lată, un copac. **În** copac, în '
     // owner, 2026-12-06 (review walkthrough): a fireplace, not a table.
     'cutie sau în coș se socotește tot „pe” obiect. Altele, cum este un '
     'șemineu, '
