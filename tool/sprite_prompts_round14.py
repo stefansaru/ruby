@@ -279,6 +279,44 @@ WIDE_SHEETS = {
         ("praline counter", "h1"), ("praline counter", "v1"),
         ("long table", "h1"), ("long table", "v1"), None, None]),
 }
+# The second try (owner, 2026-12-06, on input/new31: "Keep old, ask again" and
+# "Accept, redo the bank one"). Sheet 1's eight LYING drawings came back seen
+# from a corner, a side face showing, only 1.2 times as long as deep (filling
+# some 60% of their two squares); the standing bank teller counter of sheet 2
+# had its glass screen as one thin diagonal line. Those nine are asked again;
+# the old drawings stay in the game until then.
+WIDE_4 = "objects_light_4"
+WIDE_SHEETS[WIDE_4] = (3, 3, "1:1", [
+    ("coffee bar", "h1"), ("coffee bar", "h2"), ("reception desk", "h1"),
+    ("reception desk", "h2"), ("counter", "h1"), ("bar counter", "h1"),
+    ("kitchen worktop", "h1"), ("shop counter", "h1"), ("bank teller counter", "v1")])
+# (sheet, file stem) -> why it is not cut: refused by the owner, 2026-12-06.
+SLANTED = ("NOT cut: lying, drawn seen from a CORNER with a side face showing, 1.2 times as "
+           "long as deep, not 2 (owner, 2026-12-06: \"Keep old, ask again\"; asked again "
+           "on " + WIDE_4 + ")")
+NOT_CUT = {(WIDE_1, stem): SLANTED
+           for stem in ("coffee_bar_h1", "coffee_bar_h2", "reception_desk_h1",
+                        "reception_desk_h2", "counter_h1", "bar_counter_h1",
+                        "kitchen_worktop_h1", "shop_counter_h1")}
+NOT_CUT[(WIDE_2, "bank_teller_counter_v1")] = (
+    "NOT cut: standing, its glass screen is one thin diagonal line (owner, 2026-12-06: "
+    "\"Accept, redo the bank one\"; asked again on " + WIDE_4 + ")")
+SECOND_TRY = (
+    "SECOND TRY. These nine were drawn once already (`objects_light_1`, `objects_light_2`); "
+    "the other drawings of those two sheets are ACCEPTED and in the game. Attach those two "
+    "sheets FIRST: draw each object here in EXACTLY the colours, wood, tiles and things on "
+    "top of its accepted drawing there (the standing drawing beside it), so that lying and "
+    "standing are plainly the same object. What was wrong: the LYING counters were drawn "
+    "SEEN FROM A CORNER, at a slant, a side face showing at one end, and as deep as a box, "
+    "only a little longer than deep. Draw every lying one SQUARE FROM THE FRONT, never from a "
+    "corner: its top seen from above, a low front face below it, NO side face at either "
+    "end, its left and right ends straight vertical edges, and the whole drawing exactly "
+    "TWICE AS WIDE AS IT IS TALL, as the attached `objects_light_2` service counter and "
+    "long table are. The standing bank teller counter: its glass screen was one thin "
+    "diagonal line; draw the screen as a clear pale-blue GLASS PANEL in a brass frame "
+    "running up the LEFT edge of the counter's top, seen from above as a band about a "
+    "fifth of the counter's width, with its two little arched windows in it, one per "
+    "square.")
 # The style and tone wanted: the game's honey-wood furniture (objects_indoor:
 # the table 114, the shelf 100, the crate 108) and the toy counter (107), a
 # shop counter drawn in the house style.
@@ -336,7 +374,9 @@ def wide_prompt(p, sheet):
         "from the front keeps a front face towards the bottom of the cell, and things lying "
         "on it stay upright.\n\n"
         + light_text(BLOCKS_ALL) + "\n\n"
-        "Attach FIRST " + ", ".join(f"`{s}`" for s in TONE_SHEETS) + ": the TONE wanted, the "
+        + (SECOND_TRY + "\n\n" if sheet == WIDE_4 else "")
+        + "Attach " + ("THEN " if sheet == WIDE_4 else "FIRST ")
+        + ", ".join(f"`{s}`" for s in TONE_SHEETS) + ": the TONE wanted, the "
         "game's honey-wood furniture and a shop counter in the house style. Then attach "
         + ", ".join(f"`{s}`" for s in came) + ", the sheets the old dark drawings came on: "
         "for the kind, view, size and pixel style ONLY, not their colours. Only the drawings "
@@ -512,16 +552,18 @@ def one_prompt(p):
 
 # ---------------------------------------------------------------------------
 # Joined into the prompt writer by tool/sprite_prompts_round13.py.
-SHEETS = [WIDE_1, WIDE_2, ONE_SHEET]
-RATIOS = {WIDE_1: "1:1", WIDE_2: "4:3", ONE_SHEET: ONE_RATIO}
+SHEETS = [WIDE_1, WIDE_2, ONE_SHEET, WIDE_4]
+RATIOS = {WIDE_1: "1:1", WIDE_2: "4:3", ONE_SHEET: ONE_RATIO, WIDE_4: "1:1"}
 FIRST_TEXT = ("The object drawings measured too DARK drawn anew, lighter (" + OWNER
               + "): eleven counters, desks and tables of two squares, ten second "
-              "drawings of one square and the anchor winch.")
+              "drawings of one square and the anchor winch. Since input/new31 "
+              "(2026-12-06) only the second try is left: the eight lying counters that "
+              "came back seen from a corner and the standing bank teller counter.")
 
 
 def prompts(p):
     return {WIDE_1: wide_prompt(p, WIDE_1), WIDE_2: wide_prompt(p, WIDE_2),
-            ONE_SHEET: one_prompt(p)}
+            ONE_SHEET: one_prompt(p), WIDE_4: wide_prompt(p, WIDE_4)}
 
 
 def wide_files(sheet):
@@ -548,6 +590,16 @@ def notes(p):
             + ", ".join(f"sprites/{s}.png" for s in TONE_SHEETS) + " (the tone wanted), then "
             + ", ".join(f"{s}.png" for s in came) + " (the old dark drawings: kind, view and "
             "size only, NOT their colours)")
+    out[WIDE_4] = (
+        "Second try (owner, 2026-12-06, on input/new31: \"Keep old, ask again\", \"Accept, "
+        "redo the bank one\"): the eight LYING counters of objects_light_1 came back seen "
+        "from a corner and only 1.2 times as long as deep, the standing bank teller counter "
+        "of objects_light_2 with its glass screen as a thin line. Cut OVER "
+        + ", ".join(f"wide/{f}.png" for f in wide_files(WIDE_4))
+        + ", and wide/<name>.png from each h1 (docs/Art.md 12.56).",
+        out[WIDE_4][1].replace("attach FIRST ", "attach FIRST sprites/objects_light_1.png, "
+                               "sprites/objects_light_2.png (the accepted drawings: match "
+                               "their colours), then "))
     out[ONE_SHEET] = (
         f"Drawn anew, lighter ({OWNER}): ten second drawings of one square much darker than "
         "their first drawings (41 to 63 against 65 to 114), and both anchor winches (52, 38). "
@@ -609,10 +661,22 @@ def pieces(c, sheet, cols, rows, names):
     if im is None:
         return []
     c.must_be_cut_out(im, sheet)
-    grid = c.even_cells(im, cols, rows)
+    # The drawn grid lines first: input/new31 (2026-12-06) came with uneven
+    # columns, the lying cells about half again as wide as the standing ones,
+    # 5 to 6% off an even split, beyond the 4% even_cells looks within. A
+    # line must run across half the sheet, which a counter's edge does not.
+    # The even split when the lines are not found.
+    try:
+        grid = c.cells_of(im, c.is_black, cols, rows, sheet)
+    except SystemExit as e:
+        print(f"     {sheet}: {e}; cut on an even split")
+        grid = c.even_cells(im, cols, rows)
     out = []
     for i, name in enumerate(names):
         if name is None:
+            continue
+        if (sheet, name) in NOT_CUT:
+            print(f"     {sheet}, {name}: {NOT_CUT[(sheet, name)]}")
             continue
         box = c.drawing_box(im, grid[i // cols][i % cols])
         if box is None:
@@ -661,6 +725,7 @@ def cut_all(c):
     """name -> count, for the report of cut_sheets.main."""
     return {"2026-12-06: the dark counters and tables, lighter, sheet 1": cut_wide(c, WIDE_1),
             "2026-12-06: the dark counters and tables, lighter, sheet 2": cut_wide(c, WIDE_2),
+            "2026-12-06: the lying counters and the bank one, second try": cut_wide(c, WIDE_4),
             "2026-12-06: the dark one-square drawings, lighter": cut_one(c)}
 
 

@@ -52,6 +52,11 @@ tools cut them into assets.
   and the answer must not depend on memorising a list; and the drawings
   asked "darker" came back near-black and stood out in the map as dark blots
   (until 2026-12-06 this rule said "tall, dark and solid": docs/History.md).
+  Above all, darkness cannot mean "blocks" any more (owner, 2026-12-07, on
+  why the rule went: "because we have catmode that has non-blocking
+  objects"): in Cats mode a cat can sit on things that block a person (the
+  object card's "Cats can sit on it"), so a dark drawing would tell a cat
+  player the wrong thing.
 - **Wide objects span two squares**, left-right or top-bottom, and a person
   can be on either half. Since 2026-12-01 each way is its own drawing and the
   game turns nothing (12.6), and every vehicle and boat is to be seen from
@@ -4176,3 +4181,30 @@ The prompts (`tool/sprite_prompts_round14.py`, wired in at the end of `_round13.
   `output/old/<name>_before_light.png`. The cutter warns when a cut drawing is still dark (mean
   brightness of its opaque pixels below 95) and when a wide drawing is less than 1.7 times as
   long as thick.
+
+**What came back** (input/new31, 2026-12-06; copied to `sprites/objects_light_1` to `_3`):
+- All three sheets came with UNEVEN columns (the lying cells about half again as wide as the
+  standing ones, 5 to 6% off an even split, beyond the 4% `even_cells` looks within), so
+  round 14 now reads the drawn grid lines (`cells_of`) and falls back to the even split.
+- **Accepted** (owner, by multiple choice: "Accept, redo the bank one"): all twelve of
+  `objects_light_3`; of `objects_light_2` all but the standing bank teller counter; of
+  `objects_light_1` the eight STANDING drawings. All plainly lighter (`output/art_audit/light_before_after.png`).
+- **Refused** (owner: "Keep old, ask again"): the eight LYING drawings of `objects_light_1`,
+  drawn SEEN FROM A CORNER with a side face, 1.2 times as long as deep (some 60% of their two
+  squares), where the game's furniture is seen square from the front; and the standing bank
+  teller counter of `objects_light_2`, its glass screen one thin diagonal line. They are in
+  `NOT_CUT` of round 14 (never cut from those sheets); the old drawings stay until the second
+  try, `objects_light_4` (3 x 3, 1:1), which attaches the two accepted sheets FIRST so that
+  each lying drawing takes the colours of its accepted standing one.
+- A full run of `tool/cut_sheets.py` also rewrote 128 drawings unrelated to this round
+  (later fixed by other passes that the cutter does not repeat) and the launcher colours;
+  they were restored from git, and only the 34 accepted drawings were kept.
+
+**The second try** (`objects_light_4`, input/new31/lastone.png, 2026-12-06, on a
+transparent background): its grid lines were not found (the cut fell back to the even 3 x 3
+split, which fits it). The eight lying counters came square from the front, 1.1 to 1.5 times
+as long as deep (with their tall things on top, as the old ones were), in the colours of
+their accepted standing drawings: all cut. The standing bank teller counter is still drawn
+a little at a slant, but its glass screen is now a framed panel: cut, and said to the owner
+(`output/art_audit/light4_before_after.png`). The round is done: all 47 dark drawings are
+lighter, and `assets/art/sizes.json` holds their new entries only.

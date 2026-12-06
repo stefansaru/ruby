@@ -1,0 +1,58 @@
+Create ONE pixel-art sheet of 12 drawings of OBJECTS THAT FILL ONE SQUARE, drawn again LIGHTER, for the game described below.
+
+ABOUT THE GAME
+
+These sprites are for "Ruby Detective Sudoku", a cosy mystery logic puzzle for phones. The screen shows a small map seen from above: a grid of square cells divided into named areas (Kitchen, Garden, Pond...) by thick walls. Objects stand on some cells. The player reads short clues ("She was beside a table", "He was on a chair") and places one token per row and column until only one square is left for the stolen ruby; whoever shared its area is the thief. The mood is a board game on a rainy afternoon: warm, tidy, friendly. Nothing is shown of the theft itself.
+
+In the game one cell is drawn 30-56 pixels wide, so everything must read instantly at that size, and the player must be able to tell at a glance WHICH object is on a cell, because the clues name objects.
+
+ART STYLE
+
+- Crisp, detailed pixel art at about 80 pixels per map square, clean hard edges, in the spirit of a classic 16-bit RPG.
+- Crisp square pixels, a dark 1-2 pixel outline, a limited warm palette, subtle pixel shading only.
+- No anti-aliasing, no blur, no gradients, no painterly rendering, no smooth vector edges, no 3D, no photorealism.
+- Hand-made look: simple shapes, a few well-chosen details, the same outline weight and the same light direction (from the top left) on every drawing.
+- Cosy and family-friendly: no blood, no weapons, no bodies, nothing frightening.
+
+WHAT THESE ARE FOR
+
+Each of these fills ONE map cell. All of them BLOCK their square (a person can only be beside them) except the CHAIR, which a person can be placed ON. Most objects of the game have two drawings, so that two rooms do not look the same; here the SECOND drawing of ten objects is asked again, and both drawings of the ANCHOR WINCH. A second drawing is the SAME KIND of thing as the first, the same size and view, so that the player reads the same word for both; it differs in colour and in one or two details, as listed, and it must stay clearly DIFFERENT from the first drawing, which is in the game and stays (do NOT draw the first drawings).
+
+AS LIGHT AS THE REST (owner, 2026-12-06, by multiple choice: "As light as the rest", "Only the dark drawings", "Fresh drawings"). The drawings asked here are ALREADY IN THE GAME, but they were drawn far DARKER than the rest of its furniture (near-black wood, deep maroon, dark walnut, bottle green, black paint), and they stand out in the map as dark blots. Draw each one ANEW, from the description below, in MEDIUM and LIGHT WARM colours: no darker in tone than the game's honey-wood shelf, stool, table and wardrobe. The big surfaces of a drawing (its top, its front, its panels, its body) are mid to light tones; the only dark colour is the 1-2 pixel outline and a few small shadows. NO near-black, NO deep maroon or mahogany, NO dark walnut, NO dark chocolate brown, NO bottle green, NO navy. The objects that BLOCK their square (all but the chair) stay SOLID and FULL, but they are NOT dark: the game no longer tells blocking things by darkness. The chair stays light, open and inviting.
+
+FRESH DRAWINGS, NOT RECOLOURED COPIES. The old drawings are attached ONLY to show the KIND of object, its VIEW, its SIZE in squares, its SHAPE and the PIXEL STYLE. Do NOT copy their colours, do NOT darken anything to match them, and do NOT trace them: draw the object again from its description, in the colours named here.
+
+Attach FIRST `objects_indoor`, `objects_outdoor`, `objects_sit`, `christmas_objects`: the first drawings, the TONE wanted, and what the second drawings must differ from. Then, if the tool takes more, `objects_variants_4`, `objects_variants_1_fine`, `objects_variants_2`, `objects_variants_5`, `objects_rooms_2`, `objects_deck`, the sheets the old dark drawings came on: for the kind, view, size and pixel style ONLY, not their colours.
+
+SIMPLE AND READABLE. In the game a map square is often only 40 pixels wide. On or in each object draw ONLY the few things named, each BIG, with its own clear dark outline and a little bare surface round it; no clutter of tiny items (no rows of jars, cups, crumbs, loose papers, small tools). Pixel size: about 80 pixels across each square the object covers. Crisp square pixel art with a dark outline and flat shading, the light from the top left: NOT smoother, NOT painted, NO anti-aliasing.
+
+Every drawing is seen from the front and slightly above, as in a classic top-down RPG, like the attached sheets. The blocking ones read as tall, solid and in the way, filling their cell with a strong silhouette and a dark outline, in medium warm colours: NOT dark. The anchor winch is a ship's deck thing: NOT a boat or any part of one (no lifeboat, no oars), NOT a cannon or anything like a weapon, NOT a barrel lying on its side (attach `objects_indoor`: the game's barrel), NOT the ship's steering wheel.
+
+NOTHING on these drawings may look like a thing a case is about, in ANY mode: no ruby or other gem, wallet, necklace, crown, pocket watch, painting or framed picture, coin, ring, key or piggy bank; no mouse, kitten, fish, ball of wool or knitting, toy bird or any bird, bell of any kind, feather, bag of treats, tin of sardines or sock; no present or parcel with a ribbon, star of any kind (no starfish, no star on a tree), mitten, candy cane, snow globe, stocking, wreath, toy train, any toy or drum. The player looks for the find on the screen, so a find drawn here would mislead.
+
+WHAT TO DRAW - 12 CELLS, LEFT TO RIGHT, ROW BY ROW
+
+(Write NOTHING of these words on the image.)
+
+Row 1: 1. CRATE, SECOND DRAWING: a wooden CRATE with crossed planks on its sides and golden STRAW poking out from under its lid, in PALE SILVER-GREY weathered wood (NOT the first drawing, which stays: a honey-wood crate with crossed planks); 2. CHAIR, SECOND DRAWING: a LADDER-BACK CHAIR with a gently curved top rail, in PALE ASH wood (a light cream-beige) with a MID-BLUE seat cushion; seen from the front and above like the first chair, its backrest on the LEFT and the seat to the right, a plain flat seat where a token sits. A person CAN be on it: light, open and inviting (NOT the first drawing, which stays: a ladder-back chair of honey-brown wood with a red seat cushion); 3. BUSH, SECOND DRAWING: a thick round BUSH of soft SAGE and MID-GREEN leaves (as light as the first bush, never dark green) with small LILAC-BLUE berries (NOT the first drawing, which stays: a thick round bright-green bush with small red berries); 4. TABLE, SECOND DRAWING: a square TABLE on four legs, in light GREY-BLUE painted wood, with a small cream lace doily in the middle and a little bowl of red apples on it (NOT the first drawing, which stays: a square honey-brown wooden table with a small vase of green sprigs).
+Row 2: 5. BARREL, SECOND DRAWING: a wooden BARREL standing upright, in pale GOLDEN OAK (lighter and more yellow than the first barrel), with BRASS hoops and a small wooden tap near the bottom (NOT the first drawing, which stays: a mid-brown wooden barrel with grey iron hoops); 6. WORKBENCH, SECOND DRAWING: a heavy WORKBENCH of Santa's workshop with a light BEECH top (a pale cream-tan) on soft RED painted legs, and on its top only a small pot of paint with a brush, a small saw and a plain block of wood. NO toy of any kind (NOT the first drawing, which stays: a heavy bright honey-orange workbench with a hammer on it); 7. TRUNK, SECOND DRAWING: a travel TRUNK in a fresh MID-GREEN (a leaf green, never bottle green) with brass corners and studs and ONE wide TAN leather strap round it (NOT the first drawing, which stays: a mid-brown leather travel trunk with brass corners and two straps); 8. SADDLE RACK, SECOND DRAWING: a SADDLE RACK of a stable's tack room: a sturdy stand like a little sawhorse in PALE grey weathered wood, a mid-brown SADDLE resting on it over a RED-AND-CREAM checked saddle cloth, its stirrups hanging at the sides, a bridle hanging coiled from a peg on the RIGHT post. NO horse, NO horseshoe, NO bells (NOT the first drawing, which stays: a brown wooden rack with a brown leather saddle and a bridle).
+Row 3: 9. STOVE, SECOND DRAWING: an old kitchen STOVE on short legs with its chimney pipe, in soft DUCK-EGG BLUE enamel (a light blue-green) with BRASS handles, the pipe mid grey, a copper pot on top (NOT the first drawing, which stays: a grey iron kitchen stove on legs with a chimney pipe and a kettle); 10. BOOKSHELF, SECOND DRAWING: a LOW BOOKSHELF, about as wide as it is tall and only waist high, painted light SAGE GREEN, two shelves of upright books in cream, red and mustard with two leaning, and on its top a short stack of two books and a cream candle in a brass holder. ONLY books on its shelves (NOT the first drawing, which stays: a low honey-wood bookshelf with books and a small plant on top); 11. ANCHOR WINCH, FIRST DRAWING: the WINDLASS on a ship's bow that hauls up the anchor chain, seen from the front and above: a heavy DRUM lying across between two solid SIDE FRAMES bolted to a low square base, a thick CHAIN wound round the drum with a short end hanging down in front and ending inside the drawing, a big toothed GEAR WHEEL on the left side and two crank HANDLES. Painted a light SHIP'S GREY (a pale mid grey) on a warm HONEY-WOOD base, the chain mid grey, brass bolt heads; 12. ANCHOR WINCH, SECOND DRAWING: the same windlass, the same size and view: painted a fresh MID-GREEN with a light grey drum and chain on a PALE GREY base, its gear wheel on the RIGHT side, and a short brass lever instead of the crank handles.
+
+SHEET LAYOUT - ONE IMAGE, 4 COLUMNS x 3 ROWS
+
+- ONE image with the aspect ratio 4:3, divided into EXACTLY 4 columns x 3 rows = 12 cells OF EQUAL SIZE: every column has the same width and every row the same height.
+- With this aspect ratio every cell is exactly square.
+- Draw the cell borders as THIN 1-PIXEL SOLID BLACK LINES (#000000) between all cells and around the outside edge, so every cell is a closed box.
+- The background inside every cell is plain solid WHITE (#FFFFFF). It is cut away afterwards, so draw NO floor, NO grass, NO shadow and NO scenery behind anything.
+- NO PURE WHITE INSIDE A DRAWING: white is cut away by colour. Use cream, pale grey or pale blue instead, and give every drawing a dark 1-2 pixel outline all the way round.
+- No text, labels, numbers or arrows anywhere on the image.
+- Each drawing is centred in its cell and fills about 80% of the cell's WIDTH, with a clear white margin on every side. NOTHING touches a grid line.
+- All drawings share one scale and one viewpoint, those of the attached sheets.
+
+FINAL CHECK
+
+- 4 x 3 equal square cells, thin black grid, white background, 12 drawings in the order above; no floor drawn round anything.
+- Every drawing in MEDIUM and LIGHT warm colours, as light as the attached first drawings: no big dark surface anywhere, the dark only in the outline and small shadows. Laid beside the old dark drawings, each is plainly LIGHTER.
+- Each second drawing is the same kind of object as its first drawing, and plainly different from it in colour.
+- Shrunk to 40 pixels wide, each can still be named at a glance.
+- No pure white inside anything (use cream); dark outlines everywhere; no text.

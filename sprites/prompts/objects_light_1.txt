@@ -1,0 +1,85 @@
+Create ONE pixel-art sheet of 16 drawings of LARGE OBJECTS (COFFEE BAR, RECEPTION DESK, COUNTER, BAR COUNTER, KITCHEN WORKTOP and SHOP COUNTER), each covering TWO squares of the map, drawn again LIGHTER, for the game described below.
+
+ABOUT THE GAME
+
+These sprites are for "Ruby Detective Sudoku", a cosy mystery logic puzzle for phones. The screen shows a small map seen from above: a grid of square cells divided into named areas (Kitchen, Garden, Pond...) by thick walls. Objects stand on some cells. The player reads short clues ("She was beside a table", "He was on a chair") and places one token per row and column until only one square is left for the stolen ruby; whoever shared its area is the thief. The mood is a board game on a rainy afternoon: warm, tidy, friendly. Nothing is shown of the theft itself.
+
+In the game one cell is drawn 30-56 pixels wide, so everything must read instantly at that size, and the player must be able to tell at a glance WHICH object is on a cell, because the clues name objects.
+
+ART STYLE
+
+- Crisp, detailed pixel art at about 80 pixels per map square, clean hard edges, in the spirit of a classic 16-bit RPG.
+- Crisp square pixels, a dark 1-2 pixel outline, a limited warm palette, subtle pixel shading only.
+- No anti-aliasing, no blur, no gradients, no painterly rendering, no smooth vector edges, no 3D, no photorealism.
+- Hand-made look: simple shapes, a few well-chosen details, the same outline weight and the same light direction (from the top left) on every drawing.
+- Cosy and family-friendly: no blood, no weapons, no bodies, nothing frightening.
+
+WHAT THESE ARE FOR
+
+Most objects of the game fill one map cell. These are bigger: each covers TWO neighbouring cells. The game treats every cell of an object separately, so an object must be spread EVENLY over its two cells: cut in half, each half holds an equal part of it, and each part still reads as part of that object when seen alone.
+
+HORIZONTAL AND VERTICAL ARE TWO DRAWINGS. An object can lie left to right in a room or run top to bottom. The game does NOT rotate pictures, so each direction is its own drawing. The VERTICAL drawing is the SAME object as the horizontal one, turned a quarter turn in the room and drawn again from the same camera, with the light still coming from the top left. It is NOT the horizontal picture rotated: anything seen from the front keeps a front face towards the bottom of the cell, and things lying on it stay upright.
+
+AS LIGHT AS THE REST (owner, 2026-12-06, by multiple choice: "As light as the rest", "Only the dark drawings", "Fresh drawings"). The drawings asked here are ALREADY IN THE GAME, but they were drawn far DARKER than the rest of its furniture (near-black wood, deep maroon, dark walnut, bottle green, black paint), and they stand out in the map as dark blots. Draw each one ANEW, from the description below, in MEDIUM and LIGHT WARM colours: no darker in tone than the game's honey-wood shelf, stool, table and wardrobe. The big surfaces of a drawing (its top, its front, its panels, its body) are mid to light tones; the only dark colour is the 1-2 pixel outline and a few small shadows. NO near-black, NO deep maroon or mahogany, NO dark walnut, NO dark chocolate brown, NO bottle green, NO navy. Every one of these objects still BLOCKS its squares (nobody can be on it): it stays SOLID and FULL, every square of it carrying part of the object, but it is NOT dark: the game no longer tells blocking things by darkness.
+
+FRESH DRAWINGS, NOT RECOLOURED COPIES. The old drawings are attached ONLY to show the KIND of object, its VIEW, its SIZE in squares, its SHAPE and the PIXEL STYLE. Do NOT copy their colours, do NOT darken anything to match them, and do NOT trace them: draw the object again from its description, in the colours named here.
+
+Attach FIRST `objects_indoor`, `objects_long_toys_1`: the TONE wanted, the game's honey-wood furniture and a shop counter in the house style. Then attach `objects_long_shops_1`, `objects_long_53`, `objects_long_63`, `objects_long_simple_1`, `objects_long_66`, `objects_long_67`, `objects_long_42`, the sheets the old dark drawings came on: for the kind, view, size and pixel style ONLY, not their colours. Only the drawings listed below are asked; every other drawing on those sheets is in the game and stays.
+
+SIMPLE AND READABLE. In the game a map square is often only 40 pixels wide. On or in each object draw ONLY the few things named, each BIG, with its own clear dark outline and a little bare surface round it; no clutter of tiny items (no rows of jars, cups, crumbs, loose papers, small tools). Pixel size: about 80 pixels across each square the object covers. Crisp square pixel art with a dark outline and flat shading, the light from the top left: NOT smoother, NOT painted, NO anti-aliasing.
+
+THE VIEW. Every object here is seen FROM THE FRONT AND ABOVE, the view of the game's furniture: mostly the top, and below it a low front face; nothing standing up high above the top. No cast shadow under anything.
+
+THE OBJECTS
+
+Each BLOCKS its two squares (nobody can be on it): solid and full, its whole top taken up by the object itself and the few big things named, but in LIGHT and MEDIUM colours, never dark.
+
+- COFFEE BAR - TWO squares in a line. A COFFEE BAR of a coffee house, seen FROM THE FRONT AND ABOVE: a counter twice as long as it is deep, its top seen from above, a low tiled front face below it. On its top only TWO BIG things, one over each square: a big shiny ESPRESSO MACHINE (a boxy machine with two spouts, a round dial and a steam wand) on one, and a COFFEE GRINDER (a tall hopper of brown beans on a base) beside a short stack of three big cups on the other. NO stools, NO till, NO cake, NO bottles, NO bread. No letters.
+  Variant 1, to draw: LIGHT OAK wood with SAGE-GREEN tiles (a soft mid green) on its front and a CHROME espresso machine.
+  Variant 2, to draw: painted DUSTY BLUE wood (a soft mid blue-grey) with a CREAM tiled front and a COPPER espresso machine.
+- RECEPTION DESK - TWO squares in a line. A HOTEL RECEPTION DESK seen FROM THE FRONT AND ABOVE: a polished counter twice as long as it is deep, a panelled front face below its top, and on its top only THREE BIG things: an open GUEST BOOK with a pen, a small brass desk LAMP with a green shade, and a small FLAT wooden TRAY of folded letters at one end, lying flat. Nothing stands up above the counter but the lamp: NO rack of pigeon-holes. NO bell, NO keys, NO key board. NOT a school desk, NOT the bank's counter (no till, no glass screen), NOT a kitchen counter (no food).
+  Variant 1, to draw: LIGHT CHERRY wood (a soft rosy reddish-tan, far lighter than mahogany) with a CREAM marble top.
+  Variant 2, to draw: warm HONEY OAK with a MID-GREEN leather top (a fresh leaf green, not bottle green) and a small vase of yellow flowers.
+- COUNTER - TWO squares in a line. A shop or kitchen COUNTER seen FROM THE FRONT AND ABOVE: a wooden cabinet twice as long as it is deep with a stone top, a low front face of panels below it, and on the top only TWO BIG things, one over each square, each with bare top round it: a big brass TILL at one end and ONE big bread board with a round loaf at the other.
+  Variant 1, to draw: warm HONEY-BROWN wood with a PALE GREY stone top, a brass till and a loaf on a pale wooden board.
+  Variant 2 is in the game and STAYS; do NOT draw it: a pale wooden top on a DARK-BLUE cabinet, a glass cake dome and a coffee machine. The new variant 1 must be clearly different in colour from it, and the same kind, size and shape.
+- BAR COUNTER - TWO squares in a line. A LONG BAR COUNTER of a dining car seen FROM THE FRONT AND ABOVE: a polished BAR, its top seen from above with a brass rail along its front edge, a low panelled front face below it, and in front of it TWO round bar STOOLS on brass legs, one in each square, their seats seen from above. On its top only THREE BIG things: a teapot, a cake under a glass dome and two glasses. The stools belong to it. NO till, NO bottles of drink.
+  Variant 1, to draw: a warm reddish-tan CHERRY-wood top with CREAM-painted front panels, a brass rail and RED-cushioned stools.
+  Variant 2 is in the game and STAYS; do NOT draw it: honey-coloured oak with a brass rail and DARK-GREEN stools. The new variant 1 must be clearly different in colour from it, and the same kind, size and shape.
+- KITCHEN WORKTOP - TWO squares in a line. A plain KITCHEN WORKTOP of a home kitchen or a ship's galley, seen FROM THE FRONT AND ABOVE: a long, solid run of kitchen cupboards twice as long as it is deep, a flat worktop with a narrow upstand along its back edge and a front face of cupboard doors below. On its top only THREE BIG things: a HOB of two cooking rings at one end, a big KETTLE, and a wooden CHOPPING BOARD with ONE big leek on it. A place to COOK: NO till, NO cake, NO coffee machine, NO sink.
+  Variant 1, to draw: PALE SAGE-GREEN painted cupboards with a light BEECH wooden worktop, a light grey hob, a BLUE enamel kettle; the hob at the FIRST end (left when lying, top when standing).
+  Variant 2 is in the game and STAYS; do NOT draw it: a cream top on a DARK-RED cabinet, a copper pan on the hob, a silver kettle and a carrot on the board. The new variant 1 must be clearly different in colour from it, and the same kind, size and shape.
+- SHOP COUNTER - TWO squares in a line. A plain SHOP COUNTER of a shop that is not a bakery, seen FROM THE FRONT AND ABOVE: a solid wooden counter twice as long as it is deep, a plain flat top seen from above, a low panelled front face below it. On its top only TWO BIG things, one over each square: a big brass TILL (a cash register with a few round buttons and a little drawer) at one end, and a neat stack of folded plain brown PAPER BAGS at the other. NO bread, NO cake, NO coffee machine, NO jars, NO glass. No letters or numbers on the till.
+  Variant 1, to draw: soft TERRACOTTA-red painted front panels (a warm light brick red) under a HONEY wooden top, a brass till.
+  Variant 2 is in the game and STAYS; do NOT draw it: pale oak with a sage-green painted front, a cream top and a red-and-cream till. The new variant 1 must be clearly different in colour from it, and the same kind, size and shape.
+
+NOTHING on these drawings may look like a thing a case is about, in ANY mode: no ruby or other gem, wallet, necklace, crown, pocket watch, painting or framed picture, coin, ring, key or piggy bank; no mouse, kitten, fish, ball of wool or knitting, toy bird or any bird, bell of any kind, feather, bag of treats, tin of sardines or sock; no present or parcel with a ribbon, star of any kind (no starfish, no star on a tree), mitten, candy cane, snow globe, stocking, wreath, toy train, any toy or drum. The player looks for the find on the screen, so a find drawn here would mislead.
+
+WHAT TO DRAW - 16 CELLS, LEFT TO RIGHT, ROW BY ROW
+
+(Write NOTHING of these words on the image.)
+
+Row 1: 1. COFFEE BAR, VARIANT 1 (light oak, sage-green tiles), HORIZONTAL (lying left to right, twice as wide as tall); 2. COFFEE BAR, VARIANT 1 (light oak, sage-green tiles), VERTICAL (running top to bottom, twice as tall as wide); 3. COFFEE BAR, VARIANT 2 (dusty blue, cream tiles), HORIZONTAL (lying left to right, twice as wide as tall); 4. COFFEE BAR, VARIANT 2 (dusty blue, cream tiles), VERTICAL (running top to bottom, twice as tall as wide).
+Row 2: 5. RECEPTION DESK, VARIANT 1 (light cherry, cream marble top), HORIZONTAL (lying left to right, twice as wide as tall); 6. RECEPTION DESK, VARIANT 1 (light cherry, cream marble top), VERTICAL (running top to bottom, twice as tall as wide); 7. RECEPTION DESK, VARIANT 2 (honey oak, green leather top), HORIZONTAL (lying left to right, twice as wide as tall); 8. RECEPTION DESK, VARIANT 2 (honey oak, green leather top), VERTICAL (running top to bottom, twice as tall as wide).
+Row 3: 9. COUNTER, VARIANT 1 (honey wood, pale grey stone top), HORIZONTAL (lying left to right, twice as wide as tall); 10. COUNTER, VARIANT 1 (honey wood, pale grey stone top), VERTICAL (running top to bottom, twice as tall as wide); 11. BAR COUNTER, VARIANT 1 (cream panels, red stools), HORIZONTAL (lying left to right, twice as wide as tall); its back (the wall behind the bar) along the TOP edge and the two stools along the BOTTOM edge, in front; 12. BAR COUNTER, VARIANT 1 (cream panels, red stools), VERTICAL (running top to bottom, twice as tall as wide); the bar running up the LEFT side, its back along the LEFT edge, the two stools standing at its RIGHT, one beside each square.
+Row 4: 13. KITCHEN WORKTOP, VARIANT 1 (sage cupboards, beech top), HORIZONTAL (lying left to right, twice as wide as tall); its upstand (its back, against the wall) along the TOP edge, the cupboard doors along the bottom; 14. KITCHEN WORKTOP, VARIANT 1 (sage cupboards, beech top), VERTICAL (running top to bottom, twice as tall as wide); its upstand (its back, against the wall) along the LEFT edge, the worktop running up the cell; 15. SHOP COUNTER, VARIANT 1 (terracotta front, honey top), HORIZONTAL (lying left to right, twice as wide as tall); 16. SHOP COUNTER, VARIANT 1 (terracotta front, honey top), VERTICAL (running top to bottom, twice as tall as wide).
+
+SHEET LAYOUT - ONE IMAGE, 4 COLUMNS x 4 ROWS
+
+- ONE image with the aspect ratio 1:1, divided into EXACTLY 4 columns x 4 rows = 16 cells OF EQUAL SIZE: every column has the same width and every row the same height.
+- With this aspect ratio every cell is exactly square.
+- Draw the cell borders as THIN 1-PIXEL SOLID BLACK LINES (#000000) between all cells and around the outside edge, so every cell is a closed box.
+- The background inside every cell is plain solid WHITE (#FFFFFF). It is cut away afterwards, so draw NO floor, NO grass, NO shadow and NO scenery behind anything.
+- NO PURE WHITE INSIDE A DRAWING: white is cut away by colour. Use cream, pale grey or pale blue instead, and give every drawing a dark 1-2 pixel outline all the way round.
+- No text, labels, numbers or arrows anywhere on the image.
+- The cells are all of ONE size, and each holds ONE drawing, centred. Each drawing has its TRUE SHAPE: a lying drawing is twice as wide as tall, a standing one twice as tall as wide; never stretched to the shape of its cell. NOTHING touches a grid line.
+- A HORIZONTAL drawing is a wide strip across the middle of its cell, reaching almost from the left side to the right side; the cell stays white above and below it. A VERTICAL drawing is a tall strip down the middle of its cell, reaching almost from top to bottom; the cell stays white to its left and right.
+- All drawings on the sheet are at ONE scale: a square of an object is the same size in every cell.
+
+FINAL CHECK
+
+- 4 x 4 equal square cells, thin black grid, white background, 16 drawings in the order above.
+- Every drawing is in MEDIUM and LIGHT warm colours, as light as the attached honey-wood furniture: no big dark surface anywhere, the dark only in the outline and small shadows. Laid beside the old dark drawings, each new one is plainly LIGHTER, and plainly the same kind of object.
+- Lying drawings twice as wide as tall, standing ones twice as tall as wide; a standing drawing is the object turned and drawn again, not the lying one rotated.
+- Every drawing is solid and full (it blocks), with only the few big things named on it, each nameable at 40 pixels a square.
+- No pure white inside a drawing (use cream); no text, labels, numbers or arrows.

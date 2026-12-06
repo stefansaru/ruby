@@ -1293,7 +1293,8 @@ lines in every language:
 
 ## Blocking objects drawn darker (until 2026-12-06)
 
-Until the owner's ruling of 2026-12-06 ("As light as the rest", docs/Art.md 12.56),
+Until the owner's ruling of 2026-12-06 ("As light as the rest", docs/Art.md 12.56; the
+owner's reason, 2026-12-07: "because we have catmode that has non-blocking objects"),
 `docs/Art.md` section 1 said that an object that blocks "is drawn tall, dark and solid,
 filling its square", and the prompts asked every blocking object "draw it DARKER, solid and
 heavy" (long objects), "a strong DARK silhouette" (objects of one square, second variants,
