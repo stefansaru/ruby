@@ -75,9 +75,22 @@ void main() {
         (christmasPack, christmasCampaign().where((c) => c.tier == t).toList()),
         (catPack, catCampaign().where((c) => c.tier == t).toList()),
       ]) {
+        // A Christmas level visits every place with room for the cast of
+        // at least one of its slots: the Snow Train is open to seven of the
+        // cast since problem 105 (owner, 2026-12-05: no reindeer in the
+        // train), too few for the grids of Very hard (GEN-071).
+        final want = mode == christmasPack
+            ? <String>{
+                for (final s in christmasSettings)
+                  if (level.any(
+                    (GenConfig c) => christmasCastRoom(s) >= c.people - 1,
+                  ))
+                    s.id,
+              }
+            : places[mode];
         expect(
           <String>{for (final cfg in level) cfg.setting},
-          places[mode],
+          want,
           reason: '${mode.isEmpty ? 'detective' : mode} ${t.name}',
         );
       }

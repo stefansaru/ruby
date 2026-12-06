@@ -232,9 +232,12 @@ friendly". The books follow:
 | answer line of a case | "The murderer is" on a case about a victim, else "Who took the wallet?" | "Who took the ruby?", "Who found the mouse?": every case is about a thing (proposed) |
 
 The cat and Christmas books keep their sub, line and tips. The "How to play" page is
-the engine's `howToPlay`, so it says what the game says: "Nothing is said about what
-was stolen: it is on the square that is left. The one person in the same area as it is
-the thief: they took it." The detective book's cases are about the ten stolen things in
+the engine's `howToPlay`, so it says what the game says: "What was stolen has no
+statement of its own: look for it on the square left over. The one person in the same
+area as it is the thief: they took it." (since 2026-12-06, owner, review walkthrough;
+"Nothing is said about what was stolen: it is on the square that is left" until then, too
+broad as statements about everyone count it; "Every person", no longer "Every suspect";
+"Never two people in one row or one column", as a grid may have an empty column) The detective book's cases are about the ten stolen things in
 turn, as the game's are (`findOf`); the silent piece's card is grey with its sentence
 ("The stolen ruby. ..."). `book.json` names the silent piece `silent` (was `victim`).
 The three books are still one per story: detective (the ruby and nine other stolen

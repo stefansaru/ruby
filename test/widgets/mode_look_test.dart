@@ -277,6 +277,43 @@ void main() {
     await tester.pumpWidget(const SizedBox());
   });
 
+  testWidgets('APP-UX-015 the cats that peek over a note stand their chin '
+      'on its top edge, their heads above it; a tail and the holly hang from '
+      'the corner as before (owner, 2026-12-05, problem 97)', (tester) async {
+    final image = await _plain(tester, 128, 128);
+    const size = OrnamentSize(width: 128, height: 128);
+    for (final (String name, double lift) in <(String, double)>[
+      ('peek_left', 0.69),
+      ('tail_left', 0),
+    ]) {
+      Art.loaded.value = Art(
+        <String, ui.Image>{'ui/ornaments/cat/$name': image},
+        ornaments: <String, Map<String, OrnamentSize>>{
+          'cat': <String, OrnamentSize>{name: size},
+        },
+      );
+      expect(ModeLook.cornerLift[name] ?? 0, lift);
+      await tester.pumpWidget(_note(ModeLook.cat));
+      final panel = tester.getRect(find.byKey(const ValueKey<String>('panel')));
+      final corner = tester.getRect(
+        find.byKey(const ValueKey<String>('ornament-noteLeft')),
+      );
+      expect(
+        corner.top,
+        closeTo(panel.top - lift * ModeLook.cornerSize, 1e-6),
+        reason: name,
+      );
+      expect(corner.left, panel.left, reason: name);
+    }
+    expect(ModeLook.cornerLift['holly_left'], isNull);
+    // Problem 100 (owner, 2026-12-05): the snow's mound rests on the
+    // corners of the Christmas solved card, its icicles hang into it.
+    expect(ModeLook.cornerLift['snow_left'], 0.3);
+    expect(ModeLook.cornerLift['snow_right'], 0.3);
+    Art.loaded.value = null;
+    await tester.pumpWidget(const SizedBox());
+  });
+
   testWidgets('APP-UX-015 Cats: the trail of paws lies right of the "Case '
       'solved" stamp and the prints under the button, in the card; the other '
       'modes keep their top corners (owner, 2026-12-03, problem 63)', (

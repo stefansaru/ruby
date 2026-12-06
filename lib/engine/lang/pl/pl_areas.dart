@@ -10,8 +10,8 @@
 /// Words kept out of these names on purpose, because the game uses them
 /// for something else: "pole" (a square), "rząd" (a row), "kolumna" (a
 /// column), "róg" (a corner), "krawędź" (the edge), "plansza" (a grid).
-/// So a field is "łąka", the flower rows are "kwiaty", a camp site is a
-/// "kemping".
+/// So a field is "łąka", the flower paths are "alejki" (since 2026-12-06;
+/// "kwiaty" until then), a camp site is a "kemping".
 ///
 /// An area that is another thing in one place has a second entry keyed
 /// "place|Area" (`WordingBase.placed`, 2026-12-01): the ship's "Cabin" is
@@ -67,13 +67,21 @@ const Map<String, Place> plAreas = <String, Place>{
   'Library': Place('Biblioteka', 'w', 'bibliotece'),
   'Gym': Place('Sala sportowa', 'w', 'sali sportowej'),
   'Canteen': Place('Stołówka', 'w', 'stołówce'),
+  // The school's Hall is its assembly hall (owner's ruling of 2026-12-06
+  // on the name review, by the drawing: rows of long benches in both
+  // schools, the piano in the Christmas one), as Spanish "Salón"; "Hol"
+  // until then. One word for both schools.
+  'school|Hall': Place('Aula', 'w', 'auli'),
+  'school_xmas|Hall': Place('Aula', 'w', 'auli'),
   // The farm's yard is a "podwórko"; children at school are "na boisku".
   'school|Yard': Place('Boisko', 'na', 'boisku'),
   // train
   'Engine': Place('Lokomotywa', 'w', 'lokomotywie'),
   'First Class': Place('Klasa 1', 'w', 'klasie 1'),
   'Second Class': Place('Klasa 2', 'w', 'klasie 2'),
-  'Dining Car': Place('Wagon z bufetem', 'w', 'wagonie z bufetem'),
+  // As English "Restaurant", and short enough for the tab (ChatGPT + Gemini
+  // review, 2026-12-06; "Wagon z bufetem" until then).
+  'Dining Car': Place('Restauracja', 'w', 'restauracji'),
   'Sleeper': Place('Wagon sypialny', 'w', 'wagonie sypialnym'),
   'Luggage Car': Place('Wagon bagażowy', 'w', 'wagonie bagażowym'),
   // ship
@@ -98,13 +106,19 @@ const Map<String, Place> plAreas = <String, Place>{
   'Rose Garden': Place('Ogród', 'w', 'ogrodzie'),
   // museum
   'Gallery': Place('Galeria', 'w', 'galerii'),
-  'Dino Room': Place('Dinozaury', 'wśród', 'dinozaurów'),
+  // A room, not "among the dinosaurs" (owner's ruling of 2026-12-06 on the
+  // name review; GEN-076: an area is not said as standing among things).
+  'Dino Room': Place('Sala dinozaurów', 'w', 'sali dinozaurów'),
   'Gift Shop': Place('Sklepik', 'w', 'sklepiku'),
   // cabin
   'Parlour': Place('Salonik', 'w', 'saloniku'),
   'Pantry': Place('Spiżarnia', 'w', 'spiżarni'),
   'Porch': Place('Ganek', 'na', 'ganku'),
-  'Snowy Yard': Place('Śnieżne podwórko', 'na', 'śnieżnym podwórku'),
+  // As English "Yard"; the Christmas school's is the school's "Boisko"
+  // (ChatGPT + Gemini review, 2026-12-06 + agent; "Śnieżne podwórko" until
+  // then).
+  'Snowy Yard': Place('Podwórko', 'na', 'podwórku'),
+  'school_xmas|Snowy Yard': Place('Boisko', 'na', 'boisku'),
   // workshop
   'Toy Bench': Place('Pracownia', 'w', 'pracowni'),
   'Paint Room': Place('Malarnia', 'w', 'malarni'),
@@ -129,7 +143,9 @@ const Map<String, Place> plAreas = <String, Place>{
   'Snowy Lane': Place('Uliczka', 'na', 'uliczce'),
   'Inn': Place('Gospoda', 'w', 'gospodzie'),
   // office
-  'Open Office': Place('Biuro', 'w', 'biurze'),
+  // Not the place's own name "Biuro" (owner's ruling of 2026-12-06 on the
+  // name review; a place in no pack yet).
+  'Open Office': Place('Sala biurowa', 'w', 'sali biurowej'),
   'Meeting Room': Place('Sala narad', 'w', 'sali narad'),
   'Server Room': Place('Serwerownia', 'w', 'serwerowni'),
   'Reception': Place('Recepcja', 'w', 'recepcji'),
@@ -155,18 +171,25 @@ const Map<String, Place> plAreas = <String, Place>{
   'Flat 1': Place('Mieszkanie 1', 'w', 'mieszkaniu 1'),
   'Flat 2': Place('Mieszkanie 2', 'w', 'mieszkaniu 2'),
   'Laundry': Place('Pralnia', 'w', 'pralni'),
-  'Roof Terrace': Place('Dach', 'na', 'dachu'),
+  // A roof terrace, not the roof (owner's ruling of 2026-12-06 on the name
+  // review; "Dach" until then).
+  'Roof Terrace': Place('Taras', 'na', 'tarasie'),
   'Courtyard': Place('Dziedziniec', 'na', 'dziedzińcu'),
   'Cellar': Place('Piwnica', 'w', 'piwnicy'),
   // paris
   'Boulevard': Place('Bulwar', 'na', 'bulwarze'),
   'Bistro': Place('Bistro', 'w', 'bistro'),
   'Terrace': Place('Taras', 'na', 'tarasie'),
-  'Kiosk Corner': Place('Skwer', 'na', 'skwerze'),
+  // A pavement, as in English: "Skwer" is a small green square, read
+  // beside the Plaza's "Plac" (problem 108, 2026-12-05).
+  'Kiosk Corner': Place('Chodnik', 'na', 'chodniku'),
   'Plaza': Place('Plac', 'na', 'placu'),
   'Bookshop': Place('Księgarnia', 'w', 'księgarni'),
   // flowers
-  'Flower Rows': Place('Kwiaty', 'wśród', 'kwiatów'),
+  // The market's paths, English "Flower Paths" (owner's ruling of
+  // 2026-12-06 on the name review; "wśród kwiatów", among the flowers,
+  // until then: GEN-076).
+  'Flower Rows': Place('Alejki', 'na', 'alejkach'),
   'Greenhouse': Place('Szklarnia', 'w', 'szklarni'),
   'Tulip Beds': Place(
     'Ogród tulipanów',
@@ -235,7 +258,9 @@ const Map<String, Place> plAreas = <String, Place>{
   'Avenue': Place('Aleja', 'w', 'alei'),
   'Coffee House': Place('Kawiarnia', 'w', 'kawiarni'),
   'Rooftop Garden': Place('Ogród na dachu', 'w', 'ogrodzie na dachu'),
-  'Station Hall': Place('Dworzec', 'na', 'dworcu'),
+  // The hall, not the whole station (ChatGPT + Gemini (second opinion),
+  // 2026-12-06; until then "Dworzec", "na dworcu").
+  'Station Hall': Place('Hala dworca', 'w', 'hali dworca'),
   // ski
   'Slope': Place('Stok', 'na', 'stoku'),
   'Ski Lift': Place('Stacja', 'na', 'stacji'),
@@ -249,9 +274,12 @@ const Map<String, Place> plAreas = <String, Place>{
   'Fishing Hut': Place('Chatka rybaka', 'w', 'chatce rybaka'),
   'Jetty': Place('Pomost', 'na', 'pomoście'),
   'Shore': Place('Brzeg', 'na', 'brzegu'),
-  'Boat House': Place('Przystań', 'na', 'przystani'),
+  // "Szopa", a shed (owner, 2026-12-05, problem 101, approved).
+  'Boat House': Place('Szopa', 'w', 'szopie'),
   'Island': Place('Wyspa', 'na', 'wyspie'),
-  'Warming Hut': Place('Ogrzewalnia', 'w', 'ogrzewalni'),
+  // "Ogrzewalnia" is also a winter shelter for the homeless (ChatGPT + Gemini
+  // review, 2026-12-06; the words: Gemini).
+  'Warming Hut': Place('Ciepły domek', 'w', 'ciepłym domku'),
   // the lessons and the glossary's pictures
   'Study': Place('Gabinet', 'w', 'gabinecie'),
   'Road': Place('Droga', 'na', 'drodze'),
@@ -263,16 +291,25 @@ const Map<String, Place> plAreas = <String, Place>{
   'Back Yard': Place('Podwórze', 'na', 'podwórzu'),
   'Cafe Room': Place('Sala kawiarni', 'w', 'sali kawiarni'),
   'Carol Hall': Place('Sala kolęd', 'w', 'sali kolęd'),
-  'Fire Escape': Place('Wyjście', 'przy', 'wyjściu'),
+  // The Fire Escape until problem 108 (owner, 2026-12-05: "Balcony everywhere").
+  'Balcony': Place('Balkon', 'na', 'balkonie'),
   'Pine Forest': Place('Bór', 'w', 'borze'),
-  'Reading Nook': Place('Kącik czytelniczy', 'w', 'kąciku czytelniczym'),
-  'Nap Room': Place('Pokój drzemki', 'w', 'pokoju drzemki'),
+  // Short enough for the tab (ChatGPT + Gemini review, 2026-12-06; the word:
+  // Gemini).
+  'Reading Nook': Place('Czytelnia', 'w', 'czytelni'),
+  // Shorter for the tab (ChatGPT + Gemini (second opinion), 2026-12-06;
+  // until then "Pokój drzemki").
+  'Nap Room': Place('Sala drzemek', 'w', 'sali drzemek'),
   'Play Room': Place('Pokój zabaw', 'w', 'pokoju zabaw'),
   'Roofs': Place('Dachy', 'na', 'dachach'),
-  'Sledge Hill': Place('Górka saneczkowa', 'na', 'górce saneczkowej'),
-  'Snowy Garden': Place('Zaśnieżony ogród', 'w', 'zaśnieżonym ogrodzie'),
-  'Snowy Lawn': Place('Zaśnieżony trawnik', 'na', 'zaśnieżonym trawniku'),
-  'Snowy Path': Place('Zaśnieżona ścieżka', 'na', 'zaśnieżonej ścieżce'),
+  // As the English tabs "Slope", "Garden", "Lawn", "Path", and short
+  // enough for a tab (ChatGPT + Gemini review, 2026-12-06; until then "Górka
+  // saneczkowa", "Zaśnieżony ogród", "Zaśnieżony trawnik", "Zaśnieżona
+  // ścieżka").
+  'Sledge Hill': Place('Górka', 'na', 'górce'),
+  'Snowy Garden': Place('Ogród', 'w', 'ogrodzie'),
+  'Snowy Lawn': Place('Trawnik', 'na', 'trawniku'),
+  'Snowy Path': Place('Ścieżka', 'na', 'ścieżce'),
 };
 
 /// The places, as the list of cases names them. The key is the id of the
@@ -301,14 +338,17 @@ const Map<String, String> plPlaces = <String, String>{
   'paris': 'Paryż',
   'flowers': 'Targ kwiatów',
   'festival': 'Festiwal',
-  'desert': 'Pustynia',
+  // The Desert Oasis, not the desert alone (owner's ruling of 2026-12-06
+  // on the name review; a place in no pack yet).
+  'desert': 'Oaza na pustyni',
   'jungle': 'Dżungla',
   'cairo': 'Kair',
   'india': 'Indie',
   'london': 'Londyn',
   'wintertown': 'Zimowe miasteczko',
   'wintercity': 'Zimowe miasto',
-  'ski': 'Narty',
+  // The slope, not the skis ("Narty" until problem 108, 2026-12-05).
+  'ski': 'Stok narciarski',
   'frozenlake': 'Zamarznięte jezioro',
   // 2026-12-02, the places of the three modes (draft, TODO 142).
   'snowtrain': 'Śnieżny pociąg',

@@ -245,4 +245,6 @@ def cut_all(c):
             "2026-12-05: the shop and room objects of one square": cut_shops(c),
             "2026-12-05: the corner cafe counter, variant 2 sw, again": cut_cafe_sw2(c),
             # Last of the icons: over those of ui_icons_1 to _4 (12.49).
-            "2026-12-05: every UI icon and mark, bold": cut_bold_icons(c)}
+            "2026-12-05: every UI icon and mark, bold": cut_bold_icons(c),
+            # The benches drawn again, slim (12.51): over the long sheets'.
+            **c.prompts.round6.round9.round11.round12.round13.cut_all(c)}

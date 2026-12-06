@@ -1,0 +1,40 @@
+Create ONE pixel-art sheet of ONE drawing: an L-shaped CAFE COUNTER (variant 2, its south-west drawing), for the game described below.
+
+ABOUT THE GAME
+
+These sprites are for "Ruby Detective Sudoku", a cosy mystery logic puzzle for phones. The screen shows a small map seen from above: a grid of square cells divided into named areas (Kitchen, Garden, Pond...) by thick walls. Objects stand on some cells. The player reads short clues ("She was beside a table", "He was on a chair") and places one token per row and column until only one square is left for the stolen ruby; whoever shared its area is the thief. The mood is a board game on a rainy afternoon: warm, tidy, friendly. Nothing is shown of the theft itself.
+
+In the game one cell is drawn 30-56 pixels wide, so everything must read instantly at that size, and the player must be able to tell at a glance WHICH object is on a cell, because the clues name objects.
+
+ART STYLE
+
+- Crisp, detailed pixel art at about 80 pixels per map square, clean hard edges, in the spirit of a classic 16-bit RPG.
+- Crisp square pixels, a dark 1-2 pixel outline, a limited warm palette, subtle pixel shading only.
+- No anti-aliasing, no blur, no gradients, no painterly rendering, no smooth vector edges, no 3D, no photorealism.
+- Hand-made look: simple shapes, a few well-chosen details, the same outline weight and the same light direction (from the top left) on every drawing.
+- Cosy and family-friendly: no blood, no weapons, no bodies, nothing frightening.
+
+WHAT THIS IS FOR
+
+THIS IS A SECOND TRY of ONE drawing (owner, 2026-12-05: "Ask again", on the corner cafe counter's variant 2 facing south-west, which came back as a U (input/new26)). The other seven drawings of this counter are in the game: attach `objects_long_rooms_3` FIRST. Its TOP-RIGHT drawing (variant 1, facing south-west) is the MODEL of the shape, the view and the three things; its BOTTOM ROW (variant 2) is the model of the colours. The bottom-right drawing of that sheet is the one that came back WRONG: it is a U of FOUR squares, its counter running along the bottom of the lower-left quarter, which must stay EMPTY. Do NOT draw that U.
+
+The counter stands on a map of square cells. It covers THREE squares of a 2 x 2 block, in an L: the TOP-LEFT, the TOP-RIGHT and the BOTTOM-RIGHT square. The BOTTOM-LEFT quarter of the image is EMPTY: plain white, nothing drawn in it, not a panel, not a corner, not a shadow; a person stands there in the game.
+
+WHAT TO DRAW
+
+- The SHAPE, exactly as the variant-1 drawing facing south-west: one arm runs left to right across the whole TOP half (the top-left and top-right squares), the other arm runs from the top-right corner DOWN the whole RIGHT half (the top-right and bottom-right squares). Each arm is as thick as in the model (about half a square), seen FROM THE FRONT AND ABOVE: a flat top seen from above, and below the top a low FRONT FACE of panels, showing under the top arm (along its lower edge, in the top-left square) and at the lower end of the right arm. Every edge straight along the image's sides; only the outer lower corner of the right arm's end cut short at a slant, as in the model.
+- The COLOURS of variant 2: a CREAM-WHITE MARBLE top with a few faint grey-beige veins, a MINT-GREEN panelled front face with darker green panel lines, a dark outline one pixel thick round everything.
+- On the top, only THREE BIG things, as on the model: a short cluster of big CREAM CUPS stacked two high at the LEFT end of the top arm (top-left square); a boxy COPPER ESPRESSO MACHINE with two small cups under its spouts in the CORNER (the top-right square); a pale aqua GLASS CAKE DOME over one round cake at the LOWER end of the right arm (bottom-right square). Nothing else.
+- NOT a kitchen: NO hob, NO cooking rings, NO sink; NO bread, NO till. Nothing that looks like a thing to find: no star, bell, candy cane, present with a ribbon, toy train, drum, crown, gem, coin, key, mouse or fish.
+
+IMAGE LAYOUT - ONE IMAGE, ONE DRAWING
+
+- A SQUARE image (1:1), WHITE background, NO grid, NO frame, NO border line.
+- The L fills the image edge to edge with only a thin white margin, so that the image is the 2 x 2 block: the top arm along the top edge, the right arm along the right edge, the bottom-left quarter white.
+- No floor, no ground shadow, no text, no pure white inside the drawing (use cream).
+
+FINAL CHECK
+
+- An L of THREE squares, NOT a U, NOT a C: the bottom-left quarter is empty white.
+- The same shape and view as the variant-1 drawing facing south-west; the marble top and mint-green front of variant 2.
+- Cups top-left, copper espresso machine top-right, cake dome bottom-right.

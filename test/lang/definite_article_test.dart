@@ -149,7 +149,10 @@ void main() {
         final f = findOf(c, mode);
         expect(
           en.solvedLine(c, onRug, mode),
-          '**Anna** ${f.did} the ${f.name} in the **Kitchen**, on the rug.',
+          // The object first, "from" for a theft (owner, 2026-12-06).
+          '**Anna** ${f.did} the ${f.name} '
+          '${mode == Mode.detective ? 'from' : 'on'} the rug in the '
+          '**Kitchen**.',
         );
         expect(
           en.solvedLine(c, onFloor, mode),
@@ -241,9 +244,12 @@ void main() {
       final inCar = <int>[4, 11, 0, 7];
       expect(
         en.solvedLine(c, inCar, Mode.detective),
-        endsWith(' in the **Garden**, in the car.'),
+        endsWith(' from the car in the **Garden**.'),
       );
-      expect(en.solvedLine(c, inCar, Mode.cat), endsWith(', on the car.'));
+      expect(
+        en.solvedLine(c, inCar, Mode.cat),
+        endsWith(' on the car in the **Garden**.'),
+      );
       expect(
         ro.solvedLine(c, inCar, Mode.detective),
         endsWith(', din mașină.'),
@@ -289,22 +295,9 @@ void main() {
         seen++;
         final line = en.barredRule(x, b, Mode.christmas);
         final roLine = ro.barredRule(x, b, Mode.christmas);
-        if (b.rule == BarredRule.animals) {
-          expect(
-            line,
-            'Reindeer stay out of houses, shops, halls and vehicles.',
-          );
-          expect(
-            roLine,
-            'Renii nu intră în case, magazine, săli sau vehicule.',
-          );
-        } else {
-          expect(line, endsWith(' never goes indoors or into vehicles.'));
-          expect(
-            roLine,
-            endsWith(' nu intră niciodată înăuntru sau în vehicule.'),
-          );
-        }
+        // The case's own objects since 2026-12-05 (problem 102).
+        expect(line, contains('never '));
+        expect(roLine, contains('niciodată '));
         for (final k in b.kinds) {
           expect(
             en.objectUseLines(x, k, Mode.christmas),
@@ -322,11 +315,11 @@ void main() {
       if (seen > 40) break;
     }
     expect(seen, greaterThan(0));
-    // A rule with no vehicle says the line as before.
+    // A rule with no vehicle names only the areas (problem 102).
     const none = Barred(BarredRule.animals, <int>[0], <int>[0]);
     expect(
       en.barredRule(c, none, Mode.christmas),
-      'Reindeer stay out of houses, shops and halls.',
+      "Reindeer don't go in the Kitchen.",
     );
     expect(
       en.modeRules(Mode.christmas)[1].$1,
@@ -334,7 +327,7 @@ void main() {
     );
     expect(
       ro.modeRules(Mode.christmas)[2].$1,
-      'Frosty nu intră niciodată înăuntru sau în vehicule.',
+      'Frosty nu intră niciodată în clădiri sau în vehicule.',
     );
   });
 
@@ -346,7 +339,7 @@ void main() {
     );
     expect(
       ro.catsClimbRule(),
-      'Pisicile pot sta și pe mese, rafturi și alte mobile.',
+      'Pisicile pot sta și pe mese, rafturi și altă mobilă.',
     );
     expect(Mode.values.map(en.rulesMenuLabel), <String>[
       'Detective rules',
@@ -359,7 +352,7 @@ void main() {
       'Reguli: Crăciun',
     ]);
     expect(en.modeRules(Mode.cat), <(String, String)>[
-      ('One cat in each row and column.', 'cat'),
+      ('Never two cats in one row or one column.', 'cat'),
       ('Cats can also sit on tables, shelves and other furniture.', 'cat'),
       ("Cats don't go in the water.", 'cat'),
       ('The cat alone in an area with the mouse found it.', 'mouse'),
@@ -377,15 +370,17 @@ void main() {
         }
       }
     }
-    // A Cats case says the rule only when it has a kind to climb.
-    expect(en.rules(c, Mode.cat), isNot(contains(en.catsClimbRule())));
+    // A Cats case says the rule only when it has a kind to climb, in its
+    // own objects' names since 2026-12-05 (problem 102).
+    expect(en.catsClimbLine(c), '');
     final climbing = parseCase(
       _home.replaceFirst('clue A is on c', 'clue A is on c\nclimb t'),
     );
-    expect(en.rules(climbing, Mode.cat), contains(en.catsClimbRule()));
+    expect(en.catsClimbLine(climbing), 'Cats can sit on every object.');
+    expect(en.rules(climbing, Mode.cat), contains(en.catsClimbLine(climbing)));
     expect(
       en.rules(climbing, Mode.detective),
-      isNot(contains(en.catsClimbRule())),
+      isNot(contains(en.catsClimbLine(climbing))),
     );
   });
 }

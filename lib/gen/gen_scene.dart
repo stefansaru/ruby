@@ -541,6 +541,42 @@ CaseDef? drawScene(GenConfig cfg, Random rnd) {
                           areaOf[rr][kk] == first + a,
                     ) !=
                     null;
+            // A corner bench has one of its backs along its area's edge
+            // (GEN-079).
+            bool backs(List<(int, int)> w) =>
+                !kind.cornerBack ||
+                cornerBackOnEdge(
+                  <(int, int)>[
+                    (r, k),
+                    for (final (dr, dc) in w) (r + dr, k + dc),
+                  ],
+                  (int rr, int kk) =>
+                      rr >= 0 &&
+                      kk >= 0 &&
+                      rr < rows &&
+                      kk < cols &&
+                      areaOf[rr][kk] == first + a,
+                );
+            // A window seat has its window on an outer wall of its room
+            // indoors (GEN-080): above it lying across, left or right of it
+            // standing. Never in a room outdoors.
+            bool window(List<(int, int)> w) =>
+                !windowSeatKinds.contains(kind.name) ||
+                (spec.indoor &&
+                    windowWall(
+                          <(int, int)>[
+                            (r, k),
+                            for (final (dr, dc) in w) (r + dr, k + dc),
+                          ],
+                          (int rr, int kk) =>
+                              rr < 0 ||
+                              kk < 0 ||
+                              rr >= rows ||
+                              kk >= cols ||
+                              !has[rr][kk] ||
+                              !areaSpecs[areaOf[rr][kk]].indoor,
+                        ) !=
+                        null);
             // A footbridge crosses water from land to land (GEN-053).
             bool crosses(List<(int, int)> w) =>
                 !bridgeKinds.contains(kind.name) ||
@@ -585,7 +621,12 @@ CaseDef? drawScene(GenConfig cfg, Random rnd) {
                 );
             final fit = ways.where(
               (List<(int, int)> w) =>
-                  w.every(free) && mounts(w) && crosses(w) && apart(w),
+                  w.every(free) &&
+                  mounts(w) &&
+                  backs(w) &&
+                  window(w) &&
+                  crosses(w) &&
+                  apart(w),
             );
             if (fit.isEmpty) continue;
             rest = fit.first;
@@ -783,6 +824,11 @@ CaseDef? drawScene(GenConfig cfg, Random rnd) {
     ]);
   }
 
+  // Fewer of the Christmas cast than the grid takes are open to its rooms
+  // (GEN-071: no Frosty and, since the night of 2026-12-05, no reindeer in
+  // a Snow Train): no case fits. The campaign gives such a place no slot
+  // that large (`christmasPlaceFor`); a scene asked for one is not drawn.
+  if (people.length < n) return null;
   final scene = CaseDef(
     id: cfg.id,
     title: titleOf(cfg),

@@ -103,7 +103,9 @@ enGlossary = <String, (String, String)>{
         'pairs work the same way.',
   ),
   'exactly': (
-    'Exactly N rows or columns',
+    // Owner, 2026-12-06 (review walkthrough): "Exactly N rows or columns"
+    // until then.
+    'Exact distance',
     '**Exactly 2 rows above** fixes the distance in rows and leaves the '
         'column free. With columns it is the other way round.',
   ),
@@ -113,7 +115,10 @@ enGlossary = <String, (String, String)>{
   ),
   'steps': (
     'Steps',
-    '**Steps** count the rows apart plus the columns apart. Two rows down '
+    // Owner, 2026-12-06 (review walkthrough): "the rows apart plus the
+    // columns apart" could read as the lines strictly between.
+    '**Steps** are how many rows up or down plus how many columns left or '
+        'right it takes to go from one square to the other. Two rows down '
         'and one column across is 3 steps.',
   ),
   'samearea': (
@@ -162,8 +167,10 @@ enGlossary = <String, (String, String)>{
   ),
   'general': (
     'Statements about everyone',
+    // Owner, 2026-12-06 (review walkthrough): "It counts {V} like anyone
+    // else." was wider than the "Others" card.
     'A statement with no speaker is about everyone and is always true. '
-        'It counts {V} like anyone else.',
+        'When it counts everyone, {V} counts too.',
   ),
   'notouch': (
     'No touching',
@@ -177,11 +184,13 @@ enGlossary = <String, (String, String)>{
   ),
 };
 
-/// "On" told of the cats (owner, 2026-12-04, "Approve all"; GEN-070).
+/// "On" told of the cats (owner, 2026-12-04, "Approve all"; GEN-070). "like
+/// a fireplace" (owner, 2026-12-06 (review walkthrough)): cats sit on
+/// tables since 2026-12-05 (GEN-073); "like a table" until then.
 const String enOnCats =
     '**On** an object means on its square. A cat can be on many objects: a '
     'chair, a bookcase, a tree. **In** a tree, a box or a basket counts as on '
-    'it. Others, like a table, fill their square and no cat can be there. '
+    'it. Others, like a fireplace, fill their square and no cat can be there. '
     "Cats don't go in the water.";
 
 mixin EnGlossary on WordingBase {
@@ -194,8 +203,10 @@ mixin EnGlossary on WordingBase {
           .replaceAll('{V}', switch (mode) {
             // Owner, 2026-12-02 ("the victim" until then; GEN-059).
             Mode.detective => 'what was stolen',
-            // Owner, 2026-12-02 ("the mouse" until then).
-            Mode.cat => 'what was hidden',
+            // Owner, 2026-12-02 ("the mouse" until then); "or lost"
+            // (owner, 2026-12-06 (review walkthrough): the kitten, the
+            // wool, the bell are lost).
+            Mode.cat => 'what was hidden or lost',
             Mode.christmas => 'what is lost',
           })
           .replaceAll('{ones}', switch (mode) {

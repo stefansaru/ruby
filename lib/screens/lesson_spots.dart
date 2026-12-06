@@ -55,27 +55,43 @@ class LessonSpots {
 
   /// Where the widget of [key] is on the screen: one rect, or none.
   List<Rect> rectOf(GlobalKey key) {
-    final screen = screenKey.currentContext?.findRenderObject();
     final box = key.currentContext?.findRenderObject();
-    if (screen is! RenderBox || box is! RenderBox || !box.hasSize) {
-      return const <Rect>[];
-    }
-    return <Rect>[box.localToGlobal(Offset.zero, ancestor: screen) & box.size];
+    if (box is! RenderBox || !box.hasSize) return const <Rect>[];
+    final rect = onScreen(box, Offset.zero & box.size);
+    return rect == null ? const <Rect>[] : <Rect>[rect];
+  }
+
+  /// [local], a rect in [box]'s own coordinates, on the screen: carried
+  /// through every transform between them, the grid's zoom and pan
+  /// included (owner, 2026-12-05, problem 107: "When i zoomed in and
+  /// longpressed the barrel, the highlighted area appears misplaced";
+  /// APP-UX-004). Until that day a rect was the box's top-left corner on
+  /// the screen and its unzoomed size, which on a zoomed grid fell beside
+  /// the squares.
+  Rect? onScreen(RenderBox box, Rect local) {
+    final screen = screenKey.currentContext?.findRenderObject();
+    if (screen is! RenderBox) return null;
+    return MatrixUtils.transformRect(box.getTransformTo(screen), local);
   }
 
   /// The squares [cells] on the screen.
   List<Rect> cellRects(List<int> cells) {
     final c = caseOf();
-    return <Rect>[
-      for (final cell in cells)
-        if (cell >= 0)
-          for (final box in rectOf(gridKeys[c.cells[cell].grid]))
-            GridGeometry(
-              c.grids[c.cells[cell].grid],
-              box.size,
-              numbers: numbers(),
-            ).rectOf(c.cells[cell].row, c.cells[cell].col).shift(box.topLeft),
-    ];
+    final out = <Rect>[];
+    for (final cell in cells) {
+      if (cell < 0) continue;
+      final at = c.cells[cell];
+      final box = gridKeys[at.grid].currentContext?.findRenderObject();
+      if (box is! RenderBox || !box.hasSize) continue;
+      final square = GridGeometry(
+        c.grids[at.grid],
+        box.size,
+        numbers: numbers(),
+      ).rectOf(at.row, at.col);
+      final rect = onScreen(box, square);
+      if (rect != null) out.add(rect);
+    }
+    return out;
   }
 
   /// Where the lamp and Start again are, in the top bar: what is lit there

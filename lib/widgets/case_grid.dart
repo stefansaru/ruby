@@ -4,6 +4,7 @@ import 'dart:ui' as ui;
 import 'package:flutter/foundation.dart' show setEquals;
 import 'package:flutter/material.dart';
 
+import '../data/settings.dart' show WindowWall;
 import '../engine/model.dart';
 import '../engine/objects.dart';
 import '../engine/session.dart';
@@ -33,6 +34,14 @@ const Color _wallColor = boardInk;
 /// (`test/book/book_test.dart` loads it under this name).
 const String paperFace = 'Roboto';
 
+/// Straight long objects drawn thinner than the 0.95 of a square every other
+/// is drawn, squeezed across with their length unchanged: the kind's name to
+/// its depth as a share of a square. The long bench (owner, 2026-12-06,
+/// problem 99, of its third drawing, `input/new30`, still 0.68 to 0.79 of a
+/// square deep where two fifths were asked: ruled "Keep, draw it thinner",
+/// no more art rounds; APP-UX-013, docs/Art.md 12.55).
+const Map<String, double> drawnDepth = <String, double>{'long bench': 0.45};
+
 /// Where the squares of one grid are inside a box: square cells, and with
 /// [numbers] a narrow margin on all four sides for the numbers of the
 /// columns and rows (owner, 2026-12-01; APP-UX-010). Without numbers
@@ -40,6 +49,7 @@ const String paperFace = 'Roboto';
 ///
 /// Everything that needs to know where a square is asks here: the
 /// painter, the taps, the lit squares of a walkthrough, the tests.
+
 class GridGeometry {
   GridGeometry(this.grid, Size size, {this.numbers = true})
     : cell = _cell(grid, size, numbers);
@@ -758,11 +768,12 @@ class _GridPainter extends CustomPainter {
       // right) is turned to it.
       final turned = long.turns.isOdd;
       final across = way.corner ? cell * 1.94 : cell * (group.length - 0.1);
+      final deep = cell * (drawnDepth[name] ?? 0.95);
       final size = way.corner
           ? Size(across, across)
           : (way == Lie.h || turned)
-          ? Size(across, cell * 0.95)
-          : Size(cell * 0.95, across);
+          ? Size(across, deep)
+          : Size(deep, across);
       // Only on its own squares: the empty quarter of a corner object is
       // another square, which may hold something else (owner, 2026-12-02,
       // a towel drawn over a corner bench's edge).
@@ -770,10 +781,35 @@ class _GridPainter extends CustomPainter {
       for (final y in cells) {
         own.addRect(g.rectOf(y.row, y.col));
       }
+      // A window seat laid onto its wall (APP-UX-016, owner 2026-12-06):
+      // moved until the couch's back touches the wall line, its window
+      // drawn over the line and past it ("Spill past the wall").
+      var centre = box.center;
+      final onWall = windowSeatShift(session.c, group, long.name, wallShare);
+      if (onWall != null) {
+        final by = onWall.by * cell;
+        final reach = onWall.reach * cell;
+        final (Offset move, Rect strip) = switch (onWall.wall) {
+          WindowWall.top => (
+            Offset(0, -by),
+            Rect.fromLTRB(box.left, box.top - reach, box.right, box.top),
+          ),
+          WindowWall.left => (
+            Offset(-by, 0),
+            Rect.fromLTRB(box.left - reach, box.top, box.left, box.bottom),
+          ),
+          WindowWall.right => (
+            Offset(by, 0),
+            Rect.fromLTRB(box.right, box.top, box.right + reach, box.bottom),
+          ),
+        };
+        centre += move;
+        own.addRect(strip);
+      }
       canvas
         ..save()
         ..clipPath(own)
-        ..translate(box.center.dx, box.center.dy)
+        ..translate(centre.dx, centre.dy)
         ..rotate(long.turns * 1.5707963267948966)
         ..scale(long.flipX ? -1 : 1, long.flipY ? -1 : 1);
       _image(
@@ -1219,11 +1255,12 @@ class _GridPainter extends CustomPainter {
         _cross(canvas, index);
       }
     }
-    // The water of a Cats case holds no cat (GEN-070): its bare squares
-    // are crossed from the start, on paper too, as part of the case.
-    for (var x = 0; x < c.cells.length; x++) {
-      if (c.isClosed(x)) _cross(canvas, x);
-    }
+    // The water of a Cats case holds no cat (GEN-070), and has no cross:
+    // the rule line above the statements says so (owner, 2026-12-05,
+    // problem 97: "please do not show the X on the water, i mean we
+    // already give the hint"; until then its bare squares were crossed
+    // from the start). Neither the game's crosses nor the player's are
+    // ever put there ([CaseSession.crossedOut], [CaseSession.toggleNote]).
 
     // Where the glass is, if it is: over the find of a solved board, else
     // over the last square while it pops in or out.

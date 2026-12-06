@@ -63,6 +63,12 @@ const Map<String, List<String>> plAgree = <String, List<String>>{
   'zniknal': <String>['zniknął', 'zniknęła', 'zniknęło'],
   'zaznaczony': <String>['zaznaczony', 'zaznaczona', 'zaznaczone'],
   'zaden': <String>['żaden', 'żadna', 'żadne'],
+  // "Dwie osoby", "dwa koty", "dwie postacie" ({one:Dwa} {ones}), and
+  // "samego Bena", "samej Any" (Gemini review + agent, 2026-12-06: the
+  // lessons said "postacie" in every story and "samego" of anyone).
+  'dwa': <String>['dwa', 'dwie', 'dwa'],
+  'samego': <String>['samego', 'samej', 'samego'],
+  'jednego': <String>['jednego', 'jednej', 'jednego'],
 };
 
 /// Those who speak, in the singular and the plural, in the six cases:
@@ -147,26 +153,36 @@ mixin PlUi on WordingBase, PlNames {
   List<(String, String)> modeRules(Mode mode) => <(String, String)>[
     for (final (line, about) in switch (mode) {
       Mode.detective => <(String, String)>[
-        ('Jedna osoba w każdym rzędzie i w każdej kolumnie.', 'person'),
+        // owner, 2026-12-06 (review walkthrough): never two, as a grid may have an empty column.
+        ('Nigdy dwie osoby w jednym rzędzie ani w jednej kolumnie.', 'person'),
         ('Nikt nie stoi na meblu, który zajmuje całe pole.', 'person'),
         ('Złodziej był jedyną osobą w obszarze z rubinem.', 'thing'),
       ],
       Mode.cat => <(String, String)>[
-        ('Jeden kot w każdym rzędzie i w każdej kolumnie.', 'cat'),
+        // owner, 2026-12-06 (review walkthrough): never two, as a grid may have an empty column.
+        ('Nigdy dwa koty w jednym rzędzie ani w jednej kolumnie.', 'cat'),
         (catsClimbRule(), 'cat'),
-        ('Koty nie wchodzą do wody.', 'cat'),
-        ('Kot, który był sam w obszarze z myszką, ją znalazł.', 'mouse'),
+        (catsWaterRule, 'cat'),
+        // "znalazł ją", not "..., ją znalazł" (ChatGPT + Gemini review,
+        // 2026-12-06).
+        ('Kot, który był sam w obszarze z myszką, znalazł ją.', 'mouse'),
       ],
+      // "Postać", the Christmas word (TODO 145), not "przyjaciel" (ChatGPT +
+      // Gemini review, 2026-12-06).
       Mode.christmas => <(String, String)>[
-        ('Jeden przyjaciel w każdym rzędzie i w każdej kolumnie.', 'friend'),
+        // owner, 2026-12-06 (review walkthrough): never two, as a grid may have an empty column.
+        (
+          'Nigdy dwie postacie w jednym rzędzie ani w jednej kolumnie.',
+          'friend',
+        ),
         (
           'Renifery nie wchodzą do domów, sklepów, sal ani pojazdów.',
           'reindeer',
         ),
         ('Frosty nigdy nie wchodzi do środka ani do pojazdów.', 'frosty'),
         (
-          'Przyjaciel, który był sam w obszarze z zagubioną rzeczą, ją '
-              'znalazł.',
+          'Postać, która była sama w obszarze z zagubioną rzeczą, '
+              'znalazła ją.',
           'thing',
         ),
       ],
@@ -178,7 +194,9 @@ mixin PlUi on WordingBase, PlNames {
   /// the owner's English of 2026-12-05 (TODO 142).
   @override
   String objectUse(ObjectUse use, Mode mode, String object) {
-    final who = mode == Mode.christmas ? 'Przyjaciele' : 'Ludzie';
+    // "Postacie" at Christmas (TODO 145), as the rules say (ChatGPT +
+    // Gemini review + agent, 2026-12-06; "Przyjaciele" until then).
+    final who = mode == Mode.christmas ? 'Postacie' : 'Ludzie';
     return plTie(switch (use) {
       ObjectUse.inside1 => '$who mogą być w środku.',
       ObjectUse.inside2 => '$who mogą być w środku, z przodu lub z tyłu.',
@@ -243,12 +261,15 @@ mixin PlUi on WordingBase, PlNames {
   String aboutVersion(String version, String build) =>
       'Wersja $version (kompilacja $build)';
   @override
+  // Not the calque "studio aplikacji" (ChatGPT + Gemini (second opinion),
+  // 2026-12-06; the words: Gemini).
   String get aboutStudio =>
-      'Jini Solutions to małe, niezależne studio aplikacji z Bukaresztu '
-      'w Rumunii.';
+      'Jini Solutions to małe, niezależne studio z Bukaresztu w Rumunii, '
+      'które tworzy aplikacje.';
   @override
+  // Not the shoulders calque (ChatGPT + Gemini review, 2026-12-06).
   String get licencesThanks =>
-      'Ta gra stoi na ramionach oprogramowania open source. Dziękujemy '
+      'Ta gra opiera się na oprogramowaniu open source. Dziękujemy '
       'wszystkim, którzy je tworzą i utrzymują.';
   @override
   String get licencesSearchHint => 'Szukaj licencji';
@@ -277,6 +298,15 @@ mixin PlUi on WordingBase, PlNames {
 
   @override
   String get noticeBlocked => 'Tu nikt nie może stanąć.';
+  // A tap on a blocked square of a Cats case (owner, 2026-12-05,
+  // problem 97: "instead of 'Nobody can stand there' perhaps we should
+  // say something like 'No cats are there'"). Agent draft (TODO 142).
+  @override
+  String get noticeNoCat => 'Żaden kot nie może tam wejść.';
+  // The water rule of a Cats case (GEN-070), also what a tap on the
+  // water says (owner, 2026-12-05, problem 97, "Say the rule").
+  @override
+  String get catsWaterRule => 'Koty nie wchodzą do wody.';
   @override
   String get noticeMisfit =>
       'Wszyscy są na planszy, ale coś jeszcze się nie zgadza.';

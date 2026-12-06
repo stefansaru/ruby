@@ -264,7 +264,25 @@ it) and the other end reaching into the area; the game draws its plate on the fi
 `mountedKinds` in `lib/data/settings.dart` holds the kinds with such an end: only the
 diving board. *Why:* the owner saw a board whose plate stood in the middle of the pool:
 "It makes no sense". Every other long object was judged from its drawings and stands free
-(docs/Art.md section 12.17).
+(docs/Art.md section 12.17), but for the two below.
+
+**A corner bench has a back on a wall** (GEN-079, 2026-12-05). At least one of the two
+outer sides of its L lies along its area's edge, over the arm's whole length
+(`cornerBackKinds`, `cornerBackOnEdge` in `lib/data/settings.dart`; only the corner bench).
+*Why:* the owner saw one standing in the middle of a Sports Hall (problem 98): "the corner
+bench appears in weird places, maybe it could have one of the back edges against an area
+margin", ruled "One back on a wall". A corner sofa or desk still stands free.
+
+**A window seat has its window on an outer wall** (GEN-080, 2026-12-05). It stands only in
+a room indoors, with its window side (the top lying across, the left or the right
+standing) along the grid's outline or a room outdoors (`windowSeatKinds`, `windowWall` in
+`lib/data/settings.dart`); the grid mirrors a standing one whose wall is at the right
+(APP-UX-016). *Why:* the owner saw one out in a room (problem 108): "The window seat should
+be adjacent to the wall", ruled "Generator + mirror" and "directly on the edge and on a
+wall from the interior towards the outside". The windows drawn in the walls are another
+matter: at most one per room indoors, at random, and only on the grid's outline
+(`_drawOpenings` in `lib/gen/gen_scene.dart`), never on a wall beside a room outdoors, so a
+window seat seldom has a drawn window beside it (TODO 251).
 
 **A pier touches water** (GEN-051, 2026-12-02). A room named Pier, Jetty, Boat House, Dock
 or Quay (`pierRooms` in `lib/data/settings.dart`) shares a wall with a water room (`waterRooms`:
@@ -314,7 +332,12 @@ the list itself and every shipped case against it.
 inside people buildings/house/cafe but they can be inside barn, etc."; ruling "Animal
 places only"). `AreaSpec.animals` marks the rooms indoors where a Christmas reindeer may
 stand: the Stable's Stalls, Hay Loft, Tack Room and Sleigh Shed, Grandma's Garage, the
-Frozen Lake's Boat House and the Snow Train's Luggage Car. Who stays where is
+Frozen Lake's Boat House (the Snow Train's Luggage Car was one until the night of
+2026-12-05: owner, problem 105, no reindeer in the train; every room of the Snow Train is
+now indoors and for people, so its cases cast no reindeer). Since the same night
+(problem 106, "Ground-like things only") a reindeer is on nothing one sits on but the
+ground-like things of `reindeerGround` in `lib/data/christmas.dart`: rugs, long rugs, hay
+bales, logs, fallen trees, footbridges. Who stays where is
 `CastMember.stays` in `lib/data/christmas.dart`: the four reindeer `animalPlaces`, Frosty
 `outdoors` ("Never indoors"). *Why data, not names in code:* a room or a member added
 later says it once, where it is defined.
@@ -479,6 +502,18 @@ closed toy boxes and blocks; docs/Art.md 12.47) is prompted; when it comes it be
 Toy Shop's must in place of the service counter (TODO 244). Measured on the packs made
 again: cases with a display case 157 before, 41 after, all of the Museum (Detective packs);
 259 of the 1800 cases changed (Detective 55, Cats 115, Christmas 89).
+
+**The Rooftops' Fire Escape is the Balcony** (owner, 2026-12-05, problem 108: "Balcony
+everywhere"). The area keeps its objects and its metal floor; its key in `lib/data/cats.dart`
+is `Balcony`, and each language names it as a balcony (docs/features/Translation.md, "A
+name means the same thing in every language"). *Why:* the Polish draft read the fire
+escape as an exit ("Wyjście"), and a balcony is a word every language has for what the
+drawing shows. The packs were made again for it (39 Cats cases name the Balcony). The same
+day the object kind `clock` became a street clock in its names (a clock on a post in the
+Clock Square, problem 103; English "street clock", Romanian "ceas stradal", "ceas de
+perete", a wall clock, until then); its key is unchanged. And the Frozen Lake's Boat House
+is a shed in three languages (owner, problem 101: Romanian "Hambar", "Hambar nu Hangar";
+French "Remise", Polish "Szopa", approved; docs/features/Translation.md).
 
 ## Titles
 

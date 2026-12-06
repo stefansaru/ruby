@@ -84,7 +84,10 @@ const Map<String, String> enObjects = <String, String>{
   'bank teller counter': "cashier's desk",
   'shop counter': 'cash desk',
   'flower stall': 'bouquet stall',
-  'coffee bar': 'espresso bar',
+  // "espresso counter" since 2026-12-06 (owner, on the name review of
+  // that day: the drawing is a two-square counter with the machine on it;
+  // "espresso bar" until then).
+  'coffee bar': 'espresso counter',
   'coffee sacks': 'bean sacks',
   'chocolate fountain': 'cocoa fountain',
   'toy counter': 'teddy counter',
@@ -92,6 +95,17 @@ const Map<String, String> enObjects = <String, String>{
   'wrapping table': 'parcel bench',
   'camp chair': 'folding seat',
   'sweet jar shelf': 'sweet jar rack',
+  // A clock on a post in the Clock Square, not on a wall (owner,
+  // 2026-12-05, problem 103, approved).
+  'clock': 'street clock',
+  // The English name says what is drawn (owner, 2026-12-06, on the name
+  // review of that day; the ids stay): the mat is a thick blue gym mat
+  // (school Gyms only), and the lamp a lamp post, drawn as a street lamp
+  // in both its looks and standing only outdoors (Street, Square, Park,
+  // Boulevard, Canal Side, and the Car Park and streets of places in no
+  // pack yet).
+  'mat': 'gym mat',
+  'lamp': 'street lamp',
 };
 
 /// Areas (`NameKind.area`) whose name is not their key (problem 80;
@@ -119,7 +133,9 @@ const Map<String, String> enAreas = <String, String>{
   'Tulip Beds': 'Tulip Garden',
   'Pines': 'Evergreens',
   'Boat House': 'Shed',
-  'Open Ice': 'Lake',
+  // 'Open Ice' shows its key again since 2026-12-06 (owner: "Ice
+  // everywhere"; "Lake" from 2026-12-04 until then). Its ice hole is a
+  // listed overlap in test/lang/area_names_test.dart.
   'Rose Garden': 'Garden',
   'Kiosk Corner': 'Pavement',
   'Pine Forest': 'Woods',
@@ -133,6 +149,9 @@ const Map<String, String> enAreas = <String, String>{
   'Clock Square': 'Square',
   'Paint Room': 'Art Room',
   'Toy Bench': 'Toy Room',
+  // The Flower Market's cobbled paths between the stalls (owner,
+  // 2026-12-06, on the name review of that day); one is "on" them.
+  'Flower Rows': 'Flower Paths',
 };
 
 /// Places (`NameKind.place`) whose name is not their id with a capital:

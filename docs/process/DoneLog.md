@@ -1529,3 +1529,66 @@ The owner, 2026-12-05: "yes, run the normalise now" (before the last sheets of T
   1800 cases changed, the books' cases made again; the toy counter prompted
   (`objects_long_toys_1`, docs/Art.md 12.47), and the prompt writer brought back to a
   clean exit.
+
+## The cats' notices, benches and window seats on a wall, the case's own rule lines, the zoomed spotlight (2026-12-05, night; problems 96 to 108)
+
+Written into this log by the docs audit of 2026-12-06. Not seen on a phone (TODO 252).
+
+- **Problem 97, the Cats water and the corner kitties.** No cross on the water of a Cats
+  case, from the start, from a cat placed in its row or column, or by the player ("please
+  do not show the X on the water"; ruled "Say the rule"); a tap on the water says "Cats
+  don't go in the water.", on another square no cat can take "No cat can go there."
+  (approved), Detective and Christmas "Nobody can stand there." as before (APP-UX-032 new,
+  GEN-070 amended; `test/screens/cat_notice_test.dart`). The peeking cats over the cards
+  rise by 0.69 of their height, chin on the card's edge (`ModeLook.cornerLift`;
+  APP-UX-015). Pictures `output/round_1205c/`.
+- **Problem 100**: the snow of the Christmas solved card rises by 0.3 of its height, the
+  mound on the corner and the icicles in the card (APP-UX-015).
+- **Problem 96, white inside drawings**: the owner fixes them by hand; `tool/hand_fixed.py`
+  and `assets/art/hand_fixed.txt` keep every cutter, `normalise_art.py` and `pixel_pass.py`
+  off a file fixed by hand (docs/Art.md 12.50, TODO 248).
+- **Problems 98 and 99, the benches.** A corner bench has at least one back on its area's
+  edge (GEN-079 new, ruled "One back on a wall"; `cornerBackOnEdge`, the scene draw's
+  filter, `looseBack` in the ship check; `test/gen/corner_back_test.dart`): 205 corner
+  benches in 170 cases before, 74 cases with one free of every edge; 190 in 161 after,
+  none free. Both benches prompted again slim (`tool/sprite_prompts_round13.py`,
+  `output/prompts_1205/bench_prompts.txt`; docs/Art.md 12.51; TODO 249).
+- **Problems 101 and 103, names**: the Frozen Lake's Boat House is "Hambar", "Remise",
+  "Szopa"; the kind `clock` is a street clock, "ceas stradal", "relógio de rua"
+  (docs/features/Translation.md).
+- **Problem 102, the case's own rule lines** (owner: "cand caracterele au restrictii sa
+  scriem care sunt"; forms "Shorter list" and "List, or 'all but'", approved): a Christmas
+  rule names the case's areas, the shorter of the barred and the open list, and its
+  objects ("Reindeer stay only in the Paddock.", "Reindeer don't go in the Kitchen, never
+  on the chair or the sleigh."); the cats' line names the case's furniture tops ("Cats can
+  also sit on the table and the shelf.", "... every object except the fridge.", "...
+  every object."). Decided once in `lib/engine/lang/base.dart` (`barredLine`,
+  `climbLine`), said by every language (the four drafts: TODO 142); the menu's rules cards
+  stay general. GEN-071, GEN-073 amended; `test/lang/case_rule_lines_test.dart`.
+- **Problems 105 and 106, the reindeer** (ruled "Ground-like things only"): no room of the
+  Snow Train is for animals (its Luggage Car was), so a train case casts no reindeer; a
+  Christmas slot whose grid needs more of the cast than its place is open to goes to the
+  next place (`christmasPlaceFor`; a Snow Train takes no Very hard grid, GEN-028's test
+  says so); a reindeer is on nothing one sits on but rugs, hay bales, logs, fallen trees
+  and footbridges (`reindeerGround`). Open points: TODO 250.
+- **Problem 107, the spotlight when zoomed**: the holes of an object card's spotlight are
+  carried to the screen through the grid's zoom and pan (`LessonSpots.onScreen`) and cut
+  to the window the grids are seen through (`_objectHoles`); a lesson's lit squares too
+  (APP-UX-004; `test/screens/object_lit_test.dart`).
+- **Problem 108, the window seat and the names.** A window seat stands indoors with its
+  window on an outer wall, the grid's outline or a room outdoors (GEN-080 new, ruled
+  "Generator + mirror"; `windowWall`, the scene draw's filter, `looseWindowSeat`;
+  `test/gen/window_seat_test.dart`); the grid mirrors a standing one whose wall is at the
+  right (`windowSeatFacing`, APP-UX-016), and both standing drawings were moved flush with
+  their wall by hand (docs/Art.md 12.53). 33 seats in 25 cases before, 11 on an outer
+  wall; 14 in 13 cases after, all on one. The Rooftops' Fire Escape is the **Balcony** in
+  data and every language ("Balcony everywhere"), the Romanian Attic "Mansardă"; an audit
+  of every name in the seven languages fixed the clear errors and lists the doubtful ones
+  for the owner (`output/translation/name_audit_2026-12-05.md`, "Fix clear, list
+  doubtful"; docs/features/Translation.md; TODO 251).
+- **The hint's lightbulb** cut again from the owner's sheet `input/new28`
+  (`cut_hint_bulb`, docs/Art.md 12.52); before and after in `output/round_1205e/`.
+- Every pack made again (and the three books' cases) for GEN-079, GEN-080 and the
+  reindeer. Gates of 2026-12-06 00:06 (`output/progress/gates_1206.txt`): analyze clean,
+  1288 tests passed, every pack unchanged by a dry run; core coverage 99.09 % and all 1995
+  cases sound in the run after GEN-079.

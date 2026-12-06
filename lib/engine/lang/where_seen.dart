@@ -267,6 +267,16 @@ const Map<String, Where> screenWordWhere = <String, Where>{
     'Case screen',
     'notice card under the grid, after a tap on a blocked square',
   ),
+  'noticeNoCat': Where(
+    'Case screen',
+    'notice card under the grid, after a tap on a blocked square of a Cats '
+        'case',
+  ),
+  'catsWaterRule': Where(
+    'Case screen',
+    'the rule line of a Cats case with water; the notice after a tap on '
+        'the water; a line of the cat rules card',
+  ),
   'noticeMisfit': Where(
     'Case screen',
     'notice card under the grid, when everyone is placed but wrong',

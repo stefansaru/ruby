@@ -46,8 +46,9 @@ mixin RoStory on WordingBase, RoNames, RoCommon {
     final who = christmas(c)
         ? 'unul dintre prieteni'
         : (cats(c, mode) ? 'o pisică' : 'o persoană');
+    // "cu rubinul" added: ChatGPT review + agent, 2026-12-06.
     return '**${capital(t.noun.def)} ${t.what}.** Exact $who este în '
-        "aceeași ${term('area', 'zonă')}.";
+        "aceeași ${term('area', 'zonă')} cu ${t.noun.def}.";
   }
 
   /// "**Dana** a găsit pisoiul în **dormitor**, pe pat.", "**Ben** a luat
@@ -83,26 +84,29 @@ mixin RoStory on WordingBase, RoNames, RoCommon {
 
   @override
   List<String> howToPlay(Mode mode) {
-    final (each, one, last, answer) = switch (mode) {
+    // "persoană", not "suspect"; "Niciodată două ..."; the find "nu are o
+    // afirmație proprie" (owner, 2026-12-06 (review walkthrough)).
+    final (each, never, last, answer) = switch (mode) {
       // The owner's English of 2026-12-02 (agent draft, TODO 142).
       Mode.detective => (
-        'Fiecare suspect',
-        '**unul** singur, niciodată doi',
-        'Despre **ce a fost furat** nu se spune nimic: stă',
+        'Fiecare persoană',
+        'Niciodată două persoane',
+        '**Ce a fost furat** nu are o afirmație proprie: caută-l',
         'Singura persoană din aceeași zonă cu lucrul furat este **hoțul**: '
             'l-a luat.',
       ),
       Mode.cat => (
         'Fiecare pisică',
-        '**una** singură, niciodată două',
-        'Despre **șoricel**, sau despre orice altceva este ascuns ori '
-            'pierdut, nu se spune nimic: stă',
+        'Niciodată două pisici',
+        '**Șoricelul**, sau orice altceva este ascuns ori pierdut, nu are o '
+            'afirmație proprie: caută-l',
         'Singura pisică din aceeași zonă este cea care l-a **găsit**.',
       ),
       Mode.christmas => (
         'Fiecare prieten',
-        '**unul** singur, niciodată doi',
-        'Despre ce s-a **pierdut** nu se spune nimic: stă',
+        'Niciodată doi prieteni',
+        // ChatGPT + Gemini review, 2026-12-06: a noun for "l-a găsit".
+        'Lucrul **pierdut** nu are o afirmație proprie: caută-l',
         'Singurul prieten din aceeași zonă este cel care l-a **găsit**.',
       ),
     };
@@ -111,11 +115,11 @@ mixin RoStory on WordingBase, RoNames, RoCommon {
         'adevărate, în afară de cazurile în care o regulă spune că una este '
         'falsă.';
     final place =
-        '**Pune pe grilă.** $each primește o căsuță. Pe fiecare rând și pe '
-        'fiecare coloană este $one. Un obiect închis la culoare își blochează '
-        'căsuța; ${mode == Mode.cat ? 'o pisică poate sta pe unul deschis la '
-                  'culoare. Pisicile nu intră în apă.' : 'pe unul deschis la '
-                  'culoare se poate sta.'}';
+        '**Pune pe grilă.** $each primește o căsuță. **$never** pe același '
+        'rând sau pe aceeași coloană. Un obiect închis la culoare își '
+        'blochează căsuța; ${mode == Mode.cat ? 'o pisică poate sta pe unul '
+                  'deschis la culoare. Pisicile nu intră în apă.' : 'pe unul '
+                  'deschis la culoare se poate sta.'}';
     final found = '**Găsește.** $last pe căsuța care rămâne. $answer';
     return <String>[read, place, found];
   }
@@ -131,10 +135,12 @@ mixin RoHints on WordingBase, RoNames, RoCommon, RoStatements, RoStory {
   @override
   String get hintPreviousButton => 'Înapoi';
 
+  // owner, 2026-12-06 (review walkthrough): "nici ..., nici ..." (was "nu era pe un rând
+  // sau pe o coloană deja ocupată").
   @override
   String hintTaken(CaseDef c, int person, Mode mode) =>
-      '${piece(c, person, mode, first: true)} nu era pe un rând sau pe o '
-      'coloană deja ocupată.';
+      '${piece(c, person, mode, first: true)} nu putea fi nici pe un rând '
+      'deja ocupat, nici pe o coloană deja ocupată.';
 
   @override
   String hintOneLeft(CaseDef c, int person, Mode mode) =>
@@ -183,6 +189,8 @@ mixin RoHints on WordingBase, RoNames, RoCommon, RoStatements, RoStory {
         final said = why.said!;
         if (said is Is) {
           final not = stripLinks(phrase(c, said.test, neg: true, now: true, mode: mode));
+          // "de aici **nu** se **vede** nicio **masă**" (owner, 2026-12-06 (review walkthrough)).
+          if (seesTest(said.test)) return '$head: de aici $not.';
           return '$head: această căsuță $not.';
         }
         // A statement about others too ("singură", "singura", "sub Bea")
@@ -201,7 +209,8 @@ mixin RoHints on WordingBase, RoNames, RoCommon, RoStatements, RoStory {
         return switch (why.clash!) {
           Clash.row => '$head: $both sunt pe rândul $n.',
           Clash.column => '$head: $both sunt pe coloana $n.',
-          Clash.touch => '$head: $both se ating.',
+          // ChatGPT + Gemini review, 2026-12-06 (was "se ating").
+          Clash.touch => '$head: $both sunt pe căsuțe vecine.',
         };
       case WrongReason.walk:
     }
@@ -225,7 +234,9 @@ mixin RoHints on WordingBase, RoNames, RoCommon, RoStatements, RoStory {
     Mode mode,
   ) {
     final what = phrase(c, test, neg: !holds, now: true, mode: mode);
-    return 'Căsuța **${square(c, cell)}** $what, deci '
+    // "De pe căsuța ... se **vede** **masa**" (owner, 2026-12-06 (review walkthrough)).
+    final from = seesTest(test) ? 'De pe căsuța' : 'Căsuța';
+    return '$from **${square(c, cell)}** $what, deci '
         '${piece(c, person, mode)} nu poate fi acolo.';
   }
 
@@ -270,8 +281,10 @@ mixin RoHints on WordingBase, RoNames, RoCommon, RoStatements, RoStory {
           : (cats(c, mode)
                 ? ('O singură pisică', '**o** pisică')
                 : ('O singură persoană', '**o** persoană'));
-      return '$one ${t.did} ${t.noun.def}, deci în ${term('area', 'zona')} ${t.gen} sunt '
-          '${t.noun.def} și exact $exactly.';
+      // owner, 2026-12-06 (review walkthrough): "rubinul este într-o zonă cu exact o
+      // persoană" (was "în zona rubinului sunt rubinul și exact o persoană").
+      return '$one ${t.did} ${t.noun.def}. Așadar, ${t.noun.def} este într-o '
+          '${term('area', 'zonă')} cu exact $exactly.';
     }
     // A rule that keeps people out of areas says itself (GEN-071).
     if (barredOfIndex(index) >= 0) {
@@ -347,12 +360,18 @@ mixin RoHints on WordingBase, RoNames, RoCommon, RoStatements, RoStory {
               '**$what ${index + 1}**$where, deci nimeni altcineva nu poate '
               'fi $that.';
         }
+        // Each square tested on its own (owner, 2026-12-06 (review walkthrough)).
         final out = s.squaresOut;
-        final list = out.map((int x) => '**${square(c, x)}**').join(' și ');
-        return 'Toate căsuțele rămase pentru ${forWhom(s.person)} sunt pe '
-            'același rând sau pe aceeași coloană cu '
-            '${out.length == 1 ? 'căsuța' : 'căsuțele'} $list, deci nimeni '
-            'altcineva nu poate fi ${out.length == 1 ? 'acolo' : 'pe ele'}.';
+        final list = joined(<String>[for (final x in out) '**${square(c, x)}**'], 'și');
+        if (out.length == 1) {
+          return 'Fiecare căsuță rămasă pentru ${forWhom(s.person)} are, cu '
+              'căsuța $list, fie rândul, fie coloana în comun. De aceea nimeni '
+              'altcineva nu poate sta acolo.';
+        }
+        return 'Fiecare căsuță rămasă pentru ${forWhom(s.person)} are, cu '
+            'fiecare dintre căsuțele $list, fie rândul, fie coloana în comun. '
+            'De aceea nimeni altcineva nu poate sta pe '
+            '${out.length == 2 ? 'niciuna dintre cele două căsuțe' : 'niciuna dintre ele'}.';
       case Technique.subset:
         // The group named and its lines listed (2026-12-02, TODO 186).
         if (s.group.isNotEmpty && s.lines.isNotEmpty) {
@@ -383,9 +402,15 @@ mixin RoHints on WordingBase, RoNames, RoCommon, RoStatements, RoStory {
           return '${capital(who)} ocupă $lines$where, deci nimeni altcineva nu '
               'poate fi acolo.';
         }
-        return 'Câțiva pot fi doar pe tot atâtea rânduri sau coloane câți '
-            'sunt ei, deci nimeni altcineva nu poate fi pe acele rânduri sau '
-            'coloane.';
+        // With the mode's noun (owner, 2026-12-06 (review walkthrough)).
+        final (pair, trio, they) = christmas(c)
+            ? ('doi prieteni', 'trei prieteni', 'ei')
+            : (cats(c, mode)
+                  ? ('două pisici', 'trei pisici', 'ele')
+                  : ('două persoane', 'trei persoane', 'ele'));
+        return 'Dacă $pair pot sta doar pe aceleași două rânduri, $they ocupă '
+            'ambele rânduri. La fel pentru $trio pe trei rânduri sau pentru '
+            'coloane. Nimeni altcineva nu mai poate sta acolo.';
       case Technique.whatIf:
         // The square tried and what goes wrong there (2026-12-02, TODO 186).
         final dead = s.deadEnd;
@@ -398,8 +423,9 @@ mixin RoHints on WordingBase, RoNames, RoCommon, RoStatements, RoStory {
         return 'O căsuță pentru ${forWhom(s.person)} nu se potrivește, deci '
             'este eliminată.';
       case Technique.liarSplit:
-        return 'Exact o afirmație este falsă: încearcă-le una câte una, ca '
-            'și cum ar fi minciuna.';
+        // owner, 2026-12-06 (review walkthrough).
+        return 'Exact o afirmație este falsă. Ia afirmațiile pe rând și vezi '
+            'ce se întâmplă dacă fiecare, pe rând, este cea falsă.';
     }
   }
 

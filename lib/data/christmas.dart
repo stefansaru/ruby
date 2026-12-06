@@ -33,6 +33,17 @@ enum Stays {
   outdoors,
 }
 
+/// The only things one can be on that a reindeer may stand on (GEN-071 as
+/// amended on the night of 2026-12-05; owner, problem 106, a reindeer "on
+/// the chair" in a Garden: "nici pe scaun nu are sens" (it makes no sense
+/// on a chair either), ruled "Ground-like things only": rugs, hay bales,
+/// logs, fallen trees and footbridges). Every other object a person can be
+/// on, chairs, stools, armchairs, benches, sofas, beds, sacks and vehicles,
+/// keeps the reindeer off ([CastMember.mayBeOn]).
+const Set<String> reindeerGround = <String>{
+  'rug', 'long rug', 'hay bale', 'log', 'fallen tree', 'footbridge', //
+};
+
 /// One of the fixed cast. Their letter on the grid is [id], the first
 /// letter of the name; no two share one.
 class CastMember {
@@ -57,9 +68,16 @@ class CastMember {
   };
 
   /// Whether they may be on an object of [kind] (GEN-071 as amended on
-  /// 2026-12-05, "Never on any"): the reindeer and Frosty are on no
-  /// vehicle ([KindSpec.vehicle]), the sleigh and the toboggan included.
-  bool mayBeOn(KindSpec kind) => stays == Stays.anywhere || !kind.vehicle;
+  /// 2026-12-05, "Never on any"): Frosty is on no vehicle
+  /// ([KindSpec.vehicle]), the sleigh and the toboggan included; the
+  /// reindeer, since the night of 2026-12-05, are on nothing one sits on
+  /// but the ground-like things of [reindeerGround] (vehicles included).
+  /// An object that blocks is nobody's to be on, so no rule names it.
+  bool mayBeOn(KindSpec kind) => switch (stays) {
+    Stays.anywhere => true,
+    Stays.animalPlaces => !kind.sit || reindeerGround.contains(kind.name),
+    Stays.outdoors => !kind.vehicle,
+  };
   final String id;
   final String name;
 
@@ -665,12 +683,18 @@ const List<SettingDef> christmasSettings = <SettingDef>[
       // (problem 66): control desk (its must), driver's seat, console.
       // The room audit of 2026-12-05 (owner, "Approve all"), as in the
       // Train (settings.dart).
+      // No room of the train is for animals (GEN-071 as amended on the
+      // night of 2026-12-05; owner, problem 105, reindeer in the Engine
+      // and the Luggage Car: "renii nu are sens sa intre nici in
+      // tren/vagoane", no reindeer in the train or its cars): until then
+      // the Luggage Car was one. With every room indoors, a Snow Train case
+      // casts no reindeer, as it casts no Frosty.
       AreaSpec('Engine', 'cpiq', must: 'i', grid: 0),
       AreaSpec('First Class', 'ctlshyz', must: 'cy'),
       AreaSpec('Second Class', 'clyz', must: 'cy'),
       AreaSpec('Dining Car', 'ctsgyrbf', must: 'tgr'),
       AreaSpec('Sleeper', 'xlwz', must: 'x'),
-      AreaSpec('Luggage Car', 'lvdzan', must: 'lvz', animals: true),
+      AreaSpec('Luggage Car', 'lvdzan', must: 'lvz'),
     ],
     <KindSpec>[
       KindSpec('c', 'seat', sit: true),

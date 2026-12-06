@@ -1230,3 +1230,63 @@ progress.
   Department Store (a must). The owner, 2026-12-05, problem 85: "The museum display case
   for the toy store still doesn't make sense"; ruled "Out now + toy counter". Since then it
   stands in the Museum only (docs/Settings.md, "The display case leaves the shops").
+
+## General rule lines, the reindeer in the train, the water crossed, the Fire Escape (until the night of 2026-12-05)
+
+- Until the night of 2026-12-05 a case's Christmas rules said the general lines "Reindeer
+  stay out of houses, shops and halls." and "Frosty never goes indoors.", and a Cats case
+  with furniture tops "Cats can also sit on tables, shelves and other furniture." The
+  owner, problem 102, asked for the case's own names; since then the lines name its areas
+  and objects (GEN-071, GEN-073). The menu's rules cards keep general lines.
+- Until then the Snow Train's Luggage Car was a room for animals, so a reindeer could
+  stand in it, and a reindeer could be on a chair, a bench, a sofa or any other seat but a
+  vehicle. The owner, problems 105 and 106: "renii nu are sens sa intre nici in
+  tren/vagoane, nici pe scaun nu are sens"; ruled "Ground-like things only" (GEN-071).
+- Until then the bare water of a Cats case was crossed from the start, and the game's
+  crosses of a placed cat's row and column fell on it too. The owner, problem 97: "please
+  do not show the X on the water, i mean we already give the hint" (GEN-070, APP-UX-032).
+- Until then a corner bench could stand free in the middle of a room (74 cases) and a
+  window seat anywhere in its room (22 of 33 off an outer wall); GEN-079 and GEN-080 since.
+- Until then the Rooftops had a "Fire Escape" (Polish "Wyjście", an exit; Spanish
+  "Escalera de incendios"; Portuguese "Escada de Incêndio"), the Romanian Attic was "Pod"
+  (also "bridge"), the Boat House Romanian "Hangar", and the kind `clock` a wall clock
+  ("ceas de perete", "relógio de parede"). Since then the Balcony, "Mansardă", "Hambar"
+  and a street clock (problems 101, 103, 108).
+- Until then the spotlight of an object's card measured each grid from its top-left corner
+  at its unzoomed size, so on a zoomed grid its holes fell beside the objects (problem 107,
+  APP-UX-004).
+
+## The window seat with its window on the wall line (2026-12-06, morning)
+
+On the morning of 2026-12-06 a window seat on an outer wall was drawn moved until its window's outer edge lay on the wall line's outer edge (owner: "my expectation was that the wall in the object coincides with the wall in the grid"; ruled "Move drawing onto the wall"). Seen on the phone pictures, the couch then stood a window's depth from the wall. Replaced the same day (owner: "not the window must be touching the wall but the couch itself must be touching the wall"; "Spill past the wall"): the couch's back touches the line's inner edge and the window lies over the line and past it (APP-UX-016).
+
+## The English before the review walkthrough (until 2026-12-06)
+
+The owner's answers to the ChatGPT + Gemini reviews (2026-12-06, walkthrough,
+`output/translation/ai/owner_decisions_2026-12-06.md`, "English" 1 to 15) replaced these
+lines in every language:
+
+- Rules card and books: "One person (cat, friend) in each row and column." / "There is
+  **one** in every row and every column, never two." Wrong with an empty column (lesson 4);
+  now "Never two people (cats, friends) in one row or one column."
+- Books: "Every suspect says where they were" (a crime word), now "Every person"; "Nothing
+  is said about what was stolen: it is on the square that is left" (statements about
+  everyone count it), now "What was stolen has no statement of its own: look for it on the
+  square left over."
+- Solved line: "**Ben** took the ruby in the **Hall**, on the rug." (the rug read as where
+  Ben stood), now "**Ben** took the ruby from the rug in the **Hall**." (GEN-075).
+- Glossary: the cats' "On" card gave a table as an object no cat is on (cats sit on tables
+  since 2026-12-05, GEN-073), now a fireplace; the cats' cards said "what was hidden", now
+  "what was hidden or lost"; Steps "count the rows apart plus the columns apart" (could read
+  as the lines between), now "how many rows up or down plus how many columns left or right
+  it takes to go from one square to the other"; "It counts what was stolen like anyone
+  else." (wider than the "Others" card), now "When it counts everyone, what was stolen
+  counts too."; the title "Exactly N rows or columns", now "Exact distance".
+- Cats' object card: "the reeds's other square", now "the reeds' other square".
+- Lessons: 2 "The bar says why" (now "The hint says why"); 3 "Diagonals never count." (not
+  true of the no-touching rule; now "For beside, ..."); 4's tip "look along rows and
+  columns. One with a single free square must hold someone" (not true of the empty column;
+  now the rows that must hold someone, "has someone, or {V}, there"); 8's subtitle "... more
+  in one area, and how the silent one counts" (now "... more, and how {V} counts"); 11 "two
+  of the four squares around" (now "above, below, left and right of that square"); 13 "a
+  rose bush blocks column 4" (now "the square in column 4").

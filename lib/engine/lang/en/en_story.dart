@@ -45,9 +45,9 @@ mixin EnStory on WordingBase, EnCommon {
         'Exactly one ${one(c, mode)} is in its ${term('area', 'area')}.';
   }
 
-  /// "**Dana** found the kitten in the **Bedroom**, on the bed.", "**Ben**
-  /// took the ruby in the **Hall**, on the rug.": who, the find, its area,
-  /// and the object on the find's square when there is one (GEN-075;
+  /// "**Dana** found the kitten on the bed in the **Bedroom**.", "**Ben**
+  /// took the ruby from the rug in the **Hall**.": who, the find, the
+  /// object on the find's square when there is one, and its area (GEN-075;
   /// owner, 2026-12-05, problem 95: "Instead of "Dana was the only ..."
   /// Write simply "Dana found the kitten in the bedroom""). "on the
   /// **Terrace**" for an area one is on ([enOnAreas]). Until that day
@@ -58,31 +58,44 @@ mixin EnStory on WordingBase, EnCommon {
     final taker = personName(c.people[c.answerIn(pos)]);
     final at = c.cells[pos[c.silent]];
     final find = findOf(c, mode);
+    // The object first, as where the thing lay: "took the ruby from the
+    // chair in the Kitchen", "found the kitten on the bed in the Bedroom"
+    // (owner, 2026-12-06 (review walkthrough); until then "took the ruby
+    // in the Kitchen, on the chair").
+    final took = findDid(find) == 'took';
     final on = at.kind < 0
         ? ''
-        : ', ${objectPrep(c, at.kind, mode)} the ${objectName(c, at.kind)}';
+        : '${took ? 'from' : objectPrep(c, at.kind, mode)} the '
+              '${objectName(c, at.kind)} ';
     return '**$taker** ${findDid(find)} the ${findName(find)} '
-        '${areaPrep(c, at.area)} the **${areaName(c, at.area)}**$on.';
+        '$on${areaPrep(c, at.area)} the **${areaName(c, at.area)}**.';
   }
 
   @override
   List<String> howToPlay(Mode mode) {
-    final (who, last, answer) = switch (mode) {
+    // "person", not "suspect", a crime word; "Never two ... in one row or
+    // one column", as a grid may have an empty column; the find "has no
+    // statement of its own" (statements about everyone count it) (owner,
+    // 2026-12-06 (review walkthrough)).
+    final (who, whos, last, answer) = switch (mode) {
       // The owner's words of 2026-12-02.
       Mode.detective => (
-        'suspect',
-        '**what was stolen**: it is',
+        'person',
+        'people',
+        '**What was stolen**',
         'The one person in the same area as it is the **thief**: they took '
             'it.',
       ),
       Mode.cat => (
         'cat',
-        'the **mouse**, or whatever else is hidden or lost: that is',
+        'cats',
+        'The **mouse**, or whatever else is hidden or lost,',
         'The one cat in the same area **found** it.',
       ),
       Mode.christmas => (
         'friend',
-        'what is **lost**: it is',
+        'friends',
+        'What is **lost**',
         'The one friend in the same area **found** it.',
       ),
     };
@@ -95,11 +108,11 @@ mixin EnStory on WordingBase, EnCommon {
               "Cats don't go in the water."
         : 'A dark object blocks its square; a light one can be stood on.';
     final place =
-        '**Place.** Put each $who on a square. There is **one** in every row '
-        'and every column, never two. $light';
+        '**Place.** Put each $who on a square. **Never two** $whos in one '
+        'row or one column. $light';
     final find =
-        '**Find.** Nothing is said about $last on the square that '
-        'is left. $answer';
+        '**Find.** $last has no statement of its own: look for it on the '
+        'square left over. $answer';
     return <String>[read, place, find];
   }
 }

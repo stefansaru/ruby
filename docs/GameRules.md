@@ -36,18 +36,28 @@ murder keyword anywhere, this would help the rating, and make the book more chil
    which (`docs/Settings.md`). Every kind of area can hold people, water included.
    **In Christmas mode** (owner, 2026-12-05, GEN-071) the rules keep some of the cast
    out of some rooms: **a reindeer** (Dasher, Comet, Blitzen, Vixen) stands outdoors or in
-   a room for animals only (the Stable's rooms, Grandma's Garage, the Boat House, the
-   Luggage Car), never in a house, shop, cafe, hall, school room or train coach; **Frosty**
-   stands outdoors only. A case shows the rule under its statements only where it keeps
-   somebody of its cast out of one of its rooms ("Reindeer stay out of houses, shops and
-   halls.", "Frosty never goes indoors."), and a hint that rests on it says it. Unlike the
+   a room for animals only (the Stable's rooms, Grandma's Garage, the Boat House), never
+   in a house, shop, cafe, hall, school room or train coach; **Frosty** stands outdoors
+   only. A case shows the rule under its statements only where it keeps somebody of its
+   cast out of one of its rooms or off one of its objects, and a hint that rests on it says
+   it. Since 2026-12-05 (problem 102) the line names the case's own areas and objects, the
+   shorter of the barred list and the open one: "Reindeer stay only in the Paddock.",
+   "Reindeer don't go in the Kitchen, never on the chair or the sleigh.", "Frosty doesn't
+   go in the Kitchen." (until then "Reindeer stay out of houses, shops and halls.",
+   "Frosty never goes indoors."). Unlike the
    water of Cats, the room stays open to everybody else. *Why:* "I would like reindeer to
    not be inside people buildings/house/cafe but they can be inside barn, etc.. Similar to
    the snowman Frosty, which can't be inside the house at all." (owner).
    Since the later evening of 2026-12-05 the reindeer and Frosty are also **on no
    vehicle** (car, bus, tractor, boat, canoe, lifeboat, rickshaw, wagon, sleigh,
    toboggan), by the same rules. *Why:* "Reindeer and snowmen can't be here." (owner,
-   ruled "Never on any").
+   ruled "Never on any"). Since the night of 2026-12-05 (problems 105 and 106, ruled
+   "Ground-like things only") **a reindeer is on nothing one sits on but the ground-like
+   things** (rugs, long rugs, hay bales, logs, fallen trees, footbridges;
+   `reindeerGround` in `lib/data/christmas.dart`), and **no reindeer is in the Snow
+   Train** (its Luggage Car is no longer a room for animals). *Why:* "renii nu are sens sa
+   intre nici in tren/vagoane, nici pe scaun nu are sens" (owner): a reindeer on a chair
+   or in a carriage reads as nonsense to a child.
    **The tractor** (owner, 2026-12-05, GEN-077): a person stands on a tractor only on its
    seat at the back, the right square of one lying across, the top square of one
    standing; the engine square holds nobody. A cat is on either square. *Why:* "people
@@ -62,7 +72,9 @@ murder keyword anywhere, this would help the rating, and make the book more chil
    vehicle but the canoe (the bus blocked a cat until that evening). *Why:* "we should
    have a rule for cats to stay in places humans can't" (owner). And **no cat and no
    find is in the water**: the bare squares of the Sea, a Pond
-   or the Canal are closed and crossed from the start, while a boat, a raft or a
+   or the Canal are closed (crossed from the start until 2026-12-05; since problem 97 no
+   cross is drawn there, the rule line says it and a tap on the water says the rule,
+   APP-UX-032), while a boat, a raft or a
    footbridge on the water still holds a cat (not a canoe: owner, 2026-12-04, "No
    canoe"). Every row and column of a Cats case
    keeps at least two squares a cat can take. *Why:* "Cats can occupy very many objects

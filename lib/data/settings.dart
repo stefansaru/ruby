@@ -20,9 +20,11 @@ class AreaSpec {
   final String name;
 
   /// A room indoors where an animal may be: a stall, a hay loft, a shed, a
-  /// garage, a boat house, a luggage car (GEN-071; owner, 2026-12-05:
-  /// "I would like reindeer to not be inside people buildings/house/cafe
-  /// but they can be inside barn, etc."; ruling "Animal places only").
+  /// garage, a boat house; a luggage car until the night of 2026-12-05,
+  /// when no reindeer was left in a train, problem 105 (GEN-071; owner,
+  /// 2026-12-05: "I would like reindeer to not be inside people
+  /// buildings/house/cafe but they can be inside barn, etc."; ruling
+  /// "Animal places only").
   /// The reindeer of a Christmas case may stand in it and outdoors, and
   /// nowhere else. Read only where the cast has an animal (Christmas).
   final bool animals;
@@ -121,6 +123,10 @@ class KindSpec {
   /// One end of it is fixed to the edge of its area ([mountedKinds],
   /// GEN-050).
   bool get mounted => mountedKinds.contains(name);
+
+  /// A cornered object with a back along its two outer sides, at least one
+  /// of which lies against its area's edge ([cornerBackKinds], GEN-079).
+  bool get cornerBack => cornerBackKinds.contains(name);
 
   /// It has a back, which the grid turns to the nearer wall of its area
   /// ([backedKinds], APP-UX-016). A matter of drawing only: the generator
@@ -278,6 +284,105 @@ int? mountEnd(
   return firstOpen ? 1 : 0;
 }
 
+/// Cornered objects with a back (GEN-079; owner, 2026-12-05, problem 98, a
+/// corner bench standing in the middle of a Sports Hall: "the corner bench
+/// appears in weird places, maybe it could have one of the back edges
+/// against an area margin", ruled "One back on a wall"). Its two backs are
+/// the two outer sides of the L ([cornerBackOnEdge]); at least one of them
+/// lies along its area's edge. Only kinds the owner named: a corner sofa
+/// or a corner desk can stand out in a room.
+const Set<String> cornerBackKinds = <String>{'corner bench'};
+
+/// Whether a cornered object on [squares] (row, column; three squares of a
+/// two-by-two block) has at least one of its two backs along its area's
+/// edge (GEN-079). [inArea] says whether a square lies in the object's own
+/// area (false off the grid). False for any other shape.
+///
+/// The bend square is the one diagonally opposite the empty quarter of the
+/// block. The two backs are the sides of the bend square that face away
+/// from the empty quarter, each running on along its arm: the outer side
+/// of the arm up or down, and the outer side of the arm across. A back is
+/// on the edge when the square beyond each of its two squares, on that
+/// side, is outside the area (another area, or off the grid).
+bool cornerBackOnEdge(
+  List<(int, int)> squares,
+  bool Function(int row, int col) inArea,
+) {
+  if (squares.length != 3) return false;
+  final rows = <int>{for (final (int r, _) in squares) r};
+  final cols = <int>{for (final (_, int k) in squares) k};
+  if (rows.length != 2 || cols.length != 2) return false;
+  final top = rows.reduce((int a, int b) => a < b ? a : b);
+  final left = cols.reduce((int a, int b) => a < b ? a : b);
+  if (!rows.contains(top + 1) || !cols.contains(left + 1)) return false;
+  (int, int)? empty;
+  for (final r in <int>[top, top + 1]) {
+    for (final k in <int>[left, left + 1]) {
+      if (!squares.contains((r, k))) empty = (r, k);
+    }
+  }
+  if (empty == null) return false;
+  final (er, ek) = empty;
+  // The bend, diagonally opposite the empty quarter.
+  final br = 2 * top + 1 - er;
+  final bk = 2 * left + 1 - ek;
+  // Away from the empty quarter, down or up and right or left.
+  final dr = br - er;
+  final dk = bk - ek;
+  // The arm up or down (column bk) backs onto the side dk.
+  final upright = !inArea(br, bk + dk) && !inArea(er, bk + dk);
+  // The arm across (row br) backs onto the side dr.
+  final across = !inArea(br + dr, bk) && !inArea(br + dr, ek);
+  return upright || across;
+}
+
+/// Seats built into a window (GEN-080; owner, 2026-12-05, problem 108:
+/// "The window seat should be adjacent to the wall, perhaps flipped
+/// horizontally or adjacent to the wall"; ruled "Generator + mirror, plus
+/// make sure the object is placed exactly where it is supposed to be, i.e.
+/// directly on the edge and on a wall from the interior towards the
+/// outside"). Its window side lies along an outer wall of its area
+/// ([windowWall]). The drawings put the window along the top lying across
+/// (`wide/window_seat_h1`, `_h2`) and at the left standing (`_v1`, `_v2`),
+/// which the grid mirrors when the outer wall is at the right
+/// (`mirrorBack`, `lib/widgets/facing.dart`).
+const Set<String> windowSeatKinds = <String>{'window seat'};
+
+/// The side of a window seat on which its window lies (GEN-080).
+enum WindowWall { top, left, right }
+
+/// The outer wall a window seat on [squares] (row, column; two squares in
+/// a line) has its window on (GEN-080), or null when it has none.
+///
+/// [outside] says whether a square is beyond the outer walls of the seat's
+/// area: off the grid, or in an area outdoors (`AreaSpec.indoor` false).
+/// Lying across, the wall is directly above both squares ([WindowWall.top]);
+/// the drawings have no window at the bottom, so a wall only below does not
+/// count. Standing, it is directly left of both squares, or else directly
+/// right of both: left first, the way the drawings are made, so a seat
+/// with an outer wall on both sides is drawn as it is. Any other shape has
+/// none. The seat's own area must be indoors too; the callers ask that
+/// (an area outdoors has no outer wall to sit in), the generator by never
+/// laying one there and `checkShipped` by refusing it. The generator, the
+/// ship check and the grid's mirror all ask this one function, so they
+/// cannot disagree.
+WindowWall? windowWall(
+  List<(int, int)> squares,
+  bool Function(int row, int col) outside,
+) {
+  if (squares.length != 2) return null;
+  final (r0, k0) = squares[0];
+  final (r1, k1) = squares[1];
+  if (r0 == r1 && (k0 - k1).abs() == 1) {
+    return outside(r0 - 1, k0) && outside(r1 - 1, k1) ? WindowWall.top : null;
+  }
+  if (k0 == k1 && (r0 - r1).abs() == 1) {
+    if (outside(r0, k0 - 1) && outside(r1, k1 - 1)) return WindowWall.left;
+    if (outside(r0, k0 + 1) && outside(r1, k1 + 1)) return WindowWall.right;
+  }
+  return null;
+}
+
 /// Rooms that stand at the water's edge and must share a wall with water
 /// (GEN-051; owner, 2026-12-02: "A pier must touch water"). Every name of
 /// the kind the owner listed, in any place, the waiting ones included:
@@ -374,8 +479,11 @@ const Set<String> onIce = <String>{
 /// first is shown there (owner, 2026-12-02: "indoor rooms use ONLY the long
 /// bench's first drawing").
 enum FirstOnly {
-  /// Rooms indoors: the long bench's second drawing is the green iron
-  /// park bench.
+  /// Rooms indoors: the long bench's second drawing was the green iron
+  /// park bench when this was ruled; since then it is a walnut bench with a
+  /// red cushion (objects_long_fine_3; noticed 2026-12-05), which would
+  /// suit a room too. Kept until the slim long bench (docs/Art.md 12.51)
+  /// replaces both drawings.
   indoor,
 
   /// Rooms outdoors: the corner bench's second drawing is a teal booth

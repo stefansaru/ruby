@@ -311,6 +311,83 @@ Written on the night of 2026-12-01 for all eight: `review_<code>.md` and
   "beside"; a cat thing is "hidden" or "lost", each its own; the flags are empty boxes
   only in the test renders, which have no emoji font.
 
+## Reviews by ChatGPT and Gemini (2026-12-06)
+
+**Why** (owner, 2026-12-06): "in order to be able to review and generate the remaining
+languages, please help me create an interface e.g. some kind of MCP to ChatGPT and Gemini so
+that you can review the translations with ChatGPT together". The owner's ChatGPT and Gemini
+subscriptions are for their own apps only; a program reaches the models through their APIs,
+with keys billed apart. Ruled by multiple choice: "API keys + local MCP"; when ChatGPT, Gemini
+and the agent disagree, "Two of three, you see a list"; first the seven languages in the game,
+then the new ones of TODO 242 on the owner's word.
+
+**What it is:** `tool/review_mcp.py`, a local MCP server in Python's standard library (nothing
+to install), registered in the project's `.mcp.json` as `llm-review`. Tools: `ask_chatgpt` and
+`ask_gemini` (a prompt plus files and pictures read from the project by path, under `output/`,
+`docs/`, `input/` and `lib/engine/lang/` only; the answer saved under `output/translation/ai/`
+and its first 4000 characters returned) and `list_models`. The same calls from the command line
+(`py -3 tool/review_mcp.py ask openai --file ... --out ...`, `... models gemini`) for a long
+review run in the background. The keys are read from the environment only; never written to a
+file, never in git. Models: `OPENAI_MODEL` and `GEMINI_MODEL` if set, else the defaults in the
+script.
+
+**How a review runs:** right before each run, the files and the pictures are made again from
+the game as it is (`dart run tool/write_review.dart prompts`, then
+`RUBY_REVIEW_SHOTS=output/prompts/all_translation_review_prompts/images flutter test
+test/screens/review_shots_test.dart`). *Why:* owner, 2026-12-06, after the Romanian run went
+out with pictures of 2026-12-04: "For the other reviews please ensure that the screenshots
+provided are up to date". Then, for each language, the agent sends `00_context.md`, the language's
+`<code>.md` and its pictures (`output/prompts/all_translation_review_prompts/`) to both; it
+reads both answers beside its own reading; a change two of the three agree on is applied
+(with its grammar data and tests), and everything else, every English change and every change
+of meaning comes to the owner as one before/after table per language.
+
+**Setting it up (once, by the owner):**
+
+1. OpenAI key: platform.openai.com, sign in, Settings > Billing: add a payment method and a
+   small credit (the API is billed apart from ChatGPT Plus); then API keys > Create new secret
+   key; copy it (shown once).
+2. Gemini key: aistudio.google.com, sign in with the Google account, Get API key > Create API
+   key (a free tier exists; a paid tier is set up in Google Cloud billing if needed).
+3. In PowerShell, once each, so that every new program sees them (user environment, not in the
+   project): `setx OPENAI_API_KEY "sk-..."` and `setx GEMINI_API_KEY "AI..."`.
+4. Close and reopen the terminal and Claude Code (an already open one does not see the new
+   variables), in the project folder; Claude Code asks once whether to use the project's MCP
+   server `llm-review`: approve. `/mcp` shows it connected.
+5. Check: ask the agent to "list the models"; it calls `list_models` for both.
+
+**Set up on 2026-12-06:** both keys in the owner's user environment; the Gemini key on paid
+billing (on the free tier the strongest models had a quota of 0), the OpenAI account with
+prepaid credit (a spend limit alone is not credit: every call was refused until credit was
+added). Defaults: `gpt-6.2-sol` and `gemini-4-neon`, the newest that answered on these keys
+(`gemini-4-argon` is closed to new users). *Why these:* neither model knows today's catalogue
+(both reviews named models of their training time), so the default is the newest each key
+answers; change it with `OPENAI_MODEL` / `GEMINI_MODEL`.
+
+**The first round, 2026-12-06:** all seven languages reviewed by both (answers and merged
+lists in `output/translation/ai/`), what two of three agreed on applied in each language's
+folder, every pack made again, five gates green; the owner's decisions are TODO 254 to 260.
+Ruled that day by multiple choice: an earlier owner ruling is never changed by the AIs, only
+listed ("Keep yours, list in TODO"); the English source is never changed by a review, only
+listed with a proposal ("List only, with a proposal"); the one exception to the rule of
+problem 80 is the Romanian Bank, "Bancă" (owner: "this i know for sure even though it is the
+same as Bench in Romanian"). Gemini thought past 30 minutes on the whole Polish file twice;
+it read it in two halves (`pl_part1.md`, `pl_part2.md`), the terminology table in both.
+
+**Hardened after their own review (2026-12-06):** the setup was first reviewed by both, through
+this script (`output/prompts/mcp_review_prompt.md`; answers in `output/translation/ai/
+mcp_review_*.md`). What both asked for, so applied by the two-of-three rule: answers are saved
+under `output/translation/ai/` only and never over an earlier one (`out` could write anywhere);
+stdin is UTF-8 too (on Windows "ș", "ł" would break); an answer cut short, blocked or empty is
+marked INCOMPLETE and never counted as a review; Gemini's thought parts are left out; tokens
+and the finish reason go in the saved file's first line; each tool call runs in its own thread,
+so pings and the other provider's call are answered meanwhile; a request over 19 MB is refused
+before sending (Gemini's 20 MB limit); a 429 or 503 is tried twice more, a timeout never (it
+may have been billed); redirects are not followed (the key goes to the provider only);
+`.mcp.json` passes an empty key, not a raw placeholder, when one is not set. A full language's
+review runs from the command line in the background, not through an MCP call, which Claude
+Code may time out.
+
 ## Who is counted, in each story (owner, 2026-12-01)
 
 The cats are counted as cat(s), male(s) and female(s), the Christmas cast as friend(s),
@@ -550,7 +627,8 @@ problems of that day); every language says the same:
   "bancada" alone is the tool bench). The list
   `output/translation/area_renames_final_2026-12-04.md` was approved ("Approve all" for
   English and Romanian, the other languages as drafts) and applied on 2026-12-04. English
-  shows an area through `enAreas` (en_gb.dart) and keeps the key the cases store. The test
+  shows an area through `enAreas` (en_gb.dart) and keeps the key the cases store (the Open
+  Ice shows its key again since 2026-12-06, see below). The test
   reads two words as one when, without their accents, they share their first three
   letters with short endings (owner, 2026-12-04, "Yes, widen the test and fix": "Pini" and
   "pin", "Bărci" and "barcă" were missed at four letters); two short words that only begin
@@ -569,9 +647,10 @@ English and Romanian approved; French, Spanish, Portuguese and Polish are agent 
   lungă") and after a verb ("putea vedea fântâna"); French "le", "du"; Spanish "el", "al";
   Portuguese "no", "do"; Polish has no article. A denied possession keeps its "no"
   ("niciun", "pas de", "ningún", "nenhum").
-- **The solved line** (GEN-075, problem 95): "**Dana** found the kitten in the **Bedroom**,
-  on the bed." / "**Dana** a găsit pisoiul în **dormitor**, pe pat."; "**Ben** took the ruby
-  in the **Hall**, on the rug." / "**Ben** a luat rubinul în **hol**, de pe covor."
+- **The solved line** (GEN-075, problem 95): "**Dana** found the kitten on the bed in the
+  **Bedroom**." / "**Dana** a găsit pisoiul în **dormitor**, pe pat."; "**Ben** took the ruby
+  from the rug in the **Hall**." / "**Ben** a luat rubinul în **hol**, de pe covor." (English
+  order since 2026-12-06, owner, review walkthrough: the object first, "from" for a theft.)
 - **The Tulip Garden** (GEN-076, problems 88 and 89): "in the Tulip Garden" / "în grădina cu
   lalele", never "among the tulips".
 - **Vehicles** (GEN-078): a person or a Christmas friend is in a vehicle, a cat on it; the
@@ -579,8 +658,15 @@ English and Romanian approved; French, Spanish, Portuguese and Polish are agent 
   `WordingBase.insideVehicle`. The card of an object says its lines for the mode in play
   (`Wording.objectUseLines`; each language says each `ObjectUse`).
 - **The rules of each mode** for the menu (APP-UX-028): `rulesMenuLabel`, `modeRules` (a line
-  and whom it is about), and the cats' climbing line `catsClimbRule` (GEN-073), which a Cats
-  case with a `climb` line shows among its rules.
+  and whom it is about), and the cats' general climbing line `catsClimbRule` (GEN-073).
+- **Rule lines that name the case** (owner, 2026-12-05, problem 102): a Cats case with a
+  `climb` line says `catsClimbLine(c)` ("Cats can also sit on the table and the shelf.",
+  "... every object except the stove.", "... every object."), and a Christmas rule says
+  `barredRule(c, rule, mode)` with the case's own areas and objects ("Reindeer stay only in
+  the Paddock, never on the sleigh.", "Frosty doesn't go in the Kitchen."). Which form and
+  which names is decided once in `base.dart` (`climbLine`, `barredLine`); a language only
+  says the shape, with its own preposition per area and per object. Spanish, French,
+  Polish and Portuguese are agent drafts (TODO 142).
 - **Lesson 15** opens "{C} was on the rug. It is in the Bedroom, so {C} was in the Bedroom." /
   "{C} era pe covor. Covorul este în dormitor, deci {C} era în dormitor." (problem 93).
 - **The new26 objects** (owner, 2026-12-05, "Approve renames"): the kind names of the room
@@ -594,3 +680,108 @@ English and Romanian approved; French, Spanish, Portuguese and Polish are agent 
   rack"). The toy shelf was "teddy shelf" in the first list, which still held "shelf";
   the owner chose "teddy rack" the same day (2026-12-05). The other
   languages' names are agent drafts chosen clear of the same rules (TODO 142).
+- **A name means the same thing in every language** (owner, 2026-12-05, problem 108:
+  "My expectation was that the translations represent the same thing, but it seems this
+  is not the case"). An area, object, place, find or lost thing is translated as what
+  the English names and the drawing shows, not as a neighbour of it: not an exit for a
+  fire escape (Polish "Wyjście"), not a word that also reads as another thing (Romanian
+  "Pod", attic and bridge), not the machine for the counter it stands on. One English
+  word keeps one word in a language across its maps (area, object, title) unless a
+  reason is written beside it. *Why:* a statement is solved on what the player sees; a
+  name that points at another thing, or at another object of the same place, gives a
+  case a second reading. With it, the owner's rulings of that day: the area "Fire
+  Escape" is the **Balcony** in every language (key renamed in `lib/data` too; English
+  "on the Balcony"; Balcón, Balcon "sur le", Balkon "na balkonie", Sacada in Brazil,
+  Varanda in Portugal, Balcon "pe"), and the Romanian Attic is "Mansardă". The audit of
+  every name in the seven languages (`output/translation/name_audit_2026-12-05.md`,
+  "Fix clear, list doubtful") fixed the clear errors: Polish Kiosk Corner "Chodnik"
+  (was "Skwer", a green square), the ski place "Stok narciarski" (was "Narty", skis), the
+  coffee bar "lada z ekspresem" / Romanian "tejghea cu espressor" (were the machine);
+  French sunbed "bain de soleil" and deckchair "transat" (the other way round before);
+  the gym mat "matelas de gym", "saltea de gimnastică", "colchonete" (were straw mats);
+  the Christmas school's Hall "Salón" / "Salão" as the Detective school's. The doubtful
+  ones (31 rows and the places in no pack yet, section 2 of that file) were ruled on by the
+  owner on 2026-12-06 after a second review (below, "Rulings of 2026-12-06"). All but English
+  and Romanian are agent drafts (TODO 142).
+- **Two names of the same day** (owner, 2026-12-05): the Frozen Lake's **Boat House** is a
+  shed, Romanian "Hambar" ("Hambar nu Hangar"), French "Remise", Polish "Szopa" (problem
+  101, approved); the kind `clock`, drawn as a clock on a post in the Clock Square, is a
+  **street clock**, English "street clock", Romanian "ceas stradal", Portuguese "relógio de
+  rua" (problem 103, approved; a wall clock until then, "ceas de perete", "relógio de
+  parede").
+
+## Rulings of 2026-12-06 (owner: the name review applied)
+
+The 31 doubtful rows of the name audit (section 2 of
+`output/translation/name_audit_2026-12-05.md`, TODO 251) went to a second reader, ChatGPT
+(`output/translation/chatgpt_review_2026-12-06.md`). The owner's rulings that day: "Apply,
+check art": every row of the review's final recommendations (its sections 1 to 7, its
+checklist and the places of its section 9C) is applied, the drawing decides where a row
+depends on it, and where a row breaks a hard rule of the tests the current name stays and
+is listed. Its principle is the rule of problem 108: the English name, the translated name
+and the drawing identify the same thing, and the collision tests serve that, not the other
+way round; a test that fails only on a shared stem that is no real confusion gets the pair
+as an exception with its reason (as "Sală" / "saltea"). Every change, and every
+recommendation not applied with its reason, is in
+`output/translation/name_review_applied_2026-12-06.md`. English and Romanian are the
+owner's; the other languages stay agent drafts (TODO 142).
+
+**English display names** (owner; the ids and keys stay, both en-GB and en-US): the
+`coffee bar` is an "espresso counter" (was "espresso bar"; "an espresso counter"), the
+`mat` a "gym mat" (was "mat"), the `lamp` a "street lamp" (was "lamp": both its drawings
+are a lamp post, and it stands only outdoors: Street, Square, Park, Boulevard, Canal Side,
+a Car Park), the area `Flower Rows` the "Flower Paths", which one is "on" (`enOnAreas`).
+*Why:* the English name says what is drawn (review, section 9A).
+
+**Open Ice** (owner: "Ice everywhere"): English "Open Ice" (it showed "Lake" since
+2026-12-04), Romanian "Gheață", French "Glace", Polish "Lód" (the three already), Spanish
+"Hielo" (was "Lago"), Portuguese "Gelo" (was "Lago"), each "on" it where the language says
+so ("on the Open Ice", "pe gheață", "sur la Glace", "na lodzie", "en el Hielo", "no Gelo").
+Its ice hole ("ice hole", "agujero en el hielo", "buraco no gelo") shares the word: listed
+as an approved overlap in `test/lang/area_names_test.dart` (the hole is cut in that ice; a
+statement puts somebody in the area or beside the hole, never one for the other).
+
+**Chosen by the drawing:**
+
+- The school's **Hall** is its assembly hall in both schools: long benches in rows in both,
+  the piano in the Christmas one; Spanish "Salón" and Portuguese "Salão" already said so.
+  Romanian "Sală festivă" (was "Hol"), French "Auditorium" (was "Entrée"; the review's
+  "Salle polyvalente" has 17 letters for a tab of about 12), Polish "Aula" (was "Hol"). One
+  word for both schools; the Hall at home and in the cabin keeps its word.
+- The **Orchard** holds only apple trees, but Spanish "Manzanal" reads as the apple tree
+  "manzano" that stands in it (problem 80), so "Huerto frutal" (was "Huerto").
+- The **washstand** is a basin on its own wooden stand: Spanish "lavabo de pie" (was
+  "aguamanil"); plain "lavabo" would also lie inside the vanity unit's "mueble de lavabo".
+- The **lantern** (a lamp on a post with holly) and the **street lamp** are two drawings:
+  Portuguese "lampião" and "poste de luz" (Brazil), "lampião" and "candeeiro de rua"
+  (Portugal).
+
+**Before and after, per language** (objects lower case, areas with a capital):
+
+| Language | Changes |
+|---|---|
+| ro | candy cane acadea → bastonaș de zahăr (n.); steps scăriță → trepte (a plural noun: "niște trepte", "pe trepte", "treptele"); Shore (Beach) Stânci → Țărm; Back Yard "în curtea din **spate**" → "în **curtea** din spate"; the park's Pond Lac → Iaz (as the farm's); mitten mănușă → mănușă cu un deget; school Hall Hol → Sală festivă; street lamp lampă → lampă stradală; Print Room Tipografie → Cameră de copiere; place Desert Oasis Deșert → Oază în deșert |
+| fr | street clock horloge → horloge publique; wreath couronne → couronne de Noël; stocking chaussette → chaussette de Noël; log bûche → rondin (m.); Roof Terrace Toit → Toit-terrasse; Fire Circle Clairière → Foyer ("au Foyer"); school Hall Entrée → Auditorium ("à l'Auditorium") |
+| es | street clock reloj → reloj público; Orchard Huerto → Huerto frutal; washstand aguamanil → lavabo de pie; gym mat esterilla → colchoneta; Flower Paths Flores → Senderos; Open Ice Lago → Hielo; Open Office Oficina → Sala de trabajo |
+| pl | toboggan tobogan → drewniane sanki (plural, "na drewnianych sankach"); deckchair fotel plażowy → leżak; sunbed leżak → leżanka plażowa; street clock zegar → zegar uliczny; street lamp lampa → lampa uliczna; gym mat mata → materac gimnastyczny; mitten rękawiczka → rękawiczka z jednym palcem; Roof Terrace Dach → Taras; Dino Room "wśród dinozaurów" → Sala dinozaurów ("w sali dinozaurów"); Flower Paths "wśród kwiatów" → Alejki ("na alejkach"); school Hall Hol → Aula ("w auli"); Open Office Biuro → Sala biurowa; place Desert Oasis Pustynia → Oaza na pustyni |
+| pt-BR | toboggan tobogã → trenó de madeira; street lamp luminária → poste de luz; Sleeper Dormitório → Vagão-leito; bunk bed leito → beliche; Fire Circle Área comum → Zona do fogo; Campsite Clareira → Acampamento; picnic blanket toalha → manta de piquenique; Roof Terrace Cobertura → Terraço; Flower Paths Fileiras → Caminhos; Open Ice Lago → Gelo; Slope (Sledge Hill) Ladeira dos Trenós → Ladeira |
+| pt-PT | lantern lanterna → lampião; gym mat colchonete → colchão de ginástica; street lamp candeeiro → candeeiro de rua; Campsite Clareira → Acampamento; Slope Encosta dos Trenós → Encosta; and Brazil's new toboggan, Fire Circle, picnic blanket, Flower Paths and Open Ice |
+
+*Why the Portuguese Slope changed:* with the toboggan a "trenó de madeira", "Ladeira dos
+Trenós" named the object that stands on it, the pair problem 80 renamed in English
+("Sledge Hill" became "Slope"); the area now says what English says.
+
+**Kept, against the review, because a test rule holds a real confusion:** Spanish deckchair
+"hamaca" (the review's "silla plegable" holds "silla", the chair on the same Beach and Ship:
+a folding chair is a chair, GEN-069). **Added to the GEN-069 waiting list**
+(`test/lang/object_names_test.dart`, as French "luge en bois" and Spanish "trineo de madera"
+already were): Polish sledge "sanki" / toboggan "drewniane sanki" (the review: "stays under
+the existing GEN-069 review"), Portuguese sleigh "trenó" / toboggan "trenó de madeira".
+**Approved overlaps** (`area_names_test.dart`, with their reasons): Street / street lamp
+(en, pl, ro, pt-PT), Open Ice / ice hole (en, es, pt), Gym / gym mat (en); Romanian
+"Sală festivă" / "saltea" is two words, as "Sală de sport" / "saltea".
+
+Areas now over the tab's 12 letters, to be looked at on a phone (the Spanish review's
+measure of 2026-12-04, TODO 241): French "Toit-terrasse" (13), Spanish "Huerto frutal"
+(13), Polish "Sala dinozaurów" (15); the places in no pack ("Sala de trabajo", "Cameră de
+copiere") are not drawn yet.

@@ -115,9 +115,9 @@ mixin PtStory on WordingBase, PtNames, PtCommon {
         "Exatamente $um $quem estava na mesma ${term('area', 'área')}.";
   }
 
-  /// "**Dana** achou o gatinho no **Quarto**, na cama.", "**Ben** pegou o
-  /// rubi na **Sala**, no tapete.": who, the find, its area and the object
-  /// on the find's square when there is one (GEN-075; agent draft of the
+  /// "**Dana** achou o gatinho na cama no **Quarto**.", "**Ben** pegou o
+  /// rubi do tapete na **Sala**.": who, the find, the object on the find's
+  /// square when there is one, and its area (GEN-075; agent draft of the
   /// owner's English of 2026-12-05, TODO 142). A cat on a vehicle is "em
   /// cima do carro" (GEN-078). Until that day "**Cora** era a única gata na
   /// **Sala** com o ratinho. Cora o achou." (tutorial audit B1).
@@ -127,46 +127,57 @@ mixin PtStory on WordingBase, PtNames, PtCommon {
     final taker = quem(c, who, mode, first: true);
     final at = c.cells[pos[c.silent]];
     final find = findOf(c, mode);
+    // The object first, where the thing lay: "pegou o rubi da cadeira na
+    // Cozinha" (owner, 2026-12-06 (review walkthrough); until then "na
+    // Cozinha, na cadeira").
     var on = '';
     if (at.kind >= 0) {
       final n = objectNoun(c, at.kind);
-      on = isVehicle(c, at.kind) && !insideVehicle(c, at.kind, mode)
-          ? ', em cima ${contrair('de', artigo(n))} ${n.$1}'
-          : ', ${contrair('em', artigo(n))} ${n.$1}';
+      final onTop = isVehicle(c, at.kind) && !insideVehicle(c, at.kind, mode);
+      on = find.did == 'took'
+          ? '${onTop ? 'de cima ' : ''}${contrair('de', artigo(n))} ${n.$1} '
+          : onTop
+          ? 'em cima ${contrair('de', artigo(n))} ${n.$1} '
+          : '${contrair('em', artigo(n))} ${n.$1} ';
     }
     return '$taker ${findDid(find)} ${aCoisa(find)} '
-        '${emArea(c, at.area)}$on.';
+        '$on${emArea(c, at.area)}.';
   }
 
   @override
   List<String> howToPlay(Mode mode) {
-    final (who, find) = switch (mode) {
+    // "pessoa", not "suspeito"; "Nunca duas ..."; the find "não tem uma
+    // afirmação própria" (owner, 2026-12-06 (review walkthrough)).
+    final (who, never, find) = switch (mode) {
       Mode.detective => (
-        'suspeito',
+        'pessoa',
+        'Nunca duas pessoas',
         // After the owner's English of 2026-12-02 (agent draft).
-        '**Descubra.** Nada se diz sobre **o que foi roubado**: está no '
-            'quadrado que sobrar. A única pessoa na mesma área que ele é o '
-            '**ladrão**: foi quem o pegou.',
+        '**Descubra.** **O que foi roubado** não tem uma afirmação própria: '
+            'procure-o no quadrado que sobrar. A única pessoa na mesma área '
+            'que ele é o **ladrão**: foi quem o pegou.',
       ),
       Mode.cat => (
         'gato',
-        '**Descubra.** Nada se diz sobre o **ratinho**, ou sobre o que mais '
-            'estiver escondido ou perdido: ele fica no quadrado que sobrar. '
-            'O único gato na mesma área foi quem o **achou**.',
+        'Nunca dois gatos',
+        '**Descubra.** O **ratinho**, ou o que mais estiver escondido ou '
+            'perdido, não tem uma afirmação própria: procure-o no quadrado '
+            'que sobrar. O único gato na mesma área foi quem o **achou**.',
       ),
       Mode.christmas => (
         'amigo',
-        '**Descubra.** Nada se diz sobre o que está **perdido**: fica no '
-            'quadrado que sobrar. O único amigo na mesma área foi quem o '
-            '**achou**.',
+        'Nunca dois amigos',
+        '**Descubra.** O que está **perdido** não tem uma afirmação própria: '
+            'procure-o no quadrado que sobrar. O único amigo na mesma área '
+            'foi quem o **achou**.',
       ),
     };
     final read =
         '**Leia.** Cada $who diz onde estava. Toda afirmação é verdadeira, a '
         'não ser que o caso diga que uma é falsa.';
     final place =
-        '**Coloque.** Ponha cada $who em um quadrado. Há **um** em cada '
-        'linha e em cada coluna, nunca dois. Um objeto escuro bloqueia o '
+        '**Coloque.** Ponha cada $who em um quadrado. **$never** na mesma '
+        'linha ou na mesma coluna. Um objeto escuro bloqueia o '
         '${mode == Mode.cat ? 'quadrado; um gato pode ficar em um objeto '
                   'claro. Os gatos não entram na água.' : 'quadrado; em um objeto '
                   'claro dá para ficar.'}';
@@ -271,7 +282,7 @@ mixin PtHints on WordingBase, PtNames, PtCommon, PtStatements, PtStory {
         return switch (why.clash!) {
           Clash.row => '$head: $both estão na linha $n.',
           Clash.column => '$head: $both estão na coluna $n.',
-          Clash.touch => '$head: $both $seTocam.',
+          Clash.touch => '$head: $both $emVizinhos.',
         };
       case WrongReason.walk:
     }
@@ -303,18 +314,33 @@ mixin PtHints on WordingBase, PtNames, PtCommon, PtStatements, PtStory {
     Mode mode,
   ) {
     final what = phrase(c, test, Dono.ele, neg: !holds, now: true, mode: mode);
-    return 'O quadrado **${square(c, cell)}** $what, então '
-        '${quem(c, person, mode)} não pode estar lá.';
+    return 'O quadrado **${square(c, cell)}** $what, $entao '
+        '${quem(c, person, mode)} não pode estar $la.';
   }
 
-  /// "O quadrado **coluna 5, linha 2** tem ...: estar **em cima** não é
-  /// estar **ao lado**." (GEN-068, 2026-12-04; agent draft.)
+  /// "lá" in Brazil; Portugal "nesse quadrado", so it does not read as the
+  /// area (ChatGPT + Gemini (second opinion), 2026-12-06).
+  String get la => 'lá';
+
+  /// "então" in Brazil, "por isso" in Portugal (ChatGPT + Gemini review,
+  /// 2026-12-06: every other hint in Portugal says "por isso").
+  String get entao => 'então';
+
+  /// "O quadrado **coluna 5, linha 2** tem a cadeira: estar **nela** não
+  /// é estar **ao lado**." (GEN-068, 2026-12-04; agent draft.) "nela",
+  /// the "em" of "on", not "em cima" (ChatGPT + Gemini review,
+  /// 2026-12-06).
   @override
   String hintOnNotBeside(CaseDef c, int cell, int kind, Mode mode) {
     final what = stripLinks(
       phrase(c, OnKind(kind), Dono.ele, now: true, mode: mode),
     );
-    return 'O quadrado **${square(c, cell)}** $what: estar **em cima** não '
+    final n = objectNoun(c, kind);
+    final nele = contrair(
+      'em',
+      '${isFem(n) ? 'ela' : 'ele'}${isPlural(n) ? 's' : ''}',
+    );
+    return 'O quadrado **${square(c, cell)}** $what: estar **$nele** não '
         'é estar **ao lado**.';
   }
 
@@ -322,6 +348,11 @@ mixin PtHints on WordingBase, PtNames, PtCommon, PtStatements, PtStory {
   String hintTakeOff(CaseDef c, int person, Mode mode) =>
       'Tire ${quem(c, person, mode)} deste quadrado e '
       'coloque-${pronome(c, person, mode)} em outro lugar.';
+
+  /// The false statement as a hint quotes it: in “ ” in Brazil, so it does
+  /// not read as a fact (ChatGPT + Gemini (second opinion), 2026-12-06);
+  /// Portugal as it was (pt_pt.dart; its review kept it).
+  String citaFalsa(String s) => '“$s”';
 
   /// What a step that rests on statement or rule [index] says: the rule,
   /// or who said the statement and the statement itself.
@@ -335,11 +366,14 @@ mixin PtHints on WordingBase, PtNames, PtCommon, PtStatements, PtStory {
       // exatamente uma pessoa." (after the owner's English, 2026-12-02);
       // the mouse the same since 2026-12-03 ("Só um gato achou o ratinho").
       final n = findNoun(find);
+      // "por isso na área do rubi há exatamente uma pessoa": the ruby said
+      // twice, not three times (ChatGPT + Gemini (second opinion),
+      // 2026-12-06; "a área do rubi tem o rubi e" until then).
       final area =
-          "a ${term('area', 'área')} ${contrair('de', artigo(n))} ${n.$1}";
+          "na ${term('area', 'área')} ${contrair('de', artigo(n))} ${n.$1}";
       final (String um, String quem) = umDeles(c, mode);
       return 'Só $um $quem ${findDid(find)} ${aCoisa(find)}, por isso $area '
-          'tem ${aCoisa(find)} e exatamente **$um** $quem.';
+          'há exatamente **$um** $quem.';
     }
     // A rule that keeps people out of areas says itself (GEN-071).
     if (barredOfIndex(index) >= 0) {
@@ -354,7 +388,7 @@ mixin PtHints on WordingBase, PtNames, PtCommon, PtStatements, PtStory {
       final whose = speaker == null
           ? 'de alguém'
           : quem(c, speaker, mode, prep: 'de');
-      return 'A afirmação falsa é a $whose: $text';
+      return 'A afirmação falsa é a $whose: ${citaFalsa(text)}';
     }
     return speaker == null
         ? 'Afirmação: $text'
@@ -454,9 +488,11 @@ mixin PtHints on WordingBase, PtNames, PtCommon, PtStatements, PtStory {
           return '${capital(who)} ocupam $lines$where, por isso mais ninguém '
               'pode estar lá.';
         }
-        return 'Alguns só podem estar em tantas linhas ou colunas quantos '
-            'eles são, por isso mais ninguém pode estar nessas linhas ou '
-            'colunas.';
+        // ChatGPT + Gemini review, 2026-12-06 ("em tantas ... quantos eles
+        // são" was heavy for a child).
+        return 'Alguns só podem ficar ${emUm(const ('número', 'm'))} número '
+            'de linhas ou colunas igual ao número deles, por isso mais '
+            'ninguém pode estar nessas linhas ou colunas.';
       case Technique.whatIf:
         // The square tried and what goes wrong there (2026-12-02, TODO 186).
         final dead = s.deadEnd;
@@ -466,7 +502,9 @@ mixin PtHints on WordingBase, PtNames, PtCommon, PtStatements, PtStory {
           return 'Se $who estivesse na **${square(c, out.first)}**, '
               '${_deadEnd(c, dead, mode)}, por isso $who não pode estar lá.';
         }
-        return 'Um dos quadrados possíveis ${para(s.person)} não pode ser, '
+        // "não funciona", English "cannot work" ("não pode ser" until the
+        // ChatGPT + Gemini review, 2026-12-06).
+        return 'Um dos quadrados possíveis ${para(s.person)} não funciona, '
             'por isso está descartado.';
       case Technique.liarSplit:
         return 'Exatamente uma afirmação é falsa: $testeCadaUma.';

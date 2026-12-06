@@ -94,7 +94,7 @@ solution A=1:2:2 B=1:3:4 C=1:4:1 V=1:1:3
       LessonStep.lift('Take it back', 'Tap {B} on the [[grid|grid]] to lift {B:him} off again.', 'B'),
       LessonStep.place('The right square', 'The Hills have one square in row 3. Tap it.', 'B', 'D3'),
       LessonStep.hint('Stuck?', 'Tap the lightbulb at the top for hints.'),
-      LessonStep.hintNext('The marks', 'A mark is a square left for {C}. The bar says why. Tap Next.'),
+      LessonStep.hintNext('The marks', 'A mark is a square left for {C}. The hint says why. Tap Next.'),
       LessonStep.place('Place {C}', 'One green mark is left. Tap it.', 'C', 'A4'),
       LessonStep.more('One more statement', 'The lightbulb on a card gives one more true statement. No case needs these extra statements; they are there when you want a little help. Tap it.', 'A'),
       LessonStep.restart('Start again', 'The round arrow clears the board. Tap it.'),
@@ -135,7 +135,7 @@ solution A=1:1:1 B=1:4:2 C=1:3:3 V=1:2:4
       LessonStep.place('{C} was on the rug', 'There is one rug. Tap it.', 'C', 'C3'),
       LessonStep.say('Beside the table', '{B} was **beside** a table: directly left, right, above or below it, in the [[samearea|same area]]. In the Kitchen that makes two squares.', spot: Spot.squares(<String>['A3', 'B4'])),
       LessonStep.say('Not through a wall', 'These two squares touch the table too, but they are in other [[area|areas]]. A wall is in between: not beside.', spot: Spot.squares(<String>['B2', 'C3'])),
-      LessonStep.say('Not at a corner', 'These two touch the table only at a corner. Diagonals never count.', spot: Spot.squares(<String>['A4', 'C4'])),
+      LessonStep.say('Not at a corner', 'These two touch the table only at a corner. For beside, diagonals never count.', spot: Spot.squares(<String>['A4', 'C4'])),
       LessonStep.place('Place {B}', '{C} already has row 3, so the square in row 3 is out.', 'B', 'B4'),
       LessonStep.place('Now {A}', '{B} has column 2, so the right half of the bed is out.', 'A', 'A1'),
       LessonStep.place('The last square', 'One row and one column are left.', 'V', 'D2'),
@@ -181,7 +181,7 @@ solution A=1:3:5 B=1:4:1 C=1:1:3 V=1:2:2
       LessonStep.lift('Take it back', 'Tap {B} to lift {B:him} off.', 'B'),
       LessonStep.place('Place {B}', "Row 3 is {A}'s and column 3 is {C}'s. That leaves the square left of the well.", 'B', 'A4'),
       LessonStep.place('The last square', 'Row 2 is left. Columns 1, 3 and 5 are taken and a cow stands in column 4.', 'V', 'B2'),
-      LessonStep.tip('A tip for later', 'When stuck, look along rows and columns. One with a single free square must hold someone, even before you know who.'),
+      LessonStep.tip('A tip for later', 'When stuck, look along the rows that must hold someone. One with a single free square has someone, or {V}, there, even before you know who.'),
     ],
   ),
   Lesson(
@@ -318,7 +318,7 @@ solution A=1:4:3 B=1:3:4 C=1:1:1 V=1:2:2
     ],
   ),
   Lesson(
-    teaches: 'Alone, alone with, exactly one other, more in one area, and how the silent one counts',
+    teaches: 'Alone, alone with, exactly one other, more, and how {V} counts',
     text: '''
 case lesson-08
 title Company
@@ -495,7 +495,7 @@ solution A=1:1:3 B=1:3:2 C=1:2:5 D=1:4:4 V=1:5:1
 ''',
     steps: <LessonStep>[
       LessonStep.place('Place {D}', '{D} was on a bench. There is one.', 'D', 'D4'),
-      LessonStep.say('On exactly 2 sides', '{C} had a bin on **exactly 2 sides**: two of the four squares around hold a bin, in the [[samearea|same area]]. Only one square has a bin above and a bin below.', spot: Spot.squares(<String>['E2'])),
+      LessonStep.say('On exactly 2 sides', '{C} had a bin on **exactly 2 sides**: two of the four squares above, below, left and right of that square hold a bin, in the [[samearea|same area]]. Only one square has a bin above and a bin below.', spot: Spot.squares(<String>['E2'])),
       LessonStep.place('Place {C}', 'Tap {sq:E2}.', 'C', 'E2'),
       LessonStep.say('Seeing', 'To **see** a fountain: look straight up, down, left or right. The first object met is a fountain. From these two squares it is.', spot: Spot.squares(<String>['A1', 'C1'])),
       LessonStep.say('What stops the view', 'A wall stops the view, unless it has a door or window there. Any object stops it too: from these two squares, a wall or a bin hides the fountain. {Ones} do not.', spot: Spot.squares(<String>['D1', 'B3'])),
@@ -584,7 +584,7 @@ solution A=1:1:2 B=1:4:1 C=1:2:3 V=1:3:4
       LessonStep.place('Place {B}', 'In the Hall, in a corner of the [[grid|grid]].', 'B', 'A4'),
       LessonStep.place('Place {C}', 'Beside a rose bush, in row 2.', 'C', 'C2'),
       LessonStep.say('Which one is the lie?', "The chairs: one is in {C}'s row and the other in {B}'s row. {A} was on neither. So 'on a chair' is the lie.", spot: Spot.squares(<String>['B2', 'D4'])),
-      LessonStep.place('Place {A}', "So {A}'s 'row 1' is true. Columns 1 and 3 are taken and a rose bush blocks column 4.", 'A', 'B1'),
+      LessonStep.place('Place {A}', "So {A}'s 'row 1' is true. Columns 1 and 3 are taken and a rose bush blocks the square in column 4.", 'A', 'B1'),
       LessonStep.place('The last square', 'Row 3 and column 4 are left.', 'V', 'D3'),
       LessonStep.tip('When you are stuck', 'Start with whoever has the fewest possible squares. Read every word again. Look along rows and columns. Or ask for a hint.'),
     ],

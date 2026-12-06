@@ -611,3 +611,17 @@ art; the pictures of 2026-12-04 are in `output/pixel_try/`.
 | `test/gen/tractor_seat_test.dart` (new, 2026-12-05) | The `seat` line; only the right square of a tractor lying across and the top square of one standing hold a piece; refused when it makes no sense; a stated solution on the engine refused; the second witness agrees; no answer of the brute-force solver on an engine; a tap on the engine refused; the data; `seatRuleFault`; the packs. | GEN-077 |
 | `test/gen/christmas_rules_test.dart`, `cat_rules_test.dart`, `test/support/oracle.dart` (changed, 2026-12-05 evening) | The vehicles: `barred ... off <kinds>` read, written back and refused when it makes no sense, the reindeer and Frosty off every vehicle, one piece per kind, `christmasBarred` with kinds, the pack; the cat table with the furniture tops and the bus; the second witness reads `climb`, `seat` and `off`. | GEN-070, GEN-071, GEN-073, GEN-077 |
 | `test/screens/rules_plain_shots_test.dart` (new, pictures only) | With RUBY_SHOTS, the rule lines of a Cats and a Christmas case in English and Romanian, and the rooms the display case left (problem 85) with the kinds that came in. | - |
+
+### 2026-12-05 night: benches, window seats, the case's own rule lines, the zoomed spotlight (problems 97 to 108)
+
+| File | Checks | Requirement |
+|---|---|---|
+| `test/gen/corner_back_test.dart` (new) | A back is an outer side of the L along its whole arm; the honest check refuses the owner's bench in the middle and takes one with a back on a wall; every drawn scene lays its corner benches with a back on its area's edge. | GEN-079 |
+| `test/gen/window_seat_test.dart` (new) | The window lies on an outer wall (above lying across, left or right standing); the honest check takes a seat on the outline or beside a room outdoors and refuses one in the room, by a room indoors, or outdoors; every area that lists a window seat is indoors; every drawn scene lays them so. | GEN-080 |
+| `test/widgets/facing_test.dart` (changed) | A standing window seat turns its window to the outer wall; the table of drawn backs holds its standing drawings. | GEN-080, APP-UX-016 |
+| `test/lang/case_rule_lines_test.dart` (new) | The Christmas line names the case's areas (the shorter list) and objects, in the approved shapes, nothing for a rule that bars nothing, over the pack in every language; the cats' line names the case's furniture tops, "every object except ...", "every object". | GEN-071, GEN-073 |
+| `test/gen/christmas_rules_test.dart`, `test/data/packs_test.dart` (changed) | A reindeer only on ground-like things (`reindeerGround`), over the pack too; no reindeer in the Snow Train; `christmasPlaceFor` gives a slot too large for a place to the next; a Christmas level visits every place open to one of its slots. | GEN-071, GEN-028 |
+| `test/screens/cat_notice_test.dart` (new) | A tap on a blocked square of a Cats case says "No cat can go there.", on the water the water rule; Detective and Christmas "Nobody can stand there."; every language has both; no cross on the water. | APP-UX-032, GEN-070 |
+| `test/screens/cat_notice_shots_test.dart` (new, pictures only) | With RUBY_SHOTS, the Cats notice, the water and the corner ornaments, into `output/round_1205c/`. | - |
+| `test/screens/object_lit_test.dart` (changed) | Zoomed in, the spotlight's holes sit on the objects, cut to the window the grid is seen through. | APP-UX-004 |
+| `test/widgets/mode_look_test.dart` (changed) | The peeking cats rise by 0.69 of their height, the Christmas snow by 0.3. | APP-UX-015 |

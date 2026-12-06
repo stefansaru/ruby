@@ -108,8 +108,8 @@ and not in `tool/` because `flutter test --coverage` only measures `package:` fi
 | `gen_scene.dart` | Draws grids, areas, objects, doors and windows, the cast, and a placement that obeys the rules. Titles. |
 | `gen_clues.dart` | Lists every true statement the tier allows (`Family`), adds statements until one placement is left, drops what is not needed. |
 | `gen_case.dart` | `generateCase`: the gates in order and the funnel (GEN-018). |
-| `gen_check.dart` | `checkShipped`: the honest check of a stored case, starting from its text. `misplacedObject`: an object in an area that does not list it. `misshapenObject`: an object that has not its shape, lies across two areas, or is a second landmark in its area (GEN-045, GEN-046). |
-| `gen_campaign.dart` | The slots of every pack: shape, setting, seed. |
+| `gen_check.dart` | `checkShipped`: the honest check of a stored case, starting from its text. `misplacedObject`: an object in an area that does not list it. `misshapenObject`: an object that has not its shape, lies across two areas, or is a second landmark in its area (GEN-045, GEN-046). One check per placement rule besides, chained into `checkShipped` (since 2026-12-05 also `looseBack`, GEN-079, a corner bench with no back on its area's edge, and `looseWindowSeat`, GEN-080, a window seat off an outer wall). |
+| `gen_campaign.dart` | The slots of every pack: shape, setting, seed. A Christmas slot goes to the next place whose rooms are open to its cast (`christmasPlaceFor`, GEN-071, 2026-12-05). |
 | `gen_render.dart` | Writes a pack as Dart source. |
 | `gen_book.dart` | The plan of the printed books: which cases each holds, with seeds no pack uses (docs/features/Books.md). |
 
@@ -187,7 +187,7 @@ registers the font licences and builds the app with `themeFor`.
 | `lib/screens/hint_bar.dart` | The bar of a hint on the grid: the step's sentence, Previous, the count and Next (owner, 2026-12-01, problem 27). |
 | `lib/screens/lesson_page.dart` | The page while a lesson's walkthrough leads: the step's strip under the top bar and the map under it (owner, 2026-12-03, "Top bar instead of card"; APP-GAM-008). |
 | `lib/screens/lesson_focus.dart` | What a lesson's step keeps in view under its strip: all of the map when it fits, else every lit square and tag (tutorial audit A1, 2026-12-03). |
-| `lib/screens/lesson_spots.dart` | Where what a lesson's step speaks of is on the screen (squares, cards, buttons, area tags), split from `case_screen.dart` on 2026-12-03. |
+| `lib/screens/lesson_spots.dart` | Where what a lesson's step speaks of is on the screen (squares, cards, buttons, area tags), split from `case_screen.dart` on 2026-12-03. Every rect is carried to the screen through the grid's zoom and pan (`onScreen`, since 2026-12-05, problem 107); the spotlight of an object's card uses it too. |
 | `lib/screens/solved_card.dart` | The card of a solved case: the stamp, who it was, a lesson's tips, and one button ("Next case" or the like; owner, 2026-12-02). |
 | `lib/screens/case_screen.dart` | One case: grids, the bar of a hint (`_hintBar`: the step's sentence, "Step n of m", Next, Close), a closable message card, character cards whose statements are a checklist (tick, cross, "+" for one more). Rightly placed cards are greyed and the next person is selected and scrolled to; after a wrong placement nothing moves. It holds the open hint (`walk`, `walkAt`) and turns its step into `GridMarks`. Its app bar reads back, Start again (clears at once; APP-GAM-005), the title, Undo (`CaseSession.undo`), Hint and the menu (APP-UX-012); a case made on request (`CaseScreen.random`) offers "Generate another" on its solved card (GEN-037); it draws again when the menu changes heads and letters or the grid numbers. While a walkthrough leads, only what the step waits for answers (`_allowed`). |
 | `lib/widgets/case_grid.dart` | Draws one grid from the art (`art.dart` loads `assets/art/`; placeholder shapes for anything without a drawing), a long or cornered object once over all its squares with the drawing for the way it lies (`lieOf`, `Art.long`; the variant of every object from `variantsOf`, APP-UX-013), the numbers of the columns and rows on four sides and the area names in the face Tiny5 on wall-coloured tabs hanging from the walls, a cross on squares ruled out by somebody placed right, the placed pieces (bare, a wrong one with a small red X in its corner, owner 2026-12-03, APP-GAM-015), and the marks of a hint (`GridMarks`); reports taps. `GridGeometry` maps squares to pixels and is the one place that does (section 13). |
@@ -200,7 +200,7 @@ registers the font licences and builds the app with `themeFor`.
 | `lib/widgets/zoom_view.dart` | `ZoomView`: two fingers enlarge the grid, one moves it, a button brings it back (section 14). |
 | `lib/widgets/mode_door.dart` | A door of the main page, one mode's way in, drawn in the kit of APP-UX-012 and the mode's look of APP-UX-015 (APP-UX-017). |
 | `lib/widgets/pixel_undo.dart` | The undo arrow drawn pixel by pixel while the art has no `icon_undo` (APP-GAM-005, owner 2026-12-02). |
-| `lib/widgets/facing.dart` | Which way round an object with a back is drawn (APP-UX-016). |
+| `lib/widgets/facing.dart` | Which way round an object with a back is drawn (APP-UX-016): to the nearer wall, a window seat to its outer wall (GEN-080). |
 | `lib/widgets/anchors.dart` | Which way round a long object with a fixed end is drawn (GEN-050). |
 | `lib/widgets/ink.dart` | Where the ink of a glyph is, in ems, so that a letter is centred by its ink (owner, problem 30). |
 | `lib/widgets/clue_text.dart` | Draws `**key words**` bold, that is in the bold face (`boldOf`); `ClueText.linked` makes the linked ones tappable. |

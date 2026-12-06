@@ -15,6 +15,7 @@ import 'package:ruby/services/store.dart';
 import 'package:ruby/widgets/case_grid.dart';
 import 'package:ruby/widgets/clue_text.dart';
 import 'package:ruby/widgets/spotlight.dart';
+import 'package:ruby/widgets/zoom_view.dart';
 
 import '../support/taps.dart';
 
@@ -110,6 +111,75 @@ void main() {
     await tester.pumpAndSettle();
     expect(_spotlight, findsNothing);
     expect(_grid(tester).marks, isNull);
+    expect(tester.takeException(), isNull);
+  });
+
+  testWidgets('APP-UX-004 zoomed in, the holes sit on the objects, cut to '
+      'the window the grid is seen through (owner, 2026-12-05, problem 107: '
+      '"When i zoomed in and longpressed the barrel, the highlighted area '
+      'appears misplaced")', (tester) async {
+    tester.view.physicalSize = const Size(411, 914);
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.reset);
+    final text = casePacks['normal']!.first;
+    final c = parseCase(text);
+    // An object with a square in the grid's top-left third: still in sight
+    // at twice the size about the window's corner.
+    final grid = c.grids[0];
+    final kind = c.kinds.firstWhere(
+      (ObjectKind k) => c.cells.any(
+        (Cell x) =>
+            x.kind >= 0 &&
+            identical(c.kinds[x.kind], k) &&
+            x.grid == 0 &&
+            x.row < grid.rows / 3 &&
+            x.col < grid.cols / 3,
+      ),
+    );
+    final id = objectLinkOf(kind);
+    await tester.pumpWidget(
+      MaterialApp(home: CaseScreen(pack: <String>[text], index: 0)),
+    );
+    await tester.pumpAndSettle();
+    final gridFinder = find.byKey(const ValueKey<String>('grid-0'));
+    // Unzoomed, where the grid is laid out and how large.
+    final size = tester.getSize(gridFinder);
+    // Twice the size, about the window's top-left corner, as two fingers
+    // would leave it.
+    tester.state<ZoomViewState>(find.byType(ZoomView)).controller.value =
+        Matrix4.identity()..scaleByDouble(2, 2, 1, 1);
+    await tester.pump();
+    final words = tester
+        .widgetList<ClueText>(find.byType(ClueText))
+        .where((ClueText t) => t.onTerm != null);
+    words.first.onTerm!(id);
+    await tester.pumpAndSettle();
+    final spot = tester.widget<ObjectSpotlight>(_spotlight);
+    final origin = tester.getTopLeft(find.byType(CaseScreen));
+    final window = tester.getRect(find.byType(ZoomView));
+    // The grid's corner on the screen, zoomed: the test's own reading.
+    final corner = tester.getTopLeft(gridFinder);
+    final geometry = GridGeometry(c.grids[0], size, numbers: true);
+    final want = <Rect>[
+      for (final cell in objectSquares(c, id))
+        if (c.cells[cell].grid == 0)
+          () {
+            final local = geometry.rectOf(c.cells[cell].row, c.cells[cell].col);
+            return Rect.fromLTWH(
+              corner.dx + 2 * local.left,
+              corner.dy + 2 * local.top,
+              2 * local.width,
+              2 * local.height,
+            );
+          }(),
+    ].where((Rect r) => r.overlaps(window)).map(window.intersect).toList();
+    expect(want, isNotEmpty);
+    final got = <Rect>[for (final r in spot.holes()) r.shift(origin)];
+    expect(got, hasLength(want.length));
+    for (final (int i, Rect r) in want.indexed) {
+      expect(got[i].topLeft, within(distance: 0.01, from: r.topLeft));
+      expect(got[i].bottomRight, within(distance: 0.01, from: r.bottomRight));
+    }
     expect(tester.takeException(), isNull);
   });
 }

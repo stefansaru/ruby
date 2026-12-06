@@ -13,10 +13,13 @@ import '../base.dart';
 const Map<String, (String title, String text)>
 plGlossary = <String, (String, String)>{
   // Draft of the owner's copy of 2026-12-02 (agent; no native reader).
+  // Without "strefa mapy", "otoczona" and the calque "dzielą go ze sobą"
+  // (ChatGPT + Gemini (second opinion), 2026-12-06).
   'area': (
     'Obszar',
-    'Pokój albo strefa mapy, otoczona grubymi ścianami, z nazwą na '
-        'tabliczce. Wszyscy w tym samym obszarze dzielą go ze sobą.',
+    'Obszar to pokój albo inna część planszy. Otaczają go grube ściany, a '
+        'jego nazwa jest na tabliczce. Wszyscy w tym samym obszarze są '
+        'wewnątrz tych samych ścian.',
   ),
   'grid': (
     'Plansza',
@@ -24,12 +27,14 @@ plGlossary = <String, (String, String)>{
         '{dwoch}. W niektórych sprawach są dwie plansze, każda z własnymi '
         'rzędami i kolumnami.',
   ),
+  // "Nazwa pola składa się z", no comma before a single "i" (ChatGPT +
+  // Gemini review, 2026-12-06; the words: Gemini).
   'rowcol': (
     'Rząd i kolumna',
     'Kolumny i rzędy mają **numery**, wypisane wokół planszy: kolumny od '
-        'lewej, rzędy od góry. Pole ma nazwę z obu numerów: **kolumna 3, '
-        'rząd 2**. W każdym rzędzie jest zawsze tylko {jeden}, i w każdej '
-        'kolumnie też.',
+        'lewej, rzędy od góry. Nazwa pola składa się z obu numerów: '
+        '**kolumna 3, rząd 2**. W każdym rzędzie jest zawsze tylko {jeden} '
+        'i w każdej kolumnie też.',
   ),
   'in': (
     'W obszarze',
@@ -53,9 +58,12 @@ plGlossary = <String, (String, String)>{
   ),
   'sides': (
     'Z dokładnie N stron',
-    'Policz pola tuż nad, tuż pod, tuż z lewej i tuż z prawej strony, w tym '
-        'samym obszarze, na których jest ten obiekt. **Z dokładnie 2 '
-        'stron** znaczy: na dwóch z nich. Ani więcej, ani mniej.',
+    // "nad" and "pod" given a square (ChatGPT + Gemini (second opinion),
+    // 2026-12-06; the words: Gemini).
+    'Sprawdź cztery pola: tuż nad polem, tuż pod nim, tuż z lewej i tuż z '
+        'prawej. Policz tylko te, które są w tym samym obszarze i na których '
+        'jest ten obiekt. **Z dokładnie 2 stron** znaczy: na dwóch z tych '
+        'pól. Ani więcej, ani mniej.',
   ),
   'front': (
     'Przed',
@@ -101,7 +109,9 @@ plGlossary = <String, (String, String)>{
     'Na lewo, na prawo',
     '**W kolumnie na lewo** znaczy: w dowolnej kolumnie położonej bardziej '
         'w lewo, w dowolnym rzędzie. To nie musi być sąsiednia kolumna. Z '
-        '**na prawo** jest tak samo.',
+        'kolumną **na prawo** jest tak samo.',
+    // Not "Z **na prawo**" (ChatGPT + Gemini review, 2026-12-06; the
+    // words: Gemini).
   ),
   'both': (
     'Wyżej i na prawo',
@@ -109,20 +119,31 @@ plGlossary = <String, (String, String)>{
         'bardziej w prawo. Odległość w każdą stronę jest dowolna, nie tylko '
         'po przekątnej. Pozostałe trzy pary działają tak samo.',
   ),
+  // The title within its 22 letters (ChatGPT + Gemini review,
+  // 2026-12-06; the words: ChatGPT; "Dokładnie N rzędów lub kolumn" until
+  // then).
   'exactly': (
-    'Dokładnie N rzędów lub kolumn',
-    '**Dokładnie 2 rzędy wyżej** ustala odległość w rzędach, a kolumna '
-        'jest dowolna. Z kolumnami jest odwrotnie.',
+    // owner, 2026-12-06 (review walkthrough): the English changed.
+    'Dokładna odległość',
+    // The columns spelled out, not "Z kolumnami jest odwrotnie" (ChatGPT +
+    // Gemini (second opinion), 2026-12-06).
+    '**Dokładnie 2 rzędy wyżej** znaczy, że rząd jest o 2 wyżej, a kolumna '
+        'może być dowolna. Gdy zeznanie podaje odległość w kolumnach, '
+        'dowolny może być rząd.',
   ),
   'diagonal': (
     'Przekątna',
-    'Na tej samej **przekątnej**: o tyle samo rzędów dalej, o ile kolumn '
-        'dalej. Takie pola leżą na ukos od siebie.',
+    // Not "o tyle samo rzędów dalej, o ile kolumn dalej" (ChatGPT + Gemini
+    // (second opinion), 2026-12-06; the words: Gemini).
+    'Na tej samej **przekątnej**: tyle samo rzędów w górę lub w dół, co '
+        'kolumn w lewo lub w prawo. Takie pola leżą na ukos od siebie.',
   ),
   'steps': (
     'Kroki',
-    '**Kroki** to liczba rzędów plus liczba kolumn między dwoma polami. Dwa '
-        'rzędy w dół i jedna kolumna w bok to 3 kroki.',
+    // owner, 2026-12-06 (review walkthrough): the English changed.
+    '**Kroki** to liczba rzędów w górę lub w dół plus liczba kolumn w lewo '
+        'lub w prawo, które trzeba przejść, żeby dojść z jednego pola na '
+        'drugie. Dwa rzędy w dół i jedna kolumna w bok to 3 kroki.',
   ),
   'samearea': (
     'Ten sam obszar',
@@ -137,8 +158,11 @@ plGlossary = <String, (String, String)>{
   ),
   'alonewith': (
     'Sam z kimś',
-    '**Sam z** kimś (albo **sama z** kimś) znaczy, że w obszarze są tylko '
-        'mówiący i ci, których wymienia, i nikt więcej.',
+    // Without "mówiący" and "tylko ... i nikt więcej" (ChatGPT + Gemini
+    // (second opinion), 2026-12-06; ChatGPT's "osoba" made "ten" for
+    // every story).
+    '**Sam z** kimś (albo **sama z** kimś) znaczy, że w obszarze jest tylko '
+        'ten, kto mówi, oraz ci, których wymienia. Nikogo więcej tam nie ma.',
   ),
   'others': (
     'Inni w obszarze',
@@ -151,8 +175,10 @@ plGlossary = <String, (String, String)>{
   ),
   'only': (
     'Tylko on, tylko ona',
-    'To prawda o tym, kto mówi, a o **nikim innym** już nie: o {Vloc} też '
-        'nie.',
+    // No comma was closing "o tym, co zostało skradzione" (Gemini review +
+    // agent, 2026-12-06): the thing now ends the sentence.
+    'To prawda o tym, kto mówi, a o **nikim innym** już nie, także nie '
+        'o {Vloc}.',
   ),
   'twogrids': (
     'Dwie plansze',
@@ -174,7 +200,10 @@ plGlossary = <String, (String, String)>{
   'general': (
     'Zeznania o wszystkich',
     'Zeznanie, które nie należy do nikogo, mówi o wszystkich i zawsze jest '
-        'prawdziwe. Liczy {Vacc} tak samo jak każdego innego.',
+        // owner, 2026-12-06 (review walkthrough): the English changed.
+        'prawdziwe. Kiedy liczy wszystkich, liczy też {Vacc}.',
+    // No comma was closing "to, co zostało skradzione" (Gemini review +
+    // agent, 2026-12-06): the thing now ends the sentence.
   ),
   'notouch': (
     'Bez sąsiadów',
@@ -192,11 +221,26 @@ plGlossary = <String, (String, String)>{
 /// "On" told of the cats (owner, 2026-12-04, "Approve all"; GEN-070).
 /// Agent draft (TODO 142).
 const String plOnCats =
-    '**Na** obiekcie (albo **w** nim) znaczy: na jego polu. Kot może być na '
-    'wielu obiektach: na krześle, na biblioteczce, na drzewie. **W** pudle '
-    'albo w koszu liczy się tak samo jak na nich. Inne, jak stół, '
+    // The objects' own names "karton", "koszyk", and in a box is on its
+    // square (ChatGPT + Gemini (second opinion), 2026-12-06), keeping the
+    // owner's fireplace (owner, 2026-12-06 (review walkthrough): a
+    // fireplace, not a table) in place of ChatGPT's general sentence.
+    '**Na** obiekcie znaczy: na polu, które ten obiekt zajmuje. Kot może '
+    'być na krześle, na biblioteczce albo na drzewie. Kot **w** kartonie '
+    'lub **w** koszyku też jest na polu tego obiektu. Inne, jak kominek, '
     'wypełniają swoje pole i żaden kot nie może tam być. Koty nie '
     'wchodzą do wody.';
+
+/// "Others" told of the cats: the counted mouse is no cat (ChatGPT +
+/// Gemini (second opinion), 2026-12-06; the owner's "hidden or lost" of
+/// the same day kept in place of ChatGPT's "to, co ukryto"). The other
+/// stories keep the shared text.
+const String plOthersCats =
+    'Policz pozostałe koty w obszarze kota, który mówi. Jeśli zeznanie '
+    'liczy wszystkich, dolicz też to, co zostało ukryte lub zgubione. Nie '
+    'doliczaj tego, gdy zeznanie liczy tylko koty określonej płci lub w '
+    'określonym stroju. Gdy liczy się też myszkę, **dokładnie 1 inny '
+    'zwierzak** znaczy: jeden, ani mniej, ani więcej.';
 
 mixin PlGlossary on WordingBase {
   @override
@@ -205,6 +249,7 @@ mixin PlGlossary on WordingBase {
   @override
   String termText(String id, Mode mode) {
     if (id == 'on' && mode == Mode.cat) return plOnCats;
+    if (id == 'others' && mode == Mode.cat) return plOthersCats;
     // nominative, genitive, accusative, locative of the silent piece.
     final v = switch (mode) {
       // "what was stolen" (owner, 2026-12-02); agent's draft (TODO 142).
@@ -215,11 +260,12 @@ mixin PlGlossary on WordingBase {
         'tym, co zostało skradzione',
       ],
       // "what was hidden" (owner, 2026-12-02; "myszka" until then).
+      // "or lost": owner, 2026-12-06 (review walkthrough).
       Mode.cat => const <String>[
-        'to, co zostało ukryte',
-        'tego, co zostało ukryte',
-        'to, co zostało ukryte',
-        'tym, co zostało ukryte',
+        'to, co zostało ukryte lub zgubione',
+        'tego, co zostało ukryte lub zgubione',
+        'to, co zostało ukryte lub zgubione',
+        'tym, co zostało ukryte lub zgubione',
       ],
       Mode.christmas => const <String>['zguba', 'zguby', 'zgubę', 'zgubie'],
     };

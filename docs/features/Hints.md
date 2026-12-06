@@ -171,8 +171,9 @@ later place, when nothing told in between rests on what it showed the first time
 - the find's rule says "its area" ("Only one person took the ruby, so its area holds the
   ruby and exactly one person."; "the victim's area" until 2026-12-02), not "that area",
   which pointed at nothing when the area was not yet one the grid could light;
-- the areas of "more were in the Bridge than in the Cabin" and of the false
-  statement of a liar case are lit;
+- the areas of "more were in the Bridge than in the Cabin", of the false
+  statement of a liar case, and of a rule line of the case (rule 8 below,
+  since 2026-12-06) are lit;
 - a step that cites a statement about others (the only one who, everyone else,
   a count, a group) and takes one to three of the person's squares names each and
   says why: "**Column 6, row 2** is beside a **seat with a table**, so **Anna**
@@ -242,9 +243,21 @@ her elsewhere." The hint lifts nobody.
    every pack, the lessons and the books holds it.
 8. **A step that rests on a rule of the case says the rule** (GEN-071,
    2026-12-05): a Christmas reindeer or Frosty ruled out of a room is told
-   "Reindeer stay out of houses, shops and halls." or "Frosty never goes
-   indoors."; it lights no room, since it names none
-   (the struck marks show what it takes away). The rule is a piece of the solver
+   the case's own rule line, which names its areas and objects ("Reindeer
+   stay only in the Paddock.", "Frosty doesn't go in the Kitchen."; problem
+   102, the same evening; until then "Reindeer stay out of houses, shops
+   and halls." or "Frosty never goes indoors."). **It lights the rooms the
+   line names** (owner, 2026-12-06, TODO 250 d, ruled "Hint lights the
+   rooms"), with their outline as any area a step speaks of: the rooms it
+   bars ("Frosty doesn't go in the Kitchen." lights the Kitchen), or the
+   open ones when the line says "only" ("Reindeer stay only in the
+   Paddock." lights the Paddock, while the struck marks fall in the other
+   rooms). The rooms are the line's own (`barredLine`), so what is lit is
+   what is read. *Why:* the owner saw a hint name the rooms and light none;
+   until that day it lit none, because the general line of 2026-12-05
+   ("Reindeer stay out of houses, shops and halls.") named no room of the
+   case, and a lit area the hint does not name misleads. The objects the
+   line names ("never on the chair") are not ringed: not asked. The rule is a piece of the solver
    like a statement about one person (cited by its own index, -3 and on), so a
    wrong placement in a barred room is walked to that step. *Why:* the owner
    asked for the rules to be shown; a hint that took squares away for a reason

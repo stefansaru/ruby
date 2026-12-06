@@ -1,0 +1,17 @@
+# Drawings fixed by hand (owner, 2026-12-05, problem 96; docs/Art.md 12.50).
+#
+# One path per line, relative to assets/art, e.g.  objects/cart.png
+# Text after # is a comment. No tool writes over a file listed here: the cutters
+# (tool/cut_sheets.py and its rounds, through save_png), tool/normalise_art.py and
+# tool/pixel_pass.py skip it and print a note. To cut a drawing again from its
+# sheet, take its line out first.
+#
+# Add with:  py -3 tool/hand_fixed.py add objects/cart.png
+# Find what you changed:  py -3 tool/hand_fixed.py changed
+#
+# This file is not bundled with the game (pubspec.yaml lists only the folders).
+wide/window_seat_v1.png
+wide/window_seat_v2.png
+ui/icon_hint.png
+objects/cart.png
+objects/trophy.png

@@ -3952,3 +3952,176 @@ and `sizes.json` changed, nothing else; `tool/normalise_art.py check`: 1022 file
 - **For lib/**: the kinds, their rooms and footprints in `output/new26_check/placement.md`
   (lib/data/ is another agent's this round); `UiArt.about` already names `icon_about`, and the
   menu's About entry now draws it (its doc comment still says "not drawn yet").
+
+### 12.50 Fixed by hand: leftover white, and the list no tool writes over (2026-12-05)
+
+**Why** (owner, 2026-12-05, problem 96: "Wheels contain white. Should check all images for this
+situation. Please tell me where can i find the images and fix them myself, manually"): the
+sheets come on white, and the cutters clear only the white joined to the outside of a
+drawing; white closed in by the drawing (between a wheel's spokes, inside a handle or an
+arch) stays as opaque white patches. The owner fixes them by hand, so no later cut or
+normalise run may bring the white back over his fix.
+
+- **The scan:** `py -3 output/white_check/scan_white.py` lists every opaque patch of at
+  least 3 pixels whose every channel is 232 or more, in `output/white_check/white_patches.md`
+  (largest share first), and paints each patch magenta in `output/white_check/contact_*.png`
+  (`wheels.png`: the wheels). Some white is meant (snow, plates, paper, sinks, Frosty):
+  look at the contact sheet before fixing.
+- **Where the files are:** `assets/art/<folder>/<name>.png` as the list names them: board
+  drawings in `objects/` (one square) and `wide/` (several squares; `<name>.png` is a copy of
+  `<name>_h1.png` or `_ne1.png`, so fix both), floors in `floors/`, finds in `things/` and
+  `christmas/`, the screens' drawings in `ui/`.
+- **How to fix:** in any pixel editor (Aseprite, Pixelorama, GIMP with the pencil, no
+  smoothing), erase the white that should show the floor to TRANSPARENT (alpha 0, not
+  white, not a soft edge). Keep the SAME size in pixels (most board files are 80 a square:
+  80 x 80, 160 x 80, 240 x 80; do not scale), save as PNG with transparency, same name, same
+  place. White that is part of the object (a plate, a sink) is painted cream instead, if at
+  all.
+- **Then put it on the list:** `py -3 tool/hand_fixed.py add objects/cart.png` (paths
+  relative to `assets/art`; several at once). `py -3 tool/hand_fixed.py changed` lists the
+  drawings that differ from git HEAD and are not on the list, with the add command to paste
+  (it also shows what a cutter wrote: add only those fixed by hand); `list` shows the list.
+- **The list:** `assets/art/hand_fixed.txt`, one path per line, `#` for comments; not
+  bundled (pubspec lists only the folders). The cutters' shared save hook (`save_png` of
+  `tool/cut_sheets_extra.py`, through which `tool/cut_sheets.py` and every round write),
+  `tool/normalise_art.py run` (keeps the file and its line of `sizes.json`; in a trial
+  elsewhere it copies the file as it is) and `tool/pixel_pass.py run` skip a listed file and
+  print "kept as it is (fixed by hand)". Only the real `assets/art` is protected: a scratch
+  cut under `output/` is not. To cut a listed drawing again from its sheet, take its line
+  out first. The older hand edits (the reeds, the fallen tree, 2026-12-03 and -04) stay in
+  `HAND_EDITED` of `tool/cut_sheets_extra.py`.
+- **A rerun of `tool/normalise_art.py run` on the normalised tree** (found while testing the
+  list, 2026-12-05): it stopped in `png_bytes` (`IndexError`) on the files of the first run,
+  which are stored indexed. Fixed the same day so that a rerun leaves them alone: `png_bytes`
+  reads any mode as RGBA; a file that the source's `sizes.json` lists at its own resolution,
+  at the size listed, keeps its bytes and its manifest line (shrinking it again would take 80
+  a square for 128); a lossless file (ui/, `KEEP`) keeps its bytes unless re-encoding saves 1 %.
+  Trial `--src assets/art --dst output/normalise_rerun_check/art`: of 1034 files, every board,
+  face, figure, find, floor and look byte for byte the same; 32 differ, all `ui/` drawings cut
+  after the first run and never compressed (the 28 bold icons, four Christmas place tops),
+  now 13 % smaller with the same visible pixels (only the colour under fully transparent
+  pixels zeroed); `check`: 1028 files, 0 wrong. Not run on `assets/art` itself.
+
+### 12.51 The corner bench and the long bench drawn again, slim (problems 98 and 99, 2026-12-05)
+
+**Asked** (owner, 2026-12-05): problem 98 (`input/problem98.jpeg`, the corner bench in a
+Sports Hall, columns 5-6, rows 3-4), "The bench is too big, and we should perhaps regenerate
+it"; problem 99 (`input/problem99.jpeg`, the standing long bench at column 3, rows 3 to 5),
+"this other bench also appears too big and we should regenerate it".
+
+**What is wrong** (the screenshots and the drawings in use, looked at the same day):
+
+- **Corner bench** (`wide/corner_bench_*`, from `objects_long_11`): each arm fills its
+  square edge to edge and the back stands as tall as a wardrobe, so the L is a solid block
+  of three squares with no floor showing; at game size it reads as a cupboard. In the two
+  drawings with a top quarter empty (`ne`, `nw`) the back runs along ONE outer side only
+  and the bottom outer side is a front face with legs: the seats face out of the L. Since
+  the same day the generator puts at least one of the L's two outer sides along a wall
+  (GEN-079, `cornerBackKinds` in `lib/data/settings.dart`, ruled "One back on a wall"), so
+  the back belongs on BOTH outer sides, the seat inside, facing the empty quarter.
+- **Long bench** (`wide/long_bench_*`, from `objects_long_fine_3`): lying it is a whole
+  square deep (stored 138 x 46, 3:1), standing a whole square wide; in problem 99 it fills
+  column 3 like a door or a table top.
+
+**Asked for** (`tool/sprite_prompts_round13.py`, joined at the end of
+`tool/sprite_prompts_round12.py`, so it is also in `output/prompts/all_art_prompts.txt` when
+`tool/write_sprite_prompts.py` runs; the two prompts alone, ready to paste, are in
+`output/prompts_1205/bench_prompts.txt`, one file per sheet beside it):
+
+| Save as (in `sprites/`) | Grid | What | Cut over |
+|---|---|---|---|
+| `objects_corner_bench_slim.png` | 4 x 2, 16:9, white | the corner bench slim: each arm half a square deep, backrest included; the backrest along both OUTER edges, the seat inside facing the empty quarter; inside the L an empty square one and a half squares wide; honey wood, then teal with a striped cushion; cells in the order ne, nw, se, sw | `wide/corner_bench_ne1 ... sw2` and `corner_bench.png` |
+| `objects_long_bench_slim.png` | 2 x 2, 1:1, white | the long bench slim: six times as long as deep, lying (backrest along the top) and standing (backrest along the right); pale honey wood, then dark walnut with a red cushion | `wide/long_bench_h1`, `_v1`, `_h2`, `_v2` and `long_bench.png` |
+
+Both keep the woods and colours in use and ask for the view of the corner sofa
+(`objects_long_8`), the model of an L with its back along both outer sides. The long
+bench's second look stays the walnut with a red cushion, the drawing in use since
+`objects_long_fine_3`. The second drawing has not been the green iron park bench since
+12.22; `FirstOnly.indoor` in `lib/data/settings.dart` says so since the same day and is kept
+until the slim drawings come (whether it is still needed then: TODO 249).
+
+**The cut** (`cut_all` of `tool/sprite_prompts_round13.py`, called last from `cut_all` of
+`tool/cut_sheets_round10.py`, so after the long sheets that wrote the old drawings): a sheet
+not in `sprites/` is skipped (0 cut). Cells from lines near an even split (`even`: a
+backrest is a long straight dark line), stray specks and a ground shadow removed; a corner
+piece fitted into 2 x 2 squares, a long one into 3 x 1 or 1 x 3, never stretched, stored at
+its own resolution by the shared save hook. It warns when the empty quarter is drawn on
+(over 10 %), when the floor inside the L (1.5 x 1.5 squares) is drawn on over 15 %, and when
+a long bench is deeper than 0.65 of a square: it still cuts, the owner judges. The files
+replaced are kept once as `output/old/<name>_before_slim.png`. Tried on two made-up sheets
+in a scratch folder: 8 and 4 files, no warning. A drawing on `assets/art/hand_fixed.txt` is
+not written over (12.50).
+
+
+### 12.52 The hint's lightbulb, cut again from the owner's sheet (2026-12-05)
+
+**Asked** (owner, 2026-12-05): "please see new28/use_just_lightbulb_from_this.png from which
+please cut only the lightbulb". The sheet (`input/new28`, 1200 x 896) is every bold icon of
+12.48 drawn again, with the one cell to cut filled black. Its bulb has the rays filled cream
+and outlined, and a base under the glass; the bulb of `ui_icons_bold` in use had thin dark
+rays. Only that cell is cut; every other icon stays as 12.49 cut it.
+
+**The cut** (`cut_hint_bulb`, in `cut_all` of `tool/sprite_prompts_round13.py`, so after the
+bold icons): the owner's file copied to `sprites/ui_icon_hint_bulb.png`; the cell inside the
+white lines (sheet pixels 386-600 x 0-180); the black round the bulb made clear by a fill from
+the cell's rim over pixels no channel of which is above 6 (the outline is a dark brown, 8 to
+20, and stops the fill); made twice as large with the nearest pixel, since the sheet is half
+the size of `ui_icons_bold` and `icon_on_grid` looks for an art pixel of 8 to 11 sheet pixels;
+then read on its own art grid and stored as the bold icons are: 34 x 38 art pixels, set in a
+square, 4 times, 152 x 152 (`ui/icon_hint.png`). The first try without the doubling read two
+art pixels as one (15 x 16, blurred grey edges) and was not kept. Seen on the same day beside
+the bulb in use (`output/round_1205e/bulb_before_after.png`).
+
+### 12.53 The standing window seats moved onto their wall (2026-12-05)
+
+**Asked** (owner, 2026-12-05, problem 108, ruling on the window seat): "make sure the object is
+placed exactly where it is supposed to be, i.e. directly on the edge and on a wall from the
+interior towards the outside". The generator sets a window seat's window on an outer wall
+(GEN-080) and the view mirrors a standing one towards it (APP-UX-016). Measured the same day,
+the lying drawings (`wide/window_seat_h1`, `_h2`, 160 x 80) leave 1 pixel above the window, but
+the standing ones (`_v1`, `_v2`, 80 x 160) left 7 and 6 pixels of floor between the square's
+edge and the window, a strip seen between the seat and the wall.
+
+**Fixed by hand**: both standing drawings moved left by 6 and 5 pixels, so the window starts 1
+pixel from the edge as the lying ones do; nothing else changed, the size is the same. The
+drawings before are kept as `output/old/window_seat_v1_before_flush.png` and `_v2_`; both files
+are on `assets/art/hand_fixed.txt` (12.50), so no cutter writes over them.
+
+### 12.54 The benches, second try cut, a third asked (2026-12-06)
+
+**The second try** (owner, 2026-12-06, `input/new29`: `Create_pixel_art_corner_bench_...png`,
+2752 x 1536, and `Pixel_art_long_wooden_bench_...png`, 2048 x 2048, both on a transparent
+background) was copied to `sprites/objects_corner_bench_slim.png` and
+`objects_long_bench_slim.png` and cut the same day by `cut_corner` and `cut_long` alone (12.51):
+8 + 4 files over the drawings in use, those kept as `output/old/<name>_before_slim.png`. The
+cutter warned that every corner bench draws on 26 % to 40 % of the floor inside the L (15 %
+allowed) and that the lying long bench is 0.82 of a square deep. Seen on a square grid
+(`output/round_1206/benches_old_new.png`): all slimmer; the teal corner benches and the
+wooden se1 and sw1 have the backrest along both outer edges, but the wooden ne1 and nw1 have
+it along the side only, with a seat front and legs along the bottom; the standing long bench
+is 0.62 deep, the lying one hardly slimmer than before. Shown the two points
+(`explain_corner_bench.png`, `explain_long_bench.png`), the owner: "Redo the whole benches.
+Make them slightly more narrow" and "Redo everything".
+
+**The third try** (`tool/sprite_prompts_round13.py`, sheets `objects_corner_bench_slim2` and
+`objects_long_bench_slim2`, prompts in `output/prompts_1206/bench_prompts.txt` and first in
+`output/prompts/all_art_prompts.txt`): the second-try sheets attached first as the look; every
+arm and the long bench two fifths of a square deep (a fifth narrower than asked before); the
+backrest along both outer edges in all eight corner drawings, the bottom edge a backrest seen
+from behind where the top quarter is empty; the lying bench as thin as the standing one. The
+cutter warns above 0.5 of a square deep (0.65 until then). Until the third sheets come, the
+second-try drawings stay in the game (slimmer than the first, if not yet right).
+
+### 12.55 The benches, third try (2026-12-06, input/new30)
+
+The third try came the same day: `unnamed.png` (1376 x 768, the corner bench) and
+`Pixel_art_long_bench_drawings_...png` (2048 x 2048), both transparent, copied to
+`sprites/objects_corner_bench_slim2.png` and `objects_long_bench_slim2.png` and cut by
+`cut_corner` and `cut_long` over the second try. Seen on a square grid
+(`output/round_1206/benches_third_try.png`): **the eight corner benches are right**: slim, the
+backrest along both outer edges in all eight (the wooden ne1 and nw1 now show a backrest from
+behind along the bottom). **The long benches are still deep**: 0.75 to 0.79 of a square lying,
+0.68 to 0.69 standing (the cutter's warnings), where two fifths were asked. Owner: "Keep, draw
+it thinner": the drawings stay, and the game draws the long bench squeezed across to 0.45 of a
+square, its length unchanged (`drawnDepth`, `lib/widgets/case_grid.dart`; APP-UX-013); seen in
+`output/round_1206/facing_long_bench.png`. No further bench sheets are asked (TODO 249).

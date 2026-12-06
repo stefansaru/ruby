@@ -351,7 +351,9 @@ const List<SettingDef> catPlaces = <SettingDef>[
     'Rooftops',
     <String>['Roofs', 'Street'],
     <AreaSpec>[
-      AreaSpec('Fire Escape', 'bfegh', indoor: false, grid: 0),
+      // The Fire Escape until problem 108 (owner, 2026-12-05: "Balcony
+      // everywhere"); the same objects and the same metal floor.
+      AreaSpec('Balcony', 'bfegh', indoor: false, grid: 0),
       AreaSpec('Attic', 'ijlmnko', grid: 0),
       AreaSpec('Alley', 'pjqregk', indoor: false, grid: 1),
       // A long table in place of the museum display case (owner,
@@ -548,7 +550,8 @@ const Map<String, String> catFloorOfArea = <String, String>{
   'Canal': 'water',
   'Cafe Room': 'wood',
   'Reading Nook': 'carpet',
-  'Fire Escape': 'metal',
+  // The Fire Escape's floor until problem 108 (2026-12-05).
+  'Balcony': 'metal',
   'Alley': 'cobble',
   'Back Yard': 'concrete',
   'Nap Room': 'carpet',

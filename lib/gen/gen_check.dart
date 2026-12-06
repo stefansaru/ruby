@@ -40,6 +40,8 @@ String? checkShipped(String text, Tier tier) {
       misshapenObject(c) ??
       bareRoom(c) ??
       looseMount(c) ??
+      looseBack(c) ??
+      looseWindowSeat(c) ??
       dryPier(c) ??
       looseBridge(c) ??
       shutOutdoors(c) ??
@@ -567,6 +569,66 @@ String? looseMount(CaseDef c) {
     if (mountEndOf(c, group) == null) {
       return 'the ${kind.name} at ${c.cellLabel(first.index)} has no end '
           'on the edge of the ${c.areas[first.area].name}, or both';
+    }
+  }
+  return null;
+}
+
+/// Null when every cornered object of [c] with a back ([cornerBackKinds],
+/// GEN-079: a corner bench) has at least one of its two backs along its
+/// area's edge, otherwise the first that has not.
+String? looseBack(CaseDef c) {
+  for (final group in objectsOf(c)) {
+    final first = c.cells[group.first];
+    final kind = c.kinds[first.kind];
+    if (!cornerBackKinds.contains(kind.name)) continue;
+    final grid = c.grids[first.grid];
+    final onEdge = cornerBackOnEdge(
+      <(int, int)>[for (final x in group) (c.cells[x].row, c.cells[x].col)],
+      (int r, int k) {
+        if (r < 0 || k < 0 || r >= grid.rows || k >= grid.cols) return false;
+        final at = grid.cellAt[r][k];
+        return at >= 0 && c.cells[at].area == first.area;
+      },
+    );
+    if (!onEdge) {
+      return 'the ${kind.name} at ${c.cellLabel(first.index)} has no back '
+          'along the edge of the ${c.areas[first.area].name}';
+    }
+  }
+  return null;
+}
+
+/// Null when every window seat of [c] ([windowSeatKinds], GEN-080) stands
+/// in a room indoors with its window on an outer wall of that room
+/// ([windowWall]): above it lying across, left or right of it standing;
+/// otherwise what is wrong with the first that does not. Beyond an outer
+/// wall is the grid's outline or a room outdoors. A room of no known place
+/// counts as indoors.
+String? looseWindowSeat(CaseDef c) {
+  final setting = findSetting(c.setting);
+  final specs = setting == null
+      ? List<AreaSpec?>.filled(c.areas.length, null)
+      : _specsOf(c, setting);
+  bool indoor(int area) => specs[area]?.indoor ?? true;
+  for (final group in objectsOf(c)) {
+    final first = c.cells[group.first];
+    final kind = c.kinds[first.kind].name;
+    if (!windowSeatKinds.contains(kind)) continue;
+    final where = 'the $kind at ${c.cellLabel(first.index)}';
+    final room = c.areas[first.area].name;
+    if (!indoor(first.area)) return '$where is in the $room, outdoors';
+    final grid = c.grids[first.grid];
+    final wall = windowWall(
+      <(int, int)>[for (final x in group) (c.cells[x].row, c.cells[x].col)],
+      (int r, int k) {
+        if (r < 0 || k < 0 || r >= grid.rows || k >= grid.cols) return true;
+        final at = grid.cellAt[r][k];
+        return at < 0 || !indoor(c.cells[at].area);
+      },
+    );
+    if (wall == null) {
+      return '$where has no outer wall of the $room for its window';
     }
   }
   return null;

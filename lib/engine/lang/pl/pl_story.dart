@@ -7,7 +7,6 @@ import '../../atoms.dart';
 import '../../clue.dart';
 import '../../logic_solver.dart';
 import '../../model.dart';
-import '../../objects.dart';
 import '../../story.dart';
 import '../../wrong_square.dart';
 import '../base.dart';
@@ -76,7 +75,7 @@ mixin PlStory on WordingBase, PlNames {
   /// holu. Cora znalazła myszkę.") "Jedyny" agrees with the finder.
   @override
   String solvedLine(CaseDef c, List<int> pos, Mode mode) {
-    // "**Dana** znalazła kotka w **sypialni**, na łóżku." (GEN-075; agent
+    // "**Dana** znalazła kotka na łóżku w **sypialni**." (GEN-075; agent
     // draft of the owner's English of 2026-12-05, TODO 142). Until that
     // day "**Cora** była jedyną kotką ... z myszką. Cora ją znalazła."
     final who = c.people[c.answerIn(pos)];
@@ -85,59 +84,67 @@ mixin PlStory on WordingBase, PlNames {
     final find = findOf(c, mode);
     var on = '';
     final loc = at.kind < 0 ? null : objectOf(c, at.kind).loc;
+    // The object first, where the thing lay: "zabrała rubin z krzesła w
+    // kuchni" (owner, 2026-12-06 (review walkthrough); until then "w
+    // kuchni, na krześle").
     if (loc != null) {
-      final inside = isVehicle(c, at.kind)
-          ? insideVehicle(c, at.kind, mode)
-          : objectOf(c, at.kind).prep == 'w';
-      on = ', ${inside ? 'w' : 'na'} $loc';
+      // [onPrep] knows the vehicles and the toboggan's own "na" (owner,
+      // 2026-12-06 (review walkthrough), GEN-078 exception for Polish).
+      final inside = onPrep(c, at.kind, mode) == 'w';
+      final gen = objectOf(c, at.kind).gen;
+      on = find.did == 'took'
+          ? '${zPrep(gen)} $gen '
+          : '${inside ? 'w' : 'na'} $loc ';
     }
     return plTie(
       '**${personName(who)}** ${findDid(find, g)} ${findNoun(find).acc} '
-      '${inArea(c, at.area)}$on.',
+      '$on${inArea(c, at.area)}.',
     );
   }
 
   @override
   List<String> howToPlay(Mode mode) {
+    // "chyba że w danej sprawie", not "chyba że sprawa mówi, że"; no "to
+    // ona to"; at Christmas "postać", as everywhere else (TODO 145).
+    // ChatGPT + Gemini review, 2026-12-06 (the words: Gemini).
+    // "osoba", not "podejrzany"; "Nigdy dwie ..."; the find "nie ma
+    // własnego zeznania" (owner, 2026-12-06 (review walkthrough)).
     final (who, never, last, answer) = switch (mode) {
       // The owner's English of 2026-12-02 (agent's draft, TODO 142).
       Mode.detective => (
-        'każdego podejrzanego',
-        'nigdy dwóch',
-        'o tym, co **skradziono**',
-        'Jedyna osoba w tym samym obszarze to **złodziej**: to ona to '
-            'zabrała.',
+        'każdą osobę',
+        'Nigdy dwie osoby',
+        'To, co **skradziono**, nie ma własnego zeznania: szukaj tego',
+        'Jedyna osoba w tym samym obszarze to **złodziej**: ona to zabrała.',
       ),
       Mode.cat => (
         'każdego kota',
-        'nigdy dwa',
-        'o **myszce** ani o tym, co jeszcze ukryto lub zgubiono',
-        'Jedyny kot w tym samym obszarze to ten, który to **znalazł**.',
+        'Nigdy dwa koty',
+        '**Myszka**, czy inna ukryta lub zagubiona rzecz, nie ma własnego '
+            'zeznania: szukaj jej',
+        'Jedyny kot w tym samym obszarze ją **znalazł**.',
       ),
       Mode.christmas => (
-        'każdego z przyjaciół',
-        'nigdy dwóch',
-        'o tym, co się **zgubiło**',
-        'Jedyny z przyjaciół w tym samym obszarze to ten, kto to '
-            '**znalazł**.',
+        'każdą postać',
+        'Nigdy dwie postacie',
+        'To, co się **zgubiło**, nie ma własnego zeznania: szukaj tego',
+        'Jedyna postać w tym samym obszarze **znalazła** zgubę.',
       ),
     };
     final speaker = switch (mode) {
-      Mode.detective => 'Każdy podejrzany',
-      Mode.cat => 'Każdy kot',
-      Mode.christmas => 'Każdy z przyjaciół',
+      Mode.detective => 'Każda osoba mówi, gdzie była',
+      Mode.cat => 'Każdy kot mówi, gdzie był',
+      Mode.christmas => 'Każda postać mówi, gdzie była',
     };
     final read =
-        '**Czytaj.** $speaker mówi, gdzie był. Każde zeznanie jest '
-        'prawdziwe, chyba że sprawa mówi, że jedno jest fałszywe.';
+        '**Czytaj.** $speaker. Każde zeznanie jest prawdziwe, chyba że w '
+        'danej sprawie jedno jest fałszywe.';
     final place =
-        '**Ustawiaj.** Postaw $who na polu. W każdym rzędzie i w każdej '
-        'kolumnie jest **jeden**, $never. Ciemny obiekt blokuje swoje pole; '
-        '${mode == Mode.cat ? 'na jasnym kot może być. Koty nie wchodzą '
+        '**Ustawiaj.** Postaw $who na polu. **$never** w jednym rzędzie ani '
+        'w jednej kolumnie. Ciemny obiekt blokuje swoje pole; '
+        '${mode == Mode.cat ? 'na jasnym może być kot. Koty nie wchodzą '
                   'do wody.' : 'na jasnym można stanąć.'}';
-    final find =
-        '**Szukaj.** Nikt nic nie mówi $last: szukaj tego na polu, które '
-        'zostało. $answer';
+    final find = '**Szukaj.** $last na polu, które zostało. $answer';
     return <String>[read, place, find];
   }
 }
@@ -236,7 +243,10 @@ mixin PlHints on WordingBase, PlNames, PlStatements, PlStory {
         return switch (why.clash!) {
           Clash.row => '$head: $both są w rzędzie $n.',
           Clash.column => '$head: $both są w kolumnie $n.',
-          Clash.touch => '$head: $both stykają się.',
+          // "Next to" is "sąsiadować", as the rule says; squares touch,
+          // pieces do not (ChatGPT + Gemini review, 2026-12-06; the words:
+          // Gemini).
+          Clash.touch => '$head: $both sąsiadują ze sobą.',
         };
       case WrongReason.walk:
     }
@@ -259,8 +269,12 @@ mixin PlHints on WordingBase, PlNames, PlStatements, PlStory {
     bool holds,
     Mode mode,
   ) => plTie(
-    '**${capital(square(c, cell))}**: ${squareIs(c, test, neg: !holds)}, '
-    'więc ${piece(c, person, mode)} nie może tam być.',
+    // With its links, as in English (ChatGPT + Gemini review, 2026-12-06).
+    finish(
+      '**${capital(square(c, cell))}**: '
+      '${squareIs(c, test, neg: !holds, links: true)}, '
+      'więc ${piece(c, person, mode)} nie może tam być.',
+    ),
   );
 
   /// "**Kolumna 5, rząd 2**: na tym polu jest ..., a być **na** czymś to
@@ -292,12 +306,13 @@ mixin PlHints on WordingBase, PlNames, PlStatements, PlStory {
       final find = findOf(c, mode);
       // "W obszarze rubinu", not "w tym obszarze": said also when the area
       // is not yet one the grid can light (2026-12-02, TODO 186).
+      // Two sentences, without "w obszarze rubinu jest rubin" (ChatGPT +
+      // Gemini (second opinion), 2026-12-06).
       final noun = findNoun(find);
       final one = oneOf(folkOf(c, mode));
-      final are = noun.g == G.pn || noun.g == G.pv ? 'są' : 'jest';
       return 'Tylko ${one.jeden} ${one.one} ${findDid(find, one.g)} '
-          '${noun.acc}, więc w ${term('area', 'obszarze')} ${noun.gen} $are '
-          '${noun.nom} i dokładnie **${one.jeden}** ${one.one}.';
+          '${noun.acc}. W tym samym ${term('area', 'obszarze')} co '
+          '${noun.nom} jest więc dokładnie **${one.jeden}** ${one.one}.';
     }
     // A rule that keeps people out of areas says itself (GEN-071).
     if (barredOfIndex(index) >= 0) {
@@ -312,9 +327,11 @@ mixin PlHints on WordingBase, PlNames, PlStatements, PlStory {
       final whose = speaker == null
           ? 'kogoś'
           : piece(c, speaker, mode, kase: Case.gen);
-      return 'Fałszywe jest zeznanie $whose: $text';
+      return 'Fałszywe jest zeznanie $whose: ${downFirst(text)}';
     }
-    if (speaker == null) return 'Zeznanie o wszystkich: $text';
+    // Small after the colon, as below (Gemini review + agent, 2026-12-06):
+    // a statement about everyone opens with no name either.
+    if (speaker == null) return 'Zeznanie o wszystkich: ${downFirst(text)}';
     // "Zeznanie Carla: był obok stołu." (Polish reader, 2026-12-03; until
     // then "Carl powiedział: Był obok stołu."). A statement with a
     // speaker never opens with a name, so the small letter is safe.
@@ -418,9 +435,12 @@ mixin PlHints on WordingBase, PlNames, PlStatements, PlStory {
           return '$who zajmują $lines$where, więc nikt inny nie może tam '
               'być.';
         }
-        return 'Kilka ${oneOf(folkOf(c, mode)).many} może być tylko w tylu '
-            'rzędach lub kolumnach, ile ich jest, więc nikt inny nie może '
-            'być w tych liniach.';
+        // The shared set spelled out, without "ile ich jest" and "linie"
+        // (ChatGPT + Gemini (second opinion), 2026-12-06).
+        final many = oneOf(folkOf(c, mode)).many;
+        return 'Jeśli dla kilku $many zostało razem tyle rzędów, ile jest '
+            'tych $many, nikt inny nie może być w tych rzędach. Tak samo jest '
+            'z kolumnami.';
       case Technique.whatIf:
         // The square tried and what goes wrong there (2026-12-02, TODO 186).
         final dead = s.deadEnd;
@@ -432,9 +452,11 @@ mixin PlHints on WordingBase, PlNames, PlStatements, PlStory {
               'więc $who nie '
               '${jestOf(c, p, mode) == 'są' ? 'mogą' : 'może'} tam być.';
         }
+        // A square fits or not; a statement is true (ChatGPT + Gemini
+        // review, 2026-12-06; the words: Gemini).
         return 'Jedno z pól dla '
             '${p == null ? 'kogoś' : piece(c, p, mode, kase: Case.gen)} '
-            'nie może być prawdziwe, więc odpada.';
+            'nie może pasować, więc odpada.';
       case Technique.liarSplit:
         return 'Dokładnie jedno zeznanie jest fałszywe: sprawdź każde po '
             'kolei, jakby to ono było kłamstwem.';

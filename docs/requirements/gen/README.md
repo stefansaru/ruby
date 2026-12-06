@@ -95,3 +95,5 @@ Conventions:
 | [GEN-076](GEN-076.md) | An area named after a plant drawn in it reads as its garden |
 | [GEN-077](GEN-077.md) | People sit only at the back of a tractor; a cat is on either square |
 | [GEN-078](GEN-078.md) | A person is in a vehicle and a cat on it; the card of an object speaks of the mode in play |
+| [GEN-079](GEN-079.md) | A corner bench has one back against its area's edge |
+| [GEN-080](GEN-080.md) | A window seat has its window on an outer wall |

@@ -151,7 +151,9 @@ class Names {
             'Tulip Beds' => 'Tulip Garden',
             'Pines' => 'Evergreens',
             'Boat House' => 'Shed',
-            'Open Ice' => 'Lake',
+            // Problem 108 review (owner, 2026-12-06): Open Ice says itself;
+            // the Flower Rows are the paths between the flowers.
+            'Flower Rows' => 'Flower Paths',
             'Rose Garden' => 'Garden',
             'Kiosk Corner' => 'Pavement',
             'Pine Forest' => 'Woods',
@@ -198,7 +200,10 @@ class Names {
             'bank teller counter' => "cashier's desk",
             'shop counter' => 'cash desk',
             'flower stall' => 'bouquet stall',
-            'coffee bar' => 'espresso bar',
+            // The English names to match the drawings (owner, 2026-12-06).
+            'coffee bar' => 'espresso counter',
+            'mat' => 'gym mat',
+            'lamp' => 'street lamp',
             'coffee sacks' => 'bean sacks',
             'chocolate fountain' => 'cocoa fountain',
             'toy counter' => 'teddy counter',
@@ -207,6 +212,8 @@ class Names {
             'camp chair' => 'folding seat',
             'sweet jar shelf' => 'sweet jar rack',
             'ski lift' => 'chairlift',
+            // A clock on a post (owner, 2026-12-05, problem 103).
+            'clock' => 'street clock',
             _ => name,
           };
           if (t[2] == 'sit') sit.add(t[1]);

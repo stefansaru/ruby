@@ -57,7 +57,9 @@ const Map<String, Thing> plObjects = <String, Thing>{
     'na',
     'szerokiej biblioteczce',
   ),
-  'hedge': Thing(G.m, 'żywopłot', 'żywopłotu', 'żywopłot'),
+  // Its own "on" form, not "na tym obiekcie" on its card (ChatGPT + Gemini
+  // review, 2026-12-06).
+  'hedge': Thing(G.m, 'żywopłot', 'żywopłotu', 'żywopłot', 'na', 'żywopłocie'),
   'corner sofa': Thing(
     G.m,
     'narożnik',
@@ -93,7 +95,16 @@ const Map<String, Thing> plObjects = <String, Thing>{
     'na',
     'długim dywanie',
   ),
-  'picnic blanket': Thing(G.m, 'koc', 'koca', 'koc', 'na', 'kocu'),
+  // ChatGPT + Gemini (second opinion), 2026-12-06: a picnic blanket, not
+  // any blanket (until then "koc").
+  'picnic blanket': Thing(
+    G.m,
+    'koc piknikowy',
+    'koca piknikowego',
+    'koc piknikowy',
+    'na',
+    'kocu piknikowym',
+  ),
   'log pile': Thing(
     G.m,
     'stos drewna',
@@ -130,13 +141,30 @@ const Map<String, Thing> plObjects = <String, Thing>{
   'paint pot': Thing(G.f, 'puszka farby', 'puszki farby', 'puszkę farby'),
   'towel': Thing(G.m, 'ręcznik', 'ręcznika', 'ręcznik', 'na', 'ręczniku'),
   'boat': Thing(G.f, 'łódka', 'łódki', 'łódkę', 'w', 'łódce'),
-  'sunbed': Thing(G.m, 'leżak', 'leżaka', 'leżak', 'na', 'leżaku'),
+  // The flat lounger; the striped folding deckchair is the "leżak" (owner's
+  // ruling of 2026-12-06 on the name review: the two names were the other
+  // way round until then).
+  'sunbed': Thing(
+    G.f,
+    'leżanka plażowa',
+    'leżanki plażowej',
+    'leżankę plażową',
+    'na',
+    'leżance plażowej',
+  ),
   'umbrella': Thing(G.m, 'parasol', 'parasola', 'parasol'),
   'palm': Thing(G.f, 'palma', 'palmy', 'palmę'),
   'rock': Thing(G.m, 'kamień', 'kamienia', 'kamień', 'na', 'kamieniu'),
   'canoe': Thing(G.m, 'kajak', 'kajaka', 'kajak', 'w', 'kajaku'),
   'raft': Thing(G.f, 'tratwa', 'tratwy', 'tratwę', 'na', 'tratwie'),
-  'volleyball net': Thing(G.f, 'siatka', 'siatki', 'siatkę'),
+  // "siatka" alone is also a shopping bag or a fence (ChatGPT + Gemini
+  // (second opinion), 2026-12-06; until then "siatka").
+  'volleyball net': Thing(
+    G.f,
+    'siatka do siatkówki',
+    'siatki do siatkówki',
+    'siatkę do siatkówki',
+  ),
   'surfboard': Thing(
     G.f,
     'deska surfingowa',
@@ -145,15 +173,17 @@ const Map<String, Thing> plObjects = <String, Thing>{
     'na',
     'desce surfingowej',
   ),
+  // ChatGPT + Gemini (second opinion), 2026-12-06: an air mattress and a
+  // beach ball, not any mattress or ball (until then "materac", "piłka").
   'air mattress': Thing(
     G.m,
-    'materac',
-    'materaca',
-    'materac',
+    'dmuchany materac',
+    'dmuchanego materaca',
+    'dmuchany materac',
     'na',
-    'materacu',
+    'dmuchanym materacu',
   ),
-  'beach ball': Thing(G.f, 'piłka', 'piłki', 'piłkę'),
+  'beach ball': Thing(G.f, 'piłka plażowa', 'piłki plażowej', 'piłkę plażową'),
   'swim ring': Thing(
     G.n,
     'dmuchane koło',
@@ -181,12 +211,16 @@ const Map<String, Thing> plObjects = <String, Thing>{
     'powalonym drzewie',
   ),
   // One clump of reeds is one object: a singular in Polish.
-  'reeds': Thing(G.f, 'trzcina', 'trzciny', 'trzcinę'),
+  // Its own "on" form, one stands "w trzcinie" (ChatGPT + Gemini review,
+  // 2026-12-06; the preposition: Gemini).
+  'reeds': Thing(G.f, 'trzcina', 'trzciny', 'trzcinę', 'w', 'trzcinie'),
   'pine tree': Thing(G.f, 'sosna', 'sosny', 'sosnę'),
   'duck': Thing(G.f, 'kaczka', 'kaczki', 'kaczkę'),
   'campfire': Thing(G.n, 'ognisko', 'ogniska', 'ognisko'),
   'bench': Thing(G.f, 'ławka', 'ławki', 'ławkę', 'na', 'ławce'),
-  'lamp': Thing(G.f, 'lampa', 'lampy', 'lampę'),
+  // A lamp post, as English "street lamp" (2026-12-06); "latarnia" is the
+  // lantern's name, so "lampa uliczna", as "zegar uliczny".
+  'lamp': Thing(G.f, 'lampa uliczna', 'lampy ulicznej', 'lampę uliczną'),
   'display case': Thing(G.f, 'gablota', 'gabloty', 'gablotę'),
   'service counter': Thing(
     G.n,
@@ -321,8 +355,8 @@ const Map<String, Thing> plObjects = <String, Thing>{
   ),
   // The kinds DATA put in the packs on the evening of 2026-12-03 (the
   // train's own objects, problems 52 and 60; a reception desk, a feed
-  // bin, a toboggan): agent drafts (TODO 142). "Tobogan", not "sanki",
-  // which is the sledge of the same snowy places.
+  // bin, a toboggan): agent drafts (TODO 142). The toboggan was "tobogan"
+  // until 2026-12-06 (now "drewniane sanki", below).
   'bunk berth': Thing(
     G.n,
     'łóżko piętrowe',
@@ -369,13 +403,15 @@ const Map<String, Thing> plObjects = <String, Thing>{
     'na',
     'ladzie z pralinkami',
   ),
+  // A counter with the espresso machine on it, two squares long, not
+  // the machine alone ("ekspres do kawy" until problem 108, 2026-12-05).
   'coffee bar': Thing(
-    G.m,
-    'ekspres do kawy',
-    'ekspresu do kawy',
-    'ekspres do kawy',
+    G.f,
+    'lada z ekspresem',
+    'lady z ekspresem',
+    'ladę z ekspresem',
     'na',
-    'ekspresie do kawy',
+    'ladzie z ekspresem',
   ),
   'toy counter': Thing(
     G.f,
@@ -447,21 +483,25 @@ const Map<String, Thing> plObjects = <String, Thing>{
     'fontanny czekoladowej',
     'fontannę czekoladową',
   ),
+  // Short enough for its card's title (ChatGPT + Gemini review, 2026-12-06;
+  // "półka ze słojami cukierków" until then).
   'sweet jar shelf': Thing(
     G.f,
-    'półka ze słojami cukierków',
-    'półki ze słojami cukierków',
-    'półkę ze słojami cukierków',
+    'półka z cukierkami',
+    'półki z cukierkami',
+    'półkę z cukierkami',
     'na',
-    'półce ze słojami cukierków',
+    'półce z cukierkami',
   ),
+  // The sacks, as the English, not a pile of them (ChatGPT + Gemini (second
+  // opinion), 2026-12-06; until then "stos worków z kawą").
   'coffee sacks': Thing(
-    G.m,
-    'stos worków z kawą',
-    'stosu worków z kawą',
-    'stos worków z kawą',
+    G.pn,
+    'worki z kawą',
+    'worków z kawą',
+    'worki z kawą',
     'na',
-    'stosie worków z kawą',
+    'workach z kawą',
   ),
   'cake stand': Thing(
     G.f,
@@ -509,14 +549,9 @@ const Map<String, Thing> plObjects = <String, Thing>{
   ),
   'safe': Thing(G.m, 'sejf', 'sejfu', 'sejf', 'na', 'sejfie'),
   'ship wheel': Thing(G.n, 'koło sterowe', 'koła sterowego', 'koło sterowe'),
-  'deckchair': Thing(
-    G.m,
-    'fotel plażowy',
-    'fotela plażowego',
-    'fotel plażowy',
-    'na',
-    'fotelu plażowym',
-  ),
+  // The striped folding deckchair is what Polish calls a "leżak" (owner's
+  // ruling of 2026-12-06 on the name review; "fotel plażowy" until then).
+  'deckchair': Thing(G.m, 'leżak', 'leżaka', 'leżak', 'na', 'leżaku'),
   'camp chair': Thing(
     G.m,
     'fotel turystyczny',
@@ -581,7 +616,18 @@ const Map<String, Thing> plObjects = <String, Thing>{
     'skrzyni z paszą',
     'skrzynię z paszą',
   ),
-  'toboggan': Thing(G.m, 'tobogan', 'tobogana', 'tobogan', 'na', 'toboganie'),
+  // A wooden toboggan: a Polish child reads "tobogan" as a slide, and the
+  // Winter Park has the slide too (owner's ruling of 2026-12-06 on the
+  // name review). "drewniane sanki" holds the sledge's "sanki": the pair
+  // waits with the other alike pairs of GEN-069, as the review says.
+  'toboggan': Thing(
+    G.pn,
+    'drewniane sanki',
+    'drewnianych sanek',
+    'drewniane sanki',
+    'na',
+    'drewnianych sankach',
+  ),
   'bus': Thing(G.m, 'autobus', 'autobusu', 'autobus', 'w', 'autobusie'),
   'hay bale': Thing(
     G.f,
@@ -597,7 +643,16 @@ const Map<String, Thing> plObjects = <String, Thing>{
   'trough': Thing(G.n, 'koryto', 'koryta', 'koryto'),
   'wagon': Thing(G.m, 'wóz', 'wozu', 'wóz', 'na', 'wozie'),
   'desk': Thing(G.n, 'biurko', 'biurka', 'biurko', 'na', 'biurku'),
-  'mat': Thing(G.f, 'mata', 'maty', 'matę', 'na', 'macie'),
+  // A thick gym mat, English "gym mat" since 2026-12-06 (owner); "mata"
+  // alone is any mat.
+  'mat': Thing(
+    G.m,
+    'materac gimnastyczny',
+    'materaca gimnastycznego',
+    'materac gimnastyczny',
+    'na',
+    'materacu gimnastycznym',
+  ),
   'blackboard': Thing(G.f, 'tablica', 'tablicy', 'tablicę'),
   'seat': Thing(G.n, 'siedzenie', 'siedzenia', 'siedzenie', 'na', 'siedzeniu'),
   'trunk': Thing(G.m, 'kufer', 'kufra', 'kufer', 'na', 'kufrze'),
@@ -702,7 +757,9 @@ const Map<String, Thing> plObjects = <String, Thing>{
   'barrier': Thing(G.f, 'barierka', 'barierki', 'barierkę'),
   // Not "kosz": that is the bin.
   'basket': Thing(G.m, 'koszyk', 'koszyka', 'koszyk', 'w', 'koszyku'),
-  'clock': Thing(G.m, 'zegar', 'zegara', 'zegar'),
+  // The clock on a post, English "street clock" (owner's ruling of
+  // 2026-12-06 on the name review; "zegar" until then).
+  'clock': Thing(G.m, 'zegar uliczny', 'zegara ulicznego', 'zegar uliczny'),
   'planter': Thing(G.f, 'donica', 'donicy', 'donicę'),
   // Not "wyciąg": that is the area "Ski Lift".
   // Drawn as a chair lift (owner, 2026-12-04).
@@ -938,14 +995,16 @@ const Map<String, Noun> plLost = <String, Noun>{
     'dzwoneczkiem',
     'dzwoneczku',
   ),
+  // A mitten, not any glove (owner's ruling of 2026-12-06 on the name
+  // review; "rękawiczka" until then).
   'mitten': Noun(
     G.f,
-    'rękawiczka',
-    'rękawiczki',
-    'rękawiczce',
-    'rękawiczkę',
-    'rękawiczką',
-    'rękawiczce',
+    'rękawiczka z jednym palcem',
+    'rękawiczki z jednym palcem',
+    'rękawiczce z jednym palcem',
+    'rękawiczkę z jednym palcem',
+    'rękawiczką z jednym palcem',
+    'rękawiczce z jednym palcem',
   ),
   'candy_cane': Noun(
     G.f,
@@ -956,23 +1015,28 @@ const Map<String, Noun> plLost = <String, Noun>{
     'cukrową laską',
     'cukrowej lasce',
   ),
+  // "Kula śnieżna", the snow globe; "śnieżna kula" reads as a snowball
+  // (ChatGPT + Gemini review, 2026-12-06). The title word stays (titles are on
+  // no screen).
   'snow_globe': Noun(
     G.f,
-    'śnieżna kula',
-    'śnieżnej kuli',
-    'śnieżnej kuli',
-    'śnieżną kulę',
-    'śnieżną kulą',
-    'śnieżnej kuli',
+    'kula śnieżna',
+    'kuli śnieżnej',
+    'kuli śnieżnej',
+    'kulę śnieżną',
+    'kulą śnieżną',
+    'kuli śnieżnej',
   ),
+  // A Christmas stocking, not the cats' sock (ChatGPT + Gemini (second
+  // opinion), 2026-12-06; until then "skarpeta").
   'stocking': Noun(
     G.f,
-    'skarpeta',
-    'skarpety',
-    'skarpecie',
-    'skarpetę',
-    'skarpetą',
-    'skarpecie',
+    'świąteczna skarpeta',
+    'świątecznej skarpety',
+    'świątecznej skarpecie',
+    'świąteczną skarpetę',
+    'świąteczną skarpetą',
+    'świątecznej skarpecie',
   ),
   'wreath': Noun(
     G.m,

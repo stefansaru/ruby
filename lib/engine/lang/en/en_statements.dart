@@ -47,6 +47,11 @@ const Set<String> enOnAreas = <String>{
   // Problem 80 (2026-12-04): on the Pavement and on the Campsite; the
   // Ski Lift, now the Base Station, is an area one is "in".
   'Kiosk Corner', 'Tents',
+  // Problem 108 (owner, 2026-12-05): the Fire Escape became the Balcony,
+  // which one is "on", as in every other language ("pe balcon").
+  'Balcony',
+  // The Flower Paths (shown so since 2026-12-06, owner): on a path.
+  'Flower Rows',
 };
 
 /// The objects one is "in" and not "on": "She was in a **tree**" (owner,
@@ -462,36 +467,104 @@ mixin EnStatements on WordingBase, EnCommon {
     // in apa'"; "Cats don't go in the water." approved).
     // A cat may sit on furniture that blocks a person (GEN-073; owner,
     // 2026-12-05, approved).
-    if (mode == Mode.cat && c.climb.isNotEmpty) out.add(catsClimbRule());
-    if (mode == Mode.cat && c.areas.any((AreaDef a) => a.closed)) {
-      out.add("Cats don't go in the water.");
+    // Since 2026-12-05 (problem 102) it names the case's own objects.
+    if (mode == Mode.cat) {
+      final climb = catsClimbLine(c);
+      if (climb.isNotEmpty) out.add(climb);
     }
-    // Who is kept out of which areas (GEN-071; owner, 2026-12-05).
+    if (mode == Mode.cat && c.areas.any((AreaDef a) => a.closed)) {
+      out.add(catsWaterRule);
+    }
+    // Who is kept out of which areas (GEN-071; owner, 2026-12-05), named
+    // since problem 102; a rule that bars nothing here says nothing.
     for (final b in c.barred) {
-      out.add(barredRule(c, b, mode));
+      final line = barredRule(c, b, mode);
+      if (line.isNotEmpty) out.add(line);
     }
     return out;
   }
 
-  /// What the outdoors rule adds when it keeps its people off vehicles
-  /// too (owner, 2026-12-05, "Merged into the rule"): "or into vehicles".
-  String vehiclesTail(Barred rule) =>
-      rule.kinds.isEmpty ? '' : ' or into vehicles';
-
-  /// Approved by the owner on 2026-12-05 (GEN-071).
+  /// The cats' climbing line of [c] (GEN-073 as amended on 2026-12-05;
+  /// owner, problem 102, "List, or 'all but'", approved English).
   @override
-  String barredRule(CaseDef c, Barred rule, Mode mode) => switch (rule.rule) {
-    // With the vehicles too when the rule names them (owner, 2026-12-05,
-    // "Merged into the rule", approved).
-    BarredRule.animals =>
-      rule.kinds.isEmpty
-          ? 'Reindeer stay out of houses, shops and halls.'
-          : 'Reindeer stay out of houses, shops, halls and vehicles.',
-    BarredRule.outdoors => <String>[
-      for (final p in rule.people)
-        '${personName(c.people[p])} never goes indoors${vehiclesTail(rule)}.',
-    ].join(' '),
-  };
+  String catsClimbLine(CaseDef c) {
+    final line = climbLine(c);
+    if (line == null) return '';
+    final (form, kinds) = line;
+    String the(int k) => 'the ${objectName(c, k)}';
+    return switch (form) {
+      ClimbForm.every => 'Cats can sit on every object.',
+      ClimbForm.except =>
+        'Cats can sit on every object except '
+            '${the(kinds.single)}.',
+      // "on the crate and in the cardboard box" ([enInKinds]).
+      ClimbForm.list =>
+        'Cats can also sit '
+            '${places(<(String, String)>[for (final k in kinds) (objectPrep(c, k, Mode.cat), objectName(c, k))], 'and')}.',
+    };
+  }
+
+  /// The vehicles one rides on top of, "on" in the barred line where the
+  /// statements say "in" (owner's approved English of 2026-12-05, problem
+  /// 102: "never on the sleigh").
+  static const Set<String> onVehicles = <String>{'sleigh', 'toboggan'};
+
+  /// "in the Saddlery or the Shed", "on the Frozen Pond and in the
+  /// Paddock": each item a preposition and a name, the preposition said
+  /// again only when it changes (as the statements do).
+  String places(List<(String, String)> items, String joiner) {
+    String at(int i) => i == 0 || items[i].$1 != items[i - 1].$1
+        ? '${items[i].$1} the ${items[i].$2}'
+        : 'the ${items[i].$2}';
+    return joined(<String>[
+      for (var i = 0; i < items.length; i++) at(i),
+    ], joiner);
+  }
+
+  /// Approved by the owner on 2026-12-05 (GEN-071; problem 102, "Shorter
+  /// list"): the case's own areas, and the objects of the rule's kinds
+  /// (vehicles; for the reindeer seats too, problem 106). Until that day the
+  /// line was general ("Reindeer stay out of houses, shops and halls.",
+  /// "Frosty never goes indoors.").
+  @override
+  String barredRule(CaseDef c, Barred rule, Mode mode) {
+    final line = barredLine(c, rule);
+    if (line.isEmpty) return '';
+    final areas = <(String, String)>[
+      for (final a in line.areas) (areaPrep(c, a), areaName(c, a)),
+    ];
+    // The objects it keeps them off, each with its own word: "on the
+    // chair", "in the car", "on the sleigh" (problems 105 and 106).
+    final kinds = <(String, String)>[
+      for (final k in line.kinds)
+        (
+          onVehicles.contains(c.kinds[k].name)
+              ? 'on'
+              : objectPrep(c, k, Mode.christmas),
+          objectName(c, k),
+        ),
+    ];
+    final never = kinds.isEmpty ? '' : ', never ${places(kinds, 'or')}';
+    String say(String who, {required bool one}) {
+      if (areas.isEmpty) {
+        // Kept off objects only: "Reindeer never go on the chair."
+        return '$who never ${one ? 'goes' : 'go'} ${places(kinds, 'or')}.';
+      }
+      if (line.only) {
+        return '$who ${one ? 'stays' : 'stay'} only '
+            '${places(areas, 'and')}$never.';
+      }
+      return "$who ${one ? "doesn't" : "don't"} go "
+          '${places(areas, 'or')}$never.';
+    }
+
+    return switch (rule.rule) {
+      BarredRule.animals => say('Reindeer', one: false),
+      BarredRule.outdoors => <String>[
+        for (final p in rule.people) say(personName(c.people[p]), one: true),
+      ].join(' '),
+    };
+  }
 
   /// Approved by the owner on 2026-12-05 (GEN-071).
   @override

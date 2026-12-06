@@ -95,27 +95,49 @@ mixin PtUi on WordingBase, PtNames, PtCommon, PtStatements, PtStory, PtHints {
   @override
   List<(String, String)> modeRules(Mode mode) => switch (mode) {
     Mode.detective => <(String, String)>[
-      ('Uma pessoa em cada linha e em cada coluna.', 'person'),
+      // owner, 2026-12-06 (review walkthrough): never two, as a grid may have an empty column.
+      ('Nunca duas pessoas na mesma linha ou na mesma coluna.', 'person'),
       ('Ninguém fica sobre um móvel que ocupa um quadrado.', 'person'),
-      ('O ladrão era a única pessoa numa área com o rubi.', 'thing'),
+      // "em uma" in Brazil, "numa" in Portugal (ChatGPT + Gemini review,
+      // 2026-12-06).
+      (
+        'O ladrão era a única pessoa ${emUm(const ('área', 'f'))} área com '
+            'o rubi.',
+        'thing',
+      ),
     ],
     Mode.cat => <(String, String)>[
-      ('Um gato em cada linha e em cada coluna.', 'cat'),
+      // owner, 2026-12-06 (review walkthrough): never two, as a grid may have an empty column.
+      ('Nunca dois gatos na mesma linha ou na mesma coluna.', 'cat'),
       (catsClimbRule(), 'cat'),
-      ('Os gatos não entram na água.', 'cat'),
+      (catsWaterRule, 'cat'),
+      // "foi quem o achou", not the stiff "o achou" (Brazil) nor the
+      // Brazilian "o encontrou" (Portugal) (ChatGPT + Gemini review,
+      // 2026-12-06).
       (
-        'O gato sozinho numa área com o ${name(NameKind.find, 'mouse')} '
-            'o $achou.',
+        'O gato sozinho ${emUm(const ('área', 'f'))} área com o '
+            '${name(NameKind.find, 'mouse')} foi quem o $achou.',
         'mouse',
       ),
     ],
     Mode.christmas => <(String, String)>[
-      ('Um amigo em cada linha e em cada coluna.', 'friend'),
+      // owner, 2026-12-06 (review walkthrough): never two, as a grid may have an empty column.
+      ('Nunca dois amigos na mesma linha ou na mesma coluna.', 'friend'),
       ('As renas não entram em casas, lojas, salões nem veículos.', 'reindeer'),
-      ('Frosty nunca entra em lugares fechados nem em veículos.', 'frosty'),
-      ('O amigo sozinho numa área com a coisa perdida a $achou.', 'thing'),
+      (frostyRule, 'frosty'),
+      // As the cats' line (ChatGPT + Gemini review, 2026-12-06).
+      (
+        'O amigo sozinho ${emUm(const ('área', 'f'))} área com a coisa '
+            'perdida foi quem a $achou.',
+        'thing',
+      ),
     ],
   };
+
+  /// Frosty's line of the Christmas rules; Portugal names him with the
+  /// article (pt_pt.dart).
+  String get frostyRule =>
+      'Frosty nunca entra em lugares fechados nem em veículos.';
 
   /// The lines of an object's card in one story (GEN-078): agent draft of
   /// the owner's English of 2026-12-05 (TODO 142), the same in both
@@ -189,10 +211,12 @@ mixin PtUi on WordingBase, PtNames, PtCommon, PtStatements, PtStory, PtHints {
   String get aboutStudio =>
       'A Jini Solutions é um pequeno estúdio independente de aplicativos em '
       'Bucareste, Romênia.';
+  // ChatGPT + Gemini (second opinion), 2026-12-06: "se apoia nos ombros"
+  // read as a calque.
   @override
   String get licencesThanks =>
-      'Este jogo se apoia nos ombros do software de código aberto. '
-      'Agradecemos a todos que o criam e o mantêm.';
+      'Este jogo usa software de código aberto. Agradecemos a todas as '
+      'pessoas que desenvolvem e mantêm esse software.';
   @override
   String get licencesSearchHint => 'Pesquisar licenças';
   @override
@@ -212,8 +236,8 @@ mixin PtUi on WordingBase, PtNames, PtCommon, PtStatements, PtStory, PtHints {
   @override
   String get randomMaking => 'Criando um caso…';
   @override
-  String get randomMakingLong =>
-      'Criando um caso… isso pode levar alguns minutos';
+  // 42 letters, about 44 (ChatGPT + Gemini review, 2026-12-06).
+  String get randomMakingLong => 'Criando um caso… pode levar alguns minutos';
   @override
   String get randomCancel => 'Cancelar';
   @override
@@ -221,9 +245,19 @@ mixin PtUi on WordingBase, PtNames, PtCommon, PtStatements, PtStory, PtHints {
 
   @override
   String get noticeBlocked => 'Ninguém pode ficar aí.';
+  // A tap on a blocked square of a Cats case (owner, 2026-12-05,
+  // problem 97: "instead of 'Nobody can stand there' perhaps we should
+  // say something like 'No cats are there'"). Agent draft (TODO 142).
+  @override
+  String get noticeNoCat => 'Nenhum gato pode ir aí.';
+  // The water rule of a Cats case (GEN-070), also what a tap on the
+  // water says (owner, 2026-12-05, problem 97, "Say the rule").
+  @override
+  String get catsWaterRule => 'Os gatos não entram na água.';
+  // ChatGPT + Gemini review, 2026-12-06 ("estão colocados" read stiff).
   @override
   String get noticeMisfit =>
-      'Todos estão colocados, mas alguma coisa ainda não combina.';
+      'Todos já foram colocados, mas alguma coisa ainda não combina.';
   @override
   String get noticeSolved => 'Este caso está resolvido.';
   @override
@@ -273,9 +307,11 @@ mixin PtUi on WordingBase, PtNames, PtCommon, PtStatements, PtStory, PtHints {
   String get walkDone => 'Pronto';
   @override
   String get walkYourMove => 'Sua vez';
+  // ChatGPT + Gemini (second opinion), 2026-12-06: "de novo do início"
+  // said it twice.
   @override
   String get lessonLeaveAsk =>
-      'Sair da lição? Você vai começar de novo do início.';
+      'Sair da lição? Se voltar, você vai começar do início.';
   @override
   String get lessonLeave => 'Sair';
   @override
@@ -325,8 +361,10 @@ mixin PtUi on WordingBase, PtNames, PtCommon, PtStatements, PtStory, PtHints {
             _ => 'os $squares quadrados inteiros',
           };
     final nobody = mode == Mode.cat ? 'nenhum gato' : 'ninguém';
+    // "ali", as the "on" card and lesson 3, not the tap's "aí" (Gemini +
+    // ChatGPT (second opinion), 2026-12-06).
     return '${n != null && isPlural(n) ? 'Ocupam' : 'Ocupa'} $fills: '
-        '$nobody pode ficar aí.';
+        '$nobody pode ficar ali.';
   }
 
   @override
@@ -349,19 +387,28 @@ mixin PtUi on WordingBase, PtNames, PtCommon, PtStatements, PtStory, PtHints {
       return covers;
     }
     final on = '${contrair('em', artigo(n))} ${n.$1}';
+    // "do outro quadrado do sofá": the other square is the object's own,
+    // as English says ("the sofa's other square", "the adjacent sofa
+    // square"); and the two words in quotes, “ ” in Brazil, « » in
+    // Portugal (ChatGPT + Gemini review, 2026-12-06; "quadrado vizinho"
+    // until then, the word of the no-touching rule).
+    final one = squares == 2 && (most == null || most == 2);
+    final other =
+        '${one ? 'do outro quadrado' : 'dos outros quadrados'} '
+        '${contrair('de', artigo(n))} ${n.$1}';
     if (mode == Mode.cat) {
       // The owner's cat wording (2026-12-04, "Approve all"). Agent draft.
-      final other = squares == 2 && (most == null || most == 2)
-          ? 'do outro quadrado'
-          : 'dos outros quadrados';
       return '$covers Se um gato está ${emUm(const ('quadrado', 'm'))} '
-          'deles, está «$on», não «ao lado» $other.';
+          'deles, está ${aspas(on)}, não ${aspas('ao lado')} $other.';
     }
     // The meaning of the owner's English of 2026-12-01: on one of the
     // squares is "on" the object, not "beside" the square next to it.
     return '$covers Quem está ${emUm(const ('quadrado', 'm'))} deles conta '
-        'como estando $on, não ao lado do quadrado vizinho.';
+        'como estando ${aspas(on)}, não ${aspas('ao lado')} $other.';
   }
+
+  /// [s] in quotation marks: “ ” in Brazil, « » in Portugal (pt_pt.dart).
+  String aspas(String s) => '“$s”';
 
   @override
   Set<String> get sameAsEnglish => const <String>{

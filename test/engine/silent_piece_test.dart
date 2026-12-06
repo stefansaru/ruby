@@ -157,14 +157,13 @@ void main() {
       expect(
         plain(describeSolved(c, pos)),
         // GEN-075 (owner, 2026-12-05): who, the find, the area, and the
-        // object on its square when there is one.
+        // object on its square when there is one, before the area since
+        // 2026-12-06 (owner, review walkthrough).
         matches(
-          RegExp(
-            '^$taker took the ruby in the $area(, (on|in) the [a-z ]+)?\\.\$',
-          ),
+          RegExp('^$taker took the ruby (from the [a-z ]+ )?in the $area\\.\$'),
         ),
       );
-      expect(howToPlay().join(' '), contains('**what was stolen**'));
+      expect(howToPlay().join(' '), contains('**What was stolen**'));
       expect(howToPlay().join(' '), contains('**thief**'));
       // One old key (owner, 2026-12-02: "A key (singular)").
       final key = c.copyWith(id: 'test-009');
@@ -182,7 +181,10 @@ void main() {
         words.termText('alone', Mode.detective),
         contains('what was stolen'),
       );
-      expect(words.termText('alone', Mode.cat), contains('what was hidden'));
+      expect(
+        words.termText('alone', Mode.cat),
+        contains('what was hidden or lost'),
+      );
       expect(words.termText('alone', Mode.christmas), contains('what is lost'));
       // "Others" never counts the find by he, she or a look.
       expect(words.termText('others', Mode.detective), contains('never when'));

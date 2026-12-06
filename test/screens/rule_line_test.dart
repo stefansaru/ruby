@@ -50,13 +50,14 @@ void main() {
     expect(water.say(wordingOf(Language.enGb)), "Cats don't go in the water.");
     expect(water.say(wordingOf(Language.enUs)), "Cats don't go in the water.");
     expect(water.say(wordingOf(Language.ro)), 'Pisicile nu intră în apă.');
-    // The Christmas lines stay as approved on 2026-12-05.
+    // The Christmas lines name the case's own areas since 2026-12-05
+    // (owner, problem 102, "Shorter list").
     final christmas = rules.singleWhere(
       (Saying s) => s.form.contains('reindeer'),
     );
     final said = christmas.say(wordingOf(Language.enGb)).split('\n');
-    expect(said.first, 'Reindeer stay out of houses, shops and halls.');
-    expect(said.last, endsWith(' never goes indoors.'));
+    expect(said.first, startsWith('Reindeer '));
+    expect(said.last, contains(' go'));
   });
 
   testWidgets('APP-UX-027 GEN-070 the rule line of a Cats case is the '

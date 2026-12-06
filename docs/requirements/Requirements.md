@@ -150,6 +150,7 @@ Criteria* (checkboxes), *Implementation*, *Related Tests*, *Related Requirements
 | [APP-UX-029](app_requirements/ux/APP-UX-029.md) | A Card Under the Grid Is Centred: the Head on Its Shape, the Words on the Head, Each Line on Its Mark | UX, Look, Case screen, Art | 🟡 Built, not judged on a phone |
 | [APP-UX-030](app_requirements/ux/APP-UX-030.md) | Clean Sound: No Effect Cut Off, None Late, Few at Once | UX, Sound, Motion, Startup | 🟡 Built, not heard on a phone |
 | [APP-UX-031](app_requirements/ux/APP-UX-031.md) | The Zoom Button Comes Into the Middle of the Bar, and Pulses While the Grid Is Pinched | UX, Motion, Case screen, Grid | 🟡 Built, not judged on a phone |
+| [APP-UX-032](app_requirements/ux/APP-UX-032.md) | A Tap on a Square Nobody Can Take Says Why, in the Mode's Words | UX, Copy, Case screen, Modes | 🟡 Built, not judged on a phone |
 
 ### App — Purchase
 

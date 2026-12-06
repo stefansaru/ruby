@@ -48,9 +48,10 @@ const Map<String, (String people, String cats, String friends)> _ones =
   // "{men}" and "{women}": "bărbați și femei"; "motani și pisici" of the
   // cats (owner, 2026-12-03: softer than "masculi și femele", which they
   // were from 2026-12-01); "băieți și fete" at Christmas (owner,
-  // 2026-12-01).
+  // 2026-12-01). "pisici femele" where only the females count: owner,
+  // 2026-12-06 (review walkthrough).
   'barbati': ('bărbați', 'motani', 'băieți'),
-  'femei': ('femei', 'pisici', 'fete'),
+  'femei': ('femei', 'pisici femele', 'fete'),
 };
 
 mixin RoUi on WordingBase, RoNames, RoCommon {
@@ -96,21 +97,29 @@ mixin RoUi on WordingBase, RoNames, RoCommon {
   @override
   List<(String, String)> modeRules(Mode mode) => switch (mode) {
     Mode.detective => <(String, String)>[
-      ('O persoană pe fiecare rând și pe fiecare coloană.', 'person'),
-      ('Nimeni nu stă pe mobila care umple o căsuță.', 'person'),
-      ('Hoțul era singura persoană dintr-o zonă cu rubinul.', 'thing'),
+      // owner, 2026-12-06 (review walkthrough): never two, as a grid may have an empty column.
+      ('Niciodată două persoane pe același rând sau pe aceeași coloană.', 'person'),
+      // ChatGPT + Gemini review, 2026-12-06: "ocupă toată căsuța" and
+      // "din aceeași zonă" (was "umple o căsuță", "dintr-o zonă").
+      ('Nimeni nu stă pe mobila care ocupă toată căsuța.', 'person'),
+      ('Hoțul era singura persoană din aceeași zonă cu rubinul.', 'thing'),
     ],
     Mode.cat => <(String, String)>[
-      ('O pisică pe fiecare rând și pe fiecare coloană.', 'cat'),
+      // owner, 2026-12-06 (review walkthrough): never two, as a grid may have an empty column.
+      ('Niciodată două pisici pe același rând sau pe aceeași coloană.', 'cat'),
       (catsClimbRule(), 'cat'),
-      ('Pisicile nu intră în apă.', 'cat'),
-      ('Singura pisică dintr-o zonă cu șoricelul l-a găsit.', 'mouse'),
+      (catsWaterRule, 'cat'),
+      // ChatGPT + Gemini review, 2026-12-06.
+      ('Singura pisică din aceeași zonă cu șoricelul l-a găsit.', 'mouse'),
     ],
     Mode.christmas => <(String, String)>[
-      ('Un prieten pe fiecare rând și pe fiecare coloană.', 'friend'),
+      // owner, 2026-12-06 (review walkthrough): never two, as a grid may have an empty column.
+      ('Niciodată doi prieteni pe același rând sau pe aceeași coloană.', 'friend'),
       ('Renii nu intră în case, magazine, săli sau vehicule.', 'reindeer'),
-      ('Frosty nu intră niciodată înăuntru sau în vehicule.', 'frosty'),
-      ('Singurul prieten dintr-o zonă cu lucrul pierdut l-a găsit.', 'thing'),
+      // owner, 2026-12-06 (review walkthrough): "în clădiri" (was "înăuntru").
+      ('Frosty nu intră niciodată în clădiri sau în vehicule.', 'frosty'),
+      // ChatGPT + Gemini review, 2026-12-06.
+      ('Singurul prieten din aceeași zonă cu lucrul pierdut l-a găsit.', 'thing'),
     ],
   };
 
@@ -121,7 +130,7 @@ mixin RoUi on WordingBase, RoNames, RoCommon {
   @override
   String objectUse(ObjectUse use, Mode mode, String object) {
     final who = mode == Mode.christmas ? 'Prietenii' : 'Oamenii';
-    final it = (roObjects[object]?.fem ?? false) ? 'ea' : 'el';
+    final it = roObjects[object]?.it ?? 'el';
     return switch (use) {
       ObjectUse.inside1 => '$who pot fi în $it.',
       ObjectUse.inside2 => '$who pot fi în $it, în față sau în spate.',
@@ -137,12 +146,14 @@ mixin RoUi on WordingBase, RoNames, RoCommon {
     };
   }
 
-  /// Approved by the owner on 2026-12-05 (GEN-073).
+  /// Approved by the owner on 2026-12-05 (GEN-073). "altă mobilă" (was
+  /// "alte mobile"): ChatGPT + Gemini review, 2026-12-06.
   @override
   String catsClimbRule() =>
-      'Pisicile pot sta și pe mese, rafturi și alte mobile.';
+      'Pisicile pot sta și pe mese, rafturi și altă mobilă.';
 
-  /// "5 personaje" for the detective; "4 pisici" and "4 prieteni" in the
+  /// "5 persoane" for the detective ("personaje" until the owner, 2026-12-06
+  /// (review walkthrough), after Gemini); "4 pisici" and "4 prieteni" in the
   /// other stories (owner, 2026-12-01). [people] counts the silent piece
   /// too, which is a mouse or a thing among the cats and a thing at
   /// Christmas: no cat and no friend, so those two say one fewer.
@@ -151,7 +162,7 @@ mixin RoUi on WordingBase, RoNames, RoCommon {
       '${name(NameKind.place, place)}  ·  $size  ·  '
       '${switch (mode) {
         Mode.detective =>
-          counted(people - 1, 'personaj', 'personaje', bold: false),
+          counted(people - 1, 'persoană', 'persoane', bold: false),
         Mode.cat => counted(people - 1, 'pisică', 'pisici', bold: false),
         Mode.christmas => counted(people - 1, 'prieten', 'prieteni', bold: false),
       }}';
@@ -168,7 +179,8 @@ mixin RoUi on WordingBase, RoNames, RoCommon {
   @override
   String get languageLabel => 'Limbă';
   @override
-  String get gridNumbersLabel => 'Numere pe grilă';
+  // owner, 2026-12-06 (review walkthrough): the numbers are round the grid.
+  String get gridNumbersLabel => 'Numere pe margini';
   @override
   String get soundLabel => 'Sunet';
   @override
@@ -188,9 +200,10 @@ mixin RoUi on WordingBase, RoNames, RoCommon {
       'Jini Solutions este un mic studio independent de aplicații din '
       'București, România.';
   @override
+  // ChatGPT review + agent, 2026-12-06.
   String get licencesThanks =>
-      'Acest joc stă pe umerii software-ului open-source. Le mulțumim '
-      'tuturor celor care îl construiesc și îl întrețin.';
+      'Jocul folosește programe cu sursă deschisă. Le mulțumim tuturor '
+      'celor care le dezvoltă și le întrețin.';
   @override
   String get licencesSearchHint => 'Caută în licențe';
   @override
@@ -198,7 +211,8 @@ mixin RoUi on WordingBase, RoNames, RoCommon {
   @override
   String get licencesContentTick => 'Conținut';
   @override
-  String get licencesCaseTick => 'Majuscule distincte';
+  // owner, 2026-12-06 (review walkthrough).
+  String get licencesCaseTick => 'Majuscule și minuscule';
   @override
   String get licencesNothing => 'Nu s-a găsit nimic.';
   @override
@@ -206,7 +220,8 @@ mixin RoUi on WordingBase, RoNames, RoCommon {
       number == null ? tierLabel(tier) : 'Cazul $number · ${tierLabel(tier)}';
 
   @override
-  String get randomLabel => 'Creează un caz la întâmplare';
+  // owner, 2026-12-06 (review walkthrough).
+  String get randomLabel => 'Creează un caz aleatoriu';
   @override
   String get randomMaking => 'Se creează un caz…';
   @override
@@ -218,8 +233,18 @@ mixin RoUi on WordingBase, RoNames, RoCommon {
 
   @override
   String get noticeBlocked => 'Nimeni nu poate sta acolo.';
+  // A tap on a blocked square of a Cats case (owner, 2026-12-05,
+  // problem 97: "instead of 'Nobody can stand there' perhaps we should
+  // say something like 'No cats are there'"). Approved (owner, 2026-12-05, problem 97).
   @override
-  String get noticeMisfit => 'Toți au un loc, dar ceva încă nu se potrivește.';
+  String get noticeNoCat => 'Nicio pisică nu poate sta acolo.';
+  // The water rule of a Cats case (GEN-070), also what a tap on the
+  // water says (owner, 2026-12-05, problem 97, "Say the rule").
+  @override
+  String get catsWaterRule => 'Pisicile nu intră în apă.';
+  @override
+  // ChatGPT review + agent, 2026-12-06 (was "Toți au un loc").
+  String get noticeMisfit => 'Toți sunt pe grilă, dar ceva încă nu se potrivește.';
   @override
   String get noticeSolved => 'Acest caz este rezolvat.';
   @override
@@ -284,7 +309,7 @@ mixin RoUi on WordingBase, RoNames, RoCommon {
   /// noun is "el" in the singular. Null for an object the table lacks.
   String? _it(String object) {
     final n = roObjects[object];
-    return n == null ? null : (n.fem ? 'ea' : 'el');
+    return n?.it;
   }
 
   @override
@@ -334,25 +359,25 @@ mixin RoUi on WordingBase, RoNames, RoCommon {
     final many = most == null || most == squares
         ? '$squares'
         : '$squares sau $most';
-    final it = _it(object);
+    final other = squares == 2 && (most == null || most == 2)
+        ? 'cealaltă căsuță a lui'
+        : 'celelalte căsuțe ale lui';
     // People are in a vehicle, not on it: its card says only its size
     // (GEN-078; the lines of `objectUseLines` say where they sit).
     if (!sit || (mode != Mode.cat && vehicleKinds.contains(object))) return 'Acoperă $many căsuțe.';
     if (mode == Mode.cat) {
       // The owner's cat wording (2026-12-04, "Approve all"). Agent draft.
+      // ChatGPT + Gemini review, 2026-12-06: „pe” obiect, not „pe ea”;
+      // "a lui" agrees with "obiect", so it holds for every gender.
       final prep = roInKinds.contains(object) ? 'în' : 'pe';
-      final on = it == null ? '$prep obiect' : '$prep $it';
-      final other = squares == 2 && (most == null || most == 2)
-          ? 'cealaltă căsuță'
-          : 'celelalte căsuțe';
       return 'Acoperă $many căsuțe. Dacă o pisică este pe una dintre căsuțe, '
-          'este „$on”, nu „lângă” $other.';
+          'este „$prep” obiect, nu „lângă” $other.';
     }
     // The meaning of the owner's English of 2026-12-01: on one of the
     // squares is "on" the object, not "beside" the square next to it.
-    final on = it == null ? 'pe obiect' : 'pe $it';
+    // ChatGPT + Gemini review, 2026-12-06 (was „pe ea”, „căsuța vecină”).
     return 'Acoperă $many căsuțe. Dacă cineva stă pe una dintre căsuțe, se '
-        'consideră că este „$on”, nu „lângă” căsuța vecină.';
+        'consideră că este „pe” obiect, nu „lângă” $other.';
   }
 
   /// What reads as in English on purpose: the working title, and names
@@ -401,12 +426,13 @@ mixin RoUi on WordingBase, RoNames, RoCommon {
   Iterable<String> get lessonSources => roLessons.keys;
 
   /// The genitive of a name: "lui Ben", "Corei", "Beei", "lui Moș
-  /// Crăciun", "Mamei Crăciun". A woman's name that ends in "a" is
+  /// Crăciun", "Doamnei Crăciun". A woman's name that ends in "a" is
   /// declined; any other name takes "lui" in front.
   String ofName(Person p) {
     final n = personName(p);
-    // Mrs Claus: the first word is declined (owner, 2026-12-03).
-    if (n == 'Mama Crăciun') return 'Mamei Crăciun';
+    // Mrs Claus: the first word is declined (owner, 2026-12-03); "Doamna
+    // Crăciun": owner, 2026-12-06 (review walkthrough).
+    if (n == 'Doamna Crăciun') return 'Doamnei Crăciun';
     if (p.gender == Gender.male || !n.endsWith('a') || n.length < 3) {
       return 'lui $n';
     }

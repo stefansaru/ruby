@@ -40,8 +40,10 @@ mixin PtCommon on WordingBase, PtNames {
   /// The word for a grid.
   String get grade => 'grade';
 
-  /// "se tocam": two that touch; "tocam-se" in Portugal.
-  String get seTocam => 'se tocam';
+  /// Two that break the no-touching rule: "estão em quadrados vizinhos",
+  /// the rule's own word, in both countries ("se tocam", "tocam-se" until
+  /// the ChatGPT + Gemini review, 2026-12-06: no piece touches another).
+  String get emVizinhos => 'estão em quadrados vizinhos';
 
   /// "em outra" before a feminine noun; "noutra" in Portugal.
   String get emOutra => 'em outra';
@@ -299,9 +301,11 @@ mixin PtStatements on WordingBase, PtNames, PtCommon {
             '**${term('areacorner', 'canto')}** '
             "${seu('da', term('area', 'área'), d)}";
       case Sees(:final int kind):
-        // Of a square: "tem **vista** para um chafariz".
+        // Of a square: "deixa **ver** um chafariz", the glossary's "ver"
+        // ("tem **vista** para", a hotel's view, until the ChatGPT +
+        // Gemini review, 2026-12-06).
         if (now) {
-          return '$nao$tinha **${term('see', 'vista')}** para '
+          return '${nao}deixa **${term('see', 'ver')}** '
               '${umObjeto(c, kind, denied: neg)}';
         }
         return '$nao$conseguia **${term('see', 'ver')}** '
@@ -344,8 +348,13 @@ mixin PtStatements on WordingBase, PtNames, PtCommon {
     final no = fem ? 'Nenhuma' : 'Nenhum';
     if (s.gender != null) return '$no **${term('general', word)}**';
     if (s.trait == null) return '**${term('general', 'Ninguém')}**';
-    return '$no $word${comLook(s, linked: true)}';
+    return '${nenhumForte ? '**$no**' : no} $word${comLook(s, linked: true)}';
   }
+
+  /// Whether "Nenhuma" of a look ("Nenhuma pessoa com cachecol") is bold:
+  /// in Portugal, so the denial stands out (ChatGPT + Gemini (second
+  /// opinion), 2026-12-06); not in Brazil, whose review kept it.
+  bool get nenhumForte => false;
 
   /// The sentence shown to the player for [clue], in the story of [mode].
   ///
@@ -548,36 +557,85 @@ mixin PtStatements on WordingBase, PtNames, PtCommon {
     // "Approve all"); plain, "Cats don't go in the water.", since
     // 2026-12-05 (owner, problem 86). Agent draft (TODO 142).
     // A cat may sit on furniture that blocks a person (GEN-073, 2026-12-05).
-    if (mode == Mode.cat && c.climb.isNotEmpty) out.add(catsClimbRule());
-    if (mode == Mode.cat && c.areas.any((AreaDef a) => a.closed)) {
-      out.add('Os gatos não entram na água.');
+    // Since 2026-12-05 (problem 102) it names the case's own objects.
+    if (mode == Mode.cat) {
+      final climb = catsClimbLine(c);
+      if (climb.isNotEmpty) out.add(climb);
     }
-    // Who is kept out of which areas (GEN-071; owner, 2026-12-05). Agent
+    if (mode == Mode.cat && c.areas.any((AreaDef a) => a.closed)) {
+      out.add(catsWaterRule);
+    }
+    // Who is kept out of which areas (GEN-071; owner, 2026-12-05), named
+    // since problem 102; a rule that bars nothing here says nothing. Agent
     // draft (TODO 142), the same in Brazil and Portugal.
     for (final b in c.barred) {
-      out.add(barredRule(c, b, mode));
+      final line = barredRule(c, b, mode);
+      if (line.isNotEmpty) out.add(line);
     }
     return out;
   }
 
-  /// What the outdoors rule adds when it keeps its people off vehicles
-  /// too (owner, 2026-12-05, "Merged into the rule"): "nem em veículos".
-  String vehiclesTail(Barred rule) =>
-      rule.kinds.isEmpty ? '' : ' nem em veículos';
+  /// "a mesa", "o armário": object [k] with its article.
+  String _theObject(CaseDef c, int k) {
+    final n = objectNoun(c, k);
+    return '${artigo(n)} ${n.$1}';
+  }
 
-  /// Agent draft (GEN-071, 2026-12-05; TODO 142).
+  /// "na cadeira", "no trenó": object [k] after "em" joined to its article.
+  String _emObject(CaseDef c, int k) {
+    final n = objectNoun(c, k);
+    return '${contrair('em', artigo(n))} ${n.$1}';
+  }
+
+  /// Agent draft of the owner's English of 2026-12-05 (GEN-073 as amended,
+  /// problem 102; TODO 142): "Os gatos também podem ficar sobre a mesa, a
+  /// prateleira e o armário."
   @override
-  String barredRule(CaseDef c, Barred rule, Mode mode) => switch (rule.rule) {
-    // With the vehicles too when the rule names them (2026-12-05; draft).
-    BarredRule.animals =>
-      rule.kinds.isEmpty
-          ? 'As renas não entram em casas, lojas nem salões.'
-          : 'As renas não entram em casas, lojas, salões nem veículos.',
-    BarredRule.outdoors => <String>[
-      for (final p in rule.people)
-        '${personName(c.people[p])} nunca entra em lugares fechados${vehiclesTail(rule)}.',
-    ].join(' '),
-  };
+  String catsClimbLine(CaseDef c) {
+    final line = climbLine(c);
+    if (line == null) return '';
+    final (form, kinds) = line;
+    return switch (form) {
+      ClimbForm.every => 'Os gatos podem ficar sobre qualquer objeto.',
+      ClimbForm.except =>
+        'Os gatos podem ficar sobre qualquer objeto, '
+            'exceto ${_theObject(c, kinds.single)}.',
+      ClimbForm.list =>
+        'Os gatos também podem ficar sobre '
+            '${joined(<String>[for (final k in kinds) _theObject(c, k)], 'e')}.',
+    };
+  }
+
+  /// Agent draft of the owner's English of 2026-12-05 (GEN-071 as amended,
+  /// problem 102, "Shorter list"; TODO 142), the same in Brazil and
+  /// Portugal: "As renas ficam só na Lagoa e no Pasto, nunca no
+  /// trenó.", "As renas não entram no Galpão nem na Selaria."
+  @override
+  String barredRule(CaseDef c, Barred rule, Mode mode) {
+    final line = barredLine(c, rule);
+    if (line.isEmpty) return '';
+    final areas = <String>[for (final a in line.areas) unbold(emArea(c, a))];
+    // The objects it keeps them off: "na cadeira", "no trenó" (problems
+    // 105 and 106).
+    final kinds = <String>[for (final k in line.kinds) _emObject(c, k)];
+    final never = kinds.isEmpty ? '' : ', nunca ${kinds.join(' nem ')}';
+    String say(String who, {required bool one}) {
+      if (areas.isEmpty) {
+        return '$who nunca ${one ? 'fica' : 'ficam'} ${kinds.join(' nem ')}.';
+      }
+      if (line.only) {
+        return '$who ${one ? 'fica' : 'ficam'} só ${joined(areas, 'e')}$never.';
+      }
+      return '$who não ${one ? 'entra' : 'entram'} ${areas.join(' nem ')}$never.';
+    }
+
+    return switch (rule.rule) {
+      BarredRule.animals => say('As renas', one: false),
+      BarredRule.outdoors => <String>[
+        for (final p in rule.people) say(nomeNaFrase(c.people[p]), one: true),
+      ].join(' '),
+    };
+  }
 
   /// Agent draft (GEN-071, 2026-12-05; TODO 142).
   @override
@@ -585,9 +643,16 @@ mixin PtStatements on WordingBase, PtNames, PtCommon {
     BarredRule.animals => 'Nenhuma rena pode estar aqui.',
     BarredRule.outdoors => <String>[
       for (final p in rule.people)
-        '${personName(c.people[p])} não pode estar aqui.',
+        '${nomeNaFrase(c.people[p])} não pode estar aqui.',
     ].join(' '),
   };
+
+  /// [p]'s name at the start of a sentence: "Frosty" in Brazil, "O
+  /// Frosty", "A Mãe Natal" in Portugal (ChatGPT + Gemini review,
+  /// 2026-12-06: the article was missing there).
+  String nomeNaFrase(Person p) => artigoNoNome
+      ? '${p.gender == Gender.male ? 'O' : 'A'} ${personName(p)}'
+      : personName(p);
 
   /// "Ninguém estava em um quadrado vizinho ao de outro", and with [full]
   /// "nem na diagonal". The same words in the rule and in a hint.

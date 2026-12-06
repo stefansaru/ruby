@@ -5,10 +5,13 @@
 // objects of a kind always differ.
 import 'package:flutter_test/flutter_test.dart';
 import 'package:ruby/data/cases.dart';
+import 'package:ruby/data/christmas.dart';
+import 'package:ruby/data/settings.dart';
 import 'package:ruby/engine/case_text.dart';
 import 'package:ruby/engine/model.dart';
 import 'package:ruby/engine/objects.dart';
 import 'package:ruby/widgets/art.dart';
+import 'package:ruby/widgets/case_grid.dart';
 
 /// A train of four by four: three control desks apart in the Engine, three
 /// side by side in First Class (TODO 228: the desk has three drawings).
@@ -131,5 +134,16 @@ void main() {
     }
     // Trees beside trees, hay bales beside hay bales: the packs hold many.
     expect(pairs, greaterThan(50));
+  });
+
+  test('APP-UX-013 the long bench is drawn 0.45 of a square deep, its '
+      'length unchanged; every other long object 0.95 (owner, 2026-12-06: '
+      '"Keep, draw it thinner")', () {
+    expect(drawnDepth, <String, double>{'long bench': 0.45});
+    for (final e in drawnDepth.entries) {
+      // A straight long object only: a corner one keeps its square block.
+      expect(objectShapes(e.key).every((Shape s) => s != Shape.ell), isTrue);
+      expect(e.value, inExclusiveRange(0, 0.95));
+    }
   });
 }

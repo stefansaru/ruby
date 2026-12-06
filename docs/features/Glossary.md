@@ -96,7 +96,7 @@ grid", "on another grid" and, with two grids, "row 2 of her grid" open **Two gri
 "same area" keeps its own card. *Why two ids for the grid:* the two-grid card explains
 what only a two-grid case needs, and the owner asked to keep it for "same grid".
 
-`{V}` in an explanation is "what was stolen", "what was hidden" or "what is lost" ("the victim" and "the mouse" until 2026-12-02), `{ones}` is
+`{V}` in an explanation is "what was stolen", "what was hidden or lost" or "what is lost" ("the victim" and "the mouse" until 2026-12-02; "what was hidden" until 2026-12-06, owner, review walkthrough: the kitten, the wool and the bell are lost), `{ones}` is
 "people", "cats" or "friends" and `{one}` "person", "cat" or "friend", by the story (`termText` in
 `lib/engine/lang/en/en_glossary.dart`).
 

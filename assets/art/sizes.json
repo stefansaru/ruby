@@ -14436,217 +14436,198 @@
     256,
     256
    ],
-   "bytes_after": 3780,
-   "bytes_before": 43332,
    "group": "board",
    "how": "own-plain",
-   "measured": 54.0,
-   "per_square": 54,
-   "phone_changed": 0.0,
-   "phone_diff": 0.0107,
-   "rebuild_error": 0.0306,
+   "measured": 32.257157606108755,
+   "per_square": 32,
+   "phone_changed": 0.0079,
+   "phone_diff": 0.0187,
+   "rebuild_error": 0.0598,
    "size": [
-    108,
-    108
+    64,
+    64
    ],
    "squares": [
     2,
     2
    ],
-   "sure": 0.5
+   "sure": 0.7
   },
   "wide/corner_bench_ne1.png": {
    "before": [
     256,
     256
    ],
-   "bytes_after": 3780,
-   "bytes_before": 43332,
-   "copy_of": "wide/corner_bench.png",
    "group": "board",
    "how": "own-plain",
-   "measured": 54.0,
-   "per_square": 54,
-   "phone_changed": 0.0,
-   "phone_diff": 0.0107,
-   "rebuild_error": 0.0306,
+   "measured": 32.257157606108755,
+   "per_square": 32,
+   "phone_changed": 0.0079,
+   "phone_diff": 0.0187,
+   "rebuild_error": 0.0598,
    "size": [
-    108,
-    108
+    64,
+    64
    ],
    "squares": [
     2,
     2
    ],
-   "sure": 0.5
+   "sure": 0.7
   },
   "wide/corner_bench_ne2.png": {
    "before": [
     256,
     256
    ],
-   "bytes_after": 3553,
-   "bytes_before": 45907,
    "group": "board",
    "how": "own-plain",
-   "measured": 51.2,
-   "per_square": 51,
-   "phone_changed": 0.0,
-   "phone_diff": 0.013,
-   "rebuild_error": 0.0374,
+   "measured": 32.438792009302006,
+   "per_square": 32,
+   "phone_changed": 0.0143,
+   "phone_diff": 0.0253,
+   "rebuild_error": 0.0746,
    "size": [
-    102,
-    102
+    64,
+    64
    ],
    "squares": [
     2,
     2
    ],
-   "sure": 0.48
+   "sure": 0.75
   },
   "wide/corner_bench_nw1.png": {
    "before": [
     256,
     256
    ],
-   "bytes_after": 3335,
-   "bytes_before": 44436,
    "group": "board",
    "how": "own-plain",
-   "measured": 53.5,
-   "per_square": 54,
-   "phone_changed": 0.0,
-   "phone_diff": 0.0103,
-   "rebuild_error": 0.0316,
+   "measured": 32.57840144152219,
+   "per_square": 33,
+   "phone_changed": 0.0071,
+   "phone_diff": 0.0216,
+   "rebuild_error": 0.0652,
    "size": [
-    108,
-    108
+    66,
+    66
    ],
    "squares": [
     2,
     2
    ],
-   "sure": 0.51
+   "sure": 0.7
   },
   "wide/corner_bench_nw2.png": {
    "before": [
     256,
     256
    ],
-   "bytes_after": 3398,
-   "bytes_before": 46175,
    "group": "board",
-   "how": "own-plain",
-   "measured": 50.0,
-   "per_square": 50,
-   "phone_changed": 0.0,
-   "phone_diff": 0.013,
-   "rebuild_error": 0.0377,
+   "how": "own",
+   "measured": 32.569336215934676,
+   "per_square": 35,
+   "phone_changed": 0.0158,
+   "phone_diff": 0.0256,
+   "rebuild_error": 0.058,
    "size": [
-    100,
-    100
+    70,
+    70
    ],
    "squares": [
     2,
     2
    ],
-   "sure": 0.48
+   "sure": 0.76
   },
   "wide/corner_bench_se1.png": {
    "before": [
     256,
     256
    ],
-   "bytes_after": 3646,
-   "bytes_before": 50997,
    "group": "board",
    "how": "own",
-   "measured": 49.7,
-   "per_square": 52,
-   "phone_changed": 0.0,
-   "phone_diff": 0.0103,
-   "rebuild_error": 0.0227,
+   "measured": 29.684984905687305,
+   "per_square": 32,
+   "phone_changed": 0.0133,
+   "phone_diff": 0.0261,
+   "rebuild_error": 0.0435,
    "size": [
-    104,
-    104
+    64,
+    64
    ],
    "squares": [
     2,
     2
    ],
-   "sure": 0.52
+   "sure": 0.72
   },
   "wide/corner_bench_se2.png": {
    "before": [
     256,
     256
    ],
-   "bytes_after": 3962,
-   "bytes_before": 54783,
    "group": "board",
    "how": "own-plain",
-   "measured": 50.8,
-   "per_square": 51,
-   "phone_changed": 0.0,
-   "phone_diff": 0.0156,
-   "rebuild_error": 0.0367,
+   "measured": 25.350438299204242,
+   "per_square": 25,
+   "phone_changed": 0.0226,
+   "phone_diff": 0.0367,
+   "rebuild_error": 0.0709,
    "size": [
-    102,
-    102
+    50,
+    50
    ],
    "squares": [
     2,
     2
    ],
-   "sure": 0.5
+   "sure": 0.74
   },
   "wide/corner_bench_sw1.png": {
    "before": [
     256,
     256
    ],
-   "bytes_after": 2959,
-   "bytes_before": 51002,
    "group": "board",
-   "how": "own-plain",
-   "measured": 48.0,
-   "per_square": 48,
-   "phone_changed": 0.0,
-   "phone_diff": 0.0108,
-   "rebuild_error": 0.0291,
+   "how": "own",
+   "measured": 29.92957215440909,
+   "per_square": 32,
+   "phone_changed": 0.0172,
+   "phone_diff": 0.0232,
+   "rebuild_error": 0.0464,
    "size": [
-    96,
-    96
+    64,
+    64
    ],
    "squares": [
     2,
     2
    ],
-   "sure": 0.52
+   "sure": 0.72
   },
   "wide/corner_bench_sw2.png": {
    "before": [
     256,
     256
    ],
-   "bytes_after": 3539,
-   "bytes_before": 53839,
    "group": "board",
-   "how": "own",
-   "measured": 47.4,
-   "per_square": 50,
-   "phone_changed": 0.0,
-   "phone_diff": 0.015,
-   "rebuild_error": 0.031,
+   "how": "own-plain",
+   "measured": 32.848943695535056,
+   "per_square": 33,
+   "phone_changed": 0.0076,
+   "phone_diff": 0.028,
+   "rebuild_error": 0.0764,
    "size": [
-    100,
-    100
+    66,
+    66
    ],
    "squares": [
     2,
     2
    ],
-   "sure": 0.48
+   "sure": 0.76
   },
   "wide/corner_cafe_counter.png": {
    "before": [
@@ -14823,6 +14804,28 @@
     2
    ],
    "sure": 0.64
+  },
+  "wide/corner_cafe_counter_sw2.png": {
+   "before": [
+    2048,
+    2048
+   ],
+   "group": "board",
+   "how": "down",
+   "measured": null,
+   "per_square": 80,
+   "phone_changed": null,
+   "phone_diff": null,
+   "rebuild_error": null,
+   "size": [
+    160,
+    160
+   ],
+   "squares": [
+    2,
+    2
+   ],
+   "sure": null
   },
   "wide/corner_counter.png": {
    "before": [
@@ -18275,126 +18278,110 @@
     384,
     128
    ],
-   "bytes_after": 2211,
-   "bytes_before": 34580,
    "group": "board",
-   "how": "own-plain",
-   "measured": 45.6,
-   "measured_on": "file",
-   "per_square": 46,
-   "phone_changed": 0.0005,
-   "phone_diff": 0.0234,
-   "rebuild_error": 0.047,
+   "how": "own",
+   "measured": 32.56551068728099,
+   "per_square": 34,
+   "phone_changed": 0.0434,
+   "phone_diff": 0.0438,
+   "rebuild_error": 0.055,
    "size": [
-    138,
-    46
+    102,
+    34
    ],
    "squares": [
     3,
     1
    ],
-   "sure": 0.56
+   "sure": 0.76
   },
   "wide/long_bench_h1.png": {
    "before": [
     384,
     128
    ],
-   "bytes_after": 2211,
-   "bytes_before": 34580,
-   "copy_of": "wide/long_bench.png",
    "group": "board",
-   "how": "own-plain",
-   "measured": 45.6,
-   "measured_on": "file",
-   "per_square": 46,
-   "phone_changed": 0.0005,
-   "phone_diff": 0.0234,
-   "rebuild_error": 0.047,
+   "how": "own",
+   "measured": 32.56551068728099,
+   "per_square": 34,
+   "phone_changed": 0.0434,
+   "phone_diff": 0.0438,
+   "rebuild_error": 0.055,
    "size": [
-    138,
-    46
+    102,
+    34
    ],
    "squares": [
     3,
     1
    ],
-   "sure": 0.56
+   "sure": 0.76
   },
   "wide/long_bench_h2.png": {
    "before": [
     384,
     128
    ],
-   "bytes_after": 1705,
-   "bytes_before": 35522,
    "group": "board",
    "how": "own",
-   "measured": 45.4,
-   "measured_on": "file",
-   "per_square": 44,
-   "phone_changed": 0.0,
-   "phone_diff": 0.015,
-   "rebuild_error": 0.0325,
+   "measured": 31.666761860708327,
+   "per_square": 31,
+   "phone_changed": 0.0253,
+   "phone_diff": 0.035,
+   "rebuild_error": 0.0407,
    "size": [
-    132,
-    44
+    93,
+    31
    ],
    "squares": [
     3,
     1
    ],
-   "sure": 0.54
+   "sure": 0.81
   },
   "wide/long_bench_v1.png": {
    "before": [
     128,
     384
    ],
-   "bytes_after": 7875,
-   "bytes_before": 42323,
    "group": "board",
-   "how": "down",
-   "measured": 55.9,
-   "measured_on": "file",
-   "per_square": 80,
-   "phone_changed": 0.0001,
-   "phone_diff": 0.0166,
-   "rebuild_error": null,
+   "how": "own-plain",
+   "measured": 32.36000427847862,
+   "per_square": 32,
+   "phone_changed": 0.0161,
+   "phone_diff": 0.0257,
+   "rebuild_error": 0.0634,
    "size": [
-    80,
-    240
+    32,
+    96
    ],
    "squares": [
     1,
     3
    ],
-   "sure": 0.45
+   "sure": 0.74
   },
   "wide/long_bench_v2.png": {
    "before": [
     128,
     384
    ],
-   "bytes_after": 2587,
-   "bytes_before": 44534,
    "group": "board",
-   "how": "own-plain",
-   "measured": 47.0,
-   "measured_on": "file",
-   "per_square": 47,
-   "phone_changed": 0.0,
-   "phone_diff": 0.0113,
-   "rebuild_error": 0.0215,
+   "how": "own",
+   "measured": 31.92743591648711,
+   "per_square": 34,
+   "phone_changed": 0.0076,
+   "phone_diff": 0.0222,
+   "rebuild_error": 0.0307,
    "size": [
-    47,
-    141
+    34,
+    102
    ],
    "squares": [
     1,
     3
    ],
-   "sure": 0.51
+   "sure": 0.74
   },
   "wide/long_desk.png": {
    "before": [

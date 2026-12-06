@@ -156,6 +156,11 @@ const Map<String, Set<String>> waitingForTheOwner = <String, Set<String>>{
     'long table / table',
     'pool table / table',
     'seat / seat pair table',
+    // The toboggan "drewniane sanki" since 2026-12-06 (owner's ruling on
+    // the name review: "tobogan" reads as a slide); the review keeps the
+    // pair with this list, as French "luge en bois" and Spanish "trineo de
+    // madera".
+    'sledge / toboggan',
     'seesaw / swing',
     'table / tool bench',
     'table / work table',
@@ -166,9 +171,9 @@ const Map<String, Set<String>> waitingForTheOwner = <String, Set<String>>{
     'beach grass / dune',
     'bench / corner bench',
     'bench / long bench',
-    'bench / snow bank',
+    // "barranco de neve" and "torre para gatos" since 2026-12-06 (ChatGPT +
+    // Gemini (second opinion)): no longer alike "banco" and "árvore".
     'bench / window seat',
-    'cat tree / tree',
     'corner counter / counter',
     'corner desk / desk',
     'corner sofa / sofa',
@@ -179,9 +184,11 @@ const Map<String, Set<String>> waitingForTheOwner = <String, Set<String>>{
     'long rug / rug',
     'long sofa / sofa',
     'long table / table',
-    'picnic blanket / towel',
     'plant / vase',
     'pool table / table',
+    // The toboggan "trenó de madeira" since 2026-12-06 (owner's ruling on
+    // the name review: "tobogã" is a slide in Brazil), as Spanish.
+    'sleigh / toboggan',
     'table / work table',
   },
   'pt-PT': <String>{
@@ -189,10 +196,9 @@ const Map<String, Set<String>> waitingForTheOwner = <String, Set<String>>{
     'beach grass / dune',
     'bench / corner bench',
     'bench / long bench',
-    'bench / snow bank',
+    // As Brazil's (2026-12-06, ChatGPT + Gemini (second opinion)).
     'bench / window seat',
     'bin / crate',
-    'cat tree / tree',
     'corner counter / counter',
     'corner desk / desk',
     'corner sofa / sofa',
@@ -202,8 +208,9 @@ const Map<String, Set<String>> waitingForTheOwner = <String, Set<String>>{
     'long rug / rug',
     'long sofa / sofa',
     'long table / table',
-    'picnic blanket / towel',
     'pool table / table',
+    // As Brazil's (2026-12-06).
+    'sleigh / toboggan',
     'table / work table',
   },
   'ro': <String>{

@@ -769,6 +769,15 @@ class _PlaceTopPainter extends CustomPainter {
   return null;
 }
 
+/// The name of the ornament [ornamentAt] draws at [spot], or null.
+String? ornamentNameAt(Art? art, ModeLook look, OrnamentSpot spot) {
+  if (art == null || look.plain) return null;
+  for (final name in look.namesAt(spot)) {
+    if (art.ornament(look.name, name) != null) return name;
+  }
+  return null;
+}
+
 /// The look of [mode] with what [art] has drawn of it: its band is there
 /// only when one of its bar ornaments is (APP-UX-015). The app's theme
 /// carries it (`themeFor`); a missing ornament leaves its place empty.
@@ -1146,7 +1155,21 @@ class CornerOrnaments extends StatelessWidget {
       final l = ornamentAt(art, look, left);
       final r = ornamentAt(art, look, right);
       if (l == null && r == null) return builder(context, 0);
-      final child = builder(context, ModeLook.cornerRise);
+      // A kitty that peeks over the card rises by its share of its height
+      // ([ModeLook.cornerLift]; owner, 2026-12-05, problem 97): the card
+      // moves down by as much, so that the kitty covers nothing above it,
+      // and needs that much less room at its top.
+      double lift(OrnamentSpot spot) =>
+          ModeLook.cornerSize *
+          (ModeLook.cornerLift[ornamentNameAt(art, look, spot)] ?? 0);
+      final up = math.max(
+        l == null ? 0.0 : lift(left),
+        r == null ? 0.0 : lift(right),
+      );
+      final child = Padding(
+        padding: EdgeInsets.only(top: up),
+        child: builder(context, ModeLook.cornerRise),
+      );
       Widget piece((ui.Image, OrnamentSize) drawn, OrnamentSpot spot) {
         final (image, _) = drawn;
         const size = ModeLook.cornerSize;
@@ -1163,14 +1186,15 @@ class CornerOrnaments extends StatelessWidget {
         );
       }
 
+      double top(OrnamentSpot spot) => panelTop + up - lift(spot);
       return Stack(
         clipBehavior: Clip.none,
         children: <Widget>[
           child,
           if (l != null)
-            Positioned(left: 0, top: panelTop, child: piece(l, left)),
+            Positioned(left: 0, top: top(left), child: piece(l, left)),
           if (r != null)
-            Positioned(right: 0, top: panelTop, child: piece(r, right)),
+            Positioned(right: 0, top: top(right), child: piece(r, right)),
         ],
       );
     },

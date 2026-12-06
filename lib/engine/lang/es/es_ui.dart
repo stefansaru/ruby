@@ -55,24 +55,38 @@ mixin EsUi on WordingBase, EsNames, EsCommon {
   @override
   List<(String, String)> modeRules(Mode mode) => switch (mode) {
     Mode.detective => <(String, String)>[
-      ('Una persona en cada fila y en cada columna.', 'person'),
-      ('Nadie se pone sobre un mueble que llena una casilla.', 'person'),
+      // owner, 2026-12-06 (review walkthrough): never two, as a grid may have an empty column.
+      ('Nunca dos personas en una misma fila o columna.', 'person'),
+      // ChatGPT + Gemini review, 2026-12-06: the cards' "ocupa su casilla".
+      ('Nadie está sobre un mueble que ocupa toda su casilla.', 'person'),
       ('El ladrón era la única persona en una zona con el rubí.', 'thing'),
     ],
     Mode.cat => <(String, String)>[
-      ('Un gato en cada fila y en cada columna.', 'cat'),
+      // owner, 2026-12-06 (review walkthrough): never two, as a grid may have an empty column.
+      ('Nunca dos gatos en una misma fila o columna.', 'cat'),
       (catsClimbRule(), 'cat'),
-      ('Los gatos no entran en el agua.', 'cat'),
-      ('El gato solo en una zona con el ratón lo encontró.', 'mouse'),
+      (catsWaterRule, 'cat'),
+      // ChatGPT + Gemini review, 2026-12-06: "el gato solo" read as "the
+      // lonely cat"; "a solas con" is the game's word for "alone with".
+      (
+        'El gato que estaba a solas con el ratón en una zona lo encontró.',
+        'mouse',
+      ),
     ],
     Mode.christmas => <(String, String)>[
-      ('Un amigo en cada fila y en cada columna.', 'friend'),
+      // owner, 2026-12-06 (review walkthrough): never two, as a grid may have an empty column.
+      ('Nunca dos amigos en una misma fila o columna.', 'friend'),
       (
         'Los renos no entran en casas, tiendas, salas ni vehículos.',
         'reindeer',
       ),
       ('Frosty nunca entra bajo techo ni en vehículos.', 'frosty'),
-      ('El amigo solo en una zona con la cosa perdida la encontró.', 'thing'),
+      // ChatGPT + Gemini review, 2026-12-06 (as the cats' line).
+      (
+        'El amigo que estaba a solas con la cosa perdida en una zona la '
+            'encontró.',
+        'thing',
+      ),
     ],
   };
 
@@ -176,6 +190,15 @@ mixin EsUi on WordingBase, EsNames, EsCommon {
 
   @override
   String get noticeBlocked => 'Ahí no puede estar nadie.';
+  // A tap on a blocked square of a Cats case (owner, 2026-12-05,
+  // problem 97: "instead of 'Nobody can stand there' perhaps we should
+  // say something like 'No cats are there'"). Agent draft (TODO 142).
+  @override
+  String get noticeNoCat => 'Ningún gato puede ir ahí.';
+  // The water rule of a Cats case (GEN-070), also what a tap on the
+  // water says (owner, 2026-12-05, problem 97, "Say the rule").
+  @override
+  String get catsWaterRule => 'Los gatos no entran en el agua.';
   @override
   String get noticeMisfit =>
       'Todos están colocados, pero algo no encaja todavía.';

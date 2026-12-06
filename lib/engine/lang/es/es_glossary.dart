@@ -31,7 +31,9 @@ esGlossary = <String, (String, String)>{
   ),
   'beside': (
     'Junto a',
-    '**Junto a** un objeto quiere decir en la casilla que está justo '
+    // ChatGPT + Gemini (second opinion), 2026-12-06: "una casilla", not
+    // "la casilla", which read as only one ("en la casilla" until then).
+    '**Junto a** un objeto quiere decir en una casilla que está justo '
         'encima, debajo, a la izquierda o a la derecha de él, en la misma '
         'zona. Una casilla en diagonal no cuenta. Una casilla al otro lado '
         'de una pared tampoco. Quien está **sobre** un objeto largo está '
@@ -39,9 +41,14 @@ esGlossary = <String, (String, String)>{
   ),
   'sides': (
     'En exactamente N lados',
-    'Cuenta las casillas que están justo encima, debajo, a la izquierda y '
-        'a la derecha, en la misma zona, y que tienen ese objeto. '
-        '**Exactamente 2 lados** quiere decir dos de ellas: ni más ni menos.',
+    // ChatGPT + Gemini (second opinion), 2026-12-06: the four directions
+    // apart from the two tests. "Cuenta las casillas que están justo
+    // encima, ..., en la misma zona, y que tienen ese objeto. **Exactamente
+    // 2 lados** quiere decir dos de ellas: ni más ni menos." until then.
+    'Mira las casillas que están justo encima, debajo, a la izquierda y a '
+        'la derecha. Cuenta solo las que tienen ese objeto y están en la '
+        'misma zona. **Exactamente 2 lados** quiere decir que cuentan dos '
+        'casillas: ni más ni menos.',
   ),
   'front': (
     'Delante de',
@@ -104,14 +111,19 @@ esGlossary = <String, (String, String)>{
   ),
   'diagonal': (
     'Diagonal',
-    'En la misma **diagonal**: tantas filas de distancia como columnas de '
-        'distancia.',
+    // ChatGPT + Gemini (second opinion), 2026-12-06: a whole sentence. "En
+    // la misma **diagonal**: tantas filas de distancia como columnas de
+    // distancia." until then.
+    'Dos casillas están en la misma **diagonal** si las separa el mismo '
+        'número de filas que de columnas.',
   ),
   'steps': (
     'Pasos',
-    'Los **pasos** cuentan las filas de distancia más las columnas de '
-        'distancia. Dos filas hacia abajo y una columna hacia un lado son '
-        '3 pasos.',
+    // owner, 2026-12-06 (review walkthrough): the English changed.
+    'Los **pasos** son cuántas filas hacia arriba o hacia abajo más cuántas '
+        'columnas hacia la izquierda o la derecha hay que recorrer para ir '
+        'de una casilla a la otra. Dos filas hacia abajo y una columna hacia '
+        'un lado son 3 pasos.',
   ),
   'samearea': (
     'Misma zona',
@@ -145,9 +157,12 @@ esGlossary = <String, (String, String)>{
   ),
   'area': (
     'Zona',
-    'Una habitación o un espacio del tablero, delimitado por paredes '
-        'gruesas, con su nombre en una etiqueta. Todos los que están en la misma zona la '
-        'comparten.',
+    // ChatGPT + Gemini (second opinion), 2026-12-06: names the term and
+    // ends less circular. "Una habitación o un espacio del tablero, ...
+    // Todos los que están en la misma zona la comparten." until then.
+    'Una zona es una habitación o un espacio del tablero delimitado por '
+        'paredes gruesas. Su nombre aparece en una etiqueta. Quienes están '
+        'dentro de esas mismas paredes comparten la zona.',
   ),
   'grid': (
     'Tablero',
@@ -159,8 +174,11 @@ esGlossary = <String, (String, String)>{
     'Dos tableros',
     'Algunos casos tienen dos tableros. Cada uno tiene sus propias filas y '
         'columnas, y dentro de él nunca hay más de {un} por fila ni por '
+        // ChatGPT + Gemini (second opinion), 2026-12-06: both on one grid,
+        // not one on each ("...que los dos están en uno de ellos." until
+        // then).
         'columna. En el **mismo tablero** quiere decir que los dos están '
-        'en uno de ellos.',
+        'en un solo tablero, no uno en cada tablero.',
   ),
   'position': (
     'Misma posición',
@@ -174,8 +192,13 @@ esGlossary = <String, (String, String)>{
   ),
   'general': (
     'Declaración general',
-    'Una declaración que no pertenece a {ningun} habla de todos y siempre '
-        'es verdadera. {TheV} cuenta como uno más.',
+    // owner, 2026-12-06 (review walkthrough): the English changed.
+    // ChatGPT + Gemini (second opinion), 2026-12-06: the card's own term,
+    // not "que no pertenece a ninguna persona"; the owner's last sentence
+    // of the same day kept. "Una declaración que no pertenece a {ningun}
+    // habla de todos y siempre es verdadera." until then.
+    'Una declaración general habla de todos. No la dice nadie y siempre es '
+        'verdadera. Cuando cuenta a todos, también cuenta {V}.',
   ),
   'notouch': (
     'Sin casillas contiguas',
@@ -185,18 +208,22 @@ esGlossary = <String, (String, String)>{
   'liar': (
     'Una mentira',
     'Una regla que tienen algunos casos: exactamente **una** declaración '
-        'es falsa y todas las demás son verdaderas. Las declaraciones que '
-        'no son de nadie siempre son verdaderas.',
+        // ChatGPT + Gemini (second opinion), 2026-12-06: the established
+        // term ("Las declaraciones que no son de nadie" until then).
+        'es falsa y todas las demás son verdaderas. Las declaraciones '
+        'generales siempre son verdaderas.',
   ),
 };
 
 /// "On" told of the cats (owner, 2026-12-04, "Approve all"; GEN-070).
-/// Agent draft (TODO 142).
+/// Agent draft (TODO 142). "sobre ese objeto", not "sobre él" after "una
+/// caja o una cesta" (ChatGPT + Gemini review, 2026-12-06).
 const String esOnCats =
     '**Sobre** un objeto quiere decir en su casilla. Un gato puede estar '
     'sobre muchos objetos: una silla, una estantería, un árbol. Estar **en** '
-    'un árbol, una caja o una cesta cuenta como estar sobre él. Otros, como '
-    'una mesa, ocupan su casilla y ahí no puede estar ningún gato. Los '
+    'un árbol, una caja o una cesta cuenta como estar sobre ese objeto. '
+    // owner, 2026-12-06 (review walkthrough): a fireplace, not a table.
+    'Otros, como una chimenea, ocupan su casilla y ahí no puede estar ningún gato. Los '
     'gatos no entran en el agua.';
 
 mixin EsGlossary on WordingBase {
@@ -209,7 +236,8 @@ mixin EsGlossary on WordingBase {
     final v = switch (mode) {
       // "what was stolen" (owner, 2026-12-02; DRAFT, TODO 142).
       Mode.detective => 'lo que se robó',
-      Mode.cat => 'lo que se escondió',
+      // "or lost": owner, 2026-12-06 (review walkthrough).
+      Mode.cat => 'lo que se escondió o se perdió',
       Mode.christmas => 'lo que se ha perdido',
     };
     final un = switch (mode) {

@@ -154,11 +154,15 @@ abstract class Wording {
   List<String> rules(CaseDef c, Mode mode);
 
   /// The sentence of a rule that keeps some of the cast out of some areas
-  /// (GEN-071; owner, 2026-12-05, approved English): "Reindeer stay out of
-  /// houses, shops and halls." ([BarredRule.animals]) and "Frosty never
-  /// goes indoors." ([BarredRule.outdoors], one sentence per person it
-  /// names). [rules] gives it as a line of the case, and a hint step that
-  /// rests on it says it.
+  /// (GEN-071), naming this case's own areas and the objects of the rule's
+  /// kinds (the vehicles; for the reindeer every seat but the ground-like
+  /// things since problem 106) since 2026-12-05 (owner, problem 102,
+  /// "Shorter list"; `barredLine` in base.dart decides which): "Reindeer
+  /// stay only in the Paddock, never on the sleigh.",
+  /// "Reindeer don't go in the Saddlery or the Shed.", "Frosty doesn't go
+  /// in the Hall." ([BarredRule.outdoors], one sentence per person it
+  /// names). Empty when the rule bars nothing in [c]. [rules] gives it as
+  /// a line of the case, and a hint step that rests on it says it.
   String barredRule(CaseDef c, Barred rule, Mode mode);
 
   /// What the card of an area [rule] keeps people out of says (GEN-071;
@@ -403,11 +407,21 @@ abstract class Wording {
   /// the ruby."; the cats' and Christmas lines likewise.
   List<(String, String)> modeRules(Mode mode);
 
-  /// The rule line of a Cats case in which a cat may sit on furniture that
-  /// blocks (GEN-073; owner, 2026-12-05, approved): "Cats can also sit on
-  /// tables, shelves and other furniture." [rules] gives it in such a case
-  /// and [modeRules] for the cats.
+  /// The general line of the cats' climbing rule (GEN-073; owner,
+  /// 2026-12-05, approved): "Cats can also sit on tables, shelves and other
+  /// furniture." [modeRules] gives it for the cats; a case's own line is
+  /// [catsClimbLine] since the night of 2026-12-05 (problem 102), until
+  /// then [rules] gave this one.
   String catsClimbRule();
+
+  /// The cats' climbing line of case [c], naming its own objects (GEN-073
+  /// as amended on 2026-12-05; owner, problem 102, "List, or 'all but'"):
+  /// "Cats can also sit on the table, the shelf and the wardrobe.", "Cats
+  /// can sit on every object except the fridge.", "Cats can sit on every
+  /// object." (`climbLine` in base.dart decides which). Empty when the case
+  /// has no furniture top. [rules] gives it in a Cats case; the rules card
+  /// keeps [catsClimbRule].
+  String catsClimbLine(CaseDef c);
 
   /// The line under a case in the list: "Home  ·  5x5  ·  5 people".
   /// [place] is the setting's id, [size] is "5x5" or "4x4 + 4x4". [people]
@@ -483,6 +497,16 @@ abstract class Wording {
   String get randomAnother;
 
   String get noticeBlocked;
+
+  /// [noticeBlocked] in a Cats case: "No cat can go there." (owner,
+  /// 2026-12-05, problem 97, approved; Detective and Christmas keep
+  /// [noticeBlocked]).
+  String get noticeNoCat;
+
+  /// The water rule of a Cats case (GEN-070): "Cats don't go in the
+  /// water.", a rule line, a line of the cat rules card and what a tap on
+  /// the water says (owner, 2026-12-05, problem 97, "Say the rule").
+  String get catsWaterRule;
   String get noticeMisfit;
   String get noticeSolved;
   String get noticeNoRandomCase;

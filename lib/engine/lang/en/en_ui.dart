@@ -54,20 +54,22 @@ mixin EnUi on WordingBase, EnCommon {
   };
 
   @override
+  // "Never two ..." (owner, 2026-12-06 (review walkthrough)): a grid may
+  // have an empty column; until then "One person in each row and column."
   List<(String, String)> modeRules(Mode mode) => switch (mode) {
     Mode.detective => <(String, String)>[
-      ('One person in each row and column.', 'person'),
+      ('Never two people in one row or one column.', 'person'),
       ('Nobody stands on furniture that fills a square.', 'person'),
       ('The thief was the only person in an area with the ruby.', 'thing'),
     ],
     Mode.cat => <(String, String)>[
-      ('One cat in each row and column.', 'cat'),
+      ('Never two cats in one row or one column.', 'cat'),
       (catsClimbRule(), 'cat'),
-      ("Cats don't go in the water.", 'cat'),
+      (catsWaterRule, 'cat'),
       ('The cat alone in an area with the mouse found it.', 'mouse'),
     ],
     Mode.christmas => <(String, String)>[
-      ('One friend in each row and column.', 'friend'),
+      ('Never two friends in one row or one column.', 'friend'),
       ('Reindeer stay out of houses, shops, halls and vehicles.', 'reindeer'),
       ('Frosty never goes indoors or into vehicles.', 'frosty'),
       ('The friend alone in an area with the lost thing found it.', 'thing'),
@@ -182,6 +184,15 @@ mixin EnUi on WordingBase, EnCommon {
   /// Short notices of the case screen.
   @override
   String get noticeBlocked => 'Nobody can stand there.';
+  // A tap on a blocked square of a Cats case (owner, 2026-12-05,
+  // problem 97: "instead of 'Nobody can stand there' perhaps we should
+  // say something like 'No cats are there'"). Approved (owner, 2026-12-05, problem 97).
+  @override
+  String get noticeNoCat => 'No cat can go there.';
+  // The water rule of a Cats case (GEN-070), also what a tap on the
+  // water says (owner, 2026-12-05, problem 97, "Say the rule").
+  @override
+  String get catsWaterRule => "Cats don't go in the water.";
   @override
   String get noticeMisfit =>
       'Everyone is placed, but something does not fit yet.';
@@ -295,8 +306,13 @@ mixin EnUi on WordingBase, EnCommon {
       final other = squares == 2 && (most == null || most == 2)
           ? 'other square'
           : 'other squares';
+      // "the reeds' other square": the possessive of a plural name
+      // (owner, 2026-12-06 (review walkthrough); "the reeds's" until then).
+      final its = enPlurals.contains(object) || enPlurals.contains(it)
+          ? "$it'"
+          : "$it's";
       return 'It covers $many squares. If a cat is on one of the squares, it '
-          'is "$on" the $it, not "beside" the $it\'s $other.';
+          'is "$on" the $it, not "beside" the $its $other.';
     }
     // The owner's wording of 2026-12-01 for the bed, with each object's
     // own name.

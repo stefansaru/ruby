@@ -128,7 +128,7 @@ LESSONS = [
         lift("Take it back", "Tap {B} on the [[grid|grid]] to lift {B:him} off again.", "B"),
         place("The right square", "The Hills have one square in row 3. Tap it.", "B", "D3"),
         hint("Stuck?", "Tap the lightbulb at the top for hints."),
-        hint_next("The marks", "A mark is a square left for {C}. The bar says why. Tap Next."),
+        hint_next("The marks", "A mark is a square left for {C}. The hint says why. Tap Next."),  # owner, 2026-12-06 (review walkthrough)
         place("Place {C}", "One green mark is left. Tap it.", "C", "A4"),
         more("One more statement", "The lightbulb on a card gives one more true statement. No case needs these extra statements; they are there when you want a little help. Tap it.", "A"),
         restart("Start again", "The round arrow clears the board. Tap it."),
@@ -141,7 +141,7 @@ LESSONS = [
         place("{C} was on the rug", "There is one rug. Tap it.", "C", "C3"),
         say("Beside the table", "{B} was **beside** a table: directly left, right, above or below it, in the [[samearea|same area]]. In the Kitchen that makes two squares.", sq("A3", "B4")),
         say("Not through a wall", "These two squares touch the table too, but they are in other [[area|areas]]. A wall is in between: not beside.", sq("B2", "C3")),
-        say("Not at a corner", "These two touch the table only at a corner. Diagonals never count.", sq("A4", "C4")),
+        say("Not at a corner", "These two touch the table only at a corner. For beside, diagonals never count.", sq("A4", "C4")),  # owner, 2026-12-06 (review walkthrough)
         place("Place {B}", "{C} already has row 3, so the square in row 3 is out.", "B", "B4"),
         place("Now {A}", "{B} has column 2, so the right half of the bed is out.", "A", "A1"),
         place("The last square", "One row and one column are left.", "V", "D2"),
@@ -160,7 +160,7 @@ LESSONS = [
         lift("Take it back", "Tap {B} to lift {B:him} off.", "B"),
         place("Place {B}", "Row 3 is {A}'s and column 3 is {C}'s. That leaves the square left of the well.", "B", "A4"),
         place("The last square", "Row 2 is left. Columns 1, 3 and 5 are taken and a cow stands in column 4.", "V", "B2"),
-        tip("A tip for later", "When stuck, look along rows and columns. One with a single free square must hold someone, even before you know who."),
+        tip("A tip for later", "When stuck, look along the rows that must hold someone. One with a single free square has someone, or {V}, there, even before you know who."),  # owner, 2026-12-06 (review walkthrough)
     ]),
     ("Corners, edges, doors and windows, and a grid with a square missing", True, [
         say("A square is missing", "This [[grid|grid]] has no square at the top right. A missing square is not there at all: nobody stands on it.", GRID),
@@ -208,7 +208,7 @@ LESSONS = [
         place("Place {A}", "Without the chair, one square of the Garden is left.", "A", "C4"),
         place("The last square", "Row 2 and column 2 are left.", "V", "B2"),
     ]),
-    ("Alone, alone with, exactly one other, more in one area, and how the silent one counts", True, [
+    ("Alone, alone with, exactly one other, more, and how {V} counts", True, [  # owner, 2026-12-06 (review walkthrough)
         say("Company", "These statements count who shared an [[area|area]]. {TheV} counts too, and the statement says so.", CARDS),
         say("Alone", "**Alone**: nobody else was in that [[area|area]], not even {V}.", card("A")),
         say("Alone with", "**Alone with** {C}: the [[area|area]] held exactly those two.", card("B")),
@@ -259,7 +259,7 @@ LESSONS = [
     ]),
     ("Seeing an object, steps apart, an object on two sides", True, [
         place("Place {D}", "{D} was on a bench. There is one.", "D", "D4"),
-        say("On exactly 2 sides", "{C} had a bin on **exactly 2 sides**: two of the four squares around hold a bin, in the [[samearea|same area]]. Only one square has a bin above and a bin below.", sq("E2")),
+        say("On exactly 2 sides", "{C} had a bin on **exactly 2 sides**: two of the four squares above, below, left and right of that square hold a bin, in the [[samearea|same area]]. Only one square has a bin above and a bin below.", sq("E2")),  # owner, 2026-12-06 (review walkthrough)
         place("Place {C}", "Tap {sq:E2}.", "C", "E2"),
         say("Seeing", "To **see** a fountain: look straight up, down, left or right. The first object met is a fountain. From these two squares it is.",
             sq("A1", "C1")),
@@ -290,7 +290,7 @@ LESSONS = [
         place("Place {B}", "In the Hall, in a corner of the [[grid|grid]].", "B", "A4"),
         place("Place {C}", "Beside a rose bush, in row 2.", "C", "C2"),
         say("Which one is the lie?", "The chairs: one is in {C}'s row and the other in {B}'s row. {A} was on neither. So 'on a chair' is the lie.", sq("B2", "D4")),
-        place("Place {A}", "So {A}'s 'row 1' is true. Columns 1 and 3 are taken and a rose bush blocks column 4.", "A", "B1"),
+        place("Place {A}", "So {A}'s 'row 1' is true. Columns 1 and 3 are taken and a rose bush blocks the square in column 4.", "A", "B1"),  # owner, 2026-12-06 (review walkthrough)
         place("The last square", "Row 3 and column 4 are left.", "V", "D3"),
         tip("When you are stuck", "Start with whoever has the fewest possible squares. Read every word again. Look along rows and columns. Or ask for a hint."),
     ]),

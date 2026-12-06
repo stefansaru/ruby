@@ -85,11 +85,14 @@ class AreaDef {
 /// The case text names it by [name] (docs/Levels.md); the wording says it.
 enum BarredRule {
   /// Animals stay out of the buildings of people: out of every area
-  /// indoors but a barn, a shed, a garage, a boat house or a luggage car
-  /// ("Reindeer stay out of houses, shops and halls.").
+  /// indoors but a stable's room, a garage or a boat house (a luggage car
+  /// too until the night of 2026-12-05, problem 105), and off what one
+  /// sits on but ground-like things (problem 106). Said with the case's
+  /// own areas and objects ("Reindeer stay only in the Paddock.").
   animals,
 
-  /// Never indoors ("Frosty never goes indoors.").
+  /// Never indoors, and on no vehicle ("Frosty doesn't go in the
+  /// Kitchen.").
   outdoors,
 }
 
@@ -518,7 +521,8 @@ class CaseDef {
   }
 
   /// Whether [cell] is bare floor of a closed area (GEN-070): the water of
-  /// a Cats case. The grid draws the game's cross on it from the start.
+  /// a Cats case. No cross is drawn on it since 2026-12-05 (problem 97); a
+  /// tap on it says the water rule.
   bool isClosed(int cell) =>
       cells[cell].kind < 0 && areas[cells[cell].area].closed;
 

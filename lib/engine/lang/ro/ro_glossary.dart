@@ -20,8 +20,10 @@ roGlossary = <String, (String, String)>{
   // read it (TODO 142).
   'area': (
     'Zonă',
-    'O cameră sau o zonă a hărții, între pereți groși, cu numele ei pe o '
-        'etichetă. Toți cei din aceeași zonă o împart.',
+    // ChatGPT's rewrite (owner, 2026-12-06 (review walkthrough)): no "zonă" inside "zonă".
+    'O parte a grilei, delimitată de pereți groși și numită pe o etichetă. '
+        'Poate fi o cameră sau un loc de afară. Toți cei aflați între aceiași '
+        'pereți sunt în aceeași zonă.',
   ),
   'grid': (
     'Grilă',
@@ -31,18 +33,22 @@ roGlossary = <String, (String, String)>{
   ),
   'rowcol': (
     'Rând și coloană',
-    'Coloanele și rândurile au **numere**, scrise în jurul grilei: '
-        'coloanele de la stânga, rândurile de sus. O căsuță se numește după '
-        'amândouă: **coloana 3, rândul 2**. Pe un rând este mereu {one}, și '
-        'pe o coloană la fel.',
+    // ChatGPT's rewrite (owner, 2026-12-06 (review walkthrough)); the last sentence
+    // "never two", as the rules card, since a column can be empty.
+    'Coloanele și rândurile au **numere** scrise pe marginea grilei. '
+        'Numerotarea coloanelor începe din stânga, iar cea a rândurilor, de '
+        'sus. Numele unei căsuțe le cuprinde pe amândouă: **coloana 3, rândul '
+        '2**. Pe un rând nu sunt niciodată {two}, și nici pe o coloană.',
   ),
+  // "printre movile" (was "printre pini", an area Romanian lacks):
+  // ChatGPT + Gemini review, 2026-12-06.
   'in': (
     'În',
     '**În** bucătărie înseamnă pe oricare căsuță a zonei cu acest nume. '
         'Pereții groși arată unde se termină o zonă, iar numele ei este '
         'scris pe perete. La '
         'unele zone se spune **pe**, **la** sau **printre**: pe punte, la '
-        'bar, printre pini. Înțelesul este același.',
+        'bar, printre movile. Înțelesul este același.',
   ),
   'on': (
     'Pe',
@@ -50,16 +56,18 @@ roGlossary = <String, (String, String)>{
         'sta: un scaun, un pat, un covor. Altele, cum este o masă, ocupă '
         'toată căsuța și nimeni nu poate sta acolo.',
   ),
+  // "aflată chiar deasupra, dedesubt, la stânga sau la dreapta" here and
+  // in 'sides': Gemini review + agent, 2026-12-06.
   'beside': (
     'Lângă',
-    '**Lângă** înseamnă pe căsuța de chiar deasupra, de dedesubt, din '
-        'stânga sau din dreapta obiectului, în aceeași zonă. O căsuță pe '
+    '**Lângă** înseamnă pe căsuța aflată chiar deasupra, dedesubt, la '
+        'stânga sau la dreapta obiectului, în aceeași zonă. O căsuță pe '
         'diagonală nu se pune. Nici o căsuță de după un perete nu se pune. '
         'Cine este **pe** un obiect lung este pe el, nu lângă el.',
   ),
   'sides': (
     'Pe exact N laturi',
-    'Numără căsuțele de chiar deasupra, de dedesubt, din stânga și din '
+    'Numără căsuțele aflate chiar deasupra, dedesubt, la stânga și la '
         'dreapta, din aceeași zonă, pe care se află obiectul. **Exact 2 '
         'laturi** înseamnă două dintre ele: nici mai multe, nici mai puține.',
   ),
@@ -103,23 +111,27 @@ roGlossary = <String, (String, String)>{
   'above': (
     'Mai sus, mai jos',
     '**Mai sus** decât cineva înseamnă pe oricare rând aflat mai sus pe '
-        'grilă, pe orice coloană. Nu trebuie să fie rândul imediat următor. '
+        'grilă, pe orice coloană. Nu trebuie să fie rândul alăturat. '
         'La fel este și pentru **mai jos**.',
   ),
+  // "alăturat(ă)" here and in 'above': Gemini review + agent, 2026-12-06;
+  // the title "La stânga, la dreapta": ChatGPT + Gemini review, 2026-12-06.
   'left': (
-    'Mai la stânga, mai la dreapta',
+    'La stânga, la dreapta',
     '**Mai la stânga** decât cineva înseamnă pe oricare coloană aflată mai '
-        'la stânga, pe orice rând. Nu trebuie să fie coloana imediat '
-        'următoare. La fel este și pentru **mai la dreapta**.',
+        'la stânga, pe orice rând. Nu trebuie să fie coloana alăturată. '
+        'La fel este și pentru **mai la dreapta**.',
   ),
   'both': (
-    'Mai sus și mai la dreapta',
+    // owner, 2026-12-06 (review walkthrough): the title fits.
+    'Mai sus și la dreapta',
     'Amândouă deodată: mai sus **și** mai la dreapta. La orice distanță '
         'în fiecare direcție, nu doar pe diagonală. La fel este și pentru '
         'celelalte trei perechi.',
   ),
   'exactly': (
-    'Exact N rânduri sau coloane',
+    // owner, 2026-12-06 (review walkthrough): the English changed.
+    'Distanță exactă',
     '**Cu exact 2 rânduri mai sus** stabilește distanța în rânduri și lasă '
         'coloana liberă. Cu coloanele este invers.',
   ),
@@ -130,8 +142,11 @@ roGlossary = <String, (String, String)>{
   ),
   'steps': (
     'Pași',
-    '**Pașii** numără rândurile plus coloanele care îi despart pe cei doi. '
-        'Două rânduri mai jos și o coloană într-o parte fac 3 pași.',
+    // owner, 2026-12-06 (review walkthrough): the English changed.
+    '**Pașii** sunt câte rânduri în sus sau în jos plus câte coloane la '
+        'stânga sau la dreapta trebuie parcurse ca să ajungi de la o căsuță '
+        'la cealaltă. Două rânduri mai jos și o coloană într-o parte fac 3 '
+        'pași.',
   ),
   'samearea': (
     'Aceeași zonă',
@@ -146,28 +161,35 @@ roGlossary = <String, (String, String)>{
   ),
   'alonewith': (
     'Singur cu',
-    '**Singur cu** cineva înseamnă că în zonă sunt doar cel care vorbește '
-        'și cei numiți, și nimeni altcineva.',
+    // ChatGPT's rewrite (owner, 2026-12-06 (review walkthrough)).
+    '**Singur cu** cineva înseamnă că în zonă se află doar cel care '
+        'vorbește și cei pe care îi numește. Nimeni și nimic în plus.',
   ),
   'others': (
     'Cine mai era în zonă',
     // DRAFT 2026-12-02 (TODO 142): {V} counts only when everyone is
     // counted, never by he or she or by a look (GEN-059).
-    'Numără pe toată lumea din zona celui care vorbește, în afară de el, '
-        'inclusiv {V}, dar numai când afirmația îi numără pe toți: niciodată '
-        'când numără după el sau ea, ori după ce poartă cineva. **Mai era '
-        'exact 1** înseamnă unul, nu doi și nu niciunul.',
+    // ChatGPT's rewrite (owner, 2026-12-06 (review walkthrough)), with the mode's
+    // {men} and {women}.
+    'Nu îl număra pe cel care vorbește. Numără-i pe ceilalți din zona lui. '
+        'Dacă afirmația îi numără pe toți, numără și {V}. Dacă se referă doar '
+        'la {men}, la {women} sau la cei care poartă ceva anume, nu număra '
+        '{V}. **Mai era exact 1** înseamnă că numărul este 1, nici mai mare, '
+        'nici mai mic.',
   ),
   'only': (
     'Doar el, doar ea',
-    'Este adevărat despre cel care vorbește și despre **nimeni '
-        'altcineva**: nici {V} nu face excepție.',
+    // ChatGPT's rewrite (owner, 2026-12-06 (review walkthrough)): "nimănui
+    // altcuiva, nici lucrului furat".
+    'Afirmația se potrivește celui care vorbește. Nu se potrivește '
+        '**nimănui altcuiva**, nici {Vdat}.',
   ),
   'twogrids': (
     'Două grile',
-    'Unele cazuri au două grile. Fiecare are rândurile și coloanele ei, '
-        'iar în fiecare grilă este {each} pe rând și pe coloană. Pe '
-        '**aceeași grilă** înseamnă că amândoi sunt pe una dintre ele.',
+    // ChatGPT's rewrite, no masculine "amândoi" (owner, 2026-12-06 (review walkthrough)).
+    'Unele cazuri au două grile, fiecare cu rândurile și coloanele ei. Pe '
+        'fiecare grilă este {each} pe fiecare rând și pe fiecare coloană. Pe '
+        '**aceeași grilă** înseamnă că {theTwo} sunt pe una și aceeași grilă.',
   ),
   'position': (
     'Aceeași poziție',
@@ -182,7 +204,8 @@ roGlossary = <String, (String, String)>{
   'general': (
     'Afirmații despre toți',
     'O afirmație pe care nu o spune nimeni este despre toți și este mereu '
-        'adevărată. Se numără și {V}, la fel ca oricine altcineva.',
+        // owner, 2026-12-06 (review walkthrough): the English changed.
+        'adevărată. Când îi numără pe toți, se numără și {V}.',
   ),
   'notouch': (
     'Fără vecini',
@@ -202,7 +225,9 @@ roGlossary = <String, (String, String)>{
 const String roOnCats =
     '**Pe** un obiect înseamnă pe căsuța lui. O pisică poate sta pe multe '
     'obiecte: un scaun, un dulap lat cu cărți, un copac. **În** copac, în '
-    'cutie sau în coș se socotește tot „pe” obiect. Altele, cum este o masă, '
+    // owner, 2026-12-06 (review walkthrough): a fireplace, not a table.
+    'cutie sau în coș se socotește tot „pe” obiect. Altele, cum este un '
+    'șemineu, '
     'ocupă toată căsuța și nicio pisică nu poate sta acolo. Pisicile nu '
     'intră în apă.';
 
@@ -213,11 +238,18 @@ mixin RoGlossary on WordingBase {
   @override
   String termText(String id, Mode mode) =>
       (id == 'on' && mode == Mode.cat ? roOnCats : roGlossary[id]!.$2)
+      // The thing after "nici" in the dative (owner, 2026-12-06 (review walkthrough)).
+      .replaceAll('{Vdat}', switch (mode) {
+        Mode.detective => 'lucrului furat',
+        Mode.cat => 'lucrului ascuns sau pierdut',
+        Mode.christmas => 'lucrului pierdut',
+      })
       .replaceAll('{V}', switch (mode) {
         // "what was stolen" (owner, 2026-12-02; agent draft, TODO 142).
         Mode.detective => 'ce a fost furat',
         // "what was hidden" (owner, 2026-12-02; "șoricelul" until then).
-        Mode.cat => 'ce a fost ascuns',
+        // "or lost": owner, 2026-12-06 (review walkthrough).
+        Mode.cat => 'ce a fost ascuns sau pierdut',
         Mode.christmas => 'ce s-a pierdut',
       })
       // The cats are "pisică" since 2026-12-03 ("animal" until then; the
@@ -231,6 +263,22 @@ mixin RoGlossary on WordingBase {
         Mode.detective => 'câte o persoană',
         Mode.cat => 'câte o pisică',
         Mode.christmas => 'câte un prieten',
+      })
+      .replaceAll('{theTwo}', switch (mode) {
+        Mode.detective => 'cele două persoane',
+        Mode.cat => 'cele două pisici',
+        Mode.christmas => 'cei doi prieteni',
+      })
+      // owner, 2026-12-06 (review walkthrough): who "{men}" and "{women}" are.
+      .replaceAll('{men}', switch (mode) {
+        Mode.detective => 'bărbați',
+        Mode.cat => 'motani',
+        Mode.christmas => 'băieți',
+      })
+      .replaceAll('{women}', switch (mode) {
+        Mode.detective => 'femei',
+        Mode.cat => 'pisici femele',
+        Mode.christmas => 'fete',
       })
       .replaceAll('{two}', switch (mode) {
         Mode.detective => 'două persoane',

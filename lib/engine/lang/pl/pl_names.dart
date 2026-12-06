@@ -20,6 +20,12 @@ import 'pl_titles.dart';
 /// "osoby": they are "postacie").
 enum Folk { people, cats, cast }
 
+/// The vehicles a Polish speaker sits "na", not "w": "na drewnianych
+/// sankach" (owner, 2026-12-06 (review walkthrough), GEN-078 exception for
+/// Polish; as Romanian's `roInKinds`, the other way round). Everyone else
+/// is "w" a vehicle and a cat "na" it ([PlNames.onPrep]).
+const Set<String> plOnVehicles = <String>{'toboggan'};
+
 mixin PlNames on WordingBase {
   @override
   bool knows(NameKind kind, String key) => switch (kind) {
@@ -176,6 +182,10 @@ mixin PlNames on WordingBase {
   /// (GEN-078; owner, 2026-12-05; agent draft, TODO 142). Polish has no
   /// article, so the one object of its kind needs nothing (GEN-074).
   String onPrep(CaseDef c, int kind, Mode mode) {
+    // owner, 2026-12-06 (review walkthrough), GEN-078 exception for
+    // Polish: one sits "na sankach", so the vehicles of [plOnVehicles]
+    // keep their own "na" for everyone (TODO 260 b).
+    if (plOnVehicles.contains(c.kinds[kind].name)) return 'na';
     if (isVehicle(c, kind)) return insideVehicle(c, kind, mode) ? 'w' : 'na';
     return objectOf(c, kind).prep ?? 'na';
   }

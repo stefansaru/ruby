@@ -4,7 +4,7 @@
 /// Three kinds of difference: another word for the same thing ("autocarro"
 /// for "ônibus", "comboio" for "trem", "casa de banho" for "banheiro",
 /// "relvado" for "gramado"), another spelling ("Receção", "túlipa",
-/// "telefónica", "metro"), and another habit ("Rés-do-chão" for "Térreo").
+/// "telefónica", "metro"), and another habit ("Rés do chão" for "Térreo").
 // dart format off
 // ignore_for_file: lines_longer_than_80_chars
 library;
@@ -16,9 +16,11 @@ const Map<String, N> ptObjects = <String, N>{
   // The objects of input/new26 (owner's room audit, "Approve all",
   // 2026-12-05): agent drafts (TODO 142).
   'vanity unit': ('móvel de lavatório', 'm'),
-  'camp chair': ('poltrona desdobrável', 'f'),
+  // Brazil's "poltrona dobrável" (ChatGPT + Gemini review, 2026-12-06:
+  // "desdobrável" is unfolding; their "cadeira dobrável" would hold the
+  // chair's "cadeira", GEN-069).
   'washstand': ('lavatório de pé', 'm'),
-  'coffee bar': ('balcão de café expresso', 'm'),
+  // ChatGPT + Gemini review, 2026-12-06: 23 letters for about 22; Brazil's "balcão de expresso" ("balcão de café" would share "café" with the coffee sacks).
   'hedge': ('sebe', 'f'),
   'wardrobe': ('roupeiro', 'm'),
   'clothes rack': ('bengaleiro', 'm'),
@@ -29,8 +31,14 @@ const Map<String, N> ptObjects = <String, N>{
   'volleyball net': ('rede de voleibol', 'f'),
   'surfboard': ('prancha de surf', 'f'),
   'reeds': ('canavial', 'm'),
-  'lamp': ('candeeiro', 'm'),
-  'lantern': ('lanterna', 'f'),
+  // A street lamp, English "street lamp" (2026-12-06; the name review:
+  // "candeeiro de rua"); "candeeiro" alone is a lamp indoors. The lantern
+  // on a post is the "lampião", as in Brazil (owner's ruling of 2026-12-06
+  // on the name review): in Portugal a "lanterna" is first a torch.
+  'lamp': ('candeeiro de rua', 'm'),
+  // A thick gym mat: "colchão de ginástica" in Portugal (owner's ruling of
+  // 2026-12-06 on the name review); Brazil's "colchonete".
+  'mat': ('colchão de ginástica', 'm'),
   'display case': ('vitrina', 'f'),
   'service counter': ('guiché', 'm'),
   // The new kinds of the evening of 2026-12-02: agent drafts (TODO 183).
@@ -43,10 +51,14 @@ const Map<String, N> ptObjects = <String, N>{
   'bunk berth': ('beliche de comboio', 'm'),
   'luggage rack': ('porta-bagagens', 'm'),
   'reception desk': ('balcão de receção', 'm'),
-  'lane rope': ('corda de pista', 'f'),
+  // ChatGPT + Gemini (second opinion), 2026-12-06: the pool's word;
+  // "corda de pista" was a calque.
+  'lane rope': ('separador de pista', 'm'),
   'bus': ('autocarro', 'm'),
   'trough': ('manjedoura', 'f'),
-  'blackboard': ('quadro', 'm'),
+  // Gemini + ChatGPT (second opinion), 2026-12-06: "quadro" alone is also
+  // the stolen painting.
+  'blackboard': ('quadro de giz', 'm'),
   'pool table': ('mesa de bilhar', 'f'),
   'fountain': ('fonte', 'f'),
   'swing': ('baloiço', 'm'),
@@ -61,6 +73,13 @@ const Map<String, N> ptObjects = <String, N>{
   'phone box': ('cabine telefónica', 'f'),
   // Drawn as a chair lift (owner, 2026-12-04).
   'ski lift': ('telecadeira', 'f'),
+  // Brazil's "arbusto de frutinhas" (owner, 2026-12-06 (review
+  // walkthrough)): Portugal keeps "bagas".
+  'bush': ('arbusto de bagas', 'm'),
+  // Brazil's "colchão inflável" (ChatGPT + Gemini (second opinion),
+  // 2026-12-06) is not Portugal's spelling ("insuflável"): Portugal keeps
+  // its word.
+  'air mattress': ('colchão de ar', 'm'),
   // The modern Engine (2026-12-04): agent draft (TODO 142).
   'control console': ('consola de comando', 'f'),
 };
@@ -77,21 +96,27 @@ const Map<String, N> ptAreas = <String, N>{
   'Sleeper': ('Carruagem-cama', 'f'),
   'Luggage Car': ('Furgão', 'm'),
   // Problem 80 (2026-12-04): no area shares a word with an object of its
-  // place (agent draft, TODO 142).
-  'Tents': ('Clareira', 'f'),
+  // place (agent draft, TODO 142). The Tents are Brazil's "Acampamento"
+  // since 2026-12-06 (owner's ruling on the name review; "Clareira" here
+  // until then).
   'Dunes': ('Colinas', 'fp'),
   'Boat House': ('Barracão', 'm'),
   'Kiosk Corner': ('Passeio', 'm'),
-  'Ice Rink': ('Patinagem', 'f'),
+  // ChatGPT + Gemini review, 2026-12-06: "Patinagem" is the skating, not the rink; Brazil's "Rinque".
   'Lobby': ('Átrio', 'm'),
   'Suite': ('Suite', 'f'),
   'Lawn': ('Relvado', 'm'),
   'Playground': ('Parque Infantil', 'm'),
   'Porch': ('Alpendre', 'm'),
+  // Problem 108 (owner, 2026-12-05): a balcony is a "varanda" in Portugal,
+  // a "sacada" in Brazil, where "varanda" is the porch.
+  'Balcony': ('Varanda', 'f'),
   'Store Room': ('Armazém', 'm'),
   'Loading Bay': ('Cais de Carga', 'm'),
   'Sleigh Shed': ('Depósito', 'm'),
-  'Frozen Pond': ('Lagoa', 'f'),
+  // owner, 2026-12-06 (review walkthrough): "Lagoa Gelada", allowed beside
+  // the ice hole (TODO 259 (a)).
+  'Frozen Pond': ('Lagoa Gelada', 'f'),
   'Post Office': ('Correios', 'mp'),
   'Inn': ('Estalagem', 'f'),
   'Meeting Room': ('Sala de Reuniões', 'f'),
@@ -101,8 +126,8 @@ const Map<String, N> ptAreas = <String, N>{
   'Snack Bar': ('Snack-bar', 'm'),
   'Commentary Box': ('Cabine de Comentários', 'f'),
   'Laundry': ('Lavandaria', 'f'),
-  'Roof Terrace': ('Terraço', 'm'),
-  'Courtyard': ('Pátio Interior', 'm'),
+  // The Roof Terrace is Brazil's "Terraço" since 2026-12-06.
+  // The Courtyard is Brazil's "Pátio" (ChatGPT review + agent, 2026-12-06; 14 letters).
   'Cellar': ('Cave', 'f'),
   'Terrace': ('Esplanada', 'f'),
   'Tulip Beds': ('Jardim de Túlipas', 'm'), // GEN-076, 2026-12-05
@@ -118,14 +143,25 @@ const Map<String, N> ptAreas = <String, N>{
   'Green': ('Relvado', 'm'),
   'Tube Station': ('Metro', 'm'),
   'Christmas Market': ('Mercado', 'm'),
-  'Town Hall': ('Câmara Municipal', 'f'),
+  // ChatGPT + Gemini (second opinion), 2026-12-06: 16 letters for a tab of
+  // about 12; "na Câmara" is Portugal's own way to say it.
+  'Town Hall': ('Câmara', 'f'),
   'Chocolate Shop': ('Chocolataria', 'f'),
-  'Skating Rink': ('Pista de Patinagem', 'f'),
+  // The Skating Rink is Brazil's "Rinque" (ChatGPT review + agent, 2026-12-06; 18 letters).
   'Tram Stop': ('Paragem do Elétrico', 'f'),
   'Department Store': ('Grandes Armazéns', 'mp'),
   'Coffee House': ('Cafetaria', 'f'),
-  'Rooftop Garden': ('Jardim do Terraço', 'm'),
-  'Station Hall': ('Átrio da Estação', 'm'),
+  // The Rooftop Garden is Brazil's "Jardim" (ChatGPT review + agent, 2026-12-06; 17 letters).
+  // ChatGPT review + agent, 2026-12-06 (16 letters).
+  'Station Hall': ('Átrio', 'm'),
+  // Brazil's "Sala do Sono" since 2026-12-06; "sesta" is Portugal's word.
+  'Nap Room': ('Sala da Sesta', 'f'),
+  // Brazil's "Sala" and "1ª/2ª Classe" since the second opinion of
+  // 2026-12-06 (ChatGPT + Gemini): Portugal keeps its names ("Saleta" is
+  // Portugal's word; Portugal writes "1.ª").
+  'Parlour': ('Saleta', 'f'),
+  'First Class': ('Primeira Classe', 'f'),
+  'Second Class': ('Segunda Classe', 'f'),
   'Rental Hut': ('Cabana de Aluguer', 'f'),
   'Fir Forest': ('Floresta de Abetos', 'f'),
   'Summit': ('Cume', 'm'),
@@ -133,7 +169,8 @@ const Map<String, N> ptAreas = <String, N>{
   // 2026-12-02 (draft, TODO 142).
   'Snowy Lawn': ('Relvado', 'm'),
   'Snowy Path': ('Caminho', 'm'),
-  'Sledge Hill': ('Encosta dos Trenós', 'f'),
+  // "Encosta dos Trenós" until 2026-12-06: see Brazil's "Ladeira".
+  'Sledge Hill': ('Encosta', 'f'),
 };
 
 const Map<String, N> ptPlaces = <String, N>{
@@ -149,12 +186,13 @@ const Map<String, N> ptPlaces = <String, N>{
   'grandma': ('Casa da Avó', 'f'),
 };
 
-/// The British "Ground Floor" is the "Rés-do-chão"; the British "First
+/// The British "Ground Floor" is the "Rés do chão"; the British "First
 /// Floor" is the "Primeiro Andar", as in Portugal.
 const Map<String, N> ptGrids = <String, N>{
   'East Woods': ('Bosque Este', 'm'),
   'Farmyard': ('Pátio da Quinta', 'm'),
-  'Ground Floor': ('Rés-do-chão', 'm'),
+  // Without hyphens since the 1990 agreement, as "objeto" and "receção" here (Gemini review + agent, 2026-12-06).
+  'Ground Floor': ('Rés do chão', 'm'),
   'Front Cars': ('Carruagens da Frente', 'fp'),
   'Rear Cars': ('Carruagens de Trás', 'fp'),
   'Lakeside': ('Margem do Lago', 'f'),
@@ -175,7 +213,11 @@ const Map<String, N> ptFinds = <String, N>{
   // "de brinquedo", not "de brincar" (tutorial audit pt-PT, 2026-12-03).
   'toy_bird': ('passarinho de brinquedo', 'm'),
   'collar_bell': ('guizo da coleira', 'm'),
-  'treat_bag': ('saquinho de guloseimas', 'm'),
+  // ChatGPT + Gemini (second opinion), 2026-12-06: "guloseimas" are
+  // sweets, not cat treats.
+  'treat_bag': ('saco de petiscos', 'm'),
+  // Always plural in Portugal (ChatGPT + Gemini review, 2026-12-06).
+  'sardine_tin': ('lata de sardinhas', 'f'),
 };
 
 const Map<String, N> ptLost = <String, N>{
@@ -184,6 +226,9 @@ const Map<String, N> ptLost = <String, N>{
   // "de brinquedo", not "de brincar" (tutorial audit pt-PT, 2026-12-03).
   'toy_train': ('comboio de brinquedo', 'm'),
   'toy_drum': ('tambor de brinquedo', 'm'),
+  // ChatGPT + Gemini (second opinion), 2026-12-06: "bengala doce" read as
+  // translated (Brazil keeps it).
+  'candy_cane': ('bengala de açúcar', 'f'),
 };
 
 const Map<String, N> ptTitleNouns = <String, N>{
@@ -258,6 +303,10 @@ const Map<String, N> ptTitleNouns = <String, N>{
   'Toy Bird': ('passarinho', 'm'),
   'Collar Bell': ('sininho', 'm'),
   'Cat Treat Bag': ('guloseima', 'f'),
+  // As the find (ChatGPT + Gemini review, 2026-12-06).
+  'Sardine Tin': ('lata de sardinhas', 'f'),
+  // Problem 108 (2026-12-05): Portugal's balcony, as its area.
+  'Balcony': ('varanda', 'f'),
 };
 
 /// Portugal's table for [kind], or null when it has no difference there.

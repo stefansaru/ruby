@@ -160,7 +160,9 @@ const Map<String, EsNoun> esObjects = <String, EsNoun>{
   'cat tunnel': EsNoun.m('túnel para gatos'),
   // Problem 80 (2026-12-04): the roofs are tiled, so the area stays
   // "Tejados" and the chimney loses "de tejado".
-  'chimney': EsNoun.f('chimenea'),
+  // ChatGPT + Gemini (second opinion), 2026-12-06: apart from the fireplace
+  // "chimenea" without the Rooftops' "Tejados". "chimenea" until then.
+  'chimney': EsNoun.f('chimenea exterior'),
   'skylight': EsNoun.f('claraboya'),
   // Drawn in every way they lie on 2026-12-03 (docs/Art.md 12.27), in
   // the packs since: agent drafts (TODO 142).
@@ -197,10 +199,15 @@ const Map<String, EsNoun> esObjects = <String, EsNoun>{
   'bank teller counter': EsNoun.m('puesto del cajero'),
   'vanity unit': EsNoun.m('mueble de lavabo'),
   'larder shelves': EsNoun.f('estantería de conservas'),
-  'wrapping table': EsNoun.m('tablero de envolver'),
+  // English "parcel bench". Not "tablero", the game's word for the grid
+  // (ChatGPT + Gemini review, 2026-12-06; their "mesa" would hold the
+  // workshop table's name, GEN-069). "tablero de envolver" until then.
+  'wrapping table': EsNoun.m('banco de paquetes'),
   'corner cafe counter': EsNoun.f('barra de esquina'),
   'chocolate fountain': EsNoun.f('fuente de cacao'),
-  'sweet jar shelf': EsNoun.f('repisa de tarros de caramelos'),
+  // 29 letters for a card title of about 22 (ChatGPT + Gemini review,
+  // 2026-12-06; "repisa de tarros de caramelos" until then).
+  'sweet jar shelf': EsNoun.f('repisa de caramelos'),
   'coffee sacks': EsNoun.mp('sacos de café'),
   'cake stand': EsNoun.m('soporte para tartas'),
   'toy shelf': EsNoun.f('repisa de peluches'),
@@ -212,8 +219,15 @@ const Map<String, EsNoun> esObjects = <String, EsNoun>{
   'ship wheel': EsNoun.m('timón'),
   'deckchair': EsNoun.f('hamaca'),
   'camp chair': EsNoun.f('butaca plegable'),
-  'saddle rack': EsNoun.m('soporte de sillas de montar'),
-  'washstand': EsNoun.m('aguamanil'),
+  // owner, 2026-12-06 (review walkthrough): 27 letters for a card title of
+  // about 22; shares "Monturas" with the Tack Room of the stable, allowed as
+  // Gym / gym mat. "soporte de sillas de montar" until then.
+  'saddle rack': EsNoun.m('soporte de monturas'),
+  // Owner's ruling of 2026-12-06 on the name review: a word a child knows,
+  // not "aguamanil" (a ewer). Drawn as a basin standing free on its own
+  // wooden stand, so "lavabo de pie"; plain "lavabo" would also lie
+  // inside the vanity unit's "mueble de lavabo" in the same rooms (GEN-069).
+  'washstand': EsNoun.m('lavabo de pie'),
   'serving trolley': EsNoun.m('carrito de servicio'),
   // The modern Engine (2026-12-04, problem 66): agent drafts (TODO 142).
   'control desk': EsNoun.m('pupitre de mando'),
@@ -251,7 +265,9 @@ const Map<String, EsNoun> esObjects = <String, EsNoun>{
   'long sofa': EsNoun.m('sofá largo'),
   'long table': EsNoun.f('mesa larga'),
   'mannequin': EsNoun.m('maniquí'),
-  'mat': EsNoun.f('esterilla'),
+  // A thick gym mat, English "gym mat" since 2026-12-06 (owner); an
+  // "esterilla" is a thin roll-up mat.
+  'mat': EsNoun.f('colchoneta'),
   'paint pot': EsNoun.m('bote de pintura'),
   'palm': EsNoun.f('palmera'),
   'phone box': EsNoun.f('cabina telefónica'),
@@ -314,7 +330,9 @@ const Map<String, EsNoun> esObjects = <String, EsNoun>{
   // 2026-12-02, the new places' objects (draft, TODO 142).
   'barrier': EsNoun.f('barrera'),
   'basket': EsNoun.f('cesta'),
-  'clock': EsNoun.m('reloj'),
+  // The clock on a post, English "street clock" (owner's ruling of
+  // 2026-12-06 on the name review; "reloj", also a watch, until then).
+  'clock': EsNoun.m('reloj público'),
   'planter': EsNoun.f('jardinera'),
   'ski lift': EsNoun.m('telesilla'),
   'ski rack': EsNoun.m('soporte de esquís'),
@@ -399,7 +417,10 @@ const Map<String, EsNoun> esAreas = <String, EsNoun>{
   'Fishing Hut': EsNoun.f('Caseta'),
   'Flat 1': EsNoun.m('Piso 1'),
   'Flat 2': EsNoun.m('Piso 2'),
-  'Flower Rows': EsNoun.bare('Flores', fem: true, plural: true),
+  // The market's cobbled paths, English "Flower Paths" since 2026-12-06
+  // (owner); "Flores" (flowers, the review's short tab of 2026-12-04)
+  // until then. The name review's word.
+  'Flower Rows': EsNoun.mp('Senderos'),
   'Food Court': EsNoun.m('Merendero'),
   'Front Desk': EsNoun.f('Recepción'),
   'Frozen Pond': EsNoun.m('Estanque helado'),
@@ -415,6 +436,8 @@ const Map<String, EsNoun> esAreas = <String, EsNoun>{
   'Gym': EsNoun.m('Gimnasio'),
   'Hall': EsNoun.m('Pasillo'),
   'school|Hall': EsNoun.m('Salón'),
+  // The same hall at Christmas (problem 108, 2026-12-05; was "Pasillo").
+  'school_xmas|Hall': EsNoun.m('Salón'),
   'museum|Hall': EsNoun.m('Vestíbulo'),
   'Hay Loft': EsNoun.m('Pajar'),
   'High Dunes': EsNoun.fp('Dunas altas'),
@@ -434,7 +457,11 @@ const Map<String, EsNoun> esAreas = <String, EsNoun>{
   'Lawn': EsNoun.m('Césped'),
   'Library': EsNoun.f('Biblioteca'),
   'Living Room': EsNoun.m('Salón'),
-  'Loading Bay': EsNoun.f('Zona de carga'),
+  // owner, 2026-12-06 (review walkthrough): "zona" is the game's one word
+  // for an area, so no name holds it; no article ("en Carga"), as
+  // "Envoltorios" and "Descanso" in the same workshop. "Zona de carga"
+  // until then.
+  'Loading Bay': EsNoun.bare('Carga', fem: true),
   'Lobby': EsNoun.m('Vestíbulo'),
   'Lounge': EsNoun.f('Sala de estar'),
   'Luggage Car': EsNoun.m('Furgón'),
@@ -444,9 +471,17 @@ const Map<String, EsNoun> esAreas = <String, EsNoun>{
   'Market': EsNoun.m('Mercado'),
   'Meeting Room': EsNoun.f('Sala de reuniones'),
   'Old Gate': EsNoun.m('Portón viejo'),
-  'Open Ice': EsNoun.m('Lago'),
-  'Open Office': EsNoun.f('Oficina'),
-  'Orchard': EsNoun.m('Huerto'),
+  // The frozen lake's open ice (owner, 2026-12-06: "Ice everywhere";
+  // "Lago" until then).
+  'Open Ice': EsNoun.m('Hielo'),
+  // Not the place's own name "Oficina" (owner's ruling of 2026-12-06 on
+  // the name review; a place in no pack yet).
+  'Open Office': EsNoun.f('Sala de trabajo'),
+  // An orchard, not a vegetable "huerto" (owner's ruling of 2026-12-06 on
+  // the name review). Only apple trees are drawn there, but "Manzanal"
+  // reads as the apple tree "manzano" that stands in it (problem 80), so
+  // the review's other word.
+  'Orchard': EsNoun.m('Huerto frutal'),
   'Paddock': EsNoun.m('Cercado'),
   'Paint Room': EsNoun.f('Sala de arte'),
   'Palm Grove': EsNoun.m('Palmeral'),
@@ -543,7 +578,8 @@ const Map<String, EsNoun> esAreas = <String, EsNoun>{
   'Back Yard': EsNoun.m('Patio'),
   'Cafe Room': EsNoun.m('Café'),
   'Carol Hall': EsNoun.bare('Villancicos', plural: true),
-  'Fire Escape': EsNoun.f('Escalera de incendios'),
+  // The Fire Escape until problem 108 (owner, 2026-12-05: "Balcony everywhere").
+  'Balcony': EsNoun.m('Balcón'),
   'Pine Forest': EsNoun.m('Bosque'),
   'Reading Nook': EsNoun.bare('Lectura', fem: true),
   'Nap Room': EsNoun.bare('Siesta', fem: true),
@@ -564,8 +600,10 @@ const Map<String, String> esGrids = <String, String>{
   'Upstairs': 'Planta alta',
   'North Beach': 'Playa norte',
   'South Beach': 'Playa sur',
-  'East Woods': 'Bosque este',
-  'West Woods': 'Bosque oeste',
+  // ChatGPT + Gemini (second opinion), 2026-12-06: "del" keeps "este" from
+  // reading as "this". "Bosque este", "Bosque oeste" until then.
+  'East Woods': 'Bosque del este',
+  'West Woods': 'Bosque del oeste',
   'Old Town': 'Ciudad vieja',
   'New Town': 'Ciudad nueva',
   'Farmyard': 'Corral',
@@ -581,7 +619,9 @@ const Map<String, String> esGrids = <String, String>{
   'North Park': 'Parque norte',
   'South Park': 'Parque sur',
   'Toy Floor': 'Planta de juguetes',
-  'Packing Floor': 'Planta de envíos',
+  // Packing, not shipping (ChatGPT review + agent, 2026-12-06; "Planta de
+  // envíos" until then).
+  'Packing Floor': 'Planta de embalaje',
   'Stalls': 'Cuadras',
   'Paddock': 'Cercado',
   'Upper Village': 'Pueblo alto',

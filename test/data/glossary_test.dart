@@ -108,7 +108,7 @@ void main() {
   test('the explanation follows the story', () {
     final alone = termOf('alone');
     expect(termText(alone), contains('what was stolen'));
-    expect(termText(alone, Mode.cat), contains('what was hidden'));
+    expect(termText(alone, Mode.cat), contains('what was hidden or lost'));
     expect(termText(alone, Mode.christmas), contains('what is lost'));
     for (final term in glossary) {
       for (final mode in Mode.values) {

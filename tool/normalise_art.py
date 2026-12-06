@@ -73,6 +73,8 @@ from pathlib import Path
 import numpy as np
 from PIL import Image, ImageFilter
 
+import hand_fixed  # the owner's hand fixes, never written over (problem 96, 2026-12-05)
+
 ROOT = Path(__file__).resolve().parent.parent
 ART = ROOT / "assets" / "art"
 # Where each file's measure is (one row per file; art_px_per_square, sure,
@@ -510,6 +512,11 @@ def png_bytes(im, zopfli=False):
     """The smallest lossless PNG we can make of [im]: indexed when it has
     256 colours or fewer, then oxipng (zopfli) when it is installed."""
     im = im.copy()
+    if im.mode not in ("RGB", "RGBA"):
+        # A file already stored indexed (P, with its transparency), grey or
+        # grey with alpha: read as RGBA (the rerun of 2026-12-05 stopped here
+        # on the files of the first run).
+        im = im.convert("RGBA")
     if im.mode == "RGBA":
         a = np.asarray(im)
         if a[:, :, 3].min() == 255:
@@ -616,6 +623,13 @@ def cmd_run(args):
     src = args.src.resolve()
     dst = args.dst.resolve()
     rows, sizes, done = [], {}, {}
+    old_manifest = args.manifest or dst / "sizes.json"
+    kept_sizes = (json.loads(old_manifest.read_text()).get("files", {})
+                  if old_manifest.exists() else {})
+    # The manifest of the source: a file it lists at its own resolution is
+    # not normalised again (2026-12-05).
+    own_sizes = (json.loads((src / "sizes.json").read_text()).get("files", {})
+                 if (src / "sizes.json").exists() else {})
     paths = sorted(p for p in src.rglob("*") if p.is_file())
     if args.only:
         paths = [p for p in paths if p.relative_to(src).as_posix() in args.only]
@@ -623,11 +637,34 @@ def cmd_run(args):
         rel = p.relative_to(src).as_posix()
         target = dst / rel
         target.parent.mkdir(parents=True, exist_ok=True)
+        if hand_fixed.is_fixed(target):
+            # Fixed by hand (problem 96, 2026-12-05; assets/art/hand_fixed.txt):
+            # never written over, and its manifest line is kept.
+            print(f"  {rel}: kept as it is (fixed by hand, assets/art/hand_fixed.txt)")
+            if rel in kept_sizes:
+                sizes[rel] = kept_sizes[rel]
+            continue
+        if rel in hand_fixed.listed() and p.suffix == ".png":
+            # A trial elsewhere: the hand-fixed drawing copied as it is.
+            shutil.copy2(p, target)
+            continue
         if p.suffix != ".png" or (args.ui_skip and group_of(rel) == "ui"):
             shutil.copy2(p, target)
             continue
         raw = p.read_bytes()
         key = hashlib.sha1(raw).hexdigest()
+        own = own_sizes.get(rel)
+        if own is not None and own.get("how") != "lossless" and own.get("size"):
+            with Image.open(p) as probe:
+                size = list(probe.size)
+            if size == own["size"]:
+                # Already at its own resolution (a rerun on the normalised
+                # tree, 2026-12-05): its bytes and its manifest line as they
+                # are; shrinking it again would treat 80 a square as 128.
+                target.write_bytes(raw)
+                sizes[rel] = own
+                rows.append(dict(own, file=rel, bytes_before=len(raw), bytes_after=len(raw)))
+                continue
         if key in done:  # the same drawing (a base copy of h1)
             data, info = done[key]
             info = dict(info, copy_of=info.get("file"))
@@ -642,7 +679,9 @@ def cmd_run(args):
                 stale.append(rel)
             out, info = normalise_image(im, rel, m.get("p"), m.get("sure", 0.0))
             data = raw if info["how"] == "lossless" and args.ui_keep_bytes else png_bytes(out, args.zopfli)
-            if info["how"] == "lossless" and len(data) > len(raw):
+            if info["how"] == "lossless" and len(data) >= 0.99 * len(raw):
+                # Lossless and not 1% smaller: the file's own bytes, so that a
+                # rerun on files already compressed changes nothing (2026-12-05).
                 data = raw
             info["file"] = rel
             done[key] = (data, info)

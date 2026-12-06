@@ -24,13 +24,15 @@ const Map<String, (String title, String text)> frGlossary =
             'ligne ni dans la même colonne. Certaines enquêtes ont deux '
             'grilles, chacune avec ses propres lignes et colonnes.',
       ),
+      // Not the calque "Une case se nomme par les deux" (ChatGPT + Gemini
+      // (second opinion), 2026-12-06).
       'rowcol': (
         'Ligne et colonne',
         'Les colonnes et les lignes portent des **numéros**, écrits autour de '
-            'la grille : les colonnes à partir de la gauche, les lignes à '
-            'partir du haut. Une case se nomme par les deux : **colonne 3, '
-            "ligne 2**. Il n'y a jamais deux {ones} dans la même ligne, ni "
-            'dans la même colonne.',
+            'la grille. Les colonnes sont numérotées de gauche à droite, et '
+            'les lignes de haut en bas. On repère une case avec les deux '
+            "numéros : **colonne 3, ligne 2**. Il n'y a jamais deux {ones} "
+            'dans la même ligne ni dans la même colonne.',
       ),
       'in': (
         'Dans',
@@ -39,11 +41,13 @@ const Map<String, (String title, String text)> frGlossary =
             'écrit sur son mur. Selon le lieu, on dit aussi **sur** la Place '
             'ou **au** Café : le sens est le même.',
       ),
+      // "On peut être sur": a rug does not "porter quelqu'un" (ChatGPT +
+      // Gemini review, 2026-12-06).
       'on': (
         'Sur',
-        '**Sur** un objet veut dire sur sa case. Certains objets peuvent '
-            "porter quelqu'un : une chaise, un lit, un tapis. D'autres, comme "
-            'une table, remplissent leur case et personne ne peut y être.',
+        '**Sur** un objet veut dire sur sa case. On peut être sur certains '
+            "objets : une chaise, un lit, un tapis. D'autres, comme une "
+            'table, remplissent leur case et personne ne peut y être.',
       ),
       'beside': (
         'À côté',
@@ -70,20 +74,25 @@ const Map<String, (String title, String text)> frGlossary =
         'Le **bord**, ce sont toutes les cases qui ont un côté sur le contour '
             'de la grille.',
       ),
+      // A corner is a square that touches the outline, or a wall, on two
+      // sides; not one "with the outline above it" (ChatGPT + Gemini (second
+      // opinion), 2026-12-06: Gemini's wording of ChatGPT's point).
       'corner': (
         'Coin de la grille',
-        'Un **coin** de la grille a le contour au-dessus ou en dessous de lui, '
-            'et aussi à sa gauche ou à sa droite. Une grille à laquelle il '
-            'manque un morceau a plus de quatre coins.',
+        'Un **coin** de la grille est une case qui touche le contour par deux '
+            'côtés : en haut ou en bas, et à gauche ou à droite. Une grille à '
+            'laquelle il manque un morceau a plus de quatre coins.',
       ),
       'areacorner': (
         "Coin d'une zone",
-        "Un **coin** d'une zone a un mur au-dessus ou en dessous de lui, et un "
-            'mur à sa gauche ou à sa droite. Le contour de la grille compte '
-            'comme un mur.',
+        "Un **coin** d'une zone est une case qui touche un mur en haut ou en "
+            'bas, et un autre mur à gauche ou à droite. Le contour de la '
+            'grille compte comme un mur.',
       ),
+      // 21 letters for a title of about 22 (ChatGPT + Gemini review,
+      // 2026-12-06; "Dans la ligne, dans la colonne", 30, until then).
       'line': (
-        'Dans la ligne, dans la colonne',
+        'Dans la ligne/colonne',
         'Un objet **dans la ligne** est sur une autre case de la même ligne. '
             "Les murs et la distance ne comptent pas. C'est pareil pour une "
             'colonne.',
@@ -115,9 +124,15 @@ const Map<String, (String title, String text)> frGlossary =
             'la même façon.',
       ),
       'exactly': (
-        'Exactement N lignes ou colonnes',
-        '**Exactement 2 lignes au-dessus** fixe la distance en lignes et '
-            "laisse la colonne libre. Avec les colonnes, c'est l'inverse.",
+        // owner, 2026-12-06 (review walkthrough): the English changed.
+        'Distance exacte',
+        // Concrete for a child (ChatGPT + Gemini (second opinion),
+        // 2026-12-06; "fixe la distance en lignes et laisse la colonne
+        // libre" until then).
+        "**Exactement 2 lignes au-dessus** veut dire qu'on monte de deux "
+            "lignes. La colonne peut être n'importe laquelle. Si la distance "
+            "est donnée en colonnes, c'est la ligne qui peut être n'importe "
+            'laquelle.',
       ),
       'diagonal': (
         'Diagonale',
@@ -126,8 +141,11 @@ const Map<String, (String title, String text)> frGlossary =
       ),
       'steps': (
         'Pas',
-        "Les **pas** comptent les lignes d'écart plus les colonnes d'écart. "
-            'Deux lignes plus bas et une colonne plus loin, cela fait 3 pas.',
+        // owner, 2026-12-06 (review walkthrough): the English changed.
+        "Les **pas**, c'est le nombre de lignes vers le haut ou vers le bas "
+            'plus le nombre de colonnes vers la gauche ou vers la droite '
+            "pour aller d'une case à l'autre. Deux lignes plus bas et une "
+            'colonne plus loin, cela fait 3 pas.',
       ),
       'samearea': (
         'Même zone',
@@ -146,7 +164,8 @@ const Map<String, (String title, String text)> frGlossary =
             "parle et ceux qu'il nomme, et personne d'autre.",
       ),
       'others': (
-        'Les autres dans la zone',
+        // ChatGPT + Gemini review, 2026-12-06 (23 letters until then).
+        'Autres dans la zone',
         // DRAFT 2026-12-02 (TODO 142): {V} counts only when everyone is
         // counted, never by "il" or "elle" or by a look (GEN-059).
         'Comptez tous les autres dans la zone de celui qui parle, {V} aussi, '
@@ -160,12 +179,15 @@ const Map<String, (String title, String text)> frGlossary =
         "Vrai pour celui qui parle et pour **personne d'autre** : {V} compte "
             'aussi.',
       ),
+      // Not "la même des deux grilles" (ChatGPT + Gemini (second opinion),
+      // 2026-12-06).
       'twogrids': (
         'Deux grilles',
         'Certaines enquêtes ont deux grilles. Chacune a ses propres lignes et '
             "colonnes : dans une grille, il n'y a jamais deux {ones} dans la "
             'même ligne, ni dans la même colonne. Sur la **même grille** veut '
-            'dire que les deux sont sur la même des deux grilles.',
+            'dire que les deux sont sur la même grille, pas chacun sur une '
+            'grille différente.',
       ),
       'position': (
         'Même position',
@@ -178,10 +200,15 @@ const Map<String, (String title, String text)> frGlossary =
             "parle. « Personne sauf » dit l'inverse : vrai pour celui qui "
             'parle, et pour aucun autre.',
       ),
+      // The title in 22 letters, and "ne dit", the everyday verb (ChatGPT +
+      // Gemini review, 2026-12-06; "Déclarations sur tout le monde", 30, and
+      // "ne prononce" until then).
       'general': (
-        'Déclarations sur tout le monde',
-        'Une déclaration que personne ne prononce parle de tout le monde et '
-            "elle est toujours vraie. Elle compte {V} comme n'importe qui.",
+        'Déclarations générales',
+        'Une déclaration que personne ne dit parle de tout le monde et '
+            // owner, 2026-12-06 (review walkthrough): the English changed.
+            'elle est toujours vraie. Quand elle compte tout le monde, {V} '
+            'compte aussi.',
       ),
       'notouch': (
         'Sans voisin',
@@ -192,7 +219,8 @@ const Map<String, (String title, String text)> frGlossary =
         'Un menteur',
         'Une règle de certaines enquêtes : exactement **une** déclaration est '
             'fausse et toutes les autres sont vraies. Les déclarations que '
-            'personne ne prononce sont toujours vraies.',
+            // "ne dit", as the card above (Gemini review + agent, 2026-12-06).
+            'personne ne dit sont toujours vraies.',
       ),
     };
 
@@ -201,8 +229,9 @@ const Map<String, (String title, String text)> frGlossary =
 const String frOnCats =
     '**Sur** un objet veut dire sur sa case. Un chat peut être sur beaucoup '
     "d'objets : une chaise, une bibliothèque, un arbre. **Dans** un arbre, un "
+    // owner, 2026-12-06 (review walkthrough): a fireplace, not a table.
     "carton ou un panier, c'est comme être dessus. D'autres, comme une "
-    'table, remplissent leur case et aucun chat ne peut y être. Les chats ne '
+    'cheminée, remplissent leur case et aucun chat ne peut y être. Les chats ne '
     "vont pas dans l'eau.";
 
 mixin FrGlossary on WordingBase {
@@ -215,7 +244,8 @@ mixin FrGlossary on WordingBase {
         .replaceAll('{V}', switch (mode) {
           // "what was stolen" (2026-12-02, owner; GEN-059).
           Mode.detective => 'ce qui a été volé',
-          Mode.cat => 'ce qui a été caché',
+          // "or lost": owner, 2026-12-06 (review walkthrough).
+          Mode.cat => 'ce qui a été caché ou perdu',
           Mode.christmas => 'ce qui est perdu',
         })
         .replaceAll('{ones}', switch (mode) {

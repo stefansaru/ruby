@@ -103,7 +103,9 @@ const Map<String, N> brObjects = <String, N>{
   'fence': ('cerca', 'f'),
   'wardrobe': ('guarda-roupa', 'm'),
   'long rug': ('tapete comprido', 'm'),
-  'picnic blanket': ('toalha de piquenique', 'f'),
+  // A blanket, not a cloth or towel "toalha" (owner's ruling of 2026-12-06
+  // on the name review; the towel of the same Beach is "toalha").
+  'picnic blanket': ('manta de piquenique', 'f'),
   'log pile': ('pilha de lenha', 'f'),
   'ladder': ('escada', 'f'),
   'clothes rack': ('arara de roupas', 'f'),
@@ -127,12 +129,16 @@ const Map<String, N> brObjects = <String, N>{
   'raft': ('balsa', 'f'),
   'volleyball net': ('rede de vôlei', 'f'),
   'surfboard': ('prancha de surfe', 'f'),
-  'air mattress': ('colchão de ar', 'm'),
+  // Gemini + ChatGPT (second opinion), 2026-12-06: Brazil's everyday word.
+  // Portugal keeps "colchão de ar" (pt_names_pt.dart).
+  'air mattress': ('colchão inflável', 'm'),
   'beach ball': ('bola de praia', 'f'),
   'swim ring': ('boia', 'f'),
   'big rock': ('rochedo', 'm'),
   'dune': ('duna', 'f'),
-  'bush': ('arbusto de bagas', 'm'),
+  // owner, 2026-12-06 (review walkthrough): "bagas" is Portugal's (TODO
+  // 258 (b)); Portugal keeps "arbusto de bagas" (pt_names_pt.dart).
+  'bush': ('arbusto de frutinhas', 'm'),
   'log': ('tronco', 'm'),
   'footbridge': ('ponte', 'f'),
   'fallen tree': ('árvore caída', 'f'),
@@ -142,7 +148,9 @@ const Map<String, N> brObjects = <String, N>{
   'duck': ('pato', 'm'),
   'campfire': ('fogueira', 'f'),
   'bench': ('banco', 'm'),
-  'lamp': ('luminária', 'f'),
+  // A street lamp, English "street lamp" (owner's ruling of 2026-12-06 on
+  // the name review); a "luminária" is a light indoors.
+  'lamp': ('poste de luz', 'm'),
   'display case': ('vitrine', 'f'),
   'service counter': ('guichê', 'm'),
   'bookshelf': ('estante pequena', 'f'),
@@ -160,7 +168,9 @@ const Map<String, N> brObjects = <String, N>{
   // 2026-12-03: agent drafts (TODO 142, 183).
   'tool bench': ('bancada de ferramentas', 'f'),
   'drying rack': ('secador de brinquedos', 'm'),
-  'snow bank': ('banco de neve', 'm'),
+  // ChatGPT + Gemini (second opinion), 2026-12-06: "banco de neve" was a
+  // calque.
+  'snow bank': ('barranco de neve', 'm'),
   'food bowl': ('tigela de comida', 'f'),
   'cat bed': ('caminha de gato', 'f'),
   'scratching post': ('arranhador', 'm'),
@@ -173,20 +183,28 @@ const Map<String, N> brObjects = <String, N>{
   'ice sculpture': ('escultura de gelo', 'f'),
   'coal heap': ('monte de carvão', 'm'),
   'stalagmites': ('estalagmites', 'fp'),
-  'cat tree': ('árvore para gatos', 'f'),
+  // ChatGPT + Gemini (second opinion), 2026-12-06: the climbing furniture,
+  // not a real tree.
+  'cat tree': ('torre para gatos', 'f'),
   'window seat': ('banco de janela', 'm'),
   'washing line': ('varal', 'm'),
   // The kinds DATA put in the packs on the evening of 2026-12-03 (the
   // train's own objects, problems 52 and 60, and three more): agent
   // drafts (TODO 142).
-  'bunk berth': ('leito', 'm'),
+  // A bunk bed (owner's ruling of 2026-12-06 on the name review; "leito"
+  // until then, which made the Sleeper a "Dormitório").
+  'bunk berth': ('beliche', 'm'),
   'seat pair table': ('banco com mesinha', 'm'),
   // Problem 80 (2026-12-04): the Luggage Car is the "Bagageiro".
   'luggage rack': ('suporte de malas', 'm'),
   'dining table': ('mesa de jantar', 'f'),
   'reception desk': ('balcão de recepção', 'm'),
   'feed bin': ('caixa de ração', 'f'),
-  'toboggan': ('tobogã', 'm'),
+  // A wooden toboggan; in Brazil a "tobogã" is first a slide, and the
+  // Winter Park has the slide too (owner's ruling of 2026-12-06 on the
+  // name review). It holds the sleigh's "trenó": the pair waits with the
+  // other alike pairs of GEN-069.
+  'toboggan': ('trenó de madeira', 'm'),
   // The train's second four, in the packs since 2026-12-04 (input/new19):
   // agent drafts (TODO 142); the same in Portugal.
   'trunk stack': ('pilha de baús', 'f'),
@@ -206,7 +224,8 @@ const Map<String, N> brObjects = <String, N>{
   'wrapping table': ('estação de pacotes', 'f'),
   'corner cafe counter': ('bar de canto', 'm'),
   'chocolate fountain': ('fonte de cacau', 'f'),
-  'sweet jar shelf': ('estante de potes de doces', 'f'),
+  // ChatGPT + Gemini review, 2026-12-06 (25 letters for a card of about 22).
+  'sweet jar shelf': ('estante de doces', 'f'),
   'coffee sacks': ('sacas de café', 'fp'),
   'cake stand': ('boleira', 'f'),
   'toy shelf': ('estante de pelúcias', 'f'),
@@ -234,7 +253,9 @@ const Map<String, N> brObjects = <String, N>{
   'trough': ('cocho', 'm'),
   'wagon': ('carroça', 'f'),
   'desk': ('escrivaninha', 'f'),
-  'mat': ('esteira', 'f'),
+  // A thick gym mat is drawn: "colchonete", not a straw "esteira" (in
+  // Brazil also a treadmill; problem 108, 2026-12-05).
+  'mat': ('colchonete', 'm'),
   'blackboard': ('lousa', 'f'),
   'seat': ('assento', 'm'),
   'trunk': ('baú', 'm'),
@@ -293,7 +314,8 @@ const Map<String, N> brObjects = <String, N>{
   // 2026-12-02, the new places' objects (draft, TODO 142).
   'barrier': ('barreira', 'f'),
   'basket': ('cesto', 'm'),
-  'clock': ('relógio de parede', 'm'),
+  // A clock on a post (owner, 2026-12-05, problem 103, approved).
+  'clock': ('relógio de rua', 'm'),
   'planter': ('floreira', 'f'),
   // Drawn as a chair lift (owner, 2026-12-04).
   'ski lift': ('teleférico de cadeiras', 'm'),
@@ -325,6 +347,8 @@ const Map<String, N> brAreas = <String, N>{
   // "Átrio").
   'Hall': ('Entrada', 'f'),
   'school|Hall': ('Salão', 'm'),
+  // The same hall at Christmas (problem 108, 2026-12-05; was "Entrada").
+  'school_xmas|Hall': ('Salão', 'm'),
   'museum|Hall': ('Saguão', 'm'),
   'Garden': ('Jardim', 'm'),
   'Garage': ('Garagem', 'f'),
@@ -368,10 +392,14 @@ const Map<String, N> brAreas = <String, N>{
   'Canteen': ('Cantina', 'f'),
   // Train
   'Engine': ('Locomotiva', 'f'),
-  'First Class': ('Primeira Classe', 'f'),
-  'Second Class': ('Segunda Classe', 'f'),
+  // ChatGPT + Gemini (second opinion), 2026-12-06: over the tab; "na 1ª
+  // Classe" reads in a sentence too. Portugal keeps the full names.
+  'First Class': ('1ª Classe', 'f'),
+  'Second Class': ('2ª Classe', 'f'),
   'Dining Car': ('Restaurante', 'm'),
-  'Sleeper': ('Dormitório', 'm'),
+  // A sleeping car, not a dormitory (owner's ruling of 2026-12-06 on the
+  // name review; the bunk is now the "beliche").
+  'Sleeper': ('Vagão-leito', 'm'),
   'Luggage Car': ('Bagageiro', 'm'),
   // Ship
   'Deck': ('Convés', 'm'),
@@ -380,8 +408,11 @@ const Map<String, N> brAreas = <String, N>{
   'Hold': ('Porão', 'm'),
   'Bow': ('Proa', 'f'),
   // Camp
-  'Fire Ring': ('Área comum', 'f'),
-  'Tents': ('Clareira', 'f'),
+  // The area round the fire and the camp of tents, as English says them
+  // (owner's ruling of 2026-12-06 on the name review; "Área comum" and
+  // "Clareira", a clearing, until then).
+  'Fire Ring': ('Zona do fogo', 'f'),
+  'Tents': ('Acampamento', 'm'),
   'Woods': ('Bosque', 'm'),
   // Hotel
   'Lobby': ('Saguão', 'm'),
@@ -398,25 +429,35 @@ const Map<String, N> brAreas = <String, N>{
   'Dino Room': ('Sala dos Dinos', 'f'),
   'Gift Shop': ('Lojinha', 'f'),
   // Cabin (Christmas)
-  'Parlour': ('Saleta', 'f'),
+  // Gemini + ChatGPT (second opinion), 2026-12-06: "Saleta" is dated in
+  // Brazil; no other "Sala" in the cabin. Portugal keeps "Saleta".
+  'Parlour': ('Sala', 'f'),
   'Pantry': ('Despensa', 'f'),
   'Porch': ('Varanda', 'f'),
   'Snowy Yard': ('Quintal', 'm'),
+  // A school has a "Pátio", as the school's Yard (Gemini + ChatGPT
+  // (second opinion), 2026-12-06); the cabin keeps its "Quintal".
+  'school_xmas|Snowy Yard': ('Pátio', 'm'),
   // Workshop
   'Toy Bench': ('Montagem', 'f'),
-  'Paint Room': ('Sala de Pintura', 'f'),
-  'Wrapping Room': ('Sala dos Embrulhos', 'f'),
+  // ChatGPT + Gemini review, 2026-12-06 ("Art Room", 12 letters).
+  'Paint Room': ('Sala de Arte', 'f'),
+  // ChatGPT + Gemini review, 2026-12-06 (18 letters for a tab of about 12).
+  'Wrapping Room': ('Embrulhos', 'mp'),
   'Store Room': ('Depósito', 'm'),
   'Mail Room': ('Sala das Cartas', 'f'),
   'Break Room': ('Sala de Descanso', 'f'),
-  'Loading Bay': ('Doca de Carga', 'f'),
+  // ChatGPT + Gemini (second opinion), 2026-12-06: 13 letters for a tab
+  // of about 12; "na Doca" reads in a sentence (one name, no tab field).
+  'Loading Bay': ('Doca', 'f'),
   // Stable
   'Stalls': ('Baias', 'fp'),
   'Hay Loft': ('Palheiro', 'm'),
   'Tack Room': ('Selaria', 'f'),
   'Sleigh Shed': ('Depósito', 'm'),
   'Paddock': ('Pasto', 'm'),
-  'Frozen Pond': ('Lagoa Congelada', 'f'),
+  // ChatGPT + Gemini review, 2026-12-06 (15 letters; Portugal says "Lagoa Gelada").
+  'Frozen Pond': ('Lagoa', 'f'),
   'Pine Wood': ('Pinhal', 'm'),
   // Village
   'Market': ('Mercado', 'm'),
@@ -452,8 +493,11 @@ const Map<String, N> brAreas = <String, N>{
   'Flat 1': ('Apartamento 1', 'm'),
   'Flat 2': ('Apartamento 2', 'm'),
   'Laundry': ('Lavanderia', 'f'),
-  'Roof Terrace': ('Cobertura', 'f'),
-  'Courtyard': ('Pátio Interno', 'm'),
+  // A terrace; "Cobertura" is first a penthouse flat (owner's ruling of
+  // 2026-12-06 on the name review).
+  'Roof Terrace': ('Terraço', 'm'),
+  // ChatGPT + Gemini review, 2026-12-06 (13 letters).
+  'Courtyard': ('Pátio', 'm'),
   'Cellar': ('Porão', 'm'),
   // Paris
   'Boulevard': ('Bulevar', 'm'),
@@ -463,7 +507,9 @@ const Map<String, N> brAreas = <String, N>{
   'Plaza': ('Praça', 'f'),
   'Bookshop': ('Livraria', 'f'),
   // Flower market
-  'Flower Rows': ('Fileiras', 'fp'),
+  // The market's paths, English "Flower Paths" since 2026-12-06 (owner);
+  // "Fileiras", rows, until then. The name review's word.
+  'Flower Rows': ('Caminhos', 'mp'),
   'Greenhouse': ('Estufa', 'f'),
   'Tulip Beds': ('Jardim de Tulipas', 'm'), // GEN-076, 2026-12-05
   'Tea Garden': ('Jardim de Chá', 'm'),
@@ -514,7 +560,9 @@ const Map<String, N> brAreas = <String, N>{
   'Green': ('Gramado', 'm'),
   'Tube Station': ('Metrô', 'm'),
   // Winter town
-  'Christmas Market': ('Feira de Natal', 'f'),
+  // ChatGPT + Gemini (second opinion), 2026-12-06: 14 letters for a tab
+  // of about 12; "na Feira" reads in a sentence (one name, no tab field).
+  'Christmas Market': ('Feira', 'f'),
   'Town Hall': ('Prefeitura', 'f'),
   'Clock Square': ('Praça', 'f'),
   'Toy Shop': ('Loja de Brinquedos', 'f'),
@@ -522,13 +570,17 @@ const Map<String, N> brAreas = <String, N>{
   'Snowy Park': ('Parque', 'm'),
   'Chapel': ('Capela', 'f'),
   // Winter city
-  'Skating Rink': ('Pista de Patinação', 'f'),
+  // ChatGPT + Gemini review, 2026-12-06 (18 letters; the village's word).
+  'Skating Rink': ('Rinque', 'm'),
   'Tram Stop': ('Ponto do Bonde', 'm'),
-  'Department Store': ('Loja de Departamentos', 'f'),
+  // ChatGPT + Gemini review, 2026-12-06 (21 letters).
+  'Department Store': ('Grande Loja', 'f'),
   'Avenue': ('Avenida', 'f'),
   'Coffee House': ('Cafeteria', 'f'),
-  'Rooftop Garden': ('Jardim da Cobertura', 'm'),
-  'Station Hall': ('Saguão da Estação', 'm'),
+  // ChatGPT + Gemini review, 2026-12-06 (19 letters; "Cobertura" is a penthouse).
+  'Rooftop Garden': ('Jardim', 'm'),
+  // ChatGPT + Gemini review, 2026-12-06 (17 letters).
+  'Station Hall': ('Saguão', 'm'),
   // Ski slope
   'Slope': ('Pista', 'f'),
   'Ski Lift': ('Embarque', 'm'),
@@ -538,13 +590,18 @@ const Map<String, N> brAreas = <String, N>{
   'Fir Forest': ('Floresta de Pinheiros', 'f'),
   'Summit': ('Topo', 'm'),
   // Frozen lake
-  'Open Ice': ('Lago', 'm'),
-  'Fishing Hut': ('Cabana de Pesca', 'f'),
+  // The frozen lake's open ice (owner, 2026-12-06: "Ice everywhere";
+  // "Lago" until then).
+  'Open Ice': ('Gelo', 'm'),
+  // ChatGPT + Gemini (second opinion), 2026-12-06: 15 letters for a tab
+  // of about 12; "na Cabana" reads in a sentence, distinct from "Abrigo".
+  'Fishing Hut': ('Cabana', 'f'),
   'Jetty': ('Cais', 'm'),
   'Shore': ('Margem', 'f'),
   'Boat House': ('Galpão', 'm'),
   'Island': ('Ilha', 'f'),
-  'Warming Hut': ('Abrigo Aquecido', 'm'),
+  // ChatGPT + Gemini review, 2026-12-06 (15 letters).
+  'Warming Hut': ('Abrigo', 'm'),
   // The lessons and the glossary's pictures
   'Study': ('Escritório', 'm'),
   'Road': ('Estrada', 'f'),
@@ -553,16 +610,25 @@ const Map<String, N> brAreas = <String, N>{
   'Shed': ('Galpão', 'm'),
   // 2026-12-02, the rooms of the new places (draft, TODO 142).
   'Alley': ('Beco', 'm'),
-  'Back Yard': ('Quintal dos Fundos', 'm'),
+  // ChatGPT + Gemini review, 2026-12-06 (18 letters).
+  'Back Yard': ('Quintal', 'm'),
   'Cafe Room': ('Salão do Café', 'm'),
-  'Carol Hall': ('Sala dos Cânticos', 'f'),
-  'Fire Escape': ('Escada de Incêndio', 'f'),
+  // ChatGPT + Gemini review, 2026-12-06 (17 letters, and churchy for a
+  // child; "Cantoria" would share "cant-" with the corner bench).
+  'Carol Hall': ('Sala do Coral', 'f'),
+  // The Fire Escape until problem 108 (owner, 2026-12-05: "Balcony everywhere").
+  'Balcony': ('Sacada', 'f'),
   'Pine Forest': ('Pinhal', 'm'),
-  'Reading Nook': ('Cantinho de Leitura', 'm'),
-  'Nap Room': ('Sala da Sesta', 'f'),
+  // ChatGPT + Gemini review, 2026-12-06 (19 letters; still 15).
+  'Reading Nook': ('Sala de Leitura', 'f'),
+  // ChatGPT + Gemini review, 2026-12-06 ("sesta" is Portugal's; Portugal keeps it).
+  'Nap Room': ('Sala do Sono', 'f'),
   'Play Room': ('Sala de Brincar', 'f'),
   'Roofs': ('Telhados', 'mp'),
-  'Sledge Hill': ('Ladeira dos Trenós', 'f'),
+  // The slope, as English "Slope" (problem 80). "Ladeira dos Trenós" until
+  // 2026-12-06, when the toboggan became a "trenó de madeira" (the name
+  // review) and the area would have named the object that stands on it.
+  'Sledge Hill': ('Ladeira', 'f'),
   'Snowy Garden': ('Jardim', 'm'),
   'Snowy Lawn': ('Gramado', 'm'),
   'Snowy Path': ('Trilha', 'f'),
@@ -593,8 +659,10 @@ const Map<String, N> brPlaces = <String, N>{
   'police': ('Delegacia', 'f'),
   'arena': ('Arena de E-sports', 'f'),
   'flats': ('Prédio', 'm'),
-  'paris': ('Paris', 'f'),
-  'flowers': ('Mercado de Flores', 'm'),
+  // ChatGPT + Gemini (second opinion), 2026-12-06: the street setting back
+  // ("Paris" alone named the city); "Feira de Flores" 15 letters, not 17.
+  'paris': ('Ruas de Paris', 'fp'),
+  'flowers': ('Feira de Flores', 'f'),
   'festival': ('Festival de Música', 'm'),
   'desert': ('Oásis', 'm'),
   'jungle': ('Selva', 'f'),
@@ -932,7 +1000,7 @@ const Map<String, N> brTitleNouns = <String, N>{
   'Letterbox': ('caixa de correio', 'f'),
   'Staircase': ('escadaria', 'f'),
   'Landlord': ('proprietário', 'm'),
-  'Balcony': ('varanda', 'f'),
+  'Balcony': ('sacada', 'f'),
   'Lift': ('elevador de serviço', 'm'),
   'Doorstep': ('soleira', 'f'),
   'Neighbour': ('vizinho', 'm'),

@@ -62,7 +62,7 @@ mixin EsStory on WordingBase, EsNames, EsCommon {
   /// 142.)
   @override
   String solvedLine(CaseDef c, List<int> pos, Mode mode) {
-    // "**Dana** encontró al gatito en el **Dormitorio**, sobre la cama."
+    // "**Dana** encontró al gatito sobre la cama en el **Dormitorio**."
     // (GEN-075; agent draft of the owner's English of 2026-12-05, TODO
     // 142). Until that day "De todos los gatos, solo **Anna** estaba ...".
     final taker = personName(c.people[c.answerIn(pos)]);
@@ -70,46 +70,56 @@ mixin EsStory on WordingBase, EsNames, EsCommon {
     final f = findWords(findOf(c, mode));
     final n = f.noun;
     final what = '${f.animal ? n.al : n.el} ${n.word}';
+    // The object first, where the thing lay: "se llevó el rubí de la silla
+    // en la Cocina" (owner, 2026-12-06 (review walkthrough); until then
+    // "en la Cocina, sobre la silla").
     var on = '';
     if (at.kind >= 0) {
       final o = objectOf(c, at.kind);
       final inside =
           esInKinds.contains(c.kinds[at.kind].name) ||
           insideVehicle(c, at.kind, mode);
-      on = ', ${inside ? 'en' : 'sobre'} ${o.el} ${o.word}';
+      on = findOf(c, mode).did == 'took'
+          ? '${o.el == 'el' ? 'del' : 'de ${o.el}'} ${o.word} '
+          : '${inside ? 'en' : 'sobre'} ${o.el} ${o.word} ';
     }
-    return '**$taker** ${f.did} $what ${inArea(c, at.area)}$on.';
+    return '**$taker** ${f.did} $what $on${inArea(c, at.area)}.';
   }
 
   @override
   List<String> howToPlay(Mode mode) {
-    final (who, last) = switch (mode) {
+    // "persona", not "sospechoso"; "Nunca dos ..."; the find "no tiene una
+    // declaración propia" (owner, 2026-12-06 (review walkthrough)).
+    final (who, whos, last) = switch (mode) {
       // The owner's English of 2026-12-02 (DRAFT, TODO 142).
       Mode.detective => (
-        'sospechoso',
-        'No se dice nada de **lo que se robó**: está en la casilla que '
-            'queda. La única persona que está en su misma zona es **el '
-            'ladrón**: se lo llevó.',
+        'persona',
+        'personas',
+        '**Lo que se robó** no tiene una declaración propia: búscalo en la '
+            'casilla que sobra. La única persona que está en su misma zona es '
+            '**el ladrón**: se lo llevó.',
       ),
       Mode.cat => (
         'gato',
-        'No se dice nada del **ratón**, ni de lo que esté escondido o '
-            'perdido: está en la casilla que queda. El único gato que está '
-            'en la misma zona lo **encontró**.',
+        'gatos',
+        'El **ratón**, o lo que esté escondido o perdido, no tiene una '
+            'declaración propia: búscalo en la casilla que sobra. El único '
+            'gato que está en la misma zona lo **encontró**.',
       ),
       Mode.christmas => (
         'amigo',
-        'No se dice nada de lo que se ha **perdido**: está en la casilla '
-            'que queda. El único amigo que está en la misma zona lo '
-            '**encontró**.',
+        'amigos',
+        'Lo que se ha **perdido** no tiene una declaración propia: búscalo '
+            'en la casilla que sobra. El único amigo que está en la misma '
+            'zona lo **encontró**.',
       ),
     };
     final read =
         '**Lee.** Cada $who dice dónde estaba. Todas las declaraciones son '
         'verdaderas, salvo que el caso diga que una es falsa.';
     final place =
-        '**Coloca.** Pon a cada $who en una casilla. Hay **uno** en cada '
-        'fila y en cada columna, nunca dos. Un objeto oscuro bloquea su '
+        '**Coloca.** Pon a cada $who en una casilla. **Nunca dos** $whos en '
+        'una misma fila o columna. Un objeto oscuro bloquea su '
         '${mode == Mode.cat ? 'casilla; un gato puede estar sobre uno claro. '
                   'Los gatos no entran en el agua.' : 'casilla; sobre uno claro sí '
                   'se puede estar.'}';
@@ -254,10 +264,13 @@ mixin EsHints on WordingBase, EsNames, EsCommon, EsStatements, EsStory {
   /// estar **junto a** él." (GEN-068, 2026-12-04; agent draft.)
   @override
   String hintOnNotBeside(CaseDef c, int cell, int kind, Mode mode) {
-    final what = stripLinks(phrase(c, OnKind(kind), now: true, mode: mode));
+    // "tiene la **silla**": the one on that square, so the definite
+    // article (ChatGPT + Gemini (second opinion), 2026-12-06; "tiene una
+    // **silla**" until then where the case has more than one).
+    final n = objectOf(c, kind);
+    final what = 'tiene ${n.el} **${n.word}**';
     // "estar sobre ella no es estar junto a ella": the pronoun agrees
     // with the object (review, 2026-12-04).
-    final n = objectOf(c, kind);
     final it = n.plural ? (n.fem ? 'ellas' : 'ellos') : (n.fem ? 'ella' : 'él');
     final on =
         (esInKinds.contains(c.kinds[kind].name) || insideVehicle(c, kind, mode))
@@ -312,11 +325,15 @@ mixin EsHints on WordingBase, EsNames, EsCommon, EsStatements, EsStory {
       final whose = speaker == null
           ? 'de alguien'
           : piece(c, speaker, mode, de: true);
-      return 'La declaración falsa es la $whose: $text';
+      return 'La declaración falsa es la $whose: ${quoted(text)}';
     }
+    // "Declaración general:", the glossary's and lesson 9's name (ChatGPT
+    // + Gemini review, 2026-12-06); "Sobre todos:" until then, which read
+    // as unfinished and used "sobre", the word for "on". The statement in
+    // «» after the colon (ChatGPT + Gemini (second opinion), 2026-12-06).
     return speaker == null
-        ? 'Sobre todos: $text'
-        : '${piece(c, speaker, mode, first: true)} dijo: $text';
+        ? 'Declaración general: ${quoted(text)}'
+        : '${piece(c, speaker, mode, first: true)} dijo: ${quoted(text)}';
   }
 
   @override
@@ -426,11 +443,14 @@ mixin EsHints on WordingBase, EsNames, EsCommon, EsStatements, EsStory {
           return 'Si $who estuviera en la **${square(c, out.first)}**, '
               '${_deadEnd(c, dead, mode)}, así que $who no puede estar ahí.';
         }
-        final whose = s.person == null
-            ? 'de alguien'
-            : piece(c, s.person!, mode, de: true);
-        return 'Una de las casillas $whose no es posible, así que queda '
-            'descartada.';
+        // The placement is impossible, not the square (ChatGPT + Gemini
+        // (second opinion), 2026-12-06; "Una de las casillas de **Ben** no
+        // es posible, así que queda descartada." until then).
+        final who = s.person == null
+            ? 'Alguien'
+            : piece(c, s.person!, mode, first: true);
+        return '$who no puede estar en una de las casillas que le quedaban, '
+            'así que esa casilla queda descartada.';
       case Technique.liarSplit:
         return 'Exactamente una declaración es falsa: prueba con cada una '
             'como si fuera la mentira.';

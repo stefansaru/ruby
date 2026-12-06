@@ -250,3 +250,24 @@ def notes(p):
         "(docs/Art.md 12.48).",
         f"a {RATIO} image, {COLS} x {ROWS} equal square cells; attach FIRST sprites/"
         "ui_icons_1.png, ui_icons_2.png, ui_icons_3.png, ui_icons_4.png")}
+
+
+# ---------------------------------------------------------------------------
+# The corner bench and the long bench drawn again, slim (owner, 2026-12-05,
+# problems 98 and 99; docs/Art.md 12.51): tool/sprite_prompts_round13.py,
+# joined here as this file is joined in round 11. AGAIN_TEXT ends the owner
+# line of round 11 in both of its forms, so the benches follow it there.
+import sprite_prompts_round13 as round13  # noqa: E402
+
+AGAIN_TEXT += " " + round13.FIRST_TEXT
+SHEETS += round13.SHEETS
+_prompts_before_round13 = prompts
+_notes_before_round13 = notes
+
+
+def prompts(p):  # noqa: F811
+    return {**_prompts_before_round13(p), **round13.prompts(p)}
+
+
+def notes(p):  # noqa: F811
+    return {**_notes_before_round13(p), **round13.notes(p)}

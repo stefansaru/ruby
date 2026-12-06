@@ -82,6 +82,23 @@ String frDeName(String name) => name.startsWith('Père')
     ? 'de la '
     : frDe(name);
 
+/// The article a name takes in a sentence: "le " before "Père Noël", "la "
+/// before "Mère Noël", nothing before any other name; [first] at the start
+/// of a sentence ("Le ", "La "). Statements, hints, rule lines, the solved
+/// line and the lessons' Christmas telling say "le Père Noël a trouvé le
+/// cadeau", "que la Mère Noël"; the card and the disc keep the bare name,
+/// and "de" contracts through [frDeName] ("du Père Noël"). Owner,
+/// 2026-12-06 (review walkthrough; TODO 256 (a)); until then the name
+/// stood bare in sentences ("Père Noël a trouvé le cadeau").
+String frNameArticle(String name, {bool first = false}) {
+  final a = name.startsWith('Père')
+      ? 'le '
+      : name.startsWith('Mère')
+      ? 'la '
+      : '';
+  return first && a.isNotEmpty ? '${a[0].toUpperCase()}${a.substring(1)}' : a;
+}
+
 /// "que " or "qu'" before [word].
 String frQue(String word, {bool aspirated = false}) =>
     frElides(word, aspirated: aspirated) ? "qu'" : 'que ';
@@ -241,20 +258,28 @@ const Map<String, FrNoun> frObjects = <String, FrNoun>{
   'picnic blanket': FrNoun('couverture', _f),
   'log pile': FrNoun('tas de bois', _m),
   'ladder': FrNoun('échelle', _f),
-  'clothes rack': FrNoun('portant', _m),
+  // ChatGPT + Gemini (second opinion), 2026-12-06: "portant" alone is
+  // unclear to a child ("portant" until then).
+  'clothes rack': FrNoun('portant à vêtements', _m),
   'piano': FrNoun('piano', _m),
   'bathtub': FrNoun('baignoire', _f),
   'corner desk': FrNoun("bureau d'angle", _m),
   'corner bench': FrNoun("banc d'angle", _m),
-  'flower bed': FrNoun('parterre', _m),
+  // ChatGPT + Gemini (second opinion), 2026-12-06 ("parterre" until then).
+  'flower bed': FrNoun('parterre de fleurs', _m),
   'rose bush': FrNoun('rosier', _m),
   'apple tree': FrNoun('pommier', _m),
-  'crate': FrNoun('caisse', _f),
+  // Not "caisse" alone: that is also the shop counter, a cash desk (Gemini
+  // review + agent, 2026-12-06).
+  'crate': FrNoun('caisse en bois', _f),
   'bin': FrNoun('poubelle', _f),
   'paint pot': FrNoun('pot de peinture', _m),
   'towel': FrNoun('serviette', _f),
   'boat': FrNoun('barque', _f),
-  'sunbed': FrNoun('transat', _m),
+  // A flat lounger is a "bain de soleil"; the "transat" is the striped
+  // folding deckchair, which is drawn as the deckchair (problem 108,
+  // 2026-12-05: the two names were the other way round).
+  'sunbed': FrNoun('bain de soleil', _m),
   'umbrella': FrNoun('parasol', _m),
   'palm': FrNoun('palmier', _m),
   'rock': FrNoun('rocher', _m),
@@ -268,7 +293,9 @@ const Map<String, FrNoun> frObjects = <String, FrNoun>{
   'big rock': FrNoun('gros rocher', _m),
   'dune': FrNoun('dune', _f),
   'bush': FrNoun('buisson à baies', _m),
-  'log': FrNoun('bûche', _f),
+  // A log lying on the ground that one sits on, not a piece of firewood
+  // "bûche" (owner's ruling of 2026-12-06 on the name review).
+  'log': FrNoun('rondin', _m),
   'footbridge': FrNoun('passerelle', _f),
   'fallen tree': FrNoun('arbre couché', _m),
   // One clump of reeds is one object; French says it in the plural too.
@@ -283,12 +310,17 @@ const Map<String, FrNoun> frObjects = <String, FrNoun>{
   'bookshelf': FrNoun('petite bibliothèque', _f),
   'kitchen worktop': FrNoun('plan de travail', _m),
   // The new kinds of the evening of 2026-12-02: agent drafts (TODO 183).
-  'cargo pallet': FrNoun('palette de marchandises', _f),
-  'cargo net': FrNoun('filet de cargaison', _m),
+  // ChatGPT + Gemini (second opinion), 2026-12-06: simpler words, and 16
+  // letters ("palette de marchandises", 23, and "filet de cargaison" until
+  // then).
+  'cargo pallet': FrNoun('palette de colis', _f),
+  'cargo net': FrNoun('filet de chargement', _m),
   'haystack': FrNoun('meule de foin', _f),
   'work table': FrNoun('table de travail', _f),
   'rock pool': FrNoun('mare rocheuse', _f),
-  'beach grass': FrNoun("touffe d'oyat", _f),
+  // "oyat" is a word few children know (ChatGPT + Gemini review,
+  // 2026-12-06); not "herbe des dunes": the dune stands on the same beach.
+  'beach grass': FrNoun("touffe d'herbe", _f),
   'lane rope': FrNoun("ligne d'eau", _f),
   'ball basket': FrNoun('chariot à ballons', _m),
   // The kinds drawn on the night of 2026-12-02, in the packs since
@@ -319,7 +351,9 @@ const Map<String, FrNoun> frObjects = <String, FrNoun>{
   'trough': FrNoun('abreuvoir', _m),
   'wagon': FrNoun('chariot', _m),
   'desk': FrNoun('bureau', _m),
-  'mat': FrNoun('natte', _f),
+  // A thick gym mat is drawn, not a woven straw "natte" (problem 108,
+  // 2026-12-05); "tapis" is the rug's word.
+  'mat': FrNoun('matelas de gym', _m),
   'blackboard': FrNoun('tableau noir', _m),
   'seat': FrNoun('siège', _m),
   'trunk': FrNoun('malle', _f),
@@ -366,7 +400,9 @@ const Map<String, FrNoun> frObjects = <String, FrNoun>{
   'bunk berth': FrNoun('lit superposé', _m),
   'seat pair table': FrNoun('siège à tablette', _m),
   'luggage rack': FrNoun('porte-bagages', _m),
-  'dining table': FrNoun('table de repas', _f),
+  // ChatGPT + Gemini (second opinion), 2026-12-06: everyday French
+  // ("table de repas" until then).
+  'dining table': FrNoun('table à manger', _f),
   'reception desk': FrNoun("comptoir d'accueil", _m),
   'feed bin': FrNoun('coffre à grain', _m),
   'toboggan': FrNoun('luge en bois', _f),
@@ -382,14 +418,17 @@ const Map<String, FrNoun> frObjects = <String, FrNoun>{
   'praline counter': FrNoun('comptoir à pralines', _m),
   'coffee bar': FrNoun('comptoir à expresso', _m),
   'toy counter': FrNoun('comptoir à peluches', _m),
-  'pastry case': FrNoun('présentoir à pâtisseries', _m),
+  // A glass case, 21 letters (ChatGPT + Gemini review, 2026-12-06;
+  // "présentoir à pâtisseries", 24, until then).
+  'pastry case': FrNoun('vitrine à pâtisseries', _f),
   'serving counter': FrNoun('comptoir de service', _m),
   'bank teller counter': FrNoun('poste du caissier', _m),
   'vanity unit': FrNoun('meuble-lavabo', _m),
   'larder shelves': FrNoun('rayonnage à conserves', _m),
   'wrapping table': FrNoun('comptoir à paquets', _m),
   'corner cafe counter': FrNoun("bar d'angle", _m),
-  'chocolate fountain': FrNoun('fontaine de chocolat', _f),
+  // The usual name (ChatGPT + Gemini review, 2026-12-06).
+  'chocolate fountain': FrNoun('fontaine à chocolat', _f),
   'sweet jar shelf': FrNoun('présentoir à bonbons', _m),
   'coffee sacks': FrNoun('sacs de grains', _mp),
   'cake stand': FrNoun('présentoir à gâteaux', _m),
@@ -400,9 +439,12 @@ const Map<String, FrNoun> frObjects = <String, FrNoun>{
   'spice sacks': FrNoun("sacs d'épices", _mp),
   'safe': FrNoun('coffre-fort', _m),
   'ship wheel': FrNoun('barre à roue', _f),
-  'deckchair': FrNoun('fauteuil de plage', _m),
+  // The striped folding deckchair (problem 108, 2026-12-05; was
+  // "fauteuil de plage", while the sunbed was the "transat").
+  'deckchair': FrNoun('transat', _m),
   'camp chair': FrNoun('fauteuil pliant', _m),
-  'saddle rack': FrNoun('râtelier à harnais', _m),
+  // Saddles, not harnesses (ChatGPT + Gemini review, 2026-12-06).
+  'saddle rack': FrNoun('porte-selles', _m),
   'washstand': FrNoun('cuvette sur pied', _f),
   'serving trolley': FrNoun('desserte roulante', _f),
   // The modern Engine (2026-12-04, problem 66): agent drafts (TODO 142).
@@ -429,12 +471,16 @@ const Map<String, FrNoun> frObjects = <String, FrNoun>{
   // 2026-12-02, the new places' objects (draft, TODO 142).
   'barrier': FrNoun('barrière', _f),
   'basket': FrNoun('panier', _m),
-  'clock': FrNoun('horloge', _f),
+  // The clock on a post, English "street clock" (owner's ruling of
+  // 2026-12-06 on the name review; "horloge" until then).
+  'clock': FrNoun('horloge publique', _f),
   'planter': FrNoun('jardinière', _f),
   // Not "télésiège": that is the area "Ski Lift".
   // Drawn as a chair lift (owner, 2026-12-04).
   'ski lift': FrNoun('télésiège', _m),
-  'ski rack': FrNoun('râtelier à skis', _m),
+  // ChatGPT + Gemini (second opinion), 2026-12-06 ("râtelier à skis" until
+  // then).
+  'ski rack': FrNoun('porte-skis', _m),
   'steps': FrNoun('marches', _fp),
 };
 
@@ -448,6 +494,13 @@ const Map<String, FrArea> frAreas = <String, FrArea>{
   // "Entrée" since 2026-12-03 (owner): the Lobby keeps "Hall", and two
   // areas no longer read the same.
   'Hall': FrArea('Entrée', _f),
+  // The school's Hall is its assembly hall (owner's ruling of 2026-12-06
+  // on the name review, by the drawing: rows of long benches in both
+  // schools, the piano in the Christmas one), as Spanish "Salón";
+  // "Auditorium", the review's word where "Salle polyvalente" (17
+  // letters) is too long for the tab. "Entrée" until then.
+  'school|Hall': FrArea('Auditorium', _m, 'à'),
+  'school_xmas|Hall': FrArea('Auditorium', _m, 'à'),
   'Garden': FrArea('Jardin', _m),
   'Garage': FrArea('Garage', _m),
   'Sand': FrArea('Sable', _m, 'sur'),
@@ -498,8 +551,13 @@ const Map<String, FrArea> frAreas = <String, FrArea>{
   'Galley': FrArea('Cuisine', _f),
   'Hold': FrArea('Cale', _f),
   'Bow': FrArea('Proue', _f, 'à'),
-  // Not "Feu de camp": that is the object.
-  'Fire Ring': FrArea('Clairière', _f),
+  // Not "Feu de camp": that is the object. "Foyer", the place of the fire,
+  // since 2026-12-06 (owner's ruling on the name review: "Clairière", a
+  // clearing, is not a fire circle). The review's first word, "Coin du
+  // feu", shares "feu" with the campfire, and "au coin du feu" also says
+  // "by the fire": a statement about the area would read as one about the
+  // object; the review's own fallback was "Foyer".
+  'Fire Ring': FrArea('Foyer', _m, 'à'),
   'Tents': FrArea('Campement', _m, 'à'),
   'Woods': FrArea('Forêt', _f),
   'Lobby': FrArea('Hall', _m, 'dans', true),
@@ -511,12 +569,17 @@ const Map<String, FrArea> frAreas = <String, FrArea>{
   'Playground': FrArea('Aire de jeux', _f, 'sur'),
   'Rose Garden': FrArea('Roseraie', _f),
   'Gallery': FrArea('Galerie', _f),
-  'Dino Room': FrArea('Salle des dinos', _f),
+  // 11 letters for a tab of about 12, still a room (ChatGPT + Gemini review,
+  // 2026-12-06; "Salle des dinos", 15, until then).
+  'Dino Room': FrArea('Salle dinos', _f),
   'Gift Shop': FrArea('Boutique', _f, 'à'),
   'Parlour': FrArea('Salon', _m),
   'Pantry': FrArea('Cellier', _m),
   'Porch': FrArea('Porche', _m, 'sous'),
-  'Snowy Yard': FrArea('Cour enneigée', _f),
+  // The Snowy areas say what the English tab says ("Yard", "Lane"...), and
+  // fit the tab (ChatGPT + Gemini review, 2026-12-06; "Cour enneigée",
+  // "Ruelle enneigée"... until then).
+  'Snowy Yard': FrArea('Cour', _f),
   'Toy Bench': FrArea('Fabrique', _f, 'à'),
   'Paint Room': FrArea("Salle d'art", _f),
   'Wrapping Room': FrArea('Emballage', _m, 'à'),
@@ -535,7 +598,7 @@ const Map<String, FrArea> frAreas = <String, FrArea>{
   'Bakery': FrArea('Boulangerie', _f, 'à'),
   'Post Office': FrArea('Poste', _f, 'à'),
   'Ice Rink': FrArea('Patinoire', _f, 'à'),
-  'Snowy Lane': FrArea('Ruelle enneigée', _f),
+  'Snowy Lane': FrArea('Ruelle', _f), // ChatGPT + Gemini review, 2026-12-06
   'Inn': FrArea('Auberge', _f, 'à'),
   // Not "Bureaux": the office has the object "bureau" (a desk).
   'Open Office': FrArea('Grande salle', _f),
@@ -562,7 +625,9 @@ const Map<String, FrArea> frAreas = <String, FrArea>{
   'Flat 1': FrArea('Appartement 1', _m),
   'Flat 2': FrArea('Appartement 2', _m),
   'Laundry': FrArea('Buanderie', _f),
-  'Roof Terrace': FrArea('Toit', _m, 'sur'),
+  // A roof terrace, not the roof (owner's ruling of 2026-12-06 on the name
+  // review; "Toit" until then).
+  'Roof Terrace': FrArea('Toit-terrasse', _m, 'sur'),
   'Courtyard': FrArea('Cour', _f),
   'Cellar': FrArea('Cave', _f),
   'Boulevard': FrArea('Boulevard', _m, 'sur'),
@@ -612,6 +677,9 @@ const Map<String, FrArea> frAreas = <String, FrArea>{
   'Tailor': FrArea('Tailleur', _m, 'chez'),
   'Ghat': FrArea('Ghat', _m, 'sur'),
   'High Street': FrArea('Grand-rue', _f),
+  // "Arrêt de bus" (ChatGPT + Gemini (second opinion), 2026-12-06) is not
+  // taken: it holds the word of the bus that stands in the same place
+  // (test/lang/area_names_test.dart).
   'Bus Stop': FrArea('Arrêt', _m, 'à'),
   'Pub': FrArea('Pub', _m, 'à'),
   'Tea Room': FrArea('Salon de thé', _m, 'à'),
@@ -620,9 +688,12 @@ const Map<String, FrArea> frAreas = <String, FrArea>{
   'Christmas Market': FrArea('Marché de Noël', _m, 'à'),
   'Town Hall': FrArea('Mairie', _f, 'à'),
   'Clock Square': FrArea('Place', _f, 'sur'),
-  'Toy Shop': FrArea('Jouets', _mp, 'à'),
+  // "aux Jouets" read as a shop's aisle; "Magasin de jouets" (17) is too
+  // long for the tab (ChatGPT + Gemini review, 2026-12-06; "Jouets" until
+  // then).
+  'Toy Shop': FrArea('Boutique', _f, 'à'),
   'Chocolate Shop': FrArea('Chocolaterie', _f, 'à'),
-  'Snowy Park': FrArea('Parc enneigé', _m),
+  'Snowy Park': FrArea('Parc', _m, 'à'), // ChatGPT + Gemini review, 2026-12-06
   'Chapel': FrArea('Chapelle', _f),
   'Skating Rink': FrArea('Patinoire', _f, 'à'),
   'Tram Stop': FrArea('Arrêt de tram', _m, 'à'),
@@ -630,7 +701,9 @@ const Map<String, FrArea> frAreas = <String, FrArea>{
   'Avenue': FrArea('Avenue', _f, 'sur'),
   'Coffee House': FrArea('Café', _m, 'à'),
   'Rooftop Garden': FrArea('Toit-jardin', _m, 'sur'),
-  'Station Hall': FrArea('Gare', _f),
+  // ChatGPT + Gemini (second opinion), 2026-12-06: the hall, not the whole
+  // station; 12 letters ("Gare" until then).
+  'Station Hall': FrArea('Hall de gare', _m, 'dans', true),
   'Slope': FrArea('Piste', _f, 'sur'),
   'Ski Lift': FrArea('Départ', _m, 'à'),
   'Chalet': FrArea('Chalet', _m),
@@ -642,7 +715,8 @@ const Map<String, FrArea> frAreas = <String, FrArea>{
   'Fishing Hut': FrArea('Cabane', _f),
   'Jetty': FrArea('Ponton', _m, 'sur'),
   'Shore': FrArea('Rivage', _m, 'sur'),
-  'Boat House': FrArea('Hangar', _m, 'dans', true),
+  // "Remise", a shed (owner, 2026-12-05, problem 101, approved).
+  'Boat House': FrArea('Remise', _f),
   'Island': FrArea('Île', _f, 'sur'),
   'Warming Hut': FrArea('Refuge', _m),
   'Study': FrArea('Bureau', _m),
@@ -654,17 +728,23 @@ const Map<String, FrArea> frAreas = <String, FrArea>{
   'Alley': FrArea('Ruelle', _f),
   'Back Yard': FrArea('Arrière-cour', _f),
   'Cafe Room': FrArea('Salle du café', _f),
-  'Carol Hall': FrArea('Salle des chants', _f),
-  'Fire Escape': FrArea('Escalier de secours', _m, 'sur'),
+  // Shorter for the tab, still a hall (ChatGPT + Gemini review, 2026-12-06;
+  // "Salle des chants", 16, until then; 14, to see on a phone).
+  'Carol Hall': FrArea('Salle de chant', _f),
+  // The Fire Escape until problem 108 (owner, 2026-12-05: "Balcony everywhere").
+  'Balcony': FrArea('Balcon', _m, 'sur'),
   'Pine Forest': FrArea('Forêt', _f),
   'Reading Nook': FrArea('Coin lecture', _m),
-  'Nap Room': FrArea('Salle de sieste', _f),
+  // As "Coin lecture" (ChatGPT + Gemini review, 2026-12-06; "Salle de
+  // sieste", 15, until then).
+  'Nap Room': FrArea('Coin sieste', _m),
   'Play Room': FrArea('Salle de jeux', _f),
   'Roofs': FrArea('Toits', _mp, 'sur'),
   'Sledge Hill': FrArea('Pente', _f, 'sur'),
-  'Snowy Garden': FrArea('Jardin enneigé', _m),
-  'Snowy Lawn': FrArea('Pelouse enneigée', _f, 'sur'),
-  'Snowy Path': FrArea('Chemin enneigé', _m, 'sur'),
+  // The three below: ChatGPT + Gemini review, 2026-12-06 (as Snowy Yard).
+  'Snowy Garden': FrArea('Jardin', _m),
+  'Snowy Lawn': FrArea('Pelouse', _f, 'sur'),
+  'Snowy Path': FrArea('Chemin', _m, 'sur'),
 };
 
 /// Grids (`NameKind.grid`): always said after the word "grille" ("sur la
@@ -676,8 +756,10 @@ const Map<String, String> frGrids = <String, String>{
   'Upstairs': 'Étage',
   'North Beach': 'Plage nord',
   'South Beach': 'Plage sud',
-  'East Woods': 'Bois est',
-  'West Woods': 'Bois ouest',
+  // ChatGPT + Gemini (second opinion), 2026-12-06: idiomatic French ("Bois
+  // est", "Bois ouest" until then).
+  'East Woods': "Bois de l'est",
+  'West Woods': "Bois de l'ouest",
   'Old Town': 'Vieille ville',
   'New Town': 'Ville nouvelle',
   'Farmyard': 'Cour de ferme',
@@ -750,7 +832,9 @@ const Map<String, String> frPlaces = <String, String>{
   'police': 'Commissariat',
   'arena': 'Arène e-sport',
   'flats': 'Immeuble',
-  'paris': 'Carrefour de Paris',
+  // 13 letters for about 16, and not the name of a supermarket chain
+  // (ChatGPT + Gemini review, 2026-12-06; "Carrefour de Paris" until then).
+  'paris': 'Rues de Paris',
   'flowers': 'Marché aux fleurs',
   'festival': 'Festival de musique',
   'desert': 'Oasis du désert',
@@ -823,8 +907,10 @@ const Map<String, FrFind> frLost = <String, FrFind>{
   'mitten': FrFind(FrNoun('moufle', _f), 'perdue', 'a trouvé'),
   'candy_cane': FrFind(FrNoun("sucre d'orge", _m), 'perdu', 'a trouvé'),
   'snow_globe': FrFind(FrNoun('boule à neige', _f), 'perdue', 'a trouvé'),
-  'stocking': FrFind(FrNoun('chaussette', _f), 'perdue', 'a trouvé'),
-  'wreath': FrFind(FrNoun('couronne', _f), 'perdue', 'a trouvé'),
+  // "de Noël" since 2026-12-06 (owner's ruling on the name review): the
+  // cats' sock is a "chaussette" and the stolen crown a "couronne".
+  'stocking': FrFind(FrNoun('chaussette de Noël', _f), 'perdue', 'a trouvé'),
+  'wreath': FrFind(FrNoun('couronne de Noël', _f), 'perdue', 'a trouvé'),
   'toy_train': FrFind(FrNoun('petit train', _m), 'perdu', 'a trouvé'),
   'toy_drum': FrFind(FrNoun('petit tambour', _m), 'perdu', 'a trouvé'),
 };
@@ -1313,8 +1399,13 @@ mixin FrCommon on WordingBase {
 
   /// "**Ben**", or "le **portefeuille**" for a silent piece that is a
   /// thing. [first] at the start of a sentence: "Le **portefeuille**".
+  /// "le **Père Noël**", "La **Mère Noël**" with their article (owner,
+  /// 2026-12-06 (review walkthrough), [frNameArticle]).
   String piece(CaseDef c, int p, Mode mode, {bool first = false}) {
-    if (!isThing(c, p, mode)) return '**${personName(c.people[p])}**';
+    if (!isThing(c, p, mode)) {
+      final who = personName(c.people[p]);
+      return '${frNameArticle(who, first: first)}**$who**';
+    }
     final noun = findEntry(findOf(c, mode)).noun;
     final le = first ? capital(noun.le) : noun.le;
     return '$le**${noun.word}**';
@@ -1492,6 +1583,8 @@ mixin FrNames on WordingBase, FrCommon {
   @override
   String titleIn(String title, String area) {
     final a = frAreas[area];
-    return a == null ? '$title ($area)' : '$title ${a.inWord}';
+    // Through frTypo: "dans l’Entrée", not a straight apostrophe (Gemini
+    // review + agent, 2026-12-06).
+    return a == null ? '$title ($area)' : frTypo('$title ${a.inWord}');
   }
 }

@@ -100,7 +100,9 @@ const Map<String, EsAdj> esTitleAdjectives = <String, EsAdj>{
   'Favourite': EsAdj('favorito'),
   'Wonderful': EsAdj('maravilloso'),
   'Surprise': EsAdj('sorpresa', fixed: true),
-  'Lucky': EsAdj('afortunado'),
+  // ChatGPT + Gemini (second opinion), 2026-12-06: a ruby brings luck, it
+  // does not have it. "afortunado" until then.
+  'Lucky': EsAdj('de la suerte', fixed: true),
   'Brave': EsAdj('valiente'),
   'Gentle': EsAdj('delicado'),
   'Bright': EsAdj('luminoso'),

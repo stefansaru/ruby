@@ -70,10 +70,12 @@ class WordingPtPt extends WordingPtBr {
   String get aboutStudio =>
       'A Jini Solutions é um pequeno estúdio independente de aplicações em '
       'Bucareste, Roménia.';
+  // ChatGPT + Gemini (second opinion), 2026-12-06: "nos ombros do
+  // software" read as a calque.
   @override
   String get licencesThanks =>
-      'Este jogo apoia-se nos ombros do software de código aberto. '
-      'Agradecemos a todos os que o criam e mantêm.';
+      'Este jogo foi feito com a ajuda de software de código aberto. '
+      'Obrigado a todos os que o criam e mantêm.';
   @override
   String get licencesCaseTick => 'Distinguir maiúsculas';
 
@@ -83,9 +85,6 @@ class WordingPtPt extends WordingPtBr {
   String get grade => 'grelha';
 
   @override
-  String get seTocam => 'tocam-se';
-
-  @override
   String get emOutra => 'noutra';
 
   @override
@@ -93,6 +92,11 @@ class WordingPtPt extends WordingPtBr {
 
   @override
   String emUmTerm(String id, N n) => term(id, emUm(n));
+
+  /// "**Nenhuma** pessoa **com** **cachecol**" (ChatGPT + Gemini (second
+  /// opinion), 2026-12-06).
+  @override
+  bool get nenhumForte => true;
 
   @override
   String seu(String prepA, String noun, Dono d) =>
@@ -113,6 +117,32 @@ class WordingPtPt extends WordingPtBr {
   @override
   String get precisaTer => 'tem de ter';
 
+  /// "por isso", as every other hint here (ChatGPT + Gemini review,
+  /// 2026-12-06: "então" was Brazil's).
+  @override
+  String get entao => 'por isso';
+
+  /// « » as Portugal quotes (ChatGPT + Gemini review, 2026-12-06).
+  @override
+  String aspas(String s) => '«$s»';
+
+  /// The false statement unquoted: Brazil's quotes were a Brazilian row
+  /// (ChatGPT + Gemini (second opinion), 2026-12-06); Portugal's review
+  /// kept the line as it was.
+  @override
+  String citaFalsa(String s) => s;
+
+  /// "não pode estar nesse quadrado", not "lá", which could read as the
+  /// area (ChatGPT + Gemini (second opinion), 2026-12-06).
+  @override
+  String get la => 'nesse quadrado';
+
+  /// "O Frosty", with the article every name takes here, and "espaços
+  /// fechados" (ChatGPT + Gemini review, 2026-12-06).
+  @override
+  String get frostyRule =>
+      'O Frosty nunca entra em espaços fechados nem em veículos.';
+
   @override
   String get naoCombina => 'Este quadrado não bate certo com essa afirmação.';
 
@@ -126,35 +156,42 @@ class WordingPtPt extends WordingPtBr {
 
   @override
   List<String> howToPlay(Mode mode) {
-    final (who, find) = switch (mode) {
+    // "pessoa", not "suspeito"; "Nunca duas ..."; the find "não tem uma
+    // afirmação própria" (owner, 2026-12-06 (review walkthrough)).
+    final (who, never, find) = switch (mode) {
       Mode.detective => (
-        'suspeito',
+        'pessoa',
+        'Nunca duas pessoas',
         // After the owner's English of 2026-12-02 (agent draft, TODO 142).
-        '**Descobre.** Nada se diz sobre **o que foi roubado**: está no '
-            'quadrado que sobrar. A única pessoa na mesma área que ele é o '
-            '**ladrão**: foi quem o levou.',
+        '**Descobre.** **O que foi roubado** não tem uma afirmação própria: '
+            'procura-o no quadrado que sobrar. A única pessoa na mesma área '
+            'que ele é o **ladrão**: foi quem o levou.',
       ),
       Mode.cat => (
         'gato',
-        '**Descobre.** Nada se diz sobre o **rato**, ou sobre o que mais '
-            'estiver escondido ou perdido: fica no quadrado que sobrar. O '
-            'único gato na mesma área foi quem o **encontrou**.',
+        'Nunca dois gatos',
+        '**Descobre.** O **rato**, ou o que mais estiver escondido ou '
+            'perdido, não tem uma afirmação própria: procura-o no quadrado '
+            'que sobrar. O único gato na mesma área foi quem o **encontrou**.',
       ),
       Mode.christmas => (
         'amigo',
-        '**Descobre.** Nada se diz sobre o que está **perdido**: fica no '
-            'quadrado que sobrar. O único amigo na mesma área foi quem o '
-            '**encontrou**.',
+        'Nunca dois amigos',
+        '**Descobre.** O que está **perdido** não tem uma afirmação própria: '
+            'procura-o no quadrado que sobrar. O único amigo na mesma área '
+            'foi quem o **encontrou**.',
       ),
     };
     final read =
         '**Lê.** Cada $who diz onde estava. Todas as afirmações são '
         'verdadeiras, a não ser que o caso diga que uma é falsa.';
+    // "pode ficar alguém", not the stiff "pode-se ficar" (ChatGPT + Gemini
+    // review, 2026-12-06).
     final place =
-        '**Coloca.** Põe cada $who num quadrado. Há **um** em cada linha e '
-        'em cada coluna, nunca dois. Um objeto escuro bloqueia o quadrado; '
+        '**Coloca.** Põe cada $who num quadrado. **$never** na mesma linha '
+        'ou na mesma coluna. Um objeto escuro bloqueia o quadrado; '
         '${mode == Mode.cat ? 'um gato pode ficar num objeto claro. Nenhum '
-                  'gato entra na água.' : 'num objeto claro pode-se ficar.'}';
+                  'gato entra na água.' : 'num objeto claro pode ficar alguém.'}';
     return <String>[read, place, find];
   }
 
@@ -199,8 +236,10 @@ class WordingPtPt extends WordingPtBr {
   String get walkDone => 'Feito';
   @override
   String get walkYourMove => 'É a tua vez';
+  // ChatGPT + Gemini (second opinion), 2026-12-06: "de novo do início"
+  // said it twice.
   @override
-  String get lessonLeaveAsk => 'Sair da lição? Vais começar de novo do início.';
+  String get lessonLeaveAsk => 'Sair da lição? Terás de voltar ao início.';
 
   // ---- the glossary ---------------------------------------------------
 

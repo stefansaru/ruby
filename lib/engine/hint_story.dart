@@ -12,6 +12,7 @@ library;
 import 'atoms.dart';
 import 'clue.dart';
 import 'hint_support.dart';
+import 'lang/base.dart' show barredLine;
 import 'lang/marks.dart' show stripLinks;
 import 'logic_solver.dart';
 import 'model.dart';
@@ -679,6 +680,11 @@ class _Walk {
         },
         areas: <int>{
           if (index != null && index >= 0) ..._clueAreas(c.clues[index]),
+          // A rule of the case lights the rooms its line names: the barred
+          // ones, or the open ones when it says "only in" (GEN-071, owner
+          // 2026-12-06, TODO 250 d: "Hint lights the rooms").
+          if (index != null && barredOfIndex(index) >= 0)
+            ...barredLine(c, c.barred[barredOfIndex(index)]).areas,
           if (s.technique == Technique.counting &&
               person != null &&
               mine != null &&

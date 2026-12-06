@@ -25,7 +25,10 @@ import '../words.dart';
 import 'ro_titles.dart';
 
 /// A noun: gender ('m', 'f' or 'n'), bare singular, singular with the
-/// article.
+/// article. 'p' is a noun said only in the plural ("trepte", "treptele";
+/// since 2026-12-06, the steps): "niște trepte", and after "nu" the bare
+/// plural, "nu era lângă trepte". 'pm' is the same for a masculine plural
+/// ("saci de cafea", owner, 2026-12-06 (review walkthrough)): "pe ei".
 class RoNoun {
   const RoNoun(this.g, this.sg, this.def);
   final String g;
@@ -33,12 +36,17 @@ class RoNoun {
   final String def;
 
   bool get fem => g == 'f';
+  bool get plural => g == 'p' || g == 'pm';
 
-  /// "un" or "o".
-  String get un => fem ? 'o' : 'un';
+  /// "un", "o" or "niște".
+  String get un => plural ? 'niște' : (fem ? 'o' : 'un');
 
-  /// "niciun" or "nicio": what stands for the article after "nu".
-  String get niciun => fem ? 'nicio' : 'niciun';
+  /// "niciun" or "nicio": what stands for the article after "nu"; nothing
+  /// for a plural ("nu avea trepte").
+  String get niciun => plural ? '' : (fem ? 'nicio' : 'niciun');
+
+  /// "el", "ea" or "ele": the object as a pronoun ("pe el").
+  String get it => plural ? (g == 'pm' ? 'ei' : 'ele') : (fem ? 'ea' : 'el');
 }
 
 /// An area: the name on its tab, the preposition a sentence uses, the
@@ -46,16 +54,27 @@ class RoNoun {
 /// name as the sentence has it: "în **bucătărie**", "în sala de
 /// **ședințe**", "printre **pini**".
 class RoArea {
-  const RoArea(this.tab, this.prep, this.bold, [this.between = '']);
+  const RoArea(this.tab, this.prep, this.bold, [this.between = '', this.after = '']);
   final String tab;
   final String prep;
   final String bold;
   final String between;
 
+  /// The words after the bold name, if any: "în **curtea** din spate"
+  /// (since 2026-12-06: the bold word is the tab's word).
+  final String after;
+
+  /// The words after the preposition, without marks: "curtea din spate".
+  String get words => <String>[
+    if (between.isNotEmpty) between,
+    bold,
+    if (after.isNotEmpty) after,
+  ].join(' ');
+
   /// "în **bucătărie**", with [prep] written by [say] (a link or the
   /// plain word).
   String phrase(String Function(String prep) say) =>
-      '${say(prep)} ${between.isEmpty ? '' : '$between '}**$bold**';
+      '${say(prep)} ${between.isEmpty ? '' : '$between '}**$bold**${after.isEmpty ? '' : ' $after'}';
 }
 
 /// What a case can be about: a noun, its genitive, the form after a
@@ -83,7 +102,8 @@ const Map<String, RoNoun> roObjects = <String, RoNoun>{
   'shelf': RoNoun('n', 'raft', 'raftul'),
   // "Potted plant" in every language (owner, 2026-12-03, problem 49: the
   // fir tree is a plant too).
-  'plant': RoNoun('f', 'plantă de ghiveci', 'planta de ghiveci'),
+  // owner, 2026-12-06 (review walkthrough): "în ghiveci" (was "de ghiveci").
+  'plant': RoNoun('f', 'plantă în ghiveci', 'planta în ghiveci'),
   'tree': RoNoun('m', 'copac', 'copacul'),
   'car': RoNoun('f', 'mașină', 'mașina'),
   'long table': RoNoun('f', 'masă lungă', 'masa lungă'),
@@ -91,6 +111,9 @@ const Map<String, RoNoun> roObjects = <String, RoNoun>{
   'corner counter': RoNoun('f', 'tejghea de colț', 'tejgheaua de colț'),
   // No name inside another (owner, 2026-12-04, problems 73 and 77: small
   // bookshelf / wide bookcase, rose bush / berry bush; GEN-069). The owner's own Romanian words.
+  // The owner chose "bibliotecă lată" (2026-12-06, review walkthrough); not
+  // applied: it shares "bibliotecă" with the Library of both schools
+  // (test/lang/area_names_test.dart). Back to the owner.
   'bookcase': RoNoun('n', 'dulap lat cu cărți', 'dulapul lat cu cărți'),
   'hedge': RoNoun('n', 'gard viu', 'gardul viu'),
   'corner sofa': RoNoun('n', 'colțar', 'colțarul'),
@@ -129,7 +152,8 @@ const Map<String, RoNoun> roObjects = <String, RoNoun>{
   'beach ball': RoNoun('f', 'minge de plajă', 'mingea de plajă'),
   'swim ring': RoNoun('m', 'colac de înot', 'colacul de înot'),
   'dune': RoNoun('f', 'dună', 'duna'),
-  'bush': RoNoun('n', 'tufiș cu boabe', 'tufișul cu boabe'),
+  // owner, 2026-12-06 (review walkthrough): "bobițe" (was "boabe").
+  'bush': RoNoun('n', 'tufiș cu bobițe', 'tufișul cu bobițe'),
   'log': RoNoun('m', 'buștean', 'bușteanul'),
   'footbridge': RoNoun('n', 'podeț', 'podețul'),
   'fallen tree': RoNoun('m', 'copac căzut', 'copacul căzut'),
@@ -139,7 +163,9 @@ const Map<String, RoNoun> roObjects = <String, RoNoun>{
   'duck': RoNoun('f', 'rață', 'rața'),
   'campfire': RoNoun('n', 'foc de tabără', 'focul de tabără'),
   'bench': RoNoun('f', 'bancă', 'banca'),
-  'lamp': RoNoun('f', 'lampă', 'lampa'),
+  // A lamp post, as English "street lamp" (2026-12-06); "lampă" alone
+  // until then reads as a lamp indoors. As "ceas stradal".
+  'lamp': RoNoun('f', 'lampă stradală', 'lampa stradală'),
   'display case': RoNoun('f', 'vitrină', 'vitrina'),
   'service counter': RoNoun('n', 'ghișeu', 'ghișeul'),
   'bookshelf': RoNoun('n', 'raft mic de cărți', 'raftul mic de cărți'),
@@ -158,8 +184,11 @@ const Map<String, RoNoun> roObjects = <String, RoNoun>{
   // The kinds drawn on the night of 2026-12-02, in the packs since
   // 2026-12-03: agent drafts (TODO 142, 183).
   'tool bench': RoNoun('n', 'banc de scule', 'bancul de scule'),
+  // The owner chose "raft de uscare" (2026-12-06, review walkthrough); not
+  // applied: GEN-069 refuses it beside the shelf "raft". Back to the owner.
   'drying rack': RoNoun('n', 'uscător de jucării', 'uscătorul de jucării'),
-  'snow bank': RoNoun('n', 'mal de zăpadă', 'malul de zăpadă'),
+  // Gemini review + agent, 2026-12-06 (was "mal de zăpadă").
+  'snow bank': RoNoun('n', 'morman de zăpadă', 'mormanul de zăpadă'),
   'food bowl': RoNoun('n', 'castron', 'castronul'),
   'cat bed': RoNoun('n', 'culcuș de pisică', 'culcușul de pisică'),
   'scratching post': RoNoun('m', 'stâlp de zgâriat', 'stâlpul de zgâriat'),
@@ -183,7 +212,9 @@ const Map<String, RoNoun> roObjects = <String, RoNoun>{
   'trough': RoNoun('f', 'troacă', 'troaca'),
   'wagon': RoNoun('f', 'căruță', 'căruța'),
   'desk': RoNoun('n', 'birou', 'biroul'),
-  'mat': RoNoun('f', 'rogojină', 'rogojina'),
+  // A thick gym mat is drawn, not a straw "rogojină" (problem 108,
+  // 2026-12-05).
+  'mat': RoNoun('f', 'saltea de gimnastică', 'salteaua de gimnastică'),
   'blackboard': RoNoun('f', 'tablă', 'tabla'),
   'seat': RoNoun('f', 'banchetă', 'bancheta'),
   'trunk': RoNoun('n', 'cufăr', 'cufărul'),
@@ -242,7 +273,8 @@ const Map<String, RoNoun> roObjects = <String, RoNoun>{
   // 2026-12-03, DATA's new kinds (draft, TODO 142). Not "pat suprapus"
   // (the bunk), "sanie" (the sleigh) or "săniuță" (the sledge): no two
   // objects read the same.
-  'bunk berth': RoNoun('f', 'cușetă', 'cușeta'),
+  // owner, 2026-12-06 (review walkthrough): "pat suprapus" (was "cușetă").
+  'bunk berth': RoNoun('n', 'pat suprapus', 'patul suprapus'),
   'seat pair table': RoNoun('f', 'banchetă cu măsuță', 'bancheta cu măsuță'),
   'luggage rack': RoNoun('n', 'raft de bagaje', 'raftul de bagaje'),
   'dining table': RoNoun('f', 'masă de restaurant', 'masa de restaurant'),
@@ -252,16 +284,23 @@ const Map<String, RoNoun> roObjects = <String, RoNoun>{
   // The train's second four, in the packs since 2026-12-04 (input/new19):
   // agent drafts (TODO 142).
   'trunk stack': RoNoun('f', 'stivă de cufere', 'stiva de cufere'),
-  'mail sacks': RoNoun('f', 'grămadă de saci poștali', 'grămada de saci poștali'),
+  // owner, 2026-12-06 (review walkthrough): no "grămadă de".
+  'mail sacks': RoNoun('pm', 'saci poștali', 'sacii poștali'),
   'bar counter': RoNoun('f', 'tejghea de bar', 'tejgheaua de bar'),
   // The objects of input/new26 (owner's room audit, "Approve all",
   // 2026-12-05): agent drafts (TODO 142).
   'shop counter': RoNoun('f', 'casă de marcat', 'casa de marcat'),
   'praline counter': RoNoun('f', 'tejghea cu praline', 'tejgheaua cu praline'),
-  'coffee bar': RoNoun('n', 'espressor', 'espressorul'),
+  // A counter with the espresso machine on it, two squares long, not the
+  // machine alone ("espressor" until problem 108, 2026-12-05).
+  'coffee bar': RoNoun('f', 'tejghea cu espressor', 'tejgheaua cu espressor'),
   'toy counter': RoNoun('f', 'tejghea cu ursuleți', 'tejgheaua cu ursuleți'),
-  'pastry case': RoNoun('n', 'galantar cu prăjituri', 'galantarul cu prăjituri'),
+  // Gemini review + agent, 2026-12-06 (was "galantar cu prăjituri").
+  'pastry case': RoNoun('f', 'vitrină cu prăjituri', 'vitrina cu prăjituri'),
   'serving counter': RoNoun('f', 'tejghea de servire', 'tejgheaua de servire'),
+  // The owner chose "ghișeu de bancă" (2026-12-06, review walkthrough); not
+  // applied: GEN-069 refuses it beside the bench "bancă" and the service
+  // counter "ghișeu", and it shares "bancă" with the Bank. Back to the owner.
   'bank teller counter': RoNoun('f', 'casierie', 'casieria'),
   'vanity unit': RoNoun('n', 'dulap cu chiuvetă', 'dulapul cu chiuvetă'),
   'larder shelves': RoNoun('f', 'etajeră cu borcane', 'etajera cu borcane'),
@@ -269,6 +308,9 @@ const Map<String, RoNoun> roObjects = <String, RoNoun>{
   'corner cafe counter': RoNoun('n', 'bar de colț', 'barul de colț'),
   'chocolate fountain': RoNoun('f', 'fântână de ciocolată', 'fântâna de ciocolată'),
   'sweet jar shelf': RoNoun('f', 'etajeră cu bomboane', 'etajera cu bomboane'),
+  // The owner chose "saci de cafea" (2026-12-06, review walkthrough); not
+  // applied: it shares "cafea" with the Coffee House "Cafenea" of Winter
+  // City (test/lang/area_names_test.dart). Back to the owner.
   'coffee sacks': RoNoun('f', 'grămadă de saci cu boabe', 'grămada de saci cu boabe'),
   'cake stand': RoNoun('n', 'platou cu tort', 'platoul cu tort'),
   'toy shelf': RoNoun('f', 'etajeră cu ursuleți', 'etajera cu ursuleți'),
@@ -279,6 +321,8 @@ const Map<String, RoNoun> roObjects = <String, RoNoun>{
   'safe': RoNoun('n', 'seif', 'seiful'),
   'ship wheel': RoNoun('f', 'timonă', 'timona'),
   'deckchair': RoNoun('n', 'fotoliu de plajă', 'fotoliul de plajă'),
+  // The owner chose "scaun pliant" (2026-12-06, review walkthrough); not
+  // applied: GEN-069 refuses it beside the chair "scaun". Back to the owner.
   'camp chair': RoNoun('n', 'fotoliu pliant', 'fotoliul pliant'),
   'saddle rack': RoNoun('n', 'suport de șa', 'suportul de șa'),
   'washstand': RoNoun('n', 'lavoar', 'lavoarul'),
@@ -290,14 +334,18 @@ const Map<String, RoNoun> roObjects = <String, RoNoun>{
   // 2026-12-02, the new places' objects (draft, TODO 142).
   'barrier': RoNoun('f', 'barieră', 'bariera'),
   'basket': RoNoun('m', 'coș', 'coșul'),
-  'clock': RoNoun('n', 'ceas de perete', 'ceasul de perete'),
+  // A clock on a post in the Clock Square (owner, 2026-12-05, problem 103;
+  // "ceas de perete", a wall clock, until then).
+  'clock': RoNoun('n', 'ceas stradal', 'ceasul stradal'),
   'planter': RoNoun('f', 'jardinieră', 'jardiniera'),
   // Drawn as a chair lift (owner, 2026-12-04: "Approve all"); the area
   // "Ski Lift" is the Stație, so the name is free.
   'ski lift': RoNoun('n', 'telescaun', 'telescaunul'),
   'ski rack': RoNoun('n', 'suport de schiuri', 'suportul de schiuri'),
-  // A singular noun: the table has no plural ("scăriță", a short stair).
-  'steps': RoNoun('f', 'scăriță', 'scărița'),
+  // Three stone steps are drawn: "trepte", a plural noun (owner's ruling of
+  // 2026-12-06 on the name review: "scăriță" read as a small ladder, and
+  // the ladder "scară" stands in the Flats too).
+  'steps': RoNoun('p', 'trepte', 'treptele'),
 };
 
 /// Door and window, with the genitive "în fața" asks for.
@@ -323,9 +371,11 @@ const Map<String, String> roTraits = <String, String>{
 // ---------------------------------------------------------------------
 
 // No area shares a word with an object of its place (problem 80; owner,
-// 2026-12-04, "Approve all"): Movile, Crâng, Agenție, Vagon-bufet, Popas,
+// 2026-12-04, "Approve all"; the Bank is "Bancă" again since 2026-12-06, the
+// owner's one exception, below): Movile, Crâng, Vagon-bufet, Popas,
 // Grădină (the Rose Garden), Montaj, Pădure (Pine Wood, Pine Forest),
-// Palier, Trotuar, Alei, Stație, Țărm, Hangar, Balcon and Pantă replaced
+// Palier, Trotuar, Alei, Stație, Țărm, Hangar (Hambar since 2026-12-05,
+// problem 101), Balcon and Pantă replaced
 // names that read as an object of the same place ("Trandafiri" and "tufă
 // de trandafiri", "Bancă" and "bancă"). Mare / bolovan mare and Fânar /
 // fân are listed in test/lang/area_names_test.dart.
@@ -344,10 +394,14 @@ const Map<String, RoArea> roAreas = <String, RoArea>{
   'Pier': RoArea('Ponton', 'pe', 'ponton'),
   'Cafe': RoArea('Cafenea', 'în', 'cafenea'),
   'Dunes': RoArea('Movile', 'printre', 'movile'),
-  'Rocks': RoArea('Stânci', 'pe', 'stânci'),
+  // The shore of the Beach: flat slabs, no cliffs ("Stânci" until the
+  // owner's ruling of 2026-12-06 on the name review; English "Shore").
+  // The Frozen Lake's Shore is "Țărm" too, in another place.
+  'Rocks': RoArea('Țărm', 'pe', 'țărm'),
   // forest
   'Clearing': RoArea('Poiană', 'în', 'poiană'),
-  'Pines': RoArea('Crâng', 'în', 'crâng'),
+  // owner, 2026-12-06 (review walkthrough).
+  'Pines': RoArea('Conifere', 'printre', 'conifere'),
   'Lake': RoArea('Lac', 'pe', 'lac'),
   // The forest's hut and the ship's cabin share this one key, and no
   // Romanian word is both ("cabană", "cabină"): both have a bed, so both
@@ -359,16 +413,21 @@ const Map<String, RoArea> roAreas = <String, RoArea>{
   'forest|Cabin': RoArea('Cabană', 'în', 'cabană'),
   'ship|Cabin': RoArea('Cabină', 'în', 'cabină'),
   'Path': RoArea('Potecă', 'pe', 'potecă'),
-  // In a park a path is an "alee" and a pond a "lac"; a "potecă" is in
-  // the woods and an "iaz" on a farm.
+  // In a park a path is an "alee"; a "potecă" is in the woods. The park's
+  // Pond is an "Iaz", as the farm's, since 2026-12-06 (owner's ruling on
+  // the name review: one English word, one word, and the Pond kept apart
+  // from the Lake, "Lac"); "Lac" until then.
   'park|Path': RoArea('Alee', 'pe', 'alee'),
-  'park|Pond': RoArea('Lac', 'pe', 'lac'),
   'Cave': RoArea('Peșteră', 'în', 'peșteră'),
   // city
   'Street': RoArea('Stradă', 'pe', 'stradă'),
   'Shop': RoArea('Magazin', 'în', 'magazin'),
   'Square': RoArea('Piață', 'în', 'piață'),
-  'Bank': RoArea('Agenție', 'în', 'agenție'),
+  // "Bancă", though the bench is "bancă" too (owner, 2026-12-06: "Please use
+  // Bancă for Bank, this i know for sure even though it is the same as Bench
+  // in Romanian"; both AI reviews asked for it). The one exception to the
+  // rule of problem 80: "în bancă" and "lângă o bancă" tell them apart.
+  'Bank': RoArea('Bancă', 'în', 'bancă'),
   'Park': RoArea('Parc', 'în', 'parc'),
   // farm
   'Barn': RoArea('Hambar', 'în', 'hambar'),
@@ -380,15 +439,23 @@ const Map<String, RoArea> roAreas = <String, RoArea>{
   // school
   'Classroom': RoArea('Clasă', 'în', 'clasă'),
   'Library': RoArea('Bibliotecă', 'în', 'bibliotecă'),
-  'Gym': RoArea('Sală de sport', 'în', 'sala de sport'),
+  // owner, 2026-12-06 (review walkthrough): a short tab, the sentence unchanged.
+  'Gym': RoArea('Sală sport', 'în', 'sala de sport'),
+  // The school's Hall is its assembly hall (owner's ruling of 2026-12-06
+  // on the name review, by the drawing: rows of long benches in both
+  // schools, the piano in the Christmas one), as Spanish "Salón" and
+  // Portuguese "Salão"; "Hol" until then. One word for both schools.
+  'school|Hall': RoArea('Sală festivă', 'în', 'sala festivă'),
+  'school_xmas|Hall': RoArea('Sală festivă', 'în', 'sala festivă'),
   'Canteen': RoArea('Cantină', 'în', 'cantină'),
   // train
   'Engine': RoArea('Locomotivă', 'în', 'locomotivă'),
   'First Class': RoArea('Clasa întâi', 'la', 'clasa întâi'),
   'Second Class': RoArea('Clasa a doua', 'la', 'clasa a doua'),
   'Dining Car': RoArea('Vagon-bufet', 'în', 'vagonul-bufet'),
-  'Sleeper': RoArea('Vagon de dormit', 'în', 'vagonul de dormit'),
-  'Luggage Car': RoArea('Vagon de bagaje', 'în', 'vagonul de bagaje'),
+  // owner, 2026-12-06 (review walkthrough): short tabs, the sentences unchanged.
+  'Sleeper': RoArea('Cușete', 'în', 'vagonul de dormit'),
+  'Luggage Car': RoArea('Vagon bagaje', 'în', 'vagonul de bagaje'),
   // ship
   'Deck': RoArea('Punte', 'pe', 'punte'),
   'Bridge': RoArea('Timonerie', 'în', 'timonerie'),
@@ -397,12 +464,15 @@ const Map<String, RoArea> roAreas = <String, RoArea>{
   'Bow': RoArea('Provă', 'la', 'provă'),
   // camp
   'Fire Ring': RoArea('Vatră', 'la', 'vatră'),
-  'Tents': RoArea('Popas', 'la', 'popas'),
+  // owner, 2026-12-06 (review walkthrough).
+  'Tents': RoArea('Camping', 'în', 'camping'),
   'Woods': RoArea('Pădure', 'în', 'pădure'),
   // hotel
-  'Lobby': RoArea('Foaier', 'în', 'foaier'),
+  // owner, 2026-12-06 (review walkthrough).
+  'Lobby': RoArea('Hol', 'în', 'hol'),
   'Suite': RoArea('Apartament', 'în', 'apartament'),
-  'Attic': RoArea('Pod', 'în', 'pod'),
+  // "Pod" also reads as "bridge" (owner, 2026-12-05, problem 108).
+  'Attic': RoArea('Mansardă', 'în', 'mansardă'),
   'Bar': RoArea('Bar', 'la', 'bar'),
   'Pool': RoArea('Piscină', 'în', 'piscină'),
   // park
@@ -417,7 +487,9 @@ const Map<String, RoArea> roAreas = <String, RoArea>{
   'Parlour': RoArea('Salon', 'în', 'salon'),
   'Pantry': RoArea('Cămară', 'în', 'cămară'),
   'Porch': RoArea('Verandă', 'pe', 'verandă'),
-  'Snowy Yard': RoArea('Curte înzăpezită', 'în', 'curtea înzăpezită'),
+  // Tab "Curte" (was "Curte înzăpezită"): ChatGPT + Gemini review, 2026-12-06;
+  // "în curte" in sentences too: owner, 2026-12-06 (review walkthrough).
+  'Snowy Yard': RoArea('Curte', 'în', 'curte'),
   // workshop
   'Toy Bench': RoArea('Montaj', 'la', 'montaj'),
   'Paint Room': RoArea('Vopsitorie', 'în', 'vopsitorie'),
@@ -447,7 +519,9 @@ const Map<String, RoArea> roAreas = <String, RoArea>{
   'Server Room': RoArea('Servere', 'în', 'servere', 'camera cu'),
   'Reception': RoArea('Recepție', 'la', 'recepție'),
   'Lounge': RoArea('Salon', 'în', 'salon'),
-  'Print Room': RoArea('Tipografie', 'în', 'tipografie'),
+  // A room with a copier, not a printing house ("Tipografie" until the
+  // owner's ruling of 2026-12-06 on the name review).
+  'Print Room': RoArea('Cameră de copiere', 'în', 'camera de copiere'),
   // police
   'Front Desk': RoArea('Ghișeu', 'la', 'ghișeu'),
   'Detectives': RoArea('Detectivi', 'la', 'detectivi'),
@@ -532,9 +606,11 @@ const Map<String, RoArea> roAreas = <String, RoArea>{
   'Green': RoArea('Pajiște', 'pe', 'pajiște'),
   'Tube Station': RoArea('Metrou', 'la', 'metrou'),
   // wintertown
-  'Christmas Market': RoArea('Târg de Crăciun', 'la', 'târgul de Crăciun'),
+  // owner, 2026-12-06 (review walkthrough): a short tab, the sentence unchanged.
+  'Christmas Market': RoArea('Târg festiv', 'la', 'târgul de Crăciun'),
   'Town Hall': RoArea('Primărie', 'în', 'primărie'),
-  'Clock Square': RoArea('Piața ceasului', 'în', 'piața ceasului'),
+  // Tab "Piață" (was "Piața ceasului"): ChatGPT + Gemini review, 2026-12-06.
+  'Clock Square': RoArea('Piață', 'în', 'piața ceasului'),
   'Toy Shop': RoArea('Jucării', 'în', 'jucării', 'magazinul de'),
   'Chocolate Shop': RoArea('Ciocolaterie', 'în', 'ciocolaterie'),
   'Snowy Park': RoArea('Parc', 'în', 'parc'),
@@ -545,7 +621,8 @@ const Map<String, RoArea> roAreas = <String, RoArea>{
   'Department Store': RoArea('Magazin', 'în', 'magazin'),
   'Avenue': RoArea('Bulevard', 'pe', 'bulevard'),
   'Coffee House': RoArea('Cafenea', 'în', 'cafenea'),
-  'Rooftop Garden': RoArea('Grădină', 'în', 'grădină'),
+  // The owner's own name: owner, 2026-12-06 (review walkthrough).
+  'Rooftop Garden': RoArea('Terasa de pe acoperiș', 'pe', 'terasa', '', 'de pe acoperiș'),
   'Station Hall': RoArea('Gară', 'în', 'gară'),
   // ski
   'Slope': RoArea('Pârtie', 'pe', 'pârtie'),
@@ -560,7 +637,9 @@ const Map<String, RoArea> roAreas = <String, RoArea>{
   'Fishing Hut': RoArea('Colibă', 'în', 'colibă'),
   'Jetty': RoArea('Debarcader', 'pe', 'debarcader'),
   'Shore': RoArea('Țărm', 'pe', 'țărm'),
-  'Boat House': RoArea('Hangar', 'în', 'hangar'),
+  // "Magazie": owner, 2026-12-06 (review walkthrough); "Hambar" (problem
+  // 101, 2026-12-05) until then, a grain barn.
+  'Boat House': RoArea('Magazie', 'în', 'magazie'),
   'Island': RoArea('Insulă', 'pe', 'insulă'),
   'Warming Hut': RoArea('Refugiu', 'în', 'refugiu'),
   // the lessons and the glossary's pictures
@@ -571,19 +650,24 @@ const Map<String, RoArea> roAreas = <String, RoArea>{
   'Shed': RoArea('Șopron', 'în', 'șopron'),
   // 2026-12-02, the rooms of the new places (draft, TODO 142).
   'Alley': RoArea('Ulicioară', 'pe', 'ulicioară'),
-  'Back Yard': RoArea('Curte', 'în', 'spate', 'curtea din'),
+  // The bold word is the tab's: "în **curtea** din spate" (owner's ruling
+  // of 2026-12-06 on the name review; "în curtea din **spate**" until then).
+  'Back Yard': RoArea('Curte', 'în', 'curtea', '', 'din spate'),
   'Cafe Room': RoArea('Cafenea', 'în', 'cafenea', 'sala de'),
   'Carol Hall': RoArea('Colinde', 'în', 'colinde', 'sala de'),
-  'Fire Escape': RoArea('Balcon', 'pe', 'balcon'),
+  // The Fire Escape until problem 108 (owner, 2026-12-05: "Balcony everywhere").
+  'Balcony': RoArea('Balcon', 'pe', 'balcon'),
   'Pine Forest': RoArea('Pădure', 'în', 'pădure'),
   'Reading Nook': RoArea('Lectură', 'în', 'lectură', 'colțul de'),
   'Nap Room': RoArea('Somn', 'în', 'somn', 'camera de'),
   'Play Room': RoArea('Joacă', 'în', 'joacă', 'camera de'),
   'Roofs': RoArea('Acoperișuri', 'pe', 'acoperișuri'),
   'Sledge Hill': RoArea('Pantă', 'pe', 'pantă'),
-  'Snowy Garden': RoArea('Grădină', 'în', 'grădina înzăpezită'),
-  'Snowy Lawn': RoArea('Peluză', 'pe', 'peluza înzăpezită'),
-  'Snowy Path': RoArea('Potecă', 'pe', 'poteca înzăpezită'),
+  // As their tabs in sentences too (Gemini; owner, 2026-12-06 (review
+  // walkthrough)): "în grădină", "pe peluză", "pe potecă".
+  'Snowy Garden': RoArea('Grădină', 'în', 'grădină'),
+  'Snowy Lawn': RoArea('Peluză', 'pe', 'peluză'),
+  'Snowy Path': RoArea('Potecă', 'pe', 'potecă'),
 };
 
 // ---------------------------------------------------------------------
@@ -637,7 +721,8 @@ const Map<String, String> roGrids = <String, String>{
   'New Bazaar': 'Bazarul nou',
   'North Side': 'Partea de nord',
   'South Side': 'Partea de sud',
-  'Uptown': 'Orașul de sus',
+  // owner, 2026-12-06 (review walkthrough).
+  'Uptown': 'Centrul vechi',
   'Downtown': 'Centru',
   'Upper Slope': 'Pârtia de sus',
   'Lower Slope': 'Pârtia de jos',
@@ -671,10 +756,13 @@ const Map<String, String> roPlaces = <String, String>{
   'police': 'Poliție',
   'arena': 'Arenă',
   'flats': 'Bloc',
-  'paris': 'Paris',
+  // owner, 2026-12-06 (review walkthrough): "Intersecție în Paris, nu Răscruce".
+  'paris': 'Intersecție în Paris',
   'flowers': 'Târg de flori',
   'festival': 'Festival',
-  'desert': 'Deșert',
+  // The Desert Oasis, not the desert alone (owner's ruling of 2026-12-06
+  // on the name review; a place in no pack yet).
+  'desert': 'Oază în deșert',
   'jungle': 'Junglă',
   'cairo': 'Cairo',
   'india': 'India',
@@ -686,7 +774,8 @@ const Map<String, String> roPlaces = <String, String>{
   // 2026-12-02, the places of the three modes (draft, TODO 142).
   'snowtrain': 'Trenul zăpezii',
   'winterpark': 'Parc de iarnă',
-  'school_xmas': 'Școala de Crăciun',
+  // owner, 2026-12-06 (review walkthrough).
+  'school_xmas': 'Școală: Crăciun',
   'grandma': 'Casa bunicii',
   'home_cat': 'Acasă',
   'farm_cat': 'Fermă',
@@ -728,9 +817,14 @@ const Map<String, RoThing> roFinds = <String, RoThing>{
 const Map<String, RoThing> roLost = <String, RoThing>{
   'present': RoThing(RoNoun('n', 'cadou', 'cadoul'), 'cadoului', 'cadou', 'pierdut', 'a găsit'),
   'star': RoThing(RoNoun('f', 'stea', 'steaua'), 'stelei', 'stea', 'pierdută', 'a găsit'),
-  'bell': RoThing(RoNoun('m', 'clopoțel', 'clopoțelul'), 'clopoțelului', 'clopoțel', 'pierdut', 'a găsit'),
-  'mitten': RoThing(RoNoun('f', 'mănușă', 'mănușa'), 'mănușii', 'mănușă', 'pierdută', 'a găsit'),
-  'candy_cane': RoThing(RoNoun('f', 'acadea', 'acadeaua'), 'acadelei', 'acadea', 'pierdută', 'a găsit'),
+  // owner, 2026-12-06 (review walkthrough): "de sanie", apart from the collar bell.
+  'bell': RoThing(RoNoun('m', 'clopoțel de sanie', 'clopoțelul de sanie'), 'clopoțelului de sanie', 'clopoțelul de sanie', 'pierdut', 'a găsit'),
+  // A mitten, not any glove, and a candy cane, not a lollipop "acadea"
+  // (owner's ruling of 2026-12-06 on the name review; "mănușă" and
+  // "acadea" until then). "cu deget mare" (was "cu un deget"): owner,
+  // 2026-12-06 (review walkthrough).
+  'mitten': RoThing(RoNoun('f', 'mănușă cu deget mare', 'mănușa cu deget mare'), 'mănușii cu deget mare', 'mănușa cu deget mare', 'pierdută', 'a găsit'),
+  'candy_cane': RoThing(RoNoun('n', 'bastonaș de zahăr', 'bastonașul de zahăr'), 'bastonașului de zahăr', 'bastonașul de zahăr', 'pierdut', 'a găsit'),
   'snow_globe': RoThing(RoNoun('n', 'glob de zăpadă', 'globul de zăpadă'), 'globului de zăpadă', 'globul de zăpadă', 'pierdut', 'a găsit'),
   'stocking': RoThing(RoNoun('m', 'ciorap', 'ciorapul'), 'ciorapului', 'ciorap', 'pierdut', 'a găsit'),
   'wreath': RoThing(RoNoun('f', 'coroniță', 'coronița'), 'coroniței', 'coroniță', 'pierdută', 'a găsit'),
@@ -739,10 +833,11 @@ const Map<String, RoThing> roLost = <String, RoThing>{
 };
 
 /// The Christmas cast whose names are Romanian (owner, 2026-12-03). Their
-/// genitives are in `RoUi.ofName`: "lui Moș Crăciun", "Mamei Crăciun".
+/// genitives are in `RoUi.ofName`: "lui Moș Crăciun", "Doamnei Crăciun".
 const Map<String, String> roCast = <String, String>{
   'Santa': 'Moș Crăciun',
-  'Mrs Claus': 'Mama Crăciun',
+  // owner, 2026-12-06 (review walkthrough): "Doamna Crăciun" (was "Mama Crăciun").
+  'Mrs Claus': 'Doamna Crăciun',
 };
 
 // ---------------------------------------------------------------------
@@ -795,7 +890,7 @@ mixin RoNames on WordingBase {
         final n = roObjects[key]!;
         return <String, String>{
           'un/o': '${n.un} ${n.sg}',
-          'după „nu”': '${n.niciun} ${n.sg}',
+          'după „nu”': n.niciun.isEmpty ? n.sg : '${n.niciun} ${n.sg}',
           'articulat': n.def,
         };
       case NameKind.opening:
@@ -864,8 +959,7 @@ mixin RoNames on WordingBase {
   String titleIn(String title, String area) {
     final a = roAreas[area];
     if (a == null) return '$title ($area)';
-    final between = a.between.isEmpty ? '' : '${a.between} ';
-    return '$title ${a.prep} $between${a.bold}';
+    return '$title ${a.prep} ${a.words}';
   }
 
 }

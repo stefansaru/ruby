@@ -191,6 +191,25 @@ Map<String, String> areaObjectPairs(Wording w, String code) {
 /// ruled on it.
 const Map<String, Set<String>> waitingForTheOwner = <String, Set<String>>{};
 
+/// The names of the owner's rulings of 2026-12-06 (the name review): the
+/// Open Ice is "Ice everywhere" and its ice hole is cut in that ice; the
+/// lamp is a street lamp ("street lamp", "lampa uliczna", "lampă
+/// stradală", "candeeiro de rua") and stands in the Street. Related, not
+/// one taken for the other: a statement puts somebody in an area or beside
+/// an object, never the one for the other.
+const String _iceHole =
+    'the ice hole is cut in the open ice (owner, 2026-12-06: "Ice '
+    'everywhere")';
+const String _streetLamp =
+    'a street lamp stands in the street; a lamp is not an area (owner, '
+    '2026-12-06: "street lamp")';
+const String _gymMat =
+    'the gym holds the gym mat (owner, 2026-12-06: "gym mat")';
+const Map<String, String> _namesOf20261206 = <String, String>{
+  'city|Street / lamp': _streetLamp,
+  'frozenlake|Open Ice / ice hole': _iceHole,
+};
+
 /// Related but clear (kind B; owner, 2026-12-04: "Three kinds"): the area
 /// and the object share a word because one belongs to the other, and a
 /// player does not take one for the other. Per language, place, area and
@@ -203,7 +222,10 @@ approvedOverlaps = <String, Map<String, String>>{
     'workshop|Mail Room / mail sacks':
         'mail sacks belong to the mail room (room audit, 2026-12-05)',
     'flowers|Flower Rows / flower bed':
-        'the market rows of stalls; a flower bed is a planted bed',
+        'the Flower Paths between the stalls; a flower bed is a planted bed',
+    ..._namesOf20261206,
+    'school|Gym / mat': _gymMat,
+    'school_xmas|Gym / mat': _gymMat,
     'paris|Bookshop / bookshelf': 'a shop of books holds a small bookshelf',
     'village|Post Office / postbox': 'the postbox belongs to the post office',
     'wintercity|Bus Stop / bus':
@@ -215,7 +237,10 @@ approvedOverlaps = <String, Map<String, String>>{
     'hotel|Bar / bar counter':
         'a bar has a bar counter (room audit, owner 2026-12-05)',
     'flowers|Flower Rows / flower bed':
-        'the market rows of stalls; a flower bed is a planted bed',
+        'the Flower Paths between the stalls; a flower bed is a planted bed',
+    ..._namesOf20261206,
+    'school|Gym / mat': _gymMat,
+    'school_xmas|Gym / mat': _gymMat,
     'wintercity|Bus Stop / bus':
         'the bus stands at the bus stop; no shelter is drawn',
     'wintertown|Christmas Market / fir tree':
@@ -224,6 +249,7 @@ approvedOverlaps = <String, Map<String, String>>{
   'pl': <String, String>{
     'hotel|Bar / bar counter':
         'a bar has a bar counter (room audit, owner 2026-12-05)',
+    'city|Street / lamp': _streetLamp,
     'village|Post Office / mail sacks':
         'mail sacks belong to the post office (room audit, 2026-12-05)',
     'flats|Laundry / washer':
@@ -237,6 +263,7 @@ approvedOverlaps = <String, Map<String, String>>{
   'pt-BR': <String, String>{
     'hotel|Bar / bar counter':
         'a bar has a bar counter (room audit, owner 2026-12-05)',
+    'frozenlake|Open Ice / ice hole': _iceHole,
     'village|Post Office / mail sacks':
         'mail sacks belong to the post office (room audit, 2026-12-05)',
     'cabin|Kitchen / kitchen worktop': 'kitchen and kitchen worktop; "bancada" alone is the tool bench (GEN-069)',
@@ -251,12 +278,15 @@ approvedOverlaps = <String, Map<String, String>>{
     'hotel|Kitchen / kitchen worktop': 'kitchen and kitchen worktop; "bancada" alone is the tool bench (GEN-069)',
     'ship|Galley / kitchen worktop': 'kitchen and kitchen worktop; "bancada" alone is the tool bench (GEN-069)',
     'village|Post Office / postbox': 'the postbox belongs to the post office',
-    'wintertown|Christmas Market / fir tree':
-        'Christmas is the season, not a thing',
   },
   'pt-PT': <String, String>{
     'hotel|Bar / bar counter':
         'a bar has a bar counter (room audit, owner 2026-12-05)',
+    // "Lagoa Gelada" (owner, 2026-12-06, review walkthrough: "Accept all"):
+    // the hole is cut in that ice, as Open Ice / ice hole.
+    'stable|Frozen Pond / ice hole': _iceHole,
+    'winterpark|Frozen Pond / ice hole': _iceHole,
+    ..._namesOf20261206,
     'village|Post Office / mail sacks':
         'mail sacks belong to the post office (room audit, 2026-12-05)',
     'cabin|Kitchen / kitchen worktop': 'kitchen and kitchen worktop; "bancada" alone is the tool bench (GEN-069)',
@@ -272,6 +302,7 @@ approvedOverlaps = <String, Map<String, String>>{
   'ro': <String, String>{
     'hotel|Bar / bar counter':
         'a bar has a bar counter (room audit, owner 2026-12-05)',
+    'city|Street / lamp': _streetLamp,
     'village|Post Office / mail sacks':
         'mail sacks belong to the post office (room audit, 2026-12-05)',
     'snowtrain|Luggage Car / luggage rack':
@@ -285,8 +316,12 @@ approvedOverlaps = <String, Map<String, String>>{
     'village|Post Office / postbox': 'the postbox belongs to the post office',
   },
   'es': <String, String>{
+    'stable|Tack Room / saddle rack':
+        'the tack room holds the saddle rack: "Monturas" and "soporte de '
+        'monturas" (owner, 2026-12-06, review walkthrough: "Accept all")',
     'hotel|Bar / bar counter':
         'a bar has a bar counter (room audit, owner 2026-12-05)',
+    'frozenlake|Open Ice / ice hole': _iceHole,
     'flowers|Tulip Beds / planter':
         'the garden holds the planters; the area is named as the garden '
         '(GEN-076, 2026-12-05; agent draft, TODO 142)',
@@ -308,6 +343,9 @@ approvedOverlaps = <String, Map<String, String>>{
         'a bar has a bar counter (room audit, owner 2026-12-05)',
     'village|Post Office / mail sacks':
         'mail sacks belong to the post office (room audit, 2026-12-05)',
+    'stable|Tack Room / saddle rack':
+        'the tack room holds the saddle rack: sellerie and porte-selles, a '
+        'room and a thing (ChatGPT + Gemini review, 2026-12-06)',
   },
 };
 
@@ -360,6 +398,8 @@ differentWords = <String, Map<String, String>>{
     'flowers|Canal / duck': 'canal (canal) and canard (duck): two words',
     'forest|Cave / big rock': '"grotte" and "gros": two words',
     'paris|Plaza / plant': '"place" and "plante": two words',
+    'wintertown|Carol Hall / chair':
+        '"chant" and "chaise": two words (ChatGPT + Gemini review, 2026-12-06)',
   },
   'pl': <String, String>{
     'catcafe|Nap Room / tree': 'drzemki (naps) and drzewo (tree): two words',
@@ -419,6 +459,12 @@ differentWords = <String, Map<String, String>>{
         'cantina (canteen) and canto (corner): two words',
   },
   'ro': <String, String>{
+    // The one real clash allowed, by the owner's word (2026-12-06: "Please
+    // use Bancă for Bank, this i know for sure even though it is the same as
+    // Bench in Romanian"): "în bancă" and "lângă o bancă" tell them apart.
+    'city|Bank / bench': 'owner, 2026-12-06: Bancă for the Bank',
+    'city|Bank / corner bench': 'owner, 2026-12-06: Bancă for the Bank',
+    'city|Bank / long bench': 'owner, 2026-12-06: Bancă for the Bank',
     'beach|Sea / big rock':
         'mare (sea) and mare (big, in bolovan mare): two words',
     'city|Street / flower bed':
@@ -427,6 +473,14 @@ differentWords = <String, Map<String, String>>{
     'frozenlake|Fishing Hut / corner bench': '"colibă" and "colț": two words',
     'grandma|Garage / fence': '"garaj" and "gard": two words',
     'grandma|Garage / hedge': '"garaj" and "gard": two words',
+    // The gym mat, "saltea de gimnastică" since problem 108 (2026-12-05).
+    'school|Gym / mat': '"sală" (hall) and "saltea" (mattress): two words',
+    'school_xmas|Gym / mat':
+        '"sală" (hall) and "saltea" (mattress): two words',
+    // The school's Hall, "Sală festivă" since the name review (2026-12-06).
+    'school|Hall / mat': '"sală" (hall) and "saltea" (mattress): two words',
+    'school_xmas|Hall / mat':
+        '"sală" (hall) and "saltea" (mattress): two words',
     'home_cat|Garage / fence': '"garaj" and "gard": two words',
     'home_cat|Garage / hedge': '"garaj" and "gard": two words',
     'home|Garage / fence': '"garaj" and "gard": two words',

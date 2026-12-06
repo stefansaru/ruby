@@ -1975,4 +1975,10 @@ def main():
 
 
 if __name__ == "__main__":
+    # It takes no arguments: any argument (even --help) stops it before it
+    # cuts, since a cut rewrites the art in place (2026-12-05: a run with
+    # --help rewrote 107 drawings, restored from git).
+    if len(sys.argv) > 1:
+        sys.exit("cut_sheets.py takes no arguments; run it bare to cut every "
+                 "sheet in sprites/ (docs/Art.md).")
     main()

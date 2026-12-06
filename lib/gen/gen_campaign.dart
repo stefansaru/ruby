@@ -166,6 +166,35 @@ List<_Shape> _christmasShapes(Tier tier) {
   return _plan[tier]!;
 }
 
+/// How many of the Christmas cast some room of [s] is open to (GEN-071):
+/// twelve in a place with a room outdoors, seven in the Snow Train, where
+/// every room is indoors and none is for animals since the night of
+/// 2026-12-05 (owner, problem 105: no reindeer in the train).
+int christmasCastRoom(SettingDef s) => christmasCast
+    .where((CastMember m) => s.areas.any(m.mayBeIn))
+    .length;
+
+/// The pieces of a case on [grids]: one per row of each, as
+/// [GenConfig.people] counts them.
+int _pieces(List<(int, int)> grids) => grids.fold(
+  0,
+  (int sum, (int, int) g) => sum + (g.$1 < g.$2 ? g.$1 : g.$2),
+);
+
+/// The Christmas place for a case of [people] pieces whose turn falls to
+/// place [turn]: that place when its rooms are open to the [people] - 1 of
+/// the cast the case takes, else the next one that is (GEN-071 as amended
+/// on the night of 2026-12-05: a Very hard grid of twelve takes eleven of
+/// the cast, more than the seven a Snow Train is open to).
+SettingDef christmasPlaceFor(int turn, int people) {
+  final n = christmasSettings.length;
+  for (var i = 0; i < n; i++) {
+    final s = christmasSettings[(turn + i) % n];
+    if (christmasCastRoom(s) >= people - 1) return s;
+  }
+  throw StateError('no Christmas place holds a cast of ${people - 1}');
+}
+
 /// A fresh Christmas case of [tier] made on request, as [randomConfig]
 /// makes an everyday one: the shape, the place, what is lost and the title
 /// are drawn from [seed].
@@ -176,7 +205,10 @@ GenConfig randomChristmasConfig(Tier tier, int seed) {
   return GenConfig(
     id: '$randomIdPrefix$christmasPack-${tier.name}-$seed',
     tier: tier,
-    setting: christmasSettings[rnd.nextInt(christmasSettings.length)].id,
+    setting: christmasPlaceFor(
+      rnd.nextInt(christmasSettings.length),
+      _pieces(shape.grids),
+    ).id,
     grids: shape.grids,
     seed: seed,
     titleIndex: rnd.nextInt(christmasTitleCount),
@@ -216,7 +248,10 @@ List<GenConfig> christmasCampaign() {
           GenConfig(
             id: id,
             tier: tier,
-            setting: christmasSettings[slot % christmasSettings.length].id,
+            setting: christmasPlaceFor(
+              slot % christmasSettings.length,
+              _pieces(shape.grids),
+            ).id,
             grids: shape.grids,
             seed: 900000 + tier.index * 100000 + number * 7919,
             titleIndex: slot ~/ things,

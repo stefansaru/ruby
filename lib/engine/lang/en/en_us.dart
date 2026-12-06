@@ -14,6 +14,7 @@
 library;
 
 import '../../model.dart';
+import '../../story.dart';
 import '../language.dart';
 import '../words.dart';
 import 'en_gb.dart';
@@ -128,12 +129,16 @@ const Map<String, String> usLessons = <String, String>{
   'Crossed out all round': 'Crossed out all around',
   // 2026-12-04: the City lesson's blocking object is a bin, which an
   // American calls a trash can (usObjects), as the grid shows it.
-  '{C} had a bin on **exactly 2 sides**: two of the four squares around hold '
-          'a bin, in the [[samearea|same area]]. Only one square has a bin above '
-          'and a bin below.':
+  // "above, below, left and right of that square" (owner, 2026-12-06
+  // (review walkthrough); "the four squares around" until then).
+  '{C} had a bin on **exactly 2 sides**: two of the four squares above, '
+          'below, left and right of that square hold a bin, in the '
+          '[[samearea|same area]]. Only one square has a bin above and a bin '
+          'below.':
       '{C} had a trash can on **exactly 2 sides**: two of the four squares '
-      'around hold a trash can, in the [[samearea|same area]]. Only one square '
-      'has a trash can above and a trash can below.',
+      'above, below, left and right of that square hold a trash can, in the '
+      '[[samearea|same area]]. Only one square has a trash can above and a '
+      'trash can below.',
   'A wall stops the view, unless it has a door or window there. Any object '
           'stops it too: from these two squares, a wall or a bin hides the '
           'fountain. {Ones} do not.':
@@ -177,6 +182,12 @@ class WordingEnUs extends WordingEnGb {
   String get licensesLabel => 'Licenses';
   @override
   String get licencesSearchHint => 'Search licenses';
+
+  /// "written around the grid": "round" is British (ChatGPT + Gemini review
+  /// of en-US, 2026-12-06; the lessons already say "all around").
+  @override
+  String termText(String id, Mode mode) =>
+      super.termText(id, mode).replaceAll(' round the ', ' around the ');
 
   @override
   Iterable<String> get lessonSources => usLessons.keys;

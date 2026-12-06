@@ -779,6 +779,23 @@ class _CaseScreenState extends State<CaseScreen> with TickerProviderStateMixin {
     ];
   }
 
+  /// The holes of [ObjectSpotlight]: the lit squares on the screen, at any
+  /// zoom, each cut to the window the grids are seen through, so that a
+  /// square zoomed out of sight opens no hole over the cards (owner,
+  /// 2026-12-05, problem 107; APP-UX-004).
+  List<Rect> _objectHoles() {
+    final all = spots.cellRects(objectLit.toList());
+    final box = zoomKey.currentContext?.findRenderObject();
+    final window = box is RenderBox && box.hasSize
+        ? spots.onScreen(box, Offset.zero & box.size)
+        : null;
+    if (window == null) return all;
+    return <Rect>[
+      for (final rect in all)
+        if (rect.overlaps(window)) rect.intersect(window),
+    ];
+  }
+
   /// Where what a step speaks of is on the screen (`LessonSpots`).
   late final LessonSpots spots = LessonSpots(
     screenKey: screenKey,
@@ -1084,7 +1101,13 @@ class _CaseScreenState extends State<CaseScreen> with TickerProviderStateMixin {
         case TapOutcome.ignored:
           return;
         case TapOutcome.refused:
-          message = noticeBlocked;
+          // In a Cats case the water says its rule, a blocked square that
+          // no cat can take (owner, 2026-12-05, problem 97: "instead of
+          // 'Nobody can stand there' perhaps we should say something like
+          // 'No cats are there'"; "Say the rule"; GEN-070, APP-UX-032).
+          message = mode != Mode.cat
+              ? noticeBlocked
+              : (c.isClosed(cell) ? words.catsWaterRule : words.noticeNoCat);
           return;
         case TapOutcome.lifted:
           _endWalk();
@@ -1671,7 +1694,7 @@ class _CaseScreenState extends State<CaseScreen> with TickerProviderStateMixin {
               key: const ValueKey<String>('object-spotlight'),
               lit: objectLit,
               shown: motion.objectSheet,
-              holes: () => spots.cellRects(objectLit.toList()),
+              holes: _objectHoles,
             ),
           ),
       ],

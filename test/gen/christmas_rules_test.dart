@@ -16,6 +16,8 @@ import 'package:ruby/engine/logic_solver.dart';
 import 'package:ruby/engine/model.dart';
 import 'package:ruby/engine/session.dart';
 import 'package:ruby/engine/wording.dart';
+import 'package:ruby/gen/gen_campaign.dart'
+    show christmasCampaign, christmasCastRoom, christmasPlaceFor;
 import 'package:ruby/gen/gen_check.dart';
 import 'package:ruby/gen/gen_scene.dart';
 
@@ -193,18 +195,17 @@ void main() {
         (WalkStep w) => w.clue == barredRuleIndex(0),
       );
       expect(rule, isNotEmpty);
-      expect(rule.first.text, 'Reindeer stay out of houses, shops and halls.');
-      // The sentence names no room, so it lights none (the campaign sweep:
-      // a lit area the hint does not name misleads); the struck marks show
-      // what it takes away.
-      expect(rule.first.areas, isEmpty);
+      expect(rule.first.text, 'Reindeer stay only in the Yard.');
+      // It lights the room its line names, the Snowy Yard (owner,
+      // 2026-12-06, TODO 250 d; test/engine/hint_rule_rooms_test.dart).
+      expect(rule.first.areas, <int>{1});
       expect(
         describeStep(
           c,
           LogicStep(Technique.clue, clue: barredRuleIndex(0)),
           mode: Mode.christmas,
         ),
-        'Reindeer stay out of houses, shops and halls.',
+        'Reindeer stay only in the Yard.',
       );
     });
 
@@ -229,9 +230,10 @@ void main() {
         cabin(barred: 'barred animals B A C\nbarred outdoors M A'),
       );
       final en = wordings[Language.enGb]!;
+      // The case's own areas since 2026-12-05 (problem 102).
       expect(en.rules(c, Mode.christmas), <String>[
-        'Reindeer stay out of houses, shops and halls.',
-        'Mrs Claus never goes indoors.',
+        'Reindeer stay only in the Yard.',
+        "Mrs Claus doesn't go in the Parlour.",
       ]);
       expect(barredHereLines(c, 0, Mode.christmas), <String>[
         'No reindeer can be here.',
@@ -372,7 +374,8 @@ void main() {
           m.stays == Stays.anywhere,
           reason: m.name,
         );
-        expect(m.mayBeOn(chair), isTrue, reason: m.name);
+        // A chair keeps only the reindeer off (problem 106).
+        expect(m.mayBeOn(chair), m.stays != Stays.animalPlaces, reason: m.name);
       }
       Person cast(String id) {
         final m = christmasCast.firstWhere((CastMember m) => m.id == id);
@@ -399,9 +402,71 @@ void main() {
       expect(rules, hasLength(2));
       for (final r in rules) {
         expect(r.areas, isEmpty);
-        expect(r.kinds, <int>[1]);
       }
-      expect(christmasBarred(people, yard, <KindSpec>[chair]), isEmpty);
+      // The reindeer off the chair and the sleigh, Frosty off the sleigh.
+      expect(rules[0].kinds, <int>[0, 1]);
+      expect(rules[1].kinds, <int>[1]);
+      final chairOnly = christmasBarred(people, yard, <KindSpec>[chair]);
+      expect(chairOnly, hasLength(1));
+      expect(chairOnly.single.rule, BarredRule.animals);
+      // Without a reindeer, a chair keeps nobody off.
+      expect(
+        christmasBarred(
+          <Person>[cast('S'), cast('F'), lost],
+          yard,
+          <KindSpec>[chair],
+        ),
+        isEmpty,
+      );
+    });
+
+    test('GEN-071 a reindeer stands only on ground-like things (problem '
+        '106, "Ground-like things only")', () {
+      expect(reindeerGround, <String>{
+        'rug', 'long rug', 'hay bale', 'log', 'fallen tree', 'footbridge', //
+      });
+      final reindeer = christmasCast.firstWhere((m) => m.name == 'Dasher');
+      final frosty = christmasCast.firstWhere((m) => m.name == 'Frosty');
+      final santa = christmasCast.firstWhere((m) => m.name == 'Santa');
+      final names = <String, KindSpec>{
+        for (final s in christmasSettings)
+          for (final k in s.kinds) k.name: k,
+      };
+      for (final k in names.values) {
+        final ground = reindeerGround.contains(k.name);
+        // Blocking objects are nobody's to be on: no rule names them.
+        expect(reindeer.mayBeOn(k), !k.sit || ground, reason: k.name);
+        expect(frosty.mayBeOn(k), !k.vehicle, reason: k.name);
+        expect(santa.mayBeOn(k), isTrue, reason: k.name);
+      }
+      // The owner's list: each a sit-on thing of some Christmas place, and
+      // the chair of problem 106 not among them.
+      for (final name in reindeerGround) {
+        expect(names[name]?.sit, isTrue, reason: name);
+      }
+      for (final name in <String>[
+        'chair', 'stool', 'armchair', 'bench', 'corner bench', //
+        'long bench', 'sofa', 'bed', 'coffee sacks', 'sleigh',
+      ]) {
+        expect(reindeer.mayBeOn(names[name]!), isFalse, reason: name);
+      }
+    });
+
+    test('GEN-071 no reindeer stands on anything but ground-like things in '
+        'the Christmas pack', () {
+      var reindeer = 0;
+      for (final c in christmasPack()) {
+        final solution = c.solution!;
+        for (var p = 0; p < c.people.length; p++) {
+          final m = castOf(c.people[p]);
+          if (m == null || m.stays != Stays.animalPlaces) continue;
+          reindeer++;
+          final k = c.cells[solution[p]].kind;
+          if (k < 0 || !c.kinds[k].canOccupy) continue;
+          expect(reindeerGround, contains(c.kinds[k].name), reason: c.id);
+        }
+      }
+      expect(reindeer, greaterThan(100));
     });
 
     test('GEN-071 no reindeer and no Frosty is on a vehicle in the Christmas '
@@ -425,7 +490,37 @@ void main() {
   });
 
   group('GEN-071 the data and the packs', () {
-    test('GEN-071 the rooms for animals are the seven of the ruling, all '
+    test('GEN-071 no reindeer in the Snow Train (problem 105): no room of '
+        'it is open to them, and its turn of a grid too large for its cast '
+        'passes to the next place', () {
+      final train = christmasSettings.firstWhere(
+        (SettingDef s) => s.id == 'snowtrain',
+      );
+      final reindeer = christmasCast.firstWhere((m) => m.name == 'Dasher');
+      expect(train.areas.any(reindeer.mayBeIn), isFalse);
+      expect(christmasCastRoom(train), 7);
+      final turn = christmasSettings.indexOf(train);
+      expect(christmasPlaceFor(turn, 8).id, 'snowtrain');
+      expect(christmasPlaceFor(turn, 9).id, isNot('snowtrain'));
+      expect(() => christmasPlaceFor(0, 14), throwsStateError);
+      var trains = 0;
+      for (final c in christmasPack().where((c) => c.setting == 'snowtrain')) {
+        trains++;
+        for (final p in c.people) {
+          expect(castOf(p)?.stays, isNot(Stays.animalPlaces), reason: c.id);
+        }
+      }
+      expect(trains, greaterThan(20));
+      for (final cfg in christmasCampaign()) {
+        expect(
+          christmasCastRoom(findSetting(cfg.setting)!),
+          greaterThanOrEqualTo(cfg.people - 1),
+          reason: cfg.id,
+        );
+      }
+    });
+
+    test('GEN-071 the rooms for animals are the six of the ruling, all '
         'indoors in Christmas places', () {
       final rooms = <String>{
         for (final s in christmasSettings)
@@ -435,7 +530,6 @@ void main() {
       expect(rooms, <String>{
         'stable Stalls', 'stable Hay Loft', 'stable Tack Room', //
         'stable Sleigh Shed', 'grandma Garage', 'frozenlake Boat House',
-        'snowtrain Luggage Car',
       });
       for (final s in christmasSettings) {
         for (final a in s.areas.where((AreaSpec a) => a.animals)) {

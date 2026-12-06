@@ -76,6 +76,17 @@ clue D is in B
 solution A=1:1:3 B=1:2:2 C=1:3:1 D=1:4:4 V=1:5:5
 ''';
 
+/// The first Cats pack case with a window seat on its first grid that
+/// [keep] takes (GEN-080).
+String windowCase(bool Function(CaseDef c, List<int> group) keep) =>
+    catPackCases.firstWhere((String t) {
+      final c = parseCase(t);
+      return objectsOf(c).any(
+        (List<int> g) =>
+            c.cells[g.first].grid == 0 && windowSeatOf(c, g) && keep(c, g),
+      );
+    });
+
 List<int> groupOf(CaseDef c, String name) => objectsOf(c)
     .firstWhere((List<int> g) => c.kinds[c.cells[g.first].kind].name == name);
 
@@ -186,6 +197,195 @@ void main() {
     expect(nearerWall(c, <int>[c.cells.length - 1]), isNull);
   });
 
+  test('GEN-080 a standing window seat turns its window to the outer wall, '
+      'not the nearer one; lying across it is drawn as it is', () {
+    // The Living Room (A) top left, the Garden outdoors (C) at its right,
+    // the Hall (B) indoors below.
+    CaseDef home(List<String> rows) => parseCase('''
+case test-001
+title The Window
+setting home_cat
+area A Living Room
+area B Hall
+area C Garden
+kind w sit window seat
+grid Downstairs 5 5
+${rows.join('\n')}
+person A Anna f
+silent V Victor m
+''');
+    // Standing beside the Garden: its wall is at the right, mirrored.
+    final right = home(<String>[
+      'A.. A.. Aw1 C.. C..',
+      'A.. A.. Aw1 C.. C..',
+      'A.. A.. A.. C.. C..',
+      'B.. B.. B.. B.. B..',
+      'B.. B.. B.. B.. B..',
+    ]);
+    final r = groupOf(right, 'window seat');
+    expect(windowSeatFacing(right, r), Back.right);
+    expect(mirrorBack(right, r, 'wide/window_seat_v1'), isTrue);
+    expect(mirrorBack(right, r, 'wide/window_seat_v2'), isTrue);
+    // At the grid's left edge: drawn as it is.
+    final left = home(<String>[
+      'Aw1 A.. A.. C.. C..',
+      'Aw1 A.. A.. C.. C..',
+      'A.. A.. A.. C.. C..',
+      'B.. B.. B.. B.. B..',
+      'B.. B.. B.. B.. B..',
+    ]);
+    final l = groupOf(left, 'window seat');
+    expect(windowSeatFacing(left, l), Back.left);
+    expect(mirrorBack(left, l, 'wide/window_seat_v1'), isFalse);
+    // A window seat is not backed: the nearer wall never turns it.
+    expect(nearerWall(left, l), isNull);
+    // Lying across under the top edge: the window is at the top.
+    final across = home(<String>[
+      'A.. Aw1 Aw1 C.. C..',
+      'A.. A.. A.. C.. C..',
+      'A.. A.. A.. C.. C..',
+      'B.. B.. B.. B.. B..',
+      'B.. B.. B.. B.. B..',
+    ]);
+    final a = groupOf(across, 'window seat');
+    expect(windowSeatFacing(across, a), isNull);
+    expect(mirrorBack(across, a, 'wide/window_seat_h1'), isFalse);
+    expect(windowSeatOf(across, a), isTrue);
+    expect(windowSeatOf(across, <int>[]), isFalse);
+    expect(windowSeatFacing(across, <int>[]), isNull);
+    expect(windowSeatOf(across, <int>[0]), isFalse);
+  });
+
+  test('APP-UX-016 a window seat is moved onto its wall: its window covers '
+      'the wall line, its outer edge on the outer edge of the line', () {
+    CaseDef home(List<String> rows) => parseCase('''
+case test-001
+title The Window
+setting home_cat
+area A Living Room
+area B Hall
+area C Garden
+kind w sit window seat
+kind s sit sofa
+grid Downstairs 5 5
+${rows.join('\n')}
+person A Anna f
+silent V Victor m
+''');
+    const wall = 0.09;
+    // The couch's back (pixel 21 of 80 standing, 24 lying) of a drawing
+    // 0.95 deep, centred with 0.025 of floor each side, less half the wall
+    // line: it then touches the line's inner edge (owner, 2026-12-06: "the
+    // couch itself must be touching the wall").
+    const by = 0.025 + 0.95 * 21 / 80 - wall / 2;
+    const byAcross = 0.025 + 0.95 * 24 / 80 - wall / 2;
+    final right = home(<String>[
+      'A.. A.. Aw1 C.. C..',
+      'A.. A.. Aw1 C.. C..',
+      'As1 As1 A.. C.. C..',
+      'B.. B.. B.. B.. B..',
+      'B.. B.. B.. B.. B..',
+    ]);
+    final r = groupOf(right, 'window seat');
+    for (final d in <String>['wide/window_seat_v1', 'wide/window_seat_v2']) {
+      final s = windowSeatShift(right, r, d, wall)!;
+      expect(s.wall, WindowWall.right);
+      expect(s.by, closeTo(by, 1e-9));
+      // The whole window reaches past the squares' edge: from the couch's
+      // back at the line's inner edge out to its first pixel.
+      expect(s.reach, closeTo(0.95 * 20 / 80 - wall / 2, 1e-9));
+    }
+    // The couch's back then lies on the wall line's inner edge.
+    expect(
+      (1 - longDepth) / 2 + longDepth * 21 / windowDrawingDepth - by,
+      closeTo(wall / 2, 1e-9),
+    );
+    // Not a window seat, or a drawing with no band: not moved.
+    expect(
+      windowSeatShift(right, groupOf(right, 'sofa'), 'wide/sofa_h1', wall),
+      isNull,
+    );
+    expect(windowSeatShift(right, r, 'wide/window_seat', wall), isNull);
+    final left = home(<String>[
+      'Aw1 A.. A.. C.. C..',
+      'Aw1 A.. A.. C.. C..',
+      'A.. A.. A.. C.. C..',
+      'B.. B.. B.. B.. B..',
+      'B.. B.. B.. B.. B..',
+    ]);
+    expect(
+      windowSeatShift(
+        left,
+        groupOf(left, 'window seat'),
+        'wide/window_seat_v1',
+        wall,
+      )!.wall,
+      WindowWall.left,
+    );
+    final across = home(<String>[
+      'A.. Aw1 Aw1 C.. C..',
+      'A.. A.. A.. C.. C..',
+      'A.. A.. A.. C.. C..',
+      'B.. B.. B.. B.. B..',
+      'B.. B.. B.. B.. B..',
+    ]);
+    final a = windowSeatShift(
+      across,
+      groupOf(across, 'window seat'),
+      'wide/window_seat_h2',
+      wall,
+    )!;
+    expect(a.wall, WindowWall.top);
+    expect(a.by, closeTo(byAcross, 1e-9));
+    expect(a.reach, closeTo(0.95 * 23 / 80 - wall / 2, 1e-9));
+    // In the middle of the room, no outer wall (a hand-written case):
+    // drawn where it is.
+    final inside = home(<String>[
+      'A.. A.. A.. C.. C..',
+      'A.. Aw1 Aw1 C.. C..',
+      'A.. A.. A.. C.. C..',
+      'B.. B.. B.. B.. B..',
+      'B.. B.. B.. B.. B..',
+    ]);
+    expect(windowSeatWall(inside, groupOf(inside, 'window seat')), isNull);
+    expect(
+      windowSeatShift(
+        inside,
+        groupOf(inside, 'window seat'),
+        'wide/window_seat_h1',
+        wall,
+      ),
+      isNull,
+    );
+  });
+
+  testWidgets('APP-UX-016 the window bands match the drawings: nothing before '
+      'the first pixel, the window in it', (WidgetTester tester) async {
+    await tester.runAsync(Art.load);
+    final art = Art.loaded.value!;
+    for (final e in windowBands.entries) {
+      final standing = e.key.contains('_v');
+      final image = art.long(
+        'window seat',
+        standing ? Lie.v : Lie.h,
+        e.key.endsWith('2') ? 1 : 0,
+      )!;
+      expect(image.name, e.key);
+      final data = (await tester.runAsync(image.image.toByteData))!;
+      final w = image.image.width;
+      int alpha(int along, int deep) => standing
+          ? data.getUint8((along * w + deep) * 4 + 3)
+          : data.getUint8((deep * w + along) * 4 + 3);
+      final length = standing ? image.image.height : w;
+      expect(standing ? w : image.image.height, windowDrawingDepth);
+      bool any(int deep) =>
+          <int>[for (var i = 0; i < length; i++) alpha(i, deep)]
+              .any((int a) => a > 0);
+      expect(any(e.value.$1 - 1), isFalse, reason: e.key);
+      expect(any(e.value.$1), isTrue, reason: e.key);
+    }
+  });
+
   test('APP-UX-016 every drawing named in the table exists and is of a '
       'kind with a back; every such kind has one; none is also mounted, and '
       'each is a kind of some place', () {
@@ -203,10 +403,17 @@ void main() {
         isTrue,
         reason: drawing,
       );
-      expect(backedKinds, contains(kindOfDrawing(drawing)), reason: drawing);
+      expect(
+        backedKinds.union(windowSeatKinds),
+        contains(kindOfDrawing(drawing)),
+        reason: drawing,
+      );
     }
     final named = <String>{for (final d in drawnBacks.keys) kindOfDrawing(d)};
-    expect(named, backedKinds);
+    // A window seat turns to its outer wall (GEN-080), not to the nearer
+    // wall: it is in the table but not backed.
+    expect(named, backedKinds.union(windowSeatKinds));
+    expect(backedKinds.intersection(windowSeatKinds), isEmpty);
     expect(backedKinds.intersection(mountedKinds), isEmpty);
     expect(kinds.containsAll(backedKinds), isTrue);
     expect(
@@ -292,6 +499,17 @@ void main() {
       'bed': pick(casePacks['normal']!, 'bed'),
       'sofa': pick(casePacks['hard']!, 'long sofa'),
       'chair': pick(casePacks['easy']!, 'chair'),
+      // APP-UX-013: the long bench drawn 0.45 of a square deep (2026-12-06).
+      'long_bench': pick(casePacks['normal']!, 'long bench'),
+      // GEN-080: a Cats case with a window seat standing on an outer wall
+      // at its right (drawn mirrored), and one with a seat lying across.
+      'window_right': windowCase(
+        (CaseDef c, List<int> g) => windowSeatFacing(c, g) == Back.right,
+      ),
+      'window_across': windowCase((CaseDef c, List<int> g) {
+        final rows = <int>{for (final x in g) c.cells[x].row};
+        return rows.length == 1;
+      }),
     };
     for (final e in cases.entries) {
       await tester.pumpWidget(

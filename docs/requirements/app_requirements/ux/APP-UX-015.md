@@ -34,6 +34,27 @@ Christmas mode and cat mode each have a look of their own, laid over the one dra
   side on the panel's side, on the hint note, every notice and the solved card, in every
   mode; the card no longer leaves room above itself for them. *Why:* they rose 14
   pixels above the card (the decision of 2026-12-02) and read as floating.
+- **The peeking cats stand their chin on the card's edge** (owner, 2026-12-05, problem 97:
+  "Corner kitties are a bit lower than they should be"): the two cats over the corners of
+  the hint note and every notice (`peek_left`, `peek_right`) rise by 0.69 of their 30
+  pixels (`ModeLook.cornerLift`), so that their heads are above the card and their paws
+  hang over its top edge, as a cat peeking over a wall; their outer side stays on the
+  panel's side. The card leaves that much room above itself (21 pixels), so that a kitty
+  never covers the grid over the card (seen covering it at 360 wide before the room was
+  left); the room inside the card's top stays as for the holly, as the paws hang into it
+  beside the close button. 0.69 is where their heads end in their drawings (measured on the rows of
+  opaque pixels; the drawings have no empty margin). The tail and the holly hang from
+  the corner as above. *Why:* the drawings are of cats peeking over an edge; hung from
+  it, the whole cat lay inside the card, under its edge. Until that day they hung like
+  the holly.
+- **The snow on the Christmas solved card lies on its corners** (owner, 2026-12-05,
+  problem 100: "the snow decorations appear lower than they should be, we should move
+  them slightly up on the corners of the case closed / next case window"): `snow_left`
+  and `snow_right` rise by 0.3 of their 30 pixels (`ModeLook.cornerLift`), so that the
+  mound of snow rests on the card's corner and only the icicles hang into the card (the
+  mound is the top 45 of the drawing's 128 rows, measured that day). *Why:* hung from
+  the edge, the whole mound lay inside the card and read as sunk; until that day it hung
+  like the holly.
 - **The tops of the bars** (owner, 2026-12-03, problems 55 and 56: "Snow; roof tiles +
   cat; hat + glass"). Christmas: white snow above the garland, not brown wood: the
   phone's own bar and the band down to the garland's wire are snow, and the phone's
@@ -67,7 +88,7 @@ The agent's decisions (2026-12-02, by looking at pictures at phone size): the ba
 - [x] No ornament is named after a find; every place of the cats and of Christmas is filled by its first choice from the art as cut (`test/widgets/mode_look_test.dart`)
 - [x] Contrast of 4.5:1 for the ink and the text on the paper, a card, the accent and the ground of every mode
 - [x] Seen in pictures at phone size (`output/shots/themes/`, written by the screens test with RUBY_SHOTS)
-- [x] The corner ornaments' first opaque row lies on the panel's top edge and their outer side on its side, on the hint note, a notice and the solved card, in every mode (`test/widgets/mode_look_test.dart`, 2026-12-03)
+- [x] The corner ornaments' first opaque row lies on the panel's top edge and their outer side on its side, on the hint note, a notice and the solved card, in every mode (`test/widgets/mode_look_test.dart`, 2026-12-03); the peeking cats 0.69 of their height higher (2026-12-05, `test/widgets/mode_look_test.dart`; pictures `output/round_1205c/`); the snow of the Christmas solved card 0.3 of its height higher (2026-12-05, problem 100, `test/widgets/mode_look_test.dart`)
 - [x] Christmas: snow, not wood, above the garland, the phone's icons dark over it; a top strip, when present, is repeated along the band with the cats' peeking cat over it and the detective's hat and glass in its middle; Detective gets a band only with its drawing (`test/widgets/mode_look_test.dart`, 2026-12-03); since 2026-12-04 only with its hat and glass, striped, no plaid
 - [x] Cats: the trail beside the stamp, the prints under the button, in the card, the card adding no room at its top; the other modes keep their corners (`test/widgets/mode_look_test.dart`, 2026-12-03)
 - [x] Each mode's bar, selected tab, buttons and selected card's frame are recoloured from the drawn kit as ruled above ("C Deep mode colour", 2026-12-04; the 2026-12-03 colours before), keeping the drawing's light and dark steps, a pressed button darker than a raised one; the text on them keeps 4.5:1 (`test/widgets/mode_colours_test.dart`, 2026-12-03)
@@ -83,7 +104,7 @@ The agent's decisions (2026-12-02, by looking at pictures at phone size): the ba
 
 ## Implementation
 The colours (2026-12-03, "C Deep mode colour" 2026-12-04): `StyleColours`, `ModeLook.bar`, `barRim`, `tabOn`, `tabOnInk`, `button`, `buttonInk`, `stripe`, `selected`, `tints` and `frames`; `recolour`, `recolourHue`, `contrast` in `lib/theme/recolour.dart`; the recoloured panels made in `Art.load` and taken by `Art.panelOf`; the hat's drawn box `Art.opaqueBox` and `markRect` (`lib/widgets/ui_art.dart`); the selected tab's word and the button's word in `PixelTabBar` and `PixelButton`.
-`ModeLook` (a `ThemeExtension`) and `withLook` in `lib/theme/mode_look.dart`; `lookFor`, `ornamentAt`, `BarOrnaments`, `CornerOrnaments` and the mode-aware `PixelAppBar`, `NineSlice`, `PaperBackground`, `UiIcon`, `PixelButton`, `PixelTabBar` in `lib/widgets/ui_art.dart`; `Art.ornament`, `Art.paperOf`, `Art.panelOf`, `Art.uiOf`, `readOrnaments` in `lib/widgets/art.dart`; `themeFor(look)` in `lib/screens/app_theme.dart` and the app listening to the mode and the art in `lib/main.dart`; each door of the main page and each mode's list in its own look (`HomeScreen`, `ModeListScreen`, APP-UX-017); the corners in `lib/screens/case_screen.dart` (`_hintBar`, `_messageCard`, `_solvedCard`; a case told in another mode than the menu's wraps itself in its own look).
+`ModeLook` (a `ThemeExtension`) and `withLook` in `lib/theme/mode_look.dart`; `lookFor`, `ornamentAt`, `ornamentNameAt`, `BarOrnaments`, `CornerOrnaments` (with `ModeLook.cornerLift`, the share of a corner ornament that stands above its card, 2026-12-05) and the mode-aware `PixelAppBar`, `NineSlice`, `PaperBackground`, `UiIcon`, `PixelButton`, `PixelTabBar` in `lib/widgets/ui_art.dart`; `Art.ornament`, `Art.paperOf`, `Art.panelOf`, `Art.uiOf`, `readOrnaments` in `lib/widgets/art.dart`; `themeFor(look)` in `lib/screens/app_theme.dart` and the app listening to the mode and the art in `lib/main.dart`; each door of the main page and each mode's list in its own look (`HomeScreen`, `ModeListScreen`, APP-UX-017); the corners in `lib/screens/case_screen.dart` (`_hintBar`, `_messageCard`, `_solvedCard`; a case told in another mode than the menu's wraps itself in its own look).
 
 ## Related Tests
 `test/widgets/mode_look_test.dart`; `test/widgets/mode_colours_test.dart` (the colours and the hat, 2026-12-03; "C Deep mode colour", 2026-12-04); `test/screens/design_shots_test.dart` (2026-12-04); `test/screens/mode_look_screens_test.dart` (and its pictures).

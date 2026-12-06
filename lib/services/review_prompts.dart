@@ -107,7 +107,7 @@ I am going to ask you to review the translations of a small puzzle game for phon
 
 ## The game
 
-**Ruby Detective Sudoku** (a working title) is a cosy detective logic puzzle. No murder, no victim, nothing frightening. People stand on a grid of squares split into named areas (rooms): exactly one person in each row and in each column. Each person makes one statement about where they stood ("I was beside a table", "I was in row 3"); every statement is true, unless a case says exactly one is false. The player places everyone. Exactly one person was alone in an area with the thing the case is about: that one is the answer.
+**Ruby Detective Sudoku** (a working title) is a cosy detective logic puzzle. No murder, no victim, nothing frightening. People stand on a grid of squares split into named areas (rooms): exactly one person in each row and in each column. Each person makes one or more statements about where they stood ("I was beside a table", "I was in row 3"); every statement is true, unless a case says exactly one is false. The player places everyone. Exactly one person was alone in an area with the thing the case is about: that one is the answer.
 
 Three modes, each behind its own door on the main page, told with the same rules:
 

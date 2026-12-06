@@ -25,14 +25,17 @@ is the only one of its kind in a case is "the": "She was on the boat." / "Era pe
 two rugs or more. A person or a Christmas friend is **in** a vehicle, a cat **on** it ("She
 was in the car." / "Era în mașină."; "She was on the car." / "Era pe mașină.", GEN-078). The
 Tulip Beds are "the Tulip Garden" / "grădina cu lalele" (GEN-076, problems 88 and 89). In a
-Cats case where a cat may sit on furniture the rules say "Cats can also sit on tables,
-shelves and other furniture." / "Pisicile pot sta și pe mese, rafturi și alte mobile."
-(GEN-073). The menu has the rules of each mode (APP-UX-028; `Wording.rulesMenuLabel`,
+Cats case where a cat may sit on furniture the rules said "Cats can also sit on tables,
+shelves and other furniture." / "Pisicile pot sta și pe mese, rafturi și altă mobilă."
+(GEN-073); since the night of 2026-12-05 (problem 102, "List, or 'all but'") the case names
+its own objects: "Cats can also sit on the table, the shelf and the wardrobe.", "Cats can
+sit on every object except the fridge.", "Cats can sit on every object." The general line
+stays in the menu. The menu has the rules of each mode (APP-UX-028; `Wording.rulesMenuLabel`,
 `Wording.modeRules`):
 
 | Detective rules / Reguli: detectiv | Cat rules / Reguli: pisici | Christmas rules / Reguli: Crăciun |
 |---|---|---|
-| One person in each row and column. | One cat in each row and column. | One friend in each row and column. |
+| Never two people in one row or one column. | Never two cats in one row or one column. | Never two friends in one row or one column. |
 | Nobody stands on furniture that fills a square. | Cats can also sit on tables, shelves and other furniture. | Reindeer stay out of houses, shops, halls and vehicles. |
 | The thief was the only person in an area with the ruby. | Cats don't go in the water. | Frosty never goes indoors or into vehicles. |
 | | The cat alone in an area with the mouse found it. | The friend alone in an area with the lost thing found it. |
@@ -118,8 +121,8 @@ that nothing happens to the mouse.
 | | Detective (owner, 2026-12-02) | Cat |
 |---|---|---|
 | Silent piece's card | The stolen ruby. Exactly one person is in its area. | The hidden mouse. Exactly one cat is in its area. |
-| Solved (since 2026-12-05, GEN-075) | Ben took the ruby in the Hall, on the rug. | Dana found the kitten in the Bedroom, on the bed. |
-| How to play, step 3 (books only since 2026-12-01) | Nothing is said about what was stolen: it is on the square that is left. The one person in the same area as it is the thief: they took it. | Nothing is said about the mouse, or whatever else is hidden or lost... The one cat in the same area found it. |
+| Solved (since 2026-12-05, GEN-075; object first since 2026-12-06) | Ben took the ruby from the rug in the Hall. | Dana found the kitten on the bed in the Bedroom. |
+| How to play, step 3 (books only since 2026-12-01; words of 2026-12-06) | What was stolen has no statement of its own: look for it on the square left over. The one person in the same area as it is the thief: they took it. | The mouse, or whatever else is hidden or lost, has no statement of its own: look for it on the square left over. The one cat in the same area found it. |
 | Hint, counting step | Only one person took the ruby, so its area holds the ruby and exactly one person. | Only one cat found the mouse, so its area holds the mouse and exactly one cat. |
 
 Until 2026-12-02 the detective's first find was a victim ("The victim. She was alone with
@@ -133,9 +136,10 @@ Kitchen."). Who a statement COUNTS is said in the words of the story (next secti
 rethink the mechanics a bit for the cat mode"; the proposal
 `output/cat_rules/proposal_2026-12-04.md` and its rulings). A Cats case takes "sit" or
 "block" from the cat table (`catCanBeOn`, `lib/data/cats.dart`: 50 kinds a cat can be
-on, trees, bookcases, boxes and fences among them; tables, desks and counters still
-block), and its rooms of water are closed: no cat and no find on the bare water, crossed
-on the grid from the start; a boat, a raft or a footbridge still holds a cat, a canoe
+on, trees, bookcases, boxes and fences among them, as counted on 2026-12-04; tables, desks
+and counters blocked a cat until GEN-073 of 2026-12-05, "Cats climb"), and its rooms of water are closed: no cat and no find on the bare water (crossed
+on the grid from the start until 2026-12-05; since problem 97 no cross, a tap there says
+the water rule, APP-UX-032); a boat, a raft or a footbridge still holds a cat, a canoe
 does not (owner, 2026-12-04: "No canoe").
 The five Detective places the cats share keep their Detective data; only their Cats
 cases read the cat table. Six kinds are said "in" in Cats ("She was in a tree"). The
@@ -151,17 +155,25 @@ reindeer to not be inside people buildings/house/cafe but they can be inside bar
 Similar to the snowman Frosty, which can't be inside the house at all."). Rulings the same
 day: the reindeer "Animal places only" (outdoors always; indoors only in the rooms marked
 `AreaSpec.animals`: the Stable's Stalls, Hay Loft, Tack Room and Sleigh Shed, Grandma's
-Garage, the Boat House, the Luggage Car); Frosty "Never indoors"; shown as "Rule line +
-area mark". The rules are per person (`CastMember.stays`), written in the case text as
-`barred` lines (docs/Levels.md), and read by both solvers, the hint (a step that uses a
-rule says it) and the check of a case. The lines, approved in English: "Reindeer stay out
-of houses, shops and halls.", "Frosty never goes indoors."; an area's card: "No reindeer
-can be here." / "Frosty cannot be here." (`Wording.barredHere`, `barredHereLines`; the
-card itself and a mark on the grid are the screens' to draw, TODO). A Christmas case of
-the pack shows a rule in 522 of 600 cases (478 the reindeer's, 246 Frosty's; measured
-2026-12-05). Frosty is passed over
-for a scene where every room is indoors (the Snow Train). The lessons carry no rule:
-lesson 10, told at Christmas, puts Frosty in the Home's Hall (indoors; for the owner).
+Garage, the Boat House; the Snow Train's Luggage Car until the night of 2026-12-05,
+problem 105); Frosty "Never indoors"; shown as "Rule line + area mark". The rules are per
+person (`CastMember.stays`), written in the case text as `barred` lines (docs/Levels.md),
+and read by both solvers, the hint (a step that uses a rule says it) and the check of a
+case. The lines, approved in English, were general ("Reindeer stay out of houses, shops
+and halls.", "Frosty never goes indoors."); since the night of 2026-12-05 (problem 102,
+"Shorter list") a case names its own areas and objects: "Reindeer stay only in the
+Paddock.", "Reindeer don't go in the Kitchen, never on the chair or the sleigh.", "Frosty
+doesn't go in the Kitchen." (GEN-071). A room's own line: "No reindeer can be here." /
+"Frosty cannot be here." (`Wording.barredHere`, `barredHereLines`), shown when the player
+taps the room's name (APP-UX-026); nothing is drawn on the grid. A Christmas case of the
+pack showed a rule in 522 of 600 cases (478 the reindeer's, 246 Frosty's; measured
+2026-12-05, before the reindeer left the seats and the train). Frosty, and since problem
+105 the reindeer, are passed over for a scene where every room is indoors (the Snow
+Train), so a Snow Train case has seven of the cast to cast and takes no grid of Very hard
+(`christmasPlaceFor`, GEN-071). Since problem 106 ("Ground-like things only") a reindeer
+is on nothing one sits on but rugs, hay bales, logs, fallen trees and footbridges. The
+lessons carry no rule: the Christmas telling of a lesson casts nobody a rule would keep
+out of a room (lesson 10 has Ginger in the Hall, "Swap Frosty out").
 
 ### Who is counted, in each story (owner, 2026-12-01, every language)
 
@@ -360,7 +372,7 @@ what is lost changes from case to case; always in the menu, not only in December
 |---|---|
 | Lost thing's card | The lost star. Exactly one friend is in its area. |
 | Solved (since 2026-12-05, GEN-075) | Santa found the star in the Stable. |
-| How to play (books only since 2026-12-01) | Every friend says where they were... Nothing is said about what is lost: it is on the square that is left. The one friend in the same area found it. |
+| How to play (books only since 2026-12-01; words of 2026-12-06) | Every friend says where they were... What is lost has no statement of its own: look for it on the square left over. The one friend in the same area found it. |
 | Hint, counting step | Only one friend found the star, so its area holds the star and exactly one friend. |
 
 **Open for the owner.**

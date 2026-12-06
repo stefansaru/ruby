@@ -75,6 +75,16 @@ mixin EsCommon on WordingBase, EsNames {
     return s.substring(0, i) + s[i].toUpperCase() + s.substring(i + 1);
   }
 
+  /// [s] without its closing full stop, to stand inside «»: "«Estaba en
+  /// la **Cocina**»." (ChatGPT + Gemini (second opinion), 2026-12-06).
+  String unstop(String s) =>
+      s.endsWith('.') ? s.substring(0, s.length - 1) : s;
+
+  /// Statement [s] quoted after a colon: "«Estaba en la **Cocina**».", a
+  /// quote inside it in “” (ChatGPT + Gemini (second opinion), 2026-12-06).
+  String quoted(String s) =>
+      '«${unstop(s).replaceAll('«', '“').replaceAll('»', '”')}».';
+
   /// The no-touch rule without its ending, as a hint repeats it. "Nadie"
   /// in every story: the rule binds the silent piece too (the mouse, the
   /// lost star), so it names neither cats nor friends.
@@ -304,7 +314,9 @@ mixin EsStatements on WordingBase, EsNames, EsCommon {
   String nobody(Selector s, EsCast cast) {
     if (s.gender != null) {
       final (one, _, fem) = counted(s, cast);
-      return '${fem ? 'Ninguna' : 'Ningún'} **${term('general', one)}**';
+      // The negation bold too (ChatGPT + Gemini (second opinion),
+      // 2026-12-06; "Ningún **hombre**" until then).
+      return '**${fem ? 'Ninguna' : 'Ningún'}** **${term('general', one)}**';
     }
     if (s.trait == null) return '**${term('general', 'Nadie')}**';
     return '**${term('general', 'Ninguno')}** de los que '
@@ -435,12 +447,15 @@ mixin EsStatements on WordingBase, EsNames, EsCommon {
             'Era la **${term('only', 'única')}** persona que '
                 '${phrase(c, test, mode: mode)}',
           // "de todos los gatos": the only one of all, males too (review,
-          // 2026-12-04).
+          // 2026-12-04). The group in front, out of the relative clause
+          // (ChatGPT + Gemini (second opinion), 2026-12-06; the Christmas
+          // frame alike): "Era la única de todos los gatos que estaba ..."
+          // until then.
           EsCast.cats =>
-            'Era ${female ? 'la' : 'el'} $unique de todos los gatos que '
+            'De todos los gatos, era ${female ? 'la' : 'el'} $unique que '
                 '${phrase(c, test, mode: mode)}',
           EsCast.christmas =>
-            'Era ${female ? 'la' : 'el'} $unique de todos los amigos que '
+            'De todos los amigos, era ${female ? 'la' : 'el'} $unique que '
                 '${phrase(c, test, mode: mode)}',
         };
         return '$only; $thing ${phrase(c, test, neg: true, mode: mode)}.';
@@ -451,8 +466,12 @@ mixin EsStatements on WordingBase, EsNames, EsCommon {
           return '**${term('except', 'Nadie excepto')}** $el '
               '${phrase(c, inner, mode: mode)}, y $thing **tampoco**.';
         }
-        return '**${term('except', 'Todos excepto')}** $el, y también '
-            '$thing, ${phrase(c, test, plural: true, mode: mode)}.';
+        // "El rubí y **todos excepto** él estaban en la **Cocina**": the
+        // thing first, so the speaker is plainly the one exception
+        // (ChatGPT + Gemini (second opinion), 2026-12-06; "**Todos
+        // excepto** él, y también el rubí, estaban ..." until then).
+        return '${cap(thing)} y **${term('except', 'todos excepto')}** $el '
+            '${phrase(c, test, plural: true, mode: mode)}.';
       case Count(:final CellTest test, :final int count):
         // "Exactly 0 people were ..." is "Nobody was ...".
         if (count == 0 && test is! Not) {
@@ -473,7 +492,11 @@ mixin EsStatements on WordingBase, EsNames, EsCommon {
         }
         return '${everyone(sel, cast)} ${phrase(c, test, plural: true, mode: mode)}.';
       case Negated(:final Clue inner):
-        return 'Esto es **falso**: ${sentence(c, inner, mode, about)}';
+        // The false statement in «»: a whole quoted statement after the
+        // colon (ChatGPT + Gemini (second opinion), 2026-12-06); the
+        // full stop after the closing mark, as the RAE writes it.
+        return 'Esto es **falso**: '
+            '${quoted(sentence(c, inner, mode, about))}';
     }
   }
 
@@ -483,8 +506,10 @@ mixin EsStatements on WordingBase, EsNames, EsCommon {
     if (c.isFull) {
       for (var g = 0; g < c.grids.length; g++) {
         final grid = c.grids[g];
+        // The grid's name in «» right after "tablero" (ChatGPT + Gemini
+        // (second opinion), 2026-12-06): "del tablero «Planta baja»".
         final where = c.grids.length > 1
-            ? ' del tablero ${gridName(c, g)}'
+            ? ' del tablero «${gridName(c, g)}»'
             : '';
         String empty(int n, String one, String many) => n == 1
             ? '**1** $one$where queda vacía.'
@@ -504,36 +529,79 @@ mixin EsStatements on WordingBase, EsNames, EsCommon {
     // "Approve all"); plain, "Cats don't go in the water.", since
     // 2026-12-05 (owner, problem 86). Agent draft (TODO 142).
     // A cat may sit on furniture that blocks a person (GEN-073, 2026-12-05).
-    if (mode == Mode.cat && c.climb.isNotEmpty) out.add(catsClimbRule());
-    if (mode == Mode.cat && c.areas.any((AreaDef a) => a.closed)) {
-      out.add('Los gatos no entran en el agua.');
+    // Since 2026-12-05 (problem 102) it names the case's own objects.
+    if (mode == Mode.cat) {
+      final climb = catsClimbLine(c);
+      if (climb.isNotEmpty) out.add(climb);
     }
-    // Who is kept out of which areas (GEN-071; owner, 2026-12-05). Agent
+    if (mode == Mode.cat && c.areas.any((AreaDef a) => a.closed)) {
+      out.add(catsWaterRule);
+    }
+    // Who is kept out of which areas (GEN-071; owner, 2026-12-05), named
+    // since problem 102; a rule that bars nothing here says nothing. Agent
     // draft (TODO 142).
     for (final b in c.barred) {
-      out.add(barredRule(c, b, mode));
+      final line = barredRule(c, b, mode);
+      if (line.isNotEmpty) out.add(line);
     }
     return out;
   }
 
-  /// What the outdoors rule adds when it keeps its people off vehicles
-  /// too (owner, 2026-12-05, "Merged into the rule"): "ni en vehículos".
-  String vehiclesTail(Barred rule) =>
-      rule.kinds.isEmpty ? '' : ' ni en vehículos';
+  /// "la mesa", "el armario": object [k] with its article.
+  String _theObject(CaseDef c, int k) => objectOf(c, k).withEl;
 
-  /// Agent draft (GEN-071, 2026-12-05; TODO 142).
+  /// Agent draft of the owner's English of 2026-12-05 (GEN-073 as amended,
+  /// problem 102; TODO 142): "Los gatos también pueden subirse a la mesa,
+  /// al estante y al armario."
   @override
-  String barredRule(CaseDef c, Barred rule, Mode mode) => switch (rule.rule) {
-    // With the vehicles too when the rule names them (2026-12-05; draft).
-    BarredRule.animals =>
-      rule.kinds.isEmpty
-          ? 'Los renos no entran en casas, tiendas ni salas.'
-          : 'Los renos no entran en casas, tiendas, salas ni vehículos.',
-    BarredRule.outdoors => <String>[
-      for (final p in rule.people)
-        '${personName(c.people[p])} nunca entra bajo techo${vehiclesTail(rule)}.',
-    ].join(' '),
-  };
+  String catsClimbLine(CaseDef c) {
+    final line = climbLine(c);
+    if (line == null) return '';
+    final (form, kinds) = line;
+    return switch (form) {
+      ClimbForm.every => 'Los gatos pueden subirse a cualquier objeto.',
+      ClimbForm.except =>
+        'Los gatos pueden subirse a cualquier objeto, '
+            'excepto ${_theObject(c, kinds.single)}.',
+      ClimbForm.list =>
+        'Los gatos también pueden subirse '
+            '${joined(<String>[for (final k in kinds) '${objectOf(c, k).al} ${objectOf(c, k).word}'], 'y')}.',
+    };
+  }
+
+  /// Agent draft of the owner's English of 2026-12-05 (GEN-071 as amended,
+  /// problem 102, "Shorter list"; TODO 142): "Los renos solo están en el
+  /// Estanque helado y en el Cercado, nunca en el trineo.", "Los renos no
+  /// entran en la Guarnicionería ni en el Cobertizo."
+  @override
+  String barredRule(CaseDef c, Barred rule, Mode mode) {
+    final line = barredLine(c, rule);
+    if (line.isEmpty) return '';
+    final areas = <String>[for (final a in line.areas) unbold(inArea(c, a))];
+    // The objects it keeps them off, each with its own word: "sobre la
+    // silla", "en el trineo" (problems 105 and 106).
+    final kinds = <String>[
+      for (final k in line.kinds)
+        '${esInKinds.contains(c.kinds[k].name) || insideVehicle(c, k, Mode.christmas) ? 'en' : 'sobre'} ${_theObject(c, k)}',
+    ];
+    final never = kinds.isEmpty ? '' : ', nunca ${kinds.join(' ni ')}';
+    String say(String who, {required bool one}) {
+      if (areas.isEmpty) {
+        return '$who nunca ${one ? 'está' : 'están'} ${kinds.join(' ni ')}.';
+      }
+      if (line.only) {
+        return '$who solo ${one ? 'está' : 'están'} ${joined(areas, 'y')}$never.';
+      }
+      return '$who no ${one ? 'entra' : 'entran'} ${areas.join(' ni ')}$never.';
+    }
+
+    return switch (rule.rule) {
+      BarredRule.animals => say('Los renos', one: false),
+      BarredRule.outdoors => <String>[
+        for (final p in rule.people) say(personName(c.people[p]), one: true),
+      ].join(' '),
+    };
+  }
 
   /// Agent draft (GEN-071, 2026-12-05; TODO 142).
   @override

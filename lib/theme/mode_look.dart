@@ -253,6 +253,26 @@ class ModeLook extends ThemeExtension<ModeLook> {
   static const double cornerSize = 30;
   static const double cornerRise = 14;
 
+  /// How much of a corner ornament stands above its card's top edge, as a
+  /// share of [cornerSize], by the ornament's name; 0 for the others (a
+  /// holly sprig, a tail, which hang into their corner). The cats that peek
+  /// over a card have their chin on its edge and their paws over it: their
+  /// heads end at 0.69 of their drawings (measured on the rows of opaque
+  /// pixels, 2026-12-05). Owner, 2026-12-05, problem 97: "Corner kitties
+  /// are a bit lower than they should be"; until then their heads' tops
+  /// were on the edge and the whole kitty hung into the card. The snow of
+  /// the Christmas solved card lies on its edge the same way: its mound is
+  /// rows 0 to about 45 of 128 (measured 2026-12-05), so 0.3 of it stands
+  /// above the edge and the icicles hang into the card. Owner, 2026-12-05,
+  /// problem 100: "the snow decorations appear lower than they should be";
+  /// until then the whole mound lay inside the card.
+  static const Map<String?, double> cornerLift = <String?, double>{
+    'peek_left': 0.69,
+    'peek_right': 0.69,
+    'snow_left': 0.3,
+    'snow_right': 0.3,
+  };
+
   static const ModeLook detective = ModeLook(
     name: '',
     ink: Color(0xFF2B1D14),

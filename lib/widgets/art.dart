@@ -423,6 +423,7 @@ class Art {
         0,
         flipX: (flip && !down) != turn,
         flipY: flip && down,
+        name: name,
       );
     }
     // A name that is sometimes straight and sometimes round a corner (a
@@ -434,7 +435,9 @@ class Art {
     }
     final first = _images[base];
     // The first drawing lies across, so its length is its width.
-    return first == null ? null : LongArt(first, way.turns, flipX: flip);
+    return first == null
+        ? null
+        : LongArt(first, way.turns, flipX: flip, name: base);
   }
 
   /// The token of a person in the story of [mode]: the whole figure, which
@@ -668,7 +671,8 @@ int drawingsOfOne(String kind) => oneSquareDrawings[kind] ?? 2;
 ///
 /// - a kind whose second drawing contradicts the room shows only its first
 ///   there ([onlyFirstDrawing]: "indoor rooms use ONLY the long bench's
-///   first drawing"; its second is the green iron park bench). Two of
+///   first drawing"; its second was the green iron park bench then, a
+///   walnut bench since, [FirstOnly.indoor]). Two of
 ///   such a kind never touch (GEN-056), so this never shows one drawing
 ///   twice side by side;
 /// - one-square objects of a kind that touch, in a cluster of any shape,
@@ -777,9 +781,13 @@ class LongArt {
     this.turns, {
     this.flipX = false,
     this.flipY = false,
+    this.name = '',
   });
   final ui.Image image;
   final int turns;
+
+  /// The drawing's name under `assets/art/` (`wide/window_seat_v1`).
+  final String name;
 
   /// Mirrored left to right, or top to bottom, in the drawing's own frame
   /// (before [turns]): a diving board's plate brought to the other end

@@ -17,6 +17,7 @@ and passes itself in as `c` wherever a function needs its shared pieces
 import json
 import os
 
+import hand_fixed  # the owner's hand fixes, never written over (2026-12-05)
 import normalise_art  # the drawing at its own resolution (2026-12-05)
 
 
@@ -47,6 +48,10 @@ HAND_EDITED = {"assets/art/wide/reeds.png", "assets/art/wide/fallen_tree_v1.png"
 def save_png(image, path):
     if any(path.as_posix().endswith(name) for name in HAND_EDITED):
         print(f"     {path.name}: kept as it is (edited by hand, HAND_EDITED)")
+        return
+    # The owner's later hand fixes (problem 96, 2026-12-05): the list
+    # assets/art/hand_fixed.txt, kept by tool/hand_fixed.py.
+    if hand_fixed.skip_note(path):
         return
     # Every drawing of the board, the faces, the finds and the looks at its
     # own resolution (owner, 2026-12-04 "decrease sprite size", run on

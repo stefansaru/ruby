@@ -41,9 +41,12 @@ mixin FrStory on WordingBase, FrCommon, FrStatements {
   String silentLine(CaseDef c, Mode mode) {
     final f = findEntry(findOf(c, mode));
     final sa = f.noun.plural ? 'leur' : 'sa';
+    // "Il y a exactement une personne dans sa zone" (ChatGPT + Gemini
+    // (second opinion), 2026-12-06; "Exactement une personne est dans sa
+    // zone" until then).
     return frTypo(
       '**${capital(f.noun.theWord)} ${f.what}.** '
-      'Exactement ${oneOf(c, mode)} est dans $sa ${term('area', 'zone')}.',
+      'Il y a exactement ${oneOf(c, mode)} dans $sa ${term('area', 'zone')}.',
     );
   }
 
@@ -59,7 +62,7 @@ mixin FrStory on WordingBase, FrCommon, FrStatements {
   /// Draft, TODO 142.
   @override
   String solvedLine(CaseDef c, List<int> pos, Mode mode) {
-    // "**Dana** a trouvé le chaton dans la **Chambre**, sur le lit."
+    // "**Dana** a trouvé le chaton sur le lit dans la **Chambre**."
     // (GEN-075; agent draft of the owner's English of 2026-12-05, TODO
     // 142). Until that day "**Cora** était la seule ... avec la souris.
     // Cora l'a trouvée."
@@ -71,47 +74,61 @@ mixin FrStory on WordingBase, FrCommon, FrStatements {
       final inside =
           frInKinds.contains(c.kinds[at.kind].name) ||
           insideVehicle(c, at.kind, mode);
-      on = ', ${inside ? 'dans' : 'sur'} ${objectNoun(c, at.kind).theWord}';
+      on = '${inside ? 'dans' : 'sur'} ${objectNoun(c, at.kind).theWord} ';
     }
+    // The object first, where the thing lay: "a pris le rubis sur la chaise
+    // dans la Cuisine" ("prendre sur" is "take from") (owner, 2026-12-06
+    // (review walkthrough); until then "dans la Cuisine, sur la chaise").
+    // "Le **Père Noël** a trouvé ..." (owner, 2026-12-06 (review
+    // walkthrough), [frNameArticle]).
     return frTypo(
-      '**$taker** ${f.did} ${f.noun.theWord} ${inAreaPlain(c, at.area)}$on.',
+      '${frNameArticle(taker, first: true)}**$taker** ${f.did} '
+      '${f.noun.theWord} $on${inAreaPlain(c, at.area)}.',
     );
   }
 
   @override
   List<String> howToPlay(Mode mode) {
-    final (who, last, answer) = switch (mode) {
+    // "personne", not "suspect"; "Jamais deux ..."; the find "n'a pas de
+    // déclaration propre" (owner, 2026-12-06 (review walkthrough)).
+    final (who, whos, they, last, answer) = switch (mode) {
       // The English of 2026-12-02 (owner).
       Mode.detective => (
-        'suspect',
-        'ce qui a été **volé**',
+        'personne',
+        'personnes',
+        'elle',
+        "**Ce qui a été volé** n'a pas de déclaration propre : cherchez-le",
         "La seule personne dans la même zone est le **voleur** : c'est elle "
             "qui l'a pris.",
       ),
       Mode.cat => (
         'chat',
-        'la **souris**, ou sur ce qui est caché ou perdu',
+        'chats',
+        'il',
+        'La **souris**, ou ce qui est caché ou perdu, '
+            "n'a pas de déclaration propre : cherchez-la",
         'Le seul chat dans la même zone a **trouvé** ce qui était caché ou '
             'perdu.',
       ),
       Mode.christmas => (
         'ami',
-        'ce qui est **perdu**',
+        'amis',
+        'il',
+        "Ce qui est **perdu** n'a pas de déclaration propre : cherchez-le",
         "Le seul ami dans la même zone l'a **trouvé**.",
       ),
     };
     final read =
-        '**Lisez.** Chaque $who dit où il était. Toutes les déclarations '
+        '**Lisez.** Chaque $who dit où $they était. Toutes les déclarations '
         "sont vraies, sauf si l'enquête dit que l'une d'elles est fausse.";
     final place =
-        '**Placez.** Mettez chaque $who sur une case. Il y en a **un** par '
-        'ligne et par colonne, jamais deux. Un objet sombre bloque sa case ; '
+        '**Placez.** Mettez chaque $who sur une case. **Jamais deux** $whos '
+        'dans une même ligne ou une même colonne. Un objet sombre bloque sa '
+        'case ; '
         '${mode == Mode.cat ? "un chat peut être sur un objet clair. Les "
                   "chats ne vont pas dans l'eau." : 'sur un objet clair, on peut se '
                   'placer.'}';
-    final find =
-        "**Trouvez.** Rien n'est dit sur $last : sa place est la case qui "
-        'reste. $answer';
+    final find = '**Trouvez.** $last sur la case qui reste. $answer';
     return <String>[read, place, find].map(frTypo).toList();
   }
 }
@@ -142,9 +159,11 @@ mixin FrHints on WordingBase, FrCommon, FrStatements, FrStory {
 
   @override
   String hintWrongStatement(CaseDef c, int person, int clue, Mode mode) =>
+      // "ne correspond pas à" (ChatGPT + Gemini (second opinion),
+      // 2026-12-06; "ne va pas avec" until then).
       frTypo(
-        '${because(c, clue, mode, null)} Cette case ne va pas avec cette '
-        'déclaration.',
+        '${because(c, clue, mode, null)} Cette case ne correspond pas à '
+        'cette déclaration.',
       );
 
   @override
@@ -163,9 +182,11 @@ mixin FrHints on WordingBase, FrCommon, FrStatements, FrStory {
       Clash.column =>
         '$there est déjà dans cette colonne, donc $who ne peut pas y être.',
       Clash.touch =>
+        // "de celle d'un autre", as the rule line (ChatGPT + Gemini
+        // (second opinion), 2026-12-06).
         '$there est sur une case voisine de celle-ci, et '
             "${nobodyNear(c, mode, first: false)} n'était sur une case "
-            "voisine d'un autre.",
+            "voisine de celle d'un autre.",
     });
   }
 
@@ -182,6 +203,18 @@ mixin FrHints on WordingBase, FrCommon, FrStatements, FrStory {
         // 2026-12-03; until then « là, elle n'était pas dans la ligne 3 »).
         final said = why.said!;
         if (said is Is) {
+          // The count denied (ChatGPT + Gemini (second opinion),
+          // 2026-12-06; "cette case n'a pas de table sur exactement 1 côté"
+          // until then).
+          if (notExactSides(said.test, denied: true)
+              case (final int k, final int n)) {
+            return frTypo(
+              stripLinks(
+                '$head : le nombre de côtés de cette case où il y a '
+                "${aObject(c, k)} n'est **pas** exactement de **$n**.",
+              ),
+            );
+          }
           final not = stripLinks(
             phrase(c, said.test, neg: FrNeg.pas, now: true, mode: mode),
           );
@@ -205,7 +238,9 @@ mixin FrHints on WordingBase, FrCommon, FrStatements, FrStory {
         return frTypo(switch (why.clash!) {
           Clash.row => '$head : $both sont dans la ligne $n.',
           Clash.column => '$head : $both sont dans la colonne $n.',
-          Clash.touch => '$head : $both se touchent.',
+          // The word of the rule against touching (ChatGPT + Gemini review,
+          // 2026-12-06; "se touchent" until then).
+          Clash.touch => '$head : $both sont sur des cases voisines.',
         });
       case WrongReason.walk:
     }
@@ -229,6 +264,16 @@ mixin FrHints on WordingBase, FrCommon, FrStatements, FrStory {
     bool holds,
     Mode mode,
   ) {
+    // The count denied (ChatGPT + Gemini (second opinion), 2026-12-06;
+    // "La case X n'a pas la table sur exactement 1 côté, donc" until then).
+    if (notExactSides(test, denied: !holds) case (final int k, final int n)) {
+      return frTypo(
+        'Le nombre de ${term('sides', 'côtés')} de la case '
+        '**${square(c, cell)}** où se trouve ${aObject(c, k)} '
+        "n'est **pas** exactement de **$n**. "
+        '${piece(c, person, mode, first: true)} ne peut donc pas y être.',
+      );
+    }
     final what = phrase(
       c,
       test,
@@ -274,7 +319,6 @@ mixin FrHints on WordingBase, FrCommon, FrStatements, FrStory {
       // not yet one the grid can light (2026-12-02, TODO 186).
       final f = findEntry(find);
       final it = f.noun.theWord;
-      final zone = "la ${term('area', 'zone')} ${f.noun.du}${f.noun.word}";
       // The mouse as the other finds since 2026-12-03 (tutorial audit B1;
       // until then "ils sont exactement deux dans la zone de la souris").
       final (String only, String one) = c.lost != null
@@ -282,8 +326,12 @@ mixin FrHints on WordingBase, FrCommon, FrStatements, FrStory {
           : mode == Mode.cat
           ? ('Un seul chat', '**un** chat')
           : ('Une seule personne', '**une** personne');
+      // The thing said twice, not three times (ChatGPT + Gemini (second
+      // opinion), 2026-12-06; until then "..., donc la zone du rubis
+      // contient le rubis et exactement une personne").
       return frTypo(
-        '$only ${f.did} $it, donc $zone contient $it et exactement $one.',
+        '$only ${f.did} $it. Il y a donc exactement $one dans la même '
+        "${term('area', 'zone')} ${frQue(it)}$it.",
       );
     }
     // A rule that keeps people out of areas says itself (GEN-071).
@@ -291,8 +339,11 @@ mixin FrHints on WordingBase, FrCommon, FrStatements, FrStory {
       return barredRule(c, c.barred[barredOfIndex(index)], mode);
     }
     if (index == noTouchRule) {
+      // "de celle d'un autre" (ChatGPT + Gemini (second opinion),
+      // 2026-12-06; "voisine d'un autre" until then).
       return frTypo(
-        "${nobodyNear(c, mode)} n'était sur une case voisine d'un autre.",
+        "${nobodyNear(c, mode)} n'était sur une case voisine de celle d'un "
+        'autre.',
       );
     }
     final what = c.clues[index];
@@ -307,10 +358,13 @@ mixin FrHints on WordingBase, FrCommon, FrStatements, FrStory {
         '« $text »',
       );
     }
+    // "La déclaration d'Anna dit" (ChatGPT + Gemini (second opinion),
+    // 2026-12-06): the card speaks of Anna as "Elle", so "Anna a dit :
+    // « Elle ... »", the form until then, had her speak of somebody else.
     return frTypo(
       speaker == null
           ? 'Déclaration : « $text »'
-          : '${piece(c, speaker, mode, first: true)} a dit : « $text »',
+          : 'La déclaration ${pieceDe(c, speaker, mode)} dit : « $text »',
     );
   }
 
@@ -374,14 +428,22 @@ mixin FrHints on WordingBase, FrCommon, FrStatements, FrStory {
             'être dans cette $what.',
           );
         }
+        // Each square left has a row or a column in common with each square
+        // named, said as two tests (ChatGPT + Gemini (second opinion),
+        // 2026-12-06; until then "sont dans la même ligne ou la même colonne
+        // que les cases ..., donc personne d'autre ne peut être sur ces
+        // cases"). One square: "avec la case X ... y être" (agent).
         final out = s.squaresOut;
-        final list = out.map((int x) => '**${square(c, x)}**').join(' et ');
+        final list = joined(<String>[
+          for (final x in out) '**${square(c, x)}**',
+        ], 'et');
+        final many = out.length == 2 ? 'deux ' : '';
         return frTypo(
-          'Toutes les cases qui restent pour ${named(s.person)} sont dans '
-          'la même ligne ou la même colonne que '
-          '${out.length == 1 ? 'la case' : 'les cases'} $list, donc '
-          "personne d'autre ne peut "
-          '${out.length == 1 ? 'y être' : 'être sur ces cases'}.',
+          'Chacune des cases qui restent pour ${named(s.person)} a une ligne '
+          'ou une colonne en commun avec '
+          '${out.length == 1 ? 'la case $list' : 'chacune de ces ${many}cases : $list'}. '
+          "Personne d'autre ne peut donc "
+          '${out.length == 1 ? 'y être' : 'être sur ces ${many}cases'}.',
         );
       case Technique.subset:
         // The group named and its lines listed (2026-12-02, TODO 186).
@@ -439,9 +501,13 @@ mixin FrHints on WordingBase, FrCommon, FrStatements, FrStory {
           'convenir, donc elle est éliminée.',
         );
       case Technique.liarSplit:
+        // ChatGPT + Gemini (second opinion), 2026-12-06: what to try, said
+        // plainly (until then "essayez chacune à tour de rôle comme la
+        // fausse", and before that "comme mensonge").
         return frTypo(
-          'Exactement une déclaration est fausse : essayez chacune comme '
-          'mensonge.',
+          'Il y a exactement une déclaration fausse. Prenez les déclarations '
+          'une par une et supposez chaque fois que celle que vous examinez '
+          'est fausse.',
         );
     }
   }

@@ -78,8 +78,91 @@ enum ObjectUse {
   reindeerFrosty,
 }
 
+/// What the line of one rule that keeps some of the cast out (GEN-071)
+/// names in one case, decided here once for every language (owner,
+/// 2026-12-05, problem 102: "cand caracterele au restrictii sa scriem care
+/// sunt"; form "Shorter list"). [only] true: [areas] are the areas of the
+/// case the rule leaves open ("Reindeer stay only in the Paddock"); false:
+/// the areas it bars ("Reindeer don't go in the Shed"). [kinds] are the
+/// kinds of object the rule keeps them off ([Barred.kinds]) of which the
+/// case has one: the vehicles, and since problems 105 and 106 (owner,
+/// 2026-12-05, "Ground-like things only") every seat but the ground-like
+/// ones ("never on the chair or the sleigh").
+class BarredLine {
+  const BarredLine(this.only, this.areas, this.kinds);
+  final bool only;
+  final List<int> areas;
+  final List<int> kinds;
+
+  /// The rule bars nothing in this case: no line is said.
+  bool get isEmpty => areas.isEmpty && kinds.isEmpty;
+}
+
+/// The line of [rule] in [c] (GEN-071 as amended on 2026-12-05): the
+/// shorter of the list of the areas [rule] keeps its people out of and the
+/// list of the others, the barred list on a tie; never "only" with no area
+/// open. The areas are the rule's own ([Barred.areas], what
+/// [CaseDef.barredFrom] reads); the kinds its own of which the case has at
+/// least one object.
+BarredLine barredLine(CaseDef c, Barred rule) {
+  final barred = <int>[
+    for (var a = 0; a < c.areas.length; a++)
+      if (rule.areas.contains(a)) a,
+  ];
+  final open = <int>[
+    for (var a = 0; a < c.areas.length; a++)
+      if (!rule.areas.contains(a)) a,
+  ];
+  final kinds = <int>[
+    for (final k in rule.kinds)
+      if (objectCount(c, k) > 0) k,
+  ];
+  final only = open.isNotEmpty && open.length < barred.length;
+  return BarredLine(only, only ? open : barred, kinds);
+}
+
+/// The shape of the cats' climbing line of one case (GEN-073 as amended
+/// on 2026-12-05; owner, problem 102, form "List, or 'all but'").
+enum ClimbForm {
+  /// "Cats can also sit on the table, the shelf and the wardrobe."
+  list,
+
+  /// "Cats can sit on every object except the fridge."
+  except,
+
+  /// "Cats can sit on every object."
+  every,
+}
+
+/// The cats' climbing line of [c]: its form and the kinds it names, or
+/// null when the case has no furniture top ([CaseDef.climb] empty), and
+/// then no line is said. Which object a cat may be on is the engine's own
+/// [CaseDef.canBeOnKind]; only kinds with an object in the case count.
+(ClimbForm, List<int>)? climbLine(CaseDef c) {
+  if (c.climb.isEmpty) return null;
+  final present = <int>[
+    for (var k = 0; k < c.kinds.length; k++)
+      if (objectCount(c, k) > 0) k,
+  ];
+  final off = <int>[
+    for (final k in present)
+      if (!c.canBeOnKind(k)) k,
+  ];
+  if (off.isEmpty) return (ClimbForm.every, const <int>[]);
+  if (off.length == 1) return (ClimbForm.except, off);
+  final climbs = <int>[
+    for (final k in present)
+      if (c.climb.contains(k)) k,
+  ];
+  return climbs.isEmpty ? null : (ClimbForm.list, climbs);
+}
+
 abstract class WordingBase extends Wording {
   const WordingBase();
+
+  /// [s] without the bold marks: an area or object named in a rule line
+  /// is plain, as the owner's approved lines have it (2026-12-05).
+  String unbold(String s) => s.replaceAll('**', '');
 
   /// What line [use] of an object's card says in [mode]: "People" for the
   /// detective, "Friends" at Christmas (GEN-078); [object] is its key, the
@@ -102,11 +185,18 @@ abstract class WordingBase extends Wording {
       final use = c.kinds[kind].canOccupy ? ObjectUse.catsOn : ObjectUse.noCat;
       return <ObjectUse>[use];
     }
+    // A rule of the case keeps reindeer or Frosty off this kind (GEN-071 as
+    // amended, GEN-078; since problems 105 and 106 of 2026-12-05 the seats
+    // too, not only the vehicles).
+    final barred = c.barred.any((Barred b) => b.kinds.contains(kind));
     if (!vehicle) {
       final use = c.kinds[kind].canOccupy
           ? ObjectUse.standOn
           : ObjectUse.nobody;
-      return <ObjectUse>[use];
+      return <ObjectUse>[
+        use,
+        if (barred && use != ObjectUse.nobody) ObjectUse.reindeerFrosty,
+      ];
     }
     var squares = 1;
     for (final group in objectsOf(c)) {
@@ -123,10 +213,7 @@ abstract class WordingBase extends Wording {
           2 => ObjectUse.inside2,
           _ => ObjectUse.inside3,
         },
-      // A rule of the case keeps reindeer or Frosty off this kind (GEN-071
-      // as amended, GEN-078).
-      if (c.barred.any((Barred b) => b.kinds.contains(kind)))
-        ObjectUse.reindeerFrosty,
+      if (barred) ObjectUse.reindeerFrosty,
     ];
   }
 

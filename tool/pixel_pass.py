@@ -46,6 +46,8 @@ from pathlib import Path
 import numpy as np
 from PIL import Image
 
+import hand_fixed  # the owner's hand fixes, never written over (2026-12-05)
+
 ROOT = Path(__file__).resolve().parent.parent
 
 # Art pixels per square of the grid: the facing seats' pixel (measured
@@ -354,6 +356,8 @@ def cmd_run(args):
     for p in files(args.src):
         rel = p.relative_to(args.src).as_posix()
         dst = args.dst / rel
+        if hand_fixed.skip_note(dst):  # problem 96, 2026-12-05
+            continue
         dst.parent.mkdir(parents=True, exist_ok=True)
         if p.suffix == ".png":
             out, t = process(p, rel, snap=not args.no_snap)

@@ -35,6 +35,12 @@ const Map<String, (String, String, String)> _oneForms =
       // Whom the rule against touching speaks of. It binds the mouse too,
       // so with the cats it names no cat (2026-12-01).
       'personne': ('personne', 'aucun', 'personne'),
+      // "No {one} can be there" by the story (lesson 3; Gemini review +
+      // ChatGPT review, 2026-12-06: "Personne" spoke of people to the cats).
+      'Aucun': ('Personne', 'Aucun chat', 'Aucun ami'),
+      // "not about one {one}" (lesson 9, the owner's English of 2026-12-04;
+      // ChatGPT + Gemini review, 2026-12-06).
+      'dUnSeul': ("d'une seule personne", "d'un seul chat", "d'un seul ami"),
     };
 
 /// The forms of `{ones}` and `{Ones}` in a lesson: (people, cats,
@@ -95,7 +101,11 @@ mixin FrUi on WordingBase, FrCommon {
 
   List<(String, String)> _modeRules(Mode mode) => switch (mode) {
     Mode.detective => <(String, String)>[
-      ('Une personne par ligne et par colonne.', 'person'),
+      // owner, 2026-12-06 (review walkthrough): never two, as a grid may have an empty column.
+      (
+        'Jamais deux personnes dans une même ligne ou une même colonne.',
+        'person',
+      ),
       ('Personne ne se tient sur un meuble qui remplit une case.', 'person'),
       (
         'Le voleur était la seule personne dans une zone avec le rubis.',
@@ -103,13 +113,15 @@ mixin FrUi on WordingBase, FrCommon {
       ),
     ],
     Mode.cat => <(String, String)>[
-      ('Un chat par ligne et par colonne.', 'cat'),
+      // owner, 2026-12-06 (review walkthrough): never two, as a grid may have an empty column.
+      ('Jamais deux chats dans une même ligne ou une même colonne.', 'cat'),
       (catsClimbRule(), 'cat'),
-      ("Les chats ne vont pas dans l'eau.", 'cat'),
+      (catsWaterRule, 'cat'),
       ("Le chat seul dans une zone avec la souris l'a trouvée.", 'mouse'),
     ],
     Mode.christmas => <(String, String)>[
-      ('Un ami par ligne et par colonne.', 'friend'),
+      // owner, 2026-12-06 (review walkthrough): never two, as a grid may have an empty column.
+      ('Jamais deux amis dans une même ligne ou une même colonne.', 'friend'),
       (
         "Les rennes n'entrent pas dans les maisons, les boutiques, les "
             'salles et les véhicules.',
@@ -177,7 +189,9 @@ mixin FrUi on WordingBase, FrCommon {
   @override
   String get languageLabel => 'Langue';
   @override
-  String get gridNumbersLabel => 'Numéros de la grille';
+  // 17 letters for a menu line of about 18 (ChatGPT review + agent,
+  // 2026-12-06; "Numéros de la grille" until then).
+  String get gridNumbersLabel => 'Numéros de grille';
   @override
   String get soundLabel => 'Son';
   @override
@@ -198,9 +212,11 @@ mixin FrUi on WordingBase, FrCommon {
     'Bucarest, en Roumanie.',
   );
   @override
+  // Not the English "shoulders", and "maintenir", the verb for software
+  // (ChatGPT + Gemini (second opinion), 2026-12-06).
   String get licencesThanks => frTypo(
-    'Ce jeu repose sur les épaules des logiciels libres. Nous remercions '
-    'toutes celles et tous ceux qui les créent et les entretiennent.',
+    "Ce jeu s'appuie sur des logiciels libres. Merci à toutes les personnes "
+    'qui les créent et les maintiennent.',
   );
   @override
   String get licencesSearchHint => 'Rechercher une licence';
@@ -222,8 +238,10 @@ mixin FrUi on WordingBase, FrCommon {
   @override
   String get randomMaking => frTypo("Création d'une enquête…");
   @override
+  // 44 letters beside "Annuler" (ChatGPT + Gemini review, 2026-12-06; 58
+  // until then).
   String get randomMakingLong =>
-      frTypo("Création d'une enquête… cela peut prendre quelques minutes");
+      frTypo('Création… cela peut prendre quelques minutes');
   @override
   String get randomCancel => 'Annuler';
   @override
@@ -231,6 +249,15 @@ mixin FrUi on WordingBase, FrCommon {
 
   @override
   String get noticeBlocked => 'Personne ne peut se mettre ici.';
+  // A tap on a blocked square of a Cats case (owner, 2026-12-05,
+  // problem 97: "instead of 'Nobody can stand there' perhaps we should
+  // say something like 'No cats are there'"). Agent draft (TODO 142).
+  @override
+  String get noticeNoCat => 'Aucun chat ne peut aller ici.';
+  // The water rule of a Cats case (GEN-070), also what a tap on the
+  // water says (owner, 2026-12-05, problem 97, "Say the rule").
+  @override
+  String get catsWaterRule => frTypo("Les chats ne vont pas dans l'eau.");
   @override
   String get noticeMisfit =>
       'Tout le monde est placé, mais quelque chose ne va pas encore.';
@@ -356,22 +383,29 @@ mixin FrUi on WordingBase, FrCommon {
     if (!sit || (mode != Mode.cat && vehicleKinds.contains(object))) {
       return frTypo(covers);
     }
+    // The object named, as the English does ("on" the sofa, not "beside"
+    // the sofa's other square), and never "case voisine", the word of the
+    // rule against touching (ChatGPT + Gemini review, 2026-12-06; until then
+    // « dessus », pas « à côté » de la case voisine).
+    final n = frObjects[object];
+    final the = n == null ? 'cet objet' : n.theWord;
+    final ofIt = n == null ? 'de cet objet' : '${n.du}${n.word}';
+    final other = squares == 2 && (most == null || most == 2)
+        ? "de l'autre case"
+        : 'des autres cases';
     if (mode == Mode.cat) {
       // The owner's cat wording (2026-12-04, "Approve all"). Agent draft.
-      final on = frInKinds.contains(object) ? 'dedans' : 'dessus';
-      final other = squares == 2 && (most == null || most == 2)
-          ? "de l'autre case"
-          : 'des autres cases';
+      final on = frInKinds.contains(object) ? 'dans' : 'sur';
       return frTypo(
-        "$covers Si un chat est sur l'une de ces cases, il est « $on », pas "
-        '« à côté » $other.',
+        "$covers Si un chat est sur l'une de ces cases, il est « $on » $the, "
+        'pas « à côté » $other $ofIt.',
       );
     }
     // The meaning of the owner's English of 2026-12-01: on one of the
-    // squares is "on" the object, not "beside" the square next to it.
+    // squares is "on" the object, not "beside" the object's other square.
     return frTypo(
       "$covers Si quelqu'un se tient sur l'une de ces cases, il est "
-      '« dessus », pas « à côté » de la case voisine.',
+      '« sur » $the, pas « à côté » $other $ofIt.',
     );
   }
 
@@ -427,9 +461,12 @@ mixin FrUi on WordingBase, FrCommon {
   @override
   Iterable<String> get lessonSources => frLessons.keys;
 
-  /// A name of a lesson's cast in [form]: "de" ("d'Anna", "de Ben"), "que"
-  /// ("qu'Anna"), "e" (the ending of an adjective that agrees: "" or "e"),
-  /// "il", "Il", "le", "lui", "seul", "leSeul".
+  /// A name of a lesson's cast in [form]: none ("Anna", "le Père Noël"),
+  /// "Le" (at the start of a sentence: "Anna", "Le Père Noël"), "de"
+  /// ("d'Anna", "de Ben", "du Père Noël"), "que" ("qu'Anna", "que la Mère
+  /// Noël"), "e" (the ending of an adjective that agrees: "" or "e"), "il",
+  /// "Il", "le", "lui", "seul", "leSeul". The article of Père Noël and Mère
+  /// Noël: owner, 2026-12-06 (review walkthrough), [frNameArticle].
   @override
   String personForm(Person person, String? form) =>
       _personForm(person, form) ?? personName(person);
@@ -437,10 +474,12 @@ mixin FrUi on WordingBase, FrCommon {
   String? _personForm(Person person, String? form) {
     final who = personName(person);
     final fem = person.gender == Gender.female;
+    final said = '${frNameArticle(who)}$who';
     return switch (form) {
-      null => who,
+      null => said,
+      'Le' => '${frNameArticle(who, first: true)}$who',
       'de' => '${frDeName(who)}$who',
-      'que' => '${frQue(who)}$who',
+      'que' => '${frQue(said)}$said',
       'e' => fem ? 'e' : '',
       'il' => fem ? 'elle' : 'il',
       'Il' => fem ? 'Elle' : 'Il',

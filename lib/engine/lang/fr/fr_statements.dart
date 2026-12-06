@@ -198,9 +198,16 @@ mixin FrStatements on WordingBase, FrCommon {
         }
         return '$be ${joined(places, 'ou')}';
       case OnKind(:final int kind):
-        // Of a square: "a une **chaise**", "n'a **pas** de chaise".
+        // Of a square: "contient une **chaise**", "ne contient **pas** de
+        // chaise" (ChatGPT + Gemini review, 2026-12-06: "cette case a une
+        // chaise" was English; until then "a", "n'a pas").
         if (now) {
-          return '$have ${denied ? deObject(c, kind) : aObject(c, kind)}';
+          final holds = switch (neg) {
+            FrNeg.none => 'contient',
+            FrNeg.pas => 'ne contient **pas**',
+            FrNeg.bare => 'ne contient',
+          };
+          return '$holds ${denied ? deObject(c, kind) : aObject(c, kind)}';
         }
         final on =
             (frInKinds.contains(c.kinds[kind].name) ||
@@ -273,6 +280,22 @@ mixin FrStatements on WordingBase, FrCommon {
       denied = !denied;
     }
     return (inner, denied);
+  }
+
+  /// The object and the count of a denied "on exactly N sides", or null:
+  /// [t] said with [denied] ("ne ... pas" put before it) denies the count.
+  /// Such a line says "Le nombre de côtés où elle avait une **table**
+  /// n'était **pas** exactement de **1**": "n'avait **pas** de table sur
+  /// exactement 1 côté" read as "no table" (ChatGPT + Gemini (second
+  /// opinion), 2026-12-06; the statement, the wrong-square line and the
+  /// hint's square).
+  (int, int)? notExactSides(CellTest t, {bool denied = false}) {
+    final (CellTest inner, bool odd) = _unwrap(t);
+    if (odd == denied) return null;
+    if (inner case BesideKind(:final int kind, exactly: final int n)) {
+      return (kind, n);
+    }
+    return null;
   }
 
   // ---- who a statement counts -------------------------------------------
@@ -364,15 +387,18 @@ mixin FrStatements on WordingBase, FrCommon {
 
   /// The start of a statement that is true of nobody in a group: "Aucun
   /// **homme**", "**Personne**", "Aucune personne **avec** un **chapeau**".
+  ///
+  /// "**Aucun**" in bold: it carries the English "not" (ChatGPT + Gemini
+  /// (second opinion), 2026-12-06; plain until then).
   String nobody(Selector s, CaseDef c, Mode mode, Find find) {
     if (s.gender != null) {
       final fem = s.gender == Gender.female;
-      return '${fem ? 'Aucune' : 'Aucun'} '
+      return '**${fem ? 'Aucune' : 'Aucun'}** '
           '**${term('general', gendered(c, mode, fem: fem, many: false))}**';
     }
     if (s.trait == null) return '**${term('general', 'Personne')}**';
     final (one, _, fem) = folk(c, mode, find);
-    return '${fem ? 'Aucune' : 'Aucun'} $one '
+    return '**${fem ? 'Aucune' : 'Aucun'}** $one '
         '**${term('general', s.negate ? 'sans' : 'avec')}** '
         '${s.negate ? notWorn(s.trait!) : worn(s.trait!)}';
   }
@@ -396,9 +422,14 @@ mixin FrStatements on WordingBase, FrCommon {
     // A find whose noun is a plural would say "n'y étaient pas".
     final etait = thing.plural ? 'étaient' : 'était';
     bool isIt(int p) => p == c.silent;
-    String named(int p) => isIt(p)
-        ? '${thing.le}**${thing.word}**'
-        : '**${personName(c.people[p])}**';
+    // "le **Père Noël**", "que la **Mère Noël**": the article in a sentence
+    // (owner, 2026-12-06 (review walkthrough), [frNameArticle]).
+    String named(int p) {
+      if (isIt(p)) return '${thing.le}**${thing.word}**';
+      final n = personName(c.people[p]);
+      return '${frNameArticle(n)}**$n**';
+    }
+
     String deNamed(int p) {
       if (isIt(p)) return '${thing.du}**${thing.word}**';
       final n = personName(c.people[p]);
@@ -408,7 +439,8 @@ mixin FrStatements on WordingBase, FrCommon {
     String queNamed(int p) {
       if (isIt(p)) return 'que ${named(p)}';
       final n = personName(c.people[p]);
-      return '${frQue(n)}**$n**';
+      final art = frNameArticle(n);
+      return '${frQue('$art$n')}$art**$n**';
     }
 
     final s = clue.subject;
@@ -420,6 +452,12 @@ mixin FrStatements on WordingBase, FrCommon {
     String cols(int n) => '$n ${n == 1 ? 'colonne' : 'colonnes'}';
     switch (clue) {
       case Is(:final CellTest test):
+        // ChatGPT + Gemini (second opinion), 2026-12-06: the count denied.
+        if (notExactSides(test) case (final int k, final int n)) {
+          return 'Le nombre de ${term('sides', 'côtés')} où '
+              '${he.toLowerCase()} avait ${aObject(c, k)} '
+              "n'était **pas** exactement de **$n**.";
+        }
         return '$he ${phrase(c, test, mode: mode)}.';
       case Rel(
         :final int other,
@@ -520,16 +558,34 @@ mixin FrStatements on WordingBase, FrCommon {
             '${phrase(c, inner, neg: denied ? FrNeg.none : FrNeg.pas, plural: thing.plural, poss: thing.plural ? 'leur' : 'sa', mode: mode)}.';
       case AllOthers(:final CellTest test):
         final (CellTest inner, bool denied) = _unwrap(test);
+        // Two sentences, the thing in the second (ChatGPT + Gemini (second
+        // opinion), 2026-12-06; until then "Tous sauf lui, et aussi le
+        // rubis, étaient ..." and "..., et le rubis non plus."). "n'y
+        // était pas" only of a place; of anything else "Le rubis non plus."
+        // (agent: "y" would stand for no place).
+        final theThingFirst = capital(theThing);
         if (denied) {
+          final also = inner is InArea
+              ? "$theThingFirst n'y $etait **pas** non plus."
+              : '$theThingFirst non plus.';
           return '**${term('except', 'Personne sauf')}** $him '
-              '${phrase(c, inner, neg: FrNeg.bare, mode: mode)}, et $theThing non plus.';
+              '${phrase(c, inner, neg: FrNeg.bare, mode: mode)}. $also';
         }
-        return '**${term('except', 'Tous sauf')}** $him, et aussi '
-            '$theThing, ${phrase(c, inner, plural: true, poss: 'leur', mode: mode)}.';
+        return '**${term('except', 'Tous sauf')}** $him '
+            '${phrase(c, inner, plural: true, poss: 'leur', mode: mode)}. '
+            '$theThingFirst aussi.';
       case Count(:final CellTest test, :final int count):
         final many = count > 1;
-        return 'En comptant $theThing, ${term('general', 'exactement')} '
-            '**$count** '
+        // "il y en avait exactement 2 dans la Cuisine", not a bare number
+        // as the subject ("exactement 0 était"; ChatGPT + Gemini review,
+        // 2026-12-06).
+        final exactly =
+            'il y en avait ${term('general', 'exactement')} **$count**';
+        if (test case InArea(:final Set<int> areas)) {
+          final places = <String>[for (final int a in areas) inArea(c, a)];
+          return 'En comptant $theThing, $exactly ${joined(places, 'ou')}.';
+        }
+        return 'En comptant $theThing, $exactly qui '
             '${phrase(c, test, plural: many, poss: many ? 'leur' : 'sa', mode: mode)}.';
       case More(:final int more, :final int fewer):
         final there = inAreaPlain(c, more);
@@ -549,7 +605,10 @@ mixin FrStatements on WordingBase, FrCommon {
         return '$all '
             '${phrase(c, inner, plural: plural, poss: plural ? 'leur' : 'sa', mode: mode)}.';
       case Negated(:final Clue inner):
-        return "C'est **faux** : ${sentence(c, inner, mode, about)}";
+        // The false statement in “ ”: a capital after ":" opens a quote, and
+        // a hint already puts the whole line in « » (ChatGPT + Gemini (second
+        // opinion), 2026-12-06; bare until then).
+        return "C'est **faux** : “${sentence(c, inner, mode, about)}”";
     }
   }
 
@@ -574,9 +633,12 @@ mixin FrStatements on WordingBase, FrCommon {
       }
     }
     if (c.noTouch) {
+      // "voisine de celle d'un autre": a square is next to a square, as the
+      // glossary says (ChatGPT + Gemini (second opinion), 2026-12-06;
+      // "voisine d'un autre" until then).
       out.add(
-        "${nobodyNear(c, mode)} n'était sur une case voisine d'un autre, "
-        '**même pas en diagonale**.',
+        "${nobodyNear(c, mode)} n'était sur une case voisine de celle d'un "
+        'autre, **même pas en diagonale**.',
       );
     }
     if (c.liar) out.add('Exactement **une** déclaration est **fausse**.');
@@ -584,42 +646,93 @@ mixin FrStatements on WordingBase, FrCommon {
     // "Approve all"); plain, "Cats don't go in the water.", since
     // 2026-12-05 (owner, problem 86). Agent draft (TODO 142).
     // A cat may sit on furniture that blocks a person (GEN-073, 2026-12-05).
-    if (mode == Mode.cat && c.climb.isNotEmpty) out.add(catsClimbRule());
-    if (mode == Mode.cat && c.areas.any((AreaDef a) => a.closed)) {
-      out.add("Les chats ne vont pas dans l'eau.");
+    // Since 2026-12-05 (problem 102) it names the case's own objects.
+    if (mode == Mode.cat) {
+      final climb = catsClimbLine(c);
+      if (climb.isNotEmpty) out.add(climb);
     }
-    // Who is kept out of which areas (GEN-071; owner, 2026-12-05). Agent
+    if (mode == Mode.cat && c.areas.any((AreaDef a) => a.closed)) {
+      out.add(catsWaterRule);
+    }
+    // Who is kept out of which areas (GEN-071; owner, 2026-12-05), named
+    // since problem 102; a rule that bars nothing here says nothing. Agent
     // draft (TODO 142).
     for (final b in c.barred) {
-      out.add(barredRule(c, b, mode));
+      final line = barredRule(c, b, mode);
+      if (line.isNotEmpty) out.add(line);
     }
     return out.map(frTypo).toList();
   }
 
-  /// What the outdoors rule adds when it keeps its people off vehicles
-  /// too (owner, 2026-12-05, "Merged into the rule"): "ni dans les véhicules".
-  String vehiclesTail(Barred rule) =>
-      rule.kinds.isEmpty ? '' : ' ni dans les véhicules';
+  /// "la table", "l'étagère": object [k] with its article.
+  String _theObject(CaseDef c, int k) => objectNoun(c, k).theWord;
 
-  /// Agent draft (GEN-071, 2026-12-05; TODO 142).
+  /// Agent draft of the owner's English of 2026-12-05 (GEN-073 as amended,
+  /// problem 102; TODO 142): "Les chats peuvent aussi s'asseoir sur la
+  /// table, l'étagère et l'armoire."
   @override
-  String barredRule(
-    CaseDef c,
-    Barred rule,
-    Mode mode,
-  ) => frTypo(switch (rule.rule) {
-    // With the vehicles too when the rule names them (2026-12-05; draft).
-    BarredRule.animals =>
-      rule.kinds.isEmpty
-          ? "Les rennes n'entrent pas dans les maisons, les boutiques et les "
-                'salles.'
-          : "Les rennes n'entrent pas dans les maisons, les boutiques, les "
-                'salles et les véhicules.',
-    BarredRule.outdoors => <String>[
-      for (final p in rule.people)
-        "${personName(c.people[p])} ne va jamais à l'intérieur${vehiclesTail(rule)}.",
-    ].join(' '),
-  });
+  String catsClimbLine(CaseDef c) {
+    final line = climbLine(c);
+    if (line == null) return '';
+    final (form, kinds) = line;
+    return frTypo(switch (form) {
+      ClimbForm.every => "Les chats peuvent s'asseoir sur tous les objets.",
+      ClimbForm.except =>
+        "Les chats peuvent s'asseoir sur tous les objets, "
+            'sauf ${_theObject(c, kinds.single)}.',
+      ClimbForm.list =>
+        "Les chats peuvent aussi s'asseoir sur "
+            '${joined(<String>[for (final k in kinds) _theObject(c, k)], 'et')}.',
+    });
+  }
+
+  /// Agent draft of the owner's English of 2026-12-05 (GEN-071 as amended,
+  /// problem 102, "Shorter list"; TODO 142): "Les rennes ne vont que sur
+  /// l'Étang gelé et dans l'Enclos, jamais dans le traîneau.", "Les rennes
+  /// ne vont ni dans la Sellerie ni dans la Remise."
+  @override
+  String barredRule(CaseDef c, Barred rule, Mode mode) {
+    final line = barredLine(c, rule);
+    if (line.isEmpty) return '';
+    final areas = <String>[
+      for (final a in line.areas) unbold(inAreaPlain(c, a)),
+    ];
+    // The objects it keeps them off, each with its own word: "sur la
+    // chaise", "dans le traîneau" (problems 105 and 106).
+    final kinds = <String>[
+      for (final k in line.kinds)
+        '${frInKinds.contains(c.kinds[k].name) || insideVehicle(c, k, Mode.christmas) ? 'dans' : 'sur'} ${_theObject(c, k)}',
+    ];
+    final never = kinds.isEmpty ? '' : ', jamais ${kinds.join(' ni ')}';
+    String say(String who, {required bool one}) {
+      final go = one ? 'va' : 'vont';
+      if (areas.isEmpty) return '$who ne $go jamais ${kinds.join(' ni ')}.';
+      if (line.only) {
+        // "que" elides before a vowel: "qu'au Marché de Noël".
+        final where = joined(areas, 'et');
+        final que = 'aeiouéèêàâîôûh'.contains(where[0]) ? "qu'" : 'que ';
+        return '$who ne $go $que$where$never.';
+      }
+      return areas.length == 1
+          ? '$who ne $go pas ${areas.single}$never.'
+          : '$who ne $go ni ${areas.join(' ni ')}$never.';
+    }
+
+    return frTypo(switch (rule.rule) {
+      BarredRule.animals => say('Les rennes', one: false),
+      // "La Mère Noël ne va ..." with her article (owner, 2026-12-06
+      // (review walkthrough), [frNameArticle]).
+      BarredRule.outdoors => <String>[
+        for (final p in rule.people) say(_sentenceName(c, p), one: true),
+      ].join(' '),
+    });
+  }
+
+  /// Person [p] at the start of a sentence: "Frosty", "Le Père Noël".
+  String _sentenceName(CaseDef c, int p) {
+    final n = personName(c.people[p]);
+    return '${frNameArticle(n, first: true)}$n';
+  }
 
   /// Agent draft (GEN-071, 2026-12-05; TODO 142).
   @override
@@ -628,7 +741,7 @@ mixin FrStatements on WordingBase, FrCommon {
         BarredRule.animals => 'Aucun renne ne peut être ici.',
         BarredRule.outdoors => <String>[
           for (final p in rule.people)
-            '${personName(c.people[p])} ne peut pas être ici.',
+            '${_sentenceName(c, p)} ne peut pas être ici.',
         ].join(' '),
       });
 }

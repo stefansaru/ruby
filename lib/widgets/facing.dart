@@ -1,6 +1,7 @@
 /// Which way round an object with a back is drawn (APP-UX-016).
 library;
 
+import '../data/christmas.dart' show findSetting;
 import '../data/settings.dart';
 import '../engine/model.dart';
 
@@ -10,7 +11,9 @@ enum Back { left, right }
 /// Where the back is in each drawing of an object with a back
 /// ([backedKinds]): the headboard of a bed, the backrest of a sofa, a
 /// chair, a seat or a bench, the body of a piano, the taps of a bath, the
-/// splashback of a worktop. By the drawing's name under `assets/art/`.
+/// splashback of a worktop; and the window of a window seat standing
+/// ([windowSeatKinds], GEN-080), which turns to its outer wall instead of
+/// the nearer one. By the drawing's name under `assets/art/`.
 ///
 /// Looked at drawing by drawing on 2026-12-02 (docs/Art.md section
 /// 12.23). A drawing that is not listed is drawn as it is: a front view
@@ -43,6 +46,12 @@ const Map<String, Back> drawnBacks = <String, Back>{
   // left; lying, at the top.
   'wide/control_console_v1': Back.left,
   'wide/control_console_v2': Back.left,
+  // Drawn on 2026-12-03 (docs/Art.md 12.27): standing, the window at the
+  // left; lying, at the top. A window seat turns its window to the outer
+  // wall its place has ([windowSeatFacing], GEN-080), not to the nearer
+  // wall.
+  'wide/window_seat_v1': Back.left,
+  'wide/window_seat_v2': Back.left,
   'objects/bunk': Back.right,
   'objects/chair': Back.left,
   'objects/chair_2': Back.left,
@@ -114,9 +123,129 @@ Back? nearerWall(CaseDef c, List<int> group) {
 /// wall ([nearerWall]). Owner, 2026-12-02 (`input/problem36.png`): "The
 /// sofa placed towards the wall makes less sense, than a sofa flipped
 /// horizontally in this case. So does the bed."
+///
+/// A window seat ([windowSeatKinds]) turns its window to the outer wall of
+/// its room instead ([windowSeatFacing], GEN-080; owner, 2026-12-05,
+/// problem 108: "The window seat should be adjacent to the wall, perhaps
+/// flipped horizontally").
 bool mirrorBack(CaseDef c, List<int> group, String drawing) {
   final back = drawnBacks[drawing];
   if (back == null) return false;
-  final wall = nearerWall(c, group);
+  final wall = windowSeatOf(c, group)
+      ? windowSeatFacing(c, group)
+      : nearerWall(c, group);
   return wall != null && wall != back;
+}
+
+/// Whether the object of [c] on the squares [group] is a window seat
+/// ([windowSeatKinds]).
+bool windowSeatOf(CaseDef c, List<int> group) {
+  if (group.isEmpty) return false;
+  final kind = c.cells[group.first].kind;
+  return kind >= 0 && windowSeatKinds.contains(c.kinds[kind].name);
+}
+
+/// The side, left or right, of the outer wall a standing window seat of
+/// [c] on the squares [group] has its window on (GEN-080), or null when
+/// it lies across (its window is at the top, which a mirror cannot move)
+/// or has none. Asks [windowWall], as the generator and the ship check
+/// do: beyond an outer wall is the grid's outline or a room outdoors (a
+/// room of no known place counts as indoors). Pure: no Flutter.
+Back? windowSeatFacing(CaseDef c, List<int> group) =>
+    switch (windowSeatWall(c, group)) {
+      WindowWall.left => Back.left,
+      WindowWall.right => Back.right,
+      WindowWall.top || null => null,
+    };
+
+/// The outer wall, above, left or right, that the window of the window
+/// seat of [c] on the squares [group] is on (GEN-080), or null when it has
+/// none (a hand-written case). As [windowSeatFacing], but lying across too.
+WindowWall? windowSeatWall(CaseDef c, List<int> group) {
+  if (group.isEmpty) return null;
+  final first = c.cells[group.first];
+  final grid = c.grids[first.grid];
+  final place = findSetting(c.setting);
+  bool indoor(int area) {
+    final name = c.areas[area].name;
+    for (final s in place?.areas ?? const <AreaSpec>[]) {
+      if (s.name == name) return s.indoor;
+    }
+    return true;
+  }
+
+  return windowWall(
+    <(int, int)>[for (final x in group) (c.cells[x].row, c.cells[x].col)],
+    (int r, int k) {
+      if (r < 0 || k < 0 || r >= grid.rows || k >= grid.cols) return true;
+      final at = grid.cellAt[r][k];
+      return at < 0 || !indoor(c.cells[at].area);
+    },
+  );
+}
+
+/// How thick the grid draws a long object, as a share of a square: its
+/// drawing is centred across its squares and 0.95 of a square deep, so
+/// that 0.025 of floor shows on each long side (`CaseGrid`).
+const double longDepth = 0.95;
+
+/// Where the window lies across the depth of each drawing of a window seat
+/// ([windowSeatKinds]): from its first row (lying across, the window at
+/// the top) or column (standing, at the left) to the one after its last,
+/// in pixels of the drawing's depth of 80. Measured with PIL on
+/// 2026-12-06: lying, the cream frame, the glass and the frame's lower
+/// outline run from row 1 to row 23 (the seat's back starts at 24); standing, the open
+/// casement runs from column 1 to column 20 (the seat's outline starts at
+/// 21). [windowSeatShift] lays the end, the couch's back, on the wall line's
+/// inner edge; the window (23 and 20 pixels, about a quarter of a square,
+/// nearly three times the wall line's 0.09) lies over the line and past it.
+const Map<String, (int, int)> windowBands = <String, (int, int)>{
+  'wide/window_seat_h1': (1, 24),
+  'wide/window_seat_h2': (1, 24),
+  'wide/window_seat_v1': (1, 21),
+  'wide/window_seat_v2': (1, 21),
+};
+
+/// The depth in pixels of every window seat drawing (160 by 80 lying,
+/// 80 by 160 standing).
+const int windowDrawingDepth = 80;
+
+/// How a window seat is laid onto its wall: the wall its window is on, how
+/// far the drawing is moved towards it, and how far past its squares' edge
+/// it then reaches, each as a share of a square.
+typedef WindowSeatShift = ({WindowWall wall, double by, double reach});
+
+/// How far the drawing [drawing] of the window seat of [c] on the squares
+/// [group] is moved towards its window wall ([windowSeatWall]): until the
+/// couch's back (the end of its window, [windowBands]) touches the inner
+/// edge of the wall line, which the grid draws [wallShare] of a square
+/// thick and centred on the squares' edge; the whole window then lies over
+/// the wall line and past it, into the room beyond or the margin round the
+/// grid (APP-UX-016; owner, 2026-12-06, of
+/// `output/round_1206/window_zoom_right.png`: "not the window must be
+/// touching the wall but the couch itself must be touching the wall"; on
+/// the window then too deep for the room, ruled "Spill past the wall").
+/// Earlier the same day the window's outer edge lay on the line's outer
+/// edge, leaving the couch a window's depth from the wall (docs/History.md).
+/// Null for any other object, a drawing with no band, or a seat with no
+/// outer wall. Pure: no Flutter.
+WindowSeatShift? windowSeatShift(
+  CaseDef c,
+  List<int> group,
+  String drawing,
+  double wallShare,
+) {
+  if (!windowSeatOf(c, group)) return null;
+  final band = windowBands[drawing];
+  if (band == null) return null;
+  final wall = windowSeatWall(c, group);
+  if (wall == null) return null;
+  final start = band.$1 / windowDrawingDepth;
+  final end = band.$2 / windowDrawingDepth;
+  final by = (1 - longDepth) / 2 + longDepth * end - wallShare / 2;
+  return (
+    wall: wall,
+    by: by,
+    reach: by - (1 - longDepth) / 2 - longDepth * start,
+  );
 }

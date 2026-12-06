@@ -29,6 +29,7 @@ library;
 
 import '../../clue.dart';
 import '../../model.dart';
+import '../../objects.dart';
 import '../../story.dart';
 import '../base.dart';
 import '../marks.dart';
@@ -134,6 +135,15 @@ mixin PlStatements on WordingBase, PlNames {
     }
   }
 
+  /// True when [t] says where one was ("był w kuchni", "był obok
+  /// stołu"), so "tam" can stand for it; false for "widział" and "miał".
+  bool _isPlace(CellTest t) => switch (t) {
+    Not(:final CellTest inner) => _isPlace(inner),
+    Sees() || LineHas() => false,
+    BesideKind(:final int? exactly) => exactly == null,
+    _ => true,
+  };
+
   /// "nim", "niej", "nich": the object of gender [g] after "na" or "w".
   String onIt(G g) => switch (g) {
     G.f => 'niej',
@@ -147,64 +157,92 @@ mixin PlStatements on WordingBase, PlNames {
   /// **krzesła**", "z tego pola nie widać **fontanny**" (tutorial audit
   /// B6, owner 2026-12-03: "Wrong square: this square is not in row 3";
   /// until then "tam nie była w rzędzie 3", which read backwards). [neg]
-  /// denies it; without links, as a hint says it.
-  String squareIs(CaseDef c, CellTest t, {bool neg = false}) {
+  /// denies it. [links] marks the terms and objects as English does
+  /// (a hint, GEN-068); without them for the line of a wrong square. The
+  /// line of a row or column bolds the line, not a denied object, and
+  /// "widać" is bold, as English "view" (ChatGPT + Gemini review,
+  /// 2026-12-06; until then no links and other bold).
+  String squareIs(
+    CaseDef c,
+    CellTest t, {
+    bool neg = false,
+    bool links = false,
+  }) {
     final is_ = neg ? '**nie** jest' : 'jest';
     final has = neg ? '**nie** ma' : 'ma';
     final ofGrid = c.grids.length > 1 ? ' swojej planszy' : '';
+    String tm(String id, String words) => links ? term(id, words) : words;
+    String mark(int kind, String words) =>
+        links ? objectMark(c.kinds[kind], words) : words;
     String obj(int kind, {required bool genitive}) {
       final o = objectOf(c, kind);
-      return '**${genitive ? o.gen : o.acc}**';
+      return '**${mark(kind, genitive ? o.gen : o.acc)}**';
     }
 
     final String said;
     switch (t) {
       case Not(:final CellTest inner):
-        return squareIs(c, inner, neg: !neg);
+        return squareIs(c, inner, neg: !neg, links: links);
       case InArea(:final Set<int> areas):
-        said =
-            'to pole $is_ ${joined(<String>[for (final int a in areas) inArea(c, a)], neg ? 'ani' : 'albo')}';
+        final where = <String>[
+          for (final int a in areas)
+            '${tm('in', areaOf(c, a).prep)} **${areaOf(c, a).where}**',
+        ];
+        said = 'to pole $is_ ${joined(where, neg ? 'ani' : 'albo')}';
       case OnKind(:final int kind):
         final o = objectOf(c, kind);
         said = neg
             ? 'na tym polu **nie** ma **${o.gen}**'
             : 'na tym polu ${o.g == G.pn || o.g == G.pv ? 'są' : 'jest'} '
-                  '**${o.nom}**';
+                  '**${mark(kind, o.nom)}**';
       case BesideKind(:final int kind, :final int? exactly):
         if (exactly == null) {
-          said = 'to pole $is_ obok ${obj(kind, genitive: true)}';
+          said =
+              'to pole $is_ ${tm('beside', 'obok')} '
+              '${obj(kind, genitive: true)}';
         } else {
-          final sides = exactly == 1 ? 'strony' : 'stron';
+          final sides = tm('sides', exactly == 1 ? 'strony' : 'stron');
           said =
               'to pole $has ${obj(kind, genitive: neg)} z dokładnie '
               '**$exactly** $sides';
         }
       case FrontOf(:final bool door):
         said =
-            'to pole $is_ przed **${plOpenings[door ? 'door' : 'window']!.$2}**';
+            'to pole $is_ ${tm('front', 'przed')} '
+            '**${plOpenings[door ? 'door' : 'window']!.$2}**';
       case InRow(:final row):
-        said = 'to pole $is_ w **rzędzie ${row + 1}**$ofGrid';
+        said =
+            'to pole $is_ w **${tm('rowcol', 'rzędzie ${row + 1}')}**$ofGrid';
       case InCol(:final col):
-        said = 'to pole $is_ w **kolumnie ${col + 1}**$ofGrid';
+        said =
+            'to pole $is_ w **${tm('rowcol', 'kolumnie ${col + 1}')}**$ofGrid';
       case InGrid(:final grid):
-        said = 'to pole $is_ na planszy **${gridName(c, grid)}**';
+        said =
+            'to pole $is_ na ${tm('twogrids', 'planszy')} '
+            '**${gridName(c, grid)}**';
       case OnBorder():
-        said = 'to pole $is_ na **krawędzi** planszy';
+        said =
+            'to pole $is_ na **${tm('edge', 'krawędzi')}** '
+            '${tm('grid', 'planszy')}';
       case GridCorner():
-        said = 'to pole $is_ w **rogu** planszy';
+        said =
+            'to pole $is_ w **${tm('corner', 'rogu')}** '
+            '${tm('grid', 'planszy')}';
       case AreaCorner():
-        said = 'to pole $is_ w **rogu** swojego obszaru';
+        said =
+            'to pole $is_ w **${tm('areacorner', 'rogu')}** swojego '
+            '${tm('area', 'obszaru')}';
       case Sees(:final int kind):
         said =
-            'z tego pola ${neg ? '**nie** ' : ''}widać '
+            'z tego pola ${neg ? '**nie** ' : ''}**${tm('see', 'widać')}** '
             '${obj(kind, genitive: neg)}';
       case LineHas(kind: final int k, :final bool row):
-        final line = row ? 'rzędzie' : 'kolumnie';
+        final line = '**${tm('line', row ? 'rzędzie' : 'kolumnie')}**';
         final o = objectOf(c, k);
         said = neg
-            ? 'w $line tego pola **nie** ma **${o.gen}**'
+            ? 'w $line tego pola **nie** ma ${o.gen}'
             : 'w $line tego pola ${o.g == G.pn || o.g == G.pv ? 'są' : 'jest'} '
-                  '**${o.nom}**';
+                  '**${mark(k, o.nom)}**';
     }
     return said;
   }
@@ -287,9 +325,12 @@ mixin PlStatements on WordingBase, PlNames {
     // "Licząc portfel jak osobę, ": the thing counts like anyone. The
     // mouse and the kitten are counted among "zwierzaki" ([countedOf]),
     // which they are: "Licząc też myszkę, " (2026-12-03).
+    // "Jeśli policzyć ...", not the dangling "Licząc ...": the counted
+    // are not the ones who count (ChatGPT + Gemini (second opinion),
+    // 2026-12-06).
     final counting = find.named
-        ? 'Licząc też ${thing.acc}, '
-        : 'Licząc ${thing.acc} jak ${one.oneAcc}, ';
+        ? 'Jeśli policzyć też ${thing.acc}, '
+        : 'Jeśli policzyć ${thing.acc} jak ${one.oneAcc}, ';
     String named(int p, Case kase) => p == c.silent
         ? '**${thing.of(kase)}**'
         : '**${personIn(c.people[p], kase)}**';
@@ -385,8 +426,11 @@ mixin PlStatements on WordingBase, PlNames {
             : ' ${wearing(sel, several: count > 1)}';
         if (count == 0) {
           if (plain) {
-            return 'W $his ${term('area', 'obszarze')} **nie** było nikogo '
-                '${term('others', 'innego')}; ${thing.gen} też tam nie było.';
+            // The bold on "nikogo innego", as English "nobody" (ChatGPT +
+            // Gemini (second opinion), 2026-12-06; until then on "nie").
+            return 'W $his ${term('area', 'obszarze')} nie było '
+                '**${term('others', 'nikogo innego')}**; ${thing.gen} też '
+                'tam nie było.';
           }
           final none = who.zadnegoInnego.split(' ');
           return 'W $his ${term('area', 'obszarze')} **nie** było ${none[0]} '
@@ -402,19 +446,32 @@ mixin PlStatements on WordingBase, PlNames {
             '${phrase(c, test, g, mode: mode)}';
         return '$only; ${thing.nom} ${phrase(c, test, thing.g, neg: true, mode: mode)}.';
       case AllOthers(:final CellTest test):
+        // The thing in a sentence of its own: "Wszyscy oprócz niego byli
+        // w kuchni. Rubin też tam był." / "Nikt oprócz niej nie był w
+        // kuchni. Rubinu też tam nie było." (ChatGPT + Gemini (second
+        // opinion), 2026-12-06; until then "..., a także rubin, byli ..."
+        // and "..., rubin też nie."). "tam" only after a place; after
+        // "widział" or "miał", "Rubin też." / "Rubin też nie."
+        final there = _isPlace(test);
+        final thingCap = capital(thing.nom);
         if (isDenied(test)) {
-          // "Nikt oprócz niej nie był w kuchni, portfel też nie."
           final nobody = folk == Folk.cats
               ? '${capital(one.zaden)} ${one.one}'
               : 'Nikt';
+          final too = there
+              ? '${capital(thing.gen)} też tam nie było.'
+              : '$thingCap też nie.';
           return '**${term('except', '$nobody oprócz')}** $him '
-              '${phrase(c, test, G.m, mode: mode)}, ${thing.nom} też nie.';
+              '${phrase(c, test, G.m, mode: mode)}. $too';
         }
         final (String all, G plural) = folk == Folk.cats
             ? ('Wszystkie ${one.few}', G.pn)
             : ('Wszyscy', G.pv);
-        return '**${term('except', '$all oprócz')}** $him, a także '
-            '${thing.nom}, ${phrase(c, test, plural, mode: mode)}.';
+        final too = there
+            ? '$thingCap też tam ${byl(thing.g)}.'
+            : '$thingCap też.';
+        return '**${term('except', '$all oprócz')}** $him '
+            '${phrase(c, test, plural, mode: mode)}. $too';
       case Count(:final CellTest test, :final int count):
         if (count == 0 && !isDenied(test)) {
           // "Nikt nie był na kłodzie, portfel też nie."
@@ -488,40 +545,81 @@ mixin PlStatements on WordingBase, PlNames {
     // "Approve all"); plain, "Cats don't go in the water.", since
     // 2026-12-05 (owner, problem 86). Agent draft (TODO 142).
     // A cat may sit on furniture that blocks a person (GEN-073, 2026-12-05).
-    if (mode == Mode.cat && c.climb.isNotEmpty) out.add(catsClimbRule());
-    if (mode == Mode.cat && c.areas.any((AreaDef a) => a.closed)) {
-      out.add('Koty nie wchodzą do wody.');
+    // Since 2026-12-05 (problem 102) it names the case's own objects.
+    if (mode == Mode.cat) {
+      final climb = catsClimbLine(c);
+      if (climb.isNotEmpty) out.add(climb);
     }
-    // Who is kept out of which areas (GEN-071; owner, 2026-12-05). Agent
+    if (mode == Mode.cat && c.areas.any((AreaDef a) => a.closed)) {
+      out.add(catsWaterRule);
+    }
+    // Who is kept out of which areas (GEN-071; owner, 2026-12-05), named
+    // since problem 102; a rule that bars nothing here says nothing. Agent
     // draft (TODO 142).
     for (final b in c.barred) {
-      out.add(barredRule(c, b, mode));
+      final line = barredRule(c, b, mode);
+      if (line.isNotEmpty) out.add(line);
     }
     return <String>[for (final r in out) plTie(r)];
   }
 
-  /// What the outdoors rule adds when it keeps its people off vehicles
-  /// too (owner, 2026-12-05, "Merged into the rule"): "ani do pojazdów".
-  String vehiclesTail(Barred rule) =>
-      rule.kinds.isEmpty ? '' : ' ani do pojazdów';
+  /// "na stół", "do pudła": where a cat jumps onto object [k].
+  String _ontoObject(CaseDef c, int k) {
+    final o = objectOf(c, k);
+    return o.prep == 'w' && !isVehicle(c, k) ? 'do ${o.gen}' : 'na ${o.acc}';
+  }
 
-  /// Agent draft (GEN-071, 2026-12-05; TODO 142).
+  /// Agent draft of the owner's English of 2026-12-05 (GEN-073 as amended,
+  /// problem 102; TODO 142): "Koty mogą też wskakiwać na stół, na regał i
+  /// na szafę."
   @override
-  String barredRule(
-    CaseDef c,
-    Barred rule,
-    Mode mode,
-  ) => plTie(switch (rule.rule) {
-    // With the vehicles too when the rule names them (2026-12-05; draft).
-    BarredRule.animals =>
-      rule.kinds.isEmpty
-          ? 'Renifery nie wchodzą do domów, sklepów ani sal.'
-          : 'Renifery nie wchodzą do domów, sklepów, sal ani pojazdów.',
-    BarredRule.outdoors => <String>[
-      for (final p in rule.people)
-        '${personName(c.people[p])} nigdy nie wchodzi do środka${vehiclesTail(rule)}.',
-    ].join(' '),
-  });
+  String catsClimbLine(CaseDef c) {
+    final line = climbLine(c);
+    if (line == null) return '';
+    final (form, kinds) = line;
+    return plTie(switch (form) {
+      ClimbForm.every => 'Koty mogą wskakiwać na każdy przedmiot.',
+      ClimbForm.except =>
+        'Koty mogą wskakiwać na każdy przedmiot oprócz '
+            '${objectOf(c, kinds.single).gen}.',
+      ClimbForm.list =>
+        'Koty mogą też wskakiwać '
+            '${joined(<String>[for (final k in kinds) _ontoObject(c, k)], 'i')}.',
+    });
+  }
+
+  /// Agent draft of the owner's English of 2026-12-05 (GEN-071 as amended,
+  /// problem 102, "Shorter list"; TODO 142): "Renifery mogą być tylko na
+  /// zamarzniętym stawie i na wybiegu, nigdy w saniach.", "Renifery nie
+  /// mogą być w szopie ani w siodlarni."
+  @override
+  String barredRule(CaseDef c, Barred rule, Mode mode) {
+    final line = barredLine(c, rule);
+    if (line.isEmpty) return '';
+    final areas = <String>[for (final a in line.areas) unbold(inArea(c, a))];
+    // The objects it keeps them off, each with its own word: "na krześle",
+    // "w saniach" (problems 105 and 106).
+    final kinds = <String>[
+      for (final k in line.kinds)
+        '${onPrep(c, k, Mode.christmas)} ${objectOf(c, k).loc ?? objectOf(c, k).nom}',
+    ];
+    final never = kinds.isEmpty ? '' : ', nigdy ${kinds.join(' ani ')}';
+    String say(String who, {required bool one}) {
+      // "nie mogą być", a rule, not "nie bywają", a habit (ChatGPT +
+      // Gemini (second opinion), 2026-12-06; the words: Gemini).
+      final be = one ? 'może być' : 'mogą być';
+      if (areas.isEmpty) return '$who nigdy nie $be ${kinds.join(' ani ')}.';
+      if (line.only) return '$who $be tylko ${joined(areas, 'i')}$never.';
+      return '$who nie $be ${areas.join(' ani ')}$never.';
+    }
+
+    return plTie(switch (rule.rule) {
+      BarredRule.animals => say('Renifery', one: false),
+      BarredRule.outdoors => <String>[
+        for (final p in rule.people) say(personName(c.people[p]), one: true),
+      ].join(' '),
+    });
+  }
 
   /// Agent draft (GEN-071, 2026-12-05; TODO 142).
   @override
