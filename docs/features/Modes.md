@@ -149,9 +149,11 @@ rethink the mechanics a bit for the cat mode"; the proposal
 `output/cat_rules/proposal_2026-12-04.md` and its rulings). A Cats case takes "sit" or
 "block" from the cat table (`catCanBeOn`, `lib/data/cats.dart`: 50 kinds a cat can be
 on, trees, bookcases, boxes and fences among them, as counted on 2026-12-04; tables, desks
-and counters blocked a cat until GEN-073 of 2026-12-05, "Cats climb"), and its rooms of water are closed: no cat and no find on the bare water (crossed
-on the grid from the start until 2026-12-05; since problem 97 no cross, a tap there says
-the water rule, APP-UX-032); a boat, a raft or a footbridge still holds a cat, a canoe
+and counters blocked a cat until GEN-073 of 2026-12-05, "Cats climb"; a statue until
+2026-12-07, problem 122), and its rooms of water are closed: no cat and no find on the
+bare water (a tap there says the water rule, APP-UX-032; the crosses of a taken row or
+column fall on it as on any square since 2026-12-07, problem 120, "X on water too"; from
+2026-12-05 until then no cross, before that crossed from the start); a boat, a raft or a footbridge still holds a cat, a canoe
 does not (owner, 2026-12-04: "No canoe").
 The five Detective places the cats share keep their Detective data; only their Cats
 cases read the cat table. Six kinds are said "in" in Cats ("She was in a tree"). The

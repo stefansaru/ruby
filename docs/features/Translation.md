@@ -617,6 +617,9 @@ problems of that day); every language says the same:
     carga to Zona de carga. A name for a section takes no article ("en Juegos"). Left
     long: "Rincón del quiosco" (the short "Quiosco" is the kiosk's own name, problem 80).
     Still cut on a one-square wall: Garaje, Muelle, Escalera and nine more (TODO 241).
+    Since 2026-12-07 (problem 123, "A tab is the room's whole name" below) Lectura,
+    Siesta, Juegos, Dinosaurios, Monturas, Villancicos, Descanso, Envoltorios and Correo
+    are whole names again ("Sala de siesta"...); the rest of this list stands.
   - The tick is "marca verde" (owner), "next to" is "contigua"; the screen word "Numerar
     tablero"; four place names, five object and lost-thing names, the review's
     statements, case lines, hints, glossary titles and texts, the lesson subtitles over 60
@@ -919,3 +922,69 @@ and most lesson lines); 52 not applied and 12 notes on the English are in
 - **A rule line names no object its areas already bar** (owner, problem 116, "Drop
   objects outside the area"; GEN-071): decided once in `barredLine`, so every language
   follows ("Renii stau doar pe gheață." where it said "..., niciodată pe taburet").
+
+## A tab is the room's whole name (2026-12-07, problem 123)
+
+**Ruling** (owner, 2026-12-07, problem 123, a Cats case in Romanian whose tab read
+"Somn"): "Let's use 'camera de somn' because it makes more sense than 'somn'"; the tab
+is indefinite, as the other tabs ("Bucătărie", "Grădină"): "Cameră de somn". And: every
+tab cut the same way, in every language, is fixed. *Why:* a tab names a room; "Somn"
+(sleep), "Juegos" (games) or "Courrier" (mail) name what is done or kept there, and a
+child reads them as a word, not as a place. This ends, for these names, the Spanish
+"Only where it overflows" of 2026-12-04, and the cut Romanian tabs of the first drafts.
+
+A tab "cut that way" is one that leaves out the room's own noun and keeps the word of
+its contents or its work. Looked at in every area of every shipped place in the ten
+languages (2026-12-07); changed, all in packs unless said:
+
+| Language | Area | Was | Now (letters) |
+|---|---|---|---|
+| ro | Nap Room | Somn | Cameră de somn (14) |
+| ro | Play Room | Joacă | Cameră de joacă (15) |
+| ro | Reading Nook | Lectură | Colț de lectură (15) |
+| ro | Break Room | Odihnă | Cameră de odihnă (16) |
+| ro | Mail Room | Scrisori | Cameră cu scrisori (18) |
+| ro | Wrapping Room | Împachetare ("la împachetare") | Cameră de împachetat ("în camera de împachetat") (20) |
+| ro | Carol Hall | Colinde | Sală de colinde (15) |
+| ro | Dino Room | Dinozauri | Sală cu dinozauri (17) |
+| ro | Gift Shop | Suveniruri | Magazin de suveniruri (21) |
+| ro | Toy Shop | Jucării | Magazin de jucării (18) |
+| ro | Tulip Beds | Lalele | Grădină cu lalele (17) |
+| ro (no pack) | Meeting, Server, Interview, Evidence, Practice Room; Chill-Out Tent; Spice Lane; Carpet, Lamp Shop; Tea Stall | Ședințe, Servere, Audieri, Probe, Antrenament, Relaxare, Mirodenii, Covoare, Lămpi, Ceai | Sală de ședințe, Cameră cu servere, Sală de audieri, Cameră cu probe, Sală de antrenament, Cort de relaxare, Uliță cu mirodenii, Prăvălie cu covoare, Prăvălie cu lămpi, Tarabă cu ceai |
+| es | Nap Room | Siesta | Sala de siesta (14) |
+| es | Play Room | Juegos | Sala de juegos (14) |
+| es | Playground | Juegos | Parque infantil (15) |
+| es | Reading Nook | Lectura | Rincón de lectura (17) |
+| es | Dino Room | Dinosaurios | Sala de dinosaurios (19) |
+| es | Carol Hall | Villancicos | Sala de villancicos (19) |
+| es | Break Room | Descanso | Sala de descanso (16) |
+| es | Wrapping Room | Envoltorios | Sala de envoltorios (19) |
+| es | Mail Room | Correo | Sala de correo (14) |
+| es | Tack Room | Monturas | Sala de monturas (16) |
+| fr | Wrapping Room | Emballage ("à l'Emballage") | Salle d'emballage ("dans la Salle d'emballage") (17) |
+| fr | Mail Room | Courrier ("au Courrier") | Salle du courrier (17) |
+| it | Fire Ring | Cerchio | Cerchio del fuoco (17) |
+| it | Mail Room | Posta ("alla Posta") | Sala della posta ("nella Sala della posta") (16) |
+| pt-BR, pt-PT | Wrapping Room | Embrulhos | Sala dos Embrulhos (18) |
+| pt-BR, pt-PT | Toy Bench (Toy Workshop) | Montagem | Oficina (7) |
+
+In Romanian the sentence says the same words as before ("în camera de somn"), and since
+the tab is now the whole name, the whole name is bold and is the area's link ("în
+**camera de somn**", as "în **camera de copiere**"), where only its last word was. The
+other languages say the new name where they said the old ("en la Sala de siesta" for
+"en Siesta"). English, German and Polish had no tab cut so.
+
+**Kept, and why:** Spanish Loading Bay "Carga" (the owner's own ruling of 2026-12-06:
+"zona" is the game's word for an area, so "Zona de carga" cannot be its name); the
+words a real shop or station puts on its sign: the Rental Hut "Location", "Verleih",
+"Noleggio", "Închirieri"; the Ski Lift's "Départ", "Embarque"; the Bus Stop's "Arrêt",
+"Ponto"; French "Couchettes" and Romanian "Cușete" for the sleeper (the usual name of the
+car); Italian "Cantuccio" (a nook, a room's noun); Spanish "Fogata" (owner: "leave", TODO
+241).
+
+**Length:** most new tabs are over the tab's 12 letters, to be looked at on a phone with
+the others of TODO 241 (the tab squeezes, then cuts). **Titles:** a longer name made some
+titles over GEN-033's 42 characters in a language, so the generator named those cases
+after another area: 31 titles changed in the regeneration of the evening (Detective
+tutorial 2, easy 1, hard 1, huge 3; Christmas 24), the puzzles the same ("The Favourite
+Painting in the Dino Room" is now "... in the Hall").

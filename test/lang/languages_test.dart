@@ -52,7 +52,9 @@ String? fault(String line) {
 
 /// True for a link to a glossary term, not to an object or an area.
 bool _isTerm(String id) =>
-    !id.startsWith(objectLink) && !id.startsWith(areaLink);
+    !id.startsWith(objectLink) &&
+    !id.startsWith(areaLink) &&
+    !id.startsWith(waterLink);
 
 /// Every area the sentence [line] of [clue] names is a link to that area,
 /// and it links no other (owner, 2026-12-07, problem 111: "Everywhere
@@ -155,8 +157,9 @@ void main() {
             // area", owner 2026-12-02) and the objects of the statements
             // it quotes.
             for (final id in linksOf(line)) {
-              // A hint saying a barred rule links its areas (problem 111).
-              if (id.startsWith(objectLink) || id.startsWith(areaLink)) {
+              // A hint saying a barred rule links its areas (problem 111),
+              // the cats' water line its water (problem 121).
+              if (!_isTerm(id)) {
                 continue;
               }
               expect(

@@ -222,6 +222,10 @@ const String _toyRack =
     'owner, 2026-12-06 (TODO 261): "Toy Workshop" / "Atelier de jucării" with '
     'the toy rack, the overlap allowed';
 
+const String _readingCorner =
+    'problem 123, 2026-12-07: the Reading Nook is a "Colț de lectură", a '
+    'corner, as the corner furniture is "de colț"; a room and a shape';
+
 const Map<String, String> _namesOf20261206 =<String, String>{
   'city|Street / lamp': _streetLamp,
   'frozenlake|Open Ice / ice hole': _iceHole,
@@ -347,6 +351,12 @@ approvedOverlaps = <String, Map<String, String>>{
     'school|Library / bookcase': 'owner, 2026-12-07: "bibliotecă înaltă" in the Bibliotecă',
     'wintercity|Coffee House / coffee sacks': 'owner, 2026-12-06: "saci de cafea" in the Cafenea',
     'workshop|Toy Bench / drying rack': _toyRack,
+    // The tab the room's whole name since problem 123 (owner, 2026-12-07):
+    // a nook is a corner, "colț", as the corner furniture's; "în colțul de
+    // lectură" and "pe banca de colț" tell them apart.
+    'catcafe|Reading Nook / corner bench': _readingCorner,
+    'catcafe|Reading Nook / corner cafe counter': _readingCorner,
+    'catcafe|Reading Nook / corner counter': _readingCorner,
   },
   'es': <String, String>{
     'stable|Tack Room / saddle rack':

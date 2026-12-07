@@ -5,6 +5,38 @@ docs describe the present; this one keeps the reasons from being lost.
 
 ## 2026-12-07
 
+### 2026-12-07, evening: crosses on the water, the water link, the statue, cut tabs (problems 120 to 123)
+
+- From 2026-12-05 (problem 97: "please do not show the X on the water, i mean we already
+  give the hint", ruled "Say the rule") until the evening of 2026-12-07 **the water of a
+  Cats case took no cross**: not the game's crosses of a placed cat's row and column
+  (`CaseSession.crossedOut` took only squares a piece could take), not the player's
+  (`toggleNote` refused them). Since then it takes both as any square (owner, problem
+  120: "The x's should be shown normally because they help you to narrow down the
+  missing thing", ruled "X on water too"; `CaseDef.takesCross`, GEN-070). Before
+  2026-12-05 every water square was crossed from the start.
+- From the afternoon of 2026-12-07 until the evening the **word for the water in the
+  cats' water line was an `area:` link** and lit the whole closed area, a raft or a boat
+  on it too. Since then a `water:` link lights only the bare water (owner, problem 121).
+- From 2026-12-04 until 2026-12-07 **a statue blocked a cat** (`catCanBeOn`: "statue":
+  false); the cats' climbing line of a case with a statue could read "Cats can sit on
+  every object except the statue." Since then a cat sits on it (owner, problem 122: "Why
+  can't cats stand on statues? I think they should be able to stand on statues"); people
+  still cannot. 29 cases of the Cats pack changed.
+- Until 2026-12-07 **some area tabs were a room's last word alone**, the word of what it
+  holds or what is done there: Romanian "Somn" (Nap Room), "Joacă", "Lectură", "Odihnă",
+  "Scrisori", "Colinde", "Dinozauri", "Suveniruri", "Jucării", "Lalele", "Împachetare"
+  (and the places in no pack: "Ședințe", "Servere", "Audieri", "Probe", "Antrenament",
+  "Relaxare", "Mirodenii", "Covoare", "Lămpi", "Ceai"), the statement saying the whole
+  name with only that word bold ("în camera de **somn**"); Spanish "Siesta", "Juegos"
+  (Play Room and Playground), "Lectura", "Dinosaurios", "Villancicos", "Descanso",
+  "Envoltorios", "Correo", "Monturas", without an article ("en Siesta"), shortened on
+  2026-12-04 by the ruling "Only where it overflows"; French "Emballage" and "Courrier"
+  ("à l'Emballage"); Italian "Cerchio" (Fire Ring) and "Posta" ("alla Posta");
+  Portuguese "Embrulhos" and "Montagem". Since then a tab is the room's whole name (owner,
+  problem 123: "Let's use 'camera de somn' because it makes more sense than 'somn'";
+  docs/features/Translation.md).
+
 ### 2026-12-07: German comes back
 
 - From 2026-12-01 until 2026-12-07 **German was not planned** ("German left the plan",

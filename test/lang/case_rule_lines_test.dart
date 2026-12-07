@@ -6,7 +6,8 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:ruby/data/cases.dart';
 import 'package:ruby/engine/case_text.dart';
-import 'package:ruby/engine/glossary.dart' show areaLinkOf, objectLinkOf;
+import 'package:ruby/engine/glossary.dart'
+    show areaLinkOf, areaOfLink, areaSquares, objectLinkOf, waterLinkOf;
 import 'package:ruby/engine/lang/base.dart';
 import 'package:ruby/engine/lang/lang.dart';
 import 'package:ruby/engine/model.dart';
@@ -289,8 +290,10 @@ void main() {
   group('GEN-070 the water line links the water', () {
     test('GEN-070 pack cases: the rule line says the water rule word for '
         'word, its word for the water a link to the closed area, in every '
-        'language (owner, 2026-12-07, problem 111)', () {
+        'language (owner, 2026-12-07, problem 111); the link lights only the '
+        'water squares, not a raft (problem 121)', () {
       var seen = 0;
+      var withObjects = 0;
       for (final text in catPackCases) {
         final c = parseCase(text);
         final closed = <int>[
@@ -304,12 +307,32 @@ void main() {
           final where = '${c.id} ${w.language.name}: $l';
           expect(w.rules(c, Mode.cat), contains(l), reason: where);
           expect(stripLinks(l), w.catsWaterRule, reason: where);
-          expect(linksOf(l), <String>[areaLinkOf(closed.single)], reason: where);
+          // A water link since problem 121 (owner, 2026-12-07): it opens
+          // the area's card and lights only the water.
+          expect(linksOf(l), <String>[waterLinkOf(closed.single)], reason: where);
           // The tap on the water itself still says the plain rule.
           expect(w.catsWaterRule, isNot(contains('[[')), reason: where);
         }
+        // The water it lights: the bare squares of the closed area, never a
+        // square with an object on it (a raft, a boat, a footbridge).
+        final a = closed.single;
+        final lit = areaSquares(c, waterLinkOf(a));
+        expect(areaOfLink(waterLinkOf(a)), a);
+        expect(lit, <int>{
+          for (final x in c.cells)
+            if (x.area == a && x.kind < 0) x.index,
+        }, reason: c.id);
+        expect(lit.every(c.isClosed), isTrue, reason: c.id);
+        final things = <int>{
+          for (final x in c.cells)
+            if (x.area == a && x.kind >= 0) x.index,
+        };
+        if (things.isNotEmpty) withObjects++;
+        expect(lit.intersection(things), isEmpty, reason: c.id);
+        expect(areaSquares(c, areaLinkOf(a)), lit.union(things));
       }
       expect(seen, greaterThan(0));
+      expect(withObjects, greaterThan(0));
       // No water, or the word not found: the plain rule.
       final dry = parseCase(home());
       for (final w in wordings.values) {

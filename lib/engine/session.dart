@@ -242,9 +242,11 @@ class CaseSession {
   final Set<int> _notes = <int>{};
 
   /// A long press on [cell]: crosses it, or takes the player's cross
-  /// away. Only an empty square a person could stand on can be crossed;
-  /// anything else is ignored (returns false). Once the case is solved
-  /// nothing changes, as with a tap.
+  /// away. Only an empty square that takes a cross ([CaseDef.takesCross])
+  /// can be crossed: one a person could stand on, or the water of a Cats
+  /// case (owner, 2026-12-07, problem 120, "X on water too"); anything
+  /// else is ignored (returns false). Once the case is solved nothing
+  /// changes, as with a tap.
   bool toggleNote(int cell) => _action(() {
     if (complete && solved) return false;
     if (_notes.remove(cell)) return true;
@@ -252,9 +254,11 @@ class CaseSession {
   });
 
   /// Crosses [cell] when it takes a cross: empty, and a square a person
-  /// could stand on.
+  /// could stand on or the water of a Cats case ([CaseDef.takesCross]).
   bool _cross(int cell) {
-    if (cell < 0 || cell >= c.cells.length || !c.canOccupy(cell)) return false;
+    if (cell < 0 || cell >= c.cells.length || !c.takesCross(cell)) {
+      return false;
+    }
     if (personAt(cell) >= 0) return false;
     return _notes.add(cell);
   }
@@ -525,7 +529,12 @@ class CaseSession {
 
   /// The empty squares nobody can be put on any more: those in the row or
   /// column of someone placed on their own square (and, in a no-touch
-  /// case, those touching them). The view marks them with a cross.
+  /// case, those touching them). The view marks them with a cross. The
+  /// water of a Cats case is crossed like any other square of a taken row
+  /// or column ([CaseDef.takesCross]; owner, 2026-12-07, problem 120: "The
+  /// x's should be shown normally because they help you to narrow down the
+  /// missing thing", ruled "X on water too"); from 2026-12-05 (problem 97)
+  /// until then it never was.
   ///
   /// Someone on a wrong square crosses nothing out: their row and column
   /// are in fact free, and a cross there would mislead. It gives nothing
@@ -538,7 +547,7 @@ class CaseSession {
     ];
     return <int>{
       for (var x = 0; x < c.cells.length; x++)
-        if (c.canOccupy(x) &&
+        if (c.takesCross(x) &&
             !pos.contains(x) &&
             right.any((int y) => c.clash(x, y)))
           x,

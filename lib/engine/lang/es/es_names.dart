@@ -347,7 +347,18 @@ const Map<String, EsNoun> esObjects = <String, EsNoun>{
 /// (a school break), "Alquiler" (a service), "Sala de envolver" and
 /// "Muelle de carga" were changed for their meaning ("Juegos", "Caseta",
 /// "Envoltorios", "Zona de carga"). A short name that is a section rather
-/// than a room takes no article: "en Juegos", "en Dinosaurios".
+/// than a room takes no article: "en Carga".
+///
+/// Since 2026-12-07 a tab is the room's whole name, never the word of what
+/// it holds or what is done there (owner, problem 123: "Let's use 'camera
+/// de somn' because it makes more sense than 'somn'", for every language):
+/// "Sala de siesta", "Sala de juegos", "Rincón de lectura", "Sala de
+/// dinosaurios", "Sala de villancicos", "Sala de descanso", "Sala de
+/// envoltorios", "Sala de correo", "Sala de monturas", "Parque infantil"
+/// (were "Siesta", "Juegos", "Lectura", "Dinosaurios", "Villancicos",
+/// "Descanso", "Envoltorios", "Correo", "Monturas", "Juegos"). The
+/// Loading Bay keeps "Carga": the owner's own ruling of 2026-12-06, and
+/// "zona" is the game's word for an area.
 /// Areas (`NameKind.area`): the label on the tab, with a capital. Every
 /// area takes "en" in Spanish ("en la Cocina", "en la Cubierta", "en el
 /// Camino"); what differs is the article.
@@ -373,7 +384,7 @@ const Map<String, EsNoun> esAreas = <String, EsNoun>{
   'Bookshop': EsNoun.f('Librería'),
   'Boulevard': EsNoun.m('Bulevar'),
   'Bow': EsNoun.f('Proa'),
-  'Break Room': EsNoun.bare('Descanso'),
+  'Break Room': EsNoun.f('Sala de descanso'),
   'Bridge': EsNoun.m('Puente'),
   'Bus Stop': EsNoun.f('Parada'),
   'Cabin': EsNoun.f('Cabaña'),
@@ -405,7 +416,7 @@ const Map<String, EsNoun> esAreas = <String, EsNoun>{
   'Department Store': EsNoun.m('Gran almacén'),
   'Detectives': EsNoun.bare('Detectives', plural: true),
   'Dining Car': EsNoun.m('Restaurante'),
-  'Dino Room': EsNoun.bare('Dinosaurios', plural: true),
+  'Dino Room': EsNoun.f('Sala de dinosaurios'),
   // Problem 80 (2026-12-04): no area shares a word with an object of its
   // place (agent draft, TODO 142).
   'Dunes': EsNoun.fp('Lomas'),
@@ -467,7 +478,7 @@ const Map<String, EsNoun> esAreas = <String, EsNoun>{
   'Lobby': EsNoun.m('Vestíbulo'),
   'Lounge': EsNoun.f('Sala de estar'),
   'Luggage Car': EsNoun.m('Furgón'),
-  'Mail Room': EsNoun.m('Correo'),
+  'Mail Room': EsNoun.f('Sala de correo'),
   'Main Road': EsNoun.f('Calle principal'),
   'Main Stage': EsNoun.m('Gran escenario'),
   'Market': EsNoun.m('Mercado'),
@@ -494,7 +505,7 @@ const Map<String, EsNoun> esAreas = <String, EsNoun>{
   'Pier': EsNoun.m('Muelle'),
   'Pine Wood': EsNoun.m('Bosque'),
   'Pines': EsNoun.f('Espesura'),
-  'Playground': EsNoun.bare('Juegos', plural: true),
+  'Playground': EsNoun.m('Parque infantil'),
   'Plaza': EsNoun.f('Plaza'),
   'Pond': EsNoun.m('Estanque'),
   'Pool': EsNoun.f('Piscina'),
@@ -549,7 +560,7 @@ const Map<String, EsNoun> esAreas = <String, EsNoun>{
   'Summit': EsNoun.f('Cima'),
   'Sun Terrace': EsNoun.f('Terraza al sol'),
   'Sweet Shop': EsNoun.f('Dulcería'),
-  'Tack Room': EsNoun.bare('Monturas', fem: true, plural: true),
+  'Tack Room': EsNoun.f('Sala de monturas'),
   'Tailor': EsNoun.f('Sastrería'),
   'Tea Garden': EsNoun.m('Jardín de té'),
   'Tea House': EsNoun.f('Casa de té'),
@@ -573,19 +584,19 @@ const Map<String, EsNoun> esAreas = <String, EsNoun>{
   'Waterfall': EsNoun.f('Cascada'),
   'Well Yard': EsNoun.m('Patio del pozo'),
   'Woods': EsNoun.m('Bosque'),
-  'Wrapping Room': EsNoun.bare('Envoltorios', plural: true),
+  'Wrapping Room': EsNoun.f('Sala de envoltorios'),
   'Yard': EsNoun.m('Patio'),
   // 2026-12-02, the rooms of the new places (draft, TODO 142).
   'Alley': EsNoun.m('Callejón'),
   'Back Yard': EsNoun.m('Patio'),
   'Cafe Room': EsNoun.m('Café'),
-  'Carol Hall': EsNoun.bare('Villancicos', plural: true),
+  'Carol Hall': EsNoun.f('Sala de villancicos'),
   // The Fire Escape until problem 108 (owner, 2026-12-05: "Balcony everywhere").
   'Balcony': EsNoun.m('Balcón'),
   'Pine Forest': EsNoun.m('Bosque'),
-  'Reading Nook': EsNoun.bare('Lectura', fem: true),
-  'Nap Room': EsNoun.bare('Siesta', fem: true),
-  'Play Room': EsNoun.bare('Juegos', plural: true),
+  'Reading Nook': EsNoun.m('Rincón de lectura'),
+  'Nap Room': EsNoun.f('Sala de siesta'),
+  'Play Room': EsNoun.f('Sala de juegos'),
   'Roofs': EsNoun.mp('Tejados'),
   'Sledge Hill': EsNoun.f('Cuesta'),
   'Snowy Garden': EsNoun.m('Jardín nevado'),

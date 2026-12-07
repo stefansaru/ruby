@@ -1,7 +1,8 @@
-// Problem 97 (owner, 2026-12-05): no cross on the water of a Cats case
-// (GEN-070, "Say the rule"), a tap on the water says the water rule, a tap
+// Problem 97 (owner, 2026-12-05): a tap on the water says the water rule, a tap
 // on another square no cat can take says "No cat can go there."; Detective
-// and Christmas keep "Nobody can stand there." (APP-UX-032).
+// and Christmas keep "Nobody can stand there." (APP-UX-032). The water takes
+// the crosses like any other square since problem 120 (owner, 2026-12-07, "X
+// on water too", GEN-070); from problem 97 until then it took none.
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:ruby/data/cases.dart';
@@ -118,24 +119,42 @@ void main() {
     });
   }
 
-  testWidgets('GEN-070 the water of a Cats case has no cross: not from the '
-      'start, not from a cat placed in its row or column, not the '
-      "player's", (tester) async {
+  testWidgets('GEN-070 the water of a Cats case is crossed as any square: '
+      'not from the start, but in the row or column of a cat placed, and by '
+      'the player; still no cat on it (owner, 2026-12-07, problem 120, '
+      '"X on water too")', (tester) async {
     final c = parseCase(catPackCases[firstWithWater(catPackCases)]);
     final s = CaseSession(c);
     final water = c.cells.where((Cell x) => c.isClosed(x.index)).toList();
+    final wet = <int>{for (final x in water) x.index};
+    expect(s.crossedOut, isEmpty);
     // A cat on its own square in the row or column of some water.
     final p = List<int>.generate(c.people.length, (int i) => i).firstWhere(
       (int i) => water.any((Cell x) => c.clash(x.index, c.solution![i])),
-      orElse: () => 0,
     );
     s.place(p, c.solution![p]);
-    // The player cannot cross the water either.
-    expect(s.toggleNote(water.first.index), isFalse);
-    expect(
-      s.crossedOut.intersection(<int>{for (final x in water) x.index}),
-      isEmpty,
-    );
+    final game = s.crossedOut.intersection(wet);
+    expect(game, <int>{
+      for (final x in water)
+        if (c.clash(x.index, c.solution![p])) x.index,
+    });
+    expect(game, isNotEmpty);
+    // The player can cross the water too, and take the cross away.
+    final dry = water
+        .firstWhere(
+          (Cell x) => !game.contains(x.index),
+          orElse: () => water.first,
+        )
+        .index;
+    expect(s.toggleNote(dry), isTrue);
+    expect(s.notes, contains(dry));
+    expect(s.toggleNote(dry), isTrue);
+    expect(s.notes, isNot(contains(dry)));
+    expect(s.toggleNote(dry), isTrue);
+    // Nobody stands on the water all the same.
+    final q = List<int>.generate(c.people.length, (int i) => i)
+        .firstWhere((int i) => i != p);
+    expect(s.place(q, water.first.index), isFalse);
     await tester.pumpWidget(
       MaterialApp(
         home: Scaffold(
@@ -174,11 +193,14 @@ void main() {
       c.grids.first,
       tester.getSize(find.byKey(const ValueKey<String>('grid'))),
     );
+    // A cross is drawn on every crossed square of water, the game's and
+    // the player's, and on no other.
+    final crossed = <int>{...s.crossedOut, ...s.notes};
     for (final x in water) {
       final square = g.rectOf(x.row, x.col).deflate(1);
       expect(
         lines.where((l) => square.contains(l.$1) && square.contains(l.$2)),
-        isEmpty,
+        crossed.contains(x.index) ? isNotEmpty : isEmpty,
         reason: 'water at ${x.row},${x.col}',
       );
     }

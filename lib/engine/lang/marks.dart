@@ -38,6 +38,15 @@ const String objectLink = 'obj:';
 /// line or the solved line names.
 const String areaLink = 'area:';
 
+/// The start of the id the word for the water in the cats' water line
+/// carries: `water:4` is the water of the case's fifth area, the closed
+/// one (GEN-070). A tap lights only its bare squares, the water itself,
+/// not the squares of a raft or a boat on it, and opens the area's card as
+/// an `area:` link does (owner, 2026-12-07, problem 121: "we should
+/// highlight only the water squares, not the raft squares"). Until that
+/// ruling the line linked `area:4` and lit the whole area.
+const String waterLink = 'water:';
+
 final RegExp _link = RegExp(r'\[\[([^|\[\]]+)\|([^\[\]]*)\]\]');
 
 /// [words] as a link to [id].
@@ -63,6 +72,7 @@ String firstLinks(String marked) {
     final id = m.group(1)!;
     return id.startsWith(objectLink) ||
             id.startsWith(areaLink) ||
+            id.startsWith(waterLink) ||
             seen.add(id)
         ? m.group(0)!
         : m.group(2)!;

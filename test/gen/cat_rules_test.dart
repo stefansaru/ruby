@@ -117,7 +117,7 @@ void main() {
     });
 
     test('GEN-070 a cat can be on a tree, a bookcase, a boat and, since '
-        '2026-12-07, a bathtub; not on a trough', () {
+        '2026-12-07, a bathtub and a statue; not on a trough', () {
       for (final yes in <String>[
         'tree', 'cat tree', 'bookcase', 'cardboard box', 'boat', 'raft', //
         'footbridge', 'chair', 'bed',
@@ -125,6 +125,9 @@ void main() {
         'table', 'counter', 'bus',
         // Owner, 2026-12-07, problem 118: "Everyone, every mode".
         'bathtub',
+        // Owner, 2026-12-07, problem 122: "I think they should be able to
+        // stand on statues".
+        'statue',
       ]) {
         expect(catCanBeOn[yes], isTrue, reason: yes);
       }
@@ -134,7 +137,14 @@ void main() {
       ]) {
         expect(catCanBeOn[no], isFalse, reason: no);
       }
-      expect(catCanBeOn.values.where((bool b) => b).length, 77);
+      expect(catCanBeOn.values.where((bool b) => b).length, 78);
+      // The statue is a cat's seat, not a furniture top: a Cats case writes
+      // it `sit`; people keep it blocked.
+      final statue = catSettings
+          .expand((s) => s.kinds)
+          .firstWhere((KindSpec k) => k.name == 'statue');
+      expect(catKind(statue), (sit: true, climb: false));
+      expect(statue.sit, isFalse);
       expect(
         () => catSits(const KindSpec('?', 'unheard of', sit: true)),
         throwsStateError,

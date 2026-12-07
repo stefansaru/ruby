@@ -20,7 +20,7 @@ import 'lesson_people.dart';
 import 'model.dart';
 import 'story.dart';
 
-export 'lang/marks.dart' show ClueSpan, areaLink, objectLink;
+export 'lang/marks.dart' show ClueSpan, areaLink, objectLink, waterLink;
 
 class Term {
   const Term(
@@ -431,21 +431,32 @@ Set<int> objectSquares(CaseDef c, String id) {
 /// problem 111: the areas a rule line names are tappable).
 String areaLinkOf(int a) => '$areaLink$a';
 
+/// The id the word for the water in the cats' water line carries: the
+/// water of area [a], the case's closed area (GEN-070; owner, 2026-12-07,
+/// problem 121).
+String waterLinkOf(int a) => '$waterLink$a';
+
 /// The area of a case behind link [id], or null when [id] is not an
-/// area's.
+/// area's. A [waterLink] is its area's too: it opens the same card.
 int? areaOfLink(String id) => id.startsWith(areaLink)
     ? int.tryParse(id.substring(areaLink.length))
+    : id.startsWith(waterLink)
+    ? int.tryParse(id.substring(waterLink.length))
     : null;
 
 /// The squares of the area behind link [id] on the grids of [c], which a
-/// tap on its name lights (APP-UX-004, problem 111). Empty for any other
-/// id, and for an area [c] does not have.
+/// tap on its name lights (APP-UX-004, problem 111). For a [waterLink]
+/// only the squares of that area that hold no object: the water, not a
+/// raft or a boat on it (owner, 2026-12-07, problem 121: "we should
+/// highlight only the water squares, not the raft squares"). Empty for any
+/// other id, and for an area [c] does not have.
 Set<int> areaSquares(CaseDef c, String id) {
   final a = areaOfLink(id);
   if (a == null || a < 0 || a >= c.areas.length) return const <int>{};
+  final water = id.startsWith(waterLink);
   return <int>{
     for (final x in c.cells)
-      if (x.area == a) x.index,
+      if (x.area == a && (!water || x.kind < 0)) x.index,
   };
 }
 

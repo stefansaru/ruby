@@ -304,9 +304,11 @@ abstract class WordingBase extends Wording {
   /// The cats' water rule as a rule line of case [c]: [catsWaterRule]
   /// with [catsWaterWord] linked to the water, the one closed area of [c]
   /// (owner, 2026-12-07, problem 111: "Everywhere tappable"; a tap lights
-  /// the water). Plain when [c] has no closed area or several (no setting
-  /// has two waters), or when the word is not in the line. The words read
-  /// the same.
+  /// the water). The link is a [waterLink], which lights only the bare
+  /// squares of that area, not a raft or a boat on it (owner, the same
+  /// day, problem 121). Plain when [c] has no closed area or several (no
+  /// setting has two waters), or when the word is not in the line. The
+  /// words read the same.
   String catsWaterLine(CaseDef c) {
     final line = catsWaterRule;
     final closed = <int>[
@@ -320,7 +322,8 @@ abstract class WordingBase extends Wording {
     ).firstMatch(line);
     if (word == null) return line;
     return '${line.substring(0, word.start)}'
-        '${areaMark(closed.single, word.group(0)!)}${line.substring(word.end)}';
+        '${link('$waterLink${closed.single}', word.group(0)!)}'
+        '${line.substring(word.end)}';
   }
 
   /// [phrase] naming area [a] of [c], linked ([linkIn]).

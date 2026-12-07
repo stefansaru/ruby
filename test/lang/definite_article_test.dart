@@ -193,7 +193,8 @@ void main() {
         'Era în grădina cu lalele.',
       );
       expect(en.name(NameKind.area, 'Tulip Beds'), 'Tulip Garden');
-      expect(ro.name(NameKind.area, 'Tulip Beds'), 'Lalele');
+      // The tab the room's whole name since problem 123 (2026-12-07).
+      expect(ro.name(NameKind.area, 'Tulip Beds'), 'Grădină cu lalele');
       for (final w in wordings.values) {
         final said = plain(w.clue(t, t.clues.first, Mode.cat)).toLowerCase();
         for (final among in <String>[

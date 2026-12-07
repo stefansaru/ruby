@@ -15,7 +15,7 @@ A tap that would place somebody on a square nobody can take (an object that bloc
 The English and Romanian are approved; the French, Spanish, Polish and Portuguese are agent drafts (TODO 142).
 
 ## Why
-Owner, 2026-12-05, problem 97: "instead of "Nobody can stand there" perhaps we should say something like "No cats are there"", and "please do not show the X on the water, i mean we already give the hint"; ruled by multiple choice: the cat notice as above (approved copy), and "Say the rule" for the water, whose cross is gone (GEN-070): the tap that finds the water closed is told the rule it met. *Why "go there" and not "are there"* (the approved copy): the square is refused, it is not a statement about where the cats are.
+Owner, 2026-12-05, problem 97: "instead of "Nobody can stand there" perhaps we should say something like "No cats are there"", and "please do not show the X on the water, i mean we already give the hint"; ruled by multiple choice: the cat notice as above (approved copy), and "Say the rule" for the water (GEN-070): the tap that finds the water closed is told the rule it met. The water's cross, gone on 2026-12-05, came back on 2026-12-07 (owner, problem 120, "X on water too": the crosses of a taken row or column fall on the water as on any square); the tap still says the rule. *Why "go there" and not "are there"* (the approved copy): the square is refused, it is not a statement about where the cats are.
 
 ## Acceptance Criteria
 - [x] In a Cats case a tap on the water says the water rule and a tap on another blocked square "No cat can go there."; Detective and Christmas say "Nobody can stand there.", in English and Romanian (`test/screens/cat_notice_test.dart`, 2026-12-05)

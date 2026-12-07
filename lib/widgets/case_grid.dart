@@ -1255,12 +1255,10 @@ class _GridPainter extends CustomPainter {
         _cross(canvas, index);
       }
     }
-    // The water of a Cats case holds no cat (GEN-070), and has no cross:
-    // the rule line above the statements says so (owner, 2026-12-05,
-    // problem 97: "please do not show the X on the water, i mean we
-    // already give the hint"; until then its bare squares were crossed
-    // from the start). Neither the game's crosses nor the player's are
-    // ever put there ([CaseSession.crossedOut], [CaseSession.toggleNote]).
+    // The water of a Cats case holds no cat (GEN-070), and is crossed as
+    // any other square of a taken row or column, by the game and by the
+    // player ([CaseDef.takesCross]; owner, 2026-12-07, problem 120, "X on
+    // water too"; from 2026-12-05, problem 97, until then it had no cross).
 
     // Where the glass is, if it is: over the find of a solved board, else
     // over the last square while it pops in or out.

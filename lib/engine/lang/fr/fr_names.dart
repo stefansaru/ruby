@@ -587,9 +587,12 @@ const Map<String, FrArea> frAreas = <String, FrArea>{
   'Snowy Yard': FrArea('Cour', _f),
   'Toy Bench': FrArea('Fabrique', _f, 'à'),
   'Paint Room': FrArea("Salle d'art", _f),
-  'Wrapping Room': FrArea('Emballage', _m, 'à'),
+  // The room's whole name, not its work (owner, 2026-12-07, problem 123,
+  // every tab cut that way, in every language): "Emballage" and
+  // "Courrier" until then.
+  'Wrapping Room': FrArea("Salle d'emballage", _f),
   'Store Room': FrArea('Réserve', _f),
-  'Mail Room': FrArea('Courrier', _m, 'à'),
+  'Mail Room': FrArea('Salle du courrier', _f),
   'Break Room': FrArea('Coin pause', _m, 'à'),
   'Loading Bay': FrArea('Quai', _m, 'sur'),
   'Stalls': FrArea('Stalles', _fp),

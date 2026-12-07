@@ -708,7 +708,7 @@ solution A=1:6:9 B=1:2:1 C=1:5:5 D=1:8:3 E=1:7:10 F=1:10:8 G=1:4:6 H=1:3:7 I=1:9
 ''',
   '''
 case huge-011
-title The Unlucky Ruby in the Playground
+title The Unlucky Ruby in the Rose Garden
 setting park
 area A Rose Garden
 area B Pond
@@ -1660,7 +1660,7 @@ solution A=1:1:8 B=1:9:3 C=1:2:7 D=1:4:10 E=1:7:4 F=1:5:5 G=1:6:6 H=1:10:9 I=1:8
 ''',
   '''
 case huge-024
-title The Special Crown in the Dino Room
+title The Special Crown in the Gallery
 setting museum
 area A Gift Shop
 area B Gallery
@@ -4200,7 +4200,7 @@ solution A=1:4:7 B=1:5:11 C=1:8:5 D=1:3:1 E=1:7:2 F=1:11:3 G=1:1:4 H=1:9:6 I=1:1
 ''',
   '''
 case huge-057
-title The Moonlit Gold Coin in the Fire Ring
+title The Last Gold Coin in the Tents
 setting camp
 area A Tents
 area B Kitchen

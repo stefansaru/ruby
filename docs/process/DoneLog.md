@@ -1630,3 +1630,19 @@ Written into this log by the docs audit of 2026-12-06. Not seen on a phone (TODO
   changes no pack (GEN-033). Read by ChatGPT only, in three parts (the whole file timed
   out); about 148 of some 200 rows applied, the rest for the owner (TODO 265,
   `output/translation/ai/it_owner_list.md`).
+
+## Crosses on the water, the water link, the statue, whole tabs (2026-12-07, evening; problems 120 to 123)
+
+- The water of a Cats case takes the game's crosses of a taken row or column and the
+  player's, as any square (owner, problem 120, "X on water too"; `CaseDef.takesCross`,
+  GEN-070); still nobody stands there. Reverses problem 97 (2026-12-05).
+- The water word of the cats' water line is a `water:<area>` link: a tap lights only the
+  bare water, not a raft or a boat on it, and opens the area's card as before (problem
+  121; `waterLink`, `waterLinkOf`, `areaSquares`).
+- A cat can be on the statue (problem 122; `catCanBeOn`); people cannot. Packs made
+  again: 29 Cats cases changed; the books' cases made again (`--force`).
+- A tab is the room's whole name, in every language (problem 123; Romanian "Cameră de
+  somn" for "Somn", Spanish "Sala de siesta" for "Siesta", 27 tabs in packs and ten
+  Romanian ones in no pack; docs/features/Translation.md). 31 titles of the Detective and
+  Christmas packs named another area (GEN-033's 42 characters), the puzzles the same.
+  New test `test/lang/area_tags_test.dart`.

@@ -543,28 +543,31 @@ solution A=1:1:2 B=1:2:4 C=1:4:1 V=1:3:3
 ''',
   '''
 case cat-tutorial-021
-title The Hidden Mouse in the Plaza
+title The Hidden Mouse in the Terrace
 setting paris
-area A Plaza
-area B Bakery
-area C Kiosk Corner
-kind 1 block flower bed
-kind v block counter
+area A Terrace
+area B Kiosk Corner
+area C Plaza
+kind a block table
+kind h sit chair
 kind k block kiosk
-climb v k
+kind e sit statue
+climb a k
 grid Paris_Crossroads 4 4
-A.. A.. A.. Ck.
-A11 A11 A.. C..
-Bv2 A11 A.. B..
-Bv2 B.. B.. B..
+B.. B.. B.. B..
+Bk. B.. A.. A..
+C.. Ah. Aa. A..
+C.. C.. Ce. A..
 person A Anna f
 person B Ben m
 person C Cora f
-silent V Vicky f
+silent V Val m
+clue A is beside k
 clue A is row 2
-clue B is beside v
-clue C is on k
-solution A=1:2:3 B=1:4:2 C=1:1:4 V=1:3:1
+clue B is on e
+clue C is beside a
+extra C is row 3
+solution A=1:2:2 B=1:4:3 C=1:3:4 V=1:1:1
 ''',
   '''
 case cat-tutorial-022
@@ -1185,30 +1188,30 @@ solution A=1:1:4 B=1:4:1 C=1:3:3 V=1:2:2
 ''',
   '''
 case cat-tutorial-045
-title The Forgotten Toy Bird in the Plaza
+title The Forgotten Toy Bird in the Terrace
 setting paris
 area A Plaza
-area B Bistro
-area C Bookshop
-kind e block statue
-kind a block table
-kind h sit chair
-kind 2 block bookcase
-climb a 2
+area B Terrace
+area C Bakery
+kind z sit corner bench
+kind u block umbrella
+kind v block counter
+climb v
 grid Paris_Crossroads 4 4
-C.. C.. C.. C..
-C.. C21 C21 C..
-B.. A.. A.. Ae.
-Bh. Ba. A.. A..
+B.. Bu. C.. Cv2
+A.. A.. Az1 Cv2
+A.. Az1 Az1 C..
+A.. A.. C.. C..
 person A Adam m
 person B Bea f
-person C Carl m
-silent V Vanda f
-clue A is on 2
-clue A is col 2
-clue B is beside e
-clue C is beside h
-solution A=1:2:2 B=1:4:4 C=1:3:1 V=1:1:3
+person C Cora f
+silent V Vince m
+clue A is beside v
+clue B is in A
+clue B is row 4
+clue C is row 3
+clue C is beside z
+solution A=1:1:3 B=1:4:2 C=1:3:1 V=1:2:4
 ''',
   '''
 case cat-tutorial-046
@@ -1505,29 +1508,32 @@ solution A=1:4:4 B=1:2:3 C=1:3:1 V=1:1:2
 ''',
   '''
 case cat-tutorial-057
-title The Old Feather Toy in the Boulevard
+title The Old Feather Toy in the Bistro
 setting paris
-area A Boulevard
-area B Kiosk Corner
-area C Bakery
-kind t sit tree
+area A Kiosk Corner
+area B Plaza
+area C Bistro
 kind k block kiosk
-kind v block counter
-climb k v
+kind e sit statue
+kind a block table
+kind h sit chair
+climb k a
 grid Paris_Crossroads 4 4
-C.. Bk. B.. A..
-C.. B.. B.. A..
-C.. C.. A.. At.
-C.. Cv1 Cv1 A..
+A.. A.. Ch. C..
+Ak. A.. Ca. B..
+A.. A.. B.. Be.
+B.. B.. B.. B..
 person A Anna f
-person B Ben m
+person B Bea f
 person C Cora f
 silent V Victor m
-clue A is on v
-clue B is beside k
-clue B is row 2
-clue C is on t
-solution A=1:4:3 B=1:2:2 C=1:3:4 V=1:1:1
+clue A is in B
+clue B is beside e
+clue B is row 4
+clue C is row 1
+clue C is beside k
+extra A is col 3
+solution A=1:3:3 B=1:4:4 C=1:1:1 V=1:2:2
 ''',
   '''
 case cat-tutorial-058
@@ -2141,30 +2147,30 @@ solution A=1:4:2 B=1:2:1 C=1:1:4 V=1:3:3
 ''',
   '''
 case cat-tutorial-081
-title The Curious Mouse in the Boulevard
+title The Curious Mouse in the Plaza
 setting paris
-area A Bakery
+area A Bookshop
 area B Bistro
-area C Boulevard
-kind v block counter
-kind a block table
+area C Plaza
+kind 2 block bookcase
+kind y block long table
 kind h sit chair
-kind c sit car
-climb v a
+kind e sit statue
+climb 2 y
 grid Paris_Crossroads 4 4
-A.. Ba. Bh. B..
-Av1 B.. B.. Cc2
-Av1 A.. C.. Cc2
-A.. A.. C.. C..
-person A Adam m
-person B Bea f
-person C Cora f
-silent V Val m
-clue A is beside h
-clue A is col 3
-clue B is beside c
-clue C is on v
-solution A=1:2:3 B=1:4:4 C=1:3:1 V=1:1:2
+B.. B.. C.. Ce.
+B.. B.. C.. C..
+Bh. By2 A21 A21
+B.. By2 A.. A..
+person A Anna f
+person B Ben m
+person C Carl m
+silent V Vince m
+clue A is on h
+clue B is beside 2
+clue C is row 2
+clue C is beside e
+solution A=1:3:1 B=1:4:3 C=1:2:4 V=1:1:2
 ''',
   '''
 case cat-tutorial-082
@@ -2464,31 +2470,30 @@ solution A=1:1:3 B=1:2:1 C=1:4:2 V=1:3:4
 ''',
   '''
 case cat-tutorial-093
-title The Peculiar Fish in the Bistro
+title The Peculiar Fish in the Bookshop
 setting paris
-area A Kiosk Corner
-area B Plaza
-area C Bistro
-kind k block kiosk
-kind b sit bench
-kind a block table
-kind h sit chair
-climb k a
+area A Plaza
+area B Bookshop
+area C Bakery
+kind e sit statue
+kind d block bookshelf
+kind v block counter
+climb d v
 grid Paris_Crossroads 4 4
-Ch. C.. C.. B..
-Ca. C.. B.. B..
-Ak. C.. Bb. B..
-A.. A.. B.. Bb.
-person A Adam m
-person B Bea f
+C.. C.. Ae. A..
+Cv1 C.. A.. A..
+Cv1 C.. B.. A..
+C.. Bd. B.. B..
+person A Anna f
+person B Ben m
 person C Carl m
-silent V Val m
-clue A is in C
+silent V Victor m
 clue A is row 3
-clue B is beside b
-clue C is on a
-extra B is col 3
-solution A=1:3:2 B=1:4:3 C=1:2:1 V=1:1:4
+clue A is in B
+clue B is beside e
+clue C is beside v
+clue C is col 1
+solution A=1:3:3 B=1:1:4 C=1:4:1 V=1:2:2
 ''',
   '''
 case cat-tutorial-094
@@ -3350,32 +3355,36 @@ solution A=1:3:3 B=1:1:2 C=1:4:1 D=1:5:4 V=1:2:5
 case cat-easy-021
 title The Treasured Mouse in the Bookshop
 setting paris
-area A Plaza
-area B Bookshop
-area C Kiosk Corner
-area D Boulevard
-kind e block statue
+area A Bookshop
+area B Plaza
+area C Terrace
+area D Bistro
 kind d block bookshelf
-kind k block kiosk
-kind m sit bus
-climb d k
+kind f block fountain
+kind z sit corner bench
+kind a block table
+kind h sit chair
+kind y block long table
+climb d a y
 grid Paris_Crossroads 5 5
-D.. Dm1 D.. B.. B..
-D.. Dm1 Bd. B.. Ck.
-D.. Dm1 D.. C.. C..
-A.. A.. A.. C.. C..
-Ae. A.. A.. C.. C..
+D.. Dh. D.. B.. B..
+Dy2 Dy2 D.. C.. Bf.
+C.. Ca. Ch. Cz1 Cz1
+Ad. A.. C.. C.. Cz1
+Ad. A.. A.. C.. C..
 person A Anna f
 person B Bea f
 person C Cora f
 person D Dan m
-silent V Val m
-clue A is on m
-clue B is in C
-clue B is row 3
-clue C is beside e
-clue D is on k
-solution A=1:1:2 B=1:3:4 C=1:4:1 D=1:2:5 V=1:5:3
+silent V Vlad m
+clue A is beside y
+clue A is col 3
+clue B is on z
+clue C is corner
+clue C is in C
+clue D is on d
+extra B is row 3
+solution A=1:2:3 B=1:3:4 C=1:5:5 D=1:4:1 V=1:1:2
 ''',
   '''
 case cat-easy-022
@@ -3740,39 +3749,36 @@ solution A=1:2:3 B=1:5:2 C=1:4:1 D=1:3:5 V=1:1:4
 ''',
   '''
 case cat-easy-033
-title The Beloved Fish in the Bistro
+title The Beloved Fish in the Plaza
 setting paris
-area A Bookshop
-area B Bistro
-area C Bakery
-area D Plaza
-kind d block bookshelf
-kind j block service counter
+area A Terrace
+area B Plaza
+area C Bistro
+area D Kiosk Corner
+kind u block umbrella
+kind b sit bench
 kind a block table
 kind h sit chair
-kind v block counter
-kind e block statue
-climb d j a v
+kind k block kiosk
+kind o block hedge
+climb a k
 grid Paris_Crossroads 5 5
-A.. B.. B.. C.. D..
-A.. Bh. Ba. C.. De.
-A.. A.. A.. Cv2 C..
-Ad. A.. Aj1 Cv2 C..
-A.. A.. Aj1 A.. C..
-person A Adam m
+B.. B.. Bb. B.. D..
+B.. Ch. Ca. D.. Do1
+Au. C.. C.. Dk. Do1
+A.. C.. C.. D.. D..
+A.. C.. C.. D.. D..
+person A Anna f
 person B Bea f
-person C Cora f
+person C Carl m
 person D Dan m
-silent V Vera f
-clue A is in C
-clue B is on v
-clue B is row 4
-clue C is beside a
-clue D is beside j
-clue D is row 5
-extra A is beside v
-extra A is col 5
-solution A=1:3:5 B=1:4:4 C=1:1:3 D=1:5:2 V=1:2:1
+silent V Vanda f
+clue A is beside a
+clue B is on k
+clue C is in B
+clue D is beside u
+extra C is row 1
+solution A=1:2:2 B=1:3:4 C=1:1:3 D=1:4:1 V=1:5:5
 ''',
   '''
 case cat-easy-034
@@ -5530,43 +5536,42 @@ solution A=1:1:2 B=1:5:3 C=1:2:4 D=1:4:5 E=1:3:1 V=1:6:6
 ''',
   '''
 case cat-easy-081
-title The Unlucky Mouse in the Kiosk Corner
+title The Unlucky Mouse in the Plaza
 setting paris
-area A Kiosk Corner
-area B Bakery
-area C Boulevard
-area D Bistro
-area E Bookshop
+area A Boulevard
+area B Kiosk Corner
+area C Terrace
+area D Plaza
+area E Bistro
+kind t sit tree
 kind k block kiosk
-kind x block corner counter
-kind c sit car
-kind y block long table
+kind a block table
 kind h sit chair
-kind 2 block bookcase
-kind j block service counter
-climb k x y 2 j
+kind e sit statue
+kind z sit corner bench
+climb k a
 grid Paris_Crossroads 6 6
-E.. E.. E.. E.. B.. B..
-E.. E.. Ej5 Bx1 Bx1 B..
-E.. E.. Ej5 Bx1 B.. B..
-E24 A.. A.. A.. A.. C..
-E24 Ak. C.. C.. Cc2 Cc2
-D.. D.. Dh. Dy3 Dy3 C..
-person A Anna f
+Eh. Ea. D.. D.. D.. Dz1
+At. At. D.. D.. Dz1 Dz1
+A.. A.. D.. D.. D.. D..
+A.. Ch. De. B.. B.. D..
+C.. Ca. D.. B.. B.. B..
+C.. C.. C.. C.. C.. Bk.
+person A Adam m
 person B Ben m
 person C Carl m
-person D Dan m
+person D Dana f
 person E Eli m
-silent V Viola f
-clue A is in A
-clue A is col 4
-clue B is on h
-clue C is on 2
-clue D is on x
-clue E is in E
-clue E is row 1
-extra D is row 2
-solution A=1:4:4 B=1:6:3 C=1:5:1 D=1:2:5 E=1:1:2 V=1:3:6
+silent V Vera f
+clue A is on e
+clue B is in D
+clue C is on z
+clue C is col 5
+clue D is beside z
+clue E is beside h
+extra B is col 4
+extra D is row 3
+solution A=1:4:3 B=1:1:4 C=1:2:5 D=1:3:6 E=1:5:2 V=1:6:1
 ''',
   '''
 case cat-easy-082
@@ -6001,44 +6006,40 @@ solution A=1:1:6 B=1:3:2 C=1:6:5 D=1:4:3 E=1:5:4 V=1:2:1
 ''',
   '''
 case cat-easy-093
-title The Magic Fish in the Bookshop
+title The Magic Fish in the Bakery
 setting paris
 area A Bookshop
-area B Terrace
-area C Bakery
-area D Kiosk Corner
+area B Boulevard
+area C Kiosk Corner
+area D Bakery
 area E Plaza
-kind 2 block bookcase
-kind r sit armchair
-kind a block table
-kind h sit chair
-kind v block counter
+kind d block bookshelf
+kind t sit tree
 kind k block kiosk
-kind 1 block flower bed
-kind i block bin
-kind f block fountain
-climb 2 a v k
+kind v block counter
+kind e sit statue
+kind n sit long bench
+climb d k v
 grid Paris_Crossroads 6 6
-A.. A.. A.. D.. D.. D..
-A.. A21 E.. D.. Dk. D..
-A.. A21 Ef. D.. D13 D..
-Ar. A.. A.. D13 D13 Di.
-B.. B.. A.. C.. Cv2 D..
-Ba. Bh. C.. C.. Cv2 D..
+Bt. En2 E.. D.. D.. Ck.
+B.. En2 E.. D.. D.. C..
+B.. En2 E.. D.. C.. C..
+B.. E.. E.. Dv1 Dv1 D..
+Bt. E.. E.. A.. A.. A..
+E.. Ee. E.. A.. Ad. Ad.
 person A Adam m
-person B Ben m
+person B Bea f
 person C Cora f
 person D Dan m
 person E Eli m
-silent V Vicky f
-clue A is in A
-clue B is beside i
-clue C is in E
-clue D is beside r
-clue E is on v
-clue E is row 5
-extra A is row 1
-solution A=1:1:1 B=1:3:6 C=1:2:3 D=1:4:2 E=1:5:5 V=1:6:4
+silent V Viola f
+clue A is on v
+clue B is on k
+clue C is beside t
+clue D is beside e
+clue D is col 2
+clue E is beside v
+solution A=1:4:5 B=1:1:6 C=1:2:1 D=1:5:2 E=1:3:4 V=1:6:3
 ''',
   '''
 case cat-easy-094
@@ -6666,45 +6667,47 @@ solution A=1:3:5 B=1:1:1 C=1:6:2 D=1:5:3 E=1:2:4 V=1:4:6
 case cat-normal-009
 title The Magic Sardine Tin in the Plaza
 setting paris
-area A Bakery
-area B Boulevard
-area C Bistro
+area A Bookshop
+area B Bistro
+area C Plaza
 area D Terrace
-area E Plaza
-kind v block counter
-kind t sit tree
-kind o block hedge
-kind y block long table
+area E Boulevard
+kind d block bookshelf
+kind g sit rug
+kind a block table
 kind h sit chair
+kind f block fountain
 kind 0 block planter
-kind e block statue
-climb v y
+kind m sit bus
+climb d a
 grid Paris_Crossroads 6 6
-D.. Bo2 E.. E.. E.. E..
-D.. Bo2 B.. Ee. E.. E..
-D04 D04 B.. B.. B.. E..
-D.. B.. B.. Bt. B.. A..
-C.. C.. C.. Bt. Av1 A..
-Ch. Cy3 Cy3 B.. Av1 A..
-person A Adam m
-person B Ben m
+A.. A.. B.. B.. Bh. Ba.
+A.. A.. E.. Em2 B.. B..
+A.. Ag. E.. Em2 E.. B..
+Ad. A.. A.. Em2 E.. C..
+Ad. D.. D01 D.. E.. C..
+D.. D.. D01 D.. Cf. C..
+person A Anna f
+person B Bea f
 person C Cora f
 person D Dan m
-person E Eva f
-silent V Vanda f
-clue A with D
-clue B is on h
-clue C offset E -1 *
-clue C is beside t
-clue D is corner
-clue E is areacorner
-extra A is in E
-extra A is line col v
-extra C is line col e
-extra D is row 1
-extra E is row 4
-extra E is not border
-solution A=1:2:5 B=1:6:1 C=1:3:4 D=1:1:6 E=1:4:2 V=1:5:3
+person E Eli m
+silent V Victor m
+clue A dir C 1 -1
+clue B dir C -1 1
+clue B is line row h
+clue C is not in E
+clue D alone
+clue D is line col h
+clue E is in A
+clue E is line row g
+extra A is in D
+extra A is beside 0
+extra B is in B
+extra C is areacorner
+extra C is line row d
+extra D is in E
+solution A=1:6:2 B=1:1:4 C=1:4:3 D=1:5:5 E=1:3:1 V=1:2:6
 ''',
   '''
 case cat-normal-010
@@ -7191,42 +7194,44 @@ solution A=1:3:6 B=1:5:2 C=1:4:3 D=1:6:5 E=1:1:1 V=1:2:4
 case cat-normal-021
 title The Midnight Mouse in the Terrace
 setting paris
-area A Kiosk Corner
-area B Boulevard
-area C Plaza
-area D Bistro
-area E Terrace
-kind k block kiosk
-kind i block bin
-kind t sit tree
-kind n sit long bench
-kind e block statue
-kind a block table
+area A Bistro
+area B Terrace
+area C Boulevard
+area D Bakery
+area E Bookshop
+kind y block long table
 kind h sit chair
-climb k a
+kind a block table
+kind c sit car
+kind v block counter
+kind q sit basket
+kind 2 block bookcase
+climb y a v 2
 grid Paris_Crossroads 6 6
-C.. C.. C.. Ce. C.. Ak.
-Da. D.. E.. E.. A.. Ai.
-Dh. Eh. E.. A.. A.. Ai.
-B.. B.. B.. B.. A.. A..
-B.. B.. B.. Bt. A.. A..
-Bn1 Bn1 Bn1 B.. B.. B..
-person A Adam m
+Bh. Ba. E.. E24 E24 C..
+B.. A.. A.. E.. Cc2 Cc2
+B.. Ay1 Ay1 D.. D.. C..
+B.. Ah. Ah. D.. Dv3 Dv3
+B.. A.. A.. A.. A.. Dq.
+A.. A.. A.. A.. D.. D..
+person A Anna f
 person B Bea f
-person C Cora f
-person D Dan m
+person C Carl m
+person D Dana f
 person E Eli m
-silent V Vanda f
-clue A is on t
-clue B offset A * -1
-clue B is not on n
-clue C only beside i
-clue D is beside e
-clue E is line row a
-extra B is line row h
-extra C is border
-extra E is line col n
-solution A=1:5:4 B=1:3:3 C=1:4:6 D=1:1:5 E=1:2:2 V=1:6:1
+silent V Viola f
+clue A offset B * -2
+clue A is line row h
+clue B dir A 1 1
+clue C is beside q
+clue D is line row c
+clue E is on 2
+clue E is col 4
+extra A is line row v
+extra B is line col h
+extra B only beside h
+extra D is beside y
+solution A=1:4:1 B=1:5:3 C=1:6:6 D=1:2:2 E=1:1:4 V=1:3:5
 ''',
   '''
 case cat-normal-022
@@ -7727,43 +7732,44 @@ case cat-normal-033
 title The Starlit Fish in the Bistro
 setting paris
 area A Terrace
-area B Boulevard
-area C Bistro
-area D Plaza
-area E Kiosk Corner
-kind u block umbrella
-kind t sit tree
-kind o block hedge
-kind l block lamp
-kind y block long table
+area B Kiosk Corner
+area C Bakery
+area D Bistro
+area E Bookshop
 kind h sit chair
-kind f block fountain
 kind k block kiosk
-climb y k
+kind b sit bench
+kind v block counter
+kind a block table
+kind y block long table
+kind p block plant
+kind d block bookshelf
+climb k v a y d
 grid Paris_Crossroads 6 6
-D.. Au. A.. A.. A.. A..
-D.. D.. Au. A.. A.. A..
-Df. D.. Bo1 E.. E.. E..
-B.. B.. Bo1 B.. E.. Ek.
-B.. B.. B.. Bl. C.. Ch.
-B.. B.. Bt. B.. Cy2 Cy2
-person A Anna f
+D.. D.. Cv1 Cv1 C.. C..
+D.. D.. C.. C.. C.. Ch.
+Ah. D.. D.. Ed. E.. Ca.
+A.. D.. Dp. Dh. B.. B..
+A.. D.. Dy2 Dy2 B.. B..
+B.. B.. B.. Bk. B.. Bb.
+person A Adam m
 person B Ben m
-person C Carl m
+person C Cora f
 person D Dan m
 person E Eva f
-silent V Val m
-clue A is row 2
-clue B dir D -1 1
-clue B is line row f
-clue C only beside u
-clue D is col 5
-clue E is corner
-extra A is areacorner
-extra B is line col y
-extra D is in C
-extra E is row 6
-solution A=1:2:2 B=1:3:6 C=1:1:3 D=1:5:5 E=1:6:1 V=1:4:4
+silent V Vanda f
+clue A is col 6
+clue A is not beside h
+clue B dir E -1 0
+clue B only beside y
+clue C is in A
+clue D is on d
+clue E is line col v
+extra A is line col b
+extra C is line col h
+extra E is line col p
+extra E is line col y
+solution A=1:2:6 B=1:5:2 C=1:4:1 D=1:3:4 E=1:6:3 V=1:1:5
 ''',
   '''
 case cat-normal-034
@@ -8808,54 +8814,50 @@ solution A=1:4:2 B=1:7:6 C=1:5:3 D=1:2:5 E=1:1:7 F=1:3:1 V=1:6:4
 ''',
   '''
 case cat-normal-057
-title The Last Feather Toy in the Boulevard
+title The Last Feather Toy in the Kiosk Corner
 setting paris
-area A Plaza
-area B Boulevard
-area C Kiosk Corner
+area A Boulevard
+area B Plaza
+area C Bakery
 area D Terrace
-area E Bistro
+area E Kiosk Corner
 area F Bookshop
-kind b sit bench
 kind t sit tree
-kind k block kiosk
-kind o block hedge
+kind z sit corner bench
+kind b sit bench
+kind v block counter
+kind q sit basket
 kind h sit chair
-kind a block table
-kind 2 block bookcase
-kind r sit armchair
-climb k a 2
+kind k block kiosk
+kind i block bin
+kind d block bookshelf
+climb v k d
 grid Paris_Crossroads 7 7
-D.. Dh. A.. A.. E.. Eh. Ea.
-Bt. B.. Ab. A.. E.. E.. F..
-B.. C.. C.. C.. E.. E.. Fr.
-Bt. Ck. C.. C.. Co1 F.. F..
-B.. B.. Co2 C.. Co1 F.. F23
-B.. C.. Co2 C.. F.. F.. F23
-C.. C.. C.. C.. F.. F.. F..
-open Paris_Crossroads 3 6 E door
-open Paris_Crossroads 3 4 E door
-person A Anna f
+Cq. C.. A.. At. E.. E.. E..
+C.. C.. Fd. F.. F.. E.. E..
+C.. C.. B.. B.. B.. E.. E..
+C.. Cq. B.. B.. Bb. B.. E..
+Cv2 Cv2 B.. B.. Bz1 Bz1 Ek.
+C.. D.. D.. B.. B.. Bz1 Ei.
+C.. D.. Dh. D.. B.. Bb. Ei.
+person A Adam m
 person B Ben m
-person C Carl m
+person C Cora f
 person D Dan m
 person E Eva f
-person F Finn m
-silent V Vera f
-clue A only beside t
-clue B offset E * -1
-clue B is front door
-clue C is on k
-clue D is line row b
-clue E dir F 1 1
-clue F is in E
-extra A is col 1
-extra B is areacorner
-extra D is not border
-extra E is line col a
-extra E is on 2
-extra F is line row h
-solution A=1:5:1 B=1:3:6 C=1:4:2 D=1:2:4 E=1:6:7 F=1:1:5 V=1:7:3
+person F Faye f
+silent V Vanda f
+clue A only on q
+clue B with F
+clue C is beside z
+clue D is on h
+clue E is beside d
+clue F only beside k
+extra B is in E
+extra B is line col z
+extra C is not border
+extra C is line row z
+solution A=1:1:1 B=1:3:6 C=1:6:5 D=1:7:3 E=1:2:4 F=1:4:7 V=1:5:2
 ''',
   '''
 case cat-normal-058
@@ -9420,50 +9422,54 @@ solution A=1:1:5 B=1:2:1 C=1:3:2 D=1:6:7 E=1:7:4 F=1:5:3 V=1:4:6
 case cat-normal-069
 title The Shiny Sardine Tin in the Bistro
 setting paris
-area A Terrace
-area B Plaza
-area C Boulevard
-area D Bistro
-area E Bakery
-area F Kiosk Corner
-kind h sit chair
-kind e block statue
-kind c sit car
-kind t sit tree
+area A Bistro
+area B Bookshop
+area C Bakery
+area D Kiosk Corner
+area E Boulevard
+area F Plaza
 kind y block long table
-kind x block corner counter
+kind h sit chair
+kind d block bookshelf
+kind v block counter
+kind 5 block bread rack
 kind k block kiosk
-climb y x k
+kind c sit car
+kind f block fountain
+climb y d v k
 grid Paris_Crossroads 7 7
-A.. Ah. E.. C.. C.. C.. C..
-E.. A.. Ex3 C.. Cc1 C.. C..
-E.. Ex3 Ex3 Ct. Cc1 C.. C..
-E.. E.. F.. F.. F.. Ct. C..
-E.. E.. F.. Fk. F.. Dy2 D..
-B.. Be. B.. F.. D.. Dy2 D..
-B.. B.. B.. D.. D.. Dh. D..
+Ec4 Ec4 E.. E.. E.. D.. D..
+B.. B.. F.. Dk. D.. D.. D..
+B.. B.. F.. F.. F.. Ah. A..
+B.. B.. F.. Ff. F.. Ay1 Ay1
+B.. Bd. F.. C.. C.. C.. C..
+B.. B.. C.. C.. Cv3 Cv3 C..
+B.. Bd. Cv2 Cv2 C5. C.. C..
+open Paris_Crossroads 5 1 W window
 person A Anna f
-person B Bea f
+person B Ben m
 person C Cora f
-person D Dan m
-person E Eli m
+person D Dana f
+person E Eva f
 person F Finn m
-silent V Vlad m
-clue A offset E * -2
-clue A is beside k
-clue B dir C 1 0
-clue B only beside c
-clue C is not on x
-clue D is corner
-clue D is row 7
-clue E is line row h
-clue F only on y
-extra A is line row y
-extra B is row 3
-extra C is line col x
-extra C is areacorner
-extra E is col 7
-solution A=1:5:5 B=1:3:4 C=1:2:2 D=1:7:1 E=1:1:7 F=1:6:6 V=1:4:3
+silent V Vera f
+clue A is col 6
+clue B is line col v
+clue C offset B 1 *
+clue C is front window
+clue D is in D
+clue D is line col f
+clue E with D
+clue F only beside v
+extra A is not border
+extra A is line col y
+extra B is line col 5
+extra B is in F
+extra E is corner
+extra E is row 1
+extra F is line row v
+extra F is row 6
+solution A=1:3:6 B=1:4:5 C=1:5:1 D=1:2:4 E=1:1:7 F=1:6:3 V=1:7:2
 ''',
   '''
 case cat-normal-070
@@ -10036,50 +10042,53 @@ solution A=1:2:5 B=1:1:2 C=1:3:4 D=1:6:1 E=1:4:3 F=1:7:7 V=1:5:6
 ''',
   '''
 case cat-normal-081
-title The Brave Mouse in the Plaza
+title The Brave Mouse in the Terrace
 setting paris
 area A Plaza
-area B Bistro
-area C Bookshop
-area D Kiosk Corner
+area B Kiosk Corner
+area C Bakery
+area D Bookshop
 area E Boulevard
-area F Bakery
-kind f block fountain
+area F Terrace
+kind b sit bench
+kind k block kiosk
+kind o block hedge
+kind v block counter
+kind 2 block bookcase
+kind g sit rug
+kind c sit car
+kind l block lamp
 kind a block table
 kind h sit chair
-kind 2 block bookcase
-kind k block kiosk
-kind c sit car
-kind x block corner counter
-kind w block pastry case
-climb a 2 k x w
+climb k v 2 a
 grid Paris_Crossroads 7 7
-F.. F.. F.. F.. F.. Bh. B..
-F.. F.. F.. F.. F.. Ba. B..
-F.. Fw4 Fw4 F.. F.. D.. D..
-F.. F.. F.. Af. D.. D.. Dk.
-Fx3 Fx3 F.. A.. D.. D.. E..
-C.. Fx3 A.. A.. E.. E.. Ec2
-C21 C21 C.. C.. E.. E.. Ec2
+Cv2 Cv2 E.. E.. El. E.. D23
+C.. C.. E.. E.. E.. E.. D23
+Bk. C.. F.. F.. Ec4 Ec4 D..
+B.. B.. Fh. Dg. D.. D.. D..
+Bo1 Bo1 Fa. D.. D.. D.. D..
+B.. B.. B.. D.. Dg. A.. A..
+B.. B.. B.. A.. A.. Ab. Ab.
 person A Adam m
-person B Bea f
-person C Carl m
+person B Ben m
+person C Cora f
 person D Dana f
 person E Eva f
-person F Faye f
-silent V Vince m
-clue A only on a
-clue B is in A
-clue C is beside h
-clue D is in E
-clue E offset A 2 *
-clue E is col 1
-clue F is line row 2
-extra B is line col f
-extra D is not border
-extra E is in F
-extra F is in C
-solution A=1:2:6 B=1:5:4 C=1:1:7 D=1:6:5 E=1:4:1 F=1:7:3 V=1:3:2
+person F Finn m
+silent V Val m
+clue A only on c
+clue B is on 2
+clue C dir E -1 0
+clue D is beside a
+clue E with C
+clue E is line col k
+clue F is col 5
+clue F with A
+extra C is in B
+extra C is beside o
+extra E is line col v
+extra F is in E
+solution A=1:3:6 B=1:1:7 C=1:6:2 D=1:4:3 E=1:7:1 F=1:2:5 V=1:5:4
 ''',
   '''
 case cat-normal-082
@@ -10635,52 +10644,52 @@ solution A=1:3:4 B=1:6:3 C=1:5:1 D=1:4:5 E=1:7:2 F=1:1:6 V=1:2:7
 case cat-normal-093
 title The Lost Fish in the Bookshop
 setting paris
-area A Bistro
-area B Bookshop
-area C Boulevard
-area D Bakery
-area E Terrace
-area F Plaza
+area A Bakery
+area B Plaza
+area C Terrace
+area D Bookshop
+area E Bistro
+area F Kiosk Corner
+kind x block corner counter
+kind 1 block flower bed
+kind f block fountain
+kind e sit statue
 kind a block table
 kind h sit chair
-kind 2 block bookcase
-kind t sit tree
-kind v block counter
-kind 0 block planter
-kind u block umbrella
-kind b sit bench
-climb a 2 v
+kind d block bookshelf
+kind y block long table
+kind k block kiosk
+climb x a d y k
 grid Paris_Crossroads 7 7
-B.. D.. Dv2 Aa. Ah. A.. A..
-B.. B.. Dv2 D.. A.. A.. A..
-B.. B.. B21 B.. F.. C.. C..
-B.. B.. B21 F.. Fb. C.. Ct.
-E.. E.. E.. E.. E03 E03 C..
-E.. E.. E04 E04 E.. E.. C..
-E.. E.. E.. E.. E.. Eu. E..
+B.. B.. B.. B.. A.. A.. Ax1
+B.. B12 B12 B.. A.. Ax1 Ax1
+B.. B12 Be. B.. A.. A.. A..
+B.. Bf. B.. B.. Ca. C.. C..
+E.. Eh. Ey3 Ey3 Ch. Dd. D..
+E.. E.. F.. D.. D.. D.. D..
+E.. F.. Fk. F.. F.. D.. Dd.
 person A Adam m
 person B Bea f
 person C Cora f
 person D Dana f
 person E Eva f
 person F Finn m
-silent V Val m
-clue A offset E * 1
-clue B is row 3
-clue C dir E 0 -1
-clue C is line row h
-clue D is beside v
-clue E only beside 2
-clue F alone
-extra A is row 7
-extra A is line col 0
-extra B is not border
-extra B is line row 2
-extra C is line row v
-extra E is col 2
-extra F is row 5
-extra F is border
-solution A=1:7:3 B=1:3:5 C=1:1:1 D=1:2:4 E=1:4:2 F=1:5:7 V=1:6:6
+silent V Vicky f
+clue A is beside h
+clue B only beside k
+clue C dir F -1 -1
+clue D is in C
+clue E is in F
+clue F is on x
+clue F is col 7
+extra A is line row h
+extra B is line col 1
+extra C is line col h
+extra C is col 2
+extra D is beside a
+extra E is line row k
+extra E is areacorner
+solution A=1:5:1 B=1:6:3 C=1:1:2 D=1:4:6 E=1:7:5 F=1:2:7 V=1:3:4
 ''',
   '''
 case cat-normal-094
@@ -12083,55 +12092,51 @@ solution A=1:2:3 B=1:6:2 C=1:5:5 D=1:4:4 E=1:3:7 F=1:7:6 V=1:1:1
 case cat-hard-021
 title The Merry Mouse in the Kiosk Corner
 setting paris
-area A Kiosk Corner
-area B Bakery
-area C Plaza
-area D Terrace
+area A Terrace
+area B Kiosk Corner
+area C Bistro
+area D Bookshop
 area E Boulevard
-area F Bistro
+area F Plaza
+kind n sit long bench
 kind k block kiosk
-kind v block counter
-kind 1 block flower bed
-kind u block umbrella
-kind c sit car
+kind o block hedge
 kind a block table
 kind h sit chair
-kind y block long table
-kind p block plant
-climb k v a y
+kind 2 block bookcase
+kind g sit rug
+kind m sit bus
+kind e sit statue
+climb k a 2
 grid Paris_Crossroads 7 7
-A.. B.. Bv1 F.. D.. D.. Du.
-Ak. B.. Bv1 F.. F.. F.. F..
-C.. B.. F.. F.. Fh. F.. E..
-C.. C.. F.. Fy4 Fy4 E.. E..
-C.. C12 F.. Fa. Fh. F.. E..
-C12 C12 F.. Fp. F.. E.. Ec3
-C.. F.. F.. F.. Fp. F.. Ec3
-person A Adam m scarf
-person B Bea f glasses
-person C Cora f glasses
-person D Dan m
-person E Eva f
+A.. An1 B.. Bk. Bo2 F.. Fe.
+A.. An1 B.. B.. Bo2 B.. E..
+A.. An1 A.. B.. B.. E.. Em4
+A.. A.. B.. B.. B.. E.. Em4
+A.. A.. B.. D.. D23 D23 Em4
+A.. A.. D.. D.. D.. Dg. E..
+A.. A.. D.. C.. Ca. Ch. E..
+person A Anna f hat,scarf
+person B Ben m scarf
+person C Carl m hat
+person D Dan m glasses,scarf
+person E Eli m glasses,scarf
 person F Finn m
-silent V Viola f
-clue A others glasses 2
-clue B is in F
-clue C only beside h
-clue D is col 1
-clue E is in A|D
-clue F dir A 1 0
-clue F is line col u
-clue F is not on c
-clue * group glasses beside p
-extra A is in D|F
-extra A is not border
-extra B is line row p
-extra B is line col v
-extra C is beside p
-extra D is in C
-extra D is areacorner
-extra E is in C|D
-solution A=1:2:6 B=1:6:3 C=1:5:4 D=1:7:1 E=1:1:5 F=1:3:7 V=1:4:2
+silent V Victor m
+clue A is on e
+clue B only on a
+clue C with E
+clue C is beside k
+clue D offset C * -2
+clue D is line row g
+clue E offset F 1 *
+clue F is line row n
+extra D is in A|B
+extra E is line row m
+extra E is in B|F
+extra F is not border
+extra F is line col g
+solution A=1:1:7 B=1:7:5 C=1:2:4 D=1:6:2 E=1:4:3 F=1:3:6 V=1:5:1
 ''',
   '''
 case cat-hard-022
@@ -12756,59 +12761,61 @@ solution A=1:8:1 B=1:6:4 C=1:5:3 D=1:3:6 E=1:4:7 F=1:2:5 G=1:1:8 V=1:7:2
 case cat-hard-033
 title The Little Fish in the Bakery
 setting paris
-area A Plaza
+area A Bookshop
 area B Bistro
-area C Kiosk Corner
-area D Boulevard
-area E Terrace
-area F Bookshop
-area G Bakery
-kind b sit bench
-kind y block long table
+area C Terrace
+area D Plaza
+area E Bakery
+area F Boulevard
+area G Kiosk Corner
+kind d block bookshelf
+kind 6 block shop counter
+kind a block table
 kind h sit chair
+kind 0 block planter
+kind e sit statue
+kind v block counter
+kind t sit tree
 kind k block kiosk
 kind o block hedge
-kind m sit bus
-kind a block table
-kind d block bookshelf
-kind v block counter
-climb y k a d v
+kind i block bin
+climb d 6 a v k
 grid Paris_Crossroads 8 8
-C.. C.. C.. C.. C.. C.. C.. C..
-C.. C.. Ck. Co2 C.. Eh. Ea. C..
-C.. C.. C.. Co2 B.. B.. D.. D..
-B.. Bh. By1 By1 B.. B.. D.. D..
-F.. Fd. Fd. F.. Dm3 Dm3 Dm3 D..
-F.. F.. F.. G.. Gh. G.. G.. G..
-F.. A.. A.. A.. G.. G.. G.. G..
-F.. A.. Ab. G.. Gv4 Gv4 G.. G..
-person A Anna f glasses
-person B Bea f hat,glasses,scarf
+Ev5 C.. C.. Gi. G.. G.. G.. Gk.
+Ev5 C.. C.. C.. G.. G.. G.. Go6
+E.. C.. C04 C.. Ch. C03 G.. Go6
+E.. E.. C04 C.. C.. C03 B.. Bh.
+D.. E.. C.. C.. C.. Ch. C.. Ba.
+D.. D.. Ad. A.. A61 A61 C.. A..
+Ft. D.. A.. A.. A.. A.. A.. A..
+F.. De. A.. A.. A62 A62 A.. A..
+open Paris_Crossroads 6 2 N door
+person A Adam m hat
+person B Ben m hat,scarf
 person C Cora f hat,glasses
-person D Dana f
+person D Dana f hat
 person E Eli m hat,scarf
-person F Faye f glasses
-person G Gus m
-silent V Vlad m
-clue A only beside a
-clue B is row 7
-clue B is in C|F
-clue C offset A * 1
-clue D is not border
-clue D is line col h
-clue E is in G
-clue E is not beside h
-clue E is line col y
-clue F is in E|G
-clue G diag E
-clue G others any 1
-extra C is line row d
-extra C is in D|E
-extra D is in B|C
-extra F is line col m
-extra F is in A|G
-extra G is in A|D
-solution A=1:2:6 B=1:7:1 C=1:5:7 D=1:3:2 E=1:8:4 F=1:6:5 G=1:4:8 V=1:1:3
+person F Faye f hat
+person G Gus m glasses
+silent V Val m
+clue A is in C|G
+clue A is col 3
+clue B dir G -1 -1
+clue B is front door
+clue C is beside h
+clue D only beside o
+clue E is not beside v
+clue F only beside i
+clue G is areacorner
+extra A is beside 0
+extra C is in C|F
+extra C is line row 0
+extra D is line row o
+extra E is in D|E
+extra E is line col t
+extra G is in A|E
+extra G is in A|F
+solution A=1:5:3 B=1:6:2 C=1:3:4 D=1:2:7 E=1:4:1 F=1:1:5 G=1:8:8 V=1:7:6
 ''',
   '''
 case cat-hard-034
@@ -13482,7 +13489,7 @@ kind 4 block bread oven
 kind t sit tree
 kind 0 block planter
 kind u block umbrella
-kind e block statue
+kind e sit statue
 climb a v k d x
 grid Paris_Crossroads 8 8
 Cd. C.. E.. E.. B.. B.. A.. A..
@@ -13501,22 +13508,26 @@ person E Eli m hat,scarf
 person F Finn m glasses
 person G Gina f hat,glasses,scarf
 silent V Vera f
-clue A is col 4
-clue B only beside x
-clue C is beside 0
+clue A only beside v
+clue B offset D 3 *
+clue C dir A 1 0
+clue D is in B|F
 clue D is line col h
-clue E dir C 0 1
-clue F dir E -1 1
+clue E is line row v
 clue F with A
-clue F is line row k
-clue G is line row 4
-extra A is in A|D
-extra C is row 7
-extra C is line col 0
-extra D is in B|F
-extra E is in A|E
-extra E only beside h
-extra G is areacorner
+clue G offset B * 1
+clue * group hat not border
+extra A is areacorner
+extra B is in B|D
+extra B is in C|D
+extra C is line col a
+extra C is in D|F
+extra E is in A
+extra E is line row x
+extra F is in A|B
+extra F is in A|C
+extra G is in D|E
+extra G is line col x
 solution A=1:5:4 B=1:4:1 C=1:7:5 D=1:1:6 E=1:3:7 F=1:2:8 G=1:6:2 V=1:8:3
 ''',
   '''
@@ -14160,59 +14171,58 @@ solution A=2:1:4 B=2:4:1 C=1:2:3 D=1:3:1 E=2:3:3 F=1:4:4 G=1:1:2 V=2:2:2
 ''',
   '''
 case cat-hard-057
-title The Tiny Feather Toy in the Plaza
+title The Tiny Feather Toy in the Bookshop
 setting paris
-area A Boulevard
-area B Bookshop
+area A Plaza
+area B Terrace
 area C Kiosk Corner
-area D Plaza
-area E Bakery
-area F Bistro
-kind c sit car
-kind 2 block bookcase
+area D Bistro
+area E Bookshop
+area F Bakery
+kind f block fountain
+kind u block umbrella
 kind k block kiosk
-kind e block statue
-kind v block counter
-kind y block long table
+kind a block table
 kind h sit chair
-climb 2 k v y
+kind d block bookshelf
+kind x block corner counter
+climb k a d x
 grid Left_Bank 4 4
-A.. A.. A.. A..
-A.. A.. B22 Ck.
-Ac1 B.. B22 C..
-Ac1 B.. B.. B..
+B.. A.. A.. A..
+Bu. A.. A.. Af.
+C.. C.. C.. C..
+Ck. C.. C.. C..
 grid Right_Bank 4 4
-D.. De. F.. Fh.
-F.. F.. Fy4 Fy4
-F.. F.. E.. E..
-E.. Ev3 Ev3 E..
+D.. D.. F.. F..
+Dh. F.. F.. Fx1
+Da. F.. Fx1 Fx1
+E.. Ed. E.. E..
 person A Anna f
-person B Bea f
-person C Carl m
-person D Dana f
-person E Eva f
+person B Ben m
+person C Cora f
+person D Dan m
+person E Eli m
 person F Faye f
 person G Gina f
 silent V Vlad m
-clue A offset G 2 *
-clue A dir E 1 -1
-clue B is beside k
-clue C is in A
-clue D is line row v
-clue E with G
-clue F is row 4
-clue G offset A * 1
-clue * count 1 on 2
-extra A is in F
-extra C is corner
-extra C is col 1
-extra E is in A|F
-extra E only on y
-extra F is in B
-extra F is areacorner
-extra G is in D|F
-extra G is col 3
-solution A=2:3:2 B=1:3:4 C=1:1:1 D=2:4:1 E=2:2:4 F=1:4:2 G=2:1:3 V=1:2:3
+clue A is line row u
+clue A offset C * -2
+clue B only on x
+clue B offset F * 2
+clue C is in C|D
+clue D notwith G
+clue E is beside a
+clue F with E
+clue G others any 1
+clue G is corner
+extra B is line row a
+extra C is in B|C
+extra C is line col f
+extra D is beside d
+extra F is grid Right_Bank
+extra F is in A|D
+extra G is in C|F
+solution A=1:2:2 B=2:3:4 C=1:3:4 D=2:4:3 E=2:2:1 F=2:1:2 G=1:4:1 V=1:1:3
 ''',
   '''
 case cat-hard-058
@@ -14821,49 +14831,49 @@ solution A=1:5:7 B=1:3:6 C=1:4:1 D=1:1:4 E=1:2:3 V=1:6:2
 case cat-hard-069
 title The Little Sardine Tin in the Bistro
 setting paris
-area A Bistro
-area B Kiosk Corner
-area C Boulevard
-area D Terrace
-area E Bookshop
-area F Bakery
-kind y block long table
-kind h sit chair
-kind k block kiosk
-kind c sit car
-kind a block table
-kind 2 block bookcase
-kind g sit rug
+area A Bakery
+area B Terrace
+area C Plaza
+area D Bookshop
+area E Bistro
+area F Boulevard
 kind v block counter
-climb y k a 2 v
+kind u block umbrella
+kind z sit corner bench
+kind d block bookshelf
+kind a block table
+kind h sit chair
+kind t sit tree
+kind o block hedge
+climb v d a
 grid Paris_Crossroads 6 8
-E.. B.. B.. B.. B.. Fv4 F.. F..
-E23 E.. B.. F.. F.. Fv4 F.. F..
-E23 E.. Bk. C.. C.. Cc2 Ay1 D..
-E.. E.. C.. C.. C.. Cc2 Ay1 Da.
-E.. E.. C.. C.. A.. A.. Ah. Dh.
-Eg. E.. C.. C.. A.. A.. A.. D..
-person A Adam m hat
-person B Bea f glasses,scarf
-person C Carl m
-person D Dana f hat
-person E Eli m hat,scarf
-silent V Val m
-clue A is on g
-clue A alone
-clue B offset A -2 *
+Cz2 Cz2 C.. A.. E.. E.. Eh. Ea.
+Cz2 C.. C.. A.. A.. D.. Ea. Eh.
+C.. C.. C.. Av1 Av1 Dd. E.. E..
+C.. C.. C.. A.. A.. F.. E.. E..
+B.. B.. Bu. A.. F.. F.. E.. E..
+B.. F.. Ft. F.. Fo3 Fo3 F.. F..
+person A Adam m scarf
+person B Ben m glasses
+person C Carl m hat
+person D Dan m
+person E Eva f
+silent V Viola f
+clue A offset D 3 *
+clue A is in A|D
 clue B is line col h
-clue C is col 7
-clue C is border
-clue D others m 0
-clue E diag A
-clue * count 1 on v
+clue C with B
+clue C dir A -1 0
+clue D is not beside v
+clue E is beside a
+clue * count 2 on z
+extra A is in A
 extra B is in D|F
+extra C is in A|F
 extra D is in A|C
-extra D is in A
-extra E is in B|C
-extra E is in C|F
-solution A=1:6:1 B=1:4:8 C=1:1:7 D=1:5:5 E=1:3:4 V=1:2:6
+extra D is in B|C
+extra E is col 7
+solution A=1:5:4 B=1:6:8 C=1:4:6 D=1:2:1 E=1:3:7 V=1:1:2
 ''',
   '''
 case cat-hard-070
@@ -16031,63 +16041,61 @@ solution A=1:3:1 B=1:1:2 C=1:6:8 D=1:2:6 E=1:4:3 F=1:5:5 G=1:7:4 V=1:8:7
 case cat-hard-093
 title The Treasured Fish in the Bakery
 setting paris
-area A Bistro
+area A Boulevard
 area B Kiosk Corner
-area C Terrace
-area D Boulevard
-area E Plaza
-area F Bookshop
-area G Bakery
-kind a block table
-kind h sit chair
-kind k block kiosk
+area C Bakery
+area D Terrace
+area E Bistro
+area F Plaza
+area G Bookshop
 kind m sit bus
-kind 1 block flower bed
-kind b sit bench
-kind d block bookshelf
+kind t sit tree
+kind k block kiosk
 kind v block counter
-kind 5 block bread rack
-climb a k d v
+kind h sit chair
+kind a block table
+kind 1 block flower bed
+kind f block fountain
+kind e sit statue
+kind d block bookshelf
+climb k v a d
 grid Paris_Crossroads 8 8
---- Aa. Ah. A.. A.. G5. G.. G..
-Bk. A.. A.. A.. A.. G5. G.. G..
-B.. B.. A.. A.. Fd. F.. Gv3 G..
-D.. Dm1 C.. E.. E.. E12 Gv3 G..
-D.. Dm1 Ch. E.. E12 E12 G.. G..
-D.. Dm1 E.. E.. Eb. E.. G.. G..
-D.. D.. E.. E.. E.. E.. E.. ---
-D.. D.. E.. E.. E.. E.. --- ---
-open Paris_Crossroads 2 5 E door
-open Paris_Crossroads 3 3 S door
-open Paris_Crossroads 3 6 E door
-open Paris_Crossroads 4 6 E door
+--- C.. C.. F.. F.. F.. F.. F..
+Bk. Cv2 Cv2 G.. Gd. F.. F.. Fe.
+B.. G.. G.. Gd. G.. F.. F.. Ff.
+B.. B.. G.. G.. F.. F.. F.. F..
+E.. E.. E.. G.. D.. D.. F13 F..
+Ea. E.. A.. At. D.. D.. F13 F13
+Eh. A.. A.. A.. D.. D.. Dh. F..
+--- A.. A.. Am1 Am1 Am1 A.. A..
 person A Adam m
 person B Bea f
-person C Cora f
+person C Carl m
 person D Dan m
-person E Eli m
+person E Eva f
 person F Finn m
 person G Gina f
-silent V Val m
-clue A is line row b
-clue B offset A * -1
-clue B is in G
-clue C is row 2
-clue D others f 1
-clue D is corner
-clue E is beside b
-clue F is in D
-clue G is front door
-clue G is in C|D
-extra A is in B|G
-extra B is row 3
-extra C is line row k
-extra C is in A
-extra D is line row h
-extra E is line col 1
-extra F only beside m
-extra F is line row m
-solution A=1:6:8 B=1:3:7 C=1:2:4 D=1:1:2 E=1:7:5 F=1:5:1 G=1:4:3 V=1:8:6
+silent V Viola f
+clue A with E
+clue A is on d
+clue B is not border
+clue C is row 7
+clue D is in A|B
+clue E is line row k
+clue F is in A|G
+clue F alonewith B
+clue G is in D|G
+extra B only beside t
+extra C is in D|F
+extra C is line row h
+extra D is in B|E
+extra D is line col a
+extra E is line col m
+extra E is in B|G
+extra F is in A|C
+extra G is in D|E
+extra G is col 6
+solution A=1:3:4 B=1:6:3 C=1:7:8 D=1:4:1 E=1:2:5 F=1:8:2 G=1:5:6 V=1:1:7
 ''',
   '''
 case cat-hard-094
@@ -17736,69 +17744,68 @@ solution A=1:1:1 B=1:7:5 C=1:8:8 D=1:3:3 E=1:5:6 F=1:4:2 G=1:2:7 V=1:6:4
 ''',
   '''
 case cat-expert-021
-title The Lost Mouse in the Kiosk Corner
+title The Lost Mouse in the Boulevard
 setting paris
 area A Plaza
-area B Terrace
-area C Boulevard
-area D Bookshop
-area E Kiosk Corner
-area F Bakery
-area G Bistro
-kind b sit bench
-kind u block umbrella
+area B Bookshop
+area C Kiosk Corner
+area D Bistro
+area E Terrace
+area F Boulevard
+area G Bakery
+kind e sit statue
+kind d block bookshelf
+kind j block service counter
+kind k block kiosk
 kind a block table
 kind h sit chair
-kind t sit tree
-kind 2 block bookcase
-kind d block bookshelf
-kind k block kiosk
+kind c sit car
 kind v block counter
-kind y block long table
-climb a 2 d k v y
+kind 4 block bread oven
+climb d j k a v
 grid Paris_Crossroads 8 8
-Ek. E.. B.. Ab. A.. A.. A.. F..
-E.. B.. B.. B.. Bu. A.. F.. Fv2
-B.. B.. Bh. Ba. G.. G.. F.. Fv2
-B.. B.. B.. B.. G.. Gy3 Gy3 F..
-D.. D.. D.. G.. G.. G.. Gh. G..
-D.. D.. Dd. G.. G.. G.. G.. G..
-D.. D21 D21 D.. Ct. C.. Gv4 Gv4
-D.. D.. D.. D.. C.. C.. C.. Ct.
+F.. F.. E.. Eh. B.. B.. B.. B..
+F.. Fc2 E.. E.. Bj1 Bj1 B.. B..
+F.. Fc2 F.. E.. E.. B.. B.. Bd.
+A.. C.. F.. E.. E.. B.. B.. B..
+A.. C.. Eh. E.. C.. Gv3 G.. G..
+A.. C.. C.. C.. Ck. Gv3 G4. G..
+A.. A.. D.. D.. D.. D.. G.. G..
+A.. Ae. Da. Dh. D.. D.. Dh. Da.
+open Paris_Crossroads 1 5 W door
 open Paris_Crossroads 4 8 S door
-open Paris_Crossroads 4 1 S door
-open Paris_Crossroads 7 4 N door
-open Paris_Crossroads 8 1 S window
-person A Adam m
-person B Bea f glasses
-person C Carl m hat
-person D Dan m scarf
-person E Eva f hat,glasses
-person F Faye f
-person G Gus m
-silent V Viola f
-clue A is in A|F
-clue B is not on b
-clue C dist E 6
-clue D offset B * 3
-clue D only beside t
-clue E is sees h
-clue E is border
-clue F dist D 6
-clue F is in F|G
-clue F others f 1
-clue G is not beside d
-clue G is row 5
-clue G is in D|E
-extra A is beside v
-extra A is line col t
-extra B is not border
-extra B is in C|G
-extra C is not sees y
-extra C is not sees k
-extra D is line col y
-extra E is in B|E
-solution A=1:1:8 B=1:6:4 C=1:2:6 D=1:8:7 E=1:3:1 F=1:4:5 G=1:5:2 V=1:7:3
+open Paris_Crossroads 5 5 E door
+open Paris_Crossroads 8 2 E door
+open Paris_Crossroads 3 8 E window
+open Paris_Crossroads 8 7 S window
+person A Adam m scarf
+person B Bea f
+person C Carl m hat,scarf
+person D Dana f hat
+person E Eli m
+person F Faye f hat
+person G Gus m hat
+silent V Vera f
+clue A is in B|G
+clue A others any 1
+clue A is areacorner
+clue B is in A
+clue B dir F 1 1
+clue C is on j
+clue D is col 8
+clue D is line row h
+clue E is line row c
+clue F is line row v
+clue G is sees a
+extra B is sees e
+extra D is line col a
+extra E is line col h
+extra E is in D|E
+extra F is not sees v
+extra F is in A|E
+extra G is in B|D
+extra G is on h
+solution A=1:4:6 B=1:7:2 C=1:2:5 D=1:5:8 E=1:3:4 F=1:6:1 G=1:8:7 V=1:1:3
 ''',
   '''
 case cat-expert-022
@@ -18474,67 +18481,70 @@ solution A=1:4:1 B=1:3:6 C=1:5:2 D=1:2:5 E=1:6:4 F=1:8:3 G=1:1:8 V=1:7:7
 case cat-expert-033
 title The Wonderful Fish in the Plaza
 setting paris
-area A Bakery
-area B Boulevard
-area C Terrace
-area D Plaza
-area E Bistro
-area F Bookshop
-area G Kiosk Corner
-kind v block counter
-kind c sit car
-kind t sit tree
-kind z sit corner bench
-kind u block umbrella
-kind b sit bench
-kind y block long table
+area A Bistro
+area B Bookshop
+area C Plaza
+area D Bakery
+area E Terrace
+area F Kiosk Corner
+area G Boulevard
+kind a block table
 kind h sit chair
 kind d block bookshelf
+kind b sit bench
+kind v block counter
+kind z sit corner bench
 kind k block kiosk
-climb v y d k
+kind 1 block flower bed
+kind i block bin
+kind o block hedge
+kind t sit tree
+climb a d v k
 grid Paris_Crossroads 8 8
-E.. E.. Eh. E.. E.. Db. G.. G..
-E.. Ey5 Ey5 E.. E.. D.. G.. Gk.
-E.. E.. Eh. E.. E.. D.. G.. Gb.
-C.. E.. Ey4 Ey4 E.. G.. Gb. G..
-Cu. C.. C.. C.. C.. G.. Fd. F..
-C.. C.. B.. B.. B.. A.. A.. Av1
-Cu. Cz3 C.. B.. Bt. Bc2 B.. Av1
-Cz3 Cz3 C.. C.. B.. Bc2 B.. B..
-open Paris_Crossroads 1 6 W door
-open Paris_Crossroads 4 1 E door
-open Paris_Crossroads 6 6 N door
-open Paris_Crossroads 6 6 W door
-open Paris_Crossroads 1 1 N window
-person A Anna f hat,glasses
-person B Ben m hat
-person C Cora f glasses
-person D Dan m
-person E Eva f hat
-person F Finn m scarf
-person G Gus m
+Aa. Ah. A.. A.. Aa. Ah. A.. A..
+Gt. G.. A.. D.. D.. D.. C.. Cb.
+E.. G.. G.. Dv1 Dv1 D.. C.. C..
+E.. Gt. G.. B.. F.. F.. F.. C..
+E.. E.. Ez2 Bd. F.. Fo4 Fk. C..
+E.. Ez2 Ez2 F.. F.. Fo4 F.. F..
+E.. F.. F.. F.. Fi. F.. F.. F13
+E.. F.. Fi. F.. F.. F.. F13 F13
+open Paris_Crossroads 2 3 W door
+open Paris_Crossroads 1 5 S door
+open Paris_Crossroads 2 7 W door
+open Paris_Crossroads 3 4 W door
+open Paris_Crossroads 3 5 S door
+open Paris_Crossroads 4 4 E door
+open Paris_Crossroads 1 5 N window
+person A Adam m glasses
+person B Ben m hat,glasses
+person C Carl m hat,glasses
+person D Dan m glasses,scarf
+person E Eli m scarf
+person F Finn m
+person G Gina f
 silent V Vince m
-clue A dir F -1 1
-clue A is col 2
-clue B is not on v
-clue B is col 8
-clue C is in E|G
-clue C is border
-clue C others f 0
-clue D is sees u
-clue E is in D
-clue F offset G * -3
-clue G is line row b
-clue G is line col y
-extra A is in D|E
-extra B is in B|F
-extra D is not border
-extra D is not sees z
-extra E is sees b
-extra F is in B|C
-extra F is in C|D
-extra G is beside y
-solution A=1:4:2 B=1:8:8 C=1:1:7 D=1:5:3 E=1:2:6 F=1:6:1 G=1:3:4 V=1:7:5
+clue A dist F 4
+clue B is line col a
+clue C alone
+clue D offset E -3 *
+clue D is line col h
+clue E is not sees v
+clue F is line row d
+clue F is in A|C
+clue G only beside 1
+clue * count 1 on h
+extra A is line col i
+extra A is in F|G
+extra B is not sees z
+extra B is in E|F
+extra C is line col z
+extra C is not sees i
+extra D is not sees o
+extra E is row 6
+extra E is not sees k
+extra G is sees i
+solution A=1:4:5 B=1:8:1 C=1:1:2 D=1:3:6 E=1:6:3 F=1:5:8 G=1:7:7 V=1:2:4
 ''',
   '''
 case cat-expert-034
@@ -21325,7 +21335,7 @@ area F Bistro
 area G Terrace
 kind k block kiosk
 kind b sit bench
-kind e block statue
+kind e sit statue
 kind t sit tree
 kind v block counter
 kind h sit chair
@@ -21357,26 +21367,26 @@ person E Eva f
 person F Finn m
 person G Gina f
 silent V Viola f
-clue A is col 4
-clue B is in C|E
-clue B is line row q
-clue C is beside q
-clue D is in A|E
-clue E is not sees k
-clue E others f 0
-clue F is beside b
-clue G offset F -2 *
-clue G is line col t
-clue * count 1 on d
-extra A is not sees q
-extra A is not sees b
-extra B is not sees d
-extra D is not sees y
-extra D is line row h
-extra E is not sees 0
-extra F is not border
-extra G is not sees t
-solution A=1:4:4 B=1:8:5 C=1:7:1 D=1:5:7 E=1:2:6 F=1:3:2 G=1:1:8 V=1:6:3
+clue A is sees v
+clue B is on e
+clue C alonewith A
+clue D is not on h
+clue E only beside t
+clue F offset C -3 *
+clue F is in B|F
+clue F is line row b
+clue G offset F * 3
+clue G is beside d
+extra A is line row v
+extra A is col 2
+extra C is not sees e
+extra C is not sees y
+extra D is not sees h
+extra D is in A|B
+extra E is line row t
+extra E is row 7
+extra G is line row h
+solution A=1:8:2 B=1:2:1 C=1:6:4 D=1:1:5 E=1:7:7 F=1:3:3 G=1:5:6 V=1:4:8
 ''',
   '''
 case cat-expert-082
@@ -25970,83 +25980,78 @@ solution A=1:3:10 B=1:5:8 C=1:11:6 D=1:2:1 E=1:8:9 F=1:6:3 G=1:4:11 H=1:9:5 I=1:
 case cat-huge-045
 title The Last Toy Bird in the Kiosk Corner
 setting paris
-area A Bakery
-area B Kiosk Corner
-area C Terrace
-area D Plaza
-area E Bistro
-area F Bookshop
-area G Boulevard
-kind v block counter
-kind 5 block bread rack
-kind k block kiosk
-kind o block hedge
-kind n sit long bench
-kind z sit corner bench
+area A Boulevard
+area B Bistro
+area C Plaza
+area D Bakery
+area E Bookshop
+area F Kiosk Corner
+area G Terrace
+kind c sit car
+kind l block lamp
 kind a block table
 kind h sit chair
-kind e block statue
+kind 1 block flower bed
+kind v block counter
 kind d block bookshelf
-kind 2 block bookcase
-kind r sit armchair
 kind 6 block shop counter
-kind m sit bus
-kind t sit tree
-climb v k a d 2 6
+kind j block service counter
+kind r sit armchair
+kind k block kiosk
+kind o block hedge
+climb a v d 6 j k
 grid Paris_Crossroads 11 11
-A.. A5. A.. Av1 Av1 A.. B.. B.. B.. C.. C..
-A.. A.. D.. D.. D.. D.. B.. Bk. C.. C.. C..
-A.. A.. D.. D.. B.. B.. B.. B.. C.. Ch. C..
-D.. D.. De. B.. B.. Bo2 G.. G.. C.. Ca. C..
-B.. B.. B.. B.. Bo2 Bo2 G.. G.. G.. Cz4 Cz4
-B.. Bn3 B.. B.. B.. Ea. Gm9 Gm9 Gm9 Cz4 C..
-B.. Bn3 B.. B.. F.. Eh. F.. G.. G.. G.. Gt.
-B.. Bn3 F.. Fd. F.. F.. F.. Fd. F.. F.. G..
-F.. F.. F.. F.. F.. F.. F68 Fr. F.. F.. F..
-F.. Fr. F.. F.. F.. F.. F68 F25 F25 F.. F26
-F.. F67 F67 F.. F.. F.. F.. F.. F.. F.. F26
-person A Anna f hat,glasses,scarf
+E.. E.. E.. E.. E.. Er. E.. A.. A.. A.. A..
+E.. Ed. E64 E64 E.. E.. E.. A.. A.. A.. A..
+Ed. Er. E.. E.. E.. E.. E.. A.. A.. A.. Al.
+E.. E.. E.. E.. E.. E.. E.. A.. Ac1 Al. A..
+E.. E.. E.. E.. E.. Ej5 E.. A.. Ac1 A.. A..
+C.. C.. C.. E66 E66 Ej5 E.. Dv3 Dv3 F.. F..
+Ba. C12 C12 C.. E.. E.. E.. E.. D.. D.. F..
+Bh. B.. C12 C.. C.. E.. E.. F.. F.. F.. F..
+B.. Ba. Bh. G.. G.. E.. E.. F.. F.. Fo8 Fo8
+B.. Gh. G.. G.. G.. G.. G.. F.. Fk. F.. F..
+B.. Ga. G.. G.. Gh. Ga. G.. G.. F.. Fo7 Fo7
+person A Adam m hat,glasses
 person B Ben m
-person C Cora f glasses
-person D Dana f
-person E Eli m glasses
-person F Finn m glasses
-person G Gina f
-person H Hugo m glasses
-person I Ida f
-person J Jade f glasses,scarf
-silent V Vince m
-clue A is line row z
-clue B is line row n
-clue C only beside d
-clue D dir H -1 0
-clue E dist I 8
-clue E is in D|G
-clue F is on 2
-clue G is in D
-clue G is col 1
-clue H is col 4
-clue I with B
-clue I only beside n
-clue J dir H 0 1
-clue * more A E
-extra A is not sees z
-extra A is in E|G
-extra B is line row a
-extra B is line row m
-extra C is line col m
-extra C is sees 6
-extra D is in A
-extra D is sees 5
-extra E is in A|D
-extra F is line row r
+person C Cora f
+person D Dana f glasses
+person E Eva f
+person F Finn m hat
+person G Gus m
+person H Hugo m
+person I Ivan m hat,scarf
+person J Jack m hat,scarf
+silent V Vicky f
+clue A offset J -2 *
+clue A is col 5
+clue B is line row c
+clue C is line col h
+clue C is row 6
+clue D is row 8
+clue D is border
+clue E is line row o
+clue E alone
+clue E is in B
+clue F is beside o
+clue G is on a
+clue H is beside j
+clue I is line row 6
+clue J is areacorner
+clue * count 0 on h
+extra A is not sees h
+extra B is not sees l
+extra B is in C|E
+extra C is beside 1
+extra F is beside k
 extra F is not border
-extra H is in A|F
-extra H is sees d
-extra I is line col 6
-extra J is not sees d
-extra J is sees h
-solution A=1:5:7 B=1:6:5 C=1:9:8 D=1:3:2 E=1:2:6 F=1:10:9 G=1:4:1 H=1:11:4 I=1:7:3 J=1:1:10 V=1:8:11
+extra G is line col 1
+extra H is line col j
+extra I is in E
+extra I is sees 6
+extra J is in A|E
+extra J is sees c
+solution A=1:3:5 B=1:4:4 C=1:6:3 D=1:8:11 E=1:9:1 F=1:10:10 G=1:11:2 H=1:7:6 I=1:2:7 J=1:5:8 V=1:1:9
 ''',
   '''
 case cat-huge-046
@@ -26936,80 +26941,86 @@ solution A=1:10:7 B=1:6:4 C=1:8:9 D=1:7:1 E=1:5:10 F=1:11:3 G=1:4:6 H=1:2:5 I=1:
 ''',
   '''
 case cat-huge-057
-title The Borrowed Feather Toy in the Kiosk Corner
+title The Borrowed Feather Toy in the Plaza
 setting paris
 area A Boulevard
-area B Kiosk Corner
+area B Bookshop
 area C Bistro
 area D Bakery
-area E Bookshop
-area F Terrace
-area G Plaza
+area E Terrace
+area F Plaza
+area G Kiosk Corner
+kind c sit car
 kind t sit tree
-kind k block kiosk
+kind l block lamp
+kind 2 block bookcase
 kind a block table
 kind h sit chair
 kind v block counter
-kind q sit basket
-kind 4 block bread oven
-kind 2 block bookcase
-kind r sit armchair
-kind 0 block planter
+kind e sit statue
+kind f block fountain
+kind b sit bench
 kind z sit corner bench
-climb k a v 2
+kind k block kiosk
+kind o block hedge
+climb 2 a v k
 grid Paris_Crossroads 11 11
-D.. D.. Dq. D.. Dv3 Dv3 F.. F.. G.. G.. G..
-D4. D.. D.. D.. D.. D.. F.. G.. G.. G.. Gz7
-D.. D.. Dq. D.. D.. D.. F.. G.. G.. Gz7 Gz7
-D.. D.. Dv2 Dv2 D.. F.. F.. E.. C.. C.. C..
-D.. D.. D.. D.. F.. F.. F.. E.. E.. C.. C..
-D.. D.. D.. F.. F06 F.. F.. E.. E.. C.. Cv1
-F.. F.. F.. F.. F06 Fh. Fh. E.. E.. C.. Cv1
-F.. F.. F.. F.. F.. F05 E.. E24 E.. C.. C..
-F.. F.. At. A.. A.. F05 Er. E24 C.. C.. C..
-A.. A.. A.. A.. A.. F.. E.. E.. E.. Ca. C..
-A.. A.. A.. At. A.. Bk. B.. B.. B.. Ch. C..
+D.. D.. Dv3 Dv3 D.. At. A.. Gk. G.. G.. Go6
+Da. D.. D.. Al. A.. A.. A.. G.. G.. G.. Go6
+Dh. D.. A.. A.. A.. A.. A.. A.. G.. Ca. Ch.
+A.. Ac1 Ac1 A.. A.. A.. A.. At. C.. C.. C..
+A.. B.. B22 A.. Al. E.. E.. E.. Eh. C.. C..
+B.. B.. B22 E.. Eh. Ea. E.. E.. Ea. C.. C..
+B.. F.. F.. F.. F.. F.. F.. F.. F.. Ca. Ch.
+B.. F.. F.. F.. F.. F.. Fb. F.. F.. F.. F..
+F.. F.. F.. F.. F.. F.. F.. F.. F.. Ff. F..
+F.. F.. F.. F.. Fz5 F.. F.. Fz4 F.. F.. F..
+F.. F.. Fb. F.. Fz5 Fz5 F.. Fz4 Fz4 F.. Fe.
+open Paris_Crossroads 3 11 N door
+open Paris_Crossroads 5 4 W door
+open Paris_Crossroads 6 10 W door
 open Paris_Crossroads 7 10 W door
-open Paris_Crossroads 10 11 E window
-person A Anna f
-person B Bea f scarf
-person C Cora f hat
-person D Dan m
-person E Eli m glasses,scarf
-person F Finn m glasses
-person G Gus m glasses
-person H Hugo m hat,glasses
-person I Ivan m glasses
-person J Jack m scarf
-silent V Victor m
-clue A is in B
-clue B is on a
-clue C dist I 10
-clue C is line col 0
-clue D is row 5
-clue E diag I
-clue E is line row h
-clue F dist B 12
-clue G is in B|E
-clue G with D
-clue G is areacorner
-clue H is col 2
-clue H is not sees v
-clue I is in A|G
-clue J is on z
-clue * count 1 on v
-extra A is sees k
-extra C is in D
-extra D is not sees 0
-extra D is in D|E
-extra E is not sees a
-extra F is in B|D
-extra F is not sees k
-extra H is in C|D
-extra I is in A|C
-extra I is line row 2
-extra J is row 3
-solution A=1:11:7 B=1:10:10 C=1:1:5 D=1:5:9 E=1:7:1 F=1:2:6 G=1:4:8 H=1:6:2 I=1:9:3 J=1:3:11 V=1:8:4
+open Paris_Crossroads 1 4 N window
+open Paris_Crossroads 8 1 W window
+person A Anna f hat,scarf
+person B Bea f hat
+person C Carl m hat,scarf
+person D Dan m hat
+person E Eli m hat,glasses,scarf
+person F Faye f glasses,scarf
+person G Gina f hat,scarf
+person H Hana f scarf
+person I Ida f hat,scarf
+person J Jade f
+silent V Val m
+clue A with D
+clue A is line row b
+clue A is line col h
+clue B only on b
+clue C is line col c
+clue D is not on z
+clue D is not beside z
+clue E only beside f
+clue F offset I -3 *
+clue G is col 10
+clue G is beside h
+clue H dir C -1 -1
+clue I is line col 2
+clue J with G
+clue J is sees a
+extra C is not sees 2
+extra C is in F
+extra D is in E|F
+extra E is not sees b
+extra E is line row f
+extra F is in D|G
+extra F is areacorner
+extra H is not sees l
+extra H is in A|D
+extra I is not sees c
+extra I is not sees a
+extra J is in A|C
+solution A=1:11:5 B=1:8:7 C=1:10:2 D=1:7:6 E=1:9:9 F=1:1:8 G=1:3:10 H=1:2:1 I=1:4:3 J=1:6:11 V=1:5:4
 ''',
   '''
 case cat-huge-058
@@ -27910,89 +27921,90 @@ solution A=1:10:11 B=1:8:4 C=1:6:1 D=1:1:5 E=1:5:10 F=1:11:2 G=1:7:8 H=1:4:12 I=
 case cat-huge-069
 title The Silver Sardine Tin in the Bistro
 setting paris
-area A Bakery
-area B Boulevard
-area C Bistro
-area D Terrace
-area E Plaza
-area F Bookshop
-area G Kiosk Corner
-kind v block counter
-kind 5 block bread rack
-kind w block pastry case
-kind m sit bus
-kind y block long table
+area A Bistro
+area B Bakery
+area C Terrace
+area D Bookshop
+area E Kiosk Corner
+area F Boulevard
+area G Plaza
+kind a block table
 kind h sit chair
-kind p block plant
-kind n sit long bench
-kind e block statue
+kind v block counter
+kind 4 block bread oven
+kind w block pastry case
 kind d block bookshelf
+kind 6 block shop counter
+kind g sit rug
 kind j block service counter
 kind k block kiosk
-kind b sit bench
+kind t sit tree
 kind o block hedge
-climb v w y d j k
+kind m sit bus
+kind b sit bench
+kind 1 block flower bed
+kind e sit statue
+climb a v w d 6 j k
 grid Paris_Crossroads 12 12
-E.. E.. E.. G.. G.. Gb. G.. Gk. G.. G.. G.. G..
-E.. E.. E.. E.. G.. G.. G.. G.. Gnb Gnb Gnb Goc
-En8 E.. E.. Ee. G.. G.. G.. G.. Gb. G.. Goc Goc
-En8 E.. E.. E.. C.. G.. G.. G.. G.. G.. G.. G..
-En8 F.. F.. F.. Cp. G.. G.. G.. G.. Gna Gna Gna
-F.. Fj9 Fj9 F.. C.. C.. C.. G.. G.. G.. G.. G..
-Fd. F.. C.. C.. Ch. Cy6 Cy6 A.. A.. G.. G.. G..
-F.. F.. C.. C.. C.. Cp. A.. A.. A.. Av1 Av1 A..
-F.. F.. C.. C.. C.. A.. A5. A.. A.. A.. A.. D..
-B.. F.. C.. C.. C.. A.. A.. Aw3 Aw3 A.. D.. Dn7
-B.. Bm5 Bm5 Bm5 A5. Av2 A.. A.. A.. D.. D.. Dn7
-B.. B.. B.. A.. A.. Av2 A.. Aw4 Aw4 D.. D.. Dn7
-open Paris_Crossroads 5 1 S door
-open Paris_Crossroads 11 9 E door
+F.. Fma Fma Fma D.. D.. Dd. G.. G.. Ge. G.. G..
+F.. F.. F.. Ft. Dg. D.. D.. D.. G.. G.. G.. Ek.
+F.. Fo9 Fo9 F.. F.. D.. D.. G.. G.. Gb. G.. E..
+F.. F.. F.. F.. F.. D65 D.. G.. G.. G1b G.. G..
+F.. F.. F.. Ft. F.. D65 D.. G.. G1b G1b G.. G..
+F.. F.. F.. Bv1 Bv1 D.. D.. Dd. D.. G.. G.. G..
+F.. F.. B.. B.. Bw3 D.. D.. Dj7 Dg. G.. G.. G..
+B.. B.. Bv2 B.. Bw3 B.. D.. Dj7 D.. G.. G.. G..
+Bh. B.. Bv2 B.. B.. B4. D.. D.. D.. Gb. C.. C..
+B.. B.. B.. B.. B.. D.. Dj8 Dj8 D66 D.. Ch. C..
+B.. B.. B.. B.. B4. D.. D.. D.. D66 A.. A.. C..
+B.. Bw4 Bw4 B.. D.. D.. D.. A.. Aa. Ah. A.. Ch.
+open Paris_Crossroads 2 8 E door
+open Paris_Crossroads 12 11 E door
+open Paris_Crossroads 12 6 S window
+open Paris_Crossroads 12 4 S window
 open Paris_Crossroads 12 8 S window
-person A Adam m glasses
-person B Ben m glasses
-person C Cora f hat,glasses,scarf
-person D Dana f hat
-person E Eva f glasses
-person F Finn m glasses
-person G Gus m hat,scarf
-person H Hugo m hat
-person I Ida f glasses
-person J Jade f glasses,scarf
-person K Karl m glasses
-silent V Viola f
-clue A others hat 2
-clue B with A
-clue B dist I 5
-clue B is areacorner
-clue C is line row h
-clue D is not sees 5
-clue E dist H 13
-clue E only beside e
-clue E is row 2
-clue F offset D -1 *
-clue F is border
-clue G is line col b
-clue G is row 4
-clue H alonewith D J
-clue I is line col p
-clue J is col 8
-clue K is in B|F
-clue * group scarf not border
-extra A is not sees p
-extra A is in G
-extra C is not sees j
-extra C is line row y
-extra D is not sees m
-extra D is not sees d
-extra F is not sees w
-extra H is sees w
-extra H is sees 5
-extra I is line row k
-extra J is not sees b
-extra J is in A|B
-extra K is in B|E
-extra K is line row v
-solution A=1:6:12 B=1:5:6 C=1:7:11 D=1:10:10 E=1:2:4 F=1:9:1 G=1:4:9 H=1:12:7 I=1:1:5 J=1:8:8 K=1:11:3 V=1:3:2
+person A Anna f glasses
+person B Bea f hat,scarf
+person C Cora f
+person D Dan m hat
+person E Eva f hat
+person F Faye f
+person G Gus m
+person H Hugo m scarf
+person I Ivan m glasses,scarf
+person J Jade f
+person K Kira f
+silent V Victor m
+clue A is on j
+clue B is front window
+clue C is col 11
+clue C is line row e
+clue D only beside j
+clue D is row 9
+clue E is line row t
+clue E is line col h
+clue F is sees b
+clue F others any 1
+clue G is beside m
+clue G only on t
+clue H offset I * -3
+clue H is on 6
+clue I is not beside j
+clue J dir K 1 -1
+clue J is line row 6
+clue K is not beside o
+clue * count 1 on v
+extra A is not sees 6
+extra B is not sees a
+extra E is in E|F
+extra F is line col 1
+extra H is line col a
+extra I is in C|E
+extra I is line row b
+extra J is line col m
+extra K is not sees j
+extra K is in A|F
+solution A=1:7:8 B=1:12:6 C=1:1:11 D=1:9:7 E=1:5:1 F=1:6:10 G=1:2:4 H=1:11:9 I=1:3:12 J=1:10:2 K=1:4:5 V=1:8:3
 ''',
   '''
 case cat-huge-070
@@ -29997,98 +30009,90 @@ solution A=1:1:9 B=1:12:1 C=1:10:5 D=1:2:4 E=1:7:6 F=1:6:7 G=1:9:3 H=1:4:10 I=1:
 ''',
   '''
 case cat-huge-093
-title The Secret Fish in the Bookshop
+title The Secret Fish in the Boulevard
 setting paris
-area A Plaza
+area A Boulevard
 area B Bookshop
-area C Bakery
-area D Bistro
+area C Plaza
+area D Bakery
 area E Kiosk Corner
-area F Terrace
-area G Boulevard
-kind 1 block flower bed
+area F Bistro
+area G Terrace
+kind m sit bus
+kind l block lamp
+kind n sit long bench
+kind t sit tree
+kind d block bookshelf
+kind 6 block shop counter
 kind f block fountain
-kind e block statue
-kind b sit bench
-kind 2 block bookcase
-kind g sit rug
 kind x block corner counter
-kind q sit basket
-kind a block table
-kind h sit chair
-kind y block long table
-kind p block plant
 kind k block kiosk
 kind o block hedge
-kind u block umbrella
-kind n sit long bench
+kind a block table
+kind h sit chair
 kind z sit corner bench
-kind t sit tree
-kind c sit car
-kind m sit bus
-climb 2 x a y k
+kind u block umbrella
+climb d 6 x k a
 grid Paris_Crossroads 12 12
-F.. F.. F.. F.. F.. F.. F.. G.. G.. G.. G.. G..
-Fz7 Fz7 F.. F.. Fu. F.. C.. G.. Gt. Gm9 Gm9 Gm9
-Fz7 Fn6 F.. F.. F.. F.. C.. G.. Gc8 G.. G.. G..
-F.. Fn6 F.. F.. F.. F.. C.. C.. Gc8 G.. G.. G..
-F.. Fn6 F.. F.. F.. Cq. C.. C.. G.. Gt. G.. G..
-Eo5 Eo5 Ek. Fu. C.. C.. C.. C.. C.. Cx3 G.. G..
-E.. E.. E.. D.. D.. C.. C.. C.. Cx3 Cx3 C.. C..
-E.. E.. E.. D.. D.. Ae. Ab. A.. A.. B.. B.. B22
-D.. D.. D.. D.. D.. A.. Af. A.. A.. B.. B.. B22
-D.. D.. Dh. Dy4 A.. A.. A.. A.. A.. A11 Bg. B..
-D.. D.. D.. Dy4 Dp. Dh. D.. D.. A11 A11 B.. B..
-D.. D.. D.. D.. D.. Da. D.. D.. A.. A.. A.. A..
-open Paris_Crossroads 6 5 W door
-open Paris_Crossroads 6 10 N door
-open Paris_Crossroads 9 2 N door
-open Paris_Crossroads 10 5 S door
-open Paris_Crossroads 8 11 N door
+Dx4 D.. D.. D.. D.. A.. A.. A.. A.. F.. F.. F..
+Dx4 Dx4 D.. D.. D.. An2 An2 An2 Fa. Fh. F.. F..
+D.. D.. Dx5 Dx5 A.. A.. A.. A.. B.. F.. F.. F..
+D.. D.. Dx5 At. A.. A.. A.. B63 B.. F.. F.. F..
+A.. D.. D.. A.. Al. A.. Al. B63 B.. F.. Fz8 Fz8
+A.. A.. A.. A.. A.. A.. A.. B.. F.. F.. F.. Fz8
+A.. A.. A.. A.. Am1 At. B.. B.. B.. F.. F.. F..
+A.. A.. A.. A.. Am1 Bd. B.. B.. Bd. F.. F.. F..
+A.. A.. A.. E.. Am1 B.. B.. B.. F.. F.. Fa. Fh.
+E.. E.. E.. E.. E.. F.. F.. F.. F.. F.. F.. F..
+E.. E.. Ek. E.. F.. F.. Fz7 Gu. G.. G.. F.. C..
+E.. E.. Eo6 Eo6 E.. Fz7 Fz7 C.. C.. Cf. C.. C..
+open Paris_Crossroads 2 6 W door
+open Paris_Crossroads 1 9 E door
+open Paris_Crossroads 7 9 E door
+open Paris_Crossroads 11 7 E door
 open Paris_Crossroads 7 12 E window
-person A Adam m hat,glasses
-person B Bea f hat,scarf
-person C Cora f hat,glasses,scarf
-person D Dan m
-person E Eva f hat,scarf
-person F Faye f
-person G Gus m hat,scarf
-person H Hana f scarf
-person I Ivan m hat,glasses,scarf
-person J Jade f hat
-person K Kira f hat
-silent V Val m
-clue A alone
-clue B only on m
-clue C is in A|E
-clue C is line col 2
-clue D is line row 2
-clue E is sees u
-clue E is not sees n
-clue F is sees x
-clue G is not beside z
-clue H is sees q
-clue I dist A 12
-clue I is beside g
-clue J dist D 2
-clue J is on b
-clue K is col 1
-clue * count 1 on z
-extra A is not sees c
-extra A is not sees u
-extra B is not border
-extra D is beside f
-extra D is sees e
-extra E is in F
-extra F is in C|F
-extra F is line row k
-extra G is in D|E
-extra G is in D
-extra H is not sees x
-extra I is line row 1
-extra K is in A|F
-extra K only beside n
-solution A=1:7:3 B=1:2:10 C=1:12:12 D=1:9:6 E=1:1:4 F=1:6:5 G=1:10:2 H=1:5:8 I=1:11:11 J=1:8:7 K=1:3:1 V=1:4:9
+person A Anna f scarf
+person B Ben m
+person C Cora f hat
+person D Dana f hat
+person E Eli m scarf
+person F Finn m
+person G Gus m hat
+person H Hana f hat,glasses,scarf
+person I Ivan m hat,scarf
+person J Jack m hat
+person K Kira f
+silent V Vanda f
+clue A is on 6
+clue B is sees m
+clue C is in D|G
+clue D is line row x
+clue E is in B|E
+clue E is not sees d
+clue F dir G 0 -1
+clue F is line row m
+clue G is in D|E
+clue G is front door
+clue H is col 9
+clue I dir J 0 -1
+clue I is row 5
+clue I is sees x
+clue J only on x
+clue K is beside k
+clue * count 0 on z
+extra B is not sees l
+extra B is not sees t
+extra C is not sees n
+extra C is in C|G
+extra D is in B|F
+extra D is in A|F
+extra E is not sees k
+extra F is in A|B
+extra H is in C|F
+extra H is not sees a
+extra J is areacorner
+extra K is not sees o
+solution A=1:4:8 B=1:7:6 C=1:11:10 D=1:1:12 E=1:9:7 F=1:8:1 G=1:2:5 H=1:12:9 I=1:5:2 J=1:3:4 K=1:10:3 V=1:6:11
 ''',
   '''
 case cat-huge-094

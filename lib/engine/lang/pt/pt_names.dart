@@ -441,11 +441,14 @@ const Map<String, N> brAreas = <String, N>{
   // (second opinion), 2026-12-06); the cabin keeps its "Quintal".
   'school_xmas|Snowy Yard': ('Pátio', 'm'),
   // Workshop
-  'Toy Bench': ('Montagem', 'f'),
+  // The room's whole name, not its work (owner, 2026-12-07, problem 123,
+  // every tab cut that way, in every language): "Montagem" and
+  // "Embrulhos" until then.
+  'Toy Bench': ('Oficina', 'f'),
   // ChatGPT + Gemini review, 2026-12-06 ("Art Room", 12 letters).
   'Paint Room': ('Sala de Arte', 'f'),
   // ChatGPT + Gemini review, 2026-12-06 (18 letters for a tab of about 12).
-  'Wrapping Room': ('Embrulhos', 'mp'),
+  'Wrapping Room': ('Sala dos Embrulhos', 'f'),
   'Store Room': ('Depósito', 'm'),
   'Mail Room': ('Sala das Cartas', 'f'),
   'Break Room': ('Sala de Descanso', 'f'),

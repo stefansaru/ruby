@@ -157,9 +157,17 @@ tappable", carried through on the afternoon of 2026-12-07):
   every object except the [[obj:block:clothes rack|clothes rack]]."
 - The cats' water line links its word for the water to the case's one closed area
   (`catsWaterLine` and `catsWaterWord` in base.dart; the word in each language's `_ui`
-  file: water, agua, eau, wody, água, apă): "Cats don't go in the [[area:1|water]]." With
+  file: water, agua, eau, wody, água, apă): "Cats don't go in the [[water:1|water]]." With
   no water, or more than one closed area (no setting has two), the plain rule. The tap on a
-  water square, and the menu's rules card, still say the plain `catsWaterRule`.
+  water square, and the menu's rules card, still say the plain `catsWaterRule`. The link
+  is a **water link** (`waterLink` in marks.dart, `waterLinkOf` in glossary.dart; owner,
+  2026-12-07, problem 121: "When you tap on the 'water' from 'cats dont go in water', we
+  should highlight only the water squares, not the raft squares"): `areaSquares` lights
+  only the squares of the closed area that hold no object, the water itself, not a raft,
+  a boat or a footbridge on it; `areaOfLink` gives its area, so the card is the area's
+  card, as before. *Why:* the word says the water, and the raft is where a cat may be.
+  From the afternoon of 2026-12-07 until that ruling it was an `area:` link and lit the
+  whole area.
 - Every area name in a statement links its area inside its bold: "He was [[in|in]] the
   **[[area:0|Barn]]**.", "Era [[in|în]] **[[area:0|dormitor]]**." Each language's one
   helper that says an area does it (`boldArea` in English and Polish, `inArea` in Spanish,

@@ -1129,7 +1129,7 @@ solution A=1:1:4 B=1:3:2 C=1:5:1 D=1:4:5 V=1:2:3
 ''',
   '''
 case easy-036
-title The Favourite Painting in the Dino Room
+title The Favourite Painting in the Hall
 setting museum
 area A Cafe
 area B Dino Room

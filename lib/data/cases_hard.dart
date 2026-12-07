@@ -5033,7 +5033,7 @@ solution A=1:1:7 B=1:3:6 C=1:5:1 D=1:4:4 E=1:8:8 F=1:6:3 G=1:7:2 V=1:2:5
 ''',
   '''
 case hard-096
-title The Curious Painting in the Dino Room
+title The Curious Painting in the Garden
 setting museum
 area A Cafe
 area B Gallery

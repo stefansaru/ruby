@@ -441,7 +441,10 @@ const Map<String, ItNoun> itAreas = <String, ItNoun>{
   'Field': ItNoun.m('Campo'),
   'Fir Forest': ItNoun.f('Abetaia'),
   // English "Fire Circle".
-  'Fire Ring': ItNoun.m('Cerchio'),
+  // The room's whole name (owner, 2026-12-07, problem 123, every tab cut
+  // that way, in every language): "Cerchio" and the Mail Room's "Posta"
+  // ("alla Posta") until then.
+  'Fire Ring': ItNoun.m('Cerchio del fuoco'),
   'First Class': ItNoun.f('1ª classe', bare: true),
   'Fishing Hut': ItNoun.m('Capanno'),
   'Flat 1': ItNoun.m('Appartamento 1'),
@@ -492,7 +495,7 @@ const Map<String, ItNoun> itAreas = <String, ItNoun>{
   'Lobby': ItNoun.m('Atrio'),
   'Lounge': ItNoun.m('Soggiorno'),
   'Luggage Car': ItNoun.m('Bagagliaio'),
-  'Mail Room': ItNoun.f('Posta', prep: 'a'),
+  'Mail Room': ItNoun.f('Sala della posta'),
   'Main Road': ItNoun.f('Strada maestra'),
   'Main Stage': ItNoun.m('Palco grande', prep: 'su'),
   'Market': ItNoun.m('Mercato', prep: 'a'),

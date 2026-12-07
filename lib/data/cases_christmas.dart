@@ -725,7 +725,7 @@ solution M=1:2:4 S=1:4:1 T=1:1:3 ?=1:3:2
 ''',
   '''
 case christmas-tutorial-027
-title The Hidden Toy Train in the Tack Room
+title The Hidden Toy Train in the Pine Wood
 setting stable
 lost toy_train
 area A Pine Wood
@@ -1360,7 +1360,7 @@ solution T=1:3:3 C=1:4:2 P=1:2:4 ?=1:1:1
 ''',
   '''
 case christmas-tutorial-050
-title The Forgotten Mitten in the Mail Room
+title The Forgotten Mitten in the Paint Room
 setting workshop
 lost mitten
 area A Toy Bench
@@ -1717,7 +1717,7 @@ solution N=1:3:1 T=1:1:4 B=1:4:2 ?=1:2:3
 ''',
   '''
 case christmas-tutorial-063
-title The Little Toy Train in the Tack Room
+title The Magic Toy Train in the Tack Room
 setting stable
 lost toy_train
 area A Frozen Pond
@@ -2016,7 +2016,7 @@ solution N=1:4:3 M=1:2:1 P=1:1:2 ?=1:3:4
 ''',
   '''
 case christmas-tutorial-074
-title The Tiny Present in the Wrapping Room
+title The Tiny Present in the Break Room
 setting workshop
 lost present
 area A Wrapping Room
@@ -2593,7 +2593,7 @@ solution M=1:4:3 S=1:3:1 G=1:2:4 ?=1:1:2
 ''',
   '''
 case christmas-tutorial-095
-title The Mysterious Mitten in the Playground
+title The Mysterious Mitten in the Snowy Lawn
 setting winterpark
 lost mitten
 area A Snowy Lawn
@@ -3063,7 +3063,7 @@ solution C=1:4:4 D=1:5:5 G=1:3:2 M=1:2:3 ?=1:1:1
 ''',
   '''
 case christmas-easy-010
-title The Peculiar Toy Drum in the Wrapping Room
+title The Peculiar Toy Drum in the Toy Bench
 setting workshop
 lost toy_drum
 area A Toy Bench
@@ -4403,7 +4403,7 @@ solution F=1:1:3 J=1:5:1 V=1:3:5 D=1:4:2 ?=1:2:4
 ''',
   '''
 case christmas-easy-049
-title The Beloved Sleigh Bell in the Carol Hall
+title The Beloved Sleigh Bell in the Snowy Park
 setting wintertown
 lost bell
 area A Snowy Park
@@ -5728,7 +5728,7 @@ solution P=1:5:1 N=1:2:3 C=1:1:6 B=1:3:5 D=1:4:4 ?=1:6:2
 ''',
   '''
 case christmas-easy-082
-title The Unlucky Toy Drum in the Break Room
+title The Unlucky Toy Drum in the Loading Bay
 setting workshop
 lost toy_drum
 area A Loading Bay
@@ -6726,7 +6726,7 @@ solution P=1:6:1 G=1:3:5 T=1:2:3 N=1:5:4 C=1:1:2 ?=1:4:6
 ''',
   '''
 case christmas-normal-006
-title The Magic Snow Globe in the Break Room
+title The Magic Snow Globe in the Loading Bay
 setting workshop
 lost snow_globe
 area A Paint Room
@@ -8369,7 +8369,7 @@ solution S=1:2:4 N=1:3:3 F=1:5:1 G=1:1:2 T=1:4:5 ?=1:6:6
 ''',
   '''
 case christmas-normal-043
-title The Starlit Stocking in the Tack Room
+title The Last Stocking in the Stalls
 setting stable
 lost stocking
 area A Frozen Pond
@@ -10145,7 +10145,7 @@ solution D=1:4:2 B=1:7:4 S=1:5:5 C=1:1:6 J=1:2:1 M=1:3:3 ?=1:6:7
 ''',
   '''
 case christmas-normal-078
-title The Shiny Candy Cane in the Break Room
+title The Shiny Candy Cane in the Loading Bay
 setting workshop
 lost candy_cane
 area A Wrapping Room
@@ -12036,7 +12036,7 @@ solution M=1:5:5 C=1:6:1 V=1:4:3 T=1:1:4 D=1:7:2 S=1:3:6 ?=1:2:7
 ''',
   '''
 case christmas-hard-014
-title The Lost Candy Cane in the Mail Room
+title The Lost Candy Cane in the Paint Room
 setting workshop
 lost candy_cane
 area A Mail Room
@@ -12682,7 +12682,7 @@ solution D=1:6:3 T=1:5:7 S=1:2:1 B=1:7:2 G=1:4:5 P=1:1:6 ?=1:3:4
 ''',
   '''
 case christmas-hard-026
-title The Sparkling Wreath in the Wrapping Room
+title The Sparkling Wreath in the Loading Bay
 setting workshop
 lost wreath
 area A Wrapping Room
@@ -13412,7 +13412,7 @@ solution J=1:5:6 V=1:7:8 S=1:3:5 B=1:1:2 F=1:2:1 M=1:6:3 G=1:4:7 ?=1:8:4
 ''',
   '''
 case christmas-hard-038
-title The Glittering Present in the Break Room
+title The Glittering Present in the Loading Bay
 setting workshop
 lost present
 area A Break Room
@@ -14889,7 +14889,7 @@ solution S=2:2:3 M=1:3:1 G=1:4:3 T=1:1:4 J=2:1:2 N=1:2:2 F=2:4:4 ?=2:3:1
 ''',
   '''
 case christmas-hard-063
-title The Borrowed Toy Train in the Tack Room
+title The Borrowed Toy Train in the Hay Loft
 setting stable
 lost toy_train
 area A Stalls
@@ -16795,7 +16795,7 @@ solution S=1:4:8 M=1:5:1 V=1:7:3 P=1:6:6 B=1:8:5 D=1:3:2 J=1:1:4 ?=1:2:7
 ''',
   '''
 case christmas-hard-098
-title The Little Stocking in the Wrapping Room
+title The Little Stocking in the Loading Bay
 setting workshop
 lost stocking
 area A Paint Room
@@ -18150,7 +18150,7 @@ solution S=1:3:5 P=1:1:2 J=1:4:3 G=1:7:4 N=1:6:7 T=1:8:8 M=1:5:1 ?=1:2:6
 ''',
   '''
 case christmas-expert-019
-title The Forgotten Toy Drum in the Playground
+title The Forgotten Toy Drum in the Sledge Hill
 setting winterpark
 lost toy_drum
 area A Snowy Lawn
@@ -20780,7 +20780,7 @@ solution M=1:5:6 D=1:3:2 F=1:6:1 C=1:2:5 B=1:1:4 S=1:4:7 ?=1:7:3
 ''',
   '''
 case christmas-expert-058
-title The Peculiar Sleigh Bell in the Break Room
+title The Precious Sleigh Bell in the Break Room
 setting workshop
 lost bell
 rule liar
@@ -20836,7 +20836,7 @@ solution B=1:4:7 M=1:6:3 J=1:7:5 G=1:1:2 T=1:2:6 S=1:5:4 ?=1:3:1
 ''',
   '''
 case christmas-expert-059
-title The Mysterious Mitten in the Tack Room
+title The Mysterious Mitten in the Paddock
 setting stable
 lost mitten
 rule liar
@@ -22633,7 +22633,7 @@ solution G=1:3:4 J=1:4:7 N=1:8:5 M=1:2:8 T=1:1:3 P=1:7:1 S=1:6:6 ?=1:5:2
 ''',
   '''
 case christmas-expert-091
-title The Treasured Toy Drum in the Playground
+title The Treasured Toy Drum in the Sledge Hill
 setting winterpark
 lost toy_drum
 rule notouch
@@ -23897,7 +23897,7 @@ solution F=1:10:10 S=1:1:7 B=1:9:9 D=1:2:2 J=1:8:4 M=1:6:6 T=1:7:1 V=1:3:3 C=1:5
 ''',
   '''
 case christmas-huge-009
-title The Favourite Toy Train in the Carol Hall
+title The Favourite Toy Train in the Clock Square
 setting wintertown
 lost toy_train
 area A Clock Square
@@ -25595,7 +25595,7 @@ solution T=1:10:4 J=1:6:2 P=1:4:7 C=1:2:6 B=1:5:5 D=1:1:1 F=1:3:3 G=1:8:9 N=1:9:
 ''',
   '''
 case christmas-huge-031
-title The Lucky Mitten in the Tack Room
+title The Lucky Mitten in the Hay Loft
 setting stable
 lost mitten
 area A Frozen Pond
@@ -29320,7 +29320,7 @@ solution G=1:4:12 J=1:1:5 D=1:6:7 M=1:12:10 B=1:7:8 F=1:3:9 T=1:10:3 V=1:5:1 N=1
 ''',
   '''
 case christmas-huge-075
-title The Enchanted Star in the Playground
+title The Enchanted Star in the Sledge Hill
 setting winterpark
 lost star
 area A Snowy Path
@@ -30646,7 +30646,7 @@ solution J=1:12:10 V=1:3:11 F=1:11:1 P=1:4:5 G=1:2:6 T=1:9:7 N=1:1:8 D=1:10:3 B=
 ''',
   '''
 case christmas-huge-090
-title The Moonlit Wreath in the Wrapping Room
+title The Moonlit Wreath in the Loading Bay
 setting workshop
 lost wreath
 area A Toy Bench

@@ -606,7 +606,7 @@ solution A=1:4:3 B=1:1:2 C=1:3:4 V=1:2:1
 ''',
   '''
 case tutorial-024
-title The Hidden Crown in the Dino Room
+title The Hidden Crown in the Garden
 setting museum
 area A Dino Room
 area B Garden
@@ -1463,7 +1463,7 @@ solution A=1:2:2 B=1:3:4 C=1:1:1 V=1:4:3
 ''',
   '''
 case tutorial-057
-title The Old Gold Coin in the Fire Ring
+title The Old Gold Coin in the Kitchen
 setting camp
 area A Fire Ring
 area B Tents

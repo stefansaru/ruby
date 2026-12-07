@@ -487,8 +487,8 @@ const Map<String, RoArea> roAreas = <String, RoArea>{
   'Rose Garden': RoArea('Grădină', 'în', 'grădină'),
   // museum
   'Gallery': RoArea('Galerie', 'în', 'galerie'),
-  'Dino Room': RoArea('Dinozauri', 'în', 'dinozauri', 'sala cu'),
-  'Gift Shop': RoArea('Suveniruri', 'în', 'suveniruri', 'magazinul de'),
+  'Dino Room': RoArea('Sală cu dinozauri', 'în', 'sala cu dinozauri'),
+  'Gift Shop': RoArea('Magazin de suveniruri', 'în', 'magazinul de suveniruri'),
   // cabin
   'Parlour': RoArea('Salon', 'în', 'salon'),
   'Pantry': RoArea('Cămară', 'în', 'cămară'),
@@ -501,10 +501,12 @@ const Map<String, RoArea> roAreas = <String, RoArea>{
   // the overlap with the "raft de jucării" allowed.
   'Toy Bench': RoArea('Atelier de jucării', 'în', 'atelier de jucării'),
   'Paint Room': RoArea('Vopsitorie', 'în', 'vopsitorie'),
-  'Wrapping Room': RoArea('Împachetare', 'la', 'împachetare'),
+  // The room's name, not its work (problem 123, 2026-12-07; "la
+  // împachetare" until then).
+  'Wrapping Room': RoArea('Cameră de împachetat', 'în', 'camera de împachetat'),
   'Store Room': RoArea('Magazie', 'în', 'magazie'),
-  'Mail Room': RoArea('Scrisori', 'în', 'scrisori', 'camera cu'),
-  'Break Room': RoArea('Odihnă', 'în', 'odihnă', 'camera de'),
+  'Mail Room': RoArea('Cameră cu scrisori', 'în', 'camera cu scrisori'),
+  'Break Room': RoArea('Cameră de odihnă', 'în', 'camera de odihnă'),
   'Loading Bay': RoArea('Rampă', 'pe', 'rampă'),
   // stable
   'Stalls': RoArea('Boxe', 'în', 'boxe'),
@@ -523,8 +525,8 @@ const Map<String, RoArea> roAreas = <String, RoArea>{
   'Inn': RoArea('Han', 'la', 'han'),
   // office
   'Open Office': RoArea('Birouri', 'la', 'birouri'),
-  'Meeting Room': RoArea('Ședințe', 'în', 'ședințe', 'sala de'),
-  'Server Room': RoArea('Servere', 'în', 'servere', 'camera cu'),
+  'Meeting Room': RoArea('Sală de ședințe', 'în', 'sala de ședințe'),
+  'Server Room': RoArea('Cameră cu servere', 'în', 'camera cu servere'),
   'Reception': RoArea('Recepție', 'la', 'recepție'),
   'Lounge': RoArea('Salon', 'în', 'salon'),
   // A room with a copier, not a printing house ("Tipografie" until the
@@ -534,14 +536,14 @@ const Map<String, RoArea> roAreas = <String, RoArea>{
   'Front Desk': RoArea('Ghișeu', 'la', 'ghișeu'),
   'Detectives': RoArea('Detectivi', 'la', 'detectivi'),
   'Cells': RoArea('Celule', 'în', 'celule'),
-  'Interview Room': RoArea('Audieri', 'în', 'audieri', 'sala de'),
-  'Evidence Room': RoArea('Probe', 'în', 'probe', 'camera cu'),
+  'Interview Room': RoArea('Sală de audieri', 'în', 'sala de audieri'),
+  'Evidence Room': RoArea('Cameră cu probe', 'în', 'camera cu probe'),
   'Car Park': RoArea('Parcare', 'în', 'parcare'),
   // arena
   'Stage': RoArea('Scenă', 'pe', 'scenă'),
   'Stands': RoArea('Tribune', 'în', 'tribune'),
   'Backstage': RoArea('Culise', 'în', 'culise'),
-  'Practice Room': RoArea('Antrenament', 'în', 'antrenament', 'sala de'),
+  'Practice Room': RoArea('Sală de antrenament', 'în', 'sala de antrenament'),
   'Snack Bar': RoArea('Bufet', 'la', 'bufet'),
   'Entrance': RoArea('Intrare', 'la', 'intrare'),
   'Commentary Box': RoArea('Comentatori', 'la', 'comentatori'),
@@ -565,7 +567,7 @@ const Map<String, RoArea> roAreas = <String, RoArea>{
   'Greenhouse': RoArea('Seră', 'în', 'seră'),
   // "în grădina cu lalele", not "printre lalele", which would say the very
   // square of the drawn flowers (owner, 2026-12-05, problem 88; GEN-076).
-  'Tulip Beds': RoArea('Lalele', 'în', 'lalele', 'grădina cu'),
+  'Tulip Beds': RoArea('Grădină cu lalele', 'în', 'grădina cu lalele'),
   'Tea Garden': RoArea('Ceainărie', 'în', 'ceainărie'),
   'Potting Shed': RoArea('Magazie', 'în', 'magazie'),
   'Canal Side': RoArea('Mal', 'pe', 'mal'),
@@ -575,7 +577,7 @@ const Map<String, RoArea> roAreas = <String, RoArea>{
   'Crowd Field': RoArea('Public', 'în', 'public'),
   'Food Court': RoArea('Gustări', 'la', 'gustări'),
   'Campsite': RoArea('Camping', 'în', 'camping'),
-  'Chill-Out Tent': RoArea('Relaxare', 'în', 'relaxare', 'cortul de'),
+  'Chill-Out Tent': RoArea('Cort de relaxare', 'în', 'cortul de relaxare'),
   'Ticket Gate': RoArea('Bilete', 'la', 'bilete'),
   // desert
   'Spring': RoArea('Izvor', 'la', 'izvor'),
@@ -594,14 +596,14 @@ const Map<String, RoArea> roAreas = <String, RoArea>{
   'Waterfall': RoArea('Cascadă', 'la', 'cascadă'),
   'Thicket': RoArea('Desiș', 'în', 'desiș'),
   // cairo
-  'Spice Lane': RoArea('Mirodenii', 'pe', 'mirodenii', 'ulița cu'),
-  'Carpet Shop': RoArea('Covoare', 'în', 'covoare', 'prăvălia cu'),
+  'Spice Lane': RoArea('Uliță cu mirodenii', 'pe', 'ulița cu mirodenii'),
+  'Carpet Shop': RoArea('Prăvălie cu covoare', 'în', 'prăvălia cu covoare'),
   'Tea House': RoArea('Ceainărie', 'în', 'ceainărie'),
-  'Lamp Shop': RoArea('Lămpi', 'în', 'lămpi', 'prăvălia cu'),
+  'Lamp Shop': RoArea('Prăvălie cu lămpi', 'în', 'prăvălia cu lămpi'),
   'Old Gate': RoArea('Poarta veche', 'la', 'poarta veche'),
   // india
   'Main Road': RoArea('Drumul mare', 'pe', 'drumul mare'),
-  'Tea Stall': RoArea('Ceai', 'la', 'ceai', 'taraba cu'),
+  'Tea Stall': RoArea('Tarabă cu ceai', 'la', 'taraba cu ceai'),
   'Temple Steps': RoArea('Trepte', 'pe', 'trepte'),
   'Sweet Shop': RoArea('Cofetărie', 'în', 'cofetărie'),
   'Tailor': RoArea('Croitorie', 'în', 'croitorie'),
@@ -619,7 +621,7 @@ const Map<String, RoArea> roAreas = <String, RoArea>{
   'Town Hall': RoArea('Primărie', 'în', 'primărie'),
   // Tab "Piață" (was "Piața ceasului"): ChatGPT + Gemini review, 2026-12-06.
   'Clock Square': RoArea('Piață', 'în', 'piața ceasului'),
-  'Toy Shop': RoArea('Jucării', 'în', 'jucării', 'magazinul de'),
+  'Toy Shop': RoArea('Magazin de jucării', 'în', 'magazinul de jucării'),
   'Chocolate Shop': RoArea('Ciocolaterie', 'în', 'ciocolaterie'),
   'Snowy Park': RoArea('Parc', 'în', 'parc'),
   'Chapel': RoArea('Capelă', 'în', 'capelă'),
@@ -662,13 +664,19 @@ const Map<String, RoArea> roAreas = <String, RoArea>{
   // of 2026-12-06 on the name review; "în curtea din **spate**" until then).
   'Back Yard': RoArea('Curte', 'în', 'curtea', '', 'din spate'),
   'Cafe Room': RoArea('Cafenea', 'în', 'cafenea', 'sala de'),
-  'Carol Hall': RoArea('Colinde', 'în', 'colinde', 'sala de'),
+  'Carol Hall': RoArea('Sală de colinde', 'în', 'sala de colinde'),
   // The Fire Escape until problem 108 (owner, 2026-12-05: "Balcony everywhere").
   'Balcony': RoArea('Balcon', 'pe', 'balcon'),
   'Pine Forest': RoArea('Pădure', 'în', 'pădure'),
-  'Reading Nook': RoArea('Lectură', 'în', 'lectură', 'colțul de'),
-  'Nap Room': RoArea('Somn', 'în', 'somn', 'camera de'),
-  'Play Room': RoArea('Joacă', 'în', 'joacă', 'camera de'),
+  // The tab is the room's whole name, indefinite as "Bucătărie" and
+  // "Grădină", the sentence the same words, all bold, as the Print Room's
+  // (owner, 2026-12-07, problem 123: "Let's use 'camera de somn' because it
+  // makes more sense than 'somn'"; the same day, every tab cut that way, in
+  // every language). Until then the tab was the last word alone ("Somn",
+  // "Lectură", "Joacă", "Lalele", "Colinde"...) and only it was bold.
+  'Reading Nook': RoArea('Colț de lectură', 'în', 'colțul de lectură'),
+  'Nap Room': RoArea('Cameră de somn', 'în', 'camera de somn'),
+  'Play Room': RoArea('Cameră de joacă', 'în', 'camera de joacă'),
   'Roofs': RoArea('Acoperișuri', 'pe', 'acoperișuri'),
   'Sledge Hill': RoArea('Pantă', 'pe', 'pantă'),
   // As their tabs in sentences too (Gemini; owner, 2026-12-06 (review

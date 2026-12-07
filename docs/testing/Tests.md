@@ -633,3 +633,13 @@ art; the pictures of 2026-12-04 are in `output/pixel_try/`.
 |---|---|---|
 | `test/screens/language_order_test.dart` (new) | The list of languages is alphabetical by English name by default; a saved order skips unknown and repeated codes and puts a language it does not name at the end; a row dragged by its 48 px handle moves, the others keep their order, the order is saved on the drop and read back after a restart; a tap picks the language, closes the list and leaves the order unsaved. | APP-L10N-002 |
 | `test/widgets/link_shade_test.dart` (changed) | A tappable word has one no-break space either side inside its shade and its tap ("Era [ în ] [ baie ]."), the spaces between words kept; a tap on the padding opens the word's card; without a tap the sentence reads as before; the shade keeps the line's height. | APP-UX-004 |
+
+### 2026-12-07, evening (problems 120 to 123)
+
+| File | Checks | Requirement |
+|---|---|---|
+| `test/screens/cat_notice_test.dart` (changed) | The water of a Cats case takes the game's crosses of a placed cat's row and column and the player's, drawn on the grid; still no cat placed there. | GEN-070 |
+| `test/lang/case_rule_lines_test.dart`, `test/lang/languages_test.dart` (changed) | The water line's word is a `water:` link in every language; it lights only the bare squares of the closed area, never a raft or a boat. | GEN-070, APP-UX-004 |
+| `test/gen/cat_rules_test.dart` (changed) | A cat can be on the statue (78 kinds); a Cats case writes it `sit`, people keep it blocked. | GEN-070 |
+| `test/lang/area_tags_test.dart` (new), `definite_article_test.dart`, `area_names_test.dart` (changed) | A tab is the room's whole name: Romanian "Cameră de somn" ("în camera de somn"), Spanish "Sala de siesta", none of the cut tabs left; three Romanian "colț" pairs approved. | GEN-076 |
+| `test/screens/p120_shots_test.dart` (new) | Pictures when `RUBY_SHOTS` is set: crosses on the water, the water link tapped, a cat on a statue, the cat café's tabs. | - |

@@ -521,10 +521,18 @@ class CaseDef {
   }
 
   /// Whether [cell] is bare floor of a closed area (GEN-070): the water of
-  /// a Cats case. No cross is drawn on it since 2026-12-05 (problem 97); a
-  /// tap on it says the water rule.
+  /// a Cats case. Nobody stands on it; a tap on it says the water rule. It
+  /// takes the crosses as any other square ([takesCross]).
   bool isClosed(int cell) =>
       cells[cell].kind < 0 && areas[cells[cell].area].closed;
+
+  /// Whether [cell] takes a cross, the game's or the player's: a square a
+  /// piece can stand on ([canOccupy]) or the water of a Cats case
+  /// ([isClosed]). Owner, 2026-12-07, problem 120: "The x's should be shown
+  /// normally because they help you to narrow down the missing thing";
+  /// ruled "X on water too" (GEN-070). From 2026-12-05 (problem 97) until
+  /// then the water took no cross.
+  bool takesCross(int cell) => canOccupy(cell) || isClosed(cell);
 
   /// True when two people could not both stand on these squares.
   bool conflict(int a, int b) {

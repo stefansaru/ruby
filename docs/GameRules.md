@@ -70,16 +70,20 @@ murder keyword anywhere, this would help the rating, and make the book more chil
    only the 'back seat' in case of the tractor" (owner, ruled "People seat, cats both").
    **In Cats mode** (owner, 2026-12-04, GEN-070) the cats have a table of their own
    (`catCanBeOn` in `lib/data/cats.dart`): a cat can be in a tree, on a bookcase, a
-   fence, a crate or in a box, not on an animal (nor, until 2026-12-07, in a bathtub); since 2026-12-05 (GEN-073,
+   fence, a crate or in a box, on a statue (since 2026-12-07, owner, problem 122: "I think
+   they should be able to stand on statues"; people stay off it), not on an animal (nor,
+   until 2026-12-07, in a bathtub); since 2026-12-05 (GEN-073,
    "Cats climb", "Furniture tops") **a cat also sits on the furniture tops** that block
    for people: tables, desks, counters, shelves, bookcases, wardrobes, chests, boxes,
    crates and stalls (until then a table, desk or counter blocked a cat too), and on every
    vehicle but the canoe (the bus blocked a cat until that evening). *Why:* "we should
    have a rule for cats to stay in places humans can't" (owner). And **no cat and no
    find is in the water**: the bare squares of the Sea, a Pond
-   or the Canal are closed (crossed from the start until 2026-12-05; since problem 97 no
-   cross is drawn there, the rule line says it and a tap on the water says the rule,
-   APP-UX-032), while a boat, a raft or a
+   or the Canal are closed (the rule line says it and a tap on the water says the rule,
+   APP-UX-032); since 2026-12-07 the water takes the crosses of a taken row or column and
+   the player's as any square (owner, problem 120: "they help you to narrow down the
+   missing thing"; from 2026-12-05, problem 97, until then no cross; before that crossed
+   from the start), while a boat, a raft or a
    footbridge on the water still holds a cat (not a canoe: owner, 2026-12-04, "No
    canoe"). Every row and column of a Cats case
    keeps at least two squares a cat can take. *Why:* "Cats can occupy very many objects

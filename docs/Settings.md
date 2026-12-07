@@ -1459,6 +1459,12 @@ by `check_minimums.py`), approved as recommended (X1 to X6, C1 to C6, A1). GEN-0
   unit and the washstand ("Swap out small props") 76 and 41. A furniture top (`climbKinds`) is written `block` in a Cats case and named on
   its `climb` line (`catKind`), the bookcase, bookshelf, wardrobe, trunk, box and crate
   included, which were written `sit` until then.
+- **The statue is a cat's seat** since 2026-12-07 (owner, problem 122: "Why can't cats
+  stand on statues? I think they should be able to stand on statues"): `catCanBeOn` says
+  `true` for it, a Cats case writes it `sit` (not a furniture top: it is no `climb`
+  kind); people stay off it in every mode (`KindSpec.sit` false). With the bathtub of the
+  same day the cat table holds 78 a cat can be on. *Why:* a cat on a statue's plinth is a
+  picture everyone knows. Regenerated: 29 Cats cases changed.
 
 ## The places that wait for their drawings (2026-11-27)
 

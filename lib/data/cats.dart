@@ -434,7 +434,8 @@ final List<SettingDef> catSettings = <SettingDef>[
 /// swimmingpool or bathtub for instance"; the table of
 /// `output/cat_rules/proposal_2026-12-04.md` approved "As proposed").
 /// The bathtub left the blocking list on 2026-12-07 (owner, problem 118,
-/// "Everyone, every mode": people and cats are in the bath alike).
+/// "Everyone, every mode": people and cats are in the bath alike). The
+/// statue became a cat seat the same day (owner, problem 122).
 ///
 /// The rule of thumb: a cat is on anything it would really climb, curl up
 /// on or in; never on water, an animal, something hot or moving, or a thin
@@ -464,6 +465,10 @@ const Map<String, bool> catCanBeOn = <String, bool>{
   'cargo pallet': true, 'cat tree': true, 'cat tunnel': true,
   'dune': true, 'fence': true, 'log pile': true, 'piano': true, 'rock': true,
   'surfboard': true, 'tree': true,
+  // The statue: a cat sits on its plinth since 2026-12-07 (owner, problem
+  // 122: "Why can't cats stand on statues? I think they should be able to
+  // stand on statues"); it blocked a cat until then. People stay off it.
+  'statue': true,
   // Furniture tops (GEN-073; owner, 2026-12-05, "Cats climb", "Furniture
   // tops"): they block for people, a cat sits on top. A Cats case writes
   // them `block` and lists them on its `climb` line (`climbKinds` in
@@ -502,7 +507,7 @@ const Map<String, bool> catCanBeOn = <String, bool>{
   'palm': false, 'pig': false, 'plant': false,
   'planter': false, 'rock pool': false, 'rose bush': false,
   'scratching post': false,
-  'skylight': false, 'statue': false,
+  'skylight': false,
   'trough': false, 'umbrella': false,
   'volleyball net': false, 'washing line': false,
   // The Ship's anchor winch (2026-12-04): iron and chain, nothing to curl
