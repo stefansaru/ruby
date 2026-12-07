@@ -49,6 +49,14 @@ class WordingPtPt extends WordingPtBr {
     return ptTable(kind)?[key] ?? super.noun(kind, key);
   }
 
+  /// Portugal's plural where it has its own name, Brazil's elsewhere
+  /// (problem 127); none for a name of its own with no plural, so a test
+  /// names it.
+  @override
+  N? pluralNoun(String key) => ptObjects.containsKey(key)
+      ? ptPlurals[key]
+      : super.pluralNoun(key);
+
   @override
   Adj? adjective(String key) => ptTitleAdjectives[key] ?? super.adjective(key);
 

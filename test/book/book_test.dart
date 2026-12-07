@@ -257,17 +257,35 @@ void main() {
           'tier': tierLabel(tierOfBookCase(c.id, book)),
           'rows': c.grids.first.rows,
           'cols': c.grids.first.cols,
-          'suspects': c.people.length - 1,
+          'find': find.key,
+          // How many the line under the case's head counts: "4 people".
+          // The silent piece is a thing and is not counted, but the kitten
+          // is a cat, and a cat case about it counts it with the cats
+          // (owner, 2026-12-07, problem 132: "there are actually +1 cats,
+          // so instead of 3 cats, should be 4 cats").
+          'counted': c.people.length - (catFind(mode, find) ? 0 : 1),
           'maps': maps,
           'solved': answers,
-          'rules': describeRules(c),
-          // The objects on this map, for the line under it.
+          // The case's rules in the case's own story: the cats' climbing
+          // and water lines need the mode (until 2026-12-07 the books asked
+          // for the detective's and had none of them), cut into pieces so
+          // that the links of an area or an object print as plain words.
+          'rules': <Object>[
+            for (final String rule in describeRules(c, mode))
+              spans(plainSpans(rule)),
+          ],
+          // The objects on this grid, for the lines under the case's head.
+          // "On" is what a piece of this case may be on: a cat may sit on
+          // what blocks a person (GEN-073).
           'kinds': <Map<String, Object?>>[
             for (var k = 0; k < c.kinds.length; k++)
               if (c.cells.any((Cell x) => x.kind == k))
                 <String, Object?>{
                   'name': c.kinds[k].name,
-                  'on': c.kinds[k].canOccupy,
+                  // As the statements say it: "Christmas tree", not the
+                  // key "fir tree" (printed as the key until 2026-12-07).
+                  'said': words.name(NameKind.object, c.kinds[k].name),
+                  'on': c.canBeOnKind(k),
                 },
           ],
           'general': <Object>[
@@ -322,6 +340,20 @@ void main() {
           },
         });
       }
+      // A cat case about the kitten counts it with the cats, and only such
+      // a case (owner, 2026-12-07); the cat book has the kitten six times.
+      for (final x in cases) {
+        final people = (x['people']! as List<Object?>).length;
+        final kitten = catFind(mode, findFor(x['id']! as String, null, mode));
+        expect(
+          x['counted'],
+          kitten ? people : people - 1,
+          reason: '${x['id']}',
+        );
+      }
+      if (mode == Mode.cat) {
+        expect(cases.where((x) => x['find'] == 'kitten'), isNotEmpty);
+      }
       final json = <String, Object?>{
         'book': book,
         'howToPlay': howToPlay(mode),
@@ -349,11 +381,16 @@ void main() {
             <String, Object?>{
               'id': setting.id,
               'name': setting.name,
-              'areas': <String>[for (final a in setting.areas) a.name],
+              // The names as the statements and the grids say them.
+              'areas': <String>[
+                for (final a in setting.areas)
+                  words.name(NameKind.area, a.name, place: setting.id),
+              ],
               'objects': <Map<String, Object?>>[
                 for (final k in setting.kinds)
                   <String, Object?>{
                     'name': k.name,
+                    'said': words.name(NameKind.object, k.name),
                     'on': k.sit,
                     // How many squares it covers; two numbers for a name
                     // with two shapes (GEN-046).
@@ -426,6 +463,11 @@ class _Portrait extends CustomPainter {
   @override
   bool shouldRepaint(_Portrait old) => old.piece != piece;
 }
+
+/// Whether the thing to find in a case of [mode] is itself a cat, and so
+/// counted with the cats: the kitten (owner, 2026-12-07). The mouse is no
+/// cat.
+bool catFind(Mode mode, Find find) => mode == Mode.cat && find.key == 'kitten';
 
 /// The level a book case was made for, read back from the book's plan.
 Tier tierOfBookCase(String id, String book) =>

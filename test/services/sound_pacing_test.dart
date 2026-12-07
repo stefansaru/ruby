@@ -11,7 +11,6 @@ import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:ruby/engine/case_text.dart';
 import 'package:ruby/engine/story.dart' show Mode;
-import 'package:ruby/screens/case_motion.dart';
 import 'package:ruby/screens/case_screen.dart';
 import 'package:ruby/services/packs.dart';
 import 'package:ruby/services/progress.dart';
@@ -134,19 +133,19 @@ void main() {
   test('APP-UX-030 an effect asked for again while it rings is dropped, '
       'never cut off; once rung out it plays again', () async {
     final phone = _Phone();
-    // board_land rings 354 ms and has two players; tap 88 ms and one.
+    // tap rings 88 ms and has one player.
     await phone.play(Sfx.tap, at: 0);
     await phone.play(Sfx.tap, at: 40);
     await phone.play(Sfx.tap, at: 200);
     expect(phone.heard(Sfx.tap), <int>[0, 200]);
-    // The old pacing: a pop every 90 ms. Two ring, the rest is dropped
-    // until one has rung out.
-    for (var at = 1000; at < 1800; at += 90) {
+    // board_land rings 354 ms and has sixteen players: asked for every
+    // 10 ms, sixteen ring and the rest is dropped until one has rung out.
+    for (var at = 1000; at < 1300; at += 10) {
       await phone.play(Sfx.boardLand, at: at);
     }
     final pops = phone.heard(Sfx.boardLand);
+    expect(pops, hasLength(Sfx.boardLand.voices));
     expect(pops.first, 1000);
-    expect(pops, hasLength(lessThan(9)));
     for (final v in phone.voices) {
       expect(v.starts, isNotEmpty);
     }
@@ -156,8 +155,50 @@ void main() {
     );
   });
 
-  test('APP-UX-030 the three doors are three whole pops; the board at its '
-      'pace is every pop', () async {
+  test('APP-UX-011 the board: one click per object, every one heard, at the '
+      'closest pace of any case in the packs', () async {
+    // The closest landings of any pack case or lesson (2026-12-07): the
+    // board with the most objects.
+    var most = 0;
+    for (final mode in Mode.values) {
+      for (final pack in packsFor(mode).values) {
+        for (final text in pack) {
+          final n = BoardEntrance.of(parseCase(text)).count;
+          if (n > most) most = n;
+        }
+      }
+    }
+    final entrance = BoardEntrance(<int, int>{
+      for (var i = 0; i < most; i++) i: i,
+    });
+    final phone = _Phone();
+    final at = <int>[
+      for (var i = 0; i < most; i++) entrance.landsAt(i).floor(),
+    ];
+    for (final ms in at) {
+      await phone.play(Sfx.boardLand, at: ms);
+    }
+    expect(phone.heard(Sfx.boardLand), at, reason: '$most objects');
+    // While they ring, an ordinary effect is not held back by them.
+    await phone.play(Sfx.button, at: at.last);
+    expect(phone.heard(Sfx.button), <int>[at.last]);
+  });
+
+  test('APP-UX-011 the length of a file played through the pool for short '
+      'sounds, which cannot say it, is read from its header', () {
+    for (final MapEntry(:key, :value) in _lengths.entries) {
+      final bytes = File(key).readAsBytesSync();
+      expect(
+        wavLength(ByteData.sublistView(bytes))!.inMilliseconds,
+        value.inMilliseconds,
+        reason: key,
+      );
+    }
+    expect(wavLength(ByteData(4)), isNull);
+    expect(wavLength(ByteData.sublistView(Uint8List(40))), isNull);
+  });
+
+  test('APP-UX-030 the three doors are three whole pops', () async {
     final phone = _Phone();
     // The doors land 180 ms apart and each pop rings 440 ms.
     for (final at in <int>[0, 180, 360]) {
@@ -165,11 +206,35 @@ void main() {
     }
     expect(phone.heard(Sfx.doorLand), <int>[0, 180, 360]);
     expect(Sfx.doorLand.voices, 3);
-    // The board: one pop every 250 ms, at most four.
-    for (var i = 0; i < CaseMotion.maxPops; i++) {
-      await phone.play(Sfx.boardLand, at: 2000 + i * 250);
+  });
+
+  test('APP-UX-011 the case-solved jingle always plays: over three effects '
+      'ringing, over the board clicks in flight, late, and solved again '
+      'within its length', () async {
+    final phone = _Phone();
+    // A quick placement before the last one: place and right still ring.
+    await phone.play(Sfx.place, at: 0);
+    await phone.play(Sfx.right, at: 0);
+    // The last board clicks still ring.
+    for (var ms = 0; ms < 160; ms += 10) {
+      await phone.play(Sfx.boardLand, at: ms);
     }
-    expect(phone.heard(Sfx.boardLand), <int>[2000, 2250, 2500, 2750]);
+    // The last placement on the find: place, target_found, case_solved.
+    await phone.play(Sfx.place, at: 200);
+    await phone.play(Sfx.targetFound, at: 200);
+    await phone.play(Sfx.caseSolved, at: 200);
+    expect(phone.sounds.ringing(200), greaterThan(AudioSounds.atOnce));
+    expect(phone.heard(Sfx.caseSolved), <int>[200]);
+    // Undo and the same piece again, while the first jingle rings.
+    await phone.play(Sfx.caseSolved, at: 900);
+    expect(phone.heard(Sfx.caseSolved), <int>[200, 900]);
+    // A jingle whose player is slow is heard late rather than not at all.
+    final slow = _Phone()..slow = Completer<void>();
+    final late = slow.play(Sfx.caseSolved, at: 0);
+    slow.ms = 400;
+    slow.slow!.complete();
+    await late;
+    expect(slow.heard(Sfx.caseSolved), <int>[400]);
   });
 
   test('APP-UX-030 at most three effects ring at once: a fourth is dropped, '
@@ -235,14 +300,15 @@ void main() {
     final made = <String>[
       for (final v in phone.voices) v.path.split('/').last.split('.').first,
     ];
-    expect(made.take(7), <String>[
-      'door_land',
-      'door_land',
-      'door_land',
-      'board_land',
-      'board_land',
+    expect(made.take(24), <String>[
+      for (var i = 0; i < Sfx.doorLand.voices; i++) 'door_land',
+      for (var i = 0; i < Sfx.boardLand.voices; i++) 'board_land',
       'sparkle',
       'magnifier_pop',
+      // The jingle and the find, before the moves (2026-12-07).
+      'case_solved',
+      'case_solved',
+      'target_found',
     ]);
     expect(made.toSet(), <String>{for (final s in Sounds.warmed) s.file});
     // Ready: the doors at start are on time, all three.
@@ -254,15 +320,20 @@ void main() {
     expect(phone.heard(Sfx.doorLand), <int>[0, 180, 360]);
   });
 
-  testWidgets('APP-UX-030 while the largest board is drawn its pops are at '
-      'least 250 ms apart and at most four', (tester) async {
+  testWidgets('APP-UX-011 while the largest board is drawn each object has '
+      'its own click, in step with its landing, and every one is heard', (
+    tester,
+  ) async {
     tester.view.physicalSize = const Size(411, 914) * 3;
     tester.view.devicePixelRatio = 3;
     addTearDown(tester.view.reset);
     Progress.init(MemoryStore());
     var ms = 0;
     final pops = <int>[];
-    Sounds.player = _At(() => ms, pops);
+    // The game's own scheduling (pool, cap) with players of the files'
+    // real lengths, behind a recorder of when each click was asked for.
+    final phone = _Phone();
+    Sounds.player = _At(() => ms, pops, phone.sounds);
     addTearDown(Sounds.reset);
     await Sounds.load(assets: _lengths.keys);
     // The case with the most objects to land.
@@ -275,23 +346,30 @@ void main() {
         most = text;
       }
     }
-    expect(count, greaterThan(CaseMotion.maxPops));
+    final entrance = BoardEntrance.of(parseCase(most));
+    expect(count, greaterThan(20));
     await tester.pumpWidget(
       MaterialApp(home: CaseScreen(pack: <String>[most], index: 0)),
     );
+    // The motion's clock starts on the first frame after this one.
     for (var i = 0; i < 300; i++) {
-      await tester.pump(const Duration(milliseconds: 10));
       ms += 10;
+      phone.ms = ms;
+      await tester.pump(const Duration(milliseconds: 10));
     }
-    expect(pops, isNotEmpty);
-    expect(pops, hasLength(lessThanOrEqualTo(CaseMotion.maxPops)));
-    for (var i = 1; i < pops.length; i++) {
+    expect(pops, hasLength(count), reason: '$pops');
+    // Each in the frame its object lands: within a frame or two of its
+    // landing time, on the clock of the first frame.
+    final start = pops.first - entrance.landsAt(0);
+    for (var i = 0; i < count; i++) {
       expect(
-        pops[i] - pops[i - 1],
-        greaterThanOrEqualTo(CaseMotion.popGapMs - 10),
-        reason: '$pops',
+        (pops[i] - start - entrance.landsAt(i)).abs(),
+        lessThanOrEqualTo(20),
+        reason: 'click $i at ${pops[i]}: $pops',
       );
     }
+    // And every one of them was heard, none dropped.
+    expect(phone.heard(Sfx.boardLand), hasLength(count));
     await tester.pumpAndSettle();
   });
 
@@ -329,15 +407,18 @@ void main() {
   });
 }
 
-/// A player that writes down when each board pop was asked for.
+/// A player that writes down when each board pop was asked for, and hands
+/// every play on to [next].
 class _At implements SoundPlayer {
-  _At(this.clock, this.pops);
+  _At(this.clock, this.pops, this.next);
 
   final int Function() clock;
   final List<int> pops;
+  final SoundPlayer next;
 
   @override
-  Future<void> play(String path, {double volume = 1}) async {
+  Future<void> play(String path, {double volume = 1}) {
     if (path.contains('board_land')) pops.add(clock());
+    return next.play(path, volume: volume);
   }
 }

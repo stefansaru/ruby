@@ -567,7 +567,7 @@ mixin PlStatements on WordingBase, PlNames {
   /// linked to its card (owner, 2026-12-07, problem 111: "Everywhere
   /// tappable").
   String _ontoObject(CaseDef c, int k) {
-    final o = objectOf(c, k);
+    final o = ruleThing(c, k);
     return o.prep == 'w' && !isVehicle(c, k)
         ? 'do ${objectMark(c.kinds[k], o.gen)}'
         : 'na ${objectMark(c.kinds[k], o.acc)}';
@@ -585,7 +585,7 @@ mixin PlStatements on WordingBase, PlNames {
       ClimbForm.every => 'Koty mogą wskakiwać na każdy przedmiot.',
       ClimbForm.except =>
         'Koty mogą wskakiwać na każdy przedmiot oprócz '
-            '${objectMark(c.kinds[kinds.single], objectOf(c, kinds.single).gen)}.',
+            '${objectMark(c.kinds[kinds.single], ruleThing(c, kinds.single).gen)}.',
       ClimbForm.list =>
         'Koty mogą też wskakiwać '
             '${joined(<String>[for (final k in kinds) _ontoObject(c, k)], 'i')}.',
@@ -612,7 +612,7 @@ mixin PlStatements on WordingBase, PlNames {
         objectIn(
           c,
           k,
-          '${onPrep(c, k, Mode.christmas)} ${objectOf(c, k).loc ?? objectOf(c, k).nom}',
+          '${onPrep(c, k, Mode.christmas)} ${ruleThing(c, k).loc ?? ruleThing(c, k).nom}',
         ),
     ];
     final never = kinds.isEmpty ? '' : ', nigdy ${kinds.join(' ani ')}';

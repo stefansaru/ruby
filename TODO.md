@@ -235,7 +235,8 @@ DoneLog. docs/strategy/Monetisation.md has the model and the evidence.
     Steps: (a) shortlist names and check each against the Play Store, the App Store
     and trademark registers; (b) owner picks **(owner)**; (c) update the app title
     in `lib/main.dart` and `lib/screens/home_screen.dart`, the Android label and iOS
-    display name, README, CLAUDE.md, the store listing and campaign drafts and the
+    display name (both "Ruby" since 2026-12-07, owner, problem 128: the name under the
+    icon was cut; APP-AST-005), README, CLAUDE.md, the store listing and campaign drafts and the
     strategy docs; (d) decide whether the package id `com.jinisolutions.ruby` and
     the codename stay (they can: neither is shown to players). Until then the
     working title stays in the code and docs. **(gate)**

@@ -1,18 +1,18 @@
 # APP-UX-030 — Clean Sound: No Effect Cut Off, None Late, Few at Once
 
 **Tags:** UX, Sound, Motion, Startup
-**Status:** 🟡 Built, not heard on a phone (written 2026-12-05)
+**Status:** 🟡 Built, not heard on a phone (written 2026-12-05; rules 3 to 5 amended 2026-12-07 by APP-UX-011's one click per object and the jingle that always plays)
 **Checked by tests:** yes (a test whose name starts with the id; `test/requirements_test.dart`)
 **NORM Sources:** (derived; no normative register exists yet)
 
 ## Requirement
 Every sound effect of the game (APP-UX-011) is heard clean: whole, on time, from silence to silence, and never in a pile. At the start of the app (the three doors landing on the main page), while a new board is drawn (the objects landing), and everywhere else.
 
-1. **No effect cuts another play of itself off.** An effect has `Sfx.voices` players (`door_land` 3, `board_land` 2, every other one 1); a play is given a player that has rung out, and is dropped when none has. A player is never stopped and started again while it rings (`AudioSounds` in `lib/services/sounds.dart`).
+1. **No effect cuts another play of itself off.** An effect has `Sfx.voices` players (`door_land` 3, `board_land` 16, `case_solved` 2, every other one 1; `board_land` 2 and `case_solved` 1 until 2026-12-07); a play is given a player that has rung out, and is dropped when none has. A player is never stopped and started again while it rings (`AudioSounds` in `lib/services/sounds.dart`).
 2. **Every file starts and ends at silence**: a half-cosine fade of 4 ms in and out (8 ms where the edge was louder than a quarter of full scale), given once to the files by `tool/clean_sounds.py`, the originals kept in `output/sounds_original_2026-12-05/`. Nothing else in the files changes: not their loudness, length or format (22 050 Hz, mono, 16 bit). The first and the last sample of every file are within 1% of full scale of zero.
-3. **The effects that play without a touch are got ready at start, before the others**: `door_land`, `board_land`, `sparkle` and `magnifier_pop` (`Sounds.warmed`, in that order, then the effects of the moves). A play whose player was not ready, and that would start more than 150 ms after it was asked for (`AudioSounds.lateMs`), is dropped: never heard late, bunched with the ones after it.
-4. **The board: few clean pops.** While a new board is drawn, one pop at most every 250 ms (`CaseMotion.popGapMs`) and at most 4 per board (`CaseMotion.maxPops`), each let ring out. **The doors**: one pop each, never cut off (three players for three doors).
-5. **At most 3 effects sound at once** (`AudioSounds.atOnce`); one more is dropped.
+3. **The effects that play without a touch are got ready at start, before the others**: `door_land`, `board_land`, `sparkle` and `magnifier_pop`, then `case_solved` and `target_found` (since 2026-12-07) (`Sounds.warmed`, in that order, then the effects of the moves). A play whose player was not ready, and that would start more than 150 ms after it was asked for (`AudioSounds.lateMs`), is dropped: never heard late, bunched with the ones after it. The case-solved jingle is the exception since 2026-12-07: late, it is still heard (APP-UX-011).
+4. **The board: one click per object, in step** (since 2026-12-07; APP-UX-011): every object that lands has its own soft click, each let ring out on its own player of the phone's pool for short sounds. **The doors**: one pop each, never cut off (three players for three doors). From 2026-12-05 to 2026-12-07 the board had "few clean pops": at most one every 250 ms and four a board (docs/History.md).
+5. **At most 3 effects sound at once** (`AudioSounds.atOnce`); one more is dropped. Since 2026-12-07 two stand outside the cap (APP-UX-011): the board's clicks are neither counted nor held back, and the case-solved jingle is never dropped by it.
 6. Playing still never throws and never holds the game up (APP-UX-011); the audio context (usage "game", no audio focus) is unchanged.
 
 ## Why
@@ -26,13 +26,13 @@ What the coordinator found that day, and what each rule answers:
 
 ## Acceptance Criteria
 - [x] An effect played again while its players ring is dropped, never cut off; `door_land` three times in 360 ms is three whole pops; a play more than 150 ms late is dropped; a fourth sound at once is dropped (`test/services/sound_pacing_test.dart`, with a fake clock and fake players, 2026-12-05)
-- [x] While a board is drawn, the pops are at least 250 ms apart and at most 4 (`test/services/sound_pacing_test.dart`, 2026-12-05)
+- [x] While a board is drawn, one click per object, each whole (`test/services/sound_pacing_test.dart`, 2026-12-07; at least 250 ms apart and at most 4 from 2026-12-05 to 2026-12-07)
 - [x] Every file in `assets/sounds/` starts and ends within 1% of full scale of zero, in the game's format (`test/services/sound_pacing_test.dart`, 2026-12-05)
 - [x] The effects that play without a touch are got ready first (`test/services/sound_pacing_test.dart`)
 - [ ] Heard on a phone by the owner: the app's start, a board being built, a solved case
 
 ## Implementation
-`Sfx.voices`, `Voice`, `AudioSounds` (`atOnce`, `lateMs`, the pool) and `Sounds.warmed` in `lib/services/sounds.dart`; `popGapMs` and `maxPops` in `lib/screens/case_motion.dart`; `tool/clean_sounds.py` (`--check` prints each file's edges).
+`Sfx.voices`, `Sfx.always`, `Sfx.lowLatency`, `Voice`, `AudioSounds` (`atOnce`, `lateMs`, the pool) and `Sounds.warmed` in `lib/services/sounds.dart`; `CaseMotion._boardPops` in `lib/screens/case_motion.dart`; `tool/clean_sounds.py` (`--check` prints each file's edges).
 
 ## Related Requirements
 - [APP-UX-011](APP-UX-011.md) — the effects, their files and their players; this one replaces its "one player per effect"

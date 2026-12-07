@@ -98,6 +98,13 @@ mixin ItCommon on WordingBase, ItNames {
 
   ItNoun objectOf(CaseDef c, int kind) => objectNoun(c.kinds[kind].name);
 
+  /// Object [kind] as a rule line names it: the plural of [itPlurals]
+  /// when the case has two or more ([severalOf]; owner, 2026-12-07,
+  /// problem 127): "tranne sulle piante in vaso".
+  ItNoun ruleNoun(CaseDef c, int kind) =>
+      (severalOf(c, kind) ? itPlurals[c.kinds[kind].name] : null) ??
+      objectOf(c, kind);
+
   /// "su" or "in": the word for being on object [kind] in [mode].
   String onWord(CaseDef c, int kind, Mode mode) {
     final key = c.kinds[kind].name;
@@ -617,7 +624,7 @@ mixin ItStatements on WordingBase, ItNames, ItCommon {
   /// "sul **tavolo**", object [k] after preposition [p], its name linked
   /// to its card (owner, 2026-12-07, problem 111: "Everywhere tappable").
   String _linked(CaseDef c, int k, String p) {
-    final n = objectOf(c, k);
+    final n = ruleNoun(c, k);
     return '${n.pre(p)}${objectMark(c.kinds[k], n.word)}';
   }
 

@@ -231,6 +231,105 @@ class FrFind {
 // The tables
 // ---------------------------------------------------------------------
 
+/// The plurals of the objects a rule line can name (the cats' furniture
+/// and every object closed to a cat, the seats and vehicles of the
+/// Christmas rules), said when a case has two or more of the kind (owner,
+/// 2026-12-07, problem 127: "Should use plural if more than one"; agent
+/// draft, TODO 142).
+const Map<String, FrNoun> frPlurals = <String, FrNoun>{
+  'air mattress': FrNoun('matelas gonflables', _mp),
+  'anchor winch': FrNoun('ancres', _fp),
+  'armchair': FrNoun('fauteuils', _mp),
+  'ball basket': FrNoun('chariots à ballons', _mp),
+  'bank teller counter': FrNoun('postes du caissier', _mp),
+  'bathtub': FrNoun('baignoires', _fp),
+  'beach ball': FrNoun('ballons de plage', _mp),
+  'beach grass': FrNoun("touffes d'herbe", _fp),
+  'bed': FrNoun('lits', _mp),
+  'bench': FrNoun('bancs', _mp),
+  'bicycle': FrNoun('vélos', _mp),
+  'bin': FrNoun('poubelles', _fp),
+  'blackboard': FrNoun('tableaux noirs', _mp),
+  'boat': FrNoun('barques', _fp),
+  'bookcase': FrNoun('bibliothèques hautes', _fp),
+  'bookshelf': FrNoun('petites bibliothèques', _fp),
+  'bread oven': FrNoun('fours à pain', _mp),
+  'bread rack': FrNoun('étagères à pain', _fp),
+  'bunk berth': FrNoun('lits superposés', _mp),
+  'bus': FrNoun('bus', _mp),
+  'bush': FrNoun('buissons à baies', _mp),
+  'canoe': FrNoun('canoës', _mp),
+  'car': FrNoun('voitures', _fp),
+  'cardboard box': FrNoun('cartons', _mp),
+  'cargo net': FrNoun('filets de chargement', _mp),
+  'cart': FrNoun('charrettes', _fp),
+  'chair': FrNoun('chaises', _fp),
+  'chimney': FrNoun('conduits de cheminée', _mp),
+  'clothes rack': FrNoun('portants à vêtements', _mp),
+  'corner bench': FrNoun("bancs d'angle", _mp),
+  'corner cafe counter': FrNoun("bars d'angle", _mp),
+  'corner counter': FrNoun("comptoirs d'angle", _mp),
+  'corner desk': FrNoun("bureaux d'angle", _mp),
+  'corner sofa': FrNoun("canapés d'angle", _mp),
+  'counter': FrNoun('comptoirs', _mp),
+  'cow': FrNoun('vaches', _fp),
+  'crate': FrNoun('caisses en bois', _fp),
+  'desk': FrNoun('bureaux', _mp),
+  'driver seat': FrNoun('sièges du conducteur', _mp),
+  'duck': FrNoun('canards', _mp),
+  'flower bed': FrNoun('parterres de fleurs', _mp),
+  'flower stall': FrNoun('étals de fleurs', _mp),
+  'food bowl': FrNoun('gamelles', _fp),
+  'fountain': FrNoun('fontaines', _fp),
+  'haystack': FrNoun('meules de foin', _fp),
+  'hedge': FrNoun('haies', _fp, h: true),
+  'kiosk': FrNoun('kiosques', _mp),
+  'kitchen worktop': FrNoun('plans de travail', _mp),
+  'ladder': FrNoun('échelles', _fp),
+  'lamp': FrNoun('lampadaires', _mp),
+  'long bench': FrNoun('longs bancs', _mp),
+  'long sofa': FrNoun('longs canapés', _mp),
+  'long table': FrNoun('longues tables', _fp),
+  'mat': FrNoun('matelas de gym', _mp),
+  'palm': FrNoun('palmiers', _mp),
+  'pastry case': FrNoun('vitrines à pâtisseries', _fp),
+  'pig': FrNoun('cochons', _mp),
+  'plant': FrNoun('plantes en pot', _fp),
+  'planter': FrNoun('jardinières', _fp),
+  'rock pool': FrNoun('mares rocheuses', _fp),
+  'rose bush': FrNoun('rosiers', _mp),
+  'safe': FrNoun('coffres-forts', _mp),
+  'scratching post': FrNoun('griffoirs', _mp),
+  'seat': FrNoun('sièges', _mp),
+  'seat pair table': FrNoun('sièges à tablette', _mp),
+  'seesaw': FrNoun('bascules', _fp),
+  'service counter': FrNoun('guichets', _mp),
+  'serving counter': FrNoun('comptoirs de service', _mp),
+  'shelf': FrNoun('étagères', _fp),
+  'ship wheel': FrNoun('barres à roue', _fp),
+  'shop counter': FrNoun('caisses', _fp),
+  'skylight': FrNoun('lucarnes', _fp),
+  'sledge': FrNoun('luges', _fp),
+  'sleigh': FrNoun('traîneaux', _mp),
+  'slide': FrNoun('toboggans', _mp),
+  'sofa': FrNoun('canapés', _mp),
+  'stool': FrNoun('tabourets', _mp),
+  'swim ring': FrNoun('bouées', _fp),
+  'swing': FrNoun('balançoires', _fp),
+  'table': FrNoun('tables', _fp),
+  'toboggan': FrNoun('luges en bois', _fp),
+  'tool bench': FrNoun('bancs à outils', _mp),
+  'trough': FrNoun('abreuvoirs', _mp),
+  'trunk': FrNoun('malles', _fp),
+  'umbrella': FrNoun('parasols', _mp),
+  'vanity unit': FrNoun('meubles-lavabos', _mp),
+  'volleyball net': FrNoun('filets de volley', _mp),
+  'wagon': FrNoun('chariots', _mp),
+  'wardrobe': FrNoun('armoires', _fp),
+  'washer': FrNoun('lave-linge', _mp),
+  'washing line': FrNoun('cordes à linge', _fp),
+};
+
 /// Objects (`NameKind.object`). Short where it can be: with no drawing an
 /// object's name is written on its square.
 const Map<String, FrNoun> frObjects = <String, FrNoun>{
@@ -1359,6 +1458,13 @@ mixin FrCommon on WordingBase {
     final key = c.kinds[kind].name;
     return frObjects[key] ?? FrNoun(key, _m);
   }
+
+  /// The noun of object [kind] as a rule line names it: the plural of
+  /// [frPlurals] when the case has two or more ([severalOf]; owner,
+  /// 2026-12-07, problem 127): "sauf les plantes en pot".
+  FrNoun ruleNoun(CaseDef c, int kind) =>
+      (severalOf(c, kind) ? frPlurals[c.kinds[kind].name] : null) ??
+      objectNoun(c, kind);
 
   /// The noun of area [a] of case [c].
   FrArea areaNoun(CaseDef c, int a) {

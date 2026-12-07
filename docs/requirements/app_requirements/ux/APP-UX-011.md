@@ -1,7 +1,7 @@
 # APP-UX-011 — Sound Effects, Dropped In
 
 **Tags:** UX, Sound, Settings
-**Status:** 🟡 Built with the owner's twenty-seven files (all since 2026-12-03; twenty-four on 2026-12-01); not yet heard on a phone (written 2026-12-01; the stream fixed that evening)
+**Status:** 🟡 Built with the owner's twenty-seven files (all since 2026-12-03; twenty-four on 2026-12-01); not yet heard on a phone (written 2026-12-01; the stream fixed that evening; one click per object and the jingle always, 2026-12-07)
 **Checked by tests:** yes (a test whose name starts with the id; `test/requirements_test.dart`, 2026-12-01)
 **NORM Sources:** (derived; no normative register exists yet)
 
@@ -19,6 +19,13 @@ The game has short sound effects in a "low-bitrate vintage computer style" and n
 - **Each effect has its own volume** (`Sfx.volume`, a share of its file's loudness, 1 unless said): **"right" plays at 0.8**, every other effect at 1 (owner, 2026-12-03, problem 64: "The 'right' sound at 80% of its loudness; only that one"). The volume is given to the player, never by encoding the file again, so that a new file the owner drops in keeps the same balance.
 - Each effect that answers a touch also names its buzz (APP-UX-018); the buzz comes with the sound off too.
 - **Three more for the motions** (owner, 2026-12-04, night: "maybe we would need a new popping sound"; APP-UX-020): `door_land` (at 0.7), `board_land` (at 0.5) and `sparkle`, thirty in all; silent until the owner drops their files in (prompts 28 to 30 of `output/prompts/sfx_prompts.txt`).
+- **One click per object, in step** (since 2026-12-07): while a new board is drawn (APP-UX-020), every object that lands has its own `board_land`, asked for in the frame its landing time is passed, however many objects (`CaseMotion._boardPops`). The clicks play through the phone's pool for short sounds (Android's SoundPool, the package's low-latency mode, `Sfx.lowLatency`): sixteen players sharing one loaded file, each play a new stream, so that a click every 26 ms (44 objects) each rings whole, the closest landings of any pack case being 37 ms apart (31 objects, 2026-12-07); they are neither counted in nor held back by the cap of three effects at once (APP-UX-030). A SoundPool player cannot say how long its file rings: the length is read from the WAV header (`wavLength`).
+- **The case-solved jingle always plays** (since 2026-12-07): `case_solved` is never dropped by the cap of three at once nor for being late (`Sfx.always`), is got ready at start with `target_found`, and has two players, so that a case solved again within its 1.4 s is heard again. It plays on its own players of the ordinary mode, never on the pool of the clicks, so no click can take its place.
+
+*Why the last two* (owner, 2026-12-07): "Please check how sounds are played sometimes the congratulations jingle is not played. When objects appear the sounds should be one after the other somehow, but currently only about two clicks one after the other are played." Ruled by multiple choice: "One click per object, in step". What was found that day:
+- *About two clicks*: the rule of 2026-12-05 itself (APP-UX-030, "Few clean pops"): one pop at most every 250 ms and four a board, while the objects land 70 ms apart (less on a crowded board), all within about half a second on a small board; with two players of 354 ms each, two or three were heard.
+- *The jingle lost*: (1) the cap of three at once. The last placement asks for `place`, `target_found` and `case_solved` in that order; when anything else still rang (the `place` and `right` of a placement made less than half a second before, a `tap`, the glass's `magnifier_out`), the jingle came fourth or third over the cap and was dropped. (2) `case_solved` was not got ready at start: its player was made on its first play, and a play more than 150 ms late is dropped. (3) It had one player: solved again within 1.4 s (Undo, the same piece) was dropped.
+- *Why SoundPool for the clicks and not more ordinary players*: an ordinary player (Android's MediaPlayer) is a whole decoder and audio track per player; sixteen of them for one file, on top of the others, is what the platform warns against, while SoundPool is made for many short sounds at once from one decoded file (up to 32 streams in the package). The reason it was left on 2026-12-01 (it drops a play asked for while its file still loads) no longer holds: the players are got ready at start and `setSource` waits for the file to be loaded.
 
 ## Why
 Owner, 2026-12-01: sound effects "in a low-bitrate vintage computer style", the fuller set, no music. The owner makes the files later (ElevenLabs, from the prompts in `output/prompts/sfx_prompts.txt`) and saves them in `sounds/` at the root of the repository; `py -3 tool/convert_sounds.py` turns them into the game's files. The plumbing is built first so that the sounds only need dropping in.
@@ -37,6 +44,9 @@ Owner, 2026-12-01: sound effects "in a low-bitrate vintage computer style", the 
 - [x] The switch is in the menu, saved and restored
 - [x] "right" at 0.8 of its loudness, every other effect at 1 (`test/services/sounds_test.dart`, 2026-12-03); since 2026-12-04 the motions' `door_land` at 0.7 and `board_land` at 0.5
 - [ ] The files of `door_land`, `board_land` and `sparkle` (owner, from the prompts)
+- [x] One click per object: while the board with the most objects of the detective pack is drawn, each object's click is asked for within 20 ms of its landing and every one is heard; at the closest landings of any pack case every click rings whole (`test/services/sound_pacing_test.dart`, fake players of the files' real lengths, 2026-12-07)
+- [x] The jingle plays over three effects ringing, over the clicks in flight, late, and when solved again within its length (`test/services/sound_pacing_test.dart`, 2026-12-07)
+- [ ] Heard on a phone by the owner: one click per object, and the jingle every time
 - [ ] "right" heard on a phone at its new loudness (TODO: next phone round)
 - [x] `audioplayers` is on the Licences page (it is in the build's licence registry: `NOTICES` of the release build names it)
 - [x] The audio context per platform: Android media stream (not the ringtone stream), iOS ambient; getting ready without audio is silence (`test/services/sounds_test.dart`, 2026-12-01)

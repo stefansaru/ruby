@@ -4208,3 +4208,42 @@ their accepted standing drawings: all cut. The standing bank teller counter is s
 a little at a slant, but its glass screen is now a framed panel: cut, and said to the owner
 (`output/art_audit/light4_before_after.png`). The round is done: all 47 dark drawings are
 lighter, and `assets/art/sizes.json` holds their new entries only.
+
+### 12.57 The standing washing line, its washing on one side (2026-12-07, problem 129)
+
+**Asked** by the owner on 2026-12-07, of a page of the Cats book (`input/problem129.png`, the
+Rooftops, the washing line standing in column 6, rows 7 to 9): "The thing on which clothes are
+dried has clothes on both left and right sides. Clothes should be on only one side. I think we
+should regenerate that image." The drawing is `wide/washing_line_v1.png`, the standing
+variant 1 of `objects_long_62` (12.27): its shirts and towels are pegged at their middle and
+spread both ways down the line, as that second try asked so that it would not read as a coat
+stand (the old ask in `docs/History.md`). Reason for one side: washing hangs from a line on
+one side; spread both ways it reads as a fishbone, not as clothes drying. The other three
+drawings stay: the two lying ones hang below their line, and the standing variant 2 already
+hangs all its washing to the left.
+
+The prompt (`tool/sprite_prompts_round15.py`, wired in at the end of `_round14.py`; in
+`output/prompts/all_art_prompts.txt`, and on its own in
+`output/prompts_washing_line/objects_washing_line_1.txt`):
+
+| Sheet | Grid | Cells | Cut over |
+|---|---|---|---|
+| `objects_washing_line_1` | 1 x 1, 1:1 | washing line, variant 1, standing | `wide/washing_line_v1.png` |
+
+- Three squares standing (`Shape.three`), the rope down the right part of the drawing and
+  every piece of washing to its LEFT, as variant 2 hangs; four or five big pieces, blue shirts
+  and yellow towels alternating, so each square holds an equal part.
+- The colours of the lying variant 1, which stays (blue shirts, yellow towels, wooden
+  posts), the posts in a medium honey-brown: no darker than the game's honey-wood furniture
+  and not darker than the drawing it replaces (12.56). The light from the top left, no cast
+  shadow, no ground, on plain white with a thin black frame so the cut can lift it out; no
+  sock or anything else that is a find (12.41).
+- Cut by `cut_all` of round 15 (called from round 14's, so from
+  `tool/cut_sheets_round10.py`), with round 14's cleaning, fitted into one square by three;
+  the file replaced is kept once in `output/old/washing_line_v1_before_one_side.png`. The
+  cutter warns when the drawing is still dark or less than 2.5 times as tall as wide.
+  Nothing is cut until the sheet is in `sprites/`.
+- The same day the prompt writer's catalogue of objects of several squares (`LONG_OBJECTS` in
+  `tool/write_sprite_prompts.py`) takes the bathtub as a seat, as `lib/data/` has had it since
+  problem 118 earlier that day; until then the writer stopped on "the plan of objects of several
+  squares is not sound" and wrote no prompt.

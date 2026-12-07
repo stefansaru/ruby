@@ -224,6 +224,106 @@ const String _p = 'p';
 // The tables
 // ---------------------------------------------------------------------
 
+/// The plurals of the objects a rule line can name (the cats' furniture
+/// and every object closed to a cat, the seats and vehicles of the
+/// Christmas rules), said when a case has two or more of the kind (owner,
+/// 2026-12-07, problem 127: "Should use plural if more than one"; agent
+/// draft, TODO 142). A mass noun keeps its singular.
+const Map<String, DeNoun> dePlurals = <String, DeNoun>{
+  'air mattress': DeNoun('Luftmatratzen', _p),
+  'anchor winch': DeNoun('Anker', _p),
+  'armchair': DeNoun('Sessel', _p),
+  'ball basket': DeNoun('Ballkörbe', _p),
+  'bank teller counter': DeNoun('Kassenschalter', _p),
+  'bathtub': DeNoun('Badewannen', _p),
+  'beach ball': DeNoun('Wasserbälle', _p),
+  'beach grass': DeNoun('Strandgras', _n),
+  'bed': DeNoun('Betten', _p),
+  'bench': DeNoun('Bänke', _p),
+  'bicycle': DeNoun('Fahrräder', _p),
+  'bin': DeNoun('Mülleimer', _p),
+  'blackboard': DeNoun('Tafeln', _p),
+  'boat': DeNoun('Boote', _p),
+  'bookcase': DeNoun('Bücherregale', _p, adj: 'hoh'),
+  'bookshelf': DeNoun('Bücherregale', _p, adj: 'klein'),
+  'bread oven': DeNoun('Backöfen', _p),
+  'bread rack': DeNoun('Brotregale', _p),
+  'bunk berth': DeNoun('Etagenbetten', _p),
+  'bus': DeNoun('Busse', _p),
+  'bush': DeNoun('Beerensträucher', _p),
+  'canoe': DeNoun('Kanus', _p),
+  'car': DeNoun('Autos', _p),
+  'cardboard box': DeNoun('Kartons', _p),
+  'cargo net': DeNoun('Frachtnetze', _p),
+  'cart': DeNoun('Handkarren', _p),
+  'chair': DeNoun('Stühle', _p),
+  'chimney': DeNoun('Schornsteine', _p),
+  'clothes rack': DeNoun('Kleiderständer', _p),
+  'corner bench': DeNoun('Eckbänke', _p),
+  'corner cafe counter': DeNoun('Eckbars', _p),
+  'corner counter': DeNoun('Ecktheken', _p),
+  'corner desk': DeNoun('Eckschreibtische', _p),
+  'corner sofa': DeNoun('Ecksofas', _p),
+  'counter': DeNoun('Theken', _p),
+  'cow': DeNoun('Kühe', _p),
+  'crate': DeNoun('Holzkisten', _p),
+  'desk': DeNoun('Schreibtische', _p),
+  'driver seat': DeNoun('Fahrersitze', _p),
+  'duck': DeNoun('Enten', _p),
+  'flower bed': DeNoun('Blumenbeete', _p),
+  'flower stall': DeNoun('Blumenstände', _p),
+  'food bowl': DeNoun('Futternäpfe', _p),
+  'fountain': DeNoun('Brunnen', _p),
+  'haystack': DeNoun('Heuhaufen', _p),
+  'hedge': DeNoun('Hecken', _p),
+  'kiosk': DeNoun('Kioske', _p),
+  'kitchen worktop': DeNoun('Arbeitsplatten', _p),
+  'ladder': DeNoun('Leitern', _p),
+  'lamp': DeNoun('Straßenlaternen', _p),
+  'long bench': DeNoun('Bänke', _p, adj: 'lang'),
+  'long sofa': DeNoun('Sofas', _p, adj: 'lang'),
+  'long table': DeNoun('Tische', _p, adj: 'lang'),
+  'mat': DeNoun('Turnmatten', _p),
+  'palm': DeNoun('Palmen', _p),
+  'pastry case': DeNoun('Kuchenvitrinen', _p),
+  'pig': DeNoun('Schweine', _p),
+  'plant': DeNoun('Topfpflanzen', _p),
+  'planter': DeNoun('Pflanzkübel', _p),
+  'reeds': DeNoun('Schilfbüschel', _p),
+  'rock pool': DeNoun('Felsentümpel', _p),
+  'rose bush': DeNoun('Rosensträucher', _p),
+  'safe': DeNoun('Tresore', _p),
+  'scratching post': DeNoun('Kratzpfosten', _p),
+  'seat': DeNoun('Sitze', _p),
+  'seat pair table': DeNoun('Sitze', _p, tail: ' mit Tisch'),
+  'seesaw': DeNoun('Wippen', _p),
+  'service counter': DeNoun('Schalter', _p),
+  'serving counter': DeNoun('Essensausgaben', _p),
+  'shelf': DeNoun('Regale', _p),
+  'ship wheel': DeNoun('Steuerräder', _p),
+  'shop counter': DeNoun('Kassen', _p),
+  'skylight': DeNoun('Dachfenster', _p),
+  'sledge': DeNoun('Schlitten', _p),
+  'sleigh': DeNoun('Rentierschlitten', _p),
+  'slide': DeNoun('Rutschen', _p),
+  'sofa': DeNoun('Sofas', _p),
+  'stool': DeNoun('Hocker', _p),
+  'swim ring': DeNoun('Schwimmringe', _p),
+  'swing': DeNoun('Schaukeln', _p),
+  'table': DeNoun('Tische', _p),
+  'toboggan': DeNoun('Holzrodel', _p),
+  'tool bench': DeNoun('Werkzeugbänke', _p),
+  'trough': DeNoun('Tröge', _p),
+  'trunk': DeNoun('Truhen', _p),
+  'umbrella': DeNoun('Sonnenschirme', _p),
+  'vanity unit': DeNoun('Waschtische', _p),
+  'volleyball net': DeNoun('Volleyballnetze', _p),
+  'wagon': DeNoun('Holzwagen', _p),
+  'wardrobe': DeNoun('Kleiderschränke', _p),
+  'washer': DeNoun('Waschmaschinen', _p),
+  'washing line': DeNoun('Wäscheleinen', _p),
+};
+
 /// Objects (`NameKind.object`), keyed by the English (UK) key; the name
 /// says what English shows (`enObjects`): "tall bookcase", "toy rack",
 /// "berry bush". German joins words where it can ("Ecksofa", "Eckbank",
@@ -905,6 +1005,13 @@ mixin DeCommon on WordingBase {
     final key = c.kinds[kind].name;
     return deObjects[key] ?? DeNoun(key, _m);
   }
+
+  /// The noun of object [kind] as a rule line names it: the plural of
+  /// [dePlurals] when the case has two or more ([severalOf]; owner,
+  /// 2026-12-07, problem 127): "außer den Topfpflanzen".
+  DeNoun ruleNoun(CaseDef c, int kind) =>
+      (severalOf(c, kind) ? dePlurals[c.kinds[kind].name] : null) ??
+      objectNoun(c, kind);
 
   /// The noun of area [a] of case [c], as its place says it.
   DeArea areaNoun(CaseDef c, int a) {

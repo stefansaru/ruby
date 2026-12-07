@@ -95,6 +95,13 @@ mixin EsCommon on WordingBase, EsNames {
 
   EsNoun objectOf(CaseDef c, int kind) => objectNoun(c.kinds[kind].name);
 
+  /// Object [kind] as a rule line names it: the plural of [esPlurals]
+  /// when the case has two or more ([severalOf]; owner, 2026-12-07,
+  /// problem 127): "excepto las plantas en maceta".
+  EsNoun ruleNoun(CaseDef c, int kind) =>
+      (severalOf(c, kind) ? esPlurals[c.kinds[kind].name] : null) ??
+      objectOf(c, kind);
+
   /// "una **silla**" with the chair linked to its card; denied, "ninguna
   /// **silla**". A plural name has no "ningunos": it keeps "unos" after a
   /// preposition ("no estaba junto a unos **juncos**") and stands [bare]
@@ -552,7 +559,7 @@ mixin EsStatements on WordingBase, EsNames, EsCommon {
   }
 
   /// "la mesa", "el armario": object [k] with its article.
-  String _theObject(CaseDef c, int k) => objectOf(c, k).withEl;
+  String _theObject(CaseDef c, int k) => ruleNoun(c, k).withEl;
 
   /// Agent draft of the owner's English of 2026-12-05 (GEN-073 as amended,
   /// problem 102; TODO 142): "Los gatos también pueden subirse a la mesa,
@@ -571,7 +578,7 @@ mixin EsStatements on WordingBase, EsNames, EsCommon {
             'excepto ${objectIn(c, kinds.single, _theObject(c, kinds.single))}.',
       ClimbForm.list =>
         'Los gatos también pueden subirse '
-            '${joined(<String>[for (final k in kinds) '${objectOf(c, k).al} ${objectMark(c.kinds[k], objectOf(c, k).word)}'], 'y')}.',
+            '${joined(<String>[for (final k in kinds) '${ruleNoun(c, k).al} ${objectMark(c.kinds[k], ruleNoun(c, k).word)}'], 'y')}.',
     };
   }
 

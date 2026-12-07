@@ -643,3 +643,19 @@ art; the pictures of 2026-12-04 are in `output/pixel_try/`.
 | `test/gen/cat_rules_test.dart` (changed) | A cat can be on the statue (78 kinds); a Cats case writes it `sit`, people keep it blocked. | GEN-070 |
 | `test/lang/area_tags_test.dart` (new), `definite_article_test.dart`, `area_names_test.dart` (changed) | A tab is the room's whole name: Romanian "Cameră de somn" ("în camera de somn"), Spanish "Sala de siesta", none of the cut tabs left; three Romanian "colț" pairs approved. | GEN-076 |
 | `test/screens/p120_shots_test.dart` (new) | Pictures when `RUBY_SHOTS` is set: crosses on the water, the water link tapped, a cat on a statue, the cat café's tabs. | - |
+
+### 2026-12-07, late (problems 126 and 127)
+
+| File | Checks | Requirement |
+|---|---|---|
+| `test/lang/rule_plurals_test.dart` (new) | A rule line names a kind with two or more objects in the plural ("except the potted plants", "în afară de plantele în ghivece", "never on the sleighs", "niciodată pe sănii"), with one in the singular; every kind a rule line can name in a shipped place has a plural in every language; over every pack case in every language, each named kind takes the form its count asks. | GEN-071, GEN-073 |
+| `test/lang/area_tags_test.dart` (changed) | The Romanian Cafe Room says "Era în cafenea.", the link on "cafenea", no "sala de". | - |
+
+### 2026-12-07, night (problems 124, 125, 128; the sounds)
+
+| File | Checks | Requirement |
+|---|---|---|
+| `test/widgets/tab_place_test.dart` (new), `tab_fixtures.dart` (new, not a test) | The owner's screenshots of problems 124 and 125 rebuilt by hand, in Romanian and English: the Garage at its top left, the Kitchen and the Hall flat and never past the grid's edge, "Acoperișuri" flat on the bottom of its two squares, the Balcony on the first square clear of its steps, a tap on a bottom tab finds it; a name no flat spot holds is turned, and cut only when the wall does not hold it either; every pack case in English and Romanian counted flat, turned and cut. | APP-UX-008 |
+| `test/widgets/tab_place_shots_test.dart` (new) | Pictures when `RUBY_SHOTS` is set: the two screenshots rebuilt and ten pack cases, in Romanian and English. | - |
+| `test/services/sound_pacing_test.dart` (changed) | One click per object: at the closest landings of any pack case every click rings whole; while the largest detective board is drawn, each object's click is asked for within 20 ms of its landing and every one is heard; the case-solved jingle plays over three effects ringing, over the clicks, late, and solved again within its length; a WAV file's length read from its header; the jingle and the find got ready at start. | APP-UX-011, APP-UX-030 |
+| `test/app_icon_test.dart` (changed) | The name under the icon is "Ruby" on Android and iOS. | APP-AST-005 |

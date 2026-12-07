@@ -32,6 +32,7 @@ class AreaTab {
     required this.pad,
     required this.slant,
     required this.narrow,
+    this.bottom = false,
     this.most,
   });
 
@@ -43,10 +44,15 @@ class AreaTab {
   final String face;
   final double font;
 
-  /// Where the tab meets the wall: its top left, or, when [turned], its
-  /// bottom left, the tab then running up the left wall.
+  /// Where the tab meets the wall: its top left; when [turned], its bottom
+  /// left, the tab then running up the left wall; when [bottom], its
+  /// bottom left, the tab then standing on the bottom of its squares.
   final Offset at;
   final bool turned;
+
+  /// Set flat on the bottom of its squares, inside the area (since
+  /// 2026-12-07): its flat edge on the wall below, its slant at the top.
+  final bool bottom;
 
   /// Along the wall: the name with its padding ([pad] each side), and the
   /// slanted end ([slant]) past it. Across: [height].
@@ -63,6 +69,8 @@ class AreaTab {
   /// The box the tab covers on the grid, its slanted end included.
   Rect get box => turned
       ? Rect.fromLTWH(at.dx, at.dy - (width + slant), height, width + slant)
+      : bottom
+      ? Rect.fromLTWH(at.dx, at.dy - height, width + slant, height)
       : Rect.fromLTWH(at.dx, at.dy, width + slant, height);
 
   /// The name as it is written on the tab, laid out; the caller disposes
@@ -101,14 +109,44 @@ TextPainter tabName(
   ellipsis: most == null ? null : '…',
 )..layout(maxWidth: most ?? double.infinity);
 
-/// The tabs of the area names on grid [g] of [c], written in [face]: each
-/// hangs from its area's longest stretch of top wall, or from its longest
-/// stretch of left wall when that gives the name more room. An area on
-/// another grid has none here.
+/// A run of an area's squares in one row: its row, first column and
+/// length.
+typedef _Run = (int row, int col, int length);
+
+/// The tabs of the area names on grid [g] of [c], written in [face]
+/// (owner, 2026-12-07, problems 124 and 125, "Whole name, flat, best
+/// spot"; APP-UX-008). For each area, the first spot where the whole name
+/// fits flat (set narrower down to 60% of the face's width if need be) on
+/// a run of the area's squares in one row, tried in this order:
+///
+/// 1. its **top rows**, from the top: runs of squares with the area's wall
+///    above them, the tab hanging from that wall;
+/// 2. its **bottom rows**, from the bottom: runs of squares with the
+///    area's wall below them, the tab standing on that wall inside the
+///    area ([AreaTab.bottom]);
+/// 3. its **other rows**, from the top: any run of its squares from side
+///    wall to side wall, the tab at the top of the squares.
+///
+/// Within a group of rows, a spot whose squares hold no object comes
+/// before one that covers an object, then the top one, then the left one.
+/// Only when no flat spot holds the whole name is it turned up the
+/// area's longest stretch of left wall (the placement of 2026-12-02);
+/// only when that does not hold it either is it cut with an ellipsis,
+/// flat on the area's longest run or turned on its left wall, whichever
+/// is longer. An area on another grid has none here.
 List<AreaTab> areaTabs(CaseDef c, GridGeometry g, String face) {
   final grid = g.grid;
   final cell = g.cell;
   final font = tabFontOf(g);
+  // The name sits on a tab that hangs from the wall: as wide as the name
+  // at the wall, cut slanted at its far end. Its size follows the name's,
+  // as it did at a sixth of a square.
+  final height = font / 0.17 * 0.2;
+  final pad = font / 0.17 * 0.07;
+  final slant = height * 0.7;
+  // The room for the name on [squares] squares: their width less the
+  // padding (the slanted end may reach a little past them).
+  double room(int squares) => squares * cell - 2 * pad;
   final tabs = <AreaTab>[];
   for (var a = 0; a < c.areas.length; a++) {
     bool mine(int r, int k) =>
@@ -118,79 +156,198 @@ List<AreaTab> areaTabs(CaseDef c, GridGeometry g, String face) {
         k < grid.cols &&
         grid.cellAt[r][k] >= 0 &&
         c.cells[grid.cellAt[r][k]].area == a;
-    // (row, column, length) of the longest run along a wall.
-    var across = (0, 0, 0);
-    var down = (0, 0, 0);
-    for (var r = 0; r < grid.rows; r++) {
-      var run = 0;
-      for (var k = 0; k < grid.cols; k++) {
-        run = mine(r, k) && !mine(r - 1, k) ? run + 1 : 0;
-        if (run > across.$3) across = (r, k - run + 1, run);
-      }
-    }
-    for (var k = 0; k < grid.cols; k++) {
-      var run = 0;
-      for (var r = 0; r < grid.rows; r++) {
-        run = mine(r, k) && !mine(r, k - 1) ? run + 1 : 0;
-        if (run > down.$3) down = (r - run + 1, k, run);
-      }
-    }
-    if (across.$3 == 0) continue; // The area is on another grid.
+    bool bare(int r, int k) => c.cells[grid.cellAt[r][k]].kind < 0;
+    final down = List<int>.generate(grid.rows, (int r) => r);
+    final top = _rowRuns(
+      down,
+      grid.cols,
+      (r, k) => mine(r, k) && !mine(r - 1, k),
+    );
+    if (top.isEmpty) continue; // The area is on another grid.
+    final bottom = _rowRuns(
+      down.reversed,
+      grid.cols,
+      (r, k) => mine(r, k) && !mine(r + 1, k),
+    );
+    final rows = _rowRuns(down, grid.cols, mine);
     final name = words.name(NameKind.area, c.areas[a].name, place: c.setting);
-    var painter = tabName(name, face, font, 100);
-    // The name sits on a tab that hangs from the wall: as wide as the
-    // name at the wall, cut slanted at its far end. Its size follows the
-    // name's, as it did at a sixth of a square.
-    final height = font / 0.17 * 0.2;
-    final pad = font / 0.17 * 0.07;
-    final slant = height * 0.7;
-    // The room for the name on a stretch of [squares]: its squares less
-    // the padding (the slanted end may reach a little past them).
-    double room(int squares) => squares * cell - 2 * pad;
-    // Turn the name only when it does not fit across and fits better down.
-    final turned = painter.width > room(across.$3) && down.$3 > across.$3;
-    final space = room(turned ? down.$3 : across.$3);
-    // A name too long for its wall is first set narrower (the face has
-    // a width of its own for that), and only then cut.
-    var narrow = 100.0;
-    double? most;
-    if (painter.width > space) {
-      narrow = (100 * space / painter.width).clamp(60.0, 100.0);
-      painter.dispose();
-      painter = tabName(name, face, font, narrow);
+    final full = tabName(name, face, font, 100);
+    final wide = full.width;
+    full.dispose();
+    // How narrow the whole name is set on [squares] squares, or null when
+    // even at 60% of the face's width it does not fit there.
+    final fits = <int, double?>{};
+    double? fitOn(int squares) => fits.putIfAbsent(squares, () {
+      final space = room(squares);
+      if (wide <= space) return 100;
+      final narrow = (100 * space / wide).clamp(60.0, 100.0);
+      final set = tabName(name, face, font, narrow);
+      final ok = set.width <= space;
+      set.dispose();
+      return ok ? narrow : null;
+    });
+    // As many squares as the name wants at its full width.
+    var want = 1;
+    while (want < grid.cols && room(want) < wide) {
+      want++;
     }
-    if (painter.width > space) {
-      most = math.max(space, font);
-      painter.dispose();
-      painter = tabName(name, face, font, narrow, most: most);
+    // The first spot of a group of runs that holds the whole name: a bare
+    // one before one over an object.
+    (int, int, int)? spotIn(List<_Run> group) {
+      (int, int, int)? covered;
+      for (final (r, k0, length) in group) {
+        final w = math.min(length, want);
+        if (fitOn(w) == null) continue;
+        for (var k = k0; k + w <= k0 + length; k++) {
+          var clear = true;
+          for (var i = k; i < k + w && clear; i++) {
+            clear = bare(r, i);
+          }
+          if (clear) return (r, k, w);
+          covered ??= (r, k, w);
+        }
+      }
+      return covered;
     }
-    final width = painter.width + 2 * pad;
-    painter.dispose();
-    final Offset at;
-    if (turned) {
-      final top = g.rectOf(down.$1, down.$2);
-      at = Offset(top.left, top.top + down.$3 * cell);
-    } else {
-      at = g.rectOf(across.$1, across.$2).topLeft;
-    }
-    tabs.add(
-      AreaTab(
+
+    // A tab on [squares] squares; [open]: the square past its end is the
+    // area's too, so the slanted end may reach into it. Otherwise it stays
+    // on its squares, never over a neighbour's wall or the grid's edge.
+    AreaTab tab(
+      Offset at,
+      int squares, {
+      required bool open,
+      bool turned = false,
+      bool low = false,
+    }) {
+      final space = room(squares);
+      var narrow = fitOn(squares);
+      double? most;
+      if (narrow == null) {
+        // Cut: set as narrow as the face allows, then cut to the room.
+        narrow = (100 * space / wide).clamp(60.0, 100.0);
+        most = math.max(space, font);
+      }
+      final set = tabName(name, face, font, narrow, most: most);
+      final width = set.width + 2 * pad;
+      set.dispose();
+      return AreaTab(
         area: a,
         name: name,
         face: face,
         font: font,
         at: at,
         turned: turned,
+        bottom: low,
         width: width,
         height: height,
         pad: pad,
-        slant: slant,
+        slant: open
+            ? slant
+            : (squares * cell - width).clamp(0.0, slant),
         narrow: narrow,
         most: most,
-      ),
-    );
+      );
+    }
+
+    // 1 to 3: flat, top rows, bottom rows, the other rows.
+    AreaTab? flat;
+    for (final (group, low) in <(List<_Run>, bool)>[
+      (top, false),
+      (bottom, true),
+      (rows, false),
+    ]) {
+      final spot = spotIn(group);
+      if (spot == null) continue;
+      final (r, k, w) = spot;
+      final square = g.rectOf(r, k);
+      flat = tab(
+        low ? square.bottomLeft : square.topLeft,
+        w,
+        open: mine(r, k + w),
+        low: low,
+      );
+      break;
+    }
+    if (flat != null) {
+      tabs.add(flat);
+      continue;
+    }
+    // Turned: the longest stretch of left wall, the tab running up it.
+    var left = (0, 0, 0);
+    for (var k = 0; k < grid.cols; k++) {
+      var run = 0;
+      for (var r = 0; r < grid.rows; r++) {
+        run = mine(r, k) && !mine(r, k - 1) ? run + 1 : 0;
+        if (run > left.$3) left = (r - run + 1, k, run);
+      }
+    }
+    Offset upFrom((int, int, int) run) {
+      final square = g.rectOf(run.$1, run.$2);
+      return Offset(square.left, square.top + run.$3 * cell);
+    }
+
+    // The longest flat run, the first of the order above among equals.
+    var longest = top.first;
+    var longestLow = false;
+    for (final (group, low) in <(List<_Run>, bool)>[
+      (top, false),
+      (bottom, true),
+      (rows, false),
+    ]) {
+      for (final run in group) {
+        if (run.$3 > longest.$3) {
+          longest = run;
+          longestLow = low;
+        }
+      }
+    }
+    if (fitOn(left.$3) != null || left.$3 > longest.$3) {
+      tabs.add(
+        tab(
+          upFrom(left),
+          left.$3,
+          open: mine(left.$1 - 1, left.$2),
+          turned: true,
+        ),
+      );
+    } else {
+      final square = g.rectOf(longest.$1, longest.$2);
+      tabs.add(
+        tab(
+          longestLow ? square.bottomLeft : square.topLeft,
+          longest.$3,
+          open: mine(longest.$1, longest.$2 + longest.$3),
+          low: longestLow,
+        ),
+      );
+    }
   }
   return tabs;
+}
+
+/// The runs, row by row in the order of [rows], of the squares of a grid
+/// of [cols] columns that pass [ok]: each the longest stretch of such
+/// squares side by side.
+List<_Run> _rowRuns(
+  Iterable<int> rows,
+  int cols,
+  bool Function(int r, int k) ok,
+) {
+  final out = <_Run>[];
+  for (final r in rows) {
+    var run = 0;
+    for (var k = 0; k < cols; k++) {
+      if (ok(r, k)) {
+        run++;
+      } else {
+        if (run > 0) out.add((r, k - run, run));
+        run = 0;
+      }
+    }
+    if (run > 0) out.add((r, cols - run, run));
+  }
+  return out;
 }
 
 /// The area whose name's tab on grid [g] of [c] is under [at] (with

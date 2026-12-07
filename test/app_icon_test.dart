@@ -109,6 +109,21 @@ void main() {
     );
   });
 
+  test('APP-AST-005 the name under the icon is "Ruby" on Android and iOS '
+      '(owner, 2026-12-07, problem 128: "Ruby Dete..." was cut)', () {
+    expect(
+      File('android/app/src/main/AndroidManifest.xml').readAsStringSync(),
+      contains('android:label="Ruby"'),
+    );
+    final plist = File('ios/Runner/Info.plist').readAsStringSync();
+    expect(
+      RegExp(
+        r'<key>CFBundleDisplayName</key>\s*<string>Ruby</string>',
+      ).hasMatch(plist),
+      isTrue,
+    );
+  });
+
   test('APP-AST-005 the adaptive foreground lies inside the 66 dp circle '
       'every launcher mask keeps', () {
     // Drawn 16% inset: the PNG covers the middle 68% of the 108 dp icon.

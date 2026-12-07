@@ -166,7 +166,7 @@ void main() {
     expect(termOf('area').title, 'Area');
     expect(
       termText(termOf('area')),
-      'A room or zone of the map, inside thick walls, with its name on a '
+      'A room or zone of the grid, inside thick walls, with its name on a '
       'tag. Everyone in the same area shares it.',
     );
     expect(termOf('grid').title, 'Grid');

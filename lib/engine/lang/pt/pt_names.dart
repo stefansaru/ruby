@@ -78,6 +78,107 @@ Adj _or(String m) => (m, '${m}a', '${m}es', '${m}as', false);
 // Objects
 // ---------------------------------------------------------------------
 
+/// The plurals of the objects a rule line can name (the cats' furniture
+/// and every object closed to a cat, the seats and vehicles of the
+/// Christmas rules), said when a case has two or more of the kind (owner,
+/// 2026-12-07, problem 127: "Should use plural if more than one"; agent
+/// draft, TODO 142). A mass noun keeps its singular. Portugal's own names
+/// have theirs in `ptPlurals` (pt_names_pt.dart).
+const Map<String, N> brPlurals = <String, N>{
+  'air mattress': ('colchões infláveis', 'mp'),
+  'anchor winch': ('âncoras', 'fp'),
+  'armchair': ('poltronas', 'fp'),
+  'ball basket': ('carrinhos de bolas', 'mp'),
+  'bank teller counter': ('postos do caixa', 'mp'),
+  'bathtub': ('banheiras', 'fp'),
+  'beach ball': ('bolas de praia', 'fp'),
+  'beach grass': ('capim de duna', 'm'),
+  'bed': ('camas', 'fp'),
+  'bench': ('bancos', 'mp'),
+  'bicycle': ('bicicletas', 'fp'),
+  'bin': ('lixeiras', 'fp'),
+  'blackboard': ('lousas', 'fp'),
+  'boat': ('barcos', 'mp'),
+  'bookcase': ('estantes altas', 'fp'),
+  'bookshelf': ('estantes pequenas', 'fp'),
+  'bread oven': ('fornos de pão', 'mp'),
+  'bread rack': ('prateleiras de pães', 'fp'),
+  'bunk berth': ('beliches', 'mp'),
+  'bus': ('ônibus', 'mp'),
+  'bush': ('arbustos de frutinhas', 'mp'),
+  'canoe': ('canoas', 'fp'),
+  'car': ('carros', 'mp'),
+  'cardboard box': ('caixas de papelão', 'fp'),
+  'cargo net': ('redes de carga', 'fp'),
+  'cart': ('carrinhos', 'mp'),
+  'chair': ('cadeiras', 'fp'),
+  'chimney': ('chaminés', 'fp'),
+  'clothes rack': ('araras de roupas', 'fp'),
+  'corner bench': ('bancos de canto', 'mp'),
+  'corner cafe counter': ('bares de canto', 'mp'),
+  'corner counter': ('balcões de canto', 'mp'),
+  'corner desk': ('escrivaninhas de canto', 'fp'),
+  'corner sofa': ('sofás de canto', 'mp'),
+  'counter': ('balcões', 'mp'),
+  'cow': ('vacas', 'fp'),
+  'crate': ('caixotes', 'mp'),
+  'desk': ('escrivaninhas', 'fp'),
+  'driver seat': ('assentos do maquinista', 'mp'),
+  'duck': ('patos', 'mp'),
+  'flower bed': ('canteiros', 'mp'),
+  'flower stall': ('bancas de flores', 'fp'),
+  'food bowl': ('tigelas de comida', 'fp'),
+  'fountain': ('chafarizes', 'mp'),
+  'haystack': ('montes de feno', 'mp'),
+  'hedge': ('cercas vivas', 'fp'),
+  'kiosk': ('quiosques', 'mp'),
+  'kitchen worktop': ('bancadas de cozinha', 'fp'),
+  'ladder': ('escadas', 'fp'),
+  'lamp': ('postes de luz', 'mp'),
+  'long bench': ('bancos compridos', 'mp'),
+  'long sofa': ('sofás compridos', 'mp'),
+  'long table': ('mesas compridas', 'fp'),
+  'mat': ('colchonetes', 'mp'),
+  'palm': ('palmeiras', 'fp'),
+  'pastry case': ('expositores de doces', 'mp'),
+  'pig': ('porcos', 'mp'),
+  'plant': ('plantas em vaso', 'fp'),
+  'planter': ('floreiras', 'fp'),
+  'reeds': ('juncais', 'mp'),
+  'rock pool': ('poças de maré', 'fp'),
+  'rose bush': ('roseiras', 'fp'),
+  'safe': ('cofres', 'mp'),
+  'scratching post': ('arranhadores', 'mp'),
+  'seat': ('assentos', 'mp'),
+  'seat pair table': ('bancos com mesinha', 'mp'),
+  'seesaw': ('gangorras', 'fp'),
+  'service counter': ('guichês', 'mp'),
+  'serving counter': ('balcões de servir', 'mp'),
+  'shelf': ('prateleiras', 'fp'),
+  'ship wheel': ('lemes', 'mp'),
+  'shop counter': ('caixas registradoras', 'fp'),
+  'skylight': ('claraboias', 'fp'),
+  'sledge': ('trenozinhos', 'mp'),
+  'sleigh': ('trenós', 'mp'),
+  'slide': ('escorregadores', 'mp'),
+  'sofa': ('sofás', 'mp'),
+  'stool': ('banquinhos', 'mp'),
+  'swim ring': ('boias', 'fp'),
+  'swing': ('balanços', 'mp'),
+  'table': ('mesas', 'fp'),
+  'toboggan': ('trenós de madeira', 'mp'),
+  'tool bench': ('bancadas de ferramentas', 'fp'),
+  'trough': ('cochos', 'mp'),
+  'trunk': ('baús', 'mp'),
+  'umbrella': ('guarda-sóis', 'mp'),
+  'vanity unit': ('gabinetes de pia', 'mp'),
+  'volleyball net': ('redes de vôlei', 'fp'),
+  'wagon': ('carroças', 'fp'),
+  'wardrobe': ('guarda-roupas', 'mp'),
+  'washer': ('máquinas de lavar', 'fp'),
+  'washing line': ('varais', 'mp'),
+};
+
 const Map<String, N> brObjects = <String, N>{
   'chair': ('cadeira', 'f'),
   'bed': ('cama', 'f'),
@@ -1269,6 +1370,11 @@ mixin PtNames on WordingBase {
   /// on the ship.
   N? noun(NameKind kind, String key, [String? place]) =>
       placed(_brTable(kind) ?? const <String, N>{}, key, place);
+
+  /// The plural of object [key] a rule line says when a case has two or
+  /// more of the kind ([brPlurals]; owner, 2026-12-07, problem 127), or
+  /// null. Portugal overrides it for its own names.
+  N? pluralNoun(String key) => brPlurals[key];
 
   /// The title adjective [key], or null.
   Adj? adjective(String key) => brTitleAdjectives[key];

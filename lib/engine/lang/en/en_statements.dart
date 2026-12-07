@@ -36,6 +36,31 @@ const Set<String> enPlurals = <String>{
   'larder shelves', 'bean sacks', 'spice sacks',
 };
 
+/// The English plurals [enPlural]'s endings cannot make: an irregular word, a name
+/// with words after its noun, and a name with no plural (a mass noun).
+/// Keyed by the name as shown, US names included.
+const Map<String, String> enIrregularPlurals = <String, String>{
+  'shelf': 'shelves',
+  'small bookshelf': 'small bookshelves',
+  'seat with a table': 'seats with a table',
+  'beach grass': 'beach grass',
+};
+
+/// [name] (an object's name as shown) in the plural, as a rule line says
+/// two or more of a kind ([severalOf]; owner, 2026-12-07, problem 127):
+/// "potted plants", "benches", "berry bushes", "vanities". A name that is
+/// a plural already ([enPlurals]) stays as it is.
+String enPlural(String name) {
+  if (enPlurals.contains(name)) return name;
+  final irregular = enIrregularPlurals[name];
+  if (irregular != null) return irregular;
+  if (RegExp(r'(s|sh|ch|x|z)$').hasMatch(name)) return '${name}es';
+  if (RegExp(r'[^aeiou]y$').hasMatch(name)) {
+    return '${name.substring(0, name.length - 1)}ies';
+  }
+  return '${name}s';
+}
+
 /// The areas one is "on" and not "in": "on the **Terrace**" (tutorial
 /// audit B8, owner 2026-12-03: a per-area preposition). Keyed by the
 /// English (UK) name of the area, the key every case stores.
@@ -72,6 +97,13 @@ mixin EnCommon on WordingBase {
   /// The object [kind] of case [c] as English says it: "chair".
   String objectName(CaseDef c, int kind) =>
       name(NameKind.object, c.kinds[kind].name);
+
+  /// The name of object [kind] as a rule line says it: in the plural when
+  /// the case has two or more ([severalOf]; owner, 2026-12-07, problem
+  /// 127): "except the potted plants".
+  String ruleObjectName(CaseDef c, int kind) => severalOf(c, kind)
+      ? enPlural(objectName(c, kind))
+      : objectName(c, kind);
 
   /// The area [a] of case [c]: "Kitchen". Asked for with the case's place,
   /// as every area is (English has one word for every place).
@@ -501,7 +533,7 @@ mixin EnStatements on WordingBase, EnCommon {
     final (form, kinds) = line;
     // Each object named is a link to its card (owner, 2026-12-07, problem
     // 111: "Everywhere tappable"); the words read the same.
-    String named(int k) => objectMark(c.kinds[k], objectName(c, k));
+    String named(int k) => objectMark(c.kinds[k], ruleObjectName(c, k));
     return switch (form) {
       ClimbForm.every => 'Cats can sit on every object.',
       ClimbForm.except =>
@@ -553,7 +585,7 @@ mixin EnStatements on WordingBase, EnCommon {
           onVehicles.contains(c.kinds[k].name)
               ? 'on'
               : objectPrep(c, k, Mode.christmas),
-          objectMark(c.kinds[k], objectName(c, k)),
+          objectMark(c.kinds[k], ruleObjectName(c, k)),
         ),
     ];
     final never = kinds.isEmpty ? '' : ', never ${places(kinds, 'or')}';

@@ -42,6 +42,14 @@ int objectCount(CaseDef c, int kind) {
   return kind < 0 || kind >= counts.length ? 0 : counts[kind];
 }
 
+/// True when case [c] has two objects or more of [kind] (each counted
+/// once, [objectCount]): a rule line that names the kind then says it in
+/// the plural, "Cats can sit on every object except the potted plants.",
+/// "never on the chairs or the sleigh" (GEN-071, GEN-073; owner,
+/// 2026-12-07, problem 127: "Should use plural if more than one"). Decided
+/// here once; each language holds its own plural forms.
+bool severalOf(CaseDef c, int kind) => objectCount(c, kind) > 1;
+
 /// One line of an object's card in one story (GEN-078; owner, 2026-12-05,
 /// "This mode only"): which it is is decided here, once for every
 /// language ([WordingBase.objectUseLines]); each language says it

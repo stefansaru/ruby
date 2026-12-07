@@ -1646,3 +1646,18 @@ Written into this log by the docs audit of 2026-12-06. Not seen on a phone (TODO
   Romanian ones in no pack; docs/features/Translation.md). 31 titles of the Detective and
   Christmas packs named another area (GEN-033's 42 characters), the puzzles the same.
   New test `test/lang/area_tags_test.dart`.
+
+## Area names flat at the best spot, one click per object, the jingle, "Ruby" under the icon (2026-12-07, night; problems 124, 125, 128)
+
+- An area's name goes whole and flat at the best spot: its top rows, else its bottom rows
+  (the tab standing on the bottom wall inside the area), else its other rows, a spot clear
+  of objects first; turned or cut only when no flat spot holds it (owner, "Whole name,
+  flat, best spot"; APP-UX-008; `areaTabs`, `AreaTab.bottom`). Over every pack case,
+  flat / turned / cut: en-GB 8962 / 595 / 32 before, 9503 / 86 / 0 after; ro 8839 / 702 /
+  48 before, 9482 / 99 / 8 after. Pictures in `output/p124/`.
+- While a board is drawn, one click per object, in step, on sixteen SoundPool players;
+  the case-solved jingle always plays: not dropped by the cap of three, nor late, got
+  ready at start, two players (owner, "One click per object, in step"; APP-UX-011,
+  APP-UX-030).
+- The name under the icon is "Ruby" on Android and iOS (APP-AST-005); the working title
+  stays (TODO 49).

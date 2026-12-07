@@ -670,7 +670,7 @@ mixin FrStatements on WordingBase, FrCommon {
   }
 
   /// "la table", "l'étagère": object [k] with its article.
-  String _theObject(CaseDef c, int k) => objectNoun(c, k).theWord;
+  String _theObject(CaseDef c, int k) => ruleNoun(c, k).theWord;
 
   /// Agent draft of the owner's English of 2026-12-05 (GEN-073 as amended,
   /// problem 102; TODO 142): "Les chats peuvent aussi s'asseoir sur la

@@ -15,6 +15,8 @@ The app's icon, on every platform the repository builds, is the owner's drawing 
 
 All of them are written by `tool/cut_icon.py` from the one source; none is drawn by hand.
 
+**The name under the icon is "Ruby"** (since 2026-12-07): Android's launcher label (`android:label` in `android/app/src/main/AndroidManifest.xml`) and iOS's display name (`CFBundleDisplayName` in `ios/Runner/Info.plist`). *Why:* owner, 2026-12-07, `input/problem128.jpeg`: "App name should be Ruby. Currently it appears as 'Ruby Dete...' in Android. If we write the name shorter, it should appear nicer." A launcher gives a label about a dozen letters before it cuts it. Only the label under the icon changed: the working title "Ruby Detective Sudoku" (the title on the main page, the store listing, the docs) stays until the game is renamed (TODO 49), and the rename then decides the label again. Until 2026-12-07 the label was "Ruby Detective Sudoku" (docs/History.md).
+
 ## Why
 Owner, 2026-12-03 (TODO 225): the icon of the time (`sprites/icon_ruby.png`, a 3 x 3 map with two detectives and a ruby under a lens) "too small to read from afar"; chosen "Question mark + ruby dot", "Pixel art, warm brown". Owner, 2026-12-04, delivering the drawing: "there is the new app icon to use, similar to the icon of amethyst with a questionmark, easier to see if it's small". White because amethyst's adaptive plate is white (its commit "white launcher-icon background", FFE0B2 to FFFFFF): the two games sit side by side as one family, and the dark brown outline keeps the cream mark clear on white.
 
@@ -24,6 +26,8 @@ Owner, 2026-12-03 (TODO 225): the icon of the time (`sprites/icon_ruby.png`, a 3
 - [x] Every iOS icon has the size Contents.json gives and no alpha; the web icons have their sizes (`test/app_icon_test.dart`; the store icon lives in `sprites/`, which git ignores, so it is checked by looking, 512 x 512 RGB)
 - [x] Looked at in a circle mask, a rounded square and bare, at 48 and 192 px (`output/shots/art_round9/icon_preview.png`, 2026-12-04)
 - [ ] Seen on the owner's phone, on the home screen and in the app drawer (TODO 220; TODO 225 closed 2026-12-04)
+- [x] The label under the icon is "Ruby" on Android and iOS (`test/app_icon_test.dart`, 2026-12-07)
+- [ ] "Ruby" seen whole under the icon on the owner's phone
 
 ## Implementation
 `tool/cut_icon.py` (run by `tool/cut_sheets.py`'s `cut_icon` through `launcher_icons` in `tool/cut_sheets_ruby.py` whenever the source exists); `android/app/src/main/res/`, `ios/Runner/Assets.xcassets/AppIcon.appiconset/`, `web/`.

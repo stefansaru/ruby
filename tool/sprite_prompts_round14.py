@@ -729,8 +729,41 @@ def cut_all(c):
             "2026-12-06: the dark one-square drawings, lighter": cut_one(c)}
 
 
+# ---------------------------------------------------------------------------
+# The standing washing line asked again with its washing on ONE side (owner,
+# 2026-12-07, problem 129; docs/Art.md 12.57): tool/sprite_prompts_round15.py,
+# joined here as this file is joined in round 13. Once every sheet of this
+# round has arrived, the owner line names only the new round.
+import sprite_prompts_round15 as round15  # noqa: E402
+
+LIGHT_SHEETS = list(SHEETS)
+if all((ROOT / "sprites" / f"{s}.png").exists() for s in LIGHT_SHEETS):
+    FIRST_TEXT = round15.FIRST_TEXT
+else:
+    FIRST_TEXT += " " + round15.FIRST_TEXT
+SHEETS += round15.SHEETS
+RATIOS.update(round15.RATIOS)
+_prompts_before_round15 = prompts
+_notes_before_round15 = notes
+_cut_all_before_round15 = cut_all
+
+
+def prompts(p):  # noqa: F811
+    return {**_prompts_before_round15(p), **round15.prompts(p)}
+
+
+def notes(p):  # noqa: F811
+    return {**_notes_before_round15(p), **round15.notes(p)}
+
+
+def cut_all(c):  # noqa: F811
+    return {**_cut_all_before_round15(c), **round15.cut_all(c)}
+
+
 def main():
-    """The three prompts, each with its heading, to output/prompts_light/."""
+    """The light round's prompts, each with its heading, to
+    output/prompts_light/ (the washing line of round 15 too; it also writes
+    its own: tool/sprite_prompts_round15.py)."""
     sys.path.insert(0, str(Path(__file__).resolve().parent))
     import write_sprite_prompts as p
     out = ROOT / "output" / "prompts_light"

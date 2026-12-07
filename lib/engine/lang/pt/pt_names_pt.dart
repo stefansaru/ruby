@@ -12,6 +12,38 @@ library;
 import '../words.dart';
 import 'pt_names.dart';
 
+/// The plurals of Portugal's own object names ([ptObjects]) that a rule
+/// line can name, said when a case has two or more of the kind (owner,
+/// 2026-12-07, problem 127; agent draft, TODO 142). Every other object
+/// takes Brazil's ([brPlurals]).
+const Map<String, N> ptPlurals = <String, N>{
+  'air mattress': ('colchões de ar', 'mp'),
+  'beach grass': ('erva de duna', 'f'),
+  'bin': ('caixotes do lixo', 'mp'),
+  'blackboard': ('quadros de giz', 'mp'),
+  'bunk berth': ('beliches de comboio', 'mp'),
+  'bus': ('autocarros', 'mp'),
+  'bush': ('arbustos de bagas', 'mp'),
+  'cardboard box': ('caixas de cartão', 'fp'),
+  'clothes rack': ('bengaleiros', 'mp'),
+  'corner desk': ('secretárias de canto', 'fp'),
+  'desk': ('secretárias', 'fp'),
+  'fountain': ('fontes', 'fp'),
+  'hedge': ('sebes', 'fp'),
+  'lamp': ('candeeiros de rua', 'mp'),
+  'mat': ('colchões de ginástica', 'mp'),
+  'reeds': ('canaviais', 'mp'),
+  'seesaw': ('balancés', 'mp'),
+  'service counter': ('guichés', 'mp'),
+  'slide': ('escorregas', 'mp'),
+  'swing': ('baloiços', 'mp'),
+  'trough': ('manjedouras', 'fp'),
+  'vanity unit': ('móveis de lavatório', 'mp'),
+  'volleyball net': ('redes de voleibol', 'fp'),
+  'wardrobe': ('roupeiros', 'mp'),
+  'washing line': ('estendais', 'mp'),
+};
+
 const Map<String, N> ptObjects = <String, N>{
   // The objects of input/new26 (owner's room audit, "Approve all",
   // 2026-12-05): agent drafts (TODO 142).

@@ -5,6 +5,31 @@ docs describe the present; this one keeps the reasons from being lost.
 
 ## 2026-12-07
 
+### 2026-12-07, night: where an area's name goes, the board's clicks, the jingle, the label (problems 124, 125, 128)
+
+- Until 2026-12-07 **an area's name hung from the area's longest stretch of top wall**,
+  or was turned up its longest stretch of left wall when the name did not fit across and
+  that wall was longer; then set narrower, then cut. A Garage in an L had its name on the
+  third row ("Garaj", problem 124), a Kitchen two squares wide had its name turned, and
+  "Acoperișuri" was cut on its one square of top wall while its bottom row had two
+  (problem 125). Since then the whole name goes flat at the best spot: top rows, bottom
+  rows (the tab standing on the bottom wall), other rows; turned or cut only when no flat
+  spot holds it (owner, "Whole name, flat, best spot"; APP-UX-008). Until then the
+  slanted end of a tab could reach past the grid's edge or over a neighbour's wall.
+- From 2026-12-05 to 2026-12-07 **the board's pops were "few clean pops"**: at most one
+  every 250 ms and four a board (`CaseMotion.popGapMs`, `maxPops`), on two players; on
+  most boards two or three were heard. Since then one click per object, in step, on
+  sixteen players of Android's SoundPool, outside the cap of three at once (owner, "One
+  click per object, in step"; APP-UX-011, APP-UX-030).
+- Until 2026-12-07 **the case-solved jingle could be dropped**: by the cap of three
+  effects at once (the last placement's `place`, `target_found`, `case_solved` over the
+  `place` and `right` of a quick placement before it), for being more than 150 ms late on
+  its first play (its player was not got ready at start), or when solved again within
+  1.4 s (one player). Since then it always plays (APP-UX-011).
+- Until 2026-12-07 **the name under the app's icon was "Ruby Detective Sudoku"**, which a
+  launcher cut to "Ruby Dete..." (owner, problem 128). Since then "Ruby" on Android and
+  iOS; the working title stays (APP-AST-005, TODO 49).
+
 ### 2026-12-07, evening: crosses on the water, the water link, the statue, cut tabs (problems 120 to 123)
 
 - From 2026-12-05 (problem 97: "please do not show the X on the water, i mean we already
@@ -1382,3 +1407,42 @@ dark and full for the other"), "what blocks is darker and full" (final checks), 
 drafts README "objects that block look dark and full". Many came back near-black, deep
 maroon or dark walnut, and stood out in the map as dark blots; now a blocking object is
 solid and full in the same medium warm colours as the rest of the furniture.
+
+## The pages of a book before the owner's rulings of 2026-12-07
+
+Until the owner's rulings of 2026-12-07 (problems 130 to 132, docs/features/Books.md, "The
+books of 2026-12-07"):
+
+- Every case was two facing pages, a 4x4 too; a single "Notes" page (a heading on a blank
+  page) came after the pages of words only when the first chapter would otherwise open on a
+  right page, and every chapter was a spread of two pages.
+- The contents put the chapter's number on the left, "Home (very easy, easy)" in the
+  middle and the page on the right; the front matter and the solutions had no number on
+  the left.
+- A chapter's page listed each case as "1  Home  4×4  page 10": the case's number, the
+  place (where its title had been until 2026-12-05), the size, the page.
+- The practice grid stood beside the last card whenever the cards were odd in number (5,
+  7, 9 people: every 5x5, 7x7 and 9x9 case), else under the cards with 10 points above it
+  and the rest of the page empty below.
+- "You can be on: ..." and "Nobody can be on: ..." stood under the grid on its page, and the
+  case's rules in the box of statements on the left page. The rules were the detective's
+  (`describeRules(c)` without the mode), so no cat case printed its climbing or water
+  line, and a rule's links printed as raw marks. "You can be on" went by `canOccupy`
+  alone, so a cat case could say "Nobody can be on: bookshelf" beside "Cats can sit on
+  every object". Those lines and a chapter's page of objects and areas printed the keys
+  of the data ("Nobody can be on: fir tree") where the statements said "Christmas tree".
+- The line under a case's head counted everyone but the silent piece, the kitten too
+  ("3 cats" where four cats stand).
+- The books' own words said "map": "What you will see on the map", "Not every map has all
+  of them", the promo square "One page of statements, one page of map".
+
+## The standing washing line spread both ways (until 2026-12-07)
+
+Until the owner's ruling of 2026-12-07 (problem 129, docs/Art.md 12.57), the second try of
+the washing line (`objects_long_62`, 2026-12-03, `LINE_REFERENCE` in
+`tool/sprite_prompts_round6.py`) asked the STANDING line with each piece of washing "pegged
+to the line at its middle and spreading a little to its left and right ... nothing hanging
+off to one side", because the first try's standing lines read as a coat stand. Variant 1
+came back so and was accepted; on a page of the Cats book the owner read it as clothes on
+both sides of the line, and since then the standing washing line hangs all its washing on
+one side.

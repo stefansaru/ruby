@@ -41,7 +41,7 @@ the books keep as a heading).
 - Wherever a statement, the find's card, a hint or a lesson says "area" or "grid" ("in her
   area", "edge of the grid", "Exactly one person is in its area", "on the same grid"), the
   word is tappable and opens a card with a computed picture. Approved copy: "Area: A room
-  or zone of the map, inside thick walls, with its name on a tag. Everyone in the same
+  or zone of the grid, inside thick walls, with its name on a tag. Everyone in the same
   area shares it." and "Grid: The whole board of squares. There is one person in each row
   and each column. Some cases have two grids, each with its own rows and columns."
 - "When pressing over the name of an object, e.g. pig and there are two kinds of pigs

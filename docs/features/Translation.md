@@ -988,3 +988,39 @@ titles over GEN-033's 42 characters in a language, so the generator named those 
 after another area: 31 titles changed in the regeneration of the evening (Detective
 tutorial 2, easy 1, hard 1, huge 3; Christmas 24), the puzzles the same ("The Favourite
 Painting in the Dino Room" is now "... in the Hall").
+
+## Rulings of 2026-12-07, late (problems 126 and 127)
+
+- **Romanian: "în cafenea", not "în sala de cafenea"** (owner, 2026-12-07, problem 126:
+  "Era în cafenea, nu în sala de cafenea"). The Cat Cafe's Cafe Room ("Cafenea" on its
+  tab) lost the words "sala de" before its name in a sentence (`RoArea`'s `between`):
+  "Era în **cafenea**.", the link on "cafenea" as before. *Why:* the tab already is the
+  room's whole name; "sala de cafenea" reads as a room inside a café, which the place is
+  itself. Looked at the same day: no other Romanian area has words before its name
+  (`between`); the two with words after it read rightly ("pe **terasa** de pe acoperiș",
+  "în **curtea** din spate"). Left for the owner: the areas whose sentence says more than
+  the tab, "Târg festiv" said "la **târgul de Crăciun**" (Christmas Market), "Piață" said
+  "în **piața ceasului**" (Clock Square), "Sală sport" said "în **sala de sport**" (Gym),
+  "Casă în copac" said "în **casa din copac**" (Tree House) and "Cușete" said "în
+  **vagonul de dormit**" (Sleeper); none is in the problem's shape (a prefix before the
+  tab's own word), so none was changed.
+- **A rule line names two or more objects of a kind in the plural, every language**
+  (owner, 2026-12-07, problem 127: "Should use plural if more than one, i.e 'potted
+  plants'"; GEN-071, GEN-073). When the case has two or more objects of a kind a rule line
+  names (each counted once however many squares it covers), the cats' line and the
+  Christmas rule line say the plural: "Cats can sit on every object except the potted
+  plants." / "Pisicile pot sta pe orice obiect, în afară de plantele în ghivece."; "Reindeer
+  stay only in the Yard, never on the sleighs." / "Renii stau doar în curte, niciodată pe
+  sănii.". With one, the singular as before. Which kinds is decided once (`severalOf`,
+  `base.dart`); each language keeps the plurals of every kind a rule line can name in its
+  own folder (English `enPlural` with `enIrregularPlurals`; `dePlurals` in the dative,
+  "auf den Topfpflanzen"; `esPlurals`, "excepto las plantas en maceta"; `frPlurals`, "sauf
+  les plantes en pot"; `itPlurals`, "tranne sulle piante in vaso"; `plPlurals`, "oprócz
+  roślin doniczkowych"; `brPlurals` and Portugal's own `ptPlurals`, "exceto as plantas em
+  vaso"; `roPlurals`, bare after a preposition, "pe scaune", with the article when words
+  follow, "plantele în ghivece"). A noun said only in the plural (bean sacks, the Polish
+  "sanie") or a mass noun (beach grass, the Polish "trzcina") keeps its word. The
+  non-English plurals are agent drafts (TODO 142). *Why:* the singular with two on the
+  grid reads as if one of them were open. The statements needed nothing: a kind with
+  two or more objects is "a potted plant" there (GEN-074), and the solved line and the
+  hint's "is on the seat with a table" name the one object of one square.

@@ -48,6 +48,21 @@ void main() {
     );
   });
 
+  test('the cat café\'s Cafe Room is "în cafenea" in Romanian, not "în '
+      'sala de cafenea" (owner, 2026-12-07, problem 126)', () {
+    final cafe = parseCase(
+      _cafe
+          .replaceFirst('area N Nap Room', 'area N Cafe Room')
+          .replaceFirst('kind b sit cat bed', 'kind b sit chair'),
+    );
+    expect(ro.name(NameKind.area, 'Cafe Room'), 'Cafenea');
+    expect(_plain(ro.clue(cafe, cafe.clues[0], Mode.cat)), 'Era în cafenea.');
+    expect(
+      ro.clue(cafe, cafe.clues[0], Mode.cat),
+      contains('**[[area:0|cafenea]]**'),
+    );
+  });
+
   test('the Spanish tabs say the room: "Sala de siesta", "Sala de juegos"', () {
     expect(es.name(NameKind.area, 'Nap Room'), 'Sala de siesta');
     expect(es.name(NameKind.area, 'Play Room'), 'Sala de juegos');

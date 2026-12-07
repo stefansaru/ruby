@@ -9,6 +9,7 @@ import 'package:ruby/engine/case_text.dart';
 import 'package:ruby/engine/glossary.dart'
     show areaLinkOf, areaOfLink, areaSquares, objectLinkOf, waterLinkOf;
 import 'package:ruby/engine/lang/base.dart';
+import 'package:ruby/engine/lang/en/en_statements.dart' show enPlural;
 import 'package:ruby/engine/lang/lang.dart';
 import 'package:ruby/engine/model.dart';
 import 'package:ruby/engine/story.dart';
@@ -257,9 +258,11 @@ void main() {
             expect(said, startsWith('Cats can also sit '), reason: c.id);
             for (final k in kinds) {
               expect(c.climb, contains(k));
+              // In the plural when the case has two or more (problem 127).
+              final one = en.name(NameKind.object, c.kinds[k].name);
               expect(
                 said,
-                contains(en.name(NameKind.object, c.kinds[k].name)),
+                contains(objectCount(c, k) > 1 ? enPlural(one) : one),
                 reason: c.id,
               );
             }

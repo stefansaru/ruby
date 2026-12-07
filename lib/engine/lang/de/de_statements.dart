@@ -652,9 +652,11 @@ mixin DeStatements on WordingBase, DeCommon {
 
   /// "auf dem **Tisch**", "im **Karton**": object [k] where one sits, in
   /// the dative with its article, linked to its card and not bold (a rule
-  /// line, as the owner's approved English has it).
+  /// line, as the owner's approved English has it). In the plural when
+  /// the case has two or more ([ruleNoun], problem 127): "auf den
+  /// **Tischen**".
   String _onThe(CaseDef c, int k, String prep) {
-    final n = objectNoun(c, k);
+    final n = ruleNoun(c, k);
     return '${dePrepArticle(prep, DeDet.def, DeCase.dat, n.g)} '
         '${objectMark(c.kinds[k], n.words(DeCase.dat, DeDet.def))}';
   }

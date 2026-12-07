@@ -140,6 +140,29 @@ def has_case_head(text, n):
     return re.search(r'(?<!\w)%s(?!\d)' % re.escape(case_head(n)),
                      text) is not None
 
+def size_of(case):
+    return '%d×%d' % (case['rows'], case['cols'])
+
+
+# A case of a grid up to 5x5 is one page: its statements stacked on the
+# left, its grid above its practice grid on the right; it may fall on any
+# page. A larger case is two facing pages, statements and practice grid on
+# the left (even) page, the grid on the right; a ruled Notes page goes
+# before it when it would start on a right page (owner, 2026-12-07,
+# problems 131 and 132, ruling "Any page, no filler").
+ONE_PAGE_SIDE = 5
+
+
+def one_page(case):
+    return max(case['rows'], case['cols']) <= ONE_PAGE_SIDE
+
+
+def flat(text):
+    """Text of a PDF page or of a line as the checks compare it: one space
+    between words, the size sign as an x."""
+    return ' '.join(text.replace('×', 'x').split())
+
+
 CM = 1 / 2.54
 
 # How much a portrait's tile is enlarged on a card (`Pictures.avatar`).
@@ -604,8 +627,12 @@ def squares_note(thing):
 # -------------------------------------------------------------------- pages
 
 class Book:
-    def __init__(self, book, size, target, work, sample=None):
+    def __init__(self, book, size, target, work, sample=None, measured=None):
         self.book = book
+        # Where the cards of a two-page case end, in inches below the top
+        # of the text, as measured in a first PDF (`main`): the practice
+        # grid under them then takes the room there is and is centred in it.
+        self.measured = measured or {}
         self.words = BOOKS[book]
         self.size = size
         self.target = target
@@ -653,6 +680,17 @@ class Book:
         field(footer, 'PAGE', '1', size=9, colour='666666')
         self.number = {case['id']: i + 1 for i, case in enumerate(self.cases)}
         self.first = True
+        # The page being written (from 1), where each case and chapter
+        # starts, and the Notes pages put in as filler: every part knows
+        # how many pages it takes, and `check_pdf` checks the PDF against
+        # these numbers (a part that ran over moves everything after it).
+        self.page = 0
+        self.at = {}
+        self.fillers = []
+        # The width of each practice grid of a two-page case, in inches, and
+        # the cases whose grid stands beside the last card.
+        self.grids = {}
+        self.besides = []
         # Cases whose practice grid is narrower than `practice_min`.
         self.cramped = []
 
@@ -708,6 +746,8 @@ class Book:
             self.first = False
         else:
             page_break(self.doc)
+        self.page += 1
+        return self.page
 
     # -- front matter
 
@@ -747,35 +787,49 @@ class Book:
         self.new_page()
         self.brand()
         self.heading('Contents')
-        rows = [('How to play', 'howto'), ('What the words mean', 'words')]
-        table = plain_table(self.doc, 0, 3, [0.5, self.w - 1.3, 0.8])
+        # The page number first, then the part; a chapter as "1. Home",
+        # its levels after it (owner, 2026-12-07, problem 130: "should
+        # start with the page number on the left side, followed by the
+        # chapters"; until then the chapter's number stood on the left and
+        # the page on the right).
+        widths = [0.6, self.w - 0.6]
+        table = plain_table(self.doc, 0, 2, widths)
 
-        def line(left, text, anchor, bold=False):
+        def line(text, anchor, bold=False, after=''):
             cells = table.add_row().cells
             for i, cell in enumerate(cells):
-                cell.width = Inches([0.5, self.w - 1.3, 0.8][i])
+                cell.width = Inches(widths[i])
                 cell_border(cell)
-            run(clear(cells[0]), left, 11, colour='888888')
-            link(clear(cells[1]), anchor, text, 11, bold=bold)
-            p = clear(cells[2])
-            p.alignment = WD_ALIGN_PARAGRAPH.RIGHT
-            field(p, 'PAGEREF %s \\h' % anchor, '0', 11)
+            field(clear(cells[0]), 'PAGEREF %s \\h' % anchor, '0', 11,
+                  colour='888888')
+            p = clear(cells[1])
+            link(p, anchor, text, 11, bold=bold)
+            if after:
+                run(p, after, 11, colour='555555')
 
-        for text, anchor in rows:
-            line('', text, anchor)
+        line('How to play', 'howto')
+        line('What the words mean', 'words')
         for i, chapter in enumerate(self.data['chapters']):
-            mine = self.of_chapter(i)
-            levels = []
-            for c in mine:
-                if c['tier'] not in levels:
-                    levels.append(c['tier'])
-            line('%d' % (i + 1),
-                 '%s   (%s)' % (chapter['name'], ', '.join(levels).lower()),
-                 'chapter_%d' % (i + 1), bold=True)
-        line('', 'Solutions', 'solutions')
+            line(self.chapter_line(i, chapter), 'chapter_%d' % (i + 1),
+                 bold=True, after='   (%s)' % ', '.join(
+                     self.levels(self.of_chapter(i))).lower())
+        line('Solutions', 'solutions')
+
+    @staticmethod
+    def chapter_line(index, chapter):
+        """"1. Home": a chapter in the contents (owner, 2026-12-07)."""
+        return '%d. %s' % (index + 1, chapter['name'])
+
+    @staticmethod
+    def levels(cases):
+        out = []
+        for c in cases:
+            if c['tier'] not in out:
+                out.append(c['tier'])
+        return out
 
     def howto_page(self):
-        self.new_page()
+        self.at['howto'] = self.new_page()
         self.brand()
         self.heading('How to play', anchor='howto')
         p = self.doc.add_paragraph()
@@ -855,16 +909,44 @@ class Book:
             self.term_table(terms, 3)
         return len(pages)
 
+    # A Notes page is ruled (owner, 2026-12-07: "the Notes page should have
+    # horizontal grid lines"): lines this far apart, in inches, about the
+    # 8 mm of ruled paper.
+    RULE_GAP = 0.32
+
     def notes_page(self):
-        self.new_page()
+        """A ruled page: as filler, so that a two-page case starts on a left
+        page (owner, 2026-12-07), and as a place to write."""
+        self.fillers.append(self.new_page())
         self.brand()
-        self.heading('Notes')
+        self.heading('Notes', after=6)
+        # A table of rows of a fixed height, each with a line under it:
+        # paragraphs with a border would be drawn as one box by Word.
+        lines = int((self.h - 1.0) / self.RULE_GAP)
+        table = plain_table(self.doc, lines, 1, [self.w])
+        for row in table.rows:
+            tr = row._tr.get_or_add_trPr()
+            height = OxmlElement('w:trHeight')
+            height.set(qn('w:val'), str(round(self.RULE_GAP * 1440)))
+            height.set(qn('w:hRule'), 'exact')
+            tr.append(height)
+            cell = row.cells[0]
+            borders = cell._tc.get_or_add_tcPr().find(qn('w:tcBorders'))
+            bottom = borders.find(qn('w:bottom'))
+            bottom.set(qn('w:val'), 'single')
+            bottom.set(qn('w:sz'), '4')
+            bottom.set(qn('w:color'), 'BBBBBB')
+            hairline(cell.paragraphs[0])
 
     # -- chapters and cases
 
     def chapter_spread(self, index, chapter, cases):
         doc = self.doc
-        self.new_page()
+        # A chapter's two pages may start on any page: they are read one
+        # after the other, not side by side, and a filler page before a
+        # chapter would only add blank paper (2026-12-07, with the one-page
+        # cases).
+        self.at['chapter_%d' % (index + 1)] = self.new_page()
         self.brand(chapter['name'])
         for _ in range(4):
             tight(doc.add_paragraph())
@@ -874,34 +956,30 @@ class Book:
             colour='888888')
         self.heading(chapter['name'], 34, anchor='chapter_%d' % (index + 1),
                      after=4)
-        levels = []
-        for c in cases:
-            if c['tier'] not in levels:
-                levels.append(c['tier'])
         p = doc.add_paragraph()
         tight(p, after=22)
-        run(p, ' \u00b7 '.join(levels).upper(), 10, bold=True, colour='B03A2E')
-        widths = [0.45, self.w - 2.25, 0.9, 0.9]
-        table = plain_table(doc, len(cases), 4, widths)
+        run(p, ' \u00b7 '.join(self.levels(cases)).upper(), 10, bold=True,
+            colour='B03A2E')
+        # Each case as "page 10   4\u00d74   Case 1": the page first, then the
+        # size, then the case (owner, 2026-12-07, problem 131). No place:
+        # it is the chapter's on every line.
+        widths = [1.1, 0.9, self.w - 2.0]
+        table = plain_table(doc, len(cases), 3, widths)
         for i, case in enumerate(cases):
             cells = table.rows[i].cells
             n = self.number[case['id']]
-            run(clear(cells[0]), '%d' % n, 12, colour='888888')
-            # The place, where the title was (2026-12-05, APP-UX-025).
-            link(clear(cells[1]), 'case_%d' % n, self.place_of(case), 13)
-            run(clear(cells[2]), '%d\u00d7%d' % (case['rows'], case['cols']),
-                11, colour='666666')
-            p = clear(cells[3])
-            p.alignment = WD_ALIGN_PARAGRAPH.RIGHT
-            run(p, 'page ', 10, colour='666666')
-            field(p, 'PAGEREF case_%d \\h' % n, '0', 10, colour='666666')
+            p = clear(cells[0])
+            run(p, 'page ', 11, colour='666666')
+            field(p, 'PAGEREF case_%d \\h' % n, '0', 11, colour='666666')
+            run(clear(cells[1]), size_of(case), 11, colour='666666')
+            link(clear(cells[2]), 'case_%d' % n, case_head(n), 13)
             for cell in cells:
                 cell_margins(cell, top=90, bottom=90)
 
-        # The facing page: what the maps of this place show.
+        # The next page: what the grids of this place show.
         self.new_page()
         self.brand(chapter['name'])
-        self.heading('What you will see on the map', 18, after=10)
+        self.heading('What you will see on the grid', 18, after=10)
         for on, title, note in (
                 (True, 'You can be on these',
                  'A statement may say someone was on one.'),
@@ -936,7 +1014,7 @@ class Book:
                     p = cell.add_paragraph()
                     p.alignment = WD_ALIGN_PARAGRAPH.CENTER
                     tight(p)
-                run(p, thing['name'], 9.5, bold=True)
+                run(p, thing.get('said') or thing['name'], 9.5, bold=True)
                 note = squares_note(thing)
                 if note:
                     p = cell.add_paragraph()
@@ -951,7 +1029,7 @@ class Book:
         run(p, ', '.join(chapter['areas']) + '.', 11)
         p = doc.add_paragraph()
         tight(p, before=4)
-        run(p, 'Not every map has all of them. The name of an area is '
+        run(p, 'Not every grid has all of them. The name of an area is '
             'written on it.', 9.5, italic=True, colour='555555')
 
     # The sizes a case's cards may be set in, largest first, and the head
@@ -964,32 +1042,102 @@ class Book:
     def card_face(size):
         return round(0.62 + (size - 10) * 0.08, 2)
 
-    def notes_of(self, case):
-        # A rule is a plain sentence behind the game's lightbulb, no
-        # "Rule:" (owner, 2026-12-05, problem 86; APP-UX-027).
-        return [[{'t': r, 'b': False, 'term': None, 'rule': True}]
-                for r in case['rules']] + case['general']
+    # The portraits of a one-page case are this much smaller: its cards are
+    # stacked in half the width of the page (owner, 2026-12-07: "the
+    # statement panels stacked vertically on the left with smaller
+    # portraits").
+    ONE_PAGE_FACE = 0.8
 
-    def left_height(self, case, size, face=None, last=0.0):
-        """Inches the left page of a case takes with its cards at `size`,
-        estimated from the faces' own measures (`count_lines`), the last
-        row of cards at least `last` high. It decides the size, and
-        `check_pdf` checks the result: a case that ran over would push its
-        map onto a left page."""
+    # The lines under a case's head, in nominal points.
+    HEAD_SIZE = 10.5
+
+    def head_lines(self, case):
+        """The lines right under a case's head and its level (owner,
+        2026-12-07, problem 132: "the additional hints should be in the
+        books directly after the case heading and subtitle"; on the page of
+        the grid until then, and the rules in the box of statements): which
+        objects one can be on and which nobody can, then the case's own
+        rules, each behind the game's lightbulb as a plain sentence with no
+        "Rule:" (owner, 2026-12-05, problem 86; APP-UX-027). Each line is
+        (lightbulb, pieces)."""
+        out = []
+        for on, lead in ((True, 'You can be on: '),
+                         (False, 'Nobody can be on: ')):
+            names = [k.get('said') or k['name'] for k in case['kinds']
+                     if k['on'] == on]
+            if names:
+                out.append((False, [
+                    {'t': lead, 'b': True, 'term': None},
+                    {'t': ', '.join(names) + '.', 'b': False, 'term': None}]))
+        for rule in case['rules']:
+            out.append((True, rule))
+        return out
+
+    def subline(self, case):
+        """"VERY EASY · 4×4 · 3 people" under a case's head; the kitten is
+        counted with the cats (`counted`, owner, 2026-12-07)."""
+        return '%s  ·  %s  ·  %d %s' % (
+            case['tier'].upper(), size_of(case), case['counted'],
+            self.words['who'])
+
+    def head_height(self, case):
+        """Inches that `case_top` takes, estimated from the faces' own
+        measures (`count_lines`); on the large side."""
         pt = 1 / 72
         h = 8 * TEXT_FACTOR * BOLD_RATIO * BOLD_LINE * pt + 2 * pt   # brand
-        h += 20 * TEXT_FACTOR * BOLD_RATIO * BOLD_LINE * pt + 2 * pt  # title
-        h += 9 * TEXT_FACTOR * BOLD_RATIO * BOLD_LINE * pt + 8 * pt  # level
-        notes = self.notes_of(case)
-        if notes:
+        h += 20 * TEXT_FACTOR * BOLD_RATIO * BOLD_LINE * pt + 2 * pt  # head
+        h += 9 * TEXT_FACTOR * BOLD_RATIO * BOLD_LINE * pt + 6 * pt   # level
+        lines = self.head_lines(case)
+        for bulb, pieces in lines:
+            n = count_lines(pieces, self.HEAD_SIZE,
+                            self.w - (0.25 if bulb else 0))
+            h += n * self.HEAD_SIZE * TEXT_FACTOR * TEXT_LINE * pt + 2 * pt
+        if lines:
+            h += 2 * pt
+        if case['general']:
             inner = self.w - 2 * 140 / 1440
-            for note in notes:
+            for note in case['general']:
                 lines = count_lines(note, 10.5, inner)
                 h += lines * 10.5 * TEXT_FACTOR * TEXT_LINE * pt + 2 * pt
             h += 2 * 90 / 1440 + 8 * pt
-        people = case['people']
-        face = face or self.card_face(size)
-        card = (self.w - 0.12) / 2
+        return h
+
+    def case_top(self, case, n, place):
+        """The top of a case's (first) page: the running head, "Case 12",
+        its level, size and cast, the lines of `head_lines`, and the
+        statements about everyone in a box."""
+        doc = self.doc
+        self.brand(place)
+        self.heading(case_head(n), 20, anchor='case_%d' % n, after=2)
+        p = doc.add_paragraph()
+        tight(p, after=6)
+        run(p, self.subline(case), 9, bold=True, colour='B03A2E')
+        lines = self.head_lines(case)
+        for i, (bulb, pieces) in enumerate(lines):
+            p = doc.add_paragraph()
+            tight(p, after=4 if i == len(lines) - 1 else 2)
+            if bulb:
+                p.add_run().add_picture(
+                    os.path.join(ART, 'ui', 'icon_hint.png'),
+                    height=Pt(self.HEAD_SIZE))
+                run(p, ' ', self.HEAD_SIZE)
+            spans(p, pieces, self.HEAD_SIZE, self.links)
+        if case['general']:
+            table = plain_table(doc, 1, 1, [self.w])
+            cell = table.rows[0].cells[0]
+            shade(cell, 'FFF4D6')
+            cell_border(cell, 'E0A526', 8)
+            cell_margins(cell, 90, 90, 140, 140)
+            for i, note in enumerate(case['general']):
+                p = clear(cell) if i == 0 else cell.add_paragraph()
+                tight(p, after=2)
+                spans(p, note, 10.5, self.links)
+            tight(doc.add_paragraph(), after=2).paragraph_format.line_spacing \
+                = Pt(6)
+
+    def card_heights(self, people, size, card, face):
+        """Inches each card takes at `size`, `card` inches wide."""
+        pt = 1 / 72
         text_w = card - face - 0.35 - 40 / 1440
         pad = 150 if len(people) <= 6 else 80
         points = size * TEXT_FACTOR
@@ -1002,196 +1150,114 @@ class Book:
                 lines = count_lines(said, size, text_w)
                 t += lines * points * TEXT_LINE * 1.05 * pt + 2 * pt
             heights.append(max(t, face + 0.03) + 2 * pad / 1440 + 2 * pt)
+        return heights
+
+    def left_height(self, case, size, face=None, last=0.0):
+        """Inches the left page of a two-page case takes with its cards at
+        `size`, two to a row, the last row of cards at least `last` high.
+        It decides the size and the room of the practice grid, and
+        `check_pdf` checks the result: a case that ran over would push its
+        grid onto a left page."""
+        h = self.head_height(case)
+        heights = self.card_heights(case['people'], size,
+                                    (self.w - 0.12) / 2,
+                                    face or self.card_face(size))
         for i in range(0, len(heights), 2):
             row = heights[i:i + 2] + ([last] if i + 2 >= len(heights) else [])
             h += max(row) + 100 / 1440
         return h
 
+    @staticmethod
+    def ratio(case):
+        with Image.open(os.path.join(SRC, case['maps'][0])) as image:
+            return image.height / image.width
+
     # The line over the practice grid and the space round it, in inches.
     PRACTICE_HEAD = 0.45
-    # The practice grid in the empty place beside the last card is this
-    # much narrower than a card.
-    PRACTICE_INSET = 0.2
+    # The line over the practice grid alone: 11 points of Jersey 15 and 4
+    # points under it.
+    PRACTICE_LABEL_H = 0.24
+    # What the end of a page takes under its last picture: the paragraph
+    # that holds the page break.
+    PAGE_END = 0.22
+    # A grid centred by the sums above came out this much low in every
+    # case of the first PDFs (2026-12-07, measured by `practice_offset`):
+    # the line a picture stands on is taller than the picture.
+    PRACTICE_NUDGE = 0.09
+    # The least height of the card of the silent piece, in inches: what a
+    # practice grid beside it gains over one under the cards.
+    BESIDE_GAIN = 0.5
 
     def card_layout(self, case):
-        """The size of the cards, the width of the practice grid and where
-        it goes: beside the last card when the cards are odd in number (a
-        case of 5, 7 or 9 people: the place is empty anyway, and the last
-        card is the short one of the silent piece), else under the cards.
-        The largest size whose cards leave room for a practice grid at
-        least `practice_min` wide (or as wide as the place beside the last
-        card), with a tenth of the page kept free for what the estimate
-        does not see; the grid then takes the room left, up to
-        PRACTICE_MAX. When no size leaves that room, the smallest size and
-        what room there is, and `self.cramped` names the case."""
-        with Image.open(os.path.join(SRC, case['maps'][0])) as image:
-            ratio = image.height / image.width
-        beside = len(case['people']) % 2 == 1
-        widest = PRACTICE_MAX
-        if beside:
-            widest = min(widest, (self.w - 0.12) / 2 - self.PRACTICE_INSET)
-        least = min(practice_min(case['cols']), widest)
+        """The size of the cards of a two-page case, the width of the
+        practice grid and where it goes. Under the cards, centred in the
+        room they leave (owner, 2026-12-07, problem 132): the largest size
+        whose cards leave room for a grid at least `practice_min` wide, with
+        a tenth of the page kept free for what the estimate does not see;
+        the grid then takes the room left, up to PRACTICE_MAX. When no size
+        does, the smallest size, and `self.cramped` names the case. (Until
+        2026-12-07 the grid stood beside the last card when the cards were
+        odd in number: small, with the foot of the page empty.)"""
+        ratio = self.ratio(case)
         room = self.h * 0.9
+        least = practice_min(case['cols'])
         rest = 0
         for size in self.CARD_SIZES:
-            if beside:
-                # The pages without the last row, then what that row may
-                # take: its height is the grid's or the last card's.
-                big = 1000.0
-                without = self.left_height(case, size, last=big) - big
-                rest = (room - without - self.PRACTICE_HEAD) / ratio
-            else:
-                rest = (room - self.left_height(case, size)
-                        - self.PRACTICE_HEAD) / ratio
+            rest = (room - self.left_height(case, size)
+                    - self.PRACTICE_HEAD) / ratio
             if rest >= least:
-                return size, min(widest, rest), beside
+                return size, min(PRACTICE_MAX, rest), False
+        # The second layout gives the grid the room the cards really leave
+        # (`main`), which is more than the estimate says.
         self.cramped.append(case['id'])
-        return self.CARD_SIZES[-1], max(min(widest, rest), 1.5), beside
+        return self.CARD_SIZES[-1], max(min(PRACTICE_MAX, rest), 1.5), False
 
-    def case_spread(self, case):
+    def card(self, cell, person, size, face, card, pad):
+        """A person's card in [cell], `card` inches wide: their portrait
+        with their letter, their name and what they say."""
+        fill = 'EEEEEE' if person['silent'] else tint(person['colour'], 0.16)
+        edge = '999999' if person['silent'] else tint(person['colour'], 0.6)
+        shade(cell, fill)
+        cell_border(cell, edge, 8)
+        cell_margins(cell, pad, pad, 90, 80)
+        inner = plain_table(cell, 1, 2, [face + 0.12, card - face - 0.35])
+        # A cell starts with an empty paragraph: drop it, so the card is as
+        # tall as its words.
+        cell._tc.remove(cell.paragraphs[0]._p)
+        left, right = inner.rows[0].cells
+        left.vertical_alignment = WD_CELL_VERTICAL_ALIGNMENT.TOP
+        cell_margins(left, 0, 0, 0, 60)
+        cell_margins(right, 0, 0, 40, 0)
+        picture(clear(left), self.pictures.avatar(person), face)
+        p = clear(right)
+        tight(p, after=1)
+        run(p, person['name'], size + 1.5, bold=True)
+        if person['traits']:
+            run(p, '  (%s)' % ', '.join(person['traits']), size - 1,
+                colour='555555')
+        for said in person['says']:
+            p = right.add_paragraph()
+            tight(p, after=2, line=1.05)
+            spans(p, said, size, self.links)
+        # A table must be followed by a paragraph inside a cell, and
+        # python-docx has already added one after the inner table: make it
+        # a point high. (Until 2026-12-01 a second one was added and both
+        # took a line: 0.3 inches under every row of cards.)
+        hairline(cell.paragraphs[-1])
+
+    def answer_lines(self, case, n, before=6):
+        """The line to write the answer on and the line of page numbers,
+        under a case's grid."""
         doc = self.doc
-        n = self.number[case['id']]
-        place = self.place_of(case)
-        # Left page: who says what.
-        self.new_page()
-        self.brand(place)
-        p = self.heading(case_head(n), 20,
-                         anchor='case_%d' % n, after=2)
         p = doc.add_paragraph()
-        tight(p, after=8)
-        run(p, '%s  \u00b7  %d\u00d7%d  \u00b7  %d %s' % (
-            case['tier'].upper(), case['rows'], case['cols'],
-            case['suspects'], self.words['who']), 9, bold=True,
-            colour='B03A2E')
-        notes = self.notes_of(case)
-        if notes:
-            table = plain_table(doc, 1, 1, [self.w])
-            cell = table.rows[0].cells[0]
-            shade(cell, 'FFF4D6')
-            cell_border(cell, 'E0A526', 8)
-            cell_margins(cell, 90, 90, 140, 140)
-            for i, note in enumerate(notes):
-                p = clear(cell) if i == 0 else cell.add_paragraph()
-                tight(p, after=2)
-                if note[0].get('rule'):
-                    p.add_run().add_picture(
-                        os.path.join(ART, 'ui', 'icon_hint.png'),
-                        height=Pt(10.5))
-                    run(p, ' ', 10.5)
-                    marked(p, note[0]['t'], 10.5)
-                else:
-                    spans(p, note, 10.5, self.links)
-            tight(doc.add_paragraph(), after=2).paragraph_format.line_spacing \
-                = Pt(6)
-        people = case['people']
-        cols = 2
-        gap = 0.12
-        card = (self.w - gap) / cols
-        rows = (len(people) + cols - 1) // cols
-        # The largest size the page holds (2026-12-01; until then the size
-        # went by the number of people only, and nine people were set at
-        # 12.5 points with a third of the page empty), less the room of the
-        # practice grid (2026-12-02).
-        size, practice, beside = self.card_layout(case)
-        face = self.card_face(size)
-        table = plain_table(doc, rows, 3, [card, gap, card])
-        for i, person in enumerate(people):
-            cell = table.rows[i // cols].cells[(i % cols) * 2]
-            outer = None
-            if beside and i == len(people) - 1:
-                # The row is as tall as the practice grid beside it: the
-                # card is a table of its own inside the cell, so that it
-                # stays as tall as its words and does not stretch.
-                outer = cell
-                cell_margins(outer, 0, 0, 0, 0)
-                nest = plain_table(outer, 1, 1, [card])
-                outer._tc.remove(outer.paragraphs[0]._p)
-                cell = nest.rows[0].cells[0]
-            fill = 'EEEEEE' if person['silent'] else tint(person['colour'], 0.16)
-            edge = '999999' if person['silent'] else tint(person['colour'], 0.6)
-            shade(cell, fill)
-            cell_border(cell, edge, 8)
-            pad = 150 if len(people) <= 6 else 80
-            cell_margins(cell, pad, pad, 90, 80)
-            inner = plain_table(cell, 1, 2,
-                                [face + 0.12, card - face - 0.35])
-            # A cell starts with an empty paragraph: drop it, so the card
-            # is as tall as its words.
-            cell._tc.remove(cell.paragraphs[0]._p)
-            left, right = inner.rows[0].cells
-            left.vertical_alignment = WD_CELL_VERTICAL_ALIGNMENT.TOP
-            cell_margins(left, 0, 0, 0, 60)
-            cell_margins(right, 0, 0, 40, 0)
-            picture(clear(left), self.pictures.avatar(person), face)
-            p = clear(right)
-            tight(p, after=1)
-            run(p, person['name'], size + 1.5, bold=True)
-            if person['traits']:
-                run(p, '  (%s)' % ', '.join(person['traits']), size - 1,
-                    colour='555555')
-            for said in person['says']:
-                p = right.add_paragraph()
-                tight(p, after=2, line=1.05)
-                spans(p, said, size, self.links)
-            # A table must be followed by a paragraph inside a cell, and
-            # python-docx has already added one after the inner table: make
-            # it a point high. (Until 2026-12-01 a second one was added and
-            # both took a line: 0.3 inches under every row of cards.)
-            hairline(cell.paragraphs[-1])
-            if outer is not None:
-                hairline(outer.paragraphs[-1])
-        self._row_gaps(table)
-
-        # The practice grid (owner, 2026-12-02): the map in light grey, to
-        # try ideas on without marking the map itself. Beside the last
-        # card or under the cards (`card_layout`).
-        if beside:
-            cell = table.rows[-1].cells[2]
-            cell.vertical_alignment = WD_CELL_VERTICAL_ALIGNMENT.TOP
-            cell_margins(cell, 40, 0, 0, 0)
-            p = clear(cell)
-            tight(p, after=4)
-            p.alignment = WD_ALIGN_PARAGRAPH.CENTER
-            run(p, PRACTICE_LABEL, 11, bold=True, colour='777777')
-            p = cell.add_paragraph()
-            p.alignment = WD_ALIGN_PARAGRAPH.CENTER
-            tight(p)
-        else:
-            p = doc.add_paragraph()
-            p.alignment = WD_ALIGN_PARAGRAPH.CENTER
-            tight(p, before=10, after=4)
-            run(p, PRACTICE_LABEL, 11, bold=True, colour='777777')
-            p = doc.add_paragraph()
-            p.alignment = WD_ALIGN_PARAGRAPH.CENTER
-            tight(p)
-        picture(p, self.pictures.practice(case['maps'][0]), practice)
-
-        # Right page: the map.
-        self.new_page()
-        self.brand(place)
+        tight(p, before=before, after=10)
+        ask = case['ask'] + '  '
+        run(p, ask, 14, bold=True)
+        dots = int((self.w - text_width(ask, 14, True) - 0.15)
+                   / text_width('.', 12))
+        run(p, '.' * max(10, min(46, dots)), 12, colour='888888')
         p = doc.add_paragraph()
-        tight(p, after=6)
-        run(p, case_head(n), 13, bold=True,
-            colour=self.words['colour'])
-        side = min(self.w, self.h - 2.9)
-        p = doc.add_paragraph()
-        p.alignment = WD_ALIGN_PARAGRAPH.CENTER
-        tight(p, after=10)
-        picture(p, self.pictures.scaled(case['maps'][0], 'map'), side)
-        p = doc.add_paragraph()
-        tight(p, before=6, after=10)
-        run(p, case['ask'] + '  ', 14, bold=True)
-        run(p, '.' * 46, 12, colour='888888')
-        for on, lead in ((True, 'You can be on: '),
-                         (False, 'Nobody can be on: ')):
-            names = [k['name'] for k in case['kinds'] if k['on'] == on]
-            if names:
-                p = doc.add_paragraph()
-                tight(p, after=2)
-                run(p, lead, 10, bold=True)
-                run(p, ', '.join(names) + '.', 10)
-        p = doc.add_paragraph()
-        tight(p, before=6)
+        tight(p)
         run(p, 'One per row and per column. ', 9, colour='666666')
         link(p, 'words', 'What the words mean', 9, colour='666666')
         run(p, ': page ', 9, colour='666666')
@@ -1201,6 +1267,166 @@ class Book:
         run(p, ': page ', 9, colour='666666')
         field(p, 'PAGEREF sol_%d \\h' % n, '0', 9, colour='666666')
         run(p, '.', 9, colour='666666')
+
+    # What the answer line and the line of page numbers take under a
+    # one-page case, in inches.
+    ONE_PAGE_FOOT = 0.75
+    # Between the cards and the grids of a one-page case.
+    ONE_PAGE_GAP = 0.15
+
+    def one_page_layout(self, case):
+        """The size of the cards of a one-page case, its portraits, the
+        widths of its two columns and of its two grids: the grids as wide
+        as their column, or as the page's height leaves for two; the cards
+        at the largest size whose stack fits beside them."""
+        ratio = self.ratio(case)
+        right = min(PRACTICE_MAX, (self.w - self.ONE_PAGE_GAP) / 2)
+        left = self.w - self.ONE_PAGE_GAP - right
+        room = self.h * 0.95 - self.head_height(case) - self.ONE_PAGE_FOOT
+        side = min(right - 0.05, (room - 0.4) / (2 * ratio))
+        for size in self.CARD_SIZES:
+            face = round(self.card_face(size) * self.ONE_PAGE_FACE, 2)
+            heights = self.card_heights(case['people'], size, left, face)
+            if sum(heights) + len(heights) * 100 / 1440 <= room:
+                break
+        else:
+            self.cramped.append(case['id'])
+        return size, face, left, right, side
+
+    def one_page_case(self, case):
+        """A case of a grid up to 5x5 on one page, which may be a left or a
+        right one (owner, 2026-12-07, ruling "Any page, no filler"): the
+        cards stacked on the left, the grid on the right with the practice
+        grid under it, the answer line under both."""
+        doc = self.doc
+        n = self.number[case['id']]
+        self.at[case['id']] = self.new_page()
+        self.case_top(case, n, self.place_of(case))
+        size, face, left, right, side = self.one_page_layout(case)
+        table = plain_table(doc, 1, 3, [left, self.w - left - right, right])
+        lc, _, rc = table.rows[0].cells
+        for cell in (lc, rc):
+            cell.vertical_alignment = WD_CELL_VERTICAL_ALIGNMENT.TOP
+            cell_margins(cell, 0, 0, 0, 0)
+        people = case['people']
+        cards = plain_table(lc, len(people), 1, [left])
+        lc._tc.remove(lc.paragraphs[0]._p)
+        for i, person in enumerate(people):
+            self.card(cards.rows[i].cells[0], person, size, face, left, 150)
+        self._row_gaps(cards)
+        hairline(lc.paragraphs[-1])
+        p = clear(rc)
+        p.alignment = WD_ALIGN_PARAGRAPH.CENTER
+        picture(p, self.pictures.scaled(case['maps'][0], 'map'), side)
+        p = rc.add_paragraph()
+        p.alignment = WD_ALIGN_PARAGRAPH.CENTER
+        tight(p, before=8, after=4)
+        run(p, PRACTICE_LABEL, 11, bold=True, colour='777777')
+        p = rc.add_paragraph()
+        p.alignment = WD_ALIGN_PARAGRAPH.CENTER
+        tight(p)
+        picture(p, self.pictures.practice(case['maps'][0]), side)
+        self.answer_lines(case, n, before=8)
+
+    def case_spread(self, case):
+        """A case of a grid from 6x6 on two facing pages: on the left (even)
+        page the statements and the practice grid, on the right the grid
+        (owner, 2026-11-27; the practice grid 2026-12-02; owner, 2026-12-07,
+        problem 132: "These kind of pages should always be on the left side
+        when you open the book")."""
+        doc = self.doc
+        n = self.number[case['id']]
+        place = self.place_of(case)
+        # Left page: who says what.
+        self.at[case['id']] = self.new_page()
+        self.case_top(case, n, place)
+        people = case['people']
+        gap = 0.12
+        card = (self.w - gap) / 2
+        rows = (len(people) + 1) // 2
+        size, practice, _ = self.card_layout(case)
+        face = self.card_face(size)
+        pad = 150 if len(people) <= 6 else 80
+
+        # The practice grid (owner, 2026-12-02): the grid in light grey, to
+        # try ideas on without marking the grid itself. Centred between the
+        # cards and the foot of the page (owner, 2026-12-07, problem 132:
+        # "the 'Try ideas here' should be centered vertically in the
+        # remaining area between the hints panels and the bottom of the
+        # page"). The estimate of the cards errs on the large side (up to
+        # 0.7 inches on a 6x6 page), so a first layout leaves the grid small
+        # and high rather than run over; the second takes where the cards
+        # end from the first PDF, and gives the grid the room there is.
+        ratio = self.ratio(case)
+        top = self.measured.get(case['id'])
+        beside = False
+        if top is None:
+            top = self.left_height(case, size)
+        else:
+            practice = min(PRACTICE_MAX, (
+                self.h - top - self.PRACTICE_LABEL_H
+                - 2 * (self.PAGE_END + self.PRACTICE_NUDGE)) / ratio)
+            # Too small to write in under the cards (some 8x8 and 9x9
+            # cases, at the smallest cards): when the cards are odd in
+            # number the grid goes in the place beside the last card, which
+            # gains it the height of that card (at least BESIDE_GAIN), not
+            # centred (2026-12-07; a first build of that day centred them
+            # all, 1.7 inches wide at the least).
+            wide = min(card - 0.2, (
+                self.h - top + self.BESIDE_GAIN - self.PRACTICE_LABEL_H
+                - self.PAGE_END - 0.15) / ratio)
+            if (len(people) % 2 == 1 and practice < practice_min(case['cols'])
+                    and wide > practice + 0.1):
+                beside, practice = True, wide
+                self.besides.append(case['id'])
+        self.grids[case['id']] = practice
+        table = plain_table(doc, rows, 3, [card, gap, card])
+        for i, person in enumerate(people):
+            cell = table.rows[i // 2].cells[(i % 2) * 2]
+            outer = None
+            if beside and i == len(people) - 1:
+                # The row is as tall as the grid beside it: the card is a
+                # table of its own inside the cell, so that it stays as
+                # tall as its words and does not stretch.
+                outer = cell
+                cell_margins(outer, 0, 0, 0, 0)
+                nest = plain_table(outer, 1, 1, [card])
+                outer._tc.remove(outer.paragraphs[0]._p)
+                cell = nest.rows[0].cells[0]
+            self.card(cell, person, size, face, card, pad)
+            if outer is not None:
+                hairline(outer.paragraphs[-1])
+        self._row_gaps(table)
+        if beside:
+            cell = table.rows[-1].cells[2]
+            cell.vertical_alignment = WD_CELL_VERTICAL_ALIGNMENT.TOP
+            cell_margins(cell, 40, 0, 0, 0)
+            p = clear(cell)
+            tight(p, after=4)
+        else:
+            free = self.h - top - self.PRACTICE_LABEL_H - practice * ratio
+            p = doc.add_paragraph()
+            tight(p, before=max(10, (free / 2 - self.PRACTICE_NUDGE) * 72),
+                  after=4)
+        p.alignment = WD_ALIGN_PARAGRAPH.CENTER
+        run(p, PRACTICE_LABEL, 11, bold=True, colour='777777')
+        p = (cell if beside else doc).add_paragraph()
+        p.alignment = WD_ALIGN_PARAGRAPH.CENTER
+        tight(p)
+        picture(p, self.pictures.practice(case['maps'][0]), practice)
+
+        # Right page: the grid.
+        self.new_page()
+        self.brand(place)
+        p = doc.add_paragraph()
+        tight(p, after=6)
+        run(p, case_head(n), 13, bold=True, colour=self.words['colour'])
+        side = min(self.w, self.h - 2.3)
+        p = doc.add_paragraph()
+        p.alignment = WD_ALIGN_PARAGRAPH.CENTER
+        tight(p, after=10)
+        picture(p, self.pictures.scaled(case['maps'][0], 'map'), side)
+        self.answer_lines(case, n)
 
     @staticmethod
     def _row_gaps(table):
@@ -1245,18 +1471,22 @@ class Book:
         self.title_page()                      # page 1
         self.contents_page()                   # page 2
         self.howto_page()                      # page 3
-        words = self.words_pages()             # from page 4
-        # A case is two facing pages, its statements on the left: the
-        # first chapter must open on an even page.
-        if words % 2 == 1:
-            self.notes_page()
+        self.words_pages()                     # from page 4
         for i, chapter in enumerate(self.data['chapters']):
             mine = self.of_chapter(i)
             if not mine:
                 continue
             self.chapter_spread(i, chapter, mine)
             for case in mine:
+                if one_page(case):
+                    self.one_page_case(case)
+                    continue
+                # A two-page case opens on a left (even) page; a ruled
+                # Notes page fills the gap (owner, 2026-12-07).
+                if (self.page + 1) % 2 == 1:
+                    self.notes_page()
                 self.case_spread(case)
+        self.at['solutions'] = self.page + 1
         self.solutions()
         self.doc.core_properties.title = '%s: %s' % (self.words['title'],
                                                      self.words['sub'])
@@ -1345,24 +1575,114 @@ def pdf_fonts(pdf):
 
 
 def check_pdf(pdf, book):
-    """Every case must open on a left (even) page with its map facing it,
-    and that page must hold the practice grid (its label: a grid pushed
-    onto the next page would push the map with it)."""
+    """The pages of the PDF against the plan of `Book.build`
+    (docs/features/Books.md, owner's rulings of 2026-12-07):
+
+    - the PDF has as many pages as the plan, and every case, chapter and
+      Notes page is on the page the plan gave it (a part that ran over
+      moves all that follows);
+    - a one-page case holds its head, its practice grid and its answer
+      line on its page;
+    - a two-page case opens on a left (even) page that holds its practice
+      grid, and its grid and answer line are on the facing page;
+    - the contents give each part its page first, a chapter as "1. Home";
+    - a chapter's page lists each case as "page 10 4x4 Case 1".
+
+    Returns the number of pages, what is wrong, and for each practice grid
+    under the cards how far it sits off the middle of its room (positive:
+    too low), its head, its case and where the cards above it end, in
+    inches from the top of the text."""
     import fitz
     doc = fitz.open(pdf)
-    texts = [page.get_text() for page in doc]
+    texts = [flat(page.get_text()) for page in doc]
     wrong = []
+
+    def page(at):
+        return texts[at - 1] if 0 < at <= len(texts) else ''
+
+    if len(doc) != book.page:
+        wrong.append('%d pages, the plan has %d' % (len(doc), book.page))
+    offsets = []
     for case in book.cases:
         n = book.number[case['id']]
         head = case_head(n)
-        at = [i for i, t in enumerate(texts)
-              if has_case_head(' '.join(t.split()), n)
-              and ' %s' % book.words['who'] in t]
-        if len(at) != 1 or (at[0] + 1) % 2 == 1:
-            wrong.append('%s on page %s' % (head, [a + 1 for a in at]))
-        elif PRACTICE_LABEL not in ' '.join(texts[at[0]].split()):
-            wrong.append('%s: no practice grid on page %d' % (head, at[0] + 1))
-    return len(doc), wrong
+        at = book.at[case['id']]
+        first = page(at)
+        if not (has_case_head(first, n) and flat(book.subline(case)) in first):
+            wrong.append('%s not on page %d' % (head, at))
+            continue
+        if PRACTICE_LABEL not in first:
+            wrong.append('%s: no practice grid on page %d' % (head, at))
+        if one_page(case):
+            if flat(case['ask']) not in first:
+                wrong.append('%s: its grid is not on page %d' % (head, at))
+            continue
+        if at % 2 == 1:
+            wrong.append('%s opens on the right page %d' % (head, at))
+        facing = page(at + 1)
+        if not has_case_head(facing, n) or flat(case['ask']) not in facing:
+            wrong.append('%s: its grid is not on page %d' % (head, at + 1))
+        off = practice_offset(doc[at - 1], book)
+        if off is not None:
+            offsets.append((off[0], head, case['id'], off[1]))
+    for at in book.fillers:
+        if 'Notes' not in page(at):
+            wrong.append('no Notes on page %d' % at)
+    contents = page(2)
+    for i, chapter in enumerate(book.data['chapters']):
+        if not book.of_chapter(i):
+            continue
+        at = book.at['chapter_%d' % (i + 1)]
+        row = flat('%d %s' % (at, book.chapter_line(i, chapter)))
+        if row not in contents:
+            wrong.append('contents: no "%s"' % row)
+        listing = page(at)
+        for case in book.of_chapter(i):
+            n = book.number[case['id']]
+            row = flat('page %d %s %s' % (book.at[case['id']],
+                                          size_of(case), case_head(n)))
+            if not re.search(re.escape(row) + r'(?!\d)', listing):
+                wrong.append('chapter page %d: no "%s"' % (at, row))
+    for text, anchor in (('How to play', 'howto'),
+                         ('Solutions', 'solutions')):
+        if anchor in book.at and flat('%d %s' % (book.at[anchor], text)) \
+                not in contents:
+            wrong.append('contents: no "%d %s"' % (book.at[anchor], text))
+    return len(doc), wrong, offsets
+
+
+# A practice grid under the cards more than this far off the middle of its
+# room (inches) after the second layout fails the run.
+CENTRE_LIMIT = 0.15
+
+
+def practice_offset(pg, book):
+    """How far the practice grid under the cards of a case's left page
+    sits below the middle of the room between the cards and the foot of
+    the text area, and where the cards end below the top of the text
+    area, in inches; None when it is beside the last card."""
+    labels = pg.search_for(PRACTICE_LABEL)
+    if not labels:
+        return None
+    label = labels[0]
+    images = [i['bbox'] for i in pg.get_image_info()
+              if i['bbox'][1] >= label.y1 - 2]
+    if not images:
+        return None
+    grid = max(images, key=lambda b: b[3])
+    above = [d['rect'].y1 for d in pg.get_drawings()
+             if d.get('fill') is not None and d['rect'].y1 <= label.y0 + 1
+             and d['rect'].height > 4]
+    if not above:
+        return None
+    cards = max(above)
+    if label.x0 > pg.rect.width / 2 or grid[0] > pg.rect.width / 2:
+        return None                         # beside the last card
+    margins = TARGETS[book.target]['margins']
+    foot = pg.rect.height - margins[3] * 72
+    top, bottom = label.y0 - cards, foot - grid[3]
+    return (round((top - bottom) / 2 / 72, 2),
+            (cards - margins[2] * 72) / 72)
 
 
 # --------------------------------------------------------------------- promo
@@ -1387,11 +1707,14 @@ def promo(book, etsy_pdf, out_docx, out_png, work):
         return 0
 
     def find_case(case):
-        n = book.number[case['id']]
-        for i, t in enumerate(texts):
-            if has_case_head(' '.join(t.split()), n):
-                return i
-        return 0
+        """The index of a case's first page, from the plan of the book
+        that `check_pdf` has checked."""
+        return book.at[case['id']] - 1
+
+    def shown(case):
+        """The page that shows a case's grid: its own page for a one-page
+        case, the facing page for a two-page one."""
+        return find_case(case) + (0 if one_page(case) else 1)
 
     size = 2000
     back = tuple(int(words['colour'][i:i + 2], 16) for i in (0, 2, 4))
@@ -1421,7 +1744,9 @@ def promo(book, etsy_pdf, out_docx, out_png, work):
         image.paste(edge, (round(centre[0] - edge.width / 2),
                            round(centre[1] - edge.height / 2)), edge)
 
-    middle = book.cases[len(book.cases) // 2]
+    # A two-page case from the middle of the book (from 6x6).
+    middle = next((c for c in book.cases[len(book.cases) // 2:]
+                   if not one_page(c)), book.cases[-1])
     spread = find_case(middle)
     hard = book.cases[-2]
     late = find_case(hard)
@@ -1443,7 +1768,7 @@ def promo(book, etsy_pdf, out_docx, out_png, work):
     out.append(image)
 
     # 2. A case is two pages.
-    image, _ = sheet('One page of statements, one page of map',
+    image, _ = sheet('Statements on the left, the grid on the right',
                      'Read what everyone says. Work out where everyone was.')
     paste(image, page(spread), (530, 1010), 880)
     paste(image, page(spread + 1), (1470, 1010), 880)
@@ -1468,8 +1793,7 @@ def promo(book, etsy_pdf, out_docx, out_png, work):
         'From very easy to the hardest, chapter by chapter.')
     picks = [book.cases[i * (len(book.cases) - 1) // 3] for i in range(4)]
     for i, case in enumerate(picks):
-        at = find_case(case)
-        paste(image, page(at + 1), (300 + i * 467, 1010), 440,
+        paste(image, page(shown(case)), (300 + i * 467, 1010), 440,
               turn=(4, -3, 3, -4)[i])
     out.append(image)
 
@@ -1566,23 +1890,66 @@ def main():
                 built.append((book, target, size, docx, pdf))
                 print('docx', target, base, flush=True)
                 if book.cramped:
-                    print('  practice grid narrower than practice_min: %s'
+                    print('  cards at the smallest size, practice grid '
+                          'narrower than practice_min in the first layout: %s'
                           % ', '.join(book.cramped), flush=True)
     if args.no_pdf:
         return 0
     with GameFonts():
         export_pdfs(pairs)
+    # The practice grids under the cards are sized and centred from an
+    # estimate of the cards' height, which errs on the large side: measure
+    # where the cards end in the PDF and lay the book out once more with
+    # the grids sized and centred on what was measured (2026-12-07; owner,
+    # problem 132: centred).
+    again = []
+    for i, (book, target, size, docx, pdf) in enumerate(built):
+        _, wrong, offsets = check_pdf(pdf, book)
+        if offsets and not wrong:
+            measured = {o[2]: o[3] for o in offsets}
+            book = Book(book.book, size, target, work, args.sample, measured)
+            book.build(docx)
+            built[i] = (book, target, size, docx, pdf)
+            again.append((docx, pdf))
+            print('docx again', target, book.book, size, '(%d grids)'
+                  % len(measured), flush=True)
+    if again:
+        with GameFonts():
+            export_pdfs(again)
     failed = False
     promos = []
     for book, target, size, docx, pdf in built:
-        pages, wrong = check_pdf(pdf, book)
-        print('%s %s %s: %d pages, docx %.1f MB, pdf %.1f MB' % (
-            book.book, target, size, pages,
-            os.path.getsize(docx) / 1e6, os.path.getsize(pdf) / 1e6))
+        pages, wrong, offsets = check_pdf(pdf, book)
+        print('%s %s %s: %d pages (%d one-page cases, %d Notes pages), '
+              'docx %.1f MB, pdf %.1f MB' % (
+                  book.book, target, size, pages,
+                  sum(1 for c in book.cases if one_page(c)),
+                  len(book.fillers),
+                  os.path.getsize(docx) / 1e6, os.path.getsize(pdf) / 1e6))
+        if offsets:
+            worst = max(offsets, key=lambda o: abs(o[0]))
+            print('  practice grids off the middle: %.2f to %.2f in '
+                  '(worst %s)' % (min(o[0] for o in offsets),
+                                  max(o[0] for o in offsets), worst[1]))
+            if book.besides:
+                print('  practice grid beside the last card: %s'
+                      % ', '.join(book.besides))
+            if book.grids:
+                print('  practice grids %.2f to %.2f in wide'
+                      % (min(book.grids.values()), max(book.grids.values())))
+                cols = {c['id']: c['cols'] for c in book.cases}
+                narrow = [k for k, v in book.grids.items()
+                          if v < practice_min(cols[k])]
+                if narrow:
+                    print('  practice grid narrower than practice_min: %s'
+                          % ', '.join(narrow))
+            if abs(worst[0]) > CENTRE_LIMIT:
+                print('  NOT CENTRED: %s, %.2f in' % (worst[1], worst[0]))
+                failed = True
         if target == 'kdp' and pages % 2 == 1:
             print('  NOTE: odd page count; the printer adds a blank page')
-        for line in wrong[:5]:
-            print('  NOT ON A LEFT PAGE:', line)
+        for line in wrong[:8]:
+            print('  WRONG PAGE:', line)
             failed = True
         failed = report_fonts(pdf) or failed
         if target == 'etsy' and size == args.sizes.split(',')[-1]:

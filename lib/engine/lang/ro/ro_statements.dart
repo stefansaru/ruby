@@ -111,6 +111,14 @@ mixin RoCommon on WordingBase, RoNames {
     return roObjects[key] ?? RoNoun('n', key, key);
   }
 
+  /// Object [kind] as a rule line names it: the plural of [roPlurals]
+  /// when the case has two or more ([severalOf]; owner, 2026-12-07,
+  /// problem 127): "în afară de plantele în ghivece", "niciodată pe
+  /// scaune".
+  RoNoun ruleNoun(CaseDef c, int kind) =>
+      (severalOf(c, kind) ? roPlurals[c.kinds[kind].name] : null) ??
+      objectNoun(c, kind);
+
   /// "un **scaun**", "o **masă**"; [none] after "nu": "niciun **scaun**",
   /// "nicio **masă**". The name leads to the object's card.
   ///
@@ -589,7 +597,7 @@ mixin RoStatements on WordingBase, RoNames, RoCommon {
   /// tappable").
   String _onObject(CaseDef c, int k) =>
       '${roInKinds.contains(c.kinds[k].name) ? 'în' : 'pe'} '
-      '${objectMark(c.kinds[k], theObject(objectNoun(c, k)))}';
+      '${objectMark(c.kinds[k], theObject(ruleNoun(c, k)))}';
 
   /// The cats' climbing line of [c] (GEN-073 as amended on 2026-12-05;
   /// owner, problem 102, "List, or 'all but'", approved Romanian).
@@ -601,7 +609,7 @@ mixin RoStatements on WordingBase, RoNames, RoCommon {
     return switch (form) {
       ClimbForm.every => 'Pisicile pot sta pe orice obiect.',
       ClimbForm.except => 'Pisicile pot sta pe orice obiect, în afară de '
-          '${objectMark(c.kinds[kinds.single], theObject(objectNoun(c, kinds.single)))}.',
+          '${objectMark(c.kinds[kinds.single], theObject(ruleNoun(c, kinds.single)))}.',
       ClimbForm.list => 'Pisicile pot sta și '
           '${joined(<String>[for (final k in kinds) _onObject(c, k)], 'și')}.',
     };
@@ -620,7 +628,7 @@ mixin RoStatements on WordingBase, RoNames, RoCommon {
   /// sentence says one is on it ([roIn]).
   String _onKind(CaseDef c, int k) =>
       '${roIn(c, k, Mode.christmas) ? 'în' : 'pe'} '
-      '${theObject(objectNoun(c, k))}';
+      '${theObject(ruleNoun(c, k))}';
 
   /// Approved by the owner on 2026-12-05 (GEN-071; problem 102, "Shorter
   /// list"): "Renii stau doar în iazul înghețat și în țarc, niciodată pe

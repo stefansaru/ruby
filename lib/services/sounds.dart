@@ -39,7 +39,13 @@ enum Sfx {
   targetFound('target_found'),
 
   /// The last placement, which has no "right" of its own: its light buzz.
-  caseSolved('case_solved', buzz: Buzz.light),
+  ///
+  /// The jingle is always heard (owner, 2026-12-07: "sometimes the
+  /// congratulations jingle is not played"; APP-UX-011): never dropped by
+  /// the cap of [AudioSounds.atOnce] nor for being late, got ready at
+  /// start, and two players, so that a case solved again within its 1.4 s
+  /// (Undo, then the same piece) is heard again.
+  caseSolved('case_solved', buzz: Buzz.light, voices: 2, always: true),
   menuOpen('menu_open', buzz: Buzz.tick),
   menuClose('menu_close', buzz: Buzz.tick),
   button('button', buzz: Buzz.tick),
@@ -63,13 +69,27 @@ enum Sfx {
   /// files in (prompts in output/prompts/all_sfx_prompts.txt).
   ///
   /// The three doors land 180 ms apart and each pop rings 440 ms: three
-  /// players, so that each is heard whole; the board's pops come 250 ms
-  /// apart at the closest and ring 354 ms: two (APP-UX-030).
+  /// players, so that each is heard whole (APP-UX-030).
+  ///
+  /// The board: one click per object, in step with its landing (owner,
+  /// 2026-12-07, "One click per object, in step"; APP-UX-011). The objects
+  /// land `BoardEntrance.gapMs` apart, closer on a crowded board (37 ms
+  /// at the closest in the packs of 2026-12-07, 31 objects), and a click
+  /// rings 354 ms: sixteen players of one file, enough for a click every
+  /// 26 ms (44 objects), on the phone's pool for short sounds
+  /// ([lowLatency]), outside the cap of [AudioSounds.atOnce].
   doorLand('door_land', volume: 0.7, voices: 3),
-  boardLand('board_land', volume: 0.5, voices: 2),
+  boardLand('board_land', volume: 0.5, voices: 16, lowLatency: true),
   sparkle('sparkle');
 
-  const Sfx(this.file, {this.volume = 1, this.buzz, this.voices = 1});
+  const Sfx(
+    this.file, {
+    this.volume = 1,
+    this.buzz,
+    this.voices = 1,
+    this.always = false,
+    this.lowLatency = false,
+  });
 
   /// The name of the effect's file, without folder and ending.
   final String file;
@@ -86,6 +106,18 @@ enum Sfx {
   /// once. A play asked for while all of them still ring is dropped,
   /// never cutting one off (owner, 2026-12-05; APP-UX-030).
   final int voices;
+
+  /// Never dropped: not by the cap of [AudioSounds.atOnce], not for being
+  /// late (the case-solved jingle; owner, 2026-12-07).
+  final bool always;
+
+  /// Played through the phone's pool for short sounds (Android's
+  /// SoundPool, the package's low-latency mode): its players share one
+  /// loaded file and each play is a new stream, so many may ring at once
+  /// at little cost. Such an effect is neither counted in nor held back
+  /// by the cap of [AudioSounds.atOnce]: the board's clicks, one per
+  /// object (owner, 2026-12-07).
+  final bool lowLatency;
 
   /// The effect whose file is at [path] ("assets/sounds/place.wav"), or
   /// null.
@@ -146,13 +178,25 @@ abstract class Voice {
 /// play asked for while it is still loading the file, which was every first
 /// play of an effect. A short file of the game's is ready in well under a
 /// frame once given.
+///
+/// An effect marked [Sfx.lowLatency] (the board's clicks) is the exception
+/// since 2026-12-07: its players are in the low-latency mode, sharing one
+/// file the phone has loaded once, and `setSource` waits until it is
+/// loaded, so no play is asked of a file still loading. SoundPool cannot
+/// say how long a file rings: the length is read from the file's header
+/// ([wavLength]).
 class _AudioVoice implements Voice {
-  _AudioVoice(this._player, this.length);
+  _AudioVoice(this._player, this.length, {this.quick = false});
 
   final AudioPlayer _player;
 
   @override
   final Duration? length;
+
+  /// In the low-latency mode: a stream that has rung out is not started
+  /// again by resume(), so each play is stop() (of a stream already
+  /// silent, as the pool only gives a rung-out player) then resume().
+  final bool quick;
 
   /// The volume last given; a new player plays at 1.
   double _volume = 1;
@@ -165,14 +209,25 @@ class _AudioVoice implements Voice {
 
   static Future<Voice> make(String path) async {
     await _global();
+    final quick = Sfx.ofPath(path)?.lowLatency ?? false;
     final player = AudioPlayer();
     await player.setAudioContext(soundContext());
+    if (quick) await player.setPlayerMode(PlayerMode.lowLatency);
     // Stopped and back at its start when it has rung out, so the next
     // play needs neither stop() nor seek(): one call, resume().
     await player.setReleaseMode(ReleaseMode.stop);
     // The package wants the path below `assets/`.
     await player.setSource(AssetSource(path.substring('assets/'.length)));
-    return _AudioVoice(player, await player.getDuration());
+    final length = await player.getDuration() ?? await _lengthOf(path);
+    return _AudioVoice(player, length, quick: quick);
+  }
+
+  static Future<Duration?> _lengthOf(String path) async {
+    try {
+      return wavLength(await rootBundle.load(path));
+    } on Object {
+      return null;
+    }
   }
 
   @override
@@ -181,10 +236,36 @@ class _AudioVoice implements Voice {
       await _player.setVolume(volume);
       _volume = volume;
     }
+    if (quick) await _player.stop();
     // Never stop() then resume() on a voice still ringing: that cut the
     // board's pop off on itself every 90 ms (owner, 2026-12-05; APP-UX-030).
     await _player.resume();
   }
+}
+
+/// How long the WAV file [bytes] rings, from its header (its `fmt ` and
+/// `data` chunks), or null when it is not a WAV file the game can read.
+Duration? wavLength(ByteData bytes) {
+  String tag(int at) => String.fromCharCodes(<int>[
+    for (var i = at; i < at + 4; i++) bytes.getUint8(i),
+  ]);
+  if (bytes.lengthInBytes < 12 || tag(0) != 'RIFF' || tag(8) != 'WAVE') {
+    return null;
+  }
+  int? perSecond;
+  int? data;
+  var at = 12;
+  while (at + 8 <= bytes.lengthInBytes) {
+    final size = bytes.getUint32(at + 4, Endian.little);
+    if (tag(at) == 'fmt ' && at + 20 <= bytes.lengthInBytes) {
+      perSecond = bytes.getUint32(at + 16, Endian.little);
+    } else if (tag(at) == 'data') {
+      data = size;
+    }
+    at += 8 + size + (size.isOdd ? 1 : 0);
+  }
+  if (perSecond == null || perSecond == 0 || data == null) return null;
+  return Duration(microseconds: data * 1000000 ~/ perSecond);
 }
 
 /// One player of an effect and until when it rings.
@@ -207,6 +288,13 @@ class _Slot {
 /// - a play whose player was not ready, and that would start more than
 ///   [lateMs] after it was asked for, is dropped: never heard late, bunched
 ///   with the ones after it.
+///
+/// Since 2026-12-07 two kinds of effect stand outside the last two rules
+/// (owner: "sometimes the congratulations jingle is not played", and
+/// "currently only about two clicks one after the other are played"):
+/// an [Sfx.always] effect (the case-solved jingle) is never dropped by the
+/// cap nor for being late; an [Sfx.lowLatency] one (the board's clicks)
+/// is neither counted in the cap nor held back by it.
 class AudioSounds implements SoundPlayer {
   /// [voice] makes the player of a file, the game's own when not given;
   /// [now] is the clock in ms, a running stopwatch when not given. A test
@@ -263,11 +351,12 @@ class AudioSounds implements SoundPlayer {
     return made;
   }
 
-  /// How many plays ring at [at].
-  int ringing(int at) =>
-      <_Slot>[for (final pool in _pools.values) ...pool]
-          .where((_Slot s) => s.until > at)
-          .length;
+  /// How many plays counted in the cap ring at [at]: those of every effect
+  /// but the [Sfx.lowLatency] ones.
+  int ringing(int at) => <_Slot>[
+    for (final MapEntry(:key, :value) in _pools.entries)
+      if (!(Sfx.ofPath(key)?.lowLatency ?? false)) ...value,
+  ].where((_Slot s) => s.until > at).length;
 
   /// Gets every player of the effects of [paths] ready, in that order, so
   /// that none waits for its file the first time it plays.
@@ -286,7 +375,10 @@ class AudioSounds implements SoundPlayer {
   @override
   Future<void> play(String path, {double volume = 1}) async {
     final asked = now();
-    if (ringing(asked) >= atOnce) return;
+    final sfx = Sfx.ofPath(path);
+    final always = sfx?.always ?? false;
+    final apart = sfx?.lowLatency ?? false;
+    if (!always && !apart && ringing(asked) >= atOnce) return;
     _Slot? free;
     for (final slot in _pool(path)) {
       if (slot.until <= asked) {
@@ -306,7 +398,7 @@ class AudioSounds implements SoundPlayer {
       rethrow;
     }
     final at = now();
-    if (at - asked > lateMs) {
+    if (!always && at - asked > lateMs) {
       free.until = 0;
       return;
     }
@@ -411,7 +503,8 @@ abstract final class Sounds {
   /// The effects got ready at start ([warm]), in this order: first those
   /// that play without a touch (the doors as the main page shows, the
   /// board's pops, the sparkle and the glass: owner, 2026-12-05;
-  /// APP-UX-030), then those of every move. The others get ready on their
+  /// APP-UX-030), then the case-solved jingle and the find (2026-12-07),
+  /// then those of every move. The others get ready on their
   /// first play, which is dropped if its player is more than
   /// [AudioSounds.lateMs] late. Not all of them: each is a player of the
   /// phone's, and a game does not need thirty open at its start.
@@ -420,6 +513,10 @@ abstract final class Sounds {
     Sfx.boardLand,
     Sfx.sparkle,
     Sfx.magnifierPop,
+    // The jingle and the find, so that the first solve of a session is
+    // not lost to a player still being made (owner, 2026-12-07).
+    Sfx.caseSolved,
+    Sfx.targetFound,
     Sfx.tap,
     Sfx.place,
     Sfx.lift,

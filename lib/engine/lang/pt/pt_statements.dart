@@ -73,6 +73,13 @@ mixin PtCommon on WordingBase, PtNames {
   N objectNoun(CaseDef c, int kind) =>
       nounOf(NameKind.object, c.kinds[kind].name);
 
+  /// Object [kind] as a rule line names it: its plural ([pluralNoun])
+  /// when the case has two or more ([severalOf]; owner, 2026-12-07,
+  /// problem 127): "exceto as plantas em vaso".
+  N ruleNoun(CaseDef c, int kind) =>
+      (severalOf(c, kind) ? pluralNoun(c.kinds[kind].name) : null) ??
+      objectNoun(c, kind);
+
   N areaNoun(CaseDef c, int a) =>
       nounOf(NameKind.area, c.areas[a].name, c.setting);
 
@@ -579,13 +586,13 @@ mixin PtStatements on WordingBase, PtNames, PtCommon {
   /// "a mesa", "o armário": object [k] with its article, its name linked
   /// to its card (owner, 2026-12-07, problem 111: "Everywhere tappable").
   String _theObject(CaseDef c, int k) {
-    final n = objectNoun(c, k);
+    final n = ruleNoun(c, k);
     return '${artigo(n)} ${objectMark(c.kinds[k], n.$1)}';
   }
 
   /// "na cadeira", "no trenó": object [k] after "em" joined to its article.
   String _emObject(CaseDef c, int k) {
-    final n = objectNoun(c, k);
+    final n = ruleNoun(c, k);
     return '${contrair('em', artigo(n))} ${n.$1}';
   }
 

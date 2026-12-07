@@ -13,7 +13,9 @@ enGlossary = <String, (String, String)>{
   // plain words "area" and "grid" open a card of their own.
   'area': (
     'Area',
-    'A room or zone of the map, inside thick walls, with its name on a '
+    // "grid", not "map" (owner, 2026-12-07: "use the term map and grid
+    // consistently"; ruled "Grid" everywhere).
+    'A room or zone of the grid, inside thick walls, with its name on a '
         'tag. Everyone in the same area shares it.',
   ),
   'grid': (

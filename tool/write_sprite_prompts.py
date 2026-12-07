@@ -2577,7 +2577,8 @@ LONG_OBJECTS = {
                    "coloured balls spread over the cloth and a cue lying across it, so "
                    "that no part of it is free",
                    "green cloth", "blue cloth"),
-    "bathtub": ("two", False, True,
+    # A seat since 2026-12-07 (owner, problem 118: one is IN the bath).
+    "bathtub": ("two", True, True,
                 "a BATHTUB seen from straight above, full of water and heaps of foam, "
                 "with two taps at one end",
                 "a cream tub with pale-blue water", "a copper-coloured tub with pink foam"),

@@ -89,20 +89,8 @@ class CaseMotion {
   /// out of it follows it (owner, 2026-12-04, problem 72; APP-UX-004).
   final AnimationController objectSheet;
 
-  /// Pops closer than this are one: when many objects land at once they
-  /// are heard as a few clean pops, each let ring out, not a rattle
-  /// (owner, 2026-12-05, "Few clean pops"; APP-UX-030). 90 ms until that
-  /// day, when each pop cut the last one off.
-  static const double popGapMs = 250;
-
-  /// At most this many pops per board (APP-UX-030).
-  static const int maxPops = 4;
-
-  /// The objects whose landing was seen, how many pops were heard, and
-  /// when the last pop was.
+  /// The objects whose landing was seen: each has had its click.
   int _landed = 0;
-  int _popped = 0;
-  double _lastPop = double.negativeInfinity;
   bool _sparkled = true;
   bool _started = false;
 
@@ -118,18 +106,17 @@ class CaseMotion {
     }
   }
 
+  /// One soft click per object, in the frame its landing time is passed,
+  /// however many objects (owner, 2026-12-07, "One click per object, in
+  /// step"; APP-UX-011). From 2026-12-05 to 2026-12-07 the pops were at
+  /// least 250 ms apart and at most four a board, which on most boards was
+  /// heard as two clicks (docs/History.md).
   void _boardPops() {
     if (!boardIn.isAnimating) return;
     final ms = boardIn.value * entrance.totalMs;
-    var heard = false;
     while (_landed < entrance.count && ms >= entrance.landsAt(_landed)) {
       _landed++;
-      if (!heard && _popped < maxPops && ms - _lastPop >= popGapMs) {
-        heard = true;
-        _popped++;
-        _lastPop = ms;
-        Sounds.play(Sfx.boardLand);
-      }
+      Sounds.play(Sfx.boardLand);
     }
   }
 

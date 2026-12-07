@@ -171,6 +171,17 @@ mixin PlNames on WordingBase {
         Thing(G.m, key, key, key, c.canBeOnKind(kind) ? 'na' : null, key);
   }
 
+  /// Object [kind] as a rule line names it: the plural of [plPlurals]
+  /// when the case has two or more ([severalOf]; owner, 2026-12-07,
+  /// problem 127): "oprócz roślin doniczkowych". The preposition stays
+  /// the singular's ("na krzesłach", "w łódkach").
+  Thing ruleThing(CaseDef c, int kind) {
+    final one = objectOf(c, kind);
+    final many = severalOf(c, kind) ? plPlurals[c.kinds[kind].name] : null;
+    if (many == null) return one;
+    return Thing(many.g, many.nom, many.gen, many.acc, one.prep, many.loc);
+  }
+
   /// The area [a] of case [c].
   Place areaOf(CaseDef c, int a) {
     final key = c.areas[a].name;

@@ -29,8 +29,9 @@ pictures for the Etsy listing (owner, 2026-11-26).
 - Word and PDF both, each ready to print for its use, written to
   `output/<yyyymmdd_hhmmss>/` in the folders `kdp_docx`, `kdp_pdf`, `etsy_docx`,
   `etsy_pdf`, `etsy_promo_docx`, `etsy_promo_pdf` (2026-11-27).
-- A case is two facing pages: the statements on one, the map on the other (2026-11-27,
-  after a spread of a book of the genre).
+- A case is two facing pages: the statements on one, the grid on the other (2026-11-27,
+  after a spread of a book of the genre). Since 2026-12-07 only from 6x6: a case up to
+  5x5 is one page (section "The books of 2026-12-07").
 - The structure of a download the owner liked (`input/ideas/v1`, not in git): how to
   play, a page of small grids that show what the statements mean, chapters by place with
   the objects of the place, the cases, the solutions (2026-11-27).
@@ -54,16 +55,20 @@ open anyway (TODO 49).
 
 ## The parts of a book
 
+The books say **grid**, never "map", and **case** for a puzzle (owner, 2026-12-07, ruling
+"'Grid' and 'Case'"): one word for one thing, the word the game's rules use.
+
 | Pages | Part |
 |---|---|
-| 1 | Title: name, a map, how many cases and places. |
-| 2 | Contents, with page numbers and links. |
+| 1 | Title: name, a grid, how many cases and places. |
+| 2 | Contents: on each line the page first, then the part: "3 How to play", "8 1. Home (very easy, easy)", "152 Solutions"; with links (owner, 2026-12-07, problem 130). |
 | 3 | How to play: the three steps of the story, three first pictures, "When you are stuck". |
 | 4 onwards | What the words mean: nine pictures a page, only the words this book uses. |
-| (one) | A "Notes" page, only when needed so that the first chapter opens on a left page. |
-| 2 per chapter | Left: chapter number, place, levels, its cases with their pages. Right: the objects of the place (which hold someone, which fill their square, how many squares a long one covers) and its areas. |
-| 2 per case | Left: number, title, level, size; the case's rules and general statements in a box; a card per person with their head, their letter, name and statements; the practice grid, "Try ideas here". Right: the map, the line to write the answer on, which objects of this map hold someone, links to the words and to the solution. |
-| last | Solutions: nine solved maps a page, each with its sentence. |
+| 2 per chapter | First: "Chapter 1", place, levels, and a line per case: "page 10 4×4 Case 1" (owner, 2026-12-07, problem 131: the page first, then the size, then the case; no place, it is the chapter's). Next: the objects of the place (which hold someone, which fill their square, how many squares a long one covers) and its areas, under "What you will see on the grid". On any page. |
+| 1 per case up to 5x5 | Number, level, size, cast; the lines of where one may be and the case's rules; the statements about everyone in a box; on the left the cards stacked, with smaller portraits; on the right the grid and under it the practice grid, "Try ideas here"; the answer line and links to the words and the solution. On any page. |
+| 2 per case from 6x6 | Left (even) page: number, level, size, cast; the same lines and box; a card per person, two to a row, with their head, their letter, name and statements; the practice grid centred in the room under the cards. Right: the grid, the line to write the answer on, links to the words and to the solution. |
+| (some) | "Notes": a ruled page, put in where a two-page case would start on a right page. |
+| last | Solutions: nine solved grids a page, each with its sentence. |
 
 Every page after the title carries a running head in small grey capitals: "Ruby
 Detective Sudoku · Cat", and on a chapter's and a case's pages the place as well, "Ruby
@@ -128,10 +133,21 @@ py -3 tool/make_book.py                                  pages -> output/<stamp>
    file, fill in the page numbers and export the PDF, so the two files always show the
    same pages. It needs Word on the machine. While Word works, the two faces of the
    pages are made known to Windows from `assets/fonts/` for that session only
-   (`AddFontResourceW`, nothing installed, nothing in the registry). It then checks every
-   PDF: every case opens on a left page that holds its practice grid, and every face in
-   it is one of the game's and is embedded; it lists the faces of each PDF and fails otherwise. It also prints, per
-   book, how many maps show an object that has no drawing.
+   (`AddFontResourceW`, nothing installed, nothing in the registry). The layout counts its
+   own pages (`Book.at`, `Book.fillers`), and `check_pdf` holds every PDF to that plan
+   (since 2026-12-07): as many pages as planned; every case, chapter and Notes page on its
+   planned page; a one-page case with its head, practice grid and answer line on its page;
+   a two-page case opening on an even page with its practice grid, its grid and answer
+   line on the facing page; each contents line "page, part" ("8 1. Home"); each line of a
+   chapter's page "page 10 4×4 Case 1". It then measures, on every left page, where the
+   cards end and how far the practice grid sits off the middle of the room under them,
+   **lays the book out a second time** with each grid sized to that room (up to 3.4
+   inches) and centred in it, exports again and checks again; a grid more than 0.15
+   inches off the middle fails the run. *Why two layouts:* the estimate of the cards'
+   height (`left_height`) errs on the large side by up to 0.7 inches on a 6x6 page, and
+   Word cannot centre something in the room that is left. Every face in a PDF must be one
+   of the game's and embedded; the run lists the faces of each PDF and fails otherwise.
+   It also prints, per book, how many grids show an object that has no drawing.
 
 `--sample N` keeps N cases a chapter for a quick look; `--books`, `--sizes`, `--no-pdf`
 narrow the run.
@@ -191,10 +207,9 @@ with a back turned to the nearer wall (APP-UX-016), as the game does.
 2. **A practice grid on the first page of every case**: "a smaller grid, grayed out for
    trying out ideas without messing the big design". It is the case's own map in light
    grey (walls, area names and numbers a mid grey, floors and objects pale), under the
-   line "Try ideas here" (proposed copy). *Where:* when the cards are odd in number
-   (5, 7, 9 people: every case of a 5x5, 7x7 or 9x9 grid) it stands in the empty place
-   beside the last card, the short card of the silent piece, which keeps its own height;
-   else it is centred under the cards. *Size:* the cards are set at the largest size
+   line "Try ideas here" (proposed copy). *Where:* since 2026-12-07 under the cards and
+   centred in the room left (section
+   "The books of 2026-12-07"; where it stood until then is in docs/History.md). *Size:* the cards are set at the largest size
    that leaves the grid at least 2.4 inches wide (0.3 inch a column on larger grids, so
    that a pencilled letter fits a square; 0.34 at first set every 9x9 case's cards at the
    smallest size) and the grid takes the room left, up to 3.4
@@ -214,6 +229,88 @@ with a back turned to the nearer wall (APP-UX-016), as the game does.
    the titles left the game and the books, owner; APP-UX-025; the contents name the
    case's place where its title was). The title page said "Detective Sudoku"
    until the ruby round of the same day (next section).
+
+## The books of 2026-12-07
+
+The owner looked at the pages of the afternoon of 2026-12-07 (problems 130 to 132) and
+ruled on eight things the same day. The books were made again after them, end to end
+(cases with `--force`, pictures, pages): **the current files are in
+`output/20261207_184129/`**, pictures of pages in its `_look/`. All three books 142 pages
+(158 until then) in every target: 16 one-page cases, 44 spreads, one Notes page each
+(before the first two-page case of chapter 3). KDP A4 PDFs 20.1 to 21.6 MB, Etsy PDFs 18.4
+to 19.8 MB. Practice grids 2.45 to 3.4 inches wide; beside the last card in 1 to 4 cases a
+book (Etsy Letter the most); two Letter grids (cat and Christmas 12-59) stay under
+`practice_min`. Every check of `check_pdf` passed, every grid under the cards within
+0.01 inches of the middle.
+
+Looked at (KDP A4 and Etsy Letter, all three books): the contents, chapter 1's page, a
+one-page 4x4 and 5x5 case, the Notes page, a 9x9 spread (case 54), the last page of
+solutions, and a spread with the grid beside the last card (cat Letter, case 59).
+
+1. **Contents** (problem 130): "should start with the page number on the left side,
+   followed by the chapters. The number in the chapter should appear beside the area
+   name e.g. instead of 'Home' should be '1. Home'". Every line is the page, then the
+   part; the front matter and the solutions too. *Why:* the page is what a reader looks
+   for.
+2. **Notes pages are ruled** ("should have horizontal grid lines"): lines 0.32 inches
+   apart (about the 8 mm of ruled paper), light grey, to the foot of the page. They are
+   the filler that makes every two-page case a spread: "We can use notes pages to make
+   sure that the grid has exactly two pages, on the left the hints, and on the right the
+   map." *Why a table of rows:* paragraphs with a line under each are drawn by Word as one
+   box round them all.
+3. **A chapter's page** (problem 131): "start with the page on the first column, followed
+   by size, e.g. 4x4, and followed by the number prefixed with [case], e.g. 'Case 1'. We
+   can remove the place, because it's the same everywhere". The word is **Case**, not
+   "Puzzle" (owner).
+4. **The practice grid of a two-page case is centred** in the room between the cards and
+   the foot of the page, and that page is always a left one (problem 132: "These kind of
+   pages should always be on the left side when you open the book"). Under the cards,
+   sized and centred in a second layout from the cards' measured height ("How it is
+   made"). Until 2026-12-07 it went beside the last card whenever the cards were odd in
+   number, small, with the foot of the page empty. **One exception:** where the room under
+   the cards leaves a grid narrower than `practice_min` (0.3 inches a column; a few 8x8
+   and 9x9 cases whose cards are at the smallest size) and the cards are odd in number,
+   the grid stands beside the last card, which gains it that card's height, and is not
+   centred. *Why:* a build of that evening centred every grid, and the smallest came out
+   1.7 inches wide on a 9x9 grid in Letter, under 5 mm a square, too small for a pencil.
+   The run names these cases ("practice grid beside the last card").
+5. **The lines of where one may be and the rules come right under the head** ("the
+   additional hints should be in the books directly after the case heading and subtitle
+   e.g 'VERY EASY 4x4 ...'"): "You can be on: bed.", "Nobody can be on: bookshelf, rose
+   bush." (on the grid's page until then), then the case's rules behind the lightbulb
+   (the cats' climbing and water lines, the Christmas barred lines, no touching, the
+   liar; in the box of statements until then). The box keeps the statements about
+   everyone. *Found on the way:* the books had asked the engine for the detective's rules
+   (`describeRules(c)` without the mode), so no cat case printed its climbing or water
+   line, and a rule's links printed as raw marks ("[[area:0|Porch]]"); `book_test.dart`
+   now asks in the book's own mode and cuts the links to plain words. "You can be on"
+   follows the engine's `canBeOnKind`, so a cat book no longer says "Nobody can be on" of
+   an object its climbing line lets cats sit on. And these lines, like the chapter's page
+   of objects and areas, now print the names as the statements say them ("Christmas
+   tree"), not the keys of the data ("fir tree"), through the engine's `words.name`.
+6. **The kitten is counted with the cats** ("there are actually +1 cats, so instead of 3
+   cats, should be 4 cats"): the line under the head counts everyone but a thing, and
+   the kitten is a cat (`counted` in `book.json`, `catFind` in `book_test.dart`, which
+   checks every case of every book).
+7. **Cases up to 5x5 are one page** (ruling "Any page, no filler"): the cards stacked on
+   the left with portraits at 0.8 of their size, the grid above the practice grid on the
+   right, both as wide as their column (3.25 to 3.4 inches); on any page, left or right.
+   From 6x6 a case keeps its two facing pages, and a ruled Notes page goes before one that
+   would start on a right page. *Why:* a 4x4 or 5x5 case left half its left page and most
+   of its grid's page empty; a book of 60 now has 16 one-page cases.
+   *Seen on the pages (of item 4):* where the practice grid is not beside the last card, the cards of
+   the largest cases are now often at the smallest size (10, VT323 12.5 points), because
+   the first layout chooses the size from the cautious estimate; the second only moves
+   and sizes the grid. Measuring the cards at more than one size is not built.
+8. **"Grid" and "Case"**: the books' own words say grid ("What you will see on the grid",
+   "Not every grid has all of them", the promo square "Statements on the left, the grid
+   on the right"). The glossary's **area**, which the books print from the engine, said
+   "A room or zone of the map" until 2026-12-07 and now says "of the grid"
+   (`lib/engine/lang/en/en_glossary.dart`); the other languages are checked in the review
+   round of 2026-12-07.
+
+Kept: "N people" (owner, 2026-12-07) and no word of theft. The subtitles "Lost treasure
+logic puzzles" and the rest keep "puzzles" as the name of the genre.
 
 ### Lost and found (2026-12-07)
 

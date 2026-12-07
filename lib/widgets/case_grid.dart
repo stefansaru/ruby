@@ -1753,9 +1753,10 @@ class _GridPainter extends CustomPainter {
 
   static double _cos(double x) => math.cos(x);
 
-  /// Writes each area's name on a tab in the colour of the wall, hanging
-  /// from its longest stretch of top wall, or from its longest stretch of
-  /// left wall when that gives the name more room.
+  /// Writes each area's name on a tab in the colour of the wall, at the
+  /// spot [areaTabs] finds: the whole name flat on the area's top rows,
+  /// else its bottom rows, else its other rows; turned up its left wall,
+  /// or cut, only when no flat spot holds it (owner, 2026-12-07).
   ///
   /// Owner, 2026-12-02: people, doors and windows are drawn over the tab
   /// (they come after it); every tab is see-through ([tabSeeThrough]),
@@ -1769,13 +1770,18 @@ class _GridPainter extends CustomPainter {
       // Move to where the tab meets the wall, x running along the wall.
       canvas.translate(tab.at.dx, tab.at.dy);
       if (tab.turned) canvas.rotate(-1.5707963267948966);
+      // A tab on the bottom of its squares stands on the wall below: its
+      // flat edge there, its slant at the top (2026-12-07).
+      if (tab.bottom) canvas.translate(0, -tab.height);
+      final down = tab.bottom ? 0.0 : tab.height;
+      final up = tab.height - down;
       canvas
         ..drawPath(
           Path()
-            ..moveTo(0, 0)
-            ..lineTo(tab.width + tab.slant, 0)
-            ..lineTo(tab.width, tab.height)
-            ..lineTo(0, tab.height)
+            ..moveTo(0, up)
+            ..lineTo(tab.width + tab.slant, up)
+            ..lineTo(tab.width, down)
+            ..lineTo(0, down)
             ..close(),
           // A printed map keeps its tabs solid: thin edges of a letter
           // are lost in print (the agent's decision, 2026-12-02).

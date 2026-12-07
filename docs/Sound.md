@@ -79,9 +79,10 @@ project, which is the source folder.
 The last three (owner, 2026-12-04, night: "maybe we would need a new popping sound";
 APP-UX-020) are asked very soft and short because they come several at a time; the game
 plays `door_land` at 0.7 and `board_land` at 0.5 of their loudness (the agent's choice,
-2026-12-04). Since 2026-12-05 (APP-UX-030, section 8) `board_land` is heard at most once
-every 250 ms and four times a board, each pop whole, and each door has its own whole pop;
-until then `board_land` restarted on its one player every 90 ms, cutting itself off. No "door opens" whoosh was added: going through a door
+2026-12-04). Since 2026-12-07 (APP-UX-011, section 8) `board_land` is heard once for every
+object that lands, in step with it, each click whole; from 2026-12-05 to 2026-12-07 it was
+heard at most once every 250 ms and four times a board, and before that it restarted on
+its one player every 90 ms, cutting itself off. Each door has its own whole pop. No "door opens" whoosh was added: going through a door
 already plays the mode's own touch (`detective_sting`, `cat_meow`, `christmas_bell`),
 and two sounds at once on one tap would blur both.
 
@@ -170,7 +171,7 @@ all twenty-seven files are in `assets/sounds/` (twenty-four since 2026-12-01; `r
   | `random_start`, `random_ready` | "Generate a random case" is pressed; the case is there. |
   | `lesson_next` | A step of a lesson's walkthrough moves on; the walkthrough is opened again. |
   | `door_land` | Each door of the main page as it lands, the first time the page shows (APP-UX-020); not when a tap finished the landing, not with reduced motion. |
-  | `board_land` | As objects land while a new board is drawn (APP-UX-020), at most one pop every 250 ms and four a board (`CaseMotion`, `popGapMs`, `maxPops`; APP-UX-030, 2026-12-05; 90 ms and no cap until then). |
+  | `board_land` | Each object as it lands while a new board is drawn (APP-UX-020): one click per object, in step (`CaseMotion._boardPops`; owner, 2026-12-07, APP-UX-011; from 2026-12-05 to 2026-12-07 at most one every 250 ms and four a board). |
   | `sparkle` | Once, when the sparkles burst from the find of a solved case (APP-UX-020, `CaseMotion`). |
 
 - **The switch** is "Sound" in the three-dots menu, on at first, saved (key `sound`).
@@ -195,7 +196,10 @@ all twenty-seven files are in `assets/sounds/` (twenty-four since 2026-12-01; `r
 - **The players**: in the package's ordinary mode (MediaPlayer on Android), each given
   its file once; since 2026-12-05 a few per effect and never cut off (section 8). Not the
   low-latency mode (SoundPool): it drops a play asked for while its file loads, which was
-  every first play, since a pool of four players was given a new file on each play.
+  every first play, since a pool of four players was given a new file on each play. The
+  one exception since 2026-12-07 is `board_land`, one click per object (section 8): its
+  sixteen players are in the low-latency mode, got ready at start, each given the file
+  once and waited for until it is loaded.
 - **A failure** is silence for the player and a line in the debug log for a developer
   (`sound: <file>: <error>`, debug builds only); until 2026-12-01 it was swallowed.
 - **Not heard yet by the owner** (TODO 138): the plumbing and the audio context are
@@ -211,8 +215,9 @@ clean." Ruling the same day, "Few clean pops". What the game does since that day
 with its reason:
 
 - **No effect cuts itself off.** Each effect has `Sfx.voices` players: `door_land` 3 (the
-  three doors land 180 ms apart and each pop rings 440 ms), `board_land` 2 (its pops come
-  250 ms apart at the closest and ring 354 ms), every other effect 1. A play takes a
+  three doors land 180 ms apart and each pop rings 440 ms), `board_land` 16 (since
+  2026-12-07; 2 before, when its pops came 250 ms apart), `case_solved` 2 (since
+  2026-12-07), every other effect 1. A play takes a
   player that has rung out; when none has, the play is dropped. Reason: until that day each
   play did `stop()` then `resume()` on the one player of its effect, and `board_land`,
   asked for every 90 ms, cut itself off at every pop: the stutter the owner heard. A seek
@@ -226,8 +231,24 @@ with its reason:
   play whose player was not ready and would start more than 150 ms after it was asked for
   is dropped. Reason: `door_land` was not got ready, so the three door pops waited for its
   player and came out late and together.
-- **The board: few clean pops**: at most one every 250 ms and four a board
-  (`CaseMotion.popGapMs`, `maxPops`); the doors one pop each.
+- **The board: one click per object, in step** (since 2026-12-07; owner: "When objects
+  appear the sounds should be one after the other somehow, but currently only about two
+  clicks one after the other are played", ruled "One click per object, in step"). Each
+  object that lands asks for its click in that frame. The clicks go through Android's
+  SoundPool (the package's low-latency mode, `Sfx.lowLatency`): sixteen players share one
+  loaded file and each play is a new stream, enough for a click every 26 ms (44 objects) each
+  to ring its 354 ms whole; the closest landings of any pack case are 37 ms apart (31
+  objects, 2026-12-07). They stand outside the cap of
+  three. From 2026-12-05 to 2026-12-07 the rule was "few clean pops", at most one every
+  250 ms and four a board, which on most boards was two or three clicks: the owner's
+  complaint. The doors: one pop each.
+- **The jingle always plays** (since 2026-12-07; owner: "sometimes the congratulations
+  jingle is not played"). `case_solved` is never dropped by the cap nor for being late,
+  is got ready at start with `target_found`, and has two players. Found that day: the
+  last placement asks for `place`, `target_found`, `case_solved`; with the `place` and
+  `right` of a placement made less than half a second before still ringing, the jingle
+  came over the cap of three and was dropped; and on the first solve of a session its
+  player was still being made, so the play came more than 150 ms late and was dropped.
 - **Every file starts and ends at silence.** 26 of the 30 files started or ended on a
   sample more than 1% of full scale from zero (`toggle_off` +0.565, `random_ready`
   -0.424, `button` +0.405, `place` -0.381, `lift` +0.368, `toggle_on` +0.171, ...); the
