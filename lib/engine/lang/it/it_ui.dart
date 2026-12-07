@@ -268,9 +268,10 @@ mixin ItUi on WordingBase, ItNames, ItCommon {
   @override
   String objectSits(String object, {Mode mode = Mode.detective}) {
     final who = mode == Mode.cat ? 'Un gatto' : 'Qualcuno';
-    // A cat in a tree is among its branches (ChatGPT review, 2026-12-07).
+    // A cat in a tree: "sull'albero", as the statements say (ChatGPT and
+    // Gemini, 2026-12-07; "tra i rami" from the first round).
     if (mode == Mode.cat && (object == 'tree' || object == 'apple tree')) {
-      return 'Un gatto può stare tra i rami.';
+      return "Un gatto può stare sull'albero.";
     }
     // "dentro" in every mode for the kinds one is in, the bathtub too
     // (owner, 2026-12-07, problem 118; English `enInKinds`; it said

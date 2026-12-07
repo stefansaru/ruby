@@ -375,7 +375,7 @@ const Map<String, String> plLessons = <String, String>{
   // Within 60 letters (ChatGPT + Gemini review, 2026-12-06).
   // owner, 2026-12-06 (review walkthrough): the English changed.
   'Alone, alone with, exactly one other, more, and how {V} counts':
-      'Sam, sam z kimś, dokładnie 1 inny, więcej i jak liczy się {V}',
+      'Sam, sam z kimś, 1 inny, więcej i jak liczy się {V}',
   // ChatGPT + Gemini (second opinion), 2026-12-06 (the words: Gemini): not "liczą, kto".
   'These statements count who shared an [[area|area]]. {TheV} counts too, and the statement says so.':
       'Te zeznania mówią, kto był razem w jednym [[area|obszarze]] i ile ich tam było. {TheV} też się liczy, a zeznanie mówi to wprost.',
@@ -425,7 +425,7 @@ const Map<String, String> plLessons = <String, String>{
   'Hats, Glasses and Counting':
       'Kapelusze, okulary, liczenie',
   'Hats and glasses, {men} and {women}, and statements about everyone':
-      'Kapelusze i okulary, {ones:men} i {ones:women} oraz zeznania o wszystkich',
+      'Kapelusze, okulary, {ones:men}, {ones:women}, zeznania o wszystkich',
   'Hats and glasses':
       'Kapelusze i okulary',
   'Some {ones} wear a hat or glasses. You see it on their portrait and on their card. It only matters when a statement talks about it.':

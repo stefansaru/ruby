@@ -429,7 +429,8 @@ const Map<String, DeNoun> deObjects = <String, DeNoun>{
   // The everyday word (ChatGPT review and agent, 2026-12-07).
   'cat tree': DeNoun('Kratzbaum', _m),
   // Where a cat sits by the window.
-  'window seat': DeNoun('Fensterbank', _f),
+  // "Fenstersitz" (agent and Gemini, 2026-12-07): "Fensterbank" is also the windowsill.
+  'window seat': DeNoun('Fenstersitz', _m),
   'washing line': DeNoun('Wäscheleine', _f),
   'bus': DeNoun('Bus', _m),
   'hay bale': DeNoun('Heuballen', _m),

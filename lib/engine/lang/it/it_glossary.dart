@@ -195,7 +195,7 @@ itGlossary = <String, (String, String)>{
 /// tree named, "su un albero" (ChatGPT review, 2026-12-07).
 const String itOnCats =
     '**Su** un oggetto vuol dire nella sua casella. Un gatto può stare su '
-    'molti oggetti: una sedia, uno scaffale, un albero. Stare **su** un '
+    'molti oggetti: una sedia, una libreria alta, un albero. Stare **su** un '
     'albero, **in** una scatola o **in** un cestino conta come stare su '
     "quell'oggetto. Altri oggetti, come un camino, occupano la loro casella "
     "e lì non può stare nessun gatto. I gatti non entrano nell'acqua.";

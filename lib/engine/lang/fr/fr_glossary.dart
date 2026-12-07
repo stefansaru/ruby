@@ -215,7 +215,7 @@ const Map<String, (String title, String text)> frGlossary =
             'compte aussi.',
       ),
       'notouch': (
-        'Sans voisin',
+        'Pas de cases voisines',
         "Une règle de certaines enquêtes : {nobody} n'est sur une case "
             "voisine de celle d'un autre, **même pas en diagonale**.",
       ),

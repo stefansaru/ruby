@@ -131,7 +131,7 @@ const Map<String, String> ptptLessons = <String, String>{
       'Estes dois quadrados também tocam na mesa, mas ficam noutras [[area|áreas]]. Há uma parede pelo meio, por isso não ficam ao lado da mesa.',
   // owner, 2026-12-06 (review walkthrough): the English changed.
   'These two touch the table only at a corner. For beside, diagonals never count.':
-      'Estes dois só tocam na mesa por uma ponta. Para “ao lado de”, a diagonal nunca conta.',
+      'Estes dois só tocam na mesa por uma ponta. Para «ao lado de», a diagonal nunca conta.',
   // ---- lesson-04 ----
   'Empty columns, a row that must hold someone, and clashes':
       'Colunas vazias, uma linha que tem de ter alguém e conflitos',

@@ -293,7 +293,7 @@ const Map<String, EsNoun> esObjects = <String, EsNoun>{
   // 2026-12-05): agent drafts (TODO 142).
   'shop counter': EsNoun.f('caja registradora'),
   'praline counter': EsNoun.m('mostrador de bombones'),
-  'coffee bar': EsNoun.f('barra de expreso'),
+  'coffee bar': EsNoun.f('barra de café expreso'),
   'toy counter': EsNoun.m('mostrador de peluches'),
   'pastry case': EsNoun.m('expositor de pasteles'),
   'serving counter': EsNoun.m('mostrador de comida'),

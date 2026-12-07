@@ -175,7 +175,7 @@ mixin DeUi on WordingBase, DeCommon, DeStatements {
   @override
   String get randomMaking => 'Fall wird erstellt…';
   @override
-  String get randomMakingLong => 'Fall wird erstellt… kann Minuten dauern';
+  String get randomMakingLong => 'Neuer Fall… das kann ein paar Minuten dauern';
   @override
   String get randomCancel => 'Abbrechen';
   @override

@@ -401,12 +401,14 @@ mixin FrHints on WordingBase, FrCommon, FrStatements, FrStory {
         final (grid, isRow, index) = s.line!;
         final where = two ? ' de la grille ${gridName(c, grid)}' : '';
         final line = isRow
-            ? 'La **ligne ${index + 1}**'
-            : 'La **colonne ${index + 1}**';
+            ? 'la **ligne ${index + 1}**'
+            : 'la **colonne ${index + 1}**';
         final p = s.person;
         final only = p != null && pieceFem(c, p, mode) ? 'seule' : 'seul';
+        // "Il faut quelqu'un dans ..." (ChatGPT and Gemini, 2026-12-07: "doit
+        // contenir quelqu'un" read stiffly).
         return frTypo(
-          "$line$where doit contenir quelqu'un, et $only ${named(p)} peut "
+          "Il faut quelqu'un dans $line$where, et $only ${named(p)} peut "
           'encore y être.',
         );
       case Technique.oneFreeSquare:

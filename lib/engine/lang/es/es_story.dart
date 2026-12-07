@@ -37,7 +37,7 @@ mixin EsStory on WordingBase, EsNames, EsCommon {
     EsCast.christmas => 'un amigo',
   };
 
-  /// "**El rubí perdido.** Exactamente una persona está en su zona."
+  /// "**El rubí perdido.** En la misma zona hay exactamente una persona."
   /// (English of the owner, 2026-12-07, problems 109 and 110; "El rubí
   /// robado" from 2026-12-02. DRAFT, TODO 142.)
   @override
@@ -51,8 +51,10 @@ mixin EsStory on WordingBase, EsNames, EsCommon {
         ? '${w.substring(0, cut)} ${f.what}${w.substring(cut)}'
         : '$w ${f.what}';
     return '**${capital(f.noun.el)} $named.** '
-        'Exactamente ${oneOfThem(castOf(c, mode))} está en su '
-        "${term('area', 'zona')}.";
+        // "En la misma zona hay ..." (ChatGPT and Gemini, 2026-12-07: "está en
+        // su zona" could read as the finder's own area).
+        "En la misma ${term('area', 'zona')} hay exactamente "
+        '${oneOfThem(castOf(c, mode))}.';
   }
 
   /// "**Cora** era la única gata en el **Vestíbulo** con el ratón. Cora
@@ -356,7 +358,7 @@ mixin EsHints on WordingBase, EsNames, EsCommon, EsStatements, EsStory {
             '${two ? 'de ese tablero ' : ''}están ocupadas.';
       case Technique.lastInLine:
         final (grid, isRow, index) = s.line!;
-        final where = two ? ' del tablero ${gridName(c, grid)}' : '';
+        final where = two ? ' del tablero «${gridName(c, grid)}»' : '';
         final line = isRow
             ? '**fila ${index + 1}**'
             : '**columna ${index + 1}**';
@@ -365,7 +367,7 @@ mixin EsHints on WordingBase, EsNames, EsCommon, EsStatements, EsStory {
       case Technique.oneFreeSquare:
         // Agent draft (2026-12-02), not read by a native speaker.
         final (grid, isRow, index) = s.line!;
-        final where = two ? ' del tablero ${gridName(c, grid)}' : '';
+        final where = two ? ' del tablero «${gridName(c, grid)}»' : '';
         final cell = c.cells[s.square!];
         final line = isRow
             ? '**fila ${index + 1}**'
@@ -381,7 +383,7 @@ mixin EsHints on WordingBase, EsNames, EsCommon, EsStatements, EsStory {
         final one = s.line;
         if (one != null) {
           final (grid, isRow, index) = one;
-          final where = two ? ' del tablero ${gridName(c, grid)}' : '';
+          final where = two ? ' del tablero «${gridName(c, grid)}»' : '';
           final what = isRow ? 'fila' : 'columna';
           return 'Todas las casillas que quedan para ${named(s.person)} '
               'están en la **$what ${index + 1}**$where, así que nadie más '
@@ -417,7 +419,7 @@ mixin EsHints on WordingBase, EsNames, EsCommon, EsStatements, EsStory {
           final rows = list(true);
           final cols = list(false);
           final where = two
-              ? ' del tablero ${gridName(c, s.lines.first.$1)}'
+              ? ' del tablero «${gridName(c, s.lines.first.$1)}»'
               : '';
           final lines = <String>[
             if (rows.isNotEmpty) rows,
@@ -467,7 +469,7 @@ mixin EsHints on WordingBase, EsNames, EsCommon, EsStatements, EsStory {
         return '${piece(c, dead.person!, mode)} se quedaría sin casilla';
       case DeadEndKind.noOne:
         final (grid, isRow, index) = dead.line!;
-        final where = two ? ' del tablero ${gridName(c, grid)}' : '';
+        final where = two ? ' del tablero «${gridName(c, grid)}»' : '';
         return 'nadie podría estar en la '
             '**${isRow ? 'fila' : 'columna'} ${index + 1}**$where';
       case DeadEndKind.tooFew:

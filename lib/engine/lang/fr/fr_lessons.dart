@@ -51,7 +51,7 @@ const Map<String, String> frLessons = <String, String>{
   'Place {A}':
       "Placez {A}",
   "{A}'s card has the thick border: the next square you tap is {A}'s. Tap the chair.":
-      "La carte {A:de} a la bordure épaisse : la prochaine case que vous touchez sera pour {A}. Touchez la chaise.",
+      "La carte {A:de} est entourée d'un trait épais : la prochaine case que vous touchez sera pour {A}. Touchez la chaise.",
   'One in each row and column':
       "Un par ligne et par colonne",
   "No two share a row or a column. Nobody else can be in {A}'s row or column, so the game crosses those squares out.":
@@ -142,7 +142,7 @@ const Map<String, String> frLessons = <String, String>{
   'One more statement':
       "Une déclaration de plus",
   "The lightbulb on a card gives one more true statement. No case needs these extra statements; they are there when you want a little help. Tap it.":
-      "L'ampoule d'une carte donne une déclaration vraie de plus. Aucune enquête n'a besoin de ces déclarations en plus ; elles sont là quand vous voulez un peu d'aide. Touchez-la.",
+      "L'ampoule d'une carte donne une déclaration vraie de plus. Vous pouvez résoudre chaque enquête sans ces déclarations ; elles sont là quand vous voulez un peu d'aide. Touchez l'ampoule.",
   'Start again':
       "Recommencer",
   'The round arrow clears the board. Tap it.':
@@ -156,7 +156,7 @@ const Map<String, String> frLessons = <String, String>{
       "Sur et à côté",
   'Objects you can be on, objects that block, and what beside means':
       // Within the 60 of a subtitle (ChatGPT + Gemini review, 2026-12-06).
-      "Objets où l'on peut être, ceux qui bloquent, et « à côté »",
+      "Être sur un objet, cases bloquées et sens de « à côté »",
   'Two kinds of objects':
       "Deux sortes d'objets",
   "Some objects can hold a {one}: a bed, a rug, a chair. Others block their square: a table, a shelf. No {one} can be there.":
@@ -296,7 +296,7 @@ const Map<String, String> frLessons = <String, String>{
       "Il reste la ligne 4 et la colonne 2.",
   // ---- lesson-06 ----
   'Above, Below, Left, Right':
-      "Au-dessus, en dessous, à gauche, à droite",
+      "Haut, bas, gauche, droite",
   'Above, below, left and right of someone, exact distances, diagonals':
       // Within 60, all four ways kept (ChatGPT + Gemini review, 2026-12-06).
       "Haut, bas, gauche, droite, distances exactes, diagonales",
@@ -555,7 +555,7 @@ const Map<String, String> frLessons = <String, String>{
       "Une case vers le haut et une vers la droite, c'est 2 pas et non 1. Comptez les lignes d'écart, puis les colonnes d'écart, et additionnez-les.",
   // ---- lesson-12 ----
   'No Touching':
-      "Sans voisin",
+      "Pas de cases voisines",
   'A case with its own rule: nobody next to anybody':
       // "cases voisines", the rule's word: "côte à côte" reads as "à côté"
       // (ChatGPT + Gemini review, 2026-12-06).

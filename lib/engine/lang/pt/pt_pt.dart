@@ -144,11 +144,12 @@ class WordingPtPt extends WordingPtBr {
   @override
   String get la => 'nesse quadrado';
 
-  /// "O Frosty", with the article every name takes here, and "espaços
-  /// fechados" (ChatGPT + Gemini review, 2026-12-06).
+  /// "O Frosty", with the article every name takes here (ChatGPT + Gemini
+  /// review, 2026-12-06); "fica sempre ao ar livre" (ChatGPT and Gemini,
+  /// 2026-12-07: "espaços fechados" read like a public notice).
   @override
   String get frostyRule =>
-      'O Frosty nunca entra em espaços fechados nem em veículos.';
+      'O Frosty fica sempre ao ar livre e nunca entra em veículos.';
 
   @override
   String get naoCombina => 'Este quadrado não bate certo com essa afirmação.';

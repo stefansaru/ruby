@@ -433,7 +433,9 @@ mixin RoStatements on WordingBase, RoNames, RoCommon {
         // Only "anyone" counts the thing: it is no man and no woman.
         if (sel.gender == null && sel.trait == null) {
           return count == 0
-              ? 'În ${term('area', 'zona')} sa nu $was **nimeni**; nici ${thing.noun.def} nu $wasThere acolo.'
+              // The link and the bold round the whole "mai era nimeni" (ChatGPT and
+              // Gemini, 2026-12-07: "nimeni" alone was bold but not tappable).
+              ? 'În ${term('area', 'zona')} sa nu **${term('others', 'mai era nimeni')}**; nici ${thing.noun.def} nu $wasThere acolo.'
               : 'În ${term('area', 'zona')} sa $was exact **$count**, numărând și ${thing.noun.def}.';
         }
         final who = whoOf(c, mode, sel);

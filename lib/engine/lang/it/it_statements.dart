@@ -510,7 +510,8 @@ mixin ItStatements on WordingBase, ItNames, ItCommon {
         if (sel.gender == null && sel.trait == null) {
           if (count == 0) {
             return "Nella sua $zona non c'era **nessun "
-                '${term('others', 'altro')}**; e nemmeno $thing.';
+                // Two sentences (ChatGPT and Gemini, 2026-12-07).
+                "${term('others', 'altro')}**. Non c'era nemmeno $thing.";
           }
           // "esattamente altri **2**": with no noun after it, the number
           // goes last (ChatGPT review, 2026-12-07, second round); "1 altro"

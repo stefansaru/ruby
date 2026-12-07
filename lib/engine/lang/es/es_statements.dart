@@ -613,7 +613,14 @@ mixin EsStatements on WordingBase, EsNames, EsCommon {
       if (line.only) {
         return '$who solo ${one ? 'está' : 'están'} ${joined(areas, 'y')}$never.';
       }
-      return '$who no ${one ? 'entra' : 'entran'} ${areas.join(' ni ')}$never.';
+      // An area and an object: "Frosty no puede estar ni en la Cocina ni en
+      // el trineo." (ChatGPT, Gemini and the agent, 2026-12-07: "no entra
+      // en la Cocina, nunca en el trineo" hung the object on "entra").
+      if (kinds.isNotEmpty) {
+        return '$who no ${one ? 'puede' : 'pueden'} estar ni '
+            '${[...areas, ...kinds].join(' ni ')}.';
+      }
+      return '$who no ${one ? 'entra' : 'entran'} ${areas.join(' ni ')}.';
     }
 
     return switch (rule.rule) {

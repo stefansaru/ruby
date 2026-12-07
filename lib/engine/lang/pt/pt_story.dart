@@ -78,7 +78,7 @@ mixin PtStory on WordingBase, PtNames, PtCommon {
       ? ''
       : ' (${traits.map((String t) => name(NameKind.trait, t)).join(', ')})';
 
-  /// "**O rubi perdido.** Exatamente uma pessoa estava na mesma área."
+  /// "**O rubi perdido.** Exatamente uma pessoa estava na mesma área que o rubi."
   /// (2026-12-07, after the owner's English, problems 109 and 110; "O rubi
   /// roubado" from 2026-12-02; agent draft, TODO 142).
   /// "estava" as every card says it, not "está" (tutorial audit pt-BR,
@@ -88,7 +88,9 @@ mixin PtStory on WordingBase, PtNames, PtCommon {
     final find = findOf(c, mode);
     final (String um, String quem) = umDeles(c, mode);
     return '**${capital(aCoisa(find))} ${findWhat(find)}.** '
-        "Exatamente $um $quem estava na mesma ${term('area', 'área')}.";
+        // "... que o rubi" (ChatGPT, Gemini and the agent, 2026-12-07: "na
+        // mesma área" alone did not say which; the same frame for Portugal).
+        "Exatamente $um $quem estava na mesma ${term('area', 'área')} que ${aCoisa(find)}.";
   }
 
   /// "**Dana** achou o gatinho na cama no **Quarto**.", "**Ben** achou o

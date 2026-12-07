@@ -64,7 +64,7 @@ const Map<String, String> esLessons = <String, String>{
   'The Controls':
       'Los controles',
   'Selecting, lifting, ticks and crosses, hints, start again':
-      'Controles, aciertos, errores y pistas',
+      'Elegir, retirar, marca verde, equis roja, pistas y reiniciar',
   'The buttons':
       'Los botones',
   'In this lesson you make a mistake on purpose, take it back, ask for a hint and start again.':
@@ -227,7 +227,7 @@ const Map<String, String> esLessons = <String, String>{
   'Edges and Corners':
       'Bordes y esquinas',
   'Corners, edges, doors and windows, and a grid with a square missing':
-      'Bordes, esquinas, puertas, ventanas',
+      'Bordes, esquinas, puertas, ventanas y una casilla que falta',
   'A square is missing':
       'Falta una casilla',
   'This [[grid|grid]] has no square at the top right. A missing square is not there at all: nobody stands on it.':
@@ -322,7 +322,7 @@ const Map<String, String> esLessons = <String, String>{
   'Not, Or, Only':
       'No, o y el único',
   'Not, either-or, the only one, and an object in the same row':
-      'No, o, el único y objetos en una fila',
+      'No, o, el único y objetos en la misma fila',
   'The only one':
       'El único',
   '{B} was the **only** {one} on a chair: nobody else, not even {V}, was on one.':
@@ -587,7 +587,7 @@ const Map<String, String> esLessons = <String, String>{
   'Two who fill two columns, and a row only one can reach':
       // ChatGPT + Gemini (second opinion), 2026-12-06: both deductions of
       // the English ("Grupos que ocupan filas o columnas" until then).
-      'Dos en dos columnas y filas con una sola opción',
+      'Dos en dos columnas y una fila que solo uno puede ocupar',
   'Chairs and rugs':
       'Sillas y alfombras',
   '{A} was on a chair and {B} on a rug. All three chairs and both rugs are in columns 1 and 2.':
