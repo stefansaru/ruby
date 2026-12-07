@@ -111,6 +111,7 @@ abstract final class Progress {
         ? spoken
         : fallback;
     lang.setLanguage(language.value);
+    languageOrder.value = orderOf(store.read(_orderKey));
     final old = store.read('solved');
     if (old != null && store.read(_lessonsKey) == null) {
       // Saved before progress was kept per mode: shared out once and
@@ -186,6 +187,48 @@ abstract final class Progress {
   static void setLastTab(Mode m, String tab) {
     if (lastTab(m) == tab) return;
     _save('tab.${m.name}', tab);
+  }
+
+  /// The order of the list of languages (owner, 2026-12-07, problem 115:
+  /// "sort the languages alphabetically ... and make them sortable"; built
+  /// like amethyst's): alphabetical by English name until the player drags
+  /// a row, then the player's order, saved per device under
+  /// `language_order` on every drop. APP-L10N-002.
+  static final ValueNotifier<List<Language>> languageOrder =
+      ValueNotifier<List<Language>>(availableLanguages);
+
+  static const String _orderKey = 'language_order';
+
+  /// The languages on offer in the order [saved] (codes joined by commas)
+  /// gives: a code the game does not know, does not offer (any more) or
+  /// has already placed is skipped; an offered language the saved order
+  /// does not name (one added since) comes after, in the default order.
+  static List<Language> orderOf(String? saved) {
+    final offered = availableLanguages;
+    final out = <Language>[];
+    for (final code in (saved ?? '').split(',')) {
+      final l = Language.byCode(code.trim());
+      if (l != null && offered.contains(l) && !out.contains(l)) out.add(l);
+    }
+    return <Language>[
+      ...out,
+      for (final l in offered)
+        if (!out.contains(l)) l,
+    ];
+  }
+
+  /// The languages on offer now, in the player's order: [languageOrder]
+  /// read again through [orderOf], so a language offered or withdrawn since
+  /// it was saved is placed or dropped.
+  static List<Language> get orderedLanguages =>
+      orderOf(languageOrder.value.map((Language l) => l.code).join(','));
+
+  /// Saves [order] as the list's order. Only the languages on offer are
+  /// kept, and any left out are put at the end ([orderOf]).
+  static void setLanguageOrder(List<Language> order) {
+    final saved = order.map((Language l) => l.code).join(',');
+    languageOrder.value = orderOf(saved);
+    _save(_orderKey, languageOrder.value.map((Language l) => l.code).join(','));
   }
 
   /// Switches the whole game to [value] at once. A language that is not

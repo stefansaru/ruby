@@ -61,6 +61,9 @@ const Set<String> enOnAreas = <String>{
 /// name of the kind, the key every case stores.
 const Set<String> enInKinds = <String>{
   'tree', 'apple tree', 'cardboard box', 'basket', 'cat tunnel', 'cat bed', //
+  // The bathtub, for everyone (owner, 2026-12-07, problem 118,
+  // "Everyone, every mode"; `inObjectKinds`).
+  'bathtub',
 };
 
 /// The pieces every English sentence is made of.

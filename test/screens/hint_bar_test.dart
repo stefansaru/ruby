@@ -19,6 +19,7 @@ import 'package:ruby/widgets/case_grid.dart';
 import 'package:ruby/widgets/piece.dart';
 import 'package:ruby/widgets/ui_art.dart';
 
+import '../support/sentences.dart';
 import '../support/taps.dart';
 
 /// The first small everyday case on one grid for which [test] holds.
@@ -68,15 +69,17 @@ final Finder _bar = find.byKey(const ValueKey<String>('hint-bar'));
 final Finder _next = find.byKey(const ValueKey<String>('hint-next'));
 final Finder _close = find.byKey(const ValueKey<String>('hint-close'));
 
-String _textOf(WidgetTester tester, String key) => tester
-    .widget<RichText>(
-      find.descendant(
-        of: find.byKey(ValueKey<String>(key)),
-        matching: find.byType(RichText),
-      ),
-    )
-    .text
-    .toPlainText();
+String _textOf(WidgetTester tester, String key) => unpadded(
+  tester
+      .widget<RichText>(
+        find.descendant(
+          of: find.byKey(ValueKey<String>(key)),
+          matching: find.byType(RichText),
+        ),
+      )
+      .text
+      .toPlainText(),
+);
 
 void main() {
   setUp(() => Progress.init(MemoryStore()));

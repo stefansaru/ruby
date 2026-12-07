@@ -116,23 +116,25 @@ void main() {
       }
     });
 
-    test('GEN-070 a cat can be on a tree, a bookcase, a boat; not on a '
-        'bathtub or a trough', () {
+    test('GEN-070 a cat can be on a tree, a bookcase, a boat and, since '
+        '2026-12-07, a bathtub; not on a trough', () {
       for (final yes in <String>[
         'tree', 'cat tree', 'bookcase', 'cardboard box', 'boat', 'raft', //
         'footbridge', 'chair', 'bed',
         // Since 2026-12-05 (GEN-073 and the vehicles ruling).
         'table', 'counter', 'bus',
+        // Owner, 2026-12-07, problem 118: "Everyone, every mode".
+        'bathtub',
       ]) {
         expect(catCanBeOn[yes], isTrue, reason: yes);
       }
       for (final no in <String>[
-        'bathtub', 'trough', 'duck', 'swim ring', //
+        'trough', 'duck', 'swim ring', //
         'canoe', // owner, 2026-12-04: "No canoe"
       ]) {
         expect(catCanBeOn[no], isFalse, reason: no);
       }
-      expect(catCanBeOn.values.where((bool b) => b).length, 76);
+      expect(catCanBeOn.values.where((bool b) => b).length, 77);
       expect(
         () => catSits(const KindSpec('?', 'unheard of', sit: true)),
         throwsStateError,

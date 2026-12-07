@@ -15,6 +15,7 @@ import 'package:ruby/widgets/case_grid.dart';
 import 'package:ruby/widgets/term_picture.dart';
 
 import '../support/doors.dart';
+import '../support/sentences.dart';
 
 String plain(String s) => s.replaceAll('**', '');
 
@@ -480,7 +481,7 @@ void main() {
     final extra = c.extras.firstWhere((Clue x) => x.subject == 0);
     final sentence = find.descendant(
       of: card(anna.id),
-      matching: find.text(plain(describeClue(c, extra))),
+      matching: findSentence(plain(describeClue(c, extra))),
     );
     expect(sentence, findsNothing);
     await tester.ensureVisible(card(anna.id));

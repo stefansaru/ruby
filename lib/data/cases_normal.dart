@@ -7,44 +7,47 @@
 const List<String> normalCases = <String>[
   '''
 case normal-001
-title The Magic Ruby in the Hall
+title The Magic Ruby in the Garage
 setting home
-area A Kitchen
-area B Hall
-area C Bedroom
-area D Living Room
+area A Living Room
+area B Bathroom
+area C Garden
+area D Hall
 area E Garage
-kind k block kitchen worktop
-kind o block bookcase
-kind b sit bed
 kind f sit corner sofa
 kind r sit rug
+kind z sit bathtub
+kind e block tree
+kind t block table
+kind c sit chair
+kind p block plant
 kind a sit car
 grid Home 6 6
-B.. B.. Bo2 Bo2 B.. B..
-Cb3 C.. C.. B.. D.. D..
-Cb3 C.. C.. D.. D.. D..
-A.. Df4 Df4 Dr. D.. E..
-A.. A.. Df4 D.. E.. Ea5
-Ak1 Ak1 D.. D.. D.. Ea5
+A.. A.. Ar. Af1 Af1 A..
+Dp. C.. C.. Af1 A.. A..
+Dp. Cc. Ct. C.. C.. C..
+D.. D.. D.. Ce. Ce. C..
+E.. E.. D.. D.. B.. B..
+Ea3 Ea3 E.. Bz2 Bz2 B..
 person A Adam m
-person B Ben m
-person C Cora f
+person B Bea f
+person C Carl m
 person D Dan m
 person E Eli m
-silent V Vince m
-clue A offset D * -2
-clue B offset A -3 *
-clue B is col 3
-clue C only beside a
-clue D is line row o
-clue E is line col b
-extra A is line col o
-extra A is line row k
-extra B is line col f
-extra D is areacorner
-extra E is line row f
-solution A=1:6:4 B=1:3:3 C=1:5:5 D=1:1:6 E=1:4:1 V=1:2:2
+silent V Vicky f
+clue A is col 6
+clue B is on c
+clue C is not beside p
+clue D offset E 1 *
+clue D is line row a
+clue E with C
+extra A is line row p
+extra C is in D
+extra C is row 4
+extra D is in B
+extra E is line col e
+extra E is line col f
+solution A=1:2:6 B=1:3:2 C=1:4:3 D=1:6:5 E=1:5:4 V=1:1:1
 ''',
   '''
 case normal-002
@@ -506,49 +509,47 @@ solution A=1:3:3 B=1:4:2 C=1:1:6 D=1:5:1 E=1:2:5 V=1:6:4
 ''',
   '''
 case normal-013
-title The Vanishing Necklace in the Hall
+title The Vanishing Necklace in the Garden
 setting home
-area A Garage
-area B Kitchen
-area C Hall
-area D Living Room
+area A Hall
+area B Garage
+area C Bedroom
+area D Bathroom
 area E Garden
-kind a sit car
-kind k block kitchen worktop
-kind o block bookcase
-kind d sit sofa
-kind r sit rug
 kind p block plant
+kind a sit car
+kind 5 block crate
+kind b sit bed
+kind z sit bathtub
+kind 6 block washstand
 kind 3 block rose bush
 grid Home 6 6
-E.. E.. Dr. D.. Dr. Dd4
-E.. E.. Dp. D.. D.. Dd4
-E.. E3. D.. Co3 D.. D..
-A.. A.. C.. Co3 C.. D..
-Aa1 A.. A.. B.. C.. D..
-Aa1 B.. B.. Bk2 Bk2 B..
-person A Adam m
+B.. Ba1 B.. D.. D.. Dz3
+B.. Ba1 E3. D.. D6. Dz3
+B.. B.. E.. E.. D.. D..
+B.. B.. E.. C.. C.. D6.
+B.. B5. E.. C.. C.. D..
+A.. Ap. E.. Cb2 Cb2 D..
+open Home 3 2 E door
+person A Anna f
 person B Bea f
-person C Carl m
-person D Dan m
+person C Cora f
+person D Dana f
 person E Eva f
-silent V Vince m
-clue A offset D -2 *
-clue A is border
-clue B is not beside p
-clue B is in D
-clue C is line col p
-clue D is in A
-clue E dir B -1 1
-extra A is line row d
-extra B is line col k
-extra C is line col r
-extra C is line row a
-extra D is not border
-extra D is line col 3
-extra E is beside r
-extra E is row 1
-solution A=1:2:1 B=1:3:5 C=1:6:3 D=1:4:2 E=1:1:6 V=1:5:4
+silent V Vicky f
+clue A is front door
+clue B is in B
+clue C offset A * 2
+clue C is not on b
+clue D offset E -1 *
+clue D is line col 6
+clue E is beside a
+extra B is beside 5
+extra C is line row 5
+extra D is in D
+extra E is line row a
+extra E is col 1
+solution A=1:3:3 B=1:4:2 C=1:5:5 D=1:1:6 E=1:2:1 V=1:6:4
 ''',
   '''
 case normal-014
@@ -1019,43 +1020,44 @@ solution A=1:2:5 B=1:3:4 C=1:1:2 D=1:4:6 E=1:6:1 V=1:5:3
 case normal-025
 title The Midnight Pocket Watch in the Bathroom
 setting home
-area A Hall
-area B Bedroom
-area C Bathroom
+area A Bathroom
+area B Garage
+area C Living Room
 area D Garden
-area E Living Room
+area E Hall
+kind z sit bathtub
+kind p block plant
+kind a sit car
+kind d sit sofa
 kind r sit rug
-kind b sit bed
-kind z block bathtub
 kind e block tree
-kind g sit long sofa
+kind w block wardrobe
+kind q block bookshelf
 grid Home 6 6
-B.. E.. E.. A.. Ar. A..
-B.. E.. E.. A.. A.. Ar.
-B.. Bb1 Eg3 Eg3 Eg3 Cz2
-B.. Bb1 E.. Er. D.. Cz2
-B.. B.. E.. E.. D.. C..
-Br. B.. E.. E.. De. C..
-open Home 6 3 S window
-person A Adam m
+A.. Ap. A.. De. D.. C..
+A.. A.. A.. D.. E.. Cr.
+A.. Ap. A.. D.. E.. Cd3
+A.. Az1 Az1 E.. Eq. Cd3
+B.. B.. E.. E.. E.. Ew4
+B.. B.. Ba2 Ba2 E.. Ew4
+person A Anna f
 person B Bea f
-person C Cora f
-person D Dana f
-person E Eva f
-silent V Vanda f
-clue A is beside z
-clue B dir E 1 1
-clue C offset B -2 *
-clue D alone
-clue D is front window
-clue E is in A
-extra B is not border
-extra B is in D
-extra C is row 2
-extra C is line row r
-extra E is row 1
-extra E is beside r
-solution A=1:5:6 B=1:4:5 C=1:2:1 D=1:6:3 E=1:1:4 V=1:3:2
+person C Carl m
+person D Dan m
+person E Eli m
+silent V Val m
+clue A offset D 1 *
+clue A is border
+clue B is line col q
+clue C is in D
+clue D is col 6
+clue E is beside z
+extra A is in B
+extra B is areacorner
+extra C is beside e
+extra D is line col r
+extra D is on d
+solution A=1:5:1 B=1:1:5 C=1:2:4 D=1:4:6 E=1:3:3 V=1:6:2
 ''',
   '''
 case normal-026
@@ -1514,53 +1516,45 @@ solution A=1:6:5 B=1:2:4 C=1:3:1 D=1:5:2 E=1:4:3 V=1:1:6
 ''',
   '''
 case normal-037
-title The Last Gold Coin in the Garage
+title The Last Gold Coin in the Hall
 setting home
-area A Kitchen
+area A Living Room
 area B Garage
 area C Bathroom
-area D Bedroom
-area E Living Room
-kind k block kitchen worktop
-kind c sit chair
-kind a sit car
-kind z block bathtub
-kind b sit bed
-kind g sit long sofa
+area D Hall
+area E Kitchen
+kind d sit sofa
 kind r sit rug
+kind a sit car
+kind z sit bathtub
+kind q block bookshelf
+kind n block corner counter
+kind p block plant
+kind t block table
+kind c sit chair
 grid Home 6 6
-Cz3 Cz3 E.. Er. E.. E..
-C.. C.. Eg5 Eg5 Eg5 E..
-C.. C.. C.. D.. D.. Db4
-A.. A.. A.. Ac. D.. Db4
-Ba2 B.. A.. Ak1 D.. D..
-Ba2 B.. A.. Ak1 A.. A..
-open Home 1 2 E door
-open Home 3 3 E door
-open Home 3 5 N door
-open Home 4 1 N door
-open Home 4 1 S door
-open Home 4 4 N door
+B.. B.. B.. E.. E.. E..
+Ba2 Ba2 B.. E.. E.. E..
+Dq. E.. E.. Ec. Et. Ep.
+D.. E.. E.. En4 E.. E..
+C.. C.. En4 En4 Ar. A..
+C.. C.. Cz3 Cz3 Ad1 Ad1
 person A Adam m
-person B Bea f
-person C Cora f
-person D Dan m
-person E Eva f
-silent V Vince m
-clue A dir B 0 1
-clue A is row 4
-clue B is row 5
-clue C dir D 0 1
-clue C is line row a
-clue D only on g
-clue D is front door
-clue E is in D
-extra A is line row c
-extra B is border
-extra C is line col b
-extra E is row 3
-extra E is line row b
-solution A=1:4:2 B=1:5:1 C=1:6:6 D=1:2:5 E=1:3:4 V=1:1:3
+person B Ben m
+person C Carl m
+person D Dana f
+person E Eli m
+silent V Vlad m
+clue A dir E 1 1
+clue A only on r
+clue B is beside c
+clue C is line col z
+clue D is in D
+clue E is not in B
+extra C is border
+extra E is line row q
+extra E is line row c
+solution A=1:5:5 B=1:2:4 C=1:1:3 D=1:4:1 E=1:3:2 V=1:6:6
 ''',
   '''
 case normal-038
@@ -2032,42 +2026,42 @@ solution A=1:1:2 B=1:5:5 C=1:2:1 D=1:3:4 E=1:6:6 V=1:4:3
 case normal-049
 title The Starlit Key in the Garden
 setting home
-area A Living Room
-area B Kitchen
-area C Garage
-area D Garden
+area A Garage
+area B Garden
+area C Kitchen
+area D Hall
 area E Bathroom
-kind d sit sofa
-kind r sit rug
-kind k block kitchen worktop
 kind a sit car
-kind p block plant
-kind z block bathtub
-kind 6 block washstand
+kind e block tree
+kind k block kitchen worktop
+kind s block shelf
+kind x block clothes rack
+kind z sit bathtub
 grid Home 6 6
-B.. Bk2 C.. C.. Ad1 A..
-B.. Bk2 C.. C.. Ad1 Ar.
-B.. B.. C.. Ca3 Ca3 A..
-E.. E.. E.. D.. D.. A..
-Ez4 Ez4 E.. Dp. D.. D..
-E.. E6. D.. D.. D.. Dp.
+Be. E.. E.. Aa1 Aa1 A..
+Be. E.. Ez4 Ez4 E.. A..
+B.. C.. E.. E.. E.. A..
+B.. C.. C.. Ck2 Ck2 C..
+B.. C.. D.. D.. C.. C..
+B.. B.. Dx3 Dx3 C.. Cs.
 person A Anna f
-person B Bea f
+person B Ben m
 person C Cora f
-person D Dan m
-person E Eli m
-silent V Victor m
-clue A is in C
-clue B dir E 1 1
-clue C is col 2
-clue D is areacorner
-clue D is beside d
-clue E is on a
-extra A is not border
-extra A is row 2
-extra B is in D
-extra B only beside p
-solution A=1:2:3 B=1:5:5 C=1:4:2 D=1:1:6 E=1:3:4 V=1:6:1
+person D Dana f
+person E Eva f
+silent V Vicky f
+clue A offset D * 1
+clue B is line row e
+clue B is line col a
+clue C is corner
+clue D is line row k
+clue D dir A -1 0
+clue E with A
+extra A is in C
+extra A is areacorner
+extra D is border
+extra E is line row x
+solution A=1:5:2 B=1:2:4 C=1:1:6 D=1:4:1 E=1:6:5 V=1:3:3
 ''',
   '''
 case normal-050
@@ -2610,52 +2604,50 @@ solution A=1:5:4 B=1:2:7 C=1:1:6 D=1:3:3 E=1:6:2 F=1:4:5 V=1:7:1
 ''',
   '''
 case normal-061
-title The Bright Ruby in the Hall
+title The Bright Ruby in the Garden
 setting home
-area A Garden
-area B Garage
-area C Kitchen
-area D Hall
-area E Bathroom
+area A Kitchen
+area B Bathroom
+area C Garden
+area D Bedroom
+area E Garage
 area F Living Room
-kind 2 block flower bed
+kind n block corner counter
+kind p block plant
+kind z sit bathtub
+kind e block tree
+kind b sit bed
+kind r sit rug
 kind a sit car
 kind 7 block cardboard box
-kind k block kitchen worktop
-kind w block wardrobe
-kind z block bathtub
 kind d sit sofa
-kind r sit rug
 grid Home 7 7
-F.. F.. Fr. B.. B.. B.. B..
-F.. Fd6 Fd6 B.. B.. B7. B..
-F.. F.. F.. B.. B.. B.. Ba2
-A.. A21 A.. D.. Ez5 B.. Ba2
-A.. A21 A21 D.. Ez5 E.. E..
-A.. A.. A.. Dw4 E.. C.. C..
-A.. A.. A.. Dw4 E.. Ck3 Ck3
-person A Anna f
-person B Bea f
+B.. Bz2 Bz2 B.. D.. D.. D..
+A.. A.. A.. A.. D.. D.. D..
+A.. A.. A.. An1 D.. D.. Db3
+A.. Ap. An1 An1 Dr. C.. Db3
+A.. E.. E7. E.. E.. C.. C..
+E.. Ea4 Ea4 F.. F.. C.. Ce.
+E.. E.. E.. Fr. Fd5 Fd5 Ce.
+person A Adam m
+person B Ben m
 person C Cora f
-person D Dana f
+person D Dan m
 person E Eva f
 person F Finn m
-silent V Vanda f
-clue A offset E * -3
-clue A is on d
-clue B is line row k
-clue C is col 4
-clue D is beside k
-clue E alone
-clue F with C
-clue F is not border
-extra B is line col d
-extra C is in B
-extra C is areacorner
-extra E is line row z
-extra E is row 5
-extra F is line col z
-solution A=1:2:3 B=1:7:2 C=1:1:4 D=1:6:7 E=1:5:6 F=1:3:5 V=1:4:1
+silent V Vera f
+clue A is beside p
+clue B offset E * -3
+clue B is beside 7
+clue C offset D -3 *
+clue C is col 2
+clue D is beside e
+clue E is line row z
+clue F is on r
+extra B is line col z
+extra C is in A
+extra E is line col d
+solution A=1:4:1 B=1:6:3 C=1:2:2 D=1:5:7 E=1:1:6 F=1:7:4 V=1:3:5
 ''',
   '''
 case normal-062
@@ -3201,52 +3193,52 @@ solution A=1:1:5 B=1:3:6 C=1:4:7 D=1:6:2 E=1:5:3 F=1:2:1 V=1:7:4
 ''',
   '''
 case normal-073
-title The Borrowed Necklace in the Bedroom
+title The Borrowed Necklace in the Bathroom
 setting home
 area A Bedroom
-area B Bathroom
-area C Hall
-area D Kitchen
-area E Living Room
-area F Garage
+area B Garden
+area C Garage
+area D Bathroom
+area E Hall
+area F Living Room
 kind b sit bed
-kind z block bathtub
-kind u sit long rug
-kind n block corner counter
-kind d sit sofa
-kind r sit rug
+kind p block plant
 kind a sit car
+kind z sit bathtub
+kind 9 block vanity unit
+kind i sit long bench
+kind f sit corner sofa
+kind r sit rug
 grid Home 7 7
-D.. B.. B.. B.. F.. F.. Fa6
-D.. Bz2 Bz2 B.. F.. F.. Fa6
-D.. D.. A.. B.. A.. Ab1 Ab1
-D.. D.. A.. A.. A.. Cu3 C..
-D.. Dn4 D.. A.. A.. Cu3 C..
-Dn4 Dn4 D.. E.. E.. Cu3 C..
-D.. Ed5 Ed5 Er. E.. C.. C..
-person A Anna f
-person B Ben m
-person C Cora f
-person D Dan m
+D.. D.. F.. F.. Ff6 Ff6 C..
+D.. D.. F.. F.. Fr. Ff6 Ca2
+D.. D.. D.. D.. C.. C.. Ca2
+D.. D.. D94 D94 D.. C.. Bp.
+D.. Ei5 E.. Dz3 Ab1 A.. B..
+E.. Ei5 E.. Dz3 Ab1 A.. A..
+E.. Ei5 E.. E.. A.. A.. A..
+person A Adam m
+person B Bea f
+person C Carl m
+person D Dana f
 person E Eva f
 person F Finn m
-silent V Vanda f
-clue A offset F 1 *
-clue A is col 5
-clue B dir E 1 -1
-clue C is row 5
-clue D is not border
-clue E is on b
-clue E with B
-clue F is beside u
-extra A is border
-extra B is areacorner
-extra B is line row u
-extra C is in D
-extra D is in B
-extra F is line col a
-extra F is line row n
-solution A=1:7:5 B=1:4:3 C=1:5:1 D=1:2:4 E=1:3:6 F=1:6:7 V=1:1:2
+silent V Vera f
+clue A is on i
+clue A is row 6
+clue B is col 7
+clue C is line row z
+clue D offset F * 3
+clue D only beside f
+clue E is in A
+clue E is areacorner
+clue F is row 3
+extra B is line row f
+extra C is in E
+extra C is line col 9
+extra E is line col f
+extra F is in D
+solution A=1:6:2 B=1:2:7 C=1:5:3 D=1:1:4 E=1:7:5 F=1:3:1 V=1:4:6
 ''',
   '''
 case normal-074
@@ -3796,55 +3788,50 @@ solution A=1:6:5 B=1:3:2 C=1:5:4 D=1:1:7 E=1:4:6 F=1:7:1 V=1:2:3
 ''',
   '''
 case normal-085
-title The Shiny Pocket Watch in the Kitchen
+title The Shiny Pocket Watch in the Hall
 setting home
 area A Bedroom
-area B Hall
-area C Garden
-area D Garage
-area E Living Room
+area B Living Room
+area C Bathroom
+area D Garden
+area E Hall
 area F Kitchen
 kind b sit bed
-kind p block plant
-kind e block tree
-kind a sit car
-kind f sit corner sofa
+kind g sit long sofa
 kind r sit rug
-kind n block corner counter
+kind z sit bathtub
+kind 3 block rose bush
+kind k block kitchen worktop
+kind s block shelf
 grid Home 7 7
-Bp. B.. B.. Ce. Ce. C.. C..
-B.. B.. B.. D.. D.. D.. C..
-B.. B.. D.. D.. Da2 Da2 Ab1
-B.. Bp. E.. E.. E.. Er. Ab1
-B.. E.. E.. E.. Ef3 Ef3 A..
-B.. F.. F.. F.. Fn4 Ef3 A..
-F.. F.. F.. F.. Fn4 Fn4 F..
-open Home 1 5 S door
-open Home 3 5 S door
-open Home 3 7 W door
-open Home 5 1 E door
-open Home 6 1 E door
+B.. B.. B.. B.. B.. B.. Bg2
+A.. A.. B.. B.. B.. Br. Bg2
+Ab1 Ab1 A.. A.. A.. B.. Bg2
+A.. A.. Er. E.. E.. E.. E..
+F.. F.. F.. F.. F.. F.. D..
+F.. F.. Fs. F.. F.. Fs. D3.
+Fk4 Fk4 C.. Cz3 Cz3 C.. D..
 person A Adam m
 person B Bea f
 person C Carl m
 person D Dana f
-person E Eva f
+person E Eli m
 person F Faye f
-silent V Val m
-clue A is beside p
-clue B is corner
-clue C is row 6
-clue C dir A 1 1
-clue D is front door
-clue D is beside f
-clue E is beside n
-clue F only beside a
-extra A is line row b
-extra B is col 7
-extra C is line row f
-extra E is row 7
-extra F is line col f
-solution A=1:3:2 B=1:1:7 C=1:6:3 D=1:4:5 E=1:7:4 F=1:2:6 V=1:5:1
+silent V Vera f
+clue A only beside k
+clue B offset D 2 *
+clue B is col 4
+clue C offset B 1 *
+clue C is line col r
+clue D is corner
+clue E is on z
+clue F is not in D
+clue F is line col 3
+extra B is line row g
+extra C is line row r
+extra D is in B
+extra F is on g
+solution A=1:6:2 B=1:3:4 C=1:4:6 D=1:1:1 E=1:7:5 F=1:2:7 V=1:5:3
 ''',
   '''
 case normal-086
@@ -4383,50 +4370,48 @@ solution A=1:3:5 B=1:1:2 C=1:4:1 D=1:2:4 E=1:6:3 F=1:5:7 V=1:7:6
 ''',
   '''
 case normal-097
-title The Shimmering Gold Coin in the Garden
+title The Shimmering Gold Coin in the Garage
 setting home
-area A Bathroom
-area B Hall
+area A Hall
+area B Kitchen
 area C Living Room
-area D Garden
-area E Bedroom
+area D Bedroom
+area E Bathroom
 area F Garage
-kind z block bathtub
+kind p block plant
+kind n block corner counter
+kind g sit long sofa
 kind r sit rug
-kind d sit sofa
-kind e block tree
-kind m sit picnic blanket
 kind b sit bed
+kind z sit bathtub
 kind a sit car
-kind 7 block cardboard box
 grid Home 7 7
-E.. E.. D.. D.. D.. D.. F..
-E.. E.. D.. D.. Dm3 Dm3 F..
-Eb4 Eb4 D.. De. F.. F.. F..
-B.. F.. F.. F.. F.. F.. F7.
-B.. Fa5 Fa5 F.. A.. C.. Cd2
-B.. F.. F7. Az1 A.. C.. Cd2
-Br. F.. F.. Az1 A.. C.. Cr.
-person A Adam m
+E.. E.. Ez4 Ez4 Cg2 C.. C..
+D.. D.. D.. C.. Cg2 C.. C..
+D.. D.. D.. Cr. Cg2 Bn1 Bn1
+D.. D.. D.. B.. C.. Bn1 F..
+D.. D.. D.. B.. B.. B.. F..
+D.. Db3 Dr. D.. B.. B.. Fa5
+Dr. Db3 D.. A.. A.. Ap. Fa5
+person A Anna f
 person B Ben m
-person C Cora f
-person D Dana f
+person C Carl m
+person D Dan m
 person E Eli m
-person F Faye f
-silent V Viola f
-clue A is corner
-clue B is beside z
-clue C dir F -1 0
-clue C is line col 7
-clue D only beside a
-clue E only beside b
-clue E is col 1
-clue F with E
-extra A only on r
-extra C is in D
-extra D is line row d
-extra F only on b
-solution A=1:7:7 B=1:6:5 C=1:1:3 D=1:5:4 E=1:2:1 F=1:3:2 V=1:4:6
+person F Finn m
+silent V Vince m
+clue A only on g
+clue B dir E -1 -1
+clue B only on z
+clue C is in B
+clue D is beside a
+clue E is on r
+clue F is line col b
+extra A is not border
+extra C is line row r
+extra E is areacorner
+extra F is line row n
+solution A=1:2:5 B=1:1:3 C=1:6:6 D=1:5:7 E=1:3:4 F=1:4:2 V=1:7:1
 ''',
   '''
 case normal-098

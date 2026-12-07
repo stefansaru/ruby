@@ -1158,7 +1158,7 @@ has its files in `assets/art/wide/`).
 | clothes rack | two | blocks | - | new | 6 | a dark metal rail with coats of many colours; a wooden rail with cream and blue clothes |
 | piano | two | blocks | yes | new | 5 | glossy black; warm brown wood |
 | pool table | two | blocks | yes | new | 3 | green cloth; blue cloth |
-| bathtub | two | blocks | yes | new | 1 | a cream tub with pale-blue water; a copper-coloured tub with pink foam |
+| bathtub | two | in it (since 2026-12-07, problem 118; blocked until then) | yes | new | 1 | a cream tub with pale-blue water; a copper-coloured tub with pink foam |
 | display case | two | blocks | - | new | 6 | a dark wooden base; a cream base with gold trim |
 | blackboard | two | blocks | yes | new | 1 | a dark-green board; a black board |
 | trough | two | blocks | - | new | 5 | made of wooden planks; made of grey stone |

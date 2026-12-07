@@ -38,6 +38,9 @@ import 'it_names.dart';
 /// "sull'albero" in Italian.
 const Set<String> itInKinds = <String>{
   'cardboard box', 'basket', 'cat tunnel', 'cat bed', //
+  // The bathtub, for everyone (owner, 2026-12-07, problem 118,
+  // "Everyone, every mode"; `inObjectKinds`).
+  'bathtub',
 };
 
 /// The vehicles a person is "in" in Italian ("in macchina"); on every

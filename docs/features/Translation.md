@@ -31,7 +31,9 @@ Eight languages, chosen in the game, in this order in the list:
 | Spanish | es | agent draft, offered, not reviewed |
 
 - **A "Language" entry in the three-dots menu, with flags**, on the case list, in a case
-  and in a lesson. Built: `lib/screens/app_menu.dart`, `showLanguages`.
+  and in a lesson. Built: `lib/screens/app_menu.dart`, `showLanguages`. Alphabetical by
+  English name until the player drags a row by its handle; the order is saved per device
+  (owner, 2026-12-07, problem 115; APP-L10N-002).
 - **Everything is translated:** menus and buttons, statements, hints, the glossary, the
   lessons and their steps, the names of places, areas and objects, and the case titles.
   People's names are not (next section).
@@ -892,3 +894,28 @@ nessuna sedia", the grid name in «», the snow globe "sfera di neve" (not a sno
 drum "tamburo giocattolo" (not a tambourine), the rose bush "cespuglio di rose", the glossary
 and most lesson lines); 52 not applied and 12 notes on the English are in
 `output/translation/ai/it_owner_list.md` (TODO 265).
+
+## Rulings of 2026-12-07 (problems 116, 118 and 119)
+
+- **Romanian: "pe sanie", not "în sanie"** (owner, problem 119: "Pebble was 'pe' sanie
+  --> please write 'pe' instead of 'în' sanie"). A person and a Christmas friend are "pe"
+  the sleigh ("sanie") and the toboggan ("sanie de lemn"), in the statements and their
+  denials, the hints, the solved line, the rule lines ("niciodată pe sanie") and the card
+  ("Prietenii pot fi pe ea, în față sau în spate."); `roOnVehicles` in
+  `lib/engine/lang/ro/ro_statements.dart`, as Polish's `plOnVehicles` ("na sankach",
+  2026-12-06). Every other vehicle stays "în" (GEN-078). The sledge ("săniuță") is no
+  vehicle and was "pe" already. *Why:* in Romanian one sits on a sledge; "în sanie" reads
+  as inside a box. The other languages keep their word for "in".
+- **One is IN the bathtub, every language** (owner, problem 118, "Everyone, every mode";
+  GEN-002, GEN-078): "in the bathtub", "în cadă", "dans la baignoire", "in der
+  Badewanne", "nella vasca", "en la bañera", "w wannie", "na banheira"; the bathtub is in
+  each language's list of objects one is in (`enInKinds`, `roInKinds`, `frInKinds`,
+  `deInKinds`, `itInKinds`, `esInKinds`; Polish its `Thing` "w"/"wannie"; Portuguese
+  "na" says both). Its card is a new line, `ObjectUse.getIn`: "People can be in it." /
+  "Oamenii pot fi în ea." (the others agent drafts: "können darin sein", "peuvent se
+  mettre dedans", "possono entrarci", "pueden meterse dentro", "mogą być w środku",
+  "podem estar dentro"); English's card of a long object says "If someone is in one of
+  the squares, it is considered "in" the bathtub". *Why:* one sits in a bath, not on it.
+- **A rule line names no object its areas already bar** (owner, problem 116, "Drop
+  objects outside the area"; GEN-071): decided once in `barredLine`, so every language
+  follows ("Renii stau doar pe gheață." where it said "..., niciodată pe taburet").

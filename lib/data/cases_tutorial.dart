@@ -7,31 +7,30 @@
 const List<String> tutorialCases = <String>[
   '''
 case tutorial-001
-title The Missing Ruby in the Hall
+title The Missing Ruby in the Kitchen
 setting home
-area A Bedroom
-area B Living Room
-area C Hall
-kind b sit bed
-kind f sit corner sofa
+area A Bathroom
+area B Kitchen
+area C Living Room
+kind z sit bathtub
+kind k block kitchen worktop
+kind d sit sofa
 kind r sit rug
-kind q block bookshelf
 grid Home 4 4
-B.. B.. Bf2 Bf2
-B.. B.. Br. Bf2
-A.. A.. A.. Cq.
-A.. Ab1 Ab1 C..
+A.. A.. A.. Bk2
+C.. Az1 Az1 Bk2
+Cr. C.. A.. B..
+Cd3 Cd3 A.. B..
 person A Anna f
-person B Ben m
+person B Bea f
 person C Carl m
-silent V Vanda f
-clue A is col 4
-clue A is beside r
-clue B is in A
-clue B is col 1
-clue C is on b
+silent V Vlad m
+clue A is beside z
+clue B is col 4
 clue C is col 2
-solution A=1:2:4 B=1:3:1 C=1:4:2 V=1:1:3
+clue C is on d
+extra A is col 3
+solution A=1:1:3 B=1:3:4 C=1:4:2 V=1:2:1
 ''',
   '''
 case tutorial-002
@@ -320,28 +319,29 @@ solution A=1:3:3 B=1:4:4 C=1:1:2 V=1:2:1
 ''',
   '''
 case tutorial-013
-title The Lost Necklace in the Garden
+title The Lost Necklace in the Bedroom
 setting home
-area A Kitchen
-area B Garden
-area C Hall
-kind k block kitchen worktop
-kind 4 block apple tree
-kind q block bookshelf
+area A Living Room
+area B Bedroom
+area C Bathroom
+kind d sit sofa
+kind r sit rug
+kind b sit bed
+kind z sit bathtub
 grid Home 4 4
-C.. Cq. B4. B..
-C.. A.. B.. B..
-C.. Ak1 A.. B4.
-C.. Ak1 A.. B..
+Ad1 C.. Cz3 Cz3
+Ad1 B.. C.. C..
+Ar. B.. Bb2 Bb2
+A.. A.. B.. B..
 person A Adam m
 person B Ben m
 person C Carl m
-silent V Victor m
-clue A is in B
-clue B is col 2
-clue C is beside q
-extra A is col 4
-solution A=1:4:4 B=1:2:2 C=1:1:1 V=1:3:3
+silent V Vera f
+clue A is beside z
+clue A is col 3
+clue B is on b
+clue C is beside r
+solution A=1:2:3 B=1:3:4 C=1:4:1 V=1:1:2
 ''',
   '''
 case tutorial-014
@@ -631,29 +631,28 @@ solution A=1:4:1 B=1:1:4 C=1:3:3 V=1:2:2
 ''',
   '''
 case tutorial-025
-title The Hidden Pocket Watch in the Garage
+title The Hidden Pocket Watch in the Hall
 setting home
-area A Living Room
-area B Garage
-area C Bathroom
-kind d sit sofa
-kind r sit rug
-kind a sit car
-kind z block bathtub
+area A Bathroom
+area B Kitchen
+area C Hall
+kind z sit bathtub
+kind n block corner counter
+kind x block clothes rack
 grid Home 4 4
-C.. C.. A.. A..
-Cz3 Cz3 A.. A..
-B.. Ba2 Ar. A..
-B.. Ba2 Ad1 Ad1
-person A Anna f
-person B Ben m
-person C Cora f
-silent V Vera f
-clue A is on d
-clue A is beside r
-clue B is in C
-clue C is beside a
-solution A=1:4:3 B=1:1:2 C=1:3:1 V=1:2:4
+Cx3 Cx3 B.. B..
+C.. C.. Bn2 Bn2
+Az1 A.. Bn2 B..
+Az1 A.. B.. B..
+person A Adam m
+person B Bea f
+person C Carl m
+silent V Val m
+clue A is beside z
+clue A is row 4
+clue B is beside x
+clue C is col 3
+solution A=1:4:2 B=1:2:1 C=1:1:3 V=1:3:4
 ''',
   '''
 case tutorial-026
@@ -1256,30 +1255,29 @@ solution A=1:3:2 B=1:2:3 C=1:4:1 V=1:1:4
 ''',
   '''
 case tutorial-049
-title The Forgotten Key in the Living Room
+title The Forgotten Key in the Hall
 setting home
-area A Bedroom
-area B Living Room
-area C Garden
+area A Garden
+area B Bedroom
+area C Hall
+kind p block plant
 kind b sit bed
-kind d sit sofa
 kind r sit rug
-kind e block tree
 grid Home 4 4
-C.. Ce. A.. A..
-C.. A.. A.. Ab1
-Bd2 A.. A.. Ab1
-Bd2 Br. B.. B..
-person A Anna f
-person B Bea f
+A.. Cr. C.. C..
+A.. Ap. A.. B..
+Ap. A.. B.. B..
+B.. Bb1 Bb1 B..
+person A Adam m
+person B Ben m
 person C Cora f
-silent V Viola f
-clue A is on d
-clue B is in B
-clue B is col 4
-clue C is row 1
-extra C is in A
-solution A=1:3:1 B=1:4:4 C=1:1:3 V=1:2:2
+silent V Vlad m
+clue A is col 1
+clue B is on r
+clue C is beside b
+clue C is col 4
+extra A is in A
+solution A=1:2:1 B=1:1:2 C=1:4:4 V=1:3:3
 ''',
   '''
 case tutorial-050
@@ -1567,28 +1565,30 @@ solution A=1:3:3 B=1:4:1 C=1:2:4 V=1:1:2
 ''',
   '''
 case tutorial-061
-title The Little Ruby in the Hall
+title The Little Ruby in the Kitchen
 setting home
-area A Hall
-area B Kitchen
-area C Bedroom
-kind p block plant
+area A Kitchen
+area B Living Room
+area C Bathroom
 kind k block kitchen worktop
-kind b sit bed
+kind d sit sofa
+kind r sit rug
+kind z sit bathtub
 grid Home 4 4
-B.. B.. B.. B..
-Bk1 Bk1 B.. B..
-C.. Cb2 C.. A..
-C.. Cb2 Ap. A..
+A.. A.. Ak1 Ak1
+Cz3 Cz3 B.. B..
+C.. C.. Br. B..
+C.. C.. Bd2 Bd2
 person A Adam m
 person B Ben m
-person C Cora f
-silent V Vince m
-clue A is beside k
-clue B is beside b
-clue B is row 4
-clue C is on b
-solution A=1:2:3 B=1:4:1 C=1:3:2 V=1:1:4
+person C Carl m
+silent V Vlad m
+clue A is row 4
+clue A is beside r
+clue B is in A
+clue C is on z
+clue C is col 2
+solution A=1:4:3 B=1:1:1 C=1:2:2 V=1:3:4
 ''',
   '''
 case tutorial-062
@@ -1875,30 +1875,30 @@ solution A=1:2:1 B=1:1:3 C=1:3:4 V=1:4:2
 ''',
   '''
 case tutorial-073
-title The Tiny Necklace in the Bathroom
+title The Tiny Necklace in the Bedroom
 setting home
-area A Living Room
-area B Garage
-area C Bathroom
-kind d sit sofa
-kind r sit rug
-kind a sit car
-kind z block bathtub
+area A Kitchen
+area B Hall
+area C Bedroom
+kind k block kitchen worktop
+kind q block bookshelf
+kind b sit bed
 grid Home 4 4
-Ba2 Ba2 B.. B..
-B.. B.. B.. B..
-Cz3 C.. Ar. A..
-Cz3 C.. Ad1 Ad1
-person A Adam m
+A.. A.. Ak1 Ak1
+A.. A.. A.. A..
+Bq. C.. C.. Cb2
+B.. C.. C.. Cb2
+person A Anna f
 person B Ben m
-person C Carl m
-silent V Vince m
-clue A is beside a
-clue B is in C
-clue C is on d
-clue C is beside r
-extra A is row 2
-solution A=1:2:1 B=1:3:2 C=1:4:3 V=1:1:4
+person C Cora f
+silent V Vicky f
+clue A is in C
+clue B is beside b
+clue B is row 4
+clue C is beside k
+clue C is row 2
+extra A is col 2
+solution A=1:3:2 B=1:4:3 C=1:2:4 V=1:1:1
 ''',
   '''
 case tutorial-074
@@ -2184,32 +2184,31 @@ solution A=1:2:3 B=1:4:4 C=1:1:1 V=1:3:2
 ''',
   '''
 case tutorial-085
-title The Curious Pocket Watch in the Garden
+title The Curious Pocket Watch in the Hall
 setting home
 area A Garage
 area B Living Room
-area C Garden
+area C Hall
 kind a sit car
-kind 7 block cardboard box
 kind d sit sofa
 kind r sit rug
-kind 4 block apple tree
+kind q block bookshelf
 grid Home 4 4
-A.. A.. A7. A..
-Aa1 Aa1 A.. A..
-Br. B.. C.. C..
-Bd2 Bd2 C.. C4.
-person A Anna f
+A.. A.. Aa1 Aa1
+A.. A.. B.. Br.
+A.. C.. C.. Bd2
+A.. Cq. C.. Bd2
+person A Adam m
 person B Bea f
 person C Cora f
-silent V Val m
-clue A is col 3
-clue A is in C
-clue B is beside 7
-clue C is on d
-clue C is col 2
-extra B is row 1
-solution A=1:3:3 B=1:1:4 C=1:4:2 V=1:2:1
+silent V Viola f
+clue A is beside r
+clue A is on d
+clue B is col 2
+clue C is in B
+extra B is in A
+extra C is row 2
+solution A=1:3:4 B=1:1:2 C=1:2:3 V=1:4:1
 ''',
   '''
 case tutorial-086
@@ -2500,27 +2499,27 @@ solution A=1:2:1 B=1:1:4 C=1:3:2 V=1:4:3
 case tutorial-097
 title The Mysterious Gold Coin in the Garden
 setting home
-area A Bathroom
-area B Garden
-area C Bedroom
-kind z block bathtub
-kind h block hedge
-kind 4 block apple tree
-kind b sit bed
+area A Living Room
+area B Garage
+area C Garden
+kind d sit sofa
+kind r sit rug
+kind a sit car
+kind e block tree
 grid Home 4 4
-A.. Az1 Az1 A..
+Ar. Ad1 Ad1 B..
+A.. C.. Ce. B..
 C.. C.. B.. B..
-Cb3 Cb3 B.. B4.
-Bh2 Bh2 B.. B..
-person A Adam m
+B.. Ba2 Ba2 B..
+person A Anna f
 person B Ben m
 person C Carl m
-silent V Val m
-clue A is col 1
-clue A is on b
-clue B is in A
-clue C is beside h
-solution A=1:3:1 B=1:1:4 C=1:4:3 V=1:2:2
+silent V Vicky f
+clue A is on r
+clue B is beside a
+clue B is row 3
+clue C is beside e
+solution A=1:1:1 B=1:3:3 C=1:2:2 V=1:4:4
 ''',
   '''
 case tutorial-098

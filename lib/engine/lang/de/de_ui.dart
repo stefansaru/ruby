@@ -95,6 +95,7 @@ mixin DeUi on WordingBase, DeCommon, DeStatements {
       ObjectUse.inside3 =>
         '$who können darin sein, vorne, in der Mitte oder hinten.',
       ObjectUse.tractorSeat => '$who können nur auf dem hinteren Sitz sein.',
+      ObjectUse.getIn => '$who können darin sein.',
       ObjectUse.standOn => '$who können darauf stehen.',
       ObjectUse.nobody => 'Hier kann niemand sein.',
       ObjectUse.catsOnTop => 'Katzen können oben darauf sitzen.',

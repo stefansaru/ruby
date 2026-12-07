@@ -296,7 +296,10 @@ String _an(String noun, {bool denied = false}) {
       );
     case 'on':
       // A person or a friend is in a vehicle, a cat on it (GEN-078).
-      final inside = _vehicles.contains(n.kind[t[1]]) && !n.cats;
+      // Everyone is in the bathtub (owner, 2026-12-07, problem 118).
+      final inside =
+          (_vehicles.contains(n.kind[t[1]]) && !n.cats) ||
+          n.kind[t[1]] == 'bathtub';
       return (<String>['${inside ? 'in' : 'on'} ${n.an(t[1])}'], false);
     case 'beside':
       if (t.length == 3) {

@@ -21,6 +21,14 @@ const Set<String> vehicleKinds = <String>{
   'wagon', 'sleigh', 'toboggan',
 };
 
+/// The objects a person is IN that are no vehicle, by the English (UK)
+/// name of their kind: the bathtub (owner, 2026-12-07, problem 118: "Why
+/// can nobody be in the bathtub? People should be able to be in the
+/// bath."; ruled "Everyone, every mode"). Its card says "People can be in
+/// it." (`ObjectUse.getIn`); each language says "in the bathtub" with its
+/// own word (its list of the objects one is in, `enInKinds` and the like).
+const Set<String> inObjectKinds = <String>{'bathtub'};
+
 /// True when object [kind] of case [c] is a vehicle ([vehicleKinds]).
 bool isVehicle(CaseDef c, int kind) =>
     kind >= 0 && vehicleKinds.contains(c.kinds[kind].name);

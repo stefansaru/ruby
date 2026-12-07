@@ -62,6 +62,10 @@ enum ObjectUse {
   /// "People can stand on it."
   standOn,
 
+  /// "People can be in it." (an object one is in and not a vehicle: the
+  /// bathtub, [inObjectKinds]; owner, 2026-12-07, problem 118).
+  getIn,
+
   /// "Nobody can be here."
   nobody,
 
@@ -113,9 +117,17 @@ BarredLine barredLine(CaseDef c, Barred rule) {
     for (var a = 0; a < c.areas.length; a++)
       if (!rule.areas.contains(a)) a,
   ];
+  // A kind is named only when one of its squares lies in an area the rule
+  // leaves open: an object wholly inside barred areas is kept off already,
+  // and naming it says nothing (owner, 2026-12-07, problem 116, "Drop
+  // objects outside the area": "Renii stau doar pe gheață, niciodată pe
+  // taburet" with the stool in the Hut).
   final kinds = <int>[
     for (final k in rule.kinds)
-      if (objectCount(c, k) > 0) k,
+      if (c.cells.any(
+        (Cell cell) => cell.kind == k && !rule.areas.contains(cell.area),
+      ))
+        k,
   ];
   final only = open.isNotEmpty && open.length < barred.length;
   return BarredLine(only, only ? open : barred, kinds);
@@ -193,9 +205,11 @@ abstract class WordingBase extends Wording {
     // too, not only the vehicles).
     final barred = c.barred.any((Barred b) => b.kinds.contains(kind));
     if (!vehicle) {
-      final use = c.kinds[kind].canOccupy
-          ? ObjectUse.standOn
-          : ObjectUse.nobody;
+      final use = !c.kinds[kind].canOccupy
+          ? ObjectUse.nobody
+          : inObjectKinds.contains(c.kinds[kind].name)
+          ? ObjectUse.getIn
+          : ObjectUse.standOn;
       return <ObjectUse>[
         use,
         if (barred && use != ObjectUse.nobody) ObjectUse.reindeerFrosty,

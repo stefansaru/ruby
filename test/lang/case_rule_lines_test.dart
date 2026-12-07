@@ -81,7 +81,7 @@ void main() {
       );
       expect(
         stripLinks(ro.barredRule(sleigh, sleigh.barred.single, Mode.christmas)),
-        'Renii stau doar în curte, niciodată în sanie.',
+        'Renii stau doar în curte, niciodată pe sanie.',
       );
       final few2 = parseCase(cabin('barred animals B A off s'));
       expect(
@@ -90,7 +90,7 @@ void main() {
       );
       expect(
         stripLinks(ro.barredRule(few2, few2.barred.single, Mode.christmas)),
-        'Renii nu intră în salon, niciodată în sanie.',
+        'Renii nu intră în salon, niciodată pe sanie.',
       );
       // Off the sleigh only.
       final off = parseCase(cabin('barred animals B off s'));
@@ -100,7 +100,7 @@ void main() {
       );
       expect(
         stripLinks(ro.barredRule(off, off.barred.single, Mode.christmas)),
-        'Renii nu stau niciodată în sanie.',
+        'Renii nu stau niciodată pe sanie.',
       );
       // A tie names the barred list.
       final tie = parseCase(

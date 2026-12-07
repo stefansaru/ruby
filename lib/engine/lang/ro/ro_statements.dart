@@ -34,11 +34,22 @@ import '../words.dart';
 import 'ro_names.dart';
 
 /// The objects one is "în" and not "pe": "într-un **copac**" (owner,
-/// 2026-12-04, GEN-070; English `enInKinds`). Only a cat can be on them,
-/// so only a Cats sentence says it. Agent draft (TODO 142).
+/// 2026-12-04, GEN-070; English `enInKinds`). Only a cat can be on the
+/// first six, so only a Cats sentence says them. Agent draft (TODO 142).
+/// The bathtub is one for everyone since the owner's ruling of 2026-12-07
+/// (problem 118, "Everyone, every mode": "oamenii ar trebui să poată fi în
+/// cadă"): "Era în cadă.".
 const Set<String> roInKinds = <String>{
   'tree', 'apple tree', 'cardboard box', 'basket', 'cat tunnel', 'cat bed', //
+  'bathtub',
 };
+
+/// The vehicles one is "pe" and not "în" in Romanian, a person and a
+/// Christmas friend too: "pe sanie", "pe sania de lemn" (owner,
+/// 2026-12-07, problem 119: "please write 'pe' instead of 'în' sanie").
+/// One sits on a sledge, not inside it; GEN-078's "in a vehicle" holds for
+/// the others.
+const Set<String> roOnVehicles = <String>{'sleigh', 'toboggan'};
 
 /// Who a statement counts: the noun in the singular and the plural, and
 /// whether it is feminine.
@@ -85,6 +96,14 @@ mixin RoCommon on WordingBase, RoNames {
   }
 
   bool christmas(CaseDef c) => c.lost != null;
+
+  /// True when one on object [kind] of [c], told in [mode], is "în" it and
+  /// not "pe" it: the [roInKinds], and a vehicle for a person or a
+  /// Christmas friend (GEN-078) but the sledges of [roOnVehicles].
+  bool roIn(CaseDef c, int kind, Mode mode) =>
+      roInKinds.contains(c.kinds[kind].name) ||
+      (insideVehicle(c, kind, mode) &&
+          !roOnVehicles.contains(c.kinds[kind].name));
   bool cats(CaseDef c, Mode mode) => mode == Mode.cat && c.lost == null;
 
   RoNoun objectNoun(CaseDef c, int kind) {
@@ -236,7 +255,7 @@ mixin RoStatements on WordingBase, RoNames, RoCommon {
       case OnKind(:final int kind):
         // Of a square: "are un **scaun**", "**nu** are niciun **scaun**".
         if (now) return '$had ${anObject(c, kind, none: neg, prep: false, have: true)}';
-        if (roInKinds.contains(c.kinds[kind].name) || insideVehicle(c, kind, mode)) {
+        if (roIn(c, kind, mode)) {
           // "în" and "un" make "într-un", "o" "într-o"; "în niciun".
           final n = objectNoun(c, kind);
           final noun = '**${objectMark(c.kinds[kind], onlyOne(c, kind) ? theObject(n) : n.sg)}**';
@@ -302,7 +321,7 @@ mixin RoStatements on WordingBase, RoNames, RoCommon {
         final n = objectNoun(c, k);
         final notOn = !neg && !now && c.canBeOnKind(k)
             ? ', dar **nu** ${plural ? 'erau' : 'era'} '
-                  '${roInKinds.contains(c.kinds[k].name) || insideVehicle(c, k, mode) ? 'în' : 'pe'} '
+                  '${roIn(c, k, mode) ? 'în' : 'pe'} '
                   '${n.it}'
             : '';
         return '$had ${anObject(c, k, none: neg, prep: false, have: true)} pe $line$notOn';
@@ -597,14 +616,14 @@ mixin RoStatements on WordingBase, RoNames, RoCommon {
     return '${area.prep} ${area.words}';
   }
 
-  /// "pe scaun", "în sanie": object [k] as a Christmas sentence says one
-  /// is on it; in a vehicle (GEN-078) and in the [roInKinds].
+  /// "pe scaun", "în mașină", "pe sanie": object [k] as a Christmas
+  /// sentence says one is on it ([roIn]).
   String _onKind(CaseDef c, int k) =>
-      '${roInKinds.contains(c.kinds[k].name) || insideVehicle(c, k, Mode.christmas) ? 'în' : 'pe'} '
+      '${roIn(c, k, Mode.christmas) ? 'în' : 'pe'} '
       '${theObject(objectNoun(c, k))}';
 
   /// Approved by the owner on 2026-12-05 (GEN-071; problem 102, "Shorter
-  /// list"): "Renii stau doar în iazul înghețat și în țarc, niciodată în
+  /// list"): "Renii stau doar în iazul înghețat și în țarc, niciodată pe
   /// sanie.", "Renii nu intră în șelărie sau în șopron." (lower case since
   /// owner, 2026-12-06 (review walkthrough)). Until that day
   /// the line was general ("Renii nu intră în case, magazine sau săli.").
@@ -618,7 +637,7 @@ mixin RoStatements on WordingBase, RoNames, RoCommon {
       for (final a in line.areas) areaIn(c, a, _inAreaNamed(c, a)),
     ];
     // The objects it keeps them off, each with its own preposition: "pe
-    // scaun", "în sanie" (problems 105 and 106).
+    // scaun", "în mașină", "pe sanie" (problems 105, 106 and 119).
     final kinds = <String>[
       for (final k in line.kinds) objectIn(c, k, _onKind(c, k)),
     ];

@@ -67,7 +67,7 @@ mixin RoStory on WordingBase, RoNames, RoCommon {
     final at = c.cells[pos[c.silent]];
     var on = '';
     if (at.kind >= 0) {
-      final prep = roInKinds.contains(c.kinds[at.kind].name) || insideVehicle(c, at.kind, mode) ? 'în' : 'pe';
+      final prep = roIn(c, at.kind, mode) ? 'în' : 'pe';
       on = ', $prep ${theObject(objectNoun(c, at.kind))}';
     }
     return '**$taker** ${t.did} ${t.noun.def} ${inAreaPlain(c, at.area)}$on.';

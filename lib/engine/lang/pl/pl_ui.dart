@@ -208,6 +208,7 @@ mixin PlUi on WordingBase, PlNames {
       ObjectUse.inside3 =>
         '$who mogą być w środku lub na nim, z przodu, pośrodku lub z tyłu.',
       ObjectUse.tractorSeat => '$who mogą siedzieć tylko na tylnym siedzeniu.',
+      ObjectUse.getIn => '$who mogą być w środku.',
       ObjectUse.standOn => '$who mogą na tym stać.',
       ObjectUse.nobody => 'Nikt nie może tu być.',
       ObjectUse.catsOnTop => 'Koty mogą siedzieć na górze.',

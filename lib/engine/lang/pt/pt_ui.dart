@@ -148,6 +148,7 @@ mixin PtUi on WordingBase, PtNames, PtCommon, PtStatements, PtStory, PtHints {
       ObjectUse.inside3 =>
         '$who podem estar dentro, à frente, no meio ou atrás.',
       ObjectUse.tractorSeat => '$who só podem estar no banco de trás.',
+      ObjectUse.getIn => '$who podem estar dentro.',
       ObjectUse.standOn => '$who podem ficar em cima.',
       ObjectUse.nobody => 'Ninguém pode estar aqui.',
       ObjectUse.catsOnTop => 'Os gatos podem ficar em cima.',

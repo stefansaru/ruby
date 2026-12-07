@@ -40,6 +40,9 @@ import 'es_names.dart';
 /// so only a Cats sentence says it. Agent draft (TODO 142).
 const Set<String> esInKinds = <String>{
   'tree', 'apple tree', 'cardboard box', 'basket', 'cat tunnel', 'cat bed', //
+  // The bathtub, for everyone (owner, 2026-12-07, problem 118,
+  // "Everyone, every mode"; `inObjectKinds`).
+  'bathtub',
 };
 
 /// Which story a sentence is told in: it decides who is counted.

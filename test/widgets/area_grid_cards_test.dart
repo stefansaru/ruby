@@ -120,7 +120,11 @@ void main() {
     );
     await tester.pumpAndSettle();
     final alone = find.byWidgetPredicate(
-      (Widget w) => w is RichText && w.text.toPlainText().contains('alone in'),
+      // "alone" and "in" are links, each padded inside its shade
+      // (problem 117).
+      (Widget w) =>
+          w is RichText &&
+          RegExp(r'alone\s+in').hasMatch(w.text.toPlainText()),
     );
     await tester.ensureVisible(alone.first);
     await tester.pumpAndSettle();

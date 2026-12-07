@@ -11,6 +11,7 @@ import 'package:ruby/data/settings.dart';
 import 'package:ruby/engine/case_text.dart';
 import 'package:ruby/engine/lang/lang.dart';
 import 'package:ruby/engine/model.dart';
+import 'package:ruby/engine/objects.dart' show inObjectKinds;
 import 'package:ruby/engine/wording.dart' show objectBlocks;
 import 'package:ruby/widgets/art.dart';
 import 'package:ruby/widgets/term_picture.dart';
@@ -107,9 +108,18 @@ void main() {
         );
         // People are "in" a vehicle, not "on" it (owner, 2026-12-05;
         // GEN-078): a vehicle's card says its size alone.
+        // One is "in" the bathtub (owner, 2026-12-07, problem 118).
+        final into = inObjectKinds.contains(name);
         expect(
           find.textContaining('is considered "on" the '),
-          sit && !vehicleKinds.contains(name) ? findsOneWidget : findsNothing,
+          sit && !vehicleKinds.contains(name) && !into
+              ? findsOneWidget
+              : findsNothing,
+          reason: name,
+        );
+        expect(
+          find.textContaining('is considered "in" the '),
+          sit && into ? findsOneWidget : findsNothing,
           reason: name,
         );
       }

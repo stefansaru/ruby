@@ -14,7 +14,9 @@ import '../theme/faces.dart';
 /// highlight background behind the clickable keywords"; "Same color, only
 /// slightly darker"; "~12% darker, square"); a tap on one calls [onTerm]
 /// with its id. Bold words that lead nowhere, or every word while [onTerm]
-/// is null (a lesson's walkthrough), have no shade. APP-UX-004.
+/// is null (a lesson's walkthrough), have no shade. A shaded word has one
+/// space either side inside its shade and its tap, [linkPad] (owner,
+/// 2026-12-07, problem 117); a word without a tap has none. APP-UX-004.
 class ClueText extends StatefulWidget {
   const ClueText(this.text, {this.style, this.onTerm, super.key})
     : spans = null;
@@ -34,6 +36,14 @@ class ClueText extends StatefulWidget {
   /// as high as the line's glyphs, wrapping with them, the line's height
   /// unchanged.
   static const Color linkShade = Color(0x1F000000);
+
+  /// The space on each side of a tappable word, inside its shade and its
+  /// tap (owner, 2026-12-07, problem 117: "one space before and after the
+  /// word, so there is a big enough area to click"). A no-break space, as
+  /// wide as a space in each of the game's four fonts: a line never breaks
+  /// between the shade's edge and its word, so a shade never starts or ends
+  /// a line with an empty strip, and "baie" keeps its full stop on its line.
+  static const String linkPad = ' ';
 
   final String text;
   final List<ClueSpan>? spans;
@@ -88,7 +98,13 @@ class _ClueTextState extends State<ClueText> {
         children: <TextSpan>[
           for (final span in spans)
             TextSpan(
-              text: span.text,
+              // A tappable word has one space either side inside its shade
+              // and its tap (owner, 2026-12-07, problem 117: "Era [ in ]
+              // [ baie ]"), so a finger finds it; the spaces between the
+              // words are kept as they are.
+              text: span.term != null && onTerm != null
+                  ? '${ClueText.linkPad}${span.text}${ClueText.linkPad}'
+                  : span.text,
               style: span.term != null && onTerm != null
                   ? (span.bold ? bold : const TextStyle()).copyWith(
                       background: Paint()..color = ClueText.linkShade,

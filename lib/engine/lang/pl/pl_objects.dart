@@ -118,7 +118,8 @@ const Map<String, Thing> plObjects = <String, Thing>{
   'ladder': Thing(G.f, 'drabina', 'drabiny', 'drabinę'),
   'clothes rack': Thing(G.m, 'wieszak', 'wieszaka', 'wieszak'),
   'piano': Thing(G.n, 'pianino', 'pianina', 'pianino', 'na', 'pianinie'),
-  'bathtub': Thing(G.f, 'wanna', 'wanny', 'wannę'),
+  // "w wannie" (owner, 2026-12-07, problem 118: one is in the bath).
+  'bathtub': Thing(G.f, 'wanna', 'wanny', 'wannę', 'w', 'wannie'),
   'corner desk': Thing(
     G.n,
     'narożne biurko',

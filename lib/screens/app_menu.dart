@@ -270,41 +270,130 @@ class AppMenu extends StatelessWidget {
 /// The list of languages: flag and name, the one in use ticked. Only the
 /// languages that are complete are offered (APP-L10N-002). Choosing one
 /// switches the whole game at once.
+///
+/// In the player's order (owner, 2026-12-07, problem 115: "sort the
+/// languages alphabetically ... and make them sortable (like in amethyst)"):
+/// alphabetical by English name at first, then as the player drags them.
+/// The handle at the end of a row drags it at once; a long press anywhere
+/// on the row drags it too; a tap picks the language and closes the list.
+/// The order is saved on every drop ([Progress.setLanguageOrder]).
 Future<void> showLanguages(BuildContext context) => showDialog<void>(
   context: context,
-  builder: (context) {
-    final rows = <Widget>[
-      for (final language in availableLanguages)
-        ListTile(
-          key: ValueKey<String>('language-${language.code}'),
-          leading: Text(
-            language.flag,
-            style: const TextStyle(fontSize: 26, height: 1.1),
+  builder: (context) => const _Languages(),
+);
+
+class _Languages extends StatefulWidget {
+  const _Languages();
+
+  @override
+  State<_Languages> createState() => _LanguagesState();
+}
+
+class _LanguagesState extends State<_Languages> {
+  late final List<Language> _order = List<Language>.of(
+    Progress.orderedLanguages,
+  );
+
+  // ReorderableListView.onReorderItem gives the index after the dragged row
+  // is taken out, so no "newIndex -= 1".
+  void _drop(int from, int to) {
+    setState(() => _order.insert(to, _order.removeAt(from)));
+    Progress.setLanguageOrder(_order);
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    final drawn = hasPanel(UiArt.panelCard);
+    final ink = drawn ? ModeLook.of(context).ink : theme.colorScheme.onSurface;
+    final list = ReorderableListView(
+      key: const ValueKey<String>('language-list'),
+      // As tall as its rows, inside the card's own scroll: every row is
+      // built, as in the Column of before, even on a short screen where the
+      // last ones wait below the fold. Ten rows of 56 fit a phone's dialog.
+      shrinkWrap: true,
+      physics: const NeverScrollableScrollPhysics(),
+      buildDefaultDragHandles: false,
+      onReorderItem: _drop,
+      // The row being dragged lifts off the paper, on paper of its own.
+      proxyDecorator: (Widget child, int index, Animation<double> lift) =>
+          Material(
+            color: drawn ? UiArt.card : theme.colorScheme.surface,
+            elevation: 4,
+            child: child,
           ),
-          // Each language under its own name: someone looking for theirs
-          // reads it, whatever the game speaks at that moment.
-          title: Text(language.ownName),
-          trailing: language == Progress.language.value
-              ? const UiIcon(UiArt.markMet, fallback: Icons.check, size: 24)
-              : null,
-          onTap: () {
-            Progress.setLanguage(language);
-            Sounds.play(Sfx.languageSwitch);
-            Navigator.of(context).pop();
-          },
-        ),
-    ];
-    final title = Text(words.languageLabel);
-    // On a card of the art when there is one (APP-UX-012), else the
-    // Material dialog of before.
-    if (!hasPanel(UiArt.panelCard)) {
-      return SimpleDialog(
+      children: <Widget>[
+        for (var i = 0; i < _order.length; i++)
+          ReorderableDelayedDragStartListener(
+            key: ValueKey<String>('language-${_order[i].code}'),
+            index: i,
+            child: ListTile(
+              // Tight at the sides so the longest name ("Português
+              // (Portugal)") keeps to one line on a narrow phone beside the
+              // tick and the handle.
+              contentPadding: const EdgeInsets.only(left: 12),
+              horizontalTitleGap: 10,
+              leading: Text(
+                _order[i].flag,
+                style: const TextStyle(fontSize: 26, height: 1.1),
+              ),
+              // Each language under its own name: someone looking for
+              // theirs reads it, whatever the game speaks at that moment.
+              title: Text(_order[i].ownName),
+              trailing: Row(
+                mainAxisSize: MainAxisSize.min,
+                children: <Widget>[
+                  if (_order[i] == Progress.language.value)
+                    const UiIcon(UiArt.markMet, fallback: Icons.check, size: 24)
+                  else
+                    const SizedBox(width: 24),
+                  // The handle: a 48 by 48 target. No
+                  // tooltip until the owner gives its words; the list's
+                  // own "move up / down" actions are Flutter's, in the
+                  // language in use.
+                  ReorderableDragStartListener(
+                    key: ValueKey<String>('language-handle-${_order[i].code}'),
+                    index: i,
+                    child: _Handle(ink),
+                  ),
+                ],
+              ),
+              onTap: () {
+                Progress.setLanguage(_order[i]);
+                Sounds.play(Sfx.languageSwitch);
+                Navigator.of(context).pop();
+              },
+            ),
+          ),
+      ],
+    );
+    final body = SingleChildScrollView(
+      child: Column(
+        mainAxisSize: MainAxisSize.min,
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: <Widget>[
+          Padding(
+            padding: const EdgeInsets.fromLTRB(20, 0, 20, 8),
+            child: DefaultTextStyle(
+              style: theme.textTheme.headlineSmall!.copyWith(color: ink),
+              child: Text(words.languageLabel),
+            ),
+          ),
+          list,
+        ],
+      ),
+    );
+    // On a card of the art when there is one (APP-UX-012), else a plain
+    // Material dialog.
+    if (!drawn) {
+      return Dialog(
         key: const ValueKey<String>('languages'),
-        title: title,
-        children: rows,
+        child: Padding(
+          padding: const EdgeInsets.only(top: 24, bottom: 8),
+          child: body,
+        ),
       );
     }
-    final theme = Theme.of(context);
     return Dialog(
       key: const ValueKey<String>('languages'),
       backgroundColor: Colors.transparent,
@@ -314,28 +403,40 @@ Future<void> showLanguages(BuildContext context) => showDialog<void>(
       child: NineSlice(
         UiArt.panelCard,
         extra: const EdgeInsets.fromLTRB(4, 12, 4, 6),
-        child: SingleChildScrollView(
-          child: Column(
-            mainAxisSize: MainAxisSize.min,
-            crossAxisAlignment: CrossAxisAlignment.stretch,
-            children: <Widget>[
-              Padding(
-                padding: const EdgeInsets.fromLTRB(20, 0, 20, 8),
-                child: DefaultTextStyle(
-                  style: theme.textTheme.headlineSmall!.copyWith(
-                    color: ModeLook.of(context).ink,
-                  ),
-                  child: title,
-                ),
-              ),
-              ...rows,
-            ],
-          ),
-        ),
+        child: body,
       ),
     );
-  },
-);
+  }
+}
+
+/// The drag handle of a row of the list of languages: three square bars in
+/// the ink of the mode, on a 48 by 48 target. The kit has no drawn handle,
+/// and Material's rounded icon would be the one soft shape on the pixel
+/// card (2026-12-07, problem 115).
+class _Handle extends StatelessWidget {
+  const _Handle(this.ink);
+
+  final Color ink;
+
+  @override
+  Widget build(BuildContext context) => SizedBox.square(
+    dimension: 48,
+    child: Center(
+      child: Column(
+        mainAxisSize: MainAxisSize.min,
+        children: <Widget>[
+          for (var i = 0; i < 3; i++)
+            Container(
+              width: 18,
+              height: 3,
+              margin: EdgeInsets.only(top: i == 0 ? 0 : 3),
+              color: ink,
+            ),
+        ],
+      ),
+    ),
+  );
+}
 
 /// The flag of the language in use, as the menu shows it.
 Widget _flag() => Text(

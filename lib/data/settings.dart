@@ -662,7 +662,10 @@ const List<SettingDef> settings = <SettingDef>[
       KindSpec('v', 'ladder', sit: false, shape: Shape.three),
       KindSpec('x', 'clothes rack', sit: false, shape: Shape.two),
       KindSpec('y', 'piano', sit: false, shape: Shape.two),
-      KindSpec('z', 'bathtub', sit: false, shape: Shape.two),
+      // People can be in the bath since 2026-12-07 (owner, problem 118:
+      // "Why can nobody be in the bathtub? People should be able to be in
+      // the bath."; ruled "Everyone, every mode"); it blocked until then.
+      KindSpec('z', 'bathtub', sit: true, shape: Shape.two),
       KindSpec('0', 'corner desk', sit: false, shape: Shape.ell),
       KindSpec('1', 'corner bench', sit: true, shape: Shape.ell),
       KindSpec('2', 'flower bed', sit: false, shape: Shape.ell),

@@ -189,6 +189,21 @@ indicate the clickable areas"; one translucent value darkens every panel alike w
 knowing its colour. It is the words' background paint: it wraps with them and does not
 change the line's height. Seen in `output/p111/` (2026-12-07).
 
+**One space either side, inside the shade** (owner, 2026-12-07, problem 117, in Romanian,
+`input/problem117.jpeg`: "The highlighted words should be a bit longer, with one space
+before and after the word, so there is a big enough area to click ... "Era [ in ] [ baie
+]""): a shaded word is drawn with one space before it and one after, both inside its shade
+and inside its tap (`ClueText.linkPad`), so the sentence reads "Era [ în ] [ baie ]." The
+spaces between the words stay as they were, so two links side by side are two shades with a
+gap between them, and a full stop or comma right after a link stands after the shade's
+padding ("[ baie ] ."). The padding is a no-break space, as wide as a space in each of the
+four fonts: a line never breaks between a shade's edge and its word, so no shade starts or
+ends a line empty; a link at the start of a line starts its shade at the margin. A word
+with no tap (a lesson's walkthrough, a bold word that leads nowhere) has no padding and
+reads exactly as before. *Why:* the owner's words; a short word like "în" or "pe" was a
+target narrower than a fingertip. Seen in `output/p117/` (English and Romanian, three
+modes; 2026-12-07).
+
 **Beyond statements** (2026-12-02): the find's card ("Exactly one person is in its
 **area**.") and the hints carry links too. `describeVictim` and `describeStep` stay plain
 (books, tools); `linkedVictim` (glossary.dart), `markedStep` (wording.dart) and

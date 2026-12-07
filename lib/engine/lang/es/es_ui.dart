@@ -105,6 +105,7 @@ mixin EsUi on WordingBase, EsNames, EsCommon {
       ObjectUse.inside2 => '$who pueden ir dentro, delante o detrás.',
       ObjectUse.inside3 => '$who pueden ir dentro, delante, en medio o detrás.',
       ObjectUse.tractorSeat => '$who solo pueden ir en el asiento de atrás.',
+      ObjectUse.getIn => '$who pueden meterse dentro.',
       ObjectUse.standOn => '$who pueden ponerse encima.',
       ObjectUse.nobody => 'Nadie puede estar aquí.',
       ObjectUse.catsOnTop => 'Los gatos pueden sentarse encima.',

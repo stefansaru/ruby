@@ -46,7 +46,10 @@ murder keyword anywhere, this would help the rating, and make the book more chil
    shorter of the barred list and the open one: "Reindeer stay only in the Paddock.",
    "Reindeer don't go in the Kitchen, never on the chair or the sleigh.", "Frosty doesn't
    go in the Kitchen." (until then "Reindeer stay out of houses, shops and halls.",
-   "Frosty never goes indoors."). Unlike the
+   "Frosty never goes indoors."). Since 2026-12-07 (problem 116, "Drop objects outside the
+   area") an object whose every square lies in a barred area is not named: the areas keep
+   them off it already ("Reindeer stay only on the ice.", not "..., never on the stool"
+   with the stool in the Hut). Unlike the
    water of Cats, the room stays open to everybody else. *Why:* "I would like reindeer to
    not be inside people buildings/house/cafe but they can be inside barn, etc.. Similar to
    the snowman Frosty, which can't be inside the house at all." (owner).
@@ -67,7 +70,7 @@ murder keyword anywhere, this would help the rating, and make the book more chil
    only the 'back seat' in case of the tractor" (owner, ruled "People seat, cats both").
    **In Cats mode** (owner, 2026-12-04, GEN-070) the cats have a table of their own
    (`catCanBeOn` in `lib/data/cats.dart`): a cat can be in a tree, on a bookcase, a
-   fence, a crate or in a box, not on a bathtub or an animal; since 2026-12-05 (GEN-073,
+   fence, a crate or in a box, not on an animal (nor, until 2026-12-07, in a bathtub); since 2026-12-05 (GEN-073,
    "Cats climb", "Furniture tops") **a cat also sits on the furniture tops** that block
    for people: tables, desks, counters, shelves, bookcases, wardrobes, chests, boxes,
    crates and stalls (until then a table, desk or counter blocked a cat too), and on every
@@ -84,6 +87,10 @@ murder keyword anywhere, this would help the rating, and make the book more chil
    cat solved onto a lake: "Dana appears to be in the water and that is not normal"
    (owner). In Cats sentences six objects take "in" and not "on": "She was in a tree"
    (tree, apple tree, cardboard box, basket, cat tunnel, cat bed); the meaning is "on".
+   **The bathtub** holds a piece in every mode since 2026-12-07 (owner, problem 118,
+   "Everyone, every mode"; GEN-002): "She was in the bathtub", for a person, a Christmas
+   friend and a cat; the meaning is "on", and a reindeer is kept off it as off any seat
+   (GEN-071). *Why:* "People should be able to be in the bath" (owner).
    An object is called by one name in every statement; the decorated tree of the
    Christmas places, `fir tree` in the data, is read as "Christmas tree" (owner,
    2026-12-01), and a "pine tree" and a "tree" are two other objects.

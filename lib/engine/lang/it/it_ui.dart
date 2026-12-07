@@ -94,6 +94,7 @@ mixin ItUi on WordingBase, ItNames, ItCommon {
       ObjectUse.inside2 => '$who possono sedersi davanti o dietro.',
       ObjectUse.inside3 => '$who possono sedersi davanti, in mezzo o dietro.',
       ObjectUse.tractorSeat => '$who possono sedersi solo sul sedile dietro.',
+      ObjectUse.getIn => '$who possono entrarci.',
       ObjectUse.standOn => '$who possono salirci sopra.',
       ObjectUse.nobody => 'Nessuno può stare qui.',
       ObjectUse.catsOnTop => 'I gatti possono sedersi sopra.',

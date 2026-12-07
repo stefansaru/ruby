@@ -73,7 +73,9 @@ BOOKS = {
         'title': 'Ruby Detective Sudoku',
         'mode': 'Detective',
         'sub': 'Lost treasure logic puzzles',
-        'who': 'suspects',
+        # "people", not "suspects", a crime word (owner, 2026-12-07: 'Use
+        # "3 people" instead of "3 suspects" in the books').
+        'who': 'people',
         'line': 'Something is lost. Everyone says where they were. One '
                 'of them found it.',
         'colour': '1F3A5F', 'accent': 'E0A526',

@@ -214,12 +214,19 @@ places below lists at least three:
 
 | Objects | Can be on it | Squares |
 |---|---|---|
-| bed, car, boat, tractor, lifeboat, canoe, sofa, sleigh, rickshaw; picnic blanket, wagon, raft, air mattress, diving board, slide, seesaw | yes | 2 in a line |
-| long table, counter, bookcase, hedge (or 3 round a corner); wardrobe, clothes rack, piano, pool table, bathtub, display case, blackboard, trough, surfboard, big rock | no | 2 in a line |
+| bed, car, boat, tractor, lifeboat, canoe, sofa, sleigh, rickshaw; picnic blanket, wagon, raft, air mattress, diving board, slide, seesaw; bathtub (since 2026-12-07) | yes | 2 in a line |
+| long table, counter, bookcase, hedge (or 3 round a corner); wardrobe, clothes rack, piano, pool table, display case, blackboard, trough, surfboard, big rock | no | 2 in a line |
 | long sofa, long bench; long rug, footbridge, fallen tree, bus | yes | 3 in a line |
 | fence (across only, since 2026-12-03); log pile, ladder, volleyball net | no | 3 in a line |
 | corner sofa; corner bench | yes | 3 round a corner |
 | corner counter; corner desk, flower bed, reeds | no | 3 round a corner |
+
+**The bathtub holds a piece (2026-12-07).** Owner, problem 118: "Why can nobody be in the
+bathtub? People should be able to be in the bath."; ruled "Everyone, every mode". The
+bathtub is `sit` in the Detective and Christmas places and a seat in the cat table, and the
+sentences say one is IN it (GEN-002, GEN-078); at Christmas the reindeer rule keeps the
+reindeer off it, as off any seat (GEN-071). It blocked until then. *Why:* a bath is a place
+one gets into. Every pack and book was made again the same day.
 
 Drawn since, on 2026-12-02: the kitchen worktop, the service counter, the cargo pallet, the
 work table, the rock pool and the beach grass (block, 2 in a line); the haystack (a person
@@ -569,7 +576,7 @@ Title words: Teacup, Key, Slipper, Doorbell, Curtain, Saucepan, Cushion, Doormat
 | ladder | v | no | 3 in a line |
 | clothes rack | x | no | 2 in a line |
 | piano | y | no | 2 in a line |
-| bathtub | z | no | 2 in a line |
+| bathtub | z | yes (since 2026-12-07, problem 118) | 2 in a line |
 | corner desk | 0 | no | 3 round a corner |
 | corner bench | 1 | yes | 3 round a corner |
 | flower bed | 2 | no | 3 round a corner |
@@ -1432,7 +1439,7 @@ by `check_minimums.py`), approved as recommended (X1 to X6, C1 to C6, A1). GEN-0
 - **What a cat can be on is the cat table** (GEN-070; owner, 2026-12-04: "Cats can
   occupy very many objects e.g. tree, cat tree, bookcase maybe, etc.. but not
   swimmingpool or bathtub"; the table of `output/cat_rules/proposal_2026-12-04.md`,
-  approved "As proposed"). `catCanBeOn` in cats.dart has a row for every kind of every
+  approved "As proposed"; the bathtub a cat seat since 2026-12-07, below). `catCanBeOn` in cats.dart has a row for every kind of every
   Cats place (a test holds it to that): 50 a cat can be on (every seat people have but
   the bus; trees, apple trees, bookcases, bookshelves, wardrobes, the piano, fences,
   crates, barrels, trunks, log piles, rocks, dunes, surfboards, cargo pallets, boxes,

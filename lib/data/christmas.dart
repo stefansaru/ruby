@@ -641,7 +641,10 @@ const List<SettingDef> christmasSettings = <SettingDef>[
       KindSpec('w', 'wardrobe', sit: false, shape: Shape.two),
       KindSpec('u', 'long rug', sit: true, shape: Shape.three),
       KindSpec('0', 'corner desk', sit: false, shape: Shape.ell),
-      KindSpec('z', 'bathtub', sit: false, shape: Shape.two),
+      // People can be in the bath since 2026-12-07 (owner, problem 118:
+      // "Why can nobody be in the bathtub? People should be able to be in
+      // the bath."; ruled "Everyone, every mode"); it blocked until then.
+      KindSpec('z', 'bathtub', sit: true, shape: Shape.two),
       KindSpec('e', 'armchair', sit: true),
       KindSpec('m', 'fireplace', sit: false),
       KindSpec('2', 'fir tree', sit: false),

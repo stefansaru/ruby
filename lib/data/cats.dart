@@ -53,7 +53,10 @@ const List<SettingDef> catPlaces = <SettingDef>[
       KindSpec('u', 'long rug', sit: true, shape: Shape.three),
       KindSpec('0', 'corner desk', sit: false, shape: Shape.ell),
       KindSpec('p', 'plant', sit: false),
-      KindSpec('z', 'bathtub', sit: false, shape: Shape.two),
+      // People can be in the bath since 2026-12-07 (owner, problem 118:
+      // "Why can nobody be in the bathtub? People should be able to be in
+      // the bath."; ruled "Everyone, every mode"); it blocked until then.
+      KindSpec('z', 'bathtub', sit: true, shape: Shape.two),
       KindSpec('f', 'corner sofa', sit: true, shape: Shape.ell),
       KindSpec('d', 'sofa', sit: true, shape: Shape.two),
       KindSpec('g', 'long sofa', sit: true, shape: Shape.three),
@@ -430,6 +433,8 @@ final List<SettingDef> catSettings = <SettingDef>[
 /// very many objects e.g. tree, cat tree, bookcase maybe, etc.. but not
 /// swimmingpool or bathtub for instance"; the table of
 /// `output/cat_rules/proposal_2026-12-04.md` approved "As proposed").
+/// The bathtub left the blocking list on 2026-12-07 (owner, problem 118,
+/// "Everyone, every mode": people and cats are in the bath alike).
 ///
 /// The rule of thumb: a cat is on anything it would really climb, curl up
 /// on or in; never on water, an animal, something hot or moving, or a thin
@@ -447,6 +452,9 @@ const Map<String, bool> catCanBeOn = <String, bool>{
   'seesaw': true, 'slide': true, 'sofa': true, 'steps': true, 'stool': true,
   'sunbed': true, 'swing': true, 'towel': true, 'tractor': true,
   'wagon': true, 'window seat': true,
+  // The bathtub: a cat too since 2026-12-07 (owner, problem 118, ruled
+  // "Everyone, every mode"; until then "not swimmingpool or bathtub").
+  'bathtub': true,
   // The bus: a cat sits on top of it since the later evening of 2026-12-05
   // (owner: "cats can be both on ('pe') the 'vehicles'"; ruling V1, which
   // replaced "never vehicles"); until then it drove off and blocked a cat.
@@ -485,7 +493,7 @@ const Map<String, bool> catCanBeOn = <String, bool>{
   // (owner, 2026-12-05, "Swap out small props").
   'vanity unit': true, 'washstand': true,
   // It blocks for people and for a cat.
-  'ball basket': false, 'bathtub': false, 'beach ball': false,
+  'ball basket': false, 'beach ball': false,
   'beach grass': false, 'bicycle': false, 'bin': false, 'blackboard': false,
   'bush': false, 'cargo net': false, 'cart': false, 'chimney': false,
   'clothes rack': false, 'cow': false,

@@ -626,3 +626,10 @@ art; the pictures of 2026-12-04 are in `output/pixel_try/`.
 | `test/screens/cat_notice_shots_test.dart` (new, pictures only) | With RUBY_SHOTS, the Cats notice, the water and the corner ornaments, into `output/round_1205c/`. | - |
 | `test/screens/object_lit_test.dart` (changed) | Zoomed in, the spotlight's holes sit on the objects, cut to the window the grid is seen through. | APP-UX-004 |
 | `test/widgets/mode_look_test.dart` (changed) | The peeking cats rise by 0.69 of their height, the Christmas snow by 0.3. | APP-UX-015 |
+
+### 2026-12-07: the order of the languages, the padded links (problems 115, 117)
+
+| File | Checks | Requirement |
+|---|---|---|
+| `test/screens/language_order_test.dart` (new) | The list of languages is alphabetical by English name by default; a saved order skips unknown and repeated codes and puts a language it does not name at the end; a row dragged by its 48 px handle moves, the others keep their order, the order is saved on the drop and read back after a restart; a tap picks the language, closes the list and leaves the order unsaved. | APP-L10N-002 |
+| `test/widgets/link_shade_test.dart` (changed) | A tappable word has one no-break space either side inside its shade and its tap ("Era [ în ] [ baie ]."), the spaces between words kept; a tap on the padding opens the word's card; without a tap the sentence reads as before; the shade keeps the line's height. | APP-UX-004 |

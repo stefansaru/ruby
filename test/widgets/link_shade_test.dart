@@ -207,7 +207,7 @@ void main() {
         for (final s in leaves(tester, texts.at(i)))
           if (s.style?.background != null) s.text!,
     ];
-    expect(shaded, contains(name));
+    expect(shaded, contains('${ClueText.linkPad}$name${ClueText.linkPad}'));
     await tester.tapOnText(
       find.textRange
           .ofSubstring(
@@ -252,7 +252,12 @@ void main() {
       for (final s in spans)
         if (s.style?.background != null) s.text!,
     ];
-    expect(shaded, <String>['beside', 'chair', 'Hall']);
+    // Each with one space either side inside its shade (problem 117).
+    expect(shaded, <String>[
+      ' beside ',
+      ' chair ',
+      ' Hall ',
+    ]);
     for (final s in spans) {
       if (s.style?.background == null) continue;
       expect(
@@ -269,8 +274,59 @@ void main() {
     expect(spans.where((TextSpan s) => s.style?.background != null), isEmpty);
     // The same height with the shade as without it.
     await show(tapped.add);
-    final withShade = tester.getSize(find.byKey(const Key('t')));
+    final withShade = tester.getSize(find.byKey(const Key('t'))).height;
     await show(null);
-    expect(tester.getSize(find.byKey(const Key('t'))), withShade);
+    expect(tester.getSize(find.byKey(const Key('t'))).height, withShade);
+  });
+
+  testWidgets('APP-UX-004 a tappable word has one space either side inside '
+      'its shade and its tap; a word without a tap reads as before '
+      '(problem 117)', (tester) async {
+    const marked =
+        'Era [[in|în]] [[${areaLink}0|baie]]. **Ana** [[beside|lângă]]';
+    final tapped = <String>[];
+    Future<String> show(ValueChanged<String>? onTerm) async {
+      await tester.pumpWidget(
+        MaterialApp(
+          home: Scaffold(
+            body: ClueText(marked, onTerm: onTerm, key: const Key('t')),
+          ),
+        ),
+      );
+      return tester
+          .widget<RichText>(
+            find.descendant(
+              of: find.byKey(const Key('t')),
+              matching: find.byType(RichText),
+            ),
+          )
+          .text
+          .toPlainText();
+    }
+
+    // The ordinary spaces kept; the full stop right after "baie"'s shade.
+    expect(
+      await show(tapped.add),
+      'Era  în   baie . Ana  lângă ',
+    );
+    // Every padding space belongs to its word's shade and tap.
+    for (final s in leaves(tester, find.byKey(const Key('t')))) {
+      if (!s.text!.contains(' ')) continue;
+      expect(s.text, startsWith(' '));
+      expect(s.text, endsWith(' '));
+      expect(s.style?.background, isNotNull);
+      expect(s.recognizer, isNotNull);
+    }
+    // A tap on the space before "în", and on the one after "baie", opens
+    // the word's card.
+    final pads = find.textRange.ofSubstring(
+      ' ',
+      descendentOf: find.byKey(const Key('t')),
+    );
+    await tester.tapOnText(pads.at(0));
+    await tester.tapOnText(pads.at(3));
+    expect(tapped, <String>['in', '${areaLink}0']);
+    // Without a tap (a lesson's walkthrough) the sentence reads as before.
+    expect(await show(null), 'Era în baie. Ana lângă');
   });
 }

@@ -22,6 +22,7 @@ import 'package:ruby/widgets/case_grid.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import '../support/doors.dart';
+import '../support/sentences.dart';
 
 void main() {
   setUp(() => Progress.init(MemoryStore()));
@@ -226,7 +227,7 @@ void main() {
     );
     final clue = general.clues.firstWhere((Clue x) => x.subject == null);
     expect(
-      find.text(describeClue(general, clue).replaceAll('**', '')),
+      findSentence(describeClue(general, clue).replaceAll('**', '')),
       findsOneWidget,
     );
     final withTrait = general.people.firstWhere(

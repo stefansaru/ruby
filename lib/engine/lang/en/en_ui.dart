@@ -94,6 +94,7 @@ mixin EnUi on WordingBase, EnCommon {
       ObjectUse.inside3 =>
         '$who can be inside it, in the front, the middle or the back.',
       ObjectUse.tractorSeat => '$who can only be on the seat at the back.',
+      ObjectUse.getIn => '$who can be in it.',
       ObjectUse.standOn => '$who can stand on it.',
       ObjectUse.nobody => 'Nobody can be here.',
       ObjectUse.catsOnTop => 'Cats can sit on top of it.',
@@ -271,7 +272,7 @@ mixin EnUi on WordingBase, EnCommon {
       // kinds a cat is in (GEN-070, [enInKinds]).
       mode == Mode.cat
       ? 'A cat can be ${enInKinds.contains(object) ? 'in' : 'on'} it.'
-      : 'Someone can be on it.';
+      : 'Someone can be ${enInKinds.contains(object) ? 'in' : 'on'} it.';
   @override
   String objectBlocks(
     String object, {
@@ -323,7 +324,12 @@ mixin EnUi on WordingBase, EnCommon {
           'is "$on" the $it, not "beside" the $its $other.';
     }
     // The owner's wording of 2026-12-01 for the bed, with each object's
-    // own name.
+    // own name; "in" the bathtub (owner, 2026-12-07, problem 118).
+    if (enInKinds.contains(object)) {
+      return 'It covers $many squares. If someone is in one of the '
+          'squares, it is considered "in" the $it, not "beside" the adjacent '
+          '$it square.';
+    }
     return 'It covers $many squares. If someone is standing on one of the '
         'squares, it is considered "on" the $it, not "beside" the adjacent '
         '$it square.';

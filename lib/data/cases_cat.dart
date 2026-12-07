@@ -7,29 +7,30 @@
 const List<String> catCases = <String>[
   '''
 case cat-tutorial-001
-title The Missing Mouse in the Living Room
+title The Missing Mouse in the Hall
 setting home_cat
 area A Garden
-area B Bathroom
-area C Living Room
-kind e sit tree
-kind z block bathtub
-kind d sit sofa
-kind r sit rug
+area B Garage
+area C Hall
+kind p block plant
+kind a sit car
+kind w block wardrobe
+climb w
 grid Home 4 4
-B.. A.. Ae. B..
-Bz1 Bz1 B.. B..
-B.. C.. Cd2 Cr.
-B.. C.. Cd2 C..
+C.. Cw2 A.. A..
+C.. Cw2 A.. Ap.
+B.. B.. B.. B..
+B.. Ba1 Ba1 B..
 person A Anna f
-person B Bea f
+person B Ben m
 person C Cora f
-silent V Viola f
-clue A is row 3
-clue A is beside r
-clue B is row 2
-clue C is in A
-solution A=1:3:3 B=1:2:4 C=1:1:2 V=1:4:1
+silent V Vera f
+clue A is col 3
+clue A is beside a
+clue B is beside w
+clue B is row 1
+clue C is on w
+solution A=1:3:3 B=1:1:1 C=1:2:2 V=1:4:4
 ''',
   '''
 case cat-tutorial-002
@@ -326,29 +327,29 @@ solution A=1:2:1 B=1:3:4 C=1:4:2 V=1:1:3
 ''',
   '''
 case cat-tutorial-013
-title The Lost Fish in the Garden
+title The Lost Fish in the Hall
 setting home_cat
-area A Living Room
-area B Garden
+area A Garage
+area B Kitchen
 area C Hall
-kind d sit sofa
-kind r sit rug
-kind e sit tree
+kind a sit car
+kind k block kitchen worktop
+kind q block bookshelf
+climb k q
 grid Home 4 4
-B.. B.. Cr. C..
-Be. Cr. C.. C..
-A.. C.. C.. Ad1
-A.. A.. Ar. Ad1
-person A Anna f
+A.. A.. B.. Cq.
+A.. B.. B.. C..
+A.. Bk2 Bk2 C..
+A.. Aa1 Aa1 A..
+person A Adam m
 person B Ben m
-person C Cora f
-silent V Vince m
-clue A is in A
-clue A is on r
-clue B is beside r
-clue C is beside e
-extra B is in C
-solution A=1:4:3 B=1:3:2 C=1:1:1 V=1:2:4
+person C Carl m
+silent V Vanda f
+clue A is beside a
+clue B is beside q
+clue C is on k
+clue C is col 3
+solution A=1:4:1 B=1:2:4 C=1:3:3 V=1:1:2
 ''',
   '''
 case cat-tutorial-014
@@ -645,31 +646,28 @@ solution A=1:1:1 B=1:4:2 C=1:2:4 V=1:3:3
 ''',
   '''
 case cat-tutorial-025
-title The Hidden Toy Bird in the Hall
+title The Hidden Toy Bird in the Bedroom
 setting home_cat
-area A Bathroom
-area B Hall
-area C Garage
-kind z block bathtub
-kind o block bookcase
-kind a sit car
-climb o
+area A Hall
+area B Bedroom
+area C Bathroom
+kind r sit rug
+kind b sit bed
+kind z sit bathtub
 grid Home 4 4
-B.. B.. C.. C..
-Bo2 Bo2 C.. C..
-A.. B.. Ca3 Ca3
-A.. Az1 Az1 C..
-person A Anna f
-person B Ben m
-person C Carl m
-silent V Val m
-clue A is beside a
-clue A is col 3
-clue B is in B
-clue C is col 1
-clue C is beside o
-extra B is col 2
-solution A=1:2:3 B=1:3:2 C=1:1:1 V=1:4:4
+A.. A.. A.. C..
+A.. A.. Ar. C..
+B.. Bb1 B.. Cz2
+B.. Bb1 B.. Cz2
+person A Adam m
+person B Bea f
+person C Cora f
+silent V Vince m
+clue A is on r
+clue B is on z
+clue C is beside b
+clue C is row 4
+solution A=1:2:3 B=1:3:4 C=1:4:1 V=1:1:2
 ''',
   '''
 case cat-tutorial-026
@@ -966,29 +964,30 @@ solution A=1:2:2 B=1:4:3 C=1:1:4 V=1:3:1
 ''',
   '''
 case cat-tutorial-037
-title The Secret Feather Toy in the Garage
+title The Secret Feather Toy in the Bedroom
 setting home_cat
-area A Kitchen
+area A Garden
 area B Bedroom
 area C Garage
-kind k block kitchen worktop
+kind p block plant
 kind b sit bed
 kind a sit car
-climb k
 grid Home 4 4
-A.. A.. Ak1 Ak1
-B.. B.. Bb2 Bb2
-B.. B.. B.. B..
-C.. C.. Ca3 Ca3
+C.. C.. Ca2 Ca2
+A.. A.. C.. C..
+Ap. A.. B.. B..
+Ap. A.. Bb1 Bb1
 person A Anna f
 person B Ben m
-person C Cora f
-silent V Vera f
-clue A is beside b
+person C Carl m
+silent V Vanda f
+clue A is on a
 clue A is col 4
-clue B is beside k
-clue C is on a
-solution A=1:3:4 B=1:1:2 C=1:4:3 V=1:2:1
+clue B is in A
+clue B is row 3
+clue C is row 4
+extra C is in B
+solution A=1:1:4 B=1:3:2 C=1:4:3 V=1:2:1
 ''',
   '''
 case cat-tutorial-038
@@ -1296,27 +1295,28 @@ solution A=1:4:4 B=1:1:2 C=1:3:3 V=1:2:1
 case cat-tutorial-049
 title The Forgotten Sardine Tin in the Hall
 setting home_cat
-area A Bathroom
-area B Hall
-area C Garage
-kind z block bathtub
-kind w block wardrobe
-kind a sit car
-climb w
+area A Hall
+area B Kitchen
+area C Garden
+kind r sit rug
+kind k block kitchen worktop
+kind 2 block flower bed
+climb k
 grid Home 4 4
-A.. A.. A.. Ca3
-A.. Az1 C.. Ca3
-A.. Az1 B.. C..
-Bw2 Bw2 B.. C..
-person A Adam m
-person B Bea f
-person C Carl m
-silent V Val m
-clue A is col 2
-clue B is on a
-clue C is in A
-clue C is col 3
-solution A=1:4:2 B=1:2:4 C=1:1:3 V=1:3:1
+C.. C.. A.. Ar.
+C22 C22 C.. C..
+C22 B.. C.. Bk1
+B.. B.. B.. Bk1
+person A Anna f
+person B Ben m
+person C Cora f
+silent V Vicky f
+clue A is row 3
+clue B is in C
+clue C is beside r
+extra A is in B
+extra B is row 2
+solution A=1:3:2 B=1:2:4 C=1:1:3 V=1:4:1
 ''',
   '''
 case cat-tutorial-050
@@ -1609,30 +1609,28 @@ solution A=1:3:2 B=1:2:3 C=1:4:4 V=1:1:1
 ''',
   '''
 case cat-tutorial-061
-title The Little Mouse in the Hall
+title The Little Mouse in the Garage
 setting home_cat
-area A Hall
+area A Garden
 area B Bathroom
-area C Kitchen
-kind 8 block cardboard box
-kind z block bathtub
-kind k block kitchen worktop
-climb 8 k
+area C Garage
+kind p block plant
+kind z sit bathtub
+kind a sit car
 grid Home 4 4
-A.. C.. B.. Bz1
-A8. C.. B.. Bz1
-C.. Ck2 B.. B..
-C.. Ck2 B.. B..
+A.. Ap. Ca2 Ca2
+A.. A.. C.. C..
+Ap. A.. B.. B..
+A.. A.. Bz1 Bz1
 person A Anna f
 person B Ben m
-person C Carl m
-silent V Val m
-clue A is row 2
-clue A is in B
-clue B is beside z
-clue C is beside k
-extra C is col 1
-solution A=1:2:3 B=1:3:4 C=1:4:1 V=1:1:2
+person C Cora f
+silent V Vicky f
+clue A is row 1
+clue B is on z
+clue B is col 4
+clue C is beside a
+solution A=1:1:1 B=1:4:4 C=1:2:3 V=1:3:2
 ''',
   '''
 case cat-tutorial-062
@@ -1929,29 +1927,29 @@ solution A=1:1:3 B=1:4:4 C=1:3:1 V=1:2:2
 ''',
   '''
 case cat-tutorial-073
-title The Curious Fish in the Bathroom
+title The Curious Fish in the Garage
 setting home_cat
-area A Bathroom
-area B Hall
-area C Garage
-kind z block bathtub
-kind o block bookcase
+area A Garden
+area B Garage
+area C Hall
+kind p block plant
 kind a sit car
-climb o
+kind q block bookshelf
+climb q
 grid Home 4 4
-B.. B.. Ca3 Ca3
-Bo2 Bo2 Az1 C..
-B.. B.. Az1 C..
-A.. A.. A.. A..
-person A Anna f
+B.. B.. Ba1 Ba1
+B.. B.. A.. Ap.
+C.. A.. Ap. A..
+C.. Cq. A.. A..
+person A Adam m
 person B Ben m
 person C Cora f
-silent V Vicky f
-clue A is on a
-clue B is on o
-clue B is col 1
-clue C is beside z
-solution A=1:1:4 B=1:2:1 C=1:4:3 V=1:3:2
+silent V Vera f
+clue A is beside q
+clue B is col 4
+clue C is in A
+clue C is col 2
+solution A=1:4:1 B=1:1:4 C=1:3:2 V=1:2:3
 ''',
   '''
 case cat-tutorial-074
@@ -2574,30 +2572,29 @@ solution A=1:4:2 B=1:1:4 C=1:2:3 V=1:3:1
 ''',
   '''
 case cat-tutorial-097
-title The Peculiar Feather Toy in the Bedroom
+title The Peculiar Feather Toy in the Garden
 setting home_cat
-area A Living Room
-area B Bedroom
+area A Kitchen
+area B Garden
 area C Garage
-kind d sit sofa
-kind r sit rug
-kind b sit bed
+kind k block kitchen worktop
+kind e sit tree
 kind a sit car
+climb k
 grid Home 4 4
-C.. C.. Bb2 Bb2
-C.. C.. A.. B..
-Ca3 Ca3 Ar. B..
-C.. A.. Ad1 Ad1
+A.. A.. A.. B..
+C.. C.. Ak1 Be.
+C.. Ca2 Ak1 A..
+C.. Ca2 C.. A..
 person A Adam m
-person B Ben m
-person C Carl m
-silent V Vera f
+person B Bea f
+person C Cora f
+silent V Vince m
 clue A is in B
-clue A is row 3
-clue B is on d
-clue C is beside a
-clue C is col 2
-solution A=1:3:4 B=1:4:3 C=1:2:2 V=1:1:1
+clue B is on a
+clue B is row 3
+clue C is beside k
+solution A=1:2:4 B=1:3:2 C=1:1:3 V=1:4:1
 ''',
   '''
 case cat-tutorial-098
@@ -2684,36 +2681,38 @@ solution A=1:1:3 B=1:2:4 C=1:3:1 V=1:4:2
 ''',
   '''
 case cat-easy-001
-title The Peculiar Mouse in the Hall
+title The Peculiar Mouse in the Living Room
 setting home_cat
-area A Kitchen
-area B Hall
-area C Garage
-area D Bathroom
-kind n block corner counter
-kind q block bookshelf
+area A Living Room
+area B Garage
+area C Bathroom
+area D Hall
+kind d sit sofa
+kind r sit rug
 kind a sit car
-kind z block bathtub
-climb n q
+kind z sit bathtub
+kind w block wardrobe
+climb w
 grid Home 5 5
-B.. Bq. Ca2 C.. C..
-C.. C.. Ca2 C.. A..
-Dz3 Dz3 D.. A.. An1
-D.. A.. A.. An1 An1
-D.. A.. A.. A.. A..
-person A Anna f
-person B Ben m
-person C Cora f
-person D Dan m
+B.. Ba2 Ba2 B.. D..
+B.. B.. B.. D.. Dw4
+A.. Ar. C.. D.. Dw4
+A.. Ad1 Cz3 Cz3 C..
+A.. Ad1 C.. C.. C..
+person A Adam m
+person B Bea f
+person C Carl m
+person D Dana f
 silent V Vlad m
-clue A is in C
-clue A is col 5
-clue B is on a
-clue C is row 3
-clue D is corner
-extra C is in A
-extra D is row 5
-solution A=1:1:5 B=1:2:3 C=1:3:4 D=1:5:1 V=1:4:2
+clue A is beside a
+clue B is beside z
+clue B is row 4
+clue C is on r
+clue D is in D
+extra A is row 1
+extra D is beside w
+extra D is col 4
+solution A=1:1:1 B=1:4:5 C=1:3:2 D=1:2:4 V=1:5:3
 ''',
   '''
 case cat-easy-002
@@ -3082,37 +3081,38 @@ solution A=1:5:5 B=1:4:2 C=1:3:1 D=1:1:3 V=1:2:4
 ''',
   '''
 case cat-easy-013
-title The Treasured Fish in the Garden
+title The Treasured Fish in the Bathroom
 setting home_cat
-area A Living Room
+area A Hall
 area B Garden
-area C Kitchen
-area D Hall
-kind d sit sofa
-kind r sit rug
+area C Bathroom
+area D Garage
+kind w block wardrobe
 kind p block plant
-kind k block kitchen worktop
-kind s block shelf
-climb k s
+kind z sit bathtub
+kind a sit car
+kind 5 block crate
+climb w 5
 grid Home 5 5
-Ad1 Ad1 A.. Dp. D..
-Ar. C.. A.. Bp. B..
-Ck2 C.. C.. B.. B..
-Ck2 C.. Cs. B.. B..
-C.. C.. C.. B.. Bp.
+D5. Da3 Da3 A.. Aw1
+D.. D.. D.. D.. Aw1
+D.. D.. D.. D.. A..
+Cz2 C.. C.. C.. A..
+Cz2 B.. B.. B.. Bp.
 person A Anna f
 person B Ben m
-person C Cora f
+person C Carl m
 person D Dana f
-silent V Vicky f
-clue A is beside p
-clue B is on d
-clue C is row 4
-clue C is beside s
-clue D is in B
-clue D is row 5
-extra A is col 5
-solution A=1:2:5 B=1:1:1 C=1:4:2 D=1:5:4 V=1:3:3
+silent V Victor m
+clue A is corner
+clue B is in C
+clue B is col 2
+clue C is beside a
+clue D is beside w
+clue D is col 4
+extra A is col 1
+extra C is row 2
+solution A=1:5:1 B=1:4:2 C=1:2:3 D=1:1:4 V=1:3:5
 ''',
   '''
 case cat-easy-014
@@ -3874,37 +3874,39 @@ solution A=1:5:5 B=1:2:1 C=1:1:4 D=1:3:2 V=1:4:3
 ''',
   '''
 case cat-easy-037
-title The Favourite Feather Toy in the Kitchen
+title The Favourite Feather Toy in the Bedroom
 setting home_cat
-area A Kitchen
-area B Bathroom
-area C Garage
-area D Bedroom
-kind k block kitchen worktop
-kind z block bathtub
-kind a sit car
-kind 8 block cardboard box
+area A Garden
+area B Living Room
+area C Bedroom
+area D Bathroom
+kind h block hedge
+kind t block table
+kind c sit chair
+kind d sit sofa
+kind r sit rug
 kind b sit bed
-climb k 8
+kind z sit bathtub
+climb t
 grid Home 5 5
-D.. C.. C.. C.. C..
-D.. C.. Ca3 Ca3 C..
-Db4 C8. B.. B.. B..
-Db4 B.. B.. A.. Ak1
-D.. Bz2 Bz2 A.. Ak1
+D.. D.. A.. Ac. A..
+Dz4 Dz4 A.. At. A..
+B.. A.. Ah1 Ah1 C..
+Br. Bd2 Ah1 Cb3 Cb3
+B.. Bd2 A.. C.. C..
 person A Adam m
-person B Bea f
+person B Ben m
 person C Carl m
-person D Dana f
-silent V Vera f
-clue A is beside b
-clue B is in B
-clue B is col 2
-clue C is beside a
+person D Dan m
+silent V Vince m
+clue A is on d
+clue B is beside r
+clue C is beside t
+clue C is col 3
 clue D is col 4
-clue D is in A
-extra C is row 1
-solution A=1:2:1 B=1:4:2 C=1:1:3 D=1:5:4 V=1:3:5
+clue D is on b
+extra B is col 1
+solution A=1:5:2 B=1:3:1 C=1:2:3 D=1:4:4 V=1:1:5
 ''',
   '''
 case cat-easy-038
@@ -4270,36 +4272,36 @@ solution A=1:1:1 B=1:2:5 C=1:3:3 D=1:4:2 V=1:5:4
 ''',
   '''
 case cat-easy-049
-title The Lost Sardine Tin in the Kitchen
+title The Magic Sardine Tin in the Living Room
 setting home_cat
-area A Kitchen
-area B Garden
-area C Bathroom
-area D Bedroom
-kind k block kitchen worktop
-kind p block plant
-kind h block hedge
-kind z block bathtub
+area A Bedroom
+area B Living Room
+area C Kitchen
+area D Garden
 kind b sit bed
+kind 3 sit cat bed
+kind d sit sofa
+kind r sit rug
+kind k block kitchen worktop
+kind e sit tree
 climb k
 grid Home 5 5
-D.. Bh2 Bh2 B.. B..
-D.. Db4 Bp. B.. B..
-D.. Db4 B.. B.. B..
-C.. C.. A.. A.. A..
-Cz3 Cz3 A.. Ak1 Ak1
+D.. Bd2 Bd2 Br. B..
+D.. De. D.. B.. Ck3
+A.. A.. A.. C.. Ck3
+Ab1 Ab1 A3. C.. C..
+A.. A.. A.. C.. C..
 person A Adam m
-person B Bea f
+person B Ben m
 person C Cora f
 person D Dan m
-silent V Vince m
-clue A is beside z
-clue B is on b
-clue B is row 3
-clue C is col 3
-clue D is beside h
-extra C is in A
-solution A=1:4:1 B=1:3:2 C=1:5:3 D=1:1:4 V=1:2:5
+silent V Val m
+clue A is beside b
+clue A is row 3
+clue B is beside d
+clue C is beside k
+clue D is on e
+solution A=1:3:1 B=1:1:4 C=1:4:5 D=1:2:2 V=1:5:3
 ''',
   '''
 case cat-easy-050
@@ -4732,43 +4734,42 @@ solution A=1:6:6 B=1:4:2 C=1:5:3 D=1:1:4 E=1:2:1 V=1:3:5
 ''',
   '''
 case cat-easy-061
-title The Wonderful Mouse in the Garden
+title The Wonderful Mouse in the Garage
 setting home_cat
 area A Kitchen
-area B Garden
+area B Bedroom
 area C Hall
 area D Bathroom
 area E Garage
 kind k block kitchen worktop
-kind t block table
-kind c sit chair
-kind h block hedge
-kind q block bookshelf
-kind z block bathtub
+kind b sit bed
+kind w block wardrobe
+kind z sit bathtub
+kind p block plant
 kind a sit car
-climb k t q
+climb k w
 grid Home 6 6
-A.. A.. A.. A.. D.. D..
-A.. A.. Ak1 Ak1 D.. Dz3
-C.. Cq. At. Ac. D.. Dz3
-C.. C.. C.. E.. B.. D..
-C.. C.. E.. Ea4 B.. Bh2
-C.. Cq. C.. Ea4 B.. Bh2
+A.. D.. Dp. D.. D.. D..
+A.. Ak1 D.. D.. Dz4 Dz4
+A.. Ak1 D.. Dp. Bb2 B..
+Ea5 D.. D.. B.. Bb2 B..
+Ea5 E.. D.. B.. C.. C..
+E.. C.. C.. Cw3 Cw3 C..
 person A Adam m
-person B Bea f
+person B Ben m
 person C Cora f
 person D Dan m
 person E Eli m
-silent V Val m
-clue A is beside c
-clue B is row 5
-clue B is beside q
-clue C is on a
-clue D is corner
-clue E is in C
-extra D is row 1
-extra E is row 4
-solution A=1:3:3 B=1:5:2 C=1:6:4 D=1:1:6 E=1:4:1 V=1:2:5
+silent V Victor m
+clue A is beside z
+clue B is in E
+clue C is beside b
+clue C is row 3
+clue D is on w
+clue E is beside k
+extra A is row 1
+extra B is beside a
+solution A=1:1:5 B=1:5:2 C=1:3:6 D=1:6:4 E=1:2:1 V=1:4:3
 ''',
   '''
 case cat-easy-062
@@ -5213,43 +5214,43 @@ solution A=1:1:1 B=1:3:5 C=1:2:6 D=1:6:2 E=1:5:4 V=1:4:3
 ''',
   '''
 case cat-easy-073
-title The Unlucky Fish in the Hall
+title The Unlucky Fish in the Garden
 setting home_cat
-area A Garage
-area B Hall
-area C Bedroom
-area D Garden
-area E Living Room
-kind a sit car
-kind q block bookshelf
+area A Kitchen
+area B Bedroom
+area C Garden
+area D Garage
+area E Bathroom
+kind k block kitchen worktop
 kind b sit bed
 kind c sit chair
-kind p block plant
-kind g sit long sofa
+kind e sit tree
+kind a sit car
+kind z sit bathtub
 kind r sit rug
-climb q
+climb k
 grid Home 6 6
-Cc. C.. Cb2 Cb2 D.. Dp.
-C.. C.. C.. A.. A.. D..
-C.. C.. C.. Cc. Aa1 Aa1
-C.. C.. C.. E.. Bq. B..
-E.. E.. Er. E.. B.. B..
-E.. Eg3 Eg3 Eg3 B.. Bq.
-person A Adam m
-person B Ben m
-person C Cora f
+B.. Bc. B.. Bb2 D.. D..
+B.. B.. B.. Bb2 Da3 D..
+E.. B.. B.. B.. Da3 A..
+Ez4 Ez4 E.. E.. Ak1 A..
+Er. E.. E.. E.. Ak1 A..
+C.. Ce. C.. E.. A.. A..
+person A Anna f
+person B Bea f
+person C Carl m
 person D Dana f
-person E Eli m
+person E Eva f
 silent V Victor m
-clue A is on a
-clue B is beside r
-clue C is on g
-clue C is col 4
-clue D is on c
-clue E is beside q
-extra B is beside g
+clue A is on z
+clue B is on a
+clue C is beside c
+clue C is col 2
+clue D is in C
+clue E is beside k
+extra D is beside e
 extra E is col 6
-solution A=1:3:5 B=1:5:2 C=1:6:4 D=1:1:1 E=1:4:6 V=1:2:3
+solution A=1:4:1 B=1:3:5 C=1:2:2 D=1:6:3 E=1:5:6 V=1:1:4
 ''',
   '''
 case cat-easy-074
@@ -5688,39 +5689,40 @@ case cat-easy-085
 title The Unlucky Toy Bird in the Living Room
 setting home_cat
 area A Bathroom
-area B Garage
-area C Garden
-area D Living Room
-area E Kitchen
-kind z block bathtub
-kind a sit car
+area B Bedroom
+area C Hall
+area D Garden
+area E Living Room
+kind z sit bathtub
+kind b sit bed
+kind 8 block cardboard box
 kind 2 block flower bed
 kind c sit chair
-kind f sit corner sofa
+kind d sit sofa
 kind r sit rug
-kind k block kitchen worktop
-climb k
+climb 8
 grid Home 6 6
-C23 C23 A.. A.. Az1 Az1
-C.. C23 C.. C.. E.. E..
-C.. C.. C.. C.. E.. Ek5
-Cc. C.. C.. D.. D.. Ek5
-B.. B.. D.. D.. Df4 E..
-B.. Ba2 Ba2 Dr. Df4 Df4
+B.. Bb2 C.. C8. Er. E..
+B.. Bb2 C.. C.. Ed4 E..
+D.. D.. D.. D.. Ed4 E..
+Dc. D.. D.. A.. E.. E..
+D.. D23 D.. A.. A.. E..
+D23 D23 A.. Az1 Az1 E..
 person A Adam m
-person B Bea f
+person B Ben m
 person C Cora f
 person D Dan m
-person E Eli m
-silent V Vera f
-clue A is beside k
-clue A is col 5
-clue B is in E
-clue B is row 2
-clue C is on a
-clue D is beside c
+person E Eva f
+silent V Val m
+clue A is beside r
+clue B is on z
+clue C is col 2
+clue D is in C
+clue E is row 4
 clue E is in A
-solution A=1:3:5 B=1:2:6 C=1:6:3 D=1:4:2 E=1:1:4 V=1:5:1
+extra C is in D
+extra D is row 2
+solution A=1:1:6 B=1:6:5 C=1:3:2 D=1:2:3 E=1:4:4 V=1:5:1
 ''',
   '''
 case cat-easy-086
@@ -6161,40 +6163,39 @@ solution A=1:4:5 B=1:3:1 C=1:6:2 D=1:5:3 E=1:2:6 V=1:1:4
 case cat-easy-097
 title The Enchanted Feather Toy in the Garden
 setting home_cat
-area A Living Room
-area B Hall
-area C Garden
-area D Garage
-area E Bathroom
+area A Hall
+area B Garage
+area C Bathroom
+area D Garden
+area E Living Room
+kind p block plant
+kind a sit car
+kind z sit bathtub
+kind 2 block flower bed
 kind d sit sofa
 kind r sit rug
-kind p block plant
-kind 2 block flower bed
-kind a sit car
-kind 5 block crate
-kind z block bathtub
-climb 5
 grid Home 6 6
-A.. Ar. Ad1 Ad1 Bp. B..
-A.. E.. E.. Ez4 Bp. B..
-D5. D5. C.. Ez4 B.. C..
-D.. D.. C22 C22 C.. C..
-D.. D.. C.. C22 C.. C..
-D.. D.. Da3 Da3 D.. D..
-person A Adam m
+B.. B.. E.. Er. E.. A..
+Ba1 B.. B.. Ed4 Ap. A..
+Ba1 B.. B.. Ed4 C.. C..
+B.. B.. D.. D23 Cz2 Cz2
+B.. D.. D.. D23 D23 D..
+B.. D.. D.. D.. D.. D..
+person A Anna f
 person B Ben m
 person C Cora f
-person D Dan m
+person D Dana f
 person E Eli m
-silent V Vlad m
-clue A is beside 2
-clue A is row 5
-clue B is beside z
-clue C is row 3
-clue C is in C
-clue D is beside r
-clue E is on a
-solution A=1:5:5 B=1:2:3 C=1:3:6 D=1:1:1 E=1:6:4 V=1:4:2
+silent V Vanda f
+clue A is in D
+clue A is col 3
+clue B is row 2
+clue B is on a
+clue C is on z
+clue D is beside 2
+clue D is col 5
+clue E is on r
+solution A=1:5:3 B=1:2:1 C=1:4:6 D=1:6:5 E=1:1:4 V=1:3:2
 ''',
   '''
 case cat-easy-098
@@ -6316,47 +6317,46 @@ solution A=1:6:6 B=1:3:2 C=1:5:4 D=1:1:3 E=1:2:1 V=1:4:5
 ''',
   '''
 case cat-normal-001
-title The Magic Mouse in the Garden
+title The Magic Mouse in the Bedroom
 setting home_cat
-area A Kitchen
-area B Hall
-area C Garden
+area A Bedroom
+area B Bathroom
+area C Hall
 area D Garage
-area E Living Room
-kind n block corner counter
-kind q block bookshelf
-kind p block plant
-kind t block table
-kind c sit chair
+area E Kitchen
+kind b sit bed
+kind z sit bathtub
+kind o block bookcase
+kind 8 block cardboard box
 kind a sit car
-kind d sit sofa
-kind r sit rug
-climb n q t
+kind k block kitchen worktop
+kind c sit chair
+climb o 8 k
 grid Home 6 6
-An1 An1 B.. Bq. B.. C..
-An1 A.. A.. Bq. C.. C..
-A.. A.. A.. B.. Ct. Cc.
-A.. Ed3 Ed3 E.. C.. Cp.
-E.. E.. Er. Da2 C.. Cp.
-E.. D.. D.. Da2 C.. C..
-person A Anna f
+C.. E.. E.. Ek5 Ek5 E..
+C8. C.. E.. E.. Ec. E..
+C.. Co3 C.. D.. Da4 Da4
+C.. Co3 C.. D.. D.. A..
+Bz2 B.. B.. B.. A.. A..
+Bz2 B.. B.. Ab1 Ab1 A..
+person A Adam m
 person B Ben m
 person C Cora f
-person D Dana f
+person D Dan m
 person E Eva f
 silent V Vince m
-clue A offset C * -3
-clue A is row 1
-clue B is on d
-clue C with E
-clue C is row 6
-clue D is line row n
-clue E is col 6
-extra A is line row q
-extra C is in C
-extra D is col 4
-extra E only beside p
-solution A=1:1:2 B=1:4:3 C=1:6:5 D=1:2:4 E=1:3:6 V=1:5:1
+clue A is not border
+clue B offset E * -1
+clue B is row 6
+clue C dir E 1 1
+clue D is on c
+clue E is line col k
+clue E is row 4
+extra A is on o
+extra B is in B
+extra C is line col a
+extra C is line row z
+solution A=1:3:2 B=1:6:3 C=1:5:6 D=1:2:5 E=1:4:4 V=1:1:1
 ''',
   '''
 case cat-normal-002
@@ -6836,49 +6836,46 @@ solution A=1:3:1 B=1:1:3 C=1:5:6 D=1:6:2 E=1:2:5 V=1:4:4
 ''',
   '''
 case cat-normal-013
-title The Midnight Fish in the Hall
+title The Midnight Fish in the Kitchen
 setting home_cat
-area A Bathroom
-area B Kitchen
-area C Living Room
-area D Hall
-area E Garden
-kind z block bathtub
-kind k block kitchen worktop
+area A Living Room
+area B Bathroom
+area C Garden
+area D Kitchen
+area E Garage
 kind d sit sofa
 kind r sit rug
-kind 8 block cardboard box
-kind p block plant
-climb k 8
+kind z sit bathtub
+kind e sit tree
+kind k block kitchen worktop
+kind s block shelf
+kind a sit car
+climb k s
 grid Home 6 6
-Cd3 Cd3 D8. E.. Ep. A..
-Cr. C.. D8. A.. Az1 Az1
-C.. C.. D.. D.. A.. A..
-Cd4 Cd4 D.. D.. D.. B..
-Cr. C.. C.. C.. C.. B..
-C.. C.. C.. C.. Bk2 Bk2
-open Home 1 3 E door
-open Home 3 5 S door
-open Home 4 6 W door
-person A Anna f
+D.. D.. Dk3 Dk3 B.. B..
+D.. D.. D.. B.. Br. B..
+E.. Ea4 Ds. Bz2 Bz2 B..
+E.. Ea4 C.. A.. B.. B..
+E.. E.. C.. Ar. A.. A..
+E.. E.. Ce. Ad1 Ad1 A..
+person A Adam m
 person B Ben m
-person C Cora f
+person C Carl m
 person D Dan m
-person E Eli m
-silent V Victor m
-clue A is on k
-clue B is row 5
-clue B is border
-clue C offset E * -3
-clue C is front door
-clue D with E
-clue E is not in D
-extra C is in D
-extra D is col 4
-extra D is line row 8
-extra E is areacorner
-extra E is beside z
-solution A=1:6:5 B=1:5:1 C=1:1:3 D=1:2:4 E=1:3:6 V=1:4:2
+person E Eva f
+silent V Vicky f
+clue A is line col a
+clue A is border
+clue B offset E -1 *
+clue B is beside z
+clue C is in D
+clue D offset E * 3
+clue D is beside d
+clue E is line row r
+extra B is line col r
+extra C is row 2
+extra E is line col e
+solution A=1:1:2 B=1:4:5 C=1:2:1 D=1:6:6 E=1:5:3 V=1:3:4
 ''',
   '''
 case cat-normal-014
@@ -7359,47 +7356,53 @@ solution A=1:3:4 B=1:2:6 C=1:5:1 D=1:4:3 E=1:1:5 V=1:6:2
 ''',
   '''
 case cat-normal-025
-title The Last Toy Bird in the Bedroom
+title The Last Toy Bird in the Hall
 setting home_cat
 area A Kitchen
-area B Bathroom
-area C Bedroom
-area D Garage
-area E Garden
+area B Living Room
+area C Garage
+area D Bedroom
+area E Hall
 kind k block kitchen worktop
-kind s block shelf
-kind z block bathtub
+kind d sit sofa
 kind r sit rug
-kind b sit bed
 kind a sit car
-kind e sit tree
-climb k s
+kind b sit bed
+kind p block plant
+climb k
 grid Home 6 6
-Br. B.. E.. Ee. E.. Da4
-B.. B.. B.. D.. D.. Da4
-Bz2 B.. A.. D.. D.. D..
-Bz2 B.. A.. A.. As. A..
-C.. C.. A.. A.. A.. A..
-Cb3 Cb3 A.. Ak1 Ak1 A..
-open Home 4 3 W door
-open Home 4 5 N door
-open Home 4 1 S door
-person A Anna f
+Ep. E.. E.. D.. D.. B..
+E.. E.. Ep. Db4 Bd2 Bd2
+A.. D.. D.. Db4 Br. B..
+Ak1 A.. D.. D.. D.. B..
+Ak1 A.. C.. D.. C.. C..
+C.. C.. Ca3 Ca3 C.. C..
+open Home 2 4 W door
+open Home 4 6 W door
+open Home 3 1 N door
+open Home 3 1 E door
+open Home 4 6 S door
+open Home 5 1 S door
+open Home 5 3 N door
+person A Adam m
 person B Bea f
 person C Carl m
 person D Dan m
 person E Eli m
-silent V Vlad m
-clue A only beside a
-clue B only beside b
+silent V Viola f
+clue A is col 3
+clue B dir D 0 1
+clue B is line row a
+clue C dir A 1 1
 clue C is front door
-clue C alone
-clue D offset E * -3
-clue E is col 5
-extra C is line row s
-extra D only on b
-extra E is line row a
-solution A=1:3:6 B=1:5:1 C=1:4:3 D=1:6:2 E=1:1:5 V=1:2:4
+clue D with B
+clue E is on k
+extra A is areacorner
+extra B is corner
+extra C is line col a
+extra D is line row k
+extra D is in C
+solution A=1:1:3 B=1:6:6 C=1:2:4 D=1:5:5 E=1:4:1 V=1:3:2
 ''',
   '''
 case cat-normal-026
@@ -7807,7 +7810,7 @@ solution A=1:1:3 B=1:3:2 C=1:4:5 D=1:5:4 E=1:2:6 V=1:6:1
 ''',
   '''
 case cat-normal-035
-title The Last Toy Bird in the Hall
+title The Last Toy Bird in the Kitchen
 setting catcafe
 area A Nap Room
 area B Kitchen
@@ -7890,49 +7893,46 @@ solution A=1:3:1 B=1:4:3 C=1:6:6 D=1:1:4 E=1:2:2 V=1:5:5
 ''',
   '''
 case cat-normal-037
-title The Starlit Feather Toy in the Garage
+title The Last Feather Toy in the Hall
 setting home_cat
-area A Living Room
-area B Garden
+area A Bedroom
+area B Living Room
 area C Hall
-area D Garage
-area E Bathroom
-kind d sit sofa
+area D Garden
+area E Kitchen
+kind b sit bed
+kind g sit long sofa
 kind r sit rug
-kind h block hedge
-kind q block bookshelf
-kind a sit car
-kind z block bathtub
-climb q
+kind w block wardrobe
+kind p block plant
+kind k block kitchen worktop
+climb w k
 grid Home 6 6
-Cq. C.. D.. D.. Da3 Da3
-B.. B.. E.. E.. E.. E..
-B.. B.. B.. Ez4 E.. Er.
-B.. B.. E.. Ez4 E.. E..
-Bh2 Bh2 A.. A.. Er. E..
-Bh2 B.. Ar. Ad1 Ad1 A..
-open Home 1 3 N window
-open Home 3 6 E window
-open Home 6 6 S window
-person A Adam m
-person B Bea f
+D.. Dp. D.. B.. B.. C..
+Dp. D.. Bg2 Bg2 Bg2 C..
+A.. D.. B.. Br. E.. C..
+A.. A.. B.. E.. E.. C..
+A.. Ab1 Ek4 Ek4 E.. C..
+A.. Ab1 E.. E.. Cw3 Cw3
+person A Anna f
+person B Ben m
 person C Cora f
-person D Dana f
-person E Eva f
-silent V Vince m
-clue A is line col r
-clue B is in B
-clue C offset B -1 *
-clue C is front window
-clue D only beside a
-clue E is on r
-extra A is in E
-extra A is not border
-extra B is beside h
-extra B is row 4
-extra C is line col a
-extra E is line row h
-solution A=1:2:3 B=1:4:1 C=1:3:6 D=1:1:4 E=1:5:5 V=1:6:2
+person D Dan m
+person E Eli m
+silent V Victor m
+clue A offset E * -3
+clue B with A
+clue B is line col r
+clue C is corner
+clue D is beside g
+clue E is row 4
+extra A is in B
+extra A is line col k
+extra B is line row p
+extra C is col 1
+extra D is row 1
+extra E is line col w
+solution A=1:3:3 B=1:2:4 C=1:6:1 D=1:1:5 E=1:4:6 V=1:5:2
 ''',
   '''
 case cat-normal-038
@@ -8327,7 +8327,7 @@ solution A=1:4:6 B=1:5:3 C=1:1:4 D=1:2:2 E=1:6:5 V=1:3:1
 ''',
   '''
 case cat-normal-047
-title The Last Feather Toy in the Hall
+title The Last Feather Toy in the Kitchen
 setting catcafe
 area A Hall
 area B Play Room
@@ -8420,42 +8420,45 @@ solution A=1:6:4 B=1:1:1 C=1:3:3 D=1:4:5 E=1:2:6 V=1:5:2
 case cat-normal-049
 title The Lost Sardine Tin in the Living Room
 setting home_cat
-area A Living Room
-area B Garden
-area C Kitchen
+area A Garden
+area B Bedroom
+area C Living Room
 area D Hall
 area E Bathroom
+kind p block plant
+kind b sit bed
+kind 3 sit cat bed
 kind d sit sofa
 kind r sit rug
-kind p block plant
-kind k block kitchen worktop
-kind u sit long rug
-kind z block bathtub
-climb k
+kind q block bookshelf
+kind z sit bathtub
+climb q
 grid Home 6 6
-A.. Ar. Ad1 D.. D.. D..
-A.. A.. Ad1 Er. D.. Du3
-A.. C.. E.. E.. D.. Du3
-C.. Ck2 E.. D.. D.. Du3
-C.. Ck2 E.. E.. B.. B..
-C.. Ez4 Ez4 Bp. B.. B..
-person A Anna f
-person B Bea f
-person C Carl m
-person D Dan m
+B.. B.. B.. B.. Dq. D..
+B.. B3. B.. B.. D.. Dq.
+Bb1 Bb1 B.. B3. E.. D..
+Cd2 C.. Ez3 Ez3 E.. E..
+Cd2 C.. Ap. E.. Ep. E..
+Cr. C.. A.. E.. E.. E..
+person A Adam m
+person B Ben m
+person C Cora f
+person D Dana f
 person E Eli m
-silent V Vanda f
-clue A dir C 1 -1
-clue A alone
-clue B offset D 2 *
-clue B only on k
-clue C only beside u
-clue D is line col d
-clue E is in B
-extra A is line row u
-extra C is line row d
-extra E is col 5
-solution A=1:2:1 B=1:5:2 C=1:1:6 D=1:3:3 E=1:6:5 V=1:4:4
+silent V Victor m
+clue A is col 2
+clue B is beside q
+clue C alone
+clue D only on 3
+clue E offset B * -1
+clue E is in E
+extra A is line col b
+extra A only beside d
+extra B is line row q
+extra C is border
+extra C is line col p
+extra E only beside z
+solution A=1:5:2 B=1:1:6 C=1:6:3 D=1:3:4 E=1:4:5 V=1:2:1
 ''',
   '''
 case cat-normal-050
@@ -9007,55 +9010,56 @@ solution A=1:6:2 B=1:3:7 C=1:7:1 D=1:1:3 E=1:2:4 F=1:4:5 V=1:5:6
 case cat-normal-061
 title The Sleepy Mouse in the Garden
 setting home_cat
-area A Garage
-area B Bedroom
-area C Garden
-area D Kitchen
+area A Garden
+area B Kitchen
+area C Bathroom
+area D Hall
 area E Living Room
-area F Bathroom
-kind a sit car
-kind b sit bed
-kind r sit rug
+area F Garage
 kind h block hedge
 kind k block kitchen worktop
+kind s block shelf
+kind z sit bathtub
+kind 8 block cardboard box
+kind i sit long bench
 kind d sit sofa
-kind z block bathtub
-climb k
+kind r sit rug
+kind a sit car
+climb k s 8
 grid Home 7 7
-Ch3 C.. B.. B.. B.. Bb2 B..
-Ch3 C.. B.. B.. B.. Bb2 Br.
-C.. D.. B.. B.. B.. Br. B..
-D.. D.. D.. B.. E.. E.. B..
-D.. Dk4 Dk4 D.. Er. Ed5 Ed5
-D.. A.. A.. A.. A.. Fz6 F..
-A.. Aa1 Aa1 A.. F.. Fz6 F..
-open Home 2 3 W door
-open Home 3 3 S door
-open Home 6 2 N door
-open Home 6 5 N door
-person A Anna f
-person B Ben m
-person C Cora f
-person D Dan m
-person E Eva f
-person F Finn m
-silent V Vera f
-clue A dir C 0 -1
-clue A is front door
-clue B is not in B
-clue C dir B 1 0
-clue D only beside k
-clue E only on d
-clue F is not border
-clue F is col 3
-extra A is in A
-extra B is beside h
-extra B is line row r
-extra C is in F
-extra C is line col d
-extra D is line col k
-extra F is in B
-solution A=1:6:5 B=1:3:1 C=1:7:7 D=1:4:2 E=1:5:6 F=1:2:3 V=1:1:4
+Ed5 D.. D.. Di4 F.. F.. F..
+Ed5 D.. D.. Di4 Fa6 Fa6 F..
+Er. Bk2 D.. Di4 F.. C.. C..
+E.. Bk2 B.. D.. D.. Cz3 Cz3
+B.. B.. B.. D8. A.. C.. C..
+B.. B.. Bs. Ah1 Ah1 C.. C..
+B.. B.. B.. A.. A.. A.. C..
+open Home 3 4 E door
+open Home 4 3 N door
+open Home 3 7 N door
+open Home 4 6 W door
+person A Adam m
+person B Bea f
+person C Carl m
+person D Dana f
+person E Eli m
+person F Faye f
+silent V Vlad m
+clue A offset E * 1
+clue A is line col a
+clue B is not beside s
+clue B is line col k
+clue C is front door
+clue D only on a
+clue E is row 5
+clue F is beside i
+extra A is col 5
+extra B is border
+extra C is line col z
+extra E is line col h
+extra F is col 3
+extra F is line row d
+solution A=1:4:5 B=1:7:2 C=1:3:7 D=1:2:6 E=1:5:4 F=1:1:3 V=1:6:1
 ''',
   '''
 case cat-normal-062
@@ -9630,59 +9634,53 @@ solution A=1:4:2 B=1:2:1 C=1:3:4 D=1:6:7 E=1:5:3 F=1:1:6 V=1:7:5
 case cat-normal-073
 title The Shimmering Fish in the Bathroom
 setting home_cat
-area A Living Room
-area B Garden
+area A Garage
+area B Kitchen
 area C Bedroom
-area D Kitchen
-area E Hall
+area D Living Room
+area E Garden
 area F Bathroom
+kind a sit car
+kind k block kitchen worktop
+kind t block table
+kind c sit chair
+kind b sit bed
 kind d sit sofa
 kind r sit rug
-kind h block hedge
-kind b sit bed
-kind k block kitchen worktop
-kind w block wardrobe
-kind z block bathtub
-climb k w
+kind p block plant
+kind z sit bathtub
+climb k t
 grid Home 7 7
-B.. B.. B.. B.. B.. B.. A..
-B.. B.. Bh3 B.. B.. Ad1 Ad1
-B.. B.. Bh3 B.. Ew6 Ew6 Ar.
-Bh2 Bh2 B.. Dk5 Dk5 E.. E..
-F.. Fz7 Fz7 D.. D.. E.. Er.
-F.. F.. F.. C.. D.. E.. E..
-F.. C.. Cb4 Cb4 D.. E.. E..
-open Home 2 6 N door
-open Home 2 5 S door
-open Home 3 7 W door
-open Home 4 3 E door
-open Home 4 2 S door
-open Home 5 4 W door
-open Home 7 4 E door
-open Home 6 4 W door
+D.. Dr. D.. E.. E.. F.. Cb3
+B.. Dd4 Dd4 Ep. F.. F.. Cb3
+B.. Fp. F.. Fz5 F.. F.. C..
+Bc. F.. F.. Fz5 A.. C.. C..
+Bt. B.. F.. F.. A.. A.. C..
+Bk2 Bk2 B.. A.. Aa1 Aa1 C..
+B.. B.. Bt. Bc. B.. B.. B..
 person A Adam m
 person B Bea f
-person C Cora f
-person D Dana f
+person C Carl m
+person D Dan m
 person E Eli m
-person F Faye f
-silent V Viola f
-clue A is line col h
-clue B is on b
-clue C is row 5
-clue D is line row r
-clue E is line col k
-clue E is areacorner
-clue F is front door
-clue F with C
-extra A is line col z
+person F Finn m
+silent V Val m
+clue A offset F * -3
+clue A is beside r
+clue B is in B
+clue C dir B 1 1
+clue C is in C
+clue D is row 2
+clue E only beside p
+clue F is line row z
 extra A is row 1
-extra C is border
-extra D is row 3
+extra B only on t
+extra C is col 7
 extra D is not border
-extra E is line row h
-extra F is line col b
-solution A=1:1:2 B=1:7:4 C=1:5:1 D=1:3:6 E=1:2:5 F=1:6:3 V=1:4:7
+extra D is line col a
+extra E is line col d
+extra F is col 6
+solution A=1:1:3 B=1:5:1 C=1:6:7 D=1:2:5 E=1:4:2 F=1:3:6 V=1:7:4
 ''',
   '''
 case cat-normal-074
@@ -10235,55 +10233,51 @@ case cat-normal-085
 title The Borrowed Toy Bird in the Living Room
 setting home_cat
 area A Bedroom
-area B Kitchen
-area C Garden
-area D Garage
-area E Bathroom
-area F Living Room
+area B Bathroom
+area C Living Room
+area D Kitchen
+area E Hall
+area F Garage
 kind b sit bed
-kind k block kitchen worktop
-kind e sit tree
-kind a sit car
-kind 5 block crate
-kind z block bathtub
+kind z sit bathtub
+kind f sit corner sofa
 kind r sit rug
-kind d sit sofa
-climb k 5
+kind k block kitchen worktop
+kind u sit long rug
+kind a sit car
+climb k
 grid Home 7 7
-E.. F.. F.. A.. A.. Ab1 Ce.
-E.. F.. F.. F.. Fd5 Ab1 C..
-E.. E.. E.. F.. Fd5 Fr. F..
-Ez4 E.. E.. E.. E.. Er. E..
-Ez4 Da3 E.. D5. E.. B.. B..
-D.. Da3 D.. D.. D.. B.. Bk2
-D.. D.. D.. D.. D.. D5. Bk2
-open Home 1 4 W door
-open Home 2 7 S door
-open Home 5 4 N door
-open Home 5 6 W door
-open Home 6 6 W door
-person A Anna f
-person B Ben m
+Fa6 Fa6 C.. C.. C.. E.. E..
+F.. F.. F.. C.. C.. E.. E..
+A.. A.. C.. Cf3 C.. Eu5 E..
+Ab1 Ab1 Cf3 Cf3 C.. Eu5 E..
+A.. A.. C.. Cr. C.. Eu5 E..
+D.. Dk4 C.. D.. B.. E.. B..
+D.. Dk4 D.. D.. B.. Bz2 Bz2
+person A Adam m
+person B Bea f
 person C Carl m
-person D Dan m
+person D Dana f
 person E Eva f
 person F Faye f
-silent V Vince m
-clue A is in A
-clue B is front door
-clue C is line row a
-clue C is not beside a
-clue D is beside a
-clue E is line col e
-clue E is row 5
-clue F is col 5
-extra A only on b
-extra B is in F
-extra C is line row k
-extra D is border
-extra F is line col d
-extra F is in E
-solution A=1:2:6 B=1:1:3 C=1:6:4 D=1:7:2 E=1:5:7 F=1:4:5 V=1:3:1
+silent V Victor m
+clue A offset C * 2
+clue A is beside r
+clue B offset D * -2
+clue B is line col a
+clue C is not beside r
+clue D is line row z
+clue E only beside u
+clue E is line row b
+clue F with B
+extra A is line row r
+extra B is beside a
+extra C is line col f
+extra C is not border
+extra D is areacorner
+extra D is in D
+extra F only on a
+solution A=1:5:5 B=1:2:2 C=1:6:3 D=1:7:4 E=1:4:7 F=1:1:1 V=1:3:6
 ''',
   '''
 case cat-normal-086
@@ -10836,53 +10830,55 @@ solution A=1:2:6 B=1:5:4 C=1:6:1 D=1:3:2 E=1:4:7 F=1:1:5 V=1:7:3
 ''',
   '''
 case cat-normal-097
-title The Lost Feather Toy in the Bedroom
+title The Lost Feather Toy in the Garage
 setting home_cat
-area A Garage
-area B Kitchen
+area A Living Room
+area B Garden
 area C Bedroom
-area D Garden
+area D Kitchen
 area E Hall
-area F Bathroom
-kind a sit car
-kind k block kitchen worktop
-kind b sit bed
+area F Garage
+kind d sit sofa
+kind r sit rug
 kind h block hedge
-kind 8 block cardboard box
-kind p block plant
-kind z block bathtub
-climb k 8
+kind b sit bed
+kind 3 sit cat bed
+kind n block corner counter
+kind x block food bowl
+kind t block table
+kind c sit chair
+kind o block bookcase
+kind a sit car
+climb n t o
 grid Home 7 7
-A.. F.. F.. Dh4 Dh4 D.. D..
-Aa1 F.. F.. F.. D.. Cb3 C..
-Aa1 Fz5 Fz5 E.. E.. Cb3 C..
-A.. F.. E.. Ep. E.. E.. B..
-A.. F.. F.. E.. E.. E8. B..
-A.. Fp. F.. E.. E.. B.. B..
-A.. A.. Fp. E8. Ep. Bk2 Bk2
-open Home 1 4 S door
-open Home 3 6 W door
-open Home 4 7 N door
-open Home 5 7 W door
-person A Adam m
+E.. E.. Ar. Ad1 Ad1 C3. C..
+Eo5 Eo5 A.. A.. D.. Cb3 C..
+F.. F.. D.. D.. D.. Cb3 C..
+F.. Fa6 D.. D.. D.. C.. C..
+B.. Fa6 Dt. Dc. D.. C.. C..
+B.. B.. D.. Dn4 D.. C.. C..
+Bh2 Bh2 D.. Dn4 Dn4 Dx. C3.
+person A Anna f
 person B Ben m
-person C Carl m
-person D Dan m
-person E Eva f
+person C Cora f
+person D Dana f
+person E Eli m
 person F Finn m
-silent V Vanda f
-clue A is front door
-clue B only on 8
-clue C with B
-clue D is beside a
-clue E only beside h
-clue F is line row h
-extra A is line row a
-extra A is line row z
-extra C is line row p
-extra C is not border
-extra F is line col p
-solution A=1:3:7 B=1:5:6 C=1:6:4 D=1:4:1 E=1:2:5 F=1:1:3 V=1:7:2
+silent V Victor m
+clue A offset C * -1
+clue A only on r
+clue B is beside h
+clue C is row 3
+clue D is beside b
+clue E is line col x
+clue F is not border
+clue F is line row c
+extra C is line col d
+extra D is line row b
+extra E is line col b
+extra E is line col 3
+extra F is line row t
+solution A=1:1:3 B=1:6:1 C=1:3:4 D=1:2:7 E=1:4:6 F=1:5:2 V=1:7:5
 ''',
   '''
 case cat-normal-098
@@ -11042,55 +11038,54 @@ solution A=1:3:2 B=1:2:6 C=1:6:4 D=1:5:3 E=1:1:7 F=1:4:5 V=1:7:1
 ''',
   '''
 case cat-hard-001
-title The Cheerful Mouse in the Garden
+title The Cheerful Mouse in the Bedroom
 setting home_cat
 area A Living Room
-area B Garden
-area C Bathroom
-area D Kitchen
-area E Hall
-area F Garage
+area B Garage
+area C Bedroom
+area D Garden
+area E Bathroom
+area F Hall
 kind d sit sofa
 kind r sit rug
-kind p block plant
-kind z block bathtub
-kind k block kitchen worktop
 kind a sit car
+kind b sit bed
+kind p block plant
+kind z sit bathtub
+kind w block wardrobe
+kind q block bookshelf
 kind 8 block cardboard box
-kind 9 block tool bench
-climb k 8 9
+climb w q 8
 grid Home 7 7
-F8. F.. E.. E.. B.. Dk3 D..
-Fa4 F.. Er. E.. Bp. Dk3 D..
-Fa4 F.. F.. E.. B.. D.. D..
-F.. F95 F.. E.. A.. A.. Ad1
-F.. F95 C.. C.. Cr. Ar. Ad1
-F.. F.. C.. C.. C.. Cz2 Cr.
-F.. F.. C.. C.. Cp. Cz2 C..
-person A Adam m hat,scarf
-person B Ben m hat
-person C Carl m glasses
-person D Dan m glasses
-person E Eli m glasses
-person F Faye f scarf
-silent V Vicky f
-clue A is areacorner
-clue B is line col 8
-clue B is row 4
-clue C is corner
-clue C others m 1
-clue D is beside r
-clue E is in A|E
-clue F only beside z
-extra A is in D|F
-extra A is in C|D
-extra C is row 1
-extra D is line row 9
-extra D is line row r
-extra E is in E
-extra E is line row p
-extra F is line col r
-solution A=1:3:6 B=1:4:1 C=1:1:7 D=1:5:4 E=1:2:3 F=1:6:5 V=1:7:2
+F.. F.. F.. B.. B.. B.. Ba2
+F.. F.. F.. F.. B.. B.. Ba2
+F8. F.. F8. Fq. B.. Ez4 E..
+F.. F.. Fw5 Fw5 F.. Ez4 Dp.
+F.. F.. Ar. A.. C.. E.. D..
+F.. A.. Ad1 Ad1 Cb3 C.. C..
+F.. C.. C.. C.. Cb3 C.. C..
+person A Adam m glasses
+person B Bea f hat,glasses,scarf
+person C Cora f glasses,scarf
+person D Dana f hat
+person E Eli m hat,glasses,scarf
+person F Finn m hat,glasses,scarf
+silent V Vera f
+clue A dir F 0 -1
+clue A alonewith E F
+clue B dir A 0 -1
+clue C only beside w
+clue C is row 4
+clue D is beside a
+clue E is line row d
+clue F is in A|C
+extra A is in C
+extra B is on 8
+extra E is in C|F
+extra E is line row b
+extra F is in C|D
+extra F is beside b
+solution A=1:7:3 B=1:3:1 C=1:4:2 D=1:2:6 E=1:6:7 F=1:5:5 V=1:1:4
 ''',
   '''
 case cat-hard-002
@@ -11663,55 +11658,55 @@ solution A=1:7:2 B=1:1:5 C=1:2:4 D=1:5:7 E=1:6:6 F=1:4:3 V=1:3:1
 ''',
   '''
 case cat-hard-013
-title The Secret Fish in the Living Room
+title The Secret Fish in the Kitchen
 setting home_cat
-area A Hall
+area A Garden
 area B Garage
-area C Bathroom
-area D Living Room
-area E Garden
-area F Kitchen
-kind o block bookcase
+area C Kitchen
+area D Bedroom
+area E Living Room
+area F Bathroom
+kind p block plant
 kind a sit car
-kind 8 block cardboard box
-kind z block bathtub
+kind 5 block crate
+kind k block kitchen worktop
+kind t block table
+kind c sit chair
+kind b sit bed
 kind d sit sofa
 kind r sit rug
-kind e sit tree
-kind k block kitchen worktop
-climb o 8 k
+kind z sit bathtub
+climb 5 k t
 grid Home 7 7
-Ao1 A.. D.. D.. Dr. Dd4 B..
-Ao1 A.. C.. C.. C.. Dd4 B..
-A.. A.. A.. Cz3 Cz3 B.. B..
-E.. E.. E.. E.. B.. Ba2 Ba2
-Ee. E.. F.. F.. B.. B.. B..
-Ee. E.. Fk5 Fk5 F.. B.. B..
-E.. E.. E.. F.. F.. F.. B8.
-person A Adam m glasses,scarf
-person B Bea f
-person C Carl m
-person D Dan m hat,scarf
+Ck2 C.. C.. C.. D.. D.. D..
+Ck2 C.. C.. C.. Ba1 Db3 Db3
+Ct. C.. Fr. F.. Ba1 B.. D..
+Cc. C.. F.. F.. B.. B5. B..
+A.. F.. F.. F.. B.. B.. B..
+Ap. F.. Fz5 F.. Er. Ed4 Ed4
+A.. F.. Fz5 Fr. E.. E.. E..
+person A Adam m hat,scarf
+person B Bea f scarf
+person C Carl m hat
+person D Dan m
 person E Eva f
-person F Finn m
-silent V Viola f
-clue A is on k
-clue B offset A * 2
-clue B is on r
-clue C is in A|C
-clue D is in E
-clue E others hat 1
-clue F is row 2
-clue * group scarf not border
-clue * count 1 on e
-extra C is in A|B
-extra C is line row z
-extra D is line row a
-extra D is line col k
-extra E is in B|E
-extra E is in A|E
+person F Finn m glasses
+silent V Vanda f
+clue A is beside 5
+clue B offset C * -2
+clue B is line row 5
+clue C is line row a
+clue D is areacorner
+clue D is line row b
+clue E is on r
+clue F others scarf 1
+extra A is col 6
+extra B is in A|C
+extra C is col 3
+extra E is line row z
+extra F is in C|E
 extra F is in B|C
-solution A=1:6:3 B=1:1:5 C=1:3:2 D=1:4:4 E=1:5:1 F=1:2:7 V=1:7:6
+solution A=1:5:6 B=1:4:1 C=1:3:3 D=1:2:4 E=1:6:5 F=1:1:2 V=1:7:7
 ''',
   '''
 case cat-hard-014
@@ -12296,54 +12291,54 @@ solution A=1:4:5 B=1:1:1 C=1:6:7 D=1:5:3 E=1:2:6 F=1:7:4 V=1:3:2
 case cat-hard-025
 title The Secret Toy Bird in the Kitchen
 setting home_cat
-area A Living Room
-area B Kitchen
-area C Garage
-area D Hall
-area E Bedroom
-area F Bathroom
+area A Kitchen
+area B Living Room
+area C Garden
+area D Bedroom
+area E Bathroom
+area F Hall
+kind k block kitchen worktop
 kind d sit sofa
 kind r sit rug
-kind n block corner counter
-kind x block food bowl
-kind a sit car
-kind 5 block crate
-kind w block wardrobe
+kind h block hedge
 kind b sit bed
-kind z block bathtub
-climb n 5 w
+kind 3 sit cat bed
+kind z sit bathtub
+kind 8 block cardboard box
+climb k 8
 grid Home 7 7
-D.. Dw4 C5. C.. C.. C.. E..
-D.. Dw4 B.. B.. C.. C.. Eb5
-D.. D.. B.. B.. C.. Ca3 Eb5
-Ar. Ad1 A.. B.. C.. Ca3 E..
-A.. Ad1 B.. B.. B.. Bn2 E..
-F.. Fz6 B.. Bx. Bn2 Bn2 B..
-F.. Fz6 B.. B.. B.. B.. B..
-person A Adam m scarf
-person B Ben m hat,glasses
-person C Carl m hat,scarf
-person D Dana f scarf
+Ch3 C.. C.. C.. D.. D.. D..
+Ch3 C.. C.. Db4 D.. D.. D..
+Ak1 Ak1 A.. Db4 D.. D.. D3.
+F.. F8. A.. D3. D.. D.. Db5
+B.. F.. F.. E.. D.. D.. Db5
+B.. B.. E.. E.. Ez6 E.. E..
+Bd2 Bd2 Br. E.. Ez6 E.. E..
+person A Adam m glasses
+person B Ben m hat,scarf
+person C Carl m
+person D Dan m hat,glasses,scarf
 person E Eva f
-person F Finn m glasses,scarf
-silent V Vlad m
-clue A dir E -1 1
-clue A is in A|F
-clue B is row 3
-clue C is line row z
-clue C is in E|F
-clue D only beside x
-clue E is areacorner
-clue F is not border
-clue F is not beside a
-extra A is in A
-extra B is in D|E
-extra B is border
-extra D is line col x
-extra E is in A|C
-extra E is in A|D
-extra F is in B|C
-solution A=1:4:3 B=1:3:7 C=1:6:1 D=1:7:4 E=1:5:2 F=1:2:5 V=1:1:6
+person F Faye f
+silent V Viola f
+clue A is line col b
+clue B dir D 1 -1
+clue C is col 3
+clue D is not in A
+clue E offset C 3 *
+clue E is line col h
+clue F is on z
+clue * count 1 on d
+clue * group glasses beside 3
+extra A is line row h
+extra A is in D|E
+extra B only on d
+extra C is in A|C
+extra C is in C|E
+extra D is in D
+extra D is beside 3
+extra E is in A|F
+solution A=1:2:7 B=1:7:2 C=1:1:3 D=1:3:6 E=1:4:1 F=1:6:5 V=1:5:4
 ''',
   '''
 case cat-hard-026
@@ -12995,60 +12990,60 @@ solution A=1:1:7 B=1:4:1 C=1:6:8 D=1:5:3 E=1:7:2 F=1:3:6 G=1:2:5 V=1:8:4
 case cat-hard-037
 title The Old Feather Toy in the Hall
 setting home_cat
-area A Hall
-area B Living Room
-area C Bathroom
-area D Garage
-area E Garden
+area A Living Room
+area B Bathroom
+area C Hall
+area D Bedroom
+area E Garage
 area F Kitchen
-area G Bedroom
-kind u sit long rug
-kind 8 block cardboard box
+area G Garden
 kind g sit long sofa
 kind r sit rug
-kind z block bathtub
-kind a sit car
-kind h block hedge
-kind k block kitchen worktop
+kind z sit bathtub
+kind u sit long rug
 kind b sit bed
-kind 3 sit cat bed
-climb 8 k
+kind a sit car
+kind k block kitchen worktop
+kind t block table
+kind c sit chair
+kind s block shelf
+kind p block plant
+climb k t s
 grid Home 8 8
-D.. C.. C.. C.. G.. G.. G.. G..
-D.. C.. Cz3 Cz3 C.. G.. G3. G..
-Da4 C.. E.. B.. Bg2 Gb7 Gb7 A..
-Da4 E.. E.. B.. Bg2 B.. G.. A..
-E.. Eh5 E.. B.. Bg2 Br. A8. A..
-Eh5 Eh5 B.. B.. B.. A.. A.. Au1
-E.. E.. B.. B.. B.. A.. A.. Au1
-E.. E.. F.. Fk6 Fk6 F.. A.. Au1
-person A Adam m
-person B Ben m scarf
-person C Cora f scarf
-person D Dana f hat,scarf
-person E Eva f hat
-person F Finn m
-person G Gina f hat
-silent V Vanda f
-clue A offset B * -2
-clue A only beside h
-clue B others m 1
-clue C is beside u
-clue D is row 4
-clue D is on g
-clue E is areacorner
-clue E is line col r
-clue F is not on g
-clue G dir A -1 1
-clue G is on u
-extra A is line col a
-extra B is beside z
-extra B is border
-extra C is line col b
-extra E is in B|G
-extra F is in C|D
-extra F is in C
-solution A=1:7:1 B=1:1:3 C=1:8:7 D=1:4:5 E=1:3:6 F=1:2:2 G=1:6:8 V=1:5:4
+A.. A.. Gp. G.. G.. D.. D.. D..
+A.. Ag1 A.. F.. F.. D.. F.. Db4
+Ar. Ag1 A.. Ft. F.. F.. F.. Db4
+A.. Ag1 F.. Fc. F.. F.. Bz2 Bz2
+F.. F.. Fc. F.. C.. E.. B.. B..
+F.. F.. Fk6 Fk6 C.. E.. B.. B..
+Fs. F.. C.. C.. C.. E.. B.. Ea5
+F.. F.. Cu3 Cu3 Cu3 E.. E.. Ea5
+person A Adam m scarf
+person B Ben m hat,glasses
+person C Cora f glasses,scarf
+person D Dana f
+person E Eli m hat
+person F Finn m glasses,scarf
+person G Gina f
+silent V Vince m
+clue A is row 6
+clue B is beside c
+clue B is col 5
+clue C is line col t
+clue D is row 3
+clue E is on u
+clue F is line col a
+clue F others m 1
+clue G is on g
+extra A is in A|B
+extra C is line col u
+extra C is in C|F
+extra D is line row g
+extra D is in E|F
+extra E is line col c
+extra F is in B|C
+extra G is line row b
+solution A=1:6:7 B=1:4:5 C=1:7:4 D=1:3:6 E=1:8:3 F=1:5:8 G=1:2:2 V=1:1:1
 ''',
   '''
 case cat-hard-038
@@ -13712,63 +13707,62 @@ solution A=1:5:7 B=1:7:4 C=1:4:5 D=1:6:2 E=1:3:1 F=1:2:8 G=1:1:6 V=1:8:3
 case cat-hard-049
 title The Old Sardine Tin in the Living Room
 setting home_cat
-area A Garage
+area A Garden
 area B Living Room
 area C Kitchen
-area D Bathroom
+area D Bedroom
 area E Hall
-area F Bedroom
-area G Garden
-kind a sit car
-kind 5 block crate
-kind 9 block tool bench
-kind 8 block cardboard box
+area F Bathroom
+area G Garage
+kind e sit tree
 kind d sit sofa
 kind r sit rug
-kind k block kitchen worktop
-kind z block bathtub
-kind i sit long bench
+kind n block corner counter
 kind b sit bed
-kind h block hedge
-climb 5 9 8 k
+kind q block bookshelf
+kind z sit bathtub
+kind p block plant
+kind a sit car
+kind 5 block crate
+climb n q 5
 grid Home 8 8
-Ei6 E.. D.. Dz5 A.. A.. A.. A..
-Ei6 E.. D.. Dz5 A5. A.. A.. Fb7
-Ei6 E.. A.. A.. A8. F.. F.. Fb7
-E.. E.. B.. A.. A5. A92 F.. F..
-G.. G.. Bd3 Bd3 A.. A92 Ck4 Ck4
-G.. Gh8 Br. B.. B.. A.. C.. C..
-G.. Gh8 Gh8 B.. B.. Aa1 C.. C..
-G.. G.. G.. B.. A.. Aa1 A.. C..
-person A Anna f glasses
+F.. Bd1 Bd1 Br. B.. D.. D.. Db4
+F.. Fp. F.. B.. Cn2 D.. D.. Db4
+Fz5 F.. F.. F.. Cn2 Cn2 C.. D..
+Fz5 F.. F.. F.. C.. C.. C.. D..
+F.. E.. E.. Eq. Ga6 C.. C.. C..
+Eq. E.. G.. G.. Ga6 C.. Cn3 Cn3
+A.. E.. G.. G.. G.. C.. Cn3 C..
+Ae. A.. G.. G5. G.. C.. C.. C..
+person A Anna f hat
 person B Bea f
-person C Carl m
-person D Dana f
-person E Eli m hat,scarf
-person F Faye f
-person G Gus m glasses
-silent V Vince m
-clue A offset F * 3
-clue A is row 2
-clue B dir G 1 1
-clue B is not beside 9
-clue C is not in D
-clue D is in C|D
-clue E dir D -1 -1
-clue E only on a
-clue F others m 1
+person C Carl m hat,glasses
+person D Dana f hat
+person E Eva f glasses
+person F Finn m
+person G Gus m glasses,scarf
+silent V Vanda f
+clue A offset C -1 *
+clue A is beside 5
+clue B is beside p
+clue C is in C|F
+clue D is in A|D
+clue E dir G 0 -1
+clue E is line row b
+clue F offset C * -1
 clue F is line row r
-clue G is line row i
-extra A is line col k
-extra B is in A|D
-extra C is row 5
-extra C is in A|B
-extra D is in B|C
-extra D is border
-extra F is in B|E
-extra G is in E
-extra G is line row z
-solution A=1:2:7 B=1:3:5 C=1:5:3 D=1:8:8 E=1:7:6 F=1:6:4 G=1:1:2 V=1:4:1
+clue G is not in G
+clue G is not in C
+clue * count 0 on n
+extra B is not border
+extra C is col 7
+extra C is beside n
+extra D is in B|D
+extra D is line row z
+extra E is in F|G
+extra F is in D|E
+extra G is line col d
+solution A=1:7:4 B=1:3:2 C=1:8:7 D=1:4:8 E=1:2:1 F=1:1:6 G=1:5:3 V=1:6:5
 ''',
   '''
 case cat-hard-050
@@ -14403,7 +14397,7 @@ kind e sit tree
 kind d sit sofa
 kind r sit rug
 kind k block kitchen worktop
-kind z block bathtub
+kind z sit bathtub
 kind b sit bed
 climb k
 grid Downstairs 4 4
@@ -14416,6 +14410,10 @@ E.. F.. F.. D..
 E.. F.. F.. D..
 Eb4 Fr. Dz3 D..
 Eb4 D.. Dz3 D..
+open Downstairs 2 3 N door
+open Downstairs 3 4 W door
+open Upstairs 2 1 E door
+open Upstairs 4 2 W door
 person A Anna f
 person B Bea f
 person C Carl m
@@ -14424,26 +14422,25 @@ person E Eva f
 person F Faye f
 person G Gina f
 silent V Vince m
-clue A is border
-clue B dir G 1 1
-clue B is row 3
-clue C is in B|C
-clue C is col 3
-clue D is not border
-clue E offset A * 2
+clue A only beside r
+clue B dir G 1 0
+clue C is front door
+clue D dir G 1 1
+clue E dir C -1 1
+clue E samepos D
 clue F is line row e
-clue G is in C|E
-extra A is line col r
-extra A is grid Downstairs
-extra B is in D|E
-extra C is in C|D
-extra D is in A|F
-extra D is in E|F
-extra E is line col e
-extra F is line col d
-extra G is grid Upstairs
-extra G is areacorner
-solution A=1:1:2 B=2:3:4 C=1:3:3 D=2:2:3 E=1:2:4 F=1:4:1 G=2:1:1 V=2:4:2
+clue G is in E
+extra A is in B|D
+extra B is row 3
+extra B is in C|F
+extra C is areacorner
+extra C is in C|E
+extra D is border
+extra D is in D|F
+extra E is in A|F
+extra F only on k
+extra G is line col b
+solution A=1:1:2 B=2:3:2 C=1:3:3 D=2:2:4 E=1:2:4 F=1:4:1 G=2:1:1 V=2:4:3
 ''',
   '''
 case cat-hard-062
@@ -15009,50 +15006,49 @@ solution A=1:3:2 B=1:4:8 C=1:6:7 D=1:2:5 E=1:5:1 V=1:1:6
 ''',
   '''
 case cat-hard-073
-title The Peculiar Fish in the Bathroom
+title The Peculiar Fish in the Garage
 setting home_cat
 area A Hall
-area B Bedroom
-area C Kitchen
-area D Garden
+area B Garden
+area C Living Room
+area D Bathroom
 area E Garage
-area F Bathroom
-kind p block plant
-kind b sit bed
-kind n block corner counter
-kind e sit tree
+area F Kitchen
+kind w block wardrobe
+kind h block hedge
+kind i sit long bench
+kind d sit sofa
+kind r sit rug
+kind z sit bathtub
 kind a sit car
-kind 8 block cardboard box
-kind 5 block crate
-kind z block bathtub
-climb n 8 5
+kind k block kitchen worktop
+climb w k
 grid Home 6 8
-C.. C.. C.. C.. D.. D.. E.. E..
-Cn2 Cn2 C.. C.. D.. De. E.. E..
-C.. Cn2 C.. E.. Ea3 E.. E.. E5.
-B.. B.. E.. E.. Ea3 E8. E.. E..
-Bb1 Bb1 F.. F.. F.. E.. E.. E..
-A.. Ap. Fz4 Fz4 F.. E.. E.. E..
-person A Anna f glasses
-person B Bea f hat
-person C Cora f scarf
-person D Dana f glasses
-person E Eli m hat
-silent V Viola f
-clue A dir D -1 0
-clue A others glasses 1
+A.. A.. Aw1 B.. D.. Dz5 Dz5 D..
+A.. A.. Aw1 Bi3 D.. D.. D.. Dr.
+A.. Bh2 B.. Bi3 B.. D.. D.. Ea6
+A.. Bh2 B.. Bi3 B.. B.. D.. Ea6
+B.. B.. F.. F.. F.. C.. Cd4 E..
+B.. B.. Fk7 Fk7 F.. Cr. Cd4 E..
+person A Anna f
+person B Bea f hat,glasses
+person C Carl m hat,glasses
+person D Dan m glasses
+person E Eva f glasses
+silent V Vera f
+clue A is col 6
 clue B is beside a
-clue C alonewith B
-clue C is line col 8
-clue D dir C 1 -1
-clue E is not border
-extra A is in F
-extra B is line col z
-extra C is in A|E
-extra D is in A|F
-extra D is line row z
-extra E is on n
-solution A=1:5:3 B=1:4:4 C=1:3:6 D=1:6:5 E=1:2:2 V=1:1:1
+clue C offset D 2 *
+clue C is on k
+clue D is line col w
+clue E is line row h
+clue E alone
+clue * count 0 on z
+extra A is in A|D
+extra A is line row w
+extra D is in B|D
+extra E is border
+solution A=1:2:6 B=1:5:8 C=1:6:4 D=1:4:3 E=1:3:1 V=1:1:5
 ''',
   '''
 case cat-hard-074
@@ -15574,61 +15570,65 @@ solution A=1:4:7 B=1:2:1 C=1:1:4 D=1:5:5 E=1:3:3 V=1:6:2
 case cat-hard-085
 title The Mysterious Toy Bird in the Living Room
 setting home_cat
-area A Hall
+area A Bathroom
 area B Living Room
-area C Garage
-area D Kitchen
-area E Garden
-area F Bathroom
-area G Bedroom
-kind o block bookcase
-kind g sit long sofa
+area C Kitchen
+area D Garden
+area E Bedroom
+area F Hall
+area G Garage
+kind z sit bathtub
 kind r sit rug
-kind a sit car
-kind 5 block crate
-kind n block corner counter
+kind d sit sofa
+kind k block kitchen worktop
 kind p block plant
-kind z block bathtub
 kind b sit bed
-climb o 5 n
+kind w block wardrobe
+kind a sit car
+climb k w
 grid Home 8 8
---- --- Bg2 B.. B.. Fz5 G.. G..
---- B.. Bg2 B.. B.. Fz5 Gb6 A..
-Ep. E.. Bg2 Br. B.. F.. Gb6 Ao1
-E.. C5. C.. B.. F.. F.. G.. Ao1
-C.. C.. C.. C.. C.. D.. Dn4 A..
-C5. C.. C.. C.. D.. D.. Dn4 Dn4
---- Ca3 Ca3 D.. D.. D.. D.. D..
---- --- C.. C.. D.. D.. D.. D..
-person A Anna f
+--- --- D.. D.. A.. Az1 A.. A..
+--- Dp. D.. A.. A.. Az1 A.. Ar.
+E.. E.. G.. Ga7 Ga7 A.. A.. A..
+E.. Eb5 G.. G.. G.. A.. A.. Ck3
+E.. Eb5 E.. Er. G.. Ck4 C.. Ck3
+E.. E.. E.. E.. C.. Ck4 C.. C..
+--- F.. Fw6 Fw6 F.. C.. C.. C..
+--- --- F.. B.. Bd2 Bd2 Br. B..
+open Home 2 3 S door
+open Home 3 6 W door
+open Home 6 3 S door
+open Home 7 6 W door
+open Home 6 5 W door
+open Home 8 7 N door
+person A Adam m
 person B Ben m
 person C Carl m
-person D Dan m
-person E Eva f
+person D Dana f
+person E Eli m
 person F Faye f
 person G Gus m
-silent V Vince m
-clue A is line col b
-clue B is in D|F
-clue C dir B 1 0
-clue C offset D * -1
-clue D is col 3
-clue E is border
-clue E is line row g
-clue F only on o
-clue G is line row n
-clue G with A
-clue * count 1 on 5
-extra A is in D
-extra A is line col n
-extra B is line row 5
-extra B is row 4
-extra C is in B|C
-extra D is in B|G
-extra D is not border
-extra E is in B|E
-extra G only beside n
-solution A=1:8:7 B=1:4:5 C=1:7:2 D=1:2:3 E=1:1:4 F=1:3:8 G=1:5:6 V=1:6:1
+silent V Val m
+clue A is in B|G
+clue A is front door
+clue B is not beside b
+clue C notwith A
+clue D only beside r
+clue E is in F|G
+clue F others m 2
+clue F is line col b
+clue G is beside d
+clue * count 1 on w
+extra A is in A|G
+extra B is in E|F
+extra B is in E
+extra C is line row b
+extra C is in C|E
+extra D is line col r
+extra D is in A|D
+extra E only on w
+extra F is beside b
+solution A=1:3:5 B=1:5:4 C=1:4:1 D=1:1:8 E=1:7:3 F=1:6:2 G=1:8:7 V=1:2:6
 ''',
   '''
 case cat-hard-086
@@ -16269,58 +16269,58 @@ solution A=1:3:7 B=1:5:1 C=1:6:8 D=1:1:3 E=1:4:5 F=1:7:6 G=1:8:4 V=1:2:2
 case cat-hard-097
 title The Precious Feather Toy in the Kitchen
 setting home_cat
-area A Garden
-area B Hall
-area C Kitchen
-area D Living Room
+area A Kitchen
+area B Garden
+area C Garage
+area D Bedroom
 area E Bathroom
-area F Garage
-area G Bedroom
-kind e sit tree
-kind w block wardrobe
+area F Hall
+area G Living Room
 kind k block kitchen worktop
-kind d sit sofa
-kind r sit rug
-kind z block bathtub
+kind p block plant
 kind a sit car
-kind 8 block cardboard box
-kind 9 block tool bench
 kind b sit bed
-kind c sit chair
-climb w k 8 9
+kind 3 sit cat bed
+kind z sit bathtub
+kind r sit rug
+kind v block vanity unit
+kind d sit sofa
+climb k v
 grid Home 8 8
---- F.. F.. F.. Ck2 C.. C.. C..
-F.. F.. F.. C.. Ck2 E.. E.. E..
-Fa5 F.. D.. D.. C.. Ez4 Ez4 Gc.
-Fa5 F96 D.. D.. G.. G.. G.. G..
-F.. F96 D.. Dd3 G.. G.. Gb7 Gc.
-F8. F.. Dr. Dd3 G.. G.. Gb7 G..
-F.. A.. Ae. G.. G.. G.. G.. B..
---- A.. A.. G.. G.. Bw1 Bw1 B..
-person A Anna f
-person B Ben m
+E.. E.. E.. E.. E.. E.. --- ---
+E.. Ez4 E.. E.. Er. E.. Ep. ---
+E.. Ez4 E.. E.. Ev5 F.. F.. F..
+E.. E.. E.. E.. Ev5 F.. F.. C..
+Gd6 Gr. D.. D.. Ep. F.. F.. Ca2
+Gd6 D3. D.. D.. D.. F.. Fp. Ca2
+G.. Db3 Db3 D.. A.. A.. Fp. C..
+Bp. B.. B.. B.. Ak1 Ak1 A.. ---
+person A Adam m
+person B Bea f
 person C Carl m
 person D Dana f
-person E Eva f
-person F Finn m
+person E Eli m
+person F Faye f
 person G Gina f
-silent V Vera f
-clue A is beside z
-clue A is areacorner
-clue B is corner
-clue C is on k
-clue D is line col 9
-clue E is in E|G
-clue F only on 8
-clue G is row 4
-clue * count 1 on d
-extra B is in A|B
-extra D is in F
-extra D only beside 9
-extra E is in D|G
-extra E is line col w
-extra G is in D|E
-solution A=1:2:6 B=1:8:8 C=1:1:5 D=1:3:2 E=1:7:7 F=1:6:1 G=1:4:3 V=1:5:4
+silent V Victor m
+clue A is line row r
+clue B only on 3
+clue C offset D 3 *
+clue D is line col d
+clue E is beside k
+clue E offset A 2 *
+clue F alone
+clue G offset A * 3
+clue G is line row k
+extra A is line row a
+extra A is areacorner
+extra C is in B|C
+extra C is in C
+extra D is in E
+extra E is row 7
+extra F is line row z
+extra F is line row v
+solution A=1:5:4 B=1:6:2 C=1:4:8 D=1:1:1 E=1:7:5 F=1:3:6 G=1:8:7 V=1:2:3
 ''',
   '''
 case cat-hard-098
@@ -16498,62 +16498,61 @@ solution A=1:2:7 B=1:3:2 C=1:5:8 D=1:1:6 E=1:6:5 F=1:4:1 G=1:7:3 V=1:8:4
 case cat-expert-001
 title The Smallest Mouse in the Living Room
 setting home_cat
-area A Hall
-area B Bedroom
-area C Bathroom
+area A Garden
+area B Garage
+area C Bedroom
 area D Kitchen
-area E Garden
-area F Living Room
-area G Garage
-kind r sit rug
-kind b sit bed
-kind 3 sit cat bed
-kind z block bathtub
-kind k block kitchen worktop
-kind x block food bowl
+area E Living Room
+area F Bathroom
+area G Hall
 kind p block plant
-kind f sit corner sofa
+kind m sit picnic blanket
 kind a sit car
-kind 5 block crate
-climb k 5
+kind b sit bed
+kind n block corner counter
+kind t block table
+kind c sit chair
+kind d sit sofa
+kind r sit rug
+kind 4 block scratching post
+kind z sit bathtub
+kind o block bookcase
+climb n t o
 grid Home 8 8
-B.. B.. B.. B.. B.. B.. F.. F..
-B3. Bb1 Bb1 B.. B.. F.. F.. Fr.
-B.. C.. C.. Bb2 Bb2 F.. F.. Ff5
-B.. C.. C.. Cz3 Cz3 F.. Ff5 Ff5
-D.. C.. Ar. G.. G.. G.. F.. F..
-Dx. A.. A.. A.. G5. Ga6 Ga6 G..
-D.. Dx. D.. D.. Dk4 Ep. E.. G..
-D.. D.. D.. D.. Dk4 E.. E.. G..
+A.. A.. Am1 Am1 E.. E.. B.. B..
+A.. A.. A.. A.. E4. E.. B.. B..
+Fz6 F.. Ap. A.. C.. E.. B.. Ba2
+Fz6 F.. C.. Cb3 Cb3 E.. G.. Ba2
+D.. C.. C.. C.. Er. Ed5 G.. G..
+D.. D.. E.. E.. E.. Ed5 Go7 G..
+D.. Dn4 D.. Dt. Dc. E.. Go7 G..
+D.. Dn4 Dn4 D.. D.. E.. E.. G..
 person A Anna f
-person B Ben m hat,glasses
-person C Cora f glasses
-person D Dana f hat
-person E Eva f hat
+person B Bea f
+person C Carl m hat,scarf
+person D Dan m glasses
+person E Eli m glasses,scarf
 person F Faye f hat
-person G Gina f scarf
-silent V Vicky f
-clue A is col 3
-clue A dist F 4
-clue B is in G
-clue B is line col f
-clue C only beside b
-clue D is row 5
-clue E is in E|G
-clue F is in B|D
-clue G is on f
-clue * more F D
-extra A is not sees x
-extra B is border
-extra C is line row 3
-extra D is in C|G
-extra D is not sees a
-extra E is in D|E
-extra E is sees p
-extra F is beside 3
-extra F is line col 3
-extra G is line row z
-solution A=1:3:3 B=1:7:8 C=1:2:4 D=1:5:2 E=1:8:6 F=1:1:1 G=1:4:7 V=1:6:5
+person G Gina f hat,scarf
+silent V Vanda f
+clue A is beside r
+clue B is on z
+clue C dist D 2
+clue D others any 2
+clue D is line row d
+clue E is in B|C
+clue F others f 0
+clue G is line row z
+clue G is in A|G
+clue * group glasses not border
+extra C is not sees o
+extra C is in B|D
+extra D is not sees r
+extra E is in B|E
+extra E is line row 4
+extra F is sees n
+extra F is areacorner
+solution A=1:5:6 B=1:4:1 C=1:7:3 D=1:6:2 E=1:2:7 F=1:8:5 G=1:3:4 V=1:1:8
 ''',
   '''
 case cat-expert-002
@@ -17238,72 +17237,68 @@ solution A=1:8:8 B=1:6:1 C=1:5:2 D=1:3:4 E=1:1:5 F=1:2:6 G=1:4:3 V=1:7:7
 case cat-expert-013
 title The Beloved Fish in the Bathroom
 setting home_cat
-area A Garage
-area B Living Room
-area C Kitchen
-area D Hall
+area A Living Room
+area B Garden
+area C Hall
+area D Garage
 area E Bedroom
 area F Bathroom
-area G Garden
-kind a sit car
-kind 5 block crate
+area G Kitchen
 kind d sit sofa
 kind r sit rug
-kind k block kitchen worktop
-kind w block wardrobe
-kind b sit bed
-kind z block bathtub
-kind h block hedge
+kind p block plant
 kind t block table
 kind c sit chair
-climb 5 k w t
+kind 8 block cardboard box
+kind a sit car
+kind b sit bed
+kind z sit bathtub
+kind k block kitchen worktop
+climb t 8 k
 grid Home 8 8
-F.. F.. F.. F.. F.. G.. G.. G..
-Fz6 Fz6 G.. G.. G.. Gc. Gt. G..
-A5. A.. A.. G.. G.. G.. G.. D..
-A.. A.. A.. G.. Gh7 Gh7 Dw4 Dw4
-A.. A.. A.. E.. E.. Gt. Gc. D..
-Aa1 A.. A.. Eb5 Eb5 E.. B.. B..
-Aa1 A5. C.. C.. E.. E.. B.. Bd2
-A.. C.. Ck3 Ck3 E.. E.. Br. Bd2
-open Home 4 7 S door
-open Home 5 3 E door
-open Home 6 3 S door
-open Home 6 7 N door
-open Home 6 8 N door
-open Home 7 4 E door
-open Home 8 4 S window
-open Home 8 6 S window
-person A Adam m hat
-person B Bea f
-person C Carl m
-person D Dana f hat,scarf
-person E Eli m hat
-person F Faye f
-person G Gus m hat
-silent V Viola f
-clue A dir E 1 0
-clue A is line col d
-clue B is in D|E
-clue B is not sees b
-clue C with B
-clue D is line row c
-clue E dir G -1 1
-clue F offset D 1 *
-clue G is in B|C
-clue G is front window
-clue * count 1 on a
-extra A is in D|G
-extra B is line row 5
-extra C is not sees a
-extra C is sees b
-extra D is line row t
-extra D is in E|G
-extra E is not sees c
-extra E is in G
-extra F is in A|B
-extra F is in A|G
-solution A=1:4:8 B=1:7:6 C=1:5:5 D=1:2:3 E=1:1:7 F=1:3:2 G=1:8:4 V=1:6:1
+Eb3 E.. E.. G.. D.. D.. D.. D..
+Eb3 E.. Er. G.. D.. D.. D.. Da2
+E.. E.. E.. Gk5 G.. D.. D.. Da2
+A.. A.. E.. Gk5 F.. Fz4 Fz4 F..
+Ad1 A.. E.. G.. C.. F.. F.. Bt.
+Ad1 A.. E.. C.. C.. B.. B.. Bc.
+Ar. A.. E.. E.. C8. Bp. B.. B..
+E.. E.. E.. Er. C.. B.. B.. Bp.
+open Home 3 7 S door
+open Home 4 5 N door
+open Home 5 5 W door
+open Home 6 4 S door
+open Home 1 5 N window
+open Home 5 1 W window
+person A Adam m
+person B Bea f hat,scarf
+person C Carl m hat
+person D Dan m
+person E Eli m scarf
+person F Finn m
+person G Gina f
+silent V Vlad m
+clue A is sees b
+clue B dist E 3
+clue C others any 3
+clue D is beside r
+clue E is line row t
+clue F is line col r
+clue F is line row b
+clue G is in F
+clue * count 1 on z
+extra A is areacorner
+extra B is line row d
+extra B is in B|D
+extra C is on r
+extra C is not sees d
+extra D is line row r
+extra D is in E|F
+extra E is not sees r
+extra E is in C|F
+extra F is row 1
+extra G is on z
+solution A=1:3:1 B=1:6:7 C=1:8:4 D=1:2:2 E=1:5:5 F=1:1:3 G=1:4:6 V=1:7:8
 ''',
   '''
 case cat-expert-014
@@ -17990,69 +17985,59 @@ solution A=1:6:7 B=1:1:8 C=1:4:4 D=1:7:1 E=1:8:3 F=1:2:5 G=1:3:6 V=1:5:2
 case cat-expert-025
 title The Favourite Toy Bird in the Bedroom
 setting home_cat
-area A Living Room
-area B Kitchen
-area C Garage
-area D Bathroom
+area A Bathroom
+area B Garden
+area C Kitchen
+area D Garage
 area E Bedroom
-area F Garden
+area F Living Room
 area G Hall
-kind d sit sofa
-kind r sit rug
-kind n block corner counter
+kind z sit bathtub
+kind e sit tree
+kind k block kitchen worktop
 kind a sit car
-kind 8 block cardboard box
-kind z block bathtub
-kind p block plant
+kind 6 sit cat tree
 kind b sit bed
+kind c sit chair
+kind g sit long sofa
+kind r sit rug
 kind w block wardrobe
-climb n 8 w
+climb k w
 grid Home 8 8
-Fp. D.. D.. Dp. D.. D.. B.. B..
-F.. D.. Dz4 Dz4 D.. Bn2 Bn2 B..
-F.. E.. E.. Ar. A.. Bn2 B.. B..
-G.. E.. Eb5 Ad1 Ad1 C.. C.. B..
-G.. E.. Eb5 A.. C.. C.. Ca3 Ca3
-G.. G.. G.. A.. C.. C8. C.. C..
-Gw6 Gw6 G.. C.. C.. C.. C.. C..
-G.. G.. G.. C.. C.. C.. C.. C8.
-open Home 2 2 W door
-open Home 2 3 S door
-open Home 3 1 S door
-open Home 3 2 W door
-open Home 3 4 N door
-open Home 3 5 E door
-open Home 5 4 E door
-open Home 6 4 W door
-open Home 8 8 S window
-person A Adam m glasses
-person B Bea f
-person C Carl m
-person D Dana f
-person E Eli m hat
-person F Finn m hat
-person G Gus m glasses,scarf
+D.. D.. D.. D.. D.. F.. Fr. F..
+D.. D64 D.. D.. D.. Fg6 Fg6 Fg6
+D.. D64 D.. D.. F.. F.. F.. F..
+Da3 Da3 A.. A.. A.. G.. G.. G..
+A.. Az1 Az1 A.. G.. Gw7 G.. C..
+A.. E.. E.. E.. G.. Gw7 Ck2 Ck2
+E.. E.. E.. E.. G.. G.. C.. B..
+Ec. E.. E.. E.. Eb5 Eb5 B.. Be.
+person A Anna f glasses
+person B Ben m
+person C Cora f scarf
+person D Dan m glasses
+person E Eva f hat
+person F Faye f glasses
+person G Gina f glasses
 silent V Viola f
-clue A offset D * 2
-clue B notwith F
-clue C is in F|G
-clue D is line col r
-clue D others m 2
-clue E is beside a
-clue F is in A|F
-clue G is sees w
-clue G is col 3
-extra A is not sees p
-extra A is beside 8
-extra B is in A|B
-extra B is not sees r
-extra C is in F
-extra D is areacorner
-extra E is line col a
-extra E is not border
-extra F is sees d
-extra F is sees n
-solution A=1:5:6 B=1:1:8 C=1:2:1 D=1:8:4 E=1:4:7 F=1:3:5 G=1:7:3 V=1:6:2
+clue A dist B 4
+clue A alonewith F
+clue B is on b
+clue C is line row r
+clue D alonewith B
+clue D is line col z
+clue E others f 0
+clue F dir E -1 1
+clue G only beside a
+clue * count 1 on w
+extra A is in D|G
+extra C is in A|F
+extra D is not sees b
+extra E is not sees e
+extra E is line row k
+extra F is in A|G
+extra F is not sees z
+solution A=1:5:6 B=1:8:5 C=1:1:8 D=1:7:3 E=1:6:1 F=1:4:7 G=1:3:2 V=1:2:4
 ''',
   '''
 case cat-expert-026
@@ -18761,76 +18746,70 @@ solution A=1:3:2 B=1:7:6 C=1:2:9 D=1:1:3 E=1:4:1 F=1:8:4 G=1:9:7 H=1:6:5 V=1:5:8
 ''',
   '''
 case cat-expert-037
-title The Special Feather Toy in the Garden
+title The Special Feather Toy in the Garage
 setting home_cat
-area A Garage
-area B Bedroom
-area C Kitchen
-area D Bathroom
-area E Living Room
-area F Garden
-area G Hall
-kind a sit car
-kind b sit bed
-kind c sit chair
-kind n block corner counter
-kind t block table
-kind z block bathtub
+area A Garden
+area B Bathroom
+area C Living Room
+area D Kitchen
+area E Hall
+area F Bedroom
+area G Garage
+kind h block hedge
+kind z sit bathtub
 kind r sit rug
 kind d sit sofa
-kind p block plant
+kind k block kitchen worktop
+kind w block wardrobe
+kind b sit bed
+kind o block bookcase
+kind a sit car
 kind 8 block cardboard box
-climb n t 8
+climb k w o 8
 grid Home 9 9
-C.. Cc. Ct. C.. D.. D.. D.. D.. D..
-C.. C.. C.. C.. D.. D.. D.. Dr. D..
-C.. C.. C.. C.. D.. D.. A.. D.. Dr.
-C.. Cn4 Cn4 Aa1 Aa1 A.. A.. D.. Dz5
-C.. Cn4 E.. E.. A.. F.. F.. F.. Dz5
-C.. E.. E.. E.. B.. Bb3 F.. F.. Fp.
-C.. Er. E.. E.. B.. Bb3 B.. B.. B..
-Ed6 Ed6 G.. G8. G.. B.. B.. B.. Bc.
-G.. G.. G8. G.. G.. B.. Bb2 Bb2 B..
-open Home 4 7 E door
-open Home 7 1 E door
-open Home 5 5 E door
-open Home 6 6 E door
-open Home 8 2 E door
-open Home 3 1 W window
-open Home 9 9 E window
-open Home 9 1 S window
-person A Anna f glasses
-person B Ben m hat,scarf
-person C Cora f glasses
+G.. G.. G8. G.. G8. Ah1 A.. A.. E..
+G.. G.. G.. G.. G.. Ah1 A.. Ew5 E..
+G.. G.. Ga8 Ga8 G.. A.. F.. Ew5 E..
+B.. B.. B.. B.. G.. Fr. F.. F.. Fr.
+Br. B.. B.. B.. D.. D.. F.. F.. F..
+B.. Bz2 Bz2 B.. Dk4 Dk4 Fb6 Fb6 F..
+B.. B.. B.. B.. D.. F.. F.. F.. F..
+Cr. Cd3 B.. B.. F.. F.. F.. F.. Fo7
+C.. Cd3 B.. Br. F.. F.. F.. F.. Fo7
+open Home 1 8 S door
+open Home 3 8 W door
+open Home 8 4 E door
+person A Adam m
+person B Bea f hat
+person C Carl m hat,glasses
 person D Dan m
-person E Eli m
-person F Finn m hat,scarf
-person G Gus m glasses
-person H Hugo m
-silent V Victor m
-clue A others scarf 1
-clue A is sees n
-clue B notwith G
-clue C is corner
-clue D dir G 1 -1
-clue E is not on r
-clue E is in D|G
-clue E is not sees r
-clue F offset A * 1
-clue F is sees r
-clue G is in A
-clue H only on n
-clue * count 1 on a
-extra A is not sees c
-extra B is in C
-extra B is not sees t
-extra C is row 9
-extra D is in A|F
-extra D is not sees p
-extra F is in E|F
-extra G is not sees z
-extra H is line col c
-solution A=1:2:3 B=1:6:1 C=1:9:9 D=1:4:5 E=1:1:6 F=1:7:4 G=1:3:7 H=1:5:2 V=1:8:8
+person E Eli m hat
+person F Finn m glasses,scarf
+person G Gus m
+person H Hugo m glasses
+silent V Vince m
+clue A dist E 2
+clue B is beside r
+clue C is in B
+clue C is on r
+clue D only beside w
+clue E offset H * -3
+clue E is in C
+clue F is in A|D
+clue G is in A|E
+clue G is sees w
+clue H is in F|G
+extra A is in B|E
+extra A is not sees o
+extra B is not sees d
+extra B is in B|C
+extra E is sees r
+extra F is sees k
+extra F is row 5
+extra G is line row h
+extra H is row 4
+extra H is line col k
+solution A=1:7:3 B=1:6:1 C=1:9:4 D=1:3:9 E=1:8:2 F=1:5:6 G=1:1:8 H=1:4:5 V=1:2:7
 ''',
   '''
 case cat-expert-038
@@ -19576,76 +19555,66 @@ solution A=1:9:3 B=1:7:6 C=1:5:8 D=1:8:5 E=1:2:9 F=1:4:4 G=1:6:1 H=1:3:2 V=1:1:7
 ''',
   '''
 case cat-expert-049
-title The Magic Sardine Tin in the Living Room
+title The Lost Sardine Tin in the Garage
 setting home_cat
-area A Garden
-area B Hall
-area C Kitchen
-area D Bathroom
-area E Living Room
+area A Living Room
+area B Garden
+area C Bathroom
+area D Bedroom
+area E Kitchen
 area F Garage
-area G Bedroom
-kind p block plant
-kind o block bookcase
-kind i sit long bench
-kind k block kitchen worktop
-kind z block bathtub
-kind r sit rug
-kind v block vanity unit
+area G Hall
 kind f sit corner sofa
-kind a sit car
-kind 5 block crate
+kind r sit rug
+kind p block plant
+kind m sit picnic blanket
+kind h block hedge
+kind z sit bathtub
 kind b sit bed
-climb o k v 5
+kind 3 sit cat bed
+kind k block kitchen worktop
+kind a sit car
+climb k
 grid Home 9 9
-E.. E.. E.. E.. E.. E.. Ef7 Ef7 G..
-D.. Dz5 D.. D.. E.. Er. Ef7 Gb9 Gb9
-Dr. Dz5 D.. D.. E.. D.. G.. G.. G..
-B.. D.. Dv6 D.. Dr. D.. D.. G.. G..
-B.. B.. Dv6 B.. D.. D.. F.. G.. Gr.
-B.. B.. Bi2 Bi2 Bi2 B.. F.. F.. F5.
-Ck4 C.. A.. B.. B.. B.. B.. F.. F..
-Ck4 A.. A.. B.. B.. B.. Bo1 F.. Fa8
-C.. A.. Ap. Bo3 Bo3 B.. Bo1 F.. Fa8
-open Home 1 8 S door
-open Home 3 6 E door
-open Home 6 6 N door
-open Home 2 1 W window
-open Home 5 1 W window
-person A Adam m
-person B Bea f glasses
-person C Cora f hat,glasses
-person D Dana f hat
+B.. Bp. B.. B.. Gp. G.. G.. Fa8 F..
+Bh3 Bh3 B.. B.. A.. C.. C.. Fa8 F..
+Bp. B.. B.. B.. A.. C.. C.. Cz4 Cz4
+Bm2 B.. A.. B.. Af1 A.. A.. A.. C..
+Bm2 B.. A.. A.. Af1 Af1 A.. C.. C..
+B.. Ar. A.. A.. Ar. A.. A.. D3. C..
+E.. D.. D.. D.. A.. A.. A.. D.. Db5
+E.. Ek7 D.. D.. D.. A.. D.. D.. Db5
+E.. Ek7 D.. D.. Db6 Db6 D.. D.. D3.
+person A Adam m glasses
+person B Bea f
+person C Cora f hat
+person D Dan m
 person E Eva f
-person F Finn m scarf
-person G Gina f hat,glasses,scarf
-person H Hugo m
-silent V Viola f
-clue A is line row i
-clue B offset G -3 *
+person F Faye f
+person G Gus m hat
+person H Hana f hat,glasses
+silent V Vlad m
+clue A is beside a
+clue A is line row h
 clue B is col 7
-clue B alone
-clue C is not on b
-clue D is sees 5
-clue E is in A|F
-clue E with H
-clue E is line row p
-clue F notwith B
-clue G diag F
-clue H dist G 5
-extra A is in A|B
-extra A is not border
-extra C is not sees a
-extra C is line col b
-extra D is line col 5
-extra D is line row k
-extra F is in B|G
-extra F is beside i
-extra G is not sees k
-extra G is not sees p
-extra H is not sees z
-extra H is not sees o
-solution A=1:6:6 B=1:1:7 C=1:3:8 D=1:8:9 E=1:9:2 F=1:5:4 G=1:4:5 H=1:7:3 V=1:2:1
+clue C is in B|E
+clue D is row 6
+clue D others hat 1
+clue E with B
+clue F dist H 5
+clue G is beside m
+clue G is areacorner
+clue H is on b
+extra B is sees f
+extra C is not sees m
+extra C is in E|F
+extra D is in B|D
+extra E is in A
+extra E is beside f
+extra F is not sees 3
+extra F is not sees f
+extra H is line row 3
+solution A=1:2:9 B=1:4:7 C=1:8:1 D=1:6:8 E=1:3:5 F=1:7:3 G=1:5:2 H=1:9:6 V=1:1:4
 ''',
   '''
 case cat-expert-050
@@ -19851,7 +19820,7 @@ solution A=1:7:5 B=1:1:8 C=1:5:9 D=1:6:7 E=1:2:6 F=1:9:2 G=1:3:1 H=1:4:4 V=1:8:3
 ''',
   '''
 case cat-expert-053
-title The Unlucky Fish in the Yard
+title The Unlucky Fish in the Hall
 setting school
 area A Library
 area B Canteen
@@ -20315,55 +20284,55 @@ solution A=1:3:6 B=1:7:3 C=1:1:5 D=1:5:4 E=1:6:1 F=1:2:7 V=1:4:2
 ''',
   '''
 case cat-expert-061
-title The Old Mouse in the Garage
+title The Old Mouse in the Garden
 setting home_cat
 rule liar
-area A Garage
-area B Living Room
-area C Kitchen
-area D Bedroom
-area E Garden
+area A Hall
+area B Bedroom
+area C Garage
+area D Garden
+area E Living Room
 area F Bathroom
-kind a sit car
-kind d sit sofa
-kind r sit rug
-kind k block kitchen worktop
+kind o block bookcase
 kind b sit bed
-kind e sit tree
-kind z block bathtub
-kind p block plant
-climb k
+kind a sit car
+kind h block hedge
+kind g sit long sofa
+kind r sit rug
+kind z sit bathtub
+climb o
 grid Home 7 7
-A.. A.. A.. E.. C.. C.. C..
-Aa1 Aa1 A.. Ee. C.. B.. B..
-A.. Dr. D.. Ck3 Ck3 B.. Br.
-A.. D.. Dr. D.. F.. B.. Bd2
-A.. D.. D.. F.. F.. Fp. Bd2
-D.. D.. Db4 Db4 F.. F.. F..
-D.. D.. D.. D.. Fz5 Fz5 F..
-open Home 3 4 W door
-open Home 3 5 S door
-open Home 4 6 W door
-open Home 1 6 N window
-open Home 7 7 S window
+E.. E.. E.. E.. E.. A.. A..
+E.. Eg6 E.. E.. E.. A.. A..
+Er. Eg6 F.. Fz7 Fz7 F.. Ao2
+E.. Eg6 D.. F.. C.. C.. Ao2
+B.. Dh5 Dh5 Ca4 Ca4 A.. A..
+B.. B.. D.. D.. A.. A.. A..
+Bb3 Bb3 D.. D.. D.. Ao1 Ao1
+open Home 2 6 W door
+open Home 4 3 N door
+open Home 5 6 N door
+open Home 1 1 N window
+open Home 2 7 E window
+open Home 7 2 S window
 person A Adam m
-person B Bea f
+person B Ben m
 person C Cora f
 person D Dan m
 person E Eva f
-person F Faye f
-silent V Vera f
-clue A is not beside a
-clue A alonewith C
-clue B is on b
-clue B is areacorner
-clue C dir B -1 0
-clue D is in C
-clue D is line row e
-clue D is sees r
-clue E only beside p
-clue F only beside b
-solution A=1:4:1 B=1:6:4 C=1:1:2 D=1:2:7 E=1:5:5 F=1:7:3 V=1:3:6
+person F Finn m
+silent V Victor m
+clue A is beside o
+clue B is not sees g
+clue C only beside b
+clue C is line col r
+clue D only on o
+clue E is in B
+clue E is beside z
+clue E is line col z
+clue F dir D -1 0
+clue * more A E
+solution A=1:2:7 B=1:5:5 C=1:6:1 D=1:7:6 E=1:4:4 F=1:1:2 V=1:3:3
 ''',
   '''
 case cat-expert-062
@@ -20926,50 +20895,55 @@ solution A=1:6:3 B=1:7:7 C=1:2:2 D=1:3:4 E=1:5:5 F=1:1:6 V=1:4:1
 ''',
   '''
 case cat-expert-073
-title The Magic Fish in the Bathroom
+title The Magic Fish in the Bedroom
 setting home_cat
 rule liar
-area A Garden
-area B Garage
+area A Hall
+area B Garden
 area C Kitchen
-area D Bathroom
-area E Living Room
-area F Hall
+area D Garage
+area E Bathroom
+area F Bedroom
+kind o block bookcase
 kind e sit tree
+kind k block kitchen worktop
+kind t block table
+kind c sit chair
 kind a sit car
-kind n block corner counter
-kind x block food bowl
-kind z block bathtub
-kind r sit rug
-kind d sit sofa
-kind w block wardrobe
-climb n w
+kind z sit bathtub
+kind p block plant
+kind b sit bed
+climb o k t
 grid Home 7 7
-F.. Fw5 Fw5 F.. F.. Cx. C..
-F.. F.. F.. B.. C.. C.. C..
-E.. Ba1 Ba1 B.. C.. C.. Cn2
-E.. D.. B.. B.. C.. Cn2 Cn2
-Ed4 Dr. D.. Dz3 D.. D.. D..
-Ed4 Er. D.. Dz3 D.. D.. D..
-A.. Ae. D.. D.. D.. Dr. D..
+Cc. E.. Ez4 Ez4 E.. E.. E..
+Ct. Ep. E.. E.. Ep. E.. E..
+Ck2 Ck2 C.. E.. C.. C.. Fb5
+C.. C.. C.. C.. C.. F.. Fb5
+C.. Ao1 C.. C.. C.. F.. Da3
+A.. Ao1 C.. B.. C.. C.. Da3
+A.. A.. C.. Be. D.. D.. D..
+open Home 2 7 S door
+open Home 5 7 W door
+open Home 7 4 W door
+open Home 6 6 E door
+open Home 3 1 W window
+open Home 5 7 E window
 person A Anna f
 person B Bea f
 person C Carl m
 person D Dana f
 person E Eli m
-person F Faye f
-silent V Vanda f
-clue A is col 6
-clue A only on n
-clue B dist C 7
-clue C is on w
-clue C is line col r
-clue D only on a
-clue E is row 5
-clue F others m 1
-clue F is not beside z
-clue * count 1 on e
-solution A=1:4:6 B=1:1:1 C=1:7:2 D=1:3:3 E=1:5:5 F=1:6:7 V=1:2:4
+person F Finn m
+silent V Vicky f
+clue A is on b
+clue A offset E * -2
+clue B dir F -1 0
+clue B is areacorner
+clue C is sees a
+clue D is not border
+clue E only on b
+clue F alonewith B C
+solution A=1:7:5 B=1:3:3 C=1:6:6 D=1:2:4 E=1:4:7 F=1:5:1 V=1:1:2
 ''',
   '''
 case cat-expert-074
@@ -21608,7 +21582,7 @@ kind h block hedge
 kind b sit bed
 kind 3 sit cat bed
 kind r sit rug
-kind z block bathtub
+kind z sit bathtub
 kind a sit car
 kind k block kitchen worktop
 kind x block food bowl
@@ -21636,24 +21610,26 @@ person E Eli m
 person F Finn m
 person G Gus m
 silent V Viola f
-clue A is in A|B
-clue B is on a
-clue C is col 3
-clue D is sees z
-clue E only on f
-clue F dist G 3
-clue F others m 0
-clue G dir F -1 0
-extra A is in B|E
+clue A is not in A
+clue B is not on f
+clue C alonewith A
+clue C only on b
+clue D dist G 8
+clue D is beside z
+clue E is in C|G
+clue E is not sees r
+clue F is in A|C
+clue G is line col r
+clue G is in D|F
+clue * count 1 on a
+extra A is not sees f
 extra A is sees 3
-extra C is not sees 3
-extra C is not sees r
-extra D is in B|D
-extra D is beside z
-extra E is areacorner
-extra F is not sees f
-extra G is in B|F
-extra G is line row x
+extra B is not border
+extra B is row 5
+extra E is line row k
+extra F is in C|F
+extra F is not sees z
+extra G is not sees 3
 solution A=1:6:4 B=1:5:2 C=1:8:3 D=1:7:8 E=1:3:1 F=1:4:6 G=1:2:5 V=1:1:7
 ''',
   '''
@@ -22361,43 +22337,43 @@ solution A=1:6:8 B=1:7:3 C=1:3:7 D=1:4:2 E=1:8:6 F=1:2:1 G=1:1:4 V=1:5:5
 ''',
   '''
 case cat-expert-097
-title The Vanishing Feather Toy in the Garage
+title The Vanishing Feather Toy in the Garden
 setting home_cat
 rule notouch
-area A Kitchen
-area B Hall
-area C Bathroom
-area D Living Room
-area E Garage
-area F Bedroom
-area G Garden
-kind n block corner counter
-kind w block wardrobe
-kind z block bathtub
+area A Living Room
+area B Bathroom
+area C Bedroom
+area D Garden
+area E Hall
+area F Kitchen
+area G Garage
 kind d sit sofa
 kind r sit rug
-kind a sit car
-kind b sit bed
-kind 3 sit cat bed
-kind c sit chair
+kind z sit bathtub
 kind p block plant
-climb n w
+kind b sit bed
+kind c sit chair
+kind 2 block flower bed
+kind w block wardrobe
+kind k block kitchen worktop
+kind a sit car
+climb w k
 grid Home 8 8
-E.. E.. Ea5 Ea5 G.. G.. C.. Cz3
-E.. F.. F.. E.. G.. G.. G.. Cz3
-Fb6 Fb6 Fc. F.. G.. G.. C.. C..
-F.. F.. F3. F.. Gp. Gp. Dd4 C..
-F.. F.. F.. F.. D.. Dr. Dd4 D..
-F.. F.. F.. An1 A.. B.. B.. B..
-F.. F.. F.. An1 An1 B.. B.. B..
-A.. A.. A.. A.. B.. Bw2 Bw2 B..
-open Home 4 4 E door
-open Home 5 5 W door
-open Home 8 3 N door
-open Home 6 5 E door
-open Home 1 2 N window
+F.. F.. Fk6 Fk6 A.. Ad1 Ad1 Ar.
+G.. F.. Bp. B.. B.. Bp. B.. A..
+G.. Ga7 B.. B.. Bz2 Bz2 B.. A..
+G.. Ga7 Br. C.. B.. Cc. Cc. A..
+B.. B.. B.. C.. C.. C.. Cb3 Cb3
+B.. Br. C.. C.. C.. D.. D.. D..
+E.. E.. E.. E.. D.. D24 D.. D..
+E.. E.. Ew5 Ew5 E.. D24 D24 D..
+open Home 1 1 S door
+open Home 1 6 S door
+open Home 1 5 W door
+open Home 3 6 S door
+open Home 6 5 S door
+open Home 7 5 W door
 open Home 5 8 E window
-open Home 6 8 E window
 person A Adam m
 person B Ben m
 person C Carl m
@@ -22406,22 +22382,26 @@ person E Eva f
 person F Faye f
 person G Gina f
 silent V Viola f
-clue A is line col c
-clue B only beside a
-clue C alone
-clue D is beside n
-clue E is in B|G
-clue E is line col d
-clue F is sees b
-clue F is row 4
-clue G only beside w
-extra A is in E|F
-extra A is sees 3
-extra C is not sees c
-extra C is areacorner
-extra E is not sees w
-extra G is not border
-solution A=1:6:3 B=1:1:2 C=1:5:8 D=1:8:4 E=1:2:7 F=1:4:1 G=1:7:6 V=1:3:5
+clue A is sees z
+clue B is in A
+clue C dist E 7
+clue D only beside r
+clue E is not sees 2
+clue F is beside z
+clue G is sees d
+extra A is line row a
+extra A is line row r
+extra B is not sees k
+extra B is not sees d
+extra C is not sees b
+extra C is not sees w
+extra D is in B|D
+extra D is not sees p
+extra E is in C|E
+extra E is in E
+extra F is line col z
+extra G is in F|G
+solution A=1:4:6 B=1:3:8 C=1:7:7 D=1:5:2 E=1:8:1 F=1:2:5 G=1:1:3 V=1:6:4
 ''',
   '''
 case cat-expert-098
@@ -22609,79 +22589,73 @@ case cat-huge-001
 title The Mysterious Mouse in the Garden
 setting home_cat
 area A Hall
-area B Bedroom
-area C Living Room
-area D Garden
-area E Garage
-area F Bathroom
-area G Kitchen
+area B Living Room
+area C Bedroom
+area D Bathroom
+area E Garden
+area F Kitchen
+area G Garage
 kind o block bookcase
-kind q block bookshelf
-kind b sit bed
+kind d sit sofa
 kind r sit rug
-kind g sit long sofa
-kind e sit tree
-kind a sit car
-kind z block bathtub
-kind v block vanity unit
-kind p block plant
-kind n block corner counter
+kind b sit bed
+kind 3 sit cat bed
 kind c sit chair
-climb o q v n
+kind z sit bathtub
+kind h block hedge
+kind k block kitchen worktop
+kind x block food bowl
+kind a sit car
+kind 5 block crate
+climb o k 5
 grid Home 10 10
-Fv6 Fv6 F.. F.. F.. G.. Gc. G.. G.. G..
-Fz5 Fz5 F.. F.. F.. F.. G.. G.. G.. G..
-Fr. F.. F.. F.. F.. F.. F.. G.. Gn8 G..
-Fv7 Fv7 Fp. F.. G.. G.. Gc. Gn8 Gn8 G..
-Fp. F.. F.. B.. C.. C.. C.. C.. G.. Ea4
-F.. F.. B.. Bb2 C.. C.. C.. E.. E.. Ea4
-A.. A.. A.. Bb2 C.. Cg3 Cg3 Cg3 E.. E..
-A.. A.. Aq. B.. Br. C.. Cr. C.. E.. E..
-Aq. Ao1 Ao1 A.. B.. B.. C.. C.. De. D..
-A.. A.. A.. A.. B.. C.. C.. C.. D.. D..
-open Home 1 5 E door
-open Home 6 4 E door
-open Home 5 5 N door
-open Home 5 8 S door
-open Home 6 9 N door
-person A Anna f hat,glasses
+B.. Bd2 Bd2 A.. A.. A.. G.. G.. D.. D..
+E.. Br. B.. A.. A.. A.. G.. G.. D.. D..
+Eh6 B.. Ao1 Ao1 G.. G.. G.. G5. D.. D..
+Eh6 E.. G.. G.. G.. G.. G.. G5. D.. Dz5
+Fk7 E.. F.. F.. G.. Ga8 Ga8 C.. Dr. Dz5
+Fk7 F.. F.. F.. F.. C.. C.. C.. C.. C..
+F.. F.. F.. F.. Fx. Fx. C.. C.. C.. Cr.
+F.. F.. F.. F.. C.. C.. C.. C.. C.. C..
+F.. F.. C.. C.. C.. C3. Cc. C.. C.. C..
+F.. F.. C.. Cc. Cb3 Cb3 Cr. Cb4 Cb4 C3.
+person A Adam m hat
 person B Ben m hat,glasses
-person C Cora f hat,glasses
+person C Carl m hat,glasses,scarf
 person D Dana f
-person E Eli m
-person F Faye f hat
-person G Gus m
-person H Hugo m glasses,scarf
-person I Ivan m hat
-silent V Victor m
-clue A is sees c
-clue B dir H -1 -1
-clue B with H
-clue B is line row r
-clue C notwith I
-clue C is line col g
-clue D only beside q
-clue E is row 3
-clue E with C
-clue F others glasses 1
-clue F is on v
+person E Eva f
+person F Faye f scarf
+person G Gina f
+person H Hugo m hat
+person I Ida f
+silent V Vicky f
+clue A is in G
+clue A is line col 3
+clue B is on a
+clue C is in C|D
+clue D only on b
+clue E is in D|F
+clue F is line row k
 clue G is in B
-clue H is beside r
-clue I is line col n
-clue * more F B
-extra A is front door
-extra A is border
-extra C is not sees v
-extra D is line col o
-extra E is sees n
-extra F is beside p
-extra G is col 4
-extra G is not sees r
-extra H is not border
-extra H is in C
-extra I is in E|G
-extra I is in A|E
-solution A=1:1:5 B=1:8:6 C=1:2:8 D=1:7:3 E=1:3:10 F=1:4:1 G=1:5:4 H=1:9:7 I=1:6:9 V=1:10:2
+clue G is not beside r
+clue H alone
+clue H is in E|G
+clue I dist C 4
+clue I offset D * -1
+clue I is line row x
+clue * group m not border
+extra A is sees a
+extra C is not sees z
+extra C is in C|G
+extra D is sees 3
+extra D only beside 3
+extra E is in D|G
+extra E is not sees r
+extra F is in A|F
+extra F is sees k
+extra G is row 1
+extra H is beside h
+solution A=1:3:6 B=1:5:7 C=1:8:5 D=1:10:9 E=1:2:10 F=1:6:4 G=1:1:3 H=1:4:2 I=1:7:8 V=1:9:1
 ''',
   '''
 case cat-huge-002
@@ -23266,7 +23240,7 @@ solution A=1:4:10 B=1:7:4 C=1:9:9 D=1:1:1 E=1:5:2 F=1:2:8 G=1:10:5 H=1:3:3 I=1:6
 ''',
   '''
 case cat-huge-010
-title The Unlucky Sock in the Cellar
+title The Unlucky Sock in the Bedroom
 setting flats
 area A Living Room
 area B Bedroom
@@ -23336,7 +23310,7 @@ solution A=1:5:6 B=1:3:3 C=1:1:2 D=1:8:10 E=1:10:4 F=1:6:7 G=1:7:5 H=1:4:8 I=1:9
 ''',
   '''
 case cat-huge-011
-title The Peculiar Mouse in the Kitchen
+title The Peculiar Mouse in the Hall
 setting catcafe
 area A Play Room
 area B Reading Nook
@@ -23488,7 +23462,7 @@ solution A=1:2:4 B=1:8:8 C=1:6:2 D=1:7:7 E=1:10:6 F=1:5:9 G=1:3:3 H=1:9:1 I=1:4:
 ''',
   '''
 case cat-huge-013
-title The Starlit Fish in the Kitchen
+title The Starlit Fish in the Hall
 setting home_cat
 area A Hall
 area B Bathroom
@@ -23498,7 +23472,7 @@ area E Kitchen
 area F Garden
 area G Garage
 kind p block plant
-kind z block bathtub
+kind z sit bathtub
 kind g sit long sofa
 kind r sit rug
 kind 4 block scratching post
@@ -23534,29 +23508,32 @@ person G Gina f hat,glasses
 person H Hugo m glasses
 person I Ivan m scarf
 silent V Val m
-clue A is beside m
-clue B is not on a
-clue C is on b
-clue D is line col r
-clue D is row 10
-clue E dist I 7
-clue E is in B|G
-clue F is sees 6
-clue G others any 3
-clue G is line col 4
-clue H only on g
-clue H is line col 8
-clue I is row 8
-extra B is row 4
-extra B is line col g
-extra C is border
-extra E is line col p
-extra F is beside 6
-extra F is not sees 8
-extra G is not sees b
-extra I is in C|G
-extra I is line col 6
-solution A=1:9:7 B=1:4:1 C=1:1:4 D=1:10:2 E=1:2:9 F=1:7:8 G=1:6:3 H=1:5:6 I=1:8:10 V=1:3:5
+clue A is not sees g
+clue B only on z
+clue C is beside b x2
+clue C is line col r
+clue D is row 8
+clue E is not on k
+clue F dir E -1 1
+clue G is sees g
+clue G is border
+clue H with A
+clue H is row 3
+clue I others any 1
+clue I is on 6
+clue * count 1 on k
+clue * count 0 on r
+extra A is line col 8
+extra A is line col m
+extra D is line col g
+extra D is beside r
+extra E is in B|E
+extra E is col 4
+extra F is in E|G
+extra F is line row r
+extra G is line row p
+extra H is in C|F
+solution A=1:5:6 B=1:4:10 C=1:1:5 D=1:8:3 E=1:9:4 F=1:6:8 G=1:2:1 H=1:3:2 I=1:7:9 V=1:10:7
 ''',
   '''
 case cat-huge-014
@@ -24407,80 +24384,86 @@ solution A=1:9:6 B=1:6:8 C=1:10:3 D=1:8:9 E=1:5:7 F=1:7:5 G=1:3:4 H=1:2:2 I=1:1:
 case cat-huge-025
 title The Last Toy Bird in the Living Room
 setting home_cat
-area A Garden
-area B Hall
-area C Bedroom
+area A Hall
+area B Bedroom
+area C Bathroom
 area D Kitchen
-area E Bathroom
-area F Garage
-area G Living Room
-kind e sit tree
-kind w block wardrobe
-kind r sit rug
-kind 8 block cardboard box
+area E Living Room
+area F Garden
+area G Garage
+kind o block bookcase
 kind b sit bed
+kind 3 sit cat bed
+kind c sit chair
+kind z sit bathtub
+kind r sit rug
+kind p block plant
 kind k block kitchen worktop
 kind x block food bowl
-kind t block table
-kind c sit chair
-kind z block bathtub
+kind g sit long sofa
+kind e sit tree
+kind i sit long bench
 kind a sit car
-kind f sit corner sofa
-kind l block long table
-climb w 8 k t l
+kind 8 block cardboard box
+kind 5 block crate
+climb o k 8 5
 grid Home 10 10
-E.. E.. E.. E.. G.. G.. Gf7 G.. G.. G..
-Dx. E.. E.. Er. Gr. Gf7 Gf7 Gc. G.. F..
-D.. D.. E.. G.. G.. G.. G.. Gl8 Gl8 F..
-D.. D.. E.. E.. E.. G.. G.. F.. Fa6 Fa6
-D.. Dk4 E.. Ez5 Ez5 G.. G.. F.. F.. F..
-D.. Dk4 D.. D.. E.. G.. C.. F.. F.. F..
-D.. Dt. Dc. D.. Bw1 Cb2 Cb2 B.. F8. F..
-D.. D.. D.. D.. Bw1 B.. C.. B.. B.. B..
-D.. D.. D.. D.. Br. B.. B8. B.. B.. A..
-Dk3 Dk3 Dt. Dc. D.. B.. B.. B.. Br. Ae.
-open Home 6 3 N door
-open Home 5 8 W door
-open Home 6 7 E door
-open Home 7 5 N door
-open Home 9 10 N door
-open Home 10 9 S window
-person A Adam m hat,scarf
-person B Bea f scarf
+B.. Bc. C.. C.. C.. Dx. D.. Dx. A.. A..
+B.. C.. Cz3 Cz3 Cp. D.. D.. D.. A.. A..
+B.. C.. C.. Cr. D.. Dk4 D.. D.. A.. Ao1
+Bb2 Bb2 C.. C.. D.. Dk4 D.. D.. F.. Ao1
+B.. Bc. B.. B.. D.. D.. D.. Fc. F.. A..
+B.. B.. B.. Er. Eg5 Fi6 F.. F.. F.. A..
+E.. B3. E.. E.. Eg5 Fi6 Fe. F.. F.. F..
+E.. E.. E.. E.. Eg5 Fi6 Fe. F.. F.. F..
+E.. E.. Er. G.. G.. G.. G8. G.. F.. F..
+E.. E.. G.. G.. Ga7 Ga7 G.. G.. G.. G5.
+open Home 1 2 E door
+open Home 4 4 E door
+open Home 2 9 W door
+open Home 6 10 S door
+open Home 5 4 E door
+open Home 7 2 E door
+open Home 5 5 S door
+open Home 8 5 E door
+person A Anna f
+person B Ben m glasses
 person C Carl m glasses
-person D Dana f
-person E Eva f glasses
-person F Faye f
-person G Gus m glasses
+person D Dan m hat,scarf
+person E Eli m glasses,scarf
+person F Finn m hat,scarf
+person G Gus m
 person H Hugo m
-person I Ida f hat
+person I Ida f scarf
 silent V Vicky f
-clue A is in F
-clue B is on r
-clue C is line col c
-clue D only on t
-clue E is line row k
-clue F alonewith D E
-clue G is sees a
-clue H is row 3
-clue H with C
-clue H is not beside l
-clue I dist G 10
-clue I is line col z
-extra A is not sees a
-extra A is line col l
-extra B is in B|E
-extra B is in A|B
-extra C is col 8
-extra C is in F|G
-extra E is in D|G
+clue A dist I 8
+clue A is in D|G
+clue B is line row p
+clue B alone
+clue B is in B|D
+clue C is row 9
+clue C only beside 8
+clue D only beside r
+clue E is line row e
+clue F dir C -1 -1
+clue F is line row b
+clue G is in E
+clue H is line col r
+clue H is front door
+clue I is not on b
+clue * count 0 on g
+extra A is line col a
+extra D is not sees k
+extra D is line row i
+extra E is in F|G
 extra E is line col x
-extra F is sees c
-extra F is not sees r
-extra G is col 10
-extra G is not sees 8
-extra I is in D|E
-solution A=1:4:9 B=1:9:5 C=1:1:8 D=1:7:2 E=1:5:1 F=1:8:3 G=1:6:10 H=1:3:6 I=1:2:4 V=1:10:7
+extra F is not border
+extra G is not sees i
+extra G is col 2
+extra H is in C|G
+extra I is in A|C
+extra I is in A|B
+solution A=1:3:5 B=1:2:1 C=1:9:8 D=1:7:4 E=1:8:6 F=1:4:7 G=1:10:2 H=1:1:3 I=1:6:10 V=1:5:9
 ''',
   '''
 case cat-huge-026
@@ -25157,7 +25140,7 @@ solution A=1:5:6 B=1:6:4 C=1:2:9 D=1:10:8 E=1:4:3 F=1:3:5 G=1:7:2 H=1:1:1 I=1:9:
 ''',
   '''
 case cat-huge-035
-title The Last Toy Bird in the Kitchen
+title The Painted Toy Bird in the Hall
 setting catcafe
 area A Garden
 area B Kitchen
@@ -25323,80 +25306,89 @@ case cat-huge-037
 title The Last Feather Toy in the Bedroom
 setting home_cat
 area A Hall
-area B Living Room
-area C Bedroom
-area D Garden
-area E Garage
-area F Kitchen
+area B Bedroom
+area C Garden
+area D Kitchen
+area E Living Room
+area F Garage
 area G Bathroom
-kind w block wardrobe
+kind o block bookcase
 kind 8 block cardboard box
-kind d sit sofa
-kind r sit rug
 kind b sit bed
-kind c sit chair
 kind 3 sit cat bed
-kind 2 block flower bed
-kind t block table
-kind a sit car
-kind 6 sit cat tree
-kind 5 block crate
+kind e sit tree
+kind p block plant
+kind j sit fence
 kind n block corner counter
-kind z block bathtub
-climb w 8 t 5 n
+kind s block shelf
+kind g sit long sofa
+kind r sit rug
+kind c sit chair
+kind a sit car
+kind z sit bathtub
+climb o 8 n s
 grid Home 11 11
-D.. D.. D.. D.. D.. D.. D.. C.. Cc. C.. C..
-D.. D.. Dc. D26 D26 D.. D.. D.. C.. C.. C..
-A.. A.. D.. D.. D26 D.. C.. Cb3 Cb3 C.. C..
-A.. A.. D.. Dt. Dc. C.. C.. C.. C3. Cw4 Cw4
-Aw1 Aw1 D25 D25 D.. D.. C.. C.. G.. G.. C..
-A.. A.. A.. D25 E.. E.. Bd2 C.. G.. Gza Cc.
-A8. E.. Ea7 E.. E.. E.. Bd2 Br. G.. Gza C..
-A.. E.. Ea7 E.. E.. E.. F.. B.. B.. G.. G..
-E.. E.. E.. E.. E.. E.. F.. B.. F.. F.. F..
-E8. E.. E68 E68 E.. E.. F.. F.. F.. F.. Fn9
-E.. E.. E8. E5. E.. F.. F.. Fc. Ft. Fn9 Fn9
-person A Anna f hat,scarf
-person B Bea f
-person C Cora f
-person D Dan m
-person E Eva f scarf
-person F Faye f hat,glasses,scarf
-person G Gus m hat,scarf
-person H Hana f glasses,scarf
-person I Ivan m glasses
+B.. B.. Bb2 A.. A.. A.. A.. A8. A.. G.. G..
+B.. B.. Bb2 B.. Ao1 Ao1 A.. G.. Gz9 Gz9 C..
+B.. B3. E.. E.. E.. E.. E.. G.. Cj3 Cj3 Cj3
+Eg5 Eg5 Eg5 Eo7 E.. E.. E.. Cp. C.. C.. C..
+E.. E.. Er. Eo7 E.. E.. E.. C.. C.. C.. C..
+E.. E.. E.. E.. E.. Ec. E.. C.. Cp. Ce. C..
+E.. E.. E.. E.. E.. E.. E.. D.. C.. C.. C..
+E.. E.. E.. E.. Eo6 E.. D.. D.. C.. C.. C..
+E.. E.. Ec. E.. Eo6 D.. D.. Dn4 D.. C.. C..
+E.. E.. F.. Fa8 D.. D.. Dn4 Dn4 D.. D.. Ce.
+F.. F.. F.. Fa8 D.. D.. D.. D.. Ds. Ds. C..
+open Home 2 5 W door
+open Home 2 3 S door
+open Home 2 5 S door
+open Home 11 5 W door
+open Home 1 6 N window
+open Home 1 11 N window
+open Home 9 1 W window
+open Home 11 1 S window
+person A Anna f scarf
+person B Ben m
+person C Cora f hat,glasses
+person D Dan m hat,glasses
+person E Eli m hat,glasses
+person F Finn m hat,scarf
+person G Gina f glasses
+person H Hugo m
+person I Ivan m hat,glasses
 person J Jade f
-silent V Viola f
-clue A is line row 6
-clue B is line col c
-clue B is row 1
-clue C is in A|E
-clue D is areacorner
-clue D is beside a
-clue E is line col 2
-clue F is in D|G
-clue G is in C
-clue H is line row 8
-clue I dir D 1 -1
-clue I alonewith A D
-clue J with G
-clue J is line col r
-clue * count 1 on w
-extra A is not sees c
-extra A is in E|G
-extra B is in C|F
-extra C is in A|C
-extra C is line row z
-extra E is line row b
-extra F is not sees z
-extra F is line row c
-extra G is not sees w
-extra G only beside 3
-extra H is beside c
-extra H is in B|F
-extra I is not sees b
-extra J is in C|G
-solution A=1:10:5 B=1:1:11 C=1:6:3 D=1:7:2 E=1:3:4 F=1:2:6 G=1:4:10 H=1:11:9 I=1:9:1 J=1:5:8 V=1:8:7
+silent V Vlad m
+clue A dir H -1 0
+clue A is line col 8
+clue B others any 1
+clue B is in B|C
+clue C is col 11
+clue C is not sees p
+clue D dist C 7
+clue D is line col p
+clue E is in D|F
+clue F is line col o
+clue F is row 7
+clue G is not beside b
+clue H with G
+clue H only beside 3
+clue I is beside o
+clue J is row 8
+clue J dir G 0 1
+clue * count 0 on e
+clue * count 0 on o
+extra A is not border
+extra B is in A|C
+extra C is in C
+extra D only beside s
+extra E is in A|F
+extra E is line row s
+extra F is sees o
+extra G is in A|B
+extra G is not sees o
+extra I is line row c
+extra J is in E|F
+solution A=1:2:8 B=1:4:10 C=1:5:11 D=1:10:9 E=1:11:2 F=1:7:5 G=1:1:3 H=1:3:1 I=1:6:4 J=1:8:6 V=1:9:7
 ''',
   '''
 case cat-huge-038
@@ -26312,82 +26304,87 @@ solution A=1:3:4 B=1:2:7 C=1:10:5 D=1:4:3 E=1:7:10 F=1:5:6 G=1:6:9 H=1:1:11 I=1:
 case cat-huge-049
 title The Hidden Sardine Tin in the Living Room
 setting home_cat
-area A Garage
+area A Bedroom
 area B Hall
-area C Bathroom
-area D Garden
-area E Bedroom
-area F Kitchen
-area G Living Room
-kind a sit car
-kind w block wardrobe
-kind p block plant
-kind z block bathtub
-kind r sit rug
-kind u sit long rug
-kind e sit tree
+area C Garden
+area D Kitchen
+area E Living Room
+area F Garage
+area G Bathroom
 kind b sit bed
-kind c sit chair
 kind 3 sit cat bed
-kind k block kitchen worktop
-kind s block shelf
-kind g sit long sofa
-climb w k s
+kind p block plant
+kind q block bookshelf
+kind i sit long bench
+kind n block corner counter
+kind d sit sofa
+kind r sit rug
+kind c sit chair
+kind a sit car
+kind 8 block cardboard box
+kind 9 block tool bench
+kind 6 sit cat tree
+kind z sit bathtub
+climb q n 8 9
 grid Home 11 11
-A.. A.. A.. A.. Cu5 C.. C.. C.. C.. C.. C..
-Aa1 Aa1 A.. C.. Cu5 C.. C.. C.. C.. C.. C..
-F.. A.. A.. C.. Cu5 Cz3 Cz3 C.. C.. C.. C..
-F.. F.. F.. Fs. E.. E.. G.. Cu4 Cu4 Cu4 C..
-F.. F.. F.. Fk8 E.. E.. G.. C.. C.. C.. C..
-F.. Fs. E.. Fk8 E.. G.. G.. Gr. B.. Bp. Cr.
-F.. F.. Ec. E.. E.. Gg9 Gg9 Gg9 B.. B.. Bw2
-E.. E.. E.. Ew7 G.. G.. G.. G.. B.. B.. Bw2
-E.. E.. E3. Ew7 G.. G.. G.. B.. B.. B.. B..
-E.. Eb6 Eb6 E.. D.. De. D.. B.. B.. Bp. B..
-E.. E.. Ec. De. D.. D.. D.. B.. B.. B.. B..
+Bq. B.. B.. C.. C.. D.. A.. A.. A.. A3. A..
+Bi2 Bq. B.. B.. Cp. D.. A.. A.. A.. Ab1 Ab1
+Bi2 B.. B.. Bp. C.. D.. D.. Dn3 A.. G.. Gza
+Bi2 B.. B.. Bp. C.. D.. Dn3 Dn3 F.. G.. Gza
+B.. B.. B.. Er. C.. Cp. D.. F8. F.. G.. G..
+B.. B.. Ed5 Ed5 E.. F69 F69 F.. F.. G.. G..
+E.. E.. E.. E.. Ec. E.. F.. F.. F.. F.. F..
+E.. E.. E.. E.. E.. F.. F98 F.. F97 F.. F..
+E.. E.. E.. E.. Ed4 F.. F98 F.. F97 F.. F..
+E.. E.. E.. E.. Ed4 E.. F.. F.. F.. F.. F..
+E.. E.. Ec. E.. Er. E.. E.. E.. F.. Fa6 Fa6
+open Home 6 2 S door
+open Home 5 5 W door
 open Home 1 1 N window
-open Home 6 11 E window
-open Home 6 1 W window
-person A Adam m
-person B Ben m hat,glasses
-person C Carl m hat,glasses,scarf
+open Home 1 6 N window
+person A Adam m glasses
+person B Ben m
+person C Carl m hat
 person D Dan m hat
-person E Eva f scarf
-person F Finn m hat,glasses
-person G Gina f hat,glasses
-person H Hugo m
-person I Ida f
-person J Jack m hat
-silent V Vicky f
-clue A is line row c
-clue A is col 6
-clue B is col 9
-clue B is sees u
-clue C offset E * 2
-clue D is in D
-clue E is sees g
-clue F is in B|F
-clue G is line col s
-clue G is line col a
-clue H is in F
-clue I only on k
-clue J is beside z
-clue * count 1 on a
-clue * count 1 on w
-extra B is beside u
-extra C is sees p
-extra C is line col u
-extra D is line col z
-extra D is sees e
-extra E only beside g
-extra E is areacorner
-extra F is line row g
-extra F is not sees w
-extra G is in A|G
-extra H is line row u
-extra H is not sees k
-extra J is line row z
-solution A=1:11:6 B=1:5:9 C=1:9:10 D=1:10:7 E=1:8:8 F=1:7:11 G=1:1:2 H=1:4:3 I=1:6:4 J=1:3:5 V=1:2:1
+person E Eva f hat,glasses
+person F Finn m hat
+person G Gus m hat,glasses
+person H Hugo m hat,scarf
+person I Ivan m hat
+person J Jade f scarf
+silent V Vince m
+clue A is col 7
+clue B is col 4
+clue C alonewith H
+clue D is row 4
+clue E is row 10
+clue F dir A -1 -1
+clue F is on d
+clue G dir F -1 -1
+clue G is line col c
+clue G is line row 8
+clue H is row 7
+clue I is sees q
+clue J is in B|G
+clue J is not border
+clue * more F B
+extra A is not sees 6
+extra A is in E|F
+extra B is line col d
+extra B is in C|E
+extra C is not sees p
+extra C is not sees d
+extra D is in D|G
+extra D is in A|D
+extra E is sees d
+extra E is not sees c
+extra F is sees c
+extra H is in D|F
+extra H is not sees 8
+extra I is line col q
+extra I is in A|E
+extra J is not sees q
+solution A=1:11:7 B=1:1:4 C=1:6:9 D=1:4:8 E=1:10:1 F=1:9:5 G=1:5:3 H=1:7:11 I=1:8:2 J=1:3:10 V=1:2:6
 ''',
   '''
 case cat-huge-050
@@ -27272,80 +27269,86 @@ solution A=1:5:6 B=1:6:9 C=1:3:10 D=1:7:7 E=1:9:3 F=1:11:11 G=1:10:2 H=1:4:4 I=1
 case cat-huge-061
 title The Special Mouse in the Garden
 setting home_cat
-area A Kitchen
-area B Hall
-area C Bathroom
-area D Bedroom
-area E Living Room
+area A Bathroom
+area B Garden
+area C Bedroom
+area D Living Room
+area E Kitchen
 area F Garage
-area G Garden
-kind k block kitchen worktop
-kind c sit chair
+area G Hall
+kind z sit bathtub
 kind p block plant
-kind z block bathtub
+kind h block hedge
+kind j sit fence
 kind b sit bed
-kind 3 sit cat bed
-kind g sit long sofa
+kind c sit chair
+kind w block wardrobe
+kind u sit long rug
+kind d sit sofa
 kind r sit rug
+kind k block kitchen worktop
 kind t block table
+kind x block food bowl
 kind a sit car
-kind 5 block crate
-kind 6 sit cat tree
-kind 9 block tool bench
-climb k t 5 9
+kind 8 block cardboard box
+kind q block bookshelf
+climb w k t 8 q
 grid Home 11 11
-G.. Gp. G.. B.. Bp. B.. F.. F.. F5. F.. F..
-C.. C.. C.. C.. B.. D.. D.. F.. F.. F.. F..
-Cz2 Cz2 D.. D.. D.. D.. Db4 F.. F.. F.. F68
-C.. A.. A.. Ac. D.. D.. Db4 Fa7 F5. F.. F68
-A.. Ak1 Ak1 A.. A.. A.. D.. Fa7 F.. F.. F99
-E.. E.. Et. A.. E.. Ac. D.. D.. F.. F.. F99
-E.. E.. Ec. E.. E.. Eg6 D.. Dc. D.. F.. F..
-E.. E.. E.. Ec. Et. Eg6 D.. D.. D.. F.. F..
-E.. E.. E.. E.. E.. Eg6 Er. D.. D3. D.. D3.
-E.. Eg5 Eg5 Eg5 E.. E.. E.. E.. E.. D.. Db3
-E.. E.. E.. Er. E.. E.. E.. E.. E.. Dc. Db3
-open Home 2 5 W door
-open Home 1 6 S door
-open Home 2 3 S door
-open Home 4 2 N door
-open Home 11 9 S window
-open Home 11 11 S window
-person A Adam m
-person B Ben m scarf
-person C Carl m
-person D Dana f hat
-person E Eli m scarf
-person F Finn m hat,glasses
-person G Gina f scarf
-person H Hana f hat
-person I Ida f hat,glasses
-person J Jade f hat,scarf
+C.. C.. Cc. C.. C.. B.. B.. B.. B.. B.. Bp.
+C.. C.. C.. C.. C.. B.. B.. B.. B.. Bh2 Bh2
+C.. C.. C.. C.. C.. D.. B.. B.. B.. B.. B..
+Cw6 Cw6 C.. C.. C.. Dd8 Bj3 Bj3 Bj3 Bp. B..
+Cb5 C.. C.. C.. C.. Dd8 B.. B.. E.. B.. Ec.
+Cb5 Cu7 Cu7 Cu7 C.. Dr. Bh4 Bh4 E.. E.. Et.
+C.. C.. C.. Et. Ec. E.. E.. E.. E.. Eka Eka
+A.. Cc. A.. E.. E.. E.. E.. E.. E.. F.. F..
+Az1 A.. Ap. E.. E.. E.. E.. E.. F.. F.. F..
+Az1 A.. E.. Ex. E.. E.. F.. Fab Fab F.. F8.
+A.. E.. E.. Ek9 Ek9 G.. G.. G.. Gq. G.. G..
+open Home 7 3 E door
+open Home 8 3 E door
+open Home 10 6 S door
+open Home 8 11 E window
+open Home 11 11 E window
+person A Adam m hat,glasses
+person B Bea f scarf
+person C Cora f glasses,scarf
+person D Dana f hat,glasses
+person E Eva f hat
+person F Faye f
+person G Gus m scarf
+person H Hugo m scarf
+person I Ivan m hat
+person J Jack m hat
 silent V Vanda f
-clue A is beside r
-clue B dir I -1 0
-clue B is beside b
-clue C is sees 3
-clue C is line row 3
-clue D with C
-clue D is not sees b
-clue E is corner
-clue F only on t
-clue G is beside z
-clue H is areacorner
-clue H is line col k
-clue I is beside c
-clue J is row 8
-extra A is line col t
-extra B is not sees c
-extra D is not sees g
-extra E is not sees p
-extra E is not sees 3
-extra G is col 1
-extra H is in A|E
-extra I is line row b
-extra J is in C|D
-solution A=1:11:5 B=1:3:6 C=1:9:8 D=1:7:9 E=1:1:11 F=1:6:3 G=1:2:1 H=1:4:2 I=1:10:10 J=1:8:7 V=1:5:4
+clue A others glasses 1
+clue A is row 2
+clue B dir E 0 -1
+clue C is line col w
+clue D is sees t
+clue E is beside p
+clue F is line row w
+clue G is sees 8
+clue H dir C -1 1
+clue H alone
+clue H is col 7
+clue I is beside u
+clue J is beside 8
+clue * group hat not border
+extra A is in C|E
+extra B is areacorner
+extra B is not sees u
+extra C is line col u
+extra C only beside w
+extra D is not sees x
+extra D is in A|E
+extra E is not sees z
+extra E is not sees h
+extra F is not sees p
+extra F is not sees c
+extra G is line col 8
+extra I is line col k
+solution A=1:2:5 B=1:11:1 C=1:3:2 D=1:6:9 E=1:8:3 F=1:4:6 G=1:9:11 H=1:1:7 I=1:5:4 J=1:10:10 V=1:7:8
 ''',
   '''
 case cat-huge-062
@@ -28257,95 +28260,87 @@ solution A=1:2:3 B=1:3:8 C=1:1:1 D=1:5:6 E=1:4:4 F=1:9:2 G=1:11:5 H=1:8:10 I=1:6
 ''',
   '''
 case cat-huge-073
-title The Lost Fish in the Kitchen
+title The Lost Fish in the Living Room
 setting home_cat
-area A Living Room
-area B Garage
-area C Kitchen
-area D Garden
-area E Bedroom
-area F Bathroom
-area G Hall
-kind f sit corner sofa
-kind r sit rug
-kind a sit car
-kind k block kitchen worktop
-kind s block shelf
-kind t block table
+area A Kitchen
+area B Garden
+area C Garage
+area D Bedroom
+area E Hall
+area F Living Room
+area G Bathroom
+kind n block corner counter
+kind l block long table
 kind c sit chair
-kind h block hedge
-kind j sit fence
+kind 2 block flower bed
+kind t block table
+kind a sit car
+kind 8 block cardboard box
 kind b sit bed
-kind z block bathtub
-kind o block bookcase
-kind q block bookshelf
-kind p block plant
-climb k s t o q
+kind w block wardrobe
+kind u sit long rug
+kind d sit sofa
+kind r sit rug
+kind y sit piano
+kind z sit bathtub
+climb n l t 8 w
 grid Home 12 12
-C.. C.. C.. D.. D.. Dc. D.. Dh4 D.. D.. D.. D..
-Ck3 Ct. Cc. C.. D.. D.. Dh4 Dh4 D.. D.. D.. D..
-Ck3 Cs. C.. C.. D.. D.. D.. D.. D.. D.. D.. D..
-C.. C.. C.. C.. D.. D.. Dj7 Dj7 Dj7 D.. D.. D..
-Cc. C.. C.. C.. D.. D.. D.. D.. D.. Dj5 Dj5 Dj5
-Ct. C.. Ba2 B.. D.. D.. D.. Dh6 D.. D.. D.. D..
-Cs. B.. Ba2 F.. F.. F.. D.. Dh6 A.. D.. D.. D..
-G.. B.. B.. F.. Fr. F.. F.. D.. Af1 A.. D.. D..
-G.. G.. G.. G.. Fz9 F.. A.. Af1 Af1 Ar. A.. A..
-G.. Gp. Goa Gq. Fz9 F.. A.. A.. A.. A.. A.. A..
-G.. G.. Goa Gq. F.. E.. E.. E.. Eb8 Eb8 A.. A..
-G.. G.. G.. G.. F.. F.. E.. E.. E.. E.. A.. A..
-open Home 2 4 N door
-open Home 6 4 E door
-open Home 7 3 E door
-open Home 8 9 W door
-open Home 8 2 S door
-open Home 11 5 W door
-open Home 10 10 S door
-open Home 12 7 W door
-person A Adam m glasses
-person B Ben m
-person C Carl m hat
-person D Dan m hat
-person E Eli m glasses,scarf
-person F Faye f glasses
-person G Gus m
-person H Hana f
+Bt. Bc. B.. E.. E.. E.. E.. Ew6 Ft. Fc. F.. F..
+B.. B.. B.. E.. E.. E.. Eu8 Ew6 F.. F.. Fd9 Fya
+B.. B.. B.. B.. E.. E.. Eu8 E.. F.. F.. Fd9 Fya
+B23 B23 B.. B.. B.. E.. Eu8 E.. E.. F.. Fr. F..
+B23 A.. A.. E.. E.. E.. E.. E.. E.. F.. F.. Fc.
+A.. A.. A.. A.. E.. E.. E.. C.. C.. F.. F.. Ft.
+A.. A.. A.. E.. E.. E.. C.. C8. F.. F.. Gr. G..
+A.. A.. A.. E.. E.. E8. C.. C.. G.. G.. G.. G..
+An1 An1 E.. E.. E.. C.. Ca4 Ca4 G.. G.. G.. Gr.
+An1 A.. Ac. Ew7 E.. E8. G.. G.. G.. Gzb Gzb Db5
+A.. Ac. A.. Ew7 E.. G.. G.. G.. G.. D.. D.. Db5
+Al2 Al2 A.. A.. A.. G.. G.. G.. D.. D.. D.. D..
+person A Adam m hat
+person B Ben m hat,scarf
+person C Carl m
+person D Dana f scarf
+person E Eva f
+person F Finn m hat,glasses
+person G Gus m hat,glasses,scarf
+person H Hugo m
 person I Ivan m
 person J Jade f scarf
-person K Kira f hat,glasses
+person K Kira f
 silent V Vera f
-clue A diag G
-clue A only beside o
-clue B with D
-clue C is beside h
-clue D dir G -1 1
-clue D is not on j
-clue E is line col k
-clue F dir D 0 1
-clue F is line row j
-clue G is col 9
-clue G is line row t
-clue H is front door
-clue H with C
-clue I is col 10
-clue J is beside r
-clue K is in E|F
-clue K is col 8
-clue * count 0 on c
-extra A is line col o
-extra B is line row c
-extra B is in D
-extra C is not sees f
-extra C is beside j
-extra D is not sees t
-extra E only beside t
-extra F is in D|G
-extra H is in D|F
-extra I is in A|G
-extra I is sees r
-extra J is in F|G
-extra J is line row r
-solution A=1:12:3 B=1:5:5 C=1:3:7 D=1:2:11 E=1:7:1 F=1:4:12 G=1:6:9 H=1:1:4 I=1:10:10 J=1:8:6 K=1:11:8 V=1:9:2
+clue A is on n
+clue B is in B|F
+clue C is in C|E
+clue C is line row w
+clue D is col 7
+clue E dist B 6
+clue E others hat 1
+clue E is beside r
+clue F is row 6
+clue G is line row d
+clue G only beside t
+clue H is col 5
+clue I dist E 9
+clue J only on d
+clue K is not in A
+clue * more G D
+clue * count 1 on c
+extra A is line row r
+extra B is not sees r
+extra B is in F|G
+extra C is line row t
+extra D is in G
+extra D is not sees z
+extra F is not sees u
+extra F is not sees t
+extra H is in B|E
+extra H is in E|G
+extra I is not sees c
+extra I is not sees a
+extra K is col 10
+extra K is in B|G
+solution A=1:9:2 B=1:7:9 C=1:1:6 D=1:12:7 E=1:4:12 F=1:6:8 G=1:2:1 H=1:11:5 I=1:5:4 J=1:3:11 K=1:8:10 V=1:10:3
 ''',
   '''
 case cat-huge-074
@@ -29310,96 +29305,87 @@ solution A=1:9:10 B=1:10:9 C=1:7:7 D=1:11:5 E=1:4:2 F=1:8:8 G=1:12:1 H=1:3:11 I=
 ''',
   '''
 case cat-huge-085
-title The Missing Toy Bird in the Living Room
+title The Missing Toy Bird in the Kitchen
 setting home_cat
-area A Garden
-area B Living Room
-area C Hall
-area D Kitchen
-area E Garage
-area F Bedroom
-area G Bathroom
-kind h block hedge
-kind e sit tree
-kind f sit corner sofa
+area A Bathroom
+area B Bedroom
+area C Garage
+area D Hall
+area E Living Room
+area F Garden
+area G Kitchen
+kind z sit bathtub
 kind r sit rug
+kind b sit bed
+kind a sit car
+kind 5 block crate
+kind 8 block cardboard box
+kind g sit long sofa
 kind p block plant
-kind 6 sit cat tree
-kind o block bookcase
-kind n block corner counter
+kind e sit tree
+kind j sit fence
 kind t block table
 kind c sit chair
+kind n block corner counter
 kind x block food bowl
-kind a sit car
-kind 8 block cardboard box
-kind 9 block tool bench
-kind b sit bed
-kind w block wardrobe
-kind z block bathtub
-climb o n t 8 9 w
+kind s block shelf
+climb 5 8 t n s
 grid Home 12 12
-Fr. Fbb Fbb F.. D.. B.. B64 B.. B.. B.. A.. A..
-F.. F.. F.. Fr. Dn7 Dn7 B64 B.. B.. A.. Ah2 Ah2
-F.. F.. F.. F.. Dn7 D.. D.. B.. Br. A.. A.. A..
-F.. Fwc F.. F.. Dc. Dt. Bp. B.. Bf3 A.. A.. A..
-F.. Fwc F.. Dn6 Dn6 D.. B.. Bf3 Bf3 A.. A.. C..
-F.. Fc. F.. Dn6 D.. D.. B.. B.. B.. A.. Ae. C..
-F.. F.. D.. Dx. D.. D.. B.. B.. B.. A.. Ah1 C..
-D.. D.. D.. D.. D.. D.. E99 B.. Bp. G.. Ah1 C..
-D.. D.. D.. D.. D.. D.. E99 Br. B.. Gzd Ae. C..
-D.. D.. D.. E.. E9a E.. E.. G.. G.. Gzd A.. Co5
-E.. E.. E.. E.. E9a E.. E.. E.. E.. E.. E.. Co5
-E8. E.. E.. Ea8 Ea8 E.. E.. E.. E.. E8. E.. E..
-open Home 7 3 W door
-open Home 2 10 N door
-open Home 6 11 E door
-open Home 8 6 E door
-open Home 8 1 W window
-open Home 1 7 N window
-open Home 11 12 E window
-open Home 12 10 S window
-person A Adam m hat,glasses,scarf
+E.. E.. E.. E.. E.. E.. E.. F.. F.. F.. F.. F..
+E.. E.. Er. Eg5 Eg5 Eg5 E.. Fe. F.. Fp. F.. Fc.
+C5. B.. B.. E.. E.. E.. Fj6 Fj6 Fj6 F.. F.. Ft.
+C.. C.. B.. B.. B.. B.. F.. F.. F.. F.. F.. Fe.
+C.. C.. Br. B.. B.. B.. B.. F.. Fj7 Fj7 Fj7 Fp.
+C.. Ca4 Bb3 Bb3 B.. B.. B.. B.. F.. F.. F.. F..
+C.. Ca4 B.. B.. Bb2 B.. Br. G.. F.. Ft. Fc. F..
+C.. C.. C.. B.. Bb2 A.. A.. Gx. Gn8 G.. F.. F..
+D.. A.. Az1 A.. A.. Ar. G.. Gn8 Gn8 G.. G.. Gx.
+D8. A.. Az1 A.. A.. A.. G.. G.. G.. G.. G.. G..
+D.. D.. Ar. A.. G.. G.. G.. G.. G.. Gs. G.. Gt.
+D.. D.. D8. G.. G.. G.. G.. G.. G.. G.. G.. Gc.
+person A Adam m
 person B Ben m hat
-person C Cora f scarf
-person D Dana f glasses,scarf
-person E Eli m
-person F Finn m
-person G Gina f hat
-person H Hugo m
-person I Ivan m
-person J Jack m glasses
-person K Karl m scarf
-silent V Viola f
-clue A dir I -1 1
-clue B is front window
-clue C dist I 4
-clue D is col 12
-clue E dir C 1 -1
-clue E is in D
-clue F is sees f
-clue G is row 8
-clue H is in D|G
-clue I only beside b
-clue J is sees x
-clue J is row 6
-clue K is beside p
-clue K is line row t
+person C Carl m glasses
+person D Dana f scarf
+person E Eli m hat
+person F Faye f hat,scarf
+person G Gus m glasses
+person H Hugo m hat
+person I Ida f hat,glasses
+person J Jack m hat
+person K Kira f hat,glasses
+silent V Vanda f
+clue A offset D -2 *
+clue B only on g
+clue C is in B|D
+clue C is line row n
+clue D is on s
+clue E is row 10
+clue E is beside r
+clue F is in B|G
+clue F others m 0
+clue G others any 2
+clue G is line row r
+clue H diag J
+clue H is border
+clue I is on c
+clue J is line row e
+clue K dir G 0 -1
+clue * count 0 on z
 clue * count 1 on b
-extra A is not sees n
-extra A is in C|F
-extra B is in D|E
-extra C is not sees 6
-extra C is not sees o
-extra D is sees o
-extra D is not sees e
-extra E is not sees 9
-extra F is line row f
-extra G is in A|D
-extra G is not sees x
-extra H is in F|G
-extra H is line col f
-extra I is line row h
-solution A=1:1:3 B=1:12:10 C=1:3:5 D=1:7:12 E=1:9:1 F=1:5:7 G=1:8:6 H=1:10:9 I=1:2:2 J=1:6:4 K=1:4:8 V=1:11:11
+extra A is not sees c
+extra A is in A|B
+extra B is line col b
+extra C is not sees 8
+extra F is beside t
+extra G is in A|F
+extra H is sees 5
+extra I is in D|F
+extra J is not sees e
+extra J is sees r
+extra K is in E|F
+extra K is not sees r
+solution A=1:9:2 B=1:2:4 C=1:8:5 D=1:11:10 E=1:10:6 F=1:12:12 G=1:5:9 H=1:6:1 I=1:7:11 J=1:4:3 K=1:3:8 V=1:1:7
 ''',
   '''
 case cat-huge-086
@@ -30371,96 +30357,100 @@ solution A=1:11:12 B=1:1:2 C=1:7:8 D=1:4:4 E=1:2:7 F=1:9:3 G=1:3:10 H=1:8:9 I=1:
 case cat-huge-097
 title The Secret Feather Toy in the Garden
 setting home_cat
-area A Bedroom
-area B Living Room
-area C Bathroom
-area D Kitchen
-area E Garage
-area F Garden
-area G Hall
-kind b sit bed
+area A Bathroom
+area B Garden
+area C Kitchen
+area D Garage
+area E Hall
+area F Bedroom
+area G Living Room
+kind z sit bathtub
+kind 2 block flower bed
+kind i sit long bench
 kind c sit chair
-kind g sit long sofa
-kind r sit rug
-kind z block bathtub
-kind v block vanity unit
+kind p block plant
 kind n block corner counter
+kind l block long table
+kind t block table
 kind x block food bowl
 kind a sit car
+kind 9 block tool bench
 kind 8 block cardboard box
-kind e sit tree
-kind m sit picnic blanket
-kind o block bookcase
-kind p block plant
-kind i sit long bench
-climb v n 8 o
+kind r sit rug
+kind b sit bed
+kind d sit sofa
+kind 6 sit cat tree
+kind 4 block scratching post
+climb n l t 9 8
 grid Home 12 12
-C.. C.. C.. D.. D.. D.. D.. D.. Dn5 Dn5 D.. D..
-C.. Cv4 C.. C.. D.. D.. D.. D.. Dn5 D.. Dx. Dx.
-C.. Cv4 C.. Cz3 D.. D.. D.. D.. D.. D.. Dc. D..
-C.. C.. Cr. Cz3 C.. D.. Gia G.. G.. D.. D.. G..
-Ea6 C.. C.. C.. C.. G.. Gia G.. G.. G.. G.. G..
-Ea6 E8. E.. E.. E.. G.. Gia Gp. G.. Go9 Go9 G..
-E.. E.. E.. E.. E.. G.. Gp. G.. G.. G.. G.. G..
-E.. B.. A.. Ab1 A.. G.. G.. G.. G.. Gob Gob F..
-Bg2 Br. A.. Ab1 A.. A.. G.. G.. G.. F.. G.. Fe.
-Bg2 B.. A.. A.. A.. A.. G.. F.. F.. F.. F.. Fe.
-Bg2 B.. B.. A.. F.. Fm8 Fm8 F.. F.. F.. F.. F..
-B.. B.. B.. Ac. A.. F.. F.. F.. F.. F.. Fm7 Fm7
-open Home 2 4 N door
-open Home 4 11 E door
-open Home 5 3 S door
-open Home 5 5 E door
-open Home 12 4 W door
-open Home 11 4 E door
-open Home 4 1 W window
-open Home 4 12 E window
-open Home 9 1 W window
-open Home 12 5 S window
-person A Adam m scarf
-person B Bea f hat
-person C Carl m
-person D Dan m
-person E Eli m hat
-person F Faye f hat
-person G Gus m glasses
-person H Hugo m scarf
-person I Ivan m hat,glasses
-person J Jade f
+A.. Az1 G.. G.. G4. B.. Bp. B.. B.. Bi3 F.. Fb8
+A.. Az1 G.. G.. B.. B.. B22 B22 B.. Bi3 F.. Fb8
+Gd9 Gd9 Gr. G.. G.. B.. B.. B22 Bc. Bi3 B.. F..
+G.. G.. G.. G.. G.. G.. G.. B.. B.. B.. B.. F..
+G.. Gr. Gda Gda G.. G.. B.. B.. B.. B.. Bc. F..
+G.. G.. G.. G.. Gp. G.. C.. B.. C.. B.. B.. F..
+G.. G6b G.. Gp. G.. G.. C.. C.. C.. Cx. C.. C..
+G.. G6b D.. D.. G.. G.. C.. Cx. C.. C.. C.. C..
+G.. G.. D.. D.. D.. D.. D.. C.. C.. C.. C.. Cn4
+G.. D.. D.. D.. D.. D8. D8. C.. Ct. C.. Cn4 Cn4
+G4. D.. D.. D.. D.. D97 D97 C.. Cc. C.. C.. C..
+G.. D.. Da6 Da6 E.. E.. Er. C.. Cc. Cl5 Cl5 C..
+open Home 2 2 E door
+open Home 5 7 W door
+open Home 3 11 N door
+open Home 6 11 S door
+open Home 7 7 W door
+open Home 7 12 N door
+open Home 10 2 W door
+open Home 1 1 W window
+open Home 1 12 E window
+open Home 12 9 S window
+person A Anna f scarf
+person B Bea f glasses
+person C Cora f
+person D Dana f hat,glasses
+person E Eva f scarf
+person F Faye f scarf
+person G Gina f hat,scarf
+person H Hana f hat
+person I Ida f hat
+person J Jack m
 person K Karl m
-silent V Vicky f
-clue A dir E -1 0
-clue A others glasses 1
-clue B offset J * -2
-clue B is in B|D
-clue C is beside a
-clue D is not sees e
-clue D only on m
-clue E dist K 11
-clue F with G
-clue G dir H 1 -1
-clue G is on v
-clue G is row 2
-clue H is col 5
-clue I is line col c
-clue J is not on i
-clue K is in A
-clue K is sees c
-clue * count 0 on r
-extra A is in F|G
-extra B is in A|D
-extra D is row 11
-extra E is line row o
-extra E is line col m
-extra F is in B|C
-extra F is front door
-extra H is sees n
-extra I is not sees b
-extra I is on o
-extra J is in C|F
-extra J is row 12
-extra K is on b
-solution A=1:4:9 B=1:3:8 C=1:7:1 D=1:11:7 E=1:6:12 F=1:5:3 G=1:2:2 H=1:1:5 I=1:8:11 J=1:12:10 K=1:9:4 V=1:10:6
+silent V Victor m
+clue A alonewith I
+clue B is beside i
+clue C dist D 11
+clue C is line col d
+clue C is sees 9
+clue D is not beside x
+clue E others scarf 1
+clue F is line row d
+clue G notwith B
+clue H dist J 9
+clue H is col 7
+clue H is front door
+clue I offset A -1 *
+clue I only on z
+clue J is col 9
+clue K is col 11
+clue K is sees x
+clue * count 0 on n
+clue * count 1 on 8
+extra A is line row z
+extra A is not sees i
+extra B is not sees 2
+extra B is line col l
+extra D is not sees c
+extra D is in C|G
+extra E is in D|G
+extra E is in F|G
+extra F is row 3
+extra F is sees r
+extra G is not sees 6
+extra G is in B|C
+extra J is not sees n
+extra J is in C|D
+solution A=1:2:1 B=1:4:10 C=1:11:4 D=1:8:12 E=1:6:3 F=1:3:5 G=1:9:8 H=1:5:7 I=1:1:2 J=1:12:9 K=1:7:11 V=1:10:6
 ''',
   '''
 case cat-huge-098

@@ -290,7 +290,9 @@ void main() {
     for (final text in christmasPackCases) {
       final x = parseCase(text);
       for (final b in x.barred) {
-        if (b.kinds.isEmpty) continue;
+        // The kinds the line names: none wholly inside barred areas
+        // (owner, 2026-12-07, problem 116).
+        if (barredLine(x, b).kinds.isEmpty) continue;
         seen++;
         final line = stripLinks(en.barredRule(x, b, Mode.christmas));
         final roLine = stripLinks(ro.barredRule(x, b, Mode.christmas));

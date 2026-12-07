@@ -462,6 +462,9 @@ const Map<String, DeNoun> deObjects = <String, DeNoun>{
 /// is ever on them, so only a Cats sentence says it ("in einem **Baum**").
 const Set<String> deInKinds = <String>{
   'tree', 'apple tree', 'cardboard box', 'basket', 'cat tunnel', 'cat bed', //
+  // The bathtub, for everyone (owner, 2026-12-07, problem 118,
+  // "Everyone, every mode"; `inObjectKinds`).
+  'bathtub',
 };
 
 /// Areas (`NameKind.area`), each with its preposition, as English shows

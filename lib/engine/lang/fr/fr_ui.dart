@@ -147,6 +147,7 @@ mixin FrUi on WordingBase, FrCommon {
       ObjectUse.inside3 =>
         "$who peuvent être dedans, à l'avant, au milieu ou à l'arrière.",
       ObjectUse.tractorSeat => '$who ne peuvent être que sur le siège arrière.',
+      ObjectUse.getIn => '$who peuvent se mettre dedans.',
       ObjectUse.standOn => '$who peuvent se tenir dessus.',
       ObjectUse.nobody => 'Personne ne peut être ici.',
       ObjectUse.catsOnTop => "Les chats peuvent s'asseoir dessus.",

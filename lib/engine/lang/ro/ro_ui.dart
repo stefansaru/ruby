@@ -137,12 +137,15 @@ mixin RoUi on WordingBase, RoNames, RoCommon {
   String objectUse(ObjectUse use, Mode mode, String object) {
     final who = mode == Mode.christmas ? 'Prietenii' : 'Oamenii';
     final it = roObjects[object]?.it ?? 'el';
+    // "pe ea" on a sledge ([roOnVehicles]; owner, 2026-12-07, problem 119).
+    final inIt = roOnVehicles.contains(object) ? 'pe' : 'în';
     return switch (use) {
-      ObjectUse.inside1 => '$who pot fi în $it.',
-      ObjectUse.inside2 => '$who pot fi în $it, în față sau în spate.',
+      ObjectUse.inside1 => '$who pot fi $inIt $it.',
+      ObjectUse.inside2 => '$who pot fi $inIt $it, în față sau în spate.',
       ObjectUse.inside3 =>
-        '$who pot fi în $it, în față, la mijloc sau în spate.',
+        '$who pot fi $inIt $it, în față, la mijloc sau în spate.',
       ObjectUse.tractorSeat => '$who pot sta doar pe scaunul din spate.',
+      ObjectUse.getIn => '$who pot fi în $it.',
       ObjectUse.standOn => '$who pot sta pe $it.',
       ObjectUse.nobody => 'Nimeni nu poate fi aici.',
       ObjectUse.catsOnTop => 'Pisicile pot sta deasupra.',
