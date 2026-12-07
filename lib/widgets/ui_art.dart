@@ -18,6 +18,7 @@ import '../engine/wording.dart' show Mode;
 import '../theme/faces.dart';
 import '../theme/mode_look.dart';
 import 'art.dart';
+import 'side_bar.dart';
 
 abstract final class UiArt {
   /// The badge of a piece on its own square, and on a wrong one.
@@ -551,7 +552,8 @@ class _PixelButtonState extends State<PixelButton> {
 /// band ([ModeLook.band]), a band of the same wood lies on top of the bar
 /// with the mode's bar ornaments on it ([BarOrnaments]), between the
 /// phone's own bar and the title, so that they cover neither.
-class PixelAppBar extends StatelessWidget implements PreferredSizeWidget {
+class PixelAppBar extends StatelessWidget
+    implements PreferredSizeWidget, SideBarSource {
   const PixelAppBar({
     this.title,
     this.actions,
@@ -590,6 +592,25 @@ class PixelAppBar extends StatelessWidget implements PreferredSizeWidget {
   Size get preferredSize => Size.fromHeight(
     kToolbarHeight + _band + (bottom?.preferredSize.height ?? 0),
   );
+
+  /// In landscape (APP-UX-033): the back arrow (or [leading]) at the top,
+  /// the title sideways when it fits, [actions] at the bottom, on the wood
+  /// with no band; [bottom] goes across the top of the page ([under]).
+  @override
+  Widget side(BuildContext context) {
+    final implied = ModalRoute.of(context)?.impliesAppBarDismissal ?? false;
+    return SideBar(
+      look: look,
+      child: SideBarColumn(
+        leading: leading ?? (implied ? const BackButton() : null),
+        title: title,
+        actions: actions ?? const <Widget>[],
+      ),
+    );
+  }
+
+  @override
+  PreferredSizeWidget? get under => bottom;
 
   @override
   Widget build(BuildContext context) => ValueListenableBuilder<Art?>(

@@ -37,7 +37,7 @@ const Map<String, String> plLessons = <String, String>{
       'Karty',
   // ChatGPT + Gemini (second opinion), 2026-12-06: not "podpowiada", a hint's word.
   'Everyone who was here has a card. What a card says is true, and it tells you where that {one} was.':
-      'Każdy, kto tu był, ma kartę. Zeznanie na karcie jest prawdziwe. Mówi, gdzie {one:byl} {one:ten} {one}.',
+      'Każdy, kto tu był, ma kartę. Wypowiedź na karcie jest prawdziwa. Mówi, gdzie {one:byl} {one:ten} {one}.',
   'Your goal':
       'Twój cel',
   "Find everyone's square. Exactly one of them shared an [[area|area]] with {V}: that is {culprit}.":
@@ -106,7 +106,7 @@ const Map<String, String> plLessons = <String, String>{
   'The tick':
       'Ptaszek',
   '{A} turns green: the right square. The green tick says the statement fits. The game then selects the next {one}.':
-      '{A} jest teraz {A:zaznaczony} na zielono: to dobre pole. Zielony ptaszek mówi, że zeznanie pasuje. Potem gra sama wybiera {one:nastepnego} {one:acc}.',
+      '{A} jest teraz {A:zaznaczony} na zielono: to dobre pole. Zielony ptaszek mówi, że wypowiedź pasuje. Potem gra sama wybiera {one:nastepnego} {one:acc}.',
   'A mistake, on purpose':
       'Celowy błąd',
   '{B} was in the Hills, in row 3. Put {B} in row 1 anyway: tap the lit square.':
@@ -114,7 +114,7 @@ const Map<String, String> plLessons = <String, String>{
   'The red cross':
       'Czerwony krzyżyk',
   '{B} turns red: the wrong square. That square is in the Hills, so that statement has a tick. It is not in row 3, so that one has a red cross.':
-      '{B} jest teraz {B:zaznaczony} na czerwono: to złe pole. To pole jest na pagórkach, więc przy zeznaniu o pagórkach jest ptaszek. Pole nie leży w rzędzie 3, więc przy zeznaniu o rzędzie 3 jest czerwony krzyżyk.',
+      '{B} jest teraz {B:zaznaczony} na czerwono: to złe pole. To pole jest na pagórkach, więc przy wypowiedzi o pagórkach jest ptaszek. Pole nie leży w rzędzie 3, więc przy wypowiedzi o rzędzie 3 jest czerwony krzyżyk.',
   'Take it back':
       'Cofnij ruch',
   'Tap {B} on the [[grid|grid]] to lift {B:him} off again.':
@@ -136,9 +136,9 @@ const Map<String, String> plLessons = <String, String>{
   'One green mark is left. Tap it.':
       'Został jeden zielony znaczek. Dotknij go.',
   'One more statement':
-      'Jeszcze jedno zeznanie',
+      'Jeszcze jedna wypowiedź',
   'The lightbulb on a card gives one more true statement. No case needs these extra statements; they are there when you want a little help. Tap it.':
-      'Żarówka na karcie pokazuje jeszcze jedno prawdziwe zeznanie. Każdą sprawę da się rozwiązać bez dodatkowych zeznań. Skorzystaj z nich, jeśli potrzebujesz pomocy. Dotknij żarówki.',
+      'Żarówka na karcie pokazuje jeszcze jedną prawdziwą wypowiedź. Każdą sprawę da się rozwiązać bez dodatkowych wypowiedzi. Skorzystaj z nich, jeśli potrzebujesz pomocy. Dotknij żarówki.',
   'Start again':
       'Zacznij od nowa',
   'The round arrow clears the board. Tap it.':
@@ -201,9 +201,9 @@ const Map<String, String> plLessons = <String, String>{
   'Four rows, five columns, three {ones} and {V}. Every row holds exactly one of them, and one column stays empty.':
       'Cztery rzędy, pięć kolumn, trzy {ones} i {V}. W każdym rzędzie jest dokładnie jedno z nich, a jedna kolumna zostaje pusta.',
   'Above the statements':
-      'Nad zeznaniami',
+      'Nad wypowiedziami',
   'The game tells you this here, above the statements.':
-      'Gra mówi ci o tym tutaj, nad zeznaniami.',
+      'Gra mówi ci o tym tutaj, nad wypowiedziami.',
   '{A} was beside a pig':
       '{A} {A:byl} obok świnki',
   'The square to its left is across a wall, so only the square above the pig is beside it.':
@@ -290,7 +290,7 @@ const Map<String, String> plLessons = <String, String>{
   'Comparing two':
       'Jedno względem drugiego',
   'These statements say where one {one} was compared with another. Each word has one meaning.':
-      'Te zeznania mówią, gdzie {one:jeden} {one} {one:byl} względem {one:innego}. Każde słowo ma jedno znaczenie.',
+      'Te wypowiedzi mówią, gdzie {one:jeden} {one} {one:byl} względem {one:innego}. Każde słowo ma jedno znaczenie.',
   'In a row above':
       'W wyższym rzędzie',
   '{B} was **in a row above** {D}: any higher row, in any column. It does not mean directly above.':
@@ -356,7 +356,7 @@ const Map<String, String> plLessons = <String, String>{
   'One of two areas':
       'Jeden z dwóch obszarów',
   '{A} was in the Kitchen **or** the Garden. The statement does not say which. The other statements decide.':
-      '{A} {A:byl} w kuchni **albo** w ogrodzie. Zeznanie nie mówi, w którym z nich. Rozstrzygną to inne zeznania.',
+      '{A} {A:byl} w kuchni **albo** w ogrodzie. Wypowiedź nie mówi, w którym z nich. Rozstrzygną to inne wypowiedzi.',
   'The Kitchen?':
       'Kuchnia?',
   "One of these is in {C}'s column. The other is beside the table, and {A} was **not** beside a table.":
@@ -378,7 +378,7 @@ const Map<String, String> plLessons = <String, String>{
       'Sam, sam z kimś, 1 inny, więcej i jak liczy się {V}',
   // ChatGPT + Gemini (second opinion), 2026-12-06 (the words: Gemini): not "liczą, kto".
   'These statements count who shared an [[area|area]]. {TheV} counts too, and the statement says so.':
-      'Te zeznania mówią, kto był razem w jednym [[area|obszarze]] i ile ich tam było. {TheV} też się liczy, a zeznanie mówi to wprost.',
+      'Te wypowiedzi mówią, kto był razem w jednym [[area|obszarze]] i ile ich tam było. {TheV} też się liczy, a wypowiedź mówi to wprost.',
   'Alone':
       'Sam',
   '**Alone**: nobody else was in that [[area|area]], not even {V}.':
@@ -425,16 +425,16 @@ const Map<String, String> plLessons = <String, String>{
   'Hats, Glasses and Counting':
       'Kapelusze, okulary, liczenie',
   'Hats and glasses, {men} and {women}, and statements about everyone':
-      'Kapelusze, okulary, {ones:men}, {ones:women}, zeznania o wszystkich',
+      'Kapelusze, okulary, {ones:men}, {ones:women}, wypowiedzi o wszystkich',
   'Hats and glasses':
       'Kapelusze i okulary',
   'Some {ones} wear a hat or glasses. You see it on their portrait and on their card. It only matters when a statement talks about it.':
-      'Niektóre {ones} noszą kapelusz albo okulary. Widać to na ich portrecie i na karcie. Ma to znaczenie tylko wtedy, gdy mówi o tym zeznanie.',
+      'Niektóre {ones} noszą kapelusz albo okulary. Widać to na ich portrecie i na karcie. Ma to znaczenie tylko wtedy, gdy mówi o tym wypowiedź.',
   'Statements about everyone':
-      'Zeznania o wszystkich',
+      'Wypowiedzi o wszystkich',
   // Gemini + ChatGPT (second opinion), 2026-12-06 (the words: ChatGPT).
   'Nobody says these statements, and they are always true. They are about everyone in the case together, not about one {one}.':
-      'Nikt nie składa tych zeznań. Są zawsze prawdziwe. Mówią o wszystkich w tej sprawie naraz, a nie o jednym z nich.',
+      'Te wypowiedzi nie należą do nikogo. Są zawsze prawdziwe. Mówią o wszystkich w tej sprawie naraz, a nie o jednym z nich.',
   'Everyone with glasses':
       'Każdy w okularach',
   'Only {B} wears glasses, so {B} was on a chair. {B} was in the Bar, and the Bar has one chair.':
@@ -457,7 +457,7 @@ const Map<String, String> plLessons = <String, String>{
   'Exactly 1 other {man}':
       'Dokładnie 1 inny {one:man}',
   '{TheV} never counts in a statement about {men} or {women}. {B} is in the Bar, so the {man} with {C} in the Garden is {D}.':
-      'Gdy w zeznaniu liczą się tylko {ones:men} albo tylko {ones:women}, {V} nigdy się nie liczy. {B} jest w barze, więc {one:man} z {C:ins} w ogrodzie to {D}.',
+      'Gdy w wypowiedzi liczą się tylko {ones:men} albo tylko {ones:women}, {V} nigdy się nie liczy. {B} jest w barze, więc {one:man} z {C:ins} w ogrodzie to {D}.',
   "Row 5 of the Garden, and column 1 is {A}'s.":
       'Rząd 5 w ogrodzie, a kolumna 1 należy do {A:gen}.',
   // ---- lesson-10 ----
@@ -473,7 +473,7 @@ const Map<String, String> plLessons = <String, String>{
   'Its own numbers':
       'Własne numery',
   'Each [[grid|grid]] has its own rows and columns, numbered from 1, so a statement says which grid it means. Anyone can be on either grid.':
-      'Każda [[grid|plansza]] ma własne rzędy i kolumny, numerowane od 1, więc zeznanie mówi, o którą planszę chodzi. Każdy może być na dowolnej z nich.',
+      'Każda [[grid|plansza]] ma własne rzędy i kolumny, numerowane od 1, więc wypowiedź mówi, o którą planszę chodzi. Każdy może być na dowolnej z nich.',
   '{A} was in the Kitchen, in a corner of the [[grid|grid]]. The Kitchen has one.':
       '{A} {A:byl} w kuchni, w rogu [[grid|planszy]]. Kuchnia ma jeden taki róg.',
   "{B} was on the sofa, in column 3 Downstairs: row 1 or row 2. Row 1 there is {A}'s.":
@@ -545,7 +545,7 @@ const Map<String, String> plLessons = <String, String>{
   'A rule for this case':
       'Zasada tej sprawy',
   'A case can have a rule of its own, shown above the statements. Here no two {ones} were next to each other, **not even diagonally**.':
-      'Sprawa może mieć własną zasadę, pokazaną nad zeznaniami. Tutaj nikt z nikim nie sąsiadował, **nawet na ukos**.',
+      'Sprawa może mieć własną zasadę, pokazaną nad wypowiedziami. Tutaj nikt z nikim nie sąsiadował, **nawet na ukos**.',
   '{D} and {A}':
       '{D} i {A}',
   '{D} was exactly 1 column to the right of {A}. So {A} is in a corner of column 1, not of column 5, and {D} is in column 2. The Station has one square there.':
@@ -568,20 +568,20 @@ const Map<String, String> plLessons = <String, String>{
   'One Liar':
       'Jeden kłamca',
   'A case with its own rule: one statement is false':
-      'Sprawa z własną zasadą: jedno zeznanie jest fałszywe',
+      'Sprawa z własną zasadą: jedna wypowiedź jest fałszywa',
   'One liar':
       'Jeden kłamca',
   'The rule of this case: exactly **one** statement is false. All the others are true.':
-      'Zasada tej sprawy: dokładnie **jedno** zeznanie jest fałszywe. Wszystkie pozostałe są prawdziwe.',
+      'Zasada tej sprawy: dokładnie **jedna** wypowiedź jest fałszywa. Wszystkie pozostałe są prawdziwe.',
   'Two that cannot both be true':
-      'Dwa sprzeczne zeznania',
+      'Dwie sprzeczne wypowiedzi',
   // ChatGPT + Gemini (second opinion), 2026-12-06 (the words: Gemini): two statements, not one.
   '{A} says: in row 1, and on a chair. Row 1 has no chair. One of the two is the lie.':
-      '{A} ma dwa zeznania: „w rzędzie 1” i „na krześle”. W rzędzie 1 nie ma krzesła. Jedno z tych dwóch zeznań to kłamstwo.',
+      '{A} ma dwie wypowiedzi: „w rzędzie 1” i „na krześle”. W rzędzie 1 nie ma krzesła. Jedna z tych dwóch wypowiedzi to kłamstwo.',
   'So the others are true':
       'Czyli pozostałe są prawdziwe',
   "There is only one lie, and it is one of {A}'s. Everything {B} and {C} say is true.":
-      'Kłamstwo jest tylko jedno i jest nim jedno z zeznań {A:gen}. Wszystko, co mówią {B} i {C}, jest prawdą.',
+      'Kłamstwo jest tylko jedno i jest nim jedna z wypowiedzi {A:gen}. Wszystko, co mówią {B} i {C}, jest prawdą.',
   'In the Hall, in a corner of the [[grid|grid]].':
       'W holu, w rogu [[grid|planszy]].',
   'Beside a rose bush, in row 2.':
@@ -589,10 +589,10 @@ const Map<String, String> plLessons = <String, String>{
   'Which one is the lie?':
       'Które to kłamstwo?',
   "The chairs: one is in {C}'s row and the other in {B}'s row. {A} was on neither. So 'on a chair' is the lie.":
-      'Krzesła: jedno jest w rzędzie {C:gen}, a drugie w rzędzie {B:gen}. {A} nie {A:byl} na żadnym z nich. Czyli kłamstwem jest zeznanie o krześle.',
+      'Krzesła: jedno jest w rzędzie {C:gen}, a drugie w rzędzie {B:gen}. {A} nie {A:byl} na żadnym z nich. Czyli kłamstwem jest wypowiedź o krześle.',
   // owner, 2026-12-06 (review walkthrough): the English changed.
   "So {A}'s 'row 1' is true. Columns 1 and 3 are taken and a rose bush blocks the square in column 4.":
-      'Czyli zeznanie {A:gen} o rzędzie 1 jest prawdziwe. Kolumny 1 i 3 są zajęte, a pole w kolumnie 4 blokuje krzew róży.',
+      'Czyli wypowiedź {A:gen} o rzędzie 1 jest prawdziwa. Kolumny 1 i 3 są zajęte, a pole w kolumnie 4 blokuje krzew róży.',
   'Row 3 and column 4 are left.':
       'Zostały rząd 3 i kolumna 4.',
   'When you are stuck':

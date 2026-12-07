@@ -22,6 +22,7 @@ import '../theme/mode_look.dart';
 import '../widgets/art.dart';
 import '../widgets/case_grid.dart';
 import '../widgets/pixel_undo.dart';
+import '../widgets/side_bar.dart';
 import '../widgets/spotlight.dart';
 import '../widgets/term_picture.dart';
 import '../widgets/ui_art.dart';
@@ -1510,9 +1511,10 @@ class _CaseScreenState extends State<CaseScreen> with TickerProviderStateMixin {
       placeTop,
       MediaQuery.sizeOf(context).width,
     );
-    final screen = Scaffold(
-      backgroundColor: Colors.transparent,
-      appBar: CaseBar(
+    // The bar across the top, or on the left in landscape (APP-UX-033).
+    final side = barOnSide(context);
+    final screen = BarScaffold(
+      bar: CaseBar(
         look: barLook,
         placeTop: placeTop,
         onTapTop: _showTitle,
@@ -1671,9 +1673,12 @@ class _CaseScreenState extends State<CaseScreen> with TickerProviderStateMixin {
           Positioned(
             top:
                 MediaQuery.paddingOf(context).top +
-                PixelAppBar(look: barLook).preferredSize.height +
+                (side ? 0 : PixelAppBar(look: barLook).preferredSize.height) +
                 6,
-            left: 16,
+            // Beside the bar in landscape (APP-UX-033).
+            left: side
+                ? sideBarWidth + MediaQuery.paddingOf(context).left + 16
+                : 16,
             right: 16,
             child: TitleToast(
               caseBarLine(c, widget.index, lesson: lesson != null),

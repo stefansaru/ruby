@@ -110,7 +110,11 @@ mixin EsCommon on WordingBase, EsNames {
   /// "la **silla**" when the case has only one, denied or not (GEN-074;
   /// owner, 2026-12-05; agent draft, TODO 142); [a] after "a", joined to
   /// the article: "junto al **coche**". [have] after "tener": denied, it
-  /// keeps "ninguna", as the English keeps "has **no** rug".
+  /// keeps "ninguna", as the English keeps "has **no** rug". [plain]
+  /// leaves the bold off the object (its link stays): "No tenía ninguna
+  /// silla en su **columna**", as the English "She had **no** chair in
+  /// her **column**." (2026-12-07, open rows: the English bolds the object
+  /// of these two denied frames, "had no" and "this square has no", not).
   String aObject(
     CaseDef c,
     int kind, {
@@ -118,9 +122,11 @@ mixin EsCommon on WordingBase, EsNames {
     bool bare = false,
     bool a = false,
     bool have = false,
+    bool plain = false,
   }) {
     final n = objectOf(c, kind);
-    final marked = '**${objectMark(c.kinds[kind], n.word)}**';
+    final link = objectMark(c.kinds[kind], n.word);
+    final marked = plain ? link : '**$link**';
     if (onlyOne(c, kind) && !(have && denied)) {
       return '${a ? n.al : n.el} $marked';
     }
@@ -210,9 +216,9 @@ mixin EsStatements on WordingBase, EsNames, EsCommon {
         return '$was ${<String>[for (final int a in areas) inArea(c, a, linked: true)].join(neg ? ' ni ' : ' o ')}';
       case OnKind(:final int kind):
         // Of a square: "tiene una **silla**", "**no** tiene ninguna
-        // **silla**".
+        // silla" (the denied object plain, 2026-12-07, open rows).
         if (now) {
-          return '$had ${aObject(c, kind, denied: neg, bare: true, have: true)}';
+          return '$had ${aObject(c, kind, denied: neg, bare: true, have: true, plain: neg)}';
         }
         final on =
             (esInKinds.contains(c.kinds[kind].name) ||
@@ -270,10 +276,37 @@ mixin EsStatements on WordingBase, EsNames, EsCommon {
                   '${(esInKinds.contains(c.kinds[k].name) || insideVehicle(c, k, mode)) ? 'en' : 'sobre'} '
                   '${_ello(objectOf(c, k))}'
             : '';
-        return '$had ${aObject(c, k, denied: neg, bare: true, have: true)} '
+        return '$had ${aObject(c, k, denied: neg, bare: true, have: true, plain: neg)} '
             'en su **$line**$notOn';
     }
   }
+
+  /// The object and the count of a denied "on exactly N sides", or null:
+  /// [t] said with [denied] (a "no" put before it) denies the count. Such
+  /// a line says "El número de lados con una **mesa** **no** era
+  /// exactamente **1**": "**No** tenía una mesa en exactamente 1 lado"
+  /// read as "no table" (ChatGPT final + Gemini + agent, 2026-12-07, open
+  /// rows; the statement, the wrong-square line and the hint's square, as
+  /// French since 2026-12-06).
+  (int, int)? notExactSides(CellTest t, {bool denied = false}) {
+    var inner = t;
+    var odd = false;
+    while (inner is Not) {
+      inner = inner.inner;
+      odd = !odd;
+    }
+    if (odd == denied) return null;
+    if (inner case BesideKind(:final int kind, exactly: final int n)) {
+      return (kind, n);
+    }
+    return null;
+  }
+
+  /// "El número de lados con una **mesa** **no** era exactamente **1**":
+  /// the denied count of sides; [now] in the present, of a square.
+  String notExactly(CaseDef c, int kind, int n, {bool now = false}) =>
+      'el número de ${term('sides', 'lados')} con ${aObject(c, kind)} '
+      '**no** ${now ? 'es' : 'era'} exactamente **$n**';
 
   /// "él", "ella", "ellos", "ellas": the pronoun of noun [n].
   String _ello(EsNoun n) =>
@@ -372,6 +405,9 @@ mixin EsStatements on WordingBase, EsNames, EsCommon {
     String unit(int n, String one, String many) => '$n ${n == 1 ? one : many}';
     switch (clue) {
       case Is(:final CellTest test):
+        if (notExactSides(test) case (final int k, final int n)) {
+          return '${cap(notExactly(c, k, n))}.';
+        }
         return '${cap(phrase(c, test, mode: mode))}.';
       case Rel(
         :final int other,
@@ -489,9 +525,20 @@ mixin EsStatements on WordingBase, EsNames, EsCommon {
           return '**${term('general', 'Nadie')}** ${phrase(c, test, mode: mode)}, y '
               '$thing **tampoco**.';
         }
-        final they =
-            'Contando $thing, ${term('general', 'exactamente')} **$count**';
-        return '$they ${phrase(c, test, plural: count != 1, mode: mode)}.';
+        // "Contando el rubí, había exactamente **2** en el **Jardín**":
+        // "había" and the place, the verb "estaban" left out; a test on
+        // "tener" or "ver" keeps its verb after "que" ("había exactamente
+        // 2 que tenían una mesa ...") (ChatGPT final + Gemini + agent,
+        // 2026-12-07, open rows; "Contando el rubí, exactamente 2 estaban
+        // en el Jardín" until then).
+        final p = phrase(c, test, plural: count != 1, mode: mode);
+        final rest = p.startsWith('estaban ')
+            ? p.substring('estaban '.length)
+            : p.startsWith('estaba ')
+            ? p.substring('estaba '.length)
+            : 'que $p';
+        return 'Contando $thing, había ${term('general', 'exactamente')} '
+            '**$count** $rest.';
       case More(:final int more, :final int fewer):
         return 'Contando $thing, había **${term('general', 'más')}** '
             '${inArea(c, more)} que ${inArea(c, fewer)}.';

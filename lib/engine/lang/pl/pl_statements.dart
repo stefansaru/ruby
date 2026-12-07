@@ -47,7 +47,7 @@ String upFirst(String marked) => marked.replaceFirstMapped(
 );
 
 /// [marked] with a small first letter, whatever marks stand before it:
-/// a statement quoted after a colon ("Zeznanie Carla: był obok stołu").
+/// a statement quoted after a colon ("Wypowiedź Carla: był obok stołu").
 String downFirst(String marked) => marked.replaceFirstMapped(
   _lead,
   (Match m) => '${m.group(1)}${m.group(2)!.toLowerCase()}',
@@ -131,7 +131,13 @@ mixin PlStatements on WordingBase, PlNames {
         final notOn = !neg && c.canBeOnKind(k)
             ? ', ale **nie** ${byl(g)} ${onPrep(c, k, mode)} ${onIt(o.g)}'
             : '';
-        return '$have ${object(k, genitive: neg)} w $line$notOn';
+        // Denied, the object plain (its link kept): "Nie miała krzesła w
+        // swojej **kolumnie**.", as the English "She had **no** chair in
+        // her **column**." (2026-12-07, open rows).
+        final thing = neg
+            ? objectMark(c.kinds[k], o.gen)
+            : object(k, genitive: false);
+        return '$have $thing w $line$notOn';
     }
   }
 
@@ -191,8 +197,10 @@ mixin PlStatements on WordingBase, PlNames {
         said = 'to pole $is_ ${joined(where, neg ? 'ani' : 'albo')}';
       case OnKind(:final int kind):
         final o = objectOf(c, kind);
+        // Denied, the object plain, as the English "this square has **no**
+        // chair" (2026-12-07, open rows).
         said = neg
-            ? 'na tym polu **nie** ma **${o.gen}**'
+            ? 'na tym polu **nie** ma ${o.gen}'
             : 'na tym polu ${o.g == G.pn || o.g == G.pv ? 'są' : 'jest'} '
                   '**${mark(kind, o.nom)}**';
       case BesideKind(:final int kind, :final int? exactly):
@@ -540,7 +548,7 @@ mixin PlStatements on WordingBase, PlNames {
     if (c.noTouch) {
       out.add('${noTouchWords(folkOf(c, mode))}, **nawet na ukos**.');
     }
-    if (c.liar) out.add('Dokładnie **jedno** zeznanie jest **fałszywe**.');
+    if (c.liar) out.add('Dokładnie **jedna** wypowiedź jest **fałszywa**.');
     // The closed water of a Cats case (GEN-070; owner, 2026-12-04,
     // "Approve all"); plain, "Cats don't go in the water.", since
     // 2026-12-05 (owner, problem 86). Agent draft (TODO 142).
@@ -620,14 +628,29 @@ mixin PlStatements on WordingBase, PlNames {
           '${onPrep(c, k, Mode.christmas)} ${ruleThing(c, k).loc ?? ruleThing(c, k).nom}',
         ),
     ];
-    final never = kinds.isEmpty ? '' : ', nigdy ${kinds.join(' ani ')}';
+    // "na A ani na B, ani na C": a comma before every "ani" after the
+    // first, as Polish punctuates a repeated "ani" (exploratory play,
+    // 2026-12-07; it read "ani na sankach ani na długich ławkach ani na
+    // huśtawce").
+    String nor(List<String> items) {
+      final out = StringBuffer();
+      for (final (i, x) in items.indexed) {
+        out.write(switch (i) {
+          0 => x,
+          1 => ' ani $x',
+          _ => ', ani $x',
+        });
+      }
+      return out.toString();
+    }
+    final never = kinds.isEmpty ? '' : ', nigdy ${nor(kinds)}';
     String say(String who, {required bool one}) {
       // "nie mogą być", a rule, not "nie bywają", a habit (ChatGPT +
       // Gemini (second opinion), 2026-12-06; the words: Gemini).
       final be = one ? 'może być' : 'mogą być';
-      if (areas.isEmpty) return '$who nigdy nie $be ${kinds.join(' ani ')}.';
+      if (areas.isEmpty) return '$who nigdy nie $be ${nor(kinds)}.';
       if (line.only) return '$who $be tylko ${joined(areas, 'i')}$never.';
-      return '$who nie $be ${areas.join(' ani ')}$never.';
+      return '$who nie $be ${nor(areas)}$never.';
     }
 
     return plTie(switch (rule.rule) {

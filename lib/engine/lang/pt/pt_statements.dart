@@ -409,7 +409,6 @@ mixin PtStatements on WordingBase, PtNames, PtCommon {
     final s = clue.subject;
     final male = s != null && c.people[s].gender == Gender.male;
     final ele = male ? 'Ele' : 'Ela';
-    final dele = male ? 'dele' : 'dela';
     final dono = male ? Dono.ele : Dono.ela;
     final sozinho = male ? 'sozinho' : 'sozinha';
     // "na área dela": the word opens the card of an area (2026-12-02).
@@ -523,10 +522,12 @@ mixin PtStatements on WordingBase, PtNames, PtCommon {
         return '$only; $thing '
             '${phrase(c, test, thingDono, neg: true, plural: many, mode: mode)}.';
       case AllOthers(:final CellTest test):
-        // Denied of everyone else is said with "ninguém": "Ninguém além
-        // dela estava na Cozinha".
+        // Denied of everyone else is said with "ninguém": "**Fora ela**,
+        // **ninguém** estava na Cozinha" ("Ninguém além dela" could read as
+        // "only she was there"; agent + Gemini, 2026-12-07, open rows).
         if (test is Not) {
-          return '**${term('except', 'Ninguém além')}** $dele '
+          return '**${term('except', 'Fora')} ${ele.toLowerCase()}**, '
+              '**ninguém** '
               '${phrase(c, test.inner, Dono.grupo, mode: mode)}'
               ', nem $thing.';
         }
@@ -535,9 +536,20 @@ mixin PtStatements on WordingBase, PtNames, PtCommon {
             '${phrase(c, test, Dono.grupo, plural: true, mode: mode)}'
             ', e $thing também.';
       case Count(:final CellTest test, :final int count):
-        final they =
-            'Contando $thing, ${term('general', 'exatamente')} **$count**';
-        return '$they ${phrase(c, test, Dono.grupo, plural: count != 1, mode: mode)}.';
+        // "Contando o rato, havia exatamente **1** na **Cozinha**":
+        // "havia" at every count and the place, the verb "estava(m)" left
+        // out; a test on "ter" or "conseguir ver" keeps its verb after
+        // "que" (Gemini + ChatGPT final + agent, 2026-12-07, open rows, for
+        // Portugal and Brazil alike; "Contando o rato, exatamente 1 estava
+        // na Cozinha" until then).
+        final p = phrase(c, test, Dono.grupo, plural: count != 1, mode: mode);
+        final rest = p.startsWith('estavam ')
+            ? p.substring('estavam '.length)
+            : p.startsWith('estava ')
+            ? p.substring('estava '.length)
+            : 'que $p';
+        return 'Contando $thing, havia ${term('general', 'exatamente')} '
+            '**$count** $rest.';
       case More(:final int more, :final int fewer):
         return 'Contando $thing, havia **${term('general', 'mais')}** '
             '${emArea(c, more)} do que ${emArea(c, fewer)}.';
@@ -698,9 +710,12 @@ mixin PtStatements on WordingBase, PtNames, PtCommon {
       ? '${p.gender == Gender.male ? 'O' : 'A'} ${personName(p)}'
       : personName(p);
 
-  /// "Ninguém estava em um quadrado vizinho ao de outro", and with [full]
+  /// "Ninguém estava em um quadrado vizinho do de outro", and with [full]
   /// "nem na diagonal". The same words in the rule and in a hint.
+  /// "vizinho de", the standard form in Portugal and Brazil (Gemini +
+  /// ChatGPT final, 2026-12-07, open rows; "vizinho ao de outro" until
+  /// then).
   String semVizinhos({bool full = false}) =>
-      'Ninguém estava ${emUm(_quadrado)} quadrado vizinho ao de outro'
+      'Ninguém estava ${emUm(_quadrado)} quadrado vizinho do de outro'
       '${full ? ', **nem na diagonal**' : ''}.';
 }

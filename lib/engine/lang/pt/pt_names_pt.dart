@@ -17,6 +17,7 @@ import 'pt_names.dart';
 /// 2026-12-07, problem 127; agent draft, TODO 142). Every other object
 /// takes Brazil's ([brPlurals]).
 const Map<String, N> ptPlurals = <String, N>{
+  'armchair': ('cadeirões', 'mp'),
   'air mattress': ('colchões de ar', 'mp'),
   'beach grass': ('erva de duna', 'f'),
   'bin': ('caixotes do lixo', 'mp'),
@@ -45,6 +46,10 @@ const Map<String, N> ptPlurals = <String, N>{
 };
 
 const Map<String, N> ptObjects = <String, N>{
+  // The everyday armchair of Portugal (ChatGPT final + Gemini, 2026-12-07,
+  // open rows; Brazil's "poltrona" until then). "cadeirão" and "cadeira"
+  // are two words (GEN-069).
+  'armchair': ('cadeirão', 'm'),
   // The objects of input/new26 (owner's room audit, "Approve all",
   // 2026-12-05): agent drafts (TODO 142).
   'vanity unit': ('móvel de lavatório', 'm'),
@@ -260,6 +265,9 @@ const Map<String, N> ptFinds = <String, N>{
 
 const Map<String, N> ptLost = <String, N>{
   'present': ('prenda', 'f'),
+  // "coroa de Natal" (a round wreath; all four, open rows of 2026-12-07)
+  // makes Christmas titles of 43 to 46 letters (GEN-033): kept, with the
+  // owner.
   'wreath': ('grinalda', 'f'),
   // "de brinquedo", not "de brincar" (tutorial audit pt-PT, 2026-12-03).
   'toy_train': ('comboio de brinquedo', 'm'),
@@ -324,6 +332,7 @@ const Map<String, N> ptTitleNouns = <String, N>{
   'Tulip': ('túlipa', 'f'),
   'Bouquet': ('ramo de flores', 'm'),
   'Wreath': ('grinalda', 'f'),
+  'Armchair': ('cadeirão', 'm'),
   'Tambourine': ('pandeireta', 'f'),
   'Headliner': ('cabeça de cartaz', 'm'),
   'Vine': ('liana', 'f'),

@@ -66,7 +66,8 @@
 ///   everyone except   wszyscy oprócz (nikt oprócz)
 ///   more              więcej
 ///   next to (no-touch rule)   sąsiadować; squares "stykają się"
-///   statement         zeznanie
+///   statement         wypowiedź (f.; "zeznanie", testimony to the police,
+///                     until the open rows of 2026-12-07)
 ///   hint              podpowiedź
 ///   case              sprawa
 ///   rule              zasada

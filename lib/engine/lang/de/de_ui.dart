@@ -43,8 +43,11 @@ mixin DeUi on WordingBase, DeCommon, DeStatements {
 
   @override
   String rulesMenuLabel(Mode mode) => switch (mode) {
-    Mode.detective => 'Detektiv-Regeln',
-    Mode.cat => 'Katzen-Regeln',
+    // One spelling for the three (exploratory test, 2026-12-07): closed
+    // compounds, as "Weihnachtsregeln"; "Detektiv-Regeln" and
+    // "Katzen-Regeln" until then.
+    Mode.detective => 'Detektivregeln',
+    Mode.cat => 'Katzenregeln',
     Mode.christmas => 'Weihnachtsregeln',
   };
 

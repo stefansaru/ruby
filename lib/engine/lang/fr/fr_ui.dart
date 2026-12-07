@@ -163,7 +163,14 @@ mixin FrUi on WordingBase, FrCommon {
       ObjectUse.getIn => '$who peuvent être dedans.',
       ObjectUse.standOn => '$who peuvent se tenir dessus.',
       ObjectUse.nobody => 'Personne ne peut être ici.',
-      ObjectUse.catsOnTop => "Les chats peuvent s'asseoir dessus.",
+      // A kind a cat is in says so here too: a cardboard box the case lets
+      // cats climb is still « dans le carton » in the statements and the
+      // case's rule line (owner's GEN-070 words, "A cat can be in it.";
+      // exploratory play, 2026-12-07). Agent draft (TODO 142).
+      ObjectUse.catsOnTop =>
+        frInKinds.contains(object)
+            ? 'Les chats peuvent être dedans.'
+            : "Les chats peuvent s'asseoir dessus.",
       // « dedans » for the kinds a cat is in, as the statements say « dans
       // le pommier », « dans le carton » ([frInKinds]; ChatGPT review +
       // agent, 2026-12-07; « dessus » for every kind until then).

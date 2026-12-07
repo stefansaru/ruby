@@ -895,8 +895,11 @@ solved line; Santa and Mrs Claus local ("Babbo Natale", "Mamma Natale").
   preposition and article in one word, so a sentence cannot put an article in front of a
   name made elsewhere.
 - **"su" for objects**, "in" only for a box, a basket, a cat bed, a cat tunnel and a
-  person in a car. *Why:* Italian says "sull'albero" of a cat in a tree and "sull'autobus"
-  of a passenger; the square is the same (GEN-078 decides the meaning, not the word).
+  person in a car or a bus ("nell'**autobus**" since the open rows of 2026-12-07; the
+  settled list says "in" for a person in a vehicle, and the bus card already says "starci
+  dentro"). *Why:* Italian says "sull'albero" of a cat in a tree, "sulla slitta" of a
+  sleigh, and a cat is "su" every vehicle; the square is the same (GEN-078 decides the
+  meaning, not the word).
 - **Italian changes no pack** (GEN-033): every shipped title is 42 characters or fewer in
   Italian and none reads like another, checked against the packs on 2026-12-07. *Why:* the
   generator chooses titles that fit 42 characters in every language; a longer Italian
@@ -1045,3 +1048,58 @@ Painting in the Dino Room" is now "... in the Hall").
   grid reads as if one of them were open. The statements needed nothing: a kind with
   two or more objects is "a potted plant" there (GEN-074), and the solved line and the
   hint's "is on the seat with a table" name the one object of one square.
+
+## The open rows of 2026-12-07, closed with ChatGPT's final look
+
+The owner, 2026-12-07: "please try to review with ChatGPT the 82 open items ... if the
+review feedback makes sense to you in the languages except romanian and english, please
+consider closing", and by multiple choice the same day: rows that touch an earlier ruling
+or a name may close too when the reasons convince; the settled list stays; Romanian and
+English stay with the owner. ChatGPT gave one final verdict per row with all opinions so
+far (`output/translation/ai/<code>_1207_chatgpt_final.md`); the decisions, row by row, are
+in `output/translation/ai/open_rows_decisions_1207.md` (51 to apply, 8 kept, 23 with the
+owner), and what was applied, before and after, in
+`output/translation/ai/open_rows_applied_1207.md`. All agent drafts (TODO 142).
+
+- **Applied, 45 of the 51**: French 9, Spanish 10, Polish 5, Portuguese (Brazil) 8,
+  Portuguese (Portugal) 4, German 5, Italian 4.
+- **Undone, 6, because a name made a pack differ (GEN-033)**, each kept as it was and
+  left with the owner (the reason is in a comment at the name): Spanish "Campamento" for
+  the Tents (also the Caravan Camp's name and the camp's, so a Detective title read twice
+  in Spanish); Spanish "Patio" / "Jardín" for the Snowy Yard and Snowy Garden (shorter,
+  they let Christmas titles fit that did not, and about ten titles moved); Polish
+  "Klatka schodowa" for the Stairwell (cat titles of 46 to 48 letters, "... na klatce
+  schodowej"); Brazil "Loja de Departamentos" (44) and "Cabana de Pesca" (43); Portugal
+  "coroa de Natal" for the wreath (Christmas titles of 43 to 46). No shorter natural name
+  was found for these. Two Brazilian names took a shorter natural variant instead:
+  "Recanto da Leitura" for the Reading Nook (not "Cantinho da Leitura", 43 in a cat
+  title) and "Jardim Suspenso" for the Rooftop Garden (not "Jardim no Terraço", 43 and
+  46). The packs are unchanged.
+- **Notable changes.** Polish says "wypowiedź" (feminine) for a statement everywhere,
+  not "zeznanie", testimony to the police or a court (the ruling of 2026-12-07, no crime
+  words): "Jeszcze jedna wypowiedź", "Dokładnie **jedna** wypowiedź jest **fałszywa**",
+  "Te wypowiedzi nie należą do nikogo", the title word too. The Polish row and column
+  rule is a sentence: "W każdym rzędzie i w każdej kolumnie może być najwyżej jedna
+  osoba." (the owner's "never two" kept: an empty row stays possible); the books say
+  "**Nigdy nie stawiaj dwóch** osób ...". Shared frames reworked: French counts drop
+  "qui était" ("il y en avait exactement **0** sur le **long banc**") and say "il y en
+  avait **plus**" (not "plus de monde", wrong when the ruby counts), "qui portait des
+  **lunettes**" for a look, and a square's view from the square ("Depuis la case ..., on
+  **voit** la **table**"); Spanish and Portuguese counts say "había" / "havia" ("Contando
+  el rubí, había exactamente **2** en el **Jardín**"; Portugal and Brazil alike); Spanish
+  "El número de lados con una **mesa** **no** era exactamente **1**." as French; German
+  "Zählt man den Rubin mit, ..."; Portuguese "**Fora ela**, **ninguém** estava ..." and
+  "vizinho do de outro" (both countries). The object of "had no X in her column" and
+  "this square has no X" is no longer bold in Spanish and Polish, as the English. Italian
+  puts a person "nell'**autobus**". New approved overlaps in
+  `test/lang/area_names_test.dart`, each with its reason: Italian Flower Rows / planter
+  and / flower stall ("Vialetti fioriti", "bancarella dei mazzi di fiori"), Brazil Mail
+  Room / mail sacks and / postbox ("Sala do Correio"; Portugal reads it too, the same two
+  entries) and Christmas Market / fir tree ("Feira de Natal").
+- **With the owner**: the 23 rows of Romanian (22) and English (US) (1), untouched, and
+  the 6 undone above.
+
+*Why:* the owner asked to close what convinces; every applied row has two or more of the
+four opinions behind it (ChatGPT's first and final, Gemini, the agent), and a row that
+changes a shipped title is not applied without the owner (the round regenerated no
+pack).

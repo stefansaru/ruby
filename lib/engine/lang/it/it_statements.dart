@@ -43,11 +43,14 @@ const Set<String> itInKinds = <String>{
   'bathtub',
 };
 
-/// The vehicles a person is "in" in Italian ("in macchina"); on every
-/// other one a person goes "su" as Italian says it ("sull'autobus", "sulla
-/// slitta", "sul trattore"). GEN-078: the meaning is the square, the same
-/// either way.
-const Set<String> itInVehicles = <String>{'car'};
+/// The vehicles a person is "in" in Italian ("in macchina",
+/// "nell'autobus"); on every other one a person goes "su" as Italian says
+/// it ("sulla slitta", "sul trattore"), and a cat is "su" every vehicle.
+/// The bus joined the car with the open rows of 2026-12-07 (agent + Gemini:
+/// the settled list says "in" for a person in a vehicle, and the bus card
+/// already says "starci dentro"; "sull'autobus" until then). GEN-078: the
+/// meaning is the square, the same either way.
+const Set<String> itInVehicles = <String>{'car', 'bus'};
 
 /// Which story a sentence is told in: it decides who is counted.
 enum ItCast { people, cats, christmas }

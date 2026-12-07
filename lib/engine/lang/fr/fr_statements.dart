@@ -247,8 +247,8 @@ mixin FrStatements on WordingBase, FrCommon {
         return '$be dans un **${term('areacorner', 'coin')}** de $poss '
             '${term('area', 'zone')}';
       case Sees(:final int kind):
-        // Of a square: "a **vue** sur une fontaine", "n'a **pas** **vue**
-        // sur une fontaine".
+        // Of a square it is said from the square ([oneSees]); "a **vue**
+        // sur" is left for a caller that has no other way.
         if (now) {
           return '$have **${term('see', 'vue')}** sur ${aObject(c, kind)}';
         }
@@ -302,6 +302,21 @@ mixin FrStatements on WordingBase, FrCommon {
     }
     return null;
   }
+
+  /// The object of a "sees" test and whether [t], said with [denied],
+  /// denies it; null for any other test. A square's view is said from it,
+  /// "Depuis la case ..., on **voit** la **table**" (2026-12-07, open
+  /// rows, all four; "La case ... a **vue** sur la table" until then).
+  (int, bool)? seesOf(CellTest t, {bool denied = false}) {
+    final (CellTest inner, bool odd) = _unwrap(t);
+    if (inner case Sees(:final int kind)) return (kind, odd != denied);
+    return null;
+  }
+
+  /// "on **voit** la **table**", "on ne **voit** **pas** de **table**".
+  String oneSees(CaseDef c, int kind, bool denied) => denied
+      ? "on ne **${term('see', 'voit')}** **pas** ${notObject(c, kind)}"
+      : "on **${term('see', 'voit')}** ${aObject(c, kind)}";
 
   // ---- who a statement counts -------------------------------------------
   //
@@ -360,8 +375,11 @@ mixin FrStatements on WordingBase, FrCommon {
     final (one, ones, fem) = folk(c, mode, find);
     final base = many ? ones : one;
     if (s.trait == null) return (base, fem);
+    // "qui portait des **lunettes**", not "avec des lunettes", which can
+    // read as the speaker's own glasses (2026-12-07, open rows: ChatGPT
+    // final + Gemini + agent). Every trait is worn: hat, glasses, scarf.
     return (
-      '$base ${s.negate ? 'sans ${notWorn(s.trait!)}' : 'avec ${worn(s.trait!)}'}',
+      '$base ${s.negate ? 'sans ${notWorn(s.trait!)}' : 'qui ${many ? 'portaient' : 'portait'} ${worn(s.trait!)}'}',
       fem,
     );
   }
@@ -590,15 +608,32 @@ mixin FrStatements on WordingBase, FrCommon {
           final places = <String>[for (final int a in areas) inArea(c, a)];
           return 'En comptant $theThing, $exactly ${joined(places, 'ou')}.';
         }
-        return 'En comptant $theThing, $exactly qui '
-            '${phrase(c, test, plural: many, poss: many ? 'leur' : 'sa', mode: mode)}.';
+        // A test on "être" drops "qui" and its verb: "il y en avait
+        // exactement **0** sur le **long banc**"; one on "avoir" or "voir"
+        // keeps them, "qui avaient", "qui voyaient" (2026-12-07, open rows,
+        // all four; "exactement 0 qui était sur le long banc" until then).
+        final p = phrase(
+          c,
+          test,
+          plural: many,
+          poss: many ? 'leur' : 'sa',
+          mode: mode,
+        );
+        final rest = p.startsWith('étaient ')
+            ? p.substring('étaient '.length)
+            : p.startsWith('était ')
+            ? p.substring('était '.length)
+            : 'qui $p';
+        return 'En comptant $theThing, $exactly $rest.';
       case More(:final int more, :final int fewer):
         final there = inAreaPlain(c, more);
         final than = inAreaPlain(c, fewer);
-        // "Il y avait plus de monde", not "il y en avait plus" (French
-        // reader, 2026-12-03, findings_fr.md).
-        return 'En comptant $theThing, il y avait '
-            '**${term('general', 'plus')}** de monde $there '
+        // "il y en avait plus": "plus de monde" said more people, wrong when
+        // the ruby or the mouse is counted (2026-12-07, open rows: agent,
+        // Gemini, ChatGPT final; "Il y avait plus de monde" from the French
+        // reader of 2026-12-03 until then).
+        return 'En comptant $theThing, il y en avait '
+            '**${term('general', 'plus')}** $there '
             '${frQue(than)}$than.';
       case Group(who: final Selector sel, :final CellTest test):
         final (CellTest inner, bool denied) = _unwrap(test);
@@ -688,9 +723,24 @@ mixin FrStatements on WordingBase, FrCommon {
       ClimbForm.except =>
         "Les chats peuvent s'asseoir sur tous les objets, "
             'sauf ${named(kinds.single)}.',
-      ClimbForm.list =>
-        "Les chats peuvent aussi s'asseoir sur "
-            '${joined(<String>[for (final k in kinds) named(k)], 'et')}.',
+      // "sur le lave-linge, dans les cartons, sur les armoires et les
+      // étagères": "dans" for the kinds a cat is in ([frInKinds]), as the
+      // statements and the English ("in the cardboard boxes"); the
+      // preposition said again only when it changes (exploratory play,
+      // 2026-12-07: "sur les cartons" where a statement says "dans le
+      // carton"). Agent draft (TODO 142).
+      ClimbForm.list => () {
+        String prep(int k) =>
+            frInKinds.contains(c.kinds[k].name) ? 'dans' : 'sur';
+        final items = <String>[
+          for (var i = 0; i < kinds.length; i++)
+            if (i == 0 || prep(kinds[i]) != prep(kinds[i - 1]))
+              '${prep(kinds[i])} ${named(kinds[i])}'
+            else
+              named(kinds[i]),
+        ];
+        return "Les chats peuvent aussi s'asseoir ${joined(items, 'et')}.";
+      }(),
     });
   }
 

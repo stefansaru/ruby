@@ -367,7 +367,13 @@ void main() {
     // The main page, whatever mode was saved (APP-UX-017); the tick of
     // before, saved without a mode, names a Detective case: it is behind
     // the Detective door only (owner, 2026-12-03: "Drop the old ticks").
-    expect(find.text(words.appTitle), findsOneWidget);
+    // (By its doors: the test's 800x600 is landscape, where the title is
+    // written along the side bar only when it fits, and in the test's
+    // font it does not; APP-UX-033.)
+    expect(
+      find.byKey(const ValueKey<String>('door-detective')),
+      findsOneWidget,
+    );
     expect(Progress.mode.value, Mode.detective);
     for (final mode in <Mode>[Mode.cat, Mode.detective]) {
       await openDoor(tester, mode);

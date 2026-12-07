@@ -486,6 +486,7 @@ class CaseDef {
     List<Barred>? barred,
     Set<int>? climb,
     Set<int>? seat,
+    String? lost,
   }) => CaseDef(
     id: id ?? this.id,
     title: title ?? this.title,
@@ -500,7 +501,7 @@ class CaseDef {
     extras: extras ?? this.extras,
     liar: liar ?? this.liar,
     noTouch: noTouch ?? this.noTouch,
-    lost: lost,
+    lost: lost ?? this.lost,
     solution: solution ?? this.solution,
     barred: barred ?? this.barred,
     climb: climb ?? this.climb,

@@ -201,7 +201,7 @@ const Map<String, String> frLessons = <String, String>{
       "Lignes et colonnes",
   'Empty columns, a row that must hold someone, and clashes':
       // Within 60 (ChatGPT + Gemini review, 2026-12-06).
-      "Les colonnes vides, une ligne obligatoire et les conflits",
+      "Colonnes vides, une ligne forcément occupée et conflits",
   'More columns than rows':
       "Plus de colonnes que de lignes",
   "Four rows, five columns, three {ones} and {V}. Every row holds exactly one of them, and one column stays empty.":
@@ -388,7 +388,7 @@ const Map<String, String> frLessons = <String, String>{
   // owner, 2026-12-06 (review walkthrough): the English changed.
   'Alone, alone with, exactly one other, more, and how {V} counts':
       // Within 60 (ChatGPT + Gemini review, 2026-12-06).
-      'Seul, seul avec, 1 autre, plus, et comment compte {V}',
+      'Seul, seul avec, 1 autre, plus et comment compte {V}',
   'These statements count who shared an [[area|area]]. {TheV} counts too, and the statement says so.':
       "Ces déclarations comptent qui était dans la même [[area|zone]]. {TheV} compte aussi, et la déclaration le dit.",
   'Alone':
@@ -428,7 +428,7 @@ const Map<String, String> frLessons = <String, String>{
   'More in one area':
       'Plus de monde dans une zone',
   "Counting {V}, **more** were in the Garden than in the Lobby. Nobody is left for the Lobby, so someone was in the Garden. {TheV} is with {D}, so it is {A}.":
-      "En comptant {V}, il y avait **plus** de monde dans le Jardin que dans le Hall. Il ne reste personne pour le Hall, donc quelqu'un était dans le Jardin. {TheV} est avec {D} : c'est donc {A}.",
+      "En comptant {V}, il y en avait **plus** dans le Jardin que dans le Hall. Il ne reste personne pour le Hall, donc quelqu'un était dans le Jardin. {TheV} est avec {D} : c'est donc {A}.",
   'In the Garden, columns 1, 3 and 4 are taken.':
       'Dans le Jardin, les colonnes 1, 3 et 4 sont prises.',
   'Row 4 and column 5 are left.':
@@ -624,7 +624,7 @@ const Map<String, String> frLessons = <String, String>{
       "Deux dans deux colonnes",
   'Two who fill two columns, and a row only one can reach':
       // Within 60 (ChatGPT + Gemini review, 2026-12-06).
-      "Deux dans deux colonnes, et une ligne pour un seul",
+      "Deux qui occupent deux colonnes et une ligne pour un seul",
   'Chairs and rugs':
       "Chaises et tapis",
   '{A} was on a chair and {B} on a rug. All three chairs and both rugs are in columns 1 and 2.':

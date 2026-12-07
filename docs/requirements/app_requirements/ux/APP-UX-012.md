@@ -11,7 +11,7 @@ The interface of the game is drawn with its own pixel art (`assets/art/ui/`, doc
 | Where | File(s) |
 |---|---|
 | Behind every screen (case list, case, glossary) | `paper`, tiled at its own size, never stretched |
-| The bar at the top of every screen, and the bar under the case list | `panel_bar` |
+| The bar at the top of every screen (on the left in landscape since 2026-12-07, APP-UX-033), and the bar under the case list | `panel_bar` |
 | The bar's buttons: back, start again, X, undo, hint, menu, back to the whole grid | `icon_back`, `icon_restart`, `icon_x_mode` / `icon_x_mode_on` (not drawn yet: `XModeStandIn` stands in, TODO 236), `icon_undo` (`PixelUndo` stands in while the art is not loaded), `icon_hint`, `icon_menu`, `icon_zoom_reset` |
 | The tabs of the case list | `panel_tab` (the others), `panel_tab_selected` (the one on show) |
 | The rows of a list: a solved case | `mark_solved`; a case not yet solved: `icon_next` |

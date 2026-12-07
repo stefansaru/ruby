@@ -16,6 +16,7 @@ import 'anchors.dart';
 import 'art.dart';
 import 'clue_text.dart';
 import 'facing.dart';
+import 'side_bar.dart';
 import 'ui_art.dart';
 
 /// The colour of a square the statement allows.
@@ -798,9 +799,8 @@ class GlossaryScreen extends StatelessWidget {
     final names = objects.keys.toList()
       ..sort((String a, String b) => sortKeys[a]!.compareTo(sortKeys[b]!));
     return PaperBackground(
-      child: Scaffold(
-        backgroundColor: Colors.transparent,
-        appBar: PixelAppBar(
+      child: BarScaffold(
+        bar: PixelAppBar(
           look: ModeLook.of(context),
           title: Text(glossaryLabel),
         ),

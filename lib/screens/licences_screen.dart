@@ -16,6 +16,7 @@ import 'package:flutter/material.dart';
 
 import '../engine/wording.dart' show words;
 import '../theme/mode_look.dart';
+import '../widgets/side_bar.dart';
 import '../widgets/ui_art.dart';
 
 /// One package or font and the text of its licences, each licence its own
@@ -28,7 +29,8 @@ class Licence {
 
   /// The whole text as one string: what a search of the content reads.
   String get text => <String>[
-    for (final t in texts) for (final p in t) p.text,
+    for (final t in texts)
+      for (final p in t) p.text,
   ].join('\n');
 }
 
@@ -123,9 +125,8 @@ class LicencesScreenState extends State<LicencesScreen> {
     final loaded = all;
     final rows = shown;
     return PaperBackground(
-      child: Scaffold(
-        backgroundColor: Colors.transparent,
-        appBar: PixelAppBar(look: look, title: Text(words.licensesLabel)),
+      child: BarScaffold(
+        bar: PixelAppBar(look: look, title: Text(words.licensesLabel)),
         body: Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: <Widget>[
@@ -284,9 +285,8 @@ class _Tick extends StatelessWidget {
             ),
             Text(
               label,
-              style: Theme.of(
-                context,
-              ).textTheme.bodyLarge?.copyWith(color: ink),
+              style: Theme.of(context).textTheme.bodyLarge
+                  ?.copyWith(color: ink),
             ),
           ],
         ),
@@ -307,9 +307,8 @@ class LicenceTextScreen extends StatelessWidget {
     final look = ModeLook.of(context);
     final style = theme.textTheme.bodyMedium?.copyWith(color: look.ink);
     return PaperBackground(
-      child: Scaffold(
-        backgroundColor: Colors.transparent,
-        appBar: PixelAppBar(look: look, title: Text(licence.name)),
+      child: BarScaffold(
+        bar: PixelAppBar(look: look, title: Text(licence.name)),
         body: ListView(
           padding: const EdgeInsets.all(16),
           children: <Widget>[

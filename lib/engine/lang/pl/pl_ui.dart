@@ -153,8 +153,14 @@ mixin PlUi on WordingBase, PlNames {
   List<(String, String)> modeRules(Mode mode) => <(String, String)>[
     for (final (line, about) in switch (mode) {
       Mode.detective => <(String, String)>[
-        // owner, 2026-12-06 (review walkthrough): never two, as a grid may have an empty column.
-        ('Nigdy dwie osoby w jednym rzędzie ani w jednej kolumnie.', 'person'),
+        // owner, 2026-12-06 (review walkthrough): never two, as a grid may
+        // have an empty column; "najwyżej jedna", the same meaning said as a
+        // sentence (2026-12-07, open rows; "Nigdy dwie osoby w jednym
+        // rzędzie ani w jednej kolumnie." until then).
+        (
+          'W każdym rzędzie i w każdej kolumnie może być najwyżej jedna osoba.',
+          'person',
+        ),
         ('Nikt nie stoi na meblu, który zajmuje całe pole.', 'person'),
         // Owner, 2026-12-07 (problems 109 and 110; "Złodziej był jedyną
         // osobą w obszarze z rubinem." until then). Agent's draft, TODO 142.
@@ -167,8 +173,12 @@ mixin PlUi on WordingBase, PlNames {
         ),
       ],
       Mode.cat => <(String, String)>[
-        // owner, 2026-12-06 (review walkthrough): never two, as a grid may have an empty column.
-        ('Nigdy dwa koty w jednym rzędzie ani w jednej kolumnie.', 'cat'),
+        // owner, 2026-12-06 (review walkthrough): never two, as a grid may
+        // have an empty column (said as a sentence, 2026-12-07, open rows).
+        (
+          'W każdym rzędzie i w każdej kolumnie może być najwyżej jeden kot.',
+          'cat',
+        ),
         (catsClimbRule(), 'cat'),
         (catsWaterRule, 'cat'),
         // "znalazł ją", not "..., ją znalazł" (ChatGPT + Gemini review,
@@ -178,9 +188,11 @@ mixin PlUi on WordingBase, PlNames {
       // "Postać", the Christmas word (TODO 145), not "przyjaciel" (ChatGPT +
       // Gemini review, 2026-12-06).
       Mode.christmas => <(String, String)>[
-        // owner, 2026-12-06 (review walkthrough): never two, as a grid may have an empty column.
+        // owner, 2026-12-06 (review walkthrough): never two, as a grid may
+        // have an empty column (said as a sentence, 2026-12-07, open rows).
         (
-          'Nigdy dwie postacie w jednym rzędzie ani w jednej kolumnie.',
+          'W każdym rzędzie i w każdej kolumnie może być najwyżej jedna '
+              'postać.',
           'friend',
         ),
         (
@@ -219,7 +231,9 @@ mixin PlUi on WordingBase, PlNames {
       ObjectUse.inside3 =>
         '$who mogą być $inIt, z przodu, pośrodku lub z tyłu.',
       ObjectUse.tractorSeat => '$who mogą siedzieć tylko na tylnym siedzeniu.',
-      ObjectUse.getIn => '$who mogą być w środku.',
+      // "w wannie", the place said (2026-12-07, open rows; "w środku"
+      // until then).
+      ObjectUse.getIn => '$who mogą być $inIt.',
       ObjectUse.standOn => '$who mogą na tym stać.',
       ObjectUse.nobody => 'Nikt nie może tu być.',
       // "na wierzchu": "na górze" also reads as upstairs (ChatGPT review +
@@ -363,7 +377,7 @@ mixin PlUi on WordingBase, PlNames {
   @override
   String get zoomResetButton => 'Pokaż całą planszę';
   @override
-  String get moreButton => 'Jeszcze jedno zeznanie';
+  String get moreButton => 'Jeszcze jedna wypowiedź';
   @override
   String get fitsMark => 'Pasuje';
   @override

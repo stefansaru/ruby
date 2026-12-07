@@ -302,8 +302,10 @@ const Map<String, EsNoun> esObjects = <String, EsNoun>{
   'larder shelves': EsNoun.f('estantería de conservas'),
   // English "parcel bench". Not "tablero", the game's word for the grid
   // (ChatGPT + Gemini review, 2026-12-06; their "mesa" would hold the
-  // workshop table's name, GEN-069). "tablero de envolver" until then.
-  'wrapping table': EsNoun.m('banco de paquetes'),
+  // workshop table's name, GEN-069). "tablero de envolver" until then;
+  // "banco de paquetes" (a bench to sit on) until the open rows of
+  // 2026-12-07 (Gemini + ChatGPT final; no "puesto" object in the workshop).
+  'wrapping table': EsNoun.m('puesto de empaquetado'),
   'corner cafe counter': EsNoun.f('barra de esquina'),
   'chocolate fountain': EsNoun.f('fuente de cacao'),
   // 29 letters for a card title of about 22 (ChatGPT + Gemini review,
@@ -642,6 +644,9 @@ const Map<String, EsNoun> esAreas = <String, EsNoun>{
   'Snack Bar': EsNoun.f('Cantina'),
   'Snowy Lane': EsNoun.f('Calle nevada'),
   'Snowy Park': EsNoun.m('Parque'),
+  // "Patio", the plain name as the English tab "Yard" (open rows of
+  // 2026-12-07), changes the Christmas titles (GEN-033): kept, with the
+  // owner.
   'Snowy Yard': EsNoun.m('Patio nevado'),
   'Spice Lane': EsNoun.f('Calle de especias'),
   'Spring': EsNoun.m('Manantial'),
@@ -667,6 +672,10 @@ const Map<String, EsNoun> esAreas = <String, EsNoun>{
   'Tea Stall': EsNoun.m('Puesto de té'),
   'Temple': EsNoun.m('Templo'),
   'Temple Steps': EsNoun.f('Escalinata'),
+  // "Campamento", the place and not the activity (open rows of
+  // 2026-12-07), is also the Caravan Camp's name and the camp's own: a
+  // Detective title then reads twice in Spanish (GEN-033). Kept, with the
+  // owner.
   'Tents': EsNoun.f('Acampada'),
   'Terrace': EsNoun.f('Terraza'),
   'Thicket': EsNoun.m('Matorral'),
@@ -698,6 +707,9 @@ const Map<String, EsNoun> esAreas = <String, EsNoun>{
   'Play Room': EsNoun.f('Sala de juegos'),
   'Roofs': EsNoun.mp('Tejados'),
   'Sledge Hill': EsNoun.f('Cuesta'),
+  // "Jardín", the plain name as the English tab "Garden" (open rows of
+  // 2026-12-07), changes the Christmas titles (GEN-033): kept, with the
+  // owner.
   'Snowy Garden': EsNoun.m('Jardín nevado'),
   'Snowy Lawn': EsNoun.m('Césped'),
   'Snowy Path': EsNoun.m('Sendero'),
@@ -804,7 +816,8 @@ const Map<String, String> esPlaces = <String, String>{
   'ski': 'Pista de esquí',
   'frozenlake': 'Lago helado',
   // 2026-12-02, the places of the three modes (draft, TODO 142).
-  'snowtrain': 'Tren de nieve',
+  // "Tren de nieve" until the open rows of 2026-12-07 (all four).
+  'snowtrain': 'Tren en la nieve',
   'winterpark': 'Parque invernal',
   'school_xmas': 'Escuela navideña',
   'grandma': 'Casa de abuela',

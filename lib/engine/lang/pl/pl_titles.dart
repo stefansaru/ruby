@@ -287,7 +287,7 @@ const Map<String, (String, G)> plTitleNouns = <String, (String, G)>{
   'Siren': ('syrena', G.f),
   'Mugshot': ('zdjęcie policyjne', G.n),
   'Witness': ('świadek', G.m),
-  'Statement': ('zeznanie', G.n),
+  'Statement': ('wypowiedź', G.f),
   'Patrol': ('patrol', G.m),
   'Evidence Bag': ('torebka z dowodami', G.f),
   'Magnifier': ('lupa', G.f),

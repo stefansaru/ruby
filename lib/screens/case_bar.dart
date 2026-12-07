@@ -20,6 +20,7 @@ import '../engine/model.dart' show CaseDef, isRandomId;
 import '../engine/tier.dart' show tierInId;
 import '../engine/wording.dart' show words;
 import '../theme/mode_look.dart';
+import '../widgets/side_bar.dart';
 import '../widgets/ui_art.dart';
 
 /// The title shows for a few seconds when a case opens, so that the player
@@ -55,7 +56,8 @@ const double barIconSize = 28;
 /// 2026-12-04: "Case screen only, per place"): laid on top of the bar in
 /// place of the mode's top, [look]'s band as tall as it is drawn
 /// ([caseBarLook]). Null while the place has no strip: the mode's top then.
-class CaseBar extends StatelessWidget implements PreferredSizeWidget {
+class CaseBar extends StatelessWidget
+    implements PreferredSizeWidget, SideBarSource {
   const CaseBar({
     required this.buttons,
     required this.onTapTop,
@@ -111,6 +113,34 @@ class CaseBar extends StatelessWidget implements PreferredSizeWidget {
     onTap: onTapTop,
     child: _bar,
   );
+
+  /// In landscape (owner, 2026-12-07; APP-UX-033): the same buttons on the
+  /// left edge, upright, top to bottom at equal distances, the zoom button
+  /// coming into their middle as across the top; no place strip and no
+  /// mode top. A tap between the buttons still shows the case's line.
+  @override
+  Widget side(BuildContext context) => GestureDetector(
+    key: const ValueKey<String>('case-bar-top'),
+    behavior: HitTestBehavior.opaque,
+    onTap: onTapTop,
+    child: SideBar(
+      look: look,
+      child: Center(
+        child: BarButtons(
+          key: const ValueKey<String>('case-bar-buttons'),
+          axis: Axis.vertical,
+          buttons: buttons,
+          middle: middle,
+          middleAt: middleAt,
+          middleShown: middleShown,
+          middlePulsing: middlePulsing,
+        ),
+      ),
+    ),
+  );
+
+  @override
+  PreferredSizeWidget? get under => null;
 }
 
 /// The buttons of the case bar at equal distances, and the button that
@@ -136,6 +166,7 @@ class BarButtons extends StatefulWidget {
     this.middleAt = 0,
     this.middleShown = false,
     this.middlePulsing = false,
+    this.axis = Axis.horizontal,
     super.key,
   });
 
@@ -144,6 +175,10 @@ class BarButtons extends StatefulWidget {
   final int middleAt;
   final bool middleShown;
   final bool middlePulsing;
+
+  /// Left to right across the top (portrait), or top to bottom down the
+  /// side bar (landscape, APP-UX-033).
+  final Axis axis;
 
   /// How long the middle button takes to come in or go.
   static const Duration showFor = Duration(milliseconds: 260);
@@ -229,16 +264,19 @@ class BarButtonsState extends State<BarButtons> with TickerProviderStateMixin {
   Widget build(BuildContext context) {
     final middle = widget.middle;
     final inTree = middle != null && (widget.middleShown || show.value > 0);
-    // As tall as a button: the bar's title room lets its child pick its
-    // height.
+    // As tall as a button (as wide, on the side): the bar's title room lets
+    // its child pick its height.
+    final across = widget.axis == Axis.horizontal;
     return SizedBox(
-      height: kMinInteractiveDimension,
+      height: across ? kMinInteractiveDimension : null,
+      width: across ? null : kMinInteractiveDimension,
       child: CustomMultiChildLayout(
         delegate: _BarLayout(
           count: widget.buttons.length,
           middleAt: widget.middleAt,
           shown: _eased,
           withMiddle: inTree,
+          axis: widget.axis,
         ),
         children: <Widget>[
           for (var i = 0; i < widget.buttons.length; i++)
@@ -274,13 +312,15 @@ class BarButtonsState extends State<BarButtons> with TickerProviderStateMixin {
 /// Lays the bar's buttons at equal distances: the space left by the
 /// buttons is shared out evenly before, between and after them, with the
 /// middle button and without it, and each button is where [shown] of the
-/// way between those two places takes it.
+/// way between those two places takes it. Along [axis]: across the top
+/// in portrait, down the side bar in landscape (APP-UX-033).
 class _BarLayout extends MultiChildLayoutDelegate {
   _BarLayout({
     required this.count,
     required this.middleAt,
     required this.shown,
     required this.withMiddle,
+    this.axis = Axis.horizontal,
   }) : super(relayout: shown);
 
   static const String middleId = 'middle';
@@ -289,38 +329,32 @@ class _BarLayout extends MultiChildLayoutDelegate {
   final int middleAt;
   final Animation<double> shown;
   final bool withMiddle;
+  final Axis axis;
 
   @override
   void performLayout(Size size) {
     final loose = BoxConstraints.loose(size);
+    final across = axis == Axis.horizontal;
+    final room = across ? size.width : size.height;
+    double along(Size s) => across ? s.width : s.height;
+    Offset at(double main, Size s) => across
+        ? Offset(main, (size.height - s.height) / 2)
+        : Offset((size.width - s.width) / 2, main);
     final sizes = <Size>[for (var i = 0; i < count; i++) layoutChild(i, loose)];
     final middle = withMiddle ? layoutChild(middleId, loose) : Size.zero;
-    final total = sizes.fold<double>(0, (double s, Size b) => s + b.width);
-    // Without the middle button: count + 1 gaps.
-    final gapOut = (size.width - total) / (count + 1);
-    // With it: count + 2 gaps, and its own width.
-    final gapIn = (size.width - total - middle.width) / (count + 2);
+    final slot = math.min(middleAt, count);
+    final out = barSpread(<double>[for (final s in sizes) along(s)], room);
+    final inn = barSpread(<double>[
+      for (final s in sizes.take(slot)) along(s),
+      along(middle),
+      for (final s in sizes.skip(slot)) along(s),
+    ], room);
     final t = shown.value;
-    var xOut = gapOut;
-    var xIn = gapIn;
     for (var i = 0; i < count; i++) {
-      if (i == middleAt) {
-        if (withMiddle) {
-          positionChild(
-            middleId,
-            Offset(xIn, (size.height - middle.height) / 2),
-          );
-        }
-        xIn += middle.width + gapIn;
-      }
-      final x = xOut + (xIn - xOut) * t;
-      positionChild(i, Offset(x, (size.height - sizes[i].height) / 2));
-      xOut += sizes[i].width + gapOut;
-      xIn += sizes[i].width + gapIn;
+      final to = inn[i < slot ? i : i + 1];
+      positionChild(i, at(out[i] + (to - out[i]) * t, sizes[i]));
     }
-    if (middleAt >= count && withMiddle) {
-      positionChild(middleId, Offset(xIn, (size.height - middle.height) / 2));
-    }
+    if (withMiddle) positionChild(middleId, at(inn[slot], middle));
   }
 
   @override
@@ -328,7 +362,36 @@ class _BarLayout extends MultiChildLayoutDelegate {
       old.count != count ||
       old.middleAt != middleAt ||
       old.withMiddle != withMiddle ||
-      old.shown != shown;
+      old.shown != shown ||
+      old.axis != axis;
+}
+
+/// Where buttons [extents] long start in [room]: the room they leave
+/// shared out evenly before, between and after them. When they do not fit
+/// (a side bar on a phone too low for all its buttons, APP-UX-033) the
+/// first starts at the start, the last ends at the end and their middles
+/// are evenly between: they overlap a little, and none leaves the bar.
+List<double> barSpread(List<double> extents, double room) {
+  if (extents.isEmpty) return const <double>[];
+  final total = extents.fold<double>(0, (double s, double e) => s + e);
+  final gap = (room - total) / (extents.length + 1);
+  if (gap >= 0) {
+    final starts = <double>[];
+    var x = gap;
+    for (final e in extents) {
+      starts.add(x);
+      x += e + gap;
+    }
+    return starts;
+  }
+  // The first at the start, the last at the end, their middles evenly
+  // between.
+  final first = extents.first / 2;
+  final last = room - extents.last / 2;
+  final step = extents.length == 1 ? 0 : (last - first) / (extents.length - 1);
+  return <double>[
+    for (final (int i, double e) in extents.indexed) first + step * i - e / 2,
+  ];
 }
 
 /// The look of the case bar over a screen [width] wide: [look] with its

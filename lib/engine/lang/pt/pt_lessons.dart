@@ -478,7 +478,7 @@ const Map<String, String> ptbrLessons = <String, String>{
   'Two on a chair':
       'Dois em cadeiras',
   "Exactly **2** were on a chair, {V} counted too. {B} is on one. The Lobby chair is in {B}'s row, so someone, or {V}, was on the Garden chair.":
-      'Exatamente **2** estavam em uma cadeira, contando {V}. {B:S} está em uma. A cadeira do Saguão fica na linha {B:de}, por isso alguém, ou {V}, estava na cadeira do Jardim.',
+      'Contando {V}, havia exatamente **2** em uma cadeira. {B:S} está em uma. A cadeira do Saguão fica na linha {B:de}, por isso alguém, ou {V}, estava na cadeira do Jardim.',
   "The Garden chair is in column 3, and column 3 is {C}'s.":
       'A cadeira do Jardim fica na coluna 3, e a coluna 3 é {C:de}.',
   'Exactly 1 other {man}':

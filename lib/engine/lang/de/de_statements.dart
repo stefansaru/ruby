@@ -11,8 +11,8 @@
 ///   "konnte"), the rest ("in der **Küche**", "einen **Brunnen** sehen")
 ///   and, for "in his row, but was not on it", a second clause. German puts
 ///   the verb second in a main clause ("Er **war** in der Küche"), after
-///   the subject when something else comes first ("Den Rubin mitgezählt,
-///   **waren** genau 2 in der Küche") and last in a relative clause ("die
+///   the subject when something else comes first ("Zählt man den Rubin
+///   mit, **waren** genau 2 in der Küche") and last in a relative clause ("die
 ///   einzige Person, die in der Küche **war**"); the parts let each
 ///   sentence put it where it goes.
 /// - Prepositions of place take the dative ("neben einem **Tisch**", "im
@@ -27,8 +27,10 @@
 /// - Cats are "Katzen", "Kater" and "Katzendamen" (the soft tom / she-cat
 ///   words, owner, 2026-12-03), the Christmas cast "Freunde", "Jungen" and
 ///   "Mädchen", never "Personen", "Männer" and "Frauen" (owner,
-///   2026-12-01, every language). The mouse is a thing like the ruby: "Die
-///   Maus mitgezählt, ..." (owner, 2026-12-03).
+///   2026-12-01, every language). The mouse is a thing like the ruby: "Zählt
+///   man die Maus mit, ..." (owner, 2026-12-03; "Die Maus mitgezählt, ..."
+///   until the open rows of 2026-12-07: the clause tells a child what to
+///   do, ChatGPT final + Gemini + agent).
 library;
 
 import '../../clue.dart';
@@ -359,7 +361,8 @@ mixin DeStatements on WordingBase, DeCommon {
   // cats "Katzen", "Kater" and "Katzendamen" (owner, 2026-12-03: soft
   // words, tom / she-cat); the Christmas cast "Freunde", "Jungen" and
   // "Mädchen". The mouse in the silent place is counted by its own clause,
-  // "Die Maus mitgezählt, ..." (owner, 2026-12-03).
+  // "Zählt man die Maus mit, ..." (owner, 2026-12-03; the wording of the
+  // open rows of 2026-12-07).
 
   /// Who those counted are, in the story.
   DeFolk folk(CaseDef c, Mode mode) => c.lost != null
@@ -531,7 +534,7 @@ mixin DeStatements on WordingBase, DeCommon {
             return 'Außer $him war **${term('others', 'niemand')}** '
                 '$inHisArea$gone';
           }
-          return '${capital(theThing(DeCase.acc))} mitgezählt, '
+          return 'Zählt man ${theThing(DeCase.acc)} mit, '
               '${count == 1 ? 'war' : 'waren'} außer $him genau **$count** '
               '${term('others', count == 1 ? 'anderer' : 'andere')} '
               '$inHisArea.';
@@ -603,10 +606,10 @@ mixin DeStatements on WordingBase, DeCommon {
           owner: one ? 'm' : 'p',
           mode: mode,
         );
-        return '${capital(theThing(DeCase.acc))} mitgezählt, '
+        return 'Zählt man ${theThing(DeCase.acc)} mit, '
             '${p.inverted('${term('general', 'genau')} **$count**')}.';
       case More(:final int more, :final int fewer):
-        return '${capital(theThing(DeCase.acc))} mitgezählt, waren '
+        return 'Zählt man ${theThing(DeCase.acc)} mit, waren '
             '**${term('general', 'mehr')}** ${inAreaPlain(c, more)} als '
             '${inAreaPlain(c, fewer)}.';
       case Group(who: final Selector sel, :final CellTest test):

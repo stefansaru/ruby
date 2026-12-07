@@ -73,8 +73,10 @@ const Map<String, Place> plAreas = <String, Place>{
   // until then. One word for both schools.
   'school|Hall': Place('Aula', 'w', 'auli'),
   'school_xmas|Hall': Place('Aula', 'w', 'auli'),
-  // The farm's yard is a "podwórko"; children at school are "na boisku".
-  'school|Yard': Place('Boisko', 'na', 'boisku'),
+  // The farm's yard is a "podwórko". The school's is drawn with benches,
+  // trees, a hedge and a flower bed on a sandy path: a schoolyard, not a
+  // pitch (2026-12-07, open rows; "Boisko" until then).
+  'school|Yard': Place('Dziedziniec', 'na', 'dziedzińcu'),
   // train
   'Engine': Place('Lokomotywa', 'w', 'lokomotywie'),
   'First Class': Place('Klasa 1', 'w', 'klasie 1'),
@@ -114,11 +116,12 @@ const Map<String, Place> plAreas = <String, Place>{
   'Parlour': Place('Salonik', 'w', 'saloniku'),
   'Pantry': Place('Spiżarnia', 'w', 'spiżarni'),
   'Porch': Place('Ganek', 'na', 'ganku'),
-  // As English "Yard"; the Christmas school's is the school's "Boisko"
+  // As English "Yard"; the Christmas school's is the school's "Dziedziniec" ("Boisko" until
+  // the open rows of 2026-12-07)
   // (ChatGPT + Gemini review, 2026-12-06 + agent; "Śnieżne podwórko" until
   // then).
   'Snowy Yard': Place('Podwórko', 'na', 'podwórku'),
-  'school_xmas|Snowy Yard': Place('Boisko', 'na', 'boisku'),
+  'school_xmas|Snowy Yard': Place('Dziedziniec', 'na', 'dziedzińcu'),
   // workshop
   'Toy Bench': Place('Pracownia', 'w', 'pracowni'),
   'Paint Room': Place('Malarnia', 'w', 'malarni'),
@@ -167,6 +170,9 @@ const Map<String, Place> plAreas = <String, Place>{
   'Entrance': Place('Wejście', 'przy', 'wejściu'),
   'Commentary Box': Place('Kabina', 'w', 'kabinie'),
   // flats
+  // "Klatka schodowa" (all four, open rows of 2026-12-07) makes cat titles
+  // of 46 to 48 letters ("... na klatce schodowej", GEN-033): kept, with
+  // the owner.
   'Stairwell': Place('Podest', 'na', 'podeście'),
   'Flat 1': Place('Mieszkanie 1', 'w', 'mieszkaniu 1'),
   'Flat 2': Place('Mieszkanie 2', 'w', 'mieszkaniu 2'),

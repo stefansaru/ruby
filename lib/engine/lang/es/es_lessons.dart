@@ -27,7 +27,7 @@ const Map<String, String> esLessons = <String, String>{
   "Find everyone's square. Exactly one of them shared an [[area|area]] with {V}: that is {culprit}.":
       'Encuentra la casilla de cada uno. Exactamente uno de ellos compartía [[area|zona]] con {V}: es {culprit}.',
   '{A} was on a chair':
-      '{A} estaba sobre una silla',
+      '{A}, sobre una silla',
   '**On** an object means being on the square that holds it. This scene has one chair, in the Kitchen.':
       '**Sobre** un objeto quiere decir en la casilla donde está ese objeto. Aquí solo hay una silla, en la Cocina.',
   'Place {A}':
@@ -372,7 +372,7 @@ const Map<String, String> esLessons = <String, String>{
   '**Exactly 1 other**: count everyone in the [[area|area]] except the one speaking, {V} included.':
       '**Exactamente 1 más**: cuenta a todos los que estaban en la [[area|zona]], menos a quien habla. {TheV} también cuenta.',
   '{B} and {C} share an area':
-      '{B} y {C} comparten zona',
+      'Zona de {B} y {C}',
   "{B} is in column 3 and {C} in column 1, in one [[area|area]], in different rows, and row 3 is {D}'s. Only the Bar fits, on these two squares.":
       '{B} está en la columna 3 y {C} en la columna 1. Comparten una [[area|zona]], pero están en filas distintas. La fila 3 es de {D}. Solo estas dos casillas del Bar cumplen todas las condiciones.',
   'Column 3 of the Bar.':

@@ -552,8 +552,14 @@ class TermPicture {
   /// The same statement cut into pieces, its glossary words linked.
   List<ClueSpan> linked([Mode mode = Mode.detective]) => spansOf(_marked(mode));
 
-  String _marked(Mode mode) =>
-      words.clue(c, clue, mode == Mode.christmas ? Mode.detective : mode);
+  /// A Christmas example is told with a Christmas lost thing, so that no
+  /// card at Christmas speaks of the ruby (exploratory test, 2026-12-07:
+  /// "the ruby was not there" on the Area card of a Christmas case). Until
+  /// that day Christmas borrowed the detective telling, as the example
+  /// cases have no lost thing of their own.
+  String _marked(Mode mode) => mode == Mode.christmas && c.lost == null
+      ? words.clue(c.copyWith(lost: lostThings.first), clue, mode)
+      : words.clue(c, clue, mode);
 }
 
 /// The ids of the terms the sentence of [clue] uses, in reading order of

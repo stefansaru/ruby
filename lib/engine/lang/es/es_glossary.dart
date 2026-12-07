@@ -155,8 +155,8 @@ esGlossary = <String, (String, String)>{
     // counted, never by he or she or by a look (GEN-059).
     'Cuenta a todos los demás que están en la zona de quien habla. Incluye '
         'también {V}, pero solo cuando la declaración cuenta a todos: nunca '
-        'cuando distingue entre {sexos} o cuenta a quienes llevan algo '
-        'puesto. **Exactamente 1 más** quiere decir uno: ni más ni menos.',
+        'cuando distingue entre {sexos} o cuenta por su aspecto. '
+        '**Exactamente 1 más** quiere decir uno: ni más ni menos.',
   ),
   'only': (
     'El único, la única',

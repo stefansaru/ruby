@@ -43,7 +43,24 @@ class ClueText extends StatefulWidget {
   /// wide as a space in each of the game's four fonts: a line never breaks
   /// between the shade's edge and its word, so a shade never starts or ends
   /// a line with an empty strip, and "baie" keeps its full stop on its line.
+  ///
+  /// [padded] draws a tappable word with it.
   static const String linkPad = ' ';
+
+  /// A tappable word as it is drawn: [linkPad] either side, except before
+  /// a word that follows an elided article (French "l'arbre" stays
+  /// "l'arbre " in its shade, not "l' arbre"); and the space before a closing number
+  /// ("column 2", "coluna 2") made unbreakable, so the number never wraps
+  /// alone onto the next line (exploratory tests, 2026-12-07). [before] is
+  /// the text just before the word.
+  static String padded(String before, String text) {
+    final elided = before.endsWith("'") || before.endsWith('’');
+    final kept = text.replaceFirstMapped(
+      RegExp(r' (\d+)$'),
+      (Match m) => ' ${m[1]}',
+    );
+    return '${elided ? '' : linkPad}$kept$linkPad';
+  }
 
   final String text;
   final List<ClueSpan>? spans;
@@ -96,14 +113,14 @@ class _ClueTextState extends State<ClueText> {
     return Text.rich(
       TextSpan(
         children: <TextSpan>[
-          for (final span in spans)
+          for (final (i, span) in spans.indexed)
             TextSpan(
               // A tappable word has one space either side inside its shade
               // and its tap (owner, 2026-12-07, problem 117: "Era [ in ]
               // [ baie ]"), so a finger finds it; the spaces between the
-              // words are kept as they are.
+              // words are kept as they are ([ClueText.padded]).
               text: span.term != null && onTerm != null
-                  ? '${ClueText.linkPad}${span.text}${ClueText.linkPad}'
+                  ? ClueText.padded(i == 0 ? '' : spans[i - 1].text, span.text)
                   : span.text,
               style: span.term != null && onTerm != null
                   ? (span.bold ? bold : const TextStyle()).copyWith(

@@ -697,7 +697,9 @@ const Map<String, DeArea> deAreas = <String, DeArea>{
   'Mail Room': DeArea('Poststelle', _f),
   'Break Room': DeArea('Pausenraum', _m),
   'Loading Bay': DeArea('Laderampe', _f, 'an'),
-  'Stalls': DeArea('Stall', _m),
+  // The stalls, not the whole stable (ChatGPT final + Gemini + agent,
+  // 2026-12-07, open rows; "Stall" until then).
+  'Stalls': DeArea('Stallboxen', _p),
   // "Loft" in English: the hay bale is an object.
   'Hay Loft': DeArea('Dachboden', _m, 'auf'),
   'Tack Room': DeArea('Sattelkammer', _f),
@@ -730,7 +732,9 @@ const Map<String, DeArea> deAreas = <String, DeArea>{
   'Avenue': DeArea('Allee', _f, 'auf'),
   'Coffee House': DeArea('Kaffeehaus', _n),
   'Rooftop Garden': DeArea('Dachgarten', _m),
-  'Station Hall': DeArea('Bahnhof', _m),
+  // The hall, not the whole station (ChatGPT final + Gemini, 2026-12-07,
+  // open rows; "Bahnhof" until then).
+  'Station Hall': DeArea('Bahnhofshalle', _f),
   // "Slope" in English: the ski slope's piste.
   'Slope': DeArea('Piste', _f, 'auf'),
   // "Base Station" in English: the chair lift is an object.
@@ -846,7 +850,7 @@ const Map<String, String> deGrids = <String, String>{
   'South Park': 'Südpark',
   'Toy Floor': 'Spielzeugetage',
   'Packing Floor': 'Pack-Etage',
-  'Stalls': 'Stall',
+  'Stalls': 'Stallboxen',
   'Paddock': 'Koppel',
   'Upper Village': 'Oberdorf',
   'Lower Village': 'Unterdorf',

@@ -33,15 +33,19 @@ plGlossary = <String, (String, String)>{
     'Rząd i kolumna',
     'Kolumny i rzędy mają **numery**, wypisane wokół planszy: kolumny od '
         'lewej, rzędy od góry. Nazwa pola składa się z obu numerów: '
-        '**kolumna 3, rząd 2**. W każdym rzędzie jest zawsze tylko {jeden} '
-        'i w każdej kolumnie też.',
+        // "Never more than one", as the English "Only one ... is ever in a
+        // row": a grid may have a row with nobody (exploratory play,
+        // 2026-12-07; "W każdym rzędzie jest zawsze tylko {jeden}" said
+        // every row holds one).
+        '**kolumna 3, rząd 2**. W żadnym rzędzie nie ma więcej niż {jeden}, '
+        'w żadnej kolumnie też.',
   ),
   // The prepositions shown on names, not "(albo na nim, przy nim)": "przy
   // nim" read as a square outside the area (ChatGPT review + agent,
   // 2026-12-07).
   'in': (
     'W obszarze',
-    'Być **w** obszarze znaczy być na dowolnym jego polu. W zeznaniach '
+    'Być **w** obszarze znaczy być na dowolnym jego polu. W wypowiedziach '
         'przyimek zależy od nazwy: w kuchni, **na** pokładzie, **przy** '
         'wejściu. Grube ściany pokazują, gdzie obszar się kończy, a jego '
         'nazwa jest wypisana na ścianie.',
@@ -136,7 +140,7 @@ plGlossary = <String, (String, String)>{
     // Gemini (second opinion), 2026-12-06).
     // Not "rząd jest o 2 wyżej" (ChatGPT review + agent, 2026-12-07).
     '**Dokładnie 2 rzędy wyżej** znaczy: dwa rzędy wyżej, w dowolnej '
-        'kolumnie. Gdy zeznanie podaje odległość w kolumnach, rząd może być '
+        'kolumnie. Gdy wypowiedź podaje odległość w kolumnach, rząd może być '
         'dowolny.',
   ),
   'diagonal': (
@@ -186,8 +190,8 @@ plGlossary = <String, (String, String)>{
     // The thing ends its sentence: no comma has to close "to, co zostało
     // zgubione".
     'Policz {pozostali} w obszarze tego, kto mówi. Tylko wtedy, gdy '
-        'zeznanie liczy wszystkich, dolicz też {Vacc}. Nigdy nie rób '
-        'tego, gdy zeznanie liczy według płci albo wyglądu. **Dokładnie 1 {inny}** znaczy: '
+        'wypowiedź liczy wszystkich, dolicz też {Vacc}. Nigdy nie rób '
+        'tego, gdy wypowiedź liczy według płci albo wyglądu. **Dokładnie 1 {inny}** znaczy: '
         '{raz}, nie {dwa} i nie zero.',
   ),
   'only': (
@@ -217,10 +221,10 @@ plGlossary = <String, (String, String)>{
         'mówi.',
   ),
   'general': (
-    'Zeznania o wszystkich',
-    'Zeznanie, które nie należy do nikogo, mówi o wszystkich i zawsze jest '
+    'Wypowiedzi o wszystkich',
+    'Wypowiedź, która nie należy do nikogo, mówi o wszystkich i zawsze jest '
         // owner, 2026-12-06 (review walkthrough): the English changed.
-        'prawdziwe. Kiedy liczy wszystkich, liczy też {Vacc}.',
+        'prawdziwa. Kiedy liczy wszystkich, liczy też {Vacc}.',
     // No comma was closing "to, co zostało skradzione" (Gemini review +
     // agent, 2026-12-06): the thing now ends the sentence.
   ),
@@ -231,8 +235,8 @@ plGlossary = <String, (String, String)>{
   ),
   'liar': (
     'Jeden kłamca',
-    'Zasada niektórych spraw: dokładnie **jedno** zeznanie jest fałszywe, a '
-        'wszystkie pozostałe są prawdziwe. Zeznania o wszystkich są zawsze '
+    'Zasada niektórych spraw: dokładnie **jedna** wypowiedź jest fałszywa, a '
+        'wszystkie pozostałe są prawdziwe. Wypowiedzi o wszystkich są zawsze '
         'prawdziwe.',
   ),
 };
@@ -257,9 +261,9 @@ const String plOnCats =
 /// the same day kept in place of ChatGPT's "to, co ukryto"). The other
 /// stories keep the shared text.
 const String plOthersCats =
-    'Policz pozostałe koty w obszarze kota, który mówi. Jeśli zeznanie '
+    'Policz pozostałe koty w obszarze kota, który mówi. Jeśli wypowiedź '
     'liczy wszystkich, dolicz też to, co zostało ukryte lub zgubione. Nie '
-    'doliczaj tego, gdy zeznanie liczy tylko koty określonej płci lub o '
+    'doliczaj tego, gdy wypowiedź liczy tylko koty określonej płci lub o '
     'określonym wyglądzie. Gdy liczy się też myszkę, **dokładnie 1 inny '
     'zwierzak** znaczy: jeden, ani mniej, ani więcej.';
 

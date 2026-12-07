@@ -27,7 +27,7 @@ today, what does not, and what each target needs.
 | Target | Size checked | State |
 |---|---|---|
 | Phone, portrait | 360x780, 320x568 | The designed layout: grid above (at most 58% of the height), cards below. |
-| Phone, landscape | 780x360 | Works. Grid on the left, cards on the right (`LayoutBuilder`, wider than tall). The grid shrinks to the height; nothing is clipped (fixed in the audit). Only about three cards fit beside it. |
+| Phone, landscape | 780x360 | Works. The bar on the left (since 2026-12-07, below), the grid beside it, the cards on the right (`LayoutBuilder`, wider than tall). The grid shrinks to the height; nothing is clipped (fixed in the audit). Only about three cards fit beside it. |
 | Tablet, landscape | 1280x800 | Works. Two grids sit side by side with room; a single grid leaves empty space below the cards. |
 | Tablet, portrait | 800x1280 | Works. The grid is large; text stays phone-sized. |
 | TV picture | 960x540 (a 1080p TV) | The layout fits and reads like the phone in landscape. **Cannot be operated**, see below. |
@@ -36,6 +36,46 @@ today, what does not, and what each target needs.
 Why it adapts without special code: the grid is drawn from its own size
 (`GridGeometry`), the screen picks side-by-side or stacked from the space it is given, and
 no size is fixed in pixels.
+
+## In landscape the bar stands on the left (2026-12-07; APP-UX-033)
+
+Owner, 2026-12-07: "when the app is switched to landscape, we should leave the top menu
+on the left side (in the same position relative to the screen), just rotate the buttons
+90 degrees, and remove the place-specific artwork at the top. This would help save
+vertical space in landscape mode." Ruled the same day: always on the left, back arrow at
+the top; the buttons upright, top to bottom in the portrait order; on every screen with
+the bar; no art band above it.
+
+- **The bar**: the same wood (`panel_bar` in the mode's colours, a tall nine-slice),
+  56 pixels wide plus the phone's left inset, from the top of the screen to its bottom;
+  its buttons clear of the status bar, the navigation bar and a notch. On a case and a
+  lesson: back, start again, X, undo, hint, menu at equal distances, the zoom button
+  coming into their middle (APP-UX-031); a tap between them shows the case's line, beside
+  the bar. On the other screens: the back arrow at the top, the title, the menu at the
+  bottom. On a phone too low for all of them they share the height and overlap a little
+  (`barSpread`), never leaving the bar.
+- **No art band**: no mode top and no place strip in landscape. *Why:* the owner's words;
+  the band and the bar took 88 to 120 of a phone's 360 to 411 pixels.
+- **Titles: written sideways along the bar, reading bottom to top, when they fit whole;
+  otherwise none** (the owner left it to the agent; chosen by looking at
+  `output/landscape/`, 2026-12-07). Every title of the pictures fits at 780x360 in
+  English (UK) and German ("Ruby Detective Sudoku", "Katzen", "Glossar"), centred in the
+  room between the buttons; a licence page with a long package name may show none. A case
+  and a lesson have no title on the bar, as in portrait.
+- **The tabs of a list** go across the top of the page beside the bar, on a strip of the
+  same wood, under the phone's bar. *Why:* a row of words cannot stand upright in 56
+  pixels.
+- **The main page's doors stand side by side** (`HomeScreen.row`). *Why:* one under the
+  other beside the bar they were 63 pixels tall at 780x360 and their title bands
+  overflowed (they did with the top bar too).
+- **The page keeps its state** when the phone turns (`BarScaffold` moves the page, it does
+  not build it anew).
+- **Portrait is unchanged.**
+
+Where: `lib/widgets/side_bar.dart` (`BarScaffold`, `SideBar`, `SideTitle`), `PixelAppBar.side`
+(`lib/widgets/ui_art.dart`), `CaseBar.side` and `BarButtons.axis`
+(`lib/screens/case_bar.dart`). Tests: `test/screens/landscape_bar_test.dart`. Pictures:
+`output/landscape/<language>_<size>/` (RUBY_SHOTS), on no phone.
 
 ## On the BRAVIA (2026-11-25)
 

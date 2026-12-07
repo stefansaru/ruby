@@ -7,6 +7,7 @@ import '../../atoms.dart';
 import '../../clue.dart';
 import '../../logic_solver.dart';
 import '../../model.dart';
+import '../../objects.dart' show isVehicle;
 import '../../story.dart';
 import '../../wrong_square.dart';
 import '../base.dart';
@@ -104,31 +105,35 @@ mixin PlStory on WordingBase, PlNames {
     // "chyba że w danej sprawie", not "chyba że sprawa mówi, że"; no "to
     // ona to"; at Christmas "postać", as everywhere else (TODO 145).
     // ChatGPT + Gemini review, 2026-12-06 (the words: Gemini).
-    // "osoba", not "podejrzany"; "Nigdy dwie ..."; the find "nie ma
-    // własnego zeznania" (owner, 2026-12-06 (review walkthrough)).
+    // "osoba", not "podejrzany"; the find "nie ma własnej wypowiedzi"
+    // (owner, 2026-12-06 (review walkthrough); "zeznania" until the open
+    // rows of 2026-12-07, a word of the police and the courts). "**Nigdy
+    // nie stawiaj dwóch** osób ...", an order, as the line around it
+    // (2026-12-07, open rows; "**Nigdy dwie osoby** ..." until then):
+    // [never] is the noun in the genitive plural.
     final (who, never, last, answer) = switch (mode) {
       // The owner's English of 2026-12-07 (problems 109 and 110; "To, co
       // skradziono ... to złodziej" from 2026-12-02). Agent's draft, TODO
       // 142.
       Mode.detective => (
         'każdą osobę',
-        'Nigdy dwie osoby',
-        'To, co się **zgubiło**, nie ma własnego zeznania: szukaj tego',
+        'osób',
+        'To, co się **zgubiło**, nie ma własnej wypowiedzi: szukaj tego',
         'Jedyna osoba w tym samym obszarze **znalazła** zgubę.',
       ),
       Mode.cat => (
         'każdego kota',
-        'Nigdy dwa koty',
+        'kotów',
         // In brackets, not between commas with "czy" (ChatGPT review +
         // agent, 2026-12-07).
-        '**Myszka** (albo inna ukryta lub zagubiona rzecz) nie ma własnego '
-            'zeznania: szukaj jej',
+        '**Myszka** (albo inna ukryta lub zagubiona rzecz) nie ma własnej '
+            'wypowiedzi: szukaj jej',
         'Jedyny kot w tym samym obszarze ją **znalazł**.',
       ),
       Mode.christmas => (
         'każdą postać',
-        'Nigdy dwie postacie',
-        'To, co się **zgubiło**, nie ma własnego zeznania: szukaj tego',
+        'postaci',
+        'To, co się **zgubiło**, nie ma własnej wypowiedzi: szukaj tego',
         'Jedyna postać w tym samym obszarze **znalazła** zgubę.',
       ),
     };
@@ -138,10 +143,11 @@ mixin PlStory on WordingBase, PlNames {
       Mode.christmas => 'Każda postać mówi, gdzie była',
     };
     final read =
-        '**Czytaj.** $speaker. Każde zeznanie jest prawdziwe, chyba że w '
-        'danej sprawie jedno jest fałszywe.';
+        '**Czytaj.** $speaker. Każda wypowiedź jest prawdziwa, chyba że w '
+        'danej sprawie jedna jest fałszywa.';
     final place =
-        '**Ustawiaj.** Postaw $who na polu. **$never** w jednym rzędzie ani '
+        '**Ustawiaj.** Postaw $who na polu. **Nigdy nie stawiaj dwóch** '
+        '$never w jednym rzędzie ani '
         'w jednej kolumnie. Ciemny obiekt blokuje swoje pole; '
         '${mode == Mode.cat ? 'na jasnym może być kot. Koty nie wchodzą '
                   'do wody.' : 'na jasnym można stanąć.'}';
@@ -162,7 +168,9 @@ mixin PlHints on WordingBase, PlNames, PlStatements, PlStory {
 
   @override
   String hintTaken(CaseDef c, int person, Mode mode) =>
-      '${piece(c, person, mode)} nie '
+      // A thing begins the sentence with a capital: "**Obraz** nie był
+      // ..." (exploratory play, 2026-12-07: "**obraz** nie był").
+      '${piece(c, person, mode, first: true)} nie '
       '${switch (pieceGender(c, person, mode)) {
         G.m => 'był',
         G.f => 'była',
@@ -181,8 +189,8 @@ mixin PlHints on WordingBase, PlNames, PlStatements, PlStory {
   @override
   String hintWrongStatement(CaseDef c, int person, int clue, Mode mode) =>
       plTie(
-        '${because(c, clue, mode, null)} To pole nie pasuje do tego '
-        'zeznania.',
+        '${because(c, clue, mode, null)} To pole nie pasuje do tej '
+        'wypowiedzi.',
       );
 
   @override
@@ -233,10 +241,10 @@ mixin PlHints on WordingBase, PlNames, PlStatements, PlStory {
         final whose = pieceGender(c, person, mode) == G.f ? 'jej' : 'jego';
         final what = said;
         if (what is Rel) {
-          return '$head: to przeczy $whose zeznaniu o '
+          return '$head: to przeczy $whose wypowiedzi o '
               '${piece(c, what.other, mode, kase: Case.loc)}.';
         }
-        return '$head: to przeczy $whose zeznaniu.';
+        return '$head: to przeczy $whose wypowiedzi.';
       case WrongReason.clash:
         final both =
             '${piece(c, person, mode)} i ${piece(c, why.other!, mode)}';
@@ -284,10 +292,17 @@ mixin PlHints on WordingBase, PlNames, PlStatements, PlStory {
   /// review + agent, 2026-12-07: the object of "obok" said, no comma
   /// before "co".)
   @override
-  String hintOnNotBeside(CaseDef c, int cell, int kind, Mode mode) => plTie(
-    '**${capital(square(c, cell))}**: ${squareIs(c, OnKind(kind))}. Być '
-    '**na** obiekcie to nie to samo co być **obok** niego.',
-  );
+  String hintOnNotBeside(CaseDef c, int cell, int kind, Mode mode) {
+    // One is "w" a car or a bus, as the statements say ("w **autobusie**"):
+    // "Być **w** pojeździe ..." (exploratory play, 2026-12-07: "Być **na**
+    // obiekcie" about the car of "obok **auta**").
+    final inside = isVehicle(c, kind) && onPrep(c, kind, mode) == 'w';
+    final where = inside ? '**w** pojeździe' : '**na** obiekcie';
+    return plTie(
+      '**${capital(square(c, cell))}**: ${squareIs(c, OnKind(kind))}. Być '
+      '$where to nie to samo co być **obok** niego.',
+    );
+  }
 
   @override
   String hintTakeOff(CaseDef c, int person, Mode mode) {
@@ -331,15 +346,16 @@ mixin PlHints on WordingBase, PlNames, PlStatements, PlStory {
       final whose = speaker == null
           ? 'kogoś'
           : piece(c, speaker, mode, kase: Case.gen);
-      return 'Fałszywe jest zeznanie $whose: ${downFirst(text)}';
+      return 'Fałszywa jest wypowiedź $whose: ${downFirst(text)}';
     }
     // Small after the colon, as below (Gemini review + agent, 2026-12-06):
     // a statement about everyone opens with no name either.
-    if (speaker == null) return 'Zeznanie o wszystkich: ${downFirst(text)}';
-    // "Zeznanie Carla: był obok stołu." (Polish reader, 2026-12-03; until
-    // then "Carl powiedział: Był obok stołu."). A statement with a
+    if (speaker == null) return 'Wypowiedź o wszystkich: ${downFirst(text)}';
+    // "Wypowiedź Carla: był obok stołu." (Polish reader, 2026-12-03; until
+    // then "Carl powiedział: Był obok stołu."; "Zeznanie Carla" until the
+    // open rows of 2026-12-07). A statement with a
     // speaker never opens with a name, so the small letter is safe.
-    return 'Zeznanie ${piece(c, speaker, mode, kase: Case.gen)}: '
+    return 'Wypowiedź ${piece(c, speaker, mode, kase: Case.gen)}: '
         '${downFirst(text)}';
   }
 
@@ -469,8 +485,8 @@ mixin PlHints on WordingBase, PlNames, PlStatements, PlStory {
             '${p == null ? 'kogoś' : piece(c, p, mode, kase: Case.gen)}, '
             'więc odpada.';
       case Technique.liarSplit:
-        return 'Dokładnie jedno zeznanie jest fałszywe: sprawdź każde po '
-            'kolei, jakby to ono było kłamstwem.';
+        return 'Dokładnie jedna wypowiedź jest fałszywa: sprawdź każdą po '
+            'kolei, jakby to ona była kłamstwem.';
     }
   }
 
@@ -501,7 +517,7 @@ mixin PlHints on WordingBase, PlNames, PlStatements, PlStory {
         }
         if (i == noTouchRule) return 'ktoś sąsiadowałby z kimś';
         final speaker = c.clues[i].subject;
-        if (speaker == null) return 'zeznanie nie mogłoby być prawdą';
+        if (speaker == null) return 'wypowiedź nie mogłaby być prawdą';
         final said = switch (pieceGender(c, speaker, mode)) {
           G.m => 'powiedział',
           G.f => 'powiedziała',

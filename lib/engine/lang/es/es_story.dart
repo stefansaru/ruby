@@ -99,7 +99,7 @@ mixin EsStory on WordingBase, EsNames, EsCommon {
       Mode.detective => (
         'persona',
         'personas',
-        'Lo que se ha **perdido** no tiene una declaración propia: búscalo '
+        '**Lo que se ha perdido** no tiene una declaración propia: búscalo '
             'en la casilla que sobra. La única persona que está en la misma '
             'zona lo **encontró**.',
       ),
@@ -113,7 +113,7 @@ mixin EsStory on WordingBase, EsNames, EsCommon {
       Mode.christmas => (
         'amigo',
         'amigos',
-        'Lo que se ha **perdido** no tiene una declaración propia: búscalo '
+        '**Lo que se ha perdido** no tiene una declaración propia: búscalo '
             'en la casilla que sobra. El único amigo que está en la misma '
             'zona lo **encontró**.',
       ),
@@ -193,6 +193,13 @@ mixin EsHints on WordingBase, EsNames, EsCommon, EsStatements, EsStory {
       case WrongReason.statement:
         final said = why.said!;
         if (said is Is) {
+          // The count of sides denied (2026-12-07, open rows).
+          if (notExactSides(said.test, denied: true)
+              case (final int k, final int n)) {
+            return stripLinks(
+              '$head: en esta casilla, ${notExactly(c, k, n, now: true)}.',
+            );
+          }
           final seen = _seeing(c, said.test, true);
           if (seen != null) return '$head: desde aquí ${stripLinks(seen)}.';
           final not = stripLinks(
@@ -239,6 +246,12 @@ mixin EsHints on WordingBase, EsNames, EsCommon, EsStatements, EsStory {
     bool holds,
     Mode mode,
   ) {
+    // The count of sides denied (2026-12-07, open rows).
+    if (notExactSides(test, denied: !holds) case (final int k, final int n)) {
+      return 'En la casilla **${square(c, cell)}**, '
+          '${notExactly(c, k, n, now: true)}, así que '
+          '${piece(c, person, mode)} no puede estar ahí.';
+    }
     final seen = _seeing(c, test, !holds);
     if (seen != null) {
       return 'Desde la casilla **${square(c, cell)}** $seen, así que '

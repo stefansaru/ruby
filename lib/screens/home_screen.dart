@@ -18,6 +18,7 @@ import '../widgets/art.dart';
 import '../widgets/door_route.dart';
 import '../widgets/mode_door.dart';
 import '../widgets/motion.dart';
+import '../widgets/side_bar.dart';
 import '../widgets/ui_art.dart';
 import 'app_menu.dart';
 import 'app_theme.dart';
@@ -64,6 +65,18 @@ class HomeScreen extends StatefulWidget {
     final gap = (height - n * ModeDoor.height) / (n + 1);
     if (gap >= doorGap) return (door: ModeDoor.height, gap: gap);
     return (door: (height - (n + 1) * doorGap) / n, gap: doorGap);
+  }
+
+  /// The size of each door and the room between two on a landscape page
+  /// [width] by [height] (the agent's choice, 2026-12-07, APP-UX-033, by
+  /// looking at pictures at 780x360 and 914x411): side by side, [doorGap]
+  /// apart, as tall as the page less [doorGap] above and below, never
+  /// taller than [ModeDoor.height] and a half.
+  static ({Size door, double gap}) row(double width, double height) {
+    final n = doors.length;
+    final w = (width - (n - 1) * doorGap) / n;
+    final h = math.min(height - 2 * doorGap, ModeDoor.height * 1.5);
+    return (door: Size(w, math.max(0, h)), gap: doorGap);
   }
 
   /// The seed of the doors' sides, chosen once per launch (APP-UX-020:
@@ -326,9 +339,8 @@ class _HomeScreenState extends State<HomeScreen>
         data: themeFor(lookFor(Mode.detective, art)),
         child: Builder(
           builder: (context) => PaperBackground(
-            child: Scaffold(
-              backgroundColor: Colors.transparent,
-              appBar: PixelAppBar(
+            child: BarScaffold(
+              bar: PixelAppBar(
                 look: ModeLook.of(context),
                 title: Text(words.appTitle),
                 actions: const <Widget>[AppMenu(story: Mode.detective)],
@@ -358,40 +370,67 @@ class _HomeScreenState extends State<HomeScreen>
     },
   );
 
+  /// One door of the page, [i], in its mode's look, landing from its side.
+  Widget _door(BuildContext context, Art? art, int i, double away) {
+    final mode = HomeScreen.doors[i];
+    return AnimatedBuilder(
+      animation: landing,
+      builder: (context, child) => PaintShift(
+        shift: Offset(
+          sides[i] * away * HomeScreen.landing(i, landing.value),
+          0,
+        ),
+        child: child,
+      ),
+      child: Theme(
+        data: themeFor(lookFor(mode, art)),
+        child: KeyedSubtree(
+          key: doorKeys[i],
+          child: ModeDoor(
+            key: ValueKey<String>('door-${mode.name}'),
+            label: words.modeLabel(mode),
+            heads: HomeScreen.doorHeads[mode]!,
+            onPressed: () => _open(context, i),
+          ),
+        ),
+      ),
+    );
+  }
+
   Widget _doors(BuildContext context, Art? art, double width, double height) {
-    final at = HomeScreen.spread(height);
     // Off the screen: the page's width and its margin.
     final away = width + HomeScreen.margin.horizontal;
+    if (width > height) {
+      // Landscape (APP-UX-033): the page beside the bar is too low for
+      // three doors one under the other (each would be under 90 pixels at
+      // 780x360, its heads gone), so they stand side by side
+      // ([HomeScreen.row]).
+      final at = HomeScreen.row(width, height);
+      return Center(
+        child: SizedBox(
+          height: at.door.height,
+          child: Row(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: <Widget>[
+              for (final (int i, _) in HomeScreen.doors.indexed) ...<Widget>[
+                if (i > 0) SizedBox(width: at.gap),
+                SizedBox(
+                  width: at.door.width,
+                  child: _door(context, art, i, away),
+                ),
+              ],
+            ],
+          ),
+        ),
+      );
+    }
+    final at = HomeScreen.spread(height);
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: <Widget>[
-        for (final (int i, Mode mode) in HomeScreen.doors.indexed) ...<Widget>[
+        for (final (int i, _) in HomeScreen.doors.indexed) ...<Widget>[
           SizedBox(height: at.gap),
-          SizedBox(
-            height: at.door,
-            child: AnimatedBuilder(
-              animation: landing,
-              builder: (context, child) => PaintShift(
-                shift: Offset(
-                  sides[i] * away * HomeScreen.landing(i, landing.value),
-                  0,
-                ),
-                child: child,
-              ),
-              child: Theme(
-                data: themeFor(lookFor(mode, art)),
-                child: KeyedSubtree(
-                  key: doorKeys[i],
-                  child: ModeDoor(
-                    key: ValueKey<String>('door-${mode.name}'),
-                    label: words.modeLabel(mode),
-                    heads: HomeScreen.doorHeads[mode]!,
-                    onPressed: () => _open(context, i),
-                  ),
-                ),
-              ),
-            ),
-          ),
+          SizedBox(height: at.door, child: _door(context, art, i, away)),
         ],
         SizedBox(height: at.gap),
       ],
@@ -481,9 +520,8 @@ class _ModeListScreenState extends State<ModeListScreen> {
       initialIndex: openingTab(mode, tiers),
       // On paper, under the wooden bar and its tabs (APP-UX-012).
       child: PaperBackground(
-        child: Scaffold(
-          backgroundColor: Colors.transparent,
-          appBar: PixelAppBar(
+        child: BarScaffold(
+          bar: PixelAppBar(
             look: ModeLook.of(context),
             title: Text(words.modeLabel(mode)),
             actions: <Widget>[AppMenu(story: mode)],
@@ -594,7 +632,11 @@ class _ModeListScreenState extends State<ModeListScreen> {
 /// cats' find, what was lost at Christmas); an unsolved one nothing. While
 /// the drawing is not loaded, the drawn seal of before (or the green tick).
 /// 40 pixels: the seal was 32, and a find is a whole figure.
-Widget? _rowEnd({required bool solved, required Find find, required Mode mode}) {
+Widget? _rowEnd({
+  required bool solved,
+  required Find find,
+  required Mode mode,
+}) {
   if (!solved) return null;
   return ValueListenableBuilder<Art?>(
     valueListenable: Art.loaded,

@@ -121,7 +121,15 @@ mixin EsUi on WordingBase, EsNames, EsCommon {
       ObjectUse.getIn => '$who pueden estar dentro.',
       ObjectUse.standOn => '$who pueden ponerse encima.',
       ObjectUse.nobody => 'Nadie puede estar aquí.',
-      ObjectUse.catsOnTop => 'Los gatos pueden sentarse encima.',
+      // A kind a cat is in says so here too: a cardboard box the case lets
+      // cats climb is still "en la caja de cartón" in the statements (owner's
+      // GEN-070 words, "A cat can be in it."; exploratory play, 2026-12-07).
+      // Agent draft (TODO 142).
+      ObjectUse.catsOnTop =>
+        esInKinds.contains(object)
+            ? 'Los gatos pueden estar en '
+                  '${esObjects[object] == null ? 'este objeto' : _ello(esObjects[object]!)}.'
+            : 'Los gatos pueden sentarse encima.',
       // "sentarse", the English "sit"; "en él" for the kinds a cat is in, as
       // the statements say "en el manzano" ([esInKinds]; ChatGPT review +
       // agent, 2026-12-07; "ponerse encima" for every kind until then).

@@ -440,7 +440,7 @@ const Map<String, String> deLessons = <String, String>{
   'Two on a chair':
       'Zwei auf Stühlen',
   "Exactly **2** were on a chair, {V} counted too. {B} is on one. The Lobby chair is in {B}'s row, so someone, or {V}, was on the Garden chair.":
-      'Genau **2** waren auf einem Stuhl, {V} mitgezählt. {B:Nom} ist auf einem. Der Stuhl in der Lobby ist in der Zeile {B:von}, also war jemand oder {V} auf dem Stuhl im Garten.',
+      'Zählt man {V:acc} mit, waren genau **2** auf einem Stuhl. {B:Nom} ist auf einem. Der Stuhl in der Lobby ist in der Zeile {B:von}, also war jemand oder {V} auf dem Stuhl im Garten.',
   "The Garden chair is in column 3, and column 3 is {C}'s.":
       'Der Stuhl im Garten ist in Spalte 3, und Spalte 3 gehört {C:dat}.',
   'Exactly 1 other {man}':

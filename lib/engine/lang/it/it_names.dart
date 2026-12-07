@@ -200,7 +200,7 @@ const Map<String, ItNoun> itPlurals = <String, ItNoun>{
   'driver seat': ItNoun.mp('sedili del macchinista'),
   'duck': ItNoun.fp('anatre'),
   'flower bed': ItNoun.fp('aiuole'),
-  'flower stall': ItNoun.fp('bancarelle dei mazzi'),
+  'flower stall': ItNoun.fp('bancarelle dei mazzi di fiori'),
   'food bowl': ItNoun.fp('ciotole'),
   'fountain': ItNoun.fp('fontane'),
   'haystack': ItNoun.mp('pagliai'),
@@ -358,7 +358,8 @@ const Map<String, ItNoun> itObjects = <String, ItNoun>{
   'toy shelf': ItNoun.f('mensola dei peluche'),
   'bread oven': ItNoun.m('forno per il pane'),
   'bread rack': ItNoun.f('rastrelliera del pane'),
-  'flower stall': ItNoun.f('bancarella dei mazzi'),
+  // "mazzi" alone can be decks of cards (2026-12-07, open rows).
+  'flower stall': ItNoun.f('bancarella dei mazzi di fiori'),
   'spice sacks': ItNoun.mp('sacchi di spezie'),
   'safe': ItNoun.f('cassaforte'),
   'ship wheel': ItNoun.m('timone'),
@@ -557,8 +558,9 @@ const Map<String, ItNoun> itAreas = <String, ItNoun>{
   'Flat 1': ItNoun.m('Appartamento 1'),
   'Flat 2': ItNoun.m('Appartamento 2'),
   // The market's cobbled paths, English "Flower Paths" (owner,
-  // 2026-12-06); one is "on" them.
-  'Flower Rows': ItNoun.mp('Vialetti', prep: 'su'),
+  // 2026-12-06); one is "on" them. "fioriti" keeps the flowers (Gemini +
+  // ChatGPT final, 2026-12-07, open rows; "Vialetti" until then).
+  'Flower Rows': ItNoun.mp('Vialetti fioriti', prep: 'su'),
   'Food Court': ItNoun.f('Area ristoro'),
   'Front Desk': ItNoun.f('Reception', prep: 'a'),
   'Frozen Pond': ItNoun.m('Laghetto', prep: 'su'),
@@ -672,7 +674,9 @@ const Map<String, ItNoun> itAreas = <String, ItNoun>{
   'Square': ItNoun.f('Piazza'),
   'Stage': ItNoun.m('Palco', prep: 'su'),
   'Stairwell': ItNoun.m('Pianerottolo', prep: 'su'),
-  'Stalls': ItNoun.f('Scuderia'),
+  // The stalls, not the whole stable (2026-12-07, open rows; "Scuderia"
+  // until then).
+  'Stalls': ItNoun.mp('Stalli'),
   'Stands': ItNoun.fp('Tribune', prep: 'su'),
   'Station': ItNoun.f('Stazione'),
   'Station Hall': ItNoun.f('Stazione'),
@@ -758,7 +762,7 @@ const Map<String, String> itGrids = <String, String>{
   'South Park': 'Parco sud',
   'Toy Floor': 'Piano dei giocattoli',
   'Packing Floor': 'Piano imballaggi',
-  'Stalls': 'Scuderia',
+  'Stalls': 'Stalli',
   'Paddock': 'Pascolo',
   'Upper Village': 'Paese alto',
   'Lower Village': 'Paese basso',

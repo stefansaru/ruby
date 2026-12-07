@@ -235,6 +235,13 @@ const Map<String, String> _namesOf20261206 =<String, String>{
 /// and the object share a word because one belongs to the other, and a
 /// player does not take one for the other. Per language, place, area and
 /// object, each with its reason; never a word for the whole game.
+/// The mail room and its mail sacks and postbox (Portuguese, open rows of
+/// 2026-12-07).
+const String _mailRoom =
+    'mail sacks and the postbox belong to the mail room, as English Mail '
+    'Room / mail sacks and the Post Office / postbox (open rows, '
+    '2026-12-07)';
+
 const Map<String, Map<String, String>>
 approvedOverlaps = <String, Map<String, String>>{
   'en-GB': <String, String>{
@@ -275,6 +282,17 @@ approvedOverlaps = <String, Map<String, String>>{
         'the hole is cut in that ice: "sul Ghiaccio" and "accanto al buco nel '
         'ghiaccio" put somebody in the area or beside the hole, never one for '
         'the other (as en, es, pt)',
+    // "Vialetti fioriti" and "bancarella dei mazzi di fiori" (open rows,
+    // 2026-12-07): the paths keep their flowers, as English lists Flower
+    // Rows / flower bed.
+    'flowers|Flower Rows / planter':
+        'the flowered paths between the stalls; a planter is a box of '
+        'flowers: "sui Vialetti fioriti" and "accanto alla fioriera" never '
+        'one for the other (open rows, 2026-12-07)',
+    'flowers|Flower Rows / flower stall':
+        'the flowered paths between the stalls; the flower stall sells '
+        'bunches on them, as English Flower Rows / flower bed (open rows, '
+        '2026-12-07)',
   },
   'pl': <String, String>{
     'hotel|Bar / bar counter':
@@ -308,6 +326,13 @@ approvedOverlaps = <String, Map<String, String>>{
     'hotel|Kitchen / kitchen worktop': 'kitchen and kitchen worktop; "bancada" alone is the tool bench (GEN-069)',
     'ship|Galley / kitchen worktop': 'kitchen and kitchen worktop; "bancada" alone is the tool bench (GEN-069)',
     'village|Post Office / postbox': 'the postbox belongs to the post office',
+    // "Sala do Correio" and "Feira de Natal" (open rows, 2026-12-07; "Sala
+    // das Cartas", "carta" being the game's card, and "Feira" until then).
+    'workshop|Mail Room / mail sacks': _mailRoom,
+    'workshop|Mail Room / postbox': _mailRoom,
+    'wintertown|Christmas Market / fir tree':
+        'Christmas is the season, not a thing (as English; open rows, '
+        '2026-12-07)',
   },
   'pt-PT': <String, String>{
     'hotel|Bar / bar counter':
@@ -328,6 +353,10 @@ approvedOverlaps = <String, Map<String, String>>{
     'hotel|Kitchen / kitchen worktop': 'kitchen and kitchen worktop; "bancada" alone is the tool bench (GEN-069)',
     'ship|Galley / kitchen worktop': 'kitchen and kitchen worktop; "bancada" alone is the tool bench (GEN-069)',
     'village|Post Office / postbox': 'the postbox belongs to the post office',
+    // Brazil's "Sala do Correio", which Portugal reads too (open rows,
+    // 2026-12-07).
+    'workshop|Mail Room / mail sacks': _mailRoom,
+    'workshop|Mail Room / postbox': _mailRoom,
   },
   'ro': <String, String>{
     'hotel|Bar / bar counter':

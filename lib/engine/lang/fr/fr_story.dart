@@ -100,7 +100,7 @@ mixin FrStory on WordingBase, FrCommon, FrStatements {
         'personne',
         'personnes',
         'elle',
-        "Ce qui est **perdu** n'a pas de déclaration propre : cherchez-le",
+        "**Ce qui est perdu** n'a pas de déclaration propre : cherchez-le",
         "La seule personne dans la même zone l'a **trouvé**.",
       ),
       Mode.cat => (
@@ -116,13 +116,13 @@ mixin FrStory on WordingBase, FrCommon, FrStatements {
         'ami',
         'amis',
         'il',
-        "Ce qui est **perdu** n'a pas de déclaration propre : cherchez-le",
+        "**Ce qui est perdu** n'a pas de déclaration propre : cherchez-le",
         "Le seul ami dans la même zone l'a **trouvé**.",
       ),
     };
     final read =
         '**Lisez.** Chaque $who dit où $they était. Toutes les déclarations '
-        "sont vraies, sauf si l'enquête dit que l'une d'elles est fausse.";
+        "sont vraies, sauf si l'enquête **indique** que l'une d'elles est fausse.";
     final place =
         '**Placez.** Mettez chaque $who sur une case. **Jamais deux** $whos '
         'dans une même ligne ou une même colonne. Un objet sombre bloque sa '
@@ -219,6 +219,12 @@ mixin FrHints on WordingBase, FrCommon, FrStatements, FrStory {
               ),
             );
           }
+          // Said from the square (2026-12-07, open rows).
+          if (seesOf(said.test, denied: true) case (final int k, final bool no)) {
+            return frTypo(
+              stripLinks('$head : depuis cette case, ${oneSees(c, k, no)}.'),
+            );
+          }
           final not = stripLinks(
             phrase(c, said.test, neg: FrNeg.pas, now: true, mode: mode),
           );
@@ -276,6 +282,13 @@ mixin FrHints on WordingBase, FrCommon, FrStatements, FrStory {
         '**${square(c, cell)}** où se trouve ${aObject(c, k)} '
         "n'est **pas** exactement de **$n**. "
         '${piece(c, person, mode, first: true)} ne peut donc pas y être.',
+      );
+    }
+    // Said from the square (2026-12-07, open rows).
+    if (seesOf(test, denied: !holds) case (final int k, final bool no)) {
+      return frTypo(
+        'Depuis la case **${square(c, cell)}**, ${oneSees(c, k, no)}, donc '
+        '${piece(c, person, mode)} ne peut pas y être.',
       );
     }
     final what = phrase(
@@ -514,13 +527,14 @@ mixin FrHints on WordingBase, FrCommon, FrStatements, FrStory {
           'convenir, donc elle est éliminée.',
         );
       case Technique.liarSplit:
-        // ChatGPT + Gemini (second opinion), 2026-12-06: what to try, said
-        // plainly (until then "essayez chacune à tour de rôle comme la
-        // fausse", and before that "comme mensonge").
+        // The rule first, then what to try, as the English "Exactly one
+        // statement is false: try each one as the lie." (Gemini + agent,
+        // 2026-12-07, open rows; "Il y a exactement une déclaration
+        // fausse. Prenez les déclarations une par une ..." since 2026-12-06,
+        // "essayez chacune à tour de rôle comme la fausse" before).
         return frTypo(
-          'Il y a exactement une déclaration fausse. Prenez les déclarations '
-          'une par une et supposez chaque fois que celle que vous examinez '
-          'est fausse.',
+          'Une seule déclaration est fausse : supposez à tour de rôle que '
+          'chacune est fausse.',
         );
     }
   }

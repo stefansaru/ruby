@@ -160,7 +160,7 @@ brGlossary = <String, (String, String)>{
   ),
   'notouch': (
     'Sem vizinhos',
-    'Uma regra de alguns casos: ninguém fica em um quadrado vizinho ao de outro, **nem na diagonal**.',
+    'Uma regra de alguns casos: ninguém fica em um quadrado vizinho do de outro, **nem na diagonal**.',
   ),
   'liar': (
     'Um mentiroso',
@@ -272,7 +272,7 @@ ptGlossary = <String, (String, String)>{
   ),
   'notouch': (
     'Sem vizinhos',
-    'Uma regra de alguns casos: ninguém fica num quadrado vizinho ao de outro, **nem na diagonal**.',
+    'Uma regra de alguns casos: ninguém fica num quadrado vizinho do de outro, **nem na diagonal**.',
   ),
 };
 

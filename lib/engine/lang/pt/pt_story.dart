@@ -225,7 +225,7 @@ mixin PtHints on WordingBase, PtNames, PtCommon, PtStatements, PtStory {
       Clash.column =>
         '$there já está nesta coluna, por isso $who não pode ficar aqui.',
       Clash.touch =>
-        '$there está ${emUm(_quadrado)} quadrado vizinho a este, e '
+        '$there está ${emUm(_quadrado)} quadrado vizinho deste, e '
             '${rule[0].toLowerCase()}${rule.substring(1)}',
     };
   }

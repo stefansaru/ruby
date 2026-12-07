@@ -553,7 +553,9 @@ const Map<String, N> brAreas = <String, N>{
   // ChatGPT + Gemini review, 2026-12-06 (18 letters for a tab of about 12).
   'Wrapping Room': ('Sala dos Embrulhos', 'f'),
   'Store Room': ('Depósito', 'm'),
-  'Mail Room': ('Sala das Cartas', 'f'),
+  // "carta" is the game's word for a card (2026-12-07, open rows;
+  // "Sala das Cartas" until then). Portugal reads it too.
+  'Mail Room': ('Sala do Correio', 'f'),
   'Break Room': ('Sala de Descanso', 'f'),
   // ChatGPT + Gemini (second opinion), 2026-12-06: 13 letters for a tab
   // of about 12; "na Doca" reads in a sentence (one name, no tab field).
@@ -564,8 +566,10 @@ const Map<String, N> brAreas = <String, N>{
   'Tack Room': ('Selaria', 'f'),
   'Sleigh Shed': ('Depósito', 'm'),
   'Paddock': ('Pasto', 'm'),
-  // ChatGPT + Gemini review, 2026-12-06 (15 letters; Portugal says "Lagoa Gelada").
-  'Frozen Pond': ('Lagoa', 'f'),
+  // The whole name, "congelada" frozen ("gelada" is cold in Brazil;
+  // Portugal says "Lagoa Gelada"): a tab is the room's whole name (owner,
+  // 2026-12-07; open rows of 2026-12-07, "Lagoa" since 2026-12-06).
+  'Frozen Pond': ('Lagoa Congelada', 'f'),
   'Pine Wood': ('Pinhal', 'm'),
   // Village
   'Market': ('Mercado', 'm'),
@@ -668,9 +672,9 @@ const Map<String, N> brAreas = <String, N>{
   'Green': ('Gramado', 'm'),
   'Tube Station': ('Metrô', 'm'),
   // Winter town
-  // ChatGPT + Gemini (second opinion), 2026-12-06: 14 letters for a tab
-  // of about 12; "na Feira" reads in a sentence (one name, no tab field).
-  'Christmas Market': ('Feira', 'f'),
+  // The whole name (a tab is the room's whole name, owner, 2026-12-07;
+  // open rows of 2026-12-07, "Feira" since 2026-12-06).
+  'Christmas Market': ('Feira de Natal', 'f'),
   'Town Hall': ('Prefeitura', 'f'),
   'Clock Square': ('Praça', 'f'),
   'Toy Shop': ('Loja de Brinquedos', 'f'),
@@ -681,14 +685,20 @@ const Map<String, N> brAreas = <String, N>{
   // ChatGPT + Gemini review, 2026-12-06 (18 letters; the village's word).
   'Skating Rink': ('Rinque', 'm'),
   'Tram Stop': ('Ponto do Bonde', 'm'),
-  // ChatGPT + Gemini review, 2026-12-06 (21 letters).
+  // ChatGPT + Gemini review, 2026-12-06 (21 letters). "Loja de
+  // Departamentos" (open rows of 2026-12-07) makes a title of 44 letters
+  // (GEN-033): kept, with the owner.
   'Department Store': ('Grande Loja', 'f'),
   'Avenue': ('Avenida', 'f'),
   'Coffee House': ('Cafeteria', 'f'),
-  // ChatGPT + Gemini review, 2026-12-06 (19 letters; "Cobertura" is a penthouse).
-  'Rooftop Garden': ('Jardim', 'm'),
-  // ChatGPT + Gemini review, 2026-12-06 (17 letters).
-  'Station Hall': ('Saguão', 'm'),
+  // The whole name ("Cobertura" is a penthouse; open rows of 2026-12-07,
+  // "Jardim" since 2026-12-06): "Jardim Suspenso", a garden up on a
+  // building, not their "Jardim no Terraço", which made a title of 43
+  // letters (GEN-033). Portugal reads it too.
+  'Rooftop Garden': ('Jardim Suspenso', 'm'),
+  // The whole name, apart from the hotel's Lobby "Saguão" (open rows of
+  // 2026-12-07, "Saguão" since 2026-12-06).
+  'Station Hall': ('Saguão da Estação', 'm'),
   // Ski slope
   'Slope': ('Pista', 'f'),
   'Ski Lift': ('Embarque', 'm'),
@@ -703,6 +713,8 @@ const Map<String, N> brAreas = <String, N>{
   'Open Ice': ('Gelo', 'm'),
   // ChatGPT + Gemini (second opinion), 2026-12-06: 15 letters for a tab
   // of about 12; "na Cabana" reads in a sentence, distinct from "Abrigo".
+  // "Cabana de Pesca" (open rows of 2026-12-07) makes a title of 43
+  // letters (GEN-033): kept, with the owner.
   'Fishing Hut': ('Cabana', 'f'),
   'Jetty': ('Cais', 'm'),
   'Shore': ('Margem', 'f'),
@@ -727,10 +739,14 @@ const Map<String, N> brAreas = <String, N>{
   // The Fire Escape until problem 108 (owner, 2026-12-05: "Balcony everywhere").
   'Balcony': ('Sacada', 'f'),
   'Pine Forest': ('Pinhal', 'm'),
-  // ChatGPT + Gemini review, 2026-12-06 (19 letters; still 15).
-  'Reading Nook': ('Sala de Leitura', 'f'),
-  // ChatGPT + Gemini review, 2026-12-06 ("sesta" is Portugal's; Portugal keeps it).
-  'Nap Room': ('Sala do Sono', 'f'),
+  // A nook is a corner, not a room (Gemini + ChatGPT final, 2026-12-07,
+  // open rows; "Sala de Leitura" since 2026-12-06). "Recanto", not their
+  // "Cantinho": "no Cantinho da Leitura" made a cat title of 43 letters
+  // (GEN-033). Portugal reads it too.
+  'Reading Nook': ('Recanto da Leitura', 'm'),
+  // "sesta" is Portugal's; Portugal keeps it. "Sala da Soneca", a child's
+  // nap (2026-12-07, open rows; "Sala do Sono" since 2026-12-06).
+  'Nap Room': ('Sala da Soneca', 'f'),
   'Play Room': ('Sala de Brincar', 'f'),
   'Roofs': ('Telhados', 'mp'),
   // The slope, as English "Slope" (problem 80). "Ladeira dos Trenós" until

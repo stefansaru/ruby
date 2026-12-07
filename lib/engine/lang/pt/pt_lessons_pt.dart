@@ -246,7 +246,7 @@ const Map<String, String> ptptLessons = <String, String>{
   "{A} and {D} wear hats, so both were on the edge. {A} was in a corner too, and column 5 is {B}'s. Two corners are left.":
       '{A:S} e {D} usam chapéu, por isso estavam na borda. {A:S} também estava num canto, e a coluna 5 é {B:de}. Sobram dois cantos.',
   "Exactly **2** were on a chair, {V} counted too. {B} is on one. The Lobby chair is in {B}'s row, so someone, or {V}, was on the Garden chair.":
-      'Exatamente **2** estavam numa cadeira, contando {V}. {B:S} está numa. A cadeira do Átrio fica na linha {B:de}, por isso alguém, ou {V}, estava na cadeira do Jardim.',
+      'Contando {V}, havia exatamente **2** numa cadeira. {B:S} está numa. A cadeira do Átrio fica na linha {B:de}, por isso alguém, ou {V}, estava na cadeira do Jardim.',
   '{TheV} never counts in a statement about {men} or {women}. {B} is in the Bar, so the {man} with {C} in the Garden is {D}.':
       '{TheV} nunca conta numa afirmação sobre {men} ou {women}. {B:S} está no Bar, por isso o {man} que está {C:com} no Jardim é {D}.',
   // ---- lesson-10 ----
