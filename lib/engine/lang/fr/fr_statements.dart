@@ -127,18 +127,20 @@ mixin FrStatements on WordingBase, FrCommon {
   }
 
   /// "dans la **Cuisine**", "au **Café**", with the preposition linked to
-  /// the glossary.
+  /// the glossary. The name is a link to the area (owner, 2026-12-07,
+  /// problem 111: "Everywhere tappable").
   String inArea(CaseDef c, int a) {
     final area = areaNoun(c, a);
     final (prep, between) = area.inParts;
-    return '${term('in', prep)}$between**${area.word}**';
+    return '${term('in', prep)}$between**${areaMark(a, area.word)}**';
   }
 
-  /// The same without a link, for the lines that are not statements.
+  /// The same without the preposition's link, for the lines that are not
+  /// statements; the name still links its area.
   String inAreaPlain(CaseDef c, int a) {
     final area = areaNoun(c, a);
     final (prep, between) = area.inParts;
-    return '$prep$between**${area.word}**';
+    return '$prep$between**${areaMark(a, area.word)}**';
   }
 
   /// "un **chapeau**", "des **lunettes**": what somebody wears.
@@ -652,7 +654,7 @@ mixin FrStatements on WordingBase, FrCommon {
       if (climb.isNotEmpty) out.add(climb);
     }
     if (mode == Mode.cat && c.areas.any((AreaDef a) => a.closed)) {
-      out.add(catsWaterRule);
+      out.add(catsWaterLine(c));
     }
     // Who is kept out of which areas (GEN-071; owner, 2026-12-05), named
     // since problem 102; a rule that bars nothing here says nothing. Agent
@@ -675,14 +677,17 @@ mixin FrStatements on WordingBase, FrCommon {
     final line = climbLine(c);
     if (line == null) return '';
     final (form, kinds) = line;
+    // Each object named is a link to its card (owner, 2026-12-07, problem
+    // 111: "Everywhere tappable"); the words read the same.
+    String named(int k) => objectIn(c, k, _theObject(c, k));
     return frTypo(switch (form) {
       ClimbForm.every => "Les chats peuvent s'asseoir sur tous les objets.",
       ClimbForm.except =>
         "Les chats peuvent s'asseoir sur tous les objets, "
-            'sauf ${_theObject(c, kinds.single)}.',
+            'sauf ${named(kinds.single)}.',
       ClimbForm.list =>
         "Les chats peuvent aussi s'asseoir sur "
-            '${joined(<String>[for (final k in kinds) _theObject(c, k)], 'et')}.',
+            '${joined(<String>[for (final k in kinds) named(k)], 'et')}.',
     });
   }
 
@@ -694,14 +699,20 @@ mixin FrStatements on WordingBase, FrCommon {
   String barredRule(CaseDef c, Barred rule, Mode mode) {
     final line = barredLine(c, rule);
     if (line.isEmpty) return '';
+    // Each area and object named is a link (owner, 2026-12-07, problem
+    // 111); the words read the same.
     final areas = <String>[
-      for (final a in line.areas) unbold(inAreaPlain(c, a)),
+      for (final a in line.areas) areaIn(c, a, inAreaPlain(c, a)),
     ];
     // The objects it keeps them off, each with its own word: "sur la
     // chaise", "dans le traîneau" (problems 105 and 106).
     final kinds = <String>[
       for (final k in line.kinds)
-        '${frInKinds.contains(c.kinds[k].name) || insideVehicle(c, k, Mode.christmas) ? 'dans' : 'sur'} ${_theObject(c, k)}',
+        objectIn(
+          c,
+          k,
+          '${frInKinds.contains(c.kinds[k].name) || insideVehicle(c, k, Mode.christmas) ? 'dans' : 'sur'} ${_theObject(c, k)}',
+        ),
     ];
     final never = kinds.isEmpty ? '' : ', jamais ${kinds.join(' ni ')}';
     String say(String who, {required bool one}) {
@@ -710,7 +721,9 @@ mixin FrStatements on WordingBase, FrCommon {
       if (line.only) {
         // "que" elides before a vowel: "qu'au Marché de Noël".
         final where = joined(areas, 'et');
-        final que = 'aeiouéèêàâîôûh'.contains(where[0]) ? "qu'" : 'que ';
+        final que = 'aeiouéèêàâîôûh'.contains(unmarked(where)[0])
+            ? "qu'"
+            : 'que ';
         return '$who ne $go $que$where$never.';
       }
       return areas.length == 1

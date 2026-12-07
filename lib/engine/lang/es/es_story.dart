@@ -37,8 +37,9 @@ mixin EsStory on WordingBase, EsNames, EsCommon {
     EsCast.christmas => 'un amigo',
   };
 
-  /// "**El rubí robado.** Exactamente una persona está en su zona."
-  /// (English of the owner, 2026-12-02; DRAFT, TODO 142.)
+  /// "**El rubí perdido.** Exactamente una persona está en su zona."
+  /// (English of the owner, 2026-12-07, problems 109 and 110; "El rubí
+  /// robado" from 2026-12-02. DRAFT, TODO 142.)
   @override
   String silentLine(CaseDef c, Mode mode) {
     final f = findWords(findOf(c, mode));
@@ -56,7 +57,7 @@ mixin EsStory on WordingBase, EsNames, EsCommon {
 
   /// "**Cora** era la única gata en el **Vestíbulo** con el ratón. Cora
   /// lo encontró." / "**Anna** era la única persona en la **Biblioteca**
-  /// con el rubí. Anna se lo llevó." (tutorial audit B1, owner
+  /// con el rubí. Anna lo encontró." (tutorial audit B1, owner
   /// 2026-12-03: the area before the find, and "it" at the end; until
   /// then "con Vera en el Vestíbulo. Cora encontró al ratón". DRAFT, TODO
   /// 142.)
@@ -70,18 +71,17 @@ mixin EsStory on WordingBase, EsNames, EsCommon {
     final f = findWords(findOf(c, mode));
     final n = f.noun;
     final what = '${f.animal ? n.al : n.el} ${n.word}';
-    // The object first, where the thing lay: "se llevó el rubí de la silla
-    // en la Cocina" (owner, 2026-12-06 (review walkthrough); until then
-    // "en la Cocina, sobre la silla").
+    // The object first, where the thing lay: "encontró el rubí sobre la
+    // silla en la Cocina" (owner, 2026-12-06 (review walkthrough); until
+    // then "en la Cocina, sobre la silla"; "se llevó el rubí de la silla"
+    // until 2026-12-07, problems 109 and 110).
     var on = '';
     if (at.kind >= 0) {
       final o = objectOf(c, at.kind);
       final inside =
           esInKinds.contains(c.kinds[at.kind].name) ||
           insideVehicle(c, at.kind, mode);
-      on = findOf(c, mode).did == 'took'
-          ? '${o.el == 'el' ? 'del' : 'de ${o.el}'} ${o.word} '
-          : '${inside ? 'en' : 'sobre'} ${o.el} ${o.word} ';
+      on = '${inside ? 'en' : 'sobre'} ${o.el} ${o.word} ';
     }
     return '**$taker** ${f.did} $what $on${inArea(c, at.area)}.';
   }
@@ -91,13 +91,15 @@ mixin EsStory on WordingBase, EsNames, EsCommon {
     // "persona", not "sospechoso"; "Nunca dos ..."; the find "no tiene una
     // declaración propia" (owner, 2026-12-06 (review walkthrough)).
     final (who, whos, last) = switch (mode) {
-      // The owner's English of 2026-12-02 (DRAFT, TODO 142).
+      // The owner's English of 2026-12-07 (problems 109 and 110; "Lo que
+      // se robó ... es el ladrón: se lo llevó." from 2026-12-02). DRAFT,
+      // TODO 142.
       Mode.detective => (
         'persona',
         'personas',
-        '**Lo que se robó** no tiene una declaración propia: búscalo en la '
-            'casilla que sobra. La única persona que está en su misma zona es '
-            '**el ladrón**: se lo llevó.',
+        'Lo que se ha **perdido** no tiene una declaración propia: búscalo '
+            'en la casilla que sobra. La única persona que está en la misma '
+            'zona lo **encontró**.',
       ),
       Mode.cat => (
         'gato',

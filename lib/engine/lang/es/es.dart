@@ -52,8 +52,8 @@
 /// | case | caso | |
 /// | rule | regla | |
 /// | true, false, lie | verdadero / verdad, falso, mentira | |
-/// | thief, stolen, took | ladrón / ladrona, robado, se llevó | 2026-12-02; DRAFT (TODO 142) |
-/// | what was stolen | lo que se robó | the glossary's word for the find |
+/// | lost, found (Detective) | perdido, encontró | 2026-12-07 (owner, problems 109 and 110; "ladrón, robado, se llevó" from 2026-12-02); DRAFT (TODO 142) |
+/// | what was lost | lo que se perdió | the glossary's word for the find |
 /// | person, people | persona, personas | |
 /// | man, woman | hombre, mujer | cats: gato macho, gata (owner, 2026-12-03); Christmas: chico, chica |
 /// | cat(s) | gato, gatos | "Contando el ratón, ..." where the mouse is counted too (2026-12-03) |

@@ -151,9 +151,14 @@ const double cardTextFactor = 1.1;
 /// the place and size of a statement's mark, so rules and statements start
 /// their words on one edge.
 class RuleLine extends StatelessWidget {
-  const RuleLine(this.text, {super.key});
+  const RuleLine(this.text, {this.onTerm, super.key});
 
   final String text;
+
+  /// Called with the id of an area or object the line names when its words
+  /// are tapped (owner, 2026-12-07, problem 111); null: they are only bold
+  /// (a lesson's walkthrough).
+  final ValueChanged<String>? onTerm;
 
   /// The key of the bulb's drawing, so a test can find it.
   static const Key bulbKey = ValueKey<String>('rule-bulb');
@@ -167,7 +172,7 @@ class RuleLine extends StatelessWidget {
       fallbackSize: 18,
       fallback: Icons.lightbulb_outline,
     ),
-    child: ClueText(text),
+    child: ClueText(text, onTerm: onTerm),
   );
 }
 

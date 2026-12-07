@@ -34,8 +34,9 @@ mixin FrStory on WordingBase, FrCommon, FrStatements {
       ? 'un ami'
       : (mode == Mode.cat ? 'un chat' : 'une personne');
 
-  /// « **Le rubis volé.** Exactement une personne est dans sa zone. »
-  /// (the English of 2026-12-02; a draft no native speaker has read, TODO
+  /// « **Le rubis perdu.** Il y a exactement une personne dans sa zone. »
+  /// (the English of 2026-12-07, owner, problems 109 and 110; « Le rubis
+  /// volé » from 2026-12-02; a draft no native speaker has read, TODO
   /// 142).
   @override
   String silentLine(CaseDef c, Mode mode) {
@@ -76,9 +77,10 @@ mixin FrStory on WordingBase, FrCommon, FrStatements {
           insideVehicle(c, at.kind, mode);
       on = '${inside ? 'dans' : 'sur'} ${objectNoun(c, at.kind).theWord} ';
     }
-    // The object first, where the thing lay: "a pris le rubis sur la chaise
-    // dans la Cuisine" ("prendre sur" is "take from") (owner, 2026-12-06
-    // (review walkthrough); until then "dans la Cuisine, sur la chaise").
+    // The object first, where the thing lay: "a trouvé le rubis sur la
+    // chaise dans la Cuisine" (owner, 2026-12-06 (review walkthrough);
+    // until then "dans la Cuisine, sur la chaise"; "a pris" until
+    // 2026-12-07, problems 109 and 110).
     // "Le **Père Noël** a trouvé ..." (owner, 2026-12-06 (review
     // walkthrough), [frNameArticle]).
     return frTypo(
@@ -92,14 +94,14 @@ mixin FrStory on WordingBase, FrCommon, FrStatements {
     // "personne", not "suspect"; "Jamais deux ..."; the find "n'a pas de
     // déclaration propre" (owner, 2026-12-06 (review walkthrough)).
     final (who, whos, they, last, answer) = switch (mode) {
-      // The English of 2026-12-02 (owner).
+      // The English of 2026-12-07 (owner, problems 109 and 110; « Ce qui
+      // a été volé ... est le voleur » from 2026-12-02).
       Mode.detective => (
         'personne',
         'personnes',
         'elle',
-        "**Ce qui a été volé** n'a pas de déclaration propre : cherchez-le",
-        "La seule personne dans la même zone est le **voleur** : c'est elle "
-            "qui l'a pris.",
+        "Ce qui est **perdu** n'a pas de déclaration propre : cherchez-le",
+        "La seule personne dans la même zone l'a **trouvé**.",
       ),
       Mode.cat => (
         'chat',

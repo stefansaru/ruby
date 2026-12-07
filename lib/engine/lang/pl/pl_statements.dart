@@ -84,7 +84,7 @@ mixin PlStatements on WordingBase, PlNames {
         return phrase(c, inner, g, neg: !neg, mode: mode);
       case InArea(:final Set<int> areas):
         // "w kuchni", "w kuchni albo w ogrodzie"; denied: "ani".
-        return '$be ${joined(<String>[for (final int a in areas) '${term('in', areaOf(c, a).prep)} **${areaOf(c, a).where}**'], neg ? 'ani' : 'albo')}';
+        return '$be ${joined(<String>[for (final int a in areas) '${term('in', areaOf(c, a).prep)} ${boldArea(c, a)}'], neg ? 'ani' : 'albo')}';
       case OnKind(:final int kind):
         final o = objectOf(c, kind);
         return '$be ${term('on', onPrep(c, kind, mode))} '
@@ -186,7 +186,7 @@ mixin PlStatements on WordingBase, PlNames {
       case InArea(:final Set<int> areas):
         final where = <String>[
           for (final int a in areas)
-            '${tm('in', areaOf(c, a).prep)} **${areaOf(c, a).where}**',
+            '${tm('in', areaOf(c, a).prep)} **${links ? areaMark(a, areaOf(c, a).where) : areaOf(c, a).where}**',
         ];
         said = 'to pole $is_ ${joined(where, neg ? 'ani' : 'albo')}';
       case OnKind(:final int kind):
@@ -551,7 +551,7 @@ mixin PlStatements on WordingBase, PlNames {
       if (climb.isNotEmpty) out.add(climb);
     }
     if (mode == Mode.cat && c.areas.any((AreaDef a) => a.closed)) {
-      out.add(catsWaterRule);
+      out.add(catsWaterLine(c));
     }
     // Who is kept out of which areas (GEN-071; owner, 2026-12-05), named
     // since problem 102; a rule that bars nothing here says nothing. Agent
@@ -563,10 +563,14 @@ mixin PlStatements on WordingBase, PlNames {
     return <String>[for (final r in out) plTie(r)];
   }
 
-  /// "na stół", "do pudła": where a cat jumps onto object [k].
+  /// "na stół", "do pudła": where a cat jumps onto object [k], the name
+  /// linked to its card (owner, 2026-12-07, problem 111: "Everywhere
+  /// tappable").
   String _ontoObject(CaseDef c, int k) {
     final o = objectOf(c, k);
-    return o.prep == 'w' && !isVehicle(c, k) ? 'do ${o.gen}' : 'na ${o.acc}';
+    return o.prep == 'w' && !isVehicle(c, k)
+        ? 'do ${objectMark(c.kinds[k], o.gen)}'
+        : 'na ${objectMark(c.kinds[k], o.acc)}';
   }
 
   /// Agent draft of the owner's English of 2026-12-05 (GEN-073 as amended,
@@ -581,7 +585,7 @@ mixin PlStatements on WordingBase, PlNames {
       ClimbForm.every => 'Koty mogą wskakiwać na każdy przedmiot.',
       ClimbForm.except =>
         'Koty mogą wskakiwać na każdy przedmiot oprócz '
-            '${objectOf(c, kinds.single).gen}.',
+            '${objectMark(c.kinds[kinds.single], objectOf(c, kinds.single).gen)}.',
       ClimbForm.list =>
         'Koty mogą też wskakiwać '
             '${joined(<String>[for (final k in kinds) _ontoObject(c, k)], 'i')}.',
@@ -596,12 +600,20 @@ mixin PlStatements on WordingBase, PlNames {
   String barredRule(CaseDef c, Barred rule, Mode mode) {
     final line = barredLine(c, rule);
     if (line.isEmpty) return '';
-    final areas = <String>[for (final a in line.areas) unbold(inArea(c, a))];
+    // Each area and object named is a link (owner, 2026-12-07, problem
+    // 111); the words read the same.
+    final areas = <String>[
+      for (final a in line.areas) areaIn(c, a, inArea(c, a)),
+    ];
     // The objects it keeps them off, each with its own word: "na krześle",
     // "w saniach" (problems 105 and 106).
     final kinds = <String>[
       for (final k in line.kinds)
-        '${onPrep(c, k, Mode.christmas)} ${objectOf(c, k).loc ?? objectOf(c, k).nom}',
+        objectIn(
+          c,
+          k,
+          '${onPrep(c, k, Mode.christmas)} ${objectOf(c, k).loc ?? objectOf(c, k).nom}',
+        ),
     ];
     final never = kinds.isEmpty ? '' : ', nigdy ${kinds.join(' ani ')}';
     String say(String who, {required bool one}) {

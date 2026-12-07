@@ -85,6 +85,11 @@ mixin EnCommon on WordingBase {
   String areaPrep(CaseDef c, int a) =>
       enOnAreas.contains(c.areas[a].name) ? 'on' : 'in';
 
+  /// "**Kitchen**", bold and linked to area [a]: a tap lights its squares
+  /// (owner, 2026-12-07, problem 111: "Everywhere tappable"; plain bold
+  /// until then).
+  String boldArea(CaseDef c, int a) => '**${areaMark(a, areaName(c, a))}**';
+
   /// "column 2, row 3": the column first, as the owner ruled
   /// (2026-12-01, APP-GAM-014).
   @override
@@ -211,7 +216,7 @@ mixin EnStatements on WordingBase, EnCommon {
         final list = areas.toList();
         String at(int i) {
           final prep = areaPrep(c, list[i]);
-          final the = 'the **${areaName(c, list[i])}**';
+          final the = 'the ${boldArea(c, list[i])}';
           if (i == 0) return '${term('in', prep)} $the';
           return prep == areaPrep(c, list[i - 1]) ? the : '$prep $the';
         }
@@ -426,8 +431,8 @@ mixin EnStatements on WordingBase, EnCommon {
         return '$they ${phrase(c, test, 'their', plural: count != 1, mode: mode)}.';
       case More(:final int more, :final int fewer):
         return 'Counting $thing, **${term('general', 'more')}** were '
-            '${areaPrep(c, more)} the **${areaName(c, more)}** than '
-            '${areaPrep(c, fewer)} the **${areaName(c, fewer)}**.';
+            '${areaPrep(c, more)} the ${boldArea(c, more)} than '
+            '${areaPrep(c, fewer)} the ${boldArea(c, fewer)}.';
       case Group(who: final Selector sel, :final CellTest test):
         return '${everyone(sel, c, mode)} ${phrase(c, test, 'their', mode: mode)}.';
       case Negated(:final Clue inner):
@@ -473,7 +478,7 @@ mixin EnStatements on WordingBase, EnCommon {
       if (climb.isNotEmpty) out.add(climb);
     }
     if (mode == Mode.cat && c.areas.any((AreaDef a) => a.closed)) {
-      out.add(catsWaterRule);
+      out.add(catsWaterLine(c));
     }
     // Who is kept out of which areas (GEN-071; owner, 2026-12-05), named
     // since problem 102; a rule that bars nothing here says nothing.
@@ -491,16 +496,18 @@ mixin EnStatements on WordingBase, EnCommon {
     final line = climbLine(c);
     if (line == null) return '';
     final (form, kinds) = line;
-    String the(int k) => 'the ${objectName(c, k)}';
+    // Each object named is a link to its card (owner, 2026-12-07, problem
+    // 111: "Everywhere tappable"); the words read the same.
+    String named(int k) => objectMark(c.kinds[k], objectName(c, k));
     return switch (form) {
       ClimbForm.every => 'Cats can sit on every object.',
       ClimbForm.except =>
         'Cats can sit on every object except '
-            '${the(kinds.single)}.',
+            'the ${named(kinds.single)}.',
       // "on the crate and in the cardboard box" ([enInKinds]).
       ClimbForm.list =>
         'Cats can also sit '
-            '${places(<(String, String)>[for (final k in kinds) (objectPrep(c, k, Mode.cat), objectName(c, k))], 'and')}.',
+            '${places(<(String, String)>[for (final k in kinds) (objectPrep(c, k, Mode.cat), named(k))], 'and')}.',
     };
   }
 
@@ -530,8 +537,10 @@ mixin EnStatements on WordingBase, EnCommon {
   String barredRule(CaseDef c, Barred rule, Mode mode) {
     final line = barredLine(c, rule);
     if (line.isEmpty) return '';
+    // Each area and object named is a link (owner, 2026-12-07, problem
+    // 111: "Objects and areas"); the words read the same.
     final areas = <(String, String)>[
-      for (final a in line.areas) (areaPrep(c, a), areaName(c, a)),
+      for (final a in line.areas) (areaPrep(c, a), areaMark(a, areaName(c, a))),
     ];
     // The objects it keeps them off, each with its own word: "on the
     // chair", "in the car", "on the sleigh" (problems 105 and 106).
@@ -541,7 +550,7 @@ mixin EnStatements on WordingBase, EnCommon {
           onVehicles.contains(c.kinds[k].name)
               ? 'on'
               : objectPrep(c, k, Mode.christmas),
-          objectName(c, k),
+          objectMark(c.kinds[k], objectName(c, k)),
         ),
     ];
     final never = kinds.isEmpty ? '' : ', never ${places(kinds, 'or')}';

@@ -456,7 +456,7 @@ class Telling {
   final Mode mode;
 }
 
-/// The stories: a stolen thing for the detective (two, of two genders in
+/// The stories: a lost thing for the detective (two, of two genders in
 /// most languages), somebody and a thing for the cats, a lost thing at
 /// Christmas; two grids, and one (where a row needs no "of her grid").
 List<Telling> catalogueTellings() => <Telling>[

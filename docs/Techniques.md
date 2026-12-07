@@ -187,7 +187,7 @@ be. Once the speaker's area is known, the same counting applies to the others.
 suspects are already placed in the Hall. The ruby's area holds the ruby and exactly one
 person, so the ruby is not in the Hall.
 
-*Hint.* "Only one person took the ruby, so its area holds the ruby and exactly one person.
+*Hint.* "Only one person found the ruby, so its area holds the ruby and exactly one person.
 The Hall already holds two, so the ruby was not there." (The first sentence is
 the reason `because` gives for `silentRule` in `lib/engine/lang/en/en_story.dart`,
 owner 2026-12-02.)

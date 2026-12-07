@@ -6,6 +6,12 @@ the game since 2026-12-01; nothing is releasable yet, and the name "Ruby Detecti
 Sudoku" in the lines below is a working name that will be checked before release (TODO
 49). Screen text stays within the truth rules of [Campaign_Launch.md](Campaign_Launch.md).
 
+**2026-12-07:** nothing is stolen any more (owner, problems 109 and 110; GEN-059): the
+ruby is lost and the one person alone with it found it. The hooks below that say "took",
+"thief" or "theft" wait for the owner's new words (proposed: E1 "Who found the ruby?
+Answer in the comments."; E2 "Ben found the ruby on the rug in the Garden.", the game's
+own solved line).
+
 Draft 2 tells the story the owner ruled on 2026-12-02: a ruby (or another thing) is
 stolen, and the one person alone with it is the thief; no murder and no victim anywhere
 (GEN-059, GEN-060). *Why:* the owner, 2026-12-02: "no murder keyword anywhere, this

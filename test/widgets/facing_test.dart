@@ -87,6 +87,32 @@ String windowCase(bool Function(CaseDef c, List<int> group) keep) =>
       );
     });
 
+/// The owner's couch (`input/problem114.jpeg`, 2026-12-07), rebuilt by
+/// hand: a sofa down column 4, rows 3 and 4, of a Cats home four wide;
+/// on row 3 the Hall's border on its left and the grid's edge on its
+/// right, on row 4 the Living Room's three squares on its left.
+const String couchEdge = '''
+case cat-couch-01
+title The Couch by the Edge
+setting home_cat
+area A Garden
+area B Hall
+area C Living Room
+kind e sit tree
+kind d sit sofa
+grid Home 4 4
+Ae. A.. B.. B..
+A.. C.. B.. B..
+C.. C.. B.. Cd1
+C.. C.. C.. Cd1
+person A Anna f
+person B Bea f
+person C Cora f
+silent V Viola f
+clue C is on d
+solution A=1:2:1 B=1:3:3 C=1:4:4 V=1:1:2
+''';
+
 List<int> groupOf(CaseDef c, String name) => objectsOf(c)
     .firstWhere((List<int> g) => c.kinds[c.cells[g.first].kind].name == name);
 
@@ -141,15 +167,16 @@ void main() {
     expect(nearerWall(c, groupOf(c, 'seat')), Back.left);
     expect(mirrorBack(c, groupOf(c, 'seat'), 'objects/seat'), isFalse);
     expect(mirrorBack(c, groupOf(c, 'seat'), 'objects/seat_2'), isTrue);
-    // A seat in the middle of a Sleeper three wide: drawn as it is.
+    // A seat between two area borders, as near each (Second Class on its
+    // left, First Class on its right): drawn as it is.
     c = parseCase(
       sleeper(<String>[
-        'A.. Ac. A.. B.. B..',
-        'A.. A.. A.. B.. B..',
-        'A.. A.. A.. B.. B..',
-        'A.. A.. A.. B.. Bl.',
-        'A.. A.. A.. B.. B..',
-      ]),
+        'C.. A.. A.. B.. B..',
+        'C.. A.. A.. B.. B..',
+        'C.. Ac. B.. B.. B..',
+        'C.. A.. A.. B.. Bl.',
+        'C.. A.. A.. B.. B..',
+      ], 'area C Second Class'),
     );
     expect(nearerWall(c, groupOf(c, 'seat')), isNull);
     expect(mirrorBack(c, groupOf(c, 'seat'), 'objects/seat'), isFalse);
@@ -195,6 +222,65 @@ void main() {
     expect(nearerWall(c, groupOf(c, 'corner counter')), isNull);
     expect(nearerWall(c, <int>[]), isNull);
     expect(nearerWall(c, <int>[c.cells.length - 1]), isNull);
+  });
+
+  test('APP-UX-016 a tie goes to the grid edge over an area border; two '
+      'borders or two edges stay as drawn (problem 114)', () {
+    // The owner's couch, and the same on a train: a sofa down the last
+    // column, an area border on its left on one row and the grid's edge
+    // on its right on both.
+    expect(
+      nearerWall(parseCase(couchEdge), groupOf(parseCase(couchEdge), 'sofa')),
+      Back.right,
+    );
+    var c = parseCase(
+      sleeper(<String>[
+        'A.. A.. A.. B.. B..',
+        'A.. A.. A.. A.. Bf1',
+        'A.. A.. A.. B.. Bf1',
+        'A.. A.. A.. B.. Bl.',
+        'A.. A.. A.. B.. B..',
+      ]),
+    );
+    final sofa = groupOf(c, 'sofa');
+    expect(nearerWall(c, sofa), Back.right);
+    expect(mirrorBack(c, sofa, 'wide/sofa_v1'), isTrue);
+    // The same on the left: the grid's edge at column 1, a border at 2.
+    c = parseCase(
+      sleeper(<String>[
+        'Cf1 A.. A.. B.. B..',
+        'Cf1 C.. A.. B.. B..',
+        'C.. C.. A.. B.. B..',
+        'A.. A.. A.. B.. Bl.',
+        'A.. A.. A.. B.. B..',
+      ], 'area C Second Class'),
+    );
+    expect(nearerWall(c, groupOf(c, 'sofa')), Back.left);
+    // A seat one square from each wall: the grid's edge on the left, the
+    // Sleeper's border on the right; the edge wins.
+    c = parseCase(
+      sleeper(<String>[
+        'A.. Ac. A.. B.. B..',
+        'A.. A.. A.. B.. B..',
+        'A.. A.. A.. B.. B..',
+        'A.. A.. A.. B.. Bl.',
+        'A.. A.. A.. B.. B..',
+      ]),
+    );
+    expect(nearerWall(c, groupOf(c, 'seat')), Back.left);
+    // Two edges in a tie: a seat in the middle of a row of five squares
+    // of Second Class, the grid's edge two squares away on both sides.
+    // (Two borders in a tie: the test above.)
+    c = parseCase(
+      sleeper(<String>[
+        'C.. C.. Cc. C.. C..',
+        'A.. A.. A.. B.. B..',
+        'A.. A.. A.. B.. B..',
+        'A.. A.. A.. B.. Bl.',
+        'A.. A.. A.. B.. B..',
+      ], 'area C Second Class'),
+    );
+    expect(nearerWall(c, groupOf(c, 'seat')), isNull);
   });
 
   test('GEN-080 a standing window seat turns its window to the outer wall, '
@@ -496,6 +582,8 @@ silent V Victor m
     );
     final cases = <String, String>{
       'owner': bookPage,
+      // Problem 114 (2026-12-07): the couch at the grid's edge in a tie.
+      'couch_edge': couchEdge,
       'bed': pick(casePacks['normal']!, 'bed'),
       'sofa': pick(casePacks['hard']!, 'long sofa'),
       'chair': pick(casePacks['easy']!, 'chair'),

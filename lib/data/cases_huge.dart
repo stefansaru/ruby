@@ -3821,7 +3821,7 @@ solution A=1:7:10 B=1:11:5 C=1:8:3 D=1:1:2 E=1:5:9 F=1:3:11 G=1:4:6 H=1:10:4 I=1
 ''',
   '''
 case huge-052
-title The Stolen Wallet in the Shop
+title The Spare Wallet in the Square
 setting city
 area A Shop
 area B Park
@@ -5756,7 +5756,7 @@ solution A=1:1:2 B=1:3:4 C=1:4:11 D=1:9:7 E=1:11:3 F=1:6:5 G=1:7:8 H=1:5:12 I=1:
 ''',
   '''
 case huge-076
-title The Stolen Painting in the Square
+title The Homemade Painting in the Square
 setting city
 area A Street
 area B Shop
@@ -6671,7 +6671,7 @@ solution A=1:9:2 B=1:6:1 C=1:5:6 D=1:7:9 E=1:2:4 F=1:11:12 G=1:12:8 H=1:1:7 I=1:
 ''',
   '''
 case huge-087
-title The Stolen Gold Coin in the Clearing
+title The Borrowed Gold Coin in the Clearing
 setting forest
 area A Clearing
 area B Path
@@ -6922,7 +6922,7 @@ solution A=1:2:6 B=1:4:5 C=1:8:8 D=1:12:4 E=1:10:1 F=1:3:7 G=1:5:12 H=1:1:9 I=1:
 ''',
   '''
 case huge-090
-title The Stolen Piggy Bank in the Hall
+title The Homemade Piggy Bank in the Hall
 setting school
 area A Classroom
 area B Yard
@@ -7007,7 +7007,7 @@ solution A=1:10:9 B=1:11:6 C=1:9:4 D=1:3:11 E=1:4:1 F=1:8:10 G=1:5:7 H=1:6:8 I=1
 ''',
   '''
 case huge-091
-title The Stolen Ruby in the Dining Car
+title The Bright Ruby in the Dining Car
 setting train
 area A Sleeper
 area B Second Class
@@ -7698,7 +7698,7 @@ solution A=1:7:8 B=1:6:10 C=1:10:9 D=1:2:1 E=1:11:2 F=1:3:3 G=1:4:6 H=1:12:12 I=
 ''',
   '''
 case huge-099
-title The Stolen Key in the Clearing
+title The Bright Key in the Clearing
 setting forest
 area A Clearing
 area B Cave

@@ -87,11 +87,12 @@ mixin PtCommon on WordingBase, PtNames {
     return '${artigo(n)} ${n.$1}';
   }
 
-  /// "na **Cozinha**", "nos **Bastidores**".
+  /// "na **Cozinha**", "nos **Bastidores**". The name is a link to the
+  /// area (owner, 2026-12-07, problem 111: "Everywhere tappable").
   String emArea(CaseDef c, int a, {bool linked = false}) {
     final n = areaNoun(c, a);
     final em = contrair('em', artigo(n));
-    return '${linked ? term('in', em) : em} **${n.$1}**';
+    return '${linked ? term('in', em) : em} **${areaMark(a, n.$1)}**';
   }
 
   /// "uma **cadeira**" with the chair linked to its card; "nenhuma
@@ -563,7 +564,7 @@ mixin PtStatements on WordingBase, PtNames, PtCommon {
       if (climb.isNotEmpty) out.add(climb);
     }
     if (mode == Mode.cat && c.areas.any((AreaDef a) => a.closed)) {
-      out.add(catsWaterRule);
+      out.add(catsWaterLine(c));
     }
     // Who is kept out of which areas (GEN-071; owner, 2026-12-05), named
     // since problem 102; a rule that bars nothing here says nothing. Agent
@@ -575,10 +576,11 @@ mixin PtStatements on WordingBase, PtNames, PtCommon {
     return out;
   }
 
-  /// "a mesa", "o armário": object [k] with its article.
+  /// "a mesa", "o armário": object [k] with its article, its name linked
+  /// to its card (owner, 2026-12-07, problem 111: "Everywhere tappable").
   String _theObject(CaseDef c, int k) {
     final n = objectNoun(c, k);
-    return '${artigo(n)} ${n.$1}';
+    return '${artigo(n)} ${objectMark(c.kinds[k], n.$1)}';
   }
 
   /// "na cadeira", "no trenó": object [k] after "em" joined to its article.
@@ -595,6 +597,7 @@ mixin PtStatements on WordingBase, PtNames, PtCommon {
     final line = climbLine(c);
     if (line == null) return '';
     final (form, kinds) = line;
+    // Each object named is a link to its card ([_theObject]).
     return switch (form) {
       ClimbForm.every => 'Os gatos podem ficar sobre qualquer objeto.',
       ClimbForm.except =>
@@ -614,10 +617,16 @@ mixin PtStatements on WordingBase, PtNames, PtCommon {
   String barredRule(CaseDef c, Barred rule, Mode mode) {
     final line = barredLine(c, rule);
     if (line.isEmpty) return '';
-    final areas = <String>[for (final a in line.areas) unbold(emArea(c, a))];
+    // Each area and object named is a link (owner, 2026-12-07, problem
+    // 111); the words read the same.
+    final areas = <String>[
+      for (final a in line.areas) areaIn(c, a, emArea(c, a)),
+    ];
     // The objects it keeps them off: "na cadeira", "no trenó" (problems
     // 105 and 106).
-    final kinds = <String>[for (final k in line.kinds) _emObject(c, k)];
+    final kinds = <String>[
+      for (final k in line.kinds) objectIn(c, k, _emObject(c, k)),
+    ];
     final never = kinds.isEmpty ? '' : ', nunca ${kinds.join(' nem ')}';
     String say(String who, {required bool one}) {
       if (areas.isEmpty) {

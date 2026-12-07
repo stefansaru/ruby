@@ -138,7 +138,7 @@ GenConfig _slot(Tier tier, _Shape shape, int number, int reseed) => GenConfig(
   grids: shape.grids,
   // Slots are 7919 apart, so a slot moved on a little meets no other.
   seed: tier.index * 100000 + number * 7919 + reseed,
-  // Names the stolen thing (GEN-033): unique within the level.
+  // Names the lost thing (GEN-033): unique within the level.
   titleIndex: titleTurn(tier.index, number),
   irregular: shape.irregular,
   liar: shape.liar,

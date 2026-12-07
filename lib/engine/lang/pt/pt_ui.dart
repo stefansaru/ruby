@@ -98,13 +98,10 @@ mixin PtUi on WordingBase, PtNames, PtCommon, PtStatements, PtStory, PtHints {
       // owner, 2026-12-06 (review walkthrough): never two, as a grid may have an empty column.
       ('Nunca duas pessoas na mesma linha ou na mesma coluna.', 'person'),
       ('Ninguém fica sobre um móvel que ocupa um quadrado.', 'person'),
-      // "em uma" in Brazil, "numa" in Portugal (ChatGPT + Gemini review,
-      // 2026-12-06).
-      (
-        'O ladrão era a única pessoa ${emUm(const ('área', 'f'))} área com '
-            'o rubi.',
-        'thing',
-      ),
+      // After the owner's English of 2026-12-07 (problems 109 and 110;
+      // "O ladrão era a única pessoa em uma área com o rubi." until then):
+      // "achou" in Brazil, "encontrou" in Portugal. Agent draft, TODO 142.
+      ('Quem $achou o rubi era a única pessoa na área dele.', 'thing'),
     ],
     Mode.cat => <(String, String)>[
       // owner, 2026-12-06 (review walkthrough): never two, as a grid may have an empty column.
@@ -254,6 +251,9 @@ mixin PtUi on WordingBase, PtNames, PtCommon, PtStatements, PtStory, PtHints {
   // water says (owner, 2026-12-05, problem 97, "Say the rule").
   @override
   String get catsWaterRule => 'Os gatos não entram na água.';
+  // The word the rule line links to the case's water (problem 111).
+  @override
+  String get catsWaterWord => 'água';
   // ChatGPT + Gemini review, 2026-12-06 ("estão colocados" read stiff).
   @override
   String get noticeMisfit =>
@@ -473,7 +473,7 @@ mixin PtUi on WordingBase, PtNames, PtCommon, PtStatements, PtStory, PtHints {
   ///   cats "gato macho", "gatos machos", "Gatos machos", "gatas" (owner,
   ///   2026-12-03: softer than "macho", "fêmea"); at Christmas "menino",
   ///   "meninos", "Meninos", "meninas". `{Men:os}` is "Os homens";
-  /// - for `{culprit}`: `g` for whoever it may be ("o ladrão").
+  /// - for `{culprit}`: `g` for whoever it may be ("quem achou o rubi").
   @override
   String? lessonWord(String key, String? form, CaseDef c, Mode mode) {
     final find = findOf(c, mode);
@@ -490,7 +490,8 @@ mixin PtUi on WordingBase, PtNames, PtCommon, PtStatements, PtStory, PtHints {
         final n = findNoun(find);
         return _piece(key == 'TheV' ? 'S' : form, artigo(n), n.$1, isFem(n));
       case 'culprit':
-        // "o ladrão" / "a ladra" since 2026-12-02 (owner: "the thief").
+        // "quem achou o rubi" since 2026-12-07 (owner, problems 109 and
+        // 110; "o ladrão" / "a ladra" from 2026-12-02).
         final solution = c.solution;
         final male =
             form == 'g' ||
@@ -498,11 +499,10 @@ mixin PtUi on WordingBase, PtNames, PtCommon, PtStatements, PtStory, PtHints {
             c.answerIn(solution) < 0 ||
             c.people[c.answerIn(solution)].gender == Gender.male;
         if (form != null && form != 'g') return null;
-        if (christmas) return 'quem $achou ${aCoisa(find)}';
-        if (mode == Mode.cat) {
+        if (cats) {
           return '${male ? 'o gato' : 'a gata'} que $achou ${aCoisa(find)}';
         }
-        return male ? 'o ladrão' : 'a ladra';
+        return 'quem $achou ${aCoisa(find)}';
       case 'one':
         switch (form) {
           case null:

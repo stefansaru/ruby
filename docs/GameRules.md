@@ -13,12 +13,14 @@ check cannot drift apart. Every other language says the same clue in its own wor
 ## 1. The game in one paragraph
 
 A scene is a grid of squares split into named areas (Kitchen, Garden, Pond). Some squares
-hold objects. Something was stolen: a ruby, a wallet, a crown (the **silent piece**, what the
+hold objects. Something is lost: a ruby, a wallet, a crown (the **silent piece**, what the
 case is about). A handful of people were on the scene: the suspects, each of whom makes one
 or more statements. You work out the square each person stood on, and the thing takes the
-square that is left. Whoever was in the same area as the thing, with nobody else there, is
-the thief: they took it. With the cats a cat found a mouse, a fish or a sock; at Christmas a
-friend found what was lost (`docs/features/Modes.md`).
+square that is left. Whoever was in the same area as the thing, with nobody else there,
+found it. With the cats a cat found a mouse, a fish or a sock; at Christmas a friend found
+what was lost (`docs/features/Modes.md`). Nothing is stolen since 2026-12-07 (owner,
+problems 109 and 110: "This shifts the game perspective over on a more positive side";
+from 2026-12-02 the thing was stolen and the one with it was the thief, GEN-059).
 
 *Why no victim* (owner, 2026-12-02): "instead of victim, we should find a ruby instead. So no
 murder keyword anywhere, this would help the rating, and make the book more child friendly"
@@ -112,13 +114,13 @@ murder keyword anywhere, this would help the rating, and make the book more chil
    *Why:* the owner met Cora on the lower of two hay bales in one column, "beside a hay
    bale" through the upper one; on screen the two read as one stack, and the statement
    as false. The rule itself is unchanged; the generator avoids the statement.
-4. **The silent piece makes no statement.** Nothing tells you directly where the stolen
+4. **The silent piece makes no statement.** Nothing tells you directly where the lost
    thing was. The parser rejects a case in which the silent piece speaks (GEN-008). *Why:*
    finding it by elimination is the last step of every case and the reveal. The solver and
    the hints keep to that order (GEN-031); in the case text it is listed last, on a
    `silent` line, with the letter V (at Christmas `?`; GEN-030).
-5. **The thief.** The silent piece's area holds it and exactly one person: the one who took
-   it (GEN-003). A placement in which it is alone, or has two or more companions, is not a
+5. **The finder.** The silent piece's area holds it and exactly one person: the one who
+   found it (GEN-003; "the thief", who took it, from 2026-12-02 until 2026-12-07). A placement in which it is alone, or has two or more companions, is not a
    solution. *Why:* this is itself a rule you can reason with (see `docs/Techniques.md`,
    counting).
 6. **One solution, no guessing.** A shipped case has exactly one placement that satisfies
@@ -293,7 +295,7 @@ for columns; `*` leaves an axis free and 0 is refused because it is impossible.
 | Everyone except | `A allothers on c` | **Everyone except** her, and the ruby too, was on a **chair**. | - | G |
 
 The generator never gives a company statement to someone standing in the silent piece's
-area: it would name the thief outright (GEN-021). When the silent piece is a thing, the
+area: it would name the finder outright (GEN-021). When the silent piece is a thing, the
 sentences that count it name it (section 2, rule 7): "Counting the ruby, she had exactly
 **2** others in her area."
 
@@ -368,7 +370,8 @@ A case rule changes the rules for one case. The game shows it above the statemen
 
 The base rules (one per row and column, objects you can and cannot be on, beside means
 orthogonal and same area, the one to find is found last, alone with one person) are the
-genre's. The genre's murder is not: here something is stolen (owner, 2026-12-02, GEN-059).
+genre's. The genre's murder is not: here something is lost and found (owner, 2026-12-02,
+GEN-059; stolen until 2026-12-07).
 We did not copy any published puzzle, name, sentence or drawing. What we changed, and why:
 
 | Genre habit | Here | Why |
@@ -401,8 +404,8 @@ is built.
   one area. Design: two placements linked by a movement rule.
 - **Testimony revealed as you place.** Placing a suspect unlocks their next statement.
   Design: statements carry a "revealed after" person; the generator must certify the order.
-- **The hiding place.** After the placement, deduce where the thief hid the stolen thing
-  from which object they were beside. Design: a second, small deduction on top of the
+- **The hiding place.** After the placement, deduce where the lost thing had been put
+  from which object its finder was beside. Design: a second, small deduction on top of the
   solved grid. (Until 2026-12-02 this was "weapon and motive"; no weapon since GEN-060.)
 - **Locked doors and keys.** A door that only the key holder can have passed. Design: needs
   the timeline first.

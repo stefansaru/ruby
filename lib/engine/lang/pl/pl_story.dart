@@ -18,20 +18,18 @@ import 'pl_statements.dart';
 import 'pl_titles.dart';
 
 mixin PlStory on WordingBase, PlNames {
-  /// "skradziony", "ukryty", "zagubiony": what happened to [find], in the
-  /// masculine; it is agreed with the find's noun where it is said.
+  /// "ukryty", "zagubiony": what happened to [find], in the masculine; it
+  /// is agreed with the find's noun where it is said (the detective's
+  /// "skradziony" until 2026-12-07, owner, problems 109 and 110).
   String findWhat(Find find) => switch (find.what) {
-    'stolen' => 'skradziony',
     'hidden' => 'ukryty',
     _ => 'zagubiony',
   };
 
-  /// "zabrał", "znalazła": what the one of gender [g] who shares its area
-  /// did with [find].
-  String findDid(Find find, G g) {
-    final stem = find.did == 'took' ? 'zabrał' : 'znalazł';
-    return g == G.m ? stem : '${stem}a';
-  }
+  /// "znalazł", "znalazła": what the one of gender [g] who shares its area
+  /// did with [find] (in every mode since 2026-12-07; the detective's
+  /// "zabrał" until then).
+  String findDid(Find find, G g) => g == G.m ? 'znalazł' : 'znalazła';
 
   /// "jej", "jego", "ich": whose area, of the find's noun [g].
   String findWhose(G g) => switch (g) {
@@ -53,8 +51,9 @@ mixin PlStory on WordingBase, PlNames {
       ? ''
       : ' (${traits.map((String t) => name(NameKind.trait, t)).join(', ')})';
 
-  /// "**Skradziony rubin.** W jego obszarze jest dokładnie jedna osoba."
-  /// (the owner's English of 2026-12-02; an agent's draft, TODO 142).
+  /// "**Zagubiony rubin.** W jego obszarze jest dokładnie jedna osoba."
+  /// (the owner's English of 2026-12-07, problems 109 and 110;
+  /// "Skradziony rubin" from 2026-12-02; an agent's draft, TODO 142).
   @override
   String silentLine(CaseDef c, Mode mode) {
     final find = findOf(c, mode);
@@ -70,7 +69,7 @@ mixin PlStory on WordingBase, PlNames {
 
   /// "**Cora** była jedyną kotką w **holu** z myszką. Cora ją znalazła."
   /// "**Anna** była jedyną osobą w **bibliotece** z rubinem. Anna go
-  /// zabrała." (tutorial audit B1, owner 2026-12-03: the area before the
+  /// znalazła." (tutorial audit B1, owner 2026-12-03: the area before the
   /// find, and "it" for the find; until then "Tylko Cora była z Verą w
   /// holu. Cora znalazła myszkę.") "Jedyny" agrees with the finder.
   @override
@@ -84,17 +83,15 @@ mixin PlStory on WordingBase, PlNames {
     final find = findOf(c, mode);
     var on = '';
     final loc = at.kind < 0 ? null : objectOf(c, at.kind).loc;
-    // The object first, where the thing lay: "zabrała rubin z krzesła w
-    // kuchni" (owner, 2026-12-06 (review walkthrough); until then "w
-    // kuchni, na krześle").
+    // The object first, where the thing lay: "znalazła rubin na krześle
+    // w kuchni" (owner, 2026-12-06 (review walkthrough); until then "w
+    // kuchni, na krześle"; "zabrała rubin z krzesła" until 2026-12-07,
+    // problems 109 and 110).
     if (loc != null) {
       // [onPrep] knows the vehicles and the toboggan's own "na" (owner,
       // 2026-12-06 (review walkthrough), GEN-078 exception for Polish).
       final inside = onPrep(c, at.kind, mode) == 'w';
-      final gen = objectOf(c, at.kind).gen;
-      on = find.did == 'took'
-          ? '${zPrep(gen)} $gen '
-          : '${inside ? 'w' : 'na'} $loc ';
+      on ='${inside ? 'w' : 'na'} $loc ';
     }
     return plTie(
       '**${personName(who)}** ${findDid(find, g)} ${findNoun(find).acc} '
@@ -110,12 +107,14 @@ mixin PlStory on WordingBase, PlNames {
     // "osoba", not "podejrzany"; "Nigdy dwie ..."; the find "nie ma
     // własnego zeznania" (owner, 2026-12-06 (review walkthrough)).
     final (who, never, last, answer) = switch (mode) {
-      // The owner's English of 2026-12-02 (agent's draft, TODO 142).
+      // The owner's English of 2026-12-07 (problems 109 and 110; "To, co
+      // skradziono ... to złodziej" from 2026-12-02). Agent's draft, TODO
+      // 142.
       Mode.detective => (
         'każdą osobę',
         'Nigdy dwie osoby',
-        'To, co **skradziono**, nie ma własnego zeznania: szukaj tego',
-        'Jedyna osoba w tym samym obszarze to **złodziej**: ona to zabrała.',
+        'To, co się **zgubiło**, nie ma własnego zeznania: szukaj tego',
+        'Jedyna osoba w tym samym obszarze **znalazła** zgubę.',
       ),
       Mode.cat => (
         'każdego kota',

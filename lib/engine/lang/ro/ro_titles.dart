@@ -43,7 +43,6 @@ const Map<String, RoAdj> roTitleAdjectives = <String, RoAdj>{
   'Wrong': RoAdj('greșit', 'greșită'),
   'Spare': RoAdj.same('de rezervă'),
   'Forgotten': RoAdj('uitat', 'uitată'),
-  'Stolen': RoAdj('furat', 'furată'),
   'Secret': RoAdj('secret', 'secretă'),
   'Old': RoAdj('vechi', 'veche'),
   'Silent': RoAdj('tăcut', 'tăcută'),
@@ -429,7 +428,7 @@ const Map<String, RoNoun> roTitleNouns = <String, RoNoun>{
   'Stocking': RoNoun('m', 'Ciorap', 'Ciorapul'),
   'Toy Train': RoNoun('n', 'Trenuleț', 'Trenulețul'),
   'Toy Drum': RoNoun('f', 'Tobiță', 'Tobița'),
-  // What is stolen: a Detective title names it since 2026-12-03 ("The
+  // What is lost: a Detective title names it since 2026-12-03 ("The
   // Sparkling Ruby"; GEN-033; agent drafts, TODO 142). Key, Pocket
   // Watch and Painting are above.
   'Ruby': RoNoun('n', 'Rubin', 'Rubinul'),

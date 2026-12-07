@@ -459,7 +459,7 @@ const Where _wrongHint = Where(
 const Map<String, Where> _caseWhere = <String, Where>{
   'the card of the silent one': Where(
     'Case screen',
-    'the card of the stolen, hidden or lost thing > its line',
+    'the card of the hidden or lost thing > its line',
   ),
   'the solved line': Where(
     'Case screen',
@@ -467,7 +467,7 @@ const Map<String, Where> _caseWhere = <String, Where>{
   ),
   'the name on the card of the silent one': Where(
     'Case screen',
-    'the card of the stolen, hidden or lost thing > its name, on top',
+    'the card of the hidden or lost thing > its name, on top',
     chars: 22,
     fit: 'one line, with the square after it',
   ),

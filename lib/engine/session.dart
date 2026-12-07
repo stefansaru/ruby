@@ -602,7 +602,7 @@ class CaseSession {
     return true;
   }
 
-  /// The answer of the certified solution: who took or found the silent
+  /// The answer of the certified solution: who found the silent
   /// piece.
   int get answer => c.answerIn(c.solution!);
 

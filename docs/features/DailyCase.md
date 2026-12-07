@@ -22,7 +22,7 @@ compare. It is also the cheapest reason to open the app tomorrow.
 - **Past days stay playable** from a calendar, without counting for the streak.
 - **Share card:** an image or text with the date, the tier, the time taken and
   the number of hints, and a row of plain marks for the order people were
-  placed. **Never the thief, a name, or a position.** *Why:* the card must
+  placed. **Never the finder, a name, or a position.** *Why:* the card must
   be safe to post where others have not played yet.
 - **No gate:** the daily case costs nothing.
 

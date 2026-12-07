@@ -129,7 +129,7 @@ void main() {
     final c = board(<String>['rule notouch']);
     expect(
       describeSilent(c),
-      '**The stolen ruby.** Exactly one person is in its area.',
+      '**The lost ruby.** Exactly one person is in its area.',
     );
     // The rule binds the ruby too, and a ruby is no person (2026-12-02).
     expect(

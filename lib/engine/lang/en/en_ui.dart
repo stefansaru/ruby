@@ -60,7 +60,12 @@ mixin EnUi on WordingBase, EnCommon {
     Mode.detective => <(String, String)>[
       ('Never two people in one row or one column.', 'person'),
       ('Nobody stands on furniture that fills a square.', 'person'),
-      ('The thief was the only person in an area with the ruby.', 'thing'),
+      // Owner, 2026-12-07 (problems 109 and 110); "The thief was the only
+      // person in an area with the ruby." until then.
+      (
+        'The one who found the ruby was the only person in its area.',
+        'thing',
+      ),
     ],
     Mode.cat => <(String, String)>[
       ('Never two cats in one row or one column.', 'cat'),
@@ -193,6 +198,9 @@ mixin EnUi on WordingBase, EnCommon {
   // water says (owner, 2026-12-05, problem 97, "Say the rule").
   @override
   String get catsWaterRule => "Cats don't go in the water.";
+  // The word the rule line links to the case's water (problem 111).
+  @override
+  String get catsWaterWord => 'water';
   @override
   String get noticeMisfit =>
       'Everyone is placed, but something does not fit yet.';
@@ -345,12 +353,12 @@ mixin EnUi on WordingBase, EnCommon {
       case 'TheV':
         return 'The $silent';
       case 'culprit':
-        // Who the case looks for (the key keeps its name): "the thief"
-        // since 2026-12-02 (owner), "the murderer" until then.
-        if (christmas) return 'the one who found the ${findName(find)}';
-        return mode == Mode.cat
+        // Who the case looks for (the key keeps its name): "the one who
+        // found the ruby" since 2026-12-07 (owner, problems 109 and 110),
+        // "the thief" from 2026-12-02, "the murderer" until then.
+        return mode == Mode.cat && !christmas
             ? 'the cat that found the ${findName(find)}'
-            : 'the thief';
+            : 'the one who found the ${findName(find)}';
       case 'one':
         return one(c, mode);
       case 'ones':

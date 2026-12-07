@@ -266,11 +266,39 @@ class ModeLook extends ThemeExtension<ModeLook> {
   /// above the edge and the icicles hang into the card. Owner, 2026-12-05,
   /// problem 100: "the snow decorations appear lower than they should be";
   /// until then the whole mound lay inside the card.
+  ///
+  /// The kitties since 2026-12-07 (owner, problem 113, `input/problem113b`:
+  /// the note's ornaments "appear slightly up", while the solved card's
+  /// snow is "correctly placed"; asked how far, "Please use different
+  /// values for these vertical alignments. Please check them and pick the
+  /// best one"): 0.62, about 2 pixels lower than 0.69, chosen from
+  /// pictures at 0, 1, 2, 3, 4 and 6 pixels lower
+  /// (`output/p113/compare_drop.png`, `zoom_left_0_1_2_3_4.png`): at 2 the
+  /// muzzle rests on the edge and the paws hang over it, as the snow's
+  /// mound rests on the solved card's edge; at 0.69 a gap of card showed
+  /// under the chin, lower than 2 the face sinks into the card.
   static const Map<String?, double> cornerLift = <String?, double>{
-    'peek_left': 0.69,
-    'peek_right': 0.69,
+    'peek_left': 0.62,
+    'peek_right': 0.62,
     'snow_left': 0.3,
     'snow_right': 0.3,
+  };
+
+  /// How far below its card's top edge a corner ornament that hangs into
+  /// its corner starts, in logical pixels, by the ornament's name; 0 for
+  /// the others. Christmas's holly on the note: 1.5, since 2026-12-07
+  /// (owner, problem 113, `input/problem113a`: "appear slightly up"; the
+  /// values of [cornerLift] give the question). Chosen from pictures at 0,
+  /// 1, 2, 3, 4 and 6 pixels (`output/p113/compare_drop.png`,
+  /// `zoom_left_0_1_2_3_4.png`, `final.png`): at 0 the top leaves lay over
+  /// the panel's outline and read as raised above the card; from 1 the
+  /// outline shows above the leaves and the sprig sits in the corner, as
+  /// the snow sits on the solved card's; from 2 the note's own red pin
+  /// begins to show above the berries at the left, and at 4 and more the
+  /// note's folded corner shows above the right sprig.
+  static const Map<String?, double> cornerDrop = <String?, double>{
+    'holly_left': 1.5,
+    'holly_right': 1.5,
   };
 
   static const ModeLook detective = ModeLook(

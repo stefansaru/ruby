@@ -164,6 +164,9 @@ abstract class WordingBase extends Wording {
   /// is plain, as the owner's approved lines have it (2026-12-05).
   String unbold(String s) => s.replaceAll('**', '');
 
+  /// [s] with no mark at all, neither `**` nor links ([plainText]).
+  String unmarked(String s) => plainText(s);
+
   /// What line [use] of an object's card says in [mode]: "People" for the
   /// detective, "Friends" at Christmas (GEN-078); [object] is its key, the
   /// English (UK) name of its kind, for a pronoun that agrees with it.
@@ -241,6 +244,84 @@ abstract class WordingBase extends Wording {
   String objectMark(ObjectKind kind, String words) => link(
     '$objectLink${kind.canOccupy ? 'sit' : 'block'}:${kind.name}',
     words,
+  );
+
+  /// [words], which name area [a] of the case, as a link to that area: a
+  /// tap lights its squares (owner, 2026-12-07, problem 111).
+  String areaMark(int a, String words) => link('$areaLink$a', words);
+
+  /// [phrase] ("en la Guarnicionería", "w szopie", "pe salteaua de
+  /// gimnastică"), its `**` marks taken out, with the words that name the
+  /// thing linked to [id]: [name] where the phrase says it as it is
+  /// (ignoring case, as whole words), else every word after the first, the preposition
+  /// (a name said in another case or with its article joined). The words
+  /// read the same (owner, 2026-12-07, problem 111).
+  String linkIn(String phrase, String id, String name) {
+    // A phrase that already links its area ("en la **[[area:1|Cocina]]**",
+    // the statements' own since 2026-12-07) is linked afresh, as before.
+    final plain = stripLinks(phrase).replaceAll('**', '');
+    // The name as a whole word or words, not inside a longer one ("fotel"
+    // in "fotelu").
+    final whole = name.isEmpty
+        ? null
+        : RegExp(
+            // Either apostrophe: "banc d’angle" is "banc d'angle".
+            r'(?<![\p{L}\p{N}])' +
+                RegExp.escape(name).replaceAll(RegExp("['’]"), "['’]") +
+                r'(?![\p{L}\p{N}])',
+            caseSensitive: false,
+            unicode: true,
+          ).allMatches(plain).lastOrNull;
+    if (whole != null) {
+      return '${plain.substring(0, whole.start)}'
+          '${link(id, whole.group(0)!)}${plain.substring(whole.end)}';
+    }
+    final space = plain.indexOf(' ');
+    return space < 0
+        ? link(id, plain)
+        : '${plain.substring(0, space + 1)}'
+              '${link(id, plain.substring(space + 1))}';
+  }
+
+  /// The word of [catsWaterRule] that says the water ("water", "apă"):
+  /// the words the rule line links to the case's water.
+  String get catsWaterWord;
+
+  /// The cats' water rule as a rule line of case [c]: [catsWaterRule]
+  /// with [catsWaterWord] linked to the water, the one closed area of [c]
+  /// (owner, 2026-12-07, problem 111: "Everywhere tappable"; a tap lights
+  /// the water). Plain when [c] has no closed area or several (no setting
+  /// has two waters), or when the word is not in the line. The words read
+  /// the same.
+  String catsWaterLine(CaseDef c) {
+    final line = catsWaterRule;
+    final closed = <int>[
+      for (var a = 0; a < c.areas.length; a++)
+        if (c.areas[a].closed) a,
+    ];
+    if (closed.length != 1) return line;
+    final word = RegExp(
+      r'(?<![\p{L}\p{N}])' + RegExp.escape(catsWaterWord) + r'(?![\p{L}\p{N}])',
+      unicode: true,
+    ).firstMatch(line);
+    if (word == null) return line;
+    return '${line.substring(0, word.start)}'
+        '${areaMark(closed.single, word.group(0)!)}${line.substring(word.end)}';
+  }
+
+  /// [phrase] naming area [a] of [c], linked ([linkIn]).
+  String areaIn(CaseDef c, int a, String phrase) => linkIn(
+    phrase,
+    '$areaLink$a',
+    name(NameKind.area, c.areas[a].name, place: c.setting),
+  );
+
+  /// [phrase] naming object [kind] of [c], linked to its card ([linkIn]).
+  String objectIn(CaseDef c, int kind, String phrase) => linkIn(
+    phrase,
+    '$objectLink${c.kinds[kind].canOccupy ? 'sit' : 'block'}:'
+    '${c.kinds[kind].name}',
+    name(NameKind.object, c.kinds[kind].name),
   );
 
   /// True when case [c] has exactly one object of [kind], an object that

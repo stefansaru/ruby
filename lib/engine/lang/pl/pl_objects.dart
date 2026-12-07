@@ -49,13 +49,15 @@ const Map<String, Thing> plObjects = <String, Thing>{
   ),
   // No name inside another (owner, 2026-12-04, problems 73 and 77: small
   // bookshelf / wide bookcase, rose bush / berry bush; GEN-069). Agent draft.
+  // "Tall" since 2026-12-07 (owner, problem 112: the bookcase is drawn
+  // standing up, "Every language"); "wide" until then. Agent draft.
   'bookcase': Thing(
     G.f,
-    'szeroka biblioteczka',
-    'szerokiej biblioteczki',
-    'szeroką biblioteczkę',
+    'wysoka biblioteczka',
+    'wysokiej biblioteczki',
+    'wysoką biblioteczkę',
     'na',
-    'szerokiej biblioteczce',
+    'wysokiej biblioteczce',
   ),
   // Its own "on" form, not "na tym obiekcie" on its card (ChatGPT + Gemini
   // review, 2026-12-06).
@@ -793,7 +795,7 @@ const Map<String, Look> plLooks = <String, Look>{
   'scarf': Look('szalik', 'szaliku', 'szalika', 'szalikach', 'szalików'),
 };
 
-/// What an everyday case is about: the ten stolen things of the detective
+/// What an everyday case is about: the ten lost things of the detective
 /// and the ten finds of the cats (owner, 2026-12-02; GEN-059). The new
 /// nouns of 2026-12-02 are an agent's draft that no native speaker has
 /// read (TODO 142).

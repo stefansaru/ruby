@@ -117,7 +117,8 @@ except" and "exact rows and columns", which the generator does not draw either.
   audit found look-alike faces in lessons 1, 6, 7 and 8 (Amy = Cass, Bella = Cleo).
 - **Words.** A step names people by their place in the case (`{A}`, `{B}`), the silent one
   as `{V}` ("the ruby", "the mouse", "the star") and who is looked for as `{culprit}`
-  ("the thief"; until 2026-12-02 "the victim" and "the murderer", GEN-059);
+  ("the one who found the ruby" since 2026-12-07, owner, problems 109 and 110; "the thief"
+  from 2026-12-02; until then "the victim" and "the murderer", GEN-059);
   `{one}` and `{ones}` are "person" and "people", "cat" and "cats", or "friend" and
   "friends", by the story. A step never says "he" or "she".
   *Why:* the same steps are told with three casts. The silent piece is a thing: no step

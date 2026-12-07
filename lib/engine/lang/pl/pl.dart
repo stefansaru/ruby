@@ -71,8 +71,9 @@
 ///   case              sprawa
 ///   rule              zasada
 ///   false, a lie      fałszywe (To fałsz: ...), kłamstwo
-///   thief, stolen     złodziej / złodziejka, skradziony (2026-12-02, the
-///                     ruby round; agent's draft, TODO 142)
+///   lost, found       zagubiony, znalazł / znalazła (Detective since
+///                     2026-12-07, owner, problems 109 and 110; "złodziej,
+///                     skradziony" from 2026-12-02; agent's draft, TODO 142)
 ///   person, people    osoba, osoby, osób
 ///   man, woman        mężczyzna, kobieta
 ///   cat(s)            kot, koty, kotów; male and female: kocur, kotka

@@ -170,8 +170,9 @@ abstract class Wording {
   /// "Frosty cannot be here."
   String barredHere(CaseDef c, Barred rule, Mode mode);
 
-  /// The line on the card of the silent piece: "**The stolen ruby.**
-  /// Exactly one person is in its area." (owner, 2026-12-02).
+  /// The line on the card of the silent piece: "**The lost ruby.**
+  /// Exactly one person is in its area." (owner, 2026-12-07; "The stolen
+  /// ruby." from 2026-12-02).
   String silentLine(CaseDef c, Mode mode);
 
   /// TRANSITION (2026-12-02): the old name of [silentLine]; removed when
@@ -403,8 +404,9 @@ abstract class Wording {
   /// 'reindeer', 'frosty', 'friend' or 'thing' (the view draws that head
   /// beside the line). Approved English of 2026-12-05 (APP-UX-028):
   /// "One person in each row and column.", "Nobody stands on furniture
-  /// that fills a square.", "The thief was the only person in an area with
-  /// the ruby."; the cats' and Christmas lines likewise.
+  /// that fills a square.", "The one who found the ruby was the only person
+  /// in its area." (owner, 2026-12-07; "The thief was ..." until then); the
+  /// cats' and Christmas lines likewise.
   List<(String, String)> modeRules(Mode mode);
 
   /// The general line of the cats' climbing rule (GEN-073; owner,
@@ -518,7 +520,7 @@ abstract class Wording {
   /// of that square ("Wrong square: this square is not in row 3."), but
   /// only a statement about their own square (`Is`); a clash names who is
   /// in the way ("Wrong square: Beth shares row 2 with Anna."); without a plain reason, "Wrong square." The person can
-  /// be the silent piece (a stolen thing, a mouse, what is lost).
+  /// be the silent piece (a lost thing, a mouse, what is lost).
   String wrongSquare(CaseDef c, int person, WrongWhy why, Mode mode);
 
   /// The buttons and marks of the case screen.

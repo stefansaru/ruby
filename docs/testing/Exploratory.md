@@ -39,7 +39,7 @@ and column, half do not, so wrong boards are explored as much as right ones.
 | X1 | For every clue form, alone, in pairs, with no-touch and with one liar, the exact solver finds exactly the answers the slow search finds. | solvers | 038, 011 |
 | X2 | The logic solver never rules out a square some answer uses, with any technique switched off, also on cases with many answers and on grids with rows to spare. | solvers | 013, 027 |
 | X3 | A placement never pushes someone off a square. | solvers | 001 |
-| S1 | Mirrored left to right or top to bottom, a case has exactly one answer: the mirror of the original, with the same thief. | symmetry | 039 |
+| S1 | Mirrored left to right or top to bottom, a case has exactly one answer: the mirror of the original, with the same finder. | symmetry | 039 |
 | S2 | The mirrored case is still solved by logic. | symmetry | 039 |
 | S3 | With its extras counted as clues a case keeps its one answer and is no harder. | symmetry | 039 |
 | S4 | Mirroring twice gives the case back. | symmetry | 039 |
@@ -132,8 +132,8 @@ one charter per session (20 to 30 minutes), on a phone, and write what you find 
 - you can finish with every statement ticked and no "Case solved", or see "Case solved"
   with a cross showing (P4);
 - you read a sentence two ways, or the picture and the sentence disagree (W1 to W5);
-- the solved line names a thief or finder who was not alone with the find (the murderer
-  and the victim until 2026-12-02, GEN-059).
+- the solved line names a finder who was not alone with the find (the thief until
+  2026-12-07, the murderer and the victim until 2026-12-02, GEN-059).
 
 **Charters:**
 
@@ -146,7 +146,7 @@ one charter per session (20 to 30 minutes), on a phone, and write what you find 
 | Two floors | Play three two-grid cases. | A row, column or square named without its grid; a statement about the other grid's row. |
 | The impatient player | Tap fast, lift people, restart mid-case, ask for hints at every state, rotate the phone. | Any state the board cannot get out of; a hint for a board that changed (P1, P7). |
 | The edge of the grid | Play cases with cut corners and 6 by 8 grids. | "Corner" and "edge" near a cut; an empty row or column the rule sentence did not announce. |
-| One more statement | Open every "+" before placing anyone. | An extra that names the square outright, repeats a statement, or gives the thief away. |
+| One more statement | Open every "+" before placing anyone. | An extra that names the square outright, repeats a statement, or gives the finder away. |
 | The newcomer | Give the tutorial to someone who has never seen the genre; say nothing. | The first place they are stuck, and what they thought a word meant. |
 
 ## 6. What this does not cover

@@ -130,10 +130,12 @@ void main() {
         MaterialApp(home: CaseScreen(pack: pack, index: 0)),
       );
       for (var p = 0; p < c.people.length; p++) {
-        await tester.tap(
-          find.byKey(ValueKey<String>('person-${c.people[p].id}')),
-          warnIfMissed: false,
-        );
+        // Near its top corner: in the middle may lie a linked word (an
+        // area's name links its area since 2026-12-07, problem 111).
+        final card = find.byKey(ValueKey<String>('person-${c.people[p].id}'));
+        await tester.ensureVisible(card);
+        await tester.pumpAndSettle();
+        await tester.tapAt(tester.getTopLeft(card) + const Offset(12, 12));
         await tester.pump();
         await tapSquare(tester, c, c.solution![p]);
         await tester.pumpAndSettle();

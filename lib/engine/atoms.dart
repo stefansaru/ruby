@@ -57,7 +57,7 @@ class GenericAtom {
 }
 
 /// Clue index used for the rule that the silent piece's area holds exactly
-/// two: the silent piece and the one who took or found it (GEN-003).
+/// two: the silent piece and the one who found it (GEN-003).
 const int silentRule = -1;
 
 /// TRANSITION (2026-12-02): the old name of [silentRule]; removed when no

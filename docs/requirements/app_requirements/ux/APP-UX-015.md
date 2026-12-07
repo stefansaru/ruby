@@ -33,20 +33,36 @@ Christmas mode and cat mode each have a look of their own, laid over the one dra
   drawing (its first opaque row) lies on the top edge of the drawn panel and its outer
   side on the panel's side, on the hint note, every notice and the solved card, in every
   mode; the card no longer leaves room above itself for them. *Why:* they rose 14
-  pixels above the card (the decision of 2026-12-02) and read as floating.
+  pixels above the card (the decision of 2026-12-02) and read as floating. (The note's
+  holly since 2026-12-07 starts 1.5 pixels lower, inside the outline: below.)
 - **The peeking cats stand their chin on the card's edge** (owner, 2026-12-05, problem 97:
   "Corner kitties are a bit lower than they should be"): the two cats over the corners of
-  the hint note and every notice (`peek_left`, `peek_right`) rise by 0.69 of their 30
-  pixels (`ModeLook.cornerLift`), so that their heads are above the card and their paws
+  the hint note and every notice (`peek_left`, `peek_right`) rise by 0.62 of their 30
+  pixels (`ModeLook.cornerLift`; 0.69 until 2026-12-07, see below), so that their heads are above the card and their paws
   hang over its top edge, as a cat peeking over a wall; their outer side stays on the
-  panel's side. The card leaves that much room above itself (21 pixels), so that a kitty
+  panel's side. The card leaves that much room above itself (about 19 pixels; 21 until 2026-12-07), so that a kitty
   never covers the grid over the card (seen covering it at 360 wide before the room was
   left); the room inside the card's top stays as for the holly, as the paws hang into it
-  beside the close button. 0.69 is where their heads end in their drawings (measured on the rows of
+  beside the close button. 0.69, the value of 2026-12-05, is where their heads end in their drawings (measured on the rows of
   opaque pixels; the drawings have no empty margin). The tail and the holly hang from
   the corner as above. *Why:* the drawings are of cats peeking over an edge; hung from
   it, the whole cat lay inside the card, under its edge. Until that day they hung like
   the holly.
+- **The note's ornaments a little lower** (owner, 2026-12-07, problem 113,
+  `input/problem113a-c`: the holly and the kitties of the hint note "appear slightly up",
+  while the solved card's snow is "correctly placed"; asked how far, "Please use different
+  values for these vertical alignments. Please check them and pick the best one"). Drawn at
+  0, 1, 2, 3, 4 and 6 pixels lower and compared with the snow (`output/p113/compare_drop.png`,
+  `output/p113/zoom_left_0_1_2_3_4.png`; the choice beside the old in `output/p113/final.png`,
+  made by `test/screens/p113_shots_test.dart`): the kitties rise by **0.62** of their 30
+  pixels (about 2 pixels lower than 0.69; `ModeLook.cornerLift`), so that the muzzle rests on
+  the edge and the paws hang over it; the holly starts **1.5 pixels** below the panel's top
+  edge (`ModeLook.cornerDrop`), so that the panel's outline shows above its leaves. *Why:*
+  at 0.69 a strip of card showed under the kitties' chins and they read as hovering; at 0
+  the holly's top leaves lay over the outline and read as raised above the card, where the
+  snow rests on its card. Not further: from 2 pixels the note's own red pin shows above the
+  left berries, from 4 its folded corner above the right sprig, and a kitty lower than 2
+  sinks its face into the card. The snow and the tail are unchanged.
 - **The snow on the Christmas solved card lies on its corners** (owner, 2026-12-05,
   problem 100: "the snow decorations appear lower than they should be, we should move
   them slightly up on the corners of the case closed / next case window"): `snow_left`
@@ -88,7 +104,7 @@ The agent's decisions (2026-12-02, by looking at pictures at phone size): the ba
 - [x] No ornament is named after a find; every place of the cats and of Christmas is filled by its first choice from the art as cut (`test/widgets/mode_look_test.dart`)
 - [x] Contrast of 4.5:1 for the ink and the text on the paper, a card, the accent and the ground of every mode
 - [x] Seen in pictures at phone size (`output/shots/themes/`, written by the screens test with RUBY_SHOTS)
-- [x] The corner ornaments' first opaque row lies on the panel's top edge and their outer side on its side, on the hint note, a notice and the solved card, in every mode (`test/widgets/mode_look_test.dart`, 2026-12-03); the peeking cats 0.69 of their height higher (2026-12-05, `test/widgets/mode_look_test.dart`; pictures `output/round_1205c/`); the snow of the Christmas solved card 0.3 of its height higher (2026-12-05, problem 100, `test/widgets/mode_look_test.dart`)
+- [x] The corner ornaments' first opaque row lies on the panel's top edge and their outer side on its side, on the hint note, a notice and the solved card, in every mode (`test/widgets/mode_look_test.dart`, 2026-12-03); the peeking cats 0.69 of their height higher (2026-12-05, `test/widgets/mode_look_test.dart`; pictures `output/round_1205c/`); the snow of the Christmas solved card 0.3 of its height higher (2026-12-05, problem 100, `test/widgets/mode_look_test.dart`); since 2026-12-07 (problem 113) the kitties 0.62 of their height higher and the holly 1.5 pixels lower, chosen from pictures (`output/p113/compare_drop.png`, `final.png`; `test/widgets/mode_look_test.dart`)
 - [x] Christmas: snow, not wood, above the garland, the phone's icons dark over it; a top strip, when present, is repeated along the band with the cats' peeking cat over it and the detective's hat and glass in its middle; Detective gets a band only with its drawing (`test/widgets/mode_look_test.dart`, 2026-12-03); since 2026-12-04 only with its hat and glass, striped, no plaid
 - [x] Cats: the trail beside the stamp, the prints under the button, in the card, the card adding no room at its top; the other modes keep their corners (`test/widgets/mode_look_test.dart`, 2026-12-03)
 - [x] Each mode's bar, selected tab, buttons and selected card's frame are recoloured from the drawn kit as ruled above ("C Deep mode colour", 2026-12-04; the 2026-12-03 colours before), keeping the drawing's light and dark steps, a pressed button darker than a raised one; the text on them keeps 4.5:1 (`test/widgets/mode_colours_test.dart`, 2026-12-03)

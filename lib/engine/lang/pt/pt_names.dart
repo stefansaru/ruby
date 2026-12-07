@@ -94,7 +94,9 @@ const Map<String, N> brObjects = <String, N>{
   'corner counter': ('balcão de canto', 'm'),
   // No name inside another (owner, 2026-12-04, problems 73 and 77: small
   // bookshelf / wide bookcase, rose bush / berry bush; GEN-069). Agent draft.
-  'bookcase': ('estante larga', 'f'),
+  // "Tall" since 2026-12-07 (owner, problem 112: the bookcase is drawn
+  // standing up, "Every language"); "wide" until then. Agent draft.
+  'bookcase': ('estante alta', 'f'),
   'hedge': ('cerca viva', 'f'),
   'corner sofa': ('sofá de canto', 'm'),
   'sofa': ('sofá', 'm'),
@@ -753,8 +755,8 @@ const Map<String, N> brTraits = <String, N>{
   'scarf': ('cachecol', 'm'),
 };
 
-/// What a case is about (`detectiveFinds`, `catFinds`): ten stolen things
-/// and ten cat finds since 2026-12-02 (GEN-059). Agent draft, not read by
+/// What a case is about (`detectiveFinds`, `catFinds`): ten lost things
+/// (stolen until 2026-12-07) and ten cat finds since 2026-12-02 (GEN-059). Agent draft, not read by
 /// a native speaker (TODO 142).
 const Map<String, N> brFinds = <String, N>{
   'ruby': ('rubi', 'm'),
@@ -1123,7 +1125,7 @@ const Map<String, N> brTitleNouns = <String, N>{
   'Stocking': ('meia de Natal', 'f'),
   'Toy Train': ('trenzinho', 'm'),
   'Toy Drum': ('tamborzinho', 'm'),
-  // What is stolen: a Detective title names it since 2026-12-03 ("The
+  // What is lost: a Detective title names it since 2026-12-03 ("The
   // Sparkling Ruby"; GEN-033; agent drafts, TODO 142). Key, Pocket
   // Watch and Painting are above.
   'Ruby': ('rubi', 'm'),
@@ -1162,7 +1164,6 @@ final Map<String, Adj> brTitleAdjectives = Map<String, Adj>.unmodifiable(<String
   'Wrong': _o('errado'),
   'Spare': ('extra', 'extra', 'extras', 'extras', false),
   'Forgotten': _o('esquecido'),
-  'Stolen': _o('roubado'),
   'Secret': _o('secreto'),
   'Old': _o('antigo'),
   'Silent': _o('silencioso'),

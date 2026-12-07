@@ -37,8 +37,9 @@ mixin RoStory on WordingBase, RoNames, RoCommon {
       ? ''
       : ' (${traits.map((String t) => name(NameKind.trait, t)).join(', ')})';
 
-  /// "**Rubinul furat.** Exact o persoană este în aceeași zonă." (the
-  /// owner's English of 2026-12-02; agent draft, TODO 142).
+  /// "**Rubinul pierdut.** Exact o persoană este în aceeași zonă cu
+  /// rubinul." (the owner's English of 2026-12-07, problems 109 and 110;
+  /// "Rubinul furat" from 2026-12-02; agent draft, TODO 142).
   @override
   String silentLine(CaseDef c, Mode mode) {
     final find = findOf(c, mode);
@@ -51,49 +52,40 @@ mixin RoStory on WordingBase, RoNames, RoCommon {
         "aceeași ${term('area', 'zonă')} cu ${t.noun.def}.";
   }
 
-  /// "**Dana** a găsit pisoiul în **dormitor**, pe pat.", "**Ben** a luat
-  /// rubinul în **hol**, de pe covor.": who, the find, its area, and the
+  /// "**Dana** a găsit pisoiul în **dormitor**, pe pat.", "**Ben** a găsit
+  /// rubinul în **hol**, pe covor.": who, the find, its area, and the
   /// object on the find's square when there is one (GEN-075; owner,
-  /// 2026-12-05, problem 95: "X a gasit Y in Z pe/in Q", approved). What
-  /// was taken is taken FROM its object ("de pe covor"); the area is said
-  /// as everywhere else ("în hol"). From 2026-12-03 (problem 48) until that
-  /// day the area itself said "from" when the thing was taken: "**Anna** a
-  /// luat coroana din **piscină**."
+  /// 2026-12-05, problem 95: "X a gasit Y in Z pe/in Q", approved). Until
+  /// 2026-12-07 (owner, problems 109 and 110) the detective's thing was
+  /// taken FROM its object: "**Ben** a luat rubinul în **hol**, de pe
+  /// covor."; from 2026-12-03 (problem 48) until 2026-12-05 the area itself
+  /// said "from": "**Anna** a luat coroana din **piscină**."
   @override
   String solvedLine(CaseDef c, List<int> pos, Mode mode) {
     final taker = personName(c.people[c.answerIn(pos)]);
     final t = thingOf(findOf(c, mode));
     final at = c.cells[pos[c.silent]];
-    final took = t.did == 'a luat';
     var on = '';
     if (at.kind >= 0) {
       final prep = roInKinds.contains(c.kinds[at.kind].name) || insideVehicle(c, at.kind, mode) ? 'în' : 'pe';
-      on = ', ${took ? _from[prep] : prep} '
-          '${theObject(objectNoun(c, at.kind))}';
+      on = ', $prep ${theObject(objectNoun(c, at.kind))}';
     }
     return '**$taker** ${t.did} ${t.noun.def} ${inAreaPlain(c, at.area)}$on.';
   }
-
-  /// A preposition turned to say "from": "din copac", "de pe covor".
-  static const Map<String, String> _from = <String, String>{
-    'în': 'din',
-    'pe': 'de pe',
-    'la': 'de la',
-    'printre': 'dintre',
-  };
 
   @override
   List<String> howToPlay(Mode mode) {
     // "persoană", not "suspect"; "Niciodată două ..."; the find "nu are o
     // afirmație proprie" (owner, 2026-12-06 (review walkthrough)).
     final (each, never, last, answer) = switch (mode) {
-      // The owner's English of 2026-12-02 (agent draft, TODO 142).
+      // The owner's English of 2026-12-07 (problems 109 and 110; "Ce a
+      // fost furat ... este hoțul: l-a luat." from 2026-12-02). Agent
+      // draft, TODO 142.
       Mode.detective => (
         'Fiecare persoană',
         'Niciodată două persoane',
-        '**Ce a fost furat** nu are o afirmație proprie: caută-l',
-        'Singura persoană din aceeași zonă cu lucrul furat este **hoțul**: '
-            'l-a luat.',
+        'Lucrul **pierdut** nu are o afirmație proprie: caută-l',
+        'Singura persoană din aceeași zonă este cea care l-a **găsit**.',
       ),
       Mode.cat => (
         'Fiecare pisică',

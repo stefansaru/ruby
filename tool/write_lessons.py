@@ -11,7 +11,7 @@ typed twice. Everything written here is checked by `lessonProblems`
 
 Words a step may use: {A} {B} ... the suspects by their place in the case,
 {V} "the ruby" / "the mouse" / "the star", {TheV} the same at the start
-of a sentence, {culprit} who the case looks for ("the thief"), {one} {ones}
+of a sentence, {culprit} who the case looks for ("the one who found the ruby"), {one} {ones}
 {Ones} "person" / "people" / "People" or cats, {man} {men} {Men} {women}.
 No "he" or "she": the Christmas telling has a different cast. The silent
 piece is a thing (GEN-059): it is never a man or a woman and never wears

@@ -47,9 +47,20 @@ void main() {
       }
     }
     final water = rules.singleWhere((Saying s) => s.form.contains('water'));
-    expect(water.say(wordingOf(Language.enGb)), "Cats don't go in the water.");
-    expect(water.say(wordingOf(Language.enUs)), "Cats don't go in the water.");
-    expect(water.say(wordingOf(Language.ro)), 'Pisicile nu intră în apă.');
+    // Its word for the water is a link to the water since 2026-12-07
+    // (problem 111); the words are the approved ones.
+    expect(
+      stripLinks(water.say(wordingOf(Language.enGb))),
+      "Cats don't go in the water.",
+    );
+    expect(
+      stripLinks(water.say(wordingOf(Language.enUs))),
+      "Cats don't go in the water.",
+    );
+    expect(
+      stripLinks(water.say(wordingOf(Language.ro))),
+      'Pisicile nu intră în apă.',
+    );
     // The Christmas lines name the case's own areas since 2026-12-05
     // (owner, problem 102, "Shorter list").
     final christmas = rules.singleWhere(
@@ -85,7 +96,8 @@ void main() {
     final lines = find.byType(RuleLine);
     expect(lines, findsWidgets);
     final water = find.byWidgetPredicate(
-      (Widget w) => w is RuleLine && w.text == "Cats don't go in the water.",
+      (Widget w) =>
+          w is RuleLine && stripLinks(w.text) == "Cats don't go in the water.",
     );
     expect(water, findsOneWidget);
     expect(find.textContaining('Rule:'), findsNothing);

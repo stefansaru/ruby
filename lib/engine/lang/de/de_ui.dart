@@ -1,0 +1,448 @@
+/// German: every word of the screens that is not about one case, the
+/// lines of an object's card, and the words a lesson's placeholders stand
+/// for. Agent draft of 2026-12-07 (TODO 142). The player is "du".
+library;
+
+import '../../model.dart';
+import '../../objects.dart';
+import '../../story.dart';
+import '../../tier.dart';
+import '../base.dart';
+import '../words.dart';
+import 'de_lessons.dart';
+import 'de_names.dart';
+import 'de_statements.dart';
+
+mixin DeUi on WordingBase, DeCommon, DeStatements {
+  /// The working name stays English everywhere (owner, 2026-12-02; TODO 49).
+  @override
+  String get appTitle => 'Ruby Detective Sudoku';
+
+  @override
+  String get christmasTitleBar => 'Weihnachtsfälle';
+
+  @override
+  String get lessonsLabel => 'Anleitung';
+
+  @override
+  String tierLabel(Tier tier) => switch (tier) {
+    Tier.tutorial => 'Sehr leicht',
+    Tier.easy => 'Leicht',
+    Tier.normal => 'Normal',
+    Tier.hard => 'Schwer',
+    Tier.expert => 'Experte',
+    Tier.huge => 'Sehr schwer',
+  };
+
+  @override
+  String modeLabel(Mode mode) => switch (mode) {
+    Mode.detective => 'Detektiv',
+    Mode.cat => 'Katzen',
+    Mode.christmas => 'Weihnachten',
+  };
+
+  @override
+  String rulesMenuLabel(Mode mode) => switch (mode) {
+    Mode.detective => 'Detektiv-Regeln',
+    Mode.cat => 'Katzen-Regeln',
+    Mode.christmas => 'Weihnachtsregeln',
+  };
+
+  @override
+  List<(String, String)> modeRules(Mode mode) => switch (mode) {
+    Mode.detective => <(String, String)>[
+      ('Nie zwei Personen in einer Zeile oder einer Spalte.', 'person'),
+      ('Niemand steht auf Möbeln, die ein Feld füllen.', 'person'),
+      // Owner, 2026-12-07 (problems 109 and 110): found, not stolen.
+      (
+        'Wer den Rubin gefunden hat, war die einzige Person im selben '
+            'Bereich wie der Rubin.',
+        'thing',
+      ),
+    ],
+    Mode.cat => <(String, String)>[
+      ('Nie zwei Katzen in einer Zeile oder einer Spalte.', 'cat'),
+      (catsClimbRule(), 'cat'),
+      (catsWaterRule, 'cat'),
+      (
+        'Die Katze, die allein mit der Maus in einem Bereich war, hat sie '
+            'gefunden.',
+        'mouse',
+      ),
+    ],
+    Mode.christmas => <(String, String)>[
+      ('Nie zwei Freunde in einer Zeile oder einer Spalte.', 'friend'),
+      (
+        'Rentiere sind nie in Häusern, Läden, Hallen oder Fahrzeugen.',
+        'reindeer',
+      ),
+      ('Frosty ist nie drinnen und nie in Fahrzeugen.', 'frosty'),
+      (
+        'Wer mit dem Verlorenen allein in einem Bereich war, hat es '
+            'gefunden.',
+        'thing',
+      ),
+    ],
+  };
+
+  /// The lines of an object's card, in one story (GEN-078).
+  @override
+  String objectUse(ObjectUse use, Mode mode, String object) {
+    final who = mode == Mode.christmas ? 'Freunde' : 'Personen';
+    return switch (use) {
+      ObjectUse.inside1 => '$who können darin sein.',
+      ObjectUse.inside2 => '$who können darin sein, vorne oder hinten.',
+      ObjectUse.inside3 =>
+        '$who können darin sein, vorne, in der Mitte oder hinten.',
+      ObjectUse.tractorSeat => '$who können nur auf dem hinteren Sitz sein.',
+      ObjectUse.standOn => '$who können darauf stehen.',
+      ObjectUse.nobody => 'Hier kann niemand sein.',
+      ObjectUse.catsOnTop => 'Katzen können oben darauf sitzen.',
+      ObjectUse.catsOn => 'Katzen können darauf sitzen.',
+      ObjectUse.noCat => 'Hier kann keine Katze sein.',
+      ObjectUse.reindeerFrosty => 'Rentiere und Frosty können nicht hier sein.',
+    };
+  }
+
+  @override
+  String catsClimbRule() =>
+      'Katzen können auch auf Tischen, Regalen und anderen Möbeln sitzen.';
+
+  @override
+  String packLine(String place, String size, int people, Mode mode) {
+    // The silent piece is on the grid and in [people]; it is no cat, no
+    // friend, and not one of the people who speak (2026-12-02).
+    final n = people - 1;
+    final who = switch (mode) {
+      Mode.detective => n == 1 ? 'Person' : 'Personen',
+      Mode.cat => n == 1 ? 'Katze' : 'Katzen',
+      Mode.christmas => n == 1 ? 'Freund' : 'Freunde',
+    };
+    return '${name(NameKind.place, place)}  ·  $size  ·  $n $who';
+  }
+
+  @override
+  String get solvedMark => 'Gelöst';
+  @override
+  String get menuLabel => 'Menü';
+  @override
+  String get headsLabel => 'Köpfe';
+  @override
+  String get lettersLabel => 'Buchstaben';
+  @override
+  String get languageLabel => 'Sprache';
+  @override
+  String get gridNumbersLabel => 'Rasterzahlen';
+  @override
+  String get soundLabel => 'Ton';
+  @override
+  String get vibrationLabel => 'Vibration';
+  @override
+  String get licensesLabel => 'Lizenzen';
+
+  @override
+  String get aboutLabel => 'Über das Spiel';
+  @override
+  String aboutVersion(String version, String build) =>
+      'Version $version (Build $build)';
+  @override
+  String get aboutStudio =>
+      'Jini Solutions ist ein kleines unabhängiges App-Studio in Bukarest, '
+      'Rumänien.';
+
+  @override
+  String get licencesThanks =>
+      'Dieses Spiel nutzt Open-Source-Software. Danke an alle, die sie '
+      'entwickeln und pflegen.';
+  @override
+  String get licencesSearchHint => 'Lizenzen suchen';
+  @override
+  String get licencesTitleTick => 'Titel';
+  @override
+  String get licencesContentTick => 'Inhalt';
+  @override
+  String get licencesCaseTick => 'Groß/klein beachten';
+  @override
+  String get licencesNothing => 'Nichts gefunden.';
+
+  @override
+  String caseLine(int? number, Tier tier) =>
+      number == null ? tierLabel(tier) : 'Fall $number · ${tierLabel(tier)}';
+
+  @override
+  String get randomLabel => 'Zufälligen Fall erstellen';
+  @override
+  String get randomMaking => 'Fall wird erstellt…';
+  @override
+  String get randomMakingLong => 'Fall wird erstellt… kann Minuten dauern';
+  @override
+  String get randomCancel => 'Abbrechen';
+  @override
+  String get randomAnother => 'Noch einen erstellen';
+
+  @override
+  String get noticeBlocked => 'Dort kann niemand stehen.';
+  @override
+  String get noticeNoCat => 'Dort kann keine Katze hin.';
+  @override
+  String get catsWaterRule => 'Katzen gehen nicht ins Wasser.';
+  @override
+  String get catsWaterWord => 'Wasser';
+  @override
+  String get noticeMisfit =>
+      'Alle sind gesetzt, aber etwas passt noch nicht.';
+  @override
+  String get noticeSolved => 'Dieser Fall ist gelöst.';
+  @override
+  String get noticeNoRandomCase =>
+      'Es konnte kein Fall erstellt werden. Bitte versuch es noch einmal.';
+
+  @override
+  String get hintButton => 'Tipp';
+  @override
+  String get restartButton => 'Neu anfangen';
+  @override
+  String get undoButton => 'Rückgängig';
+  @override
+  String get xModeButton => 'X-Modus';
+  @override
+  String get closeButton => 'Schließen';
+  @override
+  String get zoomResetButton => 'Ganzes Raster zeigen';
+  @override
+  String get moreButton => 'Noch eine Aussage';
+  @override
+  String get fitsMark => 'Passt';
+  @override
+  String get doesNotFitMark => 'Passt nicht';
+  @override
+  String get caseSolved => 'Fall gelöst';
+  @override
+  String get nextCase => 'Nächster Fall';
+  @override
+  String get nextLesson => 'Nächste Lektion';
+  @override
+  String get backToList => 'Zurück zur Liste';
+
+  @override
+  String get walkStart => 'Anleitung starten';
+  @override
+  String get walkResume => 'Anleitung fortsetzen';
+  @override
+  String get lastLessonLine => 'Das war die letzte Lektion.';
+  @override
+  String get backToCases => 'Zurück zu den Fällen';
+  @override
+  String get replayLesson => 'Lektion wiederholen';
+  @override
+  String get walkNext => 'Weiter';
+  @override
+  String get walkDone => 'Fertig';
+  @override
+  String get walkYourMove => 'Du bist dran';
+  @override
+  String get lessonLeaveAsk =>
+      'Lektion verlassen? Du fängst sie dann wieder von vorne an.';
+  @override
+  String get lessonLeave => 'Verlassen';
+  @override
+  String get lessonStay => 'Bleiben';
+
+  @override
+  String get glossaryLabel => 'Glossar';
+  @override
+  String get objectsHeading => 'Gegenstände';
+
+  /// "Jemand kann darauf sein."; for the cats "Eine Katze kann darauf
+  /// sein." ("darin" for the kinds a cat is in, GEN-070).
+  @override
+  String objectSits(String object, {Mode mode = Mode.detective}) =>
+      mode == Mode.cat
+      ? 'Eine Katze kann ${deInKinds.contains(object) ? 'darin' : 'darauf'} '
+            'sein.'
+      : 'Jemand kann darauf sein.';
+
+  /// One sentence, the size in it (owner, 2026-12-04, problem 76): "Er
+  /// füllt seine beiden Felder: Niemand kann dort sein."
+  @override
+  String objectBlocks(
+    String object, {
+    int squares = 1,
+    int? most,
+    Mode mode = Mode.detective,
+  }) {
+    final n = deObjects[object] ?? DeNoun(object, 'm');
+    final it = capital(n.er);
+    final fills = n.plural ? 'füllen' : 'füllt';
+    final what = most != null && most != squares
+        ? 'alle ${dePoss(n.g, 'e')} Felder ($squares oder $most)'
+        : switch (squares) {
+            1 => '${dePoss(n.g, '')} Feld',
+            2 => '${dePoss(n.g, 'e')} beiden Felder',
+            _ => 'alle $squares Felder',
+          };
+    final nobody = mode == Mode.cat ? 'Keine Katze' : 'Niemand';
+    return '$it $fills $what: $nobody kann dort sein.';
+  }
+
+  @override
+  String objectCovers(
+    String object,
+    int squares, {
+    int? most,
+    bool sit = true,
+    Mode mode = Mode.detective,
+  }) {
+    final n = deObjects[object] ?? DeNoun(object, 'm');
+    final many = most == null || most == squares ? '$squares' : '$squares oder $most';
+    final covers = '${capital(n.er)} ${n.plural ? 'bedecken' : 'bedeckt'} '
+        '$many Felder.';
+    // People are in a vehicle, not on it: its card says only its size
+    // (GEN-078).
+    if (!sit || (mode != Mode.cat && vehicleKinds.contains(object))) {
+      return covers;
+    }
+    final other = squares == 2 && (most == null || most == 2)
+        ? '${dePoss(n.g, 'em')} anderen Feld'
+        : '${dePoss(n.g, 'en')} anderen Feldern';
+    final the = n.said(DeCase.dat, DeDet.def);
+    if (mode == Mode.cat) {
+      final on = deInKinds.contains(object) ? 'in' : 'auf';
+      return '$covers Ist eine Katze auf einem der Felder, ist sie „$on“ '
+          '$the, nicht „neben“ $other.';
+    }
+    // The owner's wording of 2026-12-01 for the bed, with each object's
+    // own name.
+    return '$covers Wer auf einem der Felder steht, gilt als „auf“ $the, '
+        'nicht als „neben“ $other.';
+  }
+
+  // ---- lessons ------------------------------------------------------
+
+  @override
+  String lessonString(String english, [String? lessonId]) =>
+      lessonEntry(deLessons, english, lessonId) ?? english;
+
+  @override
+  Iterable<String> get lessonSources => deLessons.keys;
+
+  /// The placeholders and their forms (de_lessons.dart lists them).
+  @override
+  String? lessonWord(String key, String? form, CaseDef c, Mode mode) {
+    final find = findOf(c, mode);
+    final christmas = c.lost != null;
+    final cat = mode == Mode.cat && !christmas;
+    final v = findEntry(find).noun;
+    // (detective, cats, Christmas)
+    String pick(String person, String kitty, String friend) =>
+        christmas ? friend : (cat ? kitty : person);
+    switch (key) {
+      case 'sq':
+        return lessonSquareWord(c, form);
+      case 'V':
+        return switch (form) {
+          null => v.said(DeCase.nom, DeDet.def),
+          'acc' => v.said(DeCase.acc, DeDet.def),
+          'dat' => v.said(DeCase.dat, DeDet.def),
+          _ => null,
+        };
+      case 'TheV':
+        return capital(v.said(DeCase.nom, DeDet.def));
+      case 'culprit':
+        // Who the case looks for: "die Person, die den Rubin gefunden hat"
+        // (owner, 2026-12-07: found, not stolen).
+        final found = '${v.said(DeCase.acc, DeDet.def)} gefunden hat';
+        final (DeFolk f, String rel) = christmas
+            ? (deFriend, 'der')
+            : (cat ? (deCat, 'die') : (dePerson, 'die'));
+        if (form != null) return null;
+        return '${deArticle(DeDet.def, DeCase.nom, f.g)} ${f.one}, $rel $found';
+      case 'one':
+        return switch (form) {
+          null => pick('Person', 'Katze', 'Freund'),
+          'eine' => pick('eine Person', 'eine Katze', 'ein Freund'),
+          'einer' => pick('einer Person', 'einer Katze', 'einem Freund'),
+          'die' => pick('die Person', 'die Katze', 'der Freund'),
+          'keine' => pick('keine Person', 'keine Katze', 'kein Freund'),
+          _ => null,
+        };
+      case 'ones':
+        return form == null ? pick('Personen', 'Katzen', 'Freunde') : null;
+      case 'Ones':
+        return pick('Personen', 'Katzen', 'Freunde');
+      // Whom a statement counts by "er" and "sie" (lesson 9; owner,
+      // 2026-12-01): men and women, toms and she-cats, boys and girls.
+      case 'man':
+        return pick('Mann', 'Kater', 'Junge');
+      case 'men':
+      case 'Men':
+        return pick('Männer', 'Kater', 'Jungen');
+      case 'women':
+        return pick('Frauen', 'Katzendamen', 'Mädchen');
+    }
+    final person = lessonPersonOf(c, key);
+    if (person == null) return null;
+    final who = personName(person);
+    final male = person.gender == Gender.male;
+    return switch (form) {
+      null => '${deNameArticle(who, DeCase.nom)}$who',
+      'Nom' => '${deNameArticle(who, DeCase.nom, first: true)}$who',
+      'acc' => '${deNameArticle(who, DeCase.acc)}$who',
+      'dat' => '${deNameArticle(who, DeCase.dat)}$who',
+      'von' => who == 'Weihnachtsmann' ? 'vom $who' : 'von $who',
+      'ihn' => male ? 'ihn' : 'sie',
+      'sein' => male ? 'sein' : 'ihr',
+      _ => null,
+    };
+  }
+
+  // ---- for the checks -------------------------------------------------
+
+  /// "ß" sorts as "ss"; "ä", "ö", "ü" as "a", "o", "u" (the dictionary
+  /// order, DIN 5007-1).
+  @override
+  Map<String, String> get sortLetters => const <String, String>{'ß': 'ss'};
+
+  /// What German says as English does: words of both languages.
+  @override
+  Set<String> get sameAsEnglish => const <String>{
+    'Ruby Detective Sudoku',
+    'Normal',
+    'Vibration',
+    'Version',
+    'Titel',
+    // Objects and areas that are German words too.
+    'Bus',
+    'Sofa',
+    'Statue',
+    'Vase',
+    'Sack',
+    'Kiosk',
+    'Server',
+    'Garage',
+    'Sand',
+    'Park',
+    'Deck',
+    'Lobby',
+    'Suite',
+    'Bar',
+    'Pool',
+    'Bistro',
+    'Boulevard',
+    'Chalet',
+    'Pub',
+    'Lounge',
+    'Backstage',
+    'Ghat',
+    'Restaurant',
+    'Hotel',
+    'Museum',
+    'London',
+    'Winterpark',
+    'Stall',
+    'Hall',
+    'Laden',
+    'Rasen',
+    'Bad',
+  };
+}

@@ -1592,3 +1592,41 @@ Written into this log by the docs audit of 2026-12-06. Not seen on a phone (TODO
   reindeer. Gates of 2026-12-06 00:06 (`output/progress/gates_1206.txt`): analyze clean,
   1288 tests passed, every pack unchanged by a dry run; core coverage 99.09 % and all 1995
   cases sound in the run after GEN-079.
+
+## Lost and found, the tall bookcase (2026-12-07, problems 109, 110 and 112)
+
+- Detective says "lost" and "found" instead of "stolen", "took" and "thief", in all eight
+  languages (owner: "This shifts the game perspective over on a more positive side";
+  GEN-059, GEN-060): the finds (`detectiveFinds` "lost", "found"; every language's table),
+  the card, the solved line (the object with its own "on" or "in", no more "from"), How to
+  play, the rules sheet, the counting hint, `{culprit}` in the lessons, the glossary, the
+  books' words (`tool/make_book.py`, `test/book/book_test.dart`), the review prompts.
+  "Stolen" left the title words; in each Detective find's list a fitting word took its
+  place, and sixteen titles of `cases_normal.dart` and `cases_huge.dart` changed (the only
+  packs made again). New test `test/lang/no_theft_words_test.dart`: a theft word list per
+  language over everything a player reads. Store and reel copy proposed, not changed
+  (TODO 263).
+- The bookcase is "tall" in every language: en "tall bookcase", ro "bibliotecă înaltă",
+  es "estantería alta", fr "bibliothèque haute", pl "wysoka biblioteczka", pt "estante
+  alta" (owner, problem 112).
+
+## German (2026-12-07, owner: "please translate to German and Italian")
+
+- German written as a full language in `lib/engine/lang/de/` (names, titles, statements,
+  story and hints, screens, glossary, the fifteen lessons) and put on the menu as a draft
+  (TODO 142); `Language.de` in the shared list. Shared tests extended for it: the theft
+  words, the story words, the GEN-069 size pairs, two false matches of the area test, the
+  layer test's list. Read by ChatGPT only (owner, the same day); what both readers agreed
+  on applied, the rest for the owner (TODO 264, `output/translation/ai/de_owner_list.md`).
+
+## Italian (2026-12-07, owner: "please translate to German and Italian")
+
+- Italian written as a full language in `lib/engine/lang/it/` (names, titles, statements,
+  story and hints, screens, glossary, the fifteen lessons) and put on the menu as a draft
+  (TODO 142); `Language.it` in the shared list. Shared tests extended for it: the theft
+  words, the story words, the GEN-069 size pairs, one approved overlap and eight false
+  matches of the area test, the layer test's list; the review tooling knows it. Every
+  shipped title fits 42 characters in Italian and none reads like another, so Italian
+  changes no pack (GEN-033). Read by ChatGPT only, in three parts (the whole file timed
+  out); about 148 of some 200 rows applied, the rest for the owner (TODO 265,
+  `output/translation/ai/it_owner_list.md`).

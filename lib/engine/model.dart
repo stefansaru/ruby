@@ -16,7 +16,7 @@ enum Gender { male, female }
 enum Side { north, east, south, west }
 
 /// A piece of a case: a suspect, or the silent piece. Exactly one piece
-/// per case is the silent piece: what the case is about (the stolen ruby,
+/// per case is the silent piece: what the case is about (the lost ruby,
 /// the cats' mouse, what is lost at Christmas; GEN-059). It makes no
 /// statement and is placed last.
 class Person {
@@ -568,7 +568,7 @@ class CaseDef {
   int murdererIn(List<int> pos) => answerIn(pos);
 
   /// The answer in [pos]: the one other person in the silent piece's area
-  /// (who took the ruby, the cat that found the mouse; GEN-003), or -1
+  /// (who found the ruby, the cat that found the mouse; GEN-003), or -1
   /// when the silent piece is alone or has more than one companion.
   int answerIn(List<int> pos) {
     final v = silent;

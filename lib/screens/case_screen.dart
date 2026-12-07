@@ -1390,7 +1390,8 @@ class _CaseScreenState extends State<CaseScreen> with TickerProviderStateMixin {
               Padding(
                 padding: const EdgeInsets.symmetric(vertical: 2, horizontal: 4),
                 // Behind the lightbulb, no "Rule:" (APP-UX-027).
-                child: RuleLine(rule),
+                // Its areas and objects are links (problem 111).
+                child: RuleLine(rule, onTerm: _onTerm),
               ),
           ],
         ),
@@ -1787,9 +1788,11 @@ class _CaseScreenState extends State<CaseScreen> with TickerProviderStateMixin {
   ValueChanged<String>? get _onTerm => step != null ? null : _showTerm;
 
   /// Opens the card of [id]; an object's card lights every object of its
-  /// kind on the grid through its grey while it is up (APP-UX-004).
+  /// kind on the grid through its grey while it is up (APP-UX-004), an
+  /// area's card the squares of that area (owner, 2026-12-07, problem
+  /// 111: "Objects and areas").
   Future<void> _showTerm(String id) async {
-    final lit = objectSquares(c, id);
+    final lit = <int>{...objectSquares(c, id), ...areaSquares(c, id)};
     if (lit.isNotEmpty) setState(() => objectLit = lit);
     final sheet = lit.isEmpty ? null : motion.objectSheet;
     await showTerm(context, id, mode, numbers: numbers, c: c, spotlight: sheet);
@@ -1912,7 +1915,7 @@ class _CaseScreenState extends State<CaseScreen> with TickerProviderStateMixin {
         : null;
     return SolvedCard(
       cardKey: solvedKey,
-      text: describeSolved(c, c.solution!, mode),
+      text: markedSolved(c, c.solution!, mode),
       tips: <(String, String)>[
         if (_tipsShown)
           for (final tip in lesson!.tips)

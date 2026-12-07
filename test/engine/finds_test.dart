@@ -1,4 +1,4 @@
-// What a case is about (docs/features/Modes.md): one of ten stolen things
+// What a case is about (docs/features/Modes.md): one of ten lost things
 // for the detective, one of ten finds for the cats, what is lost at
 // Christmas. GEN-043, GEN-059. These tests read the shipped packs; the
 // rules of the silent piece without the packs are in silent_piece_test.dart.

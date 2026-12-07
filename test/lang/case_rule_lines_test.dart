@@ -6,6 +6,7 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:ruby/data/cases.dart';
 import 'package:ruby/engine/case_text.dart';
+import 'package:ruby/engine/glossary.dart' show areaLinkOf, objectLinkOf;
 import 'package:ruby/engine/lang/base.dart';
 import 'package:ruby/engine/lang/lang.dart';
 import 'package:ruby/engine/model.dart';
@@ -55,50 +56,50 @@ void main() {
       // Two areas barred, one open: the open one is named.
       final only = parseCase(cabin('barred animals B A C'));
       expect(
-        en.barredRule(only, only.barred.single, Mode.christmas),
+        stripLinks(en.barredRule(only, only.barred.single, Mode.christmas)),
         'Reindeer stay only in the Yard.',
       );
       expect(
-        ro.barredRule(only, only.barred.single, Mode.christmas),
+        stripLinks(ro.barredRule(only, only.barred.single, Mode.christmas)),
         'Renii stau doar în curte.',
       );
       // One barred, two open: the barred one is named.
       final few = parseCase(cabin('barred outdoors M A'));
       expect(
-        en.barredRule(few, few.barred.single, Mode.christmas),
+        stripLinks(en.barredRule(few, few.barred.single, Mode.christmas)),
         "Mrs Claus doesn't go in the Parlour.",
       );
       expect(
-        ro.barredRule(few, few.barred.single, Mode.christmas),
+        stripLinks(ro.barredRule(few, few.barred.single, Mode.christmas)),
         'Doamna Crăciun nu intră în salon.',
       );
       // With the sleigh of the rule.
       final sleigh = parseCase(cabin('barred animals B A C off s'));
       expect(
-        en.barredRule(sleigh, sleigh.barred.single, Mode.christmas),
+        stripLinks(en.barredRule(sleigh, sleigh.barred.single, Mode.christmas)),
         'Reindeer stay only in the Yard, never on the sleigh.',
       );
       expect(
-        ro.barredRule(sleigh, sleigh.barred.single, Mode.christmas),
+        stripLinks(ro.barredRule(sleigh, sleigh.barred.single, Mode.christmas)),
         'Renii stau doar în curte, niciodată în sanie.',
       );
       final few2 = parseCase(cabin('barred animals B A off s'));
       expect(
-        en.barredRule(few2, few2.barred.single, Mode.christmas),
+        stripLinks(en.barredRule(few2, few2.barred.single, Mode.christmas)),
         "Reindeer don't go in the Parlour, never on the sleigh.",
       );
       expect(
-        ro.barredRule(few2, few2.barred.single, Mode.christmas),
+        stripLinks(ro.barredRule(few2, few2.barred.single, Mode.christmas)),
         'Renii nu intră în salon, niciodată în sanie.',
       );
       // Off the sleigh only.
       final off = parseCase(cabin('barred animals B off s'));
       expect(
-        en.barredRule(off, off.barred.single, Mode.christmas),
+        stripLinks(en.barredRule(off, off.barred.single, Mode.christmas)),
         'Reindeer never go on the sleigh.',
       );
       expect(
-        ro.barredRule(off, off.barred.single, Mode.christmas),
+        stripLinks(ro.barredRule(off, off.barred.single, Mode.christmas)),
         'Renii nu stau niciodată în sanie.',
       );
       // A tie names the barred list.
@@ -135,7 +136,7 @@ void main() {
           if (line.isEmpty) continue;
           final open = c.areas.length - b.areas.length;
           expect(line.only, open < b.areas.length && open > 0, reason: c.id);
-          final said = en.barredRule(c, b, Mode.christmas);
+          final said = stripLinks(en.barredRule(c, b, Mode.christmas));
           for (var a = 0; a < c.areas.length; a++) {
             final name = en.name(
               NameKind.area,
@@ -157,7 +158,7 @@ void main() {
             only++;
             expect(said, contains(' only '), reason: c.id);
             expect(
-              ro.barredRule(c, b, Mode.christmas),
+              stripLinks(ro.barredRule(c, b, Mode.christmas)),
               contains(' doar '),
               reason: c.id,
             );
@@ -165,7 +166,7 @@ void main() {
             barred++;
             expect(said, contains(' go '), reason: c.id);
             expect(
-              ro.barredRule(c, b, Mode.christmas),
+              stripLinks(ro.barredRule(c, b, Mode.christmas)),
               contains(' nu intră '),
               reason: c.id,
             );
@@ -189,13 +190,16 @@ void main() {
       final every = parseCase(home());
       expect(en.catsClimbLine(every), 'Cats can sit on every object.');
       expect(ro.catsClimbLine(every), 'Pisicile pot sta pe orice obiect.');
+      // Each object named is a link to its card (owner, 2026-12-07,
+      // problem 111: "Everywhere tappable"); the words are the approved.
       final except = parseCase(home(kinds: 'kind o block stove\n'));
       expect(
         en.catsClimbLine(except),
-        'Cats can sit on every object except the stove.',
+        'Cats can sit on every object except the '
+        '[[obj:block:stove|stove]].',
       );
       expect(
-        ro.catsClimbLine(except),
+        stripLinks(ro.catsClimbLine(except)),
         'Pisicile pot sta pe orice obiect, în afară de sobă.',
       );
       final list = parseCase(
@@ -203,9 +207,13 @@ void main() {
       );
       expect(
         en.catsClimbLine(list),
-        'Cats can also sit on the table and the shelf.',
+        'Cats can also sit on the [[obj:block:table|table]] and the '
+        '[[obj:block:shelf|shelf]].',
       );
-      expect(ro.catsClimbLine(list), 'Pisicile pot sta și pe masă și pe raft.');
+      expect(
+        stripLinks(ro.catsClimbLine(list)),
+        'Pisicile pot sta și pe masă și pe raft.',
+      );
       for (final c in <CaseDef>[every, except, list]) {
         expect(en.rules(c, Mode.cat), contains(en.catsClimbLine(c)));
         expect(
@@ -236,7 +244,7 @@ void main() {
         }
         final (form, kinds) = line;
         seen.add(form);
-        final said = en.catsClimbLine(c);
+        final said = stripLinks(en.catsClimbLine(c));
         switch (form) {
           case ClimbForm.every:
             expect(said, 'Cats can sit on every object.');
@@ -260,11 +268,53 @@ void main() {
           final l = w.catsClimbLine(c);
           expect(l, isNotEmpty, reason: '${c.id} ${w.language.name}');
           expect(w.rules(c, Mode.cat), contains(l));
+          // Every object it names opens its card, in every language
+          // (problem 111), and nothing else is linked.
+          expect(
+            linksOf(l).toSet(),
+            <String>{
+              if (form != ClimbForm.every)
+                for (final k in kinds) objectLinkOf(c.kinds[k]),
+            },
+            reason: '${c.id} ${w.language.name}: $l',
+          );
         }
       }
       expect(seen, contains(ClimbForm.list));
       expect(seen, contains(ClimbForm.every));
       expect(seen, contains(ClimbForm.except));
+    });
+  });
+
+  group('GEN-070 the water line links the water', () {
+    test('GEN-070 pack cases: the rule line says the water rule word for '
+        'word, its word for the water a link to the closed area, in every '
+        'language (owner, 2026-12-07, problem 111)', () {
+      var seen = 0;
+      for (final text in catPackCases) {
+        final c = parseCase(text);
+        final closed = <int>[
+          for (var a = 0; a < c.areas.length; a++)
+            if (c.areas[a].closed) a,
+        ];
+        if (closed.isEmpty) continue;
+        seen++;
+        for (final w in wordings.values) {
+          final l = (w as WordingBase).catsWaterLine(c);
+          final where = '${c.id} ${w.language.name}: $l';
+          expect(w.rules(c, Mode.cat), contains(l), reason: where);
+          expect(stripLinks(l), w.catsWaterRule, reason: where);
+          expect(linksOf(l), <String>[areaLinkOf(closed.single)], reason: where);
+          // The tap on the water itself still says the plain rule.
+          expect(w.catsWaterRule, isNot(contains('[[')), reason: where);
+        }
+      }
+      expect(seen, greaterThan(0));
+      // No water, or the word not found: the plain rule.
+      final dry = parseCase(home());
+      for (final w in wordings.values) {
+        expect((w as WordingBase).catsWaterLine(dry), w.catsWaterRule);
+      }
     });
   });
 }

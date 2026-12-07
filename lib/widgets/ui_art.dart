@@ -1186,7 +1186,14 @@ class CornerOrnaments extends StatelessWidget {
         );
       }
 
-      double top(OrnamentSpot spot) => panelTop + up - lift(spot);
+      // An ornament that hangs into its corner sits a little inside the
+      // panel's outline ([ModeLook.cornerDrop]; owner, 2026-12-07, problem
+      // 113).
+      double top(OrnamentSpot spot) =>
+          panelTop +
+          up -
+          lift(spot) +
+          (ModeLook.cornerDrop[ornamentNameAt(art, look, spot)] ?? 0);
       return Stack(
         clipBehavior: Clip.none,
         children: <Widget>[

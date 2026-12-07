@@ -18,7 +18,8 @@ the books keep as a heading).
 - "Beside", "above", "below", "left", "right" are explained by a small grid with the
   squares lit, not by words alone.
 - The key words of a statement on the case page are links to these explanations.
-- A link is drawn **bold**, not blue and not underlined.
+- A link is drawn **bold**, not blue and not underlined (since 2026-12-07 on a soft
+  shade: below).
 
 2026-12-01:
 
@@ -26,6 +27,14 @@ the books keep as a heading).
   case.
 - The word "in" of "in the Kitchen" is a link with its own explanation.
 - Object words (chair, rug, tree) can be tapped "just like the other keywords".
+
+2026-12-07 (problem 111, `input/problem111.jpeg`, a Romanian rule line under the grid):
+
+- "Let's highlight the keywords in the general hints, above the hint panels and below the
+  grid. We should be able to click those as well. Actually let's have a simple highlight
+  background behind the clickable keywords that indicate the clickable areas." Asked which
+  words of a rule line: "Objects and areas". Asked where the shade goes: "Everywhere
+  tappable"; its colour: "Same color, only slightly darker", "~12% darker, square".
 
 2026-12-02 (looking at the two-grid case "The Lost Axe", and at `input/problem34`):
 
@@ -96,7 +105,7 @@ grid", "on another grid" and, with two grids, "row 2 of her grid" open **Two gri
 "same area" keeps its own card. *Why two ids for the grid:* the two-grid card explains
 what only a two-grid case needs, and the owner asked to keep it for "same grid".
 
-`{V}` in an explanation is "what was stolen", "what was hidden or lost" or "what is lost" ("the victim" and "the mouse" until 2026-12-02; "what was hidden" until 2026-12-06, owner, review walkthrough: the kitten, the wool and the bell are lost), `{ones}` is
+`{V}` in an explanation is "what was lost" (Detective; "what was stolen" from 2026-12-02 until 2026-12-07, owner, problems 109 and 110), "what was hidden or lost" or "what is lost" ("the victim" and "the mouse" until 2026-12-02; "what was hidden" until 2026-12-06, owner, review walkthrough: the kitten, the wool and the bell are lost), `{ones}` is
 "people", "cats" or "friends" and `{one}` "person", "cat" or "friend", by the story (`termText` in
 `lib/engine/lang/en/en_glossary.dart`).
 
@@ -122,9 +131,63 @@ A term's title and explanation are the wording's (`termTitle`, `termText`); the 
 of the pictures are data and in no language; the sentence under a picture is the
 picture's clue said by the wording in use.
 
-**What stays plain bold:** the name of an area and the name of a person. An area is
-explained by the map itself, where its name is written; the word "area" opens the card
-of an area (2026-12-02).
+**What stays plain bold:** the name of a person. (The name of an area in a statement
+stayed plain bold from 2026-12-02, "the map itself" naming it, until the afternoon of
+2026-12-07; see below.)
+
+**The rule lines link their areas and objects** (owner, 2026-12-07, problem 111:
+"Objects and areas"). The line of a barred rule (GEN-071: "Reindeer stay only in the
+Yard, never on the chair.") marks each area it names with `[[area:<n>|words]]`, `n` the
+area's place in the case (`areaLink` in marks.dart; `areaLinkOf`, `areaOfLink`,
+`areaSquares` in glossary.dart), and each object as a statement does. Every language
+marks its own words (`barredRule`, through `areaIn` and `objectIn` of
+`lib/engine/lang/base.dart`, which link the name where the phrase says it whole and else
+the words after the preposition: "w [[area:1|kuchni]]"); the words read exactly as
+before (checked over every Christmas and Cats pack case in the eight languages on
+2026-12-07). A hint that names a barred rule says the same line and keeps its links. A tap
+on an area's name lights its squares through the grey, as an object's card does (APP-UX-004),
+and opens a card with the area's name, as its tab on the grid says it, over the glossary's
+own explanation of an area (`AreaCard`, term_picture.dart): no new words. *Why:* the line
+says where a person may not go; a tap shows where that is.
+
+**Every area and object a case's lines name is a link** (the same ruling, "Everywhere
+tappable", carried through on the afternoon of 2026-12-07):
+
+- The cats' climbing line (`catsClimbLine`) links each object it names: "Cats can sit on
+  every object except the [[obj:block:clothes rack|clothes rack]]."
+- The cats' water line links its word for the water to the case's one closed area
+  (`catsWaterLine` and `catsWaterWord` in base.dart; the word in each language's `_ui`
+  file: water, agua, eau, wody, água, apă): "Cats don't go in the [[area:1|water]]." With
+  no water, or more than one closed area (no setting has two), the plain rule. The tap on a
+  water square, and the menu's rules card, still say the plain `catsWaterRule`.
+- Every area name in a statement links its area inside its bold: "He was [[in|in]] the
+  **[[area:0|Barn]]**.", "Era [[in|în]] **[[area:0|dormitor]]**." Each language's one
+  helper that says an area does it (`boldArea` in English and Polish, `inArea` in Spanish,
+  French and Romanian, `emArea` in Portuguese, `RoArea.phrase`), so a hint that quotes a
+  statement or explains a square ("**Column 2, row 3** is not in the **Barn**") links it
+  too. `areasOfClue` (glossary.dart) lists the areas a statement names; an area is linked
+  every time it is said, as an object is (`firstLinks`).
+- The solved line links the area where the find lay: "**Dana** found the kitten on the bed
+  in the **[[area:2|Bedroom]]**." (`markedSolved`; `describeSolved` stays plain for the
+  books and the tools.)
+
+The barred line is linked as before: `linkIn` takes the links out of the phrase it is
+given before linking it afresh. French ties a number to the word before it inside an area
+link too ("en **2e classe**", `frTypo`). The words of every line read exactly as before:
+compared over every Detective, Christmas and lesson case, told in each of their stories,
+and the whole catalogue, in the eight languages (280,032 lines, `output/p111b/`); the
+Cats pack by its tests. Not linked: a person's name, the wrong-square line (one bold
+notice), "How to play", the lessons' own text beyond their marks.
+
+**The shade behind a tappable word** (owner, 2026-12-07, problem 111): every word that a
+tap opens, wherever it is (a statement, a rule line, a hint, the find's card), is drawn
+bold on a square shade, black at 12% (`ClueText.linkShade`), which makes whatever it lies
+on 12% darker in its own hue: the paper of each mode, a card, a note. A bold word that
+leads nowhere, and every word while a lesson's walkthrough leads (no `onTerm`), has none.
+*Why:* the owner's words, "a simple highlight background behind the clickable keywords that
+indicate the clickable areas"; one translucent value darkens every panel alike without
+knowing its colour. It is the words' background paint: it wraps with them and does not
+change the line's height. Seen in `output/p111/` (2026-12-07).
 
 **Beyond statements** (2026-12-02): the find's card ("Exactly one person is in its
 **area**.") and the hints carry links too. `describeVictim` and `describeStep` stay plain
@@ -235,7 +298,10 @@ proves the links again for every language: the marks of a statement name exactly
 page draws every term in the three stories and, under them, the heading "Objects" with
 cards; a tap on "beside" in a case opens the term, and a tap on the object after it opens
 that object's card; an object word links to its object and "in" to its term, while the
-area's name stays plain. `test/widgets/object_card_test.dart`: two pigs drawn
+area's name stays plain. `test/widgets/link_shade_test.dart` (2026-12-07): the line of
+every barred rule of every Christmas pack case links exactly its areas and objects in
+every language; a tap on an area of a rule line lights its squares and opens its card;
+the shade is drawn behind a tappable word only, and leaves the height unchanged. `test/widgets/object_card_test.dart`: two pigs drawn
 differently on one grid give two drawings on the card, one pig one, no case both.
 
 ## Open

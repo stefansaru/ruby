@@ -107,7 +107,8 @@ void main() {
 
   test('the explanation follows the story', () {
     final alone = termOf('alone');
-    expect(termText(alone), contains('what was stolen'));
+    // "what was lost" since 2026-12-07 (owner, problems 109 and 110).
+    expect(termText(alone), contains('what was lost'));
     expect(termText(alone, Mode.cat), contains('what was hidden or lost'));
     expect(termText(alone, Mode.christmas), contains('what is lost'));
     for (final term in glossary) {

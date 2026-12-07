@@ -62,20 +62,22 @@ BOLD_RATIO = 0.92
 WORD_GAP = 0.16
 
 # The words of the books themselves. The detective book's sub, line and
-# tips_last are the owner's approved copy of 2026-12-02 (no crime: a thing
-# is stolen, GEN-059, GEN-060); the rest is proposed copy. The title is the
+# tips_last follow the owner's ruling of 2026-12-07 (problems 109 and 110:
+# a thing is lost and found, not stolen; GEN-059, GEN-060; the approved copy
+# of 2026-12-02 said "Stolen treasure", "Something was stolen ... One of
+# them took it."); the rest is proposed copy. The title is the
 # game's working name "Ruby Detective Sudoku" (owner, 2026-12-02) and
 # changes with it (TODO 49).
 BOOKS = {
     'detective': {
         'title': 'Ruby Detective Sudoku',
         'mode': 'Detective',
-        'sub': 'Stolen treasure logic puzzles',
+        'sub': 'Lost treasure logic puzzles',
         'who': 'suspects',
-        'line': 'Something was stolen. Everyone says where they were. One '
-                'of them took it.',
+        'line': 'Something is lost. Everyone says where they were. One '
+                'of them found it.',
         'colour': '1F3A5F', 'accent': 'E0A526',
-        'tips_last': 'Nobody says where the stolen thing was. It goes last, '
+        'tips_last': 'Nobody says where the lost thing was. It goes last, '
                      'on the only square left.',
     },
     'cat': {

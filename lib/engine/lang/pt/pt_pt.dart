@@ -12,7 +12,7 @@
 /// - "na sua área" where Brazil says "na área dela";
 /// - "a + infinitive" for the gerund ("A criar um caso…");
 /// - other words: "grelha" (grade), "pista" (dica), "encontrou" (achou),
-///   "levou" (pegou), "rato" (ratinho), "bate certo" (combina), and the
+///   "rato" (ratinho), "bate certo" (combina), and the
 ///   names of pt_names_pt.dart ("autocarro", "casa de banho", "relvado").
 library;
 
@@ -105,9 +105,6 @@ class WordingPtPt extends WordingPtBr {
   // ---- the lines of a case and the hints ------------------------------
 
   @override
-  String get pegou => 'levou';
-
-  @override
   String get achou => 'encontrou';
 
   /// "A Cora encontrou-o." (2026-12-03).
@@ -162,10 +159,12 @@ class WordingPtPt extends WordingPtBr {
       Mode.detective => (
         'pessoa',
         'Nunca duas pessoas',
-        // After the owner's English of 2026-12-02 (agent draft, TODO 142).
-        '**Descobre.** **O que foi roubado** não tem uma afirmação própria: '
+        // After the owner's English of 2026-12-07 (problems 109 and 110;
+        // "O que foi roubado ... é o ladrão" from 2026-12-02). Agent draft,
+        // TODO 142.
+        '**Descobre.** O que está **perdido** não tem uma afirmação própria: '
             'procura-o no quadrado que sobrar. A única pessoa na mesma área '
-            'que ele é o **ladrão**: foi quem o levou.',
+            'foi quem o **encontrou**.',
       ),
       Mode.cat => (
         'gato',

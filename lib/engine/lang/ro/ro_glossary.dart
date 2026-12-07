@@ -2,7 +2,7 @@
 /// bold. The placeholders are filled by [RoGlossary.termText] for the
 /// story in use:
 ///
-/// - `{V}`: the silent piece, "ce a fost furat", "ce a fost ascuns", "ce s-a
+/// - `{V}`: the silent piece, "ce a fost pierdut", "ce a fost ascuns", "ce s-a
 ///   pierdut";
 /// - `{one}`: "o singură persoană", "o singură pisică", "un singur
 ///   prieten";
@@ -180,7 +180,7 @@ roGlossary = <String, (String, String)>{
   'only': (
     'Doar el, doar ea',
     // ChatGPT's rewrite (owner, 2026-12-06 (review walkthrough)): "nimănui
-    // altcuiva, nici lucrului furat".
+    // altcuiva, nici lucrului pierdut" ("furat" until 2026-12-07).
     'Afirmația se potrivește celui care vorbește. Nu se potrivește '
         '**nimănui altcuiva**, nici {Vdat}.',
   ),
@@ -224,7 +224,7 @@ roGlossary = <String, (String, String)>{
 /// Agent draft (TODO 142).
 const String roOnCats =
     '**Pe** un obiect înseamnă pe căsuța lui. O pisică poate sta pe multe '
-    'obiecte: un scaun, o bibliotecă lată, un copac. **În** copac, în '
+    'obiecte: un scaun, o bibliotecă înaltă, un copac. **În** copac, în '
     // owner, 2026-12-06 (review walkthrough): a fireplace, not a table.
     'cutie sau în coș se socotește tot „pe” obiect. Altele, cum este un '
     'șemineu, '
@@ -240,13 +240,14 @@ mixin RoGlossary on WordingBase {
       (id == 'on' && mode == Mode.cat ? roOnCats : roGlossary[id]!.$2)
       // The thing after "nici" in the dative (owner, 2026-12-06 (review walkthrough)).
       .replaceAll('{Vdat}', switch (mode) {
-        Mode.detective => 'lucrului furat',
+        Mode.detective => 'lucrului pierdut',
         Mode.cat => 'lucrului ascuns sau pierdut',
         Mode.christmas => 'lucrului pierdut',
       })
       .replaceAll('{V}', switch (mode) {
-        // "what was stolen" (owner, 2026-12-02; agent draft, TODO 142).
-        Mode.detective => 'ce a fost furat',
+        // "what was lost" (owner, 2026-12-07, problems 109 and 110; "ce a
+        // fost furat" from 2026-12-02; agent draft, TODO 142).
+        Mode.detective => 'ce a fost pierdut',
         // "what was hidden" (owner, 2026-12-02; "șoricelul" until then).
         // "or lost": owner, 2026-12-06 (review walkthrough).
         Mode.cat => 'ce a fost ascuns sau pierdut',

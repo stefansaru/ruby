@@ -73,6 +73,14 @@ const Map<String, Back> drawnBacks = <String, Back>{
 /// change it), and one exactly in the middle (as many squares each way):
 /// that one is drawn as it is. Pure: no Flutter.
 ///
+/// A tie whose one side is the grid's outline (off the grid or a hole in
+/// it) and whose other is an area's border goes to the grid's edge (owner,
+/// 2026-12-07, problem 114, `input/problem114.jpeg`: "if Couch is adjacent
+/// to grid border should be back against the grid because otherwise it
+/// looks weird"; ruled "Grid edge wins a tie"). The side's wall is the one
+/// beyond its fewest squares, on any row that has that fewest. Two borders
+/// or two edges in a tie: drawn as it is.
+///
 /// The owner's book page (`input/problem36.png`, 2026-12-02): the sofa on
 /// column 5, rows 1 and 2, has the grid's edge on its right and two squares
 /// of First Class or more on its left: its wall is the right one.
@@ -93,8 +101,20 @@ Back? nearerWall(CaseDef c, List<int> group) {
     return at >= 0 && c.cells[at].area == first.area;
   }
 
+  // Beyond the area at (r, k): the grid's outline (off the grid or a hole)
+  // rather than another area.
+  bool edge(int r, int k) =>
+      r < 0 ||
+      k < 0 ||
+      r >= grid.rows ||
+      k >= grid.cols ||
+      grid.cellAt[r][k] < 0;
+
   int? left;
   int? right;
+  // Whether the wall at the side's fewest is the grid's outline on some row.
+  var leftEdge = false;
+  var rightEdge = false;
   for (final r in rows) {
     final here = <int>[
       for (final x in group)
@@ -110,10 +130,27 @@ Back? nearerWall(CaseDef c, List<int> group) {
     while (inArea(r, hi + h + 1)) {
       h++;
     }
-    left = left == null || l < left ? l : left;
-    right = right == null || h < right ? h : right;
+    final le = edge(r, lo - l - 1);
+    final he = edge(r, hi + h + 1);
+    if (left == null || l < left) {
+      left = l;
+      leftEdge = le;
+    } else if (l == left) {
+      leftEdge = leftEdge || le;
+    }
+    if (right == null || h < right) {
+      right = h;
+      rightEdge = he;
+    } else if (h == right) {
+      rightEdge = rightEdge || he;
+    }
   }
-  if (left == right) return null;
+  if (left == right) {
+    // A tie: the grid's edge wins over an area's border (owner, 2026-12-07,
+    // problem 114); two of a kind stay as drawn.
+    if (leftEdge == rightEdge) return null;
+    return leftEdge ? Back.left : Back.right;
+  }
   return left! < right! ? Back.left : Back.right;
 }
 

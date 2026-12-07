@@ -1,6 +1,6 @@
 /// Polish: the titles and explanations of the glossary. `**` marks bold.
 /// What changes with the story is filled by [PlGlossary.termText]:
-/// `{V}` the silent piece in the nominative ("to, co zostało skradzione",
+/// `{V}` the silent piece in the nominative ("to, co zostało zgubione",
 /// "to, co zostało ukryte", "zguba"), `{Vgen}`, `{Vacc}`, `{Vloc}` its other cases; `{jeden}` one
 /// of those who speak ("jedna osoba", "jeden kot", "jedna postać"),
 /// `{inny}` one other of them, `{raz}` and `{dwa}` the bare numbers in
@@ -252,12 +252,13 @@ mixin PlGlossary on WordingBase {
     if (id == 'others' && mode == Mode.cat) return plOthersCats;
     // nominative, genitive, accusative, locative of the silent piece.
     final v = switch (mode) {
-      // "what was stolen" (owner, 2026-12-02); agent's draft (TODO 142).
+      // "what was lost" (owner, 2026-12-07, problems 109 and 110; "to,
+      // co zostało skradzione" from 2026-12-02); agent's draft (TODO 142).
       Mode.detective => const <String>[
-        'to, co zostało skradzione',
-        'tego, co zostało skradzione',
-        'to, co zostało skradzione',
-        'tym, co zostało skradzione',
+        'to, co zostało zgubione',
+        'tego, co zostało zgubione',
+        'to, co zostało zgubione',
+        'tym, co zostało zgubione',
       ],
       // "what was hidden" (owner, 2026-12-02; "myszka" until then).
       // "or lost": owner, 2026-12-06 (review walkthrough).

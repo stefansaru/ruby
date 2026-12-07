@@ -308,9 +308,10 @@ void main() {
               }(),
           ],
           'answer': describeSolved(c, c.solution!, mode),
-          // What the reader writes the answer under: "Who took the
+          // What the reader writes the answer under: "Who found the
           // ruby?", "Who found the mouse?" (every case is about a thing
-          // since 2026-12-02, GEN-059). Proposed copy, the books' own.
+          // since 2026-12-02, GEN-059; found, not taken, since 2026-12-07).
+          // Proposed copy, the books' own.
           'ask': 'Who ${find.did} the ${find.name}?',
           'culprit': culprit < 0 ? '' : c.people[culprit].name,
           'squares': <String, String>{
@@ -325,9 +326,9 @@ void main() {
         'book': book,
         'howToPlay': howToPlay(mode),
         'ask': switch (mode) {
-          Mode.detective => 'The thief is',
+          // "The thief is" until 2026-12-07 (owner, problems 109 and 110).
+          Mode.detective || Mode.christmas => 'It was found by',
           Mode.cat => 'The mouse was found by',
-          Mode.christmas => 'It was found by',
         },
         'terms': <Map<String, Object?>>[
           for (final term in glossary)

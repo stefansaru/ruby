@@ -84,6 +84,8 @@ const Map<Language, List<(String, String?)>> _terminologyFiles =
       Language.ro: <(String, String?)>[('ro/ro.dart', 'THE TERMINOLOGY')],
       Language.fr: <(String, String?)>[('fr/fr.dart', 'THE TERMINOLOGY')],
       Language.es: <(String, String?)>[('es/es.dart', 'THE TERMINOLOGY')],
+      Language.it: <(String, String?)>[('it/it.dart', 'THE TERMINOLOGY')],
+      Language.de: <(String, String?)>[('de/de.dart', 'THE TERMINOLOGY')],
       Language.ptBr: <(String, String?)>[('pt/pt_br.dart', 'THE TERMINOLOGY')],
       Language.ptPt: <(String, String?)>[
         ('pt/pt_br.dart', 'THE TERMINOLOGY'),

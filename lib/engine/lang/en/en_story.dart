@@ -15,12 +15,13 @@ import '../words.dart';
 import 'en_statements.dart';
 
 mixin EnStory on WordingBase, EnCommon {
-  /// "stolen", "hidden", "lost": what happened to [find]. The English
-  /// words are the find's own ([Find.what]); another language keeps a
-  /// table by [Find.key], agreed with its noun.
+  /// "hidden", "lost": what happened to [find]. The English words are the
+  /// find's own ([Find.what]); another language keeps a table by
+  /// [Find.key], agreed with its noun.
   String findWhat(Find find) => find.what;
 
-  /// "took", "found": what the one who shares its area did with [find].
+  /// "found": what the one who shares its area did with [find] (in every
+  /// mode since 2026-12-07; the detective "took" until then).
   String findDid(Find find) => find.did;
 
   @override
@@ -36,8 +37,9 @@ mixin EnStory on WordingBase, EnCommon {
       ? ''
       : ' (${traits.map((String t) => name(NameKind.trait, t)).join(', ')})';
 
-  /// "**The stolen ruby.** Exactly one person is in its area." (owner,
-  /// 2026-12-02; until then a victim's card said who was alone with her).
+  /// "**The lost ruby.** Exactly one person is in its area." (owner,
+  /// 2026-12-07, problems 109 and 110; "The stolen ruby." from 2026-12-02,
+  /// and until then a victim's card said who was alone with her).
   @override
   String silentLine(CaseDef c, Mode mode) {
     final find = findOf(c, mode);
@@ -46,7 +48,8 @@ mixin EnStory on WordingBase, EnCommon {
   }
 
   /// "**Dana** found the kitten on the bed in the **Bedroom**.", "**Ben**
-  /// took the ruby from the rug in the **Hall**.": who, the find, the
+  /// found the ruby on the rug in the **Hall**." (owner, 2026-12-07; "took
+  /// the ruby from the rug" until then): who, the find, the
   /// object on the find's square when there is one, and its area (GEN-075;
   /// owner, 2026-12-05, problem 95: "Instead of "Dana was the only ..."
   /// Write simply "Dana found the kitten in the bedroom""). "on the
@@ -58,17 +61,14 @@ mixin EnStory on WordingBase, EnCommon {
     final taker = personName(c.people[c.answerIn(pos)]);
     final at = c.cells[pos[c.silent]];
     final find = findOf(c, mode);
-    // The object first, as where the thing lay: "took the ruby from the
-    // chair in the Kitchen", "found the kitten on the bed in the Bedroom"
-    // (owner, 2026-12-06 (review walkthrough); until then "took the ruby
-    // in the Kitchen, on the chair").
-    final took = findDid(find) == 'took';
+    // The object first, as where the thing lay: "found the kitten on the
+    // bed in the Bedroom" (owner, 2026-12-06 (review walkthrough); until
+    // then "in the Kitchen, on the chair").
     final on = at.kind < 0
         ? ''
-        : '${took ? 'from' : objectPrep(c, at.kind, mode)} the '
-              '${objectName(c, at.kind)} ';
+        : '${objectPrep(c, at.kind, mode)} the ${objectName(c, at.kind)} ';
     return '**$taker** ${findDid(find)} the ${findName(find)} '
-        '$on${areaPrep(c, at.area)} the **${areaName(c, at.area)}**.';
+        '$on${areaPrep(c, at.area)} the ${boldArea(c, at.area)}.';
   }
 
   @override
@@ -78,13 +78,13 @@ mixin EnStory on WordingBase, EnCommon {
     // statement of its own" (statements about everyone count it) (owner,
     // 2026-12-06 (review walkthrough)).
     final (who, whos, last, answer) = switch (mode) {
-      // The owner's words of 2026-12-02.
+      // The owner's words of 2026-12-07 (problems 109 and 110; "What was
+      // stolen ... is the thief: they took it." from 2026-12-02).
       Mode.detective => (
         'person',
         'people',
-        '**What was stolen**',
-        'The one person in the same area as it is the **thief**: they took '
-            'it.',
+        '**What is lost**',
+        'The one person in the same area **found** it.',
       ),
       Mode.cat => (
         'cat',
@@ -251,8 +251,9 @@ mixin EnHints on WordingBase, EnCommon, EnStatements, EnStory {
       final find = findOf(c, mode);
       // "Its area", not "that area": said also when the area is not yet
       // one the grid can light (2026-12-02, TODO 186). "Only one person
-      // took the ruby, so its area holds the ruby and exactly one person."
-      // (owner, 2026-12-02); the mouse the same since 2026-12-03.
+      // found the ruby, so its area holds the ruby and exactly one person."
+      // (owner, 2026-12-02; "took" until 2026-12-07); the mouse the same
+      // since 2026-12-03.
       final who = one(c, mode);
       return 'Only one $who ${findDid(find)} the ${findName(find)}, so its '
           "${term('area', 'area')} holds the ${findName(find)} and exactly "

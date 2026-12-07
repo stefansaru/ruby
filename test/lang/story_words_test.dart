@@ -31,6 +31,15 @@ final Map<String, RegExp> peopleWords = <String, RegExp>{
     caseSensitive: false,
   ),
   'es': RegExp(r'\b(hombres?|mujer|mujeres|personas?)\b', caseSensitive: false),
+  // German (2026-12-07). Not "Frau Weihnachtsmann", Mrs Claus's name.
+  'de': RegExp(
+    r'(?<!\p{L})(mann|männer|männern|frau(?! weihnachtsmann)|frauen|person|'
+    r'personen)(?!\p{L})',
+    caseSensitive: false,
+    unicode: true,
+  ),
+  // Italian (2026-12-07).
+  'it': RegExp(r'\b(uomo|uomini|donn[ae]|person[ae])\b', caseSensitive: false),
   'pt': RegExp(
     r'\b(homem|homens|mulher|mulheres|pessoas?)\b',
     caseSensitive: false,
@@ -49,6 +58,8 @@ final Map<String, RegExp> catWords = <String, RegExp>{
   'en': RegExp(r'\bcats?\b'),
   'fr': RegExp(r'\bchats?\b', caseSensitive: false),
   'es': RegExp(r'\bgatos?\b', caseSensitive: false),
+  'de': RegExp(r'\bkatzen?\b', caseSensitive: false),
+  'it': RegExp(r'\bgatt[oi]\b', caseSensitive: false),
   'pt': RegExp(r'\bgatos?\b', caseSensitive: false),
   'ro': RegExp(r'\bpisic', caseSensitive: false),
   'pl': RegExp(r'\bkot(a|y|ów|em|u|ie)?\b', caseSensitive: false),

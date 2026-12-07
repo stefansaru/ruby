@@ -2610,7 +2610,7 @@ solution A=1:5:4 B=1:2:7 C=1:1:6 D=1:3:3 E=1:6:2 F=1:4:5 V=1:7:1
 ''',
   '''
 case normal-061
-title The Stolen Ruby in the Hall
+title The Bright Ruby in the Hall
 setting home
 area A Garden
 area B Garage
@@ -2659,7 +2659,7 @@ solution A=1:2:3 B=1:7:2 C=1:1:4 D=1:6:7 E=1:5:6 F=1:3:5 V=1:4:1
 ''',
   '''
 case normal-062
-title The Stolen Wallet in the Cafe
+title The Spare Wallet in the Cafe
 setting beach
 area A Sea
 area B Dunes
@@ -2707,7 +2707,7 @@ solution A=1:7:4 B=1:6:3 C=1:5:5 D=1:2:7 E=1:1:6 F=1:4:2 V=1:3:1
 ''',
   '''
 case normal-063
-title The Stolen Necklace in the Cave
+title The Dusty Necklace in the Cave
 setting forest
 area A Lake
 area B Cave
@@ -2759,7 +2759,7 @@ solution A=1:6:7 B=1:1:6 C=1:3:4 D=1:4:5 E=1:2:3 F=1:5:1 V=1:7:2
 ''',
   '''
 case normal-064
-title The Stolen Crown in the Bank
+title The Bright Crown in the Bank
 setting city
 area A Park
 area B Street
@@ -2806,7 +2806,7 @@ solution A=1:2:4 B=1:7:6 C=1:3:3 D=1:4:5 E=1:6:2 F=1:5:1 V=1:1:7
 ''',
   '''
 case normal-065
-title The Stolen Pocket Watch in the Yard
+title The Glittering Pocket Watch in the Yard
 setting farm
 area A Field
 area B House
@@ -2853,7 +2853,7 @@ solution A=1:5:4 B=1:6:5 C=1:4:3 D=1:1:6 E=1:2:1 F=1:3:2 V=1:7:7
 ''',
   '''
 case normal-066
-title The Stolen Painting in the Gym
+title The Homemade Painting in the Gym
 setting school
 area A Yard
 area B Classroom
@@ -2902,7 +2902,7 @@ solution A=1:6:6 B=1:4:3 C=1:3:1 D=1:5:7 E=1:2:4 F=1:7:5 V=1:1:2
 ''',
   '''
 case normal-067
-title The Stolen Gold Coin in the Second Class
+title The Borrowed Gold Coin in the Engine
 setting train
 area A First Class
 area B Luggage Car
@@ -2957,7 +2957,7 @@ solution A=1:7:6 B=1:5:1 C=1:3:5 D=1:4:4 E=1:1:3 F=1:6:7 V=1:2:2
 ''',
   '''
 case normal-068
-title The Stolen Diamond Ring in the Hold
+title The Golden Diamond Ring in the Hold
 setting ship
 area A Galley
 area B Deck
@@ -3005,7 +3005,7 @@ solution A=1:1:7 B=1:5:1 C=1:6:3 D=1:7:5 E=1:3:2 F=1:4:4 V=1:2:6
 ''',
   '''
 case normal-069
-title The Stolen Key in the Woods
+title The Bright Key in the Woods
 setting camp
 area A Lake
 area B Kitchen
@@ -3051,7 +3051,7 @@ solution A=1:2:1 B=1:7:3 C=1:1:6 D=1:3:2 E=1:4:5 F=1:6:4 V=1:5:7
 ''',
   '''
 case normal-070
-title The Stolen Piggy Bank in the Attic
+title The Homemade Piggy Bank in the Attic
 setting hotel
 area A Attic
 area B Kitchen

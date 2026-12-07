@@ -20,7 +20,7 @@ void main() {
   );
 
   group('GEN-059 the finds', () {
-    test('GEN-059 ten stolen things and ten cat finds, no victim, no gun', () {
+    test('GEN-059 ten lost things and ten cat finds, no victim, no gun', () {
       expect(detectiveFinds.map((Find f) => f.key), <String>[
         'ruby', 'wallet', 'necklace', 'crown', 'pocket_watch', //
         'painting', 'gold_coin', 'diamond_ring', 'key', 'piggy_bank',
@@ -31,8 +31,9 @@ void main() {
       ]);
       for (final f in detectiveFinds) {
         expect(f.named, isFalse, reason: f.key);
-        expect(f.what, 'stolen', reason: f.key);
-        expect(f.did, 'took', reason: f.key);
+        // Lost and found since 2026-12-07 (owner, problems 109 and 110).
+        expect(f.what, 'lost', reason: f.key);
+        expect(f.did, 'found', reason: f.key);
       }
       // Only the mouse and the kitten keep a name.
       expect(
@@ -135,7 +136,7 @@ void main() {
 
   group('GEN-059 the words', () {
     test('GEN-059 the card, the end, the rule hint and How to play speak of '
-        'a theft', () {
+        'a lost thing found', () {
       final c = parseCase(
         starterCase.replaceFirst('case test-starter', 'case test-001'),
       );
@@ -143,7 +144,7 @@ void main() {
       String plain(String s) => s.replaceAll('**', '');
       expect(
         plain(describeSilent(c)),
-        'The stolen ruby. Exactly one person is in its area.',
+        'The lost ruby. Exactly one person is in its area.',
       );
       // Cora is alone with the ruby in the Pond.
       final pos = <int>[
@@ -160,17 +161,18 @@ void main() {
         // object on its square when there is one, before the area since
         // 2026-12-06 (owner, review walkthrough).
         matches(
-          RegExp('^$taker took the ruby (from the [a-z ]+ )?in the $area\\.\$'),
+          RegExp('^$taker found the ruby ((on|in) the [a-z ]+ )?in the $area\\.\$'),
         ),
       );
-      expect(howToPlay().join(' '), contains('**What was stolen**'));
-      expect(howToPlay().join(' '), contains('**thief**'));
+      expect(howToPlay().join(' '), contains('What is lost'));
+      expect(howToPlay().join(' '), contains('**found**'));
+      expect(howToPlay().join(' '), isNot(contains('thief')));
       // One old key (owner, 2026-12-02: "A key (singular)").
       final key = c.copyWith(id: 'test-009');
       expect(findOf(key).key, 'key');
       expect(
         plain(describeSilent(key)),
-        'The stolen key. Exactly one person is in its area.',
+        'The lost key. Exactly one person is in its area.',
       );
       expect(
         plain(describeClue(key, const Alone(0))),
@@ -179,7 +181,7 @@ void main() {
       // The glossary's words for the find (owner, 2026-12-02).
       expect(
         words.termText('alone', Mode.detective),
-        contains('what was stolen'),
+        contains('what was lost'),
       );
       expect(
         words.termText('alone', Mode.cat),

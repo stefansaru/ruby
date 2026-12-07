@@ -20,7 +20,7 @@ import 'lesson_people.dart';
 import 'model.dart';
 import 'story.dart';
 
-export 'lang/marks.dart' show ClueSpan, objectLink;
+export 'lang/marks.dart' show ClueSpan, areaLink, objectLink;
 
 class Term {
   const Term(
@@ -427,6 +427,28 @@ Set<int> objectSquares(CaseDef c, String id) {
   };
 }
 
+/// The id a link to area [a] of a case carries (owner, 2026-12-07,
+/// problem 111: the areas a rule line names are tappable).
+String areaLinkOf(int a) => '$areaLink$a';
+
+/// The area of a case behind link [id], or null when [id] is not an
+/// area's.
+int? areaOfLink(String id) => id.startsWith(areaLink)
+    ? int.tryParse(id.substring(areaLink.length))
+    : null;
+
+/// The squares of the area behind link [id] on the grids of [c], which a
+/// tap on its name lights (APP-UX-004, problem 111). Empty for any other
+/// id, and for an area [c] does not have.
+Set<int> areaSquares(CaseDef c, String id) {
+  final a = areaOfLink(id);
+  if (a == null || a < 0 || a >= c.areas.length) return const <int>{};
+  return <int>{
+    for (final x in c.cells)
+      if (x.area == a) x.index,
+  };
+}
+
 /// The link of the object on square [cell] of [c], whose card a long press
 /// there opens, or null for a square with no object (owner, 2026-12-04:
 /// "when longpressing on any cell of the grid we should describe what the
@@ -662,6 +684,56 @@ Set<int> objectsOfClue(Clue clue) {
       case Negated(:final Clue inner):
         walk(inner);
       case Rel() || Alone() || AloneWith() || Others() || More():
+        break;
+    }
+  }
+
+  walk(clue);
+  return out;
+}
+
+/// The areas the sentence of [clue] names: indexes into [CaseDef.areas].
+/// A wording links every area name it writes (owner, 2026-12-07, problem
+/// 111: "Everywhere tappable"), so the area links of a sentence are
+/// exactly these.
+Set<int> areasOfClue(Clue clue) {
+  final out = <int>{};
+  void test(CellTest t) {
+    switch (t) {
+      case Not(:final CellTest inner):
+        test(inner);
+      case InArea(:final Set<int> areas):
+        out.addAll(areas);
+      case OnKind() ||
+          BesideKind() ||
+          Sees() ||
+          LineHas() ||
+          FrontOf() ||
+          InRow() ||
+          InCol() ||
+          InGrid() ||
+          OnBorder() ||
+          GridCorner() ||
+          AreaCorner():
+        break;
+    }
+  }
+
+  void walk(Clue c) {
+    switch (c) {
+      case Is(test: final CellTest t) ||
+          OnlyOne(test: final CellTest t) ||
+          AllOthers(test: final CellTest t) ||
+          Count(test: final CellTest t) ||
+          Group(test: final CellTest t):
+        test(t);
+      case Negated(:final Clue inner):
+        walk(inner);
+      case More(:final int more, :final int fewer):
+        out
+          ..add(more)
+          ..add(fewer);
+      case Rel() || Alone() || AloneWith() || Others():
         break;
     }
   }

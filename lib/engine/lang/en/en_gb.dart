@@ -61,8 +61,11 @@ const Map<String, String> enObjects = <String, String>{
   // "I think bookshelf and bookcase are ambiguous. Maybe use "small
   // bookshelf" and "wide bookcase" or similar"; a statement about a "bush"
   // was read as the rose bush). The plain bush is drawn with red berries.
+  // "tall bookcase" since 2026-12-07 (owner, problem 112: the bookcase is
+  // drawn standing up, so its name says "tall", in every language); "wide
+  // bookcase" until then.
   'bookshelf': 'small bookshelf',
-  'bookcase': 'wide bookcase',
+  'bookcase': 'tall bookcase',
   // The Paint Room's rack of painted toys (owner, 2026-12-06, TODO 261:
   // "Toy rack" instead of "Drying rack"); the id keeps the drawing's name.
   'drying rack': 'toy rack',

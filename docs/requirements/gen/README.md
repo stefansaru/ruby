@@ -76,7 +76,7 @@ Conventions:
 | [GEN-057](GEN-057.md) | A grid's name agrees with its rooms |
 | [GEN-058](GEN-058.md) | Nothing but what belongs on ice stands on an ice floor |
 | [GEN-059](GEN-059.md) | No victim: every case is about something to find, and the find is never a person to the rules |
-| [GEN-060](GEN-060.md) | No player-facing English speaks of a crime of violence |
+| [GEN-060](GEN-060.md) | No player-facing English speaks of a crime of violence, and no language speaks of a theft |
 | [GEN-061](GEN-061.md) | Three modes, each with its own places and its own six levels of a hundred |
 | [GEN-062](GEN-062.md) | An extra narrows its speaker's squares, never to one square |
 | [GEN-063](GEN-063.md) | No two people make the same statement |

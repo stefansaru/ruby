@@ -54,8 +54,15 @@ String describeSilent(CaseDef c, [Mode mode = Mode.detective]) =>
 String describeVictim(CaseDef c, [Mode mode = Mode.detective]) =>
     describeSilent(c, mode);
 
-/// The line shown when the case is solved; [pos] is the answer.
+/// The line shown when the case is solved; [pos] is the answer. Without
+/// its links (books, tools); [markedSolved] keeps them.
 String describeSolved(CaseDef c, List<int> pos, [Mode mode = Mode.detective]) =>
+    stripLinks(words.solvedLine(c, pos, mode));
+
+/// [describeSolved] with its links: the area it names opens its card and
+/// lights its squares (owner, 2026-12-07, problem 111: "Everywhere
+/// tappable").
+String markedSolved(CaseDef c, List<int> pos, [Mode mode = Mode.detective]) =>
     words.solvedLine(c, pos, mode);
 
 /// The game in three steps, for the "How to play" sheet.

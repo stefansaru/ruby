@@ -40,6 +40,9 @@ const List<Language> reviewedLanguages = <Language>[
   Language.ptBr,
   Language.ptPt,
   Language.ro,
+  // Owner, 2026-12-07: "please translate to German and Italian".
+  Language.de,
+  Language.it,
 ];
 
 /// The English pictures sent with the primer, in `images/`: file name and
@@ -54,7 +57,7 @@ const List<(String, String)> primerShots = <(String, String)>[
   (
     '03_case_screen.png',
     'Case screen: the case title in the top bar, the grid with the area '
-        "tabs, the card of the stolen thing and the people's cards with "
+        "tabs, the card of the lost thing and the people's cards with "
         'their statements',
   ),
   (
@@ -111,7 +114,7 @@ I am going to ask you to review the translations of a small puzzle game for phon
 
 Three modes, each behind its own door on the main page, told with the same rules:
 
-- **Detective**: something was stolen (a ruby, a wallet...); the one alone with it is the thief.
+- **Detective**: something was lost (a ruby, a wallet...); the one person alone with it found it.
 - **Cats**: something was hidden (a mouse, a ball of wool...); the one cat alone with it found it.
 - **Christmas**: something was lost (a star, a present...); one of a fixed cast of twelve found it: $cast. Santa and Mrs Claus are said in each language's own words (the owner's ruling); the others keep their English names.
 
@@ -125,7 +128,7 @@ $shots
 
 ## The audience and the tone
 
-Players from about ten years old, and their parents and grandparents. Cosy, friendly and plain: short sentences, everyday words a child of ten reads without help. No slang, no jokes that need explaining, no crime words beyond "stolen", "took" and "thief".
+Players from about ten years old, and their parents and grandparents. Cosy, friendly and plain: short sentences, everyday words a child of ten reads without help. No slang, no jokes that need explaining, no crime words at all: nothing is stolen, things are lost and found.
 
 ## The rules of the review
 

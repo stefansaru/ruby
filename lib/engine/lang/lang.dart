@@ -8,10 +8,12 @@
 /// `Progress.init`, or by calling [setLanguage] itself.
 library;
 
+import 'de/de.dart';
 import 'en/en_gb.dart';
 import 'en/en_us.dart';
 import 'es/es.dart';
 import 'fr/fr.dart';
+import 'it/it.dart';
 import 'language.dart';
 import 'pl/pl.dart';
 import 'pt/pt_br.dart';
@@ -30,6 +32,8 @@ const Map<Language, Wording> wordings = <Language, Wording>{
   Language.enGb: WordingEnGb(),
   Language.enUs: WordingEnUs(),
   Language.fr: WordingFr(),
+  Language.de: WordingDe(),
+  Language.it: WordingIt(),
   Language.pl: WordingPl(),
   Language.ptBr: WordingPtBr(),
   Language.ptPt: WordingPtPt(),

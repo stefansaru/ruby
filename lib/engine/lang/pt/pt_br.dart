@@ -43,9 +43,8 @@
 ///   hint                   dica                      pista
 ///   case                   caso                      caso
 ///   rule                   regra                     regra
-///   what was stolen        o que foi roubado         o que foi roubado
-///   thief                  ladrão, ladra             ladrão, ladra
-///   took (the ruby)        pegou                     levou
+///   what was lost          o que foi perdido         o que foi perdido
+///   found (the ruby)       achou                     encontrou
 ///   person, people         pessoa, pessoas           pessoa, pessoas
 ///   cat(s)                 gato(s), gata             gato(s), gata
 ///   counted among cats     gato, gato macho, gata    gato, gato macho, gata
@@ -61,9 +60,10 @@
 ///   their own (a group)    na própria ...            na própria ...
 ///   a person's name        Cora, de Cora             a Cora, da Cora
 ///
-/// The story without a victim (2026-12-02, GEN-059: a thing is stolen and
-/// the one person in its area is the thief, "o ladrão") is an agent draft
-/// that no native speaker has read (TODO 142).
+/// The story without a victim (2026-12-02, GEN-059) and without a theft
+/// (2026-12-07, owner, problems 109 and 110: a thing is lost and the one
+/// person in its area found it; "o ladrão" took it until then) is an agent
+/// draft that no native speaker has read (TODO 142).
 ///
 /// The files:
 ///

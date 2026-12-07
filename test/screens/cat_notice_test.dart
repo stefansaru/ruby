@@ -72,8 +72,9 @@ void main() {
       final w = wordings[language]!;
       expect(w.noticeNoCat, isNotEmpty);
       expect(w.noticeNoCat, isNot(w.noticeBlocked), reason: language.code);
-      // The same sentence as the case's rule line and the rules card's.
-      expect(w.rules(c, Mode.cat), contains(w.catsWaterRule));
+      // The same sentence as the case's rule line (whose word for the water
+      // is a link since 2026-12-07, problem 111) and the rules card's.
+      expect(w.rules(c, Mode.cat).map(stripLinks), contains(w.catsWaterRule));
       expect(
         w.modeRules(Mode.cat).map(((String, String) r) => r.$1),
         contains(w.catsWaterRule),

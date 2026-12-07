@@ -156,7 +156,12 @@ mixin PlUi on WordingBase, PlNames {
         // owner, 2026-12-06 (review walkthrough): never two, as a grid may have an empty column.
         ('Nigdy dwie osoby w jednym rzędzie ani w jednej kolumnie.', 'person'),
         ('Nikt nie stoi na meblu, który zajmuje całe pole.', 'person'),
-        ('Złodziej był jedyną osobą w obszarze z rubinem.', 'thing'),
+        // Owner, 2026-12-07 (problems 109 and 110; "Złodziej był jedyną
+        // osobą w obszarze z rubinem." until then). Agent's draft, TODO 142.
+        (
+          'Osoba, która znalazła rubin, była jedyną osobą w jego obszarze.',
+          'thing',
+        ),
       ],
       Mode.cat => <(String, String)>[
         // owner, 2026-12-06 (review walkthrough): never two, as a grid may have an empty column.
@@ -307,6 +312,9 @@ mixin PlUi on WordingBase, PlNames {
   // water says (owner, 2026-12-05, problem 97, "Say the rule").
   @override
   String get catsWaterRule => 'Koty nie wchodzą do wody.';
+  // The word the rule line links to the case's water (problem 111).
+  @override
+  String get catsWaterWord => 'wody';
   @override
   String get noticeMisfit =>
       'Wszyscy są na planszy, ale coś jeszcze się nie zgadza.';
@@ -531,11 +539,13 @@ mixin PlUi on WordingBase, PlNames {
   ///   `{TheV}` the same with a capital; `{V:byl}` agrees with that noun.
   /// - `{one}`, `{ones}`, `{Ones}`: "osoba", "kot", "postać" and their
   ///   plurals in a case; `{one:jeden}` agrees with the noun.
-  /// - `{culprit}`: "złodziej", "kot, który znalazł myszkę", "ten, kto
-  ///   znalazł gwiazdkę" (and `gen`, `ins`); `{culprit:is}` is said of
-  ///   the one the lesson's case finds, in that one's gender:
-  ///   "złodziejka", "kotka, która znalazła myszkę". The key keeps its
-  ///   name; "the thief" since 2026-12-02 (owner, GEN-059).
+  /// - `{culprit}`: "ten, kto znalazł rubin", "kot, który znalazł
+  ///   myszkę", "ten, kto znalazł gwiazdkę" (and `gen`, `ins`);
+  ///   `{culprit:is}` is said of the one the lesson's case finds, in that
+  ///   one's gender: "ta, która znalazła rubin", "kotka, która znalazła
+  ///   myszkę". The key keeps its name; "the one who found the ruby" since
+  ///   2026-12-07 (owner, problems 109 and 110), "the thief" from
+  ///   2026-12-02 (GEN-059).
   @override
   String? lessonWord(String key, String? form, CaseDef c, Mode mode) {
     final find = findOf(c, mode);
@@ -596,29 +606,18 @@ mixin PlUi on WordingBase, PlNames {
       final who = pos == null ? -1 : c.answerIn(pos);
       final she = who >= 0 && c.people[who].gender == Gender.female;
       return switch (folk) {
-        Folk.people => she ? 'złodziejka' : 'złodziej',
         Folk.cats =>
           she ? 'kotka, która znalazła $what' : 'kot, który znalazł $what',
-        Folk.cast =>
+        Folk.people || Folk.cast =>
           she ? 'ta, która znalazła $what' : 'ten, kto znalazł $what',
       };
     }
     final kase = _caseOf(form);
     if (kase == null) return null;
     switch (folk) {
-      case Folk.people:
-        return const Noun(
-          G.m,
-          'złodziej',
-          'złodzieja',
-          'złodziejowi',
-          'złodzieja',
-          'złodziejem',
-          'złodzieju',
-        ).of(kase);
       case Folk.cats:
         return '${plFolk[Folk.cats]!.$1.of(kase)}, który znalazł $what';
-      case Folk.cast:
+      case Folk.people || Folk.cast:
         final ten = const Noun(
           G.m,
           'ten',

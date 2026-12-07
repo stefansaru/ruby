@@ -70,7 +70,8 @@ A newcomer has five minutes and will not read a rules page. Competitors that int
 
 - [x] **No victim** (GEN-059, GEN-060): every lesson's silent piece is `silent` in
   `tool/lessons.txt` and reads "the ruby" ("the mouse", "the star"); who is
-  looked for reads "the thief". Lesson 1's "The silent one" is "{TheV}": "Nobody says
+  looked for reads "the one who found the ruby" (owner, 2026-12-07, problems 109 and 110;
+  "the thief" from 2026-12-02). Lesson 1's "The silent one" is "{TheV}": "Nobody says
   where {V} was."; lessons 7 and 8 say the ruby counts where the statement says so.
 - [x] **Lesson 9 is a new case:** the counting step uses a man who is a suspect (Cora's
   one other man is Dan), and the ruby goes last by row and column. *Why:* the old

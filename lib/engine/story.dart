@@ -7,7 +7,10 @@ import 'model.dart';
 /// The story the same case is told as. Only words change with the mode:
 /// the rules, the clues and the answer are the same (docs/features/Modes.md).
 enum Mode {
-  /// Something was stolen, and the one person in its area took it.
+  /// Something is lost, and the one person in its area found it (owner,
+  /// 2026-12-07, problems 109 and 110: "This shifts the game perspective
+  /// over on a more positive side"; from 2026-12-02 until then something
+  /// was stolen, and the one person in its area took it).
   detective,
 
   /// Something is hidden or lost, and the one cat in its area found it.
@@ -33,10 +36,10 @@ class Find {
   /// How an English sentence says it: "ball of wool".
   final String name;
 
-  /// "stolen": its English card reads "The stolen wallet."
+  /// "lost": its English card reads "The lost wallet."
   final String what;
 
-  /// "took": the English solved line reads "Ben took the wallet."
+  /// "found": the English solved line reads "Ben found the wallet."
   final String did;
 
   /// An animal with a name (the mouse, the kitten): it keeps the name and
@@ -46,25 +49,26 @@ class Find {
   final bool named;
 }
 
-/// What a detective case can be about: ten stolen things, in equal turn
+/// What a detective case can be about: ten lost things, in equal turn
 /// (owner, 2026-12-02: "Ruby, wallet, necklace plus other things that are
 /// typically stolen and are family friendly"; "All things in equal turn").
-/// The ruby is first: the game is "Ruby Detective Sudoku", and a lesson is
-/// about the first. Until 2026-12-02 the first was a victim, and a gun was
-/// one of four (GEN-059).
+/// Lost and found since 2026-12-07 (owner, problems 109 and 110; stolen and
+/// taken until then). The ruby is first: the game is "Ruby Detective
+/// Sudoku", and a lesson is about the first. Until 2026-12-02 the first was
+/// a victim, and a gun was one of four (GEN-059).
 const List<Find> detectiveFinds = <Find>[
-  Find('ruby', 'ruby', 'stolen', 'took'),
-  Find('wallet', 'wallet', 'stolen', 'took'),
-  Find('necklace', 'necklace', 'stolen', 'took'),
-  Find('crown', 'crown', 'stolen', 'took'),
-  Find('pocket_watch', 'pocket watch', 'stolen', 'took'),
-  Find('painting', 'painting', 'stolen', 'took'),
-  Find('gold_coin', 'gold coin', 'stolen', 'took'),
-  Find('diamond_ring', 'diamond ring', 'stolen', 'took'),
+  Find('ruby', 'ruby', 'lost', 'found'),
+  Find('wallet', 'wallet', 'lost', 'found'),
+  Find('necklace', 'necklace', 'lost', 'found'),
+  Find('crown', 'crown', 'lost', 'found'),
+  Find('pocket_watch', 'pocket watch', 'lost', 'found'),
+  Find('painting', 'painting', 'lost', 'found'),
+  Find('gold_coin', 'gold coin', 'lost', 'found'),
+  Find('diamond_ring', 'diamond ring', 'lost', 'found'),
   // One old key (owner, 2026-12-02: "A key (singular)"; "keys" for some
   // hours that day).
-  Find('key', 'key', 'stolen', 'took'),
-  Find('piggy_bank', 'piggy bank', 'stolen', 'took'),
+  Find('key', 'key', 'lost', 'found'),
+  Find('piggy_bank', 'piggy bank', 'lost', 'found'),
 ];
 
 /// What the cats can find: ten, in equal turn (owner, 2026-12-02). The

@@ -190,11 +190,18 @@ mixin PlNames on WordingBase {
     return objectOf(c, kind).prep ?? 'na';
   }
 
-  /// "w **kuchni**", "na **pokładzie**": in area [a], with no link.
+  /// "w **kuchni**", "na **pokładzie**": in area [a], the preposition with
+  /// no link, the name linked to the area (owner, 2026-12-07, problem 111:
+  /// "Everywhere tappable").
   String inArea(CaseDef c, int a) {
     final place = areaOf(c, a);
-    return '${place.prep} **${place.where}**';
+    return '${place.prep} ${boldArea(c, a)}';
   }
+
+  /// "**kuchni**": the name of area [a] as "w" asks for it, bold and
+  /// linked to the area.
+  String boldArea(CaseDef c, int a) =>
+      '**${areaMark(a, areaOf(c, a).where)}**';
 
   /// The grid [g] of case [c]: "Piętro".
   String gridName(CaseDef c, int g) => name(NameKind.grid, c.grids[g].label);

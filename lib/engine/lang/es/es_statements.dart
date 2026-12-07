@@ -77,8 +77,7 @@ mixin EsCommon on WordingBase, EsNames {
 
   /// [s] without its closing full stop, to stand inside «»: "«Estaba en
   /// la **Cocina**»." (ChatGPT + Gemini (second opinion), 2026-12-06).
-  String unstop(String s) =>
-      s.endsWith('.') ? s.substring(0, s.length - 1) : s;
+  String unstop(String s) => s.endsWith('.') ? s.substring(0, s.length - 1) : s;
 
   /// Statement [s] quoted after a colon: "«Estaba en la **Cocina**».", a
   /// quote inside it in “” (ChatGPT + Gemini (second opinion), 2026-12-06).
@@ -122,11 +121,13 @@ mixin EsCommon on WordingBase, EsNames {
   }
 
   /// "en la **Cocina**", "en el **Aula**", "en **Primera clase**".
-  /// [linked] marks "en" as the glossary's word "in".
+  /// [linked] marks "en" as the glossary's word "in". The name is a link
+  /// to the area (owner, 2026-12-07, problem 111: "Everywhere tappable").
   String inArea(CaseDef c, int a, {bool linked = false}) {
     final n = areaNoun(c.areas[a].name, c.setting);
     final en = linked ? term('in', 'en') : 'en';
-    return n.bare ? '$en **${n.word}**' : '$en ${n.el} **${n.word}**';
+    final word = '**${areaMark(a, n.word)}**';
+    return n.bare ? '$en $word' : '$en ${n.el} $word';
   }
 
   /// "Planta alta": the label of grid [g].
@@ -535,7 +536,7 @@ mixin EsStatements on WordingBase, EsNames, EsCommon {
       if (climb.isNotEmpty) out.add(climb);
     }
     if (mode == Mode.cat && c.areas.any((AreaDef a) => a.closed)) {
-      out.add(catsWaterRule);
+      out.add(catsWaterLine(c));
     }
     // Who is kept out of which areas (GEN-071; owner, 2026-12-05), named
     // since problem 102; a rule that bars nothing here says nothing. Agent
@@ -558,14 +559,16 @@ mixin EsStatements on WordingBase, EsNames, EsCommon {
     final line = climbLine(c);
     if (line == null) return '';
     final (form, kinds) = line;
+    // Each object named is a link to its card (owner, 2026-12-07, problem
+    // 111: "Everywhere tappable"); the words read the same.
     return switch (form) {
       ClimbForm.every => 'Los gatos pueden subirse a cualquier objeto.',
       ClimbForm.except =>
         'Los gatos pueden subirse a cualquier objeto, '
-            'excepto ${_theObject(c, kinds.single)}.',
+            'excepto ${objectIn(c, kinds.single, _theObject(c, kinds.single))}.',
       ClimbForm.list =>
         'Los gatos también pueden subirse '
-            '${joined(<String>[for (final k in kinds) '${objectOf(c, k).al} ${objectOf(c, k).word}'], 'y')}.',
+            '${joined(<String>[for (final k in kinds) '${objectOf(c, k).al} ${objectMark(c.kinds[k], objectOf(c, k).word)}'], 'y')}.',
     };
   }
 
@@ -577,12 +580,20 @@ mixin EsStatements on WordingBase, EsNames, EsCommon {
   String barredRule(CaseDef c, Barred rule, Mode mode) {
     final line = barredLine(c, rule);
     if (line.isEmpty) return '';
-    final areas = <String>[for (final a in line.areas) unbold(inArea(c, a))];
+    // Each area and object named is a link (owner, 2026-12-07, problem
+    // 111); the words read the same.
+    final areas = <String>[
+      for (final a in line.areas) areaIn(c, a, inArea(c, a)),
+    ];
     // The objects it keeps them off, each with its own word: "sobre la
     // silla", "en el trineo" (problems 105 and 106).
     final kinds = <String>[
       for (final k in line.kinds)
-        '${esInKinds.contains(c.kinds[k].name) || insideVehicle(c, k, Mode.christmas) ? 'en' : 'sobre'} ${_theObject(c, k)}',
+        objectIn(
+          c,
+          k,
+          '${esInKinds.contains(c.kinds[k].name) || insideVehicle(c, k, Mode.christmas) ? 'en' : 'sobre'} ${_theObject(c, k)}',
+        ),
     ];
     final never = kinds.isEmpty ? '' : ', nunca ${kinds.join(' ni ')}';
     String say(String who, {required bool one}) {

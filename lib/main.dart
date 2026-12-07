@@ -18,7 +18,7 @@ import 'widgets/ui_art.dart';
 
 export 'screens/app_theme.dart' show themeFor;
 
-/// A playable draft: pick a case, place everyone, find who took it.
+/// A playable draft: pick a case, place everyone, find who found it.
 /// No purchase yet (see TODO.md).
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();

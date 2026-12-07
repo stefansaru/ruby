@@ -42,8 +42,10 @@ String frTypo(String s) => s
     .replaceAll(_beforeNumber, '\u00A0')
     .replaceAll(_afterNumber, '\u00A0');
 
-/// A space before a number, bold or not: "ligne 3", "exactement **2**".
-final RegExp _beforeNumber = RegExp(r' (?=(\*\*)?\d)');
+/// A space before a number, bold or not: "ligne 3", "exactement **2**";
+/// before an area's name too, which is a link since 2026-12-07 (problem
+/// 111): "en **[[area:3|2e classe]]**".
+final RegExp _beforeNumber = RegExp(r' (?=(\*\*)?(\[\[area:\d+\|)?\d)');
 
 /// A space between a number and the word after it: "3 pas", "**2**
 /// autres".
@@ -215,8 +217,9 @@ class FrAdj {
   }
 }
 
-/// What a case is about: its noun, what happened to it (agreed: "volé",
-/// "cachée") and what the one in its area did ("a pris").
+/// What a case is about: its noun, what happened to it (agreed: "perdu",
+/// "cachée") and what the one in its area did ("a trouvé"; the detective's
+/// "volé" and "a pris" until 2026-12-07, owner, problems 109 and 110).
 class FrFind {
   const FrFind(this.noun, this.what, this.did);
   final FrNoun noun;
@@ -246,7 +249,9 @@ const Map<String, FrNoun> frObjects = <String, FrNoun>{
   'corner counter': FrNoun("comptoir d'angle", _m),
   // No name inside another (owner, 2026-12-04, problems 73 and 77: small
   // bookshelf / wide bookcase, rose bush / berry bush; GEN-069). Agent draft.
-  'bookcase': FrNoun('bibliothèque large', _f),
+  // "Tall" since 2026-12-07 (owner, problem 112: the bookcase is drawn
+  // standing up, "Every language"); "wide" until then. Agent draft.
+  'bookcase': FrNoun('bibliothèque haute', _f),
   'hedge': FrNoun('haie', _f, h: true),
   'corner sofa': FrNoun("canapé d'angle", _m),
   'sofa': FrNoun('canapé', _m),
@@ -871,19 +876,19 @@ const Map<String, FrNoun> frOpenings = <String, FrNoun>{
 };
 
 /// What a case is about (`NameKind.find` and `NameKind.lost`). The ten
-/// stolen things and the ten cat finds of 2026-12-02 (GEN-059); a draft
+/// lost things of the detective (stolen until 2026-12-07) and the ten cat finds of 2026-12-02 (GEN-059); a draft
 /// no native speaker has read (TODO 142).
 const Map<String, FrFind> frFinds = <String, FrFind>{
-  'ruby': FrFind(FrNoun('rubis', _m), 'volé', 'a pris'),
-  'wallet': FrFind(FrNoun('portefeuille', _m), 'volé', 'a pris'),
-  'necklace': FrFind(FrNoun('collier', _m), 'volé', 'a pris'),
-  'crown': FrFind(FrNoun('couronne', _f), 'volée', 'a pris'),
-  'pocket_watch': FrFind(FrNoun('montre à gousset', _f), 'volée', 'a pris'),
-  'painting': FrFind(FrNoun('tableau', _m), 'volé', 'a pris'),
-  'gold_coin': FrFind(FrNoun("pièce d'or", _f), 'volée', 'a pris'),
-  'diamond_ring': FrFind(FrNoun('bague en diamant', _f), 'volée', 'a pris'),
-  'key': FrFind(FrNoun('clé', _f), 'volée', 'a pris'),
-  'piggy_bank': FrFind(FrNoun('tirelire', _f), 'volée', 'a pris'),
+  'ruby': FrFind(FrNoun('rubis', _m), 'perdu', 'a trouvé'),
+  'wallet': FrFind(FrNoun('portefeuille', _m), 'perdu', 'a trouvé'),
+  'necklace': FrFind(FrNoun('collier', _m), 'perdu', 'a trouvé'),
+  'crown': FrFind(FrNoun('couronne', _f), 'perdue', 'a trouvé'),
+  'pocket_watch': FrFind(FrNoun('montre à gousset', _f), 'perdue', 'a trouvé'),
+  'painting': FrFind(FrNoun('tableau', _m), 'perdu', 'a trouvé'),
+  'gold_coin': FrFind(FrNoun("pièce d'or", _f), 'perdue', 'a trouvé'),
+  'diamond_ring': FrFind(FrNoun('bague en diamant', _f), 'perdue', 'a trouvé'),
+  'key': FrFind(FrNoun('clé', _f), 'perdue', 'a trouvé'),
+  'piggy_bank': FrFind(FrNoun('tirelire', _f), 'perdue', 'a trouvé'),
   'mouse': FrFind(FrNoun('souris', _f), 'cachée', 'a trouvé'),
   'kitten': FrFind(FrNoun('chaton', _m), 'perdu', 'a trouvé'),
   'fish': FrFind(FrNoun('poisson', _m), 'caché', 'a trouvé'),
@@ -908,7 +913,7 @@ const Map<String, FrFind> frLost = <String, FrFind>{
   'candy_cane': FrFind(FrNoun("sucre d'orge", _m), 'perdu', 'a trouvé'),
   'snow_globe': FrFind(FrNoun('boule à neige', _f), 'perdue', 'a trouvé'),
   // "de Noël" since 2026-12-06 (owner's ruling on the name review): the
-  // cats' sock is a "chaussette" and the stolen crown a "couronne".
+  // cats' sock is a "chaussette" and the detective's crown a "couronne".
   'stocking': FrFind(FrNoun('chaussette de Noël', _f), 'perdue', 'a trouvé'),
   'wreath': FrFind(FrNoun('couronne de Noël', _f), 'perdue', 'a trouvé'),
   'toy_train': FrFind(FrNoun('petit train', _m), 'perdu', 'a trouvé'),
@@ -929,7 +934,6 @@ const Map<String, FrAdj> frTitleAdjectives = <String, FrAdj>{
   'Wrong': FrAdj('mauvais', 'mauvaise', true),
   'Spare': FrAdj.inv('de rechange'),
   'Forgotten': FrAdj('oublié', 'oubliée'),
-  'Stolen': FrAdj('volé', 'volée'),
   'Secret': FrAdj('secret', 'secrète'),
   'Old': FrAdj('vieux', 'vieille', true),
   'Silent': FrAdj('silencieux', 'silencieuse'),
@@ -1318,7 +1322,7 @@ const Map<String, FrNoun> frTitleNouns = <String, FrNoun>{
   // Petit Train", "Le Train doré").
   'Toy Train': FrNoun('Train', _m),
   'Toy Drum': FrNoun('Tambour', _m),
-  // What is stolen: a Detective title names it since 2026-12-03 ("The
+  // What is lost: a Detective title names it since 2026-12-03 ("The
   // Sparkling Ruby"; GEN-033; agent drafts, TODO 142). Key, Pocket
   // Watch and Painting are above.
   'Ruby': FrNoun('Rubis', _m),

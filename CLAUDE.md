@@ -1,12 +1,13 @@
 # Ruby Detective Sudoku (working title; codename ruby)
 
 A cosy detective logic puzzle for phones, in Flutter, with no murder and no victim in it
-(owner ruling 2026-12-02, GEN-059: better for the rating and for children). People stand
-on a grid of areas, one per row and column; each person makes a statement; the thief is
-the one person alone in an area with the stolen thing. No ads (owner ruling 2026-11-25):
+(owner ruling 2026-12-02, GEN-059: better for the rating and for children) and no theft
+(owner ruling 2026-12-07: "a more positive side"). People stand on a grid of areas, one
+per row and column; each person makes a statement; the one who found the lost thing is
+the one person alone in an area with it. No ads (owner ruling 2026-11-25):
 free to try, one purchase for the rest (docs/strategy/Monetisation.md). Three modes, each
 behind its own door on the main page (APP-UX-017) and each with its own pack: Detective,
-where one of ten things was stolen (the ruby first); Cats, where one of ten things was
+where one of ten things is lost (the ruby first) and the one person with it found it; Cats, where one of ten things was
 hidden (the mouse first) and the one cat with it found it; and Christmas, where one of ten
 things is lost and one of a fixed cast of twelve found it (docs/features/Modes.md, GEN-042,
 GEN-059).
@@ -22,7 +23,7 @@ changed, down to "lift her off" and "Sleigh bell", is in docs/process/DoneLog.md
 
 - Docs, the rules engine, both solvers, the generator. A full regeneration takes about
   90 s and needs no reseeding (2026-12-03: a count of squares per draw, GEN-067).
-- The case packs, 1800 cases: Detective (the ruby story: ten stolen things, the ruby
+- The case packs, 1800 cases: Detective (the ruby story: ten lost things, the ruby
   first), Cats and Christmas, 600 each in six levels of a hundred (the easiest, id
   `tutorial`, shown as "Very easy"; the last, id `huge`, "Very hard", grids of 10 to 12);
   plus the fifteen lessons. Every case is one puzzle with only the statements on its
@@ -51,7 +52,8 @@ changed, down to "lift her off" and "Sleigh bell", is in docs/process/DoneLog.md
 - Eight languages on the menu through the wording layer (`lib/engine/lang/`,
   docs/features/Translation.md): English (UK), the source, and English (US); French,
   Polish, Portuguese (Brazil and Portugal), Romanian and Spanish are agent drafts that
-  NO native speaker has read (TODO 142).
+  NO native speaker has read (TODO 142). Since 2026-12-07 Italian too, an agent draft
+  read by ChatGPT only (TODO 265).
 - 2026-12-04: "C Deep mode colour" per mode (APP-UX-015); the question-mark app icon; the
   Tiny font on the coarsest art pixel, drawing crisp (APP-UX-019). Art target 80 px a
   square; eight sheets pending (TODO 226). Motion (APP-UX-020); a modern Engine in both

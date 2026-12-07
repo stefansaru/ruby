@@ -148,29 +148,29 @@ void main() {
       for (final mode in <Mode>[Mode.detective, Mode.cat]) {
         final f = findOf(c, mode);
         expect(
-          en.solvedLine(c, onRug, mode),
-          // The object first, "from" for a theft (owner, 2026-12-06).
-          '**Anna** ${f.did} the ${f.name} '
-          '${mode == Mode.detective ? 'from' : 'on'} the rug in the '
-          '**Kitchen**.',
+          stripLinks(en.solvedLine(c, onRug, mode)),
+          // The object first (owner, 2026-12-06); "on" in every mode
+          // since 2026-12-07, when nothing is taken "from" it any more.
+          '**Anna** found the ${f.name} on the rug in the **Kitchen**.',
         );
         expect(
-          en.solvedLine(c, onFloor, mode),
+          stripLinks(en.solvedLine(c, onFloor, mode)),
           '**Anna** ${f.did} the ${f.name} in the **Kitchen**.',
         );
       }
     });
 
-    test('GEN-075 Romanian: "de pe covor" for a theft, "pe covor" for a '
-        'find', () {
-      final took = ro.solvedLine(c, onRug, Mode.detective);
-      expect(took, startsWith('**Anna** a luat '));
-      expect(took, endsWith(' în **bucătărie**, de pe covor.'));
-      final found = ro.solvedLine(c, onRug, Mode.cat);
+    test('GEN-075 Romanian: "pe covor" for a find, in every mode', () {
+      // "a luat ..., de pe covor" for the detective until 2026-12-07
+      // (owner, problems 109 and 110).
+      final lost = stripLinks(ro.solvedLine(c, onRug, Mode.detective));
+      expect(lost, startsWith('**Anna** a găsit '));
+      expect(lost, endsWith(' în **bucătărie**, pe covor.'));
+      final found = stripLinks(ro.solvedLine(c, onRug, Mode.cat));
       expect(found, startsWith('**Anna** a găsit '));
       expect(found, endsWith(' în **bucătărie**, pe covor.'));
       expect(
-        ro.solvedLine(c, onFloor, Mode.cat),
+        stripLinks(ro.solvedLine(c, onFloor, Mode.cat)),
         endsWith(' în **bucătărie**.'),
       );
       for (final w in wordings.values) {
@@ -242,18 +242,17 @@ void main() {
       );
       // Ben alone with the thing in the Garden, on a square of the car.
       final inCar = <int>[4, 11, 0, 7];
+      // "in the car" since 2026-12-07 (owner, problems 109 and 110: found,
+      // no longer taken "from the car").
       expect(
-        en.solvedLine(c, inCar, Mode.detective),
-        endsWith(' from the car in the **Garden**.'),
+        stripLinks(en.solvedLine(c, inCar, Mode.detective)),
+        endsWith(' in the car in the **Garden**.'),
       );
       expect(
-        en.solvedLine(c, inCar, Mode.cat),
+        stripLinks(en.solvedLine(c, inCar, Mode.cat)),
         endsWith(' on the car in the **Garden**.'),
       );
-      expect(
-        ro.solvedLine(c, inCar, Mode.detective),
-        endsWith(', din mașină.'),
-      );
+      expect(ro.solvedLine(c, inCar, Mode.detective), endsWith(', în mașină.'));
     });
 
     test('GEN-078 the card of an object speaks of the mode in play', () {
@@ -293,8 +292,8 @@ void main() {
       for (final b in x.barred) {
         if (b.kinds.isEmpty) continue;
         seen++;
-        final line = en.barredRule(x, b, Mode.christmas);
-        final roLine = ro.barredRule(x, b, Mode.christmas);
+        final line = stripLinks(en.barredRule(x, b, Mode.christmas));
+        final roLine = stripLinks(ro.barredRule(x, b, Mode.christmas));
         // The case's own objects since 2026-12-05 (problem 102).
         expect(line, contains('never '));
         expect(roLine, contains('niciodată '));
@@ -318,7 +317,7 @@ void main() {
     // A rule with no vehicle names only the areas (problem 102).
     const none = Barred(BarredRule.animals, <int>[0], <int>[0]);
     expect(
-      en.barredRule(c, none, Mode.christmas),
+      stripLinks(en.barredRule(c, none, Mode.christmas)),
       "Reindeer don't go in the Kitchen.",
     );
     expect(

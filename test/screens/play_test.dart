@@ -81,8 +81,9 @@ void main() {
     await tester.tap(find.byKey(ValueKey<String>(first.id)));
     await tester.pumpAndSettle();
     expect(find.byType(CaseGrid), findsOneWidget);
-    // The silent piece's card: a thing was stolen (GEN-059).
-    expect(find.textContaining('The stolen '), findsOneWidget);
+    // The silent piece's card: a thing is lost (GEN-059; stolen until
+    // 2026-12-07, owner, problems 109 and 110).
+    expect(find.textContaining('The lost ruby'), findsOneWidget);
   });
 
   testWidgets('APP-UX-025 a solved case shows its find in the list, the '
@@ -240,8 +241,11 @@ void main() {
     // A tier case opened while Christmas is chosen is a detective case.
     await open(tester, 'tutorial');
     await tester.pumpAndSettle();
-    expect(find.textContaining('The stolen '), findsOneWidget);
-    expect(find.textContaining('The lost'), findsNothing);
+    // The detective's ruby and its people (a lost ruby since 2026-12-07),
+    // never a Christmas friend.
+    expect(find.textContaining('The lost ruby'), findsOneWidget);
+    expect(find.textContaining('Exactly one person'), findsWidgets);
+    expect(find.textContaining('friend'), findsNothing);
   });
 
   testWidgets('GEN-042 a level of the Christmas pack makes a random '
@@ -283,7 +287,7 @@ void main() {
     await tester.pumpWidget(
       MaterialApp(home: CaseScreen(pack: pack, index: 1)),
     );
-    expect(find.textContaining('The stolen wallet'), findsOneWidget);
+    expect(find.textContaining('The lost wallet'), findsOneWidget);
     // The title shows under the bar only on a tap since the owner's "Only
     // on tap" (2026-12-04, `showTitleOnOpen` false).
     {
@@ -303,7 +307,7 @@ void main() {
       await tapCell(tester, c, c.solution![p]);
     }
     expect(find.text('Case solved'), findsOneWidget);
-    expect(find.textContaining('took the wallet '), findsOneWidget);
+    expect(find.textContaining('found the wallet '), findsOneWidget);
     expect(find.textContaining('murderer'), findsNothing);
 
     Progress.setMode(Mode.cat);
@@ -595,10 +599,10 @@ void main() {
       }
       expect(find.text('Case solved'), findsOneWidget);
       // What the case is about takes turns (GEN-043, GEN-059): a thing
-      // somebody took.
+      // somebody found (took until 2026-12-07).
       final about = findOf(c);
       expect(
-        // "Cora took the ruby in the Hall." (GEN-075, 2026-12-05)
+        // "Cora found the ruby in the Hall." (GEN-075, 2026-12-05)
         find.textContaining('${about.did} the ${about.name} '),
         findsOneWidget,
       );

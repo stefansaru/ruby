@@ -201,8 +201,9 @@ mixin EnGlossary on WordingBase {
   String termText(String id, Mode mode) =>
       (id == 'on' && mode == Mode.cat ? enOnCats : enGlossary[id]!.$2)
           .replaceAll('{V}', switch (mode) {
-            // Owner, 2026-12-02 ("the victim" until then; GEN-059).
-            Mode.detective => 'what was stolen',
+            // Owner, 2026-12-07 (problems 109 and 110); "what was stolen"
+            // from 2026-12-02, "the victim" until then (GEN-059).
+            Mode.detective => 'what was lost',
             // Owner, 2026-12-02 ("the mouse" until then); "or lost"
             // (owner, 2026-12-06 (review walkthrough): the kitten, the
             // wool, the bell are lost).

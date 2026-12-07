@@ -115,7 +115,9 @@ const Map<String, EsNoun> esObjects = <String, EsNoun>{
   'boat': EsNoun.f('barca'),
   // No name inside another (owner, 2026-12-04, problems 73 and 77: small
   // bookshelf / wide bookcase, rose bush / berry bush; GEN-069). Agent draft.
-  'bookcase': EsNoun.f('estantería ancha'),
+  // "Tall" since 2026-12-07 (owner, problem 112: the bookcase is drawn
+  // standing up, "Every language"); "wide" until then. Agent draft.
+  'bookcase': EsNoun.f('estantería alta'),
   'bunk': EsNoun.f('litera'),
   'bus': EsNoun.m('autobús'),
   'bush': EsNoun.m('arbusto de bayas'),
@@ -717,8 +719,9 @@ const Map<String, EsNoun> esOpenings = <String, EsNoun>{
 };
 
 /// What a case is about: its noun, the stem of what happened to it
-/// ("robad" + o/a) and what the one who shared its area did, as the
-/// verb alone ("se llevó", "encontró").
+/// ("perdid" + o/a) and what the one who shared its area did, as the
+/// verb alone ("encontró"; the detective's "robad" and "se llevó" until
+/// 2026-12-07, owner, problems 109 and 110).
 class EsFind {
   const EsFind(this.noun, this.stem, this.did, {this.animal = false});
   final EsNoun noun;
@@ -728,29 +731,29 @@ class EsFind {
   /// A mouse or a kitten: "encontró **al** ratón".
   final bool animal;
 
-  /// "robada", "perdido".
+  /// "perdida", "escondido".
   String get what => '$stem${noun.o}';
 
-  /// "se llevó la cartera", "encontró al ratón".
+  /// "encontró la cartera", "encontró al ratón".
   String get didIt =>
       '$did ${animal ? '${noun.al} ${noun.word}' : noun.withEl}';
 }
 
-/// The finds of the everyday stories (`NameKind.find`): ten stolen things
+/// The finds of the everyday stories (`NameKind.find`): ten lost things
 /// and ten finds of the cats (2026-12-02, GEN-059). DRAFT: the new nouns
 /// of 2026-12-02 are an agent's, no native speaker has read them (TODO
 /// 142).
 const Map<String, EsFind> esFinds = <String, EsFind>{
-  'ruby': EsFind(EsNoun.m('rubí'), 'robad', 'se llevó'),
-  'wallet': EsFind(EsNoun.f('cartera'), 'robad', 'se llevó'),
-  'necklace': EsFind(EsNoun.m('collar'), 'robad', 'se llevó'),
-  'crown': EsFind(EsNoun.f('corona'), 'robad', 'se llevó'),
-  'pocket_watch': EsFind(EsNoun.m('reloj de bolsillo'), 'robad', 'se llevó'),
-  'painting': EsFind(EsNoun.m('cuadro'), 'robad', 'se llevó'),
-  'gold_coin': EsFind(EsNoun.f('moneda de oro'), 'robad', 'se llevó'),
-  'diamond_ring': EsFind(EsNoun.m('anillo de diamantes'), 'robad', 'se llevó'),
-  'key': EsFind(EsNoun.f('llave'), 'robad', 'se llevó'),
-  'piggy_bank': EsFind(EsNoun.f('hucha'), 'robad', 'se llevó'),
+  'ruby': EsFind(EsNoun.m('rubí'), 'perdid', 'encontró'),
+  'wallet': EsFind(EsNoun.f('cartera'), 'perdid', 'encontró'),
+  'necklace': EsFind(EsNoun.m('collar'), 'perdid', 'encontró'),
+  'crown': EsFind(EsNoun.f('corona'), 'perdid', 'encontró'),
+  'pocket_watch': EsFind(EsNoun.m('reloj de bolsillo'), 'perdid', 'encontró'),
+  'painting': EsFind(EsNoun.m('cuadro'), 'perdid', 'encontró'),
+  'gold_coin': EsFind(EsNoun.f('moneda de oro'), 'perdid', 'encontró'),
+  'diamond_ring': EsFind(EsNoun.m('anillo de diamantes'), 'perdid', 'encontró'),
+  'key': EsFind(EsNoun.f('llave'), 'perdid', 'encontró'),
+  'piggy_bank': EsFind(EsNoun.f('hucha'), 'perdid', 'encontró'),
   'mouse': EsFind(EsNoun.m('ratón'), 'escondid', 'encontró', animal: true),
   'kitten': EsFind(EsNoun.m('gatito'), 'perdid', 'encontró', animal: true),
   'fish': EsFind(EsNoun.m('pescado'), 'escondid', 'encontró'),

@@ -1,5 +1,20 @@
 # Store Listing — draft
 
+**2026-12-07: the copy below is out of date and waits for the owner.** The owner ruled on
+2026-12-07 (problems 109 and 110; GEN-059, GEN-060) that nothing in the game is stolen:
+Detective mode says "lost" and "found", "This shifts the game perspective over on a more
+positive side." Store text is not changed without asking (CLAUDE.md), so the lines that
+still speak of a theft are proposed here, before and after, for the owner to approve:
+
+| Line | Before (draft 3) | Proposed |
+|---|---|---|
+| Headline | Someone took the ruby. Work out who. | Someone found the lost ruby. Work out who. |
+| Body | Whoever was alone with it in the same room is your thief. | Whoever was alone with it in the same room found it. |
+| Help | When only the stolen thing is left, a magnifying glass shows you where to look. | When only the lost thing is left, a magnifying glass shows you where to look. |
+| Three stories | Detectives and a stolen ruby, cats and a hidden mouse, ... | Detectives and a lost ruby, cats and a hidden mouse, ... |
+| Search phrases | find the thief | who found it |
+| App Store keywords | ...,whodunit,thief,ruby,... | ...,whodunit,lost,ruby,... |
+
 **Draft 3, 2026-12-02 (draft 2: 2026-12-01, draft 1: 2026-11-24). Not for publishing.**
 Draft 3 tells the story the owner ruled on 2026-12-02: no murder and no victim anywhere,
 a thing is stolen and the one person alone with it is the thief (GEN-059, GEN-060); the

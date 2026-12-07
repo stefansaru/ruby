@@ -72,15 +72,22 @@ class RoArea {
   ].join(' ');
 
   /// "în **bucătărie**", with [prep] written by [say] (a link or the
-  /// plain word).
-  String phrase(String Function(String prep) say) =>
-      '${say(prep)} ${between.isEmpty ? '' : '$between '}**$bold**${after.isEmpty ? '' : ' $after'}';
+  /// plain word) and the bold name by [mark] (a link to the area, owner,
+  /// 2026-12-07, problem 111), or as it is.
+  String phrase(
+    String Function(String prep) say, [
+    String Function(String name)? mark,
+  ]) =>
+      '${say(prep)} ${between.isEmpty ? '' : '$between '}'
+      '**${mark == null ? bold : mark(bold)}**'
+      '${after.isEmpty ? '' : ' $after'}';
 }
 
 /// What a case can be about: a noun, its genitive, the form after a
 /// preposition that takes no article ("pentru portofel", but "pentru
-/// ghemul de lână"), what happened to it ("furat"), agreed with it, and
-/// what the one who shares its area did ("a luat").
+/// ghemul de lână"), what happened to it ("pierdut"), agreed with it, and
+/// what the one who shares its area did ("a găsit"; the detective's
+/// "furat" and "a luat" until 2026-12-07, owner, problems 109 and 110).
 class RoThing {
   const RoThing(this.noun, this.gen, this.bare, this.what, this.did);
   final RoNoun noun;
@@ -111,9 +118,11 @@ const Map<String, RoNoun> roObjects = <String, RoNoun>{
   'corner counter': RoNoun('f', 'tejghea de colț', 'tejgheaua de colț'),
   // No name inside another (owner, 2026-12-04, problems 73 and 77: small
   // bookshelf / wide bookcase, rose bush / berry bush; GEN-069). The owner's own Romanian words.
-  // "bibliotecă lată": the owner's word (2026-12-06, review walkthrough), the
-  // overlap with the schools' Library "Bibliotecă" allowed (TODO 261).
-  'bookcase': RoNoun('f', 'bibliotecă lată', 'biblioteca lată'),
+  // "bibliotecă înaltă": the owner's word (2026-12-07, problem 112: the
+  // bookcase is drawn standing up; "bibliotecă lată" from 2026-12-06,
+  // review walkthrough), the overlap with the schools' Library
+  // "Bibliotecă" allowed (TODO 261).
+  'bookcase': RoNoun('f', 'bibliotecă înaltă', 'biblioteca înaltă'),
   'hedge': RoNoun('n', 'gard viu', 'gardul viu'),
   'corner sofa': RoNoun('n', 'colțar', 'colțarul'),
   'sofa': RoNoun('f', 'canapea', 'canapeaua'),
@@ -786,20 +795,20 @@ const Map<String, String> roPlaces = <String, String>{
 // What a case is about
 // ---------------------------------------------------------------------
 
-/// The everyday finds, by `Find.key`: ten stolen things and ten cat
+/// The everyday finds, by `Find.key`: ten lost things and ten cat
 /// finds (owner, 2026-12-02). The fourteen added that day are an agent
 /// draft no native speaker has read (TODO 142).
 const Map<String, RoThing> roFinds = <String, RoThing>{
-  'ruby': RoThing(RoNoun('n', 'rubin', 'rubinul'), 'rubinului', 'rubin', 'furat', 'a luat'),
-  'wallet': RoThing(RoNoun('n', 'portofel', 'portofelul'), 'portofelului', 'portofel', 'furat', 'a luat'),
-  'necklace': RoThing(RoNoun('n', 'colier', 'colierul'), 'colierului', 'colier', 'furat', 'a luat'),
-  'crown': RoThing(RoNoun('f', 'coroană', 'coroana'), 'coroanei', 'coroană', 'furată', 'a luat'),
-  'pocket_watch': RoThing(RoNoun('n', 'ceas de buzunar', 'ceasul de buzunar'), 'ceasului de buzunar', 'ceasul de buzunar', 'furat', 'a luat'),
-  'painting': RoThing(RoNoun('n', 'tablou', 'tabloul'), 'tabloului', 'tablou', 'furat', 'a luat'),
-  'gold_coin': RoThing(RoNoun('f', 'monedă de aur', 'moneda de aur'), 'monedei de aur', 'moneda de aur', 'furată', 'a luat'),
-  'diamond_ring': RoThing(RoNoun('n', 'inel cu diamant', 'inelul cu diamant'), 'inelului cu diamant', 'inelul cu diamant', 'furat', 'a luat'),
-  'key': RoThing(RoNoun('f', 'cheie', 'cheia'), 'cheii', 'cheie', 'furată', 'a luat'),
-  'piggy_bank': RoThing(RoNoun('f', 'pușculiță', 'pușculița'), 'pușculiței', 'pușculiță', 'furată', 'a luat'),
+  'ruby': RoThing(RoNoun('n', 'rubin', 'rubinul'), 'rubinului', 'rubin', 'pierdut', 'a găsit'),
+  'wallet': RoThing(RoNoun('n', 'portofel', 'portofelul'), 'portofelului', 'portofel', 'pierdut', 'a găsit'),
+  'necklace': RoThing(RoNoun('n', 'colier', 'colierul'), 'colierului', 'colier', 'pierdut', 'a găsit'),
+  'crown': RoThing(RoNoun('f', 'coroană', 'coroana'), 'coroanei', 'coroană', 'pierdută', 'a găsit'),
+  'pocket_watch': RoThing(RoNoun('n', 'ceas de buzunar', 'ceasul de buzunar'), 'ceasului de buzunar', 'ceasul de buzunar', 'pierdut', 'a găsit'),
+  'painting': RoThing(RoNoun('n', 'tablou', 'tabloul'), 'tabloului', 'tablou', 'pierdut', 'a găsit'),
+  'gold_coin': RoThing(RoNoun('f', 'monedă de aur', 'moneda de aur'), 'monedei de aur', 'moneda de aur', 'pierdută', 'a găsit'),
+  'diamond_ring': RoThing(RoNoun('n', 'inel cu diamant', 'inelul cu diamant'), 'inelului cu diamant', 'inelul cu diamant', 'pierdut', 'a găsit'),
+  'key': RoThing(RoNoun('f', 'cheie', 'cheia'), 'cheii', 'cheie', 'pierdută', 'a găsit'),
+  'piggy_bank': RoThing(RoNoun('f', 'pușculiță', 'pușculița'), 'pușculiței', 'pușculiță', 'pierdută', 'a găsit'),
   'mouse': RoThing(RoNoun('m', 'șoricel', 'șoricelul'), 'șoricelului', 'șoricel', 'ascuns', 'a găsit'),
   'kitten': RoThing(RoNoun('m', 'pisoi', 'pisoiul'), 'pisoiului', 'pisoi', 'pierdut', 'a găsit'),
   'fish': RoThing(RoNoun('m', 'pește', 'peștele'), 'peștelui', 'pește', 'ascuns', 'a găsit'),
@@ -923,7 +932,7 @@ mixin RoNames on WordingBase {
           'după „pentru”, „de”': t.bare,
           'cartonaș': capital(t.noun.sg),
           if (t.what.isNotEmpty) 'titlul cartonașului': '${capital(t.noun.def)} ${t.what}',
-          if (t.did.isNotEmpty) 'ce a făcut vinovatul': '${t.did} ${t.noun.def}',
+          if (t.did.isNotEmpty) 'ce a făcut cel care l-a găsit': '${t.did} ${t.noun.def}',
         };
       case NameKind.place:
         return <String, String>{'nume': roPlaces[key]!};

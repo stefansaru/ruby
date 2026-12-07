@@ -119,7 +119,7 @@ class GenConfig {
   /// title names (GEN-061). The find itself is the case's by its number
   /// (`findOf`); this only says it in the title. Null for a Christmas case
   /// (its title names [lost]) and for a Detective one, whose title names
-  /// the stolen thing its id gives (`detectiveFindOfId`, GEN-033).
+  /// the lost thing its id gives (`detectiveFindOfId`, GEN-033).
   final String? find;
 
   /// A case of Cats mode: only a Cats case names its find in [find]. It

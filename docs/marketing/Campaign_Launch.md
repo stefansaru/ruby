@@ -57,9 +57,11 @@ justify a cost per install.
 
 - We do not name competitors or the books in public copy.
 - We do not use the word "Murdoku" (RiskAnalysis.md R2).
-- We do not speak of a murder, a victim or a crime: a case is a theft, and the answer
-  is the thief (owner, 2026-12-02: "no murder keyword anywhere, this would help the
-  rating"). The game holds itself to the same list of words (GEN-060).
+- We do not speak of a murder, a victim or a crime (owner, 2026-12-02: "no murder
+  keyword anywhere, this would help the rating"), nor of a theft since 2026-12-07: a
+  thing is lost, and the answer is the one who found it (owner, problems 109 and 110:
+  "This shifts the game perspective over on a more positive side"). The game holds itself
+  to the same lists of words (GEN-060).
 - We do not say "hand-drawn" or "no AI": the art is generated from prompts and
   reviewed by the owner (RiskAnalysis.md R3).
 - We do not quote a case count until it is counted from the shipped build.

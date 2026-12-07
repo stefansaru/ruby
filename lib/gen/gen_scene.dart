@@ -165,7 +165,7 @@ String catTitle(String find, int index) =>
     findTitle(findTitleNoun(find), index);
 
 /// The title a case made from [cfg] gets (GEN-033): what is lost, the
-/// find of a Cats case, or the stolen thing of a Detective one, with the
+/// find of a Cats case, or the lost thing of a Detective one, with the
 /// adjective [GenConfig.titleIndex] of those that fit it.
 String titleOf(GenConfig cfg) {
   final lost = cfg.lost;
@@ -318,7 +318,7 @@ CaseDef _distinct(CaseDef c, Set<String> taken) {
   return c.copyWith(title: shortest);
 }
 
-/// The English name of the stolen thing of a Detective case with the id
+/// The English name of the lost thing of a Detective case with the id
 /// [id]: the find `findOf` gives it, by the id's last number (GEN-059).
 String detectiveFindOfId(String id) {
   final digits = RegExp(r'(\d+)$').firstMatch(id)?.group(1);

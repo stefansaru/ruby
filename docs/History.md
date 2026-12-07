@@ -3,6 +3,53 @@
 What is no longer true, and decisions that were reversed, newest first. The other
 docs describe the present; this one keeps the reasons from being lost.
 
+## 2026-12-07
+
+### 2026-12-07: German comes back
+
+- From 2026-12-01 until 2026-12-07 **German was not planned** ("German left the plan",
+  docs/features/Translation.md; the entry of 2026-12-01 below). The owner brought it back
+  on 2026-12-07 ("please translate to German and Italian"): an agent draft in
+  `lib/engine/lang/de/`, on the menu as the other drafts, read by ChatGPT only.
+
+### 2026-12-07, afternoon: area names plain bold in statements (problem 111)
+
+- From 2026-12-02 until the afternoon of 2026-12-07 the **name of an area in a statement
+  was plain bold**, a word that opened nothing ("He was in the **Barn**."): the map writes
+  the name on the area's wall, so it was thought to explain itself, and the word "area"
+  opened the card of an area. The solved line's area, the cats' climbing line ("Cats can
+  sit on every object except the clothes rack.") and water line ("Cats don't go in the
+  water.") linked nothing either. Since then each opens its card, the area's squares lit
+  (owner, problem 111, "Everywhere tappable"; docs/features/Glossary.md, "Links").
+
+### 2026-12-07: lost and found, not stolen; the tall bookcase (problems 109, 110, 112)
+
+- From 2026-12-02 until 2026-12-07 a **Detective case was a theft**: one of ten things
+  was stolen and the one person alone with it was the thief, who took it. The card read
+  "The stolen ruby. Exactly one person is in its area."; the solved line "Ben took the
+  ruby from the rug in the Hall." (Romanian "a luat rubinul în hol, de pe covor": a theft
+  took the thing "from" its object); How to play "What was stolen ... The one person in the
+  same area as it is the thief: they took it."; the rules sheet "The thief was the only
+  person in an area with the ruby."; the counting hint "Only one person took the ruby,
+  ..."; a lesson's `{culprit}` "the thief"; the glossary "what was stolen"; the books
+  "Stolen treasure logic puzzles", "Something was stolen. ... One of them took it.", "The
+  thief is". Each language said the same (fr "volé", "a pris", "le voleur"; es "robado",
+  "se llevó", "el ladrón"; pl "skradziony", "zabrał", "złodziej"; pt "roubado", "pegou" /
+  "levou", "o ladrão"; ro "furat", "a luat", "hoțul"). Since then the thing is lost and
+  the one with it found it, in every language (owner, problems 109 and 110: "This shifts
+  the game perspective over on a more positive side"; GEN-059, GEN-060).
+- Until 2026-12-07 the **title adjective "Stolen"** was a word of every language and the
+  first word of each Detective find's own list (`titleExtras`); sixteen titles of the
+  Normal and Very hard levels used it ("The Stolen Ruby in the Hall"). Since then it is
+  gone, and in each list a word that fits the thing took its place ("The Bright Ruby in
+  the Hall"; GEN-033).
+- From 2026-12-04 until 2026-12-07 the **bookcase was "wide"** in every language (en "wide
+  bookcase", ro "bibliotecă lată" from 2026-12-06, "dulap lat cu cărți" before; es
+  "estantería ancha", fr "bibliothèque large", pl "szeroka biblioteczka", pt "estante
+  larga"). It is drawn standing up, so since then its name says "tall": en "tall
+  bookcase", ro "bibliotecă înaltă", es "estantería alta", fr "bibliothèque haute", pl
+  "wysoka biblioteczka", pt "estante alta" (owner, problem 112: "Every language").
+
 ## 2026-12-04
 
 ### 2026-12-04 afternoon: the spotlight, the find in the lens, the way in (problems 71, 72, 75)

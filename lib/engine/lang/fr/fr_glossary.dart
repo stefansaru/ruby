@@ -242,8 +242,9 @@ mixin FrGlossary on WordingBase {
   String termText(String id, Mode mode) => frTypo(
     (id == 'on' && mode == Mode.cat ? frOnCats : frGlossary[id]?.$2 ?? id)
         .replaceAll('{V}', switch (mode) {
-          // "what was stolen" (2026-12-02, owner; GEN-059).
-          Mode.detective => 'ce qui a été volé',
+          // "what was lost" (owner, 2026-12-07, problems 109 and 110;
+          // "ce qui a été volé" from 2026-12-02, GEN-059).
+          Mode.detective => 'ce qui a été perdu',
           // "or lost": owner, 2026-12-06 (review walkthrough).
           Mode.cat => 'ce qui a été caché ou perdu',
           Mode.christmas => 'ce qui est perdu',

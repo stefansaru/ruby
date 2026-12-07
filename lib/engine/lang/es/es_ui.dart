@@ -59,7 +59,12 @@ mixin EsUi on WordingBase, EsNames, EsCommon {
       ('Nunca dos personas en una misma fila o columna.', 'person'),
       // ChatGPT + Gemini review, 2026-12-06: the cards' "ocupa su casilla".
       ('Nadie está sobre un mueble que ocupa toda su casilla.', 'person'),
-      ('El ladrón era la única persona en una zona con el rubí.', 'thing'),
+      // Owner, 2026-12-07 (problems 109 and 110; "El ladrón era la única
+      // persona en una zona con el rubí." until then). DRAFT, TODO 142.
+      (
+        'Quien encontró el rubí era la única persona en su zona.',
+        'thing',
+      ),
     ],
     Mode.cat => <(String, String)>[
       // owner, 2026-12-06 (review walkthrough): never two, as a grid may have an empty column.
@@ -199,6 +204,9 @@ mixin EsUi on WordingBase, EsNames, EsCommon {
   // water says (owner, 2026-12-05, problem 97, "Say the rule").
   @override
   String get catsWaterRule => 'Los gatos no entran en el agua.';
+  // The word the rule line links to the case's water (problem 111).
+  @override
+  String get catsWaterWord => 'agua';
   @override
   String get noticeMisfit =>
       'Todos están colocados, pero algo no encaja todavía.';
@@ -397,8 +405,9 @@ mixin EsUi on WordingBase, EsNames, EsCommon {
   ///
   /// - `{V}` "el rubí", `{V:de}` "del rubí" / "del ratón",
   ///   `{V:a}` "al rubí" / "al ratón", `{TheV}` "El rubí";
-  /// - `{culprit}` "el ladrón" (nobody in particular), `{culprit:es}`
-  ///   agreeing with the one it is in this lesson ("la ladrona");
+  /// - `{culprit}` "quien encontró el rubí" (nobody in particular),
+  ///   `{culprit:es}` agreeing with the one it is in this lesson ("la gata
+  ///   que encontró al ratón");
   /// - `{one}` and `{ones}` with the forms of [_one] and [_ones];
   /// - `{man}`, `{men}`, `{Men}`, `{women}`: "hombre", "hombres",
   ///   "Hombres", "mujeres"; for cats "gato macho", "gatos machos", "gatas"; at
@@ -448,10 +457,10 @@ mixin EsUi on WordingBase, EsNames, EsCommon {
             c.people[c.answerIn(solution)].gender == Gender.female;
         final found = findWords(find).didIt;
         return switch (cast) {
-          // "the thief" (owner, 2026-12-02; DRAFT, TODO 142).
-          EsCast.people => female ? 'la ladrona' : 'el ladrón',
+          // "the one who found the ruby" (owner, 2026-12-07, problems 109
+          // and 110; "el ladrón" from 2026-12-02). DRAFT, TODO 142.
           EsCast.cats => '${female ? 'la gata' : 'el gato'} que $found',
-          EsCast.christmas => 'quien $found',
+          EsCast.people || EsCast.christmas => 'quien $found',
         };
       case 'one':
         return _one(one, fem, form);

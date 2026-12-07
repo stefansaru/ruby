@@ -721,7 +721,9 @@ void main() {
       for (final word in <String>['murder', 'victim', 'suspect', 'mouse']) {
         expect(how, isNot(contains(word)));
       }
-      expect(howToPlay().join(), isNot(contains('lost')));
+      // The detective's thing is lost too since 2026-12-07 (owner,
+      // problems 109 and 110), but no friend finds it.
+      expect(howToPlay().join(), isNot(contains('friend')));
     });
   });
 }

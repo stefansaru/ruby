@@ -1,5 +1,5 @@
 /// Spanish: the titles and explanations of the glossary. `**` marks bold;
-/// `{V}` is the silent piece of the story ("lo que se robó", "el ratón",
+/// `{V}` is the silent piece of the story ("lo que se perdió", "el ratón",
 /// "lo que se ha perdido"), `{TheV}` the same at the start of a sentence, and
 /// `{un}` one of those who make statements ("una persona", "un gato", "un
 /// amigo"); all filled by [EsGlossary.termText].
@@ -234,8 +234,9 @@ mixin EsGlossary on WordingBase {
   String termText(String id, Mode mode) {
     if (id == 'on' && mode == Mode.cat) return esOnCats;
     final v = switch (mode) {
-      // "what was stolen" (owner, 2026-12-02; DRAFT, TODO 142).
-      Mode.detective => 'lo que se robó',
+      // "what was lost" (owner, 2026-12-07, problems 109 and 110; "lo que
+      // se robó" from 2026-12-02). DRAFT, TODO 142.
+      Mode.detective => 'lo que se perdió',
       // "or lost": owner, 2026-12-06 (review walkthrough).
       Mode.cat => 'lo que se escondió o se perdió',
       Mode.christmas => 'lo que se ha perdido',

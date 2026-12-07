@@ -21,7 +21,6 @@ const Map<String, String> plTitleAdjectives = <String, String>{
   'Wrong': 'niewłaściwy',
   'Spare': 'zapasowy',
   'Forgotten': 'zapomniany',
-  'Stolen': 'skradziony',
   'Secret': 'sekretny',
   'Old': 'stary',
   'Silent': 'milczący',
@@ -432,7 +431,7 @@ const Map<String, (String, G)> plTitleNouns = <String, (String, G)>{
   'Stocking': ('skarpeta', G.f),
   'Toy Train': ('ciuchcia', G.f),
   'Toy Drum': ('bębenek', G.m),
-  // What is stolen: a Detective title names it since 2026-12-03 ("The
+  // What is lost: a Detective title names it since 2026-12-03 ("The
   // Sparkling Ruby"; GEN-033; agent drafts, TODO 142). Key, Pocket
   // Watch and Painting are above.
   'Ruby': ('rubin', G.m),

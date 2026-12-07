@@ -39,7 +39,7 @@ void main() {
   });
 
   group('titles', () {
-    test('GEN-033 every title names the stolen thing with an adjective '
+    test('GEN-033 every title names the lost thing with an adjective '
         'that fits it and an area that is not its own, and no title comes '
         'twice in the Detective packs', () {
       // Owner, 2026-12-03 (problem46): "make sure they make sense to what
@@ -52,7 +52,7 @@ void main() {
           expect(titleFault(c), isNull, reason: c.id);
           final noun = findTitleNoun(findOf(c).name);
           expect(c.title, contains(' $noun in the '), reason: c.id);
-          // Never the area the stolen thing lies in: no answer given away.
+          // Never the area the lost thing lies in: no answer given away.
           final own = c.areas[c.cells[c.solution![c.silent]].area].name;
           expect(c.title, isNot(endsWith(' in the $own')), reason: c.id);
           // Nor a room of water ("in the Sea").
@@ -348,7 +348,7 @@ void main() {
             );
             final c = parseCase(text);
             expect(c.id, startsWith('random-${tier.name}-'));
-            // Named after its stolen thing, as a shipped case is; it may
+            // Named after its lost thing, as a shipped case is; it may
             // share a shipped case's title (GEN-033 as amended).
             expect(titleFault(c), isNull, reason: c.title);
           }

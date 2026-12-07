@@ -123,12 +123,20 @@ mixin RoCommon on WordingBase, RoNames {
     return placed(roAreas, key, c.setting) ?? RoArea(key, 'în', key);
   }
 
-  /// "în **bucătărie**", the preposition a link to the term "in".
-  String inArea(CaseDef c, int a) =>
-      areaOf(c, a).phrase((String p) => term('in', p));
+  /// "în **bucătărie**", the preposition a link to the term "in", the name
+  /// a link to the area (owner, 2026-12-07, problem 111: "Everywhere
+  /// tappable").
+  String inArea(CaseDef c, int a) => areaOf(c, a).phrase(
+    (String p) => term('in', p),
+    (String name) => areaMark(a, name),
+  );
 
-  /// "în **bucătărie**" with no link.
-  String inAreaPlain(CaseDef c, int a) => areaOf(c, a).phrase((String p) => p);
+  /// "în **bucătărie**" with no link on the preposition; the name links
+  /// its area.
+  String inAreaPlain(CaseDef c, int a) => areaOf(c, a).phrase(
+    (String p) => p,
+    (String name) => areaMark(a, name),
+  );
 
   /// True when [t], its "not"s taken off, is about seeing: a square then
   /// says "de aici se vede" (owner, 2026-12-06 (review walkthrough)).
@@ -545,7 +553,7 @@ mixin RoStatements on WordingBase, RoNames, RoCommon {
       if (climb.isNotEmpty) out.add(climb);
     }
     if (mode == Mode.cat && c.areas.any((AreaDef a) => a.closed)) {
-      out.add(catsWaterRule);
+      out.add(catsWaterLine(c));
     }
     // Who is kept out of which areas (GEN-071; owner, 2026-12-05), named
     // since problem 102; a rule that bars nothing here says nothing.
@@ -557,9 +565,12 @@ mixin RoStatements on WordingBase, RoNames, RoCommon {
   }
 
   /// "pe masă", "în cutia de carton": object [k] after its preposition
-  /// ([roInKinds]), bare when it stands alone ([theObject]).
+  /// ([roInKinds]), bare when it stands alone ([theObject]); the name
+  /// linked to its card (owner, 2026-12-07, problem 111: "Everywhere
+  /// tappable").
   String _onObject(CaseDef c, int k) =>
-      '${roInKinds.contains(c.kinds[k].name) ? 'în' : 'pe'} ${theObject(objectNoun(c, k))}';
+      '${roInKinds.contains(c.kinds[k].name) ? 'în' : 'pe'} '
+      '${objectMark(c.kinds[k], theObject(objectNoun(c, k)))}';
 
   /// The cats' climbing line of [c] (GEN-073 as amended on 2026-12-05;
   /// owner, problem 102, "List, or 'all but'", approved Romanian).
@@ -571,7 +582,7 @@ mixin RoStatements on WordingBase, RoNames, RoCommon {
     return switch (form) {
       ClimbForm.every => 'Pisicile pot sta pe orice obiect.',
       ClimbForm.except => 'Pisicile pot sta pe orice obiect, în afară de '
-          '${theObject(objectNoun(c, kinds.single))}.',
+          '${objectMark(c.kinds[kinds.single], theObject(objectNoun(c, kinds.single)))}.',
       ClimbForm.list => 'Pisicile pot sta și '
           '${joined(<String>[for (final k in kinds) _onObject(c, k)], 'și')}.',
     };
@@ -601,10 +612,16 @@ mixin RoStatements on WordingBase, RoNames, RoCommon {
   String barredRule(CaseDef c, Barred rule, Mode mode) {
     final line = barredLine(c, rule);
     if (line.isEmpty) return '';
-    final areas = <String>[for (final a in line.areas) _inAreaNamed(c, a)];
+    // Each area and object named is a link (owner, 2026-12-07, problem
+    // 111); the words read the same.
+    final areas = <String>[
+      for (final a in line.areas) areaIn(c, a, _inAreaNamed(c, a)),
+    ];
     // The objects it keeps them off, each with its own preposition: "pe
     // scaun", "în sanie" (problems 105 and 106).
-    final kinds = <String>[for (final k in line.kinds) _onKind(c, k)];
+    final kinds = <String>[
+      for (final k in line.kinds) objectIn(c, k, _onKind(c, k)),
+    ];
     final never = kinds.isEmpty ? '' : ', niciodată ${joined(kinds, 'sau')}';
     String say(String who, {required bool one}) {
       if (areas.isEmpty) {

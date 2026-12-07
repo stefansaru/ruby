@@ -1,0 +1,235 @@
+/// Italian: the titles and explanations of the glossary. `**` marks bold;
+/// `{V}` is the silent piece of the story ("ciò che è stato perso", "il
+/// topo"), and `{un}` one of those who make statements ("una persona", "un
+/// gatto", "un amico"); all filled by [ItGlossary.termText]. Agent draft of
+/// 2026-12-07 (TODO 142), with the ChatGPT review of the same day
+/// (`output/translation/ai/it_part3_chatgpt.md`).
+library;
+
+import '../../story.dart';
+import '../base.dart';
+
+const Map<String, (String title, String text)>
+itGlossary = <String, (String, String)>{
+  'rowcol': (
+    'Riga e colonna',
+    'Le colonne e le righe hanno dei **numeri**, scritti intorno alla '
+        "griglia: le colonne da sinistra, le righe dall'alto. Per indicare "
+        'una casella servono entrambi i numeri: **colonna 3, riga 2**. In '
+        "una riga non c'è mai più di {un}, e nemmeno in una colonna.",
+  ),
+  'in': (
+    'In (nel, nella)',
+    '**In** una zona vuol dire in una qualsiasi casella di quella zona. I '
+        'muri spessi mostrano dove finisce la zona. Il nome è scritto sul '
+        'muro.',
+  ),
+  'on': (
+    'Su (sul, sulla)',
+    '**Su** un oggetto vuol dire nella sua casella. Su alcuni oggetti si '
+        'può stare: una sedia, un letto, un tappeto. Altri, come un tavolo, '
+        'occupano la loro casella e lì non può stare nessuno.',
+  ),
+  'beside': (
+    'Accanto a',
+    '**Accanto a** un oggetto vuol dire in una casella subito sopra, sotto, '
+        "a sinistra o a destra dell'oggetto, nella stessa zona. Una casella "
+        "in diagonale non conta. Una casella dall'altra parte di un muro "
+        'nemmeno. Chi è **su** una delle caselle di un oggetto lungo è su '
+        "quell'oggetto, non accanto.",
+  ),
+  'sides': (
+    'Su esattamente N lati',
+    'Guarda le caselle subito sopra, sotto, a sinistra e a destra. Conta '
+        "solo quelle che hanno quell'oggetto e sono nella stessa zona. "
+        '**Esattamente 2 lati** vuol dire che si contano due caselle: né di '
+        'più né di meno.',
+  ),
+  'front': (
+    'Davanti a',
+    'Una porta o una finestra si trova su un lato di una casella. Chi è in '
+        'quella casella è **davanti a** quella porta o finestra. Se una porta '
+        "separa due zone, c'è una casella davanti alla porta da ciascuna "
+        'parte.',
+  ),
+  'edge': (
+    'Bordo',
+    'Il **bordo** è formato da tutte le caselle che hanno almeno un lato '
+        'sul contorno della griglia.',
+  ),
+  'corner': (
+    'Angolo della griglia',
+    'Un **angolo** della griglia ha il contorno sopra o sotto, e anche a '
+        'sinistra o a destra. Una griglia a cui manca un pezzo ha più di '
+        'quattro angoli.',
+  ),
+  'areacorner': (
+    'Angolo di una zona',
+    'Un **angolo** di una zona ha un muro sopra o sotto e un muro a sinistra '
+        'o a destra. Il contorno della griglia conta come muro.',
+  ),
+  'line': (
+    'In riga o in colonna',
+    "Un oggetto **nella riga** è in un'altra casella della stessa riga. I "
+        'muri e la distanza non contano. Per una colonna è lo stesso.',
+  ),
+  'see': (
+    'Vedere',
+    'Guarda in linea retta in alto, in basso, a sinistra e a destra. **Vedi** '
+        "il primo oggetto che c'è in ogni direzione. Ogni oggetto nasconde "
+        'quello che ha dietro. Un muro blocca la vista, a meno che lì ci sia '
+        'una porta o una finestra.',
+  ),
+  'above': (
+    'Più in alto o in basso',
+    '**In una riga più in alto** vuol dire in qualsiasi riga più in alto '
+        'nella griglia, in qualsiasi colonna. Non per forza nella riga '
+        'subito sopra. **Più in basso** funziona allo stesso modo.',
+  ),
+  'left': (
+    'Sinistra e destra',
+    '**In una colonna più a sinistra** vuol dire in qualsiasi colonna più a '
+        'sinistra, in qualsiasi riga. Non per forza nella colonna subito a '
+        'sinistra. **Più a destra** funziona allo stesso modo.',
+  ),
+  'both': (
+    'In alto e a destra',
+    'Le due cose insieme: una riga più in alto **e** una colonna più a '
+        'destra. Le due distanze possono essere qualsiasi, anche diverse: non '
+        'serve stare sulla stessa diagonale. Le altre tre coppie funzionano '
+        'allo stesso modo.',
+  ),
+  'exactly': (
+    'Distanza esatta',
+    '**Esattamente 2 righe più in alto** fissa la distanza in righe e lascia '
+        'libera la colonna. Con le colonne è il contrario.',
+  ),
+  'diagonal': (
+    'Diagonale',
+    'Due caselle sono sulla stessa **diagonale** se le separa lo stesso '
+        'numero di righe e di colonne.',
+  ),
+  'steps': (
+    'Passi',
+    'Per contare i **passi** tra due caselle, somma le righe di distanza e '
+        'le colonne di distanza. Due righe più in basso e una colonna più a '
+        'destra fanno 3 passi.',
+  ),
+  'samearea': (
+    'Stessa zona',
+    'Una **zona** è tutto ciò che sta dentro gli stessi muri spessi; il suo '
+        'nome è scritto lì. Essere nella **stessa zona** vuol dire essere '
+        'dentro gli stessi muri, anche lontani.',
+  ),
+  'alone': (
+    'Da solo, da sola',
+    "**Da solo** o **da sola** vuol dire che nella zona non c'è nessun "
+        'altro, nemmeno {V}.',
+  ),
+  'alonewith': (
+    'Da solo con',
+    '**Da solo con** o **da sola con** vuol dire che nella zona ci sono '
+        'solo chi parla e chi viene nominato.',
+  ),
+  'others': (
+    'Altri nella zona',
+    'Conta tutti gli altri che sono nella zona di chi parla. Conta anche '
+        '{V}, ma solo quando la dichiarazione conta tutti: non quando conta '
+        'solo {sessi} o un gruppo riconoscibile da quello che porta, per '
+        'esempio chi porta il cappello o chi non lo porta. **Esattamente 1 '
+        'altro** vuol dire uno: né di più né di meno.',
+  ),
+  'only': (
+    "L'unico, l'unica",
+    'È vero per chi parla e per **nessun altro**: nemmeno per {V}.',
+  ),
+  'area': (
+    'Zona',
+    'Una zona è una stanza o uno spazio della griglia delimitato da muri '
+        "spessi. Il suo nome è su un'etichetta. Chi sta dentro gli stessi "
+        'muri è nella stessa zona.',
+  ),
+  'grid': (
+    'Griglia',
+    "Tutto l'insieme delle caselle. Mai due {unos} nella stessa riga o "
+        'nella stessa colonna. Alcuni casi hanno due griglie, ognuna con le '
+        'sue righe e colonne.',
+  ),
+  'twogrids': (
+    'Due griglie',
+    'Alcuni casi hanno due griglie. Ognuna ha le sue righe e colonne, e '
+        "dentro ognuna non c'è mai più di {un} per riga o per colonna. "
+        'Nella **stessa griglia** vuol dire che tutti e due sono in una sola '
+        'griglia, non uno per griglia.',
+  ),
+  'position': (
+    'Stessa posizione',
+    "La **stessa posizione** in un'altra griglia: stesso numero di colonna, "
+        'stesso numero di riga.',
+  ),
+  'except': (
+    'Tutti tranne',
+    'È vero per tutti gli altri, anche per {V}, e **non** per chi parla.',
+  ),
+  'general': (
+    'Dichiarazione generale',
+    'Una dichiarazione generale parla di tutti. Non la dice nessuno ed è '
+        'sempre vera. Quando conta tutti, conta anche {V}.',
+  ),
+  'notouch': (
+    'Mai adiacenti',
+    'Una regola che hanno alcuni casi: nessuno è in una casella adiacente a '
+        'quella di un altro, **nemmeno in diagonale**.',
+  ),
+  'liar': (
+    'Una bugia',
+    'Una regola che hanno alcuni casi: esattamente **una** dichiarazione è '
+        'falsa e tutte le altre sono vere. Le dichiarazioni generali sono '
+        'sempre vere.',
+  ),
+};
+
+/// "On" told of the cats (owner, 2026-12-04, "Approve all"; GEN-070); the
+/// tree named, "su un albero" (ChatGPT review, 2026-12-07).
+const String itOnCats =
+    '**Su** un oggetto vuol dire nella sua casella. Un gatto può stare su '
+    'molti oggetti: una sedia, uno scaffale, un albero. Stare **su** un '
+    'albero, **in** una scatola o **in** un cestino conta come stare su '
+    "quell'oggetto. Altri oggetti, come un camino, occupano la loro casella "
+    "e lì non può stare nessun gatto. I gatti non entrano nell'acqua.";
+
+mixin ItGlossary on WordingBase {
+  @override
+  String termTitle(String id) => itGlossary[id]!.$1;
+
+  @override
+  String termText(String id, Mode mode) {
+    if (id == 'on' && mode == Mode.cat) return itOnCats;
+    final v = switch (mode) {
+      // "what was lost" (owner, 2026-12-07, problems 109 and 110).
+      Mode.detective => 'ciò che è stato perso',
+      // "or lost": owner, 2026-12-06 (review walkthrough).
+      Mode.cat => 'ciò che è nascosto o perso',
+      Mode.christmas => 'ciò che è stato perso',
+    };
+    final un = switch (mode) {
+      Mode.detective => 'una persona',
+      Mode.cat => 'un gatto',
+      Mode.christmas => 'un amico',
+    };
+    return itGlossary[id]!.$2
+        .replaceAll('{V}', v)
+        .replaceAll('{TheV}', capital(v))
+        .replaceAll('{un}', un)
+        .replaceAll('{sessi}', switch (mode) {
+          Mode.detective => 'gli uomini, solo le donne',
+          Mode.cat => 'i gatti maschi, solo le gatte',
+          Mode.christmas => 'i ragazzi, solo le ragazze',
+        })
+        .replaceAll('{unos}', switch (mode) {
+          Mode.detective => 'persone',
+          Mode.cat => 'gatti',
+          Mode.christmas => 'amici',
+        });
+  }
+}

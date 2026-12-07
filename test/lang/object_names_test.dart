@@ -67,6 +67,24 @@ Set<String> alikePairs(Wording w, List<SettingDef> places) {
 /// names change (the test then says so) or when the owner rules it is no
 /// confusion; a new pair fails the test.
 const Map<String, Set<String>> waitingForTheOwner = <String, Set<String>>{
+  // Italian (2026-12-07, agent draft, TODO 142): the same one-thing-in-two-
+  // sizes pairs as every language, nothing else.
+  'it': <String>{
+    'bench / corner bench',
+    'bench / long bench',
+    'cat tree / tree',
+    'corner counter / counter',
+    'corner desk / desk',
+    'corner sofa / sofa',
+    'dining table / table',
+    'driver seat / seat',
+    'fallen tree / tree',
+    'long rug / rug',
+    'long sofa / sofa',
+    'long table / table',
+    'seat / seat pair table',
+    'table / work table',
+  },
   'en-GB': <String>{
     'apple tree / tree',
     'bar counter / counter',
@@ -120,6 +138,17 @@ const Map<String, Set<String>> waitingForTheOwner = <String, Set<String>>{
     'seat / seat pair table',
     'seat pair table / table',
     'table / work table',
+  },
+  // German (agent draft, 2026-12-07): the size and shape pairs every
+  // language has; German joins most others into one word ("Ecksofa",
+  // "Esstisch", "Läufer"), so they are not alike.
+  'de': <String>{
+    'bench / long bench',
+    'fallen tree / tree',
+    'long sofa / sofa',
+    'long table / table',
+    'seat / seat pair table',
+    'seat pair table / table',
   },
   'fr': <String>{
     'bar counter / counter',

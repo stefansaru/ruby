@@ -168,7 +168,7 @@ later place, when nothing told in between rests on what it showed the first time
 - a group names its people and lines: "**Ben**, **Cora** and the **wallet** fill
   **rows 4, 5 and 6**, so nobody else can be there." (the owner's simpler sentence of
   2026-12-02);
-- the find's rule says "its area" ("Only one person took the ruby, so its area holds the
+- the find's rule says "its area" ("Only one person found the ruby, so its area holds the
   ruby and exactly one person."; "the victim's area" until 2026-12-02), not "that area",
   which pointed at nothing when the area was not yet one the grid could light;
 - the areas of "more were in the Bridge than in the Cabin", of the false

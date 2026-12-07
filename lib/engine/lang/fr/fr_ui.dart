@@ -107,8 +107,11 @@ mixin FrUi on WordingBase, FrCommon {
         'person',
       ),
       ('Personne ne se tient sur un meuble qui remplit une case.', 'person'),
+      // Owner, 2026-12-07 (problems 109 and 110; « Le voleur était la
+      // seule personne dans une zone avec le rubis. » until then). Draft,
+      // TODO 142.
       (
-        'Le voleur était la seule personne dans une zone avec le rubis.',
+        'La personne qui a trouvé le rubis était la seule dans sa zone.',
         'thing',
       ),
     ],
@@ -258,6 +261,9 @@ mixin FrUi on WordingBase, FrCommon {
   // water says (owner, 2026-12-05, problem 97, "Say the rule").
   @override
   String get catsWaterRule => frTypo("Les chats ne vont pas dans l'eau.");
+  // The word the rule line links to the case's water (problem 111).
+  @override
+  String get catsWaterWord => 'eau';
   @override
   String get noticeMisfit =>
       'Tout le monde est placé, mais quelque chose ne va pas encore.';
@@ -495,9 +501,10 @@ mixin FrUi on WordingBase, FrCommon {
   /// ("du rubis", "du cadeau"), "a" ("au rubis", "au cadeau"), "e" (the
   /// ending of an adjective that agrees), "il", "Il", "le" ("les" for a
   /// plural noun). `{culprit}` is said of nobody in particular; `{culprit:C}` of
-  /// person C, and agrees ("la voleuse", "celle qui a trouvé l'étoile").
-  /// The detective's words since 2026-12-02 (a thief, GEN-059); a draft
-  /// no native speaker has read (TODO 142).
+  /// person C, and agrees ("celle qui a trouvé le rubis", "celle qui a
+  /// trouvé l'étoile"). The detective's words since 2026-12-07 (owner,
+  /// problems 109 and 110; a thief from 2026-12-02, GEN-059); a draft no
+  /// native speaker has read (TODO 142).
   @override
   String? lessonWord(String key, String? form, CaseDef c, Mode mode) {
     final word = _lessonWord(key, form, c, mode);
@@ -545,8 +552,8 @@ mixin FrUi on WordingBase, FrCommon {
         if (form != null && person == null) return null;
         final fem = person?.gender == Gender.female;
         final f = findEntry(find);
-        // "le voleur" since 2026-12-02 (owner: the thief).
-        if (!cat && !christmas) return fem ? 'la voleuse' : 'le voleur';
+        // "celui qui a trouvé le rubis" since 2026-12-07 (owner, problems
+        // 109 and 110; "le voleur" from 2026-12-02).
         if (cat) return 'le chat qui ${f.did} ${f.noun.theWord}';
         return '${fem ? 'celle' : 'celui'} qui ${f.did} ${f.noun.theWord}';
       case 'one':

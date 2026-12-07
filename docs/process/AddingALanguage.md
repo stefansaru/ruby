@@ -144,7 +144,7 @@ The same holds for English: if an English sentence is wrong or awkward, list it.
 ## What you are translating
 
 A cosy logic puzzle. People stand on a grid, one per row and column; each says where
-they were; exactly one shared an area with the stolen thing (the thief; the victim until 2026-12-02). The same cases are told as cats
+they were; exactly one shared an area with the lost thing and found it (nothing is stolen since 2026-12-07; the victim until 2026-12-02). The same cases are told as cats
 and a mouse, and at Christmas as a fixed cast looking for something lost. Read
 `docs/GameRules.md` sections 1 to 4 before writing a word: **every word of a statement
 has one exact meaning**, and your sentence must say that meaning and no other.
@@ -188,7 +188,7 @@ square, row, column, grid, area, object; in (an area), on (an object), beside, i
 of, on exactly N sides, edge, corner (of the grid, of an area), in the row / in the
 column, see; above, below, left, right; exactly, diagonal, step; same area, alone,
 alone with, other(s), the only one, everyone except, more; statement, hint, case, rule;
-thief, what was stolen, hidden or lost; person/people, man, woman; cat(s), male, female; friend(s), boy,
+the one who found it, what was lost or hidden (never a theft word: GEN-060); person/people, man, woman; cat(s), male, female; friend(s), boy,
 girl.
 
 ### 1. Names (`xx_names.dart`)
@@ -257,8 +257,12 @@ What to get right:
 
 - **Marks.** `**` round the key words, as English has them. Round the words of a
   glossary term, `term('beside', '...')`; round an object's name,
-  `objectMark(kind, '...')`. End with `finish(...)`. Which terms a statement must link is
-  `termsOfClue(clue)` (`lib/engine/glossary.dart`); a test compares.
+  `objectMark(kind, '...')`; round an area's name, inside its bold, `areaMark(a, '...')`
+  (since 2026-12-07, problem 111). End with `finish(...)`. Which terms a statement must
+  link is `termsOfClue(clue)`, which areas `areasOfClue(clue)`
+  (`lib/engine/glossary.dart`); a test compares. The cats' climbing line links its
+  objects too, and `catsWaterWord` names the word of `catsWaterRule` that the water line
+  links to the case's water.
 - **The speaker's gender**: the past participle, "alone" (seul/seule, sam/sama), the
   pronoun.
 - **The thing in the silent place.** When the case is about a wallet or a star and not
@@ -283,11 +287,11 @@ What to get right:
 ### 3. The lines of a case and the hints (`xx_story.dart`)
 
 `silentLine` (`victimLine` until 2026-12-02), `solvedLine` and `pieceTitle` for each of
-the thirty things a case can be about (2026-12-03): the ten stolen things (ruby, wallet,
+the thirty things a case can be about (2026-12-03): the ten lost things of the detective (ruby, wallet,
 necklace, crown, pocket watch, painting, gold coin, diamond ring, key, piggy bank); the ten
 cat finds (mouse, kitten, fish, ball of wool, toy bird, collar bell, feather toy, cat treat
 bag, sardine tin, sock); the ten lost things (the toy drum among them, no reindeer).
-English says "stolen/took", "hidden/found", "lost/found" per
+English says "lost/found" or "hidden/found" per
 find (`Find.what` and `Find.did` in `lib/engine/story.dart`, which are English words);
 your table needs the same per `Find.key`, agreed in gender.
 

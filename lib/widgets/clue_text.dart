@@ -7,9 +7,14 @@ import '../theme/faces.dart';
 /// A sentence from the engine's wording, with `**key words**` drawn bold:
 /// in the bold face ([boldOf]), not with a bold weight (APP-UX-009).
 ///
-/// With [spans] and [onTerm] the words that belong to a glossary term are
-/// links: they look like the other key words (bold, no underline, no blue;
-/// owner, 2026-11-26) and a tap on one calls [onTerm] with the term's id.
+/// With [spans] and [onTerm] the words that belong to a glossary term, an
+/// object or an area are links: bold like the other key words, no
+/// underline, no blue (owner, 2026-11-26), on a soft square shade of the
+/// colour beneath, [linkShade] (owner, 2026-12-07, problem 111: "a simple
+/// highlight background behind the clickable keywords"; "Same color, only
+/// slightly darker"; "~12% darker, square"); a tap on one calls [onTerm]
+/// with its id. Bold words that lead nowhere, or every word while [onTerm]
+/// is null (a lesson's walkthrough), have no shade. APP-UX-004.
 class ClueText extends StatefulWidget {
   const ClueText(this.text, {this.style, this.onTerm, super.key})
     : spans = null;
@@ -21,6 +26,14 @@ class ClueText extends StatefulWidget {
     this.style,
     super.key,
   }) : text = '';
+
+  /// The shade behind a tappable word: black at 12%, which makes whatever
+  /// the text lies on (a card, a note, the paper of any mode) 12% darker
+  /// and keeps its hue, so one value serves every panel (owner,
+  /// 2026-12-07, problem 111). Painted as the words' background: square,
+  /// as high as the line's glyphs, wrapping with them, the line's height
+  /// unchanged.
+  static const Color linkShade = Color(0x1F000000);
 
   final String text;
   final List<ClueSpan>? spans;
@@ -76,7 +89,13 @@ class _ClueTextState extends State<ClueText> {
           for (final span in spans)
             TextSpan(
               text: span.text,
-              style: span.bold ? bold : null,
+              style: span.term != null && onTerm != null
+                  ? (span.bold ? bold : const TextStyle()).copyWith(
+                      background: Paint()..color = ClueText.linkShade,
+                    )
+                  : span.bold
+                  ? bold
+                  : null,
               recognizer: span.term == null || onTerm == null
                   ? null
                   : (() {

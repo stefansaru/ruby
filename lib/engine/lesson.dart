@@ -330,9 +330,10 @@ final RegExp _placeholder = RegExp(r'\{([A-Za-z]+)(?::([A-Za-z0-9_:]+))?\}');
 /// its own text for it, then the placeholders are filled. `{A}` is the
 /// name of the first suspect, `{B}` of the second; `{V}` is "the ruby",
 /// "the mouse" or "the star" (`{TheV}` at the start of a sentence);
-/// `{culprit}` is who the case is looking for ("the thief", "the cat that
-/// found the mouse"; the key keeps its name, its words changed on
-/// 2026-12-02, GEN-059); `{one}`, `{ones}` and
+/// `{culprit}` is who the case is looking for ("the one who found the
+/// ruby", "the cat that found the mouse"; the key keeps its name, its
+/// words changed on 2026-12-02, GEN-059, and on 2026-12-07); `{one}`,
+/// `{ones}` and
 /// `{Ones}` are "person", "people" and "People", or cats. A language whose
 /// words change with their place in the sentence asks for a form:
 /// `{V:acc}`, `{A:gen}`; what the forms are called is that language's own

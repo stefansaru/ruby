@@ -5,7 +5,7 @@
 **NORM Sources:** (derived; no normative register exists yet)
 
 ## Requirement
-A case opens with a title and one or two lines that set the scene, and ends with a line naming the thief (or the finder), the find and the area (the murderer and the victim until 2026-12-02, GEN-059). The tone is cosy and bloodless.
+A case opens with a title and one or two lines that set the scene, and ends with a line naming who found the find, the find and the area (the thief until 2026-12-07, the murderer and the victim until 2026-12-02; GEN-059). The tone is cosy and bloodless.
 
 ## Why
 A fan of the market leader asks for case intros. A sentence is enough to make a grid a whodunit.
@@ -16,7 +16,7 @@ A fan of the market leader asks for case intros. A sentence is enough to make a 
 - [ ] No text describes violence
 
 ## Implementation
-Every case has a title from its setting (GEN-033), said through the wording. The solved card says who took the stolen thing (or which cat found the hidden thing, or who found the lost thing) and where (`describeSolved` in `lib/engine/wording.dart`, shown by `lib/screens/case_screen.dart`). There are no opening lines that set the scene. Status corrected by the architecture audit of 2026-12-01.
+Every case has a title from its setting (GEN-033), said through the wording. The solved card says who found the lost thing (or which cat found the hidden thing) and where (`describeSolved` in `lib/engine/wording.dart`, shown by `lib/screens/case_screen.dart`). There are no opening lines that set the scene. Status corrected by the architecture audit of 2026-12-01.
 
 ## Related Tests
 None yet.

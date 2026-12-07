@@ -1,0 +1,507 @@
+/// Italian: every word of the screens that is not about one case, and the
+/// words a lesson's placeholders stand for. The player is addressed as
+/// "tu" ("Tocca la sedia", "Riprova"). Agent draft of 2026-12-07 (TODO
+/// 142).
+library;
+
+import '../../model.dart';
+import '../../objects.dart';
+import '../../story.dart';
+import '../../tier.dart';
+import '../base.dart';
+import '../words.dart';
+import 'it_lessons.dart';
+import 'it_names.dart';
+import 'it_statements.dart';
+
+mixin ItUi on WordingBase, ItNames, ItCommon {
+  /// A working title, and a name: it stays as it is ("Ruby Detective
+  /// Sudoku" since 2026-12-02, owner).
+  @override
+  String get appTitle => 'Ruby Detective Sudoku';
+
+  @override
+  String get christmasTitleBar => 'Casi di Natale';
+
+  @override
+  String get lessonsLabel => 'Tutorial';
+
+  @override
+  String tierLabel(Tier tier) => switch (tier) {
+    Tier.tutorial => 'Molto facile',
+    Tier.easy => 'Facile',
+    Tier.normal => 'Normale',
+    Tier.hard => 'Difficile',
+    Tier.expert => 'Esperto',
+    Tier.huge => 'Durissimo',
+  };
+
+  @override
+  String modeLabel(Mode mode) => switch (mode) {
+    // The three doors of the main page (owner, 2026-12-02).
+    Mode.detective => 'Detective',
+    Mode.cat => 'Gatti',
+    Mode.christmas => 'Natale',
+  };
+
+  /// The menu's rules entries and their cards (APP-UX-028).
+  @override
+  String rulesMenuLabel(Mode mode) => switch (mode) {
+    Mode.detective => 'Regole del detective',
+    Mode.cat => 'Regole dei gatti',
+    Mode.christmas => 'Regole di Natale',
+  };
+
+  @override
+  List<(String, String)> modeRules(Mode mode) => switch (mode) {
+    Mode.detective => <(String, String)>[
+      // owner, 2026-12-06: never two, as a grid may have an empty column.
+      ('Mai due persone nella stessa riga o colonna.', 'person'),
+      ('Nessuno può stare su un mobile che occupa tutta la casella.', 'person'),
+      // Owner, 2026-12-07 (problems 109 and 110): found, never taken.
+      (
+        "Chi ha trovato il rubino era l'unica persona nella zona del rubino.",
+        'thing',
+      ),
+    ],
+    Mode.cat => <(String, String)>[
+      ('Mai due gatti nella stessa riga o colonna.', 'cat'),
+      (catsClimbRule(), 'cat'),
+      (catsWaterRule, 'cat'),
+      (
+        "Il gatto che era da solo con il topo in una zona l'ha trovato.",
+        'mouse',
+      ),
+    ],
+    Mode.christmas => <(String, String)>[
+      ('Mai due amici nella stessa riga o colonna.', 'friend'),
+      ('Le renne non entrano in case, negozi, sale o veicoli.', 'reindeer'),
+      ('Frosty non entra mai in un edificio né in un veicolo.', 'frosty'),
+      (
+        "L'amico che era da solo con la cosa persa in una zona l'ha "
+            'trovata.',
+        'thing',
+      ),
+    ],
+  };
+
+  /// The lines of an object's card in one story (GEN-078).
+  @override
+  String objectUse(ObjectUse use, Mode mode, String object) {
+    final who = mode == Mode.christmas ? 'Gli amici' : 'Le persone';
+    return switch (use) {
+      ObjectUse.inside1 => '$who possono salirci.',
+      ObjectUse.inside2 => '$who possono sedersi davanti o dietro.',
+      ObjectUse.inside3 => '$who possono sedersi davanti, in mezzo o dietro.',
+      ObjectUse.tractorSeat => '$who possono sedersi solo sul sedile dietro.',
+      ObjectUse.standOn => '$who possono salirci sopra.',
+      ObjectUse.nobody => 'Nessuno può stare qui.',
+      ObjectUse.catsOnTop => 'I gatti possono sedersi sopra.',
+      ObjectUse.catsOn => 'I gatti possono salirci sopra.',
+      ObjectUse.noCat => 'Nessun gatto può stare qui.',
+      ObjectUse.reindeerFrosty => 'Le renne e Frosty non possono stare qui.',
+    };
+  }
+
+  /// The owner's English of 2026-12-05 (GEN-073).
+  @override
+  String catsClimbRule() =>
+      'I gatti possono stare anche su tavoli, scaffali e altri mobili.';
+
+  @override
+  String packLine(String place, String size, int people, Mode mode) {
+    // [people] counts the silent piece too, and it is neither a cat nor
+    // a friend: those lists say one fewer.
+    final n = people - 1;
+    final who = switch (mode) {
+      Mode.detective => n == 1 ? 'persona' : 'persone',
+      Mode.cat => n == 1 ? 'gatto' : 'gatti',
+      Mode.christmas => n == 1 ? 'amico' : 'amici',
+    };
+    return '${name(NameKind.place, place)}  ·  $size  ·  $n $who';
+  }
+
+  @override
+  String get solvedMark => 'Risolto';
+
+  @override
+  String get menuLabel => 'Menu';
+  @override
+  String get headsLabel => 'Volti';
+  @override
+  String get lettersLabel => 'Lettere';
+  @override
+  String get languageLabel => 'Lingua';
+  @override
+  String get gridNumbersLabel => 'Numeri ai bordi';
+  @override
+  String get soundLabel => 'Suoni';
+  @override
+  String get vibrationLabel => 'Vibrazione';
+  @override
+  String get licensesLabel => 'Licenze';
+
+  /// The About card and the licences page (APP-UX-023, APP-UX-024).
+  @override
+  String get aboutLabel => 'Informazioni';
+  @override
+  String aboutVersion(String version, String build) =>
+      'Versione $version (build $build)';
+  @override
+  String get aboutStudio =>
+      'Jini Solutions è un piccolo studio indipendente che sviluppa app a '
+      'Bucarest, in Romania.';
+  @override
+  String get licencesThanks =>
+      'Questo gioco usa software open source. Grazie a tutte le persone che '
+      'lo sviluppano e lo tengono aggiornato.';
+  @override
+  String get licencesSearchHint => 'Cerca nelle licenze';
+  @override
+  String get licencesTitleTick => 'Titolo';
+  @override
+  String get licencesContentTick => 'Contenuto';
+  @override
+  String get licencesCaseTick => 'Distingui maiuscole';
+  @override
+  String get licencesNothing => 'Nessun risultato.';
+  @override
+  String caseLine(int? number, Tier tier) =>
+      number == null ? tierLabel(tier) : 'Caso $number · ${tierLabel(tier)}';
+
+  @override
+  String get randomLabel => 'Crea un caso casuale';
+  @override
+  String get randomMaking => 'Creo un caso…';
+  @override
+  String get randomMakingLong => 'Creo un caso… può volerci qualche minuto';
+  @override
+  String get randomCancel => 'Annulla';
+  @override
+  String get randomAnother => 'Crea un altro caso';
+
+  @override
+  String get noticeBlocked => 'Lì non può stare nessuno.';
+  // A tap on a blocked square of a Cats case (owner, 2026-12-05, problem
+  // 97).
+  @override
+  String get noticeNoCat => 'Lì non può stare nessun gatto.';
+  // The water rule of a Cats case (GEN-070), also what a tap on the water
+  // says (owner, 2026-12-05, problem 97, "Say the rule").
+  @override
+  String get catsWaterRule => "I gatti non entrano nell'acqua.";
+  // The word the rule line links to the case's water (problem 111).
+  @override
+  String get catsWaterWord => 'acqua';
+  @override
+  String get noticeMisfit => 'Sono tutti sulla griglia, ma qualcosa non torna.';
+  @override
+  String get noticeSolved => 'Questo caso è risolto.';
+  @override
+  String get noticeNoRandomCase =>
+      'Non sono riuscito a creare un caso. Riprova.';
+
+  @override
+  String get hintButton => 'Indizio';
+  @override
+  String get restartButton => 'Ricomincia';
+  @override
+  String get undoButton => 'Annulla mossa';
+  @override
+  String get xModeButton => 'Modalità X';
+  @override
+  String get closeButton => 'Chiudi';
+  @override
+  String get zoomResetButton => 'Mostra tutta la griglia';
+  @override
+  String get moreButton => 'Una dichiarazione in più';
+  @override
+  String get fitsMark => 'Corrisponde';
+  @override
+  String get doesNotFitMark => 'Non corrisponde';
+  @override
+  String get caseSolved => 'Caso risolto';
+  @override
+  String get nextCase => 'Caso successivo';
+  @override
+  String get nextLesson => 'Lezione successiva';
+  @override
+  String get backToList => "Torna all'elenco";
+
+  @override
+  String get walkStart => 'Inizia il tutorial';
+  @override
+  String get walkResume => 'Continua il tutorial';
+  @override
+  String get lastLessonLine => "Era l'ultima lezione.";
+  @override
+  String get backToCases => 'Torna ai casi';
+  @override
+  String get replayLesson => 'Rifai la lezione';
+  @override
+  String get walkNext => 'Avanti';
+  @override
+  String get walkDone => 'Fatto';
+  @override
+  String get walkYourMove => 'Tocca a te';
+  @override
+  String get lessonLeaveAsk => 'Uscire dalla lezione? La ricomincerai da capo.';
+  @override
+  String get lessonLeave => 'Esci';
+  @override
+  String get lessonStay => 'Resta';
+
+  @override
+  String get glossaryLabel => 'Glossario';
+  @override
+  String get objectsHeading => 'Oggetti';
+
+  /// The card of an object one can be on: "Qualcuno può starci sopra.";
+  /// the cats' card "Un gatto può starci sopra." ("dentro" for the kinds a
+  /// cat is in, [itInKinds]; owner, 2026-12-04, "Approve all").
+  @override
+  String objectSits(String object, {Mode mode = Mode.detective}) {
+    final who = mode == Mode.cat ? 'Un gatto' : 'Qualcuno';
+    // A cat in a tree is among its branches (ChatGPT review, 2026-12-07).
+    if (mode == Mode.cat && (object == 'tree' || object == 'apple tree')) {
+      return 'Un gatto può stare tra i rami.';
+    }
+    final where = mode == Mode.cat && itInKinds.contains(object)
+        ? 'dentro'
+        : 'sopra';
+    return '$who può starci $where.';
+  }
+
+  @override
+  String objectBlocks(
+    String object, {
+    int squares = 1,
+    int? most,
+    Mode mode = Mode.detective,
+  }) {
+    // One sentence, the size in it (owner, 2026-12-04, problem 76).
+    final fills = most != null && most != squares
+        ? 'tutte le sue caselle ($squares o $most)'
+        : switch (squares) {
+            1 => 'la sua casella',
+            2 => 'entrambe le sue caselle',
+            _ => 'tutte e $squares le sue caselle',
+          };
+    final nobody = mode == Mode.cat
+        ? 'nessun gatto può starci'
+        : 'nessuno può starci';
+    return '${itObjects[object]?.plural ?? false ? 'Occupano' : 'Occupa'} '
+        '$fills: $nobody.';
+  }
+
+  /// The second sentence names the object ("è sul tappeto, non accanto al
+  /// tappeto"): a pronoun alone would be taken for one of the squares.
+  @override
+  String objectCovers(
+    String object,
+    int squares, {
+    int? most,
+    bool sit = true,
+    Mode mode = Mode.detective,
+  }) {
+    final many = most == null || most == squares
+        ? '$squares'
+        : '$squares o $most';
+    final n = itObjects[object];
+    final covers = n != null && n.plural ? 'Occupano' : 'Occupa';
+    // People are in a vehicle, not on it: its card says only its size
+    // (GEN-078; the lines of `objectUseLines` say where they sit).
+    if (!sit ||
+        n == null ||
+        (mode != Mode.cat && vehicleKinds.contains(object))) {
+      return '$covers $many caselle.';
+    }
+    final on = n.withPre(
+      mode == Mode.cat && itInKinds.contains(object) ? 'in' : 'su',
+    );
+    // "accanto» all'altra casella del divano": the object's other square
+    // named, as the owner's English of 2026-12-01 says it (ChatGPT review,
+    // 2026-12-07).
+    final one = squares == 2 && (most == null || most == 2);
+    final other = one
+        ? "all'altra casella ${n.withPre('di')}"
+        : 'alle altre caselle ${n.withPre('di')}';
+    if (mode == Mode.cat) {
+      // The owner's cat wording (2026-12-04, "Approve all").
+      return '$covers $many caselle. Un gatto su una di queste caselle è '
+          '«$on», non «accanto» $other.';
+    }
+    return '$covers $many caselle. Chi è su una di queste caselle è «$on», '
+        'non «accanto» $other.';
+  }
+
+  /// What is the same word in Italian and in English, on purpose.
+  @override
+  Set<String> get sameAsEnglish => const <String>{
+    // The game's name is English in every language (owner, 2026-12-02).
+    'Ruby Detective Sudoku',
+    'Tutorial',
+    'Detective',
+    'Menu',
+    // Names that are the same word in both languages.
+    'Bar', 'Pub', 'Suite', 'Chalet', 'Garage', 'Ghat', 'Paddock',
+    'Reception', 'cactus', 'server', 'pallet', 'Solarium',
+  };
+
+  // ---- lessons ------------------------------------------------------
+
+  @override
+  String lessonString(String english, [String? lessonId]) =>
+      lessonEntry(itLessons, english, lessonId) ?? english;
+
+  @override
+  Iterable<String> get lessonSources => itLessons.keys;
+
+  /// The forms of the word for one of those who make statements, by its
+  /// gender: `{one}`, `{one:un}`, `{one:il}`, `{one:quel}`, `{one:prossimo}`,
+  /// `{one:al prossimo}`, `{one:unico}`, `{one:altro}`; a capital first
+  /// letter in the form gives one in the word (`{one:Un}`).
+  String? _one(String noun, bool fem, String? form) {
+    final n = fem ? ItNoun.f(noun) : ItNoun.m(noun);
+    return switch (form) {
+      null => noun,
+      'un' => n.withUn,
+      'il' => n.the,
+      'quel' =>
+        fem
+            ? 'quella $noun'
+            : (itLo(noun)
+                  ? 'quello $noun'
+                  : (itVowel(noun) ? "quell'$noun" : 'quel $noun')),
+      'prossimo' => fem ? 'la prossima $noun' : 'il prossimo $noun',
+      'alprossimo' => fem ? 'alla prossima $noun' : 'al prossimo $noun',
+      'unico' => fem ? "l'unica $noun" : "l'unico $noun",
+      'altro' => fem ? "un'altra" : 'un altro',
+      _ => null,
+    };
+  }
+
+  /// The same for several: `{ones}`, `{ones:i}`, `{ones:alcuni}`.
+  String? _ones(String noun, bool fem, String? form) => switch (form) {
+    null => noun,
+    'i' => '${itArt(noun, fem: fem, plural: true)}$noun',
+    'alcuni' => '${fem ? 'alcune' : 'alcuni'} $noun',
+    'due' => 'due $noun',
+    _ => null,
+  };
+
+  /// What a placeholder stands for. The forms Italian defines:
+  ///
+  /// - `{V}` "il rubino", `{V:di}` "del rubino", `{V:a}` "al rubino",
+  ///   `{V:con}` "con il rubino", `{TheV}` "Il rubino";
+  /// - `{culprit}` "chi ha trovato il rubino" (nobody in particular),
+  ///   `{culprit:it}` agreeing with the one it is in this lesson ("la gatta
+  ///   che ha trovato il topo");
+  /// - `{one}` and `{ones}` with the forms of [_one] and [_ones];
+  /// - `{man}`, `{men}`, `{Men}`, `{women}`: "uomo", "uomini", "Uomini",
+  ///   "donne"; for cats "gatto maschio", "gatti maschi", "gatte"; at
+  ///   Christmas "ragazzo", "ragazzi", "ragazze"; `{man:un}`;
+  /// - `{solo:A}` "da solo" or "da sola", agreeing with that person;
+  /// - `{unico:B}` "l'unica persona" / "l'unico" / "l'unica";
+  /// - `{sq:D3}` a square.
+  ///
+  /// A form that begins with a capital gives the same words with a
+  /// capital: `{ones:I}` "Le persone".
+  @override
+  String? lessonWord(String key, String? form, CaseDef c, Mode mode) {
+    if (key == 'sq') return lessonSquareWord(c, form);
+    if (form != null &&
+        form.isNotEmpty &&
+        const <String>{'one', 'ones', 'man', 'men', 'women'}.contains(key) &&
+        form[0] != form[0].toLowerCase()) {
+      final lower = form[0].toLowerCase() + form.substring(1);
+      final said = lessonWord(key, lower, c, mode);
+      return said == null ? null : capital(said);
+    }
+    final find = findOf(c, mode);
+    final cast = castOf(c, mode);
+    // The thing or the animal by its name: "il rubino", "il topo".
+    final v = findWords(find).noun;
+    final (one, ones, fem) = switch (cast) {
+      ItCast.people => ('persona', 'persone', true),
+      ItCast.cats => ('gatto', 'gatti', false),
+      ItCast.christmas => ('amico', 'amici', false),
+    };
+    switch (key) {
+      case 'V':
+        return switch (form) {
+          null => v.the,
+          'di' => v.withPre('di'),
+          'a' => v.withPre('a'),
+          'da' => v.withPre('da'),
+          'con' => 'con ${v.the}',
+          'lo' => v.lo,
+          _ => null,
+        };
+      case 'TheV':
+        return form == null ? capital(v.the) : null;
+      case 'culprit':
+        if (form != null && form != 'it') return null;
+        final solution = c.solution;
+        final female =
+            form == 'it' &&
+            solution != null &&
+            c.people[c.answerIn(solution)].gender == Gender.female;
+        final found = findWords(find).didIt;
+        return switch (cast) {
+          // "the one who found the ruby" (owner, 2026-12-07, problems 109
+          // and 110).
+          ItCast.cats => '${female ? 'la gatta' : 'il gatto'} che $found',
+          ItCast.people || ItCast.christmas => 'chi $found',
+        };
+      case 'one':
+        return _one(one, fem, form);
+      case 'ones':
+        return _ones(ones, fem, form);
+      case 'Ones':
+        return form == null ? capital(ones) : null;
+      case 'man':
+        return _one(
+          switch (cast) {
+            ItCast.people => 'uomo',
+            ItCast.cats => 'gatto maschio',
+            ItCast.christmas => 'ragazzo',
+          },
+          false,
+          form,
+        );
+      case 'men' || 'Men':
+        final men = _ones(
+          switch (cast) {
+            ItCast.people => 'uomini',
+            ItCast.cats => 'gatti maschi',
+            ItCast.christmas => 'ragazzi',
+          },
+          false,
+          form,
+        );
+        return key == 'Men' && men != null ? capital(men) : men;
+      case 'women':
+        return _ones(
+          switch (cast) {
+            ItCast.people => 'donne',
+            ItCast.cats => 'gatte',
+            ItCast.christmas => 'ragazze',
+          },
+          true,
+          form,
+        );
+      case 'unico':
+        final who = form == null ? null : lessonPersonOf(c, form);
+        if (who == null) return null;
+        if (cast == ItCast.people) return "l'unica persona";
+        return who.gender == Gender.female ? "l'unica" : "l'unico";
+      case 'solo':
+        final who = form == null ? null : lessonPersonOf(c, form);
+        if (who == null) return null;
+        return who.gender == Gender.female ? 'da sola' : 'da solo';
+    }
+    final person = lessonPersonOf(c, key);
+    return person == null ? null : personForm(person, form);
+  }
+}

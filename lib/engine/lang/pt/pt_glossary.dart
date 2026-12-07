@@ -1,6 +1,6 @@
 /// Portuguese: the titles and explanations of the glossary. `**` marks
 /// bold. Filled by [PtGlossary.termText]: `{V}` is the silent piece of the
-/// story ("o que foi roubado", "o ratinho", "o que se perdeu"), `{um_dos}` is "uma
+/// story ("o que foi perdido", "o ratinho", "o que se perdeu"), `{um_dos}` is "uma
 /// das pessoas" or "um dos gatos", `{um}` is "uma" or "um" to go with it.
 ///
 /// Brazil's table is whole; Portugal's holds the entries that read
@@ -290,9 +290,9 @@ mixin PtGlossary on WordingBase {
   String termText(String id, Mode mode) =>
       (id == 'on' && mode == Mode.cat ? onCats : glossaryEntry(id).$2)
       .replaceAll('{V}', switch (mode) {
-        // "what was stolen" (owner, 2026-12-02; GEN-059). Agent draft,
-        // TODO 142.
-        Mode.detective => 'o que foi roubado',
+        // "what was lost" (owner, 2026-12-07, problems 109 and 110; "o
+        // que foi roubado" from 2026-12-02, GEN-059). Agent draft, TODO 142.
+        Mode.detective => 'o que foi perdido',
         // "what was hidden" (owner, 2026-12-02; "o ratinho" until then).
         // "or lost": owner, 2026-12-06 (review walkthrough).
         Mode.cat => 'o que foi escondido ou perdido',

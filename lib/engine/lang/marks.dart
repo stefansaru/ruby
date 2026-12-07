@@ -30,6 +30,14 @@ class ClueSpan {
 /// itself, not by a written term.
 const String objectLink = 'obj:';
 
+/// The start of the id a link to an area of the case carries: `area:2` is
+/// the case's third area (`CaseDef.areas`). A tap lights its squares on the
+/// grid and opens a card with its name (owner, 2026-12-07, problem 111:
+/// "Objects and areas"): its rule lines first, then, the same day
+/// ("Everywhere tappable"), every area a statement, a hint, the cats' water
+/// line or the solved line names.
+const String areaLink = 'area:';
+
 final RegExp _link = RegExp(r'\[\[([^|\[\]]+)\|([^\[\]]*)\]\]');
 
 /// [words] as a link to [id].
@@ -48,12 +56,14 @@ List<String> linksOf(String marked) => <String>[
 ];
 
 /// [marked] with only the first link to each term kept: a term is linked
-/// once in a sentence, an object every time it is named.
+/// once in a sentence, an object or an area every time it is named.
 String firstLinks(String marked) {
   final seen = <String>{};
   return marked.replaceAllMapped(_link, (Match m) {
     final id = m.group(1)!;
-    return id.startsWith(objectLink) || seen.add(id)
+    return id.startsWith(objectLink) ||
+            id.startsWith(areaLink) ||
+            seen.add(id)
         ? m.group(0)!
         : m.group(2)!;
   });

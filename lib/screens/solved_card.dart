@@ -107,7 +107,9 @@ class SolvedCard extends StatelessWidget {
             else
               SolvedStamp(words.caseSolved),
             const SizedBox(height: 4),
-            ClueText(text),
+            // The area it names opens its card (owner, 2026-12-07, problem
+            // 111: "Everywhere tappable").
+            ClueText(text, onTerm: onTerm),
             // A lesson's tips, in the card that ends it, above "Next
             // lesson" (owner, 2026-12-02: one card at the end).
             // They scroll, if they must, and the button stays in view.

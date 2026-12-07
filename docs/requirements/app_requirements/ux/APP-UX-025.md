@@ -9,7 +9,7 @@
 No screen and no book shows a case's title ("The Peculiar Ruby in the Bakery").
 
 - **A row of a level's list** (owner's ruling "Number only"): its number on the mode's disc and the line it had under the title ("Home · 5x5 · 4 people", `packLine`), now its only line; **nothing at its right while unsolved** (the arrow of before is gone).
-- **A solved row shows its find** where the seal with the green tick was: the drawing of the thing found in that case, as the case told it (`findFor`, `findDrawing`): the stolen thing in Detective (`things/<key>`), the cats' find in Cats (`things/<key>`, the mouse its own figure `cats/victim`), what was lost in Christmas (`christmas/lost_<key>`). 40 pixels, drawn crisp; read aloud as "Solved" (`solvedMark`). While the art is not loaded, the seal of before.
+- **A solved row shows its find** where the seal with the green tick was: the drawing of the thing found in that case, as the case told it (`findFor`, `findDrawing`): the lost thing in Detective (`things/<key>`), the cats' find in Cats (`things/<key>`, the mouse its own figure `cats/victim`), what was lost in Christmas (`christmas/lost_<key>`). 40 pixels, drawn crisp; read aloud as "Solved" (`solvedMark`). While the art is not loaded, the seal of before.
 - **The Tutorial tab keeps its lessons' titles** ("The First Case", "Rows and Columns"; the agent's reading, 2026-12-05): they name what each lesson teaches and are written by hand, not made up. A solved lesson shows its find too.
 - **The case bar** says "Case 12 · Easy" where the title was (APP-UX-022).
 - **The books** (tool/make_book.py, docs/features/Books.md): a case's pages and its solution are headed "Case 12"; the contents name the case's place where its title was.

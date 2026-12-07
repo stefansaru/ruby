@@ -97,6 +97,8 @@ void main() {
         'en-GB',
         'en-US',
         'fr',
+        'de',
+        'it',
         'pl',
         'pt-BR',
         'pt-PT',
@@ -115,7 +117,7 @@ void main() {
           isTrue,
         );
       }
-      expect(Language.byCode('de'), isNull);
+      expect(Language.byCode('nl'), isNull);
       expect(Language.byCode(null), isNull);
     });
 
@@ -131,7 +133,9 @@ void main() {
       expect(Language.forLocale('es', 'MX'), Language.es);
       expect(Language.forLocale('ro'), Language.ro);
       expect(Language.forLocale('pl'), Language.pl);
-      expect(Language.forLocale('de', 'DE'), isNull);
+      expect(Language.forLocale('it', 'CH'), Language.it);
+      expect(Language.forLocale('de', 'AT'), Language.de);
+      expect(Language.forLocale('nl', 'NL'), isNull);
     });
 
     test('APP-L10N-002 only complete languages are offered; a language under way is in '

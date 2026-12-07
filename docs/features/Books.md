@@ -215,6 +215,21 @@ with a back turned to the nearer wall (APP-UX-016), as the game does.
    case's place where its title was). The title page said "Detective Sudoku"
    until the ruby round of the same day (next section).
 
+### Lost and found (2026-12-07)
+
+The owner ruled on 2026-12-07 (problems 109 and 110) that nothing is stolen, in the game
+and so in the books: the detective's thing is lost, and the one person alone with it found
+it (GEN-059, GEN-060). *Why:* the owner: "This shifts the game perspective over on a more
+positive side." The books follow (proposed copy, after the approved copy of 2026-12-02
+below): detective sub **Lost treasure logic puzzles**; line **Something is lost. Everyone
+says where they were. One of them found it.**; tips_last **Nobody says where the lost
+thing was. It goes last, on the only square left.**; the answer line "Who found the
+ruby?" and, at the foot of the answers, "It was found by" ("The thief is" until then). The
+How to play page and the cards follow the engine: "What is lost has no statement of its
+own: look for it on the square left over. The one person in the same area found it.",
+"The lost ruby. ...". The books are not made again yet: the next build carries the words.
+The table and paragraph below tell the words of 2026-12-02 to 2026-12-07.
+
 ### The ruby round (2026-12-02)
 
 The owner ruled on 2026-12-02 that nothing is murdered: a thing is stolen, and the one

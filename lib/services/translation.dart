@@ -178,11 +178,11 @@ You are asked to review a translation of a small puzzle game for phones.
 You are a native speaker of the target language. Everything a player can
 read is below, each line with its English source.
 
-**The game.** A cosy mystery logic puzzle: something was stolen. People
+**The game.** A cosy mystery logic puzzle: something was lost. People
 stand on a grid of squares, split into named areas (rooms). Each person
 makes true statements about where they stood ("I was beside a table", "I
 was in row 3"). The player places everyone. Exactly one person shared an
-area with the stolen thing (a ruby, a wallet...): that is the thief. The same cases
+area with the lost thing (a ruby, a wallet...): that one found it. The same cases
 are also told as cats looking for a hidden mouse, and, in a Christmas pack,
 as a fixed cast of friends (Santa, an elf, a snowman...) looking for
 something that got lost.
@@ -1162,7 +1162,7 @@ class _AiSection {
     ]);
     out
       ..writeln(
-        '### The silent one (stolen thing, mouse, lost thing), find by find\n',
+        '### The silent one (lost thing, mouse, lost thing at Christmas), find by find\n',
       )
       ..writeln(
         'Its card for each thing a detective case or a cat case can be '
@@ -1461,13 +1461,13 @@ You are a native-speaker editor of games for children and families, asked to rev
 
 ## The game
 
-A cosy mystery logic puzzle: something was stolen. People stand on a grid of squares split into named areas (rooms). Each person makes a statement about where they stood ("I was beside a table", "I was in row 3"). The player places everyone; exactly one person was in the same area as the stolen thing (a ruby, a wallet...), and that is the thief. The same cases are also told as cats looking for a hidden mouse (cat mode), and a Christmas pack has a fixed cast of friends looking for something that got lost.
+A cosy mystery logic puzzle: something was lost. People stand on a grid of squares split into named areas (rooms). Each person makes a statement about where they stood ("I was beside a table", "I was in row 3"). The player places everyone; exactly one person was in the same area as the lost thing (a ruby, a wallet...), and that one found it. The same cases are also told as cats looking for a hidden mouse (cat mode), and a Christmas pack has a fixed cast of friends looking for something that got lost.
 
 Rules of the genre: one person in each row and each column; some objects can be stood on (a chair, a rug), others block their square (a table, a tree); every statement is true (unless a case says exactly one is false).
 
 ## The audience and the tone
 
-Players from about ten years old, and their parents and grandparents. Cosy, friendly and plain: short sentences, simple everyday words a ten-year-old reads without help. No slang, no jokes that need explaining, nothing frightening, no crime words (the game says "stolen", "took" and "thief", nothing worse).
+Players from about ten years old, and their parents and grandparents. Cosy, friendly and plain: short sentences, simple everyday words a ten-year-old reads without help. No slang, no jokes that need explaining, nothing frightening, no crime words (nothing is stolen: things are lost and found).
 
 ## How the text is made
 

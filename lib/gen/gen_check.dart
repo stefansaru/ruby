@@ -309,7 +309,7 @@ Mode? titleModeOf(String id) {
 /// it, and one of its areas that is not the find's (GEN-033 as amended on
 /// 2026-12-03; owner, problem46: titles must "make sense to what is
 /// depicted"; then "Keep, but add a place word"): "The", an adjective, the
-/// find, "in the", an area. The find is its stolen thing, what the cats
+/// find, "in the", an area. The find is its lost thing, what the cats
 /// find (`findOf`) or what is lost; the adjective one of
 /// [titleAdjectivesFor] it; the area one of the case's, never the one its
 /// solution puts the find in. Otherwise what is wrong. A lesson and a case

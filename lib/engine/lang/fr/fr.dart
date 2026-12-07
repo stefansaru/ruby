@@ -52,9 +52,10 @@
 ///   hint              indice
 ///   case              enquête
 ///   rule              règle
-///   what was stolen   ce qui a été volé (since 2026-12-02: no crime
-///                     of violence, GEN-059; draft, TODO 142)
-///   thief             voleur, voleuse
+///   what was lost     ce qui a été perdu (since 2026-12-07, owner,
+///                     problems 109 and 110; "ce qui a été volé" and
+///                     "voleur" from 2026-12-02, GEN-059; draft, TODO 142)
+///   found (it)        a trouvé
 ///   person, people    personne, personnes
 ///   man, woman        homme, femme
 ///   cat(s)            chat(s); a male cat "matou", a female cat "chatte"

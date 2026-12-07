@@ -9,10 +9,13 @@
 /// the end (and then the packs are made again).
 library;
 
-/// The adjectives of an everyday title (GEN-033).
+/// The adjectives of an everyday title (GEN-033). No pack draws from this
+/// list by its index since 2026-12-03 (a title names its find with
+/// [titleAdjectivesFor]); it is what every language must have. 'Stolen'
+/// left it on 2026-12-07 (owner, problems 109 and 110: nothing is stolen).
 const List<String> titleAdjectives = <String>[
   'Missing', 'Quiet', 'Broken', 'Last', 'Lost', 'Hidden', 'Second',
-  'Borrowed', 'Wrong', 'Spare', 'Forgotten', 'Stolen', 'Secret', 'Old',
+  'Borrowed', 'Wrong', 'Spare', 'Forgotten', 'Secret', 'Old',
   'Silent', 'Odd', 'Crooked', 'Curious', 'Unlucky', 'Vanishing', 'Midnight',
   'Final', 'Third', 'Mysterious', //
 ];
@@ -58,7 +61,7 @@ const List<String> catTitleAdjectives = <String>[
 /// Which adjectives fit which title noun (owner, 2026-12-03, problem46:
 /// "some titles don't make sense ... make sure they make sense to what is
 /// depicted"; ruling "Audit all titles"). Since then every title names the
-/// case's find, in every mode (the stolen thing, what the cats find, what
+/// case's find, in every mode (the lost thing, what the cats find, what
 /// is lost at Christmas), and its adjective is one that fits that thing:
 /// no "Broken Pillow", no "Sleepy Sock", no "Golden Gold Coin". Every word
 /// here is already one of [titleAdjectives] or [christmasTitleAdjectives],
@@ -86,9 +89,13 @@ const Set<String> titleAnimals = <String>{'Mouse', 'Kitten'};
 /// What fits one title noun besides [anyThingAdjectives]: a ruby sparkles,
 /// a key can be the spare one, a toy train runs away, a bell falls silent.
 const Map<String, List<String>> titleExtras = <String, List<String>>{
-  // Detective: what is stolen.
+  // Detective: what is lost. Each list's first word was 'Stolen' until
+  // 2026-12-07 (owner, problems 109 and 110: "This shifts the game
+  // perspective over on a more positive side"); a word that fits the
+  // thing took its place, so every other title keeps its turn ('Lost' is
+  // already among [anyThingAdjectives]).
   'Ruby': <String>[
-    'Stolen',
+    'Bright',
     'Shiny',
     'Sparkling',
     'Glittering',
@@ -96,9 +103,9 @@ const Map<String, List<String>> titleExtras = <String, List<String>>{
     'Dazzling',
     'Splendid',
   ],
-  'Wallet': <String>['Stolen', 'Borrowed', 'Dusty'],
+  'Wallet': <String>['Spare', 'Borrowed', 'Dusty'],
   'Necklace': <String>[
-    'Stolen',
+    'Dusty',
     'Borrowed',
     'Shiny',
     'Sparkling',
@@ -111,7 +118,7 @@ const Map<String, List<String>> titleExtras = <String, List<String>>{
     'Charming',
   ],
   'Crown': <String>[
-    'Stolen',
+    'Bright',
     'Borrowed',
     'Shiny',
     'Sparkling',
@@ -124,7 +131,7 @@ const Map<String, List<String>> titleExtras = <String, List<String>>{
     'Dusty',
   ],
   'Pocket Watch': <String>[
-    'Stolen',
+    'Glittering',
     'Borrowed',
     'Shiny',
     'Golden',
@@ -133,9 +140,9 @@ const Map<String, List<String>> titleExtras = <String, List<String>>{
     'Dusty',
     'Charming',
   ],
-  'Painting': <String>['Stolen', 'Borrowed', 'Dusty', 'Splendid', 'Charming'],
+  'Painting': <String>['Homemade', 'Borrowed', 'Dusty', 'Splendid', 'Charming'],
   'Gold Coin': <String>[
-    'Stolen',
+    'Borrowed',
     'Shiny',
     'Glittering',
     'Shimmering',
@@ -143,7 +150,7 @@ const Map<String, List<String>> titleExtras = <String, List<String>>{
     'Spare',
   ],
   'Diamond Ring': <String>[
-    'Stolen',
+    'Golden',
     'Borrowed',
     'Shiny',
     'Sparkling',
@@ -154,7 +161,7 @@ const Map<String, List<String>> titleExtras = <String, List<String>>{
     'Charming',
   ],
   'Key': <String>[
-    'Stolen',
+    'Bright',
     'Borrowed',
     'Spare',
     'Shiny',
@@ -163,7 +170,7 @@ const Map<String, List<String>> titleExtras = <String, List<String>>{
     'Dusty',
   ],
   'Piggy Bank': <String>[
-    'Stolen',
+    'Homemade',
     'Borrowed',
     'Shiny',
     'Painted',

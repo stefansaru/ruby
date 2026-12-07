@@ -17,22 +17,13 @@ import '../words.dart';
 import 'pt_names.dart';
 import 'pt_statements.dart';
 
-/// What happened to each find, as the stem of a participle: "roubad" gives
-/// "roubada" for the wallet and "roubado" for the necklace. What is lost
-/// at Christmas is "perdid". Every detective find is stolen since
-/// 2026-12-02 (GEN-059); agent draft, not read by a native speaker
-/// (TODO 142).
+/// What happened to each cat find, as the stem of a participle:
+/// "escondid" gives "escondida" for a feminine noun and "escondido" for a
+/// masculine one. What is not here is lost, "perdid": every detective find
+/// since 2026-12-07 (owner, problems 109 and 110; stolen, "roubad", from
+/// 2026-12-02, GEN-059) and what is lost at Christmas. Agent draft, not
+/// read by a native speaker (TODO 142).
 const Map<String, String> _what = <String, String>{
-  'ruby': 'roubad',
-  'wallet': 'roubad',
-  'necklace': 'roubad',
-  'crown': 'roubad',
-  'pocket_watch': 'roubad',
-  'painting': 'roubad',
-  'gold_coin': 'roubad',
-  'diamond_ring': 'roubad',
-  'key': 'roubad',
-  'piggy_bank': 'roubad',
   'mouse': 'escondid',
   'kitten': 'perdid',
   'fish': 'escondid',
@@ -45,24 +36,7 @@ const Map<String, String> _what = <String, String>{
   'sock': 'perdid',
 };
 
-/// The finds a thief took: the detective's ten.
-const Set<String> _stolen = <String>{
-  'ruby',
-  'wallet',
-  'necklace',
-  'crown',
-  'pocket_watch',
-  'painting',
-  'gold_coin',
-  'diamond_ring',
-  'key',
-  'piggy_bank',
-};
-
 mixin PtStory on WordingBase, PtNames, PtCommon {
-  /// "pegou" in Brazil, "levou" in Portugal: what a thief did.
-  String get pegou => 'pegou';
-
   /// "achou" in Brazil, "encontrou" in Portugal.
   String get achou => 'achou';
 
@@ -70,7 +44,7 @@ mixin PtStory on WordingBase, PtNames, PtCommon {
   /// "A Cora encontrou-o." ([who] has done [verb] to [it], "o" or "a").
   String fezIsso(String who, String verb, String it) => '$who $it $verb';
 
-  /// "roubada", "escondido", "perdida": what happened to [find], agreed
+  /// "escondido", "perdida": what happened to [find], agreed
   /// with its noun.
   String findWhat(Find find) {
     final n = findNoun(find);
@@ -78,8 +52,9 @@ mixin PtStory on WordingBase, PtNames, PtCommon {
         '${isPlural(n) ? 's' : ''}';
   }
 
-  /// "pegou", "achou": what the one who shares its area did with [find].
-  String findDid(Find find) => _stolen.contains(find.key) ? pegou : achou;
+  /// "achou": what the one who shares its area did with [find], in every
+  /// mode since 2026-12-07 (the detective "pegou" until then).
+  String findDid(Find find) => achou;
 
   /// "está", "estão": the verb of [find] as a subject.
   String esta(Find find) => isPlural(findNoun(find)) ? 'estão' : 'está';
@@ -103,8 +78,9 @@ mixin PtStory on WordingBase, PtNames, PtCommon {
       ? ''
       : ' (${traits.map((String t) => name(NameKind.trait, t)).join(', ')})';
 
-  /// "**O rubi roubado.** Exatamente uma pessoa estava na mesma área."
-  /// (2026-12-02, after the owner's English; agent draft, TODO 142).
+  /// "**O rubi perdido.** Exatamente uma pessoa estava na mesma área."
+  /// (2026-12-07, after the owner's English, problems 109 and 110; "O rubi
+  /// roubado" from 2026-12-02; agent draft, TODO 142).
   /// "estava" as every card says it, not "está" (tutorial audit pt-BR,
   /// 2026-12-03).
   @override
@@ -115,8 +91,9 @@ mixin PtStory on WordingBase, PtNames, PtCommon {
         "Exatamente $um $quem estava na mesma ${term('area', 'área')}.";
   }
 
-  /// "**Dana** achou o gatinho na cama no **Quarto**.", "**Ben** pegou o
-  /// rubi do tapete na **Sala**.": who, the find, the object on the find's
+  /// "**Dana** achou o gatinho na cama no **Quarto**.", "**Ben** achou o
+  /// rubi no tapete na **Sala**." ("pegou o rubi do tapete" until
+  /// 2026-12-07): who, the find, the object on the find's
   /// square when there is one, and its area (GEN-075; agent draft of the
   /// owner's English of 2026-12-05, TODO 142). A cat on a vehicle is "em
   /// cima do carro" (GEN-078). Until that day "**Cora** era a única gata na
@@ -127,16 +104,15 @@ mixin PtStory on WordingBase, PtNames, PtCommon {
     final taker = quem(c, who, mode, first: true);
     final at = c.cells[pos[c.silent]];
     final find = findOf(c, mode);
-    // The object first, where the thing lay: "pegou o rubi da cadeira na
+    // The object first, where the thing lay: "achou o rubi na cadeira na
     // Cozinha" (owner, 2026-12-06 (review walkthrough); until then "na
-    // Cozinha, na cadeira").
+    // Cozinha, na cadeira"; "pegou o rubi da cadeira" until 2026-12-07,
+    // problems 109 and 110).
     var on = '';
     if (at.kind >= 0) {
       final n = objectNoun(c, at.kind);
       final onTop = isVehicle(c, at.kind) && !insideVehicle(c, at.kind, mode);
-      on = find.did == 'took'
-          ? '${onTop ? 'de cima ' : ''}${contrair('de', artigo(n))} ${n.$1} '
-          : onTop
+      on = onTop
           ? 'em cima ${contrair('de', artigo(n))} ${n.$1} '
           : '${contrair('em', artigo(n))} ${n.$1} ';
     }
@@ -152,10 +128,11 @@ mixin PtStory on WordingBase, PtNames, PtCommon {
       Mode.detective => (
         'pessoa',
         'Nunca duas pessoas',
-        // After the owner's English of 2026-12-02 (agent draft).
-        '**Descubra.** **O que foi roubado** não tem uma afirmação própria: '
+        // After the owner's English of 2026-12-07 (problems 109 and 110;
+        // "O que foi roubado ... é o ladrão" from 2026-12-02). Agent draft.
+        '**Descubra.** O que está **perdido** não tem uma afirmação própria: '
             'procure-o no quadrado que sobrar. A única pessoa na mesma área '
-            'que ele é o **ladrão**: foi quem o pegou.',
+            'foi quem o **achou**.',
       ),
       Mode.cat => (
         'gato',
@@ -362,7 +339,7 @@ mixin PtHints on WordingBase, PtNames, PtCommon, PtStatements, PtStory {
       final find = findOf(c, mode);
       // "A área do rubi", not "essa área": said also when the area is
       // not yet one the grid can light (2026-12-02, TODO 186). "Só uma
-      // pessoa pegou o rubi, por isso a área do rubi tem o rubi e
+      // pessoa achou o rubi, por isso a área do rubi tem o rubi e
       // exatamente uma pessoa." (after the owner's English, 2026-12-02);
       // the mouse the same since 2026-12-03 ("Só um gato achou o ratinho").
       final n = findNoun(find);

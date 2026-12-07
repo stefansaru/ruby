@@ -87,6 +87,19 @@ const Map<String, Set<String>> _small = <String, Set<String>>{
     'une',
     'sur',
   },
+  // German (2026-12-07): the articles, the prepositions and "und".
+  'de': <String>{
+    'der', 'die', 'das', 'den', 'dem', 'des', 'ein', 'eine', 'mit', 'und', //
+    'von', 'vom', 'im', 'am', 'in', 'an', 'auf', 'für', 'zum', 'zur',
+  },
+  // Italian (2026-12-07): the articles, the prepositions joined to them and
+  // "e".
+  'it': <String>{
+    'il', 'lo', 'la', 'i', 'gli', 'le', 'l', 'un', 'uno', 'una', 'di', //
+    'del', 'dello', 'della', 'dei', 'degli', 'delle', 'd', 'a', 'ad',
+    'al', 'alla', 'ai', 'da', 'in', 'nel', 'nella', 'su', 'sul', 'sulla',
+    'con', 'per', 'tra', 'e',
+  },
   'pl': <String>{'z', 'ze', 'w', 'we', 'na', 'do', 'i', 'o', 'dla', 'pod'},
   'pt': <String>{
     'o',
@@ -252,6 +265,13 @@ approvedOverlaps = <String, Map<String, String>>{
         'Christmas is the season, not a thing',
     'workshop|Toy Bench / drying rack': _toyRack,
   },
+  // Italian (2026-12-07, agent draft, TODO 142).
+  'it': <String, String>{
+    'frozenlake|Open Ice / ice hole':
+        'the hole is cut in that ice: "sul Ghiaccio" and "accanto al buco nel '
+        'ghiaccio" put somebody in the area or beside the hole, never one for '
+        'the other (as en, es, pt)',
+  },
   'pl': <String, String>{
     'hotel|Bar / bar counter':
         'a bar has a bar counter (room audit, owner 2026-12-05)',
@@ -322,8 +342,9 @@ approvedOverlaps = <String, Map<String, String>>{
     'village|Post Office / postbox': 'the postbox belongs to the post office',
     // The owner's own names, the overlap allowed (2026-12-06, TODO 261).
     'city|Bank / bank teller counter': 'owner, 2026-12-06: "ghișeu de bancă" in the Bancă',
-    'school_xmas|Library / bookcase': 'owner, 2026-12-06: "bibliotecă lată" in the Bibliotecă',
-    'school|Library / bookcase': 'owner, 2026-12-06: "bibliotecă lată" in the Bibliotecă',
+    // "bibliotecă înaltă" since 2026-12-07 (owner, problem 112: drawn tall).
+    'school_xmas|Library / bookcase': 'owner, 2026-12-07: "bibliotecă înaltă" in the Bibliotecă',
+    'school|Library / bookcase': 'owner, 2026-12-07: "bibliotecă înaltă" in the Bibliotecă',
     'wintercity|Coffee House / coffee sacks': 'owner, 2026-12-06: "saci de cafea" in the Cafenea',
     'workshop|Toy Bench / drying rack': _toyRack,
   },
@@ -369,6 +390,11 @@ approvedOverlaps = <String, Map<String, String>>{
 /// test also reads stems of three letters (owner, 2026-12-04).
 const Map<String, Map<String, String>>
 differentWords = <String, Map<String, String>>{
+  // German (agent draft, 2026-12-07).
+  'de': <String, String>{
+    'cabin|Parlour / chair': '"Stube" (parlour) and "Stuhl" (chair): two words',
+    'flowers|Canal / canoe': '"Kanal" and "Kanu": two words',
+  },
   'en-GB': <String, String>{
     'catcafe|Play Room / plant': '"play" and "plant": two words',
     'flowers|Canal / canoe': '"canal" and "canoe": two words',
@@ -412,6 +438,19 @@ differentWords = <String, Map<String, String>>{
     'paris|Plaza / plant': '"place" and "plante": two words',
     'wintertown|Carol Hall / chair':
         '"chant" and "chaise": two words (ChatGPT + Gemini review, 2026-12-06)',
+  },
+  // Italian (2026-12-07, agent draft, TODO 142).
+  'it': <String, String>{
+    'city|Bank / bank teller counter': '"banca" and "banco": two words',
+    'city|Bank / corner cafe counter': '"banca" and "banco": two words',
+    'city|Bank / counter': '"banca" and "bancone": two words',
+    'farm_cat|House / crate': '"casa" (house) and "cassa" (crate): two words',
+    'farm|House / crate': '"casa" (house) and "cassa" (crate): two words',
+    'flowers|Canal / canoe': '"canale" and "canoa": two words',
+    'snowtrain|Sleeper / mail sacks':
+        '"letto" (bed) and "lettere" (letters): two words',
+    'train|Sleeper / mail sacks':
+        '"letto" (bed) and "lettere" (letters): two words',
   },
   'pl': <String, String>{
     'catcafe|Nap Room / tree': 'drzemki (naps) and drzewo (tree): two words',

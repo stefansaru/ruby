@@ -23,7 +23,12 @@ import 'package:ruby/engine/model.dart';
 import 'package:ruby/engine/session.dart';
 import 'package:ruby/engine/story.dart';
 import 'package:ruby/engine/wording.dart'
-    show describeRules, describeSilent, describeSolved, pieceTitle;
+    show
+        describeRules,
+        describeSilent,
+        describeSolved,
+        markedSolved,
+        pieceTitle;
 import 'package:ruby/lessons/lessons.dart';
 import 'package:ruby/lessons/telling.dart';
 import 'package:ruby/services/translation.dart';
@@ -43,6 +48,29 @@ String? fault(String line) {
   }
   if (line.contains('****')) return 'an empty bold';
   return null;
+}
+
+/// True for a link to a glossary term, not to an object or an area.
+bool _isTerm(String id) =>
+    !id.startsWith(objectLink) && !id.startsWith(areaLink);
+
+/// Every area the sentence [line] of [clue] names is a link to that area,
+/// and it links no other (owner, 2026-12-07, problem 111: "Everywhere
+/// tappable"), inside the bold it had before: "the **[[area:2|Kitchen]]**".
+void _expectAreaLinks(Clue clue, String line, String reason) {
+  expect(
+    <String>{
+      for (final id in linksOf(line))
+        if (id.startsWith(areaLink)) id,
+    },
+    <String>{for (final a in areasOfClue(clue)) areaLinkOf(a)},
+    reason: reason,
+  );
+  expect(
+    '[[$areaLink'.allMatches(line).length,
+    '**[[$areaLink'.allMatches(line).length,
+    reason: reason,
+  );
 }
 
 /// The English names [c] uses that [w] says differently, as patterns that
@@ -127,7 +155,10 @@ void main() {
             // area", owner 2026-12-02) and the objects of the statements
             // it quotes.
             for (final id in linksOf(line)) {
-              if (id.startsWith(objectLink)) continue;
+              // A hint saying a barred rule links its areas (problem 111).
+              if (id.startsWith(objectLink) || id.startsWith(areaLink)) {
+                continue;
+              }
               expect(
                 glossary.map((Term t) => t.id),
                 contains(id),
@@ -138,7 +169,7 @@ void main() {
           }
           final c = s.c!;
           final links = linksOf(line);
-          final terms = links.where((String id) => !id.startsWith(objectLink));
+          final terms = links.where(_isTerm);
           expect(
             terms.toSet(),
             termsOfClue(clue, c).toSet(),
@@ -155,6 +186,7 @@ void main() {
             }),
             reason: '$where: "$line"',
           );
+          _expectAreaLinks(clue, line, '$where: "$line"');
         }
       },
     );
@@ -182,12 +214,13 @@ void main() {
           final line = w.clue(c, clue, mode);
           check(line, 'statement');
           final links = linksOf(line);
-          final terms = links.where((String id) => !id.startsWith(objectLink));
+          final terms = links.where(_isTerm);
           expect(
             terms.toSet(),
             termsOfClue(clue, c).toSet(),
             reason: '$code ${c.id}: "$line"',
           );
+          _expectAreaLinks(clue, line, '$code ${c.id}: "$line"');
           final objects = <String>{
             for (final k in objectsOfClue(clue)) objectLinkOf(c.kinds[k]),
           };
@@ -201,6 +234,16 @@ void main() {
         }
         check(describeSilent(c, mode), 'card of the silent one');
         check(describeSolved(c, c.solution!, mode), 'solved line');
+        // The area it names opens its card (problem 111), and only that.
+        expect(
+          linksOf(markedSolved(c, c.solution!, mode)),
+          <String>[areaLinkOf(c.cells[c.solution![c.silent]].area)],
+          reason: '$code ${c.id} ${mode.name} solved line',
+        );
+        expect(
+          stripLinks(markedSolved(c, c.solution!, mode)),
+          describeSolved(c, c.solution!, mode),
+        );
         for (final rule in describeRules(c)) {
           check(rule, 'rule');
         }

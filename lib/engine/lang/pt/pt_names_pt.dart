@@ -57,7 +57,7 @@ const Map<String, N> ptObjects = <String, N>{
   'bus': ('autocarro', 'm'),
   'trough': ('manjedoura', 'f'),
   // Gemini + ChatGPT (second opinion), 2026-12-06: "quadro" alone is also
-  // the stolen painting.
+  // the lost painting.
   'blackboard': ('quadro de giz', 'm'),
   'pool table': ('mesa de bilhar', 'f'),
   'fountain': ('fonte', 'f'),
@@ -232,7 +232,7 @@ const Map<String, N> ptLost = <String, N>{
 };
 
 const Map<String, N> ptTitleNouns = <String, N>{
-  // What is stolen (2026-12-03, GEN-033; draft, TODO 142).
+  // What is lost (2026-12-03, GEN-033; draft, TODO 142).
   'Piggy Bank': ('mealheiro', 'm'),
   'Teacup': ('chávena', 'f'),
   'Saucepan': ('tacho', 'm'),

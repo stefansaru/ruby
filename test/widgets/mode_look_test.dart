@@ -269,7 +269,12 @@ void main() {
         final corner = tester.getRect(
           find.byKey(const ValueKey<String>('ornament-noteLeft')),
         );
-        expect(corner.top, panel.top, reason: what);
+        // The holly 1.5 pixels inside the outline (problem 113).
+        expect(
+          corner.top,
+          panel.top + ModeLook.cornerDrop['holly_left']!,
+          reason: what,
+        );
         expect(corner.left, panel.left, reason: what);
         expect(corner.height, ModeLook.cornerSize, reason: what);
       }
@@ -283,7 +288,8 @@ void main() {
     final image = await _plain(tester, 128, 128);
     const size = OrnamentSize(width: 128, height: 128);
     for (final (String name, double lift) in <(String, double)>[
-      ('peek_left', 0.69),
+      // 0.62 since 2026-12-07 (problem 113: 0.69 read as slightly up).
+      ('peek_left', 0.62),
       ('tail_left', 0),
     ]) {
       Art.loaded.value = Art(
@@ -306,6 +312,12 @@ void main() {
       expect(corner.left, panel.left, reason: name);
     }
     expect(ModeLook.cornerLift['holly_left'], isNull);
+    // Problem 113 (owner, 2026-12-07): the holly hangs 1.5 pixels inside
+    // the note's outline; nothing else is moved down.
+    expect(ModeLook.cornerDrop, <String, double>{
+      'holly_left': 1.5,
+      'holly_right': 1.5,
+    });
     // Problem 100 (owner, 2026-12-05): the snow's mound rests on the
     // corners of the Christmas solved card, its icicles hang into it.
     expect(ModeLook.cornerLift['snow_left'], 0.3);

@@ -42,7 +42,7 @@ No tolerated red. A gate that fails is fixed, or the change is not committed.
   found out.
 - **The generator** (`test/gen/gen_test.dart`): the same seed gives the same case,
   bad configs are refused by field, the funnel narrows, statements never give the
-  thief away (the murderer until 2026-12-02, GEN-059).
+  finder away (the thief until 2026-12-07, the murderer until 2026-12-02, GEN-059).
 - **The shipped packs** (`test/data/packs_test.dart`): every case passes the honest
   check, is stored exactly as written, reads as plain sentences, belongs to its tier
   and is not solvable without its hardest technique.

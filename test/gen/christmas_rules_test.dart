@@ -12,6 +12,7 @@ import 'package:ruby/engine/case_text.dart';
 import 'package:ruby/engine/exact_solver.dart';
 import 'package:ruby/engine/hint_story.dart';
 import 'package:ruby/engine/lang/lang.dart' show wordings;
+import 'package:ruby/engine/lang/marks.dart' show stripLinks;
 import 'package:ruby/engine/logic_solver.dart';
 import 'package:ruby/engine/model.dart';
 import 'package:ruby/engine/session.dart';
@@ -231,7 +232,8 @@ void main() {
       );
       final en = wordings[Language.enGb]!;
       // The case's own areas since 2026-12-05 (problem 102).
-      expect(en.rules(c, Mode.christmas), <String>[
+      // The lines' links taken out (problem 111): the words.
+      expect(en.rules(c, Mode.christmas).map(stripLinks), <String>[
         'Reindeer stay only in the Yard.',
         "Mrs Claus doesn't go in the Parlour.",
       ]);

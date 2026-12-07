@@ -102,7 +102,13 @@ mixin RoUi on WordingBase, RoNames, RoCommon {
       // ChatGPT + Gemini review, 2026-12-06: "ocupă toată căsuța" and
       // "din aceeași zonă" (was "umple o căsuță", "dintr-o zonă").
       ('Nimeni nu stă pe mobila care ocupă toată căsuța.', 'person'),
-      ('Hoțul era singura persoană din aceeași zonă cu rubinul.', 'thing'),
+      // Owner, 2026-12-07 (problems 109 and 110; "Hoțul era singura
+      // persoană din aceeași zonă cu rubinul." until then). Agent draft,
+      // TODO 142.
+      (
+        'Cel care a găsit rubinul era singura persoană din zona rubinului.',
+        'thing',
+      ),
     ],
     Mode.cat => <(String, String)>[
       // owner, 2026-12-06 (review walkthrough): never two, as a grid may have an empty column.
@@ -242,6 +248,9 @@ mixin RoUi on WordingBase, RoNames, RoCommon {
   // water says (owner, 2026-12-05, problem 97, "Say the rule").
   @override
   String get catsWaterRule => 'Pisicile nu intră în apă.';
+  // The word the rule line links to the case's water (problem 111).
+  @override
+  String get catsWaterWord => 'apă';
   @override
   // ChatGPT review + agent, 2026-12-06 (was "Toți au un loc").
   String get noticeMisfit => 'Toți sunt pe grilă, dar ceva încă nu se potrivește.';
@@ -499,18 +508,16 @@ mixin RoUi on WordingBase, RoNames, RoCommon {
             ? c.people[c.answerIn(solution)].gender
             : null;
         final female = who == Gender.female;
-        if (xmas) {
-          return '${female ? 'cea' : 'cel'} care a găsit ${silent.noun.def}';
-        }
-        if (mode == Mode.cat) {
+        if (cat) {
           // A tomcat is a "motan"; "pisica care" (tutorial audit,
           // 2026-12-03: "pisica ce" until then).
           return who == Gender.male
               ? 'motanul care a găsit ${silent.noun.def}'
               : 'pisica care a găsit ${silent.noun.def}';
         }
-        // "the thief" (owner, 2026-12-02; agent draft, TODO 142).
-        return female ? 'hoața' : 'hoțul';
+        // "the one who found the ruby" (owner, 2026-12-07, problems 109
+        // and 110; "hoțul" from 2026-12-02; agent draft, TODO 142).
+        return '${female ? 'cea' : 'cel'} care a găsit ${silent.noun.def}';
       case 'man':
         return form == null ? pick(_one['barbat']!) : null;
       case 'men':

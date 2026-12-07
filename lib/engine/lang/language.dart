@@ -7,6 +7,8 @@ enum Language {
   enGb('en-GB', 'English (UK)', 'English (UK)', '\u{1F1EC}\u{1F1E7}'),
   enUs('en-US', 'English (US)', 'English (US)', '\u{1F1FA}\u{1F1F8}'),
   fr('fr', 'French', 'Français', '\u{1F1EB}\u{1F1F7}'),
+  de('de', 'German', 'Deutsch', '\u{1F1E9}\u{1F1EA}'),
+  it('it', 'Italian', 'Italiano', '\u{1F1EE}\u{1F1F9}'),
   pl('pl', 'Polish', 'Polski', '\u{1F1F5}\u{1F1F1}'),
   ptBr(
     'pt-BR',
@@ -61,6 +63,8 @@ enum Language {
       'en' => country == 'US' ? enUs : enGb,
       'pt' => country == 'BR' ? ptBr : ptPt,
       'fr' => fr,
+      'de' => de,
+      'it' => it,
       'pl' => pl,
       'ro' => ro,
       'es' => es,

@@ -31,8 +31,8 @@ we use when building the game.
 | **setting** | The place a case happens in (Home, Beach...); supplies area names, kinds and art. |
 | **cast** | The people of a case. |
 | **suspect** | A person who is not the silent piece. |
-| **silent piece** | The one piece that makes no statement: what the case is about, in every mode one of ten stolen things (the ruby first), one of ten cat finds (the mouse first), or what is lost at Christmas (`findOf`, `lib/engine/story.dart`; GEN-059). Its case-text keyword is `silent`; until 2026-12-02 it was the **victim** (`victim`, still read). Drawn as itself it has nothing round it (owner, 2026-12-02); its lettered disc and the mouse's head have a gold edge while they wait on a card (`lib/widgets/piece.dart`). |
-| **thief** | The one person in the silent piece's area in the solution: who took it (Detective) or found it (Cats, Christmas). The **murderer** until 2026-12-02 (GEN-059). |
+| **silent piece** | The one piece that makes no statement: what the case is about, in every mode one of ten lost things in Detective (the ruby first; stolen from 2026-12-02 until 2026-12-07), one of ten cat finds (the mouse first), or what is lost at Christmas (`findOf`, `lib/engine/story.dart`; GEN-059). Its case-text keyword is `silent`; until 2026-12-02 it was the **victim** (`victim`, still read). Drawn as itself it has nothing round it (owner, 2026-12-02); its lettered disc and the mouse's head have a gold edge while they wait on a card (`lib/widgets/piece.dart`). |
+| **finder** | The one person in the silent piece's area in the solution: who found it, in every mode (code: the answer, `CaseDef.answerIn`; `{culprit}` in a lesson). The **thief**, who took it, from 2026-12-02 until 2026-12-07 (owner, problems 109 and 110); the **murderer** before (GEN-059). |
 | **trait** | A visible feature of a person that a clue may name; the game calls them **looks**: hat, glasses, scarf in every mode (`allLooks`, 2026-12-01). |
 
 ## Clues

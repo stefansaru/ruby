@@ -411,6 +411,39 @@ class TermCard extends StatelessWidget {
   }
 }
 
+/// The card of one area of case [c], opened by a tap on its name in a rule
+/// line (owner, 2026-12-07, problem 111: "Objects and areas"): the area's
+/// name as the grid's tab says it, over the glossary's explanation of an
+/// area (no words of its own); the grid lights the area's squares while it
+/// is up (`CaseScreen`).
+class AreaCard extends StatelessWidget {
+  const AreaCard({
+    required this.c,
+    required this.area,
+    this.mode = Mode.detective,
+    super.key,
+  });
+
+  final CaseDef c;
+  final int area;
+  final Mode mode;
+
+  @override
+  Widget build(BuildContext context) => Column(
+    key: ValueKey<String>('area-card-$area'),
+    mainAxisSize: MainAxisSize.min,
+    crossAxisAlignment: CrossAxisAlignment.start,
+    children: <Widget>[
+      Text(
+        words.name(NameKind.area, c.areas[area].name, place: c.setting),
+        style: Theme.of(context).textTheme.titleMedium,
+      ),
+      const SizedBox(height: 6),
+      ClueText(termText(termOf('area'), mode)),
+    ],
+  );
+}
+
 /// One drawing of an object as a grid shows it: the image, the quarter
 /// turns that lay it the way it lies, and its mirrors (as [LongArt]).
 class ShownDrawing {
@@ -697,6 +730,7 @@ Future<void> showTerm(
   AnimationController? spotlight,
 }) {
   final object = objectOfLink(id);
+  final area = areaOfLink(id);
   return showModalBottomSheet<void>(
     context: context,
     showDragHandle: true,
@@ -708,7 +742,13 @@ Future<void> showTerm(
     builder: (context) => SafeArea(
       child: SingleChildScrollView(
         padding: const EdgeInsets.fromLTRB(20, 0, 20, 20),
-        child: object == null
+        child: area != null && c != null
+            ? AreaCard(c: c, area: area, mode: mode)
+            // An area's name with no case to light it in: the card of the
+            // word "area" (problem 111).
+            : area != null
+            ? TermCard(termOf('area'), mode: mode, numbers: numbers)
+            : object == null
             ? TermCard(termOf(id), mode: mode, numbers: numbers)
             : ObjectCard(name: object.name, sit: object.sit, c: c, mode: mode),
       ),

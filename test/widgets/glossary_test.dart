@@ -270,7 +270,11 @@ void main() {
     final inArea = c.clues.firstWhere((Clue x) => x is Is && x.test is InArea);
     final spans = linkedClue(c, inArea);
     expect(spans.singleWhere((ClueSpan s) => s.term == 'in').text, 'in');
-    // An area's name is not an object: it stays plain bold.
-    expect(spans.where((ClueSpan s) => s.term != null), hasLength(1));
+    // An area's name opens its area (owner, 2026-12-07, problem 111:
+    // "Everywhere tappable"; plain bold until then).
+    expect(
+      spans.where((ClueSpan s) => s.term != null).map((ClueSpan s) => s.term),
+      <String>['in', areaLinkOf(((inArea as Is).test as InArea).areas.first)],
+    );
   });
 }

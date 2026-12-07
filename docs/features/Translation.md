@@ -22,6 +22,8 @@ Eight languages, chosen in the game, in this order in the list:
 | English (UK) | en-GB | built: the language the game is written in |
 | English (US) | en-US | built: British English with a list of differences |
 | French | fr | agent draft, offered, not reviewed |
+| German | de | agent draft of 2026-12-07, offered, read by ChatGPT only, not by a native speaker (below, "German") |
+| Italian | it | agent draft of 2026-12-07, offered, read by ChatGPT only, not by a native speaker (below, "Italian") |
 | Polish | pl | agent draft, offered, not reviewed |
 | Portuguese (Brazil) | pt-BR | agent draft, offered, not reviewed |
 | Portuguese (Portugal) | pt-PT | agent draft (the Brazilian text with its own words), offered, not reviewed |
@@ -38,7 +40,9 @@ Eight languages, chosen in the game, in this order in the list:
 - **The agent writes the drafts**, and for each language a review prompt in
   `output/translation/`, which the owner gives to a second reader. *Why a second reader
   (2026-11-27):* a translation is not shipped on the word of the one who wrote it.
-- **German left the plan** on 2026-12-01 (`docs/History.md`).
+- **German is back** (owner, 2026-12-07: "please translate to German and Italian"): an
+  agent draft in `lib/engine/lang/de/`, on the menu as the others. *Why:* the owner's
+  word; it had left the plan on 2026-12-01 (`docs/History.md`).
 - **Unreviewed languages stay on the menu, as drafts, until the release** (owner's
   ruling of 2026-12-01, by multiple choice: "Keep them on the menu"). *Why:* the owner
   tests the game in them, and the people who review a language need to see it in the
@@ -85,7 +89,7 @@ Everything is in `lib/engine/lang/` (pure Dart, part of the engine):
 | `catalogue.dart` | **The one list of everything a wording must be able to say** (next section). |
 | `todo.dart` | `WordingTodo`: what a new language is until it is written (never offered). No language uses it since the evening of 2026-12-01; it waits for the next one. |
 | `en/` | English: `en_gb.dart` and its mixins (statements, story and hints, screens, glossary), and `en_us.dart`. |
-| `fr/`, `pl/`, `pt/`, `ro/`, `es/` | One folder per language, each a full agent draft (statements, story, screens, glossary, lessons, names); `pt/` holds both Portuguese wordings (`pt_br.dart`, `pt_pt.dart`). |
+| `fr/`, `de/`, `it/`, `pl/`, `pt/`, `ro/`, `es/` | One folder per language, each a full agent draft (statements, story, screens, glossary, lessons, names); `pt/` holds both Portuguese wordings (`pt_br.dart`, `pt_pt.dart`). |
 
 `lib/engine/wording.dart` keeps the functions the rest of the code always called
 (`describeClue`, `describeSolved`, `tierLabel` ...). Each now hands the question to
@@ -531,7 +535,12 @@ problems of that day); every language says the same:
   | rose bush | rose bush | tufă de trandafiri | rosal | rosier | krzew róży | roseira |
 
   The plain bush is drawn with red berries. All but English and Romanian are agent
-  drafts (TODO 142). *Why:* a statement means one kind (`Clue.holds` tests the kind), so
+  drafts (TODO 142). **Since 2026-12-07** the bookcase is "tall" in every language
+  (owner, problem 112: "Every language"; it is drawn standing up, so "wide" told the
+  player the wrong shape): en "tall bookcase", ro "bibliotecă înaltă" (the owner's, its
+  overlap with the Library "Bibliotecă" still allowed), es "estantería alta", fr
+  "bibliothèque haute", pl "wysoka biblioteczka", pt-BR and pt-PT "estante alta". The
+  table above is the ruling of 2026-12-04. *Why:* a statement means one kind (`Clue.holds` tests the kind), so
   a name that also reads as another kind gives the player two answers.
   `test/lang/object_names_test.dart` reads every pair of kinds of every place in every
   language, word by word ("estante" is not inside "estantería"; "raft" is inside "raft
@@ -655,9 +664,21 @@ English and Romanian approved; French, Spanish, Portuguese and Polish are agent 
   Portuguese "no", "do"; Polish has no article. A denied possession keeps its "no"
   ("niciun", "pas de", "ningún", "nenhum").
 - **The solved line** (GEN-075, problem 95): "**Dana** found the kitten on the bed in the
-  **Bedroom**." / "**Dana** a găsit pisoiul în **dormitor**, pe pat."; "**Ben** took the ruby
-  from the rug in the **Hall**." / "**Ben** a luat rubinul în **hol**, de pe covor." (English
-  order since 2026-12-06, owner, review walkthrough: the object first, "from" for a theft.)
+  **Bedroom**." / "**Dana** a găsit pisoiul în **dormitor**, pe pat."; "**Ben** found the
+  ruby on the rug in the **Hall**." / "**Ben** a găsit rubinul în **hol**, pe covor."
+  (English order since 2026-12-06, owner, review walkthrough: the object first. Until
+  2026-12-07 a theft: "took the ruby from the rug" / "a luat rubinul ..., de pe covor".)
+- **Nothing is stolen** (owner, 2026-12-07, problems 109 and 110: "This shifts the game
+  perspective over on a more positive side"; GEN-059, GEN-060). Detective mode says lost and
+  found in every language: the card "The lost ruby." (fr « Le rubis perdu. », es "El rubí
+  perdido.", pl "Zagubiony rubin.", pt "O rubi perdido.", ro "Rubinul pierdut."); the
+  solved line with "found" (fr "a trouvé", es "encontró", pl "znalazł / znalazła", pt-BR
+  "achou", pt-PT "encontrou", ro "a găsit"); who a lesson looks for is "the one who found
+  the ruby" (fr « celui / celle qui a trouvé le rubis », es "quien encontró el rubí", pl
+  "ten, kto znalazł rubin / ta, która znalazła rubin", pt "quem achou / encontrou o rubi",
+  ro "cel / cea care a găsit rubinul"). No language has a thief, "volé", "robado",
+  "skradziony", "roubado" or "furat" any more; `test/lang/no_theft_words_test.dart` keeps
+  it so. All but English are agent drafts (TODO 142).
 - **The Tulip Garden** (GEN-076, problems 88 and 89): "in the Tulip Garden" / "în grădina cu
   lalele", never "among the tulips".
 - **Vehicles** (GEN-078): a person or a Christmas friend is in a vehicle, a cat on it; the
@@ -792,3 +813,82 @@ Areas now over the tab's 12 letters, to be looked at on a phone (the Spanish rev
 measure of 2026-12-04, TODO 241): French "Toit-terrasse" (13), Spanish "Huerto frutal"
 (13), Polish "Sala dinozaurów" (15); the places in no pack ("Sala de trabajo", "Cameră de
 copiere") are not drawn yet.
+
+## German (2026-12-07)
+
+**German is back** (owner, 2026-12-07: "please translate to German and Italian"; it had
+left the plan on 2026-12-01, `docs/History.md`). Written by an agent that day in
+`lib/engine/lang/de/` (names, titles, statements, story and hints, screens, glossary,
+lessons), on the menu as a draft like the other six (the ruling of 2026-12-01, "Keep them
+on the menu"); no native speaker has read it (TODO 142). Its terminology table is at the
+top of `de.dart`: Feld, Zeile, Spalte, Raster, Bereich, neben, vor, weiter oben, allein,
+Aussage, Tipp, Fall; "benachbart" for the no-touching rule, never "neben"; the player is
+"du". It carries every ruling above from the start: lost and found, never a theft word
+(`test/lang/no_theft_words_test.dart` lists German's: gestohlen, stehlen, Dieb, Diebstahl,
+geklaut ...); the "tall bookcase" ("hohes Bücherregal") and the "small bookshelf"; the toy
+rack ("Spielzeugregal"); the links of areas, objects and terms in statements, rule lines
+and the solved line; Santa and Mrs Claus local ("Weihnachtsmann", "Frau Weihnachtsmann").
+
+- **A case title has no article in German** ("Seltsamer Sessel in der Diele"). *Why:* a
+  title must read in 42 characters in every language, or the generator chooses another
+  and the packs change (GEN-033, `titleMostChars`); "Der/Die/Das" made 117 titles too long.
+  No screen shows a case's title (APP-UX-025). Some title nouns are short for the same
+  reason ("Strumpf", "Trommel"); the statements keep the full names.
+- **What German needed in the shared tests:** the size and shape pairs of GEN-069 every
+  language has (`object_names_test.dart`), two false matches of the area test
+  (`area_names_test.dart`: "Stube" / "Stuhl", "Kanal" / "Kanu"), and its words in
+  `story_words_test.dart`. Listed for the owner in `output/translation/ai/de_owner_list.md`.
+
+**Reviewed by ChatGPT only** (owner, 2026-12-07: "Use only Chatgpt for review, do not use
+Gemini for review (because it is too expensive)"): German and Italian are read by ChatGPT
+and the agent, not by Gemini. *Why:* the cost of Gemini's long reads. With two readers,
+the rule of "Reviews by ChatGPT and Gemini" becomes: a correction both agree on is
+applied; everything else, every change of meaning and every note on the English goes to
+the owner as a before/after list. German's answer: `output/translation/ai/de_chatgpt.md`
+(108 rows, "needs fixes"); about 85 applied, the rest in `de_owner_list.md` (TODO 264).
+
+## Italian (2026-12-07)
+
+**Italian is new** (owner, 2026-12-07: "please translate to German and Italian"). Written by
+an agent that day in `lib/engine/lang/it/` (names, titles, statements, story and hints,
+screens, glossary, lessons), on the menu as a draft like the others (the ruling of
+2026-12-01, "Keep them on the menu"); no native speaker has read it (TODO 142). Its
+terminology table is at the top of `it.dart`: casella, riga, colonna, griglia, zona, su,
+accanto a, davanti a, più in alto, da solo, dichiarazione, indizio, caso; "adiacente" for
+the no-touching rule, never "accanto"; the player is "tu". It carries every ruling above
+from the start: lost and found, never a theft word (`test/lang/no_theft_words_test.dart`
+lists Italian's: rubato, rubare, ladro, furto ...); the "tall bookcase" ("libreria alta")
+and the "small bookshelf" ("libreria piccola"); the toy rack ("rastrelliera dei
+giocattoli"); the links of areas, objects and terms in statements, rule lines and the
+solved line; Santa and Mrs Claus local ("Babbo Natale", "Mamma Natale").
+
+- **The noun type** (`ItNoun`, `it_names.dart`) keeps gender and number and finds the
+  article from the word ("il", "lo", "l'", "la", "i", "gli", "le"; "lo chalet"), joins it to
+  the preposition ("nella", "sull'", "dei") and keeps each area's own preposition: "nella
+  **Cucina**", "sul **Ponte**", "al **Bar**", "in **1ª classe**". *Why:* Italian joins
+  preposition and article in one word, so a sentence cannot put an article in front of a
+  name made elsewhere.
+- **"su" for objects**, "in" only for a box, a basket, a cat bed, a cat tunnel and a
+  person in a car. *Why:* Italian says "sull'albero" of a cat in a tree and "sull'autobus"
+  of a passenger; the square is the same (GEN-078 decides the meaning, not the word).
+- **Italian changes no pack** (GEN-033): every shipped title is 42 characters or fewer in
+  Italian and none reads like another, checked against the packs on 2026-12-07. *Why:* the
+  generator chooses titles that fit 42 characters in every language; a longer Italian
+  title would make it choose another and change the packs. Some title words and area names
+  are short for it (listed for the owner).
+- **What Italian needed in the shared tests:** the size and shape pairs of GEN-069 every
+  language has (`object_names_test.dart`), one approved overlap and eight false matches of
+  the area test (`area_names_test.dart`), its words in `story_words_test.dart` and
+  `no_theft_words_test.dart`, its code in `layer_test.dart`; in the tooling its entry in
+  `reviewedLanguages` (`lib/services/review_prompts.dart`) and its terminology file in
+  `tool/write_review.dart`.
+
+**Reviewed by ChatGPT only** (the ruling above). The whole file (287 KB) got no answer in
+1800 s, so it went in three parts, the terminology table in each (`it_part1.md` to
+`it_part3.md` beside `it.md`); answers `output/translation/ai/it_part1_chatgpt.md` to
+`it_part3_chatgpt.md` (about 200 rows, "needs fixes" in all three). About 148 applied (among
+them "quelli **con** il cappello", "Dichiarazione di **Anna**:", "in questa casella non c'è
+nessuna sedia", the grid name in «», the snow globe "sfera di neve" (not a snowball), the toy
+drum "tamburo giocattolo" (not a tambourine), the rose bush "cespuglio di rose", the glossary
+and most lesson lines); 52 not applied and 12 notes on the English are in
+`output/translation/ai/it_owner_list.md` (TODO 265).

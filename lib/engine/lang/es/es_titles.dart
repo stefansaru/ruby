@@ -61,7 +61,6 @@ const Map<String, EsAdj> esTitleAdjectives = <String, EsAdj>{
   'Wrong': EsAdj('equivocado'),
   'Spare': EsAdj('de repuesto', fixed: true),
   'Forgotten': EsAdj('olvidado'),
-  'Stolen': EsAdj('robado'),
   'Secret': EsAdj('secreto'),
   'Old': EsAdj('viejo'),
   'Silent': EsAdj('silencioso'),
@@ -452,7 +451,7 @@ const Map<String, EsNoun> esTitleNouns = <String, EsNoun>{
   'Stocking': EsNoun.m('calcetín'),
   'Toy Train': EsNoun.m('trenecito'),
   'Toy Drum': EsNoun.m('tamborcito'),
-  // What is stolen: a Detective title names it since 2026-12-03 ("The
+  // What is lost: a Detective title names it since 2026-12-03 ("The
   // Sparkling Ruby"; GEN-033; agent drafts, TODO 142). Key, Pocket
   // Watch and Painting are above.
   'Ruby': EsNoun.m('rubí'),

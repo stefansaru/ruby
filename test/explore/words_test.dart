@@ -187,7 +187,8 @@ class Names {
             'driver seat' => "driver's seat",
             // No name inside another (owner, 2026-12-04, problems 73, 77).
             'bookshelf' => 'small bookshelf',
-            'bookcase' => 'wide bookcase',
+            // "tall bookcase" since 2026-12-07 (owner, problem 112).
+            'bookcase' => 'tall bookcase',
             'bush' => 'berry bush',
             // The Ship's deck things (owner, 2026-12-04, problem 79).
             'rope coil' => 'rope',

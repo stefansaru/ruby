@@ -45,7 +45,7 @@ Anna is on the only chair (column 2, row 2). Ben is beside the table, in the Kit
 row 2 is Anna's, so he is in column 4, row 1 or row 3. Cora is in the Pond beside the
 tree: column 1, row 3 or column 2, row 4, and column 2 is Anna's, so column 1, row 3. That
 takes row 3, so Ben is in row 1. Dan, the silent piece, gets the last free row and column:
-column 3, row 4, in the Pond with Cora. Cora is the thief (the murderer until 2026-12-02, GEN-059). (The game names a square by
+column 3, row 4, in the Pond with Cora. Cora found the ruby (the thief until 2026-12-07, the murderer until 2026-12-02, GEN-059). (The game names a square by
 column and row since 2026-12-01, APP-GAM-014; the format itself numbers rows and columns
 in `open` and `solution` lines and never used letters.)
 

@@ -236,7 +236,7 @@ victim V Vera f
       final step = LogicStep(Technique.counting, clue: silentRule);
       expect(
         describeStep(c, step),
-        'Only one person took the ruby, so its area holds the ruby and '
+        'Only one person found the ruby, so its area holds the ruby and '
         'exactly **one** person.',
       );
       expect(describeStep(c, step, mode: Mode.cat), contains('mouse'));
@@ -298,7 +298,7 @@ victim V Vera f
       expect(
         describeSolved(solved, pos),
         // GEN-075 (owner, 2026-12-05, problem 95).
-        '**Dan** took the ruby in the **Hall**.',
+        '**Dan** found the ruby in the **Hall**.',
       );
       expect(
         describeSolved(solved, pos, Mode.cat),
@@ -313,7 +313,8 @@ victim V Vera f
         expect(steps[2], startsWith('**Find.**'));
       }
       expect(howToPlay(Mode.cat).join(), isNot(contains('thief')));
-      expect(howToPlay().join(), contains('**thief**'));
+      expect(howToPlay().join(), isNot(contains('thief')));
+      expect(howToPlay().join(), contains('**found**'));
       expect(howToPlay().join(), isNot(contains('mouse')));
     });
   });

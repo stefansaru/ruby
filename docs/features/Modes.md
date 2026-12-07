@@ -1,5 +1,17 @@
 # Modes: detective, cats and a mouse, Christmas
 
+**2026-12-07, no theft (owner, problems 109 and 110; GEN-059, GEN-060).** Detective mode
+says "lost" and "found" instead of "stolen", "took" and "thief", everywhere and in every
+language. The owner: "This shifts the game perspective over on a more positive side." The
+mode keeps the name Detective. The approved English: the card "The lost ruby. Exactly one
+person is in its area."; the solved line "Ben found the ruby on the rug in the Hall."; How
+to play "What is lost has no statement of its own: look for it on the square left over.
+The one person in the same area found it."; the rule line "The one who found the ruby was
+the only person in its area."; who a lesson looks for, "the one who found the ruby"; the
+glossary's "what was lost"; the counting hint "Only one person found the ruby, so ...".
+"Stolen" left the title words (GEN-033). Where the paragraphs and tables below say
+"stolen", "took" or "thief", they tell the words of 2026-12-02 to 2026-12-07.
+
 **2026-12-02, no victim (GEN-059, GEN-060).** The owner: "instead of victim, we should find a
 ruby instead. So no murder keyword anywhere, this would help the rating, and make the book
 more child friendly". The game is "Ruby Detective Sudoku" (a working name, TODO 49). Every
@@ -37,7 +49,7 @@ stays in the menu. The menu has the rules of each mode (APP-UX-028; `Wording.rul
 |---|---|---|
 | Never two people in one row or one column. | Never two cats in one row or one column. | Never two friends in one row or one column. |
 | Nobody stands on furniture that fills a square. | Cats can also sit on tables, shelves and other furniture. | Reindeer stay out of houses, shops, halls and vehicles. |
-| The thief was the only person in an area with the ruby. | Cats don't go in the water. | Frosty never goes indoors or into vehicles. |
+| The one who found the ruby was the only person in its area. (since 2026-12-07) | Cats don't go in the water. | Frosty never goes indoors or into vehicles. |
 | | The cat alone in an area with the mouse found it. | The friend alone in an area with the lost thing found it. |
 
 The Christmas lines are the case's rule lines merged with the vehicles (owner, 2026-12-05,
@@ -118,12 +130,12 @@ Cat mode was first told as a missing kitten that a cat was hiding (2026-11-25). 
 changed it on 2026-11-26 to **cats finding a mouse**, and chose "found" over "caught" so
 that nothing happens to the mouse.
 
-| | Detective (owner, 2026-12-02) | Cat |
+| | Detective (owner, 2026-12-02; lost and found since 2026-12-07) | Cat |
 |---|---|---|
-| Silent piece's card | The stolen ruby. Exactly one person is in its area. | The hidden mouse. Exactly one cat is in its area. |
-| Solved (since 2026-12-05, GEN-075; object first since 2026-12-06) | Ben took the ruby from the rug in the Hall. | Dana found the kitten on the bed in the Bedroom. |
-| How to play, step 3 (books only since 2026-12-01; words of 2026-12-06) | What was stolen has no statement of its own: look for it on the square left over. The one person in the same area as it is the thief: they took it. | The mouse, or whatever else is hidden or lost, has no statement of its own: look for it on the square left over. The one cat in the same area found it. |
-| Hint, counting step | Only one person took the ruby, so its area holds the ruby and exactly one person. | Only one cat found the mouse, so its area holds the mouse and exactly one cat. |
+| Silent piece's card | The lost ruby. Exactly one person is in its area. | The hidden mouse. Exactly one cat is in its area. |
+| Solved (since 2026-12-05, GEN-075; object first since 2026-12-06) | Ben found the ruby on the rug in the Hall. | Dana found the kitten on the bed in the Bedroom. |
+| How to play, step 3 (books only since 2026-12-01; words of 2026-12-07) | What is lost has no statement of its own: look for it on the square left over. The one person in the same area found it. | The mouse, or whatever else is hidden or lost, has no statement of its own: look for it on the square left over. The one cat in the same area found it. |
+| Hint, counting step | Only one person found the ruby, so its area holds the ruby and exactly one person. | Only one cat found the mouse, so its area holds the mouse and exactly one cat. |
 
 Until 2026-12-02 the detective's first find was a victim ("The victim. She was alone with
 the murderer."; "Ben is the murderer."); `docs/History.md`.
@@ -235,7 +247,7 @@ Since 2026-12-02 (owner: ten things per mode, "All things in equal turn"; GEN-05
 
 | Story | Finds, in turn | Card of the silent piece | Solved line ends |
 |---|---|---|---|
-| Detective | ruby, wallet, necklace, crown, pocket watch, painting, gold coin, diamond ring, key, piggy bank | The stolen ruby. Exactly one person is in its area. | Anna took it. |
+| Detective | ruby, wallet, necklace, crown, pocket watch, painting, gold coin, diamond ring, key, piggy bank | The lost ruby. Exactly one person is in its area. | Anna found it. |
 | Cats | mouse, kitten (both named), fish, ball of wool, toy bird, collar bell, feather toy, cat treat bag, sardine tin, sock | The hidden mouse. / The lost sock. Exactly one cat is in its area. | Ben found it. |
 | Christmas | present, star, sleigh bell, mitten, candy cane, snow globe, stocking, wreath, toy train, toy drum (the case says which) | The lost star. Exactly one friend is in its area. | Santa found it. |
 
@@ -340,7 +352,7 @@ what is lost changes from case to case; always in the menu, not only in December
   candy cane, a snow globe, a stocking, a wreath, a toy train or a toy drum; each place
   loses each thing. **The lost reindeer is retired** (owner, the evening of 2026-12-01:
   "Replace it"): reindeer are characters now, and the toy drum took its place. It is the
-  silent piece, as the stolen thing is in a detective case, has the letter `?`, and the title names it
+  silent piece, as the lost thing is in a detective case, has the letter `?`, and the title names it
   ("The Lost Star", "The Golden Snow Globe"). Sixty adjectives and ten things give the
   600 cases 600 different titles. The title adjective "Frosty" became "Icy" on 2026-12-01
   so that no title reads as the snowman's (the agent's proposal; TODO 112). All ten are

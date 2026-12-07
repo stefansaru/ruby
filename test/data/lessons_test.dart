@@ -262,7 +262,9 @@ void main() {
     const raw = '{TheV} and {V}: {A} is {culprit}, one {one} of the {ones}.';
     expect(
       lessonText(raw, c),
-      'The ruby and the ruby: Anna is the thief, one person of the people.',
+      // "the thief" until 2026-12-07 (owner, problems 109 and 110).
+      'The ruby and the ruby: Anna is the one who found the ruby, one person '
+      'of the people.',
     );
     expect(
       lessonText(raw, c, Mode.cat),
