@@ -155,7 +155,7 @@ const Map<String, N> brPlurals = <String, N>{
   'service counter': ('guichês', 'mp'),
   'serving counter': ('balcões de servir', 'mp'),
   'shelf': ('prateleiras', 'fp'),
-  'ship wheel': ('lemes', 'mp'),
+  'ship wheel': ('timões', 'mp'),
   'shop counter': ('caixas registradoras', 'fp'),
   'skylight': ('claraboias', 'fp'),
   'sledge': ('trenozinhos', 'mp'),
@@ -337,7 +337,9 @@ const Map<String, N> brObjects = <String, N>{
   'flower stall': ('banca de flores', 'f'),
   'spice sacks': ('sacas de especiarias', 'fp'),
   'safe': ('cofre', 'm'),
-  'ship wheel': ('leme', 'm'),
+  // The wheel one steers by, as drawn; "leme" is the rudder under the
+  // water (ChatGPT review, 2026-12-07).
+  'ship wheel': ('timão', 'm'),
   'deckchair': ('poltrona de praia', 'f'),
   'camp chair': ('poltrona dobrável', 'f'),
   'saddle rack': ('suporte de arreios', 'm'),

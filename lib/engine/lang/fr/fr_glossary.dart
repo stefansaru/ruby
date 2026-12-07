@@ -14,7 +14,9 @@ const Map<String, (String title, String text)> frGlossary =
       // has read it (TODO 142).
       'area': (
         'Zone',
-        'Une pièce ou un espace de la carte, entouré de murs épais, avec son '
+        // « grille », never « carte » (owner: "grid", never "map"; ChatGPT
+        // review, 2026-12-07).
+        'Une pièce ou un espace de la grille, entouré de murs épais, avec son '
             'nom sur une étiquette. Tous ceux qui sont dans la même zone la '
             'partagent.',
       ),
@@ -65,8 +67,10 @@ const Map<String, (String title, String text)> frGlossary =
       ),
       'front': (
         'Devant',
-        "Une porte ou une fenêtre se trouve sur un côté d'une case. Celui qui "
-            'est sur cette case est **devant** elle. Une porte entre deux '
+        // « devant la porte ou la fenêtre »: « devant elle » could be the
+        // square (ChatGPT review, 2026-12-07).
+        "Une porte ou une fenêtre se trouve sur un côté d'une case. Sur cette "
+            'case, on est **devant** la porte ou la fenêtre. Une porte entre deux '
             'zones a une case devant elle de chaque côté.',
       ),
       'edge': (
@@ -228,7 +232,10 @@ const Map<String, (String title, String text)> frGlossary =
 /// Agent draft (TODO 142).
 const String frOnCats =
     '**Sur** un objet veut dire sur sa case. Un chat peut être sur beaucoup '
-    "d'objets : une chaise, une bibliothèque, un arbre. **Dans** un arbre, un "
+    // « bibliothèque haute », the tall bookcase's whole name: « une
+    // bibliothèque » could be the small one (ChatGPT review, 2026-12-07).
+    "d'objets : une chaise, une bibliothèque haute, un arbre. **Dans** un "
+    'arbre, un '
     // owner, 2026-12-06 (review walkthrough): a fireplace, not a table.
     "carton ou un panier, c'est comme être dessus. D'autres, comme une "
     'cheminée, remplissent leur case et aucun chat ne peut y être. Les chats ne '

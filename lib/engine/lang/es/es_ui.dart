@@ -58,11 +58,15 @@ mixin EsUi on WordingBase, EsNames, EsCommon {
       // owner, 2026-12-06 (review walkthrough): never two, as a grid may have an empty column.
       ('Nunca dos personas en una misma fila o columna.', 'person'),
       // ChatGPT + Gemini review, 2026-12-06: the cards' "ocupa su casilla".
-      ('Nadie está sobre un mueble que ocupa toda su casilla.', 'person'),
+      // "puede": a rule, not where people happen to be (ChatGPT review,
+      // 2026-12-07).
+      ('Nadie puede estar sobre un mueble que ocupa toda su casilla.', 'person'),
       // Owner, 2026-12-07 (problems 109 and 110; "El ladrón era la única
       // persona en una zona con el rubí." until then). DRAFT, TODO 142.
+      // "la zona del rubí", not "su zona", the finder's own (ChatGPT
+      // review, 2026-12-07).
       (
-        'Quien encontró el rubí era la única persona en su zona.',
+        'Quien encontró el rubí era la única persona en la zona del rubí.',
         'thing',
       ),
     ],
@@ -85,10 +89,12 @@ mixin EsUi on WordingBase, EsNames, EsCommon {
         'Los renos no entran en casas, tiendas, salas ni vehículos.',
         'reindeer',
       ),
-      ('Frosty nunca entra bajo techo ni en vehículos.', 'frosty'),
+      // "está bajo techo", not "entra bajo techo"; "objeto perdido" for the
+      // Christmas things (ChatGPT review, 2026-12-07).
+      ('Frosty nunca está bajo techo ni dentro de un vehículo.', 'frosty'),
       // ChatGPT + Gemini review, 2026-12-06 (as the cats' line).
       (
-        'El amigo que estaba a solas con la cosa perdida en una zona la '
+        'El amigo que estaba a solas con el objeto perdido en una zona lo '
             'encontró.',
         'thing',
       ),
@@ -102,14 +108,28 @@ mixin EsUi on WordingBase, EsNames, EsCommon {
     final who = mode == Mode.christmas ? 'Los amigos' : 'Las personas';
     return switch (use) {
       ObjectUse.inside1 => '$who pueden ir dentro.',
-      ObjectUse.inside2 => '$who pueden ir dentro, delante o detrás.',
-      ObjectUse.inside3 => '$who pueden ir dentro, delante, en medio o detrás.',
+      // The front and the back of the vehicle, inside it: "delante o
+      // detrás" read as outside (ChatGPT review, 2026-12-07).
+      ObjectUse.inside2 =>
+        '$who pueden ir dentro, en la parte delantera o en la trasera.',
+      ObjectUse.inside3 =>
+        '$who pueden ir dentro, en la parte delantera, en el centro o en la '
+            'trasera.',
       ObjectUse.tractorSeat => '$who solo pueden ir en el asiento de atrás.',
-      ObjectUse.getIn => '$who pueden meterse dentro.',
+      // Where one may be, as the English "can be in it" (ChatGPT review,
+      // 2026-12-07; "meterse dentro" until then).
+      ObjectUse.getIn => '$who pueden estar dentro.',
       ObjectUse.standOn => '$who pueden ponerse encima.',
       ObjectUse.nobody => 'Nadie puede estar aquí.',
       ObjectUse.catsOnTop => 'Los gatos pueden sentarse encima.',
-      ObjectUse.catsOn => 'Los gatos pueden ponerse encima.',
+      // "sentarse", the English "sit"; "en él" for the kinds a cat is in, as
+      // the statements say "en el manzano" ([esInKinds]; ChatGPT review +
+      // agent, 2026-12-07; "ponerse encima" for every kind until then).
+      ObjectUse.catsOn =>
+        esInKinds.contains(object)
+            ? 'Los gatos pueden estar en '
+                  '${esObjects[object] == null ? 'este objeto' : _ello(esObjects[object]!)}.'
+            : 'Los gatos pueden sentarse encima.',
       ObjectUse.noCat => 'Ningún gato puede estar aquí.',
       ObjectUse.reindeerFrosty => 'Los renos y Frosty no pueden estar aquí.',
     };
@@ -165,10 +185,10 @@ mixin EsUi on WordingBase, EsNames, EsCommon {
       'Jini Solutions es un pequeño estudio independiente de aplicaciones '
       'en Bucarest, Rumanía.';
   @override
+  // Not the English "shoulders", as French (ChatGPT review, 2026-12-07).
   String get licencesThanks =>
-      'Este juego se sostiene sobre los hombros del software de código '
-      'abierto. Damos las gracias a todas las personas que lo crean y lo '
-      'mantienen.';
+      'Este juego se apoya en software de código abierto. Damos las gracias '
+      'a todas las personas que lo crean y lo mantienen.';
   @override
   String get licencesSearchHint => 'Buscar licencias';
   @override
@@ -188,7 +208,8 @@ mixin EsUi on WordingBase, EsNames, EsCommon {
   @override
   String get randomMaking => 'Creando un caso…';
   @override
-  String get randomMakingLong => 'Creando un caso… puede tardar unos minutos';
+  // A capital after the ellipsis (ChatGPT review, 2026-12-07).
+  String get randomMakingLong => 'Creando un caso… Puede tardar unos minutos';
   @override
   String get randomCancel => 'Cancelar';
   @override
@@ -282,7 +303,9 @@ mixin EsUi on WordingBase, EsNames, EsCommon {
     // The cats' card (owner, 2026-12-04, "Approve all"): "en" for the
     // kinds a cat is in ([esInKinds]). Agent draft (TODO 142).
     final who = mode == Mode.cat ? 'Un gato' : 'Alguien';
-    final on = mode == Mode.cat && esInKinds.contains(object) ? 'en' : 'sobre';
+    // "en" for everyone in the bathtub (owner, 2026-12-07, problem 118;
+    // ChatGPT review, 2026-12-07: the card still said "sobre ella").
+    final on = esInKinds.contains(object) ? 'en' : 'sobre';
     if (n == null) return '$who puede estar $on este objeto.';
     return '$who puede estar $on ${_ello(n)}.';
   }
@@ -345,9 +368,12 @@ mixin EsUi on WordingBase, EsNames, EsCommon {
           'casillas, está «$on» $the, no «junto a» $other $ofThe.';
     }
     // The meaning of the owner's English of 2026-12-01: on one of the
-    // squares is "on" the object, not "beside" the square next to it.
+    // squares is "on" the object, not "beside" the square next to it; "en"
+    // the bathtub (owner, 2026-12-07, problem 118; ChatGPT review,
+    // 2026-12-07: «sobre» la bañera until then).
+    final on = esInKinds.contains(object) ? 'en' : 'sobre';
     return '$covers $many casillas. Si alguien está en una de las casillas, '
-        'se considera que está «sobre» $the, no «junto a» la casilla vecina '
+        'se considera que está «$on» $the, no «junto a» la casilla vecina '
         '$ofThe.';
   }
 
@@ -389,6 +415,9 @@ mixin EsUi on WordingBase, EsNames, EsCommon {
     'sig' => '${fem ? 'la siguiente' : 'el siguiente'} $noun',
     'alsig' => '${fem ? 'a la siguiente' : 'al siguiente'} $noun',
     'unico' => '${fem ? 'la única' : 'el único'} $noun',
+    // "ninguna persona", "ningún gato" (lesson 3; ChatGPT review + agent,
+    // 2026-12-07: "nadie" spoke of people to the cats).
+    'ningun' => '${fem ? 'ninguna' : 'ningún'} $noun',
     'otro' => fem ? 'otra' : 'otro',
     _ => null,
   };

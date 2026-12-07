@@ -101,7 +101,7 @@ mixin DeUi on WordingBase, DeCommon, DeStatements {
       ObjectUse.catsOnTop => 'Katzen können oben darauf sitzen.',
       ObjectUse.catsOn => 'Katzen können darauf sitzen.',
       ObjectUse.noCat => 'Hier kann keine Katze sein.',
-      ObjectUse.reindeerFrosty => 'Rentiere und Frosty können nicht hier sein.',
+      ObjectUse.reindeerFrosty => 'Rentiere und Frosty dürfen hier nicht sein.',
     };
   }
 
@@ -261,7 +261,10 @@ mixin DeUi on WordingBase, DeCommon, DeStatements {
       mode == Mode.cat
       ? 'Eine Katze kann ${deInKinds.contains(object) ? 'darin' : 'darauf'} '
             'sein.'
-      : 'Jemand kann darauf sein.';
+      // "darin" for the bathtub too, as English (owner, 2026-12-07,
+      // problem 118; ChatGPT review and agent, second round).
+      : 'Jemand kann ${deInKinds.contains(object) ? 'darin' : 'darauf'} '
+            'sein.';
 
   /// One sentence, the size in it (owner, 2026-12-04, problem 76): "Er
   /// füllt seine beiden Felder: Niemand kann dort sein."
@@ -313,7 +316,11 @@ mixin DeUi on WordingBase, DeCommon, DeStatements {
           '$the, nicht „neben“ $other.';
     }
     // The owner's wording of 2026-12-01 for the bed, with each object's
-    // own name.
+    // own name; "in" the bathtub (owner, 2026-12-07, problem 118).
+    if (deInKinds.contains(object)) {
+      return '$covers Wer auf einem der Felder ist, gilt als „in“ $the, '
+          'nicht als „neben“ $other.';
+    }
     return '$covers Wer auf einem der Felder steht, gilt als „auf“ $the, '
         'nicht als „neben“ $other.';
   }

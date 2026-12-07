@@ -275,6 +275,27 @@ test/screens/review_shots_test.dart` (writes nothing without the variable). A la
 file is 200 to 270 KB, about 52k to 68k tokens: pasted whole into Claude or attached in
 ChatGPT. The earlier prompts below stay and still work.
 
+**Brought up to date on 2026-12-07** (owner: "please perform another iteration of reviews,
+on all the languages with ChatGPT only ... make sure that the review prompts are up to date
+with the recent changes ... include the things that we've agreed upon"; the rulings of the
+day settled, ChatGPT only checks their wording). The primer's rule 5 is now a section
+"Settled, not to be fixed": every owner ruling a reviewer could take for a mistake, each
+with its reason (lost and found, "people", the tall bookcase, the toy rack, whole tab names,
+in the bathtub, cats on statues, "pe sanie", "în cafenea", plurals and reachable objects in
+rule lines, the link marks of areas and water, "grid" and "case", the language list, and the
+earlier ones); `test/services/review_prompts_test.dart` holds it. Section 5 of a language
+file has a new table, "Rule lines and object cards, said about shipped cases": the cats'
+climbing line in each form, singular and plural, the linked water rule, the Christmas rule
+lines (only / kept out, no object, singular, plural), each line of an object's card in each
+mode (`ObjectUse`, the bathtub's "in" among them) and the bathtub's glossary card, each said
+about the first shipped case of its shape, links kept. *Why:* the catalogue's fixed case has
+no furniture top, sleigh or bathtub, so these lines were in no file. `shippedTellings` now
+tells each mode its own pack: until that day it told the Detective packs as cats too and
+left the cat pack out, so no real Cats line reached the files. A language file is now
+about 300 KB; for ChatGPT it is sent in four parts of about 85 KB (pt-PT three), the
+terminology table in each (`<code>_part<N>.md`, split at the sections by `reviewParts` and
+written by the same command for every file over 100 KB).
+
 **The earlier prompts (2026-12-01).**
 `dart run tool/write_review.dart <code>` writes `output/translation/review_<code>.md`
 and `review_<code>_forms.md`; `all` writes them for every language on the menu and an
@@ -428,7 +449,7 @@ dziewczynka" reads as children, and Santa and Mrs Claus are not); its cats are
 **Ruling of 2026-12-03** (multiple choice, "Local in every language", overriding the
 ruling below): Santa and Mrs Claus are said in each language's own words, option (b):
 fr Père Noël / Mère Noël; es Papá Noel / Mamá Noel; pt-BR Papai Noel / Mamãe Noel; pt-PT
-Pai Natal / Mãe Natal; ro Moș Crăciun / Mama Crăciun; pl Mikołaj / Pani Mikołajowa;
+Pai Natal / Mãe Natal; ro Moș Crăciun / Doamna Crăciun (Mama Crăciun until the owner's review walkthrough of 2026-12-06); pl Mikołaj / Pani Mikołajowa;
 en-GB Santa / Mrs Claus, en-US Santa / Mrs. Claus. The discs keep S and M. *Why:* in
 Brazil "Santa" reads as "a female saint", and French, Spanish and Portuguese children
 know their own names (tutorial audit D1). Each language does it in `personName`; the
@@ -737,7 +758,7 @@ English and Romanian approved; French, Spanish, Portuguese and Polish are agent 
   owner on 2026-12-06 after a second review (below, "Rulings of 2026-12-06"). All but English
   and Romanian are agent drafts (TODO 142).
 - **Two names of the same day** (owner, 2026-12-05): the Frozen Lake's **Boat House** is a
-  shed, Romanian "Hambar" ("Hambar nu Hangar"), French "Remise", Polish "Szopa" (problem
+  shed, Romanian "Hambar" ("Hambar nu Hangar"; "Magazie" since the owner's review walkthrough of 2026-12-06), French "Remise", Polish "Szopa" (problem
   101, approved); the kind `clock`, drawn as a clock on a post in the Clock Square, is a
   **street clock**, English "street clock", Romanian "ceas stradal", Portuguese "relógio de
   rua" (problem 103, approved; a wall clock until then, "ceas de perete", "relógio de

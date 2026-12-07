@@ -563,9 +563,12 @@ mixin RoStatements on WordingBase, RoNames, RoCommon {
     // "Nimeni ... cu altcineva" in every story ([mode] is not used): the
     // rule holds for the silent piece too, a mouse or a thing, and the
     // hints, the glossary and lesson 12 say the same words.
+    // "vecină cu cea a altcuiva": two squares are neighbours, not a square
+    // and a person (ChatGPT review + agent, 2026-12-07; "vecină cu
+    // altcineva" until then).
     if (c.noTouch) {
       out.add(
-        'Nimeni nu era pe o căsuță vecină cu altcineva, **nici măcar pe '
+        'Nimeni nu era pe o căsuță vecină cu cea a altcuiva, **nici măcar pe '
         'diagonală**.',
       );
     }

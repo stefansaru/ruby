@@ -53,8 +53,10 @@ esGlossary = <String, (String, String)>{
   'front': (
     'Delante de',
     'Una puerta o una ventana está en un lado de una casilla. Quien está '
-        'en esa casilla está **delante de** ella. Una puerta entre dos '
-        'zonas tiene una casilla delante en cada lado.',
+        'en esa casilla está **delante de** ella. Si una puerta separa dos '
+        // Not "una casilla delante en cada lado" (ChatGPT review,
+        // 2026-12-07).
+        'zonas, hay una casilla delante de la puerta a cada lado.',
   ),
   'edge': (
     'Borde',
@@ -106,8 +108,11 @@ esGlossary = <String, (String, String)>{
   ),
   'exactly': (
     'Distancia exacta',
-    '**Exactamente 2 filas más arriba** fija la distancia en filas y deja '
-        'libre la columna. Con las columnas es al revés.',
+    // "no fija la columna": "deja libre" read as an empty column (ChatGPT
+    // review, 2026-12-07).
+    '**Exactamente 2 filas más arriba** fija la distancia en filas, pero no '
+        'fija la columna. Si la distancia se da en columnas, no se fija la '
+        'fila.',
   ),
   'diagonal': (
     'Diagonal',
@@ -120,17 +125,19 @@ esGlossary = <String, (String, String)>{
   'steps': (
     'Pasos',
     // owner, 2026-12-06 (review walkthrough): the English changed.
-    'Los **pasos** son cuántas filas hacia arriba o hacia abajo más cuántas '
-        'columnas hacia la izquierda o la derecha hay que recorrer para ir '
-        'de una casilla a la otra. Dos filas hacia abajo y una columna hacia '
-        'un lado son 3 pasos.',
+    // A plain instruction, not "son cuántas ... más cuántas" (ChatGPT
+    // review, 2026-12-07).
+    'Para contar los **pasos** entre dos casillas, suma las filas que las '
+        'separan y las columnas que las separan. Dos filas hacia abajo y una '
+        'columna hacia un lado son 3 pasos.',
   ),
   'samearea': (
     'Misma zona',
     'Una **zona** es todo lo que queda dentro de las mismas paredes '
-        'gruesas; su nombre está escrito en ella. Estar en la **misma '
-        'zona** significa estar dentro de las mismas paredes, por muy '
-        'lejos que estén.',
+        // The squares far apart, not the walls (ChatGPT review, 2026-12-07).
+        'gruesas; su nombre está escrito en ella. Dos casillas están en la '
+        '**misma zona** si quedan dentro de las mismas paredes, aunque estén '
+        'lejos una de otra.',
   ),
   'alone': (
     'Solo, sola',
@@ -182,8 +189,9 @@ esGlossary = <String, (String, String)>{
   ),
   'position': (
     'Misma posición',
-    'La **misma posición** en otro tablero: el mismo número de columna y '
-        'el mismo número de fila, en el otro tablero.',
+    // "en otro tablero" said once (ChatGPT review, 2026-12-07).
+    'La **misma posición** en otro tablero significa que coinciden los '
+        'números de columna y de fila.',
   ),
   'except': (
     'Todos excepto',
@@ -220,7 +228,9 @@ esGlossary = <String, (String, String)>{
 /// caja o una cesta" (ChatGPT + Gemini review, 2026-12-06).
 const String esOnCats =
     '**Sobre** un objeto quiere decir en su casilla. Un gato puede estar '
-    'sobre muchos objetos: una silla, una estantería, un árbol. Estar **en** '
+    // "estantería alta", the tall bookcase's whole name: "una estantería"
+    // could be the small one (ChatGPT review, 2026-12-07).
+    'sobre muchos objetos: una silla, una estantería alta, un árbol. Estar **en** '
     'un árbol, una caja o una cesta cuenta como estar sobre ese objeto. '
     // owner, 2026-12-06 (review walkthrough): a fireplace, not a table.
     'Otros, como una chimenea, ocupan su casilla y ahí no puede estar ningún gato. Los '

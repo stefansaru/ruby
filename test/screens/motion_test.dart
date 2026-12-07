@@ -33,8 +33,20 @@ final String? _dir = Platform.environment['RUBY_SHOTS'];
 class _Heard implements SoundPlayer {
   final List<String> paths = <String>[];
 
+  /// When each door's pop was asked for, in ms of the test's clock, once
+  /// [clock] is set.
+  final List<int> doorTimes = <int>[];
+  final List<double> doorVolumes = <double>[];
+  int Function()? clock;
+
   @override
-  Future<void> play(String path, {double volume = 1}) async => paths.add(path);
+  Future<void> play(String path, {double volume = 1}) async {
+    paths.add(path);
+    if (path.contains('door_land')) {
+      doorVolumes.add(volume);
+      if (clock case final now?) doorTimes.add(now());
+    }
+  }
 }
 
 void _phone(WidgetTester tester, Size logical, {bool still = false}) {
@@ -183,9 +195,86 @@ void main() {
     for (final mode in HomeScreen.doors) {
       expect(_doorShift(tester, mode), Offset.zero, reason: mode.name);
     }
+    // The frame of 450 ms passed two landings: their pops 90 ms apart, the
+    // last after the landing (APP-UX-030 rule 7).
+    await tester.pump(HomeScreen.popSpacing);
     expect(_pops(heard), HomeScreen.doors.length);
     await tester.pumpAndSettle();
     expect(_pops(heard), HomeScreen.doors.length, reason: 'once per page');
+  });
+
+  testWidgets('APP-UX-030 the pops of the doors in step at their volume, and a '
+      'long frame never starts two together: one a frame, 90 ms apart at '
+      'least, the rest after the landing from a timer', (tester) async {
+    _phone(tester, const Size(360, 780));
+    int now() => tester.binding.clock.now().millisecondsSinceEpoch;
+    heard.clock = now;
+    await _app(tester);
+    await tester.pump();
+    final start = now();
+    // Smooth frames: each pop within a frame of its landing time.
+    for (var i = 0; i < 70; i++) {
+      await tester.pump(const Duration(milliseconds: 16));
+    }
+    expect(heard.doorTimes, hasLength(3));
+    for (var i = 0; i < 3; i++) {
+      final due =
+          HomeScreen.landedAt(i) * HomeScreen.landingTotal.inMilliseconds;
+      expect(
+        heard.doorTimes[i] - start - due,
+        inInclusiveRange(0, 40),
+        reason: 'door $i: ${heard.doorTimes}',
+      );
+    }
+    expect(heard.doorVolumes, everyElement(Sfx.doorLand.volume));
+    expect(Sfx.doorLand.volume, 0.5);
+    await tester.pumpAndSettle();
+  });
+
+  testWidgets('APP-UX-030 a long frame that passes two landings gives one '
+      'pop, the next one 90 ms later', (tester) async {
+    _phone(tester, const Size(360, 780));
+    int now() => tester.binding.clock.now().millisecondsSinceEpoch;
+    heard.clock = now;
+    await _app(tester);
+    await tester.pump();
+    // One frame of 600 ms: the first two doors' times (330, 510) passed.
+    await tester.pump(const Duration(milliseconds: 600));
+    expect(heard.doorTimes, hasLength(1));
+    for (var i = 0; i < 40; i++) {
+      await tester.pump(const Duration(milliseconds: 16));
+    }
+    expect(heard.doorTimes, hasLength(3));
+    for (var i = 1; i < 3; i++) {
+      expect(
+        heard.doorTimes[i] - heard.doorTimes[i - 1],
+        greaterThanOrEqualTo(HomeScreen.popSpacing.inMilliseconds),
+        reason: '${heard.doorTimes}',
+      );
+    }
+    await tester.pumpAndSettle();
+  });
+
+  testWidgets('APP-UX-030 a frame that passes the whole landing gives one '
+      'pop, and the other two follow from a timer, 90 ms apart', (
+    tester,
+  ) async {
+    _phone(tester, const Size(360, 780));
+    int now() => tester.binding.clock.now().millisecondsSinceEpoch;
+    heard.clock = now;
+    await _app(tester);
+    await tester.pump();
+    await tester.pump(const Duration(milliseconds: 1500));
+    expect(heard.doorTimes, hasLength(1));
+    await tester.pump(const Duration(milliseconds: 100));
+    expect(heard.doorTimes, hasLength(2));
+    await tester.pump(const Duration(milliseconds: 100));
+    expect(heard.doorTimes, hasLength(3));
+    expect(heard.doorTimes[1] - heard.doorTimes[0], 90);
+    expect(heard.doorTimes[2] - heard.doorTimes[1], 90);
+    await tester.pump(const Duration(milliseconds: 500));
+    expect(_pops(heard), 3, reason: 'no more');
+    await tester.pumpAndSettle();
   });
 
   testWidgets('APP-UX-020 a tap during the landing finishes it and still '

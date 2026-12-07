@@ -33,7 +33,7 @@ const Map<String, String> itLessons = <String, String>{
   'Place {A}':
       'Posiziona {A}',
   "{A}'s card has the thick border: the next square you tap is {A}'s. Tap the chair.":
-      'La scheda di {A} ha il bordo spesso: la prossima casella che tocchi sarà per {A}. Tocca la sedia.',
+      'La scheda di {A} ha il bordo spesso: quando tocchi una casella, ci posizioni {A}. Tocca la sedia.',
   'One in each row and column':
       'Uno per riga e per colonna',
   "No two share a row or a column. Nobody else can be in {A}'s row or column, so the game crosses those squares out.":
@@ -66,7 +66,7 @@ const Map<String, String> itLessons = <String, String>{
   'The Controls':
       'I comandi',
   'Selecting, lifting, ticks and crosses, hints, start again':
-      'Scegliere, togliere, segni verdi, croci rosse, indizi',
+      'Scegliere, togliere, segni, croci, indizi, ricominciare',
   'The buttons':
       'I pulsanti',
   'In this lesson you make a mistake on purpose, take it back, ask for a hint and start again.':
@@ -74,7 +74,7 @@ const Map<String, String> itLessons = <String, String>{
   'The selected card':
       'La scheda scelta',
   'The card with the thick border is **selected**: the next square you tap is theirs.':
-      'La scheda con il bordo spesso è quella **selezionata**: la prossima casella che tocchi sarà per la sua pedina.',
+      'La scheda con il bordo spesso è quella **selezionata**: quando tocchi una casella, ci posizioni la pedina di quella scheda.',
   'Choose someone else':
       "Scegli un'altra scheda",
   "You can place them in any order. Tap {C}'s card to select it.":
@@ -98,7 +98,7 @@ const Map<String, String> itLessons = <String, String>{
   'The red cross':
       'La croce rossa',
   '{B} turns red: the wrong square. That square is in the Hills, so that statement has a tick. It is not in row 3, so that one has a red cross.':
-      "La pedina di {B} diventa rossa: è la casella sbagliata. Quella casella è sulle Colline, quindi quella dichiarazione ha un segno verde. Non è nella riga 3, quindi quell'altra ha una croce rossa.",
+      'La pedina di {B} diventa rossa: è nella casella sbagliata. La casella è sulle Colline, quindi la dichiarazione sulle Colline ha un segno verde. La casella non è nella riga 3, quindi la dichiarazione sulla riga 3 ha una croce rossa.',
   'Take it back':
       "Annulla l'errore",
   'Tap {B} on the [[grid|grid]] to lift {B:him} off again.':
@@ -114,7 +114,7 @@ const Map<String, String> itLessons = <String, String>{
   'The marks':
       'I segni',
   'A mark is a square left for {C}. The hint says why. Tap Next.':
-      "Ogni segno è una casella ancora possibile per {C}. L'indizio spiega perché. Tocca Avanti.",
+      "Ogni segno indica una casella ancora possibile per {C}. L'indizio spiega perché. Tocca Avanti.",
   'One green mark is left. Tap it.':
       'Resta un segno verde. Toccalo.',
   'One more statement':
@@ -128,7 +128,7 @@ const Map<String, String> itLessons = <String, String>{
   'On your own':
       'Senza aiuto',
   'Solve this case on your own. {TheV} goes last, on the square that is left.':
-      'Risolvi questo caso senza aiuto. {TheV} si mette alla fine, nella casella che resta.',
+      'Risolvi questo caso senza aiuto. {TheV} va nella casella che resta, alla fine.',
   // ---- lesson-03 ----
   'On and Beside':
       'Su e accanto a',
@@ -241,7 +241,7 @@ const Map<String, String> itLessons = <String, String>{
   'Corners of the grid':
       'Angoli della griglia',
   'A **corner** has the outline of the [[grid|grid]] above or below it, and also left or right. The missing square makes two more, beside it.':
-      'In un **angolo**, la casella ha il contorno della [[grid|griglia]] sopra o sotto e anche a sinistra o a destra. Ai lati della casella che manca si formano altri due angoli.',
+      'Una casella è in un **angolo** se ha il contorno della [[grid|griglia]] sopra o sotto e anche a sinistra o a destra. La casella mancante crea altri due angoli nelle caselle che ne toccano un lato.',
   '{A} was in a corner. Columns 1 and 5 are taken. One corner is left.':
       '{A} era in un angolo. Le colonne 1 e 5 sono occupate. Resta un solo angolo.',
   'The edge':
@@ -284,7 +284,7 @@ const Map<String, String> itLessons = <String, String>{
   'Start with {C}':
       'Comincia da {C}',
   '{C} was in a corner. {A} was one row below {C} and to the left of {C}. So {C} is not in the bottom row, nor in column 1.':
-      '{C} era in un angolo. {A} era una riga più in basso di {C} e più a sinistra. Quindi {C} non è nella riga in basso, né nella colonna 1.',
+      "{C} era in un angolo. Rispetto a {C}, {A} era una riga più in basso e più a sinistra. Quindi {C} non è né nell'ultima riga né nella colonna 1.",
   'Not the bottom row, not column 1: one corner is left.':
       'Né la riga in basso né la colonna 1: resta un solo angolo.',
   "{A}'s row":
@@ -294,7 +294,7 @@ const Map<String, String> itLessons = <String, String>{
   "{B}'s row":
       'La riga di {B}',
   "{B} is 2 columns left of {A} and on {A}'s diagonal, so 2 rows away as well. No row lies 2 above row 2. {B} is in row 4.":
-      "{B} è 2 colonne più a sinistra di {A} e sulla diagonale di {A}, quindi anche a 2 righe di distanza. Due righe sopra la riga 2 non c'è nessuna riga. {B} è nella riga 4.",
+      '{B} è 2 colonne più a sinistra di {A} e sulla stessa diagonale di {A}, quindi è anche a 2 righe di distanza. Non si può salire di 2 righe partendo dalla riga 2. Quindi {B} è nella riga 4.',
   "{D}'s row":
       'La riga di {D}',
   '{D} was below {A}, and {B} was above {D}. Only row 5 is below row 4.':
@@ -348,7 +348,7 @@ const Map<String, String> itLessons = <String, String>{
   'Alone, alone with, exactly one other, more, and how {V} counts':
       'Da solo, da solo con e conteggi (anche con {V})',
   'These statements count who shared an [[area|area]]. {TheV} counts too, and the statement says so.':
-      'Queste dichiarazioni dicono chi era nella stessa [[area|zona]] o quanti erano. Quando nel conteggio rientra anche {V}, la dichiarazione lo dice.',
+      'Queste dichiarazioni contano chi era nella stessa [[area|zona]]. Quando nel conteggio rientra anche {V}, la dichiarazione lo dice.',
   'Alone':
       'Da solo, da sola',
   '**Alone**: nobody else was in that [[area|area]], not even {V}.':
@@ -356,7 +356,7 @@ const Map<String, String> itLessons = <String, String>{
   'Alone with':
       'Da solo con',
   '**Alone with** {C}: the [[area|area]] held exactly those two.':
-      "**Da solo con** o **da sola con** {C}: nella [[area|zona]] c'erano esattamente in due, {C} e chi parla.",
+      '**Da solo con** o **da sola con** {C}: nella [[area|zona]] erano esattamente in due: {C} e chi parla.',
   'Exactly 1 other':
       'Esattamente 1 altro',
   '**Exactly 1 other**: count everyone in the [[area|area]] except the one speaking, {V} included.':
@@ -388,7 +388,7 @@ const Map<String, String> itLessons = <String, String>{
   'Row 4 and column 5 are left.':
       'Restano la riga 4 e la colonna 5.',
   '{TheV} shares an [[area|area]] with exactly one {one}. So {V} is never in the area of someone who was alone, or alone with somebody else.':
-      '{TheV} è nella stessa [[area|zona]] di esattamente {one:un}. Quindi non è mai nella zona di chi era da solo o da sola, né di chi era da solo o da sola con un altro.',
+      '{TheV} è in una [[area|zona]] con esattamente {one:un}. Quindi {V} non è mai nella zona di chi era da solo o da sola, né di chi era da solo o da sola con qualcun altro.',
   // ---- lesson-09 ----
   'Hats, Glasses and Counting':
       'Cappelli, occhiali e conti',
@@ -471,7 +471,7 @@ const Map<String, String> itLessons = <String, String>{
   'On exactly 2 sides':
       'Su esattamente 2 lati',
   '{C} had a bin on **exactly 2 sides**: two of the four squares above, below, left and right of that square hold a bin, in the [[samearea|same area]]. Only one square has a bin above and a bin below.':
-      "{C} aveva una pattumiera su **esattamente 2 lati**: in due delle quattro caselle sopra, sotto, a sinistra e a destra di quella casella c'è una pattumiera, nella [[samearea|stessa zona]]. Solo una casella ha una pattumiera sopra e una sotto.",
+      '{C} aveva una pattumiera su **esattamente 2 lati**. Guarda le quattro caselle che toccano un lato della casella di {C}: esattamente due contengono una pattumiera e sono nella [[samearea|stessa zona]] di {C}. Solo una casella ha una pattumiera sopra e una sotto.',
   'Tap {sq:E2}.':
       'Tocca questa casella: {sq:E2}.',
   'Seeing':
@@ -485,11 +485,11 @@ const Map<String, String> itLessons = <String, String>{
   'Where {A} was':
       'Dove era {A}',
   '{B} was in a column to the **left** of {A}. Nothing is left of column 1, so {A} is in column 3.':
-      "{B} era **in una colonna più a sinistra** di {A}. A sinistra della colonna 1 non c'è nessuna colonna, quindi {A} è nella colonna 3.",
+      "{B} era in una colonna **più a sinistra** di {A}. A sinistra della colonna 1 non c'è nessuna colonna, quindi {A} è nella colonna 3.",
   'Steps':
       'Passi',
   '**3 steps**: rows apart plus columns apart make 3. Of the squares left for {B}, left of {A}, only one is 3 steps away.':
-      '**3 passi**: le righe di distanza più le colonne di distanza fanno 3. Delle caselle che restano per {B}, a sinistra di {A}, solo una è a 3 passi.',
+      '**3 passi**: sommando il numero di righe e il numero di colonne che separano le due caselle, ottieni 3. Tra le caselle rimaste per {B}, solo una è a sinistra di {A} e a 3 passi di distanza.',
   'Tap {sq:B3}.':
       'Tocca questa casella: {sq:B3}.',
   'Row 5 and column 1 are left.':
@@ -497,7 +497,7 @@ const Map<String, String> itLessons = <String, String>{
   'Steps are never diagonal':
       'Mai passi in diagonale',
   'One square up and one to the right is 2 steps, not 1. Count the rows apart, then the columns apart, and add them.':
-      'Una casella in alto e una a destra fanno 2 passi, non 1. Conta le righe di distanza, poi le colonne di distanza, e sommale.',
+      "Spostarsi di una casella verso l'alto e di una verso destra richiede 2 passi, non 1. Conta le righe e le colonne che separano le due caselle e somma i due numeri.",
   // ---- lesson-12 ----
   'No Touching':
       'Mai adiacenti',
@@ -537,7 +537,7 @@ const Map<String, String> itLessons = <String, String>{
   'Two that cannot both be true':
       'Una delle due è falsa',
   '{A} says: in row 1, and on a chair. Row 1 has no chair. One of the two is the lie.':
-      "{A} dice di essere nella riga 1 e di essere su una sedia. Nella riga 1 non c'è nessuna sedia. Una delle due dichiarazioni è falsa.",
+      "{A} dice che era nella riga 1 e che era su una sedia. Nella riga 1 non c'è nessuna sedia. Una delle due dichiarazioni è falsa.",
   'So the others are true':
       'Quindi le altre sono vere',
   "There is only one lie, and it is one of {A}'s. Everything {B} and {C} say is true.":
@@ -562,7 +562,7 @@ const Map<String, String> itLessons = <String, String>{
   'Two in Two Columns':
       'Due in due colonne',
   'Two who fill two columns, and a row only one can reach':
-      'Due in due colonne e righe con una sola scelta',
+      'Due in due colonne e una riga con una sola scelta',
   'Chairs and rugs':
       'Sedie e tappeti',
   '{A} was on a chair and {B} on a rug. All three chairs and both rugs are in columns 1 and 2.':
@@ -590,7 +590,7 @@ const Map<String, String> itLessons = <String, String>{
   'One of the four is left.':
       'Ne resta una delle quattro.',
   '{C} and {V} take the free square of row 2 and the square of row 1 in column 3. That one is beside the table, and {C} was not beside a table.':
-      '{C} e {V} occupano la casella libera della riga 2 e la casella della riga 1 nella colonna 3. Quella della riga 1 è accanto al tavolo, e {C} non era accanto a nessun tavolo.',
+      '{C} e {V} si dividono le due caselle rimaste: quella libera nella riga 2 e quella della riga 1 nella colonna 3. La casella della riga 1 è accanto al tavolo, ma {C} non era accanto a nessun tavolo.',
   'Row 1 and column 3 are left.':
       'Restano la riga 1 e la colonna 3.',
   'Rows and columns that are full':

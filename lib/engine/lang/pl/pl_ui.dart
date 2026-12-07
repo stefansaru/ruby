@@ -158,8 +158,11 @@ mixin PlUi on WordingBase, PlNames {
         ('Nikt nie stoi na meblu, który zajmuje całe pole.', 'person'),
         // Owner, 2026-12-07 (problems 109 and 110; "Złodziej był jedyną
         // osobą w obszarze z rubinem." until then). Agent's draft, TODO 142.
+        // "w obszarze z rubinem", not "w jego obszarze", whose "jego" a
+        // reader must work out (ChatGPT review + agent, 2026-12-07).
         (
-          'Osoba, która znalazła rubin, była jedyną osobą w jego obszarze.',
+          'Osoba, która znalazła rubin, była jedyną osobą w obszarze z '
+              'rubinem.',
           'thing',
         ),
       ],
@@ -184,7 +187,9 @@ mixin PlUi on WordingBase, PlNames {
           'Renifery nie wchodzą do domów, sklepów, sal ani pojazdów.',
           'reindeer',
         ),
-        ('Frosty nigdy nie wchodzi do środka ani do pojazdów.', 'frosty'),
+        // "do budynków", the English "indoors": "do środka" left "inside
+        // what?" (ChatGPT review + agent, 2026-12-07).
+        ('Frosty nigdy nie wchodzi do budynków ani do pojazdów.', 'frosty'),
         (
           'Postać, która była sama w obszarze z zagubioną rzeczą, '
               'znalazła ją.',
@@ -202,16 +207,24 @@ mixin PlUi on WordingBase, PlNames {
     // "Postacie" at Christmas (TODO 145), as the rules say (ChatGPT +
     // Gemini review + agent, 2026-12-06; "Przyjaciele" until then).
     final who = mode == Mode.christmas ? 'Postacie' : 'Ludzie';
+    // In the vehicle by its own name, "w saniach", "na drewnianych
+    // sankach", as the English "inside it": "w środku lub na nim" offered a
+    // second place and a masculine "nim" for "łódka" and "sanie" (ChatGPT
+    // review + agent, 2026-12-07).
+    final o = plObjects[object];
+    final inIt = o?.loc == null ? 'w środku' : '${o!.prep} ${o.loc}';
     return plTie(switch (use) {
-      ObjectUse.inside1 => '$who mogą być w środku lub na nim.',
-      ObjectUse.inside2 => '$who mogą być w środku lub na nim, z przodu lub z tyłu.',
+      ObjectUse.inside1 => '$who mogą być $inIt.',
+      ObjectUse.inside2 => '$who mogą być $inIt, z przodu lub z tyłu.',
       ObjectUse.inside3 =>
-        '$who mogą być w środku lub na nim, z przodu, pośrodku lub z tyłu.',
+        '$who mogą być $inIt, z przodu, pośrodku lub z tyłu.',
       ObjectUse.tractorSeat => '$who mogą siedzieć tylko na tylnym siedzeniu.',
       ObjectUse.getIn => '$who mogą być w środku.',
       ObjectUse.standOn => '$who mogą na tym stać.',
       ObjectUse.nobody => 'Nikt nie może tu być.',
-      ObjectUse.catsOnTop => 'Koty mogą siedzieć na górze.',
+      // "na wierzchu": "na górze" also reads as upstairs (ChatGPT review +
+      // agent, 2026-12-07).
+      ObjectUse.catsOnTop => 'Koty mogą siedzieć na wierzchu.',
       ObjectUse.catsOn => 'Koty mogą na tym siedzieć.',
       ObjectUse.noCat => 'Żaden kot nie może tu być.',
       ObjectUse.reindeerFrosty => 'Renifery i Frosty nie mogą tu być.',
@@ -251,7 +264,9 @@ mixin PlUi on WordingBase, PlNames {
   @override
   String get languageLabel => 'Język';
   @override
-  String get gridNumbersLabel => 'Numery planszy';
+  // "Numeracja", the numbering round the grid; "Numery planszy" read as
+  // numbers given to boards (ChatGPT review + agent, 2026-12-07).
+  String get gridNumbersLabel => 'Numeracja planszy';
   @override
   String get soundLabel => 'Dźwięk';
   @override
@@ -288,15 +303,25 @@ mixin PlUi on WordingBase, PlNames {
   @override
   String get licencesNothing => 'Nic nie znaleziono.';
   @override
-  String caseLine(int? number, Tier tier) =>
-      number == null ? tierLabel(tier) : 'Sprawa $number · ${tierLabel(tier)}';
+  // The tier agrees with "sprawa" beside it: "Sprawa 12 · Łatwa"; the tab
+  // alone keeps "Łatwe", the tiers (ChatGPT review + agent, 2026-12-07).
+  String caseLine(int? number, Tier tier) => number == null
+      ? tierLabel(tier)
+      : 'Sprawa $number · ${switch (tier) {
+          Tier.tutorial => 'Bardzo łatwa',
+          Tier.easy => 'Łatwa',
+          Tier.normal => 'Średnia',
+          Tier.hard => 'Trudna',
+          Tier.expert => 'Ekspercka',
+          Tier.huge => 'Bardzo trudna',
+        }}';
 
   @override
   String get randomLabel => 'Wylosuj nową sprawę';
   @override
   String get randomMaking => 'Tworzę sprawę…';
   @override
-  String get randomMakingLong => 'Tworzę sprawę… to może potrwać kilka minut';
+  String get randomMakingLong => 'Tworzę sprawę… To może potrwać kilka minut';
   @override
   String get randomCancel => 'Anuluj';
   @override
@@ -415,15 +440,18 @@ mixin PlUi on WordingBase, PlNames {
   }) {
     final o = plObjects[object] ?? _someObject;
     // One sentence, the size in it (owner, 2026-12-04, problem 76).
+    // "zajmuje całe pole", as the rules card's "meblu, który zajmuje całe
+    // pole"; "wypełnia swoje pole" was a calque (ChatGPT review + agent,
+    // 2026-12-07).
     final fills = most != null && most != squares
-        ? 'wszystkie swoje pola ($squares lub $most)'
+        ? 'w całości wszystkie swoje pola ($squares lub $most)'
         : switch (squares) {
-            1 => 'swoje pole',
-            2 => 'oba swoje pola',
-            _ => 'wszystkie swoje $squares ${pola(squares)}',
+            1 => 'całe swoje pole',
+            2 => 'w całości oba swoje pola',
+            _ => 'w całości wszystkie swoje $squares ${pola(squares)}',
           };
     final nobody = mode == Mode.cat ? 'żaden kot' : 'nikt';
-    return '${capital(o.nom)} ${_many(o) ? 'wypełniają' : 'wypełnia'} '
+    return '${capital(o.nom)} ${_many(o) ? 'zajmują' : 'zajmuje'} '
         '$fills: $nobody nie może tam być.';
   }
 
@@ -446,16 +474,20 @@ mixin PlUi on WordingBase, PlNames {
     if (!sit || (mode != Mode.cat && vehicleKinds.contains(object))) {
       return covers;
     }
+    // The square beside is the object's own: "sąsiedniego pola kanapy",
+    // as the English "the adjacent bed square"; one is "in" a bathtub,
+    // not standing (ChatGPT review + agent, 2026-12-07).
     if (mode == Mode.cat) {
       // The owner's cat wording (2026-12-04, "Approve all"). Agent draft.
       final other = last == 2 ? 'drugiego pola' : 'pozostałych pól';
       return '$covers Jeśli kot jest na jednym z tych pól, jest '
-          '„${_onIt(o)}”, a nie „obok” $other.';
+          '„${_onIt(o)}”, a nie „obok” $other ${o.gen}.';
     }
     // The meaning of the owner's English of 2026-12-01: on one of the
     // squares is "on" the object, not "beside" the square next to it.
-    return '$covers Kto stoi na jednym z tych pól, jest „${_onIt(o)}”, a nie '
-        '„obok” sąsiedniego pola.';
+    final stands = o.prep == 'w' ? 'jest' : 'stoi';
+    return '$covers Kto $stands na jednym z tych pól, jest „${_onIt(o)}”, a '
+        'nie „obok” sąsiedniego pola ${o.gen}.';
   }
 
   /// Same as in English on purpose: Polish words that English has too.

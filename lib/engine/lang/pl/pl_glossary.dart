@@ -36,17 +36,22 @@ plGlossary = <String, (String, String)>{
         '**kolumna 3, rząd 2**. W każdym rzędzie jest zawsze tylko {jeden} '
         'i w każdej kolumnie też.',
   ),
+  // The prepositions shown on names, not "(albo na nim, przy nim)": "przy
+  // nim" read as a square outside the area (ChatGPT review + agent,
+  // 2026-12-07).
   'in': (
     'W obszarze',
-    '**W** obszarze (albo **na** nim, **przy** nim) znaczy: na dowolnym '
-        'polu tego obszaru. Grube ściany pokazują, gdzie obszar się kończy, '
-        'a jego nazwa jest wypisana na ścianie.',
+    'Być **w** obszarze znaczy być na dowolnym jego polu. W zeznaniach '
+        'przyimek zależy od nazwy: w kuchni, **na** pokładzie, **przy** '
+        'wejściu. Grube ściany pokazują, gdzie obszar się kończy, a jego '
+        'nazwa jest wypisana na ścianie.',
   ),
+  // "zajmują całe pole", the cards' words since 2026-12-07.
   'on': (
     'Na obiekcie',
     '**Na** obiekcie (albo **w** nim: w aucie, w łódce) znaczy: na jego '
         'polu. Na niektórych obiektach ktoś może być: na krześle, łóżku, '
-        'dywanie. Inne, jak stół, wypełniają swoje pole i nikt nie może tam '
+        'dywanie. Inne, jak stół, zajmują całe pole i nikt nie może tam '
         'być.',
   ),
   'beside': (
@@ -67,8 +72,10 @@ plGlossary = <String, (String, String)>{
   ),
   'front': (
     'Przed',
+    // "przed drzwiami albo oknem": "nimi" did not fit "okno" (ChatGPT
+    // review + agent, 2026-12-07).
     'Drzwi albo okno są na jednym z boków pola. Kto jest na tym polu, jest '
-        '**przed** nimi. Drzwi między dwoma obszarami mają pole przed sobą '
+        '**przed** drzwiami albo oknem. Drzwi między dwoma obszarami mają pole przed sobą '
         'z każdej strony.',
   ),
   'edge': (
@@ -127,15 +134,18 @@ plGlossary = <String, (String, String)>{
     'Dokładna odległość',
     // The columns spelled out, not "Z kolumnami jest odwrotnie" (ChatGPT +
     // Gemini (second opinion), 2026-12-06).
-    '**Dokładnie 2 rzędy wyżej** znaczy, że rząd jest o 2 wyżej, a kolumna '
-        'może być dowolna. Gdy zeznanie podaje odległość w kolumnach, '
-        'dowolny może być rząd.',
+    // Not "rząd jest o 2 wyżej" (ChatGPT review + agent, 2026-12-07).
+    '**Dokładnie 2 rzędy wyżej** znaczy: dwa rzędy wyżej, w dowolnej '
+        'kolumnie. Gdy zeznanie podaje odległość w kolumnach, rząd może być '
+        'dowolny.',
   ),
   'diagonal': (
     'Przekątna',
     // Not "o tyle samo rzędów dalej, o ile kolumn dalej" (ChatGPT + Gemini
     // (second opinion), 2026-12-06; the words: Gemini).
-    'Na tej samej **przekątnej**: tyle samo rzędów w górę lub w dół, co '
+    // No comma before "co" of "tyle samo ... co" (ChatGPT review + agent,
+    // 2026-12-07).
+    'Na tej samej **przekątnej**: tyle samo rzędów w górę lub w dół co '
         'kolumn w lewo lub w prawo. Takie pola leżą na ukos od siebie.',
   ),
   'steps': (
@@ -153,8 +163,10 @@ plGlossary = <String, (String, String)>{
   ),
   'alone': (
     'Sam',
-    '**Sam** albo **sama** znaczy, że w obszarze nie ma nikogo innego, '
-        'nawet {Vgen}.',
+    // Two checks, two sentences: "nikogo" was said of a thing too; the
+    // cats and the cast by their word (ChatGPT review + agent, 2026-12-07).
+    '**Sam** albo **sama** znaczy, że w obszarze nie ma {nikogo}. Nie ma '
+        'tam też {Vgen}.',
   ),
   'alonewith': (
     'Sam z kimś',
@@ -168,9 +180,14 @@ plGlossary = <String, (String, String)>{
     'Inni w obszarze',
     // DRAFT 2026-12-02 (TODO 142): {V} counts only when everyone is
     // counted, never by he or she or by a look (GEN-059).
-    'Policz wszystkich innych w obszarze tego, kto mówi, także {Vacc}, ale '
-        'tylko wtedy, gdy zeznanie liczy wszystkich: nigdy, gdy liczy według '
-        'płci albo według tego, co ktoś nosi. **Dokładnie 1 {inny}** znaczy: '
+    // In three sentences: what to count, when the thing counts, when it
+    // never does; a look, not "what someone wears" (ChatGPT review +
+    // agent, 2026-12-07).
+    // The thing ends its sentence: no comma has to close "to, co zostało
+    // zgubione".
+    'Policz {pozostali} w obszarze tego, kto mówi. Tylko wtedy, gdy '
+        'zeznanie liczy wszystkich, dolicz też {Vacc}. Nigdy nie rób '
+        'tego, gdy zeznanie liczy według płci albo wyglądu. **Dokładnie 1 {inny}** znaczy: '
         '{raz}, nie {dwa} i nie zero.',
   ),
   'only': (
@@ -184,8 +201,10 @@ plGlossary = <String, (String, String)>{
     'Dwie plansze',
     'W niektórych sprawach są dwie plansze. Każda ma własne rzędy i '
         'kolumny, a w każdym jej rzędzie i w każdej jej kolumnie jest tylko '
-        '{jeden}. Na **tej samej planszy** znaczy: na jednej i tej samej z '
-        'nich.',
+        // As the English "both are on one of them", not "na jednej i tej
+        // samej z nich" (ChatGPT review + agent, 2026-12-07).
+        '{jeden}. Na **tej samej planszy** znaczy, że {oba} są na jednej '
+        'planszy, a nie na dwóch różnych.',
   ),
   'position': (
     'To samo miejsce',
@@ -225,10 +244,12 @@ const String plOnCats =
     // square (ChatGPT + Gemini (second opinion), 2026-12-06), keeping the
     // owner's fireplace (owner, 2026-12-06 (review walkthrough): a
     // fireplace, not a table) in place of ChatGPT's general sentence.
+    // The tall bookcase by its whole name, and "zajmują całe pole" (ChatGPT
+    // review + agent, 2026-12-07).
     '**Na** obiekcie znaczy: na polu, które ten obiekt zajmuje. Kot może '
-    'być na krześle, na biblioteczce albo na drzewie. Kot **w** kartonie '
-    'lub **w** koszyku też jest na polu tego obiektu. Inne, jak kominek, '
-    'wypełniają swoje pole i żaden kot nie może tam być. Koty nie '
+    'być na krześle, na wysokiej biblioteczce albo na drzewie. Kot **w** '
+    'kartonie lub **w** koszyku też jest na polu tego obiektu. Inne, jak '
+    'kominek, zajmują całe pole i żaden kot nie może tam być. Koty nie '
     'wchodzą do wody.';
 
 /// "Others" told of the cats: the counted mouse is no cat (ChatGPT +
@@ -238,8 +259,8 @@ const String plOnCats =
 const String plOthersCats =
     'Policz pozostałe koty w obszarze kota, który mówi. Jeśli zeznanie '
     'liczy wszystkich, dolicz też to, co zostało ukryte lub zgubione. Nie '
-    'doliczaj tego, gdy zeznanie liczy tylko koty określonej płci lub w '
-    'określonym stroju. Gdy liczy się też myszkę, **dokładnie 1 inny '
+    'doliczaj tego, gdy zeznanie liczy tylko koty określonej płci lub o '
+    'określonym wyglądzie. Gdy liczy się też myszkę, **dokładnie 1 inny '
     'zwierzak** znaczy: jeden, ani mniej, ani więcej.';
 
 mixin PlGlossary on WordingBase {
@@ -275,7 +296,21 @@ mixin PlGlossary on WordingBase {
       Mode.cat => ('jeden kot', 'inny kot', 'jeden', 'dwa'),
       Mode.christmas => ('jedna postać', 'inna postać', 'jedna', 'dwie'),
     };
+    // Nobody else, the others, both (2026-12-07): "nikogo innego",
+    // "żadnego innego kota", "żadnej innej postaci".
+    final (nikogo, pozostali, oba) = switch (mode) {
+      Mode.detective => ('nikogo innego', 'pozostałe osoby', 'obie osoby'),
+      Mode.cat => ('żadnego innego kota', 'pozostałe koty', 'oba koty'),
+      Mode.christmas => (
+        'żadnej innej postaci',
+        'pozostałe postacie',
+        'obie postacie',
+      ),
+    };
     return (plGlossary[id]?.$2 ?? id)
+        .replaceAll('{nikogo}', nikogo)
+        .replaceAll('{pozostali}', pozostali)
+        .replaceAll('{oba}', oba)
         .replaceAll('{Vgen}', v[1])
         .replaceAll('{Vacc}', v[2])
         .replaceAll('{Vloc}', v[3])

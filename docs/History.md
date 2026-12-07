@@ -1446,3 +1446,67 @@ off to one side", because the first try's standing lines read as a coat stand. V
 came back so and was accepted; on a page of the Cats book the owner read it as clothes on
 both sides of the line, and since then the standing washing line hangs all its washing on
 one side.
+
+## Free to try, one purchase for the rest (until 2026-12-07)
+
+Until the owner ruled on 2026-12-07 that the game is paid once, upfront ("This is not a
+free game"), docs/strategy/Monetisation.md recommended this model (never built):
+
+The model that replaces ads is below. **It is a recommendation from research and
+the owner has not yet confirmed the price or the free part.** Until 2026-11-24 this
+page described a banner plus rewarded video for hint coins; that model is retired
+(see [History.md](../History.md) and [Ads.md](../architecture/ads/Ads.md)).
+
+**Nothing about purchasing is built** (2026-11-25): no billing code, no unlock gate.
+Every pack is open in the draft.
+
+## The model (recommended, owner to confirm)
+
+| Element | Decision | Why |
+|---|---|---|
+| Ads | **None, of any kind** (owner ruling 2026-11-25) | The owner's decision. Intrusive ads are the genre's second-ranked complaint |
+| Download | Free | A player must be able to test fairness before paying; every direct rival is free to install |
+| Free part | The tutorial pack and the easy pack, complete | Enough to learn the game and to know whether it is worth paying for. As of 2026-11-25 that is 200 cases (100 tutorial, 100 easy); the packs in `lib/data/` are the source for the counts |
+| Paid part | **One one-time purchase** unlocks everything else: the normal, hard and expert packs (100, 100 and 36 cases as of 2026-11-25) and future packs unless stated otherwise | One decision, made once. The pattern of the premium puzzle apps this audience already pays for (comparables below) |
+| Subscription | None | Out of proportion for a puzzle with no server; a subscription for a puzzle draws distrust |
+| Energy, keys, timers | None | A competitor's daily keys draw complaints; a logic player gated from logic leaves |
+| Coin packs, consumables | None | They need an economy to balance and they read as a trap next to a one-time price |
+| Hints | Free in the current draft | See [Hints.md](../features/Hints.md). Whether anything hint-like is ever sold is open (below) |
+| Play Pass, Apple Arcade | Not planned | Play Pass is by invitation with an interest form; Apple Arcade is pitched and has historically taken unreleased games. Neither can be planned on. Apply after launch |
+
+## Rules
+
+1. **No ads, anywhere, ever shown by this app.** No ad SDK is linked. *Why:* owner
+   ruling 2026-11-25.
+2. **One purchase.** There is a single product and it unlocks everything that is
+   locked. *Why:* the player decides once and is never asked again.
+3. **The free part is really playable.** Every tutorial and easy case is complete,
+   with the same tools, hints and notes as a paid case, and with no timer, energy,
+   key or daily limit. *Why:* a crippled trial is a dark pattern, and the free
+   part is the only advertisement the game has.
+4. **The price is shown before the gate.** A locked pack is marked as locked in
+   the case list, and the screen that offers the purchase shows the store's
+   localised price before the player taps buy. *Why:* nobody should discover the
+   price by trying to pay.
+5. **The purchase is restorable.** A player who reinstalls or changes phone gets
+   it back from the store account, with a visible "Restore purchase" action.
+   *Why:* store policy requires it for non-consumables, and a lost purchase is a
+   one-star review.
+6. **The purchase works offline once made.** The unlock is remembered on the
+   device; a paid pack never waits on a network call. *Why:* the game plays
+   offline (APP-QAL-003) and a puzzle is played on trains.
+7. **No dark patterns.** No countdown offers, no fake discounts, no pop-up that
+   interrupts a case, no purchase prompt after every solve, no pre-ticked
+   anything. The offer appears when the player opens something locked, and in
+   one fixed place in the menu. *Why:* value V3, respect for the player's time
+   and attention.
+8. **No energy, no keys, nothing locked by a timer.** *Why:* gates are a quoted
+   reason for leaving a competitor.
+9. **No rating prompt before a set number of solved cases, and never twice in a
+   row.** *Why:* "Asks you to rate after every puzzle. Including the first."
+   (APP-UX-006).
+
+Requirements: [APP-PAY-001](../requirements/app_requirements/pay/APP-PAY-001.md),
+[APP-PAY-002](../requirements/app_requirements/pay/APP-PAY-002.md),
+[APP-PAY-003](../requirements/app_requirements/pay/APP-PAY-003.md),
+[STRAT-MIS-001](../requirements/strategy_requirements/STRAT-MIS-001.md).

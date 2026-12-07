@@ -104,7 +104,7 @@ const Map<String, Thing> plPlurals = <String, Thing>{
   'trough': Thing(G.pn, 'koryta', 'koryt', 'koryta', null, 'korytach'),
   'trunk': Thing(G.pn, 'kufry', 'kufrów', 'kufry', null, 'kufrach'),
   'umbrella': Thing(G.pn, 'parasole', 'parasoli', 'parasole', null, 'parasolach'),
-  'vanity unit': Thing(G.pn, 'toaletki z umywalkami', 'toaletek z umywalkami', 'toaletki z umywalkami', null, 'toaletkach z umywalkami'),
+  'vanity unit': Thing(G.pn, 'szafki z umywalkami', 'szafek z umywalkami', 'szafki z umywalkami', null, 'szafkach z umywalkami'),
   'volleyball net': Thing(G.pn, 'siatki do siatkówki', 'siatek do siatkówki', 'siatki do siatkówki', null, 'siatkach do siatkówki'),
   'wagon': Thing(G.pn, 'wozy', 'wozów', 'wozy', null, 'wozach'),
   'wardrobe': Thing(G.pn, 'szafy', 'szaf', 'szafy', null, 'szafach'),
@@ -548,13 +548,15 @@ const Map<String, Thing> plObjects = <String, Thing>{
     'na',
     'stanowisku kasjera',
   ),
+  // A bathroom cabinet with a basin; "toaletka" is a dressing table
+  // (ChatGPT review + agent, 2026-12-07).
   'vanity unit': Thing(
     G.f,
-    'toaletka z umywalką',
-    'toaletki z umywalką',
-    'toaletkę z umywalką',
+    'szafka z umywalką',
+    'szafki z umywalką',
+    'szafkę z umywalką',
     'na',
-    'toaletce z umywalką',
+    'szafce z umywalką',
   ),
   'larder shelves': Thing(
     G.f,
@@ -1089,14 +1091,17 @@ const Map<String, Noun> plLost = <String, Noun>{
     'gwiazdką',
     'gwiazdce',
   ),
+  // The sleigh bell, as the English and the cats' "dzwoneczek od obroży"
+  // (ChatGPT review + agent, 2026-12-07; "dzwoneczek" until then). The
+  // title word stays (titles are on no screen).
   'bell': Noun(
     G.m,
-    'dzwoneczek',
-    'dzwoneczka',
-    'dzwoneczkowi',
-    'dzwoneczek',
-    'dzwoneczkiem',
-    'dzwoneczku',
+    'dzwoneczek od sań',
+    'dzwoneczka od sań',
+    'dzwoneczkowi od sań',
+    'dzwoneczek od sań',
+    'dzwoneczkiem od sań',
+    'dzwoneczku od sań',
   ),
   // A mitten, not any glove (owner's ruling of 2026-12-06 on the name
   // review; "rękawiczka" until then).

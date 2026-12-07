@@ -111,6 +111,12 @@ class HomeScreen extends StatefulWidget {
       (index * landingGap.inMilliseconds + 0.55 * landingEach.inMilliseconds) /
       landingTotal.inMilliseconds;
 
+  /// The least time between two doors' pops: half the time between their
+  /// landings. A long frame that passes two landing times at once gives
+  /// one pop, and the next this long after it, never two together (owner,
+  /// 2026-12-07: the doors' sounds "pile up / clip"; APP-UX-030 rule 7).
+  static const Duration popSpacing = Duration(milliseconds: 90);
+
   /// The heads on each door, by the name of their drawing: five of the
   /// cast the mode's cases are told with, never a find (APP-UX-015), each
   /// unlike the others (owner, 2026-12-04, problem 64: "we should show 5
@@ -158,10 +164,12 @@ class HomeScreen extends StatefulWidget {
 
 class _HomeScreenState extends State<HomeScreen>
     with SingleTickerProviderStateMixin {
-  late final AnimationController landing = AnimationController(
-    vsync: this,
-    duration: HomeScreen.landingTotal,
-  )..addListener(_pops);
+  late final AnimationController landing =
+      AnimationController(vsync: this, duration: HomeScreen.landingTotal)
+        ..addListener(_pops)
+        ..addStatusListener((AnimationStatus s) {
+          if (s.isCompleted) _popLater();
+        });
   late final List<int> sides = HomeScreen.landingSides(HomeScreen.landingSeed);
   final List<GlobalKey> doorKeys = <GlobalKey>[
     for (final _ in HomeScreen.doors) GlobalKey(),
@@ -210,7 +218,7 @@ class _HomeScreenState extends State<HomeScreen>
     _artCap?.cancel();
     if (still) {
       // Nothing lands: no pops.
-      popped = HomeScreen.doors.length;
+      _noPops();
       landing.value = 1;
       return;
     }
@@ -225,12 +233,57 @@ class _HomeScreenState extends State<HomeScreen>
   /// The doors whose pop was heard.
   int popped = 0;
 
+  /// When the last pop was asked for, on the landing's clock (ms).
+  int? _lastPop;
+
+  /// Plays the pops still owed once the landing has ended.
+  Timer? _later;
+
+  /// One pop at most a frame: the next door's, once the landing has passed
+  /// its time and [HomeScreen.popSpacing] has passed since the last one.
   void _pops() {
-    while (popped < HomeScreen.doors.length &&
-        landing.value >= HomeScreen.landedAt(popped)) {
-      popped++;
-      Sounds.play(Sfx.doorLand);
+    if (popped >= HomeScreen.doors.length ||
+        landing.value < HomeScreen.landedAt(popped)) {
+      return;
     }
+    // The landing's clock; at its end (the controller has forgotten it)
+    // its length.
+    final at =
+        landing.lastElapsedDuration?.inMilliseconds ??
+        (landing.value * HomeScreen.landingTotal.inMilliseconds).round();
+    final last = _lastPop;
+    if (last != null && at - last < HomeScreen.popSpacing.inMilliseconds) {
+      return;
+    }
+    _lastPop = at;
+    _pop();
+  }
+
+  /// The landing has ended with pops still owed (a long frame passed
+  /// their times): each follows [HomeScreen.popSpacing] after the last.
+  void _popLater() {
+    if (popped >= HomeScreen.doors.length || _later != null) return;
+    _later = Timer.periodic(HomeScreen.popSpacing, (Timer t) {
+      if (!mounted || popped >= HomeScreen.doors.length) {
+        t.cancel();
+        return;
+      }
+      _pop();
+    });
+  }
+
+  void _pop() {
+    popped++;
+    Sounds.play(Sfx.doorLand);
+    // The last door's pop asked for: the other effects may get ready.
+    if (popped == HomeScreen.doors.length) Sounds.startHeard();
+  }
+
+  /// Nothing is seen landing: no pops, and nothing more to wait for.
+  void _noPops() {
+    popped = HomeScreen.doors.length;
+    _later?.cancel();
+    Sounds.startHeard();
   }
 
   @override
@@ -249,6 +302,7 @@ class _HomeScreenState extends State<HomeScreen>
     SplashScreen.showing.removeListener(_changed);
     Art.loading.removeListener(_changed);
     _artCap?.cancel();
+    _later?.cancel();
     landing.dispose();
     super.dispose();
   }
@@ -282,7 +336,7 @@ class _HomeScreenState extends State<HomeScreen>
               body: TapFinishes(
                 motion: landing,
                 // Nothing was seen landing: no pops.
-                onFinished: () => popped = HomeScreen.doors.length,
+                onFinished: _noPops,
                 child: SafeArea(
                   child: Padding(
                     padding: HomeScreen.margin,

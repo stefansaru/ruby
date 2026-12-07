@@ -17,7 +17,9 @@ const Map<String, (String title, String text)>
 brGlossary = <String, (String, String)>{
   'rowcol': (
     'Linha e coluna',
-    'As colunas e as linhas têm **números**, escritos em volta da grade: as colunas a partir da esquerda, as linhas a partir de cima. Um quadrado tem o nome das duas: **coluna 3, linha 2**. Só {um_dos} fica em cada linha, e só {um} em cada coluna.',
+    // ChatGPT review, 2026-12-07: a square is named by the two numbers, not
+    // "tem o nome das duas" (as Portugal since 2026-12-06).
+    'As colunas e as linhas têm **números**, escritos em volta da grade: as colunas contam a partir da esquerda, e as linhas, a partir de cima. Cada quadrado é chamado pelos dois números: **coluna 3, linha 2**. Só {um_dos} fica em cada linha, e só {um} em cada coluna.',
   ),
   'in': (
     'Em uma área',
@@ -39,7 +41,9 @@ brGlossary = <String, (String, String)>{
   ),
   'front': (
     'Em frente a',
-    'Uma porta ou uma janela fica em um dos lados de um quadrado. Quem está nesse quadrado está **em frente a** ela. Uma porta entre duas áreas tem um quadrado em frente de cada lado.',
+    // ChatGPT review, 2026-12-07: Portugal's words of 2026-12-06, "em
+    // frente à porta" and which two squares count.
+    'Uma porta ou uma janela fica em um dos lados de um quadrado. Quem está nesse quadrado está **em frente à** porta ou à janela. Se a porta fica entre duas áreas, há um quadrado em frente à porta de cada lado.',
   ),
   'edge': (
     'Borda',
@@ -65,11 +69,13 @@ brGlossary = <String, (String, String)>{
   ),
   'above': (
     'Acima, abaixo',
-    '**Em uma linha acima** quer dizer qualquer linha mais para cima na grade, em qualquer coluna. Não precisa ser a linha seguinte. Com **abaixo** é igual.',
+    // ChatGPT review, 2026-12-07: "logo acima", not "a linha seguinte",
+    // the next number, which is below.
+    '**Em uma linha acima** quer dizer qualquer linha mais para cima na grade, em qualquer coluna. Não precisa ser a linha logo acima. Com **abaixo** é igual.',
   ),
   'left': (
     'À esquerda, à direita',
-    '**Em uma coluna à esquerda** quer dizer qualquer coluna mais para a esquerda, em qualquer linha. Não precisa ser a coluna seguinte. Com **à direita** é igual.',
+    '**Em uma coluna à esquerda** quer dizer qualquer coluna mais para a esquerda, em qualquer linha. Não precisa ser a coluna logo à esquerda. Com **à direita** é igual.',
   ),
   'both': (
     'Acima e à direita',
@@ -115,7 +121,9 @@ brGlossary = <String, (String, String)>{
     // one word for "statement", and "**Exatamente 1 outro**" as English
     // bolds it (ChatGPT + Gemini review, 2026-12-06). "incluindo" for
     // "também" (Gemini + ChatGPT (second opinion), 2026-12-06).
-    'Conte todos os outros que estão na área de quem fala, incluindo {V}, mas só quando a afirmação conta todos: nunca quando conta por ele ou ela, ou pelo que alguém usa. **Exatamente 1 outro** quer dizer um: nem dois, nem nenhum.',
+    // ChatGPT review, 2026-12-07: the opaque "por ele ou ela" told with a
+    // group of the mode, {grupo}, as Portugal's.
+    'Conte todos os outros que estão na área de quem fala. Conte também {V}, mas só quando a afirmação conta todos: nunca quando conta só um grupo, {grupo}. **Exatamente 1 outro** quer dizer um: nem dois, nem nenhum.',
   ),
   'only': (
     'O único, a única',
@@ -146,7 +154,9 @@ brGlossary = <String, (String, String)>{
   'general': (
     'Afirmações sobre todos',
     // owner, 2026-12-06 (review walkthrough): the English changed.
-    'Uma afirmação que não é de ninguém fala de todos e é sempre verdadeira. Quando ela conta todos, conta também {V}.',
+    // ChatGPT review, 2026-12-07: "que não é de ninguém" read as owned by
+    // nobody; it is said by nobody.
+    'Uma afirmação que ninguém diz fala de todos e é sempre verdadeira. Quando ela conta todos, conta também {V}.',
   ),
   'notouch': (
     'Sem vizinhos',
@@ -154,7 +164,7 @@ brGlossary = <String, (String, String)>{
   ),
   'liar': (
     'Um mentiroso',
-    'Uma regra de alguns casos: exatamente **uma** afirmação é falsa e todas as outras são verdadeiras. As afirmações que não são de ninguém são sempre verdadeiras.',
+    'Uma regra de alguns casos: exatamente **uma** afirmação é falsa e todas as outras são verdadeiras. As afirmações que ninguém diz são sempre verdadeiras.',
   ),
 };
 
@@ -193,7 +203,8 @@ ptGlossary = <String, (String, String)>{
     'Borda',
     // ChatGPT + Gemini (second opinion), 2026-12-06: "pelo menos" keeps the
     // corners.
-    'A **borda** são todos os quadrados que têm pelo menos um lado no contorno da grelha.',
+    // ChatGPT review, 2026-12-07: "A borda é", agreeing with its subject.
+    'A **borda** é o conjunto dos quadrados que têm pelo menos um lado no contorno da grelha.',
   ),
   'corner': (
     'Canto da grelha',
@@ -215,11 +226,12 @@ ptGlossary = <String, (String, String)>{
   ),
   'above': (
     'Acima, abaixo',
-    '**Numa linha acima** quer dizer qualquer linha mais para cima na grelha, em qualquer coluna. Não tem de ser a linha seguinte. Com **abaixo** é igual.',
+    // ChatGPT review, 2026-12-07: not "a linha seguinte", the next number.
+    '**Numa linha acima** quer dizer qualquer linha mais para cima na grelha, em qualquer coluna. Não tem de ser a linha imediatamente acima. Com **abaixo** é igual.',
   ),
   'left': (
     'À esquerda, à direita',
-    '**Numa coluna à esquerda** quer dizer qualquer coluna mais para a esquerda, em qualquer linha. Não tem de ser a coluna seguinte. Com **à direita** é igual.',
+    '**Numa coluna à esquerda** quer dizer qualquer coluna mais para a esquerda, em qualquer linha. Não tem de ser a coluna imediatamente à esquerda. Com **à direita** é igual.',
   ),
   'others': (
     'Outros na área',
@@ -233,11 +245,13 @@ ptGlossary = <String, (String, String)>{
     'Área',
     // ChatGPT + Gemini (second opinion), 2026-12-06: not "dentro de
     // paredes" nor "partilham-na".
-    'Uma divisão ou zona do mapa, marcada por paredes grossas e com o nome numa etiqueta. Quem está dentro dessas paredes está na mesma área.',
+    // ChatGPT review, 2026-12-07: "grelha", never "mapa" (owner's ruling).
+    'Uma divisão ou zona da grelha, marcada por paredes grossas e com o nome numa etiqueta. Quem está dentro dessas paredes está na mesma área.',
   ),
   'grid': (
     'Grelha',
-    'O tabuleiro inteiro de quadrados. Nunca há {dois} na mesma linha ou na mesma coluna. Alguns casos têm duas grelhas, cada uma com as suas próprias linhas e colunas.',
+    // ChatGPT review, 2026-12-07: not "o tabuleiro inteiro de quadrados".
+    'A grelha é o conjunto de todos os quadrados. Nunca há {dois} na mesma linha ou na mesma coluna. Alguns casos têm duas grelhas, cada uma com as suas próprias linhas e colunas.',
   ),
   'twogrids': (
     'Duas grelhas',
@@ -252,7 +266,9 @@ ptGlossary = <String, (String, String)>{
     // owner, 2026-12-06 (review walkthrough): the English changed.
     // ChatGPT + Gemini (second opinion), 2026-12-06: "sem nome" and
     // "entra na contagem", kept to the owner's "when it counts everyone".
-    'Uma afirmação sem nome fala de todos e é sempre verdadeira. Quando conta todos, {V} também entra na contagem.',
+    // ChatGPT review, 2026-12-07: "sem nome" read as unnamed; it is said
+    // by nobody.
+    'Uma afirmação que ninguém diz fala de todos e é sempre verdadeira. Quando conta todos, {V} também entra na contagem.',
   ),
   'notouch': (
     'Sem vizinhos',
@@ -266,14 +282,16 @@ ptGlossary = <String, (String, String)>{
 /// Portugal: ChatGPT review + agent).
 const String brOnCats =
     'Estar **em** um objeto quer dizer estar no quadrado dele. Um gato pode '
-    'ficar em muitos objetos: uma cadeira, uma estante, uma árvore. **Em** '
+    // "estante alta", the tall bookcase of the owner's ruling, not either
+    // shelf (ChatGPT review, 2026-12-07).
+    'ficar em muitos objetos: uma cadeira, uma estante alta, uma árvore. **Em** '
     'uma árvore, uma caixa ou um cesto também conta como estar no objeto. '
     // owner, 2026-12-06 (review walkthrough): a fireplace, not a table.
     'Outros, como uma lareira, ocupam o quadrado inteiro e nenhum gato pode '
     'ficar ali. Os gatos não entram na água.';
 const String ptOnCats =
     'Estar **num** objeto quer dizer estar no quadrado dele. Um gato pode '
-    'ficar em muitos objetos: uma cadeira, uma estante, uma árvore. **Numa** '
+    'ficar em muitos objetos: uma cadeira, uma estante alta, uma árvore. **Numa** '
     'árvore, numa caixa ou num cesto também conta como estar no objeto. '
     // owner, 2026-12-06 (review walkthrough): a fireplace, not a table.
     'Outros, como uma lareira, ocupam o quadrado inteiro e nenhum gato pode '
@@ -311,8 +329,10 @@ mixin PtGlossary on WordingBase {
       // (ChatGPT + Gemini (second opinion), 2026-12-06).
       .replaceAll('{grupo}', switch (mode) {
         Mode.detective => 'como as mulheres ou quem usa óculos',
-        Mode.cat => 'como os gatos ou as gatas, ou pelo que alguém usa',
-        Mode.christmas => 'como só eles ou só elas, ou pelo que alguém usa',
+        // "os gatos machos", not "os gatos", which is every cat; and a
+        // look, not "só eles ou só elas" (ChatGPT review, 2026-12-07).
+        Mode.cat => 'como os gatos machos, as gatas ou quem usa chapéu',
+        Mode.christmas => 'como os meninos, as meninas ou quem usa chapéu',
       })
       .replaceAll('{dois}', switch (mode) {
         Mode.detective => 'duas pessoas',

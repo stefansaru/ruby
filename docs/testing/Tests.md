@@ -659,3 +659,11 @@ art; the pictures of 2026-12-04 are in `output/pixel_try/`.
 | `test/widgets/tab_place_shots_test.dart` (new) | Pictures when `RUBY_SHOTS` is set: the two screenshots rebuilt and ten pack cases, in Romanian and English. | - |
 | `test/services/sound_pacing_test.dart` (changed) | One click per object: at the closest landings of any pack case every click rings whole; while the largest detective board is drawn, each object's click is asked for within 20 ms of its landing and every one is heard; the case-solved jingle plays over three effects ringing, over the clicks, late, and solved again within its length; a WAV file's length read from its header; the jingle and the find got ready at start. | APP-UX-011, APP-UX-030 |
 | `test/app_icon_test.dart` (changed) | The name under the icon is "Ruby" on Android and iOS. | APP-AST-005 |
+
+### 2026-12-07, the doors at start (owner: their sounds "pile up / clip")
+
+| File | Checks | Requirement |
+|---|---|---|
+| `test/services/sound_pacing_test.dart` (changed) | The three door pops asked for at their landing times (330, 510, 690 ms), at 0.5, each on its own player of the pool, none dropped, also when bunched; the WAV samples of `door_land` summed at the doors' offsets (0.333), at 90 ms (0.402) and all three on the same sample (0.826) stay below full scale; at start only the doors' players are made until the doors have popped or another effect plays. | APP-UX-030 |
+| `test/screens/motion_test.dart` (changed) | With smooth frames each door's pop within 40 ms of its landing, at 0.5; a 600 ms frame gives one pop and the next ones 90 ms or more apart; a frame past the whole landing gives one pop and the other two from a timer 90 ms apart; the landing test waits 90 ms for the last pop. | APP-UX-030 |
+| `test/services/sounds_test.dart` (changed) | `door_land` at 0.5 (0.7 before). | APP-UX-011 |

@@ -1,0 +1,32 @@
+# Releases: codenames, versions and builds
+
+Every build that goes to Google Play gets a codename from the NATO alphabet, in order:
+alpha, bravo, charlie, delta, echo, foxtrot, golf, hotel, india, juliett, kilo, lima,
+mike, november, oscar, papa, quebec, romeo, sierra, tango, uniform, victor, whiskey,
+x-ray, yankee, zulu. *Why:* owner, 2026-12-07: "please assign codename in NATO alphabet,
+the first one version 1.0.0 build 1 shall be called "alpha" and is gonna go directly into
+google play console. Everything we do after that we gonna be shoving into the "bravo",
+next build, next version". A codename names one upload; the work done after it goes into
+the next one.
+
+The version and build are `version:` in `pubspec.yaml` (`<version>+<build>`; Play's
+versionCode is the build, which must grow with every upload). The commit an upload was
+built from carries an annotated git tag with the codename, so the exact source of any
+build in Play can be checked out.
+
+| Codename | Version | Build | Commit (tag) | Where | State |
+|---|---|---|---|---|---|
+| alpha | 1.0.0 | 1 | `df3c604` (`alpha`) | Play Console, internal testing first | bundle built 2026-12-07: `output/play/ruby-1.0.0+1.aab`, store screenshots in `output/play/screenshots/` |
+| bravo | 1.1.0 | 2 | not yet | | everything after alpha: the ChatGPT review of 2026-12-07, the door sounds, exploratory testing fixes |
+
+*Why 1.1.0 for bravo* (agent's choice, 2026-12-07, open to the owner): bravo adds
+features since alpha (the review's wording, the mixed door sounds and what the
+exploratory tests fix), so the minor number moves; Play itself only needs the build to
+grow.
+
+**How a release bundle is made:** from a clean worktree of the tagged commit, never from a
+tree other work is changing: `git worktree add <dir> <commit>`, copy `android/key.properties`
+into it (never into git; docs/process/Building.md, "The release key"), `flutter build
+appbundle --release`, copy the `.aab` to `output/play/ruby-<version>+<build>.aab`, delete
+the copied key.properties and remove the worktree. Done this way for alpha on 2026-12-07,
+while agents were changing the main tree.

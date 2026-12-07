@@ -581,10 +581,15 @@ mixin PlStatements on WordingBase, PlNames {
     final line = climbLine(c);
     if (line == null) return '';
     final (form, kinds) = line;
+    // "siedzieć na każdym obiekcie", as the English "sit on every object"
+    // and the game's word "obiekt" ("wskakiwać na każdy przedmiot" until
+    // then; ChatGPT review + agent, 2026-12-07). The list keeps
+    // "wskakiwać na" with the accusative: most objects that block have no
+    // locative in the tables.
     return plTie(switch (form) {
-      ClimbForm.every => 'Koty mogą wskakiwać na każdy przedmiot.',
+      ClimbForm.every => 'Koty mogą siedzieć na każdym obiekcie.',
       ClimbForm.except =>
-        'Koty mogą wskakiwać na każdy przedmiot oprócz '
+        'Koty mogą siedzieć na każdym obiekcie oprócz '
             '${objectMark(c.kinds[kinds.single], ruleThing(c, kinds.single).gen)}.',
       ClimbForm.list =>
         'Koty mogą też wskakiwać '

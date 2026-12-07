@@ -125,25 +125,27 @@ mixin PtStory on WordingBase, PtNames, PtCommon {
     // "pessoa", not "suspeito"; "Nunca duas ..."; the find "não tem uma
     // afirmação própria" (owner, 2026-12-06 (review walkthrough)).
     final (who, never, find) = switch (mode) {
+      // "**Nunca duas** pessoas" and "**O que está perdido**", bold as
+      // English's (ChatGPT review, 2026-12-07).
       Mode.detective => (
         'pessoa',
-        'Nunca duas pessoas',
+        '**Nunca duas** pessoas',
         // After the owner's English of 2026-12-07 (problems 109 and 110;
         // "O que foi roubado ... é o ladrão" from 2026-12-02). Agent draft.
-        '**Descubra.** O que está **perdido** não tem uma afirmação própria: '
+        '**Descubra.** **O que está perdido** não tem uma afirmação própria: '
             'procure-o no quadrado que sobrar. A única pessoa na mesma área '
             'foi quem o **achou**.',
       ),
       Mode.cat => (
         'gato',
-        'Nunca dois gatos',
+        '**Nunca dois** gatos',
         '**Descubra.** O **ratinho**, ou o que mais estiver escondido ou '
             'perdido, não tem uma afirmação própria: procure-o no quadrado '
             'que sobrar. O único gato na mesma área foi quem o **achou**.',
       ),
       Mode.christmas => (
         'amigo',
-        'Nunca dois amigos',
+        '**Nunca dois** amigos',
         '**Descubra.** O que está **perdido** não tem uma afirmação própria: '
             'procure-o no quadrado que sobrar. O único amigo na mesma área '
             'foi quem o **achou**.',
@@ -153,7 +155,7 @@ mixin PtStory on WordingBase, PtNames, PtCommon {
         '**Leia.** Cada $who diz onde estava. Toda afirmação é verdadeira, a '
         'não ser que o caso diga que uma é falsa.';
     final place =
-        '**Coloque.** Ponha cada $who em um quadrado. **$never** na mesma '
+        '**Coloque.** Ponha cada $who em um quadrado. $never na mesma '
         'linha ou na mesma coluna. Um objeto escuro bloqueia o '
         '${mode == Mode.cat ? 'quadrado; um gato pode ficar em um objeto '
                   'claro. Os gatos não entram na água.' : 'quadrado; em um objeto '
@@ -172,8 +174,11 @@ mixin PtHints on WordingBase, PtNames, PtCommon, PtStatements, PtStory {
   /// "This square does not fit that statement."
   String get naoCombina => 'Este quadrado não combina com essa afirmação.';
 
-  /// "try each one as the lie", to the player.
-  String get testeCadaUma => 'teste cada uma como se fosse a mentira';
+  /// "try each one as the lie", to the player: one at a time, the others
+  /// true (ChatGPT review, 2026-12-07; "como se fosse a mentira" until
+  /// then).
+  String get testeCadaUma =>
+      'teste uma de cada vez, como se só ela fosse falsa';
 
   @override
   String hintStepOf(int number, int of) => 'Etapa $number de $of';
@@ -234,6 +239,13 @@ mixin PtHints on WordingBase, PtNames, PtCommon, PtStatements, PtStory {
       case WrongReason.statement:
         final said = why.said!;
         if (said is Is) {
+          // Seeing is said from the square: "deste quadrado não dá para
+          // ver nenhuma mesa" (ChatGPT review, 2026-12-07).
+          final seen = seesOf(said.test, neg: true);
+          if (seen != null) {
+            final what = stripLinks(seenFrom(c, seen.$1, neg: seen.$2));
+            return '$head: deste quadrado $what.';
+          }
           final not = stripLinks(
             phrase(c, said.test, Dono.ele, neg: true, now: true, mode: mode),
           );
@@ -290,9 +302,18 @@ mixin PtHints on WordingBase, PtNames, PtCommon, PtStatements, PtStory {
     bool holds,
     Mode mode,
   ) {
+    final who = quem(c, person, mode);
+    // "Do quadrado **coluna 2, linha 2**, dá para ver a mesa, ..." (ChatGPT
+    // review, 2026-12-07: not "o quadrado ... deixa ver").
+    final seen = seesOf(test, neg: !holds);
+    if (seen != null) {
+      return 'Do quadrado **${square(c, cell)}**, '
+          '${seenFrom(c, seen.$1, neg: seen.$2)}, $entao $who não pode '
+          'estar $la.';
+    }
     final what = phrase(c, test, Dono.ele, neg: !holds, now: true, mode: mode);
     return 'O quadrado **${square(c, cell)}** $what, $entao '
-        '${quem(c, person, mode)} não pode estar $la.';
+        '$who não pode estar $la.';
   }
 
   /// "lá" in Brazil; Portugal "nesse quadrado", so it does not read as the
@@ -393,7 +414,7 @@ mixin PtHints on WordingBase, PtNames, PtCommon, PtStatements, PtStory {
             '${two ? ' dessa $grade' : ''} estão ocupadas.';
       case Technique.lastInLine:
         final (grid, isRow, index) = s.line!;
-        final where = two ? ' da $grade ${gridName(c, grid)}' : '';
+        final where = two ? daGrade(c, grid) : '';
         final line = isRow
             ? 'A **linha ${index + 1}**'
             : 'A **coluna ${index + 1}**';
@@ -404,7 +425,7 @@ mixin PtHints on WordingBase, PtNames, PtCommon, PtStatements, PtStory {
         // Agent draft (2026-12-02), not read by a native speaker; the
         // same words in Brazil and Portugal but the grid's name.
         final (grid, isRow, index) = s.line!;
-        final where = two ? ' da $grade ${gridName(c, grid)}' : '';
+        final where = two ? daGrade(c, grid) : '';
         final cell = c.cells[s.square!];
         final line = isRow
             ? 'A **linha ${index + 1}**'
@@ -420,7 +441,7 @@ mixin PtHints on WordingBase, PtNames, PtCommon, PtStatements, PtStory {
         final one = s.line;
         if (one != null) {
           final (grid, isRow, index) = one;
-          final where = two ? ' da $grade ${gridName(c, grid)}' : '';
+          final where = two ? daGrade(c, grid) : '';
           final what = isRow ? 'linha' : 'coluna';
           return 'Todos os quadrados que sobram ${para(s.person)} ficam na '
               '**$what ${index + 1}**$where, por isso mais ninguém pode '
@@ -432,7 +453,9 @@ mixin PtHints on WordingBase, PtNames, PtCommon, PtStatements, PtStory {
             'mesma linha ou coluna que '
             '${out.length == 1 ? 'o quadrado' : 'os quadrados'} $list, por '
             'isso mais ninguém pode estar '
-            '${out.length == 1 ? 'lá' : 'neles'}.';
+            // Portugal "nesse quadrado", as its other hints (ChatGPT
+            // review, 2026-12-07: "lá" could be the row or the column).
+            '${out.length == 1 ? la : 'neles'}.';
       case Technique.subset:
         // The group named and its lines listed (2026-12-02, TODO 186).
         if (s.group.isNotEmpty && s.lines.isNotEmpty) {
@@ -454,9 +477,7 @@ mixin PtHints on WordingBase, PtNames, PtCommon, PtStatements, PtStory {
 
           final rows = list(true);
           final cols = list(false);
-          final where = two
-              ? ' da $grade ${gridName(c, s.lines.first.$1)}'
-              : '';
+          final where = two ? daGrade(c, s.lines.first.$1) : '';
           final lines = <String>[
             if (rows.isNotEmpty) rows,
             if (cols.isNotEmpty) cols,
@@ -496,7 +517,7 @@ mixin PtHints on WordingBase, PtNames, PtCommon, PtStatements, PtStory {
         return '${quem(c, dead.person!, mode)} ficaria sem quadrado';
       case DeadEndKind.noOne:
         final (grid, isRow, index) = dead.line!;
-        final where = two ? ' da $grade ${gridName(c, grid)}' : '';
+        final where = two ? daGrade(c, grid) : '';
         return 'ninguém poderia estar na '
             '**${isRow ? 'linha' : 'coluna'} ${index + 1}**$where';
       case DeadEndKind.tooFew:

@@ -5,7 +5,8 @@ A cosy detective logic puzzle for phones, in Flutter, with no murder and no vict
 (owner ruling 2026-12-07: "a more positive side"). People stand on a grid of areas, one
 per row and column; each person makes a statement; the one who found the lost thing is
 the one person alone in an area with it. No ads (owner ruling 2026-11-25):
-free to try, one purchase for the rest (docs/strategy/Monetisation.md). Three modes, each
+paid once at the store, everything open, no in-app purchase (owner ruling 2026-12-07;
+docs/strategy/Monetisation.md). Three modes, each
 behind its own door on the main page (APP-UX-017) and each with its own pack: Detective,
 where one of ten things is lost (the ruby first) and the one person with it found it; Cats, where one of ten things was
 hidden (the mouse first) and the one cat with it found it; and Christmas, where one of ten

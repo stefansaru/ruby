@@ -131,7 +131,17 @@ mixin DeStatements on WordingBase, DeCommon {
   String atObject(CaseDef c, int kind, String prep, {bool neg = false}) {
     final n = objectNoun(c, kind);
     if (onlyOne(c, kind)) {
-      return '${dePrepArticle(prep, DeDet.def, DeCase.dat, n.g)} '
+      // A linked preposition is contracted inside its link: "[[on|im]]
+      // **Bus**", not "in dem" (ChatGPT review and agent, 2026-12-07,
+      // second round).
+      final m = RegExp(r'^\[\[([^|\]]+)\|([^\]]+)\]\]$').firstMatch(prep);
+      final art = m == null
+          ? dePrepArticle(prep, DeDet.def, DeCase.dat, n.g)
+          : term(
+              m.group(1)!,
+              dePrepArticle(m.group(2)!, DeDet.def, DeCase.dat, n.g),
+            );
+      return '$art '
           '**${objectMark(c.kinds[kind], n.words(DeCase.dat, DeDet.def))}**';
     }
     return '$prep ${aObject(c, kind, DeCase.dat, neg: neg)}';
@@ -235,6 +245,16 @@ mixin DeStatements on WordingBase, DeCommon {
         // "hatte auf genau **2** Seiten einen **Tisch**"; denied, the count
         // is denied: "hatte **nicht** auf genau 2 Seiten einen Tisch".
         final sides = term('sides', exactly == 1 ? 'Seite' : 'Seiten');
+        // Of a square, it "grenzt an" the object: "das Feld ... grenzt auf
+        // genau **1** Seite an den **Tisch**" ("hat ... den Tisch" was
+        // stiff; ChatGPT review and agent, 2026-12-07, second round).
+        if (now) {
+          return DePhrase(
+            'grenzt',
+            '${not}auf genau **$exactly** $sides an '
+                '${aObject(c, kind, DeCase.acc)}',
+          );
+        }
         return DePhrase(
           have,
           '${not}auf genau **$exactly** $sides ${aObject(c, kind, DeCase.acc)}',
@@ -522,7 +542,9 @@ mixin DeStatements on WordingBase, DeCommon {
         // in ihrem Bereich"), as French does; the count is the same.
         final apart =
             sel.gender != null && (sel.gender == Gender.male) != male;
-        final except = apart ? term('others', 'Außer') : 'Außer';
+        // The link holds the whole "Außer ihr" (ChatGPT review and agent,
+        // 2026-12-07, second round).
+        final except = apart ? term('others', 'Außer $him') : 'Außer $him';
         String other(bool many) {
           if (apart) return '';
           final word = many
@@ -538,11 +560,11 @@ mixin DeStatements on WordingBase, DeCommon {
         final trait = look(sel);
         if (count == 0) {
           final none = f.g == 'f' ? 'keine' : 'kein';
-          return '$except $him war **$none** ${other(false)}${f.one}$trait '
+          return '$except war **$none** ${other(false)}${f.one}$trait '
               '$inHisArea.';
         }
         final one = count == 1;
-        return '$except $him ${one ? 'war' : 'waren'} genau **$count** '
+        return '$except ${one ? 'war' : 'waren'} genau **$count** '
             '${other(!one)}${one ? f.one : f.many}$trait $inHisArea.';
       case OnlyOne(:final CellTest test):
         // "die einzige Person, die ...": the relative clause and its "ihr"
@@ -734,9 +756,11 @@ mixin DeStatements on WordingBase, DeCommon {
 
   @override
   String barredHere(CaseDef c, Barred rule, Mode mode) => switch (rule.rule) {
-    BarredRule.animals => 'Hier kann kein Rentier sein.',
+    // "darf": a rule, not a doubt ("kann nicht hier sein" reads as "that
+    // cannot be"; ChatGPT review and agent, 2026-12-07, second round).
+    BarredRule.animals => 'Hier darf kein Rentier sein.',
     BarredRule.outdoors => <String>[
-      for (final p in rule.people) '${_sentenceName(c, p)} kann nicht hier sein.',
+      for (final p in rule.people) '${_sentenceName(c, p)} darf hier nicht sein.',
     ].join(' '),
   };
 }

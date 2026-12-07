@@ -71,26 +71,28 @@ mixin DeStory on WordingBase, DeCommon, DeStatements {
         'Person',
         'Personen',
         '**Was verloren ist**,',
-        'Die eine Person im selben Bereich hat es **gefunden**.',
+        // "Die einzige", not "Die eine" (ChatGPT review and agent,
+        // 2026-12-07, second round).
+        'Die einzige Person im selben Bereich hat es **gefunden**.',
       ),
       Mode.cat => (
         'Katze',
         'Katzen',
         'Die **Maus**, oder was sonst versteckt oder verloren ist,',
-        'Die eine Katze im selben Bereich hat es **gefunden**.',
+        'Die einzige Katze im selben Bereich hat es **gefunden**.',
       ),
       Mode.christmas => (
         'Freund',
         'Freunde',
         'Was **verloren** ist,',
-        'Der eine Freund im selben Bereich hat es **gefunden**.',
+        'Der einzige Freund im selben Bereich hat es **gefunden**.',
       ),
     };
     final xmas = mode == Mode.christmas;
     final read =
         '**Lesen.** ${xmas ? 'Jeder' : 'Jede'} $who sagt, wo '
-        '${xmas ? 'er' : 'sie'} war. Jede Aussage ist wahr, außer der Fall '
-        'sagt, dass eine falsch ist.';
+        '${xmas ? 'er' : 'sie'} war. Jede Aussage ist wahr, außer wenn der '
+        'Fall sagt, dass eine falsch ist.';
     final light = mode == Mode.cat
         ? 'Ein dunkler Gegenstand füllt sein Feld; auf einem hellen kann '
               'eine Katze sein. Katzen gehen nicht ins Wasser.'
@@ -188,11 +190,15 @@ mixin DeHints on WordingBase, DeCommon, DeStatements, DeStory {
         return '$head: Das widerspricht $whose Aussage.';
       case WrongReason.clash:
         final who = piece(c, person, mode, first: true);
-        final other = piece(c, why.other!, mode, k: DeCase.dat);
+        final other = piece(c, why.other!, mode);
         final n = (why.line ?? 0) + 1;
+        // "ist in derselben Zeile wie" ("teilt sich Zeile 2 mit" was a
+        // calque; ChatGPT review and agent, 2026-12-07, second round).
         return switch (why.clash!) {
-          Clash.row => '$head: $who teilt sich Zeile $n mit $other.',
-          Clash.column => '$head: $who teilt sich Spalte $n mit $other.',
+          Clash.row =>
+            '$head: $who ist in derselben Zeile wie $other (Zeile $n).',
+          Clash.column =>
+            '$head: $who ist in derselben Spalte wie $other (Spalte $n).',
           Clash.touch =>
             '$head: $who ist auf einem Nachbarfeld '
                 '${pieceVon(c, why.other!, mode)}.',
@@ -310,10 +316,12 @@ mixin DeHints on WordingBase, DeCommon, DeStatements, DeStory {
       final n = findEntry(findOf(c, mode)).noun;
       final f = folk(c, mode);
       final one = f.g == 'f' ? 'eine' : 'ein';
+      // "im selben Bereich wie der Rubin": "in seinem/ihrem Bereich" could
+      // be read as the finder's (ChatGPT review and agent, 2026-12-07,
+      // second round), as the card of the silent piece says it.
       return 'Nur $one ${f.one} hat ${n.said(DeCase.acc, DeDet.def)} '
-          'gefunden, also sind in ${dePoss(n.g, 'em')} '
-          '${term('area', 'Bereich')} ${n.said(DeCase.nom, DeDet.def)} und '
-          'genau **$one** ${f.one}.';
+          'gefunden, also ist im selben ${term('area', 'Bereich')} wie '
+          '${n.said(DeCase.nom, DeDet.def)} genau **$one** ${f.one}.';
     }
     // A rule that keeps people out of areas says itself (GEN-071).
     if (barredOfIndex(index) >= 0) {
@@ -328,7 +336,8 @@ mixin DeHints on WordingBase, DeCommon, DeStatements, DeStory {
     if (index == lie) {
       return speaker == null
           ? 'Die falsche Aussage ist diese: $text'
-          : 'Die falsche Aussage ist die ${pieceVon(c, speaker, mode)}: $text';
+          : '${piece(c, speaker, mode, first: true)} hat die falsche Aussage '
+                'gemacht: $text';
     }
     return speaker == null
         ? 'Aussage: $text'
@@ -365,7 +374,7 @@ mixin DeHints on WordingBase, DeCommon, DeStatements, DeStory {
             : '**Zeile ${cell.row + 1}**';
         return 'In $line${ofGrid(grid)} ist nur noch ein Feld frei. Also '
             'steht jemand auf dem Feld **${square(c, s.square!)}**, und '
-            'niemand sonst kann in $across${two ? ' dort' : ''} sein.';
+            'niemand sonst kann in $across${ofGrid(grid)} sein.';
       case Technique.intersection:
         final line = s.line;
         final left = 'Jedes Feld, das ${pieceFuerOrAnyone(c, s.person, mode)} '
@@ -414,8 +423,10 @@ mixin DeHints on WordingBase, DeCommon, DeStatements, DeStory {
         final few = mode == Mode.detective && c.lost == null
             ? 'einige Personen'
             : 'einige';
+        // "wie die Gruppe groß ist" ("wie es von ihnen gibt" was awkward;
+        // ChatGPT review and agent, 2026-12-07, second round).
         return 'Für $few kommen zusammen nur so viele Zeilen oder Spalten '
-            'infrage, wie es von ihnen gibt, also kann niemand sonst in '
+            'infrage, wie die Gruppe groß ist. Also kann niemand sonst in '
             'diesen Zeilen oder Spalten sein.';
       case Technique.whatIf:
         final dead = s.deadEnd;
@@ -429,8 +440,11 @@ mixin DeHints on WordingBase, DeCommon, DeStatements, DeStory {
         return 'Ein Feld ${pieceFuerOrAnyone(c, s.person, mode)} kann nicht '
             'stimmen, also fällt es weg.';
       case Technique.liarSplit:
-        return 'Genau eine Aussage ist falsch. Prüfe der Reihe nach, was '
-            'passiert, wenn jeweils eine andere Aussage die falsche ist.';
+        // A plain action (ChatGPT review and agent, 2026-12-07, second
+        // round).
+        return 'Genau eine Aussage ist falsch. Geh die Aussagen der Reihe '
+            'nach durch und nimm jedes Mal an, dass nur diese eine falsch '
+            'ist.';
     }
   }
 

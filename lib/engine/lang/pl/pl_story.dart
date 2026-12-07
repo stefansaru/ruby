@@ -119,7 +119,9 @@ mixin PlStory on WordingBase, PlNames {
       Mode.cat => (
         'każdego kota',
         'Nigdy dwa koty',
-        '**Myszka**, czy inna ukryta lub zagubiona rzecz, nie ma własnego '
+        // In brackets, not between commas with "czy" (ChatGPT review +
+        // agent, 2026-12-07).
+        '**Myszka** (albo inna ukryta lub zagubiona rzecz) nie ma własnego '
             'zeznania: szukaj jej',
         'Jedyny kot w tym samym obszarze ją **znalazł**.',
       ),
@@ -276,12 +278,15 @@ mixin PlHints on WordingBase, PlNames, PlStatements, PlStory {
     ),
   );
 
-  /// "**Kolumna 5, rząd 2**: na tym polu jest ..., a być **na** czymś to
-  /// nie to samo, co być **obok**." (GEN-068, 2026-12-04; agent draft.)
+  /// "**Kolumna 5, rząd 2**: na tym polu jest .... Być **na** obiekcie to
+  /// nie to samo co być **obok** niego." (GEN-068, 2026-12-04; agent
+  /// draft; "a być na czymś to nie to samo, co być obok" until ChatGPT
+  /// review + agent, 2026-12-07: the object of "obok" said, no comma
+  /// before "co".)
   @override
   String hintOnNotBeside(CaseDef c, int cell, int kind, Mode mode) => plTie(
-    '**${capital(square(c, cell))}**: ${squareIs(c, OnKind(kind))}, a być '
-    '**na** czymś to nie to samo, co być **obok**.',
+    '**${capital(square(c, cell))}**: ${squareIs(c, OnKind(kind))}. Być '
+    '**na** obiekcie to nie to samo co być **obok** niego.',
   );
 
   @override
@@ -360,16 +365,19 @@ mixin PlHints on WordingBase, PlNames, PlStatements, PlStory {
             '**kolumna ${cell.col + 1}** są ${two ? 'tam ' : ''}zajęte.';
       case Technique.lastInLine:
         final (grid, isRow, index) = s.line!;
-        final where = two ? ' na planszy ${gridName(c, grid)}' : '';
+        // A grid's name in „…” in a hint, a name and not a floor (ChatGPT
+        // review + agent, 2026-12-07), here and below. "Ktoś musi być w
+        // ..., a może tam być już tylko", not "jeszcze ... tylko" (same).
+        final where = two ? ' na planszy „${gridName(c, grid)}”' : '';
         final line = isRow
-            ? 'W **rzędzie ${index + 1}**'
-            : 'W **kolumnie ${index + 1}**';
-        return '$line$where ktoś musi być, a może tam jeszcze być tylko '
+            ? 'w **rzędzie ${index + 1}**'
+            : 'w **kolumnie ${index + 1}**';
+        return 'Ktoś musi być $line$where, a może tam być już tylko '
             '${p == null ? 'jedna osoba' : piece(c, p, mode)}.';
       case Technique.oneFreeSquare:
         // Agent draft (2026-12-02), not read by a native speaker.
         final (grid, isRow, index) = s.line!;
-        final where = two ? ' na planszy ${gridName(c, grid)}' : '';
+        final where = two ? ' na planszy „${gridName(c, grid)}”' : '';
         final cell = c.cells[s.square!];
         final line = isRow
             ? 'W **rzędzie ${index + 1}**'
@@ -377,8 +385,10 @@ mixin PlHints on WordingBase, PlNames, PlStatements, PlStory {
         final across = isRow
             ? '**kolumnie ${cell.col + 1}**'
             : '**rzędzie ${cell.row + 1}**';
-        return '$line$where zostało tylko jedno wolne pole, więc ktoś stoi '
-            'na polu **${square(c, s.square!)}**, a nikt inny nie może być '
+        // Two sentences, "Ktoś więc stoi ... i nikt inny" (ChatGPT review +
+        // agent, 2026-12-07).
+        return '$line$where zostało tylko jedno wolne pole. Ktoś więc stoi '
+            'na polu **${square(c, s.square!)}** i nikt inny nie może być '
             'w $across${two ? ' tej planszy' : ''}.';
       case Technique.intersection:
         // 2026-12-01 (problem 26): the line, or the squares, named.
@@ -386,7 +396,7 @@ mixin PlHints on WordingBase, PlNames, PlStatements, PlStory {
         final one = s.line;
         if (one != null) {
           final (grid, isRow, index) = one;
-          final where = two ? ' na planszy ${gridName(c, grid)}' : '';
+          final where = two ? ' na planszy „${gridName(c, grid)}”' : '';
           final (inIt, inThat) = isRow
               ? ('rzędzie', 'w tym rzędzie')
               : ('kolumnie', 'w tej kolumnie');
@@ -424,7 +434,7 @@ mixin PlHints on WordingBase, PlNames, PlStatements, PlStory {
           final rows = list(true);
           final cols = list(false);
           final where = two
-              ? ' na planszy ${gridName(c, s.lines.first.$1)}'
+              ? ' na planszy „${gridName(c, s.lines.first.$1)}”'
               : '';
           final lines = <String>[
             if (rows.isNotEmpty) rows,
@@ -453,9 +463,11 @@ mixin PlHints on WordingBase, PlNames, PlStatements, PlStory {
         }
         // A square fits or not; a statement is true (ChatGPT + Gemini
         // review, 2026-12-06; the words: Gemini).
-        return 'Jedno z pól dla '
-            '${p == null ? 'kogoś' : piece(c, p, mode, kase: Case.gen)} '
-            'nie może pasować, więc odpada.';
+        // "nie pasuje do", not "dla ... nie może pasować" (ChatGPT review +
+        // agent, 2026-12-07).
+        return 'Jedno z pól nie pasuje do '
+            '${p == null ? 'kogoś' : piece(c, p, mode, kase: Case.gen)}, '
+            'więc odpada.';
       case Technique.liarSplit:
         return 'Dokładnie jedno zeznanie jest fałszywe: sprawdź każde po '
             'kolei, jakby to ono było kłamstwem.';
@@ -472,7 +484,7 @@ mixin PlHints on WordingBase, PlNames, PlStatements, PlStory {
             'zostałoby żadne pole';
       case DeadEndKind.noOne:
         final (grid, isRow, index) = dead.line!;
-        final where = two ? ' na planszy ${gridName(c, grid)}' : '';
+        final where = two ? ' na planszy „${gridName(c, grid)}”' : '';
         return 'nikt nie mógłby być w '
             '**${isRow ? 'rzędzie' : 'kolumnie'} ${index + 1}**$where';
       case DeadEndKind.tooFew:

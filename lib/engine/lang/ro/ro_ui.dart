@@ -149,7 +149,11 @@ mixin RoUi on WordingBase, RoNames, RoCommon {
       ObjectUse.standOn => '$who pot sta pe $it.',
       ObjectUse.nobody => 'Nimeni nu poate fi aici.',
       ObjectUse.catsOnTop => 'Pisicile pot sta deasupra.',
-      ObjectUse.catsOn => 'Pisicile pot sta pe $it.',
+      // "în el" for the kinds a cat is in, the apple tree among them, as
+      // its statements say "în măr" ([roInKinds]; ChatGPT review + agent,
+      // 2026-12-07; "pe el" until then).
+      ObjectUse.catsOn =>
+        'Pisicile pot sta ${roInKinds.contains(object) ? 'în' : 'pe'} $it.',
       ObjectUse.noCat => 'Nicio pisică nu poate fi aici.',
       ObjectUse.reindeerFrosty => 'Renii și Frosty nu pot fi aici.',
     };
@@ -335,9 +339,13 @@ mixin RoUi on WordingBase, RoNames, RoCommon {
           ? 'O pisică poate sta $on acest obiect.'
           : 'O pisică poate sta $on $it.';
     }
+    // "în ea" for the bathtub, the one kind of [roInKinds] a person can be
+    // in (owner, 2026-12-07, problem 118; ChatGPT review + agent,
+    // 2026-12-07: the card said "pe ea" while the statements said "în cadă").
+    final on = roInKinds.contains(object) ? 'în' : 'pe';
     return it == null
-        ? 'Pe acest obiect se poate sta.'
-        : 'Se poate sta pe $it.';
+        ? '${on == 'în' ? 'În' : 'Pe'} acest obiect se poate sta.'
+        : 'Se poate sta $on $it.';
   }
 
   @override
@@ -388,8 +396,11 @@ mixin RoUi on WordingBase, RoNames, RoCommon {
     // The meaning of the owner's English of 2026-12-01: on one of the
     // squares is "on" the object, not "beside" the square next to it.
     // ChatGPT + Gemini review, 2026-12-06 (was „pe ea”, „căsuța vecină”).
+    // „în” the bathtub (owner, 2026-12-07, problem 118; ChatGPT review +
+    // agent, 2026-12-07: it said „pe” obiect), as the English "in".
+    final prep = roInKinds.contains(object) ? 'în' : 'pe';
     return 'Acoperă $many căsuțe. Dacă cineva stă pe una dintre căsuțe, se '
-        'consideră că este „pe” obiect, nu „lângă” $other.';
+        'consideră că este „$prep” obiect, nu „lângă” $other.';
   }
 
   /// What reads as in English on purpose: the working title, and names

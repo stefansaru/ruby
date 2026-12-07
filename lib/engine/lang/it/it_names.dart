@@ -54,6 +54,11 @@ String itArt(String word, {required bool fem, required bool plural}) {
 /// Preposition [prep] ("di", "a", "da", "in", "su") joined to article
 /// [art] as Italian always joins them: "della ", "all'", "nei ", "sugli ".
 String itJoin(String prep, String art) {
+  // "tra i Sempreverdi", "tra le Rovine": only these five join their
+  // article ("trai" and "tralle" until the ChatGPT review of 2026-12-07,
+  // second round).
+  const joins = <String>{'di', 'a', 'da', 'in', 'su'};
+  if (!joins.contains(prep)) return '$prep $art';
   final stem = switch (prep) {
     'di' => 'de',
     'in' => 'ne',
@@ -170,7 +175,7 @@ const Map<String, ItNoun> itPlurals = <String, ItNoun>{
   'boat': ItNoun.fp('barche'),
   'bookcase': ItNoun.fp('librerie alte'),
   'bookshelf': ItNoun.fp('librerie piccole'),
-  'bread oven': ItNoun.mp('forni del pane'),
+  'bread oven': ItNoun.mp('forni per il pane'),
   'bread rack': ItNoun.fp('rastrelliere del pane'),
   'bunk berth': ItNoun.fp('cuccette'),
   'bus': ItNoun.mp('autobus'),
@@ -351,7 +356,7 @@ const Map<String, ItNoun> itObjects = <String, ItNoun>{
   'coffee sacks': ItNoun.mp('sacchi di caffè'),
   'cake stand': ItNoun.f('alzata per torte'),
   'toy shelf': ItNoun.f('mensola dei peluche'),
-  'bread oven': ItNoun.m('forno del pane'),
+  'bread oven': ItNoun.m('forno per il pane'),
   'bread rack': ItNoun.f('rastrelliera del pane'),
   'flower stall': ItNoun.f('bancarella dei mazzi'),
   'spice sacks': ItNoun.mp('sacchi di spezie'),
@@ -389,7 +394,9 @@ const Map<String, ItNoun> itObjects = <String, ItNoun>{
   'lifeboat': ItNoun.f('scialuppa'),
   // The Ship's deck things (owner, 2026-12-04, problem 79): "rope" and
   // "anchor" in English.
-  'rope coil': ItNoun.f('cima'),
+  // "corda", as the English "rope": "cima" read as a summit to a child
+  // (ChatGPT review, 2026-12-07, second round).
+  'rope coil': ItNoun.f('corda'),
   'anchor winch': ItNoun.f('ancora'),
   'locker': ItNoun.m('armadietto'),
   'log': ItNoun.m('ceppo'),
@@ -822,7 +829,9 @@ const Map<String, String> itPlaces = <String, String>{
   'frozenlake': 'Lago ghiacciato',
   'snowtrain': 'Treno della neve',
   'winterpark': 'Parco invernale',
-  'school_xmas': 'Scuola di Natale',
+  // An ordinary school at Christmas, not a kind of school (ChatGPT review,
+  // 2026-12-07, second round).
+  'school_xmas': 'Natale a scuola',
   'grandma': 'Casa della nonna',
   'home_cat': 'Casa',
   'farm_cat': 'Fattoria',

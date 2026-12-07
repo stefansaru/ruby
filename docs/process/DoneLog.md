@@ -1661,3 +1661,9 @@ Written into this log by the docs audit of 2026-12-06. Not seen on a phone (TODO
   APP-UX-030).
 - The name under the icon is "Ruby" on Android and iOS (APP-AST-005); the working title
   stays (TODO 49).
+- The doors' pops at the app's start no longer pile up (owner: "They pile up / clip";
+  APP-UX-030 rule 7): `door_land` at 0.5 (was 0.7) on the SoundPool pool; at most one pop
+  a frame and 90 ms apart, a pop owed after the landing from a timer; the other effects
+  got ready only once the doors have popped. Summed peak of three pops on the same
+  sample 1.156 before, 0.826 after; at their 180 ms offsets 0.465 before, 0.333 after.
+  Not heard on a phone.

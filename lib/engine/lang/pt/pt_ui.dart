@@ -101,7 +101,9 @@ mixin PtUi on WordingBase, PtNames, PtCommon, PtStatements, PtStory, PtHints {
       // After the owner's English of 2026-12-07 (problems 109 and 110;
       // "O ladrão era a única pessoa em uma área com o rubi." until then):
       // "achou" in Brazil, "encontrou" in Portugal. Agent draft, TODO 142.
-      ('Quem $achou o rubi era a única pessoa na área dele.', 'thing'),
+      // "na área do rubi", English's "its area": "dele" could be the
+      // finder's (ChatGPT review, 2026-12-07).
+      ('Quem $achou o rubi era a única pessoa na área do rubi.', 'thing'),
     ],
     Mode.cat => <(String, String)>[
       // owner, 2026-12-06 (review walkthrough): never two, as a grid may have an empty column.
@@ -144,9 +146,13 @@ mixin PtUi on WordingBase, PtNames, PtCommon, PtStatements, PtStory, PtHints {
     final who = mode == Mode.christmas ? 'Os amigos' : 'As pessoas';
     return switch (use) {
       ObjectUse.inside1 => '$who podem estar dentro.',
-      ObjectUse.inside2 => '$who podem estar dentro, à frente ou atrás.',
+      // "na parte da frente", inside: "à frente" read as in front of it,
+      // outside (ChatGPT review, 2026-12-07).
+      ObjectUse.inside2 =>
+        '$who podem estar dentro, na parte da frente ou na de trás.',
       ObjectUse.inside3 =>
-        '$who podem estar dentro, à frente, no meio ou atrás.',
+        '$who podem estar dentro, na parte da frente, no meio ou na de '
+            'trás.',
       ObjectUse.tractorSeat => '$who só podem estar no banco de trás.',
       ObjectUse.getIn => '$who podem estar dentro.',
       ObjectUse.standOn => '$who podem ficar em cima.',
@@ -247,7 +253,8 @@ mixin PtUi on WordingBase, PtNames, PtCommon, PtStatements, PtStory, PtHints {
   // problem 97: "instead of 'Nobody can stand there' perhaps we should
   // say something like 'No cats are there'"). Agent draft (TODO 142).
   @override
-  String get noticeNoCat => 'Nenhum gato pode ir aí.';
+  // "ficar", as "Ninguém pode ficar aí" (ChatGPT review, 2026-12-07).
+  String get noticeNoCat => 'Nenhum gato pode ficar aí.';
   // The water rule of a Cats case (GEN-070), also what a tap on the
   // water says (owner, 2026-12-05, problem 97, "Say the rule").
   @override

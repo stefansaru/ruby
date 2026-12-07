@@ -52,18 +52,22 @@ roGlossary = <String, (String, String)>{
   ),
   'on': (
     'Pe',
-    '**Pe** un obiect înseamnă pe căsuța lui. Pe unele obiecte se poate '
-        'sta: un scaun, un pat, un covor. Altele, cum este o masă, ocupă '
-        'toată căsuța și nimeni nu poate sta acolo.',
+    // The list with its "pe" (ChatGPT review + agent, 2026-12-07; "Pe
+    // unele obiecte se poate sta: un scaun, ..." until then).
+    '**Pe** un obiect înseamnă pe căsuța lui. Se poate sta, de exemplu, pe '
+        'un scaun, pe un pat sau pe un covor. Alte obiecte, cum ar fi o masă, '
+        'ocupă toată căsuța și nimeni nu poate sta acolo.',
   ),
   // "aflată chiar deasupra, dedesubt, la stânga sau la dreapta" here and
   // in 'sides': Gemini review + agent, 2026-12-06.
   'beside': (
     'Lângă',
     '**Lângă** înseamnă pe căsuța aflată chiar deasupra, dedesubt, la '
-        'stânga sau la dreapta obiectului, în aceeași zonă. O căsuță pe '
-        'diagonală nu se pune. Nici o căsuță de după un perete nu se pune. '
-        'Cine este **pe** un obiect lung este pe el, nu lângă el.',
+        // "Nu se iau în calcul" (ChatGPT review + agent, 2026-12-07; "nu se
+        // pune", twice, until then).
+        'stânga sau la dreapta obiectului, în aceeași zonă. Nu se iau în '
+        'calcul căsuțele de pe diagonală sau cele de cealaltă parte a unui '
+        'perete. Cine este **pe** un obiect lung este pe el, nu lângă el.',
   ),
   'sides': (
     'Pe exact N laturi',
@@ -79,8 +83,10 @@ roGlossary = <String, (String, String)>{
   ),
   'edge': (
     'Margine',
-    '**Marginea** înseamnă toate căsuțele care au o latură pe conturul '
-        'grilei.',
+    // ChatGPT review + agent, 2026-12-07 (was "**Marginea** înseamnă toate
+    // căsuțele ...").
+    '**Marginea** grilei cuprinde toate căsuțele care au o latură pe '
+        'conturul ei.',
   ),
   'corner': (
     'Colț al grilei',
@@ -94,7 +100,9 @@ roGlossary = <String, (String, String)>{
         'perete la stânga sau la dreapta. Și conturul grilei este un perete.',
   ),
   'line': (
-    'Pe rând, pe coloană',
+    // "Pe rând" alone reads as "in turn" (ChatGPT review + agent,
+    // 2026-12-07; "Pe rând, pe coloană" until then).
+    'Pe rândul/coloana sa',
     'Un obiect **pe rândul** cuiva se află pe o altă căsuță a aceluiași '
         'rând. Pereții și distanța nu contează. La fel este și pentru o '
         'coloană.',
@@ -150,9 +158,12 @@ roGlossary = <String, (String, String)>{
   ),
   'samearea': (
     'Aceeași zonă',
+    // The last sentence with a subject (ChatGPT review + agent, 2026-12-07;
+    // "În aceeași zonă înseamnă ..., oricât de departe unul de altul"
+    // until then).
     'O **zonă** este tot ce se află între aceiași pereți groși; numele ei '
-        'este scris pe ea. În **aceeași zonă** înseamnă între aceiași '
-        'pereți, oricât de departe unul de altul.',
+        'este scris pe ea. Două căsuțe sunt în **aceeași zonă** dacă se află '
+        'între aceiași pereți, oricât de departe ar fi una de alta.',
   ),
   'alone': (
     'Singur',
@@ -193,8 +204,9 @@ roGlossary = <String, (String, String)>{
   ),
   'position': (
     'Aceeași poziție',
-    '**Aceeași poziție** pe altă grilă: același număr de coloană și '
-        'același număr de rând, pe cealaltă grilă.',
+    // No "pe cealaltă grilă" twice (ChatGPT review + agent, 2026-12-07).
+    '**Aceeași poziție** pe altă grilă înseamnă o căsuță cu același număr '
+        'de coloană și același număr de rând.',
   ),
   'except': (
     'Toți în afară de',
@@ -209,8 +221,9 @@ roGlossary = <String, (String, String)>{
   ),
   'notouch': (
     'Fără vecini',
+    // "cu cea a altcuiva": ChatGPT review + agent, 2026-12-07.
     'O regulă pe care o au unele cazuri: nimeni nu este pe o căsuță vecină '
-        'cu altcineva, **nici măcar pe diagonală**.',
+        'cu cea a altcuiva, **nici măcar pe diagonală**.',
   ),
   'liar': (
     'Un mincinos',

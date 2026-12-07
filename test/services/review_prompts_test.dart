@@ -124,5 +124,93 @@ void main() {
         isNull,
       );
     });
+
+    test('a long file is cut into parts at its sections, each with the '
+        'head and the terminology table', () {
+      const text =
+          '# X (xx): head\n\n> reminder\n\n'
+          '## xx 1. Terminology\n\nTERMS\n\n'
+          '## xx 2. Screens\n\naaaa\n\n'
+          '## xx 3. Names\n\nbbbb\n\n'
+          '## xx 4. Lessons\n\ncccccccccccccccccccc\n\n'
+          '---\n\nEnd of X.';
+      final parts = reviewParts(text, 'xx', limit: 60);
+      expect(parts.keys, <String>['xx_part1.md', 'xx_part2.md']);
+      final first = parts['xx_part1.md']!;
+      expect(first, startsWith('# X (xx): head'));
+      expect(first, contains('part 1 of 2'));
+      expect(first, contains('sections 2, 3 (Screens; Names)'));
+      expect(first, contains('TERMS'));
+      expect(first, contains('bbbb'));
+      expect(first, isNot(contains('cccc')));
+      final second = parts['xx_part2.md']!;
+      expect(second, contains('section 4 (Lessons)'));
+      expect(second, contains('TERMS'));
+      expect(second, isNot(contains('End of X.')));
+      expect(second, endsWith('verdict and the terminology changes.\n'));
+      expect(reviewParts('# no sections', 'xx'), <String, String>{
+        'xx.md': '# no sections',
+      });
+    });
+
+    test("the primer lists the owner's settled rulings of 2026-12-07, each "
+        'with its reason', () {
+      final primer = reviewPrimer();
+      for (final words in <String>[
+        '## Settled, not to be fixed',
+        'Nothing is stolen in any mode',
+        '"People", never "suspects"',
+        'TALL bookcase',
+        'Toy Workshop',
+        "tab is the room's whole name",
+        'IN the bathtub',
+        'People can be in it.',
+        'Cats may sit on statues',
+        '"pe sanie"',
+        '"în cafenea"',
+        'in the plural when the case has two or more',
+        'names only objects the piece could reach',
+        '`[[area:N|word]]`',
+        '`[[water:N|word]]`',
+        '"Grid", never "map"',
+        'The list of languages',
+        '"Next to" and "beside" are two words',
+        'Santa and Mrs Claus',
+      ]) {
+        expect(primer, contains(words), reason: words);
+      }
+      final settled = primer.substring(
+        primer.indexOf('## Settled'),
+        primer.indexOf('## How each language file'),
+      );
+      for (final line in settled.split('\n')) {
+        if (!line.startsWith('- **') || line.contains('flags')) continue;
+        expect(line, contains('*Why'), reason: line);
+      }
+    });
+
+    test('a language file shows the rule lines and object cards of real '
+        'cases: the climbing line and the Christmas rules, singular and '
+        'plural, the linked water, the bathtub', () {
+      final ro = reviewLanguageFile(Language.ro);
+      expect(
+        ro,
+        contains('### Rule lines and object cards, said about shipped cases'),
+      );
+      for (final key in <String>[
+        "cats' climbing line, except, plural; cat-",
+        "cats' climbing line, list, singular; cat-",
+        'the water rule, linked; cat-',
+        'objects, plural; christmas',
+        'object card, getIn; detective; bathtub',
+        'object card, inside2; christmas; sleigh',
+        'objectCovers 2, bathtub; detective',
+      ]) {
+        expect(ro, contains(key), reason: key);
+      }
+      expect(ro, contains('[[water:'));
+      expect(ro, contains('[[area:'));
+      expect(ro, contains(r'pe [[obj:sit:sleigh\|sănii]]'));
+    });
   });
 }

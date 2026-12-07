@@ -147,8 +147,10 @@ mixin FrHints on WordingBase, FrCommon, FrStatements, FrStory {
 
   @override
   String hintTaken(CaseDef c, int person, Mode mode) => frTypo(
-    "${piece(c, person, mode, first: true)} n'était pas dans une ligne "
-    'ou une colonne déjà prise.',
+    // « aucune des », the negation over rows and columns both (ChatGPT
+    // review, 2026-12-07; « pas dans une ligne ou une colonne » until then).
+    "${piece(c, person, mode, first: true)} n'était dans aucune des lignes "
+    'ou colonnes déjà prises.',
   );
 
   @override
@@ -294,8 +296,15 @@ mixin FrHints on WordingBase, FrCommon, FrStatements, FrStory {
   @override
   String hintOnNotBeside(CaseDef c, int cell, int kind, Mode mode) {
     final what = stripLinks(phrase(c, OnKind(kind), now: true, mode: mode));
+    // « dedans » for the bathtub and the kinds one is in, as the statements
+    // say « dans » (owner, 2026-12-07, problem 118; agent, on the ChatGPT
+    // review of 2026-12-07).
+    final on =
+        frInKinds.contains(c.kinds[kind].name) || insideVehicle(c, kind, mode)
+        ? 'dedans'
+        : 'dessus';
     return frTypo(
-      "La case **${square(c, cell)}** $what : être **dessus** n'est pas "
+      "La case **${square(c, cell)}** $what : être **$on** n'est pas "
       'être **à côté**.',
     );
   }

@@ -26,9 +26,9 @@ itGlossary = <String, (String, String)>{
   ),
   'on': (
     'Su (sul, sulla)',
-    '**Su** un oggetto vuol dire nella sua casella. Su alcuni oggetti si '
-        'può stare: una sedia, un letto, un tappeto. Altri, come un tavolo, '
-        'occupano la loro casella e lì non può stare nessuno.',
+    '**Su** un oggetto vuol dire nella sua casella. Si può stare, per '
+        'esempio, su una sedia, su un letto o su un tappeto. Altri oggetti, '
+        'come un tavolo, occupano la loro casella e lì non può stare nessuno.',
   ),
   'beside': (
     'Accanto a',
@@ -93,7 +93,7 @@ itGlossary = <String, (String, String)>{
         'sinistra. **Più a destra** funziona allo stesso modo.',
   ),
   'both': (
-    'In alto e a destra',
+    'Più in alto e a destra',
     'Le due cose insieme: una riga più in alto **e** una colonna più a '
         'destra. Le due distanze possono essere qualsiasi, anche diverse: non '
         'serve stare sulla stessa diagonale. Le altre tre coppie funzionano '
@@ -101,13 +101,15 @@ itGlossary = <String, (String, String)>{
   ),
   'exactly': (
     'Distanza esatta',
-    '**Esattamente 2 righe più in alto** fissa la distanza in righe e lascia '
-        'libera la colonna. Con le colonne è il contrario.',
+    '**Esattamente 2 righe più in alto** vuol dire che la distanza è di 2 '
+        'righe, in qualsiasi colonna. Se la distanza è in colonne, invece, si '
+        'può stare in qualsiasi riga.',
   ),
   'diagonal': (
     'Diagonale',
-    'Due caselle sono sulla stessa **diagonale** se le separa lo stesso '
-        'numero di righe e di colonne.',
+    'Due caselle sono sulla stessa **diagonale** se per andare '
+        "dall'una all'altra ti sposti dello stesso numero di righe e di "
+        'colonne.',
   ),
   'steps': (
     'Passi',
@@ -117,9 +119,9 @@ itGlossary = <String, (String, String)>{
   ),
   'samearea': (
     'Stessa zona',
-    'Una **zona** è tutto ciò che sta dentro gli stessi muri spessi; il suo '
-        'nome è scritto lì. Essere nella **stessa zona** vuol dire essere '
-        'dentro gli stessi muri, anche lontani.',
+    "Una **zona** è l'insieme delle caselle racchiuse dagli stessi muri "
+        'spessi. Il suo nome è scritto sul muro. Essere nella **stessa zona** '
+        'vuol dire stare dentro gli stessi muri, anche se si è lontani.',
   ),
   'alone': (
     'Da solo, da sola',
@@ -178,12 +180,12 @@ itGlossary = <String, (String, String)>{
   ),
   'notouch': (
     'Mai adiacenti',
-    'Una regola che hanno alcuni casi: nessuno è in una casella adiacente a '
+    "In alcuni casi c'è questa regola: nessuno è in una casella adiacente a "
         'quella di un altro, **nemmeno in diagonale**.',
   ),
   'liar': (
     'Una bugia',
-    'Una regola che hanno alcuni casi: esattamente **una** dichiarazione è '
+    "In alcuni casi c'è questa regola: esattamente **una** dichiarazione è "
         'falsa e tutte le altre sono vere. Le dichiarazioni generali sono '
         'sempre vere.',
   ),

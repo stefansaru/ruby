@@ -148,7 +148,8 @@ void main() {
       // own volume, quieter because they come several at a time.
       final own = switch (sfx) {
         Sfx.right => 0.8,
-        Sfx.doorLand => 0.7,
+        // 0.7 until 2026-12-07: three at once clipped (APP-UX-030).
+        Sfx.doorLand => 0.5,
         Sfx.boardLand => 0.5,
         _ => 1.0,
       };

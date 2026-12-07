@@ -21,7 +21,7 @@ const Map<String, String> esLessons = <String, String>{
   'The cards':
       'Las tarjetas',
   'Everyone who was here has a card. What a card says is true, and it tells you where that {one} was.':
-      'Todos los que estaban aquí tienen una tarjeta. Lo que dice una tarjeta es verdad, y te cuenta dónde estaba {one:ese}.',
+      'Todos los que estaban aquí tienen una tarjeta. Lo que dice cada tarjeta es verdad y te cuenta dónde estaba {one:ese}.',
   'Your goal':
       'Tu objetivo',
   "Find everyone's square. Exactly one of them shared an [[area|area]] with {V}: that is {culprit}.":
@@ -41,7 +41,7 @@ const Map<String, String> esLessons = <String, String>{
   'Squares have names':
       'Las casillas tienen nombre',
   'Columns and rows have numbers: columns from the left, rows from the top. {A} is on **{sq:B2}**.':
-      'Las columnas y las filas tienen números: las columnas desde la izquierda, las filas desde arriba. {A} está en la **{sq:B2}**.',
+      'Las columnas se numeran desde la izquierda y las filas, desde arriba. {A} está en la **{sq:B2}**.',
   'Beside the rose bush':
       'Junto al rosal',
   '**Beside** means directly above, below, left or right, in the [[samearea|same area]]. Three squares are beside the rose bush.':
@@ -96,7 +96,7 @@ const Map<String, String> esLessons = <String, String>{
   'The red cross':
       'La equis roja',
   '{B} turns red: the wrong square. That square is in the Hills, so that statement has a tick. It is not in row 3, so that one has a red cross.':
-      '{B} se pone en rojo: es una casilla equivocada. Esa casilla está en las Lomas, así que esa declaración tiene una marca verde. No está en la fila 3, así que esa otra tiene una equis roja.',
+      '{B} se pone en rojo: es una casilla equivocada. Esa casilla está en las Lomas, así que la declaración sobre las Lomas tiene una marca verde. La casilla no está en la fila 3, así que la declaración sobre la fila 3 tiene una equis roja.',
   'Take it back':
       'Deshaz el error',
   'Tap {B} on the [[grid|grid]] to lift {B:him} off again.':
@@ -136,7 +136,7 @@ const Map<String, String> esLessons = <String, String>{
   'Two kinds of objects':
       'Dos tipos de objetos',
   'Some objects can hold a {one}: a bed, a rug, a chair. Others block their square: a table, a shelf. No {one} can be there.':
-      'Sobre algunos objetos puede estar alguien: una cama, una alfombra, una silla. Otros bloquean su casilla: una mesa, un estante. Ahí no puede estar nadie.',
+      'Sobre algunos objetos puede estar {one:un}: una cama, una alfombra, una silla. Otros bloquean su casilla: una mesa, un estante. Ahí no puede estar {one:ningun}.',
   'A wide object':
       'Un objeto ancho',
   'The bed covers two squares. Whoever is **on** the bed is on one of them.':
@@ -163,7 +163,7 @@ const Map<String, String> esLessons = <String, String>{
       'En diagonal, tampoco',
   // owner, 2026-12-06 (review walkthrough): the English changed.
   'These two touch the table only at a corner. For beside, diagonals never count.':
-      'Estas dos solo tocan la mesa en diagonal. Para «junto a», las diagonales nunca cuentan.',
+      'Estas dos casillas solo tocan la mesa por una esquina. Las casillas en diagonal nunca cuentan como «junto a».',
   '{C} already has row 3, so the square in row 3 is out.':
       '{C} ya ocupa la fila 3, así que la casilla de la fila 3 queda descartada.',
   'Now {A}':
@@ -194,7 +194,7 @@ const Map<String, String> esLessons = <String, String>{
   'A row with one free square':
       'Una fila con una casilla libre',
   'Berry bushes and cows block row 1 except for one square. Every row holds someone or {V}, so one of them is on that square.':
-      'Los arbustos de bayas y las vacas bloquean la fila 1, menos una casilla. En cada fila hay alguien o {V}, así que uno de ellos está en esa casilla.',
+      'Los arbustos de bayas y las vacas bloquean todas las casillas de la fila 1 salvo una. En cada fila hay alguien o {V}, así que en esa casilla libre tiene que estar alguien o {V}.',
   'Who is it?':
       '¿Quién es?',
   'Whoever is in row 1 is the only one in column 3. {C} was in column 3, so it is {C}.':
@@ -245,11 +245,11 @@ const Map<String, String> esLessons = <String, String>{
   // ChatGPT + Gemini review, 2026-12-06: "lo está" cannot stand for "en
   // el borde".
   '{B} was in front of a door, and on the edge. Only one of the two squares is.':
-      '{B} estaba delante de una puerta, y en el borde. Solo una de las dos casillas está en el borde.',
+      '{B} estaba delante de una puerta y en el borde. Solo una de las dos casillas está en el borde.',
   'Corners of the grid':
       'Esquinas del tablero',
   'A **corner** has the outline of the [[grid|grid]] above or below it, and also left or right. The missing square makes two more, beside it.':
-      'Una **esquina** tiene el contorno del [[grid|tablero]] encima o debajo, y también a la izquierda o a la derecha. La casilla que falta crea dos esquinas más, a su lado.',
+      'Una **esquina** toca el contorno del [[grid|tablero]] por arriba o por abajo y también por la izquierda o por la derecha. La casilla que falta crea dos esquinas más, a su lado.',
   '{A} was in a corner. Columns 1 and 5 are taken. One corner is left.':
       '{A} estaba en una esquina. Las columnas 1 y 5 están ocupadas. Queda una sola esquina.',
   'The edge':
@@ -259,7 +259,7 @@ const Map<String, String> esLessons = <String, String>{
   'Corners of an area':
       'Esquinas de una zona',
   'A corner of an [[area|area]] has a wall above or below, and a wall left or right. A wall is the outline or the border between two areas.':
-      'Una esquina de una [[area|zona]] tiene una pared encima o debajo, y una pared a la izquierda o a la derecha. Una pared es el contorno del tablero o el límite entre dos zonas.',
+      'Una esquina de una [[area|zona]] tiene una pared arriba o abajo y otra a la izquierda o a la derecha. Una pared puede formar parte del contorno del tablero o separar dos zonas.',
   'Place {D}':
       'Coloca a {D}',
   '{D} was in a corner of the Garden. Rows 4 and 5 and columns 2 and 3 are left. The Garden has two squares there, and one is a corner.':
@@ -303,7 +303,7 @@ const Map<String, String> esLessons = <String, String>{
   "{B}'s row":
       'La fila de {B}',
   "{B} is 2 columns left of {A} and on {A}'s diagonal, so 2 rows away as well. No row lies 2 above row 2. {B} is in row 4.":
-      '{B} está 2 columnas más a la izquierda que {A} y en la diagonal de {A}, así que también a 2 filas de distancia. Dos filas más arriba que la fila 2 no hay ninguna fila. {B} está en la fila 4.',
+      '{B} está 2 columnas más a la izquierda que {A} y en la misma diagonal. Por eso también está a 2 filas de distancia. No hay ninguna fila que esté 2 filas por encima de la fila 2, así que {B} está en la fila 4.',
   "{D}'s row":
       'La fila de {D}',
   '{D} was below {A}, and {B} was above {D}. Only row 5 is below row 4.':
@@ -313,7 +313,7 @@ const Map<String, String> esLessons = <String, String>{
   "{B} is 2 columns to the left, {D} is to the right, and column 5 is {C}'s. That leaves columns 3 and 4 of row 2.":
       '{B} está 2 columnas más a la izquierda, {D} está más a la derecha, y la columna 5 es de {C}. Quedan las columnas 3 y 4 de la fila 2.',
   'From column 4, {D} would need column 5, which is taken.':
-      'Desde la columna 4, {D} necesitaría la columna 5, que está ocupada.',
+      'Si eliges la columna 4, {D} tendría que estar en la columna 5, que ya está ocupada.',
   'Two columns left of {A}, in row 4.':
       'Dos columnas más a la izquierda que {A}, en la fila 4.',
   'Right of {A}, in row 5: column 4 or 5, and column 5 is taken.':
@@ -342,7 +342,7 @@ const Map<String, String> esLessons = <String, String>{
   'The Kitchen?':
       '¿La Cocina?',
   "One of these is in {C}'s column. The other is beside the table, and {A} was **not** beside a table.":
-      'Una de estas está en la columna de {C}. La otra está junto a la mesa, y {A} **no** estaba junto a ninguna mesa.',
+      'Una de estas casillas está en la columna de {C}. La otra está junto a la mesa, pero {A} **no** estaba junto a ninguna mesa.',
   'So the Garden':
       'Entonces, el Jardín',
   "Column 1 is {C}'s. Row 3 and column 4 are {B}'s. The chair is out too: only {B} was on a chair.":
@@ -374,7 +374,7 @@ const Map<String, String> esLessons = <String, String>{
   '{B} and {C} share an area':
       '{B} y {C} comparten zona',
   "{B} is in column 3 and {C} in column 1, in one [[area|area]], in different rows, and row 3 is {D}'s. Only the Bar fits, on these two squares.":
-      '{B} está en la columna 3 y {C} en la columna 1, en la misma [[area|zona]] y en filas distintas, y la fila 3 es de {D}. Solo encaja el Bar, en estas dos casillas.',
+      '{B} está en la columna 3 y {C} en la columna 1. Comparten una [[area|zona]], pero están en filas distintas. La fila 3 es de {D}. Solo estas dos casillas del Bar cumplen todas las condiciones.',
   'Column 3 of the Bar.':
       'La columna 3 del Bar.',
   "Column 1 of the Bar, not in {B}'s row.":
@@ -412,7 +412,7 @@ const Map<String, String> esLessons = <String, String>{
   'Statements about everyone':
       'Declaración general',
   'Nobody says these statements, and they are always true. They are about everyone in the case together, not about one {one}.':
-      'Nadie dice estas declaraciones, y siempre son verdad. Hablan de todos los del caso juntos, no de uno solo.',
+      'Nadie dice estas declaraciones, y siempre son verdad. Hablan de todos los del caso a la vez, no de {one:un} en concreto.',
   'Everyone with glasses':
       'Todos los que llevaban gafas',
   'Only {B} wears glasses, so {B} was on a chair. {B} was in the Bar, and the Bar has one chair.':
@@ -430,7 +430,7 @@ const Map<String, String> esLessons = <String, String>{
   'Two on a chair':
       'Dos sobre sillas',
   "Exactly **2** were on a chair, {V} counted too. {B} is on one. The Lobby chair is in {B}'s row, so someone, or {V}, was on the Garden chair.":
-      'Exactamente **2** estaban sobre una silla, y {V} también cuenta. {B} está sobre una. La silla del Vestíbulo está en la fila de {B}, así que alguien, o {V}, estaba sobre la silla del Jardín.',
+      'Contando {V}, había exactamente **2** sobre sillas. {B} está sobre una. La silla del Vestíbulo está en su misma fila, así que sobre la silla del Jardín estaba alguien o {V}.',
   "The Garden chair is in column 3, and column 3 is {C}'s.":
       'La silla del Jardín está en la columna 3, y la columna 3 es de {C}.',
   'Exactly 1 other {man}':
@@ -484,7 +484,7 @@ const Map<String, String> esLessons = <String, String>{
   'Seeing an object, steps apart, an object on two sides':
       'Ver un objeto, pasos de distancia, un objeto en dos lados',
   '{D} was on a bench. There is one.':
-      '{D} estaba sobre un banco. Solo hay uno.',
+      '{D} estaba sobre el banco. Solo hay uno.',
   'On exactly 2 sides':
       'En exactamente 2 lados',
   // owner, 2026-12-06 (review walkthrough): the English changed.
@@ -525,7 +525,7 @@ const Map<String, String> esLessons = <String, String>{
   'A rule for this case':
       'Una regla para este caso',
   'A case can have a rule of its own, shown above the statements. Here no two {ones} were next to each other, **not even diagonally**.':
-      'Un caso puede tener una regla propia, que aparece encima de las declaraciones. Aquí nadie estaba en una casilla contigua a la de otro, **ni siquiera en diagonal**.',
+      'Un caso puede tener una regla propia, que aparece encima de las declaraciones. Aquí no había dos {ones} en casillas contiguas, **ni siquiera en diagonal**.',
   '{D} and {A}':
       '{D} y {A}',
   '{D} was exactly 1 column to the right of {A}. So {A} is in a corner of column 1, not of column 5, and {D} is in column 2. The Station has one square there.':
@@ -603,7 +603,7 @@ const Map<String, String> esLessons = <String, String>{
   'Only one can reach row 4':
       'Solo uno llega a la fila 4',
   'Every row holds someone. In row 4, a potted plant and two rose bushes leave two squares, both in columns 1 and 2. So it is {A} or {B}, and {B} has no rug there. It is {A}.':
-      'En cada fila hay alguien. En la fila 4, una planta en maceta y dos rosales dejan dos casillas, las dos en las columnas 1 y 2. Así que es {A} o {B}, y {B} no tiene alfombra ahí. Es {A}.',
+      'En cada fila hay alguien. En la fila 4, una planta en maceta y dos rosales dejan libres dos casillas, las dos en las columnas 1 y 2. Así que en esa fila tiene que estar {A} o {B}. Como allí no hay ninguna alfombra para {B}, tiene que estar {A}.',
   'The chair in row 4.':
       'La silla de la fila 4.',
   "Column 2 is {A}'s now. {B} takes the rug in column 1.":
@@ -666,7 +666,7 @@ const Map<String, String> esLessons = <String, String>{
       // ChatGPT + Gemini review, 2026-12-06: "sobre" is the word for "on".
       'La columna 5 es de {D}, así que {B} está sobre el sofá de la fila 1, en la casilla que queda.',
   'Squares nobody else can take':
-      'Casillas reservadas',
+      'Nadie más en esas casillas',
   'When every square left for someone shares a row or a column with one square, nobody else can be on it. A hint lights such squares too.':
       'Cuando todas las casillas que le quedan a alguien comparten fila o columna con una misma casilla, nadie más puede estar en ella. La pista también ilumina esas casillas.',
 };

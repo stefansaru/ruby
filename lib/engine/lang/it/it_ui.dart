@@ -90,15 +90,19 @@ mixin ItUi on WordingBase, ItNames, ItCommon {
   String objectUse(ObjectUse use, Mode mode, String object) {
     final who = mode == Mode.christmas ? 'Gli amici' : 'Le persone';
     return switch (use) {
-      ObjectUse.inside1 => '$who possono salirci.',
-      ObjectUse.inside2 => '$who possono sedersi davanti o dietro.',
-      ObjectUse.inside3 => '$who possono sedersi davanti, in mezzo o dietro.',
-      ObjectUse.tractorSeat => '$who possono sedersi solo sul sedile dietro.',
-      ObjectUse.getIn => '$who possono entrarci.',
-      ObjectUse.standOn => '$who possono salirci sopra.',
+      // Where one can be, not how one gets there, and "inside" said as the
+      // English says it (ChatGPT review, 2026-12-07, second round).
+      ObjectUse.inside1 => '$who possono starci dentro.',
+      ObjectUse.inside2 => '$who possono starci dentro, davanti o dietro.',
+      ObjectUse.inside3 =>
+        '$who possono starci dentro, davanti, in mezzo o dietro.',
+      ObjectUse.tractorSeat =>
+        '$who possono stare solo sul sedile posteriore.',
+      ObjectUse.getIn => '$who possono starci dentro.',
+      ObjectUse.standOn => '$who possono starci sopra.',
       ObjectUse.nobody => 'Nessuno può stare qui.',
       ObjectUse.catsOnTop => 'I gatti possono sedersi sopra.',
-      ObjectUse.catsOn => 'I gatti possono salirci sopra.',
+      ObjectUse.catsOn => 'I gatti possono starci sopra.',
       ObjectUse.noCat => 'Nessun gatto può stare qui.',
       ObjectUse.reindeerFrosty => 'Le renne e Frosty non possono stare qui.',
     };
@@ -200,7 +204,8 @@ mixin ItUi on WordingBase, ItNames, ItCommon {
   String get noticeSolved => 'Questo caso è risolto.';
   @override
   String get noticeNoRandomCase =>
-      'Non sono riuscito a creare un caso. Riprova.';
+      // No masculine "I" (ChatGPT review, 2026-12-07, second round).
+      'Non è stato possibile creare un caso. Riprova.';
 
   @override
   String get hintButton => 'Indizio';
@@ -267,9 +272,10 @@ mixin ItUi on WordingBase, ItNames, ItCommon {
     if (mode == Mode.cat && (object == 'tree' || object == 'apple tree')) {
       return 'Un gatto può stare tra i rami.';
     }
-    final where = mode == Mode.cat && itInKinds.contains(object)
-        ? 'dentro'
-        : 'sopra';
+    // "dentro" in every mode for the kinds one is in, the bathtub too
+    // (owner, 2026-12-07, problem 118; English `enInKinds`; it said
+    // "sopra" outside Cats until the ChatGPT review, second round).
+    final where = itInKinds.contains(object) ? 'dentro' : 'sopra';
     return '$who può starci $where.';
   }
 
@@ -317,9 +323,8 @@ mixin ItUi on WordingBase, ItNames, ItCommon {
         (mode != Mode.cat && vehicleKinds.contains(object))) {
       return '$covers $many caselle.';
     }
-    final on = n.withPre(
-      mode == Mode.cat && itInKinds.contains(object) ? 'in' : 'su',
-    );
+    // «nella vasca» in every mode (owner, 2026-12-07, problem 118).
+    final on = n.withPre(itInKinds.contains(object) ? 'in' : 'su');
     // "accanto» all'altra casella del divano": the object's other square
     // named, as the owner's English of 2026-12-01 says it (ChatGPT review,
     // 2026-12-07).

@@ -35,7 +35,7 @@
 ///   in the row        in seiner/ihrer Zeile
 ///   in the column     in seiner/ihrer Spalte
 ///   see               sehen ("Er konnte einen Brunnen sehen"); of a
-///                     square "Sicht"
+///                     square "von diesem Feld aus sieht man ..."
 ///   above, below      weiter oben, weiter unten (als ...): any row
 ///   left, right       weiter links, weiter rechts (als ...): any column
 ///   exactly           genau

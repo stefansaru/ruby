@@ -32,7 +32,7 @@ const Map<String, N> ptPlurals = <String, N>{
   'hedge': ('sebes', 'fp'),
   'lamp': ('candeeiros de rua', 'mp'),
   'mat': ('colchões de ginástica', 'mp'),
-  'reeds': ('canaviais', 'mp'),
+  'reeds': ('caniçais', 'mp'),
   'seesaw': ('balancés', 'mp'),
   'service counter': ('guichés', 'mp'),
   'slide': ('escorregas', 'mp'),
@@ -62,7 +62,9 @@ const Map<String, N> ptObjects = <String, N>{
   'raft': ('jangada', 'f'),
   'volleyball net': ('rede de voleibol', 'f'),
   'surfboard': ('prancha de surf', 'f'),
-  'reeds': ('canavial', 'm'),
+  // A bed of reeds, "caniçal"; a "canavial" is of tall canes, sugar cane
+  // first (ChatGPT review, 2026-12-07).
+  'reeds': ('caniçal', 'm'),
   // A street lamp, English "street lamp" (2026-12-06; the name review:
   // "candeeiro de rua"); "candeeiro" alone is a lamp indoors. The lantern
   // on a post is the "lampião", as in Brazil (owner's ruling of 2026-12-06
@@ -84,8 +86,9 @@ const Map<String, N> ptObjects = <String, N>{
   'luggage rack': ('porta-bagagens', 'm'),
   'reception desk': ('balcão de receção', 'm'),
   // ChatGPT + Gemini (second opinion), 2026-12-06: the pool's word;
-  // "corda de pista" was a calque.
-  'lane rope': ('separador de pista', 'm'),
+  // "corda de pista" was a calque. "raia", not "pista", Portugal's word
+  // for a hint (ChatGPT review, 2026-12-07).
+  'lane rope': ('separador de raia', 'm'),
   'bus': ('autocarro', 'm'),
   'trough': ('manjedoura', 'f'),
   // Gemini + ChatGPT (second opinion), 2026-12-06: "quadro" alone is also
@@ -192,6 +195,9 @@ const Map<String, N> ptAreas = <String, N>{
   // 2026-12-06 (ChatGPT + Gemini): Portugal keeps its names ("Saleta" is
   // Portugal's word; Portugal writes "1.ª").
   'Parlour': ('Saleta', 'f'),
+  // The ChatGPT review of 2026-12-07 proposed "1.ª Classe" (10 letters
+  // for a tab of about 12): it lets other titles fit 42 letters and so
+  // changes the packs (GEN-033); listed for the owner.
   'First Class': ('Primeira Classe', 'f'),
   'Second Class': ('Segunda Classe', 'f'),
   'Rental Hut': ('Cabana de Aluguer', 'f'),

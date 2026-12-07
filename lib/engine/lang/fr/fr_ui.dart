@@ -109,9 +109,11 @@ mixin FrUi on WordingBase, FrCommon {
       ('Personne ne se tient sur un meuble qui remplit une case.', 'person'),
       // Owner, 2026-12-07 (problems 109 and 110; « Le voleur était la
       // seule personne dans une zone avec le rubis. » until then). Draft,
-      // TODO 142.
+      // TODO 142. « la zone du rubis », not « sa zone », which read as the
+      // finder's own (ChatGPT review + agent, 2026-12-07).
       (
-        'La personne qui a trouvé le rubis était la seule dans sa zone.',
+        'La personne qui a trouvé le rubis était la seule dans la zone du '
+            'rubis.',
         'thing',
       ),
     ],
@@ -120,18 +122,27 @@ mixin FrUi on WordingBase, FrCommon {
       ('Jamais deux chats dans une même ligne ou une même colonne.', 'cat'),
       (catsClimbRule(), 'cat'),
       (catsWaterRule, 'cat'),
-      ("Le chat seul dans une zone avec la souris l'a trouvée.", 'mouse'),
+      // « seul avec », the glossary's term; « Le chat seul dans une zone
+      // avec » read as a lonely cat (ChatGPT review + agent, 2026-12-07).
+      (
+        "Le chat qui était seul avec la souris dans une zone l'a trouvée.",
+        'mouse',
+      ),
     ],
     Mode.christmas => <(String, String)>[
       // owner, 2026-12-06 (review walkthrough): never two, as a grid may have an empty column.
       ('Jamais deux amis dans une même ligne ou une même colonne.', 'friend'),
       (
-        "Les rennes n'entrent pas dans les maisons, les boutiques, les "
-            'salles et les véhicules.',
+        // « ni ... ni »: each kind of place barred (ChatGPT review, 2026-12-07).
+        "Les rennes n'entrent ni dans les maisons, ni dans les boutiques, ni "
+            'dans les salles, ni dans les véhicules.',
         'reindeer',
       ),
       ("Frosty ne va jamais à l'intérieur ni dans les véhicules.", 'frosty'),
-      ("L'ami seul dans une zone avec l'objet perdu l'a trouvé.", 'thing'),
+      (
+        "L'ami qui était seul avec l'objet perdu dans une zone l'a trouvé.",
+        'thing',
+      ),
     ],
   };
 
@@ -147,11 +158,19 @@ mixin FrUi on WordingBase, FrCommon {
       ObjectUse.inside3 =>
         "$who peuvent être dedans, à l'avant, au milieu ou à l'arrière.",
       ObjectUse.tractorSeat => '$who ne peuvent être que sur le siège arrière.',
-      ObjectUse.getIn => '$who peuvent se mettre dedans.',
+      // Where one may be, not getting in: the English "can be in it"
+      // (ChatGPT review, 2026-12-07; « se mettre dedans » until then).
+      ObjectUse.getIn => '$who peuvent être dedans.',
       ObjectUse.standOn => '$who peuvent se tenir dessus.',
       ObjectUse.nobody => 'Personne ne peut être ici.',
       ObjectUse.catsOnTop => "Les chats peuvent s'asseoir dessus.",
-      ObjectUse.catsOn => 'Les chats peuvent se mettre dessus.',
+      // « dedans » for the kinds a cat is in, as the statements say « dans
+      // le pommier », « dans le carton » ([frInKinds]; ChatGPT review +
+      // agent, 2026-12-07; « dessus » for every kind until then).
+      ObjectUse.catsOn =>
+        frInKinds.contains(object)
+            ? 'Les chats peuvent être dedans.'
+            : 'Les chats peuvent se mettre dessus.',
       ObjectUse.noCat => 'Aucun chat ne peut être ici.',
       ObjectUse.reindeerFrosty =>
         'Les rennes et Frosty ne peuvent pas être ici.',
@@ -240,12 +259,14 @@ mixin FrUi on WordingBase, FrCommon {
   @override
   String get randomLabel => 'Créer une enquête au hasard';
   @override
-  String get randomMaking => frTypo("Création d'une enquête…");
+  // 18 letters for a line of about 22 beside "Annuler" (ChatGPT review,
+  // 2026-12-07; « Création d'une enquête… », 23, until then).
+  String get randomMaking => frTypo('Création en cours…');
   @override
-  // 44 letters beside "Annuler" (ChatGPT + Gemini review, 2026-12-06; 58
-  // until then).
+  // 43 letters beside "Annuler" (ChatGPT + Gemini review, 2026-12-06; 58
+  // until then); a capital after the ellipsis (ChatGPT review, 2026-12-07).
   String get randomMakingLong =>
-      frTypo('Création… cela peut prendre quelques minutes');
+      frTypo('Création… Cela peut durer quelques minutes.');
   @override
   String get randomCancel => 'Annuler';
   @override
@@ -345,9 +366,11 @@ mixin FrUi on WordingBase, FrCommon {
   String objectSits(String object, {Mode mode = Mode.detective}) =>
       // The cats' card (owner, 2026-12-04, "Approve all"): "dedans" for the
       // kinds a cat is in ([frInKinds]). Agent draft (TODO 142).
+      // « dedans » for everyone in the bathtub (owner, 2026-12-07, problem
+      // 118; ChatGPT review, 2026-12-07: the card still said « dessus »).
       mode == Mode.cat
       ? 'Un chat peut être ${frInKinds.contains(object) ? 'dedans' : 'dessus'}.'
-      : 'On peut être dessus.';
+      : 'On peut être ${frInKinds.contains(object) ? 'dedans' : 'dessus'}.';
   @override
   String objectBlocks(
     String object, {
@@ -406,6 +429,14 @@ mixin FrUi on WordingBase, FrCommon {
       return frTypo(
         "$covers Si un chat est sur l'une de ces cases, il est « $on » $the, "
         'pas « à côté » $other $ofIt.',
+      );
+    }
+    // "in" the bathtub, as the English (owner, 2026-12-07, problem 118;
+    // ChatGPT review, 2026-12-07: « sur » la baignoire until then).
+    if (frInKinds.contains(object)) {
+      return frTypo(
+        "$covers Si quelqu'un est sur l'une de ces cases, il est "
+        '« dans » $the, pas « à côté » $other $ofIt.',
       );
     }
     // The meaning of the owner's English of 2026-12-01: on one of the

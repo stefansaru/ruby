@@ -134,7 +134,12 @@ mixin ItCommon on WordingBase, ItNames {
     bool have = false,
   }) {
     final n = objectOf(c, kind);
-    final marked = '**${objectMark(c.kinds[kind], n.word)}**';
+    // A denied possession bolds only its "non", as English bolds only its
+    // "no": "**Non** aveva nessuna sedia nella sua **colonna**" (ChatGPT
+    // review, 2026-12-07, second round). The link stays.
+    final marked = have && denied
+        ? objectMark(c.kinds[kind], n.word)
+        : '**${objectMark(c.kinds[kind], n.word)}**';
     if (onlyOne(c, kind) && !(have && denied)) {
       return '${p == null ? n.art : n.pre(p)}$marked';
     }
@@ -386,7 +391,10 @@ mixin ItStatements on WordingBase, ItNames, ItCommon {
     }
     final all = '**${term('general', 'Tutti')}**';
     if (s.trait == null) return all;
-    return '$all quelli ${_wore(s)}';
+    // "Tutti quelli **con** gli **occhiali**": the group's mark only, as
+    // English bolds "with", not "Everyone" (ChatGPT review, 2026-12-07,
+    // second round).
+    return '${term('general', 'Tutti')} quelli ${_wore(s)}';
   }
 
   /// "**Nessuno**", "**Nessun** **uomo**", "**Nessuno** di quelli che
@@ -504,10 +512,15 @@ mixin ItStatements on WordingBase, ItNames, ItCommon {
             return "Nella sua $zona non c'era **nessun "
                 '${term('others', 'altro')}**; e nemmeno $thing.';
           }
-          final more = term('others', count == 1 ? 'altro' : 'altri');
+          // "esattamente altri **2**": with no noun after it, the number
+          // goes last (ChatGPT review, 2026-12-07, second round); "1 altro"
+          // stays.
+          if (count == 1) {
+            return 'Contando anche $thing, nella sua $zona '
+                "c'era esattamente **1** ${term('others', 'altro')}.";
+          }
           return 'Contando anche $thing, nella sua $zona '
-              '${count == 1 ? "c'era" : "c'erano"} esattamente **$count** '
-              '$more.';
+              "c'erano esattamente ${term('others', 'altri')} **$count**.";
         }
         final (one, many, fem) = counted(sel, cast);
         final wears = sel.trait == null
@@ -526,18 +539,19 @@ mixin ItStatements on WordingBase, ItNames, ItCommon {
             'esattamente **$count** $other $noun$wears.';
       case OnlyOne(:final CellTest test):
         final unique = '**${term('only', female ? 'unica' : 'unico')}**';
+        // "l'unico sulla poltrona", not "l'unico che era sulla poltrona":
+        // a phrase that starts with "era" drops it (ChatGPT review,
+        // 2026-12-07, second round); "che aveva", "che poteva" stay.
+        final said = phrase(c, test, mode: mode);
+        final what = said.startsWith('era ')
+            ? said.substring(4)
+            : 'che $said';
         final only = switch (cast) {
-          ItCast.people =>
-            "Era l'**${term('only', 'unica')}** persona che "
-                '${phrase(c, test, mode: mode)}',
+          ItCast.people => "Era l'**${term('only', 'unica')}** persona $what",
           // The group in front, out of the relative clause, as Spanish
           // does: "Tra tutti i gatti, era l'unica che ...".
-          ItCast.cats =>
-            "Tra tutti i gatti, era l'$unique che "
-                '${phrase(c, test, mode: mode)}',
-          ItCast.christmas =>
-            "Tra tutti gli amici, era l'$unique che "
-                '${phrase(c, test, mode: mode)}',
+          ItCast.cats => "Tra tutti i gatti, era l'$unique $what",
+          ItCast.christmas => "Tra tutti gli amici, era l'$unique $what",
         };
         return '$only; $thing ${phrase(c, test, neg: true, mode: mode)}.';
       case AllOthers(:final CellTest test):

@@ -19,7 +19,10 @@
 //                                              order of use), every string
 //                                              with where it is shown, its
 //                                              limit and a real example
-//                                              (2026-12-04); the pictures
+//                                              (2026-12-04), and a file
+//                                              over 100 KB also in parts,
+//                                              <code>_part<N>.md
+//                                              (2026-12-07); the pictures
 //                                              are rendered by
 //                                              test/screens/review_shots_test.dart
 //   dart run tool/write_review.dart template <code>
@@ -134,10 +137,13 @@ void _prompts() {
             .map(((String, String?) f) => _comment(f.$1, f.$2))
             .where((String s) => s.isNotEmpty)
             .join('\n\n');
-    write(
-      '${language.code}.md',
-      reviewLanguageFile(language, terminology: terminology),
-    );
+    final text = reviewLanguageFile(language, terminology: terminology);
+    write('${language.code}.md', text);
+    // A file over 100 KB is also written in parts for ChatGPT, which gave
+    // no answer to a whole file in 1800 s (2026-12-07).
+    if (text.length > 100000) {
+      reviewParts(text, language.code).forEach(write);
+    }
   }
   write('README.md', reviewIndex());
 }

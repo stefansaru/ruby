@@ -69,7 +69,11 @@ enum Sfx {
   /// files in (prompts in output/prompts/all_sfx_prompts.txt).
   ///
   /// The three doors land 180 ms apart and each pop rings 440 ms: three
-  /// players, so that each is heard whole (APP-UX-030).
+  /// players, so that each is heard whole (APP-UX-030). Since 2026-12-07
+  /// (owner: the doors' sounds "pile up / clip"; APP-UX-030 rule 7) at 0.5
+  /// and on the pool for short sounds: the file peaks at 0.551 of full
+  /// scale, so three started on the same sample peak at 0.826 (1.156 at
+  /// the 0.7 of before), and a pool stream starts when asked.
   ///
   /// The board: one click per object, in step with its landing (owner,
   /// 2026-12-07, "One click per object, in step"; APP-UX-011). The objects
@@ -78,7 +82,7 @@ enum Sfx {
   /// rings 354 ms: sixteen players of one file, enough for a click every
   /// 26 ms (44 objects), on the phone's pool for short sounds
   /// ([lowLatency]), outside the cap of [AudioSounds.atOnce].
-  doorLand('door_land', volume: 0.7, voices: 3),
+  doorLand('door_land', volume: 0.5, voices: 3, lowLatency: true),
   boardLand('board_land', volume: 0.5, voices: 16, lowLatency: true),
   sparkle('sparkle');
 
@@ -116,7 +120,7 @@ enum Sfx {
   /// loaded file and each play is a new stream, so many may ring at once
   /// at little cost. Such an effect is neither counted in nor held back
   /// by the cap of [AudioSounds.atOnce]: the board's clicks, one per
-  /// object (owner, 2026-12-07).
+  /// object, and the doors' pops at the start (owner, 2026-12-07).
   final bool lowLatency;
 
   /// The effect whose file is at [path] ("assets/sounds/place.wav"), or
@@ -467,6 +471,7 @@ abstract final class Sounds {
   /// sound (APP-UX-018). Returns at once; the sound starts when the player
   /// is ready.
   static void play(Sfx sfx) {
+    if (!atStart.contains(sfx)) startHeard();
     if (sfx.buzz case final Buzz buzz) Haptics.feel(buzz);
     if (!Progress.sound.value) return;
     final path = _files?[sfx];
@@ -490,17 +495,38 @@ abstract final class Sounds {
     final ready = player;
     final files = _files;
     if (ready is! AudioSounds || files == null) return;
+    List<String> paths(bool first) => <String>[
+      for (final sfx in warmed)
+        if (atStart.contains(sfx) == first)
+          if (files[sfx] case final String path) path,
+    ];
+    final started = _started.future;
     unawaited(
       ready
-          .warm(<String>[
-            for (final sfx in warmed)
-              if (files[sfx] case final String path) path,
-          ])
+          .warm(paths(true))
+          .then((_) => started)
+          .then((_) => ready.warm(paths(false)))
           .catchError((Object e) => _failed('warm', e)),
     );
   }
 
-  /// The effects got ready at start ([warm]), in this order: first those
+  /// The effects heard at the app's start, got ready first and alone: the
+  /// doors' pops (owner, 2026-12-07: they "pile up / clip"; APP-UX-030
+  /// rule 7). The others wait for [startHeard], so that the doors' pops
+  /// are not queued on the phone behind the making of some thirty players.
+  static const Set<Sfx> atStart = <Sfx>{Sfx.doorLand};
+
+  static Completer<void> _started = Completer<void>();
+
+  /// The sounds of the start have been asked for (the main page's last
+  /// pop, or nothing landed): the other effects may be got ready. Also
+  /// called by the first play of any other effect. Safe to call again.
+  static void startHeard() {
+    if (!_started.isCompleted) _started.complete();
+  }
+
+  /// The effects got ready at start ([warm]), in this order ([atStart]
+  /// alone first, the rest after [startHeard]): first those
   /// that play without a touch (the doors as the main page shows, the
   /// board's pops, the sparkle and the glass: owner, 2026-12-05;
   /// APP-UX-030), then the case-solved jingle and the find (2026-12-07),
@@ -531,6 +557,7 @@ abstract final class Sounds {
   static void reset() {
     _files = null;
     player = AudioSounds();
+    _started = Completer<void>();
   }
 }
 

@@ -78,8 +78,8 @@ project, which is the source folder.
 
 The last three (owner, 2026-12-04, night: "maybe we would need a new popping sound";
 APP-UX-020) are asked very soft and short because they come several at a time; the game
-plays `door_land` at 0.7 and `board_land` at 0.5 of their loudness (the agent's choice,
-2026-12-04). Since 2026-12-07 (APP-UX-011, section 8) `board_land` is heard once for every
+plays `door_land` at 0.5 (0.7 from 2026-12-04 to 2026-12-07; section 8, "The doors at
+the start") and `board_land` at 0.5 of their loudness (the agent's choice, 2026-12-04). Since 2026-12-07 (APP-UX-011, section 8) `board_land` is heard once for every
 object that lands, in step with it, each click whole; from 2026-12-05 to 2026-12-07 it was
 heard at most once every 250 ms and four times a board, and before that it restarted on
 its one player every 90 ms, cutting itself off. Each door has its own whole pop. No "door opens" whoosh was added: going through a door
@@ -197,9 +197,9 @@ all twenty-seven files are in `assets/sounds/` (twenty-four since 2026-12-01; `r
   its file once; since 2026-12-05 a few per effect and never cut off (section 8). Not the
   low-latency mode (SoundPool): it drops a play asked for while its file loads, which was
   every first play, since a pool of four players was given a new file on each play. The
-  one exception since 2026-12-07 is `board_land`, one click per object (section 8): its
-  sixteen players are in the low-latency mode, got ready at start, each given the file
-  once and waited for until it is loaded.
+  exceptions since 2026-12-07 are `board_land`, one click per object, and `door_land`, the
+  doors at the start (section 8): their players (sixteen and three) are in the low-latency
+  mode, got ready at start, each given the file once and waited for until it is loaded.
 - **A failure** is silence for the player and a line in the debug log for a developer
   (`sound: <file>: <error>`, debug builds only); until 2026-12-01 it was swallowed.
 - **Not heard yet by the owner** (TODO 138): the plumbing and the audio context are
@@ -242,6 +242,25 @@ with its reason:
   three. From 2026-12-05 to 2026-12-07 the rule was "few clean pops", at most one every
   250 ms and four a board, which on most boards was two or three clicks: the owner's
   complaint. The doors: one pop each.
+- **The doors at the start: one soft pop each, in step, never a lump** (since 2026-12-07;
+  owner: "can we fix the sounds when the game starts and the three options appear, so
+  that they are properly mixed?", asked what is wrong: "They pile up / clip"; APP-UX-030
+  rule 7). Found: the main page asked for the pops from the landing's ticks in a loop, so
+  a long first frame passed two or three landing times and started that many pops
+  together; at 0.7 the file (peak 0.551 of full scale) summed to 0.771 for two on the same
+  sample and 1.156 for three, which clips; the pops were on ordinary players, whose start
+  lags, queued behind the making of the other players at start. Nothing else sounds at the
+  start (the splash video, when there is one, is at volume 0). Now:
+  - `door_land` at **0.5**: three on the same sample peak at **0.826**, the three at their
+    own offsets (0, 180, 360 ms) at **0.333** (0.465 at 0.7). Reason: the volume holds
+    whatever bunches them; at their offsets alone they never clip.
+  - At most one pop a frame and never two within 90 ms (`HomeScreen.popSpacing`); a pop
+    still owed when the landing has ended follows from a timer at that spacing.
+  - On the pool for short sounds, three players, like the board's clicks.
+  - The other effects are got ready only once the doors have popped (`Sounds.startHeard`;
+    at once when nothing lands, or on the first play of any other effect).
+  Measured with the samples of `assets/sounds/door_land.wav` (22 050 Hz, 440 ms); a test
+  sums them at the same offsets.
 - **The jingle always plays** (since 2026-12-07; owner: "sometimes the congratulations
   jingle is not played"). `case_solved` is never dropped by the cap nor for being late,
   is got ready at start with `target_found`, and has two players. Found that day: the

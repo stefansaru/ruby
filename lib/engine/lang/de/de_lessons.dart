@@ -60,7 +60,7 @@ const Map<String, String> deLessons = <String, String>{
   'One in each row and column':
       'Je einer pro Zeile und Spalte',
   "No two share a row or a column. Nobody else can be in {A}'s row or column, so the game crosses those squares out.":
-      'Keine zwei teilen sich eine Zeile oder eine Spalte. Niemand sonst kann in der Zeile oder Spalte {A:von} sein. Darum streicht das Spiel diese Felder durch.',
+      'Nie sind zwei in derselben Zeile oder Spalte. Niemand sonst kann in der Zeile oder Spalte {A:von} sein. Darum streicht das Spiel diese Felder durch.',
   'Squares have names':
       'Felder haben Namen',
   'Columns and rows have numbers: columns from the left, rows from the top. {A} is on **{sq:B2}**.':
@@ -156,11 +156,11 @@ const Map<String, String> deLessons = <String, String>{
   'On and Beside':
       'Auf und neben',
   'Objects you can be on, objects that block, and what beside means':
-      'Worauf man stehen kann, was ein Feld füllt, was „neben“ heißt',
+      'Worauf man sein kann, was ein Feld sperrt, was „neben“ heißt',
   'Two kinds of objects':
       'Zwei Arten von Gegenständen',
   'Some objects can hold a {one}: a bed, a rug, a chair. Others block their square: a table, a shelf. No {one} can be there.':
-      'Auf manchen Gegenständen kann {one:eine} sein: auf einem Bett, einem Teppich, einem Stuhl. Andere sperren ihr Feld: ein Tisch, ein Regal. Dort kann {one:keine} sein.',
+      'Auf manchen Gegenständen kann {one:eine} sein, zum Beispiel auf einem Bett, einem Teppich oder einem Stuhl. Andere sperren ihr Feld, zum Beispiel ein Tisch oder ein Regal. Dort kann {one:keine} sein.',
   'A wide object':
       'Ein breiter Gegenstand',
   'The bed covers two squares. Whoever is **on** the bed is on one of them.':
@@ -184,7 +184,7 @@ const Map<String, String> deLessons = <String, String>{
   'Not at a corner':
       'Nicht über Eck',
   'These two touch the table only at a corner. For beside, diagonals never count.':
-      'Diese zwei berühren den Tisch nur an einer Ecke. Bei „neben“ zählt die Diagonale nie.',
+      'Diese zwei Felder berühren den Tisch nur an einer Ecke. Bei „neben“ zählen diagonale Felder nie.',
   '{C} already has row 3, so the square in row 3 is out.':
       '{C:Nom} hat schon Zeile 3, also fällt das Feld in Zeile 3 weg.',
   'Now {A}':
@@ -289,7 +289,7 @@ const Map<String, String> deLessons = <String, String>{
   'Comparing two':
       'Zwei vergleichen',
   'These statements say where one {one} was compared with another. Each word has one meaning.':
-      'Diese Aussagen vergleichen, wo {one:eine} war, mit dem Feld von noch {one:einer}. Jedes Wort hat genau eine Bedeutung.',
+      'Diese Aussagen sagen, wo {one:eine} war, im Vergleich zu noch {one:einer}. Jedes Wort hat genau eine Bedeutung.',
   'In a row above':
       'In einer Zeile weiter oben',
   '{B} was **in a row above** {D}: any higher row, in any column. It does not mean directly above.':
@@ -352,7 +352,7 @@ const Map<String, String> deLessons = <String, String>{
   'One of two areas':
       'Einer von zwei Bereichen',
   '{A} was in the Kitchen **or** the Garden. The statement does not say which. The other statements decide.':
-      '{A:Nom} war in der Küche **oder** im Garten. Die Aussage sagt nicht, wo. Das entscheiden die anderen Aussagen.',
+      '{A:Nom} war in der Küche **oder** im Garten. Die Aussage sagt nicht, in welchem von beiden. Das entscheiden die anderen Aussagen.',
   'The Kitchen?':
       'Die Küche?',
   "One of these is in {C}'s column. The other is beside the table, and {A} was **not** beside a table.":
@@ -369,9 +369,9 @@ const Map<String, String> deLessons = <String, String>{
   'Company':
       'Gesellschaft',
   'Alone, alone with, exactly one other, more, and how {V} counts':
-      'Allein, allein mit, mehr und wie {V} mitzählt',
+      'Allein, allein mit, genau 1 anderer, mehr und wie {V} zählt',
   'These statements count who shared an [[area|area]]. {TheV} counts too, and the statement says so.':
-      'Diese Aussagen zählen, wer im selben [[area|Bereich]] war. {TheV} zählt auch mit, und die Aussage sagt das.',
+      'Diese Aussagen zählen, wie viele im selben [[area|Bereich]] waren. {TheV} zählt auch mit, und die Aussage sagt das.',
   'Alone':
       'Allein',
   '**Alone**: nobody else was in that [[area|area]], not even {V}.':
@@ -395,11 +395,11 @@ const Map<String, String> deLessons = <String, String>{
   "{D}'s one other":
       'Wer war bei {D:dat}?',
   '{B} and {C} were alone together, and {A} was alone. So the one other with {D} is {V}, in row 4 or row 5.':
-      '{B:Nom} war allein mit {C:dat}, und {A} war allein. Also war {V} bei {D:dat}, in Zeile 4 oder Zeile 5.',
+      '{B:Nom} war allein mit {C:dat}, und {A} war allein. Also war {V} mit {D:dat} im selben Bereich, in Zeile 4 oder Zeile 5.',
   'Where {D} was':
       'Wo {D} war',
   "{D} was in row 3. The Restaurant has no free square in rows 4 and 5, and the Lobby's only one is in {D}'s own column. The Terrace has one.":
-      '{D:Nom} war in Zeile 3. Das Restaurant hat in den Zeilen 4 und 5 kein freies Feld, und das einzige der Lobby liegt in der Spalte {D:von} selbst. Die Terrasse hat eins.',
+      '{D:Nom} war in Zeile 3. Im Restaurant ist in den Zeilen 4 und 5 kein Feld frei, und das einzige freie Feld der Lobby liegt in der Spalte {D:von} selbst. Auf der Terrasse ist eins frei.',
   'Tap the square on the Terrace.':
       'Tippe auf das Feld auf der Terrasse.',
   'More in one area':
@@ -438,7 +438,7 @@ const Map<String, String> deLessons = <String, String>{
   '{D} was in row 5, so the bottom corner is out.':
       '{D:Nom} war in Zeile 5, also fällt die untere Ecke weg.',
   'Two on a chair':
-      'Zwei auf einem Stuhl',
+      'Zwei auf Stühlen',
   "Exactly **2** were on a chair, {V} counted too. {B} is on one. The Lobby chair is in {B}'s row, so someone, or {V}, was on the Garden chair.":
       'Genau **2** waren auf einem Stuhl, {V} mitgezählt. {B:Nom} ist auf einem. Der Stuhl in der Lobby ist in der Zeile {B:von}, also war jemand oder {V} auf dem Stuhl im Garten.',
   "The Garden chair is in column 3, and column 3 is {C}'s.":
@@ -455,7 +455,7 @@ const Map<String, String> deLessons = <String, String>{
   'Two Grids':
       'Zwei Raster',
   'Two grids, the same grid, the same position on another grid':
-      'Zwei Raster: dasselbe Raster, gleiche Stelle',
+      'Zwei Raster, dasselbe Raster, gleiche Stelle im anderen',
   'Two grids':
       'Zwei Raster',
   'This case has [[twogrids|two grids]]. The rule of one {one} per row and column holds **inside each grid**. A row Downstairs has nothing to do with a row Upstairs.':
@@ -531,11 +531,11 @@ const Map<String, String> deLessons = <String, String>{
   'A rule for this case':
       'Eine Regel für diesen Fall',
   'A case can have a rule of its own, shown above the statements. Here no two {ones} were next to each other, **not even diagonally**.':
-      'Ein Fall kann eine eigene Regel haben. Sie steht über den Aussagen. Hier waren keine zwei {ones} benachbart, **auch nicht diagonal**.',
+      'Ein Fall kann eine eigene Regel haben. Sie steht über den Aussagen. Hier waren keine zwei {ones} auf benachbarten Feldern, **auch nicht diagonal**.',
   '{D} and {A}':
       '{D:Nom} und {A}',
   '{D} was exactly 1 column to the right of {A}. So {A} is in a corner of column 1, not of column 5, and {D} is in column 2. The Station has one square there.':
-      '{D:Nom} war genau 1 Spalte weiter rechts als {A}. Also ist {A} in einer Ecke von Spalte 1, nicht von Spalte 5, und {D} ist in Spalte 2. Der Bahnhof hat dort nur ein Feld.',
+      '{D:Nom} war genau 1 Spalte weiter rechts als {A}. Also ist {A} in einer Ecke in Spalte 1, nicht in Spalte 5, und {D} ist in Spalte 2. Der Bahnhof hat dort nur ein Feld.',
   'Tap {sq:B4}.':
       'Tippe auf das Feld {sq:B4}.',
   'Crossed out all round':
@@ -547,7 +547,7 @@ const Map<String, String> deLessons = <String, String>{
   "{B} was in the Park. Three of its squares touch {A}, and one more is in {A}'s row.":
       '{B:Nom} war im Park. Drei Felder des Parks sind {A:dat} benachbart, und noch eins ist in der Zeile {A:von}.',
   "{C} was in the Road. Rows 1 and 2 are taken. In row 3, column 3 is {B}'s and column 4 touches {B}.":
-      '{C:Nom} war auf der Landstraße. Die Zeilen 1 und 2 sind besetzt. In Zeile 3 gehört Spalte 3 {B:dat}, und Spalte 4 ist {B:dat} benachbart.',
+      '{C:Nom} war auf der Landstraße. Die Zeilen 1 und 2 sind besetzt. In Zeile 3 gehört das Feld in Spalte 3 {B:dat}, und das Feld in Spalte 4 ist dem Feld {B:von} benachbart.',
   'Row 5 and column 4 are left, and that square touches nobody.':
       'Zeile 5 und Spalte 4 sind übrig, und dieses Feld ist niemandem benachbart.',
   // ---- lesson-13 ----
@@ -566,7 +566,7 @@ const Map<String, String> deLessons = <String, String>{
   'So the others are true':
       'Also stimmen die anderen',
   "There is only one lie, and it is one of {A}'s. Everything {B} and {C} say is true.":
-      'Es gibt nur eine falsche Aussage, und sie ist eine Aussage {A:von}. Alles, was {B} und {C} sagen, ist wahr.',
+      'Die einzige falsche Aussage stammt {A:von}. Alles, was {B} und {C} sagen, ist wahr.',
   'In the Hall, in a corner of the [[grid|grid]].':
       'In der Diele, in einer Ecke des [[grid|Rasters]].',
   'Beside a rose bush, in row 2.':
@@ -580,7 +580,7 @@ const Map<String, String> deLessons = <String, String>{
   'When you are stuck':
       'Wenn du nicht weiterkommst',
   'Start with whoever has the fewest possible squares. Read every word again. Look along rows and columns. Or ask for a hint.':
-      'Fang mit dem an, der die wenigsten möglichen Felder hat. Lies jedes Wort noch einmal. Schau die Zeilen und Spalten entlang. Oder frag nach einem Tipp.',
+      'Fang bei der Karte an, für die am wenigsten Felder infrage kommen. Lies jedes Wort noch einmal. Schau die Zeilen und Spalten entlang. Oder frag nach einem Tipp.',
   // ---- lesson-14 ----
   'Two in Two Columns':
       'Zwei in zwei Spalten',
@@ -593,7 +593,7 @@ const Map<String, String> deLessons = <String, String>{
   'Two {ones}, two columns':
       'Zwei {ones}, zwei Spalten',
   'Whichever squares they take, {A} and {B} fill columns 1 and 2 between them, one each. Nobody else can be in those two columns.':
-      'Egal, auf welchen Feldern {A} und {B} sind: Zusammen füllen sie die Spalten 1 und 2. Niemand sonst kann in diesen zwei Spalten sein.',
+      'Egal, auf welchen Feldern {A} und {B} sind: Zusammen besetzen sie die Spalten 1 und 2, jeweils eine. Niemand sonst kann in diesen zwei Spalten sein.',
   'Only one can reach row 4':
       'Nur einer kommt in Zeile 4',
   'Every row holds someone. In row 4, a potted plant and two rose bushes leave two squares, both in columns 1 and 2. So it is {A} or {B}, and {B} has no rug there. It is {A}.':
@@ -613,13 +613,13 @@ const Map<String, String> deLessons = <String, String>{
   'One of the four is left.':
       'Eins der vier ist übrig.',
   '{C} and {V} take the free square of row 2 and the square of row 1 in column 3. That one is beside the table, and {C} was not beside a table.':
-      '{C:Nom} und {V} bekommen das freie Feld in Zeile 2 und das Feld in Zeile 1, Spalte 3. Das zweite ist neben dem Tisch, und {C} war nicht neben einem Tisch.',
+      '{C:Nom} und {V} bekommen das freie Feld in Zeile 2 und das Feld in Zeile 1, Spalte 3. Das Feld in Zeile 1 ist neben dem Tisch, und {C} war nicht neben einem Tisch.',
   'Row 1 and column 3 are left.':
       'Zeile 1 und Spalte 3 sind übrig.',
   'Rows and columns that are full':
       'Volle Zeilen und Spalten',
   'Two {ones} who can only be in the same two columns fill them between them. So do two in two rows, or three in three. Nobody else fits there.':
-      'Zwei {ones}, die nur in denselben zwei Spalten sein können, füllen diese zusammen. Genauso zwei in zwei Zeilen oder drei in drei. Dort passt sonst niemand hin.',
+      'Zwei {ones}, die nur in denselben zwei Spalten sein können, besetzen diese zusammen. Genauso zwei in zwei Zeilen oder drei in drei. Dort passt sonst niemand hin.',
   // ---- lesson-15 ----
   'Crossing Squares':
       'Kreuzungsfelder',
@@ -634,7 +634,7 @@ const Map<String, String> deLessons = <String, String>{
   'Crossing squares':
       'Kreuzungsfelder',
   "Picture the chairs as two corners of a rectangle. The other two corners share a row or a column with both chairs. Whichever chair is {A}'s, nobody else can be on them.":
-      'Stell dir die Stühle als zwei Ecken eines Rechtecks vor. Die anderen zwei Ecken teilen sich mit jedem der beiden Stühle eine Zeile oder eine Spalte. Egal, welcher Stuhl {A:dat} gehört: Auf diesen Ecken kann sonst niemand sein.',
+      'Stell dir die Stühle als zwei Ecken eines Rechtecks vor. Die anderen zwei Ecken teilen sich mit jedem der beiden Stühle eine Zeile oder eine Spalte. Egal, welcher Stuhl {A:dat} gehört: In diesen beiden Ecken kann sonst niemand sein.',
   '{B} was on a sofa':
       '{B:Nom} war auf einem Sofa',
   "One sofa lies in row 1, the other in column 5. {C}'s column rules out one square of the first, so three squares are left for {B}.":
@@ -642,7 +642,7 @@ const Map<String, String> deLessons = <String, String>{
   'One square lines up with all':
       'Eine Zeile oder Spalte teilen',
   'The top right corner is in row 1 and in column 5: it shares a line with all three squares left for {B}. Wherever {B} is, nobody else can be on that corner.':
-      'Die Ecke oben rechts ist in Zeile 1 und in Spalte 5. Jedes der drei Felder, die für {B:acc} übrig sind, liegt in Zeile 1 oder in Spalte 5. Wo {B} auch ist, auf dieser Ecke kann sonst niemand sein.',
+      'Die Ecke oben rechts ist in Zeile 1 und in Spalte 5. Jedes der drei Felder, die für {B:acc} übrig sind, liegt in Zeile 1 oder in Spalte 5. Wo {B} auch ist, in dieser Ecke kann sonst niemand sein.',
   '{D} was in a corner':
       '{D:Nom} war in einer Ecke',
   '{D} was in a corner. A potted plant fills one, and the two crossing squares you found are corners too.':
@@ -654,7 +654,7 @@ const Map<String, String> deLessons = <String, String>{
   "Column 5 is {D}'s, so {B} is on the sofa in row 1, on the square that is left.":
       'Spalte 5 gehört {D:dat}, also ist {B} auf dem Sofa in Zeile 1, auf dem Feld, das übrig ist.',
   'Squares nobody else can take':
-      'Felder, die frei bleiben',
+      'Für andere gesperrte Felder',
   'When every square left for someone shares a row or a column with one square, nobody else can be on it. A hint lights such squares too.':
       'Wenn jedes Feld, das für jemanden übrig ist, eine Zeile oder Spalte mit einem bestimmten Feld teilt, kann sonst niemand auf diesem Feld sein. Ein Tipp lässt auch solche Felder leuchten.',
 };

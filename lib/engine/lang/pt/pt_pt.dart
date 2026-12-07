@@ -101,10 +101,12 @@ class WordingPtPt extends WordingPtBr {
   @override
   String emUmTerm(String id, N n) => term(id, emUm(n));
 
-  /// "**Nenhuma** pessoa **com** **cachecol**" (ChatGPT + Gemini (second
-  /// opinion), 2026-12-06).
+  /// "consegue-se **ver** a mesa", "**não** se consegue **ver** nenhuma
+  /// mesa" from a square (ChatGPT review, 2026-12-07).
   @override
-  bool get nenhumForte => true;
+  String seenFrom(CaseDef c, int kind, {required bool neg}) =>
+      '${neg ? '**não** se consegue' : 'consegue-se'} '
+      '**${term('see', 'ver')}** ${umObjeto(c, kind, denied: neg)}';
 
   @override
   String seu(String prepA, String noun, Dono d) =>
@@ -152,7 +154,8 @@ class WordingPtPt extends WordingPtBr {
   String get naoCombina => 'Este quadrado não bate certo com essa afirmação.';
 
   @override
-  String get testeCadaUma => 'experimenta cada uma como se fosse a mentira';
+  String get testeCadaUma =>
+      'experimenta uma de cada vez, como se só ela fosse falsa';
 
   @override
   String hintTakeOff(CaseDef c, int person, Mode mode) =>
@@ -164,26 +167,28 @@ class WordingPtPt extends WordingPtBr {
     // "pessoa", not "suspeito"; "Nunca duas ..."; the find "não tem uma
     // afirmação própria" (owner, 2026-12-06 (review walkthrough)).
     final (who, never, find) = switch (mode) {
+      // "**Nunca duas** pessoas" and "**O que está perdido**", bold as
+      // English's (ChatGPT review, 2026-12-07).
       Mode.detective => (
         'pessoa',
-        'Nunca duas pessoas',
+        '**Nunca duas** pessoas',
         // After the owner's English of 2026-12-07 (problems 109 and 110;
         // "O que foi roubado ... é o ladrão" from 2026-12-02). Agent draft,
         // TODO 142.
-        '**Descobre.** O que está **perdido** não tem uma afirmação própria: '
+        '**Descobre.** **O que está perdido** não tem uma afirmação própria: '
             'procura-o no quadrado que sobrar. A única pessoa na mesma área '
             'foi quem o **encontrou**.',
       ),
       Mode.cat => (
         'gato',
-        'Nunca dois gatos',
+        '**Nunca dois** gatos',
         '**Descobre.** O **rato**, ou o que mais estiver escondido ou '
             'perdido, não tem uma afirmação própria: procura-o no quadrado '
             'que sobrar. O único gato na mesma área foi quem o **encontrou**.',
       ),
       Mode.christmas => (
         'amigo',
-        'Nunca dois amigos',
+        '**Nunca dois** amigos',
         '**Descobre.** O que está **perdido** não tem uma afirmação própria: '
             'procura-o no quadrado que sobrar. O único amigo na mesma área '
             'foi quem o **encontrou**.',
@@ -195,7 +200,7 @@ class WordingPtPt extends WordingPtBr {
     // "pode ficar alguém", not the stiff "pode-se ficar" (ChatGPT + Gemini
     // review, 2026-12-06).
     final place =
-        '**Coloca.** Põe cada $who num quadrado. **$never** na mesma linha '
+        '**Coloca.** Põe cada $who num quadrado. $never na mesma linha '
         'ou na mesma coluna. Um objeto escuro bloqueia o quadrado; '
         '${mode == Mode.cat ? 'um gato pode ficar num objeto claro. Nenhum '
                   'gato entra na água.' : 'num objeto claro pode ficar alguém.'}';
@@ -244,9 +249,11 @@ class WordingPtPt extends WordingPtBr {
   @override
   String get walkYourMove => 'É a tua vez';
   // ChatGPT + Gemini (second opinion), 2026-12-06: "de novo do início"
-  // said it twice.
+  // said it twice. ChatGPT review, 2026-12-07: the lesson starts over
+  // when the player comes back, not at once.
   @override
-  String get lessonLeaveAsk => 'Sair da lição? Terás de voltar ao início.';
+  String get lessonLeaveAsk =>
+      'Sair da lição? Quando voltares, terás de começar do início.';
 
   // ---- the glossary ---------------------------------------------------
 

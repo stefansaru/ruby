@@ -16,11 +16,13 @@ import '../data/settings.dart';
 import '../engine/case_text.dart';
 import '../engine/clue.dart';
 import '../engine/glossary.dart';
+import '../engine/lang/base.dart';
 import '../engine/lang/catalogue.dart';
 import '../engine/lang/lang.dart';
 import '../engine/lang/where_seen.dart';
 import '../engine/lesson.dart';
 import '../engine/model.dart';
+import '../engine/objects.dart';
 import '../engine/story.dart';
 import '../lessons/lessons.dart';
 import '../lessons/telling.dart';
@@ -133,11 +135,46 @@ Players from about ten years old, and their parents and grandparents. Cosy, frie
 ## The rules of the review
 
 1. **One meaning per word.** Every statement has exactly one meaning, checked by a machine; the player solves by knowing exactly which squares a sentence allows. "Beside" is directly above, below, left or right, in the same area, never diagonal (never "near"); "in a row above" is any higher row, not only the next; "alone" means nobody else in that area; "exactly 2" means no more and no fewer. The words for square, row, column, area, beside, on, in front of, alone, alone with, edge, corner, diagonal, step, statement and hint are each translated by ONE word, the same in every sentence, hint, glossary card and lesson. Never change a meaning; if the English looks wrong, say so in a note instead.
-2. **Keep the marks.** `**bold**` stays round the words that carry the same meaning as the bold English words. In `[[id|word]]` the id before the `|` stays exactly as it is; the visible word after it may change. Placeholders in curly brackets (`{A}`, `{V}`, `{culprit}`, `{one}`, `{ones}`, `{sq:C2}`...) stay exactly as they are; if the grammar needs another form there, say so in "Why".
+2. **Keep the marks.** `**bold**` stays round the words that carry the same meaning as the bold English words. In `[[id|word]]` the id before the `|` stays exactly as it is; the visible word after it may change. The same for the links of an area, `[[area:N|word]]`, and of the water, `[[water:N|word]]`: a tap on the word lights those squares, so the link stays round the words that name that area or that water, and the number is never changed. Placeholders in curly brackets (`{A}`, `{V}`, `{culprit}`, `{one}`, `{ones}`, `{sq:C2}`...) stay exactly as they are; if the grammar needs another form there, say so in "Why".
 3. **Never exceed the limit.** Each string gives where it is shown and its limit at 360 dp: "about N characters" for buttons, tabs, titles, menu items and door labels, or "wraps freely" for running text. A correction must fit its limit. Where the current text already does not fit, say so and propose a shorter one.
 4. **The sentences are built from tables** of words (objects and areas with their gender and forms) and sentence frames: one wrong ending in a table repeats in hundreds of sentences. Report it once, at its source ("the object *necklace*: wrong gender").
-5. **Chosen on purpose, not to be "fixed"** (owner's rulings, from the first en-US review, 2026-12-04): "next to" belongs to the rule against touching and includes diagonals ("No two were next to each other, not even diagonally"), so it differs from "beside" and both words stay; in the Cats mode some things are "hidden" and some "lost" (the mouse is hidden, the ball of wool is lost), each thing its own word; the long-object card keeps its wording ("If someone is standing on one of the squares, it is considered "on" the bed, not "beside" the adjacent bed square."). In the pictures the flags beside "Language" show as empty boxes: the test renderer has no emoji font, the phone shows the flags.
+5. **Settled by the owner: do not question these, do not propose to undo them.** The list is in the section "Settled, not to be fixed" below. Check only that each language says them correctly and naturally; a row that would undo one is not wanted.
 6. **Check** grammar and agreement in every form (gender, number, case, articles, the past tense with the speaker's gender), natural wording for a children's puzzle book, and the language's typography (French no-break space before `: ; ? !`, Spanish ¿ ¡, Romanian ș ț with a comma below, „…” quotes in Polish and Romanian).
+
+## Settled, not to be fixed
+
+The owner's rulings. They hold in every language; each says why. Report a row only where a language words one of them wrongly or clumsily, never to change the ruling itself.
+
+Ruled on 2026-12-07:
+
+- **Nothing is stolen in any mode.** Detective is lost and found: "The lost ruby.", "Ben found the ruby on the rug in the Hall.", "the one who found the ruby". No thief, stolen, took, theft or robbery words in any language (no "voleur", "ladrón", "złodziej", "ladrão", "hoț", "Dieb", "ladro"). *Why:* a kinder story for children and for the age rating.
+- **"People", never "suspects"**, for those on the grid (cats are "cats", the Christmas cast "friends"). *Why:* no one is suspected of anything when nothing is stolen.
+- **The bookcase is a TALL bookcase** (drawn standing up), the small bookshelf "small", the bush a "berry bush", the rose bush a "rose bush". *Why:* two object names one could take for each other give a statement two readings.
+- **The toy rack** ("teddy rack" in English) and the **Toy Workshop** area keep their names. *Why:* chosen so that no object name holds another's or its area's word.
+- **An area's tab is the room's whole name** ("Nap Room" is "Cameră de somn", never a cut "Somn"; "Sala de siesta", not "Siesta"). Kept on purpose: Spanish Loading Bay "Carga" ("zona" is the game's word for an area), Spanish "Fogata", the words a shop or station puts on its sign (Rental Hut "Location", "Verleih", "Noleggio", "Închirieri"; Ski Lift "Départ", "Embarque"; Bus Stop "Arrêt", "Ponto"), the sleeper "Couchettes", "Cușete", Italian "Cantuccio". *Why:* a tab names a place; a cut word reads as an activity, not a room. Tabs longer than the tab's room are known and are checked on a phone: do not shorten a tab by cutting the room's noun.
+- **One is IN the bathtub**, in every mode and language: "in the bathtub", "în cadă", "dans la baignoire", "in der Badewanne", "nella vasca", "en la bañera", "w wannie", "na banheira"; its card says "People can be in it." (Christmas: "Friends can be in it."). *Why:* one sits in a bath, not on it.
+- **Cats may sit on statues** (on the plinth), as on a big rock; people may not. *Why:* the owner: cats do.
+- **Romanian "pe sanie"** (and "pe sania de lemn"): a person or friend is ON the sleigh and the toboggan; every other vehicle stays "în". **Romanian "în cafenea"**, never "în sala de cafenea", for the Cat Cafe's Cafe Room. *Why:* how Romanian says it; "în sanie" reads as inside a box, "sala de cafenea" as a room inside a café.
+- **A rule line names a kind of object in the plural when the case has two or more of it** ("Cats can sit on every object except the potted plants.", "Reindeer stay only in the Yard, never on the sleighs."), the singular with one; and **a rule line names only objects the piece could reach** (an object wholly inside the areas a rule already bars is not named). *Why:* the singular with two on the grid reads as if one of them were allowed; naming an unreachable object says nothing. A noun said only in the plural, or a mass noun, keeps its one word.
+- **Tappable words.** Statements, rule lines and the solved line carry link marks round the names of objects, areas, the water and glossary terms: `[[id|word]]`, `[[area:N|word]]`, `[[water:N|word]]`. Keep every mark exactly, the id and number untouched, round the words that name the same thing (the whole name, or the noun with its article where the grammar joins them). *Why:* a tap on the word lights its squares or opens its card.
+- **"Grid", never "map"; "case", never "puzzle" or "level"**, for the board and for one puzzle. *Why:* one word for one thing, the word of the game's rules.
+- **The list of languages** is in the player's own order, alphabetical by English name until the player drags it; each language under its own name. *Why:* the owner's ruling; not a wording matter.
+- **The app's name under its icon is "Ruby"**, not translated. *Why:* a working title, the same in every store; not in these files.
+
+Ruled earlier, settled too:
+
+- **"Next to" and "beside" are two words.** "Next to" belongs to the rule against touching and includes diagonals ("No two were next to each other, not even diagonally"); "beside" is the same area, never diagonal. Both stay, each with its own word. *Why:* two meanings need two words.
+- **In the Cats mode some things are "hidden", some "lost"** (the mouse is hidden, the ball of wool is lost): each thing its own word. *Why:* the story of each thing.
+- **The long-object card keeps its wording** ("If someone is standing on one of the squares, it is considered "on" the bed, not "beside" the adjacent bed square."). *Why:* the owner's sentence of 2026-12-01.
+- **Who is counted:** the detective's story counts person(s), man/men, woman/women; the cats cat(s), male(s), female(s) (said softly: tom / she-cat, "kocur/kotka", "motan/pisică", "matou/chatte", "gato macho/gata"); Christmas friend(s), boy(s), girl(s) (Polish "pan/pani", "postać": accepted). With the cats a statement that counts the hidden mouse names it ("Counting the mouse, exactly 2 were in the Kitchen."). *Why:* cats and the Christmas cast are never "people".
+- **Santa and Mrs Claus are said in each language's own words** (Père Noël / Mère Noël, Papá Noel / Mamá Noel, Papai Noel / Mamãe Noel, Pai Natal / Mãe Natal, Moș Crăciun / Doamna Crăciun, Mikołaj / Pani Mikołajowa, Weihnachtsmann / Frau Weihnachtsmann, Babbo Natale / Mamma Natale); the other ten keep their English names. *Why:* children know their own Santa; the letter on the disc stays.
+- **The one object of its kind is "the"** ("She was on the boat."); with two or more, "a". *Why:* "a boat" with one boat on the grid sounds as if there were others.
+- **A person or a Christmas friend is IN a vehicle, a cat ON it.** *Why:* where each sits.
+- **A name means the same thing in every language** as the English name and the drawing (the Fire Escape is a Balcony; the clock on a post is a street clock; the lamp a street lamp; the plant a potted plant; the kitchen object a worktop; the Open Ice is ice). *Why:* a statement is solved on what the player sees.
+- **"That square is in the Hills"** (lesson 2), the square as subject. *Why:* "It is" read as the person.
+- **The tick is a green tick** (Spanish "marca verde"); Spanish "contigua" for "next to". *Why:* the owner's choice.
+- **Language by language:** Romanian "Bancă" for the Bank (the owner knows it is also "bench"); Romanian never says the bird in the diminutive ("pasăre de jucărie"); Romanian "mai sus / mai jos / mai la stânga / mai la dreapta decât X" without "pe un rând"; Romanian Attic "Mansardă", Boat House "Magazie". German case titles have no article (the 42-character limit). Italian says "su" for objects, "in" only for a box, a basket, a cat bed, a cat tunnel, a bathtub and a person in a vehicle. English says "on" for an area one is on ("on the Terrace", "on the Open Ice"). *Why:* each the owner's word on a reading that was wrong or unclear before.
+- In the pictures the flags beside "Language" show as empty boxes: the test renderer has no emoji font, the phone shows the flags.
 
 ## How each language file is laid out
 
@@ -448,7 +485,9 @@ class _File {
       ..writeln(
         '> **Reminder:** the rules are those of the context message (tone '
         'for a child of ten, one meaning per word, keep `**bold**`, '
-        '`[[link|word]]` and `{placeholders}`, never exceed the Limit). '
+        '`[[link|word]]`, `[[area:N|word]]`, `[[water:N|word]]` and '
+        '`{placeholders}`, never exceed the Limit, and the list "Settled, '
+        'not to be fixed" is not questioned: only its wording is checked). '
         'Answer with the same table ($_table), then the verdict and the '
         'terminology changes. The attached screenshots show the game in '
         '${language.englishName}: '
@@ -685,6 +724,19 @@ class _File {
             s.form == 'she; detective')
           _row(s, s.kind),
     ]);
+    out.writeln(
+      '### Rule lines and object cards, said about shipped cases\n\n'
+      "Lines the game builds from a case's own areas and objects: the cats' "
+      'climbing line, the water rule, the Christmas rule lines and the lines '
+      "of an object's card, one row for each shape, said about the first "
+      'shipped case that has it (its id ends the key). A rule line names a '
+      'kind of object in the plural when the case has two or more of it, '
+      'and names only objects the piece could reach. The link marks '
+      '`[[id|word]]` (objects), `[[area:N|word]]` (areas) and '
+      '`[[water:N|word]]` (the water) are kept exactly: only the visible '
+      'word after `|` may change.\n',
+    );
+    table(_realRuleRows());
 
     // ---- hints ----
     section(
@@ -821,6 +873,122 @@ class _File {
   }
 }
 
+/// Where a rule line is read.
+const Where _ruleLineWhere = Where(
+  'Case screen',
+  'rules card above the statements, one rule a line',
+);
+
+/// Where a line of an object's card is read.
+const Where _objectCardWhere = Where(
+  'Case screen',
+  'card of an object, opened by a tap on it or on its name > a line on '
+      'who can be on it, in the mode being played',
+);
+
+/// The rule lines and object-card lines the game builds from a case's own
+/// areas and objects, one row for each shape, each said about the first
+/// shipped case that has it (2026-12-07: the cats' climbing line and the
+/// Christmas rule lines with plurals, problem 127; the water link, problem
+/// 121; the bathtub's "in" line, problem 118). The catalogue says them on
+/// its fixed case, which has no furniture top, no sleigh and no bathtub.
+List<_Row> _realRuleRows() {
+  const en = english as WordingBase;
+  final rows = <_Row>[];
+  final seen = <String>{};
+  final times = <String, int>{};
+  void add(
+    String label,
+    CaseDef c,
+    Where where,
+    String Function(Wording) say, {
+    String detail = '',
+    int most = 1,
+  }) {
+    final n = times[label] ?? 0;
+    if (n >= most || !seen.add('$label$detail')) return;
+    times[label] = n + 1;
+    rows.add(_Row('$label$detail; ${c.id}', where, say(en), say));
+  }
+
+  for (final (CaseDef c, Mode mode) in _shippedCases()) {
+    if (mode == Mode.cat) {
+      final climb = climbLine(c);
+      if (climb != null) {
+        final (ClimbForm form, List<int> kinds) = climb;
+        final number = form == ClimbForm.every
+            ? ''
+            : kinds.any((int k) => severalOf(c, k))
+            ? ', plural'
+            : ', singular';
+        add(
+          "cats' climbing line, ${form.name}$number",
+          c,
+          _ruleLineWhere,
+          (Wording w) => w.catsClimbLine(c),
+        );
+      }
+      final rules = en.rules(c, mode);
+      final water = rules.indexWhere((String l) => l.contains('[[$waterLink'));
+      if (water >= 0) {
+        add('the water rule, linked', c, _ruleLineWhere, (Wording w) {
+          final said = w.rules(c, mode);
+          return water < said.length ? said[water] : '';
+        });
+      }
+    }
+    for (final b in c.barred) {
+      final line = barredLine(c, b);
+      if (line.isEmpty) continue;
+      final objects = line.kinds.isEmpty
+          ? 'no object'
+          : line.kinds.any((int k) => severalOf(c, k))
+          ? 'objects, plural'
+          : 'objects, singular';
+      add(
+        'rule line of ${b.rule.name}, ${line.only ? 'only' : 'kept out'}, '
+        '$objects; ${mode.name}',
+        c,
+        _ruleLineWhere,
+        (Wording w) => w.barredRule(c, b, mode),
+      );
+    }
+    for (var k = 0; k < c.kinds.length; k++) {
+      if (objectCount(c, k) == 0) continue;
+      final name = c.kinds[k].name;
+      for (final use in en.objectUses(c, k, mode)) {
+        add(
+          'object card, ${use.name}; ${mode.name}',
+          c,
+          _objectCardWhere,
+          (Wording w) => w is WordingBase ? w.objectUse(use, mode, name) : '',
+          // Two objects of each line: its "it" agrees with the noun.
+          detail: '; $name',
+          most: 2,
+        );
+      }
+    }
+  }
+  // The card of an object one is in (the bathtub, problem 118), in the
+  // glossary's words: its line and the line on its size.
+  for (final o in inObjectKinds) {
+    for (final mode in Mode.values) {
+      for (final (String key, String Function(Wording) say)
+          in <(String, String Function(Wording))>[
+            ('objectSits', (Wording w) => w.objectSits(o, mode: mode)),
+            ('objectCovers 2', (Wording w) => w.objectCovers(o, 2, mode: mode)),
+          ]) {
+        final label = '$key, $o; ${mode.name}';
+        if (!seen.add(label)) continue;
+        rows.add(
+          _Row(label, screenWordWhere[key.split(' ').first]!, say(en), say),
+        );
+      }
+    }
+  }
+  return rows;
+}
+
 /// The hints on a square a statement about others takes: said for her
 /// on one grid only, forty of them (2026-12-04, to keep a file short
 /// enough to paste: for him and on two grids the same frames).
@@ -899,6 +1067,68 @@ Saying _pattern(
     c: c,
     clue: clue,
   );
+}
+
+/// The parts of review file [text] of language [code], for a chatbot that
+/// gives no answer to a whole file in time (Italian, 1800 s, 2026-12-07):
+/// each part keeps the head of the file (title, reminder) and section 1, the
+/// terminology table; sections 2 onwards are packed in order, a new part
+/// begun when the next section would take a part over [limit] characters.
+/// File name -> text, in order.
+Map<String, String> reviewParts(String text, String code, {int limit = 90000}) {
+  final heads = <int>[
+    for (final m in RegExp(
+      '^## ${RegExp.escape(code)} \\d+\\.',
+      multiLine: true,
+    ).allMatches(text))
+      m.start,
+  ];
+  if (heads.length < 2) return <String, String>{'$code.md': text};
+  final head = text.substring(0, heads.first);
+  final sections = <String>[
+    for (var i = 0; i < heads.length; i++)
+      text.substring(heads[i], i + 1 < heads.length ? heads[i + 1] : null),
+  ];
+  final terminology = sections.first;
+  final groups = <List<String>>[];
+  var current = <String>[];
+  var size = 0;
+  for (final s in sections.skip(1)) {
+    if (current.isNotEmpty && size + s.length > limit) {
+      groups.add(current);
+      current = <String>[];
+      size = 0;
+    }
+    current.add(s);
+    size += s.length;
+  }
+  if (current.isNotEmpty) groups.add(current);
+  const end = '\n---\n\nEnd of';
+  final out = <String, String>{};
+  for (var i = 0; i < groups.length; i++) {
+    final g = groups[i];
+    final n = i + 1;
+    final numbers = <String>[
+      for (final s in g) RegExp(r'^## \S+ (\d+)\.').firstMatch(s)!.group(1)!,
+    ];
+    final titles = <String>[
+      for (final s in g) s.split('\n').first.split('. ').skip(1).join('. '),
+    ];
+    var body = g.join();
+    final cut = body.indexOf(end);
+    if (cut >= 0) body = body.substring(0, cut);
+    out['${code}_part$n.md'] =
+        '$head'
+        "> This is part $n of ${groups.length} of this language's file: "
+        'section${numbers.length > 1 ? 's' : ''} ${numbers.join(', ')} '
+        '(${titles.join('; ')}). The terminology table is repeated in each '
+        'part. Review only what this part holds; answer with the same table, '
+        'the verdict for this part and the terminology changes.\n\n'
+        '$terminology${body.trimRight()}\n\n---\n\nEnd of part $n of '
+        '${groups.length}. Answer with the table, the verdict and the '
+        'terminology changes.\n';
+  }
+  return out;
 }
 
 /// The review file of [language], with the translator's [terminology]

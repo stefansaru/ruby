@@ -85,14 +85,18 @@ List<LessonLine> lessonLines() => <LessonLine>[
     }(),
 ];
 
-/// Every shipped case and lesson, with each story it can be told in.
+/// Every shipped case and lesson, with the story it is told in: each mode
+/// its own pack (APP-UX-017). Until 2026-12-07 the Detective packs were
+/// also told as cats and the cat pack was left out, so the review prompts
+/// showed no real cats' climbing line or water rule.
 Iterable<(CaseDef, Mode)> shippedTellings() sync* {
   for (final pack in casePacks.values) {
     for (final text in pack) {
-      final c = parseCase(text);
-      yield (c, Mode.detective);
-      yield (c, Mode.cat);
+      yield (parseCase(text), Mode.detective);
     }
+  }
+  for (final text in catPackCases) {
+    yield (parseCase(text), Mode.cat);
   }
   for (final text in christmasPackCases) {
     yield (parseCase(text), Mode.christmas);

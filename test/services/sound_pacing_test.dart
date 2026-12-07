@@ -5,6 +5,7 @@
 // fake clock and fake players of the files' real lengths.
 import 'dart:async';
 import 'dart:io';
+import 'dart:math' show max;
 import 'dart:typed_data';
 
 import 'package:flutter/material.dart';
@@ -12,6 +13,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:ruby/engine/case_text.dart';
 import 'package:ruby/engine/story.dart' show Mode;
 import 'package:ruby/screens/case_screen.dart';
+import 'package:ruby/screens/home_screen.dart';
 import 'package:ruby/services/packs.dart';
 import 'package:ruby/services/progress.dart';
 import 'package:ruby/services/sounds.dart';
@@ -76,6 +78,7 @@ class _Voice implements Voice {
   final String path;
   final int Function() clock;
   final List<int> starts = <int>[];
+  final List<double> volumes = <double>[];
 
   @override
   Duration? get length => _lengths[path];
@@ -83,6 +86,7 @@ class _Voice implements Voice {
   @override
   Future<void> start(double volume) async {
     final at = clock();
+    volumes.add(volume);
     if (starts.isNotEmpty) {
       expect(
         at - starts.last,
@@ -119,7 +123,7 @@ class _Phone {
 
   Future<void> play(Sfx sfx, {required int at}) async {
     ms = at;
-    await sounds.play('${Sounds.folder}${sfx.file}.wav');
+    await sounds.play('${Sounds.folder}${sfx.file}.wav', volume: sfx.volume);
   }
 
   /// When each play of [sfx] started, in order.
@@ -206,6 +210,66 @@ void main() {
     }
     expect(phone.heard(Sfx.doorLand), <int>[0, 180, 360]);
     expect(Sfx.doorLand.voices, 3);
+  });
+
+  test('APP-UX-030 the doors at start: three pops asked for at their '
+      'landing times, at their volume, each on its own player of the pool, '
+      'none dropped', () async {
+    final phone = _Phone();
+    // The landing times on the landing's clock: 330, 510, 690 ms.
+    final at = <int>[
+      for (var i = 0; i < HomeScreen.doors.length; i++)
+        (HomeScreen.landedAt(i) * HomeScreen.landingTotal.inMilliseconds)
+            .round(),
+    ];
+    expect(at, <int>[330, 510, 690]);
+    for (final ms in at) {
+      await phone.play(Sfx.doorLand, at: ms);
+    }
+    expect(phone.heard(Sfx.doorLand), at);
+    final doors = phone.voices.where((_Voice v) => v.path.contains('door'));
+    expect(doors, hasLength(3), reason: 'one player each');
+    for (final v in doors) {
+      expect(v.volumes, <double>[0.5]);
+    }
+    expect(Sfx.doorLand.lowLatency, isTrue, reason: 'the pool');
+    // Even bunched by a long frame, none is dropped.
+    final bunched = _Phone();
+    for (var i = 0; i < 3; i++) {
+      await bunched.play(Sfx.doorLand, at: 330);
+    }
+    expect(bunched.heard(Sfx.doorLand), <int>[330, 330, 330]);
+  });
+
+  test('APP-UX-030 the pops of the doors summed sample by sample stay below full '
+      'scale: at their offsets, and even all three on the same sample', () {
+    final wav = _Wav.read(File('${Sounds.folder}door_land.wav'));
+    double peakOf(List<int> offsetsMs) {
+      final offsets = <int>[
+        for (final ms in offsetsMs) ms * wav.rate ~/ 1000,
+      ];
+      final mix = Float64List(offsets.last + wav.samples.length);
+      for (final o in offsets) {
+        for (var i = 0; i < wav.samples.length; i++) {
+          mix[o + i] += wav.samples[i] / 32768 * Sfx.doorLand.volume;
+        }
+      }
+      return mix.fold<double>(0, (double m, double v) => max(m, v.abs()));
+    }
+
+    final gap = HomeScreen.landingGap.inMilliseconds;
+    final apart = peakOf(<int>[0, gap, 2 * gap]);
+    final together = peakOf(<int>[0, 0, 0]);
+    final spaced = peakOf(<int>[
+      0,
+      HomeScreen.popSpacing.inMilliseconds,
+      2 * HomeScreen.popSpacing.inMilliseconds,
+    ]);
+    // Measured on 2026-12-07: 0.333, 0.826, 0.402.
+    expect(apart, lessThan(0.4));
+    expect(spaced, lessThan(0.5));
+    expect(together, lessThan(0.9));
+    expect(together, greaterThan(0.8), reason: 'still heard');
   });
 
   test('APP-UX-011 the case-solved jingle always plays: over three effects '
@@ -297,6 +361,15 @@ void main() {
     ]);
     await Sounds.load(assets: _lengths.keys);
     await pumpEventQueue();
+    // Until the doors have popped, only the doors' players are made
+    // (2026-12-07, APP-UX-030 rule 7): nothing else at the start.
+    expect(
+      <String>{for (final v in phone.voices) v.path.split('/').last},
+      <String>{'door_land.wav'},
+    );
+    expect(phone.voices, hasLength(Sfx.doorLand.voices));
+    Sounds.startHeard();
+    await pumpEventQueue();
     final made = <String>[
       for (final v in phone.voices) v.path.split('/').last.split('.').first,
     ];
@@ -318,6 +391,26 @@ void main() {
       await pumpEventQueue();
     }
     expect(phone.heard(Sfx.doorLand), <int>[0, 180, 360]);
+  });
+
+  test('APP-UX-030 the first play of any other effect lets the rest get '
+      'ready even if no door has popped', () async {
+    Progress.init(MemoryStore());
+    final phone = _Phone();
+    Sounds.player = phone.sounds;
+    addTearDown(Sounds.reset);
+    await Sounds.load(assets: _lengths.keys);
+    await pumpEventQueue();
+    expect(phone.voices, hasLength(Sfx.doorLand.voices));
+    Sounds.play(Sfx.doorLand);
+    await pumpEventQueue();
+    expect(phone.voices, hasLength(Sfx.doorLand.voices), reason: 'a door');
+    Sounds.play(Sfx.tap);
+    await pumpEventQueue();
+    expect(
+      <String>{for (final v in phone.voices) v.path.split('/').last},
+      containsAll(<String>['board_land.wav', 'case_solved.wav', 'tap.wav']),
+    );
   });
 
   testWidgets('APP-UX-011 while the largest board is drawn each object has '

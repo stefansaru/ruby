@@ -383,7 +383,9 @@ const Map<String, String> plGrids = <String, String>{
   'Upper Deck': 'Górny pokład',
   'Lower Deck': 'Dolny pokład',
   'Lakeside': 'Brzeg jeziora',
-  'Hillside': 'Wzgórze',
+  // The side of a hill, not the hill (ChatGPT review + agent, 2026-12-07;
+  // "Wzgórze" until then).
+  'Hillside': 'Zbocze',
   'North Park': 'Park północny',
   'South Park': 'Park południowy',
   'Toy Floor': 'Hala zabawek',

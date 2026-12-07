@@ -92,9 +92,10 @@ the headline is the owner's approved copy.
 > • No energy, no keys, no timers.
 > • Plays offline.
 >
-> **Free to try** *[needs: the purchase built, restorable and tested; price and free part confirmed by the owner]*
-> • The first packs are free and complete.
-> • One purchase unlocks everything else. No subscription, nothing to buy twice.
+> **Pay once, play everything** *[owner ruling 2026-12-07: a paid app, bought once; proposed copy; was "Free to try", see History.md]*
+> • One price on Google Play, then every case of every story is yours.
+> • 1,800 ready-made cases, and as many new ones as you like, made on your phone.
+> • No subscription, nothing more to buy.
 >
 > **Many places, more rules** *[needs: packs for each setting; name only settings that ship]*
 > Home, Beach, Forest, City, Farm, School, Train, Ship, Camp, Hotel, Park and

@@ -85,6 +85,14 @@ mixin PtCommon on WordingBase, PtNames {
 
   String gridName(CaseDef c, int g) => name(NameKind.grid, c.grids[g].label);
 
+  /// " da grade do Andar de Cima": the grid [g] named after a row or a
+  /// column, its name behind "de" joined to its article (ChatGPT review,
+  /// 2026-12-07: "da grade Andar de Cima" left the "do" out).
+  String daGrade(CaseDef c, int g) {
+    final n = nounOf(NameKind.grid, c.grids[g].label);
+    return ' da $grade ${contrair('de', artigo(n))} ${n.$1}';
+  }
+
   /// What the case is about, as a noun: "carteira", feminine.
   N findNoun(Find find) => nounOf(findKind(find), find.key);
 
@@ -309,13 +317,8 @@ mixin PtStatements on WordingBase, PtNames, PtCommon {
             '**${term('areacorner', 'canto')}** '
             "${seu('da', term('area', 'área'), d)}";
       case Sees(:final int kind):
-        // Of a square: "deixa **ver** um chafariz", the glossary's "ver"
-        // ("tem **vista** para", a hotel's view, until the ChatGPT +
-        // Gemini review, 2026-12-06).
-        if (now) {
-          return '${nao}deixa **${term('see', 'ver')}** '
-              '${umObjeto(c, kind, denied: neg)}';
-        }
+        // Of a square it is said from the square ([seenFrom]): the
+        // callers that speak of a square ask [seesOf] first.
         return '$nao$conseguia **${term('see', 'ver')}** '
             '${umObjeto(c, kind, denied: neg)}';
       case LineHas(kind: final int k, :final bool row):
@@ -353,16 +356,31 @@ mixin PtStatements on WordingBase, PtNames, PtCommon {
   /// one of a group.
   String nenhumDeles(CaseDef c, Mode mode, Selector s) {
     final (String word, bool fem) = gente(c, mode, s, 1);
-    final no = fem ? 'Nenhuma' : 'Nenhum';
+    // "Nenhum" bold, so the denial stands out as English's bold "not":
+    // Portugal since the ChatGPT + Gemini (second opinion) of 2026-12-06,
+    // Brazil since the ChatGPT review of 2026-12-07, a gender too.
+    final no = fem ? '**Nenhuma**' : '**Nenhum**';
     if (s.gender != null) return '$no **${term('general', word)}**';
     if (s.trait == null) return '**${term('general', 'Ninguém')}**';
-    return '${nenhumForte ? '**$no**' : no} $word${comLook(s, linked: true)}';
+    return '$no $word${comLook(s, linked: true)}';
   }
 
-  /// Whether "Nenhuma" of a look ("Nenhuma pessoa com cachecol") is bold:
-  /// in Portugal, so the denial stands out (ChatGPT + Gemini (second
-  /// opinion), 2026-12-06); not in Brazil, whose review kept it.
-  bool get nenhumForte => false;
+  /// The test [t] of a statement when it is about seeing an object: the
+  /// kind seen and whether it is denied ([neg] flips it); null for any
+  /// other test.
+  (int, bool)? seesOf(CellTest t, {bool neg = false}) => switch (t) {
+    Not(:final CellTest inner) => seesOf(inner, neg: !neg),
+    Sees(:final int kind) => (kind, neg),
+    _ => null,
+  };
+
+  /// What can be seen from a square, the square not the subject: "dá
+  /// para **ver** a mesa", "**não** dá para **ver** nenhuma mesa"
+  /// (ChatGPT review, 2026-12-07: "este quadrado deixa ver" made the
+  /// square the one that lets you see). Portugal says "consegue-se".
+  String seenFrom(CaseDef c, int kind, {required bool neg}) =>
+      '${neg ? '**não** ' : ''}dá para **${term('see', 'ver')}** '
+      '${umObjeto(c, kind, denied: neg)}';
 
   /// The sentence shown to the player for [clue], in the story of [mode].
   ///
@@ -546,7 +564,7 @@ mixin PtStatements on WordingBase, PtNames, PtCommon {
     if (c.isFull) {
       for (var g = 0; g < c.grids.length; g++) {
         final grid = c.grids[g];
-        final where = c.grids.length > 1 ? ' da $grade ${gridName(c, g)}' : '';
+        final where = c.grids.length > 1 ? daGrade(c, g) : '';
         final rows = grid.rows - grid.cols;
         if (rows == 1) {
           out.add('**1** linha$where fica vazia.');
@@ -583,11 +601,12 @@ mixin PtStatements on WordingBase, PtNames, PtCommon {
     return out;
   }
 
-  /// "a mesa", "o armário": object [k] with its article, its name linked
-  /// to its card (owner, 2026-12-07, problem 111: "Everywhere tappable").
-  String _theObject(CaseDef c, int k) {
+  /// "na mesa", "no armário": object [k] after "em" joined to its
+  /// article, its name linked to its card (owner, 2026-12-07, problem 111:
+  /// "Everywhere tappable").
+  String _naObject(CaseDef c, int k) {
     final n = ruleNoun(c, k);
-    return '${artigo(n)} ${objectMark(c.kinds[k], n.$1)}';
+    return '${contrair('em', artigo(n))} ${objectMark(c.kinds[k], n.$1)}';
   }
 
   /// "na cadeira", "no trenó": object [k] after "em" joined to its article.
@@ -597,22 +616,23 @@ mixin PtStatements on WordingBase, PtNames, PtCommon {
   }
 
   /// Agent draft of the owner's English of 2026-12-05 (GEN-073 as amended,
-  /// problem 102; TODO 142): "Os gatos também podem ficar sobre a mesa, a
-  /// prateleira e o armário."
+  /// problem 102; TODO 142): "Os gatos também podem ficar na mesa, na
+  /// prateleira e no armário." "em", the one word for "on" ("sobre" until
+  /// the ChatGPT review of 2026-12-07).
   @override
   String catsClimbLine(CaseDef c) {
     final line = climbLine(c);
     if (line == null) return '';
     final (form, kinds) = line;
-    // Each object named is a link to its card ([_theObject]).
+    // Each object named is a link to its card ([_naObject]).
     return switch (form) {
-      ClimbForm.every => 'Os gatos podem ficar sobre qualquer objeto.',
+      ClimbForm.every => 'Os gatos podem ficar em qualquer objeto.',
       ClimbForm.except =>
-        'Os gatos podem ficar sobre qualquer objeto, '
-            'exceto ${_theObject(c, kinds.single)}.',
+        'Os gatos podem ficar em qualquer objeto, '
+            'exceto ${_naObject(c, kinds.single)}.',
       ClimbForm.list =>
-        'Os gatos também podem ficar sobre '
-            '${joined(<String>[for (final k in kinds) _theObject(c, k)], 'e')}.',
+        'Os gatos também podem ficar '
+            '${joined(<String>[for (final k in kinds) _naObject(c, k)], 'e')}.',
     };
   }
 
@@ -636,13 +656,21 @@ mixin PtStatements on WordingBase, PtNames, PtCommon {
     ];
     final never = kinds.isEmpty ? '' : ', nunca ${kinds.join(' nem ')}';
     String say(String who, {required bool one}) {
+      final fica = one ? 'fica' : 'ficam';
       if (areas.isEmpty) {
-        return '$who nunca ${one ? 'fica' : 'ficam'} ${kinds.join(' nem ')}.';
+        return '$who nunca $fica ${kinds.join(' nem ')}.';
       }
       if (line.only) {
-        return '$who ${one ? 'fica' : 'ficam'} só ${joined(areas, 'e')}$never.';
+        return '$who $fica só ${joined(areas, 'e')}$never.';
       }
-      return '$who não ${one ? 'entra' : 'entram'} ${areas.join(' nem ')}$never.';
+      // "não entra na Cozinha e nunca fica no trenó": a verb of its own
+      // for the objects, so "nunca no trenó" does not read as how one
+      // enters the Kitchen (ChatGPT review, 2026-12-07).
+      final andNever = kinds.isEmpty
+          ? ''
+          : ' e nunca $fica ${kinds.join(' nem ')}';
+      return '$who não ${one ? 'entra' : 'entram'} '
+          '${areas.join(' nem ')}$andNever.';
     }
 
     return switch (rule.rule) {

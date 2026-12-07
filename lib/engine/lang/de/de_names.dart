@@ -837,8 +837,10 @@ const Map<String, String> deGrids = <String, String>{
   'Rear Cars': 'Hintere Wagen',
   'Upper Deck': 'Oberdeck',
   'Lower Deck': 'Unterdeck',
-  'Lakeside': 'Seeseite',
-  'Hillside': 'Hangseite',
+  // The shore and the slope themselves ("Seeseite", "Hangseite" named a
+  // side facing them; ChatGPT review and agent, 2026-12-07, second round).
+  'Lakeside': 'Seeufer',
+  'Hillside': 'Hang',
   'North Park': 'Nordpark',
   'South Park': 'Südpark',
   'Toy Floor': 'Spielzeugetage',

@@ -164,8 +164,9 @@ mixin RoHints on WordingBase, RoNames, RoCommon, RoStatements, RoStory {
       Clash.column =>
         '$there este deja pe această coloană, deci $who nu poate fi aici.',
       Clash.touch =>
+        // "cu cea a altcuiva" (ChatGPT review + agent, 2026-12-07).
         '$there este pe o căsuță vecină cu aceasta, iar nimeni nu era pe o '
-            'căsuță vecină cu altcineva.',
+            'căsuță vecină cu cea a altcuiva.',
     };
   }
 
@@ -283,7 +284,7 @@ mixin RoHints on WordingBase, RoNames, RoCommon, RoStatements, RoStory {
       return barredRule(c, c.barred[barredOfIndex(index)], mode);
     }
     if (index == noTouchRule) {
-      return 'Nimeni nu era pe o căsuță vecină cu altcineva.';
+      return 'Nimeni nu era pe o căsuță vecină cu cea a altcuiva.';
     }
     final what = c.clues[index];
     // The statement keeps its links: a hint's words open the glossary as

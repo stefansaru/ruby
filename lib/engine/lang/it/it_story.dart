@@ -78,22 +78,24 @@ mixin ItStory on WordingBase, ItNames, ItCommon {
       Mode.detective => (
         'persona',
         'persone',
-        'Ciò che è stato **perso** non ha una propria dichiarazione: cercalo '
+        // The whole "What is lost" bold, as the English (ChatGPT review,
+        // 2026-12-07, second round).
+        '**Ciò che è stato perso** non ha una propria dichiarazione: cercalo '
             "nella casella che resta. L'unica persona nella stessa zona "
             "l'ha **trovato**.",
       ),
       Mode.cat => (
         'gatto',
         'gatti',
-        'Il **topo**, o ciò che è nascosto o perso, non ha una '
-            "dichiarazione sua: cercalo nella casella che resta. L'unico "
-            "gatto che è nella stessa zona l'ha **trovato**.",
+        'Il **topo**, o ciò che è nascosto o perso, non ha una propria '
+            "dichiarazione: cercalo nella casella che resta. L'unico "
+            "gatto nella stessa zona l'ha **trovato**.",
       ),
       Mode.christmas => (
         'amico',
         'amici',
         'Ciò che è stato **perso** non ha una propria dichiarazione: cercalo '
-            "nella casella che resta. L'unico amico che è nella stessa zona "
+            "nella casella che resta. L'unico amico nella stessa zona "
             "l'ha **trovato**.",
       ),
     };
@@ -122,8 +124,10 @@ mixin ItHints on WordingBase, ItNames, ItCommon, ItStatements, ItStory {
 
   @override
   String hintTaken(CaseDef c, int person, Mode mode) =>
-      '${piece(c, person, mode, first: true)} non era in una riga o in una '
-      'colonna già occupata.';
+      // "in nessuna delle righe o colonne": "già occupate" said of both
+      // (ChatGPT review, 2026-12-07, second round).
+      '${piece(c, person, mode, first: true)} non era in nessuna delle '
+      'righe o colonne già occupate.';
 
   @override
   String hintOneLeft(CaseDef c, int person, Mode mode) =>
@@ -307,7 +311,11 @@ mixin ItHints on WordingBase, ItNames, ItCommon, ItStatements, ItStory {
     if (barredOfIndex(index) >= 0) {
       return barredRule(c, c.barred[barredOfIndex(index)], mode);
     }
-    if (index == noTouchRule) return '${noTouching(castOf(c, mode))}.';
+    // The diagonal said, as on the rule line: "adiacente" alone may be read
+    // as sharing a side (ChatGPT review, 2026-12-07, second round).
+    if (index == noTouchRule) {
+      return '${noTouching(castOf(c, mode))}, nemmeno in diagonale.';
+    }
     final what = c.clues[index];
     // The statement keeps its links, as in English (2026-12-02).
     final text = clue(c, what, mode);
@@ -421,9 +429,11 @@ mixin ItHints on WordingBase, ItNames, ItCommon, ItStatements, ItStory {
           ItCast.cats => ('alcuni gatti', 'i gatti'),
           ItCast.christmas => ('alcuni amici', 'gli amici'),
         };
-        return 'Se $some possono stare solo in tante righe o colonne quante '
-            'sono $the del gruppo, nessun altro può occupare quelle righe o '
-            'colonne.';
+        // Rows and columns told apart: one counts one or the other, never
+        // a mix (ChatGPT review, 2026-12-07, second round).
+        return 'Se $some possono stare solo in tante righe quante sono '
+            '$the del gruppo, nessun altro può stare in quelle righe. Lo '
+            'stesso vale per le colonne.';
       case Technique.whatIf:
         final dead = s.deadEnd;
         final out = s.squaresOut;
@@ -438,8 +448,8 @@ mixin ItHints on WordingBase, ItNames, ItCommon, ItStatements, ItStory {
         return '$who non può stare in una delle caselle che gli restavano, '
             'quindi quella casella è esclusa.';
       case Technique.liarSplit:
-        return 'Esattamente una dichiarazione è falsa. Prova a prendere ogni '
-            "dichiarazione, una alla volta, come l'unica bugia.";
+        return 'Esattamente una dichiarazione è falsa. Prova con una '
+            "dichiarazione alla volta: supponi che sia l'unica bugia.";
     }
   }
 

@@ -11,7 +11,9 @@ const Map<String, (String title, String text)>
 deGlossary = <String, (String, String)>{
   'area': (
     'Bereich',
-    'Ein Raum oder Teil der Karte, umgeben von dicken Wänden, mit seinem '
+    // "Raster", never "Karte" (the owner's "grid, never map"; ChatGPT
+    // review and agent, 2026-12-07, second round).
+    'Ein Raum oder Teil des Rasters, umgeben von dicken Wänden, mit seinem '
         'Namen auf einem Schild. Alle im selben Bereich teilen ihn.',
   ),
   'grid': (
@@ -37,8 +39,8 @@ deGlossary = <String, (String, String)>{
   'on': (
     'Auf',
     '**Auf** einem Gegenstand heißt: auf seinem Feld. Auf manchen '
-        'Gegenständen kann jemand sein: einem Stuhl, einem Bett, einem '
-        'Teppich. Andere, wie ein Tisch, füllen ihr Feld, und niemand kann '
+        'Gegenständen kann jemand sein, zum Beispiel auf einem Stuhl, einem '
+        'Bett oder einem Teppich. Andere, wie ein Tisch, füllen ihr Feld, und niemand kann '
         'dort sein.',
   ),
   'beside': (
@@ -50,8 +52,9 @@ deGlossary = <String, (String, String)>{
   ),
   'sides': (
     'Auf genau N Seiten',
-    'Zähle die Felder direkt darüber, darunter, links und rechts, im '
-        'selben Bereich, auf denen der Gegenstand steht. **Auf genau 2 '
+    'Schau vom Feld aus direkt nach oben, unten, links und rechts. Zähle '
+        'die Felder dort, die im selben Bereich liegen und auf denen der '
+        'Gegenstand steht. **Auf genau 2 '
         'Seiten** heißt: zwei davon, nicht mehr und nicht weniger.',
   ),
   'front': (
@@ -92,14 +95,14 @@ deGlossary = <String, (String, String)>{
   ),
   'above': (
     'Weiter oben/unten',
-    '**In einer Zeile weiter oben** heißt: irgendeine Zeile höher im '
-        'Raster, in irgendeiner Spalte. Es muss nicht die nächste Zeile '
-        'sein. **Weiter unten** geht genauso.',
+    '**In einer Zeile weiter oben** heißt: in einer beliebigen höheren '
+        'Zeile des Rasters. Die Spalte ist egal. Es muss nicht die nächste '
+        'Zeile sein. **Weiter unten** geht genauso.',
   ),
   'left': (
     'Weiter links/rechts',
-    '**In einer Spalte weiter links** heißt: irgendeine Spalte weiter '
-        'links, in irgendeiner Zeile. Es muss nicht die nächste Spalte sein. '
+    '**In einer Spalte weiter links** heißt: in einer beliebigen Spalte '
+        'weiter links. Die Zeile ist egal. Es muss nicht die nächste Spalte sein. '
         '**Weiter rechts** geht genauso.',
   ),
   'both': (
@@ -115,8 +118,8 @@ deGlossary = <String, (String, String)>{
   ),
   'diagonal': (
     'Diagonale',
-    'Auf derselben **Diagonale**: so viele Zeilen auseinander wie Spalten '
-        'auseinander.',
+    'Auf derselben **Diagonale** heißt: Zwischen den beiden Feldern ist der '
+        'Abstand in Zeilen genauso groß wie der in Spalten.',
   ),
   'steps': (
     'Schritte',
@@ -126,9 +129,10 @@ deGlossary = <String, (String, String)>{
   ),
   'samearea': (
     'Selber Bereich',
-    'Ein **Bereich** sind die Felder innerhalb seiner dicken Wände; sein '
-        'Name steht an einer Wand. Im **selben Bereich** heißt: innerhalb '
-        'derselben Wände, egal wie weit auseinander.',
+    'Zu einem **Bereich** gehören alle Felder innerhalb seiner dicken '
+        'Wände. Sein Name steht an einer Wand. Im **selben Bereich** heißt: '
+        'Beide sind innerhalb derselben Wände, egal wie weit sie voneinander '
+        'entfernt sind.',
   ),
   'alone': (
     'Allein',
@@ -141,9 +145,11 @@ deGlossary = <String, (String, String)>{
   ),
   'others': (
     'Andere im Bereich',
+    // "nach er oder sie zählen" was no German (ChatGPT review and agent,
+    // 2026-12-07, second round): the kinds counted are named.
     'Zähle alle anderen im Bereich des Sprechers. Mitgezählt wird {V} '
-        'nur, wenn die Aussage alle zählt, nie wenn sie nach er oder sie oder '
-        'nach dem Aussehen zählt. **Genau 1 anderer** heißt: einer, nicht '
+        'nur, wenn die Aussage alle zählt, nie wenn sie nur {sexes} oder nur '
+        'ein Aussehen zählt. **Genau 1 anderer** heißt: einer, nicht '
         'mehr und nicht weniger.',
   ),
   'only': (
@@ -155,12 +161,13 @@ deGlossary = <String, (String, String)>{
     'Zwei Raster',
     'Manche Fälle haben zwei Raster. Jedes hat eigene Zeilen und Spalten, '
         'und in ihm sind nie zwei {ones} in einer Zeile oder einer Spalte. '
-        'Auf **demselben Raster** heißt: Beide sind auf einem davon.',
+        'Auf **demselben Raster** heißt: Beide sind zusammen auf einem der '
+        'beiden Raster.',
   ),
   'position': (
     'Gleiche Stelle',
-    'Die **gleiche Stelle** auf einem anderen Raster: dieselbe '
-        'Spaltennummer und dieselbe Zeilennummer, auf dem anderen Raster.',
+    'Die **gleiche Stelle** auf einem anderen Raster heißt: dieselbe '
+        'Spaltennummer und dieselbe Zeilennummer.',
   ),
   'except': (
     'Alle außer',
@@ -168,17 +175,17 @@ deGlossary = <String, (String, String)>{
   ),
   'general': (
     'Aussagen über alle',
-    'Eine Aussage ohne Sprecher gilt für alle und ist immer wahr. Wenn sie '
+    'Eine Aussage ohne Sprecher handelt von allen und ist immer wahr. Wenn sie '
         'alle zählt, zählt {V} mit.',
   ),
   'notouch': (
     'Nicht benachbart',
-    'Eine Regel mancher Fälle: Niemand ist auf einem Nachbarfeld eines '
-        'anderen, **auch nicht diagonal**.',
+    'In manchen Fällen gilt: Niemand ist auf einem Nachbarfeld von jemand '
+        'anderem, **auch nicht diagonal**.',
   ),
   'liar': (
     'Eine falsche Aussage',
-    'Eine Regel mancher Fälle: Genau **eine** Aussage ist falsch, und alle '
+    'In manchen Fällen gilt: Genau **eine** Aussage ist falsch, und alle '
         'anderen sind wahr. Aussagen ohne Sprecher sind immer wahr.',
   ),
 };
@@ -186,9 +193,10 @@ deGlossary = <String, (String, String)>{
 /// "On" told of the cats (owner, 2026-12-04, "Approve all"; GEN-070).
 const String deOnCats =
     '**Auf** einem Gegenstand heißt: auf seinem Feld. Eine Katze kann auf '
-    'vielen Gegenständen sein: einem Stuhl, einem Bücherregal, einem Baum. '
-    'Ist sie **in** einem Baum, einem Karton oder einem Korb, zählt das '
-    'genauso. Andere, wie ein Kamin, füllen ihr Feld, und keine Katze kann '
+    'vielen Gegenständen sein, zum Beispiel auf einem Stuhl, einem hohen '
+    'Bücherregal oder einem Baum. Ist sie **in** einem Baum, einem Karton '
+    'oder einem Korb, zählt das ebenfalls als „auf“. Andere, wie ein Kamin, '
+    'füllen ihr Feld, und keine Katze kann '
     'dort sein. '
     'Katzen gehen nicht ins Wasser.';
 
@@ -204,6 +212,11 @@ mixin DeGlossary on WordingBase {
             Mode.detective => 'das Verlorene',
             Mode.cat => 'das Versteckte oder Verlorene',
             Mode.christmas => 'das Verlorene',
+          })
+          .replaceAll('{sexes}', switch (mode) {
+            Mode.detective => 'Männer, nur Frauen',
+            Mode.cat => 'Kater, nur Katzendamen',
+            Mode.christmas => 'Jungen, nur Mädchen',
           })
           .replaceAll('{ones}', switch (mode) {
             Mode.detective => 'Personen',
