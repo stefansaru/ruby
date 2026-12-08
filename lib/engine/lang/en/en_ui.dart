@@ -215,6 +215,11 @@ mixin EnUi on WordingBase, EnCommon {
   // water says (owner, 2026-12-05, problem 97, "Say the rule").
   @override
   String get catsWaterRule => "Cats don't go in the water.";
+
+  /// With a bathtub on the grid (owner, 2026-12-08; GEN-081).
+  @override
+  String get catsWaterBathRule =>
+      "Cats don't go in the water, not even the bathtub.";
   // The word the rule line links to the case's water (problem 111).
   @override
   String get catsWaterWord => 'water';

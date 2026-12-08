@@ -221,9 +221,10 @@ mixin ItHints on WordingBase, ItNames, ItCommon, ItStatements, ItStory {
         };
       case WrongReason.walk:
     }
-    // The English "Wrong square: the hint shows why." (owner, 2026-12-08).
-    // Agent draft (TODO 142).
-    return "$head: l'indizio mostra perché.";
+    // Just the head since the owner's ruling of 2026-12-08 (input/3): the
+    // lightbulb beside the checklist adds a statement and does not show
+    // why; "Wrong square: the hint shows why." earlier that day.
+    return '$head.';
   }
 
   @override
@@ -403,13 +404,21 @@ mixin ItHints on WordingBase, ItNames, ItCommon, ItStatements, ItStory {
               'nella **$what ${index + 1}**$where, quindi nessun altro può '
               'stare in quella $what.';
         }
+        // The English of 2026-12-08 (owner, input/4): "Wherever **Anna**
+        // goes, she shares a row or a column with ... and with .... So
+        // nobody else can be on those squares." Until then "Ogni casella
+        // che resta per **Anna** è nella stessa riga o colonna di ciascuna
+        // delle caselle ...". Agent draft (TODO 142).
         final out = s.squaresOut;
-        final list = out.map((int x) => '**${square(c, x)}**').join(' e ');
-        return 'Ogni casella che resta ${forOne(s.person)} è nella stessa '
-            'riga o colonna '
-            '${out.length == 1 ? 'della casella' : 'di ciascuna delle caselle'} '
-            '$list, '
-            'quindi nessun altro può stare '
+        final list = joined(<String>[
+          for (final x in out) 'con la casella **${square(c, x)}**',
+        ], 'e');
+        final p = s.person;
+        final where = p != null && p == c.silent
+            ? 'Ovunque si trovi ${named(p)}'
+            : 'Ovunque stia ${named(p)}';
+        return '$where, condivide una riga o una colonna $list. Quindi '
+            'nessun altro può stare '
             '${out.length == 1 ? 'lì' : 'in quelle caselle'}.';
       case Technique.subset:
         if (s.group.isNotEmpty && s.lines.isNotEmpty) {

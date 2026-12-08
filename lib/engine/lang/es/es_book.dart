@@ -88,8 +88,6 @@ mixin EsBook on WordingBase, EsNames {
     // Owner, 2026-12-08: the HTML books' page range and the links
     // between a spread's cards and its grids.
     BookLine.pagesRange => 'páginas {from}–{to}',
-    BookLine.gridsLink => 'Tableros',
-    BookLine.statementsLink => 'Declaraciones',
   };
 
   @override

@@ -85,8 +85,6 @@ mixin RoBook on WordingBase, RoNames, RoCommon {
     // Owner, 2026-12-08: the HTML books' page range and the links
     // between a spread's cards and its grids.
     BookLine.pagesRange => 'paginile {from}–{to}',
-    BookLine.gridsLink => 'Grile',
-    BookLine.statementsLink => 'Afirmații',
   };
 
   @override

@@ -83,9 +83,13 @@ mixin DeUi on WordingBase, DeCommon, DeStatements {
         'reindeer',
       ),
       ('Frosty ist nie drinnen und nie in Fahrzeugen.', 'frosty'),
+      // "der verlorene Gegenstand" (owner, 2026-12-08, taking ChatGPT's
+      // check of the rule lines: "das Verlorene" is abstract for a
+      // children's rule card); "wie das Verlorene hat es gefunden" until
+      // then.
       (
-        'Die einzige Figur im selben Bereich wie das Verlorene hat es '
-            'gefunden.',
+        'Die einzige Figur im selben Bereich wie der verlorene Gegenstand '
+            'hat ihn gefunden.',
         'thing',
       ),
       // The English "Each case may add its own rule, shown under the grid."
@@ -210,6 +214,12 @@ mixin DeUi on WordingBase, DeCommon, DeStatements {
   String get noticeNoCat => 'Dort kann keine Katze hin.';
   @override
   String get catsWaterRule => 'Katzen gehen nicht ins Wasser.';
+
+  /// With a bathtub on the grid (owner, 2026-12-08; GEN-081).
+  // Agent draft (TODO 142).
+  @override
+  String get catsWaterBathRule =>
+      'Katzen gehen nicht ins Wasser, nicht einmal in die Badewanne.';
   @override
   String get catsWaterWord => 'Wasser';
   @override

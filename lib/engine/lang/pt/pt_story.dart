@@ -279,10 +279,10 @@ mixin PtHints on WordingBase, PtNames, PtCommon, PtStatements, PtStory {
         };
       case WrongReason.walk:
     }
-    // The English "Wrong square: the hint shows why." (owner, 2026-12-08):
-    // "a dica" in Brazil, "a pista" in Portugal ([hintButton]). Agent
-    // draft (TODO 142).
-    return '$head: a ${hintButton.toLowerCase()} mostra $porQue.';
+    // Just the head since the owner's ruling of 2026-12-08 (input/3): the
+    // lightbulb beside the checklist adds a statement and does not show
+    // why; "Wrong square: the hint shows why." earlier that day.
+    return '$head.';
   }
 
   @override
@@ -331,9 +331,6 @@ mixin PtHints on WordingBase, PtNames, PtCommon, PtStatements, PtStory {
   /// permission, 2026-12-08, a tester's question: every other hint says
   /// "por isso"). "então" in Brazil from 2026-12-06 until then.
   String get entao => 'por isso';
-
-  /// "por quê" in Brazil, "porquê" in Portugal (pt_pt.dart).
-  String get porQue => 'por quê';
 
   /// "O quadrado **coluna 5, linha 2** tem a cadeira: estar **nela** não
   /// é estar **ao lado**." (GEN-068, 2026-12-04; agent draft.) "nela",
@@ -460,15 +457,25 @@ mixin PtHints on WordingBase, PtNames, PtCommon, PtStatements, PtStory {
               '**$what ${index + 1}**$where, por isso mais ninguém pode '
               'estar nessa $what.';
         }
+        // The English of 2026-12-08 (owner, input/4): "Wherever **Anna**
+        // goes, she shares a row or a column with ... and with .... So
+        // nobody else can be on those squares." Until then "Todos os
+        // quadrados que sobram para **Anna** ficam na mesma linha ou coluna
+        // que os quadrados ...". Agent draft (TODO 142).
         final out = s.squaresOut;
-        final list = out.map((int x) => '**${square(c, x)}**').join(' e ');
-        return 'Todos os quadrados que sobram ${para(s.person)} ficam na '
-            'mesma linha ou coluna que '
-            '${out.length == 1 ? 'o quadrado' : 'os quadrados'} $list, por '
-            'isso mais ninguém pode estar '
+        final list = joined(<String>[
+          for (final x in out) 'que o quadrado **${square(c, x)}**',
+        ], 'e');
+        final p = s.person;
+        final many =
+            p != null && p == c.silent && isPlural(findNoun(findOf(c, mode)));
+        final who = p == null ? 'alguém' : quem(c, p, mode);
+        return 'Onde quer que $who ${many ? 'estejam' : 'esteja'}, '
+            '${many ? 'ficam' : 'fica'} na mesma linha ou na mesma coluna '
+            '$list. Por isso mais ninguém pode estar '
             // Portugal "nesse quadrado", as its other hints (ChatGPT
             // review, 2026-12-07: "lá" could be the row or the column).
-            '${out.length == 1 ? la : 'neles'}.';
+            '${out.length == 1 ? la : 'nesses quadrados'}.';
       case Technique.subset:
         // The group named and its lines listed (2026-12-02, TODO 186).
         if (s.group.isNotEmpty && s.lines.isNotEmpty) {

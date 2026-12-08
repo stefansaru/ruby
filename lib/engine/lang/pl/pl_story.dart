@@ -259,9 +259,10 @@ mixin PlHints on WordingBase, PlNames, PlStatements, PlStory {
         };
       case WrongReason.walk:
     }
-    // The English "Wrong square: the hint shows why." (owner, 2026-12-08).
-    // Agent draft (TODO 142).
-    return '$head: podpowiedź pokazuje, dlaczego.';
+    // Just the head since the owner's ruling of 2026-12-08 (input/3): the
+    // lightbulb beside the checklist adds a statement and does not show
+    // why; "Wrong square: the hint shows why." earlier that day.
+    return '$head.';
   }
 
   @override
@@ -426,12 +427,28 @@ mixin PlHints on WordingBase, PlNames, PlStatements, PlStory {
               '**$inIt ${index + 1}**$where, więc nikt inny nie może być '
               '$inThat.';
         }
+        // The English of 2026-12-08 (owner, input/4): "Wherever **Anna**
+        // goes, she shares a row or a column with ... and with .... So
+        // nobody else can be on those squares." Until then "Każde pole,
+        // które zostało dla **Anny**, jest w tym samym rzędzie lub w tej
+        // samej kolumnie co pola ...". Agent draft (TODO 142).
         final out = s.squaresOut;
-        final list = out.map((int x) => '**${square(c, x)}**').join(' i ');
-        return 'Każde pole, które zostało dla $whom, jest w tym samym '
-            'rzędzie lub w tej samej kolumnie co '
-            '${out.length == 1 ? 'pole' : 'pola'} $list, więc nikt inny '
-            'nie może ${out.length == 1 ? 'tam być' : 'być na tych polach'}.';
+        final list = joined(<String>[
+          for (final x in out) 'co pole **${square(c, x)}**',
+        ], 'i');
+        final many =
+            p != null &&
+            switch (pieceGender(c, p, mode)) {
+              G.pv || G.pn => true,
+              _ => false,
+            };
+        final who = p == null ? 'ktoś' : piece(c, p, mode);
+        final (be, found) = many
+            ? ('będą', 'znajdą się')
+            : ('będzie', 'znajdzie się');
+        return 'Gdziekolwiek $be $who, $found w tym samym rzędzie lub w tej '
+            'samej kolumnie $list. Więc nikt inny nie może '
+            '${out.length == 1 ? 'tam być' : 'być na tych polach'}.';
       case Technique.subset:
         // The group named and its lines listed (2026-12-02, TODO 186).
         if (s.group.isNotEmpty && s.lines.isNotEmpty) {

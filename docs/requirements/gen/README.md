@@ -97,3 +97,4 @@ Conventions:
 | [GEN-078](GEN-078.md) | A person is in a vehicle and a cat on it; the card of an object speaks of the mode in play |
 | [GEN-079](GEN-079.md) | A corner bench has one back against its area's edge |
 | [GEN-080](GEN-080.md) | A window seat has its window on an outer wall |
+| [GEN-081](GEN-081.md) | In Cats mode no cat and no find stands on anything holding water |

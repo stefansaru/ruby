@@ -4,7 +4,8 @@ look at: a PNG of each page and a contact sheet of the pages as spreads.
 
 The check measures the PDF itself with PyMuPDF: every page has the target's
 size; nothing (text, picture, drawing) lies outside the margins of its side,
-the running head and the page number included; every face is embedded and
+the page number included, only the band at the top of a page reaching up
+into the top margin to its own limit; every face is embedded and
 is one of the game's four; every grid to solve on has squares of at least
 the given millimetres.
 """
@@ -71,8 +72,12 @@ def check_pdf(pdf, pages, geometry, least):
         x0, y0, x1, y1 = text_area(geometry, n)
         outside = []
 
-        def out(box, what, slack=SLACK):
-            if (box[0] < x0 - slack or box[1] < y0 - slack
+        # A picture or drawing may reach up into the top margin to the
+        # band's edge (since 2026-12-08: the place's strip over every page).
+        band = geometry.get('banner_top', geometry['margins']['top']) / PT
+
+        def out(box, what, slack=SLACK, top=None):
+            if (box[0] < x0 - slack or box[1] < (y0 if top is None else top) - slack
                     or box[2] > x1 + slack or box[3] > y1 + slack):
                 outside.append('%s at %.1f,%.1f-%.1f,%.1f mm' % (
                     what, box[0] * PT, box[1] * PT, box[2] * PT, box[3] * PT))
@@ -84,14 +89,14 @@ def check_pdf(pdf, pages, geometry, least):
                         out(span['bbox'], repr(span['text'][:20]), TEXT_SLACK)
         grids = []
         for info in page.get_image_info():
-            out(info['bbox'], 'a picture')
+            out(info['bbox'], 'a picture', top=band)
             if info['width'] in geometry['grid_px']:
                 grids.append(info['bbox'])
         for drawing in page.get_drawings():
             fill = drawing.get('fill')
             if fill and all(c > 0.99 for c in fill) and not drawing.get('color'):
                 continue  # the white of the page
-            out(drawing['rect'], 'a drawing')
+            out(drawing['rect'], 'a drawing', top=band)
         if outside:
             problems.append('page %d: %d things outside the margins, first %s'
                             % (n, len(outside), outside[0]))

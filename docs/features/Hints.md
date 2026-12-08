@@ -370,7 +370,10 @@ See [Tutorial.md](Tutorial.md).
   ([APP-GAM-015](../requirements/app_requirements/gam/APP-GAM-015.md)); the
   card of somebody on a wrong square says, in one line, "Wrong square: " and the
   first reason the hint gives ("Wrong square: Beth shares row 2 with Anna.";
-  owner, 2026-12-02; until then "Incorrectly placed.")
+  owner, 2026-12-02; until then "Incorrectly placed."); with no plain reason (a
+  square only a hint's walk rules out) just "Wrong square." (owner, 2026-12-08,
+  input/3: the lightbulb beside the checklist adds a statement and does not show
+  why; "Wrong square: the hint shows why." earlier that day)
 - **Statements show a tick or a cross** as people are placed: a tick when the
   placements fit the statement, a cross when they contradict it, an empty ring
   until then. A statement about everybody else ("the only one beside a chair",

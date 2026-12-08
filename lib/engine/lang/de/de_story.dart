@@ -205,9 +205,10 @@ mixin DeHints on WordingBase, DeCommon, DeStatements, DeStory {
         };
       case WrongReason.walk:
     }
-    // The English "Wrong square: the hint shows why." (owner, 2026-12-08).
-    // Agent draft (TODO 142).
-    return '$head: Der Tipp zeigt, warum.';
+    // Just the head since the owner's ruling of 2026-12-08 (input/3): the
+    // lightbulb beside the checklist adds a statement and does not show
+    // why; "Wrong square: the hint shows why." earlier that day.
+    return '$head.';
   }
 
   @override
@@ -394,15 +395,34 @@ mixin DeHints on WordingBase, DeCommon, DeStatements, DeStory {
           return '$left liegt in **$what ${index + 1}**${ofGrid(grid)}, also '
               'kann niemand sonst in dieser $what sein.';
         }
+        // The English of 2026-12-08 (owner, input/4): "Wherever **Anna**
+        // goes, she shares a row or a column with ... and with .... So
+        // nobody else can be on those squares." Until then "Jedes Feld, das
+        // für **Anna** übrig ist, teilt mit jedem der Felder ...". Agent
+        // draft (TODO 142).
         final out = s.squaresOut;
         final list = joined(<String>[
-          for (final x in out) '**${square(c, x)}**',
+          for (final x in out) 'mit dem Feld **${square(c, x)}**',
         ], 'und');
-        // Each square shares a row or a column with it, not one line with
-        // all (ChatGPT review and agent, 2026-12-07).
-        return '$left teilt mit ${out.length == 1 ? 'dem Feld' : 'jedem der Felder'} '
-            '$list eine Zeile oder eine Spalte, also kann niemand sonst '
-            '${out.length == 1 ? 'dort' : 'auf diesen Feldern'} sein.';
+        final p = s.person;
+        final String lead;
+        if (p == null) {
+          lead = 'Wo auch immer jemand steht, teilt er';
+        } else {
+          final g = pieceGender(c, p, mode);
+          final er = switch (g) {
+            'm' => 'er',
+            'n' => 'es',
+            _ => 'sie',
+          };
+          final verb = g == 'p' ? 'teilen' : 'teilt';
+          // A thing "ist", not "liegt" (ChatGPT's check, 2026-12-08: "liegt"
+          // says the mouse lies down).
+          final stands = isThing(c, p) ? (g == 'p' ? 'sind' : 'ist') : 'steht';
+          lead = 'Wo auch immer ${piece(c, p, mode)} $stands, $verb $er';
+        }
+        return '$lead $list eine Zeile oder eine Spalte. Also kann niemand '
+            'sonst ${out.length == 1 ? 'dort' : 'auf diesen Feldern'} sein.';
       case Technique.subset:
         if (s.group.isNotEmpty && s.lines.isNotEmpty) {
           final who = joined(<String>[

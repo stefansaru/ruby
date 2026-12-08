@@ -131,7 +131,8 @@ void main() {
   });
 
   group('GEN-002 problem 118: one can be in the bathtub', () {
-    test('GEN-002 GEN-070 the bathtub holds a person, a character and a cat', () {
+    test('GEN-002 GEN-081 the bathtub holds a person and a character, never '
+        'a cat (owner, 2026-12-08)', () {
       final kinds = <KindSpec>[
         for (final s in <SettingDef>[
           ...settings,
@@ -145,12 +146,12 @@ void main() {
       for (final k in kinds) {
         expect(k.sit, isTrue);
       }
-      expect(catCanBeOn['bathtub'], isTrue);
-      // The packs: every case with a bathtub has it as a seat.
+      expect(catCanBeOn['bathtub'], isFalse);
+      // The packs: every case of people or characters with a bathtub has it
+      // as a seat; every Cats case blocks it.
       var seen = 0;
       for (final text in <String>[
         ...christmasPackCases,
-        ...catPackCases,
         for (final tier in casePacks.values) ...tier,
       ]) {
         if (!text.contains(' bathtub\n')) continue;
@@ -159,6 +160,13 @@ void main() {
         expect(text, isNot(contains(' block bathtub')));
       }
       expect(seen, greaterThan(0));
+      var cats = 0;
+      for (final text in catPackCases) {
+        if (!text.contains(' bathtub\n')) continue;
+        cats++;
+        expect(text, contains(' block bathtub\n'));
+      }
+      expect(cats, greaterThan(0));
     });
 
     test('GEN-078 the statement and the card say "in the bathtub" in every '

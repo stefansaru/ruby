@@ -18,8 +18,10 @@ plGlossary = <String, (String, String)>{
   'area': (
     'Obszar',
     // The last sentence dropped, as the English (owner, 2026-12-08).
-    'Obszar to pokój albo inna część planszy. Otaczają go grube ściany, a '
-        'jego nazwa jest na tabliczce.',
+    // "Obszar to część planszy" as the English of 2026-12-08 (owner,
+    // input/6); "Obszar to pokój albo inna część planszy" until then.
+    'Obszar to część planszy. Otaczają go grube ściany, a jego nazwa jest '
+        'na tabliczce.',
   ),
   'grid': (
     'Plansza',

@@ -27,7 +27,11 @@ const Set<String> vehicleKinds = <String>{
 /// bath."; ruled "Everyone, every mode"). Its card says "People can be in
 /// it." (`ObjectUse.getIn`); each language says "in the bathtub" with its
 /// own word (its list of the objects one is in, `enInKinds` and the like).
-const Set<String> inObjectKinds = <String>{'bathtub'};
+const Set<String> inObjectKinds = <String>{bathKind};
+
+/// The bathtub: in a Cats case it holds water and no cat (GEN-081), and
+/// the water line names it (`catsWaterBathRule`, owner, 2026-12-08).
+const String bathKind = 'bathtub';
 
 /// True when object [kind] of case [c] is a vehicle ([vehicleKinds]).
 bool isVehicle(CaseDef c, int kind) =>

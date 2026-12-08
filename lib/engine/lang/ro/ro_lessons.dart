@@ -64,7 +64,7 @@ const Map<String, String> roLessons = <String, String>{
   'Place {C}':
       'Pune{C:lpe}',
   '{C} was in the Hall, in column 3. The Hall has one square in column 3.':
-      '{C} era în hol, pe coloana 3. Holul are o singură căsuță pe coloana 3.',
+      '{C} era pe hol, pe coloana 3. Holul are o singură căsuță pe coloana 3.',
   'Nobody says where {V} was. Place everyone else first: {V} takes the square that is left.':
       // owner, 2026-12-06 (review walkthrough).
       'Nimeni nu spune unde era {V}. Pune-i mai întâi pe toți ceilalți. Pe căsuța rămasă se pune {V}.',
@@ -432,7 +432,7 @@ const Map<String, String> roLessons = <String, String>{
       // owner, 2026-12-06 (review walkthrough); the statement's two
       // sentences (owner, 2026-12-08, the en-US book review; "Dacă numărăm
       // și {V}, în grădină erau mai mulți decât în hol." until then).
-      'Numără {ones:le} și {V}. În grădină, totalul era **mai mare** decât în hol. În hol nu mai poate fi nimeni, deci cineva era în grădină. {TheV} este cu {D}, așa că în grădină era {A}.',
+      'Numără {ones:le} și {V}. În grădină, totalul era **mai mare** decât pe hol. Pe hol nu mai poate fi nimeni, deci cineva era în grădină. {TheV} este cu {D}, așa că în grădină era {A}.',
   'In the Garden, columns 1, 3 and 4 are taken.':
       'În grădină, coloanele 1, 3 și 4 sunt ocupate.',
   'Row 4 and column 5 are left.':
@@ -518,7 +518,7 @@ const Map<String, String> roLessons = <String, String>{
   'Another area':
       'Altă zonă',
   'Upstairs has two [[area|areas]]. {D} was in the Bedroom, so only {E} was with {V} in the Hall.':
-      'Etajul are două [[area|zone]]. {D} era în dormitor, deci doar {E} era cu {V} în hol.',
+      'Etajul are două [[area|zone]]. {D} era în dormitor, deci doar {E} era cu {V} pe hol.',
   // ---- lesson-11 ----
   'Looking and Steps':
       'Privirea și pașii',

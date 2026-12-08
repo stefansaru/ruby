@@ -202,9 +202,10 @@ mixin EnHints on WordingBase, EnCommon, EnStatements, EnStory {
         };
       case WrongReason.walk:
     }
-    // A reason that is a chain points to the hint (owner, 2026-12-08, the
-    // walkthrough of the open decisions; "Wrong square." until then).
-    return '$head: the hint shows why.';
+    // Just the head since the owner's ruling of 2026-12-08 (input/3): the
+    // lightbulb beside the checklist adds a statement and does not show
+    // why; "Wrong square: the hint shows why." earlier that day.
+    return '$head.';
   }
 
   @override
@@ -332,10 +333,24 @@ mixin EnHints on WordingBase, EnCommon, EnStatements, EnStory {
               '**$what ${index + 1}**$where, so nobody else can be in that '
               '$what.';
         }
+        // The owner's sentence (2026-12-08, input/4): "Wherever **Anna**
+        // goes, she shares a row or a column with **column 5, row 5** and
+        // with **column 3, row 6**. So nobody else can be on those
+        // squares." Until then "Every square left for **Anna** is in the
+        // same row or column as ..., so nobody else can be on those
+        // squares." The find is a thing: "Wherever the **ruby** is, it".
         final out = s.squaresOut;
-        final list = out.map((int x) => '**${square(c, x)}**').join(' and ');
-        return 'Every square left for ${named(s.person)} is in the same row '
-            'or column as $list, so nobody else can be '
+        final list = joined(<String>[
+          for (final x in out) 'with **${square(c, x)}**',
+        ], 'and');
+        final p = s.person;
+        final lead = p == null
+            ? 'Wherever someone goes, they share'
+            : c.people[p].isSilent
+            ? 'Wherever ${piece(c, p, mode)} is, it shares'
+            : 'Wherever ${piece(c, p, mode)} goes, '
+                  '${c.people[p].gender == Gender.male ? 'he' : 'she'} shares';
+        return '$lead a row or a column $list. So nobody else can be '
             '${out.length == 1 ? 'there' : 'on those squares'}.';
       case Technique.subset:
         // The group named and its lines listed (2026-12-02, TODO 186).

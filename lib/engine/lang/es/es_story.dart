@@ -229,9 +229,10 @@ mixin EsHints on WordingBase, EsNames, EsCommon, EsStatements, EsStory {
         };
       case WrongReason.walk:
     }
-    // The English "Wrong square: the hint shows why." (owner, 2026-12-08).
-    // Agent draft (TODO 142).
-    return '$head: la pista muestra por qué.';
+    // Just the head since the owner's ruling of 2026-12-08 (input/3): the
+    // lightbulb beside the checklist adds a statement and does not show
+    // why; "Wrong square: the hint shows why." earlier that day.
+    return '$head.';
   }
 
   @override
@@ -412,13 +413,25 @@ mixin EsHints on WordingBase, EsNames, EsCommon, EsStatements, EsStory {
               'están en la **$what ${index + 1}**$where, así que nadie más '
               'puede estar en esa $what.';
         }
+        // The English of 2026-12-08 (owner, input/4): "Wherever **Anna**
+        // goes, she shares a row or a column with ... and with .... So
+        // nobody else can be on those squares." Until then "Todas las
+        // casillas que quedan para **Anna** están en la misma fila o
+        // columna que las casillas ...". Agent draft (TODO 142).
         final out = s.squaresOut;
-        final list = out.map((int x) => '**${square(c, x)}**').join(' y ');
-        return 'Todas las casillas que quedan para ${named(s.person)} '
-            'están en la misma fila o columna que '
-            '${out.length == 1 ? 'la casilla' : 'las casillas'} $list, así '
-            'que nadie más puede estar '
-            '${out.length == 1 ? 'ahí' : 'en esas casillas'}.';
+        final list = joined(<String>[
+          for (final x in out) 'con la casilla **${square(c, x)}**',
+        ], 'y');
+        final p = s.person;
+        final many =
+            p != null &&
+            p == c.silent &&
+            findWords(findOf(c, mode)).noun.plural;
+        final lead = many
+            ? 'Estén donde estén ${named(p)}, comparten'
+            : 'Esté donde esté ${named(p)}, comparte';
+        return '$lead una fila o una columna $list. Así que nadie más puede '
+            'estar ${out.length == 1 ? 'ahí' : 'en esas casillas'}.';
       case Technique.subset:
         // The group named and its lines listed (2026-12-02, TODO 186).
         if (s.group.isNotEmpty && s.lines.isNotEmpty) {

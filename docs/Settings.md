@@ -223,10 +223,12 @@ places below lists at least three:
 
 **The bathtub holds a piece (2026-12-07).** Owner, problem 118: "Why can nobody be in the
 bathtub? People should be able to be in the bath."; ruled "Everyone, every mode". The
-bathtub is `sit` in the Detective and Christmas places and a seat in the cat table, and the
+bathtub is `sit` in the Detective and Christmas places, and the
 sentences say one is IN it (GEN-002, GEN-078); at Christmas the reindeer rule keeps the
 reindeer off it, as off any seat (GEN-071). It blocked until then. *Why:* a bath is a place
-one gets into. Every pack and book was made again the same day.
+one gets into. Every pack and book was made again the same day. It was a seat in the cat
+table too until 2026-12-08, when the owner ruled that cats never stand on anything holding
+water (GEN-081, below).
 
 Drawn since, on 2026-12-02: the kitchen worktop, the service counter, the cargo pallet, the
 work table, the rock pool and the beach grass (block, 2 in a line); the haystack (a person
@@ -1439,7 +1441,7 @@ by `check_minimums.py`), approved as recommended (X1 to X6, C1 to C6, A1). GEN-0
 - **What a cat can be on is the cat table** (GEN-070; owner, 2026-12-04: "Cats can
   occupy very many objects e.g. tree, cat tree, bookcase maybe, etc.. but not
   swimmingpool or bathtub"; the table of `output/cat_rules/proposal_2026-12-04.md`,
-  approved "As proposed"; the bathtub a cat seat since 2026-12-07, below). `catCanBeOn` in cats.dart has a row for every kind of every
+  approved "As proposed"; the bathtub a cat seat from 2026-12-07 to 2026-12-08, below). `catCanBeOn` in cats.dart has a row for every kind of every
   Cats place (a test holds it to that): 50 a cat can be on (every seat people have but
   the bus; trees, apple trees, bookcases, bookshelves, wardrobes, the piano, fences,
   crates, barrels, trunks, log piles, rocks, dunes, surfboards, cargo pallets, boxes,
@@ -1463,8 +1465,16 @@ by `check_minimums.py`), approved as recommended (X1 to X6, C1 to C6, A1). GEN-0
   stand on statues? I think they should be able to stand on statues"): `catCanBeOn` says
   `true` for it, a Cats case writes it `sit` (not a furniture top: it is no `climb`
   kind); people stay off it in every mode (`KindSpec.sit` false). With the bathtub of the
-  same day the cat table holds 78 a cat can be on. *Why:* a cat on a statue's plinth is a
+  same day the cat table held 78 a cat can be on. *Why:* a cat on a statue's plinth is a
   picture everyone knows. Regenerated: 29 Cats cases changed.
+- **Nothing holding water holds a cat** since 2026-12-08 (GEN-081; owner, of a Cats case
+  whose line said "Cats can sit on every object." with a bathtub in the room: "anything
+  holding water, not only the bathtub"). `waterKinds` in cats.dart: the bathtub, the
+  fountain, the rock pool, the trough, the well and the ice hole (the last two in no Cats
+  place). The cat table says `false` for each (77 a cat can be on), and `catSits` refuses
+  a row that opens one. The washer, vanity unit and washstand (furniture tops) and the
+  barrel (a seat on its lid) are not counted (an agent's reading, open for the owner).
+  *Why:* a cat keeps out of water.
 
 ## The places that wait for their drawings (2026-11-27)
 

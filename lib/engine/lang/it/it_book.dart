@@ -88,8 +88,6 @@ mixin ItBook on WordingBase, ItNames {
     // Owner, 2026-12-08: the HTML books' page range and the links
     // between a spread's cards and its grids.
     BookLine.pagesRange => 'pagine {from}–{to}',
-    BookLine.gridsLink => 'Griglie',
-    BookLine.statementsLink => 'Dichiarazioni',
   };
 
   @override

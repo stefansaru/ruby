@@ -38,6 +38,11 @@ const List<String> _picked = <String>[
   'christmas-tutorial-005',
   'christmas-hard-052',
   'huge-001',
+  // 2026-12-08 ("prefer empty squares"): the owner's input/5 (a 6 by 6 park
+  // of Cats, "Loc de joacă" squeezed into one square), two of 9 by 9.
+  'cat-normal-003',
+  'expert-035',
+  'cat-expert-036',
 ];
 
 void main() {
@@ -63,7 +68,16 @@ void main() {
       }
     }
 
-    for (final language in <Language>[Language.ro, Language.enGb]) {
+    // RUBY_SHOTS_LANGS: language names, comma-separated (since 2026-12-08;
+    // ro and en-GB when not set).
+    final langs = Platform.environment['RUBY_SHOTS_LANGS'];
+    final languages = langs == null
+        ? <Language>[Language.ro, Language.enGb]
+        : <Language>[
+            for (final n in langs.split(','))
+              Language.values.firstWhere((Language l) => l.name == n),
+          ];
+    for (final language in languages) {
       setLanguage(language);
       for (final MapEntry(key: id, value: (text, mode)) in texts.entries) {
         final c = parseCase(text);

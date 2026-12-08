@@ -186,8 +186,9 @@ victim V Vera f
             removed: <(int, int)>[(0, c.cells[5].index)],
           ),
         ),
-        'Every square left for **Cora** is in the same row or column as '
-        '**column ${c.cells[5].col + 1}, row ${c.cells[5].row + 1}**, so '
+        // The owner's sentence (2026-12-08, input/4).
+        'Wherever **Cora** goes, she shares a row or a column with '
+        '**column ${c.cells[5].col + 1}, row ${c.cells[5].row + 1}**. So '
         'nobody else can be there.',
       );
       expect(say(LogicStep(Technique.subset)), contains('rows or columns'));

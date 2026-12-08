@@ -524,6 +524,7 @@ Map<String, String Function(Wording)> get screenWords =>
       'noticeBlocked': (Wording w) => w.noticeBlocked,
       'noticeNoCat': (Wording w) => w.noticeNoCat,
       'catsWaterRule': (Wording w) => w.catsWaterRule,
+      'catsWaterBathRule': (Wording w) => w.catsWaterBathRule,
       'noticeMisfit': (Wording w) => w.noticeMisfit,
       'noticeSolved': (Wording w) => w.noticeSolved,
       'noticeNoRandomCase': (Wording w) => w.noticeNoRandomCase,

@@ -597,7 +597,8 @@ mixin PlStatements on WordingBase, PlNames {
       final climb = catsClimbLine(c);
       if (climb.isNotEmpty) out.add(climb);
     }
-    if (mode == Mode.cat && c.areas.any((AreaDef a) => a.closed)) {
+    // Also with a bathtub on the grid, with the bath (GEN-081, 2026-12-08).
+    if (mode == Mode.cat && catsWaterSaid(c)) {
       out.add(catsWaterLine(c));
     }
     // Who is kept out of which areas (GEN-071; owner, 2026-12-05), named

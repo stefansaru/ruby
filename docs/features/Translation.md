@@ -506,9 +506,11 @@ grammar (`output/translation/ai/characters_chatgpt.md`).
 
 ### Three book words of the HTML books (owner, 2026-12-08)
 
-`BookLine.pagesRange` ("pages {from}–{to}", the renderer fills the numbers),
-`BookLine.gridsLink` ("Grids", printed "Grids → 95") and `BookLine.statementsLink`
-("Statements", printed "← Statements 94"), in every language with the game's own words for
+`BookLine.pagesRange` ("pages {from}–{to}", the renderer fills the numbers), in every
+language. Until the owner's ruling of the same night (no page arrows between the pages of a
+spread) also `BookLine.gridsLink` ("Grids", printed "Grids → 95") and
+`BookLine.statementsLink` ("Statements", printed "← Statements 94"), removed since; they
+were said with the game's own words for
 the grid and the statements (de Seiten / Raster / Aussagen, fr pages / Grilles /
 Déclarations, it pagine / Griglie / Dichiarazioni, es páginas / Tableros / Declaraciones,
 pt páginas / Grades (pt-PT Grelhas) / Afirmações, ro paginile / Grile / Afirmații, pl
@@ -1244,7 +1246,8 @@ that no longer fits or reads twice takes another area's name in the regeneration
    pe", fr "doit être sur", de "muss auf dem Feld ... sein", it "deve essere nella", es
    "tiene que estar en", pl "musi być" / "muszą być", pt "deve estar na".
 2. A wrong square whose reason is a chain (`WrongReason.walk`): "Wrong square: the hint
-   shows why." ("Wrong square." until then). *Why:* the bare line told the player
+   shows why." ("Wrong square." until then; back to "Wrong square." in every language the
+   same evening, owner, input/3, below). *Why:* the bare line told the player
    nothing to do. ro "indiciul arată de ce", fr "l'indice montre pourquoi", de "Der Tipp
    zeigt, warum", it "l'indizio mostra perché", es "la pista muestra por qué", pl
    "podpowiedź pokazuje, dlaczego", Brazil "a dica mostra por quê", Portugal "a pista
@@ -1508,3 +1511,69 @@ count; the hint that quotes the no-touching rule says the same line in each.
 (Detective `easy` 1 and `huge` 1, Christmas a handful, all train titles), because a title
 is measured in every language (42 characters, read once, GEN-033) and "in First Class" is
 shorter than "in the First Class".
+
+## The owner's rulings on the phone screenshots of 2026-12-08 (input/1 to 6)
+
+Every language, the same evening; the lines as each language says them are in
+`output/translation/new_lines_20261208.md`, ChatGPT's check of them (one request, ChatGPT
+only) in `output/translation/ai/new_lines_20261208_chatgpt.md`: every language OK but
+German, whose two notes were applied (a thing "ist", not "liegt", in the crossing step;
+the area's text in two sentences). Agent drafts outside English and Romanian (TODO 142).
+
+1. **"Wrong square."** for a square only a hint's walk rules out, in every language: ro
+   «Căsuță greșită.», fr « Mauvaise case. », de "Falsches Feld.", it "Casella sbagliata.",
+   es "Casilla equivocada.", pl "Złe pole.", pt "Quadrado errado.". *Why:* the lightbulb
+   beside the checklist adds a statement; it does not show why (input/3). The direct
+   reasons stay.
+2. **The crossing step** (`Technique.intersection` with the squares named): "Wherever
+   **Anna** goes, she shares a row or a column with **column 5, row 5** and with **column
+   3, row 6**. So nobody else can be on those squares." ("…with **column 5, row 5**. So
+   nobody else can be there."; "he" for a man or a tom cat; the find "Wherever the
+   **ruby** is, it shares…"). Romanian, the owner's: «Oriunde ar sta **Anna**, ar fi pe
+   același rând sau pe aceeași coloană cu **coloana 5, rândul 5** și cu **coloana 3,
+   rândul 6**. Deci nimeni altcineva nu poate sta acolo.» (the find «Oriunde s-ar afla
+   **rubinul**, …», agent). fr « Où que se trouve **Anna**, elle partage une ligne ou une
+   colonne avec la case … et avec la case …. Personne d'autre ne peut donc être sur ces
+   deux cases. »; de "Wo auch immer **Anna** steht, teilt sie mit dem Feld … und mit dem
+   Feld … eine Zeile oder eine Spalte. Also kann niemand sonst auf diesen Feldern sein."
+   (a thing "ist"); it "Ovunque stia **Anna**, condivide una riga o una colonna con la
+   casella … e con la casella …. Quindi nessun altro può stare in quelle caselle."; es
+   "Esté donde esté **Anna**, comparte una fila o una columna con la casilla … y con la
+   casilla …. Así que nadie más puede estar en esas casillas."; pl "Gdziekolwiek będzie
+   **Anna**, znajdzie się w tym samym rzędzie lub w tej samej kolumnie co pole … i co pole
+   …. Więc nikt inny nie może być na tych polach."; pt "Onde quer que **Anna** esteja, fica
+   na mesma linha ou na mesma coluna que o quadrado … e que o quadrado …. Por isso mais
+   ninguém pode estar nesses quadrados." The line variant ("Every square left for **X** is
+   in **row N**, so nobody else can be in that row.") is kept. *Why:* input/4, the old
+   sentence read heavily.
+3. **The card of an area**: headed "Area: House" (`areaCardTitle`: ro «Zonă: Casă», fr
+   « Zone : Maison », de "Bereich: Haus", it and es "Zona: Casa", pl "Obszar: Dom", pt
+   "Área: Casa"); the glossary's text of "area" begins with a definition: "An area is a part
+   of the grid, inside thick walls, with its name on a tag." ro «O zonă este o parte a
+   grilei, mărginită de pereți groși. …», fr « Une zone est une partie de la grille,
+   entourée de murs épais, avec son nom sur une étiquette. », de "Ein Bereich ist ein von
+   dicken Wänden umgebener Teil des Rasters. Sein Name steht auf einem Schild.", it "Una
+   zona è una parte della griglia delimitata da muri spessi. …", es "Una zona es una parte
+   del tablero delimitada por paredes gruesas. …", pl "Obszar to część planszy. …", pt-PT
+   "Uma área é uma parte da grelha, …" (Brazil said it already). The rest of each text is
+   kept. *Why:* input/6.
+4. **The find's rule line**: German Christmas "Die einzige Figur im selben Bereich wie der
+   verlorene Gegenstand hat ihn gefunden."; Portuguese the plain verb in all three modes,
+   Brazil "… o achou.", Portugal "… encontrou-o." (`fezIsso`). The owner took ChatGPT's
+   recommendations of `output/translation/ai/rule_lines_chatgpt.md`; Italian and the two
+   Romanian lines kept.
+5. **Romanian prepositions of the areas**: "pe hol" for the Hall and the Lobby (owner,
+   input/2: «Adam a găsit șoricelul în hol.»), also in three lesson lines. ChatGPT checked
+   every area's preposition (`output/translation/ai/ro_area_prepositions_chatgpt.md`);
+   applied where it and the agent agreed: the Toy Bench «în atelierul de jucării» («în
+   atelier de jucării»), the Crowd Field «printre cei din public» («în public», which reads
+   as "publicly"). The Food Court «la gustări» became «în zona de gustări» (owner, the same night,
+   choosing ChatGPT's proposal).
+6. **The water line with the bath** (owner, 2026-12-08, night; GEN-081): "Cats don't go
+   in the water, not even the bathtub." in a Cats case with a bathtub on its grid; ro
+   «Pisicile nu intră în apă, nici măcar în cadă.», fr « Les chats ne vont pas dans l'eau,
+   pas même dans la baignoire. », de "Katzen gehen nicht ins Wasser, nicht einmal in die
+   Badewanne.", it "I gatti non entrano nell'acqua, nemmeno nella vasca.", es "Los gatos no
+   entran en el agua, ni siquiera en la bañera.", pl "Koty nie wchodzą do wody, nawet do
+   wanny.", pt "Os gatos não entram na água, nem mesmo na banheira." ChatGPT: all OK
+   (`output/translation/ai/bath_line_20261208_chatgpt.md`).

@@ -17,8 +17,11 @@ frGlossary = <String, (String, String)>{
     // « grille », never « carte » (owner: "grid", never "map"; ChatGPT
     // review, 2026-12-07).
     // The last sentence dropped, as the English (owner, 2026-12-08).
-    'Une pièce ou un espace de la grille, entouré de murs épais, avec son '
-        'nom sur une étiquette.',
+    // « Une zone est une partie de la grille » as the English of
+    // 2026-12-08 (owner, input/6); « Une pièce ou un espace de la grille »
+    // until then.
+    'Une zone est une partie de la grille, entourée de murs épais, avec '
+        'son nom sur une étiquette.',
   ),
   'grid': (
     'Grille',
@@ -246,6 +249,10 @@ const String frOnCats =
 mixin FrGlossary on WordingBase {
   @override
   String termTitle(String id) => frTypo(frGlossary[id]?.$1 ?? id);
+
+  /// « Zone : Maison », the colon spaced (owner, 2026-12-08, input/6).
+  @override
+  String areaCardTitle(String area) => frTypo('${termTitle('area')} : $area');
 
   @override
   String termText(String id, Mode mode) =>

@@ -19,7 +19,7 @@ A piece that is placed shows at once, in every level, whether it stands on its s
 - **The card of somebody on a wrong square ends with one line** (2026-12-02), in every story: "Wrong square: " and the **first reason the hint gives** for that placement (`wrongWhy`, `lib/engine/wrong_square.dart`, which the hint asks too):
   - a statement of theirs about their own square that is not true there, said denied with "there" after it: "Wrong square: this square is not beside a fence." (the square as the subject since 2026-12-03, tutorial audit B6; "she was not beside a fence there" before);
   - somebody placed right in the same row or column, or touching in a no-touch case: "Wrong square: Beth shares row 2 with Anna.", "Wrong square: Beth shares column 3 with Anna.", "Wrong square: Beth is next to Anna.";
-  - otherwise (a statement between two people, a liar case, or a square only the walk of a hint rules out): "Wrong square."
+  - otherwise (a statement between two people, a liar case, or a square only the walk of a hint rules out): "Wrong square." (owner, 2026-12-08, input/3, in every language: the lightbulb beside the checklist only adds a statement and does not show why; earlier that day "Wrong square: the hint shows why.", docs/History.md). Tested by `test/lang/hint_lines_20261208_test.dart` and `test/engine/wrong_square_test.dart`.
 
   It replaces "Incorrectly placed." and the sentence added to it when every statement had its tick, "Place on a different square that meets these criteria." Every language says it (`Wording.wrongSquare`).
 - The game's crosses on squares nobody can use are **black**, in the one colour of the board's walls and border (`boardInk` in `lib/theme/palette.dart`), so that a theme changes both at once.

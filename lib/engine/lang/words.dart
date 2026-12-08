@@ -155,13 +155,9 @@ enum BookLine {
   /// Owner, 2026-12-08.
   pagesRange,
 
-  /// The link on a spread's cards page to its grids: "Grids" (the
-  /// renderer prints "Grids → 95"). Owner, 2026-12-08.
-  gridsLink,
-
-  /// The link on a spread's grids page back to its cards: "Statements"
-  /// (the renderer prints "← Statements 94"). Owner, 2026-12-08.
-  statementsLink,
+  // "Grids" and "Statements", the links between the two pages of a
+  // spread (gridsLink, statementsLink), left the books on 2026-12-08,
+  // night (owner: no page arrows between the pages of a spread).
 }
 
 /// The lines of the printed books that each story says its own way.
@@ -412,6 +408,13 @@ abstract class Wording {
   /// The explanation of term [id] in the story of [mode], with `**`.
   String termText(String id, Mode mode);
 
+  /// The heading of the card of one area of a case, [area] its name as the
+  /// grid's tag says it: "Area: House", «Zonă: Casă» (owner, 2026-12-08,
+  /// input/6: the card was headed with the bare name, over the text of the
+  /// word "area", and read as if it explained the House). The word is the
+  /// glossary's ([termTitle] of "area").
+  String areaCardTitle(String area);
+
   String get glossaryLabel;
   String get objectsHeading;
 
@@ -642,6 +645,12 @@ abstract class Wording {
   /// water.", a rule line, a line of the cat rules card and what a tap on
   /// the water says (owner, 2026-12-05, problem 97, "Say the rule").
   String get catsWaterRule;
+
+  /// [catsWaterRule] for a Cats case with a bathtub on its grid: "Cats
+  /// don't go in the water, not even the bathtub." (owner, 2026-12-08,
+  /// approved English; GEN-081). It takes the place of the water line in
+  /// such a case, and is said there even with no water area.
+  String get catsWaterBathRule;
   String get noticeMisfit;
   String get noticeSolved;
   String get noticeNoRandomCase;

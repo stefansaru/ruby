@@ -110,6 +110,87 @@ Romanian KDP A4) and ruled the same evening, by multiple choice:
    of a one-page case ruled with it (reason: "a wide empty band between cards and grids
    on Case 1") was replaced the same evening (next section, ruling 6; docs/History.md).
 
+### The owner's layout rulings of 2026-12-08 night
+
+Confirmed by the owner the same night: the detective's slim oxblood band outside the
+chapters, the floor of 13.5 points for a spread's cards, Etsy files of up to 19.5 MB
+("The chapter banner", below). And ruled:
+
+1. **The rules line at the bottom of every page that carries the cards**, one-page cases
+   and a spread's left page alike, just above the page's foot: "At most one person per
+   row and column. What the words mean: page 5. Solution: page N."
+2. **The answer line directly above it** (owner: "The 'Who found the .......' line should
+   be one line above the 'At most one .....' at the bottom"), its dots across the text
+   width. It leaves the grids: a one-page case has its two grids with nothing under them,
+   a spread's right page only the banner, the coloured grid, "Try ideas here" and the grey
+   grid. This replaces the evening's ruling that kept the answer line under the coloured
+   grid (docs/History.md).
+3. **The foot of a page:** the page number in the outer corner (left on a left page,
+   right on a right page) and in the middle the place, as the game names it (book.json's
+   chapter name); outside a chapter the section's own heading from book.json ("Contents",
+   "How to play", the tips' heading, "What the words mean", "Solutions"); nothing on the
+   title page.
+4. **No arrows between the two pages of a spread** ("-> 95", "<- 94" go; BookLine
+   `gridsLink` and `statementsLink` leave the wording). The page range in a chapter's list
+   ("pages 50-51", `pagesRange`) and the PDF's bookmarks stay.
+5. **No head on the grids page of a spread** ("Case 48 · HARD · 8×8 · 7 PEOPLE" goes):
+   the grids grow into its room, the 10 mm rule measured again, and the fit decides again
+   which 6x6 cases need a spread.
+6. **A chapter's list of cases names each case's level** after it: "page 12   4×4
+   Case 1   Very easy", the words of the case's own level line (book.json's `tier`).
+
+7. **The level line on the heading's line** (owner: "can you put the text e.g. 'HARD 8x8 7
+   PEOPLE' on the same line as 'Case #'? but centered in the middle, as Case # is
+   left-aligned"): "Case 48" on the left, "HARD · 8×8 · 7 PEOPLE" centred on the text
+   width on the same baseline; the line under the heading goes and the cards take its
+   room. Should a heading ever be wider than its side of the line, the level line moves
+   right of it with a 4 mm gap rather than over it (two equal side columns of a grid;
+   checked with "Caso 59", "Cazul 59", "Fall 60": none needed it).
+
+*Why (owner):* the statements and everything a reader writes belong together on the
+cards page, the grids page is for the grids; the foot tells where one is in the book.
+
+### The chapter banner (owner, 2026-12-08 night)
+
+The game's strip of a place, the band it lays over the bar of a case
+(`assets/art/ui/place_tops/<place>.png`, `placeTopOf` in `lib/widgets/ui_art.dart`: the
+file is named by the place's id, and so is a chapter), **replaces the running head on
+every page of a chapter**: the chapter's page, "What you will see", both pages of a case
+and the Notes pages. Owner: "in the whole chapter in the case and everywhere"; a full
+band in place of the running head, chosen over the mockups in `output/chapter_art/`.
+*Why:* a chapter is a place, and the book takes the game's look. The rules:
+
+- **As wide as the text area, pixel for pixel**: enlarged three times by nearest
+  neighbour before Chrome embeds it (one picture a place for the whole PDF), drawn with
+  `image-rendering: pixelated`. It reaches up into the top margin to 8 mm from the
+  paper's edge (KDP's least margin without bleed, 0.25 inch, and 1.65 mm more); what
+  follows starts under it and never above the text area. The check lets pictures reach
+  up to that line and nothing else.
+- **Outside the chapters** (title page excepted) the mode's own top from the game
+  (`lib/theme/mode_look.dart`): the cats' roof tiles, the Christmas snow, repeated along
+  the band at 9 mm; **the detective, which has none, a slim band of its oxblood (#6B1A22)**
+  (the coordinator's default, the owner may change it).
+- **The contents** show a small strip beside each chapter's line.
+- **The Etsy promo**: the square of a spread has the strip of its place under its title
+  (the pages in every square carry their banners anyway).
+- The chapter's page has the same banner as its other pages (it cannot be wider than the
+  text area); the page numbers, links and bookmarks are unchanged.
+- **Every chapter must have its strip**: a run fails on a place without one (all 36 of
+  the three books have one).
+- **The line of page numbers under a case stays on one line** in every language (the
+  coordinator saw "...Solution: / page 129." wrap): its size is measured on the faces'
+  widths per book, at most 13 points (about 10.7 in Romanian, the longest), and the link
+  to the grids has a line of its own above it.
+
+*What it cost* (proofs of 2026-12-08): the band takes about 11 mm more of every chapter
+page than the running head did. More 6x6 cases became spreads: en-US detective 5 (none
+before), en-GB cats 8, Romanian Christmas 10, one Portuguese (Portugal) 5x5 cats case too;
+a book grows by 4 to 8 pages (130-136 before, 134-146 now). A spread's cards may go to
+13.5 points ("about 14"), as the wordiest Portuguese and German 9x9 cases on Letter did
+not fit at 14 with the band. The Etsy maps are 900 pixels and the practice grids 720 (960
+and 800 before): the cats download had come to 20.7 MB; the heaviest measured now are
+19.5 MB. The squares of a 9x9 grid on Letter are 10.3 mm.
+
 ### The owner's rulings on the design review (2026-12-08)
 
 ChatGPT and Gemini reviewed the design of the first whole HTML batch
@@ -140,13 +221,12 @@ in `output/review/book_design/`), and the owner ruled the same evening:
    kept while every Etsy file stays under 20 MB on whole books; the KDP floors unchanged.
    *Why:* Gemini saw the 560-pixel JPEG blur the numbers and names of a 9x9 grid.
 8. **Navigation:** a case of more than one page shows its page range in the chapter's
-   list ("pages 50-51"); a spread's cards page links to its grids ("Grids ->", with the
-   page) and the grids page back ("<- Statements"); the PDF has bookmarks for the main
-   parts, each chapter and its cases. The words are approved (owner, 2026-12-08: "Grids
-   → 95", "← Statements 94", "pages 50–51") and come from the wording layer, BookLine
-   `pagesRange` ("pages {from}–{to}"), `gridsLink` ("Grids") and `statementsLink`
-   ("Statements") in every language; where book.json does not have them yet the page shows
-   the arrow and the page number only, and the range as "page 50–51". *Why:* a tablet reader in
+   list ("pages 50-51"); the PDF has bookmarks for the main parts, each chapter and its
+   cases. The words are approved (owner, 2026-12-08: "pages 50–51") and come from the
+   wording layer, BookLine `pagesRange` ("pages {from}–{to}") in every language. The links
+   between the two pages of a spread ("Grids → 95", "← Statements 94", BookLine `gridsLink`
+   and `statementsLink`) were dropped the same night (owner: no page arrows between the
+   pages of a spread); their words left the wording layer. *Why:* a tablet reader in
    single-page view scored lowest (ChatGPT: 6 of 10).
 9. **Long prose in VT323 at 15 points** with more leading (1.32): How to play, the tips,
    the explanations of the words (owner's choice of Gemini's option B; until then fitted

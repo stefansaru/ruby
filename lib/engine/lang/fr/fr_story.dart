@@ -255,9 +255,10 @@ mixin FrHints on WordingBase, FrCommon, FrStatements, FrStory {
         });
       case WrongReason.walk:
     }
-    // The English "Wrong square: the hint shows why." (owner, 2026-12-08).
-    // Agent draft (TODO 142).
-    return frTypo("$head : l'indice montre pourquoi.");
+    // Just the head since the owner's ruling of 2026-12-08 (input/3): the
+    // lightbulb beside the checklist adds a statement and does not show
+    // why; "Wrong square: the hint shows why." earlier that day.
+    return '$head.';
   }
 
   @override
@@ -461,15 +462,31 @@ mixin FrHints on WordingBase, FrCommon, FrStatements, FrStory {
         // 2026-12-06; until then "sont dans la même ligne ou la même colonne
         // que les cases ..., donc personne d'autre ne peut être sur ces
         // cases"). One square: "avec la case X ... y être" (agent).
+        // The English of 2026-12-08 (owner, input/4): "Wherever **Anna**
+        // goes, she shares a row or a column with ... and with .... So
+        // nobody else can be on those squares." Until then « Chacune des
+        // cases qui restent pour **Anna** a une ligne ou une colonne en
+        // commun avec chacune de ces cases ». Agent draft (TODO 142).
         final out = s.squaresOut;
         final list = joined(<String>[
-          for (final x in out) '**${square(c, x)}**',
+          for (final x in out) 'avec la case **${square(c, x)}**',
         ], 'et');
         final many = out.length == 2 ? 'deux ' : '';
+        final p = s.person;
+        final String lead;
+        if (p == null) {
+          lead = "Où que se trouve quelqu'un, il partage";
+        } else {
+          final plural =
+              isThing(c, p, mode) && findEntry(findOf(c, mode)).noun.plural;
+          final fem = pieceFem(c, p, mode);
+          final il = fem ? 'elle' : 'il';
+          lead = plural
+              ? 'Où que se trouvent ${piece(c, p, mode)}, ${il}s partagent'
+              : 'Où que se trouve ${piece(c, p, mode)}, $il partage';
+        }
         return frTypo(
-          'Chacune des cases qui restent pour ${named(s.person)} a une ligne '
-          'ou une colonne en commun avec '
-          '${out.length == 1 ? 'la case $list' : 'chacune de ces ${many}cases : $list'}. '
+          '$lead une ligne ou une colonne $list. '
           "Personne d'autre ne peut donc "
           '${out.length == 1 ? 'y être' : 'être sur ces ${many}cases'}.',
         );

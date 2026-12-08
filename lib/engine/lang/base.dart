@@ -155,6 +155,16 @@ enum ClimbForm {
   every,
 }
 
+/// Whether case [c] has a bathtub on its grid: a Cats case then says its
+/// water line with the bath ([WordingBase.catsWaterLine]; owner,
+/// 2026-12-08, GEN-081).
+bool hasBath(CaseDef c) {
+  for (var k = 0; k < c.kinds.length; k++) {
+    if (c.kinds[k].name == bathKind && objectCount(c, k) > 0) return true;
+  }
+  return false;
+}
+
 /// The cats' climbing line of [c]: its form and the kinds it names, or
 /// null when the case has no furniture top ([CaseDef.climb] empty), and
 /// then no line is said. Which object a cat may be on is the engine's own
@@ -170,7 +180,12 @@ enum ClimbForm {
       if (!c.canBeOnKind(k)) k,
   ];
   if (off.isEmpty) return (ClimbForm.every, const <int>[]);
-  if (off.length == 1) return (ClimbForm.except, off);
+  // The bath alone closed to cats: the water line says it ("not even the
+  // bathtub", [hasBath]), so the climbing line lists the furniture tops
+  // and does not say it again (owner, 2026-12-08: never the same thing
+  // twice; "every object except the bathtub" until then).
+  final bathOnly = off.length == 1 && c.kinds[off.single].name == bathKind;
+  if (off.length == 1 && !bathOnly) return (ClimbForm.except, off);
   final climbs = <int>[
     for (final k in present)
       if (c.climb.contains(k)) k,
@@ -180,6 +195,11 @@ enum ClimbForm {
 
 abstract class WordingBase extends Wording {
   const WordingBase();
+
+  /// "Area: House", «Zonă: Casă» (owner, 2026-12-08, input/6). French
+  /// spaces its colon (fr_glossary.dart).
+  @override
+  String areaCardTitle(String area) => '${termTitle('area')}: $area';
 
   /// "3 people" for the books: the count the case list says after its
   /// place and size ([packLine], which is given everyone on the grid, the
@@ -323,6 +343,14 @@ abstract class WordingBase extends Wording {
               '${link(id, plain.substring(space + 1))}';
   }
 
+  /// Whether a Cats case [c] says its water line ([catsWaterLine]): when
+  /// it has a water area (closed, GEN-070) or a bathtub on its grid (owner,
+  /// 2026-12-08: "Cats don't go in the water, not even the bathtub.", so
+  /// that a case with a bath and no furniture tops still tells the player;
+  /// GEN-081).
+  bool catsWaterSaid(CaseDef c) =>
+      hasBath(c) || c.areas.any((AreaDef a) => a.closed);
+
   /// The word of [catsWaterRule] that says the water ("water", "apă"):
   /// the words the rule line links to the case's water.
   String get catsWaterWord;
@@ -336,7 +364,7 @@ abstract class WordingBase extends Wording {
   /// setting has two waters), or when the word is not in the line. The
   /// words read the same.
   String catsWaterLine(CaseDef c) {
-    final line = catsWaterRule;
+    final line = hasBath(c) ? catsWaterBathRule : catsWaterRule;
     final closed = <int>[
       for (var a = 0; a < c.areas.length; a++)
         if (c.areas[a].closed) a,

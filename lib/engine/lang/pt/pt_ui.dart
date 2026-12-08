@@ -103,20 +103,26 @@ mixin PtUi on WordingBase, PtNames, PtCommon, PtStatements, PtStory, PtHints {
       // "achou" in Brazil, "encontrou" in Portugal. Agent draft, TODO 142.
       // "na área do rubi", English's "its area": "dele" could be the
       // finder's (ChatGPT review, 2026-12-07).
-      // Owner, 2026-12-08: one pattern in every mode (ChatGPT's wording).
-      ('A única pessoa na mesma área que o rubi foi quem o $achou.', 'thing'),
+      // Owner, 2026-12-08: one pattern in every mode (ChatGPT's wording);
+      // the plain verb since the same evening (owner, taking ChatGPT's
+      // check of the rule lines, output/translation/ai/
+      // rule_lines_chatgpt.md): Brazil "o achou", Portugal "encontrou-o"
+      // ([fezIsso]); "foi quem o achou" until then.
+      (
+        '${fezIsso('A única pessoa na mesma área que o rubi', achou, 'o')}.',
+        'thing',
+      ),
     ],
     Mode.cat => <(String, String)>[
       // owner, 2026-12-06 (review walkthrough): never two, as a grid may have an empty column.
       ('Nunca dois gatos na mesma linha ou na mesma coluna.', 'cat'),
       (catsClimbRule(), 'cat'),
       (catsWaterRule, 'cat'),
-      // "foi quem o achou", not the stiff "o achou" (Brazil) nor the
-      // Brazilian "o encontrou" (Portugal) (ChatGPT + Gemini review,
-      // 2026-12-06).
+      // The plain verb (owner, 2026-12-08, as the detective's line);
+      // "foi quem o achou" from 2026-12-06 (ChatGPT + Gemini review) until
+      // then.
       (
-        'O único gato na mesma área que o '
-            '${name(NameKind.find, 'mouse')} foi quem o $achou.',
+        '${fezIsso('O único gato na mesma área que o ${name(NameKind.find, 'mouse')}', achou, 'o')}.',
         'mouse',
       ),
     ],
@@ -132,9 +138,9 @@ mixin PtUi on WordingBase, PtNames, PtCommon, PtStatements, PtStory, PtHints {
       ('As renas não entram em casas, lojas, salões nem veículos.', 'reindeer'),
       (frostyRule, 'frosty'),
       // As the cats' line (ChatGPT + Gemini review, 2026-12-06).
+      // The plain verb (owner, 2026-12-08, as the detective's line).
       (
-        '${personagemFem ? 'A única personagem' : 'O único personagem'} '
-            'na mesma área que a coisa perdida foi quem a $achou.',
+        '${fezIsso('${personagemFem ? 'A única personagem' : 'O único personagem'} na mesma área que a coisa perdida', achou, 'a')}.',
         'thing',
       ),
       // The English "Each case may add its own rule, shown under the grid."
@@ -279,6 +285,12 @@ mixin PtUi on WordingBase, PtNames, PtCommon, PtStatements, PtStory, PtHints {
   // water says (owner, 2026-12-05, problem 97, "Say the rule").
   @override
   String get catsWaterRule => 'Os gatos não entram na água.';
+
+  /// With a bathtub on the grid (owner, 2026-12-08; GEN-081).
+  // Agent draft (TODO 142).
+  @override
+  String get catsWaterBathRule =>
+      'Os gatos não entram na água, nem mesmo na banheira.';
   // The word the rule line links to the case's water (problem 111).
   @override
   String get catsWaterWord => 'água';

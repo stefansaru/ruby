@@ -169,8 +169,11 @@ esGlossary = <String, (String, String)>{
     // ends less circular. "Una habitación o un espacio del tablero, ...
     // Todos los que están en la misma zona la comparten." until then.
     // The last sentence dropped, as the English (owner, 2026-12-08).
-    'Una zona es una habitación o un espacio del tablero delimitado por '
-        'paredes gruesas. Su nombre aparece en una etiqueta.',
+    // "Una zona es una parte del tablero" as the English of 2026-12-08
+    // (owner, input/6); "una habitación o un espacio del tablero" until
+    // then.
+    'Una zona es una parte del tablero delimitada por paredes gruesas. Su '
+        'nombre aparece en una etiqueta.',
   ),
   'grid': (
     'Tablero',

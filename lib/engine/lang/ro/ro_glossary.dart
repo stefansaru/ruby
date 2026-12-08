@@ -25,8 +25,11 @@ roGlossary = <String, (String, String)>{
     // ChatGPT's two sentences (owner, 2026-12-08, row 10: "numită pe o
     // etichetă" was stiff); the last sentence dropped as the English
     // "Everyone in the same area shares it." (owner, 2026-12-08).
-    'O parte a grilei, mărginită de pereți groși. Numele ei este scris pe o '
-        'etichetă. Poate fi o cameră sau un loc de afară.',
+    // «O zonă este o parte a grilei» (owner, 2026-12-08, input/6: the
+    // card of an area, headed «Zonă: Casă»); «O parte a grilei» until
+    // then.
+    'O zonă este o parte a grilei, mărginită de pereți groși. Numele ei '
+        'este scris pe o etichetă. Poate fi o cameră sau un loc de afară.',
   ),
   'grid': (
     'Grilă',

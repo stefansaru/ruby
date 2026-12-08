@@ -56,11 +56,10 @@ void main() {
     // The ruby, which says nothing, on a free square of its own row and
     // column: no plain reason.
     s = CaseSession(c)..place(3, at(c, 1, 2));
-    // The hint says why (owner, 2026-12-08; "Wrong square." until then).
-    expect(
-      noticeWrongSquare(c, s.pos, 3),
-      'Wrong square: the hint shows why.',
-    );
+    // Just the head (owner, 2026-12-08, input/3: the lightbulb adds a
+    // statement and does not show why; "Wrong square: the hint shows why."
+    // earlier that day).
+    expect(noticeWrongSquare(c, s.pos, 3), 'Wrong square.');
     // Right, or not placed: nothing to say.
     s = CaseSession(c)..place(0, c.solution![0]);
     expect(noticeWrongSquare(c, s.pos, 0), '');
@@ -148,11 +147,11 @@ void main() {
             expect(line, isNot(contains('{')), reason: where);
             expect(line, isNot(contains('**')), reason: where);
             if (why.reason == WrongReason.walk) shorts.add(line);
-            // Every line begins with the head of the short one, before its
-            // colon ("Wrong square: the hint shows why.", owner 2026-12-08;
-            // "Wrong square." until then).
+            // Every line begins with the head, the short one without its
+            // full stop ("Wrong square.", owner 2026-12-08, input/3).
             final short = words.wrongSquare(c, p, const WrongWhy.unsaid(), mode);
-            final head = short.substring(0, short.indexOf(':'));
+            expect(short, isNot(contains(':')), reason: where);
+            final head = short.substring(0, short.length - 1);
             expect(line, startsWith(head), reason: where);
           }
         }

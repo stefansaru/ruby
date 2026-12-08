@@ -137,6 +137,8 @@ brGlossary = <String, (String, String)>{
     // ChatGPT + Gemini (second opinion), 2026-12-06: "grade", not "mapa",
     // and what makes the area the same.
     // The last sentence dropped, as the English (owner, 2026-12-08).
+    // Already "Uma área é uma parte da grade" (the English of 2026-12-08,
+    // owner, input/6).
     'Uma área é uma parte da grade, como um cômodo ou um jardim. As paredes grossas marcam seus limites, e o nome fica em uma plaquinha.',
   ),
   'grid': (
@@ -252,7 +254,9 @@ ptGlossary = <String, (String, String)>{
     // paredes" nor "partilham-na".
     // ChatGPT review, 2026-12-07: "grelha", never "mapa" (owner's ruling).
     // The last sentence dropped, as the English (owner, 2026-12-08).
-    'Uma divisão ou zona da grelha, marcada por paredes grossas e com o nome numa etiqueta.',
+    // "Uma área é uma parte da grelha" as the English of 2026-12-08
+    // (owner, input/6); "Uma divisão ou zona da grelha" until then.
+    'Uma área é uma parte da grelha, marcada por paredes grossas e com o nome numa etiqueta.',
   ),
   'grid': (
     'Grelha',

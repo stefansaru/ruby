@@ -187,18 +187,25 @@ void main() {
     await loadGameFonts(tester);
     Progress.init(MemoryStore());
     Art.loaded.value = null;
-    // A person on a square no area's name hangs over: the square above is
-    // of its own area, so the square is not under the area's top wall,
-    // where its name hangs (the names are 8/34 of a square since
-    // 2026-12-04, APP-UX-019, and their dark edge reached into the first
-    // person's square). The first case of one grid that has one.
+    // A person on a square no area's name lies over, at either width (the
+    // names are 8/34 of a square since 2026-12-04, APP-UX-019, and their
+    // dark edge reached into the first person's square). Until 2026-12-08
+    // a name hung only under its area's top wall, and a square with its
+    // own area above was clear; since then a name may go on any row of
+    // its area (APP-UX-008), so the tabs themselves are asked. The first
+    // case of one grid that has one.
     int? clear(CaseDef c) {
-      final grid0 = c.grids.first;
       for (var p = 0; p < c.solution!.length; p++) {
         final x = c.cells[c.solution![p]];
-        if (x.row == 0) continue;
-        final above = grid0.cellAt[x.row - 1][x.col];
-        if (above >= 0 && c.cells[above].area == x.area) return p;
+        var free = true;
+        for (final width in <double>[300, 560]) {
+          final g = GridGeometry(c.grids.first, Size(width, width));
+          final square = g.rectOf(x.row, x.col);
+          for (final t in areaTabs(c, g, tinyFace)) {
+            if (t.box.inflate(2).overlaps(square)) free = false;
+          }
+        }
+        if (free) return p;
       }
       return null;
     }

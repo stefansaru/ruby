@@ -11,6 +11,7 @@ import 'package:flutter/material.dart';
 import '../engine/model.dart';
 import '../engine/wording.dart' show NameKind, words;
 import 'case_grid.dart' show GridGeometry, tabFontOf, tabNameEdge;
+import 'tab_spot.dart';
 
 /// How far round the tab of an area's name a tap still counts as a tap on
 /// it, in logical pixels: the tab is about a quarter of a square tall, less
@@ -115,9 +116,15 @@ typedef _Run = (int row, int col, int length);
 
 /// The tabs of the area names on grid [g] of [c], written in [face]
 /// (owner, 2026-12-07, problems 124 and 125, "Whole name, flat, best
-/// spot"; APP-UX-008). For each area, the first spot where the whole name
-/// fits flat (set narrower down to 60% of the face's width if need be) on
-/// a run of the area's squares in one row, tried in this order:
+/// spot"; APP-UX-008), as amended on 2026-12-08 (input/5, "prefer empty
+/// squares", and the same night "under the area's own wall"): first the
+/// whole name at its full width, flat at the top of the first run of the
+/// area's squares in one row, top to bottom and left to right, that holds
+/// no object and has the area's wall above it; else the first that holds
+/// no object; else the first over objects ([tabSpot]). Only when no row of the area has room for it, the first
+/// spot where the whole name fits flat (set narrower down to 60% of the
+/// face's width if need be) on a run of the area's squares in one row,
+/// tried in this order (the rule of 2026-12-07 for every name):
 ///
 /// 1. its **top rows**, from the top: runs of squares with the area's wall
 ///    above them, the tab hanging from that wall;
@@ -191,6 +198,20 @@ List<AreaTab> areaTabs(CaseDef c, GridGeometry g, String face) {
     while (want < grid.cols && room(want) < wide) {
       want++;
     }
+    // Since 2026-12-08 ("prefer empty squares", input/5; "under the area's
+    // own wall" the same night): the whole name at its full width on the
+    // first empty run under the area's top wall, else the first empty run,
+    // else the first over objects ([tabSpot]). Only when no row has room does the order below
+    // set it narrower, turn it or cut it.
+    final roomy = room(want) >= wide
+        ? tabSpot(
+            rows: grid.rows,
+            cols: grid.cols,
+            want: want,
+            mine: mine,
+            bare: bare,
+          )
+        : null;
     // The first spot of a group of runs that holds the whole name: a bare
     // one before one over an object.
     (int, int, int)? spotIn(List<_Run> group) {
@@ -250,7 +271,15 @@ List<AreaTab> areaTabs(CaseDef c, GridGeometry g, String face) {
       );
     }
 
-    // 1 to 3: flat, top rows, bottom rows, the other rows.
+    if (roomy != null) {
+      final (r, k, w) = roomy;
+      tabs.add(tab(g.rectOf(r, k).topLeft, w, open: mine(r, k + w)));
+      continue;
+    }
+
+    // Failing that (as from 2026-12-07 to 2026-12-08 for every name): flat,
+    // set narrower if need be, on the top rows, the bottom rows, the other
+    // rows.
     AreaTab? flat;
     for (final (group, low) in <(List<_Run>, bool)>[
       (top, false),

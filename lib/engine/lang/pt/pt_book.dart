@@ -89,8 +89,6 @@ mixin PtBook on WordingBase, PtNames, PtCommon, PtStory {
     // Owner, 2026-12-08: the HTML books' page range and the links
     // between a spread's cards and its grids.
     BookLine.pagesRange => 'páginas {from}–{to}',
-    BookLine.gridsLink => 'Grades',
-    BookLine.statementsLink => 'Afirmações',
   };
 
   @override
@@ -331,7 +329,6 @@ mixin PtBook on WordingBase, PtNames, PtCommon, PtStory {
 /// "cruz", "rato"); null where Brazil's line is Portugal's too.
 String? ptPtBookLine(BookLine line) => switch (line) {
   BookLine.contents => 'Índice',
-  BookLine.gridsLink => 'Grelhas',
   BookLine.stuck => 'Quando não souberes como avançar',
   BookLine.tip1 =>
     'Usa um lápis. Escreve uma letra num quadrado quando tiveres a '

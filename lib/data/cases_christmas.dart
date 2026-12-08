@@ -2678,7 +2678,7 @@ solution F=1:1:3 V=1:4:4 N=1:3:2 ?=1:2:1
 ''',
   '''
 case christmas-tutorial-098
-title The Peculiar Stocking in the Toy Bench
+title The Precious Stocking in the Toy Bench
 setting workshop
 lost stocking
 area A Toy Bench

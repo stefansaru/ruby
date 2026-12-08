@@ -149,8 +149,10 @@ itGlossary = <String, (String, String)>{
   'area': (
     'Zona',
     // The last sentence dropped, as the English (owner, 2026-12-08).
-    'Una zona è una stanza o uno spazio della griglia delimitato da muri '
-        "spessi. Il suo nome è su un'etichetta.",
+    // "Una zona è una parte della griglia" as the English of 2026-12-08
+    // (owner, input/6); "una stanza o uno spazio della griglia" until then.
+    'Una zona è una parte della griglia delimitata da muri spessi. Il suo '
+        "nome è su un'etichetta.",
   ),
   'grid': (
     'Griglia',

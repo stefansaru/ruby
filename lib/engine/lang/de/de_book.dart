@@ -90,8 +90,6 @@ mixin DeBook on WordingBase, DeCommon {
     // Owner, 2026-12-08: the HTML books' page range and the links
     // between a spread's cards and its grids.
     BookLine.pagesRange => 'Seiten {from}–{to}',
-    BookLine.gridsLink => 'Raster',
-    BookLine.statementsLink => 'Aussagen',
   };
 
   @override

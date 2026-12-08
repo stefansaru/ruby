@@ -114,8 +114,23 @@ def promo(book, etsy_pdf, out_pdf, out_png):
     paste(image, page(find_case(one)), (1010, 1120), 800)
     out.append(image)
 
-    # 2. A case is two pages.
+    def strip(image, case, centre, width):
+        """The strip of a case's place, as the app shows it over the case
+        (owner, 2026-12-08), pixel for pixel."""
+        from make_book import place_strip
+        art = Image.open(place_strip(
+            book.data['chapters'][case['chapter'] - 1]['id'])).convert('RGBA')
+        scale = max(1, width // art.width)
+        art = art.resize((art.width * scale, art.height * scale), Image.NEAREST)
+        if art.width != width:
+            art = art.resize((width, round(art.height * width / art.width)),
+                             Image.NEAREST)
+        image.paste(art, (round(centre[0] - art.width / 2),
+                          round(centre[1] - art.height / 2)), art)
+
+    # 2. A case is two pages, under the strip of its place.
     image, _ = sheet(lines['promoSpread'], lines['promoSpreadSub'])
+    strip(image, middle, (size / 2, 292), 1300)
     paste(image, page(spread), (530, 1010), 880)
     paste(image, page(spread + 1), (1470, 1010), 880)
     out.append(image)

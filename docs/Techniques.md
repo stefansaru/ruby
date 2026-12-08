@@ -147,11 +147,16 @@ ruled out for everyone else.
 
 *In a hint walk* (2026-12-01, owner's problem 26): when the squares are in one line the
 step says "Every square left for **Ben** is in **column 2**, so nobody else can be in that
-column." and lights the column; when they only cross it says "Every square left for
-**Ben** is in the same row or column as **column 2, row 5** and **column 5, row 2**, so
-nobody else can be on those squares." and lights those squares. *Why:* "is in one line"
-was said of two squares that only crossed, and the player could not see which line. The
-solver records the line in `LogicStep.line` when there is one.
+column." and lights the column; when they only cross it says "Wherever **Ben** goes, he
+shares a row or a column with **column 2, row 5** and with **column 5, row 2**. So nobody
+else can be on those squares." ("…with **column 2, row 5**. So nobody else can be there."
+for one square; "it" for the find, "Wherever the **ruby** is, it shares…") and lights
+those squares. *Why:* "is in one line" was said of two squares that only crossed, and the
+player could not see which line. The wording is the owner's of 2026-12-08 (input/4: the
+Romanian «Fiecare căsuță rămasă pentru Anna este pe același rând sau pe aceeași coloană
+cu fiecare dintre căsuțele …» read heavily); from 2026-12-01 until then "Every square left
+for **Ben** is in the same row or column as … and …, so nobody else can be on those
+squares." The solver records the line in `LogicStep.line` when there is one.
 
 ### 6. Pair (weight 3)
 

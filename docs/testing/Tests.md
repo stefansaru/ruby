@@ -667,3 +667,15 @@ art; the pictures of 2026-12-04 are in `output/pixel_try/`.
 | `test/services/sound_pacing_test.dart` (changed) | The three door pops asked for at their landing times (330, 510, 690 ms), at 0.5, each on its own player of the pool, none dropped, also when bunched; the WAV samples of `door_land` summed at the doors' offsets (0.333), at 90 ms (0.402) and all three on the same sample (0.826) stay below full scale; at start only the doors' players are made until the doors have popped or another effect plays. | APP-UX-030 |
 | `test/screens/motion_test.dart` (changed) | With smooth frames each door's pop within 40 ms of its landing, at 0.5; a 600 ms frame gives one pop and the next ones 90 ms or more apart; a frame past the whole landing gives one pop and the other two from a timer 90 ms apart; the landing test waits 90 ms for the last pop. | APP-UX-030 |
 | `test/services/sounds_test.dart` (changed) | `door_land` at 0.5 (0.7 before). | APP-UX-011 |
+
+### 2026-12-08, evening (the owner's screenshots input/1 to 6)
+
+| File | Checks | Requirement |
+|---|---|---|
+| `test/gen/cat_water_test.dart` (new) | Every kind of `waterKinds` stands in a place, is no furniture top and blocks a cat; no Cats pack case lets a cat or the find on one, and a case with one never says "Cats can sit on every object." | GEN-081 |
+| `test/gen/cat_rules_test.dart`, `test/lang/bath_sledge_test.dart` (changed) | The bathtub blocks a cat (77 kinds a cat can be on); people and characters keep it; every Cats pack case writes it `block`. | GEN-070, GEN-002, GEN-081 |
+| `test/lang/hint_lines_20261208_test.dart` (new) | "Wrong square." alone in every language and mode; the crossing step in the owner's English and Romanian, whole in every language, mode and piece; the card of an area "Area: House" and its definition in every language; the German Christmas and the Portuguese rule lines of the find. | APP-GAM-015, GEN-068, APP-UX-004, APP-UX-017 |
+| `test/engine/wrong_square_test.dart`, `test/engine/edges_test.dart`, `test/data/glossary_test.dart`, `test/widgets/link_shade_test.dart` (changed) | The old lines replaced by the new; the area card's heading on the case screen. | APP-GAM-015, GEN-026, APP-UX-004 |
+| `test/widgets/tab_spot_test.dart` (new) | `tabSpot` on drawn shapes: the first bare run top to bottom and left to right, else the first over objects, never across another area or the edge; the Playground of input/5. | APP-UX-008 |
+| `test/widgets/tab_place_test.dart`, `tab_fixtures.dart`, `tab_place_shots_test.dart` (changed) | Problems 124 and 125 and input/5 with the names whole on their first empty squares; the counts with at most ten names on a bottom wall; the pictures take `RUBY_SHOTS_LANGS` and three more cases. | APP-UX-008 |
+| `test/gen/cat_water_test.dart`, `test/lang/case_rule_lines_test.dart`, `test/widgets/tab_spot_test.dart`, `tab_place_test.dart` (changed, the night of 2026-12-08) | The water line with the bath in every Cats case with a bathtub, in every language, once, and a climbing line that does not name the bath; an empty run under the area's own wall first. | GEN-081, APP-UX-008 |

@@ -216,6 +216,12 @@ mixin ItUi on WordingBase, ItNames, ItCommon {
   // says (owner, 2026-12-05, problem 97, "Say the rule").
   @override
   String get catsWaterRule => "I gatti non entrano nell'acqua.";
+
+  /// With a bathtub on the grid (owner, 2026-12-08; GEN-081).
+  // Agent draft (TODO 142).
+  @override
+  String get catsWaterBathRule =>
+      "I gatti non entrano nell'acqua, nemmeno nella vasca.";
   // The word the rule line links to the case's water (problem 111).
   @override
   String get catsWaterWord => 'acqua';

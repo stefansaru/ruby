@@ -435,9 +435,10 @@ final List<SettingDef> catSettings = <SettingDef>[
 /// very many objects e.g. tree, cat tree, bookcase maybe, etc.. but not
 /// swimmingpool or bathtub for instance"; the table of
 /// `output/cat_rules/proposal_2026-12-04.md` approved "As proposed").
-/// The bathtub left the blocking list on 2026-12-07 (owner, problem 118,
-/// "Everyone, every mode": people and cats are in the bath alike). The
-/// statue became a cat seat the same day (owner, problem 122).
+/// The bathtub was a cat seat from 2026-12-07 (owner, problem 118) and
+/// blocks a cat again since 2026-12-08, with everything holding water
+/// ([waterKinds], GEN-081). The statue became a cat seat on 2026-12-07
+/// (owner, problem 122).
 ///
 /// The rule of thumb: a cat is on anything it would really climb, curl up
 /// on or in; never on water, an animal, something hot or moving, or a thin
@@ -455,9 +456,6 @@ const Map<String, bool> catCanBeOn = <String, bool>{
   'seesaw': true, 'slide': true, 'sofa': true, 'steps': true, 'stool': true,
   'sunbed': true, 'swing': true, 'towel': true, 'tractor': true,
   'wagon': true, 'window seat': true,
-  // The bathtub: a cat too since 2026-12-07 (owner, problem 118, ruled
-  // "Everyone, every mode"; until then "not swimmingpool or bathtub").
-  'bathtub': true,
   // The bus: a cat sits on top of it since the later evening of 2026-12-05
   // (owner: "cats can be both on ('pe') the 'vehicles'"; ruling V1, which
   // replaced "never vehicles"); until then it drove off and blocked a cat.
@@ -512,6 +510,11 @@ const Map<String, bool> catCanBeOn = <String, bool>{
   'skylight': false,
   'trough': false, 'umbrella': false,
   'volleyball net': false, 'washing line': false,
+  // Anything holding water ([waterKinds], GEN-081): never a cat. The
+  // bathtub was a cat seat from 2026-12-07 (problem 118, "Everyone, every
+  // mode") until the owner's ruling of 2026-12-08: cats never stand on
+  // anything holding water.
+  'bathtub': false,
   // The Ship's anchor winch (2026-12-04): iron and chain, nothing to curl
   // up on.
   'anchor winch': false,
@@ -528,9 +531,36 @@ const Map<String, bool> catCanBeOn = <String, bool>{
 /// Whether a cat can be on [kind] (GEN-070): the cat table, [catCanBeOn].
 /// Throws when a kind of a Cats place has no row in it, so a new kind
 /// cannot slip into the Cats pack with the people's rule.
-bool catSits(KindSpec kind) =>
-    catCanBeOn[kind.name] ??
-    (throw StateError('the cat table has no row for "${kind.name}"'));
+bool catSits(KindSpec kind) {
+  final on =
+      catCanBeOn[kind.name] ??
+      (throw StateError('the cat table has no row for "${kind.name}"'));
+  // GEN-081: a row that opened a water object to cats is a fault in the
+  // table, not a seat.
+  if (on && waterKinds.contains(kind.name)) {
+    throw StateError('"${kind.name}" holds water and cannot hold a cat');
+  }
+  return on;
+}
+
+/// Every kind of object that holds water, in any place of any mode
+/// (GEN-081; owner, 2026-12-08, of a Cats case that said "Cats can sit on
+/// every object." with a bathtub in the room: "anything holding water, not
+/// only the bathtub"). No cat and no find stands on one ([catSits]); the
+/// cats' climbing line then names it among the objects closed to cats.
+/// People and the Christmas cast keep the people's table (a person is in
+/// the bathtub, GEN-002). Not here: the washer, vanity unit and washstand,
+/// furniture tops a cat sits on top of (GEN-073), and the barrel, a cat seat
+/// on its lid since 2026-12-04; the vase holds a little water for flowers
+/// and stands in no place of Cats mode. (Open for the owner, 2026-12-08.)
+const Set<String> waterKinds = <String>{
+  'bathtub',
+  'fountain',
+  'rock pool',
+  'trough',
+  'well',
+  'ice hole',
+};
 
 /// How a Cats case writes [kind] (GEN-070, GEN-073): `sit` when a cat can
 /// be on it and it is not a furniture top ([KindSpec.climb]); a furniture

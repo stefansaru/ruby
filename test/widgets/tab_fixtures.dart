@@ -2,7 +2,8 @@
 // input/problem124.jpeg (a Cats case at home: the Garage an L round the
 // Kitchen, the Hall down the right) and input/problem125.jpeg (a Cats case
 // on the rooftops: the Balcony, the Roofs on two squares and one above,
-// the Attic). Read by the tab tests and the pictures of the tabs.
+// the Attic), and input/5 of 2026-12-08. Read by the tab tests and the
+// pictures of the tabs.
 import 'package:flutter/material.dart';
 import 'package:ruby/engine/case_text.dart';
 import 'package:ruby/engine/model.dart';
@@ -57,6 +58,41 @@ person B Ben m
 person C Carl m
 silent D Cora f
 solution A=1:1:1 B=1:2:2 C=1:3:4 D=1:4:3
+''';
+
+/// The owner's input/5 of 2026-12-08: the Cats pack's cat-normal-003, a
+/// 6 by 6 park whose Playground has one square under its top wall, where
+/// "Loc de joacă" was squeezed, and room on its third and sixth rows.
+const String problem5 = '''
+case p5
+title Input 5
+setting park
+area A Cafe
+area B Playground
+area C Rose Garden
+area D Lawn
+area E Path
+kind k block counter
+kind c sit chair
+kind s sit slide
+kind w sit swing
+kind y block rose bush
+kind u block bush
+climb k
+grid Park 6 6
+D.. C.. C.. Cy. C.. C..
+D.. Du. E.. B.. Cy. C..
+A.. A.. E.. B.. B.. B..
+Ak1 Ac. Eu. B.. Bw. B..
+Ak1 A.. B.. Bs2 Bs2 B..
+A.. A.. B.. B.. B.. B..
+person A Anna f
+person B Ben m
+person C Cora f
+person D Dana f
+person E Eli m
+silent V Val m
+solution A=1:6:5 B=1:4:2 C=1:2:4 D=1:3:6 E=1:1:3 V=1:5:1
 ''';
 
 /// How a tab is set: flat across, turned up a wall, or cut.

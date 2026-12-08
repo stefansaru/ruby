@@ -457,10 +457,11 @@ class TermCard extends StatelessWidget {
 }
 
 /// The card of one area of case [c], opened by a tap on its name in a rule
-/// line (owner, 2026-12-07, problem 111: "Objects and areas"): the area's
-/// name as the grid's tab says it, over the glossary's explanation of an
-/// area (no words of its own); the grid lights the area's squares while it
-/// is up (`CaseScreen`).
+/// line (owner, 2026-12-07, problem 111: "Objects and areas"): "Area:
+/// House", the area's name as the grid's tab says it (since 2026-12-08,
+/// input/6; the bare name until then), over the glossary's explanation of
+/// an area (no words of its own); the grid lights the area's squares while
+/// it is up (`CaseScreen`).
 class AreaCard extends StatelessWidget {
   const AreaCard({
     required this.c,
@@ -479,8 +480,12 @@ class AreaCard extends StatelessWidget {
     mainAxisSize: MainAxisSize.min,
     crossAxisAlignment: CrossAxisAlignment.start,
     children: <Widget>[
+      // "Area: House" (owner, 2026-12-08, input/6; the bare name until
+      // then).
       Text(
-        words.name(NameKind.area, c.areas[area].name, place: c.setting),
+        words.areaCardTitle(
+          words.name(NameKind.area, c.areas[area].name, place: c.setting),
+        ),
         style: Theme.of(context).textTheme.titleMedium,
       ),
       const SizedBox(height: 6),

@@ -1110,8 +1110,8 @@ void _sweepCase(
             text: line,
           );
         }
-        // "Wrong square: the hint shows why." is the walk's line since
-        // 2026-12-08 (owner), "Wrong square." until then.
+        // "Wrong square." is the walk's line ("Wrong square: the hint shows
+        // why." for part of 2026-12-08).
         if (line.endsWith('Wrong square.') ||
             line.endsWith('the hint shows why.')) {
           sw.find(

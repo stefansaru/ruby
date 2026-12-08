@@ -35,6 +35,20 @@ zone."); the Spanish counting hint said "así que en la zona de la estrella est�
 estrella y exactamente un personaje"; the Romanian glossary "{theTwo} sunt pe una și
 aceeași grilă"; the store listing draft "friends looking for something lost".
 
+### 2026-12-08 night: the place strips and the layout rulings
+
+Until the owner's rulings of 2026-12-08 night (docs/features/Books.md, "The owner's
+layout rulings of 2026-12-08 night" and "The chapter banner"):
+
+- **A running head** of small grey capitals ("RUBY DETECTIVE SUDOKU · DETECTIVE · HOME")
+  over a hairline topped every page but the title; the foot held the page number alone.
+- **The answer line stood under the coloured grid** (a spread's right page, as wide as
+  the grid; under both grids on a one-page case), and the rules line under the cards of a
+  spread, under the answer line on a one-page case.
+- **A spread's grids page had a head** ("Case 48 · HARD · 8×8 · 7 PEOPLE") and the
+  pages of a spread linked each other ("Grids -> 95", "<- Statements 94").
+- A chapter's list of cases named no level.
+
 ### 2026-12-08: the design review of the HTML books
 
 Until the owner's rulings on the ChatGPT and Gemini design review (2026-12-08 evening;
@@ -1651,6 +1665,47 @@ APP-L10N-004):
 - A batch was `output/<yyyymmdd_hhmmss>/` with `kdp_docx`, `kdp_pdf`, `etsy_docx`,
   `etsy_pdf`, `etsy_promo_docx` and `etsy_promo_pdf`, files named `<book>_en_<size>`, the
   Word files always kept, `_work` kept, and every earlier batch kept.
+
+## A cat in the bath, a squeezed tab and the hint lines (until 2026-12-08, evening)
+
+Until the owner's rulings on the phone screenshots `input/1.jpeg` to `input/6.jpeg`
+(2026-12-08):
+
+- **A cat could be in the bathtub** (from 2026-12-07, problem 118, "Everyone, every
+  mode"): the cat table said `true` for it, a Cats case wrote it `sit`, and a Cats case
+  whose only objects were seats and furniture tops said "Cats can sit on every object."
+  with the bath in the room (input/1). Since then nothing holding water holds a cat
+  (GEN-081); people and characters keep the bath.
+- **Romanian "în hol"**: the Hall and the Lobby were "în hol" ("Adam a găsit șoricelul în
+  hol.", input/2); the Toy Bench "în atelier de jucării" and the Crowd Field "în public".
+- **"Wrong square: the hint shows why."** (earlier that day; "Wrong square." before) in
+  every language, for a square only a hint's walk rules out: ro «Căsuță greșită: indiciul
+  arată de ce.», fr « Mauvaise case : l'indice montre pourquoi. », de "Falsches Feld: Der
+  Tipp zeigt, warum.", it "Casella sbagliata: l'indizio mostra perché.", es "Casilla
+  equivocada: la pista muestra por qué.", pl "Złe pole: podpowiedź pokazuje, dlaczego.",
+  pt "Quadrado errado: a dica mostra por quê." (Portugal "a pista ... porquê"). The
+  lightbulb beside the checklist only adds a statement; it does not show why (input/3).
+- **The crossing step** (Technique.intersection, squares named): "Every square left for
+  **Anna** is in the same row or column as **column 5, row 5** and **column 3, row 6**,
+  so nobody else can be on those squares." (ro «Fiecare căsuță rămasă pentru Anna este pe
+  același rând sau pe aceeași coloană cu fiecare dintre căsuțele … Așa că nimeni
+  altcineva nu poate sta în niciuna dintre cele două căsuțe.», input/4), each language in
+  the same shape.
+- **Where a tab goes** (2026-12-07 to 2026-12-08): every name went first on the area's
+  top rows, then its bottom rows (standing on the bottom wall), then its other rows, set
+  narrower (to 60%) if that made it fit there, so "Loc de joacă" was squeezed into the
+  Playground's one square under its top wall (input/5). Since then the whole name at full
+  width on the first empty squares comes first (APP-UX-008).
+- **The card of an area** was headed with the bare name («Casă») over the text of the
+  word "area": "A room or zone of the grid, inside thick walls, with its name on a tag."
+  (ro «O parte a grilei, mărginită de pereți groși…», input/6); de "Ein Raum oder Teil
+  des Rasters, umgeben von dicken Wänden, mit seinem Namen auf einem Schild.", fr « Une
+  pièce ou un espace de la grille… », es "Una zona es una habitación o un espacio del
+  tablero…", it "Una zona è una stanza o uno spazio della griglia…", pl "Obszar to pokój
+  albo inna część planszy…", pt-PT "Uma divisão ou zona da grelha…".
+- **The find's rule lines**: German Christmas "Die einzige Figur im selben Bereich wie das
+  Verlorene hat es gefunden."; Portuguese "… foi quem o achou." (Portugal "… foi quem o
+  encontrou."), in all three modes.
 
 ## The standing washing line spread both ways (until 2026-12-07)
 

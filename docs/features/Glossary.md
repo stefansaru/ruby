@@ -161,9 +161,15 @@ the words after the preposition: "w [[area:1|kuchni]]"); the words read exactly 
 before (checked over every Christmas and Cats pack case in the eight languages on
 2026-12-07). A hint that names a barred rule says the same line and keeps its links. A tap
 on an area's name lights its squares through the grey, as an object's card does (APP-UX-004),
-and opens a card with the area's name, as its tab on the grid says it, over the glossary's
-own explanation of an area (`AreaCard`, term_picture.dart): no new words. *Why:* the line
-says where a person may not go; a tap shows where that is.
+and opens a card headed "Area: House" (ro «Zonă: Casă»; `Wording.areaCardTitle`, the
+glossary's word for an area and the name its tab on the grid says) over the glossary's
+own explanation of an area (`AreaCard`, term_picture.dart), which since 2026-12-08 begins
+"An area is a part of the grid, inside thick walls, with its name on a tag." (ro «O zonă
+este o parte a grilei, mărginită de pereți groși…»). *Why:* the line says where a person
+may not go; a tap shows where that is. The heading and the definition: owner, 2026-12-08
+(input/6: the card was headed with the bare name «Casă» over "A part of the grid…", and
+read as if it explained the House; docs/History.md). The glossary's own card of the word
+and the books' glossary say the same text, so the three agree.
 
 **Every area and object a case's lines name is a link** (the same ruling, "Everywhere
 tappable", carried through on the afternoon of 2026-12-07):

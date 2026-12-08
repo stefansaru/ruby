@@ -310,7 +310,11 @@ void main() {
           final l = (w as WordingBase).catsWaterLine(c);
           final where = '${c.id} ${w.language.name}: $l';
           expect(w.rules(c, Mode.cat), contains(l), reason: where);
-          expect(stripLinks(l), w.catsWaterRule, reason: where);
+          expect(
+            stripLinks(l),
+            hasBath(c) ? w.catsWaterBathRule : w.catsWaterRule,
+            reason: where,
+          );
           // A water link since problem 121 (owner, 2026-12-07): it opens
           // the area's card and lights only the water.
           expect(linksOf(l), <String>[waterLinkOf(closed.single)], reason: where);

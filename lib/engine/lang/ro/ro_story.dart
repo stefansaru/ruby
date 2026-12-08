@@ -54,7 +54,7 @@ mixin RoStory on WordingBase, RoNames, RoCommon {
   }
 
   /// "**Dana** a găsit pisoiul în **dormitor**, pe pat.", "**Ben** a găsit
-  /// rubinul în **hol**, pe covor.": who, the find, its area, and the
+  /// rubinul pe **hol**, pe covor.": who, the find, its area, and the
   /// object on the find's square when there is one (GEN-075; owner,
   /// 2026-12-05, problem 95: "X a gasit Y in Z pe/in Q", approved). Until
   /// 2026-12-07 (owner, problems 109 and 110) the detective's thing was
@@ -210,8 +210,10 @@ mixin RoHints on WordingBase, RoNames, RoCommon, RoStatements, RoStory {
         };
       case WrongReason.walk:
     }
-    // The English "Wrong square: the hint shows why." (owner, 2026-12-08).
-    return '$head: indiciul arată de ce.';
+    // Just the head since the owner's ruling of 2026-12-08 (input/3): the
+    // lightbulb beside the checklist adds a statement and does not show
+    // why; "Wrong square: the hint shows why." earlier that day.
+    return '$head.';
   }
 
   @override
@@ -359,21 +361,22 @@ mixin RoHints on WordingBase, RoNames, RoCommon, RoStatements, RoStory {
               '**$what ${index + 1}**$where, deci nimeni altcineva nu poate '
               'fi $that.';
         }
-        // Each square tested on its own (owner, 2026-12-06 (review walkthrough)).
-        // ChatGPT's final line (owner, 2026-12-08, the walkthrough of the
-        // open rows, row 15: "fie rândul, fie coloana" read as only one of
-        // the two).
+        // The owner's sentence (2026-12-08, input/4): «Oriunde ar sta
+        // **Anna**, ar fi pe același rând sau pe aceeași coloană cu
+        // **coloana 5, rândul 5** și cu **coloana 3, rândul 6**. Deci
+        // nimeni altcineva nu poate sta acolo.» Until then «Fiecare căsuță
+        // rămasă pentru **Anna** este pe același rând sau pe aceeași coloană
+        // cu fiecare dintre căsuțele ...». A thing "s-ar afla" (agent).
         final out = s.squaresOut;
-        final list = joined(<String>[for (final x in out) '**${square(c, x)}**'], 'și');
-        if (out.length == 1) {
-          return 'Fiecare căsuță rămasă pentru ${forWhom(s.person)} este pe '
-              'același rând sau pe aceeași coloană cu căsuța de la $list. Așa '
-              'că nimeni altcineva nu poate sta în acea căsuță.';
-        }
-        return 'Fiecare căsuță rămasă pentru ${forWhom(s.person)} este pe '
-            'același rând sau pe aceeași coloană cu fiecare dintre căsuțele '
-            '$list. Așa că nimeni altcineva nu poate sta în '
-            '${out.length == 2 ? 'niciuna dintre cele două căsuțe' : 'niciuna dintre ele'}.';
+        final list = joined(<String>[
+          for (final x in out) 'cu **${square(c, x)}**',
+        ], 'și');
+        final p = s.person;
+        final where = p != null && isThing(c, p, mode)
+            ? 'Oriunde s-ar afla ${named(p)}'
+            : 'Oriunde ar sta ${named(p)}';
+        return '$where, ar fi pe același rând sau pe aceeași coloană $list. '
+            'Deci nimeni altcineva nu poate sta acolo.';
       case Technique.subset:
         // The group named and its lines listed (2026-12-02, TODO 186).
         if (s.group.isNotEmpty && s.lines.isNotEmpty) {

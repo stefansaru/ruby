@@ -17,7 +17,10 @@ enGlossary = <String, (String, String)>{
     // consistently"; ruled "Grid" everywhere). "Everyone in the same area
     // shares it." dropped (owner, 2026-12-08, the walkthrough of the open
     // decisions: it said nothing the first sentence does not).
-    'A room or zone of the grid, inside thick walls, with its name on a '
+    // "An area is a part of the grid" (owner, 2026-12-08, input/6: the
+    // card of an area, headed "Area: House", reads as a definition); "A
+    // room or zone of the grid" until then.
+    'An area is a part of the grid, inside thick walls, with its name on a '
         'tag.',
   ),
   'grid': (

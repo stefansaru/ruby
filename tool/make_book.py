@@ -98,11 +98,14 @@ TARGETS = {
              # embeds a head once for every card, 9 MB a book at 300).
              # Maps 960 pixels and quality 72 (1050 and 74 until then): the
              # first whole Christmas download of the HTML layout was 20.7 MB.
-             # The practice grid a greyscale PNG of 800 pixels since the
+             # The practice grid a greyscale PNG (720 pixels) since the
              # design review of 2026-12-08 (owner: the 560-pixel JPEG blurred
              # the numbers and names of a 9x9 grid; kept while an Etsy file
              # stays under 20 MB).
-             'px': {'map': 960, 'practice': 800, 'solved': 400, 'term': 420,
+             # Maps 900 and the practice grid 720 since the place strips
+             # of the same night (2026-12-08): with the banners the books
+             # grew by four to ten pages and a cats download to 20.7 MB.
+             'px': {'map': 900, 'practice': 720, 'solved': 400, 'term': 420,
                     'face': 150},
              'practice_png': 16,
              'q': 72},
@@ -134,15 +137,70 @@ VIGNETTE = 6
 
 # How far a page's type may shrink below the design's largest (the "fit"
 # sizes of book_style.css), for the pages that are fitted one by one.
-FIT_MIN = {'words': 0.6, 'see': 0.55, 'howto': 0.7, 'stuck': 0.7}
+FIT_MIN = {'words': 0.6, 'see': 0.55, 'howto': 0.7, 'stuck': 0.7,
+           'contents': 0.7}
 
 # The cards: one size for every one-page case and one for every spread's
 # left page of a book, the largest that fits its wordiest case, and not
 # under 14 points of VT323 (owner, 2026-12-08: "one size for all one-page
 # cases", "the book reads consistently"). A one-page case that would need
-# less becomes a spread. The largest sizes are the tokens named here.
-CARD_FLOOR = 14.0
+# less becomes a spread. The largest sizes are the tokens named here. A
+# spread's cards may go to 13.5 points ("about 14", the owner's words)
+# since the place strips of 2026-12-08 took 11 mm of every page: the
+# wordiest 9x9 cases of the Portuguese (Portugal) books did not fit at 14
+# on Letter.
+CARD_FLOOR = {'case1': 14.0, 'cards': 13.5}
 CARD_TOKENS = {'case1': '--t-card-one', 'cards': '--t-card'}
+
+
+# The line of page numbers under a case, in points at most (VT323), and
+# the faces whose widths measure it.
+FOOT_MAX = 13.0
+TEXT_FACE = os.path.join(ROOT, 'assets', 'fonts', 'VT323-Regular.ttf')
+BOLD_FACE = os.path.join(ROOT, 'assets', 'fonts', 'Jersey15-Regular.ttf')
+
+
+@functools.lru_cache(maxsize=None)
+def _advances(face):
+    from fontTools.ttLib import TTFont
+    font = TTFont(face)
+    widths, cmap = font['hmtx'], font.getBestCmap()
+    upm = font['head'].unitsPerEm
+    return {code: widths[name][0] / upm for code, name in cmap.items()}
+
+
+def advance(face, text):
+    """The width of [text] in [face], in ems."""
+    widths = _advances(face)
+    return sum(widths.get(ord(c), widths[32]) for c in printable(text))
+
+
+# The band at the top of every page (owner, 2026-12-08): on a chapter's
+# pages the strip of its place, the game's own over a case
+# (assets/art/ui/place_tops/<place>.png, `placeTopOf` in
+# lib/widgets/ui_art.dart: the file is named by the place's id, as the
+# chapter is); elsewhere the mode's own top (lib/theme/mode_look.dart), and
+# for the detective, which has none, a band of its oxblood (book_style.css).
+PLACE_TOPS = os.path.join(ART, 'ui', 'place_tops')
+# The name in the middle of the foot of a page outside a chapter: the line
+# of book.json that heads its section (owner, 2026-12-08 night).
+SECTIONS = {'contents': 'contents', 'howto': 'howToPlay', 'stuck': 'stuck',
+            'words': 'wordsTitle', 'sols': 'solutions'}
+MODE_TOPS = {'cat': 'ui/top_cat.png', 'christmas': 'ui/top_christmas_snow.png'}
+# The height of the mode's top outside the chapters, in millimetres.
+MODE_TOP_H = 9.0
+# How near the paper's top edge the band may come, in millimetres: KDP's
+# least margin without bleed is 0.25 inch (6.35 mm); 1.65 mm more for the
+# trim's tolerance.
+BANNER_TOP = 8.0
+
+
+def place_strip(place):
+    """The strip of a place; a book whose place has none fails the run."""
+    path = os.path.join(PLACE_TOPS, place + '.png')
+    if not os.path.exists(path):
+        raise SystemExit('no strip for the place %s: %s' % (place, path))
+    return path
 
 
 @functools.lru_cache(maxsize=None)
@@ -173,7 +231,7 @@ def card_colour(person):
 
 def card_min(kind):
     points = float(css_tokens()[CARD_TOKENS[kind]].rstrip('pt'))
-    return round(CARD_FLOOR / points, 3)
+    return round(CARD_FLOOR[kind] / points, 3)
 
 
 # The first pictures of words a newcomer needs, on the rules page.
@@ -345,6 +403,31 @@ class Pictures:
         return self._cached(source, 'face/%s_%s.jpg' % (
             rel.replace('/', '_')[:-4], back[1:]), make)
 
+    def strip(self, path):
+        """A place's strip, enlarged three times pixel for pixel (nearest
+        neighbour): pixel art stays crisp in print and in a viewer that
+        smooths what it enlarges (owner, 2026-12-08: "pixel-crisp")."""
+        def make(out):
+            image = Image.open(path).convert('RGBA')
+            image.resize((image.width * 3, image.height * 3),
+                         Image.NEAREST).save(out)
+        return self._cached(path, 'strip/' + os.path.basename(path), make)
+
+    def tiled(self, path, width_mm, height_mm):
+        """The mode's top repeated across [width_mm] at [height_mm], whole
+        pixels three times enlarged, as the game repeats it along its bar."""
+        def make(out):
+            tile = Image.open(path).convert('RGBA')
+            tile = tile.resize((tile.width * 3, tile.height * 3),
+                               Image.NEAREST)
+            width = round(tile.height * width_mm / height_mm)
+            image = Image.new('RGBA', (width, tile.height))
+            for x in range(0, width, tile.width):
+                image.alpha_composite(tile, (x, 0))
+            image.save(out)
+        return self._cached(path, 'tiled/%s_%d.png' % (
+            os.path.basename(path)[:-4], round(width_mm * 10)), make)
+
     def thing(self, art):
         source = os.path.join(ART, art + '.png')
 
@@ -378,12 +461,15 @@ class Book:
             used.update(case['terms'])
         self.terms = [t for t in self.data['terms'] if t['id'] in used]
         self.links = {t['id'] for t in self.terms}
+        for chapter in self.data['chapters']:
+            place_strip(chapter['id'])
         spec = TARGETS[target]
         self.page_w, self.page_h = SIZES[size]
         m = spec['margins']
         self.margins = m
         self.text_w = self.page_w - m['inside'] - m['outside']
         self.text_h = self.page_h - m['top'] - m['bottom']
+        self.foot_pt = self.foot_points()
         self.pics = Pictures(target)
         self.fits = {}
         # 6x6 cases laid out as a spread (`measure`, `shared_layout`).
@@ -457,8 +543,46 @@ class Book:
 
     # -- small pieces
 
+    def foot_points(self):
+        """The size of the line of page numbers under a case: one line in
+        every language (2026-12-08: "...Solution: / page 129." wrapped on a
+        spread's cards page), at most FOOT_MAX points, measured on the faces'
+        own advance widths with three-digit page numbers."""
+        page = self.text['pageAfter'].replace(PAGE_MARK, '888')
+        plain = '%s %s ' % (self.lines['onePerLine'], page + page)
+        bold = self.lines['wordsTitle'] + self.lines['solution']
+        ems = (advance(TEXT_FACE, plain)
+               + advance(BOLD_FACE, bold) * 0.92) * 1.04
+        return round(min(FOOT_MAX, self.text_w / IN * 72 / ems), 2)
+
     def place_of(self, case):
-        return self.data['chapters'][case['chapter'] - 1]['name']
+        return self.chapter_of(case)['name']
+
+    def chapter_of(self, case):
+        return self.data['chapters'][case['chapter'] - 1]
+
+    def strip_size(self, chapter):
+        """The width and height in pixels of a chapter's place strip."""
+        with Image.open(place_strip(chapter['id'])) as image:
+            return image.size
+
+    def banner(self, chapter=None):
+        """The band at the top of a page in place of the running head (owner,
+        2026-12-08: "in the whole chapter in the case and everywhere"): on a
+        chapter's pages the strip of its place, as the game shows it over a
+        case, as wide as the text area; elsewhere the mode's own top, or for
+        the detective, which has none, a slim band of its oxblood."""
+        if chapter is not None:
+            w, h = self.strip_size(chapter)
+            return ('<div class="banner" style="--bh:%.2fmm"><img src="%s">'
+                    '</div>' % (self.text_w * h / w,
+                                self.pics.strip(place_strip(chapter['id']))))
+        top = MODE_TOPS.get(self.book)
+        if not top:
+            return '<div class="banner band"></div>'
+        return ('<div class="banner" style="--bh:%.2fmm"><img src="%s">'
+                '</div>' % (MODE_TOP_H, self.pics.tiled(
+                    os.path.join(ART, top), self.text_w, MODE_TOP_H)))
 
     def case_head(self, case):
         n = self.number[case['id']]
@@ -522,10 +646,14 @@ class Book:
             attrs += ' style="--fit:%s"' % fit
         run = folio = ''
         if head:
-            parts = [self.text['title'], self.text['mode']] + (
-                [place] if place else [])
-            run = '<div class="run">%s</div>' % esc(' \u00b7 '.join(parts))
-            folio = '<div class="folio">%d</div>' % n
+            run = self.banner(place)
+            # The page number in the outer corner, the place or the
+            # section in the middle (owner, 2026-12-08 night).
+            middle = (place['name'] if place is not None
+                      else self.lines.get(SECTIONS.get(kind, ''), ''))
+            folio = ('<div class="folio"><span class="n">%d</span>'
+                     '<span class="where">%s</span><span class="n">%d</span>'
+                     '</div>' % (n, esc(middle), n))
         return ('<section class="page k-%s %s" id="p%d"%s>%s'
                 '<div class="body">%s</div>%s</section>'
                 % (kind, side, n, attrs, run, body, folio))
@@ -548,10 +676,17 @@ class Book:
     def page_contents(self, n, _):
         rows = []
 
-        def line(text, key, after='', cls=''):
-            rows.append('<span class="pg">%d</span><span><a class="%s" '
-                        'href="#%s">%s</a>%s</span>' % (
-                            self.at[key], cls, anchor(key), esc(text), after))
+        def line(text, key, after='', cls='', chapter=None):
+            # A chapter's line with a small strip of its place (owner,
+            # 2026-12-08).
+            strip = ('<img class="strip" style="aspect-ratio:%d/%d" src="%s">'
+                     % (self.strip_size(chapter) + (self.pics.strip(
+                         place_strip(chapter['id'])),))
+                     if chapter else '')
+            rows.append('<span class="pg">%d</span><span class="st">%s</span>'
+                        '<span><a class="%s" href="#%s">%s</a>%s</span>' % (
+                            self.at[key], strip, cls, anchor(key), esc(text),
+                            after))
 
         line(self.lines['howToPlay'], 'howto')
         line(self.lines['wordsTitle'], 'words')
@@ -561,7 +696,7 @@ class Book:
                 continue
             line('%d. %s' % (i + 1, chapter['name']), 'chapter-%d' % (i + 1),
                  ' <span class="lv">(%s)</span>' % esc(', '.join(
-                     self.levels(mine, 'level'))), 'ch')
+                     self.levels(mine, 'level'))), 'ch', chapter)
         line(self.lines['solutions'], 'solutions')
         body = '<h1>%s</h1><div class="toc">%s</div>' % (
             esc(self.lines['contents']), ''.join(rows))
@@ -622,9 +757,12 @@ class Book:
         mine = self.of_chapter(i)
         rows = ''.join(
             '<span class="pg">%s</span><span class="sz">%s</span>'
-            '<a href="#%s">%s</a>' % (
+            '<a href="#%s">%s</a><span class="lv">%s</span>' % (
                 self.case_pages(c), esc('%d\u00d7%d' % (c['rows'], c['cols'])),
-                anchor('case-%s' % c['id']), esc(self.case_head(c)))
+                anchor('case-%s' % c['id']), esc(self.case_head(c)),
+                # The level after the case (owner, 2026-12-08 night), the
+                # words of its own level line.
+                esc(c['tier']))
             for c in mine)
         # A row of the place's drawings (owner, 2026-12-08: the page was
         # mostly empty): the first one-square objects that have one.
@@ -638,7 +776,7 @@ class Book:
                     esc(self.text['chapterHeads'][i]),
                     anchor('chapter-%d' % (i + 1)), esc(chapter['name']),
                     esc(' \u00b7 '.join(self.levels(mine))), rows, vignette))
-        return self.section(n, 'chapter', body, chapter['name'])
+        return self.section(n, 'chapter', body, chapter)
 
     def page_see(self, n, i):
         chapter = self.data['chapters'][i]
@@ -669,7 +807,7 @@ class Book:
                    % (esc(self.lines['areasTitle']),
                       esc(', '.join(chapter['areas'])),
                       esc(self.lines['areasNote'])))
-        return self.section(n, 'see', ''.join(out), chapter['name'])
+        return self.section(n, 'see', ''.join(out), chapter)
 
     # -- cases
 
@@ -724,23 +862,19 @@ class Book:
         return '<div class="ask"><span>%s</span><span class="dots"></span></div>' \
             % esc(case['ask'])
 
-    def foot(self, case, grids=None):
-        """The line of page numbers: the rule of one a row and column, the
-        words, the solution; on a spread's cards page also the way to the
-        grids on page [grids] (owner, 2026-12-08: "Grids →")."""
-        nav = ''
-        if grids:
-            nav = ('<a class="nav" href="#%s">%s <span class="arrow">'
-                   '→</span> %d</a>' % (
-                       anchor('grids-%s' % case['id']),
-                       esc(line_or(self.lines, 'gridsLink')), grids))
-        return ('<p class="foot"><span>%s <a href="#%s">%s</a>%s '
-                '<a href="#%s">%s</a>%s</span>%s</p>' % (
+    def foot(self, case):
+        """The rules line at the foot of a page of cards: the rule of one a
+        row and column, the words, the solution (owner, 2026-12-08 night:
+        at the bottom of every page that carries the cards). The arrows
+        between the pages of a spread went the same night."""
+        return ('<p class="foot" style="font-size:%.2fpt">%s <a href="#%s">'
+                '%s</a>%s <a href="#%s">%s</a>%s</p>' % (
+                    self.foot_pt,
                     esc(self.lines['onePerLine']), anchor('words'),
                     esc(self.lines['wordsTitle']),
                     self.page_after(self.at['words']),
                     anchor('sol-%s' % case['id']), esc(self.lines['solution']),
-                    self.page_after(self.at['sol-%s' % case['id']]), nav))
+                    self.page_after(self.at['sol-%s' % case['id']])))
 
     def page_case1(self, n, case):
         """Up to 6x6: one page, the cards on top, the grid and the practice
@@ -753,65 +887,49 @@ class Book:
         rel = case['maps'][0]
         body = ('%s<div class="gap-top"></div>%s<div class="gap-mid"></div>'
                 '<div class="grids"><div></div><div class="practice-label">%s'
-                '</div><img src="%s"><img src="%s"></div>%s%s'
-                '<div class="gap-end"></div>' % (
+                '</div><img src="%s"><img src="%s"></div>'
+                '<div class="gap-end"></div>%s%s' % (
                     self.case_top(case), self.cards(case),
                     esc(self.lines['practice']), self.pics.map(rel),
                     self.pics.practice(rel), self.ask(case), self.foot(case)))
-        return self.section(n, 'case1', body, self.place_of(case))
+        return self.section(n, 'case1', body, self.chapter_of(case))
 
     def page_cards(self, n, case):
         """The left page of a spread (and the first of three pages): the
-        cards at their own height from the top, the line of page numbers at
-        the foot with the way to the grids (owner, 2026-12-08)."""
+        cards at their own height from the top; at the foot the answer line
+        and under it the rules line (owner, 2026-12-08 night: "The 'Who found
+        the .......' line should be one line above the 'At most one .....' at
+        the bottom")."""
         body = (self.case_top(case) + self.cards(case)
-                + '<div class="spacer"></div>' + self.foot(case, n + 1))
-        return self.section(n, 'cards', body, self.place_of(case))
-
-    def stack_head(self, case, nav=False):
-        """The head of a grid page; with [nav] the way back to the
-        statements (owner, 2026-12-08: "← Statements")."""
-        back = ''
-        if nav:
-            back = ('<a class="nav" href="#%s"><span class="arrow">←'
-                    '</span> %s %d</a>' % (
-                        anchor('case-%s' % case['id']),
-                        esc(line_or(self.lines, 'statementsLink')),
-                        self.at['case-%s' % case['id']]))
-        return ('<div class="stack-head" id="%s"><h2><a href="#%s">%s</a>'
-                '</h2><span class="sub">%s</span>%s</div>' % (
-                    anchor('grids-%s' % case['id']),
-                    anchor('case-%s' % case['id']), esc(self.case_head(case)),
-                    self.sub_line(case), back))
+                + '<div class="spacer"></div>' + self.ask(case)
+                + self.foot(case))
+        return self.section(n, 'cards', body, self.chapter_of(case))
 
     def page_stack(self, n, case):
-        """The right page of a spread: the grid with the answer line under
-        it, as wide as the grid, then "Try ideas here" and the practice
-        grid, the same size; the line of page numbers is on the cards page
-        (owner, 2026-12-08)."""
+        """The right page of a spread: the grid, then "Try ideas here" and
+        the practice grid, the same size (owner, 2026-12-08). No head and no
+        answer line: the grids take their room (owner, 2026-12-08 night; the
+        answer line is on the cards page)."""
         rel = case['maps'][0]
-        body = ('%s<div class="stack"><figure><img src="%s">%s</figure>'
-                '<figure><div class="practice-label">%s</div><img src="%s">'
-                '</figure></div>' % (
-                    self.stack_head(case, True), self.pics.map(rel),
-                    self.ask(case), esc(self.lines['practice']),
+        body = ('<div class="stack two"><img src="%s">'
+                '<div class="practice-label">%s</div><img src="%s"></div>' % (
+                    self.pics.map(rel), esc(self.lines['practice']),
                     self.pics.practice(rel)))
-        return self.section(n, 'stack', body, self.place_of(case))
+        return self.section(n, 'stack', body, self.chapter_of(case))
 
     def page_grid(self, n, case):
         """From 10x10, the second of three pages: the grid alone."""
-        body = ('%s<div class="stack"><figure><img src="%s">%s</figure>'
-                '</div>' % (self.stack_head(case, True),
-                            self.pics.map(case['maps'][0]), self.ask(case)))
-        return self.section(n, 'grid', body, self.place_of(case))
+        body = ('<div class="stack one"><img src="%s"></div>'
+                % self.pics.map(case['maps'][0]))
+        return self.section(n, 'grid', body, self.chapter_of(case))
 
     def page_practice(self, n, case):
         """From 10x10, the third of three pages: the practice grid."""
-        body = ('%s<div class="stack"><figure><div class="practice-label">%s'
-                '</div><img src="%s"></figure></div>' % (
-                    self.stack_head(case, True), esc(self.lines['practice']),
+        body = ('<div class="stack labelled"><div class="practice-label">%s'
+                '</div><img src="%s"></div>' % (
+                    esc(self.lines['practice']),
                     self.pics.practice(case['maps'][0])))
-        return self.section(n, 'practice', body, self.place_of(case))
+        return self.section(n, 'practice', body, self.chapter_of(case))
 
     def page_notes(self, n, i):
         """A ruled page before a spread that would start on a right page
@@ -827,7 +945,7 @@ class Book:
                     esc(self.lines['notes']),
                     ''.join('<img src="%s">' % self.pics.thing(a)
                             for a in arts), '<div></div>' * lines))
-        return self.section(n, 'notes', body, chapter['name'])
+        return self.section(n, 'notes', body, chapter)
 
     def page_sols(self, n, k):
         cells = []
@@ -855,9 +973,10 @@ class Book:
         m = self.margins
         w, h = width or self.page_w, height or self.page_h
         return (':root{--pw:%.2fmm;--ph:%.2fmm;--mt:%.2fmm;--mb:%.2fmm;'
-                '--mi:%.2fmm;--mo:%.2fmm}@page{size:%.2fmm %.2fmm;margin:0}'
+                '--mi:%.2fmm;--mo:%.2fmm;--banner-top:%.2fmm}'
+                '@page{size:%.2fmm %.2fmm;margin:0}'
                 % (w, h, m['top'], m['bottom'], m['inside'], m['outside'],
-                   w, h))
+                   BANNER_TOP, w, h))
 
     def document(self, pages, measure=False, style=None):
         script = ('<script src="%s"></script>' % url(
@@ -1086,7 +1205,8 @@ def print_book(book, chosen, pdf, work):
     geometry = {'w': book.page_w, 'h': book.page_h, 'margins': book.margins,
                 'mirror': TARGETS[book.target]['mirror'],
                 'grid_px': (TARGETS[book.target]['px']['map'],
-                            TARGETS[book.target]['px']['practice'])}
+                            TARGETS[book.target]['px']['practice']),
+                'banner_top': BANNER_TOP}
     problems, notes = check_pdf(pdf, pages, geometry, MIN_SQUARE)
     return problems, notes, pages
 

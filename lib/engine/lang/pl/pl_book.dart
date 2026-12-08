@@ -89,8 +89,6 @@ mixin PlBook on WordingBase, PlNames, PlStory {
     // Owner, 2026-12-08: the HTML books' page range and the links
     // between a spread's cards and its grids.
     BookLine.pagesRange => 'strony {from}–{to}',
-    BookLine.gridsLink => 'Plansze',
-    BookLine.statementsLink => 'Wypowiedzi',
   };
 
   @override

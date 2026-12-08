@@ -496,7 +496,7 @@ const Map<String, RoArea> roAreas = <String, RoArea>{
   'Bedroom': RoArea('Dormitor', 'în', 'dormitor'),
   'Bathroom': RoArea('Baie', 'în', 'baie'),
   'Living Room': RoArea('Living', 'în', 'living'),
-  'Hall': RoArea('Hol', 'în', 'hol'),
+  'Hall': RoArea('Hol', 'pe', 'hol'),
   'Garden': RoArea('Grădină', 'în', 'grădină'),
   'Garage': RoArea('Garaj', 'în', 'garaj'),
   // beach
@@ -582,7 +582,7 @@ const Map<String, RoArea> roAreas = <String, RoArea>{
   'Woods': RoArea('Pădure', 'în', 'pădure'),
   // hotel
   // owner, 2026-12-06 (review walkthrough).
-  'Lobby': RoArea('Hol', 'în', 'hol'),
+  'Lobby': RoArea('Hol', 'pe', 'hol'),
   'Suite': RoArea('Apartament', 'în', 'apartament'),
   // "Pod" also reads as "bridge" (owner, 2026-12-05, problem 108).
   'Attic': RoArea('Mansardă', 'în', 'mansardă'),
@@ -606,7 +606,7 @@ const Map<String, RoArea> roAreas = <String, RoArea>{
   // workshop
   // "Atelier de jucării" (owner, 2026-12-06, TODO 261; "Montaj" until then),
   // the overlap with the "raft de jucării" allowed.
-  'Toy Bench': RoArea('Atelier de jucării', 'în', 'atelier de jucării'),
+  'Toy Bench': RoArea('Atelier de jucării', 'în', 'atelierul de jucării'),
   // Kept (owner, 2026-12-08, row 29: "Atelier de pictură" not taken).
   'Paint Room': RoArea('Vopsitorie', 'în', 'vopsitorie'),
   // The room's name, not its work (problem 123, 2026-12-07; "la
@@ -686,8 +686,8 @@ const Map<String, RoArea> roAreas = <String, RoArea>{
   'Canal': RoArea('Canal', 'pe', 'canal'),
   // festival
   'Main Stage': RoArea('Scena mare', 'pe', 'scena mare'),
-  'Crowd Field': RoArea('Public', 'în', 'public'),
-  'Food Court': RoArea('Gustări', 'la', 'gustări'),
+  'Crowd Field': RoArea('Public', 'printre', 'public', 'cei din'),
+  'Food Court': RoArea('Gustări', 'în', 'gustări', 'zona de'),
   'Campsite': RoArea('Camping', 'în', 'camping'),
   'Chill-Out Tent': RoArea('Cort de relaxare', 'în', 'cortul de relaxare'),
   'Ticket Gate': RoArea('Bilete', 'la', 'bilete'),

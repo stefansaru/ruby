@@ -147,9 +147,17 @@ void main() {
     );
     expect(spot.lit, areaSquares(c, areaLinkOf(a)));
     expect(find.byKey(ValueKey<String>('area-card-$a')), findsOneWidget);
+    // Headed "Area: <name>" (owner, 2026-12-08, input/6).
     expect(
-      find.text(words.name(NameKind.area, c.areas[a].name, place: c.setting)),
-      findsWidgets,
+      find.descendant(
+        of: find.byType(AreaCard),
+        matching: find.text(
+          words.areaCardTitle(
+            words.name(NameKind.area, c.areas[a].name, place: c.setting),
+          ),
+        ),
+      ),
+      findsOneWidget,
     );
     expect(
       find.descendant(

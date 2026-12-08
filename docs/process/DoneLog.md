@@ -1787,3 +1787,23 @@ are already done e.g. the paid app (266), we can approve the new store and reel 
   `lib/widgets/mode_rules.dart`). APP-UX-017, APP-UX-028 and APP-UX-033 amended;
   `test/screens/home_rules_test.dart` (every language, upright and on its side); pictures
   in `output/home_rules/`.
+
+## Six points from the phone (2026-12-08, evening)
+
+The owner's screenshots `input/1.jpeg` to `input/6.jpeg`, ruled the same evening:
+
+- Cats never stand on anything holding water (GEN-081, `waterKinds`): the bathtub blocks a
+  cat again; the Cats pack made again (57 of 600 cases changed); Detective and Christmas
+  as before.
+- Romanian "pe hol" for the Hall and the Lobby; ChatGPT's check of every Romanian area's
+  preposition, two more applied (docs/features/Translation.md).
+- "Wrong square." alone for a square only a hint's walk rules out, every language
+  (APP-GAM-015).
+- The crossing step in the owner's words, every language (GEN-068, docs/Techniques.md).
+- An area's name whole on its first empty squares (APP-UX-008, `tabSpot`); pictures in
+  `output/area_tags/`.
+- The card of an area headed "Area: House", its text a definition, every language.
+- The German Christmas and the Portuguese rule lines of the find (ChatGPT's notes the
+  owner took).
+
+Progress note: `output/progress/six_points_20261208.md`.

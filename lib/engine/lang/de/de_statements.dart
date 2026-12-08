@@ -694,7 +694,8 @@ mixin DeStatements on WordingBase, DeCommon {
       if (climb.isNotEmpty) out.add(climb);
     }
     // The closed water of a Cats case (GEN-070), plain (problem 86).
-    if (mode == Mode.cat && c.areas.any((AreaDef a) => a.closed)) {
+    // Also with a bathtub on the grid, with the bath (GEN-081, 2026-12-08).
+    if (mode == Mode.cat && catsWaterSaid(c)) {
       out.add(catsWaterLine(c));
     }
     // Who is kept out of which areas (GEN-071), named (problem 102).

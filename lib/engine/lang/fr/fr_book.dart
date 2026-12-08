@@ -85,8 +85,6 @@ mixin FrBook on WordingBase, FrCommon {
     // Owner, 2026-12-08: the HTML books' page range and the links
     // between a spread's cards and its grids.
     BookLine.pagesRange => 'pages {from}–{to}',
-    BookLine.gridsLink => 'Grilles',
-    BookLine.statementsLink => 'Déclarations',
   });
 
   @override

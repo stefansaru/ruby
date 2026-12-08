@@ -116,15 +116,14 @@ void main() {
       }
     });
 
-    test('GEN-070 a cat can be on a tree, a bookcase, a boat and, since '
-        '2026-12-07, a bathtub and a statue; not on a trough', () {
+    test('GEN-070 GEN-081 a cat can be on a tree, a bookcase, a boat and, '
+        'since 2026-12-07, a statue; not on a trough nor, since 2026-12-08, '
+        'a bathtub', () {
       for (final yes in <String>[
         'tree', 'cat tree', 'bookcase', 'cardboard box', 'boat', 'raft', //
         'footbridge', 'chair', 'bed',
         // Since 2026-12-05 (GEN-073 and the vehicles ruling).
         'table', 'counter', 'bus',
-        // Owner, 2026-12-07, problem 118: "Everyone, every mode".
-        'bathtub',
         // Owner, 2026-12-07, problem 122: "I think they should be able to
         // stand on statues".
         'statue',
@@ -134,10 +133,12 @@ void main() {
       for (final no in <String>[
         'trough', 'duck', 'swim ring', //
         'canoe', // owner, 2026-12-04: "No canoe"
+        // Owner, 2026-12-08: nothing holding water (GEN-081).
+        'bathtub',
       ]) {
         expect(catCanBeOn[no], isFalse, reason: no);
       }
-      expect(catCanBeOn.values.where((bool b) => b).length, 78);
+      expect(catCanBeOn.values.where((bool b) => b).length, 77);
       // The statue is a cat's seat, not a furniture top: a Cats case writes
       // it `sit`; people keep it blocked.
       final statue = catSettings

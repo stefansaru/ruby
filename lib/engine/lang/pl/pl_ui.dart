@@ -377,6 +377,12 @@ mixin PlUi on WordingBase, PlNames {
   // water says (owner, 2026-12-05, problem 97, "Say the rule").
   @override
   String get catsWaterRule => 'Koty nie wchodzą do wody.';
+
+  /// With a bathtub on the grid (owner, 2026-12-08; GEN-081).
+  // Agent draft (TODO 142).
+  @override
+  String get catsWaterBathRule =>
+      'Koty nie wchodzą do wody, nawet do wanny.';
   // The word the rule line links to the case's water (problem 111).
   @override
   String get catsWaterWord => 'wody';
