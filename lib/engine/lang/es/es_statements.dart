@@ -623,10 +623,32 @@ mixin EsStatements on WordingBase, EsNames, EsCommon {
       ClimbForm.except =>
         'Los gatos pueden subirse a cualquier objeto, '
             'excepto ${objectIn(c, kinds.single, _theObject(c, kinds.single))}.',
-      ClimbForm.list =>
-        'Los gatos también pueden subirse '
-            '${joined(<String>[for (final k in kinds) '${ruleNoun(c, k).al} ${objectMark(c.kinds[k], ruleNoun(c, k).word)}'], 'y')}.',
+      ClimbForm.list => _climbList(c, kinds),
     };
+  }
+
+  /// "Los gatos también pueden subirse a la mesa, y meterse en las cajas
+  /// de cartón.": a kind a cat is in ([esInKinds]) with its own verb (the
+  /// coordinator under the owner's permission, 2026-12-08, a tester's
+  /// question: "subirse a las cajas de cartón" until then).
+  String _climbList(CaseDef c, List<int> kinds) {
+    String named(int k) => objectMark(c.kinds[k], ruleNoun(c, k).word);
+    final up = <String>[
+      for (final k in kinds)
+        if (!esInKinds.contains(c.kinds[k].name)) '${ruleNoun(c, k).al} ${named(k)}',
+    ];
+    final into = <String>[
+      for (final k in kinds)
+        if (esInKinds.contains(c.kinds[k].name)) 'en ${ruleNoun(c, k).el} ${named(k)}',
+    ];
+    if (into.isEmpty) {
+      return 'Los gatos también pueden subirse ${joined(up, 'y')}.';
+    }
+    if (up.isEmpty) {
+      return 'Los gatos también pueden meterse ${joined(into, 'y')}.';
+    }
+    return 'Los gatos también pueden subirse ${joined(up, 'y')}, y meterse '
+        '${joined(into, 'y')}.';
   }
 
   /// Agent draft of the owner's English of 2026-12-05 (GEN-071 as amended,

@@ -680,8 +680,14 @@ mixin ItStatements on WordingBase, ItNames, ItCommon {
     final kinds = <String>[
       for (final k in line.kinds) _linked(c, k, onWord(c, k, Mode.christmas)),
     ];
-    final never = kinds.isEmpty ? '' : ', mai ${kinds.join(' né ')}';
     String say(String who, {required bool one}) {
+      // The "mai" part with its own verb: "e non salgono mai sulle
+      // panchine, né sulla slitta" (the coordinator under the owner's
+      // permission, 2026-12-08, a tester's question; ", mai sulle panchine
+      // né ..." had no verb until then).
+      final never = kinds.isEmpty
+          ? ''
+          : ' e non ${one ? 'sale' : 'salgono'} mai ${kinds.join(', né ')}';
       if (areas.isEmpty) {
         return '$who non ${one ? 'sta' : 'stanno'} mai ${kinds.join(' né ')}.';
       }

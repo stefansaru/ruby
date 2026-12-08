@@ -1667,3 +1667,34 @@ Written into this log by the docs audit of 2026-12-06. Not seen on a phone (TODO
   got ready only once the doors have popped. Summed peak of three pops on the same
   sample 1.156 before, 0.826 after; at their 180 ms offsets 0.465 before, 0.333 after.
   Not heard on a phone.
+
+## The owner's walkthrough of the open decisions (2026-12-08)
+
+Every open translation row and tester question ruled by the owner by multiple choice (the
+testers' questions by the coordinator under the owner's permission) and applied; the
+rulings, with their reasons, in docs/features/Translation.md, "The owner's walkthrough
+of 2026-12-08"; what they replaced in docs/History.md. All non-English text agent drafts
+(TODO 142).
+
+- Romanian: the 22 open rows of 2026-12-07 (17 taken, the mitten "mănușă de lână", three
+  kept), "Dacă numărăm și ..." in every counting frame and lesson 9, "În față".
+- The six names undone on 2026-12-07 applied (Spanish "Campamento", "Patio", "Jardín";
+  Polish "Klatka schodowa"; Brazil "Loja de Departamentos", "Cabana de Pesca"; Portugal
+  "coroa de Natal"), with the overlaps `flats|Stairwell / steps` (pl) and Romanian Flower
+  Rows / flower bed and / flower stall.
+- In every language: the cake stand is a cake; Winter City's Uptown is the Old Town;
+  British "Block of Flats" (US "Apartment Building"); the hint's "must be on"; "Wrong
+  square: the hint shows why."; the Area card one sentence; "Cats can be in it." for a
+  kind a cat is in, and the Cats "On" card's "a tall bookcase ... Being in ... counts as
+  being on it"; the Christmas rules card's fifth line "Each case may add its own rule,
+  shown under the grid.".
+- The testers' questions: Italian "Molto difficile", "Sala del riposo", the rule line's
+  "e non salgono mai ..."; Spanish "cajón de madera", "y meterse en las cajas de cartón";
+  Polish "jako", "na nim / na niej / na nich"; Portuguese each object's own "em cima" /
+  "dentro" in the Cats line (`ptInKinds`), "por isso" in Brazil's hints, "Nunca há duas
+  pessoas na mesma linha nem na mesma coluna."; German "können darauf sein",
+  "Lektionen".
+- The packs made again: 27 titles changed (Detective huge 1, Cats 5, Christmas 21), the
+  puzzles the same (only `title` lines differ); the lessons not (`tool/lessons.txt`
+  unchanged). Tests updated: the two Romanian rule-line expectations, the Spanish
+  crate's pair out of the alike list. Left: TODO 267.

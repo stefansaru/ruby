@@ -3651,7 +3651,7 @@ solution A=1:4:3 B=1:2:4 C=1:1:5 D=1:5:1 V=1:3:2
 ''',
   '''
 case cat-easy-030
-title The Treasured Sock in the Deck
+title The Treasured Sock in the Cabin
 setting ship
 area A Hold
 area B Cabin
@@ -8764,7 +8764,7 @@ solution A=1:3:1 B=1:6:2 C=1:2:5 D=1:5:6 E=1:1:4 F=1:4:3 V=1:7:7
 ''',
   '''
 case cat-normal-056
-title The Last Collar Bell in the Flower Rows
+title The Last Collar Bell in the Canal Side
 setting flowers
 area A Flower Rows
 area B Tea Garden
@@ -14226,7 +14226,7 @@ solution A=1:2:2 B=2:3:4 C=1:3:4 D=2:4:3 E=2:2:1 F=2:1:2 G=1:4:1 V=1:1:3
 ''',
   '''
 case cat-hard-058
-title The Curious Cat Treat Bag in the Stairwell
+title The Curious Cat Treat Bag in the Bedroom
 setting flats
 area A Courtyard
 area B Cellar
@@ -20148,7 +20148,7 @@ solution A=1:1:2 B=1:7:1 C=1:6:6 D=1:5:4 E=1:2:7 F=1:4:5 V=1:3:3
 ''',
   '''
 case cat-expert-058
-title The Unlucky Cat Treat Bag in the Stairwell
+title The Unlucky Cat Treat Bag in the Bedroom
 setting flats
 rule liar
 area A Laundry
@@ -27024,7 +27024,7 @@ solution A=1:11:5 B=1:8:7 C=1:10:2 D=1:7:6 E=1:9:9 F=1:1:8 G=1:3:10 H=1:2:1 I=1:
 ''',
   '''
 case cat-huge-058
-title The Lost Cat Treat Bag in the Stairwell
+title The Lost Cat Treat Bag in the Bedroom
 setting flats
 area A Cellar
 area B Bedroom

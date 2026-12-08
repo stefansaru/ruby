@@ -67,6 +67,13 @@ const Map<String, String> usGrids = <String, String>{
   'First Floor': 'Second Floor',
 };
 
+/// Places (`NameKind.place`): the Cats' "Apartment Building" stays
+/// American where British English says "Block of Flats" (owner,
+/// 2026-12-08).
+const Map<String, String> usPlaces = <String, String>{
+  'flats': 'Apartment Building',
+};
+
 /// Finds (`NameKind.find`).
 const Map<String, String> usFinds = <String, String>{
   'wool': 'ball of yarn',
@@ -160,7 +167,7 @@ class WordingEnUs extends WordingEnGb {
     NameKind.find => usFinds,
     NameKind.titleAdjective => usTitleAdjectives,
     NameKind.titleNoun => usTitleNouns,
-    NameKind.place ||
+    NameKind.place => usPlaces,
     NameKind.trait ||
     NameKind.lost ||
     NameKind.opening => null,

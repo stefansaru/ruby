@@ -107,7 +107,9 @@ mixin RoStory on WordingBase, RoNames, RoCommon {
         'adevărate, în afară de cazurile în care o regulă spune că una este '
         'falsă.';
     final place =
-        '**Pune pe grilă.** $each primește o căsuță. **$never** pe același '
+        // "Așază" (owner, 2026-12-08, row 25; "primește o căsuță" until
+        // then). [each] is "Fiecare persoană": said as its object here.
+        '**Pune pe grilă.** Așază ${each[0].toLowerCase()}${each.substring(1)} pe câte o căsuță. **$never** pe același '
         'rând sau pe aceeași coloană. Un obiect închis la culoare își '
         'blochează căsuța; ${mode == Mode.cat ? 'o pisică poate sta pe unul '
                   'deschis la culoare. Pisicile nu intră în apă.' : 'pe unul '
@@ -207,7 +209,8 @@ mixin RoHints on WordingBase, RoNames, RoCommon, RoStatements, RoStory {
         };
       case WrongReason.walk:
     }
-    return '$head.';
+    // The English "Wrong square: the hint shows why." (owner, 2026-12-08).
+    return '$head: indiciul arată de ce.';
   }
 
   @override
@@ -316,7 +319,8 @@ mixin RoHints on WordingBase, RoNames, RoCommon, RoStatements, RoStory {
         return because(c, s.clue, mode, lie);
       case Technique.single:
         final cell = c.cells[s.placed!];
-        return '${piece(c, s.person!, mode, first: true)} este pe '
+        // "trebuie să fie pe", the English "must be on" (owner, 2026-12-08).
+        return '${piece(c, s.person!, mode, first: true)} trebuie să fie pe '
             '**${square(c, s.placed!)}**, deci **rândul ${cell.row + 1}** și '
             '**coloana ${cell.col + 1}** ${two ? 'de acolo ' : ''}sunt '
             'ocupate.';
@@ -354,16 +358,19 @@ mixin RoHints on WordingBase, RoNames, RoCommon, RoStatements, RoStory {
               'fi $that.';
         }
         // Each square tested on its own (owner, 2026-12-06 (review walkthrough)).
+        // ChatGPT's final line (owner, 2026-12-08, the walkthrough of the
+        // open rows, row 15: "fie rândul, fie coloana" read as only one of
+        // the two).
         final out = s.squaresOut;
         final list = joined(<String>[for (final x in out) '**${square(c, x)}**'], 'și');
         if (out.length == 1) {
-          return 'Fiecare căsuță rămasă pentru ${forWhom(s.person)} are, cu '
-              'căsuța $list, fie rândul, fie coloana în comun. De aceea nimeni '
-              'altcineva nu poate sta acolo.';
+          return 'Fiecare căsuță rămasă pentru ${forWhom(s.person)} este pe '
+              'același rând sau pe aceeași coloană cu căsuța de la $list. Așa '
+              'că nimeni altcineva nu poate sta în acea căsuță.';
         }
-        return 'Fiecare căsuță rămasă pentru ${forWhom(s.person)} are, cu '
-            'fiecare dintre căsuțele $list, fie rândul, fie coloana în comun. '
-            'De aceea nimeni altcineva nu poate sta pe '
+        return 'Fiecare căsuță rămasă pentru ${forWhom(s.person)} este pe '
+            'același rând sau pe aceeași coloană cu fiecare dintre căsuțele '
+            '$list. Așa că nimeni altcineva nu poate sta în '
             '${out.length == 2 ? 'niciuna dintre cele două căsuțe' : 'niciuna dintre ele'}.';
       case Technique.subset:
         // The group named and its lines listed (2026-12-02, TODO 186).
@@ -416,9 +423,11 @@ mixin RoHints on WordingBase, RoNames, RoCommon, RoStatements, RoStory {
         return 'O căsuță pentru ${forWhom(s.person)} nu se potrivește, deci '
             'este eliminată.';
       case Technique.liarSplit:
-        // owner, 2026-12-06 (review walkthrough).
-        return 'Exact o afirmație este falsă. Ia afirmațiile pe rând și vezi '
-            'ce se întâmplă dacă fiecare, pe rând, este cea falsă.';
+        // ChatGPT's final line (owner, 2026-12-08, the walkthrough of the
+        // open rows, row 17: the rule first, as the English; "... vezi ce
+        // se întâmplă dacă fiecare, pe rând, este cea falsă" until then).
+        return 'Exact o afirmație este falsă. Ia afirmațiile pe rând și, de '
+            'fiecare dată, presupune că doar aceea este falsă.';
     }
   }
 

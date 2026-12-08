@@ -124,10 +124,11 @@ class WordingPtPt extends WordingPtBr {
   @override
   String get precisaTer => 'tem de ter';
 
-  /// "por isso", as every other hint here (ChatGPT + Gemini review,
-  /// 2026-12-06: "então" was Brazil's).
+  /// "porquê", Portugal's (Brazil "por quê"; 2026-12-08). Brazil says
+  /// "por isso" too since 2026-12-08, so Portugal no longer overrides
+  /// `entao`.
   @override
-  String get entao => 'por isso';
+  String get porQue => 'porquê';
 
   /// « » as Portugal quotes (ChatGPT + Gemini review, 2026-12-06).
   @override

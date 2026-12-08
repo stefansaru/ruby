@@ -138,7 +138,7 @@ const Map<String, EsNoun> esPlurals = <String, EsNoun>{
   'corner sofa': EsNoun.mp('sofás de esquina'),
   'counter': EsNoun.mp('mostradores'),
   'cow': EsNoun.fp('vacas'),
-  'crate': EsNoun.fp('cajas'),
+  'crate': EsNoun.mp('cajones de madera'),
   'desk': EsNoun.mp('escritorios'),
   'driver seat': EsNoun.mp('asientos del maquinista'),
   'duck': EsNoun.mp('patos'),
@@ -234,7 +234,10 @@ const Map<String, EsNoun> esObjects = <String, EsNoun>{
   'corner sofa': EsNoun.m('sofá de esquina'),
   'counter': EsNoun.m('mostrador'),
   'cow': EsNoun.f('vaca'),
-  'crate': EsNoun.f('caja'),
+  // "cajón de madera" (the coordinator under the owner's permission,
+  // 2026-12-08, a tester's question: "caja" read as the cardboard box,
+  // "caja de cartón"); "caja" until then.
+  'crate': EsNoun.m('cajón de madera'),
   'desk': EsNoun.m('escritorio'),
   'display case': EsNoun.f('vitrina'),
   'service counter': EsNoun.f('ventanilla'),
@@ -312,7 +315,9 @@ const Map<String, EsNoun> esObjects = <String, EsNoun>{
   // 2026-12-06; "repisa de tarros de caramelos" until then).
   'sweet jar shelf': EsNoun.f('repisa de caramelos'),
   'coffee sacks': EsNoun.mp('sacos de café'),
-  'cake stand': EsNoun.m('soporte para tartas'),
+  // The cake one sees, not its stand (owner, 2026-12-08: "can't we use
+  // simply cake/tort in every language?"; "soporte para tartas" until then).
+  'cake stand': EsNoun.f('tarta'),
   'toy shelf': EsNoun.f('repisa de peluches'),
   'bread oven': EsNoun.m('horno de pan'),
   'bread rack': EsNoun.m('estante de pan'),
@@ -645,9 +650,10 @@ const Map<String, EsNoun> esAreas = <String, EsNoun>{
   'Snowy Lane': EsNoun.f('Calle nevada'),
   'Snowy Park': EsNoun.m('Parque'),
   // "Patio", the plain name as the English tab "Yard" (open rows of
-  // 2026-12-07), changes the Christmas titles (GEN-033): kept, with the
-  // owner.
-  'Snowy Yard': EsNoun.m('Patio nevado'),
+  // 2026-12-07); undone that day because it changed Christmas titles
+  // (GEN-033), applied with the packs made again (owner, 2026-12-08:
+  // "Apply all, remake packs"). "Patio nevado" until then.
+  'Snowy Yard': EsNoun.m('Patio'),
   'Spice Lane': EsNoun.f('Calle de especias'),
   'Spring': EsNoun.m('Manantial'),
   'Square': EsNoun.f('Plaza'),
@@ -672,11 +678,12 @@ const Map<String, EsNoun> esAreas = <String, EsNoun>{
   'Tea Stall': EsNoun.m('Puesto de té'),
   'Temple': EsNoun.m('Templo'),
   'Temple Steps': EsNoun.f('Escalinata'),
-  // "Campamento", the place and not the activity (open rows of
-  // 2026-12-07), is also the Caravan Camp's name and the camp's own: a
-  // Detective title then reads twice in Spanish (GEN-033). Kept, with the
-  // owner.
-  'Tents': EsNoun.f('Acampada'),
+  // "Campamento", the place and not the activity "Acampada" (open rows of
+  // 2026-12-07). Undone that day because it is also the Caravan Camp's
+  // name and the camp's own, so a Detective title read twice in Spanish
+  // (GEN-033); applied with the packs made again (owner, 2026-12-08:
+  // "Apply all, remake packs").
+  'Tents': EsNoun.m('Campamento'),
   'Terrace': EsNoun.f('Terraza'),
   'Thicket': EsNoun.m('Matorral'),
   'Ticket Gate': EsNoun.f('Entrada'),
@@ -708,9 +715,10 @@ const Map<String, EsNoun> esAreas = <String, EsNoun>{
   'Roofs': EsNoun.mp('Tejados'),
   'Sledge Hill': EsNoun.f('Cuesta'),
   // "Jardín", the plain name as the English tab "Garden" (open rows of
-  // 2026-12-07), changes the Christmas titles (GEN-033): kept, with the
-  // owner.
-  'Snowy Garden': EsNoun.m('Jardín nevado'),
+  // 2026-12-07); undone that day because it changed Christmas titles
+  // (GEN-033), applied with the packs made again (owner, 2026-12-08:
+  // "Apply all, remake packs"). "Jardín nevado" until then.
+  'Snowy Garden': EsNoun.m('Jardín'),
   'Snowy Lawn': EsNoun.m('Césped'),
   'Snowy Path': EsNoun.m('Sendero'),
 };
@@ -768,7 +776,9 @@ const Map<String, String> esGrids = <String, String>{
   'New Bazaar': 'Bazar nuevo',
   'North Side': 'Parte norte',
   'South Side': 'Parte sur',
-  'Uptown': 'Parte alta',
+  // The English "Old Town" in every language (owner, 2026-12-08: "make sure
+  // all languages translate the same"); "Parte alta" until then.
+  'Uptown': 'Casco antiguo',
   'Downtown': 'Centro',
   'Upper Slope': 'Pista alta',
   'Lower Slope': 'Pista baja',

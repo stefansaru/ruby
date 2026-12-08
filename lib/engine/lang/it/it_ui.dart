@@ -33,7 +33,10 @@ mixin ItUi on WordingBase, ItNames, ItCommon {
     Tier.normal => 'Normale',
     Tier.hard => 'Difficile',
     Tier.expert => 'Esperto',
-    Tier.huge => 'Durissimo',
+    // "Molto difficile", as "Molto facile" (the coordinator under the
+    // owner's permission, 2026-12-08, a tester's question; "Durissimo"
+    // until then).
+    Tier.huge => 'Molto difficile',
   };
 
   @override
@@ -82,6 +85,12 @@ mixin ItUi on WordingBase, ItNames, ItCommon {
             'trovata.',
         'thing',
       ),
+      // The English "Each case may add its own rule, shown under the grid."
+      // (owner, 2026-12-08). Agent draft (TODO 142).
+      (
+        'Ogni caso può aggiungere una sua regola, scritta sotto la griglia.',
+        'friend',
+      ),
     ],
   };
 
@@ -101,8 +110,14 @@ mixin ItUi on WordingBase, ItNames, ItCommon {
       ObjectUse.getIn => '$who possono starci dentro.',
       ObjectUse.standOn => '$who possono starci sopra.',
       ObjectUse.nobody => 'Nessuno può stare qui.',
-      ObjectUse.catsOnTop => 'I gatti possono sedersi sopra.',
-      ObjectUse.catsOn => 'I gatti possono starci sopra.',
+      // A kind a cat is in says so (the English "Cats can be in it.",
+      // owner, 2026-12-08; [itInKinds]).
+      ObjectUse.catsOnTop => itInKinds.contains(object)
+          ? 'I gatti possono starci dentro.'
+          : 'I gatti possono sedersi sopra.',
+      ObjectUse.catsOn => itInKinds.contains(object)
+          ? 'I gatti possono starci dentro.'
+          : 'I gatti possono starci sopra.',
       ObjectUse.noCat => 'Nessun gatto può stare qui.',
       ObjectUse.reindeerFrosty => 'Le renne e Frosty non possono stare qui.',
     };

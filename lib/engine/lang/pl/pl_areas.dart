@@ -170,10 +170,12 @@ const Map<String, Place> plAreas = <String, Place>{
   'Entrance': Place('Wejście', 'przy', 'wejściu'),
   'Commentary Box': Place('Kabina', 'w', 'kabinie'),
   // flats
-  // "Klatka schodowa" (all four, open rows of 2026-12-07) makes cat titles
-  // of 46 to 48 letters ("... na klatce schodowej", GEN-033): kept, with
-  // the owner.
-  'Stairwell': Place('Podest', 'na', 'podeście'),
+  // "Klatka schodowa" (all four, open rows of 2026-12-07: "Podest" is only
+  // the landing). Undone that day for cat titles of 46 to 48 letters
+  // (GEN-033); applied with the packs made again (owner, 2026-12-08:
+  // "Apply all, remake packs"). Shares "schod" with the steps "schodki":
+  // an approved overlap in test/lang/area_names_test.dart.
+  'Stairwell': Place('Klatka schodowa', 'na', 'klatce schodowej'),
   'Flat 1': Place('Mieszkanie 1', 'w', 'mieszkaniu 1'),
   'Flat 2': Place('Mieszkanie 2', 'w', 'mieszkaniu 2'),
   'Laundry': Place('Pralnia', 'w', 'pralni'),
@@ -418,7 +420,9 @@ const Map<String, String> plGrids = <String, String>{
   'New Bazaar': 'Nowy bazar',
   'North Side': 'Strona północna',
   'South Side': 'Strona południowa',
-  'Uptown': 'Górne miasto',
+  // The English "Old Town" in every language (owner, 2026-12-08: "make sure
+  // all languages translate the same"); "Górne miasto" until then.
+  'Uptown': 'Stare Miasto',
   'Downtown': 'Dolne miasto',
   'Upper Slope': 'Górny stok',
   'Lower Slope': 'Dolny stok',

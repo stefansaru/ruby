@@ -426,7 +426,9 @@ const Map<String, String> frLessons = <String, String>{
   "Tap the square on the Terrace.":
       "Touchez la case de la Terrasse.",
   'More in one area':
-      'Plus de monde dans une zone',
+      // owner, 2026-12-08 (TODO 267 b): "nombreux" fits people and cats
+      // alike; "Plus de monde dans une zone" until then.
+      'Plus nombreux dans une zone',
   "Counting {V}, **more** were in the Garden than in the Lobby. Nobody is left for the Lobby, so someone was in the Garden. {TheV} is with {D}, so it is {A}.":
       "En comptant {V}, il y en avait **plus** dans le Jardin que dans le Hall. Il ne reste personne pour le Hall, donc quelqu'un était dans le Jardin. {TheV} est avec {D} : c'est donc {A}.",
   'In the Garden, columns 1, 3 and 4 are taken.':

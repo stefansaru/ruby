@@ -143,6 +143,12 @@ mixin FrUi on WordingBase, FrCommon {
         "L'ami qui était seul avec l'objet perdu dans une zone l'a trouvé.",
         'thing',
       ),
+      // The English "Each case may add its own rule, shown under the grid."
+      // (owner, 2026-12-08). Agent draft (TODO 142).
+      (
+        'Chaque enquête peut ajouter sa propre règle, écrite sous la grille.',
+        'friend',
+      ),
     ],
   };
 

@@ -1063,18 +1063,12 @@ owner), and what was applied, before and after, in
 
 - **Applied, 45 of the 51**: French 9, Spanish 10, Polish 5, Portuguese (Brazil) 8,
   Portuguese (Portugal) 4, German 5, Italian 4.
-- **Undone, 6, because a name made a pack differ (GEN-033)**, each kept as it was and
-  left with the owner (the reason is in a comment at the name): Spanish "Campamento" for
-  the Tents (also the Caravan Camp's name and the camp's, so a Detective title read twice
-  in Spanish); Spanish "Patio" / "Jardín" for the Snowy Yard and Snowy Garden (shorter,
-  they let Christmas titles fit that did not, and about ten titles moved); Polish
-  "Klatka schodowa" for the Stairwell (cat titles of 46 to 48 letters, "... na klatce
-  schodowej"); Brazil "Loja de Departamentos" (44) and "Cabana de Pesca" (43); Portugal
-  "coroa de Natal" for the wreath (Christmas titles of 43 to 46). No shorter natural name
-  was found for these. Two Brazilian names took a shorter natural variant instead:
+- **Six names that changed a title** (GEN-033) were undone that day and applied with
+  the packs made again on 2026-12-08 (next section; the day's undoing is in
+  `docs/History.md`). Two Brazilian names took a shorter natural variant instead:
   "Recanto da Leitura" for the Reading Nook (not "Cantinho da Leitura", 43 in a cat
   title) and "Jardim Suspenso" for the Rooftop Garden (not "Jardim no Terraço", 43 and
-  46). The packs are unchanged.
+  46).
 - **Notable changes.** Polish says "wypowiedź" (feminine) for a statement everywhere,
   not "zeznanie", testimony to the police or a court (the ruling of 2026-12-07, no crime
   words): "Jeszcze jedna wypowiedź", "Dokładnie **jedna** wypowiedź jest **fałszywa**",
@@ -1096,10 +1090,134 @@ owner), and what was applied, before and after, in
   and / flower stall ("Vialetti fioriti", "bancarella dei mazzi di fiori"), Brazil Mail
   Room / mail sacks and / postbox ("Sala do Correio"; Portugal reads it too, the same two
   entries) and Christmas Market / fir tree ("Feira de Natal").
-- **With the owner**: the 23 rows of Romanian (22) and English (US) (1), untouched, and
-  the 6 undone above.
+- **The rows left with the owner** (Romanian 22, English (US) 1) were ruled on
+  2026-12-08 (next section).
 
 *Why:* the owner asked to close what convinces; every applied row has two or more of the
 four opinions behind it (ChatGPT's first and final, Gemini, the agent), and a row that
-changes a shipped title is not applied without the owner (the round regenerated no
-pack).
+changes a shipped title is not applied without the owner.
+
+## The owner's walkthrough of 2026-12-08
+
+The owner went through every open decision with the coordinator on 2026-12-08 and ruled
+each by multiple choice; the testers' questions of the exploratory round
+(`output/exploratory/{en,fr-es,it-pl,pt,ro-de}.md`) the coordinator decided under the
+owner's permission. Every non-English line below is an agent draft (TODO 142). Sources:
+`output/translation/ai/open_rows_decisions_1207.md` (the Romanian rows and their texts)
+and `output/translation/ai/open_rows_applied_1207.md` (the six undone names).
+
+**Romanian (the 22 rows).** *Why, for all:* each takes the line two or more of the four
+opinions (ChatGPT's first and final, Gemini, the agent) agreed on; the owner read them.
+
+- Taken: row 2 and 21, the counting lead-in "**Dacă numărăm și** rubinul, ..." in
+  `Count`, `More` and `Others` (so in the hint "Afirmație despre toți", which quotes the
+  statement), lesson 9 step 7 rewritten ("Dacă numărăm și {V}, exact **2** erau pe câte
+  un scaun. {B} stă pe un scaun. Scaunul din hol e pe același rând cu {B}, așa că pe
+  scaunul din grădină era cineva sau {V}.") and lesson 8 step 7's "Dacă numeri" made
+  "Dacă numărăm" the same; row 3 Gym "Sală de sport"; row 5 the Licences tick "Ține
+  cont de majuscule"; row 6 Christmas Market "Târg de Crăciun"; row 9 the Row and column
+  card "Numele unei căsuțe spune și coloana, și rândul: **coloana 3, rândul 2**. Pe un
+  rând nu sunt niciodată două persoane, și nici pe o coloană."; row 10 the Area card in
+  two sentences ("O parte a grilei, mărginită de pereți groși. Numele ei este scris pe o
+  etichetă."); row 13 "iar coloana poate fi oricare"; row 14 the Steps card ("Ca să afli
+  câți **pași** sunt între două căsuțe, adună ..."); row 15 the intersection hint
+  ("Fiecare căsuță rămasă pentru **Ben** este pe același rând sau pe aceeași coloană cu
+  căsuța de la **coloana 2, rândul 2**. Așa că nimeni altcineva nu poate sta în acea
+  căsuță."); row 17 liarSplit ("Exact o afirmație este falsă. Ia afirmațiile pe rând și,
+  de fiecare dată, presupune că doar aceea este falsă."); row 18 lesson 1 step 6 without
+  "câte" (title unchanged); row 20 lesson 8's subtitle "Singur, singur cu, mai era 1, mai
+  mulți; cum numeri {V}"; row 22 lesson 12 step 4 "vecine cu cea pe care stă {D}"; row 24
+  the area and object rule line only, the object with its own verb ("Frosty nu intră în
+  **bucătărie** și nu stă niciodată pe **sanie**."; the "doar" line keeps its comma); row
+  25 the books' Place line "Așază fiecare persoană pe câte o căsuță."; row 27 Flower Rows
+  "Alei cu flori" ("pe aleile cu flori"), with two approved overlaps (flower bed, flower
+  stall) in `test/lang/area_names_test.dart`.
+- Row 1, the mitten: "**mănușă de lână**" in all its forms (the owner's own choice, not
+  "mănușă cu un deget"); the title word stays "Mănușă".
+- Kept: row 4 Uptown "Centrul vechi" (and the English follows it, below), row 29
+  "Vopsitorie", row 30 "Sala jucăriilor" / "Sala de împachetat", "mai mulți" in Cats.
+- The glossary heading "În fața" is "În față" (owner: "because besides door there can be
+  also windows": the heading names no noun after it).
+
+**The six names undone on 2026-12-07 (GEN-033), applied** (owner: "Apply all, remake
+packs"; only titles may change, the puzzles stay): Spanish Tents "Campamento" (m.),
+Snowy Yard "Patio" and Snowy Garden "Jardín"; Polish Stairwell "Klatka schodowa" ("na
+klatce schodowej"), with the approved overlap `flats|Stairwell / steps`; Brazil "Loja de
+Departamentos" and "Cabana de Pesca"; Portugal's wreath "coroa de Natal" (the lost thing
+and the title word). *Why:* each is the natural name all reviewers agreed on; a title
+that no longer fits or reads twice takes another area's name in the regeneration.
+
+**Names in every language.**
+
+- The cake stand is a **cake** (owner: "can't we use simply cake/tort in every
+  language?"): en "cake" (the kind id stays "cake stand"), ro "tort", fr "gâteau", de
+  "Torte", it "torta", es "tarta", pl "tort", pt "bolo". *Why:* the drawing is a cake on a
+  raised stand; the cake is what one sees.
+- Winter City's grid **Uptown** is the **Old Town** (owner: keep Romanian "Centrul
+  vechi" and "make sure all languages translate the same"): en "Old Town" (`enGrids`), de
+  "Altstadt", fr "Vieille ville", it "Centro storico", es "Casco antiguo", pl "Stare
+  Miasto", Brazil "Centro Histórico", Portugal "Cidade Velha". Its partner stays
+  Downtown. *Why:* one meaning in every language; "Oberstadt", "Parte alta", "Cidade
+  Alta" said a part up the hill, the Romanian an old centre.
+- English (UK): the Cats place "flats" is the **Block of Flats**; English (US) keeps
+  "Apartment Building" (`usPlaces`). *Why:* the British word.
+- English (US) keeps "cash register" for the shop counter.
+
+**English sentences** (a change in every language, each in its own grammar):
+
+1. The hint step of a deduced placement: "**Cora** must be on **column 10, row 1**, so
+   ..." ("is on" until then). *Why:* the step deduces the square. ro "trebuie să fie
+   pe", fr "doit être sur", de "muss auf dem Feld ... sein", it "deve essere nella", es
+   "tiene que estar en", pl "musi być" / "muszą być", pt "deve estar na".
+2. A wrong square whose reason is a chain (`WrongReason.walk`): "Wrong square: the hint
+   shows why." ("Wrong square." until then). *Why:* the bare line told the player
+   nothing to do. ro "indiciul arată de ce", fr "l'indice montre pourquoi", de "Der Tipp
+   zeigt, warum", it "l'indizio mostra perché", es "la pista muestra por qué", pl
+   "podpowiedź pokazuje, dlaczego", Brazil "a dica mostra por quê", Portugal "a pista
+   mostra porquê".
+3. The Area card loses "Everyone in the same area shares it." (and its counterpart in
+   every language). *Why:* it said nothing the first sentence does not.
+4. Cats: a kind a cat is in (`enInKinds`: cardboard box, basket, tree, cat bed...) says
+   "Cats can be in it." on its card (French and Spanish did already; ro "Pisicile pot fi
+   în el/ea", de "Katzen können darin sein", it "I gatti possono starci dentro", pl
+   "Koty mogą być w kartonie", pt "Os gatos podem ficar dentro", the tree excepted in
+   Portuguese, `ptInKinds`). The Cats "On" card: "... a chair, a tall bookcase, a tree.
+   Being **in** a tree, a box or a basket counts as being on it." *Why:* "sit on top of"
+   a box a cat is in contradicted the statements.
+5. The Christmas rules card of the menu ends with "Each case may add its own rule, shown
+   under the grid." (`modeRules`, with a friend's head). *Why:* the reindeer and Frosty
+   rules of a case are told under its grid, and the card did not say so.
+
+**The testers' questions, decided by the coordinator under the owner's permission.**
+
+- Italian: Very hard "Molto difficile" (as "Molto facile"; "Durissimo" until then); the
+  Nap Room "Sala del riposo" ("Sala nanna" is baby talk); the Christmas rule line's
+  "mai" part with its verb: "Le renne non entrano nella Stalla e non salgono mai sulle
+  panchine, né sulla slitta."
+- Spanish: the crate "cajón de madera" (it was "caja", one word with the cardboard box
+  "caja de cartón"; the pair left `object_names_test.dart`'s list of alike names); the
+  Cats rule line "Los gatos también pueden subirse a la lavadora, y meterse en las cajas
+  de cartón." (a kind a cat is in with "meterse en").
+- Polish: "Jeśli policzyć X **jako** ..." ("jak", "like", until then); the object card
+  agrees with its object, "na nim", "na niej", "na nich" ("na tym" kept for an object
+  with no Polish noun), and a kind a cat is in says where ("Koty mogą być w kartonie.").
+- Portuguese: the Cats rule line names each object with its own word ("em cima da
+  máquina de lavar, dentro das caixas de papelão e em cima dos guarda-roupas",
+  `ptInKinds`); Brazil's hints say "por isso" as Portugal's ("então" until then); the Row
+  and column card "Nunca há duas pessoas na mesma linha nem na mesma coluna." (both
+  countries; "Só uma das pessoas fica em cada linha" read as one in every row).
+- German: the standOn card "können darauf sein" (one sits on a chair; "darauf stehen"
+  until then); the lessons tab "Lektionen" ("Anleitung", a manual, until then).
+- French lesson 08's step title is "Plus nombreux dans une zone" (owner, 2026-12-08,
+  TODO 267: "nombreux" fits people and cats alike; "Plus de monde dans une zone" until
+  then; the statement says "il y en avait **plus**" since the open rows of 2026-12-07).
+  The Romanian title word of the mitten stays "Mănușă" (owner, 2026-12-08, TODO 267: a
+  title is a short name, the statements say "mănușă de lână", and no pack is remade).
+- Kept: the German count frames ("Zählt man den Rubin mit, ..." since 2026-12-07), Portuguese
+  "Patamar" for the Stairwell.
+
+**The packs.** Made again the same day: 27 titles changed, the puzzles byte for byte the
+same (only `title` lines differ): Detective huge 1 (the Tents), Cats 5 (Flower Rows,
+Stairwell, Deck), Christmas 21 (the wreath, the Fishing Hut, the Department Store, the
+Snowy Yard and Garden). The lessons were not made again (`tool/lessons.txt` did not
+change).

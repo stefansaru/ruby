@@ -14,9 +14,11 @@ enGlossary = <String, (String, String)>{
   'area': (
     'Area',
     // "grid", not "map" (owner, 2026-12-07: "use the term map and grid
-    // consistently"; ruled "Grid" everywhere).
+    // consistently"; ruled "Grid" everywhere). "Everyone in the same area
+    // shares it." dropped (owner, 2026-12-08, the walkthrough of the open
+    // decisions: it said nothing the first sentence does not).
     'A room or zone of the grid, inside thick walls, with its name on a '
-        'tag. Everyone in the same area shares it.',
+        'tag.',
   ),
   'grid': (
     'Grid',
@@ -188,11 +190,14 @@ enGlossary = <String, (String, String)>{
 
 /// "On" told of the cats (owner, 2026-12-04, "Approve all"; GEN-070). "like
 /// a fireplace" (owner, 2026-12-06 (review walkthrough)): cats sit on
-/// tables since 2026-12-05 (GEN-073); "like a table" until then.
+/// tables since 2026-12-05 (GEN-073); "like a table" until then. "a tall
+/// bookcase" and "Being in ... counts as being on it" (owner, 2026-12-08,
+/// the walkthrough of the open decisions: the bookcase a cat climbs is the
+/// tall one, and "In a tree ... counts as on it" lacked its verb).
 const String enOnCats =
     '**On** an object means on its square. A cat can be on many objects: a '
-    'chair, a bookcase, a tree. **In** a tree, a box or a basket counts as on '
-    'it. Others, like a fireplace, fill their square and no cat can be there. '
+    'chair, a tall bookcase, a tree. Being **in** a tree, a box or a basket '
+    'counts as being on it. Others, like a fireplace, fill their square and no cat can be there. '
     "Cats don't go in the water.";
 
 mixin EnGlossary on WordingBase {

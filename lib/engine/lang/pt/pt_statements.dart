@@ -29,6 +29,14 @@ import 'pt_names.dart';
 /// Whose row, column, area or grid a phrase speaks of.
 enum Dono { ele, ela, grupo }
 
+/// The objects a cat is "dentro" of, not "em cima" (English `enInKinds`):
+/// the cats' rule line and an object's card say so (2026-12-08). The
+/// statements keep "na", which says both. A tree is not one: a cat is "em
+/// cima da árvore", never "dentro".
+const Set<String> ptInKinds = <String>{
+  'cardboard box', 'basket', 'cat tunnel', 'cat bed', 'bathtub', //
+};
+
 /// The pieces every Portuguese sentence is made of.
 mixin PtCommon on WordingBase, PtNames {
   /// "coluna 2, linha 3": the column first, as the owner ruled.
@@ -621,6 +629,17 @@ mixin PtStatements on WordingBase, PtNames, PtCommon {
     return '${contrair('em', artigo(n))} ${objectMark(c.kinds[k], n.$1)}';
   }
 
+  /// "em cima da máquina de lavar", "dentro das caixas de papelão": object
+  /// [k] with its own "on" or "in" ([ptInKinds]), linked to its card (the
+  /// coordinator under the owner's permission, 2026-12-08, a tester's
+  /// question: "ficar na máquina, nas caixas, nos guarda-roupas" said one
+  /// word for both).
+  String _cimaObject(CaseDef c, int k) {
+    final n = ruleNoun(c, k);
+    final where = ptInKinds.contains(c.kinds[k].name) ? 'dentro' : 'em cima';
+    return '$where ${contrair('de', artigo(n))} ${objectMark(c.kinds[k], n.$1)}';
+  }
+
   /// "na cadeira", "no trenó": object [k] after "em" joined to its article.
   String _emObject(CaseDef c, int k) {
     final n = ruleNoun(c, k);
@@ -644,7 +663,7 @@ mixin PtStatements on WordingBase, PtNames, PtCommon {
             'exceto ${_naObject(c, kinds.single)}.',
       ClimbForm.list =>
         'Os gatos também podem ficar '
-            '${joined(<String>[for (final k in kinds) _naObject(c, k)], 'e')}.',
+            '${joined(<String>[for (final k in kinds) _cimaObject(c, k)], 'e')}.',
     };
   }
 

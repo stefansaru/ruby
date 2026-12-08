@@ -535,7 +535,10 @@ const Map<String, FrNoun> frObjects = <String, FrNoun>{
   'chocolate fountain': FrNoun('fontaine à chocolat', _f),
   'sweet jar shelf': FrNoun('présentoir à bonbons', _m),
   'coffee sacks': FrNoun('sacs de grains', _mp),
-  'cake stand': FrNoun('présentoir à gâteaux', _m),
+  // The cake one sees, not its stand (owner, 2026-12-08: "can't we use
+  // simply cake/tort in every language?"; "présentoir à gâteaux" until
+  // then).
+  'cake stand': FrNoun('gâteau', _m),
   'toy shelf': FrNoun('présentoir à peluches', _m),
   'bread oven': FrNoun('four à pain', _m),
   'bread rack': FrNoun('étagère à pain', _f),
@@ -905,7 +908,9 @@ const Map<String, String> frGrids = <String, String>{
   'New Bazaar': 'Nouveau bazar',
   'North Side': 'Côté nord',
   'South Side': 'Côté sud',
-  'Uptown': 'Ville haute',
+  // The English "Old Town" in every language (owner, 2026-12-08: "make sure
+  // all languages translate the same"); "Ville haute" until then.
+  'Uptown': 'Vieille ville',
   'Downtown': 'Centre-ville',
   'Upper Slope': 'Haut de la piste',
   'Lower Slope': 'Bas de la piste',

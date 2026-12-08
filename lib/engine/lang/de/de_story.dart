@@ -205,7 +205,9 @@ mixin DeHints on WordingBase, DeCommon, DeStatements, DeStory {
         };
       case WrongReason.walk:
     }
-    return '$head.';
+    // The English "Wrong square: the hint shows why." (owner, 2026-12-08).
+    // Agent draft (TODO 142).
+    return '$head: Der Tipp zeigt, warum.';
   }
 
   @override
@@ -357,9 +359,11 @@ mixin DeHints on WordingBase, DeCommon, DeStatements, DeStory {
         return because(c, s.clue, mode, lie);
       case Technique.single:
         final cell = c.cells[s.placed!];
-        return '${piece(c, s.person!, mode, first: true)} ist auf dem Feld '
-            '**${square(c, s.placed!)}**, also sind **Zeile ${cell.row + 1}** '
-            'und **Spalte ${cell.col + 1}** ${two ? 'dort ' : ''}besetzt.';
+        // "muss ... sein", the English "must be on" (owner, 2026-12-08).
+        return '${piece(c, s.person!, mode, first: true)} muss auf dem Feld '
+            '**${square(c, s.placed!)}** sein, also sind **Zeile '
+            '${cell.row + 1}** und **Spalte ${cell.col + 1}** '
+            '${two ? 'dort ' : ''}besetzt.';
       case Technique.lastInLine:
         final (grid, isRow, index) = s.line!;
         final line = isRow ? '**Zeile ${index + 1}**' : '**Spalte ${index + 1}**';

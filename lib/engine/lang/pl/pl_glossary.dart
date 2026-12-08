@@ -17,9 +17,9 @@ plGlossary = <String, (String, String)>{
   // (ChatGPT + Gemini (second opinion), 2026-12-06).
   'area': (
     'Obszar',
+    // The last sentence dropped, as the English (owner, 2026-12-08).
     'Obszar to pokój albo inna część planszy. Otaczają go grube ściany, a '
-        'jego nazwa jest na tabliczce. Wszyscy w tym samym obszarze są '
-        'wewnątrz tych samych ścian.',
+        'jego nazwa jest na tabliczce.',
   ),
   'grid': (
     'Plansza',
@@ -251,8 +251,10 @@ const String plOnCats =
     // The tall bookcase by its whole name, and "zajmują całe pole" (ChatGPT
     // review + agent, 2026-12-07).
     '**Na** obiekcie znaczy: na polu, które ten obiekt zajmuje. Kot może '
+    // "liczy się tak, jakby był na tym obiekcie", the English "counts as
+    // being on it" (owner, 2026-12-08).
     'być na krześle, na wysokiej biblioteczce albo na drzewie. Kot **w** '
-    'kartonie lub **w** koszyku też jest na polu tego obiektu. Inne, jak '
+    'kartonie lub **w** koszyku liczy się tak, jakby był na tym obiekcie. Inne, jak '
     'kominek, zajmują całe pole i żaden kot nie może tam być. Koty nie '
     'wchodzą do wody.';
 

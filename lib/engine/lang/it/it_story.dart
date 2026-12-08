@@ -211,7 +211,9 @@ mixin ItHints on WordingBase, ItNames, ItCommon, ItStatements, ItStory {
         };
       case WrongReason.walk:
     }
-    return '$head.';
+    // The English "Wrong square: the hint shows why." (owner, 2026-12-08).
+    // Agent draft (TODO 142).
+    return "$head: l'indizio mostra perché.";
   }
 
   @override
@@ -350,7 +352,8 @@ mixin ItHints on WordingBase, ItNames, ItCommon, ItStatements, ItStory {
         return because(c, s.clue, mode, lie);
       case Technique.single:
         final cell = c.cells[s.placed!];
-        return '${piece(c, s.person!, mode, first: true)} è nella casella '
+        // "deve essere", the English "must be on" (owner, 2026-12-08).
+        return '${piece(c, s.person!, mode, first: true)} deve essere nella casella '
             '**${square(c, s.placed!)}**, quindi la '
             '**riga ${cell.row + 1}** e la **colonna ${cell.col + 1}** '
             '${two ? 'di quella griglia ' : ''}sono occupate.';

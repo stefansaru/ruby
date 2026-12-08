@@ -254,7 +254,9 @@ mixin FrHints on WordingBase, FrCommon, FrStatements, FrStory {
         });
       case WrongReason.walk:
     }
-    return '$head.';
+    // The English "Wrong square: the hint shows why." (owner, 2026-12-08).
+    // Agent draft (TODO 142).
+    return frTypo("$head : l'indice montre pourquoi.");
   }
 
   @override
@@ -405,7 +407,8 @@ mixin FrHints on WordingBase, FrCommon, FrStatements, FrStory {
       case Technique.single:
         final cell = c.cells[s.placed!];
         return frTypo(
-          '${piece(c, s.person!, mode, first: true)} est sur la case '
+          // « doit être », the English "must be on" (owner, 2026-12-08).
+          '${piece(c, s.person!, mode, first: true)} doit être sur la case '
           '**${square(c, s.placed!)}**, donc la **ligne ${cell.row + 1}** '
           'et la **colonne ${cell.col + 1}** '
           '${two ? 'de cette grille ' : ''}sont prises.',

@@ -247,6 +247,9 @@ const Map<String, N> ptGrids = <String, N>{
   'Upper Floors': ('Pisos de Cima', 'mp'),
   'Far Field': ('Campo do Fundo', 'm'),
   'East Oasis': ('Oásis Este', 'm'),
+  // The English "Old Town" (owner, 2026-12-08); Brazil's "Centro
+  // Histórico".
+  'Uptown': ('Cidade Velha', 'f'),
 };
 
 const Map<String, N> ptFinds = <String, N>{
@@ -265,10 +268,11 @@ const Map<String, N> ptFinds = <String, N>{
 
 const Map<String, N> ptLost = <String, N>{
   'present': ('prenda', 'f'),
-  // "coroa de Natal" (a round wreath; all four, open rows of 2026-12-07)
-  // makes Christmas titles of 43 to 46 letters (GEN-033): kept, with the
-  // owner.
-  'wreath': ('grinalda', 'f'),
+  // "coroa de Natal": a round wreath, a "grinalda" hangs (all four, open
+  // rows of 2026-12-07). Undone that day because it made Christmas titles
+  // of 43 to 46 letters (GEN-033); applied with the packs made again
+  // (owner, 2026-12-08: "Apply all, remake packs").
+  'wreath': ('coroa de Natal', 'f'),
   // "de brinquedo", not "de brincar" (tutorial audit pt-PT, 2026-12-03).
   'toy_train': ('comboio de brinquedo', 'm'),
   'toy_drum': ('tambor de brinquedo', 'm'),
@@ -331,7 +335,7 @@ const Map<String, N> ptTitleNouns = <String, N>{
   'Menu': ('ementa', 'f'),
   'Tulip': ('túlipa', 'f'),
   'Bouquet': ('ramo de flores', 'm'),
-  'Wreath': ('grinalda', 'f'),
+  'Wreath': ('coroa de Natal', 'f'), // owner, 2026-12-08, as the lost thing
   'Armchair': ('cadeirão', 'm'),
   'Tambourine': ('pandeireta', 'f'),
   'Headliner': ('cabeça de cartaz', 'm'),

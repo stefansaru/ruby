@@ -98,6 +98,12 @@ mixin EsUi on WordingBase, EsNames, EsCommon {
             'encontró.',
         'thing',
       ),
+      // The English "Each case may add its own rule, shown under the grid."
+      // (owner, 2026-12-08). Agent draft (TODO 142).
+      (
+        'Cada caso puede añadir su propia regla, escrita bajo el tablero.',
+        'friend',
+      ),
     ],
   };
 

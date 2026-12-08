@@ -202,7 +202,9 @@ mixin EnHints on WordingBase, EnCommon, EnStatements, EnStory {
         };
       case WrongReason.walk:
     }
-    return '$head.';
+    // A reason that is a chain points to the hint (owner, 2026-12-08, the
+    // walkthrough of the open decisions; "Wrong square." until then).
+    return '$head: the hint shows why.';
   }
 
   @override
@@ -291,7 +293,10 @@ mixin EnHints on WordingBase, EnCommon, EnStatements, EnStory {
         return because(c, s.clue, mode, lie);
       case Technique.single:
         final cell = c.cells[s.placed!];
-        return '${piece(c, s.person!, mode, first: true)} is on '
+        // "must be on" (owner, 2026-12-08, the walkthrough of the open
+        // decisions: the step deduces the square, it does not see it; "is
+        // on" until then).
+        return '${piece(c, s.person!, mode, first: true)} must be on '
             '**${square(c, s.placed!)}**, so '
             '**row ${cell.row + 1}** and **column '
             '${cell.col + 1}** ${two ? 'there ' : ''}are taken.';

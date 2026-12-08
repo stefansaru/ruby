@@ -16,9 +16,9 @@ const Map<String, (String title, String text)> frGlossary =
         'Zone',
         // « grille », never « carte » (owner: "grid", never "map"; ChatGPT
         // review, 2026-12-07).
+        // The last sentence dropped, as the English (owner, 2026-12-08).
         'Une pièce ou un espace de la grille, entouré de murs épais, avec son '
-            'nom sur une étiquette. Tous ceux qui sont dans la même zone la '
-            'partagent.',
+            'nom sur une étiquette.',
       ),
       'grid': (
         'Grille',
@@ -234,8 +234,10 @@ const String frOnCats =
     '**Sur** un objet veut dire sur sa case. Un chat peut être sur beaucoup '
     // « bibliothèque haute », the tall bookcase's whole name: « une
     // bibliothèque » could be the small one (ChatGPT review, 2026-12-07).
-    "d'objets : une chaise, une bibliothèque haute, un arbre. **Dans** un "
-    'arbre, un '
+    // « Être dans ..., c'est comme être dessus » follows the English "Being
+    // in ... counts as being on it" (owner, 2026-12-08).
+    "d'objets : une chaise, une bibliothèque haute, un arbre. Être **dans** "
+    'un arbre, un '
     // owner, 2026-12-06 (review walkthrough): a fireplace, not a table.
     "carton ou un panier, c'est comme être dessus. D'autres, comme une "
     'cheminée, remplissent leur case et aucun chat ne peut y être. Les chats ne '

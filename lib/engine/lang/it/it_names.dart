@@ -354,7 +354,9 @@ const Map<String, ItNoun> itObjects = <String, ItNoun>{
   'chocolate fountain': ItNoun.f('fontana di cacao'),
   'sweet jar shelf': ItNoun.f('mensola dei barattoli'),
   'coffee sacks': ItNoun.mp('sacchi di caffè'),
-  'cake stand': ItNoun.f('alzata per torte'),
+  // The cake one sees, not its stand (owner, 2026-12-08: "can't we use
+  // simply cake/tort in every language?"; "alzata per torte" until then).
+  'cake stand': ItNoun.f('torta'),
   'toy shelf': ItNoun.f('mensola dei peluche'),
   'bread oven': ItNoun.m('forno per il pane'),
   'bread rack': ItNoun.f('rastrelliera del pane'),
@@ -725,7 +727,10 @@ const Map<String, ItNoun> itAreas = <String, ItNoun>{
   'Balcony': ItNoun.m('Balcone', prep: 'su'),
   'Pine Forest': ItNoun.m('Bosco'),
   'Reading Nook': ItNoun.m('Cantuccio'),
-  'Nap Room': ItNoun.f('Sala nanna'),
+  // "Sala del riposo" (the coordinator under the owner's permission,
+  // 2026-12-08, a tester's question: "nanna" is baby talk); "Sala nanna"
+  // until then.
+  'Nap Room': ItNoun.f('Sala del riposo'),
   'Play Room': ItNoun.f('Sala giochi'),
   'Roofs': ItNoun.mp('Tetti', prep: 'su'),
   // English "Slope".
@@ -784,7 +789,9 @@ const Map<String, String> itGrids = <String, String>{
   'New Bazaar': 'Bazar nuovo',
   'North Side': 'Lato nord',
   'South Side': 'Lato sud',
-  'Uptown': 'Quartiere alto',
+  // The English "Old Town" in every language (owner, 2026-12-08: "make sure
+  // all languages translate the same"); "Quartiere alto" until then.
+  'Uptown': 'Centro storico',
   'Downtown': 'Centro',
   'Upper Slope': 'Pista alta',
   'Lower Slope': 'Pista bassa',

@@ -202,6 +202,8 @@ class Names {
             'corner cafe counter' => 'corner bar',
             'bank teller counter' => "cashier's desk",
             'shop counter' => 'cash desk',
+            // "cake" (owner, 2026-12-08).
+            'cake stand' => 'cake',
             'flower stall' => 'bouquet stall',
             // The English names to match the drawings (owner, 2026-12-06).
             'coffee bar' => 'espresso counter',

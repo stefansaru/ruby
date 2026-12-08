@@ -214,7 +214,8 @@ victim V Vera f
       );
       expect(
         say(LogicStep(Technique.single, person: 0, placed: at(c, 2, 1))),
-        '**Anna** is on **column 1, row 2**, so **row 2** and **column 1** '
+        // "must be on" (owner, 2026-12-08).
+        '**Anna** must be on **column 1, row 2**, so **row 2** and **column 1** '
         'are taken.',
       );
       expect(
@@ -284,7 +285,7 @@ victim V Vera f
           c,
           LogicStep(Technique.single, person: 1, placed: at(c, 1, 4)),
         ),
-        '**Ben** is on **column 4, row 1**, so **row 1** and **column 4** '
+        '**Ben** must be on **column 4, row 1**, so **row 1** and **column 4** '
         'are taken.',
       );
     });

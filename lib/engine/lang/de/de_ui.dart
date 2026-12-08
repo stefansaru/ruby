@@ -22,7 +22,10 @@ mixin DeUi on WordingBase, DeCommon, DeStatements {
   String get christmasTitleBar => 'Weihnachtsfälle';
 
   @override
-  String get lessonsLabel => 'Anleitung';
+  // "Lektionen", the tab holds fifteen lessons (the coordinator under the
+  // owner's permission, 2026-12-08, a tester's question; "Anleitung", a
+  // manual, until then).
+  String get lessonsLabel => 'Lektionen';
 
   @override
   String tierLabel(Tier tier) => switch (tier) {
@@ -85,6 +88,12 @@ mixin DeUi on WordingBase, DeCommon, DeStatements {
             'gefunden.',
         'thing',
       ),
+      // The English "Each case may add its own rule, shown under the grid."
+      // (owner, 2026-12-08). Agent draft (TODO 142).
+      (
+        'Jeder Fall kann eine eigene Regel haben; sie steht unter dem Raster.',
+        'friend',
+      ),
     ],
   };
 
@@ -99,10 +108,19 @@ mixin DeUi on WordingBase, DeCommon, DeStatements {
         '$who können darin sein, vorne, in der Mitte oder hinten.',
       ObjectUse.tractorSeat => '$who können nur auf dem hinteren Sitz sein.',
       ObjectUse.getIn => '$who können darin sein.',
-      ObjectUse.standOn => '$who können darauf stehen.',
+      // "darauf sein": one sits on a chair, not stands (the coordinator
+      // under the owner's permission, 2026-12-08, a tester's question;
+      // "darauf stehen" until then), as the English "be" of the others.
+      ObjectUse.standOn => '$who können darauf sein.',
       ObjectUse.nobody => 'Hier kann niemand sein.',
-      ObjectUse.catsOnTop => 'Katzen können oben darauf sitzen.',
-      ObjectUse.catsOn => 'Katzen können darauf sitzen.',
+      // A kind a cat is in says so (the English "Cats can be in it.",
+      // owner, 2026-12-08; [deInKinds]).
+      ObjectUse.catsOnTop => deInKinds.contains(object)
+          ? 'Katzen können darin sein.'
+          : 'Katzen können oben darauf sitzen.',
+      ObjectUse.catsOn => deInKinds.contains(object)
+          ? 'Katzen können darin sein.'
+          : 'Katzen können darauf sitzen.',
       ObjectUse.noCat => 'Hier kann keine Katze sein.',
       ObjectUse.reindeerFrosty => 'Rentiere und Frosty dürfen hier nicht sein.',
     };

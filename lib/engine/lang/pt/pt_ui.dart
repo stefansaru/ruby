@@ -130,6 +130,13 @@ mixin PtUi on WordingBase, PtNames, PtCommon, PtStatements, PtStory, PtHints {
             'perdida foi quem a $achou.',
         'thing',
       ),
+      // The English "Each case may add its own rule, shown under the grid."
+      // (owner, 2026-12-08): "grade" in Brazil, "grelha" in Portugal. Agent
+      // draft (TODO 142).
+      (
+        'Cada caso pode ter uma regra própria, escrita debaixo da $grade.',
+        'friend',
+      ),
     ],
   };
 
@@ -157,8 +164,11 @@ mixin PtUi on WordingBase, PtNames, PtCommon, PtStatements, PtStory, PtHints {
       ObjectUse.getIn => '$who podem estar dentro.',
       ObjectUse.standOn => '$who podem ficar em cima.',
       ObjectUse.nobody => 'Ninguém pode estar aqui.',
-      ObjectUse.catsOnTop => 'Os gatos podem ficar em cima.',
-      ObjectUse.catsOn => 'Os gatos podem ficar em cima.',
+      // A kind a cat is in says so (the English "Cats can be in it.",
+      // owner, 2026-12-08; [ptInKinds]).
+      ObjectUse.catsOnTop || ObjectUse.catsOn => ptInKinds.contains(object)
+          ? 'Os gatos podem ficar dentro.'
+          : 'Os gatos podem ficar em cima.',
       ObjectUse.noCat => 'Nenhum gato pode estar aqui.',
       ObjectUse.reindeerFrosty => 'As renas e Frosty não podem estar aqui.',
     };

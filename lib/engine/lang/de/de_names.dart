@@ -512,7 +512,9 @@ const Map<String, DeNoun> deObjects = <String, DeNoun>{
   'chocolate fountain': DeNoun('Schokobrunnen', _m),
   'sweet jar shelf': DeNoun('Bonbonregal', _n),
   'coffee sacks': DeNoun('Bohnensäcke', _p),
-  'cake stand': DeNoun('Tortenständer', _m),
+  // The cake one sees, not its stand (owner, 2026-12-08: "can't we use
+  // simply cake/tort in every language?"; "Tortenständer" until then).
+  'cake stand': DeNoun('Torte', _f),
   'toy shelf': DeNoun('Teddyregal', _n),
   'bread oven': DeNoun('Backofen', _m),
   'bread rack': DeNoun('Brotregal', _n),
@@ -872,7 +874,9 @@ const Map<String, String> deGrids = <String, String>{
   'New Bazaar': 'Neuer Basar',
   'North Side': 'Nordseite',
   'South Side': 'Südseite',
-  'Uptown': 'Oberstadt',
+  // The English "Old Town" in every language (owner, 2026-12-08: "make sure
+  // all languages translate the same"); "Oberstadt" until then.
+  'Uptown': 'Altstadt',
   'Downtown': 'Innenstadt',
   'Upper Slope': 'Oberer Hang',
   'Lower Slope': 'Unterer Hang',

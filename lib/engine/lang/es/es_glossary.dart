@@ -167,9 +167,9 @@ esGlossary = <String, (String, String)>{
     // ChatGPT + Gemini (second opinion), 2026-12-06: names the term and
     // ends less circular. "Una habitación o un espacio del tablero, ...
     // Todos los que están en la misma zona la comparten." until then.
+    // The last sentence dropped, as the English (owner, 2026-12-08).
     'Una zona es una habitación o un espacio del tablero delimitado por '
-        'paredes gruesas. Su nombre aparece en una etiqueta. Quienes están '
-        'dentro de esas mismas paredes comparten la zona.',
+        'paredes gruesas. Su nombre aparece en una etiqueta.',
   ),
   'grid': (
     'Tablero',

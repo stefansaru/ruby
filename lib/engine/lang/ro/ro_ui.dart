@@ -126,6 +126,9 @@ mixin RoUi on WordingBase, RoNames, RoCommon {
       ('Frosty nu intră niciodată în clădiri sau în vehicule.', 'frosty'),
       // ChatGPT + Gemini review, 2026-12-06.
       ('Singurul prieten din aceeași zonă cu lucrul pierdut l-a găsit.', 'thing'),
+      // The English "Each case may add its own rule, shown under the grid."
+      // (owner, 2026-12-08). Agent draft (TODO 142).
+      ('Fiecare caz poate avea și o regulă a lui, scrisă sub grilă.', 'friend'),
     ],
   };
 
@@ -148,12 +151,19 @@ mixin RoUi on WordingBase, RoNames, RoCommon {
       ObjectUse.getIn => '$who pot fi în $it.',
       ObjectUse.standOn => '$who pot sta pe $it.',
       ObjectUse.nobody => 'Nimeni nu poate fi aici.',
-      ObjectUse.catsOnTop => 'Pisicile pot sta deasupra.',
+      // A kind a cat is in: "Pisicile pot fi în el." (the English "Cats can
+      // be in it.", owner, 2026-12-08); "Pisicile pot sta deasupra." until
+      // then.
+      ObjectUse.catsOnTop => roInKinds.contains(object)
+          ? 'Pisicile pot fi în $it.'
+          : 'Pisicile pot sta deasupra.',
       // "în el" for the kinds a cat is in, the apple tree among them, as
       // its statements say "în măr" ([roInKinds]; ChatGPT review + agent,
       // 2026-12-07; "pe el" until then).
-      ObjectUse.catsOn =>
-        'Pisicile pot sta ${roInKinds.contains(object) ? 'în' : 'pe'} $it.',
+      // "pot fi în" since 2026-12-08, as the English "can be in it".
+      ObjectUse.catsOn => roInKinds.contains(object)
+          ? 'Pisicile pot fi în $it.'
+          : 'Pisicile pot sta pe $it.',
       ObjectUse.noCat => 'Nicio pisică nu poate fi aici.',
       ObjectUse.reindeerFrosty => 'Renii și Frosty nu pot fi aici.',
     };
@@ -224,8 +234,9 @@ mixin RoUi on WordingBase, RoNames, RoCommon {
   @override
   String get licencesContentTick => 'Conținut';
   @override
-  // owner, 2026-12-06 (review walkthrough).
-  String get licencesCaseTick => 'Majuscule și minuscule';
+  // What the tick does (owner, 2026-12-08, row 5; "Majuscule și minuscule"
+  // from 2026-12-06 until then).
+  String get licencesCaseTick => 'Ține cont de majuscule';
   @override
   String get licencesNothing => 'Nu s-a găsit nimic.';
   @override

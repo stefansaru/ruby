@@ -44,8 +44,9 @@ const Map<String, String> roLessons = <String, String>{
       // owner, 2026-12-06 (review walkthrough).
       'Unul pe rând și pe coloană',
   "No two share a row or a column. Nobody else can be in {A}'s row or column, so the game crosses those squares out.":
-      // owner, 2026-12-06 (review walkthrough).
-      'Nu pot sta câte doi pe același rând sau pe aceeași coloană. Nimeni altcineva nu poate sta pe rândul sau pe coloana {A:gen}. De aceea jocul marchează acele căsuțe cu X.',
+      // owner, 2026-12-06 (review walkthrough); "câte" dropped (owner,
+      // 2026-12-08, row 18: "câte doi" read as pairs).
+      'Nu pot sta doi pe același rând sau pe aceeași coloană. Nimeni altcineva nu poate sta pe rândul sau pe coloana {A:gen}. De aceea jocul marchează acele căsuțe cu X.',
   'Squares have names':
       'Căsuțele au nume',
   'Columns and rows have numbers: columns from the left, rows from the top. {A} is on **{sq:B2}**.':
@@ -384,7 +385,8 @@ const Map<String, String> roLessons = <String, String>{
       'Cine cu cine',
   // owner, 2026-12-06 (review walkthrough): the English changed.
   'Alone, alone with, exactly one other, more, and how {V} counts':
-      'Singur, singur cu, câți mai erau, unde erau mai mulți și cum se numără {V}',
+      // owner, 2026-12-08, row 20: shorter (78 letters until then).
+      'Singur, singur cu, mai era 1, mai mulți; cum numeri {V}',
   'These statements count who shared an [[area|area]]. {TheV} counts too, and the statement says so.':
       // owner, 2026-12-06 (review walkthrough).
       'Aceste afirmații spun cine sau câți au fost în aceeași [[area|zonă]]. Dacă se numără și {V}, afirmația spune asta.',
@@ -425,8 +427,9 @@ const Map<String, String> roLessons = <String, String>{
   'More in one area':
       'Mai mulți într-o zonă',
   'Counting {V}, **more** were in the Garden than in the Lobby. Nobody is left for the Lobby, so someone was in the Garden. {TheV} is with {D}, so it is {A}.':
-      // owner, 2026-12-06 (review walkthrough).
-      'Dacă numeri și {V}, în grădină erau **mai mulți** decât în hol. În hol nu mai poate fi nimeni, deci cineva era în grădină. {TheV} este cu {D}, așa că în grădină era {A}.',
+      // owner, 2026-12-06 (review walkthrough); "Dacă numărăm", the
+      // statements' lead-in (owner, 2026-12-08, row 2).
+      'Dacă numărăm și {V}, în grădină erau **mai mulți** decât în hol. În hol nu mai poate fi nimeni, deci cineva era în grădină. {TheV} este cu {D}, așa că în grădină era {A}.',
   'In the Garden, columns 1, 3 and 4 are taken.':
       'În grădină, coloanele 1, 3 și 4 sunt ocupate.',
   'Row 4 and column 5 are left.':
@@ -463,8 +466,10 @@ const Map<String, String> roLessons = <String, String>{
   'Two on a chair':
       'Doi pe câte un scaun',
   "Exactly **2** were on a chair, {V} counted too. {B} is on one. The Lobby chair is in {B}'s row, so someone, or {V}, was on the Garden chair.":
-      // owner, 2026-12-06 (review walkthrough).
-      'Exact **2** erau pe câte un scaun, numărând și {V}. {B} este pe unul. Scaunul din hol este pe rândul {B:gen}, deci cineva, sau {V}, era pe scaunul din grădină.',
+      // ChatGPT's final line (owner, 2026-12-08, the walkthrough of the open
+      // rows, rows 2 and 21: the counting lead-in "Dacă numărăm și" first,
+      // the Garden chair first in the end).
+      'Dacă numărăm și {V}, exact **2** erau pe câte un scaun. {B} stă pe un scaun. Scaunul din hol e pe același rând cu {B}, așa că pe scaunul din grădină era cineva sau {V}.',
   "The Garden chair is in column 3, and column 3 is {C}'s.":
       'Scaunul din grădină este pe coloana 3, iar coloana 3 este a {C:gen}.',
   'Exactly 1 other {man}':
@@ -574,8 +579,9 @@ const Map<String, String> roLessons = <String, String>{
       // owner, 2026-12-06 (review walkthrough).
       'Cu X de jur împrejur',
   'The game also crosses out every square that touches {D}, corners included.':
-      // owner, 2026-12-06 (review walkthrough).
-      'Jocul marchează cu X și toate căsuțele vecine cu {D}, inclusiv cele de pe diagonală.',
+      // owner, 2026-12-06 (review walkthrough); square beside square, as
+      // steps 5 to 8 (owner, 2026-12-08, row 22).
+      'Jocul marchează cu X și toate căsuțele vecine cu cea pe care stă {D}, inclusiv cele de pe diagonală.',
   'The bottom corner touches {D} diagonally, so {A} takes the top one.':
       // Square beside square, as in step 7 (ChatGPT review + agent,
       // 2026-12-07; "vecin cu {D} pe diagonală, deci {A} îl ia" until then).

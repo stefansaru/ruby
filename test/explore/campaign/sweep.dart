@@ -1110,7 +1110,10 @@ void _sweepCase(
             text: line,
           );
         }
-        if (line == 'Wrong square.' || line.endsWith('Wrong square.')) {
+        // "Wrong square: the hint shows why." is the walk's line since
+        // 2026-12-08 (owner), "Wrong square." until then.
+        if (line.endsWith('Wrong square.') ||
+            line.endsWith('the hint shows why.')) {
           sw.find(
             'S3',
             'wrong square broke a statement but the card gives no reason',

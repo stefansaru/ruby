@@ -4200,7 +4200,7 @@ solution A=1:4:7 B=1:5:11 C=1:8:5 D=1:3:1 E=1:7:2 F=1:11:3 G=1:1:4 H=1:9:6 I=1:1
 ''',
   '''
 case huge-057
-title The Last Gold Coin in the Tents
+title The Last Gold Coin in the Woods
 setting camp
 area A Tents
 area B Kitchen

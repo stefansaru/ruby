@@ -92,7 +92,8 @@ void main() {
       );
       expect(
         stripLinks(ro.barredRule(few2, few2.barred.single, Mode.christmas)),
-        'Renii nu intră în salon, niciodată pe sanie.',
+        // Its own verb for the object (owner, 2026-12-08, Romanian row 24).
+        'Renii nu intră în salon și nu stau niciodată pe sanie.',
       );
       // Off the sleigh only.
       final off = parseCase(cabin('barred animals B off s'));

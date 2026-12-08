@@ -13,8 +13,9 @@ deGlossary = <String, (String, String)>{
     'Bereich',
     // "Raster", never "Karte" (the owner's "grid, never map"; ChatGPT
     // review and agent, 2026-12-07, second round).
+    // The last sentence dropped, as the English (owner, 2026-12-08).
     'Ein Raum oder Teil des Rasters, umgeben von dicken Wänden, mit seinem '
-        'Namen auf einem Schild. Alle im selben Bereich teilen ihn.',
+        'Namen auf einem Schild.',
   ),
   'grid': (
     'Raster',

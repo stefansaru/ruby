@@ -166,8 +166,9 @@ void main() {
     expect(termOf('area').title, 'Area');
     expect(
       termText(termOf('area')),
+      // The last sentence dropped (owner, 2026-12-08).
       'A room or zone of the grid, inside thick walls, with its name on a '
-      'tag. Everyone in the same area shares it.',
+      'tag.',
     );
     expect(termOf('grid').title, 'Grid');
     expect(

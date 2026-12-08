@@ -277,7 +277,10 @@ mixin PtHints on WordingBase, PtNames, PtCommon, PtStatements, PtStory {
         };
       case WrongReason.walk:
     }
-    return '$head.';
+    // The English "Wrong square: the hint shows why." (owner, 2026-12-08):
+    // "a dica" in Brazil, "a pista" in Portugal ([hintButton]). Agent
+    // draft (TODO 142).
+    return '$head: a ${hintButton.toLowerCase()} mostra $porQue.';
   }
 
   @override
@@ -322,9 +325,13 @@ mixin PtHints on WordingBase, PtNames, PtCommon, PtStatements, PtStory {
   /// area (ChatGPT + Gemini (second opinion), 2026-12-06).
   String get la => 'lá';
 
-  /// "então" in Brazil, "por isso" in Portugal (ChatGPT + Gemini review,
-  /// 2026-12-06: every other hint in Portugal says "por isso").
-  String get entao => 'então';
+  /// "por isso" in both countries (the coordinator under the owner's
+  /// permission, 2026-12-08, a tester's question: every other hint says
+  /// "por isso"). "então" in Brazil from 2026-12-06 until then.
+  String get entao => 'por isso';
+
+  /// "por quê" in Brazil, "porquê" in Portugal (pt_pt.dart).
+  String get porQue => 'por quê';
 
   /// "O quadrado **coluna 5, linha 2** tem a cadeira: estar **nela** não
   /// é estar **ao lado**." (GEN-068, 2026-12-04; agent draft.) "nela",
@@ -410,7 +417,8 @@ mixin PtHints on WordingBase, PtNames, PtCommon, PtStatements, PtStory {
         return because(c, s.clue, mode, lie);
       case Technique.single:
         final cell = c.cells[s.placed!];
-        return '${quem(c, s.person!, mode, first: true)} está na '
+        // "deve estar", the English "must be on" (owner, 2026-12-08).
+        return '${quem(c, s.person!, mode, first: true)} deve estar na '
             '**${square(c, s.placed!)}**, por isso a '
             '**linha ${cell.row + 1}** e a **coluna ${cell.col + 1}**'
             '${two ? ' dessa $grade' : ''} estão ocupadas.';

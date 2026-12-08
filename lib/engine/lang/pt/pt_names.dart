@@ -330,7 +330,9 @@ const Map<String, N> brObjects = <String, N>{
   // ChatGPT + Gemini review, 2026-12-06 (25 letters for a card of about 22).
   'sweet jar shelf': ('estante de doces', 'f'),
   'coffee sacks': ('sacas de café', 'fp'),
-  'cake stand': ('boleira', 'f'),
+  // The cake one sees, not its stand (owner, 2026-12-08: "can't we use
+  // simply cake/tort in every language?"; "boleira" until then).
+  'cake stand': ('bolo', 'm'),
   'toy shelf': ('estante de pelúcias', 'f'),
   'bread oven': ('forno de pão', 'm'),
   'bread rack': ('prateleira de pães', 'f'),
@@ -685,10 +687,12 @@ const Map<String, N> brAreas = <String, N>{
   // ChatGPT + Gemini review, 2026-12-06 (18 letters; the village's word).
   'Skating Rink': ('Rinque', 'm'),
   'Tram Stop': ('Ponto do Bonde', 'm'),
-  // ChatGPT + Gemini review, 2026-12-06 (21 letters). "Loja de
-  // Departamentos" (open rows of 2026-12-07) makes a title of 44 letters
-  // (GEN-033): kept, with the owner.
-  'Department Store': ('Grande Loja', 'f'),
+  // "Loja de Departamentos", the Brazilian name ("Grande Loja" can read as
+  // a Masonic lodge; open rows of 2026-12-07). Undone that day for a title
+  // of 44 letters (GEN-033); applied with the packs made again (owner,
+  // 2026-12-08: "Apply all, remake packs"). Portugal keeps "Grandes
+  // Armazéns".
+  'Department Store': ('Loja de Departamentos', 'f'),
   'Avenue': ('Avenida', 'f'),
   'Coffee House': ('Cafeteria', 'f'),
   // The whole name ("Cobertura" is a penthouse; open rows of 2026-12-07,
@@ -713,9 +717,11 @@ const Map<String, N> brAreas = <String, N>{
   'Open Ice': ('Gelo', 'm'),
   // ChatGPT + Gemini (second opinion), 2026-12-06: 15 letters for a tab
   // of about 12; "na Cabana" reads in a sentence, distinct from "Abrigo".
-  // "Cabana de Pesca" (open rows of 2026-12-07) makes a title of 43
-  // letters (GEN-033): kept, with the owner.
-  'Fishing Hut': ('Cabana', 'f'),
+  // "Cabana de Pesca" (open rows of 2026-12-07; the tab is the room's
+  // whole name), undone that day for a title of 43 letters (GEN-033) and
+  // applied with the packs made again (owner, 2026-12-08: "Apply all,
+  // remake packs"). Portugal reads it too.
+  'Fishing Hut': ('Cabana de Pesca', 'f'),
   'Jetty': ('Cais', 'm'),
   'Shore': ('Margem', 'f'),
   'Boat House': ('Galpão', 'm'),
@@ -855,7 +861,10 @@ const Map<String, N> brGrids = <String, N>{
   'New Bazaar': ('Bazar Novo', 'm'),
   'North Side': ('Lado Norte', 'm'),
   'South Side': ('Lado Sul', 'm'),
-  'Uptown': ('Cidade Alta', 'f'),
+  // The English "Old Town" in every language (owner, 2026-12-08: keep the
+  // Romanian "Centrul vechi" and "make sure all languages translate the
+  // same"); "Cidade Alta" until then. Portugal says "Cidade Velha".
+  'Uptown': ('Centro Histórico', 'm'),
   'Downtown': ('Cidade Baixa', 'f'),
   'Upper Slope': ('Pista de Cima', 'f'),
   'Lower Slope': ('Pista de Baixo', 'f'),

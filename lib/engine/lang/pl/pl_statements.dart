@@ -338,7 +338,10 @@ mixin PlStatements on WordingBase, PlNames {
     // 2026-12-06).
     final counting = find.named
         ? 'Jeśli policzyć też ${thing.acc}, '
-        : 'Jeśli policzyć ${thing.acc} jak ${one.oneAcc}, ';
+        // "jako", counting it as one (the coordinator under the owner's
+        // permission, 2026-12-08, a tester's question; "jak", "like", until
+        // then).
+        : 'Jeśli policzyć ${thing.acc} jako ${one.oneAcc}, ';
     String named(int p, Case kase) => p == c.silent
         ? '**${thing.of(kase)}**'
         : '**${personIn(c.people[p], kase)}**';

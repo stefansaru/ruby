@@ -608,12 +608,9 @@ const Map<String, Thing> plObjects = <String, Thing>{
     'na',
     'workach z kawą',
   ),
-  'cake stand': Thing(
-    G.f,
-    'patera z ciastem',
-    'patery z ciastem',
-    'paterę z ciastem',
-  ),
+  // The cake one sees, not its stand (owner, 2026-12-08: "can't we use
+  // simply cake/tort in every language?"; "patera z ciastem" until then).
+  'cake stand': Thing(G.m, 'tort', 'tortu', 'tort'),
   'toy shelf': Thing(
     G.f,
     'półka z pluszakami',

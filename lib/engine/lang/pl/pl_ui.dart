@@ -207,6 +207,12 @@ mixin PlUi on WordingBase, PlNames {
               'znalazła ją.',
           'thing',
         ),
+        // The English "Each case may add its own rule, shown under the
+        // grid." (owner, 2026-12-08). Agent draft (TODO 142).
+        (
+          'Każda sprawa może mieć własną regułę, podaną pod planszą.',
+          'friend',
+        ),
       ],
     })
       (plTie(line), about),
@@ -225,6 +231,20 @@ mixin PlUi on WordingBase, PlNames {
     // review + agent, 2026-12-07).
     final o = plObjects[object];
     final inIt = o?.loc == null ? 'w środku' : '${o!.prep} ${o.loc}';
+    // "na nim", "na niej", "na nich": the pronoun agrees with the object
+    // (owner's permission, 2026-12-08, the walkthrough of the open
+    // decisions: a tester asked; "na tym" for every object until then, and
+    // still for one with no Polish noun).
+    final onIt = o == null
+        ? 'na tym'
+        : switch (o.g) {
+            G.f => 'na niej',
+            G.pv || G.pn => 'na nich',
+            G.m || G.n => 'na nim',
+          };
+    // A kind a cat is in ("w kartonie"; the English "Cats can be in it.",
+    // owner, 2026-12-08).
+    final catIn = o != null && o.prep == 'w' && o.loc != null;
     return plTie(switch (use) {
       ObjectUse.inside1 => '$who mogą być $inIt.',
       ObjectUse.inside2 => '$who mogą być $inIt, z przodu lub z tyłu.',
@@ -234,12 +254,13 @@ mixin PlUi on WordingBase, PlNames {
       // "w wannie", the place said (2026-12-07, open rows; "w środku"
       // until then).
       ObjectUse.getIn => '$who mogą być $inIt.',
-      ObjectUse.standOn => '$who mogą na tym stać.',
+      ObjectUse.standOn => '$who mogą $onIt stać.',
       ObjectUse.nobody => 'Nikt nie może tu być.',
       // "na wierzchu": "na górze" also reads as upstairs (ChatGPT review +
       // agent, 2026-12-07).
-      ObjectUse.catsOnTop => 'Koty mogą siedzieć na wierzchu.',
-      ObjectUse.catsOn => 'Koty mogą na tym siedzieć.',
+      ObjectUse.catsOnTop =>
+        catIn ? 'Koty mogą być $inIt.' : 'Koty mogą siedzieć na wierzchu.',
+      ObjectUse.catsOn => catIn ? 'Koty mogą być $inIt.' : 'Koty mogą $onIt siedzieć.',
       ObjectUse.noCat => 'Żaden kot nie może tu być.',
       ObjectUse.reindeerFrosty => 'Renifery i Frosty nie mogą tu być.',
     });

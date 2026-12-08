@@ -199,7 +199,7 @@ solution N=1:4:3 S=1:2:4 P=1:3:1 ?=1:1:2
 ''',
   '''
 case christmas-tutorial-008
-title The Missing Wreath in the Fishing Hut
+title The Missing Wreath in the Warming Hut
 setting frozenlake
 lost wreath
 area A Open Ice
@@ -893,7 +893,7 @@ solution F=1:4:2 N=1:2:3 P=1:3:1 ?=1:1:4
 ''',
   '''
 case christmas-tutorial-033
-title The Old Snow Globe in the Snowy Garden
+title The Secret Snow Globe in the Snowy Garden
 setting grandma
 lost snow_globe
 area A Bedroom
@@ -946,7 +946,7 @@ solution N=1:2:2 M=1:1:3 T=1:3:1 ?=1:4:4
 ''',
   '''
 case christmas-tutorial-035
-title The Secret Wreath in the Playground
+title The Secret Wreath in the Snowy Path
 setting winterpark
 lost wreath
 area A Snowy Path
@@ -1935,7 +1935,7 @@ solution S=1:1:1 T=1:3:2 G=1:2:4 ?=1:4:3
 ''',
   '''
 case christmas-tutorial-071
-title The Tiny Wreath in the Playground
+title The Magic Wreath in the Playground
 setting winterpark
 lost wreath
 area A Playground
@@ -3617,7 +3617,7 @@ solution N=1:3:5 S=1:1:3 B=1:5:4 P=1:4:1 ?=1:2:2
 ''',
   '''
 case christmas-easy-026
-title The Treasured Wreath in the Rooftop Garden
+title The Treasured Wreath in the Avenue
 setting wintercity
 lost wreath
 area A Coffee House
@@ -6014,7 +6014,7 @@ solution V=1:4:3 T=1:5:1 F=1:6:6 B=1:2:2 N=1:3:4 ?=1:1:5
 ''',
   '''
 case christmas-easy-089
-title The Unlucky Stocking in the Garage
+title The Unlucky Stocking in the Snowy Garden
 setting grandma
 lost stocking
 area A Kitchen
@@ -7621,7 +7621,7 @@ solution V=1:3:3 D=1:1:1 N=1:5:6 S=1:2:5 B=1:6:2 ?=1:4:4
 ''',
   '''
 case christmas-normal-026
-title The Moonlit Wreath in the First Class
+title The Moonlit Wreath in the Dining Car
 setting snowtrain
 lost wreath
 area A Sleeper
@@ -7706,7 +7706,7 @@ solution D=1:1:2 C=1:4:4 G=1:5:6 M=1:2:1 N=1:3:5 ?=1:6:3
 ''',
   '''
 case christmas-normal-028
-title The Moonlit Toy Drum in the Classroom
+title The Midnight Toy Drum in the Snowy Yard
 setting school_xmas
 lost toy_drum
 area A Canteen
@@ -8238,7 +8238,7 @@ solution G=1:6:2 S=1:1:1 J=1:2:4 D=1:3:6 M=1:4:5 ?=1:5:3
 ''',
   '''
 case christmas-normal-040
-title The Moonlit Sleigh Bell in the Canteen
+title The Moonlit Sleigh Bell in the Snowy Yard
 setting school_xmas
 lost bell
 area A Classroom
@@ -12682,7 +12682,7 @@ solution D=1:6:3 T=1:5:7 S=1:2:1 B=1:7:2 G=1:4:5 P=1:1:6 ?=1:3:4
 ''',
   '''
 case christmas-hard-026
-title The Sparkling Wreath in the Loading Bay
+title The Sparkling Wreath in the Store Room
 setting workshop
 lost wreath
 area A Wrapping Room
@@ -12930,7 +12930,7 @@ solution F=1:2:8 J=1:1:1 M=1:4:5 S=1:5:4 D=1:3:7 V=1:7:2 G=1:8:3 ?=1:6:6
 ''',
   '''
 case christmas-hard-030
-title The Shiny Star in the Department Store
+title The Shiny Star in the Rooftop Garden
 setting wintercity
 lost star
 area A Coffee House
@@ -15316,7 +15316,7 @@ solution N=1:5:5 G=1:2:6 P=1:3:2 J=1:1:4 T=1:6:3 ?=1:4:7
 ''',
   '''
 case christmas-hard-071
-title The Hidden Wreath in the Playground
+title The Hidden Wreath in the Sledge Hill
 setting winterpark
 lost wreath
 area A Snowy Path
@@ -15365,7 +15365,7 @@ solution N=1:5:6 F=1:1:5 C=1:2:3 B=1:4:4 D=1:6:7 ?=1:3:8
 ''',
   '''
 case christmas-hard-072
-title The Missing Toy Train in the Canteen
+title The Missing Toy Train in the Snowy Yard
 setting school_xmas
 lost toy_train
 area A Library
@@ -20386,7 +20386,7 @@ solution T=1:6:5 S=1:8:7 D=1:1:1 B=1:9:3 C=1:2:2 G=1:7:4 F=1:3:6 P=1:4:9 ?=1:5:8
 ''',
   '''
 case christmas-expert-052
-title The Treasured Stocking in the Fishing Hut
+title The Treasured Stocking in the Island
 setting frozenlake
 lost stocking
 area A Jetty
@@ -22566,7 +22566,7 @@ solution V=1:1:8 M=1:7:3 B=1:4:7 J=1:3:2 F=1:5:4 S=1:2:6 D=1:8:5 ?=1:6:1
 ''',
   '''
 case christmas-expert-090
-title The Favourite Wreath in the Second Class
+title The Favourite Wreath in the Dining Car
 setting snowtrain
 lost wreath
 rule notouch
@@ -26410,7 +26410,7 @@ solution V=1:7:1 F=1:10:5 D=1:8:4 N=1:3:2 G=1:5:10 B=1:11:6 S=1:4:7 P=1:1:11 T=1
 ''',
   '''
 case christmas-huge-041
-title The Last Candy Cane in the Parlour
+title The Starlit Candy Cane in the Snowy Yard
 setting cabin
 lost candy_cane
 area A Parlour
@@ -27333,7 +27333,7 @@ solution D=1:11:3 V=1:6:4 B=1:7:1 T=1:2:8 F=1:9:5 M=1:3:7 P=1:5:11 C=1:4:2 N=1:1
 ''',
   '''
 case christmas-huge-052
-title The Midnight Stocking in the Canteen
+title The Midnight Stocking in the Snowy Yard
 setting school_xmas
 lost stocking
 area A Gym
@@ -30210,7 +30210,7 @@ solution S=1:7:8 D=1:8:10 G=1:2:2 P=1:3:6 B=1:1:7 M=1:5:4 F=1:6:11 N=1:12:3 T=1:
 ''',
   '''
 case christmas-huge-085
-title The Moonlit Sleigh Bell in the Garage
+title The Moonlit Sleigh Bell in the Snowy Garden
 setting grandma
 lost bell
 area A Kitchen
@@ -30470,7 +30470,7 @@ solution T=1:9:11 D=1:6:7 S=1:11:6 J=1:4:9 G=1:10:2 V=1:2:5 C=1:12:3 F=1:3:8 M=1
 ''',
   '''
 case christmas-huge-088
-title The Last Snow Globe in the Canteen
+title The Last Snow Globe in the Snowy Yard
 setting school_xmas
 lost snow_globe
 area A Gym
@@ -30646,7 +30646,7 @@ solution J=1:12:10 V=1:3:11 F=1:11:1 P=1:4:5 G=1:2:6 T=1:9:7 N=1:1:8 D=1:10:3 B=
 ''',
   '''
 case christmas-huge-090
-title The Moonlit Wreath in the Loading Bay
+title The Starlit Wreath in the Store Room
 setting workshop
 lost wreath
 area A Toy Bench
@@ -31550,7 +31550,7 @@ solution N=1:11:3 G=1:10:11 C=1:6:5 F=1:8:12 D=1:1:6 B=1:3:2 M=1:4:10 V=1:9:9 P=
 ''',
   '''
 case christmas-huge-100
-title The Midnight Toy Train in the Canteen
+title The Midnight Toy Train in the Snowy Yard
 setting school_xmas
 lost toy_train
 area A Hall

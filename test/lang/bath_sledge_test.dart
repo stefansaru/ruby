@@ -84,7 +84,8 @@ void main() {
       );
       expect(
         stripLinks(ro.barredRule(open, open.barred.single, Mode.christmas)),
-        'Renii nu intră în bucătărie, niciodată pe sanie.',
+        // Its own verb for the object (owner, 2026-12-08, Romanian row 24).
+        'Renii nu intră în bucătărie și nu stau niciodată pe sanie.',
       );
       for (final w in wordings.values) {
         final link = '[[${objectLinkOf(only.kinds[1])}|';

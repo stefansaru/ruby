@@ -280,7 +280,8 @@ const Map<String, Set<String>> waitingForTheOwner = <String, Set<String>>{
     'bench / long bench',
     'bench / window seat',
     'big rock / rock',
-    'cardboard box / crate',
+    // 'cardboard box / crate' left on 2026-12-08: the crate is "cajón de
+    // madera" (a tester's question, decided under the owner's permission).
     'cat tree / tree',
     'corner counter / counter',
     'corner desk / desk',

@@ -21,7 +21,9 @@
 ///   mouse and the kitten too (owner, 2026-12-03, "Cat cards say it":
 ///   until then a mouse was counted among "animale" and called by the
 ///   silent piece's name). A sentence that counts the thing with everyone
-///   says so: "Numărând și **șoricelul**, exact **3** ...".
+///   says so: "Dacă numărăm și **șoricelul**, exact **3** ..." (owner,
+///   2026-12-08, the walkthrough of the open rows: "Dacă numărăm" says
+///   that the player counts; "Numărând și" until then).
 // dart format off
 // ignore_for_file: lines_longer_than_80_chars
 library;
@@ -436,7 +438,7 @@ mixin RoStatements on WordingBase, RoNames, RoCommon {
               // The link and the bold round the whole "mai era nimeni" (ChatGPT and
               // Gemini, 2026-12-07: "nimeni" alone was bold but not tappable).
               ? 'În ${term('area', 'zona')} sa nu **${term('others', 'mai era nimeni')}**; nici ${thing.noun.def} nu $wasThere acolo.'
-              : 'În ${term('area', 'zona')} sa $was exact **$count**, numărând și ${thing.noun.def}.';
+              : 'Dacă numărăm și ${thing.noun.def}, în ${term('area', 'zona')} sa $was exact **$count**.';
         }
         final who = whoOf(c, mode, sel);
         return count == 0
@@ -484,13 +486,13 @@ mixin RoStatements on WordingBase, RoNames, RoCommon {
         // Nought: "niciunul nu era ..." (owner, 2026-12-06 (review walkthrough); "exact **0**
         // erau" until then).
         if (count == 0) {
-          return 'Numărând și ${thing.noun.def}, **${term('general', 'niciunul')}** '
+          return 'Dacă numărăm și ${thing.noun.def}, **${term('general', 'niciunul')}** '
               '${phrase(c, test, neg: true, mode: mode)}.';
         }
-        final they = 'Numărând și ${thing.noun.def}, ${term('general', 'exact')} **$count**';
+        final they = 'Dacă numărăm și ${thing.noun.def}, ${term('general', 'exact')} **$count**';
         return '$they ${phrase(c, test, plural: count != 1, mode: mode)}.';
       case More(:final int more, :final int fewer):
-        return 'Numărând și ${thing.noun.def}, ${inAreaPlain(c, more)} erau '
+        return 'Dacă numărăm și ${thing.noun.def}, ${inAreaPlain(c, more)} erau '
             '**${term('general', 'mai mulți')}** decât '
             '${inAreaPlain(c, fewer)}.';
       case Group(who: final Selector sel, :final CellTest test):
@@ -662,7 +664,16 @@ mixin RoStatements on WordingBase, RoNames, RoCommon {
       if (line.only) {
         return '$who ${one ? 'stă' : 'stau'} doar ${joined(areas, 'și')}$never.';
       }
-      return '$who nu intră ${joined(areas, 'sau')}$never.';
+      // The object with its own verb (owner, 2026-12-08, the walkthrough of
+      // the open rows, row 24: "Frosty nu intră în bucătărie și nu stă
+      // niciodată pe sanie."; ", niciodată pe sanie" until then, which
+      // read as if Frosty did not go onto the sleigh either). The "doar"
+      // frame keeps its comma.
+      if (kinds.isNotEmpty) {
+        return '$who nu intră ${joined(areas, 'sau')} și nu '
+            '${one ? 'stă' : 'stau'} niciodată ${joined(kinds, 'sau')}.';
+      }
+      return '$who nu intră ${joined(areas, 'sau')}.';
     }
 
     return switch (rule.rule) {

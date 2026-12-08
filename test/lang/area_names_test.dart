@@ -307,6 +307,11 @@ approvedOverlaps = <String, Map<String, String>>{
     'train|Luggage Car / luggage rack':
         'luggage car and luggage rack; a freight car is wrong',
     'village|Post Office / postbox': 'the postbox belongs to the post office',
+    // "Klatka schodowa" (open rows of 2026-12-07; owner, 2026-12-08: "Apply
+    // all, remake packs").
+    'flats|Stairwell / steps':
+        'a stairwell holds steps; "na klatce schodowej" and "na schodkach" '
+        'tell them apart, as the Post Office / postbox (owner, 2026-12-08)',
   },
   'pt-BR': <String, String>{
     'hotel|Bar / bar counter':
@@ -386,6 +391,16 @@ approvedOverlaps = <String, Map<String, String>>{
     'catcafe|Reading Nook / corner bench': _readingCorner,
     'catcafe|Reading Nook / corner cafe counter': _readingCorner,
     'catcafe|Reading Nook / corner counter': _readingCorner,
+    // "Alei cu flori" (owner, 2026-12-08, row 27): the paths keep their
+    // flowers, as English lists Flower Rows / flower bed.
+    'flowers|Flower Rows / flower bed':
+        'the flowered paths between the stalls; a flower bed is a planted '
+        'bed: "pe aleile cu flori" and "lângă stratul de flori" never one for '
+        'the other (owner, 2026-12-08)',
+    'flowers|Flower Rows / flower stall':
+        'the flowered paths between the stalls; the flower stall sells on '
+        'them: "pe aleile cu flori" and "lângă taraba cu flori" (owner, '
+        '2026-12-08)',
   },
   'es': <String, String>{
     'stable|Tack Room / saddle rack':

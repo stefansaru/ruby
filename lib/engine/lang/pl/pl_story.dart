@@ -259,7 +259,9 @@ mixin PlHints on WordingBase, PlNames, PlStatements, PlStory {
         };
       case WrongReason.walk:
     }
-    return '$head.';
+    // The English "Wrong square: the hint shows why." (owner, 2026-12-08).
+    // Agent draft (TODO 142).
+    return '$head: podpowiedź pokazuje, dlaczego.';
   }
 
   @override
@@ -375,7 +377,9 @@ mixin PlHints on WordingBase, PlNames, PlStatements, PlStory {
         return because(c, s.clue, mode, lie);
       case Technique.single:
         final cell = c.cells[s.placed!];
-        return '${piece(c, p!, mode, first: true)} ${jestOf(c, p, mode)} '
+        // "musi być", the English "must be on" (owner, 2026-12-08).
+        final must = jestOf(c, p!, mode) == 'są' ? 'muszą być' : 'musi być';
+        return '${piece(c, p, mode, first: true)} $must '
             'na polu '
             '**${square(c, s.placed!)}**, więc **rząd ${cell.row + 1}** i '
             '**kolumna ${cell.col + 1}** są ${two ? 'tam ' : ''}zajęte.';

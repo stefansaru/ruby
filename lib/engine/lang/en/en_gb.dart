@@ -101,6 +101,9 @@ const Map<String, String> enObjects = <String, String>{
   'wrapping table': 'parcel bench',
   'camp chair': 'folding seat',
   'sweet jar shelf': 'sweet jar rack',
+  // The cake one sees on its raised stand (owner, 2026-12-08: "can't we
+  // use simply cake/tort in every language?"; "cake stand" until then).
+  'cake stand': 'cake',
   // A clock on a post in the Clock Square, not on a wall (owner,
   // 2026-12-05, problem 103, approved).
   'clock': 'street clock',
@@ -178,7 +181,9 @@ const Map<String, String> enPlaces = <String, String>{
   'farm_cat': 'Farm',
   'flowers': 'Flower Market',
   'paris': 'Paris Crossroads',
-  'flats': 'Apartment Building',
+  // "Block of Flats" in British English (owner, 2026-12-08: the British
+  // word; "Apartment Building" until then, which en-US keeps).
+  'flats': 'Block of Flats',
   'catcafe': 'Cat Cafe',
   'office': 'IT Office',
   'police': 'Police Station',
@@ -189,8 +194,14 @@ const Map<String, String> enPlaces = <String, String>{
   'india': 'Indian Street',
 };
 
+/// Grids (`NameKind.grid`) whose name is not their key. Winter City's
+/// upper grid is the "Old Town" (owner, 2026-12-08: the Romanian "Centrul
+/// vechi" kept and every language made to say the same; "Uptown" until
+/// then). Its partner stays "Downtown".
+const Map<String, String> enGrids = <String, String>{'Uptown': 'Old Town'};
+
 /// The names, in English: the key is the name, but for [enObjects],
-/// [enAreas] and [enPlaces].
+/// [enAreas], [enPlaces] and [enGrids].
 mixin EnNames on WordingBase, EnCommon {
   @override
   bool knows(NameKind kind, String key) => true;
@@ -203,6 +214,7 @@ mixin EnNames on WordingBase, EnCommon {
     NameKind.lost => lostName(key),
     NameKind.object => enObjects[key] ?? key,
     NameKind.area => enAreas[key] ?? key,
+    NameKind.grid => enGrids[key] ?? key,
     _ => key,
   };
 

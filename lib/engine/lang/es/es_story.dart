@@ -227,7 +227,9 @@ mixin EsHints on WordingBase, EsNames, EsCommon, EsStatements, EsStory {
         };
       case WrongReason.walk:
     }
-    return '$head.';
+    // The English "Wrong square: the hint shows why." (owner, 2026-12-08).
+    // Agent draft (TODO 142).
+    return '$head: la pista muestra por qué.';
   }
 
   @override
@@ -365,7 +367,8 @@ mixin EsHints on WordingBase, EsNames, EsCommon, EsStatements, EsStory {
         return because(c, s.clue, mode, lie);
       case Technique.single:
         final cell = c.cells[s.placed!];
-        return '${piece(c, s.person!, mode, first: true)} está en la '
+        // "tiene que estar", the English "must be on" (owner, 2026-12-08).
+        return '${piece(c, s.person!, mode, first: true)} tiene que estar en la '
             '**${square(c, s.placed!)}**, así que la '
             '**fila ${cell.row + 1}** y la **columna ${cell.col + 1}** '
             '${two ? 'de ese tablero ' : ''}están ocupadas.';

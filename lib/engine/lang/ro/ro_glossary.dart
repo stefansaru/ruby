@@ -21,9 +21,11 @@ roGlossary = <String, (String, String)>{
   'area': (
     'Zonă',
     // ChatGPT's rewrite (owner, 2026-12-06 (review walkthrough)): no "zonă" inside "zonă".
-    'O parte a grilei, delimitată de pereți groși și numită pe o etichetă. '
-        'Poate fi o cameră sau un loc de afară. Toți cei aflați între aceiași '
-        'pereți sunt în aceeași zonă.',
+    // ChatGPT's two sentences (owner, 2026-12-08, row 10: "numită pe o
+    // etichetă" was stiff); the last sentence dropped as the English
+    // "Everyone in the same area shares it." (owner, 2026-12-08).
+    'O parte a grilei, mărginită de pereți groși. Numele ei este scris pe o '
+        'etichetă. Poate fi o cameră sau un loc de afară.',
   ),
   'grid': (
     'Grilă',
@@ -37,8 +39,10 @@ roGlossary = <String, (String, String)>{
     // "never two", as the rules card, since a column can be empty.
     'Coloanele și rândurile au **numere** scrise pe marginea grilei. '
         'Numerotarea coloanelor începe din stânga, iar cea a rândurilor, de '
-        'sus. Numele unei căsuțe le cuprinde pe amândouă: **coloana 3, rândul '
-        '2**. Pe un rând nu sunt niciodată {two}, și nici pe o coloană.',
+        // Gemini's line (owner, 2026-12-08, row 9; "le cuprinde pe
+        // amândouă" until then).
+        'sus. Numele unei căsuțe spune și coloana, și rândul: **coloana 3, '
+        'rândul 2**. Pe un rând nu sunt niciodată {two}, și nici pe o coloană.',
   ),
   // "printre movile" (was "printre pini", an area Romanian lacks):
   // ChatGPT + Gemini review, 2026-12-06.
@@ -76,7 +80,10 @@ roGlossary = <String, (String, String)>{
         'laturi** înseamnă două dintre ele: nici mai multe, nici mai puține.',
   ),
   'front': (
-    'În fața',
+    // "În față", not "În fața" (owner, 2026-12-08: "because besides door
+    // there can be also windows": the heading stands alone, with no noun
+    // after it).
+    'În față',
     'O ușă sau o fereastră se află pe o latură a unei căsuțe. Cine stă pe '
         'acea căsuță este **în fața** ei. O ușă dintre două zone are câte o '
         'căsuță în fața ei de fiecare parte.',
@@ -140,8 +147,10 @@ roGlossary = <String, (String, String)>{
   'exactly': (
     // owner, 2026-12-06 (review walkthrough): the English changed.
     'Distanță exactă',
-    '**Cu exact 2 rânduri mai sus** stabilește distanța în rânduri și lasă '
-        'coloana liberă. Cu coloanele este invers.',
+    // "iar coloana poate fi oricare" (owner, 2026-12-08, row 13: "lasă
+    // coloana liberă" could read as an empty column).
+    '**Cu exact 2 rânduri mai sus** stabilește distanța în rânduri, iar '
+        'coloana poate fi oricare. Cu coloanele este invers.',
   ),
   'diagonal': (
     'Diagonală',
@@ -151,10 +160,12 @@ roGlossary = <String, (String, String)>{
   'steps': (
     'Pași',
     // owner, 2026-12-06 (review walkthrough): the English changed.
-    '**Pașii** sunt câte rânduri în sus sau în jos plus câte coloane la '
-        'stânga sau la dreapta trebuie parcurse ca să ajungi de la o căsuță '
-        'la cealaltă. Două rânduri mai jos și o coloană într-o parte fac 3 '
-        'pași.',
+    // ChatGPT's final line (owner, 2026-12-08, row 14: what to add, not a
+    // definition).
+    'Ca să afli câți **pași** sunt între două căsuțe, adună numărul de '
+        'rânduri în sus sau în jos și numărul de coloane la stânga sau la '
+        'dreapta. Două rânduri în jos și o coloană la stânga sau la dreapta '
+        'înseamnă 3 pași.',
   ),
   'samearea': (
     'Aceeași zonă',
@@ -237,9 +248,12 @@ roGlossary = <String, (String, String)>{
 /// Agent draft (TODO 142).
 const String roOnCats =
     '**Pe** un obiect înseamnă pe căsuța lui. O pisică poate sta pe multe '
-    'obiecte: un scaun, o bibliotecă înaltă, un copac. **În** copac, în '
+    // "Dacă o pisică este în ..., se socotește că este pe" follows the
+    // English "Being in ... counts as being on it" (owner, 2026-12-08).
+    'obiecte: un scaun, o bibliotecă înaltă, un copac. Dacă o pisică este '
     // owner, 2026-12-06 (review walkthrough): a fireplace, not a table.
-    'cutie sau în coș se socotește tot „pe” obiect. Altele, cum este un '
+    '**în** copac, în cutie sau în coș, se socotește că este „pe” obiect. '
+    'Altele, cum este un '
     'șemineu, '
     'ocupă toată căsuța și nicio pisică nu poate sta acolo. Pisicile nu '
     'intră în apă.';

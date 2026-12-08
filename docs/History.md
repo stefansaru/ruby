@@ -3,6 +3,49 @@
 What is no longer true, and decisions that were reversed, newest first. The other
 docs describe the present; this one keeps the reasons from being lost.
 
+## 2026-12-08
+
+### 2026-12-08: the owner's walkthrough of the open decisions (docs/features/Translation.md)
+
+- From 2026-12-07 to 2026-12-08 **six names agreed by every reviewer were undone**
+  because each changed a shipped title (GEN-033) and the round of 2026-12-07 made no
+  pack again: Spanish Tents "Acampada" (not "Campamento", also the Caravan Camp's and
+  the camp's name, so a Detective title read twice), Snowy Yard "Patio nevado" and Snowy
+  Garden "Jardín nevado" (not "Patio", "Jardín": about ten Christmas titles moved);
+  Polish Stairwell "Podest" (not "Klatka schodowa": cat titles of 46 to 48 letters);
+  Brazil Department Store "Grande Loja" (not "Loja de Departamentos", 44) and Fishing Hut
+  "Cabana" (not "Cabana de Pesca", 43); Portugal's wreath "grinalda" (not "coroa de
+  Natal", Christmas titles of 43 to 46). Since then they are applied and the packs made
+  again (owner: "Apply all, remake packs"); 27 titles changed.
+- Until 2026-12-08 **the 22 Romanian open rows and the one English (US) row waited for
+  the owner**; Romanian said "Numărând și rubinul, ...", "Sală sport", "Târg festiv",
+  "Alei", "mănușă cu deget mare", "Majuscule și minuscule", the glossary heading "În
+  fața", and the area and object rule line "Frosty nu intră în bucătărie, niciodată pe
+  sanie.". Ruled on 2026-12-08.
+- Until 2026-12-08 **the cake stand was named as a stand**: "cake stand",
+  "Tortenständer", "présentoir à gâteaux", "alzata per torte", "soporte para tartas",
+  "patera z ciastem", "boleira", "platou cu tort". Since then "cake" in every language.
+- Until 2026-12-08 **Winter City's upper grid was "Uptown"** in English ("Oberstadt",
+  "Ville haute", "Quartiere alto", "Parte alta", "Górne miasto", "Cidade Alta"; Romanian
+  "Centrul vechi" already). Since then the "Old Town" in every language.
+- Until 2026-12-08 **the Cats place "flats" was the "Apartment Building" in British
+  English** too; since then the "Block of Flats" (US English keeps "Apartment
+  Building").
+- Until 2026-12-08 **the hint step of a deduced placement said "is on"** ("**Cora** is on
+  **column 10, row 1**, so ..."), **a wrong square with a chain for a reason said only
+  "Wrong square."**, **the Area card ended "Everyone in the same area shares it."**, **a
+  kind a cat is in said "Cats can sit on top of it."** on its card (but in French and
+  Spanish), **the Cats "On" card said "a bookcase" and "In a tree, a box or a basket
+  counts as on it."**, and **the Christmas rules card had four lines**. Since then "must
+  be on", "Wrong square: the hint shows why.", one sentence, "Cats can be in it.", "a tall
+  bookcase ... Being in ... counts as being on it", and a fifth line, in every language.
+- Until 2026-12-08: Italian "Durissimo" (Very hard), "Sala nanna" (Nap Room) and a rule
+  line ", mai sulle panchine né ..." with no verb; Spanish crate "caja" and the Cats line
+  "subirse a ... las cajas de cartón"; Polish "Jeśli policzyć X jak ..." and "na tym" on
+  every object card; Portuguese Cats line "ficar na máquina, nas caixas, ...", Brazil's
+  hints "então", the Row and column card "Só uma das pessoas fica em cada linha, e só
+  uma em cada coluna."; German "können darauf stehen" and the lessons tab "Anleitung".
+
 ## 2026-12-07
 
 ### 2026-12-07, night: where an area's name goes, the board's clicks, the jingle, the label (problems 124, 125, 128)

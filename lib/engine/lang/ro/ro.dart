@@ -52,7 +52,7 @@
 /// | the silent piece (what was lost) | ce a fost pierdut; "rubinul pierdut" | since 2026-12-07 (owner, problems 109 and 110; "ce a fost furat" from 2026-12-02, GEN-059); agent draft, TODO 142 |
 /// | the one who found it | cel care a găsit rubinul, cea care a găsit rubinul | "a găsit" for what they did ("hoțul", "a luat" from 2026-12-02 until 2026-12-07) |
 /// | person, people | persoană, persoane; bărbat, femeie | |
-/// | cat(s) | by sex: motan, motani (tom) and pisică, pisici (she-cat); counted by a look: pisică, pisici ("exact **1** pisică cu **pălărie**", "Toate pisicile cu **pălărie**"), which may mean any cat | owner, 2026-12-03: "Pisici plural is acceptable to sometimes mean any cat" ("mascul, femelă" from 2026-12-01 until then); the mouse is a thing the sentence names ("Numărând și **șoricelul**, ..."), not an "animal" counted with the cats (owner, 2026-12-03, "Cat cards say it") |
+/// | cat(s) | by sex: motan, motani (tom) and pisică, pisici (she-cat); counted by a look: pisică, pisici ("exact **1** pisică cu **pălărie**", "Toate pisicile cu **pălărie**"), which may mean any cat | owner, 2026-12-03: "Pisici plural is acceptable to sometimes mean any cat" ("mascul, femelă" from 2026-12-01 until then); the mouse is a thing the sentence names ("Dacă numărăm și **șoricelul**, ...", owner 2026-12-08), not an "animal" counted with the cats (owner, 2026-12-03, "Cat cards say it") |
 /// | (Christmas) | prieten, prieteni; băiat, fată | |
 /// | to place | a pune ("pune-l", "pune-o") | |
 /// | to tap | a atinge | |

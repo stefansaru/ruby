@@ -78,6 +78,9 @@ mixin EnUi on WordingBase, EnCommon {
       ('Reindeer stay out of houses, shops, halls and vehicles.', 'reindeer'),
       ('Frosty never goes indoors or into vehicles.', 'frosty'),
       ('The friend alone in an area with the lost thing found it.', 'thing'),
+      // Owner, 2026-12-08: a case's own rule (who is kept out of which
+      // area, GEN-071) is told under its grid, not here.
+      ('Each case may add its own rule, shown under the grid.', 'friend'),
     ],
   };
 
@@ -97,8 +100,16 @@ mixin EnUi on WordingBase, EnCommon {
       ObjectUse.getIn => '$who can be in it.',
       ObjectUse.standOn => '$who can stand on it.',
       ObjectUse.nobody => 'Nobody can be here.',
-      ObjectUse.catsOnTop => 'Cats can sit on top of it.',
-      ObjectUse.catsOn => 'Cats can sit on it.',
+      // A kind a cat is in says so (owner, 2026-12-08, the walkthrough of
+      // the open decisions: "Cats can be in it." for the cardboard box, the
+      // basket, the tree, the cat bed..., [enInKinds]; "Cats can sit on top
+      // of it." until then).
+      ObjectUse.catsOnTop =>
+        enInKinds.contains(object)
+            ? 'Cats can be in it.'
+            : 'Cats can sit on top of it.',
+      ObjectUse.catsOn =>
+        enInKinds.contains(object) ? 'Cats can be in it.' : 'Cats can sit on it.',
       ObjectUse.noCat => 'No cat can be here.',
       ObjectUse.reindeerFrosty => "Reindeer and Frosty can't be here.",
     };

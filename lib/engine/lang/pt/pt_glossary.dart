@@ -19,7 +19,10 @@ brGlossary = <String, (String, String)>{
     'Linha e coluna',
     // ChatGPT review, 2026-12-07: a square is named by the two numbers, not
     // "tem o nome das duas" (as Portugal since 2026-12-06).
-    'As colunas e as linhas têm **números**, escritos em volta da grade: as colunas contam a partir da esquerda, e as linhas, a partir de cima. Cada quadrado é chamado pelos dois números: **coluna 3, linha 2**. Só {um_dos} fica em cada linha, e só {um} em cada coluna.',
+    'As colunas e as linhas têm **números**, escritos em volta da grade: as colunas contam a partir da esquerda, e as linhas, a partir de cima. Cada quadrado é chamado pelos dois números: **coluna 3, linha 2**. Nunca há {dois} na mesma linha nem na mesma coluna.',
+    // "Nunca há ... nem ..." (the coordinator under the owner's permission,
+    // 2026-12-08, a tester's question: "Só uma das pessoas fica em cada
+    // linha" read as if every row held one); as the grid card.
   ),
   'in': (
     'Em uma área',
@@ -133,7 +136,8 @@ brGlossary = <String, (String, String)>{
     'Área',
     // ChatGPT + Gemini (second opinion), 2026-12-06: "grade", not "mapa",
     // and what makes the area the same.
-    'Uma área é uma parte da grade, como um cômodo ou um jardim. As paredes grossas marcam seus limites, e o nome fica em uma plaquinha. Quem está dentro dos mesmos limites está na mesma área.',
+    // The last sentence dropped, as the English (owner, 2026-12-08).
+    'Uma área é uma parte da grade, como um cômodo ou um jardim. As paredes grossas marcam seus limites, e o nome fica em uma plaquinha.',
   ),
   'grid': (
     'Grade',
@@ -175,7 +179,8 @@ ptGlossary = <String, (String, String)>{
     'Linha e coluna',
     // ChatGPT + Gemini (second opinion), 2026-12-06: not "tem o nome das
     // duas"; the rule of one per row as English says it.
-    'As colunas e as linhas têm **números** à volta da grelha: as colunas contam-se a partir da esquerda e as linhas a partir de cima. Cada quadrado identifica-se pelos dois números: **coluna 3, linha 2**. Só {um_dos} fica em cada linha, e só {um} em cada coluna.',
+    'As colunas e as linhas têm **números** à volta da grelha: as colunas contam-se a partir da esquerda e as linhas a partir de cima. Cada quadrado identifica-se pelos dois números: **coluna 3, linha 2**. Nunca há {dois} na mesma linha nem na mesma coluna.',
+    // As Brazil's (2026-12-08, a tester's question).
   ),
   'in': (
     'Numa área',
@@ -246,7 +251,8 @@ ptGlossary = <String, (String, String)>{
     // ChatGPT + Gemini (second opinion), 2026-12-06: not "dentro de
     // paredes" nor "partilham-na".
     // ChatGPT review, 2026-12-07: "grelha", never "mapa" (owner's ruling).
-    'Uma divisão ou zona da grelha, marcada por paredes grossas e com o nome numa etiqueta. Quem está dentro dessas paredes está na mesma área.',
+    // The last sentence dropped, as the English (owner, 2026-12-08).
+    'Uma divisão ou zona da grelha, marcada por paredes grossas e com o nome numa etiqueta.',
   ),
   'grid': (
     'Grelha',
@@ -284,15 +290,17 @@ const String brOnCats =
     'Estar **em** um objeto quer dizer estar no quadrado dele. Um gato pode '
     // "estante alta", the tall bookcase of the owner's ruling, not either
     // shelf (ChatGPT review, 2026-12-07).
-    'ficar em muitos objetos: uma cadeira, uma estante alta, uma árvore. **Em** '
-    'uma árvore, uma caixa ou um cesto também conta como estar no objeto. '
+    // "Estar em ... também conta como estar no objeto", the English "Being in
+    // ... counts as being on it" (owner, 2026-12-08).
+    'ficar em muitos objetos: uma cadeira, uma estante alta, uma árvore. Estar '
+    '**em** uma árvore, uma caixa ou um cesto também conta como estar no objeto. '
     // owner, 2026-12-06 (review walkthrough): a fireplace, not a table.
     'Outros, como uma lareira, ocupam o quadrado inteiro e nenhum gato pode '
     'ficar ali. Os gatos não entram na água.';
 const String ptOnCats =
     'Estar **num** objeto quer dizer estar no quadrado dele. Um gato pode '
-    'ficar em muitos objetos: uma cadeira, uma estante alta, uma árvore. **Numa** '
-    'árvore, numa caixa ou num cesto também conta como estar no objeto. '
+    'ficar em muitos objetos: uma cadeira, uma estante alta, uma árvore. Estar '
+    '**numa** árvore, numa caixa ou num cesto também conta como estar no objeto. '
     // owner, 2026-12-06 (review walkthrough): a fireplace, not a table.
     'Outros, como uma lareira, ocupam o quadrado inteiro e nenhum gato pode '
     'ficar ali. Os gatos não entram na água.';
