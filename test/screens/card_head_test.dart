@@ -13,6 +13,8 @@ import 'package:ruby/services/progress.dart';
 import 'package:ruby/services/store.dart';
 import 'package:ruby/widgets/piece.dart';
 
+import '../support/taps.dart';
+
 void main() {
   testWidgets('APP-UX-014 the head on every card is 68 pixels, and the '
       'statements beside it keep two thirds of a phone 360 wide', (
@@ -45,5 +47,40 @@ void main() {
       expect(room, greaterThan(240), reason: 'heads: $heads');
     }
     Progress.heads.value = true;
+  });
+
+  testWidgets('APP-UX-014 the square on a placed card keeps each number '
+      'with its word, so "row" never ends a line with its "2" on the next', (
+    tester,
+  ) async {
+    // Exploratory campaign E, 2026-12-08 (F05): "Weihnachtsmann · Spalte
+    // 2, Zeile" and then "2" alone, beside the lamp, at 412 wide.
+    Progress.init(MemoryStore());
+    tester.view.physicalSize = const Size(412, 915);
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.reset);
+    final pack = casePacks['easy']!;
+    final c = parseCase(pack.first);
+    await tester.pumpWidget(
+      MaterialApp(
+        theme: themeFor(),
+        home: CaseScreen(pack: pack, index: 0),
+      ),
+    );
+    await tester.pumpAndSettle();
+    final card = find.byKey(ValueKey<String>('person-${c.people[0].id}'));
+    await tester.tapAt(tester.getTopLeft(card) + const Offset(30, 30));
+    await tester.pumpAndSettle();
+    await tapSquare(tester, c, c.solution![0]);
+    await tester.pumpAndSettle();
+    final head = find.descendant(
+      of: card,
+      matching: find.byWidgetPredicate(
+        (Widget w) => w is Text && (w.data ?? '').contains('·'),
+      ),
+    );
+    final text = tester.widget<Text>(head).data!;
+    expect(text, contains('\u00A0'));
+    expect(RegExp(r' \d').hasMatch(text), isFalse, reason: text);
   });
 }
