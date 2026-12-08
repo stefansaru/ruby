@@ -126,12 +126,13 @@ SPREAD_SIDE = 9
 # 2026-12-08: "every grid square at least 10 mm").
 MIN_SQUARE = 10.0
 
-# Words on a page of words: each a row, its picture a third of the text
-# width on the left and its explanation on the right (owner, 2026-12-09,
-# B3), the explanation at the ruled 15 points (not fitted). As many as fit
-# one page in every edition of a book (`shared_layout`): the measure tries
-# four, then three, then two. Until 2026-12-09 six in three columns
-# (docs/History.md).
+# Words on a page of words: each a row, its picture on the left and its
+# explanation on the right (owner, 2026-12-09, B3), the explanation at the
+# ruled 15 points (not fitted); the picture 40 mm wide (--term-row-pic) so
+# that four fit a page (owner, 2026-12-09: a third of the text width took
+# three). As many as fit one page in every edition of a book
+# (`shared_layout`): the measure tries four, then three, then two. Until
+# 2026-12-09 six in three columns (docs/History.md).
 WORDS_PER_PAGE = (4, 3, 2)
 SOLUTIONS_PER_PAGE = 9
 # Drawings in the row under a chapter's list of cases.
@@ -1294,8 +1295,9 @@ def bookmarks(book, chosen, pdf):
         mine = book.of_chapter(i)
         if not mine:
             continue
-        marks.append((1, '%d. %s' % (i + 1, chapter['name']),
-                      book.at['chapter-%d' % (i + 1)]))
+        # The place's name alone, as in the contents (owner, 2026-12-09;
+        # "1. Home" until then).
+        marks.append((1, chapter['name'], book.at['chapter-%d' % (i + 1)]))
         marks += [(2, book.case_head(c), book.at['case-%s' % c['id']])
                   for c in mine]
     marks.append((1, book.lines['solutions'], book.at['solutions']))

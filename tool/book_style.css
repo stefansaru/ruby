@@ -62,7 +62,8 @@
   --cap: 8mm;                  /* the line over or under a grid */
   --banner-gap: 3mm;           /* under the band at the top of a page */
   --rule-gap: 8mm;             /* a ruled Notes page: lines like ruled paper */
-  --term-row-gap: 5mm;         /* between two words on a page of words */
+  --term-row-gap: 4mm;         /* between two words on a page of words */
+  --term-row-pic: 40mm;        /* a word's picture there: four words a page in A4 and Letter (owner, 2026-12-09; at 46 mm some books took three, at 42 the German cats on Letter) */
   --case-gap: 2.5mm;           /* the least gap between the parts of a cards page */
   --case1-gap-max: 10mm;       /* the most, on a one-page case */
 }
@@ -164,12 +165,13 @@ img { display: block; }
 /* ------------------------------------------------------------ words */
 
 .words-note { font-size: var(--t-small); color: var(--ink-soft); margin: 2mm 0 4mm; }
-/* A page of words (owner, 2026-12-09, B3): each word a row, its picture a
-   third of the text width on the left, its title, example and explanation
-   on the right, the pictures stacked down the page; the explanation at the
-   ruled 15 points, never fitted. */
+/* A page of words (owner, 2026-12-09, B3): each word a row, its picture on
+   the left (--term-row-pic: a third of the text width at first, smaller
+   the same day so that four words fit a page), its title, example and
+   explanation on the right, the pictures stacked down the page; the
+   explanation at the ruled 15 points, never fitted. */
 .term-rows { display: flex; flex-direction: column; gap: var(--term-row-gap); }
-.term-row { display: grid; grid-template-columns: 1fr 2fr; column-gap: var(--gap); align-items: start; font-size: var(--t-term); line-height: 1.08; }
+.term-row { display: grid; grid-template-columns: var(--term-row-pic) 1fr; column-gap: var(--gap); align-items: start; font-size: var(--t-term); line-height: 1.08; }
 .term-row .side { width: 100%; }
 .term-row .pic { width: 100%; aspect-ratio: 1; object-fit: contain; }
 .term-row h3 { font-size: 1.25em; color: var(--brand); margin-bottom: 1.5mm; }
