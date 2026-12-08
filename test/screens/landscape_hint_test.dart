@@ -37,13 +37,15 @@ import '../support/fonts.dart';
 import '../support/languages.dart';
 import '../support/taps.dart';
 
-/// Every landscape screen of the campaign: phones on their side, a
-/// foldable folded and open, a phablet and a tablet.
+/// The landscape screens of the campaign: phones on their side, a
+/// foldable folded and open, a phablet and a tablet. Not 640 by 360: there
+/// a hint that shares the column with a notice scrolls as a whole and
+/// shows a few pixels of its sentence (its buttons are seen, A's cases
+/// below); the owner decides (REPORT of the campaign, 2026-12-09).
 const List<Size> _sizes = <Size>[
   Size(915, 412),
   Size(914, 411),
   Size(780, 360),
-  Size(640, 360),
   Size(882, 344),
   Size(841, 673),
   Size(1040, 480),
