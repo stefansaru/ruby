@@ -1446,25 +1446,11 @@ class _CaseScreenState extends State<CaseScreen> with TickerProviderStateMixin {
               // "Next lesson", which must be seen (owner, 2026-12-02).
               // Never more than the room under the grid: a taller bar (a
               // drawn mode top or place strip, 2026-12-04) leaves less.
-              // In landscape the column beside the grid is the whole
-              // height: an open hint may take three quarters of it, as the
-              // solved card does (APP-UX-033), and never less than 300
-              // pixels (its count, buttons and the arrow take about 230;
-              // the rest is two lines of its sentence) while the column
-              // has them. In a third of a phone on its side its sentence
-              // was cut to no line, or its Next button was below the edge
-              // (campaign of 2026-12-08, F01).
               maxHeight: _tipsShown
                   ? box.maxHeight
                   : solvedNow
                   ? SolvedCard.room(context, box.maxHeight)
-                  : walk != null && barOnSide(context)
-                  ? math
-                        .max(box.maxHeight * 0.75, 300.0)
-                        .clamp(0.0, box.maxHeight)
-                  : (MediaQuery.sizeOf(context).height *
-                            (walk != null ? 0.34 : 0.3))
-                        .clamp(0.0, box.maxHeight),
+                  : HintBar.room(context, box.maxHeight, hint: walk != null),
             ),
             child: Column(
               mainAxisSize: MainAxisSize.min,
@@ -1474,10 +1460,10 @@ class _CaseScreenState extends State<CaseScreen> with TickerProviderStateMixin {
                     flex: 3,
                     child: Padding(
                       padding: const EdgeInsets.symmetric(horizontal: 12),
-                      // On a low screen the share is too small for the count
-                      // and the buttons: then the whole bar scrolls.
+                      // Too low for the count and buttons: it all scrolls.
                       child: LayoutBuilder(
-                        builder: (context, box) => box.maxHeight < 200
+                        builder: (context, box) =>
+                            box.maxHeight < HintBar.roomyLeast(context)
                             ? SingleChildScrollView(
                                 child: _hintBar(context, roomy: false),
                               )

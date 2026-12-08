@@ -10,7 +10,6 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:ruby/engine/case_text.dart';
 import 'package:ruby/engine/clue.dart';
 import 'package:ruby/engine/exact_solver.dart';
-import 'package:ruby/engine/model.dart';
 import 'package:ruby/engine/wording.dart';
 import 'package:ruby/services/packs.dart';
 

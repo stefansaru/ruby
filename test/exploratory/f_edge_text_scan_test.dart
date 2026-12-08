@@ -47,7 +47,7 @@ void main() {
     if (!on) return;
     await loadGameFonts(tester);
     Directory(outDir).createSync(recursive: true);
-    final findings = File('$outDir/findings.jsonl').openWrite();
+    final findings = StringBuffer();
     final longest = <String, List<(int, String, String)>>{};
     final counts = <String, int>{};
     var said = 0;
@@ -89,8 +89,9 @@ void main() {
       if (l != Language.fr && RegExp(' [:;!?]').hasMatch(t)) {
         find('space before : ; ! ?', l, id, t, where);
       }
-      if (RegExp(r'[^.]\.\.(?!\.)').hasMatch(t))
+      if (RegExp(r'[^.]\.\.(?!\.)').hasMatch(t)) {
         find('two full stops', l, id, t, where);
+      }
       if (RegExp(r'^\p{Ll}', unicode: true).hasMatch(t)) {
         find('starts lower case', l, id, t, where);
       }
@@ -127,8 +128,9 @@ void main() {
     final kinds = <String, int>{};
     for (final (_, tier, c) in chosen) {
       if (tier == 'huge') kinds['huge'] = (kinds['huge'] ?? 0) + 1;
-      if (c.grids.length > 1)
+      if (c.grids.length > 1) {
         kinds['two grids'] = (kinds['two grids'] ?? 0) + 1;
+      }
       if (c.liar) kinds['liar'] = (kinds['liar'] ?? 0) + 1;
       if (c.clues.any((Clue x) => x.subject == null)) {
         kinds['everyone'] = (kinds['everyone'] ?? 0) + 1;
@@ -154,8 +156,9 @@ void main() {
         scan(language, id, 'solved', words.solvedLine(c, answer, mode));
         for (var p = 0; p < c.people.length; p++) {
           final title = words.pieceTitle(c, p, mode);
-          if (title.trim().isEmpty)
+          if (title.trim().isEmpty) {
             find('empty card title', language, id, '$p');
+          }
         }
         for (final a in c.areas) {
           final n = words.name(NameKind.area, a.name, place: c.setting);
@@ -302,7 +305,7 @@ void main() {
     // The tabs of the area names, every case of every pack, at the size
     // of a 12x12 grid on a phone of 392 points (the board is the width).
     final tabs = <String, int>{};
-    final tabFindings = File('$outDir/tabs.jsonl').openWrite();
+    final tabFindings = StringBuffer();
     for (final language in Language.values) {
       speak(language);
       for (final mode in Mode.values) {
@@ -341,7 +344,7 @@ void main() {
         }
       }
     }
-    await tabFindings.close();
+    File('$outDir/tabs.jsonl').writeAsStringSync(tabFindings.toString());
 
     final summary = StringBuffer()
       ..writeln('cases chosen: ${chosen.length} $kinds')
@@ -360,6 +363,6 @@ void main() {
       }
     }
     File('$outDir/summary.txt').writeAsStringSync(summary.toString());
-    await findings.close();
+    File('$outDir/findings.jsonl').writeAsStringSync(findings.toString());
   }, timeout: const Timeout(Duration(hours: 2)));
 }

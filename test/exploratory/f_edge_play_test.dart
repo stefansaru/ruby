@@ -773,4 +773,27 @@ void main() {
       run.close();
     }, timeout: const Timeout(Duration(minutes: 20)));
   }
+
+  // 6. Area names the machine scan found cut (portrait, the board as wide
+  // as the phone): one picture each.
+  for (final (mode, tier, id, language) in <(Mode, String, String, Language)>[
+    (Mode.christmas, 'easy', 'christmas-easy-074', Language.ptBr),
+    (Mode.cat, 'normal', 'cat-normal-059', Language.ptPt),
+    (Mode.christmas, 'normal', 'christmas-normal-033', Language.it),
+    (Mode.christmas, 'huge', 'christmas-huge-079', Language.pl),
+    (Mode.christmas, 'normal', 'christmas-normal-078', Language.ro),
+  ]) {
+    final tag = 'T_${id}_${language.code}';
+    testWidgets('F $tag', (tester) async {
+      if (!wanted(tag)) return;
+      await prepare(tester, language);
+      screen(tester, portrait);
+      final run = Run(tester, '$root/$tag');
+      final pack = packsFor(mode)[tier]!;
+      final index = pack.indexWhere((String s) => readHeader(s).id == id);
+      await openCase(tester, pack, index, mode);
+      await run.save('case_open');
+      run.close();
+    });
+  }
 }
