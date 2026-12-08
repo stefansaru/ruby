@@ -31,6 +31,25 @@ bool barOnSide(BuildContext context) {
   return size.width > size.height;
 }
 
+/// The share of the column beside the grid a case's hint may take in
+/// landscape (APP-UX-033): its count, its sentence (scrolling inside it
+/// when long) and its buttons stand whole on a phone on its side, 780 by
+/// 360 and up; the cards keep the rest. *Why:* with a third of a screen
+/// 360 to 411 pixels high, Next was out of sight (campaign A, 2026-12-08).
+const double sideHintShare = 0.7;
+
+/// How high a case's hint ([hint]) or notice may be in the [column] of
+/// the cards: beside the grid a hint takes [sideHintShare] of it; else a
+/// third of the screen's height (0.34 for a hint, 0.3 for a notice),
+/// never more than the column.
+double hintRoom(BuildContext context, double column, {required bool hint}) {
+  if (hint && barOnSide(context)) return column * sideHintShare;
+  return (MediaQuery.sizeOf(context).height * (hint ? 0.34 : 0.3)).clamp(
+    0.0,
+    column,
+  );
+}
+
 /// How wide the side bar is, the phone's left inset left out: as tall as a
 /// bar is in portrait without its band, so that a 48 pixel button has the
 /// room round it it has there.
