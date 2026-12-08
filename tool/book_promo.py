@@ -180,8 +180,9 @@ def promo(book, etsy_pdf, out_pdf, out_png):
     side = 8 * 72  # points: 8 inches, as the promo pages since 2026-11-26
     pdf = fitz.open()
     for i, image in enumerate(out):
-        path = os.path.join(out_png, '%s_%s_vol1_%02d.jpg' % (
-            book.book, book.lang.lower(), i + 1))
+        path = os.path.join(out_png, '%s_%s_vol%d_%02d.jpg' % (
+            book.book, book.lang.lower(),
+            int(book.data['words'].get('volumeNumber', 1)), i + 1))
         image.save(path, quality=90)
         page = pdf.new_page(width=side, height=side)
         page.insert_image(page.rect, filename=path)

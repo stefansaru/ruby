@@ -16,7 +16,8 @@ and writes pages; every word a page prints comes from book.json
 
 writes output/<yyyymmdd_hhmmss>/<lang>/ with kdp_pdf/ (A4), etsy_pdf/ (A4
 and Letter) and etsy_promo_pdf/ (the promo PDF and its JPG squares in
-images/); a file is <book>_<language>_vol1_<size>.pdf (owner, 2026-12-08).
+images/); a file is <book>_<language>_vol<N>_<size>.pdf (owner, 2026-12-08; volumes
+Detective 1, Cats 2, Christmas 3 since that night).
 After a whole run that went well, _work and every older batch are deleted.
 
     py -3 tool/make_book.py --proof --lang en-US,ro --book detective
@@ -950,13 +951,18 @@ class Book:
     def page_sols(self, n, k):
         cells = []
         for case in self.cases[k:k + SOLUTIONS_PER_PAGE]:
+            # "Case 48" on the left, its first page on the right, both a
+            # link back to the case; no caption under the grid (owner,
+            # 2026-12-08 night).
+            to = anchor('case-%s' % case['id'])
             cells.append(
-                '<div class="sol" id="%s"><a class="h" href="#%s">%s</a>'
-                '<figure><img src="%s"></figure><p class="ans">%s</p></div>' % (
-                    anchor('sol-%s' % case['id']),
-                    anchor('case-%s' % case['id']), esc(self.case_head(case)),
-                    self.pics.solved(case['solved'][0]),
-                    marked(case['answer'])))
+                '<div class="sol" id="%s"><div class="h"><a href="#%s">%s</a>'
+                '<a class="pg" href="#%s">%s</a></div>'
+                '<figure><img src="%s"></figure></div>' % (
+                    anchor('sol-%s' % case['id']), to,
+                    esc(self.case_head(case)), to,
+                    self.page_ref(self.at['case-%s' % case['id']]),
+                    self.pics.solved(case['solved'][0])))
         head = '<h1%s>%s</h1>' % (
             ' id="%s"' % anchor('solutions') if k == 0 else '',
             esc(self.lines['solutions']))
@@ -1297,13 +1303,21 @@ def undrawn(book):
     return sorted(names), cases
 
 
+def volume_of(lang, name):
+    """The volume number of book [name] (owner, 2026-12-08 night: Detective
+    1, Cats 2, Christmas 3), as book.json gives it; 1 while it does not."""
+    with open(os.path.join(SRC, lang, name, 'book.json'),
+              encoding='utf-8') as f:
+        return int(json.load(f)['words'].get('volumeNumber', 1))
+
+
 def make_one(lang, name, target, size, out, shared=None):
     """One whole book into the batch [out]: out/<lang>/<target>_pdf/
-    <book>_<code>_vol1_<size>.pdf (owner, 2026-12-08), checked; the promo
+    <book>_<code>_vol<N>_<size>.pdf (owner, 2026-12-08), checked; the promo
     squares from the Etsy Letter PDF. Returns (lines to print, failed)."""
     started = time.time()
     code = file_code(lang)
-    base = '%s_%s_vol1' % (name, code)
+    base = '%s_%s_vol%d' % (name, code, volume_of(lang, name))
     work = os.path.join(out, '_work', '%s_%s_%s_%s' % (code, name, target,
                                                        size))
     home = os.path.join(out, lang)

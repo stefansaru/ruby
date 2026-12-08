@@ -601,7 +601,8 @@ Map<String, Object?> bookWords(
   return <String, Object?>{
     'title': words.appTitle,
     'mode': words.modeLabel(mode),
-    'volume': words.bookVolume(1),
+    'volume': words.bookVolume(bookVolumeOf(mode)),
+    'volumeNumber': bookVolumeOf(mode),
     'language': words.bookLanguage(),
     'lines': <String, String>{
       for (final line in BookLine.values) line.name: words.bookLine(line),
@@ -690,6 +691,16 @@ class _Portrait extends CustomPainter {
 /// Whether the thing to find in a case of [mode] is itself a cat, and so
 /// counted with the cats: the kitten (owner, 2026-12-07). The mouse is no
 /// cat.
+/// The volume number of [mode]'s book (owner, 2026-12-08 night: "Ruby
+/// Detective Sudoku Volume 1 should be Detective, Volume 2 should be Cats,
+/// Volume 3 should be Christmas, and each volume can get its own separate
+/// editions"; all three were "Volume 1" until then).
+int bookVolumeOf(Mode mode) => switch (mode) {
+  Mode.detective => 1,
+  Mode.cat => 2,
+  Mode.christmas => 3,
+};
+
 bool catFind(Mode mode, Find find) => mode == Mode.cat && find.key == 'kitten';
 
 /// The level a book case was made for, read back from the book's plan.

@@ -147,6 +147,15 @@ chapters, the floor of 13.5 points for a spread's cards, Etsy files of up to 19.
    right of it with a 4 mm gap rather than over it (two equal side columns of a grid;
    checked with "Caso 59", "Cazul 59", "Fall 60": none needed it).
 
+8. **The solutions** (owner: "In the solutions chapter, above each solution on the left
+   there is 'Case #'. Above and on the right should be 'page #'. Please remove the text
+   under each solved case solution, it doesn't need to be there."): over each solved grid
+   "Case 48" on the left and "page 98" on the right (the book's own `page` word, the
+   case's first page: a spread is found by where it opens, and one word reads the same on
+   every tile), both links back to the case; no caption under the grid. Nine a page stay:
+   in three columns a tile is as wide as its column, so it cannot grow into the room the
+   captions left.
+
 *Why (owner):* the statements and everything a reader writes belong together on the
 cards page, the grids page is for the grids; the foot tells where one is in the book.
 
@@ -445,9 +454,14 @@ one or two of their PDFs open in another program (`tidy` names them).
 
 `output/<yyyymmdd_hhmmss>/<lang>/` for each language, with `kdp_pdf/` (A4), `etsy_pdf/`
 (A4 and Letter) and `etsy_promo_pdf/` (the promo PDF and its square JPG pictures in
-`images/`). A file is `<book>_<lang>_vol1_<size>.pdf`, the language in small letters:
-`christmas_ro_vol1_a4.pdf`, `cat_en-us_vol1_letter.pdf`, `detective_pt-br_vol1_promo.pdf`
-(owner, 2026-12-08). The HTML of each book and Chrome's profile are made in `_work/`.
+`images/`). A file is `<book>_<lang>_vol<N>_<size>.pdf`, the language in small letters:
+`christmas_ro_vol3_a4.pdf`, `cat_en-us_vol2_letter.pdf`, `detective_pt-br_vol1_promo.pdf`
+(owner, 2026-12-08). **The volumes** (owner, 2026-12-08 night): "Ruby Detective Sudoku
+Volume 1 should be Detective, Volume 2 should be Cats, Volume 3 should be Christmas, and
+each volume can get its own separate editions". *Why:* one numbering for the series, which
+the book codes (output/concepts/book_codes/) carry as volume and edition. The number comes
+from `bookVolumeOf` in test/book/book_test.dart into book.json (`volume`, `volumeNumber`).
+Until then all three books were "Volume 1" (`_vol1_`). The HTML of each book and Chrome's profile are made in `_work/`.
 
 After a run that went well, `_work` is deleted; after a **whole** run that went well
 (every language of `langs.json`, every book, every target and size), every

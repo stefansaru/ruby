@@ -48,6 +48,8 @@ layout rulings of 2026-12-08 night" and "The chapter banner"):
 - **A spread's grids page had a head** ("Case 48 · HARD · 8×8 · 7 PEOPLE") and the
   pages of a spread linked each other ("Grids -> 95", "<- Statements 94").
 - A chapter's list of cases named no level.
+- **A solution had a caption** under its solved grid, the case's answer ("Faye found the
+  pocket watch in the Playground."), and over it "Case 48" alone.
 
 ### 2026-12-08: the design review of the HTML books
 
