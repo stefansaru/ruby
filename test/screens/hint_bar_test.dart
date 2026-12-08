@@ -4,6 +4,7 @@
 // what a wrong placement does and does not do.
 //
 // Cases are found by what they are, never by their place in a pack.
+import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:ruby/data/cases.dart';
@@ -217,6 +218,58 @@ void main() {
             .opacity,
         0,
       );
+      expect(tester.takeException(), isNull);
+    });
+  }
+
+  // A low phone on its side (a foldable folded, 882x344; a phone, 780x360):
+  // the cards stand beside the grid and have the whole height, so the hint
+  // takes the share it has there, not a third of the screen. Until
+  // 2026-12-08 it had 34% of the height, about 117 pixels: one line of its
+  // sentence and Close scrolled off the top (exploratory campaign B, F01).
+  for (final size in <Size>[const Size(882, 344), const Size(780, 360)]) {
+    testWidgets('APP-GAM-006 on a low screen on its side the hint note shows '
+        'its count, Close, three lines of its sentence and its buttons '
+        'without scrolling, at ${size.width.toInt()} by '
+        '${size.height.toInt()}', (tester) async {
+      final (pack, index, c) = longestFirst();
+      tester.view.physicalSize = size;
+      tester.view.devicePixelRatio = 1;
+      addTearDown(tester.view.reset);
+      await tester.pumpWidget(
+        MaterialApp(
+          home: CaseScreen(pack: pack, index: index),
+        ),
+      );
+      await tester.pumpAndSettle();
+      await tester.tap(find.byTooltip('Hint'));
+      await tester.pumpAndSettle();
+      final screen = Offset.zero & size;
+      for (final key in <String>['hint-count', 'hint-close', 'hint-next']) {
+        final r = tester.getRect(find.byKey(ValueKey<String>(key)));
+        expect(screen.contains(r.topLeft) && screen.contains(r.bottomRight),
+            isTrue, reason: '$key at $r');
+        expect(
+          tester.hitTestOnBinding(r.center).path.any(
+                (HitTestEntry e) =>
+                    e.target == tester.renderObject(
+                      find.byKey(ValueKey<String>(key)),
+                    ),
+              ),
+          isTrue,
+          reason: '$key is covered or cut at $r',
+        );
+      }
+      final shown = tester.getRect(
+        find
+            .ancestor(
+              of: find.byKey(const ValueKey<String>('hint-text')),
+              matching: find.byType(Scrollable),
+            )
+            .first,
+      );
+      // Three lines of the game's text, about 18 pixels each.
+      expect(shown.height, greaterThanOrEqualTo(54), reason: '$shown');
       expect(tester.takeException(), isNull);
     });
   }

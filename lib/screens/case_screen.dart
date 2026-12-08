@@ -1450,6 +1450,16 @@ class _CaseScreenState extends State<CaseScreen> with TickerProviderStateMixin {
                   ? box.maxHeight
                   : solvedNow
                   ? SolvedCard.room(context, box.maxHeight)
+                  // On its side the cards have the whole height beside
+                  // the grid: a third of a low screen (344 pixels, a
+                  // foldable folded) left one line of the hint and put
+                  // Close off the top (2026-12-08, exploratory campaign
+                  // B). There it may take nine tenths of the column, as
+                  // much as it needs: its buttons wrap to two or three
+                  // rows in the narrow column, and the sentence needs
+                  // lines of its own beside them.
+                  : barOnSide(context) && walk != null
+                  ? box.maxHeight * 0.9
                   : (MediaQuery.sizeOf(context).height *
                             (walk != null ? 0.34 : 0.3))
                         .clamp(0.0, box.maxHeight),
