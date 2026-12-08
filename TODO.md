@@ -193,9 +193,9 @@ docs/strategy/Monetisation.md has the model and the evidence.
     included (2026-12-01). Also left from APP-UX-004: a guide to the objects of the open
     case or of its place; today the Glossary page lists the objects of all places of the
     story together.
-102. [ ] Books (docs/features/Books.md). **In all ten languages since 2026-12-08** (APP-L10N-004; `py -3 tool/make_books.py --jobs 4`; the owner's rulings on the en-US review and on `output/translation/ai/book_words_owner_list.md` applied). Open: a native read of the book words (with 142); the 9x9 practice grid stays about 2.4 in where the cards are long. Built 2026-11-27 and made again on 2026-12-01:
+102. [ ] Books (docs/features/Books.md). **In all ten languages since 2026-12-08** (APP-L10N-004; `py -3 tool/make_books.py --jobs 4`; the owner's rulings on the en-US review and on `output/translation/ai/book_words_owner_list.md` applied). Laid out in HTML and printed by headless Chrome since 2026-12-08 (APP-UX-034; no Word): one page a case up to 6x6, a spread from 7x7 with the practice grid as large as the grid. Open: a native read of the book words (with 142). Built 2026-11-27 and made again on 2026-12-01:
     the three English books in A4 and Letter for KDP and Etsy, with promo squares, in
-    `output/<stamp>/` (current: `output/20261208_085232/`, 2026-12-08). Not for sale. Open:
+    `output/<stamp>/` (current: `output/20261208_195157/`, 2026-12-08, laid out in HTML). Not for sale. Open:
     - before any sale: item 151 (credits page, covers, final title; the name is item 49:
       the books must not be sold as "Detective Sudoku", a download of the same kind is
       sold as those two words swapped) **(owner)**

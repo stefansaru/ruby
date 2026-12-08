@@ -1,0 +1,261 @@
+/* The design of the printed books (docs/features/Books.md, "The layout in
+   HTML", owner 2026-12-08). Every colour, face and size is a variable in
+   the first block; tool/make_book.py writes structure and words only, and
+   the page geometry (--pw, --ph, the margins) of the target in use.
+
+   Sizes marked "fit" are the largest a page may take: tool/book_fit.js
+   lowers --fit on a page until its words fit its room, down to the page's
+   data-min. */
+
+@font-face { font-family: "VT323"; src: url("../assets/fonts/VT323-Regular.ttf"); }
+@font-face { font-family: "Jersey 15"; src: url("../assets/fonts/Jersey15-Regular.ttf"); }
+@font-face { font-family: "Geist Pixel"; src: url("../assets/fonts/GeistPixel-Square.ttf"); }
+@font-face { font-family: "Tiny5"; src: url("../assets/fonts/Tiny5.ttf"); }
+
+:root {
+  /* Faces: the game's four, in the jobs they have in the game (owner,
+     2026-12-01). VT323 is drawn small for its size: its sizes are about
+     1.3 times what a usual face would need. */
+  --f-text: "VT323";
+  --f-bold: "Jersey 15";
+  --f-label: "Geist Pixel";
+  --f-tiny: "Tiny5";
+  --bold-scale: .9;            /* Jersey 15 inside a VT323 line */
+
+  /* Colours. --brand and --accent are the book's (below). */
+  --ink: #1c1f27;
+  --ink-soft: #33363f;         /* small functional type: dark, not grey (review finding 7) */
+  --muted: #5b606b;
+  --faint: #9a9fa8;
+  --line: #c9ccd2;
+  --level: #a3342a;            /* "VERY EASY · 4×4 · 3 people" */
+  --box-bg: #fff4d6;           /* the statements about everyone */
+  --box-line: #e0a526;
+  --silent: #8b8f97;           /* the card of the thing to find */
+  --card-tint: 13%;            /* a card is its person's colour mixed into white */
+  --silent-card: #efefef;      /* the card of the thing to find */
+  --card-edge: 1.3mm;
+
+  /* Sizes of running type. */
+  --t-run: 7.5pt;              /* running head, Geist Pixel capitals (owner, 2026-12-08) */
+  --t-folio: 13pt;             /* page number */
+  --t-h1: 30pt;
+  --t-h2: 22pt;
+  --t-body: 16pt;
+  --t-small: 14pt;             /* the line under a grid, notes under titles */
+  --t-sub: 12.5pt;             /* level, size, cast under a case's head */
+
+  /* fit: the largest sizes of the parts that fill a page. */
+  --t-card: 27pt;              /* a statement on a card of a spread */
+  --t-card-one: 23pt;          /* on a one-page case, where the grids take half the page */
+  --t-head-line: 15pt;         /* "You can be on: ..." under a case's head (not fitted) */
+  --t-term: 15pt;              /* an explanation on a page of words */
+  --term-pic: 36mm;            /* its picture */
+  --t-see: 14pt;               /* a name on a chapter's page of objects */
+  --see-pic: 15mm;             /* a drawing there */
+  --t-howto: 19pt;             /* a step on the rules page */
+  --t-tip: 22pt;               /* a tip */
+
+  --gap: 4mm;                  /* between cards, grids, columns */
+  --rule-gap: 8mm;             /* a ruled Notes page: lines like ruled paper */
+}
+
+body[data-book="detective"] { --brand: #1f3a5f; --accent: #e0a526; }
+body[data-book="cat"]       { --brand: #b5541c; --accent: #e8b04a; }
+body[data-book="christmas"] { --brand: #9b1b30; --accent: #d9a441; }
+
+/* ------------------------------------------------------------ the page */
+
+* { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; background: #fff; }
+body {
+  font-family: var(--f-text); color: var(--ink); font-size: var(--t-body);
+  line-height: 1.12; -webkit-print-color-adjust: exact; print-color-adjust: exact;
+}
+.page {
+  width: var(--pw); height: var(--ph); overflow: hidden; position: relative;
+  padding: var(--mt) var(--mo) var(--mb) var(--mi);   /* a right (odd) page: inside on the left */
+  break-after: page; display: flex; flex-direction: column; --fit: 1;
+}
+.page.left { padding-left: var(--mo); padding-right: var(--mi); }
+.page:last-child { break-after: auto; }
+.body { flex: 1 1 0; min-height: 0; display: flex; flex-direction: column; }
+body.measure .body { overflow: hidden; }
+
+.run {
+  flex: none; font-family: var(--f-label); font-size: var(--t-run); letter-spacing: .09em;
+  text-transform: uppercase; color: var(--muted); padding-bottom: 1.2mm;
+  border-bottom: .3pt solid var(--line); margin-bottom: 3mm;
+}
+.page.left .run { text-align: left; }
+.page.right .run { text-align: right; }
+.folio {
+  flex: none; font-family: var(--f-bold); font-size: var(--t-folio); color: var(--ink-soft);
+  padding-top: 2mm; line-height: 1;
+}
+.page.left .folio { text-align: left; }
+.page.right .folio { text-align: right; }
+
+h1, h2, h3 { font-family: var(--f-bold); font-weight: normal; margin: 0; line-height: 1; }
+h1 { font-size: var(--t-h1); color: var(--brand); }
+h2 { font-size: var(--t-h2); color: var(--brand); }
+b, .b { font-family: var(--f-bold); font-weight: normal; font-size: calc(var(--bold-scale) * 1em); }
+a { color: inherit; text-decoration: none; }
+p { margin: 0; }
+img { display: block; }
+.note { color: var(--ink-soft); font-size: var(--t-small); }
+.spacer { flex: 1 1 0; min-height: 0; }
+
+/* ------------------------------------------------------------ title */
+
+.k-title .body { align-items: center; text-align: center; justify-content: center; gap: 5mm; }
+.k-title h1 { font-size: 46pt; }
+.k-title .name { font-family: var(--f-bold); font-size: 17pt; color: var(--muted); }
+.k-title .sub { font-size: 22pt; color: var(--ink-soft); }
+.k-title .cover { width: 72%; border: 1.2mm solid var(--brand); border-radius: 2mm; padding: 1.2mm; background: var(--accent); }
+.k-title .cover img { width: 100%; }
+.k-title .counts { font-family: var(--f-bold); font-size: 15pt; color: var(--brand); }
+.k-title .story { font-size: 17pt; color: var(--ink-soft); max-width: 80%; }
+
+/* ------------------------------------------------------------ contents */
+
+/* Larger since 2026-12-08 (owner: the page was mostly empty). */
+.toc { display: grid; grid-template-columns: 16mm 1fr; row-gap: 4.2mm; margin-top: 9mm; font-size: 22pt; }
+.toc .pg { font-family: var(--f-bold); color: var(--ink-soft); text-align: right; padding-right: 4mm; }
+.toc .lv { color: var(--muted); }
+.toc .ch { font-family: var(--f-bold); font-size: .92em; }
+
+/* ------------------------------------------------------------ how to play */
+
+.lead { font-size: calc(var(--t-howto) * var(--fit)); color: var(--ink-soft); margin: 3mm 0 5mm; }
+.steps { display: grid; grid-template-columns: 11mm 1fr; gap: 3.5mm 3mm; font-size: calc(var(--t-howto) * var(--fit)); }
+.steps .num {
+  font-family: var(--f-bold); color: #fff; background: var(--brand); border-radius: 50%;
+  width: 9mm; height: 9mm; line-height: 9mm; text-align: center; font-size: 16pt;
+}
+.example {
+  display: flex; gap: 5mm; align-items: center; margin: 5mm 0; padding: 3mm 4mm;
+  border: .6pt solid var(--line); border-radius: 2mm; font-size: calc(var(--t-howto) * var(--fit));
+}
+.example img { width: calc(42mm * var(--fit)); flex: none; }
+.first-terms { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--gap); }
+.tips { list-style: none; padding: 0; margin: 5mm 0 0; font-size: calc(var(--t-tip) * var(--fit)); }
+.tips li { padding-left: 6mm; text-indent: -6mm; margin-bottom: 4mm; }
+.tips li::before { content: "\2022"; color: var(--brand); display: inline-block; width: 6mm; text-indent: 0; }
+
+/* ------------------------------------------------------------ words */
+
+.words-note { font-size: var(--t-small); color: var(--ink-soft); margin: 2mm 0 4mm; }
+.terms { display: grid; grid-template-columns: repeat(3, 1fr); gap: calc(5mm * var(--fit)) var(--gap); align-content: start; }
+.term { font-size: calc(var(--t-term) * var(--fit)); line-height: 1.08; }
+.term h3 { font-size: 1.25em; color: var(--brand); text-align: center; margin-bottom: 1.5mm; }
+.term .pic { width: calc(var(--term-pic) * var(--fit)); height: calc(var(--term-pic) * var(--fit)); margin: 0 auto 1.5mm; object-fit: contain; }
+.term.wide .pic { width: 100%; }
+.term .ex { text-align: center; margin-bottom: 1.5mm; }
+.term .tx { text-align: left; color: var(--ink); }
+
+/* ------------------------------------------------------------ chapter */
+
+.k-chapter .body { justify-content: center; }
+.k-chapter .kicker { font-family: var(--f-bold); font-size: 22pt; color: var(--muted); }
+.k-chapter h1 { font-size: 64pt; margin: 2mm 0 3mm; }
+.k-chapter .levels { font-family: var(--f-bold); font-size: 17pt; color: var(--level); letter-spacing: .06em; text-transform: uppercase; margin-bottom: 9mm; }
+.cases { display: grid; grid-template-columns: auto auto 1fr; gap: 5mm 10mm; font-size: 24pt; align-items: baseline; }
+/* A row of the place's drawings under the list (owner, 2026-12-08). */
+.vignette { display: flex; justify-content: space-between; align-items: flex-end; margin-top: 16mm; padding-top: 6mm; border-top: .6pt solid var(--line); }
+.vignette img { height: 22mm; width: 22mm; object-fit: contain; }
+.cases .pg { color: var(--ink-soft); }
+.cases .sz { color: var(--ink-soft); }
+.cases a { font-family: var(--f-bold); color: var(--brand); }
+
+.k-see h2 { margin-bottom: 3mm; }
+.k-see h3 { font-size: calc(17pt * var(--fit)); color: var(--ink); margin-top: calc(4mm * var(--fit)); }
+.k-see .note { font-size: calc(var(--t-small) * var(--fit)); margin: 1mm 0 2.5mm; }
+.tiles { display: grid; grid-template-columns: repeat(var(--cols, 6), 1fr); gap: calc(2.5mm * var(--fit)) 2mm; }
+.tile { text-align: center; font-size: calc(var(--t-see) * var(--fit)); line-height: 1.02; }
+.tile .arts { display: flex; justify-content: center; gap: 1mm; height: calc(var(--see-pic) * var(--fit)); margin-bottom: 1mm; }
+.tile .arts img { height: 100%; width: calc(var(--see-pic) * var(--fit) * 1.1 / var(--n, 1)); object-fit: contain; }
+.tile .nm { font-family: var(--f-bold); font-size: .95em; }
+.tile .sq { color: var(--ink-soft); }
+.areas { font-size: calc(var(--t-body) * var(--fit)); }
+
+/* ------------------------------------------------------------ a case */
+
+.case-head h1 { font-size: var(--t-h1); }
+.case-head .sub { font-family: var(--f-bold); font-size: var(--t-sub); color: var(--level); letter-spacing: .06em; text-transform: uppercase; margin: 1mm 0 2mm; }
+.head-lines { font-size: var(--t-head-line); margin-bottom: 2.5mm; }
+.head-lines p { margin-bottom: .6mm; }
+.head-lines .bulb { display: inline-block; height: 1em; width: 1em; vertical-align: -.15em; margin-right: .25em; }
+.general {
+  background: var(--box-bg); border: .8pt solid var(--box-line); border-radius: 1.5mm;
+  padding: 1.6mm 3mm; margin-bottom: 3mm; font-size: var(--t-head-line);
+}
+
+.cards {
+  display: grid; grid-template-columns: 1fr 1fr; gap: calc(var(--gap) * var(--fit)) var(--gap);
+  font-size: calc(var(--t-card) * var(--fit)); line-height: 1.06; align-content: start;
+}
+/* On a page of cards the lines under the head give way a little with
+   them, to 13.5 points at the least (2026-12-08: a French 9x9 cats case). */
+.k-cards .head-lines, .k-cards .general { font-size: calc(var(--t-head-line) * max(.9, var(--fit))); }
+.k-case1 .cards { font-size: calc(var(--t-card-one) * var(--fit)); }
+.cards.fill { flex: 1 1 auto; align-content: stretch; }
+.card {
+  --c: #888; display: flex; gap: .45em; padding: .4em .55em .45em .45em; border-radius: 1.5mm;
+  background: color-mix(in srgb, var(--c) var(--card-tint), white);
+  border-left: var(--card-edge) solid var(--c);
+}
+.card.silent { --c: var(--silent); background: var(--silent-card); }
+.card .face { position: relative; flex: none; width: 2.3em; height: 2.3em; }
+.card .face img { width: 100%; height: 100%; object-fit: contain; }
+.card .badge {
+  position: absolute; right: -.2em; bottom: -.15em; width: 1.05em; height: 1.05em; border-radius: 50%;
+  background: var(--c); border: .1em solid #fff; color: #fff; font-family: var(--f-label);
+  font-size: 1em; display: flex; align-items: center; justify-content: center;
+}
+.card .badge span { font-size: .5em; line-height: 1; }
+.card .who { font-family: var(--f-bold); font-size: 1.02em; margin-bottom: .1em; }
+.card .looks { font-family: var(--f-text); color: var(--ink-soft); font-size: .9em; }
+.card .says p + p { margin-top: .22em; }
+
+.grids { display: grid; grid-template-columns: 1fr 1fr; gap: 0 calc(var(--gap) * 1.5); flex: none; margin-top: 3mm; }
+.grids figure, .stack figure { margin: 0; }
+.grids img { width: 100%; aspect-ratio: 1; }
+.label { font-family: var(--f-bold); font-size: 14pt; color: var(--muted); text-align: center; margin: 1.5mm 0 0; }
+.practice-label { font-family: var(--f-bold); font-size: 14pt; color: var(--muted); text-align: center; }
+
+.ask { display: flex; gap: 2mm; align-items: baseline; font-family: var(--f-bold); font-size: 16pt; color: var(--ink); margin-top: 2mm; }
+.ask .dots { flex: 1; border-bottom: 1.2pt dotted var(--ink-soft); min-width: 25mm; }
+.foot { font-size: var(--t-small); color: var(--ink-soft); margin-top: 1.5mm; }
+.foot a { font-family: var(--f-bold); font-size: .92em; }
+
+.stack-head { display: flex; align-items: baseline; gap: 4mm; margin-bottom: 1mm; }
+.stack-head h2 { font-size: var(--t-h2); }
+.stack-head .sub { font-family: var(--f-bold); font-size: var(--t-sub); color: var(--level); letter-spacing: .06em; text-transform: uppercase; }
+.stack { flex: 1 1 0; min-height: 0; display: flex; flex-direction: column; }
+.sol .h { display: block; }
+.stack figure { flex: 1 1 0; min-height: 0; container-type: size; display: flex; justify-content: center; }
+.stack figure img { width: min(100cqw, 100cqh); height: min(100cqw, 100cqh); }
+
+/* ------------------------------------------------------------ notes */
+
+.ruled { flex: 1 1 0; margin-top: 2mm; }
+.ruled div { height: var(--rule-gap); border-bottom: .5pt solid #b9bcc2; }
+
+/* ------------------------------------------------------------ solutions */
+
+.sols { flex: 1 1 0; min-height: 0; display: grid; grid-template-columns: repeat(3, 1fr); grid-template-rows: repeat(3, 1fr); gap: 4mm var(--gap); margin-top: 3mm; }
+.sol { display: flex; flex-direction: column; min-height: 0; font-size: 12.5pt; line-height: 1.05; }
+.sol .h { font-family: var(--f-bold); color: var(--brand); font-size: 14pt; margin-bottom: 1mm; }
+.sol figure { margin: 0; flex: 1 1 0; min-height: 0; container-type: size; }
+.sol figure img { width: min(100cqw, 100cqh); height: min(100cqw, 100cqh); margin: 0 auto; }
+.sol .ans { margin-top: 1.2mm; color: var(--ink); }
+
+/* ------------------------------------------------------------ promo square */
+
+.promo { width: var(--pw); height: var(--ph); background: var(--brand); color: #fff; position: relative; overflow: hidden; break-after: page; display: flex; flex-direction: column; align-items: center; padding: 6mm; }
+.promo .frame { position: absolute; inset: 5mm; border: 1.6mm solid var(--accent); border-radius: 3mm; }
+.promo h1 { color: #fff; font-size: 34pt; margin-top: 9mm; text-align: center; padding: 0 12mm; }
+.promo .shots { flex: 1; display: flex; gap: 6mm; align-items: center; justify-content: center; }
+.promo .shots img { width: 88mm; box-shadow: 0 1.5mm 4mm rgba(0,0,0,.35); }
+.promo .tag { font-size: 24pt; color: var(--accent); margin-bottom: 10mm; text-align: center; padding: 0 12mm; }

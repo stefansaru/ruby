@@ -64,9 +64,10 @@ Half built:
 
 - Sound: twenty-seven effects, all 27 files in `assets/sounds/` since 2026-12-03, and a
   "Sound" switch (APP-UX-011, docs/Sound.md); not yet heard on a phone (TODO 138).
-- Three printable books from the same engine, 60 cases each (docs/features/Books.md,
-  `tool/make_book.py`), made again on 2026-12-03; output only and NOT for sale: no
-  copyright page, cover or final title.
+- Three printable books from the same engine, 60 cases each, in all ten languages
+  (docs/features/Books.md, `tool/make_book.py`: HTML and CSS printed by headless Chrome
+  since 2026-12-08, no Word); output only and NOT for sale: no copyright page, cover or
+  final title.
 - Nine more places written as data and drawn, in no pack until their areas follow the
   map rules and the owner says when (`lib/data/more_settings.dart`, docs/Settings.md).
 

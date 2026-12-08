@@ -6,13 +6,15 @@ books in all supported languages"; APP-L10N-004):
        the same in every language          -> output/book/cases/
     2. flutter test test/book/book_test.dart            pictures and words,
        per language (RUBY_BOOK_LANGS)      -> output/book/<lang>/
-    3. py -3 tool/make_book.py --lang ...               pages and PDFs
+    3. py -3 tool/make_book.py --lang ...               pages and PDFs,
+       laid out in HTML and printed by Chrome (since 2026-12-08)
                                            -> output/<yyyymmdd_hhmmss>/<lang>/
 
-    py -3 tool/make_books.py [--lang ro,en-US] [--force-cases] [--docx]
-                             [--sample N] [--books ...] [--sizes ...]
+    py -3 tool/make_books.py [--lang ro,en-US] [--force-cases]
+                             [--books ...] [--sizes ...]
                              [--skip-cases] [--skip-pictures]
                              [--reuse-pictures] [--targets kdp] [--jobs 4]
+                             [--keep]
 
 Without --lang every language of the menu is made. It only runs the three
 steps one after the other and stops at the first that fails; what each
@@ -50,15 +52,15 @@ def main():
                         help='keep the pictures already drawn, write the '
                              'words afresh (after a change of the books\' '
                              'own words only)')
-    parser.add_argument('--docx', action='store_true')
-    parser.add_argument('--sample', type=int, default=None)
     parser.add_argument('--books', default=None)
     parser.add_argument('--sizes', default=None)
     parser.add_argument('--targets', default=None,
                         help='kdp, etsy or both')
-    parser.add_argument('--jobs', type=int, default=1,
-                        help='languages made side by side, each with a Word '
-                             'of its own (2 tried on 2026-12-08)')
+    parser.add_argument('--jobs', type=int, default=4,
+                        help='books made side by side, each with a Chrome '
+                             'of its own')
+    parser.add_argument('--keep', action='store_true',
+                        help='keep _work and the older batches')
     args = parser.parse_args()
 
     if not args.skip_cases:
@@ -73,21 +75,17 @@ def main():
         step('the pictures and words', [
             'flutter', 'test', 'test/book/book_test.dart',
             '--reporter=expanded', '--timeout=none'], env=env)
-    command = [sys.executable, 'tool/make_book.py']
+    command = [sys.executable, 'tool/make_book.py', '--jobs', str(args.jobs)]
     if args.lang:
         command += ['--lang', args.lang]
-    if args.docx:
-        command.append('--docx')
-    if args.sample:
-        command += ['--sample', str(args.sample)]
+    if args.keep:
+        command.append('--keep')
     if args.books:
         command += ['--books', args.books]
     if args.sizes:
         command += ['--sizes', args.sizes]
     if args.targets:
         command += ['--targets', args.targets]
-    if args.jobs > 1:
-        command += ['--jobs', str(args.jobs)]
     step('the pages', command)
     return 0
 

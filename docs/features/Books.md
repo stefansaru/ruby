@@ -19,16 +19,139 @@ first two hold since the final run of 2026-12-01 (`output/20261201_192835/`); th
 copyright page, the cover and the final title do not exist.
 
 Three books, one per story: **detective**, **cats and mouse**, **Christmas**. Each is made
-as a Word file and a PDF: in A4 for a paperback at Amazon KDP (owner, 2026-12-02; until
-then also in US Letter), in A4 and in US Letter as a download for Etsy, plus square
-pictures for the Etsy listing (owner, 2026-11-26).
+as a PDF: in A4 for a paperback at Amazon KDP (owner, 2026-12-02; until then also in US
+Letter), in A4 and in US Letter as a download for Etsy, plus square pictures for the
+Etsy listing (owner, 2026-11-26). The pages are HTML and CSS printed by headless Chrome
+since 2026-12-08 (next section); no Word file is made any more.
+
+**Changed on 2026-12-08:** the owner moved the layout from Word to HTML and CSS printed
+to PDF by headless Chrome and changed the page plan with it (next section); after the
+proof of the key pages the owner ruled on its design the same evening ("The owner's
+rulings on the proof"), and every book of every language is made this way since. What
+the Word layout did is in docs/History.md (2026-12-08, "The books leave Word").
+
+## The layout in HTML (owner, 2026-12-08)
+
+The owner ruled on 2026-12-08:
+
+1. **The pages are HTML and CSS, printed to PDF by headless Chrome** (`chrome.exe
+   --headless=new --no-pdf-header-footer --print-to-pdf`), not laid out in Word. *Why:* a
+   batch of ten languages took about 85 minutes, most of it Word's export; Word limits
+   the layout; the owner wants new page layouts, colours, faces and sizes. **The design
+   lives in one place**: one stylesheet, `tool/book_style.css`, with every colour, face
+   and size as a variable at its top; `tool/make_book.py` writes only structure and
+   words from `book.json`, never a word of its own. No Word file is made.
+2. **The page plan follows the grid's size, by the rule "every grid square at least
+   10 mm, measured on the KDP A4 text area (16.9 x 26.4 cm)"**. *Why:* a square under
+   10 mm does not take a pencilled letter and a cross; the review found 0.32 inch
+   (8 mm) practice squares on the expert pages (finding 6).
+   - **4x4, 5x5, 6x6: one page.** The cards on top; under them the coloured grid and
+     the grey practice grid ("Try ideas here") side by side, the same size (about 18,
+     15 and 12 mm a square). A 6x6 case whose cards do not fit on its page at the
+     smallest size moves to a spread by itself, and the run names it.
+   - **7x7, 8x8, 9x9: a spread that always starts on a left-hand (even) page.** Left:
+     the cards. Right: the coloured grid on top, the answer line, then the grey practice
+     grid under it, the same size (the owner's idea: the grids stacked). A ruled Notes
+     page fills any gap so that the spreads align. The Etsy PDFs keep the same order of
+     pages.
+   - **10x10 and larger** (later volumes; none in volume 1): three pages, the cards,
+     the coloured grid, the grey grid.
+   - **The practice grid is always as large as the coloured one.** *Why:* the review's
+     finding 6 (the expert practice grids were 0.32 inch a square).
+3. **Bigger cards and text** (owner's choice; the review scored readability 5 of 10),
+   one size a book for each kind of case page since the rulings on the proof (below).
+   Small functional type (the explanations of the words, "2 squares", the line under a
+   grid, the solution captions, the contents' page numbers) is larger and darker, and the
+   explanations of the words are left-aligned (the review's finding 7).
+4. **Exact page sizes** through CSS: KDP A4 with mirrored margins, top 1.5 cm, bottom
+   1.8, inside 2.4, outside 1.7 (as ruled on 2026-12-02); Etsy A4 and US Letter with
+   0.6 inch all round; the promo squares as before, 8 inches. Nothing is printed outside
+   the margins, the running head and the page number included. The links stay (the
+   contents to the chapters, every key word to its explanation, a case to its solution
+   and back) and so do the page numbers. *Why:* KDP checks the margins, and a reader
+   finds a case by its page.
+
+### The owner's rulings on the proof (2026-12-08)
+
+The owner looked at the proof of the key pages (en-US KDP A4, en-US Etsy Letter,
+Romanian KDP A4) and ruled the same evening, by multiple choice:
+
+1. **One card size for every one-page case of a book, and one for every spread's left
+   page**, not each page filled on its own. *Why (owner):* the book reads consistently.
+   The size is the largest that fits the book's wordiest case of the kind, and never under
+   14 points of VT323; a one-page case that would need less becomes a spread (the run
+   names it). The sizes are measured per book, target and size, and printed by the run.
+   On a spread's page of cards the lines under the head ("You can be on", the case's
+   rules, the box) give way with the cards, to 13.5 points at the least, and a head is
+   2.3 times the type (2.5 in the proof): the French cats book's case 59 (9x9, nine
+   cards) did not fit at 14 points otherwise, and its size would have set every spread of
+   that book smaller.
+2. **Six pictures of words a page in every target and size**, so that every edition of
+   a book has the same page numbers (the proof had nine on Etsy A4 and six elsewhere).
+   Three a page where six do not fit (none so far).
+   For the same reason **a 6x6 case is a spread in every edition of a book when its
+   cards do not fit one page in any of them** (`shared_spreads`: the run measures the
+   book in KDP A4, Etsy A4 and Letter first). *Why:* the first whole batch of the evening
+   had Letter books two to eight pages longer than the A4 ones of the same language,
+   their 6x6 cases moved where A4 kept them on one page. A batch fails when two editions
+   of a book differ in pages.
+3. **Larger type on the contents and on a chapter's page** (the review's finding 10:
+   pages mostly empty), and under a chapter's list of cases **a row of six drawings of
+   the place**, the first one-square objects of the chapter that have one (the art the
+   books already use; no new art).
+4. **The cards as shown are approved:** a card tinted with its person's colour, a
+   coloured left edge, the letter badge on the head, the statements about everyone in a
+   yellow box.
+5. **Etsy under 20 MB, 9x9 on Letter and the running head** (the coordinator's defaults,
+   not objected to): the practice grid of a download is a lighter grey JPEG (560 pixels),
+   the maps 960 pixels at quality 72, the heads 150 pixels; the 10.4 mm squares of a 9x9
+   grid on Letter are accepted; the running head is 7.5 points (6.6 in the proof).
+6. **A one-page case is centred on its page** (owner, 2026-12-08, after the first whole
+   batch: "a wide empty band between cards and grids on Case 1"): the cards and the grids
+   keep their sizes, and the room left is shared evenly above the cards, between the
+   cards and the grids, and below them. KDP files stay at about 59 MB (owner: the best
+   print quality).
+
+**How the HTML layout works** (`tool/make_book.py`). Every page is a box of the page's
+exact size, so the run knows every page's number and side itself (Chrome cannot print
+"page 143" of an anchor) and mirrors the margins page by page. It plans the whole book
+(title, contents, how to play, the tips, the pages of words, two pages per chapter, the
+cases, Notes pages before a spread that would start on a right page, the solutions),
+then has Chrome lay out the whole book once without its pictures (`--dump-dom`), where
+`tool/book_fit.js` sets each page's type as large as fits between the design's largest
+and smallest and reports a page that does not fit even at the smallest. A 6x6 case that
+does not fit becomes a spread and the plan is made again; a page of words that does not
+fit takes three instead of six. The cards of each kind then take the smallest size any
+page of the kind needs (ruling 1). Chrome prints the pages with those sizes. The
+practice grid is the case's map with the ink curve of 2026-12-08 (walls, lines and
+numbers keep 0.85 of their ink, floors 0.22), made with Pillow. The pictures are made
+once into `output/book_cache/` (outside any batch) and kept, under a folder named by
+their widths and quality. Every PDF is checked (`tool/book_html_check.py`, PyMuPDF): the
+size of every page, nothing outside the margins, only the game's four faces and every
+one embedded, every grid square at least 10 mm, the grids a page should show, every
+page's type fitting; an Etsy file of 20 MB or more fails the run.
+
+**The proof**: `py -3 tool/make_book.py --proof --lang en-US,ro --book detective
+--target kdp --size a4` prints the key pages only, with their page numbers in the whole
+book: title, contents, how to play and the tips, the first page of words, the first
+chapter's two pages, a 4x4 case, the 6x6 case with the most words, the first Notes page,
+an 8x8 spread, the 9x9 spread with the most words, the page of solutions that holds it,
+and one promo square. It writes `output/book_proof/<lang>_<book>_<target>_<size>.pdf`, a
+PNG of each page in a folder of that name, and one contact sheet `..._sheet.png` with
+the pages side by side as spreads, in 5 to 9 seconds. *Why:* a change of the design is
+judged on these pages in seconds, before a batch.
+
+*First proof (2026-12-08, detective, en-US and ro, KDP A4, Etsy A4 and Letter):* every
+check passed. A book is 130 pages (142 in Word). The smallest grid squares: 17.7 mm on a
+4x4 page, 12.3 on a 6x6, 11.2 to 12.8 on a 9x9 and 8x8 spread in A4, 10.4 on a Romanian
+9x9 spread in Letter (the shortest text area).
 
 ## What the owner asked for
 
 - Three books, each in English and German, in A4 and Letter, for Etsy and for KDP
   (2026-11-26).
 - Full colour everywhere (2026-11-27).
-- Word and PDF both, each ready to print for its use, written to
+- Word and PDF both (PDF only since the HTML layout of 2026-12-08), each ready to print for its use, written to
   `output/<yyyymmdd_hhmmss>/` in the folders `kdp_docx`, `kdp_pdf`, `etsy_docx`,
   `etsy_pdf`, `etsy_promo_docx`, `etsy_promo_pdf` (2026-11-27).
 - A case is two facing pages: the statements on one, the grid on the other (2026-11-27,
@@ -68,17 +191,19 @@ The books say **grid**, never "map", and **case** for a puzzle (owner, 2026-12-0
 | 4 | "When you are stuck": the tips, on a page of their own since 2026-12-08. |
 | 4 onwards | What the words mean: nine pictures a page, only the words this book uses; six where a language's explanations would make a page of nine run over, by an estimate (`words_plan`, 2026-12-08), and fewer again for a book whose pages still ran over in its first PDF. |
 | 2 per chapter | First: "Chapter 1", place, levels, and a line per case: "page 10 4×4 Case 1" (owner, 2026-12-07, problem 131: the page first, then the size, then the case; no place, it is the chapter's). Next: the objects of the place (which hold someone, which fill their square, how many squares a long one covers) and its areas, under "What you will see on the grid". On any page. |
-| 1 per case up to 5x5 | Number, level, size, cast; the lines of where one may be and the case's rules; the statements about everyone in a box; on the left the cards stacked, with smaller portraits; on the right the grid and under it the practice grid, "Try ideas here"; the answer line and links to the words and the solution. On any page. |
-| 2 per case from 6x6 | Left (even) page: number, level, size, cast; the same lines and box; a card per person, two to a row, with their head, their letter, name and statements; the practice grid centred in the room under the cards. Right: the grid, the line to write the answer on, links to the words and to the solution. |
+| 1 per case up to 6x6 | Number, level, size, cast; the lines of where one may be and the case's rules; the statements about everyone in a box; the cards two to a row, filling the room; under them the grid and the practice grid, "Try ideas here", side by side and the same size; the answer line and links to the words and the solution. On any page (owner, 2026-12-08). |
+| 2 per case 7x7 to 9x9 | Left (even) page: the head as above and the cards, as large as the page allows. Right: the grid, the answer line, the practice grid under it as large as the grid, links to the words and to the solution (owner, 2026-12-08). |
+| 3 per case from 10x10 | The cards, the grid, the practice grid, from a left page (owner, 2026-12-08; no such case in volume 1). |
 | (some) | "Notes": a ruled page, put in where a two-page case would start on a right page. |
-| last | Solutions: nine solved grids a page, each with its sentence. |
+
+The plan of 2026-12-07, which the Word books laid out, is in docs/History.md (2026-12-08).
 
 Every page after the title carries a running head in small grey capitals: "Ruby
 Detective Sudoku · Cat", and on a chapter's and a case's pages the place as well, "Ruby
 Detective Sudoku · Cat · Train" (owner, 2026-12-02). The case's number and title
 stay under it.
 
-In the PDF and the Word file every bold key word of a statement jumps to its picture,
+In the PDF every bold key word of a statement jumps to its picture,
 every case jumps to its solution and back, and the contents jump to the chapters.
 
 ## Which cases
@@ -118,7 +243,6 @@ implement the tooling to produce the books in all supported languages"):
 ```
 py -3 tool/make_books.py                      all ten languages, every PDF
 py -3 tool/make_books.py --lang ro,en-US      one language, or a list
-py -3 tool/make_books.py --docx               the Word files too
 py -3 tool/make_books.py --force-cases        the cases made again first
 py -3 tool/make_books.py --reuse-pictures     after a change of the books' words only
 ```
@@ -154,65 +278,50 @@ py -3 tool/make_book.py --lang ro                                       pages ->
    writes the words afresh (minutes instead of most of an hour; never after a change of
    the art, the grids or a name on a map). *Why a test:* only the Flutter test runner can
    draw the app's widgets without a phone.
-3. `tool/make_book.py` lays the pages out with `python-docx`, then has **Word** open each
-   file, fill in the page numbers and export the PDF, so the two files always show the
-   same pages. It needs Word on the machine. While Word works, the two faces of the
-   pages are made known to Windows from `assets/fonts/` for that session only
-   (`AddFontResourceW`, nothing installed, nothing in the registry). The layout counts its
-   own pages (`Book.at`, `Book.fillers`), and `check_pdf` holds every PDF to that plan
-   (since 2026-12-07): as many pages as planned; every case, chapter and Notes page on its
-   planned page; a one-page case with its head, practice grid and answer line on its page;
-   a two-page case opening on an even page with its practice grid, its grid and answer
-   line on the facing page; each contents line "page, part" ("8 1. Home"); each line of a
-   chapter's page "page 10 4×4 Case 1", each in the book's language. It then measures, on
-   every left page, where the cards end and how far the practice grid sits off the middle
-   of the room under them, **lays the book out a second time** with each grid sized to
-   that room (up to 3.4 inches) and centred in it, exports again and checks again; a grid
-   more than 0.15 inches off the middle fails the run. *Why two layouts:* the estimate of
-   the cards' height (`left_height`) errs on the large side by up to 0.7 inches on a 6x6
-   page, and Word cannot centre something in the room that is left. Every face in a PDF
-   must be one of the game's and embedded; the run lists the faces of each PDF and fails
-   otherwise. It also prints, per book, how many grids show an object that has no
-   drawing, and at the end the size of each language's folder. Two files of its own
-   since 2026-12-08, when it passed the 2000 lines a Python tool may have
-   (`test/architecture_test.dart`): `tool/book_files.py` (Word's export, the faces made
-   known to Windows, the faces of a PDF, deleting older batches), `tool/book_check.py`
-   (`check_pdf` and the case that ran over) and `tool/book_promo.py` (the square
-   pictures for the shop).
+3. `tool/make_book.py` lays the pages out in HTML and has headless Chrome print them
+   (since 2026-12-08, "The layout in HTML"), several books side by side (`--jobs`, 4 by
+   default, each book in a process and a Chrome profile of its own), checks every PDF
+   (`tool/book_html_check.py`) and makes the promo squares of each book from its Etsy
+   Letter PDF (`tool/book_promo.py`, with Pillow; their PDF with PyMuPDF). It prints,
+   per book, its pages, its card sizes, the 6x6 cases moved to a spread, how many grids
+   show an object that has no drawing, and the size of each file and language.
+   `tool/book_files.py` holds the languages to make and the tidy of the batches.
 
-`--jobs N` makes the languages N at a time, each in a process and a Word of its own, into
-one batch (`run_jobs` in `tool/book_files.py`; 2026-12-08, the owner: a batch of ten one
-after the other took three to four hours, most of it Word's export). `--targets kdp` (or
-`etsy`) makes one target: `--lang ro --targets kdp --sizes a4` is the Romanian paperback
-alone, `--lang en-US --targets etsy --sizes letter` the American download alone, the
-smallest run that proves a change.
+`--targets kdp` (or `etsy`) makes one target: `--lang ro --targets kdp --sizes a4` is
+the Romanian paperback alone, the smallest run that makes a whole book; `--proof` (above)
+the key pages only. `--lang` makes the languages it names (those of
+`output/book/langs.json` without it); `--books`, `--sizes` narrow the run; `--keep` keeps
+`_work` and the older batches.
 
 *How long (2026-12-08, this machine):* the pictures and words of all ten languages 10 to
-14 minutes (a minute or two with `RUBY_BOOK_REUSE`); the pages of one language, all three
-books in both targets, about 28 minutes one after the other; the KDP books of Romanian and
-Polish with `--jobs 2`, two Words side by side, 9 minutes. A whole batch with `--jobs 1`
-is four to five hours.
+14 minutes (a minute or two with `RUBY_BOOK_REUSE`); the pages of all ten languages,
+all three books in every target, 8 to 9 minutes (`--jobs 4` or 6) (about 85 minutes with Word,
+most of it the export); a proof 5 to 12 seconds.
 
-`--lang` makes the languages it names (those of `output/book/langs.json` without it);
-`--sample N` keeps N cases a chapter for a quick look; `--books`, `--sizes`, `--no-pdf`
-narrow the run; `--docx` keeps the Word files; `--keep` keeps `_work` and the older
-batches.
+**The first whole batch in HTML** (2026-12-08, `output/20261208_195157/`): 90 PDFs, every
+check passed; 294 to 295 MB a language (KDP PDFs 58 to 60 MB, Etsy PDFs 16.8 to 17.2 MB,
+the largest the Portuguese (Portugal) cats book in A4). A book is 130 to 138 pages, the
+same in its three editions. Cards: 14.4 to 18.2 points on the spreads' left pages, 14.0
+to 16.7 on one-page cases. English and the Italian, Polish and Romanian detective books
+keep every 6x6 case on one page; the other books move one to six of them to a spread
+(the run names them). Four older batches could not be deleted completely: Windows held
+one or two of their PDFs open in another program (`tidy` names them).
 
 ### What a run writes, and what it deletes
 
 `output/<yyyymmdd_hhmmss>/<lang>/` for each language, with `kdp_pdf/` (A4), `etsy_pdf/`
 (A4 and Letter) and `etsy_promo_pdf/` (the promo PDF and its square JPG pictures in
-`images/`); with `--docx` also `kdp_docx/`, `etsy_docx/` and `etsy_promo_docx/`. A file is
-`<book>_<lang>_vol1_<size>.pdf`, the language in small letters: `christmas_ro_vol1_a4.pdf`,
-`cat_en-us_vol1_letter.pdf`, `detective_pt-br_vol1_promo.pdf` (owner, 2026-12-08). Without
-`--docx` the Word files are made in `_work/<lang>/`, as Word needs them to export the PDF.
+`images/`). A file is `<book>_<lang>_vol1_<size>.pdf`, the language in small letters:
+`christmas_ro_vol1_a4.pdf`, `cat_en-us_vol1_letter.pdf`, `detective_pt-br_vol1_promo.pdf`
+(owner, 2026-12-08). The HTML of each book and Chrome's profile are made in `_work/`.
 
 After a run that went well, `_work` is deleted; after a **whole** run that went well
-(every language of `langs.json`, every book, both sizes, no sample, PDFs made), every
+(every language of `langs.json`, every book, every target and size), every
 older batch is deleted too: a folder of `output/` whose name is a time stamp
 (`yyyymmdd_hhmmss`) and that holds books (`kdp_pdf` or `etsy_pdf`, at its top or in a
-language folder). Nothing else in `output/` is touched (`book/`, `play/`, `translation/`,
-`prompts/`, `progress/`). *Why (owner, 2026-12-08):* "We should keep only the latest
+language folder). Nothing else in `output/` is touched (`book/`, `book_cache/`,
+`book_proof/`, `play/`, `translation/`, `prompts/`, `progress/`). *Why (owner,
+2026-12-08):* "We should keep only the latest
 generated batch of books in a timestamped folder, and remove the older folder after
 that. We can remove the intermediate _work after the books are generated." *Why only a
 whole run deletes the older batches:* a run of one language, or a sample, would otherwise
@@ -304,30 +413,19 @@ multiple choice the same day (APP-L10N-004):
    The mode is the game's door label (`modeLabel`). The agent chose "English" for the
    British book and "English (US)" for the American one, "Tome 1" in French (where
    "Volume" reads as English), "Band 1", "Tom 1", "Volumen 1", "Volumul 1".
-4. **All PDFs, Word on `--docx`** (above).
+4. **All PDFs** (Word files on request until the HTML layout of the same day).
 5. **Size** (owner, agreed): pictures without words are drawn once and shared (above);
    the target is about 180 to 200 MB of PDFs a language.
 6. **Only the latest batch is kept** (above).
 
-**A longer language keeps the plan of its pages** (2026-12-08). The sample runs of that
-day showed the Romanian pages of words, the French cats book's rules page and its page of
-the Block of Flats, and the Brazilian page of objects of the cats' Home running onto a
-next page, which moves every case after them and fails `check_pdf`. So the front pages are
-sized by estimate before Word lays them out, each from the faces' own measures and
-calibrated on the English books, which keep their sizes: the pages of words take as many
-rows of three as fit (`words_plan`: nine a page in English, six on a Romanian page), the
-rules page takes smaller steps and tips where it would run over (`howto_sizes`: 11.5 and
-10.5 points in English, down to 10 and 9), and a chapter's page of objects six smaller
-pictures and names a row (`see_layout`). A book whose pages still run over in its first
-PDF is laid out again, at most twice (`make_language`): when a case's cards ran onto
-its grid's page (`ran_over`; a French 9x9 cats case did) its cards are planned for a
-tenth less of the page (`card_room`), else the front pages and the chapters' pages of
-objects get less. *Why estimates and a retry:* Word decides where a page ends; the run
-can only plan and check.
+**A longer language keeps the plan of its pages** (2026-12-08): Chrome measures every
+page of every language before it prints ("The layout in HTML"), so a longer language
+gets smaller type within the design's range, never a page more; until the HTML layout
+the pages were sized by estimates and laid out again (docs/History.md).
 
 The game's four faces cover every letter of the ten languages but one: the narrow
 no-break space French sets before a colon or a question mark (`frTypo`, U+202F) is in
-none of them, and Word would set it in a face of its own, which the run fails on. The
+none of them, and Chrome would set it in a face of its own, which the run fails on. The
 book maker prints it as a no-break space (`printable`). Jersey 15 lacks only the
 cedilla ţ, which the game does not use (it writes the comma-below ț).
 
@@ -337,8 +435,8 @@ cedilla ţ, which the game does not use (it writes the comma-below ț).
 |---|---|---|
 | Page | A4, 21 x 29.7 cm (owner, 2026-12-02) | A4 and Letter in one listing |
 | Margins | mirrored: top 1.5 cm, bottom 1.8, inside 2.4, outside 1.7 (owner, 2026-12-02, after advice) | 0.6 in all round |
-| Bleed | none: nothing reaches the edge of the page, so a Word file is accepted | none |
-| Maps | 2200 pixels wide | 1050 pixels wide and JPEG quality 74 since 2026-12-08 (1150 and 80 until then), to stay under Etsy's 20 MB a file |
+| Bleed | none: nothing reaches the edge of the page | none |
+| Maps | 1600 pixels wide, the practice grid 1300, JPEG quality 92 (since the HTML layout of 2026-12-08: a grid is printed 8 to 12 cm wide; 2200 until then) | 960 pixels wide, the practice grid 560, the heads 150, JPEG quality 72 (since the HTML layout of 2026-12-08; 1050 and 74 that morning, 1150 and 80 before), to stay under Etsy's 20 MB a file |
 
 **No bleed** (decided 2026-12-02 from the design): the pages are white, the cards, maps
 and practice grids sit inside the margins, and nothing is printed to the edge of the
@@ -352,12 +450,13 @@ libraries through KDP), which takes a list of trim sizes on which 8.5 x 11 in st
 and A4 (8.27 x 11.69 in) does not, as far as summaries say; to be read on
 kdp.amazon.com before uploading. A4 is sold on Amazon itself either way. *Why it is
 recorded:* if Expanded Distribution is wanted, the paperback is made again in Letter,
-which `tool/make_book.py` still lays out for Etsy (TARGETS: add `'letter'` to KDP's
+which `tool/make_book.py` lays out for Etsy (TARGETS: add `'letter'` to KDP's
 sizes; the margins in centimetres fit Letter too).
 
 The promo pictures are seven square pages a book (2000 pixels): cover, a case spread, how
 to play, the words, the levels, the solutions, what the download holds. They are made
-from the pages of the finished Etsy PDF, as JPG files and as a Word file and a PDF.
+from the pages of the finished Etsy Letter PDF, as JPG files and a PDF of them (a Word
+file and a PDF exported by Word until 2026-12-08).
 
 ## Decided since the first draft
 

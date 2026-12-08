@@ -230,7 +230,8 @@ lacks a head file. What follows describes the tokens as drawn.
   (owner, 2026-11-26): a drawn plate was asked for twice that day and came
   back small, then in a different size on people, cats and the Christmas
   cast. The books put the letter on a disc of the person's colour at the
-  lower right of the head (`avatar` in `tool/make_book.py`).
+  lower right of the head (`.badge` in `tool/book_style.css`, the letter as text since
+  2026-12-08; `avatar` in `tool/make_book.py` drew it into the picture until then).
 - **The victim is drawn standing, like the others, and the cutter turns it**
   (owner, 2026-11-26: so that it looks just like the other pawns). `cut_tokens`
   lays a victim that is taller than wide on its side, head to the left, and
@@ -925,7 +926,7 @@ same eight in cells 1 to 8 and `dasher.png`, `comet.png`, `blitzen.png`,
 
 - **No letter is laid on a token any more** (2026-12-01). On the screen a
   square shows a head or a letter, never a letter on a pawn, and the books
-  show the head with the letter on a disc beside it (`avatar` in
+  show the head with the letter on a disc beside it (`Book.card` in
   `tool/make_book.py`). `letterSpot`, which placed the letter on each token,
   was removed from the code the same day. The token sheets stay in `sprites/`
   and are still cut (section 5).

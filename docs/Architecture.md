@@ -148,7 +148,7 @@ the data.
 | `dart run tool/list_sentences.dart [--words]` | Lists every kind of sentence the shipped cases say, in English (UK), for translators. |
 | `dart run tool/write_review.dart <code>\|all` | Writes the review prompt of a language to `output/translation/` (`template <code>`: the lesson table of a new language). |
 | `dart run tool/make_book_cases.dart [--only=<book>] [--force]` | Generates the cases of the printed books into `output/book/cases/`. |
-| `py -3 tool/make_book.py` | Lays out the printed books from `output/book/`, per language (`--lang`); see [features/Books.md](features/Books.md). |
+| `py -3 tool/make_book.py` | Lays out the printed books from `output/book/` in HTML and has headless Chrome print them, per language (`--lang`); `--proof` the key pages only; see [features/Books.md](features/Books.md). |
 | `py -3 tool/make_books.py` | Makes the books end to end in every language of the menu (or `--lang`): the cases, the pictures and words, the pages (2026-12-08, APP-L10N-004). |
 | `py -3 tool/write_lessons.py` | Writes `lib/lessons/lessons.dart` from `tool/lessons.txt`. |
 | `py -3 tool/write_sprite_prompts.py` | Writes the art prompts; see [Art.md](Art.md). |

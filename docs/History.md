@@ -5,6 +5,51 @@ docs describe the present; this one keeps the reasons from being lost.
 
 ## 2026-12-08
 
+### 2026-12-08: the books leave Word (the HTML layout, phase 1)
+
+The owner ruled on 2026-12-08 that the books are laid out in HTML and CSS and printed by
+headless Chrome, with a new page plan (docs/features/Books.md, "The layout in HTML").
+Until then, and in the Word books `tool/make_book.py` still makes until phase 2:
+
+- **The page plan of 2026-12-07:** a case up to 5x5 on one page, its cards stacked in the
+  left half with portraits at 0.8 of their size, the grid above the practice grid in the
+  right half (3.25 to 3.4 inches); from 6x6 a spread, the cards and the practice grid on
+  the left page, the grid alone on the right.
+- **The practice grid of a spread was under the cards, centred in the room they left**,
+  2.4 to 3.4 inches wide (4.2 for 8x8 and 9x9 since the morning of 2026-12-08), at least
+  0.3 inch a column (0.34 from 8x8), and beside the last card when the room under odd
+  cards was too small. *Why it went:* it was smaller than the grid it copied, down to
+  0.32 inch (8 mm) a square on case 54 (the review's finding 6).
+- **The cards' size was estimated before Word laid the page out** (`left_height`,
+  `card_heights`, 14 down to 10 points), and the book was laid out a second time from the
+  cards' measured height in a first PDF; the front pages were sized by estimates with a
+  retry (`words_plan`, `howto_sizes`, `see_layout`). *Why it went:* Word decides where a
+  page ends, so the run could only estimate and check; Chrome measures the page itself.
+- **Every book was a Word file first** and Word exported the PDF; the faces were made
+  known to Windows for the session (`AddFontResourceW`). A batch of ten languages took
+  about 85 minutes, most of it the export. `--docx` kept the Word files
+  (`kdp_docx/`, `etsy_docx/`, `etsy_promo_docx/`); `--jobs` ran a Word per process
+  (`run_jobs`, `export_pdfs`, `GameFonts` in `tool/book_files.py`); `tool/book_check.py`
+  held each PDF to the plan Word was given (every case, chapter and Notes page on its
+  page, the contents and chapter lines, the practice grid within 0.15 inch of the middle
+  of its room). The promo PDF was a Word file of the square pictures.
+- **A longer language was sized by estimate** (the morning of 2026-12-08): the pages of
+  words took as many rows of three as fit by an estimate (`words_plan`: nine a page in
+  English, six on a Romanian page), the rules page smaller steps and tips where it would
+  run over (`howto_sizes`), a chapter's page of objects six smaller pictures a row
+  (`see_layout`); a book whose pages still ran over in its first PDF was laid out again,
+  at most twice, with a case's cards planned for a tenth less of the page (`card_room`).
+- **The pictures of the print** were 2200 pixels a map for KDP (1050 at quality 74 for
+  Etsy), the practice grid 1210 (480), a head on a card 480 (300) with its letter badge
+  drawn into the picture with Pillow; since the HTML layout the badge is text in the
+  page and the sizes are those of docs/features/Books.md, "The two targets".
+- **The proof of the HTML layout** (phase 1, the afternoon of 2026-12-08) set each page's
+  cards as large as that page allowed (23 points on a one-page case, 27 on a spread, down
+  to the room), nine pictures of words a page on Etsy A4 and six elsewhere, and a
+  running head of 6.6 points. The owner ruled the same evening: one card size a book for
+  each kind of case page, six words a page everywhere, 7.5 points
+  (docs/features/Books.md, "The owner's rulings on the proof").
+
 ### 2026-12-08: the cleanup pass (TODO.md, the paid app, the store and reel lines)
 
 - Until 2026-12-08 **the store listing (draft 3) spoke of a theft**: headline "Someone

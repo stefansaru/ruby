@@ -152,6 +152,7 @@ Criteria* (checkboxes), *Implementation*, *Related Tests*, *Related Requirements
 | [APP-UX-031](app_requirements/ux/APP-UX-031.md) | The Zoom Button Comes Into the Middle of the Bar, and Pulses While the Grid Is Pinched | UX, Motion, Case screen, Grid | 🟡 Built, not judged on a phone |
 | [APP-UX-032](app_requirements/ux/APP-UX-032.md) | A Tap on a Square Nobody Can Take Says Why, in the Mode's Words | UX, Copy, Case screen, Modes | 🟡 Built, not judged on a phone |
 | [APP-UX-033](app_requirements/ux/APP-UX-033.md) | In Landscape the Bar Stands on the Left, Its Buttons Upright, With No Art Above It | UX, Look, Landscape, Case screen, Navigation | 🟡 Built, not judged on a phone |
+| [APP-UX-034](app_requirements/ux/APP-UX-034.md) | The Books Are Laid Out in HTML, Every Grid Square at Least 10 mm | UX, Books, Print, Look | 🟡 Built, not judged on paper |
 
 ### App — Purchase
 

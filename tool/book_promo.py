@@ -1,23 +1,28 @@
 """The square pictures for the shop listing of a printed book
 (docs/features/Books.md, "The two targets"), made from the pages of its
-finished Etsy download, in the book's language. Split from
-tool/make_book.py on 2026-12-08 (test/architecture_test.dart: no Python tool
-past 2000 lines); [kit] is that module, whose faces and Word helpers it
-uses.
+finished Etsy download, in the book's language: seven JPG pictures of 2000
+pixels and a PDF of them, 8 inches a page. Since 2026-12-08 for the books
+laid out in HTML (tool/make_book.py, APP-UX-034); until then from the Word
+books, and the PDF through Word.
 """
 
 import os
 
-from docx import Document
-from docx.shared import Inches
 from PIL import Image, ImageDraw, ImageFont
 
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+FONTS = os.path.join(ROOT, 'assets', 'fonts')
+TEXT_FILE = os.path.join(FONTS, 'VT323-Regular.ttf')
+BOLD_FILE = os.path.join(FONTS, 'Jersey15-Regular.ttf')
 
-def promo(kit, book, etsy_pdf, out_docx, out_png, work):
-    """Square pictures for the shop listing, made from the pages of the
-    finished download."""
+
+def promo(book, etsy_pdf, out_pdf, out_png):
+    """Square pictures for the shop listing of [book] (a `Book` of
+    tool/make_book.py), made from the pages of its finished download
+    [etsy_pdf]. Returns how many."""
     import fitz
-    words = kit.BOOKS[book.book]
+    from make_book import css_tokens, printable
+    tokens = css_tokens()
     lines = book.lines
     doc = fitz.open(etsy_pdf)
     texts = [page.get_text() for page in doc]
@@ -36,16 +41,17 @@ def promo(kit, book, etsy_pdf, out_docx, out_png, work):
     def find_case(case):
         """The index of a case's first page, from the plan of the book
         that `check_pdf` has checked."""
-        return book.at[case['id']] - 1
+        return book.at['case-%s' % case['id']] - 1
 
     def shown(case):
         """The page that shows a case's grid: its own page for a one-page
         case, the facing page for a two-page one."""
-        return find_case(case) + (0 if kit.one_page(case) else 1)
+        return find_case(case) + (0 if book.layout(case) == 'one' else 1)
 
     size = 2000
-    back = tuple(int(words['colour'][i:i + 2], 16) for i in (0, 2, 4))
-    gold = tuple(int(words['accent'][i:i + 2], 16) for i in (0, 2, 4))
+    # The book's colours, from tool/book_style.css.
+    back, gold = (tuple(int(tokens[book.book + name][i:i + 2], 16)
+                        for i in (1, 3, 5)) for name in ('--brand', '--accent'))
     def face(path, points, text, room):
         """The face at [points], or smaller until [text] fits [room]
         pixels: a line of another language may be longer than the English
@@ -57,7 +63,7 @@ def promo(kit, book, etsy_pdf, out_docx, out_png, work):
             points -= 2
 
     def say(draw, at, text, path, points, room, fill, anchor='mm'):
-        text = kit.printable(text)
+        text = printable(text)
         draw.text(at, text, fill=fill, font=face(path, points, text, room),
                   anchor=anchor)
 
@@ -66,9 +72,9 @@ def promo(kit, book, etsy_pdf, out_docx, out_png, work):
         draw = ImageDraw.Draw(image)
         draw.rectangle((40, 40, size - 40, size - 40), outline=gold, width=5)
         if title:
-            say(draw, (size / 2, 150), title, kit.BOLD_FILE, 92, size - 200,
+            say(draw, (size / 2, 150), title, BOLD_FILE, 92, size - 200,
                 'white')
-        say(draw, (size / 2, size - 130), sub, kit.TEXT_FILE, 70, size - 200,
+        say(draw, (size / 2, size - 130), sub, TEXT_FILE, 70, size - 200,
             gold)
         return image, draw
 
@@ -86,7 +92,7 @@ def promo(kit, book, etsy_pdf, out_docx, out_png, work):
 
     # A two-page case from the middle of the book (from 6x6).
     middle = next((c for c in book.cases[len(book.cases) // 2:]
-                   if not kit.one_page(c)), book.cases[-1])
+                   if book.layout(c) != 'one'), book.cases[-1])
     spread = find_case(middle)
     hard = book.cases[-2]
     late = find_case(hard)
@@ -96,9 +102,9 @@ def promo(kit, book, etsy_pdf, out_docx, out_png, work):
 
     # 1. The cover of the listing.
     image, draw = sheet('', book.text['promoCover'])
-    say(draw, (size / 2, 190), book.text['title'], kit.BOLD_FILE, 150,
+    say(draw, (size / 2, 190), book.text['title'], BOLD_FILE, 150,
         size - 200, 'white')
-    say(draw, (size / 2, 320), lines['sub'], kit.BOLD_FILE, 92, size - 200, gold)
+    say(draw, (size / 2, 320), lines['sub'], BOLD_FILE, 92, size - 200, gold)
     paste(image, page(late), (520, 1130), 760, turn=7)
     paste(image, page(spread + 1), (1500, 1130), 760, turn=-7)
     paste(image, page(spread), (1010, 1120), 800)
@@ -147,24 +153,21 @@ def promo(kit, book, etsy_pdf, out_docx, out_png, work):
         y = 520 + i * 210
         draw.line((250, y, 285, y + 35, 345, y - 40), fill=gold, width=14,
                   joint='curve')
-        say(draw, (400, 520 + i * 210), text, kit.BOLD_FILE, 92, size - 480,
+        say(draw, (400, 520 + i * 210), text, BOLD_FILE, 92, size - 480,
             'white', anchor='lm')
     out.append(image)
 
     os.makedirs(out_png, exist_ok=True)
-    promo_doc = Document()
-    kit.normal_face(promo_doc.styles['Normal'])
-    section = promo_doc.sections[0]
-    section.page_width = section.page_height = Inches(8)
-    for side in ('left', 'right', 'top', 'bottom'):
-        setattr(section, side + '_margin', Inches(0))
+    side = 8 * 72  # points: 8 inches, as the promo pages since 2026-11-26
+    pdf = fitz.open()
     for i, image in enumerate(out):
         path = os.path.join(out_png, '%s_%s_vol1_%02d.jpg' % (
-            book.book, kit.file_code(book.lang), i + 1))
+            book.book, book.lang.lower(), i + 1))
         image.save(path, quality=90)
-        p = promo_doc.add_paragraph()
-        kit.tight(p)
-        p.paragraph_format.line_spacing = 1.0
-        kit.picture(p, path, 8)
-    promo_doc.save(out_docx)
+        page = pdf.new_page(width=side, height=side)
+        page.insert_image(page.rect, filename=path)
+    pdf.set_metadata({'title': book.name(), 'author': ''})
+    pdf.save(out_pdf, deflate=True)
+    pdf.close()
+    doc.close()
     return len(out)
