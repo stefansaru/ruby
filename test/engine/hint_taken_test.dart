@@ -16,6 +16,10 @@ import 'package:ruby/engine/model.dart';
 import 'package:ruby/engine/session.dart';
 import 'package:ruby/engine/story.dart';
 
+String _fault(CaseDef c, int i, WalkStep step, int x) =>
+    '${c.id} step ${i + 1} "${step.text}": mark on '
+    '${c.cells[x].col + 1},${c.cells[x].row + 1}';
+
 /// The steps of [walk] that place somebody other than the person it is
 /// about and leave that person a mark in the placed square's row or
 /// column, described.
@@ -24,9 +28,7 @@ List<String> _marksLeftInTakenLines(CaseDef c, HintWalk walk) => <String>[
     if (step.technique == Technique.single)
       for (final placed in step.squares)
         for (final x in step.left)
-          if (c.conflict(x, placed))
-            '${c.id} step ${i + 1} "${step.text}": mark on '
-                '${c.cells[x].col + 1},${c.cells[x].row + 1}',
+          if (c.conflict(x, placed)) _fault(c, i, step, x),
 ];
 
 void main() {
