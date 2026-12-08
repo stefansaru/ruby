@@ -1433,12 +1433,12 @@ class _CaseScreenState extends State<CaseScreen> with TickerProviderStateMixin {
     final cards = LayoutBuilder(
       builder: (context, box) => Column(
         children: <Widget>[
-          // A long hint scrolls inside its share of the screen, so it can
-          // never push the statements off it. A solved case has more room:
-          // its card with the stamp and two buttons is what matters then,
-          // and in a long language it would not fit in less (2026-12-01).
-          // The bar of a hint shares it with any notice: its sentence
-          // scrolls inside it and its buttons stay where the thumb is.
+          // A long hint scrolls inside its share, never pushing the
+          // statements off; on its side up to 0.9 of the column (882x344
+          // showed one line, campaign B F01, 2026-12-08). A solved case has
+          // more room: its card with the stamp and two buttons matters then
+          // (2026-12-01). The bar of a hint shares it with any notice: its
+          // sentence scrolls inside it, its buttons stay where the thumb is.
           ConstrainedBox(
             constraints: BoxConstraints(
               // A solved lesson with tips takes what it needs, up to the
@@ -1450,16 +1450,7 @@ class _CaseScreenState extends State<CaseScreen> with TickerProviderStateMixin {
                   ? box.maxHeight
                   : solvedNow
                   ? SolvedCard.room(context, box.maxHeight)
-                  // On its side the cards have the whole height beside
-                  // the grid: a third of a low screen (344 pixels, a
-                  // foldable folded) left one line of the hint and put
-                  // Close off the top (2026-12-08, exploratory campaign
-                  // B). There it may take nine tenths of the column, as
-                  // much as it needs: its buttons wrap to two or three
-                  // rows in the narrow column, and the sentence needs
-                  // lines of its own beside them.
-                  : barOnSide(context) && walk != null
-                  ? box.maxHeight * 0.9
+                  : barOnSide(context) && walk != null ? box.maxHeight * 0.9
                   : (MediaQuery.sizeOf(context).height *
                             (walk != null ? 0.34 : 0.3))
                         .clamp(0.0, box.maxHeight),
