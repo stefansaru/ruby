@@ -172,7 +172,10 @@ Future<void> _play(
   await tester.pumpAndSettle();
   await save('home');
 
-  // Through the door, to the Very hard tab, to the case.
+  // Through the door, to the Very hard tab, to the case. The page
+  // scrolls since 2026-12-08: the door is brought into view first.
+  await tester.ensureVisible(find.byKey(ValueKey<String>('door-${mode.name}')));
+  await tester.pump();
   await tester.tap(find.byKey(ValueKey<String>('door-${mode.name}')));
   await tester.pumpAndSettle();
   await save('list');
@@ -403,8 +406,6 @@ Future<void> _play(
 
     await menu('', 'menu');
     await menu(words.languageLabel, 'menu_language');
-    await pop();
-    await menu(words.rulesMenuLabel(mode), 'menu_rules');
     await pop();
     await menu(words.glossaryLabel, 'menu_glossary');
     final gl = find.byType(Scrollable).last;

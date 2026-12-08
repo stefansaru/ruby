@@ -309,6 +309,10 @@ mixin PtGlossary on WordingBase {
   /// The entry of term [id] in this country.
   (String, String) glossaryEntry(String id) => brGlossary[id]!;
 
+  /// True where "personagem", the Christmas cast's word, is feminine
+  /// (Portugal); `PtCommon` holds it.
+  bool get personagemFem;
+
   @override
   String termTitle(String id) => glossaryEntry(id).$1;
 
@@ -331,10 +335,17 @@ mixin PtGlossary on WordingBase {
         switch (mode) {
           Mode.detective => 'uma das pessoas',
           Mode.cat => 'um dos gatos',
-          Mode.christmas => 'um dos amigos',
+          // owner, 2026-12-08: characters ("um dos amigos" until then).
+          Mode.christmas =>
+            personagemFem ? 'uma das personagens' : 'um dos personagens',
         },
       )
-      .replaceAll('{um}', mode == Mode.detective ? 'uma' : 'um')
+      .replaceAll(
+        '{um}',
+        mode == Mode.detective || (mode == Mode.christmas && personagemFem)
+            ? 'uma'
+            : 'um',
+      )
       // A group a statement can count by, for Portugal's "others" card
       // (ChatGPT + Gemini (second opinion), 2026-12-06).
       .replaceAll('{grupo}', switch (mode) {
@@ -347,7 +358,8 @@ mixin PtGlossary on WordingBase {
       .replaceAll('{dois}', switch (mode) {
         Mode.detective => 'duas pessoas',
         Mode.cat => 'dois gatos',
-        Mode.christmas => 'dois amigos',
+        Mode.christmas =>
+          personagemFem ? 'duas personagens' : 'dois personagens',
       });
 
   /// "On" told of the cats (owner, 2026-12-04, "Approve all"; GEN-070).

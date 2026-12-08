@@ -1,7 +1,8 @@
 /// Italian: the titles and explanations of the glossary. `**` marks bold;
 /// `{V}` is the silent piece of the story ("ciò che è stato perso", "il
 /// topo"), and `{un}` one of those who make statements ("una persona", "un
-/// gatto", "un amico"); all filled by [ItGlossary.termText]. Agent draft of
+/// gatto", "un personaggio"; owner, 2026-12-08: characters, friends until
+/// then); all filled by [ItGlossary.termText]. Agent draft of
 /// 2026-12-07 (TODO 142), with the ChatGPT review of the same day
 /// (`output/translation/ai/it_part3_chatgpt.md`).
 library;
@@ -220,7 +221,7 @@ mixin ItGlossary on WordingBase {
     final un = switch (mode) {
       Mode.detective => 'una persona',
       Mode.cat => 'un gatto',
-      Mode.christmas => 'un amico',
+      Mode.christmas => 'un personaggio',
     };
     return itGlossary[id]!.$2
         .replaceAll('{V}', v)
@@ -234,7 +235,7 @@ mixin ItGlossary on WordingBase {
         .replaceAll('{unos}', switch (mode) {
           Mode.detective => 'persone',
           Mode.cat => 'gatti',
-          Mode.christmas => 'amici',
+          Mode.christmas => 'personaggi',
         });
   }
 }

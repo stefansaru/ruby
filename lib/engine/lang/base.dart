@@ -206,7 +206,7 @@ abstract class WordingBase extends Wording {
   String unmarked(String s) => plainText(s);
 
   /// What line [use] of an object's card says in [mode]: "People" for the
-  /// detective, "Friends" at Christmas (GEN-078); [object] is its key, the
+  /// detective, "Characters" at Christmas (GEN-078); [object] is its key, the
   /// English (UK) name of its kind, for a pronoun that agrees with it.
   String objectUse(ObjectUse use, Mode mode, String object);
 
@@ -375,7 +375,7 @@ abstract class WordingBase extends Wording {
   bool onlyOne(CaseDef c, int kind) => objectCount(c, kind) == 1;
 
   /// True when somebody on object [kind] of [c], told in [mode], is IN it:
-  /// a person or a Christmas friend in a vehicle ("She was in the car.",
+  /// a person or a Christmas character in a vehicle ("She was in the car.",
   /// "Era în mașină."); a cat is on it ("She was on the car."). GEN-078;
   /// owner, 2026-12-05: "cats can be both on ("pe") the "vehicles", while
   /// people can be "inside" the vehicles".

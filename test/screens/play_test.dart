@@ -243,10 +243,10 @@ void main() {
     await open(tester, 'tutorial');
     await tester.pumpAndSettle();
     // The detective's ruby and its people (a lost ruby since 2026-12-07),
-    // never a Christmas friend.
+    // never a Christmas character.
     expect(find.textContaining('The lost ruby'), findsOneWidget);
     expect(find.textContaining('Exactly one person'), findsWidgets);
-    expect(find.textContaining('friend'), findsNothing);
+    expect(find.textContaining('character'), findsNothing);
   });
 
   testWidgets('GEN-042 a level of the Christmas pack makes a random '

@@ -6,8 +6,8 @@ language. The owner: "This shifts the game perspective over on a more positive s
 mode keeps the name Detective. The approved English: the card "The lost ruby. Exactly one
 person is in its area."; the solved line "Ben found the ruby on the rug in the Hall."; How
 to play "What is lost has no statement of its own: look for it on the square left over.
-The one person in the same area found it."; the rule line "The one who found the ruby was
-the only person in its area."; who a lesson looks for, "the one who found the ruby"; the
+The one person in the same area found it."; the rule line "The only person in the same area as the ruby found it." (since 2026-12-08; "The one who found the ruby was
+the only person in its area." from 2026-12-07); who a lesson looks for, "the one who found the ruby"; the
 glossary's "what was lost"; the counting hint "Only one person found the ruby, so ...".
 "Stolen" left the title words (GEN-033). Where the paragraphs and tables below say
 "stolen", "took" or "thief", they tell the words of 2026-12-02 to 2026-12-07.
@@ -34,7 +34,7 @@ in the Hall, on the rug." / "Ben a luat rubinul în hol, de pe covor." (GEN-075,
 until then "Ben was the only cat in the Hall with the mouse. Ben found it."). An object that
 is the only one of its kind in a case is "the": "She was on the boat." / "Era pe barcă."
 (GEN-074, problem 92); the sentences in the tables below that say "a rug" are of a case with
-two rugs or more. A person or a Christmas friend is **in** a vehicle, a cat **on** it ("She
+two rugs or more. A person or a Christmas character is **in** a vehicle, a cat **on** it ("She
 was in the car." / "Era în mașină."; "She was on the car." / "Era pe mașină.", GEN-078). The
 Tulip Beds are "the Tulip Garden" / "grădina cu lalele" (GEN-076, problems 88 and 89). In a
 Cats case where a cat may sit on furniture the rules said "Cats can also sit on tables,
@@ -42,15 +42,19 @@ shelves and other furniture." / "Pisicile pot sta și pe mese, rafturi și altă
 (GEN-073); since the night of 2026-12-05 (problem 102, "List, or 'all but'") the case names
 its own objects: "Cats can also sit on the table, the shelf and the wardrobe.", "Cats can
 sit on every object except the fridge.", "Cats can sit on every object." The general line
-stays in the menu. The menu has the rules of each mode (APP-UX-028; `Wording.rulesMenuLabel`,
-`Wording.modeRules`):
+stays on the Cats door. Each door of the main page shows the rules of its mode under its
+heads, a head beside each line (owner, 2026-12-08: "the panels should contain the rules
+inline below the characters"; APP-UX-017, APP-UX-028; `Wording.modeRules`); the menu has had
+no rules entries since that day (from 2026-12-05 it had "Detective rules", "Cat rules",
+"Christmas rules", `Wording.rulesMenuLabel`, each opening a card):
 
-| Detective rules / Reguli: detectiv | Cat rules / Reguli: pisici | Christmas rules / Reguli: Crăciun |
+| Detective | Cats | Christmas |
 |---|---|---|
-| Never two people in one row or one column. | Never two cats in one row or one column. | Never two friends in one row or one column. |
+| Never two people in one row or one column. | Never two cats in one row or one column. | Never two characters in one row or one column. |
 | Nobody stands on furniture that fills a square. | Cats can also sit on tables, shelves and other furniture. | Reindeer stay out of houses, shops, halls and vehicles. |
-| The one who found the ruby was the only person in its area. (since 2026-12-07) | Cats don't go in the water. | Frosty never goes indoors or into vehicles. |
-| | The cat alone in an area with the mouse found it. | The friend alone in an area with the lost thing found it. |
+| The only person in the same area as the ruby found it. (since 2026-12-08) | Cats don't go in the water. | Frosty never goes indoors or into vehicles. |
+| | The only cat in the same area as the mouse found it. | The only character in the same area as the lost thing found it. |
+| | | Each case may add its own rule, shown under the grid. (since 2026-12-08) |
 
 The Christmas lines are the case's rule lines merged with the vehicles (owner, 2026-12-05,
 "Merged into the rule"): "Renii nu intră în case, magazine, săli sau vehicule.", "Frosty nu
@@ -60,12 +64,12 @@ draft. The card of an object says who can be on it in the mode in play only
 (GEN-078, `Wording.objectUseLines`): Detective car "People can be inside it, in the front or
 the back." (bus: "the front, the middle or the back"; tractor: "People can only be on the
 seat at the back."), a chair "People can stand on it.", a table "Nobody can be here."; Cats
-"Cats can sit on top of it." on a vehicle or a furniture top; Christmas "Friends can be
+"Cats can sit on top of it." on a vehicle or a furniture top; Christmas "Characters can be
 inside it, in the front or the back." and "Reindeer and Frosty can't be here.".
 
 **Status (2026-11-26): three modes built. Detective and cat mode were a wording switch on the same cases until each mode got its own pack of 600 on 2026-12-02 (GEN-061, `catPacks`); Christmas mode has its own pack (100 cases in four levels then; 600 in six since the evening of 2026-12-01). The detective and the cats had four finds each then, ten each since 2026-12-02 (GEN-059), Christmas ten lost things (see "What a case is about"). All copy is proposed, not decided. Cat and Christmas art is in, and so are the six things (sheet `things`, 2026-11-26).**
 
-**2026-12-01:** the menu is the same on the case list and in a case, "How to play" left the app, people are shown as heads or as letters, and the snowman is Frosty (section "The menu, and heads or letters"). The same afternoon: the Christmas pack grew to five hundred cases in five levels with ten lost things, and the cast could wear glasses and scarves. **The same evening** the owner ruled the modes alike: a hat, glasses and a scarf in every mode, Christmas with the same statements as the others (he and she counted too, as boys and girls since the ruling below), a cast of twelve with four reindeer, a sixth Christmas level, a toy drum for the lost reindeer, a victim who is an ordinary person, and every person, cat and character with a head of their own (sections "Christmas mode" and "The menu, and heads or letters"; what the afternoon's text said is in `docs/History.md`). **Late that night** every drawing on order was cut, among them the bare Christmas cast with the reindeer, the toy drum, the eight victims and the eight mice; `CastMember.wears` was emptied and the Christmas pack made again. The same evening the owner ruled who a statement counts in each story, in every language: person, man, woman; cat, male, female; friend, boy, girl (section "Who is counted, in each story").
+**2026-12-01:** the menu is the same on the case list and in a case, "How to play" left the app, people are shown as heads or as letters, and the snowman is Frosty (section "The menu, and heads or letters"). The same afternoon: the Christmas pack grew to five hundred cases in five levels with ten lost things, and the cast could wear glasses and scarves. **The same evening** the owner ruled the modes alike: a hat, glasses and a scarf in every mode, Christmas with the same statements as the others (he and she counted too, as boys and girls since the ruling below), a cast of twelve with four reindeer, a sixth Christmas level, a toy drum for the lost reindeer, a victim who is an ordinary person, and every person, cat and character with a head of their own (sections "Christmas mode" and "The menu, and heads or letters"; what the afternoon's text said is in `docs/History.md`). **Late that night** every drawing on order was cut, among them the bare Christmas cast with the reindeer, the toy drum, the eight victims and the eight mice; `CastMember.wears` was emptied and the Christmas pack made again. The same evening the owner ruled who a statement counts in each story, in every language: person, man, woman; cat, male, female; friend ("character" since 2026-12-08), boy, girl (section "Who is counted, in each story").
 
 ## What was asked
 
@@ -197,13 +201,13 @@ evening, approved):
 
 | | Detective | Cats | Christmas |
 |---|---|---|---|
-| one, many | person, people | cat, cats | friend, friends (Polish: postać, postacie; owner accepted 2026-12-01) |
+| one, many | person, people | cat, cats | character, characters (owner, 2026-12-08; "friend, friends" from 2026-12-01 until then; Polish: postać, postacie, accepted 2026-12-01 and the ruling's own word since) |
 | he, she | man, woman (men, women) | male, female (males, females) | boy, girl (boys, girls) (Polish: pan, pani; panowie, panie; owner accepted 2026-12-01) |
 | Group | Every man was on the edge of the grid. | Every male with a hat was on the edge of the grid. | Every girl was in the Bakery. |
 | Count | Counting the ruby, exactly 2 were in the Kitchen. | Exactly 2 females were in the Kitchen. / Counting the mouse, exactly 2 were in the Kitchen. | Counting the star, exactly 2 were in the Bakery. / Exactly 2 girls were in the Bakery. |
-| Only one | She was the only person who was on a rug; the ruby was not on a rug. | She was the only cat who was on a rug; the mouse was not on a rug. | He was the only friend who was beside a sack; the star was not beside a sack. |
+| Only one | She was the only person who was on a rug; the ruby was not on a rug. | She was the only cat who was on a rug; the mouse was not on a rug. | He was the only character who was beside a sack; the star was not beside a sack. |
 | Others | He had exactly 2 other men in his area. | He had exactly 2 other males in his area. | He had exactly 2 other boys in his area. |
-| Case list | Home · 5x5 · 5 people | Home · 5x5 · 4 cats | Cabin · 5x5 · 4 friends |
+| Case list | Home · 5x5 · 5 people | Home · 5x5 · 4 cats | Cabin · 5x5 · 4 characters |
 | No-touch rule | No two were next to each other. (Until 2026-12-02 "No two people": a ruby is no person.) | No two were next to each other. | No two were next to each other. |
 | Lesson 9 subtitle | men and women | males and females | boys and girls (written, but lesson 9 is not shown at Christmas: `docs/features/Tutorial.md`) |
 
@@ -213,10 +217,10 @@ the silent place, a statement that counts anyone does not call them cats. Since
 counted, like every other find: "Counting the mouse, exactly 2 were in the Kitchen." Until
 then English said no noun ("Exactly 2 were in the Kitchen.", "the only one who"),
 Portuguese and Romanian "animal", French "animal/animaux", Polish "zwierzak".
-The case list counts cats and friends, one fewer than the pieces: the silent piece is
+The case list counts cats and characters, one fewer than the pieces: the silent piece is
 neither. One language departs from the ruling, with the owner's leave: Polish says
 "pan/pani" (panowie, panie) and "postać" (postacie) for the Christmas cast instead of
-boy, girl and friend, for the reasons in `lib/engine/lang/pl/pl_statements.dart`
+boy and girl (and "postać" where the other languages said "friend" until 2026-12-08), for the reasons in `lib/engine/lang/pl/pl_statements.dart`
 ("chłopiec" would make an old Santa a little boy). Accepted by the owner's ruling of
 2026-12-01 ("Accept"; TODO 145 closed); a native reviewer may still say otherwise
 (TODO 142). Each language's words are in `docs/features/Translation.md`; the test that no
@@ -251,7 +255,7 @@ Since 2026-12-02 (owner: ten things per mode, "All things in equal turn"; GEN-05
 |---|---|---|---|
 | Detective | ruby, wallet, necklace, crown, pocket watch, painting, gold coin, diamond ring, key, piggy bank | The lost ruby. Exactly one person is in its area. | Anna found it. |
 | Cats | mouse, kitten (both named), fish, ball of wool, toy bird, collar bell, feather toy, cat treat bag, sardine tin, sock | The hidden mouse. / The lost sock. Exactly one cat is in its area. | Ben found it. |
-| Christmas | present, star, sleigh bell, mitten, candy cane, snow globe, stocking, wreath, toy train, toy drum (the case says which) | The lost star. Exactly one friend is in its area. | Santa found it. |
+| Christmas | present, star, sleigh bell, mitten, candy cane, snow globe, stocking, wreath, toy train, toy drum (the case says which) | The lost star. Exactly one character is in its area. | Santa found it. |
 
 Until 2026-12-02 there were four finds per mode: a victim ("Ben is the murderer."), a
 wallet, a gun ("The hidden gun.", "Ben hid the gun.") and a necklace; a mouse, a kitten, a
@@ -384,10 +388,10 @@ what is lost changes from case to case; always in the menu, not only in December
 
 | | Christmas (proposed copy) |
 |---|---|
-| Lost thing's card | The lost star. Exactly one friend is in its area. |
+| Lost thing's card | The lost star. Exactly one character is in its area. |
 | Solved (since 2026-12-05, GEN-075) | Santa found the star in the Stable. |
-| How to play (books only since 2026-12-01; words of 2026-12-06) | Every friend says where they were... What is lost has no statement of its own: look for it on the square left over. The one friend in the same area found it. |
-| Hint, counting step | Only one friend found the star, so its area holds the star and exactly one friend. |
+| How to play (books only since 2026-12-01; words of 2026-12-06) | Every character says where they were... What is lost has no statement of its own: look for it on the square left over. The one character in the same area found it. |
+| Hint, counting step | Only one character found the star, so its area holds the star and exactly one character. |
 
 **Open for the owner.**
 
@@ -455,7 +459,11 @@ main menu page. We should therefore not allow the user to change the mode" elsew
   other: **Detective**, **Cats**, **Christmas**. Each door is drawn in its own mode's look
   (APP-UX-015): the bar's wood with the mode's band of ornaments and its name in cream,
   then its paper with five heads of its cast (`ModeDoor`, `lib/widgets/mode_door.dart`; three until
-  2026-12-04, owner, problem 64: "we should show 5 characters on the buttons").
+  2026-12-04, owner, problem 64: "we should show 5 characters on the buttons") and, under
+  them, the mode's rules, a head beside each line (owner, 2026-12-08; `ModeRules`,
+  `lib/widgets/mode_rules.dart`; APP-UX-028). A tap anywhere on a door opens its mode. The
+  page scrolls up and down to see all three (owner, 2026-12-08: "the whole page should be
+  swipeable up and down to see all the modes"), upright and on its side alike.
   The page itself wears the Detective look: it is no mode's. *Why the kit and no drawing
   of its own:* no new art is needed; a drawn door can take its place later (TODO).
 - **A door opens its own list** (`ModeListScreen`): its name on the bar, the Tutorial tab

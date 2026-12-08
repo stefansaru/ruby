@@ -195,18 +195,20 @@ mixin EnCommon on WordingBase {
   //
   // Owner, 2026-12-01: the detective's people are a person, a man and a
   // woman; the cats are a cat, a male and a female; the Christmas cast
-  // are a friend, a boy and a girl (an elf, a snowman, a penguin and a
+  // are a character, a boy and a girl (an elf, a snowman, a penguin and a
   // reindeer are no men and women, and "male" of them reads like a label
   // in a zoo). Until then English said "person", "man" and "woman" in
-  // every story.
+  // every story. The cast was "friend(s)" from 2026-12-01 until the
+  // owner's ruling of 2026-12-08 ("character(s)", game and books, every
+  // language).
 
-  /// "person", "cat" or "friend": one of those who make statements.
+  /// "person", "cat" or "character": one of those who make statements.
   String one(CaseDef c, Mode mode) =>
-      c.lost != null ? 'friend' : (mode == Mode.cat ? 'cat' : 'person');
+      c.lost != null ? 'character' : (mode == Mode.cat ? 'cat' : 'person');
 
-  /// "people", "cats" or "friends".
+  /// "people", "cats" or "characters".
   String ones(CaseDef c, Mode mode) =>
-      c.lost != null ? 'friends' : (mode == Mode.cat ? 'cats' : 'people');
+      c.lost != null ? 'characters' : (mode == Mode.cat ? 'cats' : 'people');
 
   /// "man" / "men", "male" / "males", "boy" / "boys".
   String man(CaseDef c, Mode mode, {bool plural = false}) => c.lost != null
@@ -351,7 +353,7 @@ mixin EnStatements on WordingBase, EnCommon {
   }
 
   /// "man", "men", "person with a **hat**": who a statement counts, in
-  /// the story of [mode] ("male", "cat with a **hat**"; "boy", "friend
+  /// the story of [mode] ("male", "cat with a **hat**"; "boy", "character
   /// with a **scarf**").
   String who(Selector s, int count, CaseDef c, Mode mode) {
     final single = count == 1;
@@ -587,7 +589,7 @@ mixin EnStatements on WordingBase, EnCommon {
     }
     if (c.noTouch) {
       // The rule binds the silent piece too, and a mouse is no cat, a star
-      // no friend and a ruby no person: it names nobody. (Until 2026-12-02
+      // no character and a ruby no person: it names nobody. (Until 2026-12-02
       // the detective's said "No two people", when the silent piece could
       // be a victim; GEN-059.)
       out.add(noTouchLine(c, mode));
@@ -624,7 +626,7 @@ mixin EnStatements on WordingBase, EnCommon {
     return out;
   }
 
-  /// "people's", "cats'", "friends'".
+  /// "people's", "cats'", "characters'".
   String _whose(String plural) =>
       plural.endsWith('s') ? "$plural'" : "$plural's";
 

@@ -44,6 +44,11 @@
   --t-body: 16pt;
   --t-small: 14pt;             /* the line under a grid, notes under titles */
   --t-sub: 12.5pt;             /* level, size, cast under a case's head */
+  /* Long prose: How to play, the tips, the explanations of the words
+     (owner, 2026-12-08, after the design review: VT323 at 15 points with
+     more leading; until then fitted to the page, down to about 12). */
+  --t-prose: 15pt;
+  --prose-leading: 1.32;
 
   /* fit: the largest sizes of the parts that fill a page. */
   --t-card: 27pt;              /* a statement on a card of a spread */
@@ -53,10 +58,9 @@
   --term-pic: 36mm;            /* its picture */
   --t-see: 14pt;               /* a name on a chapter's page of objects */
   --see-pic: 15mm;             /* a drawing there */
-  --t-howto: 19pt;             /* a step on the rules page */
-  --t-tip: 22pt;               /* a tip */
 
   --gap: 4mm;                  /* between cards, grids, columns */
+  --cap: 8mm;                  /* the line over or under a grid */
   --rule-gap: 8mm;             /* a ruled Notes page: lines like ruled paper */
 }
 
@@ -127,32 +131,32 @@ img { display: block; }
 
 /* ------------------------------------------------------------ how to play */
 
-.lead { font-size: calc(var(--t-howto) * var(--fit)); color: var(--ink-soft); margin: 3mm 0 5mm; }
-.steps { display: grid; grid-template-columns: 11mm 1fr; gap: 3.5mm 3mm; font-size: calc(var(--t-howto) * var(--fit)); }
+.lead { font-size: var(--t-prose); line-height: var(--prose-leading); color: var(--ink-soft); margin: 3mm 0 5mm; }
+.steps { display: grid; grid-template-columns: 11mm 1fr; gap: calc(3.5mm * var(--fit)) 3mm; font-size: var(--t-prose); line-height: var(--prose-leading); }
 .steps .num {
   font-family: var(--f-bold); color: #fff; background: var(--brand); border-radius: 50%;
   width: 9mm; height: 9mm; line-height: 9mm; text-align: center; font-size: 16pt;
 }
 .example {
   display: flex; gap: 5mm; align-items: center; margin: 5mm 0; padding: 3mm 4mm;
-  border: .6pt solid var(--line); border-radius: 2mm; font-size: calc(var(--t-howto) * var(--fit));
+  border: .6pt solid var(--line); border-radius: 2mm; font-size: var(--t-prose); line-height: var(--prose-leading);
 }
 .example img { width: calc(42mm * var(--fit)); flex: none; }
 .first-terms { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--gap); }
-.tips { list-style: none; padding: 0; margin: 5mm 0 0; font-size: calc(var(--t-tip) * var(--fit)); }
+.tips { list-style: none; padding: 0; margin: 5mm 0 0; font-size: var(--t-prose); line-height: var(--prose-leading); }
 .tips li { padding-left: 6mm; text-indent: -6mm; margin-bottom: 4mm; }
 .tips li::before { content: "\2022"; color: var(--brand); display: inline-block; width: 6mm; text-indent: 0; }
 
 /* ------------------------------------------------------------ words */
 
 .words-note { font-size: var(--t-small); color: var(--ink-soft); margin: 2mm 0 4mm; }
-.terms { display: grid; grid-template-columns: repeat(3, 1fr); gap: calc(5mm * var(--fit)) var(--gap); align-content: start; }
+.terms { display: grid; grid-template-columns: repeat(var(--wcols, 3), 1fr); gap: calc(5mm * var(--fit)) var(--gap); align-content: start; }
 .term { font-size: calc(var(--t-term) * var(--fit)); line-height: 1.08; }
 .term h3 { font-size: 1.25em; color: var(--brand); text-align: center; margin-bottom: 1.5mm; }
 .term .pic { width: calc(var(--term-pic) * var(--fit)); height: calc(var(--term-pic) * var(--fit)); margin: 0 auto 1.5mm; object-fit: contain; }
 .term.wide .pic { width: 100%; }
 .term .ex { text-align: center; margin-bottom: 1.5mm; }
-.term .tx { text-align: left; color: var(--ink); }
+.term .tx { text-align: left; color: var(--ink); font-size: var(--t-prose); line-height: var(--prose-leading); }
 
 /* ------------------------------------------------------------ chapter */
 
@@ -199,7 +203,9 @@ img { display: block; }
    them, to 13.5 points at the least (2026-12-08: a French 9x9 cats case). */
 .k-cards .head-lines, .k-cards .general { font-size: calc(var(--t-head-line) * max(.9, var(--fit))); }
 .k-case1 .cards { font-size: calc(var(--t-card-one) * var(--fit)); }
-.cards.fill { flex: 1 1 auto; align-content: stretch; }
+/* The cards of a spread stand at their own height from the top; the room
+   left stays white (owner, 2026-12-08, after the design review: stretched
+   cards read as an automatic layout). */
 .card {
   --c: #888; display: flex; gap: .45em; padding: .4em .55em .45em .45em; border-radius: 1.5mm;
   background: color-mix(in srgb, var(--c) var(--card-tint), white);
@@ -218,14 +224,25 @@ img { display: block; }
 .card .looks { font-family: var(--f-text); color: var(--ink-soft); font-size: .9em; }
 .card .says p + p { margin-top: .22em; }
 
-.grids { display: grid; grid-template-columns: 1fr 1fr; gap: 0 calc(var(--gap) * 1.5); flex: none; margin-top: 3mm; }
-.grids figure, .stack figure { margin: 0; }
+.grids { display: grid; grid-template-columns: 1fr 1fr; gap: 0 calc(var(--gap) * 1.5); flex: none; }
 .grids img { width: 100%; aspect-ratio: 1; }
-.label { font-family: var(--f-bold); font-size: 14pt; color: var(--muted); text-align: center; margin: 1.5mm 0 0; }
-.practice-label { font-family: var(--f-bold); font-size: 14pt; color: var(--muted); text-align: center; }
+/* "Try ideas here" over the grey grid, on a one-page case as on a spread
+   (owner, 2026-12-08). */
+.practice-label { font-family: var(--f-bold); font-size: 14pt; color: var(--muted); text-align: center; height: var(--cap); display: flex; align-items: flex-end; justify-content: center; padding-bottom: 1mm; }
+/* A one-page case: at most 10 mm over the cards and 12 mm over the grids,
+   the rest of the room under the page's last line (owner, 2026-12-08,
+   after the design review; centred until then). */
+.k-case1 .practice-label { height: 7mm; }
+.k-case1 .gap-top { flex: 1 1 0; max-height: 10mm; }
+.k-case1 .gap-mid { flex: 1 1 0; max-height: 12mm; }
+.k-case1 .gap-end { flex: 1 1 0; }
 
 .ask { display: flex; gap: 2mm; align-items: baseline; font-family: var(--f-bold); font-size: 16pt; color: var(--ink); margin-top: 2mm; }
-.ask .dots { flex: 1; border-bottom: 1.2pt dotted var(--ink-soft); min-width: 25mm; }
+.ask .dots { flex: 1; border-bottom: 1.2pt dotted var(--ink-soft); min-width: 30mm; }
+.nav { font-family: var(--f-bold); font-size: 13pt; color: var(--brand); white-space: nowrap; }
+.arrow { font-family: var(--f-label); font-size: .8em; }
+/* The sign × of "4×4" in the bold face: VT323 draws it as a capital X. */
+.times { font-family: var(--f-bold); font-size: .9em; }
 .foot { font-size: var(--t-small); color: var(--ink-soft); margin-top: 1.5mm; }
 .foot a { font-family: var(--f-bold); font-size: .92em; }
 
@@ -234,12 +251,23 @@ img { display: block; }
 .stack-head .sub { font-family: var(--f-bold); font-size: var(--t-sub); color: var(--level); letter-spacing: .06em; text-transform: uppercase; }
 .stack { flex: 1 1 0; min-height: 0; display: flex; flex-direction: column; }
 .sol .h { display: block; }
-.stack figure { flex: 1 1 0; min-height: 0; container-type: size; display: flex; justify-content: center; }
-.stack figure img { width: min(100cqw, 100cqh); height: min(100cqw, 100cqh); }
+/* A spread's right page: two figures of the same height, each a grid and
+   a line of --cap (the answer line under the coloured grid, as wide as
+   the grid; "Try ideas here" over the grey one), so both grids are the same
+   size; the line of page numbers is on the cards page (owner, 2026-12-08). */
+.stack figure { margin: 0; flex: 1 1 0; min-height: 0; container-type: size; display: flex; flex-direction: column; align-items: center; }
+.stack figure img { --side: min(100cqw, 100cqh - var(--cap)); width: var(--side); height: var(--side); }
+.stack figure .ask { width: min(100cqw, 100cqh - var(--cap)); height: var(--cap); margin: 0; align-items: center; }
+.stack figure .practice-label { width: 100%; }
+.stack-head .nav { margin-left: auto; }
+.k-cards .foot { display: flex; gap: 4mm; align-items: baseline; }
+.k-cards .foot .nav { margin-left: auto; }
 
 /* ------------------------------------------------------------ notes */
 
 .ruled { flex: 1 1 0; margin-top: 2mm; }
+.notes-art { display: flex; gap: 6mm; justify-content: flex-end; margin-top: -12mm; }
+.notes-art img { height: 12mm; width: 12mm; object-fit: contain; }
 .ruled div { height: var(--rule-gap); border-bottom: .5pt solid #b9bcc2; }
 
 /* ------------------------------------------------------------ solutions */

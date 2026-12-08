@@ -59,7 +59,7 @@
 /// | person, people | persona, persone | |
 /// | man, woman | uomo, donna | cats: gatto maschio, gatta; Christmas: ragazzo, ragazza |
 /// | cat(s) | gatto, gatti | "Contando il topo, ..." where the mouse is counted too |
-/// | (Christmas) one of them | amico, amici | |
+/// | (Christmas) one of them | personaggio, personaggi | owner, 2026-12-08: characters; amico, amici until then |
 /// | Santa, Mrs Claus | Babbo Natale, Mamma Natale | owner, 2026-12-03; discs keep S and M |
 /// | potted plant | pianta in vaso | 2026-12-03 (problem 49) |
 /// | tall bookcase, small bookshelf | libreria alta, libreria piccola | owner, 2026-12-07 (problem 112) |

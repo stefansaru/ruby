@@ -209,7 +209,7 @@ const Map<String, String> roLessons = <String, String>{
       // owner, 2026-12-06 (review walkthrough).
       'Mai multe coloane',
   'Four rows, five columns, three {ones} and {V}. Every row holds exactly one of them, and one column stays empty.':
-      'Patru rânduri, cinci coloane, trei {ones} și {V}. Pe fiecare rând este exact unul dintre ei, iar o coloană rămâne goală.',
+      'Patru rânduri, cinci coloane, trei {ones} și {V}. Pe fiecare rând este exact unul dintre ele, iar o coloană rămâne goală.',
   'Above the statements':
       'Deasupra afirmațiilor',
   'The game tells you this here, above the statements.':

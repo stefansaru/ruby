@@ -188,7 +188,7 @@ makes true statements about where they stood ("I was beside a table", "I
 was in row 3"). The player places everyone. Exactly one person shared an
 area with the lost thing (a ruby, a wallet...): that one found it. The same cases
 are also told as cats looking for a hidden mouse, and, in a Christmas pack,
-as a fixed cast of friends (Santa, an elf, a snowman...) looking for
+as a fixed cast of characters (Santa, an elf, a snowman...) looking for
 something that got lost.
 
 **The rules of the genre, in five lines.**
@@ -609,7 +609,7 @@ Map<String, bool Function(Saying)> nativeEyePicks(Language language) {
           Count() || More() || Group() || Others() => true,
           _ => false,
         },
-    'Christmas: friends, boys and girls': (Saying s) =>
+    'Christmas: characters, boys and girls': (Saying s) =>
         s.form.contains('Christmas') &&
         switch (s.clue) {
           Group(:final Selector who) || Others(:final Selector who) =>
@@ -857,7 +857,7 @@ const List<Language> aiReviewLanguages = <Language>[
 ];
 
 /// The lessons the AI review gives in full: the first case, the controls,
-/// and the one that counts men and women, cats and friends.
+/// and the one that counts men and women, cats and characters.
 const List<String> aiReviewLessons = <String>[
   'lesson-01',
   'lesson-02',
@@ -869,7 +869,7 @@ const List<String> aiReviewLessons = <String>[
 const Map<Language, String> _aiKnown = <Language, String>{
   Language.pl:
       '- At Christmas the Polish text still counts the cast as "pan/pani" '
-      'and "postać" where the ruling asks for friend/boy/girl (an open '
+      'and "postać" where the ruling asks for character/boy/girl (an open '
       'point): say which words you would use.\n'
       '- The line of a wrong square ("Wrong square: Ben and Anna are in '
       'row 2.") names both and needs no agreement: say if it reads well.',
@@ -1465,7 +1465,7 @@ You are a native-speaker editor of games for children and families, asked to rev
 
 ## The game
 
-A cosy mystery logic puzzle: something was lost. People stand on a grid of squares split into named areas (rooms). Each person makes a statement about where they stood ("I was beside a table", "I was in row 3"). The player places everyone; exactly one person was in the same area as the lost thing (a ruby, a wallet...), and that one found it. The same cases are also told as cats looking for a hidden mouse (cat mode), and a Christmas pack has a fixed cast of friends looking for something that got lost.
+A cosy mystery logic puzzle: something was lost. People stand on a grid of squares split into named areas (rooms). Each person makes a statement about where they stood ("I was beside a table", "I was in row 3"). The player places everyone; exactly one person was in the same area as the lost thing (a ruby, a wallet...), and that one found it. The same cases are also told as cats looking for a hidden mouse (cat mode), and a Christmas pack has a fixed cast of characters looking for something that got lost.
 
 Rules of the genre: one person in each row and each column; some objects can be stood on (a chair, a rug), others block their square (a table, a tree); every statement is true (unless a case says exactly one is false).
 
@@ -1492,7 +1492,7 @@ The sentences are built by a program from tables of words (names of objects and 
 - **Grammar and agreement in every form**: gender, number, case, articles, contractions, the verb with its subject, the past tense with the speaker's gender, the noun after a number.
 - **Natural wording**: would a native writer of a children's puzzle book say it this way?
 - **One word for one thing**, everywhere within a language (statements, hints, glossary, lessons). Each language starts with its translator's terminology table: check that it is followed, and that its choices are good. Above all the words for **square**, **beside**, **alone with**, **statement** and **hint**; also row, column, area, in front of, edge, corner, diagonal, step. A better word goes in "Terminology changes", not line by line.
-- **Who is counted, by story** (the owner's ruling): the detective's story says person/people, man, woman; cat mode says cat(s), male(s), female(s), and where the hidden mouse is counted together with the cats, no noun or a neutral one ("animal"), because the mouse is not a cat; the Christmas story says friend(s), boy(s), girl(s).
+- **Who is counted, by story** (the owner's ruling): the detective's story says person/people, man, woman; cat mode says cat(s), male(s), female(s), and where the hidden mouse is counted together with the cats, no noun or a neutral one ("animal"), because the mouse is not a cat; the Christmas story says character(s), boy(s), girl(s) (owner, 2026-12-08; friend(s) until then).
 - **Typography**: French: a no-break space before `:` `;` `?` `!` and inside « », the typographic apostrophe ’ (if you cannot see whether a space is a no-break space, say so rather than guess); Spanish: opening ¿ and ¡; Romanian: ș and ț with a comma below (never ş ţ with a cedilla), and „…” quotes; Polish: „…” quotes; Portuguese: the spelling of Brazil or of Portugal as the section says.
 - **Length**: area names sit on a narrow tab, so a short name is better there. Buttons wrap, so do not shorten other words to save space.
 

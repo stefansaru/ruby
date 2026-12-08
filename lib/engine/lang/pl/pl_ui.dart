@@ -170,8 +170,8 @@ mixin PlUi on WordingBase, PlNames {
         // "w obszarze z rubinem", not "w jego obszarze", whose "jego" a
         // reader must work out (ChatGPT review + agent, 2026-12-07).
         (
-          'Osoba, która znalazła rubin, była jedyną osobą w obszarze z '
-              'rubinem.',
+          // Owner, 2026-12-08: one pattern in every mode.
+          'Jedyna osoba w tym samym obszarze co rubin go znalazła.',
           'thing',
         ),
       ],
@@ -184,9 +184,10 @@ mixin PlUi on WordingBase, PlNames {
         ),
         (catsClimbRule(), 'cat'),
         (catsWaterRule, 'cat'),
-        // "znalazł ją", not "..., ją znalazł" (ChatGPT + Gemini review,
-        // 2026-12-06).
-        ('Kot, który był sam w obszarze z myszką, znalazł ją.', 'mouse'),
+        // "ją znalazł" before the verb (ChatGPT, 2026-12-08: a final "ją"
+        // sounds stressed once the line has no comma; "..., znalazł ją" from
+        // the review of 2026-12-06 until then).
+        ('Jedyny kot w tym samym obszarze co myszka ją znalazł.', 'mouse'),
       ],
       // "Postać", the Christmas word (TODO 145), not "przyjaciel" (ChatGPT +
       // Gemini review, 2026-12-06).
@@ -206,8 +207,8 @@ mixin PlUi on WordingBase, PlNames {
         // what?" (ChatGPT review + agent, 2026-12-07).
         ('Frosty nigdy nie wchodzi do budynków ani do pojazdów.', 'frosty'),
         (
-          'Postać, która była sama w obszarze z zagubioną rzeczą, '
-              'znalazła ją.',
+          'Jedyna postać w tym samym obszarze co zagubiona rzecz '
+              'ją znalazła.',
           'thing',
         ),
         // The English "Each case may add its own rule, shown under the

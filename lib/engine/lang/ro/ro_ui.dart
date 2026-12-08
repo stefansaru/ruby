@@ -19,31 +19,32 @@ import 'ro_statements.dart';
 /// The forms of a lesson's `{one}`, `{ones}` and `{Ones}` in the three
 /// stories: people (feminine "persoană"), the cats (feminine "pisică";
 /// "animal" until 2026-12-03, when the tutorial audit found it where the
-/// English says "cat") and the friends at Christmas (masculine
-/// "prieten"). The key is what follows the colon in the placeholder; the
-/// empty key is the bare word.
-const Map<String, (String people, String cats, String friends)> _one =
+/// English says "cat") and the characters at Christmas (neuter
+/// "personaj"; owner, 2026-12-08: personaj; prieten until then). The key
+/// is what follows the colon in the placeholder; the empty key is the
+/// bare word.
+const Map<String, (String people, String cats, String characters)> _one =
     <String, (String, String, String)>{
-  '': ('persoană', 'pisică', 'prieten'),
-  'o': ('o persoană', 'o pisică', 'un prieten'),
-  'osingura': ('o singură persoană', 'o singură pisică', 'un singur prieten'),
-  'acea': ('acea persoană', 'acea pisică', 'acel prieten'),
-  'urm': ('următoarea persoană', 'următoarea pisică', 'următorul prieten'),
-  'singura': ('singura persoană', 'singura pisică', 'singurul prieten'),
+  '': ('persoană', 'pisică', 'personaj'),
+  'o': ('o persoană', 'o pisică', 'un personaj'),
+  'osingura': ('o singură persoană', 'o singură pisică', 'un singur personaj'),
+  'acea': ('acea persoană', 'acea pisică', 'acel personaj'),
+  'urm': ('următoarea persoană', 'următoarea pisică', 'următorul personaj'),
+  'singura': ('singura persoană', 'singura pisică', 'singurul personaj'),
   // After "nu": "Acolo nu poate fi nicio pisică." (2026-12-03.)
-  'nicio': ('nicio persoană', 'nicio pisică', 'niciun prieten'),
+  'nicio': ('nicio persoană', 'nicio pisică', 'niciun personaj'),
   'alta': ('alta', 'alta', 'altul'),
   // Whom a statement counts by "he": "{man}" is the bare word.
   'barbat': ('bărbat', 'motan', 'băiat'),
   'barbatul': ('bărbatul', 'motanul', 'băiatul'),
 };
 
-const Map<String, (String people, String cats, String friends)> _ones =
+const Map<String, (String people, String cats, String characters)> _ones =
     <String, (String, String, String)>{
-  '': ('persoane', 'pisici', 'prieteni'),
-  'le': ('persoanele', 'pisicile', 'prietenii'),
-  'celelalte': ('celelalte persoane', 'celelalte pisici', 'ceilalți prieteni'),
-  'unele': ('unele persoane', 'unele pisici', 'unii prieteni'),
+  '': ('persoane', 'pisici', 'personaje'),
+  'le': ('persoanele', 'pisicile', 'personajele'),
+  'celelalte': ('celelalte persoane', 'celelalte pisici', 'celelalte personaje'),
+  'unele': ('unele persoane', 'unele pisici', 'unele personaje'),
   'barbatii': ('bărbații', 'motanii', 'băieții'),
   // "{men}" and "{women}": "bărbați și femei"; "motani și pisici" of the
   // cats (owner, 2026-12-03: softer than "masculi și femele", which they
@@ -106,7 +107,9 @@ mixin RoUi on WordingBase, RoNames, RoCommon {
       // persoană din aceeași zonă cu rubinul." until then). Agent draft,
       // TODO 142.
       (
-        'Cel care a găsit rubinul era singura persoană din zona rubinului.',
+        // Owner, 2026-12-08: one pattern in every mode, as the cats' and
+        // Christmas lines already said.
+        'Singura persoană din aceeași zonă cu rubinul l-a găsit.',
         'thing',
       ),
     ],
@@ -120,12 +123,12 @@ mixin RoUi on WordingBase, RoNames, RoCommon {
     ],
     Mode.christmas => <(String, String)>[
       // owner, 2026-12-06 (review walkthrough): never two, as a grid may have an empty column.
-      ('Niciodată doi prieteni pe același rând sau pe aceeași coloană.', 'friend'),
+      ('Niciodată două personaje pe același rând sau pe aceeași coloană.', 'friend'),
       ('Renii nu intră în case, magazine, săli sau vehicule.', 'reindeer'),
       // owner, 2026-12-06 (review walkthrough): "în clădiri" (was "înăuntru").
       ('Frosty nu intră niciodată în clădiri sau în vehicule.', 'frosty'),
       // ChatGPT + Gemini review, 2026-12-06.
-      ('Singurul prieten din aceeași zonă cu lucrul pierdut l-a găsit.', 'thing'),
+      ('Singurul personaj din aceeași zonă cu lucrul pierdut l-a găsit.', 'thing'),
       // The English "Each case may add its own rule, shown under the grid."
       // (owner, 2026-12-08). Agent draft (TODO 142).
       ('Fiecare caz poate avea și o regulă a lui, scrisă sub grilă.', 'friend'),
@@ -138,7 +141,7 @@ mixin RoUi on WordingBase, RoNames, RoCommon {
   /// "în ea" for a feminine noun ("mașină"), "în el" for the others.
   @override
   String objectUse(ObjectUse use, Mode mode, String object) {
-    final who = mode == Mode.christmas ? 'Prietenii' : 'Oamenii';
+    final who = mode == Mode.christmas ? 'Personajele' : 'Oamenii';
     final it = roObjects[object]?.it ?? 'el';
     // "pe ea" on a sledge ([roOnVehicles]; owner, 2026-12-07, problem 119).
     final inIt = roOnVehicles.contains(object) ? 'pe' : 'în';
@@ -176,10 +179,11 @@ mixin RoUi on WordingBase, RoNames, RoCommon {
       'Pisicile pot sta și pe mese, rafturi și altă mobilă.';
 
   /// "5 persoane" for the detective ("personaje" until the owner, 2026-12-06
-  /// (review walkthrough), after Gemini); "4 pisici" and "4 prieteni" in the
-  /// other stories (owner, 2026-12-01). [people] counts the silent piece
-  /// too, which is a mouse or a thing among the cats and a thing at
-  /// Christmas: no cat and no friend, so those two say one fewer.
+  /// (review walkthrough), after Gemini); "4 pisici" and "4 personaje" in
+  /// the other stories (owner, 2026-12-01; "prieteni" until the owner,
+  /// 2026-12-08). [people] counts the silent piece too, which is a mouse
+  /// or a thing among the cats and a thing at Christmas: no cat and no
+  /// character, so those two say one fewer.
   @override
   String packLine(String place, String size, int people, Mode mode) =>
       '${name(NameKind.place, place)}  ·  $size  ·  '
@@ -187,7 +191,7 @@ mixin RoUi on WordingBase, RoNames, RoCommon {
         Mode.detective =>
           counted(people - 1, 'persoană', 'persoane', bold: false),
         Mode.cat => counted(people - 1, 'pisică', 'pisici', bold: false),
-        Mode.christmas => counted(people - 1, 'prieten', 'prieteni', bold: false),
+        Mode.christmas => counted(people - 1, 'personaj', 'personaje', bold: false),
       }}';
 
   @override

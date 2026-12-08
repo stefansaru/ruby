@@ -103,7 +103,8 @@ mixin PtUi on WordingBase, PtNames, PtCommon, PtStatements, PtStory, PtHints {
       // "achou" in Brazil, "encontrou" in Portugal. Agent draft, TODO 142.
       // "na área do rubi", English's "its area": "dele" could be the
       // finder's (ChatGPT review, 2026-12-07).
-      ('Quem $achou o rubi era a única pessoa na área do rubi.', 'thing'),
+      // Owner, 2026-12-08: one pattern in every mode (ChatGPT's wording).
+      ('A única pessoa na mesma área que o rubi foi quem o $achou.', 'thing'),
     ],
     Mode.cat => <(String, String)>[
       // owner, 2026-12-06 (review walkthrough): never two, as a grid may have an empty column.
@@ -114,20 +115,26 @@ mixin PtUi on WordingBase, PtNames, PtCommon, PtStatements, PtStory, PtHints {
       // Brazilian "o encontrou" (Portugal) (ChatGPT + Gemini review,
       // 2026-12-06).
       (
-        'O gato sozinho ${emUm(const ('área', 'f'))} área com o '
+        'O único gato na mesma área que o '
             '${name(NameKind.find, 'mouse')} foi quem o $achou.',
         'mouse',
       ),
     ],
     Mode.christmas => <(String, String)>[
       // owner, 2026-12-06 (review walkthrough): never two, as a grid may have an empty column.
-      ('Nunca dois amigos na mesma linha ou na mesma coluna.', 'friend'),
+      // "personagens" (owner, 2026-12-08: characters; "amigos" until
+      // then), feminine in Portugal ([personagemFem]).
+      (
+        'Nunca ${personagemFem ? 'duas' : 'dois'} personagens na mesma '
+            'linha ou na mesma coluna.',
+        'friend',
+      ),
       ('As renas não entram em casas, lojas, salões nem veículos.', 'reindeer'),
       (frostyRule, 'frosty'),
       // As the cats' line (ChatGPT + Gemini review, 2026-12-06).
       (
-        'O amigo sozinho ${emUm(const ('área', 'f'))} área com a coisa '
-            'perdida foi quem a $achou.',
+        '${personagemFem ? 'A única personagem' : 'O único personagem'} '
+            'na mesma área que a coisa perdida foi quem a $achou.',
         'thing',
       ),
       // The English "Each case may add its own rule, shown under the grid."
@@ -150,7 +157,9 @@ mixin PtUi on WordingBase, PtNames, PtCommon, PtStatements, PtStory, PtHints {
   /// variants.
   @override
   String objectUse(ObjectUse use, Mode mode, String object) {
-    final who = mode == Mode.christmas ? 'Os amigos' : 'As pessoas';
+    final who = mode == Mode.christmas
+        ? (personagemFem ? 'As personagens' : 'Os personagens')
+        : 'As pessoas';
     return switch (use) {
       ObjectUse.inside1 => '$who podem estar dentro.',
       // "na parte da frente", inside: "à frente" read as in front of it,
@@ -182,13 +191,14 @@ mixin PtUi on WordingBase, PtNames, PtCommon, PtStatements, PtStory, PtHints {
   @override
   String packLine(String place, String size, int people, Mode mode) {
     // Who the list counts follows the story: "gatos" with the cats,
-    // "amigos" at Christmas. [people] counts the silent piece too, which
-    // is no cat and no friend: those two say one fewer.
+    // "personagens" at Christmas (owner, 2026-12-08; "amigos" until
+    // then). [people] counts the silent piece too, which is no cat and no
+    // character: those two say one fewer.
     final n = people - 1;
     final who = switch (mode) {
       Mode.detective => n == 1 ? 'pessoa' : 'pessoas',
       Mode.cat => n == 1 ? 'gato' : 'gatos',
-      Mode.christmas => n == 1 ? 'amigo' : 'amigos',
+      Mode.christmas => n == 1 ? 'personagem' : 'personagens',
     };
     return '${name(NameKind.place, place)}  ·  $size  ·  $n $who';
   }
@@ -478,12 +488,14 @@ mixin PtUi on WordingBase, PtNames, PtCommon, PtStatements, PtStory, PtHints {
   ///   and the words that follow the gender: `o`, `e` (an ending), `pron`,
   ///   `um`, `esse`, `proximo`, `unico`, `outro`, `seu`, `ele`, `dele`;
   /// - for a person also `co`, `cunico`, `cone`: "a **única** pessoa",
-  ///   "o **único** gato", "a **única** gata", "a **única** amiga" as
+  ///   "o **único** gato", "a **única** gata", "o **único** personagem"
+  ///   ("a **única** personagem" in Portugal) as
   ///   `{B:co} **{B:cunico}** {B:cone}`: the word of the story, agreed with
   ///   the person (tutorial audit, 2026-12-03: "a Bella era o único gato"
   ///   was wrong);
   /// - for `{one}`: the same gender words ("{one:um} {one}" is "uma
-  ///   pessoa", "um gato" or "um amigo");
+  ///   pessoa", "um gato" or "um personagem", "uma personagem" in
+  ///   Portugal);
   /// - for `{ones}`: `os`, `alguns`; for `{Ones}`: `os` ("As"), `alguns`
   ///   ("Algumas");
   /// - `{man}`, `{men}`, `{Men}`, `{women}`: whom a statement counts by
@@ -497,8 +509,10 @@ mixin PtUi on WordingBase, PtNames, PtCommon, PtStatements, PtStory, PtHints {
     final find = findOf(c, mode);
     final christmas = c.lost != null;
     final cats = mode == Mode.cat && !christmas;
-    // "gato" and "amigo" are masculine, "pessoa" feminine.
-    final masc = cats || christmas;
+    // "gato" is masculine, "pessoa" feminine, "personagem" masculine in
+    // Brazil and feminine in Portugal ([personagemFem]; owner, 2026-12-08:
+    // characters, "amigo" until then).
+    final masc = cats || (christmas && !personagemFem);
     switch (key) {
       case 'sq':
         return lessonSquareWord(c, form);
@@ -524,21 +538,21 @@ mixin PtUi on WordingBase, PtNames, PtCommon, PtStatements, PtStory, PtHints {
       case 'one':
         switch (form) {
           case null:
-            return christmas ? 'amigo' : (cats ? 'gato' : 'pessoa');
+            return christmas ? 'personagem' : (cats ? 'gato' : 'pessoa');
         }
         final g = _gendered[form];
         return g == null ? null : (masc ? g.$1 : g.$2);
       case 'ones':
         switch (form) {
           case null:
-            return christmas ? 'amigos' : (cats ? 'gatos' : 'pessoas');
+            return christmas ? 'personagens' : (cats ? 'gatos' : 'pessoas');
         }
         final g = _genderedPlural[form];
         return g == null ? null : (masc ? g.$1 : g.$2);
       case 'Ones':
         switch (form) {
           case null:
-            return christmas ? 'Amigos' : (cats ? 'Gatos' : 'Pessoas');
+            return christmas ? 'Personagens' : (cats ? 'Gatos' : 'Pessoas');
           case 'os':
             return masc ? 'Os' : 'As';
           case 'alguns':
@@ -563,15 +577,16 @@ mixin PtUi on WordingBase, PtNames, PtCommon, PtStatements, PtStory, PtHints {
     if (person == null) return null;
     final male = person.gender == Gender.male;
     // "a única pessoa" whoever she or he is; "o único gato", "a única
-    // gata", "o único amigo", "a única amiga" by the person.
-    final fem = !masc || !male;
+    // gata" by the person; "o único personagem" (Brazil), "a única
+    // personagem" (Portugal) whoever it is.
+    final fem = christmas ? personagemFem : (!masc || !male);
     switch (form) {
       case 'co':
         return fem ? 'a' : 'o';
       case 'cunico':
         return fem ? 'única' : 'único';
       case 'cone':
-        if (christmas) return male ? 'amigo' : 'amiga';
+        if (christmas) return 'personagem';
         return cats ? (male ? 'gato' : 'gata') : 'pessoa';
     }
     return _piece(

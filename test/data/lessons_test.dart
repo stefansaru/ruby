@@ -260,24 +260,27 @@ void main() {
   test('the words of a step follow the story', () {
     final lesson = lessons.first;
     final c = lessonCase(lesson, Mode.detective);
-    const raw = '{TheV} and {V}: {A} is {culprit}, one {one} of the {ones}.';
+    const raw = '{TheV} and {V}: {A} is {culprit}, one of the {ones}: a {one}.';
+    // "one of the {ones}" (owner, 2026-12-08; "one {one} of the {ones}",
+    // "one character of the characters", until then).
     expect(
       lessonText(raw, c),
       // "the thief" until 2026-12-07 (owner, problems 109 and 110).
-      'The ruby and the ruby: Anna is the one who found the ruby, one person '
-      'of the people.',
+      'The ruby and the ruby: Anna is the one who found the ruby, one of the '
+      'people: a person.',
     );
     expect(
       lessonText(raw, c, Mode.cat),
-      'The mouse and the mouse: Anna is the cat that found the mouse, one cat '
-      'of the cats.',
+      'The mouse and the mouse: Anna is the cat that found the mouse, one of the '
+      'cats: a cat.',
     );
     final x = lessonCase(lesson, Mode.christmas);
     expect(
       lessonText(raw, x, Mode.christmas),
-      // Friends at Christmas (owner, 2026-12-01; until then "person").
+      // Characters at Christmas (owner, 2026-12-08; friends from 2026-12-01,
+      // "person" before).
       'The present and the present: Santa is the one who found the '
-      'present, one friend of the friends.',
+      'present, one of the characters: a character.',
     );
     for (final l in lessons) {
       for (final mode in Mode.values) {

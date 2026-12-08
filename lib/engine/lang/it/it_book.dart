@@ -85,6 +85,11 @@ mixin ItBook on WordingBase, ItNames {
     BookLine.promoFormats => 'PDF in A4 e PDF in US Letter',
     BookLine.promoHowTo => 'Come si gioca e un glossario illustrato',
     BookLine.promoAtBack => 'Tutte le soluzioni in fondo',
+    // Owner, 2026-12-08: the HTML books' page range and the links
+    // between a spread's cards and its grids.
+    BookLine.pagesRange => 'pagine {from}–{to}',
+    BookLine.gridsLink => 'Griglie',
+    BookLine.statementsLink => 'Dichiarazioni',
   };
 
   @override
@@ -115,7 +120,7 @@ mixin ItBook on WordingBase, ItNames {
       Mode.christmas =>
         'Alcune dichiarazioni ti aiutano a restringere la ricerca di ciò '
             'che è stato perso. Puoi usarle prima di aver posizionato tutti '
-            'gli amici.',
+            'i personaggi.',
     },
     BookModeLine.step1 => switch (mode) {
       Mode.detective =>
@@ -127,7 +132,7 @@ mixin ItBook on WordingBase, ItNames {
             'Sono tutte vere, a meno che il caso non dica che ce n’è una sola '
             'falsa.',
       Mode.christmas =>
-        '**Leggi.** La carta di ogni amico riporta le sue dichiarazioni. '
+        '**Leggi.** La carta di ogni personaggio riporta le sue dichiarazioni. '
             'Sono tutte vere, a meno che il caso non dica che ce n’è una sola '
             'falsa.',
     },
@@ -144,8 +149,8 @@ mixin ItBook on WordingBase, ItNames {
             'bloccano la casella in cui si trovano. I gatti non entrano in '
             'acqua.',
       Mode.christmas =>
-        '**Posiziona.** Metti ogni amico in una casella. **Mai due** '
-            'amici nella stessa riga o colonna. Guarda gli elenchi degli '
+        '**Posiziona.** Metti ogni personaggio in una casella. **Mai due** '
+            'personaggi nella stessa riga o colonna. Guarda gli elenchi degli '
             'oggetti del caso: su alcuni oggetti si può stare; altri bloccano '
             'la casella in cui si trovano.',
     },
@@ -165,9 +170,10 @@ mixin ItBook on WordingBase, ItNames {
             '**trovato**.',
       Mode.christmas =>
         '**Trova.** Ciò che è stato **perso** non ha una carta propria. '
-            'Dopo aver posizionato tutti gli amici, ti restano una riga e una '
-            'colonna senza amici. Ciò che è stato perso si trova nella '
-            'casella in cui si incrociano. In quella zona c’è un solo amico: '
+            'Dopo aver posizionato tutti i personaggi, ti restano una riga e '
+            'una colonna senza personaggi. Ciò che è stato perso si trova '
+            'nella casella in cui si incrociano. In quella zona c’è un solo '
+            'personaggio: '
             'è lui che l’ha **trovato**.',
     },
     BookModeLine.example => switch (mode) {
@@ -191,7 +197,7 @@ mixin ItBook on WordingBase, ItNames {
     BookModeLine.onePerLine => switch (mode) {
       Mode.detective => 'Al massimo una persona per riga e per colonna.',
       Mode.cat => 'Al massimo un gatto per riga e per colonna.',
-      Mode.christmas => 'Al massimo un amico per riga e per colonna.',
+      Mode.christmas => 'Al massimo un personaggio per riga e per colonna.',
     },
   };
 
@@ -266,7 +272,7 @@ mixin ItBook on WordingBase, ItNames {
             "griglia: le colonne da sinistra, le righe dall'alto. Per "
             'indicare una casella servono entrambi i numeri: **colonna 3, '
             "riga 2**. In ogni riga e in ogni colonna c'è al massimo un "
-            'amico.',
+            'personaggio.',
     },
     'others' => switch (mode) {
       Mode.detective =>
@@ -283,8 +289,8 @@ mixin ItBook on WordingBase, ItNames {
             'più né di meno.',
       Mode.christmas =>
         'Non contare chi parla. Se la dichiarazione dice di contare anche '
-            'la stella, contala insieme agli altri amici della zona. Se '
-            'nomina un gruppo, come gli amici con il cappello, conta solo '
+            'la stella, contala insieme agli altri personaggi della zona. Se '
+            'nomina un gruppo, come i personaggi con il cappello, conta solo '
             'quel gruppo. **Esattamente 1 altro** vuol dire uno oltre a chi '
             'parla, né di più né di meno.',
     },
@@ -298,7 +304,7 @@ mixin ItBook on WordingBase, ItNames {
             'la dichiarazione dice anche che il topo non corrisponde alla '
             'descrizione, tienine conto.',
       Mode.christmas =>
-        'Chi parla è l’unico amico che corrisponde alla descrizione. Se '
+        'Chi parla è l’unico personaggio che corrisponde alla descrizione. Se '
             'la dichiarazione dice anche che ciò che è stato perso non '
             'corrisponde alla descrizione, tienine conto.',
     },

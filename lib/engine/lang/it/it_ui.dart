@@ -63,7 +63,8 @@ mixin ItUi on WordingBase, ItNames, ItCommon {
       ('Nessuno può stare su un mobile che occupa tutta la casella.', 'person'),
       // Owner, 2026-12-07 (problems 109 and 110): found, never taken.
       (
-        "Chi ha trovato il rubino era l'unica persona nella zona del rubino.",
+        // Owner, 2026-12-08: one pattern in every mode (ChatGPT's wording).
+        "L'unica persona nella stessa zona del rubino l'ha trovato.",
         'thing',
       ),
     ],
@@ -74,17 +75,17 @@ mixin ItUi on WordingBase, ItNames, ItCommon {
       (
         // Owner, 2026-12-08 (the Italian walkthrough, Q2): the shape of the
         // Christmas line.
-        "Il gatto che era da solo con il topo nella stessa zona l'ha trovato.",
+        "L'unico gatto nella stessa zona del topo l'ha trovato.",
         'mouse',
       ),
     ],
     Mode.christmas => <(String, String)>[
-      ('Mai due amici nella stessa riga o colonna.', 'friend'),
+      ('Mai due personaggi nella stessa riga o colonna.', 'friend'),
       ('Le renne non entrano in case, negozi, sale o veicoli.', 'reindeer'),
       ('Frosty non entra mai in un edificio né in un veicolo.', 'frosty'),
       (
         // ChatGPT's alternative (2026-12-08, the Italian walkthrough, IT7).
-        "L'amico che era da solo con l'oggetto perso nella stessa zona l'ha "
+        "L'unico personaggio nella stessa zona dell'oggetto perso l'ha "
             'trovato.',
         'thing',
       ),
@@ -100,7 +101,8 @@ mixin ItUi on WordingBase, ItNames, ItCommon {
   /// The lines of an object's card in one story (GEN-078).
   @override
   String objectUse(ObjectUse use, Mode mode, String object) {
-    final who = mode == Mode.christmas ? 'Gli amici' : 'Le persone';
+    // Owner, 2026-12-08: characters ("Gli amici" until then).
+    final who = mode == Mode.christmas ? 'I personaggi' : 'Le persone';
     return switch (use) {
       // Where one can be, not how one gets there, and "inside" said as the
       // English says it (ChatGPT review, 2026-12-07, second round).
@@ -108,19 +110,20 @@ mixin ItUi on WordingBase, ItNames, ItCommon {
       ObjectUse.inside2 => '$who possono starci dentro, davanti o dietro.',
       ObjectUse.inside3 =>
         '$who possono starci dentro, davanti, in mezzo o dietro.',
-      ObjectUse.tractorSeat =>
-        '$who possono stare solo sul sedile posteriore.',
+      ObjectUse.tractorSeat => '$who possono stare solo sul sedile posteriore.',
       ObjectUse.getIn => '$who possono starci dentro.',
       ObjectUse.standOn => '$who possono starci sopra.',
       ObjectUse.nobody => 'Nessuno può stare qui.',
       // A kind a cat is in says so (the English "Cats can be in it.",
       // owner, 2026-12-08; [itInKinds]).
-      ObjectUse.catsOnTop => itInKinds.contains(object)
-          ? 'I gatti possono starci dentro.'
-          : 'I gatti possono sedersi sopra.',
-      ObjectUse.catsOn => itInKinds.contains(object)
-          ? 'I gatti possono starci dentro.'
-          : 'I gatti possono starci sopra.',
+      ObjectUse.catsOnTop =>
+        itInKinds.contains(object)
+            ? 'I gatti possono starci dentro.'
+            : 'I gatti possono sedersi sopra.',
+      ObjectUse.catsOn =>
+        itInKinds.contains(object)
+            ? 'I gatti possono starci dentro.'
+            : 'I gatti possono starci sopra.',
       ObjectUse.noCat => 'Nessun gatto può stare qui.',
       ObjectUse.reindeerFrosty => 'Le renne e Frosty non possono stare qui.',
     };
@@ -134,12 +137,12 @@ mixin ItUi on WordingBase, ItNames, ItCommon {
   @override
   String packLine(String place, String size, int people, Mode mode) {
     // [people] counts the silent piece too, and it is neither a cat nor
-    // a friend: those lists say one fewer.
+    // a character: those lists say one fewer.
     final n = people - 1;
     final who = switch (mode) {
       Mode.detective => n == 1 ? 'persona' : 'persone',
       Mode.cat => n == 1 ? 'gatto' : 'gatti',
-      Mode.christmas => n == 1 ? 'amico' : 'amici',
+      Mode.christmas => n == 1 ? 'personaggio' : 'personaggi',
     };
     return '${name(NameKind.place, place)}  ·  $size  ·  $n $who';
   }
@@ -450,7 +453,8 @@ mixin ItUi on WordingBase, ItNames, ItCommon {
     final (one, ones, fem) = switch (cast) {
       ItCast.people => ('persona', 'persone', true),
       ItCast.cats => ('gatto', 'gatti', false),
-      ItCast.christmas => ('amico', 'amici', false),
+      // Owner, 2026-12-08: characters ("amico", "amici" until then).
+      ItCast.christmas => ('personaggio', 'personaggi', false),
     };
     switch (key) {
       case 'V':

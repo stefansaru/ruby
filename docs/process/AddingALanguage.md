@@ -50,11 +50,11 @@ in every language. If you write a new language, write these from the start:
   `objectBlocks(object, {squares, most})`, `objectCovers(object, squares, {most, sit})` (the object's
   English key, for "il/elle" or a plural-only noun); `rules(c, mode)` (with the cats and
   at Christmas the rule against touching names nobody: it binds the mouse and the lost
-  thing too); `packLine(place, size, people, mode)` (cats and friends are one fewer than
+  thing too); `packLine(place, size, people, mode)` (cats and characters are one fewer than
   `people`: the silent piece is neither).
 - **A lesson's `teaches` line is filled like a step**: it may use placeholders.
 - **Who is counted, per story (owner, 2026-12-01).** Detective: person, man, woman.
-  Cats: cat, male, female. Christmas: friend, boy, girl. With the cats and the mouse in
+  Cats: cat, male, female. Christmas: character, boy, girl. With the cats and the mouse in
   the silent place, wherever anyone is counted, the mouse is counted and is no cat: since
   2026-12-03 it is named, "Counting the mouse, ..." (the section above); until then no
   noun or a neutral one ("animal", "zwierzak"). New placeholders `{man}`, `{men}`,
@@ -188,7 +188,7 @@ square, row, column, grid, area, object; in (an area), on (an object), beside, i
 of, on exactly N sides, edge, corner (of the grid, of an area), in the row / in the
 column, see; above, below, left, right; exactly, diagonal, step; same area, alone,
 alone with, other(s), the only one, everyone except, more; statement, hint, case, rule;
-the one who found it, what was lost or hidden (never a theft word: GEN-060); person/people, man, woman; cat(s), male, female; friend(s), boy,
+the one who found it, what was lost or hidden (never a theft word: GEN-060); person/people, man, woman; cat(s), male, female; character(s), boy,
 girl.
 
 ### 1. Names (`xx_names.dart`)

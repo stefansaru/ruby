@@ -357,7 +357,7 @@ void main() {
       ('Never two cats in one row or one column.', 'cat'),
       ('Cats can also sit on tables, shelves and other furniture.', 'cat'),
       ("Cats don't go in the water.", 'cat'),
-      ('The cat alone in an area with the mouse found it.', 'mouse'),
+      ('The only cat in the same area as the mouse found it.', 'mouse'),
     ]);
     const about = <String>{
       'person', 'cat', 'mouse', 'reindeer', 'frosty', 'friend', 'thing', //

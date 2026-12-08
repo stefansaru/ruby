@@ -18,8 +18,9 @@
 ///   ... ne ... pas" reads as "not all", which is another meaning.
 /// - Cats are "chats", "matous" and "chattes" (owner, 2026-12-03; until
 ///   then "mâles" and "femelles"), and the Christmas cast
-///   "amis", "garçons" and "filles", never "personnes", "hommes" and
-///   "femmes" (owner, 2026-12-01, for every language). The mouse is said
+///   "personnages", "garçons" and "filles", never "personnes", "hommes"
+///   and "femmes" (owner, 2026-12-01, for every language; owner,
+///   2026-12-08: characters, "amis" until then). The mouse is said
 ///   as a thing, like the ruby: "En comptant la souris, ..." (owner,
 ///   2026-12-03; until then those counted were "animaux").
 /// - [FrStatements.phrase] with `now` says a fact of "cette case", in the
@@ -322,15 +323,16 @@ mixin FrStatements on WordingBase, FrCommon {
   //
   // Owner, 2026-12-01: people are "personnes", "hommes" and "femmes"; the
   // cats "chats", "matous" and "chattes" (owner, 2026-12-03: softer than
-  // "mâles" and "femelles"); the Christmas cast "amis",
-  // "garçons" and "filles". The mouse (or the kitten) in the silent place
-  // is counted by its own clause, "En comptant la souris, ...", like the
-  // ruby (owner, 2026-12-03, "Cat cards say it"; until then those counted
-  // with a mouse were "animaux").
+  // "mâles" and "femelles"); the Christmas cast "personnages" (owner,
+  // 2026-12-08: characters; "amis" until then), "garçons" and "filles".
+  // The mouse (or the kitten) in the silent place is counted by its own
+  // clause, "En comptant la souris, ...", like the ruby (owner,
+  // 2026-12-03, "Cat cards say it"; until then those counted with a mouse
+  // were "animaux").
 
   /// Who those counted are, in the story: (singular, plural, feminine).
   (String, String, bool) folk(CaseDef c, Mode mode, Find find) {
-    if (c.lost != null) return ('ami', 'amis', false);
+    if (c.lost != null) return ('personnage', 'personnages', false);
     if (cats(c, mode)) return ('chat', 'chats', false);
     return ('personne', 'personnes', true);
   }
@@ -568,13 +570,16 @@ mixin FrStatements on WordingBase, FrCommon {
         final apart = sel.gender != null && (sel.gender == Gender.male) != male;
         final with_ = apart ? term('others', 'avec') : 'avec';
         String other(String word) => apart ? '' : '${term('others', word)} ';
+        // The area first (owner, 2026-12-08, ChatGPT): "... qui portaient
+        // une écharpe dans sa zone" read as where the scarf was worn.
+        final lower = he.toLowerCase();
         if (count == 0) {
-          return "$he n'était $with_ **${fem ? 'aucune' : 'aucun'}** "
-              '${other('autre')}$noun dans sa ${term('area', 'zone')}.';
+          return "Dans sa ${term('area', 'zone')}, $lower n'était $with_ "
+              "**${fem ? 'aucune' : 'aucun'}** ${other('autre')}$noun.";
         }
-        return '$he était $with_ exactement **$count** '
-            '${other(count == 1 ? 'autre' : 'autres')}$noun '
-            'dans sa ${term('area', 'zone')}.';
+        return "Dans sa ${term('area', 'zone')}, $lower était $with_ "
+            'exactement **$count** '
+            '${other(count == 1 ? 'autre' : 'autres')}$noun.';
       case OnlyOne(:final CellTest test):
         final only =
             '$he était **${term('only', male ? 'le seul' : 'la seule')}** à '

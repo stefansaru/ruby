@@ -93,10 +93,10 @@ mixin EnStory on WordingBase, EnCommon {
         'The one cat in the same area **found** it.',
       ),
       Mode.christmas => (
-        'friend',
-        'friends',
+        'character',
+        'characters',
         'What is **lost**',
-        'The one friend in the same area **found** it.',
+        'The one character in the same area **found** it.',
       ),
     };
     final read =

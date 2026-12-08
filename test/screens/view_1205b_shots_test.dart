@@ -1,9 +1,9 @@
 // Pictures of the view round of 2026-12-05 evening (output/round_1205b/
 // spec.md, sections P, M and V4): a Cats case with the mouse waiting on its
 // card, no edge round it (APP-UX-014, problem 90); a Detective case with
-// Cora's and Ben's cards centred (APP-UX-029, problems 91 and 94); each
-// mode's rules card from the menu in English and Romanian (APP-UX-028,
-// problem 87); the card of an object in each mode (V4). Written only when
+// Cora's and Ben's cards centred (APP-UX-029, problems 91 and 94); the
+// card of an object in each mode (V4); until 2026-12-08 also each mode's
+// rules card from the menu (APP-UX-028, problem 87). Written only when
 // RUBY_SHOTS names a folder:
 //
 //   RUBY_SHOTS=output/round_1205b/view flutter test test/screens/view_1205b_shots_test.dart
@@ -22,7 +22,6 @@ import 'package:ruby/engine/model.dart';
 import 'package:ruby/engine/story.dart';
 import 'package:ruby/main.dart';
 import 'package:ruby/screens/case_screen.dart';
-import 'package:ruby/screens/rules_card.dart';
 import 'package:ruby/services/progress.dart';
 import 'package:ruby/services/store.dart';
 import 'package:ruby/widgets/art.dart';
@@ -131,30 +130,8 @@ void main() {
       await save('${language.code}_detective_cora_ben');
     }
 
-    // Each rules card, English and Romanian.
-    for (final language in <Language>[Language.enGb, Language.ro]) {
-      speak(language);
-      Progress.language.value = language;
-      for (final mode in Mode.values) {
-        Progress.setMode(mode);
-        await show(
-          Builder(
-            builder: (context) => Scaffold(
-              body: Center(
-                child: TextButton(
-                  onPressed: () => showRules(context, mode),
-                  child: const Text('open'),
-                ),
-              ),
-            ),
-          ),
-          language,
-        );
-        await tester.tap(find.text('open'));
-        await tester.pumpAndSettle();
-        await save('${language.code}_rules_${mode.name}');
-      }
-    }
+    // The rules cards of the menu are gone since 2026-12-08 (the rules
+    // stand on the doors of the main page; test/screens/home_rules_test).
 
     // The card of an object opened from a case, in each mode: a car in
     // Detective and at Christmas, a table (a furniture top) in Cats, the

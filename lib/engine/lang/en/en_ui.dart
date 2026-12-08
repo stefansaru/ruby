@@ -62,22 +62,24 @@ mixin EnUi on WordingBase, EnCommon {
       ('Nobody stands on furniture that fills a square.', 'person'),
       // Owner, 2026-12-07 (problems 109 and 110); "The thief was the only
       // person in an area with the ruby." until then.
-      (
-        'The one who found the ruby was the only person in its area.',
-        'thing',
-      ),
+      // Owner, 2026-12-08: one pattern in every mode, "The only ... in the
+      // same area as ... found it." (ChatGPT's wording, owner's ruling).
+      ('The only person in the same area as the ruby found it.', 'thing'),
     ],
     Mode.cat => <(String, String)>[
       ('Never two cats in one row or one column.', 'cat'),
       (catsClimbRule(), 'cat'),
       (catsWaterRule, 'cat'),
-      ('The cat alone in an area with the mouse found it.', 'mouse'),
+      ('The only cat in the same area as the mouse found it.', 'mouse'),
     ],
     Mode.christmas => <(String, String)>[
-      ('Never two friends in one row or one column.', 'friend'),
+      ('Never two characters in one row or one column.', 'friend'),
       ('Reindeer stay out of houses, shops, halls and vehicles.', 'reindeer'),
       ('Frosty never goes indoors or into vehicles.', 'frosty'),
-      ('The friend alone in an area with the lost thing found it.', 'thing'),
+      (
+        'The only character in the same area as the lost thing found it.',
+        'thing',
+      ),
       // Owner, 2026-12-08: a case's own rule (who is kept out of which
       // area, GEN-071) is told under its grid, not here.
       ('Each case may add its own rule, shown under the grid.', 'friend'),
@@ -90,7 +92,7 @@ mixin EnUi on WordingBase, EnCommon {
   /// owner's copy did not name.
   @override
   String objectUse(ObjectUse use, Mode mode, String object) {
-    final who = mode == Mode.christmas ? 'Friends' : 'People';
+    final who = mode == Mode.christmas ? 'Characters' : 'People';
     return switch (use) {
       ObjectUse.inside1 => '$who can be inside it.',
       ObjectUse.inside2 => '$who can be inside it, in the front or the back.',
@@ -109,7 +111,9 @@ mixin EnUi on WordingBase, EnCommon {
             ? 'Cats can be in it.'
             : 'Cats can sit on top of it.',
       ObjectUse.catsOn =>
-        enInKinds.contains(object) ? 'Cats can be in it.' : 'Cats can sit on it.',
+        enInKinds.contains(object)
+            ? 'Cats can be in it.'
+            : 'Cats can sit on it.',
       ObjectUse.noCat => 'No cat can be here.',
       ObjectUse.reindeerFrosty => "Reindeer and Frosty can't be here.",
     };
@@ -123,11 +127,12 @@ mixin EnUi on WordingBase, EnCommon {
   @override
   String packLine(String place, String size, int people, Mode mode) {
     // The silent piece is on the grid and in [people]; it is no cat, no
-    // friend, and not one of the people who speak (2026-12-02).
+    // character, and not one of the people who speak (2026-12-02).
     final who = switch (mode) {
       Mode.detective => '${people - 1} ${people == 2 ? 'person' : 'people'}',
       Mode.cat => '${people - 1} ${people == 2 ? 'cat' : 'cats'}',
-      Mode.christmas => '${people - 1} ${people == 2 ? 'friend' : 'friends'}',
+      Mode.christmas =>
+        '${people - 1} ${people == 2 ? 'character' : 'characters'}',
     };
     return '${name(NameKind.place, place)}  ·  $size  ·  $who';
   }

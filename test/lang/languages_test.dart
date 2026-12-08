@@ -150,7 +150,12 @@ void main() {
           } on Object catch (e) {
             fail('$where: $e');
           }
-          expect(fault(line), isNull, reason: '$where: "$line"');
+          // The books' page range keeps the renderer's "{from}" and "{to}"
+          // (owner, 2026-12-08; test/lang/book_words_test.dart checks both).
+          final printed = s.kind == 'bookLine pagesRange'
+              ? line.replaceAll('{from}', '').replaceAll('{to}', '')
+              : line;
+          expect(fault(printed), isNull, reason: '$where: "$line"');
           final clue = s.clue;
           if (clue == null) {
             // A card or a hint links only words of the glossary ("its

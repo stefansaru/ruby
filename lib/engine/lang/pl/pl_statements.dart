@@ -24,7 +24,9 @@
 ///   character) is neither a man, a woman nor a person, and takes the
 ///   number without the virile forms "przyjaciel" would need. Accepted by
 ///   the owner's ruling of 2026-12-01 ("Accept"); a native reviewer may
-///   still say otherwise (TODO 142).
+///   still say otherwise (TODO 142). Since the ruling of 2026-12-08
+///   ("character(s)" at Christmas in every language) "postać" is that
+///   ruling's own word, unchanged.
 library;
 
 import '../../clue.dart';

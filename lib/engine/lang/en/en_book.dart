@@ -77,6 +77,11 @@ mixin EnBook on WordingBase, EnCommon, EnStory {
     BookLine.promoFormats => 'PDF in A4 and PDF in US Letter',
     BookLine.promoHowTo => 'How to play and a picture glossary',
     BookLine.promoAtBack => 'All solutions at the back',
+    // Owner, 2026-12-08: the HTML books' page range and the links
+    // between a spread's cards and its grids.
+    BookLine.pagesRange => 'pages {from}–{to}',
+    BookLine.gridsLink => 'Grids',
+    BookLine.statementsLink => 'Statements',
   };
 
   @override
@@ -104,7 +109,7 @@ mixin EnBook on WordingBase, EnCommon, EnStory {
             'hidden, can be. You can use them before every cat is placed.',
       Mode.christmas =>
         'Some statements help you narrow down where the lost thing can '
-            'be. You can use them before every friend is placed.',
+            'be. You can use them before every character is placed.',
     },
     BookModeLine.step1 => switch (mode) {
       Mode.detective =>
@@ -115,7 +120,7 @@ mixin EnBook on WordingBase, EnCommon, EnStory {
         "**Read.** Each cat's card lists its statements. All statements "
             'in the case are true unless the case says exactly one is false.',
       Mode.christmas =>
-        "**Read.** Each friend's card lists their statements. All "
+        "**Read.** Each character's card lists their statements. All "
             'statements in the case are true unless the case says exactly one '
             'is false.',
     },
@@ -130,7 +135,7 @@ mixin EnBook on WordingBase, EnCommon, EnStory {
             "on some objects, and others block their squares. Cats don't go "
             'in the water.',
       Mode.christmas =>
-        '**Place.** Put each friend on one square. **No two** friends can '
+        '**Place.** Put each character on one square. **No two** characters can '
             "share a row or a column. Check the case's object lists: some "
             'objects can be stood on, and others block their squares.',
     },
@@ -148,9 +153,9 @@ mixin EnBook on WordingBase, EnCommon, EnStory {
             '**found** it.',
       Mode.christmas =>
         '**Find.** What is **lost** has no card of its own. Once every '
-            'friend is placed, find the one row and the one column with no '
-            'friend in them. The lost thing is on the square where they '
-            'cross. Exactly one friend is in that area, and that friend '
+            'character is placed, find the one row and the one column with no '
+            'character in them. The lost thing is on the square where they '
+            'cross. Exactly one character is in that area, and that character '
             '**found** it.',
     },
     BookModeLine.example => switch (mode) {
@@ -167,13 +172,13 @@ mixin EnBook on WordingBase, EnCommon, EnStory {
       Mode.christmas =>
         'On this 3×3 grid, Juniper is in row 1 and column 2, and Tinsel '
             'is in row 3 and column 1. The star goes on the square where row '
-            "2 and column 3 cross. Tinsel is the only friend in the star's "
+            "2 and column 3 cross. Tinsel is the only character in the star's "
             'area, so Tinsel found it.',
     },
     BookModeLine.onePerLine => switch (mode) {
       Mode.detective => 'At most one person per row and column.',
       Mode.cat => 'At most one cat per row and column.',
-      Mode.christmas => 'At most one friend per row and column.',
+      Mode.christmas => 'At most one character per row and column.',
     },
   };
 
@@ -248,7 +253,7 @@ mixin EnBook on WordingBase, EnCommon, EnStory {
       Mode.christmas =>
         'Columns and rows carry **numbers**, written round the grid: '
             'columns from the left, rows from the top. A square is named by '
-            'both: **column 3, row 2**. At most one friend can be in each row '
+            'both: **column 3, row 2**. At most one character can be in each row '
             'and each column.',
     },
     'others' => switch (mode) {
@@ -266,8 +271,8 @@ mixin EnBook on WordingBase, EnCommon, EnStory {
             'less.',
       Mode.christmas =>
         "Don't count the speaker. Count the star along with the other "
-            'friends in the area only if the statement says to include it. If '
-            'the statement names a group, such as friends with hats, count '
+            'characters in the area only if the statement says to include it. If '
+            'the statement names a group, such as characters with hats, count '
             'only that group. **Exactly 1 other** means one other, no more '
             'and no less.',
     },
@@ -279,7 +284,7 @@ mixin EnBook on WordingBase, EnCommon, EnStory {
         'The speaker is the only cat who fits the statement. If it also '
             'says the mouse does not fit, use that too.',
       Mode.christmas =>
-        'The speaker is the only friend who fits the statement. If it '
+        'The speaker is the only character who fits the statement. If it '
             'also says what is lost does not fit, use that too.',
     },
     'general' => switch (mode) {
@@ -290,7 +295,7 @@ mixin EnBook on WordingBase, EnCommon, EnStory {
         "A statement above the cats' cards is always true. Read it to see "
             'who or what it includes.',
       Mode.christmas =>
-        "A statement above the friends' cards is always true. Read it to "
+        "A statement above the characters' cards is always true. Read it to "
             'see who or what it includes.',
     },
     _ => null,

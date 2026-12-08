@@ -48,6 +48,8 @@
 ///   person, people         pessoa, pessoas           pessoa, pessoas
 ///   cat(s)                 gato(s), gata             gato(s), gata
 ///   counted among cats     gato, gato macho, gata    gato, gato macho, gata
+///   character(s) (Xmas)    o personagem, os ...      a personagem, as ...
+///                          (owner, 2026-12-08; "amigo(s)" until then)
 ///   the Hall (an area)     Entrada                   Entrada
 ///   taken (a row)          ocupada                   ocupada
 ///   next to (no touching)  quadrado vizinho          quadrado vizinho

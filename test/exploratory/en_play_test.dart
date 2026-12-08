@@ -429,13 +429,7 @@ void main() {
           find.byKey(ValueKey<String>('language-${language.code}')),
         );
         await tester.pumpAndSettle();
-        await menu(words.rulesMenuLabel(mode));
-        await save('rules_card');
-        final rulesClose = find.byKey(const ValueKey<String>('rules-close'));
-        if (rulesClose.evaluate().isNotEmpty) {
-          await tester.tap(rulesClose);
-          await tester.pumpAndSettle();
-        }
+        // No rules card in the menu since 2026-12-08 (APP-UX-028).
         await menu(words.glossaryLabel);
         await save('glossary');
         final g = tester.state<ScrollableState>(find.byType(Scrollable).last);

@@ -264,12 +264,13 @@ mixin FrGlossary on WordingBase {
             .replaceAll('{ones}', switch (mode) {
               Mode.detective => 'personnes',
               Mode.cat => 'chats',
-              Mode.christmas => 'amis',
+              // owner, 2026-12-08: characters ("amis" until then).
+              Mode.christmas => 'personnages',
             })
             .replaceAll('{one}', switch (mode) {
               Mode.detective => 'une personne',
               Mode.cat => 'un chat',
-              Mode.christmas => 'un ami',
+              Mode.christmas => 'un personnage',
             })
             // The rule against touching binds the silent piece too: a mouse
             // is no cat and a ruby no person (2026-12-02).

@@ -385,7 +385,7 @@ of that language beside them (`output/translation/review_<code>.md`).
 | MT-26.3 | Read a hint | In a Hard case, the lamp; step through to the end, and "Last step". | Every step a whole sentence; the buttons are inside the card, whole words, not cut. |
 | MT-26.4 | The glossary | Menu, Glossary; scroll to the objects. | Objects in the order of that alphabet (an accented first letter among its plain one); each card's "it" agrees with the object. |
 | MT-26.5 | Lesson 1 | Tutorial tab, lesson 1, the walkthrough to its end. | The buttons whole and inside the card; the texts fit. |
-| MT-26.6 | The cats and Christmas | Switch to the cats, open a Hard case; then Christmas, a Hard case. | Cats are cats, males and females (no man, woman, person); with the mouse, "exactly 2" without calling them cats; at Christmas friends, boys and girls (Polish: "pan/pani", "postać", TODO 145). The list line counts cats or friends. |
+| MT-26.6 | The cats and Christmas | Switch to the cats, open a Hard case; then Christmas, a Hard case. | Cats are cats, males and females (no man, woman, person); with the mouse, "exactly 2" without calling them cats; at Christmas characters, boys and girls (Polish: "pan/pani", "postać", TODO 145). The list line counts cats or characters. |
 | MT-26.7 | A ship and a forest | A case on the ship and one in the forest with a "Cabin". | Each named as that place says it (a ship's cabin, a forest hut). |
 | MT-26.8 | A long title | The case with the longest title of the language (`output/shots/layer/<code>/34_case_longest_title.png` shows which). | The title on two lines, whole, the icons of the bar where they always are. |
 

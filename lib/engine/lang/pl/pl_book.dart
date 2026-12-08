@@ -86,6 +86,11 @@ mixin PlBook on WordingBase, PlNames, PlStory {
     BookLine.promoFormats => 'PDF w formatach A4 i US Letter',
     BookLine.promoHowTo => 'Zasady gry i obrazkowy słowniczek',
     BookLine.promoAtBack => 'Wszystkie rozwiązania na końcu',
+    // Owner, 2026-12-08: the HTML books' page range and the links
+    // between a spread's cards and its grids.
+    BookLine.pagesRange => 'strony {from}–{to}',
+    BookLine.gridsLink => 'Plansze',
+    BookLine.statementsLink => 'Wypowiedzi',
   };
 
   @override

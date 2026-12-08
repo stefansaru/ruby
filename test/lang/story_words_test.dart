@@ -1,5 +1,5 @@
 // The owner's ruling of 2026-12-01, in every language: the cats are counted
-// as cats, males and females, and the Christmas cast as friends, boys and
+// as cats, males and females, and the Christmas cast as characters (friends until 2026-12-08), boys and
 // girls; no story but the detective's calls anyone a man, a woman or a
 // person. And with the cats, where the hidden mouse may be among those
 // counted ("exactly 2 were in the Kitchen"), they are not called cats: a

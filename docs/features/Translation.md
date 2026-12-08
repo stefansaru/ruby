@@ -426,9 +426,11 @@ Code may time out.
 
 ## Who is counted, in each story (owner, 2026-12-01)
 
-The cats are counted as cat(s), male(s) and female(s), the Christmas cast as friend(s),
-boy(s) and girl(s), in every language, English included (the one English copy change of
-that evening, approved by the owner); the detective's story keeps person, man and woman.
+The cats are counted as cat(s), male(s) and female(s), the Christmas cast as
+character(s), boy(s) and girl(s), in every language, English included; the detective's
+story keeps person, man and woman. (Cats and Christmas words: the owner's ruling of
+2026-12-01, the one English copy change of that evening. "Character" since 2026-12-08,
+below; "friend" until then, docs/History.md.)
 With the cats, where the hidden mouse is counted among "anyone", a statement names it,
 as every other story names its thing (owner, 2026-12-03: "Cat cards say it"): "Counting
 the mouse, exactly 2 were in the Kitchen." The mouse and the kitten are "the mouse" and
@@ -445,6 +447,75 @@ at Christmas instead of boy/girl and friend: accepted by the owner's ruling of
 2026-12-01 ("Accept"; the translator's reasons are in `pl_statements.dart`: "chłopiec/
 dziewczynka" reads as children, and Santa and Mrs Claus are not); its cats are
 "samiec/samica". The per-mode words are in `docs/features/Modes.md`.
+
+### The Christmas cast are "characters" (owner, 2026-12-08)
+
+The owner, 2026-12-08: "instead of friends perhaps we could use 'caractere' / 'characters'
+for the christmas mode", and chose every language, in the game and in the books. *Why:*
+the owner's wording choice (no further reason was given); an elf, a snowman, a penguin
+and a reindeer are the cast of a story, which "character" names in every language. The
+words:
+
+| Language | One, many | Grammar that followed |
+|---|---|---|
+| English (UK, US) | character, characters | none |
+| Romanian | personaj, personaje | neuter ("singurul personaj", "două personaje"); not "caractere", which in Romanian means letters or a person's traits |
+| French | personnage, personnages | masculine always ("le seul personnage", "aucun autre personnage") |
+| German | Figur, Figuren | feminine always; the Freund/Freundin pair became one noun ("die einzige Figur", "keine andere Figur") |
+| Italian | personaggio, personaggi | masculine always ("l'unico personaggio") |
+| Spanish | personaje, personajes | masculine always ("el único personaje", "ningún otro personaje") |
+| Portuguese (Brazil) | personagem, personagens | masculine ("o único personagem"), the usual Brazilian gender |
+| Portuguese (Portugal) | personagem, personagens | feminine ("a única personagem"), the European gender |
+| Polish | postać, postacie | unchanged: "postać" was already the Polish word (2026-12-01) |
+
+A pronoun or participle that speaks of the one who speaks by their sex ("Sie war...",
+"Elle était assise") stays as it was; only words that agree with the noun changed. The
+head key `'friend'` of the rules card (`modeRules`) is a picture key, not a word, and
+stays. Every changed line, before and after, is in
+`output/translation/characters_before_after.md` (not in git); ChatGPT read them for
+grammar (`output/translation/ai/characters_chatgpt.md`).
+
+### The owner's rulings on that review (2026-12-08)
+
+1. **One rule line in all three modes, every language:** "The only person in the same
+   area as the ruby found it.", "The only cat in the same area as the mouse found it.",
+   "The only character in the same area as the lost thing found it." (`modeRules`).
+   *Why:* ChatGPT found "alone in an area with" hard to parse, and the three modes now say
+   the rule the same way. German "Die einzige Person/Katze/Figur im selben Bereich wie
+   ... hat ihn/sie/es gefunden."; French "La seule personne / Le seul chat / Le seul
+   personnage dans la même zone que ..."; Italian "L'unica persona / L'unico gatto /
+   L'unico personaggio nella stessa zona del ..."; Spanish "La única persona / El único
+   gato / El único personaje en la misma zona que ..."; Portuguese "A única pessoa / O
+   único gato / O único personagem (pt-PT A única personagem) na mesma área que ... foi
+   quem o/a achou (encontrou)"; Romanian "Singura persoană / Singura pisică / Singurul
+   personaj din aceeași zonă cu ..." (the cats' and Christmas lines already said so);
+   Polish "Jedyna osoba / Jedyny kot / Jedyna postać w tym samym obszarze co ...".
+2. **"one of the {ones}"**, never "one {one} of the {ones}" (it read "one character of
+   the characters"); only a test used that frame.
+3. **Small fixes:** pt-BR book "Cada personagem tem um cartão com as próprias
+   afirmações." (*why:* "as afirmações dele" read as if every character were male);
+   Romanian lesson 4 "unul dintre ele" (*why:* "ei" did not fit "personaje"); French
+   statements with a group put the area first, "Dans sa zone, elle était avec exactement
+   **2** autres personnages qui portaient une **écharpe**." (*why:* "... une écharpe dans
+   sa zone" read as where the scarf was worn); the Spanish counting hint names the find
+   once, "Solo un personaje encontró la estrella, así que hay exactamente **un**
+   personaje en la misma zona que la estrella."; the Romanian glossary "**aceeași grilă**
+   înseamnă că {theTwo} nu sunt pe grile diferite." (*why:* shorter). The before lines
+   are in docs/History.md.
+4. The store listing draft says "characters looking for something lost at Christmas".
+
+### Three book words of the HTML books (owner, 2026-12-08)
+
+`BookLine.pagesRange` ("pages {from}–{to}", the renderer fills the numbers),
+`BookLine.gridsLink` ("Grids", printed "Grids → 95") and `BookLine.statementsLink`
+("Statements", printed "← Statements 94"), in every language with the game's own words for
+the grid and the statements (de Seiten / Raster / Aussagen, fr pages / Grilles /
+Déclarations, it pagine / Griglie / Dichiarazioni, es páginas / Tableros / Declaraciones,
+pt páginas / Grades (pt-PT Grelhas) / Afirmações, ro paginile / Grile / Afirmații, pl
+strony / Plansze / Wypowiedzi). *Why:* the owner approved them for the HTML layout's page
+links; ChatGPT found them all correct. They reach `book.json` through `words.lines` as
+every `BookLine` does; `test/lang/book_words_test.dart` lets `pagesRange` keep `{from}`
+and `{to}`, and only that line.
 
 ## The names of the Christmas cast (owner, 2026-12-03: Santa and Mrs Claus local)
 
@@ -623,7 +694,7 @@ problems of that day); every language says the same:
   one, not three"); alone with "the area holds the speaker and the ones named, and nobody
   else" (a statement can name two); lesson 9 "Nobody says these statements, and they are
   always true. They are about everyone in the case together, not about one {one}." The
-  approved line said "one person"; `{one}` says "person", "cat" or "friend" by the story,
+  approved line said "one person"; `{one}` says "person", "cat" or "character" by the story,
   because the cats and the Christmas cast are never people (owner, 2026-12-01,
   `story_words_test.dart`).
 - **The Spanish review** (`output/translation/review_answer_es_2026-12-04.md`; owner's
@@ -709,12 +780,13 @@ English and Romanian approved; French, Spanish, Portuguese and Polish are agent 
   it so. All but English are agent drafts (TODO 142).
 - **The Tulip Garden** (GEN-076, problems 88 and 89): "in the Tulip Garden" / "în grădina cu
   lalele", never "among the tulips".
-- **Vehicles** (GEN-078): a person or a Christmas friend is in a vehicle, a cat on it; the
+- **Vehicles** (GEN-078): a person or a Christmas character is in a vehicle, a cat on it; the
   wording's `phrase` takes the mode (`phrase(..., mode: mode)`) and asks
   `WordingBase.insideVehicle`. The card of an object says its lines for the mode in play
   (`Wording.objectUseLines`; each language says each `ObjectUse`).
-- **The rules of each mode** for the menu (APP-UX-028): `rulesMenuLabel`, `modeRules` (a line
-  and whom it is about), and the cats' general climbing line `catsClimbRule` (GEN-073).
+- **The rules of each mode** on its door of the main page (APP-UX-028; the menu until
+  2026-12-08): `modeRules` (a line and whom it is about; a line wraps on the door, so a
+  long one is fine); `rulesMenuLabel` is no longer shown since the menu entries went, and the cats' general climbing line `catsClimbRule` (GEN-073).
 - **Rule lines that name the case** (owner, 2026-12-05, problem 102): a Cats case with a
   `climb` line says `catsClimbLine(c)` ("Cats can also sit on the table and the shelf.",
   "... every object except the stove.", "... every object."), and a Christmas rule says
@@ -927,7 +999,7 @@ and most lesson lines); 52 not applied and 12 notes on the English are in
 ## Rulings of 2026-12-07 (problems 116, 118 and 119)
 
 - **Romanian: "pe sanie", not "în sanie"** (owner, problem 119: "Pebble was 'pe' sanie
-  --> please write 'pe' instead of 'în' sanie"). A person and a Christmas friend are "pe"
+  --> please write 'pe' instead of 'în' sanie"). A person and a Christmas character are "pe"
   the sleigh ("sanie") and the toboggan ("sanie de lemn"), in the statements and their
   denials, the hints, the solved line, the rule lines ("niciodată pe sanie") and the card
   ("Prietenii pot fi pe ea, în față sau în spate."); `roOnVehicles` in
@@ -1187,7 +1259,7 @@ that no longer fits or reads twice takes another area's name in the regeneration
    Being **in** a tree, a box or a basket counts as being on it." *Why:* "sit on top of"
    a box a cat is in contradicted the statements.
 5. The Christmas rules card of the menu ends with "Each case may add its own rule, shown
-   under the grid." (`modeRules`, with a friend's head). *Why:* the reindeer and Frosty
+   under the grid." (`modeRules`, with a Christmas character's head). *Why:* the reindeer and Frosty
    rules of a case are told under its grid, and the card did not say so.
 
 **The testers' questions, decided by the coordinator under the owner's permission.**
@@ -1335,14 +1407,14 @@ own and are handled with them (docs/features/Books.md).
 **A. "Clearer, game and books": the two case-rule lines.**
 
 - No touching: "No two people were next to each other, **not even diagonally**, and the
-  ruby was next to nobody." ("No two cats ... and the mouse ...", "No two friends ... and
+  ruby was next to nobody." ("No two cats ... and the mouse ...", "No two characters ... and
   the star ..."; the mode's find by its own name). *Why:* the rule binds the find too
   (GameRules.md section 6), and "No two were next to each other" left a reader unsure
   whether the lost thing counted. The hint that quotes the rule says the same line
   (`noTouchLine`). "No two were next to each other, not even diagonally." from
   2026-12-02 until then.
 - One false statement: "Exactly **one** statement on the people's cards is **false**; all
-  the others are true." ("the cats' cards", "the friends' cards"). *Why:* general clues
+  the others are true." ("the cats' cards", "the characters' cards"). *Why:* general clues
   and case rules are always true; the line now says which statements can be the false
   one. "Exactly **one** statement is **false**." until then.
 

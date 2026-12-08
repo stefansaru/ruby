@@ -18,10 +18,11 @@ import 'ro_names.dart';
 import 'ro_statements.dart';
 
 mixin RoStory on WordingBase, RoNames, RoCommon {
-  /// "persoană", "pisică", "prieten": one of those who make statements,
-  /// with "o" or "un" in front.
+  /// "persoană", "pisică", "personaj": one of those who make statements,
+  /// with "o" or "un" in front (owner, 2026-12-08: personaj; prieten
+  /// until then).
   String aSuspect(CaseDef c, Mode mode) => christmas(c)
-      ? 'un prieten'
+      ? 'un personaj'
       : (cats(c, mode) ? 'o pisică' : 'o persoană');
 
   /// The mouse's card is headed "Șoricel", as the ruby's is "Rubin"
@@ -45,7 +46,7 @@ mixin RoStory on WordingBase, RoNames, RoCommon {
     final find = findOf(c, mode);
     final t = thingOf(find);
     final who = christmas(c)
-        ? 'unul dintre prieteni'
+        ? 'unul dintre personaje'
         : (cats(c, mode) ? 'o pisică' : 'o persoană');
     // "cu rubinul" added: ChatGPT review + agent, 2026-12-06.
     return '**${capital(t.noun.def)} ${t.what}.** Exact $who este în '
@@ -95,11 +96,11 @@ mixin RoStory on WordingBase, RoNames, RoCommon {
         'Singura pisică din aceeași zonă este cea care l-a **găsit**.',
       ),
       Mode.christmas => (
-        'Fiecare prieten',
-        'Niciodată doi prieteni',
+        'Fiecare personaj',
+        'Niciodată două personaje',
         // ChatGPT + Gemini review, 2026-12-06: a noun for "l-a găsit".
         'Lucrul **pierdut** nu are o afirmație proprie: caută-l',
-        'Singurul prieten din aceeași zonă este cel care l-a **găsit**.',
+        'Singurul personaj din aceeași zonă este cel care l-a **găsit**.',
       ),
     };
     final read =
@@ -273,7 +274,7 @@ mixin RoHints on WordingBase, RoNames, RoCommon, RoStatements, RoStory {
       // B1).
       final t = thingOf(find);
       final (one, exactly) = christmas(c)
-          ? ('Un singur prieten', '**un** prieten')
+          ? ('Un singur personaj', '**un** personaj')
           : (cats(c, mode)
                 ? ('O singură pisică', '**o** pisică')
                 : ('O singură persoană', '**o** persoană'));
@@ -405,7 +406,7 @@ mixin RoHints on WordingBase, RoNames, RoCommon, RoStatements, RoStory {
         }
         // With the mode's noun (owner, 2026-12-06 (review walkthrough)).
         final (pair, trio, they) = christmas(c)
-            ? ('doi prieteni', 'trei prieteni', 'ei')
+            ? ('două personaje', 'trei personaje', 'ele')
             : (cats(c, mode)
                   ? ('două pisici', 'trei pisici', 'ele')
                   : ('două persoane', 'trei persoane', 'ele'));

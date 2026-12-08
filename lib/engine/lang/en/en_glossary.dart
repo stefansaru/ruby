@@ -227,11 +227,11 @@ mixin EnGlossary on WordingBase {
           .replaceAll('{ones}', switch (mode) {
             Mode.detective => 'people',
             Mode.cat => 'cats',
-            Mode.christmas => 'friends',
+            Mode.christmas => 'characters',
           })
           .replaceAll('{one}', switch (mode) {
             Mode.detective => 'person',
             Mode.cat => 'cat',
-            Mode.christmas => 'friend',
+            Mode.christmas => 'character',
           });
 }

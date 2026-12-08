@@ -64,6 +64,11 @@ mixin PtCommon on WordingBase, PtNames {
   /// True where a person's name takes the article: "a Cora", "do Ben".
   bool get artigoNoNome => false;
 
+  /// True where the Christmas cast's word, "personagem", is feminine: "a
+  /// personagem" in Portugal, "o personagem" in Brazil (owner, 2026-12-08:
+  /// characters; "amigo" until then).
+  bool get personagemFem => false;
+
   /// "em um" before [n] with "em" as a link to term [id]. Portugal joins
   /// the two words ("num", "numa") and links the whole.
   String emUmTerm(String id, N n) => '${term(id, 'em')} ${um(n)}';
@@ -192,10 +197,12 @@ mixin PtCommon on WordingBase, PtNames {
   ///   or a sex calls them so, and it never counts the mouse; a statement
   ///   that counts anyone says "Contando o ratinho, ..." (owner,
   ///   2026-12-03: "Cat cards say it"; "animal" until then);
-  /// - Christmas: "amigo", "meninos", "menina". The cast has elves, a
+  /// - Christmas: "personagem", "meninos", "menina" (owner, 2026-12-08:
+  ///   characters; "amigo" until then), "personagem" masculine in Brazil
+  ///   and feminine in Portugal ([personagemFem]). The cast has elves, a
   ///   snowman and reindeer: "homem" and "mulher" are wrong for them. What
-  ///   is lost is a thing and no friend; the sentences that count it say
-  ///   so themselves ("Contando a estrela, ...").
+  ///   is lost is a thing and no character; the sentences that count it
+  ///   say so themselves ("Contando a estrela, ...").
   (String, bool) gente(CaseDef c, Mode mode, Selector s, int count) {
     final cats = gatos(c, mode);
     final natal = c.lost != null;
@@ -212,7 +219,7 @@ mixin PtCommon on WordingBase, PtNames {
           ? (one ? 'gata' : 'gatas', true)
           : (one ? 'mulher' : 'mulheres', true);
     }
-    if (natal) return (one ? 'amigo' : 'amigos', false);
+    if (natal) return (one ? 'personagem' : 'personagens', personagemFem);
     return cats
         ? (one ? 'gato' : 'gatos', false)
         : (one ? 'pessoa' : 'pessoas', true);

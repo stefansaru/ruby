@@ -65,9 +65,12 @@ the bar; no art band above it.
 - **The tabs of a list** go across the top of the page beside the bar, on a strip of the
   same wood, under the phone's bar. *Why:* a row of words cannot stand upright in 56
   pixels.
-- **The main page's doors stand side by side** (`HomeScreen.row`). *Why:* one under the
-  other beside the bar they were 63 pixels tall at 780x360 and their title bands
-  overflowed (they did with the top bar too).
+- **The main page's doors stand one under the other and the page scrolls**, as upright,
+  no wider than 600 pixels, in the middle (owner, 2026-12-08: the rules on the doors and
+  "the whole page should be swipeable up and down"; APP-UX-017). *Why:* a door is as tall
+  as its rules need, so it no longer has to share the low page with the others. (From
+  2026-12-07 to 2026-12-08 side by side, `HomeScreen.row`: three doors one under the other
+  in the page's height were 63 pixels tall at 780x360.)
 - **The page keeps its state** when the phone turns (`BarScaffold` moves the page, it does
   not build it anew).
 - **Portrait is unchanged.**
@@ -347,7 +350,7 @@ Owner's rulings on `output/explore_emulator_2026-12-01/report.md`.
   view; Previous, Next ("Your move", off, while it waits) and an X; once closed,
   "Resume tutorial" or "Start tutorial" the width of the screen at the bottom.
 - **The list counts the same pieces in every story**: those who make a statement,
-  never the find ("4 people", "4 cats", "4 friends" for one case). Reason: the list said
+  never the find ("4 people", "4 cats", "4 characters" for one case). Reason: the list said
   "4 people" where the cats' said "3 cats", and counted a wallet as a person.
 - **English (US) on an American phone is intended**: a fresh install takes the phone's
   language (`Language.forLocale`, `lib/main.dart`; owner, 2026-12-01), and "en-US" maps to
@@ -438,24 +441,27 @@ doors". The game opens on a main page instead of the case list:
 
 - **The bar**: the game's name ("Ruby Detective Sudoku") and the menu, in the Detective
   look. The menu has no mode entry anywhere since that day (docs/features/Modes.md).
-- **Three doors**, one under the other, sharing the height under the bar (each about
-  200 pixels tall on a phone of 360 by 780): Detective, Cats, Christmas. A door is a
+- **Three doors**, one under the other: Detective, Cats, Christmas. A door is a
   small screen of its mode: the card's dark edge round it, the bar's wood on top with the
   mode's ornaments on their band (snow and lights at Christmas, the peeking cat for the
-  cats) and the mode's name in cream, then the mode's paper with three heads of its cast.
-  The whole door is one button (a screen reader hears the mode's name); pressed, it sinks
-  two pixels, as the drawn button's face does. Reason for no drawing of its own: none is
-  needed to ship; a drawn door can replace the kit later (TODO).
+  cats) and the mode's name in cream, then the mode's paper with five heads of its cast
+  and, under a thin line of the mode's ink, the mode's rules, a 40-pixel head beside each
+  line (owner, 2026-12-08: "the panels should contain the rules inline below the
+  characters"; APP-UX-017, APP-UX-028). The whole door, its rules too, is one button (a
+  screen reader hears the mode's name, then the rules); pressed, it sinks two pixels, as
+  the drawn button's face does. Reason for no drawing of its own: none is needed to ship;
+  a drawn door can replace the kit later (TODO).
+- **The page scrolls up and down** (owner, 2026-12-08: "the whole page should be
+  swipeable up and down to see all the modes"): each door as tall as what it holds
+  (329 pixels for Detective, 397 for Cats and 453 for Christmas at 412 by 915 in English,
+  the rule lines set tight since the owner's "TIGHTER" of the same day, APP-UX-028), 28 pixels apart and 28 from the top and the foot of the page
+  (`HomeScreen.doorGap`). On its side or on a tablet the doors are stacked the same way,
+  no wider than 600 pixels, in the middle (`HomeScreen.doorWidth`); the bar stays on the
+  left (APP-UX-033).
 - **Each door's list** (`ModeListScreen`) is the case list of before for one mode: its
   name on the bar, the back arrow to the main page, the Tutorial tab and the levels,
   the random-case button under every level's tab (not the Tutorial tab, owner,
   2026-12-03), all in the mode's look.
-- **The doors spread to fill the page** (owner, 2026-12-04, night: "there should be a
-  even bigger gap between the Detective / Cats and christmas buttons" -> "Spread to fill
-  the screen"; APP-UX-017): each door at its own height (`ModeDoor.height`, 194 pixels)
-  and the rest of the page in the two gaps, equal, never under 28 (54 at 360x780, 121 at
-  411x914); on a shorter phone the doors shrink and nothing scrolls (`HomeScreen.spread`).
-  (2026-12-03 to 12-04: 28 pixels between doors that shared the height, problem 63.)
 - **The doors land and open** (owner, 2026-12-04, night; APP-UX-020): when the page first
   shows, each slides in from the left or the right (sides random, seeded once per launch),
   180 ms apart, 600 ms each with a small settle, all in by 960 ms, a soft `door_land` pop
@@ -481,4 +487,6 @@ doors". The game opens on a main page instead of the case list:
   2026-12-04 (APP-UX-017).
 
 Seen in pictures (`output/shots/doors/`, `test/screens/doors_test.dart` with
-RUBY_SHOTS) at 360x780 and 411x914, on no phone.
+RUBY_SHOTS) at 360x780 and 411x914; the doors with their rules, scrolled to the top, the
+middle and the foot, at 412x915 and 914x411 in English, German, Polish and Portuguese
+(`output/home_rules/`, `test/screens/home_rules_test.dart`, 2026-12-08); on no phone.

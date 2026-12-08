@@ -86,6 +86,11 @@ mixin PtBook on WordingBase, PtNames, PtCommon, PtStory {
     BookLine.promoFormats => 'PDF em A4 e PDF em US Letter',
     BookLine.promoHowTo => 'Como jogar e um glossário ilustrado',
     BookLine.promoAtBack => 'Todas as soluções no final',
+    // Owner, 2026-12-08: the HTML books' page range and the links
+    // between a spread's cards and its grids.
+    BookLine.pagesRange => 'páginas {from}–{to}',
+    BookLine.gridsLink => 'Grades',
+    BookLine.statementsLink => 'Afirmações',
   };
 
   @override
@@ -115,7 +120,7 @@ mixin PtBook on WordingBase, PtNames, PtCommon, PtStory {
       Mode.christmas =>
         'Algumas afirmações ajudam a descartar lugares onde o que está '
             'perdido poderia estar. Você pode usá-las antes de colocar todos '
-            'os amigos.',
+            'os personagens.',
     },
     BookModeLine.step1 => switch (mode) {
       Mode.detective =>
@@ -127,7 +132,7 @@ mixin PtBook on WordingBase, PtNames, PtCommon, PtStory {
             'são verdadeiras, a não ser que o caso diga que exatamente uma é '
             'falsa.',
       Mode.christmas =>
-        '**Leia.** O cartão de cada amigo traz as afirmações dele. Todas '
+        '**Leia.** Cada personagem tem um cartão com as próprias afirmações. Todas '
             'são verdadeiras, a não ser que o caso diga que exatamente uma é '
             'falsa.',
     },
@@ -143,8 +148,8 @@ mixin PtBook on WordingBase, PtNames, PtCommon, PtStory {
             'objetos do caso: os gatos podem ficar em alguns objetos; outros '
             'bloqueiam o quadrado. Os gatos não entram na água.',
       Mode.christmas =>
-        '**Coloque.** Ponha cada amigo em um quadrado. **Nunca dois** '
-            'amigos na mesma linha ou na mesma coluna. Confira as listas de '
+        '**Coloque.** Ponha cada personagem em um quadrado. **Nunca dois** '
+            'personagens na mesma linha ou na mesma coluna. Confira as listas de '
             'objetos do caso: em alguns objetos dá para ficar; outros '
             'bloqueiam o quadrado.',
     },
@@ -164,10 +169,11 @@ mixin PtBook on WordingBase, PtNames, PtCommon, PtStory {
             'procura.',
       Mode.christmas =>
         '**Descubra.** O que está **perdido** não tem cartão próprio. '
-            'Depois que você colocar todos os amigos, sobram uma linha e uma '
-            'coluna sem nenhum amigo. O que está perdido fica no quadrado '
-            'onde elas se cruzam. Nessa área há exatamente um amigo. Foi esse '
-            'amigo que **achou** o que estava perdido.',
+            'Depois que você colocar todos os personagens, sobram uma linha e '
+            'uma coluna sem nenhum personagem. O que está perdido fica no '
+            'quadrado onde elas se cruzam. Nessa área há exatamente um '
+            'personagem. Foi esse personagem que **achou** o que estava '
+            'perdido.',
     },
     BookModeLine.example => switch (mode) {
       Mode.detective =>
@@ -189,7 +195,7 @@ mixin PtBook on WordingBase, PtNames, PtCommon, PtStory {
     BookModeLine.onePerLine => switch (mode) {
       Mode.detective => 'No máximo uma pessoa por linha e por coluna.',
       Mode.cat => 'No máximo um gato por linha e por coluna.',
-      Mode.christmas => 'No máximo um amigo por linha e por coluna.',
+      Mode.christmas => 'No máximo um personagem por linha e por coluna.',
     },
   };
 
@@ -266,7 +272,7 @@ mixin PtBook on WordingBase, PtNames, PtCommon, PtStory {
             'grade. As colunas são numeradas da esquerda para a direita, e as '
             'linhas, de cima para baixo. Você identifica cada quadrado pelos '
             'dois números: **coluna 3, linha 2**. Em cada linha e em cada '
-            'coluna pode haver no máximo um amigo.',
+            'coluna pode haver no máximo um personagem.',
     },
     'others' => switch (mode) {
       Mode.detective =>
@@ -283,8 +289,9 @@ mixin PtBook on WordingBase, PtNames, PtCommon, PtStory {
             'quem fala.',
       Mode.christmas =>
         'Não conte quem fala. Se a afirmação diz que a estrela também '
-            'entra na contagem, conte a estrela junto com os outros amigos da '
-            'área. Se ela cita um grupo, como os amigos de chapéu, conte só '
+            'entra na contagem, conte a estrela junto com os outros '
+            'personagens da área. Se ela cita um grupo, como os personagens de '
+            'chapéu, conte só '
             'esse grupo. **Exatamente 1 outro** quer dizer um só, sem contar '
             'quem fala.',
     },
@@ -298,7 +305,7 @@ mixin PtBook on WordingBase, PtNames, PtCommon, PtStory {
             'afirmação. Se a afirmação também diz que o ratinho não se '
             'encaixa, leve isso em conta.',
       Mode.christmas =>
-        'Quem fala é o único amigo que se encaixa na descrição da '
+        'Quem fala é o único personagem que se encaixa na descrição da '
             'afirmação. Se a afirmação também diz que o que está perdido não '
             'se encaixa, leve isso em conta.',
     },
@@ -324,6 +331,7 @@ mixin PtBook on WordingBase, PtNames, PtCommon, PtStory {
 /// "cruz", "rato"); null where Brazil's line is Portugal's too.
 String? ptPtBookLine(BookLine line) => switch (line) {
   BookLine.contents => 'Índice',
+  BookLine.gridsLink => 'Grelhas',
   BookLine.stuck => 'Quando não souberes como avançar',
   BookLine.tip1 =>
     'Usa um lápis. Escreve uma letra num quadrado quando tiveres a '
@@ -410,7 +418,7 @@ String? ptPtBookModeLine(BookModeLine line, Mode mode) => switch (line) {
     Mode.christmas =>
       'Algumas afirmações ajudam a reduzir o número de quadrados onde o '
           'que está perdido pode estar. Podes usá-las antes de colocar '
-          'todos os amigos.',
+          'todas as personagens.',
   },
   BookModeLine.step1 => switch (mode) {
     Mode.detective =>
@@ -422,7 +430,7 @@ String? ptPtBookModeLine(BookModeLine line, Mode mode) => switch (line) {
           'todas verdadeiras, a não ser que o caso diga que exatamente uma '
           'é falsa.',
     Mode.christmas =>
-      '**Lê.** As afirmações de cada amigo estão no seu cartão. São '
+      '**Lê.** As afirmações de cada personagem estão no seu cartão. São '
           'todas verdadeiras, a não ser que o caso diga que exatamente uma '
           'é falsa.',
   },
@@ -438,8 +446,8 @@ String? ptPtBookModeLine(BookModeLine line, Mode mode) => switch (line) {
           'um gato pode ficar em alguns; outros bloqueiam os quadrados onde '
           'estão. Nenhum gato entra na água.',
     Mode.christmas =>
-      '**Coloca.** Põe cada amigo num quadrado. **Nunca dois** amigos '
-          'na mesma linha ou na mesma coluna. Vê as listas de objetos do '
+      '**Coloca.** Põe cada personagem num quadrado. **Nunca duas** '
+          'personagens na mesma linha ou na mesma coluna. Vê as listas de objetos do '
           'caso: em alguns pode ficar alguém; outros bloqueiam os quadrados '
           'onde estão.',
   },
@@ -458,10 +466,10 @@ String? ptPtBookModeLine(BookModeLine line, Mode mode) => switch (line) {
           'foi ele quem o **encontrou**.',
     Mode.christmas =>
       '**Descobre.** O que está **perdido** não tem cartão próprio. '
-          'Depois de colocares todos os amigos, sobram uma linha e uma '
-          'coluna sem amigos. Procura-o no quadrado onde se cruzam. Na área '
-          'desse quadrado há exatamente um amigo, e foi ele quem o '
-          '**encontrou**.',
+          'Depois de colocares todas as personagens, sobram uma linha e uma '
+          'coluna sem personagens. Procura-o no quadrado onde se cruzam. Na '
+          'área desse quadrado há exatamente uma personagem, e foi ela quem '
+          'o **encontrou**.',
   },
   BookModeLine.example => switch (mode) {
     Mode.detective =>
@@ -483,7 +491,7 @@ String? ptPtBookModeLine(BookModeLine line, Mode mode) => switch (line) {
   BookModeLine.onePerLine => switch (mode) {
     Mode.detective => 'No máximo uma pessoa por linha e por coluna.',
     Mode.cat => 'No máximo um gato por linha e por coluna.',
-    Mode.christmas => 'No máximo um amigo por linha e por coluna.',
+    Mode.christmas => 'No máximo uma personagem por linha e por coluna.',
   },
 };
 
@@ -507,8 +515,8 @@ String? ptPtBookTermText(String id, Mode mode) => switch (id) {
       'As colunas e as linhas têm **números** à volta da grelha: as '
           'colunas contam-se a partir da esquerda e as linhas a partir de '
           'cima. Cada quadrado identifica-se pelos dois números: **coluna '
-          '3, linha 2**. Em cada linha e em cada coluna há no máximo um '
-          'amigo.',
+          '3, linha 2**. Em cada linha e em cada coluna há no máximo uma '
+          'personagem.',
   },
   'others' => switch (mode) {
     Mode.detective =>
@@ -525,8 +533,9 @@ String? ptPtBookTermText(String id, Mode mode) => switch (id) {
           'quem fala, contas um só, nem mais nem menos.',
     Mode.christmas =>
       'Não contes quem fala. Se a afirmação disser que a estrela também '
-          'entra na contagem, conta-a além dos outros amigos da área. Se a '
-          'afirmação mencionar um grupo, como os amigos de chapéu, conta só '
+          'entra na contagem, conta-a além das outras personagens da área. '
+          'Se a afirmação mencionar um grupo, como as personagens de chapéu, '
+          'conta só '
           'esse grupo. **Exatamente 1 outro** quer dizer que, sem contar '
           'quem fala, contas um só, nem mais nem menos.',
   },
@@ -540,7 +549,7 @@ String? ptPtBookTermText(String id, Mode mode) => switch (id) {
           'afirmação também disser que o rato não corresponde à descrição, '
           'tem isso em conta.',
     Mode.christmas =>
-      'Quem fala é o único amigo que corresponde à descrição. Se a '
+      'Quem fala é a única personagem que corresponde à descrição. Se a '
           'afirmação também disser que o que está perdido não corresponde à '
           'descrição, tem isso em conta.',
   },

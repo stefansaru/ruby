@@ -90,7 +90,7 @@ Romanian KDP A4) and ruled the same evening, by multiple choice:
    a book has the same page numbers (the proof had nine on Etsy A4 and six elsewhere).
    Three a page where six do not fit (none so far).
    For the same reason **a 6x6 case is a spread in every edition of a book when its
-   cards do not fit one page in any of them** (`shared_spreads`: the run measures the
+   cards do not fit one page in any of them** (`shared_layout`: the run measures the
    book in KDP A4, Etsy A4 and Letter first). *Why:* the first whole batch of the evening
    had Letter books two to eight pages longer than the A4 ones of the same language,
    their 6x6 cases moved where A4 kept them on one page. A batch fails when two editions
@@ -106,11 +106,64 @@ Romanian KDP A4) and ruled the same evening, by multiple choice:
    not objected to): the practice grid of a download is a lighter grey JPEG (560 pixels),
    the maps 960 pixels at quality 72, the heads 150 pixels; the 10.4 mm squares of a 9x9
    grid on Letter are accepted; the running head is 7.5 points (6.6 in the proof).
-6. **A one-page case is centred on its page** (owner, 2026-12-08, after the first whole
-   batch: "a wide empty band between cards and grids on Case 1"): the cards and the grids
-   keep their sizes, and the room left is shared evenly above the cards, between the
-   cards and the grids, and below them. KDP files stay at about 59 MB (owner: the best
-   print quality).
+6. **KDP files stay at about 59 MB** (owner: the best print quality). The even centring
+   of a one-page case ruled with it (reason: "a wide empty band between cards and grids
+   on Case 1") was replaced the same evening (next section, ruling 6; docs/History.md).
+
+### The owner's rulings on the design review (2026-12-08)
+
+ChatGPT and Gemini reviewed the design of the first whole HTML batch
+(`output/translation/ai/book_design_summary.md`, the answers beside it, the screenshots
+in `output/review/book_design/`), and the owner ruled the same evening:
+
+1. **The page plan stays:** 4x4 to 6x6 on one page, 7x7 to 9x9 a spread from a left page.
+   *Why:* both reviewers ranked it first.
+2. **Both grids stay the same size everywhere** (the owner's idea of a larger coloured
+   grid, 55/45, is declined). *Why:* the grey grid is where people write, and on a Letter
+   9x9 even 55/45 brings its squares under the 10 mm rule.
+3. **The cards of a spread stand at their own height**, from the top, the two of a row
+   as tall as each other; the room left stays white below them. *Why:* the stretched cards
+   were "the clearest sign of automated layout" (ChatGPT).
+4. **A spread's right page loses only its line of page numbers**, which goes to the foot
+   of the cards page. The answer line stays under the coloured grid, no wider than the
+   grid; "Try ideas here" stands over the grey grid; the grids take the room gained, and
+   the 10 mm check stays. *Why:* the question stays with its grid (both reviewers), and
+   the answer line no longer reaches past the grid.
+5. **A one-page case: the answer line runs the full width under both grids, and "Try
+   ideas here" stands above the grey grid**, as on a spread. *Why:* a question that wraps
+   ("Who found the pocket / watch?", "Wer hat die Krone / gefunden?") left the dotted line
+   short beside its first line.
+6. **One-page spacing: at most 10 mm above the cards and 12 mm before the grids, the rest
+   of the room at the bottom.** This replaces the even centring of ruling 6 on the proof.
+   *Why:* both reviewers saw three floating blocks on the 4x4 pages.
+7. **The Etsy practice grid is a greyscale PNG of 800 pixels in sixteen greys** (a JPEG of 560 until then),
+   kept while every Etsy file stays under 20 MB on whole books; the KDP floors unchanged.
+   *Why:* Gemini saw the 560-pixel JPEG blur the numbers and names of a 9x9 grid.
+8. **Navigation:** a case of more than one page shows its page range in the chapter's
+   list ("pages 50-51"); a spread's cards page links to its grids ("Grids ->", with the
+   page) and the grids page back ("<- Statements"); the PDF has bookmarks for the main
+   parts, each chapter and its cases. The words are approved (owner, 2026-12-08: "Grids
+   → 95", "← Statements 94", "pages 50–51") and come from the wording layer, BookLine
+   `pagesRange` ("pages {from}–{to}"), `gridsLink` ("Grids") and `statementsLink`
+   ("Statements") in every language; where book.json does not have them yet the page shows
+   the arrow and the page number only, and the range as "page 50–51". *Why:* a tablet reader in
+   single-page view scored lowest (ChatGPT: 6 of 10).
+9. **Long prose in VT323 at 15 points** with more leading (1.32): How to play, the tips,
+   the explanations of the words (owner's choice of Gemini's option B; until then fitted
+   to the page, down to about 12 points). A page of words keeps six pictures where they
+   fit at 15 points, else four in two columns, else three; the rules page drops its three
+   first pictures of words (they are on the pages of words too) where they do not fit;
+   both are decided for all editions of a book together (`shared_layout`). *Accepted by
+   the owner (2026-12-08, "A: accept 15 pt everywhere")* after the measure of all thirty
+   books on Letter: 23 take four words a page, and 26 rules pages drop the pictures; a book
+   grows by about two to four pages.
+10. **A Notes page carries the chapter in its running head** like the pages around it,
+    and four drawings of the place; no subtitle (owner, 2026-12-08). *Why:* its running head said only the mode in the middle of a
+    chapter (Gemini; the agent saw the same).
+11. **The Etsy promo leads with a whole one-page case** (cards and grids, a 5x5 where
+    there is one) in front of the spread. *Why:* a page of cards alone led until then.
+12. **The sign × of "3×3" and "4×4" in running text is set in Jersey 15**, which draws a
+    real ×; VT323 draws it as a capital X. No word changes.
 
 **How the HTML layout works** (`tool/make_book.py`). Every page is a box of the page's
 exact size, so the run knows every page's number and side itself (Chrome cannot print
@@ -121,7 +174,8 @@ then has Chrome lay out the whole book once without its pictures (`--dump-dom`),
 `tool/book_fit.js` sets each page's type as large as fits between the design's largest
 and smallest and reports a page that does not fit even at the smallest. A 6x6 case that
 does not fit becomes a spread and the plan is made again; a page of words that does not
-fit takes three instead of six. The cards of each kind then take the smallest size any
+fit takes four in two columns, then three, and a rules page that does not fit drops its first
+pictures of words; all editions of a book take the fewest any of them needs (`shared_layout`). The cards of each kind then take the smallest size any
 page of the kind needs (ruling 1). Chrome prints the pages with those sizes. The
 practice grid is the case's map with the ink curve of 2026-12-08 (walls, lines and
 numbers keep 0.85 of their ink, floors 0.22), made with Pillow. The pictures are made
@@ -661,7 +715,7 @@ Room. Finn took the ruby."). Found:
 - The necklace on the cards is still the drawing with a red jewel the owner asked to
   have redrawn (it can be read as the ruby).
 - The Christmas book still calls its cast "suspects" under a case's head while its
-  statements say "friend"; the running head says "CAT" while the main page says
+  statements say "character" ("friend" until 2026-12-08); the running head says "CAT" while the main page says
   "Cats". Both are the books' own words, unchanged, for the owner.
 
 ### What was looked at (2026-12-02)
@@ -827,7 +881,7 @@ squares, most of it Word.
   drawings and the vehicles are done; see the status at the top).
 - **The books' own words (owner):** all of `tool/make_book.py`, with "2 squares" under
   a long object. The Christmas book calls the cast "suspects" in the line under a title
-  while the engine says "friends" ("the only friend who was beside a workbench").
+  while the engine says "characters" ("the only character who was beside a workbench"; "friends" until 2026-12-08).
 - **The Christmas titles repeat their adjective ten times in a row** ("The Wandering
   Present", "The Wandering Star" ...): the adjective changes every `drawnLostThings`
   cases so that no title comes twice. Correct, and monotonous; another scheme is the

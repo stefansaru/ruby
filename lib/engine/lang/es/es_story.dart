@@ -29,12 +29,12 @@ mixin EsStory on WordingBase, EsNames, EsCommon {
       ? ''
       : ' (${traits.map((String t) => name(NameKind.trait, t)).join(', ')})';
 
-  /// "una persona", "un gato", "un amigo": exactly one of those who
+  /// "una persona", "un gato", "un personaje": exactly one of those who
   /// make statements.
   String oneOfThem(EsCast cast) => switch (cast) {
     EsCast.people => 'una persona',
     EsCast.cats => 'un gato',
-    EsCast.christmas => 'un amigo',
+    EsCast.christmas => 'un personaje',
   };
 
   /// "**El rubí perdido.** En la misma zona hay exactamente una persona."
@@ -111,10 +111,10 @@ mixin EsStory on WordingBase, EsNames, EsCommon {
             'gato que está en la misma zona lo **encontró**.',
       ),
       Mode.christmas => (
-        'amigo',
-        'amigos',
+        'personaje',
+        'personajes',
         '**Lo que se ha perdido** no tiene una declaración propia: búscalo '
-            'en la casilla que sobra. El único amigo que está en la misma '
+            'en la casilla que sobra. El único personaje que está en la misma '
             'zona lo **encontró**.',
       ),
     };
@@ -194,8 +194,10 @@ mixin EsHints on WordingBase, EsNames, EsCommon, EsStatements, EsStory {
         final said = why.said!;
         if (said is Is) {
           // The count of sides denied (2026-12-07, open rows).
-          if (notExactSides(said.test, denied: true)
-              case (final int k, final int n)) {
+          if (notExactSides(said.test, denied: true) case (
+            final int k,
+            final int n,
+          )) {
             return stripLinks(
               '$head: en esta casilla, ${notExactly(c, k, n, now: true)}.',
             );
@@ -322,14 +324,16 @@ mixin EsHints on WordingBase, EsNames, EsCommon, EsStatements, EsStory {
       // the same since 2026-12-03: "Solo un gato encontró al ratón, así
       // que en la zona del ratón están el ratón y exactamente un gato."
       final f = findWords(find);
-      final zone = "la ${term('area', 'zona')} ${f.noun.withDel}";
       final (one, counted) = switch (castOf(c, mode)) {
         EsCast.people => ('Solo una persona', '**una** persona'),
         EsCast.cats => ('Solo un gato', '**un** gato'),
-        EsCast.christmas => ('Solo un amigo', '**un** amigo'),
+        EsCast.christmas => ('Solo un personaje', '**un** personaje'),
       };
-      return '$one ${f.didIt}, así que en $zone están ${f.noun.withEl} '
-          'y exactamente $counted.';
+      // Owner, 2026-12-08 (ChatGPT): the find named once; "así que en la
+      // zona de la estrella están la estrella y exactamente un personaje"
+      // until then.
+      return '$one ${f.didIt}, así que hay exactamente $counted en la misma '
+          "${term('area', 'zona')} que ${f.noun.withEl}.";
     }
     // A rule that keeps people out of areas says itself (GEN-071).
     if (barredOfIndex(index) >= 0) {
@@ -451,7 +455,7 @@ mixin EsHints on WordingBase, EsNames, EsCommon, EsStatements, EsStory {
         final (some, many) = switch (castOf(c, mode)) {
           EsCast.people => ('varias', 'personas'),
           EsCast.cats => ('varios', 'gatos'),
-          EsCast.christmas => ('varios', 'amigos'),
+          EsCast.christmas => ('varios', 'personajes'),
         };
         // The review's sentence (2026-12-04).
         return 'Si $some $many solo pueden estar en tantas filas o '

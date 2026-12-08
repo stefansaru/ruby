@@ -82,6 +82,11 @@ mixin FrBook on WordingBase, FrCommon {
     BookLine.promoFormats => 'PDF en A4 et PDF en US Letter',
     BookLine.promoHowTo => 'Les règles et un glossaire en images',
     BookLine.promoAtBack => 'Toutes les solutions à la fin',
+    // Owner, 2026-12-08: the HTML books' page range and the links
+    // between a spread's cards and its grids.
+    BookLine.pagesRange => 'pages {from}–{to}',
+    BookLine.gridsLink => 'Grilles',
+    BookLine.statementsLink => 'Déclarations',
   });
 
   @override
@@ -112,7 +117,7 @@ mixin FrBook on WordingBase, FrCommon {
       Mode.christmas =>
         'Certaines déclarations permettent de réduire le nombre de cases '
             'où peut se trouver ce qui est perdu. Vous pouvez vous en servir '
-            'avant d’avoir placé tous les amis.',
+            'avant d’avoir placé tous les personnages.',
     },
     BookModeLine.step1 => switch (mode) {
       Mode.detective =>
@@ -124,8 +129,8 @@ mixin FrBook on WordingBase, FrCommon {
             'carte. Elles sont toutes vraies, sauf si l’enquête indique '
             'qu’une seule d’entre elles est fausse.',
       Mode.christmas =>
-        '**Lisez.** Vous trouverez les déclarations de chaque ami sur sa '
-            'carte. Elles sont toutes vraies, sauf si l’enquête indique '
+        '**Lisez.** Vous trouverez les déclarations de chaque personnage '
+            'sur sa carte. Elles sont toutes vraies, sauf si l’enquête indique '
             'qu’une seule d’entre elles est fausse.',
     },
     BookModeLine.step2 => switch (mode) {
@@ -141,8 +146,8 @@ mixin FrBook on WordingBase, FrCommon {
             'certains objets, tandis que d’autres bloquent la case qu’ils '
             'occupent. Les chats ne vont pas dans l’eau.',
       Mode.christmas =>
-        '**Placez.** Mettez chaque ami sur une case. **Jamais deux** amis '
-            'dans une même ligne ou une même colonne. Consultez les listes '
+        '**Placez.** Mettez chaque personnage sur une case. **Jamais deux** '
+            'personnages dans une même ligne ou une même colonne. Consultez les listes '
             'd’objets de l’enquête : on peut se placer sur certains objets, '
             'tandis que d’autres bloquent la case qu’ils occupent.',
     },
@@ -161,9 +166,10 @@ mixin FrBook on WordingBase, FrCommon {
             'dans cette zone : c’est lui qui l’a **trouvé**.',
       Mode.christmas =>
         '**Trouvez.** Ce qui est **perdu** n’a pas sa propre carte. Quand '
-            'tous les amis sont placés, il reste une ligne et une colonne '
-            'sans ami : ce qui est perdu se trouve sur la case à leur '
-            'croisement. Il n’y a qu’un seul ami dans cette zone : c’est lui '
+            'tous les personnages sont placés, il reste une ligne et une '
+            'colonne sans personnage : ce qui est perdu se trouve sur la '
+            'case à leur croisement. Il n’y a qu’un seul personnage dans '
+            'cette zone : c’est lui '
             'qui l’a **trouvé**.',
     },
     BookModeLine.example => switch (mode) {
@@ -189,7 +195,7 @@ mixin FrBook on WordingBase, FrCommon {
     BookModeLine.onePerLine => switch (mode) {
       Mode.detective => 'Au plus une personne par ligne et par colonne.',
       Mode.cat => 'Au plus un chat par ligne et par colonne.',
-      Mode.christmas => 'Au plus un ami par ligne et par colonne.',
+      Mode.christmas => 'Au plus un personnage par ligne et par colonne.',
     },
   });
 
@@ -269,8 +275,8 @@ mixin FrBook on WordingBase, FrCommon {
         'Les colonnes et les lignes portent des **numéros**, écrits '
             'autour de la grille. Les colonnes sont numérotées de gauche à '
             'droite, et les lignes de haut en bas. On repère une case avec '
-            'les deux numéros : **colonne 3, ligne 2**. Il y a au plus un ami '
-            'dans chaque ligne et dans chaque colonne.',
+            'les deux numéros : **colonne 3, ligne 2**. Il y a au plus un '
+            'personnage dans chaque ligne et dans chaque colonne.',
     },
     'others' => switch (mode) {
       Mode.detective =>
@@ -288,9 +294,10 @@ mixin FrBook on WordingBase, FrCommon {
             '**Exactement 1 autre** veut dire un seul autre, ni plus ni '
             'moins.',
       Mode.christmas =>
-        'Ne comptez pas l’ami qui parle. Si la déclaration précise qu’il '
-            'faut aussi compter l’étoile, comptez-la en plus des autres amis '
-            'de la zone. Si elle nomme un groupe, comme les amis qui portent '
+        'Ne comptez pas le personnage qui parle. Si la déclaration précise '
+            'qu’il faut aussi compter l’étoile, comptez-la en plus des autres '
+            'personnages de la zone. Si elle nomme un groupe, comme les '
+            'personnages qui portent '
             'un chapeau, ne comptez que ce groupe. **Exactement 1 autre** '
             'veut dire un seul autre, ni plus ni moins.',
     },
@@ -304,7 +311,8 @@ mixin FrBook on WordingBase, FrCommon {
             'la déclaration. Si la déclaration précise que la souris n’est '
             'pas dans cette situation, tenez-en compte.',
       Mode.christmas =>
-        'L’ami qui parle est le seul ami dans la situation décrite par la '
+        'Le personnage qui parle est le seul personnage dans la situation '
+            'décrite par la '
             'déclaration. Si la déclaration précise que ce qui est perdu '
             'n’est pas dans cette situation, tenez-en compte.',
     },

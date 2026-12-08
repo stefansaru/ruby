@@ -290,7 +290,9 @@ void main() {
       'door list fit, with the art; pictures with RUBY_SHOTS', (tester) async {
     final dir = Platform.environment['RUBY_SHOTS'];
     await tester.runAsync(Art.load);
-    if (dir != null) await loadGameFonts(tester);
+    // The game's fonts always: the doors are as tall as their rules, whose
+    // lines the test font makes far longer (2026-12-08).
+    await loadGameFonts(tester);
     addTearDown(() => Art.loaded.value = null);
     for (final (String size, Size logical) in <(String, Size)>[
       ('360', const Size(360, 780)),
@@ -306,16 +308,33 @@ void main() {
       );
       await tester.pumpAndSettle();
       expect(tester.takeException(), isNull);
-      // Each door large, on the screen, with its name and its heads.
+      // Each door large, whole on the screen once scrolled to (the page
+      // scrolls since 2026-12-08), with its name and its heads.
       final screen = Offset.zero & logical;
       for (final mode in HomeScreen.doors) {
+        await tester.ensureVisible(door(mode));
+        await tester.pumpAndSettle();
         final rect = tester.getRect(door(mode));
         expect(screen.contains(rect.bottomRight - const Offset(1, 1)), isTrue);
+        expect(screen.contains(rect.topLeft), isTrue);
         expect(rect.height, greaterThan(150), reason: '$size ${mode.name}');
+        final row = find.descendant(
+          of: door(mode),
+          matching: find.byKey(const ValueKey<String>('door-heads')),
+        );
         expect(
-          find.descendant(of: door(mode), matching: find.byType(RawImage)),
+          find.descendant(of: row, matching: find.byType(RawImage)),
           findsNWidgets(HomeScreen.doorHeads[mode]!.length),
           reason: '$size ${mode.name}: every head of the door is drawn',
+        );
+        // And a drawn head beside every rule line (2026-12-08).
+        expect(
+          find.descendant(
+            of: find.byKey(ValueKey<String>('rules-${mode.name}')),
+            matching: find.byType(RawImage),
+          ),
+          findsNWidgets(words.modeRules(mode).length),
+          reason: '$size ${mode.name}: a head beside every rule',
         );
         // Five different heads, all inside the door (owner, 2026-12-04,
         // problem 64: "we should show 5 characters on the buttons").
@@ -335,15 +354,19 @@ void main() {
           );
         }
       }
-      // At least 28 apart (2026-12-03), and since 2026-12-04 spread to
-      // fill the page, the gaps equal ("Spread to fill the screen").
+      // 28 apart (2026-12-03; spread to fill the page from 2026-12-04 to
+      // 2026-12-08, when the page began to scroll).
       final gaps = <double>[
         for (var i = 1; i < HomeScreen.doors.length; i++)
           tester.getRect(door(HomeScreen.doors[i])).top -
               tester.getRect(door(HomeScreen.doors[i - 1])).bottom,
       ];
-      expect(gaps.first, greaterThanOrEqualTo(HomeScreen.doorGap));
-      expect(gaps.last, closeTo(gaps.first, 0.01));
+      expect(gaps, everyElement(closeTo(HomeScreen.doorGap, 0.01)));
+      await tester.drag(
+        find.byKey(const ValueKey<String>('home-scroll')),
+        const Offset(0, 3000),
+      );
+      await tester.pumpAndSettle();
       await _save(tester, dir, '${size}_0_main');
       for (final mode in HomeScreen.doors) {
         await openDoor(tester, mode);

@@ -103,6 +103,11 @@ class WordingPtPt extends WordingPtBr {
   @override
   bool get artigoNoNome => true;
 
+  /// "a personagem", feminine in Portugal (owner, 2026-12-08: characters;
+  /// "amigo" until then).
+  @override
+  bool get personagemFem => true;
+
   @override
   String emUmTerm(String id, N n) => term(id, emUm(n));
 
@@ -194,10 +199,10 @@ class WordingPtPt extends WordingPtBr {
             'que sobrar. O único gato na mesma área foi quem o **encontrou**.',
       ),
       Mode.christmas => (
-        'amigo',
-        '**Nunca dois** amigos',
+        'personagem',
+        '**Nunca duas** personagens',
         '**Descobre.** O que está **perdido** não tem uma afirmação própria: '
-            'procura-o no quadrado que sobrar. O único amigo na mesma área '
+            'procura-o no quadrado que sobrar. A única personagem na mesma área '
             'foi quem o **encontrou**.',
       ),
     };

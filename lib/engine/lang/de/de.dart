@@ -63,7 +63,9 @@
 ///   man, woman        Mann, Frau
 ///   cat(s)            Katze(n); a tom "Kater", a she-cat "Katzendame"
 ///                     (the soft words, owner, 2026-12-03)
-///   friend(s)         Freund(e); boy "Junge", girl "Mädchen"
+///   character(s)      Figur(en), feminine for boys and girls alike
+///                     (owner, 2026-12-08; "Freund(e)" until then);
+///                     boy "Junge", girl "Mädchen"
 ///   next to (the no-touch rule)  auf benachbarten Feldern, Nachbarfeld;
 ///                     never "neben"
 ///   card, tick, cross Karte, Haken, Kreuz

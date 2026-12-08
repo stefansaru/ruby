@@ -29,12 +29,12 @@ mixin ItStory on WordingBase, ItNames, ItCommon {
       ? ''
       : ' (${traits.map((String t) => name(NameKind.trait, t)).join(', ')})';
 
-  /// "una persona", "un gatto", "un amico": exactly one of those who make
-  /// statements.
+  /// "una persona", "un gatto", "un personaggio": exactly one of those who
+  /// make statements (owner, 2026-12-08: characters; "un amico" until then).
   String oneOfThem(ItCast cast) => switch (cast) {
     ItCast.people => 'una persona',
     ItCast.cats => 'un gatto',
-    ItCast.christmas => 'un amico',
+    ItCast.christmas => 'un personaggio',
   };
 
   /// "**Il rubino perso.** Esattamente una persona è nella sua zona."
@@ -92,10 +92,10 @@ mixin ItStory on WordingBase, ItNames, ItCommon {
             "gatto nella stessa zona l'ha **trovato**.",
       ),
       Mode.christmas => (
-        'amico',
-        'amici',
+        'personaggio',
+        'personaggi',
         'Ciò che è stato **perso** non ha una propria dichiarazione: cercalo '
-            "nella casella che resta. L'unico amico nella stessa zona "
+            "nella casella che resta. L'unico personaggio nella stessa zona "
             "l'ha **trovato**.",
       ),
     };
@@ -320,7 +320,7 @@ mixin ItHints on WordingBase, ItNames, ItCommon, ItStatements, ItStory {
       final (one, counted) = switch (castOf(c, mode)) {
         ItCast.people => ('Solo una persona', '**una** persona'),
         ItCast.cats => ('Solo un gatto', '**un** gatto'),
-        ItCast.christmas => ('Solo un amico', '**un** amico'),
+        ItCast.christmas => ('Solo un personaggio', '**un** personaggio'),
       };
       // ChatGPT review, 2026-12-07: the thing not named twice.
       return "$one ${f.didIt}, quindi $zone c'è esattamente $counted.";
@@ -442,14 +442,17 @@ mixin ItHints on WordingBase, ItNames, ItCommon, ItStatements, ItStory {
           return '$who occupano $lines$where, quindi nessun altro può stare '
               'lì.';
         }
-        final (some, the) = switch (castOf(c, mode)) {
-          ItCast.people => ('alcune persone', 'le persone'),
-          ItCast.cats => ('alcuni gatti', 'i gatti'),
-          ItCast.christmas => ('alcuni amici', 'gli amici'),
+        // "quanti/quante" agrees with the group counted (ChatGPT review,
+        // 2026-12-08: "quanti sono i personaggi"; "quante" in every story
+        // until then).
+        final (some, the, many) = switch (castOf(c, mode)) {
+          ItCast.people => ('alcune persone', 'le persone', 'quante'),
+          ItCast.cats => ('alcuni gatti', 'i gatti', 'quanti'),
+          ItCast.christmas => ('alcuni personaggi', 'i personaggi', 'quanti'),
         };
         // Rows and columns told apart: one counts one or the other, never
         // a mix (ChatGPT review, 2026-12-07, second round).
-        return 'Se $some possono stare solo in tante righe quante sono '
+        return 'Se $some possono stare solo in tante righe $many sono '
             '$the del gruppo, nessun altro può stare in quelle righe. Lo '
             'stesso vale per le colonne.';
       case Technique.whatIf:

@@ -1,6 +1,6 @@
 /// German: the titles and explanations of the glossary. Agent draft of
 /// 2026-12-07 (TODO 142). `**` marks bold; `{V}` is what the case is about
-/// in the story, `{ones}` its people, cats or friends (filled by
+/// in the story, `{ones}` its people, cats or characters (filled by
 /// [DeGlossary.termText]).
 library;
 
@@ -224,6 +224,6 @@ mixin DeGlossary on WordingBase {
           .replaceAll('{ones}', switch (mode) {
             Mode.detective => 'Personen',
             Mode.cat => 'Katzen',
-            Mode.christmas => 'Freunde',
+            Mode.christmas => 'Figuren',
           });
 }

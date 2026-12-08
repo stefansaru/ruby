@@ -13,8 +13,18 @@ import 'package:ruby/engine/tier.dart';
 
 /// What makes a book line unprintable: nothing, a placeholder left, an
 /// open bold mark, or a link mark (the pages print no links of the game).
-String? _fault(String line) {
+///
+/// [renderer] names the placeholders the book's renderer fills itself:
+/// `pagesRange` keeps "{from}" and "{to}" (owner, 2026-12-08), and must
+/// keep both.
+String? _fault(String line, {bool renderer = false}) {
   if (line.trim().isEmpty) return 'empty';
+  if (renderer) {
+    if (!line.contains('{from}') || !line.contains('{to}')) {
+      return 'no {from} or {to}';
+    }
+    line = line.replaceAll('{from}', '').replaceAll('{to}', '');
+  }
   if (line.contains('{') || line.contains('}')) return 'a placeholder';
   if (RegExp(r'\bnull\b').hasMatch(line)) return '"null"';
   if ('**'.allMatches(line).length.isOdd) return 'an open bold mark';
@@ -43,7 +53,7 @@ void main() {
     expect(w.bookPageAfter('10'), ': page 10.');
     expect(w.bookCast(3, Mode.detective), '3 people');
     expect(w.bookCast(4, Mode.cat), '4 cats');
-    expect(w.bookCast(5, Mode.christmas), '5 friends');
+    expect(w.bookCast(5, Mode.christmas), '5 characters');
     expect(w.bookSquares(2), '2 squares');
     expect(w.bookSquares(2, 3), '2 or 3 squares');
     expect(
@@ -109,7 +119,11 @@ void main() {
       for (final s in sayings) {
         final where = '$code ${s.kind} ${s.form}';
         final line = s.say(w);
-        expect(_fault(line), isNull, reason: '$where: "$line"');
+        expect(
+          _fault(line, renderer: s.kind == 'bookLine pagesRange'),
+          isNull,
+          reason: '$where: "$line"',
+        );
         expect(whereOf(s), isNotNull, reason: where);
       }
       // Every fixed line and every line of a story is in the list.

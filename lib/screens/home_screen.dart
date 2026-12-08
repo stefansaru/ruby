@@ -17,6 +17,7 @@ import '../theme/mode_look.dart';
 import '../widgets/art.dart';
 import '../widgets/door_route.dart';
 import '../widgets/mode_door.dart';
+import '../widgets/mode_rules.dart';
 import '../widgets/motion.dart';
 import '../widgets/side_bar.dart';
 import '../widgets/ui_art.dart';
@@ -27,8 +28,11 @@ import 'splash_screen.dart';
 
 /// The main page (APP-UX-017; owner, 2026-12-02: "3 big doors"): the
 /// game's name, the menu, and a door for each mode, Detective, Cats and
-/// Christmas, each in its own look. A door opens its mode's list. The page
-/// itself wears the Detective look, the kit as it is: it is no mode's.
+/// Christmas, each in its own look, with the mode's rules under its heads
+/// (owner, 2026-12-08: "the panels should contain the rules inline below
+/// the characters and the whole page should be swipeable up and down to
+/// see all the modes"). A door opens its mode's list. The page itself
+/// wears the Detective look, the kit as it is: it is no mode's.
 ///
 /// The doors land when the page first shows (owner, 2026-12-04, night:
 /// "the 3 panels land gradually from left and right (randomly) in 1 sec";
@@ -43,41 +47,21 @@ class HomeScreen extends StatefulWidget {
     Mode.christmas,
   ];
 
-  /// The least room between two doors (owner, 2026-12-03, problem 63:
-  /// "Bigger gap"; 28 since then). Since 2026-12-04 the gaps take all the
-  /// room the doors leave ("Spread to fill the screen"; [spread]).
+  /// The room between two doors, and above the first and below the last
+  /// (owner, 2026-12-03, problem 63: "Bigger gap"; 28 since then). From
+  /// 2026-12-04 to 2026-12-08 the gaps took all the room the doors left
+  /// ("Spread to fill the screen"); since the rules stand on the doors
+  /// (owner, 2026-12-08) the page scrolls and the gaps are this.
   static const double doorGap = 28;
 
-  /// The page's room at the sides of the doors; above and below, the
-  /// room is the first and last of the four equal gaps ([spread]).
+  /// The page's room at the sides of the doors.
   static const EdgeInsets margin = EdgeInsets.symmetric(horizontal: 16);
 
-  /// The height of each door and of each gap on a page [height] tall
-  /// (owner, 2026-12-04, night: "there should be a even bigger gap between
-  /// the Detective / Cats and christmas buttons" -> "Spread to fill the
-  /// screen"; APP-UX-017): the doors at their own height and the rest in
-  /// the gaps, equal; on a page too short for gaps of [doorGap], the doors
-  /// shrink instead. Never a scroll. Since 2026-12-04 (owner: "Please make 4
-  /// equidistant spaces distributing evenly the 3 buttons") the gaps are
-  /// four: above the first door, between the doors, below the last.
-  static ({double door, double gap}) spread(double height) {
-    final n = doors.length;
-    final gap = (height - n * ModeDoor.height) / (n + 1);
-    if (gap >= doorGap) return (door: ModeDoor.height, gap: gap);
-    return (door: (height - (n + 1) * doorGap) / n, gap: doorGap);
-  }
-
-  /// The size of each door and the room between two on a landscape page
-  /// [width] by [height] (the agent's choice, 2026-12-07, APP-UX-033, by
-  /// looking at pictures at 780x360 and 914x411): side by side, [doorGap]
-  /// apart, as tall as the page less [doorGap] above and below, never
-  /// taller than [ModeDoor.height] and a half.
-  static ({Size door, double gap}) row(double width, double height) {
-    final n = doors.length;
-    final w = (width - (n - 1) * doorGap) / n;
-    final h = math.min(height - 2 * doorGap, ModeDoor.height * 1.5);
-    return (door: Size(w, math.max(0, h)), gap: doorGap);
-  }
+  /// The widest a door is drawn (the agent's choice, 2026-12-08, by
+  /// looking at pictures at 914x411): on a phone on its side or a tablet
+  /// the doors stand one under the other in the middle of the page, and a
+  /// rule line is no longer than a reader's line.
+  static const double doorWidth = 600;
 
   /// The seed of the doors' sides, chosen once per launch (APP-UX-020:
   /// "randomly"); a test sets it.
@@ -350,15 +334,12 @@ class _HomeScreenState extends State<HomeScreen>
                 // Nothing was seen landing: no pops.
                 onFinished: _noPops,
                 child: SafeArea(
-                  child: Padding(
-                    padding: HomeScreen.margin,
-                    // Laid out all along, shown once they may (APP-UX-021).
-                    child: Offstage(
-                      offstage: !ready,
-                      child: LayoutBuilder(
-                        builder: (context, room) =>
-                            _doors(context, art, room.maxWidth, room.maxHeight),
-                      ),
+                  // Laid out all along, shown once they may (APP-UX-021).
+                  child: Offstage(
+                    offstage: !ready,
+                    child: LayoutBuilder(
+                      builder: (context, room) =>
+                          _doors(context, art, room.maxWidth),
                     ),
                   ),
                 ),
@@ -390,6 +371,9 @@ class _HomeScreenState extends State<HomeScreen>
             key: ValueKey<String>('door-${mode.name}'),
             label: words.modeLabel(mode),
             heads: HomeScreen.doorHeads[mode]!,
+            // The mode's rules under its heads (owner, 2026-12-08;
+            // APP-UX-017, APP-UX-028).
+            rules: ModeRules(mode: mode, lines: words.modeRules(mode)),
             onPressed: () => _open(context, i),
           ),
         ),
@@ -397,43 +381,34 @@ class _HomeScreenState extends State<HomeScreen>
     );
   }
 
-  Widget _doors(BuildContext context, Art? art, double width, double height) {
-    // Off the screen: the page's width and its margin.
-    final away = width + HomeScreen.margin.horizontal;
-    if (width > height) {
-      // Landscape (APP-UX-033): the page beside the bar is too low for
-      // three doors one under the other (each would be under 90 pixels at
-      // 780x360, its heads gone), so they stand side by side
-      // ([HomeScreen.row]).
-      final at = HomeScreen.row(width, height);
-      return Center(
-        child: SizedBox(
-          height: at.door.height,
-          child: Row(
+  /// The three doors one under the other, the page scrolling up and down
+  /// (owner, 2026-12-08: "the whole page should be swipeable up and down
+  /// to see all the modes"), upright and on its side alike (until then
+  /// side by side on its side, APP-UX-033): no wider than
+  /// [HomeScreen.doorWidth], in the middle of the page.
+  Widget _doors(BuildContext context, Art? art, double width) {
+    // Off the screen: the page's width.
+    final away = width;
+    return SingleChildScrollView(
+      key: const ValueKey<String>('home-scroll'),
+      padding: HomeScreen.margin.add(
+        const EdgeInsets.symmetric(vertical: HomeScreen.doorGap),
+      ),
+      child: Center(
+        child: ConstrainedBox(
+          constraints: const BoxConstraints(maxWidth: HomeScreen.doorWidth),
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: <Widget>[
               for (final (int i, _) in HomeScreen.doors.indexed) ...<Widget>[
-                if (i > 0) SizedBox(width: at.gap),
-                SizedBox(
-                  width: at.door.width,
-                  child: _door(context, art, i, away),
-                ),
+                if (i > 0) const SizedBox(height: HomeScreen.doorGap),
+                _door(context, art, i, away),
               ],
             ],
           ),
         ),
-      );
-    }
-    final at = HomeScreen.spread(height);
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.stretch,
-      children: <Widget>[
-        for (final (int i, _) in HomeScreen.doors.indexed) ...<Widget>[
-          SizedBox(height: at.gap),
-          SizedBox(height: at.door, child: _door(context, art, i, away)),
-        ],
-        SizedBox(height: at.gap),
-      ],
+      ),
     );
   }
 }

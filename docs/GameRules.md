@@ -17,7 +17,7 @@ hold objects. Something is lost: a ruby, a wallet, a crown (the **silent piece**
 case is about). A handful of people were on the scene: the suspects, each of whom makes one
 or more statements. You work out the square each person stood on, and the thing takes the
 square that is left. Whoever was in the same area as the thing, with nobody else there,
-found it. With the cats a cat found a mouse, a fish or a sock; at Christmas a friend found
+found it. With the cats a cat found a mouse, a fish or a sock; at Christmas a character found
 what was lost (`docs/features/Modes.md`). Nothing is stolen since 2026-12-07 (owner,
 problems 109 and 110: "This shifts the game perspective over on a more positive side";
 from 2026-12-02 the thing was stolen and the one with it was the thief, GEN-059).
@@ -93,7 +93,7 @@ murder keyword anywhere, this would help the rating, and make the book more chil
    (tree, apple tree, cardboard box, basket, cat tunnel, cat bed); the meaning is "on".
    **The bathtub** holds a piece in every mode since 2026-12-07 (owner, problem 118,
    "Everyone, every mode"; GEN-002): "She was in the bathtub", for a person, a Christmas
-   friend and a cat; the meaning is "on", and a reindeer is kept off it as off any seat
+   character and a cat; the meaning is "on", and a reindeer is kept off it as off any seat
    (GEN-071). *Why:* "People should be able to be in the bath" (owner).
    An object is called by one name in every statement; the decorated tree of the
    Christmas places, `fir tree` in the data, is read as "Christmas tree" (owner,
@@ -194,7 +194,7 @@ Each word below means exactly this, everywhere in the game.
 |---|---|
 | **beside** an object | The object is directly above, below, left or right of the person's square **and in the same area**. Diagonals do not count. An object across a wall does not count. A person on a chair can be beside another chair. Someone on a long object is on it, not beside it: its other squares do not count for them (GEN-047). Being beside one does not rule out being beside more. |
 | **in** an area | The person's own square belongs to that area. The walls show where an area ends. |
-| **on** an object | The person's own square holds that object. Only objects you can be on. A person or a Christmas friend on a vehicle (car, bus, tractor, boat, canoe, lifeboat, rickshaw, wagon, sleigh, toboggan) is said to be **in** it, "She was in the car." / "Era în mașină."; a cat is **on** it, "She was on the car." (owner, 2026-12-05, GEN-078: people sit inside a vehicle, a cat on top). The meaning is the same. |
+| **on** an object | The person's own square holds that object. Only objects you can be on. A person or a Christmas character on a vehicle (car, bus, tractor, boat, canoe, lifeboat, rickshaw, wagon, sleigh, toboggan) is said to be **in** it, "She was in the car." / "Era în mașină."; a cat is **on** it, "She was on the car." (owner, 2026-12-05, GEN-078: people sit inside a vehicle, a cat on top). The meaning is the same. |
 | **in front of** a door or window | The door or window is on one side of the person's square. Both squares that share the door are in front of it. |
 | **edge** of the grid | The square has at least one side on the outline of its grid (including the outline around a cut corner). |
 | **corner of the grid** | The square has an outline side above or below it **and** an outline side left or right of it. On a plain rectangle these are the four corners; an irregular grid has more. |
@@ -343,7 +343,7 @@ are told from the hard tier up, in every kind of case.
 
 **Who is counted is named by the story** (owner, 2026-12-01): the detective's people are
 "person", "man" and "woman"; the cats "cat", "male" and "female"; the Christmas cast
-"friend", "boy" and "girl" ("She had exactly **1** other girl in her area."). A count of
+"character", "boy" and "girl" ("She had exactly **1** other girl in her area."). A count of
 anyone says no noun and names the find it counts, in every mode ("Counting the mouse,
 exactly **3** were in the **Hall**."), because the find is counted and is no person or
 cat (`EnStatements.sentence`, 2026-12-03). The sentences in the tables above are the
@@ -367,7 +367,7 @@ of reeds is one object of three squares.
 A case rule changes the rules for one case. The game shows it above the statements.
 
 - **No touching** (`rule notouch`): "No two people were next to each other, **not even
-  diagonally**, and the ruby was next to nobody." (cats and the mouse, friends and the
+  diagonally**, and the ruby was next to nobody." (cats and the mouse, characters and the
   lost thing in the other modes). No two pieces on the same grid stand on squares that
   touch by a side or a corner. *New here; borrowed from star-battle puzzles.* Expert tier.
   The sentence names the find apart from the people because the rule binds the silent piece
@@ -376,7 +376,7 @@ A case rule changes the rules for one case. The game shows it above the statemen
   until then "No two were next to each other, not even diagonally.", which named nobody).
 - **One false statement** (`rule liar`; "One liar" until 2026-12-08, owner: the rule is
   about a statement, not a person): "Exactly **one** statement on the people's cards is
-  **false**; all the others are true." ("the cats' cards", "the friends' cards"). Exactly
+  **false**; all the others are true." ("the cats' cards", "the characters' cards"). Exactly
   one of the statements made by the people is false; all the others are true. General
   clues and case rules are always true, which is why the sentence names the cards (owner,
   2026-12-08, the en-US book review; "Exactly **one** statement is **false**." until then).

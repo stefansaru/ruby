@@ -15,42 +15,52 @@ import 'fr_lessons.dart';
 import 'fr_names.dart';
 import 'fr_statements.dart';
 
-/// The forms of `{one}` in a lesson: (people, cats).
-const Map<String, (String, String, String)> _oneForms =
-    <String, (String, String, String)>{
-      '': ('personne', 'chat', 'ami'),
-      'une': ('une personne', 'un chat', 'un ami'),
-      'num': ('une', 'un', 'un'),
-      'la': ('la personne', 'le chat', "l'ami"),
-      'cette': ('cette personne', 'ce chat', 'cet ami'),
-      'seule': ('la seule personne', 'le seul chat', 'le seul ami'),
-      'suivante': ('la personne suivante', 'le chat suivant', "l'ami suivant"),
-      'UneSeule': ('Une seule personne', 'Un seul chat', 'Un seul ami'),
-      'uneAutre': ('une autre', 'un autre', 'un autre'),
-      // Whom a statement counts as a man: "homme" of people, "matou" of
-      // cats (owner, 2026-12-03; "mâle" until then), "garçon" at
-      // Christmas (owner, 2026-12-01).
-      'homme': ('homme', 'matou', 'garçon'),
-      'lHomme': ("l'homme", 'le matou', 'le garçon'),
-      // Whom the rule against touching speaks of. It binds the mouse too,
-      // so with the cats it names no cat (2026-12-01).
-      'personne': ('personne', 'aucun', 'personne'),
-      // "No {one} can be there" by the story (lesson 3; Gemini review +
-      // ChatGPT review, 2026-12-06: "Personne" spoke of people to the cats).
-      'Aucun': ('Personne', 'Aucun chat', 'Aucun ami'),
-      // "not about one {one}" (lesson 9, the owner's English of 2026-12-04;
-      // ChatGPT + Gemini review, 2026-12-06).
-      'dUnSeul': ("d'une seule personne", "d'un seul chat", "d'un seul ami"),
-    };
+/// The forms of `{one}` in a lesson: (people, cats, Christmas). The
+/// Christmas cast is "personnage", masculine (owner, 2026-12-08:
+/// characters; "ami" until then).
+const Map<String, (String, String, String)>
+_oneForms = <String, (String, String, String)>{
+  '': ('personne', 'chat', 'personnage'),
+  'une': ('une personne', 'un chat', 'un personnage'),
+  'num': ('une', 'un', 'un'),
+  'la': ('la personne', 'le chat', 'le personnage'),
+  'cette': ('cette personne', 'ce chat', 'ce personnage'),
+  'seule': ('la seule personne', 'le seul chat', 'le seul personnage'),
+  'suivante': (
+    'la personne suivante',
+    'le chat suivant',
+    'le personnage suivant',
+  ),
+  'UneSeule': ('Une seule personne', 'Un seul chat', 'Un seul personnage'),
+  'uneAutre': ('une autre', 'un autre', 'un autre'),
+  // Whom a statement counts as a man: "homme" of people, "matou" of
+  // cats (owner, 2026-12-03; "mâle" until then), "garçon" at
+  // Christmas (owner, 2026-12-01).
+  'homme': ('homme', 'matou', 'garçon'),
+  'lHomme': ("l'homme", 'le matou', 'le garçon'),
+  // Whom the rule against touching speaks of. It binds the mouse too,
+  // so with the cats it names no cat (2026-12-01).
+  'personne': ('personne', 'aucun', 'personne'),
+  // "No {one} can be there" by the story (lesson 3; Gemini review +
+  // ChatGPT review, 2026-12-06: "Personne" spoke of people to the cats).
+  'Aucun': ('Personne', 'Aucun chat', 'Aucun personnage'),
+  // "not about one {one}" (lesson 9, the owner's English of 2026-12-04;
+  // ChatGPT + Gemini review, 2026-12-06).
+  'dUnSeul': ("d'une seule personne", "d'un seul chat", "d'un seul personnage"),
+};
 
 /// The forms of `{ones}` and `{Ones}` in a lesson: (people, cats,
 /// Christmas).
 const Map<String, (String, String, String)> _onesForms =
     <String, (String, String, String)>{
-      '': ('personnes', 'chats', 'amis'),
-      'les': ('les personnes', 'les chats', 'les amis'),
-      'Les': ('Les personnes', 'Les chats', 'Les amis'),
-      'Certaines': ('Certaines personnes', 'Certains chats', 'Certains amis'),
+      '': ('personnes', 'chats', 'personnages'),
+      'les': ('les personnes', 'les chats', 'les personnages'),
+      'Les': ('Les personnes', 'Les chats', 'Les personnages'),
+      'Certaines': (
+        'Certaines personnes',
+        'Certains chats',
+        'Certains personnages',
+      ),
       'hommes': ('hommes', 'matous', 'garçons'),
       'femmes': ('femmes', 'chattes', 'filles'),
     };
@@ -112,8 +122,8 @@ mixin FrUi on WordingBase, FrCommon {
       // TODO 142. « la zone du rubis », not « sa zone », which read as the
       // finder's own (ChatGPT review + agent, 2026-12-07).
       (
-        'La personne qui a trouvé le rubis était la seule dans la zone du '
-            'rubis.',
+        // Owner, 2026-12-08: one pattern in every mode (ChatGPT's wording).
+        "La seule personne dans la même zone que le rubis l'a trouvé.",
         'thing',
       ),
     ],
@@ -125,13 +135,16 @@ mixin FrUi on WordingBase, FrCommon {
       // « seul avec », the glossary's term; « Le chat seul dans une zone
       // avec » read as a lonely cat (ChatGPT review + agent, 2026-12-07).
       (
-        "Le chat qui était seul avec la souris dans une zone l'a trouvée.",
+        "Le seul chat dans la même zone que la souris l'a trouvée.",
         'mouse',
       ),
     ],
     Mode.christmas => <(String, String)>[
       // owner, 2026-12-06 (review walkthrough): never two, as a grid may have an empty column.
-      ('Jamais deux amis dans une même ligne ou une même colonne.', 'friend'),
+      (
+        'Jamais deux personnages dans une même ligne ou une même colonne.',
+        'friend',
+      ),
       (
         // « ni ... ni »: each kind of place barred (ChatGPT review, 2026-12-07).
         "Les rennes n'entrent ni dans les maisons, ni dans les boutiques, ni "
@@ -140,7 +153,7 @@ mixin FrUi on WordingBase, FrCommon {
       ),
       ("Frosty ne va jamais à l'intérieur ni dans les véhicules.", 'frosty'),
       (
-        "L'ami qui était seul avec l'objet perdu dans une zone l'a trouvé.",
+        "Le seul personnage dans la même zone que l'objet perdu l'a trouvé.",
         'thing',
       ),
       // The English "Each case may add its own rule, shown under the grid."
@@ -156,7 +169,7 @@ mixin FrUi on WordingBase, FrCommon {
   /// the owner's English of 2026-12-05 (TODO 142).
   @override
   String objectUse(ObjectUse use, Mode mode, String object) {
-    final who = mode == Mode.christmas ? 'Les amis' : 'Les personnes';
+    final who = mode == Mode.christmas ? 'Les personnages' : 'Les personnes';
     return frTypo(switch (use) {
       ObjectUse.inside1 => '$who peuvent être dedans.',
       ObjectUse.inside2 =>
@@ -199,13 +212,13 @@ mixin FrUi on WordingBase, FrCommon {
 
   @override
   String packLine(String place, String size, int people, Mode mode) {
-    // The cats are counted as cats and the friends of Christmas as
-    // friends (owner, 2026-12-01); the silent piece is neither, so they
-    // are one fewer than [people].
+    // The cats are counted as cats and the cast of Christmas as
+    // characters (owner, 2026-12-08; friends from 2026-12-01 until then);
+    // the silent piece is neither, so they are one fewer than [people].
     final (one, n) = switch (mode) {
       Mode.detective => ('personne', people - 1),
       Mode.cat => ('chat', people - 1),
-      Mode.christmas => ('ami', people - 1),
+      Mode.christmas => ('personnage', people - 1),
     };
     return frTypo(
       '${name(NameKind.place, place)}  ·  $size  ·  $n '
@@ -463,6 +476,8 @@ mixin FrUi on WordingBase, FrCommon {
   @override
   Set<String> get sameAsEnglish => const <String>{
     'Ruby Detective Sudoku',
+    // The books' page range, the same words in French (2026-12-08).
+    'pages {from}–{to}',
     // The place, the same name (owner, 2026-12-08: simply "Paris").
     'Paris',
     // The object, the same word in French (2026-12-03).

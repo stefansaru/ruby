@@ -149,6 +149,19 @@ enum BookLine {
   promoFormats,
   promoHowTo,
   promoAtBack,
+
+  /// The pages of a case on two pages, in the chapter lists of the HTML
+  /// books: "pages {from}–{to}" (the renderer fills {from} and {to}).
+  /// Owner, 2026-12-08.
+  pagesRange,
+
+  /// The link on a spread's cards page to its grids: "Grids" (the
+  /// renderer prints "Grids → 95"). Owner, 2026-12-08.
+  gridsLink,
+
+  /// The link on a spread's grids page back to its cards: "Statements"
+  /// (the renderer prints "← Statements 94"). Owner, 2026-12-08.
+  statementsLink,
 }
 
 /// The lines of the printed books that each story says its own way.
@@ -455,7 +468,7 @@ abstract class Wording {
   /// "People can only be on the seat at the back." (the tractor), "People
   /// can stand on it." (one sits on it), "Nobody can be here." (it
   /// blocks). Cats: "Cats can sit on top of it." for a vehicle and a kind
-  /// of [CaseDef.climb]. Christmas: as the detective's with "Friends", and
+  /// of [CaseDef.climb]. Christmas: as the detective's with "Characters", and
   /// "Reindeer and Frosty can't be here." on a vehicle a rule of the case
   /// keeps them off ([Barred.kinds]).
   List<String> objectUseLines(CaseDef c, int kind, Mode mode);
@@ -549,9 +562,9 @@ abstract class Wording {
   /// [place] is the setting's id, [size] is "5x5" or "4x4 + 4x4". [people]
   /// is everyone on the grid, THE SILENT PIECE INCLUDED (it is what the
   /// header of a case counts). [mode] is the story the list is shown in:
-  /// the cats' list counts cats and the Christmas list friends (owner,
+  /// the cats' list counts cats and the Christmas list characters (owner,
   /// 2026-12-01), and the silent piece is neither, so both say one fewer:
-  /// "Home  ·  5x5  ·  4 cats", "Cabin  ·  5x5  ·  4 friends". The people
+  /// "Home  ·  5x5  ·  4 cats", "Cabin  ·  5x5  ·  4 characters". The people
   /// of a detective case are counted the same way since 2026-12-02, those
   /// who make a statement ("4 people"): the list said "4 people" where the
   /// cats' said "3 cats" for one case, and counted a wallet as a person
@@ -736,7 +749,7 @@ abstract class Wording {
   String bookPageAfter(String page);
 
   /// Who the line under a case's head counts: "3 people", "4 cats", "5
-  /// friends". [n] is already the count (the kitten counted with the
+  /// characters". [n] is already the count (the kitten counted with the
   /// cats).
   String bookCast(int n, Mode mode);
 

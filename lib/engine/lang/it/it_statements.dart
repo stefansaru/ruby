@@ -19,7 +19,8 @@
 ///   her was not ..." is "Nessuno tranne lei era ...".
 /// - Who is counted is named by the story (owner, 2026-12-01): persone,
 ///   uomini, donne; gatti, gatti maschi, gatte (the cats' sexes said
-///   softly, owner, 2026-12-03); at Christmas amici, ragazzi, ragazze.
+///   softly, owner, 2026-12-03); at Christmas personaggi, ragazzi,
+///   ragazze (owner, 2026-12-08: characters; amici until then).
 /// - The silent piece is a thing to every sentence, the mouse and the
 ///   kitten too (tutorial audit B1, owner 2026-12-03): "il **topo**", and
 ///   a statement that counts anyone says "Contando il topo, ...".
@@ -95,7 +96,7 @@ mixin ItCommon on WordingBase, ItNames {
 
   /// The no-touch rule without its ending, as a hint repeats it. "Nessuno"
   /// in every story: the rule binds the silent piece too (the mouse, the
-  /// lost star), so it names neither cats nor friends.
+  /// lost star), so it names neither cats nor characters.
   String noTouching(ItCast cast) =>
       'Nessuno era in una casella adiacente a quella di un altro';
 
@@ -111,25 +112,26 @@ mixin ItCommon on WordingBase, ItNames {
       ItCast.cats =>
         'Nessun gatto era in una casella adiacente a quella di un altro',
       ItCast.christmas =>
-        'Nessun amico era in una casella adiacente a quella di un altro',
+        'Nessun personaggio era in una casella adiacente a quella di un '
+            'altro',
     };
     final v = findWords(findOf(c, mode)).noun.withPre('a');
     return '$who, **nemmeno in diagonale**, e nessuno era adiacente $v.';
   }
 
-  /// "delle persone", "dei gatti", "degli amici": whose cards a liar
+  /// "delle persone", "dei gatti", "dei personaggi": whose cards a liar
   /// case's rule line speaks of (owner, 2026-12-08).
   String castOfWhom(ItCast cast) => switch (cast) {
     ItCast.people => 'delle persone',
     ItCast.cats => 'dei gatti',
-    ItCast.christmas => 'degli amici',
+    ItCast.christmas => 'dei personaggi',
   };
 
-  /// "le persone", "i gatti", "gli amici".
+  /// "le persone", "i gatti", "i personaggi".
   String castThe(ItCast cast) => switch (cast) {
     ItCast.people => 'le persone',
     ItCast.cats => 'i gatti',
-    ItCast.christmas => 'gli amici',
+    ItCast.christmas => 'i personaggi',
   };
 
   ItNoun objectOf(CaseDef c, int kind) => objectNoun(c.kinds[kind].name);
@@ -413,7 +415,7 @@ mixin ItStatements on WordingBase, ItNames, ItCommon {
 
   /// Who a statement counts, by the story: the noun for one and for
   /// several, and whether it is feminine ("nessuna persona", "nessun
-  /// gatto"). For anyone at all: "persona", "gatto", "amico".
+  /// gatto"). For anyone at all: "persona", "gatto", "personaggio".
   (String one, String many, bool fem) counted(Selector s, ItCast cast) {
     if (s.gender == Gender.male) {
       return switch (cast) {
@@ -432,7 +434,7 @@ mixin ItStatements on WordingBase, ItNames, ItCommon {
     return switch (cast) {
       ItCast.people => ('persona', 'persone', true),
       ItCast.cats => ('gatto', 'gatti', false),
-      ItCast.christmas => ('amico', 'amici', false),
+      ItCast.christmas => ('personaggio', 'personaggi', false),
     };
   }
 
@@ -623,7 +625,7 @@ mixin ItStatements on WordingBase, ItNames, ItCommon {
           // The group in front, out of the relative clause, as Spanish
           // does: "Tra tutti i gatti, era l'unica che ...".
           ItCast.cats => "Tra tutti i gatti, era l'$unique $what",
-          ItCast.christmas => "Tra tutti gli amici, era l'$unique $what",
+          ItCast.christmas => "Tra tutti i personaggi, era l'$unique $what",
         };
         return '$only; $thing ${phrase(c, test, neg: true, mode: mode)}.';
       case AllOthers(:final CellTest test):

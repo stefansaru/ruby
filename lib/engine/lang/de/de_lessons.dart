@@ -19,11 +19,11 @@
 ///   Maus", "der Stern". `{TheV}`: "Der Rubin". `{V:acc}`, `{V:dat}`.
 /// - `{culprit}`: "die Person, die den Rubin gefunden hat"; it ends with a
 ///   relative clause, so it stands at the end of a sentence.
-/// - `{one}`: Person, Katze, Freund; `{one:eine}` "eine Person" / "ein
-///   Freund"; `{one:einer}` (dative) "einer Person" / "einem Freund";
-///   `{one:die}` "die Person" / "der Freund"; `{one:keine}` "keine Person"
-///   / "kein Freund".
-/// - `{ones}`, `{Ones}`: Personen, Katzen, Freunde.
+/// - `{one}`: Person, Katze, Figur (all feminine; owner, 2026-12-08:
+///   characters, "Freund" until then); `{one:eine}` "eine Person";
+///   `{one:einer}` (dative) "einer Person"; `{one:die}` "die Person";
+///   `{one:keine}` "keine Person".
+/// - `{ones}`, `{Ones}`: Personen, Katzen, Figuren.
 /// - `{man}`: Mann, Kater, Junge; `{men}`, `{Men}`; `{women}`: Frauen,
 ///   Katzendamen, Mädchen.
 /// - `{sq:D3}`: "Spalte 4, Zeile 3", as `squareName` says it.

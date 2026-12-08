@@ -12,7 +12,7 @@ import 'model.dart';
 /// stores; the vehicle line of `landmarks` in lib/data/settings.dart and
 /// the toboggan). The one list the engine keeps of them (GEN-078; owner,
 /// 2026-12-05, "cats can be both on ("pe") the "vehicles", while people
-/// can be "inside" the vehicles"): a person or a Christmas friend on one
+/// can be "inside" the vehicles"): a person or a Christmas character on one
 /// is "in" it ("She was in the car.", "Era în mașină."), a cat "on" it
 /// ("She was on the car."), and the card of one says where in it one can
 /// be. The engine reads no data (GEN-023), so the names are here.

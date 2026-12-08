@@ -59,7 +59,7 @@
 /// | cat(s) | gato, gatos | "Contando el ratón, ..." where the mouse is counted too (2026-12-03) |
 /// | Santa, Mrs Claus | Papá Noel, Mamá Noel | owner, 2026-12-03; discs keep S and M |
 /// | potted plant | planta en maceta | 2026-12-03 (problem 49) |
-/// | (Christmas) one of them | amigo, amigos | everywhere (owner, 2026-12-01) |
+/// | (Christmas) one of them | personaje, personajes | everywhere, always masculine: "el único personaje" (owner, 2026-12-08: characters; amigo, amigos from 2026-12-01) |
 /// | card | tarjeta | |
 /// | token | ficha | |
 /// | to tap | tocar | |

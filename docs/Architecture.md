@@ -182,7 +182,7 @@ registers the font licences and builds the app with `themeFor`.
 | File | Job |
 |---|---|
 | `lib/engine/session.dart` | `CaseSession`: the player's placements, who is selected, what a tap does (`tap` returns placed, lifted, refused or ignored; after a wrong placement the selection stays, after a right one it moves on), who is next, who is `misplaced`, clashes, the squares to cross out (from people on their own squares only), the statements a card shows and the mark of each (open, met, broken), solved, and who a hint is about and why (worked out once per board). Pure Dart, so the screen decides nothing. |
-| `lib/screens/home_screen.dart` | The main page of three mode doors (`lib/widgets/mode_door.dart`, APP-UX-017, 2026-12-02); behind each, the Tutorial tab and a tab per tier, a row per case with a green tick when solved, and the "Generate a random case" button pinned under every level's tab, not the Tutorial's (`_randomBar`; owner 2026-12-03), with "Cancel" while a case is being made. The menu is `AppMenu`. |
+| `lib/screens/home_screen.dart` | The main page of three mode doors (`lib/widgets/mode_door.dart`, APP-UX-017, 2026-12-02), each with its mode's rules under its heads, the page scrolling (2026-12-08); behind each, the Tutorial tab and a tab per tier, a row per case with a green tick when solved, and the "Generate a random case" button pinned under every level's tab, not the Tutorial's (`_randomBar`; owner 2026-12-03), with "Cancel" while a case is being made. The menu is `AppMenu`. |
 | `lib/screens/app_menu.dart` | `AppMenu`, the three-dots menu, one widget for the case list and the case screen (2026-12-01): "Heads" or "Letters", the checked entries "Grid numbers", "Sound" and "Vibration", "Language", "Glossary", "Licences". No mode: since 2026-12-02 the mode is chosen by the doors of the main page only (APP-UX-017); `story` says whose wording the menu uses; `enabled: false` greys the menu (while a walkthrough leads). `showLanguages` is its list, in the player's order, reordered by drag and drop (2026-12-07, APP-L10N-002). |
 | `lib/screens/ask_dialog.dart` | The question "Leave the lesson?" with Stay and Leave (owner, 2026-12-02; APP-GAM-008). |
 | `lib/screens/hint_bar.dart` | The bar of a hint on the grid: the step's sentence, Previous, the count and Next (owner, 2026-12-01, problem 27). |
@@ -199,7 +199,8 @@ registers the font licences and builds the app with `themeFor`.
 | `lib/widgets/ui_art.dart` | The drawings of the screens themselves, each with its Material fallback (section 14, APP-UX-012). |
 | `lib/widgets/bar_title.dart` | A case title in the app bar: two lines, then scaled down (section 15). |
 | `lib/widgets/zoom_view.dart` | `ZoomView`: two fingers enlarge the grid, one moves it, a button brings it back (section 14). |
-| `lib/widgets/mode_door.dart` | A door of the main page, one mode's way in, drawn in the kit of APP-UX-012 and the mode's look of APP-UX-015 (APP-UX-017). |
+| `lib/widgets/mode_door.dart` | A door of the main page, one mode's way in, drawn in the kit of APP-UX-012 and the mode's look of APP-UX-015 (APP-UX-017), with what it is given under its heads (the mode's rules). |
+| `lib/widgets/mode_rules.dart` | `ModeRules`, the rule lines of a mode with the head of whom each is about (`rulesHeads`), drawn on its door (APP-UX-028, 2026-12-08; a card from the menu until then). |
 | `lib/widgets/pixel_undo.dart` | The undo arrow drawn pixel by pixel while the art has no `icon_undo` (APP-GAM-005, owner 2026-12-02). |
 | `lib/widgets/facing.dart` | Which way round an object with a back is drawn (APP-UX-016): to the nearer wall, a window seat to its outer wall (GEN-080). |
 | `lib/widgets/anchors.dart` | Which way round a long object with a fixed end is drawn (GEN-050). |
@@ -458,12 +459,12 @@ interface, and then in every language. The reasons are the translators' unless m
   *Why:* "Mal placée", "él/ella", Polish nouns that are only plural.
 - **The story is passed where words depend on it**: `rules(c, mode)` (the no-touch rule
   names nobody with the cats and at Christmas: it binds the mouse and the lost thing
-  too), `packLine(place, size, people, mode)` ("4 cats", "4 friends": the silent piece
+  too), `packLine(place, size, people, mode)` ("4 cats", "4 characters": the silent piece
   is neither). A lesson's `teaches` line goes through the same placeholder filling as
   its steps, so lesson 9's subtitle follows the story.
 - **Counted folk per story (owner, 2026-12-01).** Placeholders `{man}`, `{men}`, `{Men}`,
   `{women}`; every language says person/man/woman for the detective, cat/male/female
-  for the cats and friend/boy/girl at Christmas, and, with the cats and the mouse in the
+  for the cats and character/boy/girl at Christmas, and, with the cats and the mouse in the
   silent place, no noun or a neutral one where anyone is counted (the mouse is counted
   and is no cat). `test/lang/story_words_test.dart` keeps each language's words beside
   the test.

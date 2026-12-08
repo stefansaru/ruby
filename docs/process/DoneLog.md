@@ -1775,3 +1775,15 @@ are already done e.g. the paid app (266), we can approve the new store and reel 
   the Grid and Area pictures, larger and darker small type, cards inside the 0.6 in
   margin, bigger practice grids, the rock drawings under one name. The owner's list:
   Polish "postacie" kept, Italian "una piccola croce", the rest as recommended.
+
+## The rules on the doors of the main page (2026-12-08)
+
+- The rules of each mode stand on its door of the main page, under the heads, a head
+  beside each line, and the page scrolls up and down, upright and on its side (owner, for
+  release bravo: "the panels should contain the rules inline below the characters and the
+  whole page should be swipeable up and down"; rulings "Door + rules card", "The three
+  panels stacked"). The three rules entries of the menu and their card are gone
+  (`lib/screens/rules_card.dart` removed; `ModeRules`, `rulesHeads` in
+  `lib/widgets/mode_rules.dart`). APP-UX-017, APP-UX-028 and APP-UX-033 amended;
+  `test/screens/home_rules_test.dart` (every language, upright and on its side); pictures
+  in `output/home_rules/`.

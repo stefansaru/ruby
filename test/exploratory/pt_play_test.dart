@@ -251,7 +251,12 @@ void main() {
           await tester.pumpAndSettle();
           if (!wide) await save('home', words: true);
 
-          // Through the door, to the Very hard tab and the case.
+          // Through the door, to the Very hard tab and the case. The page
+          // scrolls since 2026-12-08: the door is brought into view first.
+          await tester.ensureVisible(
+            find.byKey(ValueKey<String>('door-${mode.name}')),
+          );
+          await tester.pump();
           await tester.tap(
             find.byKey(ValueKey<String>('door-${mode.name}')),
           );
@@ -457,14 +462,6 @@ void main() {
           await tester.pumpAndSettle();
           await save('languages', words: true);
           await pop();
-          for (final m in Mode.values) {
-            await tester.tap(find.byType(AppMenu).last);
-            await tester.pumpAndSettle();
-            await tester.tap(find.byKey(ValueKey<String>('menu-rules-${m.name}')));
-            await tester.pumpAndSettle();
-            await save('rules_${m.name}', words: true);
-            await pop();
-          }
           await tester.tap(find.byType(AppMenu).last);
           await tester.pumpAndSettle();
           await tester.tap(find.text(words.glossaryLabel).last);

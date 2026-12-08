@@ -85,6 +85,11 @@ mixin EsBook on WordingBase, EsNames {
     BookLine.promoFormats => 'PDF en A4 y PDF en US Letter',
     BookLine.promoHowTo => 'Cómo se juega y un glosario con dibujos',
     BookLine.promoAtBack => 'Todas las soluciones al final',
+    // Owner, 2026-12-08: the HTML books' page range and the links
+    // between a spread's cards and its grids.
+    BookLine.pagesRange => 'páginas {from}–{to}',
+    BookLine.gridsLink => 'Tableros',
+    BookLine.statementsLink => 'Declaraciones',
   };
 
   @override
@@ -116,7 +121,7 @@ mixin EsBook on WordingBase, EsNames {
       Mode.christmas =>
         'Algunas declaraciones te ayudan a saber en qué casillas puede '
             'estar lo que se ha perdido. Puedes usarlas antes de colocar a '
-            'todos los amigos.',
+            'todos los personajes.',
     },
     BookModeLine.step1 => switch (mode) {
       Mode.detective =>
@@ -128,9 +133,9 @@ mixin EsBook on WordingBase, EsNames {
             'son verdaderas, salvo que el caso diga que exactamente una es '
             'falsa.',
       Mode.christmas =>
-        '**Lee.** La tarjeta de cada amigo tiene sus declaraciones. Todas '
-            'son verdaderas, salvo que el caso diga que exactamente una es '
-            'falsa.',
+        '**Lee.** La tarjeta de cada personaje tiene sus declaraciones. '
+            'Todas son verdaderas, salvo que el caso diga que exactamente una '
+            'es falsa.',
     },
     BookModeLine.step2 => switch (mode) {
       Mode.detective =>
@@ -144,8 +149,8 @@ mixin EsBook on WordingBase, EsNames {
             'caso: los gatos pueden estar sobre algunos objetos, pero otros '
             'bloquean sus casillas. Los gatos no entran en el agua.',
       Mode.christmas =>
-        '**Coloca.** Pon a cada amigo en una casilla. **Nunca dos** '
-            'amigos en una misma fila o columna. Mira las listas de objetos '
+        '**Coloca.** Pon a cada personaje en una casilla. **Nunca dos** '
+            'personajes en una misma fila o columna. Mira las listas de objetos '
             'del caso: sobre algunos se puede estar y otros bloquean sus '
             'casillas.',
     },
@@ -164,10 +169,10 @@ mixin EsBook on WordingBase, EsNames {
             'gato: ese gato lo **encontró**.',
       Mode.christmas =>
         '**Encuentra.** **Lo que se ha perdido** no tiene tarjeta propia. '
-            'Cuando hayas colocado a todos los amigos, quedarán una fila y '
-            'una columna sin amigos. Lo que se ha perdido está en la casilla '
-            'donde se cruzan. En esa zona hay un solo amigo: ese amigo lo '
-            '**encontró**.',
+            'Cuando hayas colocado a todos los personajes, quedarán una fila '
+            'y una columna sin personajes. Lo que se ha perdido está en la '
+            'casilla donde se cruzan. En esa zona hay un solo personaje: ese '
+            'personaje lo **encontró**.',
     },
     BookModeLine.example => switch (mode) {
       Mode.detective =>
@@ -190,7 +195,7 @@ mixin EsBook on WordingBase, EsNames {
     BookModeLine.onePerLine => switch (mode) {
       Mode.detective => 'Como mucho una persona por fila y por columna.',
       Mode.cat => 'Como mucho un gato por fila y por columna.',
-      Mode.christmas => 'Como mucho un amigo por fila y por columna.',
+      Mode.christmas => 'Como mucho un personaje por fila y por columna.',
     },
   };
 
@@ -265,7 +270,7 @@ mixin EsBook on WordingBase, EsNames {
             'tablero. Las columnas se numeran de izquierda a derecha y las '
             'filas de arriba abajo. Para nombrar una casilla, usa los dos '
             'números: **columna 3, fila 2**. En cada fila y en cada columna '
-            'hay como mucho un amigo.',
+            'hay como mucho un personaje.',
     },
     'others' => switch (mode) {
       Mode.detective =>
@@ -282,8 +287,9 @@ mixin EsBook on WordingBase, EsNames {
             'más, ni más ni menos.',
       Mode.christmas =>
         'No cuentes a quien habla. Si la declaración dice que también '
-            'debes contar la estrella, cuéntala junto con los demás amigos de '
-            'la zona. Si nombra un grupo, como los amigos con sombrero, '
+            'debes contar la estrella, cuéntala junto con los demás '
+            'personajes de la zona. Si nombra un grupo, como los personajes '
+            'con sombrero, '
             'cuenta solo ese grupo. **Exactamente 1 más** quiere decir que '
             'hay uno más, ni más ni menos.',
     },
@@ -297,7 +303,7 @@ mixin EsBook on WordingBase, EsNames {
             'declaración. Si la declaración dice además que el ratón no '
             'cumple esa condición, tenlo en cuenta.',
       Mode.christmas =>
-        'Quien habla es el único amigo que cumple lo que dice la '
+        'Quien habla es el único personaje que cumple lo que dice la '
             'declaración. Si la declaración dice además que lo que se ha '
             'perdido no cumple esa condición, tenlo en cuenta.',
     },

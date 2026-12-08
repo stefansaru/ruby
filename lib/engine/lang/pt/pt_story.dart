@@ -59,10 +59,12 @@ mixin PtStory on WordingBase, PtNames, PtCommon {
   /// "está", "estão": the verb of [find] as a subject.
   String esta(Find find) => isPlural(findNoun(find)) ? 'estão' : 'está';
 
-  /// "uma" and "pessoa", "um" and "gato", "um" and "amigo" (Christmas):
-  /// one of those who make statements.
+  /// "uma" and "pessoa", "um" and "gato", "um" and "personagem"
+  /// (Christmas; "uma personagem" in Portugal, [personagemFem]; owner,
+  /// 2026-12-08: characters, "amigo" until then): one of those who make
+  /// statements.
   (String, String) umDeles(CaseDef c, Mode mode) => c.lost != null
-      ? ('um', 'amigo')
+      ? (personagemFem ? 'uma' : 'um', 'personagem')
       : (gatos(c, mode) ? ('um', 'gato') : ('uma', 'pessoa'));
 
   @override
@@ -146,10 +148,10 @@ mixin PtStory on WordingBase, PtNames, PtCommon {
             'que sobrar. O único gato na mesma área foi quem o **achou**.',
       ),
       Mode.christmas => (
-        'amigo',
-        '**Nunca dois** amigos',
+        'personagem',
+        '**Nunca dois** personagens',
         '**Descubra.** O que está **perdido** não tem uma afirmação própria: '
-            'procure-o no quadrado que sobrar. O único amigo na mesma área '
+            'procure-o no quadrado que sobrar. O único personagem na mesma área '
             'foi quem o **achou**.',
       ),
     };

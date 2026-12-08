@@ -27,11 +27,12 @@ mixin FrStory on WordingBase, FrCommon, FrStatements {
       ? ''
       : ' (${traits.map((String t) => name(NameKind.trait, t)).join(', ')})';
 
-  /// "une personne", "un chat", "un ami": one of those who make
-  /// statements, counted (Christmas "un ami" since 2026-12-01, owner; it
-  /// was "un d'entre eux").
+  /// "une personne", "un chat", "un personnage": one of those who make
+  /// statements, counted (Christmas "un personnage" since 2026-12-08,
+  /// owner: characters; "un ami" from 2026-12-01, and "un d'entre eux"
+  /// before that).
   String oneOf(CaseDef c, Mode mode) => c.lost != null
-      ? 'un ami'
+      ? 'un personnage'
       : (mode == Mode.cat ? 'un chat' : 'une personne');
 
   /// « **Le rubis perdu.** Il y a exactement une personne dans sa zone. »
@@ -113,11 +114,11 @@ mixin FrStory on WordingBase, FrCommon, FrStatements {
             'perdu.',
       ),
       Mode.christmas => (
-        'ami',
-        'amis',
+        'personnage',
+        'personnages',
         'il',
         "**Ce qui est perdu** n'a pas de déclaration propre : cherchez-le",
-        "Le seul ami dans la même zone l'a **trouvé**.",
+        "Le seul personnage dans la même zone l'a **trouvé**.",
       ),
     };
     final read =
@@ -348,7 +349,7 @@ mixin FrHints on WordingBase, FrCommon, FrStatements, FrStory {
       // The mouse as the other finds since 2026-12-03 (tutorial audit B1;
       // until then "ils sont exactement deux dans la zone de la souris").
       final (String only, String one) = c.lost != null
-          ? ('Un seul ami', '**un** ami')
+          ? ('Un seul personnage', '**un** personnage')
           : mode == Mode.cat
           ? ('Un seul chat', '**un** chat')
           : ('Une seule personne', '**une** personne');

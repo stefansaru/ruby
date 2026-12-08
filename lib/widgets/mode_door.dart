@@ -2,7 +2,10 @@
 /// small screen of that mode in the kit of APP-UX-012 and the mode's look
 /// of APP-UX-015: a card whose top is the wooden bar, with the mode's bar
 /// ornaments on its band and the mode's name in cream, and under it the
-/// mode's paper with a few heads of its cast.
+/// mode's paper with a few heads of its cast and, under them, the mode's
+/// rules (owner, 2026-12-08: "the panels should contain the rules inline
+/// below the characters"; `ModeDoor.rules`). The door is as tall as what
+/// it holds.
 ///
 /// No drawing of its own (agent, 2026-12-02): a drawn door can take its
 /// place later (TODO). The look is the theme's where the door stands: the
@@ -23,6 +26,7 @@ class ModeDoor extends StatefulWidget {
     required this.label,
     required this.heads,
     required this.onPressed,
+    this.rules,
     super.key,
   });
 
@@ -34,6 +38,10 @@ class ModeDoor extends StatefulWidget {
   final List<String> heads;
 
   final VoidCallback onPressed;
+
+  /// What stands under the heads on the door's paper: the mode's rule
+  /// lines (APP-UX-017, 2026-12-08); none, the heads alone.
+  final Widget? rules;
 
   /// The height of the door's bar under its band, and of its name.
   static const double barHeight = 54;
@@ -54,12 +62,13 @@ class ModeDoor extends StatefulWidget {
   /// The room above and below the row of heads on the door's paper.
   static const double paperRoom = 16;
 
-  /// The height a door asks for (APP-UX-017, "Spread to fill the screen",
-  /// owner, 2026-12-04): its frame, a band (every door the same height,
-  /// whether its mode has a band or not), its bar, its heads with room
-  /// round them. The main page gives what is left to the gaps.
-  static const double height =
-      4 + 8 + ModeLook.bandHeight + barHeight + headSize + 2 * paperRoom;
+  /// The room at the sides of the rules on the door's paper.
+  static const double rulesRoom = 14;
+
+  /// The room under the heads, above and below the rules (owner,
+  /// 2026-12-08: "tighter"; 16 under the heads, 8 above the rules and 14
+  /// below them until then).
+  static const double rulesGap = 8;
 
   /// A door with no band on its bar (the detective's, without its hat
   /// since 2026-12-04, "Everywhere in Detective"; APP-UX-015) has a thin
@@ -108,7 +117,10 @@ class _ModeDoorState extends State<ModeDoor> {
                 padding: const EdgeInsets.symmetric(horizontal: 12),
                 child: FittedBox(
                   fit: BoxFit.scaleDown,
-                  child: Text(widget.label, maxLines: 1, style: name),
+                  // Said once, as the button's name.
+                  child: ExcludeSemantics(
+                    child: Text(widget.label, maxLines: 1, style: name),
+                  ),
                 ),
               ),
             ),
@@ -132,44 +144,77 @@ class _ModeDoorState extends State<ModeDoor> {
           for (final key in widget.heads)
             if (art?.drawing(key) case final ui.Image image) image,
         ];
-        return PaperBackground(
-          child: Center(
-            child: FittedBox(
-              fit: BoxFit.scaleDown,
-              child: Padding(
-                padding: const EdgeInsets.symmetric(
-                  horizontal: 8,
-                  vertical: ModeDoor.paperRoom,
-                ),
-                child: Row(
-                  mainAxisSize: MainAxisSize.min,
-                  children: <Widget>[
-                    for (final image in drawn)
-                      Padding(
-                        padding: const EdgeInsets.symmetric(
-                          horizontal: ModeDoor.headGap / 2,
-                        ),
-                        child: RawImage(
-                          image: image,
-                          width: ModeDoor.headSize,
-                          height: ModeDoor.headSize,
-                          filterQuality: UiArt.iconFilter,
-                        ),
+        final rules = widget.rules;
+        final heads = Center(
+          child: FittedBox(
+            fit: BoxFit.scaleDown,
+            child: Padding(
+              // Less room under the heads when the rules follow (owner,
+              // 2026-12-08: "tighter").
+              padding: EdgeInsets.fromLTRB(
+                8,
+                ModeDoor.paperRoom,
+                8,
+                rules == null ? ModeDoor.paperRoom : ModeDoor.rulesGap,
+              ),
+              child: Row(
+                key: const ValueKey<String>('door-heads'),
+                mainAxisSize: MainAxisSize.min,
+                children: <Widget>[
+                  for (final image in drawn)
+                    Padding(
+                      padding: const EdgeInsets.symmetric(
+                        horizontal: ModeDoor.headGap / 2,
                       ),
-                  ],
-                ),
+                      child: RawImage(
+                        image: image,
+                        width: ModeDoor.headSize,
+                        height: ModeDoor.headSize,
+                        filterQuality: UiArt.iconFilter,
+                      ),
+                    ),
+                ],
               ),
             ),
+          ),
+        );
+        return PaperBackground(
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: <Widget>[
+              heads,
+              if (rules != null) ...<Widget>[
+                // A thin line of the mode's ink between the cast and the
+                // rules.
+                Padding(
+                  padding: const EdgeInsets.symmetric(
+                    horizontal: ModeDoor.rulesRoom,
+                  ),
+                  child: Container(
+                    height: 1,
+                    color: look.ink.withValues(alpha: 0.3),
+                  ),
+                ),
+                Padding(
+                  padding: const EdgeInsets.fromLTRB(
+                    ModeDoor.rulesRoom,
+                    ModeDoor.rulesGap,
+                    ModeDoor.rulesRoom,
+                    ModeDoor.rulesGap,
+                  ),
+                  child: rules,
+                ),
+              ],
+            ],
           ),
         );
       },
     );
     final face = Column(
+      mainAxisSize: MainAxisSize.min,
       crossAxisAlignment: CrossAxisAlignment.stretch,
-      children: <Widget>[
-        bar,
-        Expanded(child: ClipRect(child: paper)),
-      ],
+      children: <Widget>[bar, paper],
     );
     // The card's dark edge round the whole door; without the panel a
     // Material card of the mode's ink.
@@ -185,10 +230,13 @@ class _ModeDoorState extends State<ModeDoor> {
       ),
       child: face,
     );
+    // The door is a button named by its mode; its rule lines are read
+    // after the name.
     return Semantics(
       button: true,
+      container: true,
       label: widget.label,
-      excludeSemantics: true,
+      excludeSemantics: widget.rules == null,
       child: GestureDetector(
         behavior: HitTestBehavior.opaque,
         onTapDown: (_) => _press(true),

@@ -82,24 +82,24 @@ mixin DeStory on WordingBase, DeCommon, DeStatements {
         'Die einzige Katze im selben Bereich hat es **gefunden**.',
       ),
       Mode.christmas => (
-        'Freund',
-        'Freunde',
+        'Figur',
+        'Figuren',
         'Was **verloren** ist,',
-        'Der einzige Freund im selben Bereich hat es **gefunden**.',
+        'Die einzige Figur im selben Bereich hat es **gefunden**.',
       ),
     };
-    final xmas = mode == Mode.christmas;
+    // Every cast word is feminine since "Figur" (owner, 2026-12-08;
+    // "Jeder Freund ... er" until then).
     final read =
-        '**Lesen.** ${xmas ? 'Jeder' : 'Jede'} $who sagt, wo '
-        '${xmas ? 'er' : 'sie'} war. Jede Aussage ist wahr, außer wenn der '
-        'Fall sagt, dass eine falsch ist.';
+        '**Lesen.** Jede $who sagt, wo sie war. Jede Aussage ist wahr, '
+        'außer wenn der Fall sagt, dass eine falsch ist.';
     final light = mode == Mode.cat
         ? 'Ein dunkler Gegenstand füllt sein Feld; auf einem hellen kann '
               'eine Katze sein. Katzen gehen nicht ins Wasser.'
         : 'Ein dunkler Gegenstand füllt sein Feld; auf einem hellen kann '
               'man stehen.';
     final place =
-        '**Setzen.** Setze ${xmas ? 'jeden' : 'jede'} $who auf ein Feld. **Nie zwei** $whos in '
+        '**Setzen.** Setze jede $who auf ein Feld. **Nie zwei** $whos in '
         'einer Zeile oder einer Spalte. $light';
     final find =
         '**Finden.** $last hat keine eigene Aussage: Suche es auf dem Feld, '
@@ -366,13 +366,17 @@ mixin DeHints on WordingBase, DeCommon, DeStatements, DeStory {
             '${two ? 'dort ' : ''}besetzt.';
       case Technique.lastInLine:
         final (grid, isRow, index) = s.line!;
-        final line = isRow ? '**Zeile ${index + 1}**' : '**Spalte ${index + 1}**';
+        final line = isRow
+            ? '**Zeile ${index + 1}**'
+            : '**Spalte ${index + 1}**';
         return 'In $line${ofGrid(grid)} muss jemand sein, und nur '
             '${named(s.person)} kann noch dort sein.';
       case Technique.oneFreeSquare:
         final (grid, isRow, index) = s.line!;
         final cell = c.cells[s.square!];
-        final line = isRow ? '**Zeile ${index + 1}**' : '**Spalte ${index + 1}**';
+        final line = isRow
+            ? '**Zeile ${index + 1}**'
+            : '**Spalte ${index + 1}**';
         final across = isRow
             ? '**Spalte ${cell.col + 1}**'
             : '**Zeile ${cell.row + 1}**';
@@ -381,7 +385,8 @@ mixin DeHints on WordingBase, DeCommon, DeStatements, DeStory {
             'niemand sonst kann in $across${ofGrid(grid)} sein.';
       case Technique.intersection:
         final line = s.line;
-        final left = 'Jedes Feld, das ${pieceFuerOrAnyone(c, s.person, mode)} '
+        final left =
+            'Jedes Feld, das ${pieceFuerOrAnyone(c, s.person, mode)} '
             'übrig ist,';
         if (line != null) {
           final (grid, isRow, index) = line;

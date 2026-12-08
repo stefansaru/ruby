@@ -20,7 +20,6 @@ import 'package:ruby/services/sounds.dart';
 import 'package:ruby/services/store.dart';
 import 'package:ruby/widgets/art.dart';
 import 'package:ruby/widgets/door_route.dart';
-import 'package:ruby/widgets/mode_door.dart';
 import 'package:ruby/widgets/motion.dart';
 import 'package:ruby/widgets/ui_art.dart';
 
@@ -283,9 +282,14 @@ void main() {
     await _app(tester);
     await tester.pump();
     await tester.pump(const Duration(milliseconds: 50));
-    // The Christmas door is still off the screen, but touched in its place.
-    expect(_doorShift(tester, Mode.christmas).dx.abs(), greaterThan(300));
-    await tester.tap(door(Mode.christmas));
+    // The Detective door is still off the screen, but touched in its place
+    // (the doors below it may be below the fold since the page scrolls,
+    // 2026-12-08; it was the Christmas door until then).
+    // (It lands first: 50 ms in, it is still well away.)
+    expect(_doorShift(tester, Mode.detective).dx.abs(), greaterThan(200));
+    await tester.tapAt(
+      tester.getRect(door(Mode.detective)).topCenter + const Offset(0, 60),
+    );
     await tester.pump();
     for (final mode in HomeScreen.doors) {
       expect(_doorShift(tester, mode), Offset.zero, reason: mode.name);
@@ -293,7 +297,7 @@ void main() {
     expect(_pops(heard), 0, reason: 'nothing was seen landing');
     await tester.pumpAndSettle();
     expect(find.byType(ModeListScreen), findsOneWidget);
-    expect(Progress.mode.value, Mode.christmas);
+    expect(Progress.mode.value, Mode.detective);
   });
 
   testWidgets('APP-UX-020 a door opens into its list and Back closes it '
@@ -302,8 +306,11 @@ void main() {
     _phone(tester, const Size(360, 780));
     await _app(tester, art: true);
     await tester.pumpAndSettle();
+    // The page scrolls since 2026-12-08: the door brought into view.
+    await tester.ensureVisible(door(Mode.cat));
+    await tester.pumpAndSettle();
     final from = tester.getRect(door(Mode.cat));
-    await tester.tap(door(Mode.cat));
+    await tester.tapAt(from.topCenter + const Offset(0, 60));
     await tester.pump();
     await tester.pump();
     final route = ModalRoute.of(tester.element(find.byType(ModeListScreen)))!;
@@ -385,9 +392,9 @@ void main() {
     expect(_pops(heard), 0);
   });
 
-  testWidgets('APP-UX-017 the doors spread to fill the page: four equal '
-      'gaps of at least 28, above, between and below the doors; on a '
-      'short phone they shrink and nothing scrolls', (tester) async {
+  testWidgets('APP-UX-017 the doors stand 28 apart, with 28 above the '
+      'first and below the last, the page scrolling (since 2026-12-08; '
+      'spread to fill the page before)', (tester) async {
     for (final logical in <Size>[
       const Size(360, 780),
       const Size(411, 914),
@@ -401,28 +408,28 @@ void main() {
       final rects = <Rect>[
         for (final mode in HomeScreen.doors) tester.getRect(door(mode)),
       ];
-      final gaps = <double>[
-        for (var i = 1; i < rects.length; i++)
+      for (var i = 1; i < rects.length; i++) {
+        expect(
           rects[i].top - rects[i - 1].bottom,
-      ];
-      expect(gaps.first, closeTo(gaps.last, 0.01), reason: '$logical');
-      expect(gaps.first, greaterThanOrEqualTo(HomeScreen.doorGap));
-      // Four equal gaps (owner, 2026-12-04: "Please make 4 equidistant
-      // spaces"): above the first door and below the last as between them.
-      final body = tester.getRect(find.byType(LayoutBuilder).first);
-      expect(rects.first.top - body.top, closeTo(gaps.first, 0.01));
-      expect(body.bottom - rects.last.bottom, closeTo(gaps.first, 0.01));
-      expect(rects.last.bottom, lessThanOrEqualTo(logical.height));
-      if (logical.height >= 780) {
-        // The doors at their own height; the room shared by four gaps.
-        expect(rects.first.height, ModeDoor.height, reason: '$logical');
-        expect(gaps.first, greaterThan(HomeScreen.doorGap));
-      } else {
-        expect(rects.first.height, lessThan(ModeDoor.height));
+          closeTo(HomeScreen.doorGap, 0.01),
+          reason: '$logical',
+        );
       }
+      final body = tester.getRect(find.byType(LayoutBuilder).first);
+      expect(rects.first.top - body.top, closeTo(HomeScreen.doorGap, 0.01));
+      // The page is longer than the screen: it scrolls to the last door.
+      expect(rects.last.bottom, greaterThan(body.bottom), reason: '$logical');
+      await tester.drag(
+        find.byKey(const ValueKey<String>('home-scroll')),
+        const Offset(0, -3000),
+      );
+      await tester.pumpAndSettle();
+      expect(
+        body.bottom - tester.getRect(door(HomeScreen.doors.last)).bottom,
+        closeTo(HomeScreen.doorGap, 0.01),
+        reason: '$logical',
+      );
     }
-    expect(HomeScreen.spread(1000).gap, (1000 - 3 * ModeDoor.height) / 4);
-    expect(HomeScreen.spread(300).gap, HomeScreen.doorGap);
   });
 
   testWidgets('APP-UX-015 no hat in Detective: no band on its list or its '

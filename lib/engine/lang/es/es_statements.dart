@@ -16,10 +16,11 @@
 ///   except her was not ..." is "Nadie excepto ella estaba ...".
 /// - Who is counted is named by the story (owner, 2026-12-01): personas,
 ///   hombres, mujeres; gatos, gatos machos, gatas (owner, 2026-12-03,
-///   D3: "machos" and "hembras" read like a zoo); at Christmas amigos,
-///   chicos, chicas. "El único que" / "la única que" has no noun with the
-///   cats and at Christmas: "la única amiga" would be the only one among
-///   the girls.
+///   D3: "machos" and "hembras" read like a zoo); at Christmas personajes,
+///   chicos, chicas (owner, 2026-12-08: characters; amigos until then).
+///   "El único que" / "la única que" has no noun with the cats: "la única
+///   gata" would be the only one among the females. At Christmas the noun
+///   is masculine for everyone: "el único personaje que".
 /// - The silent piece is a thing to every sentence, the mouse and the
 ///   kitten too (tutorial audit B1, owner 2026-12-03: "Cat cards say
 ///   it"): "el **ratón**", never the silent piece's name, and a statement
@@ -89,16 +90,16 @@ mixin EsCommon on WordingBase, EsNames {
 
   /// The no-touch rule without its ending, as a hint repeats it. "Nadie"
   /// in every story: the rule binds the silent piece too (the mouse, the
-  /// lost star), so it names neither cats nor friends.
+  /// lost star), so it names neither cats nor characters.
   String noTouching(EsCast cast) =>
       'Nadie estaba en una casilla contigua a la de otro';
 
-  /// "las personas", "los gatos", "los amigos": the cast of [cast] with
-  /// its article.
+  /// "las personas", "los gatos", "los personajes": the cast of [cast]
+  /// with its article.
   String castWithLos(EsCast cast) => switch (cast) {
     EsCast.people => 'las personas',
     EsCast.cats => 'los gatos',
-    EsCast.christmas => 'los amigos',
+    EsCast.christmas => 'los personajes',
   };
 
   /// The no-touching rule of [c], as the rule line and its hint say it:
@@ -336,7 +337,7 @@ mixin EsStatements on WordingBase, EsNames, EsCommon {
 
   /// Who a statement counts, by the story: the noun for one and for
   /// several, and whether it is feminine ("ninguna persona", "ningún
-  /// gato"). For anyone at all: "persona", "gato", "amigo". A statement
+  /// gato"). For anyone at all: "persona", "gato", "personaje". A statement
   /// that counts the mouse too says "Contando el ratón" and no noun.
   (String one, String many, bool fem) counted(Selector s, EsCast cast) {
     if (s.gender == Gender.male) {
@@ -356,7 +357,7 @@ mixin EsStatements on WordingBase, EsNames, EsCommon {
     return switch (cast) {
       EsCast.people => ('persona', 'personas', true),
       EsCast.cats => ('gato', 'gatos', false),
-      EsCast.christmas => ('amigo', 'amigos', false),
+      EsCast.christmas => ('personaje', 'personajes', false),
     };
   }
 
@@ -523,8 +524,11 @@ mixin EsStatements on WordingBase, EsNames, EsCommon {
           EsCast.cats =>
             'De todos los gatos, era ${female ? 'la' : 'el'} $unique que '
                 '${phrase(c, test, mode: mode)}',
+          // "el único personaje" for him and her alike (owner, 2026-12-08:
+          // characters; "De todos los amigos, era la única que ..." until
+          // then).
           EsCast.christmas =>
-            'De todos los amigos, era ${female ? 'la' : 'el'} $unique que '
+            'Era el **${term('only', 'único')}** personaje que '
                 '${phrase(c, test, mode: mode)}',
         };
         return '$only; $thing ${phrase(c, test, neg: true, mode: mode)}.';
@@ -670,11 +674,13 @@ mixin EsStatements on WordingBase, EsNames, EsCommon {
     String named(int k) => objectMark(c.kinds[k], ruleNoun(c, k).word);
     final up = <String>[
       for (final k in kinds)
-        if (!esInKinds.contains(c.kinds[k].name)) '${ruleNoun(c, k).al} ${named(k)}',
+        if (!esInKinds.contains(c.kinds[k].name))
+          '${ruleNoun(c, k).al} ${named(k)}',
     ];
     final into = <String>[
       for (final k in kinds)
-        if (esInKinds.contains(c.kinds[k].name)) 'en ${ruleNoun(c, k).el} ${named(k)}',
+        if (esInKinds.contains(c.kinds[k].name))
+          'en ${ruleNoun(c, k).el} ${named(k)}',
     ];
     if (into.isEmpty) {
       return 'Los gatos también pueden subirse ${joined(up, 'y')}.';

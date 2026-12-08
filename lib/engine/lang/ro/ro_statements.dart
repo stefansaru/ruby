@@ -16,8 +16,9 @@
 ///   on: "exact **2** persoane", "exact **20** de persoane".
 /// - Who a statement counts depends on the story: people ("persoană",
 ///   "bărbat", "femeie"); with the cats "motan" and "pisică femelă" by sex (owner, 2026-12-03; "mascul" and "femelă" until then; "pisică femelă" since owner, 2026-12-06 (review walkthrough)), and "pisici" for cats counted by a look ("pisici" may mean any cat, owner 2026-12-03);
-///   the friends at Christmas ("prieten", "băiat", "fată"). Owner's ruling
-///   of 2026-12-01. The silent piece is a thing to every sentence, the
+///   the characters at Christmas ("personaj", "băiat", "fată"). Owner's
+///   ruling of 2026-12-01 (owner, 2026-12-08: personaj; prieten until
+///   then). The silent piece is a thing to every sentence, the
 ///   mouse and the kitten too (owner, 2026-12-03, "Cat cards say it":
 ///   until then a mouse was counted among "animale" and called by the
 ///   silent piece's name). A sentence that counts the thing with everyone
@@ -47,7 +48,7 @@ const Set<String> roInKinds = <String>{
 };
 
 /// The vehicles one is "pe" and not "în" in Romanian, a person and a
-/// Christmas friend too: "pe sanie", "pe sania de lemn" (owner,
+/// Christmas character too: "pe sanie", "pe sania de lemn" (owner,
 /// 2026-12-07, problem 119: "please write 'pe' instead of 'în' sanie").
 /// One sits on a sledge, not inside it; GEN-078's "in a vehicle" holds for
 /// the others.
@@ -101,7 +102,7 @@ mixin RoCommon on WordingBase, RoNames {
 
   /// True when one on object [kind] of [c], told in [mode], is "în" it and
   /// not "pe" it: the [roInKinds], and a vehicle for a person or a
-  /// Christmas friend (GEN-078) but the sledges of [roOnVehicles].
+  /// Christmas character (GEN-078) but the sledges of [roOnVehicles].
   bool roIn(CaseDef c, int kind, Mode mode) =>
       roInKinds.contains(c.kinds[kind].name) ||
       (insideVehicle(c, kind, mode) &&
@@ -229,7 +230,8 @@ mixin RoCommon on WordingBase, RoNames {
     final tail = s.trait == null
         ? ''
         : ' ${s.negate ? 'fără' : 'cu'} **${name(NameKind.trait, s.trait!)}**';
-    if (xmas) return RoWho('prieten', 'prieteni', fem: false, tail: tail);
+    // Neuter "personaj": "niciun personaj", "2 personaje".
+    if (xmas) return RoWho('personaj', 'personaje', fem: false, tail: tail);
     if (cat) return RoWho('pisică', 'pisici', fem: true, tail: tail);
     return RoWho('persoană', 'persoane', fem: true, tail: tail);
   }
@@ -461,7 +463,7 @@ mixin RoStatements on WordingBase, RoNames, RoCommon {
           // any cat (owner, 2026-12-03).
           final (others, nobody) = cat
               ? ('Dintre celelalte pisici', 'niciuna')
-              : (xmas ? ('Dintre ceilalți prieteni', 'niciunul') : ('Dintre ceilalți', 'nimeni'));
+              : (xmas ? ('Dintre celelalte personaje', 'niciunul') : ('Dintre ceilalți', 'nimeni'));
           final nor = oneArea != null
               ? 'nu $wasThere acolo'
               : phrase(c, inner, neg: true, mode: mode).replaceFirst('**nu**', 'nu');
@@ -474,7 +476,7 @@ mixin RoStatements on WordingBase, RoNames, RoCommon {
         // fel, erau ..." until then).
         final all = cat
             ? 'toate pisicile în afară de $el'
-            : (xmas ? 'toți prietenii în afară de $el' : 'toți în afară de $el');
+            : (xmas ? 'toate personajele în afară de $el' : 'toți în afară de $el');
         if (oneArea != null) {
           return '${upFirst(inArea(c, oneArea.areas.single))} erau '
               '**${term('except', all)}**. Acolo $wasThere și ${thing.noun.def}.';
@@ -511,7 +513,7 @@ mixin RoStatements on WordingBase, RoNames, RoCommon {
         // the people and the piggy bank. The total in the Pool was greater
         // than the total in the Bar."; "Dacă numărăm și pușculița, în
         // piscină erau mai mulți decât în bar." until then).
-        final all = xmas ? 'prietenii' : (cat ? 'pisicile' : 'persoanele');
+        final all = xmas ? 'personajele' : (cat ? 'pisicile' : 'persoanele');
         return 'Numără $all și ${thing.noun.def}. '
             '${upFirst(inAreaPlain(c, more))}, totalul era '
             '**${term('general', 'mai mare')}** decât '
@@ -521,8 +523,9 @@ mixin RoStatements on WordingBase, RoNames, RoCommon {
         final who = whoOf(c, mode, sel);
         final generic = sel.gender == null && sel.trait == null;
         // "Everyone" counts the thing in the silent place too (a fish, the
-        // mouse, the lost star), which is no cat and no friend: then nobody
-        // is named. A look or a sex names the cats and the friends ("Toate
+        // mouse, the lost star), which is no cat and no character: then
+        // nobody is named. A look or a sex names the cats and the
+        // characters ("Toate
         // pisicile cu **pălărie**": "pisici" may mean any cat, owner
         // 2026-12-03).
         final noun = !generic && (cat || xmas);
@@ -553,7 +556,7 @@ mixin RoStatements on WordingBase, RoNames, RoCommon {
         }
         final all = cat
             ? 'Toate pisicile'
-            : (xmas ? 'Toți prietenii' : 'Toți cei');
+            : (xmas ? 'Toate personajele' : 'Toți cei');
         return '$all${tail()} '
             '${phrase(c, test, plural: true, mode: mode)}.';
       case Negated(:final Clue inner):
@@ -569,7 +572,7 @@ mixin RoStatements on WordingBase, RoNames, RoCommon {
   /// nici măcar pe diagonală." until then). The hints say it too.
   String noTouchLine(CaseDef c, Mode mode) {
     final (no, other) = christmas(c)
-        ? ('Niciun prieten', 'altui prieten')
+        ? ('Niciun personaj', 'altui personaj')
         : (cats(c, mode)
               ? ('Nicio pisică', 'altei pisici')
               : ('Nicio persoană', 'altei persoane'));
@@ -615,7 +618,7 @@ mixin RoStatements on WordingBase, RoNames, RoCommon {
     // afirmație este **falsă**." until then).
     if (c.liar) {
       final whose = christmas(c)
-          ? 'prietenilor'
+          ? 'personajelor'
           : (cats(c, mode) ? 'pisicilor' : 'persoanelor');
       out.add(
         'Exact **o** afirmație de pe cartonașele $whose este **falsă**; '

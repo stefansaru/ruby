@@ -60,13 +60,17 @@ mixin EsUi on WordingBase, EsNames, EsCommon {
       // ChatGPT + Gemini review, 2026-12-06: the cards' "ocupa su casilla".
       // "puede": a rule, not where people happen to be (ChatGPT review,
       // 2026-12-07).
-      ('Nadie puede estar sobre un mueble que ocupa toda su casilla.', 'person'),
+      (
+        'Nadie puede estar sobre un mueble que ocupa toda su casilla.',
+        'person',
+      ),
       // Owner, 2026-12-07 (problems 109 and 110; "El ladrón era la única
       // persona en una zona con el rubí." until then). DRAFT, TODO 142.
       // "la zona del rubí", not "su zona", the finder's own (ChatGPT
       // review, 2026-12-07).
       (
-        'Quien encontró el rubí era la única persona en la zona del rubí.',
+        // Owner, 2026-12-08: one pattern in every mode (ChatGPT's wording).
+        'La única persona en la misma zona que el rubí lo encontró.',
         'thing',
       ),
     ],
@@ -78,13 +82,13 @@ mixin EsUi on WordingBase, EsNames, EsCommon {
       // ChatGPT + Gemini review, 2026-12-06: "el gato solo" read as "the
       // lonely cat"; "a solas con" is the game's word for "alone with".
       (
-        'El gato que estaba a solas con el ratón en una zona lo encontró.',
+        'El único gato en la misma zona que el ratón lo encontró.',
         'mouse',
       ),
     ],
     Mode.christmas => <(String, String)>[
       // owner, 2026-12-06 (review walkthrough): never two, as a grid may have an empty column.
-      ('Nunca dos amigos en una misma fila o columna.', 'friend'),
+      ('Nunca dos personajes en una misma fila o columna.', 'friend'),
       (
         'Los renos no entran en casas, tiendas, salas ni vehículos.',
         'reindeer',
@@ -94,7 +98,7 @@ mixin EsUi on WordingBase, EsNames, EsCommon {
       ('Frosty nunca está bajo techo ni dentro de un vehículo.', 'frosty'),
       // ChatGPT + Gemini review, 2026-12-06 (as the cats' line).
       (
-        'El amigo que estaba a solas con el objeto perdido en una zona lo '
+        'El único personaje en la misma zona que el objeto perdido lo '
             'encontró.',
         'thing',
       ),
@@ -111,7 +115,7 @@ mixin EsUi on WordingBase, EsNames, EsCommon {
   /// the owner's English of 2026-12-05 (TODO 142).
   @override
   String objectUse(ObjectUse use, Mode mode, String object) {
-    final who = mode == Mode.christmas ? 'Los amigos' : 'Las personas';
+    final who = mode == Mode.christmas ? 'Los personajes' : 'Las personas';
     return switch (use) {
       ObjectUse.inside1 => '$who pueden ir dentro.',
       // The front and the back of the vehicle, inside it: "delante o
@@ -157,12 +161,12 @@ mixin EsUi on WordingBase, EsNames, EsCommon {
   @override
   String packLine(String place, String size, int people, Mode mode) {
     // [people] counts the silent piece too, and it is neither a cat nor
-    // a friend: those lists say one fewer.
+    // a character: those lists say one fewer.
     final n = people - 1;
     final who = switch (mode) {
       Mode.detective => n == 1 ? 'persona' : 'personas',
       Mode.cat => n == 1 ? 'gato' : 'gatos',
-      Mode.christmas => n == 1 ? 'amigo' : 'amigos',
+      Mode.christmas => n == 1 ? 'personaje' : 'personajes',
     };
     return '${name(NameKind.place, place)}  ·  $size  ·  $n $who';
   }
@@ -457,7 +461,8 @@ mixin EsUi on WordingBase, EsNames, EsCommon {
   ///   "Hombres", "mujeres"; for cats "gato macho", "gatos machos", "gatas"; at
   ///   Christmas "chico", "chicos", "chicas"; `{man:un}`, `{man:otro}`;
   /// - `{solo:A}` "solo" or "sola" and `{unico:B}` "la única persona" /
-  ///   "el único" / "la única", agreeing with that person of the lesson;
+  ///   "el único personaje" / "el único" / "la única", agreeing with that
+  ///   person of the lesson;
   /// - `{sq:D3}` a square.
   ///
   /// A form that begins with a capital gives the same words with a
@@ -480,7 +485,8 @@ mixin EsUi on WordingBase, EsNames, EsCommon {
     final (one, ones, fem) = switch (cast) {
       EsCast.people => ('persona', 'personas', true),
       EsCast.cats => ('gato', 'gatos', false),
-      EsCast.christmas => ('amigo', 'amigos', false),
+      // Owner, 2026-12-08: characters ("amigo", "amigos" until then).
+      EsCast.christmas => ('personaje', 'personajes', false),
     };
     switch (key) {
       case 'V':
@@ -546,11 +552,14 @@ mixin EsUi on WordingBase, EsNames, EsCommon {
           form,
         );
       case 'unico':
-        // "la única persona"; with cats and at Christmas, as their
-        // statements say it, "el único" or "la única" by who it is.
+        // "la única persona", "el único personaje" for him and her alike;
+        // with cats, as their statements say it, "el único" or "la única"
+        // by who it is (owner, 2026-12-08: characters; Christmas as the
+        // cats until then).
         final who = form == null ? null : lessonPersonOf(c, form);
         if (who == null) return null;
         if (cast == EsCast.people) return 'la única persona';
+        if (cast == EsCast.christmas) return 'el único personaje';
         return who.gender == Gender.female ? 'la única' : 'el único';
       case 'solo':
         // "solo" or "sola", agreeing with the person the form names.

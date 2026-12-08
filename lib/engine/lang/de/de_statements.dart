@@ -25,9 +25,10 @@
 ///   not" is "**Kein** **Mann** war ...": "Alle ... nicht" reads as "not
 ///   all", which is another meaning.
 /// - Cats are "Katzen", "Kater" and "Katzendamen" (the soft tom / she-cat
-///   words, owner, 2026-12-03), the Christmas cast "Freunde", "Jungen" and
-///   "Mädchen", never "Personen", "Männer" and "Frauen" (owner,
-///   2026-12-01, every language). The mouse is a thing like the ruby: "Zählt
+///   words, owner, 2026-12-03), the Christmas cast "Figuren" (owner,
+///   2026-12-08; "Freunde" until then), "Jungen" and "Mädchen", never
+///   "Personen", "Männer" and "Frauen" (owner, 2026-12-01, every
+///   language). The mouse is a thing like the ruby: "Zählt
 ///   man die Maus mit, ..." (owner, 2026-12-03; "Die Maus mitgezählt, ..."
 ///   until the open rows of 2026-12-07: the clause tells a child what to
 ///   do, ChatGPT final + Gemini + agent).
@@ -83,14 +84,10 @@ class DeFolk {
 
 const DeFolk dePerson = DeFolk('Person', 'Person', 'Personen', 'Personen', 'f');
 const DeFolk deCat = DeFolk('Katze', 'Katze', 'Katzen', 'Katzen', 'f');
-const DeFolk deFriend = DeFolk('Freund', 'Freund', 'Freunde', 'Freunden', 'm');
-const DeFolk deFriendF = DeFolk(
-  'Freundin',
-  'Freundin',
-  'Freundinnen',
-  'Freundinnen',
-  'f',
-);
+
+/// The Christmas cast, one feminine noun for boys and girls alike (owner,
+/// 2026-12-08: characters; "Freund"/"Freundin" until then).
+const DeFolk deCharacter = DeFolk('Figur', 'Figur', 'Figuren', 'Figuren', 'f');
 const DeFolk deMan = DeFolk('Mann', 'Mann', 'Männer', 'Männern', 'm');
 const DeFolk deWoman = DeFolk('Frau', 'Frau', 'Frauen', 'Frauen', 'f');
 const DeFolk deTom = DeFolk('Kater', 'Kater', 'Kater', 'Katern', 'm');
@@ -180,7 +177,8 @@ mixin DeStatements on WordingBase, DeCommon {
       '**${(deTraits[trait] ?? DeNoun(trait, 'm')).word}**';
 
   /// "**Hut**", after "ohne".
-  String notWorn(String trait) => '**${(deTraits[trait] ?? DeNoun(trait, 'm')).word}**';
+  String notWorn(String trait) =>
+      '**${(deTraits[trait] ?? DeNoun(trait, 'm')).word}**';
 
   // ---- one fact about one square ---------------------------------------
 
@@ -223,10 +221,7 @@ mixin DeStatements on WordingBase, DeCommon {
         // "Not in A or B" is "weder in A noch in B": "nicht in A oder B"
         // could be read as "not in one of the two".
         if (neg && places.length > 1) {
-          return DePhrase(
-            be,
-            '**weder** ${places.join(' **noch** ')}',
-          );
+          return DePhrase(be, '**weder** ${places.join(' **noch** ')}');
         }
         return DePhrase(be, '$not${joined(places, 'oder')}');
       case OnKind(:final int kind):
@@ -329,7 +324,10 @@ mixin DeStatements on WordingBase, DeCommon {
               '${aObject(c, k, DeCase.acc)} **nicht** in $line',
             );
           }
-          return DePhrase(have, '${aObject(c, k, DeCase.acc, neg: true)} in $line');
+          return DePhrase(
+            have,
+            '${aObject(c, k, DeCase.acc, neg: true)} in $line',
+          );
         }
         final onIt = c.canBeOnKind(k) && !now;
         return DePhrase(
@@ -359,14 +357,15 @@ mixin DeStatements on WordingBase, DeCommon {
   //
   // Owner, 2026-12-01: people are "Personen", "Männer" and "Frauen"; the
   // cats "Katzen", "Kater" and "Katzendamen" (owner, 2026-12-03: soft
-  // words, tom / she-cat); the Christmas cast "Freunde", "Jungen" and
-  // "Mädchen". The mouse in the silent place is counted by its own clause,
+  // words, tom / she-cat); the Christmas cast "Figuren" (owner, 2026-12-08;
+  // "Freunde" until then), "Jungen" and "Mädchen". The mouse in the silent
+  // place is counted by its own clause,
   // "Zählt man die Maus mit, ..." (owner, 2026-12-03; the wording of the
   // open rows of 2026-12-07).
 
   /// Who those counted are, in the story.
   DeFolk folk(CaseDef c, Mode mode) => c.lost != null
-      ? deFriend
+      ? deCharacter
       : cats(c, mode)
       ? deCat
       : dePerson;
@@ -543,8 +542,7 @@ mixin DeStatements on WordingBase, DeCommon {
         // A woman is no "other man": when the speaker is not of the kind
         // counted, German leaves "andere" out ("Außer ihr war genau 1 Mann
         // in ihrem Bereich"), as French does; the count is the same.
-        final apart =
-            sel.gender != null && (sel.gender == Gender.male) != male;
+        final apart = sel.gender != null && (sel.gender == Gender.male) != male;
         // The link holds the whole "Außer ihr" (ChatGPT review and agent,
         // 2026-12-07, second round).
         final except = apart ? term('others', 'Außer $him') : 'Außer $him';
@@ -572,7 +570,7 @@ mixin DeStatements on WordingBase, DeCommon {
       case OnlyOne(:final CellTest test):
         // "die einzige Person, die ...": the relative clause and its "ihr"
         // agree with the word, not with the speaker.
-        final f = c.lost != null ? (male ? deFriend : deFriendF) : folk(c, mode);
+        final f = folk(c, mode);
         final art = deArticle(DeDet.def, DeCase.nom, f.g);
         final only =
             '$he war $art **${term('only', 'einzige')}** ${f.one}, $art '
@@ -667,9 +665,7 @@ mixin DeStatements on WordingBase, DeCommon {
     if (c.isFull) {
       for (var g = 0; g < c.grids.length; g++) {
         final grid = c.grids[g];
-        final where = c.grids.length > 1
-            ? ' im Raster ${gridName(c, g)}'
-            : '';
+        final where = c.grids.length > 1 ? ' im Raster ${gridName(c, g)}' : '';
         // "1 Spalte bleibt leer", "2 Spalten bleiben leer".
         String empty(int n, String one, String many) => n == 1
             ? '**1** $one$where bleibt leer.'
@@ -760,8 +756,7 @@ mixin DeStatements on WordingBase, DeCommon {
         _onThe(
           c,
           k,
-          !onVehicles.contains(c.kinds[k].name) &&
-                  isIn(c, k, Mode.christmas)
+          !onVehicles.contains(c.kinds[k].name) && isIn(c, k, Mode.christmas)
               ? 'in'
               : 'auf',
         ),
@@ -797,7 +792,8 @@ mixin DeStatements on WordingBase, DeCommon {
     // cannot be"; ChatGPT review and agent, 2026-12-07, second round).
     BarredRule.animals => 'Hier darf kein Rentier sein.',
     BarredRule.outdoors => <String>[
-      for (final p in rule.people) '${_sentenceName(c, p)} darf hier nicht sein.',
+      for (final p in rule.people)
+        '${_sentenceName(c, p)} darf hier nicht sein.',
     ].join(' '),
   };
 }

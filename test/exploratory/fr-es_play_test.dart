@@ -497,8 +497,6 @@ Future<void> _play(
   await menu(null, 'menu');
   await menu(words.languageLabel, 'menu_language');
   await pop();
-  await menu(words.rulesMenuLabel(mode), 'menu_rules');
-  await pop();
   await menu(words.glossaryLabel, 'menu_glossary');
   await tester.drag(find.byType(Scrollable).last, const Offset(0, -900));
   await settle();

@@ -121,7 +121,7 @@ grid", "on another grid" and, with two grids, "row 2 of her grid" open **Two gri
 what only a two-grid case needs, and the owner asked to keep it for "same grid".
 
 `{V}` in an explanation is "what was lost" (Detective; "what was stolen" from 2026-12-02 until 2026-12-07, owner, problems 109 and 110), "what was hidden or lost" or "what is lost" ("the victim" and "the mouse" until 2026-12-02; "what was hidden" until 2026-12-06, owner, review walkthrough: the kitten, the wool and the bell are lost), `{ones}` is
-"people", "cats" or "friends" and `{one}` "person", "cat" or "friend", by the story (`termText` in
+"people", "cats" or "characters" and `{one}` "person", "cat" or "character", by the story (`termText` in
 `lib/engine/lang/en/en_glossary.dart`).
 
 ## Links
@@ -174,7 +174,7 @@ tappable", carried through on the afternoon of 2026-12-07):
   (`catsWaterLine` and `catsWaterWord` in base.dart; the word in each language's `_ui`
   file: water, agua, eau, wody, água, apă): "Cats don't go in the [[water:1|water]]." With
   no water, or more than one closed area (no setting has two), the plain rule. The tap on a
-  water square, and the menu's rules card, still say the plain `catsWaterRule`. The link
+  water square, and the rules on the Cats door of the main page (the menu's rules card until 2026-12-08), still say the plain `catsWaterRule`. The link
   is a **water link** (`waterLink` in marks.dart, `waterLinkOf` in glossary.dart; owner,
   2026-12-07, problem 121: "When you tap on the 'water' from 'cats dont go in water', we
   should highlight only the water squares, not the raft squares"): `areaSquares` lights

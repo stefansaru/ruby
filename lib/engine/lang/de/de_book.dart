@@ -87,6 +87,11 @@ mixin DeBook on WordingBase, DeCommon {
     BookLine.promoFormats => 'PDF in A4 und PDF in US Letter',
     BookLine.promoHowTo => 'Spielanleitung und Bilderglossar',
     BookLine.promoAtBack => 'Alle Lösungen am Ende',
+    // Owner, 2026-12-08: the HTML books' page range and the links
+    // between a spread's cards and its grids.
+    BookLine.pagesRange => 'Seiten {from}–{to}',
+    BookLine.gridsLink => 'Raster',
+    BookLine.statementsLink => 'Aussagen',
   };
 
   @override
@@ -116,7 +121,7 @@ mixin DeBook on WordingBase, DeCommon {
             'nutzen, bevor alle Katzen gesetzt sind.',
       Mode.christmas =>
         'Manche Aussagen grenzen ein, wo das Verlorene sein kann. Du '
-            'kannst sie nutzen, bevor alle Freunde gesetzt sind.',
+            'kannst sie nutzen, bevor alle Figuren gesetzt sind.',
     },
     BookModeLine.step1 => switch (mode) {
       Mode.detective =>
@@ -126,9 +131,8 @@ mixin DeBook on WordingBase, DeCommon {
         '**Lesen.** Auf der Karte jeder Katze stehen ihre Aussagen. Alle '
             'sind wahr, außer wenn der Fall sagt, dass genau eine falsch ist.',
       Mode.christmas =>
-        '**Lesen.** Auf der Karte jedes Freundes stehen seine Aussagen. '
-            'Alle sind wahr, außer wenn der Fall sagt, dass genau eine falsch '
-            'ist.',
+        '**Lesen.** Auf der Karte jeder Figur stehen ihre Aussagen. Alle '
+            'sind wahr, außer wenn der Fall sagt, dass genau eine falsch ist.',
     },
     BookModeLine.step2 => switch (mode) {
       Mode.detective =>
@@ -142,8 +146,8 @@ mixin DeBook on WordingBase, DeCommon {
             'Gegenstände im Fall an: Auf manche kannst du eine Katze setzen, '
             'andere blockieren ihr Feld. Katzen gehen nicht ins Wasser.',
       Mode.christmas =>
-        '**Setzen.** Setze jeden Freund auf ein Feld. **Nie zwei** '
-            'Freunde in einer Zeile oder einer Spalte. Sieh dir die Listen '
+        '**Setzen.** Setze jede Figur auf ein Feld. **Nie zwei** '
+            'Figuren in einer Zeile oder einer Spalte. Sieh dir die Listen '
             'der Gegenstände im Fall an: Auf manchen kann man stehen, andere '
             'blockieren ihr Feld.',
     },
@@ -161,9 +165,9 @@ mixin DeBook on WordingBase, DeCommon {
             'genau eine Katze. Sie hat es **gefunden**.',
       Mode.christmas =>
         '**Finden.** Was **verloren** ist, hat keine eigene Karte. Sind '
-            'alle Freunde gesetzt, bleiben eine Zeile und eine Spalte ohne '
-            'Freund. Wo sie sich kreuzen, liegt das Verlorene. Im selben '
-            'Bereich ist genau ein Freund. Er hat es **gefunden**.',
+            'alle Figuren gesetzt, bleiben eine Zeile und eine Spalte ohne '
+            'Figur. Wo sie sich kreuzen, liegt das Verlorene. Im selben '
+            'Bereich ist genau eine Figur. Sie hat es **gefunden**.',
     },
     BookModeLine.example => switch (mode) {
       Mode.detective =>
@@ -185,7 +189,7 @@ mixin DeBook on WordingBase, DeCommon {
     BookModeLine.onePerLine => switch (mode) {
       Mode.detective => 'Höchstens eine Person pro Zeile und Spalte.',
       Mode.cat => 'Höchstens eine Katze pro Zeile und Spalte.',
-      Mode.christmas => 'Höchstens ein Freund pro Zeile und Spalte.',
+      Mode.christmas => 'Höchstens eine Figur pro Zeile und Spalte.',
     },
   };
 
@@ -263,7 +267,7 @@ mixin DeBook on WordingBase, DeCommon {
         'Am Raster stehen **Nummern**: Die Spalten sind von links nach '
             'rechts nummeriert, die Zeilen von oben nach unten. Ein Feld '
             'gibst du mit beiden Nummern an: **Spalte 3, Zeile 2**. In jeder '
-            'Zeile und jeder Spalte ist höchstens ein Freund.',
+            'Zeile und jeder Spalte ist höchstens eine Figur.',
     },
     'others' => switch (mode) {
       Mode.detective =>
@@ -281,10 +285,10 @@ mixin DeBook on WordingBase, DeCommon {
             'anderer** heißt: Du zählst genau 1, nicht mehr und nicht '
             'weniger.',
       Mode.christmas =>
-        'Zähl den Freund, der spricht, nicht mit. Steht in der Aussage, '
+        'Zähl die Figur, die spricht, nicht mit. Steht in der Aussage, '
             'dass der Stern mitzählt, zähl ihn zusätzlich zu den anderen '
-            'Freunden im Bereich. Nennt die Aussage eine Gruppe, etwa Freunde '
-            'mit Hut, zähl nur die Freunde in dieser Gruppe. **Genau 1 '
+            'Figuren im Bereich. Nennt die Aussage eine Gruppe, etwa Figuren '
+            'mit Hut, zähl nur die Figuren in dieser Gruppe. **Genau 1 '
             'anderer** heißt: Du zählst genau 1, nicht mehr und nicht '
             'weniger.',
     },
@@ -298,7 +302,7 @@ mixin DeBook on WordingBase, DeCommon {
             'Steht darin auch, dass die Maus nicht passt, beachte das '
             'ebenfalls.',
       Mode.christmas =>
-        'Von allen Freunden passt nur der Freund, der spricht, zur '
+        'Von allen Figuren passt nur die Figur, die spricht, zur '
             'Aussage. Steht darin auch, dass das Verlorene nicht passt, '
             'beachte das ebenfalls.',
     },

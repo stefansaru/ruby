@@ -2,7 +2,8 @@
 /// `{V}` is the silent piece of the story ("lo que se perdió", "el ratón",
 /// "lo que se ha perdido"), `{TheV}` the same at the start of a sentence, and
 /// `{un}` one of those who make statements ("una persona", "un gato", "un
-/// amigo"); all filled by [EsGlossary.termText].
+/// personaje"; owner, 2026-12-08: characters, "un amigo" until then); all
+/// filled by [EsGlossary.termText].
 library;
 
 import '../../story.dart';
@@ -259,7 +260,7 @@ mixin EsGlossary on WordingBase {
     final un = switch (mode) {
       Mode.detective => 'una persona',
       Mode.cat => 'un gato',
-      Mode.christmas => 'un amigo',
+      Mode.christmas => 'un personaje',
     };
     return esGlossary[id]!.$2
         .replaceAll('{V}', v)
@@ -273,12 +274,12 @@ mixin EsGlossary on WordingBase {
         .replaceAll('{ningun}', switch (mode) {
           Mode.detective => 'ninguna persona',
           Mode.cat => 'ningún gato',
-          Mode.christmas => 'ningún amigo',
+          Mode.christmas => 'ningún personaje',
         })
         .replaceAll('{unos}', switch (mode) {
           Mode.detective => 'personas',
           Mode.cat => 'gatos',
-          Mode.christmas => 'amigos',
+          Mode.christmas => 'personajes',
         });
   }
 }

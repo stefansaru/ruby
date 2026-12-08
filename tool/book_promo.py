@@ -94,8 +94,6 @@ def promo(book, etsy_pdf, out_pdf, out_png):
     middle = next((c for c in book.cases[len(book.cases) // 2:]
                    if book.layout(c) != 'one'), book.cases[-1])
     spread = find_case(middle)
-    hard = book.cases[-2]
-    late = find_case(hard)
     words_at = find(lines['wordsTitle'], 3)
     solutions = find(lines['solutions'], len(texts) - 12)
     out = []
@@ -105,9 +103,15 @@ def promo(book, etsy_pdf, out_pdf, out_png):
     say(draw, (size / 2, 190), book.text['title'], BOLD_FILE, 150,
         size - 200, 'white')
     say(draw, (size / 2, 320), lines['sub'], BOLD_FILE, 92, size - 200, gold)
-    paste(image, page(late), (520, 1130), 760, turn=7)
+    # A whole one-page case in front, cards and grids (owner, 2026-12-08,
+    # after the design review: a page of cards alone led until then).
+    one = next((c for c in book.cases if book.layout(c) == 'one'
+                and max(c['rows'], c['cols']) == 5),
+               next((c for c in book.cases if book.layout(c) == 'one'),
+                    middle))
+    paste(image, page(spread), (520, 1130), 760, turn=7)
     paste(image, page(spread + 1), (1500, 1130), 760, turn=-7)
-    paste(image, page(spread), (1010, 1120), 800)
+    paste(image, page(find_case(one)), (1010, 1120), 800)
     out.append(image)
 
     # 2. A case is two pages.

@@ -53,7 +53,7 @@
 /// | the one who found it | cel care a găsit rubinul, cea care a găsit rubinul | "a găsit" for what they did ("hoțul", "a luat" from 2026-12-02 until 2026-12-07) |
 /// | person, people | persoană, persoane; bărbat, femeie | |
 /// | cat(s) | by sex: motan, motani (tom) and pisică, pisici (she-cat); counted by a look: pisică, pisici ("exact **1** pisică cu **pălărie**", "Toate pisicile cu **pălărie**"), which may mean any cat | owner, 2026-12-03: "Pisici plural is acceptable to sometimes mean any cat" ("mascul, femelă" from 2026-12-01 until then); the mouse is a thing the sentence names ("Dacă numărăm și **șoricelul**, ...", owner 2026-12-08), not an "animal" counted with the cats (owner, 2026-12-03, "Cat cards say it") |
-/// | (Christmas) | prieten, prieteni; băiat, fată | |
+/// | (Christmas) | personaj, personaje (neuter); băiat, fată | owner, 2026-12-08: personaj ("caractere" means letters or traits); prieten until then |
 /// | to place | a pune ("pune-l", "pune-o") | |
 /// | to tap | a atinge | |
 /// | card, tab, token, tick, mark | cartonaș, etichetă, pion, bifă, semn | |

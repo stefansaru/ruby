@@ -5,6 +5,81 @@ docs describe the present; this one keeps the reasons from being lost.
 
 ## 2026-12-08
 
+### 2026-12-08: the Christmas cast were "friends" (until the owner's ruling of that day)
+
+From the owner's ruling of 2026-12-01 ("Who is counted, in each story") until 2026-12-08
+the Christmas cast were counted and named as friend(s) in the game and the books: "Never
+two friends in one row or one column.", "The friend alone in an area with the lost thing
+found it.", "Friends can be inside it.", "He was the only friend who was beside a sack",
+"Cabin · 5x5 · 4 friends", the books' "At most one friend per row and column." The other
+languages said Freund/Freundin (de), ami/amie (fr), amico/amica (it), amigo/amiga (es,
+pt), prieten/prietenă (ro); Polish already said "postać". *Why it went:* the owner asked
+for "characters" in every language, game and books (docs/features/Translation.md, "The
+Christmas cast are characters"). The picture key `'friend'` of the rules card stays.
+
+### 2026-12-08: the rule lines of the menu said "alone in an area with"
+
+Until the owner's rulings on the ChatGPT review of the "characters" change (2026-12-08,
+docs/features/Translation.md), the last rule line of each mode was: "The one who found the
+ruby was the only person in its area." (from 2026-12-07), "The cat alone in an area with
+the mouse found it.", "The friend (then character) alone in an area with the lost thing
+found it.", in each language its own shape (German "Wer den Rubin gefunden hat, war die
+einzige Person im selben Bereich wie der Rubin.", French "La personne qui a trouvé le rubis
+était la seule dans la zone du rubis.", Spanish "El gato que estaba a solas con el ratón en
+una zona lo encontró.", Polish "Kot, który był sam w obszarze z myszką, znalazł ją."...).
+*Why it went:* "alone in an area with" was hard to parse; one pattern now serves all three.
+The same day: the pt-BR book said "O cartão de cada personagem traz as afirmações dele.";
+Romanian lesson 4 "exact unul dintre ei"; French group statements ended "... dans sa zone."
+("Elle était avec exactement 2 autres personnages qui portaient une écharpe dans sa
+zone."); the Spanish counting hint said "así que en la zona de la estrella están la
+estrella y exactamente un personaje"; the Romanian glossary "{theTwo} sunt pe una și
+aceeași grilă"; the store listing draft "friends looking for something lost".
+
+### 2026-12-08: the design review of the HTML books
+
+Until the owner's rulings on the ChatGPT and Gemini design review (2026-12-08 evening;
+docs/features/Books.md, "The owner's rulings on the design review"):
+
+- **A spread's cards were stretched** to fill the left page (every row as tall as the
+  page allowed), and **its right page carried the line of page numbers** under the grey
+  grid, with the answer line across the page's whole width between the two grids.
+- **A one-page case was centred** (since the evening's first ruling: the room shared evenly
+  above the cards, between cards and grids, and below), **its answer line stood under the
+  coloured grid only**, half the width, and "Try ideas here" under the grey grid.
+- **Long prose was fitted to its page**: the steps of How to play from 19 points and the
+  tips from 22 down to the room, the explanations of the words 15 points down to 12.
+- **The Etsy practice grid was a JPEG of 560 pixels** (quality 72).
+- **A Notes page had no place in its running head**, nothing under its head; the chapter
+  lists showed a spread's first page only ("page 50"); the PDF's bookmarks were Chrome's,
+  from every heading; "×" in running text was VT323's, which reads as a capital X.
+- **The Etsy promo cover led with a spread's page of cards.**
+
+### 2026-12-08: the rules leave the menu for the doors; the main page scrolls
+
+The owner asked on 2026-12-08, for release bravo, that the main page's three panels show
+each mode's rules inline below the characters and that the whole page scroll up and down
+(rulings "Door + rules card", "The three panels stacked"; APP-UX-017, APP-UX-028). Until
+then:
+
+- **The rules were three menu entries** (owner, 2026-12-05, problem 87, "Three menu
+  entries"): "Detective rules", "Cat rules", "Christmas rules" (`Wording.rulesMenuLabel`),
+  before the glossary on every screen, each with the game's lightbulb as its icon, each
+  opening a card (`RulesCard`, `showRules`, `lib/screens/rules_card.dart`) on the drawn
+  paper card with the entry's name as its title, the lines and a Close button; the lines
+  scrolled inside the card when they did not fit (a Romanian Christmas card at 411 by 914).
+  *Why one entry per mode then:* the menu is the same on the main page, where no mode is
+  in play. *Why it went:* the owner wants the rules where a mode is chosen.
+- **The doors spread to fill the screen and never scrolled** (owner, 2026-12-04, night:
+  "Spread to fill the screen", then "4 equidistant spaces"): each door had a fixed height
+  (`ModeDoor.height`, 194 pixels: its bar, its heads with room round them, its frame) and
+  the page's room left went into four equal gaps, never under 28 (`HomeScreen.spread`); on
+  a phone too short the doors shrank. *Why it went:* a door with its rules is too tall to
+  share one screen.
+- **On its side the doors stood side by side** (the agent's choice, 2026-12-07,
+  APP-UX-033; `HomeScreen.row`): 28 apart, as tall as the page less 28 above and below,
+  at most one and a half times a door's portrait height. *Why it went:* the page scrolls,
+  so the doors stand one under the other on its side too, no wider than 600 pixels.
+
 ### 2026-12-08: the books leave Word (the HTML layout, phase 1)
 
 The owner ruled on 2026-12-08 that the books are laid out in HTML and CSS and printed by

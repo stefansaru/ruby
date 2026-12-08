@@ -80,9 +80,13 @@ the headline is the owner's approved copy. Draft 4, 2026-12-08: the thing is los
 > • When only the lost thing is left, a magnifying glass shows you where to look.
 >
 > **Three stories** *[needs: cat and Christmas modes and the Christmas pack: built]*
-> • Detectives and a lost ruby, cats and a hidden mouse, or friends looking for
+> • Detectives and a lost ruby, cats and a hidden mouse, or characters looking for
 >   something lost at Christmas.
 > • Show the characters as faces or as letters, as you prefer.
+
+Changed on 2026-12-08: "friends looking for something lost" became "characters looking for
+something lost" (owner's ruling: the Christmas cast are characters in every language, game,
+books and store text).
 >
 > **Calm** *[needs: no ad SDK in the build; offline play verified]*
 > • No ads. None.

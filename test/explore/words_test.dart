@@ -15,7 +15,7 @@
 //       its order.
 //   W6  Each story counts its own folk (owner, 2026-12-01): people, men
 //       and women for the detective; cats, males and females with the
-//       cats; at Christmas friends, boys and girls; and the silent thing
+//       cats; at Christmas characters, boys and girls; and the silent thing
 //       (the ruby, the mouse, what is lost) named wherever anyone is
 //       counted: "Counting the mouse, ..." (owner, 2026-12-03: "Cat cards
 //       say it"; until then a cat statement left out the noun).
@@ -44,7 +44,7 @@ class Story {
 
   final String name;
 
-  /// "person", "friend"; null when anyone counted has no noun (the cats
+  /// "person", "character"; null when anyone counted has no noun (the cats
   /// with the mouse).
   final String? one;
   final String? ones;
@@ -85,8 +85,8 @@ class Story {
   );
   static const Story christmas = Story(
     'Christmas',
-    one: 'friend',
-    ones: 'friends',
+    one: 'character',
+    ones: 'characters',
     man: 'boy',
     men: 'boys',
     woman: 'girl',
@@ -301,7 +301,7 @@ String _an(String noun, {bool denied = false}) {
         false,
       );
     case 'on':
-      // A person or a friend is in a vehicle, a cat on it (GEN-078).
+      // A person or a character is in a vehicle, a cat on it (GEN-078).
       // Everyone is in the bathtub (owner, 2026-12-07, problem 118).
       final inside =
           (_vehicles.contains(n.kind[t[1]]) && !n.cats) ||
@@ -842,7 +842,7 @@ silent V Vera f
     story(
       Story.christmas,
       'A only on c',
-      'She was the only friend who was on a chair; the star was not on a '
+      'She was the only character who was on a chair; the star was not on a '
           'chair.',
     );
     story(

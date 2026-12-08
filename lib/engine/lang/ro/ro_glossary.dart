@@ -5,8 +5,9 @@
 /// - `{V}`: the silent piece, "ce a fost pierdut", "ce a fost ascuns", "ce s-a
 ///   pierdut";
 /// - `{one}`: "o singură persoană", "o singură pisică", "un singur
-///   prieten";
-/// - `{each}`: "câte o persoană", "câte o pisică", "câte un prieten".
+///   personaj";
+/// - `{each}`: "câte o persoană", "câte o pisică", "câte un personaj"
+///   (owner, 2026-12-08: personaj; prieten until then).
 // dart format off
 // ignore_for_file: lines_longer_than_80_chars
 library;
@@ -209,9 +210,11 @@ roGlossary = <String, (String, String)>{
   'twogrids': (
     'Două grile',
     // ChatGPT's rewrite, no masculine "amândoi" (owner, 2026-12-06 (review walkthrough)).
+    // "nu sunt pe grile diferite" (owner, 2026-12-08, ChatGPT's shorter
+    // line; "sunt pe una și aceeași grilă" until then).
     'Unele cazuri au două grile, fiecare cu rândurile și coloanele ei. Pe '
         'fiecare grilă nu sunt niciodată {two} pe același rând sau pe aceeași coloană. Pe '
-        '**aceeași grilă** înseamnă că {theTwo} sunt pe una și aceeași grilă.',
+        '**aceeași grilă** înseamnă că {theTwo} nu sunt pe grile diferite.',
   ),
   'position': (
     'Aceeași poziție',
@@ -287,17 +290,17 @@ mixin RoGlossary on WordingBase {
       .replaceAll('{one}', switch (mode) {
         Mode.detective => 'o singură persoană',
         Mode.cat => 'o singură pisică',
-        Mode.christmas => 'un singur prieten',
+        Mode.christmas => 'un singur personaj',
       })
       .replaceAll('{each}', switch (mode) {
         Mode.detective => 'câte o persoană',
         Mode.cat => 'câte o pisică',
-        Mode.christmas => 'câte un prieten',
+        Mode.christmas => 'câte un personaj',
       })
       .replaceAll('{theTwo}', switch (mode) {
         Mode.detective => 'cele două persoane',
         Mode.cat => 'cele două pisici',
-        Mode.christmas => 'cei doi prieteni',
+        Mode.christmas => 'cele două personaje',
       })
       // owner, 2026-12-06 (review walkthrough): who "{men}" and "{women}" are.
       .replaceAll('{men}', switch (mode) {
@@ -313,6 +316,6 @@ mixin RoGlossary on WordingBase {
       .replaceAll('{two}', switch (mode) {
         Mode.detective => 'două persoane',
         Mode.cat => 'două pisici',
-        Mode.christmas => 'doi prieteni',
+        Mode.christmas => 'două personaje',
       });
 }

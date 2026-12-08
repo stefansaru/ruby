@@ -131,7 +131,7 @@ void main() {
   });
 
   group('GEN-002 problem 118: one can be in the bathtub', () {
-    test('GEN-002 GEN-070 the bathtub holds a person, a friend and a cat', () {
+    test('GEN-002 GEN-070 the bathtub holds a person, a character and a cat', () {
       final kinds = <KindSpec>[
         for (final s in <SettingDef>[
           ...settings,
@@ -206,7 +206,7 @@ void main() {
   });
 
   group('GEN-078 problem 119: Romanian "pe sanie"', () {
-    test('GEN-078 a person and a friend are "pe" the sleigh in Romanian, '
+    test('GEN-078 a person and a character are "pe" the sleigh in Romanian, '
         '"in" it in English', () {
       final c = parseCase(_bath);
       const anna = 0;
@@ -228,7 +228,7 @@ void main() {
       );
       expect(
         ro.objectUseLines(c, sleigh, Mode.christmas).first,
-        'Prietenii pot fi pe ea.',
+        'Personajele pot fi pe ea.',
       );
     });
   });

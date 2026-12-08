@@ -82,6 +82,11 @@ mixin RoBook on WordingBase, RoNames, RoCommon {
     BookLine.promoFormats => 'PDF în format A4 și PDF în format US Letter',
     BookLine.promoHowTo => 'Cum se joacă și un glosar cu imagini',
     BookLine.promoAtBack => 'Toate soluțiile la final',
+    // Owner, 2026-12-08: the HTML books' page range and the links
+    // between a spread's cards and its grids.
+    BookLine.pagesRange => 'paginile {from}–{to}',
+    BookLine.gridsLink => 'Grile',
+    BookLine.statementsLink => 'Afirmații',
   };
 
   @override
@@ -112,8 +117,8 @@ mixin RoBook on WordingBase, RoNames, RoCommon {
             'folosi înainte să așezi toate pisicile.',
       Mode.christmas =>
         'Unele afirmații te ajută să reduci numărul de căsuțe în care '
-            's-ar putea afla lucrul pierdut. Le poți folosi înainte să îi '
-            'așezi pe toți prietenii.',
+            's-ar putea afla lucrul pierdut. Le poți folosi înainte să '
+            'așezi toate personajele.',
     },
     BookModeLine.step1 => switch (mode) {
       Mode.detective =>
@@ -125,7 +130,7 @@ mixin RoBook on WordingBase, RoNames, RoCommon {
             'Toate sunt adevărate, dacă nu se precizează în caz că exact una '
             'este falsă.',
       Mode.christmas =>
-        '**Citește.** Pe cartonașul fiecărui prieten sunt afirmațiile '
+        '**Citește.** Pe cartonașul fiecărui personaj sunt afirmațiile '
             'lui. Toate sunt adevărate, dacă nu se precizează în caz că exact '
             'una este falsă.',
     },
@@ -142,8 +147,8 @@ mixin RoBook on WordingBase, RoNames, RoCommon {
             'poate sta pe unele, iar altele își blochează căsuțele. Pisicile '
             'nu intră în apă.',
       Mode.christmas =>
-        '**Pune pe grilă.** Așază fiecare prieten pe câte o căsuță. '
-            '**Niciodată doi prieteni** pe același rând sau pe aceeași '
+        '**Pune pe grilă.** Așază fiecare personaj pe câte o căsuță. '
+            '**Niciodată două personaje** pe același rând sau pe aceeași '
             'coloană. Uită-te la listele de obiecte ale cazului: pe unele se '
             'poate sta, iar altele își blochează căsuțele.',
     },
@@ -163,10 +168,10 @@ mixin RoBook on WordingBase, RoNames, RoCommon {
             'lucrul ascuns ori pierdut.',
       Mode.christmas =>
         '**Găsește.** Lucrul **pierdut** nu are cartonaș propriu. După ce '
-            'așezi toți prietenii, rămân un singur rând și o singură coloană '
-            'fără niciun prieten. Lucrul pierdut se află în căsuța unde se '
-            'întâlnesc. În aceeași zonă se află un singur prieten: el l-a '
-            '**găsit**.',
+            'așezi toate personajele, rămân un singur rând și o singură '
+            'coloană fără niciun personaj. Lucrul pierdut se află în căsuța '
+            'unde se întâlnesc. În aceeași zonă se află un singur personaj: '
+            'el l-a **găsit**.',
     },
     BookModeLine.example => switch (mode) {
       Mode.detective =>
@@ -190,7 +195,7 @@ mixin RoBook on WordingBase, RoNames, RoCommon {
         'Cel mult o persoană pe fiecare rând și pe fiecare coloană.',
       Mode.cat => 'Cel mult o pisică pe fiecare rând și pe fiecare coloană.',
       Mode.christmas =>
-        'Cel mult un prieten pe fiecare rând și pe fiecare coloană.',
+        'Cel mult un personaj pe fiecare rând și pe fiecare coloană.',
     },
   };
 
@@ -269,7 +274,7 @@ mixin RoBook on WordingBase, RoNames, RoCommon {
             'Numerotarea coloanelor începe din stânga, iar cea a rândurilor, '
             'de sus. Identifici o căsuță după coloană și rând: **coloana 3, '
             'rândul 2**. Pe fiecare rând și pe fiecare coloană poate fi cel '
-            'mult un prieten.',
+            'mult un personaj.',
     },
     'others' => switch (mode) {
       Mode.detective =>
@@ -288,9 +293,10 @@ mixin RoBook on WordingBase, RoNames, RoCommon {
             'mult, nici mai puțin.',
       Mode.christmas =>
         'Nu îl număra pe cel care vorbește. Dacă afirmația spune că '
-            'steaua intră în numărătoare, număr-o și pe ea, pe lângă ceilalți '
-            'prieteni din zonă. Dacă numește un grup, de exemplu prietenii cu '
-            'pălărie, numără doar grupul acela. **Mai era exact 1** înseamnă '
+            'steaua intră în numărătoare, număr-o și pe ea, pe lângă '
+            'celelalte personaje din zonă. Dacă numește un grup, de exemplu '
+            'personajele cu pălărie, numără doar grupul acela. **Mai era '
+            'exact 1** înseamnă '
             'că, fără cel care vorbește, numeri un singur element, nici mai '
             'mult, nici mai puțin.',
     },
@@ -304,7 +310,7 @@ mixin RoBook on WordingBase, RoNames, RoCommon {
             'cea care vorbește. Dacă afirmația spune și că șoricelul nu se '
             'potrivește cu descrierea, ține cont și de asta.',
       Mode.christmas =>
-        'Singurul prieten care se potrivește cu descrierea din afirmație '
+        'Singurul personaj care se potrivește cu descrierea din afirmație '
             'este cel care vorbește. Dacă afirmația spune și că lucrul '
             'pierdut nu se potrivește cu descrierea, ține cont și de asta.',
     },

@@ -61,8 +61,9 @@ mixin DeUi on WordingBase, DeCommon, DeStatements {
       ('Niemand steht auf Möbeln, die ein Feld füllen.', 'person'),
       // Owner, 2026-12-07 (problems 109 and 110): found, not stolen.
       (
-        'Wer den Rubin gefunden hat, war die einzige Person im selben '
-            'Bereich wie der Rubin.',
+        // Owner, 2026-12-08: one pattern in every mode.
+        'Die einzige Person im selben Bereich wie der Rubin hat ihn '
+            'gefunden.',
         'thing',
       ),
     ],
@@ -71,20 +72,19 @@ mixin DeUi on WordingBase, DeCommon, DeStatements {
       (catsClimbRule(), 'cat'),
       (catsWaterRule, 'cat'),
       (
-        'Die Katze, die allein mit der Maus in einem Bereich war, hat sie '
-            'gefunden.',
+        'Die einzige Katze im selben Bereich wie die Maus hat sie gefunden.',
         'mouse',
       ),
     ],
     Mode.christmas => <(String, String)>[
-      ('Nie zwei Freunde in einer Zeile oder einer Spalte.', 'friend'),
+      ('Nie zwei Figuren in einer Zeile oder einer Spalte.', 'friend'),
       (
         'Rentiere sind nie in Häusern, Läden, Hallen oder Fahrzeugen.',
         'reindeer',
       ),
       ('Frosty ist nie drinnen und nie in Fahrzeugen.', 'frosty'),
       (
-        'Wer mit dem Verlorenen allein in einem Bereich war, hat es '
+        'Die einzige Figur im selben Bereich wie das Verlorene hat es '
             'gefunden.',
         'thing',
       ),
@@ -100,7 +100,7 @@ mixin DeUi on WordingBase, DeCommon, DeStatements {
   /// The lines of an object's card, in one story (GEN-078).
   @override
   String objectUse(ObjectUse use, Mode mode, String object) {
-    final who = mode == Mode.christmas ? 'Freunde' : 'Personen';
+    final who = mode == Mode.christmas ? 'Figuren' : 'Personen';
     return switch (use) {
       ObjectUse.inside1 => '$who können darin sein.',
       ObjectUse.inside2 => '$who können darin sein, vorne oder hinten.',
@@ -115,12 +115,14 @@ mixin DeUi on WordingBase, DeCommon, DeStatements {
       ObjectUse.nobody => 'Hier kann niemand sein.',
       // A kind a cat is in says so (the English "Cats can be in it.",
       // owner, 2026-12-08; [deInKinds]).
-      ObjectUse.catsOnTop => deInKinds.contains(object)
-          ? 'Katzen können darin sein.'
-          : 'Katzen können oben darauf sitzen.',
-      ObjectUse.catsOn => deInKinds.contains(object)
-          ? 'Katzen können darin sein.'
-          : 'Katzen können darauf sitzen.',
+      ObjectUse.catsOnTop =>
+        deInKinds.contains(object)
+            ? 'Katzen können darin sein.'
+            : 'Katzen können oben darauf sitzen.',
+      ObjectUse.catsOn =>
+        deInKinds.contains(object)
+            ? 'Katzen können darin sein.'
+            : 'Katzen können darauf sitzen.',
       ObjectUse.noCat => 'Hier kann keine Katze sein.',
       ObjectUse.reindeerFrosty => 'Rentiere und Frosty dürfen hier nicht sein.',
     };
@@ -133,12 +135,12 @@ mixin DeUi on WordingBase, DeCommon, DeStatements {
   @override
   String packLine(String place, String size, int people, Mode mode) {
     // The silent piece is on the grid and in [people]; it is no cat, no
-    // friend, and not one of the people who speak (2026-12-02).
+    // character, and not one of the people who speak (2026-12-02).
     final n = people - 1;
     final who = switch (mode) {
       Mode.detective => n == 1 ? 'Person' : 'Personen',
       Mode.cat => n == 1 ? 'Katze' : 'Katzen',
-      Mode.christmas => n == 1 ? 'Freund' : 'Freunde',
+      Mode.christmas => n == 1 ? 'Figur' : 'Figuren',
     };
     return '${name(NameKind.place, place)}  ·  $size  ·  $n $who';
   }
@@ -211,8 +213,7 @@ mixin DeUi on WordingBase, DeCommon, DeStatements {
   @override
   String get catsWaterWord => 'Wasser';
   @override
-  String get noticeMisfit =>
-      'Alle sind gesetzt, aber etwas passt noch nicht.';
+  String get noticeMisfit => 'Alle sind gesetzt, aber etwas passt noch nicht.';
   @override
   String get noticeSolved => 'Dieser Fall ist gelöst.';
   @override
@@ -319,8 +320,11 @@ mixin DeUi on WordingBase, DeCommon, DeStatements {
     Mode mode = Mode.detective,
   }) {
     final n = deObjects[object] ?? DeNoun(object, 'm');
-    final many = most == null || most == squares ? '$squares' : '$squares oder $most';
-    final covers = '${capital(n.er)} ${n.plural ? 'bedecken' : 'bedeckt'} '
+    final many = most == null || most == squares
+        ? '$squares'
+        : '$squares oder $most';
+    final covers =
+        '${capital(n.er)} ${n.plural ? 'bedecken' : 'bedeckt'} '
         '$many Felder.';
     // People are in a vehicle, not on it: its card says only its size
     // (GEN-078).
@@ -363,8 +367,8 @@ mixin DeUi on WordingBase, DeCommon, DeStatements {
     final cat = mode == Mode.cat && !christmas;
     final v = findEntry(find).noun;
     // (detective, cats, Christmas)
-    String pick(String person, String kitty, String friend) =>
-        christmas ? friend : (cat ? kitty : person);
+    String pick(String person, String kitty, String character) =>
+        christmas ? character : (cat ? kitty : person);
     switch (key) {
       case 'sq':
         return lessonSquareWord(c, form);
@@ -381,24 +385,22 @@ mixin DeUi on WordingBase, DeCommon, DeStatements {
         // Who the case looks for: "die Person, die den Rubin gefunden hat"
         // (owner, 2026-12-07: found, not stolen).
         final found = '${v.said(DeCase.acc, DeDet.def)} gefunden hat';
-        final (DeFolk f, String rel) = christmas
-            ? (deFriend, 'der')
-            : (cat ? (deCat, 'die') : (dePerson, 'die'));
+        final f = christmas ? deCharacter : (cat ? deCat : dePerson);
         if (form != null) return null;
-        return '${deArticle(DeDet.def, DeCase.nom, f.g)} ${f.one}, $rel $found';
+        return '${deArticle(DeDet.def, DeCase.nom, f.g)} ${f.one}, die $found';
       case 'one':
         return switch (form) {
-          null => pick('Person', 'Katze', 'Freund'),
-          'eine' => pick('eine Person', 'eine Katze', 'ein Freund'),
-          'einer' => pick('einer Person', 'einer Katze', 'einem Freund'),
-          'die' => pick('die Person', 'die Katze', 'der Freund'),
-          'keine' => pick('keine Person', 'keine Katze', 'kein Freund'),
+          null => pick('Person', 'Katze', 'Figur'),
+          'eine' => pick('eine Person', 'eine Katze', 'eine Figur'),
+          'einer' => pick('einer Person', 'einer Katze', 'einer Figur'),
+          'die' => pick('die Person', 'die Katze', 'die Figur'),
+          'keine' => pick('keine Person', 'keine Katze', 'keine Figur'),
           _ => null,
         };
       case 'ones':
-        return form == null ? pick('Personen', 'Katzen', 'Freunde') : null;
+        return form == null ? pick('Personen', 'Katzen', 'Figuren') : null;
       case 'Ones':
-        return pick('Personen', 'Katzen', 'Freunde');
+        return pick('Personen', 'Katzen', 'Figuren');
       // Whom a statement counts by "er" and "sie" (lesson 9; owner,
       // 2026-12-01): men and women, toms and she-cats, boys and girls.
       case 'man':

@@ -14,6 +14,10 @@ Future<void> openDoor(
   Mode mode, {
   bool settle = true,
 }) async {
+  // The page scrolls since the rules stand on the doors (2026-12-08): the
+  // door is brought into view first.
+  await tester.ensureVisible(door(mode));
+  await tester.pump();
   await tester.tap(door(mode));
   if (settle) {
     await tester.pumpAndSettle();

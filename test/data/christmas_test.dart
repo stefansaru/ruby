@@ -422,19 +422,20 @@ void main() {
         say(const Others(0, scarf, 1)),
         matches(
           RegExp(
-            r' had exactly 1 other friend with a scarf in h(is|er) area\.$',
+            r' had exactly 1 other character with a scarf in h(is|er) area\.$',
           ),
         ),
       );
       expect(
         say(const Others(0, glasses, 2)),
-        contains('had exactly 2 other friends with glasses in'),
+        contains('had exactly 2 other characters with glasses in'),
       );
       expect(
         say(const Others(0, scarf, 2)),
-        contains('had exactly 2 other friends with a scarf in'),
+        contains('had exactly 2 other characters with a scarf in'),
       );
-      // Friends, boys and girls at Christmas (owner, 2026-12-01; until
+      // Characters, boys and girls at Christmas (owner, 2026-12-08;
+      // friends from 2026-12-01; until
       // then people, men and women).
       // A hat, and men and women by each one's "he" or "she" (owner, the
       // evening of 2026-12-01: the same statements as every mode).
@@ -723,8 +724,8 @@ void main() {
         expect(how, isNot(contains(word)));
       }
       // The detective's thing is lost too since 2026-12-07 (owner,
-      // problems 109 and 110), but no friend finds it.
-      expect(howToPlay().join(), isNot(contains('friend')));
+      // problems 109 and 110), but no character finds it.
+      expect(howToPlay().join(), isNot(contains('character')));
     });
   });
 }

@@ -119,8 +119,8 @@ except" and "exact rows and columns", which the generator does not draw either.
   as `{V}` ("the ruby", "the mouse", "the star") and who is looked for as `{culprit}`
   ("the one who found the ruby" since 2026-12-07, owner, problems 109 and 110; "the thief"
   from 2026-12-02; until then "the victim" and "the murderer", GEN-059);
-  `{one}` and `{ones}` are "person" and "people", "cat" and "cats", or "friend" and
-  "friends", by the story. A step never says "he" or "she".
+  `{one}` and `{ones}` are "person" and "people", "cat" and "cats", or "character" and
+  "characters", by the story. A step never says "he" or "she".
   *Why:* the same steps are told with three casts. The silent piece is a thing: no step
   counts it as a man or a woman (GEN-059).
 - **Squares, rows and columns (2026-12-01, APP-GAM-014).** A text says "row 2" and
