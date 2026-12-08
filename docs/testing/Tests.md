@@ -679,3 +679,10 @@ art; the pictures of 2026-12-04 are in `output/pixel_try/`.
 | `test/widgets/tab_spot_test.dart` (new) | `tabSpot` on drawn shapes: the first bare run top to bottom and left to right, else the first over objects, never across another area or the edge; the Playground of input/5. | APP-UX-008 |
 | `test/widgets/tab_place_test.dart`, `tab_fixtures.dart`, `tab_place_shots_test.dart` (changed) | Problems 124 and 125 and input/5 with the names whole on their first empty squares; the counts with at most ten names on a bottom wall; the pictures take `RUBY_SHOTS_LANGS` and three more cases. | APP-UX-008 |
 | `test/gen/cat_water_test.dart`, `test/lang/case_rule_lines_test.dart`, `test/widgets/tab_spot_test.dart`, `tab_place_test.dart` (changed, the night of 2026-12-08) | The water line with the bath in every Cats case with a bathtub, in every language, once, and a climbing line that does not name the bath; an empty run under the area's own wall first. | GEN-081, APP-UX-008 |
+
+### 2026-12-08, night (exploratory campaign, agent F: edge cases)
+
+| File | Checks | Requirement |
+|---|---|---|
+| `test/screens/landscape_hint_test.dart` (new) | A hint about a wrong placement in a Very hard Cats case, Italian and German, at 915x412, 780x360, 882x344, 841x673, 1040x480 and 1280x800: two lines of its sentence (or all of a shorter one) are seen at steps 1 and 2, and Next lies on the screen where a tap reaches it. | APP-UX-033, APP-GAM-006 |
+| `test/exploratory/f_edge_text_scan_test.dart`, `f_edge_play_test.dart`, `f_liar_check_test.dart` (new) | The campaign of 2026-12-08, agent F: a scan of every statement, rule, solved line, wrong-square reason (checked true) and two hint walks of the Very hard, two-grid, liar and "everyone" cases in all ten languages, and the area tabs of every case; 41 games with pictures (landscape on six screens, hints until solved, every piece wrong once, undo after Start again, X strokes, language and look changed mid-case, random cases, cut area names); `f_liar_check_test.dart`: whether the lie of a liar case is impossible by the rules or the statements about everyone alone. Skipped unless `RUBY_EXPLORE` is set. | - |

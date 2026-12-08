@@ -659,6 +659,18 @@ class _Walk {
         <int>{
           for (final (q, x) in pairs)
             if (q == p) x,
+          // A placement takes its row and its column by itself (GEN-052,
+          // 1 and 3): every mark of the person there goes, as the step's
+          // sentence says ("so row 4 and column 3 are taken"), not only
+          // those the solver still had for them. In the walk of a wrong
+          // piece the person's own statements are not told, so the solver
+          // had fewer squares for them than the marks show, and marks
+          // stood in a row the step had just called taken (exploratory
+          // campaign A, 2026-12-08: 134 of the 147 such walks of the
+          // Detective packs).
+          if (placed != null && person != p)
+            for (final x in marks)
+              if (c.conflict(x, placed)) x,
         },
         clue: index ?? dead?.clue,
         lines: <(int, bool, int)>[

@@ -1,3 +1,5 @@
+import 'dart:math' as math;
+
 import 'package:flutter/material.dart';
 
 import '../engine/hint_story.dart';
@@ -46,6 +48,33 @@ class HintBar extends StatefulWidget {
     this.onTerm,
     super.key,
   });
+
+  /// The most an open hint ([hint]) or a notice alone takes of the cards'
+  /// column, [under] high. Upright 0.34 of the screen's height for a hint
+  /// and 0.3 for a notice (as since 2026-12-01).
+  /// In landscape three quarters of the column, as the solved card
+  /// (APP-UX-033), and never less than 300 pixels while the column has
+  /// them. *Why* (campaign of 2026-12-08, F01): at a third, its sentence
+  /// was cut to no line at 841 by 673 in Italian, and Next was below the
+  /// edge at 915 by 412 and 882 by 344.
+  static double room(BuildContext context, double under, {bool hint = true}) {
+    final size = MediaQuery.sizeOf(context);
+    if (!hint || size.width <= size.height) {
+      return (size.height * (hint ? 0.34 : 0.3)).clamp(0.0, under);
+    }
+    return math.max(under * 0.75, 300.0).clamp(0.0, under);
+  }
+
+  /// Below this height the bar scrolls as a whole ([roomy] false). In
+  /// landscape 260: the count, Close, Previous, Next, "Last step" on its
+  /// own row, the arrow and the corner ornaments take about 230, and a
+  /// bar given less overflowed (the fuzz test at 780 by 360, a hint and
+  /// a notice sharing the room) or showed no line of its sentence.
+  /// Upright 200, as since 2026-12-01.
+  static double roomyLeast(BuildContext context) {
+    final size = MediaQuery.sizeOf(context);
+    return size.width > size.height ? 260 : 200;
+  }
 
   /// The open hint and the step of it shown.
   final HintWalk walk;

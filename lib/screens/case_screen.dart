@@ -1450,9 +1450,7 @@ class _CaseScreenState extends State<CaseScreen> with TickerProviderStateMixin {
                   ? box.maxHeight
                   : solvedNow
                   ? SolvedCard.room(context, box.maxHeight)
-                  : (MediaQuery.sizeOf(context).height *
-                            (walk != null ? 0.34 : 0.3))
-                        .clamp(0.0, box.maxHeight),
+                  : HintBar.room(context, box.maxHeight, hint: walk != null),
             ),
             child: Column(
               mainAxisSize: MainAxisSize.min,
@@ -1462,10 +1460,10 @@ class _CaseScreenState extends State<CaseScreen> with TickerProviderStateMixin {
                     flex: 3,
                     child: Padding(
                       padding: const EdgeInsets.symmetric(horizontal: 12),
-                      // On a low screen the share is too small for the count
-                      // and the buttons: then the whole bar scrolls.
+                      // Too low for the count and buttons: it all scrolls.
                       child: LayoutBuilder(
-                        builder: (context, box) => box.maxHeight < 200
+                        builder: (context, box) =>
+                            box.maxHeight < HintBar.roomyLeast(context)
                             ? SingleChildScrollView(
                                 child: _hintBar(context, roomy: false),
                               )

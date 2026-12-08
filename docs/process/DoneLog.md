@@ -1807,3 +1807,25 @@ The owner's screenshots `input/1.jpeg` to `input/6.jpeg`, ruled the same evening
   owner took).
 
 Progress note: `output/progress/six_points_20261208.md`.
+
+## The exploratory campaign of the night of 2026-12-08 (merged 2026-12-09, branch explore-fixes)
+
+Six agents played the game in widget tests, each on its own screens, modes and languages
+(A Detective on phones, B Cats on foldables, C Christmas on a phablet, D tablets, E lessons
+and menus, F edge cases and machine scans); their findings and the owner's decisions are in
+`output/explore_campaign/REPORT.md`. Fixed:
+
+- An open hint in landscape: its count, two lines of its sentence and Previous and Next
+  stand on the screen at every step (three quarters of the column beside the grid, never
+  under 300 pixels; the whole bar scrolls below 260). Four agents found it (A, B F01, C F01,
+  F F01 and F02) and fixed it four ways; the merge kept F's (`HintBar.room`,
+  `HintBar.roomyLeast`) and every agent's sizes and languages in
+  `test/screens/landscape_hint_test.dart` and `test/screens/hint_bar_test.dart` (APP-UX-033).
+- A placement step in a hint strikes every mark of the hinted person in its row and column,
+  as its sentence says ("so row 4 and column 3 are taken"); before, the marks stood in 134 of
+  the 147 wrong-piece walks of the Detective packs (A F02, GEN-052,
+  `test/engine/hint_taken_test.dart`). No sentence and no pack changed.
+- The solved stamp breaks a long line in two inside its frame instead of shrinking it to
+  about 6 pixels ("Sprawa rozwiązana", "Enquête résolue" at 1280 by 800; D F04,
+  `lib/widgets/ui_art.dart`, `test/widgets/ui_art_test.dart`).
+- The agents' harnesses in `test/exploratory/` (skipped unless `RUBY_EXPLORE` is set).
