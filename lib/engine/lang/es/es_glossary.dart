@@ -214,7 +214,9 @@ esGlossary = <String, (String, String)>{
         'a la de otro, **ni siquiera en diagonal**.',
   ),
   'liar': (
-    'Una mentira',
+    // Owner, 2026-12-08 (the German and Italian walkthrough): the rule is
+    // about a statement, not a person.
+    'Una declaración falsa',
     'Una regla que tienen algunos casos: exactamente **una** declaración '
         // ChatGPT + Gemini (second opinion), 2026-12-06: the established
         // term ("Las declaraciones que no son de nadie" until then).
@@ -242,6 +244,9 @@ mixin EsGlossary on WordingBase {
 
   @override
   String termText(String id, Mode mode) {
+    // The plainer four of 2026-12-08, in the game and the books alike.
+    final plain = plainTermText(id, mode);
+    if (plain != null) return plain;
     if (id == 'on' && mode == Mode.cat) return esOnCats;
     final v = switch (mode) {
       // "what was lost" (owner, 2026-12-07, problems 109 and 110; "lo que

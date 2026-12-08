@@ -47,8 +47,9 @@ const Map<String, String> deLessons = <String, String>{
       'Alle, die hier waren, haben eine Karte. Was auf einer Karte steht, ist wahr. Es sagt dir, wo {one:die} mit dieser Karte war.',
   'Your goal':
       'Dein Ziel',
-  "Find everyone's square. Exactly one of them shared an [[area|area]] with {V}: that is {culprit}.":
-      'Finde für alle das richtige Feld. Genau {one:eine} war mit {V:dat} im selben [[area|Bereich]]: Das ist {culprit}.',
+  // Owner, 2026-12-08 (the German and Italian walkthrough): the English line changed.
+  "Find everyone's square. Exactly one of them was alone in an [[area|area]] with {V}: that is {culprit}.":
+      'Finde für alle das richtige Feld. Genau {one:eine} war mit {V:dat} allein in einem [[area|Bereich]]: Das ist {culprit}.',
   '{A} was on a chair':
       '{A:Nom} war auf einem Stuhl',
   '**On** an object means being on the square that holds it. This scene has one chair, in the Kitchen.':
@@ -57,8 +58,9 @@ const Map<String, String> deLessons = <String, String>{
       'Setze {A:acc}',
   "{A}'s card has the thick border: the next square you tap is {A}'s. Tap the chair.":
       'Die Karte {A:von} hat den dicken Rand: Das nächste Feld, auf das du tippst, ist für {A:acc}. Tippe auf den Stuhl.',
-  'One in each row and column':
-      'Je einer pro Zeile und Spalte',
+  // Owner, 2026-12-08 (the German and Italian walkthrough): the English line changed.
+  'At most one per row and column':
+      'Höchstens einer pro Zeile und Spalte',
   "No two share a row or a column. Nobody else can be in {A}'s row or column, so the game crosses those squares out.":
       'Nie sind zwei in derselben Zeile oder Spalte. Niemand sonst kann in der Zeile oder Spalte {A:von} sein. Darum streicht das Spiel diese Felder durch.',
   'Squares have names':
@@ -219,7 +221,9 @@ const Map<String, String> deLessons = <String, String>{
   'Who is it?':
       'Wer ist es?',
   'Whoever is in row 1 is the only one in column 3. {C} was in column 3, so it is {C}.':
-      'Wer in Zeile 1 ist, ist der Einzige in Spalte 3. {C:Nom} war in Spalte 3, also ist es {C}.',
+      // ChatGPT's alternative (2026-12-08, the German walkthrough, A9): the
+      // English's two steps, no masculine "der Einzige" for Cora.
+      'Wer in Zeile 1 steht, steht in Spalte 3. Dort kann niemand sonst stehen. {C:Nom} war in Spalte 3, also gehört {C} in Zeile 1.',
   'Tap {sq:C1}.':
       'Tippe auf das Feld {sq:C1}.',
   'A clash, on purpose':
@@ -315,7 +319,8 @@ const Map<String, String> deLessons = <String, String>{
   "{B}'s row":
       'Die Zeile {B:von}',
   "{B} is 2 columns left of {A} and on {A}'s diagonal, so 2 rows away as well. No row lies 2 above row 2. {B} is in row 4.":
-      '{B:Nom} ist 2 Spalten weiter links als {A} und auf einer Diagonale mit {A:dat}, also auch 2 Zeilen entfernt. 2 Zeilen über Zeile 2 gibt es nicht. {B:Nom} ist in Zeile 4.',
+      // ChatGPT's alternative (2026-12-08, the German walkthrough, A10).
+      '{B:Nom} steht 2 Spalten weiter links als {A} und auf derselben Diagonale. Also liegen die beiden auch 2 Zeilen auseinander. Von Zeile 2 aus kannst du nicht 2 Zeilen nach oben gehen. {B:Nom} ist in Zeile 4.',
   "{D}'s row":
       'Die Zeile {D:von}',
   '{D} was below {A}, and {B} was above {D}. Only row 5 is below row 4.':
@@ -404,8 +409,11 @@ const Map<String, String> deLessons = <String, String>{
       'Tippe auf das Feld auf der Terrasse.',
   'More in one area':
       'Mehr in einem Bereich',
-  'Counting {V}, **more** were in the Garden than in the Lobby. Nobody is left for the Lobby, so someone was in the Garden. {TheV} is with {D}, so it is {A}.':
-      'Mit {V:dat} gezählt waren **mehr** im Garten als in der Lobby. Für die Lobby ist niemand übrig, also war jemand im Garten. {TheV} ist bei {D:dat}, also ist es {A}.',
+  'Count the {ones} and {V}. The total in the Garden was **greater** than the total in the Lobby. Nobody is left for the Lobby, so someone was in the Garden. {TheV} is with {D}, so it is {A}.':
+      // The statement's own frame (ChatGPT's alternative, 2026-12-08, the
+      // German walkthrough, A11), as lesson 9; in two sentences since the
+      // owner's ruling of 2026-12-08 (the en-US book review).
+      'Zähle die {ones} und {V:acc}. Die Gesamtzahl im Garten war **größer** als in der Lobby. Für die Lobby ist niemand übrig, also war jemand im Garten. {TheV} ist bei {D:dat}, also ist es {A}.',
   'In the Garden, columns 1, 3 and 4 are taken.':
       'Im Garten sind die Spalten 1, 3 und 4 besetzt.',
   'Row 4 and column 5 are left.':
@@ -458,8 +466,8 @@ const Map<String, String> deLessons = <String, String>{
       'Zwei Raster, dasselbe Raster, gleiche Stelle im anderen',
   'Two grids':
       'Zwei Raster',
-  'This case has [[twogrids|two grids]]. The rule of one {one} per row and column holds **inside each grid**. A row Downstairs has nothing to do with a row Upstairs.':
-      'Dieser Fall hat [[twogrids|zwei Raster]]. Die Regel „{one:eine} pro Zeile und Spalte“ gilt **in jedem Raster für sich**. Eine Zeile im Erdgeschoss hat nichts mit einer Zeile im Obergeschoss zu tun.',
+  'This case has [[twogrids|two grids]]. The rule of at most one {one} per row and column holds **inside each grid**. A row Downstairs has nothing to do with a row Upstairs.':
+      'Dieser Fall hat [[twogrids|zwei Raster]]. Die Regel „höchstens {one:eine} pro Zeile und Spalte“ gilt **in jedem Raster für sich**. Eine Zeile im Erdgeschoss hat nichts mit einer Zeile im Obergeschoss zu tun.',
   'Its own numbers':
       'Eigene Nummern',
   'Each [[grid|grid]] has its own rows and columns, numbered from 1, so a statement says which grid it means. Anyone can be on either grid.':
@@ -530,8 +538,9 @@ const Map<String, String> deLessons = <String, String>{
       'Ein Fall mit eigener Regel: niemand auf einem Nachbarfeld',
   'A rule for this case':
       'Eine Regel für diesen Fall',
-  'A case can have a rule of its own, shown above the statements. Here no two {ones} were next to each other, **not even diagonally**.':
-      'Ein Fall kann eine eigene Regel haben. Sie steht über den Aussagen. Hier waren keine zwei {ones} auf benachbarten Feldern, **auch nicht diagonal**.',
+  // The find named too (owner, 2026-12-08, the en-US book review).
+  'A case can have a rule of its own, shown above the statements. Here no two {ones} were next to each other, **not even diagonally**, and {V} was next to nobody.':
+      'Ein Fall kann eine eigene Regel haben. Sie steht über den Aussagen. Hier waren keine zwei {ones} auf benachbarten Feldern, **auch nicht diagonal**, und auch {V} hatte niemanden auf einem benachbarten Feld.',
   '{D} and {A}':
       '{D:Nom} und {A}',
   '{D} was exactly 1 column to the right of {A}. So {A} is in a corner of column 1, not of column 5, and {D} is in column 2. The Station has one square there.':
@@ -551,11 +560,12 @@ const Map<String, String> deLessons = <String, String>{
   'Row 5 and column 4 are left, and that square touches nobody.':
       'Zeile 5 und Spalte 4 sind übrig, und dieses Feld ist niemandem benachbart.',
   // ---- lesson-13 ----
-  'One Liar':
+  // Owner, 2026-12-08 (the German and Italian walkthrough): the English line changed.
+  'One False Statement':
       'Eine falsche Aussage',
   'A case with its own rule: one statement is false':
       'Ein Fall mit eigener Regel: Eine Aussage ist falsch',
-  'One liar':
+  'One false statement':
       'Eine falsche Aussage',
   'The rule of this case: exactly **one** statement is false. All the others are true.':
       'Die Regel dieses Falls: Genau **eine** Aussage ist falsch. Alle anderen sind wahr.',

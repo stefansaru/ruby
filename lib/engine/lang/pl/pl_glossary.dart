@@ -204,7 +204,7 @@ plGlossary = <String, (String, String)>{
   'twogrids': (
     'Dwie plansze',
     'W niektórych sprawach są dwie plansze. Każda ma własne rzędy i '
-        'kolumny, a w każdym jej rzędzie i w każdej jej kolumnie jest tylko '
+        'kolumny, a w każdym jej rzędzie i w każdej jej kolumnie może być najwyżej '
         // As the English "both are on one of them", not "na jednej i tej
         // samej z nich" (ChatGPT review + agent, 2026-12-07).
         '{jeden}. Na **tej samej planszy** znaczy, że {oba} są na jednej '
@@ -234,7 +234,7 @@ plGlossary = <String, (String, String)>{
         'polem kogoś innego, **nawet na ukos**.',
   ),
   'liar': (
-    'Jeden kłamca',
+    'Jedna fałszywa wypowiedź', // owner, 2026-12-08: a statement, not a person
     'Zasada niektórych spraw: dokładnie **jedna** wypowiedź jest fałszywa, a '
         'wszystkie pozostałe są prawdziwe. Wypowiedzi o wszystkich są zawsze '
         'prawdziwe.',
@@ -275,6 +275,9 @@ mixin PlGlossary on WordingBase {
 
   @override
   String termText(String id, Mode mode) {
+    // The plainer four of 2026-12-08, in the game and the books alike.
+    final plain = plainTermText(id, mode);
+    if (plain != null) return plain;
     if (id == 'on' && mode == Mode.cat) return plOnCats;
     if (id == 'others' && mode == Mode.cat) return plOthersCats;
     // nominative, genitive, accusative, locative of the silent piece.

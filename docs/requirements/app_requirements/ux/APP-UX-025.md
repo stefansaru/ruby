@@ -12,7 +12,7 @@ No screen and no book shows a case's title ("The Peculiar Ruby in the Bakery").
 - **A solved row shows its find** where the seal with the green tick was: the drawing of the thing found in that case, as the case told it (`findFor`, `findDrawing`): the lost thing in Detective (`things/<key>`), the cats' find in Cats (`things/<key>`, the mouse its own figure `cats/victim`), what was lost in Christmas (`christmas/lost_<key>`). 40 pixels, drawn crisp; read aloud as "Solved" (`solvedMark`). While the art is not loaded, the seal of before.
 - **The Tutorial tab keeps its lessons' titles** ("The First Case", "Rows and Columns"; the agent's reading, 2026-12-05): they name what each lesson teaches and are written by hand, not made up. A solved lesson shows its find too.
 - **The case bar** says "Case 12 · Easy" where the title was (APP-UX-022).
-- **The books** (tool/make_book.py, docs/features/Books.md): a case's pages and its solution are headed "Case 12"; the contents name the case's place where its title was.
+- **The books** (tool/make_book.py, docs/features/Books.md): a case's pages and its solution are headed "Case 12" (`Wording.bookCase`, in the book's language since 2026-12-08); the contents name the case's place where its title was.
 - **The titles stay in the data**: the generator still writes one per case (GEN-033, unchanged), the case text keeps its `title` line, the wording still says it (`caseTitle`, read by the review prompts and the translation lists). Nothing in the game shows it.
 
 ## Why
@@ -27,7 +27,7 @@ Owner, 2026-12-05: "please remove the level titles, they are nonsense anyway. In
 - [ ] Judged on a phone by the owner
 
 ## Implementation
-`_rowEnd`, `findRowSize`, `_PackList` in `lib/screens/home_screen.dart`; `findDrawing` in `lib/widgets/art.dart`; `findFor` in `lib/engine/story.dart`; `CaseHeader.lost` in `lib/engine/case_text.dart`; `caseBarLine` in `lib/screens/case_bar.dart`; `tierInId` in `lib/engine/tier.dart`; `case_head` in `tool/make_book.py`.
+`_rowEnd`, `findRowSize`, `_PackList` in `lib/screens/home_screen.dart`; `findDrawing` in `lib/widgets/art.dart`; `findFor` in `lib/engine/story.dart`; `CaseHeader.lost` in `lib/engine/case_text.dart`; `caseBarLine` in `lib/screens/case_bar.dart`; `tierInId` in `lib/engine/tier.dart`; `Book.case_head` in `tool/make_book.py` (from `caseHeads` of book.json).
 
 ## Related Requirements
 - [APP-UX-017](APP-UX-017.md) — the lists behind the doors

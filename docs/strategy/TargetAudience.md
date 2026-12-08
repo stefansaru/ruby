@@ -78,8 +78,10 @@ in [MarketResearch.md](MarketResearch.md) §7.
   [PocketGamer.biz](https://www.pocketgamer.biz/puzzle-games-rise-as-mobile-genres-compete-for-attention-in-2026/)).
   That number says little about a logic puzzle with one price.
 
-**What this means for us.** A generous free part, no ads, and one purchase at
-about the price of a quarter of the book. "No ads" is itself something this
+**What this means for us.** No ads, and one price at the store, USD 3.49, under the
+$3.99–4.99 of the premium puzzle apps and about a fifth of the book (owner ruling
+2026-12-07; until then this said "A generous free part, no ads, and one purchase").
+With no free part, the store page, its screenshots and the clips are the only trial. "No ads" is itself something this
 audience values and a selling point. See [Monetisation.md](Monetisation.md).
 
 ## Personas
@@ -89,21 +91,20 @@ These are working sketches drawn from the data above, not interviewed people.
 **The book solver.** Bought one of the puzzle books, finished it, wants more.
 Knows the rules already and will notice at once if a clue is loose or a case
 has two answers. Wants hard cases, good notes, and no hand-holding. Already
-paid about $19 for 80 puzzles, so this is the likeliest buyer of the unlock:
-the hard and expert packs are what they came for. *Serves:* expert tier,
-per-suspect notes, labelled coordinates, the one purchase.
+paid about $19 for 80 puzzles, so this is the likeliest buyer:
+the hard and very hard packs are what they came for. *Serves:* the very hard tier,
+per-suspect notes, labelled coordinates, one price for everything.
 
 **The sudoku regular.** Plays a number puzzle most days, 35 or older, more
 often a woman. New to the detective twist. Wants a gentle tutorial, a clear
 difficulty ladder, and calm. Has uninstalled puzzle apps over ads that barge
-in. May stay in the free packs for weeks, and buys when the easy pack runs out
-and the price is plain. *Serves:* tutorial, easy and normal tiers, hints that
-explain, no ads, the price shown before the gate.
+in. Buys when the store page shows a calm game with a plain price.
+*Serves:* tutorial, easy and normal tiers, hints that explain, no ads, one price.
 
 **The curious newcomer.** Saw a clip of someone solving one. Has five minutes.
-Needs to succeed in the first case without reading a rules page, and must not
-meet a price before they have had fun. *Serves:* the 4×4 tutorial, simple
-words, the clue preview, a free part with no timers.
+Needs to succeed in the first case without reading a rules page, and meets the
+price first (since 2026-12-07 the app is paid), so the clip and the store page must
+show the fun. *Serves:* the 4×4 tutorial, simple words, the clue preview, no timers.
 
 **The family table.** A parent and a child solving together on a tablet.
 Needs simple place names and a bloodless tone. With no ads in the game, nothing

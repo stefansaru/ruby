@@ -22,7 +22,7 @@ None yet.
 
 ## Related Requirements
 - [APP-QAL-003](../../app_requirements/qal/APP-QAL-003.md) — Plays Offline
-- [APP-PAY-003](../../app_requirements/pay/APP-PAY-003.md) — Restorable, Works Offline, Price Before the Gate
+- [APP-PAY-003](../../app_requirements/pay/APP-PAY-003.md) — Restorable, Works Offline, Price Before the Gate (retired 2026-12-08)
 
 ## Related Docs
 - [Monetisation.md](../../../strategy/Monetisation.md)

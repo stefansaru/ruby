@@ -496,9 +496,15 @@ mixin PlStatements on WordingBase, PlNames {
         return '$counting$exactly **$count** ${one.after(count)} '
             '${phrase(c, test, one.verb(count), mode: mode)}.';
       case More(:final int more, :final int fewer):
+        // Two sentences (owner, 2026-12-08, the en-US book review: "Count
+        // the people and the piggy bank. The total in the Pool was greater
+        // than the total in the Bar."): "Policz osoby i skarbonkę. W
+        // basenie było ich łącznie więcej niż w barze." Until then "Jeśli
+        // policzyć też skarbonkę, więcej osób było w basenie niż w barze."
         final word = term('general', 'więcej');
-        return '$counting**$word** ${one.many} było ${inArea(c, more)} '
-            'niż ${inArea(c, fewer)}.';
+        return 'Policz ${oneOf(folk).few} i ${thing.acc}. '
+            '${capital(inArea(c, more))} było ich łącznie **$word** niż '
+            '${inArea(c, fewer)}.';
       case Group(who: final Selector sel, :final CellTest test):
         final denied = isDenied(test);
         final (String all, G agrees) = everyone(
@@ -526,6 +532,27 @@ mixin PlStatements on WordingBase, PlNames {
     }
   }
 
+  /// The no-touching rule of [c]: "Żadne dwie osoby nie sąsiadowały ze
+  /// sobą, **nawet na ukos**, a rubin nie sąsiadował z nikim." (owner,
+  /// 2026-12-08, the en-US book review, "Clearer, game and books": the
+  /// rule binds the find too, and now says so; "Nikt z nikim nie
+  /// sąsiadował, nawet na ukos." until then). People, cats and the cast
+  /// are all non-virile plurals: "nie sąsiadowały".
+  String noTouchLine(CaseDef c, Mode mode) {
+    final folk = oneOf(folkOf(c, mode));
+    final thing = findNoun(findOf(c, mode));
+    final two = folk.g == G.f ? 'dwie' : 'dwa';
+    final did = const <String>[
+      'sąsiadował',
+      'sąsiadowała',
+      'sąsiadowało',
+      'sąsiadowali',
+      'sąsiadowały',
+    ][thing.g.index];
+    return 'Żadne $two ${folk.few} nie sąsiadowały ze sobą, '
+        '**nawet na ukos**, a ${thing.nom} nie $did z nikim.';
+  }
+
   @override
   List<String> rules(CaseDef c, Mode mode) {
     final out = <String>[];
@@ -548,10 +575,17 @@ mixin PlStatements on WordingBase, PlNames {
         }
       }
     }
-    if (c.noTouch) {
-      out.add('${noTouchWords(folkOf(c, mode))}, **nawet na ukos**.');
+    if (c.noTouch) out.add(noTouchLine(c, mode));
+    // Owner, 2026-12-08 (the en-US book review, "Clearer, game and
+    // books"): which statements, and that the others are true. "Dokładnie
+    // jedna wypowiedź jest fałszywa." until then.
+    if (c.liar) {
+      out.add(
+        'Dokładnie **jedna** wypowiedź na kartach '
+        '${oneOf(folkOf(c, mode)).many} jest **fałszywa**; wszystkie '
+        'pozostałe są prawdziwe.',
+      );
     }
-    if (c.liar) out.add('Dokładnie **jedna** wypowiedź jest **fałszywa**.');
     // The closed water of a Cats case (GEN-070; owner, 2026-12-04,
     // "Approve all"); plain, "Cats don't go in the water.", since
     // 2026-12-05 (owner, problem 86). Agent draft (TODO 142).

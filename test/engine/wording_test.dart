@@ -73,8 +73,8 @@ void main() {
     );
     expect(
       say('* more G K'),
-      'Counting the ruby, **more** were in the **Garden** than in the '
-      '**Kitchen**.',
+      'Count the people and the ruby. The total in the **Garden** was '
+      '**greater** than the total in the **Kitchen**.',
     );
     expect(
       say('* group hat on c'),
@@ -82,7 +82,17 @@ void main() {
     );
     expect(
       say('* group f not border'),
-      'Every **woman** was **not** on the **edge** of the grid.',
+      'No **woman** was on the **edge** of the grid.',
+    );
+    // The en-US book review (owner, 2026-12-08): a count of none says no
+    // number, and a denied group starts with "Nobody".
+    expect(
+      say('* count 0 on c'),
+      "**No one** was on a **chair**, and the ruby wasn't there either.",
+    );
+    expect(
+      say('* group hat not border'),
+      '**Nobody** wearing a **hat** was on the **edge** of the grid.',
     );
   });
 
@@ -131,10 +141,21 @@ void main() {
       describeSilent(c),
       '**The lost ruby.** Exactly one person is in its area.',
     );
-    // The rule binds the ruby too, and a ruby is no person (2026-12-02).
+    // The rule binds the ruby too, and a ruby is no person: it is named
+    // apart (owner, 2026-12-08, the en-US book review).
     expect(
       describeRules(c).single,
-      'No two were next to each other, **not even diagonally**.',
+      'No two people were next to each other, **not even diagonally**, and '
+      'the ruby was next to nobody.',
+    );
+    expect(
+      describeRules(
+        board(<String>['rule liar', 'clue A is row 2', 'clue B is row 3']),
+      ),
+      contains(
+        "Exactly **one** statement on the people's cards is **false**; all "
+        'the others are true.',
+      ),
     );
     expect(describeRules(board()), isEmpty);
   });

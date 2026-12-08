@@ -7,7 +7,9 @@ same evening. None of the six has been read by a native speaker: they are unrevi
 drafts, and APP-L10N-003 is Partial until they are. The review files are written (below).
 They stay on the menu as drafts while the owner tests (owner's ruling of 2026-12-01,
 "Keep them on the menu"); before any release only the reviewed languages remain
-(APP-L10N-002). The books are English only.**
+(APP-L10N-002). The printed books are made in all ten languages since 2026-12-08
+(docs/features/Books.md, "The books in every language"; their own words in each
+language's `<code>_book.dart`, APP-L10N-004).**
 
 (Until the evening of 2026-12-01 the six were stubs, off the menu; `docs/History.md`.)
 
@@ -1221,3 +1223,216 @@ same (only `title` lines differ): Detective huge 1 (the Tents), Cats 5 (Flower R
 Stairwell, Deck), Christmas 21 (the wreath, the Fishing Hut, the Department Store, the
 Snowy Yard and Garden). The lessons were not made again (`tool/lessons.txt` did not
 change).
+
+## The German and Italian walkthrough of 2026-12-08
+
+The owner, 2026-12-08: "please review the translations with chatgpt (264 and 265) etc..
+walk me through the clarifications or input needed from my side". ChatGPT reviewed the
+open German and Italian lists; the walkthroughs, row by row, are
+`output/translation/ai/de_walkthrough_2026-12-08.md` and
+`it_walkthrough_2026-12-08.md`. The rows ChatGPT and the agent agreed on (high
+confidence, no pack change) were applied as recommended; the owner answered every
+question by multiple choice the same day. Every non-English line is an agent draft
+(TODO 142).
+
+**German.** *Why, for the settled rows:* ChatGPT high, the agent agreeing.
+
+- Applied: the museum's Gift Shop "Museumsshop" (natural, shorter; no title changed);
+  lesson 4 step 6 "Wer in Zeile 1 steht, steht in Spalte 3. Dort kann niemand sonst
+  stehen. ..." (the English's two steps, no masculine "der Einzige" for Cora); lesson 6
+  step 8 shorter ("... auf derselben Diagonale. Also liegen die beiden auch 2 Zeilen
+  auseinander. ..."); lesson 8 step 11 "Zählt man {V} mit, ..." (the statement's own
+  frame, as lesson 9).
+- Owner: the title word Lucky is **"glückbringend"** ("glücklich" read as a happy ruby;
+  titles changed); the Indian Street place is **"Straße in Indien"** ("Indische Straße"
+  read as a street's name). Kept: "Waschgestell" ("Waschständer" sounds like the
+  clothes rack), the two-size test exceptions (Bank / lange Bank ...: the pictures and
+  full names tell them apart), and the settled keeps of the walkthrough (Frau
+  Weihnachtsmann, "Freund", Spielzeugladen, Adventsmarkt, "du", the short title nouns).
+
+**Italian.** *Why, for the settled rows:* ChatGPT high, the agent agreeing.
+
+- Applied: the distance "(sommando la distanza in righe e quella in colonne)" (one adds
+  two distances, not the row and column numbers); a denied count of sides "Il numero di
+  lati su cui aveva un **tavolo** **non** era esattamente **1**." ("**Non** aveva un
+  tavolo su esattamente 1 lato" put the "non" on the table), in the statement, the
+  wrong-square line and the hint's square, as French and Spanish; the Christmas rules
+  card "L'amico che era da solo con l'oggetto perso nella stessa zona l'ha trovato.";
+  the reindeer place "Stalla" ("Maneggio" is a riding school); the larder shelves
+  "mensole per le provviste"; the gym mat "materassino da ginnastica"; lesson 3 step 7
+  "Queste due caselle toccano quella del tavolo solo in un angolo. ..." (the English says
+  "at a corner"); lesson 9 step 2 "Queste dichiarazioni non le dice nessuno e sono
+  sempre vere. Riguardano tutto il gruppo, non uno solo."
+- Owner: the Cats rules card "Il gatto che era da solo con il topo nella stessa zona l'ha
+  trovato." (the shape of the Christmas line); the Toy Shop **"Negozio di giocattoli"**
+  and the trains' Dining Car **"Vagone ristorante"** (beside the Sleeper "Vagone
+  letto"); the title words Moonlit **"al chiaro di luna"**, Starlit **"sotto le
+  stelle"** (both fixed phrases after the noun) and Sparkling **"brillante"** ("raggiante"
+  is a beaming face). *Consequence, by the agent:* "brillante" was Twinkling's word, and
+  no two title words may read alike (GEN-033, `test/lang/languages_test.dart`), so
+  Twinkling is now **"scintillante"** (the twinkle of a star). Kept: "c'era esattamente
+  1 altro", "Sala dei canti", "Tetto", "caro", and Pianerottolo, dondolo, bastoncino,
+  notturno, Capanno, Pista, Banchina, Cortiletto, Sala dinosauri and the toy rack's card
+  wrapping on two lines.
+
+**Paris** (owner: "Please rename everywhere 'Paris crossroads' to simply 'Paris'"): the
+Cats place is "Paris" in English (UK and US), German and French, "París" in Spanish,
+"Parigi" in Italian, "Paryż" in Polish (already), "Paris" in Portuguese and Romanian.
+The id stays `paris`; the place's English name in `lib/data/cats.dart` is "Paris" too,
+which is also the hidden label of a one-grid case's grid, so 119 Cats cases' `grid` and
+`open` lines read "Paris" for "Paris_Crossroads" (no title, no puzzle changed; never
+shown). *Why:* the owner's word; "Rues de Paris", "Ruas de Paris", "Cruce de París",
+"Incrocio di Parigi", "Pariser Kreuzung", "Intersecție în Paris" until then.
+
+**English, and so every language** (owner, by multiple choice):
+
+1. A denied "everyone except" says **"Nobody except him was in the Kitchen, and neither
+   was the ruby."** ("Everyone except him, and the ruby too, were not in the Kitchen."
+   until then; "neither did" after "had", "neither could" after "could see"). The
+   meaning is `Clue.holds` unchanged: he was there, nobody else, not the ruby. Every
+   other language already said it so (German "Niemand außer ihm ...", Italian "Nessuno
+   tranne lui ...", Spanish "Nadie excepto ...", French "Personne sauf ...", Polish
+   "Nikt oprócz ...", Portuguese "Fora ela, ninguém ...", Romanian "Dintre ceilalți,
+   nimeni ..."); none changed. The generator draws no "everyone except", so no pack
+   changed.
+2. **"At most one"** per row and column (the owner's choice, not "never two"): lesson 1's
+   step title "At most one per row and column", lesson 10 "The rule of at most one {one}
+   per row and column holds **inside each grid**", the "Two grids" card "... and at most
+   one of the {ones} per row and per column inside it." *Why:* a row may be empty. Every
+   language: de "Höchstens einer ..." / "höchstens {one}", es "Como máximo ...", fr "Au
+   plus ...", it "Al massimo ...", pl "Najwyżej po jednym ..." and the Polish card "może
+   być najwyżej {jeden}", pt "No máximo ..." and the Portuguese card "nunca há {dois} na
+   mesma linha nem na mesma coluna" (as its Row and column card), ro "Cel mult ..." and
+   the Romanian card "nu sunt niciodată {two} pe același rând sau pe aceeași coloană" (as
+   its Row and column card). German, Spanish, French and Italian cards already said
+   "never two" or "never more than one" and did not change. The printed books' line
+   "One per row and per column." (`en_book.dart`) is the books' own and was not touched.
+3. Lesson 1, "Your goal": "Exactly one of them **was alone in an area with** {V}: that is
+   {culprit}." ("shared an area with" until then). *Why:* the rule's own words from the
+   first lesson. Every language: de "allein in einem Bereich", es "a solas con",
+   fr "... dans une zone avec {V}, et personne d'autre", it "da solo con {V} nella
+   stessa zona", pl "w obszarze tylko z {V}", pt "sozinho com", ro "doar cu {V}".
+4. Lesson 13 is **"One False Statement"**, its first step and the glossary heading "One
+   false statement" ("One Liar", "One liar" until then). *Why:* gentler, and it names
+   the rule. de "Eine falsche Aussage" (as before), es "Una declaración falsa", fr "Une
+   déclaration fausse", it "Una dichiarazione falsa", pl "Jedna fałszywa wypowiedź", pt
+   "Uma afirmação falsa", ro "O afirmație falsă". The lessons were written again by
+   `tool/write_lessons.py`.
+
+**The packs.** Made again the same day: 30 titles changed, the puzzles the same:
+Detective `tutorial` 1, `normal` 4, `expert` 1, `huge` 2; Cats 2; Christmas 20 (the
+Dining Car, the Toy Shop, Lucky, Moonlit, Starlit). Every title still within 42
+characters and read once (GEN-033).
+
+## The en-US book review of 2026-12-08
+
+ChatGPT read the en-US Detective book (volume 1) as an American reader; its "Exact copy
+edits" table is in `output/translation/ai/book_en-us_vol1_chatgpt.md`. The owner ruled on
+the same day by multiple choice, for the game **and** the books (the books take the
+game's wording), in every language. The p. 3 and p. 6 rows of that table are the books'
+own and are handled with them (docs/features/Books.md).
+
+**A. "Clearer, game and books": the two case-rule lines.**
+
+- No touching: "No two people were next to each other, **not even diagonally**, and the
+  ruby was next to nobody." ("No two cats ... and the mouse ...", "No two friends ... and
+  the star ..."; the mode's find by its own name). *Why:* the rule binds the find too
+  (GameRules.md section 6), and "No two were next to each other" left a reader unsure
+  whether the lost thing counted. The hint that quotes the rule says the same line
+  (`noTouchLine`). "No two were next to each other, not even diagonally." from
+  2026-12-02 until then.
+- One false statement: "Exactly **one** statement on the people's cards is **false**; all
+  the others are true." ("the cats' cards", "the friends' cards"). *Why:* general clues
+  and case rules are always true; the line now says which statements can be the false
+  one. "Exactly **one** statement is **false**." until then.
+
+**B. "Take all five": the generated statements.**
+
+1. A denied statement about a group: "**Nobody** wearing a **scarf** was on the **edge**
+   of the grid.", "No **man** was ...", "**Nobody** was on a **chair**." ("Everyone with
+   a scarf was **not** on the edge of the grid." until then). Every look and every test
+   (`nobody` in `en_statements.dart`).
+2. A count of none: "**No one** was in the **canoe**, and the wallet wasn't there
+   either." ("Counting the wallet, exactly 0 were in the canoe." until then). A test that
+   is no place says "and neither could / did / was the wallet", as the denied "except"
+   does; a denied test keeps the counting form.
+3. "**at** the Campsite" (`enAtAreas`: the Tents, shown as the Campsite, and the
+   Campsite of the more places). "on the Campsite" from 2026-12-04 until then. The other
+   "on" areas (`enOnAreas`) were read again and kept.
+4. "in **First Class**", "in **Second Class**": no "the" (`enBareAreas`), in statements,
+   rule lines, the solved line and titles ("The Secret Star in Second Class"). Before
+   such an area the preposition is said again: "in First Class or in the Restaurant".
+5. More in one area, two sentences: "Count the people and the piggy bank. The total in
+   the **Pool** was **greater** than the total in the **Bar**." ("Counting the piggy
+   bank, more were in the Pool than in the Bar." until then). The hint quotes a statement
+   whole ("Clue: ..."); only an `Is` statement is cut into a sentence's middle
+   (`denied`), so two sentences read right there too.
+
+**Lessons.** Two English lesson lines changed, so every language's lesson table took the
+new keys: lesson 8, "Count the {ones} and {V}. The total in the Garden was **greater**
+than the total in the Lobby. ..." (the statement's new frame); lesson 12, "Here no two
+{ones} were next to each other, **not even diagonally**, and {V} was next to nobody."
+(the rule's new words). Lesson 13 already said "exactly one statement is false. All the
+others are true." and did not change. The glossary's cards ("No touching", "One false
+statement") already said the rule in full and did not change.
+
+**English (US).** The same frames as English (UK); `en_us.dart` has no area of these.
+
+**The other languages** (agent drafts, TODO 142; each read on the printed lines of
+`output/scratch/say.dart`). Every language took both rule lines and the two-sentence
+count; the hint that quotes the no-touching rule says the same line in each.
+
+- **German:** "Keine zwei Personen waren auf benachbarten Feldern, **auch nicht
+  diagonal**, und auch der Rubin hatte niemanden auf einem benachbarten Feld." ("benachbart",
+  never "neben", the word of "beside"); "Genau **eine** Aussage auf den Karten der
+  Personen ist **falsch**; alle anderen sind wahr."; a count of none "**Niemand** war im
+  Kanu, und auch der Rubin war nicht dort." ("..., auch der Rubin nicht." for a test that is
+  no place; "Zählt man den Rubin mit, war genau 0 ..." until then); "Zähle die Personen und
+  den Rubin. Die Gesamtzahl im Garten war **größer** als in der Lobby." Kept, already
+  natural: "Niemand mit Schal war ...", "auf dem Campingplatz", "in der 1. Klasse".
+- **Spanish:** "No había dos personas en casillas contiguas, **ni siquiera en diagonal**,
+  y el rubí no estaba en una casilla contigua a la de nadie."; "Exactamente **una**
+  declaración de las tarjetas de las personas es **falsa**; todas las demás son
+  verdaderas."; "Cuenta a las personas y el rubí. El total en el Jardín era **mayor** que
+  el total en el Vestíbulo." Kept: "Nadie estaba en ..., y el rubí tampoco.", "Ninguno de
+  los que llevaban bufanda ...", "en la Acampada", "en 1.ª clase".
+- **French:** "Aucune personne n'était sur une case voisine de celle d'une autre, **même
+  pas en diagonale**, et le rubis n'était voisin de personne."; "Exactement **une** des
+  déclarations sur les cartes des personnes est **fausse** ; toutes les autres sont
+  vraies."; "Personne n'était sur le lit superposé, et le rubis n'y était pas non plus."
+  ("... Le rubis non plus." for a test that is no place); "Comptez les personnes et le
+  rubis. Le total était **plus grand** dans le Jardin que dans le Hall."; the denied group
+  "Aucune personne **qui portait** une écharpe ..." ("avec" until then, as the counting
+  statements already say). Kept: "au Campement", "en 1re classe".
+- **Italian:** "Nessuna persona era in una casella adiacente a quella di un'altra,
+  **nemmeno in diagonale**, e nessuno era adiacente al rubino." ("adiacente", never
+  "accanto", the word of "beside"); "Esattamente **una** dichiarazione sulle schede delle
+  persone è **falsa**; tutte le altre sono vere."; "Conta le persone e il rubino. Il totale
+  nel Giardino era **maggiore** del totale nella Hall." Kept: "Nessuno era sulla canoa, e
+  nemmeno il portafoglio.", "Nessuno con la sciarpa ...", "in 1ª classe".
+- **Polish:** "Żadne dwie osoby nie sąsiadowały ze sobą, **nawet na ukos**, a rubin nie
+  sąsiadował z nikim."; "Dokładnie **jedna** wypowiedź na kartach osób jest
+  **fałszywa**; wszystkie pozostałe są prawdziwe."; "Policz osoby i skarbonkę. W basenie
+  było ich łącznie **więcej** niż w barze." Kept: "Nikt nie był na kłodzie, portfel też
+  nie.", "Żadna osoba w szaliku ...", "na kempingu", "w klasie 1". A lesson placeholder
+  `{V:sasiadowal}` was added for the lesson-12 line.
+- **Portuguese (Brazil and Portugal):** "Nenhuma pessoa estava em (PT: num) um quadrado
+  vizinho do de outra, nem na diagonal, e o rubi não estava ao lado de ninguém."; "Exatamente
+  **uma** afirmação nas cartas das pessoas é **falsa**; todas as outras são verdadeiras.";
+  a count of none "Ninguém estava na canoa, nem a carteira." ("Contando a carteira, havia
+  exatamente 0 ..." until then); "Conte (PT: Conta) as pessoas e o cofrinho. O total na
+  Piscina era **maior** do que o total no Bar." The wrong-square line for two pieces side
+  by side quotes the new rule too. Kept: "Nenhuma pessoa com cachecol ...", "no
+  Acampamento" / "no Parque de Campismo", "na 1ª Classe" / "na Primeira Classe".
+- **Romanian:** "Nicio persoană nu era pe o căsuță vecină cu cea a altei persoane, **nici
+  măcar pe diagonală**, iar rubinul nu era pe o căsuță vecină cu cea a cuiva."; "Exact
+  **o** afirmație de pe cartonașele persoanelor este **falsă**; toate celelalte sunt
+  adevărate."; "Nimeni nu era în canoe, și nici portofelul nu era acolo." ("..., și nici
+  portofelul." for a test that is no place; "Dacă numărăm și portofelul, niciunul nu era
+  ..." until then); "Numără persoanele și pușculița. În piscină, totalul era **mai mare**
+  decât în bar." Kept: "Nicio persoană cu fular ...", "în camping", "la clasa întâi".
+
+**The packs.** Made again the same day: the puzzles are the same; a few titles changed
+(Detective `easy` 1 and `huge` 1, Christmas a handful, all train titles), because a title
+is measured in every language (42 characters, read once, GEN-033) and "in First Class" is
+shorter than "in the First Class".

@@ -1698,3 +1698,80 @@ of 2026-12-08"; what they replaced in docs/History.md. All non-English text agen
   puzzles the same (only `title` lines differ); the lessons not (`tool/lessons.txt`
   unchanged). Tests updated: the two Romanian rule-line expectations, the Spanish
   crate's pair out of the alike list. Left: TODO 267.
+
+## The cleanup pass (2026-12-08)
+
+The owner, 2026-12-08: "yes please do the cleanup pass ... please close the things that
+are already done e.g. the paid app (266), we can approve the new store and reel lines
+(263a)". Docs only; no code, pack or test changed.
+
+- **TODO.md**: every one of the 178 open items checked against the code, the docs, the
+  DoneLog and the git log. Closed in place (marked `[x]` with the date and a pointer;
+  the numbers stay, the old text follows "Was:"): 16 done (51, 54, 78, 88, 115, 138,
+  159, 164, 172, 211, 223, 237, 251, 253, 263, 266), 9 obsolete (35, 56, 57, 61, 80, 84,
+  94, 97, 122: the in-app purchase, the free part, the murder and the gold ring), 60
+  merged. Two new items hold what the merged ones left: **268, things still to judge
+  on a phone** (34 items: 26, 60, 64, 89, 109, 110, 113, 117, 120, 124, 127, 137, 148,
+  158, 163, 166, 167, 169, 171, 173, 179, 180, 188, 194, 196, 197, 205, 216, 217, 220,
+  241, 252, 261, 267) and **269, copy still to approve** (19 items: 16, 24, 58, 93, 99,
+  106, 108, 112, 116, 119, 123, 128, 134, 140, 144, 153, 170, 175, 201); six went into
+  the native review, 142 (105, 146, 168, 183, 198, 243), and 165 into 81. Rewritten to
+  what is left: 9, 14, 15, 19, 50, 52, 102, 149, 186, 187, 226, 238, 244, 245, and the
+  sections "Resume here" and "Waiting on the owner right now" (the old ones in
+  History.md). 95 items are open, the two new ones among them.
+- **TODO 266, the paid app** (owner, 2026-12-07: created as Paid in the Play Console,
+  USD 3.49): Monetisation.md's "Price" and "Revenue sketch" redone for a paid app (per
+  1,000 sales, 15% fee, $2.50 blended net, assumptions named); its open list cut to
+  local prices, family sharing and future packs. APP-PAY-001 to 003 retired (⛔, with
+  the reason), STRAT-MIS-001 rewritten as "Paid Once, Everything Open" (⚠️ Partial),
+  APP-GAM-009, STRAT-VAL-002, APP-PRV-003 amended; "free to try" and the unlock gone
+  from Objectives, PainPointsAndConcepts, RiskAnalysis (R13 rewritten, R14 retired),
+  TargetAudience, VisionMissionValues, MarketResearch, Campaign_Launch, Ads.md, Art.md,
+  Modes.md, Architecture.md, README.md and the manual test plan (MT-14). In the game
+  only a comment says "No purchase yet" (`lib/main.dart`), left as it is.
+- **TODO 263, lost and found**: the proposed store and reel lines approved by the owner
+  and put in place (`StoreListing_Draft.md` draft 4, `ReelScripts.md` E1 and E2); the
+  App Store keyword field is 77 characters. Lines no proposal covered (short description
+  A, hooks 1 and 2, E3's "Free to try") are marked and listed in TODO 269. The books
+  carry the new words since today's batch, `output/20261208_085232/`.
+
+## The landscape solved card, DONE.md (2026-12-08)
+
+- Landscape solved card: the button was off screen (owner's report, input/1.jpeg). Ruled
+  "Compact card, button always seen": in landscape the rosette and stamp in one short row
+  beside the sentence (0.75, or 0.6 on a narrower column; above it at 640x360), the button
+  pinned at the card's bottom, the sentence scrolling inside the card at whole lines; the
+  card may take 75% of the column beside the grid; small portrait phones get the same
+  compact card. APP-UX-033 amended; `test/screens/landscape_solved_test.dart` (10
+  languages x 3 modes x 5 sizes, Next case, Generate another, Next lesson with tips);
+  pictures in `output/landscape_solved/`.
+- The 146 finished items of TODO.md moved to the new DONE.md, numbers kept (owner: "Please
+  move from the TODO.md all the things that are done, and put them into DONE.md").
+- Store short description A, reel hooks 1 and 2 and ending E3 approved anew (lost and
+  found, pay once); family sharing on and Google's local prices (Monetisation.md); bravo
+  keeps the ten languages of alpha, the fifteen more go to charlie (Releases.md).
+- German and Italian walkthrough applied (TODO 264, 265): Museumsshop, glückbringend,
+  Straße in Indien; Italian sides count, distance, rules cards, Stalla, Negozio di
+  giocattoli, Vagone ristorante, al chiaro di luna / sotto le stelle / brillante
+  (Twinkling "scintillante"); Paris Crossroads is Paris in every language; English
+  "Nobody except ... and neither was the ruby", "at most one per row and column", lesson
+  1 "was alone in an area with", lesson 13 "One False Statement", all languages; packs
+  remade, 30 titles changed, 119 Cats grid labels Paris_Crossroads to Paris.
+- The en-US book review (ChatGPT; owner's multiple choice) applied to the game and the
+  books in every language: the no-touching line names the people and the find, the
+  one-false-statement line names the people's cards, "Nobody wearing a scarf ...", "No one
+  was in the canoe, and the wallet wasn't there either.", "at the Campsite", "in First
+  Class", More in two sentences ("Count the people and the piggy bank. The total ...");
+  lessons 8 and 12 re-keyed in all languages; packs made again, titles only (a few train
+  and Christmas titles); docs/features/Translation.md, "The en-US book review of
+  2026-12-08". The new lines in the eight other languages are agent drafts (TODO 142).
+- The books in every language (APP-L10N-004): the books' own words moved into the
+  wording layer for all ten languages, reviewed twice by ChatGPT; pictures per language
+  with heads shared; files `<book>_<lang>_vol1_<size>.pdf`; only the latest batch kept,
+  `_work` deleted; `tool/make_books.py` runs it all, `--lang`, `--targets`, `--jobs`
+  (Word in parallel). The owner's rulings on the en-US review: a new rules page with a
+  3x3 worked example, a tips page, the footer "At most one person per row and column.",
+  clearer glossary texts (carried into the game's glossary too, owner: "Yes, game too"),
+  the Grid and Area pictures, larger and darker small type, cards inside the 0.6 in
+  margin, bigger practice grids, the rock drawings under one name. The owner's list:
+  Polish "postacie" kept, Italian "una piccola croce", the rest as recommended.

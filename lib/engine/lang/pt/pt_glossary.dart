@@ -145,7 +145,7 @@ brGlossary = <String, (String, String)>{
   ),
   'twogrids': (
     'Duas grades',
-    'Alguns casos têm duas grades. Cada uma tem as suas linhas e colunas, e dentro dela só {um_dos} fica em cada linha e em cada coluna. Na **mesma grade** quer dizer que os dois estão em uma delas.',
+    'Alguns casos têm duas grades. Cada uma tem as suas linhas e colunas, e dentro dela nunca há {dois} na mesma linha nem na mesma coluna. Na **mesma grade** quer dizer que os dois estão em uma delas.',
   ),
   'position': (
     'Mesma posição',
@@ -167,7 +167,7 @@ brGlossary = <String, (String, String)>{
     'Uma regra de alguns casos: ninguém fica em um quadrado vizinho do de outro, **nem na diagonal**.',
   ),
   'liar': (
-    'Um mentiroso',
+    'Uma afirmação falsa',  // owner, 2026-12-08: a statement, not a person
     'Uma regra de alguns casos: exatamente **uma** afirmação é falsa e todas as outras são verdadeiras. As afirmações que ninguém diz são sempre verdadeiras.',
   ),
 };
@@ -261,7 +261,7 @@ ptGlossary = <String, (String, String)>{
   ),
   'twogrids': (
     'Duas grelhas',
-    'Alguns casos têm duas grelhas. Cada uma tem as suas linhas e colunas, e dentro dela só {um_dos} fica em cada linha e em cada coluna. Na **mesma grelha** quer dizer que os dois estão numa delas.',
+    'Alguns casos têm duas grelhas. Cada uma tem as suas linhas e colunas, e dentro dela nunca há {dois} na mesma linha nem na mesma coluna. Na **mesma grelha** quer dizer que os dois estão numa delas.',
   ),
   'position': (
     'Mesma posição',
@@ -314,6 +314,8 @@ mixin PtGlossary on WordingBase {
 
   @override
   String termText(String id, Mode mode) =>
+      // The plainer four of 2026-12-08, in the game and the books alike.
+      plainTermText(id, mode) ??
       (id == 'on' && mode == Mode.cat ? onCats : glossaryEntry(id).$2)
       .replaceAll('{V}', switch (mode) {
         // "what was lost" (owner, 2026-12-07, problems 109 and 110; "o

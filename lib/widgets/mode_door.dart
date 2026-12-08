@@ -47,9 +47,6 @@ class ModeDoor extends StatefulWidget {
   /// gaps are shrunk together to the door's width when they do not fit.
   static const double headGap = 6;
 
-  /// The top rim of the bar's panel, which lies in the door's band (24 of
-  /// its pixels at the panels' third).
-  static const double rimTop = 24 * UiArt.panelScale;
 
   /// The wood of the bar when its panel is not drawn.
   static const Color wood = Color(0xFF5B3A22);
@@ -102,7 +99,7 @@ class _ModeDoorState extends State<ModeDoor> {
           if (look.band > 0)
             SizedBox(
               height: look.band,
-              child: BarOrnaments(look: look, rimTop: ModeDoor.rimTop),
+              child: BarOrnaments(look: look),
             ),
           SizedBox(
             height: ModeDoor.barHeight,

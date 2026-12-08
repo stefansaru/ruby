@@ -210,7 +210,7 @@ roGlossary = <String, (String, String)>{
     'Două grile',
     // ChatGPT's rewrite, no masculine "amândoi" (owner, 2026-12-06 (review walkthrough)).
     'Unele cazuri au două grile, fiecare cu rândurile și coloanele ei. Pe '
-        'fiecare grilă este {each} pe fiecare rând și pe fiecare coloană. Pe '
+        'fiecare grilă nu sunt niciodată {two} pe același rând sau pe aceeași coloană. Pe '
         '**aceeași grilă** înseamnă că {theTwo} sunt pe una și aceeași grilă.',
   ),
   'position': (
@@ -237,7 +237,7 @@ roGlossary = <String, (String, String)>{
         'cu cea a altcuiva, **nici măcar pe diagonală**.',
   ),
   'liar': (
-    'Un mincinos',
+    'O afirmație falsă',  // owner, 2026-12-08: a statement, not a person
     'O regulă pe care o au unele cazuri: exact **o** afirmație este falsă, '
         'iar toate celelalte sunt adevărate. Afirmațiile pe care nu le spune '
         'nimeni sunt mereu adevărate.',
@@ -264,6 +264,8 @@ mixin RoGlossary on WordingBase {
 
   @override
   String termText(String id, Mode mode) =>
+      // The plainer four of 2026-12-08, in the game and the books alike.
+      plainTermText(id, mode) ??
       (id == 'on' && mode == Mode.cat ? roOnCats : roGlossary[id]!.$2)
       // The thing after "nici" in the dative (owner, 2026-12-06 (review walkthrough)).
       .replaceAll('{Vdat}', switch (mode) {

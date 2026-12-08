@@ -335,7 +335,10 @@ mixin EsHints on WordingBase, EsNames, EsCommon, EsStatements, EsStory {
     if (barredOfIndex(index) >= 0) {
       return barredRule(c, c.barred[barredOfIndex(index)], mode);
     }
-    if (index == noTouchRule) return '${noTouching(castOf(c, mode))}.';
+    // The rule as the case says it (owner, 2026-12-08, the en-US book
+    // review; "Nadie estaba en una casilla contigua a la de otro." until
+    // then).
+    if (index == noTouchRule) return noTouchLine(c, mode);
     final what = c.clues[index];
     // The statement keeps its links, as in English (2026-12-02).
     final text = clue(c, what, mode);

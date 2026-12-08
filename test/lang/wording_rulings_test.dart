@@ -75,7 +75,8 @@ void main() {
     final more = c.clues.whereType<More>().single;
     expect(
       plain(en.clue(c, more, Mode.cat)),
-      'Counting the mouse, more were in the Garden than in the Lobby.',
+      'Count the cats and the mouse. The total in the Garden was greater '
+      'than the total in the Lobby.',
     );
   });
 

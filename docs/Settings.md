@@ -1370,7 +1370,7 @@ by `check_minimums.py`), approved as recommended (X1 to X6, C1 to C6, A1). GEN-0
 | Mode | List | Places |
 |---|---|---|
 | Detective | `settings` (settings.dart) | Home, Beach, Forest, City, Farm, School, Train, Ship, Camp, Hotel, Park, Museum |
-| Cats | `catSettings` (cats.dart) | Home and Farm (cat versions `home_cat`, `farm_cat`), Park, City, School, Ship, Beach (the Detective data itself), Flower Market, Paris Crossroads, Apartment Building (moved from the waiting places, re-audited), Cat Cafe, Rooftops (new) |
+| Cats | `catSettings` (cats.dart) | Home and Farm (cat versions `home_cat`, `farm_cat`), Park, City, School, Ship, Beach (the Detective data itself), Flower Market, Paris ("Paris Crossroads" until 2026-12-08: owner, "rename everywhere 'Paris crossroads' to simply 'Paris'"; the id stays `paris`), Apartment Building (moved from the waiting places, re-audited), Cat Cafe, Rooftops (new) |
 | Christmas | `christmasSettings` (christmas.dart) | Cabin, Workshop, Stable, Village, Winter Town, Winter City, Ski Slope, Frozen Lake (moved from the waiting places, re-audited), Grandma's House (`grandma`), Snow Train (`snowtrain`), Winter Park (`winterpark`), School (`school_xmas`) |
 
 - **A reused place is the same object or a place of its own.** The five places the cats
@@ -1491,7 +1491,7 @@ cases are named after what is lost.
 | Cats, drawn | `catSettings`: see "The places of each mode" above |
 | Everyday, waiting | IT Office, Police Station, E-sports Arena, Music Festival, Desert Oasis, Jungle, Cairo Bazaar, Indian Street, London |
 
-Since 2026-12-02 (GEN-061) the Apartment Building, Paris Crossroads and the Flower Market
+Since 2026-12-02 (GEN-061) the Apartment Building, Paris and the Flower Market
 are Cats places and the four winter places Christmas places (section above); nine wait.
 
 Their drawings are made: the three images they needed (`places_objects_1`,

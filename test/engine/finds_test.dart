@@ -204,7 +204,10 @@ void main() {
         say(Count(OnKind(rug), 2)),
         'Counting the ruby, exactly 2 were in the $name.',
       );
-      expect(say(const More(0, 1)), startsWith('Counting the ruby, more'));
+      expect(
+        say(const More(0, 1)),
+        startsWith('Count the people and the ruby. The total '),
+      );
       expect(say(const Negated(Alone(0))), startsWith('This is false: '));
       expect(say(const Negated(Alone(0))), contains('the ruby was not'));
     });

@@ -185,8 +185,12 @@ void main() {
       return out.join(' ');
     }
 
-    // Ben on B2: his row and column are out; the edge is the rest.
-    expect(squares('grid'), 'A1 A3 A4 C1 C4 D1 D3 D4');
+    // The whole board (owner, 2026-12-08).
+    expect(
+      squares('grid'),
+      'A1 A2 A3 A4 B1 B2 B3 B4 C1 C2 C3 C4 D1 D2 D3 D4',
+    );
+    expect(TermPicture.of(termOf('grid'))!.whole, isTrue);
     // Ben in the Kitchen and the silent piece in the Garden: only the Hall is
     // left, with Ben's row and column and the silent piece's taken.
     expect(squares('area'), 'B2 B3 C2');

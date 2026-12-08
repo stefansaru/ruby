@@ -95,6 +95,7 @@ library;
 
 import '../base.dart';
 import '../language.dart';
+import 'pl_book.dart';
 import 'pl_glossary.dart';
 import 'pl_names.dart';
 import 'pl_statements.dart';
@@ -102,7 +103,7 @@ import 'pl_story.dart';
 import 'pl_ui.dart';
 
 class WordingPl extends WordingBase
-    with PlNames, PlStatements, PlStory, PlHints, PlUi, PlGlossary {
+    with PlNames, PlStatements, PlStory, PlHints, PlUi, PlGlossary, PlBook {
   const WordingPl();
 
   @override

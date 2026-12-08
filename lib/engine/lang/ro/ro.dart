@@ -63,6 +63,7 @@ library;
 
 import '../base.dart';
 import '../language.dart';
+import 'ro_book.dart';
 import 'ro_glossary.dart';
 import 'ro_names.dart';
 import 'ro_statements.dart';
@@ -70,7 +71,15 @@ import 'ro_story.dart';
 import 'ro_ui.dart';
 
 class WordingRo extends WordingBase
-    with RoNames, RoCommon, RoStatements, RoStory, RoHints, RoUi, RoGlossary {
+    with
+        RoNames,
+        RoCommon,
+        RoStatements,
+        RoStory,
+        RoHints,
+        RoUi,
+        RoGlossary,
+        RoBook {
   const WordingRo();
 
   @override

@@ -1,8 +1,10 @@
 # APP-PAY-002 — The Free Part Is Fully Playable
 
 **Tags:** Pay, Monetisation, PlayerRespect, Progression
-**Status:** ❌ Pending (written 2026-11-25)
+**Status:** ⛔ Retired (2026-12-08; written 2026-11-25)
 **NORM Sources:** (derived; no normative register exists yet)
+
+> Retired 2026-12-08. Owner ruling of 2026-12-07: the game is paid once at the store, so there is no free part and no paid part inside it: everything is open once bought ([Monetisation.md](../../../strategy/Monetisation.md), rule 3). What may never interrupt a case (no prompt, timer, energy or key) is kept by [STRAT-VAL-002](../../strategy_requirements/STRAT-VAL-002.md). The rest of this file is kept as history.
 
 > What exactly is free is a recommendation the owner has not yet confirmed ([Monetisation.md](../../../strategy/Monetisation.md)).
 

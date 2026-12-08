@@ -248,5 +248,6 @@ EUR 7.99 the top of what was found.
 - **Audience:** in [TargetAudience.md](TargetAudience.md).
 
 What this means for us: the rivals with an audience all carry ads, and the one
-rival without ads charges the most. A free part without ads and one purchase at
-$4.99 sits inside what puzzle players already pay.
+rival without ads charges the most. The owner chose (2026-12-07) one price at the store,
+USD 3.49 with no ads and nothing sold inside, just under what puzzle players already
+pay (until then this read "A free part without ads and one purchase at $4.99").

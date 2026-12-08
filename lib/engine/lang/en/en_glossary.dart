@@ -156,8 +156,11 @@ enGlossary = <String, (String, String)>{
   ),
   'twogrids': (
     'Two grids',
+    // "at most one" (owner, 2026-12-08, the German and Italian
+    // walkthrough: a row may be empty; "one of the {ones} per row" until
+    // then).
     'Some cases have two grids. Each has its own rows and columns, and '
-        'one of the {ones} per row and per column inside it. On the '
+        'at most one of the {ones} per row and per column inside it. On the '
         '**same grid** means both are on one of them.',
   ),
   'position': (
@@ -182,7 +185,9 @@ enGlossary = <String, (String, String)>{
         '**not even diagonally**.',
   ),
   'liar': (
-    'One liar',
+    // Owner, 2026-12-08 (the German and Italian walkthrough): the rule is
+    // about a statement, not a person; "One liar" until then.
+    'One false statement',
     'A rule some cases have: exactly **one** statement is false and all '
         'the others are true. Statements with no speaker are always true.',
   ),
@@ -206,6 +211,8 @@ mixin EnGlossary on WordingBase {
 
   @override
   String termText(String id, Mode mode) =>
+      // The plainer four of 2026-12-08, in the game and the books alike.
+      plainTermText(id, mode) ??
       (id == 'on' && mode == Mode.cat ? enOnCats : enGlossary[id]!.$2)
           .replaceAll('{V}', switch (mode) {
             // Owner, 2026-12-07 (problems 109 and 110); "what was stolen"

@@ -11,7 +11,8 @@ projects' docs true):
 - Counts that live in code (how many cases, how many tests) are stated only where they
   are a decision or a measurement, with a date; elsewhere the doc names the file that
   holds them. (Revised 2026-11-25: the rule now says what is done.)
-- Outstanding work is only in [../TODO.md](../TODO.md); known faults only in
+- Outstanding work is only in [../TODO.md](../TODO.md), and its finished items, with
+  their numbers, in [../DONE.md](../DONE.md) (owner, 2026-12-08); known faults only in
   [../OpenIssues.md](../OpenIssues.md).
 
 ## The game
@@ -64,7 +65,7 @@ projects' docs true):
 | [strategy/TargetAudience.md](strategy/TargetAudience.md) | Who plays, how, and what they pay for. |
 | [strategy/PainPointsAndConcepts.md](strategy/PainPointsAndConcepts.md) | What players complain about and our answer to each. |
 | [strategy/RiskAnalysis.md](strategy/RiskAnalysis.md) | Risks and mitigations. |
-| [strategy/Monetisation.md](strategy/Monetisation.md) | No ads; free to try, one purchase; price, comparables, what we will not do. |
+| [strategy/Monetisation.md](strategy/Monetisation.md) | No ads; paid once at the store (USD 3.49), nothing sold inside; price, comparables, what we will not do. |
 | [marketing/](marketing/) | Launch campaign, reel scripts, store listing draft. |
 
 ## Requirements and process

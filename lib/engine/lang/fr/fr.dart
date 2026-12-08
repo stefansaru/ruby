@@ -82,6 +82,7 @@ library;
 
 import '../base.dart';
 import '../language.dart';
+import 'fr_book.dart';
 import 'fr_glossary.dart';
 import 'fr_names.dart';
 import 'fr_statements.dart';
@@ -89,7 +90,15 @@ import 'fr_story.dart';
 import 'fr_ui.dart';
 
 class WordingFr extends WordingBase
-    with FrCommon, FrNames, FrStatements, FrStory, FrHints, FrUi, FrGlossary {
+    with
+        FrCommon,
+        FrNames,
+        FrStatements,
+        FrStory,
+        FrHints,
+        FrUi,
+        FrGlossary,
+        FrBook {
   const WordingFr();
 
   @override

@@ -36,7 +36,7 @@ void main() {
       ]);
       expect(catSettings.map((SettingDef s) => s.name), <String>[
         'Home', 'Farm', 'Park', 'City', 'School', 'Ship', 'Beach', //
-        'Flower Market', 'Paris Crossroads', 'Apartment Building', //
+        'Flower Market', 'Paris', 'Apartment Building', //
         'Cat Cafe', 'Rooftops', //
       ]);
       expect(christmasSettings.map((SettingDef s) => s.name), <String>[

@@ -22,7 +22,7 @@ The proof points, each of which must exist before it is claimed:
 | "Tap any clue to see exactly what it means" | Clue preview is built |
 | "Notes for each suspect" | Per-suspect notes are built |
 | "No ads. None." | True of the draft today (2026-11-25): no ad SDK is in the project. Owner ruling 2026-11-25. A selling point: every rival with an audience carries ads |
-| "Free to try. One purchase unlocks everything. No subscription." | The purchase is built, restorable and tested, and the owner has confirmed the price and what is free. Nothing of this is built |
+| "Pay once, play everything. No subscription, nothing more to buy." | The app is paid on Google Play (owner, 2026-12-07; created as Paid, USD 3.49) and nothing is sold inside it. Until 2026-12-08 this row read "Free to try. One purchase unlocks everything." (History.md) |
 | "Hints that explain the step" | Hint ladder is built |
 
 ## Who we talk to
@@ -68,7 +68,7 @@ justify a cost per install.
 
 ## Measures
 
-Installs, day-1 and day-7 return, the share of installs that buy the unlock,
+Installs, day-1 and day-7 return, sales (every install is a sale since the app is paid, 2026-12-07), refunds,
 and the count of reviews that mention wording, the price, "no ads" or notes
 (good or bad). Targets are set after the closed test, not before. Note that
 the app as designed collects no analytics of its own (APP-PRV-002); installs,

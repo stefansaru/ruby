@@ -8,6 +8,7 @@ import '../lesson_people.dart';
 import '../model.dart';
 import '../objects.dart';
 import '../story.dart';
+import '../tier.dart';
 import 'marks.dart';
 import 'words.dart';
 
@@ -179,6 +180,23 @@ enum ClimbForm {
 
 abstract class WordingBase extends Wording {
   const WordingBase();
+
+  /// "3 people" for the books: the count the case list says after its
+  /// place and size ([packLine], which is given everyone on the grid, the
+  /// silent piece included, and says one fewer), so that a book counts
+  /// with the plurals the game uses (2026-12-08, APP-L10N-004). The list
+  /// line ends in the count, after its last dot.
+  @override
+  String bookCast(int n, Mode mode) {
+    final line = packLine('home', '5x5', n + 1, mode);
+    return line.substring(line.lastIndexOf('·') + 1).trim();
+  }
+
+  /// A level as the contents list it after a chapter: the level's label in
+  /// small letters ("very easy"). A language whose label is a noun keeps
+  /// its capital in its own file.
+  @override
+  String bookLevel(Tier tier) => tierLabel(tier).toLowerCase();
 
   /// [s] without the bold marks: an area or object named in a rule line
   /// is plain, as the owner's approved lines have it (2026-12-05).

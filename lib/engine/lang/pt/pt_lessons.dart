@@ -33,8 +33,9 @@ const Map<String, String> ptbrLessons = <String, String>{
       'Cada um que estava aqui tem uma carta. O que a carta diz é verdade e mostra onde {one:esse} {one} estava.',
   'Your goal':
       'Seu objetivo',
-  "Find everyone's square. Exactly one of them shared an [[area|area]] with {V}: that is {culprit}.":
-      'Descubra o quadrado de cada um. Exatamente um deles estava na mesma [[area|área]] que {V}: é {culprit:g}.',
+  // Owner, 2026-12-08 (the German and Italian walkthrough): the English line changed.
+  "Find everyone's square. Exactly one of them was alone in an [[area|area]] with {V}: that is {culprit}.":
+      'Descubra o quadrado de cada um. Exatamente um deles estava sozinho com {V} em uma [[area|área]]: é {culprit:g}.',
   '{A} was on a chair':
   // ChatGPT review, 2026-12-07: the one chair is "a cadeira", as the card
   // says it (GEN-074).
@@ -45,8 +46,9 @@ const Map<String, String> ptbrLessons = <String, String>{
       'Coloque {A}',
   "{A}'s card has the thick border: the next square you tap is {A}'s. Tap the chair.":
       'A carta {A:de} tem a moldura grossa: o próximo quadrado que você tocar será {A:de}. Toque na cadeira.',
-  'One in each row and column':
-      'Um em cada linha e coluna',
+  // Owner, 2026-12-08 (the German and Italian walkthrough): the English line changed.
+  'At most one per row and column':
+      'No máximo um por linha e coluna',
   "No two share a row or a column. Nobody else can be in {A}'s row or column, so the game crosses those squares out.":
       'Nunca há dois na mesma linha ou coluna. Mais ninguém pode ficar na linha ou na coluna {A:de}, por isso o jogo risca esses quadrados.',
   'Squares have names':
@@ -436,11 +438,13 @@ const Map<String, String> ptbrLessons = <String, String>{
       'Toque no quadrado do Terraço.',
   'More in one area':
       'Mais em uma área',
-  'Counting {V}, **more** were in the Garden than in the Lobby. Nobody is left for the Lobby, so someone was in the Garden. {TheV} is with {D}, so it is {A}.':
+  'Count the {ones} and {V}. The total in the Garden was **greater** than the total in the Lobby. Nobody is left for the Lobby, so someone was in the Garden. {TheV} is with {D}, so it is {A}.':
+  // Owner, 2026-12-08 (the en-US book review): the statement's new
+  // two-sentence frame.
   // ChatGPT + Gemini (second opinion), 2026-12-06: not "então é {A}".
   // ChatGPT review, 2026-12-07: {TheV} opens a sentence ("Como O rubi"
   // showed a capital mid-sentence).
-      'Contando {V}, havia **mais** no Jardim do que no Saguão. Não sobra ninguém para o Saguão, então alguém estava no Jardim. {TheV} estava {D:com}. Por isso, quem estava no Jardim era {A}.',
+      'Conte {ones:os} {ones} e {V}. O total no Jardim era **maior** do que o total no Saguão. Não sobra ninguém para o Saguão, então alguém estava no Jardim. {TheV} estava {D:com}. Por isso, quem estava no Jardim era {A}.',
   'In the Garden, columns 1, 3 and 4 are taken.':
       'No Jardim, as colunas 1, 3 e 4 estão ocupadas.',
   'Row 4 and column 5 are left.':
@@ -494,8 +498,8 @@ const Map<String, String> ptbrLessons = <String, String>{
       'Duas grades, a mesma grade, a mesma posição em outra grade',
   'Two grids':
       'Duas grades',
-  'This case has [[twogrids|two grids]]. The rule of one {one} per row and column holds **inside each grid**. A row Downstairs has nothing to do with a row Upstairs.':
-      'Este caso tem [[twogrids|duas grades]]. A regra de {one:um} {one} por linha e por coluna vale **dentro de cada grade**. Uma linha do Andar de Baixo não tem nada a ver com uma linha do Andar de Cima.',
+  'This case has [[twogrids|two grids]]. The rule of at most one {one} per row and column holds **inside each grid**. A row Downstairs has nothing to do with a row Upstairs.':
+      'Este caso tem [[twogrids|duas grades]]. A regra de no máximo {one:um} {one} por linha e por coluna vale **dentro de cada grade**. Uma linha do Andar de Baixo não tem nada a ver com uma linha do Andar de Cima.',
   'Its own numbers':
       'Números próprios',
   'Each [[grid|grid]] has its own rows and columns, numbered from 1, so a statement says which grid it means. Anyone can be on either grid.':
@@ -573,9 +577,10 @@ const Map<String, String> ptbrLessons = <String, String>{
       'Um caso com regra própria: ninguém vizinho de ninguém',
   'A rule for this case':
       'Uma regra para este caso',
-  'A case can have a rule of its own, shown above the statements. Here no two {ones} were next to each other, **not even diagonally**.':
+  'A case can have a rule of its own, shown above the statements. Here no two {ones} were next to each other, **not even diagonally**, and {V} was next to nobody.':
+  // Owner, 2026-12-08 (the en-US book review): the rule names the find.
   // ChatGPT review, 2026-12-07: English's {ones} restored.
-      'Um caso pode ter uma regra própria, mostrada acima das afirmações. Aqui, nenhum par de {ones} estava em quadrados vizinhos, **nem na diagonal**.',
+      'Um caso pode ter uma regra própria, mostrada acima das afirmações. Aqui, nenhum par de {ones} estava em quadrados vizinhos, **nem na diagonal**, e {V} não estava ao lado de ninguém.',
   '{D} and {A}':
       '{D:S} e {A}',
   '{D} was exactly 1 column to the right of {A}. So {A} is in a corner of column 1, not of column 5, and {D} is in column 2. The Station has one square there.':
@@ -597,12 +602,13 @@ const Map<String, String> ptbrLessons = <String, String>{
   'Row 5 and column 4 are left, and that square touches nobody.':
       'Sobram a linha 5 e a coluna 4, e nenhum quadrado vizinho desse está ocupado.',
   // ---- lesson-13 ----
-  'One Liar':
-      'Um mentiroso',
+  // Owner, 2026-12-08 (the German and Italian walkthrough): the English line changed.
+  'One False Statement':
+      'Uma afirmação falsa',
   'A case with its own rule: one statement is false':
       'Um caso com regra própria: uma afirmação é falsa',
-  'One liar':
-      'Um mentiroso',
+  'One false statement':
+      'Uma afirmação falsa',
   'The rule of this case: exactly **one** statement is false. All the others are true.':
       'A regra deste caso: exatamente **uma** afirmação é falsa. Todas as outras são verdadeiras.',
   'Two that cannot both be true':

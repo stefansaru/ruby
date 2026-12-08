@@ -28,7 +28,9 @@ model is in [History.md](../History.md), "Free to try, one purchase for the rest
 
 **Built:** nothing is needed in the game: no billing library, no gate, no restore
 button. Every pack is open. The planned in-app purchase (APP-PAY-001 to APP-PAY-003) is
-no longer wanted; those requirements are to be retired with this ruling (TODO).
+no longer wanted; those requirements were retired on 2026-12-08 (docs/requirements/
+Requirements.md). **Done at the store (owner, 2026-12-07):** the Play Console app is
+created as Paid, and the price is USD 3.49 (TODO 266).
 
 **Count of cases in copy:** the owner's words say "thousands of levels"; the packs hold
 1,800 cases (3 x 600) plus the lessons, and the website says "1,800 ready-made cases ...
@@ -51,64 +53,62 @@ count.
 Requirements: [STRAT-MIS-001](../requirements/strategy_requirements/STRAT-MIS-001.md).
 
 
-## Price (recommended, owner to confirm)
+## Price (owner, 2026-12-07)
 
-| | USD | EUR | GBP |
-|---|---|---|---|
-| Low | 3.99 | 4.49 | 3.49 |
-| **Recommended** | **4.99** | **5.49** | **4.49** |
-| High | 6.99 | 7.99 | 5.99 |
+**USD 3.49, the price of the app on Google Play.** *Why:* the owner's decision
+(2026-12-07). Rewritten on 2026-12-08 for a paid app; until then this section recommended
+$4.99 for an unlock inside a free app (History.md, "Free to try, one purchase for the
+rest").
 
-*Why 4.99:* one-time unlocks and packs in premium puzzle apps cluster at
-$3.99–4.99 (EUR 5–6), and EUR 7.99 is the top of what was found (Roomers). The
-market leader charges EUR 4.99 just to remove ads. The paper book lists at
-$18.99 for 80 puzzles, about $0.11–0.24 a puzzle depending on discount; at $4.99
-the paid packs as they stand today cost about 2 cents a case.
+Where $3.49 sits: one-time unlocks, packs and paid puzzle apps cluster at $3.99–4.99
+(EUR 5–6; comparables below), so $3.49 is just under the usual price of a premium puzzle,
+a low step for someone who cannot try the game first. Per ready-made case it is about
+0.2 cents (3.49 / 1,800), beside about 24 cents for the paper book ($18.99 for 80).
 
-### Regional tiers (assumption, not researched per country)
+### Other countries (to check in the Play Console)
 
-| Tier | Share of full price | Countries |
-|---|---|---|
-| Full | 100% | US, Canada, Australia, western Europe, the Nordics |
-| Middle | about 70% | Spain, Portugal, Italy, Poland, Czechia |
-| Low | 35–50% | Latin America, Turkey, India, South-East Asia |
+The price is set in US dollars. Google Play proposes a local price in every other
+country from the exchange rate and the local tax; in the EU and the UK the price a player
+sees includes VAT. **Assumption, not checked:** the owner keeps Google's proposed local
+prices. Whether to set lower prices in Latin America, Turkey, India and South-East Asia,
+or keep Spain at a round price because it is the core market of the book this genre comes
+from (more than 140,000 copies), is open (below).
 
-Spain is in the middle tier on purpose: it is the core market of the book this
-genre comes from (more than 140,000 copies), so a lower price there is aimed at
-the largest known audience.
+## Revenue sketch per 1,000 sales
 
-## Revenue sketch per 10,000 installs
+**Every figure in this section is an assumption unless a source is named.** It shows the
+order of magnitude, not a forecast. In a paid app every install is a sale, so the
+conversion rows of the old sketch (1%, 3%, 6% of free installs) no longer apply; the
+unknown is how many people buy at all.
 
-**Every figure in this section is an assumption unless a source is named.** It is
-a way to see the order of magnitude, not a forecast.
+- Store fee: **15% on the first USD 1M of earnings a year** (sourced, "Store fees"
+  below). Above USD 1M a year it is higher; not relevant at this size.
+- A US sale: 3.49 − 15% = 3.49 × 0.85 = **$2.97** net (US sales tax is added on top of
+  the price and is not the developer's).
+- A sale in the EU at the proposed local price, assumed EUR 3.49 with 20% VAT inside:
+  3.49 / 1.20 = 2.91, less 15% = **EUR 2.47** net.
+- Blended net per sale, after VAT, local prices and refunds: assume **$2.50**.
 
-- Store fee: about 15% (sourced, see "Store fees" below).
-- A US sale: 4.99 − 15% = 4.99 × 0.85 = **$4.24** net.
-- Blended net per sale after VAT in Europe and the regional discounts: assume
-  **$3.50**.
+| Sales | Net to the developer |
+|---|---|
+| 1,000 | 1,000 × 2.50 = **$2,500** |
+| 5,000 | 5,000 × 2.50 = **$12,500** |
+| 20,000 | 20,000 × 2.50 = **$50,000** |
 
-| Share of installs that buy | Buyers | Net |
-|---|---|---|
-| 1% | 100 | 100 × 3.50 = **$350** |
-| 3% | 300 | 300 × 3.50 = **$1,050** |
-| 6% | 600 | 600 × 3.50 = **$2,100** |
-
-The 3% is unproven. It leans on an audience that already pays about $19 for a
-book of 80 puzzles. No recent puzzle-specific figure for free-to-unlock
-conversion was found; the anchors are old: Gasketball 0.67% at $2.99
-([2012](https://www.nbcnews.com/tech/tech-news/how-app-200-000-downloads-led-developer-homelessness-flna946720)),
-Ionage 2.3% worldwide and 3.7% in the UK
-([2013](https://www.gameanalytics.com/blog/an-indie-perspective-launching-a-f2p-game)),
-and a general free-to-play range of 2–5%.
+Not counted: income tax, Google's payments profile fees (none known), the Apple Developer
+Program's USD 99 a year if the game ships on iOS (TODO 247), and anything spent on
+marketing. No sourced figure was found for how many copies a paid puzzle app without a
+free trial sells; the rows above are three sizes, not three likelihoods.
 
 ### Store fees
 
-- **Google Play**, since 30 Jun 2026 in the US, EEA and UK: a 10% service fee on
-  the first $1M plus a 5% billing fee, about 15% effective; elsewhere 15% on the
-  first $1M. Confirm in the Play Console
+- **Google Play**: 15% on the first USD 1M of earnings each year; since 30 Jun 2026 in
+  the US, EEA and UK a 10% service fee plus a 5% billing fee, about 15% in all. When the
+  15% tier began (2021) a developer had to enrol in it in the Play Console: confirm that
+  it applies to this account
   ([Play help](https://support.google.com/googleplay/android-developer/answer/16954621),
   [Android Developers blog](https://android-developers.googleblog.com/2026/06/play-expanded-billing.html)).
-- **Apple**: 15% under $1M in the Small Business Program.
+- **Apple**: 15% under USD 1M in the Small Business Program (on enrolment).
 - **Play Pass** is invitation-only with an interest form
   ([RevenueCat](https://www.revenuecat.com/docs/google-play-pass)). **Apple
   Arcade** is pitched and has historically taken unreleased games only.
@@ -117,15 +117,13 @@ and a general free-to-play range of 2–5%.
 
 | Sourced (links on this page and in MarketResearch.md §7) | Assumed |
 |---|---|
-| Rivals' and comparables' prices and models | That this audience converts like premium puzzle buyers and not like a free-to-play crowd |
-| The book's list prices and Spanish sales | The 1%, 3% and 6% conversion rows |
-| Store fee percentages | The $3.50 blended net per sale |
-| The old conversion anchors (2012, 2013) | The regional tiers and their percentages |
-| | That the free part (tutorial and easy) is the right size |
+| Rivals' and comparables' prices and models | The $2.50 blended net per sale |
+| The book's list prices and Spanish sales | That Google's proposed local prices are kept |
+| Store fee percentages | The 20% VAT used for the EU example |
+| The price, USD 3.49 (owner, 2026-12-07) | The 1,000, 5,000 and 20,000 rows, which are sizes, not forecasts |
 
-All prices were seen on 2026-11-25, **mostly in search snippets and page
-summaries, not on live store pages**. The live listings must be re-checked before
-the price is decided.
+All rivals' prices were seen on 2026-11-25, **mostly in search snippets and page
+summaries, not on live store pages**.
 
 ## Comparables
 
@@ -154,20 +152,20 @@ short:
 | **Subscription** | No server, no content that costs money each month, and puzzle players distrust a subscription for something a book gives for one price. One rival offers it; no evidence that it works here |
 | **Free with nothing sold** | Honest, but it pays for nothing, including the art |
 
+## Ruled on 2026-12-08
+
+- **Local prices**: Google's proposed local price in every country, from USD 3.49 (owner,
+  2026-12-08: "Google's proposed prices"; nothing to keep up by hand).
+- **Family sharing** on (Play Family Library, and Apple Family Sharing when there is an
+  iPhone build) (owner, 2026-12-08: "On"; a family puzzle game, one purchase for the
+  household).
+
 ## Open, for the owner
 
-- **Confirm the price**: $4.99 / EUR 5.49 / GBP 4.49, or another point in the
-  range; and the regional tiers.
-- **The price is now the price of the app**, not of an unlock (2026-12-07). The
-  sections "Price" and "Revenue sketch" above were worked out for a free download
-  with an unlock: their conversion rows (1%, 3%, 6% of installs) do not apply to a
-  paid app, where every install is a sale. To be redone with the price.
-- **Whether extra statements or hints are ever sold.** The "+" on a character
-  card that reveals one more true statement (built 2026-11-25, free) is a
-  possible later paid item. The owner said: "perhaps these hints could be
-  purchased at some point, for now they could be free." Recorded as open, not
-  decided. If they are sold, rule 2 (nothing sold inside the game) has to be
-  reworded first.
 - **Future packs** come with the app's one price unless the owner says otherwise
   when a pack is announced.
-- **Family sharing** (Play Family Library, Apple Family Sharing) on or off.
+
+Until 2026-12-08 this list also asked to confirm a price of $4.99 and whether extra
+statements or hints are ever sold; the price is ruled (USD 3.49) and nothing is sold
+inside the game (rule 2), so selling anything later needs a new ruling first
+(History.md, "Free to try, one purchase for the rest").

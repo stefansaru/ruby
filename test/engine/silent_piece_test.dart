@@ -188,8 +188,17 @@ void main() {
         contains('what was hidden or lost'),
       );
       expect(words.termText('alone', Mode.christmas), contains('what is lost'));
-      // "Others" never counts the find by he, she or a look.
-      expect(words.termText('others', Mode.detective), contains('never when'));
+      // "Others" counts the find only when the statement says so, and a
+      // group only (owner, 2026-12-08: the plainer text of the books, in the
+      // game too; "never when it counts by he or she" until then).
+      expect(
+        words.termText('others', Mode.detective),
+        contains('only if the statement says to include it'),
+      );
+      expect(
+        words.termText('others', Mode.detective),
+        contains('count only that group'),
+      );
       // The English name in every language (owner, 2026-12-02).
       for (final language in Language.values) {
         expect(wordingOf(language).appTitle, 'Ruby Detective Sudoku');

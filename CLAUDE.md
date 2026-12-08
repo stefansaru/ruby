@@ -70,7 +70,7 @@ Half built:
 - Nine more places written as data and drawn, in no pack until their areas follow the
   map rules and the owner says when (`lib/data/more_settings.dart`, docs/Settings.md).
 
-Not built: the purchase and its gate, notes, the hint ladder beyond the hint on the
+Not built (no purchase is needed: the game is paid at the store, owner 2026-12-07): notes, the hint ladder beyond the hint on the
 grid, the daily case, a settings screen, release.
 
 The name "Ruby Detective Sudoku" (since 2026-12-02; before it "Detective Sudoku") is a

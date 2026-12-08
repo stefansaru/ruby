@@ -1,7 +1,7 @@
 // "C Deep mode colour" (owner, 2026-12-04, problem 64; APP-UX-015) on the
 // main page, a list and a case in every mode at 360x780 under a phone bar
-// of 24 pixels: every screen builds, the detective's band holds the hat
-// on a stripe with no plaid. Pictures are written when RUBY_SHOTS names a
+// of 24 pixels: every screen builds, the detective with no band (no hat,
+// no plaid since 2026-12-04). Pictures are written when RUBY_SHOTS names a
 // folder:
 //
 //   RUBY_SHOTS=output/shots/design_1204/final flutter test test/screens/design_shots_test.dart
@@ -52,7 +52,7 @@ Future<void> _save(WidgetTester tester, String? dir, String name) async {
 
 void main() {
   testWidgets('APP-UX-015 "C Deep mode colour" builds the main page, a list '
-      'and a case in every mode, the hat on a stripe and no plaid; pictures '
+      'and a case in every mode, the detective with no hat and no plaid; pictures '
       'with RUBY_SHOTS', (tester) async {
     final dir = Platform.environment['RUBY_SHOTS'];
     if (dir != null) await loadGameFonts(tester);
@@ -81,7 +81,6 @@ void main() {
         expect(topOf(art, look), isNull, reason: 'no plaid');
         // No hat, no stripe, no band (owner, 2026-12-04, night:
         // "Everywhere in Detective").
-        expect(look.stripe, isNull);
         expect(look.band, 0, reason: 'no hat');
       }
       Future<void> show(Widget home, String name) async {

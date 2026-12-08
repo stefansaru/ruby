@@ -40,8 +40,9 @@ const Map<String, String> plLessons = <String, String>{
       'Każdy, kto tu był, ma kartę. Wypowiedź na karcie jest prawdziwa. Mówi, gdzie {one:byl} {one:ten} {one}.',
   'Your goal':
       'Twój cel',
-  "Find everyone's square. Exactly one of them shared an [[area|area]] with {V}: that is {culprit}.":
-      'Ustal, kto był na którym polu. Dokładnie {one:jeden} {one} {one:byl} w tym samym [[area|obszarze]] co {V}. To {culprit}.',
+  // Owner, 2026-12-08 (the German and Italian walkthrough): the English line changed.
+  "Find everyone's square. Exactly one of them was alone in an [[area|area]] with {V}: that is {culprit}.":
+      'Ustal, kto był na którym polu. Dokładnie {one:jeden} {one} {one:byl} w [[area|obszarze]] tylko z {V:ins}. To {culprit}.',
   '{A} was on a chair':
       '{A} {A:byl} na krześle',
   '**On** an object means being on the square that holds it. This scene has one chair, in the Kitchen.':
@@ -51,8 +52,9 @@ const Map<String, String> plLessons = <String, String>{
   "{A}'s card has the thick border: the next square you tap is {A}'s. Tap the chair.":
       'Karta {A:gen} ma grubą ramkę: pole, którego teraz dotkniesz, będzie polem {A:gen}. Dotknij krzesła.',
   // ChatGPT + Gemini review, 2026-12-06 ("tylko raz" read as "only once").
-  'One in each row and column':
-      'Po jednym w rzędzie i kolumnie',
+  // Owner, 2026-12-08 (the German and Italian walkthrough): the English line changed.
+  'At most one per row and column':
+      'Najwyżej po jednym w rzędzie i kolumnie',
   "No two share a row or a column. Nobody else can be in {A}'s row or column, so the game crosses those squares out.":
       '{one:Dwa} {ones} nie mogą być w tym samym rzędzie ani w tej samej kolumnie. W rzędzie i w kolumnie {A:gen} nie może być nikt inny, więc gra skreśla te pola.',
   'Squares have names':
@@ -413,8 +415,10 @@ const Map<String, String> plLessons = <String, String>{
   'More in one area':
       'Więcej w jednym obszarze',
   // ChatGPT + Gemini (second opinion), 2026-12-06: not the dangling "Licząc".
-  'Counting {V}, **more** were in the Garden than in the Lobby. Nobody is left for the Lobby, so someone was in the Garden. {TheV} is with {D}, so it is {A}.':
-      'Jeśli doliczyć {V:acc}, w ogrodzie było **więcej** niż w holu. Nikt już nie może być w holu, więc ktoś był w ogrodzie. {TheV} {V:byl} z {D:ins}, więc to {A}.',
+  // Owner, 2026-12-08 (the en-US book review): the statement in two
+  // sentences, as the cards say it now.
+  'Count the {ones} and {V}. The total in the Garden was **greater** than the total in the Lobby. Nobody is left for the Lobby, so someone was in the Garden. {TheV} is with {D}, so it is {A}.':
+      'Policz {ones} i {V:acc}. W ogrodzie było ich łącznie **więcej** niż w holu. Nikt już nie może być w holu, więc ktoś był w ogrodzie. {TheV} {V:byl} z {D:ins}, więc to {A}.',
   'In the Garden, columns 1, 3 and 4 are taken.':
       'W ogrodzie kolumny 1, 3 i 4 są zajęte.',
   'Row 4 and column 5 are left.':
@@ -468,8 +472,8 @@ const Map<String, String> plLessons = <String, String>{
       'Dwie plansze, ta sama plansza, to samo miejsce na innej',
   'Two grids':
       'Dwie plansze',
-  'This case has [[twogrids|two grids]]. The rule of one {one} per row and column holds **inside each grid**. A row Downstairs has nothing to do with a row Upstairs.':
-      'Ta sprawa ma [[twogrids|dwie plansze]]. Zasada „{one:jeden} {one} w rzędzie i w kolumnie” działa **na każdej planszy osobno**. Rząd na parterze nie ma nic wspólnego z rzędem na piętrze.',
+  'This case has [[twogrids|two grids]]. The rule of at most one {one} per row and column holds **inside each grid**. A row Downstairs has nothing to do with a row Upstairs.':
+      'Ta sprawa ma [[twogrids|dwie plansze]]. Zasada „najwyżej {one:jeden} {one} w rzędzie i w kolumnie” działa **na każdej planszy osobno**. Rząd na parterze nie ma nic wspólnego z rzędem na piętrze.',
   'Its own numbers':
       'Własne numery',
   'Each [[grid|grid]] has its own rows and columns, numbered from 1, so a statement says which grid it means. Anyone can be on either grid.':
@@ -544,8 +548,9 @@ const Map<String, String> plLessons = <String, String>{
       'Sprawa z własną zasadą: nikt z nikim nie sąsiaduje',
   'A rule for this case':
       'Zasada tej sprawy',
-  'A case can have a rule of its own, shown above the statements. Here no two {ones} were next to each other, **not even diagonally**.':
-      'Sprawa może mieć własną zasadę, pokazaną nad wypowiedziami. Tutaj nikt z nikim nie sąsiadował, **nawet na ukos**.',
+  // Owner, 2026-12-08 (the en-US book review): the rule names the find.
+  'A case can have a rule of its own, shown above the statements. Here no two {ones} were next to each other, **not even diagonally**, and {V} was next to nobody.':
+      'Sprawa może mieć własną zasadę, pokazaną nad wypowiedziami. Tutaj żadne {one:dwa} {ones} nie sąsiadowały ze sobą, **nawet na ukos**, a {V} nie {V:sasiadowal} z nikim.',
   '{D} and {A}':
       '{D} i {A}',
   '{D} was exactly 1 column to the right of {A}. So {A} is in a corner of column 1, not of column 5, and {D} is in column 2. The Station has one square there.':
@@ -565,12 +570,13 @@ const Map<String, String> plLessons = <String, String>{
   'Row 5 and column 4 are left, and that square touches nobody.':
       'Zostały rząd 5 i kolumna 4, a to pole nie styka się z niczyim polem.',
   // ---- lesson-13 ----
-  'One Liar':
-      'Jeden kłamca',
+  // Owner, 2026-12-08 (the German and Italian walkthrough): the English line changed.
+  'One False Statement':
+      'Jedna fałszywa wypowiedź',
   'A case with its own rule: one statement is false':
       'Sprawa z własną zasadą: jedna wypowiedź jest fałszywa',
-  'One liar':
-      'Jeden kłamca',
+  'One false statement':
+      'Jedna fałszywa wypowiedź',
   'The rule of this case: exactly **one** statement is false. All the others are true.':
       'Zasada tej sprawy: dokładnie **jedna** wypowiedź jest fałszywa. Wszystkie pozostałe są prawdziwe.',
   'Two that cannot both be true':

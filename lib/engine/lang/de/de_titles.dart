@@ -46,7 +46,9 @@ const Map<String, DeAdj> deTitleAdjectives = <String, DeAdj>{
   'Last': DeAdj('letzt'),
   'Little': DeAdj('klein'),
   'Lost': DeAdj('verloren'),
-  'Lucky': DeAdj('glücklich'),
+  // A lucky charm of a ruby, not a happy one (owner, 2026-12-08, the
+  // German walkthrough, Q2; "glücklich" until then).
+  'Lucky': DeAdj('glückbringend'),
   'Magic': DeAdj('magisch'),
   'Merry': DeAdj('fröhlich'),
   'Midnight': DeAdj('nächtlich'),

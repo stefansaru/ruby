@@ -57,6 +57,9 @@ const Map<String, List<String>> plAgree = <String, List<String>>{
   ],
   'stalby': <String>['stałby', 'stałaby', 'stałoby'],
   'bylby': <String>['byłby', 'byłaby', 'byłoby'],
+  // "rubin nie sąsiadował z nikim" (owner, 2026-12-08, the en-US book
+  // review: the no-touching rule names the find).
+  'sasiadowal': <String>['sąsiadował', 'sąsiadowała', 'sąsiadowało'],
   // 2026-12-03 (tutorial audit): "rubin zniknął", "myszka zniknęła";
   // "Anna jest zaznaczona na zielono" (not "zmienia kolor": the person
   // does not change colour); "żaden kot", "żadna osoba".

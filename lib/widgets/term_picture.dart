@@ -33,12 +33,21 @@ const Color _wall = Color(0xDD000000);
 /// The picture is deliberately plainer than the game's grid (white squares,
 /// no floors): it is read at the size of a stamp, on a phone and in print.
 class TermPictureView extends StatelessWidget {
-  const TermPictureView(this.picture, {this.numbers = true, super.key});
+  const TermPictureView(
+    this.picture, {
+    this.numbers = true,
+    this.mode = Mode.detective,
+    super.key,
+  });
 
   final TermPicture picture;
 
   /// The numbers round the grid, as the game's own grid has them or not.
   final bool numbers;
+
+  /// The story the picture is told in: what is lost is drawn as that
+  /// story's find, as the example under the picture names it.
+  final Mode mode;
 
   @override
   Widget build(BuildContext context) => GridPictureView(
@@ -48,6 +57,12 @@ class TermPictureView extends StatelessWidget {
       yes: picture.yes,
       no: picture.no,
       numbers: numbers,
+      // The find of the example sentence (`TermPicture.example`): a
+      // Christmas example is told with the first lost thing.
+      find: mode == Mode.christmas && picture.c.lost == null
+          ? lostFind(lostThings.first)
+          : findOf(picture.c, mode),
+      mode: mode,
     ),
   );
 }
@@ -63,9 +78,17 @@ class GridPicture {
     this.no = const <int>{},
     this.ticks = true,
     this.numbers = true,
+    this.find,
+    this.mode = Mode.detective,
   });
 
   final CaseDef c;
+
+  /// What is lost, drawn on its square in place of a lettered disc when its
+  /// drawing is there (2026-12-08, the book review: the "Area" picture
+  /// showed a circled V, the letter of the victim of the first drafts).
+  final Find? find;
+  final Mode mode;
 
   /// Person index to square: drawn as lettered discs.
   final Map<int, int> placed;
@@ -227,6 +250,23 @@ class _PicturePainter extends CustomPainter {
         if (x.grid != g) return;
         final r = rectOf(x.row, x.col);
         final person = c.people[p];
+        final drawing = person.isSilent && picture.find != null
+            ? art?.drawing(findDrawing(picture.find!, picture.mode))
+            : null;
+        if (drawing != null) {
+          canvas.drawImageRect(
+            drawing,
+            Rect.fromLTWH(
+              0,
+              0,
+              drawing.width.toDouble(),
+              drawing.height.toDouble(),
+            ),
+            r.deflate(cell * 0.06),
+            Paint()..filterQuality = FilterQuality.medium,
+          );
+          return;
+        }
         canvas.drawCircle(
           r.center,
           cell * 0.32,
@@ -394,17 +434,21 @@ class TermCard extends StatelessWidget {
               child: TermPictureView(
                 picture,
                 numbers: numbers || term.id == 'rowcol',
+                mode: mode,
               ),
             ),
           ),
-          Padding(
-            padding: const EdgeInsets.symmetric(vertical: 6),
-            child: Center(
-              // Not slanted: the pixel face has no italic, and a slant
-              // laid on it by the engine is hard to read.
-              child: ClueText(picture.example(mode)),
+          if (picture.whole)
+            const SizedBox(height: 6)
+          else
+            Padding(
+              padding: const EdgeInsets.symmetric(vertical: 6),
+              child: Center(
+                // Not slanted: the pixel face has no italic, and a slant
+                // laid on it by the engine is hard to read.
+                child: ClueText(picture.example(mode)),
+              ),
             ),
-          ),
         ],
         ClueText(termText(term, mode)),
       ],

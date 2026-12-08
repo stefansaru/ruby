@@ -530,9 +530,74 @@ Where? whereOf(Saying s) {
       return s.form == 'title' ? _glossaryTitle : _glossaryText;
     case 'lesson':
       return _lessonWord;
+    case 'book':
+      return bookWhere[screenWordGetter(s.kind)];
   }
   return null;
 }
+
+/// Where a page of the printed books shows each of their own words
+/// ([bookSayings]; APP-L10N-004, 2026-12-08), by the member's name. A page
+/// is A4 or US Letter; the books are not for sale yet.
+const Map<String, Where> bookWhere = <String, Where>{
+  'bookLine': Where(
+    'Printed book',
+    'a heading, a line under one, a tip, or a line of the shop pictures',
+  ),
+  'bookModeLine': Where(
+    'Printed book',
+    'the title page and the "How to play" page',
+  ),
+  'bookCase': Where(
+    'Printed book',
+    "the head of a case's pages and of its solution",
+    chars: 20,
+    fit: _oneLine,
+  ),
+  'bookChapter': Where(
+    'Printed book',
+    "a chapter's first page, over its name",
+    chars: 20,
+    fit: _oneLine,
+  ),
+  'bookPage': Where(
+    'Printed book',
+    "a chapter's page > a line of its list of cases, first column",
+    chars: 12,
+    fit: 'one narrow column',
+  ),
+  'bookPageAfter': Where(
+    'Printed book',
+    'under a grid > after "What the words mean" and after "Solution"',
+  ),
+  'bookCast': Where(
+    'Printed book',
+    'the line under a case\'s head ("VERY EASY · 4×4 · 3 people")',
+  ),
+  'bookSquares': Where(
+    'Printed book',
+    "a chapter's page of objects > small line under an object",
+    chars: 16,
+    fit: 'one line under a small picture',
+  ),
+  'bookTitleCounts': Where('Printed book', 'the title page, under the grid'),
+  'bookAsk': Where(
+    'Printed book',
+    'under the grid of a case: the question the answer is written after',
+    chars: 34,
+    fit: 'one line, with a dotted line after it',
+  ),
+  'bookVolume': Where('Printed book', "the title page > the book's name"),
+  'bookLanguage': Where('Printed book', "the title page > the book's name"),
+  'bookLevel': Where(
+    'Printed book',
+    'the contents > a level in brackets after a chapter: "(very easy, easy)"',
+  ),
+  'bookPromoCover': Where('Shop picture', 'the line at the foot of the cover'),
+  'bookPromoPages': Where('Shop picture', 'a line of "What you get"'),
+  'bookPromoCases': Where('Shop picture', 'a line of "What you get"'),
+  'bookFromTo': Where('Shop picture', 'the title of the picture of levels'),
+};
 
 // ---------------------------------------------------------------------
 // Names, case titles and lesson lines

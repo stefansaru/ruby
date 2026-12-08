@@ -1,8 +1,10 @@
 # APP-PAY-001 — One Purchase Unlocks Everything; No Ads Anywhere
 
 **Tags:** Pay, Monetisation, PlayerRespect
-**Status:** ❌ Pending (written 2026-11-25)
+**Status:** ⛔ Retired (2026-12-08; written 2026-11-25)
 **NORM Sources:** (derived; no normative register exists yet)
+
+> Retired 2026-12-08. Owner ruling of 2026-12-07: the game is paid once at the store ("This is not a free game"), so nothing is sold inside it and there is nothing to unlock ([Monetisation.md](../../../strategy/Monetisation.md)). The no-ads part of this file is kept by [STRAT-MIS-001](../../strategy_requirements/STRAT-MIS-001.md) and Monetisation.md rule 1; no ad SDK is in the project. The rest of this file is kept as history.
 
 > The no-ads part is an owner ruling of 2026-11-25. The purchase model and its price are a recommendation the owner has not yet confirmed ([Monetisation.md](../../../strategy/Monetisation.md)). Whether future packs are included, and whether extra statements or hints are ever sold, are open.
 

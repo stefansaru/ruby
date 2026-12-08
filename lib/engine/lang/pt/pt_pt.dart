@@ -20,6 +20,7 @@ import '../../model.dart';
 import '../../story.dart';
 import '../language.dart';
 import '../words.dart';
+import 'pt_book.dart';
 import 'pt_br.dart';
 import 'pt_glossary.dart';
 import 'pt_lessons_pt.dart';
@@ -91,6 +92,10 @@ class WordingPtPt extends WordingPtBr {
 
   @override
   String get grade => 'grelha';
+
+  /// Portugal's "tu" (owner, 2026-12-08, the en-US book review).
+  @override
+  String get conte => 'Conta';
 
   @override
   String get emOutra => 'noutra';
@@ -278,4 +283,24 @@ class WordingPtPt extends WordingPtBr {
     ...super.lessonSources,
     ...ptptLessons.keys,
   };
+
+  // ---- the books (2026-12-08, APP-L10N-004) ---------------------------
+
+  @override
+  String bookLine(BookLine line) => ptPtBookLine(line) ?? super.bookLine(line);
+
+  @override
+  String bookModeLine(BookModeLine line, Mode mode) =>
+      ptPtBookModeLine(line, mode) ?? super.bookModeLine(line, mode);
+
+  @override
+  String? plainTermText(String id, Mode mode) =>
+      ptPtBookTermText(id, mode) ?? super.plainTermText(id, mode);
+
+  @override
+  String bookLanguage() => 'Português (Portugal)';
+
+  @override
+  String bookPromoPages(int pages) =>
+      '$pages ${pages == 1 ? 'página' : 'páginas'}, a cores';
 }

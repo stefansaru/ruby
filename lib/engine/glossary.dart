@@ -29,6 +29,7 @@ class Term {
     this.places = '',
     this.no = const <String>[],
     this.linked = true,
+    this.whole = false,
   });
 
   final String id;
@@ -50,6 +51,13 @@ class Term {
 
   /// False for a term no statement says: a case rule.
   final bool linked;
+
+  /// True for a picture of the board itself: every square lit, nobody on
+  /// it, nothing crossed out, no statement under it (2026-12-08, the
+  /// review of the en-US book: the "Grid" picture told the edge clue again
+  /// with crosses that nothing explained; owner, "highlight the whole
+  /// board").
+  final bool whole;
 }
 
 const String _people2 = '''
@@ -72,8 +80,10 @@ K.. K.. K.. K..''';
 const List<Term> glossary = <Term>[
   Term('rowcol', scene: '$_oneArea\n$_people2\nclue A is col 3'),
   // The board itself and its rooms (owner, 2026-12-02): every "grid" and
-  // "area" a sentence says opens one of these two. The grid's picture: one
-  // of the {ones} per row and column, so Ben's row and column are out.
+  // "area" a sentence says opens one of these two. The grid's picture is
+  // the whole board, every square lit (owner, 2026-12-08; until then Ben
+  // stood on B2 and the edge clue lit the edge, his row and column out).
+  // Its clue is only the one a statement linking "grid" says.
   Term(
     'grid',
     scene:
@@ -85,10 +95,9 @@ K.. K.. G.. G..
 K.. K.. G.. G..
 K.. K.. G.. G..
 K.. K.. G.. G..
-$_people3
+$_people2
 clue A is border''',
-    places: 'B=B2',
-    no: <String>['B1', 'D2'],
+    whole: true,
   ),
   // The area's picture: three rooms of odd shapes; nobody else may share
   // the speaker's, however far its walls reach.
@@ -485,7 +494,14 @@ String termText(Term term, [Mode mode = Mode.detective]) =>
 /// The picture of a term: its scene, who stands where, and the squares the
 /// clue allows its speaker.
 class TermPicture {
-  TermPicture._(this.c, this.clue, this.placed, this.yes, this.no);
+  TermPicture._(
+    this.c,
+    this.clue,
+    this.placed,
+    this.yes,
+    this.no, {
+    this.whole = false,
+  });
 
   /// The picture of [term], or null when it has none.
   static TermPicture? of(Term term) {
@@ -509,6 +525,19 @@ class TermPicture {
       placed[who] = cell;
     }
     final subject = clue.subject!;
+    if (term.whole) {
+      return TermPicture._(
+        c,
+        clue,
+        const <int, int>{},
+        <int>{
+          for (final cell in c.cells)
+            if (c.canOccupy(cell.index)) cell.index,
+        },
+        const <int>{},
+        whole: true,
+      );
+    }
     // A statement about company reads everybody's square.
     final needsAll = clue is! Is && clue is! Rel;
     if (needsAll && placed.length != c.people.length - 1) {
@@ -545,6 +574,10 @@ class TermPicture {
 
   /// The squares crossed out.
   final Set<int> no;
+
+  /// A picture of the whole board ([Term.whole]): no statement is shown
+  /// under it.
+  final bool whole;
 
   /// The statement the picture is of, as a card would show it.
   String example([Mode mode = Mode.detective]) => stripLinks(_marked(mode));

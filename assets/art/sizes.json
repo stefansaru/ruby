@@ -11471,42 +11471,6 @@
    "squares": null,
    "sure": 0.25
   },
-  "ui/top_detective.png": {
-   "before": [
-    384,
-    104
-   ],
-   "bytes_after": 76960,
-   "bytes_before": 86676,
-   "group": "ui",
-   "how": "lossless",
-   "measured": 78.2,
-   "per_square": null,
-   "size": [
-    384,
-    104
-   ],
-   "squares": null,
-   "sure": 0.68
-  },
-  "ui/top_detective_mark.png": {
-   "before": [
-    128,
-    71
-   ],
-   "bytes_after": 3728,
-   "bytes_before": 3891,
-   "group": "ui",
-   "how": "lossless",
-   "measured": 273.8,
-   "per_square": null,
-   "size": [
-    128,
-    71
-   ],
-   "squares": null,
-   "sure": 0.38
-  },
   "wide/air_mattress.png": {
    "before": [
     256,

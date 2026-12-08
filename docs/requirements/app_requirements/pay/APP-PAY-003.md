@@ -1,8 +1,10 @@
 # APP-PAY-003 — Restorable, Works Offline, Price Before the Gate
 
 **Tags:** Pay, Monetisation, Persistence, Honesty
-**Status:** ❌ Pending (written 2026-11-25)
+**Status:** ⛔ Retired (2026-12-08; written 2026-11-25)
 **NORM Sources:** (derived; no normative register exists yet)
+
+> Retired 2026-12-08. Owner ruling of 2026-12-07: the game is paid once at the store, so there is no purchase inside it to restore, no gate and no offer screen; Google Play keeps the bought app on the player's account. Playing offline is [APP-QAL-003](../qal/APP-QAL-003.md). The rest of this file is kept as history.
 
 ## Requirement
 The purchase can be restored on a reinstall or a new phone from the store account, through a visible "Restore purchase" action. Once made, the unlock is remembered on the device and every paid pack opens with no network. A locked pack is marked as locked in the case list, and the screen that offers the purchase shows the store's localised price before the player can buy. No countdown, fake discount or pre-ticked choice is used.

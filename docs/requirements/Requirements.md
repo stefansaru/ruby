@@ -78,7 +78,7 @@ Criteria* (checkboxes), *Implementation*, *Related Tests*, *Related Requirements
 
 | Id | Title | Tags | Status |
 |---|---|---|---|
-| [STRAT-MIS-001](strategy_requirements/STRAT-MIS-001.md) | Fair Monetisation Without Ads: Free to Try, One Purchase | Mission, Monetisation, PlayerRespect | ❌ Pending |
+| [STRAT-MIS-001](strategy_requirements/STRAT-MIS-001.md) | Fair Monetisation Without Ads: Paid Once, Everything Open | Mission, Monetisation, PlayerRespect | ⚠️ Partial |
 | [STRAT-MIS-002](strategy_requirements/STRAT-MIS-002.md) | Every Case Is Fair | Mission, Fairness, Generator | ✅ Done |
 | [STRAT-VAL-001](strategy_requirements/STRAT-VAL-001.md) | One Exact Meaning per Clue | Values, Clarity, Wording | ⚠️ Partial |
 | [STRAT-VAL-002](strategy_requirements/STRAT-VAL-002.md) | Respect: No Gates, No Nags | Values, PlayerRespect | ❌ Pending |
@@ -160,13 +160,13 @@ Written 2026-11-25. The model is recommended and the owner has not yet confirmed
 
 | Id | Title | Tags | Status |
 |---|---|---|---|
-| [APP-PAY-001](app_requirements/pay/APP-PAY-001.md) | One Purchase Unlocks Everything; No Ads Anywhere | Pay, Monetisation, PlayerRespect | ❌ Pending |
-| [APP-PAY-002](app_requirements/pay/APP-PAY-002.md) | The Free Part Is Fully Playable | Pay, Monetisation, PlayerRespect, Progression | ❌ Pending |
-| [APP-PAY-003](app_requirements/pay/APP-PAY-003.md) | Restorable, Works Offline, Price Before the Gate | Pay, Monetisation, Persistence, Honesty | ❌ Pending |
+| [APP-PAY-001](app_requirements/pay/APP-PAY-001.md) | One Purchase Unlocks Everything; No Ads Anywhere | Pay, Monetisation, PlayerRespect | ⛔ Retired |
+| [APP-PAY-002](app_requirements/pay/APP-PAY-002.md) | The Free Part Is Fully Playable | Pay, Monetisation, PlayerRespect, Progression | ⛔ Retired |
+| [APP-PAY-003](app_requirements/pay/APP-PAY-003.md) | Restorable, Works Offline, Price Before the Gate | Pay, Monetisation, Persistence, Honesty | ⛔ Retired |
 
 ### App — Advertising (retired 2026-11-25)
 
-The game carries no ads (owner ruling 2026-11-25). Replaced by APP-PAY-001.
+The game carries no ads (owner ruling 2026-11-25). Replaced by APP-PAY-001 (itself retired 2026-12-08; no ads is kept by STRAT-MIS-001).
 
 | Id | Title | Tags | Status |
 |---|---|---|---|
@@ -198,6 +198,7 @@ The game carries no ads (owner ruling 2026-11-25). Replaced by APP-PAY-001.
 | [APP-L10N-001](app_requirements/l10n/APP-L10N-001.md) | All Player Text from Templates | Localisation, Engine, Content | ✅ Done |
 | [APP-L10N-002](app_requirements/l10n/APP-L10N-002.md) | English First, A Language Only When Complete | Localisation, Release | ⚠️ Partial |
 | [APP-L10N-003](app_requirements/l10n/APP-L10N-003.md) | Every Name Translated and Reviewed | Localisation, Content | ⚠️ Partial |
+| [APP-L10N-004](app_requirements/l10n/APP-L10N-004.md) | The Books in Every Language of the Game | Localisation, Books, Content | ⚠️ Partial |
 
 ### App — Assets and art
 

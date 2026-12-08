@@ -483,8 +483,23 @@ mixin RoStatements on WordingBase, RoNames, RoCommon {
             '${phrase(c, test, plural: true, mode: mode)}. Și ${thing.noun.def} '
             '${phrase(c, test, mode: mode)}.';
       case Count(:final CellTest test, :final int count):
-        // Nought: "niciunul nu era ..." (owner, 2026-12-06 (review walkthrough); "exact **0**
-        // erau" until then).
+        // Nought: "**Nimeni** nu era în canoe, și nici portofelul nu era
+        // acolo." (owner, 2026-12-08, the en-US book review, as the English
+        // "No one was in the canoe, and the wallet wasn't there either.";
+        // "Dacă numărăm și portofelul, niciunul nu era ..." from 2026-12-06
+        // until then). A test that is no place ends "și nici portofelul".
+        // A denied test keeps the counting form.
+        if (count == 0 && test is! Not) {
+          final there = switch (test) {
+            Sees() || LineHas() || BesideKind() => '',
+            _ => ' nu $wasThere acolo',
+          };
+          return '**${term('general', 'Nimeni')}** '
+              '${phrase(c, test, neg: true, mode: mode)}, și nici '
+              '${thing.noun.def}$there.';
+        }
+        // "niciunul nu era ..." (owner, 2026-12-06 (review walkthrough);
+        // "exact **0** erau" until then).
         if (count == 0) {
           return 'Dacă numărăm și ${thing.noun.def}, **${term('general', 'niciunul')}** '
               '${phrase(c, test, neg: true, mode: mode)}.';
@@ -492,8 +507,14 @@ mixin RoStatements on WordingBase, RoNames, RoCommon {
         final they = 'Dacă numărăm și ${thing.noun.def}, ${term('general', 'exact')} **$count**';
         return '$they ${phrase(c, test, plural: count != 1, mode: mode)}.';
       case More(:final int more, :final int fewer):
-        return 'Dacă numărăm și ${thing.noun.def}, ${inAreaPlain(c, more)} erau '
-            '**${term('general', 'mai mulți')}** decât '
+        // Two sentences (owner, 2026-12-08, the en-US book review: "Count
+        // the people and the piggy bank. The total in the Pool was greater
+        // than the total in the Bar."; "Dacă numărăm și pușculița, în
+        // piscină erau mai mulți decât în bar." until then).
+        final all = xmas ? 'prietenii' : (cat ? 'pisicile' : 'persoanele');
+        return 'Numără $all și ${thing.noun.def}. '
+            '${upFirst(inAreaPlain(c, more))}, totalul era '
+            '**${term('general', 'mai mare')}** decât '
             '${inAreaPlain(c, fewer)}.';
       case Group(who: final Selector sel, :final CellTest test):
         final (CellTest inner, bool neg) = bare(test);
@@ -540,6 +561,24 @@ mixin RoStatements on WordingBase, RoNames, RoCommon {
     }
   }
 
+  /// The no-touching rule: "Nicio persoană nu era pe o căsuță vecină cu
+  /// cea a altei persoane, **nici măcar pe diagonală**, iar rubinul nu era
+  /// pe o căsuță vecină cu cea a cuiva." (owner, 2026-12-08, the en-US
+  /// book review, "Clearer, game and books": the cast named, and the find
+  /// bound in words; "Nimeni nu era pe o căsuță vecină cu cea a altcuiva,
+  /// nici măcar pe diagonală." until then). The hints say it too.
+  String noTouchLine(CaseDef c, Mode mode) {
+    final (no, other) = christmas(c)
+        ? ('Niciun prieten', 'altui prieten')
+        : (cats(c, mode)
+              ? ('Nicio pisică', 'altei pisici')
+              : ('Nicio persoană', 'altei persoane'));
+    return '$no nu era pe o căsuță vecină cu cea a $other, '
+        '**nici măcar pe diagonală**, iar '
+        '${thingOf(findOf(c, mode)).noun.def} nu era pe o căsuță vecină cu '
+        'cea a cuiva.';
+  }
+
   @override
   List<String> rules(CaseDef c, Mode mode) {
     final out = <String>[];
@@ -570,13 +609,19 @@ mixin RoStatements on WordingBase, RoNames, RoCommon {
     // "vecină cu cea a altcuiva": two squares are neighbours, not a square
     // and a person (ChatGPT review + agent, 2026-12-07; "vecină cu
     // altcineva" until then).
-    if (c.noTouch) {
+    if (c.noTouch) out.add(noTouchLine(c, mode));
+    // Which statements, and that the others are true (owner, 2026-12-08,
+    // the en-US book review, "Clearer, game and books"; "Exact **o**
+    // afirmație este **falsă**." until then).
+    if (c.liar) {
+      final whose = christmas(c)
+          ? 'prietenilor'
+          : (cats(c, mode) ? 'pisicilor' : 'persoanelor');
       out.add(
-        'Nimeni nu era pe o căsuță vecină cu cea a altcuiva, **nici măcar pe '
-        'diagonală**.',
+        'Exact **o** afirmație de pe cartonașele $whose este **falsă**; '
+        'toate celelalte sunt adevărate.',
       );
     }
-    if (c.liar) out.add('Exact **o** afirmație este **falsă**.');
     // The closed water of a Cats case (GEN-070; owner, 2026-12-04,
     // "Approve all"); plain, "Cats don't go in the water.", since
     // 2026-12-05 (owner, problem 86). Agent draft (TODO 142).

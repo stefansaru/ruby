@@ -99,6 +99,39 @@ mixin ItCommon on WordingBase, ItNames {
   String noTouching(ItCast cast) =>
       'Nessuno era in una casella adiacente a quella di un altro';
 
+  /// The no-touching rule line of [c] (owner, 2026-12-08, the en-US book
+  /// review, "Clearer, game and books": it names the cast and says that
+  /// the find binds too). "Nessuno era in una casella adiacente a quella
+  /// di un altro, nemmeno in diagonale." until then. "adiacente al
+  /// rubino", never "accanto", the word of "beside".
+  String noTouchLine(CaseDef c, Mode mode) {
+    final who = switch (castOf(c, mode)) {
+      ItCast.people =>
+        "Nessuna persona era in una casella adiacente a quella di un'altra",
+      ItCast.cats =>
+        'Nessun gatto era in una casella adiacente a quella di un altro',
+      ItCast.christmas =>
+        'Nessun amico era in una casella adiacente a quella di un altro',
+    };
+    final v = findWords(findOf(c, mode)).noun.withPre('a');
+    return '$who, **nemmeno in diagonale**, e nessuno era adiacente $v.';
+  }
+
+  /// "delle persone", "dei gatti", "degli amici": whose cards a liar
+  /// case's rule line speaks of (owner, 2026-12-08).
+  String castOfWhom(ItCast cast) => switch (cast) {
+    ItCast.people => 'delle persone',
+    ItCast.cats => 'dei gatti',
+    ItCast.christmas => 'degli amici',
+  };
+
+  /// "le persone", "i gatti", "gli amici".
+  String castThe(ItCast cast) => switch (cast) {
+    ItCast.people => 'le persone',
+    ItCast.cats => 'i gatti',
+    ItCast.christmas => 'gli amici',
+  };
+
   ItNoun objectOf(CaseDef c, int kind) => objectNoun(c.kinds[kind].name);
 
   /// Object [kind] as a rule line names it: the plural of [itPlurals]
@@ -310,6 +343,36 @@ mixin ItStatements on WordingBase, ItNames, ItCommon {
     }
   }
 
+  /// The object and the count of a denied "on exactly N sides", or null:
+  /// [t] said with [denied] (a "non" put before it) denies the count. Such
+  /// a line says "Il numero di lati su cui aveva un **tavolo** **non** era
+  /// esattamente **1**": "**Non** aveva un tavolo su esattamente 1 lato"
+  /// put the "non" on the table, not on the count (ChatGPT, 2026-12-08, the
+  /// Italian walkthrough, IT3; as French and Spanish; the statement, the
+  /// wrong-square line and the hint's square).
+  (int, int)? notExactSides(CellTest t, {bool denied = false}) {
+    var inner = t;
+    var odd = false;
+    while (inner is Not) {
+      inner = inner.inner;
+      odd = !odd;
+    }
+    if (odd == denied) return null;
+    if (inner case BesideKind(:final int kind, exactly: final int n)) {
+      return (kind, n);
+    }
+    return null;
+  }
+
+  /// "il numero di lati su cui aveva un **tavolo** **non** era esattamente
+  /// **1**"; [now], of a square: "il numero di lati con un **tavolo** **non**
+  /// è esattamente **1**".
+  String notExactly(CaseDef c, int kind, int n, {bool now = false}) => now
+      ? 'il numero di ${term('sides', 'lati')} con ${aObject(c, kind)} '
+            '**non** è esattamente **$n**'
+      : 'il numero di ${term('sides', 'lati')} su cui aveva '
+            '${aObject(c, kind)} **non** era esattamente **$n**';
+
   /// What a square is, said of it in the present: "questa casella **non** è
   /// nella **Cucina**"; an object on it or in its line is said with "c'è"
   /// (ChatGPT review, 2026-12-07: "in questa casella **non** c'è nessuna
@@ -449,6 +512,9 @@ mixin ItStatements on WordingBase, ItNames, ItCommon {
     String unit(int n, String one, String many) => '$n ${n == 1 ? one : many}';
     switch (clue) {
       case Is(:final CellTest test):
+        if (notExactSides(test) case (final int k, final int n)) {
+          return '${cap(notExactly(c, k, n))}.';
+        }
         return '${cap(phrase(c, test, mode: mode))}.';
       case Rel(
         :final int other,
@@ -496,7 +562,11 @@ mixin ItStatements on WordingBase, ItNames, ItCommon {
           case RelKind.distance:
             return 'Era esattamente a '
                 '**${term('steps', unit(a!, 'passo', 'passi'))}** '
-                '${named(other, prep: 'da')} (righe più colonne).';
+                // You add two distances, not the row and column numbers
+                // (ChatGPT, 2026-12-08, the Italian walkthrough, IT2;
+                // "(righe più colonne)" until then).
+                '${named(other, prep: 'da')} (sommando la distanza in righe '
+                'e quella in colonne).';
         }
       case Alone():
         final alone = '**${term('alone', female ? 'da sola' : 'da solo')}**';
@@ -547,9 +617,7 @@ mixin ItStatements on WordingBase, ItNames, ItCommon {
         // a phrase that starts with "era" drops it (ChatGPT review,
         // 2026-12-07, second round); "che aveva", "che poteva" stay.
         final said = phrase(c, test, mode: mode);
-        final what = said.startsWith('era ')
-            ? said.substring(4)
-            : 'che $said';
+        final what = said.startsWith('era ') ? said.substring(4) : 'che $said';
         final only = switch (cast) {
           ItCast.people => "Era l'**${term('only', 'unica')}** persona $what",
           // The group in front, out of the relative clause, as Spanish
@@ -579,8 +647,12 @@ mixin ItStatements on WordingBase, ItNames, ItCommon {
             'Contando anche $thing, ${term('general', 'esattamente')} **$count**';
         return '$they ${phrase(c, test, plural: count != 1, mode: mode)}.';
       case More(:final int more, :final int fewer):
-        return "Contando anche $thing, ce n'erano **${term('general', 'di più')}** "
-            '${inArea(c, more)} che ${inArea(c, fewer)}.';
+        // Two sentences, what is counted and then the comparison (owner,
+        // 2026-12-08, the en-US book review; "Contando anche il rubino,
+        // ce n'erano di più nel Giardino che nella Hall." until then).
+        return 'Conta ${castThe(cast)} e $thing. Il totale '
+            "${inArea(c, more)} era **${term('general', 'maggiore')}** del "
+            'totale ${inArea(c, fewer)}.';
       case Group(who: final Selector sel, :final CellTest test):
         // "Every man was not in the Kitchen" is "No man was in the
         // Kitchen".
@@ -617,9 +689,18 @@ mixin ItStatements on WordingBase, ItNames, ItCommon {
       }
     }
     if (c.noTouch) {
-      out.add('${noTouching(castOf(c, mode))}, **nemmeno in diagonale**.');
+      out.add(noTouchLine(c, mode));
     }
-    if (c.liar) out.add('Esattamente **una** dichiarazione è **falsa**.');
+    // Which statements, and that the others are true (owner, 2026-12-08,
+    // the en-US book review; "Esattamente una dichiarazione è falsa."
+    // until then).
+    if (c.liar) {
+      out.add(
+        'Esattamente **una** dichiarazione sulle schede '
+        '${castOfWhom(castOf(c, mode))} è **falsa**; tutte le altre sono '
+        'vere.',
+      );
+    }
     // The closed water of a Cats case (GEN-070; owner, 2026-12-04); plain
     // since 2026-12-05 (owner, problem 86). A cat may sit on furniture
     // that blocks a person (GEN-073), named since problem 102.

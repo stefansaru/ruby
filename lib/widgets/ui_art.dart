@@ -806,11 +806,6 @@ ModeLook lookFor(Mode mode, Art? art) {
   final look = ModeLook.named(mode.name);
   final drawn =
       topOf(art, look) != null ||
-      // A striped band of the bar's own face for the detective's hat (owner,
-      // 2026-12-04: "C Deep mode colour", no plaid).
-      (look.stripe != null &&
-          look.mark != null &&
-          art?.ui_(look.mark!) != null) ||
       OrnamentSpot.values.any(
         (OrnamentSpot s) => s.onBar && ornamentAt(art, look, s) != null,
       );
@@ -844,23 +839,13 @@ const double barOrnamentScale = 1 / 4;
 /// silent: a decoration, not a control (APP-UX-015).
 ///
 /// Under them the top of the bar (owner, 2026-12-03, problems 55 and 56):
-/// the mode's top strip repeated along the band (the detective's hat and
-/// glass in its middle), or Christmas's snow, which also covers the
-/// [above] pixels over the band (the phone's own bar).
+/// the mode's top strip repeated along the band, or Christmas's snow, which
+/// also covers the [above] pixels over the band (the phone's own bar).
 class BarOrnaments extends StatelessWidget {
-  const BarOrnaments({
-    required this.look,
-    this.above = 0,
-    this.rimTop = 0,
-    super.key,
-  });
+  const BarOrnaments({required this.look, this.above = 0, super.key});
 
   final ModeLook look;
   final double above;
-
-  /// The panel's top rim inside the band (on a door, whose band is the top
-  /// of its panel): a stripe across the band starts under it.
-  final double rimTop;
 
   @override
   Widget build(BuildContext context) => ValueListenableBuilder<Art?>(
@@ -877,12 +862,6 @@ class BarOrnaments extends StatelessWidget {
             key: const ValueKey<String>('bar-ornaments'),
             painter: _BarOrnamentPainter(
               top: top,
-              mark: (top == null && look.stripe == null) || look.mark == null
-                  ? null
-                  : art?.ui_(look.mark!),
-              stripe: look.stripe,
-              rimTop: rimTop,
-              markBox: look.mark == null ? null : art?.opaqueBox(look.mark!),
               snow: look.snow,
               snowFrom: snowFrom,
               above: above,
@@ -908,17 +887,6 @@ const double snowEdge = 50;
 /// The white of that snow, for the plain part above its edge.
 const Color snowWhite = Color(0xFFE6FBF7);
 
-/// Where the drawn part [box] of a look's mark (the detective's hat and
-/// glass) lies on a band of [band]'s size: [ModeLook.markHeight] of its
-/// height, in its middle across, standing on its foot and rising over its
-/// top (owner, 2026-12-04, problem 64: "the detective hat is still too
-/// small"; APP-UX-015).
-Rect markRect(Size band, Rect box) {
-  final h = band.height * ModeLook.markHeight;
-  final w = box.width * h / box.height;
-  return Rect.fromLTWH((band.width - w) / 2, band.height - h, w, h);
-}
-
 /// Where the peeking cat lies on a band of [band]'s size under the roof
 /// strip, its drawing being [size] (owner, 2026-12-04, problem 64:
 /// on the roof, not at its base): [ModeLook.peekHeight] of the band tall,
@@ -934,8 +902,6 @@ Rect peekRect(Size band, Size size) {
 class _BarOrnamentPainter extends CustomPainter {
   const _BarOrnamentPainter({
     this.top,
-    this.mark,
-    this.markBox,
     this.snow = false,
     this.snowFrom,
     this.above = 0,
@@ -943,25 +909,9 @@ class _BarOrnamentPainter extends CustomPainter {
     this.garland,
     this.left,
     this.middle,
-    this.stripe,
-    this.rimTop = 0,
   });
 
   final ui.Image? top;
-  final ui.Image? mark;
-
-  /// A quiet stripe across a band that has no drawn top, under the panel's
-  /// top rim [rimTop] (the detective's, owner, 2026-12-04: "C Deep mode
-  /// colour"), and the width of a stripe and of its gap.
-  final Color? stripe;
-  final double rimTop;
-  static const double stripeWidth = 4;
-
-  /// The panel's side rims, where no stripe goes.
-  static const double rimSide = 19 * UiArt.panelScale;
-
-  /// The drawn part of [mark] (its opaque box), or null for all of it.
-  final Rect? markBox;
   final bool snow;
   final ui.Image? snowFrom;
   final double above;
@@ -996,7 +946,7 @@ class _BarOrnamentPainter extends CustomPainter {
     final top = this.top;
     // Nothing past the band's ends (the last whole piece of a strip); over
     // its top, the phone's own bar, or the room for what rises from it
-    // (the hat, the cat on the roof; owner, 2026-12-04).
+    // (the cat on the roof; owner, 2026-12-04).
     canvas
       ..save()
       ..clipRect(
@@ -1012,22 +962,6 @@ class _BarOrnamentPainter extends CustomPainter {
     final topRect = snow
         ? Rect.fromLTRB(0, -above, size.width, size.height * ModeLook.snowDepth)
         : Offset.zero & size;
-    // A quiet stripe, a step lighter than the bar, across a band that has
-    // no drawn top (owner, 2026-12-04: no plaid).
-    if (stripe case final Color c when top == null) {
-      final fill = Paint()..color = c;
-      for (var x = rimSide; x < size.width - rimSide; x += 2 * stripeWidth) {
-        canvas.drawRect(
-          Rect.fromLTRB(
-            x,
-            rimTop,
-            math.min(x + stripeWidth, size.width - rimSide),
-            size.height,
-          ),
-          fill,
-        );
-      }
-    }
     // The cat on the roof: behind the ridge, so drawn before the roof,
     // its foot under the ridge tiles (owner, 2026-12-04, problem 64).
     final onRoof = top != null && !snow;
@@ -1041,16 +975,8 @@ class _BarOrnamentPainter extends CustomPainter {
         );
       }
     }
-    if (top != null) _repeat(canvas, top, topRect, paint);
-    if (top != null || mark != null) {
-      // The detective's hat and glass, in the middle of the band: their
-      // drawn part half as tall again as the band, standing on its foot
-      // (owner, 2026-12-04: "the detective hat is still too small"), not
-      // the whole file, which is mostly air.
-      if (mark case final ui.Image m) {
-        final from = markBox ?? whole(m);
-        canvas.drawImageRect(m, from, markRect(size, from), paint);
-      }
+    if (top != null) {
+      _repeat(canvas, top, topRect, paint);
     } else if (snowFrom case final ui.Image from) {
       // Made of the strip's snow: plain white, then its scalloped edge
       // repeated along the bottom at the band's scale.
@@ -1131,10 +1057,6 @@ class _BarOrnamentPainter extends CustomPainter {
   @override
   bool shouldRepaint(_BarOrnamentPainter old) =>
       old.top != top ||
-      old.mark != mark ||
-      old.markBox != markBox ||
-      old.stripe != stripe ||
-      old.rimTop != rimTop ||
       old.snow != snow ||
       old.snowFrom != snowFrom ||
       old.above != above ||
@@ -1366,9 +1288,14 @@ double stampSlam(double p) {
 /// off neither moves: the stamp is simply there. Without the stamp's
 /// drawing: [text] as a title, as before.
 class SolvedStamp extends StatefulWidget {
-  const SolvedStamp(this.text, {super.key});
+  const SolvedStamp(this.text, {this.scale = 1, super.key});
 
   final String text;
+
+  /// The stamp and the rosette at this share of their size: three
+  /// quarters on the compact card of a short screen (APP-UX-033, owner,
+  /// 2026-12-08: "Compact card, button always seen").
+  final double scale;
 
   /// The stamp's size on screen (its drawing is 256 by 128).
   static const Size size = Size(128, 64);
@@ -1427,18 +1354,18 @@ class _SolvedStampState extends State<SolvedStamp>
       final title = Theme.of(context).textTheme.titleLarge;
       if (stamp == null) return Text(widget.text, style: title);
       final ribbon = art?.ui_(UiArt.ribbon);
-      const size = SolvedStamp.size;
+      final size = SolvedStamp.size * widget.scale;
       return Row(
         mainAxisSize: MainAxisSize.min,
         children: <Widget>[
           if (ribbon != null) ...<Widget>[
             RawImage(
               image: ribbon,
-              width: 38,
-              height: 38,
+              width: 38 * widget.scale,
+              height: 38 * widget.scale,
               filterQuality: UiArt.iconFilter,
             ),
-            const SizedBox(width: 6),
+            SizedBox(width: 6 * widget.scale),
           ],
           AnimatedBuilder(
             animation: play,

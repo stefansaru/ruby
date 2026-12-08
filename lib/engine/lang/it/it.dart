@@ -80,6 +80,7 @@ library;
 
 import '../base.dart';
 import '../language.dart';
+import 'it_book.dart';
 import 'it_glossary.dart';
 import 'it_names.dart';
 import 'it_statements.dart';
@@ -87,7 +88,15 @@ import 'it_story.dart';
 import 'it_ui.dart';
 
 class WordingIt extends WordingBase
-    with ItNames, ItCommon, ItStatements, ItStory, ItHints, ItUi, ItGlossary {
+    with
+        ItNames,
+        ItCommon,
+        ItStatements,
+        ItStory,
+        ItHints,
+        ItUi,
+        ItGlossary,
+        ItBook {
   const WordingIt();
 
   @override

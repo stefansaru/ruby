@@ -74,6 +74,7 @@ library;
 
 import '../base.dart';
 import '../language.dart';
+import 'de_book.dart';
 import 'de_glossary.dart';
 import 'de_names.dart';
 import 'de_statements.dart';
@@ -88,7 +89,8 @@ class WordingDe extends WordingBase
         DeStory,
         DeHints,
         DeUi,
-        DeGlossary {
+        DeGlossary,
+        DeBook {
   const WordingDe();
 
   @override

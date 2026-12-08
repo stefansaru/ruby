@@ -181,6 +181,13 @@ void main() {
           expect(read.solution, isNotNull, reason: cfg.id);
           expect(read.liar, cfg.liar, reason: cfg.id);
           expect(read.noTouch, cfg.noTouch, reason: cfg.id);
+          // APP-L10N-004: every row and every column holds one piece, the
+          // lost thing included, so the rules page may say "one row and
+          // one column are left with nobody in them: it is where they
+          // cross" (owner, 2026-12-08, the en-US book review).
+          final grid = read.grids.single;
+          expect(grid.rows, grid.cols, reason: cfg.id);
+          expect(read.people, hasLength(grid.rows), reason: cfg.id);
           expect(
             titles.add(read.title),
             isTrue,

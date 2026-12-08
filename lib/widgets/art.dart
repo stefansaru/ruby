@@ -32,10 +32,8 @@ class Art {
     Map<String, Map<String, OrnamentSize>> ornaments =
         const <String, Map<String, OrnamentSize>>{},
     Map<String, ui.Image> tinted = const <String, ui.Image>{},
-    Map<String, ui.Rect> boxes = const <String, ui.Rect>{},
     Map<ui.Image, ui.Rect> figureBoxes = const <ui.Image, ui.Rect>{},
   }) : _tinted = Map<String, ui.Image>.unmodifiable(tinted),
-       _boxes = Map<String, ui.Rect>.unmodifiable(boxes),
        _figureBoxes = Map<ui.Image, ui.Rect>.unmodifiable(figureBoxes),
        _images = Map<String, ui.Image>.unmodifiable(images),
        _panels = Map<String, PanelInsets>.unmodifiable(panels),
@@ -61,14 +59,6 @@ class Art {
   /// `panel_bar@` in the detective's. Made by [load] from
   /// [ModeLook.tints].
   final Map<String, ui.Image> _tinted;
-
-  /// The opaque box of a drawing of the screens, by its name under `ui/`
-  /// (the detective's hat and glass): where its pixels are, in its own.
-  final Map<String, ui.Rect> _boxes;
-
-  /// The drawn part of the drawing [name] of the screens: the box of its
-  /// pixels at least half opaque, or null when it was not measured.
-  ui.Rect? opaqueBox(String name) => _boxes[name];
 
   /// The visible part of the drawings of the finds (`things/`, the
   /// Christmas `lost_` ones), as shares of the image (0 to 1 each way):
@@ -142,13 +132,11 @@ class Art {
         final frame = await codec.getNextFrame();
         images[path.substring(_root.length, path.length - 4)] = frame.image;
       }
-      final (tinted, boxes) = await _derive(images, panels);
       loaded.value = Art(
         images,
         panels: panels,
         ornaments: ornaments,
-        tinted: tinted,
-        boxes: boxes,
+        tinted: await _derive(images, panels),
         figureBoxes: await _figureBoxesOf(images),
       );
     } on Object catch (e) {
@@ -186,8 +174,8 @@ class Art {
   }
 
   /// What [load] makes from the drawings: the panels in each mode's
-  /// colours, and the opaque boxes of the looks' marks.
-  static Future<(Map<String, ui.Image>, Map<String, ui.Rect>)> _derive(
+  /// colours.
+  static Future<Map<String, ui.Image>> _derive(
     Map<String, ui.Image> images,
     Map<String, PanelInsets> panels,
   ) async {
@@ -248,16 +236,7 @@ class Art {
         tinted['$name@${look.name}'] = await _imageOf(bytes, own.$2, own.$3);
       }
     }
-    final boxes = <String, ui.Rect>{};
-    for (final look in ModeLook.all) {
-      final mark = look.mark;
-      if (mark == null) continue;
-      final p = await read(mark);
-      if (p == null) continue;
-      final box = opaqueBoxOf(p.$1, p.$2, p.$3);
-      if (box != null) boxes[mark] = box;
-    }
-    return (tinted, boxes);
+    return tinted;
   }
 
   static Future<ui.Image> _imageOf(

@@ -399,8 +399,8 @@ what is lost changes from case to case; always in the menu, not only in December
 - **The names of the reindeer** and their "he" and "she" (TODO 123), and that statements
   call a snowman, a penguin and a nutcracker a "boy" or a "girl".
 - **The marks on the lettered discs** (TODO 117).
-- Is the pack free or behind the purchase? Should the home screen point to it in
-  December? (TODO 94.)
+- (Settled 2026-12-08: the game is paid once at the store, so the Christmas pack comes
+  with it, behind its own door; TODO 94 closed.)
 
 ## The menu, and heads or letters (added 2026-12-01)
 
@@ -553,7 +553,7 @@ night; 2026-12-02: "Start now", Christmas complete and the cats with what is dra
 | Paper | the cream paper | cream with faint paw prints | snowy pale blue |
 | Ink of text | as before | warm brown `#3A2214` | winter blue `#1C2838` |
 | Accent (number discs) | tan | ginger `#EDAE6E` | ice `#C6DAEA` |
-| Top bar | a band: the hat and glass on a quiet oxblood stripe (2026-12-04; the plaid strip from 2026-12-03) | a band: a peeking cat in its middle | a band: snow, fairy lights, a holly sprig |
+| Top bar | no band, the bar alone (owner, 2026-12-04: "ditch the hat+magnifying glass completely for the Detective mode"; the hat and stripe of 2026-12-04 and the plaid of 2026-12-03 deleted 2026-12-08) | a band: a peeking cat in its middle | a band: snow, fairy lights, a holly sprig |
 | Hint note, top corners | none | a peeking cat on each (the tail stands in on the left if missing) | holly, left and right |
 | Solved card, top corners | none | a trail of paws (left) walking to paw prints (right) | snow with icicles |
 | Bars (top, random-case, door title) | oxblood `#6B1A22`, the brown wooden rim; its band a quiet stripe `#731F28` under the hat (no plaid) | caramel-brown `#7A4A2A`, the brown rim | pine `#24503A`, the brown rim |

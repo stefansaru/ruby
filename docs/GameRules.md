@@ -303,7 +303,7 @@ for columns; `*` leaves an axis free and 0 is refused because it is impossible.
 | No other man / woman | `A others m 0` | She had **no** other man in her area. | hard | G |
 | Exactly N others with a trait | `A others hat 1` | She had exactly **1** other person with a **hat** in her area. | hard | N |
 | The only one | `A only on c` | She was the **only** person who was on a **chair**; the ruby was **not** on a **chair**. | normal | G |
-| Everyone except | `A allothers on c` | **Everyone except** her, and the ruby too, was on a **chair**. | - | G |
+| Everyone except | `A allothers on c` | **Everyone except** her, and the ruby too, was on a **chair**. Denied (`A allothers not in K`): **Nobody except** her was in the **Kitchen**, and neither was the ruby. (owner, 2026-12-08: "Everyone except her, and the ruby too, were not in ..." until then; the same meaning: she was there, nobody else and not the ruby) | - | G |
 
 The generator never gives a company statement to someone standing in the silent piece's
 area: it would name the finder outright (GEN-021). When the silent piece is a thing, the
@@ -314,9 +314,9 @@ sentences that count it name it (section 2, rule 7): "Counting the ruby, she had
 
 | Clue | Notation | Sentence shown | Tier | Source |
 |---|---|---|---|---|
-| Exactly N people | `* count 2 on c` | Counting the ruby, exactly **2** were on a **chair**. | hard | G |
-| More in one area | `* more K G` | Counting the ruby, **more** were in the **Kitchen** than in the **Garden**. | expert | N |
-| Everyone of a kind | `* group hat border` | Everyone **with** a **hat** was on the **edge** of the grid. | hard | G (by trait: N) |
+| Exactly N people | `* count 2 on c` | Counting the ruby, exactly **2** were on a **chair**. Zero (`* count 0 on c`): **No one** was on a **chair**, and the ruby wasn't there either. (owner, 2026-12-08, the en-US book review; "Counting the ruby, exactly 0 were ..." until then) | hard | G |
+| More in one area | `* more K G` | Count the people and the ruby. The total in the **Kitchen** was **greater** than the total in the **Garden**. (owner, 2026-12-08, the en-US book review: two sentences say what is counted; "Counting the ruby, **more** were in the **Kitchen** than in the **Garden**." until then) | expert | N |
+| Everyone of a kind | `* group hat border` | Everyone **with** a **hat** was on the **edge** of the grid. Denied (`* group hat not border`): **Nobody** wearing a **hat** was on the **edge** of the grid; "No **man** was ...". (owner, 2026-12-08, the en-US book review; "Everyone with a hat was **not** on ..." until then) | hard | G (by trait: N) |
 
 `group` takes who it is about (`m`, `f`, a trait such as `hat`, or `!hat` for people without
 it) and then a test: `* group hat border`, `* group f not border`, `* group !hat beside t`.
@@ -366,14 +366,21 @@ of reeds is one object of three squares.
 
 A case rule changes the rules for one case. The game shows it above the statements.
 
-- **No touching** (`rule notouch`): "No two were next to each other, **not even
-  diagonally**." No two pieces on the same grid stand on squares that touch by a side or a
-  corner. *New here; borrowed from star-battle puzzles.* Expert tier. The sentence names
-  nobody: the rule binds the silent piece too, and a ruby is no person (2026-12-02; until
-  then the detective's sentence said "No two people", proposed copy).
-- **One liar** (`rule liar`): "Exactly **one** statement is **false**." Exactly one of the
-  statements made by suspects is false; all the others are true. General clues and case
-  rules are always true. A liar case needs at least two statements. *New here.* Expert tier.
+- **No touching** (`rule notouch`): "No two people were next to each other, **not even
+  diagonally**, and the ruby was next to nobody." (cats and the mouse, friends and the
+  lost thing in the other modes). No two pieces on the same grid stand on squares that
+  touch by a side or a corner. *New here; borrowed from star-battle puzzles.* Expert tier.
+  The sentence names the find apart from the people because the rule binds the silent piece
+  too, and a ruby is no person (owner, 2026-12-08, the en-US book review, "Clearer, game
+  and books": a reader could not tell whether the lost thing was bound; from 2026-12-02
+  until then "No two were next to each other, not even diagonally.", which named nobody).
+- **One false statement** (`rule liar`; "One liar" until 2026-12-08, owner: the rule is
+  about a statement, not a person): "Exactly **one** statement on the people's cards is
+  **false**; all the others are true." ("the cats' cards", "the friends' cards"). Exactly
+  one of the statements made by the people is false; all the others are true. General
+  clues and case rules are always true, which is why the sentence names the cards (owner,
+  2026-12-08, the en-US book review; "Exactly **one** statement is **false**." until then).
+  A liar case needs at least two statements. *New here.* Expert tier.
 - **Empty rows or columns**: not a rule to switch on but a consequence of the grid shape,
   stated automatically (section 2).
 

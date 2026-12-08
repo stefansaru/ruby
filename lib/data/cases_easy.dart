@@ -1764,7 +1764,7 @@ solution A=1:1:3 B=1:4:5 C=1:2:4 D=1:3:6 E=1:5:1 V=1:6:2
 ''',
   '''
 case easy-055
-title The Special Pocket Watch in the Sleeper
+title The Special Pocket Watch in the First Class
 setting train
 area A Luggage Car
 area B Engine

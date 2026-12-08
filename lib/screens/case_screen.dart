@@ -437,6 +437,7 @@ class _CaseScreenState extends State<CaseScreen> with TickerProviderStateMixin {
     cardsScroll.dispose();
     lessonScroll.dispose();
     tipsScroll.dispose();
+    sentenceScroll.dispose();
     super.dispose();
   }
 
@@ -1365,18 +1366,20 @@ class _CaseScreenState extends State<CaseScreen> with TickerProviderStateMixin {
       },
       child: board,
     );
-    // Messages stay pinned above the list so they are never scrolled away.
+    // Messages stay pinned above the list so they are never scrolled away;
+    // the solved card keeps its button in its room (APP-UX-033).
+    final solvedNow = session.complete && session.solved;
     final notices = Padding(
       padding: const EdgeInsets.symmetric(horizontal: 12),
       child: Column(
         mainAxisSize: MainAxisSize.min,
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: <Widget>[
-          if (_tipsShown)
-            Flexible(child: _solvedCard(context))
-          else if (session.complete && session.solved)
-            _solvedCard(context),
-          if (message != null) _messageCard(context),
+          if (solvedNow) Flexible(flex: 3, child: _solvedCard(context)),
+          if (message != null && solvedNow)
+            Flexible(child: SingleChildScrollView(child: _messageCard(context)))
+          else if (message != null)
+            _messageCard(context),
         ],
       ),
     );
@@ -1445,12 +1448,10 @@ class _CaseScreenState extends State<CaseScreen> with TickerProviderStateMixin {
               // drawn mode top or place strip, 2026-12-04) leaves less.
               maxHeight: _tipsShown
                   ? box.maxHeight
+                  : solvedNow
+                  ? SolvedCard.room(context, box.maxHeight)
                   : (MediaQuery.sizeOf(context).height *
-                            (session.complete && session.solved
-                                ? 0.42
-                                : walk != null
-                                ? 0.34
-                                : 0.3))
+                            (walk != null ? 0.34 : 0.3))
                         .clamp(0.0, box.maxHeight),
             ),
             child: Column(
@@ -1474,9 +1475,9 @@ class _CaseScreenState extends State<CaseScreen> with TickerProviderStateMixin {
                   ),
                 // Only when there is one: an empty share would take room
                 // from the bar.
-                if (message != null || (session.complete && session.solved))
+                if (message != null || solvedNow)
                   Flexible(
-                    child: _tipsShown
+                    child: solvedNow
                         ? notices
                         : SingleChildScrollView(child: notices),
                   ),
@@ -1880,6 +1881,8 @@ class _CaseScreenState extends State<CaseScreen> with TickerProviderStateMixin {
   /// The tips of a solved lesson, when they must scroll.
   final ScrollController tipsScroll = ScrollController();
 
+  /// The sentence of a solved card too short for it (APP-UX-033).
+  final ScrollController sentenceScroll = ScrollController();
   bool get _tipsShown =>
       session.complete && session.solved && (lesson?.tips.isNotEmpty ?? false);
 
@@ -1931,6 +1934,7 @@ class _CaseScreenState extends State<CaseScreen> with TickerProviderStateMixin {
           for (final tip in lesson!.tips) tip.title,
       ],
       tipsScroll: tipsScroll,
+      sentenceScroll: sentenceScroll,
       onTerm: _onTerm,
       nextLabel: lessons == null ? words.nextCase : words.nextLesson,
       onNext: !hasNext || order != null

@@ -7,7 +7,7 @@
 /// Twelve places: five of the Detective places as they are ([catSettings]
 /// takes the very same objects: Park, City, School, Ship, Beach), the Home
 /// and the Farm in a cat version, the three waiting everyday places the
-/// owner gave the cats (Flower Market, Paris Crossroads, Apartment Building,
+/// owner gave the cats (Flower Market, Paris, Apartment Building,
 /// re-audited against the rulings of 2026-12-02), and two new ones, the
 /// Cat Cafe and the Rooftops. Every cat thing is drawn since 2026-12-03
 /// (docs/Art.md 12.25 and 12.27) and a kind of its places; the rooms that
@@ -184,7 +184,9 @@ const List<SettingDef> catPlaces = <SettingDef>[
   ),
   SettingDef(
     'paris',
-    'Paris Crossroads',
+    // Owner, 2026-12-08: "rename everywhere 'Paris crossroads' to simply
+    // 'Paris'". The name is also the label of a one-grid case's grid.
+    'Paris',
     <String>['Left Bank', 'Right Bank'],
     <AreaSpec>[
       AreaSpec('Boulevard', 'cltmno', must: 'cmt', indoor: false),

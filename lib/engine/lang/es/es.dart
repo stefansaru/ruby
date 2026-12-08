@@ -76,6 +76,7 @@ library;
 
 import '../base.dart';
 import '../language.dart';
+import 'es_book.dart';
 import 'es_glossary.dart';
 import 'es_names.dart';
 import 'es_statements.dart';
@@ -83,7 +84,15 @@ import 'es_story.dart';
 import 'es_ui.dart';
 
 class WordingEs extends WordingBase
-    with EsNames, EsCommon, EsStatements, EsStory, EsHints, EsUi, EsGlossary {
+    with
+        EsNames,
+        EsCommon,
+        EsStatements,
+        EsStory,
+        EsHints,
+        EsUi,
+        EsGlossary,
+        EsBook {
   const WordingEs();
 
   @override

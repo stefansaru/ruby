@@ -27,8 +27,9 @@ const Map<String, String> ptptLessons = <String, String>{
       'Quem estava aqui tem uma carta. O que a carta diz é verdade e mostra onde {one:esse} {one} estava.',
   'Your goal':
       'O teu objetivo',
-  "Find everyone's square. Exactly one of them shared an [[area|area]] with {V}: that is {culprit}.":
-      'Descobre o quadrado de cada um. Exatamente um deles estava na mesma [[area|área]] que {V}: é {culprit:g}.',
+  // Owner, 2026-12-08 (the German and Italian walkthrough): the English line changed.
+  "Find everyone's square. Exactly one of them was alone in an [[area|area]] with {V}: that is {culprit}.":
+      'Descobre o quadrado de cada um. Exatamente um deles estava sozinho com {V} numa [[area|área]]: é {culprit:g}.',
   '{A} was on a chair':
   // ChatGPT review, 2026-12-07: the one chair (GEN-074).
       '{A:S} estava na cadeira',
@@ -232,9 +233,11 @@ const Map<String, String> ptptLessons = <String, String>{
       'Toca no quadrado da Esplanada.',
   'More in one area':
       'Mais numa área do que noutra',
-  'Counting {V}, **more** were in the Garden than in the Lobby. Nobody is left for the Lobby, so someone was in the Garden. {TheV} is with {D}, so it is {A}.':
+  'Count the {ones} and {V}. The total in the Garden was **greater** than the total in the Lobby. Nobody is left for the Lobby, so someone was in the Garden. {TheV} is with {D}, so it is {A}.':
+  // Owner, 2026-12-08 (the en-US book review): the statement's new
+  // two-sentence frame.
   // ChatGPT + Gemini review, 2026-12-06: havia mais, as the statement says it.
-      'Contando {V}, havia **mais** no Jardim do que no Átrio. Não sobra ninguém para o Átrio, por isso alguém estava no Jardim. {TheV} estava {D:com}, por isso quem estava no Jardim era {A}.',
+      'Conta {ones:os} {ones} e {V}. O total no Jardim era **maior** do que o total no Átrio. Não sobra ninguém para o Átrio, por isso alguém estava no Jardim. {TheV} estava {D:com}, por isso quem estava no Jardim era {A}.',
   '{TheV} shares an [[area|area]] with exactly one {one}. So {V} is never in the area of someone who was alone, or alone with somebody else.':
   // ChatGPT review, 2026-12-07: "sozinho com mais alguém", somebody else.
       '{TheV} está na mesma [[area|área]] que exatamente {one:um} {one}. Por isso, {V} nunca está na área de quem estava sozinho ou sozinho com mais alguém.',
@@ -256,8 +259,8 @@ const Map<String, String> ptptLessons = <String, String>{
       'Duas grelhas, a mesma grelha, a mesma posição noutra grelha',
   'Two grids':
       'Duas grelhas',
-  'This case has [[twogrids|two grids]]. The rule of one {one} per row and column holds **inside each grid**. A row Downstairs has nothing to do with a row Upstairs.':
-      'Este caso tem [[twogrids|duas grelhas]]. A regra de {one:um} {one} por linha e por coluna aplica-se **dentro de cada grelha**. Uma linha do Andar de Baixo não tem nada a ver com uma linha do Andar de Cima.',
+  'This case has [[twogrids|two grids]]. The rule of at most one {one} per row and column holds **inside each grid**. A row Downstairs has nothing to do with a row Upstairs.':
+      'Este caso tem [[twogrids|duas grelhas]]. A regra de no máximo {one:um} {one} por linha e por coluna aplica-se **dentro de cada grelha**. Uma linha do Andar de Baixo não tem nada a ver com uma linha do Andar de Cima.',
   'Each [[grid|grid]] has its own rows and columns, numbered from 1, so a statement says which grid it means. Anyone can be on either grid.':
       'Cada [[grid|grelha]] tem as suas linhas e colunas, numeradas a partir de 1, por isso a afirmação diz de que grelha fala. Qualquer um pode estar em qualquer uma das duas.',
   '{A} was in the Kitchen, in a corner of the [[grid|grid]]. The Kitchen has one.':
@@ -302,8 +305,9 @@ const Map<String, String> ptptLessons = <String, String>{
   'One square up and one to the right is 2 steps, not 1. Count the rows apart, then the columns apart, and add them.':
       'Um quadrado para cima e um para a direita são 2 passos, não 1. Conta quantas linhas separam os dois quadrados, faz o mesmo com as colunas e soma os dois números.',
   // ---- lesson-12 ----
-  'A case can have a rule of its own, shown above the statements. Here no two {ones} were next to each other, **not even diagonally**.':
-      'Um caso pode ter uma regra própria, mostrada por cima das afirmações. Aqui, nenhum par de {ones} estava em quadrados vizinhos, **nem na diagonal**.',
+  'A case can have a rule of its own, shown above the statements. Here no two {ones} were next to each other, **not even diagonally**, and {V} was next to nobody.':
+  // Owner, 2026-12-08 (the en-US book review): the rule names the find.
+      'Um caso pode ter uma regra própria, mostrada por cima das afirmações. Aqui, nenhum par de {ones} estava em quadrados vizinhos, **nem na diagonal**, e {V} não estava ao lado de ninguém.',
   '{D} was exactly 1 column to the right of {A}. So {A} is in a corner of column 1, not of column 5, and {D} is in column 2. The Station has one square there.':
       '{D:S} estava exatamente 1 coluna à direita {A:de}. Então {A} está num canto da coluna 1, não da coluna 5, e {D} está na coluna 2. A Estação tem um quadrado ali.',
   'Tap {sq:B4}.':

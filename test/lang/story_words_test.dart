@@ -68,8 +68,12 @@ final Map<String, RegExp> catWords = <String, RegExp>{
 /// True when [clue] counts anyone, so that a mouse in the silent place
 /// may be among those it counts. A look or a sex never counts it
 /// (`Selector.matches`, GEN-059): "other cat with glasses" is right.
+///
+/// More is not among them since 2026-12-08 (owner, the en-US book review):
+/// "Count the cats and the mouse. The total in ..." names the cats and the
+/// mouse apart, so the mouse is counted as itself, not as a cat.
 bool countsAnyone(Clue clue) => switch (clue) {
-  Count() || More() || AllOthers() => true,
+  Count() || AllOthers() => true,
   Others(:final Selector who) ||
   Group(:final Selector who) => who.gender == null && who.trait == null,
   Negated(:final Clue inner) => countsAnyone(inner),

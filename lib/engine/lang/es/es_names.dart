@@ -813,7 +813,9 @@ const Map<String, String> esPlaces = <String, String>{
   'police': 'Comisaría',
   'arena': 'Estadio de e-sports',
   'flats': 'Bloque de pisos',
-  'paris': 'Cruce de París',
+  // Owner, 2026-12-08: "rename everywhere 'Paris crossroads' to simply
+  // 'Paris'" ("Cruce de París" until then).
+  'paris': 'París',
   'flowers': 'Mercado floral',
   'festival': 'Festival de música',
   'desert': 'Oasis del desierto',

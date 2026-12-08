@@ -80,7 +80,6 @@ abstract final class StyleColours {
   static const Color brass = Color(0xFFC9A45C);
 
   static const Color oxblood = Color(0xFF6B1A22);
-  static const Color oxbloodStripe = Color(0xFF731F28);
   static const Color oxbloodSelected = Color(0xFF8E2A35);
   static const Color caramel = Color(0xFF7A4A2A);
   static const Color caramelSelected = Color(0xFFB0673A);
@@ -99,7 +98,6 @@ class ModeLook extends ThemeExtension<ModeLook> {
     this.slots = const <OrnamentSlot>[],
     this.band = 0,
     this.top,
-    this.mark,
     this.topHides = const <OrnamentSpot>[],
     this.snow = false,
     this.solvedInCard = false,
@@ -109,7 +107,6 @@ class ModeLook extends ThemeExtension<ModeLook> {
     this.tabOnInk = cream,
     this.button,
     this.buttonInk = cream,
-    this.stripe,
     this.selected,
   });
 
@@ -147,13 +144,6 @@ class ModeLook extends ThemeExtension<ModeLook> {
         },
       };
 
-  /// The hat and glass of the detective are laid this share of the band's
-  /// height, their drawn part (the opaque box of the file) and not the
-  /// file, standing on the band's foot and rising over its top (owner,
-  /// 2026-12-04, problem 64: "the detective hat is still too small"; 0.9,
-  /// centred in the band, from 2026-12-03: "Detective hat too small").
-  static const double markHeight = 1.5;
-
   /// The cat on the roof (owner, 2026-12-04, problem 64: "the cat is still
   /// not on the roof, rather on the base of the roof"): with the roof
   /// drawn, the peeking cat's foot lies this share of the band below its
@@ -163,16 +153,9 @@ class ModeLook extends ThemeExtension<ModeLook> {
   static const double ridge = 0.12;
   static const double peekHeight = 0.7;
 
-  /// How far over the band's top what rises from it (the hat, the cat)
-  /// may be drawn: over the phone's own bar, or the door's frame.
+  /// How far over the band's top what rises from it (the cat) may be
+  /// drawn: over the phone's own bar, or the door's frame.
   static const double rise = 24;
-
-  /// A band without a drawn top strip (the detective's, since the plaid
-  /// went: owner, 2026-12-04, problem 64, "the checkered pattern looks
-  /// awful"; "C Deep mode colour") is the bar's own face with a quiet
-  /// stripe of this colour across it, a step lighter than the face; null
-  /// for no such band.
-  final Color? stripe;
 
   /// The frame of the selected statement card, or null for the drawing's
   /// bright red ("C Deep mode colour", 2026-12-04: the mode's colour a step
@@ -197,13 +180,11 @@ class ModeLook extends ThemeExtension<ModeLook> {
   /// and 56: "Snow; roof tiles + cat; hat + glass"), by its name under
   /// `assets/art/ui/`: a strip whose ends meet (tool/sprite_prompts_round8.py),
   /// repeated whole along the band at its height. While it is not drawn
-  /// the band is as it was (and the detective has none).
+  /// the band is as it was (and the detective has none). The detective's
+  /// plaid top and its hat-and-glass mark, laid by no mode since
+  /// 2026-12-04, were deleted with their code on 2026-12-08 (owner's
+  /// ruling, TODO 229 and 232; APP-UX-015).
   final String? top;
-
-  /// A piece laid in the middle of the top, once both are drawn: the
-  /// detective's hat and magnifying glass. (The cats' peeking cat is the
-  /// bar ornament it always was, laid over the roof.)
-  final String? mark;
 
   /// The bar ornaments the top takes the place of: Christmas's strip of
   /// snow, which the snow replaces.
@@ -310,7 +291,7 @@ class ModeLook extends ThemeExtension<ModeLook> {
     // (owner, 2026-12-04, night: "we should ditch the hat+magnifying glass
     // completely for the Detective mode"; APP-UX-015). Its bars start
     // straight with the oxblood. (The hat on a striped band from 2026-12-03
-    // to 12-04: `mark: 'top_detective_mark'`, `stripe: oxbloodStripe`.)
+    // to 12-04; its drawing and code deleted 2026-12-08, owner's ruling.)
     // "C Deep mode colour" (owner, 2026-12-04): oxblood bars, brass tabs
     // and buttons with the dark ink. (Carmine #960018 from 2026-12-03.)
     bar: StyleColours.oxblood,
@@ -414,7 +395,6 @@ class ModeLook extends ThemeExtension<ModeLook> {
     slots: slots,
     band: band ?? this.band,
     top: top,
-    mark: mark,
     topHides: topHides,
     snow: snow,
     solvedInCard: solvedInCard,
@@ -424,7 +404,6 @@ class ModeLook extends ThemeExtension<ModeLook> {
     tabOnInk: tabOnInk,
     button: button,
     buttonInk: buttonInk,
-    stripe: stripe,
     selected: selected,
   );
 

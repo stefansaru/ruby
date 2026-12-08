@@ -148,10 +148,10 @@ purchase is not built; these wait for it.
 | # | Test case | Steps | Expected |
 |---|---|---|---|
 | MT-14.1 | No ads anywhere | Play ten cases across tiers, online. | No banner, no video, no consent form for ads, no network request to an ad service. |
-| MT-14.2 | The free part | Fresh install, do not buy. | The free packs play to the end with hints; no timer, no energy, no nag. |
-| MT-14.3 | Price before the gate | Open a locked pack. | The price and what it unlocks are shown before anything else; one tap goes back. |
-| MT-14.4 | Buy and restore | Buy, uninstall, reinstall, restore. | Everything is unlocked again without paying twice. |
-| MT-14.5 | Offline after buying | Buy, then airplane mode. | Every pack still opens. |
+| MT-14.2 | Nothing locked, nothing sold | Install the bought app from Play (internal testing). | Every mode, level and lesson opens; no purchase offer, no timer, no energy, no nag. |
+| MT-14.3 | (retired 2026-12-08) | Was "Price before the gate": no gate since the game is paid at the store (owner, 2026-12-07; APP-PAY-003 retired). | |
+| MT-14.4 | Reinstall | Uninstall, reinstall from Play with the same account. | Play installs it without asking to pay again. |
+| MT-14.5 | Offline | Airplane mode. | Every pack opens and a random case can be made. |
 
 ### MT-15: Daily case (`docs/features/DailyCase.md`, proposed)
 

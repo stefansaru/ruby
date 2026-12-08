@@ -891,7 +891,9 @@ const Map<String, String> roPlaces = <String, String>{
   'arena': 'Arenă',
   'flats': 'Bloc',
   // owner, 2026-12-06 (review walkthrough): "Intersecție în Paris, nu Răscruce".
-  'paris': 'Intersecție în Paris',
+  // Owner, 2026-12-08: "rename everywhere 'Paris crossroads' to simply
+  // 'Paris'" ("Intersecție în Paris" until then).
+  'paris': 'Paris',
   'flowers': 'Târg de flori',
   'festival': 'Festival',
   // The Desert Oasis, not the desert alone (owner's ruling of 2026-12-06

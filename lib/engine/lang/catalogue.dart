@@ -1136,6 +1136,8 @@ List<Saying> catalogue() {
       );
     }
   }
+  out.addAll(bookSayings());
+
   // The name of a square, on one grid and on two.
   final twoGrids = _case('lesson-00', two: true);
   for (final key in lessonSquareKeys) {
@@ -1150,6 +1152,88 @@ List<Saying> catalogue() {
       ),
     );
   }
+  return out;
+}
+
+/// The books' own words (docs/features/Books.md; APP-L10N-004,
+/// 2026-12-08), group `book`; the kind is the member's name first, as
+/// `bookWhere` (where_seen.dart) reads it. Counts are asked at the numbers whose plural a
+/// language may treat apart (1, 2 to 4, 5 and more, 12, 22).
+List<Saying> bookSayings() {
+  final out = <Saying>[];
+  void add(String kind, String form, String Function(Wording w) say) =>
+      out.add(Saying('book', kind, form, say));
+  for (final line in BookLine.values) {
+    add('bookLine ${line.name}', '', (Wording w) => w.bookLine(line));
+  }
+  for (final line in BookModeLine.values) {
+    for (final mode in Mode.values) {
+      add(
+        'bookModeLine ${line.name}',
+        mode.name,
+        (Wording w) => w.bookModeLine(line, mode),
+      );
+    }
+  }
+  const counts = <int>[1, 2, 3, 4, 5, 9, 12, 22];
+  for (final n in <int>[1, 12, 60]) {
+    add('bookCase $n', '', (Wording w) => w.bookCase(n));
+  }
+  for (final n in <int>[1, 12]) {
+    add('bookChapter $n', '', (Wording w) => w.bookChapter(n));
+  }
+  add('bookPage', '', (Wording w) => w.bookPage('10'));
+  add('bookPageAfter', '', (Wording w) => w.bookPageAfter('10'));
+  for (final mode in Mode.values) {
+    for (final n in counts) {
+      add('bookCast $n', mode.name, (Wording w) => w.bookCast(n, mode));
+    }
+  }
+  for (final (int squares, int? most) in <(int, int?)>[
+    (2, null),
+    (3, null),
+    (5, null),
+    (2, 3),
+  ]) {
+    add(
+      'bookSquares $squares${most == null ? '' : ' or $most'}',
+      '',
+      (Wording w) => w.bookSquares(squares, most),
+    );
+  }
+  for (final (int cases, int places) in <(int, int)>[
+    (60, 12),
+    (22, 4),
+    (1, 1),
+  ]) {
+    add(
+      'bookTitleCounts $cases, $places',
+      '',
+      (Wording w) => w.bookTitleCounts(cases, places, '4×4', '9×9'),
+    );
+    add(
+      'bookPromoCover $cases, $places',
+      '',
+      (Wording w) => w.bookPromoCover(cases, places),
+    );
+    add(
+      'bookPromoCases $cases, $places',
+      '',
+      (Wording w) => w.bookPromoCases(cases, places),
+    );
+  }
+  for (final t in _caseTellings()) {
+    add('bookAsk', t.label, (Wording w) => w.bookAsk(t.c, t.mode));
+  }
+  add('bookVolume 1', '', (Wording w) => w.bookVolume(1));
+  add('bookLanguage', '', (Wording w) => w.bookLanguage());
+  for (final tier in Tier.values) {
+    add('bookLevel ${tier.name}', '', (Wording w) => w.bookLevel(tier));
+  }
+  for (final n in <int>[1, 22, 142, 145]) {
+    add('bookPromoPages $n', '', (Wording w) => w.bookPromoPages(n));
+  }
+  add('bookFromTo', '', (Wording w) => w.bookFromTo('4×4', '9×9'));
   return out;
 }
 

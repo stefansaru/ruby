@@ -791,7 +791,9 @@ const Map<String, N> brPlaces = <String, N>{
   'flats': ('Prédio', 'm'),
   // ChatGPT + Gemini (second opinion), 2026-12-06: the street setting back
   // ("Paris" alone named the city); "Feira de Flores" 15 letters, not 17.
-  'paris': ('Ruas de Paris', 'fp'),
+  // Owner, 2026-12-08: "rename everywhere 'Paris crossroads' to simply
+  // 'Paris'" ("Ruas de Paris" until then).
+  'paris': ('Paris', 'f'),
   'flowers': ('Feira de Flores', 'f'),
   'festival': ('Festival de Música', 'm'),
   'desert': ('Oásis', 'm'),

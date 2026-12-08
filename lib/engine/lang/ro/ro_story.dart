@@ -286,9 +286,10 @@ mixin RoHints on WordingBase, RoNames, RoCommon, RoStatements, RoStory {
     if (barredOfIndex(index) >= 0) {
       return barredRule(c, c.barred[barredOfIndex(index)], mode);
     }
-    if (index == noTouchRule) {
-      return 'Nimeni nu era pe o căsuță vecină cu cea a altcuiva.';
-    }
+    // The rule as the case says it (owner, 2026-12-08, the en-US book
+    // review; "Nimeni nu era pe o căsuță vecină cu cea a altcuiva." until
+    // then).
+    if (index == noTouchRule) return noTouchLine(c, mode);
     final what = c.clues[index];
     // The statement keeps its links: a hint's words open the glossary as
     // a card's do (2026-12-02).

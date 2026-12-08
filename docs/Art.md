@@ -1812,7 +1812,7 @@ drawn with them since that night (APP-UX-012; "In the game" below).
   (APP-GAM-015; `mark_badge_tick` no longer shown since 2026-12-01, owner: "we should not
   show the green ticks on the characters placed"); `magnifier` for the magnifying glass (APP-GAM-016). Panels at
   a third of their pixels, nearest pixel; icons smoothed when shrunk. Not used
-  yet: `stamp_red`, `mark_lock` (cases behind the purchase, not built),
+  yet: `stamp_red`, `mark_lock` (cases behind the purchase; no use since 2026-12-07, the game is paid once at the store and nothing is locked),
   `mark_star` (TODO 149).
 
 ### 12.11 The fourth batch of 2026-12-01, and every vehicle drawn again
@@ -2875,6 +2875,13 @@ laid over them; the tweed band carries no hat, the hat and glass are one piece l
 the middle of the band. Reason: a motif inside a repeated strip would repeat four or five
 times across a phone. The doors on the home page need no other size: a strip repeated fits
 any width.
+
+**Removed 2026-12-08 at the owner's ruling** ("Delete both", TODO 229 and 232):
+`ui/top_detective.png` (the tweed band) and `ui/top_detective_mark.png` (the hat and glass)
+are deleted from `assets/art/`, with the code that laid them (`ModeLook.mark`, `stripe`,
+`markRect`, `Art.opaqueBox`). Reason: no screen had drawn the tweed since "C Deep mode
+colour" or the hat since "Everywhere in Detective" (both 2026-12-04, APP-UX-015). The rows
+of `ui_tops` above and the prompts in `tool/sprite_prompts_round8.py` are kept as history.
 
 Run with nothing delivered: the prompt writer exits 0, `all_prompts.txt` holds six prompts
 (these four, then the banner and `objects_long_63`); the cutter run on made-up sheets in a

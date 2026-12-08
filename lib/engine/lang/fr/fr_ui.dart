@@ -463,6 +463,8 @@ mixin FrUi on WordingBase, FrCommon {
   @override
   Set<String> get sameAsEnglish => const <String>{
     'Ruby Detective Sudoku',
+    // The place, the same name (owner, 2026-12-08: simply "Paris").
+    'Paris',
     // The object, the same word in French (2026-12-03).
     'stalagmites',
     'Menu',
@@ -471,6 +473,11 @@ mixin FrUi on WordingBase, FrCommon {
     'Licences',
     // The menu entry, the same word in French (2026-12-03, APP-UX-018).
     'Vibration',
+    // Headings of the printed books, the same words in French (2026-12-08,
+    // APP-L10N-004).
+    'Notes',
+    'Solution',
+    'Solutions',
     'Hall',
     'Bar',
     'Suite',

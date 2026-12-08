@@ -329,9 +329,9 @@ mixin DeHints on WordingBase, DeCommon, DeStatements, DeStory {
     if (barredOfIndex(index) >= 0) {
       return barredRule(c, c.barred[barredOfIndex(index)], mode);
     }
-    if (index == noTouchRule) {
-      return 'Nie standen zwei auf benachbarten Feldern.';
-    }
+    // The rule as the case says it (owner, 2026-12-08; "Nie standen zwei
+    // auf benachbarten Feldern." until then).
+    if (index == noTouchRule) return noTouchLine(c, mode);
     final what = c.clues[index];
     final text = clue(c, what, mode);
     final speaker = what.subject;

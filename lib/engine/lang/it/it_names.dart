@@ -348,7 +348,9 @@ const Map<String, ItNoun> itObjects = <String, ItNoun>{
   'serving counter': ItNoun.m('banco di servizio'),
   'bank teller counter': ItNoun.m('banco del cassiere'),
   'vanity unit': ItNoun.m('mobile del lavabo'),
-  'larder shelves': ItNoun.f('mensola delle conserve'),
+  // ChatGPT's alternative, plural (2026-12-08, the Italian walkthrough,
+  // IT20; "mensola delle conserve" until then).
+  'larder shelves': ItNoun.fp('mensole per le provviste'),
   'wrapping table': ItNoun.m('banco per incartare'),
   'corner cafe counter': ItNoun.m('banco ad angolo'),
   'chocolate fountain': ItNoun.f('fontana di cacao'),
@@ -410,7 +412,9 @@ const Map<String, ItNoun> itObjects = <String, ItNoun>{
   'long table': ItNoun.m('tavolo lungo'),
   'mannequin': ItNoun.m('manichino'),
   // A thick gym mat, English "gym mat" since 2026-12-06 (owner).
-  'mat': ItNoun.m('materasso da ginnastica'),
+  // ChatGPT's alternative (2026-12-08, the Italian walkthrough, IT21;
+  // "materasso da ginnastica" until then).
+  'mat': ItNoun.m('materassino da ginnastica'),
   'paint pot': ItNoun.m('barattolo di vernice'),
   'palm': ItNoun.f('palma'),
   'phone box': ItNoun.f('cabina telefonica'),
@@ -541,7 +545,9 @@ const Map<String, ItNoun> itAreas = <String, ItNoun>{
   'Deck': ItNoun.m('Ponte', prep: 'su'),
   'Department Store': ItNoun.m('Grande magazzino'),
   'Detectives': ItNoun.m('Ufficio investigativo'),
-  'Dining Car': ItNoun.m('Ristorante', prep: 'a'),
+  // The car's usual name, beside the Sleeper "Vagone letto" (owner, 2026-12-08, the Italian walkthrough,
+  // Q7; "al Ristorante" until then).
+  'Dining Car': ItNoun.m('Vagone ristorante'),
   'Dino Room': ItNoun.f('Sala dinosauri'),
   // Problem 80: English "Hills".
   'Dunes': ItNoun.fp('Colline', prep: 'su'),
@@ -705,7 +711,9 @@ const Map<String, ItNoun> itAreas = <String, ItNoun>{
   'Town Hall': ItNoun.m('Municipio'),
   // English "Toy Workshop".
   'Toy Bench': ItNoun.m('Laboratorio'),
-  'Toy Shop': ItNoun.m('Negozio giochi'),
+  // owner, 2026-12-08, the Italian walkthrough, Q5: what an Italian says;
+  // "Negozio giochi" until then).
+  'Toy Shop': ItNoun.m('Negozio di giocattoli'),
   'Trading Tent': ItNoun.m('Tendone'),
   'Tram Stop': ItNoun.f('Fermata del tram', prep: 'a'),
   'Tree House': ItNoun.f("Casa sull'albero"),
@@ -820,13 +828,17 @@ const Map<String, String> itPlaces = <String, String>{
   'museum': 'Museo',
   'cabin': 'Baita',
   'workshop': 'Laboratorio di Babbo Natale',
-  'stable': 'Maneggio',
+  // The reindeer stable, not a riding school (2026-12-08, the Italian
+  // walkthrough, IT10; "Maneggio" until then).
+  'stable': 'Stalla',
   'village': 'Villaggio',
   'office': 'Ufficio',
   'police': 'Commissariato',
   'arena': 'Arena di e-sport',
   'flats': 'Condominio',
-  'paris': 'Incrocio di Parigi',
+  // Owner, 2026-12-08: "rename everywhere 'Paris crossroads' to simply
+  // 'Paris'" ("Incrocio di Parigi" until then).
+  'paris': 'Parigi',
   'flowers': 'Mercato di fiori',
   'festival': 'Festival musicale',
   'desert': 'Oasi nel deserto',

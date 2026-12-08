@@ -176,6 +176,16 @@ mixin ItHints on WordingBase, ItNames, ItCommon, ItStatements, ItStory {
       case WrongReason.statement:
         final said = why.said!;
         if (said is Is) {
+          // The count of sides denied (2026-12-08, the Italian
+          // walkthrough, IT3).
+          if (notExactSides(said.test, denied: true) case (
+            final int k,
+            final int n,
+          )) {
+            return stripLinks(
+              '$head: in questa casella, ${notExactly(c, k, n, now: true)}.',
+            );
+          }
           final seen = _seeing(c, said.test, true);
           if (seen != null) return '$head: da qui ${stripLinks(seen)}.';
           final not = stripLinks(
@@ -232,6 +242,12 @@ mixin ItHints on WordingBase, ItNames, ItCommon, ItStatements, ItStory {
     bool holds,
     Mode mode,
   ) {
+    // The count of sides denied (2026-12-08, the Italian walkthrough, IT3).
+    if (notExactSides(test, denied: !holds) case (final int k, final int n)) {
+      return 'Nella casella **${square(c, cell)}**, '
+          '${notExactly(c, k, n, now: true)}, quindi '
+          '${piece(c, person, mode)} non può stare lì.';
+    }
     final seen = _seeing(c, test, !holds);
     if (seen != null) {
       return 'Dalla casella **${square(c, cell)}** $seen, quindi '
@@ -315,9 +331,8 @@ mixin ItHints on WordingBase, ItNames, ItCommon, ItStatements, ItStory {
     }
     // The diagonal said, as on the rule line: "adiacente" alone may be read
     // as sharing a side (ChatGPT review, 2026-12-07, second round).
-    if (index == noTouchRule) {
-      return '${noTouching(castOf(c, mode))}, nemmeno in diagonale.';
-    }
+    // The rule line itself since 2026-12-08 (owner, the en-US book review).
+    if (index == noTouchRule) return noTouchLine(c, mode);
     final what = c.clues[index];
     // The statement keeps its links, as in English (2026-12-02).
     final text = clue(c, what, mode);

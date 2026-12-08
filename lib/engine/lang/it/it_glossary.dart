@@ -184,7 +184,7 @@ itGlossary = <String, (String, String)>{
         'quella di un altro, **nemmeno in diagonale**.',
   ),
   'liar': (
-    'Una bugia',
+    'Una dichiarazione falsa', // owner, 2026-12-08: a statement, not a person
     "In alcuni casi c'è questa regola: esattamente **una** dichiarazione è "
         'falsa e tutte le altre sono vere. Le dichiarazioni generali sono '
         'sempre vere.',
@@ -206,6 +206,9 @@ mixin ItGlossary on WordingBase {
 
   @override
   String termText(String id, Mode mode) {
+    // The plainer four of 2026-12-08, in the game and the books alike.
+    final plain = plainTermText(id, mode);
+    if (plain != null) return plain;
     if (id == 'on' && mode == Mode.cat) return itOnCats;
     final v = switch (mode) {
       // "what was lost" (owner, 2026-12-07, problems 109 and 110).

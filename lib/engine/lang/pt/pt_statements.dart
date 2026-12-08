@@ -48,6 +48,11 @@ mixin PtCommon on WordingBase, PtNames {
   /// The word for a grid.
   String get grade => 'grade';
 
+  /// "Conte", the imperative of "contar" to the player: Brazil's "você";
+  /// Portugal's "tu" says "Conta" (owner, 2026-12-08, the en-US book
+  /// review: the comparing statement now opens with it).
+  String get conte => 'Conte';
+
   /// Two that break the no-touching rule: "estão em quadrados vizinhos",
   /// the rule's own word, in both countries ("se tocam", "tocam-se" until
   /// the ChatGPT + Gemini review, 2026-12-06: no piece touches another).
@@ -543,6 +548,15 @@ mixin PtStatements on WordingBase, PtNames, PtCommon {
             '${ele.toLowerCase()}, '
             '${phrase(c, test, Dono.grupo, plural: true, mode: mode)}'
             ', e $thing também.';
+      case Count(:final CellTest test, :final int count)
+          when count == 0 && test is! Not:
+        // "**Ninguém** estava na canoa, nem a carteira." (owner,
+        // 2026-12-08, the en-US book review: "No one was in the canoe, and
+        // the wallet wasn't there either."; "Contando a carteira, havia
+        // exatamente 0 na canoa" until then). ", nem" as the denied
+        // "Fora ela" says it, for every test.
+        return '**${term('general', 'Ninguém')}** '
+            '${phrase(c, test, Dono.grupo, mode: mode)}, nem $thing.';
       case Count(:final CellTest test, :final int count):
         // "Contando o rato, havia exatamente **1** na **Cozinha**":
         // "havia" at every count and the place, the verb "estava(m)" left
@@ -559,8 +573,19 @@ mixin PtStatements on WordingBase, PtNames, PtCommon {
         return 'Contando $thing, havia ${term('general', 'exatamente')} '
             '**$count** $rest.';
       case More(:final int more, :final int fewer):
-        return 'Contando $thing, havia **${term('general', 'mais')}** '
-            '${emArea(c, more)} do que ${emArea(c, fewer)}.';
+        // Two sentences (owner, 2026-12-08, the en-US book review: "Count
+        // the people and the piggy bank. The total in the Pool was greater
+        // than the total in the Bar."; "Contando o cofrinho, havia mais na
+        // Piscina do que no Bar" until then).
+        final (String who, bool fem) = gente(
+          c,
+          mode,
+          const Selector.any(),
+          2,
+        );
+        return '$conte ${fem ? 'as' : 'os'} $who e $thing. O total '
+            '${emArea(c, more)} era **${term('general', 'maior')}** do que '
+            'o total ${emArea(c, fewer)}.';
       case Group(who: final Selector sel, :final CellTest test):
         // "Every man was not in the Kitchen" is said with "nenhum".
         if (test is Not) {
@@ -574,10 +599,8 @@ mixin PtStatements on WordingBase, PtNames, PtCommon {
     }
   }
 
-  /// [mode] changes nothing here: the rule against touching says
-  /// "Ninguém", which is who every other sentence of this language names
-  /// in every story (the cats and the friends of Christmas too), and it
-  /// holds for the silent piece as well, which is no cat.
+  /// The rule against touching names the cast of [mode] and the find
+  /// (owner, 2026-12-08; "Ninguém" in every story until then).
   @override
   List<String> rules(CaseDef c, Mode mode) {
     final out = <String>[];
@@ -597,8 +620,17 @@ mixin PtStatements on WordingBase, PtNames, PtCommon {
         }
       }
     }
-    if (c.noTouch) out.add(semVizinhos(full: true));
-    if (c.liar) out.add('Exatamente **uma** afirmação é **falsa**.');
+    if (c.noTouch) out.add(semVizinhos(c, mode, full: true));
+    // Owner, 2026-12-08 (the en-US book review, "Clearer, game and
+    // books"): which statements, and that the others are true.
+    // "Exatamente **uma** afirmação é **falsa**." until then.
+    if (c.liar) {
+      final (String who, bool fem) = gente(c, mode, const Selector.any(), 2);
+      out.add(
+        'Exatamente **uma** afirmação nas cartas ${fem ? 'das' : 'dos'} '
+        '$who é **falsa**; todas as outras são verdadeiras.',
+      );
+    }
     // The closed water of a Cats case (GEN-070; owner, 2026-12-04,
     // "Approve all"); plain, "Cats don't go in the water.", since
     // 2026-12-05 (owner, problem 86). Agent draft (TODO 142).
@@ -729,12 +761,22 @@ mixin PtStatements on WordingBase, PtNames, PtCommon {
       ? '${p.gender == Gender.male ? 'O' : 'A'} ${personName(p)}'
       : personName(p);
 
-  /// "Ninguém estava em um quadrado vizinho do de outro", and with [full]
-  /// "nem na diagonal". The same words in the rule and in a hint.
+  /// "Nenhuma pessoa estava em um quadrado vizinho do de outra, **nem na
+  /// diagonal**, e a carteira não estava ao lado de ninguém." The same
+  /// words in the rule and in a hint ([full] adds "nem na diagonal").
   /// "vizinho de", the standard form in Portugal and Brazil (Gemini +
   /// ChatGPT final, 2026-12-07, open rows; "vizinho ao de outro" until
-  /// then).
-  String semVizinhos({bool full = false}) =>
-      'Ninguém estava ${emUm(_quadrado)} quadrado vizinho do de outro'
-      '${full ? ', **nem na diagonal**' : ''}.';
+  /// then). The cast and the find named (owner, 2026-12-08, the en-US
+  /// book review, "Clearer, game and books": the rule binds the find too;
+  /// "Ninguém estava em um quadrado vizinho do de outro" until then).
+  String semVizinhos(CaseDef c, Mode mode, {bool full = false}) {
+    final (String who, bool fem) = gente(c, mode, const Selector.any(), 1);
+    final outro = fem ? 'outra' : 'outro';
+    final thing = aCoisa(findOf(c, mode));
+    final estava = isPlural(findNoun(findOf(c, mode))) ? 'estavam' : 'estava';
+    return '${fem ? 'Nenhuma' : 'Nenhum'} $who estava ${emUm(_quadrado)} '
+        'quadrado vizinho do de $outro'
+        '${full ? ', **nem na diagonal**' : ''}, e $thing não $estava '
+        'ao lado de ninguém.';
+  }
 }

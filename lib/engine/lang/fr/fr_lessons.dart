@@ -42,8 +42,9 @@ const Map<String, String> frLessons = <String, String>{
       "Tous ceux qui étaient là ont une carte. Ce que dit une carte est vrai et vous indique où se trouvait {one:la} qui y figure.",
   'Your goal':
       "Votre but",
-  "Find everyone's square. Exactly one of them shared an [[area|area]] with {V}: that is {culprit}.":
-      "Trouvez la case de chacun. {one:UneSeule} était dans la même [[area|zone]] que {V} : c'est {culprit}.",
+  // Owner, 2026-12-08 (the German and Italian walkthrough): the English line changed.
+  "Find everyone's square. Exactly one of them was alone in an [[area|area]] with {V}: that is {culprit}.":
+      "Trouvez la case de chacun. {one:UneSeule} était dans une [[area|zone]] avec {V}, et personne d'autre : c'est {culprit}.",
   '{A} was on a chair':
       "{A:Le} était sur une chaise",
   "**On** an object means being on the square that holds it. This scene has one chair, in the Kitchen.":
@@ -52,8 +53,9 @@ const Map<String, String> frLessons = <String, String>{
       "Placez {A}",
   "{A}'s card has the thick border: the next square you tap is {A}'s. Tap the chair.":
       "La carte {A:de} est entourée d'un trait épais : la prochaine case que vous touchez sera pour {A}. Touchez la chaise.",
-  'One in each row and column':
-      "Un par ligne et par colonne",
+  // Owner, 2026-12-08 (the German and Italian walkthrough): the English line changed.
+  'At most one per row and column':
+      "Au plus un par ligne et par colonne",
   "No two share a row or a column. Nobody else can be in {A}'s row or column, so the game crosses those squares out.":
       "Jamais deux dans la même ligne, ni dans la même colonne. Personne d'autre ne peut être dans la ligne ou la colonne {A:de} : le jeu barre donc ces cases.",
   'Squares have names':
@@ -429,8 +431,10 @@ const Map<String, String> frLessons = <String, String>{
       // owner, 2026-12-08 (TODO 267 b): "nombreux" fits people and cats
       // alike; "Plus de monde dans une zone" until then.
       'Plus nombreux dans une zone',
-  "Counting {V}, **more** were in the Garden than in the Lobby. Nobody is left for the Lobby, so someone was in the Garden. {TheV} is with {D}, so it is {A}.":
-      "En comptant {V}, il y en avait **plus** dans le Jardin que dans le Hall. Il ne reste personne pour le Hall, donc quelqu'un était dans le Jardin. {TheV} est avec {D} : c'est donc {A}.",
+  // The statement's two sentences (owner, 2026-12-08, the en-US book
+  // review; "En comptant {V}, il y en avait plus ..." until then).
+  "Count the {ones} and {V}. The total in the Garden was **greater** than the total in the Lobby. Nobody is left for the Lobby, so someone was in the Garden. {TheV} is with {D}, so it is {A}.":
+      "Comptez les {ones} et {V}. Le total était **plus grand** dans le Jardin que dans le Hall. Il ne reste personne pour le Hall, donc quelqu'un était dans le Jardin. {TheV} est avec {D} : c'est donc {A}.",
   'In the Garden, columns 1, 3 and 4 are taken.':
       'Dans le Jardin, les colonnes 1, 3 et 4 sont prises.',
   'Row 4 and column 5 are left.':
@@ -488,8 +492,8 @@ const Map<String, String> frLessons = <String, String>{
       "Deux grilles, même grille et même position sur l'autre",
   'Two grids':
       "Deux grilles",
-  "This case has [[twogrids|two grids]]. The rule of one {one} per row and column holds **inside each grid**. A row Downstairs has nothing to do with a row Upstairs.":
-      "Cette enquête a [[twogrids|deux grilles]]. La règle « {one:une} par ligne et par colonne » vaut **dans chaque grille**. Une ligne du Rez-de-chaussée n'a rien à voir avec une ligne de l'Étage.",
+  "This case has [[twogrids|two grids]]. The rule of at most one {one} per row and column holds **inside each grid**. A row Downstairs has nothing to do with a row Upstairs.":
+      "Cette enquête a [[twogrids|deux grilles]]. La règle « au plus {one:une} par ligne et par colonne » vaut **dans chaque grille**. Une ligne du Rez-de-chaussée n'a rien à voir avec une ligne de l'Étage.",
   'Its own numbers':
       "Ses propres numéros",
   'Each [[grid|grid]] has its own rows and columns, numbered from 1, so a statement says which grid it means. Anyone can be on either grid.':
@@ -564,8 +568,10 @@ const Map<String, String> frLessons = <String, String>{
       "Règle de l'enquête : jamais sur des cases voisines",
   'A rule for this case':
       "Une règle pour cette enquête",
-  'A case can have a rule of its own, shown above the statements. Here no two {ones} were next to each other, **not even diagonally**.':
-      "Une enquête peut avoir sa propre règle, affichée au-dessus des déclarations. Ici, deux {ones} ne sont jamais sur des cases voisines, **même pas en diagonale**.",
+  // The find named, as the rule now says it (owner, 2026-12-08, the
+  // en-US book review).
+  'A case can have a rule of its own, shown above the statements. Here no two {ones} were next to each other, **not even diagonally**, and {V} was next to nobody.':
+      "Une enquête peut avoir sa propre règle, affichée au-dessus des déclarations. Ici, deux {ones} ne sont jamais sur des cases voisines, **même pas en diagonale**, et {V} n'est voisin{V:e} de personne.",
   // "sur des cases voisines" above (ChatGPT + Gemini review, 2026-12-06).
   '{D} and {A}':
       "{D} et {A}",
@@ -587,12 +593,13 @@ const Map<String, String> frLessons = <String, String>{
   'Row 5 and column 4 are left, and that square touches nobody.':
       "Il reste la ligne 5 et la colonne 4, et cette case n'est voisine d'aucune case occupée.",
   // ---- lesson-13 ----
-  'One Liar':
-      "Un menteur",
+  // Owner, 2026-12-08 (the German and Italian walkthrough): the English line changed.
+  'One False Statement':
+      "Une déclaration fausse",
   'A case with its own rule: one statement is false':
       "Une enquête avec sa propre règle : une déclaration est fausse",
-  'One liar':
-      "Un seul mensonge",
+  'One false statement':
+      "Une déclaration fausse",
   'The rule of this case: exactly **one** statement is false. All the others are true.':
       "La règle de cette enquête : exactement **une** déclaration est fausse. Toutes les autres sont vraies.",
   'Two that cannot both be true':

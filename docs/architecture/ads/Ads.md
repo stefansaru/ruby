@@ -12,11 +12,11 @@ is kept because other docs link to it.
 - **Why retired.** Owner ruling, 2026-11-25: "This puzzle should not be with ads."
   No banner, no rewarded video, no interstitial, no ad SDK, no consent flow for
   ads, no coins earned by watching ads.
-- **What replaced it.** A free download with the tutorial and easy packs free, and
-  one one-time purchase that unlocks the rest (recommended; the owner has not yet
-  confirmed the price). See [Monetisation.md](../../strategy/Monetisation.md) and
-  the requirements
-  [APP-PAY-001..003](../../requirements/app_requirements/pay/). The retired
+- **What replaced it.** Since 2026-12-07 (owner ruling): an app paid once at the store
+  (USD 3.49), everything open, nothing sold inside it. See
+  [Monetisation.md](../../strategy/Monetisation.md) and STRAT-MIS-001. From 2026-11-25
+  to 2026-12-07 it was a free download with one in-app unlock,
+  [APP-PAY-001..003](../../requirements/app_requirements/pay/), retired on 2026-12-08. The retired
   requirements are [APP-ADS-001..004](../../requirements/app_requirements/ads/)
   and [APP-PRV-001](../../requirements/app_requirements/prv/APP-PRV-001.md).
 

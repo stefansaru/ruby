@@ -6,7 +6,13 @@
 // It only runs when RUBY_BOOK names a folder (the gates leave it alone):
 //
 //   dart run tool/make_book_cases.dart
-//   RUBY_BOOK=output/book flutter test test/book/book_test.dart
+//   RUBY_BOOK=output/book RUBY_BOOK_LANGS=ro,en-US flutter test test/book/book_test.dart
+//
+// or all of it with `py -3 tool/make_books.py`. A book is made in every
+// language of the menu, or in those RUBY_BOOK_LANGS names (owner,
+// 2026-12-08; APP-L10N-004): a picture with words on it (a map with its
+// area names, a solved map, a picture of a word) once per language under
+// `<code>/`, a picture without words (a head on a card) once for all.
 //
 // The pictures come from the game's own widgets, so a printed map is the
 // map the app draws.
@@ -23,6 +29,7 @@ import 'package:ruby/data/settings.dart';
 import 'package:ruby/engine/case_text.dart';
 import 'package:ruby/engine/clue.dart';
 import 'package:ruby/engine/glossary.dart';
+import 'package:ruby/engine/lang/lang.dart';
 import 'package:ruby/engine/model.dart';
 import 'package:ruby/engine/session.dart';
 import 'package:ruby/engine/tier.dart';
@@ -38,380 +45,596 @@ import 'package:ruby/widgets/term_picture.dart';
 String hex(Color c) =>
     '#${(c.toARGB32() & 0xFFFFFF).toRadixString(16).padLeft(6, '0')}';
 
+/// The languages the books are made in: those RUBY_BOOK_LANGS names
+/// ("ro,en-US", any case), else every language of the menu.
+List<Language> bookLanguages(String? names) {
+  if (names == null || names.trim().isEmpty) return availableLanguages;
+  return <Language>[
+    for (final name in names.split(','))
+      if (name.trim().isNotEmpty)
+        Language.values.firstWhere(
+          (Language l) => l.code.toLowerCase() == name.trim().toLowerCase(),
+          orElse: () => throw ArgumentError('no language $name'),
+        ),
+  ];
+}
+
+/// The pictures without words already drawn by this run, by key: a head is
+/// the same in every language.
+final Map<String, String> _faces = <String, String>{};
+
 void main() {
   final out = Platform.environment['RUBY_BOOK'];
+  final languages = bookLanguages(Platform.environment['RUBY_BOOK_LANGS']);
+  // RUBY_BOOK_REUSE keeps every picture already drawn and writes the words
+  // afresh: after a change of the books' own words only, a run of minutes
+  // and not of an hour (2026-12-08). Never after a change of the art, the
+  // grid or a name on a map.
+  final reuse = Platform.environment['RUBY_BOOK_REUSE'] != null;
 
-  testWidgets('the pictures and words of the books, when RUBY_BOOK is set', (
-    WidgetTester tester,
-  ) async {
-    if (out == null) return;
-    // The books are printed in English whatever the game speaks
-    // (docs/features/Books.md).
-    setLanguage(Language.enGb);
-    await tester.runAsync(Art.load);
-    final art = Art.loaded.value!;
-    // The books are set in the game's own four faces (owner, 2026-12-01:
-    // "Use the game's pixel fonts"), each in the job it has in the game
-    // (lib/theme/faces.dart): Tiny5 for the names of the areas and the
-    // numbers round a grid, Geist Pixel for a letter on a disc. The test
-    // runner has none of them and draws a face it does not have as black
-    // boxes, so each is loaded from assets/fonts, and a missing file fails
-    // the run: a book without its faces is not a book.
-    //
-    // `paperFace` is what `CaseGrid` writes everything in when it is told
-    // `onPaper`; only the solved maps are drawn that way (below), and what
-    // matters on them is the letter on a disc, so it is Geist Pixel here.
-    for (final (String family, String name) in <(String, String)>[
-      (textFace, 'VT323-Regular.ttf'),
-      (boldFace, 'Jersey15-Regular.ttf'),
-      (tinyFace, 'Tiny5.ttf'),
-      (gridFace, 'GeistPixel-Square.ttf'),
-      (paperFace, 'GeistPixel-Square.ttf'),
-    ]) {
-      final font = File('assets/fonts/$name');
-      expect(font.existsSync(), isTrue, reason: 'no ${font.path}');
-      final loader = FontLoader(family)
-        ..addFont(
-          Future<ByteData>.value(font.readAsBytesSync().buffer.asByteData()),
-        );
-      await tester.runAsync(loader.load);
+  test('APP-L10N-004 the worked example of the rules page: the find on row '
+      '2, column 3, alone in its area with the second person', () {
+    for (final mode in Mode.values) {
+      final c = exampleCase(mode);
+      final pos = c.solution!;
+      final find = c.cells[pos[c.silent]];
+      expect((find.row, find.col), (1, 2), reason: mode.name);
+      final first = c.cells[pos[0]];
+      final second = c.cells[pos[1]];
+      expect((first.row, first.col), (0, 1), reason: mode.name);
+      expect((second.row, second.col), (2, 0), reason: mode.name);
+      expect(second.area, find.area, reason: mode.name);
+      expect(first.area, isNot(find.area), reason: mode.name);
+      expect(c.answerIn(pos), 1, reason: mode.name);
     }
-    tester.view.physicalSize = const Size(1400, 1400);
-    tester.view.devicePixelRatio = 1;
-    addTearDown(tester.view.reset);
+  });
 
-    Future<void> shoot(
-      Widget child,
-      double width,
-      String path, {
-      double ratio = 2,
-    }) async {
-      final key = GlobalKey();
-      await tester.pumpWidget(
-        MaterialApp(
-          theme: ThemeData(fontFamily: textFace),
-          home: Material(
-            color: Colors.white,
-            child: Align(
-              alignment: Alignment.topLeft,
-              child: RepaintBoundary(
-                key: key,
-                child: SizedBox(
-                  width: width,
-                  child: DefaultTextStyle(
-                    style: const TextStyle(
-                      fontFamily: textFace,
-                      color: Colors.black,
+  test('APP-L10N-004 the books are made in every language of the menu, or in '
+      'those RUBY_BOOK_LANGS names', () {
+    expect(bookLanguages(null), availableLanguages);
+    expect(bookLanguages('ro, en-us'), <Language>[Language.ro, Language.enUs]);
+    expect(() => bookLanguages('xx'), throwsArgumentError);
+  });
+
+  if (out != null) {
+    // What a run made, for tool/make_book.py to read.
+    File('$out/langs.json')
+      ..createSync(recursive: true)
+      ..writeAsStringSync(
+        jsonEncode(<String>[for (final l in languages) l.code]),
+      );
+  }
+
+  for (final language in languages) {
+    testWidgets('the pictures and words of the books in ${language.code}, when '
+        'RUBY_BOOK is set', (WidgetTester tester) async {
+      if (out == null) return;
+      // Every word in the book's own language (APP-L10N-004); English (UK)
+      // only until 2026-12-08.
+      setLanguage(language);
+      addTearDown(() => setLanguage(Language.enGb));
+      final code = language.code;
+      await tester.runAsync(Art.load);
+      final art = Art.loaded.value!;
+      // The books are set in the game's own four faces (owner, 2026-12-01:
+      // "Use the game's pixel fonts"), each in the job it has in the game
+      // (lib/theme/faces.dart): Tiny5 for the names of the areas and the
+      // numbers round a grid, Geist Pixel for a letter on a disc. The test
+      // runner has none of them and draws a face it does not have as black
+      // boxes, so each is loaded from assets/fonts, and a missing file fails
+      // the run: a book without its faces is not a book.
+      //
+      // `paperFace` is what `CaseGrid` writes everything in when it is told
+      // `onPaper`; only the solved maps are drawn that way (below), and what
+      // matters on them is the letter on a disc, so it is Geist Pixel here.
+      for (final (String family, String name) in <(String, String)>[
+        (textFace, 'VT323-Regular.ttf'),
+        (boldFace, 'Jersey15-Regular.ttf'),
+        (tinyFace, 'Tiny5.ttf'),
+        (gridFace, 'GeistPixel-Square.ttf'),
+        (paperFace, 'GeistPixel-Square.ttf'),
+      ]) {
+        final font = File('assets/fonts/$name');
+        expect(font.existsSync(), isTrue, reason: 'no ${font.path}');
+        final loader = FontLoader(family)
+          ..addFont(
+            Future<ByteData>.value(font.readAsBytesSync().buffer.asByteData()),
+          );
+        await tester.runAsync(loader.load);
+      }
+      tester.view.physicalSize = const Size(1400, 1400);
+      tester.view.devicePixelRatio = 1;
+      addTearDown(tester.view.reset);
+
+      Future<void> shoot(
+        Widget child,
+        double width,
+        String path, {
+        double ratio = 2,
+      }) async {
+        if (reuse && File(path).existsSync()) return;
+        final key = GlobalKey();
+        await tester.pumpWidget(
+          MaterialApp(
+            theme: ThemeData(fontFamily: textFace),
+            home: Material(
+              color: Colors.white,
+              child: Align(
+                alignment: Alignment.topLeft,
+                child: RepaintBoundary(
+                  key: key,
+                  child: SizedBox(
+                    width: width,
+                    child: DefaultTextStyle(
+                      style: const TextStyle(
+                        fontFamily: textFace,
+                        color: Colors.black,
+                      ),
+                      child: child,
                     ),
-                    child: child,
                   ),
                 ),
               ),
             ),
           ),
-        ),
-      );
-      await tester.pump();
-      expect(tester.takeException(), isNull, reason: path);
-      await tester.runAsync(() async {
-        final boundary =
-            key.currentContext!.findRenderObject()! as RenderRepaintBoundary;
-        final image = await boundary.toImage(pixelRatio: ratio);
-        final bytes = await image.toByteData(format: ui.ImageByteFormat.png);
-        File(path)
-          ..createSync(recursive: true)
-          ..writeAsBytesSync(bytes!.buffer.asUint8List());
-      });
-    }
+        );
+        await tester.pump();
+        expect(tester.takeException(), isNull, reason: path);
+        await tester.runAsync(() async {
+          final boundary =
+              key.currentContext!.findRenderObject()! as RenderRepaintBoundary;
+          final image = await boundary.toImage(pixelRatio: ratio);
+          final bytes = await image.toByteData(format: ui.ImageByteFormat.png);
+          File(path)
+            ..createSync(recursive: true)
+            ..writeAsBytesSync(bytes!.buffer.asUint8List());
+        });
+      }
 
-    // The glossary pictures are the same in every book.
-    for (final term in glossary) {
-      final picture = TermPicture.of(term);
-      if (picture == null) continue;
-      await shoot(
-        TermPictureView(picture),
-        picture.c.grids.length > 1 ? 560 : 320,
-        '$out/terms/${term.id}.png',
-      );
-    }
-
-    for (final book in books) {
-      final file = File('$out/cases/$book.txt');
-      if (!file.existsSync()) continue;
-      final mode = Mode.values.byName(book);
-      final places = bookSettings(book);
-      final cases = <Map<String, Object?>>[];
-      // The picture of a person on their card, drawn once per book: the
-      // same person with the same looks is the same picture in every case.
-      final faces = <String, String>{};
-      for (final text in file.readAsStringSync().split('\n====\n')) {
-        final c = parseCase(text);
-        final find = findOf(c, mode);
-        // Who is on a card is shown as the game shows them since
-        // 2026-12-01: their own head with their looks laid over it, the
-        // thing to find as its drawing, a lettered disc for whoever has no
-        // drawing. The same painter as the game's cards (`PieceView`), so
-        // a book never shows a look the case did not give. The letter to
-        // write on the map is added beside the head by tool/make_book.py.
-        final faceOf = <String>[];
-        final lettered = <bool>[];
-        for (var p = 0; p < c.people.length; p++) {
-          final person = c.people[p];
-          final piece = pieceOf(art, person, mode, find, heads: true);
-          final drawn = piece.image != null;
-          final key = <String>[
-            person.name,
-            ...person.traits.toList()..sort(),
-            if (person.isSilent) find.key,
-            // A disc is of the colour of the person's place in the case.
-            if (!drawn) 'disc$p',
-          ].join('_').toLowerCase().replaceAll(' ', '_');
-          if (!faces.containsKey(key)) {
-            faces[key] = '$book/faces/$key.png';
-            await shoot(
-              drawn
-                  // A portrait with no circle, no ring and no edge, its
-                  // tile filling the picture (owner, 2026-12-02, problem
-                  // 37: "just show the portraits as big as the circle
-                  // itself and remove the circle"). The find likewise,
-                  // without its gold ring: on a card its grey card and its
-                  // sentence already say it is silent.
-                  ? SizedBox.square(
-                      dimension: 240,
-                      child: CustomPaint(painter: _Portrait(piece)),
-                    )
-                  // Whoever has no drawing stays a lettered disc: the disc
-                  // is the piece itself, not a frame round a portrait.
-                  : Padding(
-                      padding: const EdgeInsets.all(24),
-                      child: PieceView(
-                        piece: piece,
-                        colour: person.isSilent
-                            ? Colors.black87
-                            : personColor(p),
-                        letter: pieceLetter(person, find),
-                        size: 192,
-                        face: gridFace,
+      for (final book in books) {
+        final file = File('$out/cases/$book.txt');
+        if (!file.existsSync()) continue;
+        final mode = Mode.values.byName(book);
+        // The pictures of the words carry the names of their objects and
+        // areas, and since 2026-12-08 the drawing of the book's own find
+        // (the "Area" picture): one set per language and book.
+        for (final term in glossary) {
+          final picture = TermPicture.of(term);
+          if (picture == null) continue;
+          await shoot(
+            TermPictureView(picture, mode: mode),
+            picture.c.grids.length > 1 ? 560 : 320,
+            '$out/$code/terms/$book/${term.id}.png',
+          );
+        }
+        // The worked example of the rules page (owner, 2026-12-08, the
+        // review of the en-US book): a 3x3 grid of two areas, two people
+        // and the find, solved, drawn as the solutions are.
+        final example = exampleCase(mode);
+        final shown = CaseSession(example);
+        for (var p = 0; p < example.people.length; p++) {
+          shown.pos[p] = example.solution![p];
+        }
+        await shoot(
+          CaseGrid(
+            session: shown,
+            gridIndex: 0,
+            onTapCell: (_) {},
+            mode: mode,
+            onPaper: true,
+            solidTabs: true,
+          ),
+          420,
+          '$out/$code/$book/example.png',
+        );
+        final places = bookSettings(book);
+        final cases = <Map<String, Object?>>[];
+        // The picture of a person on their card, drawn once per book for all
+        // languages: the same person with the same looks is the same picture
+        // in every case, and a head carries no words.
+        final faces = _faces;
+        for (final text in file.readAsStringSync().split('\n====\n')) {
+          final c = parseCase(text);
+          final find = findOf(c, mode);
+          // Who is on a card is shown as the game shows them since
+          // 2026-12-01: their own head with their looks laid over it, the
+          // thing to find as its drawing, a lettered disc for whoever has no
+          // drawing. The same painter as the game's cards (`PieceView`), so
+          // a book never shows a look the case did not give. The letter to
+          // write on the map is added beside the head by tool/make_book.py.
+          final faceOf = <String>[];
+          final lettered = <bool>[];
+          for (var p = 0; p < c.people.length; p++) {
+            final person = c.people[p];
+            final piece = pieceOf(art, person, mode, find, heads: true);
+            final drawn = piece.image != null;
+            final key = <String>[
+              person.name,
+              ...person.traits.toList()..sort(),
+              if (person.isSilent) find.key,
+              // A disc is of the colour of the person's place in the case.
+              if (!drawn) 'disc$p',
+            ].join('_').toLowerCase().replaceAll(' ', '_');
+            if (!faces.containsKey('$book/$key')) {
+              faces['$book/$key'] = '$book/faces/$key.png';
+              await shoot(
+                drawn
+                    // A portrait with no circle, no ring and no edge, its
+                    // tile filling the picture (owner, 2026-12-02, problem
+                    // 37: "just show the portraits as big as the circle
+                    // itself and remove the circle"). The find likewise,
+                    // without its gold ring: on a card its grey card and its
+                    // sentence already say it is silent.
+                    ? SizedBox.square(
+                        dimension: 240,
+                        child: CustomPaint(painter: _Portrait(piece)),
+                      )
+                    // Whoever has no drawing stays a lettered disc: the disc
+                    // is the piece itself, not a frame round a portrait.
+                    : Padding(
+                        padding: const EdgeInsets.all(24),
+                        child: PieceView(
+                          piece: piece,
+                          colour: person.isSilent
+                              ? Colors.black87
+                              : personColor(p),
+                          letter: pieceLetter(person, find),
+                          size: 192,
+                          face: gridFace,
+                        ),
                       ),
-                    ),
-              240,
-              '$out/${faces[key]}',
-            );
+                240,
+                '$out/${faces['$book/$key']}',
+              );
+            }
+            faceOf.add(faces['$book/$key']!);
+            lettered.add(!drawn);
           }
-          faceOf.add(faces[key]!);
-          lettered.add(!drawn);
-        }
-        // The map as the player meets it: nobody placed.
-        final empty = CaseSession(c);
-        final solved = CaseSession(c);
-        for (var p = 0; p < c.people.length; p++) {
-          solved.pos[p] = c.solution![p];
-        }
-        // Nobody is "selected" on paper.
-        final maps = <String>[];
-        final answers = <String>[];
-        for (var g = 0; g < c.grids.length; g++) {
-          final tag = c.grids.length > 1 ? '_$g' : '';
-          await shoot(
-            // Not `onPaper`: with nobody placed the game's own grid is
-            // already what a page needs (no crosses, no ring, no marks),
-            // and it writes each thing in its own face.
-            CaseGrid(
-              session: empty,
-              gridIndex: g,
-              onTapCell: (_) {},
-              mode: mode,
-              // The tabs of the area names solid, not see-through as in
-              // the game: a thin edge of a letter is lost in print (B1's
-              // decision, 2026-12-02).
-              solidTabs: true,
-            ),
-            1100,
-            '$out/$book/maps/${c.id}$tag.png',
+          // The map as the player meets it: nobody placed.
+          final empty = CaseSession(c);
+          final solved = CaseSession(c);
+          for (var p = 0; p < c.people.length; p++) {
+            solved.pos[p] = c.solution![p];
+          }
+          // Nobody is "selected" on paper.
+          final maps = <String>[];
+          final answers = <String>[];
+          for (var g = 0; g < c.grids.length; g++) {
+            final tag = c.grids.length > 1 ? '_$g' : '';
+            await shoot(
+              // Not `onPaper`: with nobody placed the game's own grid is
+              // already what a page needs (no crosses, no ring, no marks),
+              // and it writes each thing in its own face.
+              CaseGrid(
+                session: empty,
+                gridIndex: g,
+                onTapCell: (_) {},
+                mode: mode,
+                // The tabs of the area names solid, not see-through as in
+                // the game: a thin edge of a letter is lost in print (B1's
+                // decision, 2026-12-02).
+                solidTabs: true,
+              ),
+              1100,
+              '$out/$code/$book/maps/${c.id}$tag.png',
+            );
+            await shoot(
+              CaseGrid(
+                session: solved,
+                gridIndex: g,
+                onTapCell: (_) {},
+                mode: mode,
+                onPaper: true,
+                solidTabs: true,
+              ),
+              500,
+              '$out/$code/$book/solved/${c.id}$tag.png',
+            );
+            maps.add('$code/$book/maps/${c.id}$tag.png');
+            answers.add('$code/$book/solved/${c.id}$tag.png');
+          }
+          final setting = places.firstWhere(
+            (SettingDef s) => s.id == c.setting,
           );
-          await shoot(
-            CaseGrid(
-              session: solved,
-              gridIndex: g,
-              onTapCell: (_) {},
-              mode: mode,
-              onPaper: true,
-              solidTabs: true,
+          // `book-<book>-<chapter>-<n>`: a place can have several chapters.
+          final chapter = int.parse(c.id.split('-')[2]);
+          final culprit = c.answerIn(c.solution!);
+          cases.add(<String, Object?>{
+            'id': c.id,
+            'chapter': chapter,
+            // No title: the titles left the books on 2026-12-05 (owner;
+            // APP-UX-025).
+            'setting': setting.id,
+            'tier': tierLabel(tierOfBookCase(c.id, book)),
+            // The level as the contents list it: "very easy".
+            'level': words.bookLevel(tierOfBookCase(c.id, book)),
+            'rows': c.grids.first.rows,
+            'cols': c.grids.first.cols,
+            'find': find.key,
+            // How many the line under the case's head counts: "4 people".
+            // The silent piece is a thing and is not counted, but the kitten
+            // is a cat, and a cat case about it counts it with the cats
+            // (owner, 2026-12-07, problem 132: "there are actually +1 cats,
+            // so instead of 3 cats, should be 4 cats").
+            'counted': c.people.length - (catFind(mode, find) ? 0 : 1),
+            // The same count in words: "4 people", "4 pisici".
+            'cast': words.bookCast(
+              c.people.length - (catFind(mode, find) ? 0 : 1),
+              mode,
             ),
-            500,
-            '$out/$book/solved/${c.id}$tag.png',
-          );
-          maps.add('$book/maps/${c.id}$tag.png');
-          answers.add('$book/solved/${c.id}$tag.png');
+            'maps': maps,
+            'solved': answers,
+            // The case's rules in the case's own story: the cats' climbing
+            // and water lines need the mode (until 2026-12-07 the books asked
+            // for the detective's and had none of them), cut into pieces so
+            // that the links of an area or an object print as plain words.
+            'rules': <Object>[
+              for (final String rule in describeRules(c, mode))
+                spans(plainSpans(rule)),
+            ],
+            // The objects on this grid, for the lines under the case's head.
+            // "On" is what a piece of this case may be on: a cat may sit on
+            // what blocks a person (GEN-073).
+            'kinds': <Map<String, Object?>>[
+              for (var k = 0; k < c.kinds.length; k++)
+                if (c.cells.any((Cell x) => x.kind == k))
+                  <String, Object?>{
+                    'name': c.kinds[k].name,
+                    // As the statements say it: "Christmas tree", not the
+                    // key "fir tree" (printed as the key until 2026-12-07).
+                    'said': words.name(NameKind.object, c.kinds[k].name),
+                    'on': c.canBeOnKind(k),
+                  },
+            ],
+            'general': <Object>[
+              for (final Clue clue in c.clues)
+                if (clue.subject == null) spans(linkedClue(c, clue, mode)),
+            ],
+            // The glossary terms this case uses, its rules included.
+            'terms': <String>{
+              for (final Clue clue in c.clues) ...termsOfClue(clue, c),
+              if (c.noTouch) 'notouch',
+              if (c.liar) 'liar',
+              if (c.grids.length > 1) 'twogrids',
+            }.toList(),
+            'people': <Map<String, Object?>>[
+              for (var p = 0; p < c.people.length; p++)
+                () {
+                  final person = c.people[p];
+                  return <String, Object?>{
+                    'letter': pieceLetter(person, find),
+                    'hasLetter': hasLetter(person, find),
+                    'name': pieceTitle(c, p, mode),
+                    'silent': person.isSilent,
+                    // What follows the name: " (hat, glasses)".
+                    'traitsNote': person.isSilent && !find.named
+                        ? ''
+                        : words.traitsNote(person.traits),
+                    'colour': person.isSilent ? '#222222' : hex(personColor(p)),
+                    'face': faceOf[p],
+                    // The picture is already a disc with the letter on it.
+                    'lettered': lettered[p],
+                    'says': person.isSilent
+                        ? <Object>[spans(plainSpans(describeSilent(c, mode)))]
+                        : <Object>[
+                            for (final Clue clue in c.clues)
+                              if (clue.subject == p)
+                                spans(linkedClue(c, clue, mode)),
+                          ],
+                  };
+                }(),
+            ],
+            'answer': describeSolved(c, c.solution!, mode),
+            // What the reader writes the answer under: "Who found the
+            // ruby?", "Who found the mouse?" (every case is about a thing
+            // since 2026-12-02, GEN-059; found, not taken, since 2026-12-07).
+            // Proposed copy, the books' own, in the wording since 2026-12-08.
+            'ask': words.bookAsk(c, mode),
+            'culprit': culprit < 0 ? '' : c.people[culprit].name,
+            'squares': <String, String>{
+              for (var p = 0; p < c.people.length; p++)
+                // As a reader would say it: "column 2, row 3". The maps of
+                // the book carry numbers on their columns since 2026-12-01.
+                pieceLetter(c.people[p], find): words.square(c, c.solution![p]),
+            },
+          });
         }
-        final setting = places.firstWhere((SettingDef s) => s.id == c.setting);
-        // `book-<book>-<chapter>-<n>`: a place can have several chapters.
-        final chapter = int.parse(c.id.split('-')[2]);
-        final culprit = c.answerIn(c.solution!);
-        cases.add(<String, Object?>{
-          'id': c.id,
-          'chapter': chapter,
-          // No title: the titles left the books on 2026-12-05 (owner;
-          // APP-UX-025).
-          'setting': setting.id,
-          'tier': tierLabel(tierOfBookCase(c.id, book)),
-          'rows': c.grids.first.rows,
-          'cols': c.grids.first.cols,
-          'find': find.key,
-          // How many the line under the case's head counts: "4 people".
-          // The silent piece is a thing and is not counted, but the kitten
-          // is a cat, and a cat case about it counts it with the cats
-          // (owner, 2026-12-07, problem 132: "there are actually +1 cats,
-          // so instead of 3 cats, should be 4 cats").
-          'counted': c.people.length - (catFind(mode, find) ? 0 : 1),
-          'maps': maps,
-          'solved': answers,
-          // The case's rules in the case's own story: the cats' climbing
-          // and water lines need the mode (until 2026-12-07 the books asked
-          // for the detective's and had none of them), cut into pieces so
-          // that the links of an area or an object print as plain words.
-          'rules': <Object>[
-            for (final String rule in describeRules(c, mode))
-              spans(plainSpans(rule)),
+        // A cat case about the kitten counts it with the cats, and only such
+        // a case (owner, 2026-12-07); the cat book has the kitten six times.
+        for (final x in cases) {
+          final people = (x['people']! as List<Object?>).length;
+          final kitten = catFind(mode, findFor(x['id']! as String, null, mode));
+          expect(
+            x['counted'],
+            kitten ? people : people - 1,
+            reason: '${x['id']}',
+          );
+        }
+        if (mode == Mode.cat) {
+          expect(cases.where((x) => x['find'] == 'kitten'), isNotEmpty);
+        }
+        final json = <String, Object?>{
+          'book': book,
+          'language': code,
+          'howToPlay': <String>[
+            for (final step in <BookModeLine>[
+              BookModeLine.step1,
+              BookModeLine.step2,
+              BookModeLine.step3,
+            ])
+              words.bookModeLine(step, mode),
           ],
-          // The objects on this grid, for the lines under the case's head.
-          // "On" is what a piece of this case may be on: a cat may sit on
-          // what blocks a person (GEN-073).
-          'kinds': <Map<String, Object?>>[
-            for (var k = 0; k < c.kinds.length; k++)
-              if (c.cells.any((Cell x) => x.kind == k))
-                <String, Object?>{
-                  'name': c.kinds[k].name,
-                  // As the statements say it: "Christmas tree", not the
-                  // key "fir tree" (printed as the key until 2026-12-07).
-                  'said': words.name(NameKind.object, c.kinds[k].name),
-                  'on': c.canBeOnKind(k),
-                },
-          ],
-          'general': <Object>[
-            for (final Clue clue in c.clues)
-              if (clue.subject == null) spans(linkedClue(c, clue, mode)),
-          ],
-          // The glossary terms this case uses, its rules included.
-          'terms': <String>{
-            for (final Clue clue in c.clues) ...termsOfClue(clue, c),
-            if (c.noTouch) 'notouch',
-            if (c.liar) 'liar',
-            if (c.grids.length > 1) 'twogrids',
-          }.toList(),
-          'people': <Map<String, Object?>>[
-            for (var p = 0; p < c.people.length; p++)
+          'example': '$code/$book/example.png',
+          'words': bookWords(mode, cases, places),
+          'terms': <Map<String, Object?>>[
+            for (final term in glossary)
               () {
-                final person = c.people[p];
+                final picture = TermPicture.of(term);
                 return <String, Object?>{
-                  'letter': pieceLetter(person, find),
-                  'hasLetter': hasLetter(person, find),
-                  'name': pieceTitle(c, p, mode),
-                  'silent': person.isSilent,
-                  'traits': person.isSilent && !find.named
-                      ? <String>[]
-                      : person.traits.toList(),
-                  'colour': person.isSilent ? '#222222' : hex(personColor(p)),
-                  'face': faceOf[p],
-                  // The picture is already a disc with the letter on it.
-                  'lettered': lettered[p],
-                  'says': person.isSilent
-                      ? <Object>[spans(plainSpans(describeSilent(c, mode)))]
-                      : <Object>[
-                          for (final Clue clue in c.clues)
-                            if (clue.subject == p)
-                              spans(linkedClue(c, clue, mode)),
-                        ],
+                  'id': term.id,
+                  'title': term.title,
+                  'text': termText(term, mode),
+                  'picture': picture == null
+                      ? null
+                      : '$code/terms/$book/${term.id}.png',
+                  'wide': (picture?.c.grids.length ?? 1) > 1,
+                  // A picture of the whole board has no statement.
+                  'example': picture == null || picture.whole
+                      ? null
+                      : picture.example(mode),
                 };
               }(),
           ],
-          'answer': describeSolved(c, c.solution!, mode),
-          // What the reader writes the answer under: "Who found the
-          // ruby?", "Who found the mouse?" (every case is about a thing
-          // since 2026-12-02, GEN-059; found, not taken, since 2026-12-07).
-          // Proposed copy, the books' own.
-          'ask': 'Who ${find.did} the ${find.name}?',
-          'culprit': culprit < 0 ? '' : c.people[culprit].name,
-          'squares': <String, String>{
-            for (var p = 0; p < c.people.length; p++)
-              // As a reader would say it: "column 2, row 3". The maps of
-              // the book carry numbers on their columns since 2026-12-01.
-              pieceLetter(c.people[p], find): words.square(c, c.solution![p]),
-          },
-        });
+          'chapters': <Map<String, Object?>>[
+            for (final setting in places)
+              <String, Object?>{
+                'id': setting.id,
+                // As the game's lists say the place (2026-12-08).
+                'name': words.name(NameKind.place, setting.id),
+                // The names as the statements and the grids say them.
+                'areas': <String>[
+                  for (final a in setting.areas)
+                    words.name(NameKind.area, a.name, place: setting.id),
+                ],
+                'objects': <Map<String, Object?>>[
+                  for (final k in setting.kinds)
+                    <String, Object?>{
+                      'name': k.name,
+                      'said': words.name(NameKind.object, k.name),
+                      'on': k.sit,
+                      // How many squares it covers; two numbers for a name
+                      // with two shapes (GEN-046).
+                      'squares': <int>{
+                        for (final Shape s in k.shapes) s.squares,
+                      }.toList(),
+                      // "2 squares", "2 or 3 squares"; empty for one square.
+                      'squaresNote': squaresNote(<int>{
+                        for (final Shape s in k.shapes) s.squares,
+                      }),
+                      'art': art.wide(k.name) != null
+                          ? 'wide/${artName(k.name)}'
+                          : art.object(k.name) != null
+                          ? 'objects/${artName(k.name)}'
+                          : null,
+                      // The other drawings a grid may show of a one-square
+                      // object (APP-UX-013), beside the first, so that two
+                      // rocks drawn apart are read as one "rock" (owner,
+                      // 2026-12-08, the review of the en-US book).
+                      'more': art.wide(k.name) != null
+                          ? <String>[]
+                          : <String>{
+                                  for (var v = 1; v <= 2; v++)
+                                    if (art.object(k.name, v) != null)
+                                      art.objectName(k.name, v),
+                                }
+                                .where(
+                                  (String n) => n != art.objectName(k.name),
+                                )
+                                .toList(),
+                    },
+                ],
+              },
+          ],
+          'cases': cases,
+        };
+        File('$out/$code/$book/book.json')
+          ..createSync(recursive: true)
+          ..writeAsStringSync(const JsonEncoder.withIndent(' ').convert(json));
       }
-      // A cat case about the kitten counts it with the cats, and only such
-      // a case (owner, 2026-12-07); the cat book has the kitten six times.
-      for (final x in cases) {
-        final people = (x['people']! as List<Object?>).length;
-        final kitten = catFind(mode, findFor(x['id']! as String, null, mode));
-        expect(
-          x['counted'],
-          kitten ? people : people - 1,
-          reason: '${x['id']}',
-        );
-      }
-      if (mode == Mode.cat) {
-        expect(cases.where((x) => x['find'] == 'kitten'), isNotEmpty);
-      }
-      final json = <String, Object?>{
-        'book': book,
-        'howToPlay': howToPlay(mode),
-        'ask': switch (mode) {
-          // "The thief is" until 2026-12-07 (owner, problems 109 and 110).
-          Mode.detective || Mode.christmas => 'It was found by',
-          Mode.cat => 'The mouse was found by',
-        },
-        'terms': <Map<String, Object?>>[
-          for (final term in glossary)
-            () {
-              final picture = TermPicture.of(term);
-              return <String, Object?>{
-                'id': term.id,
-                'title': term.title,
-                'text': termText(term, mode),
-                'picture': picture == null ? null : 'terms/${term.id}.png',
-                'wide': (picture?.c.grids.length ?? 1) > 1,
-                'example': picture?.example(mode),
-              };
-            }(),
-        ],
-        'chapters': <Map<String, Object?>>[
-          for (final setting in places)
-            <String, Object?>{
-              'id': setting.id,
-              'name': setting.name,
-              // The names as the statements and the grids say them.
-              'areas': <String>[
-                for (final a in setting.areas)
-                  words.name(NameKind.area, a.name, place: setting.id),
-              ],
-              'objects': <Map<String, Object?>>[
-                for (final k in setting.kinds)
-                  <String, Object?>{
-                    'name': k.name,
-                    'said': words.name(NameKind.object, k.name),
-                    'on': k.sit,
-                    // How many squares it covers; two numbers for a name
-                    // with two shapes (GEN-046).
-                    'squares': <int>{for (final Shape s in k.shapes) s.squares}
-                        .toList(),
-                    'art': art.wide(k.name) != null
-                        ? 'wide/${artName(k.name)}'
-                        : art.object(k.name) != null
-                        ? 'objects/${artName(k.name)}'
-                        : null,
-                  },
-              ],
-            },
-        ],
-        'cases': cases,
-      };
-      File('$out/$book/book.json')
-        ..createSync(recursive: true)
-        ..writeAsStringSync(const JsonEncoder.withIndent(' ').convert(json));
-    }
-  }, timeout: const Timeout(Duration(minutes: 30)));
+    }, timeout: const Timeout(Duration(minutes: 30)));
+  }
+}
+
+/// The case of the worked example on the rules page (owner, 2026-12-08):
+/// a 3x3 grid, the Kitchen on top and the Hall under it; the first person
+/// on row 1, column 2, the second on row 3, column 1, and the find on row
+/// 2, column 3, in the Hall with the second. The two are Anna and Ben, or
+/// Juniper and Tinsel at Christmas, as `BookModeLine.example` says. It is
+/// no case of a book: it shows the last step only.
+CaseDef exampleCase(Mode mode) {
+  final christmas = mode == Mode.christmas;
+  final (String a, String b, String v) = christmas
+      ? ('J', 'T', '?')
+      : ('A', 'B', 'V');
+  return parseCase(
+    <String>[
+      'case book-example',
+      'title The Worked Example',
+      'setting home',
+      if (christmas) 'lost star',
+      'area K Kitchen',
+      'area H Hall',
+      'grid Home 3 3',
+      'K.. K.. K..',
+      'H.. H.. H..',
+      'H.. H.. H..',
+      if (christmas) ...<String>[
+        'person J Juniper f',
+        'person T Tinsel m',
+        'silent ? Star m',
+      ] else ...<String>[
+        'person A Anna f',
+        'person B Ben m',
+        'silent V Vera f',
+      ],
+      'solution $a=1:1:2 $b=1:3:1 $v=1:2:3',
+    ].join('\n'),
+  );
+}
+
+/// The books' own words in the language in use (APP-L10N-004), for
+/// tool/make_book.py: every fixed line, the lines of [mode]'s story, and the
+/// lines with a number, said for every number the book can need. A page
+/// number is the mark `{page}`, which the page puts a page field in place
+/// of.
+Map<String, Object?> bookWords(
+  Mode mode,
+  List<Map<String, Object?>> cases,
+  List<SettingDef> places,
+) {
+  final sides = <int>{for (final c in cases) c['rows']! as int}.toList()
+    ..sort();
+  String size(int n) => '$n\u00d7$n';
+  final from = size(sides.first);
+  final to = size(sides.last);
+  final distinct = <String>{for (final p in places) p.id}.length;
+  return <String, Object?>{
+    'title': words.appTitle,
+    'mode': words.modeLabel(mode),
+    'volume': words.bookVolume(1),
+    'language': words.bookLanguage(),
+    'lines': <String, String>{
+      for (final line in BookLine.values) line.name: words.bookLine(line),
+      for (final line in BookModeLine.values)
+        line.name: words.bookModeLine(line, mode),
+    },
+    'caseHeads': <String>[
+      for (var n = 1; n <= cases.length; n++) words.bookCase(n),
+    ],
+    'chapterHeads': <String>[
+      for (var n = 1; n <= places.length; n++) words.bookChapter(n),
+    ],
+    'page': words.bookPage('{page}'),
+    'pageAfter': words.bookPageAfter('{page}'),
+    'titleCounts': words.bookTitleCounts(cases.length, distinct, from, to),
+    'promoCover': words.bookPromoCover(cases.length, distinct),
+    'promoCases': words.bookPromoCases(cases.length, places.length),
+    'fromTo': words.bookFromTo(from, to),
+    // The pages of a book are counted only once Word has laid it out.
+    'promoPages': <String, String>{
+      for (var n = 1; n <= 400; n++) '$n': words.bookPromoPages(n),
+    },
+  };
+}
+
+/// Under an object of a chapter's page: "2 squares", "2 or 3 squares"; an
+/// empty line for an object of one square.
+String squaresNote(Set<int> squares) {
+  final sorted = squares.toList()..sort();
+  if (sorted.last == 1) return '';
+  return sorted.length == 1
+      ? words.bookSquares(sorted.first)
+      : words.bookSquares(sorted.first, sorted.last);
 }
 
 /// The pieces of a sentence for the page: text, bold, and the glossary

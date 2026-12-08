@@ -131,25 +131,26 @@ void main() {
     expect(found, isEmpty, reason: found.take(20).join('\n'));
   });
 
-  test(
-    'GEN-060 the words of the printed books (BOOKS in tool/make_book.py)',
-    () {
-      final source = File('tool/make_book.py').readAsStringSync();
-      final start = source.indexOf('\nBOOKS = {');
-      expect(start, greaterThanOrEqualTo(0));
-      final end = source.indexOf('\n}', start + 1);
-      final books = source.substring(start, end);
-      // The words are in single quotes, a long one in two pieces on two
-      // lines: each piece is read.
-      final strings = RegExp(r"'([^'\\]*(?:\\.[^'\\]*)*)'")
-          .allMatches(books)
-          .map((Match m) => m.group(1)!);
-      expect(strings, isNotEmpty);
-      final found = <String>[
-        for (final s in strings)
-          if (crimeIn(s).isNotEmpty) '${crimeIn(s).join(', ')}: $s',
-      ];
-      expect(found, isEmpty, reason: found.join('\n'));
-    },
-  );
+  test('GEN-060 the words of the printed books: their own lines in the '
+      'wording (since 2026-12-08), and no sentence left in the book maker', () {
+    final found = <String>[];
+    for (final language in englishes) {
+      final w = wordingOf(language);
+      for (final s in bookSayings()) {
+        scan(found, '${language.name} ${s.kind} ${s.form}', s.say(w));
+      }
+    }
+    expect(found, isEmpty, reason: found.join('\n'));
+    // The book maker prints no word of its own (APP-L10N-004): its BOOKS
+    // holds colours only.
+    final source = File('tool/make_book.py').readAsStringSync();
+    final start = source.indexOf('\nBOOKS = {');
+    expect(start, greaterThanOrEqualTo(0));
+    final books = source.substring(start, source.indexOf('\n}', start + 1));
+    final strings = RegExp("'([^']*)'")
+        .allMatches(books)
+        .map((Match m) => m.group(1)!)
+        .where((String s) => s.contains(' '));
+    expect(strings, isEmpty);
+  });
 }

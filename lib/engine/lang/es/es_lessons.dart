@@ -24,8 +24,9 @@ const Map<String, String> esLessons = <String, String>{
       'Todos los que estaban aquí tienen una tarjeta. Lo que dice cada tarjeta es verdad y te cuenta dónde estaba {one:ese}.',
   'Your goal':
       'Tu objetivo',
-  "Find everyone's square. Exactly one of them shared an [[area|area]] with {V}: that is {culprit}.":
-      'Encuentra la casilla de cada uno. Exactamente uno de ellos compartía [[area|zona]] con {V}: es {culprit}.',
+  // Owner, 2026-12-08 (the German and Italian walkthrough): the English line changed.
+  "Find everyone's square. Exactly one of them was alone in an [[area|area]] with {V}: that is {culprit}.":
+      'Encuentra la casilla de cada uno. Exactamente uno de ellos estaba a solas con {V} en una [[area|zona]]: es {culprit}.',
   '{A} was on a chair':
       '{A}, sobre una silla',
   '**On** an object means being on the square that holds it. This scene has one chair, in the Kitchen.':
@@ -34,8 +35,9 @@ const Map<String, String> esLessons = <String, String>{
       'Coloca a {A}',
   "{A}'s card has the thick border: the next square you tap is {A}'s. Tap the chair.":
       'La tarjeta de {A} tiene el marco grueso: la próxima casilla que toques será para {A}. Toca la silla.',
-  'One in each row and column':
-      'Uno en cada fila y columna',
+  // Owner, 2026-12-08 (the German and Italian walkthrough): the English line changed.
+  'At most one per row and column':
+      'Como máximo uno por fila y columna',
   "No two share a row or a column. Nobody else can be in {A}'s row or column, so the game crosses those squares out.":
       'Nunca hay dos en la misma fila ni en la misma columna. Nadie más puede estar en la fila ni en la columna de {A}, así que el juego tacha esas casillas.',
   'Squares have names':
@@ -391,8 +393,10 @@ const Map<String, String> esLessons = <String, String>{
       'Toca la casilla de la Terraza.',
   'More in one area':
       'Más en una zona',
-  'Counting {V}, **more** were in the Garden than in the Lobby. Nobody is left for the Lobby, so someone was in the Garden. {TheV} is with {D}, so it is {A}.':
-      'Contando {V}, había **más** en el Jardín que en el Vestíbulo. No queda nadie para el Vestíbulo, así que alguien estaba en el Jardín. {TheV} está con {D}, así que es {A}.',
+  // The statement's two sentences (owner, 2026-12-08, the en-US book
+  // review).
+  'Count the {ones} and {V}. The total in the Garden was **greater** than the total in the Lobby. Nobody is left for the Lobby, so someone was in the Garden. {TheV} is with {D}, so it is {A}.':
+      'Cuenta a {ones:los} y {V}. El total en el Jardín era **mayor** que el total en el Vestíbulo. No queda nadie para el Vestíbulo, así que alguien estaba en el Jardín. {TheV} está con {D}, así que es {A}.',
   'In the Garden, columns 1, 3 and 4 are taken.':
       'En el Jardín, las columnas 1, 3 y 4 están ocupadas.',
   'Row 4 and column 5 are left.':
@@ -446,8 +450,8 @@ const Map<String, String> esLessons = <String, String>{
       'Dos tableros y posiciones iguales',
   'Two grids':
       'Dos tableros',
-  'This case has [[twogrids|two grids]]. The rule of one {one} per row and column holds **inside each grid**. A row Downstairs has nothing to do with a row Upstairs.':
-      'Este caso tiene [[twogrids|dos tableros]]. La regla de {one:un} por fila y por columna vale **dentro de cada tablero**. Una fila de la Planta baja no tiene nada que ver con una fila de la Planta alta.',
+  'This case has [[twogrids|two grids]]. The rule of at most one {one} per row and column holds **inside each grid**. A row Downstairs has nothing to do with a row Upstairs.':
+      'Este caso tiene [[twogrids|dos tableros]]. La regla de como máximo {one:un} por fila y por columna vale **dentro de cada tablero**. Una fila de la Planta baja no tiene nada que ver con una fila de la Planta alta.',
   'Its own numbers':
       'Sus propios números',
   'Each [[grid|grid]] has its own rows and columns, numbered from 1, so a statement says which grid it means. Anyone can be on either grid.':
@@ -524,8 +528,10 @@ const Map<String, String> esLessons = <String, String>{
       'Sin casillas contiguas, ni siquiera en diagonal',
   'A rule for this case':
       'Una regla para este caso',
-  'A case can have a rule of its own, shown above the statements. Here no two {ones} were next to each other, **not even diagonally**.':
-      'Un caso puede tener una regla propia, que aparece encima de las declaraciones. Aquí no había dos {ones} en casillas contiguas, **ni siquiera en diagonal**.',
+  // The find said too, as the rule line says it (owner, 2026-12-08, the
+  // en-US book review).
+  'A case can have a rule of its own, shown above the statements. Here no two {ones} were next to each other, **not even diagonally**, and {V} was next to nobody.':
+      'Un caso puede tener una regla propia, que aparece encima de las declaraciones. Aquí no había dos {ones} en casillas contiguas, **ni siquiera en diagonal**, y {V} no estaba en una casilla contigua a la de nadie.',
   '{D} and {A}':
       '{D} y {A}',
   '{D} was exactly 1 column to the right of {A}. So {A} is in a corner of column 1, not of column 5, and {D} is in column 2. The Station has one square there.':
@@ -545,12 +551,13 @@ const Map<String, String> esLessons = <String, String>{
   'Row 5 and column 4 are left, and that square touches nobody.':
       'Quedan la fila 5 y la columna 4, y esa casilla no es contigua a la de nadie.',
   // ---- lesson-13 ----
-  'One Liar':
-      'Una mentira',
+  // Owner, 2026-12-08 (the German and Italian walkthrough): the English line changed.
+  'One False Statement':
+      'Una declaración falsa',
   'A case with its own rule: one statement is false':
       'Un caso con su propia regla: una declaración es falsa',
-  'One liar':
-      'Una mentira',
+  'One false statement':
+      'Una declaración falsa',
   'The rule of this case: exactly **one** statement is false. All the others are true.':
       'La regla de este caso: exactamente **una** declaración es falsa. Todas las demás son verdaderas.',
   'Two that cannot both be true':

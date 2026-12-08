@@ -8,225 +8,225 @@ import '../../story.dart';
 import '../base.dart';
 import 'fr_names.dart';
 
-const Map<String, (String title, String text)> frGlossary =
-    <String, (String, String)>{
-      // Agent draft of the owner's copy of 2026-12-02; no French speaker
-      // has read it (TODO 142).
-      'area': (
-        'Zone',
-        // « grille », never « carte » (owner: "grid", never "map"; ChatGPT
-        // review, 2026-12-07).
-        // The last sentence dropped, as the English (owner, 2026-12-08).
-        'Une pièce ou un espace de la grille, entouré de murs épais, avec son '
-            'nom sur une étiquette.',
-      ),
-      'grid': (
-        'Grille',
-        'Tout le plateau de cases. Deux {ones} ne sont jamais dans la même '
-            'ligne ni dans la même colonne. Certaines enquêtes ont deux '
-            'grilles, chacune avec ses propres lignes et colonnes.',
-      ),
-      // Not the calque "Une case se nomme par les deux" (ChatGPT + Gemini
-      // (second opinion), 2026-12-06).
-      'rowcol': (
-        'Ligne et colonne',
-        'Les colonnes et les lignes portent des **numéros**, écrits autour de '
-            'la grille. Les colonnes sont numérotées de gauche à droite, et '
-            'les lignes de haut en bas. On repère une case avec les deux '
-            "numéros : **colonne 3, ligne 2**. Il n'y a jamais deux {ones} "
-            'dans la même ligne ni dans la même colonne.',
-      ),
-      'in': (
-        'Dans',
-        "**Dans** une zone veut dire sur n'importe quelle case de cette zone. "
-            "Les murs épais montrent où une zone s'arrête, et son nom est "
-            'écrit sur son mur. Selon le lieu, on dit aussi **sur** la Place '
-            'ou **au** Café : le sens est le même.',
-      ),
-      // "On peut être sur": a rug does not "porter quelqu'un" (ChatGPT +
-      // Gemini review, 2026-12-06).
-      'on': (
-        'Sur',
-        '**Sur** un objet veut dire sur sa case. On peut être sur certains '
-            "objets : une chaise, un lit, un tapis. D'autres, comme une "
-            'table, remplissent leur case et personne ne peut y être.',
-      ),
-      'beside': (
-        'À côté',
-        "**À côté** d'un objet veut dire sur la case juste au-dessus, en "
-            "dessous, à gauche ou à droite de l'objet, dans la même zone. Une "
-            "case en diagonale ne compte pas. Une case de l'autre côté d'un "
-            "mur ne compte pas non plus. Quelqu'un qui est **sur** un objet "
-            'long est dessus, pas à côté.',
-      ),
-      'sides': (
-        'Sur exactement N côtés',
-        'Comptez les cases juste au-dessus, en dessous, à gauche et à droite, '
-            "dans la même zone, qui contiennent l'objet. **Exactement 2 "
-            'côtés** veut dire deux de ces cases : ni plus, ni moins.',
-      ),
-      'front': (
-        'Devant',
-        // « devant la porte ou la fenêtre »: « devant elle » could be the
-        // square (ChatGPT review, 2026-12-07).
-        "Une porte ou une fenêtre se trouve sur un côté d'une case. Sur cette "
-            'case, on est **devant** la porte ou la fenêtre. Une porte entre deux '
-            'zones a une case devant elle de chaque côté.',
-      ),
-      'edge': (
-        'Bord',
-        'Le **bord**, ce sont toutes les cases qui ont un côté sur le contour '
-            'de la grille.',
-      ),
-      // A corner is a square that touches the outline, or a wall, on two
-      // sides; not one "with the outline above it" (ChatGPT + Gemini (second
-      // opinion), 2026-12-06: Gemini's wording of ChatGPT's point).
-      'corner': (
-        'Coin de la grille',
-        'Un **coin** de la grille est une case qui touche le contour par deux '
-            'côtés : en haut ou en bas, et à gauche ou à droite. Une grille à '
-            'laquelle il manque un morceau a plus de quatre coins.',
-      ),
-      'areacorner': (
-        "Coin d'une zone",
-        "Un **coin** d'une zone est une case qui touche un mur en haut ou en "
-            'bas, et un autre mur à gauche ou à droite. Le contour de la '
-            'grille compte comme un mur.',
-      ),
-      // 21 letters for a title of about 22 (ChatGPT + Gemini review,
-      // 2026-12-06; "Dans la ligne, dans la colonne", 30, until then).
-      'line': (
-        'Dans la ligne/colonne',
-        'Un objet **dans la ligne** est sur une autre case de la même ligne. '
-            "Les murs et la distance ne comptent pas. C'est pareil pour une "
-            'colonne.',
-      ),
-      'see': (
-        'Voir',
-        'Regardez tout droit vers le haut, le bas, la gauche et la droite. On '
-            '**voit** le premier objet dans chaque direction. Tout objet cache '
-            "ce qui est derrière lui. Un mur arrête le regard, sauf s'il a une "
-            'porte ou une fenêtre juste à cet endroit.',
-      ),
-      'above': (
-        'Au-dessus, en dessous',
-        "**Dans une ligne au-dessus** veut dire n'importe quelle ligne plus "
-            "haut dans la grille, dans n'importe quelle colonne. Pas forcément "
-            "la ligne voisine. **En dessous**, c'est pareil.",
-      ),
-      'left': (
-        'À gauche, à droite',
-        "**Dans une colonne à gauche** veut dire n'importe quelle colonne plus "
-            "à gauche, dans n'importe quelle ligne. Pas forcément la colonne "
-            "voisine. **À droite**, c'est pareil.",
-      ),
-      'both': (
-        'Au-dessus et à droite',
-        'Les deux à la fois : une ligne plus haut **et** une colonne plus à '
-            "droite. À n'importe quelle distance dans chaque sens, pas "
-            'seulement en diagonale. Les trois autres paires fonctionnent de '
-            'la même façon.',
-      ),
-      'exactly': (
+const Map<String, (String title, String text)>
+frGlossary = <String, (String, String)>{
+  // Agent draft of the owner's copy of 2026-12-02; no French speaker
+  // has read it (TODO 142).
+  'area': (
+    'Zone',
+    // « grille », never « carte » (owner: "grid", never "map"; ChatGPT
+    // review, 2026-12-07).
+    // The last sentence dropped, as the English (owner, 2026-12-08).
+    'Une pièce ou un espace de la grille, entouré de murs épais, avec son '
+        'nom sur une étiquette.',
+  ),
+  'grid': (
+    'Grille',
+    'Tout le plateau de cases. Deux {ones} ne sont jamais dans la même '
+        'ligne ni dans la même colonne. Certaines enquêtes ont deux '
+        'grilles, chacune avec ses propres lignes et colonnes.',
+  ),
+  // Not the calque "Une case se nomme par les deux" (ChatGPT + Gemini
+  // (second opinion), 2026-12-06).
+  'rowcol': (
+    'Ligne et colonne',
+    'Les colonnes et les lignes portent des **numéros**, écrits autour de '
+        'la grille. Les colonnes sont numérotées de gauche à droite, et '
+        'les lignes de haut en bas. On repère une case avec les deux '
+        "numéros : **colonne 3, ligne 2**. Il n'y a jamais deux {ones} "
+        'dans la même ligne ni dans la même colonne.',
+  ),
+  'in': (
+    'Dans',
+    "**Dans** une zone veut dire sur n'importe quelle case de cette zone. "
+        "Les murs épais montrent où une zone s'arrête, et son nom est "
+        'écrit sur son mur. Selon le lieu, on dit aussi **sur** la Place '
+        'ou **au** Café : le sens est le même.',
+  ),
+  // "On peut être sur": a rug does not "porter quelqu'un" (ChatGPT +
+  // Gemini review, 2026-12-06).
+  'on': (
+    'Sur',
+    '**Sur** un objet veut dire sur sa case. On peut être sur certains '
+        "objets : une chaise, un lit, un tapis. D'autres, comme une "
+        'table, remplissent leur case et personne ne peut y être.',
+  ),
+  'beside': (
+    'À côté',
+    "**À côté** d'un objet veut dire sur la case juste au-dessus, en "
+        "dessous, à gauche ou à droite de l'objet, dans la même zone. Une "
+        "case en diagonale ne compte pas. Une case de l'autre côté d'un "
+        "mur ne compte pas non plus. Quelqu'un qui est **sur** un objet "
+        'long est dessus, pas à côté.',
+  ),
+  'sides': (
+    'Sur exactement N côtés',
+    'Comptez les cases juste au-dessus, en dessous, à gauche et à droite, '
+        "dans la même zone, qui contiennent l'objet. **Exactement 2 "
+        'côtés** veut dire deux de ces cases : ni plus, ni moins.',
+  ),
+  'front': (
+    'Devant',
+    // « devant la porte ou la fenêtre »: « devant elle » could be the
+    // square (ChatGPT review, 2026-12-07).
+    "Une porte ou une fenêtre se trouve sur un côté d'une case. Sur cette "
+        'case, on est **devant** la porte ou la fenêtre. Une porte entre deux '
+        'zones a une case devant elle de chaque côté.',
+  ),
+  'edge': (
+    'Bord',
+    'Le **bord**, ce sont toutes les cases qui ont un côté sur le contour '
+        'de la grille.',
+  ),
+  // A corner is a square that touches the outline, or a wall, on two
+  // sides; not one "with the outline above it" (ChatGPT + Gemini (second
+  // opinion), 2026-12-06: Gemini's wording of ChatGPT's point).
+  'corner': (
+    'Coin de la grille',
+    'Un **coin** de la grille est une case qui touche le contour par deux '
+        'côtés : en haut ou en bas, et à gauche ou à droite. Une grille à '
+        'laquelle il manque un morceau a plus de quatre coins.',
+  ),
+  'areacorner': (
+    "Coin d'une zone",
+    "Un **coin** d'une zone est une case qui touche un mur en haut ou en "
+        'bas, et un autre mur à gauche ou à droite. Le contour de la '
+        'grille compte comme un mur.',
+  ),
+  // 21 letters for a title of about 22 (ChatGPT + Gemini review,
+  // 2026-12-06; "Dans la ligne, dans la colonne", 30, until then).
+  'line': (
+    'Dans la ligne/colonne',
+    'Un objet **dans la ligne** est sur une autre case de la même ligne. '
+        "Les murs et la distance ne comptent pas. C'est pareil pour une "
+        'colonne.',
+  ),
+  'see': (
+    'Voir',
+    'Regardez tout droit vers le haut, le bas, la gauche et la droite. On '
+        '**voit** le premier objet dans chaque direction. Tout objet cache '
+        "ce qui est derrière lui. Un mur arrête le regard, sauf s'il a une "
+        'porte ou une fenêtre juste à cet endroit.',
+  ),
+  'above': (
+    'Au-dessus, en dessous',
+    "**Dans une ligne au-dessus** veut dire n'importe quelle ligne plus "
+        "haut dans la grille, dans n'importe quelle colonne. Pas forcément "
+        "la ligne voisine. **En dessous**, c'est pareil.",
+  ),
+  'left': (
+    'À gauche, à droite',
+    "**Dans une colonne à gauche** veut dire n'importe quelle colonne plus "
+        "à gauche, dans n'importe quelle ligne. Pas forcément la colonne "
+        "voisine. **À droite**, c'est pareil.",
+  ),
+  'both': (
+    'Au-dessus et à droite',
+    'Les deux à la fois : une ligne plus haut **et** une colonne plus à '
+        "droite. À n'importe quelle distance dans chaque sens, pas "
+        'seulement en diagonale. Les trois autres paires fonctionnent de '
+        'la même façon.',
+  ),
+  'exactly': (
+    // owner, 2026-12-06 (review walkthrough): the English changed.
+    'Distance exacte',
+    // Concrete for a child (ChatGPT + Gemini (second opinion),
+    // 2026-12-06; "fixe la distance en lignes et laisse la colonne
+    // libre" until then).
+    "**Exactement 2 lignes au-dessus** veut dire qu'on monte de deux "
+        "lignes. La colonne peut être n'importe laquelle. Si la distance "
+        "est donnée en colonnes, c'est la ligne qui peut être n'importe "
+        'laquelle.',
+  ),
+  'diagonal': (
+    'Diagonale',
+    "Sur la même **diagonale** : autant de lignes d'écart que de colonnes "
+        "d'écart.",
+  ),
+  'steps': (
+    'Pas',
+    // owner, 2026-12-06 (review walkthrough): the English changed.
+    "Les **pas**, c'est le nombre de lignes vers le haut ou vers le bas "
+        'plus le nombre de colonnes vers la gauche ou vers la droite '
+        "pour aller d'une case à l'autre. Deux lignes plus bas et une "
+        'colonne plus loin, cela fait 3 pas.',
+  ),
+  'samearea': (
+    'Même zone',
+    "Une **zone**, c'est tout ce qui est entre les mêmes murs épais ; son "
+        'nom est écrit dessus. Dans la **même zone** veut dire entre les '
+        "mêmes murs, même très loin l'un de l'autre.",
+  ),
+  'alone': (
+    'Seul',
+    "**Seul** veut dire que personne d'autre n'est dans la zone, même pas "
+        '{V}.',
+  ),
+  'alonewith': (
+    'Seul avec',
+    "**Seul avec** quelqu'un veut dire que la zone contient celui qui "
+        "parle et ceux qu'il nomme, et personne d'autre.",
+  ),
+  'others': (
+    // ChatGPT + Gemini review, 2026-12-06 (23 letters until then).
+    'Autres dans la zone',
+    // DRAFT 2026-12-02 (TODO 142): {V} counts only when everyone is
+    // counted, never by "il" or "elle" or by a look (GEN-059).
+    'Comptez tous les autres dans la zone de celui qui parle, {V} aussi, '
+        'mais seulement quand la déclaration compte tout le monde : '
+        'jamais quand elle compte par « il » ou « elle », ou par ce '
+        "qu'on porte. **Exactement 1 autre** veut dire un seul : ni deux, "
+        'ni zéro.',
+  ),
+  'only': (
+    'Le seul',
+    "Vrai pour celui qui parle et pour **personne d'autre** : {V} compte "
+        'aussi.',
+  ),
+  // Not "la même des deux grilles" (ChatGPT + Gemini (second opinion),
+  // 2026-12-06).
+  'twogrids': (
+    'Deux grilles',
+    'Certaines enquêtes ont deux grilles. Chacune a ses propres lignes et '
+        "colonnes : dans une grille, il n'y a jamais deux {ones} dans la "
+        'même ligne, ni dans la même colonne. Sur la **même grille** veut '
+        'dire que les deux sont sur la même grille, pas chacun sur une '
+        'grille différente.',
+  ),
+  'position': (
+    'Même position',
+    'La **même position** sur une autre grille : le même numéro de colonne '
+        "et le même numéro de ligne, sur l'autre grille.",
+  ),
+  'except': (
+    'Tous sauf',
+    'Vrai pour tous les autres, y compris {V}, et **pas** pour celui qui '
+        "parle. « Personne sauf » dit l'inverse : vrai pour celui qui "
+        'parle, et pour aucun autre.',
+  ),
+  // The title in 22 letters, and "ne dit", the everyday verb (ChatGPT +
+  // Gemini review, 2026-12-06; "Déclarations sur tout le monde", 30, and
+  // "ne prononce" until then).
+  'general': (
+    'Déclarations générales',
+    'Une déclaration que personne ne dit parle de tout le monde et '
         // owner, 2026-12-06 (review walkthrough): the English changed.
-        'Distance exacte',
-        // Concrete for a child (ChatGPT + Gemini (second opinion),
-        // 2026-12-06; "fixe la distance en lignes et laisse la colonne
-        // libre" until then).
-        "**Exactement 2 lignes au-dessus** veut dire qu'on monte de deux "
-            "lignes. La colonne peut être n'importe laquelle. Si la distance "
-            "est donnée en colonnes, c'est la ligne qui peut être n'importe "
-            'laquelle.',
-      ),
-      'diagonal': (
-        'Diagonale',
-        "Sur la même **diagonale** : autant de lignes d'écart que de colonnes "
-            "d'écart.",
-      ),
-      'steps': (
-        'Pas',
-        // owner, 2026-12-06 (review walkthrough): the English changed.
-        "Les **pas**, c'est le nombre de lignes vers le haut ou vers le bas "
-            'plus le nombre de colonnes vers la gauche ou vers la droite '
-            "pour aller d'une case à l'autre. Deux lignes plus bas et une "
-            'colonne plus loin, cela fait 3 pas.',
-      ),
-      'samearea': (
-        'Même zone',
-        "Une **zone**, c'est tout ce qui est entre les mêmes murs épais ; son "
-            'nom est écrit dessus. Dans la **même zone** veut dire entre les '
-            "mêmes murs, même très loin l'un de l'autre.",
-      ),
-      'alone': (
-        'Seul',
-        "**Seul** veut dire que personne d'autre n'est dans la zone, même pas "
-            '{V}.',
-      ),
-      'alonewith': (
-        'Seul avec',
-        "**Seul avec** quelqu'un veut dire que la zone contient celui qui "
-            "parle et ceux qu'il nomme, et personne d'autre.",
-      ),
-      'others': (
-        // ChatGPT + Gemini review, 2026-12-06 (23 letters until then).
-        'Autres dans la zone',
-        // DRAFT 2026-12-02 (TODO 142): {V} counts only when everyone is
-        // counted, never by "il" or "elle" or by a look (GEN-059).
-        'Comptez tous les autres dans la zone de celui qui parle, {V} aussi, '
-            'mais seulement quand la déclaration compte tout le monde : '
-            'jamais quand elle compte par « il » ou « elle », ou par ce '
-            "qu'on porte. **Exactement 1 autre** veut dire un seul : ni deux, "
-            'ni zéro.',
-      ),
-      'only': (
-        'Le seul',
-        "Vrai pour celui qui parle et pour **personne d'autre** : {V} compte "
-            'aussi.',
-      ),
-      // Not "la même des deux grilles" (ChatGPT + Gemini (second opinion),
-      // 2026-12-06).
-      'twogrids': (
-        'Deux grilles',
-        'Certaines enquêtes ont deux grilles. Chacune a ses propres lignes et '
-            "colonnes : dans une grille, il n'y a jamais deux {ones} dans la "
-            'même ligne, ni dans la même colonne. Sur la **même grille** veut '
-            'dire que les deux sont sur la même grille, pas chacun sur une '
-            'grille différente.',
-      ),
-      'position': (
-        'Même position',
-        'La **même position** sur une autre grille : le même numéro de colonne '
-            "et le même numéro de ligne, sur l'autre grille.",
-      ),
-      'except': (
-        'Tous sauf',
-        'Vrai pour tous les autres, y compris {V}, et **pas** pour celui qui '
-            "parle. « Personne sauf » dit l'inverse : vrai pour celui qui "
-            'parle, et pour aucun autre.',
-      ),
-      // The title in 22 letters, and "ne dit", the everyday verb (ChatGPT +
-      // Gemini review, 2026-12-06; "Déclarations sur tout le monde", 30, and
-      // "ne prononce" until then).
-      'general': (
-        'Déclarations générales',
-        'Une déclaration que personne ne dit parle de tout le monde et '
-            // owner, 2026-12-06 (review walkthrough): the English changed.
-            'elle est toujours vraie. Quand elle compte tout le monde, {V} '
-            'compte aussi.',
-      ),
-      'notouch': (
-        'Pas de cases voisines',
-        "Une règle de certaines enquêtes : {nobody} n'est sur une case "
-            "voisine de celle d'un autre, **même pas en diagonale**.",
-      ),
-      'liar': (
-        'Un menteur',
-        'Une règle de certaines enquêtes : exactement **une** déclaration est '
-            'fausse et toutes les autres sont vraies. Les déclarations que '
-            // "ne dit", as the card above (Gemini review + agent, 2026-12-06).
-            'personne ne dit sont toujours vraies.',
-      ),
-    };
+        'elle est toujours vraie. Quand elle compte tout le monde, {V} '
+        'compte aussi.',
+  ),
+  'notouch': (
+    'Pas de cases voisines',
+    "Une règle de certaines enquêtes : {nobody} n'est sur une case "
+        "voisine de celle d'un autre, **même pas en diagonale**.",
+  ),
+  'liar': (
+    'Une déclaration fausse', // owner, 2026-12-08: a statement, not a person
+    'Une règle de certaines enquêtes : exactement **une** déclaration est '
+        'fausse et toutes les autres sont vraies. Les déclarations que '
+        // "ne dit", as the card above (Gemini review + agent, 2026-12-06).
+        'personne ne dit sont toujours vraies.',
+  ),
+};
 
 /// "On" told of the cats (owner, 2026-12-04, "Approve all"; GEN-070).
 /// Agent draft (TODO 142).
@@ -248,28 +248,31 @@ mixin FrGlossary on WordingBase {
   String termTitle(String id) => frTypo(frGlossary[id]?.$1 ?? id);
 
   @override
-  String termText(String id, Mode mode) => frTypo(
-    (id == 'on' && mode == Mode.cat ? frOnCats : frGlossary[id]?.$2 ?? id)
-        .replaceAll('{V}', switch (mode) {
-          // "what was lost" (owner, 2026-12-07, problems 109 and 110;
-          // "ce qui a été volé" from 2026-12-02, GEN-059).
-          Mode.detective => 'ce qui a été perdu',
-          // "or lost": owner, 2026-12-06 (review walkthrough).
-          Mode.cat => 'ce qui a été caché ou perdu',
-          Mode.christmas => 'ce qui est perdu',
-        })
-        .replaceAll('{ones}', switch (mode) {
-          Mode.detective => 'personnes',
-          Mode.cat => 'chats',
-          Mode.christmas => 'amis',
-        })
-        .replaceAll('{one}', switch (mode) {
-          Mode.detective => 'une personne',
-          Mode.cat => 'un chat',
-          Mode.christmas => 'un ami',
-        })
-        // The rule against touching binds the silent piece too: a mouse
-        // is no cat and a ruby no person (2026-12-02).
-        .replaceAll('{nobody}', 'aucun'),
-  );
+  String termText(String id, Mode mode) =>
+      // The plainer four of 2026-12-08, in the game and the books alike.
+      plainTermText(id, mode) ??
+      frTypo(
+        (id == 'on' && mode == Mode.cat ? frOnCats : frGlossary[id]?.$2 ?? id)
+            .replaceAll('{V}', switch (mode) {
+              // "what was lost" (owner, 2026-12-07, problems 109 and 110;
+              // "ce qui a été volé" from 2026-12-02, GEN-059).
+              Mode.detective => 'ce qui a été perdu',
+              // "or lost": owner, 2026-12-06 (review walkthrough).
+              Mode.cat => 'ce qui a été caché ou perdu',
+              Mode.christmas => 'ce qui est perdu',
+            })
+            .replaceAll('{ones}', switch (mode) {
+              Mode.detective => 'personnes',
+              Mode.cat => 'chats',
+              Mode.christmas => 'amis',
+            })
+            .replaceAll('{one}', switch (mode) {
+              Mode.detective => 'une personne',
+              Mode.cat => 'un chat',
+              Mode.christmas => 'un ami',
+            })
+            // The rule against touching binds the silent piece too: a mouse
+            // is no cat and a ruby no person (2026-12-02).
+            .replaceAll('{nobody}', 'aucun'),
+      );
 }

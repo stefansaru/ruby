@@ -1,30 +1,26 @@
 # Store Listing — draft
 
-**2026-12-07: the copy below is out of date and waits for the owner.** The owner ruled on
-2026-12-07 (problems 109 and 110; GEN-059, GEN-060) that nothing in the game is stolen:
-Detective mode says "lost" and "found", "This shifts the game perspective over on a more
-positive side." Store text is not changed without asking (CLAUDE.md), so the lines that
-still speak of a theft are proposed here, before and after, for the owner to approve:
-
-| Line | Before (draft 3) | Proposed |
-|---|---|---|
-| Headline | Someone took the ruby. Work out who. | Someone found the lost ruby. Work out who. |
-| Body | Whoever was alone with it in the same room is your thief. | Whoever was alone with it in the same room found it. |
-| Help | When only the stolen thing is left, a magnifying glass shows you where to look. | When only the lost thing is left, a magnifying glass shows you where to look. |
-| Three stories | Detectives and a stolen ruby, cats and a hidden mouse, ... | Detectives and a lost ruby, cats and a hidden mouse, ... |
-| Search phrases | find the thief | who found it |
-| App Store keywords | ...,whodunit,thief,ruby,... | ...,whodunit,lost,ruby,... |
+**Draft 4, 2026-12-08: lost and found.** The owner ruled on 2026-12-07 (problems 109 and
+110; GEN-059, GEN-060) that nothing in the game is stolen: Detective mode says "lost"
+and "found" ("This shifts the game perspective over on a more positive side."). The
+lines that spoke of a theft were proposed here before and after; **the owner approved
+the proposed lines on 2026-12-08** ("we can approve the new store and reel lines", TODO
+263) and they are in place below: the headline, the body's last sentence, the help line,
+the three stories, a search phrase and a keyword. The draft 3 lines are in
+docs/History.md (2026-12-08). Short description A was approved anew the same day
+(owner: "New A").
 
 **Draft 3, 2026-12-02 (draft 2: 2026-12-01, draft 1: 2026-11-24). Not for publishing.**
-Draft 3 tells the story the owner ruled on 2026-12-02: no murder and no victim anywhere,
-a thing is stolen and the one person alone with it is the thief (GEN-059, GEN-060); the
+Draft 3 told the story the owner ruled on 2026-12-02: no murder and no victim anywhere,
+a thing was stolen and the one person alone with it was the thief (GEN-059, GEN-060);
+since draft 4 (2026-12-08) the thing is lost and that person found it. The
 working name is "Ruby Detective Sudoku". *Why:* the owner, 2026-12-02: "no murder
 keyword anywhere, this would help the rating, and make the book more child friendly".
 The rows marked *approved* are the owner's copy of 2026-12-02; the rest follow the
 ruby spec's proposals, which the owner took over unchanged.
 A playable draft exists, with its art
-in the game since 2026-12-01; nothing is releasable yet (no purchase, no sound files,
-no final name: TODO 35, 138, 49).
+in the game since 2026-12-01; nothing is releasable yet (no final name: TODO 49). The app
+is paid once on Google Play (owner, 2026-12-07; USD 3.49).
 Each block below is tagged with what must exist before it may be used; before
 release, delete every sentence whose feature did not ship
 ([PROC-REL-002](../requirements/process_requirements/PROC-REL-002.md)).
@@ -45,8 +41,9 @@ release (TODO 49). Every title above is a placeholder until then.
 
 ## Short description (80 characters max)
 
-- A (*approved* 2026-12-02): *A cosy mystery logic puzzle. Find who took the ruby. One
-  answer, no guessing.* (77)
+- A (*approved* 2026-12-08, owner: "New A"): *A cosy mystery logic puzzle. Who found the
+  lost ruby? One answer, no guessing.* (78) (Until 2026-12-08: "Find who took the ruby.",
+  a theft; GEN-059.)
 - B: *Place the suspects, read the clues, find who was alone with the ruby.* (69)
 
 ## Full description
@@ -57,15 +54,15 @@ languages, the magnifying glass). Draft 1 promised a clue preview, notes and und
 which are not built; it is kept in docs/History.md. Each block still carries what must
 be true before it may be used. Draft 3, 2026-12-02: the victim and the murderer became
 a stolen ruby and its thief (spec `output/ruby_story/spec_2026-12-02.md` section 4.9);
-the headline is the owner's approved copy.
+the headline is the owner's approved copy. Draft 4, 2026-12-08: the thing is lost, not stolen (approved by the owner).
 
-> **Someone took the ruby. Work out who.**
+> **Someone found the lost ruby. Work out who.**
 >
 > Ruby Detective Sudoku is a logic puzzle with a small mystery inside. Every case
 > is a place, a home, a beach, a train, drawn as a grid of rooms. Each suspect
 > says one thing about where they were. Nobody shares a row, and nobody shares a
 > column. Place everyone, and the last free square is where the ruby lies. Whoever
-> was alone with it in the same room is your thief.
+> was alone with it in the same room found it.
 >
 > **Fair by design** *[needs: shipped packs pass the solver tests]*
 > • Every case has exactly one solution.
@@ -80,10 +77,10 @@ the headline is the owner's approved copy.
 > **Help when you are stuck** *[needs: hints on the grid, right/wrong marks: built]*
 > • Hints show on the map, one reason at a time, until one square is left.
 > • A piece turns green on the right square and red on a wrong one.
-> • When only the stolen thing is left, a magnifying glass shows you where to look.
+> • When only the lost thing is left, a magnifying glass shows you where to look.
 >
 > **Three stories** *[needs: cat and Christmas modes and the Christmas pack: built]*
-> • Detectives and a stolen ruby, cats and a hidden mouse, or friends looking for
+> • Detectives and a lost ruby, cats and a hidden mouse, or friends looking for
 >   something lost at Christmas.
 > • Show the characters as faces or as letters, as you prefer.
 >
@@ -92,7 +89,7 @@ the headline is the owner's approved copy.
 > • No energy, no keys, no timers.
 > • Plays offline.
 >
-> **Pay once, play everything** *[owner ruling 2026-12-07: a paid app, bought once; proposed copy; was "Free to try", see History.md]*
+> **Pay once, play everything** *[owner ruling 2026-12-07: a paid app, bought once, USD 3.49; proposed copy, to approve (TODO 269); was "Free to try", see History.md]*
 > • One price on Google Play, then every case of every story is yours.
 > • 1,800 ready-made cases, and as many new ones as you like, made on your phone.
 > • No subscription, nothing more to buy.
@@ -113,8 +110,9 @@ story; the game has had no victim since 2026-12-02 (GEN-059). The "Many places" 
 since 2026-12-02 each mode has its own twelve (`output/places_per_mode/`), and the line
 is rewritten when those packs ship.
 
-Not yet true and therefore not in the draft (2026-12-01): notes, undo, a clue
-preview on the grid (TODO 15, 17, 23); sounds (no files yet); the purchase (TODO 35).
+Not yet true and therefore not in the draft (2026-12-01): notes, a clue preview on the
+grid (TODO 17, 23). (Undo and the sounds exist since; the purchase is the app itself
+since 2026-12-07.)
 The language line names only languages a fluent reader has reviewed: none of the six
 has been yet (TODO 142).
 
@@ -124,8 +122,9 @@ and the word "Murdoku".
 
 Wording note (2026-11-25): the game carries no ads at all (owner ruling), so
 the listing says "No ads", plainly; it is a selling point against every rival
-with an audience. The "Calm" and "Free to try" lines above are new draft copy
-and wait for the owner's approval. Until 2026-11-24 the draft said "No ads
+with an audience. The "Calm" lines above and the "Pay once, play everything" block
+(which replaced "Free to try" on 2026-12-07) are draft copy and wait for the owner's
+approval (TODO 269). Until 2026-11-24 the draft said "No ads
 interrupt you while you solve. Watch a short video only if you want hint
 coins."
 
@@ -133,11 +132,11 @@ coins."
 
 Play has no keyword field; these are the phrases to work naturally into the
 title, short and full description: detective sudoku, mystery puzzle, logic puzzle,
-whodunit, find the thief, deduction game, logic grid, sudoku mystery, brain game,
+whodunit, who found it, deduction game, logic grid, sudoku mystery, brain game,
 offline puzzle.
 
-For the App Store keyword field later (100 characters; 78 used):
-`mystery,logic,whodunit,thief,ruby,jewel,deduction,grid,clue,brain,offline,cosy`
+For the App Store keyword field later (100 characters; 77 used):
+`mystery,logic,whodunit,lost,ruby,jewel,deduction,grid,clue,brain,offline,cosy`
 
 Until 2026-12-02 both lists led with "murder" and "crime"; they were dropped with the
 victim (owner, 2026-12-02: "no murder keyword anywhere, this would help the rating").
@@ -149,9 +148,10 @@ until the name is final (TODO 49).
 - Category: Puzzle.
 - Content rating: to be set by the questionnaire, answered truthfully
   (RiskAnalysis.md R4). Competitors sit at Everyone or Everyone 10+.
-- Contains ads: no (owner ruling 2026-11-25). In-app purchases: yes, one
-  one-time unlock (recommended; price not yet confirmed by the owner, see
-  [Monetisation.md](../strategy/Monetisation.md)).
+- Contains ads: no (owner ruling 2026-11-25). In-app purchases: no. A paid app, USD 3.49
+  (owner ruling 2026-12-07; created as Paid in the Play Console; see
+  [Monetisation.md](../strategy/Monetisation.md)). Until 2026-12-08 this said "In-app
+  purchases: yes, one one-time unlock".
 
 ## Screenshot plan (phone, portrait)
 

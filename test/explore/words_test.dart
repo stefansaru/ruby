@@ -293,7 +293,11 @@ String _an(String noun, {bool denied = false}) {
   switch (t[0]) {
     case 'in':
       return (
-        <String>[for (final a in t[1].split('|')) 'the ${n.area[a]}'],
+        // "in First Class": no "the" (owner, 2026-12-08).
+        <String>[
+          for (final a in t[1].split('|'))
+            '${const <String>{'First Class', 'Second Class'}.contains(n.area[a]) ? '' : 'the '}${n.area[a]}',
+        ],
         false,
       );
     case 'on':
@@ -412,6 +416,14 @@ List<String> faults(
     switch (t[1]) {
       case 'count':
         final count = int.parse(t[2]);
+        if (count == 0 && thing != null && t[3] != 'not') {
+          // "No one was on a chair, and the ruby wasn't there either."
+          // (owner, 2026-12-08, the en-US book review).
+          must('No one ');
+          must(thing);
+          testWords(n, t.sublist(3)).$1.forEach(must);
+          return out;
+        }
         if (thing != null) {
           must('Counting $thing, exactly $count ');
         } else {
@@ -420,17 +432,38 @@ List<String> faults(
         test(t.sublist(3));
       case 'more':
         // The order is the meaning.
-        // "on the Terrace" where one is on an area (2026-12-03).
+        // "on the Terrace" where one is on an area (2026-12-03); "at the
+        // Campsite", "in First Class" (2026-12-08). Two sentences since
+        // 2026-12-08 (owner, the en-US book review).
         final rest = RegExp(
-          '(in|on) the ${n.area[t[2]]} than (in|on) the ${n.area[t[3]]}',
+          thing != null
+              ? '(in|on|at) (the )?${n.area[t[2]]} was greater than the '
+                    'total (in|on|at) (the )?${n.area[t[3]]}'
+              : '(in|on|at) (the )?${n.area[t[2]]} than (in|on|at) (the )?'
+                    '${n.area[t[3]]}',
         );
         final lead = thing != null
-            ? 'Counting $thing, more were '
+            ? 'Count the ${story.ones} and $thing. The total '
             : 'More ${story.ones} were ';
         if (!RegExp(RegExp.escape(lead) + rest.pattern).hasMatch(sentence)) {
           out.add('lacks "$lead${rest.pattern}"');
         }
       case 'group':
+        if (t[3] == 'not' && t[4] != 'not') {
+          // "Nobody wearing a scarf was on the edge of the grid." (owner,
+          // 2026-12-08, the en-US book review).
+          must(switch (t[2]) {
+            'm' => 'No ${story.man}',
+            'f' => 'No ${story.woman}',
+            'any' => 'Nobody',
+            _ => t[2].startsWith('!') ? 'Nobody without' : 'Nobody wearing',
+          });
+          if (t[2].length > 1 && t[2] != 'any') {
+            must(t[2].replaceFirst('!', ''));
+          }
+          testWords(n, t.sublist(4)).$1.forEach(must);
+          return out;
+        }
         must(switch (t[2]) {
           'm' => 'Every ${story.man}',
           'f' => 'Every ${story.woman}',
@@ -447,7 +480,12 @@ List<String> faults(
   final he = n.male[t[0]]!;
   switch (t[1]) {
     case 'allothers':
-      must('Everyone except ${he ? 'him' : 'her'}');
+      // Denied: "Nobody except him was ..., and neither was the ruby."
+      // (owner, 2026-12-08).
+      must(
+        '${t[2] == 'not' ? 'Nobody' : 'Everyone'} except '
+        '${he ? 'him' : 'her'}',
+      );
     default:
       // "Counting the star, he had ..." (the capital after the comma was
       // fixed on 2026-12-02: the pronoun is lower case after the lead).
@@ -470,7 +508,14 @@ List<String> faults(
       must('the only ${story.one} who');
       test(t.sublist(2));
     case 'allothers':
-      test(t.sublist(2));
+      if (t[2] == 'not' && t[3] != 'not') {
+        // "Nobody except him was in the Kitchen, and neither was ...": the
+        // denial is in "Nobody" and "neither".
+        testWords(n, t.sublist(3)).$1.forEach(must);
+        must('and neither');
+      } else {
+        test(t.sublist(2));
+      }
     case 'dir':
       must(other());
       final a = int.parse(t[3]);

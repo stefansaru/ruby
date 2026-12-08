@@ -7,10 +7,13 @@ Sudoku" in the lines below is a working name that will be checked before release
 49). Screen text stays within the truth rules of [Campaign_Launch.md](Campaign_Launch.md).
 
 **2026-12-07:** nothing is stolen any more (owner, problems 109 and 110; GEN-059): the
-ruby is lost and the one person alone with it found it. The hooks below that say "took",
-"thief" or "theft" wait for the owner's new words (proposed: E1 "Who found the ruby?
-Answer in the comments."; E2 "Ben found the ruby on the rug in the Garden.", the game's
-own solved line).
+ruby is lost and the one person alone with it found it. The two proposed endings, E1
+"Who found the ruby? Answer in the comments." and E2 "Ben found the ruby on the rug in
+the Garden." (the game's own solved line), were **approved by the owner on 2026-12-08**
+("we can approve the new store and reel lines", TODO 263) and are in place below; the
+old lines are in "Changed on 2026-12-08". Hooks 1 and 2 (a theft) and E3 ("Free to
+try", untrue since the app is paid, 2026-12-07) were rewritten and **approved by the
+owner the same day** ("New lines"); their old words are in "Changed on 2026-12-08".
 
 Draft 2 tells the story the owner ruled on 2026-12-02: a ruby (or another thing) is
 stolen, and the one person alone with it is the thief; no murder and no victim anywhere
@@ -21,8 +24,8 @@ all of it is proposed copy for the owner to approve.
 
 ## Hooks (first two seconds)
 
-1. "Five people. One of them took it. You have four clues."
-2. "It's sudoku, but somebody stole a ruby."
+1. "Five people. One of them found it. You have four clues." *Approved by the owner 2026-12-08.*
+2. "It's sudoku, but somebody lost a ruby." *Approved by the owner 2026-12-08.*
 3. "Nobody shares a row. Nobody shares a column. Somebody shares a room with the ruby."
 4. "Can you find who was alone with the ruby?"
 5. "This puzzle has exactly one answer. Find it."
@@ -63,17 +66,27 @@ sentence the game gives. Place. *(Only once the hint ladder exists.)*
 
 ## Endings
 
-**E1.** "Who took the ruby? Answer in the comments." (Cut before the reveal. Never on a
-daily case on its day.)
+**E1.** "Who found the ruby? Answer in the comments." (Cut before the reveal. Never on a
+daily case on its day.) *Approved by the owner 2026-12-08.*
 
-**E2.** The reveal: the thief's piece, the room outlined, the game's own end card: "Ben
-was the only person with the ruby in the Garden. Ben took the ruby." (The shape of the
-end card the owner approved on 2026-12-02.)
+**E2.** The reveal: the finder's piece, the room outlined, the game's own solved line:
+"Ben found the ruby on the rug in the Garden." *Approved by the owner 2026-12-08.*
 
-**E3.** "Ruby Detective Sudoku. No ads. Free to try. Every case has one answer."
-Store badge. *(Draft changed 2026-11-25 from "Detective Sudoku. Free. Every
-case has one answer.": the game has no ads and is no longer wholly free. Waits
-for the owner's approval.)*
+**E3.** "Ruby Detective Sudoku. No ads. Pay once, play everything. Every case has one
+answer." Store badge. *Approved by the owner 2026-12-08* (the app is paid once since
+2026-12-07; "Free to try" until then).
+
+## Changed on 2026-12-08
+
+Approved by the owner on 2026-12-08 (TODO 263):
+
+| Line | Before | After |
+|---|---|---|
+| E1 | "Who took the ruby? Answer in the comments." | "Who found the ruby? Answer in the comments." |
+| E2 | the thief's piece; "Ben was the only person with the ruby in the Garden. Ben took the ruby." | the finder's piece; "Ben found the ruby on the rug in the Garden." |
+| Hook 1 | "Five people. One of them took it. You have four clues." | "Five people. One of them found it. You have four clues." |
+| Hook 2 | "It's sudoku, but somebody stole a ruby." | "It's sudoku, but somebody lost a ruby." |
+| E3 | "Ruby Detective Sudoku. No ads. Free to try. Every case has one answer." | "Ruby Detective Sudoku. No ads. Pay once, play everything. Every case has one answer." |
 
 ## Changed on 2026-12-02
 
@@ -93,6 +106,7 @@ for the owner's approval.)*
 - Show the real app, at real speed or honestly sped up.
 - Never show a daily case's answer on its day.
 - Nothing violent, in picture or text: no murder, no victim, no blood, no weapons
-  (owner, 2026-12-02; GEN-060 lists the words). A case is a theft. The tone is cosy.
+  (owner, 2026-12-02; GEN-060 lists the words). Nothing is stolen either (owner,
+  2026-12-07): a case is a lost thing and the one who found it. The tone is cosy.
 - Captions on; many viewers watch muted.
 - Names in clips are the game's own generated cast, never a book's.

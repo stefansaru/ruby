@@ -9,6 +9,7 @@
 ///                       hints, "How to play"
 ///   en_ui.dart          menus, buttons, notices, lesson placeholders
 ///   en_glossary.dart    the glossary's titles and explanations
+///   en_book.dart        the printed books' own words (2026-12-08)
 library;
 
 import '../../model.dart';
@@ -16,6 +17,7 @@ import '../../story.dart';
 import '../base.dart';
 import '../language.dart';
 import '../words.dart';
+import 'en_book.dart';
 import 'en_glossary.dart';
 import 'en_statements.dart';
 import 'en_story.dart';
@@ -180,7 +182,9 @@ const Map<String, String> enPlaces = <String, String>{
   'home_cat': 'Home',
   'farm_cat': 'Farm',
   'flowers': 'Flower Market',
-  'paris': 'Paris Crossroads',
+  // Owner, 2026-12-08: "rename everywhere 'Paris crossroads' to simply
+  // 'Paris'" ("Paris Crossroads" until then).
+  'paris': 'Paris',
   // "Block of Flats" in British English (owner, 2026-12-08: the British
   // word; "Apartment Building" until then, which en-US keeps).
   'flats': 'Block of Flats',
@@ -251,12 +255,20 @@ mixin EnNames on WordingBase, EnCommon {
 
   @override
   String titleIn(String title, String area) =>
-      '$title ${enOnAreas.contains(area) ? 'on' : 'in'} the '
+      '$title ${enAreaPrep(area)} ${enAreaThe(area)}'
       '${name(NameKind.area, area)}';
 }
 
 class WordingEnGb extends WordingBase
-    with EnCommon, EnNames, EnStatements, EnStory, EnHints, EnUi, EnGlossary {
+    with
+        EnCommon,
+        EnNames,
+        EnStatements,
+        EnStory,
+        EnHints,
+        EnUi,
+        EnGlossary,
+        EnBook {
   const WordingEnGb();
 
   @override

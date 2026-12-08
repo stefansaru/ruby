@@ -4011,7 +4011,7 @@ solution A=1:4:5 B=1:1:1 C=1:2:7 D=1:6:6 E=1:5:2 F=1:7:4 V=1:3:3
 ''',
   '''
 case expert-067
-title The Beloved Gold Coin in the Dining Car
+title The Beloved Gold Coin in the First Class
 setting train
 rule liar
 area A Sleeper

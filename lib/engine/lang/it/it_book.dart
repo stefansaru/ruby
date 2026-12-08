@@ -1,0 +1,318 @@
+/// The words of the printed books in Italian (docs/features/Books.md;
+/// APP-L10N-004, 2026-12-08). Agent draft of the English of
+/// en/en_book.dart, read by ChatGPT only (owner, 2026-12-07: ChatGPT for
+/// review), no native speaker (TODO 142). The words of the game are kept:
+/// "casella", "griglia", "zona", "dichiarazione", "caso", "segno verde",
+/// "croce rossa", "barrare", and "tu".
+library;
+
+import '../../model.dart';
+import '../../story.dart';
+import '../base.dart';
+import '../words.dart';
+import 'it_names.dart';
+
+mixin ItBook on WordingBase, ItNames {
+  @override
+  String bookLine(BookLine line) => switch (line) {
+    BookLine.contents => 'Indice',
+    BookLine.howToPlay => 'Come si gioca',
+    BookLine.stuck => 'Se ti blocchi',
+    BookLine.tip1 =>
+      'Usa una matita. Quando sai con certezza dove va qualcuno, scrivi '
+          'la sua lettera nella casella. Metti una piccola croce nelle '
+          'caselle in cui non può stare nessuno.',
+    BookLine.tip2 =>
+      'Comincia dalle dichiarazioni che lasciano poche caselle '
+          "possibili: su un oggetto, all'incrocio di una riga e una colonna "
+          'o in una zona piccola.',
+    BookLine.tip3 =>
+      'Appena posizioni qualcuno, barra le altre caselle della sua riga '
+          'e della sua colonna.',
+    BookLine.tip4 =>
+      'Se in una riga o in una colonna resta una sola casella '
+          "possibile, lì c'è qualcuno oppure ciò che è stato perso.",
+    BookLine.tip5 =>
+      'Ogni volta che posizioni qualcuno, rileggi una dichiarazione. '
+          "Anche se all'inizio ti diceva poco, ora potrebbe lasciare una "
+          'sola casella possibile.',
+    BookLine.tip6 =>
+      'Se una dichiarazione dice che qualcuno era da solo, ciò che è '
+          'stato perso non era nella sua zona.',
+    BookLine.wordsTitle => 'Cosa vogliono dire le parole',
+    BookLine.wordsNote =>
+      'Una casella colorata con un segno verde è una delle caselle '
+          'possibili secondo la dichiarazione. La croce rossa indica una '
+          'casella da escludere. Una lettera in un cerchio indica che hai '
+          'già posizionato qualcuno in quella casella.',
+    BookLine.seeTitle => 'Cosa vedrai sulla griglia',
+    BookLine.canBeOnTitle => 'Su questi puoi stare',
+    BookLine.canBeOnNote =>
+      'Una dichiarazione può dire che qualcuno era su uno di questi.',
+    BookLine.nobodyOnTitle => 'Su questi non può stare nessuno',
+    BookLine.nobodyOnNote =>
+      'Occupano la loro casella, ma puoi stare accanto a uno di questi '
+          'oggetti.',
+    BookLine.areasTitle => 'Le zone',
+    BookLine.areasNote =>
+      'Non tutte le zone compaiono in ogni griglia. In ogni zona trovi '
+          'scritto il suo nome.',
+    BookLine.canBeOnLead => 'Puoi stare su:',
+    BookLine.nobodyOnLead => 'Nessuno può stare su:',
+    BookLine.practice => 'Fai qui le tue prove',
+    BookLine.solution => 'Soluzione',
+    BookLine.solutions => 'Soluzioni',
+    BookLine.notes => 'Note',
+    BookLine.promoSpread => 'Dichiarazioni a sinistra, griglia a destra',
+    BookLine.promoSpreadSub =>
+      'Leggi cosa dicono tutti. Scopri dove si trovava ognuno.',
+    BookLine.promoLearn => 'Impara a giocare in cinque minuti',
+    BookLine.promoLearnSub =>
+      "Le regole in una pagina, ogni parola con un'immagine.",
+    BookLine.promoWords => 'Ogni parola ha un solo significato',
+    BookLine.promoWordsSub =>
+      'Accanto, sopra, da solo: una piccola griglia illustra ogni '
+          'espressione.',
+    BookLine.promoLevelsSub =>
+      'Dai casi molto facili a quelli più difficili, capitolo dopo '
+          'capitolo.',
+    BookLine.promoSolutions => 'Soluzioni incluse',
+    BookLine.promoSolutionsSub =>
+      'Ogni caso ha una sola risposta, verificata dal computer.',
+    BookLine.promoGet => 'Cosa ricevi',
+    BookLine.promoGetSub =>
+      'Stampa le pagine che vuoi, tutte le volte che vuoi.',
+    BookLine.promoFormats => 'PDF in A4 e PDF in US Letter',
+    BookLine.promoHowTo => 'Come si gioca e un glossario illustrato',
+    BookLine.promoAtBack => 'Tutte le soluzioni in fondo',
+  };
+
+  @override
+  String bookModeLine(BookModeLine line, Mode mode) => switch (line) {
+    BookModeLine.sub => switch (mode) {
+      Mode.detective => 'Enigmi logici sul tesoro perduto',
+      Mode.cat => 'Enigmi logici con gatti e un topo',
+      Mode.christmas => 'Enigmi logici di Natale',
+    },
+    BookModeLine.story => switch (mode) {
+      Mode.detective =>
+        "Qualcosa è stato perso. Ognuno dice dove si trovava. Uno di loro l'ha "
+            'trovato.',
+      Mode.cat =>
+        'Ogni gatto dice dove si trovava. Uno di loro ha trovato il topo.',
+      Mode.christmas =>
+        'La vigilia di Natale qualcosa è stato perso. Ognuno dice dove si '
+            "trovava. Chi l'ha trovato?",
+    },
+    BookModeLine.lastTip => switch (mode) {
+      Mode.detective =>
+        'Alcune dichiarazioni ti aiutano a restringere la ricerca di ciò '
+            'che è stato perso. Puoi usarle prima di aver posizionato tutti.',
+      Mode.cat =>
+        'Alcune dichiarazioni ti aiutano a restringere la ricerca del '
+            'topo o di ciò che è nascosto. Puoi usarle prima di aver '
+            'posizionato tutti i gatti.',
+      Mode.christmas =>
+        'Alcune dichiarazioni ti aiutano a restringere la ricerca di ciò '
+            'che è stato perso. Puoi usarle prima di aver posizionato tutti '
+            'gli amici.',
+    },
+    BookModeLine.step1 => switch (mode) {
+      Mode.detective =>
+        '**Leggi.** La carta di ogni persona riporta le sue '
+            'dichiarazioni. Sono tutte vere, a meno che il caso non dica che '
+            'ce n’è una sola falsa.',
+      Mode.cat =>
+        '**Leggi.** La carta di ogni gatto riporta le sue dichiarazioni. '
+            'Sono tutte vere, a meno che il caso non dica che ce n’è una sola '
+            'falsa.',
+      Mode.christmas =>
+        '**Leggi.** La carta di ogni amico riporta le sue dichiarazioni. '
+            'Sono tutte vere, a meno che il caso non dica che ce n’è una sola '
+            'falsa.',
+    },
+    BookModeLine.step2 => switch (mode) {
+      Mode.detective =>
+        '**Posiziona.** Metti ogni persona in una casella. **Mai due** '
+            'persone nella stessa riga o colonna. Guarda gli elenchi degli '
+            'oggetti del caso: su alcuni oggetti si può stare; altri bloccano '
+            'la casella in cui si trovano.',
+      Mode.cat =>
+        '**Posiziona.** Metti ogni gatto in una casella. **Mai due** '
+            'gatti nella stessa riga o colonna. Guarda gli elenchi degli '
+            'oggetti del caso: un gatto può stare su alcuni oggetti; altri '
+            'bloccano la casella in cui si trovano. I gatti non entrano in '
+            'acqua.',
+      Mode.christmas =>
+        '**Posiziona.** Metti ogni amico in una casella. **Mai due** '
+            'amici nella stessa riga o colonna. Guarda gli elenchi degli '
+            'oggetti del caso: su alcuni oggetti si può stare; altri bloccano '
+            'la casella in cui si trovano.',
+    },
+    BookModeLine.step3 => switch (mode) {
+      Mode.detective =>
+        '**Trova.** **Ciò che è stato perso** non ha una carta propria. '
+            'Dopo aver posizionato tutti, ti restano una riga e una colonna '
+            'senza persone. Ciò che è stato perso si trova nella casella in '
+            'cui si incrociano. In quella zona c’è una sola persona: è lei '
+            'che l’ha **trovato**.',
+      Mode.cat =>
+        '**Trova.** Il **topo**, o quello che è stato nascosto o perso, '
+            'non ha una carta propria. Dopo aver posizionato tutti i gatti, '
+            'ti restano una riga e una colonna senza gatti. Cerca il topo, o '
+            'quello che è stato nascosto o perso, nella casella in cui si '
+            'incrociano. In quella zona c’è un solo gatto: è lui che l’ha '
+            '**trovato**.',
+      Mode.christmas =>
+        '**Trova.** Ciò che è stato **perso** non ha una carta propria. '
+            'Dopo aver posizionato tutti gli amici, ti restano una riga e una '
+            'colonna senza amici. Ciò che è stato perso si trova nella '
+            'casella in cui si incrociano. In quella zona c’è un solo amico: '
+            'è lui che l’ha **trovato**.',
+    },
+    BookModeLine.example => switch (mode) {
+      Mode.detective =>
+        'In questa griglia 3×3, Anna è nella riga 1 e nella colonna 2, '
+            'Ben nella riga 3 e nella colonna 1. Restano la riga 2 e la '
+            'colonna 3: il rubino è nella casella in cui si incrociano. Il '
+            "rubino e Ben sono nella stessa zona, Anna no: l'ha trovato Ben.",
+      Mode.cat =>
+        'In questa griglia 3×3, Anna è nella riga 1 e nella colonna 2, '
+            'Ben nella riga 3 e nella colonna 1. Restano la riga 2 e la '
+            'colonna 3: il topo è nella casella in cui si incrociano. Il topo '
+            "e Ben sono nella stessa zona, Anna no: l'ha trovato Ben.",
+      Mode.christmas =>
+        'In questa griglia 3×3, Juniper è nella riga 1 e nella colonna 2, '
+            'Tinsel nella riga 3 e nella colonna 1. Restano la riga 2 e la '
+            'colonna 3: la stella è nella casella in cui si incrociano. La '
+            "stella e Tinsel sono nella stessa zona, Juniper no: l'ha trovata "
+            'Tinsel.',
+    },
+    BookModeLine.onePerLine => switch (mode) {
+      Mode.detective => 'Al massimo una persona per riga e per colonna.',
+      Mode.cat => 'Al massimo un gatto per riga e per colonna.',
+      Mode.christmas => 'Al massimo un amico per riga e per colonna.',
+    },
+  };
+
+  @override
+  String bookCase(int number) => 'Caso $number';
+
+  @override
+  String bookChapter(int number) => 'Capitolo $number';
+
+  @override
+  String bookPage(String page) => 'pagina $page';
+
+  @override
+  String bookPageAfter(String page) => ': pagina $page.';
+
+  @override
+  String bookSquares(int squares, [int? most]) =>
+      most == null || most == squares
+      ? '$squares caselle'
+      : '$squares o $most caselle';
+
+  @override
+  String bookTitleCounts(int cases, int places, String from, String to) =>
+      '$cases ${cases == 1 ? 'caso' : 'casi'}  ·  '
+      '$places ${places == 1 ? 'luogo' : 'luoghi'}  ·  da $from a $to';
+
+  /// "Chi ha trovato il rubino?"
+  @override
+  String bookAsk(CaseDef c, Mode mode) =>
+      'Chi ${findWords(findOf(c, mode)).didIt}?';
+
+  @override
+  String bookVolume(int number) => 'Volume $number';
+
+  @override
+  String bookLanguage() => 'Italiano';
+
+  @override
+  String bookPromoCover(int cases, int places) =>
+      '$cases ${cases == 1 ? 'caso' : 'casi'}  ·  '
+      '$places ${places == 1 ? 'luogo' : 'luoghi'}  ·  A4 e Letter';
+
+  @override
+  String bookPromoPages(int pages) =>
+      '$pages ${pages == 1 ? 'pagina' : 'pagine'}, tutte a colori';
+
+  @override
+  String bookPromoCases(int cases, int chapters) =>
+      '$cases ${cases == 1 ? 'caso' : 'casi'} in $chapters '
+      '${chapters == 1 ? 'capitolo' : 'capitoli'}';
+
+  @override
+  String bookFromTo(String from, String to) => 'Da $from a $to';
+
+  @override
+  String? plainTermText(String id, Mode mode) => switch (id) {
+    'rowcol' => switch (mode) {
+      Mode.detective =>
+        'Le colonne e le righe hanno dei **numeri**, scritti intorno alla '
+            "griglia: le colonne da sinistra, le righe dall'alto. Per "
+            'indicare una casella servono entrambi i numeri: **colonna 3, '
+            "riga 2**. In ogni riga e in ogni colonna c'è al massimo una "
+            'persona.',
+      Mode.cat =>
+        'Le colonne e le righe hanno dei **numeri**, scritti intorno alla '
+            "griglia: le colonne da sinistra, le righe dall'alto. Per "
+            'indicare una casella servono entrambi i numeri: **colonna 3, '
+            "riga 2**. In ogni riga e in ogni colonna c'è al massimo un "
+            'gatto.',
+      Mode.christmas =>
+        'Le colonne e le righe hanno dei **numeri**, scritti intorno alla '
+            "griglia: le colonne da sinistra, le righe dall'alto. Per "
+            'indicare una casella servono entrambi i numeri: **colonna 3, '
+            "riga 2**. In ogni riga e in ogni colonna c'è al massimo un "
+            'amico.',
+    },
+    'others' => switch (mode) {
+      Mode.detective =>
+        'Non contare chi parla. Se la dichiarazione dice di contare anche '
+            'il rubino, contalo insieme alle altre persone della zona. Se '
+            'nomina un gruppo, come le persone con il cappello, conta solo '
+            'quel gruppo. **Esattamente 1 altro** vuol dire uno oltre a chi '
+            'parla, né di più né di meno.',
+      Mode.cat =>
+        'Non contare chi parla. Se la dichiarazione dice di contare anche '
+            'il topo, contalo insieme agli altri gatti della zona. Se nomina '
+            'un gruppo, come i gatti con il cappello, conta solo quel gruppo. '
+            '**Esattamente 1 altro** vuol dire uno oltre a chi parla, né di '
+            'più né di meno.',
+      Mode.christmas =>
+        'Non contare chi parla. Se la dichiarazione dice di contare anche '
+            'la stella, contala insieme agli altri amici della zona. Se '
+            'nomina un gruppo, come gli amici con il cappello, conta solo '
+            'quel gruppo. **Esattamente 1 altro** vuol dire uno oltre a chi '
+            'parla, né di più né di meno.',
+    },
+    'only' => switch (mode) {
+      Mode.detective =>
+        'Chi parla è l’unica persona che corrisponde alla descrizione. Se '
+            'la dichiarazione dice anche che ciò che è stato perso non '
+            'corrisponde alla descrizione, tienine conto.',
+      Mode.cat =>
+        'Chi parla è l’unico gatto che corrisponde alla descrizione. Se '
+            'la dichiarazione dice anche che il topo non corrisponde alla '
+            'descrizione, tienine conto.',
+      Mode.christmas =>
+        'Chi parla è l’unico amico che corrisponde alla descrizione. Se '
+            'la dichiarazione dice anche che ciò che è stato perso non '
+            'corrisponde alla descrizione, tienine conto.',
+    },
+    'general' => switch (mode) {
+      Mode.detective =>
+        'Una dichiarazione nel riquadro sopra le carte riguarda tutti ed '
+            'è sempre vera. Leggila per capire chi o che cosa devi contare.',
+      Mode.cat =>
+        'Una dichiarazione nel riquadro sopra le carte riguarda tutti ed '
+            'è sempre vera. Leggila per capire chi o che cosa devi contare.',
+      Mode.christmas =>
+        'Una dichiarazione nel riquadro sopra le carte riguarda tutti ed '
+            'è sempre vera. Leggila per capire chi o che cosa devi contare.',
+    },
+    _ => null,
+  };
+}

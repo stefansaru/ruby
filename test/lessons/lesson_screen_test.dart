@@ -830,7 +830,7 @@ void main() {
       (7, <String>{'Company', "{D}'s one other"}),
       (8, <String>{'Hats and glasses', 'Statements about everyone'}),
       (11, <String>{'A rule for this case'}),
-      (12, <String>{'One liar'}),
+      (12, <String>{'One false statement'}),
     ]) {
       await _open(tester, lessons, index, art: true);
       do {

@@ -597,6 +597,19 @@ mixin DeStatements on WordingBase, DeCommon {
         return '**${term('except', 'Alle außer')}** $him, auch '
             '${theThing(DeCase.nom)}, '
             '${phrase(c, inner, plural: true, owner: 'p', mode: mode).main}.';
+      case Count(:final CellTest test, :final int count)
+          when count == 0 && test is! Not:
+        // "Niemand war im Kanu, und auch der Rubin war nicht dort." (owner,
+        // 2026-12-08, the en-US book review; "Zählt man den Rubin mit, war
+        // genau 0 im Kanu." until then). A test that is no place ends as
+        // the denied "außer" does: "auch der Rubin nicht".
+        final none =
+            '**${term('general', 'Niemand')}** '
+            '${phrase(c, test, mode: mode).main}';
+        final place = test is! Sees && test is! LineHas && test is! BesideKind;
+        return place
+            ? '$none, und auch ${theThing(DeCase.nom)} $wasThing nicht dort.'
+            : '$none, auch ${theThing(DeCase.nom)} nicht.';
       case Count(:final CellTest test, :final int count):
         final one = count == 1;
         final p = phrase(
@@ -609,8 +622,12 @@ mixin DeStatements on WordingBase, DeCommon {
         return 'Zählt man ${theThing(DeCase.acc)} mit, '
             '${p.inverted('${term('general', 'genau')} **$count**')}.';
       case More(:final int more, :final int fewer):
-        return 'Zählt man ${theThing(DeCase.acc)} mit, waren '
-            '**${term('general', 'mehr')}** ${inAreaPlain(c, more)} als '
+        // Two sentences (owner, 2026-12-08, the en-US book review; "Zählt
+        // man den Rubin mit, waren mehr im Garten als in der Lobby." until
+        // then): what is counted, then the comparison.
+        return 'Zähle die ${folk(c, mode).many} und '
+            '${theThing(DeCase.acc)}. Die Gesamtzahl ${inAreaPlain(c, more)} '
+            'war **${term('general', 'größer')}** als '
             '${inAreaPlain(c, fewer)}.';
       case Group(who: final Selector sel, :final CellTest test):
         final (CellTest inner, bool denied) = unwrap(test);
@@ -627,6 +644,22 @@ mixin DeStatements on WordingBase, DeCommon {
   }
 
   // ---- case rules ---------------------------------------------------------
+
+  /// The no-touching rule of [c]: "Keine zwei Personen waren auf
+  /// benachbarten Feldern, **auch nicht diagonal**, und auch der Rubin
+  /// hatte niemanden auf einem benachbarten Feld." (owner, 2026-12-08, the
+  /// en-US book review, "Clearer, game and books": the rule binds the find
+  /// too, and now says so; "Nie standen zwei auf benachbarten Feldern, auch
+  /// nicht diagonal." until then). "benachbart", never "neben", the word
+  /// of "beside".
+  String noTouchLine(CaseDef c, Mode mode) {
+    final thing = findEntry(findOf(c, mode)).noun;
+    final the = deArticle(DeDet.def, DeCase.nom, thing.g);
+    return 'Keine zwei ${folk(c, mode).many} waren auf benachbarten Feldern, '
+        '**auch nicht diagonal**, und auch $the ${thing.word} '
+        '${thing.plural ? 'hatten' : 'hatte'} niemanden auf einem '
+        'benachbarten Feld.';
+  }
 
   @override
   List<String> rules(CaseDef c, Mode mode) {
@@ -648,15 +681,16 @@ mixin DeStatements on WordingBase, DeCommon {
         }
       }
     }
-    if (c.noTouch) {
-      // The rule binds the silent piece too: it names nobody. "benachbart",
-      // never "neben", the word of "beside".
+    if (c.noTouch) out.add(noTouchLine(c, mode));
+    // Owner, 2026-12-08 (the en-US book review, "Clearer, game and
+    // books"): which statements, and that the others are true. "Genau
+    // **eine** Aussage ist **falsch**." until then.
+    if (c.liar) {
       out.add(
-        'Nie standen zwei auf benachbarten Feldern, **auch nicht '
-        'diagonal**.',
+        'Genau **eine** Aussage auf den Karten der ${folk(c, mode).many} '
+        'ist **falsch**; alle anderen sind wahr.',
       );
     }
-    if (c.liar) out.add('Genau **eine** Aussage ist **falsch**.');
     // A cat may sit on furniture that blocks a person (GEN-073), the case's
     // own objects named (problem 102).
     if (mode == Mode.cat) {

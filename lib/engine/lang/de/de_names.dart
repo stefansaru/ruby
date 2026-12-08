@@ -649,7 +649,9 @@ const Map<String, DeArea> deAreas = <String, DeArea>{
   'Rose Garden': DeArea('Garten', _m),
   'Gallery': DeArea('Galerie', _f),
   'Dino Room': DeArea('Dinosaal', _m),
-  'Gift Shop': DeArea('Souvenirladen', _m),
+  // Natural for a museum shop (ChatGPT, 2026-12-08, the German
+  // walkthrough, A4; "Souvenirladen" until then).
+  'Gift Shop': DeArea('Museumsshop', _m),
   'Cafe Room': DeArea('Gastraum', _m),
   'Reading Nook': DeArea('Leseecke', _f),
   'Nap Room': DeArea('Ruheraum', _m),
@@ -913,7 +915,9 @@ const Map<String, String> dePlaces = <String, String>{
   'desert': 'Wüstenoase',
   'jungle': 'Dschungel',
   'cairo': 'Basar in Kairo',
-  'india': 'Indische Straße',
+  // Owner, 2026-12-08 (the German walkthrough, Q3): "Indische Straße"
+  // read as a street's proper name.
+  'india': 'Straße in Indien',
   'london': 'London',
   'wintertown': 'Winterstädtchen',
   'wintercity': 'Winterstadt',
@@ -926,7 +930,9 @@ const Map<String, String> dePlaces = <String, String>{
   'home_cat': 'Zuhause',
   'farm_cat': 'Bauernhof',
   'flowers': 'Blumenmarkt',
-  'paris': 'Pariser Kreuzung',
+  // Owner, 2026-12-08: "rename everywhere 'Paris crossroads' to simply
+  // 'Paris'" ("Pariser Kreuzung" until then).
+  'paris': 'Paris',
   'flats': 'Wohnhaus',
   'catcafe': 'Katzencafé',
   'rooftops': 'Auf den Dächern',

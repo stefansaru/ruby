@@ -365,12 +365,10 @@ mixin FrHints on WordingBase, FrCommon, FrStatements, FrStory {
       return barredRule(c, c.barred[barredOfIndex(index)], mode);
     }
     if (index == noTouchRule) {
-      // "de celle d'un autre" (ChatGPT + Gemini (second opinion),
-      // 2026-12-06; "voisine d'un autre" until then).
-      return frTypo(
-        "${nobodyNear(c, mode)} n'était sur une case voisine de celle d'un "
-        'autre.',
-      );
+      // The rule as the case says it (owner, 2026-12-08, the en-US book
+      // review; "Aucun n'était sur une case voisine de celle d'un autre."
+      // until then).
+      return frTypo(noTouchLine(c, mode));
     }
     final what = c.clues[index];
     // The statement keeps its links: a hint's words open the glossary as

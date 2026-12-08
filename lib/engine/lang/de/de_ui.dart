@@ -436,6 +436,8 @@ mixin DeUi on WordingBase, DeCommon, DeStatements {
   @override
   Set<String> get sameAsEnglish => const <String>{
     'Ruby Detective Sudoku',
+    // The place, the same name (owner, 2026-12-08: simply "Paris").
+    'Paris',
     'Normal',
     'Vibration',
     'Version',

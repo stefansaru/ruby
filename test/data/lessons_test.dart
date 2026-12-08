@@ -115,7 +115,8 @@ void main() {
     final text = lessons[7].text;
     final c = parseCase(text);
     final more = c.clues.indexWhere(
-      (clue) => describeClue(c, clue).contains('**more**'),
+      // "**greater**" since 2026-12-08 (owner, the en-US book review).
+      (clue) => describeClue(c, clue).contains('**greater**'),
     );
     expect(more, isNonNegative);
     final r = solveLogic(c);
@@ -389,7 +390,7 @@ void main() {
     expect(titled(4, 'Above the statements').spot!.kind, SpotKind.rules);
     expect(titled(9, 'Statements about everyone').spot!.kind, SpotKind.general);
     expect(titled(12, 'A rule for this case').spot!.kind, SpotKind.rules);
-    expect(titled(13, 'One liar').spot!.kind, SpotKind.rules);
+    expect(titled(13, 'One false statement').spot!.kind, SpotKind.rules);
     // Every step whose words point above the statements lights the rules.
     for (final l in lessons) {
       for (final s in l.walk) {

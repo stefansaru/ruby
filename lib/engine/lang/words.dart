@@ -65,6 +65,126 @@ enum NameKind {
   titleAdjective,
 }
 
+/// The fixed lines of the printed books (docs/features/Books.md), the same
+/// in every story. Until 2026-12-08 they were English written in
+/// tool/make_book.py; since then every language says them (owner,
+/// 2026-12-08: "the tooling to produce the books in all supported
+/// languages"; APP-L10N-004). English: [Wording.bookLine] in
+/// en/en_book.dart.
+enum BookLine {
+  /// The heading of the contents page: "Contents".
+  contents,
+
+  /// The heading of the rules page and its line in the contents.
+  howToPlay,
+
+  /// "When you are stuck", over the tips on the rules page.
+  stuck,
+
+  /// The six tips under [stuck], in order; the story's own last tip is
+  /// [BookModeLine.lastTip].
+  tip1,
+  tip2,
+  tip3,
+  tip4,
+  tip5,
+  tip6,
+
+  /// The heading of the pages of pictures of the words, its line in the
+  /// contents and the link under every grid: "What the words mean".
+  wordsTitle,
+
+  /// The line under [wordsTitle]: what the marks of a picture mean.
+  wordsNote,
+
+  /// The heading of a chapter's second page: "What you will see on the
+  /// grid".
+  seeTitle,
+
+  /// Over the objects one can be on, and the line under it.
+  canBeOnTitle,
+  canBeOnNote,
+
+  /// Over the objects that fill their square, and the line under it.
+  nobodyOnTitle,
+  nobodyOnNote,
+
+  /// Over the names of a chapter's areas, and the line under them.
+  areasTitle,
+  areasNote,
+
+  /// The lead of the line under a case's head that lists the objects one
+  /// can be on ("You can be on:"), and of the line of those nobody can.
+  /// The page puts a space and the names after it.
+  canBeOnLead,
+  nobodyOnLead,
+
+  /// Over the practice grid of a case: "Try ideas here".
+  practice,
+
+  /// The link to a case's solution under its grid: "Solution".
+  solution,
+
+  /// The heading of the solutions pages and its line in the contents.
+  solutions,
+
+  /// The heading of a ruled page: "Notes".
+  notes,
+
+  /// The square pictures for a shop's listing: a title and the line under
+  /// it, picture by picture.
+  promoSpread,
+  promoSpreadSub,
+  promoLearn,
+  promoLearnSub,
+  promoWords,
+  promoWordsSub,
+  promoLevelsSub,
+  promoSolutions,
+  promoSolutionsSub,
+  promoGet,
+  promoGetSub,
+
+  /// Three lines of the list of what a download holds.
+  promoFormats,
+  promoHowTo,
+  promoAtBack,
+}
+
+/// The lines of the printed books that each story says its own way.
+enum BookModeLine {
+  /// Under the name on the title page: "Lost treasure logic puzzles".
+  sub,
+
+  /// The story in a line, on the title page and the rules page:
+  /// "Something is lost. Everyone says where they were. One of them found
+  /// it."
+  story,
+
+  /// The last tip on the rules page: "Some statements narrow down where
+  /// the lost thing can be. You can use them before everyone is placed."
+  /// (owner, 2026-12-08, the review of the en-US book; "Nobody says where
+  /// the lost thing was. It goes last, on the only square left." until
+  /// then).
+  lastTip,
+
+  /// The three steps of the rules page, "**Read.** ...", "**Place.**
+  /// ...", "**Find.** ..." (owner, 2026-12-08, the review of the en-US
+  /// book: the books' own since then; the game's `howToPlay` until then).
+  step1,
+  step2,
+  step3,
+
+  /// The worked example beside the small 3×3 grid of the rules page: who
+  /// stands where, what is left, who found it (owner, 2026-12-08).
+  example,
+
+  /// The start of the line of page numbers under a grid: "At most one
+  /// person per row and column." (owner, 2026-12-08; "One per row and per
+  /// column." until then).
+  onePerLine,
+}
+
 abstract class Wording {
   const Wording();
 
@@ -574,4 +694,88 @@ abstract class Wording {
   String get lessonLeaveAsk;
   String get lessonLeave;
   String get lessonStay;
+
+  // ------------------------------------------------------------------
+  // The printed books (docs/features/Books.md; APP-L10N-004, 2026-12-08)
+  // ------------------------------------------------------------------
+  //
+  // The books' own words: everything a page prints that is not a sentence
+  // of the game. Methods, not getters, so that the marked wording of the
+  // screen tests need not list them. Every number is given, never left as
+  // a placeholder: a language puts it where its grammar wants it, with
+  // the plural it asks for.
+
+  /// A fixed line of the books.
+  String bookLine(BookLine line);
+
+  /// A line of the books in the story of [mode].
+  String bookModeLine(BookModeLine line, Mode mode);
+
+  /// The plainer explanation of glossary term [id] of 2026-12-08, or null:
+  /// "Row and column", "Others in the area", "The only one" and
+  /// "Statements about everyone", in the story of [mode] (owner, the review
+  /// of the en-US book; then "Yes, game too, every language", the same
+  /// day). Each language's [termText] answers with it first, so the game's
+  /// cards and the books say one text. Kept in the `<code>_book.dart` files,
+  /// where they were written for the books.
+  String? plainTermText(String id, Mode mode);
+
+  /// The head of a case's pages and of its solution: "Case 12".
+  String bookCase(int number);
+
+  /// Over a chapter's name: "Chapter 1".
+  String bookChapter(int number);
+
+  /// The page a line of a chapter points to: "page 10". [page] is the
+  /// number as the page prints it (the book maker gives a mark it puts a
+  /// page field in place of).
+  String bookPage(String page);
+
+  /// What follows a link under a grid, before the next: ": page 10.".
+  /// [page] as in [bookPage].
+  String bookPageAfter(String page);
+
+  /// Who the line under a case's head counts: "3 people", "4 cats", "5
+  /// friends". [n] is already the count (the kitten counted with the
+  /// cats).
+  String bookCast(int n, Mode mode);
+
+  /// Under an object on a chapter's page that covers more than one
+  /// square: "2 squares", "2 or 3 squares" ([most] the larger size when it
+  /// comes in two).
+  String bookSquares(int squares, [int? most]);
+
+  /// The line of the title page: "60 cases · 12 places · from 4×4 to
+  /// 9×9". [from] and [to] are sizes as the books print them ("4×4").
+  String bookTitleCounts(int cases, int places, String from, String to);
+
+  /// The question the answer is written under, a case of [c] told in
+  /// [mode]: "Who found the ruby?".
+  String bookAsk(CaseDef c, Mode mode);
+
+  /// "Volume 1", in the book's name.
+  String bookVolume(int number);
+
+  /// The language as a book's name says it: "English", "English (US)",
+  /// "Română" (owner, 2026-12-08: the book is "Volume 1", its language and
+  /// its mode).
+  String bookLanguage();
+
+  /// A level in the line of the contents: "very easy" (the list is "(very
+  /// easy, easy)").
+  String bookLevel(Tier tier);
+
+  /// The line at the foot of the shop's first picture: "60 cases · 12
+  /// places · A4 and Letter".
+  String bookPromoCover(int cases, int places);
+
+  /// The first line of the list of what a download holds: "142 pages, full
+  /// colour".
+  String bookPromoPages(int pages);
+
+  /// A line of the same list: "60 cases in 12 chapters".
+  String bookPromoCases(int cases, int chapters);
+
+  /// The title of the shop's picture of the levels: "From 4×4 to 9×9".
+  String bookFromTo(String from, String to);
 }

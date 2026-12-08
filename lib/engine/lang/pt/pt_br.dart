@@ -81,6 +81,7 @@ library;
 import '../../model.dart';
 import '../base.dart';
 import '../language.dart';
+import 'pt_book.dart';
 import 'pt_glossary.dart';
 import 'pt_names.dart';
 import 'pt_statements.dart';
@@ -88,7 +89,15 @@ import 'pt_story.dart';
 import 'pt_ui.dart';
 
 class WordingPtBr extends WordingBase
-    with PtNames, PtCommon, PtStatements, PtStory, PtHints, PtUi, PtGlossary {
+    with
+        PtNames,
+        PtCommon,
+        PtStatements,
+        PtStory,
+        PtHints,
+        PtUi,
+        PtGlossary,
+        PtBook {
   const WordingPtBr();
 
   @override

@@ -1,8 +1,9 @@
 // The colours of each mode (APP-UX-015; owner, 2026-12-03, problem 63:
 // "The design colors should be adapted a bit to each mode"): Detective
 // "Carmine bars, brown frames", Cats "Caramel and peach", Christmas "Pine
-// green and berry red", made by recolouring the one drawn kit; and the
-// detective's hat as tall as the band ("Detective hat too small").
+// green and berry red", made by recolouring the one drawn kit. (The
+// detective's hat, tested here until 2026-12-08, was deleted then at the
+// owner's ruling.)
 import 'dart:typed_data';
 import 'dart:ui' as ui;
 
@@ -71,8 +72,6 @@ void main() {
     // The detective: no band at all, no plaid, no stripe, no hat (owner,
     // 2026-12-04, night: "Everywhere in Detective").
     expect(ModeLook.detective.top, isNull);
-    expect(ModeLook.detective.stripe, isNull);
-    expect(ModeLook.detective.mark, isNull);
     expect(ModeLook.cat.top, 'top_cat');
     expect(ModeLook.christmas.top, 'top_christmas_snow');
   });
@@ -268,20 +267,10 @@ void main() {
     // Without the art's own panels nothing is made, and nothing breaks.
     final bare = Art(const <String, ui.Image>{});
     expect(bare.panelOf(UiArt.panelBar, 'cat'), isNull);
-    expect(bare.opaqueBox('top_detective_mark'), isNull);
   });
 
-  test('APP-UX-015 a mark (the hat and glass until 2026-12-04, laid by no '
-      'mode since "Everywhere in Detective") stands on the foot of the band at '
-      'one and a half times its height, its drawn part only', () {
-    const band = Size(360, ModeLook.bandHeight);
-    const box = Rect.fromLTWH(10, 40, 60, 30);
-    final at = markRect(band, box);
-    expect(at.height, closeTo(ModeLook.bandHeight * 1.5, 0.01));
-    expect(at.center.dx, closeTo(band.width / 2, 0.01));
-    expect(at.bottom, closeTo(band.height, 0.01), reason: 'on its foot');
-    expect(-at.top, lessThanOrEqualTo(ModeLook.rise), reason: 'room above');
-    expect(at.width / at.height, closeTo(box.width / box.height, 0.01));
+  test('APP-UX-015 the opaque box of a drawing is the box of its pixels at '
+      'least half opaque, null when none is', () {
     final rgba = Uint8List(4 * 4)..[2 * 4 + 3] = 255;
     expect(opaqueBoxOf(rgba, 2, 2), const Rect.fromLTRB(0, 1, 1, 2));
     expect(opaqueBoxOf(Uint8List(16), 2, 2), isNull);

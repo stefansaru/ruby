@@ -30,8 +30,9 @@ const Map<String, String> roLessons = <String, String>{
       'Fiecare {one} de aici are un cartonaș. Ce scrie pe cartonaș este adevărat și îți spune unde era {one:acea}.',
   'Your goal':
       'Scopul tău',
-  "Find everyone's square. Exactly one of them shared an [[area|area]] with {V}: that is {culprit}.":
-      'Găsește căsuța fiecăruia. Exact {one:o} a fost în aceeași [[area|zonă]] cu {V}: este {culprit:cine}.',
+  // Owner, 2026-12-08 (the German and Italian walkthrough): the English line changed.
+  "Find everyone's square. Exactly one of them was alone in an [[area|area]] with {V}: that is {culprit}.":
+      'Găsește căsuța fiecăruia. Exact {one:o} a fost într-o [[area|zonă]] doar cu {V}: este {culprit:cine}.',
   '{A} was on a chair':
       '{A} era pe un scaun',
   '**On** an object means being on the square that holds it. This scene has one chair, in the Kitchen.':
@@ -40,9 +41,10 @@ const Map<String, String> roLessons = <String, String>{
       'Pune{A:lpe}',
   "{A}'s card has the thick border: the next square you tap is {A}'s. Tap the chair.":
       'Cartonașul {A:gen} are chenarul gros: următoarea căsuță pe care o atingi va fi a {A:gen}. Atinge scaunul.',
-  'One in each row and column':
-      // owner, 2026-12-06 (review walkthrough).
-      'Unul pe rând și pe coloană',
+  // Owner, 2026-12-08 (the German and Italian walkthrough): the English line changed.
+  'At most one per row and column':
+      // owner, 2026-12-06 (review walkthrough); "Cel mult": owner, 2026-12-08.
+      'Cel mult unul pe rând și pe coloană',
   "No two share a row or a column. Nobody else can be in {A}'s row or column, so the game crosses those squares out.":
       // owner, 2026-12-06 (review walkthrough); "câte" dropped (owner,
       // 2026-12-08, row 18: "câte doi" read as pairs).
@@ -426,10 +428,11 @@ const Map<String, String> roLessons = <String, String>{
       'Atinge căsuța de pe terasă.',
   'More in one area':
       'Mai mulți într-o zonă',
-  'Counting {V}, **more** were in the Garden than in the Lobby. Nobody is left for the Lobby, so someone was in the Garden. {TheV} is with {D}, so it is {A}.':
-      // owner, 2026-12-06 (review walkthrough); "Dacă numărăm", the
-      // statements' lead-in (owner, 2026-12-08, row 2).
-      'Dacă numărăm și {V}, în grădină erau **mai mulți** decât în hol. În hol nu mai poate fi nimeni, deci cineva era în grădină. {TheV} este cu {D}, așa că în grădină era {A}.',
+  'Count the {ones} and {V}. The total in the Garden was **greater** than the total in the Lobby. Nobody is left for the Lobby, so someone was in the Garden. {TheV} is with {D}, so it is {A}.':
+      // owner, 2026-12-06 (review walkthrough); the statement's two
+      // sentences (owner, 2026-12-08, the en-US book review; "Dacă numărăm
+      // și {V}, în grădină erau mai mulți decât în hol." until then).
+      'Numără {ones:le} și {V}. În grădină, totalul era **mai mare** decât în hol. În hol nu mai poate fi nimeni, deci cineva era în grădină. {TheV} este cu {D}, așa că în grădină era {A}.',
   'In the Garden, columns 1, 3 and 4 are taken.':
       'În grădină, coloanele 1, 3 și 4 sunt ocupate.',
   'Row 4 and column 5 are left.':
@@ -487,8 +490,8 @@ const Map<String, String> roLessons = <String, String>{
       'Două grile, aceeași grilă, aceeași poziție pe altă grilă',
   'Two grids':
       'Două grile',
-  'This case has [[twogrids|two grids]]. The rule of one {one} per row and column holds **inside each grid**. A row Downstairs has nothing to do with a row Upstairs.':
-      'Acest caz are [[twogrids|două grile]]. Regula cu {one:osingura} pe rând și pe coloană este valabilă **în fiecare grilă** separat. Un rând de la parter nu are nicio legătură cu un rând de la etaj.',
+  'This case has [[twogrids|two grids]]. The rule of at most one {one} per row and column holds **inside each grid**. A row Downstairs has nothing to do with a row Upstairs.':
+      'Acest caz are [[twogrids|două grile]]. Regula „cel mult {one:o} pe rând și pe coloană” este valabilă **în fiecare grilă** separat. Un rând de la parter nu are nicio legătură cu un rând de la etaj.',
   'Its own numbers':
       'Numere proprii',
   'Each [[grid|grid]] has its own rows and columns, numbered from 1, so a statement says which grid it means. Anyone can be on either grid.':
@@ -566,9 +569,10 @@ const Map<String, String> roLessons = <String, String>{
       'Un caz cu o regulă proprie: nimeni nu are vecini',
   'A rule for this case':
       'O regulă pentru acest caz',
-  'A case can have a rule of its own, shown above the statements. Here no two {ones} were next to each other, **not even diagonally**.':
-      // owner, 2026-12-06 (review walkthrough).
-      'Un caz poate avea o regulă proprie, afișată deasupra afirmațiilor. Aici, nicio pereche de {ones} nu ocupa căsuțe vecine, **nici măcar pe diagonală**.',
+  'A case can have a rule of its own, shown above the statements. Here no two {ones} were next to each other, **not even diagonally**, and {V} was next to nobody.':
+      // owner, 2026-12-06 (review walkthrough); the find named, as the
+      // rule line names it (owner, 2026-12-08, the en-US book review).
+      'Un caz poate avea o regulă proprie, afișată deasupra afirmațiilor. Aici, nicio pereche de {ones} nu ocupa căsuțe vecine, **nici măcar pe diagonală**, iar {V} nu era pe o căsuță vecină cu cea a cuiva.',
   '{D} and {A}':
       '{D} și {A}',
   '{D} was exactly 1 column to the right of {A}. So {A} is in a corner of column 1, not of column 5, and {D} is in column 2. The Station has one square there.':
@@ -597,12 +601,13 @@ const Map<String, String> roLessons = <String, String>{
       // cu nimeni").
       'Au rămas rândul 5 și coloana 4, iar căsuța unde se întâlnesc nu este vecină cu nicio căsuță ocupată.',
   // ---- lesson-13 ----
-  'One Liar':
-      'Un mincinos',
+  // Owner, 2026-12-08 (the German and Italian walkthrough): the English line changed.
+  'One False Statement':
+      'O afirmație falsă',
   'A case with its own rule: one statement is false':
       'Un caz cu o regulă proprie: o afirmație este falsă',
-  'One liar':
-      'Un singur mincinos',
+  'One false statement':
+      'O afirmație falsă',
   'The rule of this case: exactly **one** statement is false. All the others are true.':
       'Regula acestui caz: exact **o** afirmație este falsă. Toate celelalte sunt adevărate.',
   'Two that cannot both be true':

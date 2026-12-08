@@ -409,7 +409,8 @@ mixin FrStatements on WordingBase, FrCommon {
   }
 
   /// The start of a statement that is true of nobody in a group: "Aucun
-  /// **homme**", "**Personne**", "Aucune personne **avec** un **chapeau**".
+  /// **homme**", "**Personne**", "Aucune personne **qui portait** un
+  /// **chapeau**".
   ///
   /// "**Aucun**" in bold: it carries the English "not" (ChatGPT + Gemini
   /// (second opinion), 2026-12-06; plain until then).
@@ -421,8 +422,10 @@ mixin FrStatements on WordingBase, FrCommon {
     }
     if (s.trait == null) return '**${term('general', 'Personne')}**';
     final (one, _, fem) = folk(c, mode, find);
+    // "qui portait", as [who] says it: "Nobody wearing a scarf" (owner,
+    // 2026-12-08, the en-US book review; "avec" until then).
     return '**${fem ? 'Aucune' : 'Aucun'}** $one '
-        '**${term('general', s.negate ? 'sans' : 'avec')}** '
+        '**${term('general', s.negate ? 'sans' : 'qui portait')}** '
         '${s.negate ? notWorn(s.trait!) : worn(s.trait!)}';
   }
 
@@ -597,6 +600,23 @@ mixin FrStatements on WordingBase, FrCommon {
         return '**${term('except', 'Tous sauf')}** $him '
             '${phrase(c, inner, plural: true, poss: 'leur', mode: mode)}. '
             '$theThingFirst aussi.';
+      case Count(:final CellTest test, :final int count)
+          when count == 0 && test is! Not:
+        // "Personne n'était dans le canoë, et le portefeuille n'y était pas
+        // non plus." (owner, 2026-12-08, the en-US book review, in every
+        // language; "En comptant le portefeuille, il y en avait exactement
+        // 0 dans le canoë." until then). "n'y était pas" only of a place;
+        // beside, seeing and a line's object: "Le portefeuille non plus."
+        final none =
+            "**${term('general', 'Personne')}** "
+            '${phrase(c, test, neg: FrNeg.bare, mode: mode)}';
+        final place = switch (test) {
+          BesideKind() || Sees() || LineHas() => false,
+          _ => true,
+        };
+        return place
+            ? "$none, et $theThing n'y $etait pas non plus."
+            : '$none. ${capital(theThing)} non plus.';
       case Count(:final CellTest test, :final int count):
         final many = count > 1;
         // "il y en avait exactement 2 dans la Cuisine", not a bare number
@@ -632,8 +652,13 @@ mixin FrStatements on WordingBase, FrCommon {
         // the ruby or the mouse is counted (2026-12-07, open rows: agent,
         // Gemini, ChatGPT final; "Il y avait plus de monde" from the French
         // reader of 2026-12-03 until then).
-        return 'En comptant $theThing, il y en avait '
-            '**${term('general', 'plus')}** $there '
+        // Two sentences, what is counted and then the comparison (owner,
+        // 2026-12-08, the en-US book review, in every language; "En
+        // comptant le rubis, il y en avait plus dans X que dans Y." until
+        // then).
+        final (_, ones, _) = folk(c, mode, find);
+        return 'Comptez les $ones et $theThing. Le total était '
+            '**${term('general', 'plus grand')}** $there '
             '${frQue(than)}$than.';
       case Group(who: final Selector sel, :final CellTest test):
         final (CellTest inner, bool denied) = _unwrap(test);
@@ -653,6 +678,24 @@ mixin FrStatements on WordingBase, FrCommon {
   }
 
   // ---- case rules ---------------------------------------------------------
+
+  /// The no-touching rule: "Aucune personne n'était sur une case voisine
+  /// de celle d'une autre, **même pas en diagonale**, et le rubis n'était
+  /// voisin de personne." (owner, 2026-12-08, the en-US book review,
+  /// "Clearer, game and books": the cast named, and the find, which the
+  /// rule binds too; "Aucun n'était sur une case voisine de celle d'un
+  /// autre, même pas en diagonale." until then). Said by the hint too.
+  String noTouchLine(CaseDef c, Mode mode) {
+    final find = findOf(c, mode);
+    final (one, _, fem) = folk(c, mode, find);
+    final thing = findEntry(find).noun;
+    final etait = thing.plural ? 'étaient' : 'était';
+    final voisin = '${thing.fem ? 'voisine' : 'voisin'}${thing.plural ? 's' : ''}';
+    return "${fem ? 'Aucune' : 'Aucun'} $one n'était sur une case voisine "
+        "de celle ${fem ? "d'une autre" : "d'un autre"}, "
+        "**même pas en diagonale**, et ${thing.theWord} n'$etait $voisin "
+        'de personne.';
+  }
 
   @override
   List<String> rules(CaseDef c, Mode mode) {
@@ -676,12 +719,18 @@ mixin FrStatements on WordingBase, FrCommon {
       // "voisine de celle d'un autre": a square is next to a square, as the
       // glossary says (ChatGPT + Gemini (second opinion), 2026-12-06;
       // "voisine d'un autre" until then).
+      out.add(noTouchLine(c, mode));
+    }
+    // Which statements, and that the others are true (owner, 2026-12-08,
+    // the en-US book review, "Clearer, game and books"; "Exactement
+    // **une** déclaration est **fausse**." until then).
+    if (c.liar) {
+      final (_, ones, _) = folk(c, mode, findOf(c, mode));
       out.add(
-        "${nobodyNear(c, mode)} n'était sur une case voisine de celle d'un "
-        'autre, **même pas en diagonale**.',
+        'Exactement **une** des déclarations sur les cartes des $ones est '
+        '**fausse** ; toutes les autres sont vraies.',
       );
     }
-    if (c.liar) out.add('Exactement **une** déclaration est **fausse**.');
     // The closed water of a Cats case (GEN-070; owner, 2026-12-04,
     // "Approve all"); plain, "Cats don't go in the water.", since
     // 2026-12-05 (owner, problem 86). Agent draft (TODO 142).

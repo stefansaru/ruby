@@ -68,7 +68,7 @@ mixin EnStory on WordingBase, EnCommon {
         ? ''
         : '${objectPrep(c, at.kind, mode)} the ${objectName(c, at.kind)} ';
     return '**$taker** ${findDid(find)} the ${findName(find)} '
-        '$on${areaPrep(c, at.area)} the ${boldArea(c, at.area)}.';
+        '$on${areaPrep(c, at.area)} ${theArea(c, at.area)}.';
   }
 
   @override
@@ -266,8 +266,9 @@ mixin EnHints on WordingBase, EnCommon, EnStatements, EnStory {
       return barredRule(c, c.barred[barredOfIndex(index)], mode);
     }
     if (index == noTouchRule) {
-      // A ruby is no person: the rule names nobody (2026-12-02).
-      return 'No two were next to each other.';
+      // The rule as the case says it (owner, 2026-12-08; "No two were
+      // next to each other." until then).
+      return noTouchLine(c, mode);
     }
     final what = c.clues[index];
     // The statement keeps its links: a hint's words open the glossary as

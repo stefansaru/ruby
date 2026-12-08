@@ -218,7 +218,7 @@ mixin PtHints on WordingBase, PtNames, PtCommon, PtStatements, PtStory {
   ) {
     final who = quem(c, person, mode);
     final there = quem(c, other, mode, first: true);
-    final rule = semVizinhos();
+    final rule = semVizinhos(c, mode);
     return switch (clash) {
       Clash.row =>
         '$there já está nesta linha, por isso $who não pode ficar aqui.',
@@ -386,7 +386,8 @@ mixin PtHints on WordingBase, PtNames, PtCommon, PtStatements, PtStory {
     if (barredOfIndex(index) >= 0) {
       return barredRule(c, c.barred[barredOfIndex(index)], mode);
     }
-    if (index == noTouchRule) return semVizinhos();
+    // The rule as the case says it (owner, 2026-12-08).
+    if (index == noTouchRule) return semVizinhos(c, mode);
     final what = c.clues[index];
     // The statement keeps its links, as in English (2026-12-02).
     final text = clue(c, what, mode);

@@ -104,11 +104,11 @@ LESSONS = [
     ("The goal, the grid, the cards, and placing everyone", True, [
         say("The scene", "This is where {V} went missing. Thick walls split the squares into [[area|areas]]. Each area's name hangs on a tab.", GRID),
         say("The cards", "Everyone who was here has a card. What a card says is true, and it tells you where that {one} was.", CARDS),
-        say("Your goal", "Find everyone's square. Exactly one of them shared an [[area|area]] with {V}: that is {culprit}.", card("V")),
+        say("Your goal", "Find everyone's square. Exactly one of them was alone in an [[area|area]] with {V}: that is {culprit}.", card("V")),  # owner, 2026-12-08 (the rule's own words; "shared an area with" until then)
         say("{A} was on a chair", "**On** an object means being on the square that holds it. This scene has one chair, in the Kitchen.", sq("B2")),
         place("Place {A}", "{A}'s card has the thick border: the next square you tap is {A}'s. Tap the chair.", "A", "B2"),
-        say("One in each row and column", "No two share a row or a column. Nobody else can be in {A}'s row or column, so the game crosses those squares out.",
-            sq("A2", "C2", "D2", "B1", "B3", "B4")),
+        say("At most one per row and column", "No two share a row or a column. Nobody else can be in {A}'s row or column, so the game crosses those squares out.",
+            sq("A2", "C2", "D2", "B1", "B3", "B4")),  # owner, 2026-12-08 ("at most one": a row may be empty; "One in each row and column" until then)
         say("Squares have names", "Columns and rows have numbers: columns from the left, rows from the top. {A} is on **{sq:B2}**.", GRID),
         say("Beside the rose bush", "**Beside** means directly above, below, left or right, in the [[samearea|same area]]. Three squares are beside the rose bush.", sq("D1", "C2", "D3")),
         place("Place {B}", "{B} was beside a rose bush and in **row 1**. Only one of the three squares is in row 1.", "B", "D1"),
@@ -221,7 +221,7 @@ LESSONS = [
         say("Where {D} was", "{D} was in row 3. The Restaurant has no free square in rows 4 and 5, and the Lobby's only one is in {D}'s own column. The Terrace has one.",
             sq("B3", "D3", "E3")),
         place("Place {D}", "Tap the square on the Terrace.", "D", "D3"),
-        say("More in one area", "Counting {V}, **more** were in the Garden than in the Lobby. Nobody is left for the Lobby, so someone was in the Garden. {TheV} is with {D}, so it is {A}.", area("Garden")),
+        say("More in one area", "Count the {ones} and {V}. The total in the Garden was **greater** than the total in the Lobby. Nobody is left for the Lobby, so someone was in the Garden. {TheV} is with {D}, so it is {A}.", area("Garden")),
         place("Place {A}", "In the Garden, columns 1, 3 and 4 are taken.", "A", "B5"),
         place("The last square", "Row 4 and column 5 are left.", "V", "E4"),
         tip("A tip for later", "{TheV} shares an [[area|area]] with exactly one {one}. So {V} is never in the area of someone who was alone, or alone with somebody else."),
@@ -243,7 +243,7 @@ LESSONS = [
         place("The last square", "Row 3 and column 4 are left.", "V", "D3"),
     ]),
     ("Two grids, the same grid, the same position on another grid", True, [
-        say("Two grids", "This case has [[twogrids|two grids]]. The rule of one {one} per row and column holds **inside each grid**. A row Downstairs has nothing to do with a row Upstairs.",
+        say("Two grids", "This case has [[twogrids|two grids]]. The rule of at most one {one} per row and column holds **inside each grid**. A row Downstairs has nothing to do with a row Upstairs.",
             sq("1:A1", "1:B1", "1:C1", "1:A2", "1:B2", "1:C2", "1:A3", "1:B3", "1:C3", "2:A1", "2:B1", "2:C1", "2:A2", "2:B2", "2:C2", "2:A3", "2:B3", "2:C3")),
         say("Its own numbers", "Each [[grid|grid]] has its own rows and columns, numbered from 1, so a statement says which grid it means. Anyone can be on either grid.",
             "Spot.grid(1)"),
@@ -273,7 +273,7 @@ LESSONS = [
         tip("Steps are never diagonal", "One square up and one to the right is 2 steps, not 1. Count the rows apart, then the columns apart, and add them."),
     ]),
     ("A case with its own rule: nobody next to anybody", True, [
-        say("A rule for this case", "A case can have a rule of its own, shown above the statements. Here no two {ones} were next to each other, **not even diagonally**.", RULES),
+        say("A rule for this case", "A case can have a rule of its own, shown above the statements. Here no two {ones} were next to each other, **not even diagonally**, and {V} was next to nobody.", RULES),
         say("{D} and {A}", "{D} was exactly 1 column to the right of {A}. So {A} is in a corner of column 1, not of column 5, and {D} is in column 2. The Station has one square there.", sq("B4")),
         place("Place {D}", "Tap {sq:B4}.", "D", "B4"),
         say("Crossed out all round", "The game also crosses out every square that touches {D}, corners included.", sq("A3", "B3", "C3", "A4", "C4", "A5", "B5", "C5")),
@@ -284,7 +284,7 @@ LESSONS = [
               "D5"),
     ]),
     ("A case with its own rule: one statement is false", True, [
-        say("One liar", "The rule of this case: exactly **one** statement is false. All the others are true.", RULES),
+        say("One false statement", "The rule of this case: exactly **one** statement is false. All the others are true.", RULES),  # owner, 2026-12-08 ("One liar" until then)
         say("Two that cannot both be true", "{A} says: in row 1, and on a chair. Row 1 has no chair. One of the two is the lie.", card("A")),
         say("So the others are true", "There is only one lie, and it is one of {A}'s. Everything {B} and {C} say is true.", CARDS),
         place("Place {B}", "In the Hall, in a corner of the [[grid|grid]].", "B", "A4"),

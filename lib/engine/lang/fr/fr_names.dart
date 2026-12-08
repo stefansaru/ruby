@@ -946,7 +946,9 @@ const Map<String, String> frPlaces = <String, String>{
   'flats': 'Immeuble',
   // 13 letters for about 16, and not the name of a supermarket chain
   // (ChatGPT + Gemini review, 2026-12-06; "Carrefour de Paris" until then).
-  'paris': 'Rues de Paris',
+  // Owner, 2026-12-08: "rename everywhere 'Paris crossroads' to simply
+  // 'Paris'" ("Rues de Paris" until then).
+  'paris': 'Paris',
   'flowers': 'Marché aux fleurs',
   'festival': 'Festival de musique',
   'desert': 'Oasis du désert',

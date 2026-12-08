@@ -69,15 +69,38 @@ const Set<String> enOnAreas = <String>{
   'Jetty', 'Pier', 'Island', 'Lawn', 'Snowy Lawn', 'Path', 'Snowy Path',
   'Slope', 'Summit', 'Shore', 'Rocks', 'Porch', 'Open Ice', 'Frozen Pond',
   'Sledge Hill', 'Ice Rink', 'Skating Rink',
-  // Problem 80 (2026-12-04): on the Pavement and on the Campsite; the
-  // Ski Lift, now the Base Station, is an area one is "in".
-  'Kiosk Corner', 'Tents',
+  // Problem 80 (2026-12-04): on the Pavement; the Ski Lift, now the Base
+  // Station, is an area one is "in". The Campsite moved to [enAtAreas] on
+  // 2026-12-08.
+  'Kiosk Corner',
   // Problem 108 (owner, 2026-12-05): the Fire Escape became the Balcony,
   // which one is "on", as in every other language ("pe balcon").
   'Balcony',
   // The Flower Paths (shown so since 2026-12-06, owner): on a path.
   'Flower Rows',
 };
+
+/// The areas one is "at": "at the **Campsite**" (owner, 2026-12-08, the
+/// en-US book review: "on the Campsite" read wrong to an American and a
+/// British reader alike). The Tents show as "Campsite" (`enAreas`); the
+/// Campsite of `more_settings.dart` is keyed so. "on" from 2026-12-04.
+const Set<String> enAtAreas = <String>{'Tents', 'Campsite'};
+
+/// The areas English names with no "the": "in **First Class**" (owner,
+/// 2026-12-08, the en-US book review: "in the First Class" is not
+/// English). Keyed by the English (UK) name of the area.
+const Set<String> enBareAreas = <String>{'First Class', 'Second Class'};
+
+/// "at", "on" or "in" before the area keyed [key] ([enAtAreas],
+/// [enOnAreas]).
+String enAreaPrep(String key) => enAtAreas.contains(key)
+    ? 'at'
+    : enOnAreas.contains(key)
+    ? 'on'
+    : 'in';
+
+/// "the " before the area keyed [key], or nothing ([enBareAreas]).
+String enAreaThe(String key) => enBareAreas.contains(key) ? '' : 'the ';
 
 /// The objects one is "in" and not "on": "She was in a **tree**" (owner,
 /// 2026-12-04, GEN-070: "Yes, these six"). Only a cat can be on these
@@ -101,9 +124,8 @@ mixin EnCommon on WordingBase {
   /// The name of object [kind] as a rule line says it: in the plural when
   /// the case has two or more ([severalOf]; owner, 2026-12-07, problem
   /// 127): "except the potted plants".
-  String ruleObjectName(CaseDef c, int kind) => severalOf(c, kind)
-      ? enPlural(objectName(c, kind))
-      : objectName(c, kind);
+  String ruleObjectName(CaseDef c, int kind) =>
+      severalOf(c, kind) ? enPlural(objectName(c, kind)) : objectName(c, kind);
 
   /// The area [a] of case [c]: "Kitchen". Asked for with the case's place,
   /// as every area is (English has one word for every place).
@@ -116,9 +138,13 @@ mixin EnCommon on WordingBase {
       ? 'in'
       : 'on';
 
-  /// "in" or "on" before the area [a] of case [c] ([enOnAreas]).
-  String areaPrep(CaseDef c, int a) =>
-      enOnAreas.contains(c.areas[a].name) ? 'on' : 'in';
+  /// "in", "on" or "at" before the area [a] of case [c] ([enAreaPrep]).
+  String areaPrep(CaseDef c, int a) => enAreaPrep(c.areas[a].name);
+
+  /// "the **Kitchen**", or "**First Class**" with no article
+  /// ([enBareAreas]; owner, 2026-12-08).
+  String theArea(CaseDef c, int a) =>
+      '${enAreaThe(c.areas[a].name)}${boldArea(c, a)}';
 
   /// "**Kitchen**", bold and linked to area [a]: a tap lights its squares
   /// (owner, 2026-12-07, problem 111: "Everywhere tappable"; plain bold
@@ -246,14 +272,18 @@ mixin EnStatements on WordingBase, EnCommon {
         );
       case InArea(:final Set<int> areas):
         // "in the Kitchen", "in the Kitchen or the Hall", "in the Kitchen
-        // or on the Terrace": the word is said again only when it changes;
-        // the first opens its card.
+        // or on the Terrace": the word is said again only when it changes,
+        // or when an area has no "the" ("in First Class or in the
+        // Restaurant", owner 2026-12-08); the first opens its card.
         final list = areas.toList();
+        bool bare(int i) => enBareAreas.contains(c.areas[list[i]].name);
         String at(int i) {
           final prep = areaPrep(c, list[i]);
-          final the = 'the ${boldArea(c, list[i])}';
+          final the = theArea(c, list[i]);
           if (i == 0) return '${term('in', prep)} $the';
-          return prep == areaPrep(c, list[i - 1]) ? the : '$prep $the';
+          return prep == areaPrep(c, list[i - 1]) && !bare(i) && !bare(i - 1)
+              ? the
+              : '$prep $the';
         }
 
         return '$be ${joined(<String>[for (var i = 0; i < list.length; i++) at(i)], 'or')}';
@@ -346,6 +376,31 @@ mixin EnStatements on WordingBase, EnCommon {
     return 'Everyone **${term('general', s.negate ? 'without' : 'with')}** '
         '${worn(s.trait!)}';
   }
+
+  /// "**Nobody** wearing a **scarf**", "No **man**", "**Nobody**": the
+  /// start of a denied statement about a group (owner, 2026-12-08, the
+  /// en-US book review: "Nobody wearing a scarf was on the edge of the
+  /// grid." for "Everyone with a scarf was not on the edge of the grid.").
+  String nobody(Selector s, CaseDef c, Mode mode) {
+    if (s.gender == Gender.male) {
+      return 'No **${term('general', man(c, mode))}**';
+    }
+    if (s.gender == Gender.female) {
+      return 'No **${term('general', woman(c, mode))}**';
+    }
+    if (s.trait == null) return '**${term('general', 'Nobody')}**';
+    return '**${term('general', 'Nobody')}** '
+        '${s.negate ? '**without**' : 'wearing'} ${worn(s.trait!)}';
+  }
+
+  /// The word a denied [test] repeats after "neither": "was", "could",
+  /// "did" ("and neither could the ruby").
+  String _auxOf(CellTest test) => switch (test) {
+    Sees() => 'could',
+    LineHas() => 'did',
+    BesideKind(:final int? exactly) when exactly != null => 'did',
+    _ => 'was',
+  };
 
   /// The sentence shown to the player for [clue], in the story of [mode].
   ///
@@ -458,16 +513,53 @@ mixin EnStatements on WordingBase, EnCommon {
             '${phrase(c, test, 'their', mode: mode)}';
         return '$only; $thing ${phrase(c, test, 'its', neg: true, mode: mode)}.';
       case AllOthers(:final CellTest test):
+        // Denied: "Nobody except him was in the Kitchen, and neither was
+        // the ruby." (owner, 2026-12-08, the German and Italian walkthrough:
+        // "Everyone except him, and the ruby too, were not in ..." until
+        // then; the same meaning, said as every other language says it).
+        if (test case Not(:final CellTest inner) when inner is! Not) {
+          final aux = _auxOf(inner);
+          return '**${term('except', 'Nobody except')}** $him '
+              '${phrase(c, inner, 'their', mode: mode)}, and neither $aux '
+              '$thing.';
+        }
         return '**${term('except', 'Everyone except')}** $him, and $thing '
             'too, ${phrase(c, test, 'their', mode: mode)}.';
+      case Count(:final CellTest test, :final int count)
+          when count == 0 && test is! Not:
+        // "No one was in the canoe, and the wallet wasn't there either."
+        // (owner, 2026-12-08, the en-US book review; "Counting the wallet,
+        // exactly 0 were in the canoe." until then). A test that is no
+        // place says it as the denied "except" does: "and neither could
+        // the wallet". A denied test keeps the counting form ("No one was
+        // not ..." is no English).
+        final none = '**${term('general', 'No one')}**';
+        final said = '$none ${phrase(c, test, 'their', mode: mode)}';
+        final aux = _auxOf(test);
+        // "No one was beside a table, and neither was the wallet": "there"
+        // would not say beside what.
+        return aux == 'was' && test is! BesideKind
+            ? "$said, and $thing wasn't there either."
+            : '$said, and neither $aux $thing.';
       case Count(:final CellTest test, :final int count):
         final they =
             'Counting $thing, ${term('general', 'exactly')} **$count**';
         return '$they ${phrase(c, test, 'their', plural: count != 1, mode: mode)}.';
       case More(:final int more, :final int fewer):
-        return 'Counting $thing, **${term('general', 'more')}** were '
-            '${areaPrep(c, more)} the ${boldArea(c, more)} than '
-            '${areaPrep(c, fewer)} the ${boldArea(c, fewer)}.';
+        // Two sentences (owner, 2026-12-08, the en-US book review;
+        // "Counting the piggy bank, more were in the Pool than in the Bar."
+        // until then): what is counted, then the comparison.
+        return 'Count the ${ones(c, mode)} and $thing. The total '
+            '${areaPrep(c, more)} ${theArea(c, more)} was '
+            '**${term('general', 'greater')}** than the total '
+            '${areaPrep(c, fewer)} ${theArea(c, fewer)}.';
+      case Group(who: final Selector sel, :final CellTest test)
+          when test is Not && test.inner is! Not:
+        // "Nobody wearing a scarf was on the edge of the grid." (owner,
+        // 2026-12-08, the en-US book review; "Everyone with a scarf was
+        // not on the edge of the grid." until then).
+        return '${nobody(sel, c, mode)} '
+            '${phrase(c, test.inner, 'their', mode: mode)}.';
       case Group(who: final Selector sel, :final CellTest test):
         return '${everyone(sel, c, mode)} ${phrase(c, test, 'their', mode: mode)}.';
       case Negated(:final Clue inner):
@@ -498,9 +590,17 @@ mixin EnStatements on WordingBase, EnCommon {
       // no friend and a ruby no person: it names nobody. (Until 2026-12-02
       // the detective's said "No two people", when the silent piece could
       // be a victim; GEN-059.)
-      out.add('No two were next to each other, **not even diagonally**.');
+      out.add(noTouchLine(c, mode));
     }
-    if (c.liar) out.add('Exactly **one** statement is **false**.');
+    // Owner, 2026-12-08 (the en-US book review, "Clearer, game and
+    // books"): which statements, and that the others are true. "Exactly
+    // **one** statement is **false**." until then.
+    if (c.liar) {
+      out.add(
+        'Exactly **one** statement on the ${_whose(ones(c, mode))} cards is '
+        '**false**; all the others are true.',
+      );
+    }
     // The closed water of a Cats case (GEN-070; owner, 2026-12-04, "Approve
     // all"). Plain since 2026-12-05 (owner, problem 86: "instead of 'Regula:
     // Nicio pisica nu intra in apa' we should have simply 'Pisicile nu intra
@@ -524,6 +624,21 @@ mixin EnStatements on WordingBase, EnCommon {
     return out;
   }
 
+  /// "people's", "cats'", "friends'".
+  String _whose(String plural) =>
+      plural.endsWith('s') ? "$plural'" : "$plural's";
+
+  /// The no-touching rule of [c]: "No two people were next to each other,
+  /// **not even diagonally**, and the ruby was next to nobody." (owner,
+  /// 2026-12-08, the en-US book review, "Clearer, game and books": the
+  /// rule binds the find too, and now says so; "No two were next to each
+  /// other, not even diagonally." from 2026-12-02 until then, naming
+  /// nobody because the silent piece is no person).
+  String noTouchLine(CaseDef c, Mode mode) =>
+      'No two ${ones(c, mode)} were next to each other, '
+      '**not even diagonally**, and the ${findName(findOf(c, mode))} was '
+      'next to nobody.';
+
   /// The cats' climbing line of [c] (GEN-073 as amended on 2026-12-05;
   /// owner, problem 102, "List, or 'all but'", approved English).
   @override
@@ -542,7 +657,7 @@ mixin EnStatements on WordingBase, EnCommon {
       // "on the crate and in the cardboard box" ([enInKinds]).
       ClimbForm.list =>
         'Cats can also sit '
-            '${places(<(String, String)>[for (final k in kinds) (objectPrep(c, k, Mode.cat), named(k))], 'and')}.',
+            '${places(<(String, String)>[for (final k in kinds) (objectPrep(c, k, Mode.cat), 'the ${named(k)}')], 'and')}.',
     };
   }
 
@@ -554,10 +669,14 @@ mixin EnStatements on WordingBase, EnCommon {
   /// "in the Saddlery or the Shed", "on the Frozen Pond and in the
   /// Paddock": each item a preposition and a name, the preposition said
   /// again only when it changes (as the statements do).
+  /// Each name comes with its "the" ("the chair", "First Class"): the
+  /// preposition is said again before a name with none (owner, 2026-12-08).
   String places(List<(String, String)> items, String joiner) {
-    String at(int i) => i == 0 || items[i].$1 != items[i - 1].$1
-        ? '${items[i].$1} the ${items[i].$2}'
-        : 'the ${items[i].$2}';
+    bool bare(int i) => !items[i].$2.startsWith('the ');
+    String at(int i) =>
+        i == 0 || items[i].$1 != items[i - 1].$1 || bare(i) || bare(i - 1)
+        ? '${items[i].$1} ${items[i].$2}'
+        : items[i].$2;
     return joined(<String>[
       for (var i = 0; i < items.length; i++) at(i),
     ], joiner);
@@ -575,7 +694,11 @@ mixin EnStatements on WordingBase, EnCommon {
     // Each area and object named is a link (owner, 2026-12-07, problem
     // 111: "Objects and areas"); the words read the same.
     final areas = <(String, String)>[
-      for (final a in line.areas) (areaPrep(c, a), areaMark(a, areaName(c, a))),
+      for (final a in line.areas)
+        (
+          areaPrep(c, a),
+          '${enAreaThe(c.areas[a].name)}${areaMark(a, areaName(c, a))}',
+        ),
     ];
     // The objects it keeps them off, each with its own word: "on the
     // chair", "in the car", "on the sleigh" (problems 105 and 106).
@@ -585,7 +708,7 @@ mixin EnStatements on WordingBase, EnCommon {
           onVehicles.contains(c.kinds[k].name)
               ? 'on'
               : objectPrep(c, k, Mode.christmas),
-          objectMark(c.kinds[k], ruleObjectName(c, k)),
+          'the ${objectMark(c.kinds[k], ruleObjectName(c, k))}',
         ),
     ];
     final never = kinds.isEmpty ? '' : ', never ${places(kinds, 'or')}';

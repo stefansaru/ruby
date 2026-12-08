@@ -1516,7 +1516,7 @@ solution A=1:6:5 B=1:2:4 C=1:3:1 D=1:5:2 E=1:4:3 V=1:1:6
 ''',
   '''
 case normal-037
-title The Last Gold Coin in the Hall
+title The Last Gold Coin in the Garage
 setting home
 area A Living Room
 area B Garage
@@ -1601,7 +1601,7 @@ solution A=1:3:2 B=1:5:5 C=1:1:6 D=1:6:4 E=1:2:1 V=1:4:3
 ''',
   '''
 case normal-039
-title The Moonlit Key in the Pines
+title The Moonlit Key in the Cave
 setting forest
 area A Clearing
 area B Cave
@@ -1642,7 +1642,7 @@ solution A=1:2:4 B=1:5:2 C=1:1:6 D=1:6:1 E=1:4:3 V=1:3:5
 ''',
   '''
 case normal-040
-title The Moonlit Piggy Bank in the Bank
+title The Moonlit Piggy Bank in the Cafe
 setting city
 area A Shop
 area B Park
@@ -1728,7 +1728,7 @@ solution A=1:5:2 B=1:1:4 C=1:4:6 D=1:2:5 E=1:6:1 V=1:3:3
 ''',
   '''
 case normal-042
-title The Last Wallet in the Hall
+title The Last Wallet in the Canteen
 setting school
 area A Library
 area B Canteen

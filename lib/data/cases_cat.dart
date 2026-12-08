@@ -229,7 +229,7 @@ kind y block long table
 kind h sit chair
 kind t sit tree
 climb y
-grid Paris_Crossroads 4 4
+grid Paris 4 4
 A.. A01 A.. A..
 A.. A01 A.. A..
 B.. Bh. Ct. C..
@@ -553,7 +553,7 @@ kind h sit chair
 kind k block kiosk
 kind e sit statue
 climb a k
-grid Paris_Crossroads 4 4
+grid Paris 4 4
 B.. B.. B.. B..
 Bk. B.. A.. A..
 C.. Ah. Aa. A..
@@ -866,7 +866,7 @@ kind v block counter
 kind n sit long bench
 kind u block umbrella
 climb v
-grid Paris_Crossroads 4 4
+grid Paris 4 4
 B.. B.. B.. B..
 Bn2 Bn2 Bn2 B..
 A.. Av1 Av1 A..
@@ -1197,7 +1197,7 @@ kind z sit corner bench
 kind u block umbrella
 kind v block counter
 climb v
-grid Paris_Crossroads 4 4
+grid Paris 4 4
 B.. Bu. C.. Cv2
 A.. A.. Az1 Cv2
 A.. Az1 Az1 C..
@@ -1518,7 +1518,7 @@ kind e sit statue
 kind a block table
 kind h sit chair
 climb k a
-grid Paris_Crossroads 4 4
+grid Paris 4 4
 A.. A.. Ch. C..
 Ak. A.. Ca. B..
 A.. A.. B.. Be.
@@ -1837,7 +1837,7 @@ kind k block kiosk
 kind d block bookshelf
 kind t sit tree
 climb k d
-grid Paris_Crossroads 4 4
+grid Paris 4 4
 Bd. B.. B.. B..
 B.. A.. Ak. Bd.
 A.. A.. A.. B..
@@ -2157,7 +2157,7 @@ kind y block long table
 kind h sit chair
 kind e sit statue
 climb 2 y
-grid Paris_Crossroads 4 4
+grid Paris 4 4
 B.. B.. C.. Ce.
 B.. B.. C.. C..
 Bh. By2 A21 A21
@@ -2479,7 +2479,7 @@ kind e sit statue
 kind d block bookshelf
 kind v block counter
 climb d v
-grid Paris_Crossroads 4 4
+grid Paris 4 4
 C.. C.. Ae. A..
 Cv1 C.. A.. A..
 Cv1 C.. B.. A..
@@ -2964,7 +2964,7 @@ kind z sit corner bench
 kind a block table
 kind h sit chair
 climb k a
-grid Paris_Crossroads 5 5
+grid Paris 5 5
 D.. D.. D.. D.. D..
 Cz2 Bk. B.. B.. D..
 Cz2 Cz2 C.. Da. Dh.
@@ -3366,7 +3366,7 @@ kind a block table
 kind h sit chair
 kind y block long table
 climb d a y
-grid Paris_Crossroads 5 5
+grid Paris 5 5
 D.. Dh. D.. B.. B..
 Dy2 Dy2 D.. C.. Bf.
 C.. Ca. Ch. Cz1 Cz1
@@ -3762,7 +3762,7 @@ kind h sit chair
 kind k block kiosk
 kind o block hedge
 climb a k
-grid Paris_Crossroads 5 5
+grid Paris 5 5
 B.. B.. Bb. B.. D..
 B.. Ch. Ca. D.. Do1
 Au. C.. C.. Dk. Do1
@@ -4154,7 +4154,7 @@ kind k block kiosk
 kind 2 block bookcase
 kind t sit tree
 climb v k 2
-grid Paris_Crossroads 5 5
+grid Paris 5 5
 Av1 A.. B.. B.. B..
 Av1 A.. B.. Bk. B..
 C22 C.. B.. D.. D..
@@ -4600,7 +4600,7 @@ kind r sit armchair
 kind y block long table
 kind h sit chair
 climb v k d y
-grid Paris_Crossroads 6 6
+grid Paris 6 6
 E.. E.. Eh. E.. D.. Dd.
 C.. Ey2 Ey2 E.. D.. D..
 C.. Ck. D.. D.. D.. A..
@@ -5078,7 +5078,7 @@ kind h sit chair
 kind 1 block flower bed
 kind k block kiosk
 climb v d 6 a k
-grid Paris_Crossroads 6 6
+grid Paris 6 6
 B.. B.. B.. B.. A.. A..
 B62 Bd. B.. B.. A.. A..
 B62 B.. Bd. A.. Av1 Av1
@@ -5550,7 +5550,7 @@ kind h sit chair
 kind e sit statue
 kind z sit corner bench
 climb k a
-grid Paris_Crossroads 6 6
+grid Paris 6 6
 Eh. Ea. D.. D.. D.. Dz1
 At. At. D.. D.. Dz1 Dz1
 A.. A.. D.. D.. D.. D..
@@ -6020,7 +6020,7 @@ kind v block counter
 kind e sit statue
 kind n sit long bench
 climb d k v
-grid Paris_Crossroads 6 6
+grid Paris 6 6
 Bt. En2 E.. D.. D.. Ck.
 B.. En2 E.. D.. D.. C..
 B.. En2 E.. D.. C.. C..
@@ -6680,7 +6680,7 @@ kind f block fountain
 kind 0 block planter
 kind m sit bus
 climb d a
-grid Paris_Crossroads 6 6
+grid Paris 6 6
 A.. A.. B.. B.. Bh. Ba.
 A.. A.. E.. Em2 B.. B..
 A.. Ag. E.. Em2 E.. B..
@@ -7207,7 +7207,7 @@ kind v block counter
 kind q sit basket
 kind 2 block bookcase
 climb y a v 2
-grid Paris_Crossroads 6 6
+grid Paris 6 6
 Bh. Ba. E.. E24 E24 C..
 B.. A.. A.. E.. Cc2 Cc2
 B.. Ay1 Ay1 D.. D.. C..
@@ -7745,7 +7745,7 @@ kind y block long table
 kind p block plant
 kind d block bookshelf
 climb k v a y d
-grid Paris_Crossroads 6 6
+grid Paris 6 6
 D.. D.. Cv1 Cv1 C.. C..
 D.. D.. C.. C.. C.. Ch.
 Ah. D.. D.. Ed. E.. Ca.
@@ -7942,7 +7942,7 @@ solution A=1:3:3 B=1:2:4 C=1:6:1 D=1:1:5 E=1:4:6 V=1:5:2
 ''',
   '''
 case cat-normal-038
-title The Moonlit Cat Treat Bag in the Yard
+title The Starlit Cat Treat Bag in the Field
 setting farm_cat
 area A House
 area B Orchard
@@ -8261,7 +8261,7 @@ kind b sit bench
 kind v block counter
 kind 2 block bookcase
 climb v 2
-grid Paris_Crossroads 6 6
+grid Paris 6 6
 E23 D.. Dv2 B.. B.. B..
 E23 D.. Dv2 B.. B.. B01
 E.. E.. A.. B.. B.. B01
@@ -8382,7 +8382,7 @@ solution A=1:2:6 B=1:1:5 C=1:3:2 D=1:6:1 E=1:4:3 V=1:5:4
 ''',
   '''
 case cat-normal-048
-title The Last Cat Treat Bag in the Attic
+title The Last Cat Treat Bag in the Alley
 setting rooftops
 area A Alley
 area B Bakery
@@ -8832,7 +8832,7 @@ kind k block kiosk
 kind i block bin
 kind d block bookshelf
 climb v k d
-grid Paris_Crossroads 7 7
+grid Paris 7 7
 Cq. C.. A.. At. E.. E.. E..
 C.. C.. Fd. F.. F.. E.. E..
 C.. C.. B.. B.. B.. E.. E..
@@ -9437,7 +9437,7 @@ kind k block kiosk
 kind c sit car
 kind f block fountain
 climb y d v k
-grid Paris_Crossroads 7 7
+grid Paris 7 7
 Ec4 Ec4 E.. E.. E.. D.. D..
 B.. B.. F.. Dk. D.. D.. D..
 B.. B.. F.. F.. F.. Ah. A..
@@ -9445,7 +9445,7 @@ B.. B.. F.. Ff. F.. Ay1 Ay1
 B.. Bd. F.. C.. C.. C.. C..
 B.. B.. C.. C.. Cv3 Cv3 C..
 B.. Bd. Cv2 Cv2 C5. C.. C..
-open Paris_Crossroads 5 1 W window
+open Paris 5 1 W window
 person A Anna f
 person B Ben m
 person C Cora f
@@ -10061,7 +10061,7 @@ kind l block lamp
 kind a block table
 kind h sit chair
 climb k v 2 a
-grid Paris_Crossroads 7 7
+grid Paris 7 7
 Cv2 Cv2 E.. E.. El. E.. D23
 C.. C.. E.. E.. E.. E.. D23
 Bk. C.. F.. F.. Ec4 Ec4 D..
@@ -10660,7 +10660,7 @@ kind d block bookshelf
 kind y block long table
 kind k block kiosk
 climb x a d y k
-grid Paris_Crossroads 7 7
+grid Paris 7 7
 B.. B.. B.. B.. A.. A.. Ax1
 B.. B12 B12 B.. A.. Ax1 Ax1
 B.. B12 Be. B.. A.. A.. A..
@@ -11476,7 +11476,7 @@ kind t sit tree
 kind y block long table
 kind d block bookshelf
 climb x a y d
-grid Paris_Crossroads 7 7
+grid Paris 7 7
 A.. A.. A.. A.. A.. B.. B..
 A.. A.. A.. A.. D.. B.. B..
 Ax1 A.. Ah. Aa. Dt. B.. B..
@@ -12108,7 +12108,7 @@ kind g sit rug
 kind m sit bus
 kind e sit statue
 climb k a 2
-grid Paris_Crossroads 7 7
+grid Paris 7 7
 A.. An1 B.. Bk. Bo2 F.. Fe.
 A.. An1 B.. B.. Bo2 B.. E..
 A.. An1 A.. B.. B.. E.. Em4
@@ -12780,7 +12780,7 @@ kind k block kiosk
 kind o block hedge
 kind i block bin
 climb d 6 a v k
-grid Paris_Crossroads 8 8
+grid Paris 8 8
 Ev5 C.. C.. Gi. G.. G.. G.. Gk.
 Ev5 C.. C.. C.. G.. G.. G.. Go6
 E.. C.. C04 C.. Ch. C03 G.. Go6
@@ -12789,7 +12789,7 @@ D.. E.. C.. C.. C.. Ch. C.. Ba.
 D.. D.. Ad. A.. A61 A61 C.. A..
 Ft. D.. A.. A.. A.. A.. A.. A..
 F.. De. A.. A.. A62 A62 A.. A..
-open Paris_Crossroads 6 2 N door
+open Paris 6 2 N door
 person A Adam m hat
 person B Ben m hat,scarf
 person C Cora f hat,glasses
@@ -13491,7 +13491,7 @@ kind 0 block planter
 kind u block umbrella
 kind e sit statue
 climb a v k d x
-grid Paris_Crossroads 8 8
+grid Paris 8 8
 Cd. C.. E.. E.. B.. B.. A.. A..
 Dx2 Dx2 Et. B.. Bk. A.. A.. A..
 Dx2 D.. A.. Av1 Aa. Ah. A.. A..
@@ -14846,7 +14846,7 @@ kind h sit chair
 kind t sit tree
 kind o block hedge
 climb v d a
-grid Paris_Crossroads 6 8
+grid Paris 6 8
 Cz2 Cz2 C.. A.. E.. E.. Eh. Ea.
 Cz2 C.. C.. A.. A.. D.. Ea. Eh.
 C.. C.. C.. Av1 Av1 Dd. E.. E..
@@ -15405,18 +15405,18 @@ kind x block corner counter
 kind q sit basket
 kind f block fountain
 climb d j k a x
-grid Paris_Crossroads 6 8
+grid Paris 6 8
 E.. E.. E.. E.. E.. E.. C.. Ck.
 Ex2 Ex2 E.. Eq. E.. E.. C.. C..
 E.. Ex2 E.. E.. E.. Eh. A.. A..
 F.. F.. E.. E.. E.. Ea. A.. A..
 F.. F.. F.. E.. Da. Dh. Ad. A..
 Ff. F.. B.. B.. Bt. D.. Aj1 Aj1
-open Paris_Crossroads 5 4 W door
-open Paris_Crossroads 3 7 W door
-open Paris_Crossroads 5 5 N door
-open Paris_Crossroads 6 7 W door
-open Paris_Crossroads 6 5 E door
+open Paris 5 4 W door
+open Paris 3 7 W door
+open Paris 5 5 N door
+open Paris 6 7 W door
+open Paris 6 5 E door
 person A Anna f hat,scarf
 person B Bea f hat,scarf
 person C Carl m hat
@@ -16059,7 +16059,7 @@ kind f block fountain
 kind e sit statue
 kind d block bookshelf
 climb k v a d
-grid Paris_Crossroads 8 8
+grid Paris 8 8
 --- C.. C.. F.. F.. F.. F.. F..
 Bk. Cv2 Cv2 G.. Gd. F.. F.. Fe.
 B.. G.. G.. Gd. G.. F.. F.. Ff.
@@ -17010,7 +17010,7 @@ kind b sit bench
 kind f block fountain
 kind u block umbrella
 climb y v k 2
-grid Paris_Crossroads 8 8
+grid Paris 8 8
 D.. D.. D.. F.. F.. F.. Fb. F..
 D.. D24 D24 F.. F.. Ff. Fb. F..
 G.. Gu. G.. B.. Bv3 Bv3 B.. F..
@@ -17019,11 +17019,11 @@ E.. E.. E.. Ay1 Ay1 Bv2 Bv2 B..
 E.. E.. El. Ah. A.. B.. B.. C..
 E.. Et. E.. A.. A.. C.. C.. C..
 E.. E.. Et. El. A.. Ck. C.. C..
-open Paris_Crossroads 5 5 N door
-open Paris_Crossroads 6 7 E door
-open Paris_Crossroads 8 5 E door
-open Paris_Crossroads 2 1 W window
-open Paris_Crossroads 4 8 E window
+open Paris 5 5 N door
+open Paris 6 7 E door
+open Paris 8 5 E door
+open Paris 2 1 W window
+open Paris 4 8 E window
 person A Anna f scarf
 person B Bea f hat,glasses
 person C Carl m hat,glasses
@@ -17763,7 +17763,7 @@ kind c sit car
 kind v block counter
 kind 4 block bread oven
 climb d j k a v
-grid Paris_Crossroads 8 8
+grid Paris 8 8
 F.. F.. E.. Eh. B.. B.. B.. B..
 F.. Fc2 E.. E.. Bj1 Bj1 B.. B..
 F.. Fc2 F.. E.. E.. B.. B.. Bd.
@@ -17772,12 +17772,12 @@ A.. C.. Eh. E.. C.. Gv3 G.. G..
 A.. C.. C.. C.. Ck. Gv3 G4. G..
 A.. A.. D.. D.. D.. D.. G.. G..
 A.. Ae. Da. Dh. D.. D.. Dh. Da.
-open Paris_Crossroads 1 5 W door
-open Paris_Crossroads 4 8 S door
-open Paris_Crossroads 5 5 E door
-open Paris_Crossroads 8 2 E door
-open Paris_Crossroads 3 8 E window
-open Paris_Crossroads 8 7 S window
+open Paris 1 5 W door
+open Paris 4 8 S door
+open Paris 5 5 E door
+open Paris 8 2 E door
+open Paris 3 8 E window
+open Paris 8 7 S window
 person A Adam m scarf
 person B Bea f
 person C Carl m hat,scarf
@@ -18500,7 +18500,7 @@ kind i block bin
 kind o block hedge
 kind t sit tree
 climb a d v k
-grid Paris_Crossroads 8 8
+grid Paris 8 8
 Aa. Ah. A.. A.. Aa. Ah. A.. A..
 Gt. G.. A.. D.. D.. D.. C.. Cb.
 E.. G.. G.. Dv1 Dv1 D.. C.. C..
@@ -18509,13 +18509,13 @@ E.. E.. Ez2 Bd. F.. Fo4 Fk. C..
 E.. Ez2 Ez2 F.. F.. Fo4 F.. F..
 E.. F.. F.. F.. Fi. F.. F.. F13
 E.. F.. Fi. F.. F.. F.. F13 F13
-open Paris_Crossroads 2 3 W door
-open Paris_Crossroads 1 5 S door
-open Paris_Crossroads 2 7 W door
-open Paris_Crossroads 3 4 W door
-open Paris_Crossroads 3 5 S door
-open Paris_Crossroads 4 4 E door
-open Paris_Crossroads 1 5 N window
+open Paris 2 3 W door
+open Paris 1 5 S door
+open Paris 2 7 W door
+open Paris 3 4 W door
+open Paris 3 5 S door
+open Paris 4 4 E door
+open Paris 1 5 N window
 person A Adam m glasses
 person B Ben m hat,glasses
 person C Carl m hat,glasses
@@ -19305,7 +19305,7 @@ kind u block umbrella
 kind c sit car
 kind d block bookshelf
 climb v y k d
-grid Paris_Crossroads 9 9
+grid Paris 9 9
 An1 An1 An1 A.. D.. D.. D.. D.. Dn4
 A.. A.. A.. A.. D.. D.. D.. D.. Dn4
 Cy3 Cy3 Ch. D.. D.. D.. Dk. D.. Dn4
@@ -19315,7 +19315,7 @@ F.. E.. E.. E.. E.. B.. B.. E.. E..
 Eu. E.. E.. E.. E06 E06 E.. E.. E..
 E.. E.. E.. Eh. E.. G.. G.. Gd. G..
 E05 E05 Eh. E.. E.. E.. G.. G.. Gd.
-open Paris_Crossroads 3 1 W window
+open Paris 3 1 W window
 person A Adam m scarf
 person B Ben m hat,glasses,scarf
 person C Carl m glasses
@@ -20118,7 +20118,7 @@ kind t sit tree
 kind k block kiosk
 kind n sit long bench
 climb d 6 v k
-grid Paris_Crossroads 7 7
+grid Paris 7 7
 E.. E.. E.. Dt. Fn4 Fn4 Fn4
 B.. B12 Ek. D.. F.. F.. F..
 B12 B12 F.. F.. F.. F.. F..
@@ -20722,7 +20722,7 @@ kind d block bookshelf
 kind y block long table
 kind h sit chair
 climb v k d y
-grid Paris_Crossroads 7 7
+grid Paris 7 7
 F.. B.. Bv2 E.. E.. Ed. D..
 F.. B.. Bv2 E.. A.. A.. Dk.
 F.. F.. B.. B.. A.. A.. D..
@@ -20730,9 +20730,9 @@ F.. B.. B.. Cc3 Cc3 A.. D..
 F.. F.. B.. B.. C.. A11 A11
 Fh. F.. F.. C.. C.. A.. A11
 Fy4 Fy4 F.. C.. A.. A.. A..
-open Paris_Crossroads 2 3 E door
-open Paris_Crossroads 5 4 N door
-open Paris_Crossroads 3 5 W door
+open Paris 2 3 E door
+open Paris 5 4 N door
+open Paris 3 5 W door
 person A Anna f
 person B Ben m
 person C Carl m
@@ -21344,7 +21344,7 @@ kind d block bookshelf
 kind y block long table
 kind 0 block planter
 climb k v d y
-grid Paris_Crossroads 8 8
+grid Paris 8 8
 B.. Bb. B.. B.. A.. Fy2 Fh. E..
 Be. B.. B.. B.. A.. Fy2 F.. E..
 Bb. B.. B.. B.. Ak. A.. E.. Ed.
@@ -21353,12 +21353,12 @@ G03 G03 D.. Dh. A.. E.. Ed. E..
 G.. D.. D.. D.. D.. D.. C.. C..
 D.. D.. D.. Dv1 C.. C.. C.. Ct.
 Dq. D.. D.. Dv1 Ct. C.. C.. C..
-open Paris_Crossroads 2 8 W door
-open Paris_Crossroads 4 5 E door
-open Paris_Crossroads 4 3 S door
-open Paris_Crossroads 6 6 N door
-open Paris_Crossroads 6 7 N door
-open Paris_Crossroads 1 6 N window
+open Paris 2 8 W door
+open Paris 4 5 E door
+open Paris 4 3 S door
+open Paris 6 6 N door
+open Paris 6 7 N door
+open Paris 1 6 N window
 person A Adam m
 person B Ben m
 person C Cora f
@@ -22114,7 +22114,7 @@ kind 2 block bookcase
 kind g sit rug
 kind 0 block planter
 climb a y x k 2
-grid Paris_Crossroads 8 8
+grid Paris 8 8
 Cx3 C.. C.. C.. F.. F.. F.. Fg.
 Cx3 Cx3 C4. A.. F25 F25 F.. D..
 Ca. C.. Ah. Ay1 F.. F.. F.. D..
@@ -22123,12 +22123,12 @@ C.. C.. A.. B.. Bc2 E.. D.. E..
 C.. Ah. A.. Ek. Eo4 E.. E.. E..
 A.. Aa. A.. E.. Eo4 E.. G.. G06
 A.. A.. E.. E.. E.. E.. G.. G06
-open Paris_Crossroads 1 4 E door
-open Paris_Crossroads 6 2 W door
-open Paris_Crossroads 3 8 W door
-open Paris_Crossroads 4 4 S door
-open Paris_Crossroads 1 6 N window
-open Paris_Crossroads 8 1 W window
+open Paris 1 4 E door
+open Paris 6 2 W door
+open Paris 3 8 W door
+open Paris 4 4 S door
+open Paris 1 6 N window
+open Paris 8 1 W window
 person A Anna f
 person B Bea f
 person C Carl m
@@ -23196,7 +23196,7 @@ kind t sit tree
 kind o block hedge
 kind v block counter
 climb 2 y a k v
-grid Paris_Crossroads 10 10
+grid Paris 10 10
 F.. Fo5 Fo5 F.. F.. Ca. Ch. F.. F.. F..
 F.. F.. Fl. F.. Ft. F.. F.. F.. F.. Ft.
 F.. Fl. F.. F.. Fo6 Fo6 F.. F.. F.. F..
@@ -23207,11 +23207,11 @@ D.. A21 A21 A.. A.. B.. B.. By2 B.. B..
 D.. D.. A.. A.. A.. B.. B.. By2 G.. Eb.
 D.. D.. D.. D.. D.. D.. Gv7 Gv7 G.. E..
 D.. Dk. D.. Dn3 Dn3 Dn3 D.. G.. G.. E..
-open Paris_Crossroads 7 5 E door
-open Paris_Crossroads 8 4 S door
-open Paris_Crossroads 8 8 S door
-open Paris_Crossroads 8 6 S door
-open Paris_Crossroads 9 10 W door
+open Paris 7 5 E door
+open Paris 8 4 S door
+open Paris 8 8 S door
+open Paris 8 6 S door
+open Paris 9 10 W door
 person A Anna f hat,glasses
 person B Ben m
 person C Cora f glasses
@@ -24099,7 +24099,7 @@ kind h sit chair
 kind c sit car
 kind f block fountain
 climb d j k x y
-grid Paris_Crossroads 10 10
+grid Paris 10 10
 D.. D.. E.. E.. Fc7 Fc7 F.. F.. B.. Bg.
 D.. D.. E.. Ey6 F.. F.. B.. B.. Bd. B..
 Dx5 Dx5 Eh. Ey6 F.. Bg. B.. B.. B.. B..
@@ -24110,10 +24110,10 @@ D.. E.. Ck. C.. C.. C.. C.. A.. G.. G..
 D.. C.. C.. C.. Co4 Co4 Ci. Az1 G.. G..
 C.. C.. Co3 Co3 A.. A.. A.. Az1 Az1 G..
 C.. Ci. C.. Co3 A.. A.. A.. Gf. G.. G..
-open Paris_Crossroads 6 1 E door
-open Paris_Crossroads 3 4 E door
-open Paris_Crossroads 5 4 N door
-open Paris_Crossroads 5 9 S door
+open Paris 6 1 E door
+open Paris 3 4 E door
+open Paris 5 4 N door
+open Paris 5 9 S door
 person A Anna f hat
 person B Ben m
 person C Cora f
@@ -25015,7 +25015,7 @@ kind v block counter
 kind d block bookshelf
 kind z sit corner bench
 climb k y v d
-grid Paris_Crossroads 10 10
+grid Paris 10 10
 Dv6 D.. D.. D.. B.. B.. B.. B.. Bc1 Bt.
 Dv6 D.. D.. D.. D.. B.. Bt. B.. Bc1 B..
 D.. Dy5 D.. D.. D.. G.. C.. C.. B.. B..
@@ -25026,8 +25026,8 @@ Ev7 E.. E.. E.. E.. G.. C.. C.. C.. C..
 F.. F.. F.. A.. Af. C.. C.. C.. C.. C..
 F.. Fd. F.. F.. F.. C.. C.. C.. C.. Ci.
 F.. F.. F.. F.. Fd. C.. C.. C.. Ck. C..
-open Paris_Crossroads 8 4 S door
-open Paris_Crossroads 9 1 W window
+open Paris 8 4 S door
+open Paris 9 1 W window
 person A Anna f glasses,scarf
 person B Bea f hat
 person C Cora f
@@ -26000,7 +26000,7 @@ kind r sit armchair
 kind k block kiosk
 kind o block hedge
 climb a v d 6 j k
-grid Paris_Crossroads 11 11
+grid Paris 11 11
 E.. E.. E.. E.. E.. Er. E.. A.. A.. A.. A..
 E.. Ed. E64 E64 E.. E.. E.. A.. A.. A.. A..
 Ed. Er. E.. E.. E.. E.. E.. A.. A.. A.. Al.
@@ -26964,7 +26964,7 @@ kind z sit corner bench
 kind k block kiosk
 kind o block hedge
 climb 2 a v k
-grid Paris_Crossroads 11 11
+grid Paris 11 11
 D.. D.. Dv3 Dv3 D.. At. A.. Gk. G.. G.. Go6
 Da. D.. D.. Al. A.. A.. A.. G.. G.. G.. Go6
 Dh. D.. A.. A.. A.. A.. A.. A.. G.. Ca. Ch.
@@ -26976,12 +26976,12 @@ B.. F.. F.. F.. F.. F.. Fb. F.. F.. F.. F..
 F.. F.. F.. F.. F.. F.. F.. F.. F.. Ff. F..
 F.. F.. F.. F.. Fz5 F.. F.. Fz4 F.. F.. F..
 F.. F.. Fb. F.. Fz5 Fz5 F.. Fz4 Fz4 F.. Fe.
-open Paris_Crossroads 3 11 N door
-open Paris_Crossroads 5 4 W door
-open Paris_Crossroads 6 10 W door
-open Paris_Crossroads 7 10 W door
-open Paris_Crossroads 1 4 N window
-open Paris_Crossroads 8 1 W window
+open Paris 3 11 N door
+open Paris 5 4 W door
+open Paris 6 10 W door
+open Paris 7 10 W door
+open Paris 1 4 N window
+open Paris 8 1 W window
 person A Anna f hat,scarf
 person B Bea f hat
 person C Carl m hat,scarf
@@ -27945,7 +27945,7 @@ kind b sit bench
 kind 1 block flower bed
 kind e sit statue
 climb a v w d 6 j k
-grid Paris_Crossroads 12 12
+grid Paris 12 12
 F.. Fma Fma Fma D.. D.. Dd. G.. G.. Ge. G.. G..
 F.. F.. F.. Ft. Dg. D.. D.. D.. G.. G.. G.. Ek.
 F.. Fo9 Fo9 F.. F.. D.. D.. G.. G.. Gb. G.. E..
@@ -27958,11 +27958,11 @@ Bh. B.. Bv2 B.. B.. B4. D.. D.. D.. Gb. C.. C..
 B.. B.. B.. B.. B.. D.. Dj8 Dj8 D66 D.. Ch. C..
 B.. B.. B.. B.. B4. D.. D.. D.. D66 A.. A.. C..
 B.. Bw4 Bw4 B.. D.. D.. D.. A.. Aa. Ah. A.. Ch.
-open Paris_Crossroads 2 8 E door
-open Paris_Crossroads 12 11 E door
-open Paris_Crossroads 12 6 S window
-open Paris_Crossroads 12 4 S window
-open Paris_Crossroads 12 8 S window
+open Paris 2 8 E door
+open Paris 12 11 E door
+open Paris 12 6 S window
+open Paris 12 4 S window
+open Paris 12 8 S window
 person A Anna f glasses
 person B Bea f hat,scarf
 person C Cora f
@@ -28975,7 +28975,7 @@ kind 0 block planter
 kind y block long table
 kind p block plant
 climb k 2 d x w a y
-grid Paris_Crossroads 12 12
+grid Paris 12 12
 F.. F.. F09 Ab. Ak. Ab. A.. A.. A.. A.. A.. A..
 F.. F.. F09 F.. Ao1 Ao1 E.. A.. A.. A.. A.. E4.
 F.. F.. F.. F.. Ao1 E.. E.. Ew6 A.. E.. E.. E..
@@ -28988,10 +28988,10 @@ F.. F.. G.. G.. G.. G.. G.. G.. C23 C.. C.. C..
 F.. F.. Gp. G.. B.. B.. B.. G.. C23 C.. Cd. C..
 G.. G.. Gya Gh. B.. B.. Bt. B.. B.. Bm2 Bm2 Bm2
 Gp. G.. Gya G.. B.. B.. B.. B.. B.. B.. B.. B..
-open Paris_Crossroads 7 11 N door
-open Paris_Crossroads 8 8 N door
-open Paris_Crossroads 11 9 N door
-open Paris_Crossroads 10 12 E window
+open Paris 7 11 N door
+open Paris 8 8 N door
+open Paris 11 9 N door
+open Paris 10 12 E window
 person A Adam m hat,glasses
 person B Ben m glasses
 person C Cora f hat
@@ -30033,7 +30033,7 @@ kind h sit chair
 kind z sit corner bench
 kind u block umbrella
 climb d 6 x k a
-grid Paris_Crossroads 12 12
+grid Paris 12 12
 Dx4 D.. D.. D.. D.. A.. A.. A.. A.. F.. F.. F..
 Dx4 Dx4 D.. D.. D.. An2 An2 An2 Fa. Fh. F.. F..
 D.. D.. Dx5 Dx5 A.. A.. A.. A.. B.. F.. F.. F..
@@ -30046,11 +30046,11 @@ A.. A.. A.. E.. Am1 B.. B.. B.. F.. F.. Fa. Fh.
 E.. E.. E.. E.. E.. F.. F.. F.. F.. F.. F.. F..
 E.. E.. Ek. E.. F.. F.. Fz7 Gu. G.. G.. F.. C..
 E.. E.. Eo6 Eo6 E.. Fz7 Fz7 C.. C.. Cf. C.. C..
-open Paris_Crossroads 2 6 W door
-open Paris_Crossroads 1 9 E door
-open Paris_Crossroads 7 9 E door
-open Paris_Crossroads 11 7 E door
-open Paris_Crossroads 7 12 E window
+open Paris 2 6 W door
+open Paris 1 9 E door
+open Paris 7 9 E door
+open Paris 11 7 E door
+open Paris 7 12 E window
 person A Anna f scarf
 person B Ben m
 person C Cora f hat

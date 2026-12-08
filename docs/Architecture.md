@@ -148,7 +148,8 @@ the data.
 | `dart run tool/list_sentences.dart [--words]` | Lists every kind of sentence the shipped cases say, in English (UK), for translators. |
 | `dart run tool/write_review.dart <code>\|all` | Writes the review prompt of a language to `output/translation/` (`template <code>`: the lesson table of a new language). |
 | `dart run tool/make_book_cases.dart [--only=<book>] [--force]` | Generates the cases of the printed books into `output/book/cases/`. |
-| `py -3 tool/make_book.py` | Lays out the printed books from `output/book/`; see [features/Books.md](features/Books.md). |
+| `py -3 tool/make_book.py` | Lays out the printed books from `output/book/`, per language (`--lang`); see [features/Books.md](features/Books.md). |
+| `py -3 tool/make_books.py` | Makes the books end to end in every language of the menu (or `--lang`): the cases, the pictures and words, the pages (2026-12-08, APP-L10N-004). |
 | `py -3 tool/write_lessons.py` | Writes `lib/lessons/lessons.dart` from `tool/lessons.txt`. |
 | `py -3 tool/write_sprite_prompts.py` | Writes the art prompts; see [Art.md](Art.md). |
 | `py -3 tool/cut_sheets.py` | Cuts the accepted art sheets in `sprites/` into `assets/art/`. |
@@ -218,9 +219,9 @@ registers the font licences and builds the app with `themeFor`.
 
 ## 8. Not built
 
-Not built (2026-12-03): the purchase and its gate (APP-PAY-001 to 003), notes
+Not built (2026-12-03): notes
 (APP-GAM-003), redo (APP-GAM-005; undo was built on 2026-12-02), the save of a board in
-progress (APP-GAM-012) and the daily case (APP-GAM-010). The sound files exist since
+progress (APP-GAM-012) and the daily case (APP-GAM-010). No purchase or gate is wanted: since 2026-12-07 the app is paid once at the store (APP-PAY-001 to 003 retired 2026-12-08). The sound files exist since
 2026-12-03 (APP-UX-011). The
 screens, widgets, theme and services of section 7 exist. [../TODO.md](../TODO.md) is
 the list.

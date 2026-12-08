@@ -37,10 +37,8 @@ Future<bool> Function(Uri uri) openLink = (Uri uri) =>
     launchUrl(uri, mode: LaunchMode.externalApplication);
 
 /// Shows the About card over the screen.
-Future<void> showAbout(BuildContext context) => showDialog<void>(
-  context: context,
-  builder: (context) => const AboutCard(),
-);
+Future<void> showAbout(BuildContext context) =>
+    showDialog<void>(context: context, builder: (context) => const AboutCard());
 
 /// The card itself: on the drawn paper card when the art is there (as the
 /// list of languages is, APP-UX-012), else a plain dialog.

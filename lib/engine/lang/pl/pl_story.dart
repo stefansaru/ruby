@@ -339,7 +339,9 @@ mixin PlHints on WordingBase, PlNames, PlStatements, PlStory {
     if (barredOfIndex(index) >= 0) {
       return barredRule(c, c.barred[barredOfIndex(index)], mode);
     }
-    if (index == noTouchRule) return '${noTouchWords(folkOf(c, mode))}.';
+    // The rule as the case says it (owner, 2026-12-08, the en-US book
+    // review; "Nikt z nikim nie sąsiadował." until then).
+    if (index == noTouchRule) return noTouchLine(c, mode);
     final what = c.clues[index];
     // The statement keeps its links, as in English (2026-12-02).
     final text = clue(c, what, mode);

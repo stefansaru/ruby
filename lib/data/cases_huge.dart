@@ -4046,7 +4046,7 @@ solution A=1:11:3 B=1:3:2 C=1:10:1 D=1:6:4 E=1:5:9 F=1:2:6 G=1:4:10 H=1:8:7 I=1:
 ''',
   '''
 case huge-055
-title The Vanishing Pocket Watch in the Sleeper
+title The Vanishing Pocket Watch in the First Class
 setting train
 area A Dining Car
 area B Luggage Car
@@ -4434,7 +4434,7 @@ solution A=1:6:10 B=1:2:3 C=1:8:7 D=1:3:5 E=1:9:1 F=1:1:9 G=1:5:11 H=1:7:8 I=1:1
 ''',
   '''
 case huge-060
-title The Moonlit Piggy Bank in the Cafe
+title The Starlit Piggy Bank in the Cafe
 setting museum
 area A Cafe
 area B Garden
@@ -5233,7 +5233,7 @@ solution A=1:2:7 B=1:11:8 C=1:4:9 D=1:9:6 E=1:6:1 F=1:7:5 G=1:8:2 H=1:10:3 I=1:1
 ''',
   '''
 case huge-070
-title The Starlit Piggy Bank in the Garden
+title The Starlit Piggy Bank in the Suite
 setting hotel
 area A Suite
 area B Lobby

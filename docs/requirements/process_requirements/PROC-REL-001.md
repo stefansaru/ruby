@@ -21,7 +21,7 @@ Nothing built yet.
 None yet.
 
 ## Related Requirements
-- [APP-PAY-001](../app_requirements/pay/APP-PAY-001.md) — One Purchase Unlocks Everything; No Ads Anywhere
+- [APP-PAY-001](../app_requirements/pay/APP-PAY-001.md) — One Purchase Unlocks Everything; No Ads Anywhere (retired 2026-12-08)
 - [PROC-TST-002](../process_requirements/PROC-TST-002.md) — Manual Test Plan Before a Release
 
 ## Related Docs

@@ -5,9 +5,11 @@ and after the owner's four rulings of that evening (section "The books of 2026-1
 and on 2026-12-02 after the owner's rulings of that day (section "The books of
 2026-12-02": KDP in A4 with the owner's margins, a practice grid, portraits without a
 circle, a running head with mode and place), and in the ruby round of that day (a
-stolen ruby, no victim; the title "Ruby Detective Sudoku").
-English only. Every word of the books themselves (titles, headings, tips, the pictures
-for the shop) is proposed copy, not approved. Nothing has been uploaded anywhere.**
+stolen ruby, no victim; the title "Ruby Detective Sudoku"). Since 2026-12-08 in all ten
+languages of the game's menu (section "The books in every language"); the eight beside
+English are agent drafts read by ChatGPT only. Every word of the books themselves
+(titles, headings, tips, the pictures for the shop) is proposed copy, not approved.
+Nothing has been uploaded anywhere.**
 
 **The books are not for sale** (owner, 2026-12-01) until all of these hold: no map shows
 an object without its drawing (the count is printed by every run of
@@ -62,8 +64,9 @@ The books say **grid**, never "map", and **case** for a puzzle (owner, 2026-12-0
 |---|---|
 | 1 | Title: name, a grid, how many cases and places. |
 | 2 | Contents: on each line the page first, then the part: "3 How to play", "8 1. Home (very easy, easy)", "152 Solutions"; with links (owner, 2026-12-07, problem 130). |
-| 3 | How to play: the three steps of the story, three first pictures, "When you are stuck". |
-| 4 onwards | What the words mean: nine pictures a page, only the words this book uses. |
+| 3 | How to play: the three steps, the worked example on a small 3×3 grid, three first pictures (since 2026-12-08). |
+| 4 | "When you are stuck": the tips, on a page of their own since 2026-12-08. |
+| 4 onwards | What the words mean: nine pictures a page, only the words this book uses; six where a language's explanations would make a page of nine run over, by an estimate (`words_plan`, 2026-12-08), and fewer again for a book whose pages still ran over in its first PDF. |
 | 2 per chapter | First: "Chapter 1", place, levels, and a line per case: "page 10 4×4 Case 1" (owner, 2026-12-07, problem 131: the page first, then the size, then the case; no place, it is the chapter's). Next: the objects of the place (which hold someone, which fill their square, how many squares a long one covers) and its areas, under "What you will see on the grid". On any page. |
 | 1 per case up to 5x5 | Number, level, size, cast; the lines of where one may be and the case's rules; the statements about everyone in a box; on the left the cards stacked, with smaller portraits; on the right the grid and under it the practice grid, "Try ideas here"; the answer line and links to the words and the solution. On any page. |
 | 2 per case from 6x6 | Left (even) page: number, level, size, cast; the same lines and box; a card per person, two to a row, with their head, their letter, name and statements; the practice grid centred in the room under the cards. Right: the grid, the line to write the answer on, links to the words and to the solution. |
@@ -109,26 +112,48 @@ days later; nothing had noticed.
 
 ## How it is made
 
+One command makes every book in every language of the menu (owner, 2026-12-08: "please
+implement the tooling to produce the books in all supported languages"):
+
 ```
-dart run tool/make_book_cases.dart                       cases -> output/book/cases/
-RUBY_BOOK=output/book flutter test test/book/book_test.dart   pictures and words
-py -3 tool/make_book.py                                  pages -> output/<stamp>/
+py -3 tool/make_books.py                      all ten languages, every PDF
+py -3 tool/make_books.py --lang ro,en-US      one language, or a list
+py -3 tool/make_books.py --docx               the Word files too
+py -3 tool/make_books.py --force-cases        the cases made again first
+py -3 tool/make_books.py --reuse-pictures     after a change of the books' words only
+```
+
+It runs three steps, each of which can also be run alone:
+
+```
+dart run tool/make_book_cases.dart                                      cases -> output/book/cases/
+RUBY_BOOK=output/book RUBY_BOOK_LANGS=ro flutter test test/book/book_test.dart   pictures and words
+py -3 tool/make_book.py --lang ro                                       pages -> output/<stamp>/ro/
 ```
 
 1. `tool/make_book_cases.dart` generates the cases as text. A book whose file exists is
    kept; `--force` makes it again, and is needed after every change to the generator
-   or the rules (2026-12-01: kept files had stopped parsing).
-2. `test/book/book_test.dart` draws every map with the game's own `CaseGrid` (nobody
-   placed, so no crosses and no ring), every solved map with `CaseGrid(onPaper: true)`
-   (people as lettered discs), the head of everyone on a card bare, with no circle
-   (`_Portrait`: the drawing and its looks as `PieceView` lays them, without its edges;
-   `PieceView` only for whoever has no drawing, a lettered disc), the
-   pictures of the words with `TermPictureView`, and writes one `book.json` per book with
-   every sentence, taken from the engine's wording and `glossary.dart`. It loads the
+   or the rules (2026-12-01: kept files had stopped parsing). **The same 60 cases in
+   every language** (owner, 2026-12-08): the cases are made once, before any language.
+2. `test/book/book_test.dart` draws, for each language (`RUBY_BOOK_LANGS`, a comma list
+   of codes in any case; every language of the menu when it is empty), every map with the
+   game's own `CaseGrid` (nobody placed, so no crosses and no ring), every solved map with
+   `CaseGrid(onPaper: true)` (people as lettered discs), the pictures of the words with
+   `TermPictureView`, and writes `output/book/<lang>/<book>/book.json` with every word a
+   page prints: the engine's sentences and, since 2026-12-08, the books' own words
+   (`words` in the JSON, `bookWords` in the test). **A picture with words on it is drawn
+   per language** (a map and a solved map carry the names of the areas, a picture of a
+   word its objects' names), under `output/book/<lang>/`; **a picture without words is
+   drawn once for all** (the head of everyone on a card, bare, with no circle: `_Portrait`;
+   `PieceView` only for whoever has no drawing, a lettered disc), under
+   `output/book/<book>/faces/` (owner, 2026-12-08, agreed: about 180 to 200 MB of PDFs a
+   language). It writes `output/book/langs.json`, the languages it made. It loads the
    game's four font files from `assets/fonts/` with `FontLoader` under the names the
    game uses (`lib/theme/faces.dart`) and fails when one is missing. It does nothing
-   unless `RUBY_BOOK` is set. *Why a test:* only the Flutter test runner can draw the
-   app's widgets without a phone.
+   unless `RUBY_BOOK` is set; `RUBY_BOOK_REUSE` keeps the pictures already drawn and
+   writes the words afresh (minutes instead of most of an hour; never after a change of
+   the art, the grids or a name on a map). *Why a test:* only the Flutter test runner can
+   draw the app's widgets without a phone.
 3. `tool/make_book.py` lays the pages out with `python-docx`, then has **Word** open each
    file, fill in the page numbers and export the PDF, so the two files always show the
    same pages. It needs Word on the machine. While Word works, the two faces of the
@@ -139,18 +164,172 @@ py -3 tool/make_book.py                                  pages -> output/<stamp>
    planned page; a one-page case with its head, practice grid and answer line on its page;
    a two-page case opening on an even page with its practice grid, its grid and answer
    line on the facing page; each contents line "page, part" ("8 1. Home"); each line of a
-   chapter's page "page 10 4×4 Case 1". It then measures, on every left page, where the
-   cards end and how far the practice grid sits off the middle of the room under them,
-   **lays the book out a second time** with each grid sized to that room (up to 3.4
-   inches) and centred in it, exports again and checks again; a grid more than 0.15
-   inches off the middle fails the run. *Why two layouts:* the estimate of the cards'
-   height (`left_height`) errs on the large side by up to 0.7 inches on a 6x6 page, and
-   Word cannot centre something in the room that is left. Every face in a PDF must be one
-   of the game's and embedded; the run lists the faces of each PDF and fails otherwise.
-   It also prints, per book, how many grids show an object that has no drawing.
+   chapter's page "page 10 4×4 Case 1", each in the book's language. It then measures, on
+   every left page, where the cards end and how far the practice grid sits off the middle
+   of the room under them, **lays the book out a second time** with each grid sized to
+   that room (up to 3.4 inches) and centred in it, exports again and checks again; a grid
+   more than 0.15 inches off the middle fails the run. *Why two layouts:* the estimate of
+   the cards' height (`left_height`) errs on the large side by up to 0.7 inches on a 6x6
+   page, and Word cannot centre something in the room that is left. Every face in a PDF
+   must be one of the game's and embedded; the run lists the faces of each PDF and fails
+   otherwise. It also prints, per book, how many grids show an object that has no
+   drawing, and at the end the size of each language's folder. Two files of its own
+   since 2026-12-08, when it passed the 2000 lines a Python tool may have
+   (`test/architecture_test.dart`): `tool/book_files.py` (Word's export, the faces made
+   known to Windows, the faces of a PDF, deleting older batches), `tool/book_check.py`
+   (`check_pdf` and the case that ran over) and `tool/book_promo.py` (the square
+   pictures for the shop).
 
+`--jobs N` makes the languages N at a time, each in a process and a Word of its own, into
+one batch (`run_jobs` in `tool/book_files.py`; 2026-12-08, the owner: a batch of ten one
+after the other took three to four hours, most of it Word's export). `--targets kdp` (or
+`etsy`) makes one target: `--lang ro --targets kdp --sizes a4` is the Romanian paperback
+alone, `--lang en-US --targets etsy --sizes letter` the American download alone, the
+smallest run that proves a change.
+
+*How long (2026-12-08, this machine):* the pictures and words of all ten languages 10 to
+14 minutes (a minute or two with `RUBY_BOOK_REUSE`); the pages of one language, all three
+books in both targets, about 28 minutes one after the other; the KDP books of Romanian and
+Polish with `--jobs 2`, two Words side by side, 9 minutes. A whole batch with `--jobs 1`
+is four to five hours.
+
+`--lang` makes the languages it names (those of `output/book/langs.json` without it);
 `--sample N` keeps N cases a chapter for a quick look; `--books`, `--sizes`, `--no-pdf`
-narrow the run.
+narrow the run; `--docx` keeps the Word files; `--keep` keeps `_work` and the older
+batches.
+
+### What a run writes, and what it deletes
+
+`output/<yyyymmdd_hhmmss>/<lang>/` for each language, with `kdp_pdf/` (A4), `etsy_pdf/`
+(A4 and Letter) and `etsy_promo_pdf/` (the promo PDF and its square JPG pictures in
+`images/`); with `--docx` also `kdp_docx/`, `etsy_docx/` and `etsy_promo_docx/`. A file is
+`<book>_<lang>_vol1_<size>.pdf`, the language in small letters: `christmas_ro_vol1_a4.pdf`,
+`cat_en-us_vol1_letter.pdf`, `detective_pt-br_vol1_promo.pdf` (owner, 2026-12-08). Without
+`--docx` the Word files are made in `_work/<lang>/`, as Word needs them to export the PDF.
+
+After a run that went well, `_work` is deleted; after a **whole** run that went well
+(every language of `langs.json`, every book, both sizes, no sample, PDFs made), every
+older batch is deleted too: a folder of `output/` whose name is a time stamp
+(`yyyymmdd_hhmmss`) and that holds books (`kdp_pdf` or `etsy_pdf`, at its top or in a
+language folder). Nothing else in `output/` is touched (`book/`, `play/`, `translation/`,
+`prompts/`, `progress/`). *Why (owner, 2026-12-08):* "We should keep only the latest
+generated batch of books in a timestamped folder, and remove the older folder after
+that. We can remove the intermediate _work after the books are generated." *Why only a
+whole run deletes the older batches:* a run of one language, or a sample, would otherwise
+delete the only copy of the other languages. A failed run deletes nothing. `--keep`
+keeps both.
+
+## The review of the en-US book (2026-12-08)
+
+ChatGPT reviewed the en-US Detective book in Letter of the batch `output/20261208_120356/`
+(`output/translation/ai/book_en-us_vol1_chatgpt.md`, brief
+`output/review/book_en-us_vol1_review_prompt.md`), and the owner ruled the same day by
+multiple choice:
+
+1. **"Take all, with the 3x3 example."** The rules page and the words say what the review
+   proposed, as the books' own lines in every language (`BookModeLine.step1` to `step3`,
+   `example`, `onePerLine`, `lastTip`; `BookLine.tip3`, `tip4`, `tip6`; and
+   `Wording.plainTermText` (`bookTermText` for an hour) for "Row and column", "Others in the area", "The only one",
+   "Statements about everyone"). The three steps are the books' own since that day, no
+   longer the game's `howToPlay`: "A dark object blocks its square; a light one can be
+   stood on" is gone (untrue since 2026-12-06), the step says "Check the case's object
+   lists". **Step 3** says "Once everyone is placed, one row and one column are left with
+   nobody in them: it is where they cross." *Why it is true:* every book case is one
+   square grid with as many pieces as rows, the lost thing included (`test/book/
+   book_plan_test.dart` holds it), so each row and column holds exactly one piece. A grid
+   with empty rows (two grids, a cut shape; `docs/GameRules.md`) would make the sentence
+   untrue, and the test would fail first. The line under every grid says "At most one
+   person per row and column." The four glossary texts are the game's too since the
+   same day (owner: "Yes, game too, every language"): each language's `termText`
+   answers with `plainTermText` first, so the cards on the screen and the books say one
+   text in every language. **The worked
+   example** is a solved 3×3 grid of two areas drawn by the game's `CaseGrid` as the
+   solutions are (`exampleCase` in `book_test.dart`, `output/book/<lang>/<book>/
+   example.png`), with Anna and Ben (Juniper and Tinsel at Christmas) and the book's
+   first find: it is no case of a book and spoils none. The tips moved to a page of their
+   own (page 4), to give the example its room; a book is one page longer.
+2. **"All of them" for layout and print.** The practice grid of an 8x8 or 9x9 case is
+   at least 0.34 inches a column (0.3 until then) and may grow to 4.2 inches (3.4) where
+   the page has room, its floors lighter and its walls, lines and numbers darker
+   (`Pictures.practice`: what is darker than a floor keeps 0.85 of its ink, a floor 0.22;
+   0.53 for all until then). The small type is larger and darker: the explanations of the
+   words 9.5 points (9), near black and left-aligned (centred grey until then); "2
+   squares" 9 points (8); the line under a grid 9.5 (9); the solution captions 9 (8.5);
+   the contents' page numbers and what someone wears darker. The Etsy maps are 1050
+   pixels wide and saved at JPEG quality 74 (1150 and 80 until then): the Christmas
+   downloads had come to 20.2-20.4 MB, over Etsy's 20 MB a file (the coordinator's
+   decision, 2026-12-08; quality alone took only 0.2 MB off). The cards of a two-page case
+   are 0.2 inches narrower together (`CARD_SLACK`): Word's cell spacing and padding had
+   put them 0.09 inches into each margin, 0.51 inches from the edge of a Letter page
+   (measured on the PDF). The picture of **Grid** is the whole board and the picture of
+   **Area** draws the book's find in place of a circled V (docs/features/Glossary.md; the
+   game's glossary shows the same). **The two rock drawings**: the case data has one kind,
+   "rock", drawn in two variants (APP-UX-013) so that two rocks side by side read as two;
+   a reader took the second for the chapter's "big rock". A chapter's page of objects
+   now shows every drawing a grid may show of a one-square object side by side under its
+   one name (`more` in book.json).
+3. The case-rule lines and the generated statements the review named are another
+   agent's (lib/engine/lang statements, story and ui); the books print them from the
+   wording as they are.
+
+## The books in every language (2026-12-08)
+
+The owner asked on 2026-12-08 for the books "in all supported languages" and ruled by
+multiple choice the same day (APP-L10N-004):
+
+1. **All ten languages of the menu:** English (UK), English (US), French, German,
+   Italian, Polish, Portuguese (Brazil), Portuguese (Portugal), Romanian, Spanish. A
+   normal run makes all ten; `--lang` makes one or a list.
+2. **The books' own words are in the wording layer** ("Game wording + ChatGPT review"):
+   every line `tool/make_book.py` and `book_test.dart` wrote in English is a member of
+   `Wording` (`bookLine` with the `BookLine` enum, `bookModeLine` with `BookModeLine`,
+   and `bookCase`, `bookChapter`, `bookPage`, `bookPageAfter`, `bookCast`,
+   `bookSquares`, `bookTitleCounts`, `bookAsk`, `bookVolume`, `bookLanguage`,
+   `bookLevel`, `bookPromoCover`, `bookPromoPages`, `bookPromoCases`, `bookFromTo`), each
+   language's in its own `<code>_book.dart` (`en/en_book.dart` for English; American
+   English and Portugal's Portuguese override what they say differently). They are
+   entries of the catalogue (group `book`), so `test/lang/` names a language that lacks
+   one, and `test/lang/book_words_test.dart` holds English (UK) to the words the books
+   printed before. **English (UK) is unchanged**, word for word. The other languages are
+   agent drafts reviewed by ChatGPT only (owner, 2026-12-07: "Use only Chatgpt for
+   review"); what ChatGPT and the agent agreed on is applied, the rest is for the owner
+   in `output/translation/ai/book_words_owner_list.md`. *Why the wording layer:* a
+   sentence with a number needs the language's plural ("60 de cazuri", "5 spraw"), a
+   question needs the find in the language's case ("Kto znalazł rubin?"), and the game's
+   terminology must be the books' too. The count under a case's head is the case list's
+   own (`bookCast` reads `packLine`), so a book counts as the game does.
+3. **The same 60 cases everywhere**, and each book is named "Volume 1" in its language:
+   the title page says "Ruby Detective Sudoku" and under it "Christmas · Volume 1 ·
+   English" ("Crăciun · Volumul 1 · Română"); the Word and PDF title is the whole name.
+   The mode is the game's door label (`modeLabel`). The agent chose "English" for the
+   British book and "English (US)" for the American one, "Tome 1" in French (where
+   "Volume" reads as English), "Band 1", "Tom 1", "Volumen 1", "Volumul 1".
+4. **All PDFs, Word on `--docx`** (above).
+5. **Size** (owner, agreed): pictures without words are drawn once and shared (above);
+   the target is about 180 to 200 MB of PDFs a language.
+6. **Only the latest batch is kept** (above).
+
+**A longer language keeps the plan of its pages** (2026-12-08). The sample runs of that
+day showed the Romanian pages of words, the French cats book's rules page and its page of
+the Block of Flats, and the Brazilian page of objects of the cats' Home running onto a
+next page, which moves every case after them and fails `check_pdf`. So the front pages are
+sized by estimate before Word lays them out, each from the faces' own measures and
+calibrated on the English books, which keep their sizes: the pages of words take as many
+rows of three as fit (`words_plan`: nine a page in English, six on a Romanian page), the
+rules page takes smaller steps and tips where it would run over (`howto_sizes`: 11.5 and
+10.5 points in English, down to 10 and 9), and a chapter's page of objects six smaller
+pictures and names a row (`see_layout`). A book whose pages still run over in its first
+PDF is laid out again, at most twice (`make_language`): when a case's cards ran onto
+its grid's page (`ran_over`; a French 9x9 cats case did) its cards are planned for a
+tenth less of the page (`card_room`), else the front pages and the chapters' pages of
+objects get less. *Why estimates and a retry:* Word decides where a page ends; the run
+can only plan and check.
+
+The game's four faces cover every letter of the ten languages but one: the narrow
+no-break space French sets before a colon or a question mark (`frTypo`, U+202F) is in
+none of them, and Word would set it in a face of its own, which the run fails on. The
+book maker prints it as a no-break space (`printable`). Jersey 15 lacks only the
+cedilla ţ, which the game does not use (it writes the comma-below ț).
 
 ## The two targets
 
@@ -159,7 +338,7 @@ narrow the run.
 | Page | A4, 21 x 29.7 cm (owner, 2026-12-02) | A4 and Letter in one listing |
 | Margins | mirrored: top 1.5 cm, bottom 1.8, inside 2.4, outside 1.7 (owner, 2026-12-02, after advice) | 0.6 in all round |
 | Bleed | none: nothing reaches the edge of the page, so a Word file is accepted | none |
-| Maps | 2200 pixels wide | 1150 pixels wide, to stay under Etsy's 20 MB a file |
+| Maps | 2200 pixels wide | 1050 pixels wide and JPEG quality 74 since 2026-12-08 (1150 and 80 until then), to stay under Etsy's 20 MB a file |
 
 **No bleed** (decided 2026-12-02 from the design): the pages are white, the cards, maps
 and practice grids sit inside the margins, and nothing is printed to the edge of the
@@ -184,10 +363,8 @@ from the pages of the finished Etsy PDF, as JPG files and as a Word file and a P
 
 - **White pages with coloured cards stay** (owner, 2026-11-27). *Why:* a page coloured
   to the edge needs bleed at KDP and uses a lot of ink for someone printing at home.
-- The languages of the books are those of the game (owner, 2026-11-27). Since 2026-12-01
-  that list is English (UK and US), French, Polish, Portuguese (Brazil and Portugal),
-  Romanian and Spanish, and German is no longer on it (`Translation.md`). Whether the
-  books follow the new list, German included or not, has not been asked.
+- The languages of the books are those of the game (owner, 2026-11-27): all ten of the
+  menu since 2026-12-08 (owner: "All 10 on the menu"; "The books in every language").
 
 ## The books of 2026-12-02
 
@@ -579,9 +756,8 @@ squares, most of it Word.
 
 ## Not done, and not checked
 
-- **German** (asked for on 2026-11-26). The game's sentences are written per language
-  in `lib/engine/lang/`; there is no German wording, and German left the game's plan on
-  2026-12-01 (TODO 44, 115).
+- **A native reader** of any language but English (TODO 142): the books' own words and
+  the game's are agent drafts read by ChatGPT only.
 - **Covers** for KDP (front, spine, back, with bleed) are a separate file KDP asks for.
 - **The store rules were read from summaries, not from the stores' own pages**: KDP's
   margins by page count, whether KDP prints A4 in every marketplace, KDP's duty to
@@ -594,8 +770,5 @@ squares, most of it Word.
   and blank grids to print are in the examples and not in the draft. A black and white
   edition is more than a switch: the areas are told apart by their floors and the
   people by the colour of their discs, and neither was looked at in grey.
-- **A book in another language.** The engine's sentences exist in eight languages since
-  the evening of 2026-12-01 (`lib/engine/lang/`), but the six beside English are agent
-  drafts no native speaker has read (TODO 142), so no book is made from them. It also
-  needs the books' own words moved out of `tool/make_book.py` into a table per
-  language; the test sets `Language.enGb` in one line.
+- The books in another language are made since 2026-12-08 ("The books in every
+  language"); until then English only (docs/History.md).

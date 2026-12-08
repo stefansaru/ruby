@@ -24,8 +24,9 @@ const Map<String, String> itLessons = <String, String>{
       'Chi era qui ha una scheda. Quello che leggi sulla scheda è vero: ti dice dove si trovava {one:quel}.',
   'Your goal':
       'Il tuo obiettivo',
-  "Find everyone's square. Exactly one of them shared an [[area|area]] with {V}: that is {culprit}.":
-      'Trova la casella di ognuno. Esattamente uno di loro era nella stessa [[area|zona]] {V:di}: è {culprit}.',
+  // Owner, 2026-12-08 (the German and Italian walkthrough): the English line changed.
+  "Find everyone's square. Exactly one of them was alone in an [[area|area]] with {V}: that is {culprit}.":
+      'Trova la casella di ognuno. Esattamente uno di loro era da solo con {V} nella stessa [[area|zona]]: è {culprit}.',
   '{A} was on a chair':
       '{A} era su una sedia',
   '**On** an object means being on the square that holds it. This scene has one chair, in the Kitchen.':
@@ -34,8 +35,9 @@ const Map<String, String> itLessons = <String, String>{
       'Posiziona {A}',
   "{A}'s card has the thick border: the next square you tap is {A}'s. Tap the chair.":
       'La scheda di {A} ha il bordo spesso: quando tocchi una casella, ci posizioni {A}. Tocca la sedia.',
-  'One in each row and column':
-      'Uno per riga e per colonna',
+  // Owner, 2026-12-08 (the German and Italian walkthrough): the English line changed.
+  'At most one per row and column':
+      'Al massimo uno per riga e per colonna',
   "No two share a row or a column. Nobody else can be in {A}'s row or column, so the game crosses those squares out.":
       'Mai due nella stessa riga o nella stessa colonna. Nessun altro può stare nella riga o nella colonna di {A}, quindi il gioco barra quelle caselle.',
   'Squares have names':
@@ -161,7 +163,8 @@ const Map<String, String> itLessons = <String, String>{
   'Not at a corner':
       'Non in diagonale',
   'These two touch the table only at a corner. For beside, diagonals never count.':
-      'Queste due toccano il tavolo solo in diagonale. Per «accanto a», le diagonali non contano mai.',
+      // ChatGPT, 2026-12-08 (the Italian walkthrough, IT27): "at a corner", as the English.
+      'Queste due caselle toccano quella del tavolo solo in un angolo. Per «accanto a», le caselle in diagonale non contano.',
   '{C} already has row 3, so the square in row 3 is out.':
       '{C} occupa già la riga 3, quindi la casella nella riga 3 è esclusa.',
   'Now {A}':
@@ -381,8 +384,9 @@ const Map<String, String> itLessons = <String, String>{
       'Tocca la casella sulla Terrazza.',
   'More in one area':
       'Di più in una zona',
-  'Counting {V}, **more** were in the Garden than in the Lobby. Nobody is left for the Lobby, so someone was in the Garden. {TheV} is with {D}, so it is {A}.':
-      "Contando {V}, ce n'erano **di più** nel Giardino che nell'Atrio. Per l'Atrio non resta nessuno, quindi nel Giardino c'era qualcuno. {TheV} è con {D}, quindi nel Giardino c'era {A}.",
+  // The statement's two sentences (owner, 2026-12-08, the en-US book review).
+  'Count the {ones} and {V}. The total in the Garden was **greater** than the total in the Lobby. Nobody is left for the Lobby, so someone was in the Garden. {TheV} is with {D}, so it is {A}.':
+      "Conta {ones:i} e {V}. Il totale nel Giardino era **maggiore** del totale nell'Atrio. Per l'Atrio non resta nessuno, quindi nel Giardino c'era qualcuno. {TheV} è con {D}, quindi nel Giardino c'era {A}.",
   'In the Garden, columns 1, 3 and 4 are taken.':
       'Nel Giardino, le colonne 1, 3 e 4 sono occupate.',
   'Row 4 and column 5 are left.':
@@ -401,7 +405,8 @@ const Map<String, String> itLessons = <String, String>{
   'Statements about everyone':
       'Dichiarazioni generali',
   'Nobody says these statements, and they are always true. They are about everyone in the case together, not about one {one}.':
-      'Nessuno dice queste dichiarazioni, e sono sempre vere. Parlano di tutti quelli del caso insieme, non di uno solo.',
+      // ChatGPT's alternative, 2026-12-08 (the Italian walkthrough, IT28).
+      'Queste dichiarazioni non le dice nessuno e sono sempre vere. Riguardano tutto il gruppo, non uno solo.',
   'Everyone with glasses':
       'Tutti quelli con gli occhiali',
   'Only {B} wears glasses, so {B} was on a chair. {B} was in the Bar, and the Bar has one chair.':
@@ -433,8 +438,8 @@ const Map<String, String> itLessons = <String, String>{
       "Stessa griglia, stessa posizione su un'altra griglia",
   'Two grids':
       'Due griglie',
-  'This case has [[twogrids|two grids]]. The rule of one {one} per row and column holds **inside each grid**. A row Downstairs has nothing to do with a row Upstairs.':
-      'Questo caso ha [[twogrids|due griglie]]. La regola di {one:un} per riga e per colonna vale **dentro ogni griglia**. Una riga del Piano di sotto non ha niente a che fare con una riga del Piano di sopra.',
+  'This case has [[twogrids|two grids]]. The rule of at most one {one} per row and column holds **inside each grid**. A row Downstairs has nothing to do with a row Upstairs.':
+      'Questo caso ha [[twogrids|due griglie]]. La regola «al massimo {one:un} per riga e per colonna» vale **dentro ogni griglia**. Una riga del Piano di sotto non ha niente a che fare con una riga del Piano di sopra.',
   'Its own numbers':
       'I suoi numeri',
   'Each [[grid|grid]] has its own rows and columns, numbered from 1, so a statement says which grid it means. Anyone can be on either grid.':
@@ -505,8 +510,10 @@ const Map<String, String> itLessons = <String, String>{
       'Nessuno in caselle adiacenti, nemmeno in diagonale',
   'A rule for this case':
       'Una regola per questo caso',
-  'A case can have a rule of its own, shown above the statements. Here no two {ones} were next to each other, **not even diagonally**.':
-      'Un caso può avere una regola sua, che compare sopra le dichiarazioni. Qui nessuno era in una casella adiacente a quella di un altro, **nemmeno in diagonale**.',
+  // The rule line's words, the find included (owner, 2026-12-08, the
+  // en-US book review).
+  'A case can have a rule of its own, shown above the statements. Here no two {ones} were next to each other, **not even diagonally**, and {V} was next to nobody.':
+      'Un caso può avere una regola sua, che compare sopra le dichiarazioni. Qui nessuno era in una casella adiacente a quella di un altro, **nemmeno in diagonale**, e nessuno era adiacente {V:a}.',
   '{D} and {A}':
       '{D} e {A}',
   '{D} was exactly 1 column to the right of {A}. So {A} is in a corner of column 1, not of column 5, and {D} is in column 2. The Station has one square there.':
@@ -526,12 +533,13 @@ const Map<String, String> itLessons = <String, String>{
   'Row 5 and column 4 are left, and that square touches nobody.':
       'Restano la riga 5 e la colonna 4, e quella casella non è adiacente a quella di nessuno.',
   // ---- lesson-13 ----
-  'One Liar':
-      'Una bugia',
+  // Owner, 2026-12-08 (the German and Italian walkthrough): the English line changed.
+  'One False Statement':
+      'Una dichiarazione falsa',
   'A case with its own rule: one statement is false':
       'Un caso con una regola sua: una dichiarazione è falsa',
-  'One liar':
-      'Una bugia',
+  'One false statement':
+      'Una dichiarazione falsa',
   'The rule of this case: exactly **one** statement is false. All the others are true.':
       'La regola di questo caso: esattamente **una** dichiarazione è falsa. Tutte le altre sono vere.',
   'Two that cannot both be true':

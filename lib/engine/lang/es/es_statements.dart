@@ -93,6 +93,28 @@ mixin EsCommon on WordingBase, EsNames {
   String noTouching(EsCast cast) =>
       'Nadie estaba en una casilla contigua a la de otro';
 
+  /// "las personas", "los gatos", "los amigos": the cast of [cast] with
+  /// its article.
+  String castWithLos(EsCast cast) => switch (cast) {
+    EsCast.people => 'las personas',
+    EsCast.cats => 'los gatos',
+    EsCast.christmas => 'los amigos',
+  };
+
+  /// The no-touching rule of [c], as the rule line and its hint say it:
+  /// "No había dos personas en casillas contiguas, **ni siquiera en
+  /// diagonal**, y el rubí no estaba en una casilla contigua a la de
+  /// nadie." (owner, 2026-12-08, the en-US book review, "Clearer, game and
+  /// books": the cast named and the find said; "Nadie estaba en una
+  /// casilla contigua a la de otro, ni siquiera en diagonal." until then).
+  String noTouchLine(CaseDef c, Mode mode) {
+    final ones = castWithLos(castOf(c, mode)).split(' ').last;
+    final thing = findWords(findOf(c, mode)).noun.withEl;
+    return 'No había dos $ones en casillas contiguas, '
+        '**ni siquiera en diagonal**, y $thing no estaba en una casilla '
+        'contigua a la de nadie.';
+  }
+
   EsNoun objectOf(CaseDef c, int kind) => objectNoun(c.kinds[kind].name);
 
   /// Object [kind] as a rule line names it: the plural of [esPlurals]
@@ -540,8 +562,12 @@ mixin EsStatements on WordingBase, EsNames, EsCommon {
         return 'Contando $thing, había ${term('general', 'exactamente')} '
             '**$count** $rest.';
       case More(:final int more, :final int fewer):
-        return 'Contando $thing, había **${term('general', 'más')}** '
-            '${inArea(c, more)} que ${inArea(c, fewer)}.';
+        // Two sentences (owner, 2026-12-08, the en-US book review;
+        // "Contando el rubí, había más en el Jardín que en el Vestíbulo."
+        // until then): what is counted, then the comparison.
+        return 'Cuenta a ${castWithLos(cast)} y $thing. El total '
+            '${inArea(c, more)} era **${term('general', 'mayor')}** que el '
+            'total ${inArea(c, fewer)}.';
       case Group(who: final Selector sel, :final CellTest test):
         // "Every man was not in the Kitchen" is "No man was in the
         // Kitchen".
@@ -580,9 +606,18 @@ mixin EsStatements on WordingBase, EsNames, EsCommon {
       }
     }
     if (c.noTouch) {
-      out.add('${noTouching(castOf(c, mode))}, **ni siquiera en diagonal**.');
+      out.add(noTouchLine(c, mode));
     }
-    if (c.liar) out.add('Exactamente **una** declaración es **falsa**.');
+    // Which statements, and that the others are true (owner, 2026-12-08,
+    // the en-US book review; "Exactamente **una** declaración es
+    // **falsa**." until then).
+    if (c.liar) {
+      out.add(
+        'Exactamente **una** declaración de las tarjetas de '
+        '${castWithLos(castOf(c, mode))} es **falsa**; todas las demás son '
+        'verdaderas.',
+      );
+    }
     // The closed water of a Cats case (GEN-070; owner, 2026-12-04,
     // "Approve all"); plain, "Cats don't go in the water.", since
     // 2026-12-05 (owner, problem 86). Agent draft (TODO 142).

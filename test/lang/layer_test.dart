@@ -358,6 +358,9 @@ silent V Vera f''');
       for (final s in catalogue()) {
         // What fills a lesson's placeholder stands inside a marked line.
         if (s.group == 'lesson') continue;
+        // The books' own words are printed, never on a screen (2026-12-08,
+        // APP-L10N-004): the marked language is for the screens.
+        if (s.group == 'book') continue;
         for (final line in s.say(w).split('\n')) {
           expect(
             line,

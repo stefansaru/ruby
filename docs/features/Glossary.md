@@ -60,6 +60,21 @@ The red crosses are written down (`Term.no`): the squares a newcomer would wrong
 (the diagonal, the square across the wall). A test refuses a cross on a square the clue
 allows.
 
+**Two exceptions since 2026-12-08** (owner, rulings on ChatGPT's review of the en-US book):
+the picture of **Grid** is the whole board, every square lit, nobody on it, nothing crossed
+out and no statement under it (`Term.whole`). *Why:* it told the edge clue of "Edge" again
+with a person and crosses that nothing on the card explained. And what is lost is drawn as
+the story's own find (the ruby, the mouse, the star: `TermPictureView(mode:)`, the find of
+the card's example), not as a disc with V. *Why:* V was the letter of the victim of the
+first drafts, and a reader could not tell what the circled V was.
+
+**Four texts said plainer since 2026-12-08** (owner, rulings on the review of the en-US
+book, then "Yes, game too, every language"): "Row and column" ("At most one person can be
+in each row and each column"), "Others in the area", "The only one" and "Statements about
+everyone", in every language, the same on the cards and in the books
+(`Wording.plainTermText`, written in each `<code>_book.dart`; `termText` answers with it
+first).
+
 People in these pictures are discs with a letter, also when the game shows heads: a
 picture is a diagram (2026-12-01). The letter is set in Geist Pixel like every letter on
 a grid, and the numbers round a picture's grid in Tiny5, small, on all four sides
@@ -86,7 +101,7 @@ corner of an area; in the row, in the column; see; above, below; left, right; ab
 the right; exactly N rows or columns; diagonal; steps; same area; alone; alone with;
 others in the area; the only one; two grids (id `twogrids`, `grid` until 2026-12-02);
 same position; everyone except; statements
-about everyone; no touching; one liar. The last four have no picture.
+about everyone; no touching; one false statement ("one liar" until 2026-12-08, owner). The last four have no picture.
 
 **In** (id `in`, added 2026-12-01) reads: "**In** an area means on any square of that
 area. The thick walls show where an area ends, and its name is written on its wall." Its

@@ -196,6 +196,35 @@ class WordingEnUs extends WordingEnGb {
   String termText(String id, Mode mode) =>
       super.termText(id, mode).replaceAll(' round the ', ' around the ');
 
+  /// The books (2026-12-08, APP-L10N-004): a "tick" is a "check mark" and
+  /// a "cross" an "X", as in the lessons ([usLessons]); "color".
+  @override
+  String bookLine(BookLine line) => switch (line) {
+    BookLine.tip1 =>
+      'Use a pencil. Write a letter on a square when you are sure, and a '
+          'small X on a square nobody can be on.',
+    BookLine.wordsNote =>
+      'A tinted square with a check mark is a square the statement allows. '
+          'A red X is a square that does not count. A letter in a circle is '
+          'someone already placed.',
+    _ => super.bookLine(line),
+  };
+
+  /// The book's "Row and column" says "around the grid", as [termText]
+  /// does.
+  @override
+  String? plainTermText(String id, Mode mode) =>
+      super.plainTermText(id, mode)?.replaceAll(' round the ', ' around the ');
+
+  /// "English (US)" beside the British book's "English" (owner,
+  /// 2026-12-08: "en-US may say 'English (US)'").
+  @override
+  String bookLanguage() => 'English (US)';
+
+  @override
+  String bookPromoPages(int pages) =>
+      '$pages ${pages == 1 ? 'page' : 'pages'}, full color';
+
   @override
   Iterable<String> get lessonSources => usLessons.keys;
 

@@ -22,7 +22,7 @@ None yet.
 
 ## Related Requirements
 - [APP-PRV-002](../../app_requirements/prv/APP-PRV-002.md) — No Account, Data Stays on the Device
-- [APP-PAY-003](../../app_requirements/pay/APP-PAY-003.md) — Restorable, Works Offline, Price Before the Gate
+- [APP-PAY-003](../../app_requirements/pay/APP-PAY-003.md) — Restorable, Works Offline, Price Before the Gate (retired 2026-12-08)
 
 ## Related Docs
 - [ManualTestPlan.md](../../../testing/ManualTestPlan.md)

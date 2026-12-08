@@ -5,6 +5,39 @@ docs describe the present; this one keeps the reasons from being lost.
 
 ## 2026-12-08
 
+### 2026-12-08: the cleanup pass (TODO.md, the paid app, the store and reel lines)
+
+- Until 2026-12-08 **the store listing (draft 3) spoke of a theft**: headline "Someone
+  took the ruby. Work out who."; body "Whoever was alone with it in the same room is
+  your thief."; help "When only the stolen thing is left, a magnifying glass shows you
+  where to look."; three stories "Detectives and a stolen ruby, cats and a hidden mouse,
+  ..."; the search phrase "find the thief"; the App Store keyword "thief". Since then the
+  lost-and-found lines proposed on 2026-12-07, approved by the owner on 2026-12-08 (TODO
+  263; docs/marketing/StoreListing_Draft.md, draft 4).
+- Until 2026-12-08 **the reel endings spoke of a theft**: E1 "Who took the ruby? Answer
+  in the comments."; E2 the thief's piece and "Ben was the only person with the ruby in
+  the Garden. Ben took the ruby." Since then "Who found the ruby? ..." and "Ben found the
+  ruby on the rug in the Garden." (approved 2026-12-08; docs/marketing/ReelScripts.md).
+- Until 2026-12-08 **Monetisation.md's "Price" recommended USD 4.99 / EUR 5.49 / GBP
+  4.49** (low 3.99 / 4.49 / 3.49, high 6.99 / 7.99 / 5.99) for an unlock inside a free
+  app, with regional tiers at 100%, about 70% and 35–50%; its **"Revenue sketch per
+  10,000 installs"** assumed $3.50 net per sale and 1%, 3% or 6% of installs buying
+  ($350, $1,050, $2,100), on conversion anchors of 2012 and 2013. Since then the price is
+  the owner's USD 3.49 for the app itself (2026-12-07) and the sketch is per 1,000 sales.
+  Its open list also asked whether extra statements or hints would ever be sold (the
+  owner, 2026-11-25: "perhaps these hints could be purchased at some point, for now they
+  could be free"); since the ruling of 2026-12-07 nothing is sold inside the game.
+- Until 2026-12-08 **APP-PAY-001 to APP-PAY-003** (one in-app unlock, a free part,
+  restore and the price before the gate) were pending requirements, and STRAT-MIS-001
+  read "Free to Try, One Purchase". Retired and rewritten with the owner's ruling of
+  2026-12-07; the files are kept as history.
+- Until 2026-12-08 **TODO.md opened with "Resume here (2026-12-01, after the docs
+  audit)"** and ended with **"Waiting on the owner right now"** as the docs audit of
+  2026-12-01 wrote them (plug in the phone, judge items 127, 137, 148 ..., generate the
+  sounds, the price and what is free). Both were rewritten in the cleanup pass, and the
+  thirty-odd "judge on a phone" and "approve the copy" items of 2026-11-25 to 2026-12-07
+  were merged into items 268 and 269 (docs/process/DoneLog.md, 2026-12-08).
+
 ### 2026-12-08: the owner's walkthrough of the open decisions (docs/features/Translation.md)
 
 - From 2026-12-07 to 2026-12-08 **six names agreed by every reviewer were undone**
@@ -1478,6 +1511,26 @@ books of 2026-12-07"):
   ("3 cats" where four cats stand).
 - The books' own words said "map": "What you will see on the map", "Not every map has all
   of them", the promo square "One page of statements, one page of map".
+
+## The books in English only (until 2026-12-08)
+
+Until the owner's request of 2026-12-08 ("please implement the tooling to produce the
+books in all supported languages"; docs/features/Books.md, "The books in every language";
+APP-L10N-004):
+
+- The books were printed in English (UK) only: `test/book/book_test.dart` set
+  `Language.enGb` and wrote `output/book/<book>/book.json`, the maps, solved maps and
+  pictures of words under `output/book/<book>/` and `output/book/terms/`.
+- About fifty lines of the books were English written in `tool/make_book.py` (`BOOKS`:
+  title, mode, sub, who, line, tips_last; `TIPS`; `BRAND`; `PRACTICE_LABEL`; `case_head`
+  "Case %d"; `squares_note`; the headings, the chapter page, the answer foot, the promo
+  squares) and in `book_test.dart` (the answer line "Who found the ruby?", built from the
+  English `Find.did` and `Find.name`; a book's "It was found by", read by nothing). A
+  person's looks printed as their English keys ("(hat, glasses)") and a chapter's name as
+  the setting's English name. GEN-060's test read `BOOKS` from the Python file.
+- A batch was `output/<yyyymmdd_hhmmss>/` with `kdp_docx`, `kdp_pdf`, `etsy_docx`,
+  `etsy_pdf`, `etsy_promo_docx` and `etsy_promo_pdf`, files named `<book>_en_<size>`, the
+  Word files always kept, `_work` kept, and every earlier batch kept.
 
 ## The standing washing line spread both ways (until 2026-12-07)
 

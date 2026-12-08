@@ -72,7 +72,9 @@ mixin ItUi on WordingBase, ItNames, ItCommon {
       (catsClimbRule(), 'cat'),
       (catsWaterRule, 'cat'),
       (
-        "Il gatto che era da solo con il topo in una zona l'ha trovato.",
+        // Owner, 2026-12-08 (the Italian walkthrough, Q2): the shape of the
+        // Christmas line.
+        "Il gatto che era da solo con il topo nella stessa zona l'ha trovato.",
         'mouse',
       ),
     ],
@@ -81,8 +83,9 @@ mixin ItUi on WordingBase, ItNames, ItCommon {
       ('Le renne non entrano in case, negozi, sale o veicoli.', 'reindeer'),
       ('Frosty non entra mai in un edificio né in un veicolo.', 'frosty'),
       (
-        "L'amico che era da solo con la cosa persa in una zona l'ha "
-            'trovata.',
+        // ChatGPT's alternative (2026-12-08, the Italian walkthrough, IT7).
+        "L'amico che era da solo con l'oggetto perso nella stessa zona l'ha "
+            'trovato.',
         'thing',
       ),
       // The English "Each case may add its own rule, shown under the grid."

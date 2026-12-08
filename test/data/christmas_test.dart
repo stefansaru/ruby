@@ -247,9 +247,10 @@ void main() {
           expect(
             said,
             contains(switch (who.trait) {
-              'scarf' => 'with a scarf',
-              'hat' => 'with a hat',
-              _ => 'with glasses',
+              // "Nobody wearing a scarf" when denied (owner, 2026-12-08).
+              'scarf' => ' a scarf',
+              'hat' => ' a hat',
+              _ => ' glasses',
             }),
             reason: c.id,
           );
@@ -411,7 +412,7 @@ void main() {
       );
       expect(
         say(const Group(glasses, Not(OnBorder()))),
-        'Everyone with glasses was not on the edge of the grid.',
+        'Nobody wearing glasses was on the edge of the grid.',
       );
       expect(
         say(const Group(Selector.trait('scarf', negate: true), OnBorder())),

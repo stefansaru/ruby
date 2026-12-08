@@ -647,33 +647,16 @@ void main() {
     await bar(lookFor(Mode.cat, art), phone: 24);
     expect(await _pixel(tester, boundary, const Offset(200, 24 + 28)), peek);
 
-    // The detective: no band until its hat and glass are drawn; its plaid
-    // top is no longer laid (owner, 2026-12-04: "the checkered pattern
-    // looks awful"; "C Deep mode colour").
-    expect(lookFor(Mode.detective, art).band, 0);
-    art = Art(<String, ui.Image>{
-      'ui/panel_bar': panel,
-      'ui/top_detective': top,
-    }, panels: insets);
-    Art.loaded.value = art;
-    expect(lookFor(Mode.detective, art).band, 0, reason: 'no plaid');
-    // With the hat drawn too: still no band (owner, 2026-12-04, night:
+    // The detective: no band (owner, 2026-12-04: no plaid, then night:
     // "we should ditch the hat+magnifying glass completely for the
-    // Detective mode", "Everywhere in Detective").
-    art = Art(<String, ui.Image>{
-      'ui/panel_bar': panel,
-      'ui/top_detective': top,
-      'ui/top_detective_mark': cat,
-    }, panels: insets);
-    Art.loaded.value = art;
-    expect(lookFor(Mode.detective, art).band, 0, reason: 'no hat');
+    // Detective mode"; both drawings deleted 2026-12-08).
+    expect(lookFor(Mode.detective, art).band, 0);
     await tester.pumpWidget(const SizedBox());
   });
 
   testWidgets('APP-UX-015 the tops of the bars are drawn from the cut art: '
-      'every mode has its strip and a band, the detective its hat and glass '
-      '(owner, 2026-12-03), the detective its stripe instead of the plaid '
-      '(2026-12-04)', (tester) async {
+      'the cats and Christmas have their strip and a band, the detective '
+      'neither (owner, 2026-12-04, "Everywhere in Detective")', (tester) async {
     await tester.runAsync(Art.load);
     final art = Art.loaded.value!;
     for (final mode in Mode.values) {
@@ -691,7 +674,6 @@ void main() {
         reason: mode.name,
       );
     }
-    expect(ModeLook.detective.mark, isNull);
     expect(ornamentAt(art, ModeLook.cat, OrnamentSpot.barMiddle), isNotNull);
   });
 

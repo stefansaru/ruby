@@ -207,6 +207,8 @@ mixin DeGlossary on WordingBase {
 
   @override
   String termText(String id, Mode mode) =>
+      // The plainer four of 2026-12-08, in the game and the books alike.
+      plainTermText(id, mode) ??
       (id == 'on' && mode == Mode.cat ? deOnCats : deGlossary[id]!.$2)
           .replaceAll('{V}', switch (mode) {
             // Owner, 2026-12-07 (problems 109 and 110): lost, not stolen.

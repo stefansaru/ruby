@@ -88,10 +88,14 @@ const Map<String, ItAdj> itTitleAdjectives = <String, ItAdj>{
   'Shy': ItAdj('timido'),
   'Merry': ItAdj('allegro'),
   'Wintry': ItAdj('invernale'),
-  'Sparkling': ItAdj('raggiante'),
+  // "raggiante" is a beaming face (owner, 2026-12-08, the Italian walkthrough, Q11).
+  'Sparkling': ItAdj('brillante'),
   'Stray': ItAdj('smarrito'),
-  'Starlit': ItAdj('stellato'),
-  'Twinkling': ItAdj('brillante'),
+  // owner, 2026-12-08, the Italian walkthrough, Q9; "stellato" until then).
+  'Starlit': ItAdj('sotto le stelle', fixed: true),
+  // "brillante" went to Sparkling (owner, 2026-12-08, Q11), and no two
+  // title words may read alike (GEN-033): the twinkle of a star.
+  'Twinkling': ItAdj('scintillante'),
   'Jolly': ItAdj('felice'),
   'Shiny': ItAdj('lucente'),
   'Glittering': ItAdj('luccicante'),
@@ -111,7 +115,8 @@ const Map<String, ItAdj> itTitleAdjectives = <String, ItAdj>{
   'Smallest': ItAdj('più piccolo'),
   'Special': ItAdj('speciale'),
   'Cheerful': ItAdj('gioioso'),
-  'Moonlit': ItAdj('lunare'),
+  // owner, 2026-12-08, the Italian walkthrough, Q8; "lunare" until then).
+  'Moonlit': ItAdj('al chiaro di luna', fixed: true),
   'Travelling': ItAdj('giramondo', fixed: true),
   'Frozen': ItAdj('congelato'),
   'Painted': ItAdj('dipinto'),

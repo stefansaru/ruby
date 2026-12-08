@@ -29,9 +29,9 @@ We do this by:
   when the player asks.
 - **Using simple words**: places, rooms and objects a child could name.
 - **Keeping the money honest**: no ads of any kind (owner ruling 2026-11-25).
-  The tutorial and easy packs are free and complete; one one-time purchase
-  unlocks the rest. The model is recommended and the price waits for the owner
-  ([Monetisation.md](Monetisation.md)).
+  The game is bought once at the store and everything in it is open; nothing is
+  sold inside it (owner ruling 2026-12-07; USD 3.49; [Monetisation.md](Monetisation.md)).
+  Until 2026-12-07 the model was a free download with one in-app unlock.
 - **Building with discipline**: the rules live in a pure engine, the generator
   is deterministic, and every rule in the docs carries its reason and date.
 

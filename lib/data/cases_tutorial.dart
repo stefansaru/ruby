@@ -165,7 +165,7 @@ solution A=1:1:3 B=1:3:1 C=1:2:2 V=1:4:4
 ''',
   '''
 case tutorial-007
-title The Lost Gold Coin in the Dining Car
+title The Hidden Gold Coin in the Luggage Car
 setting train
 area A Dining Car
 area B Second Class
