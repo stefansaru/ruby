@@ -7,6 +7,7 @@ import 'dart:math' as math;
 import 'dart:ui' as ui;
 
 import 'package:flutter/material.dart';
+import 'package:flutter/rendering.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:ruby/data/cases.dart';
@@ -19,6 +20,7 @@ import 'package:ruby/services/store.dart';
 import 'package:ruby/widgets/art.dart';
 import 'package:ruby/widgets/ui_art.dart';
 
+import '../support/fonts.dart';
 import '../support/taps.dart';
 
 Future<ui.Image> _plain(WidgetTester tester, int w, int h) async {
@@ -287,6 +289,47 @@ void main() {
         expect(burstFrame(), findsNothing);
       }
       expect(tester.hasRunningAnimations, isFalse);
+    });
+
+    // Campaign of 2026-12-08 (agent D): on one line "Sprawa rozwiązana"
+    // and "Enquête résolue" were scaled to about five pixels high on the
+    // compact card of a landscape tablet.
+    testWidgets('a long stamp line breaks in two rather than shrink far '
+        'below a short one; a short line stays one', (tester) async {
+      await withFlourish(tester);
+      await loadGameFonts(tester);
+      // How many times its laid-out size the words are drawn.
+      double drawn(String text) {
+        final words = find.descendant(
+          of: find.byKey(const ValueKey<String>('solved-stamp')),
+          matching: find.text(text),
+        );
+        final fitted = find.ancestor(
+          of: words,
+          matching: find.byType(FittedBox),
+        );
+        final box = tester.getSize(fitted.first);
+        final child = tester
+            .renderObject<RenderProxyBox>(fitted.first)
+            .child!
+            .size;
+        return math.min(box.width / child.width, box.height / child.height);
+      }
+
+      Future<double> show(String text) async {
+        await tester.pumpWidget(
+          _app(SolvedStamp(text, scale: 0.75), still: true),
+        );
+        await tester.pump();
+        return drawn(text);
+      }
+
+      final short = await show('Case solved');
+      expect(tester.widget<Text>(find.text('Case solved')).maxLines, 1);
+      for (final long in <String>['Sprawa rozwiązana', 'Enquête résolue']) {
+        final scale = await show(long);
+        expect(scale, greaterThan(short * 0.7), reason: long);
+      }
     });
   });
 
