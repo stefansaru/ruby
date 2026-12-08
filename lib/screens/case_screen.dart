@@ -49,6 +49,12 @@ typedef RandomRequest = ({Tier tier, Mode mode});
 /// small"; APP-UX-014).
 const double cardPieceSize = 68;
 
+/// The share of the column beside the grid a hint may take in landscape
+/// (APP-UX-033): enough that its count, its sentence (scrolling inside
+/// it when long) and its buttons stand whole on a phone on its side,
+/// 780 by 360 and up; the cards keep the rest.
+const double sideHintShare = 0.7;
+
 /// Plays one pack: shows case [index] and moves on to the next when asked.
 ///
 /// The screen decides nothing about the game. What a tap does, who is
@@ -1446,10 +1452,17 @@ class _CaseScreenState extends State<CaseScreen> with TickerProviderStateMixin {
               // "Next lesson", which must be seen (owner, 2026-12-02).
               // Never more than the room under the grid: a taller bar (a
               // drawn mode top or place strip, 2026-12-04) leaves less.
+              // A hint beside the grid (landscape) takes up to
+              // [sideHintShare] of the column: a third of a screen 360 to
+              // 411 pixels high was too low for its count, a sentence of
+              // two lines and its buttons, and Next was out of sight
+              // (campaign A, 2026-12-08; APP-UX-033).
               maxHeight: _tipsShown
                   ? box.maxHeight
                   : solvedNow
                   ? SolvedCard.room(context, box.maxHeight)
+                  : walk != null && barOnSide(context)
+                  ? box.maxHeight * sideHintShare
                   : (MediaQuery.sizeOf(context).height *
                             (walk != null ? 0.34 : 0.3))
                         .clamp(0.0, box.maxHeight),
