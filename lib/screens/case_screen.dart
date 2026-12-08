@@ -1451,7 +1451,11 @@ class _CaseScreenState extends State<CaseScreen> with TickerProviderStateMixin {
                   : solvedNow
                   ? SolvedCard.room(context, box.maxHeight)
                   : (MediaQuery.sizeOf(context).height *
-                            (walk != null ? 0.34 : 0.3))
+                            (walk == null
+                                ? 0.3
+                                : _beside(context)
+                                ? 0.6
+                                : 0.34))
                         .clamp(0.0, box.maxHeight),
             ),
             child: Column(
@@ -1759,6 +1763,17 @@ class _CaseScreenState extends State<CaseScreen> with TickerProviderStateMixin {
         if (message != null) _messageCard(context),
       ],
     );
+  }
+
+  /// Whether the statements stand beside the grids (landscape), with the
+  /// whole height of the screen to themselves. An open hint takes 60% of
+  /// it there, a third upright: on a phone on its side a third (163
+  /// pixels of 480) made the bar scroll as a whole and left Next under
+  /// the statements, half drawn or not at all (exploratory campaign C,
+  /// 2026-12-08; APP-UX-033).
+  bool _beside(BuildContext context) {
+    final size = MediaQuery.sizeOf(context);
+    return size.width > size.height;
   }
 
   /// The bar of the open hint (`HintBar`, lib/screens/hint_bar.dart).
