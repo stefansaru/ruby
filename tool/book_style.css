@@ -62,6 +62,9 @@
   --cap: 8mm;                  /* the line over or under a grid */
   --banner-gap: 3mm;           /* under the band at the top of a page */
   --rule-gap: 8mm;             /* a ruled Notes page: lines like ruled paper */
+  --term-row-gap: 5mm;         /* between two words on a page of words */
+  --case-gap: 2.5mm;           /* the least gap between the parts of a cards page */
+  --case1-gap-max: 10mm;       /* the most, on a one-page case */
 }
 
 body[data-book="detective"] { --brand: #1f3a5f; --accent: #e0a526; --mode-band: #6b1a22; }
@@ -132,12 +135,12 @@ img { display: block; }
 
 /* ------------------------------------------------------------ contents */
 
-/* Larger since 2026-12-08 (owner: the page was mostly empty). */
-.toc { display: grid; grid-template-columns: 16mm calc(40mm * var(--fit)) 1fr; align-items: center; row-gap: calc(3mm * var(--fit)); margin-top: 6mm; font-size: calc(22pt * var(--fit)); }
+/* Larger since 2026-12-08 (owner: the page was mostly empty). The page
+   number and the part, no strip of the place between them (owner,
+   2026-12-09, B2). */
+.toc { display: grid; grid-template-columns: 16mm 1fr; align-items: center; row-gap: calc(3mm * var(--fit)); margin-top: 6mm; font-size: calc(22pt * var(--fit)); }
 .toc .pg { font-family: var(--f-bold); color: var(--ink-soft); text-align: right; padding-right: 4mm; }
 .toc .lv { color: var(--muted); }
-.toc .st { padding-right: 4mm; }
-.toc .strip { width: calc(36mm * var(--fit)); image-rendering: pixelated; }
 .toc .ch { font-family: var(--f-bold); font-size: .92em; }
 
 /* ------------------------------------------------------------ how to play */
@@ -161,7 +164,18 @@ img { display: block; }
 /* ------------------------------------------------------------ words */
 
 .words-note { font-size: var(--t-small); color: var(--ink-soft); margin: 2mm 0 4mm; }
-.terms { display: grid; grid-template-columns: repeat(var(--wcols, 3), 1fr); gap: calc(5mm * var(--fit)) var(--gap); align-content: start; }
+/* A page of words (owner, 2026-12-09, B3): each word a row, its picture a
+   third of the text width on the left, its title, example and explanation
+   on the right, the pictures stacked down the page; the explanation at the
+   ruled 15 points, never fitted. */
+.term-rows { display: flex; flex-direction: column; gap: var(--term-row-gap); }
+.term-row { display: grid; grid-template-columns: 1fr 2fr; column-gap: var(--gap); align-items: start; font-size: var(--t-term); line-height: 1.08; }
+.term-row .side { width: 100%; }
+.term-row .pic { width: 100%; aspect-ratio: 1; object-fit: contain; }
+.term-row h3 { font-size: 1.25em; color: var(--brand); margin-bottom: 1.5mm; }
+.term-row .ex { margin-bottom: 1.5mm; }
+.term-row .tx { font-size: var(--t-prose); line-height: var(--prose-leading); }
+/* The three first words on the rules page keep their columns. */
 .term { font-size: calc(var(--t-term) * var(--fit)); line-height: 1.08; }
 .term h3 { font-size: 1.25em; color: var(--brand); text-align: center; margin-bottom: 1.5mm; }
 .term .pic { width: calc(var(--term-pic) * var(--fit)); height: calc(var(--term-pic) * var(--fit)); margin: 0 auto 1.5mm; object-fit: contain; }
@@ -201,16 +215,32 @@ img { display: block; }
    the text width (owner, 2026-12-08 night). Two equal side columns centre
    it; a heading wider than its column widens it, and the level line moves
    right of it with the gap, never over it (Fall 60, Cazul 60). */
-.case-head { display: grid; grid-template-columns: 1fr auto 1fr; column-gap: 4mm; align-items: baseline; margin-bottom: 2mm; }
+/* The case's code for the app on the right of the same line (owner,
+   2026-12-09, B8), its size set by tool/make_book.py so that it never
+   reaches the centred level line; empty while book.json has no code. */
+.case-head { display: grid; grid-template-columns: 1fr auto 1fr; column-gap: 4mm; align-items: baseline; flex: none; }
 .case-head h1 { font-size: var(--t-h1); white-space: nowrap; }
 .case-head .sub { font-family: var(--f-bold); font-size: var(--t-sub); color: var(--level); letter-spacing: .06em; text-transform: uppercase; white-space: nowrap; }
-.head-lines { font-size: var(--t-head-line); margin-bottom: 2.5mm; }
-.head-lines p { margin-bottom: .6mm; }
-.head-lines .bulb { display: inline-block; height: 1em; width: 1em; vertical-align: -.15em; margin-right: .25em; }
+.case-head .code { justify-self: end; white-space: nowrap; color: var(--ink-soft); }
+/* The lightbulb lines (owner, 2026-12-09, B5): where one may be and the
+   case's rules, each behind the app's lightbulb, a wrapped line under its
+   words, not under the bulb. */
+.head-block { flex: none; }
+.head-lines { font-size: var(--t-head-line); }
+.head-lines p { display: flex; align-items: baseline; }
+.head-lines p + p { margin-top: .6mm; }
+.head-lines .bulb { flex: none; align-self: flex-start; height: 1em; width: 1em; margin: .05em .3em 0 0; }
 .general {
   background: var(--box-bg); border: .8pt solid var(--box-line); border-radius: 1.5mm;
-  padding: 1.6mm 3mm; margin-bottom: 3mm; font-size: var(--t-head-line);
+  padding: 1.6mm 3mm; margin-top: 2.5mm; font-size: var(--t-head-line);
 }
+/* The gaps of a cards page (owner, 2026-12-09, B7): the heading line, the
+   lightbulb lines, the cards and the answer line one equal gap apart,
+   sharing the room the cards leave; on a one-page case each at most
+   --case1-gap-max, the rest under the grids. */
+.gap { flex: 1 1 0; min-height: var(--case-gap); }
+.k-case1 .gap { max-height: var(--case1-gap-max); }
+.k-case1 .gap-end { flex: 1 1 0; }
 
 .cards {
   display: grid; grid-template-columns: 1fr 1fr; gap: calc(var(--gap) * var(--fit)) var(--gap);
@@ -246,15 +276,10 @@ img { display: block; }
 /* "Try ideas here" over the grey grid, on a one-page case as on a spread
    (owner, 2026-12-08). */
 .practice-label { font-family: var(--f-bold); font-size: 14pt; color: var(--muted); text-align: center; height: var(--cap); display: flex; align-items: flex-end; justify-content: center; padding-bottom: 1mm; }
-/* A one-page case: at most 10 mm over the cards and 12 mm over the grids,
-   the rest of the room under the page's last line (owner, 2026-12-08,
-   after the design review; centred until then). */
 .k-case1 .practice-label { height: 7mm; }
-.k-case1 .gap-top { flex: 1 1 0; max-height: 10mm; }
-.k-case1 .gap-mid { flex: 1 1 0; max-height: 12mm; }
-.k-case1 .gap-end { flex: 1 1 0; }
 
 .ask { display: flex; gap: 2mm; align-items: baseline; font-family: var(--f-bold); font-size: 16pt; color: var(--ink); margin-top: 2mm; }
+.k-cards .ask { margin-top: 0; }   /* the gap over it is the page's (B7) */
 .ask .dots { flex: 1; border-bottom: 1.2pt dotted var(--ink-soft); min-width: 30mm; }
 /* The sign × of "4×4" in the bold face: VT323 draws it as a capital X. */
 .times { font-family: var(--f-bold); font-size: .9em; }
@@ -276,8 +301,6 @@ img { display: block; }
 /* ------------------------------------------------------------ notes */
 
 .ruled { flex: 1 1 0; margin-top: 2mm; }
-.notes-art { display: flex; gap: 6mm; justify-content: flex-end; margin-top: -12mm; }
-.notes-art img { height: 12mm; width: 12mm; object-fit: contain; }
 .ruled div { height: var(--rule-gap); border-bottom: .5pt solid #b9bcc2; }
 
 /* ------------------------------------------------------------ solutions */

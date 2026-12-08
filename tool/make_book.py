@@ -54,7 +54,9 @@ from book_html_check import check_pdf, contact_sheet, grid_fraction
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 TOOL = os.path.join(ROOT, 'tool')
-SRC = os.path.join(ROOT, 'output', 'book')
+# RUBY_BOOK_SRC points a run at another output/book, as a git worktree's
+# proof at the main checkout's (2026-12-09).
+SRC = os.environ.get('RUBY_BOOK_SRC') or os.path.join(ROOT, 'output', 'book')
 ART = os.path.join(ROOT, 'assets', 'art')
 OUT = os.path.join(ROOT, 'output', 'book_proof')
 # The pictures made for print, kept between runs (not in a batch, so that
@@ -124,22 +126,31 @@ SPREAD_SIDE = 9
 # 2026-12-08: "every grid square at least 10 mm").
 MIN_SQUARE = 10.0
 
-# Pictures of words on a page, in rows of three; fewer for a language whose
-# explanations do not fit nine at the smallest type.
-# Six a page in every target and size since 2026-12-08 (owner: the same
-# page numbers everywhere); three where six do not fit.
-WORDS_PER_PAGE = (6, 4, 3)
-# Columns of a page of words by how many it holds: four in two columns,
-# whose wider columns take a long explanation in fewer lines.
-WORDS_COLUMNS = {6: 3, 4: 2, 3: 3}
+# Words on a page of words: each a row, its picture a third of the text
+# width on the left and its explanation on the right (owner, 2026-12-09,
+# B3), the explanation at the ruled 15 points (not fitted). As many as fit
+# one page in every edition of a book (`shared_layout`): the measure tries
+# four, then three, then two. Until 2026-12-09 six in three columns
+# (docs/History.md).
+WORDS_PER_PAGE = (4, 3, 2)
 SOLUTIONS_PER_PAGE = 9
 # Drawings in the row under a chapter's list of cases.
 VIGNETTE = 6
 
 # How far a page's type may shrink below the design's largest (the "fit"
 # sizes of book_style.css), for the pages that are fitted one by one.
-FIT_MIN = {'words': 0.6, 'see': 0.55, 'howto': 0.7, 'stuck': 0.7,
-           'contents': 0.7}
+FIT_MIN = {'see': 0.55, 'howto': 0.7, 'stuck': 0.7, 'contents': 0.7}
+
+# The case's code for the app on the heading line, right-aligned (owner,
+# 2026-12-09, B8), in VT323 at most this size; smaller in a book whose
+# longest wording would reach the centred level line.
+CODE_MAX = 14.0
+# Stands for a code while book.json has none, to keep its room.
+CODE_SAMPLE = '888-888'
+
+# The other books' names, to tell a line meant for another mode.
+MODE_WORDS = {'detective': ('detective',), 'cat': ('cat',),
+              'christmas': ('christmas', 'xmas')}
 
 # The cards: one size for every one-page case and one for every spread's
 # left page of a book, the largest that fits its wordiest case, and not
@@ -267,6 +278,40 @@ def line_or(lines, key, fallback=''):
     have it yet (2026-12-08: the lines of the design review wait for the
     wording layer; the page then shows no word of its own)."""
     return lines.get(key) or fallback
+
+
+def mode_line(lines, key, book):
+    """The book line [key] as [book]'s mode says it (owner, 2026-12-09, B4:
+    "Cats can be on:", "No character can be on:"): a line whose name starts
+    with [key] and names this book's mode, or the one such line that names
+    no other mode; else [key] itself. *Why:* the wording layer adds the
+    per-mode lines under names of its own; until then the plain line."""
+    mine = [k for k in lines if k.startswith(key) and k != key and lines[k]]
+    other = [w for b, ws in MODE_WORDS.items() if b != book for w in ws]
+    named = [k for k in mine if any(w in k.lower() for w in MODE_WORDS[book])]
+    if named:
+        return lines[named[0]]
+    free = [k for k in mine if not any(w in k.lower() for w in other)]
+    return lines[free[0]] if len(free) == 1 else lines[key]
+
+
+def code_line(lines):
+    """The line that prints a case's code, "App code {code}" (B8): the
+    book line whose words hold {code}; empty while there is none."""
+    for key in sorted(lines):
+        if '{code}' in (lines[key] or '') and not key.startswith('stuck'):
+            return lines[key]
+    return ''
+
+
+def stuck_line(lines):
+    """The tip that sends a stuck reader to the app ("Stuck? In the game,
+    open the Book door ...", B8): a book line named stuck-something, not
+    the heading "stuck" itself; empty while there is none."""
+    for key in sorted(lines):
+        if key.startswith('stuck') and key != 'stuck' and lines[key]:
+            return lines[key]
+    return ''
 
 
 def url(path):
@@ -471,6 +516,8 @@ class Book:
         self.text_w = self.page_w - m['inside'] - m['outside']
         self.text_h = self.page_h - m['top'] - m['bottom']
         self.foot_pt = self.foot_points()
+        self.code_words = code_line(self.lines)
+        self.code_pt = self.code_points()
         self.pics = Pictures(target)
         self.fits = {}
         # 6x6 cases laid out as a spread (`measure`, `shared_layout`).
@@ -555,6 +602,33 @@ class Book:
         ems = (advance(TEXT_FACE, plain)
                + advance(BOLD_FACE, bold) * 0.92) * 1.04
         return round(min(FOOT_MAX, self.text_w / IN * 72 / ems), 2)
+
+    def code_text(self, case):
+        """"App code 482-913" (B8), or '' while book.json has no code."""
+        if not self.code_words or not case.get('code'):
+            return ''
+        return self.code_words.replace('{code}', case['code'])
+
+    def code_points(self):
+        """The size of the code on a case's heading line (B8): the level
+        line is centred on the text width, so the code has half of what the
+        widest level line leaves, less the 4 mm gap; at most CODE_MAX
+        points. Measured on the faces' own widths over every case of the
+        book, with CODE_SAMPLE where a case has no code yet, so that the
+        room is kept before the codes come."""
+        words = self.code_words or 'App code {code}'
+        mm = IN / 72
+        least = self.text_w
+        for case in self.cases:
+            sub = '%s · %d×%d · %s' % (
+                case['tier'], case['rows'], case['cols'], case['cast'])
+            # Jersey 15 in capitals with .06 em letter spacing, 12.5 points.
+            sub_mm = (advance(BOLD_FACE, sub.upper()) + 0.06 * len(sub)
+                      ) * 12.5 * mm
+            code = words.replace('{code}', case.get('code') or CODE_SAMPLE)
+            room = (self.text_w - sub_mm) / 2 - 4 - 1
+            least = min(least, room / (advance(TEXT_FACE, code) * mm))
+        return round(min(CODE_MAX, least), 2)
 
     def place_of(self, case):
         return self.chapter_of(case)['name']
@@ -677,17 +751,13 @@ class Book:
     def page_contents(self, n, _):
         rows = []
 
-        def line(text, key, after='', cls='', chapter=None):
-            # A chapter's line with a small strip of its place (owner,
-            # 2026-12-08).
-            strip = ('<img class="strip" style="aspect-ratio:%d/%d" src="%s">'
-                     % (self.strip_size(chapter) + (self.pics.strip(
-                         place_strip(chapter['id'])),))
-                     if chapter else '')
-            rows.append('<span class="pg">%d</span><span class="st">%s</span>'
+        # The page number, then the part; a chapter by its place's name
+        # alone, no strip and no number before it (owner, 2026-12-09, B2;
+        # "1. Home" and a small strip of the place until then).
+        def line(text, key, after='', cls=''):
+            rows.append('<span class="pg">%d</span>'
                         '<span><a class="%s" href="#%s">%s</a>%s</span>' % (
-                            self.at[key], strip, cls, anchor(key), esc(text),
-                            after))
+                            self.at[key], cls, anchor(key), esc(text), after))
 
         line(self.lines['howToPlay'], 'howto')
         line(self.lines['wordsTitle'], 'words')
@@ -695,9 +765,9 @@ class Book:
             mine = self.of_chapter(i)
             if not mine:
                 continue
-            line('%d. %s' % (i + 1, chapter['name']), 'chapter-%d' % (i + 1),
+            line(chapter['name'], 'chapter-%d' % (i + 1),
                  ' <span class="lv">(%s)</span>' % esc(', '.join(
-                     self.levels(mine, 'level'))), 'ch', chapter)
+                     self.levels(mine, 'level'))), 'ch')
         line(self.lines['solutions'], 'solutions')
         body = '<h1>%s</h1><div class="toc">%s</div>' % (
             esc(self.lines['contents']), ''.join(rows))
@@ -736,19 +806,35 @@ class Book:
         return self.section(n, 'howto', body)
 
     def page_stuck(self, n, _):
-        tips = ''.join('<li>%s</li>' % esc(self.lines[t]) for t in TIPS)
+        # The last tip sends the reader to the app with the case's code,
+        # when the wording has that line (owner, 2026-12-09, B8).
+        tips = [self.lines[t] for t in TIPS] + [
+            t for t in (stuck_line(self.lines),) if t]
         body = '<h1>%s</h1><ul class="tips">%s</ul>' % (
-            esc(self.lines['stuck']), tips)
+            esc(self.lines['stuck']),
+            ''.join('<li>%s</li>' % esc(t) for t in tips))
         return self.section(n, 'stuck', body)
+
+    def term_row(self, term):
+        """A word on a page of words (owner, 2026-12-09, B3): its picture a
+        third of the text width on the left; its title, example and
+        explanation on the right."""
+        pic = ('<img class="pic" src="%s">' % self.pics.term(term['picture'])
+               if term['picture'] else '')
+        ex = ('<p class="ex">%s</p>' % marked(term['example'])
+              if term['picture'] and term.get('example') else '')
+        return ('<div class="term-row" id="%s"><div class="side">%s</div>'
+                '<div class="words"><h3>%s</h3>%s<p class="tx">%s</p></div>'
+                '</div>' % (anchor('t-' + term['id']), pic, esc(term['title']),
+                            ex, marked(term['text'])))
 
     def page_words(self, n, k):
         head = '<h1%s>%s</h1>' % (
             ' id="%s"' % anchor('words') if k == 0 else '',
             esc(self.lines['wordsTitle']))
-        body = ('%s<p class="words-note">%s</p><div class="terms" '
-                'style="--wcols:%d">%s</div>' % (
-            head, esc(self.lines['wordsNote']), WORDS_COLUMNS[self.words_per],
-            ''.join(self.term_card(t) for t in self.word_pages[k])))
+        body = '%s<p class="words-note">%s</p><div class="term-rows">%s</div>' % (
+            head, esc(self.lines['wordsNote']),
+            ''.join(self.term_row(t) for t in self.word_pages[k]))
         return self.section(n, 'words', body)
 
     # -- chapters
@@ -817,27 +903,47 @@ class Book:
             case['tier'], case['rows'], case['cols'], case['cast']))
 
     def case_top(self, case):
-        """Case 12, its level, size and cast, where one may be, the case's
-        rules behind the lightbulb, the statements about everyone in a box
-        (owner, 2026-12-07)."""
+        """The heading line: "Case 12" on the left, its level, size and cast
+        centred, its code for the app on the right (owner, 2026-12-09, B8;
+        nothing there while book.json has no code). Then a gap, and the
+        lightbulb lines: where one may be, in the mode's words (B4), and the
+        case's rules, each behind the app's lightbulb (B5); the statements
+        about everyone in a box under them (owner, 2026-12-07). The gaps
+        between the parts are the page's (B7, `page_case1`, `page_cards`):
+        this returns the heading and the lines apart."""
+        bulb = '<img class="bulb" src="%s">' % self.pics.asset(
+            'ui/icon_hint.png')
         lines = []
         for on, lead in ((True, 'canBeOnLead'), (False, 'nobodyOnLead')):
             names = [k.get('said') or k['name'] for k in case['kinds']
                      if k['on'] == on]
             if names:
-                lines.append('<p><b>%s</b> %s.</p>' % (
-                    esc(self.lines[lead]), esc(', '.join(names))))
+                lines.append('<p>%s<span><b>%s</b> %s.</span></p>' % (
+                    bulb, esc(mode_line(self.lines, lead, self.book)),
+                    esc(', '.join(names))))
         for rule in case['rules']:
-            lines.append('<p><img class="bulb" src="%s">%s</p>' % (
-                self.pics.asset('ui/icon_hint.png'), self.spans(rule)))
+            lines.append('<p>%s<span>%s</span></p>' % (bulb, self.spans(rule)))
         general = ''
         if case['general']:
             general = '<div class="general">%s</div>' % ''.join(
                 '<p>%s</p>' % self.spans(g) for g in case['general'])
-        return ('<div class="case-head"><h1 id="%s">%s</h1><div class="sub">%s'
-                '</div></div><div class="head-lines">%s</div>%s' % (
-                    anchor('case-%s' % case['id']), esc(self.case_head(case)),
-                    self.sub_line(case), ''.join(lines), general))
+        code = self.code_text(case)
+        head = ('<div class="case-head"><h1 id="%s">%s</h1><div class="sub">%s'
+                '</div><div class="code" style="font-size:%.2fpt">%s</div>'
+                '</div>' % (anchor('case-%s' % case['id']),
+                            esc(self.case_head(case)), self.sub_line(case),
+                            self.code_pt, esc(code)))
+        block = ''
+        if lines or general:
+            block = '<div class="head-block"><div class="head-lines">%s</div>' \
+                '%s</div>' % (''.join(lines), general)
+        return head, block
+
+    @staticmethod
+    def gapped(*parts):
+        """[parts] with an equal gap between each two (owner, 2026-12-09,
+        B7: "center the hints vertically"), the empty ones left out."""
+        return '<div class="gap"></div>'.join(p for p in parts if p)
 
     def card(self, person):
         badge = ''
@@ -884,26 +990,33 @@ class Book:
         the cards and 12 mm over the grids; the rest of the room under the
         page's last line (owner, 2026-12-08, after the design review: "a
         wide empty band between cards and grids on Case 1" first, then
-        three floating blocks)."""
+        three floating blocks). Since 2026-12-09 (B7) the top part has the
+        spread's equal gaps: heading, lightbulb lines, cards and grids one
+        gap apart, each gap at most 10 mm; the rest stays at the bottom."""
         rel = case['maps'][0]
-        body = ('%s<div class="gap-top"></div>%s<div class="gap-mid"></div>'
-                '<div class="grids"><div></div><div class="practice-label">%s'
-                '</div><img src="%s"><img src="%s"></div>'
-                '<div class="gap-end"></div>%s%s' % (
-                    self.case_top(case), self.cards(case),
-                    esc(self.lines['practice']), self.pics.map(rel),
-                    self.pics.practice(rel), self.ask(case), self.foot(case)))
+        head, block = self.case_top(case)
+        grids = ('<div class="grids"><div></div><div class="practice-label">'
+                 '%s</div><img src="%s"><img src="%s"></div>' % (
+                     esc(self.lines['practice']), self.pics.map(rel),
+                     self.pics.practice(rel)))
+        body = (self.gapped(head, block, self.cards(case), grids)
+                + '<div class="gap-end"></div>' + self.ask(case)
+                + self.foot(case))
         return self.section(n, 'case1', body, self.chapter_of(case))
 
     def page_cards(self, n, case):
-        """The left page of a spread (and the first of three pages): the
-        cards at their own height from the top; at the foot the answer line
-        and under it the rules line (owner, 2026-12-08 night: "The 'Who found
-        the .......' line should be one line above the 'At most one .....' at
-        the bottom")."""
-        body = (self.case_top(case) + self.cards(case)
-                + '<div class="spacer"></div>' + self.ask(case)
-                + self.foot(case))
+        """The left page of a spread (and the first of three pages); at the
+        foot the answer line and under it the rules line (owner, 2026-12-08
+        night: "The 'Who found the .......' line should be one line above
+        the 'At most one .....' at the bottom"). The room the cards leave is
+        shared out in three equal gaps (owner, 2026-12-09, B7, the Cats
+        book's case 26: "center the hints vertically"): the heading line to
+        the lightbulb lines, those to the cards, the cards to the answer
+        line. Until then the cards stood under the lines and the room was
+        left white below them."""
+        head, block = self.case_top(case)
+        body = (self.gapped(head, block, self.cards(case))
+                + '<div class="gap"></div>' + self.ask(case) + self.foot(case))
         return self.section(n, 'cards', body, self.chapter_of(case))
 
     def page_stack(self, n, case):
@@ -934,18 +1047,14 @@ class Book:
 
     def page_notes(self, n, i):
         """A ruled page before a spread that would start on a right page
-        (owner, 2026-12-07), with the chapter in its running head, a line
-        drawings of the place, no subtitle (owner, 2026-12-08, after the
-        design review)."""
+        (owner, 2026-12-07), under the chapter's banner with its place in the
+        foot, no subtitle (owner, 2026-12-08, after the design review). The
+        four drawings of the place beside the heading went on 2026-12-09
+        (owner, B1)."""
         chapter = self.data['chapters'][i]
-        arts = [o['art'] for o in chapter['objects']
-                if o['art'] and o['squares'] == [1]][:4]
         lines = int((self.text_h - 40) // 8)
-        body = ('<h1>%s</h1><div class="notes-art">%s</div>'
-                '<div class="ruled">%s</div>' % (
-                    esc(self.lines['notes']),
-                    ''.join('<img src="%s">' % self.pics.thing(a)
-                            for a in arts), '<div></div>' * lines))
+        body = '<h1>%s</h1><div class="ruled">%s</div>' % (
+            esc(self.lines['notes']), '<div></div>' * lines)
         return self.section(n, 'notes', body, chapter)
 
     def page_sols(self, n, k):
@@ -1092,7 +1201,7 @@ def words_in(case):
                for p in s) + sum(len(p['t']) for g in case['general'] for p in g)
 
 
-def proof_pages(book):
+def proof_pages(book, extra=()):
     """The key pages for the owner (phase 1): the front matter, the first
     page of words, the first chapter's two pages, a 4x4 and a 5x5 case, the 6x6 case
     with the most words, the first Notes page, an 8x8 spread, the 9x9 spread
@@ -1134,6 +1243,11 @@ def proof_pages(book):
     nine = [c for c in book.cases if side(c) == 9]
     if nine:
         picks.append(max(nine, key=words_in))
+    # Cases asked for by number (--case), before the last pick, whose
+    # page of solutions the proof shows.
+    for number in extra:
+        if 1 <= number <= len(book.cases):
+            picks.insert(max(0, len(picks) - 1), book.cases[number - 1])
     for case in picks:
         n = case_page(case)
         chosen.add(n)
@@ -1221,9 +1335,11 @@ def summary(book, over):
     """What a run says of a book beside the check: its pages, the sizes of
     its cards and the cases that became spreads."""
     spreads = sorted(book.number[i] for i in book.spreads)
-    lines = ['%d pages; words a page: %d; cards %s; 6x6 cases moved to a '
-             'spread: %s' % (
-                 len(book.pages), book.words_per,
+    lines = ['%d pages; words a page: %d; app code %.1f pt%s; cards %s; '
+             '6x6 cases moved to a spread: %s' % (
+                 len(book.pages), book.words_per, book.code_pt,
+                 '' if book.code_words and book.cases[0].get('code')
+                 else ' (room kept, no code yet)',
                  ', '.join('%s %.1f pt' % (
                      {'case1': 'one-page', 'cards': 'spreads'}[k], v)
                      for k, v in sorted(book.card_pt.items())),
@@ -1255,7 +1371,7 @@ def shared_layout(lang, name, work):
             'howto_terms': terms}
 
 
-def proof(lang, book_name, target, size):
+def proof(lang, book_name, target, size, extra=()):
     started = time.time()
     name = '%s_%s_%s_%s' % (file_code(lang), book_name, target, size)
     work = os.path.join(OUT, '_work', name)
@@ -1264,7 +1380,7 @@ def proof(lang, book_name, target, size):
                 shared_layout(lang, book_name, work))
     over = measure(book, work)
     measured = time.time() - started
-    chosen, picks = proof_pages(book)
+    chosen, picks = proof_pages(book, extra)
     pdf = os.path.join(OUT, name + '.pdf')
     problems, notes, pages = print_book(book, chosen, pdf, work)
     lines, more = summary(book, over)
@@ -1431,6 +1547,8 @@ def main():
                         help='books made side by side')
     parser.add_argument('--into', default=None,
                         help='the batch folder (a new time stamp if left out)')
+    parser.add_argument('--case', default='',
+                        help='a proof: case numbers to show too, as "26,40"')
     parser.add_argument('--keep', action='store_true',
                         help='keep _work and the older batches')
     args = parser.parse_args()
@@ -1443,7 +1561,8 @@ def main():
                 for size in args.sizes.split(','):
                     if size not in TARGETS[target]['sizes']:
                         continue
-                    ok = proof(lang, book, target, size) and ok
+                    ok = proof(lang, book, target, size, [
+                        int(c) for c in args.case.split(',') if c]) and ok
     sys.exit(0 if ok else 1)
 
 

@@ -3,6 +3,35 @@
 What is no longer true, and decisions that were reversed, newest first. The other
 docs describe the present; this one keeps the reasons from being lost.
 
+## 2026-12-09
+
+### 2026-12-09: the book pages before the owner's rulings B1 to B8
+
+Until the owner's book rulings of 2026-12-09 (docs/features/Books.md, "The owner's book
+rulings of 2026-12-09"):
+
+- **A Notes page** had four drawings of the place on the right of its "Notes" heading
+  (design review of 2026-12-08, ruling 10). *Why it went (B1):* the owner asked to remove
+  them; the banner already shows the place.
+- **The contents** had a second column with a small strip of each chapter's place, and a
+  chapter's line read "8 1. Home (very easy, easy)". *Why it went (B2):* the owner asked
+  for neither the strips nor the numbers.
+- **A page of words** held six words in three columns, a picture over its explanation
+  (four in two columns or three where six did not fit at 15 points; ruling 2 on the proof
+  and ruling 9 of the design review, 2026-12-08), and the page's type could shrink to 0.6.
+  *Why it went (B3):* the owner wanted the pictures as wide as a column and the text beside
+  them, the pictures one atop the other.
+- **"You can be on:" / "Nobody can be on:"** under a case's head were bold leads without a
+  lightbulb, in the same words in every mode; only the case's own rules had the lightbulb.
+  *Why it went (B4, B5):* the owner wanted the mode's own words ("Cats can be on", "No
+  character can be on") and a lightbulb before each line, as in the app.
+- **A spread's cards page** had its cards under the lines at their own height and the room
+  left white below them, above the answer line (design review of 2026-12-08, ruling 3: the
+  stretched cards read as an automatic layout). A one-page case had at most 10 mm over the
+  cards and 12 mm over the grids. *Why it went (B7):* the empty band at the bottom (the
+  Cats book's case 26); the cards keep their own height, the room is shared out above and
+  below them.
+
 ## 2026-12-08
 
 ### 2026-12-08: the Christmas cast were "friends" (until the owner's ruling of that day)

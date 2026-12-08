@@ -30,6 +30,59 @@ proof of the key pages the owner ruled on its design the same evening ("The owne
 rulings on the proof"), and every book of every language is made this way since. What
 the Word layout did is in docs/History.md (2026-12-08, "The books leave Word").
 
+## The owner's book rulings of 2026-12-09
+
+The owner ruled on the pages of the batch of 2026-12-08 night (B1 to B8; B6, the bath
+line, is the wording layer's, in the app and the books alike). What the pages did before
+is in docs/History.md (2026-12-09).
+
+1. **B1, Notes:** "in the Notes pages, please remove the additional 4 objects besides the
+   heading". A Notes page keeps the chapter's banner and the place in its foot. *Why:* the
+   banner already shows the place; the drawings crowded the heading.
+2. **B2, Contents:** "in the Contents page, please remove the second column with designs,
+   and the numbering before each location". A line is the page number, then the part:
+   "14 Home (very easy, easy)". The PDF's bookmarks keep "1. Home". *Why:* the page reads
+   as a plain list.
+3. **B3, What the words mean:** "please make the grids slightly wider (as wide as each of
+   the 3 columns are), and then put the text to the right of the grid, so that the grids
+   appear one atop the other". Each word is a row: its picture a third of the text width
+   on the left; its title, example and explanation on the right, the explanation at the
+   ruled 15 points (never fitted). **Three words fit a page** in every target and size of
+   every book measured (en-US detective, en-GB cats, de cats, pt-PT and ro Christmas, KDP
+   A4, Etsy A4 and Letter); a fourth does not on A4 by a few millimetres. The run tries
+   four, then three, then two, for all editions of a book together (`shared_layout`). *What
+   it cost:* a book has about nine pages of words and grows by two to four pages (en-US
+   detective 134 to 138 pages, en-GB cats 138 to 142, Romanian Christmas 142 to 144).
+4. **B4, the mode's words:** the Cats book says "Cats can be on:" / "No cat can be on:",
+   the Christmas book "Characters can be on:" / "No character can be on:", the detective
+   keeps "You can be on:" / "Nobody can be on:". The words come from the wording layer as
+   per-mode book lines; `tool/make_book.py` takes a line of book.json whose name starts
+   with `canBeOnLead` or `nobodyOnLead` and names the book's mode (or the one such line
+   naming no other mode), else the plain `canBeOnLead` / `nobodyOnLead`.
+5. **B5, the lightbulb:** "in all modes, please prefix the 'You can be on' / 'Nobody can be
+   on' each with a lightbulb" (as the app's rule lines). Both lines and the case's own
+   rules have the app's lightbulb (`assets/art/ui/icon_hint.png`) at the same size, a
+   wrapped line starting under the words, not under the bulb. *Why:* they are all rules of
+   the case, and look alike.
+6. **B7, a cards page with room to spare:** "for cases that have empty space like Cats #26
+   on the hints page, we should center the hints vertically". On a spread's cards page the
+   gaps (1) heading line to lightbulb lines, (2) lightbulb lines (and the box) to the
+   cards, (3) cards to the answer line are equal and share the room the cards leave; the
+   answer line and the rules line stay at the bottom; the cards keep their own height. A
+   one-page case has the same equal gaps over its top part (heading, lines, cards, grids),
+   each at most 10 mm, the rest at the bottom as before. Every gap is at least 2.5 mm.
+7. **B8, the code on the heading line:** "the code should appear on the same line as the
+   Case heading, and the difficulty, size, number of characters, but in the top right
+   corner": "Case 48" on the left, the level line centred, the case's code for the app
+   right-aligned, in the book's words ("App code 482-913", a book line holding `{code}`),
+   in VT323 at most 14 points. Its size is measured per book on the faces' widths so that
+   it never reaches the centred level line: half of what the widest level line of the book
+   leaves, less the 4 mm gap (a stand-in "888-888" keeps the room while book.json has no
+   code; nothing is printed then). A wording of 34 characters on the widest Portuguese
+   level line comes to 11 points; "App code 482-913" stays at 14. The tips page ("When you
+   are stuck") ends with the "Stuck? …" line when book.json has it (a book line named
+   `stuck…`, other than the heading).
+
 ## The layout in HTML (owner, 2026-12-08)
 
 The owner ruled on 2026-12-08:
@@ -86,8 +139,8 @@ Romanian KDP A4) and ruled the same evening, by multiple choice:
    2.3 times the type (2.5 in the proof): the French cats book's case 59 (9x9, nine
    cards) did not fit at 14 points otherwise, and its size would have set every spread of
    that book smaller.
-2. **Six pictures of words a page in every target and size**, so that every edition of
-   a book has the same page numbers (the proof had nine on Etsy A4 and six elsewhere).
+2. **The same number of words a page in every target and size** (six until B3 of
+   2026-12-09, three since), so that every edition of a book has the same page numbers (the proof had nine on Etsy A4 and six elsewhere).
    Three a page where six do not fit (none so far).
    For the same reason **a 6x6 case is a spread in every edition of a book when its
    cards do not fit one page in any of them** (`shared_layout`: the run measures the
@@ -179,7 +232,8 @@ band in place of the running head, chosen over the mockups in `output/chapter_ar
   (`lib/theme/mode_look.dart`): the cats' roof tiles, the Christmas snow, repeated along
   the band at 9 mm; **the detective, which has none, a slim band of its oxblood (#6B1A22)**
   (the coordinator's default, the owner may change it).
-- **The contents** show a small strip beside each chapter's line.
+- **The contents** showed a small strip beside each chapter's line until B2 of 2026-12-09
+  (the owner's book rulings of that day).
 - **The Etsy promo**: the square of a spread has the strip of its place under its title
   (the pages in every square carry their banners anyway).
 - The chapter's page has the same banner as its other pages (it cannot be wider than the
@@ -212,7 +266,8 @@ in `output/review/book_design/`), and the owner ruled the same evening:
    grid, 55/45, is declined). *Why:* the grey grid is where people write, and on a Letter
    9x9 even 55/45 brings its squares under the 10 mm rule.
 3. **The cards of a spread stand at their own height**, from the top, the two of a row
-   as tall as each other; the room left stays white below them. *Why:* the stretched cards
+   as tall as each other (since B7 of 2026-12-09 the room left is shared out above and
+   below them in equal gaps; until then it stayed white below them). *Why:* the stretched cards
    were "the clearest sign of automated layout" (ChatGPT).
 4. **A spread's right page loses only its line of page numbers**, which goes to the foot
    of the cards page. The answer line stays under the coloured grid, no wider than the
@@ -223,7 +278,8 @@ in `output/review/book_design/`), and the owner ruled the same evening:
    ideas here" stands above the grey grid**, as on a spread. *Why:* a question that wraps
    ("Who found the pocket / watch?", "Wer hat die Krone / gefunden?") left the dotted line
    short beside its first line.
-6. **One-page spacing: at most 10 mm above the cards and 12 mm before the grids, the rest
+6. **One-page spacing** (equal gaps of at most 10 mm over the top part since B7 of
+   2026-12-09)**: at most 10 mm above the cards and 12 mm before the grids, the rest
    of the room at the bottom.** This replaces the even centring of ruling 6 on the proof.
    *Why:* both reviewers saw three floating blocks on the 4x4 pages.
 7. **The Etsy practice grid is a greyscale PNG of 800 pixels in sixteen greys** (a JPEG of 560 until then),
@@ -239,7 +295,8 @@ in `output/review/book_design/`), and the owner ruled the same evening:
    single-page view scored lowest (ChatGPT: 6 of 10).
 9. **Long prose in VT323 at 15 points** with more leading (1.32): How to play, the tips,
    the explanations of the words (owner's choice of Gemini's option B; until then fitted
-   to the page, down to about 12 points). A page of words keeps six pictures where they
+   to the page, down to about 12 points). Until B3 of 2026-12-09 (a word a row, three a
+   page): a page of words kept six pictures where they
    fit at 15 points, else four in two columns, else three; the rules page drops its three
    first pictures of words (they are on the pages of words too) where they do not fit;
    both are decided for all editions of a book together (`shared_layout`). *Accepted by
@@ -247,7 +304,8 @@ in `output/review/book_design/`), and the owner ruled the same evening:
    books on Letter: 23 take four words a page, and 26 rules pages drop the pictures; a book
    grows by about two to four pages.
 10. **A Notes page carries the chapter in its running head** like the pages around it,
-    and four drawings of the place; no subtitle (owner, 2026-12-08). *Why:* its running head said only the mode in the middle of a
+    no subtitle (owner, 2026-12-08; its four drawings of the place went with B1 of
+    2026-12-09). *Why:* its running head said only the mode in the middle of a
     chapter (Gemini; the agent saw the same).
 11. **The Etsy promo leads with a whole one-page case** (cards and grids, a 5x5 where
     there is one) in front of the spread. *Why:* a page of cards alone led until then.
@@ -282,7 +340,9 @@ an 8x8 spread, the 9x9 spread with the most words, the page of solutions that ho
 and one promo square. It writes `output/book_proof/<lang>_<book>_<target>_<size>.pdf`, a
 PNG of each page in a folder of that name, and one contact sheet `..._sheet.png` with
 the pages side by side as spreads, in 5 to 9 seconds. *Why:* a change of the design is
-judged on these pages in seconds, before a batch.
+judged on these pages in seconds, before a batch. `--case 26,40` adds those cases of the
+book (2026-12-09, for the owner's example of B7); `RUBY_BOOK_SRC` points the run at
+another `output/book`, as a git worktree's proof at the main checkout's.
 
 *First proof (2026-12-08, detective, en-US and ro, KDP A4, Etsy A4 and Letter):* every
 check passed. A book is 130 pages (142 in Word). The smallest grid squares: 17.7 mm on a
@@ -329,10 +389,10 @@ The books say **grid**, never "map", and **case** for a puzzle (owner, 2026-12-0
 | Pages | Part |
 |---|---|
 | 1 | Title: name, a grid, how many cases and places. |
-| 2 | Contents: on each line the page first, then the part: "3 How to play", "8 1. Home (very easy, easy)", "152 Solutions"; with links (owner, 2026-12-07, problem 130). |
+| 2 | Contents: on each line the page first, then the part: "3 How to play", "14 Home (very easy, easy)", "138 Solutions"; with links (owner, 2026-12-07, problem 130; no chapter number and no strip since B2, 2026-12-09). |
 | 3 | How to play: the three steps, the worked example on a small 3×3 grid, three first pictures (since 2026-12-08). |
 | 4 | "When you are stuck": the tips, on a page of their own since 2026-12-08. |
-| 4 onwards | What the words mean: nine pictures a page, only the words this book uses; six where a language's explanations would make a page of nine run over, by an estimate (`words_plan`, 2026-12-08), and fewer again for a book whose pages still ran over in its first PDF. |
+| 5 onwards | What the words mean, only the words this book uses: each word a row, its picture a third of the text width on the left and its explanation on the right, three a page (B3, 2026-12-09). |
 | 2 per chapter | First: "Chapter 1", place, levels, and a line per case: "page 10 4×4 Case 1" (owner, 2026-12-07, problem 131: the page first, then the size, then the case; no place, it is the chapter's). Next: the objects of the place (which hold someone, which fill their square, how many squares a long one covers) and its areas, under "What you will see on the grid". On any page. |
 | 1 per case up to 6x6 | Number, level, size, cast; the lines of where one may be and the case's rules; the statements about everyone in a box; the cards two to a row, filling the room; under them the grid and the practice grid, "Try ideas here", side by side and the same size; the answer line and links to the words and the solution. On any page (owner, 2026-12-08). |
 | 2 per case 7x7 to 9x9 | Left (even) page: the head as above and the cards, as large as the page allows. Right: the grid, the answer line, the practice grid under it as large as the grid, links to the words and to the solution (owner, 2026-12-08). |
