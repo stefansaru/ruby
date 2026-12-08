@@ -278,12 +278,7 @@ class PersonCard extends StatelessWidget {
     final traits = person.traits.isEmpty || !(find.named || !person.isSilent)
         ? ''
         : words.traitsNote(person.traits);
-    // A number keeps to its word ("row 2", "Zeile 2"): a long name with
-    // the lamp beside it left "Zeile" at the end of one line and the "2"
-    // alone on the next (exploratory campaign E, 2026-12-08, F05).
-    final where = placed
-        ? '  ·  ${words.square(c, session.pos[p]).replaceAll(RegExp(r' (?=\d)'), ' ')}'
-        : '';
+    final where = placed ? '  ·  ${words.square(c, session.pos[p])}' : '';
     final done = placed && !session.misplaced(p);
     // The card is a panel of the art when there is one (APP-UX-012): the
     // pale card, a red frame when selected, grey when its person is on
