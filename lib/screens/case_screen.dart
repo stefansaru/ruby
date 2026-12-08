@@ -1430,15 +1430,14 @@ class _CaseScreenState extends State<CaseScreen> with TickerProviderStateMixin {
       child: listColumn,
     );
 
+    // A long hint scrolls inside its share (its buttons stay put), never
+    // pushing the statements off; 70% beside the grids, where a third left
+    // Next under the cards (2026-12-08, campaign C F01). Solved: more room.
+    final wide = MediaQuery.sizeOf(context).aspectRatio > 1;
+    final hintShare = walk == null ? 0.3 : (wide ? 0.7 : 0.34);
     final cards = LayoutBuilder(
       builder: (context, box) => Column(
         children: <Widget>[
-          // A long hint scrolls inside its share of the screen, so it can
-          // never push the statements off it. A solved case has more room:
-          // its card with the stamp and two buttons is what matters then,
-          // and in a long language it would not fit in less (2026-12-01).
-          // The bar of a hint shares it with any notice: its sentence
-          // scrolls inside it and its buttons stay where the thumb is.
           ConstrainedBox(
             constraints: BoxConstraints(
               // A solved lesson with tips takes what it needs, up to the
@@ -1450,13 +1449,10 @@ class _CaseScreenState extends State<CaseScreen> with TickerProviderStateMixin {
                   ? box.maxHeight
                   : solvedNow
                   ? SolvedCard.room(context, box.maxHeight)
-                  : (MediaQuery.sizeOf(context).height *
-                            (walk == null
-                                ? 0.3
-                                : _beside(context)
-                                ? 0.6
-                                : 0.34))
-                        .clamp(0.0, box.maxHeight),
+                  : (MediaQuery.sizeOf(context).height * hintShare).clamp(
+                      0.0,
+                      box.maxHeight,
+                    ),
             ),
             child: Column(
               mainAxisSize: MainAxisSize.min,
@@ -1763,17 +1759,6 @@ class _CaseScreenState extends State<CaseScreen> with TickerProviderStateMixin {
         if (message != null) _messageCard(context),
       ],
     );
-  }
-
-  /// Whether the statements stand beside the grids (landscape), with the
-  /// whole height of the screen to themselves. An open hint takes 60% of
-  /// it there, a third upright: on a phone on its side a third (163
-  /// pixels of 480) made the bar scroll as a whole and left Next under
-  /// the statements, half drawn or not at all (exploratory campaign C,
-  /// 2026-12-08; APP-UX-033).
-  bool _beside(BuildContext context) {
-    final size = MediaQuery.sizeOf(context);
-    return size.width > size.height;
   }
 
   /// The bar of the open hint (`HintBar`, lib/screens/hint_bar.dart).
