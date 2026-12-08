@@ -1346,6 +1346,68 @@ class _SolvedStampState extends State<SolvedStamp>
     );
   }
 
+  /// The words of the stamp in [style], scaled into the frame of a stamp
+  /// of [size]: on one line in a strip of its middle, or on two lines in
+  /// the whole of its inner frame when they come out clearly larger
+  /// (campaign of 2026-12-08, agent D: "Sprawa rozwiązana" and "Enquête
+  /// résolue" on one line shrank to about five pixels high on the compact
+  /// card).
+  Widget _stampText(BuildContext context, TextStyle style, Size size) {
+    final text = widget.text;
+    final scaler = MediaQuery.textScalerOf(context);
+    final direction = Directionality.of(context);
+    Size measure(String s) {
+      final painter = TextPainter(
+        text: TextSpan(text: s, style: style),
+        textDirection: direction,
+        textScaler: scaler,
+        maxLines: 1,
+      )..layout();
+      final measured = painter.size;
+      painter.dispose();
+      return measured;
+    }
+
+    final width = size.width * 0.54;
+    final strip = size.height * 0.32;
+    final frame = size.height * 0.42;
+    final one = measure(text);
+    // The break that makes the longer of the two lines shortest.
+    var two = double.infinity;
+    for (var i = text.indexOf(' '); i > 0; i = text.indexOf(' ', i + 1)) {
+      final a = measure(text.substring(0, i)).width;
+      final b = measure(text.substring(i + 1)).width;
+      two = math.min(two, math.max(a, b));
+    }
+    double fit(double w, double h, double room) =>
+        math.min(1, math.min(width / w, room / h));
+    // Two lines only when clearly larger: a short line stays one.
+    final split =
+        two.isFinite &&
+        fit(two, one.height * 2, frame) >
+            fit(one.width, one.height, strip) * 1.15;
+    return SizedBox(
+      width: width,
+      height: split ? frame : strip,
+      child: FittedBox(
+        fit: BoxFit.scaleDown,
+        child: split
+            ? SizedBox(
+                // A pixel to spare, so the line breaks where it was
+                // measured.
+                width: two + 1,
+                child: Text(
+                  text,
+                  maxLines: 2,
+                  textAlign: TextAlign.center,
+                  style: style,
+                ),
+              )
+            : Text(text, maxLines: 1, softWrap: false, style: style),
+      ),
+    );
+  }
+
   @override
   Widget build(BuildContext context) => ValueListenableBuilder<Art?>(
     valueListenable: Art.loaded,
@@ -1403,21 +1465,11 @@ class _SolvedStampState extends State<SolvedStamp>
                             ),
                             Transform.rotate(
                               angle: UiArt.stampTilt,
-                              child: SizedBox(
-                                width: size.width * 0.54,
-                                height: size.height * 0.32,
-                                child: FittedBox(
-                                  fit: BoxFit.scaleDown,
-                                  child: Text(
-                                    widget.text,
-                                    maxLines: 1,
-                                    softWrap: false,
-                                    style: boldOf(title).copyWith(
-                                      color: UiArt.stampInk,
-                                      height: 1,
-                                    ),
-                                  ),
-                                ),
+                              child: _stampText(
+                                context,
+                                boldOf(title)
+                                    .copyWith(color: UiArt.stampInk, height: 1),
+                                size,
                               ),
                             ),
                           ],
