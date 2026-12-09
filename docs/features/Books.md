@@ -547,6 +547,28 @@ gives a buyer nothing new.
 | Cats and mouse | the cats' own twelve places (`catSettings`, since 2026-12-03) | 60 | the same plan, other cases |
 | Christmas | the 12 Christmas places, one per chapter (four, each three times, until 2026-12-03) | 60 | the detective book's plan case for case, 4x4 to 9x9 |
 
+**120 cases a book, ten a chapter, up to Hard, since 2026-12-09** (owner: "In total
+let's do 120 levels, 10 per location"; "for each of the twelve places an increase in
+complexity ... like on a gauss bell, more of the easy levels, and less of the hard
+levels, while keeping the game fun"; by multiple choice the same day: the top is Hard, all
+three books, the people's looks from chapter 6). The table is version 2 of
+`output/concepts/progression/proposal_2026-12-09.md`, reviewed by ChatGPT and Gemini
+(`output/translation/ai/progression_review_*_2026-12-09.md`), coded in `_everyday` of
+`lib/gen/gen_book.dart` and held by `test/book/book_plan_test.dart`: per chapter (Very
+easy / Easy / Normal / Hard) 4/4/2/0, 2/6/2/0, 0/6/4/0, 0/6/3/1, 0/5/4/1, 0/4/4/2,
+0/4/4/2, 0/3/4/3, 0/3/4/3, 0/2/5/3, 0/2/4/4, 0/2/4/4; in all 6 Very easy, 47 Easy, 44
+Normal, 23 Hard. The rules it keeps: a grid size appears first at the level below (6x6 on
+Easy before Normal, 7x7 on Normal before Hard, 8x8 on Hard after three 7x7 Hards); 5x5
+retires after chapter 3; every chapter opens below Normal, from chapter 4 with two or more
+6x6 Easy cases (the breather); the Hard cases of chapters 4 and 5 have no looks, so
+counting and subsets arrive alone and the looks arrive in chapter 6 on a known level. No
+liar, no no-touching and no 9x9 in a book; the worked examples of "One false statement"
+and "No touching" in "What the words mean" wait for an Expert volume (they show only when
+a book has such a case). *Why the shape:* the owner's words above; the reviews' two
+findings taken (a new size and a new level never in one case; the long Easy runs of the
+middle chapters shortened). The plan of 60 cases, five a chapter, up to Expert, is in
+docs/History.md.
+
 **The Christmas book has the detective book's twelve chapters and levels** (owner,
 2026-12-01: "grow to 60 cases across all levels like the detective book"; until then it
 had 40 cases in four chapters, 4x4 to 8x8). Its four places come in turn, so each is met

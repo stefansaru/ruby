@@ -94,10 +94,12 @@ void main() {
     );
     expect(bookEditions.every((BookEdition e) => e.draft), isTrue);
     for (final e in bookEditions) {
-      expect(e.cases, hasLength(60));
+      // 120 a book since the afternoon of 2026-12-09 (owner), 60 before;
+      // numbered in page order (TODO 289), which need not be the id's.
+      expect(e.cases, hasLength(120));
       expect(
         e.cases.map((FrozenBookCase c) => c.number).toList(),
-        List<int>.generate(60, (int i) => i + 1),
+        List<int>.generate(120, (int i) => i + 1),
       );
       expect(
         e.cases.every((FrozenBookCase c) => c.id.startsWith('book-${e.mode}-')),

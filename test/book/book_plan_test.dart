@@ -38,12 +38,13 @@ void main() {
     for (final book in books) {
       final places = bookSettings(book);
       final plan = bookCampaign(book);
-      // Every book has the same plan: twelve chapters of five cases, the
-      // Christmas book too since 2026-12-01 (owner: "Match the detective
-      // book").
-      const per = 5;
+      // Every book has the same plan: twelve chapters of ten cases (five
+      // until 2026-12-09), the Christmas book too since 2026-12-01 (owner:
+      // "Match the detective book").
+      const per = 10;
       expect(places.length, bookChapters, reason: book);
-      expect(plan.length, 60, reason: book);
+      expect(plan.length, bookCases, reason: book);
+      expect(bookCases, bookChapters * per);
       expect(
         <String>{for (final cfg in plan) cfg.id}.length,
         plan.length,
@@ -90,7 +91,7 @@ void main() {
       for (var n = 0; n < plan.length; n++) {
         final cfg = plan[n];
         expect(cfg.id, endsWith('-${'${n + 1}'.padLeft(2, '0')}'));
-        expect(int.parse(cfg.id.split('-')[2]), n ~/ 5 + 1, reason: cfg.id);
+        expect(int.parse(cfg.id.split('-')[2]), n ~/ 10 + 1, reason: cfg.id);
         final find = findOf(_idOnly(cfg.id), mode).name;
         counts[find] = (counts[find] ?? 0) + 1;
       }
@@ -102,7 +103,68 @@ void main() {
       lost[cfg.lost!] = (lost[cfg.lost!] ?? 0) + 1;
     }
     expect(lost.length, drawnLostThings);
-    expect(lost.values.toSet(), <int>{60 ~/ drawnLostThings});
+    expect(lost.values.toSet(), <int>{bookCases ~/ drawnLostThings});
+  });
+
+  test('the progression of 2026-12-09: 6 Very easy, 47 Easy, 44 Normal and '
+      '23 Hard; a size first at the level below; every chapter opens below '
+      'Normal; the first two Hard cases have no looks', () {
+    // Owner, 2026-12-09, version 2 of
+    // output/concepts/progression/proposal_2026-12-09.md, after ChatGPT's
+    // and Gemini's reviews.
+    final plan = bookCampaign('detective');
+    final counts = <Tier, int>{};
+    for (final cfg in plan) {
+      counts[cfg.tier] = (counts[cfg.tier] ?? 0) + 1;
+    }
+    expect(counts, <Tier, int>{
+      Tier.tutorial: 6,
+      Tier.easy: 47,
+      Tier.normal: 44,
+      Tier.hard: 23,
+    });
+    // A grid size is met at a level before it is met at the next: the
+    // first 6x6 is Easy, the first 7x7 Normal, the first 8x8 Hard after
+    // three 7x7 Hards (principle "one new thing at a time").
+    int firstAt(int side, Tier tier) => plan.indexWhere(
+      (GenConfig c) => c.grids.single.$1 == side && c.tier == tier,
+    );
+    expect(firstAt(6, Tier.easy), lessThan(firstAt(6, Tier.normal)));
+    expect(firstAt(7, Tier.normal), lessThan(firstAt(7, Tier.hard)));
+    expect(
+      plan
+          .where((GenConfig c) => c.tier == Tier.hard)
+          .take(3)
+          .every((GenConfig c) => c.grids.single.$1 == 7),
+      isTrue,
+    );
+    // 5x5 retires after chapter 3.
+    expect(
+      plan.lastIndexWhere((GenConfig c) => c.grids.single.$1 == 5),
+      lessThan(30),
+    );
+    for (var ch = 0; ch < bookChapters; ch++) {
+      final chapter = plan.sublist(ch * 10, ch * 10 + 10);
+      // Opens below Normal, and never gets easier inside.
+      expect(chapter.first.tier.index, lessThan(Tier.normal.index));
+      for (var i = 1; i < chapter.length; i++) {
+        expect(
+          chapter[i].tier.index,
+          greaterThanOrEqualTo(chapter[i - 1].tier.index),
+          reason: chapter[i].id,
+        );
+      }
+    }
+    // The Hard cases of chapters 4 and 5 have no looks; every later one has.
+    for (final cfg in plan.where((GenConfig c) => c.tier == Tier.hard)) {
+      final chapter = int.parse(cfg.id.split('-')[2]);
+      expect(cfg.traits, chapter >= 6, reason: cfg.id);
+    }
+    // No Expert in a book (owner: the top is Hard).
+    for (final cfg in plan) {
+      expect(cfg.liar, isFalse, reason: cfg.id);
+      expect(cfg.noTouch, isFalse, reason: cfg.id);
+    }
   });
 
   test('a book shares no seed with a pack or with another book', () {
@@ -132,16 +194,11 @@ void main() {
       }
     }
     final tiers = <Tier>{for (final cfg in plans.first) cfg.tier};
-    expect(tiers, <Tier>{
-      Tier.tutorial,
-      Tier.easy,
-      Tier.normal,
-      Tier.hard,
-      Tier.expert,
-    });
-    // The largest grid a page holds readably, as far as it was looked at.
+    // Up to Hard since 2026-12-09 (owner); Expert until then.
+    expect(tiers, <Tier>{Tier.tutorial, Tier.easy, Tier.normal, Tier.hard});
+    // The largest grid of a book: 8x8 since 2026-12-09 (9x9 until then).
     final sides = <int>{for (final cfg in plans.first) cfg.grids.single.$1};
-    expect(sides.reduce((int a, int b) => a > b ? a : b), 9);
+    expect(sides.reduce((int a, int b) => a > b ? a : b), 8);
     expect(sides.reduce((int a, int b) => a < b ? a : b), 4);
   });
 

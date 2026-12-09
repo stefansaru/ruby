@@ -1875,9 +1875,13 @@ class _CaseScreenState extends State<CaseScreen> with TickerProviderStateMixin {
       session.complete && session.solved && (lesson?.tips.isNotEmpty ?? false);
 
   /// The level of this shipped case, told in the story on screen
-  /// ([levelOfPack]); null for a pack of no level (a test's, a book's).
-  RandomRequest? _levelOrder() =>
-      levelOfPack(widget.pack, widget.pack[widget.index], mode);
+  /// ([levelOfPack]); null for a pack of no level (a test's) and for a case
+  /// opened from the Book door or by code (`widget.book`): the solved card
+  /// then offers only "Back" (APP-UX-035), although the same case also
+  /// stands in a level's pack since GEN-085 (2026-12-09).
+  RandomRequest? _levelOrder() => widget.book != null
+      ? null
+      : levelOfPack(widget.pack, widget.pack[widget.index], mode);
 
   /// "Book code" asks first from an unsolved case with someone placed.
   Future<bool> _mayLeave() => askLeaveCase(context, session);

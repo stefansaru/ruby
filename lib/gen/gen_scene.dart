@@ -146,12 +146,14 @@ bool _shutIn(
   return false;
 }
 
-/// How many turns of title adjectives a mode's pack counts: sixty, one for
-/// each run of ten cases of its six levels. A noun with fewer fitting
-/// adjectives ([titleAdjectivesFor]) counts them round, so a turn never
-/// gives a title twice in a level; [distinctTitles] then makes every
-/// title of the game different (GEN-033 as amended on 2026-12-03).
-const int christmasTitleCount = 60;
+/// How many turns of title adjectives a mode's pack counts: a hundred and
+/// twenty, one for each run of ten cases of its six levels of two hundred
+/// (sixty while a level had a hundred, until 2026-12-09). A noun with fewer
+/// fitting adjectives ([titleAdjectivesFor]) counts them round, so a turn
+/// never gives a title twice in a run; [distinctTitles] then makes every
+/// title of the game different, by the case's area first (GEN-033 as
+/// amended on 2026-12-03).
+const int christmasTitleCount = 120;
 
 /// "The Twinkling Star": a Christmas case is named after what it lost,
 /// with an adjective that fits it (GEN-033).

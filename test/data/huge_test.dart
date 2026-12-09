@@ -21,9 +21,10 @@ import '../support/doors.dart';
 void main() {
   test('the plan: a third each of 10, 11 and 12, in that order', () {
     final slots = campaign(Tier.huge);
-    expect(slots, hasLength(100));
+    // Two hundred since 2026-12-09 (owner), a hundred before.
+    expect(slots, hasLength(200));
     for (var i = 0; i < slots.length; i++) {
-      final side = i < 34 ? 10 : (i < 67 ? 11 : 12);
+      final side = i < 68 ? 10 : (i < 134 ? 11 : 12);
       expect(slots[i].grids, <(int, int)>[(side, side)], reason: slots[i].id);
       expect(slots[i].people, side);
     }

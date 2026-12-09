@@ -1055,10 +1055,18 @@ Grouped by the TODO.md section the item stood in; in each, in the order it stood
 286. [x] **Done 2026-12-09:** two pages, the objects one can be on, then those that fill their square with the areas; drawings 26 mm (15), a tile with two variants as wide as two, the columns by the count (4, 5 or 7). Was: **"What you will see on the grid" on two pages** ("so that the images would appear
     slightly larger. Some of the images have two variants and they appear quite small").
 
-## 14. The owner's requests of 2026-12-09 (afternoon, on the rebuilt books and the game)
+
 
 285. [x] **Done 2026-12-09:** a small book icon (the menu's bookshelf on a cream disc, a stand-in for the owner's art, 270 (d)) at the right end of the case bar's drawn top on any case whose text is a frozen book case, however it was opened (`BookCases.ofText`); at the top of the side bar in landscape; a tap opens a card with an X, "Volume 1 · Edition 1 · Case 48", "This level is in the printed book: Volume 1, Edition 1, Case 48. Find out more on our website." and the link jini.solutions/ruby (APP-UX-036; `lib/screens/book_mark.dart`; docs/features/BookCodes.md). PROPOSED English copy awaiting the owner; the other languages agent drafts. Was: **The book icon on a book level** ("a book icon should appear at the top, in the
     area with the rectangle containing the per-location design", the case bar's drawn top;
     tap: a popup with an X, "this level is available in the book ... volume/edition/case ...
     Find out more on our website", a link to jini.solutions/ruby). English copy to
     propose; every language; the icon stands in until the owner's art (270 (d)).
+
+288. [x] **Done 2026-12-09:** `SOLUTIONS_PER_PAGE = 6`, two columns of three, grids about 75 mm wide (401f696; Books.md, the nine-a-page rule in History.md). Was: **Solutions: six solved grids a page** (owner 2026-12-09 on Gemini's finding that nine were cramped for 7x7 and 8x8), after 278.
+
+282. [x] **Done 2026-12-09:** version 2 of `output/concepts/progression/proposal_2026-12-09.md` (6 Very easy / 47 Easy / 44 Normal / 23 Hard, Hard the top, the looks from chapter 6, the two Expert examples deferred), reviewed by ChatGPT and Gemini and ruled by the owner; `_everyday` in `lib/gen/gen_book.dart`, `bookCases` 120; `test/book/book_plan_test.dart`; all three books generated and frozen as drafts (115 new codes a book). Was: **The progression of the books: 120 levels, 10 per place** (owner's words in DoneLog, "120 levels a book").
+283. [x] **Done 2026-12-09:** `_plan` doubled, `christmasTitleCount` 120; the 3600 regenerate in 155 s, 4.2 MB of Dart source with the frozen books; the tests that held the hundreds updated. Was: **The game: 200 levels per difficulty level**, all six levels in all three modes.
+284. [x] **Done 2026-12-09:** GEN-085, `lib/gen/gen_packs.dart`, `tool/generate_cases.dart`, `lib/data/cases.dart`; the book cases spread evenly through the pack of their level, text and id kept; a book case opened from the Book door still offers only "Back". Was: **The book levels in the game's lists** ("We should include all the book levels in the app"), ruled inside the 200 of their level.
+289. [x] **Done 2026-12-09:** `make_book.py --order-only` (401f696) writes `output/book/order/<book>.txt` from the union of the 6x6 spreads of all ten languages; `tool/freeze_book.dart --order` numbers the frozen cases by it (the freeze of the evening: 120 in page order a book). Was: **One case order for every language.**
+290. [x] **Done 2026-12-09:** fixed in c632965; the maps and solved maps of every language drawn again (19 min); the morning's batch deleted. Was: **Maps drawn once in English for every language.**

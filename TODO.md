@@ -540,36 +540,30 @@ what is left:
 ## 14. The owner's requests of 2026-12-09 (afternoon, on the rebuilt books and the game)
 
 Asked in the owner's words after the books of `output/20261209_085026/` (item 273). "Level"
-is the owner's word for a case. Items 278-281 and 286, the book layout, are done
-(DONE.md, 2026-12-09; what they left for the owner is in docs/features/Books.md, "The
-owner's layout requests of 2026-12-09, afternoon": the Notes pages no order of a chapter
-of spreads avoids, and the case numbers per language against the frozen books' numbers);
-282-284 are the progression and the game's packs; nothing started until the questions of
-282 are answered. 285, the book icon, is done (DONE.md, 2026-12-09; its English copy is
-PROPOSED, item 269).
+is the owner's word for a case. Done (DONE.md, 2026-12-09): 278-286 and 288-290, the book
+layout, the icon, the progression, the game's 200 a level with the books' cases among
+them, the shared page order (the Notes pages the layout could not avoid went with the
+progression: none left in the build of the evening). Left: 287 (the books made again and
+sent), 291 (the Etsy file size), 292 (the disk).
 
-282. [ ] **The progression of the books: 120 levels, 10 per place** (owner: "analyze the game
-    progression in terms of complexity ... for each of the twelve places an increase in
-    complexity, like for first chapter 'Home' 4 very easy, 4 easy, 2 normal; next 2 very
-    easy, 6 easy, 2 normal; third 6 easy and 4 normal, or something like that ... like on a
-    gauss bell, more of the easy levels, and less of the hard levels, while keeping the game
-    fun"; "do some research about it, and ask also ChatGPT and Gemini for review"). Deliver:
-    a short research note with a proposed 12x10 table of levels, reviewed by ChatGPT and
-    Gemini, for the owner's ruling; then `gen_book.dart`, a draft freeze, the books.
-    **Ruled 2026-12-09:** the bell's top is **Hard** (no Expert, no liar or no-touching
-    case, no 9x9 in a book); **all three books**. Left: the table itself. **(owner)** for
-    the ruling on the table.
-283. [ ] **The game: 200 levels per difficulty level** ("in the game let's increase the count
-    to 200 per difficulty level"): `gen_campaign.dart` from 100 to 200 a tier; regeneration
-    time and app size measured and reported. **Ruled 2026-12-09:** all six levels in all
-    three modes (3600 cases). After 282 (the book cases are among them, 284).
-284. [ ] **The book levels in the game's lists** ("We should include all the book levels in
-    the app"): today only by code through the Book door. **Ruled 2026-12-09:** each book
-    level is one of the 200 of its difficulty level in its mode (and still by code). Design:
-    the frozen book cases of a tier go into its pack and the generator fills the rest; GEN-033
-    (no title twice) across both. After 282.
-287. [ ] **The books made again** after 278-282 and 286, the draft freeze with them, and
-    sent to the owner's phone (the English A4 Etsy PDFs as on 2026-12-09).
+287. [ ] **The books made again** after 278-282, 286, 288 and 289, the draft freeze with
+    them, and sent to the owner's phone (the English A4 Etsy PDFs as on 2026-12-09). The
+    maps must be drawn again for every language (290): a full `py -3 tool/make_books.py`
+    without `--reuse-pictures`. Order: cases -> pictures and book.json (all languages) ->
+    `make_book.py --order-only` -> `freeze_book.dart --book=all --draft` -> the PDFs.
+291. [ ] **Etsy PDFs over 20 MB** (found by the build of 2026-12-09 evening, batch
+    `output/20261209_183048/`): with 120 levels, two "What you will see" pages of larger
+    drawings and six solutions a page, an Etsy file is 33 to 34 MB; Etsy takes 20 MB a file
+    (the 60-level books were about 18 MB). Bring the Etsy target under 20 MB (picture
+    resolution or compression for that target only; the KDP files keep print quality) and
+    say what the trade was. The layout agent.
+
+292. [ ] **The book build filled the disk** (2026-12-09 evening: a batch of the 120-level books
+    in ten languages weighs about 9 GB, the KDP files 107 to 111 MB each; with the morning's
+    batch still there the drive ran out of space, "No space left on device", and the last
+    languages failed). `tool/make_books.py` should remove the older batch before building,
+    not after, and refuse to start with less than, say, 15 GB free; and the KDP file size
+    (57 MB with 60 cases) deserves the same look as the Etsy one (291).
 
 ## Parked (do not start without an owner ruling)
 

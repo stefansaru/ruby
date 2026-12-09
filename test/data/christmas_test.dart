@@ -15,6 +15,7 @@ import 'package:ruby/gen/gen_campaign.dart';
 import 'package:ruby/gen/gen_case.dart';
 import 'package:ruby/gen/gen_check.dart';
 import 'package:ruby/gen/gen_config.dart';
+import 'package:ruby/gen/gen_packs.dart';
 import 'package:ruby/gen/gen_scene.dart';
 import 'package:ruby/services/random_case.dart';
 
@@ -110,14 +111,28 @@ void main() {
   group('the Christmas pack', () {
     test('GEN-042 GEN-065 has a case for every slot, sound for its level '
         '(with only its shown statements too)', () {
-      expect(cases, hasLength(slots.length));
-      expect(cases, hasLength(600));
+      // The Christmas book's cases stand among the slots (GEN-085,
+      // 2026-12-09), each in a slot that is not made.
+      final entries = layOut(slots, frozenFor(christmasPack));
+      expect(cases, hasLength(entries.length));
+      expect(cases, hasLength(1200));
       for (var i = 0; i < cases.length; i++) {
-        expect(cases[i].id, slots[i].id);
+        final slot = entries[i].slot;
+        if (slot == null) {
+          final frozen = entries[i].frozen!;
+          expect(christmasPackCases[i], frozen.text);
+          expect(
+            checkShipped(christmasPackCases[i], Tier.values.byName(frozen.tier)),
+            isNull,
+            reason: frozen.id,
+          );
+          continue;
+        }
+        expect(cases[i].id, slot.id);
         expect(
-          checkShipped(christmasPackCases[i], slots[i].tier),
+          checkShipped(christmasPackCases[i], slot.tier),
           isNull,
-          reason: slots[i].id,
+          reason: slot.id,
         );
       }
     });
@@ -147,12 +162,13 @@ void main() {
       for (final things in lostIn.values) {
         expect(things, hasLength(lostThings.length));
       }
-      // Six hundred cases, no title twice in a level (GEN-033 as amended
-      // on 2026-12-03: the adjective fits what is lost, so a thing has
-      // fewer than sixty).
-      expect(titles, hasLength(600));
+      // Twelve hundred cases (six hundred until 2026-12-09), no title twice
+      // in a level (GEN-033 as amended on 2026-12-03: the adjective fits
+      // what is lost, so a thing has fewer than the turns; the area tells
+      // the titles apart).
+      expect(titles, hasLength(1200));
       expect(lostThings, hasLength(10));
-      expect(christmasTitleCount, 60);
+      expect(christmasTitleCount, 120);
       // The reindeer are characters now: none is lost any more.
       expect(lostThings, isNot(contains('reindeer')));
       expect(lostThings.last, 'toy_drum');
@@ -458,8 +474,15 @@ void main() {
     });
 
     test('GEN-042 is rebuilt exactly from its slots', () {
-      for (final i in <int>[0, 109, 230, 347, 420, 460, 480, 499, 500]) {
-        final made = generateCase(slots[i]).result;
+      final entries = layOut(slots, frozenFor(christmasPack));
+      for (final i in <int>[0, 109, 230, 347, 420, 460, 480, 499, 500, 1199]) {
+        final slot = entries[i].slot;
+        if (slot == null) {
+          // A book's case, as frozen (GEN-085).
+          expect(christmasPackCases[i], entries[i].frozen!.text);
+          continue;
+        }
+        final made = generateCase(slot).result;
         expect(made, isNotNull);
         // The title as the build left it (`distinctTitles` may move it to
         // another area or adjective, GEN-033).
@@ -495,14 +518,31 @@ void main() {
         <int>[
           for (final List<String> pack in christmasPacks.values) pack.length,
         ],
-        <int>[100, 100, 100, 100, 100, 100],
+        <int>[200, 200, 200, 200, 200, 200],
       );
       expect(christmasTiers.map((Tier t) => t.name), christmasPacks.keys);
+      // Every slot that is made stands in its level's pack; the slots a
+      // book case took are not made (GEN-085, 2026-12-09), so the pack's
+      // index is not the slot's number any more.
+      final made = <String>{
+        for (final e in layOut(slots, frozenFor(christmasPack)))
+          if (e.slot != null) e.slot!.id,
+      };
+      final byLevel = <String, Set<String>>{
+        for (final MapEntry(key: level, value: pack) in christmasPacks.entries)
+          level: <String>{for (final text in pack) readHeader(text).id},
+      };
       for (final slot in slots) {
         final number = RegExp(r'\d+$').firstMatch(slot.id)!.group(0)!;
         expect(slot.id, 'christmas-${slot.tier.name}-$number');
-        final pack = christmasPacks[slot.tier.name]!;
-        expect(readHeader(pack[int.parse(number) - 1]).id, slot.id);
+        expect(
+          byLevel[slot.tier.name]!.contains(slot.id),
+          made.contains(slot.id),
+          reason: slot.id,
+        );
+      }
+      for (final c in frozenFor(christmasPack)) {
+        expect(byLevel[c.tier], contains(c.id));
       }
       expect(<String>{for (final s in slots) s.id}, hasLength(slots.length));
       expect(<int>{for (final s in slots) s.seed}, hasLength(slots.length));
@@ -531,18 +571,20 @@ void main() {
       // "Very hard" too since the cast is twelve: ten, eleven and twelve
       // by twelve, which takes eleven of them.
       expect(christmasTiers, Tier.values);
-      expect(cases.where((CaseDef c) => c.liar), hasLength(22));
-      expect(cases.where((CaseDef c) => c.noTouch), hasLength(22));
+      // Doubled with the levels on 2026-12-09 (22 each before).
+      expect(cases.where((CaseDef c) => c.liar), hasLength(44));
+      expect(cases.where((CaseDef c) => c.noTouch), hasLength(44));
       expect(
         cases.where((CaseDef c) => c.grids.first.rows == 9),
-        hasLength(22),
+        hasLength(44),
       );
       expect(
         <int, int>{
           for (final side in <int>[10, 11, 12])
             side: cases.where((CaseDef c) => c.grids.first.rows == side).length,
         },
-        <int, int>{10: 34, 11: 33, 12: 33},
+        // Doubled on 2026-12-09 (34, 33, 33 before).
+        <int, int>{10: 68, 11: 66, 12: 66},
       );
       final largest = cases.lastWhere((CaseDef c) => c.grids.first.rows == 12);
       expect(largest.people, hasLength(12));

@@ -156,8 +156,9 @@ void main() {
       for (final tier in tiersOf(mode)) {
         for (final text in packsFor(mode)[tier.name]!.take(3)) {
           final id = readHeader(text).id;
+          // A Christmas pack case, or the Christmas book's (GEN-085).
           expect(
-            id.startsWith('christmas-'),
+            id.startsWith('christmas-') || id.startsWith('book-christmas-'),
             mode == Mode.christmas,
             reason: '${mode.name} $id',
           );

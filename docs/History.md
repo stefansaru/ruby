@@ -5,6 +5,22 @@ docs describe the present; this one keeps the reasons from being lost.
 
 ## 2026-12-09
 
+### 2026-12-09: books of 60 cases up to Expert, packs of a hundred a level (until the afternoon)
+
+- **A book had 60 cases, five a chapter**, and climbed by chapter: two Very easy chapters
+  (4x4 and one 5x5), three Easy (5x5, 6x6), three Normal (6x6, 7x7), two Hard (7x7, 8x8)
+  and two Expert (8x8, 9x9, one liar, one no-touching); people had looks from the first
+  Hard. *Why it went:* the owner (2026-12-09): "In total let's do 120 levels, 10 per
+  location", an increase in complexity inside every chapter and a bell leaning to the
+  easy side; the top ruled Hard, so no liar, no no-touching and no 9x9 in a book
+  (docs/features/Books.md, "120 cases a book").
+- **A level had a hundred cases** in every mode (600 a mode, 1800 in all, since 2026-12-01;
+  sixty Very hard before). *Why it went:* the owner: "in the game let's increase the count
+  to 200 per difficulty level", all six levels in all three modes.
+- **The books' cases were reachable only by code** through the Book door (2026-12-09,
+  morning). *Why it went:* the owner the same afternoon: "We should include all the book
+  levels in the app", ruled "Inside the 200 of their level" (GEN-085).
+
 ### 2026-12-09: no cat in a canoe or a cart (until the cat table of that afternoon)
 
 - **The canoe blocked a cat** from 2026-12-04 (owner: "No canoe", a narrow, tippy boat)

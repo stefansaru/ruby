@@ -49,6 +49,7 @@ void main(List<String> args) {
     'draft',
     'final',
     'cases',
+    'order',
     'today',
     'check',
   };
@@ -84,6 +85,11 @@ void main(List<String> args) {
   }
   final today = options['today'] ?? _today();
   final folder = options['cases'] ?? 'output/book/cases';
+  // The page order the books are printed in (TODO 289, 2026-12-09): one
+  // id a line, written by `make_book.py --order-only` for every language
+  // at once. A frozen case is numbered by its place in it, so "Case 48"
+  // is the same case in the book, in every language, and in the app.
+  final orderFolder = options['order'] ?? 'output/book/order';
   final jsonFile = File(jsonPath);
   final before = jsonFile.existsSync() ? jsonFile.readAsStringSync() : null;
   var db = before == null ? const BookCodeDb() : BookCodeDb.parse(before);
@@ -98,29 +104,52 @@ void main(List<String> args) {
     final tiers = <String, Tier>{
       for (final s in bookCampaign(book)) s.id: s.tier,
     };
+    final orderFile = File('$orderFolder/$book.txt');
+    if (!orderFile.existsSync()) {
+      stderr.writeln(
+        'No ${orderFile.path}: the page order of the $book book, written by '
+        "`py -3 tool/make_book.py --order-only` after the books' pictures "
+        'and words are made for every language (docs/features/Books.md).',
+      );
+      exitCode = 1;
+      return;
+    }
+    final order = <String>[
+      for (final line in orderFile.readAsLinesSync())
+        if (line.trim().isNotEmpty && !line.startsWith('#')) line.trim(),
+    ];
     final cases = <CaseToFreeze>[];
+    final seen = <String>{};
     for (final t in file.readAsStringSync().split('\n====\n')) {
       if (t.trim().isEmpty) continue;
       final text = '${t.trim()}\n';
       final id = text.split('\n').first.substring('case '.length).trim();
       final tier = tiers[id];
+      final at = order.indexOf(id);
       // Nothing that would not ship goes into a book (GEN-065).
       final wrong = tier == null
           ? 'is no slot of the $book book'
+          : at < 0
+          ? 'is not in ${orderFile.path}'
           : checkShipped(text, tier);
       if (wrong != null) {
         stderr.writeln('$id $wrong: nothing frozen');
         exitCode = 1;
         return;
       }
-      cases.add(
-        CaseToFreeze(
-          number: int.parse(id.split('-').last),
-          tier: tier!.name,
-          text: text,
-        ),
-      );
+      seen.add(id);
+      cases.add(CaseToFreeze(number: at + 1, tier: tier!.name, text: text));
     }
+    if (seen.length != order.length || cases.length != tiers.length) {
+      stderr.writeln(
+        '${orderFile.path} names ${order.length} cases, ${file.path} holds '
+        '${cases.length}, the $book book has ${tiers.length}: nothing frozen',
+      );
+      exitCode = 1;
+      return;
+    }
+    // In page order: "Case 48" is the 48th in the book.
+    cases.sort((CaseToFreeze a, CaseToFreeze b) => a.number - b.number);
     final volume = bookVolumes[book]!;
     final made = freezeEdition(
       db,
@@ -259,7 +288,8 @@ void _usage(String why) {
   stderr.writeln(
     '$why\n'
     'usage: freeze_book --book=<detective|cat|christmas|all> '
-    '(--draft|--final) [--edition=N] [--cases=<folder>] [--today=YYYY-MM-DD]\n'
+    '(--draft|--final) [--edition=N] [--cases=<folder>] [--order=<folder>] '
+    '[--today=YYYY-MM-DD]\n'
     '       freeze_book --check',
   );
   exitCode = 64;

@@ -24,10 +24,12 @@ changed, down to "lift her off" and "Sleigh bell", is in docs/process/DoneLog.md
 
 - Docs, the rules engine, both solvers, the generator. A full regeneration takes about
   90 s and needs no reseeding (2026-12-03: a count of squares per draw, GEN-067).
-- The case packs, 1800 cases: Detective (the ruby story: ten lost things, the ruby
-  first), Cats and Christmas, 600 each in six levels of a hundred (the easiest, id
-  `tutorial`, shown as "Very easy"; the last, id `huge`, "Very hard", grids of 10 to 12);
-  plus the fifteen lessons. Every case is one puzzle with only the statements on its
+- The case packs, 3600 cases since 2026-12-09 (1800 before): Detective (the ruby story:
+  ten lost things, the ruby first), Cats and Christmas, 1200 each in six levels of two
+  hundred (the easiest, id `tutorial`, shown as "Very easy"; the last, id `huge`, "Very
+  hard", grids of 10 to 12); plus the fifteen lessons. The 120 frozen cases of each
+  mode's printed book stand among the 200 of their level (GEN-085), and the case bar shows
+  a book icon on them. Every case is one puzzle with only the statements on its
   cards (GEN-065); "had X in her column" is false on an X (GEN-066); no title reads the
   same twice anywhere in the game, in any language (GEN-033). All made again on
   2026-12-03.

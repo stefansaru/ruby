@@ -12,6 +12,7 @@
 
 import 'dart:io';
 
+import 'package:ruby/data/books/books.dart';
 import 'package:ruby/data/cases.dart';
 import 'package:ruby/engine/case_text.dart';
 import 'package:ruby/engine/logic_solver.dart';
@@ -19,7 +20,7 @@ import 'package:ruby/engine/model.dart';
 import 'package:ruby/gen/gen_campaign.dart';
 import 'package:ruby/gen/gen_case.dart';
 import 'package:ruby/gen/gen_config.dart';
-import 'package:ruby/gen/gen_render.dart';
+import 'package:ruby/gen/gen_packs.dart';
 import 'package:ruby/gen/gen_scene.dart' show distinctTitles, titleReadings;
 import 'package:ruby/lessons/lessons.dart';
 
@@ -47,7 +48,8 @@ List<String> shipped(String name) => name == christmasPack
 /// the lessons and of every pack before it in [packOrder], in every
 /// language, as built in this run or, when they were not, as shipped. Until
 /// then only the Detective levels were held apart, and each pack of the
-/// other modes on its own. The books stay apart.
+/// other modes on its own. The frozen cases of the printed books come first
+/// (GEN-085, 2026-12-09): every pack avoids their titles.
 Set<String> takenBefore(String name) {
   final i = packOrder.indexOf(name);
   // The last pack built holds the readings of all before it.
@@ -57,8 +59,11 @@ Set<String> takenBefore(String name) {
   }
   return titleReadings(<CaseDef>[
     for (final l in lessons) parseCase(l.text),
+    for (final e in bookEditions)
+      for (final c in e.cases) parseCase(c.text),
     for (final t in packOrder.take(i))
-      for (final x in shipped(t)) parseCase(x),
+      for (final x in shipped(t))
+        if (!x.trimLeft().startsWith('case book-')) parseCase(x),
   ]);
 }
 
@@ -97,8 +102,18 @@ void main(List<String> args) {
   for (final name in packs.keys) {
     if (only != null && name != only) continue;
     final watch = Stopwatch()..start();
-    var slots = packs[name]!();
-    if (probe != null) slots = slots.take(probe).toList();
+    // The printed books' cases stand among the pack's (GEN-085): their
+    // slots are not made. A probe makes the first slots as they come.
+    final entries = probe != null
+        ? <PackEntry>[
+            for (final cfg in packs[name]!().take(probe)) PackEntry.slot(cfg),
+          ]
+        : layOut(packs[name]!(), frozenFor(name));
+    final slots = <GenConfig>[
+      for (final e in entries)
+        if (e.slot != null) e.slot!,
+    ];
+    final frozenCount = entries.length - slots.length;
     final cases = <CaseDef>[];
     final funnel = <Gate, int>{for (final Gate g in Gate.values) g: 0};
     final hardest = <Technique, int>{};
@@ -127,7 +142,8 @@ void main(List<String> args) {
     }
     stdout
       ..writeln(
-        '$name: ${cases.length}/${slots.length} cases, '
+        '$name: ${cases.length}/${slots.length} cases made'
+        '${frozenCount > 0 ? ' and $frozenCount of the books' : ''}, '
         '$draws draws, ${watch.elapsed.inSeconds}s',
       )
       ..writeln(
@@ -149,7 +165,10 @@ void main(List<String> args) {
     final taken = takenBefore(name);
     final titled = distinctTitles(cases, taken);
     built[name] = <String>[...taken];
-    final text = renderNamedPack(name, titled);
+    final written = <GenConfig, String>{
+      for (var i = 0; i < slots.length; i++) slots[i]: writeCase(titled[i]),
+    };
+    final text = renderLaidOutPack(name, entries, written);
     if (dryRun) {
       final same =
           file.existsSync() &&

@@ -101,3 +101,4 @@ Conventions:
 | [GEN-082](GEN-082.md) | A book case has a random code, at least three digits from every code ever issued |
 | [GEN-083](GEN-083.md) | A printed book is frozen in the app, and its cases still play with every later engine |
 | [GEN-084](GEN-084.md) | A liar case does not give its lie away at a glance |
+| [GEN-085](GEN-085.md) | A printed book's cases stand among the game's cases of their level |

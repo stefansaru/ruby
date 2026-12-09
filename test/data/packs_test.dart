@@ -1,6 +1,7 @@
 import 'dart:io';
 
 import 'package:flutter_test/flutter_test.dart';
+import 'package:ruby/data/books/books.dart';
 import 'package:ruby/data/cases.dart';
 import 'package:ruby/data/cats.dart';
 import 'package:ruby/data/christmas.dart';
@@ -17,6 +18,7 @@ import 'package:ruby/gen/gen_case.dart';
 import 'package:ruby/gen/gen_check.dart';
 import 'package:ruby/gen/gen_clues.dart';
 import 'package:ruby/gen/gen_config.dart';
+import 'package:ruby/gen/gen_packs.dart';
 import 'package:ruby/gen/gen_render.dart';
 import 'package:ruby/gen/gen_scene.dart' show distinctTitles, titleReadings;
 import 'package:ruby/lessons/lessons.dart';
@@ -43,7 +45,8 @@ void main() {
       ...christmasCampaign(),
       ...catCampaign(),
     ];
-    expect(slots, hasLength(1800));
+    // Two hundred a level since 2026-12-09 (a hundred before).
+    expect(slots, hasLength(3600));
     final ids = <String>{};
     final seeds = <int>{};
     for (final cfg in slots) {
@@ -63,7 +66,16 @@ void main() {
       expect(caseIds.add(h.id), isTrue, reason: 'case ${h.id} twice');
       expect(titles.add(h.title), isTrue, reason: 'title "${h.title}" twice');
     }
-    expect(caseIds, ids);
+    // The shipped ids: every slot that is made, and the books' cases in the
+    // slots they took (GEN-085, 2026-12-09).
+    final laidOut = <PackEntry>[
+      for (final t in Tier.values) ...layOut(campaign(t), frozenFor(t.name)),
+      ...layOut(christmasCampaign(), frozenFor(christmasPack)),
+      ...layOut(catCampaign(), frozenFor(catPack)),
+    ];
+    expect(caseIds, <String>{
+      for (final e in laidOut) e.slot?.id ?? e.frozen!.id,
+    });
     final places = <String, Set<String>>{
       christmasPack: <String>{for (final s in christmasSettings) s.id},
       catPack: <String>{for (final s in catSettings) s.id},
@@ -100,12 +112,20 @@ void main() {
   // The Cats pack (GEN-061), level by level, held to the same check.
   final catSlots = catCampaign();
   test('GEN-061 there is a Cats case for every slot, stored as written', () {
-    expect(catPackCases, hasLength(catSlots.length));
+    // The cat book's cases stand among the slots (GEN-085, 2026-12-09):
+    // a slot a book case took is not made.
+    final entries = layOut(catSlots, frozenFor(catPack));
+    expect(catPackCases, hasLength(entries.length));
     for (var i = 0; i < catPackCases.length; i++) {
+      final slot = entries[i].slot;
+      if (slot == null) {
+        expect(catPackCases[i], entries[i].frozen!.text);
+        continue;
+      }
       final c = parseCase(catPackCases[i]);
-      expect(c.id, catSlots[i].id);
-      expect(c.setting, catSlots[i].setting);
-      expect(c.people.length, catSlots[i].people);
+      expect(c.id, slot.id);
+      expect(c.setting, slot.setting);
+      expect(c.people.length, slot.people);
       expect(writeCase(c), catPackCases[i]);
     }
   });
@@ -115,7 +135,7 @@ void main() {
       'honest check',
       () {
         final pack = catPacks[tier.name]!;
-        expect(pack, hasLength(100));
+        expect(pack, hasLength(200));
         for (var i = 0; i < pack.length; i++) {
           expect(
             checkShipped(pack[i], tier),
@@ -142,16 +162,24 @@ void main() {
     });
 
     test('GEN-009 every ${tier.name} case is stored exactly as written', () {
-      final slots = campaign(tier);
+      // The Detective book's cases of this level stand among the slots
+      // (GEN-085, 2026-12-09), as frozen, byte for byte.
+      final entries = layOut(campaign(tier), frozenFor(tier.name));
+      expect(pack, hasLength(entries.length));
       final titles = <String>{};
       for (var i = 0; i < pack.length; i++) {
         final c = parseCase(pack[i]);
-        expect(c.id, slots[i].id);
-        expect(c.setting, slots[i].setting);
-        expect(c.liar, slots[i].liar);
-        expect(c.noTouch, slots[i].noTouch);
-        expect(c.people.length, slots[i].people);
-        expect(writeCase(c), pack[i]);
+        final slot = entries[i].slot;
+        if (slot == null) {
+          expect(pack[i], entries[i].frozen!.text, reason: c.id);
+        } else {
+          expect(c.id, slot.id);
+          expect(c.setting, slot.setting);
+          expect(c.liar, slot.liar);
+          expect(c.noTouch, slot.noTouch);
+          expect(c.people.length, slot.people);
+          expect(writeCase(c), pack[i]);
+        }
         expect(titles.add(c.title), isTrue, reason: 'title used twice');
       }
     });
@@ -220,8 +248,9 @@ void main() {
         );
       }
     }
-    // The packs are full of "beside", and hold liar cases.
-    expect(texts.length, 1200 + lessons.length);
+    // The packs are full of "beside", and hold liar cases (2400 cases:
+    // 1200 Detective and 1200 Christmas since 2026-12-09).
+    expect(texts.length, 2400 + lessons.length);
     expect(statements, greaterThan(10000));
     expect(beside, greaterThan(500));
     expect(liars, greaterThan(0));
@@ -334,15 +363,33 @@ void main() {
     // The two cheapest packs; `generate_cases.dart --dry-run` covers all.
     // The titles as the build makes them differ across the mode
     // (`distinctTitles`, GEN-033): the levels before take theirs first.
-    final taken = <String>{};
+    // As `tool/generate_cases.dart` does it: the lessons' and the frozen
+    // books' titles taken first (GEN-085), the book cases in their slots.
+    final taken = titleReadings(<CaseDef>[
+      for (final l in lessons) parseCase(l.text),
+      for (final e in bookEditions)
+        for (final c in e.cases) parseCase(c.text),
+    ]);
     for (final tier in <Tier>[Tier.tutorial, Tier.easy]) {
+      final entries = layOut(campaign(tier), frozenFor(tier.name));
+      final slots = <GenConfig>[
+        for (final e in entries)
+          if (e.slot != null) e.slot!,
+      ];
       final cases = distinctTitles(<CaseDef>[
-        for (final cfg in campaign(tier)) generateCase(cfg).result!,
+        for (final cfg in slots) generateCase(cfg).result!,
       ], taken);
+      final written = <GenConfig, String>{
+        for (var i = 0; i < slots.length; i++) slots[i]: writeCase(cases[i]),
+      };
       final onDisk = File('lib/data/${packFileName(tier)}')
           .readAsStringSync()
           .replaceAll('\r\n', '\n');
-      expect(renderPack(tier, cases), onDisk, reason: tier.name);
+      expect(
+        renderLaidOutPack(tier.name, entries, written),
+        onDisk,
+        reason: tier.name,
+      );
     }
   });
 

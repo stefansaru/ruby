@@ -30,40 +30,45 @@ class _Shape {
   final bool traits;
 }
 
+// Two hundred a level since 2026-12-09 (owner: "in the game let's increase
+// the count to 200 per difficulty level"; all six levels, all three modes),
+// a hundred from 2026-12-01 until then, in the same proportions of shapes.
+// The frozen cases of the printed books stand among them (TODO 284).
 const Map<Tier, List<_Shape>> _plan = <Tier, List<_Shape>>{
   Tier.tutorial: <_Shape>[
-    _Shape(100, <(int, int)>[(4, 4)]),
+    _Shape(200, <(int, int)>[(4, 4)]),
   ],
   Tier.easy: <_Shape>[
-    _Shape(50, <(int, int)>[(5, 5)]),
-    _Shape(50, <(int, int)>[(6, 6)]),
+    _Shape(100, <(int, int)>[(5, 5)]),
+    _Shape(100, <(int, int)>[(6, 6)]),
   ],
   Tier.normal: <_Shape>[
-    _Shape(50, <(int, int)>[(6, 6)]),
-    _Shape(50, <(int, int)>[(7, 7)]),
+    _Shape(100, <(int, int)>[(6, 6)]),
+    _Shape(100, <(int, int)>[(7, 7)]),
   ],
   Tier.hard: <_Shape>[
-    _Shape(25, <(int, int)>[(7, 7)], traits: true),
-    _Shape(25, <(int, int)>[(8, 8)], traits: true),
-    _Shape(17, <(int, int)>[(4, 4), (4, 4)]),
-    _Shape(17, <(int, int)>[(6, 8)], traits: true),
-    _Shape(16, <(int, int)>[(8, 8)], irregular: true),
+    _Shape(50, <(int, int)>[(7, 7)], traits: true),
+    _Shape(50, <(int, int)>[(8, 8)], traits: true),
+    _Shape(34, <(int, int)>[(4, 4), (4, 4)]),
+    _Shape(34, <(int, int)>[(6, 8)], traits: true),
+    _Shape(32, <(int, int)>[(8, 8)], irregular: true),
   ],
   Tier.expert: <_Shape>[
     // A hundred since 2026-12-01 (owner), in the proportions of the 36
-    // there were (12, 8, 8, 8).
-    _Shape(34, <(int, int)>[(8, 8)], traits: true),
-    _Shape(22, <(int, int)>[(9, 9)], traits: true),
-    _Shape(22, <(int, int)>[(7, 7)], liar: true),
-    _Shape(22, <(int, int)>[(8, 8)], noTouch: true),
+    // there were (12, 8, 8, 8); doubled on 2026-12-09.
+    _Shape(68, <(int, int)>[(8, 8)], traits: true),
+    _Shape(44, <(int, int)>[(9, 9)], traits: true),
+    _Shape(44, <(int, int)>[(7, 7)], liar: true),
+    _Shape(44, <(int, int)>[(8, 8)], noTouch: true),
   ],
   // "Very hard" (owner, 2026-11-27): the three largest sizes the generator
   // makes in reasonable time, a third each; a hundred since 2026-12-01
-  // (owner), sixty before. 13 to 15 are to follow (TODO 104).
+  // (owner), sixty before; two hundred since 2026-12-09. 13 to 15 are to
+  // follow (TODO 104).
   Tier.huge: <_Shape>[
-    _Shape(34, <(int, int)>[(10, 10)], traits: true),
-    _Shape(33, <(int, int)>[(11, 11)], traits: true),
-    _Shape(33, <(int, int)>[(12, 12)], traits: true),
+    _Shape(68, <(int, int)>[(10, 10)], traits: true),
+    _Shape(66, <(int, int)>[(11, 11)], traits: true),
+    _Shape(66, <(int, int)>[(12, 12)], traits: true),
   ],
 };
 

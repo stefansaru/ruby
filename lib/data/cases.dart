@@ -2,6 +2,7 @@
 /// are generated files (`cases_<tier>.dart`); this index is hand-written.
 library;
 
+import 'books/books.dart';
 import 'cases_cat.dart';
 import 'cases_christmas.dart';
 import 'cases_easy.dart';
@@ -37,14 +38,34 @@ const List<String> _levels = <String>[
   'huge',
 ];
 
-/// The cases of [pack] split by level: a case says its level in its id
-/// ("christmas-easy-003", "cat-huge-041").
+/// The level of every frozen book case by its id (GEN-085): a book case in
+/// a pack ("book-cat-03-11") does not say its level in its id.
+final Map<String, String> _bookTier = <String, String>{
+  for (final BookEdition e in bookEditions)
+    for (final FrozenBookCase c in e.cases) c.id: c.tier,
+};
+
+/// The level of [text], a case of a pack: from its id when the id says it
+/// ("christmas-easy-003", "cat-huge-041"), from the frozen books for a book
+/// case ("book-cat-03-11", GEN-085); null for anything else.
+String? _levelOf(String prefix, String text) {
+  final first = text.trimLeft().split('\n').first.trim();
+  if (!first.startsWith('case ')) return null;
+  final id = first.substring('case '.length).trim();
+  if (id.startsWith('book-$prefix-')) return _bookTier[id];
+  for (final tier in _levels) {
+    if (id.startsWith('$prefix-$tier-')) return tier;
+  }
+  return null;
+}
+
+/// The cases of [pack] split by level, in the pack's order.
 Map<String, List<String>> _byLevel(String prefix, List<String> pack) =>
     <String, List<String>>{
       for (final String tier in _levels)
         tier: <String>[
           for (final String text in pack)
-            if (text.trimLeft().startsWith('case $prefix-$tier-')) text,
+            if (_levelOf(prefix, text) == tier) text,
         ],
     };
 

@@ -21,7 +21,8 @@ void main() {
 
   test('APP-UX-035 every issued code opens its case, in its own story, '
       'named by where it is printed', () {
-    expect(BookCases.byCode, hasLength(180));
+    // Three books of 120 since the afternoon of 2026-12-09 (180 before).
+    expect(BookCases.byCode, hasLength(360));
     for (final (int volume, Mode mode) in <(int, Mode)>[
       (1, Mode.detective),
       (2, Mode.cat),

@@ -2022,3 +2022,53 @@ On branch `worktree-agent-aef7c1e6f5428fa62`, from main's c632965; progress note
   above or over the buttons' row, covering no button; pictures with RUBY_SHOTS.
 - Docs: APP-UX-036 and its row in Requirements.md; Screens.md and BookCodes.md sections;
   Architecture.md rows for the two new files; Tests.md row; TODO 285 to DONE.md.
+
+## 120 levels a book, 200 a level in the game, the books' levels in the game (2026-12-09, afternoon and evening)
+
+The owner's requests of the afternoon (TODO section 14), on the rebuilt books: "analyze the
+game progression in terms of complexity ... for each of the twelve places an increase in
+complexity ... like on a gauss bell"; "In total let's do 120 levels, 10 per location";
+"in the game let's increase the count to 200 per difficulty level"; "We should include all
+the book levels in the app". Ruled by multiple choice the same day: the top of a book is
+Hard; all three books; all six levels in all three modes; each book level inside the 200 of
+its level.
+
+- **The progression** (TODO 282): a research note with the engine's tier ladder, three
+  principles (a sawtooth with a breather at every chapter, one new thing at a time, a bell
+  leaning easy rather than the trade's equal thirds) and a 12x10 table
+  (`output/concepts/progression/proposal_2026-12-09.md`); ChatGPT and Gemini reviewed it
+  (`output/translation/ai/progression_review_*_2026-12-09.md`): both found chapter 1
+  bringing a new size and a new level in one case, both would shorten the middle Easy
+  runs, both keep Hard at 23 and would save the "One false statement" and "No touching"
+  examples for an Expert volume; Gemini also retired 5x5 after chapter 3, told chapters 9
+  and 10 apart, kept Normal at 7x7 in chapters 11 and 12, asked for the looks after the
+  first Hard cases and for six solutions a page. Version 2 takes all of it: 6 Very easy, 47
+  Easy, 44 Normal, 23 Hard; the owner ruled it, with the looks from chapter 6 and the two
+  examples deferred (`_everyday` in `lib/gen/gen_book.dart`, `bookCases` 120;
+  `test/book/book_plan_test.dart` holds every rule; Books.md "120 cases a book", History).
+- **Two hundred a level** (TODO 283): `_plan` doubled in every shape, `christmasTitleCount`
+  120 (the Christmas pack threw past 600 cases). Measured: the 3600 regenerate in 155 s
+  (Very hard 41, Cats 53, Christmas 40); 4.2 MB of Dart source with the frozen books.
+- **The books' cases in the packs** (TODO 284, GEN-085): `lib/gen/gen_packs.dart`
+  (`frozenFor`, `layOut`, `renderLaidOutPack`): the frozen cases of a mode's book are spread
+  evenly through the pack of their level, in the book's order, each in a generator slot that
+  is not made (its id leaves a gap); the text byte for byte and the id kept, so the code's
+  hash, the solved tick and the book icon (APP-UX-036) all find it. `tool/generate_cases.dart`
+  lays every pack out so, and titles the packs after the frozen cases (GEN-033);
+  `lib/data/cases.dart` sorts a book case into its level by the frozen data. Tests
+  `test/gen/gen_packs_test.dart`, `test/data/packs_hold_books_test.dart`. Today: Very easy 6,
+  Easy 47, Normal 44, Hard 23 of the Detective packs; 120 each in the Cats and Christmas
+  packs; none in Expert or Very hard.
+- **One page order for every language** (TODO 289): the layout agent's `--order-only`
+  (401f696) writes `output/book/order/<book>.txt` from the union of the 6x6 spreads of all
+  ten languages (Detective 10, Cats 22, Christmas 32 such cases); `tool/freeze_book.dart`
+  reads it (`--order`) and numbers the frozen cases by it, so "Volume 1 · Case 48" is one
+  level everywhere. Build order since: cases, pictures and words (a case not yet frozen
+  gets no code), `--order-only`, the freeze, the words again (`RUBY_BOOK_REUSE`), the PDFs.
+- **The freeze of the evening**: volumes 1 to 3, edition 1, drafts, 120 cases each; 115 codes
+  drawn and 55 withdrawn per book (the 5 kept are cases whose text did not change).
+- **The maps bug** (TODO 290): every language's maps had been drawn once, in English, under
+  the case's code (c632965 fixed it); the maps and solved maps of every language were drawn
+  again (19 min for the ten languages).
+- Also merged: the book icon and its card (APP-UX-036, a69ff6f; English copy PROPOSED) and
+  the layout requests 278-281, 286, 288 (c632965, 401f696).

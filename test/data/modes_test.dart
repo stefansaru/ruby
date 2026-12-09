@@ -107,10 +107,17 @@ void main() {
         'and the case list of each mode holds six levels of a hundred', () {
       packsByMode().forEach((Mode mode, List<String> pack) {
         final ids = <String>{for (final s in placesOf(mode)) s.id};
-        expect(pack, hasLength(600), reason: mode.name);
+        // Six levels of two hundred since 2026-12-09 (a hundred before).
+        expect(pack, hasLength(1200), reason: mode.name);
         for (final text in pack) {
           final id = readHeader(text).id;
-          expect(modeOfId(id), mode, reason: id);
+          // A book's case says its story in its id too ("book-cat-03-11";
+          // GEN-085, 2026-12-09).
+          if (id.startsWith('book-')) {
+            expect(id, startsWith('book-${mode.name}-'), reason: id);
+          } else {
+            expect(modeOfId(id), mode, reason: id);
+          }
           expect(
             ids,
             contains(_setting.firstMatch(text)!.group(1)),
@@ -119,7 +126,7 @@ void main() {
         }
       });
       for (final level in catPacks.values) {
-        expect(level, hasLength(100));
+        expect(level, hasLength(200));
       }
     });
 
@@ -134,16 +141,33 @@ void main() {
           contains(' ${findTitleNoun(find.name)} in the '),
           reason: c.id,
         );
-        final level = c.id.split('-')[1];
+        // A book case in the pack (GEN-085) takes its find from its number
+        // in the book; a generator's case from its slot number.
+        final book = c.id.startsWith('book-');
+        final level = book
+            ? catPacks.entries
+                  .firstWhere((MapEntry<String, List<String>> e) =>
+                      e.value.contains(text))
+                  .key
+            : c.id.split('-')[1];
+        if (!book) {
+          final number = int.parse(c.id.split('-').last);
+          expect(find.name, catFinds[(number - 1) % catFinds.length].name);
+        }
         (perLevel[level] ??= <String, int>{}).update(
           find.key,
           (int n) => n + 1,
           ifAbsent: () => 1,
         );
       }
+      // The ten in equal turn by the slot's number; a level of two hundred
+      // with the book's cases among it has every find about twenty times
+      // (the slots a book case stands in are not made, GEN-085).
       for (final counts in perLevel.values) {
         expect(counts.length, catFinds.length);
-        expect(counts.values.toSet(), <int>{100 ~/ catFinds.length});
+        for (final n in counts.values) {
+          expect(n, inInclusiveRange(12, 28), reason: '$counts');
+        }
       }
       expect(findTitleNoun('ball of wool'), 'Ball of Wool');
       expect(findTitleNoun('cat treat bag'), 'Cat Treat Bag');

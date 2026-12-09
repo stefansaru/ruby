@@ -36,8 +36,9 @@ books and re-drawn only if a case changes before the owner's freeze."
   freeze warns when less than 20% of the million is free; from then on new books get
   7-digit codes (decision 4; not built: no 7-digit code exists, and the game answers 7
   digits as a code it does not know).
-- A guessed code opens a case about 1 time in 5 556 with 180 codes. The cases ship in the
-  paid game anyway: the code is a typing check, not a lock.
+- A guessed code opens a case about 1 time in 2 778 with the 360 codes of the three
+  120-case books (1 in 5 556 with the 180 of the morning of 2026-12-09). The cases ship in
+  the paid game anyway: the code is a typing check, not a lock.
 
 ## Where it lives
 

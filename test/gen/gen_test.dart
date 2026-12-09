@@ -1175,6 +1175,7 @@ solution A=1:1:1 V=1:2:3
       expect(titleTurn(0, 10), 0);
       expect(titleTurn(0, 11), 1);
       expect(titleTurn(5, 100), 59);
+      expect(titleTurn(5, 200), 69);
       for (final tier in Tier.values) {
         final titles = <String>{};
         for (final cfg in campaign(tier)) {
@@ -1185,7 +1186,7 @@ solution A=1:1:1 V=1:2:3
           for (final cfg in catCampaign().where((c) => c.tier == tier))
             titleOf(cfg),
         };
-        expect(cats, hasLength(100), reason: tier.name);
+        expect(cats, hasLength(200), reason: tier.name);
       }
       expect(titleOf(randomConfig(Tier.easy, 12)), startsWith('The '));
     });

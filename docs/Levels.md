@@ -250,6 +250,25 @@ again on the night of 2026-12-01 (GEN-045 to GEN-049, and the counters and shelv
 later that night the 25 Hotel cases that had held or tried a diving board were made again
 (GEN-050). Every pack was made again on 2026-12-02 (the misfits of the emulator sweep, GEN-051).
 
+**Two hundred a level since 2026-12-09** (owner: "in the game let's increase the count to
+200 per difficulty level"; by multiple choice the same day: all six levels in all three
+modes): the Detective six packs of 200 (1200), the Cats pack of 1200 and the Christmas pack
+of 1200, 3600 in the packs, in the same proportions of shapes as the hundreds (`_plan` in
+`lib/gen/gen_campaign.dart`, every count doubled; the title turns a mode counts rose from
+60 to 120, `christmasTitleCount`). **The printed books' cases stand among them** (GEN-085;
+owner, the same day: "We should include all the book levels in the app", ruled "Inside the
+200 of their level"): the 120 frozen cases of each mode's book (`lib/data/books/`) are
+spread evenly through the pack of their level, in the book's order, each in the place of
+one generator slot that is not made (its id leaves a gap, "easy-004" after "easy-002"),
+so a pack still holds 200 a level. A book case keeps its id (`book-detective-03-11`) and
+its text byte for byte: one tick for the list and the Book door, and the case bar's book
+icon on it (APP-UX-036). `lib/data/cases.dart` sorts a book case into its level by the
+frozen data (`_byLevel`). The packs are titled after the frozen cases and avoid their
+titles (GEN-033); so the books are frozen first and the packs made after
+(`tool/freeze_book.dart`, then `tool/generate_cases.dart`). Measured on 2026-12-09, this
+machine: a full regeneration of the 3600 takes 155 s (Very hard 41 s, Cats 53 s, Christmas
+40 s); the eight pack files and the three frozen books weigh 4.2 MB of Dart source.
+
 *Why Dart source and not asset files:* a broken case then fails a test (or fails to compile)
 on the developer's machine instead of failing on a player's phone, and no asset loading is
 needed to start a case.
@@ -669,9 +688,10 @@ things are drawn (`drawnLostThings` is 10 in `lib/engine/model.dart`).
   Cats slot gives its turn any more.
 - **A book has all ten finds in equal turn** (GEN-059; owner, 2026-12-02: "All things in
   equal turn"): a book case's id ends in its number in the whole book,
-  `book-<book>-<chapter>-<n>` with n from 1 to 60 (`bookCampaign`), so `findOf` gives each
-  of the ten finds six times. Numbered within the chapter (1 to 5), as until then, a
-  book had only five of them. The seeds and the scenes are the same; only the ids, and
+  `book-<book>-<chapter>-<n>` with n from 1 to 120 (`bookCampaign`; 1 to 60 until
+  2026-12-09, when a chapter grew from five cases to ten), so `findOf` gives each of the
+  ten finds twelve times (six until then). Numbered within the chapter, as until
+  2026-12-03, a book had only five of them. The seeds and the scenes are the same; only the ids, and
   with them the finds, change.
 - **Titles name the find** (GEN-033 as amended; owner, `input/problem46`): "The
   <adjective> <find>" in every mode, the adjective one that fits the find

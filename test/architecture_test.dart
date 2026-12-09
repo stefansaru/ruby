@@ -113,7 +113,13 @@ void main() {
   test('GEN-023 data files import only data files', () {
     for (final f in dartFiles('lib/data')) {
       for (final i in imports(f)) {
-        expect(sibling(i), isTrue, reason: '${name(f)} imports $i');
+        // The index sorts a book case into its level by the frozen books
+        // (GEN-085, 2026-12-09): lib/data/books is data too.
+        expect(
+          sibling(i) || i == 'books/books.dart',
+          isTrue,
+          reason: '${name(f)} imports $i',
+        );
       }
     }
   });

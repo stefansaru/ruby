@@ -124,8 +124,8 @@ String? hintsFault(CaseDef c, Mode mode, {bool whole = true}) {
 void main() {
   final cases = everyCase();
 
-  test('GEN-065 there are 1800 cases in the packs', () {
-    expect(cases, hasLength(1800));
+  test('GEN-065 there are 3600 cases in the packs (1800 until 2026-12-09)', () {
+    expect(cases, hasLength(3600));
   });
 
   // One answer and a logic solve with only the shown statements, the same

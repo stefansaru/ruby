@@ -185,16 +185,16 @@ void main() {
           // After the statement, before any square it names.
           final out = plain.indexOf('cannot be there');
           expect(out < 0 || out > at, isTrue, reason: '${c.id}: $plain');
-          expect(
-            plain,
-            contains(' can still be on '),
-            reason: '${c.id}: $plain',
-          );
+          // "on a log", "in the bathtub": the kind's own preposition
+          // (GEN-078; a Hard pack of 200 holds a bathtub count since
+          // 2026-12-09).
+          final still = RegExp(' can still be (on|in) ');
+          expect(plain, matches(still), reason: '${c.id}: $plain');
           // The one hinted is among those named, the count's number of them,
           // and the answer puts each of them on the kind.
           final bold = step.text.toLowerCase();
           final from = bold.indexOf('only ');
-          final who = bold.substring(from, bold.indexOf(' can still be on '));
+          final who = bold.substring(from, still.firstMatch(bold)!.start);
           final names = <int>[
             for (var q = 0; q < c.people.length; q++)
               if (who.contains(

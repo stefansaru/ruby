@@ -32,9 +32,10 @@ Iterable<CaseDef> shipped([int? perTier]) sync* {
 }
 
 void main() {
-  test('the four packs the owner asked for hold a hundred cases each', () {
+  test('the four packs the owner asked for hold two hundred cases each '
+      '(a hundred until 2026-12-09)', () {
     for (final tier in <String>['tutorial', 'easy', 'normal', 'hard']) {
-      expect(casePacks[tier], hasLength(100), reason: tier);
+      expect(casePacks[tier], hasLength(200), reason: tier);
     }
   });
 
