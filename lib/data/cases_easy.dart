@@ -1122,7 +1122,6 @@ clue A is row 1
 clue B is in A
 clue C is beside s
 clue D is in C
-extra B is beside y
 extra B is col 2
 extra D is row 4
 solution A=1:1:4 B=1:3:2 C=1:5:1 D=1:4:5 V=1:2:3
@@ -1836,7 +1835,6 @@ clue C is corner
 clue D is in E
 clue E is in C
 extra C is row 6
-extra D is beside b
 extra D is col 5
 extra E is on h
 extra E is col 2
@@ -1953,7 +1951,6 @@ clue B is row 3
 clue C is beside c
 clue D is in A
 clue E is col 4
-extra D is beside t
 extra D is col 2
 extra E is in E
 solution A=1:1:5 B=1:3:1 C=1:2:3 D=1:4:2 E=1:5:4 V=1:6:6

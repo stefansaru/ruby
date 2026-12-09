@@ -216,6 +216,24 @@ mixin DeHints on WordingBase, DeCommon, DeStatements, DeStory {
       'Also gehört dieses Feld nicht zu denen, die '
       '${pieceFuer(c, person, mode)} übrig sind.';
 
+  /// R11 a (owner, 2026-12-09); agent draft.
+  @override
+  String hintBreaksNone(CaseDef c, int person, Mode mode) =>
+      'Dieses Feld widerspricht keiner Aussage von '
+      '${piece(c, person, mode, k: DeCase.dat)}. Trotzdem scheidet es aus:';
+
+  /// "Nur **Frosty** kann noch auf einem **Baumstamm** sein." (R12 a,
+  /// owner, 2026-12-09; agent draft.)
+  @override
+  String hintOnlyCanBeOn(CaseDef c, List<int> people, int kind, Mode mode) {
+    final who = joined(<String>[
+      for (final q in people) piece(c, q, mode),
+    ], 'und');
+    final on = phrase(c, OnKind(kind), mode: mode).rest;
+    return 'Nur $who ${people.length == 1 ? 'kann' : 'können'} noch $on '
+        'sein.';
+  }
+
   /// "**Spalte 6, Zeile 2** liegt neben einem **Sitz mit Tisch**, also
   /// kann **Anna** nicht dort sein." (GEN-068.)
   @override

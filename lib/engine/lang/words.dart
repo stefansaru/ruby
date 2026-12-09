@@ -392,6 +392,16 @@ abstract class Wording {
   /// one of those left for **Cora**."
   String hintNotAmong(CaseDef c, int person, Mode mode);
 
+  /// The first step of the hint on a square whose card says only "Wrong
+  /// square.": "This square breaks none of **Cora**'s statements; here is
+  /// why it is still wrong:" (owner, 2026-12-09, R11 a).
+  String hintBreaksNone(CaseDef c, int person, Mode mode);
+
+  /// What a counting step rests on: "Only **Frosty** can still be on a
+  /// **log**.", "Only **Ben** and **Cora** can still be on a **chair**."
+  /// ([people] in the case's order; owner, 2026-12-09, R12 a).
+  String hintOnlyCanBeOn(CaseDef c, List<int> people, int kind, Mode mode);
+
   /// Why a step that cites a statement about others takes square [cell]
   /// from [person] (GEN-068, 2026-12-04): what the square is by the
   /// statement's [test] ([holds]: whether it holds there), then that the

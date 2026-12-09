@@ -262,12 +262,30 @@ abstract class WordingBase extends Wording {
   String objectUse(ObjectUse use, Mode mode, String object);
 
   @override
-  List<String> objectUseLines(CaseDef c, int kind, Mode mode) => <String>[
-    for (final use in objectUses(c, kind, mode))
-      objectUse(use, mode, c.kinds[kind].name),
+  List<String> objectUseLines(CaseDef c, int kind, Mode mode) {
+    final uses = objectUses(c, kind, mode);
+    return <String>[
+      for (final use in uses) objectUse(use, mode, c.kinds[kind].name),
+      // One rule alone keeps its people off this kind: that rule's own
+      // line ("No reindeer can be here.", "Frosty cannot be here."), the
+      // one the area notes say (owner, 2026-12-09, R01; GEN-078).
+      if (!uses.contains(ObjectUse.reindeerFrosty) &&
+          !uses.contains(ObjectUse.nobody))
+        for (final b in barringRules(c, kind)) barredHere(c, b, mode),
+    ];
+  }
+
+  /// The rules of [c] that keep their people off object [kind] (GEN-071).
+  List<Barred> barringRules(CaseDef c, int kind) => <Barred>[
+    for (final b in c.barred)
+      if (b.kinds.contains(kind)) b,
   ];
 
   /// Which lines the card of object [kind] of [c] has in [mode] (GEN-078).
+  /// [ObjectUse.reindeerFrosty] only when both rules of the case, the
+  /// reindeer's and Frosty's, keep their people off the kind (owner,
+  /// 2026-12-09, R01: until then whenever either did, and in 44 cases
+  /// Frosty stood on a kind whose card said he could not).
   List<ObjectUse> objectUses(CaseDef c, int kind, Mode mode) {
     final vehicle = isVehicle(c, kind);
     if (mode == Mode.cat && c.lost == null) {
@@ -280,7 +298,10 @@ abstract class WordingBase extends Wording {
     // A rule of the case keeps reindeer or Frosty off this kind (GEN-071 as
     // amended, GEN-078; since problems 105 and 106 of 2026-12-05 the seats
     // too, not only the vehicles).
-    final barred = c.barred.any((Barred b) => b.kinds.contains(kind));
+    final rules = <BarredRule>{for (final b in barringRules(c, kind)) b.rule};
+    final barred =
+        rules.contains(BarredRule.animals) &&
+        rules.contains(BarredRule.outdoors);
     if (!vehicle) {
       final use = !c.kinds[kind].canOccupy
           ? ObjectUse.nobody

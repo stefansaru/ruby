@@ -187,6 +187,12 @@ void _checkWalk(CaseDef c, List<int> pos, Hint h, HintWalk walk) {
       expect(told, isEmpty, reason: why);
       continue;
     }
+    // Their false statement waits for the solver's steps: the liar is
+    // named last (owner, 2026-12-09, R10 b).
+    if (i == h.lie) {
+      expect(told.contains(i), isFalse, reason: '$why: the lie told first');
+      continue;
+    }
     final tests = _ownTests(c, i, h.person, h.lie);
     final out = <int>{
       for (final x in open)
@@ -212,6 +218,7 @@ void main() {
     var steps = 0;
     var longest = 0;
     var longestOf = '';
+    var twice = 0;
     final cases = _everyCase();
     for (final c in cases) {
       final s = CaseSession(c);
@@ -221,6 +228,16 @@ void main() {
         final walk = hintWalk(c, s.pos, h);
         _checkWalk(c, s.pos, h, walk);
         walks++;
+        // A statement told twice in one walk (R13 a, 2026-12-09).
+        final cited = <int>{};
+        if (walk.steps.any(
+          (WalkStep x) =>
+              x.cause == WalkCause.solver &&
+              x.clue != null &&
+              !cited.add(x.clue!),
+        )) {
+          twice++;
+        }
         steps += walk.steps.length;
         if (walk.fallback) {
           fallbacks.add(
@@ -241,9 +258,13 @@ void main() {
     print(
       'hint walks: $walks over ${cases.length} cases; fallback last step: '
       '${fallbacks.length}; steps: ${(steps / walks).toStringAsFixed(2)} on average, '
-      '$longest at most ($longestOf)',
+      '$longest at most ($longestOf); a statement told twice: $twice',
     );
     expect(cases.length, greaterThan(500));
+    // Consecutive uses of one statement are one step where that is honest
+    // (owner, 2026-12-09, R13 a): what is left are uses a step between
+    // needs. About 2% of the walks; 3.4% before the ruling.
+    expect(twice, lessThan(walks ~/ 33), reason: '$twice of $walks');
     // The solver's own steps reach one square: nothing is taken away
     // without a reason. The one way out is the session's own: a board of
     // a liar case from which the logic solver cannot go on (it solves the
@@ -388,6 +409,17 @@ void main() {
           expect(walk.steps, hasLength(2), reason: why);
         } else {
           expect(reason, WrongReason.walk, reason: why);
+          // The card said only "Wrong square.": the walk opens by saying
+          // that none of their statements is broken (owner, 2026-12-09,
+          // R11 a); the find says nothing, so its walk does not.
+          if (p != c.silent && walk.steps.length > 1) {
+            expect(
+              first.marked,
+              words.hintBreaksNone(c, p, Mode.detective),
+              reason: why,
+            );
+            expect(first.removed, isEmpty, reason: why);
+          }
           // Some step takes the very square away, and the step after
           // says so.
           final at_ = walk.steps.indexWhere(
@@ -481,5 +513,59 @@ void main() {
     final next = hintWalk(c, s.pos, s.hint()!);
     expect(next.person, isNot(first.person));
     expect(next.start.contains(first.cell), isFalse);
+  });
+
+  test('APP-GAM-006 two steps in a row with one sentence are one: what each '
+      'takes away put together, a group step kept apart', () {
+    const a = WalkStep(
+      text: 'Same.',
+      cause: WalkCause.solver,
+      before: <int>{1, 2, 3},
+      removed: <int>{1},
+      clue: 0,
+      lines: <(int, bool, int)>[(0, true, 0)],
+      objects: <int>{5},
+      others: <int, Set<int>>{
+        1: <int>{7, 8},
+      },
+      gone: <int, Set<int>>{
+        1: <int>{8},
+      },
+      squares: <int>{4},
+      areas: <int>{0},
+      premise: 'Only one.',
+    );
+    const b = WalkStep(
+      text: 'Same.',
+      cause: WalkCause.solver,
+      before: <int>{2, 3},
+      removed: <int>{2},
+      clue: 0,
+      lines: <(int, bool, int)>[(0, false, 1)],
+      others: <int, Set<int>>{
+        1: <int>{7},
+        2: <int>{9},
+      },
+      gone: <int, Set<int>>{
+        1: <int>{7},
+      },
+      spot: 6,
+    );
+    final one = oncePerSentence(const <WalkStep>[a, b]);
+    expect(one, hasLength(1));
+    expect(one.single.removed, <int>{1, 2});
+    expect(one.single.before, <int>{1, 2, 3});
+    expect(one.single.gone[1], <int>{7, 8});
+    expect(one.single.others[1], <int>{7, 8});
+    expect(one.single.others[2], <int>{9});
+    expect(one.single.lines, hasLength(2));
+    expect(one.single.spot, 6);
+    expect(one.single.premise, 'Only one.');
+    const group = WalkStep(
+      text: 'Same.',
+      cause: WalkCause.solver,
+      technique: Technique.subset,
+    );
+    expect(oncePerSentence(const <WalkStep>[a, group]), hasLength(2));
   });
 }

@@ -1892,3 +1892,29 @@ Built from the concept the owner approved on the night of 2026-12-08 and the rul
 - The approved English in every language (agent drafts, checked by ChatGPT,
   `output/translation/ai/book_codes_copy_chatgpt.md`); the book's `code` per case and the
   lines `appCode` and `stuckCode` in `book.json`.
+
+## The owner's rulings on the campaign: engine, hints, generator, lessons (2026-12-09)
+
+From `output/progress/rulings_20261209.md` (R ids of `output/explore_campaign/REPORT.md`):
+
+- **R01** An object's card says each Christmas rule's own line ("No reindeer can be here.",
+  "Frosty cannot be here."); "Reindeer and Frosty can't be here." only when both rules bar
+  the object (GEN-078, `WordingBase.objectUseLines`).
+- **R02** Gate `fairLie`: a liar case whose lie breaks the case's rule or a statement about
+  everyone is refused (GEN-084, `lieGivenAway`). 11 liar cases redrawn (Expert 2, Christmas
+  8, Cats 1).
+- **R14 b** Extras that add nothing beside their speaker's other statements, the later
+  extras and the case's rule are let go after the draw (`dropUselessExtras`, GEN-062);
+  the statements on the cards stay. Packs: 806 cases lose extras only.
+- **R10 b** A liar case's hint names the liar at its last step (`solveLieLast`, GEN-026).
+- **R11 a** The walk after a bare "Wrong square." opens "This square breaks none of
+  {name}'s statements; here is why it is still wrong:" (every language).
+- **R12 a** A counting step says its premise: "Only **Frosty** can still be on a **log**."
+  (GEN-068, every language).
+- **R13 a** A statement used again later in a walk is told with its earlier use when
+  nothing told in between is needed (GEN-052): walks telling a statement twice 434 → 295
+  of 12,720.
+- **R03 a, R06 a, R19** Lessons: fireplaces and potted plants block (an umbrella on the
+  beach), lesson 8 step 11 reasons forwards, lesson 2 says the card's lightbulb is not the
+  hint; every language, ChatGPT checked (`output/translation/ai/review_20261209_engine_hints_lessons.md`).
+- **R30** GEN-070: a cat may be on the bus (since 2026-12-05).

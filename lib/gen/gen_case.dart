@@ -22,6 +22,12 @@ enum Gate {
   /// A clue list leaves exactly one placement.
   unique,
 
+  /// A liar case does not give its lie away at a glance: the false
+  /// statement has a placement with the rules and the statements about
+  /// everyone alone (GEN-084; owner, 2026-12-09, R02). Every other case
+  /// passes it.
+  fairLie,
+
   /// The written case parses back to the same case.
   wellFormed,
 
@@ -101,6 +107,9 @@ GenOutcome generateCase(GenConfig cfg, {GenProfile? profile}) {
     }
     pass(Gate.unique);
 
+    if (lieGivenAway(c.copyWith(solution: found.first)) != null) continue;
+    pass(Gate.fairLie);
+
     final text = writeCase(c);
     // What was written must read back as the same case. A text the parser
     // refuses here is a fault in the writer, so it is not caught.
@@ -139,7 +148,8 @@ GenOutcome generateCase(GenConfig cfg, {GenProfile? profile}) {
     // (GEN-035, GEN-039): the last are let go until they do not (no random
     // call; hard-068 of 2026-12-02 needed a what-if with all of them).
     final extras = _timed(profile, 'extras', () {
-      final extras = chooseExtras(back, cfg, rnd);
+      // Those that add nothing are let go first (R14 b, 2026-12-09).
+      final extras = dropUselessExtras(back, chooseExtras(back, cfg, rnd));
       while (extras.isNotEmpty &&
           solveLogic(back.copyWith(clues: <Clue>[...back.clues, ...extras]))
                   .hardest

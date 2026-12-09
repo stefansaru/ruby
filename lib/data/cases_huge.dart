@@ -134,7 +134,6 @@ clue H is row 9
 clue I is line row e
 clue * more D B
 extra A is line row s
-extra B is not sees i
 extra B is row 2
 extra C is line row i
 extra D is in B|E
@@ -142,7 +141,6 @@ extra D is areacorner
 extra E is not border
 extra F is not sees e
 extra H is in C|E
-extra I is line row q
 extra I is line col i
 solution A=1:3:3 B=1:2:8 C=1:7:5 D=1:5:10 E=1:6:4 F=1:10:7 G=1:1:9 H=1:9:6 I=1:8:1 V=1:4:2
 ''',
@@ -207,7 +205,6 @@ extra D is not sees l
 extra E is in D|F
 extra F is in B|F
 extra F is sees g
-extra G is not sees v
 extra G is line col n
 extra H is not sees n
 extra I is line col k
@@ -347,7 +344,6 @@ extra C is line row s
 extra E is sees x
 extra F is line row v
 extra F is line col x
-extra G is not sees s
 extra G is line row y
 extra H is not sees v
 extra I is not sees h
@@ -411,7 +407,6 @@ clue H notwith A
 clue I is beside e
 clue I is col 9
 clue * group f not border
-extra A is in C|D
 extra A is row 8
 extra C is sees q
 extra C is not sees k
@@ -556,9 +551,7 @@ clue * count 1 on y
 extra B is not sees b
 extra B is not sees e
 extra C is not sees h
-extra E is not sees t
 extra E is line row c
-extra F is in D|E
 extra F is col 1
 extra G is in E|F
 extra G is not sees c
@@ -630,7 +623,6 @@ extra D is line row c
 extra F is sees n
 extra F is line row n
 extra G is not sees f
-extra H is not sees r
 extra H is not border
 extra I is in A|B
 extra I is in A|C
@@ -765,15 +757,12 @@ clue H others f 0
 clue I is row 9
 extra A is sees a
 extra B is not sees p
-extra C is in E|F
 extra C is beside s
 extra D is in D|F
-extra F is not sees h
 extra F is in C|F
 extra G is in A|F
 extra H is not sees a
 extra H is not sees m
-extra I is in D|E
 extra I is areacorner
 solution A=1:4:9 B=1:10:3 C=1:5:5 D=1:3:7 E=1:6:6 F=1:7:8 G=1:2:2 H=1:1:4 I=1:9:1 V=1:8:10
 ''',
@@ -839,7 +828,6 @@ extra C is not sees u
 extra C is not sees t
 extra D is not sees l
 extra D is not sees c
-extra E is in E|F
 extra E is sees d
 extra F is in D|F
 extra H is in B|E
@@ -914,13 +902,11 @@ clue I is row 4
 extra B is in C|F
 extra C is not sees z
 extra C is in A|B
-extra D is border
 extra D is in E|G
 extra E is line row z
 extra F is line row f
 extra G only beside e
 extra G is line col e
-extra I is in A|D
 extra I is areacorner
 solution A=1:2:3 B=1:8:1 C=1:5:9 D=1:1:5 E=1:3:10 F=1:10:4 G=1:6:7 H=1:9:8 I=1:4:2 V=1:7:6
 ''',
@@ -1134,9 +1120,7 @@ extra B is not sees c
 extra C is not sees b
 extra D is in B|C
 extra D is line col l
-extra E is line row h
 extra E is row 8
-extra G is not sees a
 extra G is line col h
 extra H is in F
 extra I is in A|B
@@ -1207,10 +1191,8 @@ extra A is row 3
 extra B is in A|B
 extra B is sees z
 extra C is line row n
-extra F is not sees o
 extra F is in F
 extra G is sees g
-extra I is in C|F
 extra I is sees x
 solution A=1:3:10 B=1:4:3 C=1:2:6 D=1:6:1 E=1:5:4 F=1:10:8 G=1:7:2 H=1:8:5 I=1:9:9 V=1:1:7
 ''',
@@ -1277,12 +1259,10 @@ clue I dist H 5
 clue I is line col m
 extra A is in C|D
 extra A is not sees j
-extra B is not sees e
 extra B only beside h
 extra D is in A|C
 extra F is not sees b
 extra F is line row o
-extra G is in B|F
 extra G is line col l
 extra H is sees c
 extra H is in A|B
@@ -1353,15 +1333,12 @@ clue G alonewith D I
 clue H is in A|C
 clue I is line col h
 clue * count 0 on y
-extra A is in E|F
 extra A is col 10
 extra B is line col t
 extra C is line col n
 extra D is in B|F
 extra F is in D|E
-extra G is not sees z
 extra G is in B|E
-extra H is in B|C
 extra H is sees t
 extra I is not sees y
 extra I is not sees l
@@ -1500,9 +1477,7 @@ clue I is line col f
 clue I is in E|F
 clue * more E D
 extra A is line col r
-extra B is not sees r
 extra B is in A
-extra C is not sees c
 extra C is not sees q
 extra E is not sees f
 extra E is not sees 0
@@ -1646,7 +1621,6 @@ clue H others hat 1
 clue H dist A 10
 clue I others m 1
 extra A is not sees d
-extra B is line col n
 extra B is line col y
 extra C is not border
 extra E is line col p
@@ -1724,13 +1698,11 @@ extra B is line row u
 extra B is in D|E
 extra C is col 6
 extra D is line col d
-extra E is not sees o
 extra E is in C|F
 extra F is line row l
 extra G is sees t
 extra H is sees i
 extra H is beside n
-extra I is in A|B
 extra I is line col p
 solution A=1:2:1 B=1:1:7 C=1:6:6 D=1:3:10 E=1:8:4 F=1:9:5 G=1:5:3 H=1:10:8 I=1:4:2 V=1:7:9
 ''',
@@ -1803,13 +1775,11 @@ clue H is areacorner
 clue I others m 0
 clue * count 1 on a
 extra A is not sees 6
-extra B is not sees u
 extra B is in D|G
 extra D is not sees a
 extra D is not sees z
 extra E is not sees 3
 extra E is line col a
-extra G is in D|E
 extra G is in D
 extra H is col 9
 extra I is not sees o
@@ -1873,10 +1843,8 @@ clue F is line col s
 clue G is beside k
 clue H others scarf 1
 clue I only beside y
-extra B is line row n
 extra B is row 2
 extra C is in A|E
-extra F is in A|D
 extra F is in D
 extra G is line col h
 extra H is in F
@@ -1945,7 +1913,6 @@ clue * more F C
 extra A is not sees l
 extra A is line row k
 extra C is not sees k
-extra D is line col k
 extra D is line col t
 extra F is sees k
 extra G is col 9
@@ -2158,7 +2125,6 @@ clue H is border
 clue I is beside q
 extra A is in A|F
 extra D is in B|F
-extra G is sees q
 extra G is row 4
 extra H is not sees a
 extra I is line col o
@@ -2311,7 +2277,6 @@ extra E is not sees h
 extra G is not sees l
 extra H is not sees a
 extra H is not sees e
-extra I is not sees b
 extra I is in A|F
 solution A=1:1:1 B=1:8:3 C=1:3:5 D=1:7:9 E=1:6:4 F=1:5:2 G=1:9:6 H=1:10:10 I=1:2:8 V=1:4:7
 ''',
@@ -2448,7 +2413,6 @@ clue I is not sees b
 clue * count 2 on c
 extra A is in A|C
 extra A is not sees r
-extra B is not sees c
 extra B is sees z
 extra C is row 1
 extra C is line col c
@@ -2526,7 +2490,6 @@ extra B is line row o
 extra B is sees o
 extra C is in D|F
 extra D is sees x
-extra E is in A|D
 extra E is sees h
 extra F is line col l
 extra F is not sees v
@@ -2602,9 +2565,7 @@ extra A is line col e
 extra B is line row d
 extra C is col 3
 extra C is sees l
-extra D is not sees c
 extra D is in A|E
-extra E is in B|F
 extra E is col 4
 extra F is border
 extra G is not sees e
@@ -2690,7 +2651,6 @@ clue * group scarf not border
 clue * count 0 on z
 extra A is not sees n
 extra A is line row c
-extra B is not sees d
 extra B is in D|E
 extra C is line row b
 extra D is line row d
@@ -2698,7 +2658,6 @@ extra D is line col b
 extra E is line row 9
 extra G only beside z
 extra I is in C|E
-extra J is not sees 9
 extra J is line col s
 solution A=1:6:6 B=1:1:5 C=1:7:3 D=1:10:10 E=1:9:11 F=1:3:2 G=1:11:4 H=1:8:9 I=1:2:8 J=1:5:1 V=1:4:7
 ''',
@@ -2774,7 +2733,6 @@ extra F is in B|D
 extra F is not sees z
 extra H is not sees j
 extra H is line col m
-extra I is not sees b
 extra I is not sees m
 extra J is sees 1
 solution A=1:1:5 B=1:8:9 C=1:7:3 D=1:6:11 E=1:5:8 F=1:2:4 G=1:10:1 H=1:3:7 I=1:4:6 J=1:9:10 V=1:11:2
@@ -2850,7 +2808,6 @@ extra B is in B|C
 extra C is in D|F
 extra C is not sees f
 extra D is in A|F
-extra E is not sees w
 extra E is beside m
 extra F is line col k
 extra G is in D
@@ -2922,18 +2879,14 @@ clue I alonewith B H
 clue J dist C 11
 clue J is row 6
 clue J is not in A
-extra A is sees q
 extra A is beside q
 extra B is line col c
-extra C is not sees d
 extra C is sees n
-extra D is col 1
 extra D is line row q
 extra E is in E|F
 extra F is in A|B
 extra F is not sees n
 extra G is not sees i
-extra H is in A|C
 extra H is in C
 extra I is not sees c
 extra I is not sees y
@@ -3001,7 +2954,6 @@ clue I is sees j
 clue J is line col n
 clue * count 1 on h
 extra A is row 6
-extra B is not sees u
 extra B is line row b
 extra C is not sees x
 extra C is in B|E
@@ -3012,9 +2964,7 @@ extra F is in B|D
 extra F is not sees d
 extra G is not sees y
 extra G is in E
-extra H is line col d
 extra H is line row o
-extra J is sees w
 extra J is beside w
 solution A=1:6:8 B=1:10:3 C=1:11:9 D=1:4:11 E=1:8:7 F=1:3:4 G=1:2:6 H=1:1:2 I=1:5:1 J=1:7:10 V=1:9:5
 ''',
@@ -3171,7 +3121,6 @@ extra C is not sees i
 extra D is line col n
 extra E is beside l
 extra F is not sees q
-extra G is not sees a
 extra G is in E
 extra H is not sees z
 extra H is not sees y
@@ -3239,7 +3188,6 @@ clue H is line col b
 clue I is line row l
 clue J only beside s
 extra A is in A|D
-extra B is in A
 extra B is on h
 extra C is line row c
 extra E is not sees h
@@ -3250,7 +3198,6 @@ extra G is not sees i
 extra H is not sees s
 extra I is in B|F
 extra I is not border
-extra J is line col s
 extra J is line row m
 solution A=1:3:4 B=1:1:7 C=1:5:9 D=1:11:6 E=1:2:10 F=1:4:3 G=1:8:1 H=1:9:11 I=1:6:5 J=1:7:8 V=1:10:2
 ''',
@@ -3550,7 +3497,6 @@ extra A is in A|E
 extra B is line row p
 extra C is line col x
 extra D is in B
-extra E is not sees p
 extra E is sees d
 extra F is in F
 extra G is not sees v
@@ -3628,7 +3574,6 @@ clue I dist A 10
 clue I others f 2
 clue J is line col o
 extra A is not sees r
-extra B is not sees n
 extra B is in B|C
 extra C is beside c
 extra D is sees n
@@ -3708,7 +3653,6 @@ clue H alonewith A
 clue I is not in F
 clue J is line row k
 clue * count 0 on h
-extra A is areacorner
 extra A is sees c
 extra B is line col c
 extra C is not sees c
@@ -3717,7 +3661,6 @@ extra D is line col w
 extra E is in B|E
 extra F is in D|E
 extra F is not sees y
-extra H is not sees x
 extra H is in C|D
 extra I is not sees 2
 extra I is in B|F
@@ -3792,7 +3735,6 @@ clue J offset H * -3
 clue J is row 9
 clue * count 1 on i
 clue * group hat not border
-extra A is sees c
 extra A is line row c
 extra C is sees e
 extra D is in A|D
@@ -3870,10 +3812,8 @@ clue * group m not border
 clue * count 0 on u
 extra A is not sees c
 extra A is line row u
-extra B is not sees u
 extra B is line row i
 extra C is in E
-extra D is sees a
 extra D is line col p
 extra E is line col a
 extra E is sees e
@@ -3950,9 +3890,7 @@ clue J only beside c
 extra A is line row q
 extra A is sees c
 extra B is beside h
-extra C is line row s
 extra C is row 6
-extra D is not sees z
 extra D is in A|E
 extra E is not sees n
 extra F is not sees k
@@ -4028,11 +3966,8 @@ clue I notwith J
 clue J is beside c
 clue * more C A
 clue * group m not border
-extra A is not sees j
 extra A is in A|D
-extra C is not sees i
 extra C is beside b
-extra D is line row g
 extra D is row 6
 extra E is not sees a
 extra F is beside x
@@ -4105,15 +4040,12 @@ extra B is not sees l
 extra C is line col l
 extra D is line row q
 extra D is not sees q
-extra E is in B|C
 extra E is in B|F
 extra F is line row l
 extra F is not sees z
 extra G is sees w
 extra G is line row z
-extra H is not border
 extra H is sees x
-extra I is not sees i
 extra I is in A|C
 extra J is not sees p
 solution A=1:7:2 B=1:4:7 C=1:8:5 D=1:3:4 E=1:6:9 F=1:11:3 G=1:10:11 H=1:9:8 I=1:5:1 J=1:2:10 V=1:1:6
@@ -4182,7 +4114,6 @@ clue I is not sees f
 clue J is in A|D
 clue J is line col l
 clue * more D C
-extra A is line row b
 extra A is line row s
 extra B is line row w
 extra C is line col b
@@ -4339,7 +4270,6 @@ clue H is col 6
 clue I dist G 2
 clue J offset F 3 *
 clue J is in C|D
-extra A is not sees u
 extra A is in C|F
 extra B is in B|C
 extra B is line row s
@@ -4350,7 +4280,6 @@ extra E is in E|G
 extra E is sees b
 extra F is in A|C
 extra H is line row f
-extra I is not sees 0
 extra I is in F
 extra J is in D
 solution A=1:1:1 B=1:4:3 C=1:7:11 D=1:5:5 E=1:8:2 F=1:3:7 G=1:11:9 H=1:2:6 I=1:10:10 J=1:6:8 V=1:9:4
@@ -4423,10 +4352,8 @@ extra D is in A|E
 extra D is in B|E
 extra E is in C|D
 extra F is line col c
-extra G is not sees b
 extra G is col 11
 extra H is not sees h
-extra I is in A|B
 extra I is line col h
 extra J is sees g
 extra J is areacorner
@@ -4494,7 +4421,6 @@ clue H is sees x
 clue I is line col c
 clue J is in D
 clue * more C F
-extra A is not sees x
 extra A is line col o
 extra C is sees p
 extra E is not sees g
@@ -4588,7 +4514,6 @@ extra A is in C|D
 extra B is not sees f
 extra B is not sees p
 extra D is not sees h
-extra E is not sees a
 extra E is in A|C
 extra H is beside w
 extra H is line row c
@@ -4663,17 +4588,14 @@ clue * group m not border
 clue * count 0 on 0
 extra B is sees x
 extra B is line col 1
-extra C is in C|F
 extra C is in A|F
 extra D is not sees j
 extra D is not sees l
 extra E is sees s
-extra F is not sees 2
 extra F is in B|C
 extra G is not sees y
 extra G is not sees k
 extra H is in B|D
-extra I is line row s
 extra I is line row 1
 extra J is line col s
 solution A=1:4:5 B=1:11:7 C=1:6:10 D=1:1:11 E=1:2:3 F=1:7:1 G=1:3:4 H=1:8:6 I=1:5:8 J=1:10:2 V=1:9:9
@@ -4736,21 +4658,17 @@ clue I is line col k
 clue J is beside l
 clue * count 0 on c
 extra A is in E|F
-extra B is not sees l
 extra B is sees i
 extra C is not sees k
 extra C is not border
-extra D is not sees g
 extra D is line row l
 extra E is line row p
 extra E is not sees u
 extra F is in C|F
 extra G is not sees i
 extra G is not sees p
-extra H is beside v
 extra H is line row e
 extra I is in D|E
-extra J is line col c
 extra J is col 2
 solution A=1:1:1 B=1:3:8 C=1:7:3 D=1:4:11 E=1:8:10 F=1:2:9 G=1:9:6 H=1:5:4 I=1:11:5 J=1:10:2 V=1:6:7
 ''',
@@ -4809,7 +4727,6 @@ clue H others hat 1
 clue H only on c
 clue I is in A|B
 clue J others scarf 2
-extra A is not sees d
 extra A is beside m
 extra B is not sees k
 extra B is not sees w
@@ -4817,14 +4734,11 @@ extra C is not sees t
 extra C is line row t
 extra D is not sees c
 extra D is in C|E
-extra F is not sees s
 extra F is row 6
-extra G is not sees y
 extra G is sees t
 extra H is in D|E
 extra I is line col w
 extra I is not border
-extra J is not sees m
 extra J is col 4
 solution A=1:4:9 B=1:7:11 C=1:2:5 D=1:1:6 E=1:8:8 F=1:6:2 G=1:11:1 H=1:3:3 I=1:10:7 J=1:9:4 V=1:5:10
 ''',
@@ -4893,13 +4807,10 @@ clue J only beside v
 clue * group m not border
 extra A is not sees h
 extra A is line row d
-extra B is not sees m
 extra B is sees d
 extra C is line col k
 extra C is not border
-extra E is not sees x
 extra E is in A|D
-extra F is not sees t
 extra F is in A|F
 extra G is not sees z
 extra H is row 4
@@ -4973,7 +4884,6 @@ clue I is areacorner
 clue J alonewith C
 clue J is line col q
 clue * more F C
-extra B is not sees i
 extra B is in F
 extra D is sees q
 extra E is line col s
@@ -5047,13 +4957,10 @@ clue J dist I 3
 extra A is line row y
 extra A is not sees y
 extra B is in A|B
-extra C is in B|C
 extra C is in B|E
 extra D is in F
 extra D is not sees f
-extra E is in C|E
 extra E is sees x
-extra F is in A|C
 extra F is line row l
 extra G is in B
 extra H is line col z
@@ -5144,7 +5051,6 @@ extra H is line row e
 extra H is in A|B
 extra J is line col l
 extra J is row 11
-extra K is not sees k
 extra K is line col i
 solution A=1:3:5 B=1:7:4 C=1:8:2 D=1:9:12 E=1:2:10 F=1:5:11 G=1:4:6 H=1:6:7 I=1:1:3 J=1:11:1 K=1:10:8 V=1:12:9
 ''',
@@ -5217,7 +5123,6 @@ clue J is not sees k
 clue K diag A
 clue K is line col y
 clue * group hat not border
-extra A is line col p
 extra A is col 7
 extra B is line row r
 extra D is in C|D
@@ -5225,7 +5130,6 @@ extra E is in C|F
 extra E is not sees g
 extra G is in A|C
 extra G is not sees f
-extra H is not sees c
 extra H is line row m
 extra J is row 12
 extra K is not sees e
@@ -5307,7 +5211,6 @@ clue K others m 0
 clue K is line col 1
 extra A is not sees b
 extra A is not sees f
-extra B is not sees w
 extra B is in C|D
 extra D is in A|E
 extra D is line row c
@@ -5317,7 +5220,6 @@ extra F is line row o
 extra G is sees 0
 extra H is line col f
 extra I is line col b
-extra J is not sees i
 extra J is in B
 extra K is not sees 4
 solution A=1:1:2 B=1:12:1 C=1:11:12 D=1:8:11 E=1:4:9 F=1:9:5 G=1:7:6 H=1:3:4 I=1:10:8 J=1:6:3 K=1:2:10 V=1:5:7
@@ -5388,7 +5290,6 @@ clue J is beside f
 clue J is line col v
 clue K is beside y
 clue * count 1 on n
-extra A is line col l
 extra A is line col n
 extra B is not sees p
 extra B is not sees t
@@ -5396,7 +5297,6 @@ extra C is areacorner
 extra D is in D|E
 extra F is not sees u
 extra F is not sees a
-extra G is sees p
 extra G is beside p
 extra H is not sees h
 extra H is not sees l
@@ -5471,7 +5371,6 @@ clue K others m 1
 clue K is row 8
 extra A is col 7
 extra A is in D|F
-extra B is line row a
 extra B only beside o
 extra C is in B
 extra C is line col d
@@ -5556,10 +5455,8 @@ clue J is on c
 clue K is col 12
 clue * count 0 on u
 extra A is in E
-extra B is line row z
 extra B is beside z
 extra C is in A|D
-extra E is in F|G
 extra E is line row 3
 extra F is not sees c
 extra G is row 11
@@ -5567,7 +5464,6 @@ extra H is line row 0
 extra I is in B|F
 extra I is not sees 4
 extra J is not sees 0
-extra K is not sees x
 extra K is in C|D
 solution A=1:8:9 B=1:9:6 C=1:1:11 D=1:2:1 E=1:12:5 F=1:6:4 G=1:11:7 H=1:3:10 I=1:7:3 J=1:10:2 K=1:4:12 V=1:5:8
 ''',
@@ -5643,9 +5539,7 @@ clue K is sees y
 clue * more D A
 extra A is sees n
 extra B is border
-extra D is beside i
 extra D is line col n
-extra F is not sees 1
 extra F only on i
 extra G only beside 2
 extra H is not sees 2
@@ -5884,16 +5778,12 @@ clue I is in A
 clue J is beside c
 clue K is areacorner
 extra B is line col z
-extra D is in A|C
 extra D is line col k
 extra E is line row c
-extra F is not sees h
 extra F is beside l
 extra G is not sees o
-extra H is not sees k
 extra H is not sees j
 extra I is line col o
-extra J is not sees b
 extra J is line col c
 extra K is in C|F
 extra K is not sees d
@@ -5982,9 +5872,7 @@ extra A is not sees i
 extra A is sees h
 extra B is not sees s
 extra B is in C|E
-extra C is not sees o
 extra C is in B|C
-extra D is not sees t
 extra D is in E|F
 extra F is not sees v
 extra F is line row c
@@ -6136,10 +6024,8 @@ clue J only beside y
 clue K only beside p
 clue * group hat not border
 extra A is not sees a
-extra B is not sees k
 extra B is line row h
 extra C is not sees p
-extra D is line col r
 extra D is sees r
 extra E is line col i
 extra F is corner
@@ -6229,12 +6115,10 @@ extra F is beside p
 extra F is line row 0
 extra G is not sees r
 extra G is in B|C
-extra H is in A|F
 extra H is in A
 extra I is not sees k
 extra I is in C
 extra J is line col r
-extra K is in D|F
 extra K is in A|D
 solution A=1:7:1 B=1:6:7 C=1:4:10 D=1:3:3 E=1:8:12 F=1:12:5 G=1:5:8 H=1:9:6 I=1:10:4 J=1:2:11 K=1:1:2 V=1:11:9
 ''',
@@ -6303,19 +6187,14 @@ clue J is line col h
 clue J is in A|E
 clue K offset E 1 *
 clue K is line col p
-extra A is not sees 4
 extra A is in A|C
-extra B is not sees c
 extra B is line row p
-extra C is in C|E
 extra C is sees c
 extra D is beside 0
 extra E is not border
 extra E is in B|C
-extra F is not sees q
 extra F is line col q
 extra G is line col 2
-extra H is not sees 0
 extra H is in A|G
 extra I is in B|D
 extra I is not sees b
@@ -6392,7 +6271,6 @@ extra C is not sees n
 extra C is not sees u
 extra D is not border
 extra D is in C
-extra E is sees q
 extra E is line row b
 extra F is in A|E
 extra G is line row y
@@ -6477,13 +6355,10 @@ extra D is in B|D
 extra D is in D|F
 extra E is not sees p
 extra E is not sees v
-extra F is col 8
 extra F is not sees l
-extra G is in A|F
 extra G is sees o
 extra H is line col d
 extra I is in F
-extra J is in E
 extra J is sees l
 extra K is line row a
 extra K is not sees d
@@ -6566,11 +6441,9 @@ clue K only beside 8
 clue * group f not border
 clue * count 0 on b
 extra A is in B|F
-extra B is in A|E
 extra B is beside s
 extra C is not sees d
 extra C is not border
-extra D is not sees p
 extra D is areacorner
 extra E is not sees s
 extra F is not sees r
@@ -6653,13 +6526,11 @@ clue K is beside i
 clue K with C
 extra A is line col h
 extra B is not sees g
-extra C is not sees y
 extra C is line row i
 extra D is beside x
 extra E is not sees x
 extra E is not sees i
 extra H is row 1
-extra I is not sees u
 extra I is in E
 extra J is not sees m
 extra K is line col c
@@ -6732,7 +6603,6 @@ clue K is col 5
 clue K is beside g
 extra A is not sees c
 extra A is not sees a
-extra B is not sees g
 extra B is beside i
 extra C is in A|C
 extra C is not sees i
@@ -6902,13 +6772,11 @@ clue I is line row n
 clue J is line col r
 clue J is sees r
 clue K is sees x
-extra A is not sees n
 extra A is sees g
 extra B is not sees g
 extra B is in D|F
 extra D is in D
 extra D is not sees a
-extra E is not sees x
 extra E is in C|D
 extra G is not sees r
 extra H is not sees f
@@ -6989,7 +6857,6 @@ extra A is in E
 extra B is col 6
 extra C is line col b
 extra C is not sees o
-extra D is not sees m
 extra D is line row q
 extra E is in C|D
 extra F is beside f
@@ -7169,7 +7036,6 @@ extra H is line col d
 extra H is line col f
 extra I is not sees d
 extra I is in C|E
-extra J is in F
 extra J is sees l
 extra K is in A|D
 solution A=1:12:9 B=1:10:7 C=1:5:2 D=1:8:3 E=1:2:1 F=1:7:10 G=1:6:11 H=1:3:8 I=1:1:6 J=1:9:12 K=1:11:5 V=1:4:4
@@ -7249,12 +7115,10 @@ extra B is not sees y
 extra B is not sees i
 extra D is row 5
 extra D is in B|D
-extra E is sees d
 extra E is beside d
 extra G is not sees u
 extra H is not sees g
 extra H is not sees 0
-extra I is not sees z
 extra I is line row d
 extra K is line row i
 solution A=1:2:4 B=1:6:3 C=1:10:7 D=1:5:8 E=1:8:10 F=1:3:12 G=1:11:5 H=1:12:9 I=1:9:6 J=1:1:2 K=1:7:1 V=1:4:11
@@ -7332,9 +7196,7 @@ clue K others f 3
 clue K dist B 9
 clue * group hat not border
 extra A is not sees 3
-extra B is in C|F
 extra B is line row b
-extra E is line col c
 extra E is beside s
 extra F is not sees t
 extra F is in B|D
@@ -7420,7 +7282,6 @@ extra F is in A|B
 extra F is sees m
 extra H is not sees z
 extra H is not sees c
-extra I is not sees n
 extra I is on c
 extra J is line row x
 extra K is line row z
@@ -7507,7 +7368,6 @@ extra D is not sees v
 extra E is beside h
 extra F is not sees u
 extra G is col 3
-extra H is not border
 extra H is beside d
 extra I is not sees e
 extra I is not sees w
@@ -7595,15 +7455,12 @@ clue K is in A|E
 clue K is line col t
 clue * more F B
 clue * count 0 on a
-extra A is beside i
 extra A is line row i
-extra B is not sees 6
 extra B is in B|F
 extra C is sees s
 extra E is not sees 1
 extra E is in F|G
 extra F is not sees c
-extra H is in D|F
 extra H is front door
 extra I is line row a
 extra I is in E|G
@@ -7681,14 +7538,12 @@ extra A is line row o
 extra B is in A|B
 extra C is line col x
 extra F is in E|F
-extra G is not sees z
 extra G is in A|C
 extra H is in B|F
 extra I is not sees x
 extra I is not sees u
 extra J is beside o
 extra J is line col m
-extra K is not sees l
 extra K is in B|D
 solution A=1:7:8 B=1:6:10 C=1:10:9 D=1:2:1 E=1:11:2 F=1:3:3 G=1:4:6 H=1:12:12 I=1:9:7 J=1:8:4 K=1:5:11 V=1:1:5
 ''',
@@ -7764,7 +7619,6 @@ extra D is line row k
 extra D is beside u
 extra E is not sees d
 extra F is not sees v
-extra G is not sees q
 extra G is sees d
 extra H is not sees e
 extra H is not sees c

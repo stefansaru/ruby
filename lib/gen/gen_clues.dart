@@ -154,17 +154,108 @@ Set<int> squaresAllowed(CaseDef c, Clue clue, int p) {
 String? extraFault(CaseDef c, Clue extra, List<Clue> said) {
   final p = extra.subject;
   if (p == null) return 'is about nobody in particular';
-  var own = <int>{
-    for (var x = 0; x < c.cells.length; x++)
-      if (c.canOccupy(x)) x,
-  };
-  for (final clue in said) {
-    if (clue.subject == p) own = own.intersection(squaresAllowed(c, clue, p));
-  }
+  final own = _ownSquares(c, p, said, rules: false);
   final left = own.intersection(squaresAllowed(c, extra, p));
   if (left.length == own.length) return "adds nothing to the speaker's own";
   if (left.length < 2) return 'gives the square away';
   return null;
+}
+
+/// The squares [p]'s statements among [said] leave them, of those a
+/// piece can take; with [rules], also only those no rule of the case keeps
+/// [p] out of (GEN-071; owner, 2026-12-09, R14 b: an extra the case's own
+/// rule already settles adds nothing, as Blitzen's "in the Mail Room or
+/// the Cargo" beside "Reindeer stay only in the Cargo"). The draw of the
+/// extras ([extraFault]) judges without the rules, as it did before that
+/// ruling, so that the extras are drawn as before and only the useless
+/// ones are let go ([dropUselessExtras]).
+Set<int> _ownSquares(
+  CaseDef c,
+  int p,
+  Iterable<Clue> said, {
+  bool rules = true,
+}) {
+  var own = <int>{
+    for (var x = 0; x < c.cells.length; x++)
+      if (c.canOccupy(x) && !(rules && c.barredFrom(p, x))) x,
+  };
+  for (final clue in said) {
+    if (clue.subject == p) own = own.intersection(squaresAllowed(c, clue, p));
+  }
+  return own;
+}
+
+/// Why extra [extra] adds nothing once its speaker's [others] are told
+/// (their statements on the card and every other extra of theirs, the
+/// later ones too), or null when it still narrows (GEN-062 as amended;
+/// owner, 2026-12-09, R14 b: "He was in the Square or the Shop." beside a
+/// later "He was in the Shop." is dropped). Main statements are never
+/// judged by this.
+String? extraUseless(CaseDef c, Clue extra, Iterable<Clue> others) {
+  final p = extra.subject;
+  if (p == null) return 'is about nobody in particular';
+  final own = _ownSquares(c, p, others);
+  if (own.intersection(squaresAllowed(c, extra, p)).length == own.length) {
+    return "adds nothing beside the speaker's other statements and the "
+        "case's rules";
+  }
+  return null;
+}
+
+/// [extras] of [c] without those that add nothing (owner, 2026-12-09,
+/// R14 b: "the generator drops extras that add nothing (made useless by a
+/// later extra, or settled by the case's own rule); main statements
+/// stay"): the first that adds nothing beside its speaker's statements on
+/// the card, their other extras and the case's rules goes, and so on until
+/// none does. No random call: the other extras stay as drawn.
+List<Clue> dropUselessExtras(CaseDef c, List<Clue> extras) {
+  final out = List<Clue>.of(extras);
+  for (var i = 0; i < out.length;) {
+    final others = <Clue>[
+      ...c.clues,
+      for (var j = 0; j < out.length; j++)
+        if (j != i) out[j],
+    ];
+    if (extraUseless(c, out[i], others) != null) {
+      out.removeAt(i);
+      i = 0;
+    } else {
+      i++;
+    }
+  }
+  return out;
+}
+
+/// Why the liar case [c] gives its lie away at a glance, or null when it
+/// does not (GEN-084; owner, 2026-12-09, R02): its false statement must
+/// have a placement with the case's rules and the statements about
+/// everyone (always true) alone. Christmas expert-060 had Comet, a
+/// reindeer, say "He was in the Bakery" beside the rule "Reindeer don't go
+/// in the Bakery"; Cats expert-078 had "She was on a barrel" beside "No
+/// one was on a barrel".
+String? lieGivenAway(CaseDef c) {
+  final answer = c.solution;
+  if (!c.liar || answer == null) return null;
+  final lies = <Clue>[
+    for (final x in c.clues)
+      if (x.subject != null && !x.holds(c, answer)) x,
+  ];
+  if (lies.length != 1) return null;
+  final general = <Clue>[
+    for (final x in c.clues)
+      if (x.subject == null) x,
+  ];
+  final open = solveExact(
+    c.copyWith(
+      clues: <Clue>[lies.single, ...general],
+      liar: false,
+      extras: const <Clue>[],
+    ),
+    limit: 1,
+  );
+  if (open.isNotEmpty) return null;
+  return 'the false statement "${clueNotation(c, lies.single)}" breaks the '
+      "case's own rule or a statement about everyone";
 }
 
 class Candidate {

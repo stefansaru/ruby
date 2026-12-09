@@ -270,6 +270,26 @@ mixin PlHints on WordingBase, PlNames, PlStatements, PlStory {
       'Czyli to pole nie jest jednym z tych, które zostały dla '
       '${piece(c, person, mode, kase: Case.gen)}.';
 
+  /// R11 a (owner, 2026-12-09); agent draft.
+  @override
+  String hintBreaksNone(CaseDef c, int person, Mode mode) =>
+      'To pole nie przeczy żadnej wypowiedzi '
+      '${piece(c, person, mode, kase: Case.gen)}, ale i tak odpada. Oto '
+      'dlaczego:';
+
+  /// "Tylko **Frosty** może jeszcze być na **pniu**." (R12 a, owner,
+  /// 2026-12-09; agent draft.)
+  @override
+  String hintOnlyCanBeOn(CaseDef c, List<int> people, int kind, Mode mode) {
+    final who = joined(<String>[
+      for (final q in people) piece(c, q, mode),
+    ], 'i');
+    final was = phrase(c, OnKind(kind), G.m, mode: mode);
+    final on = was.substring(was.indexOf(' ') + 1);
+    return 'Tylko $who ${people.length == 1 ? 'może' : 'mogą'} jeszcze być '
+        '$on.';
+  }
+
   /// "**Kolumna 6, rząd 2**: to pole jest obok ..., więc **Anna** nie może
   /// tam być." (GEN-068, 2026-12-04; agent draft.)
   @override

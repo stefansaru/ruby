@@ -240,6 +240,25 @@ mixin EsHints on WordingBase, EsNames, EsCommon, EsStatements, EsStory {
       'Así que esta casilla no es una de las que quedan para '
       '${piece(c, person, mode)}.';
 
+  /// R11 a (owner, 2026-12-09); agent draft.
+  @override
+  String hintBreaksNone(CaseDef c, int person, Mode mode) =>
+      'Esta casilla no contradice ninguna declaración '
+      '${piece(c, person, mode, de: true)}. Aun así, hay que descartarla:';
+
+  /// "Ya solo **Frosty** puede estar sobre un **tronco**." (R12 a,
+  /// owner, 2026-12-09; agent draft.)
+  @override
+  String hintOnlyCanBeOn(CaseDef c, List<int> people, int kind, Mode mode) {
+    final who = joined(<String>[
+      for (final q in people) piece(c, q, mode),
+    ], 'y');
+    final was = phrase(c, OnKind(kind), mode: mode);
+    final on = was.substring(was.indexOf(' ') + 1);
+    return 'Ya solo $who ${people.length == 1 ? 'puede' : 'pueden'} estar '
+        '$on.';
+  }
+
   /// "La casilla **columna 6, fila 2** está junto a ..., así que **Anna**
   /// no puede estar ahí." (GEN-068, 2026-12-04; agent draft.)
   @override

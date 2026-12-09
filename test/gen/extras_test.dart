@@ -43,6 +43,53 @@ void main() {
     expect(extraFault(c, col, <Clue>[Is(1, InRow(at.row))]), isNull);
   });
 
+  test('GEN-062 an extra a later extra makes useless is let go, the later '
+      'one kept, the cards never judged (owner, 2026-12-09, R14 b)', () {
+    // "In the Kitchen or the Hall", then "in the Kitchen": the first adds
+    // nothing once the second is told.
+    final area = at.area;
+    final other = (area + 1) % c.areas.length;
+    final wide = Is(0, InArea(<int>{area, other}));
+    final narrow = Is(0, InArea(<int>{area}));
+    // Judged beside the other extra alone (a case with no cards).
+    final bare = c.copyWith(clues: const <Clue>[]);
+    expect(
+      extraUseless(bare, wide, <Clue>[narrow]),
+      contains('adds nothing'),
+    );
+    expect(extraUseless(bare, narrow, <Clue>[wide]), isNull);
+    expect(dropUselessExtras(bare, <Clue>[wide, narrow]), <Clue>[narrow]);
+  });
+
+  test("GEN-062 an extra the case's own rule already settles is let go "
+      '(owner, 2026-12-09, R14 b)', () {
+    // A Christmas case with a rule: an extra that allows only the rule's
+    // open areas and some it closes adds nothing for whom the rule keeps
+    // out.
+    var seen = 0;
+    for (final text in christmasPackCases) {
+      final x = parseCase(text);
+      for (final b in x.barred) {
+        if (b.areas.isEmpty) continue;
+        final p = b.people.first;
+        final open = <int>{
+          for (var a = 0; a < x.areas.length; a++)
+            if (!b.areas.contains(a)) a,
+        };
+        final said = Is(p, InArea(<int>{...open, b.areas.first}));
+        expect(
+          extraUseless(x, said, const <Clue>[]),
+          contains('adds nothing'),
+          reason: x.id,
+        );
+        expect(dropUselessExtras(x, <Clue>[said]), isEmpty, reason: x.id);
+        seen++;
+      }
+      if (seen > 20) break;
+    }
+    expect(seen, greaterThan(0));
+  });
+
   test('GEN-062 squaresAllowed is every square a person can stand on where '
       'the statement lets the speaker stand', () {
     final all = squaresAllowed(c, const Alone(0), 0);
@@ -104,6 +151,17 @@ void main() {
         extras++;
         expect(
           extraFault(s, s.extras[i], <Clue>[...s.clues, ...s.extras.take(i)]),
+          isNull,
+          reason: s.id,
+        );
+        // Nor made useless by a later one, nor settled by the case's rule
+        // (R14 b, 2026-12-09).
+        expect(
+          extraUseless(s, s.extras[i], <Clue>[
+            ...s.clues,
+            for (var j = 0; j < s.extras.length; j++)
+              if (j != i) s.extras[j],
+          ]),
           isNull,
           reason: s.id,
         );

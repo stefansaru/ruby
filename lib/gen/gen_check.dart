@@ -127,7 +127,17 @@ String? checkShipped(String text, Tier tier) {
     final x = c.extras[i];
     final fault = extraFault(c, x, <Clue>[...c.clues, ...c.extras.take(i)]);
     if (fault != null) return 'the extra "${clueNotation(c, x)}" $fault';
+    // Nor is it made useless by a later extra (owner, 2026-12-09, R14 b).
+    final useless = extraUseless(c, x, <Clue>[
+      ...c.clues,
+      for (var j = 0; j < c.extras.length; j++)
+        if (j != i) c.extras[j],
+    ]);
+    if (useless != null) return 'the extra "${clueNotation(c, x)}" $useless';
   }
+  // A liar case does not give its lie away at a glance (GEN-084).
+  final given = lieGivenAway(c);
+  if (given != null) return given;
   for (final clue in <Clue>[...c.clues, ...c.extras]) {
     if (!said.add(clueNotation(c, clue))) return 'a statement is repeated';
     // Nobody on a hay bale is said to be beside one (GEN-049).

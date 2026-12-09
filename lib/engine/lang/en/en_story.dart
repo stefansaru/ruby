@@ -213,6 +213,22 @@ mixin EnHints on WordingBase, EnCommon, EnStatements, EnStory {
       'So this square is not one of those left for '
       '${piece(c, person, mode)}.';
 
+  /// Owner, 2026-12-09, R11 a.
+  @override
+  String hintBreaksNone(CaseDef c, int person, Mode mode) =>
+      "This square breaks none of ${piece(c, person, mode)}'s statements; "
+      'here is why it is still wrong:';
+
+  /// "Only **Frosty** can still be on a **log**." (owner, 2026-12-09, R12 a.)
+  @override
+  String hintOnlyCanBeOn(CaseDef c, List<int> people, int kind, Mode mode) {
+    final who = joined(<String>[
+      for (final q in people) piece(c, q, mode),
+    ], 'and');
+    return 'Only $who can still be '
+        '${term('on', objectPrep(c, kind, mode))} ${aObject(c, kind)}.';
+  }
+
   /// "**Column 6, row 2** is beside a **seat with a table**, so **Anna**
   /// cannot be there." (GEN-068; approved by the owner 2026-12-04.)
   @override

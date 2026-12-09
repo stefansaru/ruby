@@ -950,6 +950,23 @@ List<Saying> catalogue() {
         (Wording w) => w.hintNotAmong(d, person, mode),
         on: (Wording w, CaseDef r) => w.hintNotAmong(r, person, mode),
       );
+      // R11 a (2026-12-09): before the steps of a bare "Wrong square.".
+      hint(
+        'a wrong placement, $who: none of their statements is broken',
+        (Wording w) => w.hintBreaksNone(d, person, mode),
+        on: (Wording w, CaseDef r) => w.hintBreaksNone(r, person, mode),
+      );
+      // R12 a (2026-12-09): the premise of a counting step.
+      for (final kind in <int>[0, 1]) {
+        hint(
+          'a counting step: only they can still be on kind $kind, $who',
+          (Wording w) => w.hintOnlyCanBeOn(d, <int>[person], kind, mode),
+        );
+      }
+      hint(
+        'a counting step: only two can still be on kind 0, $who first',
+        (Wording w) => w.hintOnlyCanBeOn(d, <int>[person, 1 - person], 0, mode),
+      );
       hint(
         'a wrong placement, $who: take them off',
         (Wording w) => w.hintTakeOff(d, person, mode),

@@ -59,6 +59,7 @@ class WalkStep {
     this.areas = const <int>{},
     this.spot,
     this.technique,
+    this.premise,
   }) : marked = text;
 
   /// This step with [spot] ringed.
@@ -76,6 +77,7 @@ class WalkStep {
     areas: areas,
     spot: spot,
     technique: technique,
+    premise: premise,
   );
 
   /// This step saying [text] instead (GEN-068: the squares it takes named).
@@ -93,6 +95,7 @@ class WalkStep {
     areas: areas,
     spot: spot,
     technique: technique,
+    premise: premise,
   );
 
   /// The sentence, with `**bold**` marks and its links to the glossary
@@ -148,6 +151,12 @@ class WalkStep {
   /// The technique of the solver's step this step tells; null for one
   /// that is not a step of the solver.
   final Technique? technique;
+
+  /// What a counting step rests on, said after its statement: "Only
+  /// **Frosty** can still be on a **log**." (owner, 2026-12-09, R12 a);
+  /// null when there is nothing to say. Part of [marked] once the walk is
+  /// told.
+  final String? premise;
 }
 
 /// A whole hint: whose marks are on the grid and the steps, in order.
@@ -203,15 +212,28 @@ HintWalk hintWalk(
   // The people the reasoning may build on: those placed right.
   final fixed = placedRight(c, pos);
   if (!hint.wrong) {
-    return _Walk(
-      c,
-      fixed,
-      hint.person,
-      mode,
-      hint.lie,
-    ).tell(hint.steps, cell: hint.cell);
+    final lie = hint.lie;
+    var steps = hint.steps;
+    if (lie != null) {
+      // The false statement held back: told at the last step (R10 b).
+      final last = solveLieLast(c, lie, fixed: fixed);
+      if (last != null && last.pos[hint.person] == hint.cell) {
+        steps = _upTo(last.steps, hint.person);
+      }
+    }
+    return _Walk(c, fixed, hint.person, mode, lie).tell(steps, cell: hint.cell);
   }
   return _wrong(c, fixed, hint, mode);
+}
+
+/// [steps] up to the one that places [person].
+List<LogicStep> _upTo(List<LogicStep> steps, int person) {
+  for (var i = 0; i < steps.length; i++) {
+    if (steps[i].technique == Technique.single && steps[i].person == person) {
+      return steps.sublist(0, i);
+    }
+  }
+  return steps;
 }
 
 HintWalk _wrong(CaseDef c, Map<int, int> fixed, Hint hint, Mode mode) {
@@ -273,7 +295,12 @@ HintWalk _wrong(CaseDef c, Map<int, int> fixed, Hint hint, Mode mode) {
   // (c) The square fits what they said. Take them off in thought and walk
   // from the board that is left, until a step rules this square out.
   final solving = solveLogic(c, fixed: fixed);
-  final steps = solving.steps;
+  var steps = solving.steps;
+  final lie = solving.lie;
+  if (lie != null) {
+    // The false statement held back: told last (R10 b).
+    steps = solveLieLast(c, lie, fixed: fixed)?.steps ?? steps;
+  }
   var until = steps.length;
   for (var i = 0; i < steps.length; i++) {
     if (steps[i].removed.contains((p, at))) {
@@ -295,6 +322,16 @@ HintWalk _wrong(CaseDef c, Map<int, int> fixed, Hint hint, Mode mode) {
     return told(WrongReason.walk, const <WalkStep>[]);
   }
   return told(WrongReason.walk, <WalkStep>[
+    // The card said only "Wrong square.": the hint says first that none of
+    // the person's own statements is broken (owner, 2026-12-09, R11 a).
+    // The find makes no statements: nothing to say of it.
+    if (p != c.silent)
+      WalkStep(
+        text: words.hintBreaksNone(c, p, mode),
+        cause: WalkCause.words,
+        before: walk.start,
+        spot: at,
+      ),
     for (final s in walk.steps) s.withSpot(at),
     WalkStep(
       text: words.hintNotAmong(c, p, mode),
@@ -371,6 +408,7 @@ class _Walk {
     Set<int> squares = const <int>{},
     Set<int> areas = const <int>{},
     Technique? technique,
+    String? premise,
     bool always = false,
   }) {
     final removed = gone.intersection(marks);
@@ -389,6 +427,7 @@ class _Walk {
         squares: squares,
         areas: areas,
         technique: technique,
+        premise: premise,
       ),
     );
     for (final x in removed) {
@@ -410,23 +449,15 @@ class _Walk {
     final start = Set<int>.of(marks);
     bool done() => stopAt != null && !marks.contains(stopAt);
 
-    // In a liar case everything rests on which statement is false.
-    if (lie != null) {
-      _add(
-        '${markedStep(c, LogicStep(Technique.liarSplit), mode: mode)} '
-        '${markedStep(
-          c,
-          LogicStep(Technique.clue, clue: lie),
-          mode: mode,
-          lie: lie,
-        )}',
-        WalkCause.words,
-        const <int>{},
-        clue: lie,
-        areas: _clueAreas(c.clues[lie!]),
-        always: true,
-      );
-    }
+    // In a liar case the false statement is named last (owner,
+    // 2026-12-09, R10 b; at the first step until then): the walk first
+    // tells what needs no lie ([solveLieLast] holds it back), then says
+    // which statement must be false, with the first step that rests on it,
+    // or, when none does, as the last step of the walk.
+    final liarSays = lie == null
+        ? ''
+        : markedStep(c, LogicStep(Technique.liarSplit), mode: mode);
+    var named = false;
 
     // The solver's steps a told statement of the person's own already
     // shows: it takes away the squares of everybody else it rules out in
@@ -448,6 +479,8 @@ class _Walk {
       for (final a in Atoms(c, clues, rules: false).unary) {
         if (!trusted) break;
         if (a.person != p || c.clues[a.clue].subject != p) continue;
+        // Their false statement waits for the solver's steps (R10 b).
+        if (a.clue == lie) continue;
         // What the same statement rules out for the others, as the
         // solver took it away.
         final same = <int>[
@@ -571,6 +604,50 @@ class _Walk {
       merged.add(u);
     }
 
+    // And the other way (owner, 2026-12-09, R13 a: consecutive uses of one
+    // statement are one step): a statement used again later is told with
+    // its earlier use when what the later use takes away rests on nothing
+    // told in between. Only into a use whose reason covers it (a count
+    // covers a pair, a pair a plain statement), so the step stays honest
+    // (GEN-052). christmas-expert-039 told Mrs Claus's statement three
+    // times in one hint.
+    int rank(int u) => switch (steps[units[u].$1].technique) {
+      Technique.clue => 0,
+      Technique.pair => 1,
+      _ => 2,
+    };
+    final pulled = <int, List<int>>{};
+    for (var b = 0; b < toTell.length; b++) {
+      final ub = toTell[b];
+      final key = sentence(ub);
+      if (key == null || merged.contains(ub)) continue;
+      var a = b - 1;
+      while (a >= 0 &&
+          (merged.contains(toTell[a]) || sentence(toTell[a]) != key)) {
+        a--;
+      }
+      if (a < 0) continue;
+      final ua = toTell[a];
+      if (rank(ub) > rank(ua)) continue;
+      final between = <int>{
+        for (var w = a + 1; w < b; w++)
+          if (!merged.contains(toTell[w])) ...<int>[
+            ...?carry[toTell[w]],
+            ...pairsOf(toTell[w]),
+            ...?pulled[toTell[w]],
+          ],
+      };
+      final mine = <int>[...?carry[ub], ...pairsOf(ub), ...?pulled[ub]];
+      final rests = mine.any(
+        (int k) =>
+            needed.contains(k) &&
+            (sup.of(k) ?? const <int>{}).any(between.contains),
+      );
+      if (rests) continue;
+      (pulled[ua] ??= <int>[]).addAll(mine);
+      merged.add(ub);
+    }
+
     for (final u in toTell) {
       if (done()) break;
       if (merged.contains(u)) continue;
@@ -585,7 +662,7 @@ class _Walk {
       // out that follows from what has been shown.
       final shown = <int>[];
       final rests = <int>{};
-      for (final k in <int>[...?carry[u], ...pairsOf(u)]) {
+      for (final k in <int>[...?carry[u], ...pairsOf(u), ...?pulled[u]]) {
         if (known(k)) continue;
         final on = sup.of(k) ?? const <int>{};
         if (!needed.contains(k) && !on.every(known)) continue;
@@ -653,8 +730,15 @@ class _Walk {
       // "That area": the one area left for the person the count is about
       // (the silent piece, or someone who was alone), as shown.
       final mine = person == null ? null : seen[person];
+      var said = markedStep(c, told_, mode: mode, lie: lie);
+      if (lie != null && index == lie && !named) {
+        // The first step that rests on the false statement says which it
+        // is (R10 b).
+        said = '$liarSays $said';
+        named = true;
+      }
       _add(
-        markedStep(c, told_, mode: mode, lie: lie),
+        said,
         WalkCause.solver,
         <int>{
           for (final (q, x) in pairs)
@@ -727,6 +811,7 @@ class _Walk {
           _ => othersGone,
         },
         technique: s.technique,
+        premise: _premise(told_, pairs),
         always: true,
       );
       for (final (q, x) in pairs) {
@@ -753,13 +838,30 @@ class _Walk {
           always: true,
         );
       }
+      // No step rested on the false statement: the walk still ends by
+      // saying which it is (R10 b).
+      if (false_ != null && !named) {
+        _add(
+          '$liarSays ${markedStep(
+            c,
+            LogicStep(Technique.clue, clue: false_),
+            mode: mode,
+            lie: false_,
+          )}',
+          WalkCause.words,
+          const <int>{},
+          clue: false_,
+          areas: _clueAreas(c.clues[false_]),
+          always: true,
+        );
+      }
     }
     return HintWalk(
       person: p,
       cell: cell ?? stopAt!,
       wrong: false,
       start: start,
-      steps: <WalkStep>[for (final s in _oncePerSentence(out)) _explain(s)],
+      steps: <WalkStep>[for (final s in oncePerSentence(out)) _explain(s)],
       closing: cell == null ? '' : words.hintOneLeft(c, p, mode),
     );
   }
@@ -771,6 +873,16 @@ class _Walk {
   /// supposed to be there based only from the hints"). Added after the
   /// steps are told, so that two steps of one statement are still one.
   WalkStep _explain(WalkStep s) {
+    // A counting step's premise comes first, then the squares (R12 a).
+    final premise = s.premise;
+    final withPremise = premise == null
+        ? s
+        : s.withText('${s.marked} $premise');
+    final told = _explainSquares(withPremise);
+    return told;
+  }
+
+  WalkStep _explainSquares(WalkStep s) {
     final i = s.clue;
     if (i == null || i < 0 || i == lie) return s;
     if (s.cause != WalkCause.solver && s.cause != WalkCause.ownStatement) {
@@ -808,6 +920,33 @@ class _Walk {
     return s.withText('${s.marked} ${extra.join(' ')}');
   }
 
+  /// What counting step [s], which takes [pairs] away, rests on, when it
+  /// is that only [p] and as many others as the count needs can still be
+  /// on the kind it counts: "Only **Frosty** can still be on a **log**."
+  /// (owner, 2026-12-09, R12 a, GEN-068: "Counting the stocking, exactly
+  /// 1 was on a log." went straight to "Column 2, row 8 has no log, so
+  /// Frosty cannot be there."). Read from what the walk has shown so far;
+  /// null for any other step.
+  String? _premise(LogicStep s, List<(int, int)> pairs) {
+    final i = s.clue;
+    if (s.technique != Technique.counting || i == null || i < 0) return null;
+    final clue = c.clues[i];
+    if (clue is! Count) return null;
+    final test = clue.test;
+    if (test is! OnKind) return null;
+    final mine = <int>[
+      for (final (q, x) in pairs)
+        if (q == p) x,
+    ];
+    if (mine.isEmpty || mine.any((int x) => test.test(c, x))) return null;
+    final can = <int>[
+      for (var q = 0; q < c.people.length; q++)
+        if ((q == p ? marks : seen[q]).any((int x) => test.test(c, x))) q,
+    ];
+    if (can.length != clue.count || !can.contains(p)) return null;
+    return words.hintOnlyCanBeOn(c, can, test.kind, mode);
+  }
+
   /// The squares of people other than [p], and not placed, that [run]
   /// takes away.
   Map<int, Set<int>> _gone(List<LogicStep> run) {
@@ -825,8 +964,10 @@ class _Walk {
 /// [steps] with any two in a row that say the same sentence made one: a
 /// sentence is never shown twice in a row (owner, 2026-12-01, problems 24
 /// and 25). The later one's view of the others wins; what each takes
-/// away is put together.
-List<WalkStep> _oncePerSentence(List<WalkStep> steps) {
+/// away is put together. Public for its test: since consecutive uses of a
+/// statement are merged before (R13 a, 2026-12-09) the walks of the packs
+/// rarely reach it.
+List<WalkStep> oncePerSentence(List<WalkStep> steps) {
   final out = <WalkStep>[];
   for (final s in steps) {
     // Two group steps stay two: each rests on its own group (GEN-052).
@@ -862,6 +1003,7 @@ List<WalkStep> _oncePerSentence(List<WalkStep> steps) {
         areas: <int>{...a.areas, ...s.areas},
         spot: a.spot ?? s.spot,
         technique: a.technique,
+        premise: a.premise ?? s.premise,
       ),
     );
   }

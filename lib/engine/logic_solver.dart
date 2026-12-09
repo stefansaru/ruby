@@ -232,6 +232,71 @@ LogicResult solveLogic(
   );
 }
 
+/// The liar case [c], whose false statement is [lie], solved again for a
+/// hint with the false statement held back (owner, 2026-12-09, R10 b: the
+/// liar is named at the last step): first every step the other statements
+/// and the rules give, then, from where those stop, the steps that rest on
+/// [lie] being false. Null when that does not solve it (then the hint keeps
+/// [solveLogic]'s order).
+LogicResult? solveLieLast(
+  CaseDef c,
+  int lie, {
+  Map<int, int> fixed = const <int, int>{},
+}) {
+  final clues = List<Clue>.of(c.clues);
+  clues[lie] = negate(clues[lie]);
+  final s = _Solver(c, clues, Technique.whatIf, fixed);
+  final a = s.atoms;
+  final unary = <UnaryAtom>[
+    for (final x in a.unary)
+      if (x.clue == lie) x,
+  ];
+  final binary = <BinaryAtom>[
+    for (final x in a.binary)
+      if (x.clue == lie) x,
+  ];
+  final counts = <CountAtom>[
+    for (final x in a.counts)
+      if (x.clue == lie) x,
+  ];
+  final others = <OthersAtom>[
+    for (final x in a.others)
+      if (x.clue == lie) x,
+  ];
+  final generic = <GenericAtom>[
+    for (final x in a.generic)
+      if (x.clue == lie) x,
+  ];
+  a.unary.removeWhere((UnaryAtom x) => x.clue == lie);
+  a.binary.removeWhere((BinaryAtom x) => x.clue == lie);
+  a.counts.removeWhere((CountAtom x) => x.clue == lie);
+  a.others.removeWhere((OthersAtom x) => x.clue == lie);
+  a.generic.removeWhere((GenericAtom x) => x.clue == lie);
+  try {
+    s._propagate(Technique.whatIf);
+    a.unary.addAll(unary);
+    a.binary.addAll(binary);
+    a.counts.addAll(counts);
+    a.others.addAll(others);
+    a.generic.addAll(generic);
+    s._propagate(Technique.whatIf);
+  } on _Stop {
+    return null;
+  }
+  final pos = <int>[
+    for (final x in s.cand)
+      if (x.length == 1) x.first else -1,
+  ];
+  if (pos.contains(-1) || !s._obeys(pos)) return null;
+  return LogicResult(
+    solved: true,
+    contradiction: false,
+    steps: s.steps,
+    pos: pos,
+    lie: lie,
+  );
+}
+
 /// What a contradiction is (2026-12-02, GEN-052: a dead end in a hint
 /// names it).
 enum DeadEndKind {

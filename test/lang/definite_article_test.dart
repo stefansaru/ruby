@@ -301,14 +301,22 @@ void main() {
         expect(line, contains('never '));
         expect(roLine, contains('niciodată '));
         for (final k in b.kinds) {
-          expect(
-            en.objectUseLines(x, k, Mode.christmas),
-            contains("Reindeer and Frosty can't be here."),
-          );
-          expect(
-            ro.objectUseLines(x, k, Mode.christmas),
-            contains('Renii și Frosty nu pot fi aici.'),
-          );
+          // The combined line only when both rules keep their people off
+          // the kind; else each rule's own line (owner, 2026-12-09, R01).
+          final both = x.barred.where((y) => y.kinds.contains(k)).length == 2;
+          final enLines = en.objectUseLines(x, k, Mode.christmas);
+          final roLines = ro.objectUseLines(x, k, Mode.christmas);
+          if (both) {
+            expect(enLines, contains("Reindeer and Frosty can't be here."));
+            expect(roLines, contains('Renii și Frosty nu pot fi aici.'));
+          } else {
+            expect(
+              enLines,
+              isNot(contains("Reindeer and Frosty can't be here.")),
+            );
+            expect(enLines, contains(en.barredHere(x, b, Mode.christmas)));
+            expect(roLines, contains(ro.barredHere(x, b, Mode.christmas)));
+          }
         }
         for (final w in wordings.values) {
           expect(w.barredRule(x, b, Mode.christmas), isNotEmpty);
@@ -332,6 +340,40 @@ void main() {
       'Frosty nu intră niciodată în clădiri sau în vehicule.',
     );
   });
+
+  test(
+    'GEN-078 no object card of the Christmas pack keeps Frosty or a '
+    'reindeer off a kind the answer puts them on (owner, 2026-12-09, R01)',
+    () {
+      var combined = 0;
+      var single = 0;
+      for (final text in christmasPackCases) {
+        final x = parseCase(text);
+        for (var k = 0; k < x.kinds.length; k++) {
+          final lines = en.objectUseLines(x, k, Mode.christmas);
+          final barring = x.barred.where((b) => b.kinds.contains(k)).toList();
+          if (lines.contains("Reindeer and Frosty can't be here.")) {
+            combined++;
+            expect(barring.length, 2, reason: '${x.id} ${x.kinds[k].name}');
+          } else if (barring.isNotEmpty) {
+            single++;
+          }
+          // Nobody a rule keeps off the kind stands on it in the answer.
+          for (final b in barring) {
+            for (final p in b.people) {
+              expect(
+                x.cells[x.solution![p]].kind,
+                isNot(k),
+                reason: '${x.id}: ${x.people[p].name} on ${x.kinds[k].name}',
+              );
+            }
+          }
+        }
+      }
+      expect(combined, greaterThan(0));
+      expect(single, greaterThan(0));
+    },
+  );
 
   test('GEN-073 the cats climbing rule, and the rules of each mode for the '
       'menu (APP-UX-028)', () {

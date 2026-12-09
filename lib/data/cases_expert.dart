@@ -63,7 +63,6 @@ extra B is col 1
 extra C is in C|D
 extra D is in B|G
 extra E only on r
-extra F is in B|E
 extra F is line col d
 extra G is not sees 3
 extra G is in A|B
@@ -120,7 +119,6 @@ extra B is in B|E
 extra B is beside s
 extra C is line col 1
 extra D is not sees l
-extra E is not sees t
 extra E is sees s
 extra F is in C|E
 extra F is in B|C
@@ -243,12 +241,10 @@ clue G is line col h
 extra B is in A|C
 extra C is not sees y
 extra C is line col t
-extra D is not sees d
 extra D is not border
 extra E is in A|B
 extra F is not sees k
 extra F is not sees n
-extra G is not sees m
 extra G is in A|E
 solution A=1:1:7 B=1:7:1 C=1:8:5 D=1:4:3 E=1:3:4 F=1:6:8 G=1:2:2 V=1:5:6
 ''',
@@ -303,7 +299,6 @@ clue E is line col a
 clue F dist E 6
 clue F alonewith A
 clue G only beside n
-extra A is in C|F
 extra A is line col n
 extra C is line row y
 extra D is in B|E
@@ -311,7 +306,6 @@ extra D is not sees k
 extra E is in E
 extra E is areacorner
 extra F is front door
-extra G is not sees x
 extra G is line row n
 solution A=1:1:2 B=1:7:6 C=1:5:4 D=1:8:5 E=1:3:8 F=1:2:3 G=1:6:1 V=1:4:7
 ''',
@@ -369,7 +363,6 @@ extra B is in C|D
 extra C is in E
 extra C is line row k
 extra E is not sees v
-extra F is not sees o
 extra F is line row l
 extra G is not sees c
 solution A=1:3:4 B=1:4:7 C=1:6:3 D=1:8:2 E=1:5:1 F=1:7:6 G=1:2:8 V=1:1:5
@@ -484,7 +477,6 @@ clue E is sees a
 clue F is col 6
 clue G is line row j
 extra A is in F
-extra B is not sees c
 extra B is in D
 extra C is line row s
 extra C is not sees y
@@ -536,14 +528,12 @@ clue D offset E 2 *
 clue E is beside s
 clue F is row 2
 clue G is line col r
-extra B is in A|B
 extra B is in B|D
 extra D is not sees c
 extra E is line col y
 extra E is line row r
 extra F is not sees n
 extra F is not sees r
-extra G is in E|F
 extra G is row 6
 solution A=1:8:2 B=1:4:7 C=1:3:4 D=1:7:1 E=1:5:6 F=1:2:5 G=1:6:3 V=1:1:8
 ''',
@@ -600,7 +590,6 @@ extra E is not sees p
 extra E is border
 extra F is in C|F
 extra F is not sees v
-extra G is in B|G
 extra G is in D|G
 solution A=1:4:4 B=1:5:6 C=1:3:1 D=1:6:7 E=1:1:3 F=1:2:5 G=1:7:2 V=1:8:8
 ''',
@@ -718,12 +707,9 @@ clue G is border
 clue G is col 3
 extra A is sees e
 extra A is line col k
-extra B is not sees k
 extra B is in B|E
-extra C is line col i
 extra C is not sees h
 extra D is in C|F
-extra E is not sees i
 extra E is col 6
 extra F is sees h
 extra F is beside i
@@ -782,7 +768,6 @@ clue E is not border
 clue F only beside z
 clue G is col 4
 extra A is not sees b
-extra B is not sees o
 extra B is in A|G
 extra C is line row g
 extra C is not sees u
@@ -838,7 +823,6 @@ clue D is in B
 clue E dir F 1 -1
 clue F is on q
 clue G is col 8
-extra A is line col m
 extra A is sees f
 extra B is not sees y
 extra C is in B|E
@@ -1569,7 +1553,6 @@ extra B is line row c
 extra C is in D
 extra E is in B|D
 extra E is line col o
-extra F is not sees o
 extra F is sees x
 extra G is in B|F
 extra G is not sees u
@@ -1627,11 +1610,9 @@ clue E with C
 clue F alone
 clue F is not sees e
 clue G is border
-extra A is not sees f
 extra A is beside k
 extra B is in A|C
 extra C is row 5
-extra D is not sees p
 extra D is sees a
 extra E is in B|F
 extra E is line row m
@@ -1693,7 +1674,6 @@ clue G is in D|E
 clue G is not sees d
 extra A is line col t
 extra C is not sees m
-extra D is not sees x
 extra D is in B|F
 extra E is in B|C
 extra E is not sees a
@@ -1753,7 +1733,6 @@ extra C is not sees o
 extra E is in B|F
 extra E is not sees h
 extra F is line col n
-extra G is not sees n
 extra G is line col g
 solution A=1:2:5 B=1:8:6 C=1:7:4 D=1:6:7 E=1:4:2 F=1:5:1 G=1:1:8 V=1:3:3
 ''',
@@ -1806,12 +1785,10 @@ clue F is beside p x2
 clue G dir E 1 0
 extra A is line row s
 extra B is in D|E
-extra C is row 2
 extra C is in B
 extra D is not sees c
 extra E is in C|E
 extra E is not sees t
-extra G is not sees s
 extra G is in A|C
 solution A=1:4:2 B=1:6:4 C=1:2:5 D=1:3:6 E=1:5:7 F=1:7:8 G=1:8:3 V=1:1:1
 ''',
@@ -1923,7 +1900,6 @@ clue E dist C 6
 clue F with C
 clue G is on b
 clue * more A E
-extra A is in A|D
 extra A is sees c
 extra B is not sees x
 extra C is line col p
@@ -1932,7 +1908,6 @@ extra D is in A|B
 extra D is not sees c
 extra E is areacorner
 extra E is in E|F
-extra F is not sees s
 extra F is line row k
 solution A=1:1:6 B=1:6:3 C=1:5:1 D=1:3:7 E=1:7:5 F=1:4:2 G=1:2:4 V=1:8:8
 ''',
@@ -2049,7 +2024,6 @@ clue E others glasses 1
 clue F is not sees c
 clue G alonewith D
 clue * group scarf not border
-extra B is not sees v
 extra B is in A|G
 extra D is not sees r
 extra F is line row b
@@ -2115,9 +2089,7 @@ clue G is in C
 clue G is areacorner
 clue H is not on s
 clue * count 0 on s
-extra B is not sees b
 extra B is line col c
-extra C is not sees c
 extra C is in B|F
 extra D is not sees h
 extra D is not sees j
@@ -2261,7 +2233,6 @@ clue G is in B
 clue H offset F 3 *
 clue * count 1 on z
 clue * count 1 on i
-extra A is in E|G
 extra A is sees g
 extra B is in G
 extra C is line col i
@@ -2269,9 +2240,7 @@ extra D is in A|E
 extra D is in B|E
 extra E is line col n
 extra E is in D|E
-extra F is not sees r
 extra F is line col a
-extra G is not sees z
 extra G is on z
 extra H is line col w
 extra H is in F|G
@@ -2331,9 +2300,7 @@ extra B is not sees z
 extra B is not sees k
 extra C is sees k
 extra D is in A|B
-extra E is in B
 extra E is col 3
-extra F is not sees o
 extra F is line row h
 extra G is beside v
 extra G is line col i
@@ -2463,7 +2430,6 @@ clue H is row 6
 extra A is not border
 extra A is in B|D
 extra B is line row t
-extra C is not sees d
 extra C is sees l
 extra D is in C|F
 extra D is line row y
@@ -2524,7 +2490,6 @@ clue F is line col u
 clue G is not border
 clue H is beside g
 extra A is sees k
-extra B is in D|E
 extra B only beside z
 extra E is in C|F
 extra F is in B|D
@@ -2591,12 +2556,10 @@ clue H is not in E
 clue H offset D -3 *
 clue * more B F
 extra A is not sees k
-extra B is not sees q
 extra B is in A|E
 extra C is in D|E
 extra D is not sees b
 extra D is not sees d
-extra E is not sees m
 extra E is in B|C
 extra F is col 3
 extra G is line row o
@@ -2658,7 +2621,6 @@ clue G is not beside l
 clue H is beside l x2
 clue * group m not border
 clue * count 0 on c
-extra A is in D|E
 extra A is col 7
 extra B is in A|B
 extra B is sees z
@@ -2722,12 +2684,9 @@ clue G is sees y
 clue H is beside e x2
 clue H is not sees l
 extra A is sees x
-extra B is line row l
 extra B is beside l
 extra C is row 7
-extra D is in C
 extra D is col 4
-extra E is not sees x
 extra E is sees h
 extra F is in E|F
 solution A=1:9:6 B=1:2:7 C=1:7:8 D=1:8:4 E=1:5:2 F=1:4:5 G=1:6:1 H=1:3:3 V=1:1:9
@@ -2785,7 +2744,6 @@ clue F is line row p
 clue G is in A|B
 clue H is beside i
 extra A is beside 0
-extra B is not sees l
 extra B is in B|D
 extra C is line row x
 extra D is beside o
@@ -2793,7 +2751,6 @@ extra E is not sees e
 extra E is not sees i
 extra F is in B|E
 extra F is row 7
-extra G is in A|E
 extra G is sees e
 extra H is not border
 solution A=1:5:3 B=1:6:9 C=1:3:4 D=1:9:2 E=1:2:6 F=1:7:5 G=1:4:7 H=1:8:8 V=1:1:1
@@ -2865,7 +2822,6 @@ extra C is not sees c
 extra D is line row e
 extra E is not sees 4
 extra F is in C|E
-extra G is not sees e
 extra G is front door
 extra H is not border
 solution A=1:2:4 B=1:1:7 C=1:3:8 D=1:8:9 E=1:7:1 F=1:5:2 G=1:6:3 H=1:4:6 V=1:9:5
@@ -3063,11 +3019,9 @@ clue H is row 8
 clue H is sees p
 clue * group hat beside r
 extra A is not sees 7
-extra B is not sees c
 extra B is in B|E
 extra C is in A|E
 extra D is not sees p
-extra E is in D|G
 extra E is beside w
 extra F is not sees w
 extra F is not sees a
@@ -3126,12 +3080,10 @@ clue F is line row x
 clue G is line row f
 clue H is line col 2
 extra B is not sees x
-extra C is not sees 2
 extra C only beside y
 extra D is in B|F
 extra E is not border
 extra E is line col y
-extra G is not sees c
 extra G is line col i
 extra H only beside c
 solution A=1:1:4 B=1:6:9 C=1:8:8 D=1:3:2 E=1:5:7 F=1:4:6 G=1:7:1 H=1:9:3 V=1:2:5
@@ -3247,14 +3199,11 @@ clue G is line row m
 clue H others glasses 2
 extra A is in C
 extra B is line col t
-extra C is in B
 extra C is sees h
 extra D is line col m
 extra E is not sees y
 extra F is line row w
-extra G is not sees h
 extra G is in E|F
-extra H is not sees c
 extra H is sees m
 solution A=1:2:8 B=1:7:9 C=1:4:5 D=1:8:2 E=1:5:4 F=1:1:7 G=1:3:3 H=1:9:6 V=1:6:1
 ''',
@@ -3313,7 +3262,6 @@ extra C is sees h
 extra D is areacorner
 extra E is line col v
 extra F is not sees k
-extra G is not sees j
 extra G is row 1
 solution A=1:2:5 B=1:6:2 C=1:9:6 D=1:8:8 E=1:5:3 F=1:4:9 G=1:1:4 H=1:3:7 V=1:7:1
 ''',
@@ -3452,7 +3400,6 @@ extra D is in B
 extra E is in D|E
 extra E is not sees t
 extra F is in B|D
-extra H is not sees i
 extra H is line row x
 solution A=1:8:9 B=1:6:3 C=1:5:7 D=1:1:4 E=1:3:6 F=1:2:8 G=1:7:5 H=1:4:2 V=1:9:1
 ''',
@@ -3817,44 +3764,46 @@ solution A=1:2:7 B=1:7:1 C=1:5:3 D=1:3:4 E=1:4:2 F=1:1:5 V=1:6:6
 ''',
   '''
 case expert-063
-title The Mysterious Necklace in the Clearing
+title The Mysterious Necklace in the Pines
 setting forest
 rule liar
-area A Path
-area B Clearing
+area A Cave
+area B Lake
 area C Pines
-area D Cabin
-area E Cave
-area F Lake
-kind l sit log
-kind n sit fallen tree
-kind e block pine tree
+area D Clearing
+area E Cabin
+area F Path
+kind v block big rock
 kind k block rock
+kind e block pine tree
+kind p sit picnic blanket
+kind o block long table
 kind c sit chair
-kind q block duck
 grid Forest 7 7
-C.. Ck. C.. Ce. D.. Dc. D..
-Ek. E.. E.. Ce. C.. C.. C..
-E.. Ek. E.. E.. C.. C.. C..
-E.. E.. B.. F.. Fq. F.. F..
-B.. B.. B.. Bn1 F.. Fq. F..
-Bl. B.. B.. Bn1 F.. A.. A..
-B.. B.. B.. Bn1 A.. Al. A..
-person A Anna f
+A.. C.. C.. C.. C.. E.. Ec.
+A.. A.. A.. C.. C.. Eo3 Eo3
+F.. A.. Av1 C.. C.. C.. E..
+Fk. F.. Av1 C.. C.. Ce. D..
+F.. F.. A.. A.. C.. C.. Dp2
+F.. F.. C.. C.. Ce. B.. Dp2
+Fk. F.. B.. B.. B.. Bk. D..
+person A Adam m
 person B Bea f
 person C Cora f
-person D Dana f
-person E Eli m
-person F Finn m
+person D Dan m
+person E Eva f
+person F Faye f
 silent V Val m
-clue A is in A|D
-clue B is corner
-clue C is line row n
-clue D only beside k
-clue E is beside l
-clue F only beside n
-clue * count 2 on l
-solution A=1:7:6 B=1:1:7 C=1:6:1 D=1:4:2 E=1:2:5 F=1:5:3 V=1:3:4
+clue A is row 5
+clue B is line col v
+clue C others m 1
+clue C is border
+clue D is col 4
+clue E is beside v
+clue E with A
+clue F dir D 1 0
+clue F is in E
+solution A=1:5:1 B=1:7:3 C=1:1:5 D=1:2:4 E=1:4:2 F=1:3:7 V=1:6:6
 ''',
   '''
 case expert-064
@@ -4307,44 +4256,54 @@ title The Peculiar Necklace in the Bathroom
 setting home
 rule liar
 area A Hall
-area B Bedroom
-area C Garden
+area B Garden
+area C Kitchen
 area D Bathroom
-area E Garage
+area E Bedroom
 area F Living Room
-kind p block plant
-kind b sit bed
-kind 3 block rose bush
-kind z sit bathtub
-kind a sit car
-kind 5 block crate
-kind d sit sofa
+kind w block wardrobe
 kind r sit rug
+kind p block plant
+kind 3 block rose bush
+kind k block kitchen worktop
+kind c sit chair
+kind z sit bathtub
+kind b sit bed
+kind d sit sofa
 grid Home 7 7
-E.. E5. D.. Dz2 Dz2 D.. D..
-E.. E5. E.. D.. Dp. F.. Fr.
-E.. E.. E.. D.. D.. F.. Fd4
-Ea3 Ea3 E.. D.. F.. Fp. Fd4
-B.. Bb1 F.. F.. F.. F.. Ap.
-B.. Bb1 C.. C.. C3. F.. A..
-B.. B.. C.. C.. C.. C3. A..
+Ap. A.. A.. A.. A.. F.. Fr.
+Eb4 A.. A.. A.. A.. Fd5 Fd5
+Eb4 A.. A.. A.. Ar. Dz3 D..
+E.. E.. Aw1 Aw1 D.. Dz3 D..
+E.. C.. C.. C.. B.. B.. B..
+C.. C.. Cc. Ck2 B.. B3. B..
+C.. C.. C.. Ck2 B.. B.. B3.
+open Home 4 3 W door
+open Home 1 5 E door
+open Home 3 7 N door
+open Home 5 6 N door
+open Home 5 1 W window
+open Home 3 7 E window
+open Home 6 1 W window
 person A Adam m
-person B Ben m
-person C Carl m
-person D Dan m
+person B Bea f
+person C Cora f
+person D Dana f
 person E Eli m
 person F Finn m
-silent V Viola f
-clue A is in A
-clue B is on z
-clue B diag E
-clue C is line row r
-clue D is in A|E
-clue E dist A 2
-clue F alone
-clue F is beside p
-clue * count 0 on z
-solution A=1:7:7 B=1:1:1 C=1:2:3 D=1:4:2 E=1:6:6 F=1:3:5 V=1:5:4
+silent V Vlad m
+clue A only beside k
+clue B is beside p
+clue B is in E
+clue B is on b
+clue C is beside z
+clue C is col 5
+clue D is line row d
+clue E is beside 3 x2
+clue E is line col z
+clue F is sees w
+clue * count 0 on c
+solution A=1:5:4 B=1:3:1 C=1:4:5 D=1:2:2 E=1:7:6 F=1:1:3 V=1:6:7
 ''',
   '''
 case expert-074
@@ -4653,7 +4612,6 @@ clue G is col 1
 extra A is border
 extra C is in C|E
 extra C is not sees a
-extra D is not border
 extra D is in D|F
 extra E is row 5
 extra E is in D|E
@@ -4785,7 +4743,6 @@ extra C is in E
 extra D is not sees 0
 extra E is not sees w
 extra E is line row w
-extra F is beside y
 extra F is line row y
 extra G is in B|F
 solution A=1:6:6 B=1:4:5 C=1:5:2 D=1:8:4 E=1:3:3 F=1:2:1 G=1:1:7 V=1:7:8
@@ -4903,7 +4860,6 @@ clue G is line row q
 extra B is in D|F
 extra B is line col q
 extra C is in D
-extra D is in D|E
 extra D is sees x
 extra E is sees h
 extra E is in B
@@ -5031,7 +4987,6 @@ extra B is not sees k
 extra D is row 5
 extra D is in D|G
 extra E is line row k
-extra G is not sees b
 extra G is in E
 solution A=1:4:2 B=1:8:1 C=1:7:7 D=1:5:8 E=1:1:5 F=1:3:6 G=1:6:4 V=1:2:3
 ''',
@@ -5092,7 +5047,6 @@ extra D is not sees c
 extra E is in B|F
 extra F is in A|B
 extra F is not sees q
-extra G is areacorner
 extra G is line row g
 solution A=1:3:1 B=1:6:2 C=1:1:8 D=1:7:7 E=1:8:4 F=1:4:3 G=1:5:6 V=1:2:5
 ''',
@@ -5148,7 +5102,6 @@ extra C is not sees b
 extra D is in E
 extra E is areacorner
 extra E is not sees q
-extra F is not sees p
 extra F is in F
 extra G is not border
 extra G is line row k
@@ -5201,11 +5154,9 @@ clue G others m 1
 clue * group m beside d
 extra C is in C|E
 extra C is in D|E
-extra D is not border
 extra D is in A|B
 extra E is in D|F
 extra E is line col d
-extra F is in B|D
 extra F is sees c
 extra G is beside d
 extra G is not sees t
@@ -5267,7 +5218,6 @@ extra A is in A|F
 extra A is not sees u
 extra B is not sees h
 extra B is in B|D
-extra C is in A|B
 extra C is row 7
 extra F is not sees l
 extra F is not sees x
@@ -5380,13 +5330,9 @@ clue E dist F 8
 clue F only beside t
 clue F is beside y
 clue G notwith A
-extra B is not sees i
 extra B is beside l
-extra C is not sees x
 extra C is in A|C
-extra D is line col q
 extra D is col 8
-extra E is not sees t
 extra E is sees n
 extra G is sees y
 extra G is line col n
@@ -5438,10 +5384,8 @@ clue E with C
 clue F only on n
 clue G is in B|E
 extra A is col 1
-extra B is in D|F
 extra B is line col k
 extra C is in E|F
-extra D is in A|E
 extra D is beside k
 extra E is border
 extra E is not sees x
@@ -5557,10 +5501,8 @@ clue G dist A 4
 extra A is areacorner
 extra B is line col b
 extra C is in D|F
-extra D is in G
 extra D is sees o
 extra E is in B|F
-extra G is not sees 4
 extra G is in E
 solution A=1:1:4 B=1:3:6 C=1:6:1 D=1:2:2 E=1:5:7 F=1:8:5 G=1:4:3 V=1:7:8
 ''',
@@ -5616,7 +5558,6 @@ extra C is not sees s
 extra C is not sees f
 extra D is sees h
 extra D is line col t
-extra E is line row y
 extra E is row 4
 extra F is not sees y
 extra F is not sees x
@@ -5743,7 +5684,6 @@ clue F is line col a
 clue G is sees k
 extra A is line row 3
 extra A is not sees d
-extra C is not sees r
 extra C is in B|G
 extra D is line row q
 extra E is not sees b
@@ -5803,7 +5743,6 @@ extra B is not sees x
 extra D is in C
 extra E is row 3
 extra F is line col 0
-extra G is in E|F
 extra G is in F
 solution A=1:5:5 B=1:6:7 C=1:8:4 D=1:1:8 E=1:3:6 F=1:4:1 G=1:2:3 V=1:7:2
 ''',
@@ -5852,7 +5791,6 @@ clue G is row 7
 clue G is not beside g
 extra A is sees f
 extra A is line row e
-extra C is in D|E
 extra C is beside g
 extra D is not sees e
 extra D is not sees f
@@ -5908,7 +5846,6 @@ clue E is line col o
 clue F dir C 1 1
 clue F is line row o
 clue G is col 8
-extra A is in B|D
 extra A is in D
 extra B is line col h
 extra C is in B|F
