@@ -211,8 +211,10 @@ mixin FrHints on WordingBase, FrCommon, FrStatements, FrStory {
           // The count denied (ChatGPT + Gemini (second opinion),
           // 2026-12-06; "cette case n'a pas de table sur exactement 1 côté"
           // until then).
-          if (notExactSides(said.test, denied: true)
-              case (final int k, final int n)) {
+          if (notExactSides(said.test, denied: true) case (
+            final int k,
+            final int n,
+          )) {
             return frTypo(
               stripLinks(
                 '$head : le nombre de côtés de cette case où il y a '
@@ -221,7 +223,10 @@ mixin FrHints on WordingBase, FrCommon, FrStatements, FrStory {
             );
           }
           // Said from the square (2026-12-07, open rows).
-          if (seesOf(said.test, denied: true) case (final int k, final bool no)) {
+          if (seesOf(said.test, denied: true) case (
+            final int k,
+            final bool no,
+          )) {
             return frTypo(
               stripLinks('$head : depuis cette case, ${oneSees(c, k, no)}.'),
             );
@@ -308,11 +313,13 @@ mixin FrHints on WordingBase, FrCommon, FrStatements, FrStory {
     );
   }
 
-  /// « La case **colonne 5, ligne 2** a une ... : être dessus n'est pas
-  /// être à côté. » (GEN-068, 2026-12-04; agent draft.)
+  /// « La **chaise** est sur la case **colonne 5, ligne 2** : être dessus
+  /// n'est pas être à côté. » (GEN-068, 2026-12-04; agent draft; the
+  /// object first since 2026-12-09, owner, R42: « La case ... est sur la
+  /// chaise » until then.)
   @override
   String hintOnNotBeside(CaseDef c, int cell, int kind, Mode mode) {
-    final what = stripLinks(phrase(c, OnKind(kind), now: true, mode: mode));
+    final n = objectNoun(c, kind);
     // « dedans » for the bathtub and the kinds one is in, as the statements
     // say « dans » (owner, 2026-12-07, problem 118; agent, on the ChatGPT
     // review of 2026-12-07).
@@ -321,8 +328,8 @@ mixin FrHints on WordingBase, FrCommon, FrStatements, FrStory {
         ? 'dedans'
         : 'dessus';
     return frTypo(
-      "La case **${square(c, cell)}** $what : être **$on** n'est pas "
-      'être **à côté**.',
+      '${capital(n.le)}**${n.word}** ${n.plural ? 'sont' : 'est'} sur la case **${square(c, cell)}** : '
+      "être **$on** n'est pas être **à côté**.",
     );
   }
 

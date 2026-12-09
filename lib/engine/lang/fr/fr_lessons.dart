@@ -33,7 +33,7 @@ const Map<String, String> frLessons = <String, String>{
       "Le but, la grille, les cartes et comment placer tout le monde",
   'The scene':
       "Les lieux",
-  "This is where {V} went missing. Thick walls split the squares into [[area|areas]]. Each area's name hangs on a tab.":
+  "This is where {V} went missing. Thick walls split the squares into [[area|areas]]. Each area's name is on a tag.":
       "C'est ici que {V} a disparu. Des murs épais partagent les cases en [[area|zones]]. Le nom de chaque zone est écrit sur une étiquette.",
   'The cards':
       "Les cartes",

@@ -73,6 +73,7 @@ mixin EsUi on WordingBase, EsNames, EsCommon {
         'La única persona en la misma zona que el rubí lo encontró.',
         'thing',
       ),
+      (caseRuleLine, 'person'),
     ],
     Mode.cat => <(String, String)>[
       // owner, 2026-12-06 (review walkthrough): never two, as a grid may have an empty column.
@@ -81,10 +82,8 @@ mixin EsUi on WordingBase, EsNames, EsCommon {
       (catsWaterRule, 'cat'),
       // ChatGPT + Gemini review, 2026-12-06: "el gato solo" read as "the
       // lonely cat"; "a solas con" is the game's word for "alone with".
-      (
-        'El único gato en la misma zona que el ratón lo encontró.',
-        'mouse',
-      ),
+      ('El único gato en la misma zona que el ratón lo encontró.', 'mouse'),
+      (caseRuleLine, 'cat'),
     ],
     Mode.christmas => <(String, String)>[
       // owner, 2026-12-06 (review walkthrough): never two, as a grid may have an empty column.
@@ -102,14 +101,19 @@ mixin EsUi on WordingBase, EsNames, EsCommon {
             'encontró.',
         'thing',
       ),
-      // The English "Each case may add its own rule, shown under the grid."
-      // (owner, 2026-12-08). Agent draft (TODO 142).
-      (
-        'Cada caso puede añadir su propia regla, escrita bajo el tablero.',
-        'friend',
-      ),
+      (caseRuleLine, 'friend'),
     ],
   };
+
+  /// The English "Each case may add its own rule, shown above the
+  /// statements." on all three doors (owner, 2026-12-09, R18; "...,
+  /// escrita bajo el tablero.", Christmas only, until then). Agent draft
+  /// (TODO 142).
+  static const String caseRuleLine =
+      // "encima de": "sobre las declaraciones" can read "about the
+      // statements" (ChatGPT, 2026-12-09).
+      'Cada caso puede añadir su propia regla, escrita encima de las '
+      'declaraciones.';
 
   /// The lines of an object's card in one story (GEN-078): agent draft of
   /// the owner's English of 2026-12-05 (TODO 142).
@@ -250,6 +254,23 @@ mixin EsUi on WordingBase, EsNames, EsCommon {
   @override
   String get catsWaterBathRule =>
       'Los gatos no entran en el agua, ni siquiera en la bañera.';
+
+  /// A bathtub and no water (owner, 2026-12-09, B6). Agent draft.
+  @override
+  String get catsBathRule => 'Los gatos no entran en la bañera.';
+
+  /// A boat or a raft on the water (owner, 2026-12-09, R16). Agent draft.
+  @override
+  String catsWaterFloatRule(CatFloat float) {
+    final where = switch (float) {
+      CatFloat.boat => 'en una barca',
+      // "sobre", the game's "on" (ChatGPT, 2026-12-09).
+      CatFloat.raft => 'sobre una balsa',
+      CatFloat.both => 'en una barca o sobre una balsa',
+    };
+    return 'Los gatos no entran en el agua, pero pueden sentarse $where.';
+  }
+
   // The word the rule line links to the case's water (problem 111).
   @override
   String get catsWaterWord => 'agua';
@@ -328,8 +349,14 @@ mixin EsUi on WordingBase, EsNames, EsCommon {
     // kinds a cat is in ([esInKinds]). Agent draft (TODO 142).
     final who = mode == Mode.cat ? 'Un gato' : 'Alguien';
     // "en" for everyone in the bathtub (owner, 2026-12-07, problem 118;
-    // ChatGPT review, 2026-12-07: the card still said "sobre ella").
-    final on = esInKinds.contains(object) ? 'en' : 'sobre';
+    // ChatGPT review, 2026-12-07: the card still said "sobre ella"), and
+    // for a person in a vehicle (owner, 2026-12-09, R08).
+    // "dentro de" for a person in it (ChatGPT, 2026-12-09).
+    final on = mode != Mode.cat && vehicleKinds.contains(object)
+        ? 'dentro de'
+        : esInKinds.contains(object)
+        ? (mode == Mode.cat ? 'en' : 'dentro de')
+        : 'sobre';
     if (n == null) return '$who puede estar $on este objeto.';
     return '$who puede estar $on ${_ello(n)}.';
   }
@@ -395,10 +422,12 @@ mixin EsUi on WordingBase, EsNames, EsCommon {
     // squares is "on" the object, not "beside" the square next to it; "en"
     // the bathtub (owner, 2026-12-07, problem 118; ChatGPT review,
     // 2026-12-07: «sobre» la bañera until then).
+    // Shorter since 2026-12-09 (owner, R41: "Someone on one of its
+    // squares is "on" the bed, not "beside" it.").
     final on = esInKinds.contains(object) ? 'en' : 'sobre';
-    return '$covers $many casillas. Si alguien está en una de las casillas, '
-        'se considera que está «$on» $the, no «junto a» la casilla vecina '
-        '$ofThe.';
+    final it = n == null ? 'él' : _ello(n);
+    return '$covers $many casillas. Quien está en una de sus casillas está '
+        '«$on» $the, no «junto a» $it.';
   }
 
   /// "ñ" is a letter of its own, after "n"; an accent does not count.

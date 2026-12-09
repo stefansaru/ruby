@@ -1577,3 +1577,82 @@ the area's text in two sentences). Agent drafts outside English and Romanian (TO
    entran en el agua, ni siquiera en la bañera.", pl "Koty nie wchodzą do wody, nawet do
    wanny.", pt "Os gatos não entram na água, nem mesmo na banheira." ChatGPT: all OK
    (`output/translation/ai/bath_line_20261208_chatgpt.md`).
+
+## The owner's rulings of 2026-12-09 on the campaign report (every language)
+
+From `output/progress/rulings_20261209.md` (the campaign report
+`output/explore_campaign/REPORT.md`, R07 to R44, and the book rulings B4, B6). Every line
+as each language says it, before the ChatGPT check and after, is in
+`output/translation/rulings_20261209_lines.md`; ChatGPT's check (one request, ChatGPT only)
+in `output/translation/ai/rulings_20261209_chatgpt.md`. Outside English and the owner's
+Romanian lines these are agent drafts (TODO 142). The lines before are in
+docs/History.md, "Wording before the owner's rulings of 2026-12-09".
+
+1. **"On a tag"** (R07): lesson 1 "Each area's name is on a tag."; the glossary's **In**
+   "... and its name is on a tag.", **Same area** "...; its name is on a tag."; the books
+   "The name of an area is on a tag." (de "Schild", ro "etichetă", pl "tabliczka", pt-BR
+   "plaquinha", pt-PT "etiqueta", fr "étiquette", es "etiqueta", it "etichetta"; pt-PT
+   gets its own Same area card). *Why:* the grid shows a tag; the words said a tab, a tag
+   or a wall by screen.
+2. **"In" a vehicle and a tent** (R08): a vehicle's glossary card "Someone can be in it."
+   (a cat's card keeps "on"; Romanian sledges keep «pe»); the tent is one of the objects
+   one is in (`inObjectKinds` and each language's list): "She was in the tent.", its card
+   "People can be in it." GEN-078.
+3. **The boat on the water** (R16): a Cats case whose water holds a boat or a raft a cat
+   may sit on says "Cats don't go in the water, but they can sit in a boat." (raft "on a
+   raft", both "in a boat or on a raft"; `catsWaterFloatRule`, `CatFloat`, `floatOf`).
+   GEN-070.
+4. **The bath line with no water** (B6): "Cats don't go in the bathtub." (`catsBathRule`;
+   ro «Pisicile nu intră în cadă.», the owner's); with water the line of 2026-12-08 stays.
+   GEN-081.
+5. **"Everything"** (R17): "Cats can sit on everything except the pigs." (de "überall",
+   fr "partout", it "ovunque", es "a todo", pl "wszędzie", pt "em qualquer lugar", ro
+   "oriunde"). GEN-073. The form with no exception keeps "Cats can sit on every object."
+6. **The last rule of every door** (R18): "Each case may add its own rule, shown above the
+   statements." on the Detective, Cats and Christmas doors (`caseRuleLine` in each `_ui`
+   file). APP-UX-028.
+7. **English hints and cards** (R28, R29, R41, R42), every language where it said the
+   same: "... and only the sardine can is still possible there." (English only: the other
+   languages had no "can can"); Cats "No cat was on a towel, and the sardine tin wasn't
+   there either." (de "Keine Katze", fr "Aucun chat", it "Nessun gatto", es "Ningún gato",
+   pt "Nenhum gato", ro "Nicio pisică"; Polish already said "Żaden kot"); the long object's
+   card "It covers 2 squares. Someone on one of its squares is "on" the bed, not "beside"
+   it."; the hint "The **chair** stands on **column 10, row 8**, and **on** is not
+   **beside**." (French the same order; German, Italian, Spanish, Polish, Portuguese and
+   Romanian already named the object as on the square, not the square as on it).
+   `test/lang/story_words_test.dart` no longer counts a count of nought among the
+   statements that count the mouse as anyone: the sentence names the mouse apart.
+8. **One language each** (R31 to R40, R44), as in the report: de a hint's group starts
+   with a capital (R31) and lesson 13 "Also stimmt die Aussage „in Zeile 1“." (R44); it
+   "nella scatola di cartone" and every kind a cat is in said with "in" in the climbing
+   line (R32), "Terrazza sul tetto" and "Vano scale" (R33; "Vano scale" and the ladder
+   "scala a pioli" listed as different words in `area_names_test.dart`); fr the shop
+   counter "comptoir-caisse" (R34; it now shares "comptoir" with the counter, listed as
+   waiting for the owner in `object_names_test.dart`); es "Cuenta los personajes y ..."
+   in a statement (R35; lesson 8's line is the lessons' and changes with R06); pl
+   "Jeśli policzyć gwiazdkę jako postać, w swoim obszarze miała dokładnie 3 inne
+   postacie." with the count in the accusative (R36); pt-PT "As renas e o Frosty" (R37);
+   ro a hint's pronoun agrees with the object, and "în" what the statements say "în"
+   (R38), lesson 2 "Alege pe altcineva" (R39); pt-BR (and pt-PT) "mas não estava em cima
+   dela" / "dentro dele", es "sin estar encima de ella" / "dentro de ella" (R40).
+9. **The books' leads per story** (B4): "You can be on:" / "Nobody can be on:" for the
+   detective, "Cats can be on:" / "No cat can be on:", "Characters can be on:" / "No
+   character can be on:". `BookModeLine.canBeOnLead` and `nobodyOnLead` (they were
+   `BookLine`s): `book.json`'s `lines` keeps the two keys, now said in the book's mode.
+
+**ChatGPT's check (2026-12-09)** asked for changes in every language; applied where they were
+clear and inside today's lines: German "Wer auf einem ihrer Felder ist, ist „in“ der
+Badewanne" (a square is "auf"); Italian "in una barca"; Polish Christmas book leads "mogą
+być" / "nie może być" (not "stanąć"); Portuguese "dentro de um barco", "em cima de uma
+balsa" and the glossary card "Alguém pode estar dentro dele." for a vehicle, the bathtub and
+the tent ("nele" said both); Spanish "escrita encima de las declaraciones" ("sobre" can read
+"about"), "sobre una balsa", the card "Alguien puede estar dentro de él."; Romanian hint
+"**Scaunul** se află în căsuța de la **coloana 2, rândul 4**: a fi **pe** el nu înseamnă a
+fi **lângă** el." (the object first, as R42). Not applied: "auf allem", "sur tout", "su
+tutto" and the like for R17 (the owner named "überall", "partout", "ovunque"; the others
+follow them); the Detective book leads (the owner kept them); "pe sanie" (the owner's,
+2026-12-07); "în" against "pe" for vehicles in hints, Polish "na traktorze", and Italian
+"sulla barca" for people (each language's settled prepositions); notes on lines that did
+not change today (the glossary's examples of prepositions, the Portuguese "na cama", the
+other languages' names of the Stairwell and the shop counter, which ChatGPT took for
+today's).

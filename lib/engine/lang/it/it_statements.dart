@@ -42,6 +42,8 @@ const Set<String> itInKinds = <String>{
   // The bathtub, for everyone (owner, 2026-12-07, problem 118,
   // "Everyone, every mode"; `inObjectKinds`).
   'bathtub',
+  // "nella tenda" (owner, 2026-12-09, R08).
+  'tent',
 };
 
 /// The vehicles a person is "in" in Italian ("in macchina",
@@ -642,7 +644,11 @@ mixin ItStatements on WordingBase, ItNames, ItCommon {
       case Count(:final CellTest test, :final int count):
         // "Exactly 0 people were ..." is "Nobody was ...".
         if (count == 0 && test is! Not) {
-          return '**${term('general', 'Nessuno')}** '
+          // "Nessun gatto" for the cats (owner, 2026-12-09, R29).
+          final none = mode == Mode.cat && c.lost == null
+              ? 'Nessun gatto'
+              : 'Nessuno';
+          return '**${term('general', none)}** '
               '${phrase(c, test, mode: mode)}, e **nemmeno** $thing.';
         }
         final they =
@@ -738,14 +744,18 @@ mixin ItStatements on WordingBase, ItNames, ItCommon {
     final line = climbLine(c);
     if (line == null) return '';
     final (form, kinds) = line;
+    // "nella scatola di cartone" (R32, 2026-12-09: "sulla" until then,
+    // where the statements say "nella"; [itInKinds]).
+    String at(int k) =>
+        _linked(c, k, itInKinds.contains(c.kinds[k].name) ? 'in' : 'su');
     return switch (form) {
       ClimbForm.every => 'I gatti possono stare su qualsiasi oggetto.',
+      // "ovunque" (owner, 2026-12-09, R17: the cows are no object).
       ClimbForm.except =>
-        'I gatti possono stare su qualsiasi oggetto, tranne '
-            '${_linked(c, kinds.single, 'su')}.',
+        'I gatti possono stare ovunque, tranne ${at(kinds.single)}.',
       ClimbForm.list =>
         'I gatti possono stare anche '
-            '${joined(<String>[for (final k in kinds) _linked(c, k, 'su')], 'e')}.',
+            '${joined(<String>[for (final k in kinds) at(k)], 'e')}.',
     };
   }
 

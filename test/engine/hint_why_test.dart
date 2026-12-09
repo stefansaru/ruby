@@ -101,7 +101,7 @@ void main() {
     expect(
       step.text,
       endsWith(
-        '**Column 4, row 4** is on the **swim ring**, and **on** is not '
+        'The **swim ring** stands on **column 4, row 4**, and **on** is not '
         '**beside**.',
       ),
     );

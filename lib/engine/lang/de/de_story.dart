@@ -425,8 +425,11 @@ mixin DeHints on WordingBase, DeCommon, DeStatements, DeStory {
             'sonst ${out.length == 1 ? 'dort' : 'auf diesen Feldern'} sein.';
       case Technique.subset:
         if (s.group.isNotEmpty && s.lines.isNotEmpty) {
+          // The first name starts the sentence (R31, 2026-12-09: "der
+          // Weihnachtsmann, Comet und Ginger füllen ..." until then).
           final who = joined(<String>[
-            for (final q in s.group) piece(c, q, mode),
+            for (var i = 0; i < s.group.length; i++)
+              piece(c, s.group[i], mode, first: i == 0),
           ], 'und');
           String list(bool rows) {
             final n = <String>[

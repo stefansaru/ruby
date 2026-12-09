@@ -44,6 +44,8 @@ const Set<String> esInKinds = <String>{
   // The bathtub, for everyone (owner, 2026-12-07, problem 118,
   // "Everyone, every mode"; `inObjectKinds`).
   'bathtub',
+  // "en la tienda de campaña" (owner, 2026-12-09, R08).
+  'tent',
 };
 
 /// Which story a sentence is told in: it decides who is counted.
@@ -294,9 +296,11 @@ mixin EsStatements on WordingBase, EsNames, EsCommon {
         // ella." ("sin estar", not "pero no estaba": it reads right
         // after "Ningún hombre" and "Nadie excepto él" too.)
         final line = term('line', row ? 'fila' : 'columna');
+        // "dentro de" / "encima de" (R40, 2026-12-09: "sin estar en ella"
+        // read as the row or the column).
         final notOn = c.canBeOnKind(k) && !neg && !now
             ? ', **sin** estar '
-                  '${(esInKinds.contains(c.kinds[k].name) || insideVehicle(c, k, mode)) ? 'en' : 'sobre'} '
+                  '${(esInKinds.contains(c.kinds[k].name) || insideVehicle(c, k, mode)) ? 'dentro de' : 'encima de'} '
                   '${_ello(objectOf(c, k))}'
             : '';
         return '$had ${aObject(c, k, denied: neg, bare: true, have: true, plain: neg)} '
@@ -548,7 +552,9 @@ mixin EsStatements on WordingBase, EsNames, EsCommon {
       case Count(:final CellTest test, :final int count):
         // "Exactly 0 people were ..." is "Nobody was ...".
         if (count == 0 && test is! Not) {
-          return '**${term('general', 'Nadie')}** ${phrase(c, test, mode: mode)}, y '
+          // "Ningún gato" for the cats (owner, 2026-12-09, R29).
+          final none = cast == EsCast.cats ? 'Ningún gato' : 'Nadie';
+          return '**${term('general', none)}** ${phrase(c, test, mode: mode)}, y '
               '$thing **tampoco**.';
         }
         // "Contando el rubí, había exactamente **2** en el **Jardín**":
@@ -569,7 +575,8 @@ mixin EsStatements on WordingBase, EsNames, EsCommon {
         // Two sentences (owner, 2026-12-08, the en-US book review;
         // "Contando el rubí, había más en el Jardín que en el Vestíbulo."
         // until then): what is counted, then the comparison.
-        return 'Cuenta a ${castWithLos(cast)} y $thing. El total '
+        // No personal "a" (R35, 2026-12-09).
+        return 'Cuenta ${castWithLos(cast)} y $thing. El total '
             '${inArea(c, more)} era **${term('general', 'mayor')}** que el '
             'total ${inArea(c, fewer)}.';
       case Group(who: final Selector sel, :final CellTest test):
@@ -660,8 +667,9 @@ mixin EsStatements on WordingBase, EsNames, EsCommon {
     // 111: "Everywhere tappable"); the words read the same.
     return switch (form) {
       ClimbForm.every => 'Los gatos pueden subirse a cualquier objeto.',
+      // "a todo" (owner, 2026-12-09, R17: the pigs are no object).
       ClimbForm.except =>
-        'Los gatos pueden subirse a cualquier objeto, '
+        'Los gatos pueden subirse a todo, '
             'excepto ${objectIn(c, kinds.single, _theObject(c, kinds.single))}.',
       ClimbForm.list => _climbList(c, kinds),
     };

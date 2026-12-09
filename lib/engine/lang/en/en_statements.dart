@@ -112,6 +112,9 @@ const Set<String> enInKinds = <String>{
   // The bathtub, for everyone (owner, 2026-12-07, problem 118,
   // "Everyone, every mode"; `inObjectKinds`).
   'bathtub',
+  // The tent (owner, 2026-12-09, R08: "She was in the tent."; "on" until
+  // then; `inObjectKinds`).
+  'tent',
 };
 
 /// The pieces every English sentence is made of.
@@ -535,7 +538,10 @@ mixin EnStatements on WordingBase, EnCommon {
         // place says it as the denied "except" does: "and neither could
         // the wallet". A denied test keeps the counting form ("No one was
         // not ..." is no English).
-        final none = '**${term('general', 'No one')}**';
+        // "No cat" for the cats (owner, 2026-12-09, R29; "No one" until
+        // then, which spoke of people).
+        final none =
+            '**${term('general', mode == Mode.cat && c.lost == null ? 'No cat' : 'No one')}**';
         final said = '$none ${phrase(c, test, 'their', mode: mode)}';
         final aux = _auxOf(test);
         // "No one was beside a table, and neither was the wallet": "there"
@@ -654,8 +660,10 @@ mixin EnStatements on WordingBase, EnCommon {
     String named(int k) => objectMark(c.kinds[k], ruleObjectName(c, k));
     return switch (form) {
       ClimbForm.every => 'Cats can sit on every object.',
+      // "everything" (owner, 2026-12-09, R17: the pigs are no object;
+      // "every object except" until then).
       ClimbForm.except =>
-        'Cats can sit on every object except '
+        'Cats can sit on everything except '
             'the ${named(kinds.single)}.',
       // "on the crate and in the cardboard box" ([enInKinds]).
       ClimbForm.list =>

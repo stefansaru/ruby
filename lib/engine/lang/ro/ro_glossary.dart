@@ -54,7 +54,7 @@ roGlossary = <String, (String, String)>{
     'În',
     '**În** bucătărie înseamnă pe oricare căsuță a zonei cu acest nume. '
         'Pereții groși arată unde se termină o zonă, iar numele ei este '
-        'scris pe perete. La '
+        'scris pe o etichetă. La '
         'unele zone se spune **pe**, **la** sau **printre**: pe punte, la '
         'bar, printre movile. Înțelesul este același.',
   ),
@@ -177,7 +177,7 @@ roGlossary = <String, (String, String)>{
     // "În aceeași zonă înseamnă ..., oricât de departe unul de altul"
     // until then).
     'O **zonă** este tot ce se află între aceiași pereți groși; numele ei '
-        'este scris pe ea. Două căsuțe sunt în **aceeași zonă** dacă se află '
+        'este scris pe o etichetă. Două căsuțe sunt în **aceeași zonă** dacă se află '
         'între aceiași pereți, oricât de departe ar fi una de alta.',
   ),
   'alone': (

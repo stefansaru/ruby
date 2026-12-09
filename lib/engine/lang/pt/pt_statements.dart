@@ -352,12 +352,17 @@ mixin PtStatements on WordingBase, PtNames, PtCommon {
             '$nao$tinha ${umObjeto(c, k, denied: neg, have: true)} '
             '${seu('na', line, d)}';
         if (neg || now || !c.canBeOnKind(k)) return had;
+        // "em cima dela", "dentro dele" (R40, 2026-12-09: "nela" read as
+        // the row or the column).
         final n = objectNoun(c, k);
-        final nele = contrair(
-          'em',
+        final dele = contrair(
+          'de',
           '${isFem(n) ? 'ela' : 'ele'}${isPlural(n) ? 's' : ''}',
         );
-        return '$had, mas **não** $estava $nele';
+        final inside =
+            ptInKinds.contains(c.kinds[k].name) || insideVehicle(c, k, mode);
+        return '$had, mas **não** $estava ${inside ? 'dentro' : 'em cima'} '
+            '$dele';
     }
   }
 
@@ -562,7 +567,11 @@ mixin PtStatements on WordingBase, PtNames, PtCommon {
         // the wallet wasn't there either."; "Contando a carteira, havia
         // exatamente 0 na canoa" until then). ", nem" as the denied
         // "Fora ela" says it, for every test.
-        return '**${term('general', 'Ninguém')}** '
+        // "Nenhum gato" for the cats (owner, 2026-12-09, R29).
+        final none = mode == Mode.cat && c.lost == null
+            ? 'Nenhum gato'
+            : 'Ninguém';
+        return '**${term('general', none)}** '
             '${phrase(c, test, Dono.grupo, mode: mode)}, nem $thing.';
       case Count(:final CellTest test, :final int count):
         // "Contando o rato, havia exatamente **1** na **Cozinha**":
@@ -584,12 +593,7 @@ mixin PtStatements on WordingBase, PtNames, PtCommon {
         // the people and the piggy bank. The total in the Pool was greater
         // than the total in the Bar."; "Contando o cofrinho, havia mais na
         // Piscina do que no Bar" until then).
-        final (String who, bool fem) = gente(
-          c,
-          mode,
-          const Selector.any(),
-          2,
-        );
+        final (String who, bool fem) = gente(c, mode, const Selector.any(), 2);
         return '$conte ${fem ? 'as' : 'os'} $who e $thing. O total '
             '${emArea(c, more)} era **${term('general', 'maior')}** do que '
             'o total ${emArea(c, fewer)}.';
@@ -698,8 +702,10 @@ mixin PtStatements on WordingBase, PtNames, PtCommon {
     // Each object named is a link to its card ([_naObject]).
     return switch (form) {
       ClimbForm.every => 'Os gatos podem ficar em qualquer objeto.',
+      // "em qualquer lugar" (owner, 2026-12-09, R17: the cows are no
+      // object).
       ClimbForm.except =>
-        'Os gatos podem ficar em qualquer objeto, '
+        'Os gatos podem ficar em qualquer lugar, '
             'exceto ${_naObject(c, kinds.single)}.',
       ClimbForm.list =>
         'Os gatos também podem ficar '

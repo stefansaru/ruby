@@ -487,7 +487,7 @@ Not run. Problem 32 and two rulings of the same evening.
 |---|---|---|---|
 | MT-33.1 | The find in each view | Each story (the ruby, a wallet; the mouse, a kitten; a Christmas case), letters view then faces view; look at the card and place the find. | Letters: the find is a black disc with its letter in a gold ring while it waits (`V`; `?` at Christmas). Faces: a thing's drawing whole with nothing round it, the mouse's head with a gold edge while it waits. Placed: no edge; on a wrong square a small red X in the corner (2026-12-03). |
 | MT-33.2 | The lightbulb on the cards | A card with more statements to give. | A lightbulb where the "+" was; it adds one statement; TalkBack says the same as before. |
-| MT-33.3 | The object card | Glossary, a bed (and a sofa, a long bench). | "If someone is standing on one of the squares, it is considered "on" the bed, not "beside" the adjacent bed square." with each object's own name. |
+| MT-33.3 | The object card | Glossary, a bed (and a sofa, a long bench). | "Someone on one of its squares is "on" the bed, not "beside" it." with each object's own name (shorter since 2026-12-09, R41). |
 
 ### MT-34: The lessons round (2026-12-02)
 

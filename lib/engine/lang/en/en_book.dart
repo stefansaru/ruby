@@ -51,9 +51,9 @@ mixin EnBook on WordingBase, EnCommon, EnStory {
     BookLine.nobodyOnNote => 'They fill their square. You can be beside one.',
     BookLine.areasTitle => 'The areas',
     BookLine.areasNote =>
-      'Not every grid has all of them. The name of an area is written on it.',
-    BookLine.canBeOnLead => 'You can be on:',
-    BookLine.nobodyOnLead => 'Nobody can be on:',
+      // "on a tag" (owner, 2026-12-09, R07: one word for where an area's
+      // name is, everywhere; "written on it" until then).
+      'Not every grid has all of them. The name of an area is on a tag.',
     BookLine.practice => 'Try ideas here',
     BookLine.solution => 'Solution',
     BookLine.solutions => 'Solutions',
@@ -177,6 +177,17 @@ mixin EnBook on WordingBase, EnCommon, EnStory {
       Mode.detective => 'At most one person per row and column.',
       Mode.cat => 'At most one cat per row and column.',
       Mode.christmas => 'At most one character per row and column.',
+    },
+    // Per story (owner, 2026-12-09, B4); the detective's as before.
+    BookModeLine.canBeOnLead => switch (mode) {
+      Mode.detective => 'You can be on:',
+      Mode.cat => 'Cats can be on:',
+      Mode.christmas => 'Characters can be on:',
+    },
+    BookModeLine.nobodyOnLead => switch (mode) {
+      Mode.detective => 'Nobody can be on:',
+      Mode.cat => 'No cat can be on:',
+      Mode.christmas => 'No character can be on:',
     },
   };
 

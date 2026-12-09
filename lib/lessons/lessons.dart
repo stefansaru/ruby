@@ -38,7 +38,7 @@ clue C is col 3
 solution A=1:2:2 B=1:1:4 C=1:4:3 V=1:3:1
 ''',
     steps: <LessonStep>[
-      LessonStep.say('The scene', "This is where {V} went missing. Thick walls split the squares into [[area|areas]]. Each area's name hangs on a tab.", spot: Spot.grid()),
+      LessonStep.say('The scene', "This is where {V} went missing. Thick walls split the squares into [[area|areas]]. Each area's name is on a tag.", spot: Spot.grid()),
       LessonStep.say('The cards', 'Everyone who was here has a card. What a card says is true, and it tells you where that {one} was.', spot: Spot.cards()),
       LessonStep.say('Your goal', "Find everyone's square. Exactly one of them was alone in an [[area|area]] with {V}: that is {culprit}.", spot: Spot.card('V')),
       LessonStep.say('{A} was on a chair', '**On** an object means being on the square that holds it. This scene has one chair, in the Kitchen.', spot: Spot.squares(<String>['B2'])),

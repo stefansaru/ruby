@@ -16,7 +16,7 @@ const Map<String, String> itLessons = <String, String>{
       'Obiettivo, griglia, schede e come posizionare le pedine',
   'The scene':
       'Il luogo',
-  "This is where {V} went missing. Thick walls split the squares into [[area|areas]]. Each area's name hangs on a tab.":
+  "This is where {V} went missing. Thick walls split the squares into [[area|areas]]. Each area's name is on a tag.":
       "Qui si sono perse le tracce {V:di}. I muri spessi dividono le caselle in [[area|zone]]. Il nome di ogni zona è scritto su un'etichetta.",
   'The cards':
       'Le schede',

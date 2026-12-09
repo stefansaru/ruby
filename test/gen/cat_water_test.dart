@@ -80,13 +80,19 @@ void main() {
       expect(water, greaterThan(0));
     });
 
-    test('GEN-081 a Cats case with a bathtub says the water line with the '
-        'bath once, in every language, water area '
-        'or not, and its climbing line does not name the bath again', () {
+    test('GEN-081 a Cats case with a bathtub says the bath line once, in '
+        'every language: with a water area "not even the bathtub", without '
+        'one "Cats don\'t go in the bathtub." (owner, 2026-12-09, B6), and '
+        'its climbing line does not name the bath again', () {
       const bath = <Language, String>{
         Language.enGb: "Cats don't go in the water, not even the bathtub.",
         Language.enUs: "Cats don't go in the water, not even the bathtub.",
         Language.ro: 'Pisicile nu intră în apă, nici măcar în cadă.',
+      };
+      const bathOnly = <Language, String>{
+        Language.enGb: "Cats don't go in the bathtub.",
+        Language.enUs: "Cats don't go in the bathtub.",
+        Language.ro: 'Pisicile nu intră în cadă.',
       };
       var seen = 0;
       var dry = 0;
@@ -98,16 +104,20 @@ void main() {
           final lines = w.rules(c, Mode.cat).map(plainText).toList();
           final where = '${c.id} ${language.name}';
           final said = lines.where(
-            (String l) => l == w.catsWaterBathRule || l == w.catsWaterRule,
+            (String l) =>
+                l == w.catsWaterBathRule ||
+                l == w.catsBathRule ||
+                l == w.catsWaterRule,
           );
           if (!hasBath(c)) {
             expect(lines, isNot(contains(w.catsWaterBathRule)), reason: where);
+            expect(lines, isNot(contains(w.catsBathRule)), reason: where);
             continue;
           }
-          expect(said, <String>[w.catsWaterBathRule], reason: where);
-          if (bath[language] != null) {
-            expect(w.catsWaterBathRule, bath[language], reason: where);
-          }
+          final line = water ? w.catsWaterBathRule : w.catsBathRule;
+          expect(said, <String>[line], reason: where);
+          final want = (water ? bath : bathOnly)[language];
+          if (want != null) expect(line, want, reason: where);
           final climb = climbLine(c);
           if (climb != null) {
             expect(climb.$1, ClimbForm.list, reason: where);

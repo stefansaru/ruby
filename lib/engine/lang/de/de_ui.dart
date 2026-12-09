@@ -66,6 +66,7 @@ mixin DeUi on WordingBase, DeCommon, DeStatements {
             'gefunden.',
         'thing',
       ),
+      (caseRuleLine, 'person'),
     ],
     Mode.cat => <(String, String)>[
       ('Nie zwei Katzen in einer Zeile oder einer Spalte.', 'cat'),
@@ -75,6 +76,7 @@ mixin DeUi on WordingBase, DeCommon, DeStatements {
         'Die einzige Katze im selben Bereich wie die Maus hat sie gefunden.',
         'mouse',
       ),
+      (caseRuleLine, 'cat'),
     ],
     Mode.christmas => <(String, String)>[
       ('Nie zwei Figuren in einer Zeile oder einer Spalte.', 'friend'),
@@ -92,14 +94,16 @@ mixin DeUi on WordingBase, DeCommon, DeStatements {
             'hat ihn gefunden.',
         'thing',
       ),
-      // The English "Each case may add its own rule, shown under the grid."
-      // (owner, 2026-12-08). Agent draft (TODO 142).
-      (
-        'Jeder Fall kann eine eigene Regel haben; sie steht unter dem Raster.',
-        'friend',
-      ),
+      (caseRuleLine, 'friend'),
     ],
   };
+
+  /// The English "Each case may add its own rule, shown above the
+  /// statements." on all three doors (owner, 2026-12-09, R18; "...; sie
+  /// steht unter dem Raster.", Christmas only, until then). Agent draft
+  /// (TODO 142).
+  static const String caseRuleLine =
+      'Jeder Fall kann eine eigene Regel haben; sie steht über den Aussagen.';
 
   /// The lines of an object's card, in one story (GEN-078).
   @override
@@ -220,6 +224,22 @@ mixin DeUi on WordingBase, DeCommon, DeStatements {
   @override
   String get catsWaterBathRule =>
       'Katzen gehen nicht ins Wasser, nicht einmal in die Badewanne.';
+
+  /// A bathtub and no water (owner, 2026-12-09, B6). Agent draft.
+  @override
+  String get catsBathRule => 'Katzen gehen nicht in die Badewanne.';
+
+  /// A boat or a raft on the water (owner, 2026-12-09, R16). Agent draft.
+  @override
+  String catsWaterFloatRule(CatFloat float) {
+    final where = switch (float) {
+      CatFloat.boat => 'in einem Boot',
+      CatFloat.raft => 'auf einem Floß',
+      CatFloat.both => 'in einem Boot oder auf einem Floß',
+    };
+    return 'Katzen gehen nicht ins Wasser, aber sie können $where sitzen.';
+  }
+
   @override
   String get catsWaterWord => 'Wasser';
   @override
@@ -294,8 +314,10 @@ mixin DeUi on WordingBase, DeCommon, DeStatements {
       ? 'Eine Katze kann ${deInKinds.contains(object) ? 'darin' : 'darauf'} '
             'sein.'
       // "darin" for the bathtub too, as English (owner, 2026-12-07,
-      // problem 118; ChatGPT review and agent, second round).
-      : 'Jemand kann ${deInKinds.contains(object) ? 'darin' : 'darauf'} '
+      // problem 118; ChatGPT review and agent, second round), and for a
+      // vehicle (owner, 2026-12-09, R08).
+      : 'Jemand kann '
+            '${deInKinds.contains(object) || vehicleKinds.contains(object) ? 'darin' : 'darauf'} '
             'sein.';
 
   /// One sentence, the size in it (owner, 2026-12-04, problem 76): "Er
@@ -351,13 +373,22 @@ mixin DeUi on WordingBase, DeCommon, DeStatements {
           '$the, nicht „neben“ $other.';
     }
     // The owner's wording of 2026-12-01 for the bed, with each object's
-    // own name; "in" the bathtub (owner, 2026-12-07, problem 118).
+    // own name; "in" the bathtub (owner, 2026-12-07, problem 118). Shorter
+    // since 2026-12-09 (owner, R41): "Wer auf einem seiner Felder steht,
+    // ist „auf“ dem Bett, nicht „neben“ ihm."
+    final its = dePoss(n.g, 'er');
+    final him = switch (n.g) {
+      'f' => 'ihr',
+      'p' => 'ihnen',
+      _ => 'ihm',
+    };
     if (deInKinds.contains(object)) {
-      return '$covers Wer auf einem der Felder ist, gilt als „in“ $the, '
-          'nicht als „neben“ $other.';
+      // "auf einem ihrer Felder": one is on a square (ChatGPT, 2026-12-09).
+      return '$covers Wer auf einem $its Felder ist, ist „in“ $the, '
+          'nicht „neben“ $him.';
     }
-    return '$covers Wer auf einem der Felder steht, gilt als „auf“ $the, '
-        'nicht als „neben“ $other.';
+    return '$covers Wer auf einem $its Felder steht, ist „auf“ $the, '
+        'nicht „neben“ $him.';
   }
 
   // ---- lessons ------------------------------------------------------

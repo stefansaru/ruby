@@ -26,7 +26,7 @@ brGlossary = <String, (String, String)>{
   ),
   'in': (
     'Em uma área',
-    '**Na** Cozinha ou **no** Jardim: estar em uma área quer dizer estar em qualquer quadrado dela. As paredes grossas mostram onde a área termina, e o nome dela está escrito na parede.',
+    '**Na** Cozinha ou **no** Jardim: estar em uma área quer dizer estar em qualquer quadrado dela. As paredes grossas mostram onde a área termina, e o nome dela fica em uma plaquinha.',
   ),
   'on': (
     'Em um objeto',
@@ -103,7 +103,7 @@ brGlossary = <String, (String, String)>{
   ),
   'samearea': (
     'Mesma área',
-    'Uma **área** é tudo o que fica dentro das mesmas paredes grossas; o nome dela está escrito na parede. Na **mesma área** quer dizer dentro das mesmas paredes, por mais longe que seja.',
+    'Uma **área** é tudo o que fica dentro das mesmas paredes grossas; o nome dela fica em uma plaquinha. Na **mesma área** quer dizer dentro das mesmas paredes, por mais longe que seja.',
   ),
   'alone': (
     'Sozinho, sozinha',
@@ -186,7 +186,12 @@ ptGlossary = <String, (String, String)>{
   ),
   'in': (
     'Numa área',
-    '**Na** Cozinha ou **no** Jardim: estar numa área quer dizer estar em qualquer quadrado dela. As paredes grossas mostram onde a área acaba, e o nome dela está escrito na parede.',
+    '**Na** Cozinha ou **no** Jardim: estar numa área quer dizer estar em qualquer quadrado dela. As paredes grossas mostram onde a área acaba, e o nome dela está numa etiqueta.',
+  ),
+  // "numa etiqueta", as the area card (owner, 2026-12-09, R07).
+  'samearea': (
+    'Mesma área',
+    'Uma **área** é tudo o que fica dentro das mesmas paredes grossas; o nome dela está numa etiqueta. Na **mesma área** quer dizer dentro das mesmas paredes, por mais longe que seja.',
   ),
   'on': (
     'Num objeto',

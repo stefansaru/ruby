@@ -55,9 +55,7 @@ mixin EsBook on WordingBase, EsNames {
     BookLine.areasTitle => 'Las zonas',
     BookLine.areasNote =>
       'No todos los tableros las tienen todas. El nombre de una zona está '
-          'escrito en ella.',
-    BookLine.canBeOnLead => 'Puedes estar sobre:',
-    BookLine.nobodyOnLead => 'Nadie puede estar sobre:',
+          'en una etiqueta.',
     BookLine.practice => 'Prueba aquí tus ideas',
     BookLine.solution => 'Solución',
     BookLine.solutions => 'Soluciones',
@@ -194,6 +192,17 @@ mixin EsBook on WordingBase, EsNames {
       Mode.detective => 'Como mucho una persona por fila y por columna.',
       Mode.cat => 'Como mucho un gato por fila y por columna.',
       Mode.christmas => 'Como mucho un personaje por fila y por columna.',
+    },
+    // Per story (owner, 2026-12-09, B4). Agent draft.
+    BookModeLine.canBeOnLead => switch (mode) {
+      Mode.detective => 'Puedes estar sobre:',
+      Mode.cat => 'Los gatos pueden estar sobre:',
+      Mode.christmas => 'Los personajes pueden estar sobre:',
+    },
+    BookModeLine.nobodyOnLead => switch (mode) {
+      Mode.detective => 'Nadie puede estar sobre:',
+      Mode.cat => 'Ningún gato puede estar sobre:',
+      Mode.christmas => 'Ningún personaje puede estar sobre:',
     },
   };
 

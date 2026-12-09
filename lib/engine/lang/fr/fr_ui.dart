@@ -126,6 +126,7 @@ mixin FrUi on WordingBase, FrCommon {
         "La seule personne dans la même zone que le rubis l'a trouvé.",
         'thing',
       ),
+      (caseRuleLine, 'person'),
     ],
     Mode.cat => <(String, String)>[
       // owner, 2026-12-06 (review walkthrough): never two, as a grid may have an empty column.
@@ -134,10 +135,8 @@ mixin FrUi on WordingBase, FrCommon {
       (catsWaterRule, 'cat'),
       // « seul avec », the glossary's term; « Le chat seul dans une zone
       // avec » read as a lonely cat (ChatGPT review + agent, 2026-12-07).
-      (
-        "Le seul chat dans la même zone que la souris l'a trouvée.",
-        'mouse',
-      ),
+      ("Le seul chat dans la même zone que la souris l'a trouvée.", 'mouse'),
+      (caseRuleLine, 'cat'),
     ],
     Mode.christmas => <(String, String)>[
       // owner, 2026-12-06 (review walkthrough): never two, as a grid may have an empty column.
@@ -156,14 +155,17 @@ mixin FrUi on WordingBase, FrCommon {
         "Le seul personnage dans la même zone que l'objet perdu l'a trouvé.",
         'thing',
       ),
-      // The English "Each case may add its own rule, shown under the grid."
-      // (owner, 2026-12-08). Agent draft (TODO 142).
-      (
-        'Chaque enquête peut ajouter sa propre règle, écrite sous la grille.',
-        'friend',
-      ),
+      (caseRuleLine, 'friend'),
     ],
   };
+
+  /// The English "Each case may add its own rule, shown above the
+  /// statements." on all three doors (owner, 2026-12-09, R18; "..., écrite
+  /// sous la grille.", Christmas only, until then), as lesson 13 says it.
+  /// Agent draft (TODO 142).
+  static const String caseRuleLine =
+      'Chaque enquête peut ajouter sa propre règle, affichée au-dessus des '
+      'déclarations.';
 
   /// The lines of an object's card in one story (GEN-078): agent draft of
   /// the owner's English of 2026-12-05 (TODO 142).
@@ -315,6 +317,24 @@ mixin FrUi on WordingBase, FrCommon {
   @override
   String get catsWaterBathRule =>
       frTypo("Les chats ne vont pas dans l'eau, pas même dans la baignoire.");
+
+  /// A bathtub and no water (owner, 2026-12-09, B6). Agent draft.
+  @override
+  String get catsBathRule => frTypo('Les chats ne vont pas dans la baignoire.');
+
+  /// A boat or a raft on the water (owner, 2026-12-09, R16). Agent draft.
+  @override
+  String catsWaterFloatRule(CatFloat float) {
+    final where = switch (float) {
+      CatFloat.boat => 'dans une barque',
+      CatFloat.raft => 'sur un radeau',
+      CatFloat.both => 'dans une barque ou sur un radeau',
+    };
+    return frTypo(
+      "Les chats ne vont pas dans l'eau, mais ils peuvent s'asseoir $where.",
+    );
+  }
+
   // The word the rule line links to the case's water (problem 111).
   @override
   String get catsWaterWord => 'eau';
@@ -400,9 +420,11 @@ mixin FrUi on WordingBase, FrCommon {
       // kinds a cat is in ([frInKinds]). Agent draft (TODO 142).
       // « dedans » for everyone in the bathtub (owner, 2026-12-07, problem
       // 118; ChatGPT review, 2026-12-07: the card still said « dessus »).
+      // « dedans » for a person in a vehicle (owner, 2026-12-09, R08).
       mode == Mode.cat
       ? 'Un chat peut être ${frInKinds.contains(object) ? 'dedans' : 'dessus'}.'
-      : 'On peut être ${frInKinds.contains(object) ? 'dedans' : 'dessus'}.';
+      : 'On peut être '
+            '${frInKinds.contains(object) || vehicleKinds.contains(object) ? 'dedans' : 'dessus'}.';
   @override
   String objectBlocks(
     String object, {
@@ -465,17 +487,18 @@ mixin FrUi on WordingBase, FrCommon {
     }
     // "in" the bathtub, as the English (owner, 2026-12-07, problem 118;
     // ChatGPT review, 2026-12-07: « sur » la baignoire until then).
+    // Shorter since 2026-12-09 (owner, R41: "Someone on one of its squares
+    // is "on" the bed, not "beside" it.").
+    final its = plural ? 'leurs' : 'ses';
     if (frInKinds.contains(object)) {
       return frTypo(
-        "$covers Si quelqu'un est sur l'une de ces cases, il est "
-        '« dans » $the, pas « à côté » $other $ofIt.',
+        "$covers Quelqu'un dans l'une de $its cases est « dans » $the, pas "
+        '« à côté ».',
       );
     }
-    // The meaning of the owner's English of 2026-12-01: on one of the
-    // squares is "on" the object, not "beside" the object's other square.
     return frTypo(
-      "$covers Si quelqu'un se tient sur l'une de ces cases, il est "
-      '« sur » $the, pas « à côté » $other $ofIt.',
+      "$covers Quelqu'un sur l'une de $its cases est « sur » $the, pas "
+      '« à côté ».',
     );
   }
 

@@ -19,8 +19,8 @@ const Map<String, String> ptptLessons = <String, String>{
   // ---- lesson-01 ----
   'The goal, the grid, the cards, and placing everyone':
       'O objetivo, a grelha, as cartas e como colocar toda a gente',
-  "This is where {V} went missing. Thick walls split the squares into [[area|areas]]. Each area's name hangs on a tab.":
-      'Foi aqui que {V} desapareceu. Paredes grossas dividem os quadrados em [[area|áreas]]. O nome de cada área está numa pequena placa.',
+  "This is where {V} went missing. Thick walls split the squares into [[area|areas]]. Each area's name is on a tag.":
+      'Foi aqui que {V} desapareceu. Paredes grossas dividem os quadrados em [[area|áreas]]. O nome de cada área está numa etiqueta.',
   'Everyone who was here has a card. What a card says is true, and it tells you where that {one} was.':
   // ChatGPT + Gemini review, 2026-12-06: plainer for a child. ChatGPT
   // review, 2026-12-07: plainer still, no comma before "e".

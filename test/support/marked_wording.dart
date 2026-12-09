@@ -55,6 +55,7 @@ const List<String> markedGetters = <String>[
   'noticeNoCat',
   'catsWaterRule',
   'catsWaterBathRule',
+  'catsBathRule',
   'noticeMisfit',
   'noticeSolved',
   'noticeNoRandomCase',
@@ -166,6 +167,11 @@ class MarkedWording extends WordingEnGb {
   String get catsWaterRule => _m(super.catsWaterRule);
   @override
   String get catsWaterBathRule => _m(super.catsWaterBathRule);
+  @override
+  String get catsBathRule => _m(super.catsBathRule);
+  @override
+  String catsWaterFloatRule(CatFloat float) =>
+      _m(super.catsWaterFloatRule(float));
   @override
   String get noticeMisfit => _m(super.noticeMisfit);
   @override

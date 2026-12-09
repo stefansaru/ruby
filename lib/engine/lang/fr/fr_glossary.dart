@@ -43,7 +43,7 @@ frGlossary = <String, (String, String)>{
     'Dans',
     "**Dans** une zone veut dire sur n'importe quelle case de cette zone. "
         "Les murs épais montrent où une zone s'arrête, et son nom est "
-        'écrit sur son mur. Selon le lieu, on dit aussi **sur** la Place '
+        'sur une étiquette. Selon le lieu, on dit aussi **sur** la Place '
         'ou **au** Café : le sens est le même.',
   ),
   // "On peut être sur": a rug does not "porter quelqu'un" (ChatGPT +
@@ -157,7 +157,7 @@ frGlossary = <String, (String, String)>{
   'samearea': (
     'Même zone',
     "Une **zone**, c'est tout ce qui est entre les mêmes murs épais ; son "
-        'nom est écrit dessus. Dans la **même zone** veut dire entre les '
+        'nom est sur une étiquette. Dans la **même zone** veut dire entre les '
         "mêmes murs, même très loin l'un de l'autre.",
   ),
   'alone': (

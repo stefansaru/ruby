@@ -55,10 +55,8 @@ mixin ItBook on WordingBase, ItNames {
           'oggetti.',
     BookLine.areasTitle => 'Le zone',
     BookLine.areasNote =>
-      'Non tutte le zone compaiono in ogni griglia. In ogni zona trovi '
-          'scritto il suo nome.',
-    BookLine.canBeOnLead => 'Puoi stare su:',
-    BookLine.nobodyOnLead => 'Nessuno può stare su:',
+      'Non tutte le zone compaiono in ogni griglia. Il nome di ogni zona è '
+          "scritto su un'etichetta.",
     BookLine.practice => 'Fai qui le tue prove',
     BookLine.solution => 'Soluzione',
     BookLine.solutions => 'Soluzioni',
@@ -196,6 +194,17 @@ mixin ItBook on WordingBase, ItNames {
       Mode.detective => 'Al massimo una persona per riga e per colonna.',
       Mode.cat => 'Al massimo un gatto per riga e per colonna.',
       Mode.christmas => 'Al massimo un personaggio per riga e per colonna.',
+    },
+    // Per story (owner, 2026-12-09, B4). Agent draft.
+    BookModeLine.canBeOnLead => switch (mode) {
+      Mode.detective => 'Puoi stare su:',
+      Mode.cat => 'I gatti possono stare su:',
+      Mode.christmas => 'I personaggi possono stare su:',
+    },
+    BookModeLine.nobodyOnLead => switch (mode) {
+      Mode.detective => 'Nessuno può stare su:',
+      Mode.cat => 'Nessun gatto può stare su:',
+      Mode.christmas => 'Nessun personaggio può stare su:',
     },
   };
 

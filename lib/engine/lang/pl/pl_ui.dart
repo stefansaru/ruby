@@ -174,6 +174,7 @@ mixin PlUi on WordingBase, PlNames {
           'Jedyna osoba w tym samym obszarze co rubin go znalazła.',
           'thing',
         ),
+        (caseRuleLine, 'person'),
       ],
       Mode.cat => <(String, String)>[
         // owner, 2026-12-06 (review walkthrough): never two, as a grid may
@@ -188,6 +189,7 @@ mixin PlUi on WordingBase, PlNames {
         // sounds stressed once the line has no comma; "..., znalazł ją" from
         // the review of 2026-12-06 until then).
         ('Jedyny kot w tym samym obszarze co myszka ją znalazł.', 'mouse'),
+        (caseRuleLine, 'cat'),
       ],
       // "Postać", the Christmas word (TODO 145), not "przyjaciel" (ChatGPT +
       // Gemini review, 2026-12-06).
@@ -211,12 +213,7 @@ mixin PlUi on WordingBase, PlNames {
               'ją znalazła.',
           'thing',
         ),
-        // The English "Each case may add its own rule, shown under the
-        // grid." (owner, 2026-12-08). Agent draft (TODO 142).
-        (
-          'Każda sprawa może mieć własną regułę, podaną pod planszą.',
-          'friend',
-        ),
+        (caseRuleLine, 'friend'),
       ],
     })
       (plTie(line), about),
@@ -264,7 +261,8 @@ mixin PlUi on WordingBase, PlNames {
       // agent, 2026-12-07).
       ObjectUse.catsOnTop =>
         catIn ? 'Koty mogą być $inIt.' : 'Koty mogą siedzieć na wierzchu.',
-      ObjectUse.catsOn => catIn ? 'Koty mogą być $inIt.' : 'Koty mogą $onIt siedzieć.',
+      ObjectUse.catsOn =>
+        catIn ? 'Koty mogą być $inIt.' : 'Koty mogą $onIt siedzieć.',
       ObjectUse.noCat => 'Żaden kot nie może tu być.',
       ObjectUse.reindeerFrosty => 'Renifery i Frosty nie mogą tu być.',
     });
@@ -381,8 +379,30 @@ mixin PlUi on WordingBase, PlNames {
   /// With a bathtub on the grid (owner, 2026-12-08; GEN-081).
   // Agent draft (TODO 142).
   @override
-  String get catsWaterBathRule =>
-      'Koty nie wchodzą do wody, nawet do wanny.';
+  String get catsWaterBathRule => 'Koty nie wchodzą do wody, nawet do wanny.';
+
+  /// The English "Each case may add its own rule, shown above the
+  /// statements." on all three doors (owner, 2026-12-09, R18; "...,
+  /// podaną pod planszą.", Christmas only, until then). Agent draft (TODO
+  /// 142).
+  static const String caseRuleLine =
+      'Każda sprawa może mieć własną regułę, podaną nad wypowiedziami.';
+
+  /// A bathtub and no water (owner, 2026-12-09, B6). Agent draft.
+  @override
+  String get catsBathRule => 'Koty nie wchodzą do wanny.';
+
+  /// A boat or a raft on the water (owner, 2026-12-09, R16). Agent draft.
+  @override
+  String catsWaterFloatRule(CatFloat float) {
+    final where = switch (float) {
+      CatFloat.boat => 'w łódce',
+      CatFloat.raft => 'na tratwie',
+      CatFloat.both => 'w łódce albo na tratwie',
+    };
+    return plTie('Koty nie wchodzą do wody, ale mogą siedzieć $where.');
+  }
+
   // The word the rule line links to the case's water (problem 111).
   @override
   String get catsWaterWord => 'wody';
@@ -530,9 +550,16 @@ mixin PlUi on WordingBase, PlNames {
     }
     // The meaning of the owner's English of 2026-12-01: on one of the
     // squares is "on" the object, not "beside" the square next to it.
+    // Shorter since 2026-12-09 (owner, R41: "Someone on one of its squares
+    // is "on" the bed, not "beside" it.").
     final stands = o.prep == 'w' ? 'jest' : 'stoi';
+    final it = switch (o.g) {
+      G.f => 'niej',
+      G.pv || G.pn => 'nich',
+      _ => 'niego',
+    };
     return '$covers Kto $stands na jednym z tych pól, jest „${_onIt(o)}”, a '
-        'nie „obok” sąsiedniego pola ${o.gen}.';
+        'nie „obok” $it.';
   }
 
   /// Same as in English on purpose: Polish words that English has too.

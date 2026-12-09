@@ -158,7 +158,8 @@ victim V Vera f
           describeStep(c, s, mode: mode);
       expect(
         say(LogicStep(Technique.lastInLine, person: 1, line: (0, true, 2))),
-        '**Row 3** must hold someone, and only **Ben** can still be there.',
+        '**Row 3** must hold someone, and only **Ben** is still possible '
+        'there.',
       );
       expect(
         say(LogicStep(Technique.lastInLine, person: 1, line: (0, false, 2))),
@@ -269,14 +270,15 @@ victim V Vera f
           c,
           LogicStep(Technique.lastInLine, person: 1, line: (0, true, 0)),
         ),
-        '**Row 1** must hold someone, and only **Ben** can still be there.',
+        '**Row 1** must hold someone, and only **Ben** is still possible '
+        'there.',
       );
       expect(
         describeStep(
           c,
           LogicStep(Technique.lastInLine, person: 1, line: (0, false, 3)),
         ),
-        '**Column 4** must hold someone, and only **Ben** can still be '
+        '**Column 4** must hold someone, and only **Ben** is still possible '
         'there.',
       );
       // APP-GAM-014: the column first, both numbers.

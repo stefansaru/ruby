@@ -239,13 +239,20 @@ mixin RoHints on WordingBase, RoNames, RoCommon, RoStatements, RoStory {
         '${piece(c, person, mode)} nu poate fi acolo.';
   }
 
-  /// "Căsuța **coloana 5, rândul 2** are ...: a fi **pe** el nu înseamnă a
-  /// fi **lângă** el." (GEN-068, 2026-12-04; agent draft.)
+  /// "Căsuța **coloana 5, rândul 2** are ...: a fi **pe** ea nu înseamnă
+  /// a fi **lângă** ea." (GEN-068, 2026-12-04; agent draft.) The pronoun
+  /// agrees with the object's noun, and one is "în" what the statements
+  /// say "în" (R38, 2026-12-09: "pe el" for every object until then).
   @override
   String hintOnNotBeside(CaseDef c, int cell, int kind, Mode mode) {
-    final what = stripLinks(phrase(c, OnKind(kind), now: true, mode: mode));
-    return 'Căsuța **${square(c, cell)}** $what: a fi **pe** el nu înseamnă '
-        'a fi **lângă** el.';
+    // The object first, as the English of 2026-12-09 (R42; ChatGPT, the
+    // same day: "Scaunul se află în căsuța de la coloana 2, rândul 4.").
+    final n = objectNoun(c, kind);
+    final it = n.it;
+    final on = roIn(c, kind, mode) ? 'în' : 'pe';
+    return '**${capital(n.def)}** se află în căsuța de la '
+        '**${square(c, cell)}**: a fi **$on** $it nu înseamnă a fi '
+        '**lângă** $it.';
   }
 
   @override

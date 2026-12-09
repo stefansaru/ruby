@@ -104,7 +104,9 @@ same position; everyone except; statements
 about everyone; no touching; one false statement ("one liar" until 2026-12-08, owner). The last four have no picture.
 
 **In** (id `in`, added 2026-12-01) reads: "**In** an area means on any square of that
-area. The thick walls show where an area ends, and its name is written on its wall." Its
+area. The thick walls show where an area ends, and its name is on a tag." ("written on
+its wall" until 2026-12-09: the owner's ruling R07, one word for where an area's name is,
+"on a tag", in the glossary, lesson 1 and the books; "Same area" says it too.) Its
 picture is a Kitchen and a Garden with the Kitchen lit and two Garden squares next to the
 wall crossed.
 
@@ -175,7 +177,7 @@ and the books' glossary say the same text, so the three agree.
 tappable", carried through on the afternoon of 2026-12-07):
 
 - The cats' climbing line (`catsClimbLine`) links each object it names: "Cats can sit on
-  every object except the [[obj:block:clothes rack|clothes rack]]."
+  everything except the [[obj:block:clothes rack|clothes rack]]."
 - The cats' water line links its word for the water to the case's one closed area
   (`catsWaterLine` and `catsWaterWord` in base.dart; the word in each language's `_ui`
   file: water, agua, eau, wody, água, apă): "Cats don't go in the [[water:1|water]]." With
@@ -265,7 +267,8 @@ An object has no written term. Its card (`ObjectCard`) is made from the object i
   `drawingsOfObject` in `lib/widgets/term_picture.dart`, which makes the grid's own
   choices). A plain box, light or dark, when there is none;
 - its name;
-- "Someone can be on it." or, for one that blocks, ONE sentence with its size: "It
+- "Someone can be on it." ("Someone can be in it." for a vehicle, the bathtub and the
+  tent since 2026-12-09, owner, R08; a cat's card "A cat can be on it.") or, for one that blocks, ONE sentence with its size: "It
   fills its square: nobody can be there.", "It fills both its squares: nobody can be
   there.", "It fills all 3 of its squares: nobody can be there.", "It fills all its
   squares (2 or 3): nobody can be there." (owner, 2026-12-04, `input/problem76.jpeg`:

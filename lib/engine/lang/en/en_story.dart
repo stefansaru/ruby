@@ -229,12 +229,14 @@ mixin EnHints on WordingBase, EnCommon, EnStatements, EnStory {
         '${piece(c, person, mode)} cannot be there.';
   }
 
-  /// "**Column 5, row 2** is on the **seat with a table**, and **on** is
-  /// not **beside**." (GEN-047, GEN-068; approved by the owner 2026-12-04.)
+  /// "The **seat with a table** stands on **column 5, row 2**, and **on**
+  /// is not **beside**." (GEN-047, GEN-068; approved by the owner
+  /// 2026-12-04; the object first since 2026-12-09, owner, R42: "**Column
+  /// 5, row 2** is on the **seat with a table**, ..." until then.)
   @override
   String hintOnNotBeside(CaseDef c, int cell, int kind, Mode mode) =>
-      '**${capital(square(c, cell))}** is on the '
-      '**${objectName(c, kind)}**, and **on** is not **beside**.';
+      'The **${objectName(c, kind)}** stands on '
+      '**${square(c, cell)}**, and **on** is not **beside**.';
 
   @override
   String hintTakeOff(CaseDef c, int person, Mode mode) {
@@ -306,8 +308,10 @@ mixin EnHints on WordingBase, EnCommon, EnStatements, EnStory {
         final (grid, isRow, index) = s.line!;
         final where = two ? ' of the ${gridName(c, grid)}' : '';
         final line = isRow ? '**Row ${index + 1}**' : '**Column ${index + 1}**';
+        // "is still possible there" (owner, 2026-12-09, R28: "only the
+        // sardine can can still be there" until then).
         return '$line$where must hold someone, and only ${named(s.person)} '
-            'can still be there.';
+            'is still possible there.';
       case Technique.oneFreeSquare:
         // The owner's sentence (2026-12-02): somebody stands on the one
         // free square of a line, not yet known who.

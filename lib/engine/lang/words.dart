@@ -113,12 +113,6 @@ enum BookLine {
   areasTitle,
   areasNote,
 
-  /// The lead of the line under a case's head that lists the objects one
-  /// can be on ("You can be on:"), and of the line of those nobody can.
-  /// The page puts a space and the names after it.
-  canBeOnLead,
-  nobodyOnLead,
-
   /// Over the practice grid of a case: "Try ideas here".
   practice,
 
@@ -192,6 +186,30 @@ enum BookModeLine {
   /// person per row and column." (owner, 2026-12-08; "One per row and per
   /// column." until then).
   onePerLine,
+
+  /// The lead of the line under a case's head that lists the objects one
+  /// can be on, and of the line of those nobody can. The page puts a space
+  /// and the names after it. Per story since 2026-12-09 (owner, B4): "You
+  /// can be on:" / "Nobody can be on:" for the detective, "Cats can be
+  /// on:" / "No cat can be on:", "Characters can be on:" / "No character
+  /// can be on:"; [BookLine] lines until then, under the same names, so
+  /// the key in `book.json` did not change.
+  canBeOnLead,
+  nobodyOnLead,
+}
+
+/// What floats on the water of a Cats case that a cat may sit on (GEN-070;
+/// owner, 2026-12-09, R16): the water line then says so ("Cats don't go in
+/// the water, but they can sit in a boat."; [Wording.catsWaterFloatRule]).
+enum CatFloat {
+  /// A boat, and no raft.
+  boat,
+
+  /// A raft, and no boat.
+  raft,
+
+  /// A boat and a raft.
+  both,
 }
 
 abstract class Wording {
@@ -651,6 +669,17 @@ abstract class Wording {
   /// approved English; GEN-081). It takes the place of the water line in
   /// such a case, and is said there even with no water area.
   String get catsWaterBathRule;
+
+  /// The bath line of a Cats case with a bathtub on its grid and no water
+  /// area: "Cats don't go in the bathtub." (owner, 2026-12-09, B6;
+  /// GEN-081). With a water area the case says [catsWaterBathRule].
+  String get catsBathRule;
+
+  /// [catsWaterRule] for a Cats case whose water holds a boat or a raft a
+  /// cat may sit on: "Cats don't go in the water, but they can sit in a
+  /// boat." (owner, 2026-12-09, R16; GEN-070), "... sit on a raft.", "...
+  /// sit in a boat or on a raft.".
+  String catsWaterFloatRule(CatFloat float);
   String get noticeMisfit;
   String get noticeSolved;
   String get noticeNoRandomCase;

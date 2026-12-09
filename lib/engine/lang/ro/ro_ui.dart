@@ -112,6 +112,7 @@ mixin RoUi on WordingBase, RoNames, RoCommon {
         'Singura persoană din aceeași zonă cu rubinul l-a găsit.',
         'thing',
       ),
+      (caseRuleLine, 'person'),
     ],
     Mode.cat => <(String, String)>[
       // owner, 2026-12-06 (review walkthrough): never two, as a grid may have an empty column.
@@ -120,6 +121,7 @@ mixin RoUi on WordingBase, RoNames, RoCommon {
       (catsWaterRule, 'cat'),
       // ChatGPT + Gemini review, 2026-12-06.
       ('Singura pisică din aceeași zonă cu șoricelul l-a găsit.', 'mouse'),
+      (caseRuleLine, 'cat'),
     ],
     Mode.christmas => <(String, String)>[
       // owner, 2026-12-06 (review walkthrough): never two, as a grid may have an empty column.
@@ -129,11 +131,17 @@ mixin RoUi on WordingBase, RoNames, RoCommon {
       ('Frosty nu intră niciodată în clădiri sau în vehicule.', 'frosty'),
       // ChatGPT + Gemini review, 2026-12-06.
       ('Singurul personaj din aceeași zonă cu lucrul pierdut l-a găsit.', 'thing'),
-      // The English "Each case may add its own rule, shown under the grid."
-      // (owner, 2026-12-08). Agent draft (TODO 142).
-      ('Fiecare caz poate avea și o regulă a lui, scrisă sub grilă.', 'friend'),
+      (caseRuleLine, 'friend'),
     ],
   };
+
+  /// The English "Each case may add its own rule, shown above the
+  /// statements." on all three doors (owner, 2026-12-09, R18; "...,
+  /// scrisă sub grilă.", Christmas only, until then). Agent draft (TODO
+  /// 142).
+  static const String caseRuleLine =
+      'Fiecare caz poate avea și o regulă a lui, scrisă deasupra '
+      'afirmațiilor.';
 
   /// The lines of an object's card, in one story (GEN-078). The owner's
   /// approved Romanian of 2026-12-05 for the car, the cats and the
@@ -275,6 +283,22 @@ mixin RoUi on WordingBase, RoNames, RoCommon {
   @override
   String get catsWaterBathRule =>
       'Pisicile nu intră în apă, nici măcar în cadă.';
+
+  /// A bathtub and no water (owner, 2026-12-09, B6: «Pisicile nu intră în
+  /// cadă.», the owner's).
+  @override
+  String get catsBathRule => 'Pisicile nu intră în cadă.';
+
+  /// A boat or a raft on the water (owner, 2026-12-09, R16). Agent draft.
+  @override
+  String catsWaterFloatRule(CatFloat float) {
+    final where = switch (float) {
+      CatFloat.boat => 'într-o barcă',
+      CatFloat.raft => 'pe o plută',
+      CatFloat.both => 'într-o barcă sau pe o plută',
+    };
+    return 'Pisicile nu intră în apă, dar pot sta $where.';
+  }
   // The word the rule line links to the case's water (problem 111).
   @override
   String get catsWaterWord => 'apă';
@@ -362,7 +386,13 @@ mixin RoUi on WordingBase, RoNames, RoCommon {
     // "în ea" for the bathtub, the one kind of [roInKinds] a person can be
     // in (owner, 2026-12-07, problem 118; ChatGPT review + agent,
     // 2026-12-07: the card said "pe ea" while the statements said "în cadă").
-    final on = roInKinds.contains(object) ? 'în' : 'pe';
+    // "Se poate sta în el." for a vehicle (owner, 2026-12-09, R08), but
+    // the sledges one sits on ([roOnVehicles]).
+    final on =
+        roInKinds.contains(object) ||
+            (vehicleKinds.contains(object) && !roOnVehicles.contains(object))
+        ? 'în'
+        : 'pe';
     return it == null
         ? '${on == 'în' ? 'În' : 'Pe'} acest obiect se poate sta.'
         : 'Se poate sta $on $it.';
@@ -418,9 +448,11 @@ mixin RoUi on WordingBase, RoNames, RoCommon {
     // ChatGPT + Gemini review, 2026-12-06 (was „pe ea”, „căsuța vecină”).
     // „în” the bathtub (owner, 2026-12-07, problem 118; ChatGPT review +
     // agent, 2026-12-07: it said „pe” obiect), as the English "in".
+    // Shorter since 2026-12-09 (owner, R41: "Someone on one of its squares
+    // is "on" the bed, not "beside" it.").
     final prep = roInKinds.contains(object) ? 'în' : 'pe';
-    return 'Acoperă $many căsuțe. Dacă cineva stă pe una dintre căsuțe, se '
-        'consideră că este „$prep” obiect, nu „lângă” $other.';
+    return 'Acoperă $many căsuțe. Cine este pe una dintre căsuțele sale este '
+        '„$prep” obiect, nu „lângă” el.';
   }
 
   /// What reads as in English on purpose: the working title, and names

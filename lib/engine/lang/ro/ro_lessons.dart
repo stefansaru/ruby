@@ -22,7 +22,7 @@ const Map<String, String> roLessons = <String, String>{
       'Scopul, grila, cartonașele și cum îi pui pe grilă',
   'The scene':
       'Locul întâmplării',
-  "This is where {V} went missing. Thick walls split the squares into [[area|areas]]. Each area's name hangs on a tab.":
+  "This is where {V} went missing. Thick walls split the squares into [[area|areas]]. Each area's name is on a tag.":
       'Aici a dispărut {V}. Pereții groși împart căsuțele în [[area|zone]]. Numele fiecărei zone este scris pe o etichetă.',
   'The cards':
       'Cartonașele',
@@ -88,8 +88,9 @@ const Map<String, String> roLessons = <String, String>{
   'The card with the thick border is **selected**: the next square you tap is theirs.':
       'Cartonașul cu chenar gros este cel **ales**: următoarea căsuță pe care o atingi este pentru cel de pe cartonaș.',
   'Choose someone else':
-      // owner, 2026-12-06 (review walkthrough).
-      'Alege alt personaj',
+      // owner, 2026-12-06 (review walkthrough); "pe altcineva" since
+      // 2026-12-09 (R39: "personaj" is the Christmas word).
+      'Alege pe altcineva',
   "You can place them in any order. Tap {C}'s card to select it.":
       // owner, 2026-12-06 (review walkthrough).
       'Îi poți pune pe grilă în orice ordine. Atinge cartonașul {C:gen} ca să-l alegi.',

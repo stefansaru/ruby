@@ -41,13 +41,38 @@ void main() {
     expect(w.bookLine(BookLine.practice), 'Try ideas here');
     expect(w.bookLine(BookLine.seeTitle), 'What you will see on the grid');
     expect(w.bookLine(BookLine.wordsTitle), 'What the words mean');
-    expect(w.bookLine(BookLine.canBeOnLead), 'You can be on:');
+    expect(
+      w.bookModeLine(BookModeLine.canBeOnLead, Mode.detective),
+      'You can be on:',
+    );
     expect(
       w.bookModeLine(BookModeLine.story, Mode.detective),
       'Something is lost. Everyone says where they were. One of them found '
       'it.',
     );
     expect(w.bookCase(12), 'Case 12');
+    // B4 (owner, 2026-12-09): the leads of a case's object lines per story;
+    // the keys in book.json stay canBeOnLead and nobodyOnLead.
+    expect(
+      w.bookModeLine(BookModeLine.nobodyOnLead, Mode.detective),
+      'Nobody can be on:',
+    );
+    expect(
+      w.bookModeLine(BookModeLine.canBeOnLead, Mode.cat),
+      'Cats can be on:',
+    );
+    expect(
+      w.bookModeLine(BookModeLine.nobodyOnLead, Mode.cat),
+      'No cat can be on:',
+    );
+    expect(
+      w.bookModeLine(BookModeLine.canBeOnLead, Mode.christmas),
+      'Characters can be on:',
+    );
+    expect(
+      w.bookModeLine(BookModeLine.nobodyOnLead, Mode.christmas),
+      'No character can be on:',
+    );
     expect(w.bookChapter(1), 'Chapter 1');
     expect(w.bookPage('10'), 'page 10');
     expect(w.bookPageAfter('10'), ': page 10.');

@@ -39,7 +39,7 @@ const Map<String, String> deLessons = <String, String>{
       'Das Ziel, das Raster, die Karten und das Setzen',
   'The scene':
       'Der Ort',
-  "This is where {V} went missing. Thick walls split the squares into [[area|areas]]. Each area's name hangs on a tab.":
+  "This is where {V} went missing. Thick walls split the squares into [[area|areas]]. Each area's name is on a tag.":
       'Hier ist {V} verschwunden. Dicke Wände teilen die Felder in [[area|Bereiche]]. Jeder Bereich hat seinen Namen auf einem Schild.',
   'The cards':
       'Die Karten',
@@ -586,7 +586,7 @@ const Map<String, String> deLessons = <String, String>{
   "The chairs: one is in {C}'s row and the other in {B}'s row. {A} was on neither. So 'on a chair' is the lie.":
       'Die Stühle: Einer ist in der Zeile {C:von}, der andere in der Zeile {B:von}. {A:Nom} war auf keinem. Also ist „auf einem Stuhl“ falsch.',
   "So {A}'s 'row 1' is true. Columns 1 and 3 are taken and a rose bush blocks the square in column 4.":
-      'Also stimmt bei {A:dat} „in Zeile 1“. Die Spalten 1 und 3 sind besetzt, und ein Rosenstrauch sperrt das Feld in Spalte 4.',
+      'Also stimmt die Aussage „in Zeile 1“. Die Spalten 1 und 3 sind besetzt, und ein Rosenstrauch sperrt das Feld in Spalte 4.',
   'When you are stuck':
       'Wenn du nicht weiterkommst',
   'Start with whoever has the fewest possible squares. Read every word again. Look along rows and columns. Or ask for a hint.':

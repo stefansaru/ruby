@@ -171,6 +171,10 @@ const Map<String, Set<String>> waitingForTheOwner = <String, Set<String>>{
     'table / work table',
     // The toy rack, the owner's word (2026-12-06, TODO 261: "Allow, as in Romanian").
     'drying rack / shelf',
+    // R34 (2026-12-09): the shop counter is the "comptoir-caisse", as the
+    // campaign proposed, so that it is no longer the crate's "caisse"; it
+    // is one more counter beside the "comptoir" (open for the owner).
+    'counter / shop counter',
   },
   'pl': <String>{
     'ball basket / bin',

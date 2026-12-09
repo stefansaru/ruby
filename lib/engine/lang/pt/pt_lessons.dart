@@ -24,7 +24,7 @@ const Map<String, String> ptbrLessons = <String, String>{
       'O objetivo, a grade, as cartas e como colocar todo mundo',
   'The scene':
       'A cena',
-  "This is where {V} went missing. Thick walls split the squares into [[area|areas]]. Each area's name hangs on a tab.":
+  "This is where {V} went missing. Thick walls split the squares into [[area|areas]]. Each area's name is on a tag.":
       'Foi aqui que {V} sumiu. Paredes grossas dividem os quadrados em [[area|áreas]]. O nome de cada área fica em uma plaquinha.',
   'The cards':
       'As cartas',

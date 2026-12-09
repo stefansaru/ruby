@@ -55,12 +55,8 @@ mixin PlBook on WordingBase, PlNames, PlStory {
       'Zajmują całe swoje pole. Możesz stanąć obok nich.',
     BookLine.areasTitle => 'Obszary',
     BookLine.areasNote =>
-      'Nie na każdej planszy znajdziesz wszystkie obszary. Na każdym '
-          'obszarze widnieje jego nazwa.',
-    // A list of names follows in the nominative: 'na' would ask for the
-    // locative, so the lead names the objects.
-    BookLine.canBeOnLead => 'Obiekty, na których możesz stanąć:',
-    BookLine.nobodyOnLead => 'Obiekty, na których nikt nie może stanąć:',
+      'Nie na każdej planszy znajdziesz wszystkie obszary. Nazwa każdego '
+          'obszaru jest na tabliczce.',
     BookLine.practice => 'Tu możesz sprawdzić swoje pomysły',
     BookLine.solution => 'Rozwiązanie',
     BookLine.solutions => 'Rozwiązania',
@@ -195,6 +191,20 @@ mixin PlBook on WordingBase, PlNames, PlStory {
       Mode.cat => 'Najwyżej jeden kot w każdym rzędzie i każdej kolumnie.',
       Mode.christmas =>
         'Najwyżej jedna postać w każdym rzędzie i każdej kolumnie.',
+    },
+    // Per story (owner, 2026-12-09, B4). A list of names follows in the
+    // nominative: 'na' would ask for the locative, so the lead names the
+    // objects. Agent draft.
+    BookModeLine.canBeOnLead => switch (mode) {
+      Mode.detective => 'Obiekty, na których możesz stanąć:',
+      Mode.cat => 'Obiekty, na których koty mogą być:',
+      // "być", where one is, not how (ChatGPT, 2026-12-09).
+      Mode.christmas => 'Obiekty, na których postacie mogą być:',
+    },
+    BookModeLine.nobodyOnLead => switch (mode) {
+      Mode.detective => 'Obiekty, na których nikt nie może stanąć:',
+      Mode.cat => 'Obiekty, na których żaden kot nie może być:',
+      Mode.christmas => 'Obiekty, na których żadna postać nie może być:',
     },
   };
 

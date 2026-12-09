@@ -65,12 +65,16 @@ mixin EnUi on WordingBase, EnCommon {
       // Owner, 2026-12-08: one pattern in every mode, "The only ... in the
       // same area as ... found it." (ChatGPT's wording, owner's ruling).
       ('The only person in the same area as the ruby found it.', 'thing'),
+      // On all three doors (owner, 2026-12-09, R18): a case of any mode
+      // may have its own rule (lessons 12 and 13).
+      (caseRuleLine, 'person'),
     ],
     Mode.cat => <(String, String)>[
       ('Never two cats in one row or one column.', 'cat'),
       (catsClimbRule(), 'cat'),
       (catsWaterRule, 'cat'),
       ('The only cat in the same area as the mouse found it.', 'mouse'),
+      (caseRuleLine, 'cat'),
     ],
     Mode.christmas => <(String, String)>[
       ('Never two characters in one row or one column.', 'friend'),
@@ -81,10 +85,17 @@ mixin EnUi on WordingBase, EnCommon {
         'thing',
       ),
       // Owner, 2026-12-08: a case's own rule (who is kept out of which
-      // area, GEN-071) is told under its grid, not here.
-      ('Each case may add its own rule, shown under the grid.', 'friend'),
+      // area, GEN-071) is told with the case, not here.
+      (caseRuleLine, 'friend'),
     ],
   };
+
+  /// The last rule on every door (owner, 2026-12-09, R18: "shown above
+  /// the statements", where a case's rules stand in portrait and in
+  /// landscape; "Each case may add its own rule, shown under the grid.",
+  /// on the Christmas door only, until then).
+  static const String caseRuleLine =
+      'Each case may add its own rule, shown above the statements.';
 
   /// The lines of an object's card, in one story (owner, 2026-12-05,
   /// "This mode only", approved; GEN-078). "Cats can sit on it." and "No
@@ -220,6 +231,23 @@ mixin EnUi on WordingBase, EnCommon {
   @override
   String get catsWaterBathRule =>
       "Cats don't go in the water, not even the bathtub.";
+
+  /// With a bathtub and no water area (owner, 2026-12-09, B6; GEN-081).
+  @override
+  String get catsBathRule => "Cats don't go in the bathtub.";
+
+  /// With a boat or a raft a cat may sit on (owner, 2026-12-09, R16;
+  /// GEN-070).
+  @override
+  String catsWaterFloatRule(CatFloat float) {
+    final where = switch (float) {
+      CatFloat.boat => 'in a boat',
+      CatFloat.raft => 'on a raft',
+      CatFloat.both => 'in a boat or on a raft',
+    };
+    return "Cats don't go in the water, but they can sit $where.";
+  }
+
   // The word the rule line links to the case's water (problem 111).
   @override
   String get catsWaterWord => 'water';
@@ -291,9 +319,12 @@ mixin EnUi on WordingBase, EnCommon {
   String objectSits(String object, {Mode mode = Mode.detective}) =>
       // The cats' card (owner, 2026-12-04, "Approve all"): "in" for the
       // kinds a cat is in (GEN-070, [enInKinds]).
+      // A person is in a vehicle (owner, 2026-12-09, R08: "Someone can be
+      // in it.", as the statements say "in the car"); a cat keeps "on".
       mode == Mode.cat
       ? 'A cat can be ${enInKinds.contains(object) ? 'in' : 'on'} it.'
-      : 'Someone can be ${enInKinds.contains(object) ? 'in' : 'on'} it.';
+      : 'Someone can be '
+            '${enInKinds.contains(object) || vehicleKinds.contains(object) ? 'in' : 'on'} it.';
   @override
   String objectBlocks(
     String object, {
@@ -345,15 +376,13 @@ mixin EnUi on WordingBase, EnCommon {
           'is "$on" the $it, not "beside" the $its $other.';
     }
     // The owner's wording of 2026-12-01 for the bed, with each object's
-    // own name; "in" the bathtub (owner, 2026-12-07, problem 118).
-    if (enInKinds.contains(object)) {
-      return 'It covers $many squares. If someone is in one of the '
-          'squares, it is considered "in" the $it, not "beside" the adjacent '
-          '$it square.';
-    }
-    return 'It covers $many squares. If someone is standing on one of the '
-        'squares, it is considered "on" the $it, not "beside" the adjacent '
-        '$it square.';
+    // own name; "in" the bathtub (owner, 2026-12-07, problem 118). Shorter
+    // since 2026-12-09 (owner, R41; "If someone is standing on one of the
+    // squares, it is considered "on" the bed, not "beside" the adjacent
+    // bed square." until then).
+    final on = enInKinds.contains(object) ? 'in' : 'on';
+    return 'It covers $many squares. Someone $on one of its squares is '
+        '"$on" the $it, not "beside" it.';
   }
 
   // ---- lessons ------------------------------------------------------

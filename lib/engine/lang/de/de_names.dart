@@ -31,19 +31,24 @@ enum DeCase { nom, acc, dat }
 /// with "ein", a name alone).
 enum DeDet { def, indef, neg, none }
 
-const Map<DeCase, Map<String, String>> _defArticle =
-    <DeCase, Map<String, String>>{
-      DeCase.nom: <String, String>{'m': 'der', 'f': 'die', 'n': 'das', 'p': 'die'},
-      DeCase.acc: <String, String>{'m': 'den', 'f': 'die', 'n': 'das', 'p': 'die'},
-      DeCase.dat: <String, String>{'m': 'dem', 'f': 'der', 'n': 'dem', 'p': 'den'},
-    };
+const Map<DeCase, Map<String, String>>
+_defArticle = <DeCase, Map<String, String>>{
+  DeCase.nom: <String, String>{'m': 'der', 'f': 'die', 'n': 'das', 'p': 'die'},
+  DeCase.acc: <String, String>{'m': 'den', 'f': 'die', 'n': 'das', 'p': 'die'},
+  DeCase.dat: <String, String>{'m': 'dem', 'f': 'der', 'n': 'dem', 'p': 'den'},
+};
 
-const Map<DeCase, Map<String, String>> _indefArticle =
-    <DeCase, Map<String, String>>{
-      DeCase.nom: <String, String>{'m': 'ein', 'f': 'eine', 'n': 'ein', 'p': ''},
-      DeCase.acc: <String, String>{'m': 'einen', 'f': 'eine', 'n': 'ein', 'p': ''},
-      DeCase.dat: <String, String>{'m': 'einem', 'f': 'einer', 'n': 'einem', 'p': ''},
-    };
+const Map<DeCase, Map<String, String>>
+_indefArticle = <DeCase, Map<String, String>>{
+  DeCase.nom: <String, String>{'m': 'ein', 'f': 'eine', 'n': 'ein', 'p': ''},
+  DeCase.acc: <String, String>{'m': 'einen', 'f': 'eine', 'n': 'ein', 'p': ''},
+  DeCase.dat: <String, String>{
+    'm': 'einem',
+    'f': 'einer',
+    'n': 'einem',
+    'p': '',
+  },
+};
 
 /// The ending of an adjective with no article (strong).
 const Map<DeCase, Map<String, String>> _strong = <DeCase, Map<String, String>>{
@@ -198,11 +203,12 @@ class DeAdj {
 
   /// The form with no article in the nominative (strong): a title has
   /// none ("Seltsamer Sessel", "Versteckte Maus", "Verlorenes Geschenk").
-  String agree(DeNoun noun) => '$stem${switch (noun.g) {
-    'm' => 'er',
-    'n' => 'es',
-    _ => 'e',
-  }}';
+  String agree(DeNoun noun) =>
+      '$stem${switch (noun.g) {
+        'm' => 'er',
+        'n' => 'es',
+        _ => 'e',
+      }}';
 }
 
 /// What a case is about: its noun, and what happened to it, as an
@@ -568,6 +574,8 @@ const Set<String> deInKinds = <String>{
   // The bathtub, for everyone (owner, 2026-12-07, problem 118,
   // "Everyone, every mode"; `inObjectKinds`).
   'bathtub',
+  // "im Zelt" (owner, 2026-12-09, R08).
+  'tent',
 };
 
 /// Areas (`NameKind.area`), each with its preposition, as English shows
@@ -1161,10 +1169,7 @@ mixin DeNames on WordingBase, DeCommon {
       case NameKind.area:
         final a = placed(deAreas, key, place);
         if (a == null) return <String, String>{'Name': key};
-        return <String, String>{
-          'in': a.inWord,
-          'der (Nom.)': a.theWord,
-        };
+        return <String, String>{'in': a.inWord, 'der (Nom.)': a.theWord};
       case NameKind.grid:
         final g = name(kind, key);
         return <String, String>{
