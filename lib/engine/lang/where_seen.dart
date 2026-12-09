@@ -498,6 +498,25 @@ const Map<String, Where> screenWordWhere = <String, Where>{
     chars: 30,
     fit: _oneLine,
   ),
+  // The book icon on a case of a printed book (TODO 285; APP-UX-036).
+  'bookMarkButton': Where(
+    'Case screen',
+    "the small book icon on the bar's drawn top > its tooltip and its name "
+        'for a screen reader',
+    chars: 24,
+    fit: _oneLine,
+  ),
+  'bookMarkTitle': Where(
+    'Case screen',
+    'the card the book icon opens > its title line: volume, edition and case',
+    chars: 32,
+    fit: _shrinks,
+  ),
+  'bookMarkBody': Where(
+    'Case screen',
+    'the card the book icon opens > the sentence under the title, over the '
+        'address of the website',
+  ),
   'objectsHeading': Where(
     'Glossary',
     'heading above the cards of the objects',
@@ -676,6 +695,10 @@ const Map<String, Where> bookWhere = <String, Where>{
     fit: 'one line, with a dotted line after it',
   ),
   'bookVolume': Where('Printed book', "the title page > the book's name"),
+  'bookEdition': Where(
+    'Case screen',
+    'the card the book icon opens > its title line (no book prints it yet)',
+  ),
   'bookLanguage': Where('Printed book', "the title page > the book's name"),
   'bookLevel': Where(
     'Printed book',

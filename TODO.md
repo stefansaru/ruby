@@ -544,8 +544,9 @@ is the owner's word for a case. Items 278-281 and 286, the book layout, are done
 (DONE.md, 2026-12-09; what they left for the owner is in docs/features/Books.md, "The
 owner's layout requests of 2026-12-09, afternoon": the Notes pages no order of a chapter
 of spreads avoids, and the case numbers per language against the frozen books' numbers);
-282-285 are the progression and the game's packs; nothing started until the questions of
-282 are answered.
+282-284 are the progression and the game's packs; nothing started until the questions of
+282 are answered. 285, the book icon, is done (DONE.md, 2026-12-09; its English copy is
+PROPOSED, item 269).
 
 282. [ ] **The progression of the books: 120 levels, 10 per place** (owner: "analyze the game
     progression in terms of complexity ... for each of the twelve places an increase in
@@ -567,11 +568,6 @@ of spreads avoids, and the case numbers per language against the frozen books' n
     level is one of the 200 of its difficulty level in its mode (and still by code). Design:
     the frozen book cases of a tier go into its pack and the generator fills the rest; GEN-033
     (no title twice) across both. After 282.
-285. [ ] **The book icon on a book level** ("a book icon should appear at the top, in the
-    area with the rectangle containing the per-location design", the case bar's drawn top;
-    tap: a popup with an X, "this level is available in the book ... volume/edition/case ...
-    Find out more on our website", a link to jini.solutions/ruby). English copy to
-    propose; every language; the icon stands in until the owner's art (270 (d)).
 287. [ ] **The books made again** after 278-282 and 286, the draft freeze with them, and
     sent to the owner's phone (the English A4 Etsy PDFs as on 2026-12-09).
 

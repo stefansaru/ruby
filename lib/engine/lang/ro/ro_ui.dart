@@ -399,6 +399,16 @@ mixin RoUi on WordingBase, RoNames, RoCommon {
   @override
   String get bookBack => 'Înapoi';
 
+  // The book icon on a case of a printed book (TODO 285; APP-UX-036).
+  // Agent draft of PROPOSED English, read by nobody (TODO 142).
+  @override
+  String get bookMarkButton => 'În cartea tipărită';
+  @override
+  String bookMarkBody(int volume, int edition, int number) =>
+      'Acest nivel se află în cartea tipărită: ${bookVolume(volume)}, '
+      '${bookEdition(edition)}, ${bookCase(number)}. '
+      'Aflați mai multe pe site-ul nostru.';
+
   @override
   String get glossaryLabel => 'Glosar';
   @override

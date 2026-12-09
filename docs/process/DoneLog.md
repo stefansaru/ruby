@@ -1980,3 +1980,33 @@ On branch `worktree-agent-ac30ea51c0d3d8c0d`, in the owner's words on the books 
   drawn again for every language (no `--reuse-pictures`, or delete `maps/` and `solved/`).
   And a Christmas Notes page overflowed by a line under a tall strip: the ruled lines are
   clipped at the foot of their room now.
+
+## The book icon on a book case (2026-12-09, evening; TODO 285)
+
+On branch `worktree-agent-aef7c1e6f5428fa62`, from main's c632965; progress note
+`output/progress/book_icon_20261209.md`. Requirement APP-UX-036 (new).
+
+- **The icon** (`lib/screens/book_mark.dart`, `CaseBar.bookMark`): on a case whose text
+  is a frozen book case (`BookCases.ofText`, by the text with trailing whitespace dropped,
+  so a case opened from a level list, from the Book door or by code is the same), a small
+  book at the right end of the bar's drawn top, over no button; at the top of the side
+  bar in landscape, the buttons centred under it; at the right end of the buttons' row
+  while the bar has no band (the art not loaded). None on a pack case or a lesson. The
+  menu's bookshelf drawing on a cream disc stands in for the owner's art (270 (d)).
+- **The card:** on the drawn paper with an X; "Volume 1 · Edition 1 · Case 48", "This
+  level is in the printed book: Volume 1, Edition 1, Case 48. Find out more on our
+  website.", the underlined address jini.solutions/ruby opening
+  https://jini.solutions/ruby through the About card's `openLink` (url_launcher was
+  already a dependency; nothing added to docs/Licences.md). PROPOSED English copy (the
+  owner approves copy); the words `bookMarkButton` ("In the printed book"),
+  `bookMarkTitle`, `bookMarkBody` and `bookEdition` in the wording layer, the catalogue,
+  `where_seen` and the tests' marked wording; agent drafts in German, Spanish, French,
+  Italian, Polish, Portuguese (both) and Romanian, read by nobody (TODO 142).
+- **`case_screen.dart` passed 2000 lines** with the icon: the drag of X mode moved out
+  into `lib/widgets/x_drag.dart` (`XDrag`), unchanged in behaviour; the file is at 1976.
+- **Tests:** `test/screens/book_mark_test.dart` (APP-UX-036): the icon by code, by text
+  alone, with a trailing newline, not on a pack case; the card's three lines, the link's
+  address, the X; with the art at 360x780, 412x915 and 915x412 the icon inside the bar,
+  above or over the buttons' row, covering no button; pictures with RUBY_SHOTS.
+- Docs: APP-UX-036 and its row in Requirements.md; Screens.md and BookCodes.md sections;
+  Architecture.md rows for the two new files; Tests.md row; TODO 285 to DONE.md.

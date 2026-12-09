@@ -89,8 +89,7 @@ mixin PtBook on WordingBase, PtNames, PtCommon, PtStory {
     BookLine.pagesRange => 'páginas {from}–{to}',
     // Book codes (owner, 2026-12-09; docs/features/BookCodes.md).
     BookLine.appCode => 'Código para o app {code}',
-    BookLine.stuckCode =>
-      'Travou? No jogo, abra a porta Livro (ou Código do livro no menu) e digite o código do caso. Coloque as pessoas cuja posição você já sabe e depois peça uma pista.',
+    BookLine.stuckCode => 'Travou? No jogo, abra a porta Livro (ou Código do livro no menu) e digite o código do caso. Coloque as pessoas cuja posição você já sabe e depois peça uma pista.',
     // Agent draft (2026-12-09, TODO 281), read by nobody fluent: the worked
     // line under the books' picture of "Uma afirmação falsa". Portugal
     // says the same (ptPtBookLine leaves it).
@@ -249,6 +248,10 @@ mixin PtBook on WordingBase, PtNames, PtCommon, PtStory {
   @override
   String bookVolume(int number) => 'Volume $number';
 
+  /// Agent draft (TODO 285, APP-UX-036; TODO 142).
+  @override
+  String bookEdition(int number) => 'Edição $number';
+
   @override
   String bookLanguage() => 'Português (Brasil)';
 
@@ -403,8 +406,7 @@ String? ptPtBookLine(BookLine line) => switch (line) {
     'Imprime as páginas que quiseres, quantas vezes quiseres.',
   BookLine.promoAtBack => 'Todas as soluções no fim',
   BookLine.appCode => 'Código para a app {code}',
-  BookLine.stuckCode =>
-    'Não sabes como avançar? No jogo, abre a porta Livro (ou Código do livro no menu) e introduz o código do caso. Coloca as pessoas cuja posição já conheces e depois pede uma pista.',
+  BookLine.stuckCode => 'Não sabes como avançar? No jogo, abre a porta Livro (ou Código do livro no menu) e introduz o código do caso. Coloca as pessoas cuja posição já conheces e depois pede uma pista.',
   _ => null,
 };
 

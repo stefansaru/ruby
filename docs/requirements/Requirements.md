@@ -154,6 +154,7 @@ Criteria* (checkboxes), *Implementation*, *Related Tests*, *Related Requirements
 | [APP-UX-033](app_requirements/ux/APP-UX-033.md) | In Landscape the Bar Stands on the Left, Its Buttons Upright, With No Art Above It | UX, Look, Landscape, Case screen, Navigation | 🟡 Built, not judged on a phone |
 | [APP-UX-034](app_requirements/ux/APP-UX-034.md) | The Books Are Laid Out in HTML, Every Grid Square at Least 10 mm | UX, Books, Print, Look | 🟡 Built, not judged on paper |
 | [APP-UX-035](app_requirements/ux/APP-UX-035.md) | The Book Door: a Printed Case Opened by Its Code | UX, Books, Main page, Navigation, Copy | 🟡 Built, not judged on a phone |
+| [APP-UX-036](app_requirements/ux/APP-UX-036.md) | A Book Icon on the Bar of a Case That Is in a Printed Book, Opening a Card That Names the Volume, Edition and Case | UX, Books, Case screen, Copy, Navigation | 🟡 Built, not judged on a phone |
 
 ### App — Purchase
 

@@ -1,7 +1,6 @@
 import 'dart:async';
 import 'dart:math' as math;
 
-import 'package:flutter/gestures.dart' show DragStartBehavior;
 import 'package:flutter/material.dart';
 
 import '../engine/case_text.dart';
@@ -28,9 +27,11 @@ import '../widgets/spotlight.dart';
 import '../widgets/term_picture.dart';
 import '../widgets/ui_art.dart';
 import '../widgets/walkthrough.dart';
+import '../widgets/x_drag.dart';
 import '../widgets/zoom_view.dart';
 import 'app_menu.dart';
 import 'ask_dialog.dart';
+import 'book_mark.dart';
 import 'case_bar.dart';
 import 'case_layout.dart';
 import 'case_motion.dart';
@@ -108,6 +109,16 @@ class _CaseScreenState extends State<CaseScreen> with TickerProviderStateMixin {
   /// The steps its walkthrough leads through; its tips are said by the
   /// solved card instead (owner, 2026-12-02: one card at the end).
   late final List<LessonStep> walkSteps = lesson?.walk ?? const <LessonStep>[];
+
+  /// The printed book this case is in, for the book icon on the bar (owner,
+  /// 2026-12-09, TODO 285; APP-UX-036): the one it was opened as by code,
+  /// else the one whose frozen text it has, so that a case opened from a
+  /// level list shows it too; null on a case of no book and on a lesson.
+  /// Only the icon reads it: the bar's line, the mode and the solved tick
+  /// follow `widget.book`, the way the case was opened (APP-UX-035).
+  late final BookCase? inBook =
+      widget.book ??
+      (lesson != null ? null : BookCases.ofText(widget.pack[widget.index]));
 
   /// How often a tap has missed what the step lights: each one makes the
   /// lit place pulse and the card shake (owner, 2026-12-02; APP-GAM-008).
@@ -1041,47 +1052,6 @@ class _CaseScreenState extends State<CaseScreen> with TickerProviderStateMixin {
     setState(session.endNotes);
   }
 
-  /// Grid [g] with the drag of X mode round it: a finger moved from a
-  /// square paints crosses at once, with no press held first (owner,
-  /// 2026-12-04). Out of X mode it takes no drag.
-  Widget _xDrag(int g, Widget grid) {
-    final on = xMode && _step == null;
-    return Builder(
-      builder: (context) {
-        int at(Offset where) {
-          final box = context.findRenderObject();
-          if (box is! RenderBox || !box.hasSize) return -1;
-          return GridGeometry(
-            c.grids[g],
-            box.size,
-            numbers: numbers,
-          ).cellAt(where);
-        }
-
-        return GestureDetector(
-          key: ValueKey<String>('x-drag-$g'),
-          // The stroke starts on the square the finger came down on.
-          dragStartBehavior: DragStartBehavior.down,
-          onPanStart: !on
-              ? null
-              : (details) {
-                  final cell = at(details.localPosition);
-                  if (cell >= 0) _startStroke(cell);
-                },
-          onPanUpdate: !on
-              ? null
-              : (details) {
-                  final cell = at(details.localPosition);
-                  if (cell >= 0) _strokeCell(cell);
-                },
-          onPanEnd: !on ? null : (_) => _endStroke(),
-          onPanCancel: !on ? null : _endStroke,
-          child: grid,
-        );
-      },
-    );
-  }
-
   /// The undo arrow (owner, 2026-12-02; APP-GAM-005): takes back the last
   /// action, as the session keeps them. Off while a walkthrough leads (no
   /// step asks for it) and when there is nothing to take back.
@@ -1333,9 +1303,16 @@ class _CaseScreenState extends State<CaseScreen> with TickerProviderStateMixin {
                   Flexible(
                     child: KeyedSubtree(
                       key: gridKeys[g],
-                      child: _xDrag(
-                        g,
-                        CaseGrid(
+                      // The drag of X mode round the grid (APP-GAM-017).
+                      child: XDrag(
+                        key: ValueKey<String>('x-drag-$g'),
+                        grid: c.grids[g],
+                        on: xMode && _step == null,
+                        numbers: numbers,
+                        onStart: _startStroke,
+                        onMove: _strokeCell,
+                        onEnd: _endStroke,
+                        child: CaseGrid(
                           key: ValueKey<String>('grid-$g'),
                           session: session,
                           gridIndex: g,
@@ -1560,6 +1537,11 @@ class _CaseScreenState extends State<CaseScreen> with TickerProviderStateMixin {
         middleAt: back ? 3 : 2,
         middleShown: zoomed,
         middlePulsing: zooming,
+        // The book icon on a case of a printed book (APP-UX-036); none
+        // while a lesson's walkthrough leads.
+        bookMark: inBook == null || now != null
+            ? null
+            : BookMark(book: inBook!),
         buttons: <Widget>[
           if (back) const BackButton(),
           IconButton(

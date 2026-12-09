@@ -88,8 +88,7 @@ mixin ItBook on WordingBase, ItNames {
     BookLine.pagesRange => 'pagine {from}–{to}',
     // Book codes (owner, 2026-12-09; docs/features/BookCodes.md).
     BookLine.appCode => 'Codice app {code}',
-    BookLine.stuckCode =>
-      'Non sai come andare avanti? Nel gioco apri la porta Libro (o Codice del libro nel menu) e digita il codice del caso. Posiziona le persone di cui conosci la posizione, poi chiedi un indizio.',
+    BookLine.stuckCode => 'Non sai come andare avanti? Nel gioco apri la porta Libro (o Codice del libro nel menu) e digita il codice del caso. Posiziona le persone di cui conosci la posizione, poi chiedi un indizio.',
     // Agent draft (2026-12-09, TODO 281), read by nobody fluent: the worked
     // line under the books' picture of "Una dichiarazione falsa".
     BookLine.liarExample =>
@@ -247,6 +246,10 @@ mixin ItBook on WordingBase, ItNames {
 
   @override
   String bookVolume(int number) => 'Volume $number';
+
+  /// Agent draft (TODO 285, APP-UX-036; TODO 142, 265).
+  @override
+  String bookEdition(int number) => 'Edizione $number';
 
   @override
   String bookLanguage() => 'Italiano';

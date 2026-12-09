@@ -332,7 +332,7 @@ mixin ItUi on WordingBase, ItNames, ItCommon {
   @override
   String get bookCodeUnknown =>
       'Nessun caso dei libri ha questo codice. Controlla il codice o '
-          'aggiorna il gioco.';
+      'aggiorna il gioco.';
   @override
   String get bookCodeNotDigit => 'Un codice del libro ha solo cifre.';
   @override
@@ -340,9 +340,19 @@ mixin ItUi on WordingBase, ItNames, ItCommon {
   @override
   String get caseLeaveAsk =>
       'Uscire da questo caso? Le persone che hai posizionato andranno '
-          'perse.';
+      'perse.';
   @override
   String get bookBack => 'Indietro';
+
+  // The book icon on a case of a printed book (TODO 285; APP-UX-036).
+  // Agent draft of PROPOSED English, read by nobody (TODO 142, 265).
+  @override
+  String get bookMarkButton => 'Nel libro stampato';
+  @override
+  String bookMarkBody(int volume, int edition, int number) =>
+      'Questo livello è nel libro stampato: ${bookVolume(volume)}, '
+      '${bookEdition(edition)}, ${bookCase(number)}. '
+      'Scopri di più sul nostro sito.';
 
   @override
   String get glossaryLabel => 'Glossario';

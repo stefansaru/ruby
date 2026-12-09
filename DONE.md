@@ -1054,3 +1054,11 @@ Grouped by the TODO.md section the item stood in; in each, in the order it stood
     words).
 286. [x] **Done 2026-12-09:** two pages, the objects one can be on, then those that fill their square with the areas; drawings 26 mm (15), a tile with two variants as wide as two, the columns by the count (4, 5 or 7). Was: **"What you will see on the grid" on two pages** ("so that the images would appear
     slightly larger. Some of the images have two variants and they appear quite small").
+
+## 14. The owner's requests of 2026-12-09 (afternoon, on the rebuilt books and the game)
+
+285. [x] **Done 2026-12-09:** a small book icon (the menu's bookshelf on a cream disc, a stand-in for the owner's art, 270 (d)) at the right end of the case bar's drawn top on any case whose text is a frozen book case, however it was opened (`BookCases.ofText`); at the top of the side bar in landscape; a tap opens a card with an X, "Volume 1 · Edition 1 · Case 48", "This level is in the printed book: Volume 1, Edition 1, Case 48. Find out more on our website." and the link jini.solutions/ruby (APP-UX-036; `lib/screens/book_mark.dart`; docs/features/BookCodes.md). PROPOSED English copy awaiting the owner; the other languages agent drafts. Was: **The book icon on a book level** ("a book icon should appear at the top, in the
+    area with the rectangle containing the per-location design", the case bar's drawn top;
+    tap: a popup with an X, "this level is available in the book ... volume/edition/case ...
+    Find out more on our website", a link to jini.solutions/ruby). English copy to
+    propose; every language; the icon stands in until the owner's art (270 (d)).

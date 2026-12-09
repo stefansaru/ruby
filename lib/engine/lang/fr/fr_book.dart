@@ -85,8 +85,7 @@ mixin FrBook on WordingBase, FrCommon {
     BookLine.pagesRange => 'pages {from}–{to}',
     // Book codes (owner, 2026-12-09; docs/features/BookCodes.md).
     BookLine.appCode => "Code de l'app {code}",
-    BookLine.stuckCode =>
-      "Vous ne savez plus comment avancer ? Dans le jeu, ouvrez la porte Livre (ou Code du livre dans le menu) et saisissez le code de l'enquête. Placez les personnes dont vous connaissez la position, puis demandez un indice.",
+    BookLine.stuckCode => "Vous ne savez plus comment avancer ? Dans le jeu, ouvrez la porte Livre (ou Code du livre dans le menu) et saisissez le code de l'enquête. Placez les personnes dont vous connaissez la position, puis demandez un indice.",
     // Agent draft (2026-12-09, TODO 281), read by nobody fluent: the worked
     // line under the books' picture of "Une déclaration fausse".
     BookLine.liarExample =>
@@ -248,6 +247,10 @@ mixin FrBook on WordingBase, FrCommon {
   /// "Tome 1": "Volume" would read as English beside it.
   @override
   String bookVolume(int number) => 'Tome $number';
+
+  /// Agent draft (TODO 285, APP-UX-036; TODO 142).
+  @override
+  String bookEdition(int number) => 'Édition $number';
 
   @override
   String bookLanguage() => 'Français';

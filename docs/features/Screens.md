@@ -495,3 +495,24 @@ Seen in pictures (`output/shots/doors/`, `test/screens/doors_test.dart` with
 RUBY_SHOTS) at 360x780 and 411x914; the doors with their rules, scrolled to the top, the
 middle and the foot, at 412x915 and 914x411 in English, German, Polish and Portuguese
 (`output/home_rules/`, `test/screens/home_rules_test.dart`, 2026-12-08); on no phone.
+
+## The book icon on a case of a printed book (2026-12-09; APP-UX-036)
+
+When the case being played is one of a printed book (its text is a frozen book case,
+docs/features/BookCodes.md), a small book icon stands at the right end of the case bar's
+drawn top, the band with the place's strip or the mode's top, over no button; in landscape
+at the top of the side bar, the buttons centred in the room under it (APP-UX-033). It shows
+whether the case was opened from a level list, from the Book door or by code (the screen
+finds the book by the text, `BookCases.ofText`), and never on a case of no book or a
+lesson. Owner, 2026-12-09 (TODO 285): "a book icon should appear at the top, in the area
+with the rectangle containing the per-location design". A tap opens a small card on the
+drawn paper with an X: "Volume 1 · Edition 1 · Case 48", "This level is in the printed
+book: Volume 1, Edition 1, Case 48. Find out more on our website." and the underlined
+address jini.solutions/ruby, which opens the site (url_launcher, as the About card's
+link). PROPOSED English copy; the other languages agent drafts. The icon is the menu's
+bookshelf on a cream disc until the owner's art exists (TODO 270 (d)). While the bar has
+no band (the art not loaded) the icon stands at the right end of the buttons' row, the
+buttons sharing out the rest. `lib/screens/book_mark.dart`, `CaseBar.bookMark`;
+`test/screens/book_mark_test.dart` lays it out with the art at 360x780, 412x915 and
+915x412 and fails when it covers a button or leaves the bar; pictures with RUBY_SHOTS in
+`output/shots/book_mark/`. Seen on no phone.

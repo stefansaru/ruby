@@ -346,6 +346,18 @@ mixin EnUi on WordingBase, EnCommon {
   @override
   String get bookBack => 'Back';
 
+  // The book icon on a case of a printed book (owner, 2026-12-09, TODO 285;
+  // APP-UX-036). PROPOSED COPY: awaits the owner's approval. The owner's
+  // words: "this level is available in the book ... volume/edition/case ...
+  // Find out more on our website".
+  @override
+  String get bookMarkButton => 'In the printed book';
+  @override
+  String bookMarkBody(int volume, int edition, int number) =>
+      'This level is in the printed book: ${bookVolume(volume)}, '
+      '${bookEdition(edition)}, ${bookCase(number)}. '
+      'Find out more on our website.';
+
   /// The glossary's cards of objects (2026-12-01).
   @override
   String get glossaryLabel => 'Glossary';

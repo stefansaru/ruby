@@ -53,6 +53,7 @@ books and re-drawn only if a case changes before the owner's freeze."
 | `tool/freeze_book.dart` | Freezes a book and draws its codes; `--check`. |
 | `lib/services/book_cases.dart` | A code to its case and its labels. |
 | `lib/screens/book_screen.dart` | The Book door's page and its cards. |
+| `lib/screens/book_mark.dart` | The book icon on the bar of a case that is in a book, and its card (APP-UX-036, 2026-12-09). |
 
 ## Freezing
 
@@ -97,6 +98,32 @@ will be lost." Ticks under `solved.books` by code; the last three under `book.re
 What is typed: digits of any script by value; spaces, no-break spaces, hyphens, every
 dash, the minus, dots and slashes dropped; O and o read as 0, I, i, L and l as 1; any
 other character says "A book code has only digits."; more than 6 digits is never cut.
+
+## The book icon on a book case (APP-UX-036, 2026-12-09)
+
+A case whose text is a frozen book case wears a small book icon at the right end of the
+case bar's drawn top (the place's strip or the mode's top), over no button; at the top of
+the side bar in landscape. `BookCases.ofText` finds the book by the case's text, trailing
+whitespace dropped, so the icon shows **however the case was opened**: by code, from the
+Book door's cards, or from a level list once the book cases are in the packs (TODO 284);
+never on a case of no book or a lesson. *Why by the text:* a reader who meets a book case
+in a list should learn it is in the book as much as one who typed its code (owner,
+2026-12-09, TODO 285: "a book icon should appear at the top, in the area with the
+rectangle containing the per-location design"). The bar's line, the mode and the solved
+tick still follow the way the case was opened (`CaseScreen.book`, APP-UX-035).
+
+A tap opens a card on the drawn paper with an X: the title line **"Volume 1 · Edition 1 ·
+Case 48"** (the first place the case was printed, `BookEdition.volume` and `edition`,
+`FrozenBookCase.number`), the sentence **"This level is in the printed book: Volume 1,
+Edition 1, Case 48. Find out more on our website."** and the underlined address
+**jini.solutions/ruby**, which opens `https://jini.solutions/ruby` in the browser
+(url_launcher, the About card's `openLink`); where nothing can open it the address stays
+and can be selected. Tooltip and screen-reader name: **"In the printed book"**. The words
+`bookMarkButton`, `bookMarkTitle`, `bookMarkBody` and `bookEdition` ("Edition 1", said by
+no book yet) are in every language: **the English is PROPOSED copy** awaiting the owner,
+the other eight agent drafts nobody has read (TODO 142). The icon is the menu's bookshelf
+(`objects/bookshelf`) on a cream disc until the owner's art exists (TODO 270 (d)). Checked
+by `test/screens/book_mark_test.dart` with the art at 360x780, 412x915 and 915x412.
 
 ## In the book (APP-L10N-005)
 
