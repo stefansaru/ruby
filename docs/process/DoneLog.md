@@ -1992,3 +1992,18 @@ On branch `worktree-agent-ac30ea51c0d3d8c0d`, in the owner's words on the books 
   `book_test.dart` no longer fails on a case not frozen as printed: it writes the case
   without a code and names it, and a batch of PDFs fails on a case without a code. Nine a
   page and the per-language order are in History.md.
+- **TODO 291, the Etsy files under 20 MB with 120 cases** (the first 120-case build made
+  them 32.6 to 33.9 MB): for the Etsy target only, maps 560 pixels at quality 60 (900 at
+  72), the practice grid 520 pixels in eight greys (720 in sixteen), the solved maps 300
+  (400), the place strips at their own pixels (enlarged three times they were 1.7 MB a
+  book, and twice no less). English, A4 and Letter alike: Detective 18.2 MB (32.6
+  before), Cats 18.8 (33.9), Christmas 18.9 (32.9). A map is printed at 114 to 164 dots an inch (183
+  to 264 before), the practice grid 111 to 152, a solved map 116. The KDP files are
+  untouched. `--into` is made absolute (a relative one made every Chrome run fail
+  without a word).
+- **TODO 292, the build and the drive:** `tool/make_books.py` prints the free space,
+  refuses to start under 15 GB, and a whole run removes the older batches before it
+  builds (`remove_batches`, `free_gb` in `tool/book_files.py`). And the KDP pictures: maps
+  1300 pixels at quality 88 (1600 at 92), the practice grid 1000 (1300), the solved maps
+  640 (700): 279 to 405 dots an inch on a map as printed, nothing a print shows; English
+  A4: Detective 74.3 MB (108 before), Cats 77.0 (112), Christmas 75.1 (108).

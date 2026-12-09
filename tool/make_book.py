@@ -95,12 +95,16 @@ SIZES = {'a4': (210.0, 297.0), 'letter': (8.5 * IN, 11 * IN)}
 TARGETS = {
     'kdp': {'sizes': ('a4',), 'mirror': True,
             'margins': {'top': 15, 'bottom': 18, 'inside': 24, 'outside': 17},
-            # A grid is printed 8 to 12 cm wide since 2026-12-08: 1600 pixels
-            # are 340 to 500 dots an inch (2200 until then, for 17 cm; a
-            # book came to 98 MB with its practice grids at that width).
-            'px': {'map': 1600, 'practice': 1300, 'solved': 700, 'term': 640,
+            # A grid is printed 8 to 12.5 cm wide since 2026-12-08: 1600
+            # pixels were 340 to 500 dots an inch (2200 until then, for
+            # 17 cm; a book came to 98 MB with its practice grids at that
+            # width). Since the 120-case books (2026-12-09 evening, TODO
+            # 292: a file was 107 to 111 MB) maps 1300 pixels at quality 88,
+            # the practice grid 1000, the solved maps 640: 265 to 410 dots
+            # an inch on a map, nothing a print shows, about 70 MB a book.
+            'px': {'map': 1300, 'practice': 1000, 'solved': 640, 'term': 640,
                    'face': 320},
-            'q': 92},
+            'q': 88},
     'etsy': {'sizes': ('a4', 'letter'), 'mirror': False,
              'margins': {'top': 0.6 * IN, 'bottom': 0.6 * IN,
                          'inside': 0.6 * IN, 'outside': 0.6 * IN},
@@ -116,10 +120,19 @@ TARGETS = {
              # Maps 900 and the practice grid 720 since the place strips
              # of the same night (2026-12-08): with the banners the books
              # grew by four to ten pages and a cats download to 20.7 MB.
-             'px': {'map': 900, 'practice': 720, 'solved': 400, 'term': 420,
+             # With 120 cases a book (2026-12-09 evening, TODO 291) an Etsy
+             # file came to 33 to 34 MB: maps 560 pixels at quality 60, the
+             # practice grid 520 in eight greys, the solved maps 300, the
+             # place strips at their own pixels (enlarged three times they
+             # were 1.7 MB of a download, and twice no less: Chrome stores
+             # the pixels raw). A map is then printed at 114 to 164 dots an
+             # inch, the practice grid 111 to 152, a solved map 116; the
+             # KDP files are untouched.
+             'px': {'map': 560, 'practice': 520, 'solved': 300, 'term': 420,
                     'face': 150},
-             'practice_png': 16,
-             'q': 72},
+             'practice_png': 8,
+             'strip_zoom': 1,
+             'q': 60},
 }
 
 # The promo squares for the shop: 8 inches, as since 2026-11-26.
@@ -369,7 +382,8 @@ class Pictures:
         px = self.spec['px']
         path = os.path.join(self.dir, '%d_%d_%d_%d_%d_q%d' % (
             px['map'], px['practice'], px['solved'], px['term'], px['face'],
-            self.spec['q']) + ('_png16' if self.spec.get('practice_png') else ''),
+            self.spec['q']) + ('_png%d' % self.spec['practice_png']
+                               if self.spec.get('practice_png') else ''),
             name)
         if (not os.path.exists(path)
                 or os.path.getmtime(path) < os.path.getmtime(source)):
@@ -433,11 +447,14 @@ class Pictures:
             image = self._flat(source).convert('L')
             image = self._narrow(image, self.spec['px']['practice'])
             image = image.point(ink)
-            if self.spec.get('practice_png'):
-                # Sixteen greys: Chrome embeds a PNG as raw pixels packed
-                # with Flate, 14 MB a book at 256 greys and 3.9 MB at 16
-                # (2026-12-08); the walls, lines and numbers stay sharp.
-                image.point(lambda v: v // 16 * 17).save(
+            greys = self.spec.get('practice_png')
+            if greys:
+                # Few greys: Chrome embeds a PNG as raw pixels packed with
+                # Flate, 14 MB a book at 256 greys and 3.9 MB at 16
+                # (2026-12-08; eight since 2026-12-09, TODO 291); the walls,
+                # lines and numbers stay sharp.
+                step = 256 // greys
+                image.point(lambda v: v // step * (255 // (greys - 1))).save(
                     path, compress_level=6)
             else:
                 image.save(path, quality=self.spec['q'], optimize=True)
@@ -470,30 +487,47 @@ class Pictures:
         return self._cached(source, 'face/%s_%s.jpg' % (
             rel.replace('/', '_')[:-4], back[1:]), make)
 
+    def zoom(self):
+        """How many times a strip is enlarged pixel for pixel: three, or
+        what the target says (Etsy twice since 2026-12-09, TODO 291: the
+        twelve strips of a book were 1.7 MB of a download)."""
+        return self.spec.get('strip_zoom', 3)
+
+    def _zoomed(self, name):
+        """A cache name that tells the enlargement apart from the usual
+        three times, so that the KDP pictures keep their names."""
+        z = self.zoom()
+        return name if z == 3 else '%s_x%d%s' % (name[:-4], z, name[-4:])
+
     def strip(self, path):
         """A place's strip, enlarged three times pixel for pixel (nearest
         neighbour): pixel art stays crisp in print and in a viewer that
         smooths what it enlarges (owner, 2026-12-08: "pixel-crisp")."""
+        z = self.zoom()
+
         def make(out):
             image = Image.open(path).convert('RGBA')
-            image.resize((image.width * 3, image.height * 3),
+            image.resize((image.width * z, image.height * z),
                          Image.NEAREST).save(out)
-        return self._cached(path, 'strip/' + os.path.basename(path), make)
+        return self._cached(path, self._zoomed(
+            'strip/' + os.path.basename(path)), make)
 
     def tiled(self, path, width_mm, height_mm):
         """The mode's top repeated across [width_mm] at [height_mm], whole
         pixels three times enlarged, as the game repeats it along its bar."""
+        z = self.zoom()
+
         def make(out):
             tile = Image.open(path).convert('RGBA')
-            tile = tile.resize((tile.width * 3, tile.height * 3),
+            tile = tile.resize((tile.width * z, tile.height * z),
                                Image.NEAREST)
             width = round(tile.height * width_mm / height_mm)
             image = Image.new('RGBA', (width, tile.height))
             for x in range(0, width, tile.width):
                 image.alpha_composite(tile, (x, 0))
             image.save(out)
-        return self._cached(path, 'tiled/%s_%d.png' % (
-            os.path.basename(path)[:-4], round(width_mm * 10)), make)
+        return self._cached(path, self._zoomed('tiled/%s_%d.png' % (
+            os.path.basename(path)[:-4], round(width_mm * 10))), make)
 
     def thing(self, art):
         source = os.path.join(ART, art + '.png')
@@ -1755,8 +1789,10 @@ def batch(args):
     started = time.time()
     langs = languages(args.lang, SRC)
     books = args.books.split(',')
-    out = args.into or os.path.join(
-        ROOT, 'output', datetime.datetime.now().strftime('%Y%m%d_%H%M%S'))
+    # Absolute: Chrome opens the work files by file:// URL (2026-12-09: a
+    # relative --into made every Chrome run fail without a word).
+    out = os.path.abspath(args.into or os.path.join(
+        ROOT, 'output', datetime.datetime.now().strftime('%Y%m%d_%H%M%S')))
     os.makedirs(out, exist_ok=True)
     units = [(lang, name, target, size) for lang in langs for name in books
              for target in args.targets.split(',')

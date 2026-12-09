@@ -1823,6 +1823,18 @@ docs/features/Books.md, "The owner's layout requests of 2026-12-09, afternoon"):
 - **"What you will see on the grid" on one page**, six columns, drawings 15 mm, the two
   drawn variants of an object sharing one tile's width: two pages since 2026-12-09, 26 mm
   drawings, a variant tile as wide as two.
+- **The Etsy pictures of 2026-12-08 night** (maps 900 pixels at JPEG quality 72, the
+  practice grid 720 pixels in sixteen greys, the solved maps 400, the place strips
+  enlarged three times): with 120 cases a book an Etsy file came to 33 to 34 MB; since
+  the evening of 2026-12-09 (TODO 291) 560 at quality 60, 520 in eight greys, 300, and
+  the strips at their own pixels (docs/features/Books.md, "The owner's layout requests
+  of 2026-12-09, afternoon", item 6).
+- **The KDP pictures of 2026-12-08** (maps 1600 pixels, the practice grid 1300, the
+  solved maps 700, JPEG quality 92; "KDP files stay at about 59 MB", ruling 6 on the
+  proof): 107 to 111 MB a file with 120 cases; since the evening of 2026-12-09 (TODO 292)
+  1300, 1000 and 640 at quality 88, still 265 to 410 dots an inch on a map. And the older
+  batches of books were removed after a whole run; since that evening before it, and a
+  build refuses to start with under 15 GB free (the drive ran out of space mid-build).
 - **Nine solutions a page** in three columns of three (since the first draft of
   2026-11-27): six a page in two columns of three since the evening of 2026-12-09 (owner:
   the nine were cramped for 7x7 and 8x8; Gemini's review). A book's solutions grew from
